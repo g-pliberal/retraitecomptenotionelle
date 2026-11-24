@@ -1,259 +1,1083 @@
 schema_version: 1
 id: retrep_avantages_temporaires
 intitule: >-
-  Le maître de l'enseignement privé sous contrat qui cesse son activité aux âges du
-  maître titulaire public, sans avoir droit à sa pension du régime général à taux
-  plein, touche de l'État des « avantages temporaires de retraite » : une pension du
-  régime général et une pension complémentaire liquidées comme s'il avait l'âge du
-  taux plein, sur ses seuls services d'enseignement, minorées depuis 2006 comme la
-  pension d'un enseignant public, et servies jusqu'à sa pension réelle du régime
-  général à taux plein.
+  Le maître de l'enseignement privé sous contrat qui cesse son activité aux âges du maître
+  titulaire de l'enseignement public, sans avoir droit à sa pension du régime général à
+  taux plein, touche de l'État des « avantages temporaires de retraite » : un avantage de
+  base et un avantage complémentaire liquidés selon les règles du régime général et de la
+  complémentaire pour un assuré à l'âge du taux plein, sur ses seuls services
+  d'enseignement, minorés depuis le 29 juillet 2006 comme la pension d'un enseignant
+  public, et servis jusqu'à sa pension du régime général.
 domaine: depart_anticipe
 regimes: [retrep]
 etape: liquider_chaque_regime
 face: droit
 etat: pas_encore_modelisee
 lit:
-- la date de naissance du maître, et l'âge légal et l'âge anticipé de catégorie active de sa génération
-- ses services d'enseignement sous contrat ou agrément, et ceux accomplis sur l'échelle des instituteurs
+- la date de naissance du maître, et, depuis le 1er juillet 2011, l'âge légal et l'âge anticipé de la catégorie active de sa génération
+- ses services d'enseignement sous contrat ou agrément, et ceux accomplis sur l'échelle indiciaire des instituteurs titulaires
 - sa durée d'assurance au régime général et ses droits à la complémentaire au titre de ces services
-- la durée requise d'un enseignant public de la même génération, pour la minoration depuis 2006
+- depuis le 29 juillet 2006, sa durée d'assurance tous régimes et la durée requise d'un enseignant titulaire du public né la même année
 ecrit:
-- l'avantage temporaire de retraite de base et l'avantage complémentaire, de la cessation d'activité au taux plein du régime général
+- l'avantage temporaire de retraite et l'avantage temporaire complémentaire, de la cessation d'activité à la pension du régime général
 - la date à laquelle l'État cesse de les servir
+- du 1er janvier 1981 au 28 juillet 2006, leur réversion au conjoint survivant
 dates_qui_decident:
 - liquidation.date_effet
 versions:
 - id: avant_le_regime
   statut: supposee
   hypothese: >-
-    avant le décret n° 80-7, le maître du privé sous contrat est un salarié du régime
-    général et de la complémentaire comme un autre, qui ne peut liquider qu'aux
-    conditions de ces régimes : aucun avantage temporaire n'existe
+    Avant le décret n° 80-7, aucun texte ne donne d'avantage temporaire au maître de
+    l'enseignement privé sous contrat : salarié du régime général et de sa complémentaire,
+    il ne liquide sa pension qu'aux conditions de ces régimes.
   fiabilite: >-
-    haute : l'arrêté du 24 mars 1987 désigne l'organisme qui paie « les avantages de
-    retraite institués par le décret n° 80-7 »
-  bornes:
-    liquidation.date_effet: [null, 1980-01-10]
-  contenu:
-    droit: aucun avantage temporaire ; la pension du régime général et de la complémentaire à leurs conditions propres
-  exemples: aucun trouvé
-- id: decret_1980
-  statut: lue
+    haute : la circulaire Cnav 2025/9 dit le régime « créé par le décret n° 80-7 », dont
+    les articles 13 et 14 n'admettent les premiers maîtres qu'« A partir du 1er janvier
+    1980 ».
   textes:
-  - {id: LEGIARTI000006441897, article: "décret n° 80-7, article 1er", en_vigueur: 1981-01-01}
-  - {id: LEGIARTI000006441898, article: "décret n° 80-7, article 2, rédaction du décret n° 93-1156", en_vigueur: 1993-10-12}
-  - {id: LEGIARTI000006441900, article: "décret n° 80-7, article 4", en_vigueur: 1993-10-12}
-  - {id: LEGIARTI000006441901, article: "décret n° 80-7, article 5", en_vigueur: 1981-01-01}
-  - {id: LEGIARTI000006441904, article: "décret n° 80-7, article 8", en_vigueur: 1981-01-01}
-  - {id: LEGIARTI000006441905, article: "décret n° 80-7, articles 8-1 à 8-3 (réversion)", en_vigueur: 1981-01-01}
-  - {id: LEGIARTI000006441911, article: "décret n° 80-7, article 11 (non-cumul)", en_vigueur: 1981-01-01}
-  - {id: LEGIARTI000006441913, article: "décret n° 80-7, article 13 (mise en place des âges)", en_vigueur: 1980-01-10}
-  - {id: LEGIARTI000006441914, article: "décret n° 80-7, article 14 (mise en place des âges)", en_vigueur: 1980-01-10}
-  nee_de: LEGIARTI000006441913
+  - reference: circulaire Cnav n° 2025-9 du 13 mars 2025, introduction
+    citation: "Dans un souci de parité avec les enseignants du public, le régime temporaire de retraite des maîtres des établissements d’enseignement privé (RETREP), créé par le décret n° 80-7 du 2 janvier 1980, leur permet de cesser leurs fonctions aux mêmes conditions d’âge que les enseignants du secteur public."
+    lu_le: 2026-11-24
   bornes:
-    liquidation.date_effet: [1980-01-10, 2006-07-29]
+    liquidation.date_effet: [null, 1980-01-01]
   contenu:
-    beneficiaire: >-
+    droit: aucun avantage temporaire ; la pension du régime général et de la complémentaire, à leurs conditions propres
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : un texte d'avant 1980 qui aurait permis au maître du privé de
+    cesser son activité avant le taux plein, dans l'index JORF de la DILA (aucun ; le
+    décret n° 80-7 vise la loi n° 77-1285 du 25 novembre 1977) et dans les circulaires
+    Cnav 36/87 et 2025/9, qui font naître le régime en 1980 ; sans objet de chiffre.
+- id: decret_de_1980
+  statut: supposee
+  hypothese: >-
+    LEGI ne porte pas la rédaction de 1980 des articles 1er à 12 du décret n° 80-7 : ses
+    plus anciennes rédactions datent du 1er janvier 1981, que le décret n° 81-234 a
+    écrites. La version suppose que l'avantage se calculait déjà « selon les règles suivies
+    par le régime général pour les assurés âgés de soixante-cinq ans » (article 5, rédaction
+    de 1981), sans réversion, puisque le décret n° 81-234 « ajoute » les articles 8-1 à
+    8-3 (analyse du Journal officiel).
+  fiabilite: >-
+    moyenne : les âges sont lus (articles 13 et 14), et la condition de quinze ans de
+    service aussi, dans l'analyse du Journal officiel du 10 janvier 1980 ; le calcul ne
+    l'est pas, et le décret n° 81-234 a modifié l'article 5 sans que l'analyse dise
+    comment.
+  nee_de: JORFTEXT000000502535
+  textes:
+  - id: JORFTEXT000000502535
+    article: décret n° 80-7 du 2 janvier 1980, analyse du Journal officiel
+    publie_le: 1980-01-10
+    citation: "BENEFICE DES AVANTAGES DE RETRAITE APRES AU MOINS 15 ANS DE SERVICE. CESSATION DE L'ACTIVITE A PARTIR DE L'AGE DE 60 ANS."
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006441913
+    article: décret n° 80-7, article 13
+    en_vigueur: 1980-01-10
+    citation: "Nonobstant les dispositions de l'article 12, les maîtres qui, en application de l'article 2, peuvent prétendre à pension à jouissance immédiate à l'âge de cinquante-cinq ans sont admis au bénéfice des dispositions du titre 1er […] : 1. A partir du 1er janvier 1980, s'ils sont âgés d'au moins soixante et un ans"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006441914
+    article: décret n° 80-7, article 14
+    en_vigueur: 1980-01-10
+    citation: "les maîtres qui, en application de l'article 2, peuvent prétendre à pension à jouissance immédiate à l'âge de soixante ans sont admis au bénéfice des dispositions du titre Ier […] : 1. A partir du 1er janvier 1980, s'ils sont âgés d'au moins soixante-trois ans"
+    lu_le: 2026-11-24
+  bornes:
+    liquidation.date_effet: [1980-01-01, 1981-01-01]
+  contenu:
+    parametres:
+      age_ouverture:
+      - {depuis: "1980-01-01", echelle_des_instituteurs: 61, autres: 63}
+      services_requis_ans: 15
+    borne: >-
+      le 1er janvier 1980, que les articles 13 et 14 donnent aux premières admissions ; le
+      décret paraît au Journal officiel du 10 janvier 1980
+    ouverture: >-
+      le maître « à cinquante-cinq ans » (quinze ans sur l'échelle des instituteurs) à
+      soixante et un ans, les autres à soixante-trois ans, pendant la mise en place des
+      articles 13 et 14 ; quinze années de service (analyse du Journal officiel)
+    calcul: supposé, voir l'hypothèse
+    reversion: aucune, les articles 8-1 à 8-3 naissant en 1981
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : les exemples officiels du dépôt (tests/temoins/exemples_officiels.yaml,
+    aucun cas du RETREP), les 37 fenêtres d'exemples de la base de législation de la Cnav
+    (aucune sur le RETREP), les circulaires Cnav 36/87 et 62/87, sans chiffre ; le Journal
+    officiel du 10 janvier 1980 n'est pas dans l'index plein texte, seulement son analyse.
+- id: decret_de_1981
+  statut: lue
+  nee_de: JORFTEXT000000862697
+  textes:
+  - id: JORFTEXT000000862697
+    article: décret n° 81-234 du 9 mars 1981, analyse du Journal officiel
+    publie_le: 1981-03-12
+    citation: "MODIFICATION DES ART. 1ER (AL.2),2 (AJOUT D'UN AL.3),4,5,8 (AL.2),9 ET 11 DU DECRET 807 DU 02-01-1980,ET ADJONCTION DES ART. 8-1 A 8-3. LE PRESENT DECRET ENTRERA EN VIGUEUR LE 01-01-1981."
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006441897
+    article: décret n° 80-7, article 1er, rédaction du décret n° 81-234
+    en_vigueur: 1981-01-01
+    citation: "Les avantages de retraite visés à l'alinéa précédent ne peuvent être accordés qu'aux maîtres justifiant de quinze années de services énumérés à l'article 4."
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006441901
+    article: décret n° 80-7, article 5, rédaction du décret n° 81-234
+    en_vigueur: 1981-01-01
+    citation: "perçoivent, à compter de cette même date et aussi longtemps qu'ils ne remplissent pas ces conditions, un avantage de retraite liquidé selon les règles suivies par le régime général pour les assurés âgés de soixante-cinq ans"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006441904
+    article: décret n° 80-7, article 8, rédaction du décret n° 81-234
+    en_vigueur: 1981-01-01
+    citation: "un avantage complémentaire de retraite liquidé selon les règles suivies par l'institution mentionnée ci-dessus pour les assurés âgés de soixante-cinq ans"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006441905
+    article: décret n° 80-7, article 8-1
+    en_vigueur: 1981-01-01
+    citation: "Les avantages de retraite fixés aux articles 5 et 8 ci-dessus peuvent faire l'objet d'une réversion, dans les conditions fixées aux articles 8-2 et 8-3 ci-dessous, au profit des veufs et conjoints divorcés non remariés"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006441906
+    article: décret n° 80-7, article 8-2
+    en_vigueur: 1981-01-01
+    citation: "Les veuves et conjointes divorcées non remariées visées à l'article 8-1 peuvent bénéficier jusqu'à l'âge de cinquante-cinq ans […] d'une réversion de l'avantage de retraite dont leur conjoint bénéficiait ou aurait bénéficié en application de l'article 5"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006441908
+    article: décret n° 80-7, article 8-3
+    en_vigueur: 1981-01-01
+    citation: "1° Jusqu'à l'âge de cinquante ans, les veuves et conjointes divorcées non remariées visées à l'article 8-1 ; 2° Jusqu'à l'âge de soixante-cinq ans, et sous réserve qu'ils aient atteint l'âge de soixante ans au moment du décès de leur conjointe, les veufs"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006441909
+    article: décret n° 80-7, article 9, rédaction du décret n° 81-234
+    en_vigueur: 1981-01-01
+    citation: "La charge financière en résultant est intégralement supportée par l'Etat."
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006441911
+    article: décret n° 80-7, article 11, rédaction du décret n° 81-234
+    en_vigueur: 1981-01-01
+    citation: "ne sont pas cumulables avec l'allocation de garantie de ressources, ni avec une rémunération versée par l'une des collectivités visées à l'article L. 84 du code des pensions civiles et militaires de retraites, ni avec des pensions personnelles de vieillesse du régime général"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006441913
+    article: décret n° 80-7, article 13
+    en_vigueur: 1980-01-10
+    citation: "2. A partir du 1er janvier 1981, s'ils sont âgés d'au moins cinquante-neuf ans ; 3. A partir du 1er janvier 1982, s'ils sont âgés d'au moins cinquante-sept ans"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006441914
+    article: décret n° 80-7, article 14
+    en_vigueur: 1980-01-10
+    citation: "2. A partir du 1er janvier 1981, s'ils sont âgés d'au moins soixante-deux ans ; 3. A partir du 1er janvier 1982, s'ils sont âgés d'au moins soixante et un ans."
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006441899
+    article: décret n° 80-7, article 3
+    en_vigueur: 1982-09-01
+    citation: "Les maîtres mentionnés à l'article 1er cessent leur activité lorsqu'ils atteignent l'âge de soixante-cinq ans ; […] Ceux d'entre eux qui bénéficient de l'échelle de rémunération des instituteurs titulaires de l'enseignement public cessent leur activité lorsqu'ils atteignent l'âge de soixante ans"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006441902
+    article: décret n° 80-7, article 6
+    en_vigueur: 1982-09-01
+    citation: "Les titulaires de l'avantage de retraite défini à l'article précédent ainsi que leurs ayants droit bénéficient […] des prestations en nature des assurances maladie et maternité du régime général de sécurité sociale."
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006441903
+    article: décret n° 80-7, article 7
+    en_vigueur: 1982-09-01
+    citation: "La liquidation et le paiement des avantages de retraite servis en application de l'article 5 sont assurés par un organisme habilité à cet effet par arrêté interministériel. La charge financière en résultant est intégralement supportée par l'Etat."
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006441910
+    article: décret n° 80-7, article 10
+    en_vigueur: 1982-09-01
+    citation: "Un arrêté conjoint des ministres chargés du budget, de la sécurité sociale et de l'éducation fixe les modalités d'application des articles 5 à 9."
+    lu_le: 2026-11-24
+  - reference: circulaire Cnav n° 36/87 du 6 mars 1987, rectificative du 17 mars 1987
+    citation: "Il est supprimé lorsque le droit à une retraite au taux plein est ouvert au régime général à quelque titre que ce soit. Les avantages de retraite ainsi servis par la Caisse des Dépôts et Consignations peuvent faire l'objet d'une réversion au profit des conjoints ou ex-conjoints divorcés non remariés. Les avantages temporaires de réversion sont payés jusqu'à la fin du mois comprenant le 55ème anniversaire."
+    lu_le: 2026-11-24
+  bornes:
+    liquidation.date_effet: [1981-01-01, 1993-10-12]
+  contenu:
+    parametres:
+      age_ouverture:
+      - {depuis: "1981-01-01", echelle_des_instituteurs: 59, autres: 62}
+      - {depuis: "1982-01-01", echelle_des_instituteurs: 57, autres: 61}
+      - depuis: "1983-01-01"
+        echelle_des_instituteurs: 55
+        autres: 60
+        lu: >-
+          les âges de l'article 2, « cinquante-cinq ans » et « soixante ans », que les
+          articles 13 et 14 nomment ; la fin de leur mise en place au 1er janvier 1983 se
+          déduit de leurs trois paliers, l'article 12 qu'ils écartent n'étant pas lu
+      services_requis_ans: 15
+    borne: >-
+      le décret n° 81-234 « ENTRERA EN VIGUEUR LE 01-01-1981 », publié au Journal officiel
+      du 12 mars 1981
+    beneficiaires: >-
       le maître contractuel ou agréé à titre définitif (décret du 10 mars 1964), qui
-      justifie de quinze années de services — condition non opposable en cas
-      d'incapacité permanente constatée par la commission de réforme
-    droit: >-
-      « cesser leur activité et bénéficier d'avantages de retraite dès leur cessation
-      d'activité, lorsqu'en raison de leur âge ils n'ont pas droit à des pensions de
-      vieillesse […] liquidées aux taux normalement applicables à l'âge de soixante-cinq
-      ans » (article 1er)
-    age: >-
-      soixante ans ; cinquante-cinq ans pour qui justifie de quinze années de services
-      sur l'échelle indiciaire des instituteurs titulaires publics (article 2). Mise en
-      place : les maîtres « à cinquante-cinq ans » y sont admis à 61 ans en 1980, 59 en
-      1981, 57 en 1982 ; les maîtres « à soixante ans » à 63, 62 puis 61 ans (articles 13
-      et 14)
-    services: >-
-      services dans les établissements privés validés au régime général, services
-      d'enseignant public non pris en compte par le code des pensions, services
-      militaires, scolarité en centre de formation pédagogique privé à partir de dix-huit
-      ans, périodes d'indemnité de soins aux tuberculeux dans la limite de neuf ans ;
-      au prorata en cas de temps incomplet (article 4)
+      justifie de quinze années de services de l'article 4 ; condition non opposable à
+      l'incapacité permanente constatée par la commission de réforme (article 1er)
+    ouverture: >-
+      les âges de mise en place des articles 13 et 14, puis cinquante-cinq ans pour quinze
+      ans sur l'échelle des instituteurs, soixante ans pour les autres ; sans condition
+      d'âge, selon la circulaire Cnav 36/87, pour les femmes qui ont trois enfants ou un
+      enfant invalide, en ont élevé trois neuf ans avant leurs seize ans, ou ont un
+      conjoint infirme
     calcul: >-
-      un avantage « liquidé selon les règles suivies par le régime général pour les
-      assurés âgés de soixante-cinq ans », sur la seule durée d'assurance au titre des
-      services de l'article 4, des années d'activité professionnelle qui ont ouvert le
-      contrat, des bonifications de deux ans par enfant pour les femmes, des périodes de
-      maladie, maternité, invalidité (article 5) ; et un avantage complémentaire liquidé
-      selon les règles de l'institution complémentaire pour un assuré de soixante-cinq
-      ans, sur les seuls droits acquis au titre de ces services (article 8)
-    duree: >-
-      servis « aussi longtemps qu'ils ne remplissent pas » les conditions du taux du
-      régime général à soixante-cinq ans, et de même pour la complémentaire (articles 5
-      et 8)
+      un avantage de base « liquidé selon les règles suivies par le régime général pour les
+      assurés âgés de soixante-cinq ans », sur la seule durée d'assurance des services de
+      l'article 4, des années d'activité professionnelle qui ont ouvert le contrat, des
+      bonifications de deux ans par enfant des femmes et des périodes de maladie,
+      maternité ou invalidité comprises entre deux services (article 5) ; un avantage
+      complémentaire selon les règles de l'institution pour un assuré de soixante-cinq ans,
+      sur les seuls droits acquis au titre de ces services (article 8)
+    fin_du_service: >-
+      « aussi longtemps qu'ils ne remplissent pas ces conditions » (articles 5 et 8) : le
+      taux plein du régime général, « à quelque titre que ce soit » (circulaire Cnav 36/87)
     reversion: >-
-      aux veuves et ex-conjointes non remariées jusqu'à cinquante-cinq ans, aux
-      conditions de ressources et de mariage du régime général ; aux veufs infirmes ; la
-      réversion complémentaire jusqu'à cinquante ans pour les veuves, soixante-cinq pour
-      certains veufs (articles 8-1 à 8-3)
+      aux veuves et ex-conjointes non remariées jusqu'à cinquante-cinq ans, aux conditions
+      de ressources et de mariage de L. 351 ; aux veufs infirmes ; la réversion
+      complémentaire jusqu'à cinquante ans pour les veuves, soixante-cinq pour les veufs
+      (articles 8-1 à 8-3)
     cumul: >-
-      non cumulables avec la garantie de ressources, une rémunération publique
-      (L. 84 du code des pensions) ou une pension personnelle du régime général ou d'une
+      ni avec la garantie de ressources, ni avec une rémunération publique (L. 84 du code
+      des pensions), ni avec une pension personnelle du régime général ou d'une
       complémentaire (article 11)
+    limite_d_age: >-
+      soixante-cinq ans, soixante pour l'échelle des instituteurs (article 3, rédaction du
+      1er septembre 1982)
     financement: >-
-      « La charge financière en résultant est intégralement supportée par l'État »
-      (articles 7 et 9) ; liquidation et paiement par l'Association pour la prévoyance
-      collective depuis le 1er juin 1987 (arrêté du 24 mars 1987)
+      l'État, « intégralement » (articles 7 et 9) ; la Caisse des dépôts liquide et paie,
+      puis l'Association pour la prévoyance collective depuis le 1er juin 1987 (circulaire
+      Cnav 62/87)
+    non_lu: >-
+      la rédaction de 1981 des articles 2 et 4, que LEGI ne porte qu'à partir de 1993, et
+      le texte qui a écrit celle du 1er septembre 1982 des articles 3, 6, 7 et 10 (voir
+      textes_a_relire)
   exemples: aucun trouvé
-- id: decret_2006
+  exemples_cherches: >-
+    le 24 novembre 2026 : les exemples officiels du dépôt (aucun cas du RETREP), les 37
+    fenêtres d'exemples de la base de la Cnav (aucune), les circulaires Cnav 36/87 et 62/87
+    et la diffusion d'instructions 2005/8, qui décrivent l'avantage « au taux de 50 % »
+    sans le chiffrer ; aucune publication de l'Association pour la prévoyance collective.
+- id: decret_de_1993
   statut: lue
+  nee_de: LEGIARTI000006441898
   textes:
-  - {id: LEGIARTI000006253463, article: "décret n° 2006-933, article 1er", en_vigueur: 2006-07-29}
-  - {id: LEGIARTI000006436558, article: "décret n° 2006-933, article 4 (âges)", en_vigueur: 2006-07-29}
-  - {id: LEGIARTI000006436559, article: "décret n° 2006-933, article 5 (calcul)", en_vigueur: 2006-07-29}
-  - {id: LEGIARTI000006436560, article: "décret n° 2006-933, article 6 (minoration, majoration)", en_vigueur: 2006-07-29}
-  - {id: LEGIARTI000006436563, article: "décret n° 2006-933, article 8 (fin du service)", en_vigueur: 2006-07-29}
-  - {id: LEGIARTI000006436564, article: "décret n° 2006-933, article 9 (limites d'âge)", en_vigueur: 2006-07-29}
+  - id: LEGIARTI000006441898
+    article: décret n° 80-7, article 2, rédaction du décret n° 93-1156 du 11 octobre 1993
+    en_vigueur: 1993-10-12
+    citation: "Les maîtres mentionnés à l'article 1er peuvent cesser leur activité lorsqu'ils atteignent l'âge de soixante ans. Toutefois, ceux d'entre eux qui justifient de quinze années de services […] durant lesquelles ils ont bénéficié de l'échelle indiciaire des instituteurs titulaires de l'enseignement public peuvent cesser leur activité lorsqu'ils atteignent l'âge de cinquante-cinq ans."
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006441900
+    article: décret n° 80-7, article 4, rédaction du décret n° 93-1156
+    en_vigueur: 1993-10-12
+    citation: "5° Les périodes au cours desquelles l'indemnité de soin aux tuberculeux définie à l'article L. 161-21 du code de la sécurité sociale a été versée, dans la limite de neuf ans"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006777187
+    article: décret n° 93-1156 du 11 octobre 1993, article 3
+    en_vigueur: 1993-10-12
+    citation: "Les avantages de retraite liquidés en application des dispositions du décret du 2 janvier 1980 susvisé […] sont révisés pour tenir compte des périodes de versement de l'indemnité de soins aux tuberculeux […]. Cette révision prend effet au plus tôt le 1er décembre 1982."
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006441897
+    article: décret n° 80-7, article 1er
+    en_vigueur: 1981-01-01
+    citation: "ne peuvent être accordés qu'aux maîtres justifiant de quinze années de services énumérés à l'article 4"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006441901
+    article: décret n° 80-7, article 5
+    en_vigueur: 1981-01-01
+    citation: "un avantage de retraite liquidé selon les règles suivies par le régime général pour les assurés âgés de soixante-cinq ans"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006441904
+    article: décret n° 80-7, article 8
+    en_vigueur: 1981-01-01
+    citation: "un avantage complémentaire de retraite liquidé selon les règles suivies par l'institution mentionnée ci-dessus pour les assurés âgés de soixante-cinq ans"
+    lu_le: 2026-11-24
+  - reference: diffusion d'instructions ministérielles Cnav n° 2005/8 du 23 mai 2005, note technique
+    citation: "Les avantages du régime temporaire de retraite des enseignants du privé (Retrep) et du régime de retraite des enseignants du privé titularisés (Regrept) sont calculés selon les règles du régime général applicables aux assurés âgés de 65 ans."
+    lu_le: 2026-11-24
+  bornes:
+    liquidation.date_effet: [1993-10-12, 2005-01-01]
+  contenu:
+    parametres:
+      age_ouverture:
+      - {depuis: "1993-10-12", echelle_des_instituteurs: 55, autres: 60}
+      services_requis_ans: 15
+    borne: le décret n° 93-1156, publié au Journal officiel du 12 octobre 1993 et en vigueur ce jour-là (LEGI)
+    ouverture: >-
+      soixante ans ; cinquante-cinq ans pour quinze années sur l'échelle des instituteurs,
+      à temps complet ou partiel, les services ouvrant droit à l'échelle des professeurs
+      des écoles exceptés ; sans condition d'âge pour l'incapacité permanente, les mères de
+      trois enfants ou d'un enfant invalide à 80 %, et la femme infirme ou dont le conjoint
+      l'est (article 2)
+    services: >-
+      les services de l'article 4, auxquels le décret n° 93-1156 ajoute les périodes
+      d'indemnité de soins aux tuberculeux dans la limite de neuf ans, et le temps partiel
+      compté en entier pour l'ouverture du droit ; révision des avantages déjà liquidés,
+      au plus tôt le 1er décembre 1982 (article 3 du décret n° 93-1156)
+    calcul: >-
+      celui de la version decret_de_1981 : les règles du régime général pour un assuré de
+      soixante-cinq ans, de sa génération (articles 5 et 8) ; en 2004, pour un maître né
+      depuis 1949, une durée de proratisation de 160 trimestres (lettre ministérielle du
+      4 avril 2005)
+    fin_du_service: le taux plein du régime général, comme en 1981 (articles 5 et 8)
+    reversion: celle des articles 8-1 à 8-3, inchangés
+    cumul: celui de l'article 11, inchangé
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : les exemples officiels du dépôt (aucun cas du RETREP), les 37
+    fenêtres d'exemples de la base de la Cnav (aucune), la lettre ministérielle du 4 avril
+    2005 et sa diffusion 2005/8, qui disent la proratisation de 2004 sans exemple chiffré.
+- id: instruction_de_2005
+  statut: lue
+  # L'instruction du ministère au RETREP n'est pas publiée : la version naît de la
+  # première réponse ministérielle qui la dit, au Journal officiel du 5 juillet 2005.
+  nee_de: "https://www.assemblee-nationale.fr/dyn/12/questions/QANR5L12QE55983"
+  textes:
+  - id: "https://www.assemblee-nationale.fr/dyn/12/questions/QANR5L12QE55983"
+    article: >-
+      réponse ministérielle à la question écrite n° 55983 de l'Assemblée nationale,
+      Journal officiel (Assemblée nationale) du 5 juillet 2005, page 6657
+    publie_le: 2005-07-05
+    citation: "Pour répondre à ce principe de parité, et dans un souci d'équité, le ministère de l'éducation nationale a demandé au RETREP de liquider les avantages de retraite des maîtres concernés sur la base de 160 trimestres. […] Les dossiers liquidés depuis le 1er janvier 2005 seront recalculés conformément à cette directive."
+    lu_le: 2026-11-24
+  - reference: >-
+      réponse ministérielle à la question écrite n° 65521, Journal officiel (Assemblée
+      nationale) du 12 juillet 2005, page 6892
+    publie_le: 2005-07-12
+    citation: "Depuis le 1er janvier 2005, le régime temporaire de retraite de l'enseignement privé (RETREP) a modifié son mode de calcul des avantages de retraite en prenant en compte les durées d'assurance qui seront exigées pour les départs en retraite à compter de 2008 et au-delà."
+    lu_le: 2026-11-24
+  - reference: >-
+      réponse ministérielle à la question écrite n° 67259, Journal officiel (Assemblée
+      nationale) du 13 juin 2006, page 6213
+    publie_le: 2006-06-13
+    citation: "Cette instruction se fonde sur l'article 5 du décret n° 80-7 du 2 janvier 1980 créant le RETREP qui dispose que les avantages de retraite servis par l'État sont calculés conformément aux règles de liquidation du régime général d'assurance vieillesse applicables à une personne âgée de soixante-cinq ans, c'est-à-dire ayant droit à une retraite à taux plein."
+    lu_le: 2026-11-24
+  - reference: >-
+      réponse ministérielle à la question écrite n° 89055, Journal officiel (Assemblée
+      nationale) du 22 août 2006, page 8856
+    publie_le: 2006-08-22
+    citation: "Les dossiers liquidés depuis le 1er janvier 2005 sont calculés conformément à cette directive."
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006441901
+    article: décret n° 80-7, article 5
+    en_vigueur: 1981-01-01
+    citation: "un avantage de retraite liquidé selon les règles suivies par le régime général pour les assurés âgés de soixante-cinq ans"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006441898
+    article: décret n° 80-7, article 2
+    en_vigueur: 1993-10-12
+    citation: "peuvent cesser leur activité lorsqu'ils atteignent l'âge de soixante ans. Toutefois, ceux d'entre eux qui justifient de quinze années de services […] peuvent cesser leur activité lorsqu'ils atteignent l'âge de cinquante-cinq ans."
+    lu_le: 2026-11-24
+  bornes:
+    liquidation.date_effet: [2005-01-01, 2006-07-29]
+  contenu:
+    parametres:
+      age_ouverture:
+      - {depuis: "2005-01-01", echelle_des_instituteurs: 55, autres: 60}
+      services_requis_ans: 15
+      trimestres_de_proratisation: 160
+    borne: >-
+      les dossiers « liquidés depuis le 1er janvier 2005 », que l'instruction fait
+      recalculer ; elle vaut jusqu'au décret n° 2006-933, qui abroge le décret n° 80-7
+    calcul: >-
+      celui de la version decret_de_1993, à une différence près, que la caisse applique sur
+      instruction du ministère : l'avantage de base se proratise « sur la base de 160
+      trimestres », la durée des départs de 2008, quelle que soit la génération du maître.
+      La fiche y lit le dénominateur du prorata ; voir sources.a_relire
+    fin_du_service: le taux plein du régime général (articles 5 et 8)
+    reversion: celle des articles 8-1 à 8-3, inchangés
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : les quatre réponses ministérielles, qui ne chiffrent aucun
+    avantage ; la base de la Cnav (exposé RETREP, circulaires 2015/29 et 2025/9, 37
+    fenêtres d'exemples) ; les circulaires de départ à la retraite des académies de
+    Normandie, Paris et Nice, que leurs serveurs ont refusées (403 et 503).
+- id: decret_de_2006
+  statut: lue
   nee_de: LEGIARTI000006253463
+  textes:
+  - id: JORFTEXT000000423659
+    article: décret n° 2006-933 du 28 juillet 2006
+    publie_le: 2006-07-29
+    citation: "Décret n° 2006-933 du 28 juillet 2006 relatif aux conditions de cessation d'activité des maîtres et documentalistes contractuels ou agréés des établissements d'enseignement privés liés à l'Etat par contrat pris pour l'application de l'article L. 914-1 du code de l'éducation"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006253463
+    article: décret n° 2006-933, article 1er
+    en_vigueur: 2006-07-29
+    citation: "Les personnels enseignants et de documentation mentionnés à l'article L. 914-1 du code de l'éducation peuvent, dans les conditions fixées ci-après, cesser leur activité et bénéficier d'avantages temporaires de retraite dès leur cessation d'activité."
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006436556
+    article: décret n° 2006-933, article 2
+    en_vigueur: 2006-07-29
+    citation: "1° Aux personnels mentionnés à l'article 1er justifiant de quinze années de services énumérés à l'article 3 ; 2° Sans condition de durée de services aux personnels enseignants et de documentation qui se trouvent dans l'incapacité permanente d'exercer leurs fonctions"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006436557
+    article: décret n° 2006-933, article 3
+    en_vigueur: 2006-07-29
+    citation: "1° Les services accomplis au titre des fonctions de personnels enseignants et de documentation qu'ils ont exercées dans les établissements d'enseignement privés liés par contrat à l'Etat ou reconnus par celui-ci. […] 2° Les services militaires"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006436558
+    article: décret n° 2006-933, article 4
+    en_vigueur: 2006-07-29
+    citation: "I. - 1° A l'âge de soixante ans ou, pour les personnels qui justifient de quinze années de services […] durant lesquelles ils ont bénéficié de l'échelle indiciaire des instituteurs titulaires de l'enseignement public, de cinquante-cinq ans."
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006436559
+    article: décret n° 2006-933, article 5
+    en_vigueur: 2006-07-29
+    citation: "1° Un avantage temporaire de retraite liquidé selon les règles suivies par le régime général de la sécurité sociale pour les assurés lorsqu'ils ont atteint l'âge mentionné au 1° de l'article L. 351-8 du code de la sécurité sociale ; 2° Un avantage temporaire de retraite complémentaire liquidé selon les règles suivies par l'institution de retraite complémentaire pour les assurés âgés de soixante-cinq ans."
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006436560
+    article: décret n° 2006-933, article 6
+    en_vigueur: 2006-07-29
+    citation: "pour qu'un enseignant titulaire du public né la même année et bénéficiant des mêmes conditions d'ouverture des droits à pension obtienne le pourcentage maximum de la pension civile, un coefficient de minoration s'applique au montant des avantages temporaires de retraite liquidés en application de l'article 5. Le coefficient de minoration est calculé conformément aux dispositions du I de l'article L. 14 du code des pensions civiles et militaires de retraite et du III de l'article 66 de la loi du 21 août 2003 susvisée."
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006436561
+    article: décret n° 2006-933, article 7
+    en_vigueur: 2006-07-29
+    citation: "La charge financière en résultant est intégralement supportée par l'Etat."
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006436563
+    article: décret n° 2006-933, article 8
+    en_vigueur: 2006-07-29
+    citation: "2° Lorsqu'ils atteignent l'âge auquel le coefficient de minoration applicable à leur pension de vieillesse du régime général de sécurité sociale conformément aux dispositions du 2° du I et du II de l'article R. 351-27 du code de la sécurité sociale est le plus proche de celui qui était appliqué aux avantages temporaires de retraite"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006436564
+    article: décret n° 2006-933, article 9
+    en_vigueur: 2006-07-29
+    citation: "La limite d'âge des personnels enseignants et de documentation qui peuvent liquider les avantages temporaires de retraite à l'âge de soixante ans est fixée à soixante-cinq ans. […] La limite d'âge des personnels enseignants qui peuvent liquider les avantages temporaires de retraite à l'âge de cinquante-cinq ans est fixée à soixante ans."
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006436565
+    article: décret n° 2006-933, article 10
+    en_vigueur: 2006-07-29
+    citation: "La prolongation d'activité prévue à l'alinéa précédent ne peut avoir pour effet de maintenir les intéressés en activité au-delà de la durée d'assurance maximale fixée à l'article L. 351-1 du code de la sécurité sociale, ni au-delà d'une durée de dix trimestres."
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006436566
+    article: décret n° 2006-933, article 11
+    en_vigueur: 2006-07-29
+    citation: "Les avantages temporaires de retraite ne sont pas cumulables avec le revenu de remplacement mentionné à l'article L. 351-2 du code du travail ou une pension civile ou militaire de retraite."
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006436567
+    article: décret n° 2006-933, article 12
+    en_vigueur: 2006-07-29
+    citation: "I. - Les dispositions du deuxième alinéa de l'article L. 84 et des articles L. 85 et L. 86-1 du code des pensions civiles et militaires de retraites sont applicables aux titulaires des avantages temporaires de retraite."
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006436568
+    article: décret n° 2006-933, article 13
+    en_vigueur: 2006-07-29
+    citation: "Les titulaires des avantages temporaires de retraite ainsi que leurs ayants droit bénéficient […] des prestations en nature des assurances maladie et maternité du régime général de sécurité sociale."
+    lu_le: 2026-11-24
+  - id: LEGIARTI000020055876
+    article: code de l'éducation, R. 914-120, codification du décret n° 2008-1429
+    en_vigueur: 2008-12-29
+    citation: "Les maîtres mentionnés à l'article L. 914-1 du code de l'éducation peuvent, dans les conditions fixées ci-après, cesser leur activité et bénéficier d'avantages temporaires de retraite dès leur cessation d'activité."
+    lu_le: 2026-11-24
+  - id: LEGIARTI000020055872
+    article: R. 914-121, rédaction de 2008
+    en_vigueur: 2008-12-29
+    citation: "1° Aux maîtres mentionnés à l'article R. 914-120 justifiant de quinze années de services énumérés à l'article R. 914-122"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000020055866
+    article: R. 914-122, rédaction de 2008
+    en_vigueur: 2008-12-29
+    citation: "Peuvent seuls être pris en compte, pour l'application du 1° de l'article R. 914-121"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000020055858
+    article: R. 914-123, rédaction de 2008
+    en_vigueur: 2008-12-29
+    citation: "1° A l'âge de soixante ans ou, pour les maîtres qui justifient de quinze années de services […] durant lesquelles ils ont bénéficié de l'échelle indiciaire des instituteurs titulaires de l'enseignement public, de cinquante-cinq ans."
+    lu_le: 2026-11-24
+  - id: LEGIARTI000020055850
+    article: R. 914-124, rédaction de 2008
+    en_vigueur: 2008-12-29
+    citation: "1° Un avantage temporaire de retraite liquidé selon les règles suivies par le régime général de la sécurité sociale pour les assurés lorsqu'ils ont atteint l'âge mentionné au 1° de l'article L. 351-8 du code de la sécurité sociale"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000020055834
+    article: R. 914-125, rédaction de 2008
+    en_vigueur: 2008-12-29
+    citation: "un coefficient de minoration s'applique au montant des avantages temporaires de retraite liquidés en application de l'article R. 914-124. Le coefficient de minoration est calculé conformément aux dispositions du I de l'article L. 14 du code des pensions civiles et militaires de retraite et du III de l'article 66 de la loi du 21 août 2003 mentionnée ci-dessus."
+    lu_le: 2026-11-24
+  - id: LEGIARTI000020055832
+    article: R. 914-126
+    en_vigueur: 2008-12-29
+    citation: "La liquidation et le paiement des avantages temporaires de retraite"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000020055827
+    article: R. 914-127
+    en_vigueur: 2008-12-29
+    citation: "Les avantages temporaires de retraite cessent d'être versés aux maîtres : 1° Lorsqu'ils peuvent bénéficier d'une pension de vieillesse du régime général de sécurité sociale liquidée à taux plein dans le cas où aucun coefficient de minoration n'était applicable aux avantages temporaires de retraite"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000020055823
+    article: R. 914-128, rédaction de 2008
+    en_vigueur: 2008-12-29
+    citation: "La limite d'âge des maîtres qui peuvent liquider les avantages temporaires de retraite à l'âge de soixante ans est fixée à soixante-cinq ans."
+    lu_le: 2026-11-24
+  - id: LEGIARTI000020055817
+    article: R. 914-129, rédaction de 2008
+    en_vigueur: 2008-12-29
+    citation: "La prolongation d'activité prévue à l'alinéa précédent ne peut avoir pour effet de maintenir les intéressés en activité au-delà de la durée d'assurance maximale fixée à l'article L. 351-1 du code de la sécurité sociale, ni au-delà d'une durée de dix trimestres."
+    lu_le: 2026-11-24
+  - id: LEGIARTI000020055813
+    article: R. 914-130, rédaction de 2008
+    en_vigueur: 2008-12-29
+    citation: "L'article L. 351-2 du code du travail est devenu l'article L. 5421-2 dudit code."
+    lu_le: 2026-11-24
+  - reference: circulaire Cnav n° 2015-29 du 5 mai 2015, point 1.1.2
+    citation: "L’article 6 de ce décret intègre notamment le dispositif de décote mis en place dans la fonction publique au 1er janvier 2006."
+    lu_le: 2026-11-24
   bornes:
-    liquidation.date_effet: [2006-07-29, 2008-12-29]
+    liquidation.date_effet: [2006-07-29, 2011-07-01]
   contenu:
-    age: >-
-      soixante ans, ou cinquante-cinq ans pour quinze années sur l'échelle des
-      instituteurs ; sans condition d'âge pour l'incapacité permanente et les cas des
-      3° et 4° du I de L. 24 du code des pensions ; soixante ans abaissé pour les
-      maîtres handicapés comme pour les fonctionnaires (article 4)
+    parametres:
+      age_ouverture:
+      - {depuis: "2006-07-29", echelle_des_instituteurs: 55, autres: 60}
+      services_requis_ans: 15
+    borne: >-
+      le décret n° 2006-933, publié au Journal officiel du 29 juillet 2006 et en vigueur ce
+      jour-là (LEGI) ; codifié à droit constant aux articles R. 914-120 et suivants du code
+      de l'éducation le 29 décembre 2008 (décret n° 2008-1429), qui ne coupe pas la version
+    ouverture: >-
+      soixante ans ; cinquante-cinq ans pour quinze années sur l'échelle des instituteurs,
+      le temps incomplet au prorata ; sans condition d'âge pour l'incapacité permanente et
+      les cas des 3° et 4° du I de L. 24 du code des pensions et de R. 37 ; l'âge de
+      soixante ans abaissé pour les maîtres handicapés comme pour les fonctionnaires
+      (article 4, puis R. 914-123)
+    services: >-
+      les services d'enseignement et de documentation sous contrat ou agrément, le temps
+      partiel compté en entier pour l'ouverture du droit ; les services militaires ; la
+      scolarité rémunérée des centres de formation pédagogique privés (article 3, puis
+      R. 914-122)
     calcul: >-
-      un avantage de base liquidé selon les règles du régime général pour les assurés
-      qui ont l'âge du 1° de L. 351-8, et un avantage complémentaire pour les assurés
-      de soixante-cinq ans, sur la durée et les droits acquis au titre des services de
-      l'article 3 et des majorations de durée de L. 351-4, L. 351-4-1 et L. 351-5
-      (article 5)
+      un avantage de base liquidé selon les règles du régime général pour un assuré qui a
+      l'âge du 1° de L. 351-8 ; un avantage complémentaire pour un assuré de soixante-cinq
+      ans ; sur la seule durée et les seuls droits des services de l'article 3, augmentés
+      des majorations de durée de L. 351-4, L. 351-4-1 et L. 351-5 et des majorations pour
+      enfants des complémentaires (article 5, puis R. 914-124)
     minoration: >-
-      quand la durée d'assurance tous régimes est inférieure à celle qu'il faudrait à
-      « un enseignant titulaire du public né la même année » pour le pourcentage maximum
-      (L. 13 du code des pensions et II de l'article 66 de la loi n° 2003-775), un
-      coefficient de minoration calculé selon le I de L. 14 et le III de l'article 66
-      (article 6, I) ; la durée cotisée après soixante ans, depuis 2004, au-delà de la
-      durée requise, ouvre une majoration (article 6, II)
-    duree: >-
-      les avantages cessent au taux plein du régime général s'ils n'étaient pas
-      minorés ; sinon à l'âge où la minoration de la pension du régime général
-      (R. 351-27) serait la plus proche de celle de l'avantage, le taux immédiatement
-      inférieur en cas d'égalité (article 8)
-    limite_d_age: >-
-      soixante-cinq ans pour les maîtres « à soixante ans », soixante ans pour les
-      maîtres « à cinquante-cinq ans », prolongeables d'année scolaire en année scolaire
-      jusqu'à soixante-cinq ans (article 9) ; maintien en activité au-delà, dans la
-      limite de dix trimestres et de la durée maximale du régime général (article 10)
+      quand la durée d'assurance tous régimes est inférieure à celle qu'il faudrait à « un
+      enseignant titulaire du public né la même année » pour le pourcentage maximum (L. 13
+      du code des pensions et II de l'article 66 de la loi n° 2003-775), un coefficient de
+      minoration calculé selon le I de L. 14 et le III de l'article 66 ; la durée cotisée
+      après soixante ans, depuis le 1er janvier 2004 et au-delà de cette durée, ouvre une
+      majoration selon D. 351-1-4 (article 6, puis R. 914-125)
+    fin_du_service: >-
+      au taux plein du régime général si l'avantage n'était pas minoré ; sinon à l'âge où la
+      minoration de la pension du régime général (R. 351-27) serait la plus proche de la
+      sienne, le taux immédiatement inférieur en cas d'égalité (article 8, puis R. 914-127)
+    reversion: >-
+      aucune : le décret n° 2006-933 ne reprend pas les articles 8-1 à 8-3, ni le code de
+      l'éducation depuis ; voir sources.lectures_divergentes
     cumul: >-
-      non cumulables avec l'allocation de chômage ou une pension civile ou militaire
-      (article 11) ; cumul avec une rémunération publique selon L. 84, L. 85 et L. 86-1
-      du code des pensions, intégral pour l'incapacité permanente (article 12)
-  exemples: aucun trouvé
-- id: code_2008
-  statut: lue
-  textes:
-  - {id: LEGIARTI000020055876, article: "code de l'éducation, R. 914-120", en_vigueur: 2008-12-29}
-  - {id: LEGIARTI000020055858, article: "R. 914-123, rédaction de 2008", en_vigueur: 2008-12-29}
-  - {id: LEGIARTI000020055850, article: "R. 914-124, rédaction de 2008", en_vigueur: 2008-12-29}
-  - {id: LEGIARTI000020055834, article: "R. 914-125, rédaction de 2008", en_vigueur: 2008-12-29}
-  - {id: LEGIARTI000020055827, article: "R. 914-127", en_vigueur: 2008-12-29}
-  - {id: LEGIARTI000020055823, article: "R. 914-128, rédaction de 2008", en_vigueur: 2008-12-29}
-  nee_de: LEGIARTI000020055876
-  bornes:
-    liquidation.date_effet: [2008-12-29, 2011-10-20]
-  contenu:
-    droit: >-
-      codification du décret n° 2006-933 dans le code de l'éducation (décret
-      n° 2008-1429) : mêmes âges de soixante et cinquante-cinq ans (R. 914-123), même
-      calcul au taux normalement applicable à soixante-cinq ans (R. 914-124), même
-      minoration sur la durée d'un enseignant public de la même génération
-      (R. 914-125), même fin de service (R. 914-127), mêmes limites d'âge de
-      soixante-cinq et soixante ans (R. 914-128)
-  exemples: aucun trouvé
-- id: code_2011
-  statut: lue
-  textes:
-  - {id: LEGIARTI000024685069, article: "R. 914-123, rédaction de 2011", en_vigueur: 2011-10-20}
-  - {id: LEGIARTI000024685080, article: "R. 914-124, rédaction de 2011", en_vigueur: 2011-10-20}
-  - {id: LEGIARTI000026354375, article: "R. 914-124, rédaction de 2012", en_vigueur: 2012-09-07}
-  - {id: LEGIARTI000024685089, article: "R. 914-128, rédaction de 2011", en_vigueur: 2011-10-20}
-  - {id: LEGIARTI000025058639, article: "code de l'éducation, L. 914-1-1", en_vigueur: 2011-12-30}
-  nee_de: LEGIARTI000024685069
-  bornes:
-    liquidation.date_effet: [2011-10-20, 2023-09-01]
-  contenu:
-    age: >-
-      l'âge de L. 161-17-2 du code de la sécurité sociale avec quinze années de
-      services, ou, pour les durées de services sur l'échelle des instituteurs de
-      l'article 35 de la loi n° 2010-1330, l'âge anticipé du 1° du I de L. 24 du code
-      des pensions — l'âge de la catégorie active ; sans condition d'âge pour
-      l'incapacité permanente, les cas des 3° et 4° du I de L. 24 et de l'article 44,
-      III de la loi n° 2010-1330 (R. 914-123)
-    calcul: >-
-      les avantages se liquident selon les règles du régime général et de la
-      complémentaire pour un assuré aux âges des 1° et 1° ter de L. 351-8 — l'âge
-      d'annulation de la décote et son abaissement pour les parents de trois enfants —,
-      sur les seuls services d'enseignement (R. 914-124)
-    loi: >-
-      depuis le 30 décembre 2011, la loi elle-même : avantages « dont la charge
-      financière est intégralement supportée par l'État », « destinés à permettre à ces
-      personnels de cesser leur activité dans les mêmes conditions que les maîtres
-      titulaires de l'enseignement public », liquidés sur les services augmentés des
-      majorations de L. 351-4, L. 351-4-1 et L. 351-5 et des majorations pour enfants
-      des complémentaires, avec « un coefficient de minoration ou de majoration […]
-      dans les mêmes conditions que pour les maîtres titulaires » (L. 914-1-1)
+      ni avec le revenu de remplacement de L. 351-2 du code du travail, ni avec une pension
+      civile ou militaire (article 11, puis R. 914-130) ; avec une rémunération publique
+      selon L. 84, L. 85 et L. 86-1 du code des pensions, intégral pour l'incapacité
+      permanente (article 12, puis R. 914-131)
     limite_d_age: >-
-      la limite d'âge de la loi n° 84-834 pour les maîtres à l'âge légal, cette limite
-      minorée de cinq ans pour les maîtres à l'âge anticipé (R. 914-128)
+      soixante-cinq ans pour les maîtres « à soixante ans », soixante ans pour les maîtres
+      « à cinquante-cinq ans », prolongeables d'année scolaire en année scolaire jusqu'à
+      soixante-cinq ans (article 9, puis R. 914-128) ; maintien au-delà dans la limite de dix
+      trimestres et de la durée maximale du régime général (article 10, puis R. 914-129)
+    financement: l'État, « intégralement » (article 7, puis R. 914-126)
   exemples: aucun trouvé
-- id: code_2023
+  exemples_cherches: >-
+    le 24 novembre 2026 : les exemples officiels du dépôt (aucun cas du RETREP), les 37
+    fenêtres d'exemples de la base de la Cnav (aucune), la circulaire Cnav 2015/29, qui
+    décrit la décote de 2006 sans la chiffrer ; une page du Bulletin officiel de
+    l'éducation nationale de 2009 sur ces avantages, que son serveur a refusée (403).
+- id: decret_de_2011
   statut: lue
+  nee_de: JORFTEXT000024682944
   textes:
-  - {id: LEGIARTI000047633447, article: "R. 914-124, rédaction du décret n° 2023-435", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000047633439, article: "R. 914-125, rédaction du décret n° 2023-435", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000047633431, article: "R. 914-128, rédaction du décret n° 2023-435", en_vigueur: 2023-09-01}
-  - {id: LEGIARTI000047633419, article: "R. 914-129, rédaction du décret n° 2023-435", en_vigueur: 2023-09-01}
+  - id: JORFTEXT000024682944
+    article: décret n° 2011-1316 du 17 octobre 2011, notice
+    publie_le: 2011-10-19
+    citation: "Entrée en vigueur : les dispositions de la loi du 9 novembre 2010 portant réforme des retraites transposées aux avantages temporaires de retraite des maîtres du privé sous contrat produisent leurs effets à compter du 1er juillet 2011 s'agissant de l'augmentation de l'âge d'ouverture des droits, des limites d'âge et des modalités de calcul et de liquidation de ces avantages."
+    lu_le: 2026-11-24
+  - id: JORFARTI000024682957
+    article: décret n° 2011-1316, article 2 (R. 914-123)
+    publie_le: 2011-10-19
+    citation: "1° A l'âge mentionné à l'article L. 161-17-2 du code de la sécurité sociale et justifiant de quinze années de services, ou, pour les maîtres qui justifient des durées de services prévues à l'article 35 de la loi n° 2010-1330 du 9 novembre 2010 […], à l'âge anticipé mentionné au 1° du I de l'article L. 24 du code des pensions civiles et militaires de retraite."
+    lu_le: 2026-11-24
+  - id: JORFARTI000024682969
+    article: décret n° 2011-1316, article 3 (R. 914-124)
+    publie_le: 2011-10-19
+    citation: "1° Un avantage temporaire de retraite liquidé selon les règles suivies par le régime général de la sécurité sociale pour les assurés lorsqu'ils ont atteint les âges mentionnés aux 1° et 1° ter de l'article L. 351-8 du code de la sécurité sociale"
+    lu_le: 2026-11-24
+  - id: JORFARTI000024682983
+    article: décret n° 2011-1316, article 8
+    publie_le: 2011-10-19
+    citation: "La durée de services des personnels en catégorie active à leur âge d'ouverture du droit prévue au 1° de l'article R. 914-123 du code de l'éducation est déterminée de manière croissante pour les liquidations de pension intervenant entre le 1er juillet 2011 et le 1er janvier 2016 […] : 1er juillet 2011 au 31 décembre 2011 Quinze ans et quatre mois […] A compter du 1er janvier 2016 Dix-sept ans"
+    lu_le: 2026-11-24
+  - id: JORFARTI000024682985
+    article: décret n° 2011-1316, article 9
+    publie_le: 2011-10-19
+    citation: "Les conditions d'âge fixées par le présent décret au 1° de l'article R. 914-123 et aux articles R. 914-124, R. 914-128 et R. 914-129 du code de l'éducation sont déterminées de manière croissante à raison de quatre mois par génération […] Du 1er juillet 1951 au 31 décembre 1951 Soixante ans et quatre mois […] A compter du 1er janvier 1956 Soixante-deux ans"
+    lu_le: 2026-11-24
+  - id: JORFARTI000024682991
+    article: décret n° 2011-1316, article 10
+    publie_le: 2011-10-19
+    citation: "Le deuxième alinéa du 4° de l'article R. 914-123 du code de l'éducation n'est pas applicable : 1° Aux demandes des maîtres présentées avant le 1er janvier 2011, sous réserve d'une résiliation de contrat prenant effet au plus tard le 1er juillet 2011"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000024685069
+    article: R. 914-123, rédaction du décret n° 2011-1316
+    en_vigueur: 2011-10-20
+    citation: "4° Sans condition d'âge pour les maîtres contractuels ou agréés à titre définitif des établissements d'enseignement privés sous contrat remplissant les conditions fixées par le III de l'article 44 de la loi n° 2010-1330 du 9 novembre 2010 portant réforme des retraites et par l'article R. 37 du code des pensions civiles et militaires de retraite. […] l'année prise en compte pour le calcul de la pension est celle au cours de laquelle ils atteignent l'âge prévu au dernier alinéa du I de l'article 5 de la loi n° 2003-775 du 21 août 2003 ou, le cas échéant, l'âge anticipé mentionné au 1° du I de l'article L. 24 du codes des pensions civiles et militaires de retraite. Si cet âge est atteint après 2019, le coefficient de minoration applicable est celui prévu au I de l'article L. 24 du code des pensions civiles et militaires de retraite."
+    lu_le: 2026-11-24
+  - id: LEGIARTI000024685061
+    article: R. 914-121, rédaction du décret n° 2011-1316
+    en_vigueur: 2011-10-20
+    citation: "1° Aux maîtres mentionnés à l'article R. 914-120, justifiant de services énumérés à l'article R. 914-122 et dans les conditions de durée prévues à l'article R. 914-123"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000024685080
+    article: R. 914-124, rédaction du décret n° 2011-1316
+    en_vigueur: 2011-10-20
+    citation: "ne remplissent pas les conditions pour obtenir du régime général de la sécurité sociale une pension de vieillesse calculée au taux plein conformément aux dispositions des 1° et 1° ter de l'article L. 351-8"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000024685089
+    article: R. 914-128, rédaction du décret n° 2011-1316
+    en_vigueur: 2011-10-20
+    citation: "II.-La limite d'âge des maîtres qui peuvent liquider les avantages temporaires de retraite à l'âge anticipé mentionné au 1° du I de l'article L. 24 du code des pensions civiles et militaires de retraite est fixée à la limite d'âge mentionnée au premier alinéa de l'article 1er de la loi n° 84-834 du 13 septembre 1984 […], minorée de cinq années."
+    lu_le: 2026-11-24
+  - id: LEGIARTI000024685095
+    article: R. 914-129, rédaction du décret n° 2011-1316
+    en_vigueur: 2011-10-20
+    citation: "qui ne justifient pas, lorsqu'ils atteignent les âges prévus au premier alinéa de l'article 1er de la loi n° 84-834 du 13 septembre 1984 […] et au 1° ter de l'article L. 351-8 du code de la sécurité sociale, de la durée d'assurance maximale"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000020055834
+    article: R. 914-125, rédaction de 2008
+    en_vigueur: 2008-12-29
+    citation: "pour qu'un enseignant titulaire du public né la même année et bénéficiant des mêmes conditions d'ouverture des droits à pension obtienne le pourcentage maximum de la pension civile, un coefficient de minoration s'applique"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000020055876
+    article: R. 914-120
+    en_vigueur: 2008-12-29
+    citation: "cesser leur activité et bénéficier d'avantages temporaires de retraite dès leur cessation d'activité"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000020055827
+    article: R. 914-127
+    en_vigueur: 2008-12-29
+    citation: "Lorsqu'ils atteignent l'âge auquel le coefficient de minoration applicable à leur pension de vieillesse du régime général de sécurité sociale […] est le plus proche de celui qui était appliqué aux avantages temporaires de retraite"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000025058639
+    article: code de l'éducation, L. 914-1-1
+    en_vigueur: 2011-12-30
+    citation: "Ces avantages, dont la charge financière est intégralement supportée par l'Etat, sont destinés à permettre à ces personnels de cesser leur activité dans les mêmes conditions que les maîtres titulaires de l'enseignement public. […] Un coefficient de minoration ou de majoration est applicable aux avantages temporaires de retraite dans les mêmes conditions que pour les maîtres titulaires de l'enseignement public."
+    lu_le: 2026-11-24
+  bornes:
+    liquidation.date_effet: [2011-07-01, 2012-09-07]
+  contenu:
+    parametres:
+      services_requis_ans: 15
+      age_ouverture_par_naissance:
+      - {nes_depuis: null, ans: 60, mois: 0}
+      - {nes_depuis: "1951-07-01", ans: 60, mois: 4}
+      - {nes_depuis: "1952-01-01", ans: 60, mois: 8}
+      - {nes_depuis: "1953-01-01", ans: 61, mois: 0}
+      - {nes_depuis: "1954-01-01", ans: 61, mois: 4}
+      - {nes_depuis: "1955-01-01", ans: 61, mois: 8}
+      - {nes_depuis: "1956-01-01", ans: 62, mois: 0}
+      age_ouverture_instituteurs_par_naissance:
+      - {nes_depuis: null, ans: 55, mois: 0}
+      - {nes_depuis: "1956-07-01", ans: 55, mois: 4}
+      - {nes_depuis: "1957-01-01", ans: 55, mois: 8}
+      - {nes_depuis: "1958-01-01", ans: 56, mois: 0}
+      - {nes_depuis: "1959-01-01", ans: 56, mois: 4}
+      - {nes_depuis: "1960-01-01", ans: 56, mois: 8}
+      - {nes_depuis: "1961-01-01", ans: 57, mois: 0}
+      services_instituteurs_par_liquidation:
+      - {liquidations_depuis: "2011-07-01", ans: 15, mois: 4}
+      - {liquidations_depuis: "2012-01-01", ans: 15, mois: 8}
+      - {liquidations_depuis: "2013-01-01", ans: 16, mois: 0}
+      - {liquidations_depuis: "2014-01-01", ans: 16, mois: 4}
+      - {liquidations_depuis: "2015-01-01", ans: 16, mois: 8}
+      - {liquidations_depuis: "2016-01-01", ans: 17, mois: 0}
+    borne: >-
+      le 1er juillet 2011, où les dispositions « produisent leurs effets » (notice) et où
+      commencent les tableaux des articles 8 et 9 ; le décret paraît au Journal officiel du
+      19 octobre 2011, et ses articles codifiés entrent dans LEGI le 20 ; l'article qui
+      dit cet effet rétroactif n'est pas lu (voir textes_a_relire)
+    ouverture: >-
+      l'âge de L. 161-17-2 avec quinze années de services, que l'article 9 du décret
+      n° 2011-1316 écrit génération par génération, quatre mois de plus chacune ; ou, pour
+      les durées de services de l'article 35 de la loi n° 2010-1330 sur l'échelle des
+      instituteurs, l'âge anticipé du 1° du I de L. 24 du code des pensions, de même
+      (article 9, 1°) ; ces durées, de quinze ans et quatre mois à dix-sept ans selon la
+      date de liquidation (article 8) ; sans condition d'âge pour l'incapacité permanente,
+      les 3° et 4° du I de L. 24 et R. 37, et les parents de trois enfants du III de
+      l'article 44 de la loi n° 2010-1330 (R. 914-123)
+    calcul: >-
+      l'avantage de base selon les règles du régime général pour un assuré aux âges des 1°
+      et 1° ter de L. 351-8 — l'âge d'annulation de la décote, et son abaissement pour les
+      parents de trois enfants —, l'avantage complémentaire de même, sur les seuls services
+      de R. 914-122 et les majorations de durée et pour enfants (R. 914-124) ; la loi le
+      dit aussi depuis le 30 décembre 2011 (L. 914-1-1)
+    minoration: >-
+      celle de la version decret_de_2006 (R. 914-125, rédaction de 2008), que L. 914-1-1
+      étend à la majoration « dans les mêmes conditions que pour les maîtres titulaires » ;
+      pour les parents de trois enfants, l'année retenue est celle où ils atteignent l'âge
+      de l'article 5 de la loi n° 2003-775 ou l'âge anticipé ; atteint après 2019, le
+      coefficient est celui « prévu au I de l'article L. 24 », pour L. 14 ; sans durée
+      fixée pour cette année, celle de la dernière génération fixée (R. 914-123, 4°)
+    fin_du_service: celle de la version decret_de_2006 (R. 914-127)
+    reversion: aucune (voir la version decret_de_2006)
+    limite_d_age: >-
+      celle de la loi n° 84-834 pour les maîtres à l'âge légal, de soixante-cinq ans et
+      quatre mois (nés au second semestre 1951) à soixante-sept ans (nés depuis 1956) ;
+      minorée de cinq ans pour l'âge anticipé, de soixante ans et quatre mois à soixante-
+      deux ans, à compter du 1er juillet 2016 (R. 914-128, et article 9, 3° et 4°)
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : les exemples officiels du dépôt (aucun cas du RETREP), les 37
+    fenêtres d'exemples de la base de la Cnav (aucune), la circulaire Cnav 2015/29, qui
+    résume les décrets de 2011 et 2012 sans chiffrer d'avantage ; les circulaires
+    d'académie de Normandie, Paris et Nice, refusées par leurs serveurs (403 et 503).
+- id: decret_de_2012
+  statut: lue
+  nee_de: JORFTEXT000026348423
+  textes:
+  - id: JORFTEXT000026348423
+    article: décret n° 2012-1023 du 4 septembre 2012, notice
+    publie_le: 2012-09-06
+    citation: "Entrée en vigueur : le texte entre en vigueur le lendemain de sa publication. […] Ainsi, les paliers de montée en charge de la réforme passent de quatre mois prévus initialement à cinq mois par génération."
+    lu_le: 2026-11-24
+  - id: JORFARTI000026348441
+    article: décret n° 2012-1023, article 2 (article 9 du décret n° 2011-1316)
+    publie_le: 2012-09-06
+    citation: "2° L'âge d'ouverture des droits aux avantages temporaires de retraite des maîtres des établissements d'enseignement privés sous contrat prévu au 1° de l'article R. 914-123 du code de l'éducation, fixé en application des dispositions de l'article L. 161-17-2 du code de la sécurité sociale, évolue dans les conditions fixées par le décret prévu au deuxième alinéa de cet article"
+    lu_le: 2026-11-24
+  - id: JORFARTI000026348437
+    article: décret n° 2012-1023, article 1er (article 8 du décret n° 2011-1316)
+    publie_le: 2012-09-06
+    citation: "La durée de services, prévue au 1° de l'article R. 914-123 du code de l'éducation, des maîtres des établissements d'enseignement privés sous contrat rémunérés à l'échelle indiciaire des instituteurs titulaires de l'enseignement public évolue dans les conditions fixées par le décret prévu au II de l'article 35 de la loi du 9 novembre 2010 susvisée."
+    lu_le: 2026-11-24
+  - id: LEGIARTI000024685069
+    article: R. 914-123, rédaction de 2011
+    en_vigueur: 2011-10-20
+    citation: "1° A l'âge mentionné à l'article L. 161-17-2 du code de la sécurité sociale et justifiant de quinze années de services"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000024685061
+    article: R. 914-121, rédaction de 2011
+    en_vigueur: 2011-10-20
+    citation: "justifiant de services énumérés à l'article R. 914-122 et dans les conditions de durée prévues à l'article R. 914-123"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000024685080
+    article: R. 914-124, rédaction de 2011, que le décret n° 2012-1023 retouche sans effet
+    en_vigueur: 2011-10-20
+    citation: "pour les assurés lorsqu'ils ont atteint les âges mentionnés aux 1° et 1° ter de l'article L. 351-8 du code de la sécurité sociale"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000020055834
+    article: R. 914-125, rédaction de 2008
+    en_vigueur: 2008-12-29
+    citation: "Le coefficient de minoration est calculé conformément aux dispositions du I de l'article L. 14 du code des pensions civiles et militaires de retraite"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000024685089
+    article: R. 914-128, rédaction de 2011
+    en_vigueur: 2011-10-20
+    citation: "I.-La limite d'âge des maîtres qui peuvent liquider les avantages temporaires de retraite à l'âge mentionné à l'article L. 161-17-2 du code de la sécurité sociale est fixée à l'âge mentionné au premier alinéa de l'article 1er de la loi n° 84-834 du 13 septembre 1984"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000024685095
+    article: R. 914-129, rédaction de 2011
+    en_vigueur: 2011-10-20
+    citation: "peuvent, sous réserve de l'intérêt du service et de leur aptitude physique, être maintenus en activité"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000020055876
+    article: R. 914-120
+    en_vigueur: 2008-12-29
+    citation: "Ces maîtres doivent, au moment où ils demandent la liquidation d'avantages temporaires de retraite, être titulaires d'un contrat ou d'un agrément accordé en application du présent chapitre."
+    lu_le: 2026-11-24
+  - id: LEGIARTI000020055827
+    article: R. 914-127
+    en_vigueur: 2008-12-29
+    citation: "Lorsque les écarts entre le taux appliqué aux avantages temporaires de retraite et les taux de minoration immédiatement supérieur et inférieur sont identiques, c'est le taux de minoration immédiatement inférieur qui est pris en compte."
+    lu_le: 2026-11-24
+  - id: LEGIARTI000025058639
+    article: L. 914-1-1
+    en_vigueur: 2011-12-30
+    citation: "Les avantages temporaires de retraite sont liquidés en ne prenant en compte que les services mentionnés au 2° du présent article, augmentés des majorations de durée d'assurance prévues aux articles L. 351-4, L. 351-4-1 et L. 351-5 du code de la sécurité sociale"
+    lu_le: 2026-11-24
+  bornes:
+    liquidation.date_effet: [2012-09-07, 2023-09-01]
+  contenu:
+    renvois:
+    - {fiche: age_legal_par_generation, valeur: age, de: assure, date: liquidation.date_effet,
+       texte: JORFARTI000026348441}
+    parametres:
+      services_requis_ans: 15
+    borne: >-
+      le décret n° 2012-1023, publié au Journal officiel du 6 septembre 2012, « entre en
+      vigueur le lendemain de sa publication » ; il n'a pas d'effet rétroactif
+    ouverture: >-
+      l'âge légal de L. 161-17-2, que le renvoi lit, avec quinze années de services ; pour
+      l'échelle des instituteurs, l'âge anticipé du 1° du I de L. 24 du code des pensions
+      « évolue dans les conditions fixées par le décret prévu au II de l'article 22 » de la
+      loi n° 2010-1330, et la durée de services dans celles du décret prévu au II de son
+      article 35 : l'âge et la durée de la catégorie active des fonctionnaires, que ce
+      renvoi ne lit pas encore (voir sources.a_relire) ; sans condition d'âge, les cas de
+      la version decret_de_2011 (R. 914-123)
+    calcul: celui de la version decret_de_2011 (R. 914-124 et L. 914-1-1)
+    minoration: celle de la version decret_de_2011 (R. 914-125 et L. 914-1-1)
+    fin_du_service: celle de la version decret_de_2006 (R. 914-127)
+    reversion: aucune (voir la version decret_de_2006)
+    limite_d_age: >-
+      la limite d'âge de la loi n° 84-834, et cette limite minorée de cinq ans pour l'âge
+      anticipé, qui « évolue » selon les décrets des II des articles 28 et 31 de la loi
+      n° 2010-1330 (R. 914-128, et article 9, 3° et 4°, du décret n° 2011-1316)
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : les exemples officiels du dépôt (aucun cas du RETREP), les 37
+    fenêtres d'exemples de la base de la Cnav (aucune), l'exposé RETREP de la Cnav, qui dit
+    l'ouverture « dès l'âge de 57 ans s'ils justifient d'une durée de service effectif de
+    17 ans » sans chiffrer d'avantage ; les circulaires d'académie, refusées (403 et 503).
+- id: decret_de_2023
+  statut: lue
   nee_de: LEGIARTI000047633447
+  textes:
+  - reference: décret n° 2023-435 du 3 juin 2023, article 13, I, que LEGI rappelle en tête de chaque article qu'il modifie
+    publie_le: 2023-06-04
+    citation: "Conformément au I de l’article 13 du décret n° 2023-435 du 3 juin 2023, ces dispositions s'appliquent aux pensions prenant effet à compter du 1er septembre 2023."
+    lu_le: 2026-11-24
+  - id: LEGIARTI000047633447
+    article: R. 914-124, rédaction du décret n° 2023-435
+    publie_le: 2023-06-04
+    en_vigueur: 2023-09-01
+    citation: "1° Un avantage temporaire de retraite liquidé selon les règles suivies par le régime général de la sécurité sociale pour les assurés lorsqu'ils ont atteint les âges mentionnés aux 1° et, pour les assurés handicapés, 4° bis de l'article L. 351-8 du code de la sécurité sociale"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000047633439
+    article: R. 914-125, rédaction du décret n° 2023-435
+    en_vigueur: 2023-09-01
+    citation: "Les dispositions de l'article L. 14 bis relatives à l'âge d'annulation de la décote sont applicables."
+    lu_le: 2026-11-24
+  - id: LEGIARTI000047633431
+    article: R. 914-128, rédaction du décret n° 2023-435
+    en_vigueur: 2023-09-01
+    citation: "I.-La limite d'âge des maîtres qui peuvent liquider les avantages temporaires de retraite à l'âge mentionné à l'article L. 161-17-2 du code de la sécurité sociale est fixée à l'âge mentionné au 1 de l'article L. 556-1 du code général de la fonction publique."
+    lu_le: 2026-11-24
+  - id: LEGIARTI000047633419
+    article: R. 914-129, rédaction du décret n° 2023-435
+    en_vigueur: 2023-09-01
+    citation: "peuvent bénéficier d'une prolongation d'activité dans les conditions définies à l'article L. 556-5 du code général de la fonction publique"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000024685069
+    article: R. 914-123, rédaction de 2011
+    en_vigueur: 2011-10-20
+    citation: "1° A l'âge mentionné à l'article L. 161-17-2 du code de la sécurité sociale et justifiant de quinze années de services, ou, pour les maîtres qui justifient des durées de services prévues à l'article 35 de la loi n° 2010-1330 […], à l'âge anticipé mentionné au 1° du I de l'article L. 24 du code des pensions civiles et militaires de retraite."
+    lu_le: 2026-11-24
+  - id: LEGIARTI000024685061
+    article: R. 914-121, rédaction de 2011
+    en_vigueur: 2011-10-20
+    citation: "2° Sans condition de durée de services aux maîtres qui se trouvent dans l'incapacité permanente d'exercer leurs fonctions"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000020055876
+    article: R. 914-120
+    en_vigueur: 2008-12-29
+    citation: "Les maîtres mentionnés à l'article L. 914-1 du code de l'éducation peuvent, dans les conditions fixées ci-après, cesser leur activité et bénéficier d'avantages temporaires de retraite dès leur cessation d'activité."
+    lu_le: 2026-11-24
+  - id: LEGIARTI000020055827
+    article: R. 914-127
+    en_vigueur: 2008-12-29
+    citation: "Les avantages temporaires de retraite cessent d'être versés aux maîtres : 1° Lorsqu'ils peuvent bénéficier d'une pension de vieillesse du régime général de sécurité sociale liquidée à taux plein dans le cas où aucun coefficient de minoration n'était applicable"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000025058639
+    article: L. 914-1-1
+    en_vigueur: 2011-12-30
+    citation: "Un coefficient de minoration ou de majoration est applicable aux avantages temporaires de retraite dans les mêmes conditions que pour les maîtres titulaires de l'enseignement public."
+    lu_le: 2026-11-24
+  - reference: circulaire Cnav n° 2025-9 du 13 mars 2025, point 1.1
+    citation: "Son montant est calculé selon les règles du régime de l’Assurance retraite ou du régime des salariés agricoles et des retraites complémentaires à partir des années correspondant à la carrière d’enseignant dans un établissement sous contrat avec l’État."
+    lu_le: 2026-11-24
   bornes:
     liquidation.date_effet: [2023-09-01, null]
   contenu:
+    renvois:
+    - {fiche: age_legal_par_generation, valeur: age, de: assure, date: liquidation.date_effet,
+       texte: LEGIARTI000024685069}
+    parametres:
+      services_requis_ans: 15
+    borne: >-
+      les pensions « prenant effet à compter du 1er septembre 2023 » (décret n° 2023-435,
+      article 13, I)
+    ouverture: >-
+      celle de la version decret_de_2012 : l'âge légal, que le renvoi lit, avec quinze
+      années de services ; pour l'échelle des instituteurs, l'âge et la durée de la
+      catégorie active des fonctionnaires, que la loi n° 2023-270 relève à leur tour et que
+      ce renvoi ne lit pas encore (R. 914-123, rédaction de 2011)
     calcul: >-
-      pour les pensions qui prennent effet depuis le 1er septembre 2023, l'avantage se
-      liquide comme pour un assuré aux âges du 1° et, pour les assurés handicapés, du
-      4° bis de L. 351-8, et non plus du 1° et du 1° ter (R. 914-124)
+      l'avantage se liquide selon les règles du régime général pour un assuré à l'âge du 1°
+      de L. 351-8, ou du 4° bis pour l'assuré handicapé, et non plus du 1° ter (R. 914-124)
     minoration: >-
-      inchangée : la durée requise d'un enseignant public né la même année, et l'âge
-      d'annulation de la décote de L. 14 bis (R. 914-125)
+      celle des versions précédentes, avec l'âge d'annulation de la décote de L. 14 bis du
+      code des pensions (R. 914-125)
+    fin_du_service: celle de la version decret_de_2006 (R. 914-127)
+    reversion: aucune (voir la version decret_de_2006)
     limite_d_age: >-
-      les limites d'âge de L. 556-1 du code général de la fonction publique, 1° pour
-      l'âge légal et 2° pour l'âge anticipé ; prolongation d'activité selon L. 556-5,
-      accordée par le recteur (R. 914-128 et R. 914-129)
+      les limites d'âge du 1° de L. 556-1 du code général de la fonction publique pour
+      l'âge légal, du 2° pour l'âge anticipé ; la prolongation d'activité de L. 556-5,
+      accordée par le recteur d'académie (R. 914-128 et R. 914-129)
   exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : les exemples officiels du dépôt (aucun cas du RETREP), les 37
+    fenêtres d'exemples de la base de la Cnav (aucune), la circulaire Cnav 2025/9, dont le
+    seul exemple chiffré porte sur la pension du régime général qui suit l'avantage, non
+    sur l'avantage (voir textes_a_rattacher) ; les circulaires d'académie, refusées.
 sources:
-  lu_le: 2026-10-04
-  prochaine_relecture: 2027-10-04
-  a_relire:
-  - >-
-    Lire l'allocation temporaire de cessation d'activité de l'enseignement agricole
-    privé (décret du 17 mars 2003, visé par l'article 5 du décret n° 2006-79), jumelle
-    de ces avantages pour les maîtres de L. 813-8 du code rural, et les dispositions de
-    Polynésie française et de Nouvelle-Calédonie que L. 914-1-1 renvoie au règlement.
-  - >-
-    Chercher le nombre de bénéficiaires et un exemple chiffré : ni la Caisse des
-    dépôts, ni l'Association pour la prévoyance collective, ni le ministère n'en
-    publient dans les sources lues.
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-11-24
   lectures:
   - type: legifrance
     reference: >-
-      décret n° 80-7 du 2 janvier 1980 (LEGITEXT000006063310), articles 1er à 15, versions
-      de 1980 à 2006 dans l'index LEGI ; décret n° 2006-933 du 28 juillet 2006
-      (LEGITEXT000006054113), articles 1er à 13 ; code de l'éducation, R. 914-120 à
-      R. 914-140, toutes leurs versions de 2008 à 2025, et L. 914-1-1
-    date: 2026-10-04
+      décret n° 80-7 du 2 janvier 1980 (LEGITEXT000006063310), toutes ses rédactions de
+      1980 à 2006, et le décret n° 93-1156 du 11 octobre 1993, article 3, dans l'index LEGI
+      de la DILA
+    date: 2026-11-23
+  - type: legifrance
+    reference: >-
+      décret n° 2006-933 du 28 juillet 2006 (LEGITEXT000006054113), articles 1er à 13 ;
+      code de l'éducation, L. 914-1-1 et R. 914-120 à R. 914-140, toutes leurs rédactions de
+      2008 à 2025, dans l'index LEGI de la DILA
+    date: 2026-11-23
+  - type: jorf
+    reference: >-
+      Journal officiel : les analyses des décrets n° 80-7 (10 janvier 1980) et n° 81-234
+      (12 mars 1981) ; le décret n° 2006-933 (29 juillet 2006) ; le décret n° 2011-1316
+      (19 octobre 2011), sa notice et ses articles 2 à 6 et 8 à 10 ; le décret
+      n° 2012-1023 (6 septembre 2012), sa notice et ses articles, dans l'index JORF de la
+      DILA
+    date: 2026-11-23
   - type: legifrance
     reference: >-
       arrêté du 24 mars 1987 portant désignation de l'organisme chargé d'effectuer la
       liquidation et le paiement des avantages de retraite institués par le décret
       n° 80-7 (LEGITEXT000006057373)
-    date: 2026-10-04
+    date: 1987-03-24
+  - type: circulaire_cnav
+    reference: >-
+      base de législation de la Cnav, exposé « Allocation temporaire de retraite des
+      enseignants du privé (Retrep) », modifié le 24 octobre 2025, lu par l'API de la base
+    date: 2025-10-24
+    url: https://legislation.lassuranceretraite.fr/#/expose?file_leaf_ref=allocation_avant_retraite_allocation_temporaire_retrep_ex.aspx
+  - type: circulaire_cnav
+    reference: circulaire Cnav n° 2025-9 du 13 mars 2025, « Régime temporaire de retraite des maîtres des établissements d’enseignement privé à compter du 1er septembre 2023 »
+    date: 2025-03-13
+    url: https://legislation.lassuranceretraite.fr/Pdf/circulaire_cnav_2025_09_13032025.pdf
+  - type: circulaire_cnav
+    reference: circulaire Cnav n° 2015-29 du 5 mai 2015, « Régime temporaire de retraite des maîtres des établissements d’enseignement privé »
+    date: 2015-05-05
+    url: https://legislation.lassuranceretraite.fr/Pdf/circulaire_cnav_2015_29_05052015.pdf
+  - type: circulaire_cnav
+    reference: circulaire Cnav n° 36/87 du 6 mars 1987, rectificative du 17 mars 1987, et son annexe 1
+    date: 1987-03-06
+  - type: circulaire_cnav
+    reference: circulaire Cnav n° 62/87 du 10 juin 1987
+    date: 1987-06-10
+  - type: circulaire_cnav
+    reference: lettre ministérielle du 4 avril 2005 et diffusion d'instructions ministérielles n° 2005/8 du 23 mai 2005
+    date: 2005-05-23
+  - type: circulaire_cnav
+    reference: lettre ministérielle du 20 mars 2001, « Pension de réversion et avantage temporaire de retraite d'enseignant privé »
+    date: 2001-03-20
+  - type: autre
+    reference: réponse ministérielle à la question écrite n° 55983 de l'Assemblée nationale (12e législature)
+    date: 2005-07-05
+    url: https://www.assemblee-nationale.fr/dyn/12/questions/QANR5L12QE55983
+  - type: autre
+    reference: réponse ministérielle à la question écrite n° 65521 de l'Assemblée nationale
+    date: 2005-07-12
+    url: https://www.assemblee-nationale.fr/dyn/12/questions/QANR5L12QE65521
+  - type: autre
+    reference: réponse ministérielle à la question écrite n° 67259 de l'Assemblée nationale
+    date: 2006-06-13
+    url: https://www.assemblee-nationale.fr/dyn/12/questions/QANR5L12QE67259
+  - type: autre
+    reference: réponse ministérielle à la question écrite n° 89055 de l'Assemblée nationale
+    date: 2006-08-22
+    url: https://www.assemblee-nationale.fr/dyn/12/questions/QANR5L12QE89055
+  lectures_divergentes:
+  - >-
+    Le financement : la circulaire Cnav 2025/9 (point 1.2) dit le régime « financé par des
+    cotisations salariales et patronales » ; L. 914-1-1, et avant lui les articles 7 et 9
+    du décret n° 80-7 et 7 du décret n° 2006-933, en mettent la charge « intégralement » à
+    l'État. La fiche suit la loi.
+  - >-
+    La réversion : la circulaire Cnav 2025/9 (point 1.1) dit l'allocation « constituée des
+    avantages de retraite personnelle et des avantages de réversion » ; depuis le 29 juillet
+    2006, ni le décret n° 2006-933 ni le code de l'éducation n'en prévoient. La fiche n'en
+    donne pas après cette date, et la question est à relire.
+  - >-
+    L'âge : l'exposé RETREP de la Cnav ouvre le droit « dès l'âge de 57 ans s'ils
+    justifient d'une durée de service effectif de 17 ans » ; c'est l'âge anticipé de la
+    catégorie active, que dix-sept années sur l'échelle des instituteurs ouvrent, pour les
+    générations qui l'atteignent à cinquante-sept ans. Les autres maîtres partent à l'âge
+    légal avec quinze années de services (R. 914-123).
+  a_relire:
+  - >-
+    Le sens de « sur la base de 160 trimestres » (réponses ministérielles de 2005 et 2006) :
+    la fiche y lit la durée de proratisation de l'avantage de base, 160 trimestres au lieu
+    de celle de la génération. Ce que la caisse a fait après le 29 juillet 2006, et avant
+    2005 pour les générations de 1944 à 1948, n'est dans aucune source lue ; seule la
+    lettre ministérielle du 4 avril 2005 dit des avantages de 2004 qu'ils ont été
+    « calculé[s] sur la base d'une durée de proratisation de 160 trimestres » pour les
+    maîtres nés depuis 1949.
+  - >-
+    Le salaire de référence de l'avantage : « les règles suivies par le régime général »
+    ne disent pas si le salaire annuel moyen se prend sur toute la carrière au régime
+    général ou sur les seules années d'enseignement ; la circulaire Cnav 2025/9 dit le
+    montant calculé « à partir des années correspondant à la carrière d’enseignant ». La
+    pratique de l'Association pour la prévoyance collective reste à confirmer.
+  - >-
+    La réversion de l'avantage après le 29 juillet 2006, que la circulaire Cnav 2025/9 nomme
+    et qu'aucun texte lu ne prévoit.
+  - >-
+    Les services militaires (article 3 du décret n° 2006-933) et « les périodes accomplies
+    au titre du service national actif » (L. 914-1-1) : la même chose, ou non.
+  - >-
+    L'échelle des instituteurs depuis le 7 septembre 2012 : son âge et sa durée de services
+    suivent ceux de la catégorie active des fonctionnaires (décret n° 2012-1023, articles
+    1er et 2), que la fiche categorie_active_super_active ne porte pas encore en versions ;
+    le renvoi s'y posera quand elle les portera.
+  - >-
+    La date du 1er juillet 2011 : elle se lit dans la notice et dans les tableaux des
+    articles 8 et 9 du décret n° 2011-1316 ; l'article qui la fixe, parmi les articles 1er,
+    7, 11 et 12 que l'index JORF n'a pas rendus, est à lire au fac-similé.
+textes_sans_effet:
+- id: LEGIARTI000022345353
+  article: R. 914-122, rédaction du 8 mai 2010
+  en_vigueur: 2010-05-08
+  citation: "L. 813-8 du code rural et de la pêche maritime"
+  lu_le: 2026-11-24
+  motif: >-
+    le code rural devient « code rural et de la pêche maritime » ; les services comptés
+    restent ceux de la rédaction de 2008, mot pour mot
+- id: LEGIARTI000026354375
+  article: R. 914-124, rédaction du décret n° 2012-1023 (article 4)
+  en_vigueur: 2012-09-07
+  citation: "1° Au premier alinéa, après les mots : « 1° et 1° ter de l'article L. 351-8 », sont insérés les mots : « du code de la sécurité sociale » ; 2° Au 2°, sont insérés après les mots : « 1° et 1° ter » les mots : « de l'article L. 351-8 »."
+  lu_le: 2026-11-24
+  motif: >-
+    deux références complétées, « du code de la sécurité sociale » et « de l'article
+    L. 351-8 », qui désignaient déjà ces articles ; le calcul de la rédaction de 2011 reste
+    entier
+- id: LEGIARTI000030743657
+  article: R. 914-130, rédaction du 14 juin 2015
+  en_vigueur: 2015-06-14
+  citation: "le revenu de remplacement mentionné à l'article L. 5421-1 du code du travail"
+  lu_le: 2026-11-24
+  motif: >-
+    L. 351-2 du code du travail renuméroté L. 5421-1 par la recodification de ce code ; le
+    revenu de remplacement que l'avantage ne cumule pas reste le même
+- id: LEGIARTI000041435366
+  article: R. 914-128, rédaction du 1er janvier 2020
+  en_vigueur: 2020-01-01
+  citation: "Cette autorisation est accordée par le recteur d'académie."
+  lu_le: 2026-11-24
+  motif: >-
+    « le recteur » devient « le recteur d'académie » ; les limites d'âge de la rédaction de
+    2011 restent entières
+- id: LEGIARTI000041435351
+  article: R. 914-129, rédaction du 1er janvier 2020
+  en_vigueur: 2020-01-01
+  citation: "L'autorisation de prolongation d'activité est accordée par le recteur d'académie."
+  lu_le: 2026-11-24
+  motif: >-
+    « le recteur » devient « le recteur d'académie » ; la prolongation d'activité de la
+    rédaction de 2011 reste entière
+- id: LEGIARTI000045351224
+  article: R. 914-121, rédaction du 14 mars 2022
+  en_vigueur: 2022-03-14
+  citation: "sous réserve que celle-ci ait été constatée par le conseil médical compétent à l'égard des fonctionnaires de l'Etat"
+  lu_le: 2026-11-24
+  motif: >-
+    « la commission de réforme compétente » devient « le conseil médical compétent », qui
+    la remplace pour les fonctionnaires ; le droit sans condition de durée reste entier
 textes_a_rattacher:
 - reference: >-
     R. 914-133 à R. 914-136 du code de l'éducation : avantages temporaires et rente
@@ -265,12 +1089,94 @@ textes_a_rattacher:
     R. 914-138 à R. 914-140 : le régime additionnel se liquide aussi à la date d'un
     avantage temporaire de retraite, sur une fraction des avantages perçus
   change: la date d'effet de la pension du régime additionnel, déjà calculé par le dépôt
+- reference: >-
+    lettre ministérielle du 12 juillet 1994 (diffusion d'instructions ministérielles
+    n° 8/94 du 8 août 1994), citée par la diffusion n° 2005/8 du 23 mai 2005
+  citation: "une lettre ministérielle du 12 juillet 1994 a permis la neutralisation des mesures d'allongement de la période de référence pour le calcul du salaire annuel moyen des retraites attribuées aux enseignants ayant cessé leur activité avant le 1er janvier 1994"
+  lu_le: 2026-11-24
+  change: >-
+    la pension du régime général qui suit un avantage pris avant le 1er janvier 1994 : son
+    salaire annuel moyen « reste calculé sur 10 ans », quelle que soit la date de sortie
+    du dispositif (diffusion 2005/8, synthèse)
+- reference: >-
+    lettre ministérielle du 4 avril 2005 et diffusion d'instructions ministérielles
+    n° 2005/8 du 23 mai 2005
+  citation: "je vous demande de neutraliser les nouvelles mesures relatives à l'allongement de la durée de référence prise en compte dans le calcul de la pension de vieillesse du régime général. Seuls peuvent toutefois bénéficier de cette tolérance les enseignants bénéficiaires du RETREP ou du REGREPT et les enseignants de l'enseignement agricole privé bénéficiaires de l'allocation temporaire de cessation d'activité dont l'avantage temporaire a pris effet avant le 1er janvier 2004."
+  lu_le: 2026-11-24
+  change: >-
+    la pension du régime général qui suit l'avantage, selon sa date d'effet : en 150èmes
+    avant le 1er janvier 2004 ; en 160èmes pour un avantage de 2004 d'un maître né depuis
+    1949 ; à la durée de droit commun de sa génération depuis le 1er janvier 2005. Ces
+    exceptions au calcul du régime général se choisissent à la date d'effet de l'avantage,
+    et se couperont en versions à cette date, avec le 1er janvier 1994 et le 1er janvier
+    2004
+- reference: >-
+    lettre ministérielle du 24 juin 2024, citée par la circulaire Cnav n° 2025-9 du 13 mars
+    2025, point 2
+  citation: "Pour ne pas pénaliser les intéressés, la lettre ministérielle du 24 juin 2024 prévoit de neutraliser la mesure d’allongement de la durée d’assurance requise pour l’obtention du taux maximum de 50% (deuxième alinéa de l’article L.351-1 CSS), en ce qui concerne les enseignants bénéficiaires du RETREP ou de l’ATCA dont l’avantage temporaire a pris effet avant le 1er septembre 2023."
+  lu_le: 2026-11-24
+  change: >-
+    la pension du régime général d'un maître né depuis le 1er septembre 1961 dont l'avantage
+    a pris effet avant le 1er septembre 2023 : la durée requise et la durée de
+    proratisation d'avant la loi n° 2023-270. Exemple de la circulaire : un enseignant né
+    en octobre 1961, avantage en juin 2022 avec 168 trimestres, a sa pension au 1er février
+    2024 au taux de 50 % et en 168/168èmes, au lieu de 48,75 % et 168/169èmes
+- reference: lettre ministérielle du 20 mars 2001, « Pension de réversion et avantage temporaire de retraite d'enseignant privé »
+  citation: "les revenus perçus au titre de cette forme particulière de préretraite doivent être pris en compte pour l'appréciation des conditions de ressources à remplir par les intéressés pour l'obtention d'une pension de réversion du régime général. Ces revenus ne doivent donc pas être assimilés à un avantage personnel de vieillesse pour l'application des règles de cumul entre droit propre et dérivé."
+  lu_le: 2026-11-24
+  change: la réversion du régime général servie au conjoint survivant qui touche lui-même l'avantage
+- reference: >-
+    lettre ministérielle du 19 avril 2010 (diffusion d'instructions ministérielles n° 2010-5
+    du 23 novembre 2010), citée par la circulaire Cnav n° 2025-9, point 3.1
+  citation: "la lettre ministérielle du 19 avril 2010 (diffusion des instructions ministérielles n°2010-5 du 23 novembre 2010) permet de retenir, pour le calcul de la retraite du régime de l’Assurance retraite, les périodes pendant lesquelles les maîtres du privé ont bénéficié"
+  lu_le: 2026-11-24
+  change: >-
+    les trimestres assimilés du régime général pour la maladie, l'invalidité temporaire et
+    l'avantage temporaire servi pour invalidité, versés après le 31 août 2005, quand ces
+    risques passent au régime de la fonction publique
+- reference: >-
+    lettre ministérielle du 29 avril 2013 (diffusion d'instructions ministérielles n° 2013-5
+    du 27 juin 2013), citée par la circulaire Cnav n° 2025-9, point 3.2
+  citation: "Lorsqu’un assuré est titulaire d’un avantage temporaire versé pour cause d’invalidité, il y a lieu de considérer les conditions d’inaptitude remplies de plein droit sans nouvel examen médical"
+  lu_le: 2026-11-24
+  change: la retraite pour inaptitude au travail du régime général, ouverte de plein droit au titulaire d'un avantage pour invalidité
+textes_a_relire:
+- reference: décret n° 80-7 du 2 janvier 1980, articles 1er à 12 dans leur rédaction initiale, Journal officiel du 10 janvier 1980
+  question: >-
+    le calcul, la condition de services et l'article 12, que les articles 13 et 14
+    écartent, dans leur rédaction de 1980, que LEGI ne porte pas : la version
+    decret_de_1980 les suppose
+- reference: décret n° 81-234 du 9 mars 1981, Journal officiel du 12 mars 1981
+  question: >-
+    la rédaction de 1981 des articles 2 et 4 du décret n° 80-7, que LEGI ne porte qu'à
+    partir de 1993 ; l'alinéa 3 qu'il ajoute à l'article 2 est-il celui des femmes et des
+    mères de famille, sans condition d'âge ?
+- reference: décret n° 85-586 du 7 juin 1985, que citent les circulaires Cnav 36/87 (annexe 1) et 2015/29, absent des index de la DILA
+  question: >-
+    ce qu'il modifie du décret n° 80-7 ; les rédactions des articles 3, 6, 7 et 10 que LEGI
+    date du 1er septembre 1982 en viennent-elles ?
+- reference: décret n° 2011-1316 du 17 octobre 2011, articles 1er, 7, 11 et 12, Journal officiel du 19 octobre 2011
+  question: >-
+    l'article qui fait produire au décret ses effets au 1er juillet 2011, et les
+    dispositions transitoires
+- reference: arrêtés des 4 avril 1980, 5 janvier 1981 et 30 janvier 1984 (circulaire Cnav 36/87, annexe 1)
+  question: les modalités d'application des articles 5 à 9 du décret n° 80-7, dont la liquidation de l'avantage
 historique:
 - >-
   2026-10-04 — née avec l'action 145 : un régime que l'inventaire ne nommait pas,
   documenté de ses quatre textes successifs sans être modélisé.
+- >-
+  2026-11-24 — récrite au format de la note de décision 0009 (action 191) : neuf versions
+  datées au jour de leur texte, au lieu de six ; la mise en place commence le 1er janvier
+  1980, et non le 10 ; le décret n° 81-234, en vigueur le 1er janvier 1981, la pratique
+  de la caisse du 1er janvier 2005 et le décret n° 2012-1023, en vigueur le 7 septembre
+  2012, ont chacun leur version ; les âges de 2011 partent du 1er juillet 2011 ; la
+  codification de 2008 ne coupe pas, et six retouches de mots sont déclarées sans effet.
 effet: >-
   Tous les maîtres et documentalistes du privé sous contrat qui partent aux âges des
-  enseignants publics : ceux qui avaient quinze ans d'échelle d'instituteur partaient à
-  cinquante-cinq ans jusqu'en 2011, quand le modèle les fait attendre l'âge du régime
-  général. Ni l'effectif ni la dépense ne sont dans les sources lues.
+  enseignants publics : ceux de l'échelle des instituteurs partaient à cinquante-cinq ans
+  jusqu'en 2011, puis à l'âge anticipé de la catégorie active, porté à cinquante-sept ans,
+  avec dix-sept années de services depuis 2016, quand le modèle les fait attendre l'âge
+  du régime général. La lettre ministérielle du
+  4 avril 2005 compte 11 500 personnes « en cessation définitive d'activité » dans ces
+  dispositifs ; ni l'effectif d'aujourd'hui ni la dépense ne sont dans les sources lues.

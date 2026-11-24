@@ -1,0 +1,31 @@
+date: "2026-11-24"
+session: "action 191 : la fiche du RETREP au format de la note 0009, préparée hors de main"
+consulte: >-
+  L'index LEGI de la DILA (à jour au 23 novembre 2026) : le décret n° 80-7 du
+  2 janvier 1980 dans toutes ses rédactions, l'article 3 du décret n° 93-1156,
+  le décret n° 2006-933, L. 914-1-1 et R. 914-120 à R. 914-140 du code de
+  l'éducation de 2008 à 2025. L'index JORF : les analyses des décrets n° 80-7
+  et n° 81-234, les décrets n° 2011-1316 et n° 2012-1023, leurs notices et
+  leurs articles. La base de législation de la Cnav, par son API : l'exposé
+  RETREP, les circulaires 36/87, 62/87, 2015/29 et 2025/9, les lettres
+  ministérielles de 1994, 2001, 2005, 2010, 2013 et 2024. Les réponses
+  ministérielles aux questions écrites n° 55983, 65521, 67259 et 89055 de
+  l'Assemblée nationale.
+trouve: >-
+  La fiche retrep_avantages_temporaires passe de six versions à neuf, bornées
+  au jour de leur texte : le régime commence le 1er janvier 1980 (articles 13
+  et 14 du décret n° 80-7) ; le décret n° 81-234 vaut du 1er janvier 1981 ;
+  le ministère fait liquider l'avantage sur 160 trimestres depuis le
+  1er janvier 2005 ; les âges du décret n° 2011-1316 valent depuis le
+  1er juillet 2011, par quatre mois par génération jusqu'au décret
+  n° 2012-1023, en vigueur le 7 septembre 2012. Six retouches de mots sont
+  sans effet. Aucun compteur ne bouge. Le patch attend son intégration, après
+  l'étape 7. Détail : docs/feuille_de_route/191/2026-11-24-retrep.md.
+reste: >-
+  Les textes absents des index, à lire au fac-similé : le Journal officiel du
+  10 janvier 1980 et celui du 12 mars 1981, le décret n° 85-586 du 7 juin
+  1985, les articles 1er, 7, 11 et 12 du décret n° 2011-1316, les arrêtés des
+  4 avril 1980, 5 janvier 1981 et 30 janvier 1984. Le sens des 160 trimestres,
+  le salaire de référence de l'avantage et sa réversion depuis 2006, que la
+  circulaire Cnav 2025/9 nomme sans texte. Aucun exemple chiffré publié. La
+  relecture sur Fable 5.2 avant publication.
