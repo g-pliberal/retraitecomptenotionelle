@@ -297,6 +297,101 @@ carpv_complementaire:
     # comme le CSV le fait déjà pour 2016 à 2023.
     2024: [75104, 100140]
 
+cavom_complementaire:
+  reference: classe spéciale (deux points jusqu'en 2012, dix-huit ensuite)
+  epoques:
+  # Décret n° 79-265, article 2, version du 24 juin 1980 (LEGIARTI000006770098),
+  # que le décret n° 80-448 du 17 juin 1980 récrit (notice JORFTEXT000000883150 :
+  # « FIXATION A COMPTER DU 01-01-1980 DES MONTANTS ANNUELS DES COTISATIONS ») :
+  # « six classes de cotisations », la classe spéciale à 2 points, A à 4, B à 8,
+  # C à 14, D à 20 et E à 28 ; « Les montants des cotisations des classes A, B,
+  # C, D et E sont respectivement égaux à 2, 4, 7, 10 et 14 fois le montant de
+  # la cotisation de la classe spéciale » ; les classes D et E ne deviennent
+  # obligatoires « qu'à compter du 1er janvier 1981 pour la classe D et du 1er
+  # janvier 1982 pour la classe E » : jusque-là, la classe la plus haute que
+  # l'on doive est la dernière obligatoire. La rédaction de 1979 n'est qu'au
+  # fac-similé du Journal officiel du 4 avril 1979 (JORFTEXT000000337677), non
+  # lu : 1979 prend la grille de 1980. L'option pour la classe supérieure n'est
+  # pas servie, comme à la Cipav et à la CAVEC.
+  - {debut: 1979, fin: 1980, multiples: [1, 2, 4, 7]}
+  - {debut: 1981, fin: 1981, multiples: [1, 2, 4, 7, 10]}
+  - {debut: 1982, fin: 1986, multiples: [1, 2, 4, 7, 10, 14]}
+  # Version du 13 mars 1987 (LEGIARTI000006770099), décret n° 87-167 du 9 mars
+  # 1987 (notice JORFTEXT000000687331 : « SUPPRESSION DE LA CLASSE A ET
+  # CREATION D'UNE CLASSE F DE COTISATION MAXIMALE ») : la classe F, à 40
+  # points, vaut 20 fois la classe spéciale et n'est obligatoire que « du 1er
+  # janvier 1988 ». Version du 1er janvier 2013 (LEGIARTI000026892955), décret
+  # n° 2012-1522 (« pour les cotisations dues à compter du 1er janvier 2013 ») :
+  # 18, 72, 126, 180, 252 et 360 points, aux mêmes multiples.
+  - {debut: 1987, fin: 1987, multiples: [1, 4, 7, 10, 14]}
+  - {debut: 1988, fin: 2015, multiples: [1, 4, 7, 10, 14, 20]}
+  # La classe spéciale de chaque exercice, au décret annuel. Ceux de 1982, de
+  # 1984 et de 1985 chiffrent les six classes, chacune le multiple de
+  # l'article 2 (1982 : 1 000, 2 000, 4 000, 7 000, 10 000 et 14 000 F). Ceux
+  # de 1982 et de 1989 ne sont dans les index que par leur titre ou leur
+  # sommaire : lus au fac-similé du Journal officiel (4 août 1982, p. 2495 ;
+  # 17 mai 1989, p. 6207), dans les Téléchargements du propriétaire, le 24
+  # novembre 2026. Celui de 1991 est rangé dans l'index JORF sous le « Décret
+  # du 3 septembre 1991 portant délégation de signature » (voir la Cipav).
+  # Ceux de 1979 (n° 79-329, JO du 28 avril 1979), 1980 (n° 80-448, JO du 24
+  # juin 1980), 1981 (n° 81-756, JO du 6 août 1981) et 1983 (n° 83-600, JO du
+  # 8 juillet 1983) ne sont qu'au fac-similé, non lu : 1983 prend 1982 ramené,
+  # 1979 à 1981 le montant de 1982 ramené.
+  montants:
+      1982: {montant: 1000, monnaie: FRF, texte: JORFTEXT000000313497, decret: "n° 82-675, art. 1er, au fac-similé"}
+      1984: {montant: 1144, monnaie: FRF, texte: LEGIARTI000006767449, decret: "n° 84-445, art. 1"}
+      1985: {montant: 1224, monnaie: FRF, texte: LEGIARTI000006768795, decret: "n° 85-1090, art. 1"}
+      1986: {montant: 1286, monnaie: FRF, texte: LEGIARTI000006769506, decret: "n° 86-1022, art. 1"}
+      1987: {montant: 1326, monnaie: FRF, texte: LEGIARTI000006769918, decret: "n° 87-296, art. 1"}
+      1988: {montant: 1372, monnaie: FRF, texte: LEGIARTI000006770752, decret: "n° 88-94, art. 1"}
+      1989: {montant: 1420, monnaie: FRF, texte: JORFTEXT000000522924, decret: "n° 89-313, art. 1er, au fac-similé"}
+      1990: {montant: 1450, monnaie: FRF, texte: LEGIARTI000006774899, decret: "n° 90-311, art. 1"}
+      1991: {montant: 1516, monnaie: FRF, texte: JORFARTI000001183737, decret: "n° 91-864, art. 1"}
+      1992: {montant: 1568, monnaie: FRF, texte: LEGIARTI000006776246, decret: "n° 92-326, art. 1"}
+      1993: {montant: 1568, monnaie: FRF, texte: LEGIARTI000006930455, decret: "n° 93-646, art. 1"}
+      1994: {montant: 1568, monnaie: FRF, texte: LEGIARTI000006777592, decret: "du 6 juillet 1994, art. 1"}
+      1995: {montant: 1568, monnaie: FRF, texte: LEGIARTI000006778334, decret: "n° 95-517, art. 1"}
+      1996: {montant: 1600, monnaie: FRF, texte: LEGIARTI000006771372, decret: "n° 96-1003, art. 1"}
+      1997: {montant: 1628, monnaie: FRF, texte: LEGIARTI000006771809, decret: "n° 97-830, art. 4"}
+      1998: {montant: 1652, monnaie: FRF, texte: LEGIARTI000006772562, decret: "n° 98-599, art. 4"}
+      1999: {montant: 1680, monnaie: FRF, texte: LEGIARTI000006779463, decret: "n° 99-959, art. 4"}
+      2000: {montant: 1718, monnaie: FRF, texte: LEGIARTI000006779649, decret: "n° 2000-1082, art. 4"}
+      2001: {montant: 1770, monnaie: FRF, texte: LEGIARTI000006780641, decret: "n° 2001-1182, art. 4"}
+      2002: {montant: 284, texte: LEGIARTI000006216022, decret: "n° 2002-1525, art. 4"}
+      2003: {montant: 304, texte: LEGIARTI000006226335, decret: "n° 2003-1214, art. 4"}
+      2004: {montant: 320, texte: LEGIARTI000006235225, decret: "n° 2004-1095, art. 1"}
+      2005: {montant: 336, texte: LEGIARTI000006248064, decret: "n° 2005-1683, art. 1"}
+      2006: {montant: 354, texte: LEGIARTI000006257601, decret: "n° 2006-1579, art. 1"}
+      2007: {montant: 372, texte: LEGIARTI000006268615, decret: "n° 2007-1437, art. 1"}
+      2008: {montant: 394, texte: LEGIARTI000019908651, decret: "n° 2008-1303, art. 1"}
+      2009: {montant: 420, texte: LEGIARTI000021537812, decret: "n° 2009-1635, art. 1"}
+      2010: {montant: 574, texte: LEGIARTI000022942424, decret: "n° 2010-1253"}
+      2011: {montant: 588, texte: LEGIARTI000024193768, decret: "n° 2011-674, art. 1"}
+      2012: {montant: 620, texte: LEGIARTI000025691651, decret: "n° 2012-478, art. 1"}
+      2013: {montant: 630, texte: LEGIARTI000028255086, decret: "n° 2013-1081, art. 1"}
+      2014: {montant: 674, texte: LEGIARTI000029994686, decret: "n° 2014-1639, art. 1"}
+      2015: {montant: 694, texte: LEGIARTI000031845891, decret: "n° 2015-1802, art. 1"}
+  bornes:
+    # Aucun texte publié ne les porte : l'article 2 les renvoie aux statuts,
+    # approuvés par l'arrêté du 11 avril 1979 et modifiés au Bulletin officiel,
+    # que ni l'index ni la caisse ne publient ; l'arrêté du 7 octobre 2014
+    # (JORFARTI000029830483) n'en approuve que les points. La seule grille
+    # trouvée est celle d'un mémoire de l'Institut des actuaires sur le
+    # transfert des avoués (« Système de cotisation du régime complémentaire
+    # de la CAVOM en 2012 », figure n° 9,
+    # institutdesactuaires.com/docs/mem/ec629c0c824c60802d6b1e340a1c7792.pdf) :
+    # spéciale « 0 à 36 000€ », B jusqu'à 46 000, C 59 000, D 67 000, E
+    # 76 000, F « 76 001€ et + ». Ses montants sont ceux du décret de 2014
+    # (674 €, puis 2 696, 4 718, 6 740, 9 436 et 13 480 €) et ses points ceux
+    # d'avant 2013 (2 à 40) : son « 2012 » peut être l'année du revenu, deux
+    # ans avant l'exercice, ou une erreur. Les bornes sont prises pour
+    # l'exercice de 2014, celui des montants ; prises pour 2012, elles
+    # monteraient de 3,2 % chaque année (37 548 / 36 372). Les autres exercices les
+    # prennent ramenées au plafond, rang pour rang, comme à la Cipav. Le
+    # revenu qui range l'assuré est celui de l'exercice : les statuts, qui
+    # désignent l'année, ne sont pas lus (aucune ligne au bloc `regles`).
+    2014: [36000, 46000, 59000, 67000, 76000]
+
 # L'ANNÉE DE REVENU ET LA CLASSE DE DÉBUT D'ACTIVITÉ
 # ---------------------------------------------------
 # `annee_de_revenu` : l'exercice range l'assuré sur le revenu de l'année
