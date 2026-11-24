@@ -1,13 +1,15 @@
 schema_version: 1
 id: cavom_assiette_2016
 intitule: >-
-  Depuis 2016, la cotisation au régime complémentaire de la CAVOM est de 12,5 %
-  du revenu professionnel dans la limite de huit plafonds de la Sécurité sociale,
-  que le décret n° 2015-1875 (article 3, II) fait appeler « dans la limite d'un
-  plafond égal à » quatre plafonds en 2016, cinq en 2017, six en 2018 et sept en
-  2019 ; l'assiette ne peut être inférieure au quart du plafond, puis à 19 % depuis
-  le 1er janvier 2019 ; avant 2016, des classes de cotisation, que le modèle remplace
-  par la règle de 2016.
+  De 1979 à 2015, le régime complémentaire de la CAVOM appelle la cotisation d'une
+  classe : six classes, de deux à quarante points jusqu'en 2012 et de dix-huit à 360
+  points ensuite, chacune un multiple de la classe spéciale, dont le décret de chaque
+  année fixe le montant, et où le revenu range l'assuré dans les conditions des statuts.
+  Depuis 2016, la cotisation est de 12,5 % du revenu professionnel dans la limite de huit
+  plafonds de la Sécurité sociale, que le décret n° 2015-1875 (article 3, II) fait
+  appeler « dans la limite d'un plafond égal à » quatre plafonds en 2016, cinq en 2017,
+  six en 2018 et sept en 2019 ; l'assiette ne peut être inférieure au quart du plafond,
+  puis à 19 % depuis le 1er janvier 2019.
 domaine: cotisations
 regimes: [cavom_complementaire]
 etape: acquerir_les_droits
@@ -18,40 +20,385 @@ lit:
   l'année du revenu professionnel, qui choisit la rédaction de l'article 2 du décret
   n° 79-265 et le plafond de la Sécurité sociale du 1er janvier de cette année
 - le revenu professionnel de l'année, défini à l'article L. 131-6
+- >-
+  de 1979 à 2015, le revenu de l'exercice, qui range l'officier ministériel dans sa
+  classe, et le plafond de la Sécurité sociale, qui ramène les bornes et les montants
+  des exercices dont le texte n'est pas lu (`classes_cotisation_epoques.yaml`)
 - la part de l'année où l'officier ministériel exerce, qui proratise la cotisation
 ecrit:
 - >-
-  la cotisation de l'année au régime complémentaire, 12,5 % de l'assiette bornée
-  entre le minimum et le plafond, que `acquerir` change en points au scénario 1 et
-  que le compte notionnel porte (`ConstructeurCompte._cotisation_ligne`)
+  la cotisation de l'année au régime complémentaire : de 1979 à 2015, le montant de sa
+  classe (`ConstructeurCompte._cotisation_par_classes`) ; depuis 2016, 12,5 % de
+  l'assiette bornée entre le minimum et le plafond ; que `acquerir` change en points au
+  scénario 1 et que le compte notionnel porte (`ConstructeurCompte._cotisation_ligne`)
 dates_qui_decident:
 - revenu.annee
 versions:
-- id: classes_d_avant_2016
+- id: avant_1979
   statut: supposee
   hypothese: >-
-    de 1979 à 2015, la cotisation est celle d'une classe : « Le régime d'assurance
-    vieillesse complémentaire institué par l'article 1er comporte six classes de
-    cotisations : - la classe spéciale portant attribution de 18 points de retraite
-    [...] La cotisation due par chaque assujetti est celle de la classe à laquelle
-    correspond, dans les conditions fixées par les statuts prévus à l'article 5 du
-    présent décret, son revenu d'activité » (décret n° 79-265, article 2, rédaction du
-    1er janvier 2013, LEGIARTI000026892955) ; les bornes de revenu des classes sont aux
-    statuts, hors de l'index, et le montant de la classe spéciale au décret de chaque
-    année. Le modèle y projette la règle de 2016, 12,5 % jusqu'à huit plafonds, au
-    niveau `estimee`, sans minimum
+    avant 1979, les huissiers cotisent au régime complémentaire du décret n° 53-1183 du 30
+    novembre 1953, les autres officiers ministériels, officiers publics et compagnies
+    judiciaires à celui du décret n° 55-1020 du 28 juillet 1955, l'un et l'autre par
+    classes de cotisations (article 2, selon les notices de l'index JORF) ; leur texte
+    n'est qu'au fac-similé du Journal officiel, non lu. Le modèle ne leur donne aucune
+    période : les années d'exercice d'avant 1979 ne cotisent pas au complémentaire
   fiabilite: >-
-    faible : la cotisation et les points de chaque année, que les classes donnaient et
-    que le modèle ne reconstitue pas
+    faible : ni l'un ni l'autre régime n'est lu, et le modèle n'en sert aucun droit
+  textes:
+  - id: JORFTEXT000000507983
+    article: >-
+      décret n° 53-1183 du 30 novembre 1953, au seul fac-similé du Journal officiel du 3
+      décembre 1953
+    publie_le: 1953-12-03
+    citation: >-
+      notice de l'index JORF : « Article 1er : institution d'une cotisation
+      supplémentaire, article 2 : institution de classes de cotisations, [...] Texte
+      totalement abrogé (article 7 du décret n° 79-265 du 27 mars 1979). »
+  - id: JORFTEXT000000493647
+    article: >-
+      décret n° 55-1020 du 28 juillet 1955, au seul fac-similé du Journal officiel du 3 août
+      1955
+    publie_le: 1955-08-03
+    citation: >-
+      notice de l'index JORF : « article 2 : institution de classes de cotisations, [...]
+      article 4 : exonération de cotisation, [...] Texte totalement abrogé (article 7 du
+      décret n° 79-265 du 27 mars 1979). »
+  nee_de: JORFTEXT000000507983
   bornes:
-    revenu.annee: [null, 2016-01-01]
+    revenu.annee: [null, 1979-01-01]
   contenu:
-    parametres:
-      assiette: plafonnee_8_pass
-      taux_cotisation_retraite: 0.125
-    droit: 12,5 % du revenu jusqu'à huit plafonds, la règle de 2016, présumée
-    conditions: aucune
+    droit: >-
+      deux régimes complémentaires par classes, celui des huissiers (1953) et celui des
+      officiers ministériels, officiers publics et compagnies judiciaires (1955), que le
+      régime de 1979 remplace et dont il reprend les droits
+    conditions: >-
+      le modèle n'en sert aucun : la fiche du régime n'a pas de période avant 1979
+      (approximations)
   exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : aucun exemple officiel de la CAVOM au dépôt
+    (tests/temoins/exemples_officiels.yaml) ; l'index JORF n'a des deux décrets que leur
+    notice, et du décret n° 60-369 du 9 avril 1960, qui modifie l'article 2 du second, que
+    son titre
+- id: regime_de_1979
+  statut: supposee
+  hypothese: >-
+    le régime complémentaire naît le 1er janvier 1979 (article 1er) ; la rédaction
+    d'origine de l'article 2, qui en fixait les classes, n'est qu'au fac-similé du Journal
+    officiel du 4 avril 1979, absent des index du dépôt et des Téléchargements du
+    propriétaire, comme le décret n° 79-329 du 19 avril 1979, dont l'index ne donne que la
+    notice. Le modèle prête à 1979 les classes que la rédaction du 24 juin 1980 rend
+    obligatoires en 1980 — spéciale, A, B et C —, la classe spéciale de 1982 ramenée au
+    rapport des plafonds, les bornes de revenu de 2014 ramenées de même, et le revenu de
+    l'année
+  fiabilite: >-
+    faible : ni les classes, ni leurs montants, ni les bornes de revenu de 1979 ne sont lus
+  textes:
+  - id: LEGIARTI000006770097
+    article: décret n° 79-265 du 27 mars 1979, article 1er
+    en_vigueur: 1979-04-04
+    citation: >-
+      « A compter du 1er janvier 1979, il est institué un régime d'assurance vieillesse
+      complémentaire obligatoire commun à toutes les personnes affiliées à la section
+      professionnelle des officiers ministériels, officiers publics et des compagnies
+      judiciaires visée à l'article 3 (3°) du décret susvisé du 19 juillet 1948. »
+  - id: LEGIARTI000006770105
+    article: décret n° 79-265, article 6
+    en_vigueur: 1979-04-04
+    citation: >-
+      « Le régime institué par le présent décret se substitue au régime d'assurance
+      vieillesse complémentaire des huissiers de justice et au régime d'assurance vieillesse
+      complémentaire des officiers ministériels, officiers publics et des compagnies
+      judiciaires institués respectivement par les décrets n° 53-1183 du 30 novembre 1953 et
+      n° 55-1020 du 28 juillet 1955 dont il reprend l'intégralité des éléments actifs et
+      passifs. »
+  - id: JORFTEXT000000337677
+    article: >-
+      décret n° 79-265 du 27 mars 1979, article 2, rédaction d'origine, au seul fac-similé
+      du Journal officiel du 4 avril 1979
+    publie_le: 1979-04-04
+  - id: JORFTEXT000000875117
+    article: >-
+      décret n° 79-329 du 19 avril 1979, article unique, au seul fac-similé du Journal
+      officiel du 28 avril 1979
+    publie_le: 1979-04-28
+    citation: >-
+      notice de l'index JORF : « ART. UNIQUE: MONTANT DES COTISATIONS PAR CLASSE. »
+  nee_de: LEGIARTI000006770097
+  bornes:
+    revenu.annee: [1979-01-01, 1980-01-01]
+  contenu:
+    droit: >-
+      un régime complémentaire obligatoire, par classes que la rédaction d'origine de
+      l'article 2 fixe, au montant du décret n° 79-329 ; il remplace les régimes des
+      huissiers (1953) et des officiers ministériels (1955), dont il reprend
+      « l'intégralité des éléments actifs et passifs »
+    conditions: >-
+      le modèle sert en 1979 la grille de 1980 (`classes_cotisation_epoques.yaml` : une,
+      deux, quatre et sept fois la classe spéciale), la classe spéciale de 1982 ramenée,
+      sur le revenu de l'année (approximations)
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt
+    (tests/temoins/exemples_officiels.yaml), qui n'en ont aucun de la CAVOM ; dans les
+    guides de la caisse de 2020, 2021 et 2023 et ses statuts de 2025, qui ne décrivent que
+    le régime proportionnel de 2016 ; aux fac-similés du Journal officiel des
+    Téléchargements du propriétaire, dont aucun n'est de 1979 avant le 11 mai
+- id: decret_80_448
+  statut: supposee
+  hypothese: >-
+    l'article 2 range l'assujetti dans sa classe « dans les conditions fixées par les
+    statuts prévus à l'article 5 », que l'arrêté du 11 avril 1979 approuve et que seul le
+    Bulletin officiel porte : ni les bornes de revenu de chaque classe, ni l'année du revenu
+    qui range l'assuré ne sont lues. Le modèle prend les bornes d'une grille de 2014,
+    ramenées au plafond, rang pour rang, et le revenu de l'année ; il ne sert pas l'option
+    pour la classe immédiatement supérieure, dont il ne connaît pas le choix
+  fiabilite: >-
+    haute pour les classes, leurs points et leurs multiples, au texte, et pour la classe
+    spéciale de 1982, 1984, 1985 et 1986 ; estimée pour celle de 1980, 1981 et 1983, ramenée
+    de 1982 ; faible pour les bornes de revenu et l'année du revenu
+  textes:
+  - id: LEGIARTI000006770098
+    article: décret n° 79-265, article 2, du 24 juin 1980 au 13 mars 1987
+    en_vigueur: 1980-06-24
+    citation: >-
+      « Le régime d'assurance vieillesse complémentaire institué par l'article 1er comporte
+      six classes de cotisations : Classe spéciale portant attribution de 2 points de
+      retraite. Classe A portant attribution de 4 points de retraite. Classe B portant
+      attribution de 8 points de retraite. Classe C portant attribution de 14 points de
+      retraite. Classe D portant attribution de 20 points de retraite. Classe E portant
+      attribution de 28 points de retraite. Les montants des cotisations des classes A, B, C,
+      D et E sont respectivement égaux à 2, 4, 7, 10 et 14 fois le montant de la cotisation
+      de la classe spéciale. La cotisation due par chaque assujetti est celle de la classe à
+      laquelle correspond, dans les conditions fixées par les statuts prévus à l'article 5
+      du présent décret, son revenu professionnel net provenant de l'activité libérale. A
+      titre transitoire, les classes D et E ne deviennent obligatoires en fonction du revenu
+      professionnel qu'à compter du 1er janvier 1981 pour la classe D et du 1er janvier 1982
+      pour la classe E. Les adhérents peuvent cependant opter, dans les conditions prévues
+      par les statuts, pour la classe immédiatement supérieure à celle qui correspond à leur
+      revenu. Le montant des cotisations est fixé par décret sur proposition du conseil
+      d'administration de la section professionnelle mentionnée à l'article 1er. »
+  - id: JORFTEXT000000883150
+    article: >-
+      décret n° 80-448 du 17 juin 1980, au seul fac-similé du Journal officiel du 24 juin
+      1980
+    publie_le: 1980-06-24
+    citation: >-
+      notice de l'index JORF : « REMPLACEMENT DE L'ART. 2 DU DECRET 79265 DU 27-03-1979:
+      CLASSES DE COTISATION. FIXATION A COMPTER DU 01-01-1980 DES MONTANTS ANNUELS DES
+      COTISATIONS. »
+  - id: JORFTEXT000000313497
+    article: >-
+      décret n° 82-675 du 2 août 1982, article 1er, au fac-similé du Journal officiel du 4
+      août 1982, p. 2495
+    publie_le: 1982-08-04
+    lu_le: 2026-11-24
+    citation: >-
+      « Pour l'année 1982, les montants annuels des cotisations du régime d'assurance
+      vieillesse complémentaire des officiers ministériels, officiers publics et des
+      compagnies judiciaires sont fixés comme suit : Classe spéciale 1 000 Classe A 2 000
+      Classe B 4 000 Classe C 7 000 Classe D 10 000 Classe E 14 000 », en francs
+  - id: LEGIARTI000006767449
+    article: décret n° 84-445 du 12 juin 1984, article 1er
+    en_vigueur: 1984-06-15
+    citation: >-
+      « [...] sont fixés comme suit : Classe spéciale 1.144 F Classe A 2.288 F Classe B
+      4.576 F Classe C 8.008 F Classe D 11.440 F Classe E 16.016 F »
+  - id: LEGIARTI000006768795
+    article: décret n° 85-1090 du 10 octobre 1985, article 1er
+    en_vigueur: 1985-10-12
+    citation: >-
+      « Classe spéciale ... 1224 F Classe A ... 2448 F Classe B ... 4896 F Classe C ...
+      8568 F Classe D ... 12240 F Classe E ... 17136 F. »
+  - id: LEGIARTI000006769506
+    article: décret n° 86-1022 du 8 septembre 1986, article 1er
+    en_vigueur: 1986-09-10
+    citation: >-
+      « Section professionnelle des officiers ministériels, officiers publics et des
+      compagnies judiciaires : Classe spéciale (classe de référence) 1 286 F »
+  nee_de: LEGIARTI000006770098
+  bornes:
+    revenu.annee: [1980-01-01, 1987-01-01]
+  contenu:
+    droit: >-
+      six classes, spéciale à 2 points, A à 4, B à 8, C à 14, D à 20 et E à 28, une, deux,
+      quatre, sept, dix et quatorze fois la classe spéciale, selon le revenu professionnel
+      net de l'activité libérale ; la classe D obligatoire en 1981, la classe E en 1982 ;
+      l'option pour la classe immédiatement supérieure ; la classe spéciale au décret de
+      chaque année, 1 000 F en 1982, 1 144 F en 1984, 1 224 F en 1985, 1 286 F en 1986
+    conditions: >-
+      le modèle sert les classes obligatoires de chaque exercice
+      (`classes_cotisation_epoques.yaml` : jusqu'à la classe C en 1980, D en 1981, E depuis
+      1982), la classe spéciale du décret, ou celle de 1982 ramenée au plafond en 1980, 1981
+      et 1983, sur le revenu de l'année et les bornes de 2014 ramenées (approximations)
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : aucun exemple officiel de la CAVOM au dépôt
+    (tests/temoins/exemples_officiels.yaml), ni dans les guides de la caisse de 2020, 2021
+    et 2023 ; les décrets de 1982, 1984 et 1985 chiffrent les six classes, chacune le
+    multiple de l'article 2 (`textes`), sans revenu ni assuré ; les fac-similés du
+    Journal officiel des Téléchargements du propriétaire de 1980, 1981 et 1983 (11 et 21
+    juin 1980, 20 août, 8 et 9 septembre 1981, 10, 17 et 27 juillet 1983) ne portent aucun
+    texte de la CAVOM
+- id: decret_87_167
+  statut: supposee
+  hypothese: >-
+    comme `decret_80_448` : les bornes de revenu et l'année du revenu, aux statuts, ne sont
+    pas lues ; le modèle prend les bornes de 2014 ramenées au plafond et le revenu de
+    l'année. La rédaction du 30 décembre 2012 (décret n° 2012-1485), en vigueur deux jours,
+    range l'assuré sur « son revenu d'activité tel que défini à l' article L. 131-6 » : la
+    rédaction du 1er janvier 2013 la reprend, et le modèle ne l'applique qu'aux
+    cotisations de 2013
+  fiabilite: >-
+    haute pour les classes, leurs points et leurs multiples, au texte, et pour la classe
+    spéciale de chaque exercice, lue de 1987 à 2012 ; faible pour les bornes de revenu et
+    l'année du revenu
+  textes:
+  - id: LEGIARTI000006770099
+    article: décret n° 79-265, article 2, du 13 mars 1987 au 30 décembre 2012
+    en_vigueur: 1987-03-13
+    citation: >-
+      « Le régime d'assurance vieillesse complémentaire institué par l'article 1er comporte
+      six classes de cotisations : Classe spéciale portant attribution de 2 points de
+      retraite. Classe B portant attribution de 8 points de retraite. Classe C portant
+      attribution de 14 points de retraite. Classe D portant attribution de 20 points de
+      retraite. Classe E portant attribution de 28 points de retraite. Classe F portant
+      attribution de 40 points de retraite. Les montants des cotisations des classes B, C,
+      D, E et F sont respectivement égaux à 4, 7, 10, 14 et 20 fois le montant de la
+      cotisation de la classe spéciale. [...] A titre transitoire, les classes D, E et F ne
+      deviennent obligatoires en fonction du revenu professionnel qu'à compter du 1er
+      janvier 1981 pour la classe D, du 1er janvier 1982 pour la classe E et du 1er janvier
+      1988 pour la classe F. »
+  - id: JORFTEXT000000687331
+    article: >-
+      décret n° 87-167 du 9 mars 1987, au seul fac-similé du Journal officiel du 13 mars
+      1987
+    publie_le: 1987-03-13
+    citation: >-
+      notice de l'index JORF : « ART. 2 (AL. 1,2 ET 3) DU DECRET DU 27-03-1979 REMPLACE:
+      REGIME COMPLEMENTAIRE DES OFFICIERS MINISTERIELS. SUPPRESSION DE LA CLASSE A ET
+      CREATION D'UNE CLASSE F DE COTISATION MAXIMALE. »
+  - id: LEGIARTI000006769918
+    article: décret n° 87-296 du 29 avril 1987, article 1er
+    en_vigueur: 1987-04-30
+    citation: >-
+      « Section professionnelle des officiers ministériels, officiers publics et des
+      compagnies judiciaires : Classe spéciale (classe de référence) : 1 326 F »
+  - id: JORFTEXT000000522924
+    article: >-
+      décret n° 89-313 du 11 mai 1989, article 1er, au fac-similé du Journal officiel du 17
+      mai 1989, p. 6207
+    publie_le: 1989-05-17
+    lu_le: 2026-11-24
+    citation: >-
+      « Section professionnelle des officiers ministériels, officiers publics et des
+      compagnies judiciaires : - classe spéciale (classe de référence) : 1 420 F. »
+  - id: LEGIARTI000025691651
+    article: décret n° 2012-478 du 12 avril 2012, article 1er
+    en_vigueur: 2012-04-15
+    citation: >-
+      « 2° Section professionnelle des officiers ministériels, officiers publics et des
+      compagnies judiciaires : ― classe spéciale : 620 euros »
+  - id: LEGIARTI000026885136
+    article: >-
+      décret n° 79-265, article 2, du 30 décembre 2012 au 1er janvier 2013, dans la
+      rédaction du décret n° 2012-1485, article 13 (JORFARTI000026855654)
+    en_vigueur: 2012-12-30
+    citation: >-
+      « son revenu d'activité tel que défini à l' article L. 131-6 du code de la sécurité
+      sociale »
+  nee_de: LEGIARTI000006770099
+  bornes:
+    revenu.annee: [1987-01-01, 2013-01-01]
+  contenu:
+    droit: >-
+      six classes, spéciale à 2 points, B à 8, C à 14, D à 20, E à 28 et F à 40, une,
+      quatre, sept, dix, quatorze et vingt fois la classe spéciale ; la classe A n'est plus ;
+      la classe F obligatoire en 1988 ; l'option pour la classe immédiatement supérieure ;
+      la classe spéciale au décret de chaque année, de 1 326 F en 1987 à 1 770 F en 2001,
+      puis de 284 € en 2002 à 620 € en 2012
+    conditions: >-
+      le modèle sert jusqu'à la classe E en 1987, jusqu'à F ensuite
+      (`classes_cotisation_epoques.yaml`), la classe spéciale du décret de chaque année, sur
+      le revenu de l'année et les bornes de 2014 ramenées (approximations)
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : aucun exemple officiel de la CAVOM au dépôt
+    (tests/temoins/exemples_officiels.yaml), ni dans les guides de la caisse de 2020, 2021
+    et 2023 ; les décrets annuels de 1987 à 2012 ne fixent que la classe spéciale
+- id: decret_2012_1522
+  statut: supposee
+  hypothese: >-
+    comme `decret_80_448` : les bornes de revenu et l'année du revenu, aux statuts, ne sont
+    pas lues ; le modèle prend les bornes de 2014, la seule grille trouvée, et le revenu de
+    l'année
+  fiabilite: >-
+    haute pour les classes, leurs points, leurs multiples et la classe spéciale de 2013 à
+    2015, au texte ; faible pour les bornes de revenu, que seul un mémoire d'actuariat
+    donne, et pour l'année du revenu
+  textes:
+  - id: LEGIARTI000026892955
+    article: décret n° 79-265, article 2, du 1er janvier 2013 au 1er janvier 2016
+    en_vigueur: 2013-01-01
+    citation: >-
+      « Le régime d'assurance vieillesse complémentaire institué par l'article 1er comporte
+      six classes de cotisations : - la classe spéciale portant attribution de 18 points de
+      retraite ; - la classe B portant attribution de 72 points de retraite ; - la classe C
+      portant attribution de 126 points de retraite ; - la classe D portant attribution de
+      180 points de retraite ; - la classe E portant attribution de 252 points de retraite ;
+      - la classe F portant attribution de 360 points de retraite. Les montants des
+      cotisations des classes B, C, D, E et F sont respectivement égaux à 4, 7, 10, 14 et 20
+      fois le montant de la cotisation de la classe spéciale. La cotisation due par chaque
+      assujetti est celle de la classe à laquelle correspond, dans les conditions fixées par
+      les statuts prévus à l'article 5 du présent décret, son revenu d'activité tel que
+      défini à l' article L. 131-6 du code de la sécurité sociale. Les adhérents peuvent
+      cependant opter, dans les conditions prévues par les statuts, pour la classe
+      immédiatement supérieure à celle qui correspond à leur revenu. »
+  - id: JORFARTI000026863141
+    article: décret n° 2012-1522 du 28 décembre 2012, article 4
+    publie_le: 2012-12-30
+    citation: >-
+      « I. ― Les dispositions du 1 de l'article 1er et du 1° de l'article 2 entrent en
+      vigueur pour les cotisations dues à compter du 1er janvier 2013. II. ― Les
+      dispositions de l'article 3 entrent en vigueur le 1er janvier 2013. »
+  - id: JORFARTI000026863138
+    article: décret n° 2012-1522, article 3
+    publie_le: 2012-12-30
+    citation: >-
+      « Le nombre de points attribués au titre des périodes antérieures au 1er janvier 2013
+      par les régimes d'assurance vieillesse complémentaire institués par les décrets du 21
+      mars 1979 et du 27 mars 1979 susvisés est multiplié par 10. Ces dispositions
+      s'appliquent également aux pensions, y compris de réversion, liquidées au plus tard le
+      31 décembre 2012. »
+  - id: LEGIARTI000029994686
+    article: décret n° 2014-1639 du 26 décembre 2014, article 1er
+    en_vigueur: 2014-12-29
+    citation: >-
+      « 2° Section professionnelle des officiers ministériels, officiers publics et des
+      compagnies judiciaires : Classe spéciale : 674 euros »
+  nee_de: LEGIARTI000026892955
+  bornes:
+    revenu.annee: [2013-01-01, 2016-01-01]
+  contenu:
+    droit: >-
+      six classes, spéciale à 18 points, B à 72, C à 126, D à 180, E à 252 et F à 360, une,
+      quatre, sept, dix, quatorze et vingt fois la classe spéciale, selon le revenu
+      d'activité de l'article L. 131-6 ; l'option pour la classe immédiatement supérieure ;
+      les points des années d'avant 2013 multipliés par dix ; la classe spéciale à 630 € en
+      2013, 674 € en 2014 et 694 € en 2015
+    conditions: >-
+      le modèle sert les six classes (`classes_cotisation_epoques.yaml`) sur le revenu de
+      l'année et les bornes de 2014 ; il ne compte pas les points des classes : il sert les
+      cotisations revalorisées au rendement du départ, et la multiplication par dix est sans
+      objet (approximations)
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : aucun exemple officiel de la CAVOM au dépôt
+    (tests/temoins/exemples_officiels.yaml), ni dans les guides de la caisse de 2020, 2021
+    et 2023 ; le mémoire de l'Institut des actuaires sur le transfert des avoués (figure
+    n° 9) donne les bornes et les montants des six classes de 2014, sans assuré, avec les
+    points d'avant 2013
 - id: decret_2015_1875
   statut: lue
   textes:
@@ -252,6 +599,31 @@ versions:
       base de l'assiette de cotisations estimée pour l'année en cours. » : l'index
       aplatit les alinéas ; le quatrième, celui du revenu estimé, que l'article 2 nomme,
       renvoie au deuxième, celui des cotisations provisionnelles
+  - id: LEGIARTI000054168594
+    article: >-
+      décret n° 79-265, article 2-1, rédaction du décret n° 2026-418, en vigueur le 1er
+      juillet 2026
+    en_vigueur: 2026-07-01
+    citation: >-
+      « La cotisation du conjoint collaborateur est égale au quart ou à la moitié de celle
+      du professionnel libéral, hors cotisation facultative prévue à l'article 3-1. [...]
+      Si aucun choix n'est effectué, la cotisation est égale au quart de celle du
+      professionnel libéral. La cotisation du conjoint collaborateur ouvre droit à
+      l'acquisition de points dans les mêmes conditions que pour le professionnel
+      affilié. » : le conjoint collaborateur n'est pas servi (approximations)
+  - id: LEGIARTI000054168597
+    article: >-
+      décret n° 79-265, article 4, rédaction du décret n° 2026-418, en vigueur le 1er
+      juillet 2026
+    en_vigueur: 2026-07-01
+    citation: >-
+      « Lorsque l'affilié est reconnu atteint d'une incapacité d'exercice de plus de six
+      mois [...], il bénéficie au prorata temporis de l'attribution gratuite de points de
+      retraite correspondant à la cotisation de début d'activité. Lorsque l'affilié est
+      atteint d'une invalidité au moins égale à 100 % [...], il lui est fait remise au
+      prorata temporis de la moitié de la cotisation normalement due avec inscription à
+      son compte du nombre de points correspondant à l'intégralité de la cotisation. » :
+      ni l'incapacité ni l'invalidité ne sont servies (approximations)
   nee_de: LEGIARTI000054168585
   bornes:
     revenu.annee: [2026-07-01, null]
@@ -270,13 +642,123 @@ versions:
     conditions: aucune
   exemples: aucun trouvé
 approximations:
-- version: [classes_d_avant_2016]
-  textes: décret n° 79-265, article 2, rédactions de 1980, 1987 et 2013 ; les statuts
+- version: [regime_de_1979]
+  textes: >-
+    décret n° 79-265, article 2, rédaction d'origine, au seul fac-similé du Journal
+    officiel du 4 avril 1979 (JORFTEXT000000337677)
   ecart: >-
-    Le modèle remplace les classes de 1979 à 2015 par 12,5 % du revenu jusqu'à huit
-    plafonds, la règle de 2016, sans minimum : les bornes des classes sont aux statuts,
-    hors de l'index, et la cotisation de chaque année n'est pas reconstituée.
+    Les classes de 1979 ne sont pas lues. Le modèle leur prête celles que la rédaction du
+    24 juin 1980 rend obligatoires en 1980 : la classe spéciale et les classes A, B et C,
+    une, deux, quatre et sept fois la classe spéciale.
+  effet: non mesuré, la grille de 1979 n'étant pas connue
+- version: [regime_de_1979, decret_80_448]
+  textes: >-
+    décrets n° 79-329 du 19 avril 1979, n° 80-448 du 17 juin 1980, n° 81-756 de 1981 et n°
+    83-600 de 1983, qui fixent les montants de l'année, au seul fac-similé du Journal
+    officiel (28 avril 1979, 24 juin 1980, 6 août 1981, 8 juillet 1983)
+  ecart: >-
+    La classe spéciale de ces quatre exercices n'est pas lue : le modèle prend celle de
+    1982, 1 000 F, ramenée au rapport des plafonds, soit 654 F en 1979, 733 F en 1980,
+    838 F en 1981 et 1 118 F en 1983 (`classes_cotisation_epoques.yaml`, `montants`).
+  effet: >-
+    la convention se mesure en 1984, dont le décret est lu : 1 000 F ramenés de 1982
+    donnent 1 214 F, quand le décret n° 84-445 fixe 1 144 F ; elle surestime de 6,1 % la
+    cotisation de chaque classe, et la pension qu'elle achète au rendement ; sur les
+    exercices de 1979 à 1983, non mesuré
+- version: [regime_de_1979, decret_80_448, decret_87_167, decret_2012_1522]
+  textes: >-
+    décret n° 79-265, article 2, « dans les conditions fixées par les statuts prévus à
+    l'article 5 du présent décret » ; les statuts, approuvés par l'arrêté du 11 avril 1979
+    et modifiés au Bulletin officiel
+  ecart: >-
+    Les bornes de revenu des classes ne sont dans aucun texte publié. Le modèle prend la
+    seule grille trouvée, celle d'un mémoire d'actuariat sur le transfert des avoués
+    (figure n° 9) : la classe spéciale jusqu'à 36 000 €, B jusqu'à 46 000, C 59 000, D
+    67 000, E 76 000, F au-delà. Il la tient pour celle de l'exercice de 2014, dont elle
+    porte les montants, et la ramène aux autres exercices par le rapport des plafonds,
+    rang pour rang, les classes en moins de 1979 à 1987 prenant les premières bornes :
+    en 1984, la classe spéciale va jusqu'à 14 558 € (95 494 F). Le mémoire écrit « en
+    2012 » : tenue pour celle de 2012, la grille hausserait chaque borne de 3,2 % (37 548 /
+    36 372).
+  effet: >-
+    la classe d'un revenu proche d'une borne : en 2014, 47 000 € de revenu cotisent 4 718 €
+    en classe C, qui attribue 126 points ; tenue pour la grille de 2012, la borne de la
+    classe B monterait à 47 487 €, et la même année cotiserait 2 696 € en classe B, pour 72
+    points ; loin des bornes, aucun ; non mesuré sur une carrière
+- version: [regime_de_1979, decret_80_448, decret_87_167, decret_2012_1522]
+  textes: les statuts, qui désignent l'année du revenu qui range l'assuré
+  ecart: >-
+    Le modèle range l'assuré sur le revenu de l'exercice ; les statuts, non lus, peuvent
+    désigner celui d'une année antérieure, comme ceux de la Cipav, de la CAVEC et de la
+    CARPV, et le « 2012 » du mémoire, pour une grille aux montants de 2014, peut être
+    l'année du revenu, l'avant-dernière.
+  effet: >-
+    non mesuré : à revenu qui croît, le revenu d'une année antérieure range l'assuré dans
+    une classe plus basse, ou la même ; l'année du début d'activité, qui n'a pas de revenu
+    antérieur, aussi
+- version: [decret_80_448, decret_87_167, decret_2012_1522]
+  textes: >-
+    décret n° 79-265, article 2 : « Les adhérents peuvent cependant opter, dans les
+    conditions prévues par les statuts, pour la classe immédiatement supérieure à celle
+    qui correspond à leur revenu. »
+  ecart: >-
+    Le modèle ne sert pas l'option, dont il ne connaît pas le choix, comme à la Cipav et à
+    la CAVEC : il range chacun dans la classe de son revenu.
+  effet: >-
+    aucun pour qui ne l'exerce pas ; qui l'exerce cotise et acquiert plus que le modèle ne
+    lui sert : en 2014, de la classe C à la classe D, 6 740 € au lieu de 4 718 €, 180
+    points au lieu de 126
+- version: [regime_de_1979, decret_80_448, decret_87_167, decret_2012_1522]
+  textes: >-
+    décret n° 79-265, article 2, les points de chaque classe ; décret n° 2012-1522, article
+    3 (JORFARTI000026863138), qui multiplie par dix les points acquis avant 2013
+  ecart: >-
+    Le modèle ne compte pas les points des classes : il change chaque cotisation en
+    pension au rendement que `rendements_points.csv` porte pour toute la période, 6,12 %,
+    la valeur de service de 2026 rapportée à sa valeur d'achat, quand la caisse sert les
+    points de la classe à la valeur de service du départ. Les points de la classe se
+    payaient plus cher ou moins cher selon l'année : en 2014, la classe C cotise 4 718 €
+    pour 126 points, 37,44 € le point, que la valeur de service de 2026, 3,3745 €, sert à
+    9,01 % ; la valeur d'achat de 2026, 55,1390 €, le sert à 6,12 %.
+  effet: >-
+    la pension de la classe C de 2014 : 126 points × 3,3745 € = 425,19 € par an au départ
+    de 2026, quand le modèle sert la cotisation revalorisée au rendement de 6,12 % ; voir
+    `effet` ; la multiplication par dix est sans objet hors des points
+- version: [avant_1979, regime_de_1979]
+  textes: >-
+    décret n° 79-265, article 6 (LEGIARTI000006770105) : il « se substitue » aux régimes
+    des huissiers (décret n° 53-1183) et des officiers ministériels (décret n° 55-1020),
+    « dont il reprend l'intégralité des éléments actifs et passifs »
+  ecart: >-
+    Les régimes de 1953 et de 1955 n'ont pas de période dans la fiche du régime : les
+    années d'exercice d'avant 1979 n'y cotisent pas, et les droits qu'elles ont acquis, que
+    le régime de 1979 reprend, ne sont pas servis.
+  effet: >-
+    tout le complémentaire acquis avant 1979, aux générations qui ont exercé avant ;
+    non mesuré
+- version: [decret_87_167, decret_2012_1522, decret_2015_1875, decret_2019_373, decret_2026_418]
+  textes: >-
+    décret n° 79-265, article 2-1, depuis le 21 avril 2007 (LEGIARTI000006770100) : « La
+    cotisation du conjoint collaborateur est égale au quart ou à la moitié de celle du
+    professionnel libéral »
+  ecart: >-
+    Le modèle n'a pas de statut de conjoint collaborateur d'un officier ministériel : sa
+    cotisation, et les points qu'elle achète, ne sont pas servis.
   effet: non mesuré
+- version: [regime_de_1979, decret_80_448, decret_87_167, decret_2012_1522, decret_2015_1875,
+    decret_2019_373, decret_2026_418]
+  textes: >-
+    décret n° 79-265, article 4, du 4 avril 1979 au 1er juillet 2026 (LEGIARTI000006770102) :
+    « Des éxonérations de cotisations peuvent être accordées dans les conditions définies
+    par les statuts prévus à l'article 5 aux assujettis reconnus incapables d'exercer la
+    profession pendant plus de six mois » ou atteints d'une invalidité « au moins égale à
+    100 p. 100 » ; depuis le 1er juillet 2026 (LEGIARTI000054168597), des points gratuits à
+    l'incapacité, la remise de la moitié de la cotisation à l'invalidité
+  ecart: >-
+    Le modèle ne connaît ni l'incapacité ni l'invalidité de l'officier ministériel : il
+    sert la cotisation de sa classe, ou de son revenu, sans exonération ni les points que
+    les statuts, puis le décret, y attachent.
+  effet: aucun pour qui n'en relève ; non mesuré
 - version: [decret_2015_1875]
   textes: décret n° 2015-1875, article 3, II, « pour les cotisations appelées en 2016 »
   ecart: >-
@@ -366,8 +848,9 @@ textes_sans_effet:
   article: arrêté du 7 octobre 2014, annexe
   publie_le: 2014-12-03
   motif: >-
-    les points des six classes (article 5 des statuts), sans les bornes de revenu : la
-    cotisation d'avant 2016 n'en est pas reconstituée
+    les points des six classes (article 5 des statuts), sans les bornes de revenu : le
+    modèle ne compte pas les points (approximations), et l'article 2 du décret porte les
+    mêmes depuis 2013
 reformes:
 - cavom_2016
 effet: >-
@@ -382,15 +865,56 @@ effet: >-
   les plafonds et les minimums de chaque année. Retouchée le même jour, après la
   relecture R-E3 : le taux de 2019 lu aussi dans sa rédaction du décret n° 2019-1484 ;
   du décret n° 2026-418, le renvoi à L. 131-6-2, le III abrogé et repris à l'article
-  4-2, et les deux lectures du minimum des deux premières années, dits.
+  4-2, et les deux lectures du minimum des deux premières années, dits. Le 24 novembre
+  2026 (action 191), les classes de 1979 à 2015 remplacent le taux de 2016 que la fiche
+  projetait en arrière : six classes au texte de chaque rédaction de l'article 2, la
+  classe spéciale du décret de chaque exercice, lue de 1982 à 2015 sauf en 1983, et les
+  bornes de la grille de 2014 d'un mémoire d'actuariat, ramenées au plafond ; les régimes
+  de 1953 et de 1955, que celui de 1979 remplace, dits. Les classes cotisent bien moins que
+  12,5 % du revenu — la classe spéciale de 1984, 1 144 F, valait 1,1 % du plafond — :
+  mesurée sur le paquet du dépôt où seuls les régimes et les grilles sont refaits, la
+  complémentaire d'un officier ministériel parti à 67 ans, carrière plate commencée à 25
+  ans, passe, né en 1959, de 24 120,03 € à 17 011,37 € par an au double du salaire moyen
+  (− 29,5 %), de 12 060,02 € à 4 229,81 € au salaire moyen (− 64,9 %) ; né en 1990, de
+  50 590,09 € à 50 223,38 € (− 0,7 %). Mais le modèle sert ces cotisations au rendement de
+  2026, quand leurs points se payaient moins cher : comptés en points, à la valeur de
+  service de 2026, les mêmes classes serviraient de 1,9 à 2,3 fois ce qu'il en sert
+  (approximations). La complémentaire en points, comme celle de la Cipav depuis le 20
+  novembre, reste à faire.
 sources:
-  lu_le: 2026-11-05
+  lu_le: 2026-11-24
   prochaine_relecture: 2027-03-31
   a_relire:
   - >-
     Le taux de 2026, au décret qui l'aurait fixé, hors de l'index ; les bornes de
-    revenu des classes d'avant 2016, aux statuts, au Bulletin officiel.
+    revenu des classes d'avant 2016 et l'année du revenu qui range l'assuré, aux
+    statuts, au Bulletin officiel ; la rédaction d'origine de l'article 2 du décret n°
+    79-265 et les décrets n° 79-329, 80-448, 81-756 et 83-600, au fac-similé du Journal
+    officiel (4 et 28 avril 1979, 24 juin 1980, 6 août 1981, 8 juillet 1983).
   lectures:
+  - type: legifrance
+    reference: >-
+      Décret n° 79-265, articles 1er (LEGIARTI000006770097), 2 dans ses rédactions du 24
+      juin 1980 (LEGIARTI000006770098), du 13 mars 1987 (LEGIARTI000006770099) et du 30
+      décembre 2012 (LEGIARTI000026885136), 2-1 (LEGIARTI000006770100), 4
+      (LEGIARTI000006770102) et 6 (LEGIARTI000006770105) ; la classe spéciale des
+      décrets annuels de 1984 à 2015, lue dans les index LEGI et JORF du dépôt, à jour du
+      23 novembre 2026.
+    date: 2026-11-24
+  - type: jorf
+    reference: >-
+      Décret n° 82-675 du 2 août 1982, article 1er, au fac-similé du Journal officiel du 4
+      août 1982, p. 2495 ; décret n° 89-313 du 11 mai 1989, article 1er, au fac-similé du
+      Journal officiel du 17 mai 1989, p. 6207 ; notices de l'index JORF des décrets n°
+      79-265, 79-329, 80-448 et 87-167 ; décret n° 2012-1522, articles 3 et 4.
+    date: 2026-11-24
+  - type: autre
+    reference: >-
+      Mémoire d'actuariat de l'ISFA, déposé à l'Institut des actuaires, sur le transfert
+      des avoués : figure n° 9, « Système de cotisation du régime complémentaire de la
+      CAVOM en 2012 », les bornes et les montants des six classes.
+    url: https://www.institutdesactuaires.com/docs/mem/ec629c0c824c60802d6b1e340a1c7792.pdf
+    date: 2026-11-24
   - type: legifrance
     reference: >-
       Article 2 du décret n° 79-265 dans ses rédactions du 1er janvier 2013
@@ -422,10 +946,16 @@ sources:
     url: https://www.cavom.net/vos-cotisations/vous-etes-professionnel-liberal/
     date: 2026-09-23
 code:
+  interrupteurs:
+    cotisation_par_classes: true
   moteur: >-
-    Les périodes de `cavom_complementaire` cotisent 12,5 % (`taux_cotisation_retraite`)
+    De 1979 à 2015, les périodes de `cavom_complementaire` renvoient à cette fiche
+    (`cotisation_par_classes`) et cotisent le montant de la classe de leur revenu
+    (`ClassesCotisation`, grille de `classes_cotisation_epoques.yaml`), à taux nul,
+    au scénario 1 (`acquerir`) comme au compte notionnel
+    (`ConstructeurCompte._cotisationParClasses`). Depuis 2016, elles cotisent 12,5 % (`taux_cotisation_retraite`)
     jusqu'à quatre plafonds en 2016, cinq en 2017, six en 2018, sept en 2019 et huit
-    depuis 2020, comme avant 2016 (`plafonnee_4_pass` à `plafonnee_8_pass`, dans
+    depuis 2020 (`plafonnee_4_pass` à `plafonnee_8_pass`, dans
     `BORNES_ASSIETTE`), et relèvent l'assiette au quart du plafond de 2016 à 2018, à
     19 % depuis 2019, proratisés aux mois de l'année (`assiette_minimale_pass`,
     `PeriodeRegime.assiette_minimale`), au scénario 1 (`acquerir`) comme au compte
@@ -434,15 +964,22 @@ code:
     (`dispense_les_complementaires`).
   javascript: >-
     moteur/js/regimes.js : BORNES_ASSIETTE, PeriodeRegime.bornesAssietteEnPass,
-    PeriodeRegime.assietteMinimale ; moteur/js/carriere.js :
-    dispenseLesComplementaires ; moteur/js/droit/acquerir.js : acquerir ;
-    moteur/js/compte.js : ConstructeurCompte._cotisationLigne
+    PeriodeRegime.assietteMinimale, ClassesCotisation, ClassesCotisation.anneeGrille,
+    ClassesCotisation.grille, ClassesCotisation.revenuRetenu,
+    ClassesCotisation.cotisation ; moteur/js/carriere.js : dispenseLesComplementaires ;
+    moteur/js/droit/acquerir.js : acquerir ; moteur/js/compte.js :
+    ConstructeurCompte._cotisationLigne, ConstructeurCompte._cotisationParClasses
   parametres: >-
-    contenu.parametres de chaque version : assiette, assiette_minimale_pass,
+    contenu.parametres de chaque version : assiette_minimale_pass,
     taux_cotisation_retraite ; regimes/cavom_complementaire.yaml : assiette,
-    assiette_minimale_pass, taux_cotisation_retraite
+    assiette_minimale_pass, taux_cotisation_retraite, cotisation_par_classes ;
+    regimes/classes_cotisation_epoques.yaml : cavom_complementaire.epoques,
+    cavom_complementaire.montants, cavom_complementaire.bornes
   tests:
   - >-
     tests/test_sections_juridiques.py, test_le_plafond_de_la_cavom_monte_par_marches,
-    qui lit les bornes et le minimum de chaque année ; aucun témoin ne change sans eux,
-    et aucun test ne tient ce qu'ils font à une cotisation ou à une pension de la CAVOM
+    qui lit les bornes et le minimum de chaque année depuis 2016 ; les tests de la
+    classe spéciale de chaque exercice, des six classes de 1982 à 1986, des classes
+    obligatoires de chaque rédaction et des bornes de 2014, qui lisent la grille
+    (`_classes_de_la_cavom`), et test_de_1979_a_2015_la_cavom_appelle_une_classe_et_non_un_taux,
+    qui lit les périodes

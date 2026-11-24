@@ -274,6 +274,24 @@ def test_en_2014_le_revenu_range_l_officier_ministeriel_dans_sa_classe(revenu, e
     assert montant == pytest.approx(euros, abs=0.005)
 
 
+def test_de_1979_a_2015_la_cavom_appelle_une_classe_et_non_un_taux(simulateur):
+    """Le modèle projetait sur 1979 à 2015 la règle de 2016, 12,5 % du revenu
+    jusqu'à huit plafonds : chaque exercice appelle le montant de sa classe
+    (`cotisation_par_classes`), au taux nul que le schéma exige, coupé aux
+    rédactions de l'article 2 de 1980, 1987 et 2013."""
+    regime = simulateur.catalogue["cavom_complementaire"]
+    debuts = {1979: 1979, 1980: 1980, 1986: 1980, 1987: 1987, 2012: 1987, 2013: 2013,
+              2015: 2013}
+    for annee, debut in debuts.items():
+        (periode,) = regime.de_l_annee(annee)
+        assert periode.cotisation_par_classes, annee
+        assert periode.taux_cotisation_retraite == 0.0, annee
+        assert periode.debut == debut, annee
+    (periode,) = regime.de_l_annee(2016)
+    assert not periode.cotisation_par_classes
+    assert periode.taux_cotisation_retraite == pytest.approx(0.125)
+
+
 #: La requête du formulaire d'un officier ministériel, au salaire de deux Smic.
 REQUETE_D_OFFICIER_MINISTERIEL = {
     "age_reference": "fixe_apres_bascule", "bascule": "2026",
