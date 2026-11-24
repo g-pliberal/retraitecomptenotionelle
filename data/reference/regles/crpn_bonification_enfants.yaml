@@ -1,0 +1,243 @@
+schema_version: 1
+id: crpn_bonification_enfants
+intitule: >-
+  Navigants de l'aviation civile (CRPN) : l'affilié qui a eu au moins trois enfants voit
+  majorer de 2,5 % la part de sa pension de la première tranche de 1984 à 2004, puis sa
+  pension de 0,12 % du plafond mensuel par annuité, vingt-cinq au plus, depuis 2005, les
+  enfants élevés neuf ans comptant depuis 2013.
+domaine: enfants
+regimes: [crpnpac, crpnpac_tranche_2]
+etape: liquider_chaque_regime
+face: droit
+etat: manquante
+lit:
+- les enfants eus ou adoptés par l'affilié, et, depuis 2013, ceux qu'il a élevés et eus à
+  sa charge neuf ans avant leurs vingt et un ans, pendant son affiliation cotisée
+- les annuités validées, vingt-cinq au plus, à titre onéreux depuis le 1er novembre 2023
+- le plafond mensuel de la sécurité sociale à la date de liquidation, depuis 2005
+- liquidation.date_effet
+ecrit:
+- la bonification de la pension de la caisse pour trois enfants
+dates_qui_decident:
+- liquidation.date_effet
+effet: >-
+  Les navigants parents de trois enfants, que le modèle liquide sans bonification : 120,15
+  € par mois en 2026 pour vingt-cinq annuités (1 441,80 € par an) ; né le 10 février 1971,
+  entré à vingt-cinq ans, parti le 1er mars 2026 avec trente annuités et trois enfants, il
+  reçoit du modèle 16 911,54 € par an de la caisse, comme sans enfant (essai du 24
+  novembre 2026), quand le texte y ajoute 1 441,80 €.
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-06-30
+  lectures:
+  - type: legifrance
+    reference: >-
+      Code de l'aviation civile, R. 426-16-1, toutes ses rédactions
+      (LEGIARTI000006845228 à LEGIARTI000006845231, LEGIARTI000024795195,
+      LEGIARTI000026911765, LEGIARTI000036880164) ; code des transports, R. 6527-45
+      (LEGIARTI000048325152) : index LEGI du dépôt, dump du 13 juillet 2025 et incréments
+      jusqu'au 23 novembre 2026
+    date: 2026-11-24
+  - type: autre
+    reference: >-
+      CRPN, notices « Calcul des pensions CRPN » des droits depuis le 1er janvier 2012
+      (téléchargement 3124, empreinte SHA-256 b0e610b3a2c58941…) et depuis le 7 mai 2018
+      (mise à jour de novembre 2026, téléchargement 3125, empreinte SHA-256
+      91f30e57756987cd…) : « B = PSSannuel / 12 x 0,12% x Min(9000,TT)/ 360 - décote
+      éventuelle »
+    url: https://www.crpn.fr/notices-et-formulaires/
+    date: 2026-11-01
+  - type: autre
+    reference: >-
+      CRPN, page « La bonification pour enfants » (mise à jour du 23 octobre 2026,
+      empreinte SHA-256 62f3c041e5f2f838…) : « Bonification pour enfants = Plafond mensuel
+      Sécurité sociale X 0,12 % X annuités cotisées (limitées à 25) » ; barèmes 2026 (page
+      « Les barèmes 2026 », mise à jour du 28 octobre 2026, empreinte SHA-256
+      4189a8b733a54ef4…) : « Bonification : montant mensuel brut pour 9 000 jours 120,15
+      € », lues le 24 novembre 2026
+    url: https://www.crpn.fr/je-suis-actif/les-composantes-de-la-retraite/la-bonification-pour-enfants/
+    date: 2026-10-28
+  lectures_divergentes:
+  - >-
+    De 2005 au 31 octobre 2023, le texte bonifie « toute annuité validée dans la limite de
+    25 » ; la caisse ne compte que les annuités « cotisées » (sa page) ou le temps « validé
+    à titre onéreux » (notices 3124 et 3125), que le texte n'écrit qu'à compter du 1er
+    novembre 2023 (R. 6527-45). La caisse applique aussi la décote à la bonification, que
+    le texte, qui majore « la pension », permet de lire ainsi.
+  a_relire:
+  - >-
+    La part de la première tranche majorée de 2,5 % de 1984 à 2004 : avant ou après la
+    limite de vingt-cinq annuités, et l'enfant adopté, que la rédaction de 2005 nomme
+    seule, comptait-il avant ?
+versions:
+- id: avant_le_code_de_1984
+  statut: supposee
+  hypothese: >-
+    aucune bonification : le droit d'avant le 1er juillet 1984 n'est pas dans l'index LEGI
+    et n'a pas été lu
+  fiabilite: faible
+  bornes:
+    liquidation.date_effet: [null, 1984-07-01]
+  contenu:
+    droit: >-
+      pas de règle lue : la pension est supposée servie sans bonification
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt, qui n'en ont aucun de la
+    caisse, et dans les notices et les pages de la caisse, qui ne décrivent que le droit
+    depuis 2012
+- id: part_de_la_premiere_tranche_de_1984
+  statut: lue
+  nee_de: LEGIARTI000006845228
+  textes:
+  - id: LEGIARTI000006845228
+    article: R. 426-16-1 du code de l'aviation civile, rédaction du 1er juillet 1984
+    en_vigueur: 1984-07-01
+    citation: >-
+      « Si l'affilié a eu au moins trois enfants, la part de la pension correspondant à
+      la première tranche définie à l'article R. 426-5 e est majorée de 2,5 p. 100. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006845229
+    article: R. 426-16-1, rédaction du 1er juillet 1990
+    en_vigueur: 1990-07-01
+    citation: >-
+      « Si l'affilié a eu au moins trois enfants, la part de la pension correspondant à
+      la première tranche définie à l'article R. 426-5 e est majorée de 2,5 p. 100. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006845230
+    article: R. 426-16-1, rédaction du 1er juillet 1995
+    en_vigueur: 1995-07-01
+    citation: >-
+      « Si l'affilié a eu au moins trois enfants, la part de la pension correspondant à
+      la première tranche définie à l'article R. 426-5 e est majorée de 2,5 p. 100. »
+    lu_le: 2026-11-24
+  bornes:
+    liquidation.date_effet: [1984-07-01, 2005-01-01]
+  contenu:
+    droit: >-
+      l'affilié qui a eu au moins trois enfants voit majorer de 2,5 % la part de sa
+      pension qui vient de la première tranche de salaire
+    parametres:
+      enfants_minimum: 3
+      majoration_de_la_premiere_tranche: 0.025
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et dans les notices et les
+    pages de la caisse, qui ne décrivent que le droit depuis 2012
+- id: plafond_mensuel_de_2005
+  statut: lue
+  nee_de: LEGIARTI000006845231
+  textes:
+  - id: LEGIARTI000006845231
+    article: R. 426-16-1, rédaction du 1er janvier 2005
+    en_vigueur: 2005-01-01
+    citation: >-
+      « Si l'affilié a eu ou a adopté au moins trois enfants, la pension est majorée de
+      0,12 % du plafond mensuel de calcul des cotisations de la sécurité sociale en
+      vigueur, pour toute annuité validée dans la limite de 25. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000024795195
+    article: R. 426-16-1, rédaction du 1er janvier 2012
+    en_vigueur: 2012-01-01
+    citation: >-
+      « Si l'affilié a eu ou a adopté au moins trois enfants, la pension est majorée de
+      0,12 % du plafond mensuel de calcul des cotisations de la sécurité sociale en
+      vigueur, pour toute annuité validée dans la limite de 25. »
+    lu_le: 2026-11-24
+  bornes:
+    liquidation.date_effet: [2005-01-01, 2013-01-02]
+  contenu:
+    droit: >-
+      l'affilié qui a eu ou adopté au moins trois enfants voit sa pension mensuelle
+      majorée de 0,12 % du plafond mensuel de la sécurité sociale par annuité validée,
+      vingt-cinq au plus : 3 % du plafond mensuel pour vingt-cinq annuités, 80,46 € par
+      mois en 2007 (plafond de 2 682 €)
+    parametres:
+      enfants_minimum: 3
+      annuites_maximum: 25
+      taux_du_plafond_mensuel_par_annuite: 0.0012
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et dans la notice 3124 de la
+    caisse, qui donne la formule de la bonification sans cas chiffré
+- id: enfants_eleves_de_2013
+  statut: lue
+  nee_de: LEGIARTI000026911765
+  textes:
+  - id: LEGIARTI000026911765
+    article: R. 426-16-1, rédaction du 2 janvier 2013
+    en_vigueur: 2013-01-02
+    citation: >-
+      « Si l'affilié a eu ou a adopté au moins trois enfants, la pension est majorée de
+      0,12 % du plafond mensuel de calcul des cotisations de la sécurité sociale en
+      vigueur, pour toute annuité validée dans la limite de 25. Ouvrent également droit à
+      cette majoration les enfants élevés par l'affilié et à sa charge pendant au moins
+      neuf ans avant leur vingt et unième anniversaire au cours de la période
+      d'affiliation ayant donné lieu à cotisations. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000036880164
+    article: R. 426-16-1, rédaction du décret n° 2018-337
+    en_vigueur: 2018-05-07
+    citation: >-
+      « Si l'affilié a eu ou a adopté au moins trois enfants, la pension est majorée de
+      0,12 % du plafond mensuel de calcul des cotisations de la sécurité sociale en
+      vigueur, pour toute annuité validée dans la limite de 25. Ouvrent également droit à
+      cette majoration les enfants élevés par l'affilié [...] »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000048325152
+    article: R. 6527-45 du code des transports
+    en_vigueur: 2023-11-01
+    citation: >-
+      « Si l'affilié a eu ou a adopté au moins trois enfants, la pension est majorée de
+      0,12 % du montant du plafond mensuel de calcul des cotisations de la sécurité
+      sociale en vigueur à la date d'effet de la liquidation, pour toute annuité validée à
+      titre onéreux dans la limite de 25. Ouvrent également droit à cette majoration les
+      enfants élevés par l'affilié et à sa charge pendant au moins neuf ans avant leur
+      vingt et unième anniversaire au cours de la période d'affiliation ayant donné lieu à
+      cotisations. »
+    lu_le: 2026-11-24
+  bornes:
+    liquidation.date_effet: [2013-01-02, null]
+  contenu:
+    droit: >-
+      0,12 % du plafond mensuel par annuité, vingt-cinq au plus, pour trois enfants eus,
+      adoptés, ou élevés et à charge neuf ans avant leurs vingt et un ans pendant
+      l'affiliation cotisée : 120,15 € par mois en 2026 pour vingt-cinq annuités (plafond
+      de 4 005 €) ; depuis le 1er novembre 2023, les annuités sont celles validées à titre
+      onéreux, et le plafond celui de la date d'effet
+    conditions: >-
+      la caisse retranche la décote de la bonification (notice 3125 :
+      « B = PSSannuel / 12 x 0,12% x Min(9000,TT)/ 360 - décote éventuelle »)
+    parametres:
+      enfants_minimum: 3
+      annuites_maximum: 25
+      taux_du_plafond_mensuel_par_annuite: 0.0012
+      annees_d_education: 9
+      age_de_l_enfant: 21
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : les barèmes 2026 de la caisse donnent « Bonification : montant
+    mensuel brut pour 9 000 jours 120,15 € », que tests/test_crpn_par_version.py lit dans
+    les paramètres de la version (4 005 € × 0,12 % × 25) ; l'exemple entrera dans
+    tests/temoins/exemples_officiels.yaml, que l'étape 7 de la note 0009 occupe, avec
+    l'intégration du régime
+code:
+  moteur: >-
+    la règle manque : la pension de la caisse est liquidée sans bonification, dans les
+    deux moteurs, et trois enfants ne la changent pas (la fiche de régime ne porte que la
+    réversion dans ses avantages non contributifs) ; elle entrera dans la liquidation de
+    chaque régime, avec les enfants que la carrière déclare.
+  javascript: >-
+    moteur/js/droit/liquider.js : liquiderChaqueRegime
+  parametres: >-
+    contenu.parametres de chaque version : enfants_minimum,
+    majoration_de_la_premiere_tranche, annuites_maximum,
+    taux_du_plafond_mensuel_par_annuite, annees_d_education, age_de_l_enfant ;
+    regimes/crpnpac.yaml, regimes/crpnpac_tranche_2.yaml : avantages_non_contributifs
+  tests: [tests/test_crpn_par_version.py]
+historique:
+- >-
+  2026-11-24 — la fiche naît (note de décision 0009) : la bonification pour trois
+  enfants, que la fiche crpn_pension_des_navigants disait en prose et en approximation, se
+  découpe en versions, des 2,5 % de la première tranche de 1984 aux enfants élevés de
+  2013 ; elle reste manquante.

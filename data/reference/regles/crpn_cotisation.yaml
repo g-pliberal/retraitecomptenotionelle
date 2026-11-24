@@ -1,0 +1,617 @@
+schema_version: 1
+id: crpn_cotisation
+intitule: >-
+  Navigants de l'aviation civile (CRPN) : 6 % pour l'affilié et 12 % pour l'employeur
+  depuis 1967, 7,668 % et 13,632 % depuis 2012, appelés à quatre cinquièmes en 1984,
+  selon la valeur N du fonds de 1995 à 2011, de 101 % en 2012 à 105 % en 2016, jusqu'à
+  110 % selon le fonds, et à 111 % depuis l'exercice 2024.
+domaine: cotisations
+regimes: [crpnpac, crpnpac_tranche_2]
+etape: acquerir_les_droits
+face: cotisation
+etat: approchee
+lit:
+- le salaire brut de l'année, plafonné à la limite de la deuxième tranche, puis à huit
+  plafonds annuels de la sécurité sociale depuis 2005
+- de 1995 à 2011, la valeur N du fonds de retraite de l'avant-dernier exercice
+  (R. 426-5, f), et l'écart E que le conseil d'administration choisit
+- revenu.annee
+ecrit:
+- la cotisation au fonds de retraite de la caisse, part de l'affilié et part de
+  l'employeur, au taux de base multiplié par le taux d'appel de l'exercice
+dates_qui_decident:
+- revenu.annee
+effet: >-
+  Les navigants en activité, sur la cotisation qui alimente leur compte : la fiche de
+  régime porte 21,832 % de 2012 à 2015 et 22,365 % de 2016 à 2025, quand le texte et la
+  caisse appellent 21,51 % en 2012, 23,33 % en 2022, 23,43 % en 2023 et 23,64 % en 2024
+  et 2025, soit 5,4 % de cotisation en moins dans le modèle ces deux années.
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-06-30
+  lectures:
+  - type: legifrance
+    reference: >-
+      Code de l'aviation civile, R. 426-5, a (LEGIARTI000006845190 à LEGIARTI000006845193,
+      LEGIARTI000024795119, LEGIARTI000043495485), R. 426-6 (LEGIARTI000006845195,
+      LEGIARTI000024795129), R. 426-7 (LEGIARTI000006845196, LEGIARTI000024795134) et
+      R. 426-8 (LEGIARTI000006845197, LEGIARTI000006845198, LEGIARTI000006845199,
+      LEGIARTI000024795139, LEGIARTI000043495476) ; code des transports, D. 6527-11 à
+      D. 6527-15 (LEGIARTI000048438182, LEGIARTI000048438195, LEGIARTI000048438198,
+      LEGIARTI000048438223, LEGIARTI000048438507) et D. 6527-70 (LEGIARTI000048438173) :
+      index LEGI du dépôt, dump du 13 juillet 2025 et incréments jusqu'au 23 novembre 2026
+    date: 2026-11-24
+  - type: autre
+    reference: >-
+      CRPN, rapport de gestion synthétique de l'exercice 2023 (téléchargement 2851,
+      empreinte SHA-256 d123b035793529e5…) : « une augmentation du taux d'appel de 0,5 %
+      (110 % en 2023 contre 109,5 % en 2022) » ; « En 2024 [...] Hausse du taux d'appel
+      de 110% à 111% »
+    url: https://www.crpn.fr/notices-et-formulaires/
+    date: 2024-06-30
+  - type: autre
+    reference: >-
+      CRPN, rapport de gestion synthétique de l'exercice 2025 (téléchargement 3841,
+      empreinte SHA-256 9ff2eb3f8644be3e…) : « En 2026 [...] Maintien du taux d'appel à
+      111 % » ; notice « Comment calculer vos cotisations 2026 » (mise à jour de décembre
+      2025, téléchargement 3994, empreinte SHA-256 fbac23fdf802b751…) : « taux de
+      cotisations égal à 21,30 % (7,668 % part salariale et 13,632 % part patronale)
+      appelé à 111 % », 8,51 % et 15,13 % jusqu'à huit plafonds
+    url: https://www.crpn.fr/notices-et-formulaires/
+    date: 2025-12-01
+  - type: autre
+    reference: >-
+      CRPN, pages « Barèmes 2026 : actifs et/ou employeurs » (mise à jour du 28 octobre
+      2026, empreinte SHA-256 7b757a11c04e830c…) et « Les taux de cotisations » (mise à
+      jour du 17 novembre 2026, empreinte SHA-256 8e4e49d35e047c89…), lues le 24 novembre
+      2026
+    url: https://www.crpn.fr/je-suis-actif/baremes-2026-actifs-et-ou-employeurs/
+    date: 2026-11-17
+  lectures_divergentes:
+  - >-
+    Depuis le 22 novembre 2023, D. 6527-14 et D. 6527-15 ne reprennent pas la phrase de
+    R. 426-8 : « Les taux de cotisation obtenus, après application du taux d'appel, sont
+    arrondis à deux décimales, au centième le plus proche ». La caisse arrondit toujours
+    : 8,51 % et 15,13 % en 2026 (notice 3994), quand 7,668 % et 13,632 % appelés à 111 %
+    font 8,51148 % et 15,13152 %. La fiche suit la caisse.
+  a_relire:
+  - >-
+    Les taux d'appel de 2017 à 2021, que le conseil d'administration fixe chaque année
+    entre 105 % et 110 % (R. 426-8, 2012), ne sont dans aucune des notices ni des rapports
+    lus ; les rapports de gestion de 2016 à 2022 sont à lire.
+  - >-
+    La valeur N du fonds de retraite et l'écart E de 1995 à 2011, sans lesquels les taux
+    d'appel de ces années ne se chiffrent pas ; et la date où l'appel aux quatre
+    cinquièmes de 1984 a pris fin.
+  - >-
+    Le droit d'avant le 9 avril 1967 et, de 1967 à 1984, l'appel des cotisations : l'index
+    ne porte R. 426-8 qu'à compter du 1er juillet 1984.
+  - >-
+    Du 1er au 22 novembre 2023, R. 426-6 à R. 426-8 sont abrogés et D. 6527-12 à
+    D. 6527-15 pas encore en vigueur ; l'exercice 2023 reste appelé à 110 % (rapport de
+    gestion 2023).
+versions:
+- id: avant_le_code_de_1967
+  statut: supposee
+  hypothese: >-
+    les taux du code de 1967, 6 % et 12 %, que la fiche de régime applique depuis 1963 à
+    80 % ; le statut de 1951 n'est pas dans l'index LEGI et n'a pas été lu
+  fiabilite: faible
+  bornes:
+    revenu.annee: [null, 1967-04-09]
+  contenu:
+    droit: >-
+      pas de règle lue : la cotisation est supposée celle de 1967
+    parametres:
+      taux_salarial: 0.06
+      taux_patronal: 0.12
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt, qui n'en ont aucun de la
+    caisse, et dans les notices et les rapports de la caisse, qui ne remontent pas avant
+    2015
+- id: six_et_douze_pour_cent
+  statut: lue
+  nee_de: LEGIARTI000006845195
+  textes:
+  - id: LEGIARTI000006845195
+    article: R. 426-6 du code de l'aviation civile, rédaction du 9 avril 1967
+    en_vigueur: 1967-04-09
+    citation: >-
+      « Les personnels affiliés à la caisse lui sont redevables selon les modalités
+      fixées par le conseil d'administration d'une cotisation égale à 6 % de leur
+      traitement brut plafonné défini à l'article R. 426-5 a. La cotisation de l'affilié
+      est précomptée par son employeur lors de chaque paie. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006845196
+    article: R. 426-7, rédaction du 9 avril 1967
+    en_vigueur: 1967-04-09
+    citation: >-
+      « Les employeurs des personnels affiliés à la caisse lui versent une cotisation
+      égale à 12 % du traitement brut plafonné défini à l'article R. 426-5 a. »
+    lu_le: 2026-11-24
+  bornes:
+    revenu.annee: [1967-04-09, 1984-07-01]
+  contenu:
+    droit: >-
+      6 % du traitement brut plafonné pour l'affilié, précomptés à chaque paie, et 12 %
+      pour l'employeur
+    conditions: >-
+      aucun taux d'appel n'est lu avant le 1er juillet 1984 ; le plafond de R. 426-5, a,
+      n'est pas dans l'index avant cette date
+    parametres:
+      taux_salarial: 0.06
+      taux_patronal: 0.12
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et dans les notices et les
+    rapports de la caisse, qui ne remontent pas avant 2015
+- id: appel_des_quatre_cinquiemes_de_1984
+  statut: lue
+  nee_de: LEGIARTI000006845197
+  textes:
+  - id: LEGIARTI000006845197
+    article: R. 426-8, rédaction du 1er juillet 1984
+    en_vigueur: 1984-07-01
+    citation: >-
+      « Les cotisations prévues aux articles R. 426-6 et R. 426-7 sont appelées à
+      concurrence des quatre cinquièmes des taux fixés durant une période qui s'étendra
+      jusqu'à la plus rapprochée des dates ci-dessous : a) Date à laquelle les charges
+      totales atteindront 75 p. 100 des ressources totales (cotisations plus intérêts des
+      réserves ; b) Date à laquelle le montant des prestations atteindra celui des
+      cotisations. A compter de cette date, le taux d'appel des cotisations sera relevé
+      jusqu'au maximum de 100 p. 100 par décision du conseil d'administration en fonction
+      de la situation des réserves. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006845195
+    article: R. 426-6, rédaction du 9 avril 1967
+    en_vigueur: 1967-04-09
+    citation: >-
+      « [...] une cotisation égale à 6 % de leur traitement brut plafonné défini à
+      l'article R. 426-5 a. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006845196
+    article: R. 426-7, rédaction du 9 avril 1967
+    en_vigueur: 1967-04-09
+    citation: >-
+      « Les employeurs des personnels affiliés à la caisse lui versent une cotisation
+      égale à 12 % du traitement brut plafonné défini à l'article R. 426-5 a. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006845190
+    article: R. 426-5, a, rédaction du 1er juillet 1984
+    en_vigueur: 1984-07-01
+    citation: >-
+      « Les salaires bruts réels et les salaires bruts fictifs éventuellement majorés
+      prévus à l'alinéa précédent sont plafonnés à la limite supérieure de la deuxième
+      tranche définie au e du présent article. » ; « e) [...] Deuxième tranche de 38 400
+      à 86 400 F », pour l'année de base 1962, réévaluée chaque année
+    lu_le: 2026-11-24
+  bornes:
+    revenu.annee: [1984-07-01, 1995-07-01]
+  contenu:
+    droit: >-
+      6 % et 12 % du salaire brut plafonné à la limite de la deuxième tranche, appelés
+      aux quatre cinquièmes jusqu'à ce que les charges atteignent 75 % des ressources ou
+      les prestations les cotisations, puis relevés par le conseil d'administration
+      jusqu'à 100 %
+    conditions: >-
+      la date où l'appel aux quatre cinquièmes a pris fin, et les taux qui ont suivi, ne
+      sont pas publiés dans ce qui a été lu
+    parametres:
+      taux_salarial: 0.06
+      taux_patronal: 0.12
+      taux_d_appel: 0.8
+      taux_d_appel_maximum: 1
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et dans les notices et les
+    rapports de la caisse, qui ne remontent pas avant 2015
+- id: appel_selon_n_de_1995
+  statut: lue
+  nee_de: LEGIARTI000006845198
+  textes:
+  - id: LEGIARTI000006845198
+    article: R. 426-8, rédaction du 1er juillet 1995
+    en_vigueur: 1995-07-01
+    citation: >-
+      « Les cotisations prévues aux articles R. 426-6 et R. 426-7 sont appelées à
+      concurrence d'un pourcentage des taux de base dénommé taux d'appel, qui est fonction
+      de la valeur N, définie au f de l'article R. 426-5, au 31 décembre du pénultième
+      exercice. Le taux d'appel est fixé pour une période de douze mois commençant au 1er
+      janvier. Il est déterminé en utilisant la valeur de N du pénultième exercice, par
+      les formules suivantes : a) Lorsque N est supérieur à 2, le taux d'appel en
+      pourcentage est égal à 118 - 3 N. Le conseil d'administration peut faire évoluer ce
+      taux dans un intervalle E de plus ou moins 1,5. Toutefois, à compter de la date
+      d'application du décret n° 95-825 du 30 juin 1995, et pour une durée de deux ans, E
+      prend les valeurs suivantes : - la 1re année : - 6 p. 100 ; - la 2e année : - 6 p.
+      100 ; b) Lorsque N est inférieur ou égal à 2, le taux d'appel en pourcentage est
+      égal à 124 - 6 N. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006845195
+    article: R. 426-6, rédaction du 9 avril 1967
+    en_vigueur: 1967-04-09
+    citation: >-
+      « [...] une cotisation égale à 6 % de leur traitement brut plafonné défini à
+      l'article R. 426-5 a. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006845196
+    article: R. 426-7, rédaction du 9 avril 1967
+    en_vigueur: 1967-04-09
+    citation: >-
+      « [...] une cotisation égale à 12 % du traitement brut plafonné défini à l'article
+      R. 426-5 a. »
+    lu_le: 2026-11-24
+  bornes:
+    revenu.annee: [1995-07-01, 2005-01-01]
+  contenu:
+    droit: >-
+      6 % et 12 %, appelés à 118 - 3 N % si N, la valeur du fonds de retraite en années
+      de prestations au 31 décembre de l'avant-dernier exercice, dépasse deux, à un
+      écart E près de plus ou moins 1,5 point que choisit le conseil d'administration,
+      moins 6 points les deux premières années ; à 124 - 6 N % sinon
+    conditions: >-
+      N n'est publié dans rien de ce qui a été lu : les taux d'appel de 1995 à 2004 ne se
+      chiffrent pas
+    parametres:
+      taux_salarial: 0.06
+      taux_patronal: 0.12
+      appel_constante_n_au_dessus_de_deux: 118
+      appel_pente_n_au_dessus_de_deux: 3
+      appel_constante_n_de_deux_au_plus: 124
+      appel_pente_n_de_deux_au_plus: 6
+      ecart_du_conseil: 1.5
+      ecart_des_deux_premieres_annees: -6
+  unites:
+    appel: >-
+      les constantes, les pentes et les écarts sont des points de pourcentage du taux de
+      base ; N est en années
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et dans les notices et les
+    rapports de la caisse, qui ne remontent pas avant 2015
+- id: appel_selon_n_de_2005
+  statut: lue
+  nee_de: LEGIARTI000006845199
+  textes:
+  - id: LEGIARTI000006845199
+    article: R. 426-8, rédaction du 1er janvier 2005
+    en_vigueur: 2005-01-01
+    citation: >-
+      « Les cotisations prévues aux articles R. 426-6 et R. 426-7 sont appelées à
+      concurrence d'un taux d'appel exprimé en pourcentage qui est fonction de la valeur
+      du fonds de retraite. Cette valeur est exprimée par N en nombre d'années. Le taux
+      d'appel est fixé pour une période de douze mois commençant au 1er janvier. Il est
+      déterminé en utilisant la valeur de N de l'avant-dernier exercice, selon la formule
+      125 - 4 N + E. Le conseil d'administration attribue à E une valeur comprise entre -
+      1,5 et + 1,5. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006845193
+    article: R. 426-5, a et e, rédaction du 1er janvier 2005
+    en_vigueur: 2005-01-01
+    citation: >-
+      « A compter du 1er janvier 2005, pour l'application du présent chapitre, le salaire
+      annuel est divisé en deux tranches : [...] - la limite supérieure de la deuxième
+      tranche est fixée à huit fois le plafond. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006845195
+    article: R. 426-6, rédaction du 9 avril 1967
+    en_vigueur: 1967-04-09
+    citation: >-
+      « [...] une cotisation égale à 6 % de leur traitement brut plafonné défini à
+      l'article R. 426-5 a. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006845196
+    article: R. 426-7, rédaction du 9 avril 1967
+    en_vigueur: 1967-04-09
+    citation: >-
+      « [...] une cotisation égale à 12 % du traitement brut plafonné défini à l'article
+      R. 426-5 a. »
+    lu_le: 2026-11-24
+  bornes:
+    revenu.annee: [2005-01-01, 2012-01-01]
+  contenu:
+    droit: >-
+      6 % et 12 % du salaire brut plafonné à huit plafonds annuels, appelés à 125 - 4 N +
+      E %, N étant la valeur du fonds de retraite de l'avant-dernier exercice et E un
+      écart entre - 1,5 et + 1,5 point que choisit le conseil d'administration
+    conditions: >-
+      ni N ni E ne sont publiés dans ce qui a été lu : les taux d'appel de 2005 à 2011 ne
+      se chiffrent pas
+    parametres:
+      taux_salarial: 0.06
+      taux_patronal: 0.12
+      appel_constante: 125
+      appel_pente: 4
+      ecart_du_conseil: 1.5
+      plafonds_de_l_assiette: 8
+  unites:
+    appel: >-
+      la constante, la pente et l'écart sont des points de pourcentage du taux de base ;
+      N est en années
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et dans les notices et les
+    rapports de la caisse, qui ne remontent pas avant 2015
+- id: appel_croissant_de_2012
+  statut: lue
+  nee_de: LEGIARTI000024795139
+  textes:
+  - id: LEGIARTI000024795129
+    article: R. 426-6, rédaction du 1er janvier 2012
+    en_vigueur: 2012-01-01
+    citation: >-
+      « Les personnels affiliés à la caisse lui sont redevables selon les modalités
+      fixées par le conseil d'administration d'une cotisation égale à 7,668 % de leur
+      traitement brut plafonné défini à l'article R. 426-5 a. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000024795134
+    article: R. 426-7, rédaction du 1er janvier 2012
+    en_vigueur: 2012-01-01
+    citation: >-
+      « Les employeurs des personnels affiliés à la caisse lui versent une cotisation
+      égale à 13,632 % du traitement brut plafonné défini à l'article R. 426-5 a. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000024795139
+    article: R. 426-8, rédaction du 1er janvier 2012
+    en_vigueur: 2012-01-01
+    citation: >-
+      « Les cotisations prévues aux articles R. 426-6 et R. 426-7 sont appelées à
+      concurrence d'un taux d'appel fixé à : 1° 101 % pour l'exercice 2012 ; 2° 102 %
+      pour l'exercice 2013 ; 3° 103 % pour l'exercice 2014 ; 4° 104 % pour l'exercice
+      2015 ; 5° 105 % à compter de l'exercice 2016. [...] Les taux de cotisation obtenus,
+      après application du taux d'appel, sont arrondis à deux décimales, au centième le
+      plus proche. »
+    lu_le: 2026-11-24
+  bornes:
+    revenu.annee: [2012-01-01, 2016-01-01]
+  contenu:
+    droit: >-
+      7,668 % pour l'affilié et 13,632 % pour l'employeur, jusqu'à huit plafonds annuels,
+      appelés à 101 % en 2012, 102 % en 2013, 103 % en 2014 et 104 % en 2015, chaque taux
+      appelé arrondi au centième : 7,74 % et 13,77 % en 2012, 7,97 % et 14,18 % en 2015
+    parametres:
+      taux_salarial: 0.07668
+      taux_patronal: 0.13632
+      plafonds_de_l_assiette: 8
+    table:
+      fichier: legislation/crpn_par_version.csv
+      lignes:
+        entree_en_vigueur: ['2012-01-01']
+        article: [R426-8]
+        parametre: [taux_d_appel]
+      cle: cle
+      valeur: valeur
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et dans les notices et les
+    rapports de la caisse, qui ne remontent pas avant 2015 : aucun ne chiffre la
+    cotisation d'une année de 2012 à 2015
+- id: appel_selon_le_fonds_de_2016
+  statut: lue
+  nee_de: LEGIARTI000024795139
+  textes:
+  - id: LEGIARTI000024795139
+    article: R. 426-8, rédaction du 1er janvier 2012
+    en_vigueur: 2012-01-01
+    citation: >-
+      « [...] 5° 105 % à compter de l'exercice 2016. A compter de l'exercice 2016, le
+      conseil d'administration de la Caisse de retraite du personnel navigant
+      professionnel de l'aéronautique civile examine chaque année avant le 30 juin le
+      niveau prévisionnel du fonds mentionné au a de l'article R. 426-27 à l'horizon de
+      trente ans, estimé en application de l'article R. 426-27-2. Si, à cet horizon, ce
+      niveau est inférieur à cinq fois le montant prévisionnel des prestations
+      mentionnées au a de l'article R. 426-27, à cette date, le taux d'appel des
+      cotisations prévues aux articles R. 426-6 et R. 426-7 est augmenté l'année suivante
+      d'un taux de 0,5 % et le conseil d'administration peut alors décider d'une hausse
+      complémentaire dans une limite d'un taux de 0,5 %. La mise en œuvre des dispositions
+      du présent alinéa ne peut conduire à un taux d'appel supérieur à 110 %. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000043495476
+    article: R. 426-8, rédaction du décret n° 2021-570, applicable à compter du 1er janvier 2021
+    en_vigueur: 2021-05-13
+    citation: >-
+      « A compter de l'exercice 2016 et jusqu'à l'exercice 2023, le conseil
+      d'administration [...] examine chaque année avant le 30 juin le niveau prévisionnel
+      du fonds [...] La mise en œuvre des dispositions du présent alinéa ne peut conduire à
+      un taux d'appel supérieur à 110 %. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000024795129
+    article: R. 426-6, rédaction du 1er janvier 2012
+    en_vigueur: 2012-01-01
+    citation: >-
+      « [...] une cotisation égale à 7,668 % de leur traitement brut plafonné défini à
+      l'article R. 426-5 a. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000024795134
+    article: R. 426-7, rédaction du 1er janvier 2012
+    en_vigueur: 2012-01-01
+    citation: >-
+      « [...] une cotisation égale à 13,632 % du traitement brut plafonné défini à
+      l'article R. 426-5 a. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000048438223
+    article: D. 6527-14 du code des transports
+    en_vigueur: 2023-11-22
+    citation: >-
+      « Les cotisations mentionnées aux articles D. 6527-12 et D. 6527-13 sont appelées à
+      concurrence d'un taux d'appel fixé à : [...] 5° 105 % à compter de l'exercice
+      2016. »
+    lu_le: 2026-11-24
+  bornes:
+    revenu.annee: [2016-01-01, 2024-01-01]
+  contenu:
+    droit: >-
+      7,668 % et 13,632 %, appelés à 105 % au moins ; un demi-point de plus l'année
+      suivante si le fonds, à trente ans, tombe sous cinq années de prestations, et un
+      demi-point au plus au choix du conseil d'administration, sans dépasser 110 % ; la
+      caisse a appelé 109,5 % en 2022 et 110 % en 2023 (rapport de gestion 2023), soit
+      8,40 % et 14,93 % en 2022, 8,43 % et 15,00 % en 2023
+    conditions: >-
+      les taux de 2017 à 2021 ne sont pas publiés dans ce qui a été lu (sources.a_relire)
+    parametres:
+      taux_salarial: 0.07668
+      taux_patronal: 0.13632
+      plafonds_de_l_assiette: 8
+      hausse_automatique: 0.005
+      hausse_du_conseil: 0.005
+      annees_de_prestations: 5
+      horizon_en_annees: 30
+    table:
+      fichier: legislation/crpn_par_version.csv
+      lignes:
+        entree_en_vigueur: ['2012-01-01', '2021-01-01']
+        article: [R426-8]
+        parametre: [taux_d_appel, taux_d_appel_maximum]
+      cle: cle
+      valeur: valeur
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : le rapport de gestion de l'exercice 2023 de la caisse donne «
+    110 % en 2023 contre 109,5 % en 2022 », que tests/test_crpn_par_version.py ne lit pas
+    encore ; ces taux entreront dans tests/temoins/exemples_officiels.yaml, que l'étape 7
+    de la note 0009 occupe, avec l'intégration du régime
+- id: cent_onze_pour_cent_de_2024
+  statut: lue
+  nee_de: LEGIARTI000043495476
+  textes:
+  - id: LEGIARTI000043495476
+    article: R. 426-8, rédaction du décret n° 2021-570, applicable à compter du 1er janvier 2021
+    en_vigueur: 2021-05-13
+    citation: >-
+      « A compter de l'exercice 2024, le taux d'appel est fixé à 111 %. A la fin de cet
+      exercice, le conseil d'administration propose au Gouvernement, le cas échéant, une
+      modification du taux d'appel permettant de couvrir les engagements financiers
+      résultant du e de l'article R. 426-5. Les taux de cotisation obtenus, après
+      application du taux d'appel, sont arrondis à deux décimales, au centième le plus
+      proche. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000048438182
+    article: D. 6527-11 du code des transports
+    en_vigueur: 2023-11-22
+    citation: >-
+      « Le salaire brut mentionné à l'article L. 6527-4, ou celui mentionné à l'article
+      D. 6527-10, est plafonné à huit fois le montant du plafond annuel de calcul des
+      cotisations mentionné à l'article L. 241-3 du code de la sécurité sociale en vigueur
+      pour l'exercice considéré. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000048438195
+    article: D. 6527-12 du code des transports
+    en_vigueur: 2023-11-22
+    citation: >-
+      « Les personnels affiliés à la Caisse lui sont redevables, selon les modalités
+      fixées par le conseil d'administration, d'une cotisation égale à 7,668 % du salaire
+      brut plafonné dans les conditions fixées par l'article D. 6527-11. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000048438198
+    article: D. 6527-13 du code des transports
+    en_vigueur: 2023-11-22
+    citation: >-
+      « Les employeurs des personnels affiliés à la Caisse lui versent une cotisation
+      égale à 13,632 % du salaire brut plafonné dans les conditions fixées par l'article
+      D. 6527-11. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000048438507
+    article: D. 6527-15 du code des transports
+    en_vigueur: 2023-11-22
+    citation: >-
+      « A compter de l'exercice 2024, le taux d'appel est fixé à 111 %. A la fin de cet
+      exercice, le conseil d'administration propose au Gouvernement, le cas échéant, une
+      modification du taux d'appel permettant de couvrir les engagements financiers
+      résultant de l'application de l'article R. 6527-42. »
+    lu_le: 2026-11-24
+  bornes:
+    revenu.annee: [2024-01-01, null]
+  contenu:
+    droit: >-
+      7,668 % pour l'affilié et 13,632 % pour l'employeur, jusqu'à huit plafonds annuels,
+      appelés à 111 % : 8,51 % et 15,13 %, 23,64 % en tout, au fonds de retraite
+    conditions: >-
+      les cotisations des fonds de majoration (1,08 % jusqu'à un plafond, 0,20 % au titre
+      du « majoration bis » en 2026) et d'assurance (0,10 %), que le conseil
+      d'administration fixe chaque année (D. 6527-70), financent la majoration temporaire
+      et l'assurance, non la pension : la fiche ne les porte pas ; le taux majoré des
+      essais et réceptions, des parachutistes et de la sécurité civile (35,47 % en 2026)
+      non plus
+    parametres:
+      taux_salarial: 0.07668
+      taux_patronal: 0.13632
+      taux_d_appel: 1.11
+      plafonds_de_l_assiette: 8
+    table:
+      fichier: legislation/crpn_par_version.csv
+      lignes:
+        entree_en_vigueur: ['2021-01-01', '2023-11-22']
+        article: [R426-8, D6527-15]
+        parametre: [taux_d_appel]
+      cle: cle
+      valeur: valeur
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : la notice de la caisse « Comment calculer vos cotisations 2026
+    » donne « 21,30 % (7,668 % part salariale et 13,632 % part patronale) appelé à 111 %
+    », 8,51 % et 15,13 %, que tests/test_crpn_par_version.py lit dans les paramètres de la
+    version ; l'exemple entrera dans tests/temoins/exemples_officiels.yaml, que l'étape 7
+    de la note 0009 occupe, avec l'intégration du régime
+approximations:
+- version: [avant_le_code_de_1967, six_et_douze_pour_cent, appel_des_quatre_cinquiemes_de_1984]
+  ecart: >-
+    La fiche de régime appelle les cotisations à 80 % de 1963 à 1994 (14,4 %), quand le
+    texte n'écrit l'appel aux quatre cinquièmes qu'à compter du 1er juillet 1984, jusqu'à
+    une date qu'il ne fixe pas, puis jusqu'à 100 % au choix du conseil d'administration.
+  effet: >-
+    non mesuré : la cotisation de 18 % en est réduite d'un cinquième, 3,6 points, pour
+    chaque année où la caisse appelait déjà 100 %
+- version: [appel_selon_n_de_1995, appel_selon_n_de_2005]
+  ecart: >-
+    La fiche de régime appelle 100 % de 1995 à 2011 (18 %) ; le texte appelle 118 - 3 N
+    %, puis 125 - 4 N + E %, selon la valeur N du fonds que la caisse ne publie pas.
+  effet: >-
+    non mesuré : à N = 5, la formule de 2005 appelle 105 % et la cotisation de 18,9 %, 5 %
+    au-dessus de celle du modèle
+- version: appel_croissant_de_2012
+  ecart: >-
+    La fiche de régime porte 21,832 % chacune des années 2012 à 2015, l'appel moyen de
+    102,5 % ; le texte appelle 101 % à 104 %, un point de plus chaque année, et arrondit
+    chaque part au centième.
+  effet: >-
+    calculé le 24 novembre 2026 : 21,51 % en 2012, 21,72 % en 2013, 21,94 % en 2014 et
+    22,15 % en 2015 ; la cotisation du modèle est de 1,5 % trop haute en 2012 et de 1,4 %
+    trop basse en 2015
+- version: [appel_selon_le_fonds_de_2016, cent_onze_pour_cent_de_2024]
+  ecart: >-
+    La fiche de régime porte 105 % de 2016 à 2025 (22,365 %), et 111 % depuis 2026 sans
+    l'arrondi au centième de chaque part ; le texte appelle 111 % depuis l'exercice 2024,
+    et la caisse a appelé 109,5 % en 2022 et 110 % en 2023.
+  effet: >-
+    calculé le 24 novembre 2026 : 23,33 % en 2022, 23,43 % en 2023, 23,64 % en 2024 et
+    2025, quand le modèle porte 22,365 % : 4,1 %, 4,5 % et 5,4 % de cotisation en moins,
+    sur le compte notionnel qu'elle alimente ; en 2026, 23,643 % contre 23,64 %
+reformes:
+- navigants_2012
+code:
+  moteur: >-
+    la fiche de régime porte, période par période, un taux unique
+    (`taux_cotisation_retraite`), le taux de base multiplié par un taux d'appel moyen, et
+    sa part salariale ; `ConstructeurCompte.tauxEffectif` le lit pour la cotisation qui
+    alimente le compte notionnel. Les versions ne sont pas lues par le moteur : ni
+    l'appel de chaque exercice, ni l'arrondi au centième.
+  javascript: >-
+    moteur/js/compte.js : ConstructeurCompte.tauxEffectif
+  parametres: >-
+    contenu.parametres de chaque version : taux_salarial, taux_patronal, taux_d_appel,
+    taux_d_appel_maximum, appel_constante_n_au_dessus_de_deux,
+    appel_pente_n_au_dessus_de_deux, appel_constante_n_de_deux_au_plus,
+    appel_pente_n_de_deux_au_plus, ecart_du_conseil, ecart_des_deux_premieres_annees,
+    appel_constante, appel_pente, plafonds_de_l_assiette, hausse_automatique,
+    hausse_du_conseil, annees_de_prestations, horizon_en_annees ;
+    legislation/crpn_par_version.csv : parametre, cle, cle_fin, valeur ;
+    regimes/crpnpac.yaml, regimes/crpnpac_tranche_2.yaml : taux_cotisation_retraite,
+    part_salariale, assiette
+  tests: [tests/test_crpn_par_version.py]
+historique:
+- >-
+  2026-11-24 — la fiche naît (note de décision 0009) : la cotisation et son taux d'appel,
+  que la fiche crpn_pension_des_navigants disait en prose, se découpent en versions sur
+  l'année des revenus ; les taux d'appel écrits sont dans legislation/crpn_par_version.csv,
+  que lit scripts/fetch/dila_legi_crpn.py, et ceux de 2022 à 2026 se lisent aux rapports
+  et à la notice de la caisse.

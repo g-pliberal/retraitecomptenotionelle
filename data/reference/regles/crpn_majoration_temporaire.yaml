@@ -1,0 +1,502 @@
+schema_version: 1
+id: crpn_majoration_temporaire
+intitule: >-
+  Navigants de l'aviation civile (CRPN) : de l'âge d'ouverture à soixante ans, puis à
+  l'âge légal depuis 2012, la pension est majorée par annuité, vingt-cinq au plus, de 1
+  % du plafond en 1984, puis de 0,8 % du plafond mensuel depuis 2005, si elle est sans
+  décote depuis 2012, et doublée de soixante-deux ans à l'âge légal depuis 2023.
+domaine: depart_anticipe
+regimes: [crpnpac, crpnpac_tranche_2]
+etape: liquider_chaque_regime
+face: droit
+etat: manquante
+lit:
+- l'âge de l'affilié à la date d'effet de la pension et les annuités validées à titre
+  onéreux, vingt-cinq au plus
+- la décote de la pension (fiche decote_crpn), depuis 2012
+- le plafond de la sécurité sociale à la date de liquidation, l'âge légal de sa
+  génération (L. 161-17-2 du code de la sécurité sociale) et, depuis 2023, sa durée
+  d'assurance tous régimes
+- jusqu'en 2017, la couverture de l'affilié par un régime obligatoire d'assurance
+  maladie
+- liquidation.date_effet
+ecrit:
+- la majoration mensuelle de la pension de la caisse, servie de son âge de début à son
+  âge de fin
+dates_qui_decident:
+- liquidation.date_effet
+effet: >-
+  Les navigants partis sans décote avant l'âge légal, que le modèle sert sans la
+  majoration : 801 € par mois en 2026 pour vingt-cinq annuités (9 612 € par an), de
+  cinquante-cinq ans à l'âge légal, 1 602 € de soixante-deux ans à l'âge légal pour qui a
+  la durée du taux plein ; né le 10 février 1971, entré à vingt-cinq ans, parti le 1er
+  mars 2026 avec trente annuités, il reçoit du modèle 16 911,54 € par an de la caisse, et
+  le texte y ajoute 9 612 € par an.
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-06-30
+  lectures:
+  - type: legifrance
+    reference: >-
+      Code de l'aviation civile, R. 426-16-1, toutes ses rédactions
+      (LEGIARTI000006845228 à LEGIARTI000006845231, LEGIARTI000024795195,
+      LEGIARTI000026911765, LEGIARTI000036880164) ; décret n° 2011-1500, article 26, II
+      (LEGIARTI000024779267, LEGIARTI000044496248) ; code des transports, R. 6527-46
+      (LEGIARTI000048325154, LEGIARTI000048441026, LEGIARTI000053225407) et R. 6527-46-1
+      (LEGIARTI000048438125, LEGIARTI000053225414) : index LEGI du dépôt, dump du 13
+      juillet 2025 et incréments jusqu'au 23 novembre 2026
+    date: 2026-11-24
+  - type: autre
+    reference: >-
+      CRPN, notices « Calcul des pensions CRPN » des droits depuis le 1er janvier 2012
+      (mise à jour du 1er décembre 2015, téléchargement 3124, empreinte SHA-256
+      b0e610b3a2c58941…) et depuis le 7 mai 2018 (mise à jour de novembre 2026,
+      téléchargement 3125, empreinte SHA-256 91f30e57756987cd…) : « M = PSSannuel / 12 ×
+      0,8% x Min(9000,TT)/ 360 », TT étant le « temps total validé en jours à titre
+      onéreux »
+    url: https://www.crpn.fr/notices-et-formulaires/
+    date: 2026-11-01
+  - type: autre
+    reference: >-
+      CRPN, page « La majoration temporaire » (mise à jour du 21 octobre 2026, empreinte
+      SHA-256 de34d438117eedbd…) et barèmes 2026 (page « Les barèmes 2026 », mise à jour
+      du 28 octobre 2026, empreinte SHA-256 4189a8b733a54ef4…) : « Majoration : montant
+      mensuel brut pour 9 000 jours 801 € », lues le 24 novembre 2026
+    url: https://www.crpn.fr/je-suis-actif/les-composantes-de-la-retraite/la-majoration-temporaire/
+    date: 2026-10-28
+  lectures_divergentes:
+  - >-
+    De 2005 à 2023, le texte majore « par annuité validée » ; la caisse compte les jours
+    « validés à titre onéreux » (notices 3124 et 3125), ce que le texte n'écrit qu'à
+    compter du 1er novembre 2023 (R. 6527-46). La fiche suit le texte et le signale.
+  - >-
+    Du 1er janvier 2022 au 31 octobre 2023, R. 426-16-1 fait commencer la majoration « au
+    plus tôt à l'âge mentionné au 1° du A du II de l'article R. 426-11 », que la
+    rédaction de R. 426-11 du décret n° 2021-1637 n'écrit plus ; la caisse la verse « à
+    compter de 55 ans pour les droits liquidés depuis le 01/01/2021 », âge que R. 6527-46
+    écrit depuis le 1er novembre 2023. La fiche suit la caisse.
+  a_relire:
+  - >-
+    « 1 p. 100 du plafond de la sécurité sociale » (rédactions de 1984 et de 1990) : le
+    texte ne dit pas si le plafond est annuel ou mensuel ; la fiche lit le plafond annuel,
+    la pension étant alors annuelle. Un exemple de la caisse d'avant 1995 le dirait.
+  - >-
+    La majoration du conseil d'administration de 1984 à 2004 et le fonds qui la finance
+    (« Fonds spécial », R. 426-27, b, puis fonds de majoration) : les cotisations de ce
+    fonds ne sont pas dans la fiche crpn_cotisation.
+versions:
+- id: avant_le_code_de_1984
+  statut: supposee
+  hypothese: >-
+    aucune majoration : le droit d'avant le 1er juillet 1984 n'est pas dans l'index LEGI
+    et n'a pas été lu
+  fiabilite: faible
+  bornes:
+    liquidation.date_effet: [null, 1984-07-01]
+  contenu:
+    droit: >-
+      pas de règle lue : la pension est supposée servie sans majoration
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt, qui n'en ont aucun de la
+    caisse, et dans les notices et les pages de la caisse, qui ne décrivent que le droit
+    depuis 2012
+- id: un_pour_cent_du_plafond_de_1984
+  statut: lue
+  nee_de: LEGIARTI000006845228
+  textes:
+  - id: LEGIARTI000006845228
+    article: R. 426-16-1 du code de l'aviation civile, rédaction du 1er juillet 1984
+    en_vigueur: 1984-07-01
+    citation: >-
+      « Pour la période de jouissance comprise entre cinquante et soixante ans, la
+      pension est, pour toute année validée dans la limite de vingt-cinq ans, assortie
+      d'une majoration dont le taux est fixé à 1 p. 100 du plafond de la sécurité sociale
+      pour les affiliés bénéficiant des prestations d'un régime légal obligatoire
+      d'assurance maladie maternité et à 1,4 p. 100 pour les affiliés ne bénéficiant pas
+      de ces mêmes prestations à titre personnel ou d'ayant droit. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006845229
+    article: R. 426-16-1, rédaction du 1er juillet 1990
+    en_vigueur: 1990-07-01
+    citation: >-
+      « Pour la période de jouissance comprise entre cinquante et soixante ans, la
+      pension est, pour toute année validée dans la limite de vingt-cinq ans, assortie
+      d'une majoration dont le taux est fixé à 1 p. 100 du plafond de la sécurité sociale
+      [...] », mot pour mot la rédaction de 1984
+    lu_le: 2026-11-24
+  bornes:
+    liquidation.date_effet: [1984-07-01, 1995-07-01]
+  contenu:
+    droit: >-
+      de cinquante à soixante ans, la pension est majorée de 1 % du plafond de la
+      sécurité sociale par année validée, vingt-cinq au plus ; de 1,4 % pour l'affilié
+      sans assurance maladie obligatoire
+    conditions: >-
+      le plafond n'est dit ni annuel ni mensuel (sources.a_relire) ; la majoration ne
+      demande ni taux plein ni durée
+    parametres:
+      age_debut: 50
+      age_fin: 60
+      annuites_maximum: 25
+      taux_du_plafond_par_annuite: 0.01
+      taux_sans_assurance_maladie: 0.014
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et dans les notices et les
+    pages de la caisse, qui ne décrivent que le droit depuis 2012
+- id: limite_de_la_deuxieme_tranche_de_1995
+  statut: lue
+  nee_de: LEGIARTI000006845230
+  textes:
+  - id: LEGIARTI000006845230
+    article: R. 426-16-1, rédaction du 1er juillet 1995
+    en_vigueur: 1995-07-01
+    citation: >-
+      « Pour la période de jouissance comprise entre l'âge auquel l'affilié aura atteint
+      le nombre d'annuités nécessaires pour l'ouverture du droit à pension et soixante
+      ans, la pension mensuelle est, pour toute annuité validée dans la limite de
+      vingt-cinq ans, assortie d'une majoration dont le taux est fixé à 1,21 pour dix
+      mille de la limite supérieure de la deuxième tranche de salaire définie au point e
+      de l'article R. 426-5 pour les affiliés bénéficiant des prestations d'un régime
+      légal obligatoire d'assurance maladie maternité et à 1,69 pour dix mille pour les
+      affiliés ne bénéficiant pas de ces mêmes prestations à titre personnel ou d'ayant
+      droit. »
+    lu_le: 2026-11-24
+  bornes:
+    liquidation.date_effet: [1995-07-01, 2005-01-01]
+  contenu:
+    droit: >-
+      de l'âge où l'affilié a les annuités de l'ouverture du droit à soixante ans, la
+      pension mensuelle est majorée, par annuité validée, vingt-cinq au plus, de 1,21 pour
+      dix mille de la limite supérieure de la deuxième tranche de salaire ; de 1,69 pour
+      dix mille sans assurance maladie obligatoire
+    conditions: >-
+      les annuités de l'ouverture du droit sont celles de R. 426-11-1, qui suivent la
+      valeur N du fonds (fiche crpn_ouverture_du_droit) ; la limite de la deuxième tranche
+      est celle de R. 426-5, e, réévaluée chaque année
+    parametres:
+      age_fin: 60
+      annuites_maximum: 25
+      taux_de_la_limite_de_la_deuxieme_tranche_par_annuite: 0.000121
+      taux_sans_assurance_maladie: 0.000169
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et dans les notices et les
+    pages de la caisse, qui ne décrivent que le droit depuis 2012
+- id: plafond_mensuel_de_2005
+  statut: lue
+  nee_de: LEGIARTI000006845231
+  textes:
+  - id: LEGIARTI000006845231
+    article: R. 426-16-1, rédaction du 1er janvier 2005
+    en_vigueur: 2005-01-01
+    citation: >-
+      « Pour la période de jouissance comprise entre l'âge auquel l'affilié aura atteint
+      le nombre d'annuités nécessaires pour l'ouverture du droit à pension, et ce au plus
+      tôt au cinquantième anniversaire, et soixante ans, la pension mensuelle est assortie
+      d'une majoration dans les conditions suivantes : - pour les affiliés bénéficiant des
+      prestations d'un régime légal obligatoire d'assurance maladie maternité autre que
+      celui instauré par la loi n° 99-641 du 27 juillet 1999 portant création d'une
+      couverture maladie universelle, la majoration est d'un montant de 0,8 % du plafond
+      mensuel de calcul des cotisations de la sécurité sociale en vigueur, par annuité
+      validée dans la limite de vingt-cinq ; - pour les affiliés entrant dans le champ
+      d'application de la loi du 27 juillet 1999 mentionnée ci-dessus, la majoration est
+      d'un montant comprenant, d'une part, 0,8 % du plafond mensuel [...] par annuité
+      validée dans la limite de vingt-cinq, et, d'autre part, 5 % de la pension mensuelle
+      calculée conformément aux deux premiers alinéas du présent article ; - pour les
+      affiliés n'entrant dans aucun des deux cas prévus ci-dessus, la majoration est d'un
+      montant de 1,12 % du plafond mensuel [...] par annuité validée dans la limite de
+      vingt-cinq. »
+    lu_le: 2026-11-24
+  bornes:
+    liquidation.date_effet: [2005-01-01, 2012-01-01]
+  contenu:
+    droit: >-
+      de l'âge où l'affilié a les annuités de l'ouverture du droit, cinquante ans au plus
+      tôt, à soixante ans, la pension mensuelle est majorée de 0,8 % du plafond mensuel de
+      la sécurité sociale par annuité validée, vingt-cinq au plus : 20 % du plafond
+      mensuel pour vingt-cinq annuités, 536,40 € par mois en 2007 (plafond de 2 682 €) ;
+      l'affilié à la couverture maladie universelle y ajoute 5 % de sa pension mensuelle,
+      l'affilié sans assurance maladie a 1,12 % du plafond mensuel par annuité
+    parametres:
+      age_minimum: 50
+      age_fin: 60
+      annuites_maximum: 25
+      taux_du_plafond_mensuel_par_annuite: 0.008
+      part_de_la_pension_sous_cmu: 0.05
+      taux_sans_assurance_maladie: 0.0112
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et dans les notices et les
+    pages de la caisse, qui ne décrivent que le droit depuis 2012
+- id: age_du_taux_plein_de_2012
+  statut: lue
+  nee_de: LEGIARTI000024795195
+  textes:
+  - id: LEGIARTI000024795195
+    article: R. 426-16-1, rédaction du 1er janvier 2012
+    en_vigueur: 2012-01-01
+    citation: >-
+      « Pour la période de jouissance comprise entre l'âge auquel l'affilié aura atteint
+      le nombre d'annuités nécessaires pour l'ouverture du droit à pension, et ce au plus
+      tôt à l'âge mentionné au 1° du A du II de l'article R. 426-11, et l'âge mentionné à
+      l'article L. 161-17-2 du code de la sécurité sociale, la pension mensuelle est
+      assortie d'une majoration si l'affilié remplit les conditions prévues pour la
+      liquidation d'une pension sans décote dans les conditions prévues aux articles
+      R. 426-11, R. 426-15-2, R. 426-15-3 et R. 426-17 dans les conditions suivantes :
+      [...] 0,8 % du plafond mensuel de calcul des cotisations de la sécurité sociale en
+      vigueur, par annuité validée dans la limite de vingt-cinq [...]. La majoration
+      prévue aux alinéas précédents n'est pas versée aux affiliés dont la pension prend
+      effet à compter de l'âge mentionné à l'article R. 426-12 et qui ne respectent pas la
+      condition d'annuité prévue au 2° du I de l'article R. 426-11. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000026911765
+    article: R. 426-16-1, rédaction du 2 janvier 2013
+    en_vigueur: 2013-01-02
+    citation: >-
+      « Pour la période de jouissance comprise entre l'âge auquel l'affilié aura atteint
+      le nombre d'annuités nécessaires pour l'ouverture du droit à pension, et ce au plus
+      tôt à l'âge mentionné au 1° du A du II de l'article R. 426-11, et l'âge mentionné à
+      l'article L. 161-17-2 du code de la sécurité sociale [...] », mot pour mot la
+      rédaction de 2012 pour la majoration
+    lu_le: 2026-11-24
+  - id: LEGIARTI000024779267
+    article: décret n° 2011-1500, article 26, II, rédaction d'origine
+    en_vigueur: 2012-01-01
+    citation: >-
+      « II. ― Par dérogation aux dispositions du A du II de l'article R. 426-11 du code de
+      l'aviation civile, les règles suivantes sont appliquées pour les pensions prenant
+      effet entre le 1er janvier 2012 et le 31 décembre 2020 : 1° L'âge et le nombre
+      d'annuités mentionnés au 1° sont fixés : ― du 1er janvier 2012 au 31 décembre 2012,
+      à cinquante ans et 6 mois et 26 annuités ; [...] ― du 1er janvier 2020 au 31
+      décembre 2020, à cinquante-quatre ans et 6 mois et 30 annuités »
+    lu_le: 2026-11-24
+  bornes:
+    liquidation.date_effet: [2012-01-01, 2018-05-07]
+  contenu:
+    droit: >-
+      la pension sans décote est majorée de 0,8 % du plafond mensuel par annuité validée,
+      vingt-cinq au plus, de l'âge où l'affilié a les vingt annuités de l'ouverture du
+      droit, au plus tôt l'âge du taux plein de l'année d'effet (cinquante ans et six mois
+      en 2012 à cinquante-quatre ans et six mois en 2020, cinquante-cinq ans en 2021), à
+      l'âge légal de L. 161-17-2 du code de la sécurité sociale ; la couverture maladie
+      universelle et l'absence d'assurance maladie gardent leurs taux de 2005 ; pas de
+      majoration à qui part à soixante ans sans vingt annuités
+    conditions: >-
+      sans décote : le taux plein de R. 426-11, ou l'inaptitude (R. 426-15-2), le
+      licenciement économique (R. 426-15-3), l'invalidité (R. 426-17) ; l'âge légal est
+      celui de la génération de l'affilié, que lit la fiche de l'âge légal du régime
+      général
+    parametres:
+      annuites_maximum: 25
+      annuites_ouverture: 20
+      taux_du_plafond_mensuel_par_annuite: 0.008
+      part_de_la_pension_sous_cmu: 0.05
+      taux_sans_assurance_maladie: 0.0112
+      age_minimum_depuis_2021: 55
+    table:
+      fichier: legislation/crpn_par_version.csv
+      lignes:
+        entree_en_vigueur: ['2012-01-01']
+        article: [D2011-1500-26-II]
+        parametre: [age_taux_plein]
+      cle: cle
+      valeur: valeur
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt, qui n'en ont aucun de la
+    caisse, et dans la notice 3124, qui donne la formule de la majoration sans cas
+    chiffré
+- id: taux_unique_de_2018
+  statut: lue
+  nee_de: LEGIARTI000036880164
+  textes:
+  - id: LEGIARTI000036880164
+    article: R. 426-16-1, rédaction du décret n° 2018-337
+    en_vigueur: 2018-05-07
+    citation: >-
+      « Conformément au I de l'article 2 du décret n° 2018-337 du 4 mai 2018, ces
+      dispositions s'appliquent aux pensions prenant effet à compter du lendemain de la
+      date de publication dudit décret. [...] Pour la période de jouissance comprise entre
+      l'âge auquel l'affilié aura atteint le nombre d'annuités nécessaires pour
+      l'ouverture du droit à pension, et ce au plus tôt à l'âge mentionné au 1° du A du II
+      de l'article R. 426-11, et l'âge mentionné à l'article L. 161-17-2 du code de la
+      sécurité sociale, la pension mensuelle est assortie d'une majoration, d'un montant
+      de 0,8 % du plafond mensuel de calcul des cotisations de la sécurité sociale en
+      vigueur, par annuité validée dans la limite de vingt-cinq, si l'affilié remplit les
+      conditions prévues pour la liquidation d'une pension sans décote dans les conditions
+      prévues aux articles R. 426-11, R. 426-15-2, R. 426-15-3 et R. 426-17. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000044496248
+    article: >-
+      décret n° 2011-1500, article 26, II, rédaction du décret n° 2021-1637, applicable
+      aux pensions prenant effet à compter du 1er janvier 2022
+    en_vigueur: 2021-12-16
+    citation: >-
+      « II. ― Par dérogation aux dispositions du A du II de l'article R. 426-11 du code de
+      l'aviation civile, les règles suivantes sont appliquées pour les pensions prenant
+      effet entre le 1er janvier 2012 et le 31 décembre 2020 : 1° L'âge et le nombre
+      d'annuités mentionnés au 1° sont fixés : ― du 1er janvier 2012 au 31 décembre 2012,
+      à cinquante ans et 6 mois et 26 annuités ; [...] ― du 1er janvier 2020 au 31
+      décembre 2020, à cinquante-quatre ans et 6 mois et 30 annuités », mot pour mot la
+      rédaction d'origine : ses lignes sont celles de 2012, et ne servent à aucune pension
+      prenant effet depuis 2021
+    lu_le: 2026-11-24
+  - id: LEGIARTI000048325154
+    article: R. 6527-46 du code des transports, rédaction du 1er novembre 2023
+    en_vigueur: 2023-11-01
+    citation: >-
+      « Pour la période de jouissance comprise entre l'âge auquel l'affilié aura atteint
+      le nombre d'annuités nécessaires pour l'ouverture du droit à pension, et ce au plus
+      tôt à l'âge de cinquante-cinq ans, et l'âge prévu par l'article L. 161-17-2 du code
+      de la sécurité sociale, la pension mensuelle est assortie d'une majoration si
+      l'affilié remplit les conditions fixées pour la liquidation d'une pension sans
+      décote prévue par les articles R. 6527-22 et R. 6527-24 à R. 6527-27. Cette
+      majoration est d'un montant de 0,8 % du plafond mensuel de calcul des cotisations
+      de la sécurité sociale en vigueur à la date d'effet de la liquidation, par annuité
+      validée à titre onéreux dans la limite de vingt-cinq. »
+    lu_le: 2026-11-24
+  bornes:
+    liquidation.date_effet: [2018-05-07, 2023-11-22]
+  contenu:
+    droit: >-
+      la pension sans décote est majorée de 0,8 % du plafond mensuel par annuité,
+      vingt-cinq au plus, pour tous, de l'âge de l'ouverture du droit, au plus tôt l'âge
+      du taux plein de l'année d'effet puis cinquante-cinq ans, à l'âge légal de
+      L. 161-17-2 ; depuis le 1er novembre 2023, les annuités sont celles validées à titre
+      onéreux et le plafond celui de la date d'effet
+    conditions: >-
+      l'âge où elle commence est, de 2018 à 2020, celui de l'article 26, II (cinquante-trois
+      ans et six mois en 2018 à cinquante-quatre ans et six mois en 2020), puis
+      cinquante-cinq ans (sources.lectures_divergentes)
+    parametres:
+      annuites_maximum: 25
+      annuites_ouverture: 20
+      taux_du_plafond_mensuel_par_annuite: 0.008
+      age_minimum_depuis_2021: 55
+    table:
+      fichier: legislation/crpn_par_version.csv
+      lignes:
+        entree_en_vigueur: ['2012-01-01', '2022-01-01']
+        article: [D2011-1500-26-II]
+        parametre: [age_taux_plein]
+      cle: cle
+      valeur: valeur
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et dans la notice 3125, qui
+    donne la formule de la majoration (« M = PSSannuel / 12 × 0,8% x Min(9000,TT)/ 360 »)
+    sans cas chiffré
+- id: doublement_de_2023
+  statut: lue
+  nee_de: LEGIARTI000048441026
+  textes:
+  - id: LEGIARTI000048441026
+    article: R. 6527-46 du code des transports, rédaction du 22 novembre 2023
+    en_vigueur: 2023-11-22
+    citation: >-
+      « [...] Cette majoration est d'un montant de 0,8 % du plafond mensuel de calcul des
+      cotisations de la sécurité sociale en vigueur à la date de liquidation de la
+      pension, par annuité validée à titre onéreux dans la limite de vingt-cinq. La
+      majoration mentionnée aux alinéas précédents n'est pas versée aux affiliés dont la
+      pension prend effet à compter de l'âge prévu par l'article R. 6527-23 et qui ne
+      respectent pas la condition d'annuité prévue par le 2° de l'article R. 6527-21. Pour
+      la période de jouissance allant de soixante-deux ans à l'âge mentionné à l'article
+      L. 161-17-2 du code de la sécurité sociale, et sous réserve que l'affilié justifie
+      de la durée d'assurance mentionnée au deuxième alinéa de l'article L. 351-1 du même
+      code et ne soit pas éligible au bénéfice d'un départ à la retraite au titre de
+      l'article L. 351-1-1 de ce code, la majoration prévue au premier alinéa est doublée,
+      sans pouvoir excéder 40 % du plafond mensuel prévu par l'article L. 241-3 de ce même
+      code, dans son montant en vigueur à la date de liquidation de cette majoration. Pour
+      la période de jouissance mentionnée à l'alinéa précédent, les affiliés ayant cessé
+      leur activité de navigants entre cinquante-cinq ans et l'âge mentionné au premier
+      alinéa de l'article L. 6521-4 en raison d'une décision d'inaptitude définitive du
+      conseil médical de l'aéronautique civile, la majoration est doublée, sous la
+      condition de plafond prévue au même alinéa [...] »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000053225407
+    article: R. 6527-46, rédaction du 29 décembre 2025
+    en_vigueur: 2025-12-29
+    citation: >-
+      « [...] en raison d'une décision d'inaptitude permanente du conseil médical de
+      l'aéronautique civile, la majoration est doublée, sous la condition de plafond
+      prévue au même alinéa [...] », la rédaction de 2023 où « inaptitude permanente »
+      remplace « inaptitude définitive »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000048438125
+    article: R. 6527-46-1 du code des transports, rédaction du 22 novembre 2023
+    en_vigueur: 2023-11-22
+    citation: >-
+      « La pension mensuelle est assortie d'une prestation versée aux affiliés ayant cessé
+      leur activité de navigants à partir de l'âge mentionné au premier alinéa de l'article
+      L. 6521-4 et dont, à la suite de la rupture de leur contrat de travail de navigant,
+      les droits aux allocations [...] ont pris fin. [...] Elle ne peut, par ailleurs, être
+      cumulée ni avec la majoration mentionnée aux premier, quatrième et cinquième alinéas
+      de l'article R. 6517-46 du présent code ni avec des revenus issus d'une reprise
+      d'activité professionnelle. »
+    lu_le: 2026-11-24
+  bornes:
+    liquidation.date_effet: [2023-11-22, null]
+  contenu:
+    droit: >-
+      la pension sans décote est majorée de 0,8 % du plafond mensuel de la date de
+      liquidation par annuité validée à titre onéreux, vingt-cinq au plus, de l'âge de
+      l'ouverture du droit, cinquante-cinq ans au plus tôt, à l'âge légal de L. 161-17-2 :
+      801 € par mois en 2026 pour vingt-cinq annuités ; de soixante-deux ans à l'âge
+      légal, elle est doublée, sans dépasser 40 % du plafond mensuel, pour qui a la durée
+      d'assurance du taux plein et n'a pas droit à la carrière longue, et pour l'inapte
+      sorti entre cinquante-cinq et soixante ans qui n'a pas cette durée
+    conditions: >-
+      la prestation de R. 6527-46-1, servie au navigant sorti à soixante ans dont le
+      chômage a pris fin, ne se cumule pas avec la majoration (le texte de 2023 renvoie à «
+      R. 6517-46 », que sa rédaction du 29 décembre 2025, LEGIARTI000053225414, corrige en
+      R. 6527-46) ; la prestation elle-même, la moitié du salaire mensuel moyen des
+      trente-six derniers mois dans la limite de la moitié du plafond mensuel, n'est pas
+      de cette fiche
+    parametres:
+      annuites_maximum: 25
+      annuites_ouverture: 20
+      taux_du_plafond_mensuel_par_annuite: 0.008
+      age_minimum: 55
+      age_du_doublement: 62
+      coefficient_du_doublement: 2
+      plafond_du_doublement: 0.4
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : les barèmes 2026 de la caisse donnent « Majoration : montant
+    mensuel brut pour 9 000 jours 801 € », que tests/test_crpn_par_version.py lit dans les
+    paramètres de la version (4 005 € × 0,8 % × 25) ; l'exemple entrera dans
+    tests/temoins/exemples_officiels.yaml, que l'étape 7 de la note 0009 occupe, avec
+    l'intégration du régime ; aucun cas chiffré du doublement n'a été trouvé
+textes_sans_effet:
+- id: LEGIARTI000053225414
+  article: R. 6527-46-1, rédaction du 29 décembre 2025
+  en_vigueur: 2025-12-29
+  motif: >-
+    corrige le renvoi à « R. 6517-46 » en R. 6527-46 et celui à D. 6527-19 en R. 6527-29 ;
+    le non-cumul avec la majoration reste le même
+reformes:
+- navigants_2012
+code:
+  moteur: >-
+    la règle manque : la pension de la caisse est liquidée sans majoration, dans les
+    deux moteurs ; elle entrera dans la liquidation de chaque régime, servie de son âge
+    de début à l'âge légal, une fois que la liquidation saura servir une part temporaire
+    de pension.
+  javascript: >-
+    moteur/js/droit/liquider.js : liquiderChaqueRegime
+  parametres: >-
+    contenu.parametres de chaque version : age_debut, age_fin, annuites_maximum,
+    taux_du_plafond_par_annuite, taux_sans_assurance_maladie,
+    taux_de_la_limite_de_la_deuxieme_tranche_par_annuite, age_minimum,
+    taux_du_plafond_mensuel_par_annuite, part_de_la_pension_sous_cmu, annuites_ouverture,
+    age_minimum_depuis_2021, age_du_doublement, coefficient_du_doublement,
+    plafond_du_doublement ; legislation/crpn_par_version.csv : parametre, cle, cle_fin,
+    valeur
+  tests: [tests/test_crpn_par_version.py]
+historique:
+- >-
+  2026-11-24 — la fiche naît (note de décision 0009) : la majoration temporaire, que la
+  fiche crpn_pension_des_navigants disait en prose et en approximation, se découpe en
+  versions, du 1 % du plafond de 1984 au doublement de 2023 ; elle reste manquante.

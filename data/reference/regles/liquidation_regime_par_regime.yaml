@@ -209,7 +209,7 @@ versions:
       conditions suivantes : Avoir atteint l'âge de cinquante ans ; [...] ») ; l'âge de
       la caisse est dans R. 426-15-1 : cinquante ans, et dès quarante-cinq ans par
       anticipation, de 1984 à 2011, que le modèle refuse (fiche
-      crpn_pension_des_navigants, approximations). La date d'effet est celle de la
+      crpn_ouverture_du_droit, approximations). La date d'effet est celle de la
       demande : « l'entrée en jouissance d'une pension pour laquelle un droit est ouvert
       prend effet le premier jour du mois suivant la réception de la demande » (R. 426-15-4,
       LEGIARTI000006845227, du 1er juillet 1995 au 1er novembre 2023) ; le modèle date
@@ -429,10 +429,10 @@ sources:
     L. 161-17-2 (note 130/2026-11-05-crpnpac-et-regime-general.md). Restent : la
     condition de vingt annuités de R. 426-11, I, 2°, que le modèle n'oppose pas, abaissée
     de 2012 à 2019 par le décret n° 2011-1500, article 26, I (« à 17 annuités » en 2014,
-    « à 19,5 annuités » en 2019 : fiche crpn_pension_des_navigants) ; et l'âge de la
+    « à 19,5 annuités » en 2019 : fiche crpn_ouverture_du_droit) ; et l'âge de la
     CRPNPAC avant 2012, lu le 5 novembre 2026 (relecture R-N) : cinquante ans et, par
     anticipation, quarante-cinq (R. 426-15-1 de 1984 et de 1995), que le modèle refuse
-    (fiche crpn_pension_des_navigants). Les notes 130/2026-11-05-relecture-de-n-crpnpac.md
+    (fiche crpn_ouverture_du_droit). Les notes 130/2026-11-05-relecture-de-n-crpnpac.md
     et 130/2026-11-05-retouches-de-la-relecture-r-n.md disent le détail. Instruites le
     5 novembre 2026 (file N de la vague 9) : la CAVOM, la CARPIMKO et la CPRN se
     servent à leur âge, sans la base ; la CAVP s'ouvre à l'âge de la base, sauf en
@@ -630,6 +630,10 @@ historique:
   16, I) ; né en décembre 1964, parti à 61 ans et 9 mois, l'assuré reçoit ses points à
   0,7625 dès septembre 2026, et non à 0,90 à l'âge légal (exemple
   ircantec_minoration_age_avant_l_age_legal).
+- >-
+  2026-11-24 — renvois : l'âge et les annuités où s'ouvre la caisse des navigants, et
+  l'article 26 du décret n° 2011-1500, sont dans la fiche crpn_ouverture_du_droit, née
+  ce jour du découpage de crpn_pension_des_navigants.
 effet: >-
   Tout polypensionné dont les régimes n'ouvrent pas au même âge : le fonctionnaire de
   catégorie active ou le militaire qui a aussi travaillé dans le privé, l'agent d'un
@@ -649,7 +653,7 @@ textes_sans_effet:
     personnes nées jusqu'au 31 décembre 1962 » à « 29 annuités pour les personnes nées
     en 1970 », pour les pensions prenant effet à compter du 1er janvier 2022, et abroge
     le VII ; le I, les annuités de 2012 à 2019 que la fiche lit (« à 17 annuités » en
-    2014), mot pour mot ; la fiche crpn_pension_des_navigants la rattache
+    2014), mot pour mot ; la fiche crpn_ouverture_du_droit la rattache
 - id: LEGIARTI000047453110
   article: L. 351-1-3 CSS
   en_vigueur: 2023-09-01

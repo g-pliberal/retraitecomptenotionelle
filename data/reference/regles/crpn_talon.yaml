@@ -1,0 +1,181 @@
+schema_version: 1
+id: crpn_talon
+intitule: >-
+  Navigants de l'aviation civile (CRPN) : depuis 2012, la pension de l'affilié qui compte
+  vingt-cinq annuités cotisées ou rachetées ne peut être inférieure, avant décote, à 2 %
+  du plafond annuel par annuité, puis depuis 2019 à 795 € par annuité, revalorisés comme
+  l'indice corrigé de variation des salaires depuis 2020.
+domaine: minima
+regimes: [crpnpac, crpnpac_tranche_2]
+etape: liquider_chaque_regime
+face: droit
+etat: manquante
+lit:
+- les annuités cotisées ou rachetées (R. 426-14, puis R. 6527-29 à R. 6527-33) à la date
+  d'effet, vingt-cinq au moins
+- la pension de la caisse avant décote, de la liquidation de la totalité des droits
+- le plafond annuel de la sécurité sociale (2012 à 2018), puis l'indice corrigé de
+  variation des salaires de l'année d'effet
+- liquidation.date_effet
+ecrit:
+- le minimum de la pension de la caisse, avant décote
+dates_qui_decident:
+- liquidation.date_effet
+effet: >-
+  Les navigants de vingt-cinq annuités et plus aux salaires modestes, que le modèle sert
+  sous le minimum : né le 10 février 1971, entré à vingt-cinq ans, parti le 1er mars 2026
+  avec trente annuités au salaire de 0,8 fois le salaire moyen, il reçoit du modèle 16
+  911,54 € par an de la caisse, quand le minimum de 2026, 0,21364 € par mois et par jour
+  de carrière, lui garantit 27 687,74 € (+64 %) ; au salaire moyen, 21 139,42 € au lieu
+  du même minimum (+31 %).
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-06-30
+  lectures:
+  - type: legifrance
+    reference: >-
+      Code de l'aviation civile, R. 426-16-3 (LEGIARTI000024780844,
+      LEGIARTI000036880143) ; code des transports, R. 6527-47 (LEGIARTI000048325156) :
+      index LEGI du dépôt, dump du 13 juillet 2025 et incréments jusqu'au 23 novembre 2026
+    date: 2026-11-24
+  - type: autre
+    reference: >-
+      CRPN, page « Le talon » (mise à jour du 6 octobre 2026, empreinte SHA-256
+      275ec50eb15deab7…) et barèmes 2026 (page « Les barèmes 2026 », mise à jour du 28
+      octobre 2026, empreinte SHA-256 4189a8b733a54ef4…) : « Talon : valeur mensuelle pour
+      1 jour de carrière (minimum 9 000) 0,21364 € », lues le 24 novembre 2026
+    url: https://www.crpn.fr/je-suis-actif/les-composantes-de-la-retraite/le-talon/
+    date: 2026-10-28
+  a_relire:
+  - >-
+    La valeur du talon de chaque année de 2020 à 2025, et l'indice corrigé de variation
+    des salaires qui la revalorise (R. 426-5, b, puis R. 6527-35, que l'index ne porte
+    pas) : seule celle de 2026 a été lue.
+versions:
+- id: sans_minimum
+  statut: lue
+  textes:
+  - reference: >-
+      CRPN, page « Le talon », mise à jour du 6 octobre 2026
+    article: le talon, droit des liquidations depuis le 1er janvier 2012
+    empreinte: 275ec50eb15deab7ae1fddbe528d027dcfaf6599060599e43fcbbd49c441cbb9
+    citation: >-
+      « Le droit au bénéfice du talon n'est ouvert qu'aux liquidations totales de droits
+      prenant effet à compter du 1er janvier 2012. »
+    lu_le: 2026-11-24
+  bornes:
+    liquidation.date_effet: [null, 2012-01-01]
+  contenu:
+    droit: >-
+      aucun minimum : R. 426-16-3, que le décret n° 2011-1500 crée, n'est en vigueur qu'à
+      compter du 1er janvier 2012, et l'index n'en porte aucune rédaction antérieure
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt, qui n'en ont aucun de la
+    caisse, et dans les pages de la caisse
+- id: deux_pour_cent_du_plafond
+  statut: lue
+  nee_de: LEGIARTI000024780844
+  textes:
+  - id: LEGIARTI000024780844
+    article: R. 426-16-3 du code de l'aviation civile, rédaction du 1er janvier 2012
+    en_vigueur: 2012-01-01
+    citation: >-
+      « Lorsque le nombre d'annuités ayant fait l'objet de cotisations ou de rachats, en
+      application de l'article R. 426-14, est au moins égal à vingt-cinq, la pension
+      calculée à la date d'effet du droit et avant application d'une décote ne peut être
+      inférieure à 2 % du plafond annuel de la sécurité sociale mentionné à l'article
+      L. 241-3 par annuité cotisée ou rachetée en application de l'article R. 426-14. »
+    lu_le: 2026-11-24
+  bornes:
+    liquidation.date_effet: [2012-01-01, 2019-01-01]
+  contenu:
+    droit: >-
+      avec vingt-cinq annuités cotisées ou rachetées, la pension avant décote ne peut être
+      inférieure à 2 % du plafond annuel de la sécurité sociale par annuité cotisée ou
+      rachetée : 760,80 € par annuité en 2015 (plafond de 38 040 €), 19 020 € par an pour
+      vingt-cinq annuités
+    conditions: >-
+      la décote s'applique ensuite au minimum (fiche decote_crpn) ; les annuités validées
+      à titre gratuit n'y comptent pas
+    parametres:
+      annuites_minimum: 25
+      taux_du_plafond_annuel_par_annuite: 0.02
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et dans les notices et les
+    pages de la caisse, qui ne chiffrent le talon que pour 2019 et 2026
+- id: sept_cent_quatre_vingt_quinze_euros
+  statut: lue
+  nee_de: LEGIARTI000036880143
+  textes:
+  - id: LEGIARTI000036880143
+    article: R. 426-16-3, rédaction du décret n° 2018-337
+    en_vigueur: 2019-01-01
+    citation: >-
+      « Conformément au II de l'article 2 du décret n° 2018-337 du 4 mai 2018, ces
+      dispositions entrent en vigueur le 1er janvier 2019. Lorsque le nombre d'annuités
+      ayant fait l'objet de cotisations ou de rachats, en application de l'article
+      R. 426-14, est au moins égal à vingt-cinq, la pension résultant de la liquidation de
+      la totalité des droits calculée à la date d'effet du droit et avant application
+      d'une décote ne peut être inférieure à un montant annuel de 795 € par annuité
+      cotisée ou rachetée en application de l'article R. 426-14. A compter du 1er janvier
+      2020, ce montant est revalorisé chaque année du coefficient d'évolution de l'indice
+      corrigé de variation des salaires appliqué au 1er janvier de l'année correspondante
+      dans les conditions prévues au b de l'article R. 426-5. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000048325156
+    article: R. 6527-47 du code des transports
+    en_vigueur: 2023-11-01
+    citation: >-
+      « Lorsque le nombre d'annuités ayant fait l'objet, en application des articles
+      R. 6527-29 à R. 6527-33, de cotisations ou de rachats, est au moins égal à
+      vingt-cinq, la pension résultant de la liquidation de la totalité des droits
+      calculée à la date d'effet du droit et avant application d'une décote ne peut être
+      inférieure à un montant annuel de 795 euros par annuité cotisée ou rachetée en
+      application des articles R. 6527-29 à R. 6527-33. A compter du 1er janvier 2020, ce
+      montant est revalorisé chaque année du coefficient d'évolution de l'indice corrigé
+      de variation des salaires appliqué au 1er janvier de l'année correspondante dans les
+      conditions prévues par l'article R. 6527-35. »
+    lu_le: 2026-11-24
+  bornes:
+    liquidation.date_effet: [2019-01-01, null]
+  contenu:
+    droit: >-
+      avec vingt-cinq annuités cotisées ou rachetées, la pension de la liquidation de la
+      totalité des droits ne peut être inférieure, avant décote, à 795 € par an et par
+      annuité cotisée ou rachetée, revalorisés depuis 2020 comme l'indice corrigé de
+      variation des salaires : 0,21364 € par mois et par jour de carrière en 2026, soit
+      922,92 € par annuité et 23 073,12 € par an pour vingt-cinq annuités
+    conditions: >-
+      pas de talon à la pension liquidée en partie, en temps alterné (page « Le talon ») ;
+      la décote s'applique ensuite au minimum (fiche decote_crpn)
+    parametres:
+      annuites_minimum: 25
+      montant_annuel_par_annuite: 795
+      annee_du_montant: 2019
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : les barèmes 2026 de la caisse donnent « Talon : valeur
+    mensuelle pour 1 jour de carrière (minimum 9 000) 0,21364 € », que l'indice corrigé de
+    2019 à 2026, non lu, relie aux 795 € du texte ; l'exemple entrera dans
+    tests/temoins/exemples_officiels.yaml, que l'étape 7 de la note 0009 occupe, avec
+    l'intégration du régime
+reformes:
+- navigants_2012
+code:
+  moteur: >-
+    la règle manque : la pension de la caisse est liquidée sans minimum, dans les deux
+    moteurs ; elle entrera dans la liquidation de chaque régime, avant la décote, une fois
+    lu l'indice corrigé de variation des salaires de chaque année.
+  javascript: >-
+    moteur/js/droit/liquider.js : liquiderChaqueRegime
+  parametres: >-
+    contenu.parametres de chaque version : annuites_minimum,
+    taux_du_plafond_annuel_par_annuite, montant_annuel_par_annuite, annee_du_montant
+  tests: [tests/test_crpn_par_version.py]
+historique:
+- >-
+  2026-11-24 — la fiche naît (note de décision 0009) : le minimum de la caisse, que la
+  fiche crpn_pension_des_navigants disait en prose, se découpe en versions, des 2 % du
+  plafond de 2012 aux 795 € de 2019 ; il reste manquant.

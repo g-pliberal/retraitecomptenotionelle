@@ -1,0 +1,468 @@
+schema_version: 1
+id: crpn_ouverture_du_droit
+intitule: >-
+  Navigants de l'aviation civile (CRPN) : la pension s'ouvre à cinquante ans depuis
+  1984, dès quarante-cinq ans par anticipation jusqu'en 2011 avec vingt-cinq annuités ;
+  de 1995 à 2011, les annuités du taux plein suivent la valeur N du fonds ; depuis 2012,
+  cinquante ans et vingt annuités, seize en 2012 à dix-neuf et demie en 2019, et à
+  soixante ans sans condition de durée.
+domaine: age
+regimes: [crpnpac, crpnpac_tranche_2]
+etape: ouvrir_le_droit
+face: droit
+etat: approchee
+lit:
+- l'âge de l'affilié à la date d'effet de la pension
+- les annuités acquises au titre des services valables pour la retraite (R. 426-13, puis
+  R. 6527-28) à la date d'effet, et, de 1984 à 2011, les années de services ou
+  d'affiliation à la caisse
+- de 1995 à 2011, la valeur N du fonds de retraite (R. 426-5, f)
+- liquidation.date_effet
+ecrit:
+- l'ouverture du droit à la pension de la caisse, à taux plein ou proportionnelle avant
+  2012, et l'âge où elle s'ouvre
+dates_qui_decident:
+- liquidation.date_effet
+effet: >-
+  Les navigants partis avant soixante ans sans les annuités que le texte demande, que le
+  modèle sert : né le 10 février 1964, entré à quarante ans, parti le 1er mars 2019 avec
+  quinze annuités, il reçoit 13 778,56 € par an quand le texte, qui en demande 19,5 en
+  2019, ne lui ouvre la caisse qu'à soixante ans ; et, de 1984 à 2011, les départs entre
+  quarante-cinq et cinquante ans, que le modèle refuse.
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-06-30
+  lectures:
+  - type: legifrance
+    reference: >-
+      Code de l'aviation civile, R. 426-11 (LEGIARTI000006845205, LEGIARTI000006845206,
+      LEGIARTI000023049284, LEGIARTI000024795153, LEGIARTI000044496243), R. 426-11-1
+      (LEGIARTI000006845207), R. 426-11-2 (LEGIARTI000006845208), R. 426-11-3
+      (LEGIARTI000006845209), R. 426-12 (LEGIARTI000024795157, LEGIARTI000026911750),
+      R. 426-15-1 (LEGIARTI000006845221, LEGIARTI000006845222), R. 426-15-2
+      (LEGIARTI000006845223, LEGIARTI000006845224) et R. 426-15-3 (LEGIARTI000024795183) ;
+      décret n° 2011-1500, article 26, dans ses deux rédactions (LEGIARTI000024779267,
+      LEGIARTI000044496248) ; code des transports, R. 6527-21 et R. 6527-23
+      (LEGIARTI000048325100, LEGIARTI000048325104) : index LEGI du dépôt, dump du 13
+      juillet 2025 et incréments jusqu'au 23 novembre 2026
+    date: 2026-11-24
+  - type: autre
+    reference: >-
+      CRPN, notice « Conditions de liquidation des droits à pension », droits de 2012 à
+      2021 (mise à jour de mars 2021, téléchargement 3118, empreinte SHA-256
+      902725fa77a7da2f…), et notice des droits depuis le 1er novembre 2023 (mise à jour
+      d'octobre 2026, téléchargement 6278, empreinte SHA-256 15f06070a3f7bc0e…)
+    url: https://www.crpn.fr/notices-et-formulaires/
+    date: 2026-10-01
+  - type: autre
+    reference: >-
+      CRPN, page « La pension sans décote » (mise à jour du 28 octobre 2026, empreinte
+      SHA-256 bfb43add7d4084bc…) : « une pension sans décote peut vous être versée à
+      compter de 60 ans [...] QUELLE QUE SOIT LA DUREE DE CARRIERE », lue le 24 novembre
+      2026
+    url: https://www.crpn.fr/je-suis-actif/les-dispositifs-et-conditions-de-depart/la-pension-sans-decote/
+    date: 2026-10-28
+  a_relire:
+  - >-
+    L'âge du premier alinéa de L. 6521-4 du code des transports, auquel R. 426-12 puis
+    R. 6527-23 renvoient, n'est pas dans l'index LEGI du dépôt : la fiche le tient pour
+    soixante ans, sur la page de la caisse ; l'article est à lire, avec ses rédactions
+    depuis 2010.
+  - >-
+    Le droit d'avant le 1er juillet 1984, le statut de 1951 et les articles R. 426 de
+    1967 qui fixaient l'âge, n'est pas dans l'index : la version avant_le_code_de_1984
+    est supposée.
+  - >-
+    La valeur N du fonds de retraite, chaque année de 1995 à 2011, que la caisse
+    calculait (R. 426-5, f) et que ni ses notices ni ses rapports lus ne publient : sans
+    elle, les annuités du taux plein de 1995 à 2011 (25, 32 - N ou 30) ne se chiffrent
+    pas.
+versions:
+- id: avant_le_code_de_1984
+  statut: supposee
+  hypothese: >-
+    cinquante ans, l'âge de la rédaction de 1984, que la fiche de régime applique depuis
+    1963 ; le droit d'avant le 1er juillet 1984 n'est pas dans l'index LEGI, dont les
+    seuls articles R. 426 de 1967 (R. 426-1, R. 426-4, R. 426-6 et R. 426-7) disent
+    l'affiliation, l'équilibre de la caisse et les cotisations, non l'âge
+  fiabilite: faible
+  bornes:
+    liquidation.date_effet: [null, 1984-07-01]
+  contenu:
+    droit: >-
+      pas de règle lue : la pension est supposée s'ouvrir à cinquante ans
+    parametres:
+      age_ouverture: 50
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt
+    (tests/temoins/exemples_officiels.yaml), qui n'en ont aucun de la caisse, et dans les
+    notices et les pages de la caisse, qui ne décrivent que le droit depuis 2012
+- id: cinquante_ans_de_1984
+  statut: lue
+  nee_de: LEGIARTI000006845221
+  textes:
+  - id: LEGIARTI000006845221
+    article: R. 426-15-1 du code de l'aviation civile, rédaction du 1er juillet 1984
+    en_vigueur: 1984-07-01
+    citation: >-
+      « L'entrée en jouissance de la pension prévue à l'article R. 426-11 ne peut être
+      antérieure à la date à laquelle l'intéressé a atteint l'âge de cinquante ans.
+      Toutefois, l'entrée en jouissance prend effet immédiatement lorsque la cessation
+      d'activité est postérieure à l'âge de quarante-cinq ans accomplis, pour l'affilié
+      qui compte vingt-cinq annuités valables pour la retraite et qui demande la
+      liquidation anticipée de sa pension, sous réserve des réductions prévues à l'article
+      R. 425-18. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006845205
+    article: R. 426-11, rédaction du 1er juillet 1984
+    en_vigueur: 1984-07-01
+    citation: >-
+      « Le droit à pension à taux plein n'est ouvert que lorsque l'affilié compte au
+      moins vingt-cinq annuités acquises au titre de services valables pour la retraite
+      tels qu'ils sont définis à l'article R. 426-13. Lorsque l'intéressé compte moins de
+      vingt-cinq annuités au titre de services valables pour la retraite, il a droit à
+      une pension proportionnelle. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006845223
+    article: R. 426-15-2, rédaction du 1er juillet 1984
+    en_vigueur: 1984-07-01
+    citation: >-
+      « Lorsque l'intéressé ne réunit pas quinze ans de services, l'entrée en jouissance
+      de la pension proportionnelle prévue au deuxième alinéa de l'article R. 426-11 ne
+      peut être antérieure à la date à laquelle l'intéressé a atteint l'âge de soixante
+      ans, sous réserve des dispositions plus favorables des accords de coordination
+      antérieurs au 8 janvier 1963 et des exceptions prévues ci-après. [...] En ce qui
+      concerne les affiliés en activité de navigant ou chômeurs indemnisés au titre de la
+      rupture d'un contrat de travail de navigant [...] et les affiliés reconnus par le
+      conseil médical de l'aéronautique civile atteints d'une invalidité entraînant
+      l'inaptitude définitive à l'exercice de la profession, l'entrée en jouissance de la
+      pension peut, même lorsque la condition de quinze ans de services n'est pas
+      remplie, prendre effet à compter de la date à laquelle les intéressés remplissent
+      l'une et l'autre des deux conditions suivantes : 1. Avoir atteint l'âge de cinquante
+      ans ; 2. Avoir été affiliés pour la première fois au régime prévu par le présent
+      chapitre à une date antérieure d'au moins quinze ans à la date d'entrée en
+      jouissance. »
+    lu_le: 2026-11-24
+  bornes:
+    liquidation.date_effet: [1984-07-01, 1995-07-01]
+  contenu:
+    droit: >-
+      la pension s'ouvre à cinquante ans : à taux plein avec vingt-cinq annuités,
+      proportionnelle en deçà ; dès quarante-cinq ans pour qui compte vingt-cinq annuités
+      et a cessé son activité après quarante-cinq ans, aux coefficients de minoration de
+      R. 426-18 (fiche decote_crpn) ; la pension proportionnelle de qui n'a pas quinze
+      ans de services ne s'ouvre qu'à soixante ans, sauf au navigant en activité, au
+      chômeur indemnisé ou à l'inapte définitif affilié depuis quinze ans
+    conditions: >-
+      le texte renvoie aux « réductions prévues à l'article R. 425-18 », que la fiche lit
+      R. 426-18, qui renvoie lui-même au « deuxième alinéa de l'article R. 426-15-1 » ;
+      l'entrée en jouissance demande la cessation de toute activité de navigant
+      (R. 426-15-3, rédaction de 1984)
+    parametres:
+      age_ouverture: 50
+      age_anticipation: 45
+      annuites_anticipation: 25
+      annuites_taux_plein: 25
+      annees_de_services: 15
+      age_sans_condition_de_services: 60
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et dans les notices et les
+    pages de la caisse, qui ne décrivent que le droit depuis 2012
+- id: valeur_n_de_1995
+  statut: lue
+  nee_de: LEGIARTI000006845207
+  textes:
+  - id: LEGIARTI000006845206
+    article: R. 426-11, rédaction du 1er juillet 1995
+    en_vigueur: 1995-07-01
+    citation: >-
+      « Une pension de retraite est servie à l'affilié qui en demande la liquidation à
+      partir d'un âge déterminé, dans les conditions précisées aux articles suivants.
+      Cette pension est dite à taux plein si l'affilié compte un nombre déterminé
+      d'annuités acquises au titre des services valables pour la retraite tels qu'ils sont
+      définis à l'article R. 426-13. Lorsque l'intéressé compte moins que ce nombre
+      d'annuités au titre de services valables pour la retraite, il a droit à une pension
+      proportionnelle. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006845207
+    article: R. 426-11-1, rédaction du 1er juillet 1995
+    en_vigueur: 1995-07-01
+    citation: >-
+      « Le droit à pension à taux plein d'un affilié est ouvert aux conditions suivantes :
+      Avoir atteint l'âge de cinquante ans ; Avoir validé un nombre d'annuités au moins
+      égal à : 25, lorsque N est supérieur ou égal à 7 ; (32 - N), lorsque N est
+      supérieur à 2 et inférieur à 7 ; 30, lorsque N est inférieur ou égal à 2. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006845208
+    article: R. 426-11-2, rédaction du 1er juillet 1995
+    en_vigueur: 1995-07-01
+    citation: >-
+      « Le droit à pension proportionnelle d'un affilié est ouvert aux conditions
+      suivantes : Avoir atteint l'âge de cinquante ans ; Avoir été affilié pour la
+      première fois au régime prévu par le présent chapitre à une date antérieure d'au
+      moins quinze ans à la date d'ouverture du droit ; Avoir validé un nombre d'annuités
+      au moins égal à : (75 - âge), lorsque N est supérieur ou égal à 7 ; (82 - N) - âge
+      lorsque N est inférieur à 7. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006845209
+    article: R. 426-11-3, rédaction du 1er juillet 1995
+    en_vigueur: 1995-07-01
+    citation: >-
+      « Lorsque l'affilié ne réunit pas le nombre d'annuités visé à l'article précédent,
+      calculé pour un âge fixé à soixante ans, le droit à pension proportionnelle, sans
+      application des coefficients d'anticipation prévus à l'article R. 426-18-1, est
+      ouvert à l'âge de soixante ans sous réserve des dispositions plus favorables des
+      accords de coordination, et des exceptions prévues à l'article R. 426-15-2. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006845222
+    article: R. 426-15-1, rédaction du 1er juillet 1995
+    en_vigueur: 1995-07-01
+    citation: >-
+      « Le droit à pension peut être ouvert par anticipation : a) Pour les pensions à
+      taux plein, postérieurement au quarante-cinquième anniversaire, avec application des
+      coefficients de minoration prévus à l'article R. 426-18 ; b) Pour les pensions
+      proportionnelles, à l'exception de celles visées à l'article R. 426-11-3,
+      postérieurement au cinquantième anniversaire, si l'intéressé ne justifie pas du
+      nombre de jours validés nécessaires à l'ouverture du droit à pension proportionnelle
+      conformément aux dispositions du deuxième alinéa de l'article R. 426-11-2, avec
+      application des coefficients actuariels d'anticipation prévus à l'article
+      R. 426-18-1. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006845224
+    article: R. 426-15-2, rédaction du 1er juillet 1995
+    en_vigueur: 1995-07-01
+    citation: >-
+      « Le droit à pension est ouvert à la date de l'inaptitude définitive pour les
+      affiliés reconnus par le conseil médical de l'aéronautique civile inaptes
+      définitivement à l'exercice de la profession, soit que l'inaptitude soit due à un
+      accident du travail au sens de la législation française ou à une maladie imputable
+      au service aérien, soit que l'affilié soit invalide au sens de l'article L. 341-1 du
+      code de la sécurité sociale [...] »
+    lu_le: 2026-11-24
+  bornes:
+    liquidation.date_effet: [1995-07-01, 2012-01-01]
+  contenu:
+    droit: >-
+      la pension à taux plein s'ouvre à cinquante ans avec vingt-cinq annuités si la
+      valeur N du fonds atteint sept ans, 32 - N annuités si elle est entre deux et sept,
+      trente si elle est de deux ou moins ; la pension proportionnelle, à cinquante ans
+      pour qui est affilié depuis quinze ans et a 75 - âge annuités (N d'au moins sept) ou
+      (82 - N) - âge ; à soixante ans sans coefficient pour qui ne les a pas ; par
+      anticipation, la pension à taux plein dès quarante-cinq ans et la pension
+      proportionnelle dès cinquante ans, aux coefficients de la fiche decote_crpn ; à la
+      date de l'inaptitude définitive pour l'inapte reconnu par le conseil médical
+    conditions: >-
+      N, la valeur du fonds de retraite en années de prestations, est celle que la caisse
+      calcule chaque année (R. 426-5, f) : aucune série n'a été lue, et les annuités du
+      taux plein ne se chiffrent pas ; la rédaction de R. 426-11 du 1er décembre 2010
+      (textes_sans_effet) ôte la phrase de « l'âge déterminé », que R. 426-11-1 et
+      R. 426-11-2 gardent
+    parametres:
+      age_ouverture: 50
+      age_anticipation: 45
+      age_sans_condition_de_services: 60
+      annees_d_affiliation: 15
+      annuites_taux_plein_n_d_au_moins_sept: 25
+      annuites_taux_plein_n_de_deux_au_plus: 30
+      constante_des_annuites_selon_n: 32
+      constante_de_la_proportionnelle: 75
+      constante_de_la_proportionnelle_selon_n: 82
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et dans les notices et les
+    pages de la caisse, qui ne décrivent que le droit depuis 2012, et dans les rapports
+    de gestion lus (2023 et 2025), qui ne publient pas la valeur N
+- id: vingt_annuites_de_2012
+  statut: lue
+  nee_de: LEGIARTI000024795153
+  textes:
+  - id: LEGIARTI000024795153
+    article: R. 426-11, I, rédaction du 1er janvier 2012
+    en_vigueur: 2012-01-01
+    citation: >-
+      « I.-Une pension de retraite est servie à l'affilié qui demande la liquidation de
+      ses droits à pension, dans les conditions précisées aux articles suivants, dès lors
+      qu'il réunit cumulativement à la date d'effet de la pension les conditions
+      suivantes : 1° Avoir atteint l'âge de cinquante ans ; 2° Justifier de vingt
+      annuités acquises au titre des services valables pour la retraite tels qu'ils sont
+      définis à l'article R. 426-13. Cette condition n'est pas requise lorsque l'assuré a
+      atteint l'âge prévu à l'article R. 426-12. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000024779267
+    article: décret n° 2011-1500 du 10 novembre 2011, article 26, I, rédaction d'origine
+    en_vigueur: 2012-01-01
+    citation: >-
+      « I. ― Par dérogation aux dispositions du I de l'article R. 426-11 du code de
+      l'aviation civile, la condition d'annuité prévue au 2° est fixée comme suit pour
+      les pensions prenant effet entre le 1er janvier 2012 et le 31 décembre 2019 : 1° Du
+      1er janvier 2012 au 31 décembre 2012, à 16 annuités ; 2° Du 1er janvier 2013 au 31
+      décembre 2013, à 16,5 annuités ; [...] 8° Du 1er janvier 2019 au 31 décembre 2019,
+      à 19,5 annuités. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000024795157
+    article: R. 426-12, rédaction du 1er janvier 2012
+    en_vigueur: 2012-01-01
+    citation: >-
+      « Lorsque l'affilié au sens de l'article R. 426-1 ne réunit pas les conditions
+      mentionnées à l'article R. 426-11 et que la pension prend effet à compter d'un âge
+      au moins égal à celui mentionné au premier alinéa de l'article L. 6521-4 du code
+      des transports, il n'est pas appliqué de décote. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000024795183
+    article: R. 426-15-3, rédaction du 1er janvier 2012
+    en_vigueur: 2012-01-01
+    citation: >-
+      « Le droit à pension est ouvert, sans décote, à l'expiration des durées de
+      versement des allocations d'assurance mentionnées à l'article L. 351-3 du code du
+      travail pour tout affilié licencié en application de l'article L. 1233-3 du code du
+      travail [...] Ces dispositions s'entendent si l'intéressé a atteint l'âge mentionné
+      au 1° du I de l'article R. 426-11 et la durée mentionnée au 2° du I de l'article
+      R. 426-11 validés conformément à l'article R. 426-13. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000044496243
+    article: R. 426-11, I, rédaction du décret n° 2021-1637
+    en_vigueur: 2021-12-16
+    citation: >-
+      « Conformément à l'article 3 du décret n° 2021-1637 du 13 décembre 2021, ces
+      dispositions sont applicables aux pensions prenant effet à compter du 1er janvier
+      2022. I.-Une pension de retraite est servie à l'affilié qui demande la liquidation
+      de ses droits à pension, dans les conditions précisées aux articles suivants, dès
+      lors qu'il réunit cumulativement à la date d'effet de la pension les conditions
+      suivantes : 1° Avoir atteint l'âge de cinquante ans ; 2° Justifier de vingt
+      annuités [...]. Cette condition n'est pas requise lorsque l'assuré a atteint l'âge
+      prévu à l'article R. 426-12. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000044496248
+    article: décret n° 2011-1500, article 26, I, rédaction du décret n° 2021-1637
+    en_vigueur: 2021-12-16
+    citation: >-
+      « I. ― Par dérogation aux dispositions du I de l'article R. 426-11 du code de
+      l'aviation civile, la condition d'annuité prévue au 2° est fixée comme suit pour
+      les pensions prenant effet entre le 1er janvier 2012 et le 31 décembre 2019 : [...] »,
+      mot pour mot la rédaction d'origine
+    lu_le: 2026-11-24
+  - id: LEGIARTI000048325100
+    article: R. 6527-21 du code des transports
+    en_vigueur: 2023-11-01
+    citation: >-
+      « Une pension de retraite est servie à l'affilié qui demande la liquidation de ses
+      droits à pension, dans les conditions prévues par les articles R. 6527-22,
+      R. 6527-27, R. 6527-49 et R. 6527-50 dès lors qu'il réunit cumulativement à la date
+      d'effet de la pension les conditions suivantes : 1° Avoir atteint l'âge de cinquante
+      ans ; 2° Justifier de vingt annuités acquises au titre des services valables pour la
+      retraite tels qu'ils sont définis à l'article R. 6527-28. Cette condition n'est pas
+      requise lorsque l'assuré a atteint l'âge prévu par l'article R. 6527-23. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000048325104
+    article: R. 6527-23 du code des transports
+    en_vigueur: 2023-11-01
+    citation: >-
+      « Lorsque l'affilié ne réunit pas les conditions prévues par l'article R. 6527-21,
+      ou celles prévues par l'article R. 6527-22, et que la pension prend effet à compter
+      d'un âge au moins égal à celui prévu par le premier alinéa de l'article L. 6521-4,
+      il n'est pas appliqué de décote. »
+    lu_le: 2026-11-24
+  bornes:
+    liquidation.date_effet: [2012-01-01, null]
+  contenu:
+    droit: >-
+      la pension s'ouvre à cinquante ans avec vingt annuités de services valables à la
+      date d'effet ; de 2012 à 2019, avec les annuités de l'année d'effet, de seize en
+      2012 à dix-neuf et demie en 2019 (article 26, I) ; sans condition de durée à l'âge
+      du premier alinéa de L. 6521-4 du code des transports, soixante ans, et sans décote
+      ; au licencié économique à la fin de ses allocations de chômage, à cinquante ans et
+      vingt annuités, sans décote (R. 426-15-3)
+    conditions: >-
+      les annuités sont celles des services valables de R. 426-13, puis R. 6527-28,
+      cotisés, rachetés ou validés à titre gratuit ; le taux plein et la décote sont de la
+      fiche decote_crpn ; l'inapte définitif et l'invalide ont leur droit à la date de
+      l'inaptitude (R. 426-15-2, puis R. 6527-24)
+    parametres:
+      age_ouverture: 50
+      annuites_ouverture: 20
+      age_sans_condition_de_duree: 60
+    table:
+      fichier: legislation/crpn_par_version.csv
+      lignes:
+        entree_en_vigueur: ['2012-01-01', '2022-01-01']
+        article: [D2011-1500-26-I]
+        parametre: [annuites_ouverture]
+      cle: cle
+      valeur: valeur
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt, qui n'en ont aucun de la
+    caisse, et dans les notices 3118 et 6278 et les pages de la caisse, qui énoncent les
+    conditions (« justifier de 20 annuités dans le régime CRPN », page « La majoration
+    temporaire ») sans cas chiffré d'ouverture
+textes_sans_effet:
+- id: LEGIARTI000023049284
+  article: R. 426-11, rédaction du 1er décembre 2010
+  en_vigueur: 2010-12-01
+  motif: >-
+    ôte la phrase « Une pension de retraite est servie à l'affilié qui en demande la
+    liquidation à partir d'un âge déterminé » ; l'âge reste celui de R. 426-11-1 et de
+    R. 426-11-2, cinquante ans, jusqu'au 31 décembre 2011
+- id: LEGIARTI000026911750
+  article: R. 426-12, rédaction du 2 janvier 2013
+  en_vigueur: 2013-01-02
+  motif: >-
+    ôte « au sens de l'article R. 426-1 » ; l'âge sans condition reste celui du premier
+    alinéa de L. 6521-4
+approximations:
+- version: [cinquante_ans_de_1984, valeur_n_de_1995]
+  ecart: >-
+    La fiche de régime ouvre la caisse à cinquante ans à toute date (`age_ouverture:
+    50`) : le modèle refuse la pension prise par anticipation entre quarante-cinq et
+    cinquante ans, et n'oppose ni les quinze ans de services ou d'affiliation, ni les
+    annuités du taux plein et de la pension proportionnelle qui suivent la valeur N, ni
+    l'ouverture à soixante ans de qui n'a pas ces annuités.
+  effet: >-
+    Mesuré par le portage le 24 novembre 2026, requête du simulateur au statut
+    personnel_navigant, salaire 2 : né le 10 février 1957, entré à vingt ans, parti à
+    quarante-huit ans en mars 2005 : refusé (`non_ouverte`), quand le texte de 1995 lui
+    ouvre la pension à taux plein au coefficient 0,88 s'il a les annuités de R. 426-11-1,
+    vingt-huit ici, c'est-à-dire si N vaut au moins quatre ; l'effet des quinze ans de
+    services n'est pas mesuré
+- version: vingt_annuites_de_2012
+  ecart: >-
+    Le modèle n'oppose pas la condition de vingt annuités, ni celles de l'article 26, I,
+    de 2012 à 2019 : la CRPNPAC se demande à son âge, sans la base, dès cinquante ans,
+    quelle que soit la durée.
+  effet: >-
+    Mesuré par le portage le 24 novembre 2026, même requête : né le 10 février 1964,
+    entré à quarante ans, parti le 1er mars 2019 avec quinze annuités, le modèle sert
+    13 778,56 € par an (« SR 66 203,27 € × taux 41,625 % × 60/120 »), quand le texte
+    demande 19,5 annuités à une pension de 2019 et n'ouvre la caisse sans condition de
+    durée qu'à soixante ans, le 1er mars 2024
+reformes:
+- navigants_2012
+code:
+  moteur: >-
+    la CRPNPAC, ses deux tranches, se demande à son âge, sans la base (`SANS_LEUR_BASE`) ;
+    l'âge où elle s'ouvre est celui de la fiche de régime, `age_ouverture: 50` à toute
+    date. Aucune version n'est lue par le moteur : ni la condition de vingt annuités
+    depuis 2012, ni, avant 2012, l'anticipation dès quarante-cinq ans, les quinze ans de
+    services et les annuités qui suivent la valeur N.
+  javascript: >-
+    moteur/js/droit/ouvrir.js : ouvrir, ageOuverture ; moteur/js/droit/commun.js :
+    SANS_LEUR_BASE
+  parametres: >-
+    contenu.parametres de chaque version : age_ouverture, age_anticipation,
+    annuites_anticipation, annuites_taux_plein, annees_de_services,
+    age_sans_condition_de_services, annees_d_affiliation,
+    annuites_taux_plein_n_d_au_moins_sept, annuites_taux_plein_n_de_deux_au_plus,
+    constante_des_annuites_selon_n, constante_de_la_proportionnelle,
+    constante_de_la_proportionnelle_selon_n, annuites_ouverture,
+    age_sans_condition_de_duree ; legislation/crpn_par_version.csv : parametre, cle,
+    cle_fin, valeur ; regimes/crpnpac.yaml, regimes/crpnpac_tranche_2.yaml : age_ouverture
+  tests: [tests/test_ouverture_des_navigants.py, tests/test_crpn_par_version.py]
+historique:
+- >-
+  2026-11-24 — la fiche naît (note de décision 0009) : l'ouverture de la caisse, que la
+  fiche crpn_pension_des_navigants disait en prose et dans ses approximations, se
+  découpe en versions, de l'âge de cinquante ans de 1984 à la condition de vingt annuités
+  de 2012 ; le barème de 2012 à 2019 est dans legislation/crpn_par_version.csv, que lit
+  scripts/fetch/dila_legi_crpn.py.

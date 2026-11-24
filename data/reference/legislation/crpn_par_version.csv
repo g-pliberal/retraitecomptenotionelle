@@ -1,0 +1,228 @@
+# Tables du droit de la caisse de retraite du personnel navigant (CRPN),
+# VERSION PAR VERSION
+# ----------------------------------------------------------------------
+# source_id: dila_legi_crpn
+# index LEGI du dépôt : Freemium_legi_global_20250713-140000.tar.gz, incréments appliqués jusqu'au 20261123-213608
+#
+# Ce que chaque rédaction écrit elle-même, SANS FUSION (note de décision
+# 0009) : `scripts/fetch/dila_legi_crpn.py` lit chaque rédaction dans l'index
+# LEGI et écrit ce fichier ; aucune ligne ne s'y saisit à la main. Les versions
+# des fiches de la CRPN (`regles/crpn_*.yaml`, `regles/decote_crpn.yaml`) y
+# désignent leurs lignes par `entree_en_vigueur`, `article` et `parametre`.
+#
+# `entree_en_vigueur` est la date d'effet de la rédaction, lue dans la
+# disposition d'application que LEGI porte en tête, à défaut sa date de début
+# dans la base. `cle_nom` dit ce que la clé compte : l'année où la pension
+# prend effet (`annee_d_effet`), l'exercice des cotisations ou des tranches
+# (`exercice`), la génération ou l'âge ; la ligne vaut de `cle` inclus à
+# `cle_fin` exclu, 2100 quand le texte ne borne pas, et la génération 1900
+# ouvre « les personnes nées jusqu'au ». Les coefficients des tranches sont
+# des multiples du plafond annuel de la sécurité sociale ; les taux d'appel,
+# des fractions (1,11 pour 111 %) ; « a » un nombre de jours.
+#
+# Ce que le fichier NE DIT PAS, et que les fiches disent : quelles rédactions
+# font une version, et laquelle prime quand deux se contredisent (la
+# rédaction de 2012 de l'article 26, III, remplacée avant de servir ;
+# D. 6527-14, dont le 5° « 105 % à compter de l'exercice 2016 » cède à
+# D. 6527-15 dès l'exercice 2024).
+entree_en_vigueur,id_legi,article,parametre,cle_nom,cle,cle_fin,valeur,fiabilite
+1984-07-01,LEGIARTI000006845236,R426-18,coefficient_minoration,age,45,46,0.65,certifiee
+1984-07-01,LEGIARTI000006845236,R426-18,coefficient_minoration,age,46,47,0.73,certifiee
+1984-07-01,LEGIARTI000006845236,R426-18,coefficient_minoration,age,47,48,0.81,certifiee
+1984-07-01,LEGIARTI000006845236,R426-18,coefficient_minoration,age,48,49,0.88,certifiee
+1984-07-01,LEGIARTI000006845236,R426-18,coefficient_minoration,age,49,50,0.95,certifiee
+1995-07-01,LEGIARTI000006845237,R426-18,coefficient_minoration,age,45,46,0.65,certifiee
+1995-07-01,LEGIARTI000006845237,R426-18,coefficient_minoration,age,46,47,0.73,certifiee
+1995-07-01,LEGIARTI000006845237,R426-18,coefficient_minoration,age,47,48,0.81,certifiee
+1995-07-01,LEGIARTI000006845237,R426-18,coefficient_minoration,age,48,49,0.88,certifiee
+1995-07-01,LEGIARTI000006845237,R426-18,coefficient_minoration,age,49,50,0.95,certifiee
+2005-01-01,LEGIARTI000006845193,R426-5,coefficient_deuxieme_tranche,exercice,2005,2100,8,certifiee
+2005-01-01,LEGIARTI000006845193,R426-5,coefficient_premiere_tranche,exercice,2005,2006,2.6,certifiee
+2005-01-01,LEGIARTI000006845193,R426-5,coefficient_premiere_tranche,exercice,2006,2007,2.9,certifiee
+2005-01-01,LEGIARTI000006845193,R426-5,coefficient_premiere_tranche,exercice,2007,2008,3.2,certifiee
+2005-01-01,LEGIARTI000006845193,R426-5,coefficient_premiere_tranche,exercice,2008,2100,3.5,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-I,annuites_ouverture,annee_d_effet,2012,2013,16,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-I,annuites_ouverture,annee_d_effet,2013,2014,16.5,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-I,annuites_ouverture,annee_d_effet,2014,2015,17,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-I,annuites_ouverture,annee_d_effet,2015,2016,17.5,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-I,annuites_ouverture,annee_d_effet,2016,2017,18,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-I,annuites_ouverture,annee_d_effet,2017,2018,18.5,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-I,annuites_ouverture,annee_d_effet,2018,2019,19,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-I,annuites_ouverture,annee_d_effet,2019,2020,19.5,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-II,age_taux_plein,annee_d_effet,2012,2013,50.5,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-II,age_taux_plein,annee_d_effet,2013,2014,51,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-II,age_taux_plein,annee_d_effet,2014,2015,51.5,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-II,age_taux_plein,annee_d_effet,2015,2016,52,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-II,age_taux_plein,annee_d_effet,2016,2017,52.5,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-II,age_taux_plein,annee_d_effet,2017,2018,53,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-II,age_taux_plein,annee_d_effet,2018,2019,53.5,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-II,age_taux_plein,annee_d_effet,2019,2020,54,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-II,age_taux_plein,annee_d_effet,2020,2021,54.5,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-II,annuites_taux_plein,annee_d_effet,2012,2013,26,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-II,annuites_taux_plein,annee_d_effet,2013,2014,26.5,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-II,annuites_taux_plein,annee_d_effet,2014,2015,27,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-II,annuites_taux_plein,annee_d_effet,2015,2016,27.5,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-II,annuites_taux_plein,annee_d_effet,2016,2017,28,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-II,annuites_taux_plein,annee_d_effet,2017,2018,28.5,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-II,annuites_taux_plein,annee_d_effet,2018,2019,29,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-II,annuites_taux_plein,annee_d_effet,2019,2020,29.5,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-II,annuites_taux_plein,annee_d_effet,2020,2021,30,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-II,somme_taux_plein,annee_d_effet,2012,2013,76,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-II,somme_taux_plein,annee_d_effet,2013,2014,76.5,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-II,somme_taux_plein,annee_d_effet,2014,2015,77,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-II,somme_taux_plein,annee_d_effet,2015,2016,77.5,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-II,somme_taux_plein,annee_d_effet,2016,2017,78,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-II,somme_taux_plein,annee_d_effet,2017,2018,78.5,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-II,somme_taux_plein,annee_d_effet,2018,2019,79,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-II,somme_taux_plein,annee_d_effet,2019,2020,79.5,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-II,somme_taux_plein,annee_d_effet,2020,2021,80,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-III,annuites_taux_plein_a_55_ans,annee_d_effet,2022,2023,26,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-III,annuites_taux_plein_a_55_ans,annee_d_effet,2023,2024,27,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-III,annuites_taux_plein_a_55_ans,annee_d_effet,2024,2025,28,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-III,annuites_taux_plein_a_55_ans,annee_d_effet,2025,2026,29,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-IV,coefficient_premiere_tranche,exercice,2012,2013,3.55,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-IV,coefficient_premiere_tranche,exercice,2013,2014,3.6,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-IV,coefficient_premiere_tranche,exercice,2014,2015,3.65,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-IV,coefficient_premiere_tranche,exercice,2015,2016,3.7,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-IV,coefficient_premiere_tranche,exercice,2016,2017,3.75,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-IV,coefficient_premiere_tranche,exercice,2017,2018,3.8,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-IV,coefficient_premiere_tranche,exercice,2018,2019,3.85,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-IV,coefficient_premiere_tranche,exercice,2019,2020,3.9,certifiee
+2012-01-01,LEGIARTI000024779267,D2011-1500-26-IV,coefficient_premiere_tranche,exercice,2020,2021,3.95,certifiee
+2012-01-01,LEGIARTI000024780851,R426-16-1-1,coefficient_deuxieme_tranche,exercice,2012,2100,8,certifiee
+2012-01-01,LEGIARTI000024780851,R426-16-1-1,coefficient_premiere_tranche,exercice,2012,2100,4,certifiee
+2012-01-01,LEGIARTI000024795119,R426-5,coefficient_b,annee_d_effet,2012,2013,0.002,certifiee
+2012-01-01,LEGIARTI000024795119,R426-5,coefficient_b,annee_d_effet,2013,2014,0.004,certifiee
+2012-01-01,LEGIARTI000024795119,R426-5,coefficient_b,annee_d_effet,2014,2015,0.006,certifiee
+2012-01-01,LEGIARTI000024795119,R426-5,coefficient_b,annee_d_effet,2015,2016,0.008,certifiee
+2012-01-01,LEGIARTI000024795119,R426-5,coefficient_b,annee_d_effet,2016,2017,0.01,certifiee
+2012-01-01,LEGIARTI000024795119,R426-5,coefficient_b,annee_d_effet,2017,2018,0.012,certifiee
+2012-01-01,LEGIARTI000024795119,R426-5,coefficient_b,annee_d_effet,2018,2019,0.014,certifiee
+2012-01-01,LEGIARTI000024795119,R426-5,coefficient_b,annee_d_effet,2019,2020,0.016,certifiee
+2012-01-01,LEGIARTI000024795119,R426-5,coefficient_b,annee_d_effet,2020,2021,0.018,certifiee
+2012-01-01,LEGIARTI000024795119,R426-5,coefficient_b,annee_d_effet,2021,2100,0.02,certifiee
+2012-01-01,LEGIARTI000024795119,R426-5,plafond_a_jours,annee_d_effet,2012,2013,9360,certifiee
+2012-01-01,LEGIARTI000024795119,R426-5,plafond_a_jours,annee_d_effet,2013,2014,9720,certifiee
+2012-01-01,LEGIARTI000024795119,R426-5,plafond_a_jours,annee_d_effet,2014,2015,10080,certifiee
+2012-01-01,LEGIARTI000024795119,R426-5,plafond_a_jours,annee_d_effet,2015,2016,10440,certifiee
+2012-01-01,LEGIARTI000024795119,R426-5,plafond_a_jours,annee_d_effet,2016,2017,10800,certifiee
+2012-01-01,LEGIARTI000024795119,R426-5,plafond_a_jours,annee_d_effet,2017,2018,11160,certifiee
+2012-01-01,LEGIARTI000024795119,R426-5,plafond_a_jours,annee_d_effet,2018,2019,11520,certifiee
+2012-01-01,LEGIARTI000024795119,R426-5,plafond_a_jours,annee_d_effet,2019,2020,11880,certifiee
+2012-01-01,LEGIARTI000024795119,R426-5,plafond_a_jours,annee_d_effet,2020,2021,12240,certifiee
+2012-01-01,LEGIARTI000024795119,R426-5,plafond_a_jours,annee_d_effet,2021,2022,12600,certifiee
+2012-01-01,LEGIARTI000024795119,R426-5,plafond_a_jours,annee_d_effet,2022,2023,12960,certifiee
+2012-01-01,LEGIARTI000024795119,R426-5,plafond_a_jours,annee_d_effet,2023,2024,13320,certifiee
+2012-01-01,LEGIARTI000024795119,R426-5,plafond_a_jours,annee_d_effet,2024,2025,13680,certifiee
+2012-01-01,LEGIARTI000024795119,R426-5,plafond_a_jours,annee_d_effet,2025,2026,14040,certifiee
+2012-01-01,LEGIARTI000024795119,R426-5,plafond_a_jours,annee_d_effet,2026,2027,14400,certifiee
+2012-01-01,LEGIARTI000024795139,R426-8,taux_d_appel,exercice,2012,2013,1.01,certifiee
+2012-01-01,LEGIARTI000024795139,R426-8,taux_d_appel,exercice,2013,2014,1.02,certifiee
+2012-01-01,LEGIARTI000024795139,R426-8,taux_d_appel,exercice,2014,2015,1.03,certifiee
+2012-01-01,LEGIARTI000024795139,R426-8,taux_d_appel,exercice,2015,2016,1.04,certifiee
+2012-01-01,LEGIARTI000024795139,R426-8,taux_d_appel,exercice,2016,2100,1.05,certifiee
+2012-01-01,LEGIARTI000024795139,R426-8,taux_d_appel_maximum,exercice,2016,2100,1.1,certifiee
+2021-01-01,LEGIARTI000043495485,R426-5,coefficient_b,annee_d_effet,2012,2013,0.002,certifiee
+2021-01-01,LEGIARTI000043495485,R426-5,coefficient_b,annee_d_effet,2013,2014,0.004,certifiee
+2021-01-01,LEGIARTI000043495485,R426-5,coefficient_b,annee_d_effet,2014,2015,0.006,certifiee
+2021-01-01,LEGIARTI000043495485,R426-5,coefficient_b,annee_d_effet,2015,2016,0.008,certifiee
+2021-01-01,LEGIARTI000043495485,R426-5,coefficient_b,annee_d_effet,2016,2017,0.01,certifiee
+2021-01-01,LEGIARTI000043495485,R426-5,coefficient_b,annee_d_effet,2017,2018,0.012,certifiee
+2021-01-01,LEGIARTI000043495485,R426-5,coefficient_b,annee_d_effet,2018,2019,0.014,certifiee
+2021-01-01,LEGIARTI000043495485,R426-5,coefficient_b,annee_d_effet,2019,2020,0.016,certifiee
+2021-01-01,LEGIARTI000043495485,R426-5,coefficient_b,annee_d_effet,2020,2021,0.018,certifiee
+2021-01-01,LEGIARTI000043495485,R426-5,coefficient_b,annee_d_effet,2021,2100,0.02,certifiee
+2021-01-01,LEGIARTI000043495485,R426-5,plafond_a_jours,annee_d_effet,2012,2013,9360,certifiee
+2021-01-01,LEGIARTI000043495485,R426-5,plafond_a_jours,annee_d_effet,2013,2014,9720,certifiee
+2021-01-01,LEGIARTI000043495485,R426-5,plafond_a_jours,annee_d_effet,2014,2015,10080,certifiee
+2021-01-01,LEGIARTI000043495485,R426-5,plafond_a_jours,annee_d_effet,2015,2016,10440,certifiee
+2021-01-01,LEGIARTI000043495485,R426-5,plafond_a_jours,annee_d_effet,2016,2017,10800,certifiee
+2021-01-01,LEGIARTI000043495485,R426-5,plafond_a_jours,annee_d_effet,2017,2018,11160,certifiee
+2021-01-01,LEGIARTI000043495485,R426-5,plafond_a_jours,annee_d_effet,2018,2019,11520,certifiee
+2021-01-01,LEGIARTI000043495485,R426-5,plafond_a_jours,annee_d_effet,2019,2020,11880,certifiee
+2021-01-01,LEGIARTI000043495485,R426-5,plafond_a_jours,annee_d_effet,2020,2021,12240,certifiee
+2021-01-01,LEGIARTI000043495485,R426-5,plafond_a_jours,annee_d_effet,2021,2022,12600,certifiee
+2021-01-01,LEGIARTI000043495485,R426-5,plafond_a_jours,annee_d_effet,2022,2023,12960,certifiee
+2021-01-01,LEGIARTI000043495485,R426-5,plafond_a_jours,annee_d_effet,2023,2024,13320,certifiee
+2021-01-01,LEGIARTI000043495485,R426-5,plafond_a_jours,annee_d_effet,2024,2025,13680,certifiee
+2021-01-01,LEGIARTI000043495485,R426-5,plafond_a_jours,annee_d_effet,2025,2026,14040,certifiee
+2021-01-01,LEGIARTI000043495485,R426-5,plafond_a_jours,annee_d_effet,2026,2027,14400,certifiee
+2021-01-01,LEGIARTI000043495476,R426-8,taux_d_appel,exercice,2012,2013,1.01,certifiee
+2021-01-01,LEGIARTI000043495476,R426-8,taux_d_appel,exercice,2013,2014,1.02,certifiee
+2021-01-01,LEGIARTI000043495476,R426-8,taux_d_appel,exercice,2014,2015,1.03,certifiee
+2021-01-01,LEGIARTI000043495476,R426-8,taux_d_appel,exercice,2015,2016,1.04,certifiee
+2021-01-01,LEGIARTI000043495476,R426-8,taux_d_appel,exercice,2016,2024,1.05,certifiee
+2021-01-01,LEGIARTI000043495476,R426-8,taux_d_appel,exercice,2024,2100,1.11,certifiee
+2021-01-01,LEGIARTI000043495476,R426-8,taux_d_appel_maximum,exercice,2016,2024,1.1,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-I,annuites_ouverture,annee_d_effet,2012,2013,16,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-I,annuites_ouverture,annee_d_effet,2013,2014,16.5,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-I,annuites_ouverture,annee_d_effet,2014,2015,17,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-I,annuites_ouverture,annee_d_effet,2015,2016,17.5,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-I,annuites_ouverture,annee_d_effet,2016,2017,18,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-I,annuites_ouverture,annee_d_effet,2017,2018,18.5,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-I,annuites_ouverture,annee_d_effet,2018,2019,19,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-I,annuites_ouverture,annee_d_effet,2019,2020,19.5,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-II,age_taux_plein,annee_d_effet,2012,2013,50.5,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-II,age_taux_plein,annee_d_effet,2013,2014,51,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-II,age_taux_plein,annee_d_effet,2014,2015,51.5,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-II,age_taux_plein,annee_d_effet,2015,2016,52,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-II,age_taux_plein,annee_d_effet,2016,2017,52.5,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-II,age_taux_plein,annee_d_effet,2017,2018,53,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-II,age_taux_plein,annee_d_effet,2018,2019,53.5,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-II,age_taux_plein,annee_d_effet,2019,2020,54,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-II,age_taux_plein,annee_d_effet,2020,2021,54.5,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-II,annuites_taux_plein,annee_d_effet,2012,2013,26,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-II,annuites_taux_plein,annee_d_effet,2013,2014,26.5,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-II,annuites_taux_plein,annee_d_effet,2014,2015,27,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-II,annuites_taux_plein,annee_d_effet,2015,2016,27.5,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-II,annuites_taux_plein,annee_d_effet,2016,2017,28,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-II,annuites_taux_plein,annee_d_effet,2017,2018,28.5,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-II,annuites_taux_plein,annee_d_effet,2018,2019,29,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-II,annuites_taux_plein,annee_d_effet,2019,2020,29.5,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-II,annuites_taux_plein,annee_d_effet,2020,2021,30,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-II,somme_taux_plein,annee_d_effet,2012,2013,76,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-II,somme_taux_plein,annee_d_effet,2013,2014,76.5,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-II,somme_taux_plein,annee_d_effet,2014,2015,77,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-II,somme_taux_plein,annee_d_effet,2015,2016,77.5,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-II,somme_taux_plein,annee_d_effet,2016,2017,78,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-II,somme_taux_plein,annee_d_effet,2017,2018,78.5,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-II,somme_taux_plein,annee_d_effet,2018,2019,79,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-II,somme_taux_plein,annee_d_effet,2019,2020,79.5,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-II,somme_taux_plein,annee_d_effet,2020,2021,80,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-III,annuites_taux_plein_a_55_ans,generation,1900,1963,21,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-III,annuites_taux_plein_a_55_ans,generation,1963,1964,22,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-III,annuites_taux_plein_a_55_ans,generation,1964,1965,23,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-III,annuites_taux_plein_a_55_ans,generation,1965,1966,24,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-III,annuites_taux_plein_a_55_ans,generation,1966,1967,25,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-III,annuites_taux_plein_a_55_ans,generation,1967,1968,26,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-III,annuites_taux_plein_a_55_ans,generation,1968,1969,27,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-III,annuites_taux_plein_a_55_ans,generation,1969,1970,28,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-III,annuites_taux_plein_a_55_ans,generation,1970,1971,29,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-IV,coefficient_premiere_tranche,exercice,2012,2013,3.55,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-IV,coefficient_premiere_tranche,exercice,2013,2014,3.6,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-IV,coefficient_premiere_tranche,exercice,2014,2015,3.65,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-IV,coefficient_premiere_tranche,exercice,2015,2016,3.7,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-IV,coefficient_premiere_tranche,exercice,2016,2017,3.75,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-IV,coefficient_premiere_tranche,exercice,2017,2018,3.8,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-IV,coefficient_premiere_tranche,exercice,2018,2019,3.85,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-IV,coefficient_premiere_tranche,exercice,2019,2020,3.9,certifiee
+2022-01-01,LEGIARTI000044496248,D2011-1500-26-IV,coefficient_premiere_tranche,exercice,2020,2021,3.95,certifiee
+2023-11-01,LEGIARTI000048325144,R6527-41,coefficient_b,annee_d_effet,2012,2013,0.002,certifiee
+2023-11-01,LEGIARTI000048325144,R6527-41,coefficient_b,annee_d_effet,2013,2014,0.004,certifiee
+2023-11-01,LEGIARTI000048325144,R6527-41,coefficient_b,annee_d_effet,2014,2015,0.006,certifiee
+2023-11-01,LEGIARTI000048325144,R6527-41,coefficient_b,annee_d_effet,2015,2016,0.008,certifiee
+2023-11-01,LEGIARTI000048325144,R6527-41,coefficient_b,annee_d_effet,2016,2017,0.01,certifiee
+2023-11-01,LEGIARTI000048325144,R6527-41,coefficient_b,annee_d_effet,2017,2018,0.012,certifiee
+2023-11-01,LEGIARTI000048325144,R6527-41,coefficient_b,annee_d_effet,2018,2019,0.014,certifiee
+2023-11-01,LEGIARTI000048325144,R6527-41,coefficient_b,annee_d_effet,2019,2020,0.016,certifiee
+2023-11-01,LEGIARTI000048325144,R6527-41,coefficient_b,annee_d_effet,2020,2021,0.018,certifiee
+2023-11-01,LEGIARTI000048325144,R6527-41,coefficient_b,annee_d_effet,2021,2100,0.02,certifiee
+2023-11-01,LEGIARTI000048325150,R6527-44,coefficient_deuxieme_tranche,exercice,2023,2100,8,certifiee
+2023-11-01,LEGIARTI000048325150,R6527-44,coefficient_premiere_tranche,exercice,2023,2100,4,certifiee
+2023-11-22,LEGIARTI000048438223,D6527-14,taux_d_appel,exercice,2012,2013,1.01,certifiee
+2023-11-22,LEGIARTI000048438223,D6527-14,taux_d_appel,exercice,2013,2014,1.02,certifiee
+2023-11-22,LEGIARTI000048438223,D6527-14,taux_d_appel,exercice,2014,2015,1.03,certifiee
+2023-11-22,LEGIARTI000048438223,D6527-14,taux_d_appel,exercice,2015,2016,1.04,certifiee
+2023-11-22,LEGIARTI000048438223,D6527-14,taux_d_appel,exercice,2016,2100,1.05,certifiee
+2023-11-22,LEGIARTI000048438507,D6527-15,taux_d_appel,exercice,2024,2100,1.11,certifiee
+2023-11-22,LEGIARTI000048438507,D6527-15,taux_d_appel_maximum,exercice,2016,2024,1.1,certifiee

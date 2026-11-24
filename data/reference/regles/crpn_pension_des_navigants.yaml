@@ -3,417 +3,44 @@ id: crpn_pension_des_navigants
 intitule: >-
   Le navigant professionnel de l'aéronautique civile reçoit de sa caisse, en plus du
   régime général et de l'Agirc-Arrco, une pension de 1,85 % par annuité de son salaire
-  moyen indexé jusqu'à quatre plafonds et de 1,4 % de quatre à huit plafonds, calculé
-  sur ses vingt-cinq meilleures annuités ; vingt-cinq annuités au plus jusqu'en 2011,
-  puis une durée qui monte vers trente ; dès cinquante ans avec vingt annuités depuis
-  2012, à taux plein avec trente annuités et à 5 % de décote par annuité manquante
-  depuis 2022, sans décote à soixante ans ; une majoration temporaire, de cinquante-cinq
-  ans à l'âge légal, de 0,8 % du plafond mensuel par annuité, une majoration pour trois
-  enfants et un minimum par annuité.
+  moyen indexé dans la première tranche et de 1,4 % dans la deuxième, sur ses vingt-cinq
+  meilleures annuités ; vingt-cinq annuités au plus jusqu'en 2011, puis une durée « a »
+  qui monte de vingt-six annuités en 2012 à quarante en 2026, et tous les jours cotisés
+  depuis 2027, les annuités au-delà de vingt-cinq comptant en partie.
 domaine: salaire_de_reference
 regimes: [crpnpac, crpnpac_tranche_2]
 etape: liquider_chaque_regime
 face: droit
 etat: approchee
 lit:
-- les jours de services valables, en qualité de navigant, cotisés, rachetés ou validés à titre gratuit, et les heures de vol ou de sauts de chaque année jusqu'en 2011
-- le salaire brut plafonné de chaque année, à quatre puis huit plafonds, et l'indice corrigé de variation des salaires de la caisse
-- l'âge à la date d'effet, l'inaptitude, l'invalidité ou le licenciement économique, la durée d'assurance tous régimes
-- les enfants eus, adoptés ou élevés neuf ans, le conjoint et les orphelins
+- les salaires bruts plafonnés de chaque annuité validée à titre onéreux, et l'indice
+  corrigé de variation des salaires de chaque année et de la date de liquidation
+- les jours validés à titre onéreux, et ceux validés à titre gratuit pour services de
+  guerre ou militaires précédés et suivis de services civils
+- l'âge de l'affilié à la date d'effet et le plafond de la sécurité sociale de
+  l'exercice, pour la limite de la première tranche
+- liquidation.date_effet
 ecrit:
-- la pension des deux tranches, sa décote ou ses coefficients de minoration, sa majoration temporaire, sa majoration pour enfants, son minimum, et la réversion
+- la pension annuelle de la caisse, avant décote (fiche decote_crpn), majoration
+  temporaire (crpn_majoration_temporaire), bonification pour enfants
+  (crpn_bonification_enfants) et minimum (crpn_talon)
 dates_qui_decident:
 - liquidation.date_effet
 # Le régime est calculé (deux fiches de régime, une par tranche, sous le même statut
 # personnel_navigant) : les versions coupent comme les textes, à la date d'effet de la
-# pension. Les cotisations, elles, se taxent à l'année de leur exercice : la fiche de
-# régime les porte par période.
-versions:
-- id: avant_le_code_de_1984
-  statut: supposee
-  hypothese: >-
-    la caisse, créée en 1951 et dont le code de l'aviation civile reprend le statut en
-    1967 (R. 426-1, R. 426-4, R. 426-6 et R. 426-7 dans leur rédaction du 9 avril 1967),
-    sert avant le 1er juillet 1984 une pension dont l'index ne porte pas les articles de
-    calcul ; on lui prête la règle de 1984 — 1,85 % et 1,4 % par annuité, vingt-cinq au
-    plus, dès cinquante ans —, que la fiche de régime applique depuis 1963
-  fiabilite: faible pour le montant, haute pour l'existence du régime
-  bornes:
-    liquidation.date_effet: [null, 1984-07-01]
-  contenu:
-    droit: la pension de la caisse, aux règles de 1984 supposées
-  exemples: aucun trouvé
-- id: vingt_cinq_annuites
-  statut: lue
-  textes:
-  - {id: LEGIARTI000006845205, article: "code de l'aviation civile, R. 426-11", en_vigueur: 1984-07-01}
-  - {id: LEGIARTI000006845190, article: "code de l'aviation civile, R. 426-5", en_vigueur: 1984-07-01}
-  - {id: LEGIARTI000006845191, article: "code de l'aviation civile, R. 426-5", en_vigueur: 1990-07-01}
-  - {id: LEGIARTI000006845211, article: "code de l'aviation civile, R. 426-12", en_vigueur: 1984-07-01}
-  - {id: LEGIARTI000006845221, article: "code de l'aviation civile, R. 426-15-1", en_vigueur: 1984-07-01}
-  - {id: LEGIARTI000006845228, article: "code de l'aviation civile, R. 426-16-1", en_vigueur: 1984-07-01}
-  - {id: LEGIARTI000006845229, article: "code de l'aviation civile, R. 426-16-1", en_vigueur: 1990-07-01}
-  - {id: LEGIARTI000006845236, article: "code de l'aviation civile, R. 426-18", en_vigueur: 1984-07-01}
-  - {id: LEGIARTI000006845197, article: "code de l'aviation civile, R. 426-8", en_vigueur: 1984-07-01}
-  nee_de: LEGIARTI000006845228
-  bornes:
-    liquidation.date_effet: [1984-07-01, 1995-07-01]
-  contenu:
-    ouverture: >-
-      « Le droit à pension à taux plein n'est ouvert que lorsque l'affilié compte au
-      moins vingt-cinq annuités » ; en deçà, « une pension proportionnelle » (R. 426-11) ;
-      l'entrée en jouissance ne peut précéder cinquante ans, sauf la liquidation
-      anticipée dès quarante-cinq ans de qui compte vingt-cinq annuités, aux
-      coefficients de 0,65 à quarante-cinq ans à 0,95 à quarante-neuf (R. 426-15-1,
-      R. 426-18), et l'inaptitude définitive reconnue par le conseil médical
-    annuite: >-
-      une année compte entière si elle a été cotisée douze mois avec quatre fois (trois
-      fois depuis 1995) la durée mensuelle normale du travail en heures de vol, et pour
-      la fraction des heures faites sinon (R. 426-12)
-    calcul: >-
-      « A chacune [des deux tranches] est attribué, pour toute annuité validée [...]
-      dans la limite de vingt-cinq, un taux de pension égal à 1,85 p. 100 pour la
-      première tranche et à 1,4 p. 100 pour la deuxième tranche » (R. 426-16-1), sur le
-      salaire moyen indexé de carrière, réduit aux vingt-cinq meilleures annuités au-delà
-      de vingt-cinq (R. 426-5, c) ; depuis le 1er juillet 1990, « la somme obtenue est
-      multipliée par l'indice de revalorisation des pensions » à la liquidation
-    majorations: >-
-      trois enfants majorent de 2,5 % la part de la première tranche ; de cinquante à
-      soixante ans, une majoration de 1 % du plafond de la sécurité sociale par année
-      validée, vingt-cinq au plus, 1,4 % sans assurance maladie (R. 426-16-1)
-    cotisation: >-
-      les cotisations sont appelées « à concurrence des quatre cinquièmes des taux
-      fixés », jusqu'à ce que les charges atteignent 75 % des ressources (R. 426-8)
-  exemples: aucun trouvé
-- id: valeur_n_du_fonds
-  statut: lue
-  textes:
-  - {id: LEGIARTI000006845206, article: "code de l'aviation civile, R. 426-11", en_vigueur: 1995-07-01}
-  - {id: LEGIARTI000023049284, article: "code de l'aviation civile, R. 426-11", en_vigueur: 2010-12-01}
-  - {id: LEGIARTI000006845207, article: "code de l'aviation civile, R. 426-11-1", en_vigueur: 1995-07-01}
-  - {id: LEGIARTI000006845208, article: "code de l'aviation civile, R. 426-11-2", en_vigueur: 1995-07-01}
-  - {id: LEGIARTI000006845209, article: "code de l'aviation civile, R. 426-11-3", en_vigueur: 1995-07-01}
-  - {id: LEGIARTI000006845212, article: "code de l'aviation civile, R. 426-12", en_vigueur: 1995-07-01}
-  - {id: LEGIARTI000006845222, article: "code de l'aviation civile, R. 426-15-1", en_vigueur: 1995-07-01}
-  - {id: LEGIARTI000006845230, article: "code de l'aviation civile, R. 426-16-1", en_vigueur: 1995-07-01}
-  - {id: LEGIARTI000006845231, article: "code de l'aviation civile, R. 426-16-1", en_vigueur: 2005-01-01}
-  - {id: LEGIARTI000006845237, article: "code de l'aviation civile, R. 426-18", en_vigueur: 1995-07-01}
-  - {id: LEGIARTI000006845238, article: "code de l'aviation civile, R. 426-18-1", en_vigueur: 1995-07-01}
-  - {id: LEGIARTI000006845192, article: "code de l'aviation civile, R. 426-5", en_vigueur: 1995-07-01}
-  - {id: LEGIARTI000006845193, article: "code de l'aviation civile, R. 426-5", en_vigueur: 2005-01-01}
-  - {id: LEGIARTI000006845198, article: "code de l'aviation civile, R. 426-8", en_vigueur: 1995-07-01}
-  - {id: LEGIARTI000006845199, article: "code de l'aviation civile, R. 426-8", en_vigueur: 2005-01-01}
-  nee_de: LEGIARTI000006845207
-  bornes:
-    liquidation.date_effet: [1995-07-01, 2012-01-01]
-  contenu:
-    ouverture: >-
-      la durée du taux plein suit la réserve du régime, N, la valeur du fonds en années
-      de prestations : dès cinquante ans, « 25, lorsque N est supérieur ou égal à 7 ;
-      (32 - N), lorsque N est supérieur à 2 et inférieur à 7 ; 30, lorsque N est
-      inférieur ou égal à 2 » (R. 426-11-1) ; la pension proportionnelle demande quinze
-      ans d'affiliation et (75 - âge) annuités si N ≥ 7, (82 - N) - âge sinon
-      (R. 426-11-2), ou s'ouvre à soixante ans sans condition (R. 426-11-3)
-    anticipation: >-
-      la pension à taux plein dès quarante-cinq ans, aux coefficients de 0,65 à 0,95
-      (R. 426-18) ; la pension proportionnelle dès cinquante ans, à un coefficient
-      actuariel compris entre 0,6 et 1 qui dépend de N et du temps validé (R. 426-18-1),
-      sauf aux navigants nés avant 1955 qu'il exonère
-    calcul: >-
-      vingt-cinq annuités au plus, 1,85 % et 1,4 %, multipliées depuis 1995 par
-      « l'indice de variation des salaires corrigé applicable à la date de liquidation »
-      (R. 426-16-1), sur le salaire moyen des vingt-cinq meilleures annuités (R. 426-5, c)
-    majorations: >-
-      trois enfants : 2,5 % de la première tranche jusqu'en 2004, puis « 0,12 % du
-      plafond mensuel [...] pour toute annuité validée dans la limite de 25 » ; de l'âge
-      d'ouverture à soixante ans, une majoration mensuelle de 1,21 pour dix mille de huit
-      plafonds par annuité, puis, depuis 2005, de 0,8 % du plafond mensuel par annuité,
-      vingt-cinq au plus, davantage pour qui n'a pas d'assurance maladie (R. 426-16-1)
-    cotisation: >-
-      le taux d'appel vaut 118 - 3 N, à 1,5 point près (R. 426-8, 1995), puis 125 - 4 N
-      + E, E entre - 1,5 et + 1,5 (2005), N étant lu à l'avant-dernier exercice
-  exemples: aucun trouvé
-- id: decote_age_et_duree
-  statut: lue
-  textes:
-  - {id: LEGIARTI000024795153, article: "code de l'aviation civile, R. 426-11", en_vigueur: 2012-01-01}
-  - {id: LEGIARTI000024795157, article: "code de l'aviation civile, R. 426-12", en_vigueur: 2012-01-01}
-  - {id: LEGIARTI000026911750, article: "code de l'aviation civile, R. 426-12", en_vigueur: 2013-01-02}
-  - {id: LEGIARTI000024795119, article: "code de l'aviation civile, R. 426-5", en_vigueur: 2012-01-01}
-  - {id: LEGIARTI000024795195, article: "code de l'aviation civile, R. 426-16-1", en_vigueur: 2012-01-01}
-  - {id: LEGIARTI000026911765, article: "code de l'aviation civile, R. 426-16-1", en_vigueur: 2013-01-02}
-  - {id: LEGIARTI000036880164, article: "code de l'aviation civile, R. 426-16-1", en_vigueur: 2018-05-07}
-  - {id: LEGIARTI000024780851, article: "code de l'aviation civile, R. 426-16-1-1", en_vigueur: 2012-01-01}
-  - {id: LEGIARTI000024780844, article: "code de l'aviation civile, R. 426-16-3", en_vigueur: 2012-01-01}
-  - {id: LEGIARTI000036880143, article: "code de l'aviation civile, R. 426-16-3", en_vigueur: 2019-01-01}
-  - {id: LEGIARTI000024795139, article: "code de l'aviation civile, R. 426-8", en_vigueur: 2012-01-01}
-  - {id: LEGIARTI000043495476, article: "code de l'aviation civile, R. 426-8", en_vigueur: 2021-05-13}
-  nee_de: LEGIARTI000024795153
-  bornes:
-    liquidation.date_effet: [2012-01-01, 2022-01-01]
-  contenu:
-    ouverture: >-
-      la pension est servie à qui a « atteint l'âge de cinquante ans » et justifie de
-      « vingt annuités », condition levée à l'âge de R. 426-12 ; elle est « à taux
-      plein » si l'affilié a cinquante-cinq ans ou trente annuités et si « la somme de
-      l'âge et du nombre d'annuités [...] est supérieure ou égale à 80 », et sinon
-      décotée de « 5 % par année manquante » (R. 426-11) ; aucune décote à l'âge du
-      premier alinéa de L. 6521-4 du code des transports, soixante ans (R. 426-12)
-    calcul: >-
-      1,85 % et 1,4 %, pour toute annuité validée à titre onéreux « dans la limite
-      d'une durée » égale à « a »/360, « a » montant année après année vers trente
-      annuités (R. 426-5, d ; R. 426-16-1) ; tranches à quatre et huit plafonds
-      (R. 426-16-1-1)
-    majorations: >-
-      trois enfants : 0,12 % du plafond mensuel par annuité, vingt-cinq au plus ; de
-      l'âge d'ouverture, cinquante-cinq ans au plus tôt, à l'âge légal de L. 161-17-2,
-      une majoration mensuelle de 0,8 % du plafond mensuel par annuité, vingt-cinq au
-      plus, si la pension est sans décote, sans la distinction de l'assurance maladie
-      depuis le 7 mai 2018 (R. 426-16-1)
-    minimum: >-
-      avec vingt-cinq annuités cotisées ou rachetées, la pension avant décote ne peut
-      être inférieure à 2 % du plafond annuel par annuité (R. 426-16-3, 2012), puis à «
-      795 € par annuité », revalorisés depuis 2020 comme l'indice corrigé (2019)
-    cotisation: >-
-      7,668 % pour l'affilié et 13,632 % pour l'employeur, appelés à 101 % en 2012, un
-      point de plus chaque année jusqu'à 105 % en 2016 ; de 2016 à 2023, un demi-point
-      de plus l'année suivante si le fonds, à trente ans, tombe sous cinq années de
-      prestations, et un demi-point au choix du conseil, sans dépasser 110 % ; « A
-      compter de l'exercice 2024, le taux d'appel est fixé à 111 % » (R. 426-8, rédaction
-      du décret n° 2021-570)
-  exemples: aucun trouvé
-- id: trente_annuites_duree_seule
-  statut: lue
-  textes:
-  - {id: LEGIARTI000044496243, article: "code de l'aviation civile, R. 426-11", en_vigueur: 2021-12-16}
-  - {id: LEGIARTI000044496248, article: "décret n° 2011-1500 du 10 novembre 2011, article 26", en_vigueur: 2021-12-16}
-  - {id: LEGIARTI000048325100, article: "code des transports, R. 6527-21", en_vigueur: 2023-11-01}
-  - {id: LEGIARTI000048325102, article: "code des transports, R. 6527-22", en_vigueur: 2023-11-01}
-  - {id: LEGIARTI000048325104, article: "code des transports, R. 6527-23", en_vigueur: 2023-11-01}
-  - {id: LEGIARTI000048441032, article: "code des transports, R. 6527-24", en_vigueur: 2023-11-22}
-  - {id: LEGIARTI000048325128, article: "code des transports, R. 6527-34", en_vigueur: 2023-11-01}
-  - {id: LEGIARTI000048441109, article: "code des transports, R. 6527-36", en_vigueur: 2023-11-22}
-  - {id: LEGIARTI000048325140, article: "code des transports, R. 6527-40", en_vigueur: 2023-11-01}
-  - {id: LEGIARTI000048325144, article: "code des transports, R. 6527-41", en_vigueur: 2023-11-01}
-  - {id: LEGIARTI000048325148, article: "code des transports, R. 6527-43", en_vigueur: 2023-11-01}
-  - {id: LEGIARTI000048325150, article: "code des transports, R. 6527-44", en_vigueur: 2023-11-01}
-  - {id: LEGIARTI000048325152, article: "code des transports, R. 6527-45", en_vigueur: 2023-11-01}
-  - {id: LEGIARTI000048325154, article: "code des transports, R. 6527-46", en_vigueur: 2023-11-01}
-  - {id: LEGIARTI000048441026, article: "code des transports, R. 6527-46", en_vigueur: 2023-11-22}
-  - {id: LEGIARTI000053225407, article: "code des transports, R. 6527-46", en_vigueur: 2025-12-29}
-  - {id: LEGIARTI000048438125, article: "code des transports, R. 6527-46-1", en_vigueur: 2023-11-22}
-  - {id: LEGIARTI000053225414, article: "code des transports, R. 6527-46-1", en_vigueur: 2025-12-29}
-  - {id: LEGIARTI000048325156, article: "code des transports, R. 6527-47", en_vigueur: 2023-11-01}
-  - {id: LEGIARTI000048325158, article: "code des transports, R. 6527-48", en_vigueur: 2023-11-01}
-  - {id: LEGIARTI000048325168, article: "code des transports, R. 6527-52", en_vigueur: 2023-11-01}
-  - {id: LEGIARTI000048325184, article: "code des transports, R. 6527-60", en_vigueur: 2023-11-01}
-  - {id: LEGIARTI000053225423, article: "code des transports, R. 6527-68", en_vigueur: 2025-12-29}
-  - {id: LEGIARTI000048438195, article: "code des transports, D. 6527-12", en_vigueur: 2023-11-22}
-  - {id: LEGIARTI000048438198, article: "code des transports, D. 6527-13", en_vigueur: 2023-11-22}
-  - {id: LEGIARTI000048438223, article: "code des transports, D. 6527-14", en_vigueur: 2023-11-22}
-  - {id: LEGIARTI000048438507, article: "code des transports, D. 6527-15", en_vigueur: 2023-11-22}
-  nee_de: LEGIARTI000044496243
-  bornes:
-    liquidation.date_effet: [2022-01-01, 2027-01-01]
-  contenu:
-    ouverture: >-
-      cinquante ans et vingt annuités, ou l'âge de R. 6527-23 sans condition de durée
-      (R. 6527-21) ; « La pension est dite à taux plein si l'affilié justifie [...]
-      d'au moins trente annuités [...]. Lorsque l'affilié n'atteint pas cette durée,
-      une décote égale à 5 % par annuité manquante est appliquée », les annuités
-      manquantes se comptant en jours validés divisés par 360 (R. 6527-22) ; aucune
-      décote à soixante ans (R. 6527-23), ni pour l'inapte permanent de cinquante ans
-      et vingt annuités, l'invalide ou l'accidenté du service aérien (R. 6527-24), ni
-      pour le licencié économique à la fin de ses allocations de chômage (R. 6527-27) ;
-      les nés avant 1971 partis à cinquante-cinq ans ou plus ont le taux plein avec 21
-      annuités jusqu'à la génération 1962, une de plus par génération ensuite (décret
-      n° 2011-1500, article 26, III)
-    calcul: >-
-      la pension se calcule sur le salaire moyen indexé de carrière (R. 6527-34), la
-      moyenne des salaires plafonnés divisés par l'indice corrigé de variation des
-      salaires, réduite aux « vingt-cinq meilleures annuités » quand l'affilié en a plus
-      (R. 6527-36), ou sur un salaire moyen indexé majoré pour les services de guerre
-      et militaires (R. 6527-40, formule et tableau publiés en image) ; « un taux de
-      pension égal à 1,85 % pour la première tranche et à 1,4 % pour la seconde » par
-      annuité validée à titre onéreux, « dans la limite d'une durée égale à la valeur «
-      a » [...] divisée par 360 », la somme étant « multipliée par l'indice corrigé de
-      variation des salaires [...] applicable à la date de liquidation » (R. 6527-43),
-      les tranches s'arrêtant à quatre et huit plafonds de l'exercice (R. 6527-44)
-    majorations: >-
-      trois enfants : « 0,12 % du montant du plafond mensuel [...] pour toute annuité
-      validée à titre onéreux dans la limite de 25 » (R. 6527-45) ; de l'âge auquel
-      l'affilié a ses annuités, cinquante-cinq ans au plus tôt, à l'âge légal de
-      L. 161-17-2, une majoration de « 0,8 % du plafond mensuel [...] par annuité
-      validée à titre onéreux dans la limite de vingt-cinq » si la pension est sans
-      décote, doublée de soixante-deux ans à l'âge légal, sans dépasser 40 % du plafond
-      mensuel, pour qui a la durée d'assurance du taux plein et n'est pas en carrière
-      longue (R. 6527-46, depuis le 22 novembre 2023) ; et, depuis la même date, une
-      prestation de la moitié du salaire mensuel moyen des trente-six derniers mois,
-      dans la limite de la moitié du plafond mensuel, au navigant sorti à soixante ans
-      dont le chômage a pris fin, jusqu'au taux plein du régime général (R. 6527-46-1)
-    minimum: >-
-      avec vingt-cinq annuités cotisées ou rachetées, pas moins de « 795 euros par
-      annuité » avant décote, revalorisés comme l'indice corrigé depuis 2020
-      (R. 6527-47) ; un capital unique sous 2 % du plafond mensuel (R. 6527-68)
-    service: >-
-      revalorisation au 1er janvier comme les prix hors tabac de novembre à novembre
-      (R. 6527-48) ; réversion de 60 % au conjoint (R. 6527-52), orphelins à 12 %,
-      50 % ou 72 % (R. 6527-60)
-    cotisation: >-
-      7,668 % et 13,632 % jusqu'à huit plafonds (D. 6527-12, D. 6527-13), appelés à
-      105 % depuis 2016 (D. 6527-14) et « à 111 % » depuis l'exercice 2024 (D. 6527-15)
-  exemples: aucun trouvé
-- id: jours_cotises_2027
-  statut: lue
-  textes:
-  - {id: LEGIARTI000048325140, article: "code des transports, R. 6527-40", en_vigueur: 2023-11-01}
-  bornes:
-    liquidation.date_effet: [2027-01-01, null]
-  contenu:
-    calcul: >-
-      « Pour les pensions prenant effet à compter du 1er janvier 2027, « a » est égal au
-      nombre de jours ayant donné lieu au versement ou au rachat de cotisations » :
-      l'annuité ne se borne plus par le tableau, et le reste est la version
-      trente_annuites_duree_seule
-  exemples: aucun trouvé
-approximations:
-- version: [vingt_cinq_annuites, valeur_n_du_fonds, decote_age_et_duree, trente_annuites_duree_seule, jours_cotises_2027]
-  ecart: >-
-    La fiche de régime calcule sur la carrière entière (`salaire_reference:
-    carriere_entiere`), quand le droit ne retient que les vingt-cinq meilleures annuités
-    de qui en compte plus (R. 426-5, c, puis R. 6527-36), et le revalorise par l'indice
-    du modèle, non par l'indice corrigé de variation des salaires de la caisse, qui
-    n'est publié que par ses notices.
-  effet: >-
-    non mesuré ; les navigants de plus de vingt-cinq annuités, dont les années faibles
-    de début de carrière abaissent la pension simulée
-- version: [vingt_cinq_annuites, valeur_n_du_fonds, decote_age_et_duree, trente_annuites_duree_seule]
-  ecart: >-
-    Aucune majoration n'est portée : ni celle de trois enfants (2,5 % de la première
-    tranche, puis 0,12 % du plafond mensuel par annuité, vingt-cinq au plus), ni la
-    majoration temporaire de l'âge d'ouverture à soixante ans puis à l'âge légal (1 %
-    du plafond par année jusqu'en 1995, 0,8 % du plafond mensuel par annuité depuis
-    2005, doublée de soixante-deux ans à l'âge légal depuis le 22 novembre 2023), ni
-    la prestation de R. 6527-46-1, ni le minimum de 795 € par annuité.
-  effet: >-
-    non mesuré ; la majoration temporaire vaut, pour vingt-cinq annuités, 20 % du
-    plafond mensuel par mois, soit 9 612 € par an au plafond de 2026 (4 005 €), servis
-    de cinquante-cinq ans à l'âge légal : la pension d'un pilote parti à cinquante-cinq
-    ans est sous-estimée, sur ces années, de près de dix mille euros par an
-- version: [vingt_cinq_annuites, valeur_n_du_fonds]
-  ecart: >-
-    Avant 2012, la fiche de régime porte vingt-cinq annuités et cinquante ans, sans
-    coefficient : ni la liquidation dès quarante-cinq ans aux coefficients de 0,65 à
-    0,95, ni, de 1995 à 2011, la durée du taux plein qui monte de 25 à 30 annuités quand
-    la réserve N descend sous sept ans, ni la pension proportionnelle et son
-    coefficient actuariel, ni le seuil d'heures de vol qui fait l'annuité.
-  effet: non mesuré ; les navigants partis avant 2012
-- version: [vingt_cinq_annuites, valeur_n_du_fonds]
-  textes: >-
-    code de l'aviation civile, R. 426-15-1 (LEGIARTI000006845221, du 1er juillet 1984 au
-    1er juillet 1995 ; LEGIARTI000006845222, du 1er juillet 1995 au 1er janvier 2012),
-    R. 426-18 (LEGIARTI000006845236 ; LEGIARTI000006845237), R. 426-11-1
-    (LEGIARTI000006845207)
-  ecart: >-
-    De 1984 à 2011, la CRPNPAC s'ouvrait par anticipation dès quarante-cinq ans, et le
-    modèle refuse ces départs : la fiche de régime ouvre la caisse à cinquante ans à toute
-    date (`age_ouverture: 50`), et la saisie rend `non_ouverte` pour tout départ plus
-    précoce (essai du 5 novembre 2026, dans les deux moteurs). Rédaction de 1984,
-    R. 426-15-1 : « L'entrée en jouissance de la pension prévue à l'article R. 426-11 ne
-    peut être antérieure à la date à laquelle l'intéressé a atteint l'âge de cinquante
-    ans. Toutefois, l'entrée en jouissance prend effet immédiatement lorsque la cessation
-    d'activité est postérieure à l'âge de quarante-cinq ans accomplis, pour l'affilié qui
-    compte vingt-cinq annuités valables pour la retraite et qui demande la liquidation
-    anticipée de sa pension, sous réserve des réductions prévues à l'article R. 425-18. »
-    (le texte écrit « R. 425-18 » ; R. 426-18, qui renvoie au « deuxième alinéa de
-    l'article R. 426-15-1 », donne les coefficients : « 45 ans / 0,65 46 ans / 0,73 47 ans
-    / 0,81 48 ans / 0,88 49 ans / 0,95 »). Rédaction de 1995, R. 426-15-1 : « Le droit à
-    pension peut être ouvert par anticipation : a) Pour les pensions à taux plein,
-    postérieurement au quarante-cinquième anniversaire, avec application des
-    coefficients de minoration prévus à l'article R. 426-18 ; b) Pour les pensions
-    proportionnelles, à l'exception de celles visées à l'article R. 426-11-3,
-    postérieurement au cinquantième anniversaire, si l'intéressé ne justifie pas du nombre
-    de jours validés nécessaires à l'ouverture du droit à pension proportionnelle
-    conformément aux dispositions du deuxième alinéa de l'article R. 426-11-2, avec
-    application des coefficients actuariels d'anticipation prévus à l'article R. 426-18-1
-    », et R. 426-18, de la même date : « Dans le cas de jouissance anticipée avant l'âge de
-    cinquante ans, à l'exception des situations visées à l'article R. 426-15-2, de la
-    pension mentionnée au a de l'article R. 426-15-1, la pension annuelle calculée
-    conformément aux prescriptions du présent chapitre est affectée des coefficients de
-    minoration suivants » (mêmes coefficients, de 0,65 à quarante-cinq ans à 0,95 à
-    quarante-neuf). R. 426-11-1, de 1995 à 2011, ne fixe pas l'âge où la caisse s'ouvre :
-    il fixe le droit « à pension à taux plein », à cinquante ans et « un nombre
-    d'annuités au moins égal à : 25, lorsque N est supérieur ou égal à 7 ; (32 - N),
-    lorsque N est supérieur à 2 et inférieur à 7 ; 30, lorsque N est inférieur ou égal à 2
-    ». Le texte de 1995 ne dit pas en toutes lettres que les pensions « à taux plein » du
-    a) sont celles de R. 426-11-1 : c'est la lecture qui s'impose, et elle lie
-    l'anticipation de 1995 à la valeur N du fonds, que le modèle ne porte pas.
-  effet: >-
-    non mesuré en euros ; né le 10 février 1957, entré à vingt ans, parti à 48 ans en mars
-    2005 : refusé (`non_ouverte`) ; le texte de 1995 lui ouvre la CRPNPAC au coefficient
-    0,88 s'il a les annuités de R. 426-11-1, 28 ici, c'est-à-dire si N est d'au moins 4.
-    Né le 10 février 1940, entré à vingt ans, parti à 47 ans en mars 1987 : refusé ; le
-    texte de 1984 la lui ouvre au coefficient 0,81 s'il compte vingt-cinq annuités
-    valables, 27 années de services ici, si chacune fait une annuité entière (R. 426-12)
-- version: [decote_age_et_duree, trente_annuites_duree_seule]
-  textes: >-
-    code de l'aviation civile, R. 426-11, I (LEGIARTI000024795153 ; LEGIARTI000044496243) ;
-    décret n° 2011-1500 du 10 novembre 2011, article 26, I (LEGIARTI000024779267, du
-    1er janvier 2012 au 16 décembre 2021) ; code des transports, R. 6527-21
-    (LEGIARTI000048325100)
-  ecart: >-
-    Le modèle n'oppose pas la condition de vingt annuités : « 2° Justifier de vingt
-    annuités acquises au titre des services valables pour la retraite tels qu'ils sont
-    définis à l'article R. 426-13. Cette condition n'est pas requise lorsque l'assuré a
-    atteint l'âge prévu à l'article R. 426-12 » (R. 426-11, I, rédactions de 2012 et de
-    2021 ; R. 6527-21, depuis le 1er novembre 2023, pose les mêmes conditions, 1° et 2°, en
-    renvoyant à R. 6527-28 et à R. 6527-23). De 2012 à 2019, cette condition est abaissée
-    par le décret n° 2011-1500, article 26, I : « Par dérogation aux dispositions du I de
-    l'article R. 426-11 du code de l'aviation civile, la condition d'annuité prévue au 2°
-    est fixée comme suit pour les pensions prenant effet entre le 1er janvier 2012 et le
-    31 décembre 2019 : 1° Du 1er janvier 2012 au 31 décembre 2012, à 16 annuités ; […] 3°
-    Du 1er janvier 2014 au 31 décembre 2014, à 17 annuités ; […] 8° Du 1er janvier 2019 au
-    31 décembre 2019, à 19,5 annuités » (les items omis : 16,5 annuités en 2013, 17,5 en
-    2015, 18 en 2016, 18,5 en 2017, 19 en 2018). La fiche de régime l'avait déjà dit en
-    manque (`crpnpac.yaml` : « les conditions de 2012 à 2021, qui montent à l'année
-    d'effet [...], ne sont pas portées »)
-  effet: >-
-    non mesuré ; né le 10 février 1964, entré à quarante ans, parti à cinquante-cinq ans :
-    quinze annuités, et la CRPNPAC servie le 1er mars 2019 (essai du 5 novembre 2026, dans
-    les deux moteurs), quand le texte demande 19,5 annuités à une pension de 2019, et
-    n'exempte que l'affilié qui a atteint l'âge de R. 426-12
-- version: [decote_age_et_duree, trente_annuites_duree_seule]
-  ecart: >-
-    Le taux d'appel de 2024 et de 2025 est écrit : « A compter de l'exercice 2024, le
-    taux d'appel est fixé à 111 % » (R. 426-8 dans la rédaction du décret n° 2021-570,
-    lue ; D. 6527-15) ; la fiche de régime garde 105 % jusqu'en 2025 et sa ligne
-    d'inventaire disait ces deux taux non publiés. Ceux de 2017 à 2023, de 105 % à
-    110 % selon la réserve et le conseil, restent à lire dans les notices de la caisse.
-  effet: >-
-    sur la cotisation et le compte notionnel qu'elle alimente, non sur la pension : 6 %
-    de cotisation en moins en 2024 et 2025 (22,37 % au lieu de 23,64 %)
-- version: [decote_age_et_duree, trente_annuites_duree_seule, jours_cotises_2027]
-  ecart: >-
-    La durée qui borne les annuités suit la valeur « a » du tableau de R. 6527-40, puis
-    les jours cotisés depuis 2027 ; la fiche de régime la tient pour trente annuités
-    dès 2012, et compte au trimestre ce que la caisse compte au jour (jours validés
-    divisés par 360).
-  effet: non mesuré ; les navigants de plus de vingt-cinq annuités partis de 2012 à 2026
+# pension. L'ouverture, la décote, la cotisation, la majoration temporaire, la
+# bonification pour enfants et le minimum ont chacun leur fiche depuis le 24 novembre
+# 2026.
+effet: >-
+  Les navigants de plus de trente annuités partis depuis 2016, dont le modèle borne la
+  pension à trente annuités quand le texte en compte jusqu'à « a »/360, quarante en 2026 :
+  né le 10 février 1968, entré à dix-huit ans, parti le 1er mars 2026 avec quarante
+  annuités, il reçoit du modèle 40 459,91 € par an, quand le texte donne 74 % du même
+  salaire, environ 54 000 € (+33 %) ; et tous ceux de plus de vingt-cinq annuités, dont
+  le modèle prend la carrière entière plutôt que les vingt-cinq meilleures.
 sources:
-  lu_le: 2026-10-14
-  prochaine_relecture: 2027-10-14
-  a_relire:
-  - >-
-    Lire le tableau de la valeur « a » et les formules de R. 6527-40 et R. 6527-41 au
-    fac-similé du Journal officiel (décret n° 2023-1008), que LEGI publie en image ; et
-    la formule du coefficient actuariel de R. 426-18-1, que l'index ne reproduit pas.
-  - >-
-    Relever dans les notices de la caisse les taux d'appel de 2017 à 2023, l'indice
-    corrigé de variation des salaires de chaque année, les taux du fonds de majoration
-    et du fonds d'assurance (D. 6527-19, D. 6527-20).
-  - >-
-    Lire le statut de 1951 et les articles R. 426 de 1967 à 1984, que l'index ne porte
-    pas : la version avant_le_code_de_1984 est supposée.
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-06-30
   lectures:
   - type: legifrance
     reference: >-
@@ -426,30 +53,630 @@ sources:
   - type: legifrance
     reference: >-
       Rouverts le 5 novembre 2026 (action 130, Retouches 3), index LEGI du dépôt à jour au 2
-      novembre 2026, pour la relecture R-N : R. 426-15-1, rédactions de 1984
-      (LEGIARTI000006845221) et de 1995 (LEGIARTI000006845222) ; R. 426-18
-      (LEGIARTI000006845236, LEGIARTI000006845237) ; R. 426-11 (LEGIARTI000006845205,
-      LEGIARTI000024795153, LEGIARTI000044496243) ; R. 426-11-1 (LEGIARTI000006845207) ;
-      décret n° 2011-1500, article 26, I (LEGIARTI000024779267) ; R. 6527-21
-      (LEGIARTI000048325100) : l'anticipation dès quarante-cinq ans de 1984 à 2011, et
-      le barème des vingt annuités de 2012 à 2019, que le modèle ne sert pas
+      novembre 2026, pour la relecture R-N : R. 426-15-1, R. 426-18, R. 426-11, R. 426-11-1,
+      décret n° 2011-1500, article 26, I, et R. 6527-21
     date: 2026-11-05
-reformes: [navigants_2012, navigants_2022]
+  - type: legifrance
+    reference: >-
+      Relus le 24 novembre 2026, rédaction par rédaction, pour le découpage en versions :
+      R. 426-5 (LEGIARTI000006845190 à LEGIARTI000006845193, LEGIARTI000024795119,
+      LEGIARTI000043495485), R. 426-16-1 (LEGIARTI000006845228 à LEGIARTI000006845231,
+      LEGIARTI000024795195, LEGIARTI000026911765, LEGIARTI000036880164), R. 426-16-1-1
+      (LEGIARTI000024780851), décret n° 2011-1500, article 26, IV (LEGIARTI000024779267,
+      LEGIARTI000044496248), R. 6527-34, R. 6527-36, R. 6527-40, R. 6527-41, R. 6527-43
+      et R. 6527-44 ; index LEGI du dépôt, incréments jusqu'au 23 novembre 2026
+    date: 2026-11-24
+  - type: autre
+    reference: >-
+      CRPN, notices « Calcul des pensions CRPN » des droits depuis le 1er janvier 2012
+      (mise à jour du 1er décembre 2015, téléchargement 3124, empreinte SHA-256
+      b0e610b3a2c58941…) et depuis le 7 mai 2018 (mise à jour de novembre 2026,
+      téléchargement 3125, empreinte SHA-256 91f30e57756987cd…) : la formule du salaire
+      moyen indexé majoré, celle du coefficient TV, le calendrier de « a » et de b, et le
+      coefficient k de la première tranche, que le Journal officiel publie en image
+    url: https://www.crpn.fr/notices-et-formulaires/
+    date: 2026-11-01
+  - type: autre
+    reference: >-
+      CRPN, page « La pension » (mise à jour du 20 octobre 2026, empreinte SHA-256
+      f46cb22aa8513f8f…) et barèmes 2026 (page « Les barèmes 2026 », mise à jour du 28
+      octobre 2026, empreinte SHA-256 4189a8b733a54ef4…) : « IVSC* (Indice de Variation
+      des Salaires Corrigés) 39,0668 », lues le 24 novembre 2026
+    url: https://www.crpn.fr/je-suis-actif/les-composantes-de-la-retraite/la-pension/
+    date: 2026-10-28
+  lectures_divergentes:
+  - >-
+    La formule du salaire moyen indexé majoré, que la caisse publie (notice 3125) :
+    « Smimq = ( Sqm25 x ( 9000 + NJV x TV ) )+ ( ( ΣSIC – 9000 x Sqm25 ) x TV) », divisé
+    par « a », la pension valant « Smimq x 1,85% /12 x a x IVSC » ; « a » s'y simplifie,
+    et la durée « a »/360 de R. 426-16-1 ne borne plus que la carrière de vingt-cinq
+    annuités au plus. Le Journal officiel, que LEGI publie en image, n'a pas été lu : la
+    fiche cite la caisse, et ses écarts mesurés prennent des carrières où « a » vaut le
+    temps validé.
+  a_relire:
+  - >-
+    Lire au fac-similé du Journal officiel (décret n° 2011-1500, JORF du 13 novembre 2011,
+    pages 19050 à 19056 ; décret n° 2023-1008) les formules du salaire moyen indexé
+    majoré et du coefficient TV, et le tableau de « a » annexé à R. 6527-40, que LEGI
+    publie en image ; et la formule de 1995 (JORF du 1er juillet 1995, pages 9869 et 9870).
+  - >-
+    Relever l'indice corrigé de variation des salaires de chaque année (R. 426-5, b, puis
+    R. 6527-35, que l'index ne porte pas) : seul celui de 2026, 39,0668, a été lu.
+  - >-
+    Lire le statut de 1951 et les articles R. 426 de 1967 à 1984, que l'index ne porte
+    pas : la version avant_le_code_de_1984 est supposée.
+versions:
+- id: avant_le_code_de_1984
+  statut: supposee
+  hypothese: >-
+    la caisse, créée en 1951 et dont le code de l'aviation civile reprend le statut en
+    1967 (R. 426-1, R. 426-4, R. 426-6 et R. 426-7 dans leur rédaction du 9 avril 1967),
+    sert avant le 1er juillet 1984 une pension dont l'index ne porte pas les articles de
+    calcul ; on lui prête la règle de 1984 — 1,85 % et 1,4 % par annuité, vingt-cinq au
+    plus —, que la fiche de régime applique depuis 1963
+  fiabilite: faible pour le montant, haute pour l'existence du régime
+  bornes:
+    liquidation.date_effet: [null, 1984-07-01]
+  contenu:
+    droit: la pension de la caisse, aux règles de 1984 supposées
+    parametres:
+      taux_premiere_tranche: 0.0185
+      taux_deuxieme_tranche: 0.014
+      annuites_maximum: 25
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt, qui n'en ont aucun de la
+    caisse, et dans les notices et les pages de la caisse, qui ne décrivent que le droit
+    depuis 2012
+- id: vingt_cinq_annuites
+  statut: lue
+  nee_de: LEGIARTI000006845228
+  textes:
+  - id: LEGIARTI000006845228
+    article: R. 426-16-1 du code de l'aviation civile, rédaction du 1er juillet 1984
+    en_vigueur: 1984-07-01
+    citation: >-
+      « La pension est déterminée sur la base du salaire moyen indexé de carrière défini
+      au c de l'article R. 426-5 ou, le cas échéant, sur la base du salaire moyen indexé
+      majoré défini au d de l'article R. 426-5. Ce salaire est divisé en deux tranches
+      conformément au e de l'article R. 426-5. A chacune d'elles est attribué, pour toute
+      annuité validée définie à l'article R. 426-13, dans la limite de vingt-cinq, un taux
+      de pension égal à 1,85 p. 100 pour la première tranche et à 1,4 p. 100 pour la
+      deuxième tranche. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006845190
+    article: R. 426-5, c et e, rédaction du 1er juillet 1984
+    en_vigueur: 1984-07-01
+    citation: >-
+      « c) Salaire moyen indexé de carrière Pour chacune des annuités ou fractions
+      d'annuités validées à titre onéreux, le salaire indexé est obtenu en divisant le
+      salaire brut plafonné défini au a du présent article, ayant servi d'assiette aux
+      cotisations, par l'indice de l'année correspondante. Le salaire moyen indexé de
+      carrière est obtenu en divisant la somme des salaires indexés par le nombre
+      d'annuités validées à titre onéreux. Toutefois, et sous réserve du d du présent
+      article, lorsque l'affilié réunit plus de vingt-cinq annuités constituées de
+      services civils, les salaires afférents aux vingt-cinq meilleures annuités sont
+      seuls pris en compte dans ce calcul. [...] e) Tranches de salaires Pour
+      l'application du présent chapitre, le salaire annuel est divisé en deux tranches
+      pour l'année de base 1962. Les limites des tranches de salaires retenues sont les
+      suivantes : Première tranche de 0 à 38 400 F ; Deuxième tranche de 38 400 à 86 400
+      F ; Chaque année, ces limites sont réévaluées au 1er janvier et au 1er juillet des
+      mêmes taux que ceux définis à l'article R. 426-16-2. »
+    lu_le: 2026-11-24
+  bornes:
+    liquidation.date_effet: [1984-07-01, 1990-07-01]
+  contenu:
+    droit: >-
+      la pension annuelle est de 1,85 % par annuité validée, vingt-cinq au plus, de la
+      part du salaire moyen indexé de carrière qui tient dans la première tranche, et de
+      1,4 % de la part qui tient dans la deuxième ; le salaire moyen indexé est la moyenne
+      des salaires bruts plafonnés, divisés chacun par l'indice de son année, des
+      annuités validées à titre onéreux, réduite aux vingt-cinq meilleures de qui en
+      compte plus
+    conditions: >-
+      l'indice de variation des salaires part de 15,18 en 1981 ; le salaire moyen indexé
+      majoré de R. 426-5, d, compte en partie les annuités au-delà de vingt-cinq, par une
+      formule que l'index ne reproduit pas ; la limite des tranches, posée pour 1962, suit
+      la revalorisation des pensions
+    parametres:
+      taux_premiere_tranche: 0.0185
+      taux_deuxieme_tranche: 0.014
+      annuites_maximum: 25
+      meilleures_annuites: 25
+      limite_de_la_premiere_tranche_en_1962: 38400
+      limite_de_la_deuxieme_tranche_en_1962: 86400
+      indice_de_base: 15.18
+  unites:
+    limites: en francs de l'année de base 1962
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et dans les notices et les
+    pages de la caisse, qui ne décrivent que le droit depuis 2012
+- id: indice_de_revalorisation_de_1990
+  statut: lue
+  nee_de: LEGIARTI000006845229
+  textes:
+  - id: LEGIARTI000006845229
+    article: R. 426-16-1, rédaction du 1er juillet 1990
+    en_vigueur: 1990-07-01
+    citation: >-
+      « A chacune d'elles est attribué, pour toute annuité validée définie à l'article
+      R. 426-13, dans la limite de vingt-cinq, un taux de pension égal à 1,85 p. 100 pour
+      la première tranche et à 1,4 p. 100 pour la deuxième tranche. La somme obtenue est
+      multipliée par l'indice de revalorisation des pensions et des limites des tranches
+      de salaires applicables à la date de liquidation de la pension. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006845191
+    article: R. 426-5, b et c, rédaction du 1er juillet 1990
+    en_vigueur: 1990-07-01
+    citation: >-
+      « A compter du 1er juillet 1990, les calculs ci-dessus ne prendront en compte que
+      les navigants âgés de plus de trente ans et de moins de quarante-neuf ans au 1er
+      janvier de l'année considérée ; l'exercice civil de base 1981 du deuxième alinéa est
+      remplacé par l'exercice civil de base 1989 dont l'indice, fixé à 24,44, se substitue
+      à l'indice 15,18 de 1981. » ; au c, les vingt-cinq meilleures annuités sont celles
+      « validées à titre onéreux »
+    lu_le: 2026-11-24
+  bornes:
+    liquidation.date_effet: [1990-07-01, 1995-07-01]
+  contenu:
+    droit: >-
+      la pension de 1984, 1,85 % et 1,4 % par annuité, vingt-cinq au plus, sur le salaire
+      moyen indexé des vingt-cinq meilleures annuités validées à titre onéreux, est
+      multipliée par l'indice de revalorisation des pensions à la date de liquidation
+    conditions: >-
+      l'indice suit, depuis le 1er juillet 1990, les salaires des navigants de trente à
+      quarante-neuf ans, sur la base 1989 (24,44)
+    parametres:
+      taux_premiere_tranche: 0.0185
+      taux_deuxieme_tranche: 0.014
+      annuites_maximum: 25
+      meilleures_annuites: 25
+      limite_de_la_premiere_tranche_en_1962: 38400
+      limite_de_la_deuxieme_tranche_en_1962: 86400
+      indice_de_base: 24.44
+  unites:
+    limites: en francs de l'année de base 1962
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et dans les notices et les
+    pages de la caisse, qui ne décrivent que le droit depuis 2012
+- id: valeur_n_du_fonds
+  statut: lue
+  nee_de: LEGIARTI000006845230
+  textes:
+  - id: LEGIARTI000006845230
+    article: R. 426-16-1, rédaction du 1er juillet 1995
+    en_vigueur: 1995-07-01
+    citation: >-
+      « A chacune d'elles est attribué, pour toute annuité validée définie à l'article
+      R. 426-13, dans la limite de vingt-cinq, un taux de pension égal à 1,85 p. 100 pour
+      la première tranche et à 1,4 p. 100 pour la deuxième tranche. La somme obtenue est
+      multipliée par l'indice de variation des salaires corrigé applicable à la date de
+      liquidation de la pension. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006845192
+    article: R. 426-5, b, d et f, rédaction du 1er juillet 1995
+    en_vigueur: 1995-07-01
+    citation: >-
+      « Pour déterminer, dès le début de cet exercice, le niveau des salaires servant à
+      liquider les pensions, ainsi que les limites de tranches de salaires servant aux
+      cotisations, cet indice sera corrigé des taux d'évolution du salaire brut moyen
+      annuel par tête versé par les entreprises non financières, non agricoles, pour
+      l'année civile considérée et l'exercice précédent. [...] (formule non reproduite
+      voir JORF 1er juillet 1995 p. 9869 et p. 9870). [...] f) Valeur du fonds de
+      retraite. La valeur du fonds de retraite est exprimée par N, en nombre d'années. La
+      caisse calcule chaque année la valeur N, égale au solde du fonds de retraite au 31
+      décembre de l'année précédente [...] divisé par le montant des prestations servies
+      au titre de ce fonds au cours du dernier exercice. »
+    lu_le: 2026-11-24
+  bornes:
+    liquidation.date_effet: [1995-07-01, 2005-01-01]
+  contenu:
+    droit: >-
+      1,85 % et 1,4 % par annuité, vingt-cinq au plus, sur le salaire moyen indexé des
+      vingt-cinq meilleures annuités, multipliés par l'indice de variation des salaires
+      corrigé, à la date de liquidation, des taux d'évolution du salaire moyen par tête
+      ; la valeur N du fonds, qui naît ici, règle l'ouverture du droit, le taux d'appel et
+      la revalorisation (fiches crpn_ouverture_du_droit, crpn_cotisation)
+    conditions: >-
+      la formule du salaire moyen indexé majoré est au Journal officiel (sources.a_relire)
+    parametres:
+      taux_premiere_tranche: 0.0185
+      taux_deuxieme_tranche: 0.014
+      annuites_maximum: 25
+      meilleures_annuites: 25
+      limite_de_la_premiere_tranche_en_1962: 38400
+      limite_de_la_deuxieme_tranche_en_1962: 86400
+  unites:
+    limites: en francs de l'année de base 1962, 5 854,04 € et 13 171,60 € en euros
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et dans les notices et les
+    pages de la caisse, qui ne décrivent que le droit depuis 2012
+- id: tranches_en_plafonds_de_2005
+  statut: lue
+  nee_de: LEGIARTI000006845193
+  textes:
+  - id: LEGIARTI000006845193
+    article: R. 426-5, b et e, rédaction du 1er janvier 2005
+    en_vigueur: 2005-01-01
+    citation: >-
+      « A compter du 1er janvier 2007, l'indice corrigé de variation des salaires est
+      celui appliqué en 2006, revalorisé chaque année du taux de revalorisation annuel des
+      pensions appliqué au 1er juillet de l'année précédente, conformément aux
+      dispositions de l'article R. 426-16-2. [...] A compter du 1er janvier 2005, pour
+      l'application du présent chapitre, le salaire annuel est divisé en deux tranches :
+      - la limite supérieure de la première tranche et inférieure de la deuxième tranche
+      est fixée à : 2,6 fois le plafond annuel de calcul des cotisations de sécurité
+      sociale mentionné à l'article L. 241-3 du code de la sécurité sociale en vigueur
+      pour l'exercice 2005 ; 2,9 fois le plafond pour l'exercice 2006, 3,2 fois le
+      plafond pour l'exercice 2007, 3,5 fois le plafond à partir de l'exercice 2008 ; -
+      la limite supérieure de la deuxième tranche est fixée à huit fois le plafond. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006845231
+    article: R. 426-16-1, rédaction du 1er janvier 2005
+    en_vigueur: 2005-01-01
+    citation: >-
+      « A chacune d'elles est attribué, pour toute annuité validée définie à l'article
+      R. 426-13, dans la limite de vingt-cinq, un taux de pension égal à 1,85 % pour la
+      première tranche et à 1,4 % pour la deuxième tranche. La somme obtenue est
+      multipliée par l'indice de variation des salaires corrigé applicable à la date de
+      liquidation de la pension. »
+    lu_le: 2026-11-24
+  bornes:
+    liquidation.date_effet: [2005-01-01, 2012-01-01]
+  contenu:
+    droit: >-
+      1,85 % et 1,4 % par annuité, vingt-cinq au plus, multipliés par l'indice corrigé ;
+      la première tranche s'arrête à 2,6 plafonds annuels en 2005, 2,9 en 2006, 3,2 en
+      2007 et 3,5 depuis 2008, la deuxième à huit plafonds ; l'indice corrigé suit, depuis
+      2007, la revalorisation des pensions
+    parametres:
+      taux_premiere_tranche: 0.0185
+      taux_deuxieme_tranche: 0.014
+      annuites_maximum: 25
+      meilleures_annuites: 25
+    table:
+      fichier: legislation/crpn_par_version.csv
+      lignes:
+        entree_en_vigueur: ['2005-01-01']
+        article: [R426-5]
+        parametre: [coefficient_premiere_tranche, coefficient_deuxieme_tranche]
+      cle: cle
+      valeur: valeur
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et dans les notices et les
+    pages de la caisse, qui ne décrivent que le droit depuis 2012
+- id: salaire_moyen_majore
+  statut: lue
+  nee_de: LEGIARTI000024795195
+  textes:
+  - id: LEGIARTI000024795195
+    article: R. 426-16-1, rédaction du 1er janvier 2012
+    en_vigueur: 2012-01-01
+    citation: >-
+      « Ce salaire est divisé en deux tranches conformément à l'article R. 426-16-1-1. A
+      chacune d'elles est attribué, pour toute annuité validée à titre onéreux définie à
+      l'article R. 426-13, dans la limite d'une durée, un taux de pension égal à 1,85 %
+      pour la première tranche et à 1,4 % pour la deuxième tranche. La somme obtenue est
+      multipliée par l'indice de variation des salaires corrigé applicable à la date de
+      liquidation de la pension. Cette durée est égale à la valeur "a" prévue au d de
+      l'article R. 426-5 divisée par 360. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000024795119
+    article: R. 426-5, b et d, rédaction du 1er janvier 2012
+    en_vigueur: 2012-01-01
+    citation: >-
+      « Au 1er janvier 2012, l'indice corrigé de variation des salaires est obtenu en
+      revalorisant celui appliqué en 2011 du taux de revalorisation annuel des pensions
+      appliqué au 1er juillet 2011 [...] majoré de 25 %. A compter du 1er janvier 2013,
+      l'indice corrigé de variation des salaires est obtenu en revalorisant celui appliqué
+      l'année précédente du pourcentage de variation entre l'indice des prix à la
+      consommation hors tabac [...] » ; « " a " est égal à : -pour les pensions prenant
+      effet en 2012, à la valeur la plus faible entre le nombre de jours ayant donné lieu
+      au versement ou au rachat de cotisations, au sens de l'article R. 426-14, et 9 360 ;
+      [...] -pour les pensions prenant effet en 2026, [...] et 14 400 ; -pour les pensions
+      prenant effet à compter de l'exercice 2027, au nombre de jours ayant donné lieu au
+      versement ou au rachat de cotisations [...]. TV est déterminé par la formule
+      suivante, sans que sa valeur puisse excéder 1 : TV = 0,4. [...] Dans lequel TT est
+      le temps total validé en jours, à titre onéreux, et b prend les valeurs suivantes
+      selon l'année où la pension prend effet : ANNÉES 2012 [...] À COMPTER 2021 b 0,002
+      [...] 0,02 »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000024780851
+    article: R. 426-16-1-1, rédaction du 1er janvier 2012
+    en_vigueur: 2012-01-01
+    citation: >-
+      « Les tranches de salaires prévues au second alinéa de l'article R. 426-16-1 sont
+      déterminées comme suit : 1° La limite supérieure de la première tranche est fixée à
+      quatre fois le plafond annuel de calcul des cotisations de sécurité sociale [...] en
+      vigueur pour l'exercice considéré ; 2° La limite supérieure de la deuxième tranche
+      est fixée à huit fois le plafond annuel [...] »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000024779267
+    article: décret n° 2011-1500 du 10 novembre 2011, article 26, IV
+    en_vigueur: 2012-01-01
+    citation: >-
+      « IV. ― Par dérogation aux dispositions de l'article R. 426-16-1-1 du code de
+      l'aviation civile, la limite supérieure de la première tranche est égale au produit
+      du plafond annuel de calcul des cotisations de sécurité sociale [...] applicable au
+      titre de l'année en cours, et d'un coefficient égal : 1° Pour l'exercice 2012, à
+      3,55 ; [...] 9° Pour l'exercice 2020, à 3,95. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000026911765
+    article: R. 426-16-1, rédaction du 2 janvier 2013
+    en_vigueur: 2013-01-02
+    citation: >-
+      « [...] dans la limite d'une durée, un taux de pension égal à 1,85 % pour la
+      première tranche et à 1,4 % pour la deuxième tranche. [...] Cette durée est égale à
+      la valeur " a " prévue au d de l'article R. 426-5 divisée par 360. », mot pour mot
+      la rédaction de 2012 pour la pension
+    lu_le: 2026-11-24
+  - id: LEGIARTI000036880164
+    article: R. 426-16-1, rédaction du décret n° 2018-337
+    en_vigueur: 2018-05-07
+    citation: >-
+      « [...] dans la limite d'une durée, un taux de pension égal à 1,85 % pour la
+      première tranche et à 1,4 % pour la deuxième tranche. [...] Cette durée est égale à
+      la valeur " a " prévue au d de l'article R. 426-5 divisée par 360. », mot pour mot
+      la rédaction de 2012 pour la pension
+    lu_le: 2026-11-24
+  bornes:
+    liquidation.date_effet: [2012-01-01, 2021-01-01]
+  contenu:
+    droit: >-
+      1,85 % et 1,4 % par annuité validée à titre onéreux, dans la limite de « a »/360
+      annuités, « a » valant le temps cotisé ou racheté dans la limite de 9 360 jours en
+      2012, 360 de plus chaque année, 12 240 en 2020 ; le salaire moyen indexé majoré
+      compte les annuités au-delà de vingt-cinq au coefficient TV, de 0,4 à 1, qui croît
+      avec l'âge au-delà de cinquante ans et les annuités au-delà de vingt-cinq ; la
+      première tranche s'arrête à 3,55 plafonds annuels en 2012, 0,05 de plus chaque
+      année, 3,95 en 2020, la deuxième à huit plafonds ; l'indice corrigé suit les prix
+      hors tabac depuis 2013
+    conditions: >-
+      la formule du salaire moyen indexé majoré et celle de TV sont publiées en image ; la
+      caisse les écrit : « TV = 0,4 + 0,02*[Min(55,âge)-50] + (0,02+b)*Max(0,âge-55) +
+      0,02*[Min(30,TT/360)-25] + (0,02+b)*Max[0,(TT/360-30)] », TT étant le temps total
+      validé à titre onéreux (notice 3125) ; b monte de 0,002 en 2012 à 0,018 en 2020
+    parametres:
+      taux_premiere_tranche: 0.0185
+      taux_deuxieme_tranche: 0.014
+      meilleures_annuites: 25
+      jours_par_annuite: 360
+      tv_minimum: 0.4
+      tv_maximum: 1
+    table:
+      fichier: legislation/crpn_par_version.csv
+      lignes:
+        entree_en_vigueur: ['2012-01-01']
+        article: [R426-5, D2011-1500-26-IV, R426-16-1-1]
+        parametre: [plafond_a_jours, coefficient_b, coefficient_premiere_tranche,
+          coefficient_deuxieme_tranche]
+      cle: cle
+      valeur: valeur
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt, qui n'en ont aucun de la
+    caisse, et dans les notices 3124 et 3125, qui donnent les formules et les calendriers
+    de « a », de b et de k sans cas chiffré
+- id: salaire_brut_reconstitue
+  statut: lue
+  nee_de: LEGIARTI000043495485
+  textes:
+  - id: LEGIARTI000043495485
+    article: R. 426-5, e, rédaction du décret n° 2021-570, applicable à compter du 1er janvier 2021
+    en_vigueur: 2021-05-13
+    citation: >-
+      « Conformément au II de l'article 6 du décret n° 2021-570 du 10 mai 202, ces
+      dispositions sont applicables à compter du 1er janvier 2021. [...] e) Salaire brut
+      reconstitué Pour les périodes mentionnées au p de l'article R. 426-13, le salaire
+      moyen indexé de carrière mentionné au c du présent article est calculé en ajoutant
+      au salaire brut plafonné défini au a un salaire brut reconstitué (SBR) déterminé,
+      pour chaque affilié, par la formule suivante : SBR = A x min (SB/T ; 3.15 x S) [...] »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000048325128
+    article: R. 6527-34 du code des transports
+    en_vigueur: 2023-11-01
+    citation: >-
+      « La pension est déterminée sur la base du salaire moyen indexé de carrière ou, le
+      cas échéant, sur la base du salaire moyen indexé majoré. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000048441109
+    article: R. 6527-36 du code des transports, rédaction du 22 novembre 2023
+    en_vigueur: 2023-11-22
+    citation: >-
+      « [...] lorsque l'affilié ne bénéficie pas des dispositions prévues au 5° de
+      l'article R. 6527-28 et réunit plus de vingt-cinq annuités validées à titre
+      onéreux, les salaires afférents aux vingt-cinq meilleures annuités sont seuls pris
+      en compte dans le calcul. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000048325144
+    article: R. 6527-41 du code des transports
+    en_vigueur: 2023-11-01
+    citation: >-
+      « Pour l'application de la formule prévue par l'article R. 6527-40, TV est
+      déterminé par l'application de la formule suivante, sans que sa valeur puisse
+      excéder 1 : TV = 0,4 [...] Dans lequel TT est le temps total validé en jours, à
+      titre onéreux, et b prend les valeurs suivantes selon l'année où la pension prend
+      effet : Années 2012 [...] A compter de 2021 b = 0,002 [...] 0,02 »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000048325148
+    article: R. 6527-43 du code des transports
+    en_vigueur: 2023-11-01
+    citation: >-
+      « Le salaire moyen indexé de carrière mentionné à l'article R. 6527-34 est divisé en
+      deux tranches conformément à l'article R. 6527-44. A chacune d'elles est attribué,
+      pour toute annuité validée à titre onéreux définie par l'article R. 6527-28, dans la
+      limite d'une durée égale à la valeur « a » fixée par l'article R. 6527-40 divisée
+      par 360, un taux de pension égal à 1,85 % pour la première tranche et à 1,4 % pour
+      la seconde tranche. La somme obtenue est multipliée par l'indice corrigé de
+      variation des salaires mentionné à l'article R. 6527-35 applicable à la date de
+      liquidation de la pension. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000048325150
+    article: R. 6527-44 du code des transports
+    en_vigueur: 2023-11-01
+    citation: >-
+      « 1° La limite supérieure de la première tranche est fixée à quatre fois le plafond
+      annuel de calcul des cotisations mentionné à l'article L. 241-3 du code de la
+      sécurité sociale en vigueur pour l'exercice considéré ; 2° La limite supérieure de
+      la deuxième tranche est fixée à huit fois le plafond annuel [...] »
+    lu_le: 2026-11-24
+  bornes:
+    liquidation.date_effet: [2021-01-01, 2027-01-01]
+  contenu:
+    droit: >-
+      la pension de 2012, dans la limite de « a »/360 annuités, « a » valant 12 600 jours
+      en 2021 et 14 400 en 2026 ; la première tranche s'arrête à quatre plafonds annuels,
+      la deuxième à huit ; b vaut 0,02 ; les périodes d'activité partielle de 2020 et 2021
+      ajoutent au salaire un salaire brut reconstitué, au plus 3,15 fois le SMIC du jour
+      par jour d'inactivité non garanti
+    conditions: >-
+      le tableau de « a » annexé à R. 6527-40 depuis le 1er novembre 2023 est publié en
+      image ; la fiche lit celui de R. 426-5, qui court jusqu'en 2026, et que la notice
+      3125 de la caisse reprend (« 2021 12600 [...] 2026 14400 »)
+    parametres:
+      taux_premiere_tranche: 0.0185
+      taux_deuxieme_tranche: 0.014
+      meilleures_annuites: 25
+      jours_par_annuite: 360
+      tv_minimum: 0.4
+      tv_maximum: 1
+      multiple_du_smic_reconstitue: 3.15
+    table:
+      fichier: legislation/crpn_par_version.csv
+      lignes:
+        entree_en_vigueur: ['2021-01-01', '2023-11-01']
+        article: [R426-5, R6527-41, R6527-44]
+        parametre: [plafond_a_jours, coefficient_b, coefficient_premiere_tranche,
+          coefficient_deuxieme_tranche]
+      cle: cle
+      valeur: valeur
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et dans la notice 3125, qui
+    donne les formules et le calendrier de « a » sans cas chiffré
+- id: jours_cotises_2027
+  statut: lue
+  nee_de: LEGIARTI000048325140
+  textes:
+  - id: LEGIARTI000048325140
+    article: R. 6527-40 du code des transports
+    en_vigueur: 2023-11-01
+    citation: >-
+      « Les valeurs de « a » à prendre en compte à la date de prise d'effet des pensions
+      jusqu'au 31 décembre 2026 sont définies dans le tableau annexé au présent article.
+      Pour les pensions prenant effet à compter du 1er janvier 2027, « a » est égal au
+      nombre de jours ayant donné lieu au versement ou au rachat de cotisations, au sens
+      des articles R. 6527-29 à R. 6527-32. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000048325148
+    article: R. 6527-43 du code des transports
+    en_vigueur: 2023-11-01
+    citation: >-
+      « [...] dans la limite d'une durée égale à la valeur « a » fixée par l'article
+      R. 6527-40 divisée par 360, un taux de pension égal à 1,85 % pour la première
+      tranche et à 1,4 % pour la seconde tranche. »
+    lu_le: 2026-11-24
+  bornes:
+    liquidation.date_effet: [2027-01-01, null]
+  contenu:
+    droit: >-
+      « a » vaut tous les jours cotisés ou rachetés : l'annuité n'est plus bornée, et les
+      annuités au-delà de vingt-cinq comptent au coefficient TV ; le reste est la version
+      salaire_brut_reconstitue
+    parametres:
+      taux_premiere_tranche: 0.0185
+      taux_deuxieme_tranche: 0.014
+      meilleures_annuites: 25
+      jours_par_annuite: 360
+      tv_minimum: 0.4
+      tv_maximum: 1
+    table:
+      fichier: legislation/crpn_par_version.csv
+      lignes:
+        entree_en_vigueur: ['2023-11-01']
+        article: [R6527-41, R6527-44]
+        parametre: [coefficient_b, coefficient_premiere_tranche, coefficient_deuxieme_tranche]
+      cle: cle
+      valeur: valeur
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et dans la notice 3125 :
+    « A compter de 2027 TT », sans cas chiffré
+textes_sans_effet:
+- id: LEGIARTI000044496248
+  article: décret n° 2011-1500, article 26, IV, rédaction du décret n° 2021-1637
+  en_vigueur: 2021-12-16
+  motif: >-
+    le coefficient de la première tranche de 2012 à 2020, mot pour mot la rédaction
+    d'origine ; ses lignes restent dans le fichier, que les versions ne désignent pas
+approximations:
+- version: [vingt_cinq_annuites, indice_de_revalorisation_de_1990, valeur_n_du_fonds,
+    tranches_en_plafonds_de_2005, salaire_moyen_majore, salaire_brut_reconstitue,
+    jours_cotises_2027]
+  ecart: >-
+    La fiche de régime calcule sur la carrière entière (`salaire_reference:
+    carriere_entiere`), quand le droit ne retient que les vingt-cinq meilleures annuités
+    de qui en compte plus (R. 426-5, c, puis R. 6527-36), et le revalorise par l'indice
+    du modèle, non par l'indice corrigé de variation des salaires de la caisse, qui
+    suit les prix depuis 2013 et dont seule la valeur de 2026 (39,0668) a été lue.
+  effet: >-
+    non mesuré ; calculé à la main sur une carrière de trente-cinq ans dont le salaire
+    croît de 1 % par an : la moyenne des vingt-cinq meilleures années dépasse celle de la
+    carrière de 4,8 %, et la pension du texte autant sur ses vingt-cinq premières
+    annuités
+- version: [salaire_moyen_majore, salaire_brut_reconstitue, jours_cotises_2027]
+  ecart: >-
+    La fiche de régime borne la pension à trente annuités (`duree_requise_trimestres:
+    120`, taux plein 55,5 % et 42 %) à toute date depuis 2012, quand le texte la borne à
+    « a »/360 annuités, de vingt-six en 2012 à quarante en 2026, puis à tous les jours
+    cotisés, les annuités au-delà de vingt-cinq comptant au coefficient TV.
+  effet: >-
+    Mesuré par le portage le 24 novembre 2026, requête du simulateur au statut
+    personnel_navigant, salaire 2, carrières où « a » vaut le temps validé : né le 10
+    février 1968, entré à dix-huit ans, parti le 1er mars 2026 à cinquante-huit ans avec
+    quarante annuités, le modèle sert 40 459,91 € (« SR 72 900,73 € × taux 55,500 % ×
+    120/120 ») ; TV vaut 1, et le texte 1,85 % × 40, 74 % du même salaire, environ 54 000
+    € (+33 %) ; né le 10 février 1966, entré à vingt ans, parti le 1er mars 2021 à
+    cinquante-cinq ans avec trente-cinq annuités, 34 409,82 € (« SR 61 999,67 € ×
+    55,500 % ») quand le texte, TV valant 0,80, donne 61,1 % du salaire, environ 37 900 €
+    (+10 %)
+- version: [tranches_en_plafonds_de_2005, salaire_moyen_majore]
+  ecart: >-
+    La fiche de régime coupe la première tranche à quatre plafonds à toute date
+    (`assiette: plafonnee_4_pass`, puis `tranche_c`), quand le texte la coupe à 2,6
+    plafonds en 2005, 3,5 de 2008 à 2011 et de 3,55 à 3,95 de 2012 à 2020.
+  effet: >-
+    non mesuré par le portage ; calculé à la main pour un salaire de quatre plafonds :
+    le texte donne, par annuité, 3,5 × 1,85 % + 0,5 × 1,4 % = 7,175 % du plafond en 2010,
+    le modèle 4 × 1,85 % = 7,4 % (+3,1 %) ; en 2005, 6,77 % contre 7,4 % (+9,3 %) ; les
+    salaires sous la limite du texte ne changent pas
+reformes:
+- navigants_2012
 code:
   moteur: >-
     les deux tranches sont deux fiches de régime, parce que la liquidation ne retient
-    qu'une période active par régime ; `decote_par_la_duree_seule` (decote_crpn) et la
-    table `crpn_2022` portent la version trente_annuites_duree_seule Ses données : des
-    périodes en annuités, 1963, 1995, 2012, 2016, 2022 et 2026 ; trimestres_de_decote
-    compte la décote à la durée seule.
+    qu'une période active par régime : la première tranche à 1,85 % par annuité jusqu'à
+    quatre plafonds, la deuxième à 1,4 % de quatre à huit plafonds, vingt-cinq annuités
+    au plus jusqu'en 2011 (taux plein 46,25 % et 35 %), trente depuis 2012 (55,5 % et 42
+    %), sur la carrière entière ; les versions ne sont pas lues par le moteur : ni « a
+    », ni TV, ni k, ni les vingt-cinq meilleures annuités.
   javascript: >-
     moteur/js/regimes.js : CatalogueRegimes ; moteur/js/droit/liquider.js :
-    liquiderChaqueRegime, trimestresDeDecote
+    liquiderChaqueRegime
   parametres: >-
-    regimes/crpnpac.yaml, regimes/crpnpac_tranche_2.yaml : taux_plein,
-    duree_requise_trimestres, taux_cotisation_retraite, decote_par_trimestre,
-    decote_par_la_duree_seule
-  tests: >-
+    contenu.parametres de chaque version : taux_premiere_tranche, taux_deuxieme_tranche,
+    annuites_maximum, meilleures_annuites, limite_de_la_premiere_tranche_en_1962,
+    limite_de_la_deuxieme_tranche_en_1962, indice_de_base, jours_par_annuite, tv_minimum,
+    tv_maximum, multiple_du_smic_reconstitue ; legislation/crpn_par_version.csv :
+    parametre, cle, cle_fin, valeur ; regimes/crpnpac.yaml, regimes/crpnpac_tranche_2.yaml
+    : taux_plein, duree_requise_trimestres, salaire_reference, assiette
+  tests:
+  - tests/test_crpn_par_version.py
+  - >-
     tests/temoins/simulations.json, les carrières du statut personnel_navigant, que le
     portage rejoue
 historique:
@@ -461,8 +688,11 @@ historique:
   majoration temporaire, celle des enfants, le minimum, la durée liée à la réserve de
   1995 à 2011 — et montrent que le taux d'appel de 111 % est écrit pour 2024 et 2025.
   Aucun chiffre ne change.
-effet: >-
-  Les navigants de l'aéronautique civile : leur pension de la caisse est simulée sans
-  la majoration temporaire de cinquante-cinq ans à l'âge légal, ni celle des enfants,
-  ni le minimum, et sur la carrière entière plutôt que les vingt-cinq meilleures
-  annuités.
+- >-
+  2026-11-24 — récrite au format de la note de décision 0009 : la fiche ne garde que le
+  calcul de la pension, en huit versions, de 1984 aux jours cotisés de 2027 ; la décote
+  passe à decote_crpn (les identifiants decote_age_et_duree et
+  trente_annuites_duree_seule avec elle), l'ouverture, la cotisation, la majoration
+  temporaire, la bonification pour enfants et le minimum à leurs fiches. Les tables des
+  textes sont dans legislation/crpn_par_version.csv, que lit
+  scripts/fetch/dila_legi_crpn.py.
