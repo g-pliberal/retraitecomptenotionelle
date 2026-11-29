@@ -21,7 +21,12 @@ propriétaire a téléchargés, la rédaction d'origine de l'article 2 (4 avril
 1979) et les décrets annuels de 1979, 1980, 1981 et 1983 (n° 79-329,
 80-448, 81-756, 83-600), et les arrêtés de statuts du 3 mars 1980 (au
 numéro complémentaire du 30 mars), du 9 mars et du 20 mai 1987, dont le
-Journal officiel ne donne que la notice.
+Journal officiel ne donne que la notice. Le même jour, les décrets des
+régimes de 1953 (huissiers) et de 1955 (autres officiers ministériels), de
+1953 à 1978 : la version `avant_1979` de la fiche est lue ; les arrêtés qui
+approuvent leur règlement et leurs statuts n'ont au Journal officiel que
+leur notice, et le fac-similé du 30 avril 1955 saute de la p. 4324 à la
+p. 4333, où sont les décrets n° 55-458 et 55-459.
 
 **Le modèle** projetait en arrière, sur 1979-2015, le taux de la réforme de
 2016 : 12,5 % du revenu jusqu'à huit plafonds. Les classes cotisaient bien
@@ -67,6 +72,8 @@ modèle lui en sert 13,7) ; comptées en points, les classes serviraient de
 2021, 2023 et 2026 seulement. Les bornes de revenu et l'année du revenu, aux
 statuts, au seul Bulletin officiel du ministère : le Journal officiel ne
 porte que la notice des arrêtés qui les approuvent. Les régimes de 1953 et
-de 1955, à 36
-fac-similés de 1953 à 1978, le conjoint collaborateur, les exonérations et
+de 1955, lus, non servis : en classe I, l'officier ministériel qui n'est pas
+huissier y acquiert 92 points de 1956 à 1978 ; les points des huissiers, la
+valeur de service et la reprise de 1979 sont au règlement et aux statuts,
+au Bulletin officiel. Le conjoint collaborateur, les exonérations et
 l'option pour la classe supérieure, non servis.

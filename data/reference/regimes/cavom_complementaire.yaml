@@ -41,7 +41,9 @@ inventaire:
     ne dépend pas du revenu, et l'option n'est pas servie. Les points de ces
     classes ne sont pas comptés : le rendement de 2016 vaut pour toute la
     période. Les régimes des huissiers (1953) et des officiers
-    ministériels (1955), que le décret remplace, ne sont pas portés.
+    ministériels (1955), que le décret remplace, lus au Journal officiel,
+    ne sont pas portés : en classe I, l'officier ministériel qui n'est pas
+    huissier y acquiert 92 points de 1956 à 1978.
 structure:
   type_calcul: points
 liquidation:
