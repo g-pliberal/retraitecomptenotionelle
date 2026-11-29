@@ -12,6 +12,12 @@ consulte: >-
   propriétaire : les décrets n° 82-675 (4 août 1982) et 89-313 (17 mai 1989).
   Les guides de la caisse de 2020, 2021 et 2023, ses statuts de 2025, et un
   mémoire d'actuariat déposé à l'Institut des actuaires (figure n° 9, annexe 6).
+  Le 29 novembre, aux fac-similés téléchargés par le propriétaire : le décret
+  n° 79-265, article 2, rédaction d'origine (4 avril 1979, p. 763) ; les
+  décrets n° 79-329 (28 avril 1979), 80-448 (24 juin 1980), 81-756 (6 août
+  1981) et 83-600 (8 juillet 1983) ; les arrêtés du 3 mars 1980 (numéro
+  complémentaire du 30 mars), du 9 mars et du 20 mai 1987, approuvant des
+  statuts, dont le texte va au Bulletin officiel.
 trouve: >-
   De 1979 à 2015, l'article 2 appelle la cotisation d'une classe, et non un
   taux : six classes, deux à quarante points jusqu'en 2012, dix-huit à 360
@@ -20,13 +26,16 @@ trouve: >-
   plafonds. Corrigé : la grille de chaque rédaction et la classe spéciale de
   chaque exercice dans classes_cotisation_epoques.yaml, les lignes de
   cotisation du régime renvoyant à la fiche cavom_assiette_2016, qui porte
-  cinq versions de plus. Détail :
+  cinq versions de plus. En 1979, la classe B est le minimum obligatoire pour
+  tous, C, D et E d'option ; les montants de 1979, 1980, 1981 et 1983 (690,
+  760, 864 et 1 090 F) remplacent ceux de 1982 ramenés. Détail :
   docs/feuille_de_route/191/2026-11-24-cavom-les-classes-de-1979-a-2015.md.
 reste: >-
   Les bornes de revenu des classes, aux statuts, hors index : seule une
-  grille de 2014 est trouvée, chez un tiers. La rédaction de 1979 et les
-  montants de 1979 à 1981 et de 1983, au seul fac-similé. Les points des
+  grille de 2014 est trouvée, chez un tiers ; le Journal officiel ne porte
+  que la notice des arrêtés de statuts, publiés au Bulletin officiel. Les points des
   classes, que le modèle sert au rendement de 2026 : la complémentaire en
   points, comme celle de la Cipav. Les régimes de 1953 et de 1955, que le
-  décret remplace. Le conjoint collaborateur, les exonérations, l'option pour
+  décret remplace, à 36 fac-similés de 1953 à 1978. Le conjoint
+  collaborateur, les exonérations, l'option pour
   la classe supérieure.

@@ -300,20 +300,27 @@ carpv_complementaire:
 cavom_complementaire:
   reference: classe spéciale (deux points jusqu'en 2012, dix-huit ensuite)
   epoques:
-  # Décret n° 79-265, article 2, version du 24 juin 1980 (LEGIARTI000006770098),
-  # que le décret n° 80-448 du 17 juin 1980 récrit (notice JORFTEXT000000883150 :
-  # « FIXATION A COMPTER DU 01-01-1980 DES MONTANTS ANNUELS DES COTISATIONS ») :
-  # « six classes de cotisations », la classe spéciale à 2 points, A à 4, B à 8,
-  # C à 14, D à 20 et E à 28 ; « Les montants des cotisations des classes A, B,
-  # C, D et E sont respectivement égaux à 2, 4, 7, 10 et 14 fois le montant de
-  # la cotisation de la classe spéciale » ; les classes D et E ne deviennent
-  # obligatoires « qu'à compter du 1er janvier 1981 pour la classe D et du 1er
-  # janvier 1982 pour la classe E » : jusque-là, la classe la plus haute que
-  # l'on doive est la dernière obligatoire. La rédaction de 1979 n'est qu'au
-  # fac-similé du Journal officiel du 4 avril 1979 (JORFTEXT000000337677), non
-  # lu : 1979 prend la grille de 1980. L'option pour la classe supérieure n'est
-  # pas servie, comme à la Cipav et à la CAVEC.
-  - {debut: 1979, fin: 1980, multiples: [1, 2, 4, 7]}
+  # Décret n° 79-265, article 2, rédaction d'origine, au fac-similé du Journal
+  # officiel du 4 avril 1979, p. 763 (JORFTEXT000000337677), lu le 29 novembre
+  # 2026 : les six classes de 1980, mais aucun revenu n'y range l'assuré : « La
+  # classe minimum obligatoire est la classe B. Les classes C, D et E
+  # constituent des classes d'option. » L'option n'étant pas servie, 1979 n'a
+  # que la classe B, quatre fois la classe spéciale (2 760 F, décret n° 79-329).
+  - {debut: 1979, fin: 1979, multiples: [4]}
+  # Version du 24 juin 1980 (LEGIARTI000006770098), que le décret n° 80-448 du
+  # 17 juin 1980 récrit (JO du 24 juin 1980, p. 1552) : « six classes de
+  # cotisations », la classe spéciale à 2 points, A à 4, B à 8, C à 14, D à 20
+  # et E à 28 ; « Les montants des cotisations des classes A, B, C, D et E sont
+  # respectivement égaux à 2, 4, 7, 10 et 14 fois le montant de la cotisation
+  # de la classe spéciale » ; la cotisation est celle de la classe « à laquelle
+  # correspond [...] son revenu professionnel », et les classes D et E ne
+  # deviennent obligatoires « qu'à compter du 1er janvier 1981 pour la classe D
+  # et du 1er janvier 1982 pour la classe E » : jusque-là, la classe la plus
+  # haute que l'on doive est la dernière obligatoire. Le même décret fixe les
+  # montants « A partir du 1er janvier 1980 » : la grille vaut pour tout
+  # l'exercice. L'option pour la classe supérieure n'est pas servie, comme à la
+  # Cipav et à la CAVEC.
+  - {debut: 1980, fin: 1980, multiples: [1, 2, 4, 7]}
   - {debut: 1981, fin: 1981, multiples: [1, 2, 4, 7, 10]}
   - {debut: 1982, fin: 1986, multiples: [1, 2, 4, 7, 10, 14]}
   # Version du 13 mars 1987 (LEGIARTI000006770099), décret n° 87-167 du 9 mars
@@ -333,12 +340,18 @@ cavom_complementaire:
   # 17 mai 1989, p. 6207), dans les Téléchargements du propriétaire, le 24
   # novembre 2026. Celui de 1991 est rangé dans l'index JORF sous le « Décret
   # du 3 septembre 1991 portant délégation de signature » (voir la Cipav).
-  # Ceux de 1979 (n° 79-329, JO du 28 avril 1979), 1980 (n° 80-448, JO du 24
-  # juin 1980), 1981 (n° 81-756, JO du 6 août 1981) et 1983 (n° 83-600, JO du
-  # 8 juillet 1983) ne sont qu'au fac-similé, non lu : 1983 prend 1982 ramené,
-  # 1979 à 1981 le montant de 1982 ramené.
+  # Ceux de 1979 (n° 79-329, JO du 28 avril 1979, p. 983), 1980 (n° 80-448,
+  # JO du 24 juin 1980, p. 1552), 1981 (n° 81-756, JO du 6 août 1981,
+  # p. 2155) et 1983 (n° 83-600, JO du 8 juillet 1983, p. 2102), que l'index
+  # ne donne que par leur notice, sont lus au fac-similé le 29 novembre 2026 :
+  # chacun chiffre les six classes, aux multiples de l'article 2 (1979 : 690,
+  # 1 380, 2 760, 4 830, 6 900 et 9 660 F). Aucun exercice n'est plus ramené.
   montants:
+      1979: {montant: 690, monnaie: FRF, texte: JORFTEXT000000875117, decret: "n° 79-329, art. 1er, au fac-similé"}
+      1980: {montant: 760, monnaie: FRF, texte: JORFTEXT000000883150, decret: "n° 80-448, art. 2, au fac-similé"}
+      1981: {montant: 864, monnaie: FRF, texte: JORFTEXT000000329422, decret: "n° 81-756, art. 1er, au fac-similé"}
       1982: {montant: 1000, monnaie: FRF, texte: JORFTEXT000000313497, decret: "n° 82-675, art. 1er, au fac-similé"}
+      1983: {montant: 1090, monnaie: FRF, texte: JORFTEXT000000328120, decret: "n° 83-600, art. 1er, au fac-similé"}
       1984: {montant: 1144, monnaie: FRF, texte: LEGIARTI000006767449, decret: "n° 84-445, art. 1"}
       1985: {montant: 1224, monnaie: FRF, texte: LEGIARTI000006768795, decret: "n° 85-1090, art. 1"}
       1986: {montant: 1286, monnaie: FRF, texte: LEGIARTI000006769506, decret: "n° 86-1022, art. 1"}

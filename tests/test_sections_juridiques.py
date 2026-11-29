@@ -163,11 +163,13 @@ def test_le_plafond_de_la_cavom_monte_par_marches(simulateur):
 
 #: La cotisation de la classe spéciale, classe de référence, que le décret de
 #: chaque exercice fixe, en francs jusqu'en 2001 (`classes_cotisation_epoques.yaml`) :
-#: lue dans les index LEGI et JORF du dépôt, et, pour 1982 et 1989, aux
-#: fac-similés du Journal officiel du 4 août 1982 (décret n° 82-675, p. 2495) et
-#: du 17 mai 1989 (décret n° 89-313, p. 6207). Ceux de 1979, 1980, 1981 et 1983
-#: (n° 79-329, 80-448, 81-756, 83-600) ne sont qu'au fac-similé, non lu.
+#: lue dans les index LEGI et JORF du dépôt, et, pour 1980 à 1983 et 1989, aux
+#: fac-similés du Journal officiel du 24 juin 1980 (décret n° 80-448, art. 2,
+#: p. 1552), du 6 août 1981 (n° 81-756, art. 1er, p. 2155), du 4 août 1982
+#: (n° 82-675, p. 2495), du 8 juillet 1983 (n° 83-600, art. 1er, p. 2102) et du 17 mai
+#: 1989 (n° 89-313, p. 6207). 1979, dont la grille n'a que la classe B, a son test.
 CLASSE_SPECIALE_DE_LA_CAVOM = {
+    1980: (760, "FRF"), 1981: (864, "FRF"), 1983: (1090, "FRF"),
     1982: (1000, "FRF"), 1984: (1144, "FRF"), 1985: (1224, "FRF"), 1986: (1286, "FRF"),
     1987: (1326, "FRF"), 1988: (1372, "FRF"), 1989: (1420, "FRF"), 1990: (1450, "FRF"),
     1991: (1516, "FRF"), 1992: (1568, "FRF"), 1993: (1568, "FRF"), 1994: (1568, "FRF"),
@@ -200,10 +202,24 @@ def test_la_classe_speciale_de_la_cavom_est_celle_du_decret_de_l_exercice(annee)
 
 
 @pytest.mark.parametrize("annee,francs", [
+    # Décret n° 80-448 du 17 juin 1980, article 2, au fac-similé du Journal
+    # officiel du 24 juin 1980, p. 1552 (JORFTEXT000000883150) : « Classe
+    # spéciale 760 F. Classe A 1 520 Classe B 3 040 Classe C 5 320 Classe D
+    # 7 600 Classe E 10 640 » ; D et E ne sont obligatoires qu'en 1981 et 1982.
+    (1980, (760, 1520, 3040, 5320)),
+    # Décret n° 81-756 du 3 août 1981, article 1er, au fac-similé du Journal
+    # officiel du 6 août 1981, p. 2155 (JORFTEXT000000329422) : 864, 1 728,
+    # 3 456, 6 048, 8 640 et 12 096 francs ; E n'est obligatoire qu'en 1982.
+    (1981, (864, 1728, 3456, 6048, 8640)),
     # Décret n° 82-675 du 2 août 1982, article 1er, au fac-similé du Journal
     # officiel du 4 août 1982, p. 2495 (JORFTEXT000000313497) : « Classe
     # spéciale 1 000 », A 2 000, B 4 000, C 7 000, D 10 000, E 14 000 francs.
     (1982, (1000, 2000, 4000, 7000, 10000, 14000)),
+    # Décret n° 83-600 du 1er juillet 1983, article 1er, au fac-similé du
+    # Journal officiel du 8 juillet 1983, p. 2102 (JORFTEXT000000328120) : « Classe
+    # spéciale 1 090 F. Classe A 2 180 Classe B 4 360 Classe C 7 630 Classe D
+    # 10 900 Classe E 15 260 ».
+    (1983, (1090, 2180, 4360, 7630, 10900, 15260)),
     # Décret n° 84-445 du 12 juin 1984, article 1er (LEGIARTI000006767449).
     (1984, (1144, 2288, 4576, 8008, 11440, 16016)),
     # Décret n° 85-1090 du 10 octobre 1985, article 1er (LEGIARTI000006768795).
@@ -211,8 +227,9 @@ def test_la_classe_speciale_de_la_cavom_est_celle_du_decret_de_l_exercice(annee)
 ])
 def test_les_decrets_qui_chiffrent_les_six_classes_rendent_les_multiples_de_l_article_2(
         annee, francs):
-    """Trois décrets annuels chiffrent chaque classe : chacune vaut le multiple
-    que l'article 2 écrit, « 2, 4, 7, 10 et 14 fois » la classe spéciale."""
+    """Six décrets annuels chiffrent chaque classe : chacune vaut le multiple
+    que l'article 2 écrit, « 2, 4, 7, 10 et 14 fois » la classe spéciale ; la
+    grille de l'exercice n'en garde que les classes obligatoires."""
     grille = _classes_de_la_cavom().grille("cavom_complementaire", annee)
     assert [c.cotisation for c in grille] == pytest.approx(
         [f / 6.55957 for f in francs], abs=0.005)
@@ -242,17 +259,33 @@ def test_les_classes_de_la_cavom_suivent_chaque_redaction_de_l_article_2(annee, 
     assert [c.cotisation / speciale for c in grille] == pytest.approx(multiples, rel=2e-4)
 
 
-def test_un_exercice_sans_decret_lu_prend_la_classe_speciale_de_1982_ramenee():
-    """1979 à 1981 et 1983 n'ont de décret qu'au fac-similé, non lu : la classe
-    spéciale de 1982, 1 000 F, ramenée au rapport des plafonds, et `estimee`."""
-    from retraite_notionnelle.donnees.chargement import Fiabilite
+@pytest.mark.parametrize("revenu", [3_000.0, 20_000.0, 200_000.0])
+def test_en_1979_tout_officier_ministeriel_cotise_en_classe_b(revenu):
+    """Décret n° 79-265, article 2, rédaction d'origine, au fac-similé du
+    Journal officiel du 4 avril 1979, p. 763 (JORFTEXT000000337677) : « La
+    classe minimum obligatoire est la classe B. Les classes C, D et E
+    constituent des classes d'option. » Aucun revenu n'y range l'assuré, et le
+    décret n° 79-329, au fac-similé du 28 avril 1979, p. 983 (JORFTEXT000000875117),
+    fixe la classe B à 2 760 F : tout exercice de 1979 l'appelle, l'option
+    n'étant pas servie."""
+    montant, _ = _classes_de_la_cavom().cotisation("cavom_complementaire", 1979, revenu)
+    assert montant == pytest.approx(2760 / 6.55957, abs=0.005)
 
-    classes = _classes_de_la_cavom()
-    for annee, plafond in ((1979, 8177), (1980, 9165), (1981, 10482), (1983, 13977)):
-        speciale = classes.grille("cavom_complementaire", annee)[0]
-        assert speciale.cotisation == pytest.approx(
-            1000 / 6.55957 * plafond / 12504, abs=0.005), annee
-        assert speciale.fiabilite == Fiabilite.ESTIMEE, annee
+
+def test_chaque_exercice_de_1979_a_2015_a_le_montant_de_son_decret():
+    """Les décrets de 1979, 1980, 1981 et 1983, lus au fac-similé le 29
+    novembre 2026, ferment la série : aucun exercice ne prend plus la classe
+    spéciale d'un autre, ramenée au plafond."""
+    from pathlib import Path
+
+    import yaml
+
+    chemin = (Path(__file__).resolve().parents[1] / "data" / "reference" / "regimes"
+              / "classes_cotisation_epoques.yaml")
+    montants = yaml.safe_load(chemin.read_text(encoding="utf-8"))[
+        "cavom_complementaire"]["montants"]
+    assert sorted(montants) == list(range(1979, 2016))
+    assert montants[1979]["montant"] == 690
 
 
 @pytest.mark.parametrize("revenu,euros", [

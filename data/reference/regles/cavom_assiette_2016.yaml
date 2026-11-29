@@ -82,18 +82,7 @@ versions:
     notice, et du décret n° 60-369 du 9 avril 1960, qui modifie l'article 2 du second, que
     son titre
 - id: regime_de_1979
-  statut: supposee
-  hypothese: >-
-    le régime complémentaire naît le 1er janvier 1979 (article 1er) ; la rédaction
-    d'origine de l'article 2, qui en fixait les classes, n'est qu'au fac-similé du Journal
-    officiel du 4 avril 1979, absent des index du dépôt et des Téléchargements du
-    propriétaire, comme le décret n° 79-329 du 19 avril 1979, dont l'index ne donne que la
-    notice. Le modèle prête à 1979 les classes que la rédaction du 24 juin 1980 rend
-    obligatoires en 1980 — spéciale, A, B et C —, la classe spéciale de 1982 ramenée au
-    rapport des plafonds, les bornes de revenu de 2014 ramenées de même, et le revenu de
-    l'année
-  fiabilite: >-
-    faible : ni les classes, ni leurs montants, ni les bornes de revenu de 1979 ne sont lus
+  statut: lue
   textes:
   - id: LEGIARTI000006770097
     article: décret n° 79-265 du 27 mars 1979, article 1er
@@ -115,49 +104,69 @@ versions:
       passifs. »
   - id: JORFTEXT000000337677
     article: >-
-      décret n° 79-265 du 27 mars 1979, article 2, rédaction d'origine, au seul fac-similé
-      du Journal officiel du 4 avril 1979
+      décret n° 79-265 du 27 mars 1979, article 2, rédaction d'origine, au fac-similé du
+      Journal officiel du 4 avril 1979, p. 763
     publie_le: 1979-04-04
+    lu_le: 2026-11-29
+    citation: >-
+      « Le régime d'assurance vieillesse complémentaire institué par l'article 1er comporte
+      six classes de cotisation ; Classe spéciale portant attribution de 2 points de
+      retraite ; Classe A portant attribution de 4 points de retraite ; Classe B portant
+      attribution de 8 points de retraite ; Classe C portant attribution de 14 points de
+      retraite ; Classe D portant attribution de 20 points de retraite ; Classe E portant
+      attribution de 28 points de retraite. Les montants des cotisations sont fixés par
+      décret sur proposition du conseil d'administration de la section professionnelle
+      mentionnée à l'article 1er. La classe minimum obligatoire est la classe B. Les classes
+      C, D et E constituent des classes d'option. Les statuts prévus à l'article 5 du
+      présent décret déterminent les conditions dans lesquelles les adhérents peuvent opter
+      pour une de ces classes. »
   - id: JORFTEXT000000875117
     article: >-
-      décret n° 79-329 du 19 avril 1979, article unique, au seul fac-similé du Journal
-      officiel du 28 avril 1979
+      décret n° 79-329 du 19 avril 1979, article 1er, au fac-similé du Journal officiel du
+      28 avril 1979, p. 983
     publie_le: 1979-04-28
+    lu_le: 2026-11-29
     citation: >-
-      notice de l'index JORF : « ART. UNIQUE: MONTANT DES COTISATIONS PAR CLASSE. »
+      « A partir du 1er janvier 1979, le montant annuel des cotisations du régime
+      d'assurance vieillesse complémentaire des officiers ministériels, officiers publics et
+      des compagnies judiciaires est fixé comme suit : Classe spéciale 690 Classe A 1 380
+      Classe B 2 760 Classe C 4 830 Classe D 6 900 Classe E 9 660 », en francs
   nee_de: LEGIARTI000006770097
   bornes:
     revenu.annee: [1979-01-01, 1980-01-01]
   contenu:
     droit: >-
-      un régime complémentaire obligatoire, par classes que la rédaction d'origine de
-      l'article 2 fixe, au montant du décret n° 79-329 ; il remplace les régimes des
-      huissiers (1953) et des officiers ministériels (1955), dont il reprend
-      « l'intégralité des éléments actifs et passifs »
+      un régime complémentaire obligatoire en six classes, de 2 à 28 points, dont la classe
+      B, 2 760 F en 1979, est le minimum obligatoire, et les classes C, D et E des classes
+      d'option ; aucun revenu ne range l'assuré ; il remplace les régimes des huissiers
+      (1953) et des officiers ministériels (1955), dont il reprend « l'intégralité des
+      éléments actifs et passifs »
     conditions: >-
-      le modèle sert en 1979 la grille de 1980 (`classes_cotisation_epoques.yaml` : une,
-      deux, quatre et sept fois la classe spéciale), la classe spéciale de 1982 ramenée,
-      sur le revenu de l'année (approximations)
+      le modèle appelle de tout assuré la classe B (`classes_cotisation_epoques.yaml` :
+      quatre fois la classe spéciale de 690 F), quel que soit son revenu ; il ne range
+      personne dans les classes spéciale et A et ne sert pas l'option (approximations)
   exemples: aucun trouvé
   exemples_cherches: >-
     le 24 novembre 2026, dans les exemples officiels du dépôt
     (tests/temoins/exemples_officiels.yaml), qui n'en ont aucun de la CAVOM ; dans les
     guides de la caisse de 2020, 2021 et 2023 et ses statuts de 2025, qui ne décrivent que
-    le régime proportionnel de 2016 ; aux fac-similés du Journal officiel des
-    Téléchargements du propriétaire, dont aucun n'est de 1979 avant le 11 mai
+    le régime proportionnel de 2016 ; le 29 novembre, aux fac-similés du Journal officiel
+    du 4 et du 28 avril 1979, qui fixent les classes et leurs montants sans exemple
 - id: decret_80_448
   statut: supposee
   hypothese: >-
     l'article 2 range l'assujetti dans sa classe « dans les conditions fixées par les
     statuts prévus à l'article 5 », que l'arrêté du 11 avril 1979 approuve et que seul le
-    Bulletin officiel porte : ni les bornes de revenu de chaque classe, ni l'année du revenu
+    Bulletin officiel porte, comme les arrêtés qui les modifient, dont celui du 3 mars 1980
+    (articles 9 et 12), lu au numéro complémentaire du Journal officiel du 30 mars 1980 :
+    ni les bornes de revenu de chaque classe, ni l'année du revenu
     qui range l'assuré ne sont lues. Le modèle prend les bornes d'une grille de 2014,
     ramenées au plafond, rang pour rang, et le revenu de l'année ; il ne sert pas l'option
     pour la classe immédiatement supérieure, dont il ne connaît pas le choix
   fiabilite: >-
     haute pour les classes, leurs points et leurs multiples, au texte, et pour la classe
-    spéciale de 1982, 1984, 1985 et 1986 ; estimée pour celle de 1980, 1981 et 1983, ramenée
-    de 1982 ; faible pour les bornes de revenu et l'année du revenu
+    spéciale de chaque exercice, de 1980 à 1986 ; faible pour les bornes de revenu et
+    l'année du revenu
   textes:
   - id: LEGIARTI000006770098
     article: décret n° 79-265, article 2, du 24 juin 1980 au 13 mars 1987
@@ -181,13 +190,26 @@ versions:
       d'administration de la section professionnelle mentionnée à l'article 1er. »
   - id: JORFTEXT000000883150
     article: >-
-      décret n° 80-448 du 17 juin 1980, au seul fac-similé du Journal officiel du 24 juin
-      1980
+      décret n° 80-448 du 17 juin 1980, article 2, au fac-similé du Journal officiel du 24
+      juin 1980, p. 1552
     publie_le: 1980-06-24
+    lu_le: 2026-11-29
     citation: >-
-      notice de l'index JORF : « REMPLACEMENT DE L'ART. 2 DU DECRET 79265 DU 27-03-1979:
-      CLASSES DE COTISATION. FIXATION A COMPTER DU 01-01-1980 DES MONTANTS ANNUELS DES
-      COTISATIONS. »
+      « A partir du 1er janvier 1980, les montants annuels des cotisations du régime
+      d'assurance vieillesse complémentaire des officiers ministériels, officiers publics et
+      des compagnies judiciaires sont fixés comme suit : Classe spéciale 760 F. Classe A
+      1 520 Classe B 3 040 Classe C 5 320 Classe D 7 600 Classe E 10 640 »
+  - id: JORFTEXT000000329422
+    article: >-
+      décret n° 81-756 du 3 août 1981, article 1er, au fac-similé du Journal officiel du 6
+      août 1981, p. 2155
+    publie_le: 1981-08-06
+    lu_le: 2026-11-29
+    citation: >-
+      « Pour l'année 1981, les montants annuels des cotisations du régime d'assurance
+      vieillesse complémentaire des officiers ministériels, officiers publics et des
+      compagnies judiciaires sont fixés comme suit : Classe spéciale 864 Classe A 1 728
+      Classe B 3 456 Classe C 6 048 Classe D 8 640 Classe E 12 096 », en francs
   - id: JORFTEXT000000313497
     article: >-
       décret n° 82-675 du 2 août 1982, article 1er, au fac-similé du Journal officiel du 4
@@ -199,6 +221,17 @@ versions:
       vieillesse complémentaire des officiers ministériels, officiers publics et des
       compagnies judiciaires sont fixés comme suit : Classe spéciale 1 000 Classe A 2 000
       Classe B 4 000 Classe C 7 000 Classe D 10 000 Classe E 14 000 », en francs
+  - id: JORFTEXT000000328120
+    article: >-
+      décret n° 83-600 du 1er juillet 1983, article 1er, au fac-similé du Journal officiel
+      du 8 juillet 1983, p. 2102
+    publie_le: 1983-07-08
+    lu_le: 2026-11-29
+    citation: >-
+      « Pour l'année 1983, les montants annuels des cotisations du régime d'assurance
+      vieillesse complémentaire des officiers ministériels, officiers publics et des
+      compagnies judiciaires sont fixés comme suit : Classe spéciale 1 090 F. Classe A 2 180
+      Classe B 4 360 Classe C 7 630 Classe D 10 900 Classe E 15 260 »
   - id: LEGIARTI000006767449
     article: décret n° 84-445 du 12 juin 1984, article 1er
     en_vigueur: 1984-06-15
@@ -226,21 +259,21 @@ versions:
       quatre, sept, dix et quatorze fois la classe spéciale, selon le revenu professionnel
       net de l'activité libérale ; la classe D obligatoire en 1981, la classe E en 1982 ;
       l'option pour la classe immédiatement supérieure ; la classe spéciale au décret de
-      chaque année, 1 000 F en 1982, 1 144 F en 1984, 1 224 F en 1985, 1 286 F en 1986
+      chaque année, 760 F en 1980, 864 F en 1981, 1 000 F en 1982, 1 090 F en 1983, 1 144 F
+      en 1984, 1 224 F en 1985, 1 286 F en 1986
     conditions: >-
       le modèle sert les classes obligatoires de chaque exercice
       (`classes_cotisation_epoques.yaml` : jusqu'à la classe C en 1980, D en 1981, E depuis
-      1982), la classe spéciale du décret, ou celle de 1982 ramenée au plafond en 1980, 1981
-      et 1983, sur le revenu de l'année et les bornes de 2014 ramenées (approximations)
+      1982), la classe spéciale du décret, sur le revenu de l'année et les bornes de 2014
+      ramenées (approximations)
   exemples: aucun trouvé
   exemples_cherches: >-
     le 24 novembre 2026 : aucun exemple officiel de la CAVOM au dépôt
     (tests/temoins/exemples_officiels.yaml), ni dans les guides de la caisse de 2020, 2021
     et 2023 ; les décrets de 1982, 1984 et 1985 chiffrent les six classes, chacune le
-    multiple de l'article 2 (`textes`), sans revenu ni assuré ; les fac-similés du
-    Journal officiel des Téléchargements du propriétaire de 1980, 1981 et 1983 (11 et 21
-    juin 1980, 20 août, 8 et 9 septembre 1981, 10, 17 et 27 juillet 1983) ne portent aucun
-    texte de la CAVOM
+    multiple de l'article 2 (`textes`), sans revenu ni assuré ; le 29 novembre, ceux de
+    1980, 1981 et 1983, aux fac-similés du Journal officiel du 24 juin 1980, du 6 août 1981
+    et du 8 juillet 1983, de même
 - id: decret_87_167
   statut: supposee
   hypothese: >-
@@ -644,39 +677,33 @@ versions:
 approximations:
 - version: [regime_de_1979]
   textes: >-
-    décret n° 79-265, article 2, rédaction d'origine, au seul fac-similé du Journal
-    officiel du 4 avril 1979 (JORFTEXT000000337677)
+    décret n° 79-265, article 2, rédaction d'origine (JORFTEXT000000337677) : « La classe
+    minimum obligatoire est la classe B. Les classes C, D et E constituent des classes
+    d'option. Les statuts prévus à l'article 5 du présent décret déterminent les conditions
+    dans lesquelles les adhérents peuvent opter pour une de ces classes. »
   ecart: >-
-    Les classes de 1979 ne sont pas lues. Le modèle leur prête celles que la rédaction du
-    24 juin 1980 rend obligatoires en 1980 : la classe spéciale et les classes A, B et C,
-    une, deux, quatre et sept fois la classe spéciale.
-  effet: non mesuré, la grille de 1979 n'étant pas connue
-- version: [regime_de_1979, decret_80_448]
-  textes: >-
-    décrets n° 79-329 du 19 avril 1979, n° 80-448 du 17 juin 1980, n° 81-756 de 1981 et n°
-    83-600 de 1983, qui fixent les montants de l'année, au seul fac-similé du Journal
-    officiel (28 avril 1979, 24 juin 1980, 6 août 1981, 8 juillet 1983)
-  ecart: >-
-    La classe spéciale de ces quatre exercices n'est pas lue : le modèle prend celle de
-    1982, 1 000 F, ramenée au rapport des plafonds, soit 654 F en 1979, 733 F en 1980,
-    838 F en 1981 et 1 118 F en 1983 (`classes_cotisation_epoques.yaml`, `montants`).
+    L'article nomme aussi les classes spéciale et A, sans dire qui les doit, et laisse aux
+    statuts, non lus, les conditions de l'option. Le modèle appelle de tout assuré la classe
+    B, 2 760 F, quel que soit son revenu : il ne range personne dans les classes spéciale et
+    A, et ne sert pas l'option pour les classes C, D ou E.
   effet: >-
-    la convention se mesure en 1984, dont le décret est lu : 1 000 F ramenés de 1982
-    donnent 1 214 F, quand le décret n° 84-445 fixe 1 144 F ; elle surestime de 6,1 % la
-    cotisation de chaque classe, et la pension qu'elle achète au rendement ; sur les
-    exercices de 1979 à 1983, non mesuré
-- version: [regime_de_1979, decret_80_448, decret_87_167, decret_2012_1522]
+    aucun pour qui cotisait en classe B ; qui optait cotisait et acquérait plus : en classe
+    C, 4 830 F pour 14 points, au lieu de 2 760 F pour 8 ; non mesuré sur une carrière
+- version: [decret_80_448, decret_87_167, decret_2012_1522]
   textes: >-
-    décret n° 79-265, article 2, « dans les conditions fixées par les statuts prévus à
-    l'article 5 du présent décret » ; les statuts, approuvés par l'arrêté du 11 avril 1979
-    et modifiés au Bulletin officiel
+    décret n° 79-265, article 2, depuis sa rédaction du 24 juin 1980, « dans les conditions
+    fixées par les statuts prévus à l'article 5 du présent décret » ; les statuts,
+    approuvés par l'arrêté du 11 avril 1979 et modifiés au Bulletin officiel, dont les
+    articles 9 et 12 par l'arrêté du 3 mars 1980 et l'article 9 par celui du 20 mai 1987 :
+    le Journal officiel n'en porte que la notice (numéro complémentaire du 30 mars 1980,
+    p. 3122 ; 4 juin 1987), « publiés intégralement au Bulletin officiel »
   ecart: >-
     Les bornes de revenu des classes ne sont dans aucun texte publié. Le modèle prend la
     seule grille trouvée, celle d'un mémoire d'actuariat sur le transfert des avoués
     (figure n° 9) : la classe spéciale jusqu'à 36 000 €, B jusqu'à 46 000, C 59 000, D
     67 000, E 76 000, F au-delà. Il la tient pour celle de l'exercice de 2014, dont elle
     porte les montants, et la ramène aux autres exercices par le rapport des plafonds,
-    rang pour rang, les classes en moins de 1979 à 1987 prenant les premières bornes :
+    rang pour rang, les classes en moins de 1980 à 1987 prenant les premières bornes :
     en 1984, la classe spéciale va jusqu'à 14 558 € (95 494 F). Le mémoire écrit « en
     2012 » : tenue pour celle de 2012, la grille hausserait chaque borne de 3,2 % (37 548 /
     36 372).
@@ -685,7 +712,7 @@ approximations:
     en classe C, qui attribue 126 points ; tenue pour la grille de 2012, la borne de la
     classe B monterait à 47 487 €, et la même année cotiserait 2 696 € en classe B, pour 72
     points ; loin des bornes, aucun ; non mesuré sur une carrière
-- version: [regime_de_1979, decret_80_448, decret_87_167, decret_2012_1522]
+- version: [decret_80_448, decret_87_167, decret_2012_1522]
   textes: les statuts, qui désignent l'année du revenu qui range l'assuré
   ecart: >-
     Le modèle range l'assuré sur le revenu de l'exercice ; les statuts, non lus, peuvent
@@ -880,18 +907,34 @@ effet: >-
   2026, quand leurs points se payaient moins cher : comptés en points, à la valeur de
   service de 2026, les mêmes classes serviraient de 1,9 à 2,3 fois ce qu'il en sert
   (approximations). La complémentaire en points, comme celle de la Cipav depuis le 20
-  novembre, reste à faire.
+  novembre, reste à faire. Le 29 novembre 2026, les fac-similés du Journal officiel de 1979
+  à 1983 lus : 1979 n'appelle que la classe B, 2 760 F, de tout assuré, et la classe
+  spéciale de 1979, 1980, 1981 et 1983, 690, 760, 864 et 1 090 F, remplace celle de 1982
+  ramenée au plafond, 654, 733, 838 et 1 118 F. Seules les carrières commencées avant 1984
+  en sont touchées : né en 1950, parti en 2017, la complémentaire passe de 1 296,58 € à
+  1 341,12 € par an au salaire moyen, de 10 268,21 € à 10 220,59 € au double.
 sources:
-  lu_le: 2026-11-24
+  lu_le: 2026-11-29
   prochaine_relecture: 2027-03-31
   a_relire:
   - >-
     Le taux de 2026, au décret qui l'aurait fixé, hors de l'index ; les bornes de
     revenu des classes d'avant 2016 et l'année du revenu qui range l'assuré, aux
-    statuts, au Bulletin officiel ; la rédaction d'origine de l'article 2 du décret n°
-    79-265 et les décrets n° 79-329, 80-448, 81-756 et 83-600, au fac-similé du Journal
-    officiel (4 et 28 avril 1979, 24 juin 1980, 6 août 1981, 8 juillet 1983).
+    statuts, au Bulletin officiel du ministère, dont les arrêtés de 1979, 1980, 1982, 1983
+    et 1987 qui les approuvent ou les modifient, le Journal officiel n'en portant que la
+    notice ; les régimes de 1953 et de 1955, à 36 fac-similés du Journal officiel de 1953
+    à 1978.
   lectures:
+  - type: jorf
+    reference: >-
+      Décret n° 79-265, article 2, rédaction d'origine, au fac-similé du Journal officiel
+      du 4 avril 1979, p. 763 ; décrets n° 79-329 (28 avril 1979, p. 983), 80-448 (24 juin
+      1980, p. 1552), 81-756 (6 août 1981, p. 2155) et 83-600 (8 juillet 1983, p. 2102), au
+      fac-similé ; arrêtés du 3 mars 1980 (numéro complémentaire du 30 mars 1980), du 9 mars
+      et du 20 mai 1987 (24 mars et 4 juin 1987), qui approuvent des articles des statuts,
+      dont le Journal officiel ne porte que la notice, le texte allant au Bulletin officiel ;
+      dans les Téléchargements du propriétaire.
+    date: 2026-11-29
   - type: legifrance
     reference: >-
       Décret n° 79-265, articles 1er (LEGIARTI000006770097), 2 dans ses rédactions du 24

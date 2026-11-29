@@ -37,8 +37,8 @@ inventaire:
     Le régime par classes de 1979 à 2015 (décret n° 79-265, art. 2) est
     servi classe par classe, mais ses bornes de revenu, fixées par les
     statuts hors index, ne sont connues que pour 2014 et ramenées au
-    plafond les autres années ; la rédaction de 1979 et les montants de
-    1979 à 1981 et de 1983 ne sont qu'au fac-similé. Les points de ces
+    plafond les autres années ; la classe de 1979, la classe B pour tous,
+    ne dépend pas du revenu, et l'option n'est pas servie. Les points de ces
     classes ne sont pas comptés : le rendement de 2016 vaut pour toute la
     période. Les régimes des huissiers (1953) et des officiers
     ministériels (1955), que le décret remplace, ne sont pas portés.
@@ -70,7 +70,7 @@ liquidation:
       2013 (LEGIARTI000026892955) — 18, 72, 126, 180, 252 et 360 points,
       mêmes multiples. La classe dépend du revenu selon des bornes fixées
       par les statuts, HORS INDEX, et le montant de la classe spéciale par
-      décret annuel, lu de 1982 à 2015 sauf en 1983 : les périodes de
+      décret annuel, lu de 1979 à 2015 : les périodes de
       cotisation de 1979 à 2015 appellent la classe
       (`cotisation_par_classes`), sur les bornes d'une grille de 2014
       ramenées au plafond — voir la période de cotisation de 1980. La fiche
@@ -185,16 +185,16 @@ cotisation:
       COTISATION PAR CLASSES DE 1979 À 2015, que la fiche remplaçait par le
       taux de 2016 projeté en arrière. Le régime est institué « A compter du
       1er janvier 1979 » (décret n° 79-265, article 1er,
-      LEGIARTI000006770097) ; la rédaction d'origine de l'article 2, qui en
-      fixait les classes, n'est qu'au fac-similé du Journal officiel du
-      4 avril 1979 (JORFTEXT000000337677), comme le décret n° 79-329 du
-      19 avril 1979, qui en chiffrait les montants : ni l'un ni l'autre
-      n'est lu. Le modèle prête à 1979 la grille de 1980 — classe spéciale,
-      A, B et C, une, deux, quatre et sept fois la classe spéciale — et la
-      classe spéciale de 1982 ramenée au rapport des plafonds
+      LEGIARTI000006770097). La rédaction d'origine de l'article 2, lue au
+      fac-similé du Journal officiel du 4 avril 1979, p. 763
+      (JORFTEXT000000337677), nomme les six classes de 1980, de 2 à 28
+      points, mais aucun revenu n'y range l'assuré : « La classe minimum
+      obligatoire est la classe B. Les classes C, D et E constituent des
+      classes d'option. » Le décret n° 79-329 du 19 avril 1979, lu au
+      fac-similé du 28 avril 1979, p. 983, fixe la classe B à 2 760 F. Le
+      modèle l'appelle de tout assuré, sans option
       (`classes_cotisation_epoques.yaml`, fiche `cavom_assiette_2016`,
-      version `regime_de_1979`, supposée). Taux nul : c'est la grille qui
-      décide, sur le revenu de l'année.
+      version `regime_de_1979`). Taux nul : c'est la grille qui décide.
   - du: 1980-01-01
     au: 1987-01-01
     assiette: plafonnee_8_pass
@@ -202,17 +202,18 @@ cotisation:
     cotisation_par_classes: cavom_assiette_2016
     notes: >-
       DÉCRET N° 79-265, ARTICLE 2, RÉDACTION DU DÉCRET N° 80-448 DU 17 JUIN
-      1980 (LEGIARTI000006770098), dont la notice fixe les montants « A
-      COMPTER DU 01-01-1980 » : « six classes de cotisations », la classe
+      1980 (LEGIARTI000006770098), qui fixe les montants « A partir du
+      1er janvier 1980 » : « six classes de cotisations », la classe
       spéciale à 2 points, A à 4, B à 8, C à 14, D à 20 et E à 28 ; les
       montants des classes A à E « sont respectivement égaux à 2, 4, 7, 10
       et 14 fois le montant de la cotisation de la classe spéciale » ; D et
       E ne deviennent obligatoires qu'au 1er janvier 1981 et au 1er janvier
-      1982. La classe spéciale est fixée chaque année par décret : 1 000 F
-      en 1982 (n° 82-675, au fac-similé), 1 144 F en 1984 (n° 84-445),
-      1 286 F en 1986 ; 1980, 1981 et 1983, au seul fac-similé, prennent
-      1982 ramené. La classe se détermine selon le revenu, dans les
-      conditions des statuts, que ni l'index ni la caisse ne publient : le
+      1982. La classe spéciale est fixée chaque année par décret : 760 F en
+      1980 (n° 80-448), 864 F en 1981 (n° 81-756), 1 000 F en 1982
+      (n° 82-675), 1 090 F en 1983 (n° 83-600), lus au fac-similé, 1 144 F
+      en 1984 (n° 84-445), 1 286 F en 1986. La classe se détermine selon le
+      revenu, dans les conditions des statuts, que ni l'index ni la caisse
+      ne publient : le
       modèle prend les bornes de la seule grille trouvée, celle d'un mémoire
       de l'Institut des actuaires pour l'exercice 2014 (36 000, 46 000,
       59 000, 67 000 et 76 000 €), ramenées au plafond, sur le revenu de
