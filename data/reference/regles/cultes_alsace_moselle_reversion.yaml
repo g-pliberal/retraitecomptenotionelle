@@ -3,10 +3,10 @@ id: cultes_alsace_moselle_reversion
 intitule: >-
   La veuve et les enfants d'un pasteur ou d'un rabbin d'Alsace-Moselle, ou d'un employé
   des secrétariats des cultes, reçoivent de l'État les pensions des veuves et orphelins
-  des fonctionnaires d'Alsace-Lorraine : la veuve 40 % de la pension du mari, chaque
-  orphelin le cinquième de la pension de la veuve, le tiers sans elle, le tout borné à la
-  pension du mari ; des règles du code des pensions civiles s'y ajoutent en 1955 et en
-  1964.
+  des fonctionnaires d'Alsace-Lorraine : la veuve 40 % de la pension du mari, 50 % depuis
+  1928 ; chaque orphelin le cinquième de la pension de la veuve, puis 10 % de celle du
+  père depuis 1930, jusqu'à vingt et un ans depuis 1928 ; le tout borné à la pension du
+  mari ; des règles du code des pensions civiles s'y ajoutent en 1955 et en 1964.
 domaine: reversion
 regimes: [cultes_alsace_moselle]
 etape: liquider_chaque_regime
@@ -20,15 +20,22 @@ lit:
 - la date du mariage et sa durée, la situation du ministre à ce jour (en activité ou
   retraité), un divorce ou une séparation, les âges des époux, les enfants issus du
   mariage
-- les enfants, leur âge, leur mariage, et la survie de la mère et son droit à pension
+- les enfants, leur âge, leur mariage, une infirmité qui les empêche de gagner leur vie,
+  et la survie de la mère et son droit à pension
+- le remariage ou le concubinage notoire de la veuve
 ecrit:
 - la pension de la veuve et celle de chaque orphelin, et le jour où chacune commence et
   cesse
 dates_qui_decident:
 - conjoint.deces
-# Les versions forment un partage de la date du décès du ministre, qui ouvre le droit :
-# le décret n° 66-807 vise les ayants cause dont les droits « s'ouvrent postérieurement
-# au 30 novembre 1964 ».
+# Les versions forment un partage de la date du décès du ministre, qui ouvre le droit. Le
+# décret du 1er juillet 1930 fixe lui-même ses dates d'effet, le 1er janvier 1928 et le
+# 1er janvier 1930 ; le décret n° 55-1544 vise les droits qui s'ouvrent après sa
+# publication, le 30 novembre 1955 ; le décret n° 66-807, ceux qui « s'ouvrent
+# postérieurement au 30 novembre 1964 ». L'article 11 de la loi sur les cultes donne aux
+# veuves et orphelins des ministres les pensions « conformément aux dispositions
+# applicables aux veuves et orphelins des fonctionnaires d'Alsace-Lorraine » : chaque
+# texte qui change ces dispositions les change pour eux.
 versions:
 - id: loi_locale_1909
   statut: lue
@@ -131,15 +138,21 @@ versions:
     le recueil des actes administratifs du Bas-Rhin du 15 mai 2013, la version consolidée
     de Legirel (copie de l'Internet Archive du 23 mai 2024) : aucun calcul publié, le
     24 novembre 2026
-- id: decrets_de_1923_a_1934
+- id: decrets_de_1923_et_1926
   statut: supposee
   hypothese: >-
-    Les décrets de 1923 à 1934 que nomme la notice de la loi locale au Journal officiel
-    modifient son article 11, et le décret du 1er juillet 1930 étend aux retraités du
-    régime local « certaines dispositions nouvelles » de la loi du 14 avril 1924, qui
-    donnait 50 % de la pension du mari aux veuves des fonctionnaires de l'État : aucun
-    n'est lu. La version suppose les règles de 1909 inchangées, en francs.
-  fiabilite: faible, le taux de la veuve pouvant avoir été porté à 50 %
+    Les décrets du 13 avril 1923 et du 17 juillet 1926, que la notice de la loi locale
+    nomme, ne sont connus que par les visas du décret du 9 mars 1933 : le premier étend aux
+    pensionnés d'Alsace et de Lorraine la législation française du cumul, le second règle
+    le cumul des traitements et des pensions ; aucun n'est lu. La version suppose les taux
+    de 1909 inchangés jusqu'au 1er janvier 1928, jour où le décret du 1er juillet 1930 les
+    remplace, et les montants comptés en francs : ce décret porte de 6 250 à 15 000 francs
+    le maximum de la pension de veuve, 5 000 marks en 1909, sans que le texte qui
+    convertit les marks soit lu. La borne de début est la date du décret de 1923, dont la
+    publication n'est pas lue.
+  fiabilite: >-
+    haute pour les taux, que le décret du 1er juillet 1930 ne remplace qu'au 1er janvier
+    1928 ; faible pour le cumul, non lu
   textes:
   - id: JORFTEXT000000315082
     article: notice de la loi locale du 15 novembre 1909
@@ -148,98 +161,340 @@ versions:
       décrets des 13 avril 1923, 17 juillet 1926, 19 juin 1928, 7 décembre 1928, 1er
       juillet 1930, 1er décembre 1931, 9 mars 1933, 5 mai 1934 et 28 octobre 1934. »
     lu_le: 2026-11-24
-  - id: JORFTEXT000000667165
-    article: décret du 1er juillet 1930, analyse
+  - id: JORFTEXT000000484155
+    reference: >-
+      décret du 9 mars 1933 portant application aux retraités des départements du
+      Bas-Rhin, du Haut-Rhin et de la Moselle des dispositions des articles 96 à 102 de la
+      loi de finances du 31 mars 1932, Journal officiel du 19 mars 1933, page 2751
+    article: visas
     citation: >-
-      « CODIFICATION DE DIVERS TEXTES RENDUS APPLICABLES EN MATIERE DE PENSIONS AUX
-      RETRAITES DU SERVICE LOCAL D'ALSACE-LORRAINE ET EXTENSION A CES MEMES RETRAITES DU
-      BENEFICE DE CERTAINES DISPOSITIONS NOUVELLES PREVUES PAR LA LOI DU 14-04-1924 »
-    lu_le: 2026-11-24
+      « Vu le décret du 13 avril 1923, étendant aux pensionnés civils et militaires
+      d'Alsace et de Lorraine la législation française en matière de cumul, décret ratifié
+      par la loi du 15 août 1924 » ; « Vu le décret du 17 juillet 1926 relatif au cumul des
+      traitements et pensions des fonctionnaires d'Alsace et de Lorraine »
+    lu_le: 2026-11-29
   bornes:
-    conjoint.deces: [1923-04-13, 1955-12-02]
+    conjoint.deces: [1923-04-13, 1928-01-01]
   contenu:
-    droit: celui de la version loi_locale_1909, supposé inchangé
+    droit: celui de la version loi_locale_1909, supposé inchangé, en francs
+    maximum_de_la_pension_de_veuve: >-
+      6 250 francs, que le décret du 1er juillet 1930 (article 2, c) nomme comme le
+      maximum qu'il relève
     parametres:
       taux_veuve: 0.40
+      orphelin_mere_ayant_droit: 1/5 de la pension de veuve
+      orphelin_sans_mere_ayant_droit: 1/3 de la pension de veuve
+      orphelin_jusqu_a_ans: 18
+      veuve_maximum_francs: 6250
   exemples: aucun trouvé
   exemples_cherches: >-
-    l'index JORF du dépôt, qui ne porte du décret du 1er juillet 1930 que son analyse, le
-    24 novembre 2026
+    l'index JORF du dépôt, qui ne porte pas les deux décrets ; les visas des décrets du
+    1er juillet 1930 et du 9 mars 1933, au fac-similé du Journal officiel, le 29 novembre
+    2026
+- id: decret_1930_veuves
+  statut: lue
+  nee_de: JORFTEXT000000667165
+  textes:
+  - id: JORFTEXT000000667165
+    reference: >-
+      décret du 1er juillet 1930 portant codification des textes de pensions applicables
+      aux retraités du cadre local d'Alsace et de Lorraine, Journal officiel du 10 juillet
+      1930, pages 7699 et 7700
+    article: article 2, b, c et e
+    publie_le: 1930-07-10
+    citation: >-
+      « A dater du 1er janvier 1928 : […] b) Sont abrogés et remplacés par les
+      dispositions suivantes : les alinéas 1er de l'article 2 de la loi locale du 17 mai
+      1907 et de l'article 8 de la loi locale du 15 novembre 1909 relatives aux veuves et
+      orphelins de fonctionnaires : « Les veuves des fonctionnaires et employés civils ont
+      droit à une pension égale à 50 p. 100 de la pension obtenue par leur mari ou qu'il
+      aurait obtenue le jour de son décès » ; c) Le maximum fixé aux deuxièmes alinéas de
+      l'article 2 de la loi locale du 17 mai 1907 et de l'article 8 de la loi locale du 15
+      novembre 1909 est porté de 6.250 fr. à 15.000 fr. ; […] e) Est reporté de 18 à 21
+      ans, pour la cessation de la perception des pensions temporaires d'orphelins, l'âge
+      fixé par les lois locales susvisées du 17 mai 1907, paragraphe 2 de l'article 14, et
+      du 15 novembre 1909, paragraphes 2 et 3 de l'article 12 »
+    lu_le: 2026-11-29
+  - reference: >-
+      loi d'Alsace-Lorraine du 15 novembre 1909 relative aux veuves et orphelins des
+      fonctionnaires, recueil des actes administratifs de la préfecture du Bas-Rhin, numéro
+      spécial du 15 mai 2013, pages 90 et 91
+    article: articles 9 à 12
+    citation: >-
+      article 9 : « 1° Au cinquième de la pension de veuve pour chacun des enfants,
+      lorsque la mère vit encore et qu'elle a droit à une pension ; 2° Au tiers de la
+      pension de veuve pour chacun des enfants, lorsque la mère ne vit plus ou n'a pas
+      droit à une pension. » ; article 10 : « Pour réaliser cette limitation, chacune des
+      pensions sera réduite proportionnellement. » ; article 11 : « Si la veuve était plus
+      jeune que le défunt d'au moins quinze années, la pension calculée d'après les règles
+      des articles 8 et 10 sera réduite d'un vingtième pour toute année dont s'augmente la
+      différence d'âge au-delà de quinze jusqu'à vingt-cinq inclusivement » ; article 12 :
+      le paiement cesse pour la veuve « à l'expiration du mois au cours duquel elle meurt
+      ou se remarie »
+    lu_le: 2026-11-29
+  - id: JORFTEXT000000484155
+    reference: >-
+      décret du 9 mars 1933, Journal officiel du 19 mars 1933, pages 2750 et 2751
+    article: rapport au Président de la République, et article 1er
+    publie_le: 1933-03-19
+    citation: >-
+      rapport : le décret du 1er juillet 1930 a admis « que les pensions de veuves
+      alsaciennes et lorraines s'élèveraient à l'avenir, comme dans le régime général, à
+      50 p. 100 de la pension du mari décédé » ; article 1er : « Les alinéas a et c de
+      l'article 2 du décret du 1er juillet 1930 sont modifiés comme suit, avec effet du 1er
+      octobre 1931 : […] « Alinéa c. — Le maximum des pensions de veuves prévu au
+      deuxième alinéa de l'article 2 de la loi locale du 17 mai 1907 et de l'article 8 de
+      la loi locale du 15 novembre 1909 est porté de 15.000 fr. à 22.500 fr. » »
+    lu_le: 2026-11-29
+  bornes:
+    conjoint.deces: [1928-01-01, 1930-01-01]
+  contenu:
+    veuve: >-
+      50 % de la pension du mari, ou de celle qu'il aurait obtenue le jour de son décès
+      (article 8 de la loi sur les veuves et orphelins, premier alinéa, dans la rédaction
+      du décret de 1930) ; au plus 15 000 francs, 22 500 francs à compter du 1er octobre
+      1931 ; réduite pour un écart d'âge de plus de quinze ans (article 11)
+    orphelins: >-
+      le cinquième de la pension de la veuve chacun, soit 10 % de celle du père ; le tiers
+      sans mère ayant droit, soit un sixième (article 9 de 1909, en vigueur jusqu'au
+      1er janvier 1930) ; jusqu'à vingt et un ans
+    plafond: la pension du mari, chacune des pensions réduite proportionnellement (article 10)
+    fin: la pension de la veuve cesse au mois de son décès ou de son remariage (article 12)
+    conditions: celles de 1909 (articles 1er, 2 et 4)
+    arrondi: celui de 1909, au multiple de trois, sans texte lu pour le franc
+    portee: >-
+      l'article 2 du décret remplace les articles 3 et 7 du décret du 19 juin 1928 et 1er
+      et 2 du décret du 7 décembre 1928, non lus ; il ne dit pas si la pension de la
+      veuve d'un ministre mort avant 1928 passe à 50 %, et le rapport du décret de 1933 dit
+      que les pensions de veuves s'élèvent à 50 % « à l'avenir »
+    parametres:
+      taux_veuve: 0.50
+      orphelin_mere_ayant_droit: 1/5 de la pension de veuve
+      orphelin_sans_mere_ayant_droit: 1/3 de la pension de veuve
+      orphelin_jusqu_a_ans: 21
+      veuve_maximum_francs: 15000
+      ecart_d_age_seuil_ans: 15
+    cas_pose_a_la_main: >-
+      Posé à la main, non officiel : un pasteur mort en 1929, d'une pension de 9 000 francs
+      (montant pris pour l'exemple), laisse sa veuve, de sept ans sa cadette, et deux
+      enfants mineurs. Veuve : 50 % × 9 000 = 4 500 francs ; chaque orphelin : 4 500 / 5 =
+      900 francs, 10 % de la pension du père. Total : 6 300 francs, sous les 9 000 de la
+      pension du mari. Mort en 1927, la veuve aurait eu 40 %, 3 600 francs, et chaque
+      orphelin 720 francs.
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le Journal officiel du 10 juillet 1930, rapport et décret, et celui du 19 mars 1933 :
+    aucun calcul, le 29 novembre 2026
+- id: decret_1930_orphelins
+  statut: lue
+  nee_de: JORFTEXT000000667165
+  textes:
+  - id: JORFTEXT000000667165
+    reference: >-
+      décret du 1er juillet 1930 portant codification des textes de pensions applicables
+      aux retraités du cadre local d'Alsace et de Lorraine, Journal officiel du 10 juillet
+      1930, page 7700
+    article: article 4, a et b, et article 5
+    publie_le: 1930-07-10
+    citation: >-
+      « A dater du 1er janvier 1930 : a) les dispositions de l'article 4 de la loi locale
+      du 15 novembre 1909 relative aux veuves et orphelins de fonctionnaires sont
+      complétées comme suit : « Les enfants, s'il y en a, sont considérés comme orphelins
+      de père et de mère et ont droit à la pension déterminée à l'alinéa 2 du paragraphe
+      b) du présent article. […] » ; b) Les paragraphes 1er et 2 des articles 3 de la loi
+      locale du 17 mai 1907 et 9 de la loi locale du 15 novembre 1909 sont abrogés et
+      remplacés par les dispositions suivantes : « 1° Chaque orphelin a droit à une
+      pension temporaire égale à 10 p. 100 de la pension du père ; « 2° Au cas de décès de
+      la mère ou si celle-ci n'a pas droit à pension, selon les dispositions légales en
+      vigueur dans les départements du Bas-Rhin, du Haut-Rhin et de la Moselle, les droits
+      qui lui appartiendraient passent aux enfants de moins de vingt et un ans et la
+      pension temporaire de 10 p. 100 est maintenue, à partir du deuxième, à chaque enfant
+      mineur de vingt et un ans, dans la limite de la pension attribuée ou qui aurait été
+      attribuée au père. « Les enfants naturels reconnus sont assimilés aux orphelins de
+      père et de mère ; « 3° Lorsqu'il existe une veuve et des enfants mineurs de deux lits
+      par suite d'un mariage antérieur du fonctionnaire ou employé, la pension de la veuve
+      est maintenue à 50 p. 100 de la pension du mari, celle des orphelins est fixée, pour
+      chacun d'eux, à 10 p. 100 de la pension du père […] « 5° En aucun cas, et pour
+      quelque cause que ce soit, une veuve ne pourra cumuler sur sa tête deux pensions de
+      réversion acquises au titre du régime local des pensions. Il en est de même des
+      orphelins » ; article 5 : « S'il y a un excédent, il est procédé à la réduction
+      temporaire des pensions d'orphelins. »
+    lu_le: 2026-11-29
+  - reference: >-
+      loi d'Alsace-Lorraine du 15 novembre 1909 relative aux veuves et orphelins des
+      fonctionnaires, recueil des actes administratifs de la préfecture du Bas-Rhin, numéro
+      spécial du 15 mai 2013, pages 89 à 91
+    article: articles 2, 11 et 12
+    citation: >-
+      article 2 : « Si le fonctionnaire, à l'époque de son mariage, se trouvait déjà en
+      disponibilité ou à la retraite, sa veuve ainsi que les enfants issus de cette union
+      n'ont droit à une pension que si, après ledit mariage, le fonctionnaire a repris du
+      service actif. » ; article 11 : « Si le mariage a duré plus de cinq années, la
+      pension ainsi réduite sera augmentée, pour chaque année commencée en sus, d'un
+      dixième de la pension calculée d'après les règles ordinaires, jusqu'à ce que le
+      chiffre plein soit de nouveau atteint. » ; article 12 : le paiement cesse pour la
+      veuve « à l'expiration du mois au cours duquel elle meurt ou se remarie »
+    lu_le: 2026-11-29
+  bornes:
+    conjoint.deces: [1930-01-01, 1955-12-01]
+  contenu:
+    veuve: >-
+      50 % de la pension du mari (article 8, rédaction de 1930) ; au plus 15 000 francs,
+      22 500 francs à compter du 1er octobre 1931 (décret du 9 mars 1933) ; réduite d'un
+      vingtième par année d'écart d'âge de la seizième à la vingt-cinquième, puis relevée
+      d'un dixième par année de mariage au-delà de cinq (article 11)
+    orphelins: >-
+      10 % de la pension du père chacun, jusqu'à vingt et un ans ; sans mère ayant droit,
+      les droits de la mère passent aux enfants de moins de vingt et un ans, et chacun à
+      partir du deuxième garde ses 10 % ; les enfants naturels reconnus sont assimilés aux
+      orphelins de père et de mère (article 9, rédaction de 1930) ; les enfants d'un
+      divorce aussi (article 4, complété par l'article 4, a, du décret)
+    plafond: >-
+      la pension du mari ; l'excédent réduit les seules pensions d'orphelins (article 10,
+      rédaction de l'article 5 du décret, qui n'a pas de date d'effet propre et vaut du
+      jour où le décret s'applique, en juillet 1930 ; avant, la réduction est
+      proportionnelle)
+    plusieurs_lits: >-
+      la veuve garde 50 % et chaque orphelin 10 % ; une veuve ne cumule pas deux pensions
+      de réversion du régime local (article 9, 3° et 5°, rédaction de 1930)
+    fin: la pension de la veuve cesse au mois de son décès ou de son remariage (article 12)
+    conditions: >-
+      celles de 1909 : pas de pension à la veuve d'un mariage contracté à la retraite sans
+      reprise du service (article 2), ni après un divorce (article 4)
+    parametres:
+      taux_veuve: 0.50
+      taux_orphelin: 0.10
+      orphelin_jusqu_a_ans: 21
+      veuve_maximum_francs: 15000, puis 22500 à compter du 1er octobre 1931
+      ecart_d_age_seuil_ans: 15
+      reduction_par_annee_d_ecart: 1/20, de la seizième à la vingt-cinquième année d'écart
+      relevement_par_annee_de_mariage_au_dela_de_cinq: 1/10 de la pension entière
+    cas_pose_a_la_main: >-
+      Posé à la main, non officiel : un pasteur mort en 1950, d'une pension de 9 000 francs
+      (montant pris pour l'exemple), laisse une veuve de vingt ans sa cadette, mariée
+      depuis quatre ans, et deux enfants mineurs. Veuve : 50 % × 9 000 = 4 500 francs,
+      réduits de cinq vingtièmes pour les cinq années d'écart au-delà de quinze, soit
+      3 375 francs ; le mariage, de moins de cinq ans, ne la relève pas. Chaque orphelin :
+      10 % = 900 francs. Total : 5 175 francs. Sans mère, les deux enfants auraient eu
+      50 % + 10 % = 60 %, 5 400 francs à eux deux.
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le Journal officiel du 10 juillet 1930, rapport et décret : aucun calcul, le
+    29 novembre 2026
 - id: decret_1955
-  statut: supposee
-  hypothese: >-
-    Le décret n° 55-1544 du 29 novembre 1955, publié le 30, n'est connu que par son
-    analyse au JORF : il étend « A CERTAINS AYANTS CAUSE DE FONCTIONNAIRES
-    D'ALSACE-LORRAINE » les articles L. 55, L. 56 et L. 60 du code des pensions — dans
-    le code de 1951, les conditions d'antériorité du mariage, l'orphelin à 10 % de la
-    pension du père jusqu'à vingt et un ans, la femme séparée ou divorcée —, et abroge
-    « L'ART. 11 DE LA LOI LOCALE DU 15-11-1909 » : sans doute la réduction pour écart
-    d'âge de la loi sur les veuves et orphelins, et non l'article 11 de la loi sur les
-    ministres des cultes, que le décret de 2007 modifie encore. Ni ses bénéficiaires
-    exacts ni son jour d'effet ne sont lus ; la borne est un jour franc après la
-    publication. Le taux de 40 % de la veuve demeure : l'article L. 54 (50 %) n'est pas
-    étendu.
-  fiabilite: faible, le décret n'étant connu que par son analyse
+  statut: lue
+  nee_de: JORFTEXT000000676287
   textes:
   - id: JORFTEXT000000676287
-    article: décret n° 55-1544 du 29 novembre 1955, analyse
+    reference: >-
+      décret n° 55-1544 du 29 novembre 1955 portant extension à certains ayants cause des
+      fonctionnaires tributaires du régime local de retraite du Haut-Rhin, du Bas-Rhin et
+      de la Moselle, de certaines dispositions du code des pensions civiles et militaires
+      de retraite, Journal officiel du 30 novembre 1955, page 11605
+    article: articles 1er à 4
     publie_le: 1955-11-30
     citation: >-
-      « EXTENSION A CERTAINS AYANTS CAUSE DE FONCTIONNAIRES D'ALSACE-LORRAINE DE
-      CERTAINES DISPOSITIONS DES ART. L55, L56 ET L60 DU CODE DES PENSIONS CIVILES ET
-      MILITAIRES DE RETRAITES. ABROGATION DE L'ART. 6 DE LA LOI D'EMPIRE DU 17-05-1907 ET
-      DE L'ART. 11 DE LA LOI LOCALE DU 15-11-1909. »
-    lu_le: 2026-11-24
+      article 1er : « Les dispositions des deux derniers alinéas de l'article L. 55, des
+      premier et troisième alinéas de l'article L. 56, en ce qui concerne l'assimilation
+      aux enfants mineurs des enfants atteints d'une infirmité permanente les mettant dans
+      l'impossibilité de gagner leur vie, et celles des articles L. 60, L. 61 et L. 62 du
+      code des pensions civiles et militaires de retraite sont étendues aux ayants cause
+      des fonctionnaires et anciens fonctionnaires du cadre local du Haut-Rhin, du
+      Bas-Rhin et de la Moselle, tributaires du régime de retraite visé par les lois des
+      17 mai 1907 et 15 novembre 1909 et par le décret du 1er juillet 1930 sous réserve
+      que les droits à pension desdits ayants cause s'ouvrent postérieurement à la date
+      de publication du présent décret. » ; article 2 : les ayants cause des anciens
+      fonctionnaires « décédés antérieurement à la date de publication du présent
+      décret » reçoivent de ce jour « une allocation annuelle calculée dans les conditions
+      prévues aux articles L. 56, 4e et 5e alinéa, et L. 123 » ; article 3 : « Les
+      dispositions du présent décret sont applicables, nonobstant toutes dispositions
+      contraires qui résulteraient des textes locaux antérieurs. » ; article 4 :
+      « L'article 6 de la loi d'Empire du 17 mai 1907 et l'article 11 de la loi locale du
+      15 novembre 1909 sont abrogés. »
+    lu_le: 2026-11-29
   - reference: >-
       code des pensions civiles et militaires de retraite, codifié par le décret
-      n° 51-590 du 23 mai 1951, Journal officiel du 24 mai 1951, page 5366
-    article: articles 56 et 60
+      n° 51-590 du 23 mai 1951, Journal officiel du 24 mai 1951, pages 5365 et 5366
+    article: articles 55, deux derniers alinéas, 56, premier et troisième alinéas, 60 à 62
     citation: >-
-      article 56 : « Chaque orphelin a droit jusqu'à l'âge de vingt et un ans […] à une
-      pension égale à 10 p. 100 de la pension d'ancienneté ou proportionnelle obtenue par
-      le père ou qu'il aurait obtenue le jour de son décès […] sans que le total des
-      émoluments attribués à la mère et aux orphelins puisse excéder le montant de la
-      pension » ; article 60 : « La femme séparée de corps ou divorcée, lorsque le
+      article 55 : « Nonobstant la condition d'antériorité prévue ci-dessus, et si le
+      mariage antérieur ou postérieur à la cessation de l'activité a duré au moins six
+      années, le droit à pension de veuve est reconnu lorsque le mari a obtenu ou pouvait
+      obtenir au moment de son décès une pension d'ancienneté. L'entrée en jouissance de la
+      pension est éventuellement différée jusqu'à l'époque où la veuve atteindra l'âge de
+      cinquante-cinq ans. » ; « Au cas d'existence, au moment du décès du mari, d'un ou
+      plusieurs enfants issus du mariage, le droit à pension de veuve est acquis après une
+      durée de trois années seulement de ce mariage et la jouissance de la pension est
+      immédiate. » ; article 56 : « Les enfants atteints d'une infirmité permanente les
+      mettant dans l'impossibilité de gagner leur vie sont assimilés aux enfants
+      mineurs. » ; article 60 : « La femme séparée de corps ou divorcée, lorsque le
       jugement n'a pas été prononcé exclusivement en sa faveur, ne peut prétendre à la
-      pension de veuve »
-    lu_le: 2026-11-24
+      pension de veuve » ; article 61 : la pension « est répartie entre la veuve et la
+      femme divorcée — sauf renonciation volontaire de sa part — au prorata de la durée
+      totale des années de mariage » ; article 62 : « Les veuves remariées ou vivant en
+      état de concubinage notoire percevront, sans augmentation de taux, les émoluments
+      dont elles bénéficiaient antérieurement à leur nouvel état. »
+    lu_le: 2026-11-29
     empreinte: >-
       sha256:5f29bc22b4326993c8ffc672f726261352926762dcf10ab96332c90dac8d8cef, le
       fac-similé du Journal officiel du 24 mai 1951 téléchargé de Légifrance
+  - id: JORFTEXT000000484155
+    reference: décret du 9 mars 1933, Journal officiel du 19 mars 1933, page 2750
+    article: rapport au Président de la République
+    publie_le: 1933-03-19
+    citation: >-
+      « le système local ne connaissant ni pensions d'ancienneté, ni minima de pension —
+      le montant de la pension locale se détermine, en effet, exclusivement d'après les
+      règles de l'article 41 et suivants de la loi locale du 31 mars 1873-17 mai 1907 »
+    lu_le: 2026-11-29
   bornes:
-    conjoint.deces: [1955-12-02, 1964-12-01]
+    conjoint.deces: [1955-12-01, 1964-12-01]
   contenu:
-    veuve: 40 % de la pension du mari (loi locale, article 8), sans réduction pour écart d'âge
+    veuve: >-
+      50 % de la pension du mari (article 8, rédaction de 1930), sans réduction pour écart
+      d'âge : l'article 11 abrogé est celui de la loi sur les veuves et orphelins, la seule
+      loi du 15 novembre 1909 que le décret vise
+    conditions: >-
+      celles de 1909, et, nonobstant elles, les deux derniers alinéas de l'article 55 du
+      code de 1951 : six années de mariage, avant ou après la cessation de l'activité,
+      ouvrent le droit si le mari avait ou pouvait avoir une « pension d'ancienneté », la
+      jouissance différée à cinquante-cinq ans ; trois années suffisent avec un enfant
+      du mariage, sans différé. Le régime local ne connaissant pas de pension
+      d'ancienneté (rapport du décret du 9 mars 1933), ce que vaut la première condition
+      pour un ministre n'est pas dit.
     orphelins: >-
-      10 % de la pension du père chacun, jusqu'à vingt et un ans, si l'article L. 56 leur
-      est étendu ; sinon les règles de 1909
-    plafond: la pension du mari
+      10 % de la pension du père chacun, jusqu'à vingt et un ans (article 9, rédaction de
+      1930), et sans limite d'âge pour l'enfant qu'une infirmité permanente empêche de
+      gagner sa vie (article 56, premier et troisième alinéas)
+    plafond: la pension du mari ; l'excédent réduit les pensions d'orphelins (article 10, rédaction de 1930)
+    divorce_et_separation: >-
+      la femme séparée ou divorcée sans que le jugement soit exclusivement en sa faveur
+      n'a pas de pension, et ses enfants sont orphelins de père et de mère ; divorcée à
+      son profit exclusif, elle a droit à la pension de veuve, qu'elle partage avec la
+      veuve au prorata des années de mariage (articles 60 et 61)
+    remariage: >-
+      la veuve qui se remarie ou vit en concubinage notoire garde, sans augmentation de
+      taux, la pension qu'elle avait (article 62), malgré l'article 12 de la loi locale
+      (article 3 du décret)
+    morts_avant_le_decret: >-
+      les ayants cause des fonctionnaires morts avant le 30 novembre 1955 reçoivent, de ce
+      jour, une allocation annuelle (article 2), calculée selon l'article L. 123, non lu
     parametres:
-      taux_veuve: 0.40
+      taux_veuve: 0.50
       taux_orphelin: 0.10
       orphelin_jusqu_a_ans: 21
+    cas_pose_a_la_main: >-
+      Posé à la main, non officiel : la veuve du pasteur de la version decret_1930_orphelins,
+      de vingt ans sa cadette, mariée depuis quatre ans, si le pasteur meurt le
+      1er décembre 1955 ou après : 50 % de la pension, sans la réduction de cinq vingtièmes,
+      soit 4 500 francs pour une pension de 9 000 au lieu de 3 375.
   exemples: aucun trouvé
   exemples_cherches: >-
-    l'index JORF du dépôt, qui ne porte du décret que son analyse ; Légifrance, qui n'en
-    donne que le fac-similé, derrière une vérification humaine, le 24 novembre 2026
+    le Journal officiel du 30 novembre 1955 et celui du 24 mai 1951 : aucun calcul, le
+    29 novembre 2026
 - id: decret_1966
-  statut: supposee
-  hypothese: >-
-    Le décret n° 66-807 est lu : depuis les droits ouverts après le 30 novembre 1964, il
-    applique aux ayants cause des fonctionnaires du cadre local le dernier alinéa de
-    L. 39, les troisième et quatrième alinéas de L. 40, le premier alinéa de L. 41, et
-    L. 43 à L. 46 du code de 1964, et abroge les articles 9 (3°) et 12 (1° et 3°) de la
-    loi locale sur les veuves et orphelins, et l'article 1er du décret de 1955. La
-    version suppose qu'il atteint les veuves et orphelins des ministres, par le renvoi de
-    l'article 11 de la loi sur les cultes aux « dispositions applicables aux veuves et
-    orphelins des fonctionnaires d'Alsace-Lorraine ». Seul L. 39 se lit dans sa
-    rédaction de 1964 ; L. 40 à L. 46 de 1964 ne sont pas dans l'index LEGI. Le taux de
-    la veuve reste celui de l'article 8 de la loi locale, 40 %, que le décret n'abroge
-    pas, sauf si un décret de 1923 à 1934 l'a changé ; une source secondaire (blog
-    « L'assurance vieillesse des ministres du culte en Moselle », 13 septembre 2013)
-    écrit 50 %. Que les articles du code s'entendent dans leur rédaction de 1964 ou dans
-    celle du jour (le « conjoint survivant » depuis 2004, veufs compris) n'est pas dit.
-  fiabilite: faible pour le taux de la veuve ; moyenne pour les conditions
+  statut: lue
+  nee_de: LEGIARTI000006457148
   textes:
   - id: LEGIARTI000006457148
     article: décret n° 66-807 du 28 octobre 1966, article 1er
@@ -271,38 +526,92 @@ versions:
       le mariage, antérieur ou postérieur à la cessation de l'activité, a duré au moins
       quatre années. »
     lu_le: 2026-11-24
+  - id: JORFTEXT000000875638
+    reference: >-
+      loi n° 64-1339 du 26 décembre 1964 portant réforme du code des pensions civiles et
+      militaires de retraite, code annexé, Journal officiel du 30 décembre 1964, pages
+      11841 et 11842
+    article: L. 40, troisième et quatrième alinéas, L. 41, premier alinéa, L. 43 à L. 46
+    publie_le: 1964-12-30
+    citation: >-
+      L. 40 : « Pour l'application des dispositions qui précèdent, sont assimilés aux
+      enfants mineurs les enfants qui, au jour du décès de leur auteur, se trouvaient à la
+      charge effective de ce dernier par suite d'une infirmité permanente les mettant dans
+      l'impossibilité de gagner leur vie. » ; L. 41 : « Aucune condition d'antériorité de
+      la naissance par rapport à la radiation des cadres de leur auteur n'est exigée des
+      orphelins légitimes, légitimés et naturels reconnus. » ; L. 43 : « la pension
+      définie au premier alinéa de l'article L. 38 est divisée en parts égales entre chaque
+      lit représenté par la veuve ou par un ou plusieurs orphelins mineurs » ; L. 44 : « La
+      femme séparée de corps ou divorcée, lorsque le jugement n'a pas été prononcé
+      exclusivement en sa faveur, ne peut prétendre à la pension de veuve » ; L. 45 :
+      « Lorsque, au décès du mari, il existe une veuve ayant droit à la pension définie au
+      premier alinéa de l'article L. 38 et une femme divorcée à son profit exclusif, la
+      pension est divisée en parts égales entre la veuve et la femme divorcée » ; L. 46 :
+      « La veuve ou la femme divorcée qui contracte un nouveau mariage ou vit en état de
+      concubinage notoire perd son droit à pension. »
+    lu_le: 2026-11-29
+  - id: JORFTEXT000000667165
+    reference: décret du 1er juillet 1930, Journal officiel du 10 juillet 1930, page 7700
+    article: article 2, b et e, et article 4, b
+    publie_le: 1930-07-10
+    citation: >-
+      « Les veuves des fonctionnaires et employés civils ont droit à une pension égale à
+      50 p. 100 de la pension obtenue par leur mari ou qu'il aurait obtenue le jour de son
+      décès » ; « 1° Chaque orphelin a droit à une pension temporaire égale à 10 p. 100 de
+      la pension du père » ; l'âge où cessent les pensions d'orphelins « reporté de 18 à
+      21 ans »
+    lu_le: 2026-11-29
   bornes:
     conjoint.deces: [1964-12-01, null]
   contenu:
     veuve: >-
-      40 % de la pension du mari (loi locale, article 8, non abrogé), 50 % selon une
-      source secondaire ; le droit lui est reconnu, même mariée à la retraite, s'il y a un
-      enfant du mariage ou quatre années de mariage (L. 39, dernier alinéa)
-    remariage: >-
-      l'article 12, 1°, de la loi locale (fin au remariage) est abrogé ; L. 46 du code de
-      1964 le remplace, rédaction non lue
+      50 % de la pension du mari (article 8, premier alinéa, dans la rédaction du décret
+      de 1930, que le décret n° 66-807 n'abroge pas) ; le droit lui est reconnu, même
+      mariée à la retraite, s'il y a un enfant du mariage ou quatre années de mariage
+      (L. 39, dernier alinéa)
     orphelins: >-
-      les troisième et quatrième alinéas de L. 40 du code de 1964, non lus, et la fin à
-      dix-huit ans de l'article 12, 2°, que le décret n'abroge pas
-    plafond: le premier alinéa de L. 41 du code de 1964, non lu
+      10 % de la pension du père chacun, jusqu'à vingt et un ans (articles 9, 1°, et 12,
+      2°, rédaction de 1930) ; sans mère ayant droit, ses droits passent aux enfants de
+      moins de vingt et un ans, et chacun à partir du deuxième garde ses 10 % (article 9,
+      2°) ; l'enfant qu'une infirmité permanente empêche de gagner sa vie est assimilé au
+      mineur s'il était à la charge du défunt, ou s'il en est atteint avant sa majorité
+      (L. 40, troisième et quatrième alinéas) ; aucune condition d'antériorité de la
+      naissance (L. 41) ; le mariage d'une orpheline n'y met plus fin (article 12, 3°,
+      abrogé)
+    plafond: la pension du mari ; l'excédent réduit les pensions d'orphelins (article 10, rédaction de 1930)
+    plusieurs_lits: >-
+      les 50 % se divisent en parts égales entre les lits représentés par la veuve ou par
+      des orphelins mineurs, et la part d'un lit qui s'éteint accroît celle des autres
+      (L. 43, à la place de l'article 9, 3°, abrogé)
+    divorce_et_separation: >-
+      la femme séparée ou divorcée, quand le jugement n'est pas exclusivement en sa
+      faveur, n'a pas de pension ; divorcée à son profit exclusif et non remariée avant le
+      décès, elle partage par moitié avec la veuve (L. 44 et L. 45)
+    remariage: >-
+      le remariage ou le concubinage notoire fait perdre la pension, qui passe aux enfants
+      mineurs ; la veuve la recouvre quand le nouveau mariage ou le concubinage prend fin
+      (L. 46, à la place de l'article 12, 1°, abrogé)
     veufs: >-
       la loi ne nomme que les veuves ; rien de lu ne donne de pension au veuf d'une
       ministre du culte
+    redaction_du_code: >-
+      le décret renvoie aux articles du code sans dire leur rédaction : celle de 1964, que
+      la version cite, ou celle du jour, qui a changé depuis (textes_a_relire)
     parametres:
-      taux_veuve: 0.40
+      taux_veuve: 0.50
+      taux_orphelin: 0.10
+      orphelin_jusqu_a_ans: 21
     cas_pose_a_la_main: >-
       Posé à la main, non officiel : la veuve du pasteur de 25 années de la fiche
       cultes_alsace_moselle_pension, décédé en 2026 (pension de 18 780,42 euros par an),
-      avec deux enfants mineurs. Veuve : 40 % = 7 512,17 euros par an ; 50 % si le taux
-      avait été relevé = 9 390,21 euros. Chaque orphelin : le cinquième de la pension de
-      veuve (1909, article 9) = 1 502,43 euros, ou 10 % de la pension du père (code de
-      1951, article 56) = 1 878,04 euros. Total à 40 % et au cinquième : 10 517,03 euros,
-      sous la pension du père.
+      avec deux enfants mineurs. Veuve : 50 % = 9 390,21 euros par an ; chaque orphelin :
+      10 % = 1 878,04 euros ; total : 13 146,29 euros, sous la pension du père. Sans la
+      mère, les deux enfants reçoivent 50 % + 10 % = 60 %, 11 268,25 euros à eux deux.
   exemples: aucun trouvé
   exemples_cherches: >-
-    l'index LEGI du dépôt, qui n'a pas les rédactions de 1964 de L. 40 à L. 46 ; le
-    recueil du Bas-Rhin de 2013 ; la base Ircantec ; la presse : aucun calcul publié, le
-    24 novembre 2026
+    l'index LEGI du dépôt ; le Journal officiel du 30 décembre 1964 ; le recueil du
+    Bas-Rhin de 2013 ; la base Ircantec ; la presse : aucun calcul publié, le 29 novembre
+    2026
 textes_sans_effet:
 - id: JORFARTI000002290399
   article: décret n° 2007-1341, article 7 (article 11 de la loi locale)
@@ -325,30 +634,33 @@ textes_sans_effet:
     les quatre années de mariage restent les deux conditions, et le droit lui-même vient
     de l'article 11 de la loi sur les cultes, qui ne nomme que les veuves
 textes_a_relire:
-- id: JORFTEXT000000676287
-  reference: décret n° 55-1544 du 29 novembre 1955, JO du 30 novembre 1955, analyse seule
-  question: >-
-    à quels ayants cause il étend L. 55, L. 56 et L. 60, depuis quand, et quel article 11
-    il abroge
 - reference: >-
-    code des pensions civiles et militaires de retraite annexé à la loi n° 64-1339 du
-    26 décembre 1964, articles L. 40, L. 41, L. 43 à L. 46, rédaction d'origine, JO du
-    30 décembre 1964
+    décrets du 1er décembre 1931, du 5 mai 1934 et du 28 octobre 1934, que la notice de la
+    loi locale nomme parmi ceux qui la modifient, absents de l'index JORF du dépôt
+  question: s'ils changent les pensions des veuves et orphelins du régime local
+- reference: >-
+    code des pensions civiles et militaires de retraite, articles L. 40, L. 41 et L. 43 à
+    L. 46 dans leur rédaction du jour, à l'index LEGI du 23 novembre 2026
   question: >-
-    ce que le décret n° 66-807 applique aux veuves et orphelins du régime local : l'âge
-    et le taux de l'orphelin, le plafond, le remariage, les ayants cause de plusieurs
-    mariages
-- id: JORFTEXT000000667165
-  reference: décret du 1er juillet 1930, JO du 10 juillet 1930, analyse seule
-  question: s'il porte la pension de la veuve du régime local à 50 % de celle du mari
+    si le décret n° 66-807 les applique dans leur rédaction de 1964 ou dans celle du
+    jour : depuis le 14 juillet 1982, L. 44 donne la pension au conjoint divorcé quel que
+    soit le jugement ; depuis le 1er janvier 2012, L. 43 partage la part des conjoints au
+    prorata de la durée de chaque mariage, et L. 45 est abrogé
+- reference: >-
+    code des pensions civiles et militaires de retraite de 1951, article 123, au Journal
+    officiel du 24 mai 1951
+  question: >-
+    l'allocation annuelle que l'article 2 du décret n° 55-1544 donne aux ayants cause des
+    fonctionnaires morts avant sa publication
 sources:
-  lu_le: 2026-11-24
-  prochaine_relecture: 2027-11-24
+  lu_le: 2026-11-29
+  prochaine_relecture: 2027-11-29
   a_relire:
   - >-
-    Demander au bureau des cultes de la préfecture du Bas-Rhin le taux qu'il applique à la
-    veuve (40 % ou 50 %), à l'orphelin, et s'il sert une pension au veuf d'une ministre
-    du culte.
+    Demander au bureau des cultes de la préfecture du Bas-Rhin s'il sert à la veuve 50 % de
+    la pension du mari et à chaque orphelin 10 % jusqu'à vingt et un ans, s'il applique
+    les articles du code des pensions dans leur rédaction de 1964 ou dans celle du jour,
+    et s'il sert une pension au veuf d'une ministre du culte.
   lectures:
   - type: autre
     reference: >-
@@ -358,35 +670,57 @@ sources:
       orphelins des fonctionnaires ; loi du 20 mai 1911, article 12
     date: 2013-05-15
     url: https://www.bas-rhin.gouv.fr/contenu/telechargement/4650/33043/file/Recueil%20sp%C3%A9cial%20DROIT%20LOCAL%20du%2015%20mai%202013%20-%20publication%20traduction%20lois%20et%20r%C3%A8glements%20locaux%20maintenus%20en%20vigueur%20par%20les%20lois%20du%201er%20juin%201924.pdf
+  - type: jorf
+    reference: >-
+      Journal officiel du 10 juillet 1930, pages 7699 et 7700 : rapport et décret du
+      1er juillet 1930, au fac-similé de Légifrance
+    date: 1930-07-10
+  - type: jorf
+    reference: >-
+      Journal officiel du 19 mars 1933, pages 2750 à 2752 : rapport et décret du 9 mars
+      1933, au fac-similé de Légifrance
+    date: 1933-03-19
+  - type: jorf
+    reference: >-
+      Journal officiel du 24 mai 1951, pages 5365 et 5366 : code des pensions civiles et
+      militaires de retraite, articles 54 à 62
+    date: 1951-05-24
+  - type: jorf
+    reference: >-
+      Journal officiel du 30 novembre 1955, page 11605 : décret n° 55-1544, au fac-similé
+      de Légifrance
+    date: 1955-11-30
+  - type: jorf
+    reference: >-
+      Journal officiel du 30 décembre 1964, pages 11841 et 11842 : code des pensions
+      civiles et militaires de retraite annexé à la loi n° 64-1339, articles L. 38 à L. 46
+    date: 1964-12-30
   - type: legifrance
     reference: >-
       décret n° 66-807 du 28 octobre 1966, articles 1er et 2 (LEGITEXT000006061378) ;
       code des pensions civiles et militaires de retraite, L. 39 dans sa rédaction du
-      1er décembre 1964
+      1er décembre 1964 ; L. 43, L. 44 et L. 46 dans leur rédaction du jour, à l'index
+      LEGI du 23 novembre 2026
     date: 1966-11-03
-  - type: jorf
-    reference: >-
-      Journal officiel du 24 mai 1951, page 5366 : code des pensions civiles et militaires
-      de retraite, articles 54 à 60 ; analyses des décrets du 1er juillet 1930 et
-      n° 55-1544 dans l'index JORF du dépôt
-    date: 1951-05-24
   - type: autre
     reference: >-
       blog « L'assurance vieillesse des ministres du culte en Moselle », 13 septembre
-      2013 : une pension de veuve de 50 %
+      2013 : une pension de veuve de 50 %, le taux du décret du 1er juillet 1930
     date: 2013-09-13
     url: http://blogerslorrainsengages.unblog.fr/2013/09/13/lassurance-vieillesse-des-ministres-du-culte-en-moselle/
-  lectures_divergentes:
-  - >-
-    La loi d'Alsace-Lorraine du 15 novembre 1909 fixe la pension de la veuve à 40 % de
-    celle du mari (article 8) et aucun texte lu ne la change ; un blog de 2013 écrit
-    50 %. Le décret du 1er juillet 1930, qui étend aux retraités du régime local des
-    dispositions de la loi du 14 avril 1924, pourrait l'avoir relevée : à lire.
 historique:
 - >-
   2026-11-24 — née de la fiche cultes_alsace_moselle_pension, dont l'intitulé donnait une
   pension à « sa veuve et ses orphelins » sans dire que seuls les ministres protestants et
   israélites en laissent.
+- >-
+  2026-11-29 — lus au fac-similé du Journal officiel : le décret du 1er juillet 1930, qui
+  porte la veuve à 50 % au 1er janvier 1928 et l'orphelin à 10 % de la pension du père
+  au 1er janvier 1930, jusqu'à vingt et un ans ; le décret du 9 mars 1933 ; le décret
+  n° 55-1544 et les articles du code de 1951 qu'il étend ; les articles du code de 1964
+  que le décret n° 66-807 applique. La fiche disait 40 % depuis 1909 : six versions au
+  lieu de quatre, dont cinq lues.
 effet: >-
-  Les veuves et orphelins des pasteurs et rabbins d'Alsace-Moselle : leur pension de 40 %
-  ou de 50 % de celle du mari, selon un texte à lire.
+  Les veuves et orphelins des pasteurs et rabbins d'Alsace-Moselle : la veuve reçoit 50 %
+  de la pension du mari depuis 1928 (40 % avant), chaque orphelin 10 % de celle du père
+  depuis 1930, jusqu'à vingt et un ans.

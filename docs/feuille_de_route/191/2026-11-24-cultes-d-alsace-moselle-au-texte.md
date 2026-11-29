@@ -1,14 +1,16 @@
 # Les ministres des cultes d'Alsace-Moselle : leurs trois fiches, remplies au texte
 
-**Reprise, au 24 novembre 2026.** Les trois fiches des ministres des cultes
+**Reprise, au 29 novembre 2026.** Les trois fiches des ministres des cultes
 d'Alsace-Moselle sont remplies au texte : leur pension, le décompte de leurs
-services, la pension de leurs veuves et orphelins. Le régime reste à
-modéliser. Trois choses restent. Porter au fichier du régime son manque
-nouveau, déposé avec le patch, quand les témoins ne seront plus tenus par
-une autre étape. Lire sur leur fac-similé les textes connus par leur seule
-analyse, que la liste déposée demande. Poser au bureau des cultes les
-questions de pratique : le taux de la veuve, l'arrondi, la revalorisation,
-le départ avant dix années. Commencer par le manque.
+services, la pension de leurs veuves et orphelins. Le 29 novembre, sept
+numéros du Journal officiel ont été lus : la veuve reçoit 50 % de la
+pension du mari depuis 1928, et non 40 %, et chaque orphelin 10 % de celle
+du père depuis 1930. Le régime reste à modéliser. Trois choses restent.
+Porter au fichier du régime son manque nouveau, déposé avec le patch, quand
+les témoins ne seront plus tenus par une autre étape. Trouver sur Gallica
+les décrets de 1923 à 1934 que Légifrance n'a pas, et l'arrêté du 6 mars
+1978. Poser au bureau des cultes les questions de pratique. Commencer par
+le manque.
 
 Le 24 novembre 2026, à la demande du propriétaire : chaque régime dans sa
 session, ses fiches remplies au format de la note de décision 0009, et
@@ -63,3 +65,26 @@ revalorisation et le ministre parti avant dix années. Le fichier du régime
 garde son ancien manque, que les témoins et le paquet reprennent : le texte
 nouveau, déposé avec le patch, s'y portera quand l'étape 7 les libérera. La
 relecture sur Fable 5.2 se fait avant l'envoi.
+
+**Le 29 novembre 2026.** Le propriétaire a téléchargé de Légifrance les
+sept numéros du Journal officiel que la liste déposée demandait ; ils sont
+rangés avec les autres fac-similés du projet. Lus : le décret du 1er juillet
+1930, qui porte la pension de la veuve à 50 % au 1er janvier 1928, fait
+durer celle de l'orphelin jusqu'à vingt et un ans au lieu de dix-huit, et
+lui donne 10 % de la pension du père au 1er janvier 1930 ; le décret du
+9 mars 1933, dont le rapport atteste qu'en 1933 la pension locale se calcule
+encore au barème de la loi de 1873 ; le décret n° 55-1544, qui abroge la
+réduction pour écart d'âge et étend des articles du code de 1951 ; les
+articles du code de 1964 que le décret n° 66-807 applique. Les décrets de
+1947 et 1948 donnent des indemnités temporaires aux retraités du régime
+local, sans nommer les ministres. Le décret du 19 juin 1928 manque au numéro
+du 26 juin 1928 que Légifrance lui donne.
+
+**Corrigé.** La fiche des veuves et orphelins tenait 40 % depuis 1909, le
+taux de 50 % n'étant écrit que par un blog : elle a désormais six versions
+au lieu de quatre, dont cinq lues. Exemple posé à la main, non officiel : la
+veuve du pasteur de vingt-cinq années mort en 2026 reçoit 9 390,21 euros par
+an, et non 7 512,17 ; chacun de ses deux enfants mineurs, 1 878,04 euros. La
+fiche de la pension garde sa version de 1923 supposée, faute des autres
+décrets, mais cite le rapport de 1933, et la majoration pour enfants de
+1930, dont l'application aux ministres n'est pas dite.

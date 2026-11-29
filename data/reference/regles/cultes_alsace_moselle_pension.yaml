@@ -32,9 +32,10 @@ dates_qui_decident:
 - liquidation.date_effet
 # Les versions forment un partage de la date d'effet de la pension. La règle est celle de
 # la loi locale du 15 novembre 1909, lue dans sa traduction officielle (décret
-# n° 2013-395) ; des décrets de 1923 à 1934, que ni l'index ni Légifrance ne donnent,
-# modifient ses articles 10, 11, 12 et 14 : les versions qui suivent le premier d'entre
-# eux le disent (textes_a_relire).
+# n° 2013-395) ; des décrets de 1923 à 1934 modifient ses articles 10, 11, 12 et 14 :
+# ceux du 1er juillet 1930 et du 9 mars 1933 sont lus au fac-similé du Journal officiel,
+# les autres ni dans l'index ni sur Légifrance (textes_a_relire), et la version qui
+# suit le premier d'entre eux reste supposée.
 versions:
 - id: loi_locale_1909
   statut: lue
@@ -200,17 +201,22 @@ versions:
     La notice de la loi locale au Journal officiel (JORFTEXT000000315082) la dit modifiée
     en ses « articles 10, 11, 12 al. 3 et 4, et article 14 […] entre autres, par décrets
     des 13 avril 1923, 17 juillet 1926, 19 juin 1928, 7 décembre 1928, 1er juillet 1930,
-    1er décembre 1931, 9 mars 1933, 5 mai 1934 et 28 octobre 1934 », dont ni l'index ni
-    Légifrance ne donnent le texte ; le décret du 1er juillet 1930 codifie « divers
-    textes rendus applicables en matière de pensions aux retraités du service local
-    d'Alsace-Lorraine » et étend à ces retraités « certaines dispositions nouvelles » de
-    la loi du 14 avril 1924 (son analyse au JORF). La version suppose que les conditions,
-    le barème et l'arrondi de 1909 demeurent, sur le traitement que fixe la loi de
-    finances (loi du 22 juillet 1923, article 1er, lue) ; la presse décrit aujourd'hui
-    le même barème (un tiers du dernier traitement après dix ans, trois quarts après
-    quarante ans). La somme ajoutée pour le logement, 400 marks dans le texte jusqu'en
-    2007, n'a pas de montant lu en francs.
-  fiabilite: moyenne, faute des décrets de 1923 à 1934
+    1er décembre 1931, 9 mars 1933, 5 mai 1934 et 28 octobre 1934 ». Deux sont lus au
+    fac-similé du Journal officiel : celui du 1er juillet 1930 relève la pension des
+    veuves et des orphelins, le cumul, et majore pour enfants la pension « correspondant
+    à une pension d'ancienneté du régime général » ; celui du 9 mars 1933 relève le cumul
+    et le maximum des veuves, et son rapport dit qu'en 1933 encore « le montant de la
+    pension locale se détermine […] exclusivement d'après les règles de l'article 41 et
+    suivants de la loi locale du 31 mars 1873-17 mai 1907 ». Selon leurs visas, ceux de
+    1923 et 1926 règlent le cumul ; les autres ne sont pas lus. La version suppose que
+    les conditions, le barème et l'arrondi de 1909 demeurent, sur le traitement que fixe
+    la loi de finances (loi du 22 juillet 1923, article 1er, lue) ; la presse décrit
+    aujourd'hui le même barème (un tiers du dernier traitement après dix ans, trois
+    quarts après quarante ans). La somme ajoutée pour le logement, 400 marks dans le
+    texte jusqu'en 2007, n'a pas de montant lu en francs.
+  fiabilite: >-
+    moyenne, faute des décrets de 1928, 1931 et 1934 ; haute pour le barème jusqu'en
+    1933, que le rapport du décret du 9 mars 1933 atteste
   textes:
   - id: JORFTEXT000000315082
     article: notice de la loi locale du 15 novembre 1909
@@ -239,6 +245,35 @@ versions:
       les anciens fonctionnaires, instituteurs et ministres des cultes du pays
       d'Alsace-Lorraine ainsi que par leurs veuves et orphelins »
     lu_le: 2026-11-24
+  - id: JORFTEXT000000484155
+    reference: >-
+      décret du 9 mars 1933 portant application aux retraités des départements du
+      Bas-Rhin, du Haut-Rhin et de la Moselle des dispositions des articles 96 à 102 de la
+      loi de finances du 31 mars 1932, Journal officiel du 19 mars 1933, page 2750
+    article: rapport au Président de la République
+    citation: >-
+      « Il en résulte que le système local ne connaissant ni pensions d'ancienneté, ni
+      minima de pension — le montant de la pension locale se détermine, en effet,
+      exclusivement d'après les règles de l'article 41 et suivants de la loi locale du
+      31 mars 1873-17 mai 1907 — les dispositions de l'article 96 de la loi du 31 mars
+      1932 ne peuvent s'appliquer aux fonctionnaires du cadre local. »
+    lu_le: 2026-11-29
+  - id: JORFTEXT000000667165
+    reference: >-
+      décret du 1er juillet 1930 portant codification des textes de pensions applicables
+      aux retraités du cadre local d'Alsace et de Lorraine, Journal officiel du 10 juillet
+      1930, pages 7699 et 7700
+    article: article 1er
+    citation: >-
+      « A dater du 2 avril 1929, la pension des fonctionnaires du cadre local d'Alsace et
+      de Lorraine, correspondant à une pension d'ancienneté du régime général, est majorée
+      de 10 p. 100 pour tous les titulaires ayant élevé trois enfants jusqu'à l'âge de
+      seize ans. Si le nombre des enfants élevés jusqu'à l'âge de seize ans est supérieur à
+      trois, des majorations supplémentaires de 5 p. 100 sont ajoutées pour chaque enfant
+      au delà du troisième. » ; « Les majorations visées au 1er alinéa du présent
+      paragraphe ne peuvent, en s'ajoutant à la pension, porter celle-ci au delà du
+      dernier traitement d'activité. »
+    lu_le: 2026-11-29
   bornes:
     liquidation.date_effet: [1923-04-13, 1978-03-06]
   contenu:
@@ -249,6 +284,12 @@ versions:
     base: >-
       le traitement fixé par la loi de finances (loi du 22 juillet 1923), plus la somme
       pour le logement, de montant non lu
+    majoration_pour_enfants: >-
+      10 % de la pension pour trois enfants élevés jusqu'à seize ans, 5 % par enfant
+      au-delà, sans dépasser le dernier traitement d'activité, pour la pension
+      « correspondant à une pension d'ancienneté du régime général » (décret du
+      1er juillet 1930, article 1er, depuis 1924 par périodes) ; que la pension
+      d'incapacité d'un ministre en relève n'est pas dit
     debiteur: l'État français (convention de Baden-Baden, article 2)
     parametres:
       services_minimum_ans: 10
@@ -259,8 +300,8 @@ versions:
       taux_maximum: 45/60
   exemples: aucun trouvé
   exemples_cherches: >-
-    les mêmes sources que la version loi_locale_1909, et l'index JORF du dépôt, qui ne
-    porte des décrets de 1928, 1930 et 1933 que leur titre, le 24 novembre 2026
+    les mêmes sources que la version loi_locale_1909 ; les décrets du 1er juillet 1930 et
+    du 9 mars 1933, au fac-similé du Journal officiel : aucun calcul, le 29 novembre 2026
 - id: arrete_1978
   statut: supposee
   hypothese: >-
@@ -462,23 +503,25 @@ textes_a_relire:
 - reference: >-
     décrets des 13 avril 1923, 17 juillet 1926, 7 décembre 1928, 1er décembre 1931,
     5 mai 1934 et 28 octobre 1934, modifiant la loi locale du 15 novembre 1909, absents
-    de l'index JORF du dépôt
+    de l'index JORF du dépôt ; ceux de 1923 et de 1926 règlent le cumul, selon les visas
+    du décret du 9 mars 1933
   question: >-
     ce qu'ils changent aux articles 10 (la pension), 11 (les veuves et orphelins), 12 et
     14 : le barème, la base, la somme pour le logement en francs, l'arrondi
-- id: JORFTEXT000000667165
-  reference: >-
-    décret du 1er juillet 1930, codification des textes de pensions applicables aux
-    retraités du service local d'Alsace-Lorraine, JO du 10 juillet 1930, analyse seule
-  question: >-
-    quelles dispositions de la loi du 14 avril 1924 il étend aux retraités du régime
-    local, et si elles atteignent les ministres des cultes et leurs veuves
 - id: JORFTEXT000000484626
-  reference: décret du 19 juin 1928, adaptation des articles 63 et 65 à 69 de la loi de finances du 27 décembre 1927 au régime local des pensions d'Alsace-Lorraine, analyse seule
+  reference: >-
+    décret du 19 juin 1928, adaptation des articles 63 et 65 à 69 de la loi de finances
+    du 27 décembre 1927 au régime local des pensions d'Alsace-Lorraine, analyse seule :
+    le Journal officiel du 26 juin 1928, que Légifrance lui donne, ne le porte pas
+    (sommaire et texte relus le 29 novembre 2026) ; le décret du 1er juillet 1930 en
+    remplace les articles 3 et 7
   question: ce qu'il change aux pensions du régime local, et à leur revalorisation
 - id: JORFTEXT000000484155
-  reference: décret du 9 mars 1933, application aux retraités d'Alsace-Lorraine des articles 96 à 102 de la loi de finances du 31 mars 1932, analyse seule
-  question: ce qu'il change aux pensions du régime local, et à leur revalorisation
+  reference: décret du 9 mars 1933, Journal officiel du 19 mars 1933, pages 2751 et 2752, article 3
+  question: >-
+    si la révision des pensions locales sur les traitements du 1er octobre 1930, qu'il
+    ouvre aux pensionnés de soixante-cinq ans et aux pensions d'incapacité de la loi de
+    1873 (articles 34 et suivants), atteint les pensions des ministres des cultes
 - reference: arrêté du 6 mars 1978 modifiant l'article 7 du règlement du 19 mars 1910, ni dans l'index ni sur Légifrance
   question: le jour où il s'applique, et s'il change autre chose que l'âge du certificat médical
 - reference: >-
@@ -488,19 +531,21 @@ textes_a_relire:
     le supplément familial ou l'indemnité de logement versée par une commune en
     font-ils partie ?
 sources:
-  lu_le: 2026-11-24
-  prochaine_relecture: 2027-11-24
+  lu_le: 2026-11-29
+  prochaine_relecture: 2027-11-29
   a_relire:
   - >-
-    Lire les décrets de 1923 à 1934 et l'arrêté du 6 mars 1978 (textes_a_relire), au
-    fac-similé du Journal officiel sur Légifrance ou sur Gallica : les deux sites
-    demandent une vérification humaine.
+    Lire les décrets de 1923, 1926, 1928, 1931 et 1934 et l'arrêté du 6 mars 1978
+    (textes_a_relire), qui ne sont ni dans l'index ni sur Légifrance : au fac-similé du
+    Journal officiel sur Gallica, qui demande une vérification humaine, ou au recueil
+    des actes administratifs du Bas-Rhin.
   - >-
     Demander au bureau des cultes de la préfecture du Bas-Rhin, qui liquide ces
     pensions, sa pratique : les émoluments qui comptent (traitement indiciaire seul ou
     avec l'indemnité de résidence), l'arrondi au multiple de 3 transposé en euros ou
     non, la revalorisation des pensions servies (sur le traitement des actifs ou sur les
-    prix), la pension de besoin de l'article 39 et son montant.
+    prix), la pension de besoin de l'article 39 et son montant, la majoration pour
+    enfants du décret du 1er juillet 1930.
   - >-
     La coordination du ministre qui quitte le ministère avant dix années, ou sans
     incapacité : la base Ircantec dit qu'il « ne peut pas bénéficier » de l'Ircantec ;
@@ -544,6 +589,16 @@ sources:
       (JORFTEXT000000315082) ; décret n° 2007-1445, articles 1er à 4
       (JORFTEXT000000794003) ; décret n° 2013-395, article 1er
     date: 2007-09-13
+  - type: jorf
+    reference: >-
+      Journal officiel du 10 juillet 1930, pages 7699 et 7700 : rapport et décret du
+      1er juillet 1930, au fac-similé de Légifrance
+    date: 1930-07-10
+  - type: jorf
+    reference: >-
+      Journal officiel du 19 mars 1933, pages 2750 à 2752 : rapport et décret du 9 mars
+      1933, au fac-similé de Légifrance
+    date: 1933-03-19
   - type: legifrance
     reference: >-
       arrêté du 8 octobre 2007 fixant les échelonnements indiciaires des personnels des
@@ -577,7 +632,8 @@ sources:
     retraite » ; le Journal du Net (« les ministres des cultes ne cotisent pas du
     tout ») et les textes lus — la loi de 1909, le statut de 1873, les décrets de 2007,
     qui ne retiennent rien sur le traitement — disent qu'aucune cotisation n'est
-    retenue. Reste à vérifier qu'aucun texte de 1923 à 1934 n'en ait institué une.
+    retenue. Les décrets du 1er juillet 1930 et du 9 mars 1933, lus, n'en instituent
+    pas ; restent à lire ceux de 1923, 1926, 1928, 1931 et 1934.
   - >-
     L'ancienne lecture de la fiche (4 octobre 2026) tenait la suppression de « l'âge
     ou » à l'article 7 pour une règle d'incapacité : l'article 7, deuxième alinéa, règle
@@ -595,6 +651,12 @@ historique:
   du décret de 2007 passe au lendemain de sa publication, celle de l'arrêté de 2001 à un
   jour franc après la sienne ; la règle de l'article 7 est corrigée ; le décompte des
   services et les veuves et orphelins passent dans leurs fiches.
+- >-
+  2026-11-29 — lus au fac-similé du Journal officiel, les décrets du 1er juillet 1930 et
+  du 9 mars 1933 : le rapport du second atteste le barème du statut de 1873 en 1933 ; le
+  premier majore pour enfants la pension qui correspond à une pension d'ancienneté du
+  régime général, sans dire si celle d'un ministre en est. La version de 1923 reste
+  supposée, faute des autres décrets.
 effet: >-
   Les quelque 1 400 ministres et employés des cultes rémunérés par l'État en
   Alsace-Moselle : le modèle n'a ni leur statut ni leur pension d'État.
