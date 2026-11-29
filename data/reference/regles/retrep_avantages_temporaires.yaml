@@ -15,7 +15,7 @@ face: droit
 etat: pas_encore_modelisee
 lit:
 - la date de naissance du maître, et, depuis le 1er juillet 2011, l'âge légal et l'âge anticipé de la catégorie active de sa génération
-- ses services d'enseignement sous contrat ou agrément, et ceux accomplis sur l'échelle indiciaire des instituteurs titulaires
+- ses services d'enseignement sous contrat ou agrément, ceux accomplis sur l'échelle indiciaire des instituteurs titulaires, et, jusqu'au 28 juillet 2006, ceux qui les complètent dans les classes du premier degré du privé ou comme instituteur titulaire du public
 - sa durée d'assurance au régime général et ses droits à la complémentaire au titre de ces services
 - depuis le 29 juillet 2006, sa durée d'assurance tous régimes et la durée requise d'un enseignant titulaire du public né la même année
 ecrit:
@@ -50,26 +50,66 @@ versions:
     décret n° 80-7 vise la loi n° 77-1285 du 25 novembre 1977) et dans les circulaires
     Cnav 36/87 et 2025/9, qui font naître le régime en 1980 ; sans objet de chiffre.
 - id: decret_de_1980
-  statut: supposee
-  hypothese: >-
-    LEGI ne porte pas la rédaction de 1980 des articles 1er à 12 du décret n° 80-7 : ses
-    plus anciennes rédactions datent du 1er janvier 1981, que le décret n° 81-234 a
-    écrites. La version suppose que l'avantage se calculait déjà « selon les règles suivies
-    par le régime général pour les assurés âgés de soixante-cinq ans » (article 5, rédaction
-    de 1981), sans réversion, puisque le décret n° 81-234 « ajoute » les articles 8-1 à
-    8-3 (analyse du Journal officiel).
-  fiabilite: >-
-    moyenne : les âges sont lus (articles 13 et 14), et la condition de quinze ans de
-    service aussi, dans l'analyse du Journal officiel du 10 janvier 1980 ; le calcul ne
-    l'est pas, et le décret n° 81-234 a modifié l'article 5 sans que l'analyse dise
-    comment.
+  statut: lue
   nee_de: JORFTEXT000000502535
   textes:
   - id: JORFTEXT000000502535
-    article: décret n° 80-7 du 2 janvier 1980, analyse du Journal officiel
+    article: >-
+      décret n° 80-7 du 2 janvier 1980, article 1er, deuxième alinéa (Journal officiel du
+      10 janvier 1980, p. 64, transcrit dans
+      data/reference/textes/apportes/decret_1980_01_02_cessation_d_activite_des_maitres_prives.md)
     publie_le: 1980-01-10
-    citation: "BENEFICE DES AVANTAGES DE RETRAITE APRES AU MOINS 15 ANS DE SERVICE. CESSATION DE L'ACTIVITE A PARTIR DE L'AGE DE 60 ANS."
-    lu_le: 2026-11-24
+    citation: "Les avantages de retraite visés à l'alinéa précédent ne peuvent être accordés qu'au titre des services énumérés à l'article 4 et au profit des maîtres justifiant d'au moins quinze années de tels services."
+    lu_le: 2026-11-29
+  - id: JORFTEXT000000502535
+    article: >-
+      décret n° 80-7, article 2 (Journal officiel du 10 janvier 1980, p. 64, transcrit dans
+      data/reference/textes/apportes/decret_1980_01_02_cessation_d_activite_des_maitres_prives.md)
+    publie_le: 1980-01-10
+    citation: "Les maîtres mentionnés à l'article 1er peuvent cesser leur activité lorsqu'ils atteignent l'âge de soixante ans. Toutefois, ceux d'entre eux qui justifient de quinze années de services accomplis à temps complet et durant lesquelles ils ont bénéficié de l'échelle indiciaire des instituteurs titulaires de l'enseignement public peuvent cesser leur activité lorsqu'ils atteignent l'âge de cinquante-cinq ans. Ils peuvent prétendre, pour compléter les quinze années de services ainsi requises, à la prise en compte : 1. Des services accomplis à temps complet dans les classes du premier degré de l'enseignement privé ; 2. Des services accomplis à temps complet en qualité d'instituteur titulaire dans l'enseignement public, sous réserve qu'ils ne soient pas pris en compte pour l'octroi d'une pension de retraite du régime des pensions civiles et militaires de l'Etat."
+    lu_le: 2026-11-29
+  - id: JORFTEXT000000502535
+    article: >-
+      décret n° 80-7, article 4 (Journal officiel du 10 janvier 1980, p. 64, transcrit dans
+      data/reference/textes/apportes/decret_1980_01_02_cessation_d_activite_des_maitres_prives.md)
+    publie_le: 1980-01-10
+    citation: "Peuvent seuls être pris en compte, pour l'application du second alinéa de l'article 1er, à condition qu'ils aient donné lieu soit par affiliation directe, soit en application des règles de coordination, soit au titre de l'assurance volontaire, à validation au regard du régime général de la sécurité sociale : 1° Les services accomplis dans des établissements d'enseignement privés ou dans des tâches de formation de maîtres de l'enseignement privé ; 2° Les services accomplis en qualité d'enseignant dans l'enseignement public, sous réserve qu'ils ne soient pas pris en compte pour l'octroi d'une pension de retraite du régime des pensions civiles et militaires de l'Etat. Pour le calcul des annuités ouvrant droit à pension, les services à temps partiel sont comptés au prorata de leur durée effective."
+    lu_le: 2026-11-29
+  - id: JORFTEXT000000502535
+    article: >-
+      décret n° 80-7, article 5 (Journal officiel du 10 janvier 1980, p. 64, transcrit dans
+      data/reference/textes/apportes/decret_1980_01_02_cessation_d_activite_des_maitres_prives.md)
+    publie_le: 1980-01-10
+    citation: "ne remplissent pas les conditions pour obtenir du régime général de la sécurité sociale, soit une pension d'invalidité allouée en application de l'article L. 310 (2° ou 3°) du code de la sécurité sociale, soit une pension de vieillesse calculée au taux normalement applicable à l'âge de soixante-cinq ans, perçoivent, à compter de cette même date et aussi longtemps qu'ils ne remplissent pas ces dernières conditions, un avantage de retraite liquidé selon les règles suivies par le régime général pour les assurés âgés de soixante-cinq ans. Toutefois, cet avantage de retraite est liquidé en ne prenant en considération, pour l'appréciation de la durée d'assurance, que les périodes correspondant à la durée des services visés à l'article 4."
+    lu_le: 2026-11-29
+  - id: JORFTEXT000000502535
+    article: >-
+      décret n° 80-7, article 8 (Journal officiel du 10 janvier 1980, p. 64, transcrit dans
+      data/reference/textes/apportes/decret_1980_01_02_cessation_d_activite_des_maitres_prives.md)
+    publie_le: 1980-01-10
+    citation: "perçoivent, à compter de cette même date, et aussi longtemps qu'ils ne remplissent pas ces dernières conditions, un avantage complémentaire de retraite liquidé selon les règles suivies par l'institution mentionnée ci-dessus pour les assurés âgés de soixante-cinq ans. Toutefois, cet avantage complémentaire de retraite est liquidé en ne prenant en considération que les droits afférents aux rémunérations perçues au titre des services visés à l'article 4."
+    lu_le: 2026-11-29
+  - id: JORFTEXT000000502535
+    article: >-
+      décret n° 80-7, articles 7 et 9 (Journal officiel du 10 janvier 1980, p. 64, transcrits
+      dans data/reference/textes/apportes/decret_1980_01_02_cessation_d_activite_des_maitres_prives.md)
+    publie_le: 1980-01-10
+    citation: "La liquidation et le paiement des avantages de retraite servis en application de l'article 5 sont assurés par un organisme habilité à cet effet par arrêté interministériel. La charge financière en résultant est intégralement supportée par l'Etat."
+    lu_le: 2026-11-29
+  - id: JORFTEXT000000502535
+    article: >-
+      décret n° 80-7, article 11 (Journal officiel du 10 janvier 1980, p. 64, transcrit dans
+      data/reference/textes/apportes/decret_1980_01_02_cessation_d_activite_des_maitres_prives.md)
+    publie_le: 1980-01-10
+    citation: "Les avantages de retraite et les avantages complémentaires de retraite prévus par le présent décret ne sont pas cumulables avec une rémunération versée par l'une des collectivités visées à l'article L. 84 du code des pensions civiles et militaires de retraite."
+    lu_le: 2026-11-29
+  - id: JORFTEXT000000502535
+    article: >-
+      décret n° 80-7, article 12 (Journal officiel du 10 janvier 1980, p. 64, transcrit dans
+      data/reference/textes/apportes/decret_1980_01_02_cessation_d_activite_des_maitres_prives.md)
+    publie_le: 1980-01-10
+    citation: "Le titre Ier du présent décret entrera en application le 1er septembre 1982."
+    lu_le: 2026-11-29
   - id: LEGIARTI000006441913
     article: décret n° 80-7, article 13
     en_vigueur: 1980-01-10
@@ -90,18 +130,56 @@ versions:
     borne: >-
       le 1er janvier 1980, que les articles 13 et 14 donnent aux premières admissions ; le
       décret paraît au Journal officiel du 10 janvier 1980
+    beneficiaires: >-
+      le maître contractuel ou agréé à titre définitif (décret du 10 mars 1964), qui
+      justifie d'au moins quinze années des services de l'article 4 (article 1er)
     ouverture: >-
-      le maître « à cinquante-cinq ans » (quinze ans sur l'échelle des instituteurs) à
-      soixante et un ans, les autres à soixante-trois ans, pendant la mise en place des
-      articles 13 et 14 ; quinze années de service (analyse du Journal officiel)
-    calcul: supposé, voir l'hypothèse
-    reversion: aucune, les articles 8-1 à 8-3 naissant en 1981
+      les âges de la mise en place, « Nonobstant les dispositions de l'article 12 », qui ne
+      met le titre Ier en application que le 1er septembre 1982 : soixante et un ans pour le
+      maître que l'article 2 fait partir à cinquante-cinq ans, soixante-trois ans pour les
+      autres (articles 13 et 14) ; l'article 2 fait partir à cinquante-cinq ans le maître de
+      quinze années à temps complet sur l'échelle des instituteurs titulaires, que
+      complètent les services à temps complet dans les classes du premier degré de
+      l'enseignement privé et ceux d'instituteur titulaire du public que le code des
+      pensions ne retient pas ; aucune dispense d'âge
+    services: >-
+      ceux de l'article 4, validés au régime général : l'enseignement privé et la formation
+      de ses maîtres, l'enseignement public que le code des pensions ne retient pas ; le
+      temps partiel au prorata
+    calcul: >-
+      un avantage de base « liquidé selon les règles suivies par le régime général pour les
+      assurés âgés de soixante-cinq ans », sur la seule durée d'assurance des services de
+      l'article 4 (article 5) ; un avantage complémentaire selon les règles de l'institution
+      pour un assuré de soixante-cinq ans, sur les seuls droits des rémunérations de ces
+      services (article 8)
+    fin_du_service: >-
+      « aussi longtemps qu'ils ne remplissent pas ces dernières conditions » (articles 5 et
+      8) : celles d'une pension de vieillesse du régime général au taux de soixante-cinq ans,
+      ou d'une pension d'invalidité de L. 310 (2° ou 3°), et d'une pension complémentaire au
+      taux de soixante-cinq ans
+    reversion: >-
+      aucune : aucun des quinze articles du décret n'en prévoit, et le décret n° 81-234
+      ajoute les articles 8-1 à 8-3 en 1981
+    cumul: pas avec une rémunération publique (L. 84 du code des pensions) (article 11)
+    limite_d_age: >-
+      soixante-cinq ans, soixante pour l'échelle des instituteurs, que le recteur peut
+      prolonger d'année en année jusqu'à soixante-cinq ans (article 3), à partir du
+      1er septembre 1982 (article 12)
+    financement: >-
+      l'État, « intégralement » (articles 7 et 9) ; la Caisse des dépôts liquide et paie,
+      que désigne l'arrêté du 4 avril 1980, non lu, selon son analyse à l'index du Journal
+      officiel
+    nouvelle_liquidation: >-
+      au 1er janvier 1981, à la demande du maître, selon les règles du décret n° 81-234
+      (article 9 de ce décret, transcrit dans
+      data/reference/textes/apportes/decret_1981_03_09_cessation_d_activite_des_maitres_prives.md)
   exemples: aucun trouvé
   exemples_cherches: >-
     le 24 novembre 2026 : les exemples officiels du dépôt (tests/temoins/exemples_officiels.yaml,
     aucun cas du RETREP), les 37 fenêtres d'exemples de la base de législation de la Cnav
-    (aucune sur le RETREP), les circulaires Cnav 36/87 et 62/87, sans chiffre ; le Journal
-    officiel du 10 janvier 1980 n'est pas dans l'index plein texte, seulement son analyse.
+    (aucune sur le RETREP), les circulaires Cnav 36/87 et 62/87, sans chiffre ; le
+    29 novembre 2026, le texte du décret n° 80-7 au fac-similé du Journal officiel du
+    10 janvier 1980, qui ne chiffre rien.
 - id: decret_de_1981
   statut: lue
   nee_de: JORFTEXT000000862697
@@ -111,6 +189,44 @@ versions:
     publie_le: 1981-03-12
     citation: "MODIFICATION DES ART. 1ER (AL.2),2 (AJOUT D'UN AL.3),4,5,8 (AL.2),9 ET 11 DU DECRET 807 DU 02-01-1980,ET ADJONCTION DES ART. 8-1 A 8-3. LE PRESENT DECRET ENTRERA EN VIGUEUR LE 01-01-1981."
     lu_le: 2026-11-24
+  - id: JORFTEXT000000862697
+    article: >-
+      décret n° 81-234, article 2, troisième alinéa de l'article 2 du décret n° 80-7
+      (Journal officiel du 12 mars 1981, p. 761, transcrit dans
+      data/reference/textes/apportes/decret_1981_03_09_cessation_d_activite_des_maitres_prives.md)
+    publie_le: 1981-03-12
+    citation: "Les conditions d'âge mentionnées au présent article ne sont pas opposables : 1° Aux maîtres contractuels ou agréés remplissant les conditions fixées au troisième alinéa de l'article 1er ; 2° Aux femmes et aux mères de famille, Soit lorsqu'elles sont mères de trois enfants vivants ou décédés par fait de guerre, ou d'un enfant vivant âgé de plus d'un an et atteint d'une invalidité égale ou supérieure à 80 p. 100 ; Soit lorsqu'elles ont élevé, dans les conditions fixées à l'article L. 327 du code de la sécurité sociale, trois enfants ou un enfant atteint d'une infirmité égale ou supérieure à 80 p. 100 ; Soit lorsqu'il est justifié, dans les conditions prévues au troisième alinéa de l'article 1er, qu'elles sont atteintes d'une infirmité ou d'une maladie incurable les plaçant dans l'impossibilité d'exercer leurs anciennes fonctions ou que leur conjoint est atteint d'une infirmité ou d'une maladie incurable le plaçant dans l'impossibilité d'exercer une profession quelconque."
+    lu_le: 2026-11-29
+  - id: JORFTEXT000000862697
+    article: >-
+      décret n° 81-234, article 3, article 4 du décret n° 80-7 (Journal officiel du
+      12 mars 1981, p. 761, transcrit dans
+      data/reference/textes/apportes/decret_1981_03_09_cessation_d_activite_des_maitres_prives.md)
+    publie_le: 1981-03-12
+    citation: "Peuvent seuls être pris en compte, pour l'application du second alinéa de l'article 1er : 1° Les services accomplis dans des établissements d'enseignement privés ou dans des tâches de formation de maîtres de l'enseignement privé, sous réserve qu'ils aient donné lieu à validation au regard du régime général de la sécurité sociale ; 2° Les services accomplis en qualité d'enseignant dans l'enseignement public, sous réserve qu'ils ne soient pas pris en compte pour l'octroi d'une pension de retraite du régime des pensions civiles et militaires de retraite de l'Etat ; 3° Les services militaires, à l'exclusion de ceux effectués en temps de paix avant l'âge de seize ans [...] ; 4° Pour les maîtres ayant exercé dans les classes primaires, la scolarité accomplie à partir de dix-huit ans dans les centres de formation pédagogique privés [...]. Ces services sont décomptés au prorata de leur durée effective lorsqu'ils ont été accomplis à temps partiel. Toutefois, la période pendant laquelle des services d'enseignement ont été accomplis à mi-temps en application du titre III du décret du 15 juillet 1980 susvisé ou de l'article 1er du décret du 8 mars 1978 susvisé est retenue pour la totalité de sa durée."
+    lu_le: 2026-11-29
+  - id: JORFTEXT000000862697
+    article: >-
+      décret n° 81-234, article 9 (Journal officiel du 12 mars 1981, p. 762, transcrit dans
+      data/reference/textes/apportes/decret_1981_03_09_cessation_d_activite_des_maitres_prives.md)
+    publie_le: 1981-03-12
+    citation: "Le présent décret entrera en vigueur le 1er janvier 1981 ; les maîtres admis antérieurement au bénéfice des avantages de retraite définis par le décret susvisé du 2 janvier 1980 pourront demander qu'une nouvelle liquidation de leurs avantages de retraite soit effectuée, à cette date, compte tenu des dispositions du présent décret."
+    lu_le: 2026-11-29
+  - id: JORFTEXT000000502535
+    article: >-
+      décret n° 80-7, article 2, deux premiers alinéas, que le décret n° 81-234 ne touche
+      pas (Journal officiel du 10 janvier 1980, p. 64, transcrit dans
+      data/reference/textes/apportes/decret_1980_01_02_cessation_d_activite_des_maitres_prives.md)
+    publie_le: 1980-01-10
+    citation: "Les maîtres mentionnés à l'article 1er peuvent cesser leur activité lorsqu'ils atteignent l'âge de soixante ans. Toutefois, ceux d'entre eux qui justifient de quinze années de services accomplis à temps complet et durant lesquelles ils ont bénéficié de l'échelle indiciaire des instituteurs titulaires de l'enseignement public peuvent cesser leur activité lorsqu'ils atteignent l'âge de cinquante-cinq ans. Ils peuvent prétendre, pour compléter les quinze années de services ainsi requises, à la prise en compte : 1. Des services accomplis à temps complet dans les classes du premier degré de l'enseignement privé ; 2. Des services accomplis à temps complet en qualité d'instituteur titulaire dans l'enseignement public"
+    lu_le: 2026-11-29
+  - id: JORFTEXT000000502535
+    article: >-
+      décret n° 80-7, article 12 (Journal officiel du 10 janvier 1980, p. 64, transcrit dans
+      data/reference/textes/apportes/decret_1980_01_02_cessation_d_activite_des_maitres_prives.md)
+    publie_le: 1980-01-10
+    citation: "Le titre Ier du présent décret entrera en application le 1er septembre 1982."
+    lu_le: 2026-11-29
   - id: LEGIARTI000006441897
     article: décret n° 80-7, article 1er, rédaction du décret n° 81-234
     en_vigueur: 1981-01-01
@@ -185,19 +301,19 @@ versions:
     citation: "Il est supprimé lorsque le droit à une retraite au taux plein est ouvert au régime général à quelque titre que ce soit. Les avantages de retraite ainsi servis par la Caisse des Dépôts et Consignations peuvent faire l'objet d'une réversion au profit des conjoints ou ex-conjoints divorcés non remariés. Les avantages temporaires de réversion sont payés jusqu'à la fin du mois comprenant le 55ème anniversaire."
     lu_le: 2026-11-24
   bornes:
-    liquidation.date_effet: [1981-01-01, 1993-10-12]
+    liquidation.date_effet: [1981-01-01, 1985-06-11]
   contenu:
     parametres:
       age_ouverture:
       - {depuis: "1981-01-01", echelle_des_instituteurs: 59, autres: 62}
       - {depuis: "1982-01-01", echelle_des_instituteurs: 57, autres: 61}
-      - depuis: "1983-01-01"
+      - depuis: "1982-09-01"
         echelle_des_instituteurs: 55
         autres: 60
         lu: >-
-          les âges de l'article 2, « cinquante-cinq ans » et « soixante ans », que les
-          articles 13 et 14 nomment ; la fin de leur mise en place au 1er janvier 1983 se
-          déduit de leurs trois paliers, l'article 12 qu'ils écartent n'étant pas lu
+          les âges de l'article 2, « cinquante-cinq ans » et « soixante ans », dès que le
+          titre Ier « entrera en application le 1er septembre 1982 » (article 12), que les
+          articles 13 et 14 n'écartent que jusque-là
       services_requis_ans: 15
     borne: >-
       le décret n° 81-234 « ENTRERA EN VIGUEUR LE 01-01-1981 », publié au Journal officiel
@@ -207,11 +323,27 @@ versions:
       justifie de quinze années de services de l'article 4 ; condition non opposable à
       l'incapacité permanente constatée par la commission de réforme (article 1er)
     ouverture: >-
-      les âges de mise en place des articles 13 et 14, puis cinquante-cinq ans pour quinze
-      ans sur l'échelle des instituteurs, soixante ans pour les autres ; sans condition
-      d'âge, selon la circulaire Cnav 36/87, pour les femmes qui ont trois enfants ou un
-      enfant invalide, en ont élevé trois neuf ans avant leurs seize ans, ou ont un
-      conjoint infirme
+      les âges de mise en place des articles 13 et 14, puis, dès le 1er septembre 1982
+      (article 12), cinquante-cinq ans pour quinze ans à temps complet sur l'échelle des
+      instituteurs, que complètent, comme depuis 1980, les services à temps complet dans les
+      classes du premier degré du privé et ceux d'instituteur titulaire du public (article 2,
+      deuxième alinéa), soixante ans pour les autres ; sans condition d'âge pour le maître
+      en incapacité permanente constatée par la commission de réforme,
+      et pour les femmes et mères de famille : mère de trois enfants vivants ou morts par
+      fait de guerre, ou d'un enfant de plus d'un an invalide à 80 % ; qui en a élevé trois,
+      ou un infirme à 80 %, aux conditions de L. 327 ; elle-même atteinte d'une infirmité ou
+      d'une maladie incurable qui l'empêche d'enseigner, ou dont le conjoint l'est au point
+      de ne pouvoir exercer aucune profession (article 2, troisième alinéa, que le décret
+      n° 81-234 ajoute)
+    services: >-
+      ceux de l'article 4 : l'enseignement privé validé au régime général, l'enseignement
+      public que le code des pensions ne retient pas, les services militaires hors ceux du
+      temps de paix avant seize ans, la scolarité des centres de formation pédagogique pour
+      les classes primaires ; le temps partiel au prorata, le mi-temps des décrets du
+      15 juillet 1980 et du 8 mars 1978 en entier
+    nouvelle_liquidation: >-
+      le maître admis en 1980 peut demander que son avantage soit liquidé de nouveau au
+      1er janvier 1981, selon le décret n° 81-234 (article 9 de ce décret)
     calcul: >-
       un avantage de base « liquidé selon les règles suivies par le régime général pour les
       assurés âgés de soixante-cinq ans », sur la seule durée d'assurance des services de
@@ -233,22 +365,110 @@ versions:
       des pensions), ni avec une pension personnelle du régime général ou d'une
       complémentaire (article 11)
     limite_d_age: >-
-      soixante-cinq ans, soixante pour l'échelle des instituteurs (article 3, rédaction du
-      1er septembre 1982)
+      soixante-cinq ans, soixante pour l'échelle des instituteurs (article 3), à partir du
+      1er septembre 1982, où le titre Ier entre en application (article 12)
     financement: >-
       l'État, « intégralement » (articles 7 et 9) ; la Caisse des dépôts liquide et paie,
       puis l'Association pour la prévoyance collective depuis le 1er juin 1987 (circulaire
       Cnav 62/87)
-    non_lu: >-
-      la rédaction de 1981 des articles 2 et 4, que LEGI ne porte qu'à partir de 1993, et
-      le texte qui a écrit celle du 1er septembre 1982 des articles 3, 6, 7 et 10 (voir
-      textes_a_relire)
   exemples: aucun trouvé
   exemples_cherches: >-
     le 24 novembre 2026 : les exemples officiels du dépôt (aucun cas du RETREP), les 37
     fenêtres d'exemples de la base de la Cnav (aucune), les circulaires Cnav 36/87 et 62/87
     et la diffusion d'instructions 2005/8, qui décrivent l'avantage « au taux de 50 % »
-    sans le chiffrer ; aucune publication de l'Association pour la prévoyance collective.
+    sans le chiffrer ; aucune publication de l'Association pour la prévoyance collective ;
+    le 29 novembre 2026, les textes des décrets n° 80-7 et n° 81-234 au fac-similé, qui ne
+    chiffrent rien.
+- id: decret_de_1985
+  statut: lue
+  # Le décret n° 85-586 n'est ni sur Légifrance ni dans les index de la DILA : son
+  # identifiant est la clé de sa transcription, lue au fac-similé du Journal officiel.
+  nee_de: decret_1985_06_07_cessation_d_activite_des_maitres_prives
+  textes:
+  - id: decret_1985_06_07_cessation_d_activite_des_maitres_prives
+    article: >-
+      décret n° 85-586 du 7 juin 1985, article 1er, deuxième alinéa de l'article 2 du
+      décret n° 80-7 (Journal officiel du 11 juin 1985, p. 6427 et 6428, transcrit dans
+      data/reference/textes/apportes/decret_1985_06_07_cessation_d_activite_des_maitres_prives.md)
+    publie_le: 1985-06-11
+    citation: "Toutefois, ceux d'entre eux qui justifient de quinze années de services accomplis à temps complet ou à temps partiel en application de la loi n° 80-1056 du 23 décembre 1980 ou de l'ordonnance du 31 mars 1982 susvisée et durant lesquelles ils ont bénéficié de l'échelle indiciaire des instituteurs titulaires de l'enseignement public peuvent cesser leur activité lorsqu'ils atteignent l'âge de cinquante-cinq ans. Ils peuvent prétendre, pour compléter les quinze années de services ainsi requises, à la prise en compte : 1. Des services accomplis à temps complet dans les classes du premier degré des établissements d'enseignement privés ; 2. Des services accomplis à temps complet ou à temps partiel en application des textes cités dans le présent alinéa en qualité d'instituteur titulaire dans l'enseignement public, sous réserve qu'ils ne soient pas pris en compte pour l'octroi d'une pension de retraite du régime des pensions civiles et militaires de l'Etat. Les périodes d'enseignement pendant lesquelles les intéressés ont été autorisés à exercer leurs fonctions à temps partiel sont comptées, pour la détermination de la condition des quinze ans de services ouvrant droit à une retraite à jouissance immédiate dès l'âge de cinquante-cinq ans, au prorata du temps effectivement travaillé."
+    lu_le: 2026-11-29
+  - id: decret_1985_06_07_cessation_d_activite_des_maitres_prives
+    article: >-
+      décret n° 85-586, article 2, dernier alinéa de l'article 4 du décret n° 80-7
+      (Journal officiel du 11 juin 1985, p. 6428, transcrit dans
+      data/reference/textes/apportes/decret_1985_06_07_cessation_d_activite_des_maitres_prives.md)
+    publie_le: 1985-06-11
+    citation: "Ces services sont décomptés au prorata de leur durée effective lorsqu'ils ont été accomplis à temps incomplet. Toutefois, les services d'enseignement accomplis dans les conditions suivantes sont pris en compte dans leur totalité pour l'ouverture du droit à pension : 1. Services accomplis à mi-temps en application du titre III du décret n° 76-695 du 21 juillet 1976, ou du titre III du décret n° 80-552 du 15 juillet 1980 (dans sa rédaction initiale) ou de l'article 1er du décret n° 78-252 du 8 mars 1978 (dans sa rédaction initiale) ; 2. Services accomplis à temps partiel en application de la loi n° 80-1056 du 23 décembre 1980, de l'ordonnance n° 82-296 du 31 mars 1982 ou du décret n° 82-625 du 20 juillet 1982."
+    lu_le: 2026-11-29
+  - id: JORFTEXT000000862697
+    article: >-
+      décret n° 81-234, article 2, troisième alinéa de l'article 2 du décret n° 80-7, que
+      le décret n° 85-586 ne touche pas (transcrit dans
+      data/reference/textes/apportes/decret_1981_03_09_cessation_d_activite_des_maitres_prives.md)
+    publie_le: 1981-03-12
+    citation: "Les conditions d'âge mentionnées au présent article ne sont pas opposables : 1° Aux maîtres contractuels ou agréés remplissant les conditions fixées au troisième alinéa de l'article 1er ; 2° Aux femmes et aux mères de famille"
+    lu_le: 2026-11-29
+  - id: LEGIARTI000006441897
+    article: décret n° 80-7, article 1er
+    en_vigueur: 1981-01-01
+    citation: "ne peuvent être accordés qu'aux maîtres justifiant de quinze années de services énumérés à l'article 4"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006441901
+    article: décret n° 80-7, article 5
+    en_vigueur: 1981-01-01
+    citation: "un avantage de retraite liquidé selon les règles suivies par le régime général pour les assurés âgés de soixante-cinq ans"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006441904
+    article: décret n° 80-7, article 8
+    en_vigueur: 1981-01-01
+    citation: "un avantage complémentaire de retraite liquidé selon les règles suivies par l'institution mentionnée ci-dessus pour les assurés âgés de soixante-cinq ans"
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006441905
+    article: décret n° 80-7, article 8-1
+    en_vigueur: 1981-01-01
+    citation: "Les avantages de retraite fixés aux articles 5 et 8 ci-dessus peuvent faire l'objet d'une réversion, dans les conditions fixées aux articles 8-2 et 8-3 ci-dessous"
+    lu_le: 2026-11-24
+  bornes:
+    liquidation.date_effet: [1985-06-11, 1993-10-12]
+  contenu:
+    parametres:
+      age_ouverture:
+      - {depuis: "1985-06-11", echelle_des_instituteurs: 55, autres: 60}
+      services_requis_ans: 15
+    borne: >-
+      le décret n° 85-586, publié au Journal officiel du 11 juin 1985, ne dit pas sa date
+      d'effet : la fiche le date de sa publication, comme LEGI le décret n° 93-1156 ;
+      l'avantage partant le premier jour du mois qui suit la cessation (article 5), le
+      premier qu'il régit part le 1er juillet 1985
+    beneficiaires: >-
+      ceux de 1981 : le maître contractuel ou agréé à titre définitif qui justifie de
+      quinze années de services de l'article 4, sauf incapacité permanente (article 1er)
+    ouverture: >-
+      soixante ans ; cinquante-cinq ans pour quinze années de services sur l'échelle des
+      instituteurs titulaires, désormais à temps complet ou à temps partiel (loi n° 80-1056,
+      ordonnance n° 82-296), que complètent, comme depuis 1980, les services à temps complet
+      dans les classes du premier degré du privé et ceux d'instituteur titulaire du public
+      que le code des pensions ne retient pas, ceux-ci désormais aussi à temps partiel ; le
+      temps partiel y compte au prorata du temps travaillé ; sans condition d'âge, comme
+      depuis 1981, pour l'incapacité permanente et les femmes et mères de famille du
+      troisième alinéa (article 2)
+    services: >-
+      ceux de l'article 4 de 1981 ; le temps incomplet au prorata, mais en entier, pour
+      l'ouverture du droit, le mi-temps des décrets n° 76-695, 80-552 et 78-252 dans leur
+      rédaction initiale et le temps partiel de la loi n° 80-1056, de l'ordonnance
+      n° 82-296 et du décret n° 82-625 (article 4, dernier alinéa)
+    calcul: celui de la version decret_de_1981, que le décret n° 85-586 ne touche pas (articles 5 et 8)
+    fin_du_service: le taux plein du régime général, comme en 1981 (articles 5 et 8)
+    reversion: celle des articles 8-1 à 8-3, inchangés
+    cumul: celui de l'article 11, inchangé
+    financement: l'État, « intégralement » (articles 7 et 9), comme en 1981
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 29 novembre 2026 : le texte du décret n° 85-586 au fac-similé du Journal officiel
+    du 11 juin 1985, qui ne chiffre rien ; les circulaires Cnav 36/87 et 2015/29, qui le
+    citent sans exemple ; les exemples officiels du dépôt et les 37 fenêtres d'exemples de
+    la base de la Cnav, sans cas du RETREP.
 - id: decret_de_1993
   statut: lue
   nee_de: LEGIARTI000006441898
@@ -296,15 +516,18 @@ versions:
     borne: le décret n° 93-1156, publié au Journal officiel du 12 octobre 1993 et en vigueur ce jour-là (LEGI)
     ouverture: >-
       soixante ans ; cinquante-cinq ans pour quinze années sur l'échelle des instituteurs,
-      à temps complet ou partiel, les services ouvrant droit à l'échelle des professeurs
-      des écoles exceptés ; sans condition d'âge pour l'incapacité permanente, les mères de
-      trois enfants ou d'un enfant invalide à 80 %, et la femme infirme ou dont le conjoint
-      l'est (article 2)
+      à temps complet ou partiel, que complètent, comme depuis 1980, les services à temps
+      complet dans les classes du premier degré du privé, ceux qui ouvrent l'échelle des
+      professeurs des écoles désormais exceptés, et ceux d'instituteur titulaire du public ;
+      sans condition d'âge pour l'incapacité permanente, les mères de trois enfants ou d'un
+      enfant invalide à 80 %, celles qui en ont élevé trois, et la femme infirme ou dont le
+      conjoint l'est (article 2)
     services: >-
       les services de l'article 4, auxquels le décret n° 93-1156 ajoute les périodes
-      d'indemnité de soins aux tuberculeux dans la limite de neuf ans, et le temps partiel
-      compté en entier pour l'ouverture du droit ; révision des avantages déjà liquidés,
-      au plus tôt le 1er décembre 1982 (article 3 du décret n° 93-1156)
+      d'indemnité de soins aux tuberculeux dans la limite de neuf ans ; le temps partiel
+      compté en entier pour l'ouverture du droit, comme depuis le décret n° 85-586 ;
+      révision des avantages déjà liquidés, au plus tôt le 1er décembre 1982 (article 3 du
+      décret n° 93-1156)
     calcul: >-
       celui de la version decret_de_1981 : les règles du régime général pour un assuré de
       soixante-cinq ans, de sa génération (articles 5 et 8) ; en 2004, pour un maître né
@@ -683,9 +906,11 @@ versions:
       - {liquidations_depuis: "2016-01-01", ans: 17, mois: 0}
     borne: >-
       le 1er juillet 2011, où les dispositions « produisent leurs effets » (notice) et où
-      commencent les tableaux des articles 8 et 9 ; le décret paraît au Journal officiel du
-      19 octobre 2011, et ses articles codifiés entrent dans LEGI le 20 ; l'article qui
-      dit cet effet rétroactif n'est pas lu (voir textes_a_relire)
+      commencent les tableaux des articles 8 et 9, l'article 8 valant « pour les
+      liquidations de pension intervenant entre le 1er juillet 2011 et le 1er janvier
+      2016 » ; aucun de ses treize articles ne fixe sa date d'entrée en vigueur (Journal
+      officiel du 19 octobre 2011, texte 29, lu entier le 29 novembre 2026) ; le décret
+      paraît ce jour-là, et ses articles codifiés entrent dans LEGI le 20
     ouverture: >-
       l'âge de L. 161-17-2 avec quinze années de services, que l'article 9 du décret
       n° 2011-1316 écrit génération par génération, quatre mois de plus chacune ; ou, pour
@@ -933,6 +1158,15 @@ sources:
       n° 2012-1023 (6 septembre 2012), sa notice et ses articles, dans l'index JORF de la
       DILA
     date: 2026-11-23
+  - type: jorf
+    reference: >-
+      fac-similés du Journal officiel téléchargés de Légifrance par le propriétaire le
+      29 novembre 2026 : décrets n° 80-7 (10 janvier 1980, p. 63 à 65), n° 81-234 (12 mars
+      1981, p. 760 à 762) et n° 85-586 (11 juin 1985, p. 6427 et 6428), relus sur l'image
+      et transcrits dans
+      data/reference/textes/apportes/ ; décret n° 2011-1316 (19 octobre 2011, texte 29),
+      lu entier dans son PDF
+    date: 2026-11-29
   - type: legifrance
     reference: >-
       arrêté du 24 mars 1987 portant désignation de l'organisme chargé d'effectuer la
@@ -1024,10 +1258,6 @@ sources:
     suivent ceux de la catégorie active des fonctionnaires (décret n° 2012-1023, articles
     1er et 2), que la fiche categorie_active_super_active ne porte pas encore en versions ;
     le renvoi s'y posera quand elle les portera.
-  - >-
-    La date du 1er juillet 2011 : elle se lit dans la notice et dans les tableaux des
-    articles 8 et 9 du décret n° 2011-1316 ; l'article qui la fixe, parmi les articles 1er,
-    7, 11 et 12 que l'index JORF n'a pas rendus, est à lire au fac-similé.
 textes_sans_effet:
 - id: LEGIARTI000022345353
   article: R. 914-122, rédaction du 8 mai 2010
@@ -1141,26 +1371,14 @@ textes_a_rattacher:
   lu_le: 2026-11-24
   change: la retraite pour inaptitude au travail du régime général, ouverte de plein droit au titulaire d'un avantage pour invalidité
 textes_a_relire:
-- reference: décret n° 80-7 du 2 janvier 1980, articles 1er à 12 dans leur rédaction initiale, Journal officiel du 10 janvier 1980
-  question: >-
-    le calcul, la condition de services et l'article 12, que les articles 13 et 14
-    écartent, dans leur rédaction de 1980, que LEGI ne porte pas : la version
-    decret_de_1980 les suppose
-- reference: décret n° 81-234 du 9 mars 1981, Journal officiel du 12 mars 1981
-  question: >-
-    la rédaction de 1981 des articles 2 et 4 du décret n° 80-7, que LEGI ne porte qu'à
-    partir de 1993 ; l'alinéa 3 qu'il ajoute à l'article 2 est-il celui des femmes et des
-    mères de famille, sans condition d'âge ?
-- reference: décret n° 85-586 du 7 juin 1985, que citent les circulaires Cnav 36/87 (annexe 1) et 2015/29, absent des index de la DILA
-  question: >-
-    ce qu'il modifie du décret n° 80-7 ; les rédactions des articles 3, 6, 7 et 10 que LEGI
-    date du 1er septembre 1982 en viennent-elles ?
-- reference: décret n° 2011-1316 du 17 octobre 2011, articles 1er, 7, 11 et 12, Journal officiel du 19 octobre 2011
-  question: >-
-    l'article qui fait produire au décret ses effets au 1er juillet 2011, et les
-    dispositions transitoires
 - reference: arrêtés des 4 avril 1980, 5 janvier 1981 et 30 janvier 1984 (circulaire Cnav 36/87, annexe 1)
-  question: les modalités d'application des articles 5 à 9 du décret n° 80-7, dont la liquidation de l'avantage
+  question: >-
+    les modalités d'application des articles 5 à 9 du décret n° 80-7, dont la liquidation
+    de l'avantage ; l'index du Journal officiel ne garde que l'analyse des deux premiers,
+    que leur numéro complémentaire, introuvable, porterait : la Caisse des dépôts désignée
+    pour liquider et payer (1980), puis l'information des autorités académiques et la
+    transmission d'un dossier de demande d'admission, avec un état des services, à
+    vérifier et compléter (1981) ; le troisième n'est dans aucun index
 historique:
 - >-
   2026-10-04 — née avec l'action 145 : un régime que l'inventaire ne nommait pas,
@@ -1172,6 +1390,17 @@ historique:
   de la caisse du 1er janvier 2005 et le décret n° 2012-1023, en vigueur le 7 septembre
   2012, ont chacun leur version ; les âges de 2011 partent du 1er juillet 2011 ; la
   codification de 2008 ne coupe pas, et six retouches de mots sont déclarées sans effet.
+- >-
+  2026-11-29 — lue aux fac-similés du Journal officiel (action 191) : la version de 1980
+  se lit sur le texte du décret n° 80-7 ; dès 1980, les services à temps complet dans les
+  classes du premier degré du privé et ceux d'instituteur titulaire du public complètent
+  les quinze ans de l'échelle des instituteurs ; les âges de cinquante-cinq et soixante
+  ans valent dès le 1er septembre 1982, où l'article 12 met le titre Ier en application,
+  et non le 1er janvier 1983 ; le décret n° 85-586, publié le 11 juin 1985, a sa version,
+  qui compte le temps partiel ; depuis 1981, les conditions d'âge ne s'opposent ni au
+  maître en incapacité permanente ni à la femme elle-même infirme, que l'exemple de la
+  circulaire Cnav 36/87 ne cite pas ; le décret n° 2011-1316 n'a pas d'article d'entrée en
+  vigueur, et le 1er juillet 2011 se lit à ses articles 8 et 9.
 effet: >-
   Tous les maîtres et documentalistes du privé sous contrat qui partent aux âges des
   enseignants publics : ceux de l'échelle des instituteurs partaient à cinquante-cinq ans
