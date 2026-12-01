@@ -1,0 +1,26 @@
+date: "2026-12-01"
+session: "corrections des Journaux officiels manquants, n° 14 : le minimum vieillesse de 1970 à 1981"
+consulte: >-
+  Les fac-similés du Journal officiel du 27 septembre 1969, du 29 août 1971, du 12 octobre
+  1972, du 19 juillet 1973, du 28 juin 1974, du 2 avril 1975 (p. 3486, à l'image), du
+  27 juin 1976, du 26 novembre 1977, du 11 juillet 1978, du 8 décembre 1979, du 3 juillet
+  1980 et du 1er juillet 1981 : les décrets n° 69-879, 71-705 et 71-706, 72-929 et 72-930,
+  73-691 et 73-692, 74-611 et 74-612, 75-209 et 75-210, 76-559 et 76-560, 77-1291 et
+  77-1292, 78-719 et 78-720, 79-1057 et 79-1058, 80-498 et 80-499, 81-680 et 81-681.
+  L'index JORF, à jour au 30 novembre 2026, pour un rectificatif du décret n° 75-210 :
+  aucun.
+trouve: >-
+  Chaque Journal officiel porte deux décrets du même jour : l'AVTS à l'article 1er du
+  premier (l'article 2 en 1972), l'allocation supplémentaire et les « montants limites
+  annuels » aux articles 1er et 2 du second (2 et 3 en 1972). Les douze lignes 1970-1981
+  de minimum_vieillesse_avant_2007.csv s'y retrouvent toutes, au franc, à la date de la
+  caisse : aucun montant ne bouge, elles passent de haute à certifiee, et quatre dates de
+  l'AVTS (1971, 1972, 1979, 1980) dans pension_minimum_avant_1983.csv. Le décret
+  n° 75-210 imprime « 18 avril 1975 » aux articles 1er et 2, « 1er avril » à l'article 3 ;
+  le 1er avril est retenu, déclaré, sans effet sur la ligne au 31 décembre. Le décret
+  n° 74-611 date son plafond du 1er janvier 1974, le n° 74-612 du 1er juillet : la ligne
+  prend le second. Lectures transcrites dans legislation/avts_lu_au_fac_simile.csv.
+reste: >-
+  La ligne de 1969 : l'allocation de 1 050 F du décret n° 69-60 (JO de janvier 1969), à
+  lire au fac-similé ; les dates d'avant le 31 décembre (1970-01-01, 1971-01-01, 1974-01-01
+  et les autres dates intermédiaires de la caisse), que la table annuelle ne lit pas.

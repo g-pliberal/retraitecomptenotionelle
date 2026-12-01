@@ -30,7 +30,11 @@ CE QUE LES INDEX PORTENT, ÉPOQUE PAR ÉPOQUE.
   de l'index (``THEMATIQUE`` dans ``dila_index.py``) les a laissés au dump. Le
   dump global les porte de 1968 à 1981, et leur titre redit le montant de
   l'allocation, jamais le plafond : aucune ligne ne s'y certifie de plus (lu le
-  13 octobre 2026), et le script s'en tient aux index ;
+  13 octobre 2026). Ces décrets se lisent au fac-similé du Journal officiel :
+  ``data/reference/legislation/avts_lu_au_fac_simile.csv`` porte, de 1970 à
+  1981, chaque montant de l'AVTS, de l'allocation et de son plafond, son décret,
+  son article et sa date (forme ``fac-similé``, correction n° 14 des Journaux
+  officiels manquants) ;
 * **de 1981 à 2003, le texte**, article par article, dans LEGI, et dans le JORF
   depuis 1990 : « Sont portés à 13 470 F par an à compter du 1er janvier 1987 et
   à 13 600 F par an à compter du 1er juillet 1987 : - le montant de l'allocation
@@ -104,6 +108,7 @@ au niveau ``haute``.
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import re
 import sqlite3
@@ -119,6 +124,8 @@ from dila_index import ouvrir_lecture  # noqa: E402
 RACINE = Path(__file__).resolve().parents[2]
 CNAV = RACINE / "data" / "brut" / "cnav_avts.json"
 SORTIE = RACINE / "data" / "brut" / "jorf_avts.json"
+#: Les montants de 1970 à 1981 lus au fac-similé du Journal officiel.
+FAC_SIMILE = RACINE / "data" / "reference" / "legislation" / "avts_lu_au_fac_simile.csv"
 
 FRANCS_PAR_EURO = 6.55957
 #: Écart toléré entre deux montants en euros : le centime, arrondi.
@@ -443,6 +450,19 @@ def seuil_de_r351_9(db: sqlite3.Connection) -> tuple[float | None, list[str]]:
     return montants.pop() / FRANCS_PAR_EURO, lues
 
 
+def enonces_du_fac_simile(chemin: Path = FAC_SIMILE) -> list[Enonce]:
+    """Les montants lus au fac-similé du Journal officiel, que l'index n'a pas :
+    les décrets de l'allocation supplémentaire et leur plafond, de 1970 à 1981
+    (correction n° 14 des Journaux officiels manquants)."""
+    with chemin.open(encoding="utf-8") as fichier:
+        lignes = [ligne for ligne in fichier if not ligne.startswith("#")]
+    return [Enonce(serie=r["serie"], date=r["date"],
+                   euros=round(int(r["francs"]) / FRANCS_PAR_EURO, 6),
+                   ecrit=r["lu"], source=f"fac-similé du JO du {r['jo_du']}, article {r['article']}",
+                   decret=r["decret"], forme="fac-similé", date_de=r["note"])
+            for r in csv.DictReader(lignes)]
+
+
 def _en_vigueur(datees: dict[str, float], serie: str, jour: str) -> str | None:
     """La date du montant de la caisse en vigueur ce jour-là, pour une série."""
     dates = sorted(cle.split("|")[1] for cle in datees if cle.split("|")[0] == serie)
@@ -587,7 +607,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"ÉCHEC   {erreur}", file=sys.stderr)
         return 1
     textes = textes_pertinents(jorf) + textes_pertinents(legi)
-    enonces = enonces_des_textes(textes)
+    enonces = enonces_des_textes(textes) + enonces_du_fac_simile()
     dix_huit_francs, redactions = seuil_de_r351_9(legi)
     resultat = confronter(cnav, enonces)
     certifiees = resultat["certifiees"]

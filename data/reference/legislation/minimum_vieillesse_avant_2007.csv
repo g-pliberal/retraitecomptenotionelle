@@ -48,11 +48,14 @@
 # des « montants limites annuels » —, et passe au niveau `certifiee`. Le
 # montant du ménage y est deux fois celui de chaque allocataire marié en 1982
 # (décret n° 82-560), deux fois le montant unique que l'article fixe de 1983 à
-# 1991, celui des « couples mariés » depuis 1992. Les autres années restent à
-# la caisse : avant 1970, l'index n'a que les titres ; de 1970 à 1981, les
-# notices redisent l'AVTS, rarement le plafond, et les décrets de l'allocation
-# supplémentaire n'y sont pas ; de 2004 à 2006, l'arrêté ne fixe qu'un
-# coefficient. Une ligne n'a qu'un niveau : elle n'est certifiée que si ses
+# 1991, celui des « couples mariés » depuis 1992. De 1970 à 1981, les notices
+# redisent l'AVTS, rarement le plafond, et les décrets de l'allocation
+# supplémentaire ne sont pas dans l'index : leurs montants sont lus au
+# fac-similé du Journal officiel (`avts_lu_au_fac_simile.csv`, correction n° 14
+# des Journaux officiels manquants), et ces lignes sont certifiées de même. Les
+# autres années restent à la caisse : avant 1970, l'index n'a que les titres,
+# et la ligne de 1969 garde l'allocation du décret n° 69-60, non relue ; de
+# 2004 à 2006, l'arrêté ne fixe qu'un coefficient. Une ligne n'a qu'un niveau : elle n'est certifiée que si ses
 # cinq montants le sont.
 #
 # UNE LIGNE PAR ANNÉE, LE MONTANT EN VIGUEUR AU 31 DÉCEMBRE, comme les autres
@@ -88,18 +91,18 @@ annee,avts,supplementaire,supplementaire_menage,plafond,plafond_couple,fiabilite
 1967,213.428624,121.959214,,564.061364,846.092046,haute
 1968,236.295977,144.826566,,609.796069,914.694103,haute
 1969,251.540878,160.071468,,640.285872,960.428809,haute
-1970,266.785780,190.561272,,686.020578,1029.030866,haute
-1971,282.030682,236.295977,,747.000184,1120.500277,haute
-1972,320.142936,365.877641,,914.694103,1372.041155,haute
-1973,343.010289,388.744994,,929.939005,1463.510565,haute
-1974,457.347052,503.081757,,1097.632924,1920.857617,haute
-1975,533.571560,579.306266,,1250.081941,2225.755652,haute
-1976,609.796069,686.020578,,1433.020762,2591.633293,haute
-1977,800.357340,876.581849,,1814.143305,3353.878379,haute
-1978,884.204300,945.183907,,1966.592322,3658.776414,haute
-1979,1128.122728,1097.632924,,2362.959767,4451.511303,haute
-1980,1204.347236,1173.857433,,2515.408784,4756.409338,haute
-1981,1433.020762,1676.939190,,3247.164067,6219.919903,haute
+1970,266.785780,190.561272,,686.020578,1029.030866,certifiee
+1971,282.030682,236.295977,,747.000184,1120.500277,certifiee
+1972,320.142936,365.877641,,914.694103,1372.041155,certifiee
+1973,343.010289,388.744994,,929.939005,1463.510565,certifiee
+1974,457.347052,503.081757,,1097.632924,1920.857617,certifiee
+1975,533.571560,579.306266,,1250.081941,2225.755652,certifiee
+1976,609.796069,686.020578,,1433.020762,2591.633293,certifiee
+1977,800.357340,876.581849,,1814.143305,3353.878379,certifiee
+1978,884.204300,945.183907,,1966.592322,3658.776414,certifiee
+1979,1128.122728,1097.632924,,2362.959767,4451.511303,certifiee
+1980,1204.347236,1173.857433,,2515.408784,4756.409338,certifiee
+1981,1433.020762,1676.939190,,3247.164067,6219.919903,certifiee
 1982,1661.694288,2225.755652,3872.205038,4024.654055,7195.593614,certifiee
 1983,1791.275953,2410.218963,4820.437925,4338.699031,7694.101900,certifiee
 1984,1862.926991,2506.261843,5012.523687,4506.392950,7973.083602,certifiee
