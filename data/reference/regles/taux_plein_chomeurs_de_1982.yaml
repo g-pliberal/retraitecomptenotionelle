@@ -1,0 +1,278 @@
+schema_version: 1
+id: taux_plein_chomeurs_de_1982
+intitule: >-
+  Du 1er juillet 1982 au 31 mars 1983, l'assuré d'au moins soixante ans, inscrit comme
+  demandeur d'emploi au 1er février 1982 et en chômage à la date d'effet de sa pension,
+  qui réunit quarante trimestres d'assurance au régime général, ou dans ce régime et
+  d'autres régimes obligatoires de base, a le taux de soixante-cinq ans au régime général
+  et chez les salariés agricoles, comme l'inapte, sans avoir à en remplir les conditions ;
+  la règle du 1er avril 1983, qui donne le taux plein à soixante ans pour cent cinquante
+  trimestres, lui succède.
+domaine: decote_surcote
+regimes: [regime_general, msa_salaries]
+etape: liquider_chaque_regime
+face: droit
+etat: approchee
+lit:
+- >-
+  les périodes de chômage que la carrière déclare, indemnisé ou non, avec leurs dates
+  (périodes d'interruption de la chronologie)
+- la durée d'assurance tous régimes
+- l'âge à la date d'effet de la pension
+- liquidation.date_effet
+ecrit:
+- >-
+  le taux de soixante-cinq ans, sans décote, que « liquider chaque régime » applique au
+  régime général et aux salariés agricoles
+dates_qui_decident:
+- liquidation.date_effet
+# Les versions forment un partage de la date d'effet de la pension (§ 4.1). Le
+# moteur (droit/categories.js, `tauxPleinParCategorie`, `remplit`) lit : `existe` ;
+# `regimes` ; `trimestres`, la durée tous régimes à réunir ; `chomage`, le jour où
+# l'assuré doit être inscrit et les motifs d'interruption qui disent le chômage ;
+# `age`, l'âge dès lequel le taux se sert.
+versions:
+- id: avant_le_1er_juillet_1982
+  statut: lue
+  textes:
+  - id: LEGIARTI000006275868
+    article: ordonnance n° 82-270 du 26 mars 1982, article 9
+    publie_le: 1982-03-28
+    citation: >-
+      « En outre, à compter du 1er juillet 1982 et jusqu'au 1er avril 1983, les assurés,
+      âgés d'au moins soixante ans et inscrits comme demandeur d'emploi à la date du 1er
+      février 1982, peuvent bénéficier des dispositions de l'article L. 332 b du code de
+      la sécurité sociale »
+    lu_le: 2026-12-01
+  nee_de: LEGIARTI000006275868
+  bornes:
+    liquidation.date_effet: [null, 1982-07-01]
+  contenu:
+    droit: >-
+      aucun taux propre aux chômeurs : la mesure ne vaut qu'« à compter du 1er juillet
+      1982 »
+    parametres:
+      existe: false
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 1er décembre 2026, dans les circulaires de la Cnav n° 35/82 et 22/83 et dans les
+    exemples officiels du dépôt (tests/temoins/exemples_officiels.yaml), dont aucun ne
+    porte de chômage de 1980 à 1984 : rien ne chiffre la pension d'un chômeur parti avant
+    le 1er juillet 1982
+- id: ordonnance_du_26_mars_1982
+  statut: lue
+  textes:
+  - id: LEGIARTI000006275868
+    article: ordonnance n° 82-270 du 26 mars 1982, article 9
+    publie_le: 1982-03-28
+    citation: >-
+      « En outre, à compter du 1er juillet 1982 et jusqu'au 1er avril 1983, les assurés,
+      âgés d'au moins soixante ans et inscrits comme demandeur d'emploi à la date du 1er
+      février 1982, peuvent bénéficier des dispositions de l'article L. 332 b du code de
+      la sécurité sociale sans avoir à satisfaire aux conditions posées par l'article
+      L. 333, dès lors qu'ils justifient, dans le régime général ou dans ce régime et un
+      ou plusieurs autres régimes obligatoires de base, d'une durée d'assurance au moins
+      égale à quarante trimestres. »
+    lu_le: 2026-12-01
+  - id: LEGIARTI000006763436
+    article: décret n° 82-628 du 21 juillet 1982, article 14
+    publie_le: 1982-07-23
+    citation: >-
+      « Les dispositions du troisième alinéa de l'article 9 de l'ordonnance n° 82-270 du
+      26 mars 1982 s'appliquent aux assurés qui sont en situation de chômage constaté à
+      la date d'entrée en jouissance de leur pension et qui étaient inscrits comme
+      demandeur d'emploi à la date du 1er février 1982. »
+    lu_le: 2026-12-01
+  - id: LEGIARTI000006272103
+    article: décret n° 82-1054 du 13 décembre 1982, article 2
+    publie_le: 1982-12-15
+    citation: >-
+      « En outre, à compter du 1er juillet 1982 et jusqu'au 1er avril 1983, les assurés
+      âgés d'au moins soixante ans et inscrits comme demandeurs d'emploi à la date du 1er
+      février 1982 peuvent bénéficier des dispositions de l'article 1er bis, paragraphe
+      2 b du décret n° 51-727 du 6 juin 1951 sans avoir à satisfaire aux conditions
+      posées par l'article L. 333 du code à la sécurité sociale, dès lors qu'il
+      justifient, dans le régime des assurances sociales agricoles ou dans ce régime et
+      un ou plusieurs autres régimes obligatoires de base, d'une durée d'assurance au
+      moins égale à quarante trimestres. »
+    lu_le: 2026-12-01
+  - id: LEGIARTI000006763090
+    article: décret n° 82-1054 du 13 décembre 1982, article 12
+    publie_le: 1982-12-15
+    citation: >-
+      « Les dispositions du troisième alinéa de l'article 2 du présent décret s'appliquent
+      aux assurés qui sont en situation de chômage constaté à la date d'entrée en
+      jouissance de leur pension et qui étaient inscrits comme demandeur d'emploi à la date
+      du 1er février 1982. »
+    lu_le: 2026-12-01
+  - id: LEGIARTI000006763437
+    article: décret n° 82-628 du 21 juillet 1982, article 15
+    publie_le: 1982-07-23
+    citation: >-
+      « Les allocations aux travailleurs privés d'emploi visées aux articles L. 322-4,
+      L. 351-5, L. 351-6, L. 351-6-1, L. 351-6-2, L. 351-16 et L. 351-17 du code du travail
+      ne peuvent se cumuler avec les avantages de vieillesse versés en application des
+      dispositions de l'article 9, troisième alinéa, de l'ordonnance n° 82-270 du 26 mars
+      1982, au-delà des deux mois suivant l'entrée en jouissance desdits avantages de
+      vieillesse. »
+    lu_le: 2026-12-01
+  nee_de: LEGIARTI000006275868
+  bornes:
+    liquidation.date_effet: [1982-07-01, 1983-04-01]
+  contenu:
+    droit: >-
+      l'assuré de soixante ans, inscrit comme demandeur d'emploi au 1er février 1982 et
+      « en situation de chômage constaté à la date d'entrée en jouissance de [sa]
+      pension », qui réunit quarante trimestres d'assurance, a la pension de l'inapte au
+      travail de L. 332 b, au taux de soixante-cinq ans, sans que la caisse le reconnaisse
+      inapte (ordonnance n° 82-270, article 9 ; décret n° 82-628, article 14) ; les
+      salariés agricoles de même (décret n° 82-1054, articles 2 et 12)
+    beneficiaire: >-
+      le chômeur de soixante ans, inscrit comme demandeur d'emploi au 1er février 1982 et
+      chômeur à la date d'effet, de quarante trimestres d'assurance
+    parametres:
+      existe: true
+      regimes: [regime_general, msa_salaries]
+      trimestres: 40
+      chomage:
+        inscrit_le: "1982-02-01"
+        motifs: [chomage_indemnise, chomage_solidarite, chomage_non_indemnise]
+      age: 60
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 1er décembre 2026, dans la base de législation de la Cnav, ses circulaires de 1982
+    et 1983 que le dépôt cite (35/82, 22/83) : aucune ne chiffre la pension d'un chômeur
+    de 1982 ; aucun des exemples officiels du dépôt (tests/temoins/exemples_officiels.yaml)
+    ne prend effet entre le 1er juillet 1982 et le 31 mars 1983
+- id: sans_objet_depuis_1983
+  statut: lue
+  textes:
+  - id: LEGIARTI000006275868
+    article: ordonnance n° 82-270 du 26 mars 1982, article 9
+    publie_le: 1982-03-28
+    citation: >-
+      « Les dispositions de la présente ordonnance entreront en vigueur le 1er avril
+      1983. [...] En outre, à compter du 1er juillet 1982 et jusqu'au 1er avril 1983, les
+      assurés [...] peuvent bénéficier des dispositions de l'article L. 332 b »
+    lu_le: 2026-12-01
+  nee_de: LEGIARTI000006275868
+  bornes:
+    liquidation.date_effet: [1983-04-01, null]
+  contenu:
+    droit: >-
+      la mesure s'éteint quand l'ordonnance entre en vigueur : le taux plein se sert
+      à soixante ans pour cent cinquante trimestres, à soixante-cinq ans sans condition
+      de durée, et à l'inapte reconnu
+    parametres:
+      existe: false
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 1er décembre 2026, dans les circulaires de la Cnav n° 35/82, sur la validation
+    des périodes de chômage d'avant 1980, sans exemple de calcul, et 22/83, dont les
+    exemples suivent la règle du 1er avril 1983 sans porter de chômeur, et dans les
+    exemples officiels du dépôt (tests/temoins/exemples_officiels.yaml), dont aucun ne
+    porte de chômage de 1980 à 1984 : rien ne chiffre la pension d'un chômeur inscrit
+    au 1er février 1982 et parti depuis le 1er avril 1983
+approximations:
+- version: [ordonnance_du_26_mars_1982]
+  ecart: >-
+    L'inscription comme demandeur d'emploi au 1er février 1982 et le chômage à la date
+    d'effet se lisent aux périodes de chômage que la carrière déclare : une période de
+    chômage, indemnisé ou non, qui couvre le 1er février 1982, et une qui court jusqu'à
+    la date d'effet. Le relevé les date à l'année : une ligne de chômage en 1982 les
+    couvre l'une et l'autre pour une pension de 1982 ; pour celle du 1er février ou du
+    1er mars 1983, il faut encore une ligne de chômage en 1983, que le relevé ne porte
+    pas toujours quand ce mois de chômage n'a validé aucun trimestre.
+  effet: >-
+    non mesuré ; le chômeur parti le 1er février ou le 1er mars 1983 sans ligne de
+    chômage en 1983 garde le taux de son âge
+- version: [ordonnance_du_26_mars_1982]
+  ecart: >-
+    La préretraite du Fonds national de l'emploi n'en est pas : le modèle ne tient pour
+    inscrits comme demandeurs d'emploi que les chômeurs, indemnisés ou non. L'article 15
+    du décret n° 82-628 interdit pourtant, au-delà de deux mois, le cumul de cette
+    pension avec les allocations de l'article L. 322-4 du code du travail, celles du
+    Fonds, comme avec celles du chômage : il envisage que leurs bénéficiaires y entrent,
+    sans dire qu'ils sont inscrits.
+  effet: >-
+    non mesuré ; le préretraité du Fonds national de l'emploi garde le taux de son âge
+- version: [ordonnance_du_26_mars_1982]
+  ecart: >-
+    Le décret n° 82-628, article 14, ouvre aussi à ces assurés les dispositions des
+    articles L. 343, L. 345, L. 356, L. 676 et L. 685 du code de la sécurité sociale de
+    l'époque, « dans les conditions prévues pour les assurés reconnus inaptes au
+    travail ». Le modèle leur sert le minimum de pension de L. 345, que la pension au
+    taux de soixante-cinq ans porte avant le 1er avril 1983 (fiche
+    minimum_contributif) ; il ne leur sert ni l'allocation supplémentaire du Fonds
+    national de solidarité dès soixante ans (L. 685), qu'il ne sert ainsi qu'à l'inapte
+    et à l'ancien invalide (fiche minimum_vieillesse), ni la majoration pour tierce
+    personne (L. 356) ; il n'a pas lu ce que L. 343 et L. 676 leur ouvrent.
+  effet: non mesuré
+- version: [ordonnance_du_26_mars_1982]
+  ecart: >-
+    L'Arrco et l'Agirc gardent leur coefficient d'anticipation, faute d'un texte ou d'une
+    circulaire lus qui les en exonèrent. L'Ircantec, elle, les en exonère : « b) A
+    compter du 1er juillet 1982, aux anciens agents remplissant les conditions fixées par
+    l'article 9, alinéa 3, de l'ordonnance du 26 mars 1982 susvisée » (arrêté du 30
+    décembre 1970, article 16, 6°, rédaction de l'arrêté du 26 juillet 1983 ; fiche
+    coefficient_anticipation_ircantec), ce que le modèle suit.
+  effet: non mesuré
+sources:
+  lu_le: 2026-12-01
+  prochaine_relecture: 2027-06-30
+  a_relire:
+  - >-
+    La circulaire par laquelle la Cnav a appliqué le décret n° 82-628 à l'été 1982, que
+    sa base ne sert pas parmi les références du dépôt : ce qu'elle tenait pour
+    l'inscription du 1er février 1982 et pour le chômage à la date d'effet, et si le
+    1er avril 1983 était compris.
+  - >-
+    Le Journal officiel du 28 mars 1982, pages 951 à 953, que le dossier des fac-similés
+    du projet n'a pas reçu (plein) : l'article 9 n'y est lu que dans l'index LEGI.
+  - >-
+    Ce que l'Arrco et l'Agirc ont fait de ces chômeurs en 1982 : une délibération qui
+    les servirait sans coefficient d'anticipation, comme l'inapte et comme l'Ircantec,
+    que le modèle ne connaît pas.
+  - >-
+    Le préretraité du Fonds national de l'emploi était-il inscrit comme demandeur
+    d'emploi, et la caisse lui servait-elle cette pension ? L'article 15 du décret
+    n° 82-628 le laisse ouvert.
+  - >-
+    Ce que les articles L. 343 et L. 676 du code de la sécurité sociale de l'époque
+    ouvrent à l'inapte, et donc à ces chômeurs (décret n° 82-628, article 14).
+  - >-
+    Si les régimes alignés des artisans et des commerçants servaient la mesure à leurs
+    assurés : les textes lus ne la donnent qu'au régime général et aux salariés
+    agricoles, et le modèle de même.
+  lectures:
+  - type: legifrance
+    reference: >-
+      ordonnance n° 82-270 du 26 mars 1982, article 9 (LEGIARTI000006275868) ; décret
+      n° 82-628 du 21 juillet 1982, articles 14 et 15 (LEGIARTI000006763436,
+      LEGIARTI000006763437) ; décret n° 82-1054 du 13 décembre 1982, articles 2 et 12
+      (LEGIARTI000006272103, LEGIARTI000006763090) ; index LEGI à jour du 30 novembre
+      2026, lus le 1er décembre 2026. Le fac-similé du Journal officiel du 28 mars 1982
+      n'est pas dans le dossier du projet
+    date: 1982-03-28
+code:
+  javascript: >-
+    moteur/js/droit/categories.js : tauxPleinParCategorie, remplit,
+    chomeurAuxDatesDeLaVersion ; moteur/js/droit/liquider.js : liquiderChaqueRegime,
+    abattementPoints
+  parametres: >-
+    contenu.parametres de chaque version : existe, regimes, trimestres, chomage, age
+  tests: [tests/test_chomeurs_de_1982.py]
+  moteur: >-
+    Le paquet du site porte ses versions.
+historique:
+- >-
+  2026-12-01 — écrite à la correction n° 16 des lectures du Journal officiel (action
+  191), sur la lecture de l'ordonnance n° 82-270 de l'audit des JO manquants : le
+  modèle servait au chômeur de 1982 le taux de son âge. Né le 15 octobre 1921, 120
+  trimestres, chômeur inscrit en janvier 1982, salaire annuel moyen de 40 000 F,
+  pension du 1er novembre 1982 : 16 000 F par an au régime général au lieu de 9 600 F.
+effet: >-
+  Le chômeur de soixante à soixante-cinq ans, inscrit comme demandeur d'emploi au 1er
+  février 1982, parti du 1er juillet 1982 au 1er mars 1983 avec quarante trimestres au
+  moins : le taux de soixante-cinq ans au lieu de la pension minorée de l'âge, portée
+  s'il y a lieu au minimum de pension, et l'Ircantec sans coefficient.

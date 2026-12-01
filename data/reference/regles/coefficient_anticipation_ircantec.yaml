@@ -332,7 +332,9 @@ versions:
       sur la durée d'assurance tous régimes de base, que l'article 13 du décret n° 82-628
       admet (« dans le régime général ou dans ce régime et un ou plusieurs autres régimes
       de base obligatoires »), à l'agent dont la dernière ligne de carrière est un emploi
-      à l'Ircantec ; ni le 6° b), ni la cessation anticipée d'activité (approximations)
+      à l'Ircantec ; le 6° b) depuis le 1er décembre 2026, à l'ancien agent que la fiche
+      taux_plein_chomeurs_de_1982 met au taux plein du régime général, par les périodes
+      de chômage de sa carrière ; non la cessation anticipée d'activité (approximations)
   exemples: aucun trouvé
 - id: structure_financiere_1983
   statut: lue
@@ -674,23 +676,18 @@ approximations:
     femmes_de_la_loi_de_1977, ordonnance_du_26_mars_1982, structure_financiere_1983,
     escalier_au_trimestre_1983, retraite_anticipee_2004]
   textes: >-
-    article 16 : le licenciement dans l'intérêt du service, de 1971 au 1er juillet 2011 ;
-    les anciens agents de l'article 9, alinéa 3, de l'ordonnance du 26 mars 1982 (6° b) —
-    « âgés d'au moins soixante ans et inscrits comme demandeur d'emploi à la date du
-    1er février 1982 », « à compter du 1er juillet 1982 et jusqu'au 1er avril 1983 », et
-    « en situation de chômage constaté à la date d'entrée en jouissance de leur pension »
-    (décret n° 82-628, article 14) —, et
-    la cessation anticipée d'activité, depuis le 1er juillet 1982
+    article 16 : le licenciement dans l'intérêt du service, de 1971 au 1er juillet 2011,
+    et la cessation anticipée d'activité, depuis le 1er juillet 1982
   ecart: >-
     le modèle ne connaît ni l'agent licencié dans l'intérêt du service entre soixante-trois
-    et soixante-cinq ans, ni l'ancien agent inscrit comme demandeur d'emploi au 1er février
-    1982 — ses lignes de carrière sont annuelles, et ne datent pas une inscription au
-    mois —, ni l'agent en cessation anticipée d'activité : il les abat. Depuis le
-    5 novembre 2026, il sert la femme de la loi de 1977 (5°) et l'agent de soixante-trois
-    ans et de cent cinquante trimestres (6° a)
+    et soixante-cinq ans, ni l'agent en cessation anticipée d'activité : il les abat.
+    Depuis le 5 novembre 2026, il sert la femme de la loi de 1977 (5°) et l'agent de
+    soixante-trois ans et de cent cinquante trimestres (6° a) ; depuis le 1er décembre
+    2026, l'ancien agent inscrit comme demandeur d'emploi au 1er février 1982 (6° b), que
+    la fiche taux_plein_chomeurs_de_1982 lit aux périodes de chômage de sa carrière, à
+    l'année dans un relevé (approximations de cette fiche)
   effet: >-
-    jusqu'à 22 points de coefficient de moins ; non mesuré. L'ancien agent du 6° b) : de
-    soixante à soixante-quatre ans, de juillet 1982 à mars 1983, 0,78 à 0,96 au lieu de un
+    jusqu'à 22 points de coefficient de moins ; non mesuré
 - version: [ordonnance_du_26_mars_1982, structure_financiere_1983, escalier_au_trimestre_1983]
   textes: >-
     article 16, 6° a), rédactions du 31 août 1983 et du 2 octobre 1990 : « aux agents visés

@@ -488,7 +488,15 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   prisonnier de guerre selon ses mois de captivité et de services ont le taux
   plein sans la durée requise, au régime général et chez les salariés
   agricoles, aux artisans et aux commerçants pour le premier et le dernier, et
-  leurs complémentaires sans coefficient (fiches `taux_plein_*`). Le parent de
+  leurs complémentaires sans coefficient (fiches `taux_plein_*`). Le chômeur
+  inscrit comme demandeur d'emploi au 1er février 1982 et chômeur à la date
+  d'effet, qui part du 1er juillet 1982 au 1er mars 1983, à soixante ans au
+  moins et avec quarante trimestres, a le taux de soixante-cinq ans au régime
+  général et chez les salariés agricoles, et l'Ircantec sans coefficient, sans
+  rien déclarer d'autre que ses périodes de chômage, qu'un relevé date à
+  l'année ; l'Agirc et l'Arrco gardent leur coefficient, faute d'un texte lu
+  qui l'en exonère, et la préretraite du Fonds national de l'emploi n'en est
+  pas (fiche `taux_plein_chomeurs_de_1982`). Le parent de
   trois enfants né de juillet 1951 à décembre 1955 qui a cessé ou réduit son
   activité après une naissance que la saisie dit a l'âge du taux plein à
   soixante-cinq ans, d'où se compte aussi sa décote, au régime général, chez
