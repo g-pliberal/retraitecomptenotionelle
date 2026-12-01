@@ -16,13 +16,15 @@ from pathlib import Path
 
 import pytest
 
+from retraite_notionnelle.types_du_pont.carriere import Metier
 from retraite_notionnelle.web.site import ErreurSite
 
-from facade import Simulateur, categories
+from facade import Carriere, Simulateur, categories, commun
 
 from outils_pont import refus_de_la_saisie, saisie_du_portage
 
 RACINE = Path(__file__).resolve().parents[1]
+FRANCS_PAR_EURO = 6.55957
 
 
 @pytest.fixture(scope="module")
@@ -161,6 +163,149 @@ def test_le_travailleur_manuel_de_1978(simulateur):
     assert "taux 25.000%" in sans.detail
     assert "taux 50.000%" in avec.detail
     assert "taux 25.000%" in ouvrier.detail
+
+
+# -- quarante et un ans dès le décret du 22 juillet 1977 --------------------------
+
+def test_la_duree_des_travailleurs_manuels_passe_a_quarante_et_un_ans_en_juillet_1977(
+        simulateur):
+    """Décret n° 77-844 du 22 juillet 1977 (JO du 27 juillet 1977, p. 3932),
+    article 1er : « A l'article 70-2 du décret du 29 décembre 1945 susvisé, les
+    mots : « quarante-deux ans d'assurance » sont remplacés par les mots :
+    « quarante et un ans d'assurance » », sans date propre. Le décret n° 76-404
+    (JO du 12 mai 1976, p. 2832) avait écrit quarante-deux ans, et : « pour les
+    pensions prenant effet avant le 1er juillet 1977, la durée d'assurance
+    prévue au a est portée à quarante-trois ans ». Soit, en trimestres, 43 × 4 =
+    172, 42 × 4 = 168, 41 × 4 = 164. Le décret n° 78-318 (JO du 16 mars 1978,
+    p. 1106) ne change, au a de l'article 70-2, que l'alinéa de L. 332 qu'il
+    vise : rien ne bouge le 16 mars 1978, où le modèle plaçait les quarante et
+    un ans."""
+    attendus = {
+        "1977-06-01": 172,  # la dernière pension « prenant effet avant le 1er juillet 1977 »
+        "1977-07-01": 168,  # le décret n° 76-404, seul en vigueur ce jour-là
+        "1977-07-26": 168,  # la veille de la publication du décret n° 77-844
+        "1977-07-27": 164,  # le jour où il paraît, où les fiches datent un texte sans date
+        "1977-08-01": 164,  # la première pension qui prend effet après lui
+        "1978-01-01": 164,
+        "1978-03-01": 164,
+        "1978-03-15": 164,  # la veille du décret n° 78-318 comme son jour
+        "1978-03-16": 164,
+        "1983-03-01": 164,  # la dernière avant l'ordonnance n° 82-270
+    }
+    manuels = categories.FICHE_DES_TRAVAILLEURS_MANUELS
+    lus = {date: _regle(simulateur, manuels, date)["trimestres"] for date in attendus}
+    assert lus == attendus
+
+
+def _a_soixante_ans(simulateur, naissance: int, mois: int, debut: float, niveau: float = 1.0,
+                    travail: str | None = "penible",
+                    affiliation: str = "salarie_prive_non_cadre"):
+    """L'assuré né le 15 du mois, au travail à l'âge ``debut``, qui part à
+    soixante ans, le 1er du mois suivant : la date d'effet de sa pension, le
+    résultat et ses pensions par régime."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=naissance, mois_naissance=mois, jour_naissance=15, sexe="H",
+        metiers=[Metier(affiliation=affiliation, age_debut=debut, niveau_salaire=niveau)],
+        age_liquidation=60.0, macro=simulateur.macro,
+        invalidite={"travail_manuel": travail} if travail else None)
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    return (commun.date_d_effet(carriere), resultat,
+            {p.regime: p for p in resultat.pensions_par_regime})
+
+
+def test_le_travailleur_manuel_de_quarante_et_un_ans_a_le_taux_plein_en_janvier_1978(
+        simulateur):
+    """L'exemple tiré de la lecture du Journal officiel. Né le 15 décembre 1917,
+    au travail à dix-neuf ans : quarante et une années civiles entières, de
+    1937 à 1977, soit 164 trimestres ; soixante ans, pension du 1er janvier
+    1978 ; salaire annuel moyen de 30 000 F. Le décret n° 77-844 lui donne
+    depuis l'été 1977 « le taux normalement applicable à soixante-cinq ans »,
+    50 %, pour la durée entière de l'époque (150 trimestres sur 150) :
+
+        30 000 F × 50 % × 150/150 = 15 000 F par an (2 286,74 €).
+
+    Sans le travail pénible, il a le taux de soixante ans, 25 % : 7 500 F
+    (1 143,37 €). Le modèle, qui tenait les quarante-deux ans jusqu'au 16 mars
+    1978, servait 7 500 F à l'un comme à l'autre.
+
+    Le salaire annuel moyen est proportionnel au niveau de salaire tant que le
+    salaire reste sous le plafond : le niveau se règle sur l'assuré sans titre,
+    servi à 25 %."""
+    _, _, etalon = _a_soixante_ans(simulateur, 1917, 12, 19.0, niveau=0.5, travail=None)
+    moyen = etalon["regime_general"].montant / 0.25
+    niveau = 0.5 * (30_000 / FRANCS_PAR_EURO) / moyen
+
+    effet, sans_titre, pensions = _a_soixante_ans(simulateur, 1917, 12, 19.0, niveau, None)
+    assert (effet, sans_titre.trimestres_valides) == ("1978-01-01", 164)
+    assert sans_titre.taux_liquidation == pytest.approx(0.25)
+    assert pensions["regime_general"].montant == pytest.approx(7_500 / FRANCS_PAR_EURO)
+
+    effet, manuel, pensions = _a_soixante_ans(simulateur, 1917, 12, 19.0, niveau)
+    assert (effet, manuel.trimestres_valides) == ("1978-01-01", 164)
+    assert manuel.taux_liquidation == pytest.approx(0.50)
+    assert pensions["regime_general"].montant == pytest.approx(15_000 / FRANCS_PAR_EURO)
+
+
+@pytest.mark.parametrize("affiliation, regime", [
+    ("salarie_prive_non_cadre", "regime_general"),
+    # Article 2 du décret : les mêmes mots au a de l'article 55-2 du décret
+    # n° 50-1225 du 21 septembre 1950, pour les salariés agricoles.
+    ("salarie_agricole", "msa_salaries"),
+])
+def test_les_quarante_et_un_ans_valent_pour_la_pension_d_aout_1977(
+        simulateur, affiliation, regime):
+    """164 trimestres à soixante ans, un travail pénible. La pension du 1er
+    juillet 1977 relève du décret n° 76-404 tel qu'il est alors en vigueur,
+    quarante-deux ans : le taux de soixante ans, 25 %. Celle du 1er août 1977,
+    la première à prendre effet après la publication du décret n° 77-844 le
+    27 juillet, a le taux de soixante-cinq ans, 50 % : le double de celle de
+    l'assuré sans titre, à salaire annuel moyen égal. Le modèle servait 25 %
+    jusqu'aux pensions de mars 1978.
+
+    L'assuré est à mi-salaire : au salaire moyen, sa pension à 50 % passerait
+    le maximum des pensions, la moitié du plafond (43 320 F en 1977, soit
+    21 660 F), qui la retiendrait sous le double."""
+    effet, juillet, pensions = _a_soixante_ans(simulateur, 1917, 6, 19.0, niveau=0.5,
+                                               affiliation=affiliation)
+    assert (effet, juillet.trimestres_valides) == ("1977-07-01", 164)
+    assert juillet.taux_liquidation == pytest.approx(0.25)
+    assert "taux 25.000%" in pensions[regime].detail
+
+    effet, aout, pensions = _a_soixante_ans(simulateur, 1917, 7, 19.0, niveau=0.5,
+                                            affiliation=affiliation)
+    assert (effet, aout.trimestres_valides) == ("1977-08-01", 164)
+    assert aout.taux_liquidation == pytest.approx(0.50)
+    assert "taux 50.000%" in pensions[regime].detail
+    _, _, sans_titre = _a_soixante_ans(simulateur, 1917, 7, 19.0, niveau=0.5, travail=None,
+                                       affiliation=affiliation)
+    assert "taux 25.000%" in sans_titre[regime].detail
+    assert pensions[regime].montant == pytest.approx(2 * sans_titre[regime].montant)
+
+
+def test_les_quarante_et_un_ans_ne_changent_rien_d_autre(simulateur):
+    """Ce que le décret n° 77-844 ne touche pas. La pension de juin 1977
+    « prenant effet avant le 1er juillet 1977 » : quarante-trois ans, 172
+    trimestres. En janvier 1978 : quarante ans d'assurance, 160 trimestres, ne
+    font pas les quarante et un ; le travail manuel ouvrier est celui des mères
+    de famille (article 70-2, b, et 70-4), non celui de l'article 70-3 ;
+    l'artisan n'est d'aucun des deux régimes que l'article nomme, « le régime
+    général ou […] ce régime et celui des salariés agricoles ». Tous gardent le
+    taux de soixante ans, 25 %."""
+    effet, juin, _ = _a_soixante_ans(simulateur, 1917, 5, 18.5)
+    assert effet == "1977-06-01" and 164 <= juin.trimestres_valides < 172
+    assert juin.taux_liquidation == pytest.approx(0.25)
+
+    effet, quarante_ans, _ = _a_soixante_ans(simulateur, 1917, 12, 20.0)
+    assert (effet, quarante_ans.trimestres_valides) == ("1978-01-01", 160)
+    assert quarante_ans.taux_liquidation == pytest.approx(0.25)
+
+    _, ouvrier, _ = _a_soixante_ans(simulateur, 1917, 12, 19.0, travail="ouvrier")
+    assert ouvrier.taux_liquidation == pytest.approx(0.25)
+
+    effet, artisan, pensions = _a_soixante_ans(simulateur, 1917, 12, 19.0,
+                                               affiliation="artisan")
+    assert (effet, artisan.trimestres_valides) == ("1978-01-01", 164)
+    assert "taux 25.000%" in pensions["cancava"].detail
 
 
 # -- la saisie ------------------------------------------------------------------

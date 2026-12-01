@@ -30,15 +30,15 @@ LISTE = outils.RACINE / "tests" / "cliquets_du_droit_date" / "constantes.yaml"
 #: ligne (`docs/feuille_de_route/191/2026-11-23-separation-des-axes-etape-6.md`).
 VALEURS_DE_REPLI = 370
 #: Les renvois, en séries, qui ne citent pas le texte qui les fait.
-RENVOIS_SANS_TEXTE = 277
+RENVOIS_SANS_TEXTE = 275
 #: Les copies d'avant réforme encore dans le dépôt.
 COPIES_D_AVANT_REFORME = ()
 #: Les versions que le moteur lit, sans leurs deux preuves ni ce qui manque.
-VERSIONS_SANS_PREUVES = 237
+VERSIONS_SANS_PREUVES = 234
 #: Parmi les versions ``lue`` que le moteur lit, celles dont un texte au
 #: moins n'a ni date de lecture ni citation : la première preuve y est une
 #: déclaration que rien ne trace.
-VERSIONS_LUES_SANS_TRACE = 153
+VERSIONS_LUES_SANS_TRACE = 150
 #: Les constantes du moteur qui sont du droit à migrer, datées ou non, et
 #: celles d'entre elles dont la fiche reste à désigner.
 CONSTANTES_A_MIGRER = 166

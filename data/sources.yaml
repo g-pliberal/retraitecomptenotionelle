@@ -5568,11 +5568,14 @@ institutions:
           vigueur au 31 décembre 1997 » : L. 721-6 et D. 721-6 à D. 721-11 du
           code de 1985, que le décret n° 2006-1325 (art. 2) adapte, et le
           maximum de la pension que des arrêtés fixent chaque année de 1979 à
-          1997, lus le 3 octobre 2026 dans les index LEGI et JORF
+          1997, lus le 3 octobre 2026 dans les index LEGI et JORF, celui de
+          1982 le 1er décembre 2026 au fac-similé du Journal officiel
           (`legislation/cultes_maximum_pension.csv`, fiche
           `cultes_fractions_de_pension`) ; et les cotisations de ces années,
           deux montants par assuré que les mêmes arrêtés fixent, lus le
-          14 octobre 2026 (`legislation/cultes_cotisations_forfaitaires.csv`).
+          14 octobre 2026, celles de 1982 et la solidarité de 1979 le
+          1er décembre au fac-similé
+          (`legislation/cultes_cotisations_forfaitaires.csv`).
 
       - id: dila_legi_rci
         titre: >-

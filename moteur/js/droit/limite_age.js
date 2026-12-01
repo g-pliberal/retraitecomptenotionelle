@@ -30,7 +30,7 @@
 
 import { DateMois } from "../calendrier.js";
 import { applicable } from "../versions.js";
-import { periodeDeLiquidation } from "./commun.js";
+import { moisRevolusAu, periodeDeLiquidation } from "./commun.js";
 import * as ouvrirLeDroit from "./ouvrir.js";
 
 export const FICHE_DE_LA_LIMITE = "limite_age_fonction_publique";
@@ -115,14 +115,6 @@ function jourDe(carriere, enMois) {
   const anniversaire = carriere.dateNaissance.plusMois(enMois);
   return `${String(anniversaire.annee).padStart(4, "0")}-${deux(anniversaire.mois)}-`
     + deux(Math.min(carriere.jourDeNaissance, 28));
-}
-
-/** L'âge, en mois révolus, à ce jour (AAAA-MM-JJ). */
-function moisAu(carriere, jour) {
-  const [annee, leMois, quantieme] = jour.split("-").map(Number);
-  const naissance = carriere.dateNaissance;
-  const ecart = (annee - naissance.annee) * MOIS_PAR_AN + leMois - naissance.mois;
-  return ecart - (quantieme < Math.min(carriere.jourDeNaissance, 28) ? 1 : 0);
 }
 
 /**
@@ -316,7 +308,7 @@ function limiteDe(moteur, carriere, nom, classe) {
         jour = debut;
       }
       if (fin === null || jour < fin) {
-        return [Math.max(m, moisAu(carriere, jour)), version.id, jour];
+        return [Math.max(m, moisRevolusAu(carriere, jour)), version.id, jour];
       }
     }
   }

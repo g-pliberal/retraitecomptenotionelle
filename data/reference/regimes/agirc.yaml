@@ -26,7 +26,7 @@ structure:
   type_calcul: points
 liquidation:
   - du: 1947-01-01
-    au: 1955-01-01
+    au: 1955-07-01
     age_ouverture: 60
     age_taux_plein: 65
     duree_requise_trimestres: null
@@ -50,8 +50,9 @@ liquidation:
       appelé à 100 %. OpenFisca-France date sa série de 1948 ; 1947 porte
       la même valeur. MÉTHODE DE LA TRANCHE B3. Ni le JORF ni LEGI ne
       chiffrent le barème de l'Agirc avant 1980 : la convention de 1947 et
-      ses avenants ne sont ni au Journal officiel ni dans KALI, et les
-      notices d'avant 1990 n'ont pas de corps. La série est celle
+      ses avenants ne sont pas dans KALI, et les notices du Journal officiel
+      d'avant 1990 n'ont pas de corps — un avenant étendu ne s'y lit qu'au
+      fac-similé, à la suite de son arrêté. La série est celle
       d'OpenFisca-France (transcription du Barème social périodique,
       niveau `haute`), barème des ENTREPRISES ADHÉRENTES AVANT 1981 — la
       population la plus nombreuse ; les entreprises créées après 1981
@@ -60,15 +61,42 @@ liquidation:
       appel : le moteur retire le taux d'appel (regimes/valeurs_point.csv,
       série identique à celle d'OpenFisca) pour ne convertir en points que
       la part contractuelle. Une période par changement de l'un ou de
-      l'autre. L'ANTICIPATION ET L'AJOURNEMENT DE 1947, jusqu'aux
-      liquidations de 1954 : la table de l'article 6 de l'annexe I, de 0,40
-      à 55 ans à 0,93 à 64 ans par année d'âge révolue, et 5 % par année
-      révolue au-delà de 65 ans, jusqu'à 1,25 à « 70 ans et au delà »
+      l'autre. L'ANTICIPATION ET L'AJOURNEMENT DE 1947, jusqu'aux pensions
+      prenant effet le 30 juin 1955 : la table de l'article 6 de l'annexe I,
+      de 0,40 à 55 ans à 0,93 à 64 ans par année d'âge révolue, et 5 % par
+      année révolue au-delà de 65 ans, jusqu'à 1,25 à « 70 ans et au delà »
       (fiche coefficients_anticipation_agirc_1947). La convention ouvre la
       retraite « au plus tôt, à l'âge de 55 ans » : l'âge d'ouverture de 60
       ans que portent ces périodes ne joue pas, l'Agirc suivant le régime de
       base.
-  - du: 1955-01-01
+  - du: 1955-07-01
+    au: 1956-07-01
+    age_ouverture: 60
+    age_taux_plein: 65
+    duree_requise_trimestres: null
+    taux_plein: 1.0
+    abattement_points: coefficients_anticipation_agirc_arrco
+    plafond_majoration_regime: agirc
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: 0.01
+    surcote_par_trimestre: 0.0125
+    surcote_points: coefficients_anticipation_agirc_1947
+    surcote_pas_trimestres: 4
+    surcote_age_maximum: 70
+    avantages_non_contributifs: [majoration_enfants, reversion]
+    textes:
+      abattement_points: {id: JORFTEXT000000804488, depuis: "1955-07-01"}
+    notes: >-
+      AVENANT DU 14 JUIN 1955 à la convention du 14 mars 1947, étendu par
+      l'arrêté du 28 mars 1956 (JORFTEXT000000804488, Journal officiel du
+      12 avril 1956, p. 3552-3553). Son article 1er récrit l'article 6 de
+      l'annexe I et prend effet « au 1er juillet 1955 » (article 3) : la
+      table d'anticipation est relevée, de 0,43 à 55 ans à 0,96 à 64 ans,
+      ce que la table des accords rend aux années pleines, et les
+      coefficients d'ajournement de 1947 sont gardés, de 1,05 à 66 ans à
+      1,25 à 70 ans « Et au delà », jusqu'aux pensions prenant effet le
+      30 juin 1956 (fiche coefficients_anticipation_agirc_1947).
+  - du: 1956-07-01
     au: 1983-01-01
     age_ouverture: 60
     age_taux_plein: 65
@@ -78,13 +106,23 @@ liquidation:
     plafond_majoration_regime: agirc
     salaire_reference: carriere_entiere
     decote_par_trimestre: 0.01
-    surcote_par_trimestre: null
+    surcote_par_trimestre: 0.0125
+    surcote_points: coefficients_anticipation_agirc_1947
+    surcote_pas_trimestres: 4
+    surcote_age_maximum: 70
+    surcote_a_l_age_atteint_le: 1956-06-30
     avantages_non_contributifs: [majoration_enfants, reversion]
     notes: >-
-      Taux contractuel 8 % appelé à 85 % : 6,8 % prélevés sur l'assiette,
-      dont un quart à la charge du salarié (OpenFisca-France, valeurs au
-      1er janvier 1955, inchangées jusqu'en 1960). Taux d'appel porté à 85
-      %.
+      FIN DE L'AJOURNEMENT : ses coefficients « cesseront de recevoir
+      application à compter du 1er juillet 1956 » (avenant du 14 juin 1955,
+      article 1er). « À titre transitoire, les intéressés âgés de plus de
+      soixante-cinq ans au 30 juin 1956 » qui n'ont pas encore demandé leur
+      allocation gardent les « coefficients correspondant à l'âge atteint
+      par eux au 30 juin 1956 » : la majoration par âge seul reste écrite,
+      bornée à l'âge de ce jour-là (`surcote_a_l_age_atteint_le`), et ne
+      vaut plus rien à qui n'avait pas soixante-six ans alors. Nul n'en
+      relève après cette période : il aurait plus de quatre-vingt-douze ans
+      en 1983.
   - du: 1983-01-01
     au: 2011-01-01
     age_ouverture: 60
@@ -165,6 +203,11 @@ cotisation:
     assiette: tranche_b
     taux_cotisation_retraite: 0.068
     part_salariale: 0.25   # OpenFisca, barème salarié / employeur
+    notes: >-
+      Taux contractuel 8 % appelé à 85 % : 6,8 % prélevés sur l'assiette,
+      dont un quart à la charge du salarié (OpenFisca-France, valeurs au
+      1er janvier 1955, inchangées jusqu'en 1960). Taux d'appel porté à 85
+      %.
   - du: 1961-01-01
     au: 1965-01-01
     assiette: tranche_b

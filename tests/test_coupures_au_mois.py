@@ -183,6 +183,10 @@ def test_les_regimes_qu_un_texte_coupe_au_jour():
                if jour is not None and not jour.endswith("-01-01")}
     assert coupees == {"regime_general", "msa_salaries", "cavec_complementaire",
                        "ircec_racl", "cps_saint_pierre_et_miquelon", "cssm_mayotte",
+                       # avenant du 14 juin 1955 à la convention du 14 mars
+                       # 1947 : sa table au 1er juillet 1955, la fin de
+                       # l'ajournement au 1er juillet 1956
+                       "agirc",
                        # statuts de 2011, en vigueur le 1er juillet 2011
                        "cavamac_complementaire",
                        # article 15 des statuts récrit, en vigueur le 10 janvier 2024

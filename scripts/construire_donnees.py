@@ -952,6 +952,7 @@ def _champs_du_paquet(p) -> dict:
                 **_points_abattus(p),
                 **_points_au_prorata(p),
                 **_bareme_anticipation(p),
+                **_ajournement_fige(p),
                 **_non_salaries_2026(p),
                 **_fractions_des_cultes(p),
                 **_regles_des_marins(p),
@@ -1113,10 +1114,19 @@ def _points_au_prorata(p) -> dict:
 
 def _bareme_anticipation(p) -> dict:
     """La table d'anticipation par âge qui n'est pas celle des accords, et
-    seulement là : celle de la convention de 1947, aux périodes de l'Agirc de
-    1947 à 1954. Même raison que pour les marins.
+    seulement là : celle de la convention de 1947, à la période de l'Agirc qui
+    finit le 30 juin 1955. Même raison que pour les marins.
     """
     return {"bareme_anticipation": p.bareme_anticipation} if p.bareme_anticipation else {}
+
+
+def _ajournement_fige(p) -> dict:
+    """Le jour dont l'âge atteint fige la majoration par âge seul, et
+    seulement là : la période de l'Agirc qui part du 1er juillet 1956. Même
+    raison que pour les marins.
+    """
+    return ({"surcote_a_l_age_atteint_le": p.surcote_a_l_age_atteint_le}
+            if p.surcote_a_l_age_atteint_le else {})
 
 
 def _fractions_des_cultes(p) -> dict:

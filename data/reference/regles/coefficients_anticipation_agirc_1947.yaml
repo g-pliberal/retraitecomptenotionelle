@@ -1,12 +1,14 @@
 schema_version: 1
 id: coefficients_anticipation_agirc_1947
 intitule: >-
-  Avant 1955, la retraite de l'Agirc se liquide à la cessation d'activité, au plus tôt à
-  cinquante-cinq ans, et « La retraite normale est liquidée à l'âge de 65 ans » : avant cet
-  âge, les points sont affectés d'un coefficient d'anticipation de 0,40 à cinquante-cinq ans
-  à 0,93 à soixante-quatre ; après, d'un coefficient d'ajournement de 1,05 à soixante-six
+  Jusqu'au 30 juin 1955, la retraite de l'Agirc se liquide à la cessation d'activité, au plus
+  tôt à cinquante-cinq ans, et « La retraite normale est liquidée à l'âge de 65 ans » : avant
+  cet âge, les points sont affectés d'un coefficient d'anticipation de 0,40 à cinquante-cinq
+  ans à 0,93 à soixante-quatre ; après, d'un coefficient d'ajournement de 1,05 à soixante-six
   ans à 1,25 à soixante-dix ans et au-delà (convention collective nationale du 14 mars 1947,
-  annexe I, article 6).
+  annexe I, article 6). L'avenant du 14 juin 1955 relève l'anticipation au 1er juillet 1955,
+  de 0,43 à 0,96, et arrête l'ajournement au 1er juillet 1956, sauf pour qui avait plus de
+  soixante-cinq ans la veille, qui garde le coefficient de l'âge atteint ce jour-là.
 domaine: points
 regimes: [agirc]
 etape: liquider_chaque_regime
@@ -14,18 +16,20 @@ face: droit
 etat: approchee
 lit:
 - l'âge révolu de l'assuré à la date d'effet de sa pension, celle de son départ
+- son jour de naissance, pour l'âge qu'il avait atteint le 30 juin 1956
 - les points de l'Agirc inscrits à son compte jusqu'au départ (Droits.points_acquis)
-- liquidation.date_effet, par l'année de la période de l'Agirc qui la couvre (agirc.yaml)
+- liquidation.date_effet, par la période de l'Agirc qui la couvre, au jour (agirc.yaml)
 ecrit:
 - le coefficient d'anticipation ou d'ajournement des points de l'Agirc, que la formule de la
   pension affiche
 dates_qui_decident:
 - liquidation.date_effet
 # Les versions forment un partage de la date d'effet de la pension (§ 4.1). Le
-# moteur ne les lit pas : la période de l'Agirc de l'année de la liquidation
-# renvoie à cette fiche par trois interrupteurs (`code.interrupteurs`), de 1947 à
-# 1954, et les deux tables sont dans les deux moteurs, que
-# tests/test_coefficients_agirc_1947.py confronte à `contenu.parametres`.
+# moteur ne les lit pas : la période de l'Agirc du jour d'effet renvoie à cette
+# fiche par trois interrupteurs (`code.interrupteurs`) jusqu'au 30 juin 1955, par
+# celui de l'ajournement seul ensuite, jusqu'à la période de 1983 ; la table de
+# 1947 est dans le moteur, et tests/test_coefficients_agirc_1947.py confronte
+# ce qu'il sert à `contenu.parametres` et aux tables lues au Journal officiel.
 versions:
 - id: avant_le_1er_avril_1947
   statut: supposee
@@ -59,7 +63,7 @@ versions:
     empreinte: sha256:b677434eae13e80cd62285b1f416479ca6fd34ca032cc757411c94b9047a1436
   nee_de: JORFTEXT000000653842
   bornes:
-    liquidation.date_effet: [1947-04-01, 1955-01-01]
+    liquidation.date_effet: [1947-04-01, 1955-07-01]
   contenu:
     droit: >-
       « Les droits de chaque intéressé sont liquidés lors de la cessation d'activité, et, au
@@ -82,54 +86,166 @@ versions:
       ajournement: {66: 1.05, 67: 1.10, 68: 1.15, 69: 1.20, 70: 1.25}
       fiabilite: haute
   exemples: aucun trouvé
-- id: table_des_accords_de_1955
-  statut: supposee
-  hypothese: >-
-    le COR (document n° 13 de la séance du 28 janvier 2009, p. 14-15) écrit que les
-    surcotes « ont été supprimées en 1955 à l'AGIRC » et que « les coefficients
-    d'anticipation ont été revus à la hausse », sa colonne « 1955-1964 » donnant 0,43 à
-    cinquante-cinq ans et 0,96 à soixante-quatre, et l'IPP date ce barème du 1er janvier
-    1955 ; l'avenant qui le fait n'est pas identifié. Ses candidats, dans l'index JORF, n'y
-    ont que leur notice : l'avenant du 23 juin 1954, étendu par l'arrêté du 13 janvier 1955
-    (JORFTEXT000000283499), et ceux des 14 juin, 8 juillet et 27 septembre 1955, étendus
-    par l'arrêté du 28 mars 1956 (JORFTEXT000000804488). La table de 1947 cède donc,
-    supposément au 1er janvier 1955, à celle de la fiche
-    coefficients_anticipation_agirc_arrco, qui s'accorde aux années pleines avec la colonne
-    du COR, sans ajournement
-  fiabilite: moyenne
+- id: avenant_du_14_juin_1955
+  statut: lue
+  textes:
+  - id: JORFTEXT000000804488
+    reference: >-
+      arrêté du 28 mars 1956 portant extension de trois avenants à la convention collective
+      nationale de retraites et de prévoyance des cadres du 14 mars 1947, et l'avenant du
+      14 juin 1955 qu'il étend, lus au fac-similé du Journal officiel du 12 avril 1956, pages
+      3552 et 3553
+    article: avenant du 14 juin 1955, article 1er (annexe I, article 6) et article 3
+    en_vigueur: 1955-07-01
+    publie_le: 1956-04-12
+    citation: >-
+      « Les dispositions de l'article 1er prendront effet au 1er juillet 1955 ; les
+      allocations de retraites déjà liquidées à cette date donneront lieu à revision à
+      compter de la date dont il s'agit. » (article 3)
+    lu_le: 2026-12-01
+  nee_de: JORFTEXT000000804488
   bornes:
-    liquidation.date_effet: [1955-01-01, null]
+    liquidation.date_effet: [1955-07-01, 1956-07-01]
   contenu:
     droit: >-
-      plus de table de 1947 : les coefficients des accords, sans majoration d'ajournement
-      (fiche coefficients_anticipation_agirc_arrco)
+      « La retraite normale est calculée à l'âge de soixante-cinq ans et liquidée à la
+      demande des intéressés. Toutefois, ceux-ci peuvent en demander l'ajournement ou
+      l'anticipation au plus tôt à cinquante-cinq ans. » « En cas d'anticipation ou
+      d'ajournement, les points de retraite effectivement inscrits au compte de l'intéressé
+      sont affectés des coefficients ci-après » : « Anticipation », « 55 ans 0,43 », « 56 —
+      0,50 », « 57 — 0,57 », « 58 — 0,64 », « 59 — 0,71 », « 60 — 0,78 », « 61 — 0,83 »,
+      « 62 — 0,88 », « 63 — 0,92 », « 64 — 0,96 » ; « Ajournement », « 66 ans 1,05 », « 67 —
+      1,10 », « 68 — 1,15 », « 69 — 1,20 », « 70 — 1,25 », « Et au delà 1,25 » (annexe I,
+      article 6, dans la rédaction de l'article 1er de l'avenant)
+    beneficiaire: >-
+      le participant de l'Agirc dont la pension prend effet du 1er juillet 1955 au 30 juin
+      1956, avant ou après soixante-cinq ans
     parametres:
-      existe: false
+      existe: true
+      age_minimum: 55
+      age_normal: 65
+      anticipation: {55: 0.43, 56: 0.50, 57: 0.57, 58: 0.64, 59: 0.71, 60: 0.78, 61: 0.83,
+        62: 0.88, 63: 0.92, 64: 0.96}
+      ajournement: {66: 1.05, 67: 1.10, 68: 1.15, 69: 1.20, 70: 1.25}
+      fiabilite: haute
   exemples: aucun trouvé
+  exemples_cherches: >-
+    le 1er décembre 2026 : l'avenant et son exposé des motifs n'en chiffrent aucun, et aucun
+    exemple officiel du dépôt (tests/temoins/exemples_officiels.yaml) ne porte sur une
+    pension de l'Agirc d'avant 2017
+- id: fin_de_l_ajournement_1956
+  statut: lue
+  textes:
+  - id: JORFTEXT000000804488
+    reference: >-
+      arrêté du 28 mars 1956 portant extension de trois avenants à la convention collective
+      nationale de retraites et de prévoyance des cadres du 14 mars 1947, et l'avenant du
+      14 juin 1955 qu'il étend, lus au fac-similé du Journal officiel du 12 avril 1956, page
+      3553
+    article: >-
+      avenant du 14 juin 1955, article 1er (annexe I, article 6, les deux alinéas qui suivent
+      la table)
+    en_vigueur: 1955-07-01
+    publie_le: 1956-04-12
+    citation: >-
+      « Les coefficients d'ajournement visés à l'alinéa précédent cesseront de recevoir
+      application à compter du 1er juillet 1956. Toutefois, à titre transitoire, les
+      intéressés âgés de plus de soixante-cinq ans au 30 juin 1956 continueront à bénéficier
+      des coefficients qui leur auront été appliqués lors de la liquidation de leur
+      allocation ou, lorsqu'il s'agit d'agents n'ayant pas encore demandé la liquidation de
+      leur allocation, des coefficients correspondant à l'âge atteint par eux au 30 juin
+      1956. »
+    lu_le: 2026-12-01
+  nee_de: JORFTEXT000000804488
+  bornes:
+    liquidation.date_effet: [1956-07-01, null]
+  contenu:
+    droit: >-
+      plus de coefficient d'ajournement pour la pension qui prend effet à compter du 1er
+      juillet 1956, sauf, à titre transitoire, à qui avait plus de soixante-cinq ans le
+      30 juin 1956 et n'avait pas demandé sa retraite : le coefficient de l'âge atteint ce
+      jour-là, de 1,05 à soixante-six ans à 1,25 à soixante-dix ans et au-delà.
+      L'anticipation reste celle de l'avenant, que sert la table des accords (fiche
+      coefficients_anticipation_agirc_arrco)
+    beneficiaire: >-
+      le participant de l'Agirc né avant le 1er juillet 1890, qui avait soixante-six ans au
+      moins le 30 juin 1956, et dont la pension prend effet après ce jour
+    parametres:
+      existe: true
+      age_normal: 65
+      ajournement: {66: 1.05, 67: 1.10, 68: 1.15, 69: 1.20, 70: 1.25}
+      ajournement_a_l_age_atteint_le: 1956-06-30
+      fiabilite: haute
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 1er décembre 2026 : l'avenant et son exposé des motifs n'en chiffrent aucun, et aucun
+    exemple officiel du dépôt (tests/temoins/exemples_officiels.yaml) ne porte sur une
+    pension de l'Agirc d'avant 2017
 approximations:
-- version: [convention_du_14_mars_1947, table_des_accords_de_1955]
+- version: [convention_du_14_mars_1947, avenant_du_14_juin_1955]
   ecart: >-
-    La fin de la table de 1947 est supposée au 1er janvier 1955 : l'avenant qui l'a
-    remplacée n'est pas lu, et la période de l'Agirc qui commence en 1955 coupe à l'année.
+    « les allocations de retraites déjà liquidées à cette date donneront lieu à revision à
+    compter de la date dont il s'agit » (avenant du 14 juin 1955, article 3) : la pension
+    liquidée avant le 1er juillet 1955 passe ce jour-là aux coefficients de l'avenant. Le
+    modèle garde à vie le coefficient de la date d'effet : il ne revise aucune pension en
+    cours de service.
   effet: >-
-    non mesuré ; seules les liquidations de 1955 d'avant l'avenant, s'il est postérieur au
-    1er janvier, prennent à tort la table des accords
-- version: [convention_du_14_mars_1947]
+    non mesuré ; la pension anticipée qui prend effet avant le 1er juillet 1955 reste à son
+    coefficient de 1947, 0,72 à soixante ans où l'avenant sert 0,78 dès cette date, soit
+    8,3 % de plus, 0,93 à soixante-quatre ans où il sert 0,96 ; les coefficients
+    d'ajournement, eux, ne changent pas
+- version: [avenant_du_14_juin_1955, fin_de_l_ajournement_1956]
   ecart: >-
-    La convention ne liquide rien avant cinquante-cinq ans ; le modèle liquide toutes les
-    pensions au même départ, et sert alors la première ligne, 0,40.
+    L'avenant n'écrit qu'une ligne par année d'âge, comme la convention, que le modèle lit à
+    l'âge révolu. Du 1er juillet 1955, il sert la table des accords, qui a les mêmes nombres
+    aux années pleines et monte par trimestre entre elles. Aucun texte lu ne dit comment la
+    caisse comptait un âge entre deux anniversaires, ni quand la table est passée au
+    trimestre.
   effet: >-
-    non mesuré ; il y faut un cadre parti avant cinquante-cinq ans et avant 1955, qu'un
-    régime de base aurait liquidé si tôt
+    entre deux anniversaires, de 0,01 à 0,0525 de coefficient de plus que la ligne de l'âge
+    révolu, mesuré sur le moteur le 1er décembre 2026 : 0,91 à soixante-deux ans et neuf
+    mois, où elle donne 0,88 ; 0,7625 à cinquante-neuf ans et neuf mois, où elle donne 0,71
+- version: [avenant_du_14_juin_1955, fin_de_l_ajournement_1956]
+  ecart: >-
+    « Les droits sont liquidés au premier jour du trimestre civil suivant celui au cours
+    duquel la demande a été formulée, avec entrée en jouissance des allocations à cette
+    date » (annexe I, article 6, dans la rédaction de l'avenant) : le modèle fait partir la
+    pension de l'Agirc le premier du mois, avec celle du régime de base.
+  effet: non mesuré ; deux mois d'arrérages au plus, servis trop tôt
+- version: [convention_du_14_mars_1947, avenant_du_14_juin_1955]
+  ecart: >-
+    La convention et l'avenant ne liquident rien avant cinquante-cinq ans ; le modèle
+    liquide toutes les pensions au même départ, et sert alors la première ligne, 0,40 puis
+    0,43.
+  effet: >-
+    non mesuré ; il y faut un cadre parti avant cinquante-cinq ans, qu'un régime de base
+    aurait liquidé si tôt
 sources:
-  lu_le: 2026-10-13
+  lu_le: 2026-12-01
   prochaine_relecture: 2027-06-30
   a_relire:
   - >-
-    Identifier et lire l'avenant de 1954 ou de 1955 qui supprime l'ajournement et relève
-    la table : sa date d'effet, et si l'âge s'y compte encore en années révolues. Ses
-    candidats ne sont au Journal officiel que par les arrêtés qui les étendent (13 janvier
-    1955, 28 mars 1956), dont l'index n'a que la notice : leur fac-similé, sur Légifrance.
+    Ce qui a pu régler la période autrement que l'avenant du 14 juin 1955, signé un an avant
+    d'être étendu : l'avenant qu'étend l'arrêté du 31 octobre 1956 (JORFTEXT000000480083,
+    Journal officiel du 4 décembre 1956), dont l'index n'a que la notice et le dépôt pas le
+    fac-similé ; les deux délibérations prises en application de la convention qu'étendent
+    les arrêtés du 18 août 1955 (JORFTEXT000000283774 et JORFTEXT000000834598, Journal
+    officiel du 1er septembre 1955), dont l'index n'a que la notice et le dépôt pas le
+    fac-similé ; les avenants d'avant 1954 ; une délibération de la commission paritaire,
+    hors du Journal officiel.
+  - >-
+    Si la caisse lisait la table de l'avenant à l'âge révolu, comme une ligne par année
+    l'écrit, ou au trimestre, et quand la table des accords est passée au trimestre (fiche
+    coefficients_anticipation_agirc_arrco).
+  - >-
+    Lus avec l'avenant du 14 juin 1955 et laissés : la revision des allocations liquidées
+    avant le 1er juillet 1955 (article 3), que le modèle ne fait pas ; la date d'effet au
+    premier jour du trimestre civil qui suit la demande ; la reprise d'emploi, qui suspend
+    l'allocation, et le cumul avec un nouveau salaire, borné avant soixante-dix ans à
+    « 75 p. 100 de la rémunération moyenne des trois dernières années d'activité » ;
+    l'article 2, qui ajoute à l'article 8 bis de l'annexe I la revision au taux plein de
+    l'allocation du participant reconnu inapte à soixante ans ou après, à compter du 1er
+    janvier 1955.
   - >-
     Lus avec l'article 6 et laissés à d'autres fiches : l'article 7, dix années de
     cotisation au moins pour avoir une retraite, et l'article 9, qui rembourse les
@@ -142,10 +258,10 @@ sources:
     au coefficient de leur âge entre soixante et soixante-cinq ans, de soixante-cinq ans
     au-delà, sans ajournement.
   - >-
-    Les périodes de l'Agirc de 1947 à 1954 portent un âge d'ouverture de soixante ans ; la
-    convention dit cinquante-cinq. Sans effet sur le calcul, l'Agirc suivant l'ouverture du
-    régime de base ; le COR donne aussi les coefficients de cinquante-cinq à cinquante-neuf
-    ans jusqu'en 1983, que les périodes de 1955 à 1982 ne disent pas davantage.
+    Les périodes de l'Agirc de 1947 à 1982 portent un âge d'ouverture de soixante ans ; la
+    convention et l'avenant disent cinquante-cinq. Sans effet sur le calcul, l'Agirc suivant
+    l'ouverture du régime de base ; le COR donne aussi les coefficients de cinquante-cinq à
+    cinquante-neuf ans jusqu'en 1983.
   lectures:
   - type: autre
     reference: >-
@@ -162,6 +278,33 @@ sources:
       RETRAITES ET DE PREVOYANCE DES CADRES » (JORFTEXT000000653842, Journal officiel du 24
       avril 1947) : la notice seule, dans l'index du dépôt
     date: 1947-04-24
+  - type: jorf
+    reference: >-
+      Arrêté du 28 mars 1956, « Extension de trois avenants à la convention collective
+      nationale de retraites et de prévoyance des cadres du 14 mars 1947 »
+      (JORFTEXT000000804488), et l'avenant du 14 juin 1955 qu'il étend, au fac-similé du
+      Journal officiel du 12 avril 1956, pages 3552 à 3554 : l'exposé des motifs et les
+      articles 1er à 3 ; les avenants des 8 juillet et 27 septembre 1955, qui le suivent, ne
+      touchent pas l'article 6 de l'annexe I
+    date: 1956-04-12
+  - type: jorf
+    reference: >-
+      Arrêté du 13 janvier 1955 (JORFTEXT000000283499) et l'avenant du 23 juin 1954 qu'il
+      étend, au fac-similé du Journal officiel du 28 janvier 1955, page 1050 : il modifie les
+      articles 2 et 6 de la convention et l'article 3 de l'annexe I, non l'article 6 de
+      l'annexe I ; candidat écarté
+    date: 1955-01-28
+  - type: jorf
+    reference: >-
+      Arrêté du 15 janvier 1955 (JORFTEXT000000835774) et l'avenant n° 1 du 13 octobre 1952
+      qu'il étend, régime des voyageurs, représentants et placiers, annexe A, article 16,
+      au fac-similé du Journal officiel du 28 janvier 1955, page 1055 : « Anticipation »,
+      « 55 ans 0,40 », « 56 ans 0,47 », « 57 ans 0,54 », « 58 ans 0,61 », « 59 ans 0,66 »,
+      « 60 ans 0,72 », « 61 ans 0,76 », « 62 ans 0,81 », « 63 ans 0,87 », « 64 ans 0,93 » ;
+      « Ajournement », les points « ne seront pas affectés d'un coefficient d'ajournement ».
+      La table d'anticipation de l'article 6 de l'annexe I de 1947, que ce régime voisin
+      reprend ligne pour ligne, lue cette fois au Journal officiel ; non l'Agirc elle-même
+    date: 1955-01-28
   - type: autre
     reference: >-
       COR, séance plénière du 28 janvier 2009, document n° 13, « L'évolution des paramètres
@@ -181,32 +324,38 @@ sources:
     url: https://gitlab.com/ipp/partage-public-ipp/baremes-ipp/baremes-ipp-yaml
     date: 2026-09-21
 textes_a_rattacher:
-- reference: >-
-    l'avenant de 1954 ou de 1955 à la convention du 14 mars 1947 qui supprime les
-    coefficients d'ajournement et relève ceux d'anticipation, que les arrêtés d'extension
-    du 13 janvier 1955 (JORFTEXT000000283499) et du 28 mars 1956 (JORFTEXT000000804488)
-    peuvent viser
-  question: lequel, et à quelle date d'effet ?
+- id: JORFTEXT000000480083
+  reference: >-
+    arrêté du 31 octobre 1956 portant extension d'un avenant à la convention du 14 mars 1947
+    (Journal officiel du 4 décembre 1956), dont l'index n'a que la notice
+  question: l'avenant qu'il étend touche-t-il l'article 6 de l'annexe I ?
 code:
   interrupteurs:
     abattement_points: agirc_arrco
     bareme_anticipation: convention_1947
     surcote_points: par_age_seul
   moteur: >-
-    `abattement_points: agirc_arrco` garde le mécanisme des complémentaires : l'âge seul
-    avant 1983, faute de durée requise, et l'Agirc qui suit l'ouverture du régime de base.
-    `bareme_anticipation: convention_1947` y remplace la table des accords par celle de
-    l'article 6, par année d'âge révolue (`liquider.coefficient_convention_1947`). `surcote_points:
-    par_age_seul`, avec 0,0125 par trimestre, au pas de quatre trimestres, de soixante-cinq
-    à soixante-dix ans (agirc.yaml), sert la table d'ajournement : 5 % par année révolue,
-    1,25 au plus, ce qu'elle écrit ligne pour ligne.
+    Jusqu'au 30 juin 1955, `abattement_points: agirc_arrco` garde le mécanisme des
+    complémentaires : l'âge seul avant 1983, faute de durée requise, et l'Agirc qui suit
+    l'ouverture du régime de base. `bareme_anticipation: convention_1947` y remplace la
+    table des accords par celle de l'article 6, par année d'âge révolue
+    (`liquider.coefficient_convention_1947`). `surcote_points: par_age_seul`, avec 0,0125
+    par trimestre, au pas de quatre trimestres, de soixante-cinq à soixante-dix ans
+    (agirc.yaml), sert la table d'ajournement : 5 % par année révolue, 1,25 au plus, ce
+    qu'elle écrit ligne pour ligne. Du 1er juillet 1955, la période de l'Agirc ne renvoie
+    plus ici que par `surcote_points` : son anticipation est la table des accords (fiche
+    coefficients_anticipation_agirc_arrco). Du 1er juillet 1956, `surcote_a_l_age_atteint_le:
+    1956-06-30` borne le décompte à l'âge atteint ce jour-là, en mois révolus
+    (`commun.moisRevolusAu`) : rien pour qui n'avait pas soixante-six ans.
   javascript: >-
     moteur/js/droit/liquider.js : coefficientConvention1947, coefficientPourAge,
-    abattementPoints, surcotePoints, COEFFICIENTS_CONVENTION_1947
+    abattementPoints, surcotePoints, COEFFICIENTS_CONVENTION_1947 ;
+    moteur/js/droit/commun.js : moisRevolusAu
   parametres: >-
     contenu.parametres de chaque version : existe, age_minimum, age_normal,
-    anticipation, ajournement, fiabilite ; regimes/agirc.yaml : surcote_par_trimestre,
-    surcote_pas_trimestres, surcote_age_maximum, surcote_points
+    anticipation, ajournement, ajournement_a_l_age_atteint_le, fiabilite ;
+    regimes/agirc.yaml : surcote_par_trimestre, surcote_pas_trimestres,
+    surcote_age_maximum, surcote_a_l_age_atteint_le, surcote_points
   tests: [tests/test_coefficients_agirc_1947.py]
 referents:
   baremes_ipp:
@@ -223,9 +372,18 @@ historique:
   2026-10-13 — écrite à l'étape 16 de l'action 138, sur le point des barèmes IPP au registre
   (chantier 138.16) et la ligne a_relire de la fiche coefficients_anticipation_agirc_arrco,
   qui ne lisait pas les textes d'origine de 1947 et de 1961.
+- >-
+  2026-12-01 — correction n° 4 tirée des fac-similés du Journal officiel (action 191) :
+  l'avenant du 14 juin 1955 est lu au Journal officiel du 12 avril 1956. La table de 1947
+  vaut jusqu'au 30 juin 1955, et non jusqu'au 31 décembre 1954 ; l'ajournement dure jusqu'au
+  30 juin 1956, puis reste dû à l'âge atteint ce jour-là. La version supposée au 1er
+  janvier 1955 devient lue, au 1er juillet 1956, et l'avenant prend la sienne entre les
+  deux.
 effet: >-
-  Le cadre dont la pension de l'Agirc prend effet avant 1955 : 0,72 au lieu de 0,78 à
-  soixante ans, 0,93 au lieu de 0,96 à soixante-quatre, et de 5 % à 25 % de plus au-delà de
-  soixante-cinq ans, au lieu de rien. Parti à soixante ans, il est né avant 1895 : le
-  simulateur, qui commence aux nés de 1900, n'en a pas, et seuls les cas types des
-  générations 1880 à 1890 de la page Coût en portent.
+  Le cadre dont la pension de l'Agirc prend effet avant le 1er juillet 1955 : 0,72 au lieu
+  de 0,78 à soixante ans, 0,93 au lieu de 0,96 à soixante-quatre. Celui dont elle prend
+  effet avant le 1er juillet 1956 : de 5 % à 25 % de plus au-delà de soixante-cinq ans, au
+  lieu de rien, ce que garde ensuite, à l'âge atteint le 30 juin 1956, celui qui avait alors
+  soixante-six ans au moins. Parti à soixante ans avant l'avenant, il est né avant le 1er
+  juillet 1895 : le simulateur, qui commence aux nés de 1900, n'en a pas, et seuls les cas
+  types des générations 1880 à 1890 de la page Coût en portent.

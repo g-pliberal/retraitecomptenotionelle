@@ -25,19 +25,161 @@ ecrit:
 dates_qui_decident:
 - age_atteint
 versions:
+- id: avant_1972
+  statut: supposee
+  hypothese: >-
+    les limites d'âge d'avant le statut général du 13 juillet 1972, que des textes propres
+    à chaque corps écrivaient et qui ne sont pas lus — ainsi la loi n° 59-1482 du 28
+    décembre 1959 « fixant un nouveau régime de limites d'âge pour les militaires non
+    officiers des armées de terre et de mer », que la loi n° 2005-270 abroge (article 92,
+    11°) : celles que la fiche supposait avant la lecture du statut, cinquante-sept ans pour
+    le non-officier et soixante-quatre pour l'officier
+  fiabilite: faible, aucun texte d'avant 1972 n'étant lu
+  bornes:
+    age_atteint: [null, 1972-07-14]
+  contenu:
+    parametres:
+      limites: {non_officier: 57, officier: 64}
+    droit: >-
+      les limites d'âge propres à chaque corps, non lues
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 1er décembre 2026 : la loi n° 59-1482 n'est ni dans l'index JORF du dépôt, hors
+    l'article de 2005 qui l'abroge, ni parmi les fac-similés du projet ; faute d'un texte
+    lu, aucun exemple officiel n'a pu être cherché plus loin
+- id: statut_de_1972
+  statut: lue
+  hypothese: >-
+    deux points que la lecture ne ferme pas. Le début est le jour de la publication, dont
+    LEGI date les articles de la loi : son article 111 la fait entrer en vigueur
+    « immédiatement », mais laisse en vigueur « Les dispositions particulières régissant
+    actuellement les corps de personnel militaire » jusqu'à la publication de leurs statuts
+    particuliers, qui « prendront effet au plus tard au 1er janvier 1976 » (loi n° 75-1000,
+    article 9) : la limite d'un corps a pu attendre le sien. Et l'annexe, retouchée par la
+    loi n° 75-1000, l'a encore été jusqu'en 2005 par des textes non lus — la loi n° 99-894
+    du 22 octobre 1999 (article 53) la montre refondue, et le tableau II de l'article 91
+    de la loi n° 2005-270 compte, pour les sous-officiers de carrière de l'armée de terre,
+    un an d'écart entre la limite de 1972 et la nouvelle limite terminale de
+    l'adjudant-chef et du major, trois ans pour le sergent-chef et l'adjudant, ce qui,
+    rapproché du tableau de 2005, non lu, peut supposer une annexe retouchée après 1975 — :
+    les deux limites les plus hautes, soixante ans pour le non-officier et soixante-quatre
+    pour l'officier, sont réputées tenues jusqu'à l'abrogation du statut
+  fiabilite: >-
+    haute pour les limites de 1972 et de 1975, lues au Journal officiel ; moyenne pour le
+    jour où elles s'appliquent à chaque corps et pour leur tenue de 1976 à 2005
+  textes:
+  - id: JORFTEXT000000509303
+    article: >-
+      loi n° 72-662 du 13 juillet 1972 portant statut général des militaires, article 33
+      (Journal officiel du 14 juillet 1972, p. 7433)
+    publie_le: 1972-07-14
+    en_vigueur: 1972-07-14
+    lu_le: 2026-12-01
+    citation: >-
+      « Les limites d'âge ou les limites de durée des services pour l'admission obligatoire
+      à la retraite ou dans la deuxième section des officiers généraux des militaires de
+      carrière font l'objet de l'annexe à la présente loi. »
+  - id: JORFTEXT000000509303
+    article: loi n° 72-662, article 69 (p. 7436)
+    publie_le: 1972-07-14
+    en_vigueur: 1972-07-14
+    lu_le: 2026-12-01
+    citation: >-
+      « Le militaire de carrière est placé en position de retraite : a) D'office, lorsqu'il
+      est rayé des cadres par limite d'âge, par suite d'infirmités ou par mesure
+      disciplinaire »
+  - id: JORFTEXT000000509303
+    article: loi n° 72-662, annexe, I, a (p. 7440), et II (p. 7442)
+    publie_le: 1972-07-14
+    en_vigueur: 1972-07-14
+    lu_le: 2026-12-01
+    citation: >-
+      « Limites d'âge et limites de durée des services. (Visées à l'article 33 de la loi.) » ;
+      au I, a : « Contrôleur général », 64 ans ; au II, « Les limites d'âge des militaires
+      non officiers sont » : « Maître ouvrier », 60 (armée de terre) ; « Maîtres ouvriers
+      tailleurs et cordonniers », 60 (marine) ; « Agent technique principal », 60 (poudres
+      et essences) ; « Sous-officier du service de santé », 57 ; « Militaire non officier
+      de la gendarmerie », 55 ans ; « Adjudant-chef », 55 ans à la limite supérieure
+  - id: JORFTEXT000000509303
+    article: loi n° 72-662, article 111, I et II (p. 7439)
+    publie_le: 1972-07-14
+    en_vigueur: 1972-07-14
+    lu_le: 2026-12-01
+    citation: >-
+      « I. — Sous réserve du II ci-dessous, les dispositions de la présente loi entrent en
+      vigueur soit immédiatement, soit pour celles d'entre elles dont les conditions
+      d'application doivent être fixées par décrets, à la date d'entrée en vigueur de ces
+      décrets. II. — Les dispositions particulières régissant actuellement les corps de
+      personnel militaire demeurent en vigueur jusqu'aux dates auxquelles seront publiés les
+      décrets portant, en application de la présente loi, statut particulier pour les
+      différents corps. »
+  - id: JORFTEXT000000513976
+    article: >-
+      loi n° 75-1000 du 30 octobre 1975, article 2, B (Journal officiel du 31 octobre 1975,
+      p. 11229)
+    publie_le: 1975-10-31
+    lu_le: 2026-12-01
+    citation: >-
+      « Les modifications suivantes sont apportées au II. — Militaires non officiers » : aux
+      limites normales de l'armée de terre et de la marine, « Major », 55 ans ; à la marine,
+      « Maîtres ouvriers tailleurs et cordonniers », 60 ans ; aux poudres et essences,
+      « Major », 60 ans ; chaque fois « (Le reste sans changement.) »
+  - id: LEGIARTI000006405097
+    article: loi n° 2005-270 du 24 mars 2005 portant statut général des militaires, article 92, 21°
+    en_vigueur: 2005-07-01
+    lu_le: 2026-12-01
+    citation: >-
+      « Sont abrogés : [...] 21° La loi n° 72-662 du 13 juillet 1972 portant statut général
+      des militaires. »
+  nee_de: JORFTEXT000000509303
+  bornes:
+    age_atteint: [1972-07-14, 2005-07-01]
+  contenu:
+    parametres:
+      limites: {non_officier: 60, officier: 64}
+    droit: >-
+      le militaire de carrière est mis à la retraite d'office quand il est rayé des cadres
+      par limite d'âge (article 69) ; l'annexe écrit les limites par grade et par corps
+      (article 33). Pour les militaires non officiers, de trente-six à soixante ans : à
+      l'armée de terre, des limites normales de trente-sept ans au grade de sergent-chef,
+      trente-neuf à celui d'adjudant et quarante-deux à celui d'adjudant-chef, au-delà
+      desquelles le sous-officier « peut être autorisé à servir […] jusqu'à la limite
+      d'âge supérieure, dans les conditions fixées par décret » : quarante-sept,
+      cinquante et cinquante-cinq ans ; cinquante-cinq ans au major depuis 1975 ;
+      cinquante-cinq ans à la gendarmerie, cinquante-sept au service de santé, soixante
+      pour les maîtres ouvriers de l'armée de terre, les maîtres ouvriers tailleurs et
+      cordonniers de la marine et les agents techniques principaux des poudres et des
+      essences. Pour les officiers, l'annexe écrit de quarante-sept à soixante-quatre ans,
+      la plus haute au contrôle général des armées. Le modèle oppose la plus haute de la
+      catégorie
+    conditions: >-
+      la loi n° 75-1000 (article 2, A) récrit les limites des officiers des armes et des
+      services, qui ne passent pas soixante-trois ans, et celles des médecins ; elle ne
+      touche pas le contrôle général des armées. Les officiers des corps en voie
+      d'extinction « conservent les limites d'âge en vigueur à la date de la promulgation »
+      du statut (annexe, I, h), non lues
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 1er décembre 2026 : aux Journaux officiels du 14 juillet 1972 (p. 7430 à 7442) et du
+    31 octobre 1975 (p. 11227 à 11230), lus en fac-similé, ni les deux lois ni l'annexe ne
+    chiffrent un cas ; dans l'index JORF du dépôt, les textes de 1972 à 2005 qui nomment
+    l'annexe de la loi n° 72-662 ou la limite d'âge des militaires non officiers n'en
+    chiffrent aucun
 - id: avant_2011
   statut: supposee
   hypothese: >-
-    les limites par grade et par corps de L. 4139-16 dans ses rédactions de 2007 à 2011,
-    dont l'index LEGI ne reproduit pas les tableaux, et celles du statut général des
-    militaires avant 2007 (lois n° 72-662 et n° 2005-270) : deux ans de moins que depuis
-    2015 pour les limites inférieures à soixante-cinq ans (loi n° 2010-1330, article 33)
+    les limites par grade et par corps du statut général du 24 mars 2005 (loi n° 2005-270),
+    dont le tableau n'est pas lu, puis de L. 4139-16 du code de la défense de 2007 à 2011 :
+    deux ans de moins que depuis 2015 pour les limites inférieures à soixante-cinq ans (loi
+    n° 2010-1330, article 33). Les cinquante-sept ans du non-officier sont la limite des
+    sous-officiers des corps ordinaires, non la plus haute de tous les corps, que le
+    statut de 1972 donne à la version qui précède
   fiabilite: faible pour les valeurs, que les tableaux non lus portent ; haute pour la règle
   textes:
   - {id: LEGIARTI000006540342, article: "L. 4139-16 code de la défense", en_vigueur: 2007-03-30}
   nee_de: LEGIARTI000006540342
   bornes:
-    age_atteint: [null, 2011-07-01]
+    age_atteint: [2005-07-01, 2011-07-01]
   contenu:
     parametres:
       limites: {non_officier: 57, officier: 64}
@@ -147,18 +289,55 @@ approximations:
 - ecart: >-
     le maintien en activité de L. 4139-17 pour les besoins des forces n'est pas présumé
   effet: non mesuré
+- version: avant_1972
+  ecart: >-
+    les cinquante-sept ans du non-officier avant le 14 juillet 1972 sont supposés : la loi
+    n° 59-1482 du 28 décembre 1959, qui fixait les limites des militaires non officiers des
+    armées de terre et de mer, n'est pas lue. Sous la convention de la plus haute limite de
+    la catégorie, les maîtres ouvriers avaient probablement déjà soixante ans, comme dans
+    l'annexe de 1972
+  effet: non mesuré
+- version: [statut_de_1972, avant_2011, loi_de_2010, reforme_2023]
+  ecart: >-
+    une rupture au 1er juillet 2005 qu'aucun texte ne produit. La fiche prend pour le
+    non-officier la plus haute limite de tous les corps de 1972 à 2005, soixante ans, et
+    celle des sous-officiers des corps ordinaires, cinquante-sept ans, de 2005 à 2011 comme
+    dans les `limites_avant` des versions `loi_de_2010` et `reforme_2023`. Or le modèle
+    (`limiteDe`, moteur/js/droit/limite_age.js) recule au premier
+    jour d'une version l'âge déjà dépassé à son ouverture : le non-officier né du 1er
+    juillet 1945 au 30 juin 1948, qui n'a pas atteint soixante ans au 30 juin 2005 mais a
+    passé cinquante-sept ans, est radié le 1er juillet 2005, entre cinquante-sept et
+    soixante ans. La loi n° 2005-270 ne fait pas tomber de limite à ce jour : son article
+    91 n'ajoute que des « années supplémentaires de service » au-delà de la limite de
+    1972. La rupture tombera avec la décision du propriétaire sur la « plus haute » (voir
+    `sources.a_relire`)
+  effet: non mesuré
 sources:
-  lu_le: 2026-10-14
+  lu_le: 2026-12-01
   prochaine_relecture: 2027-10-10
   a_relire:
   - >-
-    Les tableaux de L. 4139-16 dans leurs rédactions de 2007 à 2023, que l'index LEGI ne
-    reproduit pas (« voir le fac-similé ») : lire leurs fac-similés au Journal officiel.
-    Et le statut général des militaires avant 2007 (lois n° 72-662 et n° 2005-270).
+    Le tableau de L. 4139-16 dans sa rédaction du 30 mars 2007, que l'index LEGI ne
+    reproduit pas (« voir le fac-similé »), et celui du statut général du 24 mars 2005 (loi
+    n° 2005-270) : lire leurs fac-similés au Journal officiel. Les retouches de l'annexe de
+    la loi n° 72-662 de 1976 à 2005, dont celle de la loi n° 99-894 du 22 octobre 1999
+    (article 53, Journal officiel du 23 octobre 1999, p. 15854 à 15860), et les limites
+    d'avant 1972, dont la loi n° 59-1482 du 28 décembre 1959.
   - >-
     Le simulateur ne connaît que l'officier et le non-officier, et leur oppose la limite
     la plus haute de leur catégorie (décision du propriétaire, le 14 octobre 2026) : la
     limite du grade attend que la saisie le porte.
+  - >-
+    Quelle « plus haute » pour le non-officier ? Le statut de 1972 est lu à la plus haute
+    de tous les corps, soixante ans, celle des maîtres ouvriers et des agents techniques
+    principaux des poudres et des essences, quand le sous-officier ordinaire part à
+    cinquante-cinq ans au plus. Depuis 2005 la fiche porte la limite des sous-officiers
+    des corps ordinaires, cinquante-sept puis cinquante-neuf ans, alors que les tableaux
+    de L. 4139-16 que l'index LEGI reproduit, aplatis, depuis la rédaction du 28 mai 2008
+    écrivent soixante-quatre ans, soixante-six depuis le 1er juillet 2011, pour les majors
+    sous-chefs de musique, les maîtres ouvriers et les fonctionnaires détachés à la poste
+    interarmées, et soixante puis soixante-deux pour les sous-officiers du service des
+    essences. Au propriétaire de dire laquelle des deux lectures vaut, pour toute la fiche.
   lectures:
   - type: legifrance
     reference: >-
@@ -171,6 +350,19 @@ sources:
     reference: >-
       décret n° 2011-2103 du 30 décembre 2011, articles 3 à 5, dans l'index JORF du dépôt
     date: 2026-10-10
+  - type: jorf
+    reference: >-
+      loi n° 72-662 du 13 juillet 1972 portant statut général des militaires, articles 33, 69
+      et 111 et annexe, Journal officiel du 14 juillet 1972, p. 7430 à 7442
+      (JORFTEXT000000509303) ; loi n° 75-1000 du 30 octobre 1975, articles 2, 3 et 9, Journal
+      officiel du 31 octobre 1975, p. 11227 à 11230 (JORFTEXT000000513976). Lues en
+      fac-similé ; l'index LEGI ne reproduit pas l'annexe
+    date: 2026-12-01
+  - type: legifrance
+    reference: >-
+      loi n° 2005-270 du 24 mars 2005, articles 91 et 92, et loi n° 99-894 du 22 octobre
+      1999, article 53, dans les index LEGI et JORF du dépôt
+    date: 2026-12-01
 code:
   javascript: >-
     moteur/js/droit/limite_age.js : radiation, radier, emploiDe, classeDe, limiteDe,
@@ -190,10 +382,17 @@ historique:
   jour : le militaire, dont la saisie ne porte ni le grade ni le corps, est radié à la
   limite la plus haute de sa catégorie, et sa pension part de la radiation
   (`droit/limite_age.py`).
+- >-
+  2026-12-01 — action 191, correction n° 5 : le statut général de 1972 lu au Journal
+  officiel. La version `avant_2011`, supposée d'un bloc jusqu'en 2011, est coupée en trois :
+  `avant_1972`, supposée comme avant ; `statut_de_1972`, lue, où la plus haute limite du
+  non-officier est soixante ans et non cinquante-sept, du 14 juillet 1972 à l'abrogation
+  du statut, le 1er juillet 2005 ; `avant_2011`, qui ne garde que 2005 à 2011, inchangée.
 effet: >-
   Tout militaire dont le départ saisi passe la limite la plus haute de sa catégorie —
   cinquante-neuf ans pour le non-officier, soixante-six pour l'officier depuis 2015, deux de
-  moins avant la loi de 2010 — est radié des cadres à cette limite, et sa pension militaire
+  moins de 2005 à la loi de 2010, soixante et soixante-quatre ans sous le statut de 1972 —
+  est radié des cadres à cette limite, et sa pension militaire
   en part : le militaire non officier né en 1975, entré à 21 ans et saisi parti à 64 ans,
   perd 13 % de sa pension au scénario 1 (témoin `statut_militaire`), mesuré le 14 octobre
   2026. Approchée : la limite de son grade, souvent plus basse, et la limite de durée de

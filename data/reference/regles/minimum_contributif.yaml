@@ -54,14 +54,19 @@ versions:
     (article 119) ; l'article 65 sert les pensions de quinze à trente ans d'assurance, et
     l'article 66, de cinq à quinze ans, une rente, que le minimum ne relève pas : le
     minimum est entier à soixante trimestres, et rien en dessous. Présumé : que le code
-    de 1956 (L. 345) et le décret n° 45-0179 d'avant le 12 mai 1976, non lus, n'y
-    changent rien. L'article 118 abaisse les quinze ans à dix ans pour une entrée en
-    jouissance avant le 1er janvier 1947, onze en 1947 et 1948, douze en 1949 et 1950,
-    treize en 1951 et 1952, quatorze en 1953 et 1954 (seuils_transitoires, par l'année
-    de la date d'effet)
+    de 1956 (L. 345) et le décret n° 45-0179 d'avant 1972, non lus, n'y changent rien.
+    Au régime général, l'article 70-2 que le décret n° 72-78 du 28 janvier 1972 écrit
+    (JORFTEXT000000307705, Journal officiel du 29 janvier 1972, p. 1170, lu au
+    fac-similé le 1er décembre 2026) ne sert encore la pension en cent cinquantièmes
+    qu'à l'assuré qui a « au moins quinze années (soit 60 trimestres) » d'assurance, et
+    ne dit rien du minimum. La version finit avec les pensions d'avant le 1er juillet
+    1974 : la loi n° 75-3 et le décret n° 75-109 font la suivante. L'article 118 abaisse
+    les quinze ans à dix ans pour une entrée en jouissance avant le 1er janvier 1947,
+    onze en 1947 et 1948, douze en 1949 et 1950, treize en 1951 et 1952, quatorze en
+    1953 et 1954 (seuils_transitoires, par l'année de la date d'effet)
   fiabilite: faible
   bornes:
-    liquidation.date_effet: [null, 1976-05-12]
+    liquidation.date_effet: [null, 1974-07-01]
   contenu:
     droit: >-
       pas de minimum contributif : la pension au taux de soixante-cinq ans de quinze ans
@@ -85,6 +90,128 @@ versions:
         alignes_en_1973: [cancava, organic]
       fiabilite: estimee
   exemples: aucun trouvé
+- id: pension_minimum_de_1974
+  statut: lue
+  hypothese: >-
+    lue au régime général seul. L'article 8 du décret n° 75-109 ne récrit que l'article
+    70-2 du décret du 29 décembre 1945 ; le régime des salariés agricoles a son décret
+    (n° 50-1225, article 55-5), que le dépôt ne lit que dans sa rédaction du 30 juin 1976,
+    et les artisans et les commerçants l'article 7 du décret n° 73-937, lu dans celle du
+    5 mars 1976 seulement. Présumé pour eux, comme avant le 1er juillet 1974 : aux
+    salariés agricoles, le minimum entier à soixante trimestres et rien en dessous
+    (en_dessous), en attendant le fac-similé du décret n° 75-464 du 9 juin 1975
+    (JORFTEXT000000338093, Journal officiel du 13 juin 1975), qui modifie le décret
+    n° 51-727 de leurs pensions et dont l'index JORF n'a que le titre ; aux artisans et aux commerçants, le minimum en soixantièmes de leurs
+    trimestres d'après 1972. Le niveau estimé (fiabilite) est celui de ces présomptions :
+    il ne suit pas la pension du régime général (soixantiemes_lus_pour). L. 345 du code,
+    auquel le décret renvoie pour le minimum de base, n'est pas lu dans sa rédaction de
+    1975 : la condition d'âge reste celle des versions voisines, la pension au taux de
+    soixante-cinq ans
+  textes:
+  - id: JORFTEXT000000305864
+    reference: >-
+      décret n° 75-109 du 24 février 1975, Journal officiel du 26 février 1975, p. 2260 à
+      2262, lu au fac-similé : l'index JORF n'en porte que le titre
+    article: >-
+      article 8, qui remplace l'article 70-2 du décret n° 45-0179 du 29 décembre 1945
+      (p. 2260 et 2261), et article 20 (p. 2262)
+    publie_le: 1975-02-26
+    citation: >-
+      « Art. 8. — L'article 70-2 du décret susvisé du 29 décembre 1945 est remplacé par les
+      dispositions suivantes : […] II. — Seuls peuvent bénéficier de l'intégralité du
+      minimum de base prévu à l'article L. 345 du code de la sécurité sociale les
+      titulaires d'une pension de vieillesse substituée à une pension d'invalidité et les
+      titulaires de pensions correspondant à une durée d'assurance d'au moins quinze
+      années (soit 60 trimestres) accomplies dans le régime général de la sécurité
+      sociale. Lorsque cette durée est inférieure à quinze années, le minimum de base est
+      réduit à autant de soixantièmes que l'assuré justifie de trimestres d'assurance. Au
+      minimum de base entier ou réduit s'ajoutent, le cas échéant : […] Une bonification
+      de 10 p. 100 du montant du minimum de base […] ; La majoration pour conjoint à
+      charge » ; « Art. 20. — Les dispositions des articles 4 à 8 et 11 à 19 du présent
+      décret s'appliquent aux avantages prenant effet postérieurement au 30 juin 1974. »
+    lu_le: 2026-12-01
+  - id: JORFTEXT000000521931
+    reference: >-
+      loi n° 75-3 du 3 janvier 1975, Journal officiel du 4 janvier 1975, p. 199, lue au
+      fac-similé : elle ouvre la pension à l'assuré de moins de quinze ans d'assurance, qui
+      n'avait qu'une rente, et fait dépendre le minimum de la durée d'assurance
+    article: articles 12, 17, 19 et 21
+    publie_le: 1975-01-04
+    citation: >-
+      « Art. 12. — Au I de l'article L. 331 du code de la sécurité sociale, sont supprimés
+      les mots « et justifie d'une durée minimum d'assurance fixée par voie
+      réglementaire ». » ; « Art. L. 343. — Les montants de la majoration pour conjoint à
+      charge prévue à l'article L. 339 et du minimum de pension prévu à l'article L. 345,
+      sont fixés par décret en tenant compte de la durée d'assurance lorsque celle-ci est
+      inférieure à la durée déterminée par ce décret. » (article 17) ; « Art. 19. — Les
+      articles L. 336 et L. 348 du code de la sécurité sociale sont abrogés. » ; « Art.
+      21. — A l'exclusion des articles du titre II, les dispositions de la présente loi
+      s'appliquent au 1er juillet 1974. »
+    lu_le: 2026-12-01
+  - id: JORFTEXT000000855584
+    reference: >-
+      décret n° 76-404 du 10 mai 1976, Journal officiel du 12 mai 1976, p. 2832, lu au
+      fac-similé : il ne fait que renuméroter l'article, et ferme la version sans changer
+      la règle du régime général
+    article: article 4
+    publie_le: 1976-05-12
+    citation: >-
+      « Art. 4. — Les articles 70-2 et 70-3 actuels du décret susvisé du 29 décembre 1945
+      deviennent respectivement les articles 70-5 et 70-6. Au paragraphe I de l'article
+      70-5 (nouveau), les termes « conformément à l'article 70 ou à l'article 70-1 » sont
+      remplacés par « conformément aux articles 70 à 70-2 ». »
+    lu_le: 2026-12-01
+  - reference: >-
+      circulaire Cnav n° 31/75 du 5 mars 1975, « Réforme de l'assurance vieillesse —
+      application de la loi du 3 janvier 1975 et du décret n° 75-109 du 24 février 1975 »,
+      § 32 et § 7, par la base de législation de la Cnav
+    citation: >-
+      « Le minimum de pension entier est accordé aux titulaires : - d'une pension
+      correspondant à 60 trimestres d'assurance, - d'une pension de vieillesse de
+      substitution à une pension d'invalidité. Lorsque la durée d'assurance est inférieure
+      à 60 trimestres le minimum est proratisé en 60èmes. » (§ 32) ; « l'ensemble des
+      nouvelles dispositions s'appliquent aux avantages prenant effet postérieurement au
+      30 juin 1974, sous les seules réserves ci-après » (§ 7), dont aucune ne touche le
+      minimum
+    lu_le: 2026-12-01
+  nee_de: JORFTEXT000000305864
+  bornes:
+    liquidation.date_effet: [1974-07-01, 1976-05-12]
+  contenu:
+    droit: >-
+      pas de minimum contributif. Au régime général, pour les pensions qui prennent effet
+      après le 30 juin 1974 : la pension au taux de soixante-cinq ans est portée au
+      minimum de base de L. 345, au montant de l'allocation aux vieux travailleurs
+      salariés (pension_minimum_avant_1983.csv), entier à soixante trimestres d'assurance
+      dans le régime ou à l'ex-invalide, réduit en soixantièmes en dessous ; la
+      bonification pour trois enfants et la majoration pour conjoint à charge s'y
+      ajoutent. La pension de moins de quinze ans d'assurance naît à la même date (loi
+      n° 75-3, article 12). Aux salariés agricoles, présumé : le minimum entier à soixante
+      trimestres dans leur régime, aucun en dessous. Aux artisans et aux commerçants,
+      présumé : le minimum en soixantièmes des seuls trimestres d'après 1972, comme à la
+      version suivante
+    parametres:
+      existe: false
+      majoration: aucune
+      seuil_trimestres_cotises: null
+      plafond_avpf: 0
+      ecretement: false
+      cumul_des_minima: false
+      duree_tous_regimes: false
+      pension_minimum:
+        trimestres_du_minimum_entier: 60
+        en_dessous: rien
+        soixantiemes_lus_pour: [regime_general]
+        entier_a_l_ex_invalide: true
+        regimes: [regime_general, msa_salaries, cancava, organic]
+        alignes_en_1973: [cancava, organic]
+      fiabilite: estimee
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 1er décembre 2026, dans la circulaire Cnav n° 31/75 du 5 mars 1975, qui applique
+    la loi et le décret : son § 32 dit la règle sans la chiffrer, et ses exemples portent
+    sur la réversion, la disparition et la majoration de l'article L. 676, aucun sur le
+    minimum réduit
 - id: pension_minimum_de_1976
   statut: lue
   textes:
@@ -606,17 +733,29 @@ approximations:
     calcul les années d'avant 1973 et celles d'après (étape 138.18) : la part que le
     minimum de base relève (décret n° 73-937, article 7) se lit au prorata des trimestres
     d'après 1972, et non sur la pension de ces seules périodes ; le décret n° 73-937
-    renvoie au « II de l'article 70-2 » du décret n° 45-0179, rédaction d'avant 1976
-    que les index n'ont pas, présumé dire la règle de l'article 70-5 ; avant le
-    5 mars 1976, la règle est présumée
+    renvoie au « II de l'article 70-2 » du décret n° 45-0179, celui que le décret
+    n° 75-109 écrit, lu au fac-similé le 1er décembre 2026 : mot pour mot la règle de
+    l'article 70-5 ; avant le 5 mars 1976, la règle des artisans et des commerçants est
+    présumée
   effet: non mesuré
 - ecart: >-
     avant le 1er juillet 1974 au régime général, la coordination des régimes de salariés
     et de non-salariés (décret n° 58-436, article 4) portait la fraction de chaque régime
     au minimum « réduit au prorata de la durée des périodes accomplies sous ledit régime
     par rapport à la durée totale », quand l'assuré réunissait quinze ans tous régimes ;
-    le modèle proratise chaque régime sur soixante trimestres
+    le modèle, depuis la correction du 21 novembre 2026, ne porte au minimum entier que
+    la pension du régime où l'assuré a soixante trimestres (le seuil abaissé de 1945 à
+    1954), et rien en dessous, sans regarder la durée tous régimes
   effet: non mesuré
+- version: pension_minimum_de_1976
+  ecart: >-
+    l'article 11 du décret n° 76-404 applique son article 4 aux pensions « prenant effet
+    postérieurement au 30 juin 1976 » ; la version pension_minimum_de_1976 commence au 12
+    mai 1976, date de sa publication. Au régime général, la règle est la même depuis le
+    1er juillet 1974 (version pension_minimum_de_1974) ; aux salariés agricoles, la
+    version de 1976 sert déjà les soixantièmes aux pensions du 12 mai au 30 juin 1976
+  effet: >-
+    nul au régime général ; aux salariés agricoles, non mesuré
 - ecart: >-
     la condition de subsidiarité (L. 351-10-1), depuis 2012, se présume remplie : toutes les
     pensions auxquelles l'assuré peut prétendre sont demandées
@@ -646,14 +785,21 @@ sources:
     minimum qui borne le total quand la majoration des périodes cotisées est due, et la
     durée sur laquelle la caisse le proratisait de 2004 à 2008.
   - >-
-    Avant le 12 mai 1976 : l'article 13 de l'ordonnance n° 45-170, L. 345 du code de 1956
-    et les rédactions du décret n° 45-0179 d'avant 1976, au fac-similé du Journal
-    officiel (les index n'en ont rien) ; avant la loi n° 75-3 et le 1er juillet 1974, la
-    rente des moins de quinze ans d'assurance n'était peut-être pas portée au minimum.
+    Avant le 1er juillet 1974 : l'article 13 de l'ordonnance n° 45-170, L. 345 du code de
+    1956 et les rédactions du décret n° 45-0179 d'avant 1972, au fac-similé du Journal
+    officiel (les index n'en ont rien) ; la rente des moins de quinze ans d'assurance
+    (L. 336, que la loi n° 75-3 abroge au 1er juillet 1974) n'était peut-être pas portée
+    au minimum. L. 345 dans sa rédaction de 1975, auquel l'article 70-2 du décret
+    n° 75-109 renvoie, pour l'âge et l'inaptitude.
   - >-
-    Avant le 1er avril 1983 : le décret n° 50-1225 avant le 30 juin 1976, le décret
-    n° 73-937 avant le 5 mars 1976 et l'article 70-2 du décret n° 45-0179 auquel il
-    renvoie, au fac-similé ; la règle de la coordination de 1958 avant juillet 1974 ; et
+    Avant le 1er avril 1983 : le décret n° 50-1225 avant le 30 juin 1976, et le décret
+    n° 75-464 du 9 juin 1975 (JORFTEXT000000338093, Journal officiel du 13 juin 1975),
+    « améliorations et simplifications […] des personnes âgées du régime des travailleurs
+    salariés agricoles », qui modifie le décret n° 51-727 et dont l'index JORF n'a que le
+    titre : porte-t-il les soixantièmes aux salariés agricoles avant le 30 juin 1976 ? La
+    rédaction du 30 juin 1976 de l'article 55-5 renvoie « aux articles 55 à 55-2 », comme
+    l'article 70-5 du régime général après sa renumérotation. Le décret n° 73-937 avant le 5 mars
+    1976, au fac-similé ; la règle de la coordination de 1958 avant juillet 1974 ; et
     ce qui s'ajoutait au minimum, la rente des assurances sociales au 31 décembre 1940 et
     celle des retraites ouvrières et paysannes, que le modèle ne connaît pas.
   - Relire les montants à chaque revalorisation de janvier (circulaire Cnav « Revalorisation
@@ -730,6 +876,24 @@ sources:
       D. 634-6
     url: https://legislation.lassuranceretraite.fr/#/references-reglementaires?file_leaf_ref=circulaire_rsi_2009_031_09062009.pdf
     date: 2026-10-19
+  - type: jorf
+    reference: >-
+      décret n° 75-109 du 24 février 1975, articles 8, 17, 19 et 20 (Journal officiel du
+      26 février 1975, p. 2260 à 2262) ; loi n° 75-3 du 3 janvier 1975, articles 12, 17, 19
+      et 21 (Journal officiel du 4 janvier 1975, p. 199) ; décret n° 76-404 du 10 mai
+      1976, article 4 (Journal officiel du 12 mai 1976, p. 2832) ; décret n° 72-78 du 28
+      janvier 1972, article 70-2 (Journal officiel du 29 janvier 1972, p. 1170). Lus aux
+      fac-similés du Journal officiel, l'index JORF n'en portant que les titres
+    date: 2026-12-01
+  - type: circulaire_cnav
+    reference: >-
+      circulaire n° 31/75 du 5 mars 1975, § 1, 31, 32 et 7 : « une pension
+      proportionnelle pouvant dorénavant être accordée à partir d'un trimestre
+      d'assurance » ; la rente de L. 336, qui « ne doit donc plus être attribuée à compter
+      du 1er juillet 1974 » ; le minimum « proratisé en 60èmes » sous soixante
+      trimestres ; pour les avantages « prenant effet postérieurement au 30 juin 1974 »
+    url: https://legislation.lassuranceretraite.fr/#/references-reglementaires?file_leaf_ref=CR_CN_3175_05031975.aspx
+    date: 2026-12-01
 textes_a_rattacher:
 - reference: L. 351-10 CSS
 - reference: D. 351-2-1 CSS, dernier alinéa (décret n° 2008-1509, articles 6 et 8)
@@ -846,6 +1010,13 @@ historique:
   l'article 119 de l'ordonnance n° 45-2454, dans la rédaction de la loi n° 48-1306 du 23
   août 1948 ; le seuil abaissé à dix, puis onze à quatorze ans de 1945 à 1954 (article
   118) ; le modèle portait les petites carrières au minimum en soixantièmes.
+- >-
+  2026-12-01 — au régime général, le minimum réduit en soixantièmes vaut pour les
+  pensions qui prennent effet depuis le 1er juillet 1974, et non depuis le 12 mai 1976 :
+  lu aux articles 8 et 20 du décret n° 75-109 du 24 février 1975, que le décret n° 76-404
+  ne fait que renuméroter, et à la circulaire Cnav n° 31/75 ; la correction du 21
+  novembre ne vaut plus que pour les pensions d'avant le 1er juillet 1974. Les salariés
+  agricoles, dont le texte de 1974 à 1976 n'est pas lu, gardent la règle présumée.
 exemples:
 - cnav_2005_30_minimum_majore_monopensionne
 - sp_a15703_minimum_contributif_2026
@@ -856,10 +1027,12 @@ effet: >-
   polypensionné au-delà de la durée requise recevait son minimum au prorata de la durée
   de proratisation et non de sa durée tous régimes ; l'AVPF n'entrait pas dans la
   majoration depuis septembre 2023 ; l'artisan ou le commerçant qui a des années d'avant
-  1973 recevait, depuis 1983, son minimum en plus de sa pension en points. Avant le 12
-  mai 1976, la pension de moins de quinze ans d'assurance était portée au minimum en
-  soixantièmes, que la loi ne sert pas (né en 1910, 41 trimestres, parti en 1975 :
-  364,61 € au lieu de 301,55 €).
+  1973 recevait, depuis 1983, son minimum en plus de sa pension en points. Avant le 1er
+  juillet 1974, la pension de moins de quinze ans d'assurance était portée au minimum en
+  soixantièmes, que le droit ne servait pas. Du 1er juillet 1974 au 11 mai 1976, celle
+  du régime général n'y était plus portée depuis le 21 novembre 2026, quand le décret
+  n° 75-109 l'y porte (né en 1910, 40 trimestres, pension du 1er octobre 1975 : 258,38 €
+  au lieu de 355,71 €).
 referents:
   trajectoire:
     equivalent: >-

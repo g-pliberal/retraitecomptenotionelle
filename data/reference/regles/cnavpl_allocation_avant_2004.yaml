@@ -2,9 +2,10 @@ schema_version: 1
 id: cnavpl_allocation_avant_2004
 intitule: >-
   L'allocation de vieillesse des professions libérales, jusqu'au 31 décembre 2003 : à 65
-  ans, ou dès 60 ans, à la cessation de l'activité, affectée des coefficients
-  d'anticipation de R. 643-7 — 0,75 à 60 ans, 0,80 à 61, 0,85 à 62, 0,90 à 63, 0,95 à 64
-  —, que la durée n'annule pas.
+  ans, et, depuis le décret n° 84-1112 du 7 décembre 1984, dès 60 ans, à la cessation de
+  l'activité, affectée des coefficients d'anticipation de son article 2 bis, puis de
+  R. 643-7 — 0,75 à 60 ans, 0,80 à 61, 0,85 à 62, 0,90 à 63, 0,95 à 64 —, que la durée
+  n'annule pas.
 domaine: decote_surcote
 regimes: [cnavpl]
 etape: liquider_chaque_regime
@@ -15,28 +16,106 @@ lit:
 - la date d'effet de l'allocation, avant le 1er janvier 2004
 ecrit:
 - >-
-  l'âge d'ouverture de la base (60 ans) et le coefficient d'anticipation de
-  l'allocation, que `abattement_points` rend à `liquider_chaque_regime`
+  l'âge d'ouverture de la base (65 ans, 60 depuis le décret n° 84-1112) et le
+  coefficient d'anticipation de l'allocation, que `abattement_points` rend à
+  `liquider_chaque_regime`
 dates_qui_decident:
 - liquidation.date_effet
 versions:
-- id: avant_le_code
-  statut: supposee
-  hypothese: >-
-    avant le 21 décembre 1985, l'allocation relève des décrets que le code de 1985
-    reprend, que l'index LEGI du dépôt ne porte pas : la fiche présume la règle du code
-  fiabilite: >-
-    faible : rien n'est lu avant la codification de 1985, ni la date à laquelle
-    l'anticipation dès soixante ans est née
+- id: decret_de_1949
+  statut: lue
+  textes:
+  - id: JORFTEXT000000300180
+    article: >-
+      décret n° 49-456 du 30 mars 1949, article 2, rédaction d'origine, Journal officiel
+      du 2 avril 1949, p. 3429
+    publie_le: 1949-04-02
+    citation: >-
+      « L'entrée en jouissance de l'allocation est fixée au premier jour du trimestre civil
+      qui suit la demande sans pouvoir être antérieure au soixante-cinquième anniversaire,
+      ou lorsque le requérant est reconnu inapte au travail, au soixantième anniversaire. »
+    lu_le: 2026-12-01
+  nee_de: JORFTEXT000000300180
   bornes:
-    liquidation.date_effet: [null, 1985-12-21]
+    liquidation.date_effet: [null, 1984-12-13]
   contenu:
+    droit: >-
+      l'allocation à soixante-cinq ans, entière, sans anticipation ni coefficient ; à
+      soixante ans pour le requérant reconnu inapte au travail. Aucun des décrets qui
+      modifient le décret n° 49-456 de 1949 à 1984 ne touche son article 2, d'après leurs
+      notices à l'index du Journal officiel ; la loi n° 84-2 du 2 janvier 1984 n'ouvre
+      l'anticipation qu'« avec application de coefficients d'anticipation fixés par
+      décret », que seul le décret n° 84-1112 fixe (version avant_le_code)
+    parametres:
+      age_ouverture: 65
+      age_taux_plein: 65
+      decote_par_trimestre: null
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    l'index du Journal officiel de la DILA, le 1er décembre 2026 : les notices des quatorze
+    décrets qui modifient le décret n° 49-456 de 1949 à 1983, sans exemple chiffré ; la
+    CNAVPL ne publie rien sur ses allocations d'avant 1985
+- id: avant_le_code
+  statut: lue
+  textes:
+  - id: JORFTEXT000000700805
+    article: >-
+      décret n° 84-1112 du 7 décembre 1984, articles 1er et 2, qui récrit l'article 2 du
+      décret n° 49-456 et y insère l'article 2 bis, Journal officiel du 13 décembre 1984,
+      p. 3840
+    publie_le: 1984-12-13
+    citation: >-
+      « L'entrée en jouissance de l'allocation est fixée au premier jour du trimestre civil
+      qui suit cette demande sans pouvoir être antérieure au soixante-cinquième
+      anniversaire, ou au soixantième au profit des personnes mentionnées à l'article
+      L. 653 du code de la sécurité sociale » (article 2) ; « Les assurés peuvent recevoir à
+      partir de l'âge de soixante ans et dans les conditions fixées au deuxième alinéa de
+      l'article L. 653 du code de la sécurité sociale une allocation de vieillesse calculée
+      conformément aux articles 6 à 7 bis ci-dessous et affectée des coefficients
+      d'anticipation déterminés comme suit : 0,75 si l'allocation est attribuée lorsque
+      l'assuré est âgé de soixante ans. 0,80 si l'allocation est attribuée lorsque l'assuré
+      est âgé de soixante et un ans. 0,85 si l'allocation est attribuée lorsque l'assuré
+      est âgé de soixante-deux ans. 0,90 si l'allocation est attribuée lorsque l'assuré est
+      âgé de soixante-trois ans. 0,95 si l'allocation est attribuée lorsque l'assuré est
+      âgé de soixante-quatre ans. » (article 2 bis)
+    lu_le: 2026-12-01
+  - id: JORFARTI000002280328
+    article: >-
+      loi n° 84-2 du 2 janvier 1984, article 2, qui insère le deuxième alinéa de l'article
+      L. 653 du code de la sécurité sociale, Journal officiel du 3 janvier 1984
+    publie_le: 1984-01-03
+    citation: >-
+      « Les allocations peuvent être accordées à partir de l'âge de soixante ans avec
+      application de coefficients d'anticipation fixés par décret et sous réserve de la
+      cessation de l'activité professionnelle libérale au titre de laquelle l'allocation
+      est demandée. »
+    lu_le: 2026-12-01
+  nee_de: JORFTEXT000000700805
+  bornes:
+    liquidation.date_effet: [1984-12-13, 1985-12-21]
+  contenu:
+    droit: >-
+      l'allocation dès soixante ans, à la cessation de l'activité libérale, affectée des
+      coefficients d'anticipation de l'article 2 bis, que R. 643-7 reprend en 1985, aux
+      renvois près (version code_de_1985) ; entière à soixante-cinq ans. Le décret n'a pas
+      de date propre : la version commence au jour de sa publication, que porte l'index de
+      la DILA ; le lendemain ou le jour franc du décret du 5 novembre 1870 ne changeraient
+      aucune pension. Au texte, l'entrée en jouissance est « au premier jour du trimestre
+      civil qui suit » la demande, le 1er janvier 1985 au plus tôt ; dans le modèle, qui ne
+      date une pension qu'un 1er du mois, aucune ne prend effet entre le 2 et le
+      31 décembre 1984
     parametres:
       age_ouverture: 60
       age_taux_plein: 65
       decote_par_trimestre: 0.0125
-    droit: celui de la version code_de_1985, présumé
+    conditions: >-
+      la cessation de l'activité libérale (L. 653, deuxième alinéa), que le départ déclaré
+      représente ; les coefficients ne dépendent que de l'âge, aucune durée ne les annule
   exemples: aucun trouvé
+  exemples_cherches: >-
+    l'index du Journal officiel de la DILA, le 1er décembre 2026 : « coefficients
+    d'anticipation » près de « professions libérales », jusqu'en 1990, sans résultat ; ni
+    circulaire ni exemple chiffré de la CNAVPL pour 1985
 - id: code_de_1985
   statut: lue
   textes:
@@ -102,7 +181,9 @@ versions:
   exemples: aucun trouvé
 approximations:
 - version: [avant_le_code, code_de_1985]
-  textes: R. 643-7 CSS, LEGIARTI000006751830
+  textes: >-
+    R. 643-7 CSS, LEGIARTI000006751830 ; avant lui, l'article 2 bis du décret n° 49-456
+    (décret n° 84-1112, JORFTEXT000000700805), aux renvois près
   ecart: >-
     R. 643-7 compte l'âge en années révolues — « lorsque l'assuré est âgé de soixante
     ans » : 0,75 jusqu'à la veille de ses soixante et un ans ; le modèle compte 1,25 %
@@ -112,20 +193,71 @@ approximations:
   effet: >-
     au plus trois trimestres, 3,75 % de l'allocation, pour un départ entre deux âges
     entiers ; rien à un âge entier
-- version: [avant_le_code, code_de_1985]
-  textes: R. 643-6 CSS ; L. 643-2 CSS, deuxième alinéa
+- version: [decret_de_1949, avant_le_code, code_de_1985]
+  textes: >-
+    R. 643-6 CSS ; L. 643-2 CSS, deuxième alinéa ; avant eux, l'article 2 du décret
+    n° 49-456 (JORFTEXT000000300180, puis JORFTEXT000000700805) et son article 5, inséré
+    par le décret n° 74-435 du 15 mai 1974 (JORFTEXT000000329129)
   ecart: >-
     l'inapte, le grand invalide, l'ancien déporté ou interné ont l'allocation à
     soixante ans sans coefficient (R. 643-6, L. 643-2) ; les anciens prisonniers de
     guerre, de soixante-cinq à soixante ans selon la captivité (R. 643-9) : le modèle
-    ne les sert pas ici, la fiche `inaptitude_au_travail` ne nommant pas la CNAVPL
+    ne les sert pas ici, la fiche `inaptitude_au_travail` ne nommant pas la CNAVPL.
+    Dès 1949, le « requérant [...] reconnu inapte au travail » l'a « au soixantième
+    anniversaire » (décret n° 49-456, article 2) ; les anciens prisonniers de guerre et
+    anciens combattants l'ont plus tôt depuis le décret n° 74-435, dont l'index ne porte
+    que la notice : « conditions spéciales d'admission à la retraite »
   effet: non mesuré
-- version: [avant_le_code, code_de_1985]
-  textes: R. 643-6 CSS
+- version: [decret_de_1949, avant_le_code, code_de_1985]
+  textes: >-
+    R. 643-6 CSS ; avant lui, l'article 2 du décret n° 49-456, dans ses deux rédactions
+    (JORFTEXT000000300180, JORFTEXT000000700805)
   ecart: >-
-    l'entrée en jouissance est « fixée au premier jour du trimestre civil qui suit
-    cette demande » ; le modèle la date au premier jour du mois qui suit l'âge
+    l'entrée en jouissance est « fixée au premier jour du trimestre civil qui suit la
+    demande » en 1949, « cette demande » depuis 1984 ; le modèle la date au premier jour
+    du mois qui suit l'âge
   effet: au plus deux mois d'allocation
+- version: avant_le_code
+  textes: >-
+    décret n° 49-456, articles 2 et 2 bis, rédaction du décret n° 84-1112
+    (JORFTEXT000000700805)
+  ecart: >-
+    le modèle sert l'allocation à la première date où elle s'ouvre : le libéral de
+    soixante à soixante-quatre ans au 1er janvier 1985, qui a cessé plus tôt, la reçoit
+    ce jour-là, minorée à vie, quand il pouvait attendre ses soixante-cinq ans et
+    l'avoir entière ; et seulement s'il a une autre pension ouverte à son départ, le
+    départ du seul libéral, demandé avant le 1er janvier 1985 et avant soixante-cinq
+    ans, étant dit non ouvert. Ce 1er janvier, presque tous sont entre deux âges
+    entiers, où le coefficient du modèle dépasse celui du texte (première
+    approximation) : né le 15 juin 1920, 0,975 quand l'article 2 bis dit 0,95 ; né le
+    15 janvier 1920, 0,9875 pour 0,95 ; né le 15 septembre 1924, 0,7625 pour 0,75
+  effet: >-
+    de 1,25 à 25 % de l'allocation dans le modèle, de 5 à 25 % au texte, à vie, pour
+    l'assuré né de 1920 à 1924 parti avant 1985, contre un à cinq ans d'allocation
+    servis plus tôt
+- version: decret_de_1949
+  textes: >-
+    décret n° 49-456, articles 7 et 19, rédaction d'origine (JORFTEXT000000300180,
+    Journal officiel du 2 avril 1949, p. 3429) ; décret n° 83-677 du 18 juillet 1983
+    (JORFTEXT000000686565), par sa notice
+  ecart: >-
+    le modèle ouvre l'allocation à tout libéral de soixante-cinq ans. L'article 7 la
+    réserve : « Peuvent seules bénéficier des allocations de vieillesse les personnes
+    qui justifient : 1° Avoir exercé leur profession comme dernière activité pendant dix
+    années consécutives. [...] 2° Avoir versé régulièrement les cotisations légalement
+    exigibles. » Cinq décrets le modifient ou le complètent de 1949 à 1961, que l'index
+    ne porte que par leur notice, et le décret n° 83-677 lève la condition : l'allocation
+    « est désormais due dès que l'assuré justifie d'un trimestre d'assurance et même si
+    celui-ci n'a pas exercé une profession libérale comme dernière activité » (notice).
+    L'article 19 fait entrer le décret en vigueur « pour le droit à l'allocation à
+    compter du 1er avril 1949 », quand la ligne du régime commence le 1er janvier 1949,
+    avec les cotisations
+  effet: >-
+    non mesuré pour la condition d'exercice : avant le décret n° 83-677, le salarié
+    devenu libéral sur le tard et le libéral qui finit salarié reçoivent du modèle une
+    allocation que l'article 7 leur refusait. Nul pour la date : au libéral né en
+    janvier ou février 1884, servi le 1er février ou le 1er mars 1949, le modèle ne
+    compte aucun trimestre, et son allocation est de 0 €
 - version: pension_en_points
   textes: R. 643-6 CSS
   ecart: >-
@@ -189,9 +321,13 @@ effet: >-
   Tout libéral parti de 60 à 64 ans avant 2004 : le modèle le disait non ouvert à la
   base, qu'il n'ouvrait qu'à 65 ans, et la lui servait pourtant sans coefficient quand
   une complémentaire ouverte à 60 ans ouvrait la liquidation ; il la sert désormais dès
-  60 ans, au coefficient de R. 643-7.
+  60 ans, au coefficient de R. 643-7. Depuis le 1er décembre 2026, il ne le fait plus
+  pour les allocations d'avant le décret n° 84-1112 : parti à 60 ans le 1er juillet
+  1975, le libéral né en juin 1915 recevait l'allocation aussitôt, à 0,75, à vie ; son
+  départ n'est plus ouvert avant 65 ans, et l'ancien salarié que le régime général sert
+  dès 60 ans reçoit son allocation de libéral le 1er juillet 1980, entière.
 sources:
-  lu_le: 2026-11-12
+  lu_le: 2026-12-01
   prochaine_relecture: 2027-11-03
   a_relire:
   - >-
@@ -212,11 +348,40 @@ sources:
     sa base, qu'il étendait, est corrigé : elle lit la durée requise de la base. Restent
     à lire la CARPV, la CAVEC et la CPRN.
   - >-
-    Lue le 3 novembre 2026 (file L de la vague 6, action 130), quand la base des
-    libéraux cessa de s'ouvrir à l'âge de ses complémentaires : elle ne s'ouvrait avant
-    2004 qu'à 65 ans dans la fiche du régime. Lire les décrets d'avant la codification
-    de 1985, au Journal officiel, pour dater l'anticipation dès soixante ans.
+    Les allocations d'avant le code de 1985, lues le 1er décembre 2026 aux fac-similés
+    du Journal officiel : soixante-cinq ans sans anticipation jusqu'au décret n° 84-1112,
+    soixante ans avec coefficients depuis. Restent à lire : le premier alinéa de
+    l'article L. 653 de l'ancien code, qui nomme ceux qui ont l'allocation à soixante
+    ans sans coefficient, et que l'index ne porte pas ; l'article 5 du décret n° 49-456,
+    inséré par le décret n° 74-435 du 15 mai 1974 (anciens prisonniers de guerre et
+    anciens combattants), dont l'index n'a que la notice ; les rédactions de l'article
+    7, la condition d'exercice comme dernière activité, entre les décrets n° 49-1586 et
+    n° 83-677, et ce que devient la condition de ressources que l'article 5 écartait
+    (« L'octroi des allocations de vieillesse n'est subordonné à aucune condition de
+    ressources ») après son abrogation par le décret n° 49-1586 du 10 décembre 1949,
+    que l'index ne porte que par leurs notices ; le jour d'entrée en vigueur du décret
+    n° 84-1112, publié sans date propre — celui de la publication, retenu ici, le
+    lendemain ou le jour franc —, question laissée au propriétaire pour tous les textes
+    d'avant 2004 et sans effet ici, le modèle ne datant une pension qu'un 1er du mois et
+    l'allocation n'entrant en jouissance qu'un premier jour de trimestre civil.
   lectures:
+  - type: jorf
+    reference: >-
+      décret n° 84-1112 du 7 décembre 1984 (JORFTEXT000000700805), en entier, au
+      fac-similé du Journal officiel du 13 décembre 1984, p. 3840 et 3841 : six articles,
+      aucune date d'effet ; décret n° 49-456 du 30 mars 1949 (JORFTEXT000000300180),
+      articles 2, 5, 7 et 19, au fac-similé du Journal officiel du 2 avril 1949, p. 3429
+    date: 2026-12-01
+  - type: jorf
+    reference: >-
+      loi n° 84-2 du 2 janvier 1984, article 2 (JORFARTI000002280328), dans l'index du
+      Journal officiel de la DILA ; les notices, au même index, des textes qui modifient
+      le décret n° 49-456 de 1949 à 1984 (décrets n° 49-1586, 50-433, 50-1089, 52-654, du
+      8 octobre 1954, 55-460, 56-410, 58-265, 61-150, 61-943, 74-435, 78-446, 79-958 et
+      83-677) : aucune ne nomme son article 2 avant le décret n° 84-1112 ; cinq nomment
+      son article 7 de 1949 à 1961 (n° 49-1586, 50-1089, 56-410, 58-265, 61-943), puis le
+      décret n° 83-677
+    date: 2026-12-01
   - type: legifrance
     reference: >-
       R. 643-6 CSS (LEGIARTI000006751828) et R. 643-7 CSS (LEGIARTI000006751830), en
@@ -281,3 +446,9 @@ historique:
 - >-
   2026-11-12 — l'écart de date d'effet déclaré pour la pension en points (R. 643-6),
   avec ses lectures ; la règle, écrite, reste hors du moteur (action 192, étape 3).
+- >-
+  2026-12-01 — la version supposée d'avant le code, lue aux fac-similés du Journal
+  officiel et coupée au 13 décembre 1984 : soixante-cinq ans sans anticipation avant le
+  décret n° 84-1112 (version `decret_de_1949`), soixante ans avec coefficients depuis
+  (version `avant_le_code`, désormais lue). Le dépôt servait l'allocation dès soixante
+  ans, à 0,75, depuis 1949.
