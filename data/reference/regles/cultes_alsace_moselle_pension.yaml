@@ -3,11 +3,10 @@ id: cultes_alsace_moselle_pension
 intitule: >-
   Le ministre d'un culte reconnu d'Alsace-Moselle, et l'employé des secrétariats de ses
   autorités supérieures, mis à la retraite parce qu'il est devenu durablement incapable
-  d'exercer son ministère, reçoit de l'État, sans avoir cotisé, après dix années de
-  services au moins, une pension de 20/60 de ses émoluments, augmentée de 1/60 par année
-  accomplie de la onzième à la trentième et de 1/120 au-delà, 45/60 au plus ; aucun
-  certificat médical ne lui est demandé à partir de 70 ans en 1910, de 65 ans depuis 1978,
-  de 60 ans depuis 2001.
+  d'exercer son ministère, reçoit de l'État, après dix années de services au moins, une
+  pension de 20/60 de ses émoluments, augmentée de 1/60 par année accomplie de la onzième
+  à la trentième et de 1/120 au-delà, 45/60 au plus ; aucun certificat médical ne lui est
+  demandé à partir de 70 ans en 1910, de 65 ans depuis 1978, de 60 ans depuis 2001.
 domaine: duree
 regimes: [cultes_alsace_moselle]
 etape: liquider_chaque_regime
@@ -39,6 +38,15 @@ dates_qui_decident:
 versions:
 - id: loi_locale_1909
   statut: lue
+  hypothese: >-
+    La version n'est lue qu'à compter du 1er avril 1910, jour où la loi entre en vigueur
+    (article 14, qui l'applique de ce jour aux ministres mis à la retraite depuis sa
+    publication) : avant, valent les lois du 13 mai 1884 et du 6 juillet 1901, que
+    l'article 12 abroge et qui ne sont pas lues, et la borne de début reste ouverte faute
+    de les avoir lues. Lue pour le droit ; supposée, entre le retour à la France et le
+    13 avril 1923, pour le débiteur et la monnaie : la convention du 3 mars 1920 met déjà
+    les pensions à la charge de l'État français (version decrets_de_1923_a_1934), et les
+    marks sont comptés en francs par un texte non lu.
   textes:
   - reference: >-
       loi locale du 15 novembre 1909 relative aux traitements et pensions des ministres
@@ -60,6 +68,29 @@ versions:
     empreinte: >-
       sha256:4409ed75fa679b5c2a3c3fab6e7599615e735384b558dde000b6b453183aa5b3, le PDF du
       recueil (467 442 octets), téléchargé sur bas-rhin.gouv.fr le 24 novembre 2026
+  - reference: loi locale du 15 novembre 1909, même recueil, page 87
+    article: article 10, cinquième et sixième alinéas
+    citation: >-
+      « Le Ministère peut, après avis des supérieurs de l'intéressé, laisser à un ministre
+      du culte relevé de ses fonctions par mesure disciplinaire une partie de sa pension
+      légale conformément à l'article 75, dernier alinéa de la loi sur le statut des
+      fonctionnaires. » ; « Les dispositions relatives au payement des pensions des
+      fonctionnaires pour le trimestre qui suit le mois du décès (art. 69 de la loi sur
+      le statut des fonctionnaires) seront appliquées par analogie. »
+    lu_le: 2026-12-01
+  - reference: loi locale du 15 novembre 1909, même recueil, pages 87 et 88
+    article: articles 12 et 14
+    citation: >-
+      article 12 : sont abrogées « notamment » la loi du 13 mai 1884, sur l'octroi « de
+      pensions aux ministres des cultes mis à la retraite », et « la loi du 6 juillet 1901
+      (G. B., p. 50), relative aux traitements et pensions des pasteurs protestants et aux
+      pensions de leurs veuves et orphelins » ; article 14 : « La présente loi entrera en
+      vigueur le 1er avril 1910. Les dispositions relatives aux pensions s'appliqueront de
+      ce jour également aux ministres des cultes mis à la retraite entre la date de la
+      publication de cette loi et le 31 mars 1910, ainsi qu'aux veuves et orphelins des
+      ministres du culte protestant et du culte israélite mis à la retraite ou décédés en
+      service durant cette période. »
+    lu_le: 2026-12-01
   - reference: >-
       loi du 31 mars 1873 relative au statut des fonctionnaires d'Empire, même recueil,
       page 12
@@ -85,19 +116,53 @@ versions:
       viagère » ; article 43 : « En aucun cas, le total de la pension ne pourra dépasser
       les émoluments de service, comptant pour la pension, touchés en dernier lieu. »
     lu_le: 2026-11-24
+  - reference: loi du 31 mars 1873, même recueil, page 18
+    article: article 69
+    citation: >-
+      « Lorsqu'un pensionné laisse une veuve ou des descendants légitimes ou légitimés, la
+      pension […] continue à être payée pendant le trimestre qui suit le mois du décès en
+      y imputant les arrérages échus au jour du décès. Le payement est fait d'avance en
+      une seule somme. » ; « Le payement peut aussi être accordé, avec l'approbation de
+      l'autorité centrale (oberste Reichsbehörde), si le défunt laisse dans le besoin des
+      ascendants, des frères ou sœurs, des enfants de frères ou sœurs, des enfants
+      recueillis (Pflegekinder), dont l'entretien était, en tout ou pour la plus grande
+      partie, à sa charge, ou si, et dans la mesure où, sa succession ne suffit pas à
+      couvrir les frais de sa dernière maladie et de ses funérailles. »
+    lu_le: 2026-12-01
   - reference: >-
       règlement ministériel du 19 mars 1910 portant règlement d'administration publique
       pour l'exécution de la loi du 15 novembre 1909, même recueil, page 97
     article: articles 7 et 8
     citation: >-
-      « La demande d'agrément devra être appuyée du consentement du ministre du culte, et,
-      s'il n'a pas encore accompli l'âge de 70 ans, d'une attestation d'un médecin
-      assermenté. » ; sans consentement, « la mise à la retraite s'effectuera à
-      l'expiration du trimestre qui suit le mois au cours duquel la décision prononçant
-      l'admission à la retraite a été notifiée au ministre du culte ; à ce moment cesse
-      le paiement du traitement ou du supplément de traitement, et la pension commence à
-      être due »
-    lu_le: 2026-11-24
+      article 7 : dans la demande d'agrément, « il y a lieu d'indiquer le jour à partir
+      duquel l'admission à la retraite aura à prendre effet. La demande d'agrément devra
+      être appuyée du consentement du ministre du culte, et, s'il n'a pas encore accompli
+      l'âge de 70 ans, d'une attestation d'un médecin assermenté. » ; article 8 : « Si un
+      ministre du culte catholique ou un rabbin doit être mis à la retraite pour
+      incapacité de service, sans qu'il y ait consentement de la part de l'intéressé, les
+      prescriptions de l'article 7 sont applicables […]. Dans ce cas la mise à la retraite
+      s'effectuera à l'expiration du trimestre qui suit le mois au cours duquel la
+      décision prononçant l'admission à la retraite a été notifiée au ministre du culte ;
+      à ce moment cesse le paiement du traitement ou du supplément de traitement, et la
+      pension commence à être due. » ; « Pour la mise à la retraite non volontaire d'un
+      pasteur auxiliaire protestant occupant un poste budgétaire, les dispositions de
+      l'arrêté concernant la mise à la retraite non volontaire des pasteurs protestants
+      du 9 mars 1903 sont également applicables. »
+    lu_le: 2026-12-01
+  - reference: >-
+      arrêté ministériel du 9 mars 1903 relatif à la mise à la retraite non volontaire des
+      pasteurs protestants, même recueil, page 69
+    article: articles 3, 6 et 7
+    citation: >-
+      article 3 : « Le traitement plein continue à être payé jusqu'à la fin du trimestre
+      qui suit le mois au cours duquel la décision de sa mise à la retraite lui a été
+      notifiée. » ; article 6 : quand la décision est ratifiée, le plein traitement est
+      payé jusqu'à la fin du trimestre « qui suit le mois au cours duquel a été notifiée
+      au pasteur la décision du souverain du pays (chef de l'Etat) » ; article 7 : « La
+      pension commence à être payée (article 3 de la loi du 6 juillet 1901), le cas
+      échéant après l'expiration des délais fixés à l'article 3, alinéa 2, et à
+      l'article 6. »
+    lu_le: 2026-12-01
   - reference: >-
       loi du 20 mai 1911 relative au budget d'Alsace-Lorraine pour l'exercice 1911, même
       recueil, page 110
@@ -127,11 +192,13 @@ versions:
       les ministres des cultes rétribués par l'État que nomment les articles 1er à 6 —
       vicaires généraux, chanoines, curés, desservants, chapelains et vicaires
       catholiques, pasteurs et ministres auxiliaires protestants, grands rabbins et
-      rabbins — ; par analogie, les secrétaires généraux, secrétaires et contrôleurs
-      des secrétariats des autorités supérieures des cultes dont c'est l'occupation
-      principale (loi du 20 mai 1911, article 12). Avant le 1er avril 1910, la loi du
-      13 mai 1884 (catholiques) et celle du 6 juillet 1901 (pasteurs), que l'article 12
-      abroge, et qui ne sont pas lues.
+      rabbins — ; par analogie, les secrétaires généraux, secrétaires et contrôleurs,
+      ainsi que les expéditionnaires et garçons de bureau, des secrétariats des autorités
+      supérieures des cultes, quand cet emploi est leur occupation principale (loi du
+      20 mai 1911, article 12). Avant le 1er avril 1910, la loi du 13 mai 1884 sur
+      l'octroi « de pensions aux ministres des cultes mis à la retraite » et celle du
+      6 juillet 1901 sur les pasteurs protestants, que l'article 12 abroge, et qui ne
+      sont pas lues.
     condition: >-
       dix années de services au moins, une incapacité durable d'exercer le ministère, par
       infirmité corporelle ou affaiblissement des facultés physiques ou intellectuelles,
@@ -168,21 +235,30 @@ versions:
       changement à sa demande ou disciplinaire, la pension ne dépassant jamais les
       derniers émoluments (statut de 1873, article 43)
     debut: >-
-      au jour que l'autorité fixe dans sa demande, quand le ministre consent ; sinon, à
+      au jour que l'autorité fixe dans sa demande, quand le ministre consent (règlement,
+      article 7) ; sans son consentement, pour un prêtre catholique ou un rabbin, à
       l'expiration du trimestre qui suit le mois où la décision lui a été notifiée, où
-      cesse le traitement (règlement, article 8)
+      cesse le traitement (règlement, article 8) ; pour un pasteur, à la fin du trimestre
+      qui suit le mois où lui est notifiée la décision, ou sa ratification s'il l'a
+      contestée (arrêté ministériel du 9 mars 1903, articles 3, 6 et 7, même recueil,
+      page 69)
     debiteur: la Caisse d'Alsace-Lorraine
     cotisation: aucune ; la loi ne retient rien sur le traitement
     deces: >-
-      la pension continue d'être payée pendant le trimestre qui suit le mois du décès, en
-      une fois et d'avance (article 10, renvoi à l'article 69 du statut de 1873)
+      quand le pensionné laisse une veuve ou des descendants légitimes ou légitimés, la
+      pension continue d'être payée pendant le trimestre qui suit le mois du décès, en y
+      imputant les arrérages échus, en une fois et d'avance ; sinon ce paiement peut
+      seulement être accordé, sur approbation, quand il laisse dans le besoin des proches
+      qui étaient à sa charge, ou dans la mesure où sa succession ne couvre pas les frais
+      de sa dernière maladie et de ses funérailles (article 10, dernier alinéa, renvoi à
+      l'article 69 du statut de 1873)
     cumul: >-
       la pension est suspendue, pour ce qui dépasse les derniers émoluments, quand le
       pensionné touche de nouveaux émoluments d'un service public (statut de 1873,
       article 57)
     disciplinaire: >-
       le Ministère peut laisser au ministre relevé de ses fonctions une partie de sa
-      pension légale (article 10, quatrième alinéa)
+      pension légale (article 10, cinquième alinéa)
     cas_pose_a_la_main: >-
       Posé à la main, non officiel : un pasteur mis à la retraite en 1911 après
       25 années de services, au traitement de 4 400 marks (« Au-delà de 24 années de
@@ -213,10 +289,14 @@ versions:
     la loi de finances (loi du 22 juillet 1923, article 1er, lue) ; la presse décrit
     aujourd'hui le même barème (un tiers du dernier traitement après dix ans, trois
     quarts après quarante ans). La somme ajoutée pour le logement, 400 marks dans le
-    texte jusqu'en 2007, n'a pas de montant lu en francs.
+    texte jusqu'en 2007, n'a pas de montant lu en francs. La borne de début est la date
+    du décret du 13 avril 1923, dont la publication n'est pas lue et dont les visas du
+    décret du 9 mars 1933 ne disent qu'une chose : qu'il étend aux pensionnés d'Alsace et
+    de Lorraine la législation française du cumul.
   fiabilite: >-
     moyenne, faute des décrets de 1928, 1931 et 1934 ; haute pour le barème jusqu'en
-    1933, que le rapport du décret du 9 mars 1933 atteste
+    1933, que le rapport du décret du 9 mars 1933 atteste ; faible pour le jour où la
+    version commence
   textes:
   - id: JORFTEXT000000315082
     article: notice de la loi locale du 15 novembre 1909
@@ -258,12 +338,29 @@ versions:
       31 mars 1873-17 mai 1907 — les dispositions de l'article 96 de la loi du 31 mars
       1932 ne peuvent s'appliquer aux fonctionnaires du cadre local. »
     lu_le: 2026-11-29
+  - id: JORFTEXT000000484155
+    reference: décret du 9 mars 1933, Journal officiel du 19 mars 1933, page 2751
+    article: rapport au Président de la République, visas et article 1er
+    citation: >-
+      rapport : « Les décrets des 13 avril 1923 et 17 juillet 1926 ayant étendu aux
+      fonctionnaires locaux les règles essentielles de la législation générale en cette
+      matière, il convient d'introduire également les dispositions modificatives de
+      celle-ci. » ; visas : « Vu le décret du 13 avril 1923, étendant aux pensionnés civils
+      et militaires d'Alsace et de Lorraine la législation française en matière de cumul,
+      décret ratifié par la loi du 15 août 1924 » ; « Vu le décret du 17 juillet 1926
+      relatif au cumul des traitements et pensions des fonctionnaires d'Alsace et de
+      Lorraine » ; article 1er : « Les alinéas a et c de l'article 2 du décret du
+      1er juillet 1930 sont modifiés comme suit, avec effet du 1er octobre 1931 :
+      « Alinéa a. — Dans tous les cas où la limite du cumul d'une pension et d'un
+      traitement ou de deux pensions est fixée à 30.000 fr., cette limite est portée à
+      45.000 francs. »
+    lu_le: 2026-12-01
   - id: JORFTEXT000000667165
     reference: >-
       décret du 1er juillet 1930 portant codification des textes de pensions applicables
       aux retraités du cadre local d'Alsace et de Lorraine, Journal officiel du 10 juillet
       1930, pages 7699 et 7700
-    article: article 1er
+    article: article 1er, et article 2, a
     citation: >-
       « A dater du 2 avril 1929, la pension des fonctionnaires du cadre local d'Alsace et
       de Lorraine, correspondant à une pension d'ancienneté du régime général, est majorée
@@ -272,24 +369,38 @@ versions:
       trois, des majorations supplémentaires de 5 p. 100 sont ajoutées pour chaque enfant
       au delà du troisième. » ; « Les majorations visées au 1er alinéa du présent
       paragraphe ne peuvent, en s'ajoutant à la pension, porter celle-ci au delà du
-      dernier traitement d'activité. »
-    lu_le: 2026-11-29
+      dernier traitement d'activité. » ; pour la période du 17 avril 1924 au 31 juillet
+      1926 (1°), et de même pour celle du 1er août 1926 au 31 décembre 1927 (2°) : « La
+      majoration prévue au premier alinéa du présent paragraphe est accordée dans la
+      limite du maximum prévu par la loi locale. » ; article 2 : « A dater du 1er janvier
+      1928 : a) dans tous les cas où la limite du cumul d'une pension et d'un traitement
+      ou de deux pensions est fixée à 18.000 fr., cette limite est portée à 30.000 fr. »
+    lu_le: 2026-12-01
   bornes:
     liquidation.date_effet: [1923-04-13, 1978-03-06]
   contenu:
     droit: >-
       celui de la version loi_locale_1909, supposé inchangé par les décrets de 1923 à
-      1934 : dix années de services et l'incapacité durable, 20/60 à 45/60 des
-      émoluments, un certificat médical avant 70 ans
+      1934, hors le cumul : dix années de services et l'incapacité durable, 20/60 à 45/60
+      des émoluments, un certificat médical avant 70 ans
     base: >-
       le traitement fixé par la loi de finances (loi du 22 juillet 1923), plus la somme
       pour le logement, de montant non lu
     majoration_pour_enfants: >-
       10 % de la pension pour trois enfants élevés jusqu'à seize ans, 5 % par enfant
-      au-delà, sans dépasser le dernier traitement d'activité, pour la pension
-      « correspondant à une pension d'ancienneté du régime général » (décret du
-      1er juillet 1930, article 1er, depuis 1924 par périodes) ; que la pension
-      d'incapacité d'un ministre en relève n'est pas dit
+      au-delà, sans dépasser le maximum de la loi locale jusqu'au 31 décembre 1927, puis
+      le dernier traitement d'activité, pour la pension « correspondant à une pension
+      d'ancienneté du régime général » (décret du 1er juillet 1930, article 1er, depuis
+      le 17 avril 1924 par périodes) ; que la pension d'incapacité d'un ministre en
+      relève n'est pas dit
+    cumul: >-
+      depuis le décret du 13 avril 1923, la législation française du cumul, non lue, est
+      étendue aux pensionnés d'Alsace et de Lorraine (visas et rapport du décret du 9 mars
+      1933) : le cumul n'est donc pas supposé inchangé, et ce qui reste de l'article 57 du
+      statut de 1873 n'est pas lu ; là où la limite du cumul d'une pension et d'un
+      traitement ou de deux pensions est de 18 000 francs, elle passe à 30 000 francs au
+      1er janvier 1928 (décret du 1er juillet 1930, article 2, a) et à 45 000 francs au
+      1er octobre 1931 (décret du 9 mars 1933, article 1er)
     debiteur: l'État français (convention de Baden-Baden, article 2)
     parametres:
       services_minimum_ans: 10
@@ -309,7 +420,9 @@ versions:
     65 à l'article 7 du règlement du 19 mars 1910 : l'arrêté du 29 mai 2001 vise
     « l'arrêté du 19 mars 1910 […], notamment son article 7, modifié par l'arrêté du
     6 mars 1978 » et remplace « le nombre : « 65 » ». La borne est le jour de sa
-    signature, sa publication n'étant pas trouvée. Le reste est la version précédente.
+    signature, sa publication n'étant pas trouvée. L'âge s'apprécie à la demande
+    d'agrément (règlement, article 7), non à la date d'effet de la pension, qui partage
+    les versions. Le reste est la version précédente.
   fiabilite: haute pour l'âge de 65 ans, que l'arrêté de 2001 atteste ; faible pour le jour où il s'applique
   textes:
   - id: JORFTEXT000000590423
@@ -336,7 +449,9 @@ versions:
     Borne supposée : l'arrêté, publié le 23 juin 2001, s'applique un jour franc après
     (décret du 5 novembre 1870, article 2), le 25 juin à Paris, et dans le Bas-Rhin, le
     Haut-Rhin et la Moselle un jour franc après l'arrivée du Journal officiel au
-    chef-lieu d'arrondissement, jour que rien ne date.
+    chef-lieu d'arrondissement, jour que rien ne date. L'âge s'apprécie à la demande
+    d'agrément (règlement, article 7), non à la date d'effet de la pension, qui partage
+    les versions.
   textes:
   - id: JORFARTI000001451965
     article: arrêté du 29 mai 2001, article 1er
@@ -483,7 +598,16 @@ versions:
       32 195,00 euros ; 35/60 ; pension 18 780,42 euros. Un desservant de 12 années :
       indice brut 493, majoré 430 ; traitement 25 401,56 euros ; 22/60 ; pension
       9 313,91 euros. Un ministre parti après huit années, sans incapacité venue du
-      service et sans besoin reconnu : aucune pension de l'État.
+      service et sans besoin reconnu : aucune pension de l'État. Les cas supposent
+      l'ancienneté d'échelon égale aux années de services de la pension, sans études ni
+      service militaire ajoutés, et l'échelon atteint depuis un trimestre : le passage à
+      l'échelon supérieur a lieu « au début du trimestre qui suit » (article 7, deuxième
+      alinéa). Sinon, le desservant de 12 années encore à l'échelon « de 9 à 12 ans de
+      service » (indice brut 463, majoré 410) reçoit 24 220,09 × 22/60 = 8 880,70 euros,
+      et le pasteur de 25 années dont deux d'études, à l'échelon « de 21 à 24 ans de
+      service » (indice brut 614, majoré 520), 30 718,17 × 35/60 = 17 918,93 euros ; ces
+      deux indices bruts sont pris au relevé du tableau fait le 24 novembre 2026, non
+      relus sur Légifrance en seconde lecture.
   exemples: aucun trouvé
   exemples_cherches: >-
     les mêmes sources que la version loi_locale_1909, la page « Ministre du culte » de
@@ -522,6 +646,46 @@ textes_a_relire:
     si la révision des pensions locales sur les traitements du 1er octobre 1930, qu'il
     ouvre aux pensionnés de soixante-cinq ans et aux pensions d'incapacité de la loi de
     1873 (articles 34 et suivants), atteint les pensions des ministres des cultes
+- reference: >-
+    décret validé n° 1576 du 24 mai 1942, dont les barèmes A et B visent des pensions du
+    régime local d'Alsace et de Lorraine (décret n° 47-2274, article 3), non lu
+  question: >-
+    s'il rééchelonne les pensions des ministres des cultes, et ce qu'il fait de leur
+    barème
+- id: JORFTEXT000000675226
+  reference: >-
+    décret n° 47-2274 du 29 novembre 1947 portant attribution d'une indemnité forfaitaire
+    aux titulaires de pensions des lois des 14 avril 1924, 24 juin 1927, 21 mars 1928 et
+    du régime local d'Alsace et de Lorraine, Journal officiel du 1er décembre 1947,
+    page 11811
+  article: article 3
+  publie_le: 1947-12-01
+  citation: >-
+    « Les dispositions du présent décret sont applicables aux bénéficiaires des pensions
+    du régime local d'Alsace et de Lorraine visées aux barèmes A et B prévus par le
+    décret validé n° 1576 du 24 mai 1942. »
+  lu_le: 2026-12-01
+  question: >-
+    atteint-il les ministres des cultes : leurs pensions sont-elles de celles que visent
+    ces barèmes ?
+- id: JORFTEXT000000847949
+  reference: >-
+    décret n° 48-1591 du 12 octobre 1948 portant attribution d'une indemnité temporaire
+    de cherté de vie aux fonctionnaires de l'Etat retraités régis par la législation
+    locale en vigueur en Alsace et en Lorraine, Journal officiel du 13 octobre 1948,
+    page 9956
+  article: article 1er
+  publie_le: 1948-10-13
+  citation: >-
+    « Les dispositions du décret n° 48-1573 du 9 octobre 1948 portant attribution au
+    personnel de l'Etat retraité d'une indemnité temporaire de cherté de vie sont
+    applicables aux fonctionnaires et agents retraités de l'Etat et à leurs ayants cause
+    régis par la législation locale en vigueur dans les départements du Haut-Rhin, du
+    Bas-Rhin et de la Moselle. »
+  lu_le: 2026-12-01
+  question: >-
+    atteint-il les ministres des cultes, que le texte ne nomme pas parmi les
+    « fonctionnaires et agents retraités de l'Etat » ?
 - reference: arrêté du 6 mars 1978 modifiant l'article 7 du règlement du 19 mars 1910, ni dans l'index ni sur Légifrance
   question: le jour où il s'applique, et s'il change autre chose que l'âge du certificat médical
 - reference: >-
@@ -531,14 +695,14 @@ textes_a_relire:
     le supplément familial ou l'indemnité de logement versée par une commune en
     font-ils partie ?
 sources:
-  lu_le: 2026-11-29
-  prochaine_relecture: 2027-11-29
+  lu_le: 2026-12-01
+  prochaine_relecture: 2027-12-01
   a_relire:
   - >-
-    Lire les décrets de 1923, 1926, 1928, 1931 et 1934 et l'arrêté du 6 mars 1978
-    (textes_a_relire), qui ne sont ni dans l'index ni sur Légifrance : au fac-similé du
-    Journal officiel sur Gallica, qui demande une vérification humaine, ou au recueil
-    des actes administratifs du Bas-Rhin.
+    Lire les décrets de 1923, 1926, 1928, 1931 et 1934, le décret validé n° 1576 du
+    24 mai 1942 et l'arrêté du 6 mars 1978 (textes_a_relire), qui ne sont ni dans l'index
+    ni sur Légifrance : au fac-similé du Journal officiel sur Gallica, qui demande une
+    vérification humaine, ou au recueil des actes administratifs du Bas-Rhin.
   - >-
     Demander au bureau des cultes de la préfecture du Bas-Rhin, qui liquide ces
     pensions, sa pratique : les émoluments qui comptent (traitement indiciaire seul ou
@@ -559,8 +723,9 @@ sources:
     reference: >-
       recueil des actes administratifs de la préfecture du Bas-Rhin, numéro spécial
       « droit local » du 15 mai 2013 : traduction officielle de la loi du 31 mars 1873,
-      des lois du 15 novembre 1909, de l'ordonnance du 16 mars 1910, du règlement du
-      19 mars 1910, de la loi du 20 mai 1911 et de l'ordonnance du 1er septembre 1911
+      de l'arrêté ministériel du 9 mars 1903, des lois du 15 novembre 1909, de
+      l'ordonnance du 16 mars 1910, du règlement du 19 mars 1910, de la loi du 20 mai
+      1911 et de l'ordonnance du 1er septembre 1911
     date: 2013-05-15
     url: https://www.bas-rhin.gouv.fr/contenu/telechargement/4650/33043/file/Recueil%20sp%C3%A9cial%20DROIT%20LOCAL%20du%2015%20mai%202013%20-%20publication%20traduction%20lois%20et%20r%C3%A8glements%20locaux%20maintenus%20en%20vigueur%20par%20les%20lois%20du%201er%20juin%201924.pdf
   - type: autre
@@ -599,6 +764,16 @@ sources:
       Journal officiel du 19 mars 1933, pages 2750 à 2752 : rapport et décret du 9 mars
       1933, au fac-similé de Légifrance
     date: 1933-03-19
+  - type: jorf
+    reference: >-
+      Journal officiel du 1er décembre 1947, page 11811 : décret n° 47-2274, au
+      fac-similé de Légifrance
+    date: 1947-12-01
+  - type: jorf
+    reference: >-
+      Journal officiel du 13 octobre 1948, page 9956 : décret n° 48-1591, au fac-similé
+      de Légifrance
+    date: 1948-10-13
   - type: legifrance
     reference: >-
       arrêté du 8 octobre 2007 fixant les échelonnements indiciaires des personnels des
@@ -657,6 +832,15 @@ historique:
   premier majore pour enfants la pension qui correspond à une pension d'ancienneté du
   régime général, sans dire si celle d'un ministre en est. La version de 1923 reste
   supposée, faute des autres décrets.
+- >-
+  2026-12-01 — relue en seconde lecture : le paiement du trimestre qui suit le décès
+  reçoit sa condition, une veuve ou des descendants (statut de 1873, article 69) ; les
+  alinéas de l'article 10 sont recomptés ; le pasteur mis à la retraite sans son
+  consentement relève de l'arrêté du 9 mars 1903 ; les expéditionnaires et garçons de
+  bureau rejoignent les bénéficiaires ; le cumul de 1923 à 1933 est dit, et le plafond
+  de la majoration pour enfants avant 1928 ; la version de 1909 déclare ce qu'elle
+  suppose avant 1910 et entre le retour à la France et 1923 ; « sans avoir cotisé »
+  quitte l'intitulé ; les cas de 2026 disent leur hypothèse d'échelon.
 effet: >-
   Les quelque 1 400 ministres et employés des cultes rémunérés par l'État en
   Alsace-Moselle : le modèle n'a ni leur statut ni leur pension d'État.

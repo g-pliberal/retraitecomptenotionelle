@@ -88,3 +88,92 @@ an, et non 7 512,17 ; chacun de ses deux enfants mineurs, 1 878,04 euros. La
 fiche de la pension garde sa version de 1923 supposée, faute des autres
 décrets, mais cite le rapport de 1933, et la majoration pour enfants de
 1930, dont l'application aux ministres n'est pas dite.
+
+**Seconde lecture, le 1er décembre 2026.** Les trois fiches ont été relues
+sur Fable 5.2 avant l'envoi, chaque citation rouverte à sa source : le
+recueil de 2013, les fac-similés du Journal officiel, l'index de la DILA.
+La relecture a relevé vingt-cinq constats, tous portés dans les fiches.
+Aucune citation n'était infidèle. Deux règles étaient fausses.
+
+**Deux erreurs corrigées.** La fiche de la pension disait que la pension
+reste payée pendant le trimestre qui suit le décès. Ce n'est vrai que si le
+pensionné laisse une veuve ou des descendants (statut de 1873, article 69).
+Sinon ce paiement peut seulement être accordé, pour des proches dans le
+besoin ou pour les frais de dernière maladie et de funérailles : c'est le
+cas ordinaire du prêtre catholique. Les alinéas de l'article 10 de la loi
+sur les cultes étaient mal comptés, dans la fiche de la pension et dans
+celle des services. Le renvoi à l'ordonnance sur le temps de service est
+le quatrième alinéa. La part de pension laissée au ministre relevé de ses
+fonctions est le cinquième.
+
+**Ce qui devient une hypothèse déclarée.** Plusieurs versions étaient dites
+lues pour plus que les textes ne disent. Elles gardent leur statut, et
+écrivent maintenant ce qu'elles supposent. Avant le 1er avril 1910, jour où
+la loi et l'ordonnance entrent en vigueur, valent des lois de 1884 et de
+1901 qui ne sont pas lues. Entre le retour à la France et 1923, le texte
+qui compte les marks en francs n'est pas lu, et la version de 1923 commence
+à la date d'un décret sur le cumul qui ne l'est pas non plus. Le décret de
+1930 date ses nouvelles règles sans dire si elles valent pour la famille
+d'un ministre mort avant : les fiches partagent par la date du décès, et
+c'est une supposition. L'âge de vingt et un ans, lui, vise le paiement,
+donc aussi les pensions en cours. Les décrets de 1955 et de 1966 nomment
+les familles des fonctionnaires du cadre local, non celles des ministres
+des cultes : les fiches supposent qu'ils les atteignent, parce que la loi
+sur les cultes renvoie aux règles des fonctionnaires. Le maximum de la
+pension de veuve, 22 500 francs depuis 1931, n'est plus tenu après 1933 :
+aucun texte lu ne le supprime ni ne le chiffre ensuite. L'ordonnance de
+1910 garde une seule version, faute de connaître un texte qui la modifie.
+L'intitulé de la fiche de la pension ne dit plus « sans avoir cotisé » : les
+textes lus n'en disent rien, et la base Ircantec écrit que les ministres
+cotisent.
+
+**Ce qui est ajouté.** Le pasteur mis à la retraite sans son consentement
+relève d'un arrêté du 9 mars 1903, et non du règlement de 1910. Les
+expéditionnaires et garçons de bureau des secrétariats ont la même pension,
+si cet emploi est leur occupation principale. La fiche de la pension dit
+le cumul, que des décrets règlent depuis 1923. La fiche des veuves dit les
+conditions qu'elle omettait : rien pour la famille du ministre relevé de
+ses fonctions, la pension suspendue quand un emploi public rapporte plus
+qu'un seuil, pas de réduction pour écart d'âge quand le mariage et la
+nomination précèdent la loi de 1909. Elle porte aussi le plancher des
+pensions d'orphelins et la majoration de 1930, l'allocation des veuves sans
+pension du code de 1951, et ce que le décret de 1966 prend à la loi du
+26 décembre 1964 : la veuve remariée recouvre sa pension quand le nouveau
+mariage prend fin, et une allocation annuelle peut aller aux familles
+restées sans droit.
+
+**Les cas chiffrés.** Le script `cas_chiffres.py`, déposé avec les fichiers
+du projet, n'a pas été modifié : ce dossier ne s'écrit plus. Il suppose
+trois choses que les textes ne portent pas, et les fiches le disent
+maintenant dans le libellé de leurs cas. Il compte l'écart d'âge en années
+entières, quand la loi compte toute année commencée : le cas de 1950 ne
+vaut que pour vingt ans d'écart, jour pour jour. Un jour de plus, et la
+veuve reçoit 3 150 francs au lieu de 3 375. Il calcule la veuve et
+l'orphelin de 1911 avant l'arrondi, sur 2 800 puis 1 120 marks, quand la
+loi part des pensions arrondies, 2 802 puis 1 122 marks : les résultats
+sont les mêmes, 1 122 et 225 marks. Pour 2026, il prend l'échelon de
+traitement d'après les années de la pension, sans études ni service
+militaire, et tient cet échelon pour atteint. Un échelon plus bas
+donnerait 8 880,70 euros au desservant de douze années, au lieu de
+9 313,91, et 17 918,93 euros au pasteur de vingt-cinq années, au lieu de
+18 780,42. Le script écrit aussi « le 1er décembre 1955 ou après » pour la
+fin de la réduction d'écart d'âge, que la fiche date du 2 décembre au plus
+tôt.
+
+**Reste non lu.** Les lois de 1884 et de 1901, qui valaient avant 1910. Les
+décrets de 1923, 1926, 1928, 1931 et 1934, et le texte qui convertit les
+marks. Le décret validé n° 1576 du 24 mai 1942, qui touche des pensions du
+régime local et n'est connu que par le décret de 1947 qui le cite. L'arrêté
+du 6 mars 1978. Dans le code de 1951 tel qu'il valait en 1955 : l'article 56
+après ses remaniements, et la loi du 26 août 1954 qui modifie l'article
+123, connue par sa seule notice. Le règlement que prévoit l'article 11 de
+la loi du 26 décembre 1964. Enfin la pratique du bureau des cultes : s'il
+applique aux veuves des ministres les décrets de 1955 et de 1966, dans
+quelle rédaction du code, avec quel minimum et quel maximum.
+
+**Non rouvert.** La seconde lecture s'est faite sans réseau. Elle n'a pas
+rouvert les sources en ligne de la première : Legirel pour la loi du
+22 juillet 1923 et la convention de Baden-Baden, Légifrance pour la grille
+de 2007, les réponses ministérielles, la base Ircantec. Les deux indices
+de l'échelon plus bas, pris au relevé de la grille du 24 novembre, sont
+dans ce cas.

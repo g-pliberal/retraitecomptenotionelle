@@ -28,6 +28,13 @@ dates_qui_decident:
 versions:
 - id: ordonnance_1910
   statut: lue
+  hypothese: >-
+    La version n'est lue qu'à compter du 1er avril 1910, jour où l'ordonnance entre en
+    vigueur (article 8) : avant, les pensions relèvent des lois du 13 mai 1884 et du
+    6 juillet 1901, que la loi du 15 novembre 1909 abroge (article 12, fiche
+    cultes_alsace_moselle_pension) et qui ne sont pas lues, et la borne de début reste
+    ouverte faute de les avoir lues. Aucune modification de l'ordonnance n'est connue ;
+    le décret n° 2007-1341 (articles 4 et 6) renvoie encore à ses articles 2 à 7.
   textes:
   - reference: >-
       ordonnance du 16 mars 1910 relative à la fixation de l'ancienneté de traitement et
@@ -47,14 +54,21 @@ versions:
       actif pour autant qu'il n'a pas été compté pour la fixation de l'ancienneté de
       traitement […] 2° jusqu'à la durée de deux ans, les années d'études exigées pour
       l'obtention du certificat d'aptitude à une charge de curé, au pastorat ou au
-      rabbinat, en tant que la durée des études dépasse quatre ans »
-    lu_le: 2026-11-24
+      rabbinat, en tant que la durée des études dépasse quatre ans et en tant que ce laps
+      de temps n'est pas déjà pris en compte pour une autre raison. » ; article 8 : « La
+      présente ordonnance entre en vigueur le 1er avril 1910. »
+    lu_le: 2026-12-01
     empreinte: >-
       sha256:4409ed75fa679b5c2a3c3fab6e7599615e735384b558dde000b6b453183aa5b3, le PDF du
       recueil (467 442 octets), téléchargé sur bas-rhin.gouv.fr le 24 novembre 2026
   - reference: ordonnance du 16 mars 1910, même recueil, page 94
-    article: articles 3 et 4
+    article: articles 2 à 4
     citation: >-
+      article 2 : « L'ancienneté de traitement des pasteurs protestants, des grands
+      rabbins et des rabbins est comptée, dans chacune de ces fonctions, à partir du jour
+      où commence le droit au traitement d'Etat afférent à la fonction conformément à
+      l'article 7, alinéa 2, de la loi du 15 novembre 1909 ou à partir du jour où a
+      commencé ce droit conformément aux prescriptions antérieurement en vigueur. » ;
       article 3 : pour l'ancienneté de traitement d'un pasteur et d'un rabbin, « il y a
       lieu de prendre en compte le temps pendant lequel l'intéressé a été employé en due
       forme au service de son Eglise en Alsace-Lorraine après avoir reçu le certificat
@@ -63,10 +77,10 @@ versions:
       passé, avant l'entrée en fonctions, au service du pays, de l'Empire […] d'une
       commune […] ou à l'étranger au service d'une communauté culturelle allemande […]
       ou au service des missions. »
-    lu_le: 2026-11-24
+    lu_le: 2026-12-01
   - reference: >-
       loi locale du 15 novembre 1909, même recueil, page 86
-    article: article 10, troisième alinéa, dernière phrase (rédaction d'origine)
+    article: article 10, quatrième alinéa (rédaction d'origine)
     citation: >-
       « Les dispositions relatives au temps de service à mettre en compte pour le calcul
       de la pension, notamment en ce qui concerne l'imputation du temps passé hors du
@@ -83,10 +97,14 @@ versions:
       secrétariat est considéré comme service paroissial ou de rabbinat » ; article 6 :
       sinon, il « est compté avec effet du jour à compter duquel l'intéressé a touché pour
       la première fois le traitement budgétaire afférent à l'emploi au service du
-      secrétariat », et « Le service militaire actif ainsi que le temps pris en compte
-      pour la fixation de l'ancienneté de traitement s'ajoutent au temps de service
-      valable pour la retraite »
-    lu_le: 2026-11-24
+      secrétariat » ; « Toutefois pour ceux des employés de secrétariat des autorités
+      supérieures du culte catholique, lesquels étaient affectés déjà le 1er avril 1911 à
+      un poste de secrétariat, il sera tenu compte du jour de l'entrée en fonctions au
+      service du secrétariat pour fixer le point de départ du temps valable pour la
+      retraite. » ; « Le service militaire actif ainsi que le temps pris en compte pour
+      la fixation de l'ancienneté de traitement s'ajoutent au temps de service valable
+      pour la retraite »
+    lu_le: 2026-12-01
   - reference: loi du 31 mars 1873 relative au statut des fonctionnaires d'Empire, même recueil, page 12
     article: article 41
     citation: >-
@@ -102,23 +120,27 @@ versions:
       l'article 4 permet de prendre en compte ; le vicariat d'avant le 1er avril 1910,
       sans supplément de l'État, compte (article 5)
     protestants_et_israelites: >-
-      l'ancienneté de traitement : le service d'Église en Alsace-Moselle après le
-      certificat d'aptitude, un congé pris en compte pour raisons particulières, le
-      service militaire qui a retardé le certificat ou qui suit une admission antérieure
-      au service, et, au choix du ministère, les services publics, d'Église, d'enseignement,
-      de santé ou de mission d'avant l'entrée en fonctions (articles 3, 4 et 6) ; le grand
-      rabbin y ajoute son ancienneté de rabbin (article 6)
+      l'ancienneté de traitement : comptée dans chaque fonction du jour où commence le
+      droit au traitement de l'État (article 2), elle compte le service d'Église en
+      Alsace-Moselle après le certificat d'aptitude, un congé pris en compte pour raisons
+      particulières, le service militaire qui a retardé le certificat ou qui suit une
+      admission antérieure au service, et, au choix du ministère, les services publics,
+      d'Église, d'enseignement, de santé ou de mission d'avant l'entrée en fonctions
+      (articles 3, 4 et 6) ; le grand rabbin y ajoute son ancienneté de rabbin (article 6)
     tous_les_cultes: >-
       s'ajoutent le service militaire actif qui n'a pas déjà compté, et jusqu'à deux ans
-      les années d'études exigées pour le certificat d'aptitude au-delà de quatre ans ;
-      des études de plus d'un an à l'étranger ne comptent que sur décision (article 7) ;
-      les services rendus avant le 1er janvier 1872 en France comptent comme rendus en
-      Alsace-Lorraine (article 8)
+      les années d'études exigées pour le certificat d'aptitude au-delà de quatre ans, si
+      ce temps n'est pas déjà pris en compte pour une autre raison ; des études de plus
+      d'un an à l'étranger ne comptent que sur décision (article 7) ; les services rendus
+      avant le 1er janvier 1872 en France comptent comme rendus en Alsace-Lorraine
+      (article 8)
     employes_de_secretariat: >-
       le temps de l'ordonnance de 1910, le secrétariat comptant comme service paroissial,
       pour qui a la qualification d'un ministre ; sinon, du premier traitement budgétaire
-      de l'emploi, plus le service militaire (ordonnance du 1er septembre 1911, articles 5
-      et 6)
+      de l'emploi — ou, pour l'employé d'une autorité catholique déjà en poste le
+      1er avril 1911, du jour de son entrée au secrétariat —, plus le service militaire
+      actif et le temps pris en compte pour la fixation de l'ancienneté de traitement
+      (ordonnance du 1er septembre 1911, articles 5 et 6)
     annees: >-
       la pension croît par « année accomplie » (statut de 1873, article 41) : le temps se
       compte en années entières, la fraction d'année ne compte pas
@@ -155,8 +177,8 @@ textes_a_relire:
     16 mars 1910 : rien avant dix-huit ans (article 48), l'année de guerre en plus
     (article 49), les services hors d'Europe comptés double (article 51) ?
 sources:
-  lu_le: 2026-11-24
-  prochaine_relecture: 2027-11-24
+  lu_le: 2026-12-01
+  prochaine_relecture: 2027-12-01
   a_relire:
   - >-
     Demander au bureau des cultes de la préfecture du Bas-Rhin comment il compte, depuis
@@ -177,6 +199,13 @@ historique:
 - >-
   2026-11-24 — née de la fiche cultes_alsace_moselle_pension, qui citait l'ordonnance du
   16 mars 1910 sans en avoir lu le texte.
+- >-
+  2026-12-01 — relue en seconde lecture : le renvoi de la loi au Statthalter est le
+  quatrième alinéa de son article 10, non le troisième ; les années d'études ne
+  comptent que si elles ne le sont pas déjà à un autre titre ; l'article 2 de
+  l'ordonnance est cité ; l'employé de secrétariat reçoit le temps de son ancienneté de
+  traitement, et celui d'une autorité catholique en poste le 1er avril 1911 part de son
+  entrée au secrétariat ; la version déclare ce qu'elle suppose.
 effet: >-
   Le taux de la pension de chaque ministre des cultes d'Alsace-Moselle : chaque année
   entière de service en plus ajoute 1/60 de ses émoluments jusqu'à trente ans, 1/120
