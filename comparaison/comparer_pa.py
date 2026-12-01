@@ -7,8 +7,12 @@ radiation, forcée, reculs).
 Le moteur présume la demande : on interroge la règle avec la demande faite et
 l'aptitude acquise, et l'on compare l'âge maximal de la règle à l'âge de la
 radiation du moteur. La date qui commande est le jour où l'agent atteint sa
-limite, reculs pour enfants compris ; le moteur la met au premier du mois qui
-suit l'anniversaire, convention reprise ici.
+limite, reculs pour enfants compris : son anniversaire, au jour de naissance
+que le moteur présume quand la carrière n'en déclare pas, le 15
+(`jour_de_naissance`). Jusqu'au 1er décembre 2026 au soir, ce banc prenait le
+premier du mois qui suit l'anniversaire, qui faisait atteindre en janvier 1949
+la limite que l'agent né le 15 décembre 1888 atteint le 15 décembre 1948,
+avant le décret.
 
 La règle n'est écrite que pour l'État, et jusqu'au 31 décembre 2009 : les
 limites atteintes depuis 2010 relèvent d'un autre texte (loi n° 84-834, article
@@ -26,6 +30,7 @@ ETAT = {"fonctionnaire_etat", "fonctionnaire_etat_actif", "fonctionnaire_etat_su
 POLICE = {"policier"}                       # décret de 1948, article 3, b ; décret de 1953, article 1er
 NON_LUS = {"fonctionnaire_etat_super_actif"}  # pénitentiaire : statut spécial non lu
 RECULS_POUR_ENFANTS = {"recul_enfants_a_charge", "recul_parent_de_trois_enfants"}
+JOUR_DE_NAISSANCE = 15   # la présomption `jour_de_naissance` du moteur
 
 
 def plus_mois(annee, mois, n):
@@ -46,8 +51,8 @@ def main(chemin):
         recul = sum(int(b.split("-")[1]) - int(b.split("-")[0]) for nom, b in reculs
                     if nom in RECULS_POUR_ENFANTS)
         autres = sorted({nom for nom, _ in reculs if nom not in RECULS_POUR_ENFANTS})
-        a, m = plus_mois(naissance, mois_naissance, limite + recul + 1)
-        jour = (a, m, 1)
+        a, m = plus_mois(naissance, mois_naissance, limite + recul)
+        jour = (a, m, JOUR_DE_NAISSANCE)
         if jour >= (2010, 1, 1):
             compte["limite atteinte depuis 2010 : hors de la règle"] += 1
             continue
@@ -65,7 +70,7 @@ def main(chemin):
         # n° 84-834, article 1-3), autre règle : on compare jusqu'à l'âge où il prend le relais.
         relais = [int(b.split("-")[0]) for nom, b in reculs
                   if nom in ("prolongation_categorie_active", "maintien_jusqu_a_70_ans")
-                  and plus_mois(naissance, mois_naissance, int(b.split("-")[0]) + 1) >= (2010, 1)]
+                  and plus_mois(naissance, mois_naissance, int(b.split("-")[0])) >= (2010, 1)]
         if relais:
             age = min(relais)
             autres = [n for n in autres if n not in ("prolongation_categorie_active",

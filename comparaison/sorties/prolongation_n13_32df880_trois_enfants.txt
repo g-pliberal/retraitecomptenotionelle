@@ -1,0 +1,8 @@
+  2437  accords
+    17  dont : le moteur enchaîne sur le régime de 2010 (comparé jusqu'au relais)
+  2040  limite atteinte depuis 2010 : hors de la règle
+  1256  locaux et hospitaliers : même âge
+  3660  locaux et hospitaliers : si la règle de l'État valait (décision ouverte)
+  1119  moteur : sans_radiation
+  1008  pénitentiaire : statut spécial non lu
+     0  écarts (État)

@@ -1,14 +1,14 @@
-  1738  accords
-    28  dont : le moteur enchaîne sur le régime de 2010 (comparé jusqu'au relais)
-  1930  limite atteinte depuis 2010 : hors de la règle
-  1322  locaux et hospitaliers : même âge
+  1741  accords
+    29  dont : le moteur enchaîne sur le régime de 2010 (comparé jusqu'au relais)
+  1920  limite atteinte depuis 2010 : hors de la règle
+  1328  locaux et hospitaliers : même âge
   3660  locaux et hospitaliers : si la règle de l'État valait (décision ouverte)
   1119  moteur : sans_radiation
-  1019  pénitentiaire : statut spécial non lu
+  1020  pénitentiaire : statut spécial non lu
    732  écarts (État)
 
-fonctionnaire_etat_actif (active), limite atteinte du 1er septembre 1953 au 31 décembre 2009 : le texte ouvre 24 mois de plus que le moteur ; 676 carrières, nées de 08/1893 à 11/1949
-   exemple : né en 10/1921, limite 720 mois, recul 0, limite atteinte le 01/11/1981 : moteur 720 mois, texte 744 mois
+fonctionnaire_etat_actif (active), limite atteinte du 1er septembre 1953 au 31 décembre 2009 : le texte ouvre 24 mois de plus que le moteur ; 676 carrières, nées de 09/1893 à 12/1949
+   exemple : né en 11/1921, limite 720 mois, recul 0, limite atteinte le 15/11/1981 : moteur 720 mois, texte 744 mois
 
-fonctionnaire_etat_actif (active), limite atteinte du 21 décembre 1948 au 31 août 1953 : le texte ouvre 24 mois de plus que le moteur ; 56 carrières, nées de 12/1888 à 07/1893
-   exemple : né en 04/1891, limite 720 mois, recul 0, limite atteinte le 01/05/1951 : moteur 720 mois, texte 744 mois
+fonctionnaire_etat_actif (active), limite atteinte du 21 décembre 1948 au 31 août 1953 : le texte ouvre 24 mois de plus que le moteur ; 56 carrières, nées de 01/1889 à 08/1893
+   exemple : né en 05/1891, limite 720 mois, recul 0, limite atteinte le 15/05/1951 : moteur 720 mois, texte 744 mois

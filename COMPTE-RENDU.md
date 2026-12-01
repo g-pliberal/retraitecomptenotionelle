@@ -23,8 +23,8 @@ pas.
 - **Les corrections n° 2, 12 et 13 n'étaient pas encore écrites** quand
   l'essai s'est fini. Les n° 2 et 12 sont comparées simulées (la borne
   déplacée dans une copie du modèle), la n° 13 à sa description dans la note
-  du chantier. La comparaison est à refaire sur leurs vrais commits : dix
-  minutes par correction, les bancs sont prêts.
+  du chantier. Les bancs ont été relancés le soir sur leurs vrais commits :
+  aucun écart nouveau (dernière section).
 - **Aucune question pour le propriétaire** : aucun des textes lus n'est
   ambigu. La décision n° 3 de la note du chantier (étendre la prolongation aux
   agents territoriaux et hospitaliers) reste la sienne ; les textes sont
@@ -125,8 +125,8 @@ décret n° 2009-1744.
   1965, sans enfant et avec trois enfants). Le modèle radie l'agent de
   catégorie active de l'État à sa limite ; le texte lui ouvre deux ans de
   plus quand il atteint sa limite entre le 21 décembre 1948 et le 31 décembre
-  2009. Exemple : né en octobre 1921, limite de 60 ans atteinte le
-  1er novembre 1981 : radié à 60 ans au modèle, jusqu'à 62 ans au texte. Avec
+  2009. Exemple : né en octobre 1921, limite de 60 ans atteinte en
+  octobre 1981 : radié à 60 ans au modèle, jusqu'à 62 ans au texte. Avec
   trois enfants, un an de recul puis deux ans : 61 ans au modèle, 63 au
   texte. L'exemple de la note du chantier (né le 1er mars 1945, radié le
   1er mars 2007) sort de même de la règle Catala.
@@ -210,4 +210,17 @@ quand la branche ne porte que les sources.
   est corrigé : ses 140 cas sont d'accord, et 1985 comptée entière l'est aussi,
   décembre 1985 relevant des deux lectures déjà déclarées. Aucun écart
   nouveau. Sortie : `comparaison/sorties/activite_accessoire_n12_2e67cef.txt`.
-- **N° 13** : pas encore écrite.
+- **N° 13** (commit 32df880, tête de `claude/project-thread-yk8sz5`, qui
+  porte aussi les n° 11, 12, 14 et 15, paquet refait) : aucun écart. Sur les
+  carrières de l'État du banc, 2 473 accords sans enfant et 2 437 avec trois
+  enfants : les 732 carrières d'actifs que le modèle publié radiait deux ans
+  trop tôt sont toutes corrigées, et le policier reste à 55 ans. Sur la même
+  tête, les bancs des n° 2 et 12 redonnent leurs verdicts. Sorties :
+  `comparaison/sorties/prolongation_n13_32df880_*.txt`.
+- **Une faute du banc, corrigée.** Au premier passage sur la n° 13, un écart
+  restait : l'actif né en décembre 1888. Il venait du banc, qui datait la
+  limite au premier du mois suivant l'anniversaire, quand le moteur la date à
+  l'anniversaire, au 15 qu'il présume : l'agent atteint ses 60 ans le
+  15 décembre 1948, avant le décret, et n'a pas droit aux deux ans. Le moteur
+  avait raison. `comparer_pa.py` prend désormais l'anniversaire ; les sorties
+  du modèle publié sont refaites avec lui, toujours 732 écarts.
