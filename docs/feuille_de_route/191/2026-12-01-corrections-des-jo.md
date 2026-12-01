@@ -1,17 +1,16 @@
 # Les corrections tirées des fac-similés du Journal officiel : l'ordre de marche
 
-**Reprise, au 1er décembre 2026.** Les numéros du Journal officiel que le
-propriétaire a téléchargés fin novembre sont lus : vingt corrections du
-modèle en sortent, dont quinze sans décision de sa part. Elles
-s'appliquent une à la fois, chacune par son test d'abord, relue sur
-Fable 5.2 dans un contexte neuf, puis publiée seule. Leur liste, dans
-l'ordre, avec le texte et l'exemple chiffré de chacune, est le tableau de
-cette note. Est publiée : la fiche des élus locaux. Sont à leur
-relecture : les trois fiches des cultes d'Alsace-Moselle. Continuer par
-la ligne 1 du tableau. Le rangement des renvois sans texte, arrêté le
-24 novembre après son premier lot, reprend quand les quinze sont
-publiées. Huit décisions attendent le propriétaire : la fin de la note
-les donne.
+**Reprise, au 1er décembre 2026.** Les numéros du Journal officiel téléchargés
+fin novembre ont donné vingt corrections du modèle, dont quinze sans décision
+du propriétaire ; le tableau de cette note les donne dans l'ordre, avec leur
+texte et leur exemple. Chacune s'écrit par son test d'abord, dans une copie du
+dépôt à part, se relit à l'aveugle dans un contexte neuf et passe le contrôle
+Z3 ; une seule session les publie sur `main`, l'une après l'autre. Sont
+publiées : la fiche des élus locaux et les trois fiches des cultes
+d'Alsace-Moselle. Les sections de la fin disent, correction par correction, ce
+qui est publié. Le rangement des renvois sans texte, arrêté le 24 novembre,
+reprend quand les quinze sont publiées. Huit décisions attendent le
+propriétaire : la fin de la note les donne.
 
 **La demande.** Le 1er décembre 2026, le propriétaire demande ce qui
 empêche d'exploiter les lectures du Journal officiel faites depuis le
@@ -104,3 +103,31 @@ d'inventaire du régime, qui cite trois textes de plus. Le paquet du site
 est refait, et le cliquet des rédactions sans statut passe de 9 150 à
 9 142. Aucun résultat ne bouge : la fiche dit le droit et chiffre ce que
 le statut n'en porte pas, l'intégration au moteur vient plus tard.
+
+**L'organisation, revue le 1er décembre.** À la demande du propriétaire, les
+corrections s'écrivent de front, chacune dans une copie du dépôt à part, et
+chacune se relit à l'aveugle : le relecteur lit d'abord le fac-similé et écrit
+sa propre règle, puis seulement ouvre la correction. Le contrôle Z3 des
+propriétés du droit passe avant chaque envoi, et non plus seulement après. Les
+n° 1 à 5 s'écrivent dans ce chantier ; les n° 6 à 10 et 11 à 15, dans deux
+autres sessions, qui remettent chacune sur une branche, sources seules. Une
+seule session refait les fichiers fabriqués et les compteurs, et publie sur
+`main`, une correction après l'autre. Une troisième session récrit en Catala
+trois règles à conditions (n° 2, 12 et 13) et compare sa règle au moteur, avant
+et après la correction. Le forfait de Fable 5.2 s'est épuisé le 1er décembre
+en fin d'après-midi : l'écriture et la relecture passent alors sur
+Opus 5.5, à l'effort `high`, et les quatre écritures que la fin du forfait a
+coupées sont reprises et vérifiées sur ce modèle.
+
+**Publié le 1er décembre : les fiches des cultes d'Alsace-Moselle.** Les trois
+fiches écrites les 24 et 29 novembre, la pension, le décompte des services et
+la réversion des ministres des cultes, sont relues sur Fable 5.2 avant l'envoi.
+La relecture a relevé vingt-cinq constats, tous portés dans les fiches : deux
+erreurs corrigées, le paiement du trimestre qui suit le décès, dû seulement
+quand le pensionné laisse une veuve ou des descendants, et le compte des
+alinéas de l'article 10 de la loi sur les cultes ; des hypothèses déclarées là
+où les versions se disaient lues pour plus que leurs textes ; des conditions
+et des textes omis. Aucune citation n'était infidèle. La note de ces fiches,
+`2026-11-24-cultes-d-alsace-moselle-au-texte.md`, en donne le détail dans sa
+dernière section. Aucun résultat ne bouge : le moteur ne lit pas encore ces
+fiches.
