@@ -15844,7 +15844,7 @@ null
 "servi_en_partie":""
 },
 {
-"base_legale":["L. 351-8 CSS","D. 351-2 CSS","R. 351-23 CSS","loi n° 2010-1330 articles 20 et 118"],
+"base_legale":["L. 351-8 CSS","D. 351-2 CSS","R. 351-23 CSS","ordonnance n° 82-270 article 9","loi n° 2010-1330 articles 20 et 118"],
 "code":"taux_plein_sans_la_duree",
 "creation":1965,
 "etat_modele":"integre",
@@ -15853,7 +15853,7 @@ null
 "libelle":"Taux plein sans la durée requise pour certains assurés",
 "ligne_cascade":null,
 "mesurable_par":"aucune",
-"quoi":"Le taux plein, sans la durée d'assurance de la génération, avant l'âge où il s'acquiert pour tous : aux anciens déportés et internés depuis 1965, aux anciens combattants et prisonniers de guerre depuis 1974, aux mères de famille ouvrières depuis 1976 ; aux travailleurs manuels de 1976 à 1983 ; depuis 2011, dès soixante-cinq ans, à l'aidant familial, au parent d'un enfant handicapé et à certains parents de trois enfants. La décote disparaît sans qu'aucune cotisation l'ait rachetée.",
+"quoi":"Le taux plein, sans la durée d'assurance de la génération, avant l'âge où il s'acquiert pour tous : aux anciens déportés et internés depuis 1965, aux anciens combattants et prisonniers de guerre depuis 1974, aux mères de famille ouvrières depuis 1976 ; aux travailleurs manuels de 1976 à 1983 ; aux chômeurs de soixante ans, du 1er juillet 1982 au 1er avril 1983 ; depuis 2011, dès soixante-cinq ans, à l'aidant familial, au parent d'un enfant handicapé et à certains parents de trois enfants. La décote disparaît sans qu'aucune cotisation l'ait rachetée.",
 "regimes":"régime général, régimes alignés, salariés agricoles ; fonction publique pour le taux plein à soixante-cinq ans",
 "sans_chiffre":"servi, pas encore mesuré",
 "servi_en_partie":""

@@ -1,17 +1,15 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
-etat: rouge
-sources: 3c01741a3376c8afa1dc71a415708e96e2af901f
-date: 2026-12-01T23:08:12Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/46762686140
-echecs:
-  - "FAILED tests/test_avantages.py::test_toute_fiche_qui_sert_un_avantage_a_sa_ligne_d_inventaire - AssertionError: fiches appliquées qui servent un avantage sans ligne d'inventaire : taux_plein_chomeurs_de_1982"
+etat: vert
+sources: 2eef0809493459982b51309bc67af77c55ac4ffd
+date: 2026-12-01T23:26:06Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/46764447839
 presomptions: vert
 durees:
-  fabrique: 740
-  suite: 640
-  tranche_1: 640
-  tranche_2: 512
-  tranche_3: 562
-  tranche_4: 537
-  garde: 162
+  fabrique: 488
+  suite: 422
+  tranche_1: 386
+  tranche_2: 349
+  tranche_3: 422
+  tranche_4: 390
+  garde: 236
