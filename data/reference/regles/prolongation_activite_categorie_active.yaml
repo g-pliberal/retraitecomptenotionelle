@@ -22,28 +22,73 @@ ecrit:
 dates_qui_decident:
 - age_atteint
 versions:
-- id: avant_2010
+- id: avant_1948
   statut: supposee
   hypothese: >-
-    aucun maintien de droit commun du fonctionnaire actif jusqu'à la limite des
-    sédentaires avant l'article 1-3 de la loi n° 84-834 ; seul l'article 2 du décret n°
-    48-1907, non lu, permettait aux actifs dont la limite est inférieure à soixante-cinq
-    ans de « continuer à bénéficier, sur leur demande » d'une disposition que le décret n°
-    53-711 ne décrit pas
-  fiabilite: faible, l'article 2 du décret n° 48-1907 n'est pas lu
+    aucun texte lu ne prolonge l'actif au-delà de sa limite avant le décret n° 48-1907
+    du 18 décembre 1948 : l'actif est radié à sa limite, reculée le cas échéant
+  fiabilite: moyenne
   textes:
-  - {id: LEGIARTI000006501737, article: "décret n° 53-711 du 9 août 1953, article 1er", en_vigueur: 1953-08-10}
-  nee_de: LEGIARTI000006501737
+  - {id: LEGITEXT000006060508, article: "décret n° 48-1907 du 18 décembre 1948, article 2 (fac-similé du JO du 19 décembre 1948, p. 12326)", publie_le: 1948-12-19, en_vigueur: 1948-12-19, lu_le: 2026-12-01}
   bornes:
-    age_atteint: [null, 2010-01-01]
+    age_atteint: [null, 1948-12-19]
   contenu:
-    droit: >-
-      « les fonctionnaires occupant des emplois classés dans la catégorie B et dont la
-      limite d'âge fixée en application de l'alinéa 1er ci-dessus est inférieure à
-      soixante-cinq ans, pourront continuer à bénéficier, sur leur demande, des
-      dispositions de l'article 2 du décret n° 48-1907 du 18 décembre 1948 » (décret n°
-      53-711, article 1er)
+    droit: aucune prolongation de l'actif au-delà de sa limite
   exemples: aucun trouvé
+  exemples_cherches: >-
+    le 1er décembre 2026, dans les exemples officiels du dépôt
+    (tests/temoins/exemples_officiels.yaml) : aucun n'y chiffre une radiation d'avant 1949
+- id: decret_de_1948
+  statut: lue
+  textes:
+  - id: LEGITEXT000006060508
+    article: >-
+      décret n° 48-1907 du 18 décembre 1948, articles 2 et 3 (fac-similé du JO du
+      19 décembre 1948, p. 12326)
+    publie_le: 1948-12-19
+    en_vigueur: 1948-12-19
+    lu_le: 2026-12-01
+  - id: LEGIARTI000006501737
+    article: >-
+      décret n° 53-711 du 9 août 1953, article 1er (fac-similé du JO du 10 août 1953,
+      p. 7055)
+    en_vigueur: 1953-08-10
+    lu_le: 2026-12-01
+  - {id: JORFTEXT000021572398, article: "décret n° 2009-1744 du 30 décembre 2009, qui abroge le décret n° 48-1907 (notice de l'index JORF)", en_vigueur: 2010-01-01, lu_le: 2026-12-01}
+  nee_de: LEGITEXT000006060508
+  bornes:
+    age_atteint: [1948-12-19, 2010-01-01]
+  contenu:
+    parametres:
+      prolongation: 2
+      age_maximal: 70
+      limite_inferieure_a: 65
+      regimes: [fonction_publique_etat, pensions_civiles_1853]
+      sauf: [police_penitentiaire]
+    droit: >-
+      « Une prolongation d'activité de deux ans pourra être accordée aux intéressés qui en
+      feront la demande avant d'être atteints par la limite d'âge et qui justifieront
+      réunir les conditions intellectuelles et physiques suffisantes pour l'exercice de
+      leurs fonctions » ; « En aucun cas, l'application [de ces dispositions] ne pourra
+      avoir pour effet de porter le maintien en fonction au delà de soixante-dix ans »
+      (décret n° 48-1907, article 2) ; l'article 2 ne s'applique pas aux fonctionnaires
+      de police (article 3, b) ; depuis le décret n° 53-711, « les fonctionnaires
+      occupant des emplois classés dans la catégorie B et dont la limite d'âge [...] est
+      inférieure à soixante-cinq ans, pourront continuer à bénéficier, sur leur demande,
+      des dispositions de l'article 2 du décret n° 48-1907 » (article 1er)
+    conditions: >-
+      la prolongation suit le recul pour enfants et la prolongation pour carrière
+      incomplète, part de la limite ainsi reculée, et s'arrête à soixante-dix ans ; elle
+      est présumée demandée et accordée autant que le départ saisi la demande ; les
+      fonctionnaires de l'État seuls, la police exclue
+    effet_sur_la_pension: >-
+      les deux années sont des services, qui comptent dans la pension (loi n° 64-1339,
+      article 13)
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 1er décembre 2026, dans les exemples officiels du dépôt
+    (tests/temoins/exemples_officiels.yaml) et les fiches de la Cnav et de
+    service-public citées : aucun ne chiffre la prolongation du décret de 1948
 - id: loi_de_2009
   statut: lue
   textes:
@@ -126,30 +171,40 @@ presomptions:
   exceptions_a_la_limite_d_age: >-
     la demande de la prolongation, que la saisie ne porte pas
 approximations:
-- version: [avant_2010]
+- version: [decret_de_1948]
   ecart: >-
-    l'article 2 du décret n° 48-1907, qui laissait les actifs dont la limite est inférieure
-    à soixante-cinq ans « continuer à bénéficier, sur leur demande » d'une disposition que
-    le décret n° 53-711 ne décrit pas, n'est pas lu : l'actif est radié à sa limite, de
-    cinquante-cinq à soixante ans
+    la prolongation est présumée demandée et accordée, l'aptitude présumée ; le modèle
+    range la surveillance pénitentiaire avec la police (`police_penitentiaire`) : le
+    décret n'exclut que la police, et le surveillant de prison, que le texte prolonge,
+    est radié à sa limite ; les territoriaux et les hospitaliers, que le décret ne vise
+    pas, sont radiés à leur limite, faute de décision sur ce que l'article 2 du décret
+    n° 65-773 leur renvoie ; la version commence au jour de la publication, le
+    19 décembre 1948, et non au jour franc ; le sort au 1er janvier 2010 de l'agent
+    alors en prolongation n'est pas lu (décret n° 2009-1744)
   effet: >-
-    l'actif né avant 1950, radié à sa limite, perd au scénario 1 de 4 à 24 % de sa pension à
-    un départ saisi à 64 ans (témoins `statut_*_1925` à `_1945`, selon l'effet de la fiche
-    `limite_age_fonction_publique`)
+    l'actif de l'État hors police dont la limite tombe de 1949 à 2009, et dont le départ
+    saisi la passe, sert jusqu'à deux ans de plus ; né le 15 mars 1945, parti à
+    soixante-quatre ans, il est radié le 15 mars 2007 et non le 15 mars 2005
 sources:
   lu_le: 2026-10-14
   prochaine_relecture: 2027-10-10
   a_relire:
   - >-
-    L'article 2 du décret n° 48-1907 du 18 décembre 1948, que l'index LEGI ne porte pas, et
-    le décret n° 2009-1744 du 30 décembre 2009 (JORFTEXT000021572398), qui applique
-    l'article 1-3.
+    Le décret n° 2009-1744 du 30 décembre 2009 (JORFTEXT000021572398), qui applique
+    l'article 1-3 et abroge le décret n° 48-1907 : le sort de l'agent en prolongation
+    au 1er janvier 2010. Le décret n° 65-773, article 2, pour les territoriaux et les
+    hospitaliers. La police d'après 1953 et la surveillance pénitentiaire.
   - >-
     Les reculs passent-ils soixante-sept ans pour l'actif ? L. 556-7 fait jouer les reculs
     et la prolongation pour carrière incomplète « sous réserve », puis prolonge « jusqu'à
     l'âge fixé au même 1° » ; le plafond de soixante-dix ans de L. 556-1 vise le
     maintien, que l'actif n'a pas, et service-public ne le nomme pas pour l'actif.
   lectures:
+  - type: jorf
+    reference: >-
+      décret n° 48-1907 du 18 décembre 1948, articles 2 et 3, au fac-similé du JO du
+      19 décembre 1948, p. 12326 (correction n° 13 des Journaux officiels manquants)
+    date: 2026-12-01
   - type: legifrance
     reference: >-
       loi n° 84-834, article 1-3, rédactions du 1er janvier 2010 et du 1er juillet 2011
@@ -168,7 +223,8 @@ code:
   javascript: >-
     moteur/js/droit/limite_age.js : radiation, jusquALaLimite, limiteDe
   parametres: >-
-    contenu.parametres de chaque version : jusqu_a
+    contenu.parametres de chaque version : jusqu_a, prolongation, age_maximal,
+    limite_inferieure_a, regimes, sauf
   tests: [tests/test_limite_age.py, tests/js/moteur.test.js, tests/temoins/simulations.json]
 historique:
 - >-
@@ -178,12 +234,17 @@ historique:
   jour : présumée demandée et accordée autant que le départ saisi la demande, jusqu'à la
   limite des sédentaires de la génération (`droit/limite_age.py`) ; avant 2010, faute du
   décret n° 48-1907, aucune.
+- >-
+  2026-12-01 — correction n° 13 des Journaux officiels manquants : le décret n° 48-1907,
+  lu au fac-similé, prolonge de deux ans l'actif de l'État hors police dont la limite
+  tombe du 19 décembre 1948 au 31 décembre 2009 ; la version `avant_2010` est coupée en
+  `avant_1948` et `decret_de_1948`.
 effet: >-
   Le fonctionnaire actif dont le départ saisi passe sa limite d'âge est maintenu, depuis
   2010, jusqu'à la limite des sédentaires de sa génération : le policier né en 1990 sert
-  jusqu'à 67 ans, l'aide-soignante née en 1952 jusqu'à 65 ans et 9 mois. Approchée : avant
-  2010, la disposition du décret n° 48-1907 n'est pas lue, et l'actif est radié à sa
-  limite, de cinquante-cinq à soixante ans.
+  jusqu'à 67 ans, l'aide-soignante née en 1952 jusqu'à 65 ans et 9 mois. De 1949 à 2009, l'actif de l'État hors police sert deux
+  ans au-delà de sa limite reculée, sans passer soixante-dix ans (décret n° 48-1907) ;
+  avant, il est radié à sa limite.
 textes_a_rattacher:
 - reference: >-
     décret n° 2009-1744 du 30 décembre 2009 pris pour l'application de l'article 1-3 de la

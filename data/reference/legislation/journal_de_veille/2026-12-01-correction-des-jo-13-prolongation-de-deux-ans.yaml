@@ -1,0 +1,24 @@
+date: "2026-12-01"
+session: "corrections des Journaux officiels manquants, n° 13 : la prolongation de deux ans de l'actif, 1948-2009"
+consulte: >-
+  Le fac-similé du Journal officiel du 19 décembre 1948, p. 12326 : décret n° 48-1907 du
+  18 décembre 1948, articles 2 et 3. L'index LEGI : le texte du décret
+  (LEGITEXT000006060508, en vigueur du 19 décembre 1948 au 1er janvier 2010), le décret
+  n° 53-711, article 1er (LEGIARTI000006501737). L'index JORF : le décret n° 2009-1744
+  (JORFTEXT000021572398), « Abrogation des décret 48-1907 et 62-217 ».
+trouve: >-
+  L'article 2 accorde « une prolongation d'activité de deux ans » à qui la demande avant
+  sa limite et reste apte, sans porter le maintien « au delà de soixante-dix ans » ;
+  l'article 3, b, en exclut les fonctionnaires de police ; depuis 1953, les emplois de la
+  catégorie B dont la limite est inférieure à soixante-cinq ans en gardent le bénéfice.
+  Le modèle radiait l'actif à sa limite avant 2010. La fiche
+  prolongation_activite_categorie_active coupe sa version avant_2010 en avant_1948 et
+  decret_de_1948 ; le moteur (limite_age.js, jusquALaLimite) ajoute les deux ans après le
+  recul pour enfants et la prolongation pour carrière incomplète, sous soixante-dix ans,
+  aux fonctionnaires de l'État hors police, la demande présumée. Un actif né le 15 mars
+  1945, parti à soixante-quatre ans, est radié en 2007 et non en 2005.
+reste: >-
+  Les territoriaux et les hospitaliers (décret n° 65-773, article 2 ; arrêtés de 1998 et
+  2004 sur leurs commissions de réforme), décision du propriétaire ; la surveillance
+  pénitentiaire, que le modèle range avec la police ; le jour franc de 1948 ; le sort au
+  1er janvier 2010 de l'agent alors prolongé (décret n° 2009-1744).

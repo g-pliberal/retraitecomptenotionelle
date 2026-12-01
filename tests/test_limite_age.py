@@ -673,3 +673,82 @@ def test_les_fiches_de_la_limite_d_age_sont_mures():
     manques = carte.manques()
     assert {nom: manques[nom] for nom in limite_age.FICHES if nom in manques} == {}
     assert [e for nom in limite_age.FICHES for e in ecarts(fiches[nom])] == []
+
+
+# -- la prolongation de deux ans du décret n° 48-1907 (correction n° 13 des JO) --------
+#
+# Décret n° 48-1907 du 18 décembre 1948 (JO du 19 décembre 1948, p. 12326),
+# article 2 : « Une prolongation d'activité de deux ans pourra être accordée
+# aux intéressés qui en feront la demande avant d'être atteints par la limite
+# d'âge [...]. En aucun cas, l'application [de ces dispositions] ne pourra
+# avoir pour effet de porter le maintien en fonction au delà de soixante-dix
+# ans » ; article 3, b : pas aux fonctionnaires de police. Décret n° 53-711,
+# article 1er (JO du 10 août 1953, p. 7055) : les emplois de la catégorie B
+# dont la limite « est inférieure à soixante-cinq ans » continuent d'en
+# bénéficier « sur leur demande ». Abrogé par le décret n° 2009-1744, au
+# 1er janvier 2010. La demande est présumée, autant que le départ saisi la
+# demande ; les fonctionnaires de l'État seuls.
+
+def test_de_1948_a_2009_l_actif_de_l_etat_sert_deux_ans_de_plus(simulateur):
+    """Né le 15 mars 1945, limite de soixante ans le 15 mars 2005, départ saisi
+    à soixante-quatre ans : radié à soixante-deux ans, et non à soixante."""
+    moteur = simulateur.scenario_actuel
+    carriere = _simple(simulateur, "fonctionnaire_etat_actif", 1945, 64, mois_naissance=3)
+    radiation = limite_age.radiation(moteur, carriere)
+    assert (radiation.limite, radiation.age) == (60.0, 62.0)
+    assert radiation.forcee and radiation.date == carriere.date_de_l_age(62)
+    assert _reculs(radiation) == [(limite_age.PROLONGATION_ACTIVE, 60.0, 62.0, True)]
+    assert radiation.reculs[0].version == "decret_de_1948"
+
+
+def test_la_prolongation_n_est_presumee_que_jusqu_au_depart(simulateur):
+    moteur = simulateur.scenario_actuel
+    carriere = _simple(simulateur, "fonctionnaire_etat_actif", 1945, 61, mois_naissance=3)
+    radiation = limite_age.radiation(moteur, carriere)
+    assert not radiation.forcee and radiation.age == 61.0
+    assert _reculs(radiation) == [(limite_age.PROLONGATION_ACTIVE, 60.0, 61.0, True)]
+
+
+def test_le_policier_n_a_pas_la_prolongation_de_1948(simulateur):
+    """Décret n° 48-1907, article 3, b : radié à sa limite de cinquante-cinq ans."""
+    moteur = simulateur.scenario_actuel
+    radiation = limite_age.radiation(moteur, _simple(simulateur, "policier", 1945, 64))
+    assert (radiation.limite, radiation.age, radiation.reculs) == (55.0, 55.0, ())
+
+
+def test_l_actif_territorial_ou_hospitalier_reste_radie_a_sa_limite(simulateur):
+    """Le décret vise les fonctionnaires de l'État ; les territoriaux et les
+    hospitaliers restent à leur limite, faute de décision (déclaré)."""
+    moteur = simulateur.scenario_actuel
+    radiation = limite_age.radiation(
+        moteur, _simple(simulateur, "fonctionnaire_territorial_hospitalier_actif", 1945, 64))
+    assert (radiation.limite, radiation.age, radiation.reculs) == (60.0, 60.0, ())
+
+
+def test_le_recul_pour_enfants_vient_avant_la_prolongation(simulateur):
+    """Né le 15 octobre 1920, trois enfants : limite de soixante ans en 1980,
+    reculée d'un an de droit, puis prolongée de deux : soixante-trois ans."""
+    moteur = simulateur.scenario_actuel
+    carriere = _simple(simulateur, "fonctionnaire_etat_actif", 1920, 64,
+                       mois_naissance=10, nombre_enfants=3)
+    radiation = limite_age.radiation(moteur, carriere)
+    assert radiation.age == 63.0
+    assert _reculs(radiation) == [
+        (limite_age.RECUL_PARENT_DE_TROIS, 60.0, 61.0, False),
+        (limite_age.PROLONGATION_ACTIVE, 61.0, 63.0, True)]
+
+
+@pytest.mark.parametrize("naissance, mois_naissance, age", [
+    # Limite atteinte le 15 novembre 1948 : avant le décret, radié à soixante ans.
+    (1888, 11, 60.0),
+    # Le 15 janvier 1949 : prolongé jusqu'à soixante-deux ans.
+    (1889, 1, 62.0),
+    # Le 15 juin 2009 : prolongé, le décret n'étant abrogé qu'au 1er janvier 2010.
+    (1949, 6, 62.0),
+])
+def test_la_prolongation_vaut_pour_les_limites_atteintes_de_1948_a_2009(
+        simulateur, naissance, mois_naissance, age):
+    moteur = simulateur.scenario_actuel
+    carriere = _simple(simulateur, "fonctionnaire_etat_actif", naissance, 64,
+                       mois_naissance=mois_naissance)
+    assert limite_age.radiation(moteur, carriere).age == age
