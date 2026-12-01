@@ -1663,11 +1663,18 @@ def test_les_taux_du_journal_officiel_sont_certifies_et_dates_au_1er_janvier(cat
     assert (min(annees["regime_general"]), max(annees["regime_general"])) == (1982, 2026)
     assert (min(annees["msa_salaries"]), max(annees["msa_salaries"])) == (1980, 2026)
     # Ailleurs, le seul taux propre de l'indépendant de Mayotte, depuis 2019
-    # (décret n° 2011-2085, article 4-2, `test_mayotte.py`).
+    # (décret n° 2011-2085, article 4-2, `test_mayotte.py`), et les taux de
+    # Saint-Pierre-et-Miquelon depuis 1987, que leurs arrêtés et décrets fixent
+    # (correction n° 11, `test_cotisation_saint_pierre_et_miquelon.py`).
     assert sorted({(r, m) for r, a, m in certifiees
                    if r not in ("regime_general", "msa_salaries")}) == [
+        ("cps_saint_pierre_et_miquelon", "part_salariale"),
+        ("cps_saint_pierre_et_miquelon", "part_salariale_deplafonnee"),
+        ("cps_saint_pierre_et_miquelon", "taux_deplafonne"),
+        ("cps_saint_pierre_et_miquelon", "taux_plafonne"),
         ("cssm_mayotte", "taux_deplafonne_non_salarie"),
         ("cssm_mayotte", "taux_plafonne_non_salarie")]
+    assert min(a for r, a, _ in certifiees if r == "cps_saint_pierre_et_miquelon") == 1987
     assert min(a for r, a, _ in certifiees if r == "cssm_mayotte") == 2019
 
     # LA DATE. La hausse du 30 juillet 1986 ne commande que 1987.
