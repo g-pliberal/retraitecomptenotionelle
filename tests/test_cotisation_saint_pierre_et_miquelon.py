@@ -6,9 +6,9 @@ quand des arrêtés et des décrets propres à l'archipel la fixent bien plus ba
 Chaque valeur attendue est posée à la main depuis le texte, au 1er janvier
 de l'année, convention de la table annuelle :
 
-- arrêté du 20 mars 1984 (JO du 30 mars 1984, analyse), remplaçant l'article
-  6 de l'arrêté du 12 septembre 1983 (JO du 9 octobre 1983, p. 3060, 8,5 %) :
-  9,5 %, 5 % employeur et 4,50 % salarié ;
+- arrêté du 20 mars 1984 (JO du 30 mars 1984), remplaçant l'article 6 de
+  l'arrêté du 12 septembre 1983 (JO du 9 octobre 1983, p. 3060, 8,5 %) :
+  9,5 %, 5 % employeur et 4,50 % salarié (LEGIARTI000006782469) ;
 - arrêté du 11 juillet 1989 (JO du 5 août 1989, analyse) : 10,5 %, 5 % et
   5,5 %, au 1er septembre 1989 ;
 - arrêté du 29 janvier 1996 (JO du 31 janvier 1996), article 1er : 5,5 % et
@@ -16,7 +16,8 @@ de l'année, convention de la table annuelle :
   salariale à 6 % au 1er janvier 1998 ;
 - décret n° 89-110, article 38-3 (2016-2025), puis décret n° 2017-1000,
   article 6-2 : la table des parts plafonnées, et des parts déplafonnées de
-  2027 à 2029 ; article 6-3 : 0,10 % de plus pour chacun depuis 2025 ;
+  2027 à 2029 (la majoration de l'article 6-3, réservée par la loi, article
+  4, V, à cinq secteurs que la carrière ne distingue pas, n'est pas portée) ;
 - loi n° 87-563, article 4, IV, 1° : les taux nationaux de L. 241-3 sous le
   plafond depuis 2026, sur la totalité depuis 2030.
 """
@@ -61,8 +62,7 @@ def _taux(regime, annee):
     (2016, 0.0578, 0.0608),
     (2020, 0.0689, 0.0641),
     (2024, 0.0800, 0.0674),
-    # 2025 : la table, plus 0,10 % et 0,10 % (décret n° 2017-1000, art. 6-3).
-    (2025, 0.0827 + 0.0010, 0.0682 + 0.0010),
+    (2025, 0.0827, 0.0682),
 ])
 def test_la_cotisation_plafonnee_est_celle_des_textes_de_l_archipel(archipel, annee, employeur, salarie):
     spm, _ = archipel
@@ -82,13 +82,13 @@ def test_un_salarie_paye_60_000_francs_en_1988_cotise_5_700_francs(archipel):
     assert _taux(general, 1988)[0] == pytest.approx(0.148)
 
 
-def test_en_2026_le_taux_national_sous_le_plafond_plus_la_majoration(archipel):
-    """Loi n° 87-563, art. 4, IV, 1° et V ; décret n° 2017-1000, art. 6-3."""
+def test_en_2026_le_taux_national_sous_le_plafond(archipel):
+    """Loi n° 87-563, art. 4, IV, 1° : rien encore sur la totalité."""
     spm, general = archipel
     taux_rg, part_rg, _, _ = _taux(general, 2026)
     taux, part, deplafonne, _ = _taux(spm, 2026)
-    assert taux == pytest.approx(taux_rg + 0.002, abs=1e-6)
-    assert part == pytest.approx((taux_rg * part_rg + 0.001) / (taux_rg + 0.002), abs=1e-5)
+    assert taux == pytest.approx(taux_rg, abs=1e-6)
+    assert part == pytest.approx(part_rg, abs=1e-5)
     assert deplafonne == 0.0
 
 
@@ -102,8 +102,8 @@ def test_la_part_deplafonnee_monte_de_2027_a_2029(archipel, annee, employeur, sa
     taux, _, deplafonne, part_deplafonnee = _taux(spm, annee)
     assert deplafonne == pytest.approx(employeur + salarie, abs=1e-6)
     assert part_deplafonnee == pytest.approx(salarie / (employeur + salarie), abs=1e-5)
-    # Sous le plafond, le taux national de la dernière année connue, majoré.
-    assert taux == pytest.approx(_taux(general, 2026)[0] + 0.002, abs=1e-6)
+    # Sous le plafond, le taux national de la dernière année connue.
+    assert taux == pytest.approx(_taux(general, 2026)[0], abs=1e-6)
 
 
 def test_en_2030_les_taux_nationaux_sur_la_totalite(archipel):
@@ -112,4 +112,4 @@ def test_en_2030_les_taux_nationaux_sur_la_totalite(archipel):
     taux, _, deplafonne, part_deplafonnee = _taux(spm, 2030)
     assert deplafonne == pytest.approx(deplafonne_rg, abs=1e-6)
     assert part_deplafonnee == pytest.approx(part_deplafonnee_rg, abs=1e-4)
-    assert taux == pytest.approx(_taux(general, 2026)[0] + 0.002, abs=1e-6)
+    assert taux == pytest.approx(_taux(general, 2026)[0], abs=1e-6)

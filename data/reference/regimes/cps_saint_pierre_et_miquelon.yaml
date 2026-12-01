@@ -33,11 +33,12 @@ inventaire:
   manque: >-
     Taux de cotisation : ceux de l'archipel, datés dans
     legislation/taux_cotisation_saint_pierre_et_miquelon.csv — 9,5 % en
-    1987 (arrêté du 20 mars 1984, lu dans son analyse), 10,5 % au 1er
-    septembre 1989, 11 % en 1996, 11,5 % en 1998 (arrêtés du 11 juillet
+    1987 (arrêté du 20 mars 1984), 10,5 % au 1er septembre 1989, 11 % au
+    1er février 1996, 11,5 % en 1998 (arrêtés du 11 juillet
     1989 et du 29 janvier 1996), 11,86 % en 2016 montant à 15,09 % en 2025,
-    plus 0,20 % depuis 2025, aucune part déplafonnée avant 2027 (décret n°
-    89-110, art. 38-3, puis décret n° 2017-1000, art. 6-2 et 6-3) ; la
+    aucune part déplafonnée avant 2027 (décret n° 89-110, art. 38-3, puis
+    décret n° 2017-1000, art. 6-2), sans la majoration de 0,20 % que
+    l'article 6-3 réserve depuis 2025 à cinq secteurs ; la
     table les prend au 1er janvier de chaque année, et le taux propre du
     non-salarié (11,5 % depuis l'arrêté du 24 septembre 1998) n'est pas
     porté ; le plafond de l'archipel, de 1987 à 2015, fixé par arrêté,
@@ -539,41 +540,41 @@ cotisation:
   - du: 2025-01-01
     au: 2026-01-01
     assiette: plafonnee
-    taux_cotisation_retraite: 0.152900
-    part_salariale: 0.452583
+    taux_cotisation_retraite: 0.150900
+    part_salariale: 0.451955
     taux_cotisation_deplafonnee: 0.000000
     part_salariale_deplafonnee: 0.000000
   - du: 2026-01-01
     au: 2027-01-01
     assiette: plafonnee
-    taux_cotisation_retraite: 0.156500
-    part_salariale: 0.447284
+    taux_cotisation_retraite: 0.154500
+    part_salariale: 0.446602
     taux_cotisation_deplafonnee: 0.000000
     part_salariale_deplafonnee: 0.000000
   - du: 2027-01-01
     au: 2028-01-01
     assiette: plafonnee
-    taux_cotisation_retraite: 0.156500
-    part_salariale: 0.447284
+    taux_cotisation_retraite: 0.154500
+    part_salariale: 0.446602
     taux_cotisation_deplafonnee: 0.005800
     part_salariale_deplafonnee: 0.172414
   - du: 2028-01-01
     au: 2029-01-01
     assiette: plafonnee
-    taux_cotisation_retraite: 0.156500
-    part_salariale: 0.447284
+    taux_cotisation_retraite: 0.154500
+    part_salariale: 0.446602
     taux_cotisation_deplafonnee: 0.011500
     part_salariale_deplafonnee: 0.173913
   - du: 2029-01-01
     au: 2030-01-01
     assiette: plafonnee
-    taux_cotisation_retraite: 0.156500
-    part_salariale: 0.447284
+    taux_cotisation_retraite: 0.154500
+    part_salariale: 0.446602
     taux_cotisation_deplafonnee: 0.017200
     part_salariale_deplafonnee: 0.174419
   - du: 2030-01-01
     assiette: plafonnee
-    taux_cotisation_retraite: 0.156500
-    part_salariale: 0.447284
+    taux_cotisation_retraite: 0.154500
+    part_salariale: 0.446602
     taux_cotisation_deplafonnee: 0.025100
     part_salariale_deplafonnee: 0.159363
