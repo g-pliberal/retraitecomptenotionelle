@@ -164,12 +164,12 @@ régime général pour la fraction d'avant 1998 et ses majorations, que le décr
 n° 2006-1325 laisse à soixante-cinq ans à qui n'a pas la durée : le modèle suit
 ce que les pages d'information de la CAVIMAC laissent lire, qui ne chiffrent
 pas l'âge de cette fraction, et la question reste au propriétaire (fiche
-`cultes_fractions_de_pension`) ; le maximum de 1982, estimé. Cela ne touche que le
-scénario 1 ; les comptes notionnels, eux, ne lisent que des cotisations —
+`cultes_fractions_de_pension`) ; la date d'effet, que le modèle met au premier
+jour du mois, quand le texte la fixe à celui du trimestre civil jusqu'au 20 juin
+1998. Cela ne touche que le scénario 1 ; les comptes notionnels, eux, ne lisent que des cotisations —
 celles de 1979 à 1997, les deux montants par assuré que des arrêtés fixaient
 chaque année, la sienne et la solidarité de sa collectivité
-(`legislation/cultes_cotisations_forfaitaires.csv`), ceux de 1982 et la
-solidarité de 1979 estimés.
+(`legislation/cultes_cotisations_forfaitaires.csv`).
 
 **Les autres, et le mur devant chacun** : voir la couverture « à modéliser »
 de l'inventaire, qui porte pour chacun ce qui bloque.

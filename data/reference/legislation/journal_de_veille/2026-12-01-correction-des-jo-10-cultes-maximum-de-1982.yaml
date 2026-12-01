@@ -1,0 +1,34 @@
+date: "2026-12-01"
+session: "action 191, corrections tirées des fac-similés du Journal officiel, n° 10 : le maximum de pension des cultes en 1982"
+consulte: >-
+  Le fac-similé du Journal officiel du 4 février 1982, p. 460 : arrêté du
+  22 décembre 1981 (JORFTEXT000000287249), en entier, quatre articles. Le
+  fac-similé du Journal officiel des 21 et 22 janvier 1980, p. 341 : arrêté du
+  8 janvier 1980 (JORFTEXT000000839462), en entier, trois articles. L'index
+  JORF du dépôt, arrêté au 30 novembre 2026 : les notices des deux arrêtés, la
+  première réduite à son titre, la seconde à la cotisation de l'assuré.
+  L'index LEGI : le décret n° 79-607, articles 24 et 44, et D. 721-13 dans ses
+  deux rédactions.
+trouve: >-
+  Pour 1982, le maximum de pension de l'article 39 du décret du 3 juillet 1979
+  « est fixé à 12 750 F », la cotisation forfaitaire des assurés « à 3 290 F »,
+  la cotisation de solidarité « à 1 380 F » ; pour 1979, « 1 935 F » et
+  « 815 F ». Le dépôt estimait 12 151 F, 3 135 F et 1 405 F pour 1982, 1 032 F
+  de solidarité pour 1979 : quatre cellules corrigées, au niveau `haute`, dans
+  `cultes_maximum_pension.csv` et `cultes_cotisations_forfaitaires.csv`, avec
+  leurs tests. La règle de l'article 24 retombe sur les deux arrêtés : 12,9 %
+  de deux fois 12 750 F font 3 289,50 F, de deux fois 7 500 F, 1 935 F. Le ministre du culte parti à soixante-cinq
+  ans en 1982 avec cent cinquante trimestres reçoit 12 750 F par an, 599 F de
+  plus. Plus aucune année des deux tables n'est estimée, et la fiche
+  `cultes_fractions_de_pension` ne déclare plus cet écart.
+reste: >-
+  Le visa de l'arrêté du 22 décembre 1981 nomme le décret « n° 79-807 du
+  3 juillet 1979 », celui du 8 janvier 1980 « n° 79-607 » : coquille du Journal
+  officiel, le décret du régime est le n° 79-607. Rien d'autre à lire pour ces
+  deux tables ; ce que la fiche attend encore de la caisse ne change pas. La
+  relecture a relevé l'entrée en jouissance « au premier jour du trimestre
+  civil » jusqu'au 20 juin 1998 (décret n° 79-607, article 44, puis D. 721-13),
+  que le modèle date au premier du mois : déclarée à la fiche, non corrigée.
+  Le ministre du culte né le 15 novembre 1916 y est servi le 1er décembre
+  1981, au maximum de 1981, 10 360 F ; le texte le sert le 1er janvier 1982, à
+  celui de 1982, 12 750 F.
