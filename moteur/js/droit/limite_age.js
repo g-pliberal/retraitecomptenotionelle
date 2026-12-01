@@ -435,8 +435,14 @@ function prolongationCarriereIncomplete(moteur, carriere, depuis, affiliations, 
     depuis / MOIS_PAR_AN, (depuis + prolongation) / MOIS_PAR_AN, true);
 }
 
-/** La prolongation de l'actif ou le maintien du sédentaire, lus au jour `jour`. */
-function jusquALaLimite(moteur, carriere, depuis, classe, nomDeLaLimite, jour) {
+/**
+ * La prolongation de l'actif ou le maintien du sédentaire, lus au jour `jour`.
+ * Une version qui porte `prolongation` (le décret n° 48-1907, article 2) ajoute
+ * ce nombre d'années à la limite reculée, sans passer `age_maximal`, aux seuls
+ * `regimes` qu'elle nomme, hors des classes `sauf`, quand la limite de l'emploi
+ * (`limite`, en mois) est inférieure à `limite_inferieure_a`.
+ */
+function jusquALaLimite(moteur, carriere, depuis, classe, nomDeLaLimite, jour, limite, regime) {
   let version;
   let cible = null;
   let nom;
@@ -448,11 +454,19 @@ function jusquALaLimite(moteur, carriere, depuis, classe, nomDeLaLimite, jour) {
     [nom, ficheDuRecul] = [MAINTIEN, FICHE_DU_MAINTIEN];
   } else {
     version = versionAu(moteur, FICHE_DE_L_ACTIF, jour);
-    if (version === null || version.parametres.jusqu_a !== SEDENTAIRE) {
+    const p = version === null ? {} : version.parametres;
+    if (p.prolongation !== undefined && p.prolongation !== null) {
+      if (!(p.regimes ?? []).includes(regime) || (p.sauf ?? []).includes(classe)
+          || limite >= mois(p.limite_inferieure_a)) {
+        return null;
+      }
+      cible = Math.min(depuis + mois(p.prolongation), mois(p.age_maximal));
+    } else if (p.jusqu_a !== SEDENTAIRE) {
       return null;
+    } else {
+      const lue = limiteDe(moteur, carriere, nomDeLaLimite, SEDENTAIRE);
+      cible = lue === null ? null : lue[0];
     }
-    const lue = limiteDe(moteur, carriere, nomDeLaLimite, SEDENTAIRE);
-    cible = lue === null ? null : lue[0];
     [nom, ficheDuRecul] = [PROLONGATION_ACTIVE, FICHE_DE_L_ACTIF];
   }
   if (cible === null || cible <= depuis) {
@@ -564,7 +578,7 @@ export function radiation(moteur, carriere) {
     }
     const ouvertes = exceptions(moteur, nom, au(atteint));
     const prolongee = ouvertes.has(classe === SEDENTAIRE ? JUSQU_A_70_ANS : ACTIF_JUSQU_AUX_SEDENTAIRES)
-      ? jusquALaLimite(moteur, carriere, atteint, classe, nom, au(atteint)) : null;
+      ? jusquALaLimite(moteur, carriere, atteint, classe, nom, au(atteint), limite, regime) : null;
     if (prolongee !== null) {
       candidats.push(prolongee);
       atteint = mois(prolongee.jusqu_a);
