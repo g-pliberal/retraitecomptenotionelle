@@ -7,21 +7,23 @@ consulte: >-
   (JORFTEXT000000860538, articles 3 et 4 seuls) et du 11 juillet 1989
   (JORFTEXT000000479787) ; l'arrêté du 29 janvier 1996 (JORFTEXT000000172027) ; la
   recherche de tout autre texte de l'archipel sur ses cotisations jusqu'en 1990. L'index
-  LEGI : décret n° 89-110, article 38-3 ; décret n° 2017-1000, articles 6-2 et 6-3 ; loi
+  LEGI : l'article 6 de l'arrêté de 1983 dans sa rédaction de 1984
+  (LEGIARTI000006782469) ; décret n° 89-110, article 38-3 ; décret n° 2017-1000, articles 6-2 et 6-3 ; loi
   n° 87-563, article 4, ses quatre rédactions.
 trouve: >-
   La ligne 11 du tableau de la note des JO était fausse des deux côtés. L'arrêté de 1983
   fixe bien 8,5 %, mais celui du 20 mars 1984 le remplace par 9,5 %, 5 % pour
   l'employeur et 4,50 % pour le salarié, en vigueur en 1987. Puis 10,5 % au 1er
   septembre 1989, 11 % au 1er février 1996, 11,5 % au 1er janvier 1998, la table de
-  l'article 38-3 de 2016 à 2025, 0,20 % de majoration depuis 2025 (article 6-3), les taux
-  nationaux sous le plafond depuis 2026. Le modèle prêtait à l'archipel la série du
+  l'article 38-3 de 2016 à 2025, les taux nationaux sous le plafond depuis 2026. La
+  majoration de 0,20 % de l'article 6-3, depuis 2025, ne vaut que pour cinq secteurs
+  (loi, article 4, V) : non portée, déclarée. Le modèle prêtait à l'archipel la série du
   régime général, 14,8 % en 1988 : un salarié payé 60 000 F cette année-là cotisait
   8 880 F au modèle, 5 700 F au texte. L'archipel a désormais sa source, transcrite dans
   legislation/taux_cotisation_saint_pierre_et_miquelon.csv ; la pension, en annuités,
   ne bouge pas, le compte notionnel, si.
 reste: >-
-  Les JO du 30 mars 1984 et du 5 août 1989, pour relire au fac-similé les deux arrêtés
-  que l'index ne donne que par leur analyse ; le plafond de l'archipel de 1987 à 2015 ;
+  Le JO du 5 août 1989, pour relire au fac-similé l'arrêté que l'index ne donne que par
+  son analyse ; le plafond de l'archipel de 1987 à 2015 ;
   le taux propre du non-salarié (arrêté du 24 septembre 1998, article 10) ; la date au
   mois des changements de 1989 et de 1996, que la table annuelle prend au 1er janvier.

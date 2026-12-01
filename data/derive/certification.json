@@ -2325,23 +2325,23 @@
   "taux_cotisation_saint_pierre_et_miquelon": {
    "ajoutees": 0,
    "colonne": "valeur",
-   "corrigees": 0,
-   "empreinte": "5f42abbafe8c7491",
-   "identiques": 120,
+   "corrigees": 4,
+   "empreinte": "52405faa8c18846a",
+   "identiques": 128,
    "niveau": "certifiee",
-   "source": "DILA, bases JORF et LEGI, arrêté du 29 janvier 1996, décret n° 89-110 art. 38-3, décret n° 2017-1000 art. 6-2 et 6-3, loi n° 87-563 art. 4",
-   "valeurs": 120,
+   "source": "DILA, bases JORF et LEGI, arrêté du 12 septembre 1983 art. 6 (rédaction de 1984), arrêté du 29 janvier 1996, décret n° 89-110 art. 38-3, décret n° 2017-1000 art. 6-2, loi n° 87-563 art. 4",
+   "valeurs": 132,
    "verifiee_le": "2026-12-01"
   },
   "taux_cotisation_saint_pierre_et_miquelon_analyse": {
    "ajoutees": 0,
    "colonne": "valeur",
    "corrigees": 0,
-   "empreinte": "728ff42eb6eb0411",
-   "identiques": 40,
+   "empreinte": "dfcc2e39928edc12",
+   "identiques": 28,
    "niveau": "haute",
-   "source": "DILA, base JORF, analyses des arrêtés du 20 mars 1984 et du 11 juillet 1989 (Saint-Pierre-et-Miquelon)",
-   "valeurs": 40,
+   "source": "DILA, base JORF, analyse de l'arrêté du 11 juillet 1989 (Saint-Pierre-et-Miquelon)",
+   "valeurs": 28,
    "verifiee_le": "2026-12-01"
   },
   "taux_moyens_agirc_arrco": {

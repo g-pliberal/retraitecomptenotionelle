@@ -1264,18 +1264,18 @@ def source_taux_cotisation_saint_pierre_et_miquelon() -> dict[tuple, float]:
     """Les taux propres de Saint-Pierre-et-Miquelon lus dans leur texte.
 
     Arrêté du 29 janvier 1996, décret n° 89-110 (article 38-3), décret n°
-    2017-1000 (articles 6-2 et 6-3), loi n° 87-563 (article 4) : 11 % en
-    1997, 11,5 % de 1998 à 2015, 11,86 % en 2016 montant à 15,29 % en 2025,
-    les taux nationaux majorés de 0,20 % en 2026 (correction n° 11 des JO).
+    2017-1000 (article 6-2), loi n° 87-563 (article 4), et l'article 6 de
+    l'arrêté du 12 septembre 1983 dans sa rédaction de 1984 : 9,5 % de 1987
+    à 1989, 11 % en 1997, 11,5 % de 1998 à 2015, 11,86 % en 2016 montant à
+    15,09 % en 2025, les taux nationaux en 2026 (correction n° 11 des JO).
     """
     return _taux_saint_pierre_et_miquelon("certifiee")
 
 
 def source_taux_cotisation_saint_pierre_et_miquelon_analyse() -> dict[tuple, float]:
-    """Les taux de l'archipel de 1987 à 1996, que l'index ne donne que par
-    l'analyse du Journal officiel : 9,5 % de l'arrêté du 20 mars 1984, puis
-    10,5 % de l'arrêté du 11 juillet 1989. Niveau ``haute`` tant que leurs JO,
-    du 30 mars 1984 et du 5 août 1989, ne sont pas relus.
+    """Les taux de l'archipel de 1990 à 1996, que l'index ne donne que par
+    l'analyse du Journal officiel : 10,5 % de l'arrêté du 11 juillet 1989.
+    Niveau ``haute`` tant que son JO, du 5 août 1989, n'est pas relu.
     """
     return _taux_saint_pierre_et_miquelon("haute")
 
@@ -11624,15 +11624,16 @@ CERTIFICATIONS = (
     ),
     # Saint-Pierre-et-Miquelon, à ses taux propres (correction n° 11 des JO) :
     # lus dans leur article, ou dans l'analyse que le Journal officiel donne
-    # des arrêtés de 1984 et de 1989.
+    # de l'arrêté de 1989.
     Certification(
         nom="taux_cotisation_saint_pierre_et_miquelon",
         chemin=REFERENCE / "regimes" / "taux_cotisation_annuels.csv",
         cles=("regime", "annee", "mesure"),
         colonne="valeur",
         source=source_taux_cotisation_saint_pierre_et_miquelon,
-        origine="DILA, bases JORF et LEGI, arrêté du 29 janvier 1996, décret n° 89-110 "
-                "art. 38-3, décret n° 2017-1000 art. 6-2 et 6-3, loi n° 87-563 art. 4",
+        origine="DILA, bases JORF et LEGI, arrêté du 12 septembre 1983 art. 6 (rédaction "
+                "de 1984), arrêté du 29 janvier 1996, décret n° 89-110 art. 38-3, "
+                "décret n° 2017-1000 art. 6-2, loi n° 87-563 art. 4",
         decimales=6,
         tolerance=5e-7,
     ),
@@ -11642,8 +11643,8 @@ CERTIFICATIONS = (
         cles=("regime", "annee", "mesure"),
         colonne="valeur",
         source=source_taux_cotisation_saint_pierre_et_miquelon_analyse,
-        origine="DILA, base JORF, analyses des arrêtés du 20 mars 1984 et du "
-                "11 juillet 1989 (Saint-Pierre-et-Miquelon)",
+        origine="DILA, base JORF, analyse de l'arrêté du 11 juillet 1989 "
+                "(Saint-Pierre-et-Miquelon)",
         decimales=6,
         tolerance=5e-7,
         niveau="haute",

@@ -180,7 +180,9 @@ versions:
       8,00 % et 6,74 % en 2024, 8,27 % et 6,82 % en 2025 (décret n° 2017-1000, article
       6-2, qui reprend la table de l'article 38-3 abrogé) ; depuis le 1er janvier 2025,
       0,10 % de plus pour l'employeur et 0,10 % pour le salarié, contrepartie du chômage
-      de la morte-saison compté dans le revenu (article 6-3 ; loi, article 4, V)
+      de la morte-saison compté dans le revenu (article 6-3 ; loi, article 4, V), pour les
+      seuls salariés du tourisme, de l'hôtellerie et de la restauration, de la pêche, de
+      l'aquaculture, de l'agriculture et du bâtiment et des travaux publics
   exemples: aucun trouvé
 - id: suspension_de_2026
   statut: lue
@@ -234,13 +236,17 @@ approximations:
     la table annuelle : 9,5 % toute l'année 1989, quand 10,5 % courent depuis le 1er
     septembre, et 10,5 % toute l'année 1996, quand 11 % courent depuis le 1er février ;
     le non-salarié cotise au taux du salarié et de son employeur, quand l'arrêté du 24
-    septembre 1998 lui fixe 11,5 % ; le plafond de 1987 à 2015 est le plafond national ;
-    au-delà de 2026, les taux nationaux sont ceux de 2026, que la loi rend applicables
-    sous le plafond, puis sur la totalité depuis 2030. Les arrêtés du 20 mars 1984 et
-    du 11 juillet 1989 ne sont lus que dans l'analyse du Journal officiel.
+    septembre 1998 lui fixe 11,5 % ; la majoration de 0,10 % et 0,10 % que l'article 6-3
+    du décret n° 2017-1000 ajoute depuis 2025 aux salariés de cinq secteurs (loi,
+    article 4, V) n'est pas portée, la carrière saisie ne disant pas le secteur ; le
+    plafond de 1987 à 2015 est le plafond national ; au-delà de 2026, les taux nationaux
+    sont ceux de 2026, que la loi rend applicables sous le plafond, puis sur la totalité
+    depuis 2030. L'arrêté du 11 juillet 1989 n'est lu que dans l'analyse du Journal
+    officiel.
   effet: >-
     la cotisation de 1989 est trop basse d'un tiers d'année à 1 point, celle de 1996
-    trop basse de onze mois à 0,5 point ; le plafond, non mesuré ; la pension, en
+    trop basse de onze mois à 0,5 point, celle des salariés des cinq secteurs de 0,20
+    point depuis 2025 ; le plafond, non mesuré ; la pension, en
     annuités, n'en dépend pas, mais l'effort contributif comparé dans les scénarios,
     oui
 sources:
@@ -253,8 +259,8 @@ sources:
     reprend les 97 000 F revalorisés du décret n° 89-110.
   - >-
     Relever le plafond de l'archipel de 1987 à 2015, fixé par arrêté, et relire au
-    fac-similé les arrêtés du 20 mars 1984 (JO du 30 mars 1984) et du 11 juillet 1989
-    (JO du 5 août 1989), que l'index ne donne que par leur analyse.
+    fac-similé l'arrêté du 11 juillet 1989 (JO du 5 août 1989), que l'index ne donne que
+    par son analyse.
   - >-
     Lire les articles 21 à 38 de la loi n° 87-563 et 19 à 38-2 du décret n° 89-110
     (réversion, allocations minimales), et le régime de l'ordonnance n° 77-1102
@@ -266,7 +272,8 @@ sources:
       article 6, au fac-similé du JO du 9 octobre 1983, p. 3060 ; dans l'index JORF du
       dépôt à jour au 30 novembre 2026, les analyses des arrêtés du 20 mars 1984
       (JORFTEXT000000655536) et du 11 juillet 1989 (JORFTEXT000000479787), l'arrêté du 29
-      janvier 1996 (JORFTEXT000000172027) ; dans l'index LEGI, le décret n° 89-110,
+      janvier 1996 (JORFTEXT000000172027) ; dans l'index LEGI, l'article 6 de l'arrêté de
+      1983 dans sa rédaction de 1984 (LEGIARTI000006782469), le décret n° 89-110,
       article 38-3, le décret n° 2017-1000, articles 6-2 et 6-3, la loi n° 87-563,
       article 4 ; les taux datés dans legislation/taux_cotisation_saint_pierre_et_miquelon.csv
     date: 2026-12-01
