@@ -6,11 +6,12 @@ du propriétaire ; le tableau de cette note les donne dans l'ordre, avec leur
 texte et leur exemple. Chacune s'écrit par son test d'abord, dans une copie du
 dépôt à part, se relit à l'aveugle dans un contexte neuf et passe le contrôle
 Z3 ; une seule session les publie sur `main`, l'une après l'autre. Sont
-publiées : la fiche des élus locaux et les trois fiches des cultes
-d'Alsace-Moselle. Les sections de la fin disent, correction par correction, ce
-qui est publié. Le rangement des renvois sans texte, arrêté le 24 novembre,
-reprend quand les quinze sont publiées. Huit décisions attendent le
-propriétaire : la fin de la note les donne.
+publiées : la fiche des élus locaux, les trois fiches des cultes
+d'Alsace-Moselle, et les corrections n° 6 (les libéraux) et n° 10 (les cultes).
+Les sections de la fin disent, correction par correction, ce qui est publié. Le
+rangement des renvois sans texte, arrêté le 24 novembre, reprend quand les
+quinze sont publiées. Huit décisions attendent le propriétaire : la fin de la
+note les donne.
 
 **La demande.** Le 1er décembre 2026, le propriétaire demande ce qui
 empêche d'exploiter les lectures du Journal officiel faites depuis le
@@ -131,3 +132,35 @@ et des textes omis. Aucune citation n'était infidèle. La note de ces fiches,
 `2026-11-24-cultes-d-alsace-moselle-au-texte.md`, en donne le détail dans sa
 dernière section. Aucun résultat ne bouge : le moteur ne lit pas encore ces
 fiches.
+
+**Correction n° 6, écrite le 1er décembre : l'allocation des libéraux ne
+s'anticipe que depuis le décret n° 84-1112.** Le décret n° 49-456 du 30 mars
+1949, article 2 (Journal officiel du 2 avril 1949, p. 3429), fixe l'entrée en
+jouissance de l'allocation « au premier jour du trimestre civil qui suit la
+demande sans pouvoir être antérieure au soixante-cinquième anniversaire ». Les
+coefficients d'anticipation naissent du décret n° 84-1112 du 7 décembre 1984,
+article 2 (Journal officiel du 13 décembre 1984, p. 3840) : 0,75 à soixante
+ans, 0,95 à soixante-quatre. Le modèle servait l'allocation dès soixante ans, à
+0,75, depuis 1949 ; il attend désormais soixante-cinq ans avant le 13 décembre
+1984, et ouvre l'anticipation au 1er janvier 1985. Exemple : né le 15 juin
+1915, salarié puis libéral, parti à soixante ans le 1er juillet 1975, il
+recevait aussitôt son allocation de libéral, 580,81 € par an, à 0,75, à vie ;
+il la reçoit le 1er juillet 1980, entière, 774,41 € par an. Le libéral seul qui
+demande ce départ n'a plus rien d'ouvert avant soixante-cinq ans. Restent
+déclarés : la condition d'exercice de l'article 7, levée en 1983 ; l'allocation
+servie à la première date ouverte, minorée, à qui pouvait attendre.
+
+**Correction n° 10, écrite le 1er décembre : le maximum de pension des cultes
+en 1982, et trois cotisations forfaitaires.** L'arrêté du 22 décembre 1981
+(Journal officiel du 4 février 1982, p. 460), article 1er : « Pour l'année
+1982, le montant annuel du maximum de pension mentionné à l'article 39 du
+décret du 3 juillet 1979 susvisé est fixé à 12 750 F » ; ses articles 2 et 3
+fixent les cotisations forfaitaires à 3 290 F pour l'assuré, 1 380 F de
+solidarité. L'arrêté du 8 janvier 1980 (Journal officiel des 21 et 22 janvier
+1980, p. 341) fixe la solidarité de 1979 à 815 F. Faute de ces textes à
+l'index, le modèle estimait 12 151 F, moyenne géométrique de 1981 et 1983, puis
+3 135 F, 1 405 F et 1 032 F. Exemple : ministre du culte né en mars 1917, cent
+cinquante trimestres, parti à soixante-cinq ans le 1er avril 1982 : 1 852,41 €
+par an, désormais 1 943,72 €, 599 F de plus. Plus aucune année n'est estimée
+dans les deux tables. Reste déclarée : l'entrée en jouissance au trimestre
+civil jusqu'en juin 1998, que le modèle date au mois.
