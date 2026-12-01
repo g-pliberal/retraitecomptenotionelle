@@ -52,9 +52,11 @@ import re
 import pytest
 
 from retraite_notionnelle.calendrier import DateMois
+from retraite_notionnelle.config import RACINE_DONNEES
+from retraite_notionnelle.donnees.regimes import CatalogueRegimes
 from retraite_notionnelle.types_du_pont.carriere import Metier
 
-from facade import Carriere, Simulateur, departs, ouvrir
+from facade import Carriere, Simulateur, commun, departs, ouvrir
 from outils_pont import servi_et_fige
 
 REQUETE = {
@@ -212,6 +214,106 @@ def test_l_allocation_d_avant_2004_s_ouvre_a_soixante_ans_minoree(avant_2004, ag
     pension = next(p for p in actuel["pensions_par_regime"] if p["regime"] == "cnavpl")
     lu = COEFFICIENT.search(pension["detail"])
     assert (float(lu.group(1)) if lu else 1.0) == pytest.approx(attendu, abs=1e-9), pension
+
+
+# -- avant le décret n° 84-1112 : soixante-cinq ans, sans anticipation ------------
+
+#: Décret n° 49-456 du 30 mars 1949, article 2 (Journal officiel du 2 avril
+#: 1949, p. 3429) : « L'entrée en jouissance de l'allocation est fixée au
+#: premier jour du trimestre civil qui suit la demande sans pouvoir être
+#: antérieure au soixante-cinquième anniversaire, ou lorsque le requérant est
+#: reconnu inapte au travail, au soixantième anniversaire. » La loi n° 84-2 du
+#: 2 janvier 1984, article 2 (JORFARTI000002280328), insère à L. 653 : « Les
+#: allocations peuvent être accordées à partir de l'âge de soixante ans avec
+#: application de coefficients d'anticipation fixés par décret ». Le décret
+#: n° 84-1112 du 7 décembre 1984 (Journal officiel du 13 décembre 1984,
+#: p. 3840, JORFTEXT000000700805) les fixe : son article 2 insère l'article
+#: 2 bis, « 0,75 si l'allocation est attribuée lorsque l'assuré est âgé de
+#: soixante ans », 0,80, 0,85, 0,90, « 0,95 [...] soixante-quatre ans », et son
+#: article 1er garde l'entrée en jouissance « au premier jour du trimestre
+#: civil qui suit cette demande ». Sans date propre, publié le 13 décembre
+#: 1984 : la première allocation anticipée entre en jouissance le 1er janvier
+#: 1985. Le dépôt servait l'allocation dès soixante ans, à 0,75, depuis 1949.
+
+
+def test_la_base_des_liberaux_a_une_ligne_au_13_decembre_1984():
+    """Jusqu'à la veille du décret, soixante-cinq ans sans coefficient ; du
+    jour de sa publication au code de 2004, soixante ans et 1,25 % par
+    trimestre jusqu'à soixante-cinq ans : cinq centièmes par année d'âge."""
+    lignes = {ligne["du"]: ligne
+              for ligne in CatalogueRegimes(RACINE_DONNEES)["cnavpl"].liquidation}
+    avant, depuis = lignes["1949-01-01"], lignes["1984-12-13"]
+    assert avant["au"] == "1984-12-13"
+    assert (avant["age_ouverture"], avant["age_taux_plein"]) == (65, 65)
+    assert avant["decote_par_trimestre"] is None
+    assert depuis["au"] == "2004-01-01"
+    assert (depuis["age_ouverture"], depuis["age_taux_plein"]) == (60, 65)
+    assert depuis["decote_par_trimestre"] == pytest.approx(0.0125)
+
+
+def _base_du_liberal(simulateur, naissance: int, mois: int, liquidation: float,
+                     salarie_d_abord: bool = False):
+    """Le libéral né le 15 du mois, entré dans sa profession à quarante-cinq
+    ans, quinze ans d'assurance à soixante ; `salarie_d_abord`, salarié du
+    privé de vingt à quarante-cinq ans, que le régime général sert dès
+    soixante ans. Rend la date d'effet déclarée, si le départ est ouvert, la
+    date où la CNAVPL sert son allocation quand elle attend, et son
+    coefficient d'anticipation."""
+    metiers = [Metier(affiliation="profession_liberale", age_debut=45.0, niveau_salaire=1.0)]
+    if salarie_d_abord:
+        metiers.insert(0, Metier(affiliation="salarie_prive_non_cadre", age_debut=20.0,
+                                 niveau_salaire=1.0))
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=naissance, mois_naissance=mois, jour_naissance=15, sexe="H",
+        metiers=metiers, age_liquidation=liquidation, macro=simulateur.macro)
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    pension = next(p for p in resultat.pensions_par_regime if p.regime == "cnavpl")
+    lu = COEFFICIENT.search(pension.detail)
+    return (commun.date_d_effet(carriere), resultat.liquidation_ouverte, pension.date_effet,
+            float(lu.group(1)) if lu else 1.0)
+
+
+def test_avant_le_decret_de_1984_l_allocation_attend_soixante_cinq_ans(simulateur):
+    """Né le 15 juin 1915, le libéral qui cesse à soixante ans, le 1er juillet
+    1975, n'a rien d'ouvert, ni à soixante-quatre ans, le 1er juillet 1979 :
+    l'allocation ne peut « être antérieure au soixante-cinquième
+    anniversaire ». À soixante-cinq ans, le 1er juillet 1980, elle est
+    entière. Né le 15 juin 1920, il n'a rien non plus le 1er juillet 1980."""
+    effet, ouvert, _, _ = _base_du_liberal(simulateur, 1915, 6, 60.0)
+    assert (effet, ouvert) == ("1975-07-01", False)
+    effet, ouvert, _, _ = _base_du_liberal(simulateur, 1915, 6, 64.0)
+    assert (effet, ouvert) == ("1979-07-01", False)
+    assert _base_du_liberal(simulateur, 1915, 6, 65.0) == ("1980-07-01", True, None, 1.0)
+    effet, ouvert, _, _ = _base_du_liberal(simulateur, 1920, 6, 60.0)
+    assert (effet, ouvert) == ("1980-07-01", False)
+
+
+def test_l_allocation_anticipee_des_liberaux_nait_le_1er_janvier_1985(simulateur):
+    """De part et d'autre du décret. Né le 15 novembre 1924, soixante ans ce
+    15 novembre 1984, départ au 1er décembre : rien d'ouvert, l'article 2 bis
+    n'existe pas encore. Né le 15 décembre 1924, soixante ans le 15 décembre
+    1984, départ au 1er janvier 1985, premier jour du trimestre civil qui
+    suit le décret : l'allocation à 0,75, l'assuré étant « âgé de soixante
+    ans »."""
+    effet, ouvert, _, _ = _base_du_liberal(simulateur, 1924, 11, 60.0)
+    assert (effet, ouvert) == ("1984-12-01", False)
+    assert _base_du_liberal(simulateur, 1924, 12, 60.0) == ("1985-01-01", True, None, 0.75)
+
+
+def test_l_ancien_salarie_recoit_son_allocation_de_liberal_quand_elle_s_ouvre(simulateur):
+    """Salarié puis libéral, parti à soixante ans : le régime général le sert
+    à son départ, et la CNAVPL à la première date où son allocation s'ouvre.
+    Né le 15 juin 1915, parti le 1er juillet 1975 : à son « soixante-cinquième
+    anniversaire », le 1er juillet 1980, entière. Né le 15 novembre 1924,
+    parti le 1er décembre 1984 : le 1er janvier 1985, à 0,75. Né le
+    15 décembre 1920, parti le 1er janvier 1981 : le 1er janvier 1985, où il
+    est « âgé de soixante-quatre ans », à 0,95."""
+    assert _base_du_liberal(simulateur, 1915, 6, 60.0, salarie_d_abord=True) == (
+        "1975-07-01", True, "1980-07-01", 1.0)
+    assert _base_du_liberal(simulateur, 1924, 11, 60.0, salarie_d_abord=True) == (
+        "1984-12-01", True, "1985-01-01", 0.75)
+    assert _base_du_liberal(simulateur, 1920, 12, 60.0, salarie_d_abord=True) == (
+        "1981-01-01", True, "1985-01-01", 0.95)
 
 
 # -- le coefficient des biologistes, jusqu'à l'âge de L. 351-8, 1° ----------------

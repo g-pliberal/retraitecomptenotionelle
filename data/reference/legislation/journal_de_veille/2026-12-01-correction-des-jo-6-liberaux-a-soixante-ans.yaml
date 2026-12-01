@@ -1,0 +1,44 @@
+date: "2026-12-01"
+session: "action 191, corrections tirées des fac-similés du Journal officiel, n° 6 : l'allocation des libéraux à soixante ans"
+consulte: >-
+  Le fac-similé du Journal officiel du 13 décembre 1984, p. 3840 et 3841 :
+  décret n° 84-1112 du 7 décembre 1984 (JORFTEXT000000700805), en entier, six
+  articles, sans date d'effet. Le fac-similé du Journal officiel du 2 avril
+  1949, p. 3429 : décret n° 49-456 du 30 mars 1949 (JORFTEXT000000300180),
+  articles 2, 5, 7 et 19 d'origine. L'index JORF du dépôt, arrêté au 30 novembre 2026 : loi
+  n° 84-2 du 2 janvier 1984, article 2 (JORFARTI000002280328) ; les notices des
+  textes qui modifient le décret n° 49-456 de 1949 à 1984 (décrets n° 49-1586,
+  50-433, 50-1089, 52-654, du 8 octobre 1954, 55-460, 56-410, 58-265, 61-150,
+  61-943, 74-435, 78-446, 79-958, 83-677). L'index LEGI : L. 653 de l'ancien
+  code n'y est pas.
+trouve: >-
+  L'allocation de vieillesse des professions libérales ne s'anticipe que
+  depuis le décret n° 84-1112 : la loi n° 84-2 en ouvre la faculté « avec
+  application de coefficients d'anticipation fixés par décret », et le décret,
+  publié le 13 décembre 1984, les fixe en insérant l'article 2 bis du décret
+  n° 49-456, de 0,75 à soixante ans à 0,95 à soixante-quatre. Jusque-là,
+  l'article 2 de 1949, qu'aucun décret ne modifie d'après les notices :
+  l'entrée en jouissance ne peut « être antérieure au soixante-cinquième
+  anniversaire », sauf inaptitude. Le dépôt servait l'allocation dès soixante
+  ans, à 0,75, depuis 1949 : corrigé, avec ses tests, par une ligne de
+  liquidation du régime `cnavpl` jusqu'au 13 décembre 1984, à soixante-cinq
+  ans sans coefficient, et deux versions lues de la fiche
+  `cnavpl_allocation_avant_2004` à la place de sa version supposée.
+reste: >-
+  Le premier alinéa de L. 653 de l'ancien code, qui nomme ceux qui ont
+  l'allocation à soixante ans sans coefficient ; l'article 5 du décret
+  n° 49-456, inséré par le décret n° 74-435 (anciens prisonniers de guerre et
+  anciens combattants), dont l'index n'a que la notice ; le jour d'entrée en
+  vigueur du décret n° 84-1112, publié sans date propre, question laissée au
+  propriétaire pour tous les textes d'avant 2004 et sans effet ici, le modèle
+  ne datant une pension qu'un 1er du mois et l'allocation n'entrant en
+  jouissance qu'un premier jour de trimestre civil. Trois écarts déclarés à la
+  fiche, non corrigés. L'article 7 de 1949 réserve l'allocation à qui a
+  « exercé [sa] profession comme dernière activité pendant dix années
+  consécutives », condition que cinq décrets retouchent de 1949 à 1961 et que
+  le décret n° 83-677 lève d'après sa notice : le modèle ne la porte pas, et
+  ses rédactions restent à lire. L'article 19 n'ouvre « le droit à
+  l'allocation » qu'« à compter du 1er avril 1949 », quand la ligne commence
+  le 1er janvier : sans effet, le modèle ne servant alors que 0 €. Entre deux
+  âges entiers, le coefficient du modèle dépasse celui de l'article 2 bis :
+  0,975 pour 0,95 au libéral né le 15 juin 1920, servi le 1er janvier 1985.

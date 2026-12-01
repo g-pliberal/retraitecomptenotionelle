@@ -45,6 +45,42 @@ structure:
   type_calcul: points
 liquidation:
   - du: 1949-01-01
+    au: 1984-12-13
+    age_ouverture: 65
+    age_taux_plein: 65
+    duree_requise_trimestres: null
+    taux_plein: 1.0
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [minimum_vieillesse, reversion]
+    notes: >-
+      SOIXANTE-CINQ ANS, SANS ANTICIPATION, jusqu'au décret n° 84-1112 du
+      7 décembre 1984. Le décret n° 49-456 du 30 mars 1949, article 2
+      (Journal officiel du 2 avril 1949, p. 3429), fixe l'entrée en
+      jouissance de l'allocation « au premier jour du trimestre civil qui
+      suit la demande sans pouvoir être antérieure au soixante-cinquième
+      anniversaire, ou lorsque le requérant est reconnu inapte au travail, au
+      soixantième anniversaire ». Aucun coefficient d'anticipation n'existe
+      avant que la loi n° 84-2 du 2 janvier 1984 (article 2,
+      JORFARTI000002280328) n'en ouvre la faculté et que le décret du
+      7 décembre 1984 ne les fixe : voir la ligne suivante, et la fiche
+      cnavpl_allocation_avant_2004. Qui cesse plus tôt reçoit l'allocation à
+      soixante-cinq ans, entière, ou le 1er janvier 1985 si la ligne suivante
+      la lui ouvre d'abord, minorée : le modèle la sert à la première date où
+      elle s'ouvre, quand l'assuré pouvait attendre. Ce que la ligne ne sait
+      pas : l'inapte, servi dès soixante ans ; la condition de l'article 7,
+      « Avoir exercé leur profession comme dernière activité pendant dix
+      années consécutives », que le décret n° 83-677 du 18 juillet 1983 lève
+      d'après sa notice. L'article 19 fait entrer le décret en vigueur « pour
+      le calcul des cotisations à compter du 1er janvier 1949 et pour le
+      droit à l'allocation à compter du 1er avril 1949 » : la ligne commence
+      avec les cotisations, trois mois avant le droit, sans effet, le modèle
+      ne comptant aucun trimestre à qui part avant avril 1949. Le dépôt
+      ouvrait ici soixante ans à 0,75 depuis 1949 (correction du 1er décembre
+      2026, lue au fac-similé). Le montant et la cotisation : notes de la
+      ligne suivante.
+  - du: 1984-12-13
     au: 2004-01-01
     age_ouverture: 60
     age_taux_plein: 65
@@ -55,7 +91,20 @@ liquidation:
     decote_annulee_par_la_duree: cnavpl_allocation_avant_2004
     surcote_par_trimestre: null
     avantages_non_contributifs: [minimum_vieillesse, reversion]
+    textes:
+      decote_annulee_par_la_duree: {id: JORFTEXT000000700805, depuis: "1984-12-13"}
     notes: >-
+      DEPUIS LE DÉCRET N° 84-1112 du 7 décembre 1984 (Journal officiel du
+      13 décembre 1984, p. 3840, JORFTEXT000000700805), sans date propre :
+      son article 2 insère au décret n° 49-456 l'article 2 bis, « Les assurés
+      peuvent recevoir à partir de l'âge de soixante ans […] une allocation
+      de vieillesse […] affectée des coefficients d'anticipation » de 0,75 à
+      soixante ans à 0,95 à soixante-quatre, que R. 643-7 reprend en 1985.
+      La ligne commence au jour de la publication, celui que porte l'index
+      de la DILA ; le lendemain ou le jour franc du décret du 5 novembre 1870
+      rendraient les mêmes pensions : le modèle ne date une pension qu'un
+      1er du mois et, au texte, l'allocation n'entre en jouissance qu'un
+      premier jour de trimestre civil, le 1er janvier 1985 au plus tôt.
       LE DROIT D'AVANT 2004 N'EST PAS PROPORTIONNEL AU REVENU, et la fiche
       le faisait croire. Le régime servait une ALLOCATION VIEILLESSE, la
       même pour le notaire et pour le kinésithérapeute : la moitié de
