@@ -1105,20 +1105,27 @@ export function plancherDuRegime(eligible, montantBase, montantMajore, majoratio
 /**
  * La pension minimum d'avant le 1er avril 1983 due au régime : le montant de
  * l'AVTS entier à l'ex-invalide et à soixante trimestres dans le régime, en
- * soixantièmes en dessous (décret n° 45-0179, article 70-5). Voir
- * `plancher_d_avant_1983` du Python.
+ * soixantièmes en dessous (décret n° 45-0179, article 70-5, et avant lui
+ * l'article 70-2, II, du décret n° 75-109), selon la version de la fiche
+ * `minimum_contributif` en vigueur à la date d'effet (`regle`) et le régime
+ * de la pension.
  */
-export function plancherDAvant1983(eligible, montant, regle, exInvalide, anneeEffet = null) {
+export function plancherDAvant1983(eligible, montant, regle, exInvalide, anneeEffet = null,
+  regime = null) {
   if (exInvalide && regle.entier_a_l_ex_invalide) {
     return montant;
   }
-  // AVANT LE 12 MAI 1976, rien en dessous du seuil : seules les pensions de
-  // quinze ans d'assurance au moins sont portées au minimum, de cinq à quinze
-  // ans l'assuré n'a qu'une rente (ordonnance du 19 octobre 1945, articles 66
-  // et 119, rédaction de la loi n° 48-1306).
+  // AVANT LE 1er JUILLET 1974, rien en dessous du seuil : seules les pensions
+  // de quinze ans d'assurance au moins sont portées au minimum, de cinq à
+  // quinze ans l'assuré n'a qu'une rente (ordonnance du 19 octobre 1945,
+  // articles 66 et 119, rédaction de la loi n° 48-1306).
   // De 1945 à 1954, le seuil est abaissé par périodes (article 118) : la
   // première [année de fin exclue, trimestres] que la date d'effet précède.
-  if (regle.en_dessous === "rien") {
+  // DU 1er JUILLET 1974 AU 11 MAI 1976, le régime général réduit déjà le
+  // minimum en soixantièmes (décret n° 75-109, articles 8 et 20) : la règle
+  // présumée ne reste qu'aux régimes dont le texte n'est pas lu, hors de
+  // `soixantiemes_lus_pour`.
+  if (regle.en_dessous === "rien" && !(regle.soixantiemes_lus_pour ?? []).includes(regime)) {
     const transitoire = (regle.seuils_transitoires ?? [])
       .find(([fin]) => anneeEffet !== null && anneeEffet < Number(fin));
     const seuil = transitoire === undefined
@@ -1410,9 +1417,6 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
       [montantBase, fiabiliteMinimum] = moteur.minimumContributif.pensionMinimum(
         anneeLiquidation, carriere.moisLiquidation);
       [montantMajore, plafond] = [montantBase, 0.0];
-      if (regle.fiabilite) {
-        fiabiliteMinimum = Math.min(fiabiliteMinimum, fiabiliteDepuisTexte(regle.fiabilite));
-      }
       exInvalide = substitution(moteur, carriere) !== null;
     } else {
       [montantBase, montantMajore, plafond, fiabiliteMinimum] = moteur
@@ -1441,8 +1445,9 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
         eligible.borneeAvec.reduce(
           (somme, code) => somme + durees.cumulPlafonne("cotises", [code]), 0),
         montantBase, montantMajore, majoration, regle, avpf));
-    const plancherNational = (eligible, majoration) => (pensionMinimum !== null
-      ? plancherDAvant1983(eligible, montantBase, pensionMinimum, exInvalide, anneeLiquidation)
+    const plancherNational = (eligible, majoration, regime) => (pensionMinimum !== null
+      ? plancherDAvant1983(eligible, montantBase, pensionMinimum, exInvalide, anneeLiquidation,
+        regime)
       : borne(eligible, plancherDuRegime(selonLaRegle(eligible, regle, avpf), montantBase,
         montantMajore, majoration, regle.duree_tous_regimes), majoration));
     // LA PENSION PRORATISÉE ET LA PENSION NATIONALE : quand un accord les
@@ -1485,19 +1490,20 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
           pensions.filter((p) => p.regime === DROITS_D_AVANT_1973.get(pension.regime))
             .reduce((somme, p) => somme + p.montant, 0.0));
       } else if (alternative === undefined) {
-        complement = complementDu(pension, eligible, plancherNational(eligible, majoree));
+        complement = complementDu(pension, eligible,
+          plancherNational(eligible, majoree, pension.regime));
       } else {
         const plancher = international
           ? borne(eligible, plancherInternational(selonLaRegle(eligible, regle, avpf),
             montantBase, montantMajore, dureeTotale,
             regle.majoration === "sans_distinction" ? dureeTotale : trimestresCotises + avpf,
             majoree), majoree)
-          : plancherNational(eligible, majoree);
+          : plancherNational(eligible, majoree, pension.regime);
         complement = complementDu(pension, eligible, plancher);
         const [nationale, eligibleNational] = alternative;
         const majoreeNationale = majorationOuverte(regle, cotisesFrancais + avpf);
         const complementNational = complementDu(nationale, eligibleNational,
-          plancherNational(eligibleNational, majoreeNationale));
+          plancherNational(eligibleNational, majoreeNationale, nationale.regime));
         const proratisee = pension.montant + complement;
         if (nationale.montant + complementNational > proratisee) {
           pensions[eligible.indice] = {
@@ -1580,6 +1586,14 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
       }
       total += releveMinimum;
       minimumApplique = true;
+      // Le niveau d'une règle présumée (`fiabilite` de la version) ne suit que
+      // les pensions des régimes où elle l'est : celle d'un régime dont le
+      // texte est lu (`soixantiemes_lus_pour`) ne le prend pas.
+      if (pensionMinimum !== null && regle.fiabilite
+        && [...complements].some(([indice, complement]) => complement > 0
+          && !(pensionMinimum.soixantiemes_lus_pour ?? []).includes(pensions[indice].regime))) {
+        fiabiliteMinimum = Math.min(fiabiliteMinimum, fiabiliteDepuisTexte(regle.fiabilite));
+      }
       fiabiliteGlobale = Math.min(fiabiliteGlobale, fiabiliteMinimum);
       // Le même article, L. 345, porte la pension minimum d'avant le 1er avril
       // 1983 et le minimum contributif qui la remplace : un seul code.
