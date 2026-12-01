@@ -8,8 +8,10 @@ trouve: >-
   L'article 7 de la loi n° 83-430 applique son article 3, le plancher de l'AVTS de la
   pension de vieillesse substituée à une pension d'invalidité, « à compter du 1er avril
   1983 » : la version plancher_avts_1983 part désormais du 1er avril, non du 1er juin.
-  Entre les deux, l'ancien plancher, la pension d'invalidité, elle-même au moins égale à
-  l'AVTS, donnait le même montant : aucun témoin ne bouge. La loi n° 75-1280, article
+  Le montant ne change pas : une pension substituée en avril ou mai 1983 vient d'une
+  invalidité liquidée avant le 31 mai, dont la nouvelle version garde la pension en
+  plancher (plancher_invalidite_avant). La faculté d'opposition de l'invalide qui
+  travaille avance avec elle, déclarée dans la fiche. Aucun témoin ne bouge. La loi n° 75-1280, article
   1er : « la limite d'âge des professeurs titulaires du Collège de France reste fixée à
   soixante-dix ans » ; la fiche disait soixante-treize, sans paramètre ; texte corrigé.
 reste: >-
