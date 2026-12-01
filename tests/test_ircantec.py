@@ -40,9 +40,9 @@ LOT = (ANTICIPATION, SURCOTE)
 REFERENCE = RACINE_DONNEES / "reference"
 RACINE = Path(__file__).resolve().parents[1]
 PORTAGE = RACINE / "moteur" / "js" / "droit" / "liquider.js"
-#: La création de l'IPACTE, et la dernière année que les confrontations
-#: parcourent.
-DEBUT, HORIZON = 1951, 2050
+#: La création de l'IPACTE, le 1er janvier 1949 (décret n° 51-1445, article
+#: 3), et la dernière année que les confrontations parcourent.
+DEBUT, HORIZON = 1949, 2050
 MOIS = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
         "septembre", "octobre", "novembre", "décembre")
 
@@ -104,7 +104,7 @@ def _bornes(version: dict) -> list:
 
 
 def _annees_entieres(debut: date | None, fin: date | None) -> range:
-    """Les années civiles que [debut, fin) couvre en entier, depuis 1951."""
+    """Les années civiles que [debut, fin) couvre en entier, depuis 1949."""
     premiere = DEBUT if debut is None else debut.year + (debut.timetuple().tm_yday > 1)
     return range(max(premiere, DEBUT), HORIZON + 1 if fin is None else fin.year)
 
@@ -151,12 +151,17 @@ def _portes(version: dict, champ: str, code: str | None) -> set:
 def _lu_dans_la_version(nom: str, version: dict, champ: str) -> bool:
     """Le moteur lit-il ce paramètre dans la version même (:data:`DE_LA_VERSION`) ?
     Les paliers aussi, là où la version n'en a pas et lit la table ; la durée,
-    là où la version n'en a pas."""
+    là où la version n'en a pas ; le plancher, là où la version lit la table et
+    qu'il en est la première ligne, celle de l'âge le plus bas (0,40 en 1951),
+    que le moteur sert sans la constante du portage."""
     parametres = version["contenu"]["parametres"]
+    table = parametres.get("coefficients_par_annee_d_age")
     return nom == ANTICIPATION and (
         champ in DE_LA_VERSION
         or (champ == "paliers_d_anticipation" and parametres[champ] is None
-            and parametres.get("coefficients_par_annee_d_age") is not None)
+            and table is not None)
+        or (champ == "coefficient_plancher" and table is not None
+            and parametres[champ] == table[0])
         or (champ == "duree_requise_par_generation" and parametres[champ] is None))
 
 
@@ -408,8 +413,9 @@ EXONERATION_A_LA_DUREE = [
     ({"debut": "18", "liquidation": "61", "liquidation_mois": "2"},
      _attendus("1983-04-01", None)),
     # Né en 1905, parti à soixante-deux ans en février 1967, avant l'Ircantec :
-    # la ligne de soixante-deux ans, 0,88, de la table que la version
-    # ipacte_et_igrante présume, sur ses points de l'IPACTE et de l'IGRANTE.
+    # la ligne de soixante-deux ans, 0,88, de la table que l'arrêté du 31
+    # décembre 1959 donne à l'IPACTE dès 1960, et que la version
+    # ipacte_et_igrante présume pour l'IGRANTE.
     ({"naissance": "1905-01-15", "debut": "18", "liquidation": "62"},
      {"date": "1967-02-01", "igrante": 0.88, "ipacte": 0.88}),
 ]

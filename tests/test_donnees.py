@@ -3714,15 +3714,16 @@ def test_les_taux_des_complementaires_sont_contractuel_fois_appel(catalogue):
 def test_les_precurseurs_de_l_ircantec_ne_se_recouvrent_pas(catalogue):
     """IPACTE au-dessus du plafond (décret 51-1445, art. 7), IGRANTE sous le
     plafond pour le même agent (décret 59-1569, art. 2) : le statut
-    `contractuel_public` route les deux de 1960 à 1970 sur deux assiettes."""
+    `contractuel_public` route les deux de 1960 à 1970 sur deux assiettes.
+    L'IPACTE prend effet le 1er janvier 1949 (décret 51-1445, art. 3)."""
 
     affiliations = _affiliations()
-    assert list(affiliations.regimes("contractuel_public", 1951)) == ["regime_general", "ipacte"]
+    assert list(affiliations.regimes("contractuel_public", 1949)) == ["regime_general", "ipacte"]
     assert list(affiliations.regimes("contractuel_public", 1965)) == [
         "regime_general", "ipacte", "igrante"]
     assert catalogue["ipacte"].de_l_annee(1955)[0].assiette == "tranche_b"
     assert catalogue["igrante"].de_l_annee(1965)[0].assiette == "tranche_1"
-    assert catalogue["ipacte"].creation == 1951
+    assert catalogue["ipacte"].creation == 1949
     assert catalogue["igrante"].creation == 1960
 
 

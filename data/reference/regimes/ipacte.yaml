@@ -5,7 +5,7 @@ famille: complementaire_prive
 etage: complementaire
 source_id: ircantec_points
 fiabilite: moyenne
-creation: 1951
+creation: 1949
 fermeture: 1970
 extinction: 1971
 succede_a: []
@@ -26,15 +26,30 @@ inventaire:
     - {reference: "arrêté du 12 décembre 1951, article 8 (salaires de référence 1951-1970)", id: LEGIARTI000006381673}
     - {reference: "arrêté du 30 août 1952 approuvant la convention Agirc-IPACTE", id: JORFTEXT000000797895}
     - {reference: "décret n° 70-1277 du 23 décembre 1970 (abrogation au 1er janvier 1971)", id: JORFTEXT000000306984}
+    - {reference: "décret n° 49-1224 du 28 août 1949, article 7 (8 % dès le 1er janvier 1949)", id: JORFTEXT000000319082}
+    - {reference: "arrêté du 12 décembre 1951, articles 8, 10, 11 et annexes III et IV (fac-similé)", id: JORFTEXT000000833532}
+    - {reference: "arrêté du 31 décembre 1953 (suspension des trois quarts, points à 8 %)", id: JORFTEXT000000283470}
+    - {reference: "décret n° 59-1568 du 31 décembre 1959 (2,5 % et 6,5 % en 1960)", id: JORFTEXT000000486545}
+    - {reference: "arrêté du 31 décembre 1959 (points majorés d'un huitième, table de 1960)", id: JORFTEXT000000616709}
+    - {reference: "décret n° 68-1028 du 26 novembre 1968 (4,25 % et 8,25 % en 1968)", id: JORFTEXT000000887488}
+    - {reference: "arrêté du 26 novembre 1968 (points majorés de 40 %, cotisations appelées)", id: JORFTEXT000000850733}
   manque: >-
-    Le taux (4,25 % et 8,25 %) est lu dans l'article 7, mais dans une version
-    consolidée unique, et le taux d'appel est celui de l'Ircantec de 1971
-    prolongé en arrière ; l'âge de liquidation n'est écrit nulle part dans
-    l'index (article 5 absent de LEGI) et prend le barème du successeur.
+    Les taux, les âges et la table d'anticipation sont lus au fac-similé ; le
+    modèle compte chaque année au taux des points d'une pension prise depuis
+    1968, majorations de 1960 et de 1968 comprises, et sert donc trop de
+    points à qui liquide plus tôt ; il ne sert ni l'ajournement d'avant 1960,
+    ni le versement unique sous 500 points, ni la validation des services
+    antérieurs, ni l'entrée en jouissance au trimestre civil jusqu'au 20
+    janvier 1967 ; il sert l'allocation sans les dix années de services que
+    l'arrêté de 1951 exige (article 5), faute desquelles l'agent ne reçoit
+    que le remboursement de ses cotisations (article 17) ; il affilie tout
+    contractuel au-dessus du plafond dès 1949, sans les conditions de
+    l'article 2 ni la date d'extension des services industriels et
+    commerciaux ; la cotisation versée de 1960 à 1967 est estimée.
 structure:
   type_calcul: points
 liquidation:
-  - du: 1951-01-01
+  - du: 1949-01-01
     au: 1971-01-01
     age_ouverture: 60
     age_taux_plein: 65
@@ -45,63 +60,167 @@ liquidation:
     abattement_points: coefficient_anticipation_ircantec
     decote_par_trimestre: 0.01
     surcote_par_trimestre: null
-    avantages_non_contributifs: [reversion]
+    avantages_non_contributifs: [majoration_enfants, reversion]
+    taux_majoration_enfants: [0.0, 0.0, 0.0, 0.10, 0.15, 0.20, 0.25, 0.30]
     notes: >-
       UNE FICHE FERMÉE SE LIQUIDE SOUS LE DROIT DE LA DATE D'EFFET.
       Jusqu'au 1er avril 1983, la durée du taux plein, seule, n'exonère pas de l'abattement d'anticipation : l'article 16 de l'arrêté du 30 décembre 1970 n'exonère avant cette date, à l'âge et à la durée, que la femme de la loi du 12 juillet 1977, dès le 30 septembre 1978 (5°), l'agent de soixante-trois ans et de cent cinquante trimestres, dès le 1er juillet 1982 (6° a, que l'article garde jusqu'au 31 décembre 2003), et l'ancien agent de soixante ans et de quarante trimestres, inscrit comme demandeur d'emploi au 1er février 1982 et au chômage à l'entrée en jouissance de sa pension, du 1er juillet 1982 au 31 mars 1983 (6° b), que le moteur ne sert pas ; le 5° et le 6° a), le moteur les lit dans la version de la date d'effet de la fiche coefficient_anticipation_ircantec (5 novembre 2026) ; à compter de cette date, il exonère qui a le taux plein au régime général (6° c) et II). Les points de ce régime, que l'Ircantec reprend en 1971, se liquident avant comme après.
       `duree_requise_par_generation` dit la durée que la période lit depuis cette date ; le moteur ne la lit qu'à compter d'elle, et la table par année d'âge jusqu'au 31 août 1983, dans la version de la fiche coefficient_anticipation_ircantec qui vaut à la date d'effet de la pension (5 novembre 2026).
       Sans elle, un assuré au taux plein voyait cette ligne-là abattue de 4 à 22 % après le 1er avril 1983.
-      TAUX LUS DANS LE TEXTE : « les taux de cotisation à la charge des
-      bénéficiaires et des services employeurs sont respectivement fixés à
-      4,25 p. 100 et à 8,25 p. 100 » — 12,5 % en tout, dont 34 % à la
-      charge de l'agent —, article 7 du décret n° 51-1445
-      (LEGIARTI000006368159), le même article qui donne l'assiette. Ce
-      sont des taux CONTRACTUELS : le même article prévoit une réduction
-      des cotisations qui « n'affecte pas le calcul des points ni celui de
-      la valeur du point », c'est-à-dire un taux d'appel, que l'index ne
-      chiffre pas (arrêté du 31 décembre 1953 « suspensions et réduction
-      du montant des cotisations », JORFTEXT000000283470, titre seul).
-      L'Ircantec, qui reprend ces taux mot pour mot au 1er janvier 1971
-      (décret n° 70-1277, article 7, LEGIARTI000006368121 : « 4,25 % et
-      8,25 % » au-dessus du plafond), les appelle à 60 % (Caisse des
-      dépôts, série certifiée) : ce taux d'appel est prolongé sur
-      1951-1970 dans regimes/valeurs_point.csv au niveau `estimee`, et la
-      fiche porte l'effectif, 12,5 % × 0,6 = 7,5 %, comme partout. RÉSERVE
-      : LEGI ne conserve qu'une version de l'article, consolidée dans son
-      dernier état (vers 1970) ; les décrets n° 53-1305
-      (JORFTEXT000000302906) et n° 68-1028 (JORFTEXT000000887488) ont
-      modifié ce taux et n'ont que leur titre au Journal officiel — d'où
-      le niveau `moyenne`. ÂGES ESTIMÉS : les articles qui les portaient
-      (décret, art. 5 ; arrêté du 12 décembre 1951, art. 5 et 10 ; décret
-      n° 67-64, JORFTEXT000000515354) sont absents de LEGI ; la fiche
-      prend le barème du successeur, seul écrit — 65 ans, anticipation
-      abattue par l'escalier de l'arrêté du 30 décembre 1970 (art. 16,
-      LEGIARTI000006381606) : 0,88 à 62 ans, 0,78 à 60, 0,43 à 55. DÉCRET N° 51-1445 DU 12
-      DÉCEMBRE 1951 (LEGITEXT000006060604), régime de retraites
-      complémentaire des agents contractuels et temporaires de l'État,
+      AVANT 1971, LES TEXTES LUS AU FAC-SIMILÉ. Le décret n° 51-1445 du 12
+      décembre 1951 prend effet « à compter du 1er janvier 1949 » (article 3,
+      Journal officiel du 18 décembre 1951, p. 12445), date où le décret n°
+      49-1224, qu'il remplace, ouvrait déjà le régime aux services qui
+      avaient un règlement de retraites complémentaire à la caisse nationale
+      des retraites pour la vieillesse (article 3, 1°, Journal officiel du 9
+      septembre 1949, p. 9103), les autres y entrant par arrêté (2°) ; pour
+      les services industriels et commerciaux, « la date d'effet est fixée
+      par l'arrêté d'extension » (décret n° 51-1445, article 3), ce que le
+      modèle ne distingue pas. Les agents doivent, « lors de la liquidation
+      de leurs droits, et au plus tard à soixante-cinq ans, justifier de dix
+      années de services », validés compris (arrêté du 12 décembre 1951,
+      article 5, p. 12447) ; sinon, ils ont droit, « au plus tôt à
+      soixante-cinq ans », au « remboursement de l'ensemble des cotisations
+      qu'ils ont versées à leur compte » (article 17, p. 12448) : le modèle
+      sert l'allocation sans condition de durée. « L'allocation de
+      retraite est liquidée à l'âge de soixante-cinq ans. Cependant, elle peut
+      faire l'objet d'un ajournement ou d'une anticipation au plus tôt à
+      cinquante-cinq ans » (arrêté du 12 décembre 1951, article 10, p. 12447),
+      aux coefficients de l'annexe IV (p. 12449) : 0,40 à 55 ans, 0,47, 0,54,
+      0,61, 0,66, 0,72 à 60 ans, 0,76, 0,81, 0,87, 0,93 à 64 ans ; 1,05 à 66
+      ans, 1,10, 1,15, 1,20, 1,25 à 70 ans et au-delà ; « le coefficient de
+      réduction n'est pas applicable dans le cas d'inaptitude au travail
+      reconnue entre soixante et soixante-cinq ans par la sécurité sociale ».
+      L'arrêté du 31 décembre 1959 (Journal officiel du 6 janvier 1960, p.
+      204-205) récrit l'article 10 dès le 1er janvier 1960 : la même
+      anticipation, aux coefficients de 0,43 à 55 ans, 0,50, 0,57, 0,64, 0,71,
+      0,78 à 60 ans, 0,83, 0,88, 0,92, 0,96 à 64 ans, et plus d'ajournement,
+      sauf pour l'agent qui avait passé soixante-cinq ans au 31 décembre 1959
+      sans liquider, qui garde le coefficient de son âge à cette date (articles
+      2, 4 et 7), et sans coefficient pour l'agent licencié dans l'intérêt du
+      service entre soixante-trois et soixante-cinq ans (article 2), que le
+      modèle ne distingue pas ; les arrêtés du 12 janvier 1967 et du 26 novembre 1968 ne
+      changent pas la table, le premier en exemptant après soixante ans les
+      anciens déportés et internés (article 7), pour les allocations liquidées
+      après le 1er janvier 1966 (article 8, Journal officiel du 20 janvier
+      1967, p. 796). La fiche coefficient_anticipation_ircantec porte les deux
+      tables, versions arrete_de_1951 et ipacte_et_igrante ; le modèle ne sert
+      pas l'ajournement. `age_ouverture` est celui de la ligne de l'Ircantec,
+      soixante ans : le moteur ouvre le droit à l'âge des régimes de base en
+      annuités, et la table de la fiche sert l'anticipation dès cinquante-cinq
+      ans. « Si l'agent a eu au moins trois enfants, le total des
+      points de retraite est majoré de : 10 p. 100 pour trois enfants ; 15 p.
+      100 pour quatre enfants ; 20 p. 100 pour cinq enfants ; 25 p. 100 pour
+      six enfants ; 30 p. 100 pour sept enfants et au delà » (article 11), le
+      barème que l'Ircantec reprend en 1971 (arrêté du 30 décembre 1970,
+      article 15) : la fiche ne majorait rien. Sous 500 points, l'agent reçoit
+      un versement unique au lieu de la rente (article 16), que le modèle ne
+      fait pas. La valeur du point est fixée « à titre transitoire » à 6 F du
+      1er janvier 1949 au 30 juin 1950, et à 8 F du 1er juillet 1950 au 30
+      juin 1951 (article 15, p. 12448) : regimes/valeurs_point.csv porte 6 F
+      pour 1949 et 8 F pour 1950, l'année entière. L'allocation entre en
+      jouissance le premier jour du trimestre civil qui suit la demande
+      (article 19), puis, dès le 20 janvier 1967, « au premier jour du mois
+      qui suit la demande » (arrêté du 12 janvier 1967, article 6, p. 796) :
+      le modèle la fait partir au mois. DÉCRET N° 51-1445 DU 12 DÉCEMBRE 1951 (LEGITEXT000006060604),
       abrogé et remplacé par l'Ircantec au 1er janvier 1971 (décret n°
-      70-1277, JORFTEXT000000306984). La fiche le faisait naître en 1959,
-      année de l'IGRANTE : il a huit ans de plus, et LEGI porte ses
-      salaires de référence de 1951 à 1970 (arrêté du 12 décembre 1951,
-      article 8, LEGIARTI000006381673 : 63 F pour 1951, 2,59 F pour 1970),
-      qui sont, à une valeur près, ceux que regimes/valeurs_point.csv
-      porte — 1955 y vaut 0,130 € quand l'arrêté dit 74 F, soit 0,113 €.
-      L'ASSIETTE est lue dans l'article 7 (LEGIARTI000006368159) : « la
-      fraction de la rémunération excédant le plafond des assurances
-      sociales […] dans la limite du quadruple dudit plafond ; toutefois
-      et à compter du 1er janvier 1961, cette limite est portée à 4,75
-      fois le plafond ». C'est la tranche B du moteur, de un à quatre
-      plafonds ; le trois-quarts de plafond ajouté en 1961 n'a pas
-      d'assiette et ne touche que les rémunérations entre quatre et 4,75
-      plafonds. Sous le plafond, l'agent relève de l'IGRANTE à partir de
-      1960 (décret n° 59-1569, article 2). LEGI ne conserve du décret que
-      les articles 1, 2, 6 à 10 : aucun n'écrit le taux ni l'âge, et
-      l'index du JORF n'a que des titres (accord Agirc-IPACTE de 1952,
-      JORFTEXT000000797895). La conversion en points Ircantec est de un
-      pour un (regimes/conversions_points.csv).
+      70-1277, JORFTEXT000000306984). L'ASSIETTE est « la fraction de la
+      rémunération excédant le plafond des assurances sociales » jusqu'à
+      quatre plafonds (article 7) ; « toutefois et à compter du 1er janvier
+      1961, cette limite est portée à 4,75 fois le plafond » (rédaction
+      consolidée, LEGIARTI000006368159) : c'est la tranche B du moteur, de un
+      à quatre plafonds ; le trois-quarts de plafond ajouté en 1961 n'a pas
+      d'assiette. Sous le plafond, l'agent relève de l'IGRANTE à partir de
+      1960 (décret n° 59-1569, article 2). La conversion en points Ircantec
+      est de un pour un (regimes/conversions_points.csv).
 cotisation:
-  - du: 1951-01-01
+  - du: 1949-01-01
+    au: 1954-01-01
+    assiette: tranche_b
+    taux_cotisation_retraite: 0.08
+    part_salariale: 0.25
+    taux_calcul_points: 0.126
+    notes: >-
+      « Le taux de la cotisation du bénéficiaire est fixé à 2 p. 100 ; le
+      service employeur verse une cotisation de 6 p. 100 » (décret n°
+      51-1445, article 7, Journal officiel du 18 décembre 1951, p. 12445) ;
+      le décret n° 49-1224, qu'il remplace dès le 1er janvier 1949, fixait
+      déjà 8 %, « moitié à la charge des bénéficiaires » (article 7, Journal
+      officiel du 9 septembre 1949, p. 9103). Les points de l'année sont la
+      cotisation divisée par un salaire de référence « fixé pour chaque année
+      par décision conjointe » des ministres (arrêté du 12 décembre 1951,
+      article 8), dont la rédaction consolidée ne donne aucun pour 1949 et
+      1950 : l'annexe III porte 42 F et 52 F pour ces années, « en ce qui
+      concerne les services antérieurs validés », et le modèle les prend pour
+      les cotisations, une inférence. L'année où l'allocation prend effet,
+      ses points se comptent au salaire de référence de l'année précédente
+      (article 8), ce que le modèle ne fait pas. Le
+      nombre total des points acquis avant le 1er janvier 1960 est « majoré
+      forfaitairement de un huitième sans versement de cotisations » (arrêté
+      du 31 décembre 1959, article 1er, article 8 ter de l'arrêté de 1951),
+      et celui des points acquis au 31 décembre 1967 « de 40 p. 100 », à
+      compter du 1er janvier 1968 (arrêté du 26 novembre 1968, article 2,
+      article 8 quinquies, Journal officiel du 27 novembre 1968, p. 11140).
+      `taux_calcul_points` porte ces deux majorations dès l'acquisition, 8 %
+      × 9/8 × 1,4 = 12,6 % : c'est le compte de toute pension qui prend effet
+      depuis le 1er janvier 1968, et de toutes celles de l'Ircantec. Plus tôt,
+      les points étaient ceux de 8 %, puis de 9 % de 1960 à 1967 : le modèle
+      en sert 1,575 et 1,4 fois trop.
+  - du: 1954-01-01
+    au: 1960-01-01
+    assiette: tranche_b
+    taux_cotisation_retraite: 0.02
+    part_salariale: 0.25
+    taux_calcul_points: 0.126
+    notes: >-
+      Le décret n° 53-1305 garde 2 % et 6 %, et permet de suspendre « le
+      versement d'une partie des cotisations pendant une période déterminée »
+      (Journal officiel du 3 janvier 1954, p. 110). « A dater du 1er janvier
+      1954, le versement des cotisations prévues par l'article 7 [...] est
+      suspendu à concurrence des trois quarts de leur montant », et les points
+      sont ceux que l'agent « aurait acquis si les cotisations avaient été
+      calculées au taux de 8 p. 100 » (arrêté du 31 décembre 1953, articles 2
+      et 3, Journal officiel du 10 janvier 1954, p. 418, daté du 29 décembre
+      que le rectificatif du 19 janvier 1954, p. 696, corrige en 31) : 2 %
+      versés, un appel de 25 %, partagé par déduction entre l'agent, 0,5 %,
+      et l'employeur, 1,5 %, la suspension portant sur les deux cotisations,
+      et les points de 8 %, majorés en 1960 et en 1968 comme les précédents. `taux_calcul_points` compte ces points, et non le taux
+      d'appel de regimes/valeurs_point.csv, qui prolonge sur 1951-1970 les
+      60 % de l'Ircantec de 1971 (niveau `estimee`) : faux au regard des
+      textes, il ne touche plus les points.
+  - du: 1960-01-01
+    au: 1968-01-01
+    assiette: tranche_b
+    taux_cotisation_retraite: 0.067
+    part_salariale: 0.276119
+    taux_calcul_points: 0.126
+    notes: >-
+      « Le taux de la cotisation du bénéficiaire est fixé à 2,5 p. 100 ; le
+      service employeur verse une cotisation de 6,5 p. 100 » dès le 1er
+      janvier 1960 (décret n° 59-1568, article 1er, Journal officiel du 6
+      janvier 1960, p. 203), et « le taux de 9 p. 100 est substitué au taux de
+      8 p. 100 » dans le calcul des points (arrêté du 31 décembre 1959,
+      article 6) : 9 % majorés de 40 % en 1968, 12,6 %. La COTISATION VERSÉE
+      est estimée : les cotisations « restent » appelées à 1,85 % et 4,85 % au
+      1er janvier 1968 (arrêté du 26 novembre 1968, article 3), un appel déjà
+      en vigueur, que le modèle reporte à 1960 ; la suspension des trois
+      quarts, qui valait encore en 1960, l'abaisserait à 2,25 %. Elle ne
+      touche pas les points.
+  - du: 1968-01-01
     au: 1971-01-01
     assiette: tranche_b
-    taux_cotisation_retraite: 0.075   # 12,5 % contractuels × appel 60 %
-    part_salariale: 0.34   # 4,25 % agent / 8,25 % employeur, décret 51-1445 art. 7
+    taux_cotisation_retraite: 0.067
+    part_salariale: 0.276119
+    taux_calcul_points: 0.125
+    notes: >-
+      « Les taux de cotisation à la charge des bénéficiaires et des services
+      employeurs sont respectivement fixés à 4,25 p. 100 et à 8,25 p. 100 »,
+      « à compter du 1er janvier 1968 », la suspension d'une partie des
+      cotisations n'affectant pas « le calcul des points ni celui de la valeur
+      du point qui seront alors effectués comme si les cotisations étaient
+      versées en totalité » (décret n° 68-1028, Journal officiel du 27
+      novembre 1968, p. 11139) ; les cotisations « restent respectivement
+      appelées aux taux de 1,85 p. 100 et 4,85 p. 100 » (arrêté du 26
+      novembre 1968, article 3, p. 11140) : 6,7 % versés sur 12,5 %, un taux
+      d'appel de 53,6 %. L'Ircantec, qui reprend ces taux en 1971, les
+      appelle à 60 %.

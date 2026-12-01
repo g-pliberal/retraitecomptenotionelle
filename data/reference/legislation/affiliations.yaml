@@ -670,13 +670,16 @@ affiliations:
     libelle: Agent non titulaire de la fonction publique
     famille: public
     periodes:
-      - {debut: 1945, fin: 1950, regimes: [regime_general]}
-      - {debut: 1951, fin: 1959, regimes: [regime_general, ipacte]}
+      - {debut: 1945, fin: 1948, regimes: [regime_general]}
+      - {debut: 1949, fin: 1959, regimes: [regime_general, ipacte]}
       - {debut: 1960, fin: 1970, regimes: [regime_general, ipacte, igrante]}
       - {debut: 1971, fin: null, regimes: [regime_general, ircantec]}
     note: >-
-      L'IPACTE naît du décret n° 51-1445 du 12 décembre 1951 et cotise
-      au-dessus du plafond ; l'IGRANTE, du décret n° 59-1569 du 31 décembre
+      L'IPACTE naît du décret n° 49-1224 du 28 août 1949, que le décret n°
+      51-1445 du 12 décembre 1951 remplace, l'un et l'autre à compter du 1er
+      janvier 1949 (article 3 du second, lu au fac-similé du Journal officiel
+      du 18 décembre 1951), et cotise au-dessus du plafond ; l'IGRANTE, du
+      décret n° 59-1569 du 31 décembre
       1959, cotise sous le plafond pour les agents qui relèvent aussi de
       l'IPACTE (article 2). Le statut route les deux, sur deux assiettes qui
       ne se recouvrent pas, jusqu'à leur remplacement par l'Ircantec au

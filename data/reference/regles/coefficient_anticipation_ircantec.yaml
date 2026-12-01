@@ -4,7 +4,8 @@ intitule: >-
   Coefficient d'anticipation de l'Ircantec : la pension liquidée avant l'âge normal,
   soixante-cinq ans puis l'âge du 1° de L. 351-8, au plus tôt dix ans avant lui, voit
   ses points affectés d'un coefficient de réduction — une table par année d'âge
-  jusqu'en 1983, un escalier à trois marches au trimestre depuis, de 0,43 à un —, sauf
+  jusqu'en 1983, un escalier à trois marches au trimestre depuis, de 0,40 (0,43 dès
+  1960) à un —, sauf
   exonération ; depuis le 1er avril 1983, levé pour qui a le taux plein au régime
   général, et lu, à défaut, sur la durée manquante, sans descendre sous celui de l'âge.
 domaine: decote_surcote
@@ -34,27 +35,101 @@ lit:
 ecrit:
 - >-
   le coefficient qui affecte le total des points de l'Ircantec, et ceux de l'IPACTE et de
-  l'IGRANTE qu'elle a repris en 1971, de 0,43 à un, que `abattement_points` rend à
+  l'IGRANTE qu'elle a repris en 1971, de 0,40 (0,43 dès 1960) à un, que
+  `abattement_points` rend à
   `liquider_chaque_regime`
 dates_qui_decident:
 - liquidation.date_effet
 versions:
+- id: arrete_de_1951
+  statut: lue
+  textes:
+  - id: JORFTEXT000000833532
+    article: >-
+      arrêté du 12 décembre 1951, article 10 et annexe IV, au fac-similé du Journal
+      officiel du 18 décembre 1951, p. 12447 et 12449
+    publie_le: 1951-12-18
+    lu_le: 2026-12-01
+    citation: >-
+      « L'allocation de retraite est liquidée à l'âge de soixante-cinq ans. Cependant,
+      elle peut faire l'objet d'un ajournement ou d'une anticipation au plus tôt à
+      cinquante-cinq ans. Dans ce cas, le total des points de retraite est affecté des
+      coefficients de majoration ou de réduction figurant au tableau annexe n° IV. »
+  - id: LEGITEXT000006060604
+    article: >-
+      décret n° 51-1445 du 12 décembre 1951, article 3, au fac-similé du Journal officiel
+      du 18 décembre 1951, p. 12445
+    en_vigueur: 1949-01-01
+    publie_le: 1951-12-18
+    lu_le: 2026-12-01
+    citation: >-
+      « Les dispositions du présent décret prennent effet à compter du 1er janvier 1949 »
+  bornes:
+    liquidation.date_effet: [null, 1960-01-01]
+  contenu:
+    parametres:
+      age_taux_plein: 65
+      age_taux_plein_par_generation: null
+      anticipation_maximale_annees: 10
+      coefficient_plancher: 0.40
+      coefficients_par_annee_d_age: [0.40, 0.47, 0.54, 0.61, 0.66, 0.72, 0.76, 0.81, 0.87, 0.93]
+      paliers_d_anticipation: null
+      duree_requise_par_generation: null
+      duree_de_la_seconde_table_trimestres: null
+      exoneration_des_agents_de_soixante_trois_ans: null
+      exoneration_des_femmes_de_1977: null
+    droit: >-
+      l'annexe IV, « Coefficients applicables en cas d'anticipation ou d'ajournement de la
+      liquidation des allocations des agents » : 0,40 à cinquante-cinq ans, 0,47, 0,54,
+      0,61, 0,66, 0,72 à soixante ans, 0,76, 0,81, 0,87, 0,93 à soixante-quatre ans, une
+      ligne par année d'âge, que la fiche lit à l'âge révolu ; à l'ajournement, 1,05 à
+      soixante-six ans, 1,10, 1,15, 1,20, 1,25 à soixante-dix ans et au-delà, que le
+      modèle ne sert pas
+    conditions: >-
+      « Toutefois, le coefficient de réduction n'est pas applicable dans le cas
+      d'inaptitude au travail reconnue entre soixante et soixante-cinq ans par la sécurité
+      sociale. » L'agent qui a cessé son activité avant la mise en vigueur du régime prend
+      l'âge de sa cessation, s'il avait passé soixante-cinq ans, sinon celui de l'entrée en
+      jouissance, soixante-cinq ans au plus (même article), ce que le modèle ne distingue
+      pas
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le Journal officiel du 18 décembre 1951, décret, arrêté et annexes, lu au fac-similé
+    le 1er décembre 2026 : il ne chiffre aucune allocation
 - id: ipacte_et_igrante
   statut: supposee
   hypothese: >-
-    les pensions de l'IPACTE (décret n° 51-1445 du 12 décembre 1951) et de l'IGRANTE
-    (décret n° 59-1569 du 31 décembre 1959) qui prennent effet avant le 1er janvier 1971
-    relèvent des arrêtés de ces institutions, du 12 décembre 1951 et du 17 février 1960,
-    que l'arrêté du 30 décembre 1970 annule et remplace (« les dispositions des arrêtés
-    du 12-12-1951, du 31-12-1959, du 17-02-1960, du 18-04-1961 sont annulées et remplacées
-    par celles du présent arrêté », analyse du Journal officiel, JORFTEXT000000833718) ;
-    leurs articles des âges et de l'anticipation (arrêté du 12 décembre 1951, articles 5
-    et 10 ; décret n° 60-1019, « limite d'âge ») ne sont pas dans l'index LEGI : la fiche
-    présume la table que l'Ircantec reprend le 1er janvier 1971, comme les fiches de
-    régime de l'IPACTE et de l'IGRANTE le présument de leurs âges
-  fiabilite: faible, aucun texte de l'IPACTE ni de l'IGRANTE sur l'anticipation n'a été lu
+    pour l'IPACTE, l'arrêté du 31 décembre 1959 récrit l'article 10 de l'arrêté du 12
+    décembre 1951 à compter du 1er janvier 1960 : la même anticipation, au plus tôt à
+    cinquante-cinq ans, plus d'ajournement, et la table que l'Ircantec reprend le 1er
+    janvier 1971 (articles 2, 4 et 7, lus au fac-similé). Pour l'IGRANTE (décret n°
+    59-1569 du 31 décembre 1959), l'arrêté du 17 février 1960, qui dirait ses âges et son
+    anticipation (décret n° 60-1019, « limite d'âge »), n'est ni dans l'index LEGI ni lu
+    au fac-similé : la fiche lui présume la même table, comme la fiche de régime de
+    l'IGRANTE lui présume ses âges. L'arrêté du 30 décembre 1970 annule et remplace ces
+    arrêtés (« les dispositions des arrêtés du 12-12-1951, du 31-12-1959, du 17-02-1960,
+    du 18-04-1961 sont annulées et remplacées par celles du présent arrêté », analyse du
+    Journal officiel, JORFTEXT000000833718)
+  fiabilite: >-
+    haute pour les points de l'IPACTE, dont la table est lue ; faible pour ceux de
+    l'IGRANTE, dont aucun texte sur l'anticipation n'a été lu
+  textes:
+  - id: JORFTEXT000000616709
+    article: >-
+      arrêté du 31 décembre 1959, articles 2, 4 et 7, au fac-similé du Journal officiel du
+      6 janvier 1960, p. 204 et 205
+    en_vigueur: 1960-01-01
+    publie_le: 1960-01-06
+    lu_le: 2026-12-01
+    citation: >-
+      « Cependant, elle peut faire l'objet d'une anticipation au plus tôt à cinquante-cinq
+      ans. Dans ce cas, le total des points de retraite est affecté des coefficients de
+      réduction ci-après » (article 2) ; « Les tableaux annexes IV et V à l'arrêté du 12
+      décembre 1951 sont abrogés » (article 4) ; « présent arrêté, qui prendra effet à
+      compter du 1er janvier 1960 » (article 7)
+  nee_de: JORFTEXT000000616709
   bornes:
-    liquidation.date_effet: [null, 1971-01-01]
+    liquidation.date_effet: [1960-01-01, 1971-01-01]
   contenu:
     parametres:
       age_taux_plein: 65
@@ -67,7 +142,21 @@ versions:
       duree_de_la_seconde_table_trimestres: null
       exoneration_des_agents_de_soixante_trois_ans: null
       exoneration_des_femmes_de_1977: null
-    droit: celui de la version arrete_de_1970, présumé
+    droit: >-
+      pour l'IPACTE, la table de l'article 10 récrit : 0,43 à cinquante-cinq ans, 0,50,
+      0,57, 0,64, 0,71, 0,78 à soixante ans, 0,83, 0,88, 0,92, 0,96 à soixante-quatre ans,
+      une ligne par année d'âge, que la fiche lit à l'âge révolu ; pour l'IGRANTE, la même,
+      présumée
+    conditions: >-
+      l'inaptitude reconnue entre soixante et soixante-cinq ans exonère, comme en 1951 ; « En
+      outre, lorsqu'un agent temporaire de l'Etat, bénéficiaire du régime complémentaire,
+      est licencié de son emploi, dans l'intérêt du service entre soixante-trois et
+      soixante-cinq ans, le coefficient de réduction susvisé ne lui est pas appliqué »
+      (article 2) ; l'arrêté du 12 janvier 1967 exonère aussi, « après l'âge de soixante
+      ans », les anciens déportés et internés titulaires de la carte (article 7). Le
+      modèle ne sert ni l'un ni l'autre, ni l'article 4, qui laisse à l'allocataire de
+      1959 son coefficient, et à l'agent de plus de soixante-cinq ans au 31 décembre 1959
+      qui n'a pas liquidé, le coefficient d'ajournement de son âge à cette date
   exemples: aucun trouvé
 - id: arrete_de_1970
   statut: lue
@@ -719,9 +808,12 @@ effet: >-
   l'âge légal (II, et I, 2°), sauf la carrière longue (I, 1°, a) : l'exemple
   ircantec_minoration_age_avant_l_age_legal, 0,7625 à soixante et un ans et neuf mois,
   et tests/test_ircantec.py, à cinquante-sept ans en 2023, cinquante-six ans en 2002 et
-  cinquante-sept ans en 1977.
+  cinquante-sept ans en 1977. Depuis le 1er décembre 2026, les pensions de l'IPACTE qui
+  prennent effet avant le 1er janvier 1960 lisent la table de l'arrêté du 12 décembre
+  1951, lue au fac-similé (version arrete_de_1951) : 0,72 à soixante ans au lieu de
+  0,78, 0,40 à cinquante-cinq ans au lieu de 0,43, ce que tests/test_ipacte.py rejoue.
 sources:
-  lu_le: 2026-11-21
+  lu_le: 2026-12-01
   prochaine_relecture: 2027-03-31
   a_relire:
   - >-
@@ -744,10 +836,26 @@ sources:
     professionnel de prévention ; le modèle en sert-il le taux plein au régime général, et
     l'Ircantec le suit-elle, par `taux_plein_de_l_inapte` ou autrement ?
   - >-
-    L'IPACTE et l'IGRANTE avant 1971 : l'arrêté du 12 décembre 1951 (articles 5 et 10) et
-    celui du 17 février 1960, que l'index LEGI ne porte pas, diraient leurs âges et leur
-    anticipation ; la version ipacte_et_igrante les présume.
+    L'IGRANTE avant 1971 : l'arrêté du 17 février 1960, que l'index LEGI ne porte pas,
+    dirait ses âges et son anticipation ; la version ipacte_et_igrante lui présume la
+    table que l'arrêté du 31 décembre 1959 donne à l'IPACTE. Ce que le modèle ne sert pas
+    de l'IPACTE : l'ajournement d'avant 1960 (1,05 à soixante-six ans, jusqu'à 1,25 à
+    soixante-dix, annexe IV de l'arrêté du 12 décembre 1951), et celui que l'article 4 de
+    l'arrêté de 1959 garde à l'agent qui avait passé soixante-cinq ans sans liquider ;
+    l'entrée en jouissance au premier jour du trimestre civil qui suit la demande
+    (arrêté du 12 décembre 1951, article 19) jusqu'au 20 janvier 1967, où l'arrêté du 12
+    janvier 1967 la met au premier jour du mois (article 6, Journal officiel du 20
+    janvier 1967, p. 796), comme le modèle ; les dix années de services sans
+    lesquelles l'agent n'a pas d'allocation (arrêté de 1951, article 5).
   lectures:
+  - type: jorf
+    reference: >-
+      décret n° 51-1445 et arrêté du 12 décembre 1951 (article 3 du décret ; articles 10
+      et 19 et annexe IV de l'arrêté), au fac-similé du Journal officiel du 18 décembre
+      1951, p. 12445, 12447 et 12449 ; arrêté du 31 décembre 1959, articles 2, 4 et 7, au
+      fac-similé du Journal officiel du 6 janvier 1960, p. 204 et 205 ; arrêté du 12
+      janvier 1967, article 7, au fac-similé du Journal officiel du 20 janvier 1967
+    date: 2026-12-01
   - type: legifrance
     reference: >-
       arrêté du 30 décembre 1970, article 16, versions successives lues dans l'index

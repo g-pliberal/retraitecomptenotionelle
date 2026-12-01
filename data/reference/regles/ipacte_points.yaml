@@ -1,14 +1,15 @@
 schema_version: 1
 id: ipacte_points
 intitule: >-
-  De 1951 à 1970, l'agent contractuel ou temporaire de l'État ingénieur diplômé, ou
+  De 1949 à 1970, l'agent contractuel ou temporaire de l'État ingénieur diplômé, ou
   dans des fonctions de catégorie A, payé au moins le traitement de l'indice 225, cotise
-  à l'IPACTE, 4,25 % à sa charge et 8,25 % à celle de l'employeur, sur la part de sa
-  rémunération comprise entre un et quatre plafonds — quatre et trois quarts depuis
-  1961 — ; la cotisation de l'année, divisée par un salaire de référence fixé chaque
-  année, donne ses points ; ses services antérieurs se valident, avec des points
-  gratuits de 1914 à 1946 ; au 1er janvier 1971, l'Ircantec reprend ces points, restés
-  calculés selon ces règles, et les liquide.
+  à l'IPACTE sur la part de sa rémunération comprise entre un et quatre plafonds —
+  quatre et trois quarts depuis 1961 — : 8 %, dont les trois quarts sont suspendus dès
+  1954, 9 % de 1960 à 1967, 12,5 % ensuite, appelés en partie ; la cotisation de
+  l'année, au taux entier, divisée par un salaire de référence fixé chaque année, donne
+  ses points, majorés d'un huitième en 1960 et de 40 % en 1968 ; ses services
+  antérieurs se valident, avec des points gratuits de 1914 à 1946 ; au 1er janvier
+  1971, l'Ircantec reprend ces points, restés calculés selon ces règles, et les liquide.
 domaine: points
 regimes: [ipacte, ircantec]
 etape: acquerir_les_droits
@@ -80,8 +81,13 @@ versions:
   - {id: LEGIARTI000006368163, article: "décret n° 51-1445, article 10", en_vigueur: 1951-12-18}
   - {id: LEGIARTI000006381673, article: "arrêté du 12 décembre 1951, article 8", en_vigueur: 1951-12-18}
   - {id: LEGIARTI000006368164, article: "décret n° 55-773 du 9 juin 1955, article 2 (départements, communes et leurs établissements)", en_vigueur: 1955-06-10}
-  - {id: JORFTEXT000000691041, reference: "décret n° 51-1445 du 12 décembre 1951, analyse du Journal officiel : les articles 1er, 3 à 6 et 11 à 14, absents de LEGI, par leur seul objet", publie_le: 1951-12-18}
-  - {id: JORFTEXT000000833532, reference: "arrêté du 12 décembre 1951, analyse du Journal officiel : les articles 1er à 5, 7 et 9 à 21, absents de LEGI, par leur seul objet", publie_le: 1951-12-18}
+  - {id: JORFTEXT000000691041, reference: "décret n° 51-1445 du 12 décembre 1951, au fac-similé du Journal officiel du 18 décembre 1951, p. 12445 et 12446 : articles 3, 7 et 11, dans leur rédaction d'origine", publie_le: 1951-12-18, lu_le: 2026-12-01}
+  - {id: JORFTEXT000000833532, reference: "arrêté du 12 décembre 1951, au fac-similé du Journal officiel du 18 décembre 1951, p. 12446 à 12449 : articles 8, 10, 11, 15, 16 et 19, annexes III et IV", publie_le: 1951-12-18, lu_le: 2026-12-01}
+  - {id: JORFTEXT000000319082, reference: "décret n° 49-1224 du 28 août 1949, article 7, au fac-similé du Journal officiel du 9 septembre 1949, p. 9103", publie_le: 1949-09-09, lu_le: 2026-12-01}
+  - {id: JORFTEXT000000302906, reference: "décret n° 53-1305 du 30 décembre 1953 modifiant l'article 7, au fac-similé du Journal officiel du 3 janvier 1954, p. 110", publie_le: 1954-01-03, lu_le: 2026-12-01}
+  - {id: JORFTEXT000000283470, reference: "arrêté du 31 décembre 1953, articles 2 et 3, au fac-similé du Journal officiel du 10 janvier 1954, p. 418", publie_le: 1954-01-10, lu_le: 2026-12-01}
+  - {id: JORFTEXT000000486545, reference: "décret n° 59-1568 du 31 décembre 1959, article 1er, au fac-similé du Journal officiel du 6 janvier 1960, p. 203", publie_le: 1960-01-06, lu_le: 2026-12-01}
+  - {id: JORFTEXT000000616709, reference: "arrêté du 31 décembre 1959, articles 1er, 2, 4, 6 et 7, au fac-similé du Journal officiel du 6 janvier 1960, p. 204 et 205", publie_le: 1960-01-06, lu_le: 2026-12-01}
   - {id: JORFTEXT000000797895, reference: "arrêté du 30 août 1952 approuvant la convention du 11 juillet 1952 entre l'Agirc et l'IPACTE, titre seul", publie_le: 1952-09-06}
   nee_de: LEGIARTI000006368159
   bornes:
@@ -111,22 +117,28 @@ versions:
       limites année par année, 456 000 et 1 824 000 F en 1953, 660 000 et 2 640 000 F
       en 1959
     taux: >-
-      « Les taux de cotisation à la charge des bénéficiaires et des services employeurs
-      sont respectivement fixés à 4,25 p. 100 et à 8,25 p. 100 » ; un arrêté peut
-      suspendre le versement d'une partie des cotisations, sans toucher « le calcul des
-      points ni celui de la valeur du point » (article 7) : c'est un taux d'appel. LEGI
-      ne garde de l'article qu'une rédaction consolidée ; les décrets n° 53-1305, n°
-      59-1568 et n° 68-1028 l'ont modifié, et l'arrêté du 31 décembre 1953 suspend une
-      part des cotisations, l'arrêté du 31 décembre 1959 substituant à son article 3 «
-      le taux de 9 % » au « taux de 8 % » (article 6) : quatre textes connus par leur
-      titre ou leur analyse, sans leurs chiffres
+      « Le taux de la cotisation du bénéficiaire est fixé à 2 p. 100 ; le service
+      employeur verse une cotisation de 6 p. 100 » (décret, article 7, rédaction
+      d'origine), à compter du 1er janvier 1949 (article 3), où le décret n° 49-1224,
+      qu'il remplace, fixait déjà 8 %, « moitié à la charge des bénéficiaires » (article
+      7) ; le décret n° 53-1305 permet de suspendre une partie des cotisations, et « A
+      dater du 1er janvier 1954, le versement des cotisations prévues par l'article 7
+      [...] est suspendu à concurrence des trois quarts de leur montant », les points
+      restant ceux de 8 % (arrêté du 31 décembre 1953, articles 2 et 3) ; à compter du 1er
+      janvier 1960, 2,5 % et 6,5 % (décret n° 59-1568, article 1er), et les points de 9
+      % (arrêté du 31 décembre 1959, article 6)
     points: >-
       « Le nombre de points de retraite acquis par chaque intéressé au cours d'une année
-      civile déterminée s'obtient en divisant les cotisations afférentes à l'année
-      considérée par un salaire de référence dont le montant est fixé pour chaque
-      année » : 63 F pour 1951, 1952 et 1953, 65 F pour 1954, 74 F pour 1955, 80 F pour
-      1956, 97 F pour 1957, 116 F pour 1958, 1,25 NF pour 1959, 1,29 NF pour 1960
-      (arrêté, article 8)
+      civile déterminée s'obtient en divisant le montant des cotisations versées pour son
+      compte au titre de cette année par un salaire de référence dont le montant est
+      fixé pour chaque année » (arrêté, article 8, rédaction d'origine) : 42 F pour 1949
+      et 52 F pour 1950, ceux que l'annexe III fixe aux services antérieurs validés, que
+      le modèle prend aussi pour les cotisations, faute de décision lue, puis 63 F
+      pour 1951, 1952 et 1953, 65 F pour 1954, 74 F pour 1955, 80 F pour 1956, 97 F pour
+      1957, 116 F pour 1958, 1,25 NF pour 1959, 1,29 NF pour 1960 (article 8, rédaction
+      consolidée) ; le nombre total des points acquis avant le 1er janvier 1960 est «
+      majoré forfaitairement de un huitième sans versement de cotisations » (arrêté du
+      31 décembre 1959, article 1er, qui ajoute l'article 8 ter)
     gestion: >-
       une institution de prévoyance paritaire, l'IPACTE, qui confie la gestion à la
       Caisse nationale d'assurance sur la vie (articles 8 et 9), et passe des
@@ -136,16 +148,23 @@ versions:
       avec l'Agirc, celles de 1953 à 1963 avec la CARIM, la CPPOSS, le personnel au sol
       d'Air France et la CCPMA (titres seuls)
     allocation: >-
-      ce que l'index dit de la liquidation tient aux seules analyses du Journal
-      officiel : la limite d'âge et l'indemnité de licenciement (décret, article 5), le
-      montant de l'allocation viagère (article 12), les conditions de la liquidation, sa
-      date, les droits de la veuve et des orphelins, la valeur du point et le
-      remboursement des cotisations (arrêté, articles 5, 7, 10, 12 à 17) ; l'arrêté du
-      31 décembre 1959 rend la liquidation possible avant soixante-cinq ans (article 2)
-      ; un capital-décès avant soixante ans est créé la même
-      année (décret n° 59-1568, article 2) ; la veuve a droit à cinquante ans au lieu de
-      soixante, et un coefficient de réduction s'applique à la liquidation anticipée,
-      depuis l'arrêté du 12 janvier 1967 — sans un chiffre lu
+      « L'allocation de retraite est liquidée à l'âge de soixante-cinq ans. Cependant,
+      elle peut faire l'objet d'un ajournement ou d'une anticipation au plus tôt à
+      cinquante-cinq ans » (arrêté, article 10), aux coefficients de l'annexe IV, de
+      0,40 à cinquante-cinq ans à 1,25 à soixante-dix (fiche
+      coefficient_anticipation_ircantec, version arrete_de_1951) ; à compter du 1er
+      janvier 1960, l'anticipation seule, de 0,43 à 0,96 (arrêté du 31 décembre 1959,
+      articles 2 et 4) ; les points sont majorés de 10 % pour trois enfants, jusqu'à 30
+      % pour sept (article 11) ; l'allocation est le produit des points par la valeur du
+      point, fixée « à titre transitoire » à 6 F jusqu'au 30 juin 1950 et à 8 F
+      jusqu'au 30 juin 1951, et, sous 500 points, un versement unique la remplace
+      (articles 15 et 16) ; elle entre en jouissance le premier jour du trimestre civil
+      qui suit la demande (article 19), puis, dès le 20 janvier 1967, du mois (arrêté du
+      12 janvier 1967, article 6) ; il faut dix années de services à la liquidation, et
+      au plus tard à soixante-cinq ans (arrêté, article 5), faute de quoi l'agent n'a
+      droit, à soixante-cinq ans, qu'au remboursement de ses cotisations (article 17).
+      La limite d'âge (décret, article 5) et la réversion (arrêté, articles 12 à 14) ne
+      sont pas reprises ici
   exemples: aucun trouvé
 - id: quatre_plafonds_trois_quarts
   statut: lue
@@ -155,8 +174,9 @@ versions:
   - {id: LEGIARTI000006381676, article: "arrêté du 12 décembre 1951, annexe II", en_vigueur: 1951-12-18}
   - {id: JORFTEXT000000870158, reference: "décret n° 61-377 du 13 avril 1961 modifiant l'article 7, premier alinéa (assiette), titre seul", publie_le: 1961-04-19}
   - {id: JORFTEXT000000515354, reference: "décret n° 67-64 du 12 janvier 1967 modifiant les articles 1er, 2, 3, 6 et 11, analyse seule", publie_le: 1967-01-20}
-  - {id: JORFTEXT000000847861, reference: "arrêté du 12 janvier 1967 modifiant l'arrêté du 12 décembre 1951, analyse seule", publie_le: 1967-01-20}
-  - {id: JORFTEXT000000887488, reference: "décret n° 68-1028 du 26 novembre 1968 modifiant l'article 7, alinéa 4 (taux), titre seul", publie_le: 1968-11-27}
+  - {id: JORFTEXT000000847861, reference: "arrêté du 12 janvier 1967 modifiant l'arrêté du 12 décembre 1951, article 7, au fac-similé du Journal officiel du 20 janvier 1967", publie_le: 1967-01-20, lu_le: 2026-12-01}
+  - {id: JORFTEXT000000887488, reference: "décret n° 68-1028 du 26 novembre 1968 modifiant l'article 7 (taux), au fac-similé du Journal officiel du 27 novembre 1968, p. 11139", publie_le: 1968-11-27, lu_le: 2026-12-01}
+  - {id: JORFTEXT000000850733, reference: "arrêté du 26 novembre 1968, articles 2 et 3, au fac-similé du Journal officiel du 27 novembre 1968, p. 11140", publie_le: 1968-11-27, lu_le: 2026-12-01}
   nee_de: JORFTEXT000000870158
   bornes:
     revenu.annee: [1961-01-01, 1971-01-01]
@@ -168,10 +188,17 @@ versions:
     points: >-
       la règle de l'article 8, aux salaires de référence de 1,36 NF pour 1961, 1,49 F
       pour 1962, 1,64 F pour 1963, 1,74 F pour 1964, 1,82 F pour 1965, 1,89 F pour 1966,
-      1,97 F pour 1967, 2,26 F pour 1968, 2,42 F pour 1969 et 2,59 F pour 1970
+      1,97 F pour 1967, 2,26 F pour 1968, 2,42 F pour 1969 et 2,59 F pour 1970 ; le
+      nombre total des points acquis au 31 décembre 1967 est « majoré forfaitairement de
+      40 p. 100 » à compter du 1er janvier 1968 (arrêté du 26 novembre 1968, article 2,
+      qui ajoute l'article 8 quinquies)
     taux: >-
-      la rédaction consolidée de l'article 7, 4,25 % et 8,25 %, est celle d'après le
-      décret n° 68-1028 ; ce qu'elle était de 1961 à 1968 n'est pas lu
+      2,5 % et 6,5 % jusqu'en 1967 ; « à compter du 1er janvier 1968 », 4,25 % et 8,25
+      %, la suspension d'une partie des cotisations n'affectant pas « le calcul des
+      points ni celui de la valeur du point qui seront alors effectués comme si les
+      cotisations étaient versées en totalité » (décret n° 68-1028), et les cotisations
+      « restent respectivement appelées aux taux de 1,85 p. 100 et 4,85 p. 100 » (arrêté
+      du 26 novembre 1968, article 3) ; la part versée de 1961 à 1967 n'est pas lue
     extension: >-
       le décret n° 67-64 étend le régime, crée une affiliation spéciale et une condition
       d'âge (article 2, 5° à 7°) et accorde des points gratuits pour certains services
@@ -179,10 +206,12 @@ versions:
       8 quater) ; le décret n° 69-200 ajoute un article 1er bis sur l'affiliation de
       certains agents — analyses seules
     allocation: >-
-      celle de la version précédente, avec la réduction de 1967 ; la veuve, depuis le 12
-      janvier 1967, à cinquante ans, et la veuve remariée redevenue veuve retrouve son
-      droit (article 13 bis) ; les internés et déportés ont une condition d'âge propre
-      (article 17) — analyses seules
+      celle de la version précédente, à la table de 1960 ; « après l'âge de soixante ans,
+      le coefficient de réduction n'est pas applicable aux anciens déportés et internés
+      » titulaires de la carte (arrêté du 12 janvier 1967, article 7) ; la veuve, depuis
+      le 12 janvier 1967, a droit à cinquante ans, et la veuve remariée redevenue veuve
+      retrouve son droit (article 13 bis) ; les internés et déportés ont une condition
+      d'âge propre (article 17) — analyses seules pour ces trois derniers
   exemples: aucun trouvé
 - id: reprise_par_l_ircantec
   statut: lue
@@ -210,10 +239,12 @@ versions:
       incomplet, que l'IPACTE n'admettait pas, le sont aussi, leurs périodes antérieures
       se validant sur demande (décret n° 70-1277, article 12)
     conversion: >-
-      aucun texte de l'index ne majore ni ne convertit les points de l'IPACTE, quand
-      l'arrêté du 10 mars 1971 majore de 3,5 % ceux de l'IGRANTE (fiche
-      igrante_points) : ils passent à l'Ircantec un pour un, et c'est l'Ircantec qui les
-      liquide, à ses âges et à sa valeur de service
+      les points de l'IPACTE passent à l'Ircantec un pour un, déjà majorés par les
+      arrêtés de l'institution, d'un huitième pour ceux acquis avant 1960 et de 40 %
+      pour ceux acquis au 31 décembre 1967 (articles 8 ter et 8 quinquies de l'arrêté du
+      12 décembre 1951) ; l'arrêté du 10 mars 1971 majore de 3,5 % ceux de l'IGRANTE
+      (fiche igrante_points) ; c'est l'Ircantec qui les liquide, à ses âges et à sa
+      valeur de service
     services_anterieurs: >-
       les validations des services d'avant 1971 suivent les règles de l'IPACTE
       (arrêté du 30 décembre 1970, article 26 ; décret n° 78-44, article 1er : « Les
@@ -227,23 +258,36 @@ approximations:
     Le statut `contractuel_public` cotise à l'IPACTE sur toute la tranche B, sans les
     conditions de l'article 2 : un contractuel qui n'est ni ingénieur ni de catégorie
     A, ou qui est payé moins que l'indice 225, reçoit des points IPACTE au-dessus du
-    plafond, au taux de 12,5 %, quand le droit ne lui donnait, de 1960 à 1970, que
-    l'IGRANTE jusqu'à trois plafonds, au taux de 3,5 % (fiche igrante_points), et
-    avant 1960 rien, hors la validation que l'IGRANTE ouvrit en 1960 ; le temps
-    incomplet, exclu jusqu'en 1970, n'est pas distingué.
+    plafond, au taux des points de 12,6 % puis de 12,5 %, quand le droit ne lui
+    donnait, de 1960 à 1970, que l'IGRANTE jusqu'à trois plafonds, au taux de 3,5 %
+    (fiche igrante_points), et avant 1960 rien, hors la validation que l'IGRANTE ouvrit
+    en 1960 ; le temps incomplet, exclu jusqu'en 1970, n'est pas distingué.
   effet: >-
-    non mesuré ; les seuls contractuels payés au-dessus du plafond de 1951 à 1970, un
+    non mesuré ; les seuls contractuels payés au-dessus du plafond de 1949 à 1970, un
     petit nombre que les sources lues ne chiffrent pas
 - version: [quatre_plafonds, quatre_plafonds_trois_quarts]
   ecart: >-
-    Le taux d'appel de l'Ircantec de 1971, 60 %, est prolongé sur 1951-1970
-    (regimes/valeurs_point.csv, niveau `estimee`), et la fiche de régime cotise 12,5 %
-    × 0,6 = 7,5 % ; les taux d'avant le décret n° 68-1028 et la suspension de l'arrêté
-    du 31 décembre 1953 (un taux de 8 %, puis de 9 %, sans assiette lue) ne sont pas
-    lus. Le taux d'appel ne fait que la cotisation payée, que le compte notionnel
-    reprend ; les points suivent le taux contractuel, que seul un taux d'avant 1968
-    autre que 12,5 % déplacerait.
-  effet: non mesuré
+    La fiche de régime compte les points de chaque année au taux d'une pension qui
+    prend effet depuis le 1er janvier 1968, les majorations de 1960 et de 1968 portées
+    dès l'acquisition (`taux_calcul_points` : 8 % × 9/8 × 1,4 = 12,6 % avant 1960, 9 % ×
+    1,4 = 12,6 % de 1960 à 1967, 12,5 % ensuite) : une pension qui prend effet avant
+    1960 reçoit 1,575 fois trop de points de ses années d'avant 1960, une pension prise
+    de 1960 à 1967, 1,4 fois trop. La cotisation versée de 1960 à 1967, 6,7 %, reporte
+    l'appel de 1968, une estimation, quand la suspension des trois quarts, si elle
+    valait encore, la ramènerait à 2,25 %.
+  effet: >-
+    les pensions de l'IPACTE prises avant 1968, d'agents nés avant 1913 : non mesuré ;
+    la cotisation versée de 1960 à 1967 ne touche que le compte notionnel
+- version: [quatre_plafonds, quatre_plafonds_trois_quarts]
+  ecart: >-
+    L'allocation est servie sans les dix années de services que l'arrêté de 1951 exige
+    lors de la liquidation, et au plus tard à soixante-cinq ans (article 5) : l'agent
+    qui ne les a pas n'a droit, au plus tôt à soixante-cinq ans, qu'au remboursement
+    des cotisations versées à son compte (article 17). La fiche de régime n'a pas de
+    condition de durée.
+  effet: >-
+    les pensions de l'IPACTE prises avant 1971 après moins de dix ans de services : non
+    mesuré ; avant le 1er janvier 1959, toutes, l'IPACTE n'ayant que dix ans
 - version: quatre_plafonds_trois_quarts
   ecart: >-
     L'assiette de la fiche de régime est la tranche B, d'un à quatre plafonds ; le
@@ -255,38 +299,42 @@ approximations:
 - version: services_de_1914_a_1946
   ecart: >-
     Les services antérieurs à l'affiliation ne se valident pas, et les points gratuits
-    du tableau VI ne sont pas attribués : le modèle ouvre l'IPACTE en 1951, et la
+    du tableau VI ne sont pas attribués : le modèle ouvre l'IPACTE en 1949, et la
     carrière saisie n'y entre qu'à cette date.
   effet: >-
     aucun sur les générations que le simulateur liquide : la validation de 1914 à 1946
     ne concerne que des agents nés avant 1930
-- version: [quatre_plafonds, quatre_plafonds_trois_quarts]
-  ecart: >-
-    Les salaires de référence de 1947 à 1950 que valeurs_point.csv prête à l'IPACTE
-    sont ceux de l'annexe de l'arrêté du 17 février 1960 (IGRANTE), 26, 37, 42 et 52 F
-    ; ceux de l'IPACTE pour ces années, que portaient peut-être les tableaux III à V
-    de l'arrêté de 1951, abrogés en 1960, ne sont pas lus.
-  effet: non mesuré ; les seuls services validés de 1947 à 1950
 reformes: [ipacte_1951]
 sources:
-  lu_le: 2026-10-13
+  lu_le: 2026-12-01
   prochaine_relecture: 2027-10-13
   a_relire:
   - >-
-    Lire au fac-similé du Journal officiel du 18 décembre 1951 les articles 1er, 3 à 6
-    et 11 à 14 du décret n° 51-1445 et les articles 5, 7, 10, 12 à 17 de l'arrêté du
-    même jour — la limite d'âge, l'âge de la liquidation, l'allocation, la réversion —,
-    puis l'arrêté du 31 décembre 1959 (liquidation avant soixante-cinq ans) et l'arrêté
-    du 12 janvier 1967 (coefficient de réduction) : l'index n'en porte que l'analyse.
+    Sur les pages lues au fac-similé du Journal officiel du 18 décembre 1951, ce que la
+    fiche ne reprend pas : la limite d'âge (décret, article 5), la réversion et les
+    orphelins (arrêté, articles 12 à 14) ; l'arrêté du 12 janvier 1967 hors de ses
+    articles 6 à 8 ; si une décision a fixé le salaire de référence des cotisations de
+    1949 et de 1950, que la rédaction consolidée de l'article 8 ne donne qu'à partir de
+    1951.
   - >-
-    Lire les décrets n° 53-1305, n° 59-1568 et n° 68-1028 et l'arrêté du 31 décembre
-    1953, pour le taux de cotisation et sa suspension année par année, qui feraient du
-    taux d'appel de 60 % une valeur lue.
+    La part versée de 1960 à 1967 : un arrêté a-t-il levé la suspension des trois
+    quarts avant 1968, et fixé les taux de 1,85 % et 4,85 % que l'arrêté du 26 novembre
+    1968 dit « rester » appelés ? Chercher dans l'index JORF les arrêtés de 1954 à 1967
+    qui modifient l'arrêté du 31 décembre 1953 ; de 1954 à 1960, l'index n'en donne
+    aucun sous « non titulaires » et « cotisations ».
   - >-
-    Lire le décret n° 49-1224 du 28 août 1949, « règlement de retraites applicables à
-    certaines catégories d'agents de l'Etat », que l'article 14 du décret de 1951
-    remplace : le régime avait un prédécesseur, que l'index ne porte que par son
-    analyse (JORFTEXT000000319082).
+    La valeur du point après le 30 juin 1951, que l'arrêté fait fixer « d'après les
+    résultats constatés » (article 15) : regimes/valeurs_point.csv porte 11 F pour 1951
+    sans texte lu.
+  - >-
+    regimes/valeurs_point.csv, que scripts/verifier_donnees.py écrit : son taux d'appel
+    de l'IPACTE, 60 % de 1951 à 1970 (niveau `estimee`), contredit les textes lus, 100 %
+    de 1949 à 1953, 25 % de 1954 à 1959 et 53,6 % de 1968 à 1970 ; ses salaires de
+    référence, d'OpenFisca, sont au millième d'euro (0,079 € pour les 52 F de 1950, qui
+    en valent 0,0792735). `taux_calcul_points` rend le premier sans effet sur les
+    points, le second les écarte de 0,35 % au plus ; les deux se corrigent dans les
+    compléments de scripts/fetch/openfisca_points.py, à la prochaine passe de
+    certification.
   lectures:
   - type: legifrance
     reference: >-
@@ -304,6 +352,16 @@ sources:
       1952, du 31 décembre 1959 et du 12 janvier 1967 : index JORF du dépôt, à jour au
       13 octobre 2026
     date: 2026-10-13
+  - type: jorf
+    reference: >-
+      fac-similés du Journal officiel : 9 septembre 1949, p. 9103 (décret n° 49-1224) ;
+      18 décembre 1951, p. 12445 à 12449 (décret n° 51-1445 et arrêté du même jour,
+      annexes comprises) ; 3 janvier 1954, p. 110 (décret n° 53-1305) ; 10 janvier 1954,
+      p. 418 (arrêté du 31 décembre 1953) ; 6 janvier 1960, p. 203 à 205 (décret n°
+      59-1568 et arrêté du 31 décembre 1959) ; 20 janvier 1967 (arrêté du 12 janvier
+      1967) ; 27 novembre 1968, p. 11139 et 11140 (décret n° 68-1028 et arrêté du 26
+      novembre 1968)
+    date: 2026-12-01
 textes_a_relire:
 - id: JORFTEXT000000876777
   reference: décret n° 64-1376 du 30 décembre 1964, analyse seule
@@ -316,28 +374,36 @@ code:
     moteur/js/droit/acquerir.js : acquerir ; moteur/js/droit/liquider.js :
     valeurDuPoint ; moteur/js/regimes.js : ConversionsPoints
   parametres: >-
-    regimes/ipacte.yaml : assiette, taux_cotisation_retraite ; regimes/valeurs_point.csv
-    : ipacte ; regimes/conversions_points.csv : ipacte
+    regimes/ipacte.yaml : assiette, taux_cotisation_retraite, taux_calcul_points ;
+    regimes/valeurs_point.csv : ipacte ; regimes/conversions_points.csv : ipacte
   tests: >-
-    tests/test_donnees.py : test_les_precurseurs_de_l_ircantec_ne_se_recouvrent_pas ;
-    tests/test_simulateur.py : test_un_regime_ferme_ne_vaut_jamais_plus_que_son_successeur
+    tests/test_ipacte.py ; tests/test_donnees.py :
+    test_les_precurseurs_de_l_ircantec_ne_se_recouvrent_pas ; tests/test_simulateur.py :
+    test_un_regime_ferme_ne_vaut_jamais_plus_que_son_successeur
   moteur: >-
-    Ses données : regimes/ipacte.yaml, une période de 1951 à 1970 sur la tranche B, au
-    taux effectif de 7,5 %, routée par le statut contractuel_public. acquerir compte les
-    points d'une année : la cotisation divisée par le taux d'appel et le salaire de
-    référence. valeur_du_point sert les points IPACTE à la valeur de l'Ircantec,
-    recopiée dans la série ipacte jusqu'en 2026, puis les convertit un pour un
-    (regimes/conversions_points.csv, 1971, coefficient 1) ; regimes/valeurs_point.csv
-    porte ses salaires de référence de 1947 à 1970, le taux d'appel estimé et la valeur
-    de service jusqu'en 2026.
+    Ses données : regimes/ipacte.yaml, quatre périodes de 1949 à 1970 sur la tranche B,
+    routées par le statut contractuel_public, qui portent la cotisation versée (8 %, 2
+    %, 6,7 % et 6,7 %) et le taux des points (`taux_calcul_points`, 12,6 %, puis 12,5 %
+    dès 1968). acquerir compte les points d'une année : l'assiette au taux des points,
+    divisée par le salaire de référence. valeur_du_point sert les points IPACTE à la
+    valeur de l'Ircantec, recopiée dans la série ipacte jusqu'en 2026, puis les
+    convertit un pour un (regimes/conversions_points.csv, 1971, coefficient 1) ;
+    regimes/valeurs_point.csv porte ses salaires de référence de 1947 à 1970, son taux
+    d'appel, sans effet sur ses points, et sa valeur de service jusqu'en 2026.
 historique:
 - >-
   2026-10-13 — écrite à l'étape 2 de l'action 145 : l'IPACTE n'avait que la fiche
   générique de liquidation. La lecture ajoute à ce que la fiche de régime disait les
   conditions d'affiliation de l'article 2, la validation des services antérieurs et ses
   points gratuits, et la reprise par l'Ircantec ; elle ne change aucun chiffre.
+- >-
+  2026-12-01 — corrigée sur les fac-similés du Journal officiel : le régime prend effet
+  le 1er janvier 1949 ; les taux de 1949 à 1968, la suspension de 1954, les majorations
+  des points de 1960 et de 1968, les salaires de référence de 1949 et 1950, la table
+  d'anticipation de 1951 et la majoration pour enfants sont lus, et la fiche de régime
+  les porte.
 effet: >-
   Les agents contractuels de l'État et des collectivités payés au-dessus du plafond de
-  1951 à 1970, aujourd'hui nés avant 1950 environ : leurs points IPACTE, que l'Ircantec
+  1949 à 1970, aujourd'hui nés avant 1950 environ : leurs points IPACTE, que l'Ircantec
   sert à sa valeur ; le modèle les donne à tout contractuel au-dessus du plafond, sans
   la condition de qualification ni de traitement.
