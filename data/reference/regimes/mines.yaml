@@ -93,7 +93,9 @@ liquidation:
       en arrière par l'indice des prix, ce qui suppose que le forfait a
       suivi les prix depuis 1930. Il ne les a pas suivis — il a longtemps
       suivi les salaires —, et une liquidation des années 1950 est donc
-      incertaine dans les deux sens.
+      incertaine dans les deux sens. Une seule fenêtre est lue : du
+      1er décembre 1946 à la loi du 4 septembre 1947, la ligne servie porte
+      les 450 F par trimestre du décret d'origine.
   - du: 1992-07-01
     age_ouverture: 55
     age_ouverture_services: 50
@@ -292,6 +294,54 @@ cotisation:
     perimetre_taux: agent_seul
 servi:
   - du: 1930-01-01
+    au: 1946-12-01
+    valeur_point_euros: 11.32
+    valeur_point_annee: 1974
+  - du: 1946-12-01
+    au: 1947-09-05
+    valeur_point_euros: 0.68602058
+    notes: >-
+      QUATRE CENT CINQUANTE ANCIENS FRANCS PAR TRIMESTRE, sans report par
+      les prix : le décret n° 46-2769 du 27 novembre 1946, dans sa rédaction
+      d'origine, lue au fac-similé du Journal officiel du 3 décembre 1946
+      (p. 10275 et 10280). Article 147 : « Le montant de la pension dont
+      bénéficient les affiliés est fixé à 54.000 F pour ceux qui justifient,
+      soit de cinquante-cinq ans d'âge et de trente années de travail à la
+      mine, soit de cinquante ans d'âge et de trente années de travail à la
+      mine, dont vingt années au moins au fond. Ce chiffre est majoré de
+      1.800 F pour chaque année de service en sus de trente accomplie avant
+      l'âge de cinquante-cinq ans. » Article 148 : « Pour les affiliés qui
+      justifient d'au moins quinze années de travail à la mine, le montant
+      de la pension est fixé à 27.000 F, pour quinze années de service et
+      s'accroît de 1.800 F par année de service en sus de quinze. » 54 000 F
+      pour trente années, 27 000 F pour quinze, 1 800 F par année : 450 F
+      par trimestre, 4,50 F de 1960, 0,68602058 € au taux officiel.
+      DU 1er DÉCEMBRE 1946 : « A compter du 1er décembre 1946 le taux des
+      prestations invalidité, vieillesse et décès prévues par le code des
+      retraites minières est porté à celui fixé pour ces prestations par le
+      présent décret » (article 226), le décret entrant en vigueur « à la
+      date du 1er janvier 1947 » (article 225). JUSQU'À LA LOI N° 47-1700 du
+      4 septembre 1947 (Journal officiel du 5 septembre 1947,
+      JORFTEXT000000316037), qui substitue d'autres chiffres aux articles
+      147 et 148 : l'index n'en porte que la notice, ni les chiffres ni leur
+      date d'effet ne sont lus, et la ligne s'arrête au jour de sa
+      publication ; si la loi a pris effet plus tôt, les pensions liquidées
+      d'ici là en relèvent. Avant et après, faute de texte lu, la valeur de
+      1974 reportée par les prix reprend : 708 F le trimestre en novembre
+      1946, quand l'article 226 porte au 1er décembre le taux des prestations
+      du code des retraites minières à celui du décret, et donne pour juin à
+      novembre 1946 « un supplément égal à 30 p. 100 des arrérages », ce qui
+      les dit plus basses ; 1 056 F en octobre 1947, après une loi dont on
+      ignore les chiffres. Le dépôt servait 45 302 F pour seize années de
+      service au 1er décembre 1946, le décret 28 800 F.
+      CE QUE CETTE PÉRIODE NE SAIT PAS. Le décret compte par année de
+      service, le modèle par trimestre : ils s'accordent aux années
+      entières. Sous quinze années, l'article 149 ne sert pas ce forfait
+      mais « une rente égale à 1 0/0 du total des salaires soumis à
+      retenue » depuis le 1er janvier 1941, en sus des rentes des comptes
+      individuels : le modèle sert 450 F par trimestre à tous. Les services
+      d'avant 1930, que le modèle ne compte pas, manquent à la durée.
+  - du: 1947-09-05
     au: 1975-01-01
     valeur_point_euros: 11.32
     valeur_point_annee: 1974

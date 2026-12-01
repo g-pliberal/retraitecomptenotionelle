@@ -21,6 +21,12 @@ modèle en servait 12 299.
 (article 136), et **l'âge est cinquante-cinq ans**, cinquante pour trente ans
 de services (article 127) : la fiche ouvrait la pension à cinquante ans à
 tous, et comptait tous les trimestres.
+
+**Du 1er décembre 1946 à la loi du 4 septembre 1947, le trimestre vaut 450
+anciens francs** : les articles 147, 148 et 226 du décret d'origine, lus au
+fac-similé du Journal officiel du 3 décembre 1946 (action 191, correction
+n° 9). Le dépôt y reportait la valeur de 1974 par les prix : 708 F, puis
+1 056 F.
 """
 
 from __future__ import annotations
@@ -33,8 +39,10 @@ import pytest
 from retraite_notionnelle.calendrier import DateMois
 from retraite_notionnelle.config import RACINE_DONNEES
 from retraite_notionnelle.donnees.chargement import Fiabilite
+from retraite_notionnelle.donnees.regimes import CatalogueRegimes
+from retraite_notionnelle.types_du_pont.carriere import Metier
 
-from facade import Simulateur
+from facade import Carriere, Simulateur, commun
 
 LEGISLATION = Path(RACINE_DONNEES) / "reference" / "legislation"
 
@@ -204,3 +212,77 @@ def test_cinquante_cinq_ans_et_cinquante_a_trente_ans_de_services(
     ouvrait la pension à cinquante ans à tous."""
     _, resultat, _ = _mines(simulateur, 1964, debut, liquidation)
     assert resultat.liquidation_ouverte is ouverte, resultat.motif_ouverture
+
+
+# -- le décret d'origine : 1 800 F par année de service, au 1er décembre 1946 ----
+
+#: Décret n° 46-2769 du 27 novembre 1946, rédaction d'origine (Journal officiel
+#: du 3 décembre 1946, p. 10275 et 10280). Article 147 : « Le montant de la
+#: pension dont bénéficient les affiliés est fixé à 54.000 F pour ceux qui
+#: justifient, soit de cinquante-cinq ans d'âge et de trente années de travail
+#: à la mine, soit de cinquante ans d'âge et de trente années de travail à la
+#: mine, dont vingt années au moins au fond. Ce chiffre est majoré de 1.800 F
+#: pour chaque année de service en sus de trente accomplie avant l'âge de
+#: cinquante-cinq ans. » Article 148 : « Pour les affiliés qui justifient d'au
+#: moins quinze années de travail à la mine, le montant de la pension est fixé
+#: à 27.000 F, pour quinze années de service et s'accroît de 1.800 F par année
+#: de service en sus de quinze. » Article 226 : « A compter du 1er décembre
+#: 1946 le taux des prestations invalidité, vieillesse et décès prévues par le
+#: code des retraites minières est porté à celui fixé pour ces prestations par
+#: le présent décret. » 1 800 anciens francs l'année : 450 le trimestre, soit
+#: 4,50 F de 1960. La loi n° 47-1700 du 4 septembre 1947 (Journal officiel du
+#: 5 septembre 1947, JORFTEXT000000316037) substitue d'autres chiffres aux
+#: articles 147 et 148 : l'index n'en porte que la notice.
+ANCIENS_FRANCS_PAR_EURO = 100 * FRANCS_PAR_EURO
+TRIMESTRE_DE_1946 = 450
+
+
+def _mineur_parti_a_cinquante_cinq_ans(simulateur, naissance: int, mois: int, debut: float):
+    """Le mineur né le 15 du mois, entré à la mine à l'âge `debut`, parti à
+    cinquante-cinq ans : la date d'effet, les trimestres servis et la pension
+    annuelle en anciens francs."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=naissance, mois_naissance=mois, jour_naissance=15, sexe="H",
+        metiers=[Metier(affiliation="mineur", age_debut=debut, niveau_salaire=1.0)],
+        age_liquidation=55.0, macro=simulateur.macro)
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    pension = next(p for p in resultat.pensions_par_regime if p.regime == "mines")
+    return (commun.date_d_effet(carriere), float(pension.detail.split(" ")[0]),
+            pension.montant * ANCIENS_FRANCS_PAR_EURO)
+
+
+def test_la_pension_miniere_de_1946_est_celle_du_decret_d_origine(simulateur):
+    """Quinze années de service, 27 000 F ; seize, 28 800 F (article 148) : au
+    1er décembre 1946, premier jour de l'article 226, comme au 1er septembre
+    1947, dernier mois d'avant la loi du 4 septembre 1947. Le dépôt reportait
+    la valeur de 1974 par les prix, 708 F le trimestre en 1946 et 1 056 F en
+    1947 : 45 302 F et 67 591 F pour seize années. Entré à quarante ans tout
+    juste, le mineur n'aurait que cinquante-neuf trimestres au modèle
+    (26 550 F) : le test le fait entrer trois mois plus tôt."""
+    for naissance, mois, effet in ((1891, 11, "1946-12-01"), (1892, 8, "1947-09-01")):
+        assert _mineur_parti_a_cinquante_cinq_ans(simulateur, naissance, mois, 39.75) == (
+            effet, 60.0, pytest.approx(27000, abs=0.01))
+        assert _mineur_parti_a_cinquante_cinq_ans(simulateur, naissance, mois, 38.75) == (
+            effet, 64.0, pytest.approx(28800, abs=0.01))
+
+
+def test_la_valeur_de_1946_vaut_du_1er_decembre_1946_a_la_loi_de_1947(simulateur):
+    """« A compter du 1er décembre 1946 » (article 226), jusqu'à la loi
+    n° 47-1700, publiée le 5 septembre 1947. La veille et le lendemain, faute
+    de texte lu, la valeur de 1974 reportée par les prix : au 1er novembre
+    1946 comme au 1er octobre 1947, le trimestre n'est pas à 450 F. Le test
+    n'en fixe pas le montant, qu'aucun texte lu ne donne."""
+    lignes = {ligne["du"]: ligne for ligne in CatalogueRegimes(RACINE_DONNEES)["mines"].servi}
+    avant, decret, apres = lignes["1930-01-01"], lignes["1946-12-01"], lignes["1947-09-05"]
+    assert (avant["au"], decret["au"], apres["au"]) == (
+        "1946-12-01", "1947-09-05", "1975-01-01")
+    assert decret["valeur_point_euros"] * ANCIENS_FRANCS_PAR_EURO == pytest.approx(
+        TRIMESTRE_DE_1946, abs=1e-4)
+    assert decret.get("valeur_point_annee") is None
+    for ligne in (avant, apres):
+        assert (ligne["valeur_point_euros"], ligne["valeur_point_annee"]) == (11.32, 1974)
+    for naissance, mois, effet in ((1891, 10, "1946-11-01"), (1892, 9, "1947-10-01")):
+        date, trimestres, francs = _mineur_parti_a_cinquante_cinq_ans(
+            simulateur, naissance, mois, 38.75)
+        assert date == effet
+        assert francs / trimestres != pytest.approx(TRIMESTRE_DE_1946, abs=1)
