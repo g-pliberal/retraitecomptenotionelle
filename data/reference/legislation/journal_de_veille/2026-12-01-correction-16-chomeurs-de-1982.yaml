@@ -1,0 +1,35 @@
+date: "2026-12-01"
+session: "action 191, correction n° 16 des lectures du Journal officiel : les chômeurs de 1982 au taux plein"
+consulte: >-
+  L'index LEGI : ordonnance n° 82-270 du 26 mars 1982, article 9
+  (LEGIARTI000006275868) ; décret n° 82-628 du 21 juillet 1982, article 14
+  (LEGIARTI000006763436) ; décret n° 82-1054 du 13 décembre 1982, article 2
+  (LEGIARTI000006272103) ; leurs articles 15 et 12 (LEGIARTI000006763437,
+  LEGIARTI000006763090). La base de législation de la Cnav : circulaires n° 35/82
+  du 5 avril 1982 et 22/83 du 16 février 1983. Le fac-similé du Journal officiel
+  du 28 mars 1982 n'est pas dans le dossier du projet.
+trouve: >-
+  « à compter du 1er juillet 1982 et jusqu'au 1er avril 1983, les assurés, âgés
+  d'au moins soixante ans et inscrits comme demandeur d'emploi à la date du 1er
+  février 1982, peuvent bénéficier des dispositions de l'article L. 332 b »,
+  la pension de l'inapte, au taux de soixante-cinq ans, s'ils justifient de
+  quarante trimestres d'assurance et sont « en situation de chômage constaté à
+  la date d'entrée en jouissance de leur pension » ; les salariés agricoles de
+  même. Le modèle leur servait le taux de leur âge. Corrigé par la fiche
+  taux_plein_chomeurs_de_1982, que le moteur remplit par les périodes de
+  chômage de la carrière, avec tests/test_chomeurs_de_1982.py ; l'Ircantec, qui
+  les exonère depuis l'arrêté du 27 janvier 1983 (6° b), suit. Né le 15
+  octobre 1921, 120 trimestres, chômeur inscrit en janvier 1982, salaire annuel
+  moyen de 40 000 F, pension du 1er novembre 1982 : 16 000 F par an au régime
+  général au lieu de 9 600 F.
+reste: >-
+  La circulaire par laquelle la Cnav a appliqué le décret n° 82-628 à l'été
+  1982, que sa base ne sert pas : ce qu'elle tenait pour l'inscription et le
+  chômage à la date d'effet. L'Agirc et l'Arrco gardent leur coefficient
+  d'anticipation, faute d'un texte lu qui les en exonère. Le préretraité du
+  Fonds national de l'emploi n'en est pas, ce que l'article 15 du décret
+  n° 82-628 laisse ouvert. Des avantages de l'inapte que l'article 14 ouvre
+  aussi à ces chômeurs, le modèle sert le minimum de L. 345, non l'allocation
+  supplémentaire du Fonds national de solidarité dès soixante ans (L. 685) ni
+  la majoration pour tierce personne (L. 356) ; L. 343 et L. 676 restent à
+  lire.

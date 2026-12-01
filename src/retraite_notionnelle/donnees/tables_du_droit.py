@@ -730,8 +730,8 @@ class FichesDatees:
     ``completer.verser_en_capital`` lit, et le décompte des services du code
     des pensions au jour, que ``compter.decompte_des_services`` lit, et le
     maximum des pensions du régime général, que ``liquider.pension_maximale``
-    lit, et les taux pleins par catégorie de L. 351-8, que
-    ``categories.taux_plein_par_categorie`` lit, et l'âge de soixante-cinq ans
+    lit, et les taux pleins par catégorie de L. 351-8 et celui des chômeurs de
+    1982, que ``categories.taux_plein_par_categorie`` lit, et l'âge de soixante-cinq ans
     du parent de trois enfants, que ``categories.age_du_parent_de_trois_enfants``
     lit, et la majoration de
     l'Agirc-Arrco pour enfants à charge, que
@@ -791,7 +791,7 @@ class FichesDatees:
             "pension_maximale_regime_general",
             "taux_plein_anciens_deportes_internes", "taux_plein_meres_de_famille_ouvrieres",
             "taux_plein_travailleurs_manuels", "taux_plein_anciens_combattants_prisonniers",
-            "taux_plein_a_soixante_cinq_ans",
+            "taux_plein_chomeurs_de_1982", "taux_plein_a_soixante_cinq_ans",
             "majoration_enfants_a_charge_agirc_arrco", "majoration_enfants_agirc_arrco",
             "majoration_conjoint_a_charge",
             "coefficients_anticipation_agirc_arrco", "coefficient_anticipation_ircantec",
