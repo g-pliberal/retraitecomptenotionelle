@@ -80,7 +80,7 @@ versions:
      en_vigueur: 1984-02-23}
   nee_de: LEGIARTI000006761875
   bornes:
-    liquidation.date_effet: [1961-03-30, 1983-06-01]
+    liquidation.date_effet: [1961-03-30, 1983-04-01]
   contenu:
     droit: la version ordonnance_1945, au taux nouveau du deuxième groupe
     plancher: >-
@@ -114,12 +114,12 @@ versions:
   - {id: LEGIARTI000006749330, article: "R. 341-22 CSS", en_vigueur: 1985-12-21}
   - {id: LEGIARTI000006742597, article: "L. 341-4 CSS", en_vigueur: 1985-12-21}
   - {id: LEGIARTI000006742598, article: "L. 341-5 CSS", en_vigueur: 1985-12-21}
-  - {id: JORFTEXT000000504456, article: "loi n° 83-430 du 31 mai 1983", publie_le: 1983-06-01}
+  - {id: JORFTEXT000000504456, article: "loi n° 83-430 du 31 mai 1983, articles 3 et 7 (fac-similé du JO du 1er juin 1983)", publie_le: 1983-06-01, en_vigueur: 1983-04-01, lu_le: 2026-12-01, citation: "Les dispositions de l'article 3 sont applicables aux pensions de vieillesse substituées à des pensions d'invalidité à compter du 1er avril 1983."}
   - {id: JORFTEXT000000320660, article: "loi n° 84-575 du 9 juillet 1984, article 5",
      publie_le: 1984-07-10}
   nee_de: JORFTEXT000000504456
   bornes:
-    liquidation.date_effet: [1983-06-01, 2010-03-01]
+    liquidation.date_effet: [1983-04-01, 2010-03-01]
   contenu:
     droit: >-
       « La pension d'invalidité prend fin à l'âge minimum auquel s'ouvre le droit à
