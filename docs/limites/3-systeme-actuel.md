@@ -171,8 +171,12 @@ l'Institut des politiques publiques (PENSIPP). Écarts connus :
   article 2 ; L. 756-3, L. 756-5, D. 756-7, D. 756-6) : ni assiette minimale,
   ni trimestre, ni salaire porté au compte, ni point, l'année ne lui ouvrant
   « aucun droit à retraite », dit la caisse
-  (`legislation/exoneration_independants_outre_mer.csv`). De 1976 à 1981, le
-  revenu des autres est abattu de 50, de 33,33 puis de 15 p. 100 dans les
+  (`legislation/exoneration_independants_outre_mer.csv`). De 1973 à 1975, où
+  le décret ne lui permet que de verser ses cotisations (article 11), le
+  modèle ne lui ouvre aucun droit, quel que soit son revenu : il ne compte pas
+  ce versement facultatif, pas plus que l'assurance volontaire. De 1976 à
+  1981, le revenu de ceux qui ne sont pas exonérés est abattu de 50, de 33,33
+  puis de 15 p. 100 dans les
   trimestres et le salaire annuel moyen de leur régime de base (articles 3 et
   10), non dans leur complémentaire, que le décret n° 78-351 assoit sur le
   revenu déclaré. Le site sert l'une et l'autre règle :
@@ -215,8 +219,9 @@ l'Institut des politiques publiques (PENSIPP). Écarts connus :
   sur leur première tranche (sept, huit puis neuf dixièmes des taux de la
   métropole) ; jusqu'en 1972, les décrets du 8 mars 1968, non lus ; de 1973 à
   1975, le versement facultatif des cotisations sur la moitié du revenu
-  (décret n° 75-1098, article 11), quand le modèle compte ces années comme en
-  métropole ; de 1976 à 1978, la cotisation sans ajustement (article 6),
+  (décret n° 75-1098, article 11), que le modèle ne compte pas, ces années
+  n'ouvrant aucun droit ; de 1976 à 1978, la cotisation sans ajustement
+  (article 6),
   restée sur les revenus déclarés l'année précédente, ceux de l'avant-dernière
   année ; du même décret, la cotisation de qui ne déclare pas (article 4),
   l'année du début d'activité, sans cotisation, et la suivante, sur un forfait

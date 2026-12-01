@@ -1,0 +1,27 @@
+date: "2026-12-01"
+session: "action 191, corrections tirées des fac-similés du Journal officiel, décision 15 : les indépendants d'outre-mer de 1973 à 1975"
+consulte: >-
+  Le fac-similé du Journal officiel du 27 novembre 1975, p. 12179 : l'article 11 du
+  décret n° 75-1098 du 25 novembre 1975 (JORFTEXT000000500873), dont l'index JORF n'a
+  que le sommaire. La limite « assurance volontaire » de la partie 3 des limites.
+trouve: >-
+  Les personnes qui n'ont pas acquitté les cotisations dues d'avril à décembre 1972 en
+  application des décrets n° 68-265 et 68-267 du 8 mars 1968 « pourront régulariser leur
+  situation jusqu'au 31 décembre 1976 » (I) ; « Les intéressés pourront également, dans
+  le délai prévu au I ci-dessus, verser les cotisations afférentes à la période du 1er
+  janvier 1973 au 31 décembre 1975 » (II), sur un revenu abattu de moitié (III). Un
+  versement facultatif, que le modèle ne compte pas, comme l'assurance volontaire : il
+  comptait ces années comme en métropole, sur le revenu entier. Corrigé, avec
+  tests/test_outre_mer.py : de 1973 à 1975, l'artisan, le commerçant et le gérant d'un
+  débit de tabac d'outre-mer ne cotisent pas et n'ont aucun droit, quel que soit leur
+  revenu ; la table d'exonération y a une ligne sans montant. Une commerçante de la
+  Martinique née en 1930, à 40 000 F par an de 1973 à 1990, partie à soixante-deux ans :
+  1 127,47 € par an au lieu de 1 813,96 €, la pension de celle qui n'aurait commencé
+  qu'en 1976.
+reste: >-
+  Qui a versé les cotisations de 1973 à 1975 en avait des droits, sur la moitié de son
+  revenu : le modèle ne les lui donne pas, comme il ne compte pas l'assurance
+  volontaire. Non lus : les décrets n° 68-265 et 68-267 du 8 mars 1968, qui régissent
+  ces assurés jusqu'en 1972, où le modèle applique la règle de la métropole, et le
+  règlement de la complémentaire des gérants de débits de tabac, dont le modèle ne sait
+  pas si elle valait outre-mer de 1973 à 1975.

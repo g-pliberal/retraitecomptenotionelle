@@ -1508,7 +1508,9 @@ def _dispenses_assiette_minimale() -> dict:
 
 def _exoneration_independants_outre_mer() -> list:
     """L'exonération de toute cotisation des indépendants d'outre-mer sous un
-    revenu (L. 756-3, L. 756-5, D. 756-7) : les statuts, les années, le montant."""
+    revenu (L. 756-3, L. 756-5, D. 756-7) : les statuts, les années, le montant,
+    absent de 1973 à 1975, où tout revenu est exonéré (décret n° 75-1098,
+    article 11)."""
     from retraite_notionnelle.donnees.chargement import charger_exonerations_outre_mer
 
     return [[sorted(r.statuts), r.debut, r.fin, r.euros]

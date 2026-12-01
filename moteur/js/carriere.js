@@ -489,13 +489,15 @@ export function assietteMinimale(paquet, statut, annee, codes = null) {
  * L'indépendant d'outre-mer est-il exonéré de toute cotisation cette année-là ?
  * Oui quand son revenu, positif, ne dépasse pas le montant que
  * `legislation/exoneration_independants_outre_mer.csv` fixe pour son statut
- * (L. 756-3, L. 756-5, D. 756-7). Portage de `exoneration_outre_mer` et de
- * `ExonerationOutreMer.exonere`.
+ * (L. 756-3, L. 756-5, D. 756-7) ; de 1973 à 1975, sans montant, tout revenu
+ * positif : le versement des cotisations n'y est que facultatif (décret
+ * n° 75-1098, article 11), et le modèle ne le compte pas. Portage de
+ * `exoneration_outre_mer` et de `ExonerationOutreMer.exonere`.
  */
 export function exonereOutreMer(paquet, statut, annee, revenu) {
   for (const [statuts, debut, fin, euros] of paquet.exoneration_independants_outre_mer ?? []) {
     if (statuts.includes(statut) && debut <= annee && (fin === null || annee <= fin)) {
-      return revenu > 0 && revenu <= euros;
+      return revenu > 0 && (euros === null || revenu <= euros);
     }
   }
   return false;
@@ -854,7 +856,8 @@ function ligneAnnuelle({
   // L'EXONÉRATION DES INDÉPENDANTS D'OUTRE-MER (L. 756-3, L. 756-5, D. 756-7) :
   // l'artisan de La Réunion qui déclare 300 € en 2010 ne verse aucune
   // cotisation, pas même sur l'assiette minimale, et l'année ne lui ouvre aucun
-  // droit. Voir le Python.
+  // droit ; de 1973 à 1975, quel que soit son revenu (décret n° 75-1098,
+  // article 11). Voir le Python.
   const exoneree = Boolean(cotise && outreMer && !micro
     && exonereOutreMer(macro.paquet, affiliation, annee, revenu));
   if (exoneree) {

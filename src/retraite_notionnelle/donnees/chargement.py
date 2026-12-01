@@ -708,19 +708,21 @@ class ExonerationOutreMer:
     pas ``euros`` ne verse aucune cotisation (L. 756-3, L. 756-5, D. 756-7) ;
     de 1976 à 1981, le revenu des autres est abattu d'``abattement`` dans la
     cotisation et les droits des ``regimes_abattus``, ses régimes de base
-    (décret n° 75-1098, articles 1er, 3 et 10)."""
+    (décret n° 75-1098, articles 1er, 3 et 10). De 1973 à 1975, ``euros`` est
+    ``None`` : tout revenu est exonéré, le versement des cotisations n'étant
+    que facultatif (article 11), et le modèle ne le compte pas."""
 
     statuts: frozenset[str]
     debut: int
     fin: int | None
-    euros: float
+    euros: float | None
     abattement: float = 0.0
     regimes_abattus: frozenset[str] = frozenset()
 
     def exonere(self, revenu: float) -> bool:
         """Ce revenu est-il exonéré ? Positif, et « égal ou inférieur » au
-        montant du décret."""
-        return 0 < revenu <= self.euros
+        montant du décret ; tout revenu positif sans montant."""
+        return 0 < revenu and (self.euros is None or revenu <= self.euros)
 
 
 _EXONERATIONS_OUTRE_MER: dict[tuple[str, int, int], tuple[ExonerationOutreMer, ...]] = {}
@@ -746,7 +748,7 @@ def charger_exonerations_outre_mer(racine: Path) -> tuple[ExonerationOutreMer, .
                 statuts=frozenset(ligne["statuts"].split()),
                 debut=int(ligne["debut"]),
                 fin=int(ligne["fin"]) if ligne["fin"].strip() else None,
-                euros=float(ligne["euros"]),
+                euros=float(ligne["euros"]) if ligne["euros"].strip() else None,
                 abattement=float(ligne.get("abattement") or 0.0),
                 regimes_abattus=frozenset((ligne.get("regimes_abattus") or "").split()),
             )
