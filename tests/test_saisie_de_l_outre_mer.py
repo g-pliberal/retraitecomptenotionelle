@@ -320,6 +320,23 @@ def test_le_formulaire_demande_les_annees_outre_mer_dans_ses_options():
     assert '<label for="outre_mer">' in _options_de_modelisation(corps)
 
 
+def test_la_bulle_outre_mer_dit_les_annees_sans_aucun_droit_de_l_independant():
+    """De 1973 à 1975, l'artisan, le commerçant et le gérant d'un débit de
+    tabac d'outre-mer ne cotisent pas et n'ont aucun droit (décret n° 75-1098,
+    article 11 ; décision 15 de l'action 191) : la bulle le dit, aux années
+    que le paquet porte sans montant, et que le versement facultatif de ces
+    années n'est pas compté."""
+    corps = rendre("/simuler", {})[1]
+    bloc = re.search(r'<div><label for="outre_mer">.*?</div>', corps, re.S)
+    texte = _texte(bloc.group(0))
+    paquet = json.loads((RACINE / "moteur" / "donnees.json").read_text(encoding="utf-8"))
+    (debut, fin), = [(d, f) for _, d, f, euros in paquet["exoneration_independants_outre_mer"]
+                     if euros is None]
+    assert (debut, fin) == (1973, 1975)
+    assert (f"De {debut} à {fin}, l'artisan, le commerçant ou le gérant d'un débit de "
+            "tabac n'y cotisait pas, et ces années ne lui ouvrent aucun droit") in texte
+    assert "versement facultatif" in texte
+
 def _options_de_modelisation(corps: str) -> str:
     """Le dépliant des « Options de modélisation », jusqu'à sa propre
     fermeture : il en contient d'autres, et la page en a d'autres avant lui."""

@@ -2238,16 +2238,24 @@ const LIEUX_D_OUTRE_MER = Object.freeze({
  * département sous son code (`DEPARTEMENTS_OUTRE_MER`), ce que ses années
  * changent — le seuil du trimestre jusqu'en 1995 (R. 753-21, R. 351-9), et
  * l'exonération de l'indépendant sous le montant que le paquet porte
- * aujourd'hui (`exoneration_independants_outre_mer`, L. 756-3, D. 756-7) —,
- * et Mayotte, qui se dit par le statut.
+ * aujourd'hui (`exoneration_independants_outre_mer`, L. 756-3, D. 756-7),
+ * et les années de 1973 à 1975, que le paquet porte sans montant, où
+ * l'indépendant n'a aucun droit (décret n° 75-1098, article 11) —, et
+ * Mayotte, qui se dit par le statut.
  */
 function aideDeLOutreMer(paquet) {
   const lieux = DEPARTEMENTS_OUTRE_MER.map((code) => `${LIEUX_D_OUTRE_MER[code]} (« ${code} »)`);
-  const [, , , montant] = (paquet.exoneration_independants_outre_mer ?? [])
-    .find(([, , fin]) => fin === null) ?? [];
-  const exoneration = montant === undefined ? ""
+  const lignes = paquet.exoneration_independants_outre_mer ?? [];
+  const [, , , montant] = lignes.find(([, , fin]) => fin === null) ?? [];
+  const [, debut, fin] = lignes.find(([, , , euros]) => euros === null) ?? [];
+  const sansDroit = debut === undefined ? ""
+    : ` De ${debut} à ${fin}, l'artisan, le commerçant ou le gérant d'un débit de `
+      + "tabac n'y cotisait pas, et ces années ne lui ouvrent aucun droit : le "
+      + "versement facultatif que le décret n° 75-1098 lui ouvrait n'est pas compté.";
+  const exoneration = (montant === undefined ? ""
     : " L'artisan ou le commerçant dont le revenu de l'année n'y dépasse pas "
-      + `${g.euros(montant)} ne cotise pas, et l'année ne lui ouvre aucun droit.`;
+      + `${g.euros(montant)} ne cotise pas, et l'année ne lui ouvre aucun droit.`)
+    + sansDroit;
   return `Les années travaillées ${lieux.slice(0, -1).join(", ")} ou ${lieux.at(-1)}. `
     + "Jusqu'en 1995, le salaire minimum y était plus bas qu'en métropole : un "
     + `trimestre s'y validait sur un plus petit salaire.${exoneration} Toute `
