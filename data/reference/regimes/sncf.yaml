@@ -79,6 +79,10 @@ liquidation:
     age_surcote_regimes_speciaux: age_surcote_sncf_ratp
     avantages_non_contributifs: [enfants_sncf, categorie_active, majoration_enfants, reversion,
                                  minimum_pension_sncf]
+    textes:
+      duree_requise_par_generation: {id: LEGIARTI000019108311, depuis: "2008-07-01"}
+      bareme_decote: {id: LEGIARTI000019108313, depuis: "2008-07-01"}
+      age_surcote_regimes_speciaux: {id: LEGIARTI000019108313, depuis: "2008-07-01"}
     notes: >-
       RÉFORME DES RÉGIMES SPÉCIAUX DE 2008, portée ici par le décret n°
       2008-639 du 30 juin 2008 : décote, durée alignée progressivement. LA
@@ -94,7 +98,7 @@ liquidation:
       retirait 2,5 % de la pension au lieu de 25 %. L'âge d'annulation
       monte de même, de l'âge de référence diminué de seize trimestres en
       2010 jusqu'à l'âge de référence lui-même en 2024. La période branche
-      donc `bareme_decote: regimes_speciaux`, qui lit ce calendrier dans
+      donc `bareme_decote: decote_regimes_speciaux`, qui lit ce calendrier dans
       `legislation/decote_regimes_speciaux.csv`. LA DURÉE REQUISE SE LIT À
       LA DATE OÙ L'AGENT RÉUNIT LES CONDITIONS, pour les retraités comme
       pour les actifs. La réforme de 2008 la fait monter de 151 à 166

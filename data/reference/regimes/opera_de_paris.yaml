@@ -111,6 +111,9 @@ liquidation:
     surcote_trimestres_maximum: 20
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     avantages_non_contributifs: [bonifications, categorie_active, majoration_enfants, reversion]
+    textes:
+      duree_requise_par_generation: {id: LEGIARTI000018253858, depuis: "2008-07-01"}
+      bareme_decote: {id: LEGIARTI000018253858, depuis: "2008-07-01"}
     notes: >-
       RÉFORME DES RÉGIMES SPÉCIAUX. L'article 14 du décret, réécrit en
       2008, fixe « le nombre de trimestres nécessaire pour obtenir le

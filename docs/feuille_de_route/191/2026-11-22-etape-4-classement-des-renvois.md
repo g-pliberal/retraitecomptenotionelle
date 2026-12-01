@@ -1,17 +1,18 @@
 # Étape 4 de la note 0009, deuxième session : les renvois sans texte, classés par leur poids
 
-**Reprise, au 24 novembre 2026.** L'étape 7 de la note 0009 mène les lots
-de cette note. Il reste 277 renvois d'un régime à une fiche sans texte
+**Reprise, au 1er décembre 2026.** L'étape 7 de la note 0009 mène les lots
+de cette note. Il reste 262 renvois d'un régime à une fiche sans texte
 cité. Le budget du propriétaire du 22 novembre tient : d'abord les
 renvois qui ne changent aucun cas mesuré, qu'il suffit de citer ; puis les
 trente plus lourds, par lots de six, chacun lu au texte et relu par une
 autre session, et trois à cinq règles contrôlées en Catala hors du dépôt.
 Après les trente, point d'arrêt : le compte au propriétaire, qui décide des
-autres. Le premier lot du rangement en a cité neuf et en a relevé
-neuf, dont la ligne ne s'ouvre pas au jour du texte
-(`2026-11-24-etape-7-rangement-premier-lot.md`). Continuer par la réforme
-des régimes spéciaux de 2008. Les frontières dont l'étape 6 n'a pas lu le
-texte se datent ici, avec les renvois de leur régime.
+autres. Deux lots sont faits : neuf renvois des régimes alignés, puis
+treize de la réforme des régimes spéciaux de 2008
+(`2026-12-01-etape-7-rangement-regimes-speciaux-de-2008.md`). Continuer
+par les autres renvois sans effet, famille par famille. Les frontières dont
+l'étape 6 n'a pas lu le texte se datent ici, avec les renvois de leur
+régime.
 
 Le 22 novembre 2026, la nuit, sur Opus 5.5. Aucun fichier du dépôt n'est
 touché hors cette note : la mesure tourne hors du dépôt, sur le paquet du

@@ -94,9 +94,13 @@ liquidation:
     surcote_par_trimestre: 0.0125
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     avantages_non_contributifs: [bonifications, majoration_enfants, reversion]
+    textes:
+      duree_requise_par_generation: {id: LEGIARTI000018253625, depuis: "2008-07-01"}
+      bareme_decote: {id: LEGIARTI000018253625, depuis: "2008-07-01"}
     notes: >-
-      RÉFORME DES RÉGIMES SPÉCIAUX, portée ici par le décret n° 2008-658 du
-      2 juillet 2008 : coefficient de minoration et durée d'assurance. Les
+      RÉFORME DES RÉGIMES SPÉCIAUX, portée ici par le décret n° 2008-239 du
+      6 mars 2008, en vigueur au 1er juillet 2008, puis le décret n° 2008-658
+      du 2 juillet 2008 : coefficient de minoration et durée d'assurance. Les
       bornes d'âge, elles, ne bougent qu'en 2011.
       LA DURÉE SE LIT À LA DATE OÙ L'ASSURÉ RÉUNIT LES CONDITIONS, et non à
       sa génération : « 151 trimestres pour les personnes remplissant les

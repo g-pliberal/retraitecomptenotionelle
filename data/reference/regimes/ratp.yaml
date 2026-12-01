@@ -71,6 +71,10 @@ liquidation:
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     age_surcote_regimes_speciaux: age_surcote_sncf_ratp
     avantages_non_contributifs: [enfants_ratp, categorie_active, majoration_enfants, reversion]
+    textes:
+      duree_requise_par_generation: {id: LEGIARTI000019104835, depuis: "2008-07-01"}
+      bareme_decote: {id: LEGIARTI000019104847, depuis: "2008-07-01"}
+      age_surcote_regimes_speciaux: {id: LEGIARTI000019104847, depuis: "2008-07-01"}
     notes: >-
       RÉFORME DES RÉGIMES SPÉCIAUX DE 2008, et elle ne touche pas tout en
       même temps. Le décret n° 2008-637 du 30 juin 2008 crée la décote et
@@ -89,7 +93,7 @@ liquidation:
       vingt trimestres retirait 2,5 % de la pension au lieu de 25 %. L'âge
       d'annulation monte de même, de l'âge de référence diminué de seize
       trimestres en 2010 jusqu'à l'âge de référence lui-même en 2024. La
-      période branche donc `bareme_decote: regimes_speciaux`, qui lit ce
+      période branche donc `bareme_decote: decote_regimes_speciaux`, qui lit ce
       calendrier dans `legislation/decote_regimes_speciaux.csv`. LA DURÉE
       REQUISE SE LIT À LA DATE OÙ L'AGENT RÉUNIT LES CONDITIONS, pour les
       retraités comme pour les actifs. La réforme de 2008 la fait monter
@@ -131,7 +135,7 @@ liquidation:
       de sa génération, quelle que soit l'année où il part, et non celui
       de la seule génération qui l'atteint l'année de la liquidation,
       comme le faisaient ses périodes annuelles. L'âge de référence de la
-      décote (`bareme_decote: regimes_speciaux`) suit, cinq ans au-dessus.
+      décote (`bareme_decote: decote_regimes_speciaux`) suit, cinq ans au-dessus.
       LA DURÉE REQUISE SE LIT À LA DATE OÙ L'AGENT RÉUNIT LES CONDITIONS,
       pour les retraités comme pour les actifs. La réforme de 2008 la fait
       monter de 151 à 166 trimestres selon cette date, de juillet 2008 à

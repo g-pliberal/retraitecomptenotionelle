@@ -328,6 +328,45 @@ RENVOIS_RANGES = {
     # susceptible de les faire bénéficier au titre du régime général […] d'une
     # pension au taux plein ».
     ("ircantec", "duree_requise_par_generation", 1983): ("LEGIARTI000006381610", "1983-04-01"),
+    # La réforme des régimes spéciaux de 2008, au 1er juillet 2008. Chaque texte
+    # fixe la durée à cent soixante trimestres, qui « évolue comme la durée des
+    # services et bonifications exigée des fonctionnaires de l'Etat […] dans les
+    # conditions définies à l'article 5 de la loi » du 21 août 2003 ; applique
+    # « un coefficient de minoration » au taux du I de l'article L. 14 du code
+    # des pensions civiles et militaires, sous réserve d'un calendrier
+    # transitoire ; et, à la SNCF, à la RATP et aux IEG, un coefficient de
+    # majoration aux trimestres effectués après le 1er juillet 2008 « au-delà de
+    # l'âge de soixante ans ».
+    # SNCF : décret n° 2008-639, articles 12 et 13 (le calendrier, article 35,
+    # II), en vigueur le 1er juillet 2008 (article 38).
+    ("sncf", "duree_requise_par_generation", 2008): ("LEGIARTI000019108311", "2008-07-01"),
+    ("sncf", "bareme_decote", 2008): ("LEGIARTI000019108313", "2008-07-01"),
+    ("sncf", "age_surcote_regimes_speciaux", 2008): ("LEGIARTI000019108313", "2008-07-01"),
+    # RATP : décret n° 2008-637, articles 23 et 24 (le calendrier, article 51,
+    # II), en vigueur le 1er juillet 2008 (article 52).
+    ("ratp", "duree_requise_par_generation", 2008): ("LEGIARTI000019104835", "2008-07-01"),
+    ("ratp", "bareme_decote", 2008): ("LEGIARTI000019104847", "2008-07-01"),
+    ("ratp", "age_surcote_regimes_speciaux", 2008): ("LEGIARTI000019104847", "2008-07-01"),
+    # IEG : l'annexe 3 du statut national, que le décret n° 2008-627 remplace
+    # (article 1er) au 1er juillet 2008 (article 2) ; articles 9 et 10 de
+    # l'annexe (le calendrier, article 45). L'index LEGI en fait courir la
+    # rédaction du 30 juin : la citation garde l'identifiant du Journal officiel.
+    ("ieg", "duree_requise_par_generation", 2008): ("JORFARTI000019080251", "2008-07-01"),
+    ("ieg", "bareme_decote", 2008): ("JORFARTI000019080251", "2008-07-01"),
+    ("ieg", "age_surcote_regimes_speciaux", 2008): ("JORFARTI000019080251", "2008-07-01"),
+    # Opéra : décret n° 68-382, article 14, I et II, rédaction du décret
+    # n° 2008-240, en vigueur au 1er juillet 2008 (article 3) ; son V donne au
+    # ballet, aux musiciens de l'orchestre, aux chefs de chant et aux pianistes
+    # accompagnateurs leur âge d'annulation propre.
+    ("opera_de_paris", "duree_requise_par_generation", 2008):
+        ("LEGIARTI000018253858", "2008-07-01"),
+    ("opera_de_paris", "bareme_decote", 2008): ("LEGIARTI000018253858", "2008-07-01"),
+    # Comédie-Française : décret n° 68-960, article 12, I et II, rédaction du
+    # décret n° 2008-239, en vigueur au 1er juillet 2008 (article 2) ; le
+    # calendrier, à son V.
+    ("comedie_francaise", "duree_requise_par_generation", 2008):
+        ("LEGIARTI000018253625", "2008-07-01"),
+    ("comedie_francaise", "bareme_decote", 2008): ("LEGIARTI000018253625", "2008-07-01"),
 }
 
 
