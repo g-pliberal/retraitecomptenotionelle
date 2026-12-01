@@ -16,9 +16,14 @@ effet: >-
   liquidés en 2026 valaient 12 299 € par an au lieu de 17 172, et l'exemple du COR
   11 974 € au lieu de 16 347. La table `bareme_trimestre_mines.csv` porte valeur
   et coefficient date par date ; `tests/test_mines.py` refait la chaîne des valeurs
-  depuis la revalorisation des pensions.
+  depuis la revalorisation des pensions. Depuis le 1er décembre 2026, la pension
+  liquidée du 1er décembre 1946 à la loi du 4 septembre 1947 est celle du décret
+  d'origine, 1 800 F par année de service, 450 F par trimestre (articles 147, 148
+  et 226, lus au fac-similé du Journal officiel du 3 décembre 1946) : seize années
+  de service au 1er décembre 1946 valaient 45 302 F dans le modèle, 28 800 F au
+  décret.
 sources:
-  lu_le: 2026-09-24
+  lu_le: 2026-12-01
   prochaine_relecture: 2027-03-31
   a_relire:
   - >-
@@ -29,12 +34,31 @@ sources:
     la pension d'aujourd'hui. Aucun arrêté trouvé pour 2002, 2005, 2014, 2016 et
     2018. Lire l'arrêté de 2027 dès sa parution, et le tableau de la caisse, qui
     retardait d'un arrêté en 2026.
+  - >-
+    Avant 1974, seule la fenêtre du 1er décembre 1946 à la loi n° 47-1700 du
+    4 septembre 1947 est lue, à 450 F par trimestre ; ailleurs, la valeur de 1974
+    reportée par les prix. Restent à lire au fac-similé : la loi n° 47-1700 (Journal
+    officiel du 5 septembre 1947), ses chiffres et sa date d'effet ; les lois
+    n° 48-399, 48-1916, 50-919, 51-1152, 52-1320 et 56-192, puis les arrêtés de revalorisation
+    de 1957 à 1974, qui récrivent tous les articles 147 et 148 ; le code des retraites
+    minières d'avant le 1er décembre 1946. Ce que le décret de 1946 dit et que le
+    modèle ne fait pas : sous quinze années, l'article 149 sert « une rente égale à
+    1 0/0 du total des salaires soumis à retenue » depuis le 1er janvier 1941, et non
+    le forfait ; l'article 147 compte par année de service, le modèle par trimestre.
   lectures:
   - type: legifrance
     reference: >-
       décret n° 46-2769, articles 125, 127, 131, 131-1, 131-2, 136, 138 et 181,
       versions lues dans l'index LEGI du dépôt
     date: 2026-09-24
+  - type: jorf
+    reference: >-
+      décret n° 46-2769 du 27 novembre 1946 (JORFTEXT000000867981), rédaction
+      d'origine, articles 146 à 152, 225 et 226, au fac-similé du Journal officiel du
+      3 décembre 1946, p. 10274, 10275 et 10280 ; les notices, à l'index JORF du dépôt,
+      de la loi n° 47-1700 du 4 septembre 1947 (JORFTEXT000000316037) et des textes qui
+      récrivent les articles 147 et 148 jusqu'en 1974
+    date: 2026-12-01
   - type: jorf
     reference: >-
       arrêtés du coefficient de majoration des pensions minières : l'article 1er
@@ -56,6 +80,7 @@ sources:
     url: >-
       https://www.cor-retraites.fr/sites/default/files/2024-07/Fiche_CANSSM%20(MINES)_vf.pdf
 textes_a_rattacher:
+- reference: décret n° 46-2769 du 27 novembre 1946, articles 147, 148, 149, 225 et 226 d'origine (JORFTEXT000000867981)
 - reference: décret n° 46-2769, article 125 (LEGIARTI000006765005)
 - reference: article 127 (LEGIARTI000006765008)
 - reference: article 131 (LEGIARTI000031137562, et ses versions de 1993 et 2002)
