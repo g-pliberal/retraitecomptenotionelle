@@ -1,0 +1,106 @@
+# Les corrections tirées des fac-similés du Journal officiel : l'ordre de marche
+
+**Reprise, au 1er décembre 2026.** Les numéros du Journal officiel que le
+propriétaire a téléchargés fin novembre sont lus : vingt corrections du
+modèle en sortent, dont quinze sans décision de sa part. Elles
+s'appliquent une à la fois, chacune par son test d'abord, relue sur
+Fable 5.2 dans un contexte neuf, puis publiée seule. Leur liste, dans
+l'ordre, avec le texte et l'exemple chiffré de chacune, est le tableau de
+cette note. Est publiée : la fiche des élus locaux. Sont à leur
+relecture : les trois fiches des cultes d'Alsace-Moselle. Continuer par
+la ligne 1 du tableau. Le rangement des renvois sans texte, arrêté le
+24 novembre après son premier lot, reprend quand les quinze sont
+publiées. Huit décisions attendent le propriétaire : la fin de la note
+les donne.
+
+**La demande.** Le 1er décembre 2026, le propriétaire demande ce qui
+empêche d'exploiter les lectures du Journal officiel faites depuis le
+24 novembre, puis d'automatiser autant que possible, sur Fable 5.2 à
+l'effort maximal, chaque correction relue sur Fable 5.2 avant d'être
+publiée. Écriture et relecture se font donc sur le même modèle, dans deux
+contextes séparés ; la règle du dépôt en voulait deux.
+
+**Ce qui retenait les corrections.** Une consigne d'ordre du 24 novembre :
+attendre la fin du rangement des renvois sans texte, septième étape de la
+note de décision 0009, qui tenait les fiches, les témoins et les compteurs.
+Or ce rangement est à l'arrêt depuis son premier lot, publié le 24 novembre
+(`2026-11-24-etape-7-rangement-premier-lot.md`) : depuis, `main` n'a reçu
+que deux commits du robot de GitHub, aucune demande de fusion n'est ouverte
+et aucune session n'y travaille. Il lui reste près de quatre-vingts renvois
+à citer et les trente plus lourds à lire, une vingtaine de sessions. Les
+corrections passent donc devant, en un seul chantier ; le rangement reprend
+ensuite au lot des régimes spéciaux de 2008, et son point d'arrêt ne bouge
+pas. Ses points réservés ne sont pas touchés : le régime social des
+indépendants au 1er juillet 2006, la Cavimac forfaitaire de 1979, le jour
+d'entrée en vigueur d'un texte d'avant 2004 sans date propre.
+
+**Où sont les lectures.** Dans les fichiers du projet, hors du dépôt :
+`architecture/jo-manquants-audit/exploitation-1.md`, `exploitation-2.md` et
+`exploitation-3.md`, qui citent chaque texte, sa page et son exemple ; les
+fac-similés, dans `fac-similes-jo/`, 457 fichiers. Ce dossier est plein
+depuis le 1er décembre : plus rien ne s'y enregistre, et ce chantier écrit
+tout au dépôt.
+
+**Les vingt corrections.** Les quinze premières s'appliquent sans attendre :
+l'écart avec le texte est net. Les exemples sont ceux des lectures ; chaque
+correction les refait en test, à la main, avant de toucher au modèle.
+
+| N° | Correction | Texte lu | Exemple |
+|---|---|---|---|
+| 1 | Régime général : le minimum en soixantièmes vaut dès le 1er juillet 1974, non le 12 mai 1976 | décret n° 75-109, articles 8 et 20, JO du 26 février 1975 | 65 ans en octobre 1975, 40 trimestres : au moins 2 333 F par an (355,71 €) au texte, aucun minimum au modèle |
+| 2 | Travailleurs manuels : taux plein à 41 ans d'assurance dès le 27 juillet 1977, non le 16 mars 1978 | décret n° 77-844, JO du 27 juillet 1977 | 60 ans, 164 trimestres, pension de janvier 1978, salaire moyen de 30 000 F : 15 000 F par an au texte, 7 500 F au modèle |
+| 3 | Salaire annuel moyen de 1948 : les trimestres d'après 60 ans complètent ceux d'avant | décret n° 49-328, article 74, § 6, JO du 12 mars 1949 | né en 1887, pension de 1955 : moyenne de 150 000 F au texte, 128 000 F au modèle |
+| 4 | Agirc : l'ajournement dure jusqu'au 30 juin 1956, la nouvelle table part du 1er juillet 1955 | avenant du 14 juin 1955, arrêté du 28 mars 1956, JO du 12 avril 1956 | cadre de 67 ans en avril 1955, 1 000 points : 1 100 servis au texte, 1 000 au modèle |
+| 5 | Militaires non officiers : plus haute limite d'âge à 60 ans, non 57, depuis le 14 juillet 1972 | annexe de la loi n° 72-662, JO du 14 juillet 1972 | départ saisi à 59 ans en 1990 : radié à 57 ans au modèle, deux annuités de moins |
+| 6 | Libéraux : le départ minoré à 60 ans n'existe que depuis décembre 1984 | décret n° 84-1112, JO du 13 décembre 1984 | quinze ans d'assurance, demande à 60 ans en 1980 : rien avant 65 ans au texte |
+| 7 | Artisans et commerçants d'outre-mer : exonération dès 1976, abattement jusqu'en 1981 | décret n° 75-1098, JO du 27 novembre 1975 | commerçant de La Réunion, 2 000 F en 1980 : exonéré au texte, un trimestre validé au modèle |
+| 8 | IPACTE : les points commencent en 1949 ; les liquidations d'avant 1971 ont leur table | décret n° 51-1445, article 3, JO du 18 décembre 1951 | 26 000 F de cotisations en 1950 : 500 points au texte, aucun au modèle |
+| 9 | Mines : le forfait de 1946 vaut 450 F le trimestre, non 708 | décret n° 46-2769, article 147, JO du 3 décembre 1946 | trente ans de services, 55 ans en décembre 1946 : 54 000 F par an au texte, environ 85 000 F à la méthode de la fiche |
+| 10 | Cavimac : le maximum de pension de 1982 est de 12 750 F | arrêté du 22 décembre 1981, JO du 4 février 1982 | 12 750 F par an au texte, 12 151 F au modèle |
+| 11 | Saint-Pierre-et-Miquelon : cotisation vieillesse de 8,5 % jusqu'en 1989 | arrêté du 12 septembre 1983, article 6, JO du 9 octobre 1983 | salarié payé 60 000 F en 1988 : 5 100 F de cotisation au texte, 9 030 F au modèle |
+| 12 | Régimes spéciaux : l'activité accessoire n'ouvre rien au régime général dès octobre 1950, non 1980 | décret n° 50-1080, article 3, JO du 2 septembre 1950 | cheminot salarié du privé en plus de 1970 à 1974 : vingt trimestres validés au modèle, aucun au texte |
+| 13 | État, catégorie active : deux ans de prolongation possibles de 1948 à 2009 | décret n° 48-1907, article 2, JO du 19 décembre 1948 ; décret n° 53-711 | né le 1er mars 1945, départ saisi à 64 ans : radié le 1er mars 2007 au texte, le 1er mars 2005 au modèle |
+| 14 | Allocation supplémentaire, 1970 à 1981 : douze lignes concordent avec leurs décrets | onze JO de 1969 à 1981 | aucun montant ne bouge ; les lignes passent de « haute » à « certifiée » |
+| 15 | Deux bornes sans effet chiffrable | lois n° 83-430 et n° 75-1280 | plancher de la pension substituée ouvert au 1er avril 1983 ; « soixante-dix ans » au Collège de France |
+| 16 | Ordonnance n° 82-270, article 9 : deux publics au taux plein dès le 1er juillet 1982 | JO du 28 mars 1982 | chômeur de 61 ans, 120 trimestres : 16 000 F au texte, 9 600 F au modèle ; les chômeurs s'appliquent, les contractuels attendent la décision 1 |
+| 17 | Artisans et commerçants : majoration de durée après 65 ans dès juillet 1984, non 1990 | loi n° 84-575, article 15, JO du 10 juillet 1984 | commerçant parti à 68 ans en 1987 : 14 600 F par an au texte, 11 200 F au modèle ; décision 2 |
+| 18 | Exploitants agricoles anciens combattants : retraite dès 60 ans de 1975 à 1989 | décret n° 74-426, article 2, JO du 16 mai 1974 | prisonnier de guerre né en 1916 : retraite en avril 1976 au texte, en avril 1981 au modèle ; décision 4 |
+| 19 | Ouvriers de l'État : avant 1979, la réversion se partage par moitié avec l'ex-épouse | décret n° 65-836, article 19, JO du 2 octobre 1965 | pension de 20 000 F : 5 000 F à la veuve et 5 000 F à l'ex-épouse au texte ; décision 5 |
+| 20 | Cumul de deux minimums : la loi date la limite du 1er avril 1983, la Cnav du 1er décembre 1984 | loi n° 83-430, articles 6 et 7, JO du 1er juin 1983 | rien à corriger : le scénario 1 suit la caisse, la fiche dira l'écart |
+
+La ligne 1 revient en partie sur la correction du 22 novembre
+(`2026-11-22-textes-anciens-du-journal-officiel.md`), qui avait retiré le
+minimum en soixantièmes avant 1976.
+
+**Les branches déjà écrites.** Trois dossiers par régime étaient écrits et
+testés sur des branches jamais publiées. La fiche des élus locaux, relue
+sur Fable le 25 novembre, est publiée ce jour. Les trois fiches des cultes
+d'Alsace-Moselle attendaient leur relecture, lancée ce jour. La branche de
+la CAVOM ne part pas seule : elle corrige la cotisation par classes, mais
+éloignerait la pension du texte tant que les points ne sont pas servis
+(17 011 € par an avec les classes seules, 24 120 € aujourd'hui, environ
+30 000 € en points, pour l'assuré né en 1959 au double du salaire moyen).
+
+**Les huit décisions soumises au propriétaire le 1er décembre.**
+
+1. Les contractuels de 1982 (ordonnance n° 82-270) : les repérer par leur
+   dernière affiliation à l'Ircantec, comme approximation déclarée.
+2. Artisans et commerçants : appliquer la majoration après 65 ans dès le
+   11 juillet 1984, sans avoir lu le barème des caisses de 1984 à 1989.
+3. La prolongation de deux ans : l'étendre aux territoriaux et aux
+   hospitaliers, sur une preuve indirecte.
+4. Les exploitants agricoles anciens combattants de 1975 à 1989 : ouvrir le
+   chantier du moteur.
+5. La réversion des ouvriers de l'État avant 1979 : ouvrir le chantier du
+   partage par moitié, moteur et saisie.
+6. La CAVOM : servir la complémentaire en points, avec les classes.
+7. La CRPCEN : la part vieillesse de la cotisation de 1984 à 2017.
+8. La CPRN : la classe du notaire rangé d'office avant 1983.
+
+**Publié le 1er décembre : la fiche des élus locaux.** Les cinq commits des
+24 et 25 novembre sont rejoués sur `main` : la fiche
+`elus_locaux_affiliation`, en dix versions, ses tests, et la ligne
+d'inventaire du régime, qui cite trois textes de plus. Le paquet du site
+est refait, et le cliquet des rédactions sans statut passe de 9 150 à
+9 142. Aucun résultat ne bouge : la fiche dit le droit et chiffre ce que
+le statut n'en porte pas, l'intégration au moteur vient plus tard.
