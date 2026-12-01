@@ -1735,9 +1735,8 @@ test("avant juillet 1948, les années d'après soixante ans complètent la moyen
   const trimestres = new Map([[1960, [4, 0]], [1961, [2, 2]], [1962, [4, 0]], [1963, [0, 0]]]);
   const validantes = new Set([1960, 1961, 1962]);
   proche(moyenneSelonLaRegle(regle, quatre, trimestres, validantes, 2, 1963), 7000 * 4 / 6);
-  proche(moyenneSelonLaRegle({ ...regle, annees_assimilees_exclues: true,
-    apres_soixante_ans_a_defaut: false }, quatre, trimestres, validantes, 2, 1963),
-  4000 * 4 / 8);
+  proche(moyenneSelonLaRegle({ ...regle, annees_assimilees_exclues: true }, quatre,
+    trimestres, validantes, 2, 1963), 4000 * 4 / 8);
   // Le portage de `test_avant_juillet_1948_le_complement_se_mesure_aux_trimestres_d_avant_soixante_ans`.
   const cinq = [[1938, 3000.0], [1940, 500.0], [1941, 4000.0], [1942, 5000.0], [1943, 9000.0]];
   const parAnnee = new Map([[1938, [4, 0]], [1940, [0, 0]], [1941, [4, 0]], [1942, [4, 0]],
@@ -1750,6 +1749,86 @@ test("avant juillet 1948, les années d'après soixante ans complètent la moyen
     [1941, [4, 0]], [1942, [4, 0]], [1943, [4, 0]]]);
   proche(moyenneSelonLaRegle(regle, [...moities, ...cinq.slice(2)], deux,
     new Set(deux.keys()), 10, 1940), 28000 * 4 / 32);
+});
+
+/**
+ * Le portage de `test_depuis_juillet_1948_les_trimestres_d_apres_soixante_ans_completent_ceux_d_avant`,
+ * de `test_depuis_juillet_1948_le_complement_n_est_pas_un_choix`, de
+ * `test_depuis_juillet_1948_le_complement_se_prend_par_annees_civiles` et de
+ * `test_le_complement_d_apres_soixante_ans_vaut_pour_les_pensions_de_juillet_1948_a_1972`
+ * (tests/test_salaire_annuel_moyen.py) : le décret n° 49-328 du 7 mars 1949,
+ * article 74, § 6 (Journal officiel du 12 mars 1949, p. 2558), par la version
+ * de la fiche que le moteur lit à la date d'effet. Né le 1er janvier 1887,
+ * pension au 1er janvier 1955, en francs revalorisés.
+ */
+test("depuis juillet 1948, les trimestres d'après soixante ans complètent ceux d'avant", () => {
+  const proche = (obtenu, attendu) => assert.ok(Math.abs(obtenu - attendu) < 1e-6,
+    `${obtenu} contre ${attendu}`);
+  const fiches = new Contexte(paquet).simulateur().scenarioActuel.fichesDatees;
+  const regle = (jour) => fiches.regle("salaire_annuel_moyen", jour);
+  const annees = (debut, fin, salaire) => Array.from({ length: fin - debut + 1 },
+    (_, rang) => [debut + rang, salaire]);
+  const moyenne = (valeurs, moities = []) => moyenneSelonLaRegle(regle("1955-01-01"), valeurs,
+    new Map(valeurs.map(([annee]) => [annee, [moities.includes(annee) ? 2 : 4, 0]])),
+    new Set(valeurs.map(([annee]) => annee)), 10, 1947);
+  // Vingt-quatre trimestres avant soixante ans, complétés par les seize
+  // premiers d'après : (6 × 100 000 + 4 × 225 000) / 10, et non les 128 000 F
+  // des quarante d'avant l'entrée en jouissance.
+  const exemple = [...annees(1941, 1946, 100000.0), ...annees(1947, 1950, 225000.0),
+    ...annees(1951, 1954, 45000.0)];
+  proche(moyenne(exemple), 150000);
+  // Quarante trimestres avant soixante ans : rien ne se complète.
+  proche(moyenne([...annees(1937, 1940, 100000.0), ...exemple]), 128000);
+  // Le complément n'est pas un choix : (6 × 100 000 + 4 × 40 000) / 10, et
+  // non les 100 000 F des vingt-quatre trimestres seuls.
+  proche(moyenne([...annees(1941, 1946, 100000.0), ...annees(1947, 1954, 40000.0)]), 76000);
+  // Par années civiles entières : 1949 entre pour ses quatre trimestres, où
+  // le texte n'en prend que deux (150 000 F).
+  proche(moyenne([[1939, 50000.0], ...annees(1940, 1946, 100000.0), [1947, 300000.0],
+    [1948, 300000.0], [1949, 180000.0], ...annees(1950, 1954, 60000.0)], [1939]),
+  1530000 * 4 / 42);
+  // La veille, le jour même, la dernière pension de 1972, la première de 1973.
+  assert.equal(regle("1948-06-30").apres_soixante_ans_a_defaut, true);
+  assert.equal(regle("1948-06-30").avant_la_liquidation, false);
+  for (const jour of ["1948-07-01", "1955-01-01", "1972-12-31"]) {
+    assert.equal(regle(jour).apres_soixante_ans_a_defaut, true, jour);
+    assert.equal(regle(jour).avant_la_liquidation, true, jour);
+    assert.equal(regle(jour).annees_assimilees_exclues, true, jour);
+  }
+  assert.equal(regle("1973-01-01").selection, "meilleures");
+  assert.ok(!regle("1973-01-01").apres_soixante_ans_a_defaut);
+});
+
+/**
+ * Le portage de `test_une_pension_de_1960_complete_ses_douze_trimestres_d_avant_soixante_ans`
+ * et de `test_le_salarie_agricole_de_1960_ne_complete_pas_ses_trimestres_d_avant_soixante_ans`
+ * (tests/test_salaire_annuel_moyen.py) : né en 1890, parti à soixante-dix
+ * ans, douze trimestres avant soixante ans. Le régime général les complète
+ * (article 74, § 6) : 298 525 F ; le salarié agricole choisit, sans
+ * complément, entre 200 416,67 F et 269 750 F (décret du 30 octobre 1935,
+ * article 8, § 1er, rédaction du décret n° 51-727 du 6 juin 1951).
+ */
+test("en 1960, le salarié agricole ne complète pas ses trimestres d'avant soixante ans", () => {
+  const simulateur = new Contexte(paquet).simulateur();
+  const francs = (montant) => montant / 655.957;
+  const lignes = [[1947, 1949, 50000], [1950, 1956, 200000], [1957, 1959, 100000]]
+    .flatMap(([debut, fin, salaire]) => Array.from({ length: fin - debut + 1 },
+      (_, rang) => [debut + rang, francs(salaire)]));
+  const sam = (code, affiliation) => {
+    const carriere = new Carriere({
+      annee_naissance: 1890, sexe: "H", age_liquidation: 70, jour_naissance: 1,
+      lignes: lignes.map(([annee, revenu]) => new AnneeCarriere({
+        annee, revenu, affiliation, trimestres_valides: 4 })),
+    });
+    assert.equal(carriere.anneeLiquidation, 1960);
+    const periode = simulateur.catalogue.obtenir(code).aLaDate(dateDEffet(carriere));
+    return salaireDeReference(simulateur.scenarioActuel, code, carriere, periode, 1960, true,
+      1890);
+  };
+  const proche = (obtenu, attendu) => assert.ok(Math.abs(obtenu / attendu - 1) < 1e-6,
+    `${obtenu} contre ${attendu}`);
+  proche(sam("regime_general", "salarie_prive_non_cadre"), francs(298525));
+  proche(sam("msa_salaries", "salarie_agricole"), francs(269750));
 });
 
 /**
