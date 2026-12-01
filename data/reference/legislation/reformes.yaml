@@ -63,8 +63,12 @@ reformes:
     absorbee_par: []
     non_appliquee: {}
 
+  # Le décret prend effet « à compter du 1er janvier 1949 » (article 3, lu au
+  # fac-similé du Journal officiel du 18 décembre 1951), date où le décret
+  # n° 49-1224 qu'il remplace ouvrait déjà le régime : la date est celle de
+  # l'effet, non celle de la publication.
   - code: ipacte_1951
-    date: 1951-12-18
+    date: 1949-01-01
     texte: {reference: "décret n° 51-1445 du 12 décembre 1951 instituant un régime de retraites complémentaire pour les agents contractuels et temporaires de l'État", id: LEGITEXT000006060604}
     parametres: [creation, assiette, taux_cotisation_retraite]
     regimes: [ipacte]

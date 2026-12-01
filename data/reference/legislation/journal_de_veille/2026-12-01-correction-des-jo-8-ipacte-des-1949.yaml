@@ -1,0 +1,59 @@
+date: "2026-12-01"
+session: "action 191, corrections tirées des fac-similés du Journal officiel, n° 8 : l'IPACTE de 1949 à 1970"
+consulte: >-
+  Les fac-similés du Journal officiel : 9 septembre 1949, p. 9103 (décret n° 49-1224,
+  articles 3 et 7) ; 18 décembre 1951, p. 12445 à 12449 (décret n° 51-1445, articles 3,
+  7 et 11 ; arrêté du même jour, articles 5, 8, 10, 11, 15, 16, 17 et 19, annexes III
+  et IV) ; 3 janvier 1954, p. 110 (décret n° 53-1305) ; 10 janvier 1954, p. 418
+  (arrêté du 31 décembre 1953, articles 2 et 3), et son rectificatif du 19 janvier
+  1954, p. 696 ; 6 janvier 1960, p. 203 à 205 (décret n° 59-1568, article 1er ; arrêté
+  du 31 décembre 1959, articles 1er, 2, 4, 6 et 7) ; 20 janvier 1967, p. 796 (arrêté du
+  12 janvier 1967, articles 6 à 8) ; 27 novembre 1968, p. 11139 et 11140 (décret n°
+  68-1028 ; arrêté du 26 novembre 1968, articles 2 et 3). L'index JORF du dépôt,
+  arrêté au 30 novembre 2026, pour les identifiants, et l'index LEGI pour l'article 8
+  de l'arrêté de 1951 (LEGIARTI000006381673).
+trouve: >-
+  Le régime prend effet le 1er janvier 1949 (décret n° 51-1445, article 3), date où le
+  décret n° 49-1224 l'ouvrait déjà à 8 % aux services qui avaient un règlement de
+  retraites à la caisse nationale des retraites pour la vieillesse : le modèle le
+  faisait naître en 1951. Les points sont la cotisation divisée par le salaire de
+  référence, que l'article 8 ne donne qu'à partir de 1951 : le modèle prend pour 1949
+  et 1950 ceux de l'annexe III, 42 et 52 F, qu'elle fixe aux services antérieurs
+  validés. Ceux d'avant 1960 sont majorés d'un huitième, comptés à 9 % de 1960 à 1967,
+  et tous ceux d'avant 1968 majorés de 40 % : une pension prise depuis 1968 compte 12,6
+  % de l'assiette pour chaque année d'avant 1968, que le modèle comptait à 12,5 % dès
+  1951. La table d'anticipation de 1951, 0,40 à cinquante-cinq ans et 0,72 à soixante,
+  vaut jusqu'au 31 décembre 1959, où le modèle présumait celle de 1960 ; les points
+  sont majorés de 10 % pour trois enfants, jusqu'à 30 % pour sept (article 11), ce que
+  le modèle ne servait pas. La cotisation versée est de 8 % de 1949 à 1953, de 2 % de
+  1954 à 1959, les trois quarts suspendus, et de 6,7 % depuis 1960, l'appel de 1968, où
+  le modèle prêtait 7,5 %. Corrigé, avec tests/test_ipacte.py : un agent né en 1915,
+  contractuel dès 1949 à deux plafonds, trois enfants, parti à soixante-cinq ans en
+  1980, reçoit 3 338 € par an de l'IPACTE au lieu de 2 798 €.
+reste: >-
+  Les pensions prises avant 1968 : le modèle compte chaque année au taux de 1968, et
+  sert 1,575 fois trop de points des années d'avant 1960 à qui part avant 1960, 1,4
+  fois trop à qui part de 1960 à 1967 ; les années 1949 et 1950 creusent l'écart pour
+  elles (né en 1897, entré en 1949, parti à soixante-deux ans le 1er janvier 1959 : 215
+  € par an au modèle, 191 € avant la correction, 136 € au texte), et il faudrait
+  majorer les points à la date d'effet, ce que le moteur ne sait pas faire. Les dix
+  années de services que l'arrêté de 1951 exige à la liquidation (article 5), faute
+  desquelles l'agent n'a droit, à soixante-cinq ans, qu'au remboursement de ses
+  cotisations (article 17) : le modèle sert l'allocation sans condition de durée.
+  Restent aussi l'ajournement d'avant 1960, l'entrée en jouissance au premier jour du
+  trimestre civil qui suit la demande (article 19), jusqu'au 20 janvier 1967 où elle
+  passe au mois (arrêté du 12 janvier 1967, article 6), les points de l'année de
+  l'effet comptés au salaire de référence de l'année précédente (article 8), la date
+  d'effet des services industriels et commerciaux, celle de leur arrêté d'extension
+  (décret, article 3), le versement unique sous 500 points (article 16), la valeur du
+  point après le 30 juin 1951, la part versée de 1960 à 1967, et l'arrêté du 17 février
+  1960 de l'IGRANTE, dont la table reste présumée, et dont les points ne reçoivent,
+  même liquidés par l'Ircantec après 1971, aucune majoration pour enfants, quand
+  l'Ircantec majore les siens (arrêté du 30 décembre 1970, article 15). Enfin
+  regimes/valeurs_point.csv, que scripts/verifier_donnees.py écrit et qu'aucune main
+  ne retouche : son taux d'appel de l'IPACTE, 60 % présumés de 1951 à 1970, contredit
+  les textes (100 % de 1949 à 1953, 25 % de 1954 à 1959, 53,6 % de 1968 à 1970) mais ne
+  compte plus aucun point, et ses salaires de référence, d'OpenFisca au millième
+  d'euro, écartent les points de 0,35 % au plus ; les deux se corrigent dans les
+  compléments de scripts/fetch/openfisca_points.py, à la prochaine passe de
+  certification.
