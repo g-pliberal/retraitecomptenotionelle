@@ -216,10 +216,10 @@
   "valeur": "ba2a9aa693f6f807"
  },
  "test_solde_fusion.py::grille sous l'hypothèse B": {
-  "valeur": "bb676e881985ad99"
+  "valeur": "daa605c89c0ff883"
  },
  "test_solde_fusion.py::grille sous l'hypothèse C": {
-  "valeur": "1f5be9c3997253a3"
+  "valeur": "521164a3c791d8d3"
  },
  "test_stock_age_legal.py::pensions des cas sous droit_commun": {
   "valeur": "cce68b194d743c0f"
@@ -228,6 +228,6 @@
   "valeur": "b2ab98b567a93888"
  },
  "test_web.py::carrières tirées au hasard": {
-  "valeur": "8be5a915aeccdfc0"
+  "valeur": "8d8d084ac8147861"
  }
 }

@@ -2,16 +2,15 @@
 
 **Reprise, au 1er décembre 2026.** Les numéros du Journal officiel téléchargés
 fin novembre ont donné vingt corrections du modèle, dont quinze sans décision
-du propriétaire ; le tableau de cette note les donne dans l'ordre, avec leur
-texte et leur exemple. Chacune s'écrit par son test d'abord, dans une copie du
-dépôt à part, se relit à l'aveugle dans un contexte neuf et passe le contrôle
-Z3 ; une seule session les publie sur `main`, l'une après l'autre. Sont
-publiées : la fiche des élus locaux, les trois fiches des cultes
-d'Alsace-Moselle, et treize des quinze corrections, les n° 1 à 7 et 10 à 15.
-Les sections de la fin disent ce qui est publié. Le rangement des renvois sans
-texte, arrêté le 24 novembre, reprend quand les quinze sont publiées. Quinze
-décisions attendent le propriétaire : quatre paragraphes de la note les
-donnent.
+du propriétaire ; le tableau de cette note les donne, avec leur texte et leur
+exemple. Chacune s'écrit par son test d'abord, dans une copie du dépôt à part,
+se relit à l'aveugle dans un contexte neuf et passe le contrôle Z3 ; une seule
+session les publie sur `main`. Les quinze sont publiées, avec la fiche des élus
+locaux et les trois fiches des cultes d'Alsace-Moselle. Une seconde vague
+s'écrit : la part des chômeurs de la n° 16 et les décisions 7, 10 et 15, que
+les règles du propriétaire ou des textes retrouvés tranchent. Le rangement des
+renvois sans texte, arrêté le 24 novembre, reprend après elle. Neuf décisions
+attendent le propriétaire, que nomme le dernier paragraphe.
 
 **La demande.** Le 1er décembre 2026, le propriétaire demande ce qui
 empêche d'exploiter les lectures du Journal officiel faites depuis le
@@ -368,3 +367,47 @@ facultatif, sur la moitié de son revenu ; le modèle compte le revenu entier,
 plus que l'une et l'autre lecture. Le propriétaire dira s'il faut supposer le
 versement fait ou non. La session qui publie recommande de n'en rien supposer :
 le modèle ne compte déjà pas l'assurance volontaire que l'assuré choisit.
+
+**Correction n° 8, écrite le 1er décembre : l'IPACTE dès 1949, au Journal
+officiel.** Décret n° 51-1445 du 12 décembre 1951, article 3 (JO du 18 décembre
+1951, p. 12445) : effet « à compter du 1er janvier 1949 » ; arrêté du même
+jour, articles 8, 10 et 11, annexes III et IV (p. 12447-12449) ; arrêtés du 31
+décembre 1953 (JO du 10 janvier 1954, p. 418), du 31 décembre 1959 (JO du 6
+janvier 1960, p. 204-205) et du 26 novembre 1968 (JO du 27 novembre 1968, p.
+11140). Le modèle ouvrait l'IPACTE en 1951, comptait ses points à 12,5 %, lui
+prêtait la table d'anticipation de 1960 et ne majorait rien pour enfants. Il
+l'ouvre en 1949, compte 12,6 % de l'assiette pour chaque année d'avant 1968,
+12,5 % ensuite, applique la table de 1951 (0,40 à 55 ans, 0,72 à 60) jusqu'au
+31 décembre 1959, et majore les points de 10 % pour trois enfants à 30 % pour
+sept. Un agent né en 1915, contractuel dès 1949 à deux plafonds, trois enfants,
+parti à 65 ans en 1980 : 3 338 € par an au lieu de 2 798 €.
+
+**Correction n° 9, écrite le 1er décembre : le trimestre des mines en 1946.**
+Le décret n° 46-2769 du 27 novembre 1946 (JO du 3 décembre 1946, p. 10275 et
+10280) fixe la pension à 27 000 F pour quinze années de service, plus 1 800 F
+par année au-delà (art. 147 et 148), « A compter du 1er décembre 1946 » (art.
+226) : 450 F le trimestre. Le modèle reportait la valeur de 1974 par les prix,
+708 F en novembre 1946 et 1 056 F en 1947. Une ligne servie de 450 F vaut
+désormais du 1er décembre 1946 au 5 septembre 1947, jour où paraît la loi n°
+47-1700, qui change ces chiffres sans que l'index les donne. Seize années de
+service au 1er décembre 1946 : 28 800 F par an au texte, 45 302 F au modèle
+jusqu'ici. Restent : la loi de 1947 et les textes jusqu'en 1974 ; l'article
+149, rente de 1 % des salaires sous quinze années ; les services d'avant 1930,
+que le modèle ne compte pas : trente années en 1946 valent 54 000 F au décret,
+30 150 F au modèle, qui en servait 47 426 F avant.
+
+**Six décisions tranchées, le 1er décembre au soir.** La règle 1 du
+propriétaire fait corriger ce qui est faux sans attendre, hors trois cas : un
+texte ambigu, une pratique de la caisse inconnue, un chantier lourd. Aucun ne
+vaut pour les n° 8 et 9 : elles sont publiées, leurs limites déclarées
+(décisions 14 et 9). Le scénario 1 suit ce que la caisse applique : 41 ans dès
+la pension du 1er juillet 1977 (décision 10). Le modèle ne compte pas
+l'assurance volontaire : aucun droit à l'indépendant d'outre-mer de 1973 à 1975
+(décision 15). Une session de recherche a retrouvé le texte de la décision 7,
+qui s'écrira et se relira au texte avant d'être publiée ; la décision 8 ne
+demande rien, le modèle ne rangeant pas la section B de la CPRN par classes. La
+décision 2 reste ouverte : le décret n° 84-127 rend applicable aux artisans et
+commerçants un « article 70-6 » dont la mention d'une caisse au « paragraphe
+2 » ne colle qu'à sa rédaction d'avant 1982, la date d'entrée en jouissance,
+non la majoration ; seul le fac-similé du JO du 24 février 1984 tranchera.
+Restent au propriétaire les décisions 1, 2, 3, 4, 5, 6, 11, 12 et 13.

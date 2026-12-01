@@ -633,7 +633,7 @@ inventaire:
     famille: complementaire_prive
     population: >-
       Agents contractuels et temporaires de l'État, au-dessus du plafond, avant l'Ircantec
-    creation: 1951
+    creation: 1949
     fermeture: 1970
     extinction: 1971
     succede_a: []
@@ -648,11 +648,32 @@ inventaire:
     - {reference: arrêté du 30 août 1952 approuvant la convention Agirc-IPACTE, id: JORFTEXT000000797895}
     - {reference: "décret n° 70-1277 du 23 décembre 1970 (abrogation au 1er janvier\
         \ 1971)", id: JORFTEXT000000306984}
+    - {reference: "décret n° 49-1224 du 28 août 1949, article 7 (8 % dès le 1er janvier\
+        \ 1949)", id: JORFTEXT000000319082}
+    - {reference: "arrêté du 12 décembre 1951, articles 8, 10, 11 et annexes III et\
+        \ IV (fac-similé)", id: JORFTEXT000000833532}
+    - {reference: "arrêté du 31 décembre 1953 (suspension des trois quarts, points à\
+        \ 8 %)", id: JORFTEXT000000283470}
+    - {reference: 'décret n° 59-1568 du 31 décembre 1959 (2,5 % et 6,5 % en 1960)',
+      id: JORFTEXT000000486545}
+    - {reference: "arrêté du 31 décembre 1959 (points majorés d'un huitième, table de\
+        \ 1960)", id: JORFTEXT000000616709}
+    - {reference: 'décret n° 68-1028 du 26 novembre 1968 (4,25 % et 8,25 % en 1968)',
+      id: JORFTEXT000000887488}
+    - {reference: "arrêté du 26 novembre 1968 (points majorés de 40 %, cotisations appelées)",
+      id: JORFTEXT000000850733}
     manque: >-
-      Le taux (4,25 % et 8,25 %) est lu dans l'article 7, mais dans une version consolidée
-      unique, et le taux d'appel est celui de l'Ircantec de 1971 prolongé en arrière
-      ; l'âge de liquidation n'est écrit nulle part dans l'index (article 5 absent de
-      LEGI) et prend le barème du successeur.
+      Les taux, les âges et la table d'anticipation sont lus au fac-similé ; le modèle
+      compte chaque année au taux des points d'une pension prise depuis 1968, majorations
+      de 1960 et de 1968 comprises, et sert donc trop de points à qui liquide plus tôt
+      ; il ne sert ni l'ajournement d'avant 1960, ni le versement unique sous 500 points,
+      ni la validation des services antérieurs, ni l'entrée en jouissance au trimestre
+      civil jusqu'au 20 janvier 1967 ; il sert l'allocation sans les dix années de services
+      que l'arrêté de 1951 exige (article 5), faute desquelles l'agent ne reçoit que
+      le remboursement de ses cotisations (article 17) ; il affilie tout contractuel
+      au-dessus du plafond dès 1949, sans les conditions de l'article 2 ni la date d'extension
+      des services industriels et commerciaux ; la cotisation versée de 1960 à 1967
+      est estimée.
 
   - code: igrante
     nom: >-
