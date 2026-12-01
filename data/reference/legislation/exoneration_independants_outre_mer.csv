@@ -47,13 +47,23 @@
 # professionnels non-salariés de l'avant-dernière année civile déclarés »
 # (décret n° 78-351, article 3, I) : l'abattement ne le touche pas.
 #
+# DE 1973 À 1975, un versement facultatif. Les personnes qui n'ont pas acquitté
+# les cotisations « dues » d'avril à décembre 1972 en application des décrets
+# n° 68-265 et 68-267 du 8 mars 1968 « pourront régulariser leur situation
+# jusqu'au 31 décembre 1976 » (article 11, I). « Les intéressés pourront
+# également, dans le délai prévu au I ci-dessus, verser les cotisations
+# afférentes à la période du 1er janvier 1973 au 31 décembre 1975 » (article
+# 11, II). Le modèle ne compte pas ce versement, comme l'assurance volontaire
+# (limites, partie 3) : la ligne de 1973 à 1975, sans montant, exonère tout
+# revenu, et ces années n'ouvrent aucun droit.
+#
 # CE QUE LA TABLE NE PORTE PAS. Du décret n° 75-1098 : la cotisation de qui ne
 # déclare pas (article 4) ; l'année du début d'activité, sans cotisation, et la
 # suivante, sur un revenu forfaitaire abattu (article 5) ; l'abattement de
 # l'aide familial de l'artisan (article 7) ; le renoncement au régime transitoire
 # (article 9) ; de 1973 à 1975, le versement facultatif des cotisations, sur un
-# revenu abattu de moitié (article 11), quand le modèle compte ces années comme
-# en métropole ; l'allocation aux vieux travailleurs non salariés (article 12).
+# revenu abattu de moitié (article 11, II et III) ; l'allocation aux vieux
+# travailleurs non salariés (article 12).
 # Depuis 2018, le libéral non réglementé que L. 631-1 range avec l'artisan et le
 # commerçant, quand le statut `liberal_non_reglemente` ne le distingue pas de
 # celui de la CNAVPL, que la règle ne vise pas. Saint-Barthélemy et
@@ -68,10 +78,12 @@
 # Colonnes : `statuts`, séparés par des espaces ; `debut` et `fin`, les années
 # de la règle ; `euros`, le revenu qu'elle exonère au plus : 2 500 F, soit
 # 381,1225431 €, arrondi au-dessus pour que 2 500 F tout juste soient exonérés,
-# puis 390 € ; `abattement`, la part dont le revenu de qui n'est pas exonéré est
-# abattu (décret n° 75-1098, article 3) ; `regimes_abattus`, les régimes de base
+# puis 390 € ; vide de 1973 à 1975, où tout revenu l'est ; `abattement`, la
+# part dont le revenu de qui n'est pas exonéré est abattu (décret n° 75-1098,
+# article 3) ; `regimes_abattus`, les régimes de base
 # qui calculent leurs droits sur le revenu abattu, séparés par des espaces.
 statuts,debut,fin,euros,abattement,regimes_abattus,fiabilite
+artisan commercant gerant_debit_tabac,1973,1975,,0,,haute
 artisan commercant gerant_debit_tabac,1976,1977,381.1225431,0.5,cancava organic,haute
 artisan commercant gerant_debit_tabac,1978,1979,381.1225431,0.3333,cancava organic,haute
 artisan commercant gerant_debit_tabac,1980,1981,381.1225431,0.15,cancava organic,haute

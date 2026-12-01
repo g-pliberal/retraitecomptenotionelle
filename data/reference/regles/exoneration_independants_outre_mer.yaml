@@ -5,7 +5,10 @@ intitule: >-
   d'outre-mer dont le revenu de l'année ne dépasse pas le montant qu'un décret fixe :
   2 500 F de 1976 à 2001, 390 € depuis 2002 (décret n° 75-1098, article 2 ; L. 756-3,
   L. 756-5, II, D. 756-7, D. 756-6). L'année ne lui ouvre aucun droit : ni trimestre,
-  ni salaire porté au compte, ni point. De 1976 à 1981, le revenu de qui n'est pas
+  ni salaire porté au compte, ni point. De 1973 à 1975, quel que soit son revenu,
+  l'année ne lui en ouvre aucun : le décret n° 75-1098 lui permet seulement d'en
+  verser les cotisations (article 11), et le modèle ne compte pas ce versement
+  facultatif, comme l'assurance volontaire. De 1976 à 1981, le revenu de qui n'est pas
   exonéré est abattu de moitié, de 33,33 % puis de 15 % dans la cotisation et les
   droits de son régime de base (décret n° 75-1098, articles 1er, 3 et 10), non dans
   sa complémentaire. L'abattement de moitié que L. 756-4 fait sur sa retraite de base
@@ -25,10 +28,10 @@ effet: >-
   artisane y est un témoin de simulation, qui rend les mêmes 7 508,18 €. Un
   commerçant de La Réunion qui déclare 2 000 F en 1980 cotisait sur l'assiette
   minimale (2 586 F, 394,23 €) et validait un trimestre ; il n'en valide aucun. Une
-  commerçante de la Martinique née en 1930, à 40 000 F par an de 1973 à 1990, ses
-  années 1973 à 1975 comptées comme en métropole, partie à soixante-deux ans :
-  1 813,96 € par an au lieu de 2 246,85 €, son revenu de 1976 à 1981 n'entrant au
-  compte qu'abattu ; artisane, elle garde son RCO, 399,50 €.
+  commerçante de la Martinique née en 1930, à 40 000 F par an de 1973 à 1990, partie à
+  soixante-deux ans : 1 127,47 € par an au lieu de 2 246,85 €, ses années 1973 à 1975
+  ne lui ouvrant aucun droit et son revenu de 1976 à 1981 n'entrant au compte
+  qu'abattu ; artisane, elle garde son RCO, 399,50 €.
 sources:
   lu_le: 2026-12-01
   prochaine_relecture: 2027-01-31
@@ -39,10 +42,11 @@ sources:
     n° 73-76 du 22 janvier 1973, dont l'article 8 du décret n° 75-1098 applique
     l'abattement après le sien : non lus.
   - >-
-    Le règlement de la complémentaire des gérants de débits de tabac, de 1976 à 1981 :
-    abattait-il le revenu de l'outre-mer ? Le modèle l'assoit sur le revenu déclaré,
-    comme le RCO des artisans, que le décret n° 78-351 assoit sur « les revenus
-    professionnels non-salariés de l'avant-dernière année civile déclarés ».
+    Le règlement de la complémentaire des gérants de débits de tabac : valait-il
+    outre-mer de 1973 à 1975, et abattait-il le revenu de l'outre-mer de 1976 à 1981 ?
+    Le modèle ne lui ouvre aucun droit de 1973 à 1975, puis l'assoit sur le revenu
+    déclaré, comme le RCO des artisans, que le décret n° 78-351 assoit sur « les
+    revenus professionnels non-salariés de l'avant-dernière année civile déclarés ».
   - >-
     L'exonération de « toute cotisation » de l'article 2, antérieure au RCO des
     artisans, l'atteint-elle de 1979 à 1985 ? Le décret n° 78-351 fixe au RCO une
@@ -90,8 +94,12 @@ sources:
       détermination des cotisations des années 1980 et 1981 » (article 3) ; « Les
       prestations prévues à l'article L. 663-1 du code de la sécurité sociale sont
       calculées compte tenu du revenu professionnel effectivement pris en
-      considération pour le calcul de la cotisation » (article 10) ; « applicables à
-      compter du 1er janvier 1976 » (article 13). Lu le 1er décembre
+      considération pour le calcul de la cotisation » (article 10) ; « Les intéressés
+      pourront également, dans le délai prévu au I ci-dessus, verser les cotisations
+      afférentes à la période du 1er janvier 1973 au 31 décembre 1975 » (article 11,
+      II), le délai de qui régularise les cotisations dues de 1972 courant
+      « jusqu'au 31 décembre 1976 » (I), sur un revenu abattu « de 50 p. 100 » (III) ;
+      « applicables à compter du 1er janvier 1976 » (article 13). Lu le 1er décembre
     date: 2026-12-01
   - type: legifrance
     reference: >-
@@ -162,15 +170,17 @@ textes_sans_effet:
     de laquelle les cotisations sont dues »
 approximations:
 - ecart: >-
-    Avant 1976, la règle de la métropole tient lieu. Jusqu'en 1972, les décrets n°
-    68-265 et 68-267 du 8 mars 1968, non lus. De 1973 à 1975, l'article 11 du décret
-    n° 75-1098 permet seulement de « verser les cotisations afférentes à la période du
-    1er janvier 1973 au 31 décembre 1975 », jusqu'au 31 décembre 1976, sur un revenu
-    abattu « de 50 p. 100 » ; le modèle compte ces années sur le revenu entier,
-    versées ou non.
+    Jusqu'en 1972, la règle de la métropole tient lieu des décrets n° 68-265 et
+    68-267 du 8 mars 1968, non lus.
+  effet: non mesuré
+- ecart: >-
+    De 1973 à 1975, le modèle ne compte pas les cotisations que l'article 11 du décret
+    n° 75-1098 permet de « verser » pour ces années, jusqu'au 31 décembre 1976, sur un
+    revenu abattu « de 50 p. 100 » : il ne compte pas plus l'assurance volontaire
+    (limites, partie 3).
   effet: >-
-    non mesuré ; les droits de 1973 à 1975 surestimés, du double pour qui a versé,
-    entiers pour qui n'a pas versé
+    non mesuré ; les droits de qui a versé sous-estimés, nuls au lieu de ceux de la
+    moitié de son revenu
 - ecart: >-
     De 1976 à 1978, les cotisations « ne donnent pas lieu à l'ajustement prévu par
     l'article L. 663-9 » (article 6) : elles restent calculées, comme la cotisation
@@ -230,7 +240,8 @@ code:
     `legislation/exoneration_independants_outre_mer.csv` (`ExonerationOutreMer.exonere`
     en Python) : l'assiette minimale tombe, l'année ne valide aucun trimestre et ne
     verse pas de cotisation (`cotisations_versees`), si bien que rien n'en va au
-    salaire annuel moyen, aux points ni au compte notionnel. De 1976 à 1981,
+    salaire annuel moyen, aux points ni au compte notionnel. De 1973 à 1975, la ligne
+    de la table n'a pas de montant : tout revenu positif est exonéré. De 1976 à 1981,
     `abattementOutreMer` donne la part dont l'année qui n'est pas exonérée est
     abattue : `ligneAnnuelle` valide ses trimestres sur le revenu abattu, et
     `assietteDeReference` le porte au salaire annuel moyen des régimes de la colonne
