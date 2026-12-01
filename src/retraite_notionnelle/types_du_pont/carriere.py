@@ -304,8 +304,8 @@ class AnneeCarriere:
     #: :func:`_lignes_du_parcours` ; faux pour l'activité principale, et sur un
     #: relevé, qui ne le dit pas : ce que la caisse y a reporté fait foi.
     cumulee: bool = False
-    #: L'ACTIVITÉ ACCESSOIRE DE L'AGENT D'UN RÉGIME SPÉCIAL, de 1981 à 2014 :
-    #: elle n'ouvre aucun droit au régime général (D. 171-4, rédaction du
+    #: L'ACTIVITÉ ACCESSOIRE DE L'AGENT D'UN RÉGIME SPÉCIAL, de 1951 à 2014 :
+    #: elle n'ouvre aucun droit au régime général (décret n° 50-1080, puis D. 171-4, rédaction du
     #: 21 décembre 1985). Faux partout ailleurs : seul le scénario 1 la marque,
     #: sur sa propre copie de la carrière
     #: (``ecarterLesAccessoires`` de ``moteur/js/droit/coordonner.js``).
