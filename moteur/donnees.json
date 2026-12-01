@@ -17297,7 +17297,7 @@ null
 }
 },
 "certification":{
-"dernier_passage_le":"2026-11-21",
+"dernier_passage_le":"2026-12-01",
 "series":{
 "age_annulation_decote":{"ajoutees":0,"colonne":"age","corrigees":0,"empreinte":"57d74b3f1712324d","identiques":77,"niveau":"haute","source":"DILA, base LEGI, code de la sécurité sociale L. 351-8, 1°, et R. 351-27, par les versions de la fiche age_annulation_decote","valeurs":77,"verifiee_le":"2026-11-21"},
 "age_conjoncturel_depart":{"ajoutees":0,"colonne":"age","corrigees":0,"empreinte":"1a04519c9e9e0628","identiques":57,"niveau":"certifiee","source":"DREES, panorama « Les retraités et les retraites »","valeurs":57,"verifiee_le":"2026-09-21"},
