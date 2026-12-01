@@ -487,3 +487,13 @@ décision 17 : l'Agirc et l'Arrco, dont on ignore ce qu'elles servaient en 1982
 à ces chômeurs, et qui gardent leur coefficient d'anticipation jusqu'à ce qu'on
 le sache. Restent au propriétaire les décisions 1, 2, 3, 4, 5, 6, 11, 12, 13,
 16 et 17.
+
+**La suite de GitHub, rouge après le lot de la décision 10 et des chômeurs de
+1982.** La fiche `taux_plein_chomeurs_de_1982` sert un avantage, le taux plein
+sans la durée requise, que l'inventaire des avantages non contributifs ne
+nommait pas : `tests/test_avantages.py`, hors de la suite rapide et des tests
+de zone que le lot avait lancés, l'a dit sur `main`. La fiche rejoint la ligne
+`taux_plein_sans_la_duree`, dont le texte nomme désormais les chômeurs de
+soixante ans, du 1er juillet 1982 au 1er avril 1983, et compte six fiches. Un
+lot qui ajoute une fiche `taux_plein_*`, `asv_*`, `majoration_*` ou
+`bonification_*` lance aussi ce fichier de tests.
