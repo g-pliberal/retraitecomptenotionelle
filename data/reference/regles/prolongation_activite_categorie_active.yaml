@@ -77,10 +77,15 @@ versions:
       inférieure à soixante-cinq ans, pourront continuer à bénéficier, sur leur demande,
       des dispositions de l'article 2 du décret n° 48-1907 » (article 1er)
     conditions: >-
-      la prolongation suit le recul pour enfants et la prolongation pour carrière
-      incomplète, part de la limite ainsi reculée, et s'arrête à soixante-dix ans ; elle
+      la prolongation suit le recul pour enfants, que le décret n° 53-711 maintient
+      (« Sont maintenues en vigueur les dispositions de l'article 4 de la loi du 18 août
+      1936 »), part de la limite ainsi reculée, et s'arrête à soixante-dix ans ; elle
       est présumée demandée et accordée autant que le départ saisi la demande ; les
-      fonctionnaires de l'État seuls, la police exclue
+      fonctionnaires de l'État seuls, la police exclue (décret n° 48-1907, article 3, b ;
+      décret n° 53-711, article 1er, qui écarte « les personnels visés à l'article 8 de
+      la loi n° 47-579 ») ; la condition d'une limite inférieure à soixante-cinq ans est
+      celle du décret n° 53-711, appliquée dès 1948 sans effet, la limite de l'actif
+      étant toujours inférieure
     effet_sur_la_pension: >-
       les deux années sont des services, qui comptent dans la pension (loi n° 64-1339,
       article 13)
@@ -173,7 +178,9 @@ presomptions:
 approximations:
 - version: [decret_de_1948]
   ecart: >-
-    la prolongation est présumée demandée et accordée, l'aptitude présumée ; le modèle
+    la prolongation est présumée demandée et accordée, l'aptitude présumée ; de 2004 à
+    2009, elle suit la prolongation pour carrière incomplète, cumul qu'aucun texte lu ne
+    fonde ni n'exclut ; le modèle
     range la surveillance pénitentiaire avec la police (`police_penitentiaire`) : le
     décret n'exclut que la police, et le surveillant de prison, que le texte prolonge,
     est radié à sa limite ; les territoriaux et les hospitaliers, que le décret ne vise
@@ -186,7 +193,7 @@ approximations:
     saisi la passe, sert jusqu'à deux ans de plus ; né le 15 mars 1945, parti à
     soixante-quatre ans, il est radié le 15 mars 2007 et non le 15 mars 2005
 sources:
-  lu_le: 2026-10-14
+  lu_le: 2026-12-01
   prochaine_relecture: 2027-10-10
   a_relire:
   - >-
@@ -242,9 +249,10 @@ historique:
 effet: >-
   Le fonctionnaire actif dont le départ saisi passe sa limite d'âge est maintenu, depuis
   2010, jusqu'à la limite des sédentaires de sa génération : le policier né en 1990 sert
-  jusqu'à 67 ans, l'aide-soignante née en 1952 jusqu'à 65 ans et 9 mois. De 1949 à 2009, l'actif de l'État hors police sert deux
-  ans au-delà de sa limite reculée, sans passer soixante-dix ans (décret n° 48-1907) ;
-  avant, il est radié à sa limite.
+  jusqu'à 67 ans, l'aide-soignante née en 1952 jusqu'à 65 ans et 9 mois. Quand sa
+  limite tombe du 19 décembre 1948 au 31 décembre 2009, l'actif de l'État hors police
+  sert deux ans au-delà de sa limite reculée, sans passer soixante-dix ans (décret
+  n° 48-1907) ; avant, il est radié à sa limite.
 textes_a_rattacher:
 - reference: >-
     décret n° 2009-1744 du 30 décembre 2009 pris pour l'application de l'article 1-3 de la
