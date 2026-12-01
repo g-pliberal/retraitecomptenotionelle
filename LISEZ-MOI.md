@@ -30,6 +30,9 @@ Le compte rendu est dans `COMPTE-RENDU.md`.
 - `comparaison/` : les bancs qui confrontent chaque règle au moteur du modèle.
   - `regles_py.py` : les trois règles compilées en Python par `clerk`, sous des
     fonctions simples.
+  - `compile/` : ce que `clerk` a compilé le 1er décembre 2026, les trois
+    règles et la bibliothèque d'exécution de Catala (licence Apache 2.0, jointe),
+    pour relancer les bancs avec Python seul, sans installer Catala.
   - `moteur_tm.mjs`, `moteur_aa.mjs`, `moteur_pa.mjs` : ce que rend le moteur
     JavaScript du modèle, sur une grille de cas, pour une racine de dépôt
     donnée.
@@ -66,6 +69,12 @@ une copie tirée par `git archive <commit> | tar -x -C <dossier>` dont le paquet
     node moteur_tm.mjs R > tm.tsv && python3 comparer_tm.py tm.tsv
     node moteur_aa.mjs R > aa.tsv && python3 comparer_aa.py aa.tsv
     node moteur_pa.mjs R 0 > pa.tsv && python3 comparer_pa.py pa.tsv
+
+Ces bancs n'ont pas besoin de Catala : sans dossier `regles/_build`, ou avec
+`REGLES_COMPILEES=copie`, `regles_py.py` charge la copie de `compile/`. Elle
+vaut tant que les règles ne changent pas : une règle retouchée se recompile
+(`clerk run … -b python`), et `regles/_build/python` et
+`regles/_build/libcatala/python` se recopient dans `compile/`.
 
 ## Trois choses apprises sur le module de preuve
 

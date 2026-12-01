@@ -1,9 +1,15 @@
 """Les trois règles Catala, compilées en Python par clerk (regles/_build/python),
 sous des fonctions simples : dates en (année, mois, jour), âges en mois."""
+import os
 import sys
 from pathlib import Path
 
+# Les règles compilées par `clerk run … -b python` dans regles/_build quand Catala
+# est installé ; sinon la copie du 1er décembre 2026 gardée dans compile/, qui
+# suffit à relancer les bancs tant que les règles ne changent pas.
 BUILD = Path(__file__).resolve().parents[1] / "regles" / "_build"
+if os.environ.get("REGLES_COMPILEES") == "copie" or not (BUILD / "python").is_dir():
+    BUILD = Path(__file__).resolve().parent / "compile"
 sys.path.insert(0, str(BUILD / "libcatala" / "python"))
 sys.path.insert(0, str(BUILD / "python"))
 
