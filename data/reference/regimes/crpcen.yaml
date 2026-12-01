@@ -36,8 +36,9 @@ inventaire:
   manque: >-
     Deux âges avant 2008 — soixante ans, ou cinquante-cinq pour l'assurée
     justifiant de vingt-cinq années de cotisations — et le moteur n'en porte
-    qu'un : la fiche garde le second. Les décrets de taux (1977, 1979, 1986)
-    donnent la cotisation de tous les risques, pas la part vieillesse.
+    qu'un : la fiche garde le second. Avant 1984, la part vieillesse de la
+    cotisation de l'assuré, que les décrets de taux (1977, 1979) ne
+    séparent pas de la maladie, reste estimée à 11 %.
     Avant le décret de 1990, le salaire des dix meilleures années, écrêté
     de trois à sept plafonds, est prêté : les textes antérieurs ne sont pas
     dans l'index.
@@ -56,8 +57,9 @@ inventaire:
 # (LEGIARTI000036467780, LEGIARTI000047908207, LEGIARTI000048852546,
 # LEGIARTI000053302485), que la notice de la caisse au 1er janvier 2026 dit
 # de vieillesse seule. Avant 2018, le même 2° portait aussi la part maladie
-# de l'assuré, ôtée cette année-là (13,68 % prévus, 12,93 % servis) : le
-# 13,60 % d'avant 2018 reste une estimation de la part vieillesse.
+# de l'assuré, ôtée cette année-là (13,68 % prévus, 12,93 % servis) : de
+# 1984 à 2017, la part vieillesse se lit comme ce taux moins la maladie du
+# salarié du privé (correction n° 18 des JO, notes de la période de 1984).
 # MAJORATION POUR ENFANTS, lue le 23 septembre 2026 dans l'index LEGI
 # — décret n° 90-1215, article 94 (LEGIARTI000047909826, et la version
 # de 1990) : 10 % pour les trois premiers enfants et 5 % par enfant
@@ -863,54 +865,116 @@ liquidation:
       table de 2023 se lit à la génération du clerc.
 cotisation:
   - du: 1937-01-01
-    au: 2008-01-01
+    au: 1984-01-01
     assiette: deplafonnee
     taux_cotisation_retraite: 0.11
     perimetre_taux: agent_seul
-  - du: 2008-01-01
-    au: 2009-01-01
+  - du: 1984-01-01
+    au: 1985-01-01
     assiette: deplafonnee
-    taux_cotisation_retraite: 0.11
+    taux_cotisation_retraite: 0.0967
     perimetre_taux: agent_seul
-  - du: 2009-01-01
+    notes: >-
+      LA PART VIEILLESSE, DE 1984 À 2017, EST LE TAUX DE L'ASSURÉ MOINS LA
+      MALADIE DU SALARIÉ DU PRIVÉ, chacun au 1er janvier (correction n° 18
+      des Journaux officiels). Le 3° du paragraphe 1er de l'article 3 de la
+      loi du 12 juillet 1937 porte vieillesse et maladie ensemble jusqu'au
+      décret de 2018, qui en ôte la maladie. Le taux de l'assuré : décret n°
+      83-515, article 1er, dans la rédaction que lui donne le décret n°
+      84-66 à compter du 1er janvier 1984 (15,17 %, LEGIARTI000006763546) ;
+      décret n°
+      85-1093, article 17 (15,50 %, LEGIARTI000006768804) ; décret n° 86-896
+      (16,20 %, LEGIARTI000006769482) ; décret n° 87-467 (16,80 %,
+      LEGIARTI000006770393), reconduit par le décret n° 88-791 puis par
+      l'article 30 du décret n° 90-1215 (LEGIARTI000006775179) ; décret n°
+      91-613, article 4, 2° (16,65 % en 1991, 15,35 % fin 1996, 10,60 % fin
+      1997, 12,23 % en 2010, 13,23 % en 2011, 13,38 % à 13,63 % de 2014 à
+      2017). La maladie du salarié : décret n° 81-1013, article 1er
+      (LEGIARTI000006762051), puis D. 242-3 : 5,50 %, 5,90 % en juin 1988,
+      6,80 % en juin 1991, 5,50 % fin 1996, 0,75 % fin 1997. De 1992 à
+      2009, 9,85 % ; en 2017, 12,88 %, à 0,05 point des 12,93 % de 2018. Les
+      arrêtés de répartition des ressources de la caisse (68 % en 1984,
+      81,38 % en 2012, 78,34 % en 2013) sont des régularisations après coup
+      de tout le produit, employeur compris, et ne disent pas un taux.
+  - du: 1985-01-01
+    au: 1986-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.0967
+    perimetre_taux: agent_seul
+  - du: 1986-01-01
+    au: 1987-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.1000
+    perimetre_taux: agent_seul
+  - du: 1987-01-01
+    au: 1988-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.1070
+    perimetre_taux: agent_seul
+  - du: 1988-01-01
+    au: 1989-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.1130
+    perimetre_taux: agent_seul
+  - du: 1989-01-01
+    au: 1990-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.1090
+    perimetre_taux: agent_seul
+  - du: 1990-01-01
+    au: 1991-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.1090
+    perimetre_taux: agent_seul
+  - du: 1991-01-01
+    au: 1992-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.1090
+    perimetre_taux: agent_seul
+  - du: 1992-01-01
+    au: 1997-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.0985
+    perimetre_taux: agent_seul
+  - du: 1997-01-01
+    au: 1998-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.0985
+    perimetre_taux: agent_seul
+  - du: 1998-01-01
     au: 2010-01-01
     assiette: deplafonnee
-    taux_cotisation_retraite: 0.1360
+    taux_cotisation_retraite: 0.0985
     perimetre_taux: agent_seul
   - du: 2010-01-01
-    au: 2011-01-01
-    assiette: deplafonnee
-    taux_cotisation_retraite: 0.1360
-    perimetre_taux: agent_seul
-  - du: 2011-01-01
     au: 2012-01-01
     assiette: deplafonnee
-    taux_cotisation_retraite: 0.1360
+    taux_cotisation_retraite: 0.1148
     perimetre_taux: agent_seul
   - du: 2012-01-01
-    au: 2013-01-01
-    assiette: deplafonnee
-    taux_cotisation_retraite: 0.1360
-    perimetre_taux: agent_seul
-  - du: 2013-01-01
     au: 2014-01-01
     assiette: deplafonnee
-    taux_cotisation_retraite: 0.1360
+    taux_cotisation_retraite: 0.1248
     perimetre_taux: agent_seul
   - du: 2014-01-01
     au: 2015-01-01
     assiette: deplafonnee
-    taux_cotisation_retraite: 0.1360
+    taux_cotisation_retraite: 0.1263
     perimetre_taux: agent_seul
   - du: 2015-01-01
+    au: 2016-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.1268
+    perimetre_taux: agent_seul
+  - du: 2016-01-01
     au: 2017-01-01
     assiette: deplafonnee
-    taux_cotisation_retraite: 0.1360
+    taux_cotisation_retraite: 0.1273
     perimetre_taux: agent_seul
   - du: 2017-01-01
     au: 2018-01-01
     assiette: deplafonnee
-    taux_cotisation_retraite: 0.1360
+    taux_cotisation_retraite: 0.1288
     perimetre_taux: agent_seul
   - du: 2018-01-01
     au: 2019-01-01
