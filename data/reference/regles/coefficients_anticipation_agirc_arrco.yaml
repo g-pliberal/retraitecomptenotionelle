@@ -43,8 +43,9 @@ effet: >-
   fige : le moteur, qui lit l'âge d'annulation du régime de base, rend cette table
   ligne pour ligne. Les textes nomment le régime général et le
   régime agricole, dont la caisse lit la durée « tous régimes de base confondus »
-  (circulaire 2020-02-DRJ), comme le moteur. Avant 1955, l'Agirc servait une
-  autre table, par année d'âge, et un ajournement : ceux de la convention d'origine
+  (circulaire 2020-02-DRJ), comme le moteur. Jusqu'au 30 juin 1955, l'Agirc servait une
+  autre table, par année d'âge, et, jusqu'au 30 juin 1956, un ajournement : ceux de la
+  convention d'origine, puis de son avenant du 14 juin 1955
   (fiche coefficients_anticipation_agirc_1947). L'Arrco d'avant 1965 garde ici la table
   des accords, faute du texte de 1961. Jusqu'au 31 mars 1983, l'âge seul abat la
   pension, quelle que soit la durée ; de juillet 1976 à mars 1983, l'Arrco en excepte
@@ -876,14 +877,17 @@ sources:
     officiel du 15 avril 1983), ni ceux qui l'ont prorogé avant 1997 — ni le Medef, qui
     publie celui du 23 décembre 1996, ni le recueil de la caisse, qui commence en 1993, ne
     les donnent —, et le texte d'origine de 1961 ; celui de 1947 est lu, qui ne vaut que
-    jusqu'en 1955 (fiche coefficients_anticipation_agirc_1947). L'accord de 1996 confirme
-    l'âge seul d'avant le 1er avril 1983, sans en écrire la table ; ni elle, de 1955 à
-    1983, ni la table des trimestres manquants dès 1983, que le moteur applique, ne sont
-    lues : le COR (document n° 13 du 28 janvier 2009, p. 15) donne à l'Agirc, de 1955 à
-    1983, les nombres de la table des âges aux années pleines, de 0,43 à 55 ans à 0,96 à
-    64 ans, et à l'Arrco, de 1965 à 1983, ceux de 60 à 64 ans ; les plus anciens textes
-    lus sont l'accord Arrco du 25 avril 1996 pour l'âge (65 ans, 0,43 à 55 ans, à compter
-    de 1999) et les annexes E et V de 2018 pour les trimestres.
+    jusqu'au 30 juin 1955, et son avenant du 14 juin 1955, qui écrit à compter du 1er
+    juillet 1955 les nombres de la table des âges aux années pleines, de 0,43 à 55 ans à
+    0,96 à 64 ans, une ligne par année d'âge (fiche coefficients_anticipation_agirc_1947).
+    L'accord de 1996 confirme l'âge seul d'avant le 1er avril 1983, sans en écrire la
+    table ; ni ce qu'elle devient à l'Agirc après cet avenant et jusqu'en 1983, entre deux
+    anniversaires surtout, où le moteur compte par trimestre, ni la table des trimestres
+    manquants dès 1983, que le moteur applique, ne sont lus : le COR (document n° 13 du
+    28 janvier 2009, p. 15) donne à l'Agirc, de 1955 à 1983, les nombres de l'avenant, et
+    à l'Arrco, de 1965 à 1983, ceux de 60 à 64 ans ; les plus anciens textes lus ensuite
+    sont l'accord Arrco du 25 avril 1996 pour l'âge (65 ans, 0,43 à 55 ans, à compter de
+    1999) et les annexes E et V de 2018 pour les trimestres.
   - >-
     L'Arrco d'avant 1965. Le COR et l'IPP donnent à l'UNIRS, de 1957 à 1965, 0,75 à 60
     ans, 0,80, 0,85, 0,90 et 0,95 à 64 ans, rien avant 60 ans, et un ajournement de 1,05 à

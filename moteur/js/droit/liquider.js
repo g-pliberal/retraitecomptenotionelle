@@ -24,7 +24,7 @@ import * as acquerir from "./acquerir.js";
 import * as categories from "./categories.js";
 import {
   FICHE_DES_COEFFICIENTS_IRCANTEC, ageLegalDeLAssure, dateDEffet, derniereAnnee,
-  periodeDeLiquidation,
+  moisRevolusAu, periodeDeLiquidation,
 } from "./commun.js";
 import { servicesDuCodeDe1948, trimestresDeLaLigneEntre } from "./compter.js";
 import * as coordonner from "./coordonner.js";
@@ -3746,7 +3746,7 @@ export function parentAuTauxPleinDuRegimeGeneral(moteur, carriere, ageLiquidatio
  * Le coefficient d'anticipation de la table des âges : les trimestres qui
  * séparent la liquidation de l'âge du taux plein, arrondis au supérieur, et
  * le plancher au-delà de dix ans. Voir `liquider.coefficient_pour_age`.
- * Avant 1955, l'Agirc en lisait une autre, par année d'âge
+ * Jusqu'au 30 juin 1955, l'Agirc en lisait une autre, par année d'âge
  * (`bareme_anticipation`, `coefficientConvention1947`).
  */
 export function coefficientPourAge(moteur, periode, carriere, ageLiquidation) {
@@ -3761,10 +3761,11 @@ export function coefficientPourAge(moteur, periode, carriere, ageLiquidation) {
 }
 
 /**
- * Le coefficient d'anticipation de l'Agirc d'avant 1955 : la ligne de l'âge
- * révolu, de 0,40 à cinquante-cinq ans à 0,93 à soixante-quatre, 1 dès
- * soixante-cinq, la première ligne avant cinquante-cinq ans (convention du
- * 14 mars 1947, annexe I, article 6). Voir `liquider.coefficient_convention_1947`.
+ * Le coefficient d'anticipation de l'Agirc d'avant le 1er juillet 1955 : la
+ * ligne de l'âge révolu, de 0,40 à cinquante-cinq ans à 0,93 à
+ * soixante-quatre, 1 dès soixante-cinq, la première ligne avant cinquante-cinq
+ * ans (convention du 14 mars 1947, annexe I, article 6). Voir
+ * `liquider.coefficient_convention_1947`.
  */
 export function coefficientConvention1947(ageLiquidation) {
   const age = Math.floor(ageLiquidation + 1e-9);
@@ -4156,6 +4157,14 @@ export function surcotePoints(moteur, periode, carriere, trimestres, requis, age
   if (periode.surcote_age_maximum !== null && periode.surcote_age_maximum !== undefined) {
     fin = Math.min(fin, periode.surcote_age_maximum);
   }
+  if (periode.surcote_a_l_age_atteint_le) {
+    // « Des coefficients correspondant à l'âge atteint par eux au 30 juin
+    // 1956 » (Agirc, avenant du 14 juin 1955, article 1er) : qui liquide
+    // après ce jour garde la majoration de l'âge qu'il avait alors.
+    fin = Math.min(
+      fin, moisRevolusAu(carriere, periode.surcote_a_l_age_atteint_le) / MOIS_PAR_AN,
+    );
+  }
   if (periode.age_table) {
     // La borne que le règlement écrit par génération (la CAVP).
     const borne = moteur.agesRegimes.ageSurcoteMaximum(periode.age_table, carriere.generation);
@@ -4422,8 +4431,9 @@ export const COEFFICIENT_ANTICIPATION_PLANCHER = 0.43;
 
 /**
  * La table d'anticipation de l'article 6 de l'annexe I de la convention du
- * 14 mars 1947, une ligne par année d'âge, que l'Agirc a servie jusqu'en 1955.
- * Son ajournement est la majoration par âge seul de la période. Voir
+ * 14 mars 1947, une ligne par année d'âge, que l'Agirc a servie jusqu'au
+ * 30 juin 1955. Son ajournement est la majoration par âge seul de la période,
+ * que l'avenant du 14 juin 1955 garde jusqu'au 30 juin 1956. Voir
  * `liquider._COEFFICIENTS_CONVENTION_1947`.
  */
 export const COEFFICIENTS_CONVENTION_1947 = new Map([

@@ -1,0 +1,49 @@
+date: "2026-12-01"
+session: "action 191, correction n° 4 tirée des fac-similés du Journal officiel : à l'Agirc, l'ajournement jusqu'au 30 juin 1956 et la table de l'avenant dès le 1er juillet 1955"
+consulte: >-
+  Le fac-similé du Journal officiel du 12 avril 1956, pages 3552 à 3554 : l'arrêté du
+  28 mars 1956 (JORFTEXT000000804488) et les trois avenants qu'il étend à la convention
+  collective nationale de retraites et de prévoyance des cadres du 14 mars 1947 ; celui du
+  14 juin 1955 lu en entier, sa table et son article 3 relus à l'image de la page, ceux du
+  8 juillet et du 27 septembre 1955 parcourus. Le fac-similé du Journal officiel du
+  28 janvier 1955, page 1050 : l'arrêté du 13 janvier 1955 (JORFTEXT000000283499) et
+  l'avenant du 23 juin 1954. L'index JORF du dépôt, arrêté au 30 novembre 2026 : les
+  arrêtés qui étendent un avenant à cette convention de 1955 à 1957. La lecture de
+  l'audit des fac-similés qui fonde la correction. Ni Légifrance ni la caisse.
+trouve: >-
+  L'avenant du 14 juin 1955 récrit l'article 6 de l'annexe I (article 1er) : une ligne
+  par année d'âge, de 0,43 à cinquante-cinq ans à 0,96 à soixante-quatre, puis 1,05 à
+  soixante-six ans, 1,10, 1,15, 1,20, et 1,25 à soixante-dix ans « Et au delà ». Son
+  article 3 le date : « Les dispositions de l'article 1er prendront effet au 1er juillet
+  1955 ; les allocations de retraites déjà liquidées à cette date donneront lieu à
+  revision à compter de la date dont il s'agit. » L'ajournement finit un an plus tard :
+  « Les coefficients d'ajournement visés à l'alinéa précédent cesseront de recevoir
+  application à compter du 1er juillet 1956 », les intéressés « âgés de plus de
+  soixante-cinq ans au 30 juin 1956 » gardant les coefficients de leur liquidation ou,
+  s'ils ne l'ont pas demandée, ceux « correspondant à l'âge atteint par eux au 30 juin
+  1956 ». Les avenants du 23 juin 1954, du 8 juillet et du 27 septembre 1955 ne touchent
+  pas cet article. Le modèle datait du 1er janvier 1955 la table des accords et la fin de
+  l'ajournement, par supposition. Il coupe désormais les périodes de l'Agirc au 1er juillet
+  1955 et au 1er juillet 1956 ; la fiche coefficients_anticipation_agirc_1947 gagne la
+  version de l'avenant, lue, et sa version supposée devient lue, au 1er juillet 1956 ; un
+  paramètre de plus, surcote_a_l_age_atteint_le, porte la règle transitoire. À
+  soixante-sept ans, 1 000 points liquidés au 1er avril 1955 en donnent 1 100, et non
+  plus 1 000. Aucun des 935 témoins de simulation ni des 86 rendus de page ne bouge : le
+  plus ancien témoin est né en 1905. Un renvoi de plus cite son texte.
+reste: >-
+  L'avenant qu'étend l'arrêté du 31 octobre 1956 (JORFTEXT000000480083, Journal officiel
+  du 4 décembre 1956), dont le projet n'a pas le fac-similé : touche-t-il l'article 6 de
+  l'annexe I ? Les deux délibérations qu'étendent les arrêtés du 18 août 1955
+  (JORFTEXT000000283774 et JORFTEXT000000834598, Journal officiel du 1er septembre 1955),
+  de même sans fac-similé. Les avenants d'avant 1954, et les décisions de la commission paritaire de
+  l'article 15, que le Journal officiel ne publie pas : la pratique de la caisse n'est
+  connue que par le texte étendu. Trois écarts lus et laissés, que la fiche déclare : la
+  revision, au 1er juillet 1955, des allocations déjà liquidées ; la table écrite par
+  année d'âge, que le modèle sert au trimestre dès le 1er juillet 1955 (0,91 à
+  soixante-deux ans et neuf mois, où l'avenant lu à l'âge révolu donne 0,88) ; la date
+  d'effet au premier jour du trimestre civil qui suit la demande. Non modélisés non
+  plus : la suspension de l'allocation à la reprise d'un emploi, son cumul avec un
+  salaire, borné avant soixante-dix ans à « 75 p. 100 de la rémunération moyenne des
+  trois dernières années d'activité », et l'inapte de l'article 8 bis. Les coefficients
+  de l'Unirs avant 1965, question déjà ouverte à la fiche
+  coefficients_anticipation_agirc_arrco.

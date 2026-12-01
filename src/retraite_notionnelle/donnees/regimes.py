@@ -902,6 +902,14 @@ class PeriodeRegime:
     #: bornes sont celles du texte lu, non celles de la période. ``None`` : la
     #: pension prend effet le premier du mois (``droit/departs.py``).
     effet_au_trimestre_civil: tuple[str, str | None] | None = None
+    #: L'AJOURNEMENT FIGÉ À UN JOUR : ``par_age_seul`` ne compte pas au-delà de
+    #: l'âge que l'assuré avait atteint ce jour (AAAA-MM-JJ), quand il liquide
+    #: après. L'Agirc cesse d'appliquer ses coefficients d'ajournement « à
+    #: compter du 1er juillet 1956 », et garde à qui avait plus de
+    #: soixante-cinq ans au 30 juin 1956 ceux « correspondant à l'âge atteint »
+    #: ce jour-là (avenant du 14 juin 1955, article 1er). ``None`` : l'âge de
+    #: la liquidation.
+    surcote_a_l_age_atteint_le: str | None = None
     #: LES TAUX PROPRES DES NON-SALARIÉS : ce que paie au régime général un
     #: assuré SANS EMPLOYEUR — l'artisan, le commerçant depuis 2018, le libéral
     #: non réglementé depuis 2019 —, à qui le droit fixe son barème (D. 633-3) :
@@ -2589,12 +2597,26 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
     "effet_au_trimestre_civil": lambda p, lieu: _effet_au_trimestre_civil(
         p.get("effet_au_trimestre_civil"),
         lieu),
+    "surcote_a_l_age_atteint_le": lambda p, lieu: _jour_du_champ(
+        p.get("surcote_a_l_age_atteint_le"), "surcote_a_l_age_atteint_le", lieu),
 }
 
 
 def _jour_ecrit(valeur) -> str:
     """Un jour du fichier, que le YAML lit en date, en AAAA-MM-JJ."""
     return valeur.isoformat() if hasattr(valeur, "isoformat") else str(valeur)
+
+
+def _jour_du_champ(valeur, champ: str, lieu: str) -> str | None:
+    """Le jour qu'un champ d'une ligne écrit, en AAAA-MM-JJ ; ``None`` sans
+    lui. Tout autre chose qu'un jour est refusé."""
+    if valeur is None:
+        return None
+    jour = _jour_ecrit(valeur)
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", jour):
+        raise ValueError(f"{lieu} : `{champ}` porte {jour!r}, qui n'est pas une date "
+                         "AAAA-MM-JJ")
+    return jour
 
 
 def _lire_ligne(bloc: str, ecrite: dict, lieu: str) -> dict:
