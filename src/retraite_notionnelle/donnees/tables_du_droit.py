@@ -815,7 +815,7 @@ class FichesDatees:
             "age_legal_par_generation", "carriere_longue_sauvegarde_de_2023",
             "taux_plein_carriere_longue", "points_agricoles_au_revenu_cadastral",
             "age_annulation_decote", "duree_requise_par_generation", "carriere_longue",
-            "surcote_regime_general", "trimestres_au_revenu")
+            "surcote_regime_general", "trimestres_au_revenu", "un_statut_par_annee")
 
     def __init__(self, racine: Path) -> None:
         self._fiches: dict[str, dict] = {}

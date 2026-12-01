@@ -244,7 +244,7 @@ export class AnneeCarriere {
     //: faux pour l'activité principale, et sur un relevé, qui ne le dit pas.
     //: Voir carriere.py.
     cumulee = false,
-    //: L'ACTIVITÉ ACCESSOIRE DE L'AGENT D'UN RÉGIME SPÉCIAL, de 1981 à 2014 :
+    //: L'ACTIVITÉ ACCESSOIRE DE L'AGENT D'UN RÉGIME SPÉCIAL, de 1951 à 2014 :
     //: elle n'ouvre aucun droit au régime général (D. 171-4, rédaction du
     //: 21 décembre 1985). Seul le scénario 1 la marque, sur sa propre copie de
     //: la carrière (`coordonner.retablir`). Voir carriere.py.

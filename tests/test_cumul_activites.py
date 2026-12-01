@@ -291,6 +291,75 @@ def test_hors_de_r_711_1_l_activite_cumulee_ouvre_le_regime_general(accessoires,
     assert "× 20/" in detail
 
 
+# -- depuis le 1er octobre 1950 (correction n° 12 des Journaux officiels) -------
+#
+# Le décret n° 50-1080 du 17 août 1950 (JO du 2 septembre 1950, p. 9496, relu
+# au fac-similé), article 3 : les travailleurs des branches de l'article 61 du
+# décret n° 46-1378 « qui bénéficient pour tout ou partie des risques d'un
+# régime spécial d'assurances sociales sont, lorsqu'ils exercent
+# simultanément et à titre accessoire une activité salariée ou assimilée
+# relevant du régime général des assurances sociales, dispensés, au titre de
+# cette activité, de la contribution ouvrière [...]. Ils n'ont droit qu'aux
+# prestations d'assurances sociales prévues par le régime auquel ils sont
+# affiliés au titre de leur activité principale » ; « à compter du premier
+# jour du mois suivant sa publication » (article 8) : le 1er octobre 1950. Le
+# décret n° 80-475 a repris la règle en 1980, il ne l'a pas créée. Le moteur
+# compte par année : 1950, à neuf mois sur douze au régime général, lui
+# reste ; la dispense part de 1951. L'article 61 vise, au 1°, l'État « pour
+# [son] personnel relevant de la loi du 14 avril 1924 », celle des pensions
+# civiles ET militaires : jusqu'au 20 décembre 1985, où R. 711-1 le remplace
+# sans le nommer, le militaire en est, et 1985 se compte à l'année entière.
+# Cas posés à la main : né le 15 janvier 1925, entré à 22 ans, parti à 60 ;
+# salarié du privé EN PLUS, à 0,3 fois le salaire moyen, de 45 à 50 ans
+# (1970 à 1974), la seule année 1950 (de 25 à 26 ans) ou la seule 1951.
+
+_ACCESSOIRE_1925 = {**_ACCESSOIRE, "naissance": "1925-01-15", "liquidation": "60"}
+_ANCIEN = {"1970": {"metier2_debut": "45", "metier2_fin": "50"},
+           "1950": {"metier2_debut": "25", "metier2_fin": "26"},
+           "1951": {"metier2_debut": "26", "metier2_fin": "27"}}
+
+
+@pytest.fixture(scope="module")
+def accessoires_anciens() -> dict[str, dict]:
+    statuts = [*_ORGANISATIONS_SPECIALES, "militaire"]
+    cas = [{"cle": f"{statut}/seul",
+            "requete": {**{c: v for c, v in _ACCESSOIRE_1925.items()
+                           if not c.startswith("metier2")}, "statut": statut}}
+           for statut in statuts]
+    cas += [{"cle": f"{statut}/{quand}",
+             "requete": {**_ACCESSOIRE_1925, **dates, "statut": statut}}
+            for statut in statuts for quand, dates in _ANCIEN.items()]
+    servis, refus = servi_et_fige(cas)
+    assert refus == {}, refus
+    return {cle: servi["actuel"] for cle, servi in servis.items()}
+
+
+@pytest.mark.parametrize("statut", [*_ORGANISATIONS_SPECIALES, "militaire"])
+@pytest.mark.parametrize("quand", ["1970", "1951"])
+def test_depuis_octobre_1950_l_activite_accessoire_n_ouvre_rien_au_regime_general(
+        accessoires_anciens, statut, quand):
+    """De 1970 à 1974, ou la seule année 1951, l'agent d'une branche de
+    l'article 61 — le militaire compris — n'a droit qu'aux prestations de son
+    régime : le régime général ne sert rien, et ses autres pensions ne
+    bougent pas."""
+    seul = accessoires_anciens[f"{statut}/seul"]
+    accessoire = accessoires_anciens[f"{statut}/{quand}"]
+    assert "regime_general" not in _pensions(accessoire)
+    principal = {regime: p["montant"] for regime, p in _pensions(seul).items()}
+    assert {regime: _pensions(accessoire)[regime]["montant"] for regime in principal} == (
+        pytest.approx(principal, rel=1e-12))
+
+
+@pytest.mark.parametrize("statut", [*_ORGANISATIONS_SPECIALES, "militaire"])
+def test_l_annee_1950_garde_ses_droits_au_regime_general(accessoires_anciens, statut):
+    """La dispense court du 1er octobre 1950 : l'année 1950, dont neuf mois
+    précèdent le décret, garde ses quatre trimestres au régime général
+    (0,3 fois le salaire moyen dépasse les 600 heures de SMIC de quatre
+    trimestres)."""
+    detail = _pensions(accessoires_anciens[f"{statut}/1950"])["regime_general"]["detail"]
+    assert "× 4/" in detail
+
+
 @pytest.mark.parametrize("metiers, motif", [
     ([Metier(affiliation="artisan", age_debut=22.0, cumul=True)],
      "ne peut pas commencer"),

@@ -24,32 +24,118 @@ lit:
 ecrit:
 - >-
   la carrière que le scénario 1 liquide (`coordonner.retablir`) : l'activité accessoire
-  de l'agent d'un régime de R. 711-1, de 1981 à 2014, n'y valide aucun trimestre et ne va
+  de l'agent d'un régime spécial, de 1951 à 2014, n'y valide aucun trimestre et ne va
   plus au régime général (`regimes_de`) ; ses autres régimes la reçoivent
 dates_qui_decident:
 - revenu.annee
 versions:
-- id: avant_le_1er_juillet_1980
+- id: avant_le_1er_octobre_1950
   statut: supposee
   hypothese: >-
-    la règle d'avant le décret n° 80-475 n'est pas lue : l'index JORF n'en porte que le
-    résumé, « A COMPTER DU 01-07-1980,LES TRAVAILLEURS AYANT EXERCE SIMULTANEMENT UNE
-    ACTIVITE RELEVANT D'UN REGIME SPECIAL,ET,A TITRE ACCESSOIRE OU REDUIT, UNE
-    ACTIVITE RELEVANT DU REGIME GENERAL,SONT DISPENSES DE LA COTISATION OUVRIERE
-    D'ASSURANCE VIEILLESSE DU REGIME GENERAL. EN CONTREPARTIE,ILS N'ONT PAS DROIT AUX
-    PRESTATIONS DE CE REGIME » ; le texte est au fac-similé du JO du 29 juin 1980. Le
-    modèle laisse à l'activité cumulée ses droits au régime général, jusqu'à l'année
-    1980 entière
-  fiabilite: faible
+    avant le décret n° 50-1080, aucun texte lu ne dispense l'activité accessoire de
+    l'agent d'un régime spécial : le modèle lui laisse ses droits au régime général,
+    jusqu'à l'année 1950 entière, dont neuf mois précèdent le décret
+  fiabilite: moyenne
   textes:
-  - {id: JORFTEXT000000696623, article: "décret n° 80-475 du 27 juin 1980, résumé de l'index JORF", en_vigueur: 1980-07-01, publie_le: 1980-06-29}
+  - {id: JORFTEXT000000489028, article: "décret n° 50-1080 du 17 août 1950, article 8 (fac-similé du JO du 2 septembre 1950, p. 9496)", en_vigueur: 1950-10-01, publie_le: 1950-09-02, lu_le: 2026-12-01}
   bornes:
-    revenu.annee: [null, 1981-01-01]
+    revenu.annee: [null, 1951-01-01]
   contenu:
     droit: >-
       chaque activité cumulée valide à son régime, le régime général compris, quatre
       trimestres au plus par année civile tous régimes confondus
   exemples: aucun trouvé
+  exemples_cherches: >-
+    le 1er décembre 2026, dans les exemples officiels du dépôt
+    (tests/temoins/exemples_officiels.yaml) et les exposés de la Cnav que la fiche
+    cite : aucun n'y chiffre l'activité accessoire de l'agent d'un régime spécial
+- id: dispense_du_decret_de_1950
+  statut: lue
+  textes:
+  - id: JORFTEXT000000489028
+    article: décret n° 50-1080 du 17 août 1950, articles 1er, 3 et 8
+    en_vigueur: 1950-10-01
+    publie_le: 1950-09-02
+    citation: >-
+      relu au fac-similé du JO du 2 septembre 1950, p. 9496 : « Les dispositions du
+      présent décret sont applicables aux travailleurs des branches d'activité ou
+      entreprises visées à l'article 61 du décret du 8 juin 1946 ou relevant de
+      l'article 65 dudit décret, bénéficiaires d'une organisation spéciale pour tout ou
+      partie des législations de sécurité sociale, lorsqu'ils exercent simultanément et
+      à titre accessoire une activité salariée ou assimilée relevant du régime général
+      de la sécurité sociale » (article 1er) ; « Les travailleurs visés à l'article 1er
+      ci-dessus qui bénéficient pour tout ou partie des risques d'un régime spécial
+      d'assurances sociales sont, lorsqu'ils exercent simultanément et à titre
+      accessoire une activité salariée ou assimilée relevant du régime général des
+      assurances sociales, dispensés, au titre de cette activité, de la contribution
+      ouvrière d'assurances sociales prévue à l'article 32 de l'ordonnance du 4 octobre
+      1945. Ils n'ont droit qu'aux prestations d'assurances sociales prévues par le
+      régime auquel ils sont affiliés au titre de leur activité principale » (article
+      3) ; le décret prend effet « à compter du premier jour du mois suivant sa
+      publication » (article 8)
+  - id: LEGIARTI000006761348
+    article: décret n° 46-1378 du 8 juin 1946, article 61
+    en_vigueur: 1946-06-09
+    citation: >-
+      « Restent soumis à une organisation spéciale de sécurité sociale, s'ils jouissent
+      déjà d'un régime spécial au titre de l'une ou de plusieurs des législations de
+      sécurité sociale : 1° Les administrations, services, offices, établissements
+      publics de l'Etat, pour leur personnel relevant de la loi du 14 avril 1924, de la
+      loi du 29 juin 1927 ou de la loi du 21 mars 1928, et pour leur personnel
+      auxiliaire et contractuel […] ; 2° Les départements et communes ; 3° Les
+      établissements publics départementaux et communaux n'ayant pas le caractère
+      industriel ou commercial ; 4° […] marins […] ; 5° Les entreprises minières […] ;
+      6° La Société nationale des chemins de fer français ; 7° Les chemins de fer
+      d'intérêt général secondaire et d'intérêt local et les tramways ; 8° Les
+      exploitations de production, de transport et de distribution d'énergie électrique
+      et de gaz ; 9° La Compagnie générale des eaux ; 10° La Banque de France ; 11°
+      L'Opéra, l'Opéra-Comique et la Comédie-Française. » (jusqu'au 20 décembre 1985)
+  nee_de: JORFTEXT000000489028
+  bornes:
+    revenu.annee: [1951-01-01, 1981-01-01]
+  contenu:
+    droit: >-
+      l'activité salariée ou assimilée relevant du régime général que l'agent d'une
+      branche de l'article 61 exerce en plus de son activité principale ne lui ouvre
+      rien au régime général, ni trimestre ni salaire au compte
+    conditions: >-
+      années entières de 1951 à 1980 : la dispense court du 1er octobre 1950 ; le décret
+      n° 80-475 remplace l'article 3 au 1er juillet 1980 sans interrompre la règle ;
+      l'activité principale est la ligne en tête de l'année, exercée, et routée à un
+      régime des branches de l'article 61 (`REGIMES_DES_ORGANISATIONS_SPECIALES`) ; le
+      militaire en est : la loi du 14 avril 1924 que nomme le 1° est celle des pensions
+      civiles et militaires
+    parametres:
+      militaire: true
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 1er décembre 2026, dans les exemples officiels du dépôt
+    (tests/temoins/exemples_officiels.yaml) et les exposés de la Cnav que la fiche
+    cite : aucun n'y chiffre l'activité accessoire de l'agent d'un régime spécial
+- id: dispense_du_decret_de_1980
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000696623, article: "décret n° 80-475 du 27 juin 1980, résumé de l'index JORF", en_vigueur: 1980-07-01, publie_le: 1980-06-29, lu_le: 2026-12-01}
+  - {id: LEGIARTI000006761348, article: "décret n° 46-1378 du 8 juin 1946, article 61, jusqu'au 20 décembre 1985", en_vigueur: 1946-06-09, lu_le: 2026-12-01}
+  nee_de: JORFTEXT000000696623
+  bornes:
+    revenu.annee: [1981-01-01, 1986-01-01]
+  contenu:
+    droit: >-
+      la dispense du décret n° 50-1080 continue : le décret n° 80-475 remplace son
+      article 3 au 1er juillet 1980 ; « EN CONTREPARTIE,ILS N'ONT PAS DROIT AUX
+      PRESTATIONS DE CE REGIME » (résumé de l'index JORF)
+    conditions: >-
+      années entières de 1981 à 1985 ; les branches sont celles de l'article 61 du
+      décret n° 46-1378, en vigueur jusqu'au 20 décembre 1985, le militaire compris ;
+      1985, à onze mois et vingt jours sur douze sous l'article 61, se compte entière
+    parametres:
+      militaire: true
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 1er décembre 2026, dans les exemples officiels du dépôt
+    (tests/temoins/exemples_officiels.yaml) et les exposés de la Cnav que la fiche
+    cite : aucun n'y chiffre l'activité accessoire de l'agent d'un régime spécial
 - id: dispense_de_l_activite_accessoire
   statut: lue
   textes:
@@ -91,11 +177,11 @@ versions:
       local et les tramways ; 8°) les exploitations de production, de transport et de
       distribution d'énergie électrique et de gaz ; 9°) la Banque de France ; 10°) le
       Théâtre national de l'Opéra de Paris et la Comédie Française. »
-  - {id: LEGIARTI000006752039, article: "R. 711-1 CSS, rédaction de 1985, qui nomme aussi au 9° la compagnie générale des eaux", en_vigueur: 1985-12-21}
-  - {id: JORFTEXT000000696623, article: "décret n° 80-475 du 27 juin 1980, résumé de l'index JORF", en_vigueur: 1980-07-01, publie_le: 1980-06-29}
-  nee_de: JORFTEXT000000696623
+  - {id: LEGIARTI000006752039, article: "R. 711-1 CSS, rédaction de 1985, qui nomme aussi au 9° la compagnie générale des eaux", en_vigueur: 1985-12-21, lu_le: 2026-12-01}
+  - {id: JORFTEXT000000696623, article: "décret n° 80-475 du 27 juin 1980, résumé de l'index JORF", en_vigueur: 1980-07-01, publie_le: 1980-06-29, lu_le: 2026-12-01}
+  nee_de: LEGIARTI000006735483
   bornes:
-    revenu.annee: [1981-01-01, 2015-01-01]
+    revenu.annee: [1986-01-01, 2015-01-01]
   contenu:
     droit: >-
       l'activité salariée ou assimilée relevant du régime général que l'agent d'un régime
@@ -108,10 +194,11 @@ versions:
       24 octobre 2025) ; « le compte individuel des intéressés ne doit présenter aucun
       report de salaire » (lettre Cnav du 25 janvier 1988)
     conditions: >-
-      années entières de 1981 à 2014 : la dispense court du 1er juillet 1980 (résumé du
-      décret n° 80-475) aux rémunérations versées avant le 19 juillet 2015 ; l'activité
-      principale est la ligne en tête de l'année, exercée, et routée à un régime de
-      R. 711-1 ; le militaire, que le 1° ne nomme pas, n'y est pas rangé
+      années entières de 1986 à 2014 : la dispense, née du décret n° 50-1080 au 1er
+      octobre 1950 et reprise au 1er juillet 1980 (résumé du décret n° 80-475), court
+      aux rémunérations versées avant le 19 juillet 2015 ; l'activité principale est la
+      ligne en tête de l'année, exercée, et routée à un régime de R. 711-1 ; le
+      militaire, que le 1° de R. 711-1 ne nomme pas, n'y est pas rangé
     ce_qui_est_lu: >-
       de 1986 à 2014, la règle est lue au texte : D. 171-2 et D. 171-4, dans leurs
       rédactions en vigueur du 21 décembre 1985 au 18 juillet 2015. De 1981 à 1985, elle
@@ -120,15 +207,19 @@ versions:
       SIMULTANEMENT UNE ACTIVITE RELEVANT D'UN REGIME SPECIAL,ET,A TITRE ACCESSOIRE OU
       REDUIT, UNE ACTIVITE RELEVANT DU REGIME GENERAL,SONT DISPENSES DE LA COTISATION
       OUVRIERE D'ASSURANCE VIEILLESSE DU REGIME GENERAL. EN CONTREPARTIE,ILS N'ONT PAS
-      DROIT AUX PRESTATIONS DE CE REGIME. » Ce champ ne renvoie ni à R. 711-1 ni à
-      l'article 61 du décret n° 46-1378 qui le précédait, et dit « OU REDUIT » : NON LU,
-      que la règle de ces cinq années vise les seuls régimes de R. 711-1, n'y compte que
-      l'activité accessoire, et en laisse le militaire. Le texte du décret est au
+      DROIT AUX PRESTATIONS DE CE REGIME. » Ces cinq années sont à la version
+      `dispense_du_decret_de_1980` : le décret n° 50-1080, relu au fac-similé, dit la
+      règle que le décret n° 80-475 reprend, pour les branches de l'article 61 du décret
+      n° 46-1378, le militaire compris ; « OU REDUIT » reste NON LU. Le texte du décret est au
       fac-similé du JO du 29 juin 1980, à lire (question 31 posée au propriétaire par la
       session d'orchestration, le 6 novembre 2026 ; la file des fac-similés,
       `docs/feuille_de_route/138/2026-11-05-la-file-des-fac-similes.md`, ne le porte pas
       encore)
   exemples: aucun trouvé
+  exemples_cherches: >-
+    le 1er décembre 2026, dans les exemples officiels du dépôt
+    (tests/temoins/exemples_officiels.yaml) et les exposés de la Cnav que la fiche
+    cite : aucun n'y chiffre l'activité accessoire de l'agent d'un régime spécial
 - id: affiliation_simultanee_depuis_2015
   statut: lue
   textes:
@@ -146,7 +237,7 @@ versions:
       travailleurs mentionnés à l'article D. 171-2 sont affiliés, cotisent et bénéficient
       des prestations simultanément auprès de chacun des régimes de sécurité sociale dont
       relèvent leurs activités. »
-  - {id: LEGIARTI000030910632, article: "D. 171-4 CSS, qui ne règle plus que les prestations en nature de l'assurance maladie et maternité", en_vigueur: 2015-07-19}
+  - {id: LEGIARTI000030910632, article: "D. 171-4 CSS, qui ne règle plus que les prestations en nature de l'assurance maladie et maternité", en_vigueur: 2015-07-19, lu_le: 2026-12-01}
   - id: JORFTEXT000030906593
     article: décret n° 2015-877 du 16 juillet 2015, notice
     en_vigueur: 2015-07-19
@@ -170,6 +261,10 @@ versions:
       l'année 2015 entière ; ses rémunérations versées avant le 19 juillet n'ouvraient
       pourtant rien (approximation déclarée)
   exemples: aucun trouvé
+  exemples_cherches: >-
+    le 1er décembre 2026, dans les exemples officiels du dépôt
+    (tests/temoins/exemples_officiels.yaml) et les exposés de la Cnav que la fiche
+    cite : aucun n'y chiffre l'activité accessoire de l'agent d'un régime spécial
 effet: >-
   DEPUIS LE 22 SEPTEMBRE 2026, DEUX ACTIVITÉS À LA FOIS se décrivent, dans les deux
   moteurs : chacune verse à son régime, sur son revenu, et les régimes distincts
@@ -181,7 +276,12 @@ effet: >-
   de métier principal relève d'un seul régime, celui qui en occupe le plus de mois
   ; limites.md le mesure. DEPUIS LE 6 NOVEMBRE 2026, l'activité accessoire de l'agent
   d'un régime de R. 711-1 ne valide plus, de 1981 à 2014, ni trimestre ni salaire au
-  régime général (D. 171-2 et D. 171-4, rédactions de 1985) : le fonctionnaire de l'État
+  régime général (D. 171-2 et D. 171-4, rédactions de 1985), et DEPUIS LE 1er DÉCEMBRE
+  2026 dès 1951, le militaire compris jusqu'en 1985 (décret n° 50-1080 ; correction
+  n° 12 des Journaux officiels : le cheminot né le 15 janvier 1925, parti à 60 ans,
+  salarié du privé en plus de 1970 à 1974 à 0,3 fois le salaire moyen, ne reçoit plus
+  du régime général les 577,28 € par an que le modèle lui servait sur vingt
+  trimestres, 282,30 € portés au minimum contributif : 13 439,28 € à 12 862,00 €) : le fonctionnaire de l'État
   né le 15 janvier 1960, parti à 62 ans, salarié du privé en plus de 2000 à 2004 à 0,3
   fois le salaire moyen, perd la pension du régime général de 553,56 € par an
   (31 936,65 € à 31 383,09 €), que le modèle lui servait sur vingt trimestres ; de même
@@ -409,14 +509,14 @@ approximations:
     (action 138, classement du 9 octobre)
 - ecart: >-
     L'activité accessoire de l'agent d'un régime spécial suit D. 171-4 par ANNÉES
-    ENTIÈRES, de 1981 à 2014 : l'année 1980, dont la dispense ne court que du
-    1er juillet (résumé du décret n° 80-475), et l'année 2015, dont seules les
+    ENTIÈRES, de 1951 à 2014 : l'année 1950, dont la dispense ne court que du
+    1er octobre (décret n° 50-1080, article 8), et l'année 2015, dont seules les
     rémunérations versées à compter du 19 juillet ouvrent des droits (circulaire Cnav
     2016/15), gardent toutes deux leurs droits au régime général ; la ligne ne dit pas
-    ses mois, et le modèle ne la coupe pas. Avant le 1er juillet 1980, la règle n'est pas
-    lue (fac-similé du JO du 29 juin 1980) : le modèle laisse les droits.
+    ses mois, et le modèle ne la coupe pas. Le militaire suit l'article 61 du décret n°
+    46-1378 jusqu'à l'année 1985 entière, quand R. 711-1 le remplace le 21 décembre.
   effet: >-
-    au plus six mois de l'activité accessoire, deux années : sur le cas du test, salarié
+    au plus trois mois de l'activité accessoire en 1950, six en 2015 : sur le cas du test, salarié
     du privé à 0,3 fois le salaire moyen toute l'année 2015, le régime général sert
     128,29 € par an sur quatre trimestres, dont les rémunérations de janvier à juin
     n'ouvraient rien. À droit exact, si les rémunérations de janvier à juin sont versées
@@ -456,8 +556,8 @@ approximations:
     pourtant, à sa rédaction en vigueur, « f. de la compagnie générale des eaux »,
     fermée en 1991.
   effet: >-
-    pour le militaire, l'agent de la RATP… qui déclare une activité salariée cumulée de
-    1981 à 2014, le modèle sert le régime général, que la seconde lecture lui ôte : sur le
+    pour le militaire de 1986 à 2014, l'agent de la RATP… de 1951 à 2014, qui déclare une
+    activité salariée cumulée, le modèle sert le régime général, que la seconde lecture lui ôte : sur le
     cas du test, 606,65 € par an au militaire non officier (vingt trimestres). L'agent de
     la RATP du même cas (né le 15 janvier 1960, entré en 1982, parti à 62 ans, salarié
     du privé en plus de 2000 à 2004 à 0,3 fois le salaire moyen) reçoit du régime
@@ -524,7 +624,7 @@ code:
     que l'assuré déclare cumulée (`Metier`, son champ `cumul`), sur ses propres mois,
     marquée `cumulee`. `coordonner.ecarter_les_accessoires`, au bout de
     `coordonner.retablir`, ôte au régime général l'activité accessoire de l'agent d'un
-    régime de R. 711-1, de 1981 à 2014 (`accessoire_d_un_regime_special`, que
+    régime spécial, de 1951 à 2014, le militaire jusqu'en 1985 (`accessoire_d_un_regime_special`, que
     `coordonner.regimes_de` lit).
     `DonneesMacro.trimestres_valides` valide les trimestres d'une ligne sur son revenu,
     un par seuil de deux cents heures de SMIC depuis 1972, de cent cinquante depuis 2014
@@ -541,10 +641,11 @@ code:
     FICHE_DES_TRIMESTRES_AU_REVENU, Carriere.trimestresParAnnee,
     Carriere.trimestresCumules, Carriere.trimestresEcoules ; moteur/js/macro.js :
     DonneesMacro.trimestresValides, DonneesMacro.seuilDUnTrimestre ;
-    moteur/js/droit/coordonner.js : ecarterLesAccessoires, regimesDe
+    moteur/js/droit/coordonner.js : ecarterLesAccessoires, regimesDe,
+    militaireDeLaDispense, FICHE_DE_L_ACTIVITE_ACCESSOIRE
   parametres: >-
-    macro/smic_horaire.csv : smic_horaire ; legislation/validation_trimestres.csv :
-    heures
+    contenu.parametres de chaque version : militaire ; macro/smic_horaire.csv :
+    smic_horaire ; legislation/validation_trimestres.csv : heures
   tests:
   - tests/test_cumul_activites.py
   - >-

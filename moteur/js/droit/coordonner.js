@@ -103,12 +103,31 @@ export const REGIMES_DES_ORGANISATIONS_SPECIALES = new Set([
   "opera_de_paris", "comedie_francaise",
 ]);
 /**
- * Les années entières de la dispense : du 1er juillet 1980 (décret n° 80-475)
- * aux rémunérations versées avant le 19 juillet 2015 (décret n° 2015-877,
- * circulaire Cnav 2016/15). Les deux années coupées gardent leur droit.
+ * Les années entières de la dispense : du 1er octobre 1950 (décret n° 50-1080
+ * du 17 août 1950, articles 3 et 8, JO du 2 septembre 1950, p. 9496 ; repris
+ * par le décret n° 80-475, puis D. 171-4) aux rémunérations versées avant le
+ * 19 juillet 2015 (décret n° 2015-877, circulaire Cnav 2016/15). Les deux
+ * années coupées gardent leur droit : 1950, dont neuf mois précèdent le
+ * décret, et 2015 (correction n° 12 des Journaux officiels).
  */
-export const ACCESSOIRE_SANS_DROIT_DEPUIS = 1981;
+export const ACCESSOIRE_SANS_DROIT_DEPUIS = 1951;
 export const ACCESSOIRE_SANS_DROIT_JUSQU = 2014;
+/**
+ * La fiche dont la version de l'année dit si le MILITAIRE est de la dispense
+ * (`parametres.militaire`) : l'article 61 du décret n° 46-1378, que le décret
+ * de 1950 vise, nomme au 1° l'État « pour [son] personnel relevant de la loi
+ * du 14 avril 1924 », celle des pensions civiles et militaires, jusqu'au 20
+ * décembre 1985 ; R. 711-1, qui le remplace le 21 décembre 1985, ne nomme
+ * plus le militaire. 1985 se compte entière.
+ */
+export const FICHE_DE_L_ACTIVITE_ACCESSOIRE = "un_statut_par_annee";
+
+/** Si le militaire est, l'année `annee`, de la dispense de l'activité accessoire. */
+export function militaireDeLaDispense(moteur, annee) {
+  const version = moteur.fichesDatees.versionAuxDates(FICHE_DE_L_ACTIVITE_ACCESSOIRE,
+    { "revenu.annee": premierJanvier(annee) });
+  return version !== null && version.parametres?.militaire === true;
+}
 /** Assurés nés à compter de 1953 (article 51 de la LFSS pour 2016). */
 export const LURA_PREMIERE_GENERATION = 1953;
 /** Pensions prenant effet au 1er juillet 2017 (décret n° 2017-737, art. 4). */
@@ -256,7 +275,7 @@ export function droitAPension(moteur, code, carriere, anneeLiquidation) {
  * à l'Ircantec. Le régime général y porte le dernier traitement, dans la
  * limite du plafond de chaque année (D. 173-16) ; l'Ircantec le traitement de
  * chaque année ; les primes restent au RAFP. Puis l'activité accessoire de
- * l'agent d'un régime spécial, de 1981 à 2014, quitte le régime général
+ * l'agent d'un régime spécial, de 1951 à 2014, quitte le régime général
  * (`ecarterLesAccessoires`). Voir `retablir` dans le Python.
  */
 export function retablir(moteur, carriere) {
@@ -276,10 +295,11 @@ function retablirEnDetail(moteur, carriere) {
 /**
  * L'activité ACCESSOIRE de l'agent d'un régime spécial, dans la carrière que le
  * scénario 1 liquide : chaque ligne qu'il déclare cumulée (`cumulee`), une
- * année de 1981 à 2014, routée au régime général, quand l'activité principale
+ * année de 1951 à 2014, routée au régime général, quand l'activité principale
  * de l'année, exercée, l'est à un régime de R. 711-1
- * (`REGIMES_DES_ORGANISATIONS_SPECIALES`) — hors du militaire, que R. 711-1 ne
- * nomme pas, et de l'agent rétabli, qui l'est au régime général. Elle ne
+ * (`REGIMES_DES_ORGANISATIONS_SPECIALES`) — hors du militaire après 1985, que
+ * R. 711-1 ne nomme pas, quand l'article 61 de 1946 le visait, et de l'agent
+ * rétabli, qui l'est au régime général. Elle ne
  * valide aucun trimestre et quitte le régime général (`regimesDe`) ; ses autres
  * régimes la gardent. La carrière est rendue telle quelle quand il n'y en a
  * pas. Voir `ecarter_les_accessoires` dans le Python.
@@ -299,7 +319,8 @@ export function ecarterLesAccessoires(moteur, carriere) {
     }
     const principale = carriere.ligne(ligne.annee);
     if (principale === null || principale.cumulee || !principale.cotise
-        || Object.prototype.hasOwnProperty.call(militaires, principale.affiliation)
+        || (Object.prototype.hasOwnProperty.call(militaires, principale.affiliation)
+          && !militaireDeLaDispense(moteur, ligne.annee))
         || !regimesDeLaLigne(principale)
           .some((code) => REGIMES_DES_ORGANISATIONS_SPECIALES.has(code))) {
       continue;
