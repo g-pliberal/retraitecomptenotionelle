@@ -6,11 +6,12 @@ du propriétaire ; le tableau de cette note les donne, avec leur texte et leur
 exemple. Chacune s'écrit par son test d'abord, dans une copie du dépôt à part,
 se relit à l'aveugle dans un contexte neuf et passe le contrôle Z3 ; une seule
 session les publie sur `main`. Les quinze sont publiées, avec la fiche des élus
-locaux et les trois fiches des cultes d'Alsace-Moselle. Une seconde vague
-s'écrit : la part des chômeurs de la n° 16 et les décisions 7, 10 et 15, que
-les règles du propriétaire ou des textes retrouvés tranchent. Le rangement des
-renvois sans texte, arrêté le 24 novembre, reprend après elle. Neuf décisions
-attendent le propriétaire, que nomme le dernier paragraphe.
+locaux et les trois fiches des cultes d'Alsace-Moselle. Une seconde vague suit,
+que les règles du propriétaire ou des textes retrouvés tranchent : les
+décisions 7 et 15 sont publiées ; la part des chômeurs de la n° 16 et la
+décision 10 s'écrivent. Le rangement des renvois sans texte, arrêté le 24
+novembre, reprend après elles. Neuf décisions attendent le propriétaire, que
+nomme le dernier paragraphe.
 
 **La demande.** Le 1er décembre 2026, le propriétaire demande ce qui
 empêche d'exploiter les lectures du Journal officiel faites depuis le
@@ -411,3 +412,32 @@ commerçants un « article 70-6 » dont la mention d'une caisse au « paragraphe
 2 » ne colle qu'à sa rédaction d'avant 1982, la date d'entrée en jouissance,
 non la majoration ; seul le fac-similé du JO du 24 février 1984 tranchera.
 Restent au propriétaire les décisions 1, 2, 3, 4, 5, 6, 11, 12 et 13.
+
+**Décision 7, écrite le 1er décembre : la part vieillesse des clercs de notaire
+de 1984 à 2017.** Jusqu'en 2017, la cotisation de l'assuré à la CRPCEN porte
+vieillesse et maladie ensemble ; le décret de 2018 en ôte la maladie. La part
+vieillesse se lit donc, au 1er janvier, comme le taux de l'assuré (décrets
+83-515 dans la rédaction de 84-66, 85-1093, 86-896, 87-467, 88-791, 90-1215
+art. 30, 91-613 art. 4) moins la maladie du salarié du privé (81-1013, puis D.
+242-3). Elle vaut 9,67 % en 1984, 9,85 % de 1992 à 2009, 11,48 % en 2010 et
+12,88 % en 2017, à 0,05 point des 12,93 % que le décret écrit seul en 2018. La
+fiche portait 11 % jusqu'en 2008, puis 13,60 %. Les arrêtés de répartition
+(68 %, 81,38 %, 78,34 %) répartissent après coup tout le produit et ne disent
+pas un taux. Exemple : un clerc payé 30 000 € en 2005 versait 3 300 € de
+cotisation vieillesse au modèle, 2 955 € au texte. Avant 1984, 11 % reste
+estimé. La période de 1998 à 2009 garde une coupure au 1er janvier 2008, au
+même taux : la réforme des régimes spéciaux ne l'a pas changé, et le test des
+réformes demande que chacune laisse sa trace.
+
+**Décision 15, écrite le 1er décembre : de 1973 à 1975, aucun droit à
+l'indépendant d'outre-mer.** Décret n° 75-1098, article 11 (JO du 27 novembre
+1975, p. 12179) : qui n'a pas acquitté les cotisations dues d'avril à décembre
+1972 « pourr[a] régulariser [sa] situation jusqu'au 31 décembre 1976 » (I) ;
+« Les intéressés pourront également, dans le délai prévu au I ci-dessus, verser
+les cotisations afférentes à la période du 1er janvier 1973 au 31 décembre
+1975 » (II), sur un revenu abattu de moitié (III). Un versement facultatif, que
+le modèle ne compte pas, comme l'assurance volontaire ; il comptait ces années
+comme en métropole. De 1973 à 1975, l'artisan, le commerçant et le gérant d'un
+débit de tabac d'outre-mer ne cotisent pas et n'ont aucun droit. La commerçante
+de la Martinique de la correction n° 7 : 1 127,47 € par an au lieu de 1 813,96
+€. Reste déclaré : qui a versé avait des droits sur la moitié de son revenu.

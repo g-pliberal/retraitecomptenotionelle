@@ -942,6 +942,13 @@ cotisation:
     taux_cotisation_retraite: 0.0985
     perimetre_taux: agent_seul
   - du: 1998-01-01
+    au: 2008-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.0985
+    perimetre_taux: agent_seul
+  # La coupure de 2008 marque la réforme des régimes spéciaux, qui laisse ce
+  # taux tel quel.
+  - du: 2008-01-01
     au: 2010-01-01
     assiette: deplafonnee
     taux_cotisation_retraite: 0.0985
