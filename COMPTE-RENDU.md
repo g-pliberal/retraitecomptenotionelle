@@ -192,3 +192,22 @@ dans ces trois règles, qui sont courtes ; elle garantit leurs bornes de dates,
 et les fautes semées montrent qu'elle attraperait une borne fausse. Le coût :
 dix-neuf minutes d'installation par environnement, puis une vingtaine de
 minutes par règle, lecture des textes et banc de comparaison compris.
+
+## Les bancs relancés sur les vraies corrections (1er décembre 2026, 18 h 27 UTC)
+
+Les copies sont tirées hors du dépôt par `git archive` ; le paquet est refait
+quand la branche ne porte que les sources.
+
+- **N° 2, publiée** (`main` au commit 1009659c, paquet tel que publié) : aucun
+  écart sur 1 328 040 cas. Le moteur rend, octet pour octet, ce que rendait la
+  correction simulée. Sur ce même `main`, les bancs de l'activité accessoire
+  et de la prolongation rendent exactement ce qu'ils rendaient sur 78a0db67.
+  Sortie : `comparaison/sorties/travailleurs_manuels_n2_publiee_1009659c.txt`.
+- **N° 12** (commit 2e67cef, tête de `claude/project-thread-yk8sz5`, paquet
+  refait) : 11 382 accords et 232 écarts sur 18 615 cas, tous déjà déclarés
+  par la fiche : l'année 1950 comptée entière (44 cas), l'année 2015 coupée
+  (28), l'article D. 171-11 de 2015 à 2030 (160). Le militaire de 1951 à 1985
+  est corrigé : ses 140 cas sont d'accord, et 1985 comptée entière l'est aussi,
+  décembre 1985 relevant des deux lectures déjà déclarées. Aucun écart
+  nouveau. Sortie : `comparaison/sorties/activite_accessoire_n12_2e67cef.txt`.
+- **N° 13** : pas encore écrite.

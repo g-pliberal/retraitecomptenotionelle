@@ -43,7 +43,9 @@ Le compte rendu est dans `COMPTE-RENDU.md`.
   - `simuler_corrections.sh` : comment les corrections n° 2 et n° 12 ont été
     simulées dans une copie du modèle, hors du dépôt.
   - `sorties/` : les résultats du 1er décembre 2026, sur `main` au commit
-    78a0db67.
+    78a0db67, puis sur les vraies corrections : la n° 2 publiée (`main` au
+    commit 1009659c) et la n° 12 (commit 2e67cef). Le compte rendu les résume
+    dans sa dernière section.
 - `outils/installer.sh` : l'installation de Catala 1.3.2, de Z3 et du module
   de preuve (dix-neuf minutes, dont treize pour Z3). `outils/legi.py` : la
   lecture d'un texte dans l'index de la DILA du dépôt.
