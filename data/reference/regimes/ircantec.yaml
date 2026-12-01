@@ -165,6 +165,8 @@ liquidation:
     surcote_points: surcote_ircantec
     avantages_non_contributifs: [majoration_enfants, reversion]
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.10, 0.15, 0.20, 0.25, 0.30]
+    textes:
+      surcote_points: {id: LEGIARTI000019511923, depuis: "2010-01-01"}
     notes: >-
       Tranche A en 2010 : 5.63 % appelés (Caisse des dépôts, IRC_BAR_01_txcotis.csv).
       Les âges de 60 et 65 ans sont ceux de l'arrêté du 30 décembre 1970 jusqu'au
@@ -191,6 +193,8 @@ liquidation:
     surcote_points: surcote_ircantec
     avantages_non_contributifs: [majoration_enfants, reversion]
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.10, 0.15, 0.20, 0.25, 0.30]
+    textes:
+      age_taux_plein_par_generation: {id: LEGIARTI000024266924, depuis: "2011-07-01"}
     notes: >-
       AU 1er JUILLET 2011, et non au 1er janvier : l'arrêté du 21 juin
       2011 est applicable « aux pensions prenant effet à compter du 1er

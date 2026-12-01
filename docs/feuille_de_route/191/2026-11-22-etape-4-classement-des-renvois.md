@@ -1,18 +1,17 @@
 # Étape 4 de la note 0009, deuxième session : les renvois sans texte, classés par leur poids
 
 **Reprise, au 1er décembre 2026.** L'étape 7 de la note 0009 mène les lots
-de cette note. Il reste 262 renvois d'un régime à une fiche sans texte
-cité. Le budget du propriétaire du 22 novembre tient : d'abord les
-renvois qui ne changent aucun cas mesuré, qu'il suffit de citer ; puis les
-trente plus lourds, par lots de six, chacun lu au texte et relu par une
-autre session, et trois à cinq règles contrôlées en Catala hors du dépôt.
-Après les trente, point d'arrêt : le compte au propriétaire, qui décide des
-autres. Deux lots sont faits : neuf renvois des régimes alignés, puis
-treize de la réforme des régimes spéciaux de 2008
-(`2026-12-01-etape-7-rangement-regimes-speciaux-de-2008.md`). Continuer
-par les autres renvois sans effet, famille par famille. Les frontières dont
-l'étape 6 n'a pas lu le texte se datent ici, avec les renvois de leur
-régime.
+de cette note. Il reste 259 renvois sans texte cité. Le budget du
+propriétaire du 22 novembre tient : d'abord les renvois qui ne changent
+aucun cas mesuré, qu'il suffit de citer ; puis les trente plus lourds, par
+lots de six, chacun lu au texte et relu par une autre session, et trois à
+cinq règles contrôlées en Catala hors du dépôt. Après les trente, point
+d'arrêt : le compte au propriétaire, qui décide des autres. Trois lots sont
+faits, le dernier pour l'Ircantec et le RAFP
+(`2026-12-01-etape-7-rangement-complementaires-publiques.md`). Des renvois
+sans effet qui restent, 57 s'ouvrent le jour où naît le fichier de leur
+régime : ils attendent la règle que le propriétaire fixera au point d'arrêt.
+Continuer par les 35 autres, que la note énumère par famille.
 
 Le 22 novembre 2026, la nuit, sur Opus 5.5. Aucun fichier du dépôt n'est
 touché hors cette note : la mesure tourne hors du dépôt, sur le paquet du

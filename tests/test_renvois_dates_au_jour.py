@@ -367,6 +367,18 @@ RENVOIS_RANGES = {
     ("comedie_francaise", "duree_requise_par_generation", 2008):
         ("LEGIARTI000018253625", "2008-07-01"),
     ("comedie_francaise", "bareme_decote", 2008): ("LEGIARTI000018253625", "2008-07-01"),
+    # Les complémentaires des agents publics, sur une ligne qui suit une autre.
+    # Ircantec : l'arrêté du 30 décembre 1970, article 16, paragraphe 4, dans la
+    # rédaction du décret du 23 septembre 2008 : « A compter du 1er janvier 2010 »,
+    # les points sont majorés de 0,75 % par trimestre au-delà de « l'âge normal de
+    # soixante-cinq ans » ; puis, pour les pensions prenant effet à compter du
+    # 1er juillet 2011 (arrêté du 21 juin 2011, article 4), l'allocation est
+    # « normalement liquidée à l'âge prévu au 1° de l'article L. 351-8 ».
+    ("ircantec", "surcote_points", 2010): ("LEGIARTI000019511923", "2010-01-01"),
+    ("ircantec", "age_taux_plein_par_generation", 2011): ("LEGIARTI000024266924", "2011-07-01"),
+    # RAFP : décret n° 2004-569, article 6 : depuis le 3 juin 2011, l'ouverture
+    # des droits est subordonnée à « l'âge mentionné à l'article L. 161-17-2 ».
+    ("rafp", "age_ouverture_par_generation", 2011): ("LEGIARTI000024113145", "2011-06-03"),
 }
 
 

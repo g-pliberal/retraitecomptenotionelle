@@ -66,7 +66,7 @@ liquidation:
       volontaire des agents de l'État dans le Pacifique et à
       Saint-Pierre-et-Miquelon, et sa garantie de 4 000 € (fiches
       `rafp_cotisation_volontaire_outre_mer` et `rafp_garantie_outre_mer`).
-      L'ÂGE EST DATÉ PAR L'ARTICLE 9 DU DÉCRET N° 2004-569 : jusqu'au 2 juin
+      L'ÂGE EST DATÉ PAR L'ARTICLE 6 DU DÉCRET N° 2004-569 : jusqu'au 2 juin
       2011 (LEGIARTI000006453304), « l'ouverture des droits est subordonnée
       à la condition qu'ils aient atteint l'âge de soixante ans » ; la
       fiche opposait 62 ans dès 2005. Aucune décote : l'âge d'ouverture est
@@ -83,6 +83,8 @@ liquidation:
     surcote_points: rafp_majoration_capital
     capital_seuil_points: 5125
     avantages_non_contributifs: [reversion]
+    textes:
+      age_ouverture_par_generation: {id: LEGIARTI000024113145, depuis: "2011-06-03"}
     notes: >-
       AU 3 JUIN 2011, et non au 1er janvier : c'est le jour où la
       rédaction qui renvoie à l'âge de L. 161-17-2 entre en vigueur
@@ -94,7 +96,7 @@ liquidation:
       compartiment de capitalisation distinct et ne sont pas convertis en
       capital notionnel (cf. moteur/compte.py).
       Depuis le 3 juin 2011 (LEGIARTI000024113145, puis LEGIARTI000036070843),
-      l'article 9 subordonne l'ouverture des droits à « l'âge mentionné à
+      l'article 6 subordonne l'ouverture des droits à « l'âge mentionné à
       l'article L. 161-17-2 » : 62 ans pour la génération 1955, 64 pour
       1968 et les suivantes, lu à la génération. Le régime n'a pas de
       décote ni d'âge d'annulation propre : `age_taux_plein` reste la
