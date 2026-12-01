@@ -502,6 +502,25 @@ export function exonereOutreMer(paquet, statut, annee, revenu) {
 }
 
 /**
+ * La part dont le revenu de l'indépendant d'outre-mer qui n'est pas exonéré
+ * est abattu cette année-là, dans la cotisation et les droits de son régime de
+ * base : la moitié en 1976 et 1977, 33,33 % en 1978 et 1979, 15 % en 1980 et
+ * 1981 (décret n° 75-1098, articles 1er, 3 et 10) ; zéro ailleurs. Avec
+ * `code`, zéro pour un régime que la table ne nomme pas : la complémentaire
+ * reste assise sur le revenu déclaré (décret n° 78-351, article 3, I). Sans
+ * `code`, la part qui abat ses trimestres. Voir
+ * `legislation/exoneration_independants_outre_mer.csv`.
+ */
+export function abattementOutreMer(paquet, statut, annee, code = null) {
+  for (const [statuts, debut, fin, taux, regimes] of paquet.abattement_independants_outre_mer ?? []) {
+    if (statuts.includes(statut) && debut <= annee && (fin === null || annee <= fin)) {
+      return code === null || regimes.includes(code) ? taux : 0.0;
+    }
+  }
+  return 0.0;
+}
+
+/**
  * Le motif de dispense de l'assiette minimale que la ligne retient : `motif`
  * si le texte en dispense ce statut cette année-là
  * (`legislation/dispenses_assiette_minimale.yaml`), vide sinon ; un motif
@@ -841,6 +860,13 @@ function ligneAnnuelle({
   if (exoneree) {
     minimale = 0.0;
   }
+  // L'ABATTEMENT DES INDÉPENDANTS D'OUTRE-MER (décret n° 75-1098, articles 3 et
+  // 10) : le commerçant de la Martinique qui déclare 40 000 F en 1977 cotise au
+  // régime de base sur 20 000 F, qui valident ses trimestres et que liquide ce
+  // régime (`assietteDeReference`) ; la ligne garde le revenu déclaré, sur
+  // lequel cotise la complémentaire.
+  const abattement = cotise && outreMer && !micro && !exoneree
+    ? abattementOutreMer(macro.paquet, affiliation, annee) : 0.0;
   // Une fraction ne se déclare que des services de la fonction publique, qui
   // se comptent au jour (`jours_de_services`) ; la durée en trimestres
   // entiers que les autres régimes lisent l'arrondit au mois et demi.
@@ -852,9 +878,13 @@ function ligneAnnuelle({
       revenu) : null;
   const publies = horsRsi !== null ? horsRsi : trimestresDeclares === null && cotise && micro
     ? trimestresAuxSeuilsMicro(macro.paquet.seuils_micro, micro, annee, revenu) : null;
+  // L'année exonérée n'en valide aucun, même quand son revenu passe le seuil
+  // d'un trimestre : 2 500 F en 1976, quand deux cents heures du SMIC de la
+  // Martinique en valaient moins.
   const trimestres = trimestresDeclares === null
-    ? (publies !== null ? publies : cotise ? macro.trimestresValides(
-      Math.max(micro ? revenuCotise(macro, revenu, micro, annee, part) : revenu, minimale),
+    ? (publies !== null ? publies : exoneree ? 0 : cotise ? macro.trimestresValides(
+      Math.max(micro ? revenuCotise(macro, revenu, micro, annee, part)
+        : revenu * (1 - abattement), minimale),
       annee, outreMer, part, macro.statutsAssuresSociaux.has(affiliation),
       macro.statutsDeMayotte.has(affiliation))
       : (regle !== null ? regle[0] : 4))
