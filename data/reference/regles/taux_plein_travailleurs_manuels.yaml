@@ -49,13 +49,30 @@ versions:
   - id: JORFTEXT000000699032
     reference: >-
       loi n° 75-1279 du 30 décembre 1975 relative aux conditions d'accès à la retraite de
-      certains travailleurs manuels, dont l'index JORF ne garde que la notice
+      certains travailleurs manuels, dont l'index JORF ne garde que la notice ; lue au
+      fac-similé du Journal officiel du 31 décembre 1975, pages 13606 et 13607
+    article: article 4
     publie_le: 1975-12-31
+    citation: >-
+      « Les dispositions de la présente loi prendront effet au 1er juillet 1976. Toutefois
+      les assurés visés à l'avant-dernier alinéa de l'article L. 332 du code de la sécurité
+      sociale, dont la pension prendra effet avant le 1er juillet 1977, ne pourront
+      bénéficier à soixante ans du taux normalement applicable à soixante-cinq ans que
+      s'ils justifient d'une durée d'assurance supérieure à celle prévue audit alinéa. »
+    lu_le: 2026-12-01
   - id: JORFTEXT000000855584
     reference: >-
       décret n° 76-404 du 10 mai 1976 portant application de la loi n° 75-1279, dont
-      l'index JORF ne garde que la notice
+      l'index JORF ne garde que la notice ; lu au fac-similé du Journal officiel du 12 mai
+      1976, pages 2831 à 2833
+    article: article 1er (l'article 70-2 du décret n° 45-0179, dernier alinéa) et article 11
     publie_le: 1976-05-12
+    citation: >-
+      « Toutefois, pour les pensions prenant effet avant le 1er juillet 1977, la durée
+      d'assurance prévue au a est portée à quarante-trois ans. » ; « Les dispositions des
+      articles 1er à 8 du présent décret s'appliquent aux pensions prenant effet
+      postérieurement au 30 juin 1976. »
+    lu_le: 2026-12-01
   nee_de: JORFTEXT000000699032
   bornes:
     liquidation.date_effet: [1976-07-01, 1977-07-01]
@@ -76,22 +93,41 @@ versions:
       travaux: [penible]
       age: 60
   exemples: aucun trouvé
+  exemples_cherches: >-
+    le 1er décembre 2026, dans la base de législation de la Cnav, par les mots
+    « travailleurs manuels » : quarante-deux références, pour la plupart des lettres
+    ministérielles et des circulaires de 1976 à 1983, qui disent les travaux admis et la
+    durée exigée ; aucune ne chiffre la pension d'un travailleur manuel, et aucun des
+    exemples officiels du dépôt (tests/temoins/exemples_officiels.yaml) ne porte un
+    travail manuel
 - id: quarante_deux_ans
   statut: lue
   textes:
   - id: JORFTEXT000000855584
     reference: >-
       décret n° 76-404 du 10 mai 1976 portant application de la loi n° 75-1279, dont
-      l'index JORF ne garde que la notice
+      l'index JORF ne garde que la notice ; lu au fac-similé du Journal officiel du 12 mai
+      1976, page 2832
+    article: article 1er (l'article 70-2 du décret n° 45-0179, a)
     publie_le: 1976-05-12
+    citation: >-
+      « a) Des travailleurs manuels salariés mentionnés à l'avant-dernier alinéa de
+      l'article L. 332 du code de la sécurité sociale qui réunissent quarante-deux ans
+      d'assurance dans le régime général ou dans ce régime et celui des salariés agricoles
+      et justifient avoir exercé un travail salarié défini à l'article 70-3 pendant au
+      moins cinq ans au cours des quinze dernières années précédant leur demande de
+      liquidation de pension. »
+    lu_le: 2026-12-01
   nee_de: JORFTEXT000000855584
   bornes:
-    liquidation.date_effet: [1977-07-01, 1978-03-16]
+    liquidation.date_effet: [1977-07-01, 1977-07-27]
   contenu:
     droit: >-
       « la durée d'assurance requise a été fixée à 42 ans pour les pensions de vieillesse
       qui seront attribuées à partir du 1er juillet 1977 » (circulaire ministérielle n°
-      21 SS du 21 mai 1976)
+      21 SS du 21 mai 1976). Le décret n° 77-844, paru le 27 juillet 1977, remplace ces
+      quarante-deux ans par quarante et un : une pension prenant effet le premier jour d'un
+      mois, la version ne tient que celle du 1er juillet 1977.
     beneficiaire: le travailleur manuel salarié de quarante-deux ans d'assurance
     parametres:
       existe: true
@@ -101,23 +137,60 @@ versions:
       travaux: [penible]
       age: 60
   exemples: aucun trouvé
+  exemples_cherches: >-
+    le 1er décembre 2026, dans la base de législation de la Cnav, par les mots
+    « travailleurs manuels » : quarante-deux références, pour la plupart des lettres
+    ministérielles et des circulaires de 1976 à 1983, qui disent les travaux admis et la
+    durée exigée ; aucune ne chiffre la pension d'un travailleur manuel, et aucun des
+    exemples officiels du dépôt (tests/temoins/exemples_officiels.yaml) ne porte un
+    travail manuel
 - id: quarante_et_un_ans
   statut: lue
   textes:
-  - {id: LEGIARTI000006760658, article: 70-2, en_vigueur: 1978-03-16}
-  nee_de: LEGIARTI000006760658
+  - id: JORFTEXT000000864356
+    reference: >-
+      décret n° 77-844 du 22 juillet 1977 modifiant le décret n° 76-404 du 10 mai 1976 et
+      le décret n° 76-1177 du 17 décembre 1976 portant application de la loi n° 75-1279,
+      dont l'index JORF ne garde que la notice ; lu au fac-similé du Journal officiel du
+      27 juillet 1977, page 3932
+    article: articles 1er et 2
+    publie_le: 1977-07-27
+    citation: >-
+      « Art. 1er. — A l'article 70-2 du décret du 29 décembre 1945 susvisé, les mots :
+      « quarante-deux ans d'assurance » sont remplacés par les mots : « quarante et un ans
+      d'assurance ». Art. 2. — Au a de l'article 55-2 du décret du 21 septembre 1950
+      susvisé, les mots : « quarante-deux ans d'assurance » sont remplacés par les mots :
+      « quarante et un ans d'assurance ». »
+    lu_le: 2026-12-01
+  - id: LEGIARTI000006760658
+    article: 70-2
+    en_vigueur: 1978-03-16
+    citation: >-
+      « a) Des travailleurs manuels salariés mentionnés au sixième alinéa de l'article L.
+      332 du code de la sécurité sociale qui réunissent quarante et un ans d'assurance dans
+      le régime général ou dans ce régime et celui des salariés agricoles et justifient
+      avoir exercé un travail défini à l'article 70-3 pendant au moins cinq ans au cours
+      des quinze dernières années précédant leur demande de liquidation de pension. »
+    lu_le: 2026-12-01
+  nee_de: JORFTEXT000000864356
   bornes:
-    liquidation.date_effet: [1978-03-16, 1983-04-01]
+    liquidation.date_effet: [1977-07-27, 1983-04-01]
   contenu:
     droit: >-
-      « La pension est également calculée au taux normalement applicable à soixante-cinq
-      ans au profit : a) Des travailleurs manuels salariés mentionnés au sixième alinéa
-      de l'article L. 332 du code de la sécurité sociale qui réunissent quarante et un
-      ans d'assurance dans le régime général ou dans ce régime et celui des salariés
-      agricoles et justifient avoir exercé un travail défini à l'article 70-3 pendant au
-      moins cinq ans au cours des quinze dernières années précédant leur demande de
-      liquidation de pension » (décret n° 45-0179, article 70-2, rédaction du 16 mars
-      1978)
+      « A l'article 70-2 du décret du 29 décembre 1945 susvisé, les mots : « quarante-deux
+      ans d'assurance » sont remplacés par les mots : « quarante et un ans d'assurance » »
+      (décret n° 77-844 du 22 juillet 1977, article 1er ; l'article 2 écrit les mêmes mots
+      pour les salariés agricoles), sans date propre : dès les pensions qui prennent effet
+      après sa publication, celle du 1er août 1977 la première. Le reste de l'article ne
+      bouge pas : « La pension est également calculée au taux normalement applicable à
+      soixante-cinq ans au profit : a) Des travailleurs manuels salariés mentionnés au
+      sixième alinéa de l'article L. 332 du code de la sécurité sociale qui réunissent
+      quarante et un ans d'assurance dans le régime général ou dans ce régime et celui des
+      salariés agricoles et justifient avoir exercé un travail défini à l'article 70-3
+      pendant au moins cinq ans au cours des quinze dernières années précédant leur
+      demande de liquidation de pension » (décret n° 45-0179, article 70-2, rédaction du 16
+      mars 1978, la première que garde l'index LEGI : le décret n° 78-318 du 8 mars 1978
+      n'y change, au a, que l'alinéa de L. 332 visé)
     beneficiaire: le travailleur manuel salarié de quarante et un ans d'assurance
     parametres:
       existe: true
@@ -127,6 +200,13 @@ versions:
       travaux: [penible]
       age: 60
   exemples: aucun trouvé
+  exemples_cherches: >-
+    le 1er décembre 2026, dans la base de législation de la Cnav, par les mots
+    « travailleurs manuels » : quarante-deux références, pour la plupart des lettres
+    ministérielles et des circulaires de 1976 à 1983, qui disent les travaux admis et la
+    durée exigée ; aucune ne chiffre la pension d'un travailleur manuel, et aucun des
+    exemples officiels du dépôt (tests/temoins/exemples_officiels.yaml) ne porte un
+    travail manuel
 - id: sans_objet_depuis_1983
   statut: lue
   textes:
@@ -150,26 +230,79 @@ approximations:
     métier par métier, la personne les déclare ; le modèle ne compte pas les cinq ans
     dans les quinze dernières années.
   effet: non mesuré
+- version: [quarante_et_un_ans]
+  ecart: >-
+    L'assuré de l'ex-régime local du Haut-Rhin, du Bas-Rhin et de la Moselle a son propre
+    texte, le décret n° 76-405, article 1er, dont le décret n° 77-1027 du 7 septembre 1977
+    (JORFTEXT000000337408, JO du 14 septembre 1977) remplace à son tour « 42 ans
+    d'assurance » par « 41 ans d'assurance » (rédaction LEGIARTI000006762088, en vigueur
+    au 14 septembre 1977, lue dans l'index LEGI le 1er décembre 2026) : pour lui, les
+    quarante et un ans ne valent que dès la pension du 1er octobre 1977. Le modèle ne
+    distingue pas cet assuré et les lui sert dès celle du 1er août 1977.
+  effet: >-
+    non mesuré ; l'assuré du régime local de 164 à 167 trimestres dont la pension
+    prend effet le 1er août ou le 1er septembre 1977 reçoit le taux de soixante-cinq ans
+    au lieu de celui de soixante ans
 sources:
-  lu_le: 2026-10-08
+  lu_le: 2026-12-01
   prochaine_relecture: 2027-04-30
   a_relire:
   - >-
-    Lire la loi n° 75-1279 et le décret n° 76-404 au Journal officiel, et le décret n°
-    78-318 qui porte la durée à quarante et un ans, pour dater ce passage, que le modèle
-    tient de la rédaction de l'article 70-2 du 16 mars 1978.
+    La pension du 1er juillet 1977 : quarante-deux ans, comme le décret n° 76-404 seul en
+    vigueur ce jour-là, ou quarante et un, comme l'écrit la lettre ministérielle du 27
+    novembre 1978 (lectures divergentes) ? Trouver la circulaire par laquelle la Cnav a
+    diffusé le décret n° 77-844 à l'été 1977, que sa base ne sert pas. Si elle dit quarante
+    et un ans dès le 1er juillet 1977, la borne passe du 27 au 1er juillet, et la version
+    quarante_deux_ans ne tient plus aucune pension.
+  - >-
+    Le décret n° 76-1177 du 17 décembre 1976 (JORFTEXT000000862032), qui écrit l'article
+    55-2 du décret n° 50-1225 pour les salariés agricoles, n'a pas de fac-similé : le lire
+    au Journal officiel. L'index LEGI ne garde de l'article 55-2 qu'une rédaction,
+    LEGIARTI000006774006, datée du 30 juin 1976 et déjà à quarante et un ans, où la base a
+    fondu les rédactions successives ; seul l'article 2 du décret n° 77-844 en est lu.
   lectures:
   - type: jorf
     reference: >-
-      loi n° 75-1279 du 30 décembre 1975 (JORFTEXT000000699032) ; décret n° 76-404 du 10
-      mai 1976 (JORFTEXT000000855584) : l'index n'en garde que les notices
+      loi n° 75-1279 du 30 décembre 1975 (JORFTEXT000000699032), Journal officiel du 31
+      décembre 1975, pages 13606 et 13607 : l'article 1er complète L. 332, l'article 4 date
+      la loi du 1er juillet 1976 et demande une durée plus longue aux pensions qui prennent
+      effet avant le 1er juillet 1977 ; lue au fac-similé le 1er décembre 2026
+    date: 1975-12-31
+  - type: jorf
+    reference: >-
+      décret n° 76-404 du 10 mai 1976 (JORFTEXT000000855584), Journal officiel du 12 mai
+      1976, pages 2831 à 2833 : l'article 70-2 (quarante-deux ans, quarante-trois « pour les
+      pensions prenant effet avant le 1er juillet 1977 »), l'article 70-3 (les travaux),
+      l'article 11 (« aux pensions prenant effet postérieurement au 30 juin 1976 ») ; lu au
+      fac-similé le 1er décembre 2026
     date: 1976-05-12
+  - type: jorf
+    reference: >-
+      décret n° 77-844 du 22 juillet 1977 (JORFTEXT000000864356), Journal officiel du 27
+      juillet 1977, page 3932 : trois articles, « quarante et un ans d'assurance » à
+      l'article 70-2 du décret du 29 décembre 1945 et au a de l'article 55-2 du décret du 21
+      septembre 1950, sans date d'effet ni disposition transitoire ; lu au fac-similé le 1er
+      décembre 2026. La borne est le jour de sa publication, comme l'index LEGI et les
+      fiches datent un texte sans date propre : la première pension qu'il tient est celle
+      du 1er août 1977, qu'il vaille ce jour-là ou un jour franc plus tard.
+    date: 1977-07-27
+  - type: jorf
+    reference: >-
+      décret n° 78-318 du 8 mars 1978 (JORFTEXT000000337653), Journal officiel du 16 mars
+      1978, pages 1106 et 1107 : l'article 2 remplace, au a de l'article 70-2, « à
+      l'avant-dernier alinéa de l'article L. 332 » par « au sixième alinéa de l'article L.
+      332 », et ajoute le c des femmes de trente-sept ans et demi d'assurance ; rien sur la
+      durée des travailleurs manuels, que la fiche datait de ce jour ; lu au fac-similé le
+      1er décembre 2026
+    date: 1978-03-16
   - type: legifrance
     reference: >-
       décret n° 45-0179, article 70-2 (LEGIARTI000006760658, 1978-03-16 → 1982-07-23) :
       quarante et un ans, « Toutefois, pour les pensions prenant effet avant le 1er juillet
-      1977, la durée d'assurance prévue au a est portée à quarante-trois ans » ; lu dans
-      l'index LEGI le 8 octobre 2026
+      1977, la durée d'assurance prévue au a est portée à quarante-trois ans » ; la
+      rédaction la plus ancienne de l'index LEGI, qui ne garde pas celles de 1976 et de
+      1977, et qui écrit « un travail défini à l'article 70-3 » où le Journal officiel de
+      1976 écrit « un travail salarié » ; relu le 1er décembre 2026
     date: 1978-03-16
   - type: circulaire_cnav
     reference: >-
@@ -180,6 +313,34 @@ sources:
       1930 au 31 décembre 1935 »
     url: https://legislation.lassuranceretraite.fr/#/references-reglementaires?file_leaf_ref=CR_MIN_21SS_21051976.aspx
     date: 1976-05-21
+  - type: circulaire_cnav
+    reference: >-
+      lettre ministérielle n° 1053 AG/78 du 27 novembre 1978, sur les mécaniciens au sol de
+      l'aviation civile : « les intéressés doivent justifier d'une durée d'assurance qui a
+      été réduite, par le décret du 22 juillet 1977, de 43 à 41 ans pour les pensions
+      attribuées depuis le 1er juillet 1977 » ; lue dans la base de la Cnav le 1er décembre
+      2026, qui ne sert aucune circulaire sur le décret n° 77-844
+    url: https://legislation.lassuranceretraite.fr/#/references-reglementaires?file_leaf_ref=LE_MIN_27111978.aspx
+    date: 1978-11-27
+  - type: circulaire_cnav
+    reference: >-
+      circulaire de la Cnav n° 22/83 du 16 février 1983, sur l'ordonnance n° 82-270 : des cas
+      d'anticipation, deux deviennent sans intérêt, dont « les travailleurs manuels auxquels
+      la réglementation actuelle impose une condition de 41 années d'assurance » ; lue dans
+      la base de la Cnav le 1er décembre 2026
+    url: https://legislation.lassuranceretraite.fr/#/references-reglementaires?file_leaf_ref=CR_CN_2283_16021983.aspx
+    date: 1983-02-16
+  lectures_divergentes:
+  - >-
+    Le décret n° 77-844 n'a pas de date propre : au texte, il tient les pensions qui
+    prennent effet après sa publication du 27 juillet 1977, et celle du 1er juillet 1977
+    relève des quarante-deux ans du décret n° 76-404, seul en vigueur ce jour-là. La lettre
+    ministérielle n° 1053 AG/78 du 27 novembre 1978 écrit pourtant que la durée « a été
+    réduite, par le décret du 22 juillet 1977, de 43 à 41 ans pour les pensions attribuées
+    depuis le 1er juillet 1977 » : les quarante-deux ans n'auraient tenu aucune pension. Les
+    deux lectures ne se séparent que pour la pension du 1er juillet 1977 de l'assuré de 164
+    à 167 trimestres, à qui le modèle sert le taux de soixante ans, comme avant la
+    correction du 1er décembre 2026. À trancher par la circulaire de la Cnav de l'été 1977.
 code:
   javascript: >-
     moteur/js/droit/categories.js : tauxPleinParCategorie, remplit ;
@@ -201,6 +362,18 @@ historique:
 - >-
   2026-10-08 — écrite à l'étape 17 de l'action 138, sur le point d'OpenFisca-France-Pension
   au registre (chantier 138.17) et la liste de la fiche decote_avant_1983.
+- >-
+  2026-12-01 — correction n° 2 des lectures du Journal officiel (action 191) : les quarante
+  et un ans datés du décret n° 77-844, paru le 27 juillet 1977, et non plus de la rédaction
+  de l'article 70-2 du 16 mars 1978, la plus ancienne de l'index LEGI, où le décret n°
+  78-318 ne change que l'alinéa visé. Pour les pensions du 1er août 1977 au 1er mars 1978,
+  le travailleur manuel de 164 à 167 trimestres passe du taux de soixante ans à celui de
+  soixante-cinq ans, et ses complémentaires perdent leur coefficient d'anticipation : né
+  le 15 décembre 1917, 164 trimestres, salaire annuel moyen de 30 000 F, pension du 1er
+  janvier 1978, 15 000 F par an au régime général au lieu de 7 500 F. Aucun cas témoin ne
+  bouge : le seul travailleur manuel des témoins part en avril 1978. La pension du 1er
+  juillet 1977 reste à quarante-deux ans, en attendant la décision du propriétaire
+  (lectures divergentes).
 effet: >-
   Le travailleur manuel parti de 1976 à 1983, entre soixante et soixante-cinq ans, avec
   quarante et un à quarante-trois ans d'assurance, assurances sociales d'avant 1945
