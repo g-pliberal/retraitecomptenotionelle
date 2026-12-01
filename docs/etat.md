@@ -29,29 +29,29 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 
 - Confrontées à au moins un exemple officiel : **69 sur 286** (228 exemples : 220 reproduits, 8 en écart connu, section 2).
 - Citées dans le code par leur identifiant : **137 sur 286**. Le lien entre une règle et le code qui l'applique n'existe pas encore pour les autres.
-- Désignées par les interrupteurs des fichiers de régime : **55 sur 286**, par 953 renvois ; chacune déclare la valeur que le moteur lit (`code.interrupteurs`) et dit ce qu'il en fait.
+- Désignées par les interrupteurs des fichiers de régime : **55 sur 286**, par 956 renvois ; chacune déclare la valeur que le moteur lit (`code.interrupteurs`) et dit ce qu'il en fait.
 - Mûres, sans rien qui manque à leur contrat : **215 sur 286**. Une fiche tirée d'un registre ne sait pas encore son domaine, ses régimes, son étape ni ses versions : ce qui lui manque est à faire (section 3).
-- Découpées en versions : **223 sur 286**, soit 935 versions, dont 169 supposées ; le partage des versions se contrôle sur chacune.
-- Réformes du calendrier : 126, dont 10 déclarées non appliquées.
+- Découpées en versions : **223 sur 286**, soit 939 versions, dont 169 supposées ; le partage des versions se contrôle sur chacune.
+- Réformes du calendrier : 127, dont 10 déclarées non appliquées.
 
 **La carte de justesse** (`src/retraite_notionnelle/noyau/justesse.py`, action 194). L'état de la carte des règles, ci-dessus, est un mot que la fiche déclare ; celui-ci se calcule depuis les preuves, et personne ne l'écrit. Une partie est une règle sur une période : une version de fiche, ou la fiche entière tant qu'elle n'est pas découpée. Elle est prouvée quand son texte est lu avec sa trace et qu'une grille indépendante — des valeurs attendues posées depuis le seul texte, sans lire le code, sur chaque seuil de la règle — est verte ; un exemple officiel, un autre moteur ou le simulateur d'une caisse en sont des témoins, qui ne prouvent pas seuls.
 
-**22 parties prouvées sur 998**, dont 10 avec témoin et 12 au texte seul. 13 fausses (section 2), 664 approchées, 223 non vérifiées, 76 hors champ. Un cliquet tient les parties prouvées (`tests/cliquets_de_justesse/prouvees.yaml`) : aucune ne recule sans le dire.
+**22 parties prouvées sur 1002**, dont 10 avec témoin et 12 au texte seul. 13 fausses (section 2), 668 approchées, 223 non vérifiées, 76 hors champ. Un cliquet tient les parties prouvées (`tests/cliquets_de_justesse/prouvees.yaml`) : aucune ne recule sans le dire.
 
 | Famille de régimes | Parties | Prouvées | Fausses | Approchées | Non vérifiées | Hors champ | Texte tracé | Témoignées par un exemple officiel |
 |---|---|---|---|---|---|---|---|---|
-| salariés du privé, régimes de base | 328 | 22 | 6 | 191 | 79 | 30 | 114 | 49 |
-| salariés du privé, complémentaires | 190 | 13 | 1 | 123 | 46 | 7 | 68 | 24 |
-| fonction publique | 236 | 13 | 1 | 121 | 64 | 37 | 50 | 36 |
-| artisans, commerçants et autres non-salariés | 235 | 20 | 4 | 151 | 56 | 4 | 85 | 46 |
-| régimes agricoles | 284 | 22 | 6 | 174 | 69 | 13 | 117 | 49 |
+| salariés du privé, régimes de base | 329 | 22 | 6 | 192 | 79 | 30 | 118 | 49 |
+| salariés du privé, complémentaires | 191 | 13 | 1 | 124 | 46 | 7 | 70 | 24 |
+| fonction publique | 238 | 13 | 1 | 123 | 64 | 37 | 51 | 36 |
+| artisans, commerçants et autres non-salariés | 236 | 20 | 4 | 152 | 56 | 4 | 86 | 46 |
+| régimes agricoles | 285 | 22 | 6 | 175 | 69 | 13 | 121 | 49 |
 | libéraux et avocats | 242 | 13 | 0 | 182 | 44 | 3 | 98 | 27 |
-| régimes spéciaux | 265 | 22 | 2 | 160 | 59 | 22 | 62 | 33 |
+| régimes spéciaux | 266 | 22 | 2 | 161 | 59 | 22 | 63 | 33 |
 | retraite additionnelle, en capitalisation | 40 | 5 | 3 | 11 | 10 | 11 | 9 | 13 |
 | sans famille | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
-| toute la carte | 998 | 22 | 13 | 664 | 223 | 76 | 313 | 91 |
+| toute la carte | 1002 | 22 | 13 | 668 | 223 | 76 | 320 | 91 |
 
-Une partie compte dans chaque famille de ses régimes, et une fois dans le total. Parmi les 998 parties, 169 sont des versions supposées, qu'aucune grille ne peut prouver tant que leur texte n'est pas retrouvé ; 55 ont un exemple officiel que leur fiche cite sans dire pour quelle version, et qui ne témoigne donc pour aucune. Les confrontations aux autres moteurs que 43 fiches racontent en prose ne valent pas témoin : rien n'y dit, cas par cas, ce qui concorde. La carte ne connaît encore que les règles : les barèmes, les régimes de bout en bout, les cas types et les totaux n'y ont pas leurs preuves (section 4).
+Une partie compte dans chaque famille de ses régimes, et une fois dans le total. Parmi les 1002 parties, 169 sont des versions supposées, qu'aucune grille ne peut prouver tant que leur texte n'est pas retrouvé ; 56 ont un exemple officiel que leur fiche cite sans dire pour quelle version, et qui ne témoigne donc pour aucune. Les confrontations aux autres moteurs que 43 fiches racontent en prose ne valent pas témoin : rien n'y dit, cas par cas, ce qui concorde. La carte ne connaît encore que les règles : les barèmes, les régimes de bout en bout, les cas types et les totaux n'y ont pas leurs preuves (section 4).
 
 **Un autre moteur, quantité par quantité.** TRAJECTOiRE (3.3.2) rejoue 85 carrières (`tests/temoins/trajectoire_3/ecarts.json`, `scripts/confronter_trajectoire.py`) : **529 quantités sur 818** concordent. Un écart n'est pas une erreur du dépôt, seul le texte tranche ; il dit où relire. Chaque cas est une carrière entière, que rien ne rattache encore à une règle : ce tableau ne change l'état d'aucune partie.
 
@@ -304,7 +304,7 @@ Et 36 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
 | `cnavpl_majoration_duree_assurance` | approchee | La fiche les disait non portés, et le moteur ne cherchait la majoration de durée que dans les régimes en annuités : une libérale qui n'avai… |
 | `cnavpl_valeur_service` | approchee | Le dépôt ne lisait la valeur que dans les recueils, depuis 2021, et ramenait celle de 2021 vers le passé par les prix : les pensions de bas… |
 | `coefficient_anticipation_ircantec` | approchee | Toute liquidation anticipée de l'Ircantec, et des points de l'IPACTE et de l'IGRANTE qu'elle a repris. |
-| `coefficients_anticipation_agirc_1947` | approchee | Le cadre dont la pension de l'Agirc prend effet avant 1955 : 0,72 au lieu de 0,78 à soixante ans, 0,93 au lieu de 0,96 à soixante-quatre, e… |
+| `coefficients_anticipation_agirc_1947` | approchee | Le cadre dont la pension de l'Agirc prend effet avant le 1er juillet 1955 : 0,72 au lieu de 0,78 à soixante ans, 0,93 au lieu de 0,96 à soi… |
 | `coefficients_anticipation_agirc_arrco` | approchee | Toute liquidation anticipée d'une complémentaire des salariés du privé : 1 % à 22 % de moins sur vingt trimestres, jusqu'à 57 % dix ans ava… |
 | `complement_differentiel_rco` | approchee | Les chefs d'exploitation de dix-sept ans et demi liquidant au taux plein depuis 2015 : le moteur servait leurs points de RCO seuls |
 | `conge_supplementaire_naissance` | approchee | Les parents qui prennent le congé supplémentaire de naissance depuis le 1er juillet 2026 : un trimestre par cinquante-huit jours, que le mo… |

@@ -7,11 +7,11 @@ texte et leur exemple. Chacune s'écrit par son test d'abord, dans une copie du
 dépôt à part, se relit à l'aveugle dans un contexte neuf et passe le contrôle
 Z3 ; une seule session les publie sur `main`, l'une après l'autre. Sont
 publiées : la fiche des élus locaux, les trois fiches des cultes
-d'Alsace-Moselle, et les corrections n° 6 (les libéraux) et n° 10 (les cultes).
+d'Alsace-Moselle, et six des quinze corrections, les n° 1, 2, 4, 5, 6 et 10.
 Les sections de la fin disent, correction par correction, ce qui est publié. Le
 rangement des renvois sans texte, arrêté le 24 novembre, reprend quand les
-quinze sont publiées. Huit décisions attendent le propriétaire : la fin de la
-note les donne.
+quinze sont publiées. Treize décisions attendent le propriétaire : deux
+paragraphes de la note les donnent.
 
 **La demande.** Le 1er décembre 2026, le propriétaire demande ce qui
 empêche d'exploiter les lectures du Journal officiel faites depuis le
@@ -164,3 +164,83 @@ cinquante trimestres, parti à soixante-cinq ans le 1er avril 1982 : 1 852,41 �
 par an, désormais 1 943,72 €, 599 F de plus. Plus aucune année n'est estimée
 dans les deux tables. Reste déclarée : l'entrée en jouissance au trimestre
 civil jusqu'en juin 1998, que le modèle date au mois.
+
+**Correction n° 1, écrite le 1er décembre : le minimum en soixantièmes du
+régime général dès le 1er juillet 1974.** Le décret n° 75-109 du 24 février
+1975 (Journal officiel du 26 février 1975), article 8, récrit l'article 70-2 du
+décret de 1945 : sous quinze années d'assurance, « le minimum de base est
+réduit à autant de soixantièmes que l'assuré justifie de trimestres d'assurance
+» (p. 2261) ; son article 20 l'applique « aux avantages prenant effet
+postérieurement au 30 juin 1974 » (p. 2262). Le modèle n'ouvrait ces
+soixantièmes qu'au 12 mai 1976, avec le décret n° 76-404, qui ne fait que
+renuméroter l'article. Exemple : né le 15 septembre 1910, quarante trimestres,
+pension du 1er octobre 1975 : 40/60 × 3 500 F = 2 333 F, soit 355,71 € par an,
+au lieu de 258,38 €. La correction du 21 novembre, qui retirait ces
+soixantièmes avant mai 1976, reste juste avant le 1er juillet 1974. Aucun cas
+témoin ne bouge ; sur une grille d'essai de 3 168 carrières, 321 bougent,
+toutes du régime général et sous soixante trimestres. Restent : le décret n°
+75-464 du 9 juin 1975, pour les salariés agricoles, à lire au fac-similé ;
+l'assiette de la bonification pour enfants, minimum entier ou réduit (53,36 €
+ou 35,57 € dans l'exemple, avec trois enfants), soumise au propriétaire.
+
+**Correction n° 2, écrite le 1er décembre : les travailleurs manuels au taux
+plein pour 41 ans d'assurance dès la pension du 1er août 1977.** Le décret n°
+77-844 du 22 juillet 1977 (Journal officiel du 27 juillet 1977, page 3932),
+articles 1er et 2, remplace « quarante-deux ans d'assurance » par « quarante et
+un ans d'assurance » à l'article 70-2 du décret du 29 décembre 1945 et, pour
+les salariés agricoles, à l'article 55-2 du décret du 21 septembre 1950, sans
+date propre. Le modèle les datait du 16 mars 1978, à tort. La fiche sert les
+quarante et un ans dès la pension du 1er août 1977. Exemple : né le 15 décembre
+1917, 164 trimestres, travail pénible, pension du 1er janvier 1978, salaire
+annuel moyen de 30 000 F : avant, 7 500 F ; après, 15 000 F. Aucun cas témoin
+ne bouge. Restent la pension du 1er juillet 1977, à quarante-deux ans au texte,
+à quarante et un selon la lettre ministérielle du 27 novembre 1978, que le
+propriétaire tranchera ; l'assuré d'Alsace-Moselle, que le décret n° 77-1027 ne
+met à quarante et un ans que dès la pension du 1er octobre 1977, déclaré en
+approximation ; le décret n° 76-1177, sans fac-similé.
+
+**Correction n° 4, écrite le 1er décembre : à l'Agirc, l'ajournement jusqu'au
+30 juin 1956 et la nouvelle table dès le 1er juillet 1955.** Le texte lu est
+l'avenant du 14 juin 1955 à la convention des cadres du 14 mars 1947, articles
+1er et 3, qu'étend l'arrêté du 28 mars 1956 (Journal officiel du 12 avril 1956,
+pages 3552 et 3553). Le modèle servait la table des accords et cessait de
+majorer les départs après soixante-cinq ans dès le 1er janvier 1955. Il garde
+la table de 1947 jusqu'au 30 juin 1955, sert ensuite la table des accords,
+égale à celle de l'avenant aux années pleines, et majore de 5 % par année de
+report jusqu'au 30 juin 1956 ; ensuite, seul le cadre qui avait alors
+soixante-six ans au moins garde le coefficient de cet âge. Exemple : à
+soixante-sept ans, 1 000 points liquidés au 1er avril 1955 en donnaient 1 000 ;
+ils en donnent 1 100. Aucun cas témoin ne bouge, le plus ancien étant né en
+1905. Restent trois écarts lus : la revision des pensions déjà liquidées, la
+table des accords entre deux anniversaires (0,91 à soixante-deux ans et neuf
+mois, où l'avenant donne 0,88), l'effet au début du trimestre civil. Ne sont
+pas lus l'avenant étendu le 31 octobre 1956 ni les deux délibérations étendues
+le 18 août 1955.
+
+**Correction n° 5, écrite le 1er décembre : la plus haute limite d'âge des
+militaires non officiers à 60 ans depuis le 14 juillet 1972.** Le texte lu est
+la loi n° 72-662 du 13 juillet 1972, article 33 et annexe, II (Journal officiel
+du 14 juillet 1972, pages 7433 et 7442), que la loi n° 75-1000 (page 11229)
+retouche sans toucher aux 60 ans des maîtres ouvriers. Le modèle radiait tout
+non-officier à 57 ans, supposés. Il le radie à 60 ans quand il les atteint du
+14 juillet 1972 au 30 juin 2005 ; avant, les 57 ans supposés restent, et de
+2005 à 2011 les 57 ans des corps ordinaires. Saisi parti à 59 ans en 1990, il
+n'est plus radié en 1988 : 148 trimestres au lieu de 140. Trois témoins bougent
+: les non-officiers nés en 1925 (−3,18 %), 1935 (−1,55 %) et 1945 (+2,04 %).
+Celui de 1925, radié à 57 ans, comptait 144 trimestres de services et 12 de
+bonification du cinquième, 156 sur 150, au taux de 78 %, le maximum étant «
+porté à quarante annuités » par les bonifications (L. 14) ; radié à 60 ans,
+après 58, il perd la bonification : 156 trimestres ramenés à 150, au taux de 75
+%, sur un traitement plus haut. Restent l'avant-1972, l'annexe de 1976 à 2005,
+le statut de 2005, et la « plus haute » à trancher.
+
+**Cinq décisions de plus, soumises au propriétaire le 1er décembre au soir.**
+Les corrections en ont fait naître cinq, chacune avec une recommandation dans
+le document de suivi : publier le forfait des mines de 1946 (correction n° 9,
+retenue d'ici là), alors que les services d'avant 1930 ne comptent pas encore ;
+servir quarante et un ou quarante-deux ans d'assurance à la pension du 1er
+juillet 1977 des travailleurs manuels (n° 2) ; prendre, pour la plus haute
+limite d'âge des militaires non officiers, celle de tous les corps ou celle des
+corps ordinaires (n° 5) ; calculer la bonification pour enfants sur le minimum
+entier ou sur le minimum réduit (n° 1) ; ouvrir, ou non, le chantier de la
+révision des pensions déjà liquidées, que l'Agirc pratiquait en 1955 (n° 4).

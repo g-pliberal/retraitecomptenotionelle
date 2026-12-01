@@ -82,11 +82,12 @@ reformes:
   # L'avenant du 14 juin 1955 à la convention du 14 mars 1947, lu au Journal
   # officiel du 12 avril 1956 (p. 3552-3553), avec l'arrêté du 28 mars 1956 qui
   # l'étend, en deux entrées : la première, sa table d'anticipation, relevée,
-  # qui prend effet au 1er juillet 1955 (article 3) ; la seconde, la fin de ses
+  # qui prend effet au 1er juillet 1955 (article 3), garde le code qu'elle avait
+  # quand on croyait l'ajournement supprimé dès 1955 ; la seconde, la fin de ses
   # coefficients d'ajournement, ceux de 1947, au 1er juillet 1956, sauf, à l'âge
   # atteint la veille, pour qui avait alors plus de soixante-cinq ans (fiche
   # coefficients_anticipation_agirc_1947).
-  - code: agirc_anticipation_1955
+  - code: agirc_ajournement_1955
     date: 1955-07-01
     texte: {reference: "avenant du 14 juin 1955 à la convention collective nationale du 14 mars 1947, articles 1er et 3, étendu par l'arrêté du 28 mars 1956 (Journal officiel du 12 avril 1956, p. 3552-3553)", id: JORFTEXT000000804488}
     parametres: [bareme_anticipation, abattement_points]
