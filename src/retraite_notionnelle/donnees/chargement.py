@@ -705,12 +705,17 @@ def assiette_minimale(table: tuple[AssietteMinimale, ...], statut: str,
 class ExonerationOutreMer:
     """Une ligne de ``legislation/exoneration_independants_outre_mer.csv`` :
     l'artisan ou le commerçant d'outre-mer dont le revenu de l'année ne dépasse
-    pas ``euros`` ne verse aucune cotisation (L. 756-3, L. 756-5, D. 756-7)."""
+    pas ``euros`` ne verse aucune cotisation (L. 756-3, L. 756-5, D. 756-7) ;
+    de 1976 à 1981, le revenu des autres est abattu d'``abattement`` dans la
+    cotisation et les droits des ``regimes_abattus``, ses régimes de base
+    (décret n° 75-1098, articles 1er, 3 et 10)."""
 
     statuts: frozenset[str]
     debut: int
     fin: int | None
     euros: float
+    abattement: float = 0.0
+    regimes_abattus: frozenset[str] = frozenset()
 
     def exonere(self, revenu: float) -> bool:
         """Ce revenu est-il exonéré ? Positif, et « égal ou inférieur » au
@@ -742,6 +747,8 @@ def charger_exonerations_outre_mer(racine: Path) -> tuple[ExonerationOutreMer, .
                 debut=int(ligne["debut"]),
                 fin=int(ligne["fin"]) if ligne["fin"].strip() else None,
                 euros=float(ligne["euros"]),
+                abattement=float(ligne.get("abattement") or 0.0),
+                regimes_abattus=frozenset((ligne.get("regimes_abattus") or "").split()),
             )
             for ligne in csv.DictReader(lignes)
         )

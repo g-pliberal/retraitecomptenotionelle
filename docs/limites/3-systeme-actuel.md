@@ -166,11 +166,16 @@ l'Institut des politiques publiques (PENSIPP). Écarts connus :
 - **indépendants des DOM** — le modèle exonère de toute cotisation l'artisan,
   le commerçant et le gérant d'un débit de tabac dont la ligne porte un
   département d'outre-mer et dont le revenu de l'année ne dépasse pas le
-  montant qu'un décret fixe, deux mille cinq cents francs puis, depuis 2002,
-  trois cent quatre-vingt-dix euros (L. 756-3, L. 756-5, D. 756-7, D. 756-6) :
-  ni assiette minimale, ni trimestre, ni salaire porté au compte, ni point,
-  l'année ne lui ouvrant « aucun droit à retraite », dit la caisse
-  (`legislation/exoneration_independants_outre_mer.csv`). Le site la sert :
+  montant qu'un décret fixe, deux mille cinq cents francs dès 1976 puis,
+  depuis 2002, trois cent quatre-vingt-dix euros (décret n° 75-1098,
+  article 2 ; L. 756-3, L. 756-5, D. 756-7, D. 756-6) : ni assiette minimale,
+  ni trimestre, ni salaire porté au compte, ni point, l'année ne lui ouvrant
+  « aucun droit à retraite », dit la caisse
+  (`legislation/exoneration_independants_outre_mer.csv`). De 1976 à 1981, le
+  revenu des autres est abattu de 50, de 33,33 puis de 15 p. 100 dans les
+  trimestres et le salaire annuel moyen de leur régime de base (articles 3 et
+  10), non dans leur complémentaire, que le décret n° 78-351 assoit sur le
+  revenu déclaré. Le site sert l'une et l'autre règle :
   sa saisie dit les années travaillées outre-mer, dont chaque ligne du relevé
   et chaque métier prennent le département (action 177, étape 7).
   Pour le reste, il les traite comme ceux de la métropole, aux taux et sur
@@ -208,13 +213,22 @@ l'Institut des politiques publiques (PENSIPP). Écarts connus :
   dit pas les droits qu'ils ouvrent, « seules les cotisations versées » en
   ouvrant ; le RCO et le NRCO moindres que les tables portent de 2010 à 2012
   sur leur première tranche (sept, huit puis neuf dixièmes des taux de la
-  métropole) ; avant 1986, le décret n° 75-1098, dont l'index du JORF n'a que
-  le sommaire, et l'abattement de ses articles 3 et 11 ; depuis 2018,
-  l'exonération du libéral non réglementé que L. 631-1 range avec l'artisan,
-  et celle de Saint-Pierre-et-Miquelon (D. 756-6). Non mesuré. Le
-  micro-entrepreneur, dont la caisse neutralise les taux réduits des DOM pour
-  calculer ses droits (circulaires Cnav 2024/23 à 2026/12), est servi comme
-  elle le sert.
+  métropole) ; jusqu'en 1972, les décrets du 8 mars 1968, non lus ; de 1973 à
+  1975, le versement facultatif des cotisations sur la moitié du revenu
+  (décret n° 75-1098, article 11), quand le modèle compte ces années comme en
+  métropole ; de 1976 à 1978, la cotisation sans ajustement (article 6),
+  restée sur les revenus déclarés l'année précédente, ceux de l'avant-dernière
+  année ; du même décret, la cotisation de qui ne déclare pas (article 4),
+  l'année du début d'activité, sans cotisation, et la suivante, sur un forfait
+  abattu (article 5), l'aide familial (article 7), le renoncement au régime
+  transitoire (article 9), l'allocation aux vieux travailleurs non salariés
+  (article 12) ; l'assiette minimale de l'année abattue, au SMIC de la
+  métropole ; la cotisation des années abattues, que le modèle chiffre sur le
+  revenu déclaré ; depuis 2018, l'exonération du libéral non réglementé que
+  L. 631-1 range avec l'artisan, et celle de Saint-Pierre-et-Miquelon
+  (D. 756-6). Non mesuré. Le micro-entrepreneur, dont la caisse neutralise les
+  taux réduits des DOM pour calculer ses droits (circulaires Cnav 2024/23 à
+  2026/12), est servi comme elle le sert.
 - **Accre et Acre** — le modèle n'applique aux indépendants aucune exonération
   de début d'activité : il porte au compte leurs cotisations entières.
   L'Accre, puis l'Acre depuis 2019, exonère pourtant leur retraite de base,

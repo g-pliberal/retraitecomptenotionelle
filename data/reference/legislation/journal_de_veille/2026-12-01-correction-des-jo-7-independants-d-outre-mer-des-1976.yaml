@@ -1,0 +1,47 @@
+date: "2026-12-01"
+session: "action 191, corrections tirées des fac-similés du Journal officiel, n° 7 : les indépendants d'outre-mer de 1976 à 1985"
+consulte: >-
+  Le fac-similé du Journal officiel du 27 novembre 1975, p. 12178 et 12179 : le décret n°
+  75-1098 du 25 novembre 1975 (JORFTEXT000000500873), dont l'index JORF n'a que le
+  sommaire, articles 1er à 13. L'index LEGI, à jour du 30 novembre 2026 : les articles
+  2, 5 et 9 du décret n° 73-76 du 22 janvier 1973 (LEGIARTI000006765785,
+  LEGIARTI000006765788, LEGIARTI000006765793), et l'article 3 du décret n° 78-351 du
+  14 mars 1978 (LEGIARTI000006766103), qui assoit le RCO des artisans.
+trouve: >-
+  Le décret étend aux quatre départements, « à compter du 1er janvier 1976 » (article 13),
+  le décret n° 73-76, qui règle la cotisation des régimes de base de l'artisan et du
+  commerçant ; il exonère « du versement de toute cotisation » le revenu « égal ou
+  inférieur à 2 500 F » (article 2), et abat le revenu des autres de 50 % pour les
+  cotisations de 1976 et 1977, de 33,33 % pour 1978 et 1979, de 15 % pour 1980 et 1981
+  (article 3), revenu sur lequel se calculent les prestations (article 10). Le modèle ne
+  connaissait l'exonération que depuis 1986, sous D. 756-7, et à 381,12 €, si bien que
+  2 500 F tout juste (381,1225 €) n'étaient pas exonérés ; il n'abattait rien.
+  Corrigé, avec tests/test_outre_mer.py : l'exonération dès 1976, au franc près, sans
+  aucun trimestre, même quand le revenu passe le seuil d'un trimestre, comme en 1976 ;
+  l'abattement dans les trimestres et le salaire annuel moyen du régime de base, et non
+  dans le RCO des artisans, que le décret n° 78-351 assoit sur « les revenus
+  professionnels non-salariés de l'avant-dernière année civile déclarés ». Un commerçant
+  de La Réunion qui déclare 2 000 F en 1980 validait un trimestre sur l'assiette
+  minimale ; il n'en valide aucun. Une commerçante de la Martinique née en 1930, à 40 000
+  F par an de 1973 à 1990, ses années 1973 à 1975 comptées comme en métropole, partie à
+  soixante-deux ans : 1 813,96 € par an au lieu de 2 246,85 €.
+reste: >-
+  De 1973 à 1975, l'article 11 ne fait que permettre de verser les cotisations, jusqu'au
+  31 décembre 1976, sur un revenu abattu de moitié : le modèle compte ces années sur le
+  revenu entier, versées ou non. De 1976 à 1978, les cotisations « ne donnent pas lieu à
+  l'ajustement prévu par l'article L. 663-9 » (article 6) : elles restent calculées « sur
+  la base des revenus déclarés l'année précédente » (décret n° 73-76, articles 5 et 9),
+  ceux de l'avant-dernière année, qui jugent l'exonération et font les droits ; le
+  modèle prend le revenu de l'année même, comme de 2001 à 2016. Du décret n° 75-1098
+  encore : la cotisation de qui ne déclare pas (article 4) ; l'année du début
+  d'activité, sans cotisation, et la suivante, sur un revenu forfaitaire abattu (article
+  5) ; l'aide familial de l'artisan (article 7) ; l'abattement de l'article 19 du décret
+  n° 73-76, non lu, appliqué après le sien (article 8) ; le renoncement au régime
+  transitoire (article 9) ; l'allocation aux vieux travailleurs non salariés (article
+  12). L'assiette minimale de l'année abattue, au SMIC de la métropole, quand l'article
+  2 du décret n° 73-76 la fixe au SMIC « en vigueur », moindre outre-mer. Non lus : les
+  décrets n° 68-265 et 68-267 du 8 mars 1968, et le règlement de la complémentaire des
+  gérants de débits de tabac, que le modèle assoit sur le revenu déclaré. À relire :
+  l'exonération de « toute cotisation » atteint-elle le RCO de 1979 à 1985, que le modèle
+  en exonère ? Enfin, la cotisation des années abattues, que le modèle chiffre aux
+  recettes et au compte notionnel de la proposition sur le revenu déclaré.

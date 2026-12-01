@@ -3,9 +3,12 @@ id: exoneration_independants_outre_mer
 intitule: >-
   Exonération de toute cotisation de l'artisan et du commerçant des départements
   d'outre-mer dont le revenu de l'année ne dépasse pas le montant qu'un décret fixe :
-  2 500 F jusqu'en 2001, 390 € depuis 2002 (L. 756-3, L. 756-5, II, D. 756-7,
-  D. 756-6). L'année ne lui ouvre aucun droit : ni trimestre, ni salaire porté au
-  compte, ni point. L'abattement de moitié que L. 756-4 fait sur sa retraite de base
+  2 500 F de 1976 à 2001, 390 € depuis 2002 (décret n° 75-1098, article 2 ; L. 756-3,
+  L. 756-5, II, D. 756-7, D. 756-6). L'année ne lui ouvre aucun droit : ni trimestre,
+  ni salaire porté au compte, ni point. De 1976 à 1981, le revenu de qui n'est pas
+  exonéré est abattu de moitié, de 33,33 % puis de 15 % dans la cotisation et les
+  droits de son régime de base (décret n° 75-1098, articles 1er, 3 et 10), non dans
+  sa complémentaire. L'abattement de moitié que L. 756-4 fait sur sa retraite de base
   de 2000 à 2016, que la caisse tient pour une exonération génératrice de droits, ne
   change pas les siens.
 regimes: [cancava, organic, regime_general, rsi]
@@ -19,16 +22,33 @@ effet: >-
   7 508,18 € par an au lieu de 7 597,79 €. La règle joue pour les carrières qui portent
   le département, du relevé ou de la chronologie, et sur le site, dont la saisie dit les
   années travaillées outre-mer depuis le 3 novembre 2026 (action 177, étape 7) : cette
-  artisane y est un témoin de simulation, qui rend les mêmes 7 508,18 €.
+  artisane y est un témoin de simulation, qui rend les mêmes 7 508,18 €. Un
+  commerçant de La Réunion qui déclare 2 000 F en 1980 cotisait sur l'assiette
+  minimale (2 586 F, 394,23 €) et validait un trimestre ; il n'en valide aucun. Une
+  commerçante de la Martinique née en 1930, à 40 000 F par an de 1973 à 1990, ses
+  années 1973 à 1975 comptées comme en métropole, partie à soixante-deux ans :
+  1 813,96 € par an au lieu de 2 246,85 €, son revenu de 1976 à 1981 n'entrant au
+  compte qu'abattu ; artisane, elle garde son RCO, 399,50 €.
 sources:
-  lu_le: 2026-11-12
+  lu_le: 2026-12-01
   prochaine_relecture: 2027-01-31
   a_relire:
   - >-
-    Le décret n° 75-1098 du 25 novembre 1975, que D. 756-7 codifie en 1985 : le
-    montant de l'exonération avant 1986, et l'abattement de ses articles 3 et 11, que
-    D. 756-3 et D. 756-9 nomment. L'index du JORF n'en a que le sommaire, et LEGI
-    aucun article ; le texte est au Journal officiel du 27 novembre 1975.
+    Les décrets n° 68-265 et 68-267 du 8 mars 1968, qui régissent l'artisan et le
+    commerçant des départements d'outre-mer jusqu'en 1972, et l'article 19 du décret
+    n° 73-76 du 22 janvier 1973, dont l'article 8 du décret n° 75-1098 applique
+    l'abattement après le sien : non lus.
+  - >-
+    Le règlement de la complémentaire des gérants de débits de tabac, de 1976 à 1981 :
+    abattait-il le revenu de l'outre-mer ? Le modèle l'assoit sur le revenu déclaré,
+    comme le RCO des artisans, que le décret n° 78-351 assoit sur « les revenus
+    professionnels non-salariés de l'avant-dernière année civile déclarés ».
+  - >-
+    L'exonération de « toute cotisation » de l'article 2, antérieure au RCO des
+    artisans, l'atteint-elle de 1979 à 1985 ? Le décret n° 78-351 fixe au RCO une
+    cotisation minimale sans réserve pour l'outre-mer (article 3, I). Le modèle
+    exonère l'année de tous ses régimes, comme depuis 1986 sous L. 756-3 ; de même la
+    complémentaire des gérants de débits de tabac.
   - >-
     Ce que la caisse porte au compte de l'indépendant des DOM depuis 2017 :
     l'abattement dégressif de L. 756-4 et les deux premières années du créateur, sur
@@ -55,11 +75,46 @@ sources:
     reference: >-
       décret n° 75-1098 du 25 novembre 1975 relatif à l'assurance vieillesse des
       travailleurs non salariés des professions artisanales, industrielles et
-      commerciales des départements de la Guadeloupe, de la Guyane, de la Martinique
-      et de la Réunion (JORFTEXT000000500873) : l'index n'en a que le sommaire,
-      « ART. 1: APPLICATION DU DECRET 7376 DU 23-01-1973 [...] ART. 3 A 10:
-      COTISATIONS ». Index JORF à jour du 31 octobre 2026, lu le 31
-    date: 2026-10-31
+      commerciales des départements de la Guadeloupe, de la Guyane française, de la
+      Martinique et de la Réunion (JORFTEXT000000500873), dont l'index n'a que le
+      sommaire, lu
+      au fac-similé du Journal officiel du 27 novembre 1975, p. 12178 et 12179 : le
+      décret du 22 janvier 1973 « est applicable, sous réserve des dispositions
+      transitoires prévues ci-après », aux personnes qui exercent dans les quatre
+      départements une activité artisanale, industrielle ou commerciale (article
+      1er) ; « Sont exonérées du versement de toute cotisation » celles dont le revenu
+      « est égal ou inférieur à 2 500 F » (article 2) ; le revenu des autres « fait
+      l'objet d'un abattement dont le taux est fixé : A 50 p. 100 pour la
+      détermination des cotisations des années 1976 et 1977 ; A 33,33 p. 100 pour la
+      détermination des cotisations des années 1978 et 1979 ; A 15 p. 100 pour la
+      détermination des cotisations des années 1980 et 1981 » (article 3) ; « Les
+      prestations prévues à l'article L. 663-1 du code de la sécurité sociale sont
+      calculées compte tenu du revenu professionnel effectivement pris en
+      considération pour le calcul de la cotisation » (article 10) ; « applicables à
+      compter du 1er janvier 1976 » (article 13). Lu le 1er décembre
+    date: 2026-12-01
+  - type: legifrance
+    reference: >-
+      décret n° 73-76 du 22 janvier 1973, articles 2, 5 et 9 (LEGIARTI000006765785,
+      LEGIARTI000006765788, LEGIARTI000006765793) : la cotisation est assise sur les
+      revenus « tels qu'ils sont retenus pour l'assiette de l'impôt sur le revenu »,
+      sans pouvoir être inférieure à celle d'« un revenu égal à 200 fois le montant
+      horaire du salaire minimum de croissance en vigueur le 1er janvier de l'année
+      considérée » (article 2) ; « La cotisation due au titre d'une année civile est
+      calculée, à titre provisionnel, sur la base des revenus déclarés l'année
+      précédente » (article 5), puis ajustée « sur la base des revenus de l'année à
+      laquelle se rapportent ces cotisations » (article 9). Index LEGI à jour du 30
+      novembre 2026, lu le 1er décembre
+    date: 2026-12-01
+  - type: legifrance
+    reference: >-
+      décret n° 78-351 du 14 mars 1978, article 3 (LEGIARTI000006766103, rédaction du
+      19 mars 1978 au 21 décembre 1985) : « la cotisation annuelle du régime
+      d'assurance vieillesse complémentaire est assise sur les revenus professionnels
+      non-salariés de l'avant-dernière année civile déclarés dans les conditions
+      fixées à l'article 3 du décret du 22 janvier 1973 ». Index LEGI à jour du 30
+      novembre 2026, lu le 1er décembre
+    date: 2026-12-01
   - type: autre
     reference: >-
       Cnav, exposé « Validation des périodes de cotisations » (version du 13 novembre
@@ -95,6 +150,8 @@ textes_a_rattacher:
 - reference: >-
     code de la sécurité sociale, D. 756-8 (LEGIARTI000006739014, LEGIARTI000030034737)
 - reference: décret n° 75-1098 du 25 novembre 1975 (JORFTEXT000000500873)
+- reference: >-
+    décret n° 78-351 du 14 mars 1978, article 3 (LEGIARTI000006766103)
 textes_sans_effet:
 - id: LEGIARTI000034731520
   reference: code de la sécurité sociale, D. 756-7, rédaction du 12 mai 2017
@@ -105,10 +162,45 @@ textes_sans_effet:
     de laquelle les cotisations sont dues »
 approximations:
 - ecart: >-
-    Avant 1986, sous le décret n° 75-1098, dont l'index n'a pas le texte, la règle de
-    la métropole tient lieu : l'artisan des DOM sous le montant de l'époque cotise sur
-    l'assiette minimale.
-  effet: non mesuré ; un trimestre par an au plus, les années que le décret régissait
+    Avant 1976, la règle de la métropole tient lieu. Jusqu'en 1972, les décrets n°
+    68-265 et 68-267 du 8 mars 1968, non lus. De 1973 à 1975, l'article 11 du décret
+    n° 75-1098 permet seulement de « verser les cotisations afférentes à la période du
+    1er janvier 1973 au 31 décembre 1975 », jusqu'au 31 décembre 1976, sur un revenu
+    abattu « de 50 p. 100 » ; le modèle compte ces années sur le revenu entier,
+    versées ou non.
+  effet: >-
+    non mesuré ; les droits de 1973 à 1975 surestimés, du double pour qui a versé,
+    entiers pour qui n'a pas versé
+- ecart: >-
+    De 1976 à 1978, les cotisations « ne donnent pas lieu à l'ajustement prévu par
+    l'article L. 663-9 » (article 6) : elles restent calculées, comme la cotisation
+    provisionnelle, « sur la base des revenus déclarés l'année précédente » (décret
+    n° 73-76, articles 5 et 9), ceux de l'avant-dernière année, sur lesquels l'article
+    10 calcule les droits et l'article 2 juge l'exonération. Le modèle juge et abat
+    le revenu de l'année même, qu'il porte, comme de 2001 à 2016.
+  effet: >-
+    non mesuré ; nul à revenu constant ; à revenu qui croît, les droits de ces trois
+    années surestimés
+- ecart: >-
+    Le reste du décret n° 75-1098 : la cotisation de qui ne déclare pas (article 4) ;
+    l'année du début d'activité, sans cotisation, et la suivante, sur un revenu
+    forfaitaire abattu (article 5) ; l'aide familial de l'artisan, sur un forfait
+    abattu (article 7) ; l'abattement de l'article 19 du décret n° 73-76, après le
+    sien (article 8) ; le renoncement au régime transitoire (article 9) ;
+    l'allocation aux vieux travailleurs non salariés (article 12).
+  effet: non mesuré
+- ecart: >-
+    L'assiette minimale de l'année abattue est celle de la métropole, 200 heures du
+    SMIC de la métropole, quand le décret n° 73-76 la fixe au « salaire minimum de
+    croissance en vigueur » (article 2), moindre dans les départements d'outre-mer :
+    le plancher relève ainsi, au-delà du texte, le revenu abattu des petits revenus.
+  effet: non mesuré
+- ecart: >-
+    La cotisation de l'année abattue, que le modèle chiffre aux recettes et au compte
+    notionnel de la proposition (`compte.js`), reste calculée sur le revenu déclaré :
+    seuls les trimestres et le salaire annuel moyen du régime de base suivent le
+    revenu abattu.
+  effet: non mesuré ; aucune pension du scénario 1
 - ecart: >-
     De 2001 à 2016, la cotisation se calculait sur le revenu de l'avant-dernière
     année (L. 756-5) : la table compare au montant le revenu de l'année même, que le
@@ -131,19 +223,25 @@ approximations:
   effet: non mesuré
 code:
   moteur: >-
-    `_ligne_annuelle` exonère l'année de l'artisan, du commerçant ou du gérant d'un
+    `ligneAnnuelle` exonère l'année de l'artisan, du commerçant ou du gérant d'un
     débit de tabac qui cotise, hors du micro-entrepreneur, quand elle porte un
     département d'outre-mer (`outre_mer`) et que son revenu, positif, ne dépasse pas
-    le montant que `exoneration_outre_mer` lit pour son statut et l'année dans
-    `legislation/exoneration_independants_outre_mer.csv` (`ExonerationOutreMer.exonere`,
-    `exonereOutreMer`) : l'assiette minimale tombe, ses trimestres se valident sur son
-    seul revenu, aucun, et l'année ne verse pas de cotisation
-    (`cotisations_versees`), si bien que rien n'en va au salaire annuel moyen, aux
-    points ni au compte notionnel.
+    le montant que `exonereOutreMer` lit pour son statut et l'année dans
+    `legislation/exoneration_independants_outre_mer.csv` (`ExonerationOutreMer.exonere`
+    en Python) : l'assiette minimale tombe, l'année ne valide aucun trimestre et ne
+    verse pas de cotisation (`cotisations_versees`), si bien que rien n'en va au
+    salaire annuel moyen, aux points ni au compte notionnel. De 1976 à 1981,
+    `abattementOutreMer` donne la part dont l'année qui n'est pas exonérée est
+    abattue : `ligneAnnuelle` valide ses trimestres sur le revenu abattu, et
+    `assietteDeReference` le porte au salaire annuel moyen des régimes de la colonne
+    `regimes_abattus` ; la ligne garde le revenu déclaré, sur lequel la
+    complémentaire acquiert ses points.
   javascript: >-
-    moteur/js/carriere.js : ligneAnnuelle, exonereOutreMer
+    moteur/js/carriere.js : ligneAnnuelle, exonereOutreMer, abattementOutreMer ;
+    moteur/js/droit/liquider.js : assietteDeReference
   parametres: >-
-    legislation/exoneration_independants_outre_mer.csv : statuts, debut, fin, euros
+    legislation/exoneration_independants_outre_mer.csv : statuts, debut, fin, euros,
+    abattement, regimes_abattus
   tests:
   - tests/test_outre_mer.py
   - >-

@@ -14,7 +14,7 @@
 
 import { premierDuMois } from "../axes.js";
 import { DateMois, MOIS_PAR_AN, moisTravailles } from "../calendrier.js";
-import { revenuCotise, salaireMoyenAnnuel } from "../carriere.js";
+import { abattementOutreMer, revenuCotise, salaireMoyenAnnuel } from "../carriere.js";
 import * as chrono from "../chronologie.js";
 import { arrondi, formatFixe, formatPourcentage } from "../format.js";
 import { REGIME_DE_MAYOTTE } from "../macro.js";
@@ -2074,7 +2074,14 @@ export function assietteDeReference(moteur, periode, ligne) {
     return revenuCotise(moteur.macro, ligne.revenu, ligne.micro, ligne.annee,
       ligne.fraction_annee);
   }
-  return _assietteDeReference(moteur, periode, ligne);
+  // L'INDÉPENDANT D'OUTRE-MER, de 1976 à 1981 : son régime de base liquide le
+  // revenu abattu de sa cotisation (décret n° 75-1098, articles 3 et 10), sa
+  // complémentaire le revenu déclaré. Voir `abattementOutreMer`.
+  const assiette = _assietteDeReference(moteur, periode, ligne);
+  return ligne.outre_mer && ligne.cotise
+    ? assiette * (1 - abattementOutreMer(
+      moteur.macro.paquet, ligne.affiliation, ligne.annee, periode.regime))
+    : assiette;
 }
 
 /**
