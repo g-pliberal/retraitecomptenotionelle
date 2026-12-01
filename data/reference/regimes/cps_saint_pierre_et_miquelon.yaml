@@ -31,13 +31,17 @@ inventaire:
     - {reference: "décret n° 89-110 du 20 février 1989, article 9 (durée transitoire de 108 trimestres en 1987, plus 4 par an)", id: LEGIARTI000006774247}
     - {reference: "décret n° 2017-1000 du 10 mai 2017 relatif à l'assurance vieillesse-veuvage applicable à Saint-Pierre-et-Miquelon, article 3", id: LEGIARTI000034740766}
   manque: >-
-    Taux de cotisation : ceux du régime général tiennent lieu, quand les
-    taux de l'archipel sont écrits — 10,5 % en 1989, 11 % en 1996, 11,5 %
-    en 1998 (arrêtés du 11 juillet 1989, du 29 janvier 1996 et du 24
-    septembre 1998), 11,86 % en 2016 montant à 15,09 % en 2025, aucune part
-    déplafonnée avant 2027 (décret n° 89-110, art. 38-3, puis décret n°
-    2017-1000, art. 6-2) ; le plafond de l'archipel, de 1987 à 2015, fixé
-    par arrêté, n'est pas dans l'index. Le régime d'avant août 1987
+    Taux de cotisation : ceux de l'archipel, datés dans
+    legislation/taux_cotisation_saint_pierre_et_miquelon.csv — 9,5 % en
+    1987 (arrêté du 20 mars 1984, lu dans son analyse), 10,5 % au 1er
+    septembre 1989, 11 % en 1996, 11,5 % en 1998 (arrêtés du 11 juillet
+    1989 et du 29 janvier 1996), 11,86 % en 2016 montant à 15,09 % en 2025,
+    plus 0,20 % depuis 2025, aucune part déplafonnée avant 2027 (décret n°
+    89-110, art. 38-3, puis décret n° 2017-1000, art. 6-2 et 6-3) ; la
+    table les prend au 1er janvier de chaque année, et le taux propre du
+    non-salarié (11,5 % depuis l'arrêté du 24 septembre 1998) n'est pas
+    porté ; le plafond de l'archipel, de 1987 à 2015, fixé par arrêté,
+    n'est pas dans l'index : le plafond national en tient lieu. Le régime d'avant août 1987
     (ordonnance n° 77-1102) n'est pas porté, ni le forfait de 97 000 F
     revalorisé des années 1960 à 1987 (décret n° 89-110, art. 8). Le revenu
     annuel moyen n'est pas celui du droit : toute la carrière avant le 1er
@@ -442,120 +446,134 @@ liquidation:
       précédente jusqu'au 28 février (`date_effet`).
 cotisation:
   - du: 1987-01-01
-    au: 1988-01-01
-    assiette: plafonnee
-    taux_cotisation_retraite: 0.1461
-    part_salariale: 0.4390
-    taux_cotisation_deplafonnee: 0.0044
-    part_salariale_deplafonnee: 0.0000
-  - du: 1988-01-01
-    au: 1989-01-01
-    assiette: plafonnee
-    taux_cotisation_retraite: 0.1461
-    part_salariale: 0.4390
-    taux_cotisation_deplafonnee: 0.0044
-    part_salariale_deplafonnee: 0.0000
-  - du: 1989-01-01
     au: 1990-01-01
     assiette: plafonnee
-    taux_cotisation_retraite: 0.1461
-    part_salariale: 0.4390
-    taux_cotisation_deplafonnee: 0.0044
-    part_salariale_deplafonnee: 0.0000
+    taux_cotisation_retraite: 0.095000
+    part_salariale: 0.473684
+    taux_cotisation_deplafonnee: 0.000000
+    part_salariale_deplafonnee: 0.000000
   - du: 1990-01-01
-    au: 1991-01-01
-    assiette: plafonnee
-    taux_cotisation_retraite: 0.1461
-    part_salariale: 0.4390
-    taux_cotisation_deplafonnee: 0.0044
-    part_salariale_deplafonnee: 0.0000
-  - du: 1991-01-01
-    au: 1992-01-01
-    assiette: plafonnee
-    taux_cotisation_retraite: 0.1461
-    part_salariale: 0.4390
-    taux_cotisation_deplafonnee: 0.0044
-    part_salariale_deplafonnee: 0.0000
-  - du: 1992-01-01
-    au: 1993-01-01
-    assiette: plafonnee
-    taux_cotisation_retraite: 0.1461
-    part_salariale: 0.4390
-    taux_cotisation_deplafonnee: 0.0044
-    part_salariale_deplafonnee: 0.0000
-  - du: 1993-01-01
-    au: 1994-01-01
-    assiette: plafonnee
-    taux_cotisation_retraite: 0.1461
-    part_salariale: 0.4390
-    taux_cotisation_deplafonnee: 0.0044
-    part_salariale_deplafonnee: 0.0000
-  - du: 1994-01-01
-    au: 1995-01-01
-    assiette: plafonnee
-    taux_cotisation_retraite: 0.1475
-    part_salariale: 0.4441
-    taux_cotisation_deplafonnee: 0.0160
-    part_salariale_deplafonnee: 0.0000
-  - du: 1995-01-01
-    au: 1996-01-01
-    assiette: plafonnee
-    taux_cotisation_retraite: 0.1475
-    part_salariale: 0.4441
-    taux_cotisation_deplafonnee: 0.0160
-    part_salariale_deplafonnee: 0.0000
-  - du: 1996-01-01
     au: 1997-01-01
     assiette: plafonnee
-    taux_cotisation_retraite: 0.1475
-    part_salariale: 0.4441
-    taux_cotisation_deplafonnee: 0.0160
-    part_salariale_deplafonnee: 0.0000
+    taux_cotisation_retraite: 0.105000
+    part_salariale: 0.523810
+    taux_cotisation_deplafonnee: 0.000000
+    part_salariale_deplafonnee: 0.000000
   - du: 1997-01-01
     au: 1998-01-01
     assiette: plafonnee
-    taux_cotisation_retraite: 0.1475
-    part_salariale: 0.4441
-    taux_cotisation_deplafonnee: 0.0160
-    part_salariale_deplafonnee: 0.0000
+    taux_cotisation_retraite: 0.110000
+    part_salariale: 0.500000
+    taux_cotisation_deplafonnee: 0.000000
+    part_salariale_deplafonnee: 0.000000
   - du: 1998-01-01
-    au: 2011-01-01
-    assiette: plafonnee
-    taux_cotisation_retraite: 0.1475
-    part_salariale: 0.4441
-    taux_cotisation_deplafonnee: 0.0160
-    part_salariale_deplafonnee: 0.0000
-  - du: 2011-01-01
     au: 2016-01-01
     assiette: plafonnee
-    taux_cotisation_retraite: 0.1533
-    part_salariale: 0.4463
-    taux_cotisation_deplafonnee: 0.0210
-    part_salariale_deplafonnee: 0.1429
+    taux_cotisation_retraite: 0.115000
+    part_salariale: 0.521739
+    taux_cotisation_deplafonnee: 0.000000
+    part_salariale_deplafonnee: 0.000000
   - du: 2016-01-01
     au: 2017-01-01
     assiette: plafonnee
-    taux_cotisation_retraite: 0.1533
-    part_salariale: 0.4463
-    taux_cotisation_deplafonnee: 0.0210
-    part_salariale_deplafonnee: 0.1429
+    taux_cotisation_retraite: 0.118600
+    part_salariale: 0.512648
+    taux_cotisation_deplafonnee: 0.000000
+    part_salariale_deplafonnee: 0.000000
   - du: 2017-01-01
+    au: 2018-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.122100
+    part_salariale: 0.504505
+    taux_cotisation_deplafonnee: 0.000000
+    part_salariale_deplafonnee: 0.000000
+  - du: 2018-01-01
+    au: 2019-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.125800
+    part_salariale: 0.496820
+    taux_cotisation_deplafonnee: 0.000000
+    part_salariale_deplafonnee: 0.000000
+  - du: 2019-01-01
+    au: 2020-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.129400
+    part_salariale: 0.489181
+    taux_cotisation_deplafonnee: 0.000000
+    part_salariale_deplafonnee: 0.000000
+  - du: 2020-01-01
+    au: 2021-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.133000
+    part_salariale: 0.481955
+    taux_cotisation_deplafonnee: 0.000000
+    part_salariale_deplafonnee: 0.000000
+  - du: 2021-01-01
+    au: 2022-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.136500
+    part_salariale: 0.475458
+    taux_cotisation_deplafonnee: 0.000000
+    part_salariale_deplafonnee: 0.000000
+  - du: 2022-01-01
     au: 2023-01-01
     assiette: plafonnee
-    taux_cotisation_retraite: 0.1533
-    part_salariale: 0.4463
-    taux_cotisation_deplafonnee: 0.0210
-    part_salariale_deplafonnee: 0.1429
+    taux_cotisation_retraite: 0.140100
+    part_salariale: 0.468951
+    taux_cotisation_deplafonnee: 0.000000
+    part_salariale_deplafonnee: 0.000000
   - du: 2023-01-01
+    au: 2024-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.143700
+    part_salariale: 0.462770
+    taux_cotisation_deplafonnee: 0.000000
+    part_salariale_deplafonnee: 0.000000
+  - du: 2024-01-01
+    au: 2025-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.147400
+    part_salariale: 0.457259
+    taux_cotisation_deplafonnee: 0.000000
+    part_salariale_deplafonnee: 0.000000
+  - du: 2025-01-01
     au: 2026-01-01
     assiette: plafonnee
-    taux_cotisation_retraite: 0.1545
-    part_salariale: 0.4466
-    taux_cotisation_deplafonnee: 0.0241
-    part_salariale_deplafonnee: 0.1660
+    taux_cotisation_retraite: 0.152900
+    part_salariale: 0.452583
+    taux_cotisation_deplafonnee: 0.000000
+    part_salariale_deplafonnee: 0.000000
   - du: 2026-01-01
+    au: 2027-01-01
     assiette: plafonnee
-    taux_cotisation_retraite: 0.1545
-    part_salariale: 0.4466
-    taux_cotisation_deplafonnee: 0.0241
-    part_salariale_deplafonnee: 0.1660
+    taux_cotisation_retraite: 0.156500
+    part_salariale: 0.447284
+    taux_cotisation_deplafonnee: 0.000000
+    part_salariale_deplafonnee: 0.000000
+  - du: 2027-01-01
+    au: 2028-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.156500
+    part_salariale: 0.447284
+    taux_cotisation_deplafonnee: 0.005800
+    part_salariale_deplafonnee: 0.172414
+  - du: 2028-01-01
+    au: 2029-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.156500
+    part_salariale: 0.447284
+    taux_cotisation_deplafonnee: 0.011500
+    part_salariale_deplafonnee: 0.173913
+  - du: 2029-01-01
+    au: 2030-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.156500
+    part_salariale: 0.447284
+    taux_cotisation_deplafonnee: 0.017200
+    part_salariale_deplafonnee: 0.174419
+  - du: 2030-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.156500
+    part_salariale: 0.447284
+    taux_cotisation_deplafonnee: 0.025100
+    part_salariale_deplafonnee: 0.159363

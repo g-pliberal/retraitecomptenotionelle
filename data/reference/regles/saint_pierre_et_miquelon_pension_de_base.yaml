@@ -49,6 +49,8 @@ versions:
   - {id: LEGIARTI000006774252, article: "décret n° 89-110 du 20 février 1989, article 14", en_vigueur: 1989-02-22}
   - {id: LEGIARTI000006771091, article: "décret n° 96-72 du 29 janvier 1996, article 1er", en_vigueur: 1996-01-31}
   - {id: LEGIARTI000006771093, article: "décret n° 96-72 du 29 janvier 1996, article 3", en_vigueur: 1996-01-31}
+  - {id: JORFTEXT000000473617, reference: "arrêté du 12 septembre 1983 relatif aux taux des cotisations au régime de protection sociale de Saint-Pierre-et-Miquelon, article 6 (fac-similé du Journal officiel, p. 3060)", publie_le: 1983-10-09}
+  - {id: JORFTEXT000000655536, reference: "arrêté du 20 mars 1984 relatif aux taux des cotisations au régime de protection sociale de Saint-Pierre-et-Miquelon (analyse du Journal officiel)", publie_le: 1984-03-30}
   - {id: JORFTEXT000000479787, reference: "arrêté du 11 juillet 1989 fixant le taux des cotisations au régime d'assurance vieillesse de Saint-Pierre-et-Miquelon (analyse du Journal officiel)", publie_le: 1989-08-05}
   - {id: JORFARTI000002330312, reference: "arrêté du 29 janvier 1996 modifiant l'arrêté du 12 septembre 1983 relatif aux taux des cotisations au régime de protection sociale de Saint-Pierre-et-Miquelon, article 1er", publie_le: 1996-01-31}
   - {id: JORFARTI000002138276, reference: "arrêté du 24 septembre 1998 modifiant l'arrêté du 12 septembre 1983, article 1er (article 10 : non-salariés)", publie_le: 1998-10-17}
@@ -107,8 +109,10 @@ versions:
       du 11 juillet 1989) ; 5,5 % et 5,5 % pour les rémunérations versées depuis le 1er
       février 1996, la part salariale portée à 6 % au 1er janvier 1998 (arrêté du 29
       janvier 1996) ; 11,5 % pour le non-salarié (arrêté du 24 septembre 1998) ; aucun
-      arrêté de l'index ne les change jusqu'en 2015, et le taux d'avant septembre 1989
-      (article 6 de l'arrêté du 12 septembre 1983) n'y est pas
+      arrêté de l'index ne les change jusqu'en 2015 ; avant septembre 1989, 9,5 %, « 5 %
+      à la charge de l'employeur, 4,50 % à la charge du salarié » (arrêté du 20 mars
+      1984, remplaçant l'article 6 de l'arrêté du 12 septembre 1983, qui fixait 8,5 %,
+      « 5 p. 100 à la charge de l'employeur ; 3,50 p. 100 à la charge du salarié »)
   exemples: aucun trouvé
 - id: ordonnance_de_2015
   statut: lue
@@ -225,17 +229,22 @@ approximations:
     peu d'années, et ceux qui travaillent au-delà du taux plein, dont la surcote manque
 - version: [loi_de_1987, ordonnance_de_2015, reforme_de_2023, suspension_de_2026]
   ecart: >-
-    Les taux de cotisation sont écrits : 10,5 % en 1989, 11 % en 1996, 11,5 % depuis
-    1998, 11,86 % en 2016 montant à 15,09 % en 2025, plus 0,20 % depuis 2025, et aucune
-    part déplafonnée avant 2027 ; la fiche de régime, qui les disait fixés localement et
-    absents de l'index, prête ceux du régime général, 14,61 % à 15,45 % plafonnés et
-    0,44 % à 2,41 % déplafonnés.
+    Les taux de cotisation de l'archipel sont portés (correction n° 11 des Journaux
+    officiels, le 1er décembre 2026), mais au 1er janvier de chaque année, comme toute
+    la table annuelle : 9,5 % toute l'année 1989, quand 10,5 % courent depuis le 1er
+    septembre, et 10,5 % toute l'année 1996, quand 11 % courent depuis le 1er février ;
+    le non-salarié cotise au taux du salarié et de son employeur, quand l'arrêté du 24
+    septembre 1998 lui fixe 11,5 % ; le plafond de 1987 à 2015 est le plafond national ;
+    au-delà de 2026, les taux nationaux sont ceux de 2026, que la loi rend applicables
+    sous le plafond, puis sur la totalité depuis 2030. Les arrêtés du 20 mars 1984 et
+    du 11 juillet 1989 ne sont lus que dans l'analyse du Journal officiel.
   effet: >-
-    la cotisation simulée est trop haute, de 42 à 52 % de 1989 à 2016, de 17 % en 2025 ;
-    la pension, en annuités, n'en dépend pas, mais l'effort contributif comparé dans
-    les scénarios, oui
+    la cotisation de 1989 est trop basse d'un tiers d'année à 1 point, celle de 1996
+    trop basse de onze mois à 0,5 point ; le plafond, non mesuré ; la pension, en
+    annuités, n'en dépend pas, mais l'effort contributif comparé dans les scénarios,
+    oui
 sources:
-  lu_le: 2026-11-12
+  lu_le: 2026-12-01
   prochaine_relecture: 2027-04-16
   a_relire:
   - >-
@@ -243,13 +252,24 @@ sources:
     87-563, article 5, 3°, f), dans le décret n° 2017-1000, article 3, et dire s'il
     reprend les 97 000 F revalorisés du décret n° 89-110.
   - >-
-    Relever le plafond de l'archipel de 1987 à 2015, fixé par arrêté, et le taux de
-    l'article 6 de l'arrêté du 12 septembre 1983, que l'index ne donne pas.
+    Relever le plafond de l'archipel de 1987 à 2015, fixé par arrêté, et relire au
+    fac-similé les arrêtés du 20 mars 1984 (JO du 30 mars 1984) et du 11 juillet 1989
+    (JO du 5 août 1989), que l'index ne donne que par leur analyse.
   - >-
     Lire les articles 21 à 38 de la loi n° 87-563 et 19 à 38-2 du décret n° 89-110
     (réversion, allocations minimales), et le régime de l'ordonnance n° 77-1102
     d'avant août 1987.
   lectures:
+  - type: jorf
+    reference: >-
+      correction n° 11 des Journaux officiels manquants : l'arrêté du 12 septembre 1983,
+      article 6, au fac-similé du JO du 9 octobre 1983, p. 3060 ; dans l'index JORF du
+      dépôt à jour au 30 novembre 2026, les analyses des arrêtés du 20 mars 1984
+      (JORFTEXT000000655536) et du 11 juillet 1989 (JORFTEXT000000479787), l'arrêté du 29
+      janvier 1996 (JORFTEXT000000172027) ; dans l'index LEGI, le décret n° 89-110,
+      article 38-3, le décret n° 2017-1000, articles 6-2 et 6-3, la loi n° 87-563,
+      article 4 ; les taux datés dans legislation/taux_cotisation_saint_pierre_et_miquelon.csv
+    date: 2026-12-01
   - type: legifrance
     reference: >-
       action 184, étape 6, les rédactions en vigueur ou à venir que la fiche n'avait pas
