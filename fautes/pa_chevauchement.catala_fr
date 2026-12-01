@@ -1,0 +1,438 @@
+# La prolongation d'activité de deux ans au-delà de la limite d'âge (fonctionnaires de l'État, 1948-2009), lue dans les seuls textes
+
+Seconde lecture du 1er décembre 2026, écrite depuis les fac-similés du Journal
+officiel du 19 décembre 1948 et du 10 août 1953 et l'index LEGI et JORF de la
+DILA, **avant d'ouvrir les fiches `prolongation_activite_categorie_active` et
+`exceptions_a_la_limite_d_age`, le moteur ou la note du chantier qui les
+corrige**. Ce que j'avais vu avant d'écrire est dit dans le compte rendu.
+
+La règle : un fonctionnaire civil de l'État atteint par la limite d'âge de
+son emploi peut obtenir, s'il le demande avant et s'il est apte, de rester
+deux ans de plus. On rend trois choses : si cette prolongation lui est
+ouverte, sa durée maximale en mois, et l'âge jusqu'auquel il peut alors
+rester en fonction.
+
+**La règle n'est écrite que pour l'État.** Ce qu'elle devient pour les
+agents des collectivités locales et des hôpitaux est une décision ouverte du
+propriétaire : la partie 6 donne les textes, sans trancher.
+
+La date qui commande est le jour où le fonctionnaire atteint sa limite
+d'âge : c'est avant ce jour qu'il demande, et ce jour-là que la prolongation
+commence. Les âges sont en mois : 65 ans font 780 mois, 70 ans 840.
+
+## 1. Avant le décret de 1948
+
+### Loi n° 48-1450 du 20 septembre 1948, article 8, III (JO du 21 septembre 1948)
+
+« Les services accomplis postérieurement à la limite d'âge ne peuvent être
+pris en compte dans une pension, sauf dans les cas exceptionnels prévus par
+une loi. »
+
+Je n'ai lu aucun texte d'avant le 18 décembre 1948 qui ouvre une
+prolongation : la règle rend « non ouverte », au titre du décret de 1948
+seulement. S'il existait un autre maintien en fonction avant lui, cette
+lecture ne le voit pas.
+
+```catala
+déclaration champ d'application ProlongationDActivité:
+  entrée date_de_la_limite contenu date
+  entrée limite_de_l_emploi_en_mois contenu entier
+  entrée recul_en_mois contenu entier
+  entrée catégorie_b contenu booléen
+  entrée demande_avant_la_limite contenu booléen
+  entrée aptitude contenu booléen
+  entrée exclu contenu booléen
+  résultat prolongation_ouverte contenu booléen
+  résultat prolongation_en_mois contenu entier
+  résultat âge_maximal_en_mois contenu entier
+
+champ d'application ProlongationDActivité:
+  étiquette versions
+  définition prolongation_ouverte
+  sous condition date_de_la_limite < |1948-12-21|
+  conséquence égal à faux
+```
+
+## 2. Le décret de 1948 : deux ans pour tous, sans passer soixante-dix ans
+
+### Décret n° 48-1907 du 18 décembre 1948, article 2 (JO du 19 décembre 1948, p. 12326)
+
+« Une prolongation d'activité de deux ans pourra être accordée aux intéressés
+qui en feront la demande avant d'être atteints par la limite d'âge et qui
+justifieront réunir les conditions intellectuelles et physiques suffisantes
+pour l'exercice de leurs fonctions. En cas de contestation sur ce point, la
+commission de réforme prévue à l'article 20 de la loi du 14 avril 1924 sera
+appelée à donner son avis. […]
+
+En aucun cas, l'application des dispositions de l'alinéa qui précède ne
+pourra avoir pour effet de porter le maintien en fonction au delà de
+soixante-dix ans. »
+
+« Pourra être accordée » : c'est une faculté de l'administration, non un
+droit. La règle dit à qui la prolongation est ouverte et jusqu'où elle peut
+aller, pas si elle a été accordée.
+
+### Décret n° 48-1907, article 3
+
+« Les dispositions de l'article précédent ne sont pas applicables :
+
+a) Aux fonctionnaires du corps préfectoral, des conseils de préfecture et du
+tribunal administratif d'Alsace et de Lorraine ;
+
+b) Aux fonctionnaires de police dont la limite d'âge reste fixée par la loi
+validée n° 615 du 5 novembre 1943 et l'article 8 de la loi 47-579 du 3 mars
+1947 ;
+
+c) Aux fonctionnaires des cadres civils relevant du ministre de la France
+d'outre-mer lorsque ces cadres sont astreints au tour de service
+outre-mer. »
+
+Le décret, qui porte sur « les personnels civils de l'Etat, des
+établissements publics de l'Etat et d'autres organismes », ne dit pas quand
+il s'applique : il vaut dès qu'il est obligatoire, un jour franc après le
+Journal officiel du 19 décembre 1948 (décret du 5 novembre 1870, article 2),
+soit le 21 décembre 1948 à Paris. LEGI le date du 19 (LEGITEXT000006060508) ;
+l'écart ne touche que qui atteint sa limite ces deux jours-là.
+
+Son article 1er dit que le recul de limite d'âge pour charges de famille
+(loi du 18 août 1936, article 4) s'apprécie le jour où la limite de l'emploi
+est atteinte : la prolongation vient après ce recul. C'est aussi l'ordre que
+donne en 2009 le texte qui lui succède (décret n° 2009-1744, article 2).
+
+```catala
+champ d'application ProlongationDActivité:
+  étiquette versions
+  définition prolongation_ouverte
+  sous condition
+    date_de_la_limite >= |1948-12-21| et date_de_la_limite < |1953-09-10|
+  conséquence égal à
+    demande_avant_la_limite et aptitude et non exclu
+```
+
+## 3. Le décret de 1953 : la prolongation ne reste qu'à la catégorie B dont la limite est sous soixante-cinq ans
+
+### Décret n° 53-711 du 9 août 1953, article 1er (JO du 10 août 1953, p. 7055 ; LEGIARTI000006501737)
+
+« Les limites d'âge des fonctionnaires civils des cadres métropolitains et
+des magistrats de l'ordre judiciaire, y compris ceux des départements du
+Bas-Rhin, du Haut-Rhin et de la Moselle, telles qu'elles ont été fixées par
+l'article 10 de la loi du 15 février 1946 et l'article 21 de la loi du 8 août
+1947, sont relevées de deux ans, sans pouvoir excéder soixante-dix ans, et
+sont exclusives de toute prolongation au delà de la limite d'âge résultant de
+textes législatifs ou réglementaires en vigueur.
+
+Toutefois, les fonctionnaires occupant des emplois classés dans la catégorie
+B et dont la limite d'âge fixée en application de l'alinéa 1er ci-dessus est
+inférieure à soixante-cinq ans, pourront continuer à bénéficier, sur leur
+demande, des dispositions de l'article 2 du décret n° 48-1907 du 18 décembre
+1948.
+
+Sont maintenues en vigueur les dispositions de l'article 4 de la loi du 18
+août 1936 et de l'article 18 de la loi du 27 février 1948 relatives au recul
+de la limite d'âge, ainsi que celles de l'article 16 de la loi du 14
+septembre 1948 et de la loi du 25 mars 1952.
+
+Les dispositions des premier et deuxième alinéas ci-dessus ne sont pas
+applicables aux personnels visés à l'article 8 de la loi n° 47-579 du 30 mars
+1947. »
+
+### Décret n° 53-711, article 4
+
+« Les dispositions des articles précédents auront effet à compter du 1er
+septembre 1953 sauf en ce qui concerne les gouverneurs de la France
+d'outre-mer et les préfets pour lesquels ces dispositions prendront effet
+respectivement du 1er janvier 1956 et du 1er janvier 1958. »
+
+La limite de l'emploi qu'on compare à soixante-cinq ans est celle du statut,
+déjà relevée de deux ans, avant tout recul personnel. Les policiers restent
+hors de la prolongation, comme en 1948. Les préfets, dont la date est à
+part, en étaient déjà exclus par l'article 3 du décret de 1948 ; je range
+aussi les gouverneurs sous l'entrée `exclu`, sans avoir lu leur statut.
+
+Des statuts spéciaux postérieurs peuvent fermer la prolongation à un corps
+de catégorie active : je ne les ai pas lus, et l'entrée `exclu` les porte.
+
+```catala
+champ d'application ProlongationDActivité:
+  étiquette versions
+  définition prolongation_ouverte
+  sous condition
+    date_de_la_limite >= |1953-09-01| et date_de_la_limite < |2010-01-01|
+  conséquence égal à
+    catégorie_b et limite_de_l_emploi_en_mois < 65 * 12
+    et demande_avant_la_limite et aptitude et non exclu
+```
+
+## 4. Le 1er janvier 2010 : le décret de 1948 est abrogé
+
+### Décret n° 2009-1744 du 30 décembre 2009 (JO du 31 décembre 2009 ; JORFTEXT000021572398)
+
+La notice de l'index : « Abrogation des décret 48-1907 et 62-217. » LEGI
+clôt le décret de 1948 au 1er janvier 2010 (LEGITEXT000006060508).
+
+### Loi n° 84-834 du 13 septembre 1984, article 1-3 (LEGIARTI000019959717, en vigueur le 1er janvier 2010)
+
+« […] les fonctionnaires régis par la loi n° 83-634 du 13 juillet 1983
+portant droits et obligations des fonctionnaires appartenant à des corps ou
+des cadres d'emplois dont la limite d'âge est inférieure à soixante-cinq ans
+sont, sur leur demande, lorsqu'ils atteignent cette limite d'âge, maintenus
+en activité jusqu'à l'âge de soixante-cinq ans, dans les conditions prévues
+par décret en Conseil d'Etat, sous réserve de leur aptitude physique. »
+
+Depuis le 1er janvier 2010 c'est ce maintien jusqu'à soixante-cinq ans qui
+joue, pour les trois fonctions publiques : il n'est pas dans cette règle,
+qui rend « non ouverte ». **Je n'ai pas lu les articles 1er, 8 et 9 du
+décret de 2009**, absents de l'index : je ne sais pas ce qu'il prévoit pour
+qui était en prolongation le 1er janvier 2010. La règle laisse courir les
+deux ans de qui a atteint sa limite avant ce jour.
+
+```catala
+champ d'application ProlongationDActivité:
+  étiquette versions
+  définition prolongation_ouverte
+  sous condition date_de_la_limite >= |2010-01-01|
+  conséquence égal à faux
+```
+
+## 5. La durée, et l'âge jusqu'auquel on peut rester
+
+Deux ans au plus, sans que le maintien en fonction passe soixante-dix ans
+(article 2, second alinéa). Depuis 1953 ce plafond ne mord plus : une limite
+sous soixante-cinq ans, reculée de trois ans au plus, prolongée de deux, ne
+passe pas soixante-dix ans.
+
+```catala
+champ d'application ProlongationDActivité:
+  définition prolongation_en_mois égal à
+    si non prolongation_ouverte alors 0
+    sinon
+      (si limite_de_l_emploi_en_mois + recul_en_mois + 24 <= 70 * 12
+       alors 24
+       sinon
+         (si limite_de_l_emploi_en_mois + recul_en_mois < 70 * 12
+          alors 70 * 12 - (limite_de_l_emploi_en_mois + recul_en_mois)
+          sinon 0))
+
+  définition âge_maximal_en_mois égal à
+    limite_de_l_emploi_en_mois + recul_en_mois + prolongation_en_mois
+```
+
+### Loi n° 64-1339 du 26 décembre 1964, article 13 (LEGIARTI000006450759)
+
+« Les services accomplis par les fonctionnaires civils au-delà de la limite
+d'âge, en application de l'article 2 du décret n° 48-1907 du 18 décembre 1948
+et du décret n° 62-217 du 26 février 1962, sont pris en compte à titre de
+services effectifs dans la constitution du droit et la liquidation de la
+pension. »
+
+Les deux ans comptent donc pour la pension. Avant cette loi, je n'ai pas lu
+le texte qui le dit pour l'État ; je n'en ai qu'un témoin indirect, le
+décret des agents locaux de 1949 (partie 6), qui compte la prolongation
+« dans des conditions identiques à celles appliquées aux fonctionnaires de
+l'Etat ». Je n'ai pas lu non plus le décret n° 62-217, absent de l'index.
+
+## 6. Les agents des collectivités locales et des hôpitaux : les textes, sans trancher
+
+### Décret n° 53-711 du 9 août 1953, article 3
+
+« Les fonctionnaires et agents des collectivités locales et, sous réserve
+d'adaptations […], les personnels ouvriers affiliés au régime de retraite de
+la loi du 2 août 1949 seront soumis à des limites d'âge qui ne pourront être
+inférieures à celles des fonctionnaires civils modifiées par les dispositions
+de l'article 1er ci-dessus. »
+
+### Décret n° 49-1416 du 5 octobre 1949, article 2, II (LEGIARTI000006351680, du 14 octobre 1949 au 21 janvier 1955)
+
+« Les services accomplis postérieurement à la limite d'âge ne peuvent être
+pris en compte dans une pension. Toutefois, lorsqu'une collectivité aura
+décidé statutairement d'accorder à des agents la possibilité de prolonger
+leur activité au-delà de la limite d'âge, dans les mêmes conditions que
+celles fixées à l'article 2 du décret n° 48-1907 du 18 décembre 1948, cette
+prolongation sera prise en compte dans la pension, dans des conditions
+identiques à celles appliquées aux fonctionnaires de l'Etat. Les services
+ainsi pris en compte sont dans tous les cas arrêtés à soixante-cinq ans pour
+les agents occupant un emploi de la catégorie A et à soixante ans pour ceux
+occupant un emploi de la catégorie B. »
+
+La rédaction de 1955 (LEGIARTI000006351681, jusqu'au 1er décembre 1964) et le
+décret n° 65-773 du 9 septembre 1965, article 2, II (LEGIARTI000006368179,
+jusqu'au 1er janvier 2004) gardent la même condition, « lorsqu'une
+collectivité aura décidé statutairement », en visant aussi l'article 1er du
+décret de 1953, sans plus arrêter les services à soixante ou soixante-cinq
+ans. Depuis le 1er janvier 2004, le décret n° 2003-1306, article 9 : « Les
+services accomplis postérieurement à la limite d'âge dans les conditions
+prévues par la loi sont pris en compte dans la pension. »
+
+Pour ces agents la prolongation tient donc à une décision statutaire de
+chaque collectivité, que les textes ne donnent pas. Je n'ai pas cherché le
+statut des agents des hôpitaux. C'est au propriétaire de dire ce que le
+modèle en retient.
+
+## 7. Des cas, calculés à la main depuis les textes
+
+Le fonctionnaire des cas a demandé la prolongation avant sa limite, il est
+apte, il n'est pas exclu et n'a pas de recul, sauf mention contraire.
+
+```catala
+#[test]
+déclaration champ d'application Cas:
+  résultat le_20_décembre_1948 contenu booléen
+  résultat le_21_décembre_1948 contenu entier
+  résultat catégorie_b_en_1950 contenu entier
+  résultat limite_de_69_ans_en_1950 contenu entier
+  résultat limite_de_70_ans_en_1950 contenu entier
+  résultat catégorie_a_fin_août_1953 contenu entier
+  résultat catégorie_a_en_septembre_1953 contenu booléen
+  résultat catégorie_b_en_septembre_1953 contenu entier
+  résultat limite_de_55_ans_en_1975 contenu entier
+  résultat catégorie_b_à_65_ans_en_1975 contenu booléen
+  résultat presque_65_ans_en_1975 contenu booléen
+  résultat policier_en_1975 contenu booléen
+  résultat sans_demande_en_1975 contenu booléen
+  résultat inapte_en_1975 contenu booléen
+  résultat fin_décembre_2009 contenu entier
+  résultat premier_janvier_2010 contenu booléen
+  résultat avec_trois_ans_de_recul_en_1975 contenu entier
+  résultat recul_et_plafond_en_1950 contenu entier
+
+champ d'application Cas:
+  définition le_20_décembre_1948 égal à
+    (résultat de ProlongationDActivité avec
+      { -- date_de_la_limite: |1948-12-20| -- limite_de_l_emploi_en_mois: 756
+        -- recul_en_mois: 0 -- catégorie_b: faux
+        -- demande_avant_la_limite: vrai -- aptitude: vrai
+        -- exclu: faux }).prolongation_ouverte
+  définition le_21_décembre_1948 égal à
+    (résultat de ProlongationDActivité avec
+      { -- date_de_la_limite: |1948-12-21| -- limite_de_l_emploi_en_mois: 756
+        -- recul_en_mois: 0 -- catégorie_b: faux
+        -- demande_avant_la_limite: vrai -- aptitude: vrai
+        -- exclu: faux }).âge_maximal_en_mois
+  définition catégorie_b_en_1950 égal à
+    (résultat de ProlongationDActivité avec
+      { -- date_de_la_limite: |1950-03-01| -- limite_de_l_emploi_en_mois: 696
+        -- recul_en_mois: 0 -- catégorie_b: vrai
+        -- demande_avant_la_limite: vrai -- aptitude: vrai
+        -- exclu: faux }).âge_maximal_en_mois
+  définition limite_de_69_ans_en_1950 égal à
+    (résultat de ProlongationDActivité avec
+      { -- date_de_la_limite: |1950-03-01| -- limite_de_l_emploi_en_mois: 828
+        -- recul_en_mois: 0 -- catégorie_b: faux
+        -- demande_avant_la_limite: vrai -- aptitude: vrai
+        -- exclu: faux }).prolongation_en_mois
+  définition limite_de_70_ans_en_1950 égal à
+    (résultat de ProlongationDActivité avec
+      { -- date_de_la_limite: |1950-03-01| -- limite_de_l_emploi_en_mois: 840
+        -- recul_en_mois: 0 -- catégorie_b: faux
+        -- demande_avant_la_limite: vrai -- aptitude: vrai
+        -- exclu: faux }).prolongation_en_mois
+  définition catégorie_a_fin_août_1953 égal à
+    (résultat de ProlongationDActivité avec
+      { -- date_de_la_limite: |1953-08-31| -- limite_de_l_emploi_en_mois: 756
+        -- recul_en_mois: 0 -- catégorie_b: faux
+        -- demande_avant_la_limite: vrai -- aptitude: vrai
+        -- exclu: faux }).prolongation_en_mois
+  définition catégorie_a_en_septembre_1953 égal à
+    (résultat de ProlongationDActivité avec
+      { -- date_de_la_limite: |1953-09-01| -- limite_de_l_emploi_en_mois: 780
+        -- recul_en_mois: 0 -- catégorie_b: faux
+        -- demande_avant_la_limite: vrai -- aptitude: vrai
+        -- exclu: faux }).prolongation_ouverte
+  définition catégorie_b_en_septembre_1953 égal à
+    (résultat de ProlongationDActivité avec
+      { -- date_de_la_limite: |1953-09-01| -- limite_de_l_emploi_en_mois: 720
+        -- recul_en_mois: 0 -- catégorie_b: vrai
+        -- demande_avant_la_limite: vrai -- aptitude: vrai
+        -- exclu: faux }).âge_maximal_en_mois
+  définition limite_de_55_ans_en_1975 égal à
+    (résultat de ProlongationDActivité avec
+      { -- date_de_la_limite: |1975-06-01| -- limite_de_l_emploi_en_mois: 660
+        -- recul_en_mois: 0 -- catégorie_b: vrai
+        -- demande_avant_la_limite: vrai -- aptitude: vrai
+        -- exclu: faux }).âge_maximal_en_mois
+  définition catégorie_b_à_65_ans_en_1975 égal à
+    (résultat de ProlongationDActivité avec
+      { -- date_de_la_limite: |1975-06-01| -- limite_de_l_emploi_en_mois: 780
+        -- recul_en_mois: 0 -- catégorie_b: vrai
+        -- demande_avant_la_limite: vrai -- aptitude: vrai
+        -- exclu: faux }).prolongation_ouverte
+  définition presque_65_ans_en_1975 égal à
+    (résultat de ProlongationDActivité avec
+      { -- date_de_la_limite: |1975-06-01| -- limite_de_l_emploi_en_mois: 779
+        -- recul_en_mois: 0 -- catégorie_b: vrai
+        -- demande_avant_la_limite: vrai -- aptitude: vrai
+        -- exclu: faux }).prolongation_ouverte
+  définition policier_en_1975 égal à
+    (résultat de ProlongationDActivité avec
+      { -- date_de_la_limite: |1975-06-01| -- limite_de_l_emploi_en_mois: 660
+        -- recul_en_mois: 0 -- catégorie_b: vrai
+        -- demande_avant_la_limite: vrai -- aptitude: vrai
+        -- exclu: vrai }).prolongation_ouverte
+  définition sans_demande_en_1975 égal à
+    (résultat de ProlongationDActivité avec
+      { -- date_de_la_limite: |1975-06-01| -- limite_de_l_emploi_en_mois: 720
+        -- recul_en_mois: 0 -- catégorie_b: vrai
+        -- demande_avant_la_limite: faux -- aptitude: vrai
+        -- exclu: faux }).prolongation_ouverte
+  définition inapte_en_1975 égal à
+    (résultat de ProlongationDActivité avec
+      { -- date_de_la_limite: |1975-06-01| -- limite_de_l_emploi_en_mois: 720
+        -- recul_en_mois: 0 -- catégorie_b: vrai
+        -- demande_avant_la_limite: vrai -- aptitude: faux
+        -- exclu: faux }).prolongation_ouverte
+  définition fin_décembre_2009 égal à
+    (résultat de ProlongationDActivité avec
+      { -- date_de_la_limite: |2009-12-31| -- limite_de_l_emploi_en_mois: 720
+        -- recul_en_mois: 0 -- catégorie_b: vrai
+        -- demande_avant_la_limite: vrai -- aptitude: vrai
+        -- exclu: faux }).âge_maximal_en_mois
+  définition premier_janvier_2010 égal à
+    (résultat de ProlongationDActivité avec
+      { -- date_de_la_limite: |2010-01-01| -- limite_de_l_emploi_en_mois: 720
+        -- recul_en_mois: 0 -- catégorie_b: vrai
+        -- demande_avant_la_limite: vrai -- aptitude: vrai
+        -- exclu: faux }).prolongation_ouverte
+  définition avec_trois_ans_de_recul_en_1975 égal à
+    (résultat de ProlongationDActivité avec
+      { -- date_de_la_limite: |1975-06-01| -- limite_de_l_emploi_en_mois: 720
+        -- recul_en_mois: 36 -- catégorie_b: vrai
+        -- demande_avant_la_limite: vrai -- aptitude: vrai
+        -- exclu: faux }).âge_maximal_en_mois
+  définition recul_et_plafond_en_1950 égal à
+    (résultat de ProlongationDActivité avec
+      { -- date_de_la_limite: |1950-03-01| -- limite_de_l_emploi_en_mois: 804
+        -- recul_en_mois: 24 -- catégorie_b: faux
+        -- demande_avant_la_limite: vrai -- aptitude: vrai
+        -- exclu: faux }).âge_maximal_en_mois
+
+  # 63 ans le 20 décembre 1948 : le décret n'est pas encore obligatoire.
+  assertion non le_20_décembre_1948
+  # 63 ans le 21 décembre 1948 : 63 + 2 = 65 ans, 780 mois.
+  assertion le_21_décembre_1948 = 780
+  # Catégorie B, 58 ans en 1950 : 58 + 2 = 60 ans, 720 mois.
+  assertion catégorie_b_en_1950 = 720
+  # Limite de 69 ans : un an seulement, on ne passe pas 70 ans.
+  assertion limite_de_69_ans_en_1950 = 12
+  assertion limite_de_70_ans_en_1950 = 0
+  # Catégorie A le 31 août 1953 : encore deux ans.
+  assertion catégorie_a_fin_août_1953 = 24
+  # Catégorie A le 1er septembre 1953, limite relevée à 65 ans : plus rien.
+  assertion non catégorie_a_en_septembre_1953
+  # Catégorie B le 1er septembre 1953, limite relevée à 60 ans : 62 ans, 744 mois.
+  assertion catégorie_b_en_septembre_1953 = 744
+  # Limite de 55 ans en 1975 : 57 ans, 684 mois.
+  assertion limite_de_55_ans_en_1975 = 684
+  # « Inférieure à soixante-cinq ans » : 780 mois non, 779 oui.
+  assertion non catégorie_b_à_65_ans_en_1975
+  assertion presque_65_ans_en_1975
+  assertion non policier_en_1975
+  assertion non sans_demande_en_1975
+  assertion non inapte_en_1975
+  # Limite de 60 ans le 31 décembre 2009 : 62 ans, 744 mois.
+  assertion fin_décembre_2009 = 744
+  assertion non premier_janvier_2010
+  # 60 ans, trois ans de recul, deux ans de prolongation : 65 ans, 780 mois.
+  assertion avec_trois_ans_de_recul_en_1975 = 780
+  # 67 ans et deux ans de recul font 69 ans : un an de prolongation, 840 mois.
+  assertion recul_et_plafond_en_1950 = 840
+```

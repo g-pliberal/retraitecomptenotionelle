@@ -1,0 +1,22 @@
+18615 lignes ; 6205 hors de la règle (activité agricole, ou sans ligne) ; 796 non classées par le texte lu ; 11242 accords ; 372 écarts
+
+année coupée : 3 mois sans droits au texte, moteur : des droits toute l'année [DroitCommun+Dispense] ; activité cumulée : contractuel_public ; années 1950 ; 22 statuts :
+   agent_banque_de_france, agent_chemins_fer_secondaires, agent_ieg, agent_sncf, aide_soignant, fonctionnaire_etat, fonctionnaire_etat_actif, fonctionnaire_etat_super_actif, fonctionnaire_hospitalier_actif, fonctionnaire_territorial_hospitalier, fonctionnaire_territorial_hospitalier_actif, fonctionnaire_territorial_hospitalier_super_actif, marin, militaire, militaire_officier, mineur, ouvrier_etat, ouvrier_etat_actif, personnel_comedie_francaise, personnel_opera, policier, sapeur_pompier_professionnel
+
+année coupée : 3 mois sans droits au texte, moteur : des droits toute l'année [DroitCommun+Dispense] ; activité cumulée : salarie_prive_non_cadre ; années 1950 ; 22 statuts :
+   agent_banque_de_france, agent_chemins_fer_secondaires, agent_ieg, agent_sncf, aide_soignant, fonctionnaire_etat, fonctionnaire_etat_actif, fonctionnaire_etat_super_actif, fonctionnaire_hospitalier_actif, fonctionnaire_territorial_hospitalier, fonctionnaire_territorial_hospitalier_actif, fonctionnaire_territorial_hospitalier_super_actif, marin, militaire, militaire_officier, mineur, ouvrier_etat, ouvrier_etat_actif, personnel_comedie_francaise, personnel_opera, policier, sapeur_pompier_professionnel
+
+année coupée : 6 mois sans droits au texte, moteur : des droits toute l'année [Dispense+AffiliationSimultanée] ; activité cumulée : contractuel_public ; années 2015 ; 9 statuts :
+   agent_banque_de_france, agent_ieg, agent_sncf, marin, mineur, ouvrier_etat, ouvrier_etat_actif, personnel_comedie_francaise, personnel_opera
+
+année coupée : 6 mois sans droits au texte, moteur : des droits toute l'année [Dispense+AffiliationSimultanée] ; activité cumulée : salarie_prive_non_cadre ; années 2015 ; 19 statuts :
+   agent_banque_de_france, agent_ieg, agent_sncf, aide_soignant, fonctionnaire_etat, fonctionnaire_etat_actif, fonctionnaire_etat_super_actif, fonctionnaire_hospitalier_actif, fonctionnaire_territorial_hospitalier, fonctionnaire_territorial_hospitalier_actif, fonctionnaire_territorial_hospitalier_super_actif, marin, mineur, ouvrier_etat, ouvrier_etat_actif, personnel_comedie_francaise, personnel_opera, policier, sapeur_pompier_professionnel
+
+texte : aucun droit, moteur : des droits [ActivitéAccessoirePublique] ; activité cumulée : contractuel_public ; années 2015-2030 ; 10 statuts :
+   aide_soignant, fonctionnaire_etat, fonctionnaire_etat_actif, fonctionnaire_etat_super_actif, fonctionnaire_hospitalier_actif, fonctionnaire_territorial_hospitalier, fonctionnaire_territorial_hospitalier_actif, fonctionnaire_territorial_hospitalier_super_actif, policier, sapeur_pompier_professionnel
+
+texte : aucun droit, moteur : des droits [Dispense] ; activité cumulée : contractuel_public ; années 1951-1985 ; 2 statuts :
+   militaire, militaire_officier
+
+texte : aucun droit, moteur : des droits [Dispense] ; activité cumulée : salarie_prive_non_cadre ; années 1951-1985 ; 2 statuts :
+   militaire, militaire_officier

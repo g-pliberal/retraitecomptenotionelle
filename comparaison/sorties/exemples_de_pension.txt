@@ -1,0 +1,15 @@
+== cheminot né en janvier 1935, salarié du privé en plus de 1970 à 1974, parti à 60 ans
+modele-publie  total 19187.89 | arrco=141.70 [383.20 points × valeur de service 0.36978 €] ; regime_general=754.85 [SR 5,429.22 € × taux 50.000% × 20/150 = 361.95 €, porté au minimum contributif par + 392.90 €] ; sncf=18291.34 [SR 24,388.46 € × taux 75.000% × 150/150]
+simule-n12a    total 18433.04 | arrco=141.70 [383.20 points × valeur de service 0.36978 €] ; sncf=18291.34 [SR 24,388.46 € × taux 75.000% × 150/150]
+simule-n12b    total 18433.04 | arrco=141.70 [383.20 points × valeur de service 0.36978 €] ; sncf=18291.34 [SR 24,388.46 € × taux 75.000% × 150/150]
+simule-n12c    total 18433.04 | arrco=141.70 [383.20 points × valeur de service 0.36978 €] ; sncf=18291.34 [SR 24,388.46 € × taux 75.000% × 150/150]
+== militaire né en janvier 1935, engagé de 20 à 45 ans, salarié du privé en plus de 1970 à 1974, puis salarié du privé jusqu'à 65 ans
+modele-publie  total 22831.97 | fonction_publique_etat=12144.82 [SR 9,294.83 € × taux 75.000% × 120/150 ; servie depuis le 1er janvier 1980, 5,576.90 € à cette date, 12,144.82 € au départ] ; arrco=2395.23 [2,373.87 points × valeur de service 1.008999 €] ; arrco_tranche_2=80.38 [79.66 points × valeur de service 1.008999 €] ; regime_general=8211.53 [SR 24,634.59 € × taux 50.000% × 100/150]
+simule-n12a    total 22831.97 | fonction_publique_etat=12144.82 [SR 9,294.83 € × taux 75.000% × 120/150 ; servie depuis le 1er janvier 1980, 5,576.90 € à cette date, 12,144.82 € au départ] ; arrco=2395.23 [2,373.87 points × valeur de service 1.008999 €] ; arrco_tranche_2=80.38 [79.66 points × valeur de service 1.008999 €] ; regime_general=8211.53 [SR 24,634.59 € × taux 50.000% × 100/150]
+simule-n12b    total 22831.97 | fonction_publique_etat=12144.82 [SR 9,294.83 € × taux 75.000% × 120/150 ; servie depuis le 1er janvier 1980, 5,576.90 € à cette date, 12,144.82 € au départ] ; arrco=2395.23 [2,373.87 points × valeur de service 1.008999 €] ; arrco_tranche_2=80.38 [79.66 points × valeur de service 1.008999 €] ; regime_general=8211.53 [SR 24,634.59 € × taux 50.000% × 100/150]
+simule-n12c    total 21189.66 | fonction_publique_etat=12144.82 [SR 9,294.83 € × taux 75.000% × 120/150 ; servie depuis le 1er janvier 1980, 5,576.90 € à cette date, 12,144.82 € au départ] ; arrco=2395.23 [2,373.87 points × valeur de service 1.008999 €] ; arrco_tranche_2=80.38 [79.66 points × valeur de service 1.008999 €] ; regime_general=6569.22 [SR 24,634.59 € × taux 50.000% × 80/150]
+== cheminot né en janvier 1910, salarié du privé en plus la seule année 1950, parti à 60 ans
+modele-publie  total 2182.18 | regime_general=6.03 [SR 904.15 € × taux 20.000% × 4/120] ; sncf=2176.15 [SR 2,901.53 € × taux 75.000% × 150/150]
+simule-n12a    total 2182.18 | regime_general=6.03 [SR 904.15 € × taux 20.000% × 4/120] ; sncf=2176.15 [SR 2,901.53 € × taux 75.000% × 150/150]
+simule-n12b    total 2176.15 | sncf=2176.15 [SR 2,901.53 € × taux 75.000% × 150/150]
+simule-n12c    total 2182.18 | regime_general=6.03 [SR 904.15 € × taux 20.000% × 4/120] ; sncf=2176.15 [SR 2,901.53 € × taux 75.000% × 150/150]

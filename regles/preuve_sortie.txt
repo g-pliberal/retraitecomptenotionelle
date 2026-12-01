@@ -1,0 +1,80 @@
+=== catala proof travailleurs_manuels.catala_fr
+┌─[RESULT]─
+│ No errors found during the proof mode run.
+└─
+=== clerk run travailleurs_manuels.catala_fr -s Cas
+┌─[RESULT]─ Cas ─
+│ juin_1976 = AucuneRègle
+│ juillet_1976 = AnnéesDAssurance contenu 43
+│ juin_1977 = AnnéesDAssurance contenu 43
+│ juillet_1977 = AnnéesDAssurance contenu 42
+│ août_1977 = AnnéesDAssurance contenu 41
+│ février_1978 = AnnéesDAssurance contenu 41
+│ avril_1978 = AnnéesDAssurance contenu 41
+│ mars_1983 = AnnéesDAssurance contenu 41
+│ avril_1983 = AucuneRègle
+│ cent_soixante_quatre_trimestres_en_juillet_1977 = faux
+│ cent_soixante_quatre_trimestres_en_août_1977 = vrai
+│ cent_soixante_trois_trimestres_en_août_1977 = faux
+│ cent_soixante_huit_trimestres_en_juillet_1977 = vrai
+│ cent_soixante_et_onze_trimestres_en_juin_1977 = faux
+│ cinquante_neuf_ans_onze_mois = faux
+│ soixante_cinq_ans = faux
+│ quatre_ans_de_travaux = faux
+└─
+=== catala proof activite_accessoire.catala_fr
+┌─[RESULT]─
+│ No errors found during the proof mode run.
+└─
+=== clerk run activite_accessoire.catala_fr -s Cas
+┌─[RESULT]─ Cas ─
+│ juin_1949 = DroitCommun
+│ fin_septembre_1950 = DroitCommun
+│ premier_octobre_1950 = Dispense
+│ mars_1965 = Dispense
+│ fin_juin_1980 = Dispense
+│ premier_juillet_1980 = Dispense
+│ dix_huit_juillet_2015 = Dispense
+│ dix_neuf_juillet_2015 = AffiliationSimultanée
+│ employeur_public_le_20_avril_1968 = Dispense
+│ employeur_public_le_21_avril_1968 = ActivitéAccessoirePublique
+│ employeur_public_en_2020 = ActivitéAccessoirePublique
+│ activité_non_accessoire_en_1965 = DroitCommun
+│ activité_non_accessoire_en_2020 = AffiliationSimultanée
+│ sans_régime_spécial_d_assurances_sociales_en_1965 = DroitCommun
+│ activités_successives_en_1965 = DroitCommun
+│ salarié_ordinaire_en_1965 = DroitCommun
+│ droits_en_septembre_1950 = vrai
+│ droits_en_octobre_1950 = faux
+│ droits_en_1979 = faux
+│ droits_en_1981 = faux
+│ droits_en_2016 = vrai
+│ droits_en_2016_chez_un_employeur_public = faux
+│ cotisation_en_1979 = faux
+│ cotisation_en_2016 = vrai
+└─
+=== catala proof prolongation_d_activite.catala_fr
+┌─[RESULT]─
+│ No errors found during the proof mode run.
+└─
+=== clerk run prolongation_d_activite.catala_fr -s Cas
+┌─[RESULT]─ Cas ─
+│ le_20_décembre_1948 = faux
+│ le_21_décembre_1948 = 780
+│ catégorie_b_en_1950 = 720
+│ limite_de_69_ans_en_1950 = 12
+│ limite_de_70_ans_en_1950 = 0
+│ catégorie_a_fin_août_1953 = 24
+│ catégorie_a_en_septembre_1953 = faux
+│ catégorie_b_en_septembre_1953 = 744
+│ limite_de_55_ans_en_1975 = 684
+│ catégorie_b_à_65_ans_en_1975 = faux
+│ presque_65_ans_en_1975 = vrai
+│ policier_en_1975 = faux
+│ sans_demande_en_1975 = faux
+│ inapte_en_1975 = faux
+│ fin_décembre_2009 = 744
+│ premier_janvier_2010 = faux
+│ avec_trois_ans_de_recul_en_1975 = 780
+│ recul_et_plafond_en_1950 = 840
+└─

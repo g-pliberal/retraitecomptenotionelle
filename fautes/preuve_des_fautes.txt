@@ -1,0 +1,20 @@
+=========== aa_trou (lignes changées : 2)
+┌─[WARNING]─
+│  [ActivitéAccessoire.situation] This variable might return an empty error:
+--> simultanée : false
+--> date_de_la_paie : 1980-07-01
+--> accessoire : true
+--> organisation_spéciale : true
+--> fonctionnaire_au_service_d_une_personne_publique : true
+=========== aa_chevauchement (lignes changées : 2)
+┌─[WARNING]─
+│  [ActivitéAccessoire.situation] At least two exceptions overlap for this variable:
+--> date_de_la_paie : 2015-07-18
+=========== pa_trou (lignes changées : 2)
+┌─[WARNING]─
+│  [ProlongationDActivité.prolongation_ouverte] This variable might return an empty error:
+--> date_de_la_limite : 1953-09-01
+=========== pa_chevauchement (lignes changées : 2)
+┌─[WARNING]─
+│  [ProlongationDActivité.prolongation_ouverte] At least two exceptions overlap for this variable:
+--> date_de_la_limite : 1953-09-01

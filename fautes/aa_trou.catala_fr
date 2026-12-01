@@ -1,0 +1,471 @@
+# L'activité salariée accessoire d'un agent de régime spécial (1950-2015), lue dans les seuls textes
+
+Seconde lecture du 1er décembre 2026, écrite depuis le fac-similé du Journal
+officiel du 2 septembre 1950 et l'index LEGI et JORF de la DILA, **avant
+d'ouvrir la fiche `un_statut_par_annee`, le moteur ou la note du chantier qui
+les corrige**. Ce que j'avais vu avant d'écrire est dit dans le compte rendu.
+
+La règle : un agent qui relève d'un régime spécial (un fonctionnaire, un
+cheminot, un mineur…) exerce en même temps, à titre accessoire, une activité
+salariée qui relève du régime général. Cette activité lui ouvre-t-elle des
+droits au régime général ? On rend trois choses, pour une paie de cette
+activité : la situation que le texte lui donne, si la cotisation ouvrière de
+vieillesse est due, et si l'activité ouvre des droits au régime général.
+
+La date qui commande est celle de la paie : le décret de 1950 « prend effet »
+un premier du mois, celui de 1980 vise les « rémunérations versées à compter
+du 1er juillet 1980 », et les cotisations de 2015 se doivent sur la
+rémunération versée.
+
+## 1. Le droit commun : tout salarié est affilié au régime général
+
+### Code de la sécurité sociale, article L. 311-2 (LEGIARTI000006742437, du 21 décembre 1985 au 1er septembre 2023)
+
+« Sont affiliées obligatoirement aux assurances sociales du régime général,
+quel que soit leur âge et même si elles sont titulaires d'une pension, toutes
+les personnes quelle que soit leur nationalité, de l'un ou de l'autre sexe,
+salariées ou travaillant à quelque titre ou en quelque lieu que ce soit, pour
+un ou plusieurs employeurs et quels que soient le montant et la nature de
+leur rémunération, la forme, la nature ou la validité de leur contrat. »
+
+C'est la règle de l'ordonnance du 19 octobre 1945, dont l'index ne garde pas
+la rédaction d'origine : je cite celle du code de 1985.
+
+### Décret n° 46-1378 du 8 juin 1946, article 64 (LEGIARTI000006761351)
+
+« Des décrets fixeront les règles de coordination applicables aux
+travailleurs qui passent d'une organisation spéciale de sécurité sociale à
+l'organisation générale, ou inversement, ainsi qu'aux travailleurs exerçant
+simultanément une activité relevant d'une organisation spéciale et une
+activité relevant de l'organisation générale. »
+
+Le premier de ces décrets, pour l'activité simultanée, est celui du 17 août
+1950, qui vise cet article 64. Avant lui, je n'ai lu aucun texte qui écarte
+le droit commun : l'activité accessoire est une activité salariée comme une
+autre, la cotisation est due et les droits s'ouvrent. **C'est une déduction
+du silence des textes, non une lecture** : l'index ne garde presque rien
+d'avant 1950.
+
+```catala
+déclaration énumération Situation:
+  -- DroitCommun
+  -- Dispense
+  -- ActivitéAccessoirePublique
+  -- AffiliationSimultanée
+
+déclaration champ d'application ActivitéAccessoire:
+  entrée date_de_la_paie contenu date
+  entrée organisation_spéciale contenu booléen
+  entrée régime_spécial_d_assurances_sociales contenu booléen
+  entrée simultanée contenu booléen
+  entrée accessoire contenu booléen
+  entrée fonctionnaire_au_service_d_une_personne_publique contenu booléen
+  résultat situation contenu Situation
+  résultat cotisation_ouvrière_de_vieillesse_due contenu booléen
+  résultat droits_au_régime_général contenu booléen
+
+champ d'application ActivitéAccessoire:
+  étiquette versions
+  définition situation
+  sous condition date_de_la_paie < |1950-10-01|
+  conséquence égal à DroitCommun
+```
+
+## 2. Le décret de 1950 : ni cotisation ouvrière ni droits, dès le 1er octobre 1950
+
+### Décret n° 50-1080 du 17 août 1950, article 1er (JO du 2 septembre 1950, p. 9496 ; LEGIARTI000006768022)
+
+« Les dispositions du présent décret sont applicables aux travailleurs des
+branches d'activité ou entreprises visées à l'article 61 du décret du 8 juin
+1946 ou relevant de l'article 65 dudit décret, bénéficiaires d'une
+organisation spéciale pour tout ou partie des législations de sécurité
+sociale, lorsqu'ils exercent simultanément et à titre accessoire une activité
+salariée ou assimilée relevant du régime général de la sécurité sociale. »
+
+L'article 61 du décret de 1946 (LEGIARTI000006761348) énumère : l'Etat, pour
+son personnel des lois du 14 avril 1924 (pensions civiles **et militaires**),
+du 29 juin 1927 et du 21 mars 1928 ; les départements et communes ; leurs
+établissements publics ; les marins ; les mines ; la S.N.C.F. ; les chemins
+de fer secondaires et les tramways ; l'électricité et le gaz ; la Compagnie
+générale des eaux ; la Banque de France ; l'Opéra, l'Opéra-Comique et la
+Comédie-Française.
+
+### Décret n° 50-1080, article 3, rédaction de 1950 (JO du 2 septembre 1950, p. 9496)
+
+« Les travailleurs visés à l'article 1er ci-dessus qui bénéficient pour tout
+ou partie des risques d'un régime spécial d'assurances sociales sont,
+lorsqu'ils exercent simultanément et à titre accessoire une activité salariée
+ou assimilée relevant du régime général des assurances sociales, dispensés,
+au titre de cette activité, de la contribution ouvrière d'assurances sociales
+prévue à l'article 32 de l'ordonnance du 4 octobre 1945. Ils n'ont droit
+qu'aux prestations d'assurances sociales prévues par le régime auquel ils
+sont affiliés au titre de leur activité principale. »
+
+L'article 2 laisse à l'employeur de l'activité accessoire toutes les
+cotisations patronales. L'index LEGI ne connaît de cet article 3 que la
+rédaction de 1980 (LEGIARTI000006768024, datée du 29 juin 1980) : qui ne lit
+que l'index croit que la règle commence en 1980.
+
+### Décret n° 50-1080, article 8
+
+« […] qui sera publié au Journal officiel de la République française et qui
+prendra effet à compter du premier jour du mois suivant sa publication. »
+
+Publié le 2 septembre 1950, il prend effet le 1er octobre 1950.
+
+Le texte ne définit pas ce qu'est une activité « accessoire » : c'est un
+fait, donné en entrée.
+
+```catala
+champ d'application ActivitéAccessoire:
+  étiquette versions
+  définition situation
+  sous condition
+    date_de_la_paie >= |1950-10-01| et date_de_la_paie < |1980-07-01|
+  conséquence égal à
+    si organisation_spéciale et régime_spécial_d_assurances_sociales
+       et simultanée et accessoire
+    alors Dispense
+    sinon DroitCommun
+```
+
+## 3. Le décret de 1980 : la dispense ne porte plus que sur la vieillesse, les droits restent fermés
+
+### Décret n° 80-475 du 27 juin 1980, article 1er (JO du 29 juin 1980 ; LEGIARTI000006768024)
+
+« Les travailleurs visés à l'article 1er ci-dessus, qui bénéficient pour tout
+ou partie des risques d'un régime spécial de sécurité sociale, sont,
+lorsqu'ils exercent simultanément et à titre accessoire une activité salariée
+ou assimilée, relevant du régime général de sécurité sociale, dispensés au
+titre de cette activité de la cotisation ouvrière d'assurance vieillesse
+prévue à l'article 41 de l'ordonnance n° 67-706 du 21 août 1967 modifiée. Ils
+n'ont droit qu'aux prestations prévues par le régime auquel ils sont affiliés
+au titre de leur activité principale. »
+
+### Décret n° 80-475, article 3
+
+« Les dispositions du présent décret s'appliquent aux rémunérations versées à
+compter du 1er juillet 1980 ainsi qu'aux avantages de retraite versés au
+titre de périodes postérieures au 30 juin 1980. »
+
+Ce que 1980 change, c'est la cotisation de maladie, désormais due sur la paie
+accessoire. Pour la vieillesse, rien ne bouge : ni cotisation ouvrière ni
+droits, comme depuis 1950.
+
+### Code de la sécurité sociale, article D. 171-4 (LEGIARTI000006735484, du 21 décembre 1985 au 19 juillet 2015)
+
+« Les travailleurs mentionnés à l'article D. 171-2 qui bénéficient pour tout
+ou partie des risques d'un régime spécial de sécurité sociale, sont,
+lorsqu'ils exercent simultanément et à titre accessoire une activité salariée
+ou assimilée, relevant du régime général de sécurité sociale, dispensés au
+titre de cette activité de la cotisation d'assurance vieillesse incombant au
+salarié en vertu de l'article L. 241-3. Ils n'ont droit qu'aux prestations
+prévues par le régime auquel ils sont affiliés au titre de leur activité
+principale. »
+
+```catala
+champ d'application ActivitéAccessoire:
+  étiquette versions
+  définition situation
+  sous condition
+    date_de_la_paie >= |1980-07-02| et date_de_la_paie < |2015-07-19|
+  conséquence égal à
+    si organisation_spéciale et régime_spécial_d_assurances_sociales
+       et simultanée et accessoire
+    alors Dispense
+    sinon DroitCommun
+```
+
+## 4. Le décret de 2015 : la règle s'éteint, l'agent cotise et acquiert des droits dans les deux régimes
+
+### Décret n° 2015-877 du 16 juillet 2015, article 1er (JO du 18 juillet 2015 ; JORFARTI000030906604)
+
+« 2° A l'article D. 171-2 du même code, les mots : « bénéficiaires d'une
+organisation spéciale pour tout ou partie des législations de sécurité
+sociale, » et les mots : « et à titre accessoire » sont supprimés ;
+
+3° L'article D. 171-3 du même code est ainsi rédigé :
+
+« Art. D. 171-3.-I.-Sous réserve des dispositions des articles D. 171-4 à
+D. 171-11, les travailleurs mentionnés à l'article D. 171-2 sont affiliés,
+cotisent et bénéficient des prestations simultanément auprès de chacun des
+régimes de sécurité sociale dont relèvent leurs activités. »
+
+Le décret n'a pas d'article d'entrée en vigueur ; sa notice dit : « le
+présent décret entre en vigueur le lendemain de sa publication », soit le 19
+juillet 2015, date que LEGI donne aux articles récrits. Les articles D. 171-4
+à D. 171-9 nouveaux ne parlent plus que des frais de santé et des accidents
+du travail, et l'article D. 171-10 est abrogé : pour la vieillesse, seule
+l'exception de l'article D. 171-11 demeure (ci-dessous).
+
+```catala
+champ d'application ActivitéAccessoire:
+  étiquette versions
+  définition situation
+  sous condition date_de_la_paie >= |2015-07-19|
+  conséquence égal à
+    si organisation_spéciale et simultanée
+    alors AffiliationSimultanée
+    sinon DroitCommun
+```
+
+## 5. L'exception du fonctionnaire au service d'une personne publique, depuis 1968
+
+### Décret n° 50-1080, article 7 bis (LEGIARTI000006768029, du 21 avril 1968 au 21 décembre 1985)
+
+« Les dispositions des articles 2 à 7 ci-dessus ne sont pas applicables aux
+fonctionnaires titulaires et stagiaires de l'Etat et aux agents permanents
+des collectivités locales ne relevant pas, au titre de leur activité
+principale, des dispositions du livre IV du Code de la sécurité sociale,
+lorsqu'ils exercent une activité accessoire au service de l'Etat, d'un
+département, d'une commune ou d'un établissement public. Dans ce cas, aucune
+cotisation n'est due, au titre de l'activité accessoire, par
+l'Administration, la collectivité ou l'établissement employeur, ni par
+l'intéressé. Ce dernier n'a droit qu'aux prestations prévues par le régime
+dont il relève du fait de son activité principale. »
+
+L'article D. 171-11 du code de la sécurité sociale le reprend mot pour mot
+(LEGIARTI000006735491), et le décret de 2015 le garde (LEGIARTI000030910553,
+en vigueur). Je n'ai pas lu le décret d'avril 1968 qui l'a créé, absent de
+l'index : je prends la date que LEGI donne à l'article, le 21 avril 1968.
+Jusqu'en 2015 cette exception ne change rien aux droits à la retraite (il n'y
+en avait déjà pas) ; depuis 2015, elle seule les ferme encore.
+
+```catala
+champ d'application ActivitéAccessoire:
+  exception versions
+  définition situation
+  sous condition
+    date_de_la_paie >= |1968-04-21|
+    et organisation_spéciale et simultanée et accessoire
+    et fonctionnaire_au_service_d_une_personne_publique
+  conséquence égal à ActivitéAccessoirePublique
+```
+
+## 6. La cotisation et les droits
+
+Dans chaque texte la cotisation ouvrière et les droits vont ensemble : qui
+est dispensé de l'une n'a pas les autres.
+
+```catala
+champ d'application ActivitéAccessoire:
+  définition cotisation_ouvrière_de_vieillesse_due égal à
+    selon situation sous forme
+    -- DroitCommun : vrai
+    -- Dispense : faux
+    -- ActivitéAccessoirePublique : faux
+    -- AffiliationSimultanée : vrai
+
+  définition droits_au_régime_général égal à
+    selon situation sous forme
+    -- DroitCommun : vrai
+    -- Dispense : faux
+    -- ActivitéAccessoirePublique : faux
+    -- AffiliationSimultanée : vrai
+```
+
+## 7. Des cas, calculés à la main depuis les textes
+
+L'agent des cas relève d'une organisation spéciale, a un régime spécial
+d'assurances sociales, et son activité salariée est simultanée et accessoire,
+chez un employeur privé, sauf mention contraire.
+
+```catala
+#[test]
+déclaration champ d'application Cas:
+  résultat juin_1949 contenu Situation
+  résultat fin_septembre_1950 contenu Situation
+  résultat premier_octobre_1950 contenu Situation
+  résultat mars_1965 contenu Situation
+  résultat fin_juin_1980 contenu Situation
+  résultat premier_juillet_1980 contenu Situation
+  résultat dix_huit_juillet_2015 contenu Situation
+  résultat dix_neuf_juillet_2015 contenu Situation
+  résultat employeur_public_le_20_avril_1968 contenu Situation
+  résultat employeur_public_le_21_avril_1968 contenu Situation
+  résultat employeur_public_en_2020 contenu Situation
+  résultat activité_non_accessoire_en_1965 contenu Situation
+  résultat activité_non_accessoire_en_2020 contenu Situation
+  résultat sans_régime_spécial_d_assurances_sociales_en_1965 contenu Situation
+  résultat activités_successives_en_1965 contenu Situation
+  résultat salarié_ordinaire_en_1965 contenu Situation
+  résultat droits_en_septembre_1950 contenu booléen
+  résultat droits_en_octobre_1950 contenu booléen
+  résultat droits_en_1979 contenu booléen
+  résultat droits_en_1981 contenu booléen
+  résultat droits_en_2016 contenu booléen
+  résultat droits_en_2016_chez_un_employeur_public contenu booléen
+  résultat cotisation_en_1979 contenu booléen
+  résultat cotisation_en_2016 contenu booléen
+
+champ d'application Cas:
+  définition juin_1949 égal à
+    (résultat de ActivitéAccessoire avec
+      { -- date_de_la_paie: |1949-06-15| -- organisation_spéciale: vrai
+        -- régime_spécial_d_assurances_sociales: vrai -- simultanée: vrai
+        -- accessoire: vrai
+        -- fonctionnaire_au_service_d_une_personne_publique: faux }).situation
+  définition fin_septembre_1950 égal à
+    (résultat de ActivitéAccessoire avec
+      { -- date_de_la_paie: |1950-09-30| -- organisation_spéciale: vrai
+        -- régime_spécial_d_assurances_sociales: vrai -- simultanée: vrai
+        -- accessoire: vrai
+        -- fonctionnaire_au_service_d_une_personne_publique: faux }).situation
+  définition premier_octobre_1950 égal à
+    (résultat de ActivitéAccessoire avec
+      { -- date_de_la_paie: |1950-10-01| -- organisation_spéciale: vrai
+        -- régime_spécial_d_assurances_sociales: vrai -- simultanée: vrai
+        -- accessoire: vrai
+        -- fonctionnaire_au_service_d_une_personne_publique: faux }).situation
+  définition mars_1965 égal à
+    (résultat de ActivitéAccessoire avec
+      { -- date_de_la_paie: |1965-03-01| -- organisation_spéciale: vrai
+        -- régime_spécial_d_assurances_sociales: vrai -- simultanée: vrai
+        -- accessoire: vrai
+        -- fonctionnaire_au_service_d_une_personne_publique: faux }).situation
+  définition fin_juin_1980 égal à
+    (résultat de ActivitéAccessoire avec
+      { -- date_de_la_paie: |1980-06-30| -- organisation_spéciale: vrai
+        -- régime_spécial_d_assurances_sociales: vrai -- simultanée: vrai
+        -- accessoire: vrai
+        -- fonctionnaire_au_service_d_une_personne_publique: faux }).situation
+  définition premier_juillet_1980 égal à
+    (résultat de ActivitéAccessoire avec
+      { -- date_de_la_paie: |1980-07-01| -- organisation_spéciale: vrai
+        -- régime_spécial_d_assurances_sociales: vrai -- simultanée: vrai
+        -- accessoire: vrai
+        -- fonctionnaire_au_service_d_une_personne_publique: faux }).situation
+  définition dix_huit_juillet_2015 égal à
+    (résultat de ActivitéAccessoire avec
+      { -- date_de_la_paie: |2015-07-18| -- organisation_spéciale: vrai
+        -- régime_spécial_d_assurances_sociales: vrai -- simultanée: vrai
+        -- accessoire: vrai
+        -- fonctionnaire_au_service_d_une_personne_publique: faux }).situation
+  définition dix_neuf_juillet_2015 égal à
+    (résultat de ActivitéAccessoire avec
+      { -- date_de_la_paie: |2015-07-19| -- organisation_spéciale: vrai
+        -- régime_spécial_d_assurances_sociales: vrai -- simultanée: vrai
+        -- accessoire: vrai
+        -- fonctionnaire_au_service_d_une_personne_publique: faux }).situation
+  définition employeur_public_le_20_avril_1968 égal à
+    (résultat de ActivitéAccessoire avec
+      { -- date_de_la_paie: |1968-04-20| -- organisation_spéciale: vrai
+        -- régime_spécial_d_assurances_sociales: vrai -- simultanée: vrai
+        -- accessoire: vrai
+        -- fonctionnaire_au_service_d_une_personne_publique: vrai }).situation
+  définition employeur_public_le_21_avril_1968 égal à
+    (résultat de ActivitéAccessoire avec
+      { -- date_de_la_paie: |1968-04-21| -- organisation_spéciale: vrai
+        -- régime_spécial_d_assurances_sociales: vrai -- simultanée: vrai
+        -- accessoire: vrai
+        -- fonctionnaire_au_service_d_une_personne_publique: vrai }).situation
+  définition employeur_public_en_2020 égal à
+    (résultat de ActivitéAccessoire avec
+      { -- date_de_la_paie: |2020-01-31| -- organisation_spéciale: vrai
+        -- régime_spécial_d_assurances_sociales: vrai -- simultanée: vrai
+        -- accessoire: vrai
+        -- fonctionnaire_au_service_d_une_personne_publique: vrai }).situation
+  définition activité_non_accessoire_en_1965 égal à
+    (résultat de ActivitéAccessoire avec
+      { -- date_de_la_paie: |1965-03-01| -- organisation_spéciale: vrai
+        -- régime_spécial_d_assurances_sociales: vrai -- simultanée: vrai
+        -- accessoire: faux
+        -- fonctionnaire_au_service_d_une_personne_publique: faux }).situation
+  définition activité_non_accessoire_en_2020 égal à
+    (résultat de ActivitéAccessoire avec
+      { -- date_de_la_paie: |2020-01-31| -- organisation_spéciale: vrai
+        -- régime_spécial_d_assurances_sociales: vrai -- simultanée: vrai
+        -- accessoire: faux
+        -- fonctionnaire_au_service_d_une_personne_publique: faux }).situation
+  définition sans_régime_spécial_d_assurances_sociales_en_1965 égal à
+    (résultat de ActivitéAccessoire avec
+      { -- date_de_la_paie: |1965-03-01| -- organisation_spéciale: vrai
+        -- régime_spécial_d_assurances_sociales: faux -- simultanée: vrai
+        -- accessoire: vrai
+        -- fonctionnaire_au_service_d_une_personne_publique: faux }).situation
+  définition activités_successives_en_1965 égal à
+    (résultat de ActivitéAccessoire avec
+      { -- date_de_la_paie: |1965-03-01| -- organisation_spéciale: vrai
+        -- régime_spécial_d_assurances_sociales: vrai -- simultanée: faux
+        -- accessoire: faux
+        -- fonctionnaire_au_service_d_une_personne_publique: faux }).situation
+  définition salarié_ordinaire_en_1965 égal à
+    (résultat de ActivitéAccessoire avec
+      { -- date_de_la_paie: |1965-03-01| -- organisation_spéciale: faux
+        -- régime_spécial_d_assurances_sociales: faux -- simultanée: faux
+        -- accessoire: faux
+        -- fonctionnaire_au_service_d_une_personne_publique: faux }).situation
+  définition droits_en_septembre_1950 égal à
+    (résultat de ActivitéAccessoire avec
+      { -- date_de_la_paie: |1950-09-30| -- organisation_spéciale: vrai
+        -- régime_spécial_d_assurances_sociales: vrai -- simultanée: vrai
+        -- accessoire: vrai
+        -- fonctionnaire_au_service_d_une_personne_publique: faux }).droits_au_régime_général
+  définition droits_en_octobre_1950 égal à
+    (résultat de ActivitéAccessoire avec
+      { -- date_de_la_paie: |1950-10-31| -- organisation_spéciale: vrai
+        -- régime_spécial_d_assurances_sociales: vrai -- simultanée: vrai
+        -- accessoire: vrai
+        -- fonctionnaire_au_service_d_une_personne_publique: faux }).droits_au_régime_général
+  définition droits_en_1979 égal à
+    (résultat de ActivitéAccessoire avec
+      { -- date_de_la_paie: |1979-12-31| -- organisation_spéciale: vrai
+        -- régime_spécial_d_assurances_sociales: vrai -- simultanée: vrai
+        -- accessoire: vrai
+        -- fonctionnaire_au_service_d_une_personne_publique: faux }).droits_au_régime_général
+  définition droits_en_1981 égal à
+    (résultat de ActivitéAccessoire avec
+      { -- date_de_la_paie: |1981-01-31| -- organisation_spéciale: vrai
+        -- régime_spécial_d_assurances_sociales: vrai -- simultanée: vrai
+        -- accessoire: vrai
+        -- fonctionnaire_au_service_d_une_personne_publique: faux }).droits_au_régime_général
+  définition droits_en_2016 égal à
+    (résultat de ActivitéAccessoire avec
+      { -- date_de_la_paie: |2016-01-31| -- organisation_spéciale: vrai
+        -- régime_spécial_d_assurances_sociales: vrai -- simultanée: vrai
+        -- accessoire: vrai
+        -- fonctionnaire_au_service_d_une_personne_publique: faux }).droits_au_régime_général
+  définition droits_en_2016_chez_un_employeur_public égal à
+    (résultat de ActivitéAccessoire avec
+      { -- date_de_la_paie: |2016-01-31| -- organisation_spéciale: vrai
+        -- régime_spécial_d_assurances_sociales: vrai -- simultanée: vrai
+        -- accessoire: vrai
+        -- fonctionnaire_au_service_d_une_personne_publique: vrai }).droits_au_régime_général
+  définition cotisation_en_1979 égal à
+    (résultat de ActivitéAccessoire avec
+      { -- date_de_la_paie: |1979-12-31| -- organisation_spéciale: vrai
+        -- régime_spécial_d_assurances_sociales: vrai -- simultanée: vrai
+        -- accessoire: vrai
+        -- fonctionnaire_au_service_d_une_personne_publique: faux }).cotisation_ouvrière_de_vieillesse_due
+  définition cotisation_en_2016 égal à
+    (résultat de ActivitéAccessoire avec
+      { -- date_de_la_paie: |2016-01-31| -- organisation_spéciale: vrai
+        -- régime_spécial_d_assurances_sociales: vrai -- simultanée: vrai
+        -- accessoire: vrai
+        -- fonctionnaire_au_service_d_une_personne_publique: faux }).cotisation_ouvrière_de_vieillesse_due
+
+  assertion juin_1949 = DroitCommun
+  assertion fin_septembre_1950 = DroitCommun
+  assertion premier_octobre_1950 = Dispense
+  assertion mars_1965 = Dispense
+  assertion fin_juin_1980 = Dispense
+  assertion premier_juillet_1980 = Dispense
+  assertion dix_huit_juillet_2015 = Dispense
+  assertion dix_neuf_juillet_2015 = AffiliationSimultanée
+  assertion employeur_public_le_20_avril_1968 = Dispense
+  assertion employeur_public_le_21_avril_1968 = ActivitéAccessoirePublique
+  assertion employeur_public_en_2020 = ActivitéAccessoirePublique
+  assertion activité_non_accessoire_en_1965 = DroitCommun
+  assertion activité_non_accessoire_en_2020 = AffiliationSimultanée
+  assertion sans_régime_spécial_d_assurances_sociales_en_1965 = DroitCommun
+  assertion activités_successives_en_1965 = DroitCommun
+  assertion salarié_ordinaire_en_1965 = DroitCommun
+  assertion droits_en_septembre_1950
+  assertion non droits_en_octobre_1950
+  assertion non droits_en_1979
+  assertion non droits_en_1981
+  assertion droits_en_2016
+  assertion non droits_en_2016_chez_un_employeur_public
+  assertion non cotisation_en_1979
+  assertion cotisation_en_2016
+```

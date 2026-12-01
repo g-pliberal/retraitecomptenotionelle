@@ -1,0 +1,5 @@
+1328040 cas comparés
+Écarts sur la durée exigée (trimestres ; -1 : pas de règle) : 
+  texte 164, moteur 168 : dates d'effet de 197708 à 197803 (8 mois)
+Écarts sur le bénéfice du taux de 65 ans avant 65 ans : 1920
+  texte True, moteur False : de 197708 à 197803 (8 mois, 1920 cas) ; par exemple âge 720 mois, 164 trimestres, travail déclaré 1
