@@ -177,10 +177,11 @@ ARTISAN = "artisan"
 
 
 def _annee_d_independant(simulateur, statut: str, annee: int, revenu: float,
-                         departement: str) -> AnneeCarriere:
-    """L'année ``annee`` d'une indépendante née en 1960, lue sur son relevé."""
+                         departement: str, naissance: int = 1960) -> AnneeCarriere:
+    """L'année ``annee`` d'une indépendante née en ``naissance``, lue sur son
+    relevé."""
     carriere = simulateur.carriere_releve(
-        1960, "F", [LigneRelevee(annee, statut, revenu, outre_mer=departement)], 62.0)
+        naissance, "F", [LigneRelevee(annee, statut, revenu, outre_mer=departement)], 62.0)
     return {ligne.annee: ligne for ligne in carriere.lignes}[annee]
 
 
@@ -213,9 +214,13 @@ def test_le_seuil_est_de_2_500_francs_avant_2002_et_le_liberal_n_en_est_pas(simu
     """2 400 F en 1990 (365,88 €) exonèrent le commerçant de la Martinique, et
     le gérant d'un débit de tabac, commerçant lui aussi ; 2 600 F (396,37 €), non.
     Le libéral, que L. 756-3 ne nomme pas et que L. 631-1 excepte depuis 2018,
-    cotise sur l'assiette minimale à La Réunion comme en métropole. Avant 1986,
-    sous le décret n° 75-1098, dont l'index n'a pas le texte, la ligne garde la
-    règle de la métropole."""
+    cotise sur l'assiette minimale à La Réunion comme en métropole. Le seuil
+    vaut depuis le 1er janvier 1976, sous le décret n° 75-1098 que D. 756-7
+    codifie en 1985 (articles 2 et 13) : 2 400 F exonèrent l'artisan de la
+    Martinique en 1985, et 2 500 F tout juste en 1976. En 1975, avant le
+    décret, la ligne garde la règle de la métropole : c'est l'approximation que
+    la fiche déclare, l'article 11 n'ouvrant pour 1973 à 1975 qu'un versement
+    facultatif sur la moitié du revenu."""
     for statut in ("commercant", "gerant_debit_tabac"):
         exoneree = _annee_d_independant(simulateur, statut, 1990, _euros(2_400.0),
                                         "martinique")
@@ -230,7 +235,13 @@ def test_le_seuil_est_de_2_500_francs_avant_2002_et_le_liberal_n_en_est_pas(simu
                                        departement)
         assert liberal.assiette_minimale_base == pytest.approx(1_772.0)
         assert (liberal.trimestres_valides, liberal.cotise) == (1, True)
-    avant = _annee_d_independant(simulateur, ARTISAN, 1985, _euros(2_400.0), "martinique")
+    for annee, revenu in ((1985, 2_400.0), (1976, 2_500.0)):
+        exoneree = _annee_d_independant(simulateur, ARTISAN, annee, _euros(revenu),
+                                        "martinique", naissance=1940)
+        assert (exoneree.assiette_minimale_base, exoneree.cotise) == (0.0, False)
+        assert exoneree.trimestres_valides == 0
+    avant = _annee_d_independant(simulateur, ARTISAN, 1975, _euros(2_400.0), "martinique",
+                                 naissance=1940)
     assert avant.cotise and avant.assiette_minimale_base > 0
 
 
@@ -278,16 +289,108 @@ def test_l_abattement_de_moitie_ouvre_des_droits_sur_le_revenu_entier(simulateur
 
 
 def test_chaque_annee_cotise_ou_non_selon_son_departement_et_son_statut(simulateur):
-    """Les cas des deux tests qui précèdent, réunis : seules les années sous le
-    seuil d'un artisan ou d'un commerçant des DOM, depuis 1986, ne cotisent
-    pas."""
+    """Les cas des tests qui précèdent, réunis : seules les années sous le
+    seuil d'un artisan ou d'un commerçant des DOM, depuis 1976, ne cotisent
+    pas ; l'année abattue cotise."""
     cas = [(2010, ARTISAN, 300.0, "reunion"), (2010, ARTISAN, 390.0, "reunion"),
            (2010, ARTISAN, 391.0, "reunion"), (2010, ARTISAN, 300.0, ""),
            (2020, ARTISAN, 300.0, "guadeloupe"),
            (1990, "commercant", _euros(2_400.0), "martinique"),
            (1990, "gerant_debit_tabac", _euros(2_600.0), "martinique"),
            (2010, "profession_liberale", 300.0, "reunion"),
-           (1985, ARTISAN, _euros(2_400.0), "martinique")]
+           (1985, ARTISAN, _euros(2_400.0), "martinique"),
+           (1978, "commercant", _euros(40_000.0), "martinique")]
     assert [_annee_d_independant(simulateur, statut, annee, revenu, departement)
             .cotisations_versees for annee, statut, revenu, departement in cas] == [
-        False, False, True, True, False, False, True, True, True]
+        False, False, True, True, False, False, True, True, False, True]
+
+
+#: Décret n° 75-1098 du 25 novembre 1975 (JORFTEXT000000500873), au fac-similé du
+#: Journal officiel du 27 novembre 1975, p. 12178 et 12179, applicable « à compter
+#: du 1er janvier 1976 » (article 13). Le revenu de qui n'est pas exonéré « fait
+#: l'objet d'un abattement dont le taux est fixé : A 50 p. 100 pour la
+#: détermination des cotisations des années 1976 et 1977 ; A 33,33 p. 100 pour la
+#: détermination des cotisations des années 1978 et 1979 ; A 15 p. 100 pour la
+#: détermination des cotisations des années 1980 et 1981 » (article 3), et « Les
+#: prestations [...] sont calculées compte tenu du revenu professionnel
+#: effectivement pris en considération pour le calcul de la cotisation » (article
+#: 10), ce que D. 756-8 reprend en 1985.
+REVENU_GARDE = {1976: 0.5, 1977: 0.5, 1978: 1 - 0.3333, 1979: 1 - 0.3333,
+                1980: 0.85, 1981: 0.85, 1982: 1.0}
+
+
+def test_de_1976_a_1981_l_annee_abattue_cotise_et_garde_le_revenu_declare(simulateur):
+    """Un commerçant de la Martinique qui déclare 40 000 F de 1976 à 1982 cotise
+    et valide quatre trimestres chaque année, comme en métropole. Sa ligne garde
+    le revenu déclaré : seul le régime de base l'abat (tests suivants)."""
+    for annee in REVENU_GARDE:
+        for departement in ("martinique", ""):
+            ligne = _annee_d_independant(simulateur, "commercant", annee,
+                                         _euros(40_000.0), departement, naissance=1940)
+            assert ligne.revenu == pytest.approx(_euros(40_000.0)), (annee, departement)
+            assert (ligne.trimestres_valides, ligne.cotise) == (4, True)
+
+
+@pytest.mark.parametrize("francs", [3_000.0, 5_000.0, 8_000.0])
+def test_les_trimestres_de_l_annee_abattue_se_valident_sur_le_revenu_abattu(
+        simulateur, francs):
+    """Article 10 : les droits se calculent sur le revenu « effectivement pris en
+    considération pour le calcul de la cotisation », les trimestres comme le
+    salaire porté au compte. En 1976, le commerçant de la Martinique qui déclare
+    le double d'un salarié de la Martinique valide les trimestres de ce
+    salarié."""
+    commercant = _annee_d_independant(simulateur, "commercant", 1976, _euros(2 * francs),
+                                      "martinique", naissance=1940)
+    salarie = _annee_d_independant(simulateur, STATUT, 1976, _euros(francs), "martinique",
+                                   naissance=1940)
+    assert commercant.trimestres_valides == salarie.trimestres_valides
+
+
+def test_la_pension_se_calcule_sur_le_revenu_abattu(simulateur):
+    """Article 10 : la pension du commerçant de la Martinique, à 40 000 F par
+    an de 1973 à 1990, est celle du commerçant de métropole qui aurait déclaré
+    de 1976 à 1981 les revenus abattus, et moindre que celle du commerçant de
+    métropole à 40 000 F. Ses années 1973 à 1975 comptent de part et d'autre à
+    la règle de la métropole (approximation de la fiche)."""
+    actuel = simulateur.scenario_actuel
+
+    def pension(departement: str, revenus: dict[int, float]) -> float:
+        lignes = [LigneRelevee(an, "commercant", _euros(revenus.get(an, 40_000.0)),
+                               outre_mer=departement) for an in range(1973, 1991)]
+        return actuel.calculer(
+            simulateur.carriere_releve(1930, "F", lignes, 62.0)).pension_annuelle
+
+    abattus = {an: 40_000.0 * garde for an, garde in REVENU_GARDE.items()}
+    assert pension("martinique", {}) == pytest.approx(pension("", abattus))
+    assert pension("martinique", {}) < pension("", {})
+
+
+def test_la_complementaire_reste_assise_sur_le_revenu_declare(simulateur):
+    """L'abattement de l'article 3 est celui de la cotisation que règle le décret
+    n° 73-76 du 22 janvier 1973, que l'article 1er étend aux départements
+    d'outre-mer : celle des régimes de base. Le RCO des artisans, institué en
+    1978, est assis sur « les revenus professionnels non-salariés de
+    l'avant-dernière année civile déclarés » (décret n° 78-351, article 3, I).
+    L'artisan de la Martinique à 40 000 F par an de 1973 à 1990 reçoit la base
+    de l'artisan de métropole qui aurait déclaré les revenus abattus, et le RCO
+    de celui qui a déclaré 40 000 F. Le gérant d'un débit de tabac reçoit la
+    base du commerçant abattue, et sa complémentaire entière : elle n'est pas un
+    régime du décret n° 73-76, et son règlement, que la fiche met à relire, n'est
+    pas lu."""
+    actuel = simulateur.scenario_actuel
+    abattus = {an: 40_000.0 * garde for an, garde in REVENU_GARDE.items()}
+
+    def pensions(statut: str, departement: str, revenus: dict[int, float]) -> dict:
+        lignes = [LigneRelevee(an, statut, _euros(revenus.get(an, 40_000.0)),
+                               outre_mer=departement) for an in range(1973, 1991)]
+        resultat = actuel.calculer(simulateur.carriere_releve(1930, "F", lignes, 62.0))
+        return {p.regime: p.montant for p in resultat.pensions_par_regime}
+
+    for statut, base, complementaire in (
+            ("artisan", "cancava", "rco_artisans"),
+            ("gerant_debit_tabac", "organic", "gerants_debits_tabac")):
+        outre_mer = pensions(statut, "martinique", {})
+        assert outre_mer[base] == pytest.approx(pensions(statut, "", abattus)[base])
+        assert outre_mer[complementaire] > 0
+        assert outre_mer[complementaire] == pytest.approx(
+            pensions(statut, "", {})[complementaire]), statut

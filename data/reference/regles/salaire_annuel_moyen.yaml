@@ -88,6 +88,58 @@ versions:
 - id: dix_dernieres_annees_1948
   statut: lue
   textes:
+  - id: JORFTEXT000000684490
+    reference: >-
+      loi n° 48-1306 du 23 août 1948, article 1er, qui récrit l'article 71 de l'ordonnance
+      n° 45-2454 du 19 octobre 1945 ; son § 1er, lu au fac-similé du Journal officiel du
+      24 août 1948, p. 8309
+    publie_le: 1948-08-24
+    citation: >-
+      « Le salaire servant de base au calcul de la pension est le salaire annuel moyen
+      correspondant aux cotisations versées au cours des dix dernières années d'assurance
+      accomplies avant l'âge de soixante ans ou avant l'âge servant de base à la
+      liquidation, si ce mode de calcul est plus avantageux pour l'assuré. »
+    lu_le: 2026-12-01
+  - id: JORFTEXT000000848692
+    reference: >-
+      décret n° 49-328 du 7 mars 1949, article 1er, qui récrit l'article 74 du décret
+      n° 45-0179 du 29 décembre 1945 ; ses §§ 6 et 7, lus au fac-similé du Journal officiel
+      du 12 mars 1949, p. 2558, l'index JORF n'en portant que la notice. Trois coquilles de
+      l'impression sont rétablies : « l'âge dt soixante ans », un point après
+      « anniversaire », « ou plu de périodes »
+    publie_le: 1949-03-12
+    citation: >-
+      « § 6. — Seront pris en considération, pour le calcul du salaire annuel moyen, soit
+      les quarante trimestres d'assurance avant l'âge de soixante ans ou à défaut, jusqu'à
+      concurrence de ce nombre et dans leur ordre chronologique, les trimestres d'assurance
+      accomplis postérieurement au soixantième anniversaire, soit les quarante trimestres
+      d'assurance valables avant la date retenue pour l'entrée en jouissance de la pension.
+      § 7. — Pour la détermination du salaire annuel moyen prévu à l'article 71 de
+      l'ordonnance du 19 octobre 1945 modifiée, il n'est pas tenu compte des salaires
+      correspondant à des années qui comportent deux trimestres ou plus de périodes
+      assimilées à des périodes d'assurance. »
+    lu_le: 2026-12-01
+  - id: JORFTEXT000000868022
+    reference: >-
+      décret n° 51-727 du 6 juin 1951, article 1er, qui récrit l'article 8 du décret du
+      30 octobre 1935 (salariés agricoles) ; son § 1er, lu au fac-similé du Journal
+      officiel du 9 juin 1951, p. 6058 : un choix entre deux périodes, sans complément
+    publie_le: 1951-06-09
+    citation: >-
+      « Le montant de la pension de retraite est proportionnel au salaire annuel moyen
+      correspondant aux cotisations afférentes aux dix dernières années pendant lesquelles
+      l'intéressé a été assuré, soit avant l'âge de soixante ans, soit, s'il le préfère,
+      avant l'âge auquel sa pension est liquidée. »
+    lu_le: 2026-12-01
+  - reference: >-
+      circulaire ministérielle n° 143 SS du 29 juin 1949 (CR_MIN_143SS_29061949), III, A,
+      2° : la nouvelle rédaction de l'article 71 « maintient la règle applicable
+      antérieurement à la loi du 23 août 1948 », celle de la circulaire n° 151 du 5 août
+      1946, qui complète à défaut les quarante trimestres d'avant soixante ans par ceux
+      d'après, « dans leur ordre chronologique » ; pour l'assuré qui a cotisé au-delà de
+      soixante ans, « il convient de rechercher la période d'assurance à laquelle
+      correspond le salaire annuel moyen le plus élevé »
+    lu_le: 2026-12-01
   - reference: >-
       circulaire ministérielle n° 143 SS du 29 juin 1949 (CR_MIN_143SS_29061949), 2° : la
       loi du 23 août 1948 « prévoit que ledit salaire peut aussi être calculé d'après les
@@ -120,16 +172,25 @@ versions:
   contenu:
     droit: >-
       la plus avantageuse de deux moyennes trimestrielles : celle des quarante trimestres
-      d'avant les soixante ans, celle des quarante trimestres d'avant l'entrée en
-      jouissance
+      d'avant les soixante ans, complétés à défaut, jusqu'à quarante et dans leur ordre
+      chronologique, par ceux d'après le soixantième anniversaire ; celle des quarante
+      trimestres d'avant l'entrée en jouissance. Les salariés agricoles choisissent entre
+      les dix dernières années d'avant soixante ans et celles d'avant la liquidation, sans
+      complément
     parametres:
       selection: dernieres
       avant_la_liquidation: true
+      apres_soixante_ans_a_defaut: true
+      apres_soixante_ans_a_defaut_par_regime: {msa_salaries: false}
       calcul: trimestriel
       trimestres_comptes: cotises
       annees_assimilees_exclues: true
       annees_sans_trimestre: retenues
   exemples: aucun trouvé
+  exemples_cherches: >-
+    Le 1er décembre 2026, dans la base de législation de la Cnav : les circulaires
+    ministérielles n° 151 du 5 août 1946, n° 143 SS du 29 juin 1949, n° 24 SS du 13 février
+    1952 et n° 19 SS du 22 février 1956 ; aucune ne chiffre un salaire annuel moyen.
 - id: dix_meilleures_annees_1973
   statut: lue
   nee_de: JORFTEXT000000693828
@@ -284,11 +345,32 @@ approximations:
 - version: dix_dernieres_annees_1948
   ecart: >-
     une année d'un seul trimestre assimilé compte ses trimestres cotisés, sans
-    reconstituer le salaire de trois trimestres. Les trimestres d'après soixante ans ne
-    complètent pas la période d'avant soixante ans : la circulaire n° 143 SS garde les
-    instructions de la circulaire n° 151, qui le font, mais la rédaction de l'article 74
-    du décret n° 49-328 n'est pas lue ; la période d'avant l'entrée en jouissance les
-    prend, les dernières et non les premières
+    reconstituer le salaire de trois trimestres
+  effet: non mesuré
+- version: dix_dernieres_annees_1948
+  ecart: >-
+    le complément d'après soixante ans (article 74, § 6) se prend, comme avant juillet
+    1948, par années civiles entières, l'année des soixante ans d'abord, jusqu'à couvrir
+    les trimestres qui manquent aux quarante, quand le texte prend des trimestres. Le
+    défaut de quarante trimestres se mesure à tous ceux que l'assuré a validés jusqu'à la
+    fin de l'année qui précède celle de ses soixante ans, assurances sociales de 1930 à
+    1944 comprises : ceux d'une année que le § 7 écarte de la moyenne y comptent, quand
+    la circulaire n° 143 SS veut quarante trimestres « susceptibles d'être pris en
+    considération »
+  effet: >-
+    sur un exemple à la main, trente trimestres avant soixante ans à 100 000 F l'an, puis
+    dix à 300 000 F et vingt-deux à 60 000 F, le modèle prend l'année entière où tombe le
+    quarantième trimestre : 145 714 F, pour 150 000 F au texte, soit 2,9 % de moins
+    (tests/test_salaire_annuel_moyen.py) ; nul quand le soixantième anniversaire et le
+    quarantième trimestre tombent à la limite de deux années civiles
+- version: dix_dernieres_annees_1948
+  regime: msa_salaries
+  ecart: >-
+    les salariés agricoles suivent, dès le 1er juillet 1948, l'article 8, § 1er, du décret
+    du 30 octobre 1935 dans la rédaction du décret n° 51-727 du 6 juin 1951, qui ne vaut
+    que depuis sa publication ; la rédaction d'avant 1951 et les textes d'application du
+    régime agricole ne sont pas lus. Comme pour le régime général, une année de deux
+    trimestres assimilés est écartée, ce que l'article 8 ne dit pas
   effet: non mesuré
 - version: dix_dernieres_annees_avant_soixante_ans
   ecart: >-
@@ -317,19 +399,48 @@ approximations:
     année travaillée avant, et au plus ce que les mois de la ligne permettent
   effet: non mesuré
 sources:
-  lu_le: 2026-11-22
+  lu_le: 2026-12-01
   prochaine_relecture: 2027-01-31
   a_relire:
   - >-
     Lire au Journal officiel l'arrêté du 14 mai 1946, qui fixe le salaire fictif des
-    périodes assimilées et les coefficients de revalorisation d'avant 1949, l'arrêté du
-    9 septembre 1946 (périodes de guerre de l'article 77) et le décret n° 49-328 du
-    7 mars 1949 (JO du 12 mars 1949), dont l'article 74 dit si les trimestres d'après
-    soixante ans complètent encore la période d'avant soixante ans ; dans la base de la
-    Cnav, la circulaire n° 171 du 30 mai 1947.
+    périodes assimilées et les coefficients de revalorisation d'avant 1949, et l'arrêté du
+    9 septembre 1946 (périodes de guerre de l'article 77) ; dans la base de la Cnav, la
+    circulaire n° 171 du 30 mai 1947.
+  - >-
+    Lire au Journal officiel les deux décrets qui retouchent l'article 74 entre 1949 et
+    1973, dont le fac-similé manque et dont l'index ne porte que la notice. Le décret
+    n° 51-1321 du 19 novembre 1951 (JO du 20 novembre 1951, JORFTEXT000000848726) le
+    récrit : la circulaire n° 24 SS du 13 février 1952 parle du « nouvel article 74 », ne
+    dit rien de la période du salaire annuel moyen et rappelle la neutralisation des
+    années de deux trimestres assimilés ; vérifier que son § 6 garde le complément
+    d'après soixante ans. Le décret n° 56-144 du 24 janvier 1956 (JO du 27 janvier 1956,
+    JORFTEXT000000686286) complète le § 7, selon la circulaire n° 19 SS du 22 février
+    1956, par « à moins que cette neutralisation ne soit défavorable à l'assuré », pour
+    les pensions dont l'entrée en jouissance est fixée au plus tôt au 1er février 1956 :
+    le modèle écarte toujours l'année de deux trimestres assimilés. Lire aussi les
+    textes d'application du régime des salariés agricoles d'avant 1973.
+  - >-
+    La borne du 1er juillet 1948 de la version dix_dernieres_annees_1948 : la loi n° 48-1306
+    du 23 août 1948 a effet « à dater du 1er juillet 1948 » (article 21, Journal officiel du
+    24 août 1948, p. 8314, lu au fac-similé le 1er décembre 2026) ; le décret n° 49-328, qui
+    n'a pas de date propre, ne s'y rattache que par la circulaire n° 143 SS.
   - >-
     Relire la colonne de revalorisation à chaque 1er janvier (cnav_revalorisation_salaires.py).
   lectures:
+  - type: jorf
+    reference: >-
+      décret n° 49-328 du 7 mars 1949 (JORFTEXT000000848692), au fac-similé du Journal
+      officiel du 12 mars 1949, p. 2557 à 2559 : trois articles, dont le premier récrit les
+      articles 70 à 76, 79 à 83, 86 à 89 et 144 à 148 du décret n° 45-0179, sans date
+      d'effet propre ; l'article 74, §§ 6 et 7, p. 2558. Loi n° 48-1306 du 23 août 1948
+      (JORFTEXT000000684490), article 71, § 1er, au fac-similé du Journal officiel du
+      24 août 1948, p. 8309. Décret n° 51-727 du 6 juin 1951 (JORFTEXT000000868022),
+      article 8 du décret du 30 octobre 1935, au fac-similé du Journal officiel du 9 juin
+      1951, p. 6058. Dans la base de législation de la Cnav, par son API, les circulaires
+      ministérielles n° 143 SS du 29 juin 1949, n° 24 SS du 13 février 1952 et n° 19 SS du
+      22 février 1956
+    date: 2026-12-01
   - type: circulaire_cnav
     reference: circulaire de revalorisation des salaires, colonne au 1er janvier
       2026
@@ -416,7 +527,8 @@ code:
     colonneDeRevalorisationEnVigueur
   parametres: >-
     contenu.parametres de chaque version : selection, derniere_annee_a_defaut,
-    avant_la_liquidation, apres_soixante_ans_a_defaut, calcul,
+    avant_la_liquidation, apres_soixante_ans_a_defaut,
+    apres_soixante_ans_a_defaut_par_regime, calcul,
     trimestres_comptes, annees_assimilees_exclues, annees_sans_trimestre ;
     legislation/annees_salaire_reference.csv
   tests: >-
@@ -466,6 +578,16 @@ referents:
     30 juin 1995 (circulaire 95/94)
   baremes_ipp: les dix dernières années avant 1973, comme l'ordonnance de 1945
 historique:
+- >-
+  2026-12-01 — le décret n° 49-328 du 7 mars 1949 lu au fac-similé du Journal officiel du
+  12 mars 1949 : le § 6 de son article 74 garde le complément de l'article d'origine. La
+  version des pensions du 1er juillet 1948 à 1972 complète désormais par les trimestres
+  d'après soixante ans ceux qui manquent avant, puis compare à la période d'avant
+  l'entrée en jouissance ; elle prenait les trimestres d'avant soixante ans seuls, même
+  en petit nombre. Les salariés agricoles en sont mis à part
+  (`apres_soixante_ans_a_defaut_par_regime`) : l'article 8 du décret du 30 octobre 1935,
+  dans la rédaction du décret n° 51-727, leur laisse le choix des deux périodes, sans
+  complément.
 - >-
   2026-11-20 — les versions de 1995 et de 2004 confrontées à une grille indépendante
   (action 194) : 78 cas posés depuis LEGI par une session qui n'a pas vu le code. Trois

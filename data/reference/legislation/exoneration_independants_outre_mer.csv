@@ -28,20 +28,52 @@
 # 390 euros », de même. La table suit le décret : 2 500 F jusqu'en 2001, et le
 # revenu égal au montant exonéré.
 #
-# CE QUE LA TABLE NE PORTE PAS. Avant 1986, le décret n° 75-1098 du 25 novembre
-# 1975, que D. 756-7 codifie en 1985 et dont l'index du JORF n'a que le
-# sommaire : la règle de la métropole tient lieu. Depuis 2018, le libéral non
-# réglementé que L. 631-1 range avec l'artisan et le commerçant, quand le statut
-# `liberal_non_reglemente` ne le distingue pas de celui de la CNAVPL, que la
-# règle ne vise pas. Saint-Barthélemy et Saint-Martin, que L. 751-1 nomme depuis
-# 2015 et que le modèle ne distingue pas de la Guadeloupe. De 2001 à 2016, la
-# cotisation se calculait sur le revenu de l'avant-dernière année (L. 756-5) :
-# la table compare au montant le revenu de l'année même, comme le modèle le
-# porte (limite « indépendants des DOM », docs/limites/3-systeme-actuel.md).
+# AVANT LE CODE, le décret n° 75-1098 du 25 novembre 1975, que D. 756-7 codifie
+# en 1985, lu au fac-similé du Journal officiel du 27 novembre 1975, p. 12178 et
+# 12179. Son article 1er étend aux quatre départements le décret n° 73-76 du
+# 22 janvier 1973, qui règle la cotisation des régimes de base de l'artisan et
+# du commerçant, « sous réserve des dispositions transitoires prévues ci-après »,
+# applicables « à compter du 1er janvier 1976 » (article 13). Sont « exonérées du
+# versement de toute cotisation » les personnes dont le revenu professionnel
+# « est égal ou inférieur à 2 500 F » (article 2), et le revenu des autres « fait
+# l'objet d'un abattement dont le taux est fixé : A 50 p. 100 pour la
+# détermination des cotisations des années 1976 et 1977 ; A 33,33 p. 100 [...]
+# des années 1978 et 1979 ; A 15 p. 100 [...] des années 1980 et 1981 »
+# (article 3) ; « Les prestations prévues à l'article L. 663-1 [...] sont
+# calculées compte tenu du revenu professionnel effectivement pris en
+# considération pour le calcul de la cotisation » (article 10). Le régime de
+# base calcule donc ses trimestres et son salaire annuel moyen sur le revenu
+# abattu. Le RCO des artisans, institué en 1978, est assis sur « les revenus
+# professionnels non-salariés de l'avant-dernière année civile déclarés »
+# (décret n° 78-351, article 3, I) : l'abattement ne le touche pas.
+#
+# CE QUE LA TABLE NE PORTE PAS. Du décret n° 75-1098 : la cotisation de qui ne
+# déclare pas (article 4) ; l'année du début d'activité, sans cotisation, et la
+# suivante, sur un revenu forfaitaire abattu (article 5) ; l'abattement de
+# l'aide familial de l'artisan (article 7) ; le renoncement au régime transitoire
+# (article 9) ; de 1973 à 1975, le versement facultatif des cotisations, sur un
+# revenu abattu de moitié (article 11), quand le modèle compte ces années comme
+# en métropole ; l'allocation aux vieux travailleurs non salariés (article 12).
+# Depuis 2018, le libéral non réglementé que L. 631-1 range avec l'artisan et le
+# commerçant, quand le statut `liberal_non_reglemente` ne le distingue pas de
+# celui de la CNAVPL, que la règle ne vise pas. Saint-Barthélemy et
+# Saint-Martin, que L. 751-1 nomme depuis 2015 et que le modèle ne distingue pas
+# de la Guadeloupe. De 1976 à 1978, les cotisations « ne donnent pas lieu à
+# l'ajustement » (article 6) : elles restent calculées « sur la base des revenus
+# déclarés l'année précédente » (décret n° 73-76, articles 5 et 9), ceux de
+# l'avant-dernière année ; de 2001 à 2016, de même (L. 756-5). La table compare
+# au montant et abat le revenu de l'année même, comme le modèle le porte (limite
+# « indépendants des DOM », docs/limites/3-systeme-actuel.md).
 #
 # Colonnes : `statuts`, séparés par des espaces ; `debut` et `fin`, les années
-# de la règle ; `euros`, le revenu qu'elle exonère au plus (2 500 F, soit
-# 381,12 €, puis 390 €).
-statuts,debut,fin,euros,fiabilite
-artisan commercant gerant_debit_tabac,1986,2001,381.12,haute
-artisan commercant gerant_debit_tabac,2002,,390,haute
+# de la règle ; `euros`, le revenu qu'elle exonère au plus : 2 500 F, soit
+# 381,1225431 €, arrondi au-dessus pour que 2 500 F tout juste soient exonérés,
+# puis 390 € ; `abattement`, la part dont le revenu de qui n'est pas exonéré est
+# abattu (décret n° 75-1098, article 3) ; `regimes_abattus`, les régimes de base
+# qui calculent leurs droits sur le revenu abattu, séparés par des espaces.
+statuts,debut,fin,euros,abattement,regimes_abattus,fiabilite
+artisan commercant gerant_debit_tabac,1976,1977,381.1225431,0.5,cancava organic,haute
+artisan commercant gerant_debit_tabac,1978,1979,381.1225431,0.3333,cancava organic,haute
+artisan commercant gerant_debit_tabac,1980,1981,381.1225431,0.15,cancava organic,haute
+artisan commercant gerant_debit_tabac,1982,2001,381.1225431,0,,haute
+artisan commercant gerant_debit_tabac,2002,,390,0,,haute

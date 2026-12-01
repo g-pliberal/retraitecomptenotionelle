@@ -641,8 +641,7 @@ def test_avant_juillet_1948_les_annees_de_periodes_assimilees_entrent_en_compte(
     et ce sont 1960 et 1962 : 4 000 € sur huit trimestres."""
     assert _moyenne_du_portage(AVANT_JUILLET_1948, VALEURS, TRIMESTRES, VALIDANTES, 2, 1963) \
         == pytest.approx(7000.0 * 4 / 6)
-    depuis_juillet_1948 = dict(AVANT_JUILLET_1948, annees_assimilees_exclues=True,
-                               apres_soixante_ans_a_defaut=False)
+    depuis_juillet_1948 = dict(AVANT_JUILLET_1948, annees_assimilees_exclues=True)
     assert _moyenne_du_portage(depuis_juillet_1948, VALEURS, TRIMESTRES, VALIDANTES, 2,
                                1963) == pytest.approx(4000.0 * 4 / 8)
 
@@ -747,3 +746,255 @@ def test_apres_1948_les_cotisations_d_avant_1945_suivent_la_colonne_de_la_cnav(s
         annee, 1950, carriere.mois_liquidation) for annee in (1945, 1946, 1947))
     sam = liquider.salaire_de_reference(actuel, code, carriere, periode, 1950, True, 1888)
     assert sam == pytest.approx((avant_1945 + apres) / 10)
+
+
+def _regle_du_salaire_annuel_moyen(simulateur, jour: str) -> dict:
+    """La version de la fiche que le moteur lit pour une pension de ce jour."""
+    return simulateur.scenario_actuel.fiches_datees.regle("salaire_annuel_moyen", jour)
+
+
+def _annees(debut: int, fin: int, salaire: float) -> list:
+    """Le même salaire à chaque année, de la première à la dernière comprise."""
+    return [(annee, salaire) for annee in range(debut, fin + 1)]
+
+
+def _pleines(valeurs) -> tuple[dict, set]:
+    """Quatre trimestres cotisés à chaque année, toutes validantes."""
+    return {annee: [4, 0] for annee, _ in valeurs}, {annee for annee, _ in valeurs}
+
+
+def test_depuis_juillet_1948_les_trimestres_d_apres_soixante_ans_completent_ceux_d_avant(
+        simulateur):
+    """Décret n° 49-328 du 7 mars 1949, article 1er, qui récrit l'article 74 du
+    décret du 29 décembre 1945 ; son § 6 (Journal officiel du 12 mars 1949,
+    p. 2558) : « Seront pris en considération, pour le calcul du salaire
+    annuel moyen, soit les quarante trimestres d'assurance avant l'âge de
+    soixante ans ou à défaut, jusqu'à concurrence de ce nombre et dans leur
+    ordre chronologique, les trimestres d'assurance accomplis postérieurement
+    au soixantième anniversaire, soit les quarante trimestres d'assurance
+    valables avant la date retenue pour l'entrée en jouissance de la
+    pension. » La circulaire n° 143 SS du 29 juin 1949 l'applique aux pensions
+    dont l'entrée en jouissance est fixée « au 1er juillet 1948 ou à une date
+    postérieure », et fait « rechercher la période d'assurance à laquelle
+    correspond le salaire annuel moyen le plus élevé ».
+
+    L'exemple de la lecture, posé à la main en francs revalorisés (la moyenne
+    ne dépend pas de l'unité) : né le 1er janvier 1887, soixante ans le
+    1er janvier 1947, pension au 1er janvier 1955. Avant soixante ans,
+    vingt-quatre trimestres, de 1941 à 1946, à 100 000 F l'an ; après, seize à
+    225 000 F l'an, de 1947 à 1950, puis seize à 45 000 F l'an, de 1951 à
+    1954.
+
+    - Les trimestres d'avant soixante ans, complétés par les seize premiers
+      d'après : (6 × 100 000 + 4 × 225 000) / 10 = 150 000 F.
+    - Les quarante d'avant l'entrée en jouissance, de 1945 à 1954 :
+      (2 × 100 000 + 4 × 225 000 + 4 × 45 000) / 10 = 128 000 F.
+
+    Le texte retient 150 000 F. Le modèle ne complétait pas : il rendait le
+    plus fort de 100 000 F, les vingt-quatre trimestres seuls, et de
+    128 000 F."""
+    regle = _regle_du_salaire_annuel_moyen(simulateur, "1955-01-01")
+    valeurs = (_annees(1941, 1946, 100_000.0) + _annees(1947, 1950, 225_000.0)
+               + _annees(1951, 1954, 45_000.0))
+    trimestres, validantes = _pleines(valeurs)
+    assert _moyenne_du_portage(regle, valeurs, trimestres, validantes, 10, 1947) \
+        == pytest.approx(150_000.0)
+    # Qui a ses quarante trimestres avant soixante ans ne complète rien : assuré
+    # dès 1937, 100 000 F pour la première période, 128 000 F pour la seconde,
+    # que le texte retient et que le modèle rendait déjà.
+    quarante = _annees(1937, 1940, 100_000.0) + valeurs
+    trimestres, validantes = _pleines(quarante)
+    assert _moyenne_du_portage(regle, quarante, trimestres, validantes, 10, 1947) \
+        == pytest.approx(128_000.0)
+
+
+def test_depuis_juillet_1948_le_complement_n_est_pas_un_choix(simulateur):
+    """Le plus avantageux se cherche entre les deux périodes du § 6, non entre
+    les trimestres d'avant soixante ans seuls et ces trimestres complétés :
+    faute de quarante, ceux d'après « seront pris en considération ». Le même
+    assuré, né en 1887 et parti en 1955, moins payé après soixante ans :
+    100 000 F l'an de 1941 à 1946, 40 000 F l'an de 1947 à 1954.
+
+    - Avant soixante ans, complétés : (6 × 100 000 + 4 × 40 000) / 10 =
+      76 000 F.
+    - Avant l'entrée en jouissance : (2 × 100 000 + 8 × 40 000) / 10 =
+      52 000 F.
+
+    Le texte retient 76 000 F ; le modèle rendait 100 000 F, la moyenne des
+    vingt-quatre trimestres d'avant soixante ans, sans les compléter."""
+    regle = _regle_du_salaire_annuel_moyen(simulateur, "1955-01-01")
+    valeurs = _annees(1941, 1946, 100_000.0) + _annees(1947, 1954, 40_000.0)
+    trimestres, validantes = _pleines(valeurs)
+    assert _moyenne_du_portage(regle, valeurs, trimestres, validantes, 10, 1947) \
+        == pytest.approx(76_000.0)
+
+
+def test_depuis_juillet_1948_le_complement_se_prend_par_annees_civiles(simulateur):
+    """L'exemple de la lecture, tel qu'elle le pose : trente trimestres avant
+    soixante ans à 100 000 F l'an, du 1er juillet 1939 à la fin de 1946 ; après,
+    dix à 300 000 F l'an, de 1947 au 30 juin 1949, puis vingt-deux à 60 000 F
+    l'an, jusqu'à la fin de 1954. Le texte prend les trente d'avant et les dix
+    premiers d'après : (30 × 100 000 + 10 × 300 000) / 40 = 150 000 F. Sans
+    le complément, le modèle rendait le plus fort de 100 000 F et des
+    quarante derniers trimestres, (8 × 100 000 + 10 × 300 000 + 22 × 60 000)
+    / 40 = 128 000 F.
+
+    Le modèle complète par années civiles entières, ce que la fiche déclare :
+    1949, 150 000 F au premier semestre et 30 000 F au second, y entre pour
+    180 000 F et quatre trimestres, où le texte n'en prend que les deux
+    premiers. 50 000 (1939) + 7 × 100 000 + 300 000 + 300 000 + 180 000 =
+    1 530 000 F sur quarante-deux trimestres : 145 714 F l'an, 2,9 % sous les
+    150 000 F du texte."""
+    regle = _regle_du_salaire_annuel_moyen(simulateur, "1955-01-01")
+    valeurs = ([(1939, 50_000.0)] + _annees(1940, 1946, 100_000.0)
+               + [(1947, 300_000.0), (1948, 300_000.0), (1949, 180_000.0)]
+               + _annees(1950, 1954, 60_000.0))
+    trimestres, validantes = _pleines(valeurs)
+    trimestres[1939] = [2, 0]
+    assert _moyenne_du_portage(regle, valeurs, trimestres, validantes, 10, 1947) \
+        == pytest.approx(1_530_000.0 * 4 / 42)
+    assert 1_530_000.0 * 4 / 42 == pytest.approx(145_714.29, abs=0.01)
+
+
+def test_le_complement_d_apres_soixante_ans_vaut_pour_les_pensions_de_juillet_1948_a_1972(
+        simulateur):
+    """La règle du complément ne s'interrompt pas en 1948 : le § 4 de
+    l'article 74 d'origine (décret n° 45-0179) pour les pensions d'avant le
+    1er juillet 1948 ; le § 6 de sa rédaction de 1949 pour celles dont l'entrée
+    en jouissance est fixée « au 1er juillet 1948 ou à une date postérieure »
+    (circulaire n° 143 SS), qui y ajoute la période d'avant l'entrée en
+    jouissance. Le décret n° 72-1229 l'efface pour les pensions du 1er janvier
+    1973, avec les dix meilleures années."""
+    def regle(jour: str) -> dict:
+        return _regle_du_salaire_annuel_moyen(simulateur, jour)
+
+    veille = regle("1948-06-30")
+    assert veille["apres_soixante_ans_a_defaut"] is True
+    assert veille["avant_la_liquidation"] is False
+    for jour in ("1948-07-01", "1955-01-01", "1972-12-31"):
+        assert regle(jour)["selection"] == "dernieres", jour
+        assert regle(jour).get("apres_soixante_ans_a_defaut") is True, jour
+        assert regle(jour)["avant_la_liquidation"] is True, jour
+        assert regle(jour)["annees_assimilees_exclues"] is True, jour
+    en_1973 = regle("1973-01-01")
+    assert en_1973["selection"] == "meilleures"
+    assert not en_1973.get("apres_soixante_ans_a_defaut")
+
+
+def test_une_pension_de_1960_complete_ses_douze_trimestres_d_avant_soixante_ans(simulateur):
+    """Par le moteur, une carrière toute au régime général : né en 1890,
+    soixante ans en 1950, parti à soixante-dix ans au début de 1960. Douze
+    trimestres avant soixante ans, de 1947 à 1949, à 50 000 F l'an ; après,
+    vingt-huit à 200 000 F l'an, de 1950 à 1956, puis douze à 100 000 F l'an,
+    de 1957 à 1959 ; tous sous le plafond de leur année.
+
+    Article 74, § 6 : les douze trimestres d'avant soixante ans, complétés
+    par les vingt-huit premiers d'après, soit les années 1947 à 1956, ou les
+    quarante d'avant l'entrée en jouissance, 1950 à 1959. Avec les
+    coefficients que le modèle porte pour cette date d'effet (5,255 pour
+    1947, 3,67, 3,1, 2,72, 1,93, 1,61, 1,59, 1,49, 1,36, 1,22, 1,135, puis 1
+    pour 1958 et 1959), posé à la main :
+
+    - 1947 à 1949 : 262 750 + 183 500 + 155 000 = 601 250 F ;
+    - 1950 à 1956 : 544 000 + 386 000 + 322 000 + 318 000 + 298 000 + 272 000
+      + 244 000 = 2 384 000 F ;
+    - 1957 à 1959 : 113 500 + 100 000 + 100 000 = 313 500 F.
+
+    La première période, (601 250 + 2 384 000) / 10 = 298 525 F, vaut mieux
+    que la seconde, (2 384 000 + 313 500) / 10 = 269 750 F, que le modèle
+    rendait faute de compléter les douze trimestres, dont la moyenne est de
+    200 417 F."""
+    actuel = simulateur.scenario_actuel
+    macro = simulateur.macro
+    code = "regime_general"
+    lignes = ([(annee, 50_000.0 / 655.957, 4) for annee in range(1947, 1950)]
+              + [(annee, 200_000.0 / 655.957, 4) for annee in range(1950, 1957)]
+              + [(annee, 100_000.0 / 655.957, 4) for annee in range(1957, 1960)])
+    carriere = _carriere(1890, 70, lignes)
+    assert carriere.annee_liquidation == 1960
+    periode = simulateur.catalogue[code].a_la_date(date_d_effet(carriere))
+    revalorise = {annee: min(revenu, macro.plafond_securite_sociale(annee))
+                  * macro.coefficient_revalorisation_portee_au_compte(
+                      annee, 1960, carriere.mois_liquidation)
+                  for annee, revenu, _ in lignes}
+    completee = sum(revalorise[annee] for annee in range(1947, 1957)) * 4 / 40
+    avant_l_effet = sum(revalorise[annee] for annee in range(1950, 1960)) * 4 / 40
+    assert completee == pytest.approx(298_525.0 / 655.957)
+    assert avant_l_effet == pytest.approx(269_750.0 / 655.957)
+    sam = liquider.salaire_de_reference(actuel, code, carriere, periode, 1960, True, 1890)
+    assert sam == pytest.approx(completee)
+
+
+def test_le_salarie_agricole_de_1960_ne_complete_pas_ses_trimestres_d_avant_soixante_ans(
+        simulateur):
+    """Le cas du test précédent, salarié agricole. Son texte lu, l'article 8,
+    § 1er, du décret du 30 octobre 1935 dans la rédaction du décret n° 51-727
+    du 6 juin 1951 (Journal officiel du 9 juin 1951, p. 6058), prend « les
+    dix dernières années pendant lesquelles l'intéressé a été assuré, soit
+    avant l'âge de soixante ans, soit, s'il le préfère, avant l'âge auquel sa
+    pension est liquidée » : un choix entre deux périodes, sans complément ;
+    l'article 74, § 6, du décret de 1945 ne vaut que pour les professions non
+    agricoles. Posé à la main, avec les mêmes coefficients :
+
+    - avant soixante ans, 1947 à 1949 seules : 601 250 F sur douze
+      trimestres, soit 601 250 × 4 / 12 = 200 416,67 F ;
+    - avant la liquidation, 1950 à 1959 : (2 384 000 + 313 500) / 10 =
+      269 750 F.
+
+    Il préfère la seconde : 269 750 F, et non les 298 525 F de la période
+    complétée du régime général."""
+    actuel = simulateur.scenario_actuel
+    macro = simulateur.macro
+    code = "msa_salaries"
+    lignes = ([(annee, 50_000.0 / 655.957, 4) for annee in range(1947, 1950)]
+              + [(annee, 200_000.0 / 655.957, 4) for annee in range(1950, 1957)]
+              + [(annee, 100_000.0 / 655.957, 4) for annee in range(1957, 1960)])
+    carriere = Carriere.depuis_lignes(
+        1890, "H",
+        [AnneeCarriere(annee=annee, revenu=revenu, affiliation="salarie_agricole",
+                       trimestres_valides=trimestres)
+         for annee, revenu, trimestres in lignes],
+        age_liquidation=70)
+    assert carriere.annee_liquidation == 1960
+    periode = simulateur.catalogue[code].a_la_date(date_d_effet(carriere))
+    revalorise = {annee: min(revenu, macro.plafond_securite_sociale(annee))
+                  * macro.coefficient_revalorisation_portee_au_compte(
+                      annee, 1960, carriere.mois_liquidation)
+                  for annee, revenu, _ in lignes}
+    avant_soixante = sum(revalorise[annee] for annee in range(1947, 1950)) * 4 / 12
+    avant_l_effet = sum(revalorise[annee] for annee in range(1950, 1960)) * 4 / 40
+    assert avant_soixante == pytest.approx(601_250.0 * 4 / 12 / 655.957)
+    assert avant_l_effet == pytest.approx(269_750.0 / 655.957)
+    sam = liquider.salaire_de_reference(actuel, code, carriere, periode, 1960, True, 1890)
+    assert sam == pytest.approx(avant_l_effet)
+
+
+def test_au_1er_juillet_1948_le_complement_ne_s_interrompt_pas(simulateur):
+    """Né en 1886, soixante ans en 1946 : 1945 avant soixante ans, 1946 et 1947
+    après, 60 000 F chaque année, douze trimestres en tout. Liquidé le 1er
+    juin 1948, sous l'article 74 d'origine, ou le 1er juillet 1948, sous sa
+    rédaction de 1949, les trois années entrent au salaire annuel moyen : les
+    quatre trimestres d'avant soixante ans, complétés par les huit d'après,
+    qui sont aussi tous ceux d'avant l'entrée en jouissance. Le modèle ne
+    gardait au 1er juillet que 1945, l'année la plus revalorisée : la moyenne
+    y sautait d'un tiers d'un jour à l'autre."""
+    actuel = simulateur.scenario_actuel
+    macro = simulateur.macro
+    code = "regime_general"
+    lignes = [(annee, 60_000.0 / 655.957, 4) for annee in (1945, 1946, 1947)]
+    for mois in (6, 7):
+        carriere = Carriere.depuis_lignes(
+            1886, "H",
+            [AnneeCarriere(annee=annee, revenu=revenu, affiliation="salarie_prive_non_cadre",
+                           trimestres_valides=trimestres)
+             for annee, revenu, trimestres in lignes],
+            age_liquidation=62, mois_naissance=mois, jour_naissance=1)
+        assert date_d_effet(carriere) == f"1948-{mois:02d}-01"
+        periode = simulateur.catalogue[code].a_la_date(date_d_effet(carriere))
+        revalorise = [min(revenu, macro.plafond_securite_sociale(annee))
+                      * macro.coefficient_revalorisation_portee_au_compte(annee, 1948, mois)
+                      for annee, revenu, _ in lignes]
+        # 1945 est la mieux revalorisée : seule, elle dépasserait la moyenne.
+        assert revalorise[0] > sum(revalorise) / 3
+        sam = liquider.salaire_de_reference(actuel, code, carriere, periode, 1948, True, 1886)
+        assert sam == pytest.approx(sum(revalorise) * 4 / 12), mois

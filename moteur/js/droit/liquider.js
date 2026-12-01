@@ -14,7 +14,7 @@
 
 import { premierDuMois } from "../axes.js";
 import { DateMois, MOIS_PAR_AN, moisTravailles } from "../calendrier.js";
-import { revenuCotise, salaireMoyenAnnuel } from "../carriere.js";
+import { abattementOutreMer, revenuCotise, salaireMoyenAnnuel } from "../carriere.js";
 import * as chrono from "../chronologie.js";
 import { arrondi, formatFixe, formatPourcentage } from "../format.js";
 import { REGIME_DE_MAYOTTE } from "../macro.js";
@@ -2074,7 +2074,14 @@ export function assietteDeReference(moteur, periode, ligne) {
     return revenuCotise(moteur.macro, ligne.revenu, ligne.micro, ligne.annee,
       ligne.fraction_annee);
   }
-  return _assietteDeReference(moteur, periode, ligne);
+  // L'INDÉPENDANT D'OUTRE-MER, de 1976 à 1981 : son régime de base liquide le
+  // revenu abattu de sa cotisation (décret n° 75-1098, articles 3 et 10), sa
+  // complémentaire le revenu déclaré. Voir `abattementOutreMer`.
+  const assiette = _assietteDeReference(moteur, periode, ligne);
+  return ligne.outre_mer && ligne.cotise
+    ? assiette * (1 - abattementOutreMer(
+      moteur.macro.paquet, ligne.affiliation, ligne.annee, periode.regime))
+    : assiette;
 }
 
 /**
@@ -2236,11 +2243,16 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
   // LA RÈGLE DE LA DATE D'EFFET : les dix dernières années jusqu'en 1972, la
   // moyenne par trimestre jusqu'en juin 1995, les années sans trimestre
   // écartées depuis 2004. Voir le Python.
-  const regle = periode.regles_du_salaire_annuel_moyen
+  const lue = periode.regles_du_salaire_annuel_moyen
     ? moteur.fichesDatees.regle(
       periode.regles_du_salaire_annuel_moyen,
       `${String(anneeLiquidation).padStart(4, "0")}-${String(moisLiquidation).padStart(2, "0")}-01`)
     : null;
+  // Le complément d'après soixante ans d'un régime que la version met à part
+  // (`apres_soixante_ans_a_defaut_par_regime`) : les salariés agricoles, que
+  // leur texte laisse choisir entre les deux périodes sans rien compléter.
+  const aPart = (lue?.apres_soixante_ans_a_defaut_par_regime ?? {})[code];
+  const regle = aPart === undefined ? lue : { ...lue, apres_soixante_ans_a_defaut: aPart };
   // LE REVENU D'UNE ANNÉE, TOUTES ACTIVITÉS DU RÉGIME RÉUNIES : deux
   // activités qui versent au même régime, ou à deux régimes alignés que la
   // liquidation unique réunit, forment un seul revenu annuel, écrêté UNE fois
@@ -2612,7 +2624,7 @@ export function materniteAuCompte(moteur, code, carriere, periode, anneeLiquidat
 /**
  * Les trimestres que le salarié justifie avant l'année de ses soixante ans,
  * au régime et dans ceux dont il reprend la durée — les assurances sociales
- * de 1930 à 1944 — : ce qui décide le complément d'avant juillet 1948
+ * de 1930 à 1944 — : ce qui décide le complément d'après soixante ans
  * (`moyenneSelonLaRegle`).
  */
 export function trimestresAvantSoixanteAns(moteur, carriere, codesAdmis) {
@@ -2638,8 +2650,8 @@ export const AGE_DES_DIX_DERNIERES_ANNEES = 60;
 /**
  * Le salaire annuel moyen que la version de la date d'effet forme : les années
  * sans trimestre écartées depuis 2004, celles de deux trimestres assimilés de
- * juillet 1948 à 1972 ; les dix dernières avant 1973, complétées avant juillet
- * 1948 par celles d'après soixante ans, les meilleures ensuite ; la somme
+ * juillet 1948 à 1972 ; les dix dernières avant 1973, complétées à défaut
+ * par celles d'après soixante ans, les meilleures ensuite ; la somme
  * rapportée aux trimestres jusqu'en juin 1995, au nombre d'années ensuite.
  * Les sommes se font dans l'ordre de l'ancien jumeau Python.
  */
@@ -2675,7 +2687,7 @@ export function moyenneSelonLaRegle(regle, valeurs, trimestres, validantes, nomb
     // « A DÉFAUT DE JUSTIFICATION DE QUARANTE TRIMESTRES D'ASSURANCE AVANT
     // L'ÂGE DE SOIXANTE ANS », les trimestres d'après les complètent
     // « jusqu'à concurrence de ce nombre et dans leur ordre chronologique »
-    // (décret n° 45-0179, article 74, § 4, rédaction d'origine) : les
+    // (décret n° 45-0179, article 74, § 4 d'origine, § 6 depuis 1949) : les
     // premières années, non les meilleures, l'année des soixante ans d'abord,
     // le modèle comptant en années civiles ; une année sans trimestre
     // n'apporte rien. Le défaut se mesure aux trimestres d'avant soixante ans

@@ -1515,6 +1515,17 @@ def _exoneration_independants_outre_mer() -> list:
             for r in charger_exonerations_outre_mer(DONNEES)]
 
 
+def _abattement_independants_outre_mer() -> list:
+    """L'abattement du revenu des indépendants d'outre-mer non exonérés, de 1976
+    à 1981 (décret n° 75-1098, articles 3 et 10) : les statuts, les années, le
+    taux, et les régimes de base qui calculent leurs droits sur le revenu
+    abattu."""
+    from retraite_notionnelle.donnees.chargement import charger_exonerations_outre_mer
+
+    return [[sorted(r.statuts), r.debut, r.fin, r.abattement, sorted(r.regimes_abattus)]
+            for r in charger_exonerations_outre_mer(DONNEES) if r.abattement > 0]
+
+
 def _validation_micro() -> dict:
     """Le rapport du revenu qui valide les trimestres du micro-entrepreneur à
     son revenu abattu, par activité et par année (``micro_social.yaml``)."""
@@ -2832,6 +2843,7 @@ def construire(bilan: bytes, agregats: bytes) -> bytes:
         "assiette_minimale_independants": _assiette_minimale_independants(),
         "dispenses_assiette_minimale": _dispenses_assiette_minimale(),
         "exoneration_independants_outre_mer": _exoneration_independants_outre_mer(),
+        "abattement_independants_outre_mer": _abattement_independants_outre_mer(),
         "validation_micro": _validation_micro(),
         "cotisation_micro": _cotisation_micro(),
         "compensation_micro": _compensation_micro(),

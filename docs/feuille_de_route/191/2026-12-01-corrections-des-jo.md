@@ -7,11 +7,11 @@ texte et leur exemple. Chacune s'écrit par son test d'abord, dans une copie du
 dépôt à part, se relit à l'aveugle dans un contexte neuf et passe le contrôle
 Z3 ; une seule session les publie sur `main`, l'une après l'autre. Sont
 publiées : la fiche des élus locaux, les trois fiches des cultes
-d'Alsace-Moselle, et six des quinze corrections, les n° 1, 2, 4, 5, 6 et 10.
-Les sections de la fin disent, correction par correction, ce qui est publié. Le
-rangement des renvois sans texte, arrêté le 24 novembre, reprend quand les
-quinze sont publiées. Treize décisions attendent le propriétaire : deux
-paragraphes de la note les donnent.
+d'Alsace-Moselle, et treize des quinze corrections, les n° 1 à 7 et 10 à 15.
+Les sections de la fin disent ce qui est publié. Le rangement des renvois sans
+texte, arrêté le 24 novembre, reprend quand les quinze sont publiées. Quinze
+décisions attendent le propriétaire : quatre paragraphes de la note les
+donnent.
 
 **La demande.** Le 1er décembre 2026, le propriétaire demande ce qui
 empêche d'exploiter les lectures du Journal officiel faites depuis le
@@ -169,9 +169,9 @@ civil jusqu'en juin 1998, que le modèle date au mois.
 régime général dès le 1er juillet 1974.** Le décret n° 75-109 du 24 février
 1975 (Journal officiel du 26 février 1975), article 8, récrit l'article 70-2 du
 décret de 1945 : sous quinze années d'assurance, « le minimum de base est
-réduit à autant de soixantièmes que l'assuré justifie de trimestres d'assurance
-» (p. 2261) ; son article 20 l'applique « aux avantages prenant effet
-postérieurement au 30 juin 1974 » (p. 2262). Le modèle n'ouvrait ces
+réduit à autant de soixantièmes que l'assuré justifie de trimestres
+d'assurance » (p. 2261) ; son article 20 l'applique « aux avantages prenant
+effet postérieurement au 30 juin 1974 » (p. 2262). Le modèle n'ouvrait ces
 soixantièmes qu'au 12 mai 1976, avec le décret n° 76-404, qui ne fait que
 renuméroter l'article. Exemple : né le 15 septembre 1910, quarante trimestres,
 pension du 1er octobre 1975 : 40/60 × 3 500 F = 2 333 F, soit 355,71 € par an,
@@ -225,14 +225,14 @@ retouche sans toucher aux 60 ans des maîtres ouvriers. Le modèle radiait tout
 non-officier à 57 ans, supposés. Il le radie à 60 ans quand il les atteint du
 14 juillet 1972 au 30 juin 2005 ; avant, les 57 ans supposés restent, et de
 2005 à 2011 les 57 ans des corps ordinaires. Saisi parti à 59 ans en 1990, il
-n'est plus radié en 1988 : 148 trimestres au lieu de 140. Trois témoins bougent
-: les non-officiers nés en 1925 (−3,18 %), 1935 (−1,55 %) et 1945 (+2,04 %).
-Celui de 1925, radié à 57 ans, comptait 144 trimestres de services et 12 de
-bonification du cinquième, 156 sur 150, au taux de 78 %, le maximum étant «
-porté à quarante annuités » par les bonifications (L. 14) ; radié à 60 ans,
-après 58, il perd la bonification : 156 trimestres ramenés à 150, au taux de 75
-%, sur un traitement plus haut. Restent l'avant-1972, l'annexe de 1976 à 2005,
-le statut de 2005, et la « plus haute » à trancher.
+n'est plus radié en 1988 : 148 trimestres au lieu de 140. Trois témoins
+bougent : les non-officiers nés en 1925 (−3,18 %), 1935 (−1,55 %) et 1945
+(+2,04 %). Celui de 1925, radié à 57 ans, comptait 144 trimestres de services
+et 12 de bonification du cinquième, 156 sur 150, au taux de 78 %, le maximum
+étant « porté à quarante annuités » par les bonifications (L. 14) ; radié à 60
+ans, après 58, il perd la bonification : 156 trimestres ramenés à 150, au taux
+de 75 %, sur un traitement plus haut. Restent l'avant-1972, l'annexe de 1976 à
+2005, le statut de 2005, et la « plus haute » à trancher.
 
 **Cinq décisions de plus, soumises au propriétaire le 1er décembre au soir.**
 Les corrections en ont fait naître cinq, chacune avec une recommandation dans
@@ -244,3 +244,127 @@ limite d'âge des militaires non officiers, celle de tous les corps ou celle des
 corps ordinaires (n° 5) ; calculer la bonification pour enfants sur le minimum
 entier ou sur le minimum réduit (n° 1) ; ouvrir, ou non, le chantier de la
 révision des pensions déjà liquidées, que l'Agirc pratiquait en 1955 (n° 4).
+
+**Correction n° 3, écrite le 1er décembre : au salaire annuel moyen de 1949,
+les trimestres d'après 60 ans complètent ceux d'avant.** Le décret n° 49-328 du
+7 mars 1949 récrit l'article 74 du décret de 1945 (Journal officiel du 12 mars
+1949, page 2558). Son § 6 prend les quarante trimestres d'avant soixante ans,
+complétés à défaut par les premiers d'après, ou les quarante d'avant l'entrée
+en jouissance, au mieux. De juillet 1948 à 1972, le modèle ne complétait pas ;
+il complète désormais, sauf les salariés agricoles, que le décret n° 51-727
+laisse choisir sans complément. Né en 1887, parti en 1955 : vingt-quatre
+trimestres à 100 000 F l'an avant soixante ans, puis seize à 225 000 F et seize
+à 45 000 F. Le texte donne 150 000 F ; le modèle en donnait 128 000 et en donne
+150 000. Sur l'exemple de la lecture, 145 714 F : il complète par années
+entières. Aucun des 935 cas témoins ne bouge. Six carrières simples sur 72
+perdent de 0,9 à 4,8 % : des salariés nés en 1890 et 1895, au-dessus du plafond
+d'assujettissement, sans trimestre de 1940 à 1946, qui n'ont donc pas leurs
+quarante trimestres avant soixante ans. Restent les décrets de 1951 et 1956,
+sans fac-similé.
+
+**Correction n° 11, écrite le 1er décembre : les taux de cotisation propres de
+Saint-Pierre-et-Miquelon.** La ligne 11 du tableau était fausse des deux côtés.
+L'arrêté du 12 septembre 1983 fixe bien 8,5 % à son article 6 (JO du 9 octobre
+1983, p. 3060), mais l'arrêté du 20 mars 1984 (JO du 30 mars 1984) le remplace
+par 9,5 % : « 5 p. 100 à la charge de l'employeur ; 4,50 p. 100 à la charge du
+salarié ». Suivent 10,5 % au 1er septembre 1989 (arrêté du 11 juillet 1989, lu
+dans son analyse), 11 % au 1er février 1996 et 11,5 % au 1er janvier 1998
+(arrêté du 29 janvier 1996), la table du décret n° 89-110, article 38-3, de
+2016 à 2025, puis les taux nationaux sous le plafond dès 2026 (loi n° 87-563,
+article 4). Le modèle prêtait à l'archipel la série du régime général. Un
+salarié payé 60 000 F en 1988 cotisait 8 880 F au modèle, à 14,8 % ; il en
+cotise 5 700 F, dont 2 700 F à sa charge. Seul le compte notionnel baisse : la
+pension, en annuités, ne bouge pas. Restent déclarés : les taux pris au 1er
+janvier, le plafond national jusqu'en 2015, le non-salarié et la majoration de
+cinq secteurs.
+
+**Correction n° 12, écrite le 1er décembre : l'activité accessoire de l'agent
+d'un régime spécial.** Le décret n° 50-1080 (JO du 2 septembre 1950, articles 3
+et 8) dispense de la cotisation vieillesse du régime général, depuis le 1er
+octobre 1950, l'agent d'une branche de l'article 61 du décret n° 46-1378 qui y
+exerce une activité accessoire, et ne lui ouvre rien. Le modèle ne la faisait
+partir qu'en 1981. Elle court désormais des années 1951 à 2014 ; 1950, dont
+neuf mois précèdent le décret, garde ses droits, approximation déclarée. Le
+militaire, que l'article 61 vise par la loi du 14 avril 1924, en est jusqu'en
+1985, par un paramètre de la fiche ; R. 711-1 ne le nomme plus ensuite. La
+pratique de la caisse n'est connue que pour le fonctionnaire. De 1981 à 1985,
+le décret n° 80-475 n'est lu qu'en résumé : version supposée. Exemple : un
+cheminot né le 15 janvier 1925, salarié du privé à côté de 1970 à 1974, passe
+de 13 439,28 € à 12 862,00 €, sans les 577,28 € du régime général.
+
+**Une décision de plus, le 1er décembre au soir.** La correction n° 8, l'IPACTE
+dès 1949, est prête et relue, mais retenue comme la n° 9 : elle rend exacte
+toute pension prise depuis 1968, alors que le moteur, qui compte chaque année
+au taux de 1968, sert trop aux pensions prises avant 1960 (né en 1897, entré en
+1949, parti le 1er janvier 1959 : 191 € par an avant, 215 € après, 136 € au
+texte). Le propriétaire dira s'il faut la publier en déclarant cet écart, ce
+que recommande la session qui l'a écrite.
+
+**Le contrôle Z3, depuis le lot des n° 3, 11 et 12.** Il ne trouve aucun
+contre-exemple, mais une propriété y reste indécise au délai de 600 s :
+« partir plus tard en continuant de travailler ne baisse jamais la pension ».
+Sa formule, écrite en SMT-LIB, est identique à celle que Z3 prouve en 106 s sur
+le `main` d'avant le lot ; seul a changé ce que les autres propriétés posent
+avant elle dans le contexte du solveur. Le lot des n° 7, 13, 14 et 15 rend le
+même verdict. Rendre cette preuve moins fragile reste à faire.
+
+**Correction n° 7, écrite le 1er décembre : les indépendants d'outre-mer dès
+1976, au Journal officiel.** Décret n° 75-1098 du 25 novembre 1975 (JO du 27
+novembre 1975, p. 12178-12179), applicable « à compter du 1er janvier 1976 »
+(article 13) : exonération « du versement de toute cotisation » sous un revenu
+« égal ou inférieur à 2 500 F » (article 2) ; revenu des autres abattu de 50 %
+pour les cotisations de 1976 et 1977, de 33,33 % pour 1978 et 1979, de 15 %
+pour 1980 et 1981 (article 3) ; prestations calculées sur ce revenu (article
+10). Le modèle n'exonérait que depuis 1986 et n'abattait rien. Il exonère dès
+1976, sans aucun trimestre, et abat le revenu dans les trimestres et le salaire
+annuel moyen du régime de base, non dans le RCO des artisans, que le décret n°
+78-351 assoit sur le revenu déclaré. Une commerçante de la Martinique née en
+1930, à 40 000 F par an de 1973 à 1990, partie à 62 ans : 1 813,96 € par an au
+lieu de 2 246,85 €. Aucun des 935 cas témoins ne bouge. Restent déclarés les
+années 1973 à 1975, où l'article 11 n'ouvre qu'un versement facultatif sur la
+moitié du revenu, et l'assiette de 1976 à 1978, celle de l'avant-dernière
+année.
+
+**Correction n° 13, écrite le 1er décembre : la prolongation de deux ans de
+l'actif, 1948-2009.** Le décret n° 48-1907 (JO du 19 décembre 1948, p. 12326,
+article 2) accorde « une prolongation d'activité de deux ans » à qui la demande
+avant sa limite et reste apte, sans dépasser soixante-dix ans ; l'article 3, b,
+en exclut la police ; depuis 1953, seuls les emplois actifs dont la limite est
+sous soixante-cinq ans la gardent (décret n° 53-711). Le modèle radiait l'actif
+à sa limite avant 2010. Désormais, l'actif de l'État hors police dont la limite
+tombe du 19 décembre 1948 au 31 décembre 2009 sert deux ans de plus, après le
+recul pour enfants, la demande présumée. Exemple : né le 15 mars 1945 et saisi
+pour partir à 64 ans, il est radié le 15 mars 2007, et non en 2005 ; le témoin
+statut_fonctionnaire_etat_actif_1945 gagne 9,31 %, ceux de 1925 et 1935 4,59 et
+3,10 %. Déclarés : la pénitentiaire, rangée avec la police ; territoriaux et
+hospitaliers, en attente de décision ; le cumul avec la prolongation pour
+carrière incomplète de 2004 à 2009.
+
+**Correction n° 14, écrite le 1er décembre : le minimum vieillesse de 1970 à
+1981.** Les décrets de l'allocation supplémentaire ne sont pas dans l'index
+JORF. Lus aux fac-similés des douze Journaux officiels, avec ceux de l'AVTS du
+même jour, ils redisent au franc chaque montant des lignes 1970 à 1981 :
+l'AVTS, l'allocation et les deux plafonds. Ces lignes passent de haute à
+certifiée, et quatre dates de l'AVTS avec elles. Aucun montant ne bouge. Le
+décret n° 75-210 imprime « 18 avril 1975 » à ses articles 1er et 2 (vu à
+l'image) et « 1er avril » à son article 3 ; le 1er avril est retenu, déclaré,
+sans effet sur la ligne au 31 décembre. Exemple : 1975, 3 500 F d'AVTS et 3 800
+F d'allocation, soit 7 300 F, le total provisionnel que l'article 3 autorise.
+
+**Correction n° 15, écrite le 1er décembre : le plancher de la pension
+substituée en 1983 et le Collège de France.** La loi n° 83-430 (JO du 1er juin
+1983, article 7) applique le plancher de l'AVTS aux pensions substituées à une
+pension d'invalidité « à compter du 1er avril 1983 » : la version de la fiche
+part désormais du 1er avril, non du 1er juin. Le montant ne change pas, la
+pension d'invalidité liquidée avant le 31 mai restant un plancher. La faculté
+d'opposition de l'invalide qui travaille avance avec elle, sans texte qui la
+date : déclaré. La loi n° 75-1280 (JO du 31 décembre 1975, p. 13607) laisse aux
+professeurs du Collège de France leur limite à « soixante-dix ans » ; la fiche
+disait soixante-treize, sans paramètre.
+
+**Une décision de plus, née de la correction n° 7.** De 1973 à 1975, l'article
+11 du décret n° 75-1098 n'ouvre à l'indépendant d'outre-mer qu'un versement
+facultatif, sur la moitié de son revenu ; le modèle compte le revenu entier,
+plus que l'une et l'autre lecture. Le propriétaire dira s'il faut supposer le
+versement fait ou non. La session qui publie recommande de n'en rien supposer :
+le modèle ne compte déjà pas l'assurance volontaire que l'assuré choisit.
