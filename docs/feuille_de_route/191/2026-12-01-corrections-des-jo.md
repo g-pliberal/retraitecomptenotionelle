@@ -2,16 +2,15 @@
 
 **Reprise, au 1er décembre 2026.** Les numéros du Journal officiel téléchargés
 fin novembre ont donné vingt corrections du modèle, dont quinze sans décision
-du propriétaire ; le tableau de cette note les donne, avec leur texte et leur
-exemple. Chacune s'écrit par son test d'abord, dans une copie du dépôt à part,
-se relit à l'aveugle dans un contexte neuf et passe le contrôle Z3 ; une seule
-session les publie sur `main`. Les quinze sont publiées, avec la fiche des élus
-locaux et les trois fiches des cultes d'Alsace-Moselle. Une seconde vague suit,
-que les règles du propriétaire ou des textes retrouvés tranchent : les
-décisions 7 et 15 sont publiées ; la part des chômeurs de la n° 16 et la
-décision 10 s'écrivent. Le rangement des renvois sans texte, arrêté le 24
-novembre, reprend après elles. Neuf décisions attendent le propriétaire, que
-nomme le dernier paragraphe.
+du propriétaire ; le tableau de cette note les donne, avec texte et exemple.
+Chacune s'écrit par son test d'abord, dans une copie du dépôt à part, se relit
+à l'aveugle dans un contexte neuf et passe le contrôle Z3 ; une seule session
+les publie sur `main`. Les quinze sont publiées, avec la fiche des élus locaux
+et les trois fiches des cultes d'Alsace-Moselle. Une seconde vague, que les
+règles du propriétaire ou des textes retrouvés tranchent, est publiée aussi :
+les décisions 7, 10 et 15, et la part des chômeurs de la n° 16. Le rangement
+des renvois sans texte, arrêté le 24 novembre, peut reprendre. Onze décisions
+attendent le propriétaire ; le paragraphe « Deux décisions de plus » les nomme.
 
 **La demande.** Le 1er décembre 2026, le propriétaire demande ce qui
 empêche d'exploiter les lectures du Journal officiel faites depuis le
@@ -306,7 +305,10 @@ contre-exemple, mais une propriété y reste indécise au délai de 600 s :
 Sa formule, écrite en SMT-LIB, est identique à celle que Z3 prouve en 106 s sur
 le `main` d'avant le lot ; seul a changé ce que les autres propriétés posent
 avant elle dans le contexte du solveur. Le lot des n° 7, 13, 14 et 15 rend le
-même verdict. Rendre cette preuve moins fragile reste à faire.
+même verdict, comme celui de la décision 10 et des chômeurs de 1982, où la même
+formule est prouvée seule en 124 s ; ceux des n° 8 et 9, puis des décisions 7
+et 15, la prouvent dans la passe complète. Rendre cette preuve moins fragile
+reste à faire.
 
 **Correction n° 7, écrite le 1er décembre : les indépendants d'outre-mer dès
 1976, au Journal officiel.** Décret n° 75-1098 du 25 novembre 1975 (JO du 27
@@ -439,5 +441,49 @@ les cotisations afférentes à la période du 1er janvier 1973 au 31 décembre
 le modèle ne compte pas, comme l'assurance volontaire ; il comptait ces années
 comme en métropole. De 1973 à 1975, l'artisan, le commerçant et le gérant d'un
 débit de tabac d'outre-mer ne cotisent pas et n'ont aucun droit. La commerçante
-de la Martinique de la correction n° 7 : 1 127,47 € par an au lieu de 1 813,96
-€. Reste déclaré : qui a versé avait des droits sur la moitié de son revenu.
+de la Martinique de la correction n° 7 : 1 127,47 € par an au lieu de
+1 813,96 €. Reste déclaré : qui a versé avait des droits sur la moitié de son
+revenu.
+
+**Décision 10, écrite le 1er décembre : les quarante et un ans dès la pension
+du 1er juillet 1977.** La lettre ministérielle n° 1053 AG/78 du 27 novembre
+1978 (base de législation de la Cnav, LE_MIN_27111978) : les intéressés
+« doivent justifier d'une durée d'assurance qui a été réduite, par le décret du
+22 juillet 1977, de 43 à 41 ans pour les pensions attribuées depuis le 1er
+juillet 1977 ». Le décret n° 77-844 (Journal officiel du 27 juillet 1977, p.
+3932), sans date propre, ne valait qu'à sa publication, et laissait la pension
+du 1er juillet 1977 aux quarante-deux ans du décret n° 76-404. Le scénario 1
+suit la caisse : la fiche taux_plein_travailleurs_manuels perd sa version des
+quarante-deux ans, qui ne tenait plus que cette pension, et en garde le texte
+en lecture divergente. Exemple : travailleur manuel né le 15 juin 1917, 164
+trimestres, salaire annuel moyen de 30 000 F, pension du 1er juillet 1977 :
+15 000 F par an au régime général au lieu de 7 500 F. Reste déclaré : l'assuré
+d'Alsace-Moselle, que le décret n° 77-1027 ne met aux quarante et un ans qu'à
+la pension du 1er octobre 1977.
+
+**Correction n° 16, écrite le 1er décembre : les chômeurs de 1982 au taux
+plein.** L'ordonnance n° 82-270 du 26 mars 1982, article 9 (JO du 28 mars
+1982) : « à compter du 1er juillet 1982 et jusqu'au 1er avril 1983, les
+assurés, âgés d'au moins soixante ans et inscrits comme demandeur d'emploi à la
+date du 1er février 1982, peuvent bénéficier des dispositions de l'article
+L. 332 b », la pension de l'inapte au taux de soixante-cinq ans, pour quarante
+trimestres tous régimes. Le décret n° 82-628, article 14, la réserve à qui est
+« en situation de chômage constaté à la date d'entrée en jouissance de leur
+pension » et lui ouvre le minimum de L. 345 ; le décret n° 82-1054 l'écrit pour
+les salariés agricoles ; l'Ircantec les sert sans coefficient (6° b). Le modèle
+leur servait le taux de leur âge ; la fiche neuve taux_plein_chomeurs_de_1982
+lit leurs périodes de chômage. Exemple : né le 15 octobre 1921, 120 trimestres,
+chômeur depuis janvier 1982, salaire annuel moyen de 40 000 F, pension du 1er
+novembre 1982 : 16 000 F par an au régime général au lieu de 9 600 F. Restent
+déclarés : l'Agirc et l'Arrco, qui gardent leur coefficient, le préretraité du
+FNE, les dates à l'année d'un relevé. La part des contractuels attend la
+décision 1.
+
+**Deux décisions de plus, nées de la correction n° 16.** La décision 16 : le
+préretraité du Fonds national de l'emploi, que le modèle exclut, quand
+l'article 15 du décret n° 82-628 envisage qu'il entre dans la mesure sans dire
+s'il doit être inscrit comme demandeur d'emploi ; le texte est ambigu. La
+décision 17 : l'Agirc et l'Arrco, dont on ignore ce qu'elles servaient en 1982
+à ces chômeurs, et qui gardent leur coefficient d'anticipation jusqu'à ce qu'on
+le sache. Restent au propriétaire les décisions 1, 2, 3, 4, 5, 6, 11, 12, 13,
+16 et 17.
