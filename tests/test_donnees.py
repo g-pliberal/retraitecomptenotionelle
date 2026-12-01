@@ -886,6 +886,8 @@ def test_journal_de_certification_decrit_les_series_certifiees():
         "taux_cotisation_mayotte": "regimes/taux_cotisation_annuels.csv",
         "taux_cotisation_mayotte_presume": "regimes/taux_cotisation_annuels.csv",
         "taux_cotisation_alignes": "regimes/taux_cotisation_annuels.csv",
+        "taux_cotisation_saint_pierre_et_miquelon": "regimes/taux_cotisation_annuels.csv",
+        "taux_cotisation_saint_pierre_et_miquelon_analyse": "regimes/taux_cotisation_annuels.csv",
         "salaires_forfaitaires_marins": "regimes/salaires_forfaitaires.csv",
         "employeur_public_texte":
             "legislation/contribution_employeur_public.csv",

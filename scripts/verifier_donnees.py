@@ -1023,8 +1023,8 @@ PREMIERE_ANNEE_NON_SALARIES_AU_REGIME_GENERAL = 2018
 
 #: Régimes qui n'ont pas de barème propre et portent celui du régime général :
 #: les cultes, dont la cotisation est celle du droit commun sur une assiette
-#: forfaitaire, et les caisses de Mayotte et de Saint-Pierre-et-Miquelon, dont
-#: les taux sont fixés localement — à Mayotte, ceux de l'article 4 du décret
+#: forfaitaire, et la caisse de Mayotte, dont les taux sont fixés
+#: localement — ceux de l'article 4 du décret
 #: n° 2011-2085, une part salariale et une part patronale, que le dépôt ne lit,
 #: depuis le 5 novembre 2026, que pour présumer le taux de l'indépendant de 2012
 #: à 2018 (`source_taux_cotisation_mayotte_presume`) : le salarié et son
@@ -1037,8 +1037,11 @@ PREMIERE_ANNEE_NON_SALARIES_AU_REGIME_GENERAL = 2018
 TAUX_ALIGNES = (
     ("cavimac", 1979),
     ("cssm_mayotte", 1987),
-    ("cps_saint_pierre_et_miquelon", 1987),
 )
+
+#: La première année de la caisse de Saint-Pierre-et-Miquelon dans la table
+#: annuelle (loi n° 87-563, en vigueur au 1er août 1987).
+PREMIERE_ANNEE_SAINT_PIERRE_ET_MIQUELON = 1987
 
 
 def source_taux_cotisation_annuels() -> dict[tuple, float]:
@@ -1211,10 +1214,76 @@ def source_taux_cotisation_mayotte_presume() -> dict[tuple, float]:
     return valeurs
 
 
+def _taux_saint_pierre_et_miquelon(niveau: str) -> dict[tuple, float]:
+    """Les taux de l'archipel au 1er janvier de chaque année, du niveau donné.
+
+    La transcription (`legislation/taux_cotisation_saint_pierre_et_miquelon.csv`)
+    date chaque texte ; l'année prend celui qui est en vigueur au 1er janvier,
+    comme partout ailleurs dans la table. « national » se lit dans la série
+    du régime général de la table, telle que le dépôt la tient, et la table de
+    l'archipel s'arrête donc là où s'arrête celle-ci : au-delà, la fiche.
+    """
+    chemin = REFERENCE / "legislation" / "taux_cotisation_saint_pierre_et_miquelon.csv"
+    textes = sorted(charger_csv(chemin), key=lambda ligne: ligne["du"])
+    general: dict[tuple[int, str], float] = {
+        (int(ligne["annee"]), ligne["mesure"]): float(ligne["valeur"])
+        for ligne in charger_csv(REFERENCE / "regimes" / "taux_cotisation_annuels.csv")
+        if ligne["regime"] == "regime_general"
+        and not ligne["mesure"].endswith("_non_salarie")
+    }
+    derniere = max(annee for annee, _ in general)
+    valeurs: dict[tuple, float] = {}
+    for annee in range(PREMIERE_ANNEE_SAINT_PIERRE_ET_MIQUELON, derniere + 1):
+        jour = f"{annee}-01-01"
+        en_vigueur = [ligne for ligne in textes if ligne["du"] <= jour][-1]
+        if en_vigueur["niveau"] != niveau:
+            continue
+
+        def parts(employeur: str, salarie: str, taux: str, part: str) -> tuple[float, float]:
+            if en_vigueur[employeur] == "national":
+                total = general[(annee, taux)]
+                return total - total * general[(annee, part)], total * general[(annee, part)]
+            return float(en_vigueur[employeur]) / 100, float(en_vigueur[salarie]) / 100
+
+        employeur, salarie = parts("employeur_plafonne", "salarie_plafonne",
+                                   "taux_plafonne", "part_salariale")
+        employeur += float(en_vigueur["majoration_employeur"]) / 100
+        salarie += float(en_vigueur["majoration_salarie"]) / 100
+        employeur_d, salarie_d = parts("employeur_deplafonne", "salarie_deplafonne",
+                                       "taux_deplafonne", "part_salariale_deplafonnee")
+        cle = ("cps_saint_pierre_et_miquelon", str(annee))
+        valeurs[(*cle, "taux_plafonne")] = employeur + salarie
+        valeurs[(*cle, "part_salariale")] = salarie / (employeur + salarie)
+        valeurs[(*cle, "taux_deplafonne")] = employeur_d + salarie_d
+        valeurs[(*cle, "part_salariale_deplafonnee")] = (
+            salarie_d / (employeur_d + salarie_d) if employeur_d + salarie_d else 0.0)
+    return valeurs
+
+
+def source_taux_cotisation_saint_pierre_et_miquelon() -> dict[tuple, float]:
+    """Les taux propres de Saint-Pierre-et-Miquelon lus dans leur texte.
+
+    Arrêté du 29 janvier 1996, décret n° 89-110 (article 38-3), décret n°
+    2017-1000 (articles 6-2 et 6-3), loi n° 87-563 (article 4) : 11 % en
+    1997, 11,5 % de 1998 à 2015, 11,86 % en 2016 montant à 15,29 % en 2025,
+    les taux nationaux majorés de 0,20 % en 2026 (correction n° 11 des JO).
+    """
+    return _taux_saint_pierre_et_miquelon("certifiee")
+
+
+def source_taux_cotisation_saint_pierre_et_miquelon_analyse() -> dict[tuple, float]:
+    """Les taux de l'archipel de 1987 à 1996, que l'index ne donne que par
+    l'analyse du Journal officiel : 9,5 % de l'arrêté du 20 mars 1984, puis
+    10,5 % de l'arrêté du 11 juillet 1989. Niveau ``haute`` tant que leurs JO,
+    du 30 mars 1984 et du 5 août 1989, ne sont pas relus.
+    """
+    return _taux_saint_pierre_et_miquelon("haute")
+
+
 def source_taux_cotisation_alignes() -> dict[tuple, float]:
     """Les régimes qui portent la série du régime général, faute d'en publier une.
 
-    Les cultes, Mayotte et Saint-Pierre-et-Miquelon n'ont pas de barème lisible :
+    Les cultes et Mayotte n'ont pas de barème lisible :
     leurs fiches recopiaient la moyenne du régime général, et cette source leur
     donne sa série ANNÉE PAR ANNÉE, telle que le dépôt la tient — certifiée
     depuis 1982, transcrite avant. Elle la lit dans le fichier de référence
@@ -1229,7 +1298,7 @@ def source_taux_cotisation_alignes() -> dict[tuple, float]:
     if not chemin.exists():
         return {}
     # Les taux propres des non-salariés du régime général (D. 633-3) ne sont
-    # pas ceux des cultes, de Mayotte ni de Saint-Pierre-et-Miquelon.
+    # pas ceux des cultes ni de Mayotte.
     modele = {
         (ligne["annee"], ligne["mesure"]): float(ligne["valeur"])
         for ligne in charger_csv(chemin) if ligne["regime"] == "regime_general"
@@ -11546,11 +11615,38 @@ CERTIFICATIONS = (
             "# scripts/fetch/dila_legi_taux_cotisation.py et versés `certifiee` ;",
             "# data/brut/openfisca_cotisations.json ne comble que le reste, au",
             "# niveau `haute` — OpenFisca transcrit les décrets sans en être le",
-            "# producteur. Les cultes, Mayotte et Saint-Pierre-et-Miquelon",
-            "# portent la série du régime général, faute d'un barème propre.",
+            "# producteur. Les cultes et Mayotte portent la série du régime",
+            "# général, faute d'un barème propre ; Saint-Pierre-et-Miquelon, ses",
+            "# taux propres (legislation/taux_cotisation_saint_pierre_et_miquelon.csv).",
             "#",
             "# Écrit par scripts/verifier_donnees.py --appliquer.",
         ),
+    ),
+    # Saint-Pierre-et-Miquelon, à ses taux propres (correction n° 11 des JO) :
+    # lus dans leur article, ou dans l'analyse que le Journal officiel donne
+    # des arrêtés de 1984 et de 1989.
+    Certification(
+        nom="taux_cotisation_saint_pierre_et_miquelon",
+        chemin=REFERENCE / "regimes" / "taux_cotisation_annuels.csv",
+        cles=("regime", "annee", "mesure"),
+        colonne="valeur",
+        source=source_taux_cotisation_saint_pierre_et_miquelon,
+        origine="DILA, bases JORF et LEGI, arrêté du 29 janvier 1996, décret n° 89-110 "
+                "art. 38-3, décret n° 2017-1000 art. 6-2 et 6-3, loi n° 87-563 art. 4",
+        decimales=6,
+        tolerance=5e-7,
+    ),
+    Certification(
+        nom="taux_cotisation_saint_pierre_et_miquelon_analyse",
+        chemin=REFERENCE / "regimes" / "taux_cotisation_annuels.csv",
+        cles=("regime", "annee", "mesure"),
+        colonne="valeur",
+        source=source_taux_cotisation_saint_pierre_et_miquelon_analyse,
+        origine="DILA, base JORF, analyses des arrêtés du 20 mars 1984 et du "
+                "11 juillet 1989 (Saint-Pierre-et-Miquelon)",
+        decimales=6,
+        tolerance=5e-7,
+        niveau="haute",
     ),
     Certification(
         nom="taux_cotisation_alignes",
@@ -11558,8 +11654,8 @@ CERTIFICATIONS = (
         cles=("regime", "annee", "mesure"),
         colonne="valeur",
         source=source_taux_cotisation_alignes,
-        origine="la série du régime général du dépôt, que les cultes, Mayotte "
-                "et Saint-Pierre-et-Miquelon portent faute d'un barème propre",
+        origine="la série du régime général du dépôt, que les cultes et Mayotte "
+                "portent faute d'un barème propre",
         decimales=6,
         tolerance=5e-7,
         niveau="haute",

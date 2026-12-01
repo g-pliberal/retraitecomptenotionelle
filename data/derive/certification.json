@@ -2249,12 +2249,12 @@
    "ajoutees": 0,
    "colonne": "valeur",
    "corrigees": 0,
-   "empreinte": "788c0e4df2673be1",
-   "identiques": 512,
+   "empreinte": "b87d35053dae9408",
+   "identiques": 352,
    "niveau": "haute",
-   "source": "la série du régime général du dépôt, que les cultes, Mayotte et Saint-Pierre-et-Miquelon portent faute d'un barème propre",
-   "valeurs": 512,
-   "verifiee_le": "2026-11-21"
+   "source": "la série du régime général du dépôt, que les cultes et Mayotte portent faute d'un barème propre",
+   "valeurs": 352,
+   "verifiee_le": "2026-12-01"
   },
   "taux_cotisation_annuels": {
    "ajoutees": 0,
@@ -2321,6 +2321,28 @@
    "source": "DILA, base LEGI, code de la sécurité sociale D. 633-3",
    "valeurs": 18,
    "verifiee_le": "2026-10-13"
+  },
+  "taux_cotisation_saint_pierre_et_miquelon": {
+   "ajoutees": 0,
+   "colonne": "valeur",
+   "corrigees": 0,
+   "empreinte": "5f42abbafe8c7491",
+   "identiques": 120,
+   "niveau": "certifiee",
+   "source": "DILA, bases JORF et LEGI, arrêté du 29 janvier 1996, décret n° 89-110 art. 38-3, décret n° 2017-1000 art. 6-2 et 6-3, loi n° 87-563 art. 4",
+   "valeurs": 120,
+   "verifiee_le": "2026-12-01"
+  },
+  "taux_cotisation_saint_pierre_et_miquelon_analyse": {
+   "ajoutees": 0,
+   "colonne": "valeur",
+   "corrigees": 0,
+   "empreinte": "728ff42eb6eb0411",
+   "identiques": 40,
+   "niveau": "haute",
+   "source": "DILA, base JORF, analyses des arrêtés du 20 mars 1984 et du 11 juillet 1989 (Saint-Pierre-et-Miquelon)",
+   "valeurs": 40,
+   "verifiee_le": "2026-12-01"
   },
   "taux_moyens_agirc_arrco": {
    "ajoutees": 90,
