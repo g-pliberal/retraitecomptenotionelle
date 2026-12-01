@@ -20,7 +20,9 @@
 # 2, « 1er avril » à son article 3 ; le décret n° 75-209 du même jour porte le
 # même plafond au 1er avril 1975, et la Cnav date ces montants du 1er avril :
 # la date d'effet retenue est le 1er avril, la ligne de 1975, au 31 décembre,
-# n'en dépendant pas.
+# n'en dépendant pas. Le décret n° 74-611 date son plafond « à compter du
+# 1er janvier 1974 » (article 2), le n° 74-612 « à compter du 1er juillet
+# 1974 » : la lecture retenue est celle du second, le décret de l'allocation.
 serie,date,francs,decret,article,jo_du,lu,note
 as_seul,1970-01-01,1250,69-879,1er,1969-09-27,l'allocation supplémentaire : 1.250 F à compter du 1er janvier 1970,
 avts,1971-10-01,1850,71-705,1er,1971-08-29,l'allocation aux vieux travailleurs salariés : 1.850 F à compter du 1er octobre 1971,
@@ -40,9 +42,9 @@ as_seul,1974-07-01,3300,74-612,1er,1974-06-28,l'allocation supplémentaire : 3 3
 plafond_seul,1974-07-01,7200,74-612,2,1974-06-28,"7 200 F pour une personne seule, à compter du 1er juillet 1974",
 plafond_couple,1974-07-01,12600,74-612,2,1974-06-28,"12 600 F pour un ménage, à compter du 1er juillet 1974",
 avts,1975-04-01,3500,75-209,1er,1975-04-02,l'allocation aux vieux travailleurs salariés : 3 500 F à compter du 1er avril 1975,
-as_seul,1975-04-01,3800,75-210,1er,1975-04-02,l'allocation supplémentaire : 3 800 F à compter du 18 avril 1975,"le décret imprime « 18 avril 1975 » aux articles 1er et 2 ; son article 3 et le décret n° 75-209, du même jour, portent le 1er avril 1975"
-plafond_seul,1975-04-01,8200,75-210,2,1975-04-02,"8 200 F pour une personne seule, à compter du 18 avril 1975","le décret imprime « 18 avril 1975 » aux articles 1er et 2 ; son article 3 et le décret n° 75-209, du même jour, portent le 1er avril 1975"
-plafond_couple,1975-04-01,14600,75-210,2,1975-04-02,"14 600 F pour un ménage, à compter du 18 avril 1975","le décret imprime « 18 avril 1975 » aux articles 1er et 2 ; son article 3 et le décret n° 75-209, du même jour, portent le 1er avril 1975"
+as_seul,1975-04-01,3800,75-210,1er,1975-04-02,l'allocation supplémentaire : 3 800 F à compter du 18 avril 1975,"l'article 3 du décret et le décret n° 75-209 du même jour (1er avril 1975), le décret imprimant « 18 avril 1975 » à ses articles 1er et 2"
+plafond_seul,1975-04-01,8200,75-210,2,1975-04-02,"8 200 F pour une personne seule, à compter du 18 avril 1975","l'article 3 du décret et le décret n° 75-209 du même jour (1er avril 1975), le décret imprimant « 18 avril 1975 » à ses articles 1er et 2"
+plafond_couple,1975-04-01,14600,75-210,2,1975-04-02,"14 600 F pour un ménage, à compter du 18 avril 1975","l'article 3 du décret et le décret n° 75-209 du même jour (1er avril 1975), le décret imprimant « 18 avril 1975 » à ses articles 1er et 2"
 avts,1976-07-01,4000,76-559,1er,1976-06-27,l'allocation aux vieux travailleurs salariés : 4 000 F à compter du 1er juillet 1976,
 as_seul,1976-07-01,4500,76-560,1er,1976-06-27,l'allocation supplémentaire : 4 500 F à compter du 1er juillet 1976,
 plafond_seul,1976-07-01,9400,76-560,2,1976-06-27,"9 400 F pour une personne seule, à compter du 1er juillet 1976",

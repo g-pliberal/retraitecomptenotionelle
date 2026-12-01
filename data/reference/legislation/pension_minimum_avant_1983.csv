@@ -35,7 +35,8 @@
 # `minimum_vieillesse_avant_2007.csv` (`tests/test_donnees.py`). Les francs
 # sont convertis au taux de 6,55957, les anciens francs au centième. Une date
 # est `certifiee` quand un texte redit son montant à cette date, la notice ou le
-# titre du décret depuis 1970, son article depuis 1982 (`scripts/fetch/jorf_avts.py`,
+# titre du décret depuis 1970, ou son article lu au fac-similé de 1971 à 1981
+# (`avts_lu_au_fac_simile.csv`), son article depuis 1982 (`scripts/fetch/jorf_avts.py`,
 # contrôle `pension_minimum_avant_1983_journal_officiel` de
 # `scripts/verifier_donnees.py`) ; les autres restent `haute`, transcrites par la
 # caisse (`pension_minimum_avant_1983_cnav`) : avant 1970, l'index du Journal
