@@ -26,7 +26,7 @@
 import {
   AgesAnnulationDecote, AgesCategorieActive, AgesJouissanceMilitaire,
   AgesOuverture,
-  AgesRegimes, AgesSurcoteRegimesSpeciaux, AnneesSalaireReference,
+  AgesRegimes, AgesSurcoteRegimes, AgesSurcoteRegimesSpeciaux, AnneesSalaireReference,
   AnneesRevenuAnnuelMoyenIndependants, BaremesTrimestre, CarriereLongue, FichesDatees,
   CoefficientsMinoration, DecoteFonctionPublique, DecoteRegimesSpeciaux,
   DureesProratisation, DureesRequises, DureesRequisesAvantSoixanteAns,
@@ -86,6 +86,7 @@ export class ScenarioActuel {
     this.dureesProratisation = new DureesProratisation(paquet);
     this.agesOuverture = new AgesOuverture(paquet);
     this.agesSurcoteRegimesSpeciaux = new AgesSurcoteRegimesSpeciaux(paquet);
+    this.agesSurcoteRegimes = new AgesSurcoteRegimes(paquet);
     this.agesAnnulationDecote = new AgesAnnulationDecote(paquet);
     this.agesRegimes = new AgesRegimes(paquet);
     this.agesCategorieActive = new AgesCategorieActive(paquet);

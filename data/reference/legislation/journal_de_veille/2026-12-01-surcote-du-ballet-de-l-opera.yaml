@@ -1,0 +1,19 @@
+date: "2026-12-01"
+session: "action 191 : la surcote de l'Opéra comptée depuis l'âge du texte, et non depuis les quarante ans du ballet"
+consulte: >-
+  L'index LEGI du dépôt, à jour au 30 novembre 2026 : décret n° 68-382
+  (Opéra), article 14, toutes ses rédactions depuis le 1er juillet 2008
+  (LEGIARTI000018253858 à LEGIARTI000029135161) ; article 6
+  (LEGIARTI000024468762, LEGIARTI000029135150) ; article 52
+  (LEGIARTI000024468806, LEGIARTI000029135174) ; décret n° 68-960
+  (Comédie-Française), article 12, rédactions depuis 2008 ; décret
+  n° 90-1215 (CRPCEN), article 84, version en vigueur.
+trouve: >-
+  L'article 14, III, compte la surcote au-delà de soixante ans, puis, depuis
+  le 13 août 2011, de l'âge du 5° du I de l'article 6, que l'article 52 porte
+  de soixante à soixante-deux ans selon la génération ; le moteur la
+  comptait depuis l'âge d'ouverture, quarante ans pour le ballet. Corrigé
+  par une table propre (`ages_surcote_regimes.csv`). Détail :
+  docs/feuille_de_route/191/2026-12-01-surcote-du-ballet-de-l-opera.md.
+reste: >-
+  Les questions ouvertes de la fiche `surcote_regimes_speciaux`, inchangées.

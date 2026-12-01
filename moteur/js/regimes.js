@@ -568,6 +568,28 @@ export class AgesSurcoteRegimesSpeciaux extends TableParGeneration {
   }
 }
 
+/**
+ * Âge d'où un régime spécial compte la surcote, par table et par génération,
+ * quand son décret écrit le sien : celui de l'Opéra, soixante ans relevés de
+ * quatre mois par génération jusqu'à soixante-deux ans (décret n° 68-382,
+ * article 14, III, et article 52, I, 3°, et III). La fiche nomme sa table
+ * (`age_surcote_table`). Voir le chargeur Python.
+ */
+export class AgesSurcoteRegimes {
+  constructor(paquet) {
+    this._tables = new Map(
+      Object.entries(paquet.ages_surcote_regimes ?? {})
+        .map(([table, lignes]) => [table, new TableParGeneration(lignes)]),
+    );
+  }
+
+  /** @returns {[number, number] | null} âge et fiabilité ; `null` hors table. */
+  age(table, generation) {
+    const lue = this._tables.get(table);
+    return lue ? lue.valeur(generation) : null;
+  }
+}
+
 /** La fiche de l'âge du taux plein (L. 351-8, 1°). */
 export const FICHE_DE_L_AGE_DU_TAUX_PLEIN = "age_annulation_decote";
 

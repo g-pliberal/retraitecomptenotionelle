@@ -57,6 +57,26 @@ CAS = {
     # vingt-six trimestres au-delà de la durée requise, tous de 2009 et
     # après ; la limite de vingt les arrête. Le modèle : 1,325.
     "opera_1950": ("personnel_opera", "opera_de_paris", 1950, 1, 20, 66.0, 0, 20),
+    # L'âge d'où court la surcote de l'Opéra n'est pas l'âge d'ouverture du
+    # ballet, quarante ans : le III de l'article 14 ne compte que les
+    # trimestres « au-delà de l'âge de 60 ans » (rédaction du 1er juillet
+    # 2008, LEGIARTI000018253858), puis « au-delà de l'âge mentionné au 5° du
+    # I de l'article 6 » (depuis le 13 août 2011, LEGIARTI000029135208),
+    # soixante-deux ans, que le 3° du I et le III de l'article 52
+    # (LEGIARTI000029135174) abaissent à soixante ans pour les nés avant
+    # 1957, puis relèvent de quatre mois par génération jusqu'à 1962.
+    # Né en janvier 1955, entré à dix-huit ans, parti à soixante ans en
+    # janvier 2015 : aucun trimestre au-delà de soixante ans. Le modèle
+    # comptait vingt trimestres depuis juillet 2008 (1,2425).
+    "opera_1955_a_60_ans": ("personnel_opera", "opera_de_paris", 1955, 1, 18, 60.0, 0, 0),
+    # Né en janvier 1961, son âge est de soixante et un ans et huit mois
+    # (3°, f) : parti à soixante-deux ans, quatre mois au-delà, un trimestre
+    # entier.
+    "opera_1961": ("personnel_opera", "opera_de_paris", 1961, 1, 18, 62.0, 0, 1),
+    # Né en janvier 1965, soixante-deux ans : parti à soixante-trois, quatre
+    # trimestres — et non un seul, comme le calendrier de la SNCF et de la
+    # RATP, que la réforme de 2023 porte à soixante-quatre ans, le ferait.
+    "opera_1965": ("personnel_opera", "opera_de_paris", 1965, 1, 18, 63.0, 0, 4),
     # Né en janvier 1946, le sociétaire part en janvier 2016 : trente
     # trimestres depuis juillet 2008, dont deux en 2008, et plus de limite
     # depuis septembre 2011. Le modèle : 1,375.

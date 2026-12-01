@@ -107,6 +107,8 @@ liquidation:
     bareme_decote: decote_opera_de_paris
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
+    # « au-delà de l'âge de 60 ans », puis de l'âge du 5° du I de l'article 6 (article 14, III ; article 52, III)
+    age_surcote_table: opera_de_paris
     # « dans la limite de vingt trimestres » (décret n° 68-382, article 14, III), jusqu'au 31 décembre 2016
     surcote_trimestres_maximum: 20
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
@@ -164,6 +166,8 @@ liquidation:
     bareme_decote: decote_opera_de_paris
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
+    # « au-delà de l'âge de 60 ans », puis de l'âge du 5° du I de l'article 6 (article 14, III ; article 52, III)
+    age_surcote_table: opera_de_paris
     # « dans la limite de vingt trimestres » (décret n° 68-382, article 14, III), jusqu'au 31 décembre 2016
     surcote_trimestres_maximum: 20
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
@@ -217,6 +221,8 @@ liquidation:
     bareme_decote: decote_opera_de_paris
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
+    # « au-delà de l'âge de 60 ans », puis de l'âge du 5° du I de l'article 6 (article 14, III ; article 52, III)
+    age_surcote_table: opera_de_paris
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     avantages_non_contributifs: [bonifications, categorie_active, majoration_enfants, reversion]
     notes: >-

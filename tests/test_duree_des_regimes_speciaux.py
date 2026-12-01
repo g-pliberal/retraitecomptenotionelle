@@ -57,11 +57,14 @@ CAS = {
                                  1975, 2, 30, 62.75, 131, 172, None),
     # Artiste de l'Opéra né en février 1954, entré à 18 ans, parti à 63 ans et
     # 9 mois : 549 mois, 183 trimestres, liquidés au maximum, 150 sur 150. La
-    # surcote compte les trimestres entiers au-delà des 150 requis : 33, au lieu
-    # des 32 que les années civiles laissaient, à 1,25 % chacun : 75 % × 1,4125,
-    # soit 105,9375 %, au lieu de 105 %.
+    # surcote ne compte que les trimestres au-delà de soixante ans (décret
+    # n° 68-382, article 14, III ; article 52, I, 3°, a) : quarante-cinq mois,
+    # quinze trimestres entiers, bien en deçà des 33 qui passent les 150
+    # requis, à 1,25 % chacun et sans plus de limite en 2017 : 75 % × 1,1875,
+    # soit 89,0625 %. Le modèle les comptait depuis les quarante ans du ballet
+    # (105,9375 %).
     "opera_fevrier": ("personnel_opera", "opera_de_paris", 1954, 2, 18, 63.75,
-                      150, 150, 105.9375),
+                      150, 150, 89.0625),
 }
 
 #: Le taux plein des régimes : 75 % du traitement.

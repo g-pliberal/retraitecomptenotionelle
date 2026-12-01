@@ -288,6 +288,10 @@ class PeriodeRegime:
     #: et à la RATP (`legislation/age_surcote_regimes_speciaux.csv`), et non
     #: depuis l'âge d'ouverture de la fiche ?
     age_surcote_regimes_speciaux: bool
+    #: La table d'âges de surcote PROPRE au régime, par génération
+    #: (`legislation/ages_surcote_regimes.csv`), que son décret écrit : celle de
+    #: l'Opéra, de soixante à soixante-deux ans. `None` : l'âge commun.
+    age_surcote_table: str | None
     #: L'âge d'ouverture suit-il la génération plutôt que l'année de
     #: liquidation ? Vrai pour les régimes alignés sur l'âge légal général.
     age_ouverture_par_generation: bool
@@ -2192,6 +2196,7 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
         else tuple(p.get("duree_requise_table") or ())
     ),
     "duree_requise_calendrier": lambda p, lieu: p.get("duree_requise_calendrier"),
+    "age_surcote_table": lambda p, lieu: p.get("age_surcote_table"),
     "age_surcote_regimes_speciaux": lambda p, lieu: bool(
         p.get("age_surcote_regimes_speciaux", False)
     ),

@@ -1,0 +1,33 @@
+# Âge d'où un régime spécial compte la surcote, PAR TABLE ET PAR GÉNÉRATION
+# -----------------------------------------------------------------------
+# source_id: legifrance_textes
+#
+# LA SURCOTE DU BALLET DE L'OPÉRA NE PART PAS DE SES QUARANTE ANS. Le III de
+# l'article 14 du décret n° 68-382 ne compte que les trimestres « cotisés et
+# effectués après le 1er juillet 2008, au-delà de l'âge de 60 ans »
+# (rédaction du 1er juillet 2008, LEGIARTI000018253858), puis, depuis le
+# 13 août 2011 (décret n° 2011-953), « au-delà de l'âge mentionné au 5° du I
+# de l'article 6 », soixante-deux ans (LEGIARTI000029135208,
+# LEGIARTI000029135161), quelle que soit la catégorie de l'agent. Le III de
+# l'article 52 fait évoluer les soixante ans « jusqu'à atteindre l'âge de
+# soixante-deux ans [...] dans les conditions fixées par le 3° du I » :
+# soixante ans pour les nés avant 1957, quatre mois de plus par génération,
+# soixante-deux ans à compter de 1962 (LEGIARTI000029135174, en vigueur,
+# lu dans l'index LEGI le 1er décembre 2026). La réforme de 2023 n'y a pas
+# touché : la table s'arrête à soixante-deux ans, et non à soixante-quatre
+# comme celle de la SNCF et de la RATP (`age_surcote_regimes_speciaux.csv`).
+#
+# La table se lit pour toute pension, même prise avant le 13 août 2011 : qui
+# est né en 1957 ou après n'avait pas soixante ans à cette date, et n'a aucun
+# trimestre au-delà de soixante ans à compter.
+#
+# `haute` : lues dans le texte en vigueur de l'index LEGI, non recontrôlées
+# par un récupérateur.
+table,generation,age,fiabilite
+opera_de_paris,1900,60.00,haute
+opera_de_paris,1957,60.33,haute
+opera_de_paris,1958,60.67,haute
+opera_de_paris,1959,61.00,haute
+opera_de_paris,1960,61.33,haute
+opera_de_paris,1961,61.67,haute
+opera_de_paris,1962,62.00,haute

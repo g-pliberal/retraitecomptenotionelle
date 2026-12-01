@@ -30,9 +30,16 @@ effet: >-
   non quatorze. Huit témoins sur 937 montent, de 0,33 % à 1,19 %, 1,05 % en médiane. Cinq
   régimes sur six sont réparés ; pas l'Opéra, dont la surcote reste bornée par la durée
   d'assurance totale, encore comptée par trimestres civils : il garde un trimestre d'écart
-  selon le mois de naissance.
+  selon le mois de naissance. Le 1er décembre 2026, l'âge de la surcote de l'Opéra : le
+  moteur la comptait depuis l'âge d'ouverture, quarante ans pour le ballet, quand l'article
+  14, III, ne compte que les trimestres au-delà de soixante ans, puis, depuis le 13 août
+  2011, de l'âge du 5° du I de l'article 6, de soixante à soixante-deux ans selon la
+  génération (article 52, I, 3°, et III). Un artiste né en 1965, entré à vingt et un ans et
+  parti à soixante-quatre, passe de 95,6 % à 82,5 % de taux, huit trimestres de surcote au
+  lieu de dix-huit : 3 598 € par mois au lieu de 4 170 (−13,7 %). Quatre témoins sur 935
+  baissent, tous à l'Opéra, de 2,2 % à 13,7 %.
 sources:
-  lu_le: 2026-11-03
+  lu_le: 2026-12-01
   prochaine_relecture: 2027-03-31
   a_relire:
   - >-
@@ -54,8 +61,9 @@ sources:
     qui est celui de la SNCF et de la RATP (`age_surcote_regimes_speciaux`). Le moteur
     comptait la surcote depuis l'âge d'ouverture, cinquante-cinq ans pour les nés avant
     juillet 1953. Chercher ce que la caisse applique ; même question à la
-    Comédie-Française et à l'Opéra, dont le moteur compte la surcote depuis l'âge
-    d'ouverture de la période.
+    Comédie-Française, dont le moteur compte la surcote depuis l'âge d'ouverture de la
+    période, qui est l'âge du 1° de son article 6 que l'article 12, III, nomme. L'Opéra
+    lit sa table depuis le 1er décembre 2026 (`age_surcote_table`).
   - >-
     Trouver un exemple publié de surcote de l'un de ces régimes (CNIEG, CRPCEN, CPRPSNCF, CRP
     RATP) : la fiche reste `transcrite` jusque-là.
@@ -109,6 +117,21 @@ sources:
       0,75 % » par « 1,25 % », et III : « Les 2° et 3° du II sont applicables aux trimestres
       d'assurance cotisés et effectués à compter du 1er janvier 2009 »
     date: 2026-11-03
+  - type: legifrance
+    reference: >-
+      décret n° 68-382 (Opéra), article 14, III : « au-delà de l'âge de 60 ans » du
+      1er juillet 2008 au 12 août 2011 (LEGIARTI000018253858, LEGIARTI000019138608,
+      LEGIARTI000020056984), puis « au-delà de l'âge mentionné au 5° du I de l'article 6 »
+      (LEGIARTI000029135208 et suivantes, LEGIARTI000029135161 en vigueur) ; article 6, I,
+      5° : « A soixante-deux ans pour les autres catégories de personnel », rédaction du
+      26 juin 2014 ; article 52, III : « L'âge de soixante ans mentionné au III de
+      l'article 14 [...] évolue jusqu'à atteindre l'âge de soixante-deux ans mentionné au 5°
+      du I de l'article 6 dans les conditions fixées par le 3° du I du présent article »,
+      soixante ans avant 1957, quatre mois de plus par génération, soixante-deux ans à
+      compter de 1962, rédactions du 13 août 2011 et du 26 juin 2014 (les identifiants, à la
+      table `legislation/ages_surcote_regimes.csv`). Lu dans
+      l'index LEGI à jour au 30 novembre 2026
+    date: 2026-12-01
 textes_a_rattacher:
 - reference: décret n° 2008-639, article 13, II (LEGIARTI000054622824)
 - reference: décret n° 2008-637, article 24, II (LEGIARTI000047914227)
@@ -153,7 +176,9 @@ code:
     `age_surcote_regimes_speciaux`, que posent les périodes de la CRPCEN depuis 2008 : l'âge
     de la surcote se lit dans `legislation/age_surcote_regimes_speciaux.csv`, le calendrier
     du b et du c de l'article 84, soixante ans avant 1957, soixante-quatre ans à compter de
-    1970.
+    1970. `age_surcote_table`, que posent les périodes de l'Opéra depuis 2008, passe avant :
+    l'âge se lit dans la table qu'elle nomme de `legislation/ages_surcote_regimes.csv`,
+    soixante ans avant 1957, soixante-deux à compter de 1962.
   javascript: >-
     moteur/js/droit/liquider.js : liquiderChaqueRegime,
     trimestresDeSurcoteRegimesSpeciaux, coefficientSurcoteRegimesSpeciaux,
@@ -161,12 +186,13 @@ code:
     BAREMES_REGIMES_SPECIAUX, trimestresCotisesAuMois ; moteur/js/droit/compter.js :
     trimestresDeLaLigneEntre ;
     moteur/js/droit/ouvrir.js : ageSurcote, ageOuvertureCommun ; moteur/js/regimes.js :
-    AgesSurcoteRegimesSpeciaux
+    AgesSurcoteRegimesSpeciaux, AgesSurcoteRegimes
   parametres: >-
     regimes/comedie_francaise.yaml, regimes/crpcen.yaml, regimes/ieg.yaml,
     regimes/opera_de_paris.yaml, regimes/ratp.yaml, regimes/sncf.yaml :
     surcote_par_trimestre, surcote_trimestres_maximum, duree_requise_trimestres, age_ouverture ;
-    legislation/age_surcote_regimes_speciaux.csv : age ; legislation/surcote_baremes.csv :
+    legislation/age_surcote_regimes_speciaux.csv : age ; legislation/ages_surcote_regimes.csv :
+    age ; legislation/surcote_baremes.csv :
     fonction_publique
   tests: [tests/test_surcote_regimes_speciaux.py, tests/test_simulateur.py,
     tests/js/moteur.test.js, tests/temoins/simulations.json]

@@ -235,6 +235,17 @@ champs_periode:
     valeurs: [true]
     defaut: false
 
+  age_surcote_table:
+    description: >-
+      Table d'âges de surcote PROPRE au régime, lue à l'ANNÉE DE NAISSANCE
+      dans `legislation/ages_surcote_regimes.csv`, quand son décret écrit
+      l'âge au-delà duquel les trimestres comptent : `opera_de_paris`,
+      soixante ans relevés jusqu'à soixante-deux pour les nés en 1962
+      (décret n° 68-382, article 14, III, et article 52, I, 3°, et III), et
+      non les quarante ans d'ouverture du ballet. Elle passe avant
+      `age_surcote_regimes_speciaux`.
+    defaut: null
+
   age_ouverture_par_generation:
     description: >-
       L'âge d'ouverture se lit-il à l'ANNÉE DE NAISSANCE, dans

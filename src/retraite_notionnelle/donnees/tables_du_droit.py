@@ -510,6 +510,35 @@ class AgesSurcoteRegimesSpeciaux(TableParGeneration):
         return self.valeur(generation)
 
 
+class AgesSurcoteRegimes:
+    """Âge d'où un régime spécial compte la surcote, par table et par
+    génération, quand son décret écrit le sien : celui de l'Opéra, soixante
+    ans relevés de quatre mois par génération jusqu'à soixante-deux ans pour
+    les nés en 1962 (décret n° 68-382, article 14, III, et article 52, I, 3°,
+    et III). La fiche nomme sa table (``age_surcote_table``)."""
+
+    FICHIER = "ages_surcote_regimes.csv"
+
+    def __init__(self, racine: Path) -> None:
+        self._table: dict[str, dict[float, tuple[float, Fiabilite]]] = {}
+        chemin = racine / "reference" / "legislation" / self.FICHIER
+        with chemin.open(encoding="utf-8") as flux:
+            lignes = (l for l in flux if not l.lstrip().startswith("#"))
+            for ligne in csv.DictReader(lignes):
+                self._table.setdefault(ligne["table"], {})[float(ligne["generation"])] = (
+                    au_mois(float(ligne["age"])),
+                    Fiabilite.depuis_texte(ligne["fiabilite"]),
+                )
+        self._generations = {cle: tuple(sorted(valeurs))
+                             for cle, valeurs in self._table.items()}
+
+    def age(self, table: str, generation: float) -> tuple[float, Fiabilite] | None:
+        generations = self._generations.get(table)
+        if not generations:
+            return None
+        return valeur_par_generation(self._table[table], generations, generation)
+
+
 class AgesAnnulationDecote(TableParGeneration):
     """Âge d'annulation de la décote, par génération.
 

@@ -94,6 +94,7 @@ from retraite_notionnelle.donnees.regimes import (  # noqa: E402
 from retraite_notionnelle.noyau.calcul_notionnel import calcul_notionnel  # noqa: E402
 from retraite_notionnelle.donnees.tables_du_droit import (  # noqa: E402
     AgesJouissanceMilitaire,
+    AgesSurcoteRegimes,
     AgesSurcoteRegimesSpeciaux,
     AnneesRevenuAnnuelMoyenIndependants,
     AnneesSalaireReference,
@@ -819,6 +820,7 @@ def _champs_du_paquet(p) -> dict:
                 "duree_requise_table": list(p.duree_requise_table),
                 "duree_requise_calendrier": p.duree_requise_calendrier,
                 "age_surcote_regimes_speciaux": p.age_surcote_regimes_speciaux,
+                "age_surcote_table": p.age_surcote_table,
                 "duree_proratisation_par_generation":
                     p.duree_proratisation_par_generation,
                 "duree_proratisation_trimestres": p.duree_proratisation_trimestres,
@@ -1791,6 +1793,20 @@ def _table_par_generation(classe) -> dict:
     return {(str(int(generation)) if float(generation).is_integer()
              else str(generation)): [valeur, int(fiabilite)]
             for generation, (valeur, fiabilite) in sorted(classe(DONNEES)._table.items())}
+
+
+def _ages_surcote_regimes() -> dict:
+    """Âge d'où un régime spécial compte la surcote, par table et par
+    génération (``age_surcote_table``)."""
+    ages = AgesSurcoteRegimes(DONNEES)
+    return {
+        table: {
+            (str(int(generation)) if float(generation).is_integer()
+             else str(generation)): [age, int(fiabilite)]
+            for generation, (age, fiabilite) in sorted(lignes.items())
+        }
+        for table, lignes in sorted(ages._table.items())
+    }
 
 
 def _ages_regimes() -> dict:
@@ -2821,6 +2837,7 @@ def construire(bilan: bytes, agregats: bytes) -> bytes:
         # droit contrefactuel, dans la fiche que sa pile de couches a résolue
         # (``droits_contrefactuels``).
         "ages_surcote_regimes_speciaux": _table_par_generation(AgesSurcoteRegimesSpeciaux),
+        "ages_surcote_regimes": _ages_surcote_regimes(),
         # L'âge du taux plein non plus : le moteur le lit dans les versions de
         # sa fiche (``age_annulation_decote``, note de décision 0009, étape 3).
         "ages_regimes": _ages_regimes(),

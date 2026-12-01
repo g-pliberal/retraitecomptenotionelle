@@ -957,7 +957,9 @@ export function ouvertureParServices(moteur, periode, carriere) {
 
 /**
  * Âge au-delà duquel les trimestres cotisés ouvrent la surcote : l'âge légal
- * de droit commun, sauf la SNCF et la RATP, qui ont leur calendrier, et
+ * de droit commun, sauf le régime dont le décret écrit sa table
+ * (`age_surcote_table` : l'Opéra, de soixante à soixante-deux ans, et non
+ * les quarante ans du ballet), la SNCF et la RATP, qui ont leur calendrier, et
  * l'emploi classé de la fonction publique. Pour lui, le D du XXIV de
  * l'article 10 de la loi du 14 avril 2023 (et le II, D, de l'article 13 du
  * décret n° 2023-435) donne l'âge anticipé majoré de cinq années aux actifs
@@ -966,6 +968,12 @@ export function ouvertureParServices(moteur, periode, carriere) {
  * avant — et non l'âge légal de leur génération.
  */
 export function ageSurcote(moteur, periode, carriere) {
+  if (periode.age_surcote_table) {
+    const propre = moteur.agesSurcoteRegimes.age(periode.age_surcote_table, carriere.generation);
+    if (propre !== null) {
+      return propre[0];
+    }
+  }
   if (periode.age_surcote_regimes_speciaux) {
     const propre = moteur.agesSurcoteRegimesSpeciaux.age(carriere.generation);
     if (propre !== null) {
