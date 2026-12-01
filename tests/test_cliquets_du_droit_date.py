@@ -34,7 +34,7 @@ RENVOIS_SANS_TEXTE = 275
 #: Les copies d'avant réforme encore dans le dépôt.
 COPIES_D_AVANT_REFORME = ()
 #: Les versions que le moteur lit, sans leurs deux preuves ni ce qui manque.
-VERSIONS_SANS_PREUVES = 233
+VERSIONS_SANS_PREUVES = 232
 #: Parmi les versions ``lue`` que le moteur lit, celles dont un texte au
 #: moins n'a ni date de lecture ni citation : la première preuve y est une
 #: déclaration que rien ne trace.

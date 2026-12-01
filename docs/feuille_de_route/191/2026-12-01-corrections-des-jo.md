@@ -7,11 +7,11 @@ texte et leur exemple. Chacune s'écrit par son test d'abord, dans une copie du
 dépôt à part, se relit à l'aveugle dans un contexte neuf et passe le contrôle
 Z3 ; une seule session les publie sur `main`, l'une après l'autre. Sont
 publiées : la fiche des élus locaux, les trois fiches des cultes
-d'Alsace-Moselle, et neuf des quinze corrections, les n° 1 à 6 et 10 à 12. Les
-sections de la fin disent, correction par correction, ce qui est publié. Le
-rangement des renvois sans texte, arrêté le 24 novembre, reprend quand les
-quinze sont publiées. Quatorze décisions attendent le propriétaire : trois
-paragraphes de la note les donnent.
+d'Alsace-Moselle, et treize des quinze corrections, les n° 1 à 7 et 10 à 15.
+Les sections de la fin disent ce qui est publié. Le rangement des renvois sans
+texte, arrêté le 24 novembre, reprend quand les quinze sont publiées. Quinze
+décisions attendent le propriétaire : quatre paragraphes de la note les
+donnent.
 
 **La demande.** Le 1er décembre 2026, le propriétaire demande ce qui
 empêche d'exploiter les lectures du Journal officiel faites depuis le
@@ -300,10 +300,71 @@ au taux de 1968, sert trop aux pensions prises avant 1960 (né en 1897, entré e
 texte). Le propriétaire dira s'il faut la publier en déclarant cet écart, ce
 que recommande la session qui l'a écrite.
 
-**Le contrôle Z3 du lot des n° 3, 11 et 12.** Il ne trouve aucun
+**Le contrôle Z3, depuis le lot des n° 3, 11 et 12.** Il ne trouve aucun
 contre-exemple, mais une propriété y reste indécise au délai de 600 s :
 « partir plus tard en continuant de travailler ne baisse jamais la pension ».
 Sa formule, écrite en SMT-LIB, est identique à celle que Z3 prouve en 106 s sur
 le `main` d'avant le lot ; seul a changé ce que les autres propriétés posent
-avant elle dans le contexte du solveur. Rendre cette preuve moins fragile reste
-à faire.
+avant elle dans le contexte du solveur. Le lot des n° 7, 13, 14 et 15 rend le
+même verdict. Rendre cette preuve moins fragile reste à faire.
+
+**Correction n° 7, écrite le 1er décembre : les indépendants d'outre-mer dès
+1976, au Journal officiel.** Décret n° 75-1098 du 25 novembre 1975 (JO du 27
+novembre 1975, p. 12178-12179), applicable « à compter du 1er janvier 1976 »
+(article 13) : exonération « du versement de toute cotisation » sous un revenu
+« égal ou inférieur à 2 500 F » (article 2) ; revenu des autres abattu de 50 %
+pour les cotisations de 1976 et 1977, de 33,33 % pour 1978 et 1979, de 15 %
+pour 1980 et 1981 (article 3) ; prestations calculées sur ce revenu (article
+10). Le modèle n'exonérait que depuis 1986 et n'abattait rien. Il exonère dès
+1976, sans aucun trimestre, et abat le revenu dans les trimestres et le salaire
+annuel moyen du régime de base, non dans le RCO des artisans, que le décret n°
+78-351 assoit sur le revenu déclaré. Une commerçante de la Martinique née en
+1930, à 40 000 F par an de 1973 à 1990, partie à 62 ans : 1 813,96 € par an au
+lieu de 2 246,85 €. Aucun des 935 cas témoins ne bouge. Restent déclarés les
+années 1973 à 1975, où l'article 11 n'ouvre qu'un versement facultatif sur la
+moitié du revenu, et l'assiette de 1976 à 1978, celle de l'avant-dernière
+année.
+
+**Correction n° 13, écrite le 1er décembre : la prolongation de deux ans de
+l'actif, 1948-2009.** Le décret n° 48-1907 (JO du 19 décembre 1948, p. 12326,
+article 2) accorde « une prolongation d'activité de deux ans » à qui la demande
+avant sa limite et reste apte, sans dépasser soixante-dix ans ; l'article 3, b,
+en exclut la police ; depuis 1953, seuls les emplois actifs dont la limite est
+sous soixante-cinq ans la gardent (décret n° 53-711). Le modèle radiait l'actif
+à sa limite avant 2010. Désormais, l'actif de l'État hors police dont la limite
+tombe du 19 décembre 1948 au 31 décembre 2009 sert deux ans de plus, après le
+recul pour enfants, la demande présumée. Exemple : né le 15 mars 1945 et saisi
+pour partir à 64 ans, il est radié le 15 mars 2007, et non en 2005 ; le témoin
+statut_fonctionnaire_etat_actif_1945 gagne 9,31 %, ceux de 1925 et 1935 4,59 et
+3,10 %. Déclarés : la pénitentiaire, rangée avec la police ; territoriaux et
+hospitaliers, en attente de décision ; le cumul avec la prolongation pour
+carrière incomplète de 2004 à 2009.
+
+**Correction n° 14, écrite le 1er décembre : le minimum vieillesse de 1970 à
+1981.** Les décrets de l'allocation supplémentaire ne sont pas dans l'index
+JORF. Lus aux fac-similés des douze Journaux officiels, avec ceux de l'AVTS du
+même jour, ils redisent au franc chaque montant des lignes 1970 à 1981 :
+l'AVTS, l'allocation et les deux plafonds. Ces lignes passent de haute à
+certifiée, et quatre dates de l'AVTS avec elles. Aucun montant ne bouge. Le
+décret n° 75-210 imprime « 18 avril 1975 » à ses articles 1er et 2 (vu à
+l'image) et « 1er avril » à son article 3 ; le 1er avril est retenu, déclaré,
+sans effet sur la ligne au 31 décembre. Exemple : 1975, 3 500 F d'AVTS et 3 800
+F d'allocation, soit 7 300 F, le total provisionnel que l'article 3 autorise.
+
+**Correction n° 15, écrite le 1er décembre : le plancher de la pension
+substituée en 1983 et le Collège de France.** La loi n° 83-430 (JO du 1er juin
+1983, article 7) applique le plancher de l'AVTS aux pensions substituées à une
+pension d'invalidité « à compter du 1er avril 1983 » : la version de la fiche
+part désormais du 1er avril, non du 1er juin. Le montant ne change pas, la
+pension d'invalidité liquidée avant le 31 mai restant un plancher. La faculté
+d'opposition de l'invalide qui travaille avance avec elle, sans texte qui la
+date : déclaré. La loi n° 75-1280 (JO du 31 décembre 1975, p. 13607) laisse aux
+professeurs du Collège de France leur limite à « soixante-dix ans » ; la fiche
+disait soixante-treize, sans paramètre.
+
+**Une décision de plus, née de la correction n° 7.** De 1973 à 1975, l'article
+11 du décret n° 75-1098 n'ouvre à l'indépendant d'outre-mer qu'un versement
+facultatif, sur la moitié de son revenu ; le modèle compte le revenu entier,
+plus que l'une et l'autre lecture. Le propriétaire dira s'il faut supposer le
+versement fait ou non. La session qui publie recommande de n'en rien supposer :
+le modèle ne compte déjà pas l'assurance volontaire que l'assuré choisit.
