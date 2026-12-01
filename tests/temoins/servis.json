@@ -1,4 +1,59 @@
 {
+ "00015cdbd45977c1": {
+  "cas": {
+   "requete": {
+    "debut": "22",
+    "liquidation": "60",
+    "metier2_cumul": "oui",
+    "metier2_debut": "45",
+    "metier2_fin": "50",
+    "metier2_salaire": "0.3",
+    "metier2_statut": "salarie_prive_non_cadre",
+    "naissance": "1925-01-15",
+    "salaire": "1",
+    "sexe": "H",
+    "statut": "ouvrier_etat"
+   }
+  },
+  "cle": "ouvrier_etat/1970",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 13967.82077838797,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "390.57 points × valeur de service 0.279287 €",
+      "montant": 109.08196014465354,
+      "regime": "arrco",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "aucun droit",
+      "montant": 0.0,
+      "regime": "arrco_tranche_2",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "SR 18,478.32 € × taux 75.000% × 150/150",
+      "montant": 13858.738818243317,
+      "regime": "fspoeie",
+      "type_calcul": "annuites"
+     }
+    ],
+    "taux_liquidation": 0.75,
+    "trimestres_requis": 150,
+    "trimestres_valides": 152
+   },
+   "annee_liquidation": 1985,
+   "coefficient_euros_constants": 2.126415625211265,
+   "mois_liquidation": 2,
+   "reversion": null
+  }
+ },
  "0152b7bf19946b2e": {
   "cas": {
    "requete": {
@@ -329,6 +384,44 @@
    "annee_liquidation": 2018,
    "coefficient_euros_constants": 1.1937887067178565,
    "mois_liquidation": 4,
+   "reversion": null
+  }
+ },
+ "040705a85fd68aaf": {
+  "cas": {
+   "requete": {
+    "debut": "22",
+    "liquidation": "60",
+    "naissance": "1925-01-15",
+    "salaire": "1",
+    "sexe": "H",
+    "statut": "ouvrier_etat"
+   }
+  },
+  "cle": "ouvrier_etat/seul",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 13858.738818243317,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "SR 18,478.32 € × taux 75.000% × 150/150",
+      "montant": 13858.738818243317,
+      "regime": "fspoeie",
+      "type_calcul": "annuites"
+     }
+    ],
+    "taux_liquidation": 0.75,
+    "trimestres_requis": 150,
+    "trimestres_valides": 152
+   },
+   "annee_liquidation": 1985,
+   "coefficient_euros_constants": 2.126415625211265,
+   "mois_liquidation": 2,
    "reversion": null
   }
  },
@@ -3838,6 +3931,44 @@
    "reversion": null
   }
  },
+ "1fab621a5efaa637": {
+  "cas": {
+   "requete": {
+    "debut": "22",
+    "liquidation": "60",
+    "naissance": "1925-01-15",
+    "salaire": "1",
+    "sexe": "H",
+    "statut": "militaire"
+   }
+  },
+  "cle": "militaire/seul",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 13858.738818243317,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "SR 18,478.32 € × taux 75.000% × 150/150, 2 caisses liquidées ensemble (pensions_civiles_1853 puis fonction_publique_etat)",
+      "montant": 13858.738818243317,
+      "regime": "fonction_publique_etat",
+      "type_calcul": "annuites"
+     }
+    ],
+    "taux_liquidation": 0.75,
+    "trimestres_requis": 150,
+    "trimestres_valides": 152
+   },
+   "annee_liquidation": 1985,
+   "coefficient_euros_constants": 2.126415625211265,
+   "mois_liquidation": 2,
+   "reversion": null
+  }
+ },
  "1fdf6a24af620edf": {
   "cas": {
    "requete": {
@@ -4335,6 +4466,69 @@
    "reversion": null
   }
  },
+ "24426d570c600fed": {
+  "cas": {
+   "requete": {
+    "debut": "22",
+    "liquidation": "60",
+    "metier2_cumul": "oui",
+    "metier2_debut": "25",
+    "metier2_fin": "26",
+    "metier2_salaire": "0.3",
+    "metier2_statut": "salarie_prive_non_cadre",
+    "naissance": "1925-01-15",
+    "salaire": "1",
+    "sexe": "H",
+    "statut": "fonctionnaire_territorial_hospitalier"
+   }
+  },
+  "cle": "fonctionnaire_territorial_hospitalier/1950",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [
+     {
+      "a_charge": [],
+      "code": "minimum_contributif",
+      "detail": "porté au plancher, au prorata de la durée acquise",
+      "montant": 52.864360742788406,
+      "par_regime": [
+       [
+        "regime_general",
+        52.864360742788406
+       ]
+      ],
+      "par_regime_sans_anticipation": []
+     }
+    ],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 12313.924367918156,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "SR 16,264.62 € × taux 75.000% × 150/150",
+      "montant": 12198.468507251491,
+      "regime": "cnracl",
+      "type_calcul": "annuites"
+     },
+     {
+      "detail": "SR 4,694.36 € × taux 50.000% × 4/150 = 62.59 €, porté au minimum contributif par + 52.86 €",
+      "montant": 115.45586066666667,
+      "regime": "regime_general",
+      "type_calcul": "annuites"
+     }
+    ],
+    "taux_liquidation": 0.75,
+    "trimestres_requis": 150,
+    "trimestres_valides": 152
+   },
+   "annee_liquidation": 1985,
+   "coefficient_euros_constants": 2.126415625211265,
+   "mois_liquidation": 2,
+   "reversion": null
+  }
+ },
  "24b5225f6aed687e": {
   "cas": {
    "requete": {
@@ -4454,6 +4648,69 @@
    "reversion": null
   }
  },
+ "272a4ed1b84f6c24": {
+  "cas": {
+   "requete": {
+    "debut": "22",
+    "liquidation": "60",
+    "metier2_cumul": "oui",
+    "metier2_debut": "25",
+    "metier2_fin": "26",
+    "metier2_salaire": "0.3",
+    "metier2_statut": "salarie_prive_non_cadre",
+    "naissance": "1925-01-15",
+    "salaire": "1",
+    "sexe": "H",
+    "statut": "agent_sncf"
+   }
+  },
+  "cle": "agent_sncf/1950",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [
+     {
+      "a_charge": [],
+      "code": "minimum_contributif",
+      "detail": "porté au plancher, au prorata de la durée acquise",
+      "montant": 52.864360742788406,
+      "par_regime": [
+       [
+        "regime_general",
+        52.864360742788406
+       ]
+      ],
+      "par_regime_sans_anticipation": []
+     }
+    ],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 12868.376203479946,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "SR 4,694.36 € × taux 50.000% × 4/150 = 62.59 €, porté au minimum contributif par + 52.86 €",
+      "montant": 115.45586066666667,
+      "regime": "regime_general",
+      "type_calcul": "annuites"
+     },
+     {
+      "detail": "SR 17,003.89 € × taux 75.000% × 150/150",
+      "montant": 12752.92034281328,
+      "regime": "sncf",
+      "type_calcul": "annuites"
+     }
+    ],
+    "taux_liquidation": 0.75,
+    "trimestres_requis": 150,
+    "trimestres_valides": 152
+   },
+   "annee_liquidation": 1985,
+   "coefficient_euros_constants": 2.126415625211265,
+   "mois_liquidation": 2,
+   "reversion": null
+  }
+ },
  "27762666a4a133e7": {
   "cas": {
    "requete": {
@@ -4513,6 +4770,69 @@
    "annee_liquidation": 1985,
    "coefficient_euros_constants": 2.126415625211265,
    "mois_liquidation": 4,
+   "reversion": null
+  }
+ },
+ "27a1fd559605f72b": {
+  "cas": {
+   "requete": {
+    "debut": "22",
+    "liquidation": "60",
+    "metier2_cumul": "oui",
+    "metier2_debut": "25",
+    "metier2_fin": "26",
+    "metier2_salaire": "0.3",
+    "metier2_statut": "salarie_prive_non_cadre",
+    "naissance": "1925-01-15",
+    "salaire": "1",
+    "sexe": "H",
+    "statut": "militaire"
+   }
+  },
+  "cle": "militaire/1950",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [
+     {
+      "a_charge": [],
+      "code": "minimum_contributif",
+      "detail": "porté au plancher, au prorata de la durée acquise",
+      "montant": 52.864360742788406,
+      "par_regime": [
+       [
+        "regime_general",
+        52.864360742788406
+       ]
+      ],
+      "par_regime_sans_anticipation": []
+     }
+    ],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 13974.194678909982,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "SR 18,478.32 € × taux 75.000% × 150/150, 2 caisses liquidées ensemble (pensions_civiles_1853 puis fonction_publique_etat)",
+      "montant": 13858.738818243317,
+      "regime": "fonction_publique_etat",
+      "type_calcul": "annuites"
+     },
+     {
+      "detail": "SR 4,694.36 € × taux 50.000% × 4/150 = 62.59 €, porté au minimum contributif par + 52.86 €",
+      "montant": 115.45586066666667,
+      "regime": "regime_general",
+      "type_calcul": "annuites"
+     }
+    ],
+    "taux_liquidation": 0.75,
+    "trimestres_requis": 150,
+    "trimestres_valides": 152
+   },
+   "annee_liquidation": 1985,
+   "coefficient_euros_constants": 2.126415625211265,
+   "mois_liquidation": 2,
    "reversion": null
   }
  },
@@ -5772,6 +6092,104 @@
    "annee_liquidation": 2002,
    "coefficient_euros_constants": 1.4863212015662164,
    "mois_liquidation": 1,
+   "reversion": null
+  }
+ },
+ "36e49fa245568113": {
+  "cas": {
+   "requete": {
+    "debut": "22",
+    "liquidation": "60",
+    "metier2_cumul": "oui",
+    "metier2_debut": "45",
+    "metier2_fin": "50",
+    "metier2_salaire": "0.3",
+    "metier2_statut": "salarie_prive_non_cadre",
+    "naissance": "1925-01-15",
+    "salaire": "1",
+    "sexe": "H",
+    "statut": "militaire"
+   }
+  },
+  "cle": "militaire/1970",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 13967.82077838797,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "390.57 points × valeur de service 0.279287 €",
+      "montant": 109.08196014465354,
+      "regime": "arrco",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "aucun droit",
+      "montant": 0.0,
+      "regime": "arrco_tranche_2",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "SR 18,478.32 € × taux 75.000% × 150/150, 2 caisses liquidées ensemble (pensions_civiles_1853 puis fonction_publique_etat)",
+      "montant": 13858.738818243317,
+      "regime": "fonction_publique_etat",
+      "type_calcul": "annuites"
+     }
+    ],
+    "taux_liquidation": 0.75,
+    "trimestres_requis": 150,
+    "trimestres_valides": 152
+   },
+   "annee_liquidation": 1985,
+   "coefficient_euros_constants": 2.126415625211265,
+   "mois_liquidation": 2,
+   "reversion": null
+  }
+ },
+ "37eda627abf27cea": {
+  "cas": {
+   "requete": {
+    "debut": "22",
+    "liquidation": "60",
+    "metier2_cumul": "oui",
+    "metier2_debut": "26",
+    "metier2_fin": "27",
+    "metier2_salaire": "0.3",
+    "metier2_statut": "salarie_prive_non_cadre",
+    "naissance": "1925-01-15",
+    "salaire": "1",
+    "sexe": "H",
+    "statut": "militaire"
+   }
+  },
+  "cle": "militaire/1951",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 13858.738818243317,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "SR 18,478.32 € × taux 75.000% × 150/150, 2 caisses liquidées ensemble (pensions_civiles_1853 puis fonction_publique_etat)",
+      "montant": 13858.738818243317,
+      "regime": "fonction_publique_etat",
+      "type_calcul": "annuites"
+     }
+    ],
+    "taux_liquidation": 0.75,
+    "trimestres_requis": 150,
+    "trimestres_valides": 152
+   },
+   "annee_liquidation": 1985,
+   "coefficient_euros_constants": 2.126415625211265,
+   "mois_liquidation": 2,
    "reversion": null
   }
  },
@@ -7384,6 +7802,70 @@
    "annee_liquidation": 2014,
    "coefficient_euros_constants": 1.2311618753375435,
    "mois_liquidation": 10,
+   "reversion": null
+  }
+ },
+ "48839379c7d769f2": {
+  "cas": {
+   "requete": {
+    "debut": "22",
+    "liquidation": "60",
+    "metier2_cumul": "oui",
+    "metier2_debut": "45",
+    "metier2_fin": "50",
+    "metier2_salaire": "0.3",
+    "metier2_statut": "salarie_prive_non_cadre",
+    "naissance": "1925-01-15",
+    "salaire": "1",
+    "sexe": "H",
+    "statut": "agent_ieg"
+   }
+  },
+  "cle": "agent_ieg/1970",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [
+     {
+      "date_effet": "1980-02-01",
+      "motif": "limite_d_age"
+     },
+     {
+      "date_effet": "1985-02-01",
+      "motif": "depart"
+     }
+    ],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 11581.226827470997,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "SR 10,827.14 € × taux 75.000% × 132/150 ; servie depuis le 1er février 1980, 7,145.91 € à cette date, 11,487.96 € au départ",
+      "montant": 11487.961751547318,
+      "regime": "ieg",
+      "type_calcul": "annuites"
+     },
+     {
+      "detail": "390.57 points × valeur de service 0.279287 € × coefficient d'anticipation 0.8550",
+      "montant": 93.26507592367876,
+      "regime": "arrco",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "aucun droit",
+      "montant": 0.0,
+      "regime": "arrco_tranche_2",
+      "type_calcul": "points"
+     }
+    ],
+    "taux_liquidation": 0.0,
+    "trimestres_requis": 0,
+    "trimestres_valides": 136
+   },
+   "annee_liquidation": 1985,
+   "coefficient_euros_constants": 2.126415625211265,
+   "mois_liquidation": 2,
    "reversion": null
   }
  },
@@ -9799,6 +10281,49 @@
    "reversion": null
   }
  },
+ "5dd54bf6565b0151": {
+  "cas": {
+   "requete": {
+    "debut": "22",
+    "liquidation": "60",
+    "naissance": "1925-01-15",
+    "salaire": "1",
+    "sexe": "H",
+    "statut": "agent_ieg"
+   }
+  },
+  "cle": "agent_ieg/seul",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [
+     {
+      "date_effet": "1980-02-01",
+      "motif": "limite_d_age"
+     }
+    ],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 11487.961751547318,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "SR 10,827.14 € × taux 75.000% × 132/150 ; servie depuis le 1er février 1980, 7,145.91 € à cette date, 11,487.96 € au départ",
+      "montant": 11487.961751547318,
+      "regime": "ieg",
+      "type_calcul": "annuites"
+     }
+    ],
+    "taux_liquidation": 0.75,
+    "trimestres_requis": 150,
+    "trimestres_valides": 132
+   },
+   "annee_liquidation": 1985,
+   "coefficient_euros_constants": 2.126415625211265,
+   "mois_liquidation": 2,
+   "reversion": null
+  }
+ },
  "5def27a3e8a46c94": {
   "cas": {
    "requete": {
@@ -10196,6 +10721,49 @@
    "reversion": null
   }
  },
+ "61857e1a2acd3444": {
+  "cas": {
+   "requete": {
+    "debut": "22",
+    "liquidation": "60",
+    "metier2_cumul": "oui",
+    "metier2_debut": "26",
+    "metier2_fin": "27",
+    "metier2_salaire": "0.3",
+    "metier2_statut": "salarie_prive_non_cadre",
+    "naissance": "1925-01-15",
+    "salaire": "1",
+    "sexe": "H",
+    "statut": "fonctionnaire_territorial_hospitalier"
+   }
+  },
+  "cle": "fonctionnaire_territorial_hospitalier/1951",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 12198.468507251491,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "SR 16,264.62 € × taux 75.000% × 150/150",
+      "montant": 12198.468507251491,
+      "regime": "cnracl",
+      "type_calcul": "annuites"
+     }
+    ],
+    "taux_liquidation": 0.75,
+    "trimestres_requis": 150,
+    "trimestres_valides": 152
+   },
+   "annee_liquidation": 1985,
+   "coefficient_euros_constants": 2.126415625211265,
+   "mois_liquidation": 2,
+   "reversion": null
+  }
+ },
  "63a45b13ab92f4ab": {
   "cas": {
    "requete": {
@@ -10258,6 +10826,44 @@
    "annee_liquidation": 2015,
    "coefficient_euros_constants": 1.2306696074945456,
    "mois_liquidation": 3,
+   "reversion": null
+  }
+ },
+ "64c03277a2efb406": {
+  "cas": {
+   "requete": {
+    "debut": "22",
+    "liquidation": "60",
+    "naissance": "1925-01-15",
+    "salaire": "1",
+    "sexe": "H",
+    "statut": "agent_sncf"
+   }
+  },
+  "cle": "agent_sncf/seul",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 12752.92034281328,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "SR 17,003.89 € × taux 75.000% × 150/150",
+      "montant": 12752.92034281328,
+      "regime": "sncf",
+      "type_calcul": "annuites"
+     }
+    ],
+    "taux_liquidation": 0.75,
+    "trimestres_requis": 150,
+    "trimestres_valides": 152
+   },
+   "annee_liquidation": 1985,
+   "coefficient_euros_constants": 2.126415625211265,
+   "mois_liquidation": 2,
    "reversion": null
   }
  },
@@ -11831,6 +12437,49 @@
    "reversion": null
   }
  },
+ "77d00dcad63e1aa0": {
+  "cas": {
+   "requete": {
+    "debut": "22",
+    "liquidation": "60",
+    "metier2_cumul": "oui",
+    "metier2_debut": "26",
+    "metier2_fin": "27",
+    "metier2_salaire": "0.3",
+    "metier2_statut": "salarie_prive_non_cadre",
+    "naissance": "1925-01-15",
+    "salaire": "1",
+    "sexe": "H",
+    "statut": "ouvrier_etat"
+   }
+  },
+  "cle": "ouvrier_etat/1951",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 13858.738818243317,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "SR 18,478.32 € × taux 75.000% × 150/150",
+      "montant": 13858.738818243317,
+      "regime": "fspoeie",
+      "type_calcul": "annuites"
+     }
+    ],
+    "taux_liquidation": 0.75,
+    "trimestres_requis": 150,
+    "trimestres_valides": 152
+   },
+   "annee_liquidation": 1985,
+   "coefficient_euros_constants": 2.126415625211265,
+   "mois_liquidation": 2,
+   "reversion": null
+  }
+ },
  "77e496e0763b6cd9": {
   "cas": {
    "prolonger": false,
@@ -12950,6 +13599,49 @@
    "annee_liquidation": 2017,
    "coefficient_euros_constants": 1.2158379841309352,
    "mois_liquidation": 3,
+   "reversion": null
+  }
+ },
+ "84de5eeac8595c0f": {
+  "cas": {
+   "requete": {
+    "debut": "22",
+    "liquidation": "60",
+    "metier2_cumul": "oui",
+    "metier2_debut": "26",
+    "metier2_fin": "27",
+    "metier2_salaire": "0.3",
+    "metier2_statut": "salarie_prive_non_cadre",
+    "naissance": "1925-01-15",
+    "salaire": "1",
+    "sexe": "H",
+    "statut": "agent_sncf"
+   }
+  },
+  "cle": "agent_sncf/1951",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 12752.92034281328,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "SR 17,003.89 € × taux 75.000% × 150/150",
+      "montant": 12752.92034281328,
+      "regime": "sncf",
+      "type_calcul": "annuites"
+     }
+    ],
+    "taux_liquidation": 0.75,
+    "trimestres_requis": 150,
+    "trimestres_valides": 152
+   },
+   "annee_liquidation": 1985,
+   "coefficient_euros_constants": 2.126415625211265,
+   "mois_liquidation": 2,
    "reversion": null
   }
  },
@@ -15404,6 +16096,119 @@
    "reversion": null
   }
  },
+ "9a3ef6652afd32b2": {
+  "cas": {
+   "requete": {
+    "debut": "22",
+    "liquidation": "60",
+    "metier2_cumul": "oui",
+    "metier2_debut": "45",
+    "metier2_fin": "50",
+    "metier2_salaire": "0.3",
+    "metier2_statut": "salarie_prive_non_cadre",
+    "naissance": "1925-01-15",
+    "salaire": "1",
+    "sexe": "H",
+    "statut": "agent_sncf"
+   }
+  },
+  "cle": "agent_sncf/1970",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 12862.002302957933,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "390.57 points × valeur de service 0.279287 €",
+      "montant": 109.08196014465354,
+      "regime": "arrco",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "aucun droit",
+      "montant": 0.0,
+      "regime": "arrco_tranche_2",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "SR 17,003.89 € × taux 75.000% × 150/150",
+      "montant": 12752.92034281328,
+      "regime": "sncf",
+      "type_calcul": "annuites"
+     }
+    ],
+    "taux_liquidation": 0.75,
+    "trimestres_requis": 150,
+    "trimestres_valides": 152
+   },
+   "annee_liquidation": 1985,
+   "coefficient_euros_constants": 2.126415625211265,
+   "mois_liquidation": 2,
+   "reversion": null
+  }
+ },
+ "9aed0bcae116535e": {
+  "cas": {
+   "requete": {
+    "debut": "22",
+    "liquidation": "60",
+    "metier2_cumul": "oui",
+    "metier2_debut": "25",
+    "metier2_fin": "26",
+    "metier2_salaire": "0.3",
+    "metier2_statut": "salarie_prive_non_cadre",
+    "naissance": "1925-01-15",
+    "salaire": "1",
+    "sexe": "H",
+    "statut": "agent_ieg"
+   }
+  },
+  "cle": "agent_ieg/1950",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [
+     {
+      "date_effet": "1980-02-01",
+      "motif": "limite_d_age"
+     },
+     {
+      "date_effet": "1985-02-01",
+      "motif": "depart"
+     }
+    ],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 11528.64622649784,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "SR 10,827.14 € × taux 75.000% × 132/150 ; servie depuis le 1er février 1980, 7,145.91 € à cette date, 11,487.96 € au départ",
+      "montant": 11487.961751547318,
+      "regime": "ieg",
+      "type_calcul": "annuites"
+     },
+     {
+      "detail": "SR 4,694.36 € × taux 32.500% × 4/150 ; 40.68 € par an, sous le seuil de 89.64 € : remplacée par un versement forfaitaire unique de 610.27 €, 15 fois la pension annuelle",
+      "montant": 40.68447495052086,
+      "regime": "regime_general",
+      "type_calcul": "annuites"
+     }
+    ],
+    "taux_liquidation": 0.32499999999999996,
+    "trimestres_requis": 150,
+    "trimestres_valides": 136
+   },
+   "annee_liquidation": 1985,
+   "coefficient_euros_constants": 2.126415625211265,
+   "mois_liquidation": 2,
+   "reversion": null
+  }
+ },
  "9afa4cd1d870fc3b": {
   "cas": {
    "requete": {
@@ -15463,6 +16268,61 @@
    "annee_liquidation": 2026,
    "coefficient_euros_constants": 1.0,
    "mois_liquidation": 6,
+   "reversion": null
+  }
+ },
+ "9b5470e47e26398c": {
+  "cas": {
+   "requete": {
+    "debut": "22",
+    "liquidation": "60",
+    "metier2_cumul": "oui",
+    "metier2_debut": "45",
+    "metier2_fin": "50",
+    "metier2_salaire": "0.3",
+    "metier2_statut": "salarie_prive_non_cadre",
+    "naissance": "1925-01-15",
+    "salaire": "1",
+    "sexe": "H",
+    "statut": "fonctionnaire_territorial_hospitalier"
+   }
+  },
+  "cle": "fonctionnaire_territorial_hospitalier/1970",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 12307.550467396144,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "390.57 points × valeur de service 0.279287 €",
+      "montant": 109.08196014465354,
+      "regime": "arrco",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "aucun droit",
+      "montant": 0.0,
+      "regime": "arrco_tranche_2",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "SR 16,264.62 € × taux 75.000% × 150/150",
+      "montant": 12198.468507251491,
+      "regime": "cnracl",
+      "type_calcul": "annuites"
+     }
+    ],
+    "taux_liquidation": 0.75,
+    "trimestres_requis": 150,
+    "trimestres_valides": 152
+   },
+   "annee_liquidation": 1985,
+   "coefficient_euros_constants": 2.126415625211265,
+   "mois_liquidation": 2,
    "reversion": null
   }
  },
@@ -16125,6 +16985,92 @@
    }
   }
  },
+ "a486bc946352ed41": {
+  "cas": {
+   "requete": {
+    "debut": "22",
+    "liquidation": "60",
+    "metier2_cumul": "oui",
+    "metier2_debut": "26",
+    "metier2_fin": "27",
+    "metier2_salaire": "0.3",
+    "metier2_statut": "salarie_prive_non_cadre",
+    "naissance": "1925-01-15",
+    "salaire": "1",
+    "sexe": "H",
+    "statut": "agent_ieg"
+   }
+  },
+  "cle": "agent_ieg/1951",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [
+     {
+      "date_effet": "1980-02-01",
+      "motif": "limite_d_age"
+     }
+    ],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 11487.961751547318,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "SR 10,827.14 € × taux 75.000% × 132/150 ; servie depuis le 1er février 1980, 7,145.91 € à cette date, 11,487.96 € au départ",
+      "montant": 11487.961751547318,
+      "regime": "ieg",
+      "type_calcul": "annuites"
+     }
+    ],
+    "taux_liquidation": 0.75,
+    "trimestres_requis": 150,
+    "trimestres_valides": 132
+   },
+   "annee_liquidation": 1985,
+   "coefficient_euros_constants": 2.126415625211265,
+   "mois_liquidation": 2,
+   "reversion": null
+  }
+ },
+ "a4949d84ba9b83a1": {
+  "cas": {
+   "requete": {
+    "debut": "22",
+    "liquidation": "60",
+    "naissance": "1925-01-15",
+    "salaire": "1",
+    "sexe": "H",
+    "statut": "fonctionnaire_etat"
+   }
+  },
+  "cle": "fonctionnaire_etat/seul",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 13858.738818243317,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "SR 18,478.32 € × taux 75.000% × 150/150, 2 caisses liquidées ensemble (pensions_civiles_1853 puis fonction_publique_etat)",
+      "montant": 13858.738818243317,
+      "regime": "fonction_publique_etat",
+      "type_calcul": "annuites"
+     }
+    ],
+    "taux_liquidation": 0.75,
+    "trimestres_requis": 150,
+    "trimestres_valides": 152
+   },
+   "annee_liquidation": 1985,
+   "coefficient_euros_constants": 2.126415625211265,
+   "mois_liquidation": 2,
+   "reversion": null
+  }
+ },
  "a64c29dcb9096230": {
   "cas": {
    "requete": {
@@ -16186,6 +17132,44 @@
    },
    "annee_liquidation": 2018,
    "coefficient_euros_constants": 1.1937887067178565,
+   "mois_liquidation": 2,
+   "reversion": null
+  }
+ },
+ "a687086c63fd85d6": {
+  "cas": {
+   "requete": {
+    "debut": "22",
+    "liquidation": "60",
+    "naissance": "1925-01-15",
+    "salaire": "1",
+    "sexe": "H",
+    "statut": "fonctionnaire_territorial_hospitalier"
+   }
+  },
+  "cle": "fonctionnaire_territorial_hospitalier/seul",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 12198.468507251491,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "SR 16,264.62 € × taux 75.000% × 150/150",
+      "montant": 12198.468507251491,
+      "regime": "cnracl",
+      "type_calcul": "annuites"
+     }
+    ],
+    "taux_liquidation": 0.75,
+    "trimestres_requis": 150,
+    "trimestres_valides": 152
+   },
+   "annee_liquidation": 1985,
+   "coefficient_euros_constants": 2.126415625211265,
    "mois_liquidation": 2,
    "reversion": null
   }
@@ -22691,6 +23675,69 @@
    "reversion": null
   }
  },
+ "e9a3d49d2f85aa79": {
+  "cas": {
+   "requete": {
+    "debut": "22",
+    "liquidation": "60",
+    "metier2_cumul": "oui",
+    "metier2_debut": "25",
+    "metier2_fin": "26",
+    "metier2_salaire": "0.3",
+    "metier2_statut": "salarie_prive_non_cadre",
+    "naissance": "1925-01-15",
+    "salaire": "1",
+    "sexe": "H",
+    "statut": "ouvrier_etat"
+   }
+  },
+  "cle": "ouvrier_etat/1950",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [
+     {
+      "a_charge": [],
+      "code": "minimum_contributif",
+      "detail": "porté au plancher, au prorata de la durée acquise",
+      "montant": 52.864360742788406,
+      "par_regime": [
+       [
+        "regime_general",
+        52.864360742788406
+       ]
+      ],
+      "par_regime_sans_anticipation": []
+     }
+    ],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 13974.194678909982,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "SR 18,478.32 € × taux 75.000% × 150/150",
+      "montant": 13858.738818243317,
+      "regime": "fspoeie",
+      "type_calcul": "annuites"
+     },
+     {
+      "detail": "SR 4,694.36 € × taux 50.000% × 4/150 = 62.59 €, porté au minimum contributif par + 52.86 €",
+      "montant": 115.45586066666667,
+      "regime": "regime_general",
+      "type_calcul": "annuites"
+     }
+    ],
+    "taux_liquidation": 0.75,
+    "trimestres_requis": 150,
+    "trimestres_valides": 152
+   },
+   "annee_liquidation": 1985,
+   "coefficient_euros_constants": 2.126415625211265,
+   "mois_liquidation": 2,
+   "reversion": null
+  }
+ },
  "eab14da16fcf393b": {
   "cas": {
    "requete": {
@@ -24013,6 +25060,61 @@
    "reversion": null
   }
  },
+ "f612e5705357bede": {
+  "cas": {
+   "requete": {
+    "debut": "22",
+    "liquidation": "60",
+    "metier2_cumul": "oui",
+    "metier2_debut": "45",
+    "metier2_fin": "50",
+    "metier2_salaire": "0.3",
+    "metier2_statut": "salarie_prive_non_cadre",
+    "naissance": "1925-01-15",
+    "salaire": "1",
+    "sexe": "H",
+    "statut": "fonctionnaire_etat"
+   }
+  },
+  "cle": "fonctionnaire_etat/1970",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 13967.82077838797,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "390.57 points × valeur de service 0.279287 €",
+      "montant": 109.08196014465354,
+      "regime": "arrco",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "aucun droit",
+      "montant": 0.0,
+      "regime": "arrco_tranche_2",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "SR 18,478.32 € × taux 75.000% × 150/150, 2 caisses liquidées ensemble (pensions_civiles_1853 puis fonction_publique_etat)",
+      "montant": 13858.738818243317,
+      "regime": "fonction_publique_etat",
+      "type_calcul": "annuites"
+     }
+    ],
+    "taux_liquidation": 0.75,
+    "trimestres_requis": 150,
+    "trimestres_valides": 152
+   },
+   "annee_liquidation": 1985,
+   "coefficient_euros_constants": 2.126415625211265,
+   "mois_liquidation": 2,
+   "reversion": null
+  }
+ },
  "f6bf593fb1e4f010": {
   "cas": {
    "requete": {
@@ -24197,6 +25299,49 @@
    "reversion": null
   }
  },
+ "f983dc240f2512cc": {
+  "cas": {
+   "requete": {
+    "debut": "22",
+    "liquidation": "60",
+    "metier2_cumul": "oui",
+    "metier2_debut": "26",
+    "metier2_fin": "27",
+    "metier2_salaire": "0.3",
+    "metier2_statut": "salarie_prive_non_cadre",
+    "naissance": "1925-01-15",
+    "salaire": "1",
+    "sexe": "H",
+    "statut": "fonctionnaire_etat"
+   }
+  },
+  "cle": "fonctionnaire_etat/1951",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 13858.738818243317,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "SR 18,478.32 € × taux 75.000% × 150/150, 2 caisses liquidées ensemble (pensions_civiles_1853 puis fonction_publique_etat)",
+      "montant": 13858.738818243317,
+      "regime": "fonction_publique_etat",
+      "type_calcul": "annuites"
+     }
+    ],
+    "taux_liquidation": 0.75,
+    "trimestres_requis": 150,
+    "trimestres_valides": 152
+   },
+   "annee_liquidation": 1985,
+   "coefficient_euros_constants": 2.126415625211265,
+   "mois_liquidation": 2,
+   "reversion": null
+  }
+ },
  "f9ce588051e14a98": {
   "cas": {
    "requete": {
@@ -24328,6 +25473,69 @@
    "annee_liquidation": 2018,
    "coefficient_euros_constants": 1.1937887067178565,
    "mois_liquidation": 1,
+   "reversion": null
+  }
+ },
+ "fbe15342cf388143": {
+  "cas": {
+   "requete": {
+    "debut": "22",
+    "liquidation": "60",
+    "metier2_cumul": "oui",
+    "metier2_debut": "25",
+    "metier2_fin": "26",
+    "metier2_salaire": "0.3",
+    "metier2_statut": "salarie_prive_non_cadre",
+    "naissance": "1925-01-15",
+    "salaire": "1",
+    "sexe": "H",
+    "statut": "fonctionnaire_etat"
+   }
+  },
+  "cle": "fonctionnaire_etat/1950",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [
+     {
+      "a_charge": [],
+      "code": "minimum_contributif",
+      "detail": "porté au plancher, au prorata de la durée acquise",
+      "montant": 52.864360742788406,
+      "par_regime": [
+       [
+        "regime_general",
+        52.864360742788406
+       ]
+      ],
+      "par_regime_sans_anticipation": []
+     }
+    ],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 13974.194678909982,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "SR 18,478.32 € × taux 75.000% × 150/150, 2 caisses liquidées ensemble (pensions_civiles_1853 puis fonction_publique_etat)",
+      "montant": 13858.738818243317,
+      "regime": "fonction_publique_etat",
+      "type_calcul": "annuites"
+     },
+     {
+      "detail": "SR 4,694.36 € × taux 50.000% × 4/150 = 62.59 €, porté au minimum contributif par + 52.86 €",
+      "montant": 115.45586066666667,
+      "regime": "regime_general",
+      "type_calcul": "annuites"
+     }
+    ],
+    "taux_liquidation": 0.75,
+    "trimestres_requis": 150,
+    "trimestres_valides": 152
+   },
+   "annee_liquidation": 1985,
+   "coefficient_euros_constants": 2.126415625211265,
+   "mois_liquidation": 2,
    "reversion": null
   }
  },

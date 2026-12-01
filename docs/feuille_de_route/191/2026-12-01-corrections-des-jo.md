@@ -7,10 +7,10 @@ texte et leur exemple. Chacune s'écrit par son test d'abord, dans une copie du
 dépôt à part, se relit à l'aveugle dans un contexte neuf et passe le contrôle
 Z3 ; une seule session les publie sur `main`, l'une après l'autre. Sont
 publiées : la fiche des élus locaux, les trois fiches des cultes
-d'Alsace-Moselle, et six des quinze corrections, les n° 1, 2, 4, 5, 6 et 10.
-Les sections de la fin disent, correction par correction, ce qui est publié. Le
+d'Alsace-Moselle, et neuf des quinze corrections, les n° 1 à 6 et 10 à 12. Les
+sections de la fin disent, correction par correction, ce qui est publié. Le
 rangement des renvois sans texte, arrêté le 24 novembre, reprend quand les
-quinze sont publiées. Treize décisions attendent le propriétaire : deux
+quinze sont publiées. Quatorze décisions attendent le propriétaire : trois
 paragraphes de la note les donnent.
 
 **La demande.** Le 1er décembre 2026, le propriétaire demande ce qui
@@ -169,9 +169,9 @@ civil jusqu'en juin 1998, que le modèle date au mois.
 régime général dès le 1er juillet 1974.** Le décret n° 75-109 du 24 février
 1975 (Journal officiel du 26 février 1975), article 8, récrit l'article 70-2 du
 décret de 1945 : sous quinze années d'assurance, « le minimum de base est
-réduit à autant de soixantièmes que l'assuré justifie de trimestres d'assurance
-» (p. 2261) ; son article 20 l'applique « aux avantages prenant effet
-postérieurement au 30 juin 1974 » (p. 2262). Le modèle n'ouvrait ces
+réduit à autant de soixantièmes que l'assuré justifie de trimestres
+d'assurance » (p. 2261) ; son article 20 l'applique « aux avantages prenant
+effet postérieurement au 30 juin 1974 » (p. 2262). Le modèle n'ouvrait ces
 soixantièmes qu'au 12 mai 1976, avec le décret n° 76-404, qui ne fait que
 renuméroter l'article. Exemple : né le 15 septembre 1910, quarante trimestres,
 pension du 1er octobre 1975 : 40/60 × 3 500 F = 2 333 F, soit 355,71 € par an,
@@ -225,14 +225,14 @@ retouche sans toucher aux 60 ans des maîtres ouvriers. Le modèle radiait tout
 non-officier à 57 ans, supposés. Il le radie à 60 ans quand il les atteint du
 14 juillet 1972 au 30 juin 2005 ; avant, les 57 ans supposés restent, et de
 2005 à 2011 les 57 ans des corps ordinaires. Saisi parti à 59 ans en 1990, il
-n'est plus radié en 1988 : 148 trimestres au lieu de 140. Trois témoins bougent
-: les non-officiers nés en 1925 (−3,18 %), 1935 (−1,55 %) et 1945 (+2,04 %).
-Celui de 1925, radié à 57 ans, comptait 144 trimestres de services et 12 de
-bonification du cinquième, 156 sur 150, au taux de 78 %, le maximum étant «
-porté à quarante annuités » par les bonifications (L. 14) ; radié à 60 ans,
-après 58, il perd la bonification : 156 trimestres ramenés à 150, au taux de 75
-%, sur un traitement plus haut. Restent l'avant-1972, l'annexe de 1976 à 2005,
-le statut de 2005, et la « plus haute » à trancher.
+n'est plus radié en 1988 : 148 trimestres au lieu de 140. Trois témoins
+bougent : les non-officiers nés en 1925 (−3,18 %), 1935 (−1,55 %) et 1945
+(+2,04 %). Celui de 1925, radié à 57 ans, comptait 144 trimestres de services
+et 12 de bonification du cinquième, 156 sur 150, au taux de 78 %, le maximum
+étant « porté à quarante annuités » par les bonifications (L. 14) ; radié à 60
+ans, après 58, il perd la bonification : 156 trimestres ramenés à 150, au taux
+de 75 %, sur un traitement plus haut. Restent l'avant-1972, l'annexe de 1976 à
+2005, le statut de 2005, et la « plus haute » à trancher.
 
 **Cinq décisions de plus, soumises au propriétaire le 1er décembre au soir.**
 Les corrections en ont fait naître cinq, chacune avec une recommandation dans
@@ -244,3 +244,66 @@ limite d'âge des militaires non officiers, celle de tous les corps ou celle des
 corps ordinaires (n° 5) ; calculer la bonification pour enfants sur le minimum
 entier ou sur le minimum réduit (n° 1) ; ouvrir, ou non, le chantier de la
 révision des pensions déjà liquidées, que l'Agirc pratiquait en 1955 (n° 4).
+
+**Correction n° 3, écrite le 1er décembre : au salaire annuel moyen de 1949,
+les trimestres d'après 60 ans complètent ceux d'avant.** Le décret n° 49-328 du
+7 mars 1949 récrit l'article 74 du décret de 1945 (Journal officiel du 12 mars
+1949, page 2558). Son § 6 prend les quarante trimestres d'avant soixante ans,
+complétés à défaut par les premiers d'après, ou les quarante d'avant l'entrée
+en jouissance, au mieux. De juillet 1948 à 1972, le modèle ne complétait pas ;
+il complète désormais, sauf les salariés agricoles, que le décret n° 51-727
+laisse choisir sans complément. Né en 1887, parti en 1955 : vingt-quatre
+trimestres à 100 000 F l'an avant soixante ans, puis seize à 225 000 F et seize
+à 45 000 F. Le texte donne 150 000 F ; le modèle en donnait 128 000 et en donne
+150 000. Sur l'exemple de la lecture, 145 714 F : il complète par années
+entières. Aucun des 935 cas témoins ne bouge. Six carrières simples sur 72
+perdent de 0,9 à 4,8 % : des salariés nés en 1890 et 1895, au-dessus du plafond
+d'assujettissement, sans trimestre de 1940 à 1946, qui n'ont donc pas leurs
+quarante trimestres avant soixante ans. Restent les décrets de 1951 et 1956,
+sans fac-similé.
+
+**Correction n° 11, écrite le 1er décembre : les taux de cotisation propres de
+Saint-Pierre-et-Miquelon.** La ligne 11 du tableau était fausse des deux côtés.
+L'arrêté du 12 septembre 1983 fixe bien 8,5 % à son article 6 (JO du 9 octobre
+1983, p. 3060), mais l'arrêté du 20 mars 1984 (JO du 30 mars 1984) le remplace
+par 9,5 % : « 5 p. 100 à la charge de l'employeur ; 4,50 p. 100 à la charge du
+salarié ». Suivent 10,5 % au 1er septembre 1989 (arrêté du 11 juillet 1989, lu
+dans son analyse), 11 % au 1er février 1996 et 11,5 % au 1er janvier 1998
+(arrêté du 29 janvier 1996), la table du décret n° 89-110, article 38-3, de
+2016 à 2025, puis les taux nationaux sous le plafond dès 2026 (loi n° 87-563,
+article 4). Le modèle prêtait à l'archipel la série du régime général. Un
+salarié payé 60 000 F en 1988 cotisait 8 880 F au modèle, à 14,8 % ; il en
+cotise 5 700 F, dont 2 700 F à sa charge. Seul le compte notionnel baisse : la
+pension, en annuités, ne bouge pas. Restent déclarés : les taux pris au 1er
+janvier, le plafond national jusqu'en 2015, le non-salarié et la majoration de
+cinq secteurs.
+
+**Correction n° 12, écrite le 1er décembre : l'activité accessoire de l'agent
+d'un régime spécial.** Le décret n° 50-1080 (JO du 2 septembre 1950, articles 3
+et 8) dispense de la cotisation vieillesse du régime général, depuis le 1er
+octobre 1950, l'agent d'une branche de l'article 61 du décret n° 46-1378 qui y
+exerce une activité accessoire, et ne lui ouvre rien. Le modèle ne la faisait
+partir qu'en 1981. Elle court désormais des années 1951 à 2014 ; 1950, dont
+neuf mois précèdent le décret, garde ses droits, approximation déclarée. Le
+militaire, que l'article 61 vise par la loi du 14 avril 1924, en est jusqu'en
+1985, par un paramètre de la fiche ; R. 711-1 ne le nomme plus ensuite. La
+pratique de la caisse n'est connue que pour le fonctionnaire. De 1981 à 1985,
+le décret n° 80-475 n'est lu qu'en résumé : version supposée. Exemple : un
+cheminot né le 15 janvier 1925, salarié du privé à côté de 1970 à 1974, passe
+de 13 439,28 € à 12 862,00 €, sans les 577,28 € du régime général.
+
+**Une décision de plus, le 1er décembre au soir.** La correction n° 8, l'IPACTE
+dès 1949, est prête et relue, mais retenue comme la n° 9 : elle rend exacte
+toute pension prise depuis 1968, alors que le moteur, qui compte chaque année
+au taux de 1968, sert trop aux pensions prises avant 1960 (né en 1897, entré en
+1949, parti le 1er janvier 1959 : 191 € par an avant, 215 € après, 136 € au
+texte). Le propriétaire dira s'il faut la publier en déclarant cet écart, ce
+que recommande la session qui l'a écrite.
+
+**Le contrôle Z3 du lot des n° 3, 11 et 12.** Il ne trouve aucun
+contre-exemple, mais une propriété y reste indécise au délai de 600 s :
+« partir plus tard en continuant de travailler ne baisse jamais la pension ».
+Sa formule, écrite en SMT-LIB, est identique à celle que Z3 prouve en 106 s sur
+le `main` d'avant le lot ; seul a changé ce que les autres propriétés posent
+avant elle dans le contexte du solveur. Rendre cette preuve moins fragile reste
+à faire.
