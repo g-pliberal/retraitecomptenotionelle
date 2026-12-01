@@ -13,10 +13,12 @@ import re
 import pytest
 
 from retraite_notionnelle import Parametres
-from retraite_notionnelle.config import PartCotisation
+from retraite_notionnelle.config import RACINE_DONNEES, PartCotisation
+from retraite_notionnelle.donnees.chargement import Fiabilite
+from retraite_notionnelle.donnees.regimes import CotisationsDesCultes
 
 import facade
-from facade import ConstructeurCompte, Simulateur, cultes
+from facade import ConstructeurCompte, Simulateur, commun, cultes
 from facade import releve as _releve
 
 FRANCS_PAR_EURO = 6.55957
@@ -163,6 +165,100 @@ def test_de_1979_a_1997_le_compte_porte_les_cotisations_des_arretes(simulateur):
         169 * (6 * 40.72 + 6 * 42.02) / FRANCS_PAR_EURO
         * (periode.taux_cotisation_retraite + periode.taux_cotisation_deplafonnee),
         rel=1e-6)
+
+
+# --- 1982 et 1979, lus aux fac-similés du Journal officiel -------------------
+#
+# L'index du Journal officiel ne donne que le titre de l'arrêté du 22 décembre
+# 1981, et de celui du 8 janvier 1980 la seule cotisation de l'assuré : le dépôt
+# estimait le reste. Les deux arrêtés sont lus à leurs fac-similés — Journal
+# officiel du 4 février 1982, p. 460 (JORFTEXT000000287249), et des 21 et
+# 22 janvier 1980, p. 341 (JORFTEXT000000839462).
+
+
+def test_le_maximum_de_1982_est_celui_de_l_arrete_du_22_decembre_1981(simulateur):
+    """« Pour l'année 1982, le montant annuel du maximum de pension mentionné
+    à l'article 39 du décret du 3 juillet 1979 susvisé est fixé à 12 750 F »
+    (arrêté du 22 décembre 1981, art. 1er). Le dépôt l'estimait à 12 151 F,
+    moyenne géométrique de 1981 et de 1983. Né en mars 1917, ministre du
+    culte parti à soixante-cinq ans le 1er avril 1982, premier jour d'un
+    trimestre civil : depuis ses vingt ans, plus de cent cinquante trimestres,
+    donc le maximum entier, 12 750 F par an ; depuis ses trente-cinq ans, cent
+    vingt trimestres, 10 200 F."""
+    maximum = simulateur.scenario_actuel.maximum_des_cultes
+    valeur, fiabilite = maximum.valeur(1982)
+    assert valeur == pytest.approx(12750 / FRANCS_PAR_EURO, abs=1e-6)
+    assert fiabilite == Fiabilite.HAUTE
+    # Les arrêtés qui l'encadrent ne bougent pas.
+    assert maximum.valeur(1981)[0] == pytest.approx(10360 / FRANCS_PAR_EURO, abs=1e-6)
+    assert maximum.valeur(1983)[0] == pytest.approx(14252 / FRANCS_PAR_EURO, abs=1e-6)
+    for debut, francs in ((20, 12750), (35, 10200)):
+        carriere = _carriere(simulateur, 1917, debut, 65, mois_naissance=3)
+        assert commun.date_d_effet(carriere) == "1982-04-01"
+        pension = _cavimac(simulateur.scenario_actuel.calculer(carriere))
+        assert pension.montant == pytest.approx(francs / FRANCS_PAR_EURO, abs=1e-5)
+
+
+def test_le_maximum_de_1982_vaut_du_1er_janvier_au_31_decembre(simulateur):
+    """L'arrêté fixe le maximum « pour l'année 1982 », et le modèle prend
+    celui de l'année de la date d'effet. La pension n'entre en jouissance
+    qu'« au premier jour du trimestre civil » (décret n° 79-607, article 44,
+    LEGIARTI000006766271) : les bornes sont donc celles de ce calendrier. La
+    veille : né en septembre 1916, parti le 1er octobre 1981, dernière entrée
+    de 1981, au maximum de 1981, 10 360 F (arrêté du 17 décembre 1980). Le
+    jour : né en décembre 1916, parti le 1er janvier 1982, 12 750 F. La
+    dernière entrée de 1982 : né en septembre 1917, parti le 1er octobre 1982,
+    12 750 F encore ; né en décembre 1917, parti le 1er janvier 1983, au
+    maximum de 1983, 14 252 F (arrêté du 12 janvier 1983)."""
+    for naissance, mois, effet, francs in (
+            (1916, 9, "1981-10-01", 10360), (1916, 12, "1982-01-01", 12750),
+            (1917, 9, "1982-10-01", 12750), (1917, 12, "1983-01-01", 14252)):
+        carriere = _carriere(simulateur, naissance, 20, 65, mois_naissance=mois)
+        assert commun.date_d_effet(carriere) == effet
+        pension = _cavimac(simulateur.scenario_actuel.calculer(carriere))
+        assert pension.montant == pytest.approx(francs / FRANCS_PAR_EURO, abs=1e-5)
+
+
+def test_les_cotisations_de_1979_et_de_1982_sont_celles_des_arretes(simulateur):
+    """Arrêté du 22 décembre 1981, art. 2 et 3 : « Pour l'année 1982, le
+    montant annuel de la cotisation forfaitaire à la charge des assurés prévue
+    à l'article 24 du décret du 3 juillet 1979 susvisé est fixé à 3 290 F »,
+    et celui « de la cotisation de solidarité à la charge des associations,
+    congrégations et collectivités religieuses [...] à 1 380 F ». Arrêté du
+    8 janvier 1980, art. 1er et 2 : pour l'année 1979, « 1 935 F » et
+    « 815 F ». Le dépôt estimait 3 135 F et 1 405 F en 1982, et 1 032 F de
+    solidarité en 1979. La règle de l'article 24 du décret recoupe les deux
+    arrêtés : la cotisation « qui serait due pour le compte d'un assuré du
+    régime général percevant un salaire lui permettant d'acquérir à
+    soixante-cinq ans, pour la durée maximum d'assurance, une pension égale à
+    la pension définie à l'article 39 » (LEGIARTI000006766248), soit 12,9 %,
+    le taux du régime général, de deux fois le maximum : 1 935 F tout juste
+    sur les 7 500 F de 1979, 3 289,50 F sur les 12 750 F de 1982."""
+    carriere = _carriere(simulateur, 1940, 20, 70)
+
+    def constructeur(part):
+        return ConstructeurCompte(
+            simulateur.macro, simulateur.catalogue, simulateur.affiliations,
+            simulateur.indexation, simulateur.parametres.avec(part_cotisation=part))
+
+    salariale = constructeur(PartCotisation.SALARIALE)
+    totale = constructeur(PartCotisation.TOTALE)
+    for annee, assure, solidarite in ((1979, 1935, 815), (1982, 3290, 1380)):
+        ligne = salariale.cotisation_annuelle(carriere, annee)
+        assert dict(ligne.par_regime)["cavimac"] == pytest.approx(
+            assure / FRANCS_PAR_EURO, abs=1e-5)
+        ligne = totale.cotisation_annuelle(carriere, annee)
+        assert dict(ligne.par_regime)["cavimac"] == pytest.approx(
+            (assure + solidarite) / FRANCS_PAR_EURO, abs=1e-5)
+        assert ligne.part_employeur == pytest.approx(solidarite / FRANCS_PAR_EURO, abs=1e-5)
+        # Lus au fac-similé, les deux montants ne sont plus des estimations.
+        assert CotisationsDesCultes(RACINE_DONNEES).montants(annee)[2] == Fiabilite.HAUTE
+    # L'article 24, sur les deux tables : au franc près.
+    maximum = simulateur.scenario_actuel.maximum_des_cultes
+    for annee in (1979, 1982):
+        assure = CotisationsDesCultes(RACINE_DONNEES).montants(annee)[0]
+        assert assure == pytest.approx(
+            0.129 * 2 * maximum.valeur(annee)[0], abs=0.51 / FRANCS_PAR_EURO)
 
 
 def test_avant_1998_la_pension_est_le_maximum_au_prorata_a_soixante_cinq_ans(simulateur):

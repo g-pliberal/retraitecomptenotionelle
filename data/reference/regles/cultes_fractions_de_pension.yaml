@@ -423,13 +423,26 @@ approximations:
   effet: non mesuré
 - version: [regime_forfaitaire, alignement_de_1998, decret_de_2006, decret_de_2010]
   ecart: >-
-    Le maximum de 1982 est la moyenne géométrique de ceux qui l'encadrent, l'arrêté
-    n'étant pas dans l'index ; celui de 1998 à 2025 est revalorisé sans
-    l'arrondi de la caisse, à deux centimes par mois près en 2026. Le modèle prend le
-    maximum et le minimum contributif de l'année de la date d'effet.
+    Le maximum de 1998 à 2025 est revalorisé sans l'arrondi de la caisse, à deux
+    centimes par mois près en 2026. Le modèle prend le maximum et le minimum
+    contributif de l'année de la date d'effet.
   effet: non mesuré
+- version: [regime_forfaitaire, alignement_de_1998]
+  ecart: >-
+    L'ENTRÉE EN JOUISSANCE. Jusqu'au 20 juin 1998, elle « est fixée au premier jour du
+    trimestre civil qui suit cette demande sans pouvoir être antérieure au
+    soixante-cinquième anniversaire de l'intéressé » (décret n° 79-607, article 44,
+    LEGIARTI000006766271, puis D. 721-13, LEGIARTI000006738464) ; depuis le 21 juin 1998,
+    « au premier jour du mois civil » (D. 721-13, LEGIARTI000006738465). Le modèle la
+    date au premier jour du mois qui suit l'âge, à toutes les dates : un ou deux mois
+    trop tôt, avant cette date, à qui n'est pas né en mars, juin, septembre ou décembre,
+    et au maximum de l'année d'avant à qui a soixante-cinq ans en octobre ou en novembre.
+  effet: >-
+    le ministre du culte né le 15 novembre 1916, cent cinquante trimestres : le modèle le
+    sert le 1er décembre 1981, au maximum de 1981, 10 360 F par an ; le texte, le
+    1er janvier 1982, à celui de 1982, 12 750 F
 sources:
-  lu_le: 2026-11-12
+  lu_le: 2026-12-01
   prochaine_relecture: 2027-10-01
   lectures:
   - type: legifrance
@@ -458,6 +471,23 @@ sources:
       17 décembre 1980, les deux cotisations de 1981 (2 672 F et 1 428 F), par leur
       titre dans l'index JORF du dépôt
     date: 2026-10-14
+  - type: jorf
+    reference: >-
+      l'arrêté du 22 décembre 1981 (JORFTEXT000000287249), au fac-similé du Journal
+      officiel du 4 février 1982, p. 460 : pour 1982, maximum de pension de 12 750 F
+      (art. 1er), cotisation forfaitaire des assurés de 3 290 F (art. 2), cotisation de
+      solidarité de 1 380 F (art. 3) ; l'arrêté du 8 janvier 1980 (JORFTEXT000000839462),
+      au fac-similé du Journal officiel des 21 et 22 janvier 1980, p. 341 : pour 1979,
+      cotisation des assurés de 1 935 F (art. 1er) et de solidarité de 815 F (art. 2)
+    date: 2026-12-01
+  - type: legifrance
+    reference: >-
+      décret n° 79-607 du 3 juillet 1979, articles 24 (LEGIARTI000006766248) et 44
+      (LEGIARTI000006766271), en vigueur du 1er janvier 1979 au 20 décembre 1985 ;
+      D. 721-13 CSS, rédactions du 21 décembre 1985 (LEGIARTI000006738464) et du 21 juin
+      1998 (LEGIARTI000006738465), dans l'index LEGI du dépôt : l'entrée en jouissance au
+      trimestre civil, puis au mois civil
+    date: 2026-12-01
   - type: autre
     reference: >-
       CAVIMAC, « Demander ma retraite de base » : trois fractions ; « Le montant mensuel du
@@ -512,13 +542,10 @@ sources:
     date: 2008-01-16
   a_relire:
   - >-
-    L'arrêté du 22 décembre 1981, maximum de pension et cotisations de 1982, à lire sur le
-    fac-similé du Journal officiel, et celui du 8 janvier 1980, la cotisation de
-    solidarité de 1979 ; une circulaire de la CAVIMAC sur le décret n° 2006-1325, la
-    notification d'un ministre du culte parti entre soixante-cinq ans et l'âge de sa
-    génération, ou une réponse écrite de la caisse, qui diraient l'âge du taux plein de
-    la fraction d'avant 1998 ; la caisse sur l'écrêtement des majorations et le partage de
-    leurs prorata.
+    Une circulaire de la CAVIMAC sur le décret n° 2006-1325, la notification d'un
+    ministre du culte parti entre soixante-cinq ans et l'âge de sa génération, ou une
+    réponse écrite de la caisse, qui diraient l'âge du taux plein de la fraction d'avant
+    1998 ; la caisse sur l'écrêtement des majorations et le partage de leurs prorata.
 code:
   interrupteurs:
     fractions_des_cultes: true
