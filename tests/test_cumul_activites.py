@@ -354,8 +354,8 @@ def test_depuis_octobre_1950_l_activite_accessoire_n_ouvre_rien_au_regime_genera
 def test_l_annee_1950_garde_ses_droits_au_regime_general(accessoires_anciens, statut):
     """La dispense court du 1er octobre 1950 : l'année 1950, dont neuf mois
     précèdent le décret, garde ses quatre trimestres au régime général
-    (0,3 fois le salaire moyen dépasse les 600 heures de SMIC de quatre
-    trimestres)."""
+    (0,3 fois le salaire moyen suffit, au seuil que le modèle applique,
+    à valider les quatre trimestres de l'année)."""
     detail = _pensions(accessoires_anciens[f"{statut}/1950"])["regime_general"]["detail"]
     assert "× 4/" in detail
 

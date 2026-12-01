@@ -94,7 +94,9 @@ export const STATUTS_DU_RETABLISSEMENT = ["contractuel_public", "salarie_prive_n
  * Leur agent qui exerce en plus une activité relevant du régime général n'y
  * cotise pas, « n'[a] droit qu'aux prestations prévues par le régime auquel
  * [il est] affilié[] au titre de [son] activité principale » (D. 171-2 et
- * D. 171-4, rédactions du 21 décembre 1985 au 18 juillet 2015). Voir
+ * D. 171-4, rédactions du 21 décembre 1985 au 18 juillet 2015). De 1951 à
+ * 1985, les branches sont celles de l'article 61 du décret n° 46-1378
+ * (LEGIARTI000006761348), le militaire compris (`militaireDeLaDispense`). Voir
  * `REGIMES_DES_ORGANISATIONS_SPECIALES` dans le Python.
  */
 export const REGIMES_DES_ORGANISATIONS_SPECIALES = new Set([
