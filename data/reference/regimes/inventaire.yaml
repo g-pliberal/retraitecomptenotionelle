@@ -2433,36 +2433,89 @@ inventaire:
     population: >-
       Agents statutaires de la Caisse autonome nationale de la sécurité sociale dans
       les mines
-    creation: null
+    creation: 1947
     fermeture: 2005
     extinction: null
     succede_a: []
     integre_dans: null
     gestionnaire: caisse_des_depots
-    couverture: a_modeliser
-    statuts: []
+    couverture: partiel
+    statuts: [agent_statutaire_canssm]
     textes:
+    - {reference: "statut de la Caisse autonome nationale de la sécurité sociale dans\
+        \ les mines, titre II, approuvé par lettre du ministre du 21 septembre 1993,\
+        \ annexé à l'arrêté du 13 novembre 2009 portant transposition à la Caisse des\
+        \ dépôts et consignations du titre II du statut (JO du 26 novembre 2009) : articles\
+        \ 21 (statut par référence directe à celui des fonctionnaires de l'État), 34\
+        \ (indices et traitements des fonctionnaires des administrations centrales),\
+        \ 35 (primes), 36 (indemnités non soumises à retenue), 40 (régime de retraite)\
+        \ et 42 (contractuels)", id: JORFARTI000021334678}
+    - {reference: "arrêté du 13 novembre 2009, articles 1er à 3 : le personnel transféré\
+        \ qui n'a pas opté pour la convention collective « continue d'être régi par\
+        \ le statut annexé »", id: JORFTEXT000021334669}
+    - {reference: "décret n° 46-2769 du 27 novembre 1946, article 79 (« Les conditions\
+        \ de travail du personnel de la caisse autonome nationale [...] sont fixées\
+        \ par le statut de l'organisme »), rédaction du 1er janvier 1993", id: LEGIARTI000006764858}
+    - {reference: "décret n° 91-613 du 28 juin 1991, article 14, II, rédaction d'origine\
+        \ : cotisation vieillesse de l'agent fixée à 7,85 p. 100", id: LEGIARTI000006775986}
+    - {reference: "même décret, article 14, rédaction en vigueur depuis le 1er juin\
+        \ 1996, où ne reste que le II : 7,85 %", id: LEGIARTI000006775989}
+    - {reference: 'même décret, article 19 : effet au 1er juillet 1991', id: LEGIARTI000006776007}
+    - {reference: "ordonnance n° 2005-389 du 28 avril 2005, article 1er : transfert\
+        \ des contrats de travail à la Caisse des dépôts au 1er mai 2005", id: JORFARTI000001095746}
+    - {reference: "même ordonnance, article 2 : maintien des droits du statut et des\
+        \ régimes ; option irrévocable pour la convention collective, les droits acquis\
+        \ avant elle restant régis par le statut « en vigueur à la date du transfert\
+        \ »", id: JORFARTI000001525907}
+    - {reference: "même ordonnance, article 4 : fin des recrutements sous le statut\
+        \ au 1er mai 2005", id: JORFARTI000001480595}
+    - {reference: "même ordonnance, article 5 : droits à pension acquis des anciens\
+        \ agents et de leurs conjoints survivants", id: JORFARTI000002063129}
+    - {reference: "loi n° 2009-526 du 12 mai 2009, article 138, I, 1° : ratification\
+        \ de l'ordonnance", id: JORFARTI000020604987}
+    - {reference: "décret n° 46-2769, article 104, I, 2°, rédaction du 31 décembre 2007\
+        \ : cotisations des agents transférés et de l'employeur « conformément aux taux\
+        \ fixés par l'article R. 81 du code des pensions civiles et militaires de retraite\
+        \ », jusqu'au 25 septembre 2009", id: LEGIARTI000017870545}
+    - {reference: "décret n° 2006-1590 du 12 décembre 2006, article 1er, XI : insertion\
+        \ de ce 2° au 14 décembre 2006, après que le Conseil d'État a annulé en partie\
+        \ le décret n° 2004-1172 qui l'avait écrit (décision n° 276075 du 6 septembre\
+        \ 2006)", id: JORFARTI000001857172}
+    - {reference: "décret n° 46-2769, article 99, I, 11°, rédaction en vigueur : cotisations\
+        \ des agents transférés et de l'employeur « conformément aux taux fixés, au\
+        \ titre de l'année 2008, en vertu de l'article R. 81 du code des pensions civiles\
+        \ et militaires de retraite »", id: LEGIARTI000031137464}
+    - {reference: "décret n° 2009-1147 du 23 septembre 2009, article 1er : passage de\
+        \ ces cotisations à la branche vieillesse et invalidité, section comptable des\
+        \ pensions des anciens agents (article 113 bis)", id: JORFARTI000021068526}
+    - {reference: "code de la sécurité sociale, D. 173-1 : coordination du régime général\
+        \ et des régimes spéciaux de R. 711-1 ou de R. 711-24", id: LEGIARTI000006735518}
+    - {reference: "même code, D. 173-2 : les périodes du régime spécial comptent comme\
+        \ au régime général, au salaire limité au plafond", id: LEGIARTI000006735519}
+    - {reference: "même code, D. 173-3 : liquidation par la dernière caisse du régime\
+        \ général, chaque régime à la charge de ses seules périodes", id: LEGIARTI000006735520}
     - {reference: "décret n° 84-104 du 9 février 1984, article 2 (« Caisse autonome\
         \ nationale de la sécurité sociale dans les mines (pour son personnel) », contributrice\
         \ au fonds spécial d'allocation vieillesse, comme en 1990 et 1993)", id: LEGIARTI000006766410}
-    - {reference: "décret n° 91-613 du 28 juin 1991, article 14 (régime spécial de sécurité\
-        \ sociale du personnel de la CANSSM ; II : cotisation vieillesse de 7,85 % à\
-        \ la charge de l'agent, seul alinéa en vigueur depuis 1996)", id: LEGIARTI000006775989}
-    - {reference: "ordonnance n° 2005-389 du 28 avril 2005 relative au transfert d'une\
-        \ partie du personnel de la CANSSM à la Caisse des dépôts, article 2 (maintien\
-        \ des régimes ; droits acquis régis par le statut en cas d'option)", id: JORFARTI000001525907}
-    - {reference: "même ordonnance, article 4 (fin des recrutements sous le statut de\
-        \ l'article 79 du décret n° 46-2769 au 1er mai 2005)", id: JORFARTI000001480595}
-    - {reference: "Caisse des dépôts, page « Retraite des statutaires » (gestion du\
-        \ régime de retraite du personnel sous statut CANSSM transférée en janvier 2009\
-        \ ; décret du 19 juin 2006 sur le droit à l'information), hors JORF", id: null}
+    - {reference: "Caisse des dépôts, rapports d'activité « Retraite des statutaires\
+        \ » 2019, 2020 et 2021 : régime « établi par référence au Code des pensions\
+        \ civiles et militaires », dont la législation s'applique aux agents « ayant\
+        \ accompli plus de 15 ans de services au sein de la CANSSM », et prestations\
+        \ « de type régime général » pour le « personnel ne remplissant pas la clause\
+        \ de stage » ; page « Retraite des statutaires », hors JORF", id: null}
     manque: >-
-      Aucun statut ne porte l'agent statutaire de la caisse, et le règlement de son
-      régime de retraite — âge, durée, calcul, taux de la cotisation employeur — n'est
-      publié ni au Journal officiel ni sur le site de la Caisse des dépôts, qui n'en
-      donne que les rapports d'activité : il faudrait lire le statut du personnel pris
-      sur l'article 79 du décret n° 46-2769 et ses avenants, ou les rapports annuels
-      du régime.
+      Le statut n'est publié que dans la rédaction que l'arrêté du 13 novembre 2009
+      transpose à la Caisse des dépôts : ses rédactions d'avant le 21 septembre 1993
+      ne sont pas lues, ni le taux de la retenue de l'agent d'avant le 1er juillet 1991,
+      que la fiche suppose égal à celui de l'État. Le statut renvoie au code des pensions
+      sans date : la fiche lit ce renvoi au jour de la pension, comme la Caisse des
+      dépôts écrit appliquer « la législation » du code et revalorise comme l'État,
+      sans que la caisse publie l'âge et la durée qu'elle oppose. Le modèle ne saisit
+      ni l'option pour la convention collective de la Caisse des dépôts, ni le statut
+      de l'agent contractuel de la caisse ; la complémentaire « du type IRCANTEC » est
+      servie par l'Ircantec, faute de son règlement. La contribution de l'employeur
+      n'a pas de taux avant 2007 : la caisse inscrivait les pensions à son budget de
+      gestion administrative.
 
   - code: ports_autonomes_titulaires
     nom: >-

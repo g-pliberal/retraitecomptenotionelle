@@ -56,6 +56,41 @@
 #   RATP, 2007-2025        arrêtés annuels pris pour l'article 2 du décret
 #                          n° 2005-1637 du 26 décembre 2005, lus dans l'index
 #                          DILA des bases LEGI et JORF. `certifiee`.
+#   CANSSM, 2007-2026      personnel statutaire de la Caisse autonome nationale
+#                          de la sécurité sociale dans les mines, transféré à la
+#                          Caisse des dépôts le 1er mai 2005. L'employeur verse
+#                          la cotisation « conformément aux taux fixés par
+#                          l'article R. 81 du code des pensions civiles et
+#                          militaires de retraite » (décret n° 46-2769,
+#                          article 104, I, 2°, inséré au 14 décembre 2006 par le
+#                          décret n° 2006-1590, LEGIARTI000017870545), puis
+#                          « conformément aux taux fixés, au titre de l'année
+#                          2008, en vertu de l'article R. 81 » (article 99, I,
+#                          11°, depuis le 26 septembre 2009, décret n° 2009-1147,
+#                          LEGIARTI000031137464). R. 81 : 33 % depuis le
+#                          1er janvier 1992 (décret n° 92-265, article 3), 39,5 %
+#                          au 16 mars 2007 (décret n° 2007-343, article 2), 50 %
+#                          au 1er janvier 2008 (décret n° 2007-1742, articles 2
+#                          et 5), 60,14 % au 1er janvier 2009 (décret
+#                          n° 2008-1534, article 2, II). Au 1er janvier : 33 % en
+#                          2007, 50 % en 2008, 60,14 % en 2009 — le taux figé ne
+#                          vaut que du 26 septembre —, 50 % depuis 2010. Rien
+#                          avant 2007 : le Conseil d'État a annulé le 2° que le
+#                          décret n° 2004-1172 avait écrit au 1er janvier 2005
+#                          (décision n° 276075 du 6 septembre 2006), et la caisse
+#                          inscrivait jusque-là les pensions « au budget de
+#                          gestion administrative » (statut, article 40), sans
+#                          taux, comme l'État avant 1995 et la RATP avant 2007.
+#                          Lus dans l'index DILA du dépôt : `haute`, faute de
+#                          récupérateur qui les certifie. Recoupement : la
+#                          section des statutaires encaisse 1 868 288 € en 2019
+#                          et 1 683 689 € en 2021 de « prélèvements obligatoires
+#                          sur la rémunération des actifs », pour 101 à 106 puis
+#                          72 à 90 cotisants (rapports d'activité de la Caisse
+#                          des dépôts) : 18 000 à 21 000 € par cotisant, soit
+#                          57,85 % d'un traitement de 31 000 à 36 000 €. La seule
+#                          retenue de 7,85 % supposerait 230 000 à 265 000 € de
+#                          traitement.
 #   IEG, 2005-2020         arrêtés annuels pris pour l'article 3 du décret
 #                          n° 2005-278 du 24 mars 2005, qui approuvent la
 #                          délibération de la caisse. `certifiee`.
@@ -554,3 +589,23 @@ annee,regime,taux,nature,fiabilite
 2026,opera_de_paris,0.095600,appelee,certifiee
 2027,cnracl,0.406500,appelee,certifiee
 2028,cnracl,0.436500,appelee,certifiee
+2007,canssm_personnel,0.330000,appelee,haute
+2008,canssm_personnel,0.500000,appelee,haute
+2009,canssm_personnel,0.601400,appelee,haute
+2010,canssm_personnel,0.500000,appelee,haute
+2011,canssm_personnel,0.500000,appelee,haute
+2012,canssm_personnel,0.500000,appelee,haute
+2013,canssm_personnel,0.500000,appelee,haute
+2014,canssm_personnel,0.500000,appelee,haute
+2015,canssm_personnel,0.500000,appelee,haute
+2016,canssm_personnel,0.500000,appelee,haute
+2017,canssm_personnel,0.500000,appelee,haute
+2018,canssm_personnel,0.500000,appelee,haute
+2019,canssm_personnel,0.500000,appelee,haute
+2020,canssm_personnel,0.500000,appelee,haute
+2021,canssm_personnel,0.500000,appelee,haute
+2022,canssm_personnel,0.500000,appelee,haute
+2023,canssm_personnel,0.500000,appelee,haute
+2024,canssm_personnel,0.500000,appelee,haute
+2025,canssm_personnel,0.500000,appelee,haute
+2026,canssm_personnel,0.500000,appelee,haute

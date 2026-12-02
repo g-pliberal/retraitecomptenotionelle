@@ -1062,6 +1062,34 @@ affiliations:
       recruté d'octobre 2010 : elle est au mois, maintenant que la carrière
       date l'entrée.
 
+  agent_statutaire_canssm:
+    libelle: Agent statutaire de la CANSSM (caisse de sécurité sociale des mines)
+    famille: special
+    releve_par: contractuel_public
+    periodes:
+      - {debut: 1947, fin: null, regimes: [canssm_personnel], entres_avant: 2005-05}
+      - {debut: 2005, fin: null, regimes: [regime_general, ircantec], entres_depuis: 2005-05}
+    note: >-
+      Régime fermé aux agents recrutés depuis le 1er mai 2005 : « A compter
+      du 1er mai 2005, la Caisse autonome nationale de la sécurité sociale
+      dans les mines cesse de recruter dans le cadre du statut mentionné à
+      l'article 79 du décret n° 46-2769 du 27 novembre 1946 » (ordonnance
+      n° 2005-389, article 4, JORFARTI000001480595). Ses agents, transférés à
+      la Caisse des dépôts le 1er mai 2005, « demeurent affiliés aux régimes
+      d'assurance [...] vieillesse dont ils relevaient » (article 2). Le
+      contractuel de la caisse relève du régime général « et soit à un
+      régime complémentaire de retraite de type IRCANTEC, géré directement
+      par la caisse autonome nationale, soit à des régimes complémentaires de
+      retraite et de prévoyance extérieurs » (statut, article 42) : la
+      période d'après la fermeture le route au régime général et à
+      l'Ircantec. Aucun RAFP : l'agent est un salarié sous statut, non un
+      fonctionnaire (loi n° 2003-775, article 76). EN DEÇÀ DE QUINZE ANS DE
+      SERVICES à la liquidation, les années vont au régime général et à
+      l'Ircantec (`droit_a_pension_canssm_personnel`, et la ligne de
+      `services_ouvrant_pension.csv`). L'agent qui a opté pour la convention
+      collective de la Caisse des dépôts (arrêté du 29 avril 2005) quitte le
+      statut à l'option : la carrière le dit en changeant de statut.
+
   clerc_de_notaire:
     libelle: Clerc ou employé de notaire
     famille: special

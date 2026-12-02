@@ -1,41 +1,351 @@
+# Fiche préparée le 24 novembre 2026 hors du dépôt (dossier du projet
+# architecture/canssm-personnel/), intégrée le 2 décembre 2026 avec le statut
+# `agent_statutaire_canssm` (legislation/affiliations.yaml), la durée de quinze
+# ans (legislation/services_ouvrant_pension.csv), la contribution de l'employeur
+# (legislation/contribution_employeur_public.csv) et la coordination en deçà de
+# quinze ans (`retablir`, moteur/js/droit/coordonner.js).
+# [LU] : lu au Journal officiel ou dans la base LEGI, par l'index DILA du dépôt
+# à jour au 23 novembre 2026, ou dans un rapport d'activité de la Caisse des
+# dépôts ; le texte exact est dans le dossier du projet
+# (architecture/canssm-personnel/textes/extraits.md).
+# [PAR RENVOI] : le statut renvoie au code des pensions civiles et militaires de
+# retraite ; la valeur est celle que la fiche `fonction_publique_etat` porte,
+# au jour près, et la ligne en reprend les bornes.
+# [HYPOTHÈSE] : non lu, à confirmer (note 191/2026-12-02-canssm-personnel-integre.md).
 code: canssm_personnel
+rang: 615          # entre les mines (610) et la Cavimac (620)
 nom: >-
-  Régime de retraite du personnel statutaire de la Caisse autonome nationale de la sécurité sociale dans les mines
+  Régime de retraite du personnel statutaire de la Caisse autonome nationale
+  de la sécurité sociale dans les mines
 famille: special
-population: >-
-  Agents de la Caisse autonome nationale de la sécurité sociale dans les
-  mines recrutés sous le statut de l'article 79 du décret n° 46-2769 :
-  régime spécial de sécurité sociale propre, dont le décret n° 91-613
-  (article 14) fixait les taux maladie jusqu'en 1996 et fixe la
-  cotisation vieillesse de l'agent, 7,85 % depuis 1991. La caisse cesse de recruter
-  sous ce statut au 1er mai 2005 (ordonnance n° 2005-389, article 4) ;
-  les agents transférés alors à la Caisse des dépôts gardent leur régime,
-  ou n'y gardent que leurs droits acquis s'ils optent pour la convention
-  collective de la Caisse des dépôts, qui gère le régime depuis janvier
-  2009 sous le nom de « retraite des statutaires ».
-creation: null
-fermeture: 2005
+# Intégré : la pension du statut est unique, sans complémentaire. Ni Ircantec,
+# que seul l'agent à moins de quinze ans de services reçoit, « du type
+# IRCANTEC », de la caisse elle-même ; ni RAFP, que l'article 76 de la loi
+# n° 2003-775 réserve aux fonctionnaires civils, aux magistrats et aux
+# militaires : l'agent de la caisse est un salarié sous statut (« les contrats
+# de travail des salariés de la Caisse autonome nationale de la sécurité
+# sociale dans les mines sont transférés collectivement à la Caisse des dépôts
+# et consignations », ordonnance n° 2005-389, article 1er).
+etage: integre
+source_id: legifrance_textes
+fiabilite: moyenne
+creation: 1947     # [HYPOTHÈSE] l'entrée en vigueur du décret n° 46-2769 (1er janvier 1947 dans la base LEGI) ; le statut dit le régime pris « conformément au décret du 28 octobre 1935 », donc plus ancien
+fermeture: 2005    # [LU] « A compter du 1er mai 2005, la Caisse autonome nationale de la sécurité sociale dans les mines cesse de recruter dans le cadre du statut » (ordonnance n° 2005-389, article 4)
 extinction: null
 succede_a: []
 integre_dans: null
+population: >-
+  Agents statutaires de la Caisse autonome nationale de la sécurité sociale
+  dans les mines, recrutés sous le statut de l'article 79 du décret
+  n° 46-2769 jusqu'au 30 avril 2005, transférés le 1er mai 2005 à la Caisse
+  des dépôts, qui gère leur régime depuis le 1er janvier 2009 sous le nom de
+  « retraite des statutaires » : 101 cotisants au 31 décembre 2019, 90 en
+  2020, 72 en 2021 ; 567 pensions en paiement fin 2019 (7,58 millions
+  d'euros versés dans l'année), 598 fin 2020, 568 fin 2021 (rapports
+  d'activité de la Caisse des dépôts).
+hors_repartition: false
 inventaire:
   section: speciaux
   rang: 230
   gestionnaire: caisse_des_depots
   nom: Régime de retraite du personnel statutaire de la CANSSM (« retraite des statutaires »)
   population: Agents statutaires de la Caisse autonome nationale de la sécurité sociale dans les mines
-  couverture: a_modeliser
-  statuts: []
+  couverture: partiel
+  statuts: [agent_statutaire_canssm]
   textes:
+    - {reference: "statut de la Caisse autonome nationale de la sécurité sociale dans les mines, titre II, approuvé par lettre du ministre du 21 septembre 1993, annexé à l'arrêté du 13 novembre 2009 portant transposition à la Caisse des dépôts et consignations du titre II du statut (JO du 26 novembre 2009) : articles 21 (statut par référence directe à celui des fonctionnaires de l'État), 34 (indices et traitements des fonctionnaires des administrations centrales), 35 (primes), 36 (indemnités non soumises à retenue), 40 (régime de retraite) et 42 (contractuels)", id: JORFARTI000021334678}
+    - {reference: "arrêté du 13 novembre 2009, articles 1er à 3 : le personnel transféré qui n'a pas opté pour la convention collective « continue d'être régi par le statut annexé »", id: JORFTEXT000021334669}
+    - {reference: "décret n° 46-2769 du 27 novembre 1946, article 79 (« Les conditions de travail du personnel de la caisse autonome nationale [...] sont fixées par le statut de l'organisme »), rédaction du 1er janvier 1993", id: LEGIARTI000006764858}
+    - {reference: "décret n° 91-613 du 28 juin 1991, article 14, II, rédaction d'origine : cotisation vieillesse de l'agent fixée à 7,85 p. 100", id: LEGIARTI000006775986}
+    - {reference: "même décret, article 14, rédaction en vigueur depuis le 1er juin 1996, où ne reste que le II : 7,85 %", id: LEGIARTI000006775989}
+    - {reference: "même décret, article 19 : effet au 1er juillet 1991", id: LEGIARTI000006776007}
+    - {reference: "ordonnance n° 2005-389 du 28 avril 2005, article 1er : transfert des contrats de travail à la Caisse des dépôts au 1er mai 2005", id: JORFARTI000001095746}
+    - {reference: "même ordonnance, article 2 : maintien des droits du statut et des régimes ; option irrévocable pour la convention collective, les droits acquis avant elle restant régis par le statut « en vigueur à la date du transfert »", id: JORFARTI000001525907}
+    - {reference: "même ordonnance, article 4 : fin des recrutements sous le statut au 1er mai 2005", id: JORFARTI000001480595}
+    - {reference: "même ordonnance, article 5 : droits à pension acquis des anciens agents et de leurs conjoints survivants", id: JORFARTI000002063129}
+    - {reference: "loi n° 2009-526 du 12 mai 2009, article 138, I, 1° : ratification de l'ordonnance", id: JORFARTI000020604987}
+    - {reference: "décret n° 46-2769, article 104, I, 2°, rédaction du 31 décembre 2007 : cotisations des agents transférés et de l'employeur « conformément aux taux fixés par l'article R. 81 du code des pensions civiles et militaires de retraite », jusqu'au 25 septembre 2009", id: LEGIARTI000017870545}
+    - {reference: "décret n° 2006-1590 du 12 décembre 2006, article 1er, XI : insertion de ce 2° au 14 décembre 2006, après que le Conseil d'État a annulé en partie le décret n° 2004-1172 qui l'avait écrit (décision n° 276075 du 6 septembre 2006)", id: JORFARTI000001857172}
+    - {reference: "décret n° 46-2769, article 99, I, 11°, rédaction en vigueur : cotisations des agents transférés et de l'employeur « conformément aux taux fixés, au titre de l'année 2008, en vertu de l'article R. 81 du code des pensions civiles et militaires de retraite »", id: LEGIARTI000031137464}
+    - {reference: "décret n° 2009-1147 du 23 septembre 2009, article 1er : passage de ces cotisations à la branche vieillesse et invalidité, section comptable des pensions des anciens agents (article 113 bis)", id: JORFARTI000021068526}
+    - {reference: "code de la sécurité sociale, D. 173-1 : coordination du régime général et des régimes spéciaux de R. 711-1 ou de R. 711-24", id: LEGIARTI000006735518}
+    - {reference: "même code, D. 173-2 : les périodes du régime spécial comptent comme au régime général, au salaire limité au plafond", id: LEGIARTI000006735519}
+    - {reference: "même code, D. 173-3 : liquidation par la dernière caisse du régime général, chaque régime à la charge de ses seules périodes", id: LEGIARTI000006735520}
     - {reference: "décret n° 84-104 du 9 février 1984, article 2 (« Caisse autonome nationale de la sécurité sociale dans les mines (pour son personnel) », contributrice au fonds spécial d'allocation vieillesse, comme en 1990 et 1993)", id: LEGIARTI000006766410}
-    - {reference: "décret n° 91-613 du 28 juin 1991, article 14 (régime spécial de sécurité sociale du personnel de la CANSSM ; II : cotisation vieillesse de 7,85 % à la charge de l'agent, seul alinéa en vigueur depuis 1996)", id: LEGIARTI000006775989}
-    - {reference: "ordonnance n° 2005-389 du 28 avril 2005 relative au transfert d'une partie du personnel de la CANSSM à la Caisse des dépôts, article 2 (maintien des régimes ; droits acquis régis par le statut en cas d'option)", id: JORFARTI000001525907}
-    - {reference: "même ordonnance, article 4 (fin des recrutements sous le statut de l'article 79 du décret n° 46-2769 au 1er mai 2005)", id: JORFARTI000001480595}
-    - {reference: "Caisse des dépôts, page « Retraite des statutaires » (gestion du régime de retraite du personnel sous statut CANSSM transférée en janvier 2009 ; décret du 19 juin 2006 sur le droit à l'information), hors JORF", id: null}
+    - {reference: "Caisse des dépôts, rapports d'activité « Retraite des statutaires » 2019, 2020 et 2021 : régime « établi par référence au Code des pensions civiles et militaires », dont la législation s'applique aux agents « ayant accompli plus de 15 ans de services au sein de la CANSSM », et prestations « de type régime général » pour le « personnel ne remplissant pas la clause de stage » ; page « Retraite des statutaires », hors JORF", id: null}
   manque: >-
-    Aucun statut ne porte l'agent statutaire de la caisse, et le règlement
-    de son régime de retraite — âge, durée, calcul, taux de la cotisation
-    employeur — n'est publié ni au Journal officiel ni sur le site de la
-    Caisse des dépôts, qui n'en donne que les rapports d'activité : il
-    faudrait lire le statut du personnel pris sur l'article 79 du décret
-    n° 46-2769 et ses avenants, ou les rapports annuels du régime.
+    Le statut n'est publié que dans la rédaction que l'arrêté du 13 novembre
+    2009 transpose à la Caisse des dépôts : ses rédactions d'avant le
+    21 septembre 1993 ne sont pas lues, ni le taux de la retenue de l'agent
+    d'avant le 1er juillet 1991, que la fiche suppose égal à celui de l'État.
+    Le statut renvoie au code des pensions sans date : la fiche lit ce renvoi
+    au jour de la pension, comme la Caisse des dépôts écrit appliquer « la
+    législation » du code et revalorise comme l'État, sans que la caisse
+    publie l'âge et la durée qu'elle oppose. Le modèle ne saisit ni l'option
+    pour la convention collective de la Caisse des dépôts, ni le statut de
+    l'agent contractuel de la caisse ; la complémentaire « du type
+    IRCANTEC » est servie par l'Ircantec, faute de son règlement. La
+    contribution de l'employeur n'a pas de taux avant 2007 : la caisse
+    inscrivait les pensions à son budget de gestion administrative.
+structure:
+  type_calcul: annuites
+liquidation:
+  - du: 1947-01-01
+    au: 1964-12-01
+    age_ouverture: 60
+    age_taux_plein: 60
+    duree_requise_trimestres: 150
+    taux_plein: 0.75
+    salaire_reference: derniers_6_mois
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [bonifications, majoration_enfants, reversion]
+    notes: >-
+      [HYPOTHÈSE] Le statut du personnel d'avant 1993 n'est pas publié. La
+      ligne suppose le renvoi au code des pensions que le statut de 1993
+      écrit, et sert, dès 1947, les valeurs de la loi n° 48-1450 du
+      20 septembre 1948 que porte la fiche `fonction_publique_etat` :
+      2 % par annuité, 37,5 annuités, 75 % du traitement des six derniers
+      mois, soixante ans. Aucune catégorie active : les corps du statut sont
+      administratifs — direction, chefs de service, attachés, secrétaires et
+      adjoints administratifs, agents de service, conducteurs d'automobiles
+      (article 22). L'agent à moins de quinze ans de services n'a pas cette
+      pension : voir la ligne suivante.
+  - du: 1964-12-01
+    au: 2004-01-01
+    age_ouverture: 60
+    age_taux_plein: 60
+    duree_requise_trimestres: 150
+    taux_plein: 0.75
+    taux_maximum_bonifie: 0.80
+    salaire_reference: derniers_6_mois
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [bonifications, majoration_enfants, reversion, minimum_garanti]
+    notes: >-
+      [PAR RENVOI] « Les dispositions applicables aux agents réunissant
+      quinze ans de services à la caisse autonome nationale sont, par
+      référence, celles du code des pensions civiles et militaires de
+      retraite » (statut, titre II, article 40, JORFARTI000021334678) :
+      celles du code de 1964, qui « prendront effet au 1er décembre 1964 »
+      (loi n° 64-1339, article 1er, LEGIARTI000006450745). [LU] depuis le
+      21 septembre 1993, jour où le ministre approuve le titre II ;
+      [HYPOTHÈSE] avant. LE TRAITEMENT : « Le classement, les indices et
+      traitements des personnels titulaires sont ceux des fonctionnaires des
+      administrations centrales de l'Etat de grade correspondant »
+      (article 34) ; les primes de l'article 35 n'entrent pas dans la
+      pension, et les indemnités de responsabilité de l'article 36 « ne
+      sont pas soumises à retenues pour la retraite ». EN DEÇÀ DE QUINZE
+      ANS, l'agent est « soumis aux dispositions des articles D. 173-1 et
+      suivants du code de la sécurité sociale » et perçoit de la caisse,
+      « outre une pension de coordination, calculée selon les règles du
+      régime général, une pension complémentaire de retraite du type
+      IRCANTEC » (article 40) : la fiche de règle
+      `droit_a_pension_canssm_personnel` le dit, et la durée de quinze ans
+      va dans `legislation/services_ouvrant_pension.csv`. Le code des
+      pensions disait aussi quinze ans (L. 4, 1°) : la règle de la caisse
+      ne s'en écarte qu'en 2011.
+  - du: 2004-01-01
+    au: 2009-01-01
+    age_ouverture: 60
+    age_ouverture_par_generation: age_legal_par_generation
+    age_taux_plein: 65
+    age_taux_plein_par_generation: age_annulation_decote
+    duree_requise_trimestres: 160
+    duree_requise_par_generation: duree_requise_par_generation
+    taux_plein: 0.75
+    taux_maximum_bonifie: 0.80
+    salaire_reference: derniers_6_mois
+    bareme_decote: decote_fonction_publique
+    decote_par_trimestre: 0.0125
+    surcote_par_trimestre: 0.0075
+    surcote_bareme: surcote_fonction_publique
+    avantages_non_contributifs: [bonifications, majoration_enfants, reversion, minimum_garanti]
+    textes:
+      age_taux_plein_par_generation: {id: JORFARTI000002020831, depuis: "2004-01-01"}
+      bareme_decote: {id: LEGIARTI000006758610, depuis: "2004-01-01"}
+      surcote_bareme: {id: LEGIARTI000006362704, depuis: "2004-01-01"}
+    notes: >-
+      [PAR RENVOI] Loi n° 2003-775 du 21 août 2003 : durée par génération,
+      décote et surcote de la fonction publique, telles que la fiche
+      `fonction_publique_etat` les porte (article 66, JORFARTI000002020831).
+      Le RAFP que la même loi crée sur les primes des fonctionnaires n'est
+      pas dû à l'agent de la caisse, salarié sous statut. LE RENVOI SE LIT
+      AU JOUR DE LA PENSION. Le statut renvoie au code sans date, et la
+      Caisse des dépôts écrit appliquer « la législation » du code aux
+      agents de « plus de 15 ans de services » et revaloriser les pensions
+      comme l'État (« revalorisées de 0,3 % au 1er janvier 2019 », rapport
+      d'activité 2019). [HYPOTHÈSE] Elle ne publie pas l'âge ni la durée
+      qu'elle oppose. L'autre lecture — le code figé au 1er mai 2005, parce
+      que l'agent garde le statut « en vigueur à la date du transfert »
+      (ordonnance n° 2005-389, article 2) — fige le statut, non le code
+      auquel il renvoie : elle est écartée.
+  - du: 2009-01-01
+    au: 2011-07-01
+    age_ouverture: 60
+    age_ouverture_par_generation: age_legal_par_generation
+    age_taux_plein: 65
+    age_taux_plein_par_generation: age_annulation_decote
+    duree_requise_trimestres: 160
+    duree_requise_par_generation: duree_requise_par_generation
+    taux_plein: 0.75
+    taux_maximum_bonifie: 0.80
+    salaire_reference: derniers_6_mois
+    bareme_decote: decote_fonction_publique
+    decote_par_trimestre: 0.0125
+    surcote_par_trimestre: 0.0125
+    surcote_bareme: surcote_fonction_publique
+    avantages_non_contributifs: [bonifications, majoration_enfants, reversion, minimum_garanti]
+    notes: >-
+      [PAR RENVOI] Loi n° 2008-1330 de financement de la sécurité sociale
+      pour 2009 : la surcote passe de 0,75 % à 1,25 % par trimestre au
+      1er janvier 2009, comme à l'État.
+  - du: 2011-07-01
+    au: 2023-09-01
+    age_ouverture: 62
+    age_ouverture_par_generation: age_legal_par_generation
+    age_taux_plein: 67
+    age_taux_plein_par_generation: age_annulation_decote
+    duree_requise_trimestres: 172
+    duree_requise_par_generation: duree_requise_par_generation
+    taux_plein: 0.75
+    taux_maximum_bonifie: 0.80
+    salaire_reference: derniers_6_mois
+    bareme_decote: decote_fonction_publique
+    decote_par_trimestre: 0.0125
+    surcote_par_trimestre: 0.0125
+    surcote_bareme: surcote_fonction_publique
+    avantages_non_contributifs: [bonifications, majoration_enfants, reversion, minimum_garanti]
+    notes: >-
+      [PAR RENVOI] Loi n° 2010-1330 : L. 24 vaut pour les « pensions prenant
+      effet à compter du 1er juillet 2011 » (LEGIARTI000023033603), âge et
+      durée par génération, comme à l'État. [LU] LA DURÉE DE SERVICES NE
+      SUIT PAS LE CODE. Le code ne demande plus que « deux années de
+      services civils et militaires effectifs » aux fonctionnaires radiés
+      depuis le 1er janvier 2011 (R. 4-1, LEGIARTI000023388607) ; le statut
+      garde ses « quinze ans de services à la caisse autonome nationale »,
+      que les rapports de la Caisse des dépôts redisent en 2019, 2020 et
+      2021 (« plus de 15 ans de services »), et que les seuls arrêtés qui
+      l'ont modifié depuis, les 5 et 20 juin 2018, ne touchent pas
+      (articles 46 et 47). De deux à quinze ans de services, l'agent reçoit
+      donc la pension de coordination et la complémentaire, non une pension
+      du code au prorata (`droit_a_pension_canssm_personnel`).
+  - du: 2023-09-01
+    age_ouverture: 64
+    age_ouverture_par_generation: age_legal_par_generation
+    age_taux_plein: 67
+    age_taux_plein_par_generation: age_annulation_decote
+    duree_requise_trimestres: 172
+    duree_requise_par_generation: duree_requise_par_generation
+    taux_plein: 0.75
+    taux_maximum_bonifie: 0.80
+    salaire_reference: derniers_6_mois
+    bareme_decote: decote_fonction_publique
+    decote_par_trimestre: 0.0125
+    surcote_par_trimestre: 0.0125
+    surcote_bareme: surcote_fonction_publique
+    avantages_non_contributifs:
+      [bonifications, majoration_enfants, reversion, minimum_garanti, surcote_parentale]
+    notes: >-
+      [PAR RENVOI] Loi n° 2023-270 : elle s'applique « aux pensions prenant
+      effet à compter du 1er septembre 2023 » (L. 14, LEGIARTI000047452815),
+      âge de soixante-quatre ans et durée par génération, surcote parentale ;
+      la suspension de la loi n° 2025-1403 passe par les mêmes tables par
+      génération, comme à l'État. Le régime est fermé depuis le 1er mai
+      2005 : n'y liquident que des agents recrutés avant cette date.
+cotisation:
+  - du: 1947-01-01
+    au: 1964-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.06    # [HYPOTHÈSE] la retenue de l'État (L. 61)
+    perimetre_taux: agent_seul
+    notes: >-
+      Coupée au 1er janvier 1964 sans changer de taux, comme la fiche de
+      l'État : la réforme du code des pensions de 1964, que la fiche suit
+      par renvoi, doit commencer une ligne de cotisation à un an près pour
+      être portée (`reformes_non_portees`, dans donnees/regimes.py).
+  - du: 1964-01-01
+    au: 1984-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.06    # [HYPOTHÈSE] la retenue de l'État (L. 61)
+    perimetre_taux: agent_seul
+    notes: >-
+      [HYPOTHÈSE] La retenue de l'agent d'avant le 1er juillet 1991 n'est
+      lue dans aucun texte publié : le statut la fixait, et l'index DILA ne
+      porte aucun texte d'avant 1991 qui la chiffre pour ce personnel. La
+      fiche suppose la série de l'article L. 61 du code des pensions que la
+      fiche `fonction_publique_etat` date au 1er janvier : 6 % jusqu'en
+      1983, 7 % de 1984 à 1986, 7,7 % en 1987, 7,9 % en 1988, 8,9 % de 1989
+      à 1991. Deux faits la rendent vraisemblable : le renvoi du statut au
+      code, et le décret n° 91-613, qui donne au personnel de la caisse les
+      7,85 % de l'État et la remise forfaitaire des fonctionnaires
+      (article 17, JORFARTI000001760110), cinq mois après la baisse de
+      8,9 % à 7,85 % de la retenue de l'État au 1er février 1991.
+  - du: 1984-01-01
+    au: 1987-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.07    # [HYPOTHÈSE] L. 61 de l'État
+    perimetre_taux: agent_seul
+  - du: 1987-01-01
+    au: 1988-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.077   # [HYPOTHÈSE] L. 61 de l'État
+    perimetre_taux: agent_seul
+  - du: 1988-01-01
+    au: 1989-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.079   # [HYPOTHÈSE] L. 61 de l'État
+    perimetre_taux: agent_seul
+  - du: 1989-01-01
+    au: 1992-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.089   # [HYPOTHÈSE] L. 61 de l'État
+    perimetre_taux: agent_seul
+    notes: >-
+      [HYPOTHÈSE] 1991 garde le taux du 1er janvier : les 7,85 % du décret
+      n° 91-613 ne valent qu'au 1er juillet 1991, et la retenue d'avant,
+      supposée celle de l'État, était de 8,9 % au 1er janvier.
+  - du: 1992-01-01
+    au: 2009-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0785
+    perimetre_taux: agent_seul
+    notes: >-
+      [LU] Décret n° 91-613, article 14, II : voir la ligne suivante, qui
+      garde le même taux. Coupée au 1er janvier 2009 sans en changer, comme
+      la fiche de l'État, pour porter la surcote de la loi de financement
+      pour 2009 (`reformes_non_portees`) ; c'est aussi l'année où la
+      cotisation des agents transférés passe à la branche vieillesse, au
+      taux figé de 2008 (décret n° 2009-1147, 26 septembre 2009).
+  - du: 2009-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0785
+    perimetre_taux: agent_seul
+    notes: >-
+      [LU] « Le taux de la cotisation d'assurance vieillesse à la charge des
+      agents en activité relevant du régime spécial de sécurité sociale du
+      personnel de la Caisse autonome nationale de la sécurité sociale dans
+      les mines est fixé à 7,85 p. 100 » (décret n° 91-613, article 14, II,
+      LEGIARTI000006775986), et le décret prend effet « au 1er juillet
+      1991 » (article 19, LEGIARTI000006776007) : au 1er janvier, la ligne
+      vaut de 1992. Le taux n'a pas bougé : l'article est en vigueur dans sa
+      rédaction du 1er juin 1996, « 7,85 % » (LEGIARTI000006775989), et
+      depuis le 26 septembre 2009 la cotisation de l'agent transféré se
+      verse « conformément aux taux fixés, au titre de l'année 2008 »
+      (décret n° 46-2769, article 99, I, 11°, LEGIARTI000031137464). L'État
+      a monté sa retenue de 7,85 % à 11,10 % de 2011 à 2020 ; la caisse,
+      non. ASSIETTE : les « cotisations précomptées sur les traitements
+      statutaires » (statut, article 40) ; les primes de l'article 35 n'y
+      entrent pas. La remise forfaitaire de 1991, qui réduisait la retenue
+      des petits traitements (décret n° 91-613, article 17), n'est pas
+      servie, comme à l'État. LA CONTRIBUTION DE L'EMPLOYEUR est portée à
+      part, dans `legislation/contribution_employeur_public.csv` :
+      aucune avant 2007, 33 % en 2007, 50 % en 2008, 60,14 % en 2009, 50 %
+      depuis 2010. Exemple : sur le traitement de 42 748,85 € que le moteur
+      donne en 2016 à l'agent du cas A, la caisse prélève 3 355,78 € à
+      l'agent et 21 374,43 € à l'employeur ; la fiche de l'État en
+      prélèverait 4 249,24 € et 31 753,85 €, 45,6 % de plus en tout.
+# servi : aucune ligne. La pension servie suit celle du code des pensions,
+# revalorisée comme celle de l'État (rapport d'activité 2019 de la Caisse des
+# dépôts : « Les retraites de base ont été revalorisées de 0,3 % au 1er janvier
+# 2019 »), ce que le moteur fait déjà.

@@ -1,6 +1,6 @@
 # 4. Régimes incomplets, et de combien
 
-Un régime « incomplet » n’est pas un régime absent : les <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=modelise|partiel)-->80<!--/--> régimes du catalogue
+Un régime « incomplet » n’est pas un régime absent : les <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=modelise|partiel)-->81<!--/--> régimes du catalogue
 calculent tous une pension. Ce qui manque est, chaque fois, un ÉTAGE ou un
 BARÈME qu'aucune source publique ne donne en série. Le tableau dit lequel, ce
 qui le remplace, et **dans quel sens** l'approximation joue — car un modèle dont
@@ -33,7 +33,7 @@ forme, ni en série, ni en texte réglementaire, ni en PDF. Les chercher encore
 supposerait de les reconstituer à partir de cas individuels, ce qui produirait
 un chiffre plus précis d'apparence et pas davantage de vérité.
 
-Le catalogue compte **<!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=modelise|partiel)-->80<!--/--> régimes**, actuels et disparus. Il est structurellement
+Le catalogue compte **<!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=modelise|partiel)-->81<!--/--> régimes**, actuels et disparus. Il est structurellement
 extensible : ajouter un régime consiste à écrire une fiche YAML conforme à
 `data/reference/regimes/_schema.yaml`, sans toucher au moteur.
 
@@ -197,9 +197,10 @@ de liquidation a été lu à la source et décrit, sans que rien n'en soit calcu
   l'ancien agent du Crédit foncier, de la CRFOM ou d'un régime transféré au
   régime général garde des droits que son statut ne porte pas.
 * **Des régimes que rien de lisible ne décrit.** Les règlements de la CRFM, de
-  la caisse des régies ferroviaires d'outre-mer (tenu à la Caisse des dépôts),
-  des ports autonomes et du personnel de la CANSSM ne sont publiés nulle part
-  où le dépôt lit ; les élus de Nouvelle-Calédonie sont affiliés à la CAFAT
+  la caisse des régies ferroviaires d'outre-mer (tenu à la Caisse des dépôts)
+  et des ports autonomes ne sont publiés nulle part où le dépôt lit (celui du
+  personnel de la CANSSM l'est, en annexe de l'arrêté du 13 novembre 2009, et
+  le modèle le calcule depuis le 2 décembre 2026) ; les élus de Nouvelle-Calédonie sont affiliés à la CAFAT
   depuis une délibération connue par l'arrêt qui la cite ; ceux de Polynésie
   relèvent d'actes du pays que LexPol, injoignable depuis le conteneur, n'a pas
   laissé lire, non plus que le Journal officiel de Wallis-et-Futuna.

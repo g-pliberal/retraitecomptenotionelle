@@ -75,6 +75,18 @@ export const REGIMES_RETABLIS = new Set([
   "fonction_publique_etat", "pensions_civiles_1853", "cnracl", "fspoeie", "seita",
 ]);
 /**
+ * LA COORDINATION AU SALAIRE DE CHAQUE ANNÉE : les régimes spéciaux dont
+ * l'agent parti sans la durée de services est « soumis aux dispositions des
+ * articles D. 173-1 et suivants » et reçoit « une pension de coordination,
+ * calculée selon les règles du régime général » et une complémentaire « du
+ * type IRCANTEC » — le personnel statutaire de la CANSSM, à moins de quinze
+ * ans de services (statut, titre II, article 40, JORFARTI000021334678). Ses
+ * années vont où vont celles du rétablissement, mais chacune à son propre
+ * traitement, limité au plafond (D. 173-2), et non au dernier (D. 173-16).
+ * Fiche `droit_a_pension_canssm_personnel`.
+ */
+export const REGIMES_COORDONNES_AU_SALAIRE_DE_L_ANNEE = new Set(["canssm_personnel"]);
+/**
  * Pour qui a quitté son régime après le 28 janvier 1950 (décret n° 50-133) ;
  * l'agent parti plus tôt garde la pension au prorata que le modèle sert.
  */
@@ -350,7 +362,7 @@ function retablirSeul(moteur, carriere) {
   const vus = new Set();
   const retablies = new Map();
   const faits = [];
-  for (const code of [...REGIMES_RETABLIS].sort()) {
+  for (const code of [...REGIMES_RETABLIS, ...REGIMES_COORDONNES_AU_SALAIRE_DE_L_ANNEE].sort()) {
     const droit = droitAPension(moteur, code, carriere, anneeLiquidation);
     if (droit === null || vus.has(droit.cleRegimes)) {
       continue;
@@ -361,13 +373,16 @@ function retablirSeul(moteur, carriere) {
     }
     const derniere = droit.lignes[droit.lignes.length - 1];
     const traitement = derniere.revenuAnnualise * (1.0 - derniere.part_primes);
+    const auSalaireDeLAnnee = REGIMES_COORDONNES_AU_SALAIRE_DE_L_ANNEE.has(code);
     faits.push([droit, traitement]);
     for (const ligne of carriere.lignes) {
       if (ligne.cotise && ligne.annee <= anneeLiquidation && moteur.affiliations.regimes(
         ligne.affiliation, ligne.annee,
         moteur.affiliations.dateEntree(carriere, ligne.affiliation, ligne.annee),
       ).some((c) => droit.regimes.has(c))) {
-        retablies.set(ligne, traitement * ligne.fraction_annee);
+        retablies.set(ligne, auSalaireDeLAnnee
+          ? ligne.revenuAnnualise * (1.0 - ligne.part_primes) * ligne.fraction_annee
+          : traitement * ligne.fraction_annee);
       }
     }
   }
@@ -408,7 +423,8 @@ export function regimesDe(moteur, ligne, annee, anneeEntree = null, revenu = nul
       break;
     }
   }
-  return [...cibles, ...regimes.filter((code) => !REGIMES_RETABLIS.has(code))];
+  return [...cibles, ...regimes.filter((code) => !REGIMES_RETABLIS.has(code)
+    && !REGIMES_COORDONNES_AU_SALAIRE_DE_L_ANNEE.has(code))];
 }
 
 /**

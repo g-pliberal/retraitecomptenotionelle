@@ -1,0 +1,29 @@
+date: "2026-12-02"
+session: "action 191 : le personnel statutaire de la CANSSM au modèle, son statut, la pension du code à quinze ans, la coordination en deçà"
+consulte: >-
+  Le dossier du projet préparé le 24 novembre (statut de la caisse, titre II,
+  annexé à l'arrêté du 13 novembre 2009, JORFARTI000021334678 ; ordonnance
+  n° 2005-389, articles 1er à 5 ; décret n° 91-613, articles 14, 17 et 19 ;
+  décret n° 46-2769, articles 99 et 104 ; D. 173-1 à D. 173-3 du code de la
+  sécurité sociale ; rapports d'activité 2019 à 2021 de la Caisse des
+  dépôts) ; la fiche du régime de l'État telle que main la porte le
+  2 décembre, ligne par ligne, pour les renvois au code des pensions.
+  `scripts/veille_droit.py` : rien de neuf sur ces textes.
+trouve: >-
+  Le statut est publié (JO du 26 novembre 2009), contrairement à ce que
+  disait l'inventaire. Quinze ans de services ouvrent la pension du code ; en
+  deçà, la coordination de D. 173-1, au régime général au salaire de chaque
+  année et à une complémentaire du type Ircantec, sans la bascule à deux ans
+  de 2011. Retenue de 7,85 % depuis juillet 1991 ; contribution de
+  l'employeur de 2007 à 2026. Posés : fiche du régime, statut
+  agent_statutaire_canssm, services_ouvrant_pension.csv,
+  contribution_employeur_public.csv, dix réformes du code, fiche de règle
+  droit_a_pension_canssm_personnel, routage de coordonner.js. Détail :
+  docs/feuille_de_route/191/2026-12-02-canssm-personnel-integre.md.
+reste: >-
+  Le statut d'avant le 21 septembre 1993 et la retenue d'avant juillet 1991
+  (supposés comme l'État) ; le règlement de la complémentaire « du type
+  IRCANTEC » (servie aux règles de l'Ircantec) ; la lecture du renvoi au
+  code, au jour de la pension ou figé au 1er mai 2005 ; l'option pour la
+  convention collective de la Caisse des dépôts, non saisie. Une demande à la
+  Caisse des dépôts est prête dans le dossier du projet, non envoyée.

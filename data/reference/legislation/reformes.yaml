@@ -51,7 +51,7 @@ reformes:
     date: 1948-09-20
     texte: {reference: "loi n° 48-1450 du 20 septembre 1948 portant réforme du régime des pensions civiles et militaires", id: null}
     parametres: [taux_plein, taux_cotisation_retraite]
-    regimes: [fonction_publique_etat, fspoeie]
+    regimes: [fonction_publique_etat, fspoeie, canssm_personnel]
     absorbee_par: []
     non_appliquee: {}
 
@@ -119,7 +119,7 @@ reformes:
     date: 1964-12-26
     texte: {reference: "loi n° 64-1339 du 26 décembre 1964 portant réforme du code des pensions civiles et militaires de retraite", id: LEGITEXT000006068242}
     parametres: [taux_cotisation_retraite, duree_requise_trimestres]
-    regimes: [fonction_publique_etat, fspoeie]
+    regimes: [fonction_publique_etat, fspoeie, canssm_personnel]
     absorbee_par: []
     non_appliquee: {}
 
@@ -190,7 +190,7 @@ reformes:
     date: 1984-01-01
     texte: {reference: "loi n° 83-1179 du 29 décembre 1983 de finances pour 1984, article 33 : retenue pour pension portée de 6 % à 7 % (transcription OpenFisca-France de l'article L. 61)", id: null}
     parametres: [taux_cotisation_retraite]
-    regimes: [fonction_publique_etat, cnracl, fspoeie]
+    regimes: [fonction_publique_etat, cnracl, fspoeie, canssm_personnel]
     absorbee_par: []
     non_appliquee: {}
 
@@ -214,7 +214,7 @@ reformes:
     date: 1989-01-01
     texte: {reference: "loi n° 89-18 du 13 janvier 1989, article 23 : la retenue de l'article L. 61 « est majorée d'un point » pour les traitements perçus après le 31 décembre 1988 (JORFTEXT000000321867, lu sur Légifrance ; la loi n'est pas dans l'index thématique)", id: null}
     parametres: [taux_cotisation_retraite]
-    regimes: [fonction_publique_etat, cnracl, fspoeie]
+    regimes: [fonction_publique_etat, cnracl, fspoeie, canssm_personnel]
     absorbee_par: []
     non_appliquee: {}
 
@@ -296,7 +296,7 @@ reformes:
     parametres: [duree_requise_trimestres, decote_par_trimestre, surcote_par_trimestre, bareme_decote]
     regimes: [regime_general, msa_salaries, cancava, organic, fonction_publique_etat, cnracl,
               fspoeie, cavimac, cnavpl, cnbf, msa_non_salaries, agirc, arrco, arrco_tranche_2,
-              agirc_entreprises_nouvelles, arrco_tranche_2_entreprises_nouvelles]
+              agirc_entreprises_nouvelles, arrco_tranche_2_entreprises_nouvelles, canssm_personnel]
     absorbee_par: [duree_requise_par_generation, decote_par_generation]
     non_appliquee: {}
 
@@ -396,7 +396,7 @@ reformes:
     date: 2009-01-01
     texte: {reference: "loi n° 2008-1330 du 17 décembre 2008 de financement de la sécurité sociale pour 2009 (surcote à 1,25 %)", id: LEGITEXT000019945312}
     parametres: [surcote_par_trimestre]
-    regimes: [regime_general, msa_salaries, rsi, fonction_publique_etat, cnracl, fspoeie, cavimac, msa_non_salaries]
+    regimes: [regime_general, msa_salaries, rsi, fonction_publique_etat, cnracl, fspoeie, cavimac, msa_non_salaries, canssm_personnel]
     absorbee_par: []
     non_appliquee: {}
 
@@ -418,7 +418,7 @@ reformes:
               opera_de_paris, carmf_complementaire, carcdsf_complementaire, carpimko_complementaire,
               cavp_complementaire, cavec_complementaire, cipav_complementaire, cprn_complementaire,
               cavamac_complementaire, carpv_complementaire, ircec_raap, rco_artisans, nric,
-              agirc_entreprises_nouvelles, arrco_tranche_2_entreprises_nouvelles]
+              agirc_entreprises_nouvelles, arrco_tranche_2_entreprises_nouvelles, canssm_personnel]
     absorbee_par: [age_ouverture_par_generation, age_taux_plein_par_generation]
     non_appliquee:
       carpv_complementaire: >-
@@ -491,7 +491,7 @@ reformes:
               carmf_complementaire, carcdsf_complementaire, carpimko_complementaire,
               cavp_complementaire, cavec_complementaire, cipav_complementaire, ircec_raap, agirc,
               arrco, arrco_tranche_2, agirc_entreprises_nouvelles,
-              arrco_tranche_2_entreprises_nouvelles]
+              arrco_tranche_2_entreprises_nouvelles, canssm_personnel]
     absorbee_par: [duree_requise_par_generation]
     non_appliquee:
       cavec_complementaire: >-
@@ -599,7 +599,7 @@ reformes:
               carmf_complementaire, carcdsf_complementaire, carpimko_complementaire,
               cavp_complementaire, cavec_complementaire, cipav_complementaire,
               cprn_complementaire, cavamac_complementaire, cavom_complementaire,
-              carpv_complementaire, ircec_raap, ircec_raap_taux_amenage, crpnpac, crpnpac_tranche_2]
+              carpv_complementaire, ircec_raap, ircec_raap_taux_amenage, crpnpac, crpnpac_tranche_2, canssm_personnel]
     absorbee_par: [age_ouverture_par_generation, duree_requise_par_generation]
     non_appliquee:
       opera_de_paris: >-
@@ -1133,7 +1133,7 @@ reformes:
               cnbf_complementaire, cnracl, comedie_francaise, cprn_complementaire, crpcen,
               enseignants_prive_additionnel, fonction_publique_etat, fspoeie, ieg, ircantec,
               ircec_raap, ircec_raap_taux_amenage, ircec_racd, ircec_racl, msa_non_salaries, msa_rco, msa_salaries,
-              opera_de_paris, rafp, ratp, rci, regime_general, sncf]
+              opera_de_paris, rafp, ratp, rci, regime_general, sncf, canssm_personnel]
     absorbee_par: [age_ouverture_par_generation, duree_requise_par_generation]
     non_appliquee:
       cavom_complementaire: >-

@@ -12,7 +12,7 @@
   "valeur": "8320b50a8e185a69"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard": {
-  "valeur": "27cd14e544021f9f"
+  "valeur": "534045835c6c9233"
  },
  "test_cycle_de_vie_portage.py::contributions agent_chemins_fer_secondaires-1930": {
   "valeur": "713dde7075f725b1"
@@ -93,22 +93,22 @@
   "valeur": "d8e57839429355be"
  },
  "test_independants.py::droits au conjoint": {
-  "valeur": "9d74fcc32a7feb9d"
+  "valeur": "125be0086dbd4494"
  },
  "test_independants.py::points d'avant 1973": {
-  "valeur": "4d0a1de61f566c1a"
+  "valeur": "aa08610cdc36223a"
  },
  "test_independants.py::points d'invalidité": {
-  "valeur": "35629a4e218d2e2a"
+  "valeur": "6211b644bc0ed659"
  },
  "test_independants.py::test_l_assiette_minimale_de_2022_est_celle_du_decret_n_2022_1438": {
-  "valeur": "7999c6de06290f1d"
+  "valeur": "385a6cba57f91a42"
  },
  "test_independants.py::test_l_assiette_minimale_des_artisans_et_commercants_court_depuis_1973": {
-  "valeur": "92baa091df9a4195"
+  "valeur": "e476d0557afcbb2b"
  },
  "test_independants.py::test_les_deux_moteurs_servent_les_memes_droits_aux_dispenses": {
-  "valeur": "d93206f2d6277e87"
+  "valeur": "69f27ebe5eeda4ec"
  },
  "test_lectures_decision_29.py::cas types sous le taux 0.1123": {
   "valeur": "d5927d688b7d32fe"
@@ -120,10 +120,10 @@
   "valeur": "69b7a4bacf0811c9"
  },
  "test_moteur.py::simulations des variantes": {
-  "valeur": "257f2ec97e17b998"
+  "valeur": "66cb6dc584a76472"
  },
  "test_pcv_sante.py::pcv des professions de santé": {
-  "valeur": "dc70a78728824fe4"
+  "valeur": "618e82b544f85b15"
  },
  "test_pont.py::carrières de la grille": {
   "valeur": "5c6079634a23369f"
@@ -213,7 +213,7 @@
   "valeur": "0357835c8b794874"
  },
  "test_saisie_assimilees.py::périodes assimilées saisies": {
-  "valeur": "ba2a9aa693f6f807"
+  "valeur": "93687be2e5177b90"
  },
  "test_solde_fusion.py::grille sous l'hypothèse B": {
   "valeur": "d0976c179b1da215"
@@ -228,6 +228,6 @@
   "valeur": "c539ac2c007616f6"
  },
  "test_web.py::carrières tirées au hasard": {
-  "valeur": "f61be5730fcd64b8"
+  "valeur": "d8cd5e94cfd333aa"
  }
 }

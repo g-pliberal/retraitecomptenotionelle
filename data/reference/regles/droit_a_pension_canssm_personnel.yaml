@@ -1,0 +1,164 @@
+# Préparée le 24 novembre 2026 hors du dépôt avec la fiche du régime
+# `canssm_personnel`, intégrée le 2 décembre 2026.
+schema_version: 1
+id: droit_a_pension_canssm_personnel
+intitule: >-
+  L'agent statutaire de la Caisse autonome nationale de la sécurité sociale dans les
+  mines qui réunit quinze ans de services à la caisse a la pension du code des pensions
+  civiles et militaires de retraite, par référence ; en deçà, il relève des articles
+  D. 173-1 et suivants du code de la sécurité sociale et reçoit de la caisse, aujourd'hui
+  de la Caisse des dépôts, une pension de coordination calculée selon les règles du
+  régime général et une pension complémentaire du type Ircantec. Les quinze ans ne
+  suivent pas les deux ans que le code des pensions demande depuis 2011.
+domaine: coordination
+regimes: [canssm_personnel, regime_general, ircantec]
+etape: coordonner_les_affiliations
+face: droit
+etat: approchee
+lit:
+- les années de services de l'agent à la caisse, comptées suivant les règles du code des pensions
+- son entrée sous statut, avant le 1er mai 2005
+- "son option éventuelle pour la convention collective de la Caisse des dépôts, et sa date"
+ecrit:
+- une pension du régime spécial, au barème du code des pensions (fiche de régime `canssm_personnel`)
+- >-
+  en deçà de quinze ans, les années de services portées au régime général, au salaire de
+  chaque année dans la limite du plafond, et à une complémentaire du type Ircantec
+dates_qui_decident:
+- liquidation.date_effet
+versions:
+- id: avant_le_statut_de_1993
+  statut: supposee
+  hypothese: >-
+    avant que le ministre approuve le titre II du statut, le 21 septembre 1993, la règle
+    n'est pas lue : le statut antérieur, pris sur le décret n° 46-2769, n'est pas publié.
+    La version suppose la règle de 1993, que le code des pensions de 1964 rejoint (L. 4,
+    1° : quinze années de services), et que le décret n° 91-613 rend vraisemblable en
+    alignant dès 1991 la retenue du personnel sur celle de l'État
+  fiabilite: moyenne
+  bornes:
+    liquidation.date_effet: [null, 1993-09-21]
+  contenu:
+    duree_de_services_annees: 15
+    droit: celui de la version suivante
+  exemples: aucun trouvé
+- id: statut_de_1993
+  statut: lue
+  textes:
+  - {id: JORFARTI000021334678, article: "statut de la Caisse autonome nationale, titre II, article 40, approuvé le 21 septembre 1993, annexé à l'arrêté du 13 novembre 2009", en_vigueur: 1993-09-21, publie_le: 2009-11-26}
+  - {id: LEGIARTI000006735518, article: "code de la sécurité sociale, D. 173-1", en_vigueur: 1985-12-21}
+  - {id: LEGIARTI000006735519, article: "même code, D. 173-2", en_vigueur: 1985-12-21}
+  - {id: LEGIARTI000006735520, article: "même code, D. 173-3", en_vigueur: 1985-12-21}
+  - {id: JORFARTI000001525907, article: "ordonnance n° 2005-389 du 28 avril 2005, article 2", en_vigueur: 2005-05-01, publie_le: 2005-04-29}
+  nee_de: JORFARTI000021334678
+  bornes:
+    liquidation.date_effet: [1993-09-21, null]
+  contenu:
+    parametres:
+      duree_de_services_annees: 15
+    droit: >-
+      « Le régime de retraite est géré directement par la caisse autonome nationale. Les
+      dispositions applicables aux agents réunissant quinze ans de services à la caisse
+      autonome nationale sont, par référence, celles du code des pensions civiles et
+      militaires de retraite. Les agents ayant accompli une durée de services inférieure,
+      suivant les règles dudit code, sont soumis aux dispositions des articles D. 173-1 et
+      suivants du code de la sécurité sociale. Ils perçoivent de la caisse autonome
+      nationale, outre une pension de coordination, calculée selon les règles du régime
+      général, une pension complémentaire de retraite du type IRCANTEC. Les cotisations
+      correspondantes sont versées directement à la caisse autonome nationale »
+      (article 40). L'assuré a droit aux avantages « dont [il aurait] bénéficié sous le
+      régime général de sécurité sociale si ce régime [lui] avait été applicable durant
+      la ou les périodes où [il a] été soumis à un régime spécial de retraites » ; ces
+      périodes « entrent en compte, quel qu'ait été le montant de leur salaire », et
+      au-dessus du plafond comme un salaire « égal audit chiffre limite » (D. 173-2). La
+      dernière caisse du régime général liquide, et « chaque régime auquel l'assuré a été
+      affilié supporte la charge de la prestation qui lui incombe, sur la base des seules
+      périodes valables au regard dudit régime » (D. 173-3).
+    conditions: >-
+      les quinze ans se comptent à la caisse, « suivant les règles dudit code ». Le code
+      des pensions ne demande plus que deux ans aux fonctionnaires radiés depuis le
+      1er janvier 2011 (R. 4-1, LEGIARTI000023388607) ; le statut garde ses quinze ans :
+      la Caisse des dépôts l'applique depuis 2009, les deux arrêtés de 2018 qui le
+      modifient ne touchent que ses articles 46 et 47, et ses rapports d'activité de 2019,
+      2020 et 2021 redisent « plus de 15 ans de services ». D. 173-1 couvre ce régime : il
+      relève de l'article 23 du décret du 28 octobre 1935 (statut, article 40), donc de
+      R. 711-24. L'agent qui a opté pour la convention collective de la Caisse des dépôts
+      garde, pour ses droits acquis avant l'option, le statut « en vigueur à la date du
+      transfert » (ordonnance n° 2005-389, article 2, 2°) : ses quinze ans se comptent à
+      l'option. Le régime ne recrute plus depuis le 1er mai 2005 (article 4).
+  exemples: aucun trouvé
+approximations:
+- version: [avant_le_statut_de_1993, statut_de_1993]
+  ecart: >-
+    la pension de coordination servie par le routage des années
+    de services au régime général et à l'Ircantec, comme le rétablissement de la fonction
+    publique (`retablir`, dans moteur/js/droit/coordonner.js), mais au salaire de chaque
+    année limité au plafond (D. 173-2) et non au dernier traitement (D. 173-16), et avec
+    les quinze ans de `legislation/services_ouvrant_pension.csv` sans la bascule de 2011 ;
+    la complémentaire « du type IRCANTEC », que la Caisse des dépôts sert elle-même, est
+    servie aux règles de l'Ircantec, faute de son règlement ; l'option pour la convention
+    collective n'est pas saisie
+  effet: non mesuré
+effet: >-
+  Avant le 2 décembre 2026, le modèle n'avait pas de statut pour l'agent de la caisse. Saisi en fonctionnaire de l'État,
+  il recevait la pension du code, exacte à quinze ans et plus, mais au prorata dès deux ans
+  de services depuis 2011 : sur le cas C du LISEZ-MOI (né en 1954, salarié du privé de
+  vingt à cinquante ans, agent de la caisse de 2004 à 2016, départ à soixante-deux ans),
+  23 629,94 € par an au lieu de 24 082,42 € en coordination, 452,48 € de moins. Saisi en
+  salarié du privé, il perd la pension du code : sur le cas A (agent de vingt à
+  soixante-deux ans, né en 1955), 23 059,01 € par an au lieu de 33 094,81 €. Le statut
+  `agent_statutaire_canssm` les sert désormais (tests/test_canssm_personnel.py).
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-11-24
+  a_relire:
+  - >-
+    Le statut du personnel d'avant le 21 septembre 1993, et la durée de services qu'il
+    exigeait : à demander à la Caisse des dépôts (demande préparée dans le dossier du projet,
+    architecture/canssm-personnel/demande-a-la-caisse-des-depots.md).
+  - >-
+    La pratique de la Caisse des dépôts pour la pension de coordination (salaire de chaque
+    année ou dernier traitement) et le règlement de la complémentaire « du type IRCANTEC »
+    qu'elle sert elle-même.
+  lectures:
+  - type: jorf
+    reference: >-
+      arrêté du 13 novembre 2009 portant transposition à la Caisse des dépôts et
+      consignations du titre II du statut de la Caisse autonome nationale de la sécurité
+      sociale dans les mines (JORFTEXT000021334669), articles 1er à 3 et annexe
+      (JORFARTI000021334678), articles 21 à 62 ; arrêtés des 5 et 20 juin 2018
+      (JORFTEXT000037084745, JORFTEXT000037152967), qui ne modifient que les articles 46
+      et 47
+    date: 2026-11-24
+  - type: jorf
+    reference: >-
+      ordonnance n° 2005-389 du 28 avril 2005, articles 1er à 5 ; arrêté du 29 avril 2005,
+      article 1er (JORFARTI000001269019) ; loi n° 2009-526, article 138
+      (JORFARTI000020604987)
+    date: 2026-11-24
+  - type: legifrance
+    reference: >-
+      code de la sécurité sociale, D. 173-1 à D. 173-3 et R. 711-24 (LEGIARTI000034623061),
+      dans l'index LEGI du dépôt ; code des pensions civiles et militaires de retraite,
+      R. 4-1
+    date: 2026-11-24
+  - type: autre
+    reference: >-
+      Caisse des dépôts, rapports d'activité « Retraite des statutaires » 2019, 2020 et
+      2021 : « La législation appliquée aux agents ayant accompli plus de 15 ans de
+      services au sein de la CANSSM est celle du code des pensions civiles et
+      militaires » ; le régime « assure, également, pour le personnel ne remplissant pas
+      la clause de stage, la liquidation des prestations de type régime général » ; en
+      2019, parmi les nouvelles pensions, « 2 droits propres Ircantec » et « 2 droits
+      propres RG + Ircantec »
+    url: https://politiques-sociales.caissedesdepots.fr/
+    date: 2026-11-24
+historique:
+- >-
+  2026-11-24 — préparée hors du dépôt avec la fiche du régime `canssm_personnel`, non
+  adoptée : le statut, que l'inventaire disait non publié, l'est au Journal officiel du
+  26 novembre 2009.
+- >-
+  2026-12-02 — intégrée : le statut `agent_statutaire_canssm`, les quinze ans de
+  `services_ouvrant_pension.csv` et la coordination au salaire de chaque année.
+reformes: []

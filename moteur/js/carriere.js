@@ -2950,6 +2950,8 @@ export const PROFIL_PAR_AFFILIATION = {
   fonctionnaire_etat_super_actif: "public_etat",
   policier: "public_etat",
   fonctionnaire_pacifique: "public_etat",
+  // Les traitements de l'État, administrations centrales (statut de la CANSSM, article 34).
+  agent_statutaire_canssm: "public_etat",
   ouvrier_etat: "public_etat",
   ouvrier_etat_actif: "public_etat",
   militaire: "public_etat",

@@ -33,9 +33,16 @@ LISTE = outils.RACINE / "tests" / "cliquets_du_droit_date" / "constantes.yaml"
 #: 2 juillet 2010 (la proratisation sur 160, R. 723-37), et la ligne du milieu
 #: répète les trois valeurs ; celle de 2016, qui ne coupait rien, est fondue
 #: (`docs/feuille_de_route/191/2026-12-02-avocats-regime-de-base-integre.md`).
-VALEURS_DE_REPLI = 373
-#: Les renvois, en séries, qui ne citent pas le texte qui les fait.
-RENVOIS_SANS_TEXTE = 230
+#: Relevé à 385 le 2 décembre 2026 : la fiche du personnel de la CANSSM, qui
+#: suit le code des pensions par renvoi, reprend les quatre lignes de l'État
+#: depuis 2004 et leurs trois valeurs que le chargeur exige
+#: (`docs/feuille_de_route/191/2026-12-02-canssm-personnel-integre.md`).
+VALEURS_DE_REPLI = 385
+#: Les renvois, en séries, qui ne citent pas le texte qui les fait. Relevé de
+#: 230 à 232 le 2 décembre 2026 : la fiche de la CANSSM cite les trois textes
+#: que l'État cite, et laisse sans texte, comme lui, l'âge et la durée par
+#: génération.
+RENVOIS_SANS_TEXTE = 232
 #: Les copies d'avant réforme encore dans le dépôt.
 COPIES_D_AVANT_REFORME = ()
 #: Les versions que le moteur lit, sans leurs deux preuves ni ce qui manque.

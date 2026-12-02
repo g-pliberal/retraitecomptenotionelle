@@ -225,7 +225,11 @@ def test_les_regimes_qu_un_texte_coupe_au_jour():
                        # les dates lues le 23 novembre 2026, une à une dans
                        # `test_frontieres_au_jour.py`
                        "fonction_publique_etat", "cnracl", "fspoeie", "msa_non_salaries",
-                       "ircantec", "rafp", "mines", "asv_directeurs_laboratoire", "cnbf"}
+                       "ircantec", "rafp", "mines", "asv_directeurs_laboratoire", "cnbf",
+                       # par renvoi au code des pensions (statut, article 40) :
+                       # le 1er décembre 1964, le 1er juillet 2011, le
+                       # 1er septembre 2023, comme l'État
+                       "canssm_personnel"}
 
 
 # -- les deux moteurs ----------------------------------------------------------

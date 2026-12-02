@@ -108,6 +108,20 @@
 #       la proportionnelle « a droit à une pension spéciale calculée en
 #       fonction de la durée de ses services » (code des transports,
 #       L. 5552-11, LEGIARTI000023079245).
+#   canssm_personnel  « Les dispositions applicables aux agents réunissant
+#       quinze ans de services à la caisse autonome nationale sont, par
+#       référence, celles du code des pensions civiles et militaires de
+#       retraite » ; en deçà, l'agent relève de D. 173-1 et suivants et reçoit
+#       de la caisse une pension de coordination « calculée selon les règles du
+#       régime général » et une complémentaire « du type IRCANTEC » (statut du
+#       personnel, titre II, article 40, approuvé le 21 septembre 1993, publié
+#       en annexe de l'arrêté du 13 novembre 2009, JORFARTI000021334678). Pas
+#       de bascule en 2011 : la durée est celle du statut, non du code, et la
+#       Caisse des dépôts la redit de 2019 à 2021 (« plus de 15 ans de
+#       services »). Avant le 21 septembre 1993, supposée : le statut d'alors
+#       n'est pas publié. La coordination porte les années au régime général
+#       au salaire de CHAQUE année, limité au plafond (D. 173-2), et non au
+#       dernier traitement comme le rétablissement (D. 173-16).
 #
 # `annees_en_fonctions` est la durée exigée de l'agent qui sert encore l'année
 # où il liquide ; vide, elle est celle de `annees`.
@@ -145,3 +159,5 @@ seita,1900-01-01,15,0,"décret n° 62-766, art. 110 et 112",LEGIARTI000006324587
 crpcen,1900-01-01,15,,"décret n° 90-1215, art. 84, 1°",LEGIARTI000006775247,haute
 crpcen,2008-07-01,0,,"décret n° 90-1215, art. 84, I",LEGIARTI000018129122,haute
 marins,1900-01-01,0,,"code des transports, L. 5552-11",LEGIARTI000023079245,haute
+canssm_personnel,1900-01-01,15,,"statut du personnel de la CANSSM d'avant 1993, supposé comme celui de 1993",,moyenne
+canssm_personnel,1993-09-21,15,,"statut du personnel de la CANSSM, titre II, article 40 (annexe de l'arrêté du 13 novembre 2009)",JORFARTI000021334678,haute
