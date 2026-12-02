@@ -32794,7 +32794,7 @@ null
 "fermeture":null,
 "gestionnaires":["cnbf"],
 "integre_dans":null,
-"manque":"La progression de la cotisation forfaitaire sur les cinq premières années et la contribution équivalente aux droits de plaidoirie ne sont pas portées, ni la majoration de durée d'assurance pour enfants, ni la surcote parentale. La retraite forfaitaire et la cotisation de croisière sont celles de chaque barème depuis 2016 ; avant, celles de 2016 ramenées par les prix.",
+"manque":"La retraite forfaitaire et la cotisation de croisière sont celles de chaque barème depuis 2016 ; avant, celles de 2016 ramenées par les prix.",
 "nom":"Caisse nationale des barreaux français, régime de base",
 "population":"Avocats",
 "raison_hors_champ":"",

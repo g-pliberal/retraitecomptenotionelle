@@ -1898,8 +1898,12 @@ def test_la_garantie_de_la_page_sert_plus_de_monde_et_coute_plus_que_l_aspa_et_l
         # absorbe baissent, la pension majorée de référence de 349 à 51
         # millions, le complément différentiel de la RCO de 637 à 211 ;
         # avant : 7 303,14 et 29 898,15 au 15, 7 324,98 et 29 832,68 au 1er.
-        15: ((6_723, 6_823), (30_416, 30_476)),   # mesuré : 6 773,15 et 30 445,94
-        1: ((6_743, 6_843), (30_351, 30_411)),    # mesuré : 6 793,19 et 30 380,83
+        # Remesuré le 2 décembre 2026, le régime de base des avocats au texte
+        # (action 191) : leur pension du système 4 baisse, et la garantie monte
+        # de 37 201 à 37 262 (au 1er : de 37 158 à 37 210) ; avant : 6 773,15
+        # et 30 445,94 au 15, 6 793,19 et 30 380,83 au 1er.
+        15: ((6_724, 6_824), (30_458, 30_518)),   # mesuré : 6 774,05 et 30 487,63
+        1: ((6_744, 6_844), (30_386, 30_446)),    # mesuré : 6 794,29 et 30 415,93
     }[jour]
     assert bas_minima < minima < haut_minima
     assert bas_net < en_courants - minima < haut_net

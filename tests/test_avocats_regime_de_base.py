@@ -65,9 +65,9 @@ def s():
     return Simulateur()
 
 
-def carriere(s, naissance, metiers, depart, sexe="H", mois=1, enfants=0, naissances=()):
+def carriere(s, naissance, metiers, depart, sexe="H", mois=1, enfants=0, naissances=(), jour=None):
     return Carriere.depuis_parcours(
-        annee_naissance=naissance, sexe=sexe, mois_naissance=mois,
+        annee_naissance=naissance, sexe=sexe, mois_naissance=mois, jour_naissance=jour,
         metiers=[Metier(a, d, n) for (a, d, n) in metiers],
         age_liquidation=depart, macro=s.macro,
         nombre_enfants=enfants, naissances_enfants=naissances)
@@ -265,9 +265,11 @@ def test_la_majoration_de_duree_pour_enfants_compte_a_la_cnbf(s):
     dans la limite de la durée de R. 653-1. Avocate née en décembre 1959, inscrite
     à 28 ans, deux enfants nés avant 2010 : huit trimestres chacun ; effet au
     1er janvier 2022 (forfait 17 428 €, barème 2022 ; 167 trimestres requis).
-    Le modèle ne lui en compte aucun."""
-    sans = carriere(s, 1959, [("avocat", 28.0, 1.0)], 62.0, sexe="F", mois=12)
-    avec = carriere(s, 1959, [("avocat", 28.0, 1.0)], 62.0, sexe="F", mois=12,
+    Le modèle ne lui en compte aucun. Née le 15 : le jour est déclaré, car née
+    un 1er, elle partirait au 1er décembre 2021 (R. 351-37), et la pension, en
+    euros de 2021, ne serait plus celle du barème de 2022."""
+    sans = carriere(s, 1959, [("avocat", 28.0, 1.0)], 62.0, sexe="F", mois=12, jour=15)
+    avec = carriere(s, 1959, [("avocat", 28.0, 1.0)], 62.0, sexe="F", mois=12, jour=15,
                     enfants=2, naissances=(1990, 1993))
     n = s.scenario_actuel.calculer(sans).trimestres_valides
     duree = min(n + 16, 167)

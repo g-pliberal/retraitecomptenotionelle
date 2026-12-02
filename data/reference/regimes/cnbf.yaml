@@ -26,12 +26,8 @@ inventaire:
     - {reference: "code de la sécurité sociale, R. 653-3 (surcote à 0,75 % puis 1,25 % depuis le 1er juillet 2010)", id: LEGIARTI000047985846}
     - {reference: "code de la sécurité sociale, L. 653-3 (majoration pour trois enfants depuis 2023)", id: LEGIARTI000047453367}
   manque: >-
-    La progression de la cotisation forfaitaire sur les cinq premières années
-    et la contribution équivalente aux droits de plaidoirie ne sont pas
-    portées, ni la majoration de durée d'assurance pour enfants, ni la
-    surcote parentale. La retraite forfaitaire et la cotisation de
-    croisière sont celles de chaque barème depuis 2016 ; avant, celles de
-    2016 ramenées par les prix.
+    La retraite forfaitaire et la cotisation de croisière sont celles de
+    chaque barème depuis 2016 ; avant, celles de 2016 ramenées par les prix.
 structure:
   type_calcul: forfaitaire
 liquidation:
@@ -48,11 +44,12 @@ liquidation:
     seuil_du_forfait: {trimestres: 160, sous_le_seuil: aucune}
     exercice_valide_avant: {avocat: 1948-01-13}
     avantages_non_contributifs: [reversion]
-    textes:
-      seuil_du_forfait: {id: LEGIARTI000006752984, depuis: "1985-12-21"}
-      exercice_valide_avant: {id: LEGIARTI000006752430, depuis: "1985-12-21"}
-      effet_au_trimestre_civil: {id: LEGIARTI000006752439, depuis: "1985-12-21"}
     notes: >-
+      LA LOI N° 48-50 du 12 janvier 1948, qui crée la caisse, vaut depuis le
+      13 ; la ligne s'ouvre au 1er janvier, borne de l'année que la
+      cotisation exige, et ses renvois ne citent pas cette loi : le contrôle
+      des renvois (`questions.des_renvois_des_regimes`) la lirait en défaut
+      du 1er au 12 janvier.
       AVANT 1959, LA PENSION ENTIÈRE SEULE : R. 723-35 n'ouvre la pension
       proportionnelle qu'à une cessation « survenue postérieurement au
       1er janvier 1959 » — la ligne suivante s'ouvre donc le 2 janvier, et la
@@ -96,9 +93,9 @@ liquidation:
     exercice_valide_avant: {avocat: 1948-01-13}
     avantages_non_contributifs: [reversion]
     textes:
-      seuil_du_forfait: {id: LEGIARTI000006752984, depuis: "1985-12-21"}
-      exercice_valide_avant: {id: LEGIARTI000006752430, depuis: "1985-12-21"}
-      effet_au_trimestre_civil: {id: LEGIARTI000006752439, depuis: "1985-12-21"}
+      seuil_du_forfait: {id: JORFTEXT000000522389, depuis: "1959-01-02"}
+      exercice_valide_avant: {id: JORFTEXT000000695329, depuis: "1948-01-13"}
+      effet_au_trimestre_civil: {id: JORFTEXT000000695329, depuis: "1948-01-13"}
     notes: >-
       LA PENSION PROPORTIONNELLE après vingt ans d'exercice, au prorata des
       années sur les quarante de la pension entière ; rien en deçà (R. 723-35,
@@ -118,8 +115,8 @@ liquidation:
     avantages_non_contributifs: [reversion]
     textes:
       seuil_du_forfait: {id: LEGIARTI000006752985, depuis: "1989-02-01"}
-      exercice_valide_avant: {id: LEGIARTI000006752430, depuis: "1985-12-21"}
-      effet_au_trimestre_civil: {id: LEGIARTI000006752439, depuis: "1985-12-21"}
+      exercice_valide_avant: {id: JORFTEXT000000695329, depuis: "1948-01-13"}
+      effet_au_trimestre_civil: {id: JORFTEXT000000695329, depuis: "1948-01-13"}
     notes: >-
       QUINZE ANS depuis le 1er février 1989 (R. 723-35) ; rien en deçà.
   - du: 1992-01-01
@@ -137,8 +134,8 @@ liquidation:
     avantages_non_contributifs: [reversion]
     textes:
       seuil_du_forfait: {id: LEGIARTI000006744359, depuis: "1992-01-01"}
-      exercice_valide_avant: {id: LEGIARTI000006752430, depuis: "1985-12-21"}
-      effet_au_trimestre_civil: {id: LEGIARTI000006752439, depuis: "1985-12-21"}
+      exercice_valide_avant: {id: JORFTEXT000000695329, depuis: "1948-01-13"}
+      effet_au_trimestre_civil: {id: JORFTEXT000000695329, depuis: "1948-01-13"}
     notes: >-
       DE 1992 À 2003, sous quinze ans, « une fraction de l'allocation visée à
       l'article L. 643-1 en fonction de cette durée » (L. 723-11), elle-même

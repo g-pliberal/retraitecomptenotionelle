@@ -62,3 +62,19 @@ la majoration au-delà de 220 trimestres ; la contribution équivalente avant
 2016 et les plafonds de 1992 à 2015, introuvables ; `textes.py --inscrire`,
 l'index LEGI n'étant pas dans le conteneur. La fiche suivante, au
 recensement du 2 décembre : la complémentaire de la CAVP.
+
+## Correctif du soir : la suite rouge de l'envoi
+
+Quatre rouges sur `main`. (1) `test_proprietes_z3` : les lignes de 1948 et de
+1959 citaient, pour `exercice_valide_avant`, `effet_au_trimestre_civil` et
+`seuil_du_forfait`, les articles R. 723 de la codification de 1985, qui ne
+valent que depuis le 21 décembre 1985. La ligne de 1948, ouverte au
+1er janvier par la borne d'année de la cotisation quand la loi n° 48-50 vaut
+depuis le 13, ne cite plus rien ; celle de 1959 cite le décret n° 60-883 pour
+le seuil de vingt ans. (2) `test_avantages` : la fiche
+`cnbf_majoration_duree_assurance` a sa ligne d'inventaire, avec la MDA.
+(3) La présomption du jour de naissance : le test de la majoration pour
+enfants déclare la naissance le 15. (4) Le contrôle de la DREES : la garantie
+remesurée, 37 262 M€ au lieu de 37 201. Le `manque` périmé de l'inventaire ne
+garde que les barèmes ramenés par les prix avant 2016. Aucun témoin de
+simulation ne bouge.
