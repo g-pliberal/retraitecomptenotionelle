@@ -499,6 +499,17 @@ RENVOIS_RANGES = {
     # L. 351-1-2 crée la surcote des périodes accomplies depuis le 1er janvier
     # 2004.
     ("msa_salaries", "surcote_bareme", 2004): ("LEGIARTI000006585724", "2004-01-01"),
+    # Les plus lourds, quatrième lot. Code des pensions civiles et militaires,
+    # L. 14, III, rédaction de la loi n° 2003-775, en vigueur le 1er janvier
+    # 2004 : « au nombre de trimestres de services effectués après le 1er
+    # janvier 2004, au-delà de l'âge de soixante ans et en sus du nombre de
+    # trimestres nécessaires » ; « Le nombre de trimestres correspondant est
+    # arrondi à l'entier supérieur » ; « 0,75 % par trimestre supplémentaire,
+    # dans la limite de vingt trimestres ».
+    ("fonction_publique_etat", "surcote_bareme", 2004): ("LEGIARTI000006362704", "2004-01-01"),
+    # Décret n° 2003-1306, article 20, II : les mêmes mots, pour la CNRACL,
+    # « arrondi à l'entier supérieur » sans renvoi à un décret.
+    ("cnracl", "surcote_bareme", 2004): ("LEGIARTI000006400883", "2004-01-01"),
 }
 
 

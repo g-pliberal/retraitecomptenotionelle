@@ -7,7 +7,8 @@ intitule: >-
   ans (actifs nés depuis le 1er septembre 1966) ou l'âge minoré majoré de dix (super-actifs
   nés depuis le 1er septembre 1971), soixante-deux ans avant ces générations ; trimestres
   de DURÉE depuis le jour où les conditions sont réunies, et non trimestres civils,
-  chacun au taux de sa date d'achèvement.
+  chacun au taux de sa date d'achèvement ; le trimestre entamé compte pour une pension
+  prenant effet avant 2009 (« arrondi à l'entier supérieur »).
 regimes: [cnracl, fonction_publique_etat, fspoeie]
 etat: conforme
 effet: >-
@@ -23,15 +24,30 @@ effet: >-
   `date_effet_mois_suivant`), et l'exemple 3 de la CNRACL, né le 1er janvier 1962, a
   ses six trimestres.
 sources:
-  lu_le: 2026-09-24
+  lu_le: 2026-12-02
   prochaine_relecture: 2027-03-31
   a_relire:
   - >-
-    La version de 2009 de L. 14 III (plafond de vingt trimestres) n'a pas été lue
-    sur Légifrance, seulement rapportée : la lire. Les exemples de la CNRACL pour
+    La loi n° 2008-1330, article 89, III, applique ses « trimestres entiers cotisés »
+    et son taux de 1,25 % « aux pensions prenant effet à compter du 1er avril 2009 »
+    (LEGIARTI000019959691) : une pension de janvier à mars 2009 garde l'arrondi à
+    l'entier supérieur et 0,75 %, quand le modèle coupe au 1er janvier 2009 (action
+    191, étape 7, quatrième lot, hors de son lot). Les exemples de la CNRACL pour
     les générations 1963 à 1966 datent d'avant la suspension de 2026 et ne sont pas
     transcrits.
   lectures:
+  - type: legifrance
+    reference: >-
+      L. 14, III, CPCMR, rédaction de la loi n° 2003-775 (LEGIARTI000006362704), en
+      vigueur du 1er janvier 2004 au 18 décembre 2008 : « trimestres de services effectués
+      après le 1er janvier 2004, au-delà de l'âge de soixante ans et en sus du nombre de
+      trimestres nécessaires » ; « arrondi à l'entier supérieur dans des conditions
+      définies par décret » ; « 0,75 % par trimestre supplémentaire, dans la limite de
+      vingt trimestres ». Les décrets de la CNRACL et des ouvriers de l'État, dans leur
+      rédaction de 2004, disent de même : « arrondi à l'entier supérieur ». Aucun décret ne
+      précise les conditions pour l'État (R. 26 ne vise que les trimestres
+      liquidables) : l'arrondi s'applique tel que la loi le dit.
+    date: 2004-01-01
   - type: legifrance
     reference: L. 14 CPCMR, LEGIARTI000048844775
     date: 2023-12-31
@@ -81,7 +97,8 @@ code:
     surcote_bareme: fonction_publique
   moteur: >-
     `surcote_bareme: fonction_publique` : 0,75 % dans la limite de vingt trimestres jusqu'en
-    2008, 1,25 % depuis (L. 14 III).
+    2008, 1,25 % depuis (L. 14 III) ; pour une pension prenant effet avant 2009, le
+    trimestre entamé de services compte (coefficientSurcoteDatee).
   javascript: >-
     moteur/js/droit/liquider.js : liquiderChaqueRegime, coefficientSurcoteDatee ;
     moteur/js/droit/ouvrir.js : ageSurcote, ageOuvertureCommun, derogationActive,

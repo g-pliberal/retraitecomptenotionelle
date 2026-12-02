@@ -148,6 +148,55 @@ def test_un_trimestre_de_duree_prend_le_taux_de_son_dernier_mois(simulateur):
     assert resultat.taux_liquidation == pytest.approx(0.75 * (1 + 3 * 0.0075 + 9 * 0.0125))
 
 
+@pytest.mark.parametrize("affiliation", [
+    "fonctionnaire_etat", "fonctionnaire_territorial_hospitalier"])
+@pytest.mark.parametrize("mois_apres_64_ans, trimestres", [(1, 1), (4, 2), (7, 3), (12, 4)])
+def test_de_2004_a_2008_le_trimestre_entame_de_surcote_compte(simulateur, affiliation,
+                                                               mois_apres_64_ans, trimestres):
+    """L. 14, III, rédaction de la loi n° 2003-775 (LEGIARTI000006362704), en
+    vigueur du 1er janvier 2004 au 18 décembre 2008 : le nombre de trimestres
+    « de services effectués après le 1er janvier 2004, au-delà de l'âge de
+    soixante ans et en sus du nombre de trimestres nécessaires » ; « Le nombre
+    de trimestres correspondant est arrondi à l'entier supérieur ». De même le
+    décret n° 2003-1306, article 20, II (LEGIARTI000006400883), pour la CNRACL
+    (et le décret n° 2004-1056, article 16, pour les ouvriers de l'État). Né le
+    1er janvier 1940, entré à vingt ans, il a sa durée depuis 2000 : parti le
+    1er août 2004, ses sept mois de services de 2004 font trois trimestres, et
+    non les deux entiers qu'en comptent les « trimestres entiers cotisés » de
+    la loi n° 2008-1330."""
+    carriere, resultat = _calculer(simulateur, affiliation, 1940, 20,
+                                   64 + mois_apres_64_ans / 12, jour=1)
+    assert (carriere.date_liquidation.annee,
+            carriere.date_liquidation.mois) == (2004 + mois_apres_64_ans // 12,
+                                                1 + mois_apres_64_ans % 12)
+    assert resultat.taux_liquidation == pytest.approx(0.75 * (1 + trimestres * 0.0075))
+
+
+@pytest.mark.parametrize("affiliation", [
+    "fonctionnaire_etat", "fonctionnaire_territorial_hospitalier"])
+def test_de_2004_a_2008_le_trimestre_entame_compte_meme_au_dela_de_la_duree_arrondie(
+        simulateur, affiliation):
+    """Le même texte, quand la durée requise vient d'être atteinte. Né le 1er
+    juillet 1941, entré à vingt-cinq ans le 1er juillet 1966, il a ses 150
+    trimestres le 1er janvier 2004 ; parti le 1er novembre 2004, il a dix mois
+    de services « après le 1er janvier 2004, au-delà de l'âge de soixante ans
+    et en sus du nombre de trimestres nécessaires », « arrondi à l'entier
+    supérieur » : quatre trimestres. Sa durée d'assurance, 153 trimestres (la
+    fraction de trente jours négligée), n'en borne pas le nombre : elle n'est
+    que la condition, « supérieure au nombre de trimestres nécessaires »."""
+    carriere, resultat = _calculer(simulateur, affiliation, 1941, 25, 60 + 40 / 12,
+                                   mois=7, jour=1)
+    assert (carriere.date_liquidation.annee, carriere.date_liquidation.mois) == (2004, 11)
+    assert resultat.trimestres_requis == 150
+    assert resultat.taux_liquidation == pytest.approx(0.75 * (1 + 4 * 0.0075))
+    # Né le 1er janvier 1944, entré à vingt-deux ans : ses 152 trimestres au
+    # 1er janvier 2004, parti le 1er février, un mois de plus ne fait pas une
+    # durée « supérieure » : aucune surcote.
+    _, juste = _calculer(simulateur, affiliation, 1944, 22, 60 + 1 / 12, jour=1)
+    assert juste.trimestres_requis == 152
+    assert juste.taux_liquidation == pytest.approx(0.75)
+
+
 # -- la pension différée ------------------------------------------------------
 
 #: Le coefficient du portage, sous un point d'indice qui rend 1 et note
