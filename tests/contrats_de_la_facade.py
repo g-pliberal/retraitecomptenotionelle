@@ -273,6 +273,7 @@ class _Regles_liquider:
             carriere_longue=False,
             code=None,
             provisoire=False,
+            sans_la_base=False,
     ) -> float: ...
     @staticmethod
     def abattre_au_dela_du_plafond(salaire, plafond, part) -> float: ...

@@ -46,6 +46,8 @@ from __future__ import annotations
 
 import pytest
 
+from outils_pont import dates_et_motifs
+
 from retraite_notionnelle.types_du_pont.carriere import Metier
 
 from facade import Carriere, Simulateur
@@ -317,7 +319,7 @@ def test_la_cavom_ouvre_l_inapte_a_62_ans_depuis_2025(
     assert actuel["liquidation_ouverte"], actuel["motif_ouverture"]
     # La complémentaire au départ demandé ; la base, que l'inaptitude n'ouvre
     # pas ici à 62 ans (écart déclaré ailleurs), à l'âge de sa génération.
-    assert actuel["departs"][0] == {"date_effet": attendue, "motif": "depart"}
+    assert dates_et_motifs(actuel["departs"])[0] == {"date_effet": attendue, "motif": "depart"}
     assert [d["motif"] for d in actuel["departs"][1:]] == ["ouverture"]
     pensions = {p["regime"]: p for p in actuel["pensions_par_regime"]}
     cavom = pensions["cavom_complementaire"]

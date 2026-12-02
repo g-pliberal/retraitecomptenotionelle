@@ -1076,7 +1076,8 @@ def actuel_des_donnees(actuel: dict) -> dict:
         "taux_liquidation": _flottant(actuel["taux_liquidation"]),
         "liquidation_ouverte": actuel["liquidation_ouverte"],
         "motif_ouverture": actuel["motif_ouverture"],
-        "departs": [{"date_effet": depart["date_effet"], "motif": depart["motif"]}
+        "departs": [{"date_effet": depart["date_effet"], "motif": depart["motif"],
+                     "regimes": list(depart["regimes"])}
                     for depart in actuel["departs"]],
     }
 

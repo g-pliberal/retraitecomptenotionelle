@@ -75,13 +75,16 @@ def _resume(liste) -> list[tuple[DateMois, list[str], str]]:
 
 def test_le_regime_general_de_l_agent_de_categorie_active_attend_l_age_legal(simulateur):
     """Partie de l'hôpital à cinquante-sept ans, l'aide-soignante n'a pas l'âge
-    légal : son régime général et ses complémentaires attendent le leur."""
+    légal : son régime général attend le sien. Son Arrco, qui se demande dix
+    ans au plus avant l'âge du taux plein (accord du 17 novembre 2017,
+    article 84, 2), part avec la CNRACL, au coefficient de son âge."""
     moteur = simulateur.scenario_actuel
     carriere = _aide_soignante(simulateur)
     legal = carriere.date_de_l_age(departs.age_legal(moteur, carriere))
     assert _resume(departs.departs(moteur, carriere)) == [
-        (carriere.date_liquidation, ["cnracl"], departs.MOTIF_DEPART),
-        (legal, ["arrco", "arrco_tranche_2", "regime_general"], departs.MOTIF_OUVERTURE),
+        (carriere.date_liquidation, ["arrco", "arrco_tranche_2", "cnracl"],
+         departs.MOTIF_DEPART),
+        (legal, ["regime_general"], departs.MOTIF_OUVERTURE),
     ]
 
 
@@ -125,8 +128,9 @@ def test_la_carriere_longue_s_ouvre_a_la_premiere_date_dont_le_texte_l_ouvre(
                                    "liquidation": declare})
     assert facade.trimestres_actuels(carriere) == cotises
     assert _resume(departs.departs(moteur, carriere)) == [
-        (carriere.date_liquidation, ["cnracl"], departs.MOTIF_DEPART),
-        (attendue, ["arrco", "arrco_tranche_2", "regime_general"], departs.MOTIF_OUVERTURE),
+        (carriere.date_liquidation, ["arrco", "arrco_tranche_2", "cnracl"],
+         departs.MOTIF_DEPART),
+        (attendue, ["regime_general"], departs.MOTIF_OUVERTURE),
     ]
 
 
@@ -147,8 +151,7 @@ def test_la_clause_de_sauvegarde_de_2023_garde_l_age_de_la_redaction_d_avant(sim
                                    "debut": "1981-11", "liquidation": "2023-07"})
     assert facade.trimestres_actuels(carriere) == 168
     assert _resume(departs.departs(moteur, carriere))[1] == (
-        DateMois(2023, 11), ["arrco", "arrco_tranche_2", "regime_general"],
-        departs.MOTIF_OUVERTURE)
+        DateMois(2023, 11), ["regime_general"], departs.MOTIF_OUVERTURE)
 
 def test_la_pension_militaire_est_servie_des_la_sortie_de_l_armee(simulateur):
     """Le militaire qui a ses services liquide en quittant l'armée : c'est la
@@ -322,19 +325,19 @@ def test_l_echeancier_inscrit_un_depart_par_date(simulateur):
     evenements = {e.contenu.id: e.contenu for e in journal if e.sorte == "evenement"}
     assert evenements["depart_assure_2022-02-01"].origine == "acte"
     assert evenements["depart_assure_2027-11-01"].origine == "induit"
-    assert evenements["depart_assure_2027-11-01"].vise == {
-        "regimes": ["arrco", "arrco_tranche_2", "regime_general"]}
+    assert evenements["depart_assure_2027-11-01"].vise == {"regimes": ["regime_general"]}
     assert sum(e.sorte == "liquidation" for e in journal) == 2
 
 
 def test_faire_vivre_ne_sert_une_pension_qu_a_partir_de_sa_date(simulateur):
     """À l'échéance de 2026, le régime général de l'aide-soignante ne lui est
-    pas encore servi ; il l'est en 2028, parti de son propre montant."""
+    pas encore servi, son Arrco l'est, partie avec la CNRACL ; le régime
+    général l'est en 2028, parti de son propre montant."""
     moteur = simulateur.scenario_actuel
     carriere = _aide_soignante(simulateur)
     resultat = moteur.calculer(carriere)
     en_2026 = faire_vivre(simulateur, carriere, resultat, 2026)
-    assert {r.regime for r in en_2026.regimes} == {"cnracl"}
+    assert {r.regime for r in en_2026.regimes} == {"arrco", "arrco_tranche_2", "cnracl"}
     en_2028 = faire_vivre(simulateur, carriere, resultat, 2028)
     general = {r.regime: r for r in en_2028.regimes}["regime_general"]
     [pension] = [p for p in resultat.pensions_par_regime if p.regime == "regime_general"]

@@ -46,7 +46,7 @@ from retraite_notionnelle.calendrier import DateMois
 from retraite_notionnelle.types_du_pont.carriere import Metier
 
 from facade import Carriere, Simulateur, departs
-from outils_pont import servi_et_fige
+from outils_pont import dates_et_motifs, servi_et_fige
 
 REQUETE = {
     "age_reference": "fixe_apres_bascule", "bascule": "2026",
@@ -84,7 +84,7 @@ def servis():
 def test_la_crpnpac_se_sert_a_son_age_et_le_regime_general_au_sien(servis, age):
     actuel = servis[age]
     assert actuel["liquidation_ouverte"], actuel["motif_ouverture"]
-    assert actuel["departs"] == DEPARTS[age]
+    assert dates_et_motifs(actuel["departs"]) == DEPARTS[age]
 
 
 def test_le_premier_depart_ne_liquide_que_la_crpnpac():

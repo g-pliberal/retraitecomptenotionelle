@@ -33,7 +33,7 @@ from retraite_notionnelle.calendrier import DateMois
 
 import facade
 from facade import Simulateur, departs
-from outils_pont import Saisies
+from outils_pont import Saisies, base_au_depart_declare
 
 
 @pytest.fixture(scope="module")
@@ -109,7 +109,7 @@ def test_l_exemple_3_de_la_circulaire_n_a_pas_la_clause(simulateur):
         interruptions="1990:1990:education_enfant, 2023:2023:sans_activite")
     # 164 de son activité et 4 de l'AVPF.
     assert facade.trimestres_actuels(carriere) == 168
-    assert resultat.motif_ouverture == "non_ouverte"
+    assert base_au_depart_declare(resultat)["motif_ouverture"] == "non_ouverte"
 
 
 def test_la_clause_ne_garde_rien_a_qui_est_ne_apres_1963(simulateur):
@@ -125,7 +125,7 @@ def test_la_clause_ne_garde_rien_a_qui_est_ne_apres_1963(simulateur):
         simulateur, sexe="F", salaire="0.6", naissance="1964-01-15", debut="1980-12",
         liquidation="2024-02", interruptions="2023:2023:sans_activite")
     assert facade.trimestres_actuels(carriere) == 169
-    assert resultat.motif_ouverture == "non_ouverte"
+    assert base_au_depart_declare(resultat)["motif_ouverture"] == "non_ouverte"
 
 
 def test_la_clause_garde_son_age_au_fonctionnaire(simulateur):
@@ -156,7 +156,9 @@ def test_le_regime_qui_attend_ne_garde_la_date_d_avant_qu_aux_generations_de_la_
     au salaire moyen, elle gagne cette année-là 1 791 €, qui valent trois
     trimestres de 200 heures au SMIC du 1er janvier 1981, 2,254721 €
     (R. 351-9 CSS : 1 791 / 450,94 = 3,97) ; puis 164 de 1982 à 2022, et deux
-    en 2023 avant la date d'effet."""
+    en 2023 avant la date d'effet. Son Arrco, qu'elle peut demander dix ans
+    avant soixante-sept ans (accord du 17 novembre 2017, article 84, 2), part
+    avec la pension de l'hôpital, au départ déclaré."""
     carriere = Saisies().carriere({
         "sexe": "F", "enfants": "0", "salaire": "1", "unite_revenu": "moyen",
         "profil": "plat", "statut": "salarie_prive_non_cadre",
@@ -166,4 +168,5 @@ def test_le_regime_qui_attend_ne_garde_la_date_d_avant_qu_aux_generations_de_la_
     assert facade.trimestres_actuels(carriere) == 169
     lus = [(depart.date, sorted(depart.regimes))
            for depart in departs.departs(simulateur.scenario_actuel, carriere)]
-    assert lus[1] == (DateMois(2026, 11), ["arrco", "arrco_tranche_2", "regime_general"])
+    assert lus[1] == (DateMois(2026, 11), ["regime_general"])
+    assert {"arrco", "arrco_tranche_2"} <= set(lus[0][1])

@@ -30,6 +30,8 @@ from __future__ import annotations
 
 import pytest
 
+from outils_pont import dates_et_motifs
+
 from retraite_notionnelle.types_du_pont.carriere import LigneRelevee, Metier
 
 from facade import (Carriere, Simulateur, acquerir, commun, completer, compter, coordonner,
@@ -1749,7 +1751,7 @@ def test_la_complementaire_prend_effet_au_trimestre_civil_qui_suit(
     regime, date, coefficient = EFFETS_AU_TRIMESTRE_CIVIL[cle]
     servi = effets_des_liberaux["|".join(cle)]
     pensions = {p["regime"]: p for p in servi["pensions_par_regime"]}
-    [declare, reporte] = servi["departs"]
+    [declare, reporte] = dates_et_motifs(servi["departs"])
     assert declare["motif"] == "depart" and declare["date_effet"] < date
     assert reporte == {"date_effet": date, "motif": "trimestre_civil"}
     le_premier = f"servie à partir du 1er {_MOIS[int(date[5:7]) - 1]} {date[:4]}"

@@ -25,6 +25,10 @@ export const SANS_LEUR_BASE = new Set(["carpv_complementaire", "cavec_complement
 /** La fiche des coefficients d'anticipation de l'Ircantec (article 16). */
 export const FICHE_DES_COEFFICIENTS_IRCANTEC = "coefficient_anticipation_ircantec";
 
+/** La fiche dont les versions disent ce qui exonère des coefficients
+ * d'anticipation de l'Agirc et de l'Arrco, et l'anticipation sans la base. */
+export const FICHE_DES_COEFFICIENTS_AGIRC_ARRCO = "coefficients_anticipation_agirc_arrco";
+
 /**
  * Dernière année pour laquelle le régime a des paramètres : celle où finit sa
  * dernière ligne de cotisation, 2100 au plus.

@@ -52,7 +52,7 @@ from retraite_notionnelle.config import RACINE_DONNEES
 from retraite_notionnelle.donnees.chargement import charger_table_par_generation
 from retraite_notionnelle.donnees.regimes import CatalogueRegimes
 
-from outils_pont import servi_et_fige
+from outils_pont import base_au_depart_declare, servi_et_fige
 
 REQUETE = {
     "age_reference": "fixe_apres_bascule", "bascule": "2026",
@@ -156,7 +156,7 @@ def test_le_droit_s_ouvre_a_l_age_de_l_161_17_2_et_pas_un_mois_avant(servis, nai
     assert a_l_age["liquidation_ouverte"], a_l_age["motif_ouverture"]
     annees, mois = _avant(ouverture)
     avant = servis[f"{statut}|{naissance}|{annees}|{mois}"]
-    assert not avant["liquidation_ouverte"]
+    assert not base_au_depart_declare(avant)["liquidation_ouverte"]
 
 
 # -- chaque âge des tables et des fiches tombe sur un mois entier ---------------

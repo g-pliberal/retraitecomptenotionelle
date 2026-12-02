@@ -48,6 +48,7 @@ from retraite_notionnelle.types_du_pont.carriere import Carriere as CarriereNue
 
 import facade
 from contrats_de_la_facade import contrat_de_l_entree, contrat_de_la_regle
+from outils_pont import base_au_depart_declare
 from facade import (Carriere, NonTransmissible, Simulateur, acquerir, commun, completer, departs,
                     foyer, invalidite, liquider, ouvrir, regles_de_la_reversion, reversion)
 
@@ -257,8 +258,8 @@ def test_calculer_rend_le_resultat_entier_du_scenario_1(simulateur):
     tardif = simulateur.scenario_actuel.calculer(
         simulateur.carriere_simple(**{**SALARIE, "age_liquidation": 60}))
     assert type(tardif) is ResultatActuel
-    assert tardif.liquidation_ouverte is False
-    assert tardif.motif_ouverture == "non_ouverte"
+    assert base_au_depart_declare(tardif) == {"motif_ouverture": "non_ouverte",
+                                              "liquidation_ouverte": False}
     assert tardif.age_ouverture_opposable == pytest.approx(62.75)
     assert type(tardif.trimestres_valides) is int
     assert type(tardif.fiabilite) is Fiabilite

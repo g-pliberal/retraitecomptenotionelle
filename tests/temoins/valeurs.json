@@ -6,13 +6,13 @@
   "valeur": "dab6c9a3438a4ab0"
  },
  "test_avantages.py::par_carriere::1960": {
-  "valeur": "084444068cacb1ee"
+  "valeur": "4d9594dfb612e5fe"
  },
  "test_cout.py::grille du coût bâtie": {
   "valeur": "8320b50a8e185a69"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard": {
-  "valeur": "983ec6fae9786f7a"
+  "valeur": "37547eb2f5e806ee"
  },
  "test_cycle_de_vie_portage.py::contributions agent_chemins_fer_secondaires-1930": {
   "valeur": "713dde7075f725b1"
@@ -162,13 +162,13 @@
   "valeur": "2d78dc8a08d2992a"
  },
  "test_pont.py::coût des avantages": {
-  "valeur": "7c3147bb1fc39115"
+  "valeur": "8026938bbc19aa02"
  },
  "test_pont.py::dates des départs des facteurs de la dépense": {
   "valeur": "3f02fbdd62b702eb"
  },
  "test_pont.py::décomposition des avantages": {
-  "valeur": "bbf45cdf188bdb6d"
+  "valeur": "4c36593a35ea4d98"
  },
  "test_pont.py::grille d'essai du coût": {
   "valeur": "32a0213d3c00f092"

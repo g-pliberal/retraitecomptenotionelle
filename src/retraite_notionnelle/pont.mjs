@@ -926,7 +926,7 @@ function actuelEnDonnees(actuel) {
     taux_liquidation: actuel.taux_liquidation,
     liquidation_ouverte: actuel.liquidation_ouverte,
     motif_ouverture: actuel.motif_ouverture,
-    departs: actuel.departs.map(({ date_effet, motif }) => ({ date_effet, motif })),
+    departs: actuel.departs.map(({ date_effet, motif, regimes }) => ({ date_effet, motif, regimes })),
   };
 }
 

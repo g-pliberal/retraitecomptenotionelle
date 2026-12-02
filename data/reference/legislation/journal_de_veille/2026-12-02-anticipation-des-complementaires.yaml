@@ -1,0 +1,21 @@
+date: "2026-12-02"
+session: "action 191 : l'Agirc-Arrco se demande sans la base, dix ans au plus avant l'âge du taux plein"
+consulte: >-
+  L'index KALI du dépôt : accord national interprofessionnel du 17 novembre
+  2017, articles 84 et 85 (KALIARTI000036731926) ; accord du 18 mars 2011 et
+  ses annexes ; avenant n° 15 du 16 mars 2023. L'index LEGI : arrêté du
+  30 décembre 1970 (Ircantec), article 16 (LEGIARTI000024266924) ; règlement
+  du RCI de 2012, articles 11 et 12 (LEGIARTI000054891893).
+trouve: >-
+  L'article 84, 2, laisse demander l'Agirc-Arrco au plus tôt dix ans avant
+  l'âge du 1° de L. 351-8, au coefficient de l'âge (0,43 à dix ans), et
+  l'accord de 2011 le disait dès le 1er juillet 2011 ; le moteur ne l'ouvrait
+  qu'avec la base. Corrigé dans la fiche
+  `coefficients_anticipation_agirc_arrco` et `ouvrir.js`. Le RCI n'ouvre ses
+  points qu'à l'âge de L. 161-17-2, et son article 12 ne donne pas d'écart de
+  comportement dans les cas essayés. Détail :
+  docs/feuille_de_route/191/2026-12-02-anticipation-des-complementaires.md.
+reste: >-
+  L'anticipation de l'Arrco à cinquante-cinq ans, de 1996 à juin 2011, non
+  servie (approximation déclarée de la fiche) ; l'âge du 1° bis et du III de
+  L. 351-8 pour le RCI depuis 2024, non modélisé ni chiffré.

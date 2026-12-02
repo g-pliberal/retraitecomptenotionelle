@@ -19,7 +19,8 @@ from retraite_notionnelle.web.site import ErreurSite
 
 import facade
 from facade import Carriere, Parametres, Simulateur, faire_vivre, invalidite, ouvrir
-from outils_pont import RefusDuPortage, Saisies, refus_de_la_saisie, saisie_du_portage
+from outils_pont import (RefusDuPortage, Saisies, base_au_depart_declare, refus_de_la_saisie,
+                         saisie_du_portage)
 
 
 @pytest.fixture
@@ -367,10 +368,12 @@ def test_l_inapte_part_a_soixante_deux_ans_au_taux_plein(saisies):
     assert inapte.trimestres_valides < inapte.trimestres_requis
     assert "taux 50.000%" in _pension(inapte, "regime_general").detail
     assert "coefficient" not in _pension(inapte, "arrco").detail
+    # Sans l'inaptitude, le régime général attend l'âge légal ; l'Arrco, que
+    # l'assuré peut demander dix ans avant soixante-sept ans (accord de 2017,
+    # article 84, 2), part seule au départ déclaré, au coefficient de son âge.
     autre = _actuel(saisies, **champs)
-    assert not autre.liquidation_ouverte
-    assert "taux 45.000%" in _pension(autre, "regime_general").detail
-    assert "coefficient d'anticipation" in _pension(autre, "arrco").detail
+    assert not base_au_depart_declare(autre)["liquidation_ouverte"]
+    assert "coefficient d'anticipation 0.7800" in _pension(autre, "arrco").detail
 
 
 def test_l_ircantec_sert_l_inapte_sans_coefficient(saisies):
@@ -1001,7 +1004,7 @@ def test_avant_2015_l_incapacite_declaree_n_etablit_pas_les_80_pour_cent(saisies
     167 − 60 = 107 validés suffisent à cinquante-sept ans (version de 2015)."""
     en_2012 = _actuel(saisies, naissance="1955-06-01", debut="1985-01",
                       liquidation="2012-06", handicap="1985-01")
-    assert en_2012.motif_ouverture == "non_ouverte"
+    assert base_au_depart_declare(en_2012)["motif_ouverture"] == "non_ouverte"
     en_2015 = _actuel(saisies, naissance="1958-06-01", debut="1988-01",
                       liquidation="2015-06", handicap="1988-01")
     assert en_2015.trimestres_valides == 109
@@ -1019,7 +1022,7 @@ def test_l_incapacite_donne_le_taux_plein_a_soixante_deux_ans(saisies):
     assert actuel.trimestres_valides < actuel.trimestres_requis
     assert "taux 50.000%" in _pension(actuel, "regime_general").detail
     assert "coefficient" not in _pension(actuel, "arrco").detail
-    assert _actuel(saisies, **champs).motif_ouverture == "non_ouverte"
+    assert base_au_depart_declare(_actuel(saisies, **champs))["motif_ouverture"] == "non_ouverte"
 
 
 def test_le_depart_des_handicapes_passe_avant_l_inaptitude(saisies):

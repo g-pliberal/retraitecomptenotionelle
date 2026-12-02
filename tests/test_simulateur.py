@@ -32,6 +32,7 @@ from retraite_notionnelle.donnees.simulateur import SCENARIOS_NOTIONNELS
 # deux derniers, ceux du solveur de l'inversion, sont à ``tests/js/inversion.test.js``.
 import facade
 from facade import Carriere, Simulateur, completer, liquider, ouvrir, releve
+from outils_pont import base_au_depart_declare
 
 #: Témoins versionnés : ce que des sources extérieures ont réellement publié.
 RACINE_TEMOINS = Path(__file__).resolve().parent / "temoins"
@@ -2997,10 +2998,14 @@ def test_la_decote_est_plafonnee_a_vingt_trimestres(simulateur):
     """Le taux ne descend pas sous 37,5 %, quelle que soit l'anticipation.
 
     Sans ce plafond, un départ dix ans avant l'heure retirait la moitié de la
-    pension de base là où le droit n'en retire que le quart.
+    pension de base là où le droit n'en retire que le quart. Né en 1965, le
+    salarié parti à cinquante-sept ans ou plus demande déjà son Agirc-Arrco
+    (accord du 17 novembre 2017, article 84, 2), et le scénario décrit alors
+    sa base à l'âge légal, à dix-sept trimestres de décote : le plafond se
+    voit avant, au départ que rien n'ouvre.
     """
     resultats = {}
-    for age in (52, 57, 62):
+    for age in (52, 56):
         carriere = simulateur.carriere_simple(
             annee_naissance=1965, sexe="H", affiliation="salarie_prive_non_cadre",
             age_debut=25, age_liquidation=age,
@@ -3009,8 +3014,7 @@ def test_la_decote_est_plafonnee_a_vingt_trimestres(simulateur):
 
     # 50 % × (1 − 1,25 % × 20) = 37,5 %, et pas moins.
     assert resultats[52].taux_liquidation == pytest.approx(0.375)
-    assert resultats[57].taux_liquidation == pytest.approx(0.375)
-    assert resultats[62].taux_liquidation == pytest.approx(0.375)
+    assert resultats[56].taux_liquidation == pytest.approx(0.375)
 
 
 def test_l_age_d_annulation_de_la_decote_suit_la_generation(simulateur):
@@ -6923,8 +6927,8 @@ def test_le_droit_dit_si_la_liquidation_est_ouverte(simulateur):
         ))
 
     tardif = ouverture(23, 60)
-    assert tardif.liquidation_ouverte is False
-    assert tardif.motif_ouverture == "non_ouverte"
+    assert base_au_depart_declare(tardif) == {"motif_ouverture": "non_ouverte",
+                                              "liquidation_ouverte": False}
     # 62 ans et 9 mois depuis la suspension de la réforme (LFSS 2026).
     assert tardif.age_ouverture_opposable == pytest.approx(62.75)
 
@@ -6941,7 +6945,7 @@ def test_le_droit_dit_si_la_liquidation_est_ouverte(simulateur):
     assert precoce.age_ouverture_opposable == pytest.approx(60.0)
 
     # Mais pas à 58 ans : la durée cotisée n'y est pas encore.
-    assert ouverture(16, 58).liquidation_ouverte is False
+    assert not base_au_depart_declare(ouverture(16, 58))["liquidation_ouverte"]
 
 
 def test_l_avpf_porte_un_salaire_au_compte(simulateur):
@@ -8153,7 +8157,8 @@ def test_sans_la_duree_de_services_classes_le_droit_commun_reprend(simulateur):
                        age_bascule, 1.1),
             ],
         )
-        return simulateur.scenario_actuel.calculer(carriere).motif_ouverture
+        return base_au_depart_declare(
+            simulateur.scenario_actuel.calculer(carriere))["motif_ouverture"]
 
     assert ouverture(47) == "non_ouverte"   # dix ans de services actifs
     assert ouverture(37) == "age_legal"     # vingt ans
@@ -8586,7 +8591,7 @@ def test_carriere_longue_quatre_trimestres_pour_qui_est_ne_au_dernier_trimestre(
     for c in (septembre, novembre):
         assert min(ligne.annee for ligne in c.lignes) == 1983
         assert sum(l.trimestres_valides for l in c.lignes if l.annee == 1983) == 4
-    assert actuel.calculer(septembre).motif_ouverture == "non_ouverte"
+    assert base_au_depart_declare(actuel.calculer(septembre))["motif_ouverture"] == "non_ouverte"
     assert actuel.calculer(novembre).motif_ouverture == "carriere_longue"
     # Né en septembre, la porte des vingt ans reste la seule : 60 ans et
     # 9 mois pour la génération 1965 (D. 351-1-1, II). Né en novembre, celle
@@ -8600,15 +8605,17 @@ def test_carriere_longue_quatre_trimestres_pour_qui_est_ne_au_dernier_trimestre(
 
 
 def _motifs_d_ouverture_en_deux_moteurs(simulateur, construites: list[dict]) -> list[str]:
-    """Le motif d'ouverture du départ de chacune des carrières ``construites``,
-    des chronologies complétées, dans les deux moteurs : le JavaScript rend le
-    même, ou le test échoue ; sans node, le Python seul."""
+    """Le motif d'ouverture de la base au départ déclaré de chacune des
+    carrières ``construites``, des chronologies complétées, dans les deux
+    moteurs : le JavaScript rend le même, ou le test échoue ; sans node, le
+    Python seul (``base_au_depart_declare`` : l'Agirc-Arrco qui part seule
+    n'ouvre pas la base)."""
     import json
     import shutil
     import subprocess
 
-    motifs = [simulateur.scenario_actuel.calculer(
-        Carriere.depuis_chronologie(construite, simulateur.macro)).motif_ouverture
+    motifs = [base_au_depart_declare(simulateur.scenario_actuel.calculer(
+        Carriere.depuis_chronologie(construite, simulateur.macro)))["motif_ouverture"]
         for construite in construites]
     if shutil.which("node") is None:
         return motifs
@@ -8619,15 +8626,18 @@ import { Contexte } from "./moteur/js/contexte.js";
 const contexte = new Contexte(JSON.parse(readFileSync("moteur/donnees.json", "utf8")));
 const simulateur = contexte.simulateur();
 process.stdout.write(JSON.stringify(JSON.parse(process.argv[1]).map((construite) =>
-  simulateur.scenarioActuel.calculer(Carriere.depuisChronologie(construite, simulateur.macro))
-    .motif_ouverture)));
+  simulateur.scenarioActuel.calculer(Carriere.depuisChronologie(construite, simulateur.macro)))
+  .map(({ motif_ouverture, liquidation_ouverte, departs }) => ({
+    motif_ouverture, liquidation_ouverte,
+    departs: departs.map(({ motif, regimes }) => ({ motif, regimes })) }))));
 """
     execution = subprocess.run(
         ["node", "--input-type=module", "-e", script, json.dumps(construites)],
         cwd=RACINE_TEMOINS.parent.parent, capture_output=True, text=True,
         encoding="utf-8", check=False)
     assert execution.returncode == 0, execution.stderr[-2000:]
-    assert json.loads(execution.stdout) == motifs
+    assert [base_au_depart_declare(lu)["motif_ouverture"]
+            for lu in json.loads(execution.stdout)] == motifs
     return motifs
 
 

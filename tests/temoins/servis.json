@@ -1006,11 +1006,17 @@
     "departs": [
      {
       "date_effet": "2021-11-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "carpv_complementaire"
+      ]
      },
      {
       "date_effet": "2024-02-01",
-      "motif": "ouverture"
+      "motif": "ouverture",
+      "regimes": [
+       "cnavpl"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -1243,11 +1249,18 @@
     "departs": [
      {
       "date_effet": "2027-03-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "asv_conventionnes",
+       "cnavpl"
+      ]
      },
      {
       "date_effet": "2027-04-01",
-      "motif": "trimestre_civil"
+      "motif": "trimestre_civil",
+      "regimes": [
+       "carmf_complementaire"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -1709,9 +1722,25 @@
   "servi": {
    "actuel": {
     "avantages_appliques": [],
-    "departs": [],
-    "liquidation_ouverte": false,
-    "motif_ouverture": "non_ouverte",
+    "departs": [
+     {
+      "date_effet": "2014-04-01",
+      "motif": "depart",
+      "regimes": [
+       "agirc",
+       "arrco"
+      ]
+     },
+     {
+      "date_effet": "2014-05-01",
+      "motif": "ouverture",
+      "regimes": [
+       "regime_general"
+      ]
+     }
+    ],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
     "pension_annuelle": 22748.195426465834,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
@@ -1728,7 +1757,7 @@
       "type_calcul": "points"
      },
      {
-      "detail": "SR 33,378.92 € × taux 37.500% × 141/165",
+      "detail": "SR 33,378.92 € × taux 37.500% × 141/165 ; servie à partir du 1er mai 2014, 10,696.43 € de 2014, soit 10,696.43 € de 2014",
       "montant": 10696.426008272727,
       "regime": "regime_general",
       "type_calcul": "annuites"
@@ -1889,11 +1918,17 @@
     "departs": [
      {
       "date_effet": "2025-04-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "cavom_complementaire"
+      ]
      },
      {
       "date_effet": "2026-01-01",
-      "motif": "ouverture"
+      "motif": "ouverture",
+      "regimes": [
+       "cnavpl"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -3000,11 +3035,19 @@
     "departs": [
      {
       "date_effet": "2019-02-01",
-      "motif": "limite_d_age"
+      "motif": "limite_d_age",
+      "regimes": [
+       "fonction_publique_etat"
+      ]
      },
      {
       "date_effet": "2022-02-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "arrco",
+       "arrco_tranche_2",
+       "regime_general"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -3077,11 +3120,21 @@
     "departs": [
      {
       "date_effet": "2019-03-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "crpnpac",
+       "crpnpac_tranche_2"
+      ]
      },
      {
       "date_effet": "2026-12-01",
-      "motif": "ouverture"
+      "motif": "ouverture",
+      "regimes": [
+       "agirc",
+       "agirc_arrco",
+       "arrco",
+       "regime_general"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -3649,11 +3702,17 @@
     "departs": [
      {
       "date_effet": "2028-04-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "cavom_complementaire"
+      ]
      },
      {
       "date_effet": "2029-07-01",
-      "motif": "ouverture"
+      "motif": "ouverture",
+      "regimes": [
+       "cnavpl"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -4054,9 +4113,25 @@
   "servi": {
    "actuel": {
     "avantages_appliques": [],
-    "departs": [],
-    "liquidation_ouverte": false,
-    "motif_ouverture": "non_ouverte",
+    "departs": [
+     {
+      "date_effet": "2017-02-01",
+      "motif": "depart",
+      "regimes": [
+       "agirc",
+       "arrco"
+      ]
+     },
+     {
+      "date_effet": "2017-03-01",
+      "motif": "ouverture",
+      "regimes": [
+       "regime_general"
+      ]
+     }
+    ],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
     "pension_annuelle": 23963.70508043611,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
@@ -4073,7 +4148,7 @@
       "type_calcul": "points"
      },
      {
-      "detail": "SR 34,526.41 € × taux 37.500% × 144/166",
+      "detail": "SR 34,526.41 € × taux 37.500% × 144/166 ; servie à partir du 1er mars 2017, 11,231.48 € de 2017, soit 11,231.48 € de 2017",
       "montant": 11231.481209638558,
       "regime": "regime_general",
       "type_calcul": "annuites"
@@ -4929,11 +5004,17 @@
     "departs": [
      {
       "date_effet": "2025-01-01",
-      "motif": "trimestre_civil"
+      "motif": "trimestre_civil",
+      "regimes": [
+       "cavom_complementaire"
+      ]
      },
      {
       "date_effet": "2025-06-01",
-      "motif": "ouverture"
+      "motif": "ouverture",
+      "regimes": [
+       "cnavpl"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -5169,11 +5250,17 @@
     "departs": [
      {
       "date_effet": "2016-04-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "cnavpl"
+      ]
      },
      {
       "date_effet": "2017-11-01",
-      "motif": "ouverture"
+      "motif": "ouverture",
+      "regimes": [
+       "cprn_complementaire"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -6223,11 +6310,17 @@
     "departs": [
      {
       "date_effet": "2024-03-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "cavec_complementaire"
+      ]
      },
      {
       "date_effet": "2026-12-01",
-      "motif": "ouverture"
+      "motif": "ouverture",
+      "regimes": [
+       "cnavpl"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -7029,11 +7122,18 @@
     "departs": [
      {
       "date_effet": "1985-06-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "asv_auxiliaires_medicaux",
+       "cnavpl"
+      ]
      },
      {
       "date_effet": "1985-07-01",
-      "motif": "trimestre_civil"
+      "motif": "trimestre_civil",
+      "regimes": [
+       "carpimko_complementaire"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -7100,11 +7200,17 @@
     "departs": [
      {
       "date_effet": "2028-03-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "carpv_complementaire"
+      ]
      },
      {
       "date_effet": "2031-12-01",
-      "motif": "ouverture"
+      "motif": "ouverture",
+      "regimes": [
+       "cnavpl"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -7699,11 +7805,18 @@
     "departs": [
      {
       "date_effet": "2015-03-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "asv_directeurs_laboratoire",
+       "cnavpl"
+      ]
      },
      {
       "date_effet": "2015-04-01",
-      "motif": "trimestre_civil"
+      "motif": "trimestre_civil",
+      "regimes": [
+       "cavp_complementaire"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -7770,11 +7883,17 @@
     "departs": [
      {
       "date_effet": "2014-10-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "cprn_complementaire"
+      ]
      },
      {
       "date_effet": "2014-12-01",
-      "motif": "ouverture"
+      "motif": "ouverture",
+      "regimes": [
+       "cnavpl"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -7828,11 +7947,18 @@
     "departs": [
      {
       "date_effet": "1980-02-01",
-      "motif": "limite_d_age"
+      "motif": "limite_d_age",
+      "regimes": [
+       "ieg"
+      ]
      },
      {
       "date_effet": "1985-02-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "arrco",
+       "arrco_tranche_2"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -8826,11 +8952,18 @@
     "departs": [
      {
       "date_effet": "2016-03-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "asv_directeurs_laboratoire",
+       "cnavpl"
+      ]
      },
      {
       "date_effet": "2016-04-01",
-      "motif": "trimestre_civil"
+      "motif": "trimestre_civil",
+      "regimes": [
+       "cavp_complementaire"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -9392,11 +9525,17 @@
     "departs": [
      {
       "date_effet": "2009-09-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "cnavpl"
+      ]
      },
      {
       "date_effet": "2009-10-01",
-      "motif": "trimestre_civil"
+      "motif": "trimestre_civil",
+      "regimes": [
+       "cavp_complementaire"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -9666,11 +9805,18 @@
     "departs": [
      {
       "date_effet": "2024-04-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "cnavpl"
+      ]
      },
      {
       "date_effet": "2027-01-01",
-      "motif": "ouverture"
+      "motif": "ouverture",
+      "regimes": [
+       "asv_auxiliaires_medicaux",
+       "carpimko_complementaire"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -9738,11 +9884,18 @@
     "departs": [
      {
       "date_effet": "2017-03-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "asv_directeurs_laboratoire",
+       "cnavpl"
+      ]
      },
      {
       "date_effet": "2017-04-01",
-      "motif": "trimestre_civil"
+      "motif": "trimestre_civil",
+      "regimes": [
+       "cavp_complementaire"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -10107,11 +10260,17 @@
     "departs": [
      {
       "date_effet": "2018-04-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "cnavpl"
+      ]
      },
      {
       "date_effet": "2020-04-01",
-      "motif": "ouverture"
+      "motif": "ouverture",
+      "regimes": [
+       "cprn_complementaire"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -10173,11 +10332,17 @@
     "departs": [
      {
       "date_effet": "2030-04-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "cavom_complementaire"
+      ]
      },
      {
       "date_effet": "2032-01-01",
-      "motif": "ouverture"
+      "motif": "ouverture",
+      "regimes": [
+       "cnavpl"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -10299,7 +10464,10 @@
     "departs": [
      {
       "date_effet": "1980-02-01",
-      "motif": "limite_d_age"
+      "motif": "limite_d_age",
+      "regimes": [
+       "ieg"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -10794,11 +10962,17 @@
     "departs": [
      {
       "date_effet": "2015-03-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "cavec_complementaire"
+      ]
      },
      {
       "date_effet": "2017-03-01",
-      "motif": "ouverture"
+      "motif": "ouverture",
+      "regimes": [
+       "cnavpl"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -12015,11 +12189,18 @@
     "departs": [
      {
       "date_effet": "2026-08-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "asv_conventionnes",
+       "cnavpl"
+      ]
      },
      {
       "date_effet": "2026-10-01",
-      "motif": "trimestre_civil"
+      "motif": "trimestre_civil",
+      "regimes": [
+       "carmf_complementaire"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -12396,11 +12577,18 @@
     "departs": [
      {
       "date_effet": "2012-12-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "asv_directeurs_laboratoire",
+       "cnavpl"
+      ]
      },
      {
       "date_effet": "2013-01-01",
-      "motif": "trimestre_civil"
+      "motif": "trimestre_civil",
+      "regimes": [
+       "cavp_complementaire"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -13251,11 +13439,20 @@
     "departs": [
      {
       "date_effet": "2019-02-01",
-      "motif": "limite_d_age"
+      "motif": "limite_d_age",
+      "regimes": [
+       "fonction_publique_etat"
+      ]
      },
      {
       "date_effet": "2022-02-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "agirc_arrco",
+       "arrco",
+       "arrco_tranche_2",
+       "regime_general"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -14249,11 +14446,20 @@
     "departs": [
      {
       "date_effet": "2014-03-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "crpnpac",
+       "crpnpac_tranche_2"
+      ]
      },
      {
       "date_effet": "2026-12-01",
-      "motif": "ouverture"
+      "motif": "ouverture",
+      "regimes": [
+       "agirc",
+       "arrco",
+       "regime_general"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -14491,11 +14697,17 @@
     "departs": [
      {
       "date_effet": "2018-04-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "cavom_complementaire"
+      ]
      },
      {
       "date_effet": "2019-04-01",
-      "motif": "ouverture"
+      "motif": "ouverture",
+      "regimes": [
+       "cnavpl"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -14704,11 +14916,17 @@
     "departs": [
      {
       "date_effet": "2015-03-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "carpv_complementaire"
+      ]
      },
      {
       "date_effet": "2017-03-01",
-      "motif": "ouverture"
+      "motif": "ouverture",
+      "regimes": [
+       "cnavpl"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -14887,11 +15105,18 @@
     "departs": [
      {
       "date_effet": "2017-04-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "cnavpl"
+      ]
      },
      {
       "date_effet": "2017-12-01",
-      "motif": "ouverture"
+      "motif": "ouverture",
+      "regimes": [
+       "asv_auxiliaires_medicaux",
+       "carpimko_complementaire"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -16004,9 +16229,25 @@
   "servi": {
    "actuel": {
     "avantages_appliques": [],
-    "departs": [],
-    "liquidation_ouverte": false,
-    "motif_ouverture": "non_ouverte",
+    "departs": [
+     {
+      "date_effet": "2012-11-01",
+      "motif": "depart",
+      "regimes": [
+       "agirc",
+       "arrco"
+      ]
+     },
+     {
+      "date_effet": "2012-12-01",
+      "motif": "ouverture",
+      "regimes": [
+       "regime_general"
+      ]
+     }
+    ],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
     "pension_annuelle": 21544.60507164298,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
@@ -16023,7 +16264,7 @@
       "type_calcul": "points"
      },
      {
-      "detail": "SR 32,198.86 € × taux 36.250% × 139/164",
+      "detail": "SR 32,198.86 € × taux 36.250% × 139/164 ; servie à partir du 1er décembre 2012, 9,892.81 € de 2012, soit 9,892.81 € de 2012",
       "montant": 9892.80520865244,
       "regime": "regime_general",
       "type_calcul": "annuites"
@@ -16174,11 +16415,17 @@
     "departs": [
      {
       "date_effet": "1980-02-01",
-      "motif": "limite_d_age"
+      "motif": "limite_d_age",
+      "regimes": [
+       "ieg"
+      ]
      },
      {
       "date_effet": "1985-02-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "regime_general"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -16707,11 +16954,17 @@
     "departs": [
      {
       "date_effet": "2021-03-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "cavec_complementaire"
+      ]
      },
      {
       "date_effet": "2023-03-01",
-      "motif": "ouverture"
+      "motif": "ouverture",
+      "regimes": [
+       "cnavpl"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -16891,11 +17144,17 @@
     "departs": [
      {
       "date_effet": "2029-04-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "cavom_complementaire"
+      ]
      },
      {
       "date_effet": "2030-10-01",
-      "motif": "ouverture"
+      "motif": "ouverture",
+      "regimes": [
+       "cnavpl"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -17008,7 +17267,10 @@
     "departs": [
      {
       "date_effet": "1980-02-01",
-      "motif": "limite_d_age"
+      "motif": "limite_d_age",
+      "regimes": [
+       "ieg"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -17358,11 +17620,17 @@
     "departs": [
      {
       "date_effet": "2021-03-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "carpv_complementaire"
+      ]
      },
      {
       "date_effet": "2023-03-01",
-      "motif": "ouverture"
+      "motif": "ouverture",
+      "regimes": [
+       "cnavpl"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -17424,11 +17692,18 @@
     "departs": [
      {
       "date_effet": "2016-12-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "asv_directeurs_laboratoire",
+       "cnavpl"
+      ]
      },
      {
       "date_effet": "2017-01-01",
-      "motif": "trimestre_civil"
+      "motif": "trimestre_civil",
+      "regimes": [
+       "cavp_complementaire"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -17495,11 +17770,17 @@
     "departs": [
      {
       "date_effet": "2022-04-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "cnavpl"
+      ]
      },
      {
       "date_effet": "2024-01-01",
-      "motif": "ouverture"
+      "motif": "ouverture",
+      "regimes": [
+       "cprn_complementaire"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -17779,11 +18060,17 @@
     "departs": [
      {
       "date_effet": "2024-03-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "carpv_complementaire"
+      ]
      },
      {
       "date_effet": "2026-12-01",
-      "motif": "ouverture"
+      "motif": "ouverture",
+      "regimes": [
+       "cnavpl"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -18158,11 +18445,18 @@
     "departs": [
      {
       "date_effet": "2017-12-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "asv_directeurs_laboratoire",
+       "cnavpl"
+      ]
      },
      {
       "date_effet": "2018-01-01",
-      "motif": "trimestre_civil"
+      "motif": "trimestre_civil",
+      "regimes": [
+       "cavp_complementaire"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -18656,11 +18950,17 @@
     "departs": [
      {
       "date_effet": "2021-05-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "cnavpl"
+      ]
      },
      {
       "date_effet": "2021-07-01",
-      "motif": "trimestre_civil"
+      "motif": "trimestre_civil",
+      "regimes": [
+       "cavom_complementaire"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -18778,11 +19078,18 @@
     "departs": [
      {
       "date_effet": "2022-03-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "asv_directeurs_laboratoire",
+       "cnavpl"
+      ]
      },
      {
       "date_effet": "2022-04-01",
-      "motif": "trimestre_civil"
+      "motif": "trimestre_civil",
+      "regimes": [
+       "cavp_complementaire"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -18850,11 +19157,18 @@
     "departs": [
      {
       "date_effet": "2011-12-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "asv_directeurs_laboratoire",
+       "cnavpl"
+      ]
      },
      {
       "date_effet": "2012-01-01",
-      "motif": "trimestre_civil"
+      "motif": "trimestre_civil",
+      "regimes": [
+       "cavp_complementaire"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -19311,11 +19625,17 @@
     "departs": [
      {
       "date_effet": "2025-01-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "cavom_complementaire"
+      ]
      },
      {
       "date_effet": "2025-07-01",
-      "motif": "ouverture"
+      "motif": "ouverture",
+      "regimes": [
+       "cnavpl"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -19364,7 +19684,10 @@
     "departs": [
      {
       "date_effet": "2019-02-01",
-      "motif": "limite_d_age"
+      "motif": "limite_d_age",
+      "regimes": [
+       "fonction_publique_etat"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -19417,9 +19740,25 @@
   "servi": {
    "actuel": {
     "avantages_appliques": [],
-    "departs": [],
-    "liquidation_ouverte": false,
-    "motif_ouverture": "non_ouverte",
+    "departs": [
+     {
+      "date_effet": "2011-11-01",
+      "motif": "depart",
+      "regimes": [
+       "agirc",
+       "arrco"
+      ]
+     },
+     {
+      "date_effet": "2011-12-01",
+      "motif": "ouverture",
+      "regimes": [
+       "regime_general"
+      ]
+     }
+    ],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
     "pension_annuelle": 20438.224188053366,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
@@ -19436,7 +19775,7 @@
       "type_calcul": "points"
      },
      {
-      "detail": "SR 31,178.98 € × taux 35.000% × 139/163",
+      "detail": "SR 31,178.98 € × taux 35.000% × 139/163 ; servie à partir du 1er décembre 2011, 9,305.87 € de 2011, soit 9,305.87 € de 2011",
       "montant": 9305.872989042942,
       "regime": "regime_general",
       "type_calcul": "annuites"
@@ -19634,11 +19973,18 @@
     "departs": [
      {
       "date_effet": "2027-06-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "asv_conventionnes",
+       "cnavpl"
+      ]
      },
      {
       "date_effet": "2027-07-01",
-      "motif": "trimestre_civil"
+      "motif": "trimestre_civil",
+      "regimes": [
+       "carmf_complementaire"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -19992,11 +20338,18 @@
     "departs": [
      {
       "date_effet": "2026-12-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "asv_auxiliaires_medicaux",
+       "cnavpl"
+      ]
      },
      {
       "date_effet": "2027-01-01",
-      "motif": "trimestre_civil"
+      "motif": "trimestre_civil",
+      "regimes": [
+       "carpimko_complementaire"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -20119,11 +20472,17 @@
     "departs": [
      {
       "date_effet": "2028-03-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "cavec_complementaire"
+      ]
      },
      {
       "date_effet": "2031-12-01",
-      "motif": "ouverture"
+      "motif": "ouverture",
+      "regimes": [
+       "cnavpl"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -20303,11 +20662,18 @@
     "departs": [
      {
       "date_effet": "2019-05-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "asv_directeurs_laboratoire",
+       "cnavpl"
+      ]
      },
      {
       "date_effet": "2019-07-01",
-      "motif": "trimestre_civil"
+      "motif": "trimestre_civil",
+      "regimes": [
+       "cavp_complementaire"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -20617,11 +20983,17 @@
     "departs": [
      {
       "date_effet": "2023-04-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "cnavpl"
+      ]
      },
      {
       "date_effet": "2024-01-01",
-      "motif": "ouverture"
+      "motif": "ouverture",
+      "regimes": [
+       "cprn_complementaire"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -21319,11 +21691,18 @@
     "departs": [
      {
       "date_effet": "2018-04-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "carpimko_complementaire"
+      ]
      },
      {
       "date_effet": "2019-04-01",
-      "motif": "ouverture"
+      "motif": "ouverture",
+      "regimes": [
+       "asv_auxiliaires_medicaux",
+       "cnavpl"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -21446,11 +21825,18 @@
     "departs": [
      {
       "date_effet": "2027-05-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "asv_conventionnes",
+       "cnavpl"
+      ]
      },
      {
       "date_effet": "2027-07-01",
-      "motif": "trimestre_civil"
+      "motif": "trimestre_civil",
+      "regimes": [
+       "carmf_complementaire"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -21945,11 +22331,17 @@
     "departs": [
      {
       "date_effet": "2027-04-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "cavom_complementaire"
+      ]
      },
      {
       "date_effet": "2028-01-01",
-      "motif": "ouverture"
+      "motif": "ouverture",
+      "regimes": [
+       "cnavpl"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -22072,11 +22464,17 @@
     "departs": [
      {
       "date_effet": "2021-06-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "cnavpl"
+      ]
      },
      {
       "date_effet": "2021-07-01",
-      "motif": "trimestre_civil"
+      "motif": "trimestre_civil",
+      "regimes": [
+       "cavom_complementaire"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -23110,11 +23508,18 @@
     "departs": [
      {
       "date_effet": "2012-03-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "asv_directeurs_laboratoire",
+       "cnavpl"
+      ]
      },
      {
       "date_effet": "2012-04-01",
-      "motif": "trimestre_civil"
+      "motif": "trimestre_civil",
+      "regimes": [
+       "cavp_complementaire"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -23291,11 +23696,17 @@
     "departs": [
      {
       "date_effet": "2021-11-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "cavec_complementaire"
+      ]
      },
      {
       "date_effet": "2024-02-01",
-      "motif": "ouverture"
+      "motif": "ouverture",
+      "regimes": [
+       "cnavpl"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -23640,11 +24051,17 @@
     "departs": [
      {
       "date_effet": "2021-03-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "cnavpl"
+      ]
      },
      {
       "date_effet": "2021-04-01",
-      "motif": "trimestre_civil"
+      "motif": "trimestre_civil",
+      "regimes": [
+       "cavom_complementaire"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -24327,10 +24744,26 @@
   "servi": {
    "actuel": {
     "avantages_appliques": [],
-    "departs": [],
-    "liquidation_ouverte": false,
-    "motif_ouverture": "non_ouverte",
-    "pension_annuelle": 23288.042212171225,
+    "departs": [
+     {
+      "date_effet": "2015-09-01",
+      "motif": "depart",
+      "regimes": [
+       "agirc",
+       "arrco"
+      ]
+     },
+     {
+      "date_effet": "2015-10-01",
+      "motif": "ouverture",
+      "regimes": [
+       "regime_general"
+      ]
+     }
+    ],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 23297.31277253486,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -24346,8 +24779,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "SR 33,757.82 € × taux 37.500% × 142/165",
-      "montant": 10894.568161999998,
+      "detail": "SR 33,786.54 € × taux 37.500% × 142/165 ; servie à partir du 1er octobre 2015, 10,903.84 € de 2015, soit 10,903.84 € de 2015",
+      "montant": 10903.838722363636,
       "regime": "regime_general",
       "type_calcul": "annuites"
      }
@@ -24556,11 +24989,17 @@
     "departs": [
      {
       "date_effet": "2024-10-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "cavom_complementaire"
+      ]
      },
      {
       "date_effet": "2025-04-01",
-      "motif": "ouverture"
+      "motif": "ouverture",
+      "regimes": [
+       "cnavpl"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -24969,11 +25408,17 @@
     "departs": [
      {
       "date_effet": "2024-02-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "cnavpl"
+      ]
      },
      {
       "date_effet": "2024-04-01",
-      "motif": "trimestre_civil"
+      "motif": "trimestre_civil",
+      "regimes": [
+       "cavp_complementaire"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -25145,11 +25590,17 @@
     "departs": [
      {
       "date_effet": "2027-06-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "cnavpl"
+      ]
      },
      {
       "date_effet": "2027-07-01",
-      "motif": "trimestre_civil"
+      "motif": "trimestre_civil",
+      "regimes": [
+       "cavp_complementaire"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -25373,11 +25824,18 @@
     "departs": [
      {
       "date_effet": "2014-05-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "asv_directeurs_laboratoire",
+       "cnavpl"
+      ]
      },
      {
       "date_effet": "2014-07-01",
-      "motif": "trimestre_civil"
+      "motif": "trimestre_civil",
+      "regimes": [
+       "cavp_complementaire"
+      ]
      }
     ],
     "liquidation_ouverte": true,
@@ -25785,11 +26243,17 @@
     "departs": [
      {
       "date_effet": "2025-04-01",
-      "motif": "depart"
+      "motif": "depart",
+      "regimes": [
+       "cavom_complementaire"
+      ]
      },
      {
       "date_effet": "2026-01-01",
-      "motif": "ouverture"
+      "motif": "ouverture",
+      "regimes": [
+       "cnavpl"
+      ]
      }
     ],
     "liquidation_ouverte": true,

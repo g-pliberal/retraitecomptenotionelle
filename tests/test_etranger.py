@@ -28,7 +28,7 @@ from retraite_notionnelle.web.site import ErreurSite
 import facade
 from facade import Carriere, Simulateur, compter, coordonner, prolongee
 
-from outils_pont import RefusDuPortage, Saisies, refus_de_la_saisie, saisie_du_portage
+from outils_pont import RefusDuPortage, base_au_depart_declare, Saisies, refus_de_la_saisie, saisie_du_portage
 
 DONNEES = Path(__file__).resolve().parents[1] / "data"
 #: L'âge le plus tardif que la saisie date : un an sous l'âge terminal des
@@ -563,7 +563,7 @@ def test_la_carriere_longue_compte_les_periodes_etrangeres(saisies):
     francais = _actuel(saisies, **champs)
     portugais = _actuel(saisies, **champs, etranger1_pays="PT", etranger1_debut="1974-03",
                         etranger1_fin="1985-01")
-    assert francais.motif_ouverture == "non_ouverte"
+    assert base_au_depart_declare(francais)["motif_ouverture"] == "non_ouverte"
     assert portugais.motif_ouverture == "carriere_longue"
     assert portugais.trimestres_etrangers == 44
 

@@ -416,3 +416,35 @@ def simulations_du_portage(requetes: list[dict]) -> list[dict]:
         Path(chemin).unlink(missing_ok=True)
     assert execution.returncode == 0, execution.stderr[-2000:]
     return json.loads(execution.stdout)
+
+
+#: Les complémentaires qui se demandent sans leur base, dix ans au plus avant
+#: l'âge du taux plein (`ageAuPlusTotSansLaBase`, moteur/js/droit/ouvrir.js).
+def dates_et_motifs(departs) -> list[dict]:
+    """Chaque départ que le portage inscrit, sans les régimes qu'il sert : sa
+    date d'effet et son motif."""
+    return [{"date_effet": depart["date_effet"], "motif": depart["motif"]}
+            for depart in departs]
+
+
+COMPLEMENTAIRES_QUI_DEVANCENT = frozenset({
+    "agirc", "agirc_arrco", "agirc_entreprises_nouvelles", "arrco", "arrco_tranche_2",
+    "arrco_tranche_2_entreprises_nouvelles", "unirs", "ircantec", "ipacte", "igrante"})
+
+
+def base_au_depart_declare(actuel: dict) -> dict:
+    """Le motif et l'ouverture de la BASE au départ déclaré, dont parlent les
+    exemples des caisses de base et les tests de l'âge légal. Quand la base
+    ne s'y ouvre pas, l'assuré peut encore demander sa complémentaire,
+    l'Agirc-Arrco ou l'Ircantec, dix ans au plus avant l'âge du taux plein
+    (accord du 17 novembre 2017, article 84, 2 ; arrêté du 30 décembre 1970,
+    article 16) : elle part seule au départ déclaré, la base suit à son
+    ouverture, et le résumé du scénario 1 décrit ce second départ
+    (`resultatDesDeparts`). Au départ déclaré, la base n'est pas ouverte."""
+    lire = (lambda objet, cle: objet[cle]) if isinstance(actuel, dict) else getattr
+    departs = list(lire(actuel, "departs") or ())
+    if (len(departs) > 1 and lire(departs[0], "motif") == "depart"
+            and set(lire(departs[0], "regimes")) <= COMPLEMENTAIRES_QUI_DEVANCENT
+            and any(lire(depart, "motif") == "ouverture" for depart in departs[1:])):
+        return {"motif_ouverture": "non_ouverte", "liquidation_ouverte": False}
+    return {cle: lire(actuel, cle) for cle in ("motif_ouverture", "liquidation_ouverte")}

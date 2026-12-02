@@ -62,7 +62,7 @@ from __future__ import annotations
 
 import pytest
 
-from outils_pont import servi_et_fige
+from outils_pont import dates_et_motifs, servi_et_fige
 
 REQUETE = {
     "age_reference": "fixe_apres_bascule", "bascule": "2026",
@@ -124,7 +124,7 @@ def servis():
 def test_la_complementaire_se_sert_a_son_age_et_la_base_au_sien(servis, cle):
     actuel = servis["|".join(cle)]
     assert actuel["liquidation_ouverte"], actuel["motif_ouverture"]
-    assert actuel["departs"] == CAS[cle]
+    assert dates_et_motifs(actuel["departs"]) == CAS[cle]
 
 
 def test_la_cavp_n_ouvre_pas_avant_l_age_de_la_base(servis):
@@ -161,6 +161,6 @@ def test_la_carriere_longue_n_ouvre_pas_la_carpimko_avant_son_age():
         "carpimko_complementaire"]
     assert "servie à partir du 1er décembre 2017" in carpimko["detail"]
     de_1964 = servis["1964-03-10"]["actuel"]
-    assert de_1964["departs"][0] == {"date_effet": "2024-04-01", "motif": "depart"}
+    assert dates_et_motifs(de_1964["departs"])[0] == {"date_effet": "2024-04-01", "motif": "depart"}
     assert de_1964["departs"][1]["motif"] == "ouverture"
     assert de_1964["departs"][1]["date_effet"] > "2024-04-01"

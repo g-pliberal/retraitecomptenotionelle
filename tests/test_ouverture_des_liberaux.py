@@ -57,7 +57,7 @@ from retraite_notionnelle.donnees.regimes import CatalogueRegimes
 from retraite_notionnelle.types_du_pont.carriere import Metier
 
 from facade import Carriere, Simulateur, commun, departs, ouvrir
-from outils_pont import servi_et_fige
+from outils_pont import dates_et_motifs, servi_et_fige
 
 REQUETE = {
     "age_reference": "fixe_apres_bascule", "bascule": "2026",
@@ -115,7 +115,7 @@ def test_la_section_se_sert_a_soixante_ans_et_la_base_a_l_age_legal(servis, stat
     _naissance, soixante, legal = GENERATIONS[generation]
     actuel = servis[_cle(statut, generation)]
     assert actuel["liquidation_ouverte"], actuel["motif_ouverture"]
-    assert actuel["departs"] == [{"date_effet": soixante, "motif": "depart"},
+    assert dates_et_motifs(actuel["departs"]) == [{"date_effet": soixante, "motif": "depart"},
                                  {"date_effet": legal, "motif": "ouverture"}]
 
 

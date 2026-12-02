@@ -20,7 +20,7 @@ import { DUREES_AVANT_LE_DECRET } from "../regimes.js";
 import { Fiabilite, fiabiliteDepuisTexte, nomFiabilite } from "../serie.js";
 import * as categories from "./categories.js";
 import {
-  FICHE_DES_COEFFICIENTS_IRCANTEC, SANS_LEUR_BASE, ageDuTauxPleinDeLaPension,
+  FICHE_DES_COEFFICIENTS_AGIRC_ARRCO, FICHE_DES_COEFFICIENTS_IRCANTEC, SANS_LEUR_BASE, ageDuTauxPleinDeLaPension,
   ageLegalDeLAssure, dateDEffet, ligneCotisee, periodeDeLiquidation,
 } from "./commun.js";
 import * as compter from "./compter.js";
@@ -93,8 +93,12 @@ export const SANS_DATE_D_EFFET = "9999-12-01";
 
 /** Ce que l'étape « ouvrir le droit » dit d'une demande. */
 export class Ouverture {
-  constructor({ carriere, requis, age, motif, trimestresCotises, fiabilite }) {
+  constructor({ carriere, requis, age, motif, trimestresCotises, fiabilite,
+    sansLaBase = new Set() }) {
     this.carriere = carriere;
+    // Les complémentaires que la demande liquide avant leur base, que leur
+    // texte n'ouvre alors qu'au coefficient de l'âge (`ageAuPlusTotSansLaBase`).
+    this.sansLaBase = sansLaBase;
     this.requis = requis;
     this.age = age;
     this.motif = motif;
@@ -215,6 +219,7 @@ export function ouvrir(moteur, releve, regimes = null) {
   // plus précoce qui ouvre ce départ. Le même, sans l'invalidité ni
   // l'inaptitude : l'âge qu'elles devancent.
   let reference = references(moteur, releve, codes);
+  let sansLaBase = new Set();
   if (regimes !== null && reference.age === null) {
     // UNE COMPLÉMENTAIRE LIQUIDÉE SANS SA BASE, à sa date (`departs.js`) : la
     // demande ne tient aucun régime qui oppose une durée ou un âge. Celle qui
@@ -234,9 +239,34 @@ export function ouvrir(moteur, releve, regimes = null) {
         && enMois(ageLiquidation) >= enMois(auPlusTot)
         && enMois(ageLiquidation) < enMois(bases.age);
     };
+    sansLaBase = new Set(codes.filter(devance));
     const suitSaBase = codes.some((code) => !SANS_LEUR_BASE.has(code)
       && !ETAGES_DE_BASE.has(moteur.catalogue.obtenir(code).etage) && !devance(code));
     reference = suitSaBase ? bases : { ...reference, requis: bases.requis };
+  }
+  // UNE COMPLÉMENTAIRE QUI DEVANCE LE RÉGIME GÉNÉRAL, partie seule ou avec une
+  // autre base — la pension de la CNRACL d'une infirmière de catégorie
+  // active : l'Agirc-Arrco n'est servie sans abattement qu'« à l'âge auquel
+  // il a obtenu la pension d'assurance vieillesse du régime général ou du
+  // régime des assurances sociales agricoles à taux plein » (accord du
+  // 17 novembre 2017, article 84, 3), et la table des trimestres manquants
+  // est « subordonnée à la liquidation de la pension d'assurance vieillesse
+  // par les régimes de base visés au paragraphe 3 de l'article 84 »
+  // (article 85, 3) : tant que ces régimes ne s'ouvrent pas, l'âge seul.
+  if (regimes !== null) {
+    const attendent = droits.codes.filter(
+      (code) => REGIMES_DE_L_ARTICLE_84.has(code) && !regimes.has(code));
+    const salaries = attendent.length > 0 ? references(moteur, releve, attendent) : null;
+    if (salaries !== null && salaries.age !== null
+        && enMois(ageLiquidation) < enMois(salaries.age)) {
+      for (const code of codes) {
+        const periode = periodeDeLiquidation(moteur.catalogue.obtenir(code),
+          carriere.dateLiquidation);
+        if (periode !== null && ageAuPlusTotSansLaBase(moteur, periode, carriere) !== null) {
+          sansLaBase.add(code);
+        }
+      }
+    }
   }
   const requisReference = reference.requis || 160;
   const opposants = reference.opposants;
@@ -323,6 +353,7 @@ export function ouvrir(moteur, releve, regimes = null) {
     motif: motifOuverture,
     trimestresCotises,
     fiabilite,
+    sansLaBase,
   });
 }
 
@@ -1304,14 +1335,27 @@ export function periodesOpposantUneDuree(periodes) {
  * liquide, « normalement » à l'âge du taux plein, mais « au plus tôt dix ans
  * avant » (arrêté du 30 décembre 1970, article 16, I : cinquante-cinq ans
  * jusqu'au 30 juin 2011, l'âge du 1° de L. 351-8 diminué de dix ans depuis),
- * `anticipation_maximale_annees` de la version de la date d'effet.
+ * `anticipation_maximale_annees` de la version de la date d'effet ; l'Agirc et
+ * l'Arrco, puis le régime unifié, de même depuis le 1er juillet 2011, « au
+ * plus tôt, 10 ans avant » l'âge du 1° de L. 351-8 (accord du 18 mars 2011,
+ * article 3 ; accord du 17 novembre 2017, article 84, 2), pour les seuls
+ * régimes que la version nomme (`regimes_anticipes`) : le RCI, qui emprunte
+ * leur barème, n'ouvre ses points qu'à l'âge légal.
  */
 export function ageAuPlusTotSansLaBase(moteur, periode, carriere) {
   const date = dateDEffet(carriere);
-  if (periode.abattement_points !== "ircantec" || date === null) {
+  if (date === null) {
     return null;
   }
-  const bareme = moteur.fichesDatees.regle(FICHE_DES_COEFFICIENTS_IRCANTEC, date);
+  let bareme = null;
+  if (periode.abattement_points === "ircantec") {
+    bareme = moteur.fichesDatees.regle(FICHE_DES_COEFFICIENTS_IRCANTEC, date);
+  } else if (periode.abattement_points === "agirc_arrco") {
+    bareme = moteur.fichesDatees.regle(FICHE_DES_COEFFICIENTS_AGIRC_ARRCO, date);
+    if (!(bareme?.regimes_anticipes ?? []).includes(periode.regime)) {
+      return null;
+    }
+  }
   const annees = bareme?.anticipation_maximale_annees ?? null;
   return annees === null ? null : ageTauxPlein(moteur, periode, carriere) - annees;
 }
@@ -1328,6 +1372,10 @@ export function sansAgesPropres(moteur, periodes) {
   const communes = retenues.filter(([, periode]) => !periode.age_table);
   return communes.length > 0 ? communes : retenues;
 }
+
+/** Le régime général et celui des salariés agricoles, dont l'Agirc-Arrco
+ * suit la pension (accord du 17 novembre 2017, article 84, 3). */
+const REGIMES_DE_L_ARTICLE_84 = new Set(["msa_salaries", "regime_general"]);
 
 /** Les étages des régimes qui servent la pension de base. */
 const ETAGES_DE_BASE = new Set(["base", "integre"]);

@@ -23,7 +23,7 @@ import { Fiabilite, fiabiliteDepuisTexte, nomFiabilite } from "../serie.js";
 import * as acquerir from "./acquerir.js";
 import * as categories from "./categories.js";
 import {
-  FICHE_DES_COEFFICIENTS_IRCANTEC, ageLegalDeLAssure, dateDEffet, derniereAnnee,
+  FICHE_DES_COEFFICIENTS_AGIRC_ARRCO, FICHE_DES_COEFFICIENTS_IRCANTEC, ageLegalDeLAssure, dateDEffet, derniereAnnee,
   moisRevolusAu, periodeDeLiquidation,
 } from "./commun.js";
 import { servicesDuCodeDe1948, trimestresDeLaLigneEntre } from "./compter.js";
@@ -500,6 +500,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
           moteur, periode, carriere, trimestres, requisReference, ageLiquidation,
           anneeLiquidation, trimestresParRegime.get(code) ?? 0, parLeHandicap,
           parCategorie, durees, parLaCarriereLongue, code, provisoire,
+          ouverture.sansLaBase?.has(code) ?? false,
         );
         // LA TRANCHE C D'AVANT 2016 GARDE LE COEFFICIENT POUR ÂGE, même au
         // taux plein : voir le Python. Le coefficient affiché est celui de la
@@ -3611,8 +3612,8 @@ export function abattementIrcec(moteur, periode, carriere, trimestres, requis, a
 }
 
 /** La fiche dont les versions disent ce qui exonère des coefficients
- * d'anticipation de l'Agirc et de l'Arrco. */
-export const FICHE_DES_COEFFICIENTS_AGIRC_ARRCO = "coefficients_anticipation_agirc_arrco";
+ * d'anticipation de l'Agirc et de l'Arrco (`commun.js`). */
+export { FICHE_DES_COEFFICIENTS_AGIRC_ARRCO };
 
 /**
  * Ce qui exonère des coefficients d'anticipation de l'Agirc et de l'Arrco une
@@ -3789,7 +3790,7 @@ export function coefficientConvention1947(ageLiquidation) {
 
 export function abattementPoints(moteur, periode, carriere, trimestres, requis, ageLiquidation,
   anneeLiquidation, trimestresRegime = 0, handicap = false, categorie = null, durees = null,
-  carriereLongue = false, code = null, provisoire = false) {
+  carriereLongue = false, code = null, provisoire = false, sansLaBase = false) {
   // L'Ircantec a le même barème que l'Agirc-Arrco, et son texte l'écrit :
   // article 16 de l'arrêté du 30 décembre 1970, mêmes marches et mêmes deux
   // lectures. Voir le docstring du modèle Python. `trimestresRegime` est la
@@ -3804,6 +3805,13 @@ export function abattementPoints(moteur, periode, carriere, trimestres, requis, 
   // `code` : le régime liquidé, dont la CARCDSF ne majore que les trimestres
   // civils d'exercice (`trimestresCivilsDExercice`). `provisoire` : la
   // pension provisoire de la retraite progressive (`liquiderChaqueRegime`).
+  // `sansLaBase` : la pension liquidée avant celle du régime de base, qu'elle
+  // devance (`ouvrir.ageAuPlusTotSansLaBase`) : l'Agirc-Arrco ne la sert sans
+  // abattement qu'à l'âge du 1° de L. 351-8 ou à celui où l'assuré « a obtenu
+  // la pension d'assurance vieillesse du régime général [...] à taux plein »
+  // (accord du 17 novembre 2017, article 84, 1 et 3), et la table des
+  // trimestres manquants suit une pension de base liquidée (article 85 ;
+  // avenant n° 15) : avant, l'âge seul (article 84, 2).
   if (carriere.au_deces) {
     // La pension que l'assuré eût obtenue à son décès : la réversion d'une
     // complémentaire porte sur les points acquis, sans coefficient. Voir
@@ -3825,7 +3833,7 @@ export function abattementPoints(moteur, periode, carriere, trimestres, requis, 
       || periode.duree_requise_trimestres === undefined)
       && !periode.duree_requise_par_generation;
     const regle = exonerationsAgircArrco(moteur, periode, carriere);
-    if (regle !== null && !regle.exoneration_au_taux_plein) {
+    if (regle !== null && (!regle.exoneration_au_taux_plein || sansLaBase)) {
       parAgeSeul = true;
     }
     const bareme = baremeIrcantec(moteur, periode, carriere);

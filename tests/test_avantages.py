@@ -1075,3 +1075,22 @@ def test_le_cout_par_carriere_passe_par_le_portage_sans_le_moteur_python(monkeyp
     # apparaître au moins un avantage que la carrière réelle ne porte pas.
     assert len(lignes) > 10
     assert any(dose != propres for *_, propres, dose, _ in lignes)
+
+
+def test_la_carriere_longue_n_est_pas_refusee_pour_la_duree_de_sa_date():
+    """Sans la carrière longue, la base part à l'âge légal, et la durée requise
+    est celle de sa date d'effet (L. 161-17-3, loi n° 2025-1403) : 170
+    trimestres, quand le départ anticipé en demande 172. L'écart de durée tient
+    à la date que la carrière longue donne, non au retrait seul : la ligne
+    n'est pas refusée (`DUREE_REQUISE_EST_L_AVANTAGE`), comme celle de la
+    catégorie active. Une autre neutralisation par le scénario, l'âge de
+    jouissance militaire, l'est toujours."""
+    from types import SimpleNamespace
+
+    from retraite_notionnelle.avantages import _ecarts
+
+    cas = SimpleNamespace(code="smic_carriere_complete")
+    parts, refus = _ecarts(cas, 14665.0, 172, 0.0, {"carriere_longue": (13783.0, 170),
+                                                   "age_jouissance_militaire": (14000.0, 170)})
+    assert parts == {"carriere_longue": pytest.approx(882.0)}
+    assert list(refus) == ["age_jouissance_militaire"]

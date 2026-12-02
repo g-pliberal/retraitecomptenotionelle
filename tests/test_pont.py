@@ -533,7 +533,7 @@ def test_les_leviers_de_la_mesure_des_avantages_neutralisent_au_portage_comme_le
     la carrière longue, le motif de l'ouverture."""
     if shutil.which("node") is None:
         pytest.skip("node absent : le pont ne se vérifie pas ici")
-    from outils_pont import droit_et_fige
+    from outils_pont import base_au_depart_declare, droit_et_fige
     from test_avantages import _apprenti_puis_salarie
 
     carrieres = {code: pont.CarriereSimple(options)
@@ -552,7 +552,8 @@ def test_les_leviers_de_la_mesure_des_avantages_neutralisent_au_portage_comme_le
     for code in carrieres:
         reelle, sans = lus[f"{code}|reelle"], lus[f"{code}|sans"]
         if code == "carriere_longue":
-            assert (reelle["motif_ouverture"], sans["motif_ouverture"]) == (
+            assert (reelle["motif_ouverture"],
+                    base_au_depart_declare(sans)["motif_ouverture"]) == (
                 "carriere_longue", "non_ouverte")
         else:
             assert sans["pension_annuelle"] < reelle["pension_annuelle"], code

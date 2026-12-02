@@ -76,7 +76,7 @@ from pathlib import Path
 
 import pytest
 
-from outils_pont import droit_et_fige, periode_a_l_effet
+from outils_pont import base_au_depart_declare, droit_et_fige, periode_a_l_effet
 from retraite_notionnelle import pont
 from retraite_notionnelle.calendrier import DateMois
 
@@ -2112,8 +2112,9 @@ def _mesurer(exemple: dict, carriere, resultat, cle: str, droit=droit_et_fige):
     écart connu, à la valeur que le modèle rendait quand on l'a déclaré. Les
     grandeurs passées au pont s'y mesurent (``droit``) ; par défaut, le témoin
     du droit garde ce qu'il en rend (``droit_et_fige``)."""
-    if cle in ("trimestres_requis", "trimestres_valides", "taux_liquidation",
-               "motif_ouverture", "liquidation_ouverte"):
+    if cle in ("motif_ouverture", "liquidation_ouverte"):
+        return base_au_depart_declare(resultat)[cle]
+    if cle in ("trimestres_requis", "trimestres_valides", "taux_liquidation"):
         return resultat[cle]
     if cle == "age_ouverture":
         return _rendu(droit, "ouvrir.age_ouverture_droit", pont.MOTEUR, carriere)
@@ -2196,7 +2197,7 @@ def _mesurer(exemple: dict, carriere, resultat, cle: str, droit=droit_et_fige):
                 for regime, montant in majoration["par_regime"] if pensions.get(regime)}
     if cle == "non_ouverte_un_trimestre_plus_tot":
         _, plus_tot = _carriere_exemple(exemple, decalage_mois=-3)
-        return plus_tot["motif_ouverture"] == "non_ouverte"
+        return base_au_depart_declare(plus_tot)["motif_ouverture"] == "non_ouverte"
     if cle in ("trimestres_handicap_requis", "trimestres_valides_handicap_requis"):
         # La durée cotisée — et validée, quand la version l'exige — que le
         # départ anticipé des assurés handicapés demande à cette génération,

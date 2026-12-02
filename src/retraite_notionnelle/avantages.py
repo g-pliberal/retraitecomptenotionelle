@@ -377,14 +377,21 @@ MILITAIRES: frozenset[str] = frozenset({"militaire", "militaire_officier"})
 #: Avantages dont la DURÉE REQUISE fait partie, et pour lesquels le garde-fou de
 #: :func:`avantages_par_recalcul` ne s'applique donc pas.
 #:
-#: Le classement de l'emploi en est le seul : le XXIV, B de l'article 10 de la
-#: loi du 14 avril 2023 donne sa durée « pour les fonctionnaires bénéficiant, au
-#: titre de la catégorie active, d'un droit au départ à l'âge anticipé ». Elle
-#: n'est pas un effet de bord du retrait, elle est l'une des trois choses que le
-#: classement accorde. La jouissance militaire, elle, n'y est pas : ses 160
-#: trimestres viennent de la fiche du régime, et le retrait du droit d'âge les
-#: fait tomber sans qu'aucun texte l'attache à ce droit.
-DUREE_REQUISE_EST_L_AVANTAGE: frozenset[str] = frozenset({"categorie_active"})
+#: Le classement de l'emploi : le XXIV, B de l'article 10 de la loi du 14 avril
+#: 2023 donne sa durée « pour les fonctionnaires bénéficiant, au titre de la
+#: catégorie active, d'un droit au départ à l'âge anticipé ». Elle n'est pas un
+#: effet de bord du retrait, elle est l'une des trois choses que le classement
+#: accorde. La carrière longue : sans elle, la base part plus tard, à l'âge
+#: légal, et la durée requise est celle de sa date d'effet (L. 161-17-3,
+#: rédaction de la loi n° 2025-1403, article 105, VI : « aux pensions prenant
+#: effet à compter du 1er septembre 2026 ») ; le salarié ne garde au départ déclaré que sa complémentaire,
+#: qu'il peut demander dix ans avant l'âge du taux plein (accord du
+#: 17 novembre 2017, article 84, 2). L'écart de durée tient à la date que le
+#: départ anticipé donne, non au retrait seul. La jouissance militaire, elle,
+#: n'y est pas : ses 160 trimestres viennent de la fiche du régime, et le
+#: retrait du droit d'âge les fait tomber sans qu'aucun texte l'attache à ce
+#: droit.
+DUREE_REQUISE_EST_L_AVANTAGE: frozenset[str] = frozenset({"categorie_active", "carriere_longue"})
 
 
 @dataclass(frozen=True)

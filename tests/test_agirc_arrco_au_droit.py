@@ -537,6 +537,13 @@ def test_la_coupe_ne_change_pas_ce_que_le_moteur_lit():
         parametres = dict(v["contenu"]["parametres"])
         assert parametres.pop("trimestres_manquants_des_l_age_legal", None) == (
             debut < date(2023, 3, 16)), v["id"]
+        # Dès le 1er juillet 2011, la liquidation « au plus tôt, 10 ans avant »
+        # l'âge du 1° de L. 351-8 (accord du 18 mars 2011, article 3 ; accord
+        # de 2017, article 84, 2), que le RCI, qui emprunte le barème, n'a pas.
+        anticipes = (10, parents["exonerations"][1]["regimes"])
+        assert (parametres.pop("anticipation_maximale_annees", None),
+                parametres.pop("regimes_anticipes", None)) == (
+            anticipes if debut >= date(2011, 7, 1) else (None, None)), v["id"]
         lus.setdefault(quand, set()).add(json.dumps(parametres, sort_keys=True))
     assert lus == {"asf": {json.dumps(asf, sort_keys=True)},
                    "parents": {json.dumps(parents, sort_keys=True)},
