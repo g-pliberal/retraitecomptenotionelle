@@ -28,8 +28,17 @@ Vérification indépendante aux seuls textes, hors du code du modèle, sur
 quatre témoins, avec cinq fautes volontaires toutes détectées ; Z3 prouve
 que les versions des trois fiches couvrent chaque date depuis 1930 une fois
 et une seule (`architecture/integration-des-fiches/marins/` du dossier du
-projet). Relecture à l'aveugle sur Fable 5.2 avant l'envoi.
+projet). Relecture à l'aveugle sur Opus 5.5, Fable 5.2 étant à sa limite
+d'usage (consigne de Gilles du 1er décembre) : aucun constat faux ; une
+incohérence interne corrigée (l'indice majoré de 1985 à 2008 : 150 à 199, et
+non 158 à 199).
 
-**Reste.** Les grilles de 1951 et de 1978, et le rectificatif de 1983 de la
+**Reste.** Les réserves de la relecture, sans effet établi sur un
+résultat : la loi n° 50-1028, non lue, a pu introduire avant 1968 la
+catégorie des trois dernières années et le plafond de huit traitements, que
+la fiche date du code de 1968 ; les taux du marin de 1951 à 1991, marqués
+lus, n'ont pas leur transcription au dépôt ; les rédactions de R. 24 de 1991
+et de 2018 et celle de R. 5 de 1968 ne sont pas citées ; la bonification de
+1968 se dit lue quand `a_relire` demande encore son fac-similé. Les grilles de 1951 et de 1978, et le rectificatif de 1983 de la
 9e catégorie (complémentaire n° 14), non lus. La fiche suivante : la
 complémentaire des huissiers (CAVOM), dont les quatre patchs sont prêts.
