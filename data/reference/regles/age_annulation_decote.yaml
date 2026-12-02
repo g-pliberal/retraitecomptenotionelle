@@ -39,7 +39,7 @@ effet: >-
   version de 2011, 62 ans plus cinq ; la loi de 2023 sans la suspension garde 64 ans
   plus trois : 67 ans dès la génération 1955 sous les trois états du droit.
 sources:
-  lu_le: 2026-11-21
+  lu_le: 2026-12-02
   prochaine_relecture: 2027-06-30
   lectures:
   - type: legifrance
@@ -97,12 +97,27 @@ versions:
 - id: ordonnance_de_1982
   statut: supposee
   hypothese: >-
-    soixante-cinq ans, l'âge que R. 351-27 écrit à la codification du 21 décembre
-    1985 ; l'article 1er de l'ordonnance n° 82-270, qui définit le taux plein,
-    n'est pas dans l'index LEGI, qui n'en porte que l'article 9, et n'a pas été lu
-    au Journal officiel
+    soixante-cinq ans, l'âge où l'article 70 du décret n° 45-0179, rédaction du
+    décret n° 82-628, arrête la minoration (« soixante-cinquième anniversaire »),
+    et que R. 351-27 écrit à la codification du 21 décembre 1985 ; l'article 1er
+    de l'ordonnance n° 82-270, qui définit le taux plein, n'est pas dans l'index
+    LEGI, qui n'en porte que l'article 9, ni dans l'index JORF, qui n'a de 1982
+    que le titre du décret des salariés agricoles (relu le 2 décembre 2026)
   fiabilite: moyenne
   textes:
+  - id: LEGIARTI000006760657
+    article: >-
+      décret n° 45-0179 du 29 décembre 1945, article 70, rédaction du décret n° 82-628
+      du 21 juillet 1982
+    en_vigueur: 1982-07-23
+    citation: >-
+      « Pour l'application des articles L. 331, deuxième alinéa, et L. 332 du code de
+      la sécurité sociale » : à défaut de 150 trimestres, un coefficient de minoration
+      « fonction soit du nombre de trimestres correspondant à la durée séparant l'âge
+      auquel leur pension prend effet de leur soixante-cinquième anniversaire, soit du
+      nombre de trimestres supplémentaires qui leur serait nécessaire » ; « Le plus
+      petit de ces deux nombres est pris en considération » : nul à soixante-cinq ans
+    lu_le: 2026-12-02
   - id: LEGIARTI000006275868
     article: ordonnance n° 82-270 du 26 mars 1982, article 9
     en_vigueur: 1982-07-01

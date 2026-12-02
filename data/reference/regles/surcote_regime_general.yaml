@@ -32,7 +32,7 @@ effet: >-
   sont parties, et l'âge légal de la surcote se lit à la date d'effet. Aucune pension
   n'a bougé.
 sources:
-  lu_le: 2026-11-21
+  lu_le: 2026-12-02
   prochaine_relecture: 2027-06-30
   a_relire:
   - >-
@@ -60,6 +60,16 @@ sources:
       16 novembre 2026 ; décrets n° 2004-156, n° 2006-1611 (articles 1er à 3) et
       n° 2008-1509 (articles 5, 6 et 8), dans l'index du Journal officiel
     date: 2026-11-21
+  - type: legifrance
+    reference: >-
+      Artisans et commerçants, de 2004 à 2006 : L. 634-2 CSS, rédaction de la loi
+      n° 2003-775 (LEGIARTI000006743946, du 22 août 2003 au 3 août 2005), « calculées,
+      liquidées et servies dans les conditions définies [...] à l'article L. 351-1-2 »,
+      applicable « aux périodes accomplies à compter du 1er janvier 2004 » (article 25,
+      IV) ; D. 634-1 (LEGIARTI000006737962) leur rend applicables les chapitres 1er à 5
+      du titre V du livre III, D. 351-1-4 compris. Lus dans l'index LEGI à jour au 30
+      novembre 2026 (action 191, étape 7, cinquième lot).
+    date: 2026-12-02
   - type: circulaire_cnav
     reference: >-
       2004/37 du 15 juillet 2004, points 32 et 41 : « 5 x 0,75 % = 0,0375 »
@@ -224,6 +234,24 @@ versions:
       2009. Les dispositions des articles 6 et 7 sont applicables aux pensions prenant
       effet à compter du 1er avril 2009. »
     lu_le: 2026-11-21
+  - id: LEGIARTI000048697333
+    article: L. 634-2 du code de la sécurité sociale, rédaction du 28 décembre 2023
+    en_vigueur: 2023-12-28
+    citation: >-
+      les prestations des travailleurs indépendants « sont calculées, liquidées et
+      servies dans les conditions définies aux chapitres Ier à V et VIII du titre V du
+      livre III », L. 351-1-2 compris : la surcote des artisans et des commerçants est
+      celle du régime général
+    lu_le: 2026-12-02
+  - id: LEGIARTI000053356087
+    article: D. 634-1 du code de la sécurité sociale, rédaction du 1er janvier 2026
+    en_vigueur: 2026-01-01
+    citation: >-
+      « Sont applicables, en matière d'assurance vieillesse, aux travailleurs
+      indépendants [...] les dispositions règlementaires des chapitres 1er à 5 et 8 du
+      titre V du livre III, à l'exception des articles R. 351-11, R. 351-37-1 à R.
+      351-37-11 » : D. 351-1-4 compris
+    lu_le: 2026-12-02
   bornes:
     liquidation.date_effet: [2009-01-01, null]
   contenu:

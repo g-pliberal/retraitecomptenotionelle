@@ -205,6 +205,7 @@ liquidation:
        reversion, periodes_assimilees, carriere_longue]
     textes:
       duree_majoree_tous_regimes: {id: JORFARTI000002055400, depuis: "2004-01-01"}
+      surcote_bareme: {id: LEGIARTI000006743946, depuis: "2004-01-01"}
     notes: >-
       Loi Fillon de 2003 : durée requise au-delà de 160 trimestres, création
       de la surcote et de la retraite anticipée pour carrière longue. Le

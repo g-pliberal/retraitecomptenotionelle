@@ -289,6 +289,7 @@ liquidation:
     textes:
       decote_par_generation: {id: LEGIARTI000006760657, depuis: "1983-04-01"}
       duree_requise_par_generation: {id: LEGIARTI000006760657, depuis: "1983-04-01"}
+      age_taux_plein_par_generation: {id: LEGIARTI000006760657, depuis: "1983-04-01"}
     notes: >-
       ORDONNANCE DU 26 MARS 1982 : taux plein ouvert dès 60 ans pour
       150 trimestres. C'est l'abaissement d'âge de 65 à 60 ans que le

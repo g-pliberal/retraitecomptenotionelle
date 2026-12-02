@@ -1,16 +1,14 @@
 # Étape 4 de la note 0009, deuxième session : les renvois sans texte, classés par leur poids
 
-**Reprise, au 2 décembre 2026.** L'étape 7 de la note 0009 mène les lots
-de cette note. Il reste 235 renvois sans texte cité. Les renvois sans effet
-sont rangés, sauf 57 qui s'ouvrent le jour où naît le fichier de leur
-régime : ils attendent la règle que le propriétaire fixera au point d'arrêt.
-Les trente plus lourds passent par lots de six, chacun lu au texte et relu
-par une autre session, quelques règles contrôlées hors du dépôt. Les rangs
-1 à 23 et 25 sont publiés (`2026-12-02-etape-7-renvois-lourds-lot-4.md`).
-Continuer par le cinquième et dernier lot, rangs 26 à 31, dans l'ordre du
-tableau plus bas. Puis point d'arrêt : le compte au propriétaire, qui
-décide des autres, et les questions que les notes des troisième et
-quatrième lots lui laissent.
+**Reprise, au 2 décembre 2026.** Les trente renvois les plus lourds sont
+passés, en cinq lots ; c'est le point d'arrêt de l'étape 7 de la note 0009.
+Il reste 233 renvois sans texte cité. Rien ne se reprend avant que le
+propriétaire ait tranché les sept points que rassemble la fin de
+`2026-12-02-etape-7-renvois-lourds-lot-5.md`, dont la règle des renvois qui
+s'ouvrent le jour où naît le fichier de leur régime. Deux corrections, que
+la même note décrit, se mènent chacune dans une session à elle. Ensuite
+seulement, les renvois sans texte qui restent, dans l'ordre du tableau plus
+bas.
 
 Le 22 novembre 2026, la nuit, sur Opus 5.5. Aucun fichier du dépôt n'est
 touché hors cette note : la mesure tourne hors du dépôt, sur le paquet du

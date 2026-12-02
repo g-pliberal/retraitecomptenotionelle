@@ -510,6 +510,19 @@ RENVOIS_RANGES = {
     # Décret n° 2003-1306, article 20, II : les mêmes mots, pour la CNRACL,
     # « arrondi à l'entier supérieur » sans renvoi à un décret.
     ("cnracl", "surcote_bareme", 2004): ("LEGIARTI000006400883", "2004-01-01"),
+    # Les plus lourds, cinquième lot. Le même article 70 du décret n° 45-0179 que
+    # la décote : la minoration court sur « le nombre de trimestres correspondant
+    # à la durée séparant l'âge auquel leur pension prend effet de leur
+    # soixante-cinquième anniversaire » ; à soixante-cinq ans, le taux plein, au
+    # 1er avril 1983 (ordonnance n° 82-270, article 9).
+    ("regime_general", "age_taux_plein_par_generation", 1983):
+        ("LEGIARTI000006760657", "1983-04-01"),
+    # L. 634-2, rédaction de la loi n° 2003-775 : les prestations des artisans et
+    # des commerçants « sont calculées, liquidées et servies dans les conditions
+    # définies [...] à l'article L. 351-1-2 », « applicables aux périodes
+    # accomplies à compter du 1er janvier 2004 » (article 25, IV) ; D. 634-1 y
+    # rend applicable D. 351-1-4, 0,75 % par trimestre.
+    ("organic", "surcote_bareme", 2004): ("LEGIARTI000006743946", "2004-01-01"),
 }
 
 
