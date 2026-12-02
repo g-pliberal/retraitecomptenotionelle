@@ -8061,7 +8061,7 @@ def test_les_exploitants_agricoles_ont_la_surcote_du_regime_general(simulateur):
     scenario = simulateur.scenario_actuel
     carriere = simulateur.carriere_simple(
         annee_naissance=1953, sexe="H", affiliation="exploitant_agricole",
-        age_debut=22, age_liquidation=64,
+        age_debut=22, age_liquidation=64, jour_naissance=15,
     )
     periode = _periode(simulateur, "msa_non_salaries", 2017)
     assert periode.type_calcul == "mixte" and periode.surcote_points == "regime_general"
