@@ -12,3 +12,9 @@ tests/test_regle_de_chacun.py
 tests/test_justesse.py::test_aucune_partie_prouvee_ne_recule tests/test_justesse.py::test_les_preuves_du_depot_suivent_leur_format
 tests/test_filets.py::test_le_rapport_et_le_cliquet_se_tiennent tests/test_filets.py::test_l_echantillon_fixe_du_rapport_n_a_pas_plus_d_anomalies_que_le_rapport_n_en_compte
 tests/test_textes.py::test_la_liste_du_depot_tient_et_son_cliquet_est_juste tests/test_textes.py::test_aucune_loi_modifiee_n_attend_sa_reponse_au_dela_de_quatorze_jours
+# Ceux qui ont rougi main du 1er au 2 décembre 2026 après des envois dont la
+# suite rapide était verte : les ancres de la prose qui lisent le dépôt, la
+# ligne d'inventaire de chaque avantage, les décomptes des pages, la garantie
+# du panorama, les référents et les affirmations du site.
+tests/test_prose_ancres.py tests/test_avantages.py::test_toute_fiche_qui_sert_un_avantage_a_sa_ligne_d_inventaire tests/test_avantages.py::test_une_fiche_hors_inventaire_existe_et_dit_pourquoi tests/test_web_revues.py::test_aucune_page_ne_compte_plus_de_quatre_systemes tests/test_controle_drees_panorama.py::test_la_garantie_de_la_page_sert_plus_de_monde_et_coute_plus_que_l_aspa_et_l_asv tests/test_cout.py::test_les_trimestres_pour_enfants_datent_le_taux_plein
+tests/test_referents.py::test_nos_retraites_ouvre_decote_et_surcote_comme_le_depot_sauf_ses_erreurs tests/test_referents.py::test_le_droit_au_31_aout_2023_garde_les_trimestres_d_enfant_reputes_cotises tests/test_affirmations.py::test_le_controle_passe

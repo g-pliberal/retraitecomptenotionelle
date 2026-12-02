@@ -163,6 +163,23 @@ CONTROLES = {
 
 #: Les tests qui ne sont pas du niveau de leur fichier.
 EXCEPTIONS = {
+    # Sous la seconde chacun, ils ont rougi main du 1er au 2 décembre 2026
+    # après des envois dont la suite rapide était verte (``test_niveaux.py``,
+    # ``GARDES_RAPIDES``).
+    ("test_avantages.py", "test_toute_fiche_qui_sert_un_avantage_a_sa_ligne_d_inventaire"):
+        "rapide",
+    ("test_avantages.py", "test_une_fiche_hors_inventaire_existe_et_dit_pourquoi"): "rapide",
+    ("test_web_revues.py", "test_aucune_page_ne_compte_plus_de_quatre_systemes"): "rapide",
+    ("test_controle_drees_panorama.py",
+     "test_la_garantie_de_la_page_sert_plus_de_monde_et_coute_plus_que_l_aspa_et_l_asv"):
+        "rapide",
+    ("test_cout.py", "test_les_trimestres_pour_enfants_datent_le_taux_plein"): "rapide",
+    ("test_referents.py",
+     "test_nos_retraites_ouvre_decote_et_surcote_comme_le_depot_sauf_ses_erreurs"): "rapide",
+    ("test_referents.py",
+     "test_le_droit_au_31_aout_2023_garde_les_trimestres_d_enfant_reputes_cotises"): "rapide",
+    # Les témoins entiers refaits, une minute : la suite complète le joue.
+    ("test_sorties_figees.py", "test_le_temoin_refait_revient_a_l_octet"): "complet",
     # Le portage lit les versions de la réversion dans le paquet, que GitHub
     # refait avant de jouer la suite complète.
     ("test_reversion.py",

@@ -1081,6 +1081,33 @@ def verifier_ancres(fichier: str, texte: str) -> tuple[str, list[Anomalie]]:
     return ANCRE.sub(remplacer, texte), anomalies
 
 
+#: Les sondes qui recalculent par le modèle, node ou pytest : ``ancres_muettes``
+#: ne les interroge pas, la fabrique le fait.
+SONDES_DU_MODELE = frozenset({"mesure", "portage", "tests", "difference"})
+
+
+def ancres_muettes(fichier: str, texte: str) -> list[Anomalie]:
+    """Les ancres dont la sonde est inconnue ou ne répond pas, parmi celles qui
+    lisent le dépôt : quelques secondes, sans rien recalculer du modèle, ni
+    comparer la valeur à la prose (``tests/test_prose_ancres.py``)."""
+    anomalies: list[Anomalie] = []
+    citations = _blocs_de_code(texte)
+    for trouve in ANCRE.finditer(texte):
+        nom, argument = trouve.group(1), trouve.group(2)
+        ligne = texte.count("\n", 0, trouve.start()) + 1
+        if ligne in citations or nom in SONDES_DU_MODELE:
+            continue
+        if nom not in SONDES:
+            anomalies.append(Anomalie(fichier, ligne, "sonde", f"sonde inconnue « {nom} »"))
+            continue
+        try:
+            SONDES[nom](argument)
+        except Exception as souci:                      # noqa: BLE001
+            anomalies.append(Anomalie(fichier, ligne, "sonde",
+                                      f"{nom}({argument}) ne répond pas : {souci}"))
+    return anomalies
+
+
 def verifier_zones(fichier: str, texte: str, zonage: Zonage) -> list[Anomalie]:
     """Dans une zone d'état, un chiffre nu est une promesse que rien ne tient."""
     anomalies: list[Anomalie] = []

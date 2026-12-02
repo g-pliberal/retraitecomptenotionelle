@@ -36,7 +36,27 @@ GARDES_RAPIDES = (
     ("test_prose.py", "test_les_notes_de_la_feuille_de_route_se_rangent_par_action"),
     ("test_parcours.py", "test_aucun_compte_du_parcours_ne_s_ecrit_a_la_main"),
     ("test_parcours.py", "test_aucun_tableau_de_carriere_ne_s_ecrit_a_la_main"),
+    # Ceux qui ont rougi main du 1er au 2 décembre 2026, chacun sous la
+    # seconde, après des envois dont la suite rapide était verte.
+    ("test_avantages.py", "test_toute_fiche_qui_sert_un_avantage_a_sa_ligne_d_inventaire"),
+    ("test_avantages.py", "test_une_fiche_hors_inventaire_existe_et_dit_pourquoi"),
+    ("test_web_revues.py", "test_aucune_page_ne_compte_plus_de_quatre_systemes"),
+    ("test_controle_drees_panorama.py",
+     "test_la_garantie_de_la_page_sert_plus_de_monde_et_coute_plus_que_l_aspa_et_l_asv"),
+    ("test_cout.py", "test_les_trimestres_pour_enfants_datent_le_taux_plein"),
+    ("test_referents.py", "test_nos_retraites_ouvre_decote_et_surcote_comme_le_depot_sauf_ses_erreurs"),
+    ("test_referents.py", "test_le_droit_au_31_aout_2023_garde_les_trimestres_d_enfant_reputes_cotises"),
 )
+
+#: Ce qui refait les témoins entiers, une minute, n'est pas une règle : la
+#: suite complète le joue, la suite rapide revient vers ses deux minutes.
+HORS_DE_LA_SUITE_RAPIDE = (
+    ("test_sorties_figees.py", "test_le_temoin_refait_revient_a_l_octet"),
+)
+
+
+def test_ce_qui_refait_les_temoins_n_est_pas_de_la_suite_rapide():
+    assert [t for t in HORS_DE_LA_SUITE_RAPIDE if conftest.niveau(*t) == "rapide"] == []
 
 
 def test_les_gardes_d_une_seconde_sont_de_la_suite_rapide():
