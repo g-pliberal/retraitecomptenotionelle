@@ -435,6 +435,26 @@ RENVOIS_RANGES = {
     ("msa_non_salaries", "assiette_plancher", 1990): ("LEGIARTI000006774785", "1990-01-01"),
     ("msa_non_salaries", "salaire_reference_par_generation", 2026):
         ("LEGIARTI000051289367", "2026-01-01"),
+    # Les plus lourds, premier lot, lus au texte (étape 7 de la note 0009).
+    # Loi n° 2003-775, article 25 : L. 351-1-2, la durée « accomplie après l'âge
+    # prévu au premier alinéa de l'article L. 351-1 et au-delà de la limite »
+    # donne lieu à majoration ; « IV. - Les dispositions du présent article sont
+    # applicables aux périodes accomplies à compter du 1er janvier 2004 ».
+    ("regime_general", "surcote_bareme", 2004): ("JORFARTI000001644265", "2004-01-01"),
+    # Loi n° 2003-775, article 66, III : le coefficient de minoration et l'âge
+    # où il s'annule, « Jusqu'en 2005 : Sans objet », puis « 2006 : 0,125 % :
+    # Limite d'âge moins 16 trimestres », jusqu'en 2019 ; le code des pensions
+    # « dans sa rédaction issue des articles 42 à 64 » s'applique depuis le
+    # 1er janvier 2004.
+    ("fonction_publique_etat", "bareme_decote", 2004): ("LEGIARTI000006758610", "2004-01-01"),
+    # Décret n° 45-0179, article 70, II, rédaction du décret n° 82-628 « pour
+    # l'application des articles L. 331, deuxième alinéa, et L. 332 », dans leur
+    # rédaction de l'ordonnance n° 82-270, qui « entreront en vigueur le 1er
+    # avril 1983 » (article 9, LEGIARTI000006275868) : « Pour chaque trimestre
+    # ainsi retenu, le coefficient de minoration à appliquer au "taux plein" est
+    # 2,5 p. 100 », le plus petit des trimestres jusqu'au soixante-cinquième
+    # anniversaire et de ceux qui manquent aux 150.
+    ("regime_general", "decote_par_generation", 1983): ("LEGIARTI000006760657", "1983-04-01"),
 }
 
 
@@ -482,3 +502,14 @@ def test_la_banque_de_france_ne_renvoie_a_l_age_legal_qu_a_compter_de_2025():
     debuts = sorted(d for (r, c, d) in _series()
                     if r == "banque_de_france" and c == "age_ouverture_par_generation")
     assert debuts == [2025]
+
+
+def test_la_decote_du_regime_general_ne_renvoie_a_sa_fiche_qu_au_1er_avril_1983():
+    """La décote par trimestre manquant naît de l'ordonnance n° 82-270, en
+    vigueur le 1er avril 1983 (article 9) : avant, le taux croît avec l'âge seul
+    (fiche `decote_avant_1983`), et la fiche `decote_regime_general` « ne dit
+    rien de ces pensions » (version `avant_l_ordonnance_de_1982`, coefficient
+    nul). Le renvoi s'ouvrait au 1er janvier 1972."""
+    debuts = sorted(s["du"] for (r, c, d), s in _series().items()
+                    if r == "regime_general" and c == "decote_par_generation")
+    assert debuts == ["1983-04-01"]

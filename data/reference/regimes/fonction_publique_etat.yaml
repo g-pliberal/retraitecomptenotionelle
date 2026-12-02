@@ -113,6 +113,7 @@ liquidation:
       [bonifications, categorie_active, majoration_enfants, reversion, minimum_garanti]
     textes:
       age_taux_plein_par_generation: {id: JORFARTI000002020831, depuis: "2004-01-01"}
+      bareme_decote: {id: LEGIARTI000006758610, depuis: "2004-01-01"}
     notes: >-
       Loi Fillon de 2003 : alignement de la durée sur le privé, création
       d'une décote et d'une surcote dans la fonction publique, création du

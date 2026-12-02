@@ -117,7 +117,6 @@ liquidation:
     duree_requise_trimestres: 150
     trimestres_retenus_maximum: 128
     taux_plein: 0.50
-    decote_par_generation: decote_regime_general
     salaire_reference: 10_meilleures_annees
     regles_du_salaire_annuel_moyen: salaire_annuel_moyen
     decote_par_trimestre: 0.025
@@ -162,7 +161,6 @@ liquidation:
     duree_requise_trimestres: 150
     trimestres_retenus_maximum: 136
     taux_plein: 0.50
-    decote_par_generation: decote_regime_general
     salaire_reference: 10_meilleures_annees
     regles_du_salaire_annuel_moyen: salaire_annuel_moyen
     decote_par_trimestre: 0.025
@@ -183,7 +181,6 @@ liquidation:
     duree_requise_trimestres: 150
     trimestres_retenus_maximum: 144
     taux_plein: 0.50
-    decote_par_generation: decote_regime_general
     salaire_reference: 10_meilleures_annees
     regles_du_salaire_annuel_moyen: salaire_annuel_moyen
     decote_par_trimestre: 0.025
@@ -203,7 +200,6 @@ liquidation:
     age_taux_plein: 65
     duree_requise_trimestres: 150
     taux_plein: 0.50
-    decote_par_generation: decote_regime_general
     salaire_reference: 10_meilleures_annees
     regles_du_salaire_annuel_moyen: salaire_annuel_moyen
     decote_par_trimestre: 0.025
@@ -226,7 +222,6 @@ liquidation:
     age_taux_plein: 65
     duree_requise_trimestres: 150
     taux_plein: 0.50
-    decote_par_generation: decote_regime_general
     salaire_reference: 10_meilleures_annees
     regles_du_salaire_annuel_moyen: salaire_annuel_moyen
     decote_par_trimestre: 0.025
@@ -252,7 +247,6 @@ liquidation:
     age_taux_plein: 65
     duree_requise_trimestres: 150
     taux_plein: 0.50
-    decote_par_generation: decote_regime_general
     salaire_reference: 10_meilleures_annees
     regles_du_salaire_annuel_moyen: salaire_annuel_moyen
     decote_par_trimestre: 0.025
@@ -292,6 +286,8 @@ liquidation:
     avantages_non_contributifs:
       [minimum_contributif, minimum_vieillesse, majoration_enfants, mda,
        avpf, reversion, periodes_assimilees]
+    textes:
+      decote_par_generation: {id: LEGIARTI000006760657, depuis: "1983-04-01"}
     notes: >-
       ORDONNANCE DU 26 MARS 1982 : taux plein ouvert dès 60 ans pour
       150 trimestres. C'est l'abaissement d'âge de 65 à 60 ans que le
@@ -348,6 +344,7 @@ liquidation:
        avpf, reversion, periodes_assimilees, carriere_longue]
     textes:
       duree_majoree_tous_regimes: {id: JORFARTI000002055400, depuis: "2004-01-01"}
+      surcote_bareme: {id: JORFARTI000001644265, depuis: "2004-01-01"}
     notes: >-
       Loi Fillon du 21 août 2003 : création de la surcote, décote allégée,
       dispositif « carrières longues », durée indexée sur l'espérance de vie.
