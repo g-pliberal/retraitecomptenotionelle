@@ -1,0 +1,338 @@
+schema_version: 1
+id: cavp_capitalisation
+intitule: >-
+  Volet en capitalisation de la complémentaire de la CAVP, « créé en 1962 » (mémento
+  2020) : ce que le pharmacien verse au-delà de la part répartie, cinq fois la
+  cotisation de référence, va à un compte individuel que le conseil d'administration
+  revalorise chaque année, et que la liquidation convertit en rente viagère selon
+  l'âge, des tables de mortalité et un taux technique « au plus égal au taux maximum
+  réglementaire ». La classe se choisissait (jusqu'au 30 juin 2015), au moins la
+  classe 3 depuis le 1er juillet 2009 ; elle se lit au revenu depuis le 1er juillet
+  2015, en onze classes depuis 2020. Un compte notionnel ne porte pas ce volet.
+domaine: cotisations
+regimes: [cavp_complementaire]
+etape: acquerir_les_droits
+face: droit
+etat: pas_encore_modelisee
+lit:
+- l'année de cotisation, qui choisit la rédaction de l'article 2 du décret n° 49-580 et des statuts
+- >-
+  jusqu'au 30 juin 2015, la classe que le pharmacien choisit ; depuis le 1er juillet
+  2015, son revenu professionnel (la moyenne de la quatrième à la deuxième année
+  précédente, puis, depuis 2019, l'avant-dernière année), sa date d'affiliation et sa
+  classe du deuxième trimestre de 2015
+- la cotisation de référence de l'année (fichier du régime, chaque ligne de cotisation citant son décret)
+- >-
+  le taux crédité aux capitaux chaque année, net de frais : 3 % en 2011, 2,80 % en
+  2012, 2 % en 2019, 2,2 % en 2021, 3,5 % en 2022, 4 % en 2023, 3,5 % en 2024, 3 % en
+  2025 (guides pratiques de 2012 et 2013, décisions du conseil d'administration de
+  2019, chiffres clés 2022, pages « Quelles revalorisations en 2023 / 2024 / 2025 ? »
+  et « La revalorisation de vos pensions de retraite ») ; rien de lu pour 2009-2010,
+  2013 à 2018 et 2020
+ecrit:
+- la cotisation de capitalisation de l'année, (classe − 1) fois la cotisation de référence
+- le capital du compte individuel, que la fiche `cavp_capitalisation_rente` convertit en rente
+dates_qui_decident:
+- revenu.annee
+versions:
+- id: avant_les_classes_lues
+  statut: supposee
+  hypothese: >-
+    De 1962, que le mémento 2020 donne pour la création du volet, à 1977, aucune
+    rédaction de l'article 2 du décret n° 49-580 n'est consolidée : ni les classes ni
+    leur partage ne sont lus. Rien n'est versé au compte avant 1962.
+  fiabilite: estimee
+  bornes:
+    revenu.annee: [null, 1978-01-01]
+  contenu:
+    parametres: {}
+    droit: inconnu ; un compte vide avant 1962
+  exemples: aucun trouvé
+- id: option_de_1978
+  statut: lue
+  textes:
+  - id: LEGIARTI000006770075
+    article: décret n° 49-580 du 22 avril 1949, article 2, rédaction du 1er janvier 1978
+    en_vigueur: 1978-01-01
+    publie_le: null
+    citation: >-
+      classes 1, 3, 5, 7 et 9, de quatre à douze fois la cotisation de référence, au
+      choix du pharmacien, la classe 1 d'office ; classes 2 et 4 maintenues à titre
+      transitoire pour les options d'avant 1974 (relevé de la fiche du régime, action 89)
+  bornes:
+    revenu.annee: [1978-01-01, 1987-01-01]
+  contenu:
+    parametres:
+      classes: [1, 3, 5, 7, 9]
+      multiple_de_la_reference_par_classe: {1: 4, 3: 6, 5: 8, 7: 10, 9: 12}
+      classe_d_office: 1
+    droit: >-
+      la classe 1 en répartition et le surplus des classes d'option au compte,
+      SUPPOSÉ comme en 2008 : le texte ne dit pas le partage
+    conditions: une option du pharmacien
+  exemples: aucun trouvé
+- id: option_de_1987
+  statut: lue
+  textes:
+  - id: LEGIARTI000006770076
+    article: >-
+      décret n° 49-580, article 2, rédaction du 1er janvier 1987, puis
+      LEGIARTI000006770077 (1989) et LEGIARTI000006770078 (2002, en euros)
+    en_vigueur: 1987-01-01
+    publie_le: null
+    citation: >-
+      sept classes, 1, 3, 5, 7, 9, 11 et 13, de cinq à dix-sept fois la cotisation de
+      référence (relevé de la fiche du régime, action 89)
+  - reference: >-
+      Assemblée nationale, question écrite n° 21978, réponse publiée le 19 octobre 2004,
+      p. 8188
+    en_vigueur: null
+    publie_le: 2004-10-19
+    citation: >-
+      « ils ont en outre la faculté d'opter pour des classes optionnelles, au nombre de
+      dix, qui leur ouvrent droit à une retraite gérée en capitalisation. La retraite est
+      liquidée entre soixante et soixante-cinq ans, à la double condition, d'une part, de
+      faire liquider leurs droits à la classe 1, d'autre part, d'avoir cotisé pendant au
+      moins dix ans dans une classe optionnelle. »
+  - reference: >-
+      Conseil d'orientation des retraites, séance du 8 avril 2009, document n° 11 bis,
+      tableau « CAVP (pharmaciens) - montants 2008 »
+    en_vigueur: null
+    publie_le: 2009-04-08
+    citation: "« 1 (obligatoire en répartition) 4 600 € […] 3 (capitalisation) 1 840 € »"
+  bornes:
+    revenu.annee: [1987-01-01, 2009-07-01]
+  contenu:
+    parametres:
+      classes: [1, 3, 5, 7, 9, 11, 13]
+      multiple_de_la_reference_par_classe: {1: 5, 3: 7, 5: 9, 7: 11, 9: 13, 11: 15, 13: 17}
+      classe_d_office: 1
+      capitalisation_par_classe: (classe − 1) × cotisation de référence
+    droit: >-
+      la classe 1, cinq fois la référence, en répartition ; le surplus de la classe
+      d'option au compte individuel : 1 840 € en classe 3 en 2008, deux fois 920 €
+    conditions: >-
+      une option du pharmacien ; la rente de capitalisation demande dix ans dans une
+      classe d'option (réponse de 2004)
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le volet en capitalisation n'est pas modélisé, et ses exemples ne se rejouent pas ;
+    ceux que la caisse publie, lus le 24 novembre 2026 :
+    2008, classe 3 : 4 600 € en répartition, 1 840 € au compte (COR, 2009)
+- id: classe_3_minimale
+  statut: lue
+  textes:
+  - id: LEGIARTI000020081467
+    article: décret n° 49-580, article 2, rédaction du 1er juillet 2009
+    en_vigueur: 2009-07-01
+    publie_le: null
+    citation: >-
+      classe 1 supprimée, classe 3 d'office (sept fois la référence), option de la classe
+      3 à la classe 13 (relevé de la fiche du régime, action 89)
+  - id: JORFARTI000020694605
+    article: statuts de l'annexe de l'arrêté du 11 mai 2009, article 4
+    en_vigueur: 2009-06-07
+    publie_le: 2009-06-06
+    citation: >-
+      « A compter du 1er juillet 2009, les adhésions en classe 1 ne sont plus recevables.
+      Cependant, les affiliés ayant opté pour cette classe avant cette date peuvent
+      continuer à y cotiser jusqu'au 30 juin 2011 et reporter leur affiliation obligatoire
+      en classe 3 au plus tard au 1er juillet 2011. La cotisation de la classe 1 est égale
+      à cinq fois la cotisation de référence. » ; frais « dans la limite de 1 % des
+      capitaux en compte au 31 décembre de chaque année »
+  bornes:
+    revenu.annee: [2009-07-01, 2015-07-01]
+  contenu:
+    parametres:
+      classes: [3, 5, 7, 9, 11, 13]
+      multiple_de_la_reference_par_classe: {3: 7, 5: 9, 7: 11, 9: 13, 11: 15, 13: 17}
+      classe_d_office: 3
+      capitalisation_par_classe: (classe − 1) × cotisation de référence
+      frais_sur_capitaux_maximum: 0.01
+      classe_1_transitoire_jusqu_au: 2011-06-30
+    droit: >-
+      au moins deux fois la référence au compte chaque année, sauf qui avait opté pour
+      la classe 1 avant le 1er juillet 2009, jusqu'au 30 juin 2011 au plus tard
+    conditions: le choix de la classe, de 3 à 13
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le volet en capitalisation n'est pas modélisé, et ses exemples ne se rejouent pas ;
+    ceux que la caisse publie, lus le 24 novembre 2026 :
+    calcul posé à la main : 2012, classe 3, 5 000 € en répartition et 2 000 € au compte,
+    pour une cotisation de référence de 1 000 € (décret n° 2012-478)
+- id: classes_au_revenu
+  statut: lue
+  textes:
+  - id: LEGIARTI000029843618
+    article: décret n° 49-580, article 2, rédaction du 1er juillet 2015
+    en_vigueur: 2015-07-01
+    publie_le: null
+    citation: >-
+      six classes d'office selon la moyenne des revenus de la quatrième à la deuxième
+      année précédente : classe 3 jusqu'à 2 PASS, 5 de 2 à 2,75, 7 de 2,75 à 3,5, 9 de
+      3,5 à 4,25, 11 de 4,25 à 5, 13 au-delà (relevé de la fiche du régime, action 89)
+  - id: JORFARTI000030711362
+    article: arrêté du 4 juin 2015, annexe, articles 3, 22 et 28 des statuts
+    en_vigueur: 2015-07-01
+    publie_le: null
+    citation: >-
+      « La cotisation est appelée en classe 3 pendant les deux premières années de son
+      affiliation ou de sa réaffiliation après au moins un trimestre d'interruption de son
+      activité. « Dispositions transitoires : « Par dérogation, les pharmaciens affiliés à
+      la CAVP avant le 1er juillet 2015 : « - peuvent conserver la classe de cotisation
+      dans laquelle ils étaient inscrits au deuxième trimestre 2015 jusqu'au 31 décembre
+      2029 si cette classe est supérieure à leur classe d'affectation au 1er juillet 2015,
+      « - peuvent conserver la classe de cotisation dans laquelle ils étaient inscrits au
+      deuxième trimestre 2015 jusqu'au 31 décembre 2027 si cette classe est inférieure à
+      leur classe d'affectation au 1er juillet 2015. A compter du 1er janvier 2028, leur
+      cotisation ne pourra être inférieure de plus de deux classes à leur classe
+      d'affectation. » ; « Les frais de souscription sont fixés par le conseil
+      d'administration [...] dans la limite de 1,4 % des sommes versées par l'affilié. »
+  - id: LEGIARTI000038358448
+    article: décret n° 49-580, article 2, rédaction de 2019
+    en_vigueur: 2019-01-01
+    publie_le: null
+    citation: >-
+      la classe se lit au revenu de l'avant-dernière année, celui de L. 131-6 (relevé de
+      la fiche du régime, action 89)
+  bornes:
+    revenu.annee: [2015-07-01, 2020-01-01]
+  contenu:
+    parametres:
+      classes: [3, 5, 7, 9, 11, 13]
+      bornes_en_pass: {3: [0, 2.0], 5: [2.0, 2.75], 7: [2.75, 3.5], 9: [3.5, 4.25], 11: [4.25, 5.0], 13: [5.0, null]}
+      revenu_lu: moyenne des années n − 4 à n − 2, puis n − 2 depuis 2019
+      classe_des_deux_premieres_annees: 3
+      frais_de_souscription_maximum: 0.014
+      classe_de_2015_gardee_si_superieure_jusqu_au: 2029-12-31
+      classe_de_2015_gardee_si_inferieure_jusqu_au: 2027-12-31
+      ecart_maximum_depuis_2028: 2
+    droit: (classe − 1) × cotisation de référence au compte
+    conditions: la classe d'affectation, sauf l'option transitoire de l'affilié d'avant le 1er juillet 2015
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le volet en capitalisation n'est pas modélisé, et ses exemples ne se rejouent pas ;
+    ceux que la caisse publie, lus le 24 novembre 2026 :
+    calcul posé à la main : 2016, revenu de 2,5 PASS, classe 5, 4 × 1 080 = 4 320 € au
+    compte et 5 400 € en répartition
+- id: onze_classes
+  statut: lue
+  textes:
+  - id: LEGIARTI000038358500
+    article: décret n° 49-580, article 2, rédaction du décret n° 2019-288, au 1er janvier 2020
+    en_vigueur: 2020-01-01
+    publie_le: null
+    citation: >-
+      onze classes, de 1,8125 PASS (classe 3, sept fois la référence) par marches de
+      0,375 PASS jusqu'à la classe 13 (relevé de la fiche du régime, action 89)
+  - id: JORFARTI000039357715
+    article: arrêté du 3 octobre 2019, annexes 1 et 2 (et JORFARTI000039357732)
+    en_vigueur: 2020-01-01
+    publie_le: null
+    citation: le revenu qui range dans la classe, et les onze classes (lu, sans effet sur la répartition)
+  - id: LEGIARTI000052567901
+    article: décret n° 49-580, article 2, rédaction du décret n° 2025-1076, au 14 novembre 2025
+    en_vigueur: 2025-11-14
+    publie_le: null
+    citation: >-
+      « Pour chaque classe, la cotisation comprend une fraction gérée en répartition et
+      une fraction gérée en capitalisation » ; le taux d'appel de 105,4 % ne porte que
+      sur la répartition
+  bornes:
+    revenu.annee: [2020-01-01, 2026-07-01]
+  contenu:
+    parametres:
+      classes: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+      premiere_borne_en_pass: 1.8125   # la classe 3 en deçà, la 4 au-delà
+      marche_en_pass: 0.375
+      revenu_lu: n − 2
+    droit: (classe − 1) × cotisation de référence au compte
+    conditions: la classe d'affectation, sauf l'option transitoire de l'affilié d'avant le 1er juillet 2015
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le volet en capitalisation n'est pas modélisé, et ses exemples ne se rejouent pas ;
+    ceux que la caisse publie, lus le 24 novembre 2026 :
+    2026 : un revenu de référence qui commence à 85 369 € et monte par paliers de
+    17 662 € ; classe 7, 8 718 € = 6 × 1 453 € au compte ; classe 13, 17 436 € = 12 ×
+    1 453 € (CAVP, les chiffres clés de juillet 2026)
+- id: onze_classes_de_2026
+  statut: lue
+  textes:
+  - id: LEGIARTI000054168167
+    article: décret n° 49-580, article 2, rédaction du décret n° 2026-418, au 1er juillet 2026
+    en_vigueur: 2026-07-01
+    publie_le: null
+    citation: >-
+      « une fraction gérée en répartition, égale à cinq fois la cotisation de référence
+      et une fraction gérée en capitalisation égale à la différence entre le montant
+      total de cotisation et la fraction de cotisation gérée en répartition » ; « La
+      cotisation est appelée en classe 3 pendant les deux premières années de son
+      affiliation » ; « Les affiliés cotisant dans le cadre du cumul emploi-retraite
+      [...] cotisent en classe 3 » ; « A défaut de déclaration des revenus par
+      l'affilié, ce dernier est affecté dans la classe maximum » ; l'option des affiliés
+      d'avant le 1er juillet 2015 court jusqu'au 31 décembre 2029 (classe supérieure) ou
+      2027 (inférieure), puis « A partir de 2030, chaque affilié est obligatoirement
+      inscrit [...] dans la classe d'affectation correspondant à ses revenus non
+      salariés déclarés au titre de l'année N - 2 »
+  bornes:
+    revenu.annee: [2026-07-01, null]
+  contenu:
+    parametres:
+      classes: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+      premiere_borne_en_pass: 1.8125
+      marche_en_pass: 0.375
+      revenu_lu: n − 2
+      classe_des_deux_premieres_annees: 3
+      classe_du_cumul_emploi_retraite: 3
+    droit: (classe − 1) × cotisation de référence au compte
+    conditions: >-
+      la classe d'affectation ; la classe 3 les deux premières années et en cumul
+      emploi-retraite ; la classe maximale sans déclaration ; l'option transitoire des
+      affiliés d'avant le 1er juillet 2015 jusqu'en 2027 ou 2029
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 2 décembre 2026, dans les chiffres clés de juillet 2026 de la caisse, qui ne
+    chiffrent que les classes 7 et 13 sans dire la classe des premières années
+approximations:
+- version: [option_de_1978, option_de_1987]
+  textes: décret n° 49-580, article 2, rédactions de 1978 à 2002
+  ecart: >-
+    Le partage de la cotisation entre répartition et capitalisation n'est lu qu'en 2008
+    (COR) et décrit en 2004 (Assemblée nationale) ; la fiche le suppose le même depuis
+    1978, et la répartition de 1978 à 1986 serait alors la classe 1, quatre fois la
+    référence.
+  effet: inconnu tant que le volet n'est pas modélisé
+textes_sans_effet: []
+reformes: []
+effet: >-
+  Le modèle ne porte pas ce volet : ni au scénario 1, ni au compte notionnel, qui ne
+  reçoit que la part répartie (`hors_repartition`, comme le RAFP). En 2026, un pharmacien
+  en classe 7 verse 8 718 € au compte en plus des 7 657 € de la répartition : plus de la
+  moitié de sa cotisation complémentaire n'est pas dans le modèle, ni la rente qu'elle
+  achète.
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-06-30
+  a_relire:
+  - >-
+    Le taux technique et les tables que la caisse retient à chaque date d'effet, ou son
+    tarif de liquidation (rapport annuel, actuaire, commissaire aux comptes) ; les taux
+    crédités de 2009-2010, 2013 à 2018 et 2020 ; le partage de 1962 à 2007.
+  lectures:
+  - type: jorf
+    reference: >-
+      décret n° 49-580, article 2, rédactions de 1978 à 2026 (relevé de la fiche du
+      régime) ; statuts de 2009 (JORFARTI000020694605) et de 2015 (JORFARTI000030711362) ;
+      règlement du 10 juillet 2026 (JORFARTI000054436087)
+    date: 2026-11-24
+  - type: autre
+    reference: >-
+      CAVP : guides pratiques de 2012 et 2013, mémentos 2020 et 2021, chiffres clés 2022 et
+      juillet 2026, pages des revalorisations 2023 à 2026 et des décisions du conseil
+      d'administration de 2019
+    date: 2026-11-24
+  - type: autre
+    reference: >-
+      Assemblée nationale, question écrite n° 21978 (12e législature), réponse du 19 octobre
+      2004 ; Conseil d'orientation des retraites, séance du 8 avril 2009, document n° 11 bis
+    date: 2026-11-24

@@ -880,6 +880,7 @@ def _champs_du_paquet(p) -> dict:
                 "valeur_point_euros": p.valeur_point_euros,
                 "valeur_point_annee": p.valeur_point_annee,
                 "bareme_trimestre": p.bareme_trimestre,
+                "valeur_par_generation": p.valeur_par_generation,
                 "trimestres_maximum": p.trimestres_maximum,
                 "trimestres_maximum_leve_avant_age": (
                     p.trimestres_maximum_leve_avant_age),

@@ -1380,6 +1380,44 @@ exemples:
     carriere: {naissance: "1961-01-01", sexe: F, affiliation: chirurgien_dentiste_ou_sage_femme, liquidation: "2026-01", age_debut: 27, nombre_enfants: 2}
     attendu: {liquidation_ouverte: true, coefficients_des_regimes: {carcdsf_complementaire: 1.0}}
 
+  # La complémentaire des pharmaciens (CAVP), en répartition : la caisse publie
+  # la valeur de l'année validée, et la pension est le nombre d'années validées
+  # multiplié par elle (intégration du 2 décembre 2026, action 191).
+  - id: cavp_2008_retraite_forfaitaire
+    source: {editeur: "COR", reference: "Conseil d'orientation des retraites, séance du 8 avril 2009, document n° 11 bis (CAVP, montants 2008)", verifie_le: "2026-11-24"}
+    enonce: >-
+      « Retraite forfaitaire acquise après 35 années de cotisation » ; « Rente
+      acquise dans l'année […] 207 € » : 35 × 207 = 7 245 € par an, une même
+      valeur pour toutes les générations avant les statuts du 11 mai 2009.
+    carriere: {naissance: "1943-01-15", sexe: H, affiliation: pharmacien, liquidation: "2008-04", trimestres_valides: 140}
+    attendu: {pensions_annuelles_des_regimes: {cavp_complementaire: 7245.0}}
+
+  - id: cavp_2012_guide_41_annuites
+    source: {editeur: "CAVP", reference: "guide pratique, octobre 2012, p. 5 et 16", verifie_le: "2026-11-24"}
+    enonce: >-
+      « fixé à 10 414 € pour 41 annuités, soit 254 € pour 1 annuité » : la
+      valeur des nés jusqu'en 1952, 0,96 fois celle des nés depuis 1956.
+    carriere: {naissance: "1947-01-15", sexe: H, affiliation: pharmacien, liquidation: "2012-04", trimestres_valides: 164}
+    attendu: {pensions_annuelles_des_regimes: {cavp_complementaire: 10414.0}}
+
+  - id: cavp_2017_memento_nes_avant_1953
+    source: {editeur: "CAVP", reference: "mémento 2017 de la caisse, montant de la retraite complémentaire par répartition", verifie_le: "2026-11-24"}
+    enonce: >-
+      « Nombre d'années X 264,58 € » : quarante années, 10 583,20 € pour un
+      pharmacien né en 1952 parti à 65 ans.
+    carriere: {naissance: "1952-01-15", sexe: H, affiliation: pharmacien, liquidation: "2017-04", trimestres_valides: 160}
+    attendu: {pensions_annuelles_des_regimes: {cavp_complementaire: 10583.2}}
+
+  - id: cavp_2026_chiffres_cles_42_ans_et_demi
+    source: {editeur: "CAVP", reference: "les chiffres clés de la caisse, juillet 2026", verifie_le: "2026-11-24"}
+    enonce: >-
+      « 13 974 € (pour une retraite à taux plein à 67 ans) et pour 42,5
+      annuités de cotisations + 1/42,5e par cotisation supplémentaire, soit
+      328,80 € par année cotisée » ; la pension prend effet sous le règlement
+      du 10 juillet 2026.
+    carriere: {naissance: "1959-07-15", sexe: H, affiliation: pharmacien, liquidation: "2026-10", trimestres_valides: 170}
+    attendu: {pensions_annuelles_des_regimes: {cavp_complementaire: 13974.0}}
+
   - id: carmf_report_62_65_ans
     source: {editeur: "CARMF", reference: "carmf.fr, Retraite, « Calculer votre retraite », exemple au 1er janvier 2026", verifie_le: "2026-09-23"}
     enonce: >-

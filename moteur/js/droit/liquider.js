@@ -369,7 +369,11 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
           ];
         }
         if (valeur !== null) {
-          const [service, fiabiliteService] = valeur;
+          // LA VALEUR SELON LA GÉNÉRATION : la série est celle de la génération
+          // de référence, que la fiche de la période multiplie pour les autres.
+          const generation = coefficientDeGeneration(moteur, periode, carriere);
+          const service = valeur[0] * generation;
+          const fiabiliteService = valeur[1];
           // COEFFICIENT DE DURÉE de la proportionnelle agricole : la pension
           // vaut « points × valeur du point × 37,5 / durée requise ».
           let coefficientDuree = 1.0;
@@ -394,6 +398,8 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
           details.push(
             `${formatFixe(points, service >= 50 ? 4 : 2, true)} points × valeur de service `
             + `${sansZerosInutiles(service, 6)} €`
+            + (generation === 1.0 ? "" : ` (${sansZerosInutiles(valeur[0], 6)} € × `
+              + `${sansZerosInutiles(generation, 6)} pour la génération)`)
             + (coefficientDuree === 1.0 ? "" : ` × ${formatFixe(coefficientDuree, 4)}`)
             // Les points gratuits sont DANS le compte : la formule se refait
             // sur le total, et le lecteur voit ce qu'il n'a pas cotisé.
@@ -1959,6 +1965,29 @@ function anneeEtMois(quand) {
     return [Number(quand.slice(0, 4)), Number(quand.slice(5, 7))];
   }
   return [quand.annee, quand.mois];
+}
+
+/**
+ * Le multiplicateur de la valeur du point pour la génération de l'assuré,
+ * quand la période renvoie à une fiche qui le donne (`valeur_par_generation`) :
+ * la version en vigueur à la date d'effet dit le multiplicateur de chaque
+ * tranche de générations, rapporté à la série de `valeurs_point.csv`. La complémentaire de la CAVP seule : statuts
+ * du 23 juin 2011, article 12 ; règlement du 10 juillet 2026, article 8.
+ */
+export function coefficientDeGeneration(moteur, periode, carriere) {
+  if (!periode.valeur_par_generation) {
+    return 1.0;
+  }
+  const regle = moteur.fichesDatees.regle(
+    periode.valeur_par_generation, dateDEffet(carriere) ?? ouvrir.SANS_DATE_D_EFFET);
+  if (regle === null) {
+    throw new Error(`${periode.valeur_par_generation} : aucune version à la date d'effet`);
+  }
+  // Les tranches de générations, dans l'ordre : la première qui contient
+  // l'année de naissance, la dernière (`nes_jusqu_en: null`) pour les autres.
+  const tranche = regle.multiplicateur_par_generation.find(
+    (t) => t.nes_jusqu_en === null || carriere.annee_naissance <= t.nes_jusqu_en);
+  return tranche.multiplicateur;
 }
 
 /**

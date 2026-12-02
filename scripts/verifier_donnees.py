@@ -3973,6 +3973,24 @@ def source_valeurs_point_cavom_estimees() -> dict[tuple, float]:
             for cle, valeur in sorted(charge["estimees"].items())}
 
 
+def source_valeurs_point_cavp_saisies() -> dict[tuple, float]:
+    """Valeur du trimestre de la complémentaire de la CAVP, en répartition, de
+    2008 à 2026 hors 2009-2011 et 2014-2015 : le quart de la valeur de l'année
+    validée que publie la caisse, celle des nés depuis 1956, ou celle des nés
+    jusqu'en 1952 divisée par 0,96 avant 2018."""
+    charge = _lire_json("cavp_points.json", "scripts/fetch/cavp_points.py")
+    return {tuple(cle.split("|")): valeur
+            for cle, valeur in sorted(charge["saisies"].items())}
+
+
+def source_valeurs_point_cavp_estimees() -> dict[tuple, float]:
+    """La valeur du trimestre de 2009 à 2011, 2014 et 2015, que rien ne
+    donne : interpolée au taux constant entre deux valeurs publiées."""
+    charge = _lire_json("cavp_points.json", "scripts/fetch/cavp_points.py")
+    return {tuple(cle.split("|")): valeur
+            for cle, valeur in sorted(charge["estimees"].items())}
+
+
 def source_valeurs_point_cnavpl() -> dict[tuple, float]:
     """Taux des deux tranches des professions libérales, dans les recueils CNAVPL.
 
@@ -10490,6 +10508,31 @@ CERTIFICATIONS = (
         source=source_valeurs_point_cavom_estimees,
         origine="Valeur de service de 2012 à 2016, lue dans un mémoire "
                 "d'actuariat (annexe 6, rendement × valeur d'achat)",
+        decimales=6,
+        tolerance=5e-7,
+        niveau="estimee",
+    ),
+    Certification(
+        nom="valeurs_point_cavp_saisies",
+        chemin=REFERENCE / "regimes" / "valeurs_point.csv",
+        cles=("regime", "annee", "mesure"),
+        colonne="valeur",
+        source=source_valeurs_point_cavp_saisies,
+        origine="Mémentos, guides pratiques et chiffres clés de la CAVP de "
+                "2012 à 2026, COR (2008 et 2018) : valeur de l'année validée, "
+                "divisée par quatre",
+        decimales=6,
+        tolerance=5e-7,
+        niveau="moyenne",
+    ),
+    Certification(
+        nom="valeurs_point_cavp_estimees",
+        chemin=REFERENCE / "regimes" / "valeurs_point.csv",
+        cles=("regime", "annee", "mesure"),
+        colonne="valeur",
+        source=source_valeurs_point_cavp_estimees,
+        origine="Valeur du trimestre de 2009 à 2011, 2014 et 2015, interpolée "
+                "au taux constant entre deux valeurs publiées",
         decimales=6,
         tolerance=5e-7,
         niveau="estimee",

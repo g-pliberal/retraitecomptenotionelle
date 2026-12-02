@@ -17698,6 +17698,18 @@ null
 "valeurs":40,
 "verifiee_le":"2026-12-02"
 },
+"valeurs_point_cavp_estimees":{"ajoutees":0,"colonne":"valeur","corrigees":0,"empreinte":"7fe71d0c6cb7e4a2","identiques":5,"niveau":"estimee","source":"Valeur du trimestre de 2009 à 2011, 2014 et 2015, interpolée au taux constant entre deux valeurs publiées","valeurs":5,"verifiee_le":"2026-12-02"},
+"valeurs_point_cavp_saisies":{
+"ajoutees":0,
+"colonne":"valeur",
+"corrigees":1,
+"empreinte":"7b4f121d15a09e93",
+"identiques":13,
+"niveau":"moyenne",
+"source":"Mémentos, guides pratiques et chiffres clés de la CAVP de 2012 à 2026, COR (2008 et 2018) : valeur de l'année validée, divisée par quatre",
+"valeurs":14,
+"verifiee_le":"2026-12-02"
+},
 "valeurs_point_cipav_estimees":{
 "ajoutees":0,
 "colonne":"valeur",
@@ -26620,6 +26632,40 @@ null
 "id":"decret_du_3_juin_2023",
 "parametres":{"duree_acquise_avant":[2023,9],"existe":true,"nes_au":[1963,12],"nes_du":[1961,9],"redactions_anterieures":{"carriere_longue":"decret_de_2012"},"regimes":["cancava","cnracl","fonction_publique_etat","fspoeie","msa_non_salaries","msa_salaries","organic","regime_general","rsi"]},
 "texte":"JORFARTI000047625907"
+}
+]
+},
+"cavp_valeur_par_generation":{
+"dates_qui_decident":["liquidation.date_effet"],
+"id":"cavp_valeur_par_generation",
+"versions":[
+{
+"bornes":{"liquidation.date_effet":[null,"2009-06-07"]},
+"exception_de":null,
+"id":"statuts_d_avant_2009",
+"parametres":{"multiplicateur_par_generation":[{"multiplicateur":0.96,"nes_jusqu_en":1952},{"multiplicateur":0.96,"nes_jusqu_en":1955},{"multiplicateur":0.96,"nes_jusqu_en":null}],"valeur_de_reference":"base_65"},
+"texte":null
+},
+{
+"bornes":{"liquidation.date_effet":["2009-06-07","2011-06-30"]},
+"exception_de":null,
+"id":"statuts_de_2009",
+"parametres":{"multiplicateur_par_generation":[{"multiplicateur":0.96,"nes_jusqu_en":1952},{"multiplicateur":0.96,"nes_jusqu_en":1955},{"multiplicateur":0.96,"nes_jusqu_en":null}],"valeur_de_reference":"base_65"},
+"texte":"JORFARTI000020694605"
+},
+{
+"bornes":{"liquidation.date_effet":["2011-06-30","2026-07-18"]},
+"exception_de":null,
+"id":"statuts_de_2011",
+"parametres":{"multiplicateur_par_generation":[{"multiplicateur":0.96,"nes_jusqu_en":1952},{"multiplicateur":0.9792,"nes_jusqu_en":1955},{"multiplicateur":1.0,"nes_jusqu_en":null}],"valeur_de_reference":"taux_plein_67"},
+"texte":"JORFARTI000024270214"
+},
+{
+"bornes":{"liquidation.date_effet":["2026-07-18",null]},
+"exception_de":null,
+"id":"reglement_de_2026",
+"parametres":{"multiplicateur_par_generation":[{"multiplicateur":0.96,"nes_jusqu_en":1952},{"multiplicateur":0.979592,"nes_jusqu_en":1955},{"multiplicateur":1.0,"nes_jusqu_en":null}],"valeur_de_reference":"taux_plein_67"},
+"texte":"JORFARTI000054436087"
 }
 ]
 },
@@ -142271,7 +142317,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":null,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Assurances sociales (lois du 5 avril 1928 et du 30 avril 1930)",
@@ -142371,7 +142418,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":null,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Allocation aux vieux travailleurs salariés (loi du 14 mars 1941)",
@@ -143586,7 +143634,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.4,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -143637,7 +143686,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.4,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -143689,7 +143739,8 @@ null
 "taux_plein":0.5,
 "trimestres_maximum":null,
 "trimestres_maximum_leve_avant_age":null,
-"trimestres_retenus_maximum":128
+"trimestres_retenus_maximum":128,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -143741,7 +143792,8 @@ null
 "taux_plein":0.5,
 "trimestres_maximum":null,
 "trimestres_maximum_leve_avant_age":null,
-"trimestres_retenus_maximum":136
+"trimestres_retenus_maximum":136,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -143793,7 +143845,8 @@ null
 "taux_plein":0.5,
 "trimestres_maximum":null,
 "trimestres_maximum_leve_avant_age":null,
-"trimestres_retenus_maximum":144
+"trimestres_retenus_maximum":144,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -143844,7 +143897,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -143898,7 +143952,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -143952,7 +144007,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -144003,7 +144059,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -144054,7 +144111,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -144106,7 +144164,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -144158,7 +144217,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -144210,7 +144270,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -144262,7 +144323,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Régime général d'assurance vieillesse (CNAV)",
@@ -144884,7 +144946,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -144933,7 +144996,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -144982,7 +145046,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -145031,7 +145096,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -145080,7 +145146,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -145129,7 +145196,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -145178,7 +145246,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -145227,7 +145296,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -145276,7 +145346,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -145325,7 +145396,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -145374,7 +145446,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -145423,7 +145496,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -145472,7 +145546,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -145521,7 +145596,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -145570,7 +145646,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -145619,7 +145696,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -145668,7 +145746,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Régime d'assurance vieillesse de Saint-Pierre-et-Miquelon (Caisse de prévoyance sociale)",
@@ -146610,7 +146689,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -146659,7 +146739,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -146708,7 +146789,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -146757,7 +146839,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -146806,7 +146889,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -146855,7 +146939,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -146904,7 +146989,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -146953,7 +147039,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -147002,7 +147089,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -147051,7 +147139,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -147100,7 +147189,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -147149,7 +147239,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -147198,7 +147289,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -147247,7 +147339,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -147296,7 +147389,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -147345,7 +147439,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -147394,7 +147489,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -147443,7 +147539,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -147492,7 +147589,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -147541,7 +147639,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Régime de retraite des salariés de Mayotte (Caisse de sécurité sociale de Mayotte)",
@@ -147757,7 +147856,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.7,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -147806,7 +147906,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.7,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -147855,7 +147956,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.7,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -147904,7 +148006,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.7,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -147953,7 +148056,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.7,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Régime de retraite des travailleurs salariés de Polynésie française, tranche A (CPS)",
@@ -148169,7 +148273,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -148218,7 +148323,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -148267,7 +148373,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -148316,7 +148423,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -148365,7 +148473,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Régime de retraite des travailleurs salariés de Polynésie française, tranche B (CPS)",
@@ -148581,7 +148690,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -148630,7 +148740,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -148679,7 +148790,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -148728,7 +148840,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -148777,7 +148890,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Régime de retraite des travailleurs salariés de Nouvelle-Calédonie (CAFAT)",
@@ -149225,7 +149339,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.585,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Régime de retraite des salariés de Wallis-et-Futuna (CPSWF)",
@@ -150323,7 +150438,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"agirc_arrco",
@@ -150372,7 +150488,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"agirc_arrco",
@@ -150422,7 +150539,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"agirc_arrco",
@@ -150471,7 +150589,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"agirc_arrco",
@@ -150520,7 +150639,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Association générale des institutions de retraite des cadres",
@@ -151113,7 +151233,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"agirc_arrco",
@@ -151162,7 +151283,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"agirc_arrco",
@@ -151211,7 +151333,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Association pour le régime de retraite complémentaire des salariés",
@@ -151920,7 +152043,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"agirc_arrco",
@@ -151969,7 +152093,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"agirc_arrco",
@@ -152018,7 +152143,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Arrco, tranche 2 (non-cadres)",
@@ -152205,7 +152331,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"agirc_arrco",
@@ -152254,7 +152381,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Régime unifié Agirc-Arrco",
@@ -152499,7 +152627,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"agirc_arrco",
@@ -152548,7 +152677,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"agirc_arrco",
@@ -152597,7 +152727,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"agirc_arrco",
@@ -152646,7 +152777,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Retraite complémentaire obligatoire des cultes (Arrco, puis Agirc-Arrco)",
@@ -153503,7 +153635,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"agirc_arrco",
@@ -153552,7 +153685,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"agirc_arrco",
@@ -153601,7 +153735,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Agirc, barème des entreprises créées après 1981",
@@ -153846,7 +153981,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"agirc_arrco",
@@ -153895,7 +154031,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Arrco, tranche 2 des entreprises créées après 1997",
@@ -155011,7 +155148,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"ircantec",
@@ -155061,7 +155199,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"ircantec",
@@ -155111,7 +155250,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"ircantec",
@@ -155161,7 +155301,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Institution de retraite complémentaire des agents non titulaires de l'État et des collectivités",
@@ -155349,7 +155490,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Institution de prévoyance des agents contractuels et temporaires de l'État",
@@ -155449,7 +155591,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Institution générale de retraite des agents non titulaires de l'État",
@@ -155549,7 +155692,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Union nationale des institutions de retraite des salariés",
@@ -155794,7 +155938,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Régime additionnel de retraite des maîtres de l'enseignement privé sous contrat (RAFEP)",
@@ -155894,7 +156039,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.35,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Régimes professionnels de salariés intégrés à l'Agirc-Arrco (banques AFB, organismes de sécurité sociale, caisses d'épargne)",
@@ -155994,7 +156140,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.6,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Régime des pensions civiles et militaires (loi du 9 juin 1853)",
@@ -156645,7 +156792,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -156694,7 +156842,8 @@ null
 "taux_maximum_bonifie":0.8,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -156743,7 +156892,8 @@ null
 "taux_maximum_bonifie":0.8,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -156792,7 +156942,8 @@ null
 "taux_maximum_bonifie":0.8,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -156841,7 +156992,8 @@ null
 "taux_maximum_bonifie":0.8,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -156890,7 +157042,8 @@ null
 "taux_maximum_bonifie":0.8,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Régime des pensions civiles et militaires de retraite (Service des retraites de l'État)",
@@ -157512,7 +157665,8 @@ null
 "taux_maximum_bonifie":0.8,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -157561,7 +157715,8 @@ null
 "taux_maximum_bonifie":0.8,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -157610,7 +157765,8 @@ null
 "taux_maximum_bonifie":0.8,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -157659,7 +157815,8 @@ null
 "taux_maximum_bonifie":0.8,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -157708,7 +157865,8 @@ null
 "taux_maximum_bonifie":0.8,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Caisse nationale de retraites des agents des collectivités locales",
@@ -158388,7 +158546,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -158437,7 +158596,8 @@ null
 "taux_maximum_bonifie":0.8,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -158486,7 +158646,8 @@ null
 "taux_maximum_bonifie":0.8,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -158535,7 +158696,8 @@ null
 "taux_maximum_bonifie":0.8,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -158584,7 +158746,8 @@ null
 "taux_maximum_bonifie":0.8,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -158633,7 +158796,8 @@ null
 "taux_maximum_bonifie":0.8,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Fonds spécial des pensions des ouvriers des établissements industriels de l'État",
@@ -158764,7 +158928,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -158813,7 +158978,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Retraite additionnelle de la fonction publique (ERAFP)",
@@ -159058,7 +159224,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.8,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -159107,7 +159274,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.8,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -159156,7 +159324,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.8,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -159205,7 +159374,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.8,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -159254,7 +159424,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.8,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Caisse locale de retraites de Nouvelle-Calédonie (fonctionnaires territoriaux et communaux)",
@@ -159760,7 +159931,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -159810,7 +159982,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -159862,7 +160035,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -159915,7 +160089,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -159969,7 +160144,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Caisse autonome nationale de compensation de l'assurance vieillesse artisanale",
@@ -160185,7 +160361,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -160234,7 +160411,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -160283,7 +160461,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -160332,7 +160511,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -160381,7 +160561,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -160430,7 +160611,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Droits en points d'avant 1973 du régime de base des artisans",
@@ -160936,7 +161118,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -160986,7 +161169,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -161038,7 +161222,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -161091,7 +161276,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -161145,7 +161331,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Organisation autonome nationale de l'industrie et du commerce",
@@ -161361,7 +161548,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -161410,7 +161598,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -161459,7 +161648,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -161508,7 +161698,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -161557,7 +161748,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -161606,7 +161798,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Droits en points d'avant 1973 du régime de base des industriels et commerçants",
@@ -161885,7 +162078,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -161939,7 +162133,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Régime social des indépendants",
@@ -162544,7 +162739,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"agirc_arrco",
@@ -162593,7 +162789,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Régime complémentaire obligatoire des artisans",
@@ -162759,7 +162956,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"agirc_arrco",
@@ -162808,7 +163006,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Nouveau régime complémentaire des industriels et commerçants",
@@ -162999,7 +163198,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Régime complémentaire des indépendants",
@@ -163519,7 +163719,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -163568,7 +163769,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -163617,7 +163819,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -163666,7 +163869,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -163715,7 +163919,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -163764,7 +163969,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Régime de base des professions libérales (CNAVPL)",
@@ -164038,7 +164244,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"ircec",
@@ -164087,7 +164294,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Régime des artistes et auteurs professionnels (RAAP), géré par l'IRCEC",
@@ -164274,7 +164482,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"RAAP au taux aménagé des auteurs affiliés au RACD ou au RACL (IRCEC)",
@@ -166185,7 +166394,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -166234,7 +166444,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"cavom",
@@ -166283,7 +166494,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -166334,7 +166546,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -166384,7 +166597,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -166435,7 +166649,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Régime complémentaire vieillesse des médecins libéraux (CARMF)",
@@ -167187,7 +167402,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"cavom",
@@ -167240,7 +167456,8 @@ null
 "taux_plein_anticipe_maximum_annees":5.0,
 "taux_plein_anticipe_par_enfant_annees":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -167294,7 +167511,8 @@ null
 "taux_plein_anticipe_maximum_annees":5.0,
 "taux_plein_anticipe_par_enfant_annees":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -167350,7 +167568,8 @@ null
 "taux_plein_anticipe_maximum_annees":5.0,
 "taux_plein_anticipe_par_enfant_annees":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Régime complémentaire des chirurgiens-dentistes et des sages-femmes (CARCDSF)",
@@ -167375,8 +167594,8 @@ null
 "bareme_points":null,
 "borne_basse_euros":null,
 "borne_haute_euros":null,
-"cotisation_forfaitaire_annee":2024,
-"cotisation_forfaitaire_euros":6880.0,
+"cotisation_forfaitaire_annee":2008,
+"cotisation_forfaitaire_euros":4600.0,
 "cotisation_par_classes":false,
 "du":1949,
 "part_salariale":1.0,
@@ -167386,7 +167605,7 @@ null
 "points_ajustement_par_forfait":null,
 "points_maximum":null,
 "points_minimum_annuels":null,
-"points_par_trimestre_valide":null,
+"points_par_trimestre_valide":1.0,
 "smic_du_mois":false,
 "taux_calcul_points":null,
 "taux_cotisation_deplafonnee":0.0,
@@ -167404,8 +167623,8 @@ null
 "bareme_points":null,
 "borne_basse_euros":null,
 "borne_haute_euros":null,
-"cotisation_forfaitaire_annee":2024,
-"cotisation_forfaitaire_euros":6880.0,
+"cotisation_forfaitaire_annee":2008,
+"cotisation_forfaitaire_euros":4600.0,
 "cotisation_par_classes":false,
 "du":1978,
 "part_salariale":1.0,
@@ -167415,7 +167634,36 @@ null
 "points_ajustement_par_forfait":null,
 "points_maximum":null,
 "points_minimum_annuels":null,
-"points_par_trimestre_valide":null,
+"points_par_trimestre_valide":1.0,
+"smic_du_mois":false,
+"taux_calcul_points":null,
+"taux_cotisation_deplafonnee":0.0,
+"taux_cotisation_retraite":0.0
+},
+{
+"assiette":"sans_objet",
+"assiette_facteur_revenu":null,
+"assiette_forfaitaire":false,
+"assiette_grille":null,
+"assiette_minimale_pass":null,
+"assiette_plancher":false,
+"assiette_repere_smic":null,
+"au":2007,
+"bareme_points":null,
+"borne_basse_euros":null,
+"borne_haute_euros":null,
+"cotisation_forfaitaire_annee":2008,
+"cotisation_forfaitaire_euros":4600.0,
+"cotisation_par_classes":false,
+"du":1987,
+"part_salariale":1.0,
+"part_salariale_deplafonnee":0.0,
+"perimetre_taux":"total",
+"points_ajustement_maximum":null,
+"points_ajustement_par_forfait":null,
+"points_maximum":null,
+"points_minimum_annuels":null,
+"points_par_trimestre_valide":1.0,
 "smic_du_mois":false,
 "taux_calcul_points":null,
 "taux_cotisation_deplafonnee":0.0,
@@ -167433,10 +167681,10 @@ null
 "bareme_points":null,
 "borne_basse_euros":null,
 "borne_haute_euros":null,
-"cotisation_forfaitaire_annee":2024,
-"cotisation_forfaitaire_euros":6880.0,
+"cotisation_forfaitaire_annee":2008,
+"cotisation_forfaitaire_euros":4600.0,
 "cotisation_par_classes":false,
-"du":1987,
+"du":2008,
 "part_salariale":1.0,
 "part_salariale_deplafonnee":0.0,
 "perimetre_taux":"total",
@@ -167444,7 +167692,65 @@ null
 "points_ajustement_par_forfait":null,
 "points_maximum":null,
 "points_minimum_annuels":null,
-"points_par_trimestre_valide":null,
+"points_par_trimestre_valide":1.0,
+"smic_du_mois":false,
+"taux_calcul_points":null,
+"taux_cotisation_deplafonnee":0.0,
+"taux_cotisation_retraite":0.0
+},
+{
+"assiette":"sans_objet",
+"assiette_facteur_revenu":null,
+"assiette_forfaitaire":false,
+"assiette_grille":null,
+"assiette_minimale_pass":null,
+"assiette_plancher":false,
+"assiette_repere_smic":null,
+"au":2009,
+"bareme_points":null,
+"borne_basse_euros":null,
+"borne_haute_euros":null,
+"cotisation_forfaitaire_annee":2009,
+"cotisation_forfaitaire_euros":4720.0,
+"cotisation_par_classes":false,
+"du":2009,
+"part_salariale":1.0,
+"part_salariale_deplafonnee":0.0,
+"perimetre_taux":"total",
+"points_ajustement_maximum":null,
+"points_ajustement_par_forfait":null,
+"points_maximum":null,
+"points_minimum_annuels":null,
+"points_par_trimestre_valide":1.0,
+"smic_du_mois":false,
+"taux_calcul_points":null,
+"taux_cotisation_deplafonnee":0.0,
+"taux_cotisation_retraite":0.0
+},
+{
+"assiette":"sans_objet",
+"assiette_facteur_revenu":null,
+"assiette_forfaitaire":false,
+"assiette_grille":null,
+"assiette_minimale_pass":null,
+"assiette_plancher":false,
+"assiette_repere_smic":null,
+"au":2010,
+"bareme_points":null,
+"borne_basse_euros":null,
+"borne_haute_euros":null,
+"cotisation_forfaitaire_annee":2010,
+"cotisation_forfaitaire_euros":4800.0,
+"cotisation_par_classes":false,
+"du":2010,
+"part_salariale":1.0,
+"part_salariale_deplafonnee":0.0,
+"perimetre_taux":"total",
+"points_ajustement_maximum":null,
+"points_ajustement_par_forfait":null,
+"points_maximum":null,
+"points_minimum_annuels":null,
+"points_par_trimestre_valide":1.0,
 "smic_du_mois":false,
 "taux_calcul_points":null,
 "taux_cotisation_deplafonnee":0.0,
@@ -167462,10 +167768,10 @@ null
 "bareme_points":null,
 "borne_basse_euros":null,
 "borne_haute_euros":null,
-"cotisation_forfaitaire_annee":2024,
-"cotisation_forfaitaire_euros":6880.0,
+"cotisation_forfaitaire_annee":2011,
+"cotisation_forfaitaire_euros":4880.0,
 "cotisation_par_classes":false,
-"du":2009,
+"du":2011,
 "part_salariale":1.0,
 "part_salariale_deplafonnee":0.0,
 "perimetre_taux":"total",
@@ -167473,7 +167779,65 @@ null
 "points_ajustement_par_forfait":null,
 "points_maximum":null,
 "points_minimum_annuels":null,
-"points_par_trimestre_valide":null,
+"points_par_trimestre_valide":1.0,
+"smic_du_mois":false,
+"taux_calcul_points":null,
+"taux_cotisation_deplafonnee":0.0,
+"taux_cotisation_retraite":0.0
+},
+{
+"assiette":"sans_objet",
+"assiette_facteur_revenu":null,
+"assiette_forfaitaire":false,
+"assiette_grille":null,
+"assiette_minimale_pass":null,
+"assiette_plancher":false,
+"assiette_repere_smic":null,
+"au":2012,
+"bareme_points":null,
+"borne_basse_euros":null,
+"borne_haute_euros":null,
+"cotisation_forfaitaire_annee":2012,
+"cotisation_forfaitaire_euros":5000.0,
+"cotisation_par_classes":false,
+"du":2012,
+"part_salariale":1.0,
+"part_salariale_deplafonnee":0.0,
+"perimetre_taux":"total",
+"points_ajustement_maximum":null,
+"points_ajustement_par_forfait":null,
+"points_maximum":null,
+"points_minimum_annuels":null,
+"points_par_trimestre_valide":1.0,
+"smic_du_mois":false,
+"taux_calcul_points":null,
+"taux_cotisation_deplafonnee":0.0,
+"taux_cotisation_retraite":0.0
+},
+{
+"assiette":"sans_objet",
+"assiette_facteur_revenu":null,
+"assiette_forfaitaire":false,
+"assiette_grille":null,
+"assiette_minimale_pass":null,
+"assiette_plancher":false,
+"assiette_repere_smic":null,
+"au":2013,
+"bareme_points":null,
+"borne_basse_euros":null,
+"borne_haute_euros":null,
+"cotisation_forfaitaire_annee":2013,
+"cotisation_forfaitaire_euros":5100.0,
+"cotisation_par_classes":false,
+"du":2013,
+"part_salariale":1.0,
+"part_salariale_deplafonnee":0.0,
+"perimetre_taux":"total",
+"points_ajustement_maximum":null,
+"points_ajustement_par_forfait":null,
+"points_maximum":null,
+"points_minimum_annuels":null,
+"points_par_trimestre_valide":1.0,
 "smic_du_mois":false,
 "taux_calcul_points":null,
 "taux_cotisation_deplafonnee":0.0,
@@ -167491,10 +167855,10 @@ null
 "bareme_points":null,
 "borne_basse_euros":null,
 "borne_haute_euros":null,
-"cotisation_forfaitaire_annee":2024,
-"cotisation_forfaitaire_euros":6880.0,
+"cotisation_forfaitaire_annee":2014,
+"cotisation_forfaitaire_euros":5200.0,
 "cotisation_par_classes":false,
-"du":2012,
+"du":2014,
 "part_salariale":1.0,
 "part_salariale_deplafonnee":0.0,
 "perimetre_taux":"total",
@@ -167502,7 +167866,123 @@ null
 "points_ajustement_par_forfait":null,
 "points_maximum":null,
 "points_minimum_annuels":null,
-"points_par_trimestre_valide":null,
+"points_par_trimestre_valide":1.0,
+"smic_du_mois":false,
+"taux_calcul_points":null,
+"taux_cotisation_deplafonnee":0.0,
+"taux_cotisation_retraite":0.0
+},
+{
+"assiette":"sans_objet",
+"assiette_facteur_revenu":null,
+"assiette_forfaitaire":false,
+"assiette_grille":null,
+"assiette_minimale_pass":null,
+"assiette_plancher":false,
+"assiette_repere_smic":null,
+"au":2015,
+"bareme_points":null,
+"borne_basse_euros":null,
+"borne_haute_euros":null,
+"cotisation_forfaitaire_annee":2015,
+"cotisation_forfaitaire_euros":5300.0,
+"cotisation_par_classes":false,
+"du":2015,
+"part_salariale":1.0,
+"part_salariale_deplafonnee":0.0,
+"perimetre_taux":"total",
+"points_ajustement_maximum":null,
+"points_ajustement_par_forfait":null,
+"points_maximum":null,
+"points_minimum_annuels":null,
+"points_par_trimestre_valide":1.0,
+"smic_du_mois":false,
+"taux_calcul_points":null,
+"taux_cotisation_deplafonnee":0.0,
+"taux_cotisation_retraite":0.0
+},
+{
+"assiette":"sans_objet",
+"assiette_facteur_revenu":null,
+"assiette_forfaitaire":false,
+"assiette_grille":null,
+"assiette_minimale_pass":null,
+"assiette_plancher":false,
+"assiette_repere_smic":null,
+"au":2016,
+"bareme_points":null,
+"borne_basse_euros":null,
+"borne_haute_euros":null,
+"cotisation_forfaitaire_annee":2016,
+"cotisation_forfaitaire_euros":5400.0,
+"cotisation_par_classes":false,
+"du":2016,
+"part_salariale":1.0,
+"part_salariale_deplafonnee":0.0,
+"perimetre_taux":"total",
+"points_ajustement_maximum":null,
+"points_ajustement_par_forfait":null,
+"points_maximum":null,
+"points_minimum_annuels":null,
+"points_par_trimestre_valide":1.0,
+"smic_du_mois":false,
+"taux_calcul_points":null,
+"taux_cotisation_deplafonnee":0.0,
+"taux_cotisation_retraite":0.0
+},
+{
+"assiette":"sans_objet",
+"assiette_facteur_revenu":null,
+"assiette_forfaitaire":false,
+"assiette_grille":null,
+"assiette_minimale_pass":null,
+"assiette_plancher":false,
+"assiette_repere_smic":null,
+"au":2017,
+"bareme_points":null,
+"borne_basse_euros":null,
+"borne_haute_euros":null,
+"cotisation_forfaitaire_annee":2017,
+"cotisation_forfaitaire_euros":5540.0,
+"cotisation_par_classes":false,
+"du":2017,
+"part_salariale":1.0,
+"part_salariale_deplafonnee":0.0,
+"perimetre_taux":"total",
+"points_ajustement_maximum":null,
+"points_ajustement_par_forfait":null,
+"points_maximum":null,
+"points_minimum_annuels":null,
+"points_par_trimestre_valide":1.0,
+"smic_du_mois":false,
+"taux_calcul_points":null,
+"taux_cotisation_deplafonnee":0.0,
+"taux_cotisation_retraite":0.0
+},
+{
+"assiette":"sans_objet",
+"assiette_facteur_revenu":null,
+"assiette_forfaitaire":false,
+"assiette_grille":null,
+"assiette_minimale_pass":null,
+"assiette_plancher":false,
+"assiette_repere_smic":null,
+"au":2018,
+"bareme_points":null,
+"borne_basse_euros":null,
+"borne_haute_euros":null,
+"cotisation_forfaitaire_annee":2018,
+"cotisation_forfaitaire_euros":5680.0,
+"cotisation_par_classes":false,
+"du":2018,
+"part_salariale":1.0,
+"part_salariale_deplafonnee":0.0,
+"perimetre_taux":"total",
+"points_ajustement_maximum":null,
+"points_ajustement_par_forfait":null,
+"points_maximum":null,
+"points_minimum_annuels":null,
+"points_par_trimestre_valide":1.0,
 "smic_du_mois":false,
 "taux_calcul_points":null,
 "taux_cotisation_deplafonnee":0.0,
@@ -167520,10 +168000,10 @@ null
 "bareme_points":null,
 "borne_basse_euros":null,
 "borne_haute_euros":null,
-"cotisation_forfaitaire_annee":2024,
-"cotisation_forfaitaire_euros":6880.0,
+"cotisation_forfaitaire_annee":2019,
+"cotisation_forfaitaire_euros":5800.0,
 "cotisation_par_classes":false,
-"du":2015,
+"du":2019,
 "part_salariale":1.0,
 "part_salariale_deplafonnee":0.0,
 "perimetre_taux":"total",
@@ -167531,7 +168011,94 @@ null
 "points_ajustement_par_forfait":null,
 "points_maximum":null,
 "points_minimum_annuels":null,
-"points_par_trimestre_valide":null,
+"points_par_trimestre_valide":1.0,
+"smic_du_mois":false,
+"taux_calcul_points":null,
+"taux_cotisation_deplafonnee":0.0,
+"taux_cotisation_retraite":0.0
+},
+{
+"assiette":"sans_objet",
+"assiette_facteur_revenu":null,
+"assiette_forfaitaire":false,
+"assiette_grille":null,
+"assiette_minimale_pass":null,
+"assiette_plancher":false,
+"assiette_repere_smic":null,
+"au":2020,
+"bareme_points":null,
+"borne_basse_euros":null,
+"borne_haute_euros":null,
+"cotisation_forfaitaire_annee":2020,
+"cotisation_forfaitaire_euros":5910.0,
+"cotisation_par_classes":false,
+"du":2020,
+"part_salariale":1.0,
+"part_salariale_deplafonnee":0.0,
+"perimetre_taux":"total",
+"points_ajustement_maximum":null,
+"points_ajustement_par_forfait":null,
+"points_maximum":null,
+"points_minimum_annuels":null,
+"points_par_trimestre_valide":1.0,
+"smic_du_mois":false,
+"taux_calcul_points":null,
+"taux_cotisation_deplafonnee":0.0,
+"taux_cotisation_retraite":0.0
+},
+{
+"assiette":"sans_objet",
+"assiette_facteur_revenu":null,
+"assiette_forfaitaire":false,
+"assiette_grille":null,
+"assiette_minimale_pass":null,
+"assiette_plancher":false,
+"assiette_repere_smic":null,
+"au":2021,
+"bareme_points":null,
+"borne_basse_euros":null,
+"borne_haute_euros":null,
+"cotisation_forfaitaire_annee":2021,
+"cotisation_forfaitaire_euros":6000.0,
+"cotisation_par_classes":false,
+"du":2021,
+"part_salariale":1.0,
+"part_salariale_deplafonnee":0.0,
+"perimetre_taux":"total",
+"points_ajustement_maximum":null,
+"points_ajustement_par_forfait":null,
+"points_maximum":null,
+"points_minimum_annuels":null,
+"points_par_trimestre_valide":1.0,
+"smic_du_mois":false,
+"taux_calcul_points":null,
+"taux_cotisation_deplafonnee":0.0,
+"taux_cotisation_retraite":0.0
+},
+{
+"assiette":"sans_objet",
+"assiette_facteur_revenu":null,
+"assiette_forfaitaire":false,
+"assiette_grille":null,
+"assiette_minimale_pass":null,
+"assiette_plancher":false,
+"assiette_repere_smic":null,
+"au":2022,
+"bareme_points":null,
+"borne_basse_euros":null,
+"borne_haute_euros":null,
+"cotisation_forfaitaire_annee":2022,
+"cotisation_forfaitaire_euros":6160.0,
+"cotisation_par_classes":false,
+"du":2022,
+"part_salariale":1.0,
+"part_salariale_deplafonnee":0.0,
+"perimetre_taux":"total",
+"points_ajustement_maximum":null,
+"points_ajustement_par_forfait":null,
+"points_maximum":null,
+"points_minimum_annuels":null,
+"points_par_trimestre_valide":1.0,
 "smic_du_mois":false,
 "taux_calcul_points":null,
 "taux_cotisation_deplafonnee":0.0,
@@ -167549,10 +168116,10 @@ null
 "bareme_points":null,
 "borne_basse_euros":null,
 "borne_haute_euros":null,
-"cotisation_forfaitaire_annee":2024,
-"cotisation_forfaitaire_euros":6880.0,
+"cotisation_forfaitaire_annee":2023,
+"cotisation_forfaitaire_euros":6530.0,
 "cotisation_par_classes":false,
-"du":2020,
+"du":2023,
 "part_salariale":1.0,
 "part_salariale_deplafonnee":0.0,
 "perimetre_taux":"total",
@@ -167560,7 +168127,36 @@ null
 "points_ajustement_par_forfait":null,
 "points_maximum":null,
 "points_minimum_annuels":null,
-"points_par_trimestre_valide":null,
+"points_par_trimestre_valide":1.0,
+"smic_du_mois":false,
+"taux_calcul_points":null,
+"taux_cotisation_deplafonnee":0.0,
+"taux_cotisation_retraite":0.0
+},
+{
+"assiette":"sans_objet",
+"assiette_facteur_revenu":null,
+"assiette_forfaitaire":false,
+"assiette_grille":null,
+"assiette_minimale_pass":null,
+"assiette_plancher":false,
+"assiette_repere_smic":null,
+"au":2024,
+"bareme_points":null,
+"borne_basse_euros":null,
+"borne_haute_euros":null,
+"cotisation_forfaitaire_annee":2024,
+"cotisation_forfaitaire_euros":6880.0,
+"cotisation_par_classes":false,
+"du":2024,
+"part_salariale":1.0,
+"part_salariale_deplafonnee":0.0,
+"perimetre_taux":"total",
+"points_ajustement_maximum":null,
+"points_ajustement_par_forfait":null,
+"points_maximum":null,
+"points_minimum_annuels":null,
+"points_par_trimestre_valide":1.0,
 "smic_du_mois":false,
 "taux_calcul_points":null,
 "taux_cotisation_deplafonnee":0.0,
@@ -167578,10 +168174,10 @@ null
 "bareme_points":null,
 "borne_basse_euros":null,
 "borne_haute_euros":null,
-"cotisation_forfaitaire_annee":2024,
-"cotisation_forfaitaire_euros":6880.0,
+"cotisation_forfaitaire_annee":2025,
+"cotisation_forfaitaire_euros":7115.0,
 "cotisation_par_classes":false,
-"du":2024,
+"du":2025,
 "part_salariale":1.0,
 "part_salariale_deplafonnee":0.0,
 "perimetre_taux":"total",
@@ -167589,7 +168185,7 @@ null
 "points_ajustement_par_forfait":null,
 "points_maximum":null,
 "points_minimum_annuels":null,
-"points_par_trimestre_valide":null,
+"points_par_trimestre_valide":1.0,
 "smic_du_mois":false,
 "taux_calcul_points":null,
 "taux_cotisation_deplafonnee":0.0,
@@ -167618,7 +168214,7 @@ null
 "points_ajustement_par_forfait":null,
 "points_maximum":null,
 "points_minimum_annuels":null,
-"points_par_trimestre_valide":null,
+"points_par_trimestre_valide":1.0,
 "smic_du_mois":false,
 "taux_calcul_points":null,
 "taux_cotisation_deplafonnee":0.0,
@@ -167644,7 +168240,7 @@ null
 "age_table":null,
 "age_taux_plein":67.0,
 "age_taux_plein_par_generation":true,
-"au":"2009-01-01",
+"au":"2009-06-07",
 "avantages_non_contributifs":["reversion"],
 "bareme_decote":"regime_aligne",
 "bareme_trimestre":null,
@@ -167682,7 +168278,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":"cavp_valeur_par_generation"
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -167703,7 +168300,7 @@ null
 "decote_par_la_duree_seule":false,
 "decote_par_trimestre":0.0125,
 "decote_trimestres_maximum":20,
-"du":"2009-01-01",
+"du":"2009-06-07",
 "duree_maximum_avant_age":null,
 "duree_maximum_avant_age_trimestres":null,
 "duree_proratisation_par_generation":false,
@@ -167732,7 +168329,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":"cavp_valeur_par_generation"
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -167784,7 +168382,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":"cavp_valeur_par_generation"
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -167837,11 +168436,12 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":"cavp_valeur_par_generation"
 }
 ],
 "nom":"Régime complémentaire par répartition des pharmaciens (CAVP)",
-"population":"Pharmaciens et biologistes libéraux. Le complémentaire de la CAVP a DEUX VOLETS : celui-ci, en répartition, et un volet en CAPITALISATION par classes, qui n'est pas au catalogue — un compte notionnel ne porte que la répartition. Sa grille, longtemps réputée illisible, se lit pourtant : la part capitalisée vaut (classe − 1) fois une cotisation de référence de 1 453 € en 2026, sur un revenu de référence qui commence à 85 369 € et monte par paliers de 17 662 €. Ce qui manque est la CONVERSION du capital en rente, « actuariellement neutre », dont ni les coefficients ni le rendement du plan ne sont publiés.",
+"population":"Pharmaciens et biologistes libéraux, et leurs conjoints collaborateurs. Le complémentaire de la CAVP a DEUX VOLETS : celui-ci, en répartition, et un volet en CAPITALISATION par classes, que décrit sa fiche `cavp_capitalisation` et qu'un compte notionnel ne porte pas — il ne porte que la répartition. La part capitalisée vaut (classe − 1) fois la cotisation de référence, 1 453 € en 2026, sur un revenu de référence qui commence à 85 369 € et monte par paliers de 17 662 €. Ce qui manque est la CONVERSION du capital en rente, « actuariellement neutre », dont ni les coefficients ni le tarif ne sont publiés.",
 "servi":[{"au":null,"du":"1949-01-01","pension_forfaitaire_annee":null,"pension_forfaitaire_annuelle":null,"plafond_majoration_annee":null,"plafond_majoration_enfants":null,"valeur_point_annee":null,"valeur_point_euros":null}],
 "source_id":"cavp_mementos",
 "structure":[{"au":null,"du":"1949-01-01","points_de":null,"type_calcul":"points"}],
@@ -168723,7 +169323,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -168772,7 +169373,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -168824,7 +169426,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -168875,7 +169478,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -168927,7 +169531,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Régime complémentaire des auxiliaires médicaux (CARPIMKO)",
@@ -169288,7 +169893,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -169337,7 +169943,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Régime complémentaire de la Caisse autonome de retraite et de prévoyance des vétérinaires (CARPV)",
@@ -169727,7 +170334,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"cavom",
@@ -169778,7 +170386,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"cavom",
@@ -169829,7 +170438,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -169883,7 +170493,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Régime complémentaire des agents généraux d'assurance (CAVAMAC, RCO)",
@@ -170099,7 +170710,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -170148,7 +170760,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -170197,7 +170810,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -170246,7 +170860,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Régime complémentaire des experts-comptables et des commissaires aux comptes (CAVEC)",
@@ -170607,7 +171222,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"cavom",
@@ -170658,7 +171274,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"cavom",
@@ -170709,7 +171326,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Régime complémentaire de la Caisse d'assurance vieillesse des officiers ministériels, des officiers publics et des compagnies judiciaires (CAVOM)",
@@ -171070,7 +171688,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -171119,7 +171738,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -171169,7 +171789,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -171219,7 +171840,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Régime complémentaire de la Caisse interprofessionnelle de prévoyance et d'assurance vieillesse (CIPAV)",
@@ -171580,7 +172202,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -171630,7 +172253,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -171680,7 +172304,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Régime complémentaire des notaires (CPRN) — part proportionnelle, sections A et U puis section C",
@@ -172693,7 +173318,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -172745,7 +173371,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -172797,7 +173424,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -172849,7 +173477,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -172900,7 +173529,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -172951,7 +173581,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -173002,7 +173633,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -173052,7 +173684,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Caisse nationale des barreaux français",
@@ -174759,7 +175392,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -174808,7 +175442,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Régime complémentaire obligatoire des avocats (CNBF)",
@@ -175983,7 +176618,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.4,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -176035,7 +176671,8 @@ null
 "taux_plein":0.5,
 "trimestres_maximum":null,
 "trimestres_maximum_leve_avant_age":null,
-"trimestres_retenus_maximum":128
+"trimestres_retenus_maximum":128,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -176087,7 +176724,8 @@ null
 "taux_plein":0.5,
 "trimestres_maximum":null,
 "trimestres_maximum_leve_avant_age":null,
-"trimestres_retenus_maximum":136
+"trimestres_retenus_maximum":136,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -176139,7 +176777,8 @@ null
 "taux_plein":0.5,
 "trimestres_maximum":null,
 "trimestres_maximum_leve_avant_age":null,
-"trimestres_retenus_maximum":144
+"trimestres_retenus_maximum":144,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -176190,7 +176829,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -176244,7 +176884,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -176298,7 +176939,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -176349,7 +176991,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -176400,7 +177043,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -176452,7 +177096,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -176504,7 +177149,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -176556,7 +177202,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -176608,7 +177255,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Régime des salariés agricoles (MSA)",
@@ -177114,7 +177762,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -177163,7 +177812,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -177212,7 +177862,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -177261,7 +177912,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -177310,7 +177962,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -177359,7 +178012,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -177408,7 +178062,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -177457,7 +178112,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -177506,7 +178162,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -177555,7 +178212,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -177606,7 +178264,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -177656,7 +178315,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Régime des non-salariés agricoles (MSA — exploitants)",
@@ -177964,7 +178624,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -178014,7 +178675,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Retraite complémentaire obligatoire des non-salariés agricoles (RCO)",
@@ -178922,7 +179584,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -178971,7 +179634,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -179021,7 +179685,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -179073,7 +179738,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -179124,7 +179790,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Prestations complémentaires de vieillesse des médecins conventionnés (ASV)",
@@ -179393,7 +180060,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Prestations complémentaires de vieillesse des auxiliaires médicaux conventionnés (PCV, ex-ASV)",
@@ -179718,7 +180386,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Prestations complémentaires de vieillesse des chirurgiens-dentistes conventionnés (PCV, ex-ASV)",
@@ -179939,7 +180608,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Prestations complémentaires de vieillesse des sages-femmes conventionnées (PCV, ex-ASV)",
@@ -180233,7 +180903,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -180282,7 +180953,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Prestations complémentaires de vieillesse des directeurs de laboratoire non médecins conventionnés (PCV, ex-ASV)",
@@ -180440,7 +181112,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"ircec",
@@ -180489,7 +181162,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"ircec",
@@ -180538,7 +181212,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Régime de retraite complémentaire des auteurs et compositeurs dramatiques (RACD, IRCEC)",
@@ -180696,7 +181371,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"ircec_age_seul",
@@ -180745,7 +181421,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"ircec",
@@ -180794,7 +181471,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Régime de retraite complémentaire des auteurs et compositeurs lyriques (RACL, IRCEC)",
@@ -181097,7 +181775,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Régime complémentaire obligatoire des conjoints des industriels et commerçants (Organic)",
@@ -181314,7 +181993,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -181364,7 +182044,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -181414,7 +182095,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -181464,7 +182146,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -181514,7 +182197,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Régime spécial de retraite du personnel de la SNCF (CPRPSNCF)",
@@ -181702,7 +182386,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -181752,7 +182437,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -181802,7 +182488,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -181852,7 +182539,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Caisse de retraites du personnel de la RATP (CRPRATP)",
@@ -182185,7 +182873,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -182235,7 +182924,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -182285,7 +182975,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -182336,7 +183027,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Régime des industries électriques et gazières (CNIEG)",
@@ -182934,7 +183626,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -182988,7 +183681,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -183042,7 +183736,8 @@ null
 "taux_maximum_bonifie":0.8,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -183098,7 +183793,8 @@ null
 "taux_maximum_bonifie":0.8,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Établissement national des invalides de la marine (ENIM)",
@@ -183809,7 +184505,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":120,
-"trimestres_maximum_leve_avant_age":55.0
+"trimestres_maximum_leve_avant_age":55.0,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -183860,7 +184557,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":120,
-"trimestres_maximum_leve_avant_age":55.0
+"trimestres_maximum_leve_avant_age":55.0,
+"valeur_par_generation":null
 }
 ],
 "nom":"Régime spécial des mines (CANSSM)",
@@ -184653,7 +185351,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -184704,7 +185403,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -184755,7 +185455,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -184806,7 +185507,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -184857,7 +185559,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.5,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Régime d'assurance vieillesse des ministres des cultes et des membres des congrégations et collectivités religieuses (CAVIMAC)",
@@ -185102,7 +185805,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.4625,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -185151,7 +185855,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.555,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -185200,7 +185905,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.555,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Caisse de retraite du personnel navigant professionnel de l'aéronautique civile — première tranche de salaire",
@@ -185445,7 +186151,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.35,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -185494,7 +186201,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.42,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -185543,7 +186251,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.42,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Caisse de retraite du personnel navigant professionnel de l'aéronautique civile — seconde tranche de salaire",
@@ -186369,7 +187078,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -186419,7 +187129,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -186469,7 +187180,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -186519,7 +187231,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -186569,7 +187282,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -186619,7 +187333,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -186669,7 +187384,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -186719,7 +187435,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -186769,7 +187486,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -186819,7 +187537,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -186869,7 +187588,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -186919,7 +187639,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -186969,7 +187690,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -187019,7 +187741,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -187069,7 +187792,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -187120,7 +187844,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Caisse de retraite et de prévoyance des clercs et employés de notaires",
@@ -187685,7 +188410,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -187735,7 +188461,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -187785,7 +188512,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -187835,7 +188563,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -187885,7 +188614,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -187935,7 +188665,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Caisse de réserve des employés de la Banque de France",
@@ -188152,7 +188883,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -188202,7 +188934,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -188252,7 +188985,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -188302,7 +189036,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -188352,7 +189087,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Caisse de retraites des personnels de l'Opéra national de Paris",
@@ -188540,7 +189276,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -188590,7 +189327,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -188640,7 +189378,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -188690,7 +189429,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Caisse de retraites des personnels de la Comédie-Française",
@@ -188790,7 +189530,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Régime de retraite du Port autonome de Strasbourg",
@@ -189094,7 +189835,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Régime de retraite du personnel de la SEITA",
@@ -189194,7 +189936,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Régimes des chemins de fer secondaires d'intérêt général",
@@ -189323,7 +190066,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":1.0,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Régime d'allocation viagère des gérants de débits de tabac (RAVGDT)",
@@ -189626,7 +190370,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.844,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -189675,7 +190420,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.844,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -189724,7 +190470,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.844,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -189773,7 +190520,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.844,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -189822,7 +190570,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.844,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -189871,7 +190620,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.844,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Caisse de pensions des députés et des anciens députés (et, par assimilation, des sénateurs)",
@@ -190363,7 +191113,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -190413,7 +191164,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -190463,7 +191215,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -190513,7 +191266,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -190563,7 +191317,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 },
 {
 "abattement_points":"decote_du_regime_de_base",
@@ -190613,7 +191368,8 @@ null
 "taux_maximum_bonifie":null,
 "taux_plein":0.75,
 "trimestres_maximum":null,
-"trimestres_maximum_leve_avant_age":null
+"trimestres_maximum_leve_avant_age":null,
+"valeur_par_generation":null
 }
 ],
 "nom":"Caisse de retraites des anciens membres du Conseil économique, social et environnemental",
@@ -199453,6 +200209,27 @@ null
 "2015":[38.555556,1]
 },
 "cavom_complementaire|valeur_service":{"2012":[2.55,0],"2013":[2.58,0],"2014":[2.8,0],"2015":[2.8,0],"2016":[2.8,0],"2021":[2.91,1],"2023":[3.1163,1],"2026":[3.3745,1]},
+"cavp_complementaire|valeur_service":{
+"2008":[53.90625,1],
+"2009":[56.73551,0],
+"2010":[59.713263,0],
+"2011":[62.847304,0],
+"2012":[66.145833,1],
+"2013":[67.473958,1],
+"2014":[67.946338,0],
+"2015":[68.422025,0],
+"2016":[68.901042,1],
+"2017":[68.901042,1],
+"2018":[68.9025,1],
+"2019":[70.283854,1],
+"2020":[71.6885,1],
+"2021":[72.763021,1],
+"2022":[73.71,1],
+"2023":[77.1,1],
+"2024":[80.1875,1],
+"2025":[81.71,1],
+"2026":[82.2,1]
+},
 "cipav_complementaire|salaire_reference":{
 "1979":[4.183,0],
 "1980":[4.68825,0],

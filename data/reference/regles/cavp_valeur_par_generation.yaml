@@ -1,0 +1,264 @@
+schema_version: 1
+id: cavp_valeur_par_generation
+intitule: >-
+  Volet par répartition de la complémentaire de la CAVP : la valeur de service d'une
+  annuité selon la génération. Jusqu'au 29 juin 2011, une seule « retraite entière »
+  pour toutes les générations (statuts de 2009, article 11). Du 30 juin 2011 au
+  17 juillet 2026, la retraite de l'article 11 est « majorée de 4 % » pour les nés
+  depuis 1956 et « de 2 % » pour les nés de 1953 à 1955 (statuts de 2011, article 12),
+  et la caisse publie celle des nés jusqu'en 1952 à 0,96 fois celle des nés depuis
+  1956. Depuis le 18 juillet 2026, la valeur est fixée « à l'âge du taux plein »,
+  multipliée par 0,96 pour les nés avant 1953 et par 0,96/0,98 pour les nés de 1953
+  à 1955 (règlement de 2026, article 8).
+domaine: points
+regimes: [cavp_complementaire]
+etape: liquider_chaque_regime
+face: droit
+etat: approchee
+lit:
+- la date d'effet de la pension, qui choisit la rédaction des statuts ou du règlement
+- >-
+  l'année de naissance du pharmacien : jusqu'en 1952, de 1953 à 1955, depuis 1956
+- >-
+  la valeur de service du trimestre de l'année de la date d'effet, celle des nés depuis
+  1956, dans `valeurs_point.csv` (`cavp_complementaire`, `valeur_service`, que
+  saisit `scripts/fetch/cavp_points.py`)
+ecrit:
+- >-
+  la valeur de service d'un trimestre de retraite de la génération, que
+  `liquider_chaque_regime` multiplie par les trimestres validés à la CAVP
+dates_qui_decident:
+- liquidation.date_effet
+versions:
+- id: statuts_d_avant_2009
+  statut: supposee
+  hypothese: >-
+    une seule valeur pour toutes les générations, comme du 7 juin 2009 au 29 juin 2011 :
+    les statuts approuvés par l'arrêté du 1er juin 1950 et leurs modifications ne sont pas
+    lus (fiche `cavp_minoration_deux_pentes`, même version) ; le Conseil d'orientation des
+    retraites écrit en 2009, sur les montants de 2008 de la caisse, « Retraite forfaitaire
+    acquise après 35 années de cotisation », sans distinction de génération
+  fiabilite: moyenne
+  bornes:
+    liquidation.date_effet: [null, 2009-06-07]
+  contenu:
+    parametres:
+      multiplicateur_par_generation:
+      - {nes_jusqu_en: 1952, multiplicateur: 0.96}
+      - {nes_jusqu_en: 1955, multiplicateur: 0.96}
+      - {nes_jusqu_en: null, multiplicateur: 0.96}
+      valeur_de_reference: base_65
+    droit: >-
+      une seule valeur de l'annuité, celle que le conseil d'administration vote ; la série
+      de `valeurs_point.csv` étant celle des nés depuis 1956, que la caisse publie à 1/0,96
+      fois la base, le multiplicateur 0,96 la ramène à la base pour toutes les générations
+  exemples:
+  - cavp_2008_retraite_forfaitaire
+- id: statuts_de_2009
+  statut: lue
+  textes:
+  - id: JORFARTI000020694605
+    article: >-
+      annexe de l'arrêté du 11 mai 2009, statuts du régime complémentaire, articles 10, 11
+      et 13
+    en_vigueur: 2009-06-07
+    publie_le: 2009-06-06
+    citation: >-
+      « Les articles 11 à 19 du présent titre font référence à la fraction de cotisation
+      complémentaire gérée en répartition (soit une valeur de cotisation égale à cinq fois
+      la cotisation de référence) [...] Le conseil d'administration de la caisse
+      d'assurance vieillesse des pharmaciens détermine chaque année le montant de la
+      retraite entière [...] Tout pharmacien qui a exercé son activité à titre non salarié
+      a droit, s'il cesse son activité, à une retraite égale au produit du nombre de
+      trimestres de cotisations validés par la fraction de la retraite entière acquise en
+      contrepartie de la validation d'un trimestre de cotisation. »
+  bornes:
+    liquidation.date_effet: [2009-06-07, 2011-06-30]
+  contenu:
+    parametres:
+      multiplicateur_par_generation:
+      - {nes_jusqu_en: 1952, multiplicateur: 0.96}
+      - {nes_jusqu_en: 1955, multiplicateur: 0.96}
+      - {nes_jusqu_en: null, multiplicateur: 0.96}
+      valeur_de_reference: base_65
+    droit: >-
+      la retraite entière de l'article 11, divisée par la durée de L. 643-3, vaut pour
+      toutes les générations ; tout trimestre au-delà de cette durée « ouvre droit à la
+      fraction correspondante de l'allocation entière » ; rapportée à la série des nés depuis 1956, 0,96
+      pour toutes les générations
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les documents du Conseil d'orientation des retraites et
+    les guides de la caisse : aucune valeur de l'annuité de 2009 à 2011 n'est publiée
+    hors des archives du site de la caisse, qui n'ont pu être ouvertes
+- id: statuts_de_2011
+  statut: lue
+  textes:
+  - id: JORFARTI000024270214
+    article: annexe de l'arrêté du 23 juin 2011, statuts du régime complémentaire, article 12
+    en_vigueur: 2011-06-30
+    publie_le: 2011-06-29
+    citation: >-
+      « Pour les affiliés nés à compter du 1er janvier 1956, le montant de la retraite
+      définie à l'article 11 est majoré de 4 %. » [...] « Le montant de la retraite
+      définie à l'article 11 est majoré de 2 % pour les affiliés nés en 1953, 1954 et
+      1955. »
+  - reference: >-
+      CAVP, mémentos 2019, 2020 et 2021 (note de la valeur de l'annuité) ; Conseil
+      d'orientation des retraites, séance du 20 décembre 2018, document n° 7, p. 12 ;
+      décisions du conseil d'administration des 10 octobre et 21 novembre 2019
+    en_vigueur: 2011-06-30
+    publie_le: null
+    citation: >-
+      « Montant appliqué pour les affiliés bénéficiant du taux plein à 65 ans
+      (générations 1952 et précédentes). » (mémento 2020 : 275,28 €) ; « de 264,58 € pour
+      les générations antérieures à 1953 à 275,61 € pour les générations postérieures à
+      1955 » (COR, 2018) ; « portant les allocations entières pour 167 trimestres à
+      respectivement 11 972 € et 12 211,50 € » (2020 et 2021)
+  bornes:
+    liquidation.date_effet: [2011-06-30, 2026-07-18]
+  contenu:
+    parametres:
+      multiplicateur_par_generation:
+      - {nes_jusqu_en: 1952, multiplicateur: 0.96}
+      - {nes_jusqu_en: 1955, multiplicateur: 0.9792}
+      - {nes_jusqu_en: null, multiplicateur: 1.0}
+      valeur_de_reference: taux_plein_67
+    droit: >-
+      la retraite de l'article 11 (valeur `base_65`) pour les nés jusqu'en 1952 ; 1,02 fois
+      pour les nés de 1953 à 1955 ; pour les nés depuis 1956, la caisse sert la valeur
+      qu'elle publie « pour un départ à 67 ans », dont la base est 0,96 fois, et non 1/1,04
+      fois : 275,28 / 286,754 = 0,9600 en 2020, 264,58 / 275,61 = 0,9600 en 2018. Rapportés
+      à la valeur des nés depuis 1956 : 0,96, 0,96 × 1,02 = 0,9792 et 1.
+  exemples:
+  - cavp_2012_guide_41_annuites
+  - cavp_2017_memento_nes_avant_1953
+- id: reglement_de_2026
+  statut: lue
+  textes:
+  - id: JORFARTI000054436087
+    article: annexe I de l'arrêté du 10 juillet 2026, règlement, articles 8 et 9
+    en_vigueur: 2026-07-18
+    publie_le: 2026-07-17
+    citation: >-
+      « Le conseil d'administration de la caisse d'assurance vieillesse des pharmaciens
+      détermine chaque année la valeur de service d'un trimestre de retraite applicable à
+      l'âge du taux plein fixé au 1° de l'article L. 351-8 du code de la sécurité sociale.
+      « A titre transitoire : « - pour les générations nées en 1953, 1954 et 1955, cet
+      âge est fixé à 66 ans et la valeur de service du trimestre de retraite est
+      multipliée par le quotient de 0,96 sur 0,98 ; « - pour les générations nées avant
+      le 1 er janvier 1953, cet âge est fixé à 65 ans et la valeur de service du
+      trimestre de retraite est multipliée par 0,96. » ; « Tout pharmacien qui a exercé
+      son activité à titre non salarié a droit à une pension de retraite égale au
+      produit du nombre de trimestres de cotisations validés par la valeur d'un trimestre
+      de retraite fixée à l'article 8. »
+  bornes:
+    liquidation.date_effet: [2026-07-18, null]
+  contenu:
+    parametres:
+      multiplicateur_par_generation:
+      - {nes_jusqu_en: 1952, multiplicateur: 0.96}
+      - {nes_jusqu_en: 1955, multiplicateur: 0.979592}
+      - {nes_jusqu_en: null, multiplicateur: 1.0}
+      valeur_de_reference: taux_plein_67
+    droit: >-
+      la valeur à l'âge du taux plein (328,80 € l'annuité en 2026), multipliée par 0,96 ou
+      par 0,96/0,98
+  exemples:
+  - cavp_2026_chiffres_cles_42_ans_et_demi
+approximations:
+- version: [statuts_de_2011]
+  textes: statuts de 2011, article 12 ; aucune valeur publiée pour les nés de 1953 à 1955
+  ecart: >-
+    La valeur des nés de 1953 à 1955 se déduit du texte (« majoré de 2 % ») appliqué à la
+    base que la caisse publie (0,96 fois la valeur des nés depuis 1956) : 0,9792. Le
+    règlement de 2026 dit 0,96/0,98 = 0,979592. Aucune valeur de la caisse ne tranche.
+  effet: >-
+    0,04 % : 328,80 € l'annuité en 2026 donnent 321,96 € ou 322,09 € ; sur 41 annuités,
+    5,28 € par an
+- version: [statuts_de_2011]
+  textes: statuts de 2011, article 12, contre les valeurs que la caisse publie
+  ecart: >-
+    Le texte dit la valeur des nés depuis 1956 « majorée de 4 % » sur celle des nés
+    jusqu'en 1952 (rapport 1,04) ; la caisse publie un rapport de 1/0,96 = 1,0417. Le
+    scénario 1 suit la caisse, qui publie les deux valeurs.
+  effet: 0,16 % de la pension des nés depuis 1956, ou des nés jusqu'en 1952, selon la référence
+textes_sans_effet:
+- reference: CAVP, statuts consolidés de janvier 2013, articles 11 et 12
+  motif: reprennent mot pour mot l'article 12 de 2011 (« majoré de 4 % », « de 2 % »)
+- id: JORFARTI000030711362
+  reference: arrêté du 4 juin 2015, annexe
+  motif: les classes, la capitalisation et les rachats ; ni l'article 11 ni le 12
+- id: JORFARTI000039357715
+  reference: arrêté du 3 octobre 2019, annexes 1 et 2 (et JORFARTI000039357732)
+  motif: le revenu qui range dans la classe, et onze classes depuis 2020
+- id: JORFARTI000048880592
+  reference: arrêté du 19 décembre 2023, annexe, II
+  motif: >-
+    l'article 12 perd la condition de cessation d'activité ; ni « majoré de 4 % » ni
+    « de 2 % » ne changent ; la carrière longue de l'article 15 (fiche
+    `cavp_minoration_deux_pentes`)
+reformes: []
+effet: >-
+  Jusqu'au 2 décembre 2026, le modèle servait à toutes les générations la valeur des nés
+  depuis 1956 (rendement de 4,66 % calé sur 320,75 €, puis 4,29 % sur 328,80 €). Né en
+  janvier 1952, entré à 25 ans, parti à 65 ans (pension au 1er avril 2017, 160
+  trimestres) : le modèle servait 11 104,35 € par an, la caisse 40 × 264,58 =
+  10 583,20 €, dont 441,17 € pour la génération (40 × (264,58 / 0,96 − 264,58)). Depuis
+  l'intégration du 2 décembre 2026, le moteur sert 160 × 68,901042 × 0,96 = 10 583,20 €
+  au centime ; né en janvier 1953, parti à 66 ans (1er avril 2019, 164 trimestres),
+  164 × 70,283854 × 0,9792 = 11 286,80 €, ce que donnent les chiffres de la caisse
+  (41 × 269,89 × 1,02) ; `tests/test_cavp_au_texte.py`.
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-03-31
+  a_relire:
+  - >-
+    Trouver une valeur publiée pour les nés de 1953 à 1955 (mémento ou relevé de la
+    caisse), et les valeurs de 2014 et 2015, et d'avant 2012 hors 2008 (archives du site
+    de la caisse, que la session du 24 novembre 2026 n'a pas pu ouvrir)
+  lectures:
+  - type: jorf
+    reference: >-
+      Arrêté du 11 mai 2009, annexe, statuts du régime complémentaire, articles 4 à 17
+      (JORFARTI000020694605) ; arrêté du 23 juin 2011, annexe (JORFARTI000024270214) ;
+      arrêté du 19 décembre 2023, annexe (JORFARTI000048880592) ; arrêté du 10 juillet
+      2026, annexe I, articles 1er à 30 (JORFARTI000054436087), dans l'index JORF du
+      dépôt, à jour du 23 novembre 2026
+    date: 2026-11-24
+  - type: autre
+    reference: >-
+      CAVP : guides pratiques d'octobre 2012 et d'octobre 2013 ; statuts de janvier 2013 ;
+      mémentos 2015 à 2022, 2024 et 2025 ; chiffres clés 2022, 2024, 2025 et juillet 2026 ;
+      communiqué du 15 décembre 2025 ; pages « Cotisations et allocations : les décisions
+      du Conseil d'administration » (2019), « Quelle revalorisation des pensions en
+      2022 ? », « Quelles revalorisations en 2023 / 2024 / 2025 ? », « La revalorisation
+      de vos pensions de retraite » ; empreintes dans `sources/empreintes.txt`
+    date: 2026-11-24
+  - type: autre
+    reference: >-
+      Conseil d'orientation des retraites : séance du 8 avril 2009, document n° 11 bis ;
+      séance du 20 décembre 2018, document n° 7
+    date: 2026-11-24
+code:
+  interrupteurs:
+    valeur_par_generation: cavp_valeur_par_generation
+  moteur: >-
+    `coefficientDeGeneration` (liquider.js) lit la version en vigueur à la date d'effet
+    (`fichesDatees`) et multiplie la valeur du point de `valeurs_point.csv`, celle des
+    nés depuis 1956, par le multiplicateur de la génération ; avant le 30 juin 2011, la
+    base valant pour tous, il vaut 0,96 pour toutes les générations. `bareme_trimestre`
+    ne convenait pas : au-delà de sa dernière ligne, son coefficient suit le salaire
+    réel, comme le veut l'article 131-1 du décret des mines, et non la CAVP.
+  javascript: >-
+    moteur/js/droit/liquider.js : coefficientDeGeneration
+  parametres: >-
+    contenu.parametres de chaque version : multiplicateur_par_generation,
+    valeur_de_reference ; regimes/cavp_complementaire.yaml :
+    points_par_trimestre_valide, valeur_par_generation ; regimes/valeurs_point.csv :
+    cavp_complementaire
+  tests:
+  - >-
+    tests/test_cavp_au_texte.py, test_la_cavp_sert_ce_que_la_caisse_calcule,
+    test_avant_le_7_juin_2009_une_seule_valeur_pour_toutes_les_generations,
+    test_le_reglement_de_2026_sert_la_valeur_des_nes_depuis_1956

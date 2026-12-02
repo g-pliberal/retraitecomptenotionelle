@@ -416,32 +416,6 @@ approximations:
     Essai du 5 novembre 2026, dans les deux moteurs, requête du formulaire
 - version: [statuts_de_2011, statuts_de_2024, reglement_de_2026]
   textes: >-
-    statuts de 2011, article 12 (« majoré de 4 % », « majoré de 2 % ») ; règlement de
-    2026, article 8 (« multipliée par 0,96 », « par le quotient de 0,96 sur 0,98 »)
-  ecart: >-
-    Le texte ne tranche pas, pour le modèle, quelle génération il sert mal. Les textes
-    donnent trois valeurs de service : depuis le 30 juin 2011, celle des nés depuis 1956
-    vaut 1,04 fois la retraite entière de l'article 11, celle des nés de 1953 à 1955,
-    1,02 fois ; depuis le 18 juillet 2026, celle des nés avant 1953 vaut 0,96 fois celle
-    des nés depuis 1956, celle des nés de 1953 à 1955, 0,96/0,98 fois. Le modèle en sert
-    une seule, le rendement de 4,66 % calé sur l'annuité du mémento de 2024, 320,75 €,
-    puis 4,29 % sur celle de 2026, 328,80 €, dont aucun texte lu ne dit la génération.
-    Si c'est la valeur des nés depuis 1956, ce que l'article 8 de 2026 dit de la valeur
-    qu'il fait fixer, le modèle sert trop aux nés jusqu'en 1955 ; si c'est la retraite
-    entière de l'article 11, il sert trop peu aux nés depuis 1953 de 2011 à 2026. Les
-    deux textes ne disent pas non plus le même rapport : 1/1,04 = 0,9615 en 2011, 0,96
-    en 2026, pour les nés avant 1953.
-  effet: >-
-    dans la première lecture, né le 10 mars 1950, parti à 65 ans le 1er avril 2015 :
-    12 040,82 € par an servis, 12 040,82 / 1,04 = 11 577,71 € aux statuts de 2011,
-    463,11 € par an de trop, et 12 040,82 × 0,96 = 11 559,19 € au règlement de 2026,
-    481,63 € ; né le 10 mars 1954, parti à 66 ans le 1er avril 2020 : 12 890,56 €
-    servis, × 1,02 / 1,04 = 12 642,67 €, 247,90 € de trop, × 0,96 / 0,98 = 12 627,49 €,
-    263,07 €. Dans la seconde, né le 10 mars 1956, parti à 67 ans le 1er avril 2023 :
-    14 772,97 € servis, × 1,04 = 15 363,89 €, 590,92 € par an de moins. Essai du 5
-    novembre 2026, dans les deux moteurs, requête du formulaire, entré à 21 ans
-- version: [statuts_de_2011, statuts_de_2024, reglement_de_2026]
-  textes: >-
     statuts de 2011, article 15 et son tableau ; règlement de 2026, article 12
   ecart: >-
     Le texte ne tranche pas le trimestre entamé : le coefficient est « fonction du
@@ -574,7 +548,8 @@ effet: >-
   trimestre civil ; deux points non tranchés, la valeur de service par génération et le
   trimestre entamé. Retouchée le même jour, après la relecture R-E5 : un troisième
   non-tranché, la majoration des nés jusqu'au 30 juin 1951 de 2011 à 2026, et les
-  arrêtés de 1956 et de 1989 nommés.
+  arrêtés de 1956 et de 1989 nommés. La valeur de service par génération est tranchée
+  le 2 décembre 2026 : elle a sa fiche, `cavp_valeur_par_generation`.
   Corrigée le 14 novembre 2026 (action 130, décision du propriétaire du 13) : jusque-là,
   le modèle opposait à la carrière longue liquidée depuis le 10 janvier 2024 les deux
   pentes de la règle générale, dans la limite de vingt trimestres que l'article 15 de

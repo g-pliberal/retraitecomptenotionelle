@@ -1305,6 +1305,17 @@ champs_periode:
       revalorisation : l'ASV des médecins, de 1999 à 2025.
       `valeurs_point.csv` prime quand il porte le régime.
 
+  valeur_par_generation:
+    description: >-
+      La valeur du point dépend-elle de la génération ? La complémentaire de
+      la CAVP vote la valeur du trimestre des nés depuis 1956 et en sert 0,96
+      aux nés jusqu'en 1952 (règlement du 10 juillet 2026, article 8 ; statuts
+      du 23 juin 2011, article 12). La période renvoie à la fiche qui donne,
+      version par version, le multiplicateur de chaque génération.
+    renvoi: true
+    valeurs: ["cavp_valeur_par_generation"]
+    defaut: null
+
   bareme_trimestre:
     description: >-
       Nom d'une table `legislation/bareme_trimestre_<nom>.csv` qui donne, par

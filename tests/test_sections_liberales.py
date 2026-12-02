@@ -1790,7 +1790,10 @@ def test_la_date_d_effet_au_trimestre_civil_se_pose_a_la_main(effets_des_liberau
     départ : 16 065,65 € au lieu de 14 056,14 €, et 16 035,56 / 1,05 × 1,0625 =
     16 226,46 € au lieu de 14 193,04 €. Les années 1986 à 1995 se comptent à
     leur tour en points, le forfait à quatre points et la proportionnelle au
-    même prix : 17 604,69 €, et 17 564,28 / 1,05 × 1,0625 = 17 773,38 €."""
+    même prix : 17 604,69 €, et 17 564,28 / 1,05 × 1,0625 = 17 773,38 €.
+    Depuis le 2 décembre 2026, le pharmacien compte ses 183 trimestres à la
+    valeur du trimestre, 328,80 / 4 € en 2026 ramenés aux prix de 2027
+    (83,6385 €) : 15 305,85 € au lieu de 14 548,91 €."""
     def montant(cle, regime):
         pensions = effets_des_liberaux[cle]["pensions_par_regime"]
         return {p["regime"]: p for p in pensions}[regime]["montant"]
@@ -1798,7 +1801,7 @@ def test_la_date_d_effet_au_trimestre_civil_se_pose_a_la_main(effets_des_liberau
     assert montant("officier_ministeriel|1959-05-10|25|62",
                    "cavom_complementaire") == pytest.approx(17_311.30, abs=0.01)
     assert montant("pharmacien|1960-05-10|21|67",
-                   "cavp_complementaire") == pytest.approx(14_548.91, abs=0.01)
+                   "cavp_complementaire") == pytest.approx(183 * 83.6385, abs=0.01)
     assert montant("medecin_liberal|1964-05-10|22|63",
                    "carmf_complementaire") == pytest.approx(17_604.69, abs=0.01)
     assert montant("medecin_liberal|1964-03-10|22|63.0833",

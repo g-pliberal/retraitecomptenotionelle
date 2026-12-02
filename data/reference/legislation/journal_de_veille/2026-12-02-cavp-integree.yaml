@@ -1,0 +1,23 @@
+date: "2026-12-02"
+session: "action 191 : la complémentaire de la CAVP au modèle, la pension en trimestres et la valeur selon la génération"
+consulte: >-
+  Le dossier du projet préparé le 24 novembre (statuts de 2009 et de 2011,
+  règlement du 10 juillet 2026, décrets de la cotisation de référence de 2009
+  à 2025, mémentos et chiffres clés de la caisse) ; l'index LEGI du dépôt, à
+  jour du 30 novembre 2026, pour les rédactions de l'article 2 du décret
+  n° 49-580 du 14 novembre 2025 (LEGIARTI000052567901) et du 1er juillet 2026
+  (LEGIARTI000054168167).
+trouve: >-
+  La pension se compte en trimestres validés à la valeur du trimestre, celle
+  des nés jusqu'en 1955 réduite (0,96 ; 0,9792 puis 0,96/0,98) ; le modèle
+  servait un rendement à toutes les générations, et la ligne des statuts de
+  2009 s'ouvrait au 1er janvier au lieu du 7 juin. Corrigés : fichier du
+  régime, valeurs_point.csv, fiches cavp_valeur_par_generation et
+  cavp_capitalisation, renvoi valeur_par_generation. Détail :
+  docs/feuille_de_route/191/2026-12-02-cavp-integree.md.
+reste: >-
+  La valeur du trimestre de 2009 à 2011 et de 2014-2015 ; la cotisation de
+  référence avant 2008 ; les statuts d'avant 2009 ; le trimestre de l'année
+  d'affiliation ou de cessation ; une valeur publiée pour les nés de 1953 à
+  1955 ; la conversion en rente du volet capitalisé ; le forfait de l'année du
+  départ compté entier pour la CARCDSF, la CARMF et la CARPIMKO, à vérifier.

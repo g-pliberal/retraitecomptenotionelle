@@ -2498,6 +2498,28 @@
    "valeurs": 40,
    "verifiee_le": "2026-12-02"
   },
+  "valeurs_point_cavp_estimees": {
+   "ajoutees": 0,
+   "colonne": "valeur",
+   "corrigees": 0,
+   "empreinte": "7fe71d0c6cb7e4a2",
+   "identiques": 5,
+   "niveau": "estimee",
+   "source": "Valeur du trimestre de 2009 à 2011, 2014 et 2015, interpolée au taux constant entre deux valeurs publiées",
+   "valeurs": 5,
+   "verifiee_le": "2026-12-02"
+  },
+  "valeurs_point_cavp_saisies": {
+   "ajoutees": 0,
+   "colonne": "valeur",
+   "corrigees": 1,
+   "empreinte": "7b4f121d15a09e93",
+   "identiques": 13,
+   "niveau": "moyenne",
+   "source": "Mémentos, guides pratiques et chiffres clés de la CAVP de 2012 à 2026, COR (2008 et 2018) : valeur de l'année validée, divisée par quatre",
+   "valeurs": 14,
+   "verifiee_le": "2026-12-02"
+  },
   "valeurs_point_cipav_estimees": {
    "ajoutees": 0,
    "colonne": "valeur",

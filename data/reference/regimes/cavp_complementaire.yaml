@@ -12,15 +12,15 @@ extinction: null
 succede_a: []
 integre_dans: null
 population: >-
-  Pharmaciens et biologistes libéraux. Le complémentaire de la CAVP a DEUX
-  VOLETS : celui-ci, en répartition, et un volet en CAPITALISATION par
-  classes, qui n'est pas au catalogue — un compte notionnel ne porte que la
-  répartition. Sa grille, longtemps réputée illisible, se lit pourtant : la
-  part capitalisée vaut (classe − 1) fois une cotisation de référence de
-  1 453 € en 2026, sur un revenu de référence qui commence à 85 369 € et
-  monte par paliers de 17 662 €. Ce qui manque est la CONVERSION du capital
-  en rente, « actuariellement neutre », dont ni les coefficients ni le
-  rendement du plan ne sont publiés.
+  Pharmaciens et biologistes libéraux, et leurs conjoints collaborateurs. Le
+  complémentaire de la CAVP a DEUX VOLETS : celui-ci, en répartition, et un
+  volet en CAPITALISATION par classes, que décrit sa fiche
+  `cavp_capitalisation` et qu'un compte notionnel ne porte pas — il ne porte
+  que la répartition. La part capitalisée vaut (classe − 1) fois la
+  cotisation de référence, 1 453 € en 2026, sur un revenu de référence qui
+  commence à 85 369 € et monte par paliers de 17 662 €. Ce qui manque est la
+  CONVERSION du capital en rente, « actuariellement neutre », dont ni les
+  coefficients ni le tarif ne sont publiés.
 hors_repartition: false
 inventaire:
   section: non_salaries
@@ -31,21 +31,41 @@ inventaire:
   couverture: partiel
   statuts: [pharmacien, biologiste_liberal]
   textes:
-    - {reference: "statuts du régime complémentaire de la CAVP (arrêtés d'approbation)", id: null}
+    - {reference: "décret n° 49-580 du 22 avril 1949, article 2 (la cotisation, cinq fois la référence en répartition)", id: LEGIARTI000054168167}
+    - {reference: "statuts du régime complémentaire, annexe de l'arrêté du 11 mai 2009", id: JORFARTI000020694605}
+    - {reference: "statuts du régime complémentaire, annexe de l'arrêté du 23 juin 2011", id: JORFARTI000024270214}
+    - {reference: "règlement du régime complémentaire, annexe I de l'arrêté du 10 juillet 2026", id: JORFARTI000054436087}
   manque: >-
-    Les dix versions de l'article 2 du décret n° 49-580 datent les grilles
-    de classes (option de 1978 à 2015, classes d'office en plafonds depuis
-    2015, onze classes depuis 2020), mais la cotisation de référence de
-    chaque année n'est pas dans le texte : le forfait indexé sur les prix
-    en tient lieu, et rien n'est consolidé avant 1978 ; le volet en
-    capitalisation par classes n'est pas chiffré. La valeur de service des
-    nés jusqu'en 1955 n'est pas affectée du coefficient de 0,96 ou de
-    0,96/0,98 (fiche `cavp_minoration_deux_pentes`, point non tranché).
+    La cotisation de référence est lue au décret de chaque année de 2009 à
+    2025, et à la caisse pour 2008 et 2026 ; avant 2008, le conseil
+    d'administration la fixait sans texte publié, et la fiche reconduit le
+    forfait de 2008 par les prix. La valeur du trimestre est lue de 2008 à
+    2026, sauf 2009 à 2011 et 2014-2015, interpolées ; avant 2018, et en
+    2019 et 2021, c'est celle des nés jusqu'en 1952, divisée par 0,96. Rien n'est consolidé
+    avant 1978 ; la règle qui valide un trimestre dans l'année d'affiliation
+    ou de cessation n'est pas lue ; le volet en capitalisation n'est pas
+    chiffré (fiches `cavp_capitalisation` et `cavp_capitalisation_rente`).
 structure:
   type_calcul: points
 liquidation:
   - du: 1949-01-01
-    au: 2009-01-01
+    au: 2009-06-07
+    notes: >-
+      AVANT LES STATUTS DU 11 MAI 2009, rien n'est lu : les statuts approuvés
+      par l'arrêté du 1er juin 1950 et leurs modifications sont au Bulletin
+      officiel, que LEGI ne porte pas. La ligne reprend la décote et les âges
+      du régime de base, supposés. LA PENSION SE COMPTE EN TRIMESTRES : « le
+      produit du nombre de trimestres de cotisations validés par la fraction
+      de la retraite entière acquise en contrepartie de la validation d'un
+      trimestre de cotisation » (statuts de 2009, article 13), « nombre
+      d'années validées × 320,75 » (mémento 2024), « le produit du nombre de
+      trimestres de cotisations validés par la valeur d'un trimestre de
+      retraite » (règlement de 2026, article 9). Un point est un trimestre
+      (`points_par_trimestre_valide: 1`), et la valeur du point celle du
+      trimestre, que vote chaque année le conseil d'administration
+      (valeurs_point.csv), affectée du coefficient de la génération
+      (`valeur_par_generation`). Avant la première valeur lue, 207 € l'année
+      en 2008, le moteur la ramène par les prix.
     age_ouverture: 62
     age_ouverture_par_generation: age_legal_par_generation
     age_taux_plein: 67
@@ -56,32 +76,35 @@ liquidation:
     salaire_reference: carriere_entiere
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: null
+    valeur_par_generation: cavp_valeur_par_generation
     avantages_non_contributifs: [reversion]
-    notes: >-
-      DÉCRET N° 49-580 DU 22 AVRIL 1949, ARTICLE 2, LU VERSION PAR VERSION
-      (dix versions, de 1978 à 2026 ; rien de 1949 à 1977 dans LEGI). La
-      cotisation de référence est fixée chaque année par le conseil
-      d'administration puis, depuis 2009, par décret : le forfait de la
-      fiche, indexé sur les prix, en tient lieu. 1949-1977 : aucune
-      version consolidée ; le forfait est reconduit en arrière, niveau
-      estimé. COTISATION FORFAITAIRE, ET ELLE L'EST VRAIMENT. Le volet
-      capitalisé de ce régime est réparti en classes, mais le volet en
-      RÉPARTITION ne l'est pas : le mémento de la caisse aligne les
-      classes 3 à 13 en colonnes et la ligne « Part gérée par répartition
-      » y porte le même montant partout. 6 880 € en 2024, quel que soit le
-      revenu. LA PENSION SE COMPTE EN ANNUITÉS, pas en points : « RÉGIME
-      COMPLÉMENTAIRE PAR RÉPARTITION : nombre d'années validées × 320,75
-      », écrit le mémento 2024. Le moteur, lui, convertit une cotisation
-      par un rendement — et les deux écritures coïncident exactement, la
-      cotisation étant constante : 6 880 × 4,66 % = 320,75 €. Une carrière
-      de N années rend N × 320,75 € des deux façons. Le régime est
-      institué par le décret n° 49-580 du 22 avril 1949, que les arrêtés
-      d'approbation de ses statuts visent encore aujourd'hui. UN SEUL
-      MILLÉSIME EST PUBLIÉ ICI AUSSI : le forfait de 2024, reconduit en
-      euros constants vers l'amont — soixante-quinze ans depuis un seul
-      chiffre, et la fiche ne vaut pas mieux que cela.
-  - du: 2009-01-01
+  - du: 2009-06-07
     au: 2011-06-30
+    textes:
+      decote_annulee_par_la_duree: {id: JORFARTI000020694605, depuis: "2009-06-07"}
+      valeur_par_generation: {id: JORFARTI000020694605, depuis: "2009-06-07"}
+    notes: >-
+      LES STATUTS DU 11 MAI 2009 (JORFTEXT000020694598), PREMIERS LUS :
+      ceux d'avant sont au Bulletin officiel, et la fiche ne les sert qu'à
+      partir de 2009. Article 12 : la retraite entière est acquise « à
+      l'âge de 65 ans » ; article 15 : dès 60 ans, « un coefficient
+      d'anticipation qui est fonction du nombre de trimestres manquants, à
+      la date d'effet des droits, pour atteindre l'âge de 65 ans. Ce
+      coefficient est égal à 1,25 % par trimestre manquant dans la limite
+      de 20 trimestres » — l'âge seul, la durée n'y peut rien, et l'âge du
+      taux plein lu dans la table `cavp`. Article 17 : « une bonification
+      d'un dixième pour tout allocataire ayant eu au moins trois enfants »
+      : `majoration_enfants`. Lu le 23 septembre 2026 (action 89).
+      AUCUNE MAJORATION DE REPORT AVANT L'ARRÊTÉ DU 23 JUIN 2011 : « pas
+      de majoration de pension pour un départ après 65 ans », dit son
+      annexe pour les assurés nés avant le 30 juin 1951.
+      UNE MÊME VALEUR POUR TOUTES LES GÉNÉRATIONS : l'article 11 fait voter
+      au conseil d'administration « le montant de la retraite entière », et
+      l'article 13 en sert la fraction de chaque trimestre validé, « en sus
+      de la durée d'assurance » compris ; la caisse publie cette fraction
+      par année, 207 € en 2008 (Conseil d'orientation des retraites). Le
+      coefficient de génération vaut 1 (fiche `cavp_valeur_par_generation`,
+      version `statuts_de_2009`).
     age_ouverture: 62
     age_ouverture_par_generation: age_legal_par_generation
     age_taux_plein: 67
@@ -95,36 +118,53 @@ liquidation:
     decote_annulee_par_la_duree: cavp_minoration_deux_pentes
     surcote_par_trimestre: null
     effet_au_trimestre_civil: [2009-06-07, null]
+    valeur_par_generation: cavp_valeur_par_generation
     avantages_non_contributifs: [reversion, majoration_enfants]
-    notes: >-
-      DÉCRET N° 49-580 DU 22 AVRIL 1949, ARTICLE 2, LU VERSION PAR VERSION
-      (dix versions, de 1978 à 2026 ; rien de 1949 à 1977 dans LEGI). La
-      cotisation de référence est fixée chaque année par le conseil
-      d'administration puis, depuis 2009, par décret : le forfait de la
-      fiche, indexé sur les prix, en tient lieu. 2009-2014
-      (LEGIARTI000020081467, 1er juillet 2009) : classe 1 supprimée,
-      classe 3 d'office (sept fois la référence), option de 3 à 13 ; la
-      cotisation de référence est fixée par décret depuis le 1er janvier
-      2009.
-      AUCUNE MAJORATION DE REPORT AVANT L'ARRÊTÉ DU 23 JUIN 2011 : « pas
-      de majoration de pension pour un départ après 65 ans », dit son
-      annexe pour les assurés nés avant le 30 juin 1951 ; la fiche
-      portait 0,5 % sans texte, que le moteur ne lisait pas.
-      LES STATUTS DU 11 MAI 2009 (JORFTEXT000020694598), PREMIERS LUS :
-      ceux d'avant sont au Bulletin officiel, et la fiche ne les sert qu'à
-      partir de 2009. Article 12 : la retraite entière est acquise « à
-      l'âge de 65 ans » ; article 15 : dès 60 ans, « un coefficient
-      d'anticipation qui est fonction du nombre de trimestres manquants, à
-      la date d'effet des droits, pour atteindre l'âge de 65 ans. Ce
-      coefficient est égal à 1,25 % par trimestre manquant dans la limite
-      de 20 trimestres » — l'âge seul, la durée n'y peut rien :
-      `decote_annulee_par_la_duree: false`, et l'âge du taux plein lu dans
-      la table `cavp`. La fiche lisait l'âge d'annulation et la décote du
-      régime de base, que la durée annule. Article 17 : « une bonification
-      d'un dixième pour tout allocataire ayant eu au moins trois enfants »
-      : `majoration_enfants`. Lu le 23 septembre 2026 (action 89).
   - du: 2011-06-30
     au: 2024-01-10
+    textes:
+      decote_annulee_par_la_duree: {id: JORFARTI000024270214, depuis: "2011-06-30"}
+      surcote_points: {id: JORFARTI000024270214, depuis: "2011-06-30"}
+      valeur_par_generation: {id: JORFARTI000024270214, depuis: "2011-06-30"}
+    notes: >-
+      AU 30 JUIN 2011, et non au 1er janvier 2012 : l'arrêté du 23 juin
+      2011 (JORFTEXT000024270202), publié le 29 juin sans date propre,
+      vaut le lendemain.
+      DEUX PENTES DEPUIS L'ARRÊTÉ DU 23 JUIN 2011, repris par l'article 12
+      du règlement du 10 juillet 2026. Taux plein à l'âge du 1° de L. 351-8
+      pour les nés depuis 1956, à 65 ans jusqu'en 1952 et à 66 ans de 1953 à
+      1955 (table `cavp`) ; minoration « 1,25 % par trimestre manquant pour
+      un âge de départ à la retraite compris entre l'âge d'ouverture du
+      droit à pension de retraite et 65 ans ; 0,5 % par trimestre manquant
+      pour un âge de départ à la retraite compris entre 65 ans et l'âge
+      permettant d'obtenir une pension de retraite à taux plein » :
+      `decote_palier_age: 65`. Pour les nés jusqu'en 1955, « les
+      coefficients d'anticipation figurent dans un tableau en annexe des
+      présents statuts », que les deux pentes, comptées depuis leur propre
+      âge du taux plein, rendent ligne pour ligne (lu le 5 novembre 2026).
+      LA MAJORATION DE REPORT DATE DE 2011 : l'article 12 écrit que « la
+      pension de retraite est majorée lorsqu'elle est liquidée au-delà de
+      l'âge permettant d'obtenir une retraite à taux plein et jusqu'à cet
+      âge augmenté de 3 ans pour les affiliés nés à compter du 1er janvier
+      1956. Cette majoration est égale à 0,5 % par trimestre », et le
+      règlement du 10 juillet 2026 (LEGIARTI000054437738) le reprend.
+      Douze trimestres au plus, depuis l'âge du taux plein lu à la
+      génération ; les générations 1951 à 1955, bornées à un ou deux ans,
+      reçoivent ici trois ans, et celles d'avant juillet 1951, qui n'en ont
+      aucune, ne reçoivent rien : la table `cavp` borne leur majoration à
+      leur âge du taux plein.
+      LA VALEUR SUIT LA GÉNÉRATION DEPUIS LE 30 JUIN 2011 : « Pour les
+      affiliés nés à compter du 1er janvier 1956, le montant de la retraite
+      définie à l'article 11 est majoré de 4 % », et « de 2 % pour les
+      affiliés nés en 1953, 1954 et 1955 » (article 12). La caisse sert
+      l'inverse : elle vote la valeur des nés depuis 1956 et en donne 0,96
+      aux nés jusqu'en 1952 — 264,58 € et 275,61 € en 2018, 275,28 € et
+      286,754 € en 2020, un rapport de 0,9600 et non de 1/1,04 —, ce que le
+      règlement de 2026 écrit à son article 8. La fiche
+      `cavp_valeur_par_generation` porte la pratique, et l'écart au texte,
+      0,16 %, dans ses approximations. Un pharmacien né en 1952 parti à 65
+      ans en avril 2017 après 40 ans reçoit 40 × 264,58 = 10 583,20 €, et
+      non la valeur des nés depuis 1956.
     age_ouverture: 62
     age_ouverture_par_generation: age_legal_par_generation
     age_taux_plein: 67
@@ -142,55 +182,31 @@ liquidation:
     surcote_points: surcote_par_age_seul
     surcote_trimestres_maximum: 12
     effet_au_trimestre_civil: [2009-06-07, null]
+    valeur_par_generation: cavp_valeur_par_generation
     avantages_non_contributifs: [reversion, majoration_enfants]
-    textes:
-      surcote_points: {id: JORFARTI000024270214, depuis: "2011-06-30"}
-    notes: >-
-      AU 30 JUIN 2011, et non au 1er janvier 2012 : l'arrêté du 23 juin
-      2011 (JORFTEXT000024270202), publié le 29 juin sans date propre,
-      vaut le lendemain.
-      DÉCRET N° 49-580 DU 22 AVRIL 1949, ARTICLE 2, LU VERSION PAR VERSION
-      (dix versions, de 1978 à 2026 ; rien de 1949 à 1977 dans LEGI). La
-      cotisation de référence est fixée chaque année par le conseil
-      d'administration puis, depuis 2009, par décret : le forfait de la
-      fiche, indexé sur les prix, en tient lieu. 2009-2014
-      (LEGIARTI000020081467, 1er juillet 2009) : classe 1 supprimée,
-      classe 3 d'office (sept fois la référence), option de 3 à 13 ; la
-      cotisation de référence est fixée par décret depuis le 1er janvier
-      2009.
-      LA MAJORATION DE REPORT DATE DE 2011 : l'arrêté du 23 juin 2011
-      (JORFARTI000024270214) écrit à l'article 12 que « la pension de
-      retraite est majorée lorsqu'elle est liquidée au-delà de l'âge
-      permettant d'obtenir une retraite à taux plein et jusqu'à cet âge
-      augmenté de 3 ans pour les affiliés nés à compter du 1er janvier
-      1956. Cette majoration est égale à 0,5 % par trimestre », et le
-      règlement du 10 juillet 2026 (LEGIARTI000054437738) le reprend.
-      Douze trimestres au plus, depuis l'âge du taux plein lu à la
-      génération ; les générations 1951 à 1955, bornées à un ou deux
-      ans, reçoivent ici trois ans, et celles d'avant juillet 1951, qui
-      n'en ont aucune, ne reçoivent rien : la table `cavp` borne leur
-      majoration à leur âge du taux plein. Servie depuis le 30 juin 2011.
-      DEUX PENTES DEPUIS L'ARRÊTÉ DU 23 JUIN 2011 (JORFTEXT000024270202),
-      repris par l'article 12 du règlement du 10 juillet 2026. Taux plein
-      à l'âge du 1° de L. 351-8 pour les nés depuis 1956, à 65 ans
-      jusqu'en 1952 et à 66 ans de 1953 à 1955 (table `cavp`) ; minoration
-      « 1,25 % par trimestre manquant pour un âge de départ à la retraite
-      compris entre l'âge d'ouverture du droit à pension de retraite et 65
-      ans ; 0,5 % par trimestre manquant pour un âge de départ à la
-      retraite compris entre 65 ans et l'âge permettant d'obtenir une
-      pension de retraite à taux plein » : `decote_palier_age: 65`. Un
-      pharmacien né en 1975 parti à soixante-quatre ans perd 9 % de cette
-      retraite, qu'il ait ou non sa durée, là où la fiche ne lui retirait
-      rien. Pour les nés jusqu'en 1955, « les coefficients d'anticipation
-      figurent dans un tableau en annexe des présents statuts », que
-      l'index porte dans la même annexe (JORFARTI000024270214) : les deux
-      pentes, comptées depuis leur propre âge du taux plein, le rendent
-      ligne pour ligne (lu le 5 novembre 2026). Le montant des nés depuis 1956 est
-      majoré de 4 % et celui des nés de 1953 à 1955 de 2 %, ce que le
-      règlement de 2026 écrit en affectant la valeur de service des autres
-      générations de 0,96 et de 0,96/0,98 : non porté, le rendement de la
-      fiche étant calé sur les générations d'aujourd'hui.
   - du: 2024-01-10
+    textes:
+      decote_annulee_par_la_duree: {id: JORFARTI000048880592, depuis: "2024-01-10"}
+      surcote_points: {id: JORFARTI000024270214, depuis: "2011-06-30"}
+      valeur_par_generation: {id: JORFARTI000024270214, depuis: "2011-06-30"}
+    notes: >-
+      La période ne se sépare de celle de 2011 que par la carrière longue,
+      pour les pensions qui prennent effet depuis le 10 janvier 2024 :
+      l'arrêté du 19 décembre 2023, publié le 9 janvier 2024 sans date
+      d'effet propre (JORFARTI000048880592, annexe, II, 6°), récrit
+      l'article 15 des statuts — « Par dérogation, en cas de liquidation
+      anticipée dans les conditions prévues au II de l'article L. 643-3, sa
+      pension de retraite complémentaire est affectée d'un coefficient de
+      minoration égal à - 1,25 % par trimestre manquant jusqu'à l'âge de 65
+      ans. » La carrière longue ne reçoit que la première pente, de son âge
+      à 65 ans, sans la seconde ni la limite de vingt trimestres
+      (`carriere_longue_minoree_jusqu_au_palier`) : 15 % à 62 ans, 35 % à 58
+      ans. Le règlement du 10 juillet 2026 (JORFARTI000054436087, articles
+      8, 9 et 12), en vigueur le 18 juillet 2026, reprend la minoration, la
+      majoration et la dérogation, et écrit la valeur de génération en
+      multipliant celle des nés depuis 1956 « par 0,96 » et « par le
+      quotient de 0,96 sur 0,98 » : les fiches de renvoi changent de
+      version à cette date, la ligne non.
     age_ouverture: 62
     age_ouverture_par_generation: age_legal_par_generation
     age_taux_plein: 67
@@ -209,179 +225,248 @@ liquidation:
     surcote_points: surcote_par_age_seul
     surcote_trimestres_maximum: 12
     effet_au_trimestre_civil: [2009-06-07, null]
+    valeur_par_generation: cavp_valeur_par_generation
     avantages_non_contributifs: [reversion, majoration_enfants]
-    notes: >-
-      2024-2025 : les paramètres de 2020. La période ne s'en sépare que par
-      la carrière longue, pour les pensions qui prennent effet depuis le
-      10 janvier 2024 (`date_effet`) : l'arrêté du 19 décembre 2023, publié
-      le 9 janvier 2024 sans date d'effet propre (JORFARTI000048880592,
-      annexe, II, 6°), récrit l'article 15 des statuts — « Par dérogation,
-      en cas de liquidation anticipée dans les conditions prévues au II de
-      l'article L. 643-3, sa pension de retraite complémentaire est
-      affectée d'un coefficient de minoration égal à - 1,25 % par trimestre
-      manquant jusqu'à l'âge de 65 ans. » La carrière longue ne reçoit que
-      la première pente, de son âge à 65 ans, sans la seconde ni la limite
-      de vingt trimestres (`carriere_longue_minoree_jusqu_au_palier`) :
-      15 % à 62 ans, 35 % à 58 ans. Jusqu'au 14 novembre 2026, la fiche lui
-      opposait les deux pentes. Voir la période de 2020.
 cotisation:
   - du: 1949-01-01
     au: 1978-01-01
+    notes: >-
+      1949-1977 : aucune version de l'article 2 du décret n° 49-580 n'est
+      consolidée, et aucune cotisation n'est lue. Le forfait de 2008, 4 600 €,
+      est reconduit par les prix : estimé.
     assiette: sans_objet
     taux_cotisation_retraite: 0.0
-    cotisation_forfaitaire_euros: 6880.00
-    cotisation_forfaitaire_annee: 2024
+    cotisation_forfaitaire_euros: 4600.00
+    cotisation_forfaitaire_annee: 2008
+    points_par_trimestre_valide: 1
   - du: 1978-01-01
     au: 1987-01-01
+    notes: >-
+      1978-1986 (LEGIARTI000006770075) : OPTION entre les classes 1, 3, 5, 7
+      et 9, de quatre à douze fois la cotisation de référence, classe 1
+      d'office ; classes 2 et 4 maintenues à titre transitoire pour les
+      options d'avant 1974. La classe 1 vaut QUATRE fois la référence, et
+      non cinq : si la répartition en était la classe 1, comme depuis 1987,
+      le forfait reconduit de 2008 la surestime d'un quart. Aucune
+      référence de ces années n'est lue ; le partage entre répartition et
+      capitalisation non plus. Estimé.
     assiette: sans_objet
     taux_cotisation_retraite: 0.0
-    cotisation_forfaitaire_euros: 6880.00
-    cotisation_forfaitaire_annee: 2024
-    notes: >-
-      DÉCRET N° 49-580 DU 22 AVRIL 1949, ARTICLE 2, LU VERSION PAR VERSION
-      (dix versions, de 1978 à 2026 ; rien de 1949 à 1977 dans LEGI). La
-      cotisation de référence est fixée chaque année par le conseil
-      d'administration puis, depuis 2009, par décret : le forfait de la
-      fiche, indexé sur les prix, en tient lieu. 1978-1986
-      (LEGIARTI000006770075) : OPTION entre les classes 1, 3, 5, 7 et 9,
-      de quatre à douze fois la cotisation de référence, classe 1 d'office
-      ; classes 2 et 4 maintenues à titre transitoire pour les options
-      d'avant 1974.
+    cotisation_forfaitaire_euros: 4600.00
+    cotisation_forfaitaire_annee: 2008
+    points_par_trimestre_valide: 1
   - du: 1987-01-01
+    au: 2008-01-01
+    notes: >-
+      1987-2007 (LEGIARTI000006770076, puis LEGIARTI000006770077 en 1989 et
+      LEGIARTI000006770078 en 2002, euro) : sept classes 1, 3, 5, 7, 9, 11 et
+      13, de cinq à dix-sept fois la cotisation de référence ; la classe 1,
+      cinq fois la référence, est la part répartie. La référence, votée par
+      le conseil d'administration sans texte publié, n'est lue pour aucune
+      de ces années : le forfait de 2008 est reconduit par les prix. Estimé.
+    assiette: sans_objet
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 4600.00
+    cotisation_forfaitaire_annee: 2008
+    points_par_trimestre_valide: 1
+  - du: 2008-01-01
     au: 2009-01-01
+    notes: >-
+      2008 : 4 600 € « obligatoire en répartition », cinq fois une référence
+      de 920 € (COR, séance du 8 avril 2009, document n° 11 bis, tableau «
+      CAVP (pharmaciens) - montants 2008 »). Lu à une source seconde : moyen.
     assiette: sans_objet
     taux_cotisation_retraite: 0.0
-    cotisation_forfaitaire_euros: 6880.00
-    cotisation_forfaitaire_annee: 2024
-    notes: >-
-      DÉCRET N° 49-580 DU 22 AVRIL 1949, ARTICLE 2, LU VERSION PAR VERSION
-      (dix versions, de 1978 à 2026 ; rien de 1949 à 1977 dans LEGI). La
-      cotisation de référence est fixée chaque année par le conseil
-      d'administration puis, depuis 2009, par décret : le forfait de la
-      fiche, indexé sur les prix, en tient lieu. 1987-2008
-      (LEGIARTI000006770076, puis LEGIARTI000006770077 en 1989 et
-      LEGIARTI000006770078 en 2002, euro) : sept classes 1, 3, 5, 7, 9, 11
-      et 13, de cinq à dix-sept fois la cotisation de référence.
+    cotisation_forfaitaire_euros: 4600.00
+    cotisation_forfaitaire_annee: 2008
+    points_par_trimestre_valide: 1
   - du: 2009-01-01
+    au: 2010-01-01
+    notes: >-
+      LA COTISATION DE RÉFÉRENCE EST FIXÉE PAR DÉCRET DEPUIS 2009 : 944 €
+      (décret n° 2009-1635 du 23 décembre 2009, JORFARTI000021527908), et la
+      part répartie en vaut cinq fois, « une valeur de cotisation égale à
+      cinq fois la cotisation de référence » (statuts du 11 mai 2009, article
+      10) : 4 720 €. 2009-2014 (LEGIARTI000020081467, 1er juillet 2009) :
+      classe 1 supprimée, classe 3 d'office (sept fois la référence), option
+      de 3 à 13 ; les deux fois de la classe 3 qui dépassent la répartition
+      vont à la capitalisation.
+    assiette: sans_objet
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 4720.00
+    cotisation_forfaitaire_annee: 2009
+    points_par_trimestre_valide: 1
+  - du: 2010-01-01
+    au: 2011-01-01
+    notes: "960 € (décret n° 2010-1253 du 21 octobre 2010, JORFARTI000022941456) : 4 800 €."
+    assiette: sans_objet
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 4800.00
+    cotisation_forfaitaire_annee: 2010
+    points_par_trimestre_valide: 1
+  - du: 2011-01-01
     au: 2012-01-01
+    notes: "976 € (décret n° 2011-674 du 15 juin 2011, JORFARTI000024192274) : 4 880 €."
     assiette: sans_objet
     taux_cotisation_retraite: 0.0
-    cotisation_forfaitaire_euros: 6880.00
-    cotisation_forfaitaire_annee: 2024
+    cotisation_forfaitaire_euros: 4880.00
+    cotisation_forfaitaire_annee: 2011
+    points_par_trimestre_valide: 1
   - du: 2012-01-01
+    au: 2013-01-01
+    notes: "1 000 € (décret n° 2012-478 du 12 avril 2012, JORFARTI000025687504) : 5 000 €."
+    assiette: sans_objet
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 5000.00
+    cotisation_forfaitaire_annee: 2012
+    points_par_trimestre_valide: 1
+  - du: 2013-01-01
+    au: 2014-01-01
+    notes: "1 020 € (décret n° 2013-1081 du 29 novembre 2013, JORFARTI000028253988) : 5 100 €."
+    assiette: sans_objet
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 5100.00
+    cotisation_forfaitaire_annee: 2013
+    points_par_trimestre_valide: 1
+  - du: 2014-01-01
     au: 2015-01-01
+    notes: "1 040 € (décret n° 2014-1639 du 26 décembre 2014, JORFARTI000029965978) : 5 200 €."
     assiette: sans_objet
     taux_cotisation_retraite: 0.0
-    cotisation_forfaitaire_euros: 6880.00
-    cotisation_forfaitaire_annee: 2024
+    cotisation_forfaitaire_euros: 5200.00
+    cotisation_forfaitaire_annee: 2014
+    points_par_trimestre_valide: 1
   - du: 2015-01-01
+    au: 2016-01-01
+    notes: >-
+      1 060 € (décret n° 2015-1802 du 29 décembre 2015, article 1er,
+      JORFARTI000031733605) : 5 300 €. 2015-2019 (LEGIARTI000029843618, 1er
+      juillet 2015) : FIN DE L'OPTION — six classes d'office selon la
+      moyenne des revenus de la quatrième à la deuxième année précédente,
+      bornées en plafonds de la Sécurité sociale : classe 3 jusqu'à 2 PASS
+      (sept fois la référence), 5 de 2 à 2,75 PASS (neuf fois), 7 de 2,75 à
+      3,5 (onze), 9 de 3,5 à 4,25 (treize), 11 de 4,25 à 5 (quinze), 13
+      au-delà (dix-sept). La part répartie reste cinq fois la référence dans
+      toutes les classes : la classe ne touche que la capitalisation.
+    assiette: sans_objet
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 5300.00
+    cotisation_forfaitaire_annee: 2015
+    points_par_trimestre_valide: 1
+  - du: 2016-01-01
+    au: 2017-01-01
+    notes: "1 080 € (décret n° 2015-1802, article 2, JORFARTI000031733606) : 5 400 €."
+    assiette: sans_objet
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 5400.00
+    cotisation_forfaitaire_annee: 2016
+    points_par_trimestre_valide: 1
+  - du: 2017-01-01
+    au: 2018-01-01
+    notes: "1 108 € (décret n° 2017-730 du 3 mai 2017, article 1er, JORFARTI000034579624) : 5 540 €."
+    assiette: sans_objet
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 5540.00
+    cotisation_forfaitaire_annee: 2017
+    points_par_trimestre_valide: 1
+  - du: 2018-01-01
+    au: 2019-01-01
+    notes: >-
+      1 136 € (décret n° 2017-730, article 2, JORFARTI000034579627, repris
+      par le décret n° 2018-1033, article 1er, JORFARTI000037646709) : 5 680 €.
+    assiette: sans_objet
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 5680.00
+    cotisation_forfaitaire_annee: 2018
+    points_par_trimestre_valide: 1
+  - du: 2019-01-01
     au: 2020-01-01
+    notes: >-
+      1 160 € (décret n° 2019-1484 du 27 décembre 2019, article 1er,
+      JORFARTI000039684598, qui remplace les 1 165 € du décret n° 2018-1033,
+      article 2, JORFARTI000037646713) : 5 800 €. Depuis 2019
+      (LEGIARTI000038358448), la classe se lit au revenu de l'avant-dernière
+      année, L. 131-6.
     assiette: sans_objet
     taux_cotisation_retraite: 0.0
-    cotisation_forfaitaire_euros: 6880.00
-    cotisation_forfaitaire_annee: 2024
-    notes: >-
-      DÉCRET N° 49-580 DU 22 AVRIL 1949, ARTICLE 2, LU VERSION PAR VERSION
-      (dix versions, de 1978 à 2026 ; rien de 1949 à 1977 dans LEGI). La
-      cotisation de référence est fixée chaque année par le conseil
-      d'administration puis, depuis 2009, par décret : le forfait de la
-      fiche, indexé sur les prix, en tient lieu. 2015-2019
-      (LEGIARTI000029843618, 1er juillet 2015) : FIN DE L'OPTION — six
-      classes d'office selon la moyenne des revenus de la quatrième à la
-      deuxième année précédente, bornées en plafonds de la Sécurité
-      sociale : classe 3 jusqu'à 2 PASS (sept fois la référence), 5 de 2 à
-      2,75 PASS (neuf fois), 7 de 2,75 à 3,5 (onze), 9 de 3,5 à 4,25
-      (treize), 11 de 4,25 à 5 (quinze), 13 au-delà (dix-sept) ;
-      LEGIARTI000038358448 (2019) : assiette de l'avant-dernière année, L.
-      131-6.
-      LA MAJORATION DE REPORT DATE DE 2011 : l'arrêté du 23 juin 2011
-      (JORFARTI000024270214) écrit à l'article 12 que « la pension de
-      retraite est majorée lorsqu'elle est liquidée au-delà de l'âge
-      permettant d'obtenir une retraite à taux plein et jusqu'à cet âge
-      augmenté de 3 ans pour les affiliés nés à compter du 1er janvier
-      1956. Cette majoration est égale à 0,5 % par trimestre », et le
-      règlement du 10 juillet 2026 (LEGIARTI000054437738) le reprend.
-      Douze trimestres au plus, depuis l'âge du taux plein lu à la
-      génération ; les générations 1951 à 1955, bornées à un ou deux
-      ans, reçoivent ici trois ans, et celles d'avant juillet 1951, qui
-      n'en ont aucune, atteignaient l'âge du taux plein avant 2012.
-      Servie à partir de 2012.
+    cotisation_forfaitaire_euros: 5800.00
+    cotisation_forfaitaire_annee: 2019
+    points_par_trimestre_valide: 1
   - du: 2020-01-01
-    au: 2024-01-01
-    assiette: sans_objet
-    taux_cotisation_retraite: 0.0
-    cotisation_forfaitaire_euros: 6880.00
-    cotisation_forfaitaire_annee: 2024
+    au: 2021-01-01
     notes: >-
-      DÉCRET N° 49-580 DU 22 AVRIL 1949, ARTICLE 2, LU VERSION PAR VERSION
-      (dix versions, de 1978 à 2026 ; rien de 1949 à 1977 dans LEGI). La
-      cotisation de référence est fixée chaque année par le conseil
-      d'administration puis, depuis 2009, par décret : le forfait de la
-      fiche, indexé sur les prix, en tient lieu. 2020-2025
-      (LEGIARTI000038358500, décret n° 2019-288) : onze classes, de 1,8125
-      PASS (classe 3, sept fois la référence) par marches de 0,375 PASS
-      jusqu'à la classe 13. COTISATION FORFAITAIRE, ET ELLE L'EST
-      VRAIMENT. Le volet capitalisé de ce régime est réparti en classes,
-      mais le volet en RÉPARTITION ne l'est pas : le mémento de la caisse
-      aligne les classes 3 à 13 en colonnes et la ligne « Part gérée par
-      répartition » y porte le même montant partout. 6 880 € en 2024, quel
-      que soit le revenu. LA PENSION SE COMPTE EN ANNUITÉS, pas en points
-      : « RÉGIME COMPLÉMENTAIRE PAR RÉPARTITION : nombre d'années validées
-      × 320,75 », écrit le mémento 2024. Le moteur, lui, convertit une
-      cotisation par un rendement — et les deux écritures coïncident
-      exactement, la cotisation étant constante : 6 880 × 4,66 % = 320,75
-      €. Une carrière de N années rend N × 320,75 € des deux façons. Le
-      régime est institué par le décret n° 49-580 du 22 avril 1949, que
-      les arrêtés d'approbation de ses statuts visent encore aujourd'hui.
-      UN SEUL MILLÉSIME EST PUBLIÉ ICI AUSSI : le forfait de 2024,
-      reconduit en euros constants vers l'amont — soixante-quinze ans
-      depuis un seul chiffre, et la fiche ne vaut pas mieux que cela.
-      LA MAJORATION DE REPORT DATE DE 2011 : l'arrêté du 23 juin 2011
-      (JORFARTI000024270214) écrit à l'article 12 que « la pension de
-      retraite est majorée lorsqu'elle est liquidée au-delà de l'âge
-      permettant d'obtenir une retraite à taux plein et jusqu'à cet âge
-      augmenté de 3 ans pour les affiliés nés à compter du 1er janvier
-      1956. Cette majoration est égale à 0,5 % par trimestre », et le
-      règlement du 10 juillet 2026 (LEGIARTI000054437738) le reprend.
-      Douze trimestres au plus, depuis l'âge du taux plein lu à la
-      génération ; les générations 1951 à 1955, bornées à un ou deux
-      ans, reçoivent ici trois ans, et celles d'avant juillet 1951, qui
-      n'en ont aucune, atteignaient l'âge du taux plein avant 2012.
-      Servie à partir de 2012.
+      1 182 € (décret n° 2020-1738 du 28 décembre 2020, article 4,
+      JORFARTI000042760102) : 5 910 €. 2020-2025 (LEGIARTI000038358500,
+      décret n° 2019-288) : onze classes, de 1,8125 PASS (classe 3, sept fois
+      la référence) par marches de 0,375 PASS jusqu'à la classe 13 ; la part
+      répartie, la même dans toutes : « Part gérée par répartition », écrit
+      le mémento, au même montant dans chaque colonne.
+    assiette: sans_objet
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 5910.00
+    cotisation_forfaitaire_annee: 2020
+    points_par_trimestre_valide: 1
+  - du: 2021-01-01
+    au: 2022-01-01
+    notes: >-
+      1 200 € (décret n° 2021-945 du 16 juillet 2021, article 4,
+      JORFARTI000043798498) : 6 000 €. Le conseil d'administration avait
+      annoncé 1 206 € en novembre 2019 : le décret fait foi.
+    assiette: sans_objet
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 6000.00
+    cotisation_forfaitaire_annee: 2021
+    points_par_trimestre_valide: 1
+  - du: 2022-01-01
+    au: 2023-01-01
+    notes: "1 232 € (décret n° 2022-1633 du 23 décembre 2022, article 7, JORFARTI000046792893) : 6 160 €."
+    assiette: sans_objet
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 6160.00
+    cotisation_forfaitaire_annee: 2022
+    points_par_trimestre_valide: 1
+  - du: 2023-01-01
+    au: 2024-01-01
+    notes: "1 306 € (décret n° 2023-1351 du 28 décembre 2023, article 6, JORFARTI000048729109) : 6 530 €."
+    assiette: sans_objet
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 6530.00
+    cotisation_forfaitaire_annee: 2023
+    points_par_trimestre_valide: 1
   - du: 2024-01-01
-    au: 2026-01-01
+    au: 2025-01-01
+    notes: >-
+      1 376 € (décret n° 2024-1214 du 28 décembre 2024, article 6,
+      JORFARTI000050854377) : 6 880 €, que le mémento 2024 aligne sous chaque
+      classe à la ligne « Part gérée par répartition ».
     assiette: sans_objet
     taux_cotisation_retraite: 0.0
     cotisation_forfaitaire_euros: 6880.00
     cotisation_forfaitaire_annee: 2024
+    points_par_trimestre_valide: 1
+  - du: 2025-01-01
+    au: 2026-01-01
+    notes: "1 423 € (décret n° 2025-1076 du 10 novembre 2025, article 12, JORFARTI000052565553) : 7 115 €."
+    assiette: sans_objet
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 7115.00
+    cotisation_forfaitaire_annee: 2025
+    points_par_trimestre_valide: 1
   - du: 2026-01-01
+    notes: >-
+      7 657 € en 2026 : cinq fois 1 453 €, appelés à 105,4 %. La cotisation «
+      intègre en 2026 un TAUX D'APPEL DE 105,4 % QUI NE PRODUIRA AUCUN DROIT
+      de retraite afin de garantir la soutenabilité financière du volet géré
+      en répartition », écrit la caisse ; l'article 2 du décret n° 49-580,
+      dans la rédaction du décret n° 2025-1076 (JORFARTI000052565520), le
+      prévoit : « Ce taux d'appel n'affecte pas le calcul des droits ». Le
+      compte notionnel porte ce qui est versé, taux d'appel compris ; le
+      droit du scénario 1, compté en trimestres, ne le voit pas. La
+      référence de 2026 est lue à la caisse (les chiffres clés de juillet
+      2026 : classe 7, 8 718 € = 6 × 1 453), son décret n'étant pas à
+      l'index du JORF au 23 novembre 2026.
     assiette: sans_objet
     taux_cotisation_retraite: 0.0
     cotisation_forfaitaire_euros: 7657.00
     cotisation_forfaitaire_annee: 2026
-    notes: >-
-      7 657 € en 2026, et le rendement recule : la cotisation « intègre en
-      2026 un TAUX D'APPEL DE 105,4 % QUI NE PRODUIRA AUCUN DROIT de
-      retraite afin de garantir la soutenabilité financière du volet géré
-      en répartition », écrit la caisse. Le décret n° 2025-1076 du 10
-      novembre 2025 le prévoit.
-      Le compte notionnel porte ce qui est VERSÉ, taux d'appel compris ;
-      c'est donc le rendement qui absorbe l'écart — 328,80 € servis pour
-      7 657 € appelés, soit 4,29 % contre 4,66 % en 2024.
-      LA MAJORATION DE REPORT DATE DE 2011 : l'arrêté du 23 juin 2011
-      (JORFARTI000024270214) écrit à l'article 12 que « la pension de
-      retraite est majorée lorsqu'elle est liquidée au-delà de l'âge
-      permettant d'obtenir une retraite à taux plein et jusqu'à cet âge
-      augmenté de 3 ans pour les affiliés nés à compter du 1er janvier
-      1956. Cette majoration est égale à 0,5 % par trimestre », et le
-      règlement du 10 juillet 2026 (LEGIARTI000054437738) le reprend.
-      Douze trimestres au plus, depuis l'âge du taux plein lu à la
-      génération ; les générations 1951 à 1955, bornées à un ou deux
-      ans, reçoivent ici trois ans, et celles d'avant juillet 1951, qui
-      n'en ont aucune, atteignaient l'âge du taux plein avant 2012.
-      Servie à partir de 2012.
-      LA CARRIÈRE LONGUE, à la première pente seule
-      (`carriere_longue_minoree_jusqu_au_palier`) : le règlement de 2026
-      (JORFARTI000054436087, article 12) reprend la dérogation des statuts
-      de 2024, « - 1,25 % par trimestre d'anticipation jusqu'à l'âge de 65
-      ans ». Voir la période de 2024.
+    points_par_trimestre_valide: 1

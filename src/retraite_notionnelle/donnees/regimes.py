@@ -758,6 +758,12 @@ class PeriodeRegime:
     #: durée affectée d'un coefficient de majoration (article 131-1) ; la table
     #: prime alors sur ``valeur_point_euros``.
     bareme_trimestre: str | None
+    #: VALEUR DU POINT SELON LA GÉNÉRATION : le nom de la fiche de
+    #: ``data/reference/regles/`` dont la version en vigueur à la date d'effet
+    #: donne le multiplicateur de chaque génération, et dit si la série de
+    #: ``valeurs_point.csv`` est la valeur de référence ou doit être ramenée à
+    #: la base (``cavp_valeur_par_generation``, la complémentaire de la CAVP).
+    valeur_par_generation: str | None
     #: PLAFOND DE LA DURÉE LIQUIDÉE, levé pour les trimestres accomplis avant un
     #: âge : « le nombre maximum de trimestres susceptibles d'être pris en
     #: compte pour le calcul de la pension est de cent-vingt ; toutefois, pour
@@ -2098,6 +2104,7 @@ INTERRUPTEURS: dict[str, object] = {
     "meilleures_annees_non_salaries": False,
     "calcul_provisoire_non_salaries": False,
     "fractions_des_cultes": False,
+    "valeur_par_generation": None,
 }
 
 
@@ -2608,6 +2615,7 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
         else int(p["valeur_point_annee"])
     ),
     "bareme_trimestre": lambda p, lieu: p.get("bareme_trimestre"),
+    "valeur_par_generation": lambda p, lieu: p.get("valeur_par_generation"),
     "trimestres_maximum": lambda p, lieu: (
         None if p.get("trimestres_maximum") is None
         else int(p["trimestres_maximum"])

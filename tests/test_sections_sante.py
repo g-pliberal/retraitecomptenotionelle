@@ -578,8 +578,9 @@ def test_la_carcdsf_sert_ses_statuts_de_2017_jusqu_au_9_janvier_2024():
     (1960, 62.0, 0.81),
     # 66 ans pour les générations 1953 à 1955 : quatre et quatre.
     (1954, 64.0, 0.93),
-    # Avant 2012, 65 ans pour tous et 1,25 % par trimestre.
-    (1945, 64.0, 0.95),
+    # Avant 2012, 65 ans pour tous et 1,25 % par trimestre, depuis les statuts
+    # du 11 mai 2009, en vigueur le 7 juin : né en 1946, parti en 2010.
+    (1946, 64.0, 0.95),
     (1975, 67.0, 1.0),
     # Le tableau annexé à l'article 15 par l'arrêté du 23 juin 2011
     # (JORFARTI000024270214) : nés avant le 30 juin 1951 inclus, « 62 ―
@@ -1797,13 +1798,14 @@ def test_la_carriere_longue_de_la_cavp_se_pose_a_la_main(carrieres_longues_a_la_
     ses points × 0,81, 11 035,07 € par an ; le texte, × 0,85 : 11 035,07 / 0,81
     × 0,85 = 11 580,01 €, 544,94 € de plus. Né le 10 mars 1966, parti à 58 ans
     le 1er avril 2024 : 10 580,06 € sous 0,75 ; × 0,65 / 0,75 = 9 169,39 €,
-    1 410,68 € de moins (euros de 2026)."""
+    1 410,68 € de moins (euros de 2026). Depuis le 2 décembre 2026, les
+    172 trimestres se comptent à la valeur du trimestre : 320,75 / 4 € en 2024
+    (mémento 2024), × 0,65 = 8 964,96 € ; en 2027, 328,80 / 4 € de 2026 ramenés
+    aux prix (83,6385 €), × 0,85 = 12 227,95 €."""
     a_62_ans = carrieres_longues_a_la_cavp["1965-03-10|19|62"]["cavp_complementaire"]
     a_58_ans = carrieres_longues_a_la_cavp["1966-03-10|15|58"]["cavp_complementaire"]
-    assert a_62_ans["montant"] == pytest.approx(11_035.07 / 0.81 * 0.85, abs=0.01)
-    assert a_62_ans["montant"] == pytest.approx(11_580.01, abs=0.01)
-    assert a_58_ans["montant"] == pytest.approx(10_580.06 / 0.75 * 0.65, abs=0.01)
-    assert a_58_ans["montant"] == pytest.approx(9_169.39, abs=0.01)
+    assert a_62_ans["montant"] == pytest.approx(172 * 83.6385 * 0.85, abs=0.01)
+    assert a_58_ans["montant"] == pytest.approx(172 * 320.75 / 4 * 0.65, abs=0.01)
 
 
 # -- la CARMF : la complémentaire se compte en points (relecture du 20 novembre 2026) --

@@ -1,0 +1,38 @@
+date: "2026-11-24"
+session: "action 191, préparation hors du dépôt : la complémentaire des pharmaciens (CAVP), au format de la note 0009"
+consulte: >-
+  L'index JORF du dépôt, à jour du 23 novembre 2026 : les statuts du régime
+  complémentaire des pharmaciens, annexe de l'arrêté du 11 mai 2009
+  (JORFARTI000020694605), articles 4 et 10 à 17 ; l'arrêté du 23 juin 2011
+  (JORFARTI000024270214) ; l'arrêté du 4 juin 2015 (JORFARTI000030711362), articles
+  3, 22 et 28 ; les arrêtés du 3 octobre 2019 (JORFARTI000039357715,
+  JORFARTI000039357732) ; l'arrêté du 19 décembre 2023 (JORFARTI000048880592) ;
+  l'arrêté du 10 juillet 2026 et le règlement qu'il approuve (JORFARTI000054436084,
+  JORFARTI000054436087), articles 1er à 29 ; le décret n° 2026-418, article 4
+  (JORFARTI000054153444) ; les décrets de la cotisation de référence, de 2009 à 2025
+  (de JORFARTI000021527908 à JORFARTI000052565553), et le taux d'appel de 2026
+  (JORFARTI000052565520). La caisse : guides pratiques d'octobre 2012 et 2013,
+  statuts de janvier 2013, mémentos 2015 à 2022, 2024 et 2025, chiffres clés 2022,
+  2024, 2025 et juillet 2026, communiqué du 15 décembre 2025, pages des décisions
+  du conseil d'administration (2019) et des revalorisations de 2022 à 2026. Le COR
+  (8 avril 2009, document n° 11 bis ; 20 décembre 2018, document n° 7) ;
+  l'Assemblée nationale (question écrite n° 21978, réponse du 19 octobre 2004).
+trouve: >-
+  La pension se compte en trimestres validés, multipliés par la valeur du trimestre
+  que vote la caisse (statuts de 2009, article 13 ; règlement de 2026, article 9),
+  et non par un rendement : le fichier du régime passe aux trimestres, la valeur du
+  trimestre de 2008 à 2026 entre dans valeurs_point.csv, et la cotisation de chaque
+  année vaut cinq fois la référence de son décret. La valeur suit la génération
+  depuis le 30 juin 2011, 0,96 jusqu'en 1952 et 0,9792 de 1953 à 1955, puis 0,96 et
+  0,96/0,98 depuis le 18 juillet 2026 : fiche cavp_valeur_par_generation. Le taux
+  d'appel de 2026, sans droit, n'abaisse plus le droit. Le volet en capitalisation a
+  sa fiche, cavp_capitalisation. Détail :
+  docs/feuille_de_route/191/2026-11-24-cavp-complementaire-en-trimestres.md.
+reste: >-
+  La valeur du trimestre de 2009 à 2011 et de 2014-2015 (interpolée) ; la
+  cotisation de référence avant 2008 ; les statuts d'avant 2009 (Bulletin officiel)
+  et le décret avant 1978 ; la règle qui valide un trimestre dans l'année
+  d'affiliation ou de cessation ; une valeur publiée pour les nés de 1953 à 1955 ;
+  le taux technique et les tables de la conversion en rente du volet capitalisé ; le
+  forfait de l'année du départ compté entier au scénario 1 pour la CARCDSF, la CARMF
+  et la CARPIMKO.

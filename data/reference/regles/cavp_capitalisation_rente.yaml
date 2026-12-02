@@ -1,0 +1,120 @@
+schema_version: 1
+id: cavp_capitalisation_rente
+intitule: >-
+  Volet en capitalisation de la complémentaire de la CAVP, à la liquidation : le capital
+  du compte individuel (fiche `cavp_capitalisation`) se convertit en rente viagère selon
+  la date d'effet, l'âge, la réversion choisie, des tables de mortalité et un taux
+  technique « au plus égal au taux maximum réglementaire ». Un compte notionnel ne
+  porte pas ce volet.
+domaine: points
+regimes: [cavp_complementaire]
+etape: liquider_chaque_regime
+face: droit
+etat: pas_encore_modelisee
+lit:
+- >-
+  à la liquidation : la date d'effet, la date de naissance, l'option de réversion et
+  son taux, les tables de mortalité et le taux technique de la caisse
+- le capital du compte individuel (fiche `cavp_capitalisation`)
+ecrit:
+- la rente viagère du volet en capitalisation, et sa réversion
+dates_qui_decident:
+- liquidation.date_effet
+versions:
+- id: conversion_d_avant_2015
+  statut: supposee
+  hypothese: >-
+    une rente viagère actuarielle du capital, comme depuis le 1er juillet 2015 : la règle
+    des statuts de 2009 (articles 22 à 28) et d'avant n'est pas relue pour elle seule ;
+    la seule valeur publiée est ancienne, « La retraite est égale à 7,15 % du capital
+    constitutif si elle est demandée sans réversion » (réponse ministérielle de 2004)
+  bornes:
+    liquidation.date_effet: [null, 2015-07-01]
+  contenu:
+    parametres: {}
+    droit: rente viagère actuarielle du capital, selon un tarif de la caisse non publié
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les guides de la caisse de 2012 et 2013 et la réponse
+    ministérielle de 2004, qui ne donne qu'un taux de conversion, sans carrière
+- id: conversion_de_2015
+  statut: lue
+  textes:
+  - id: JORFARTI000030711362
+    article: arrêté du 4 juin 2015, annexe, article 28 des statuts
+    en_vigueur: 2015-07-01
+    publie_le: null
+    citation: >-
+      « Le montant de la pension de retraite est déterminé à partir du compte individuel
+      en fonction des paramètres suivants : « - date de prise d'effet de la retraite ; « -
+      date de naissance de l'affilié ; « - en cas de réversion, date de naissance du
+      réversataire et taux de réversion choisi ; « - tables de mortalité pour le calcul
+      des rentes viagères à la date d'effet de la retraite ; « - taux d'intérêt technique
+      : celui-ci est au plus égal au taux maximum réglementaire pour le long terme en
+      vigueur à la date d'effet de la retraite, la CAVP disposant d'un délai de trois mois
+      pour ajuster le tarif de liquidation des pensions ; « - frais de gestion des
+      retraites en vigueur à la date d'effet de la retraite, fixés par le conseil
+      d'administration [...] dans la limite de 1,4 % des pension de retraite servies. »
+  - id: JORFARTI000054436087
+    article: règlement du 10 juillet 2026, articles 2, 3, 23, 24 et 29
+    en_vigueur: 2026-07-18
+    publie_le: 2026-07-17
+    citation: >-
+      article 24, mot pour mot l'article 28 de 2015 ; article 2 : un prélèvement pour
+      frais de gestion « dans la limite de 0,8 % de la moyenne de la provision
+      mathématique d'ouverture et de la provision mathématique de clôture » ; article 3 :
+      le conseil d'administration « détermine chaque année [...] le taux de revalorisation
+      qui sera appliqué aux capitaux accumulés sur le compte individuel » ; article 23 :
+      l'âge de L. 161-17-2, et, en cas de liquidation anticipée au titre des III et IV de
+      L. 643-3, la rente « calculée en retenant comme âge de l'affilié celui qui lui
+      permet d'obtenir une pension de retraite sans minoration » en répartition
+  bornes:
+    liquidation.date_effet: [2015-07-01, null]
+  contenu:
+    parametres:
+      tables: tables de mortalité réglementaires des rentes viagères à la date d'effet
+      taux_technique: au plus le taux maximum réglementaire pour le long terme, à la date d'effet
+      frais_sur_rentes_maximum: 0.014
+    droit: >-
+      rente viagère actuarielle du capital ; le taux technique que la caisse retient et
+      ses tables ne sont pas publiés
+    conditions: l'âge d'ouverture de L. 161-17-2 ; la réversion choisie et son taux
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les guides et les chiffres clés de la caisse : aucun
+    exemple de conversion d'un capital en rente n'est publié
+approximations:
+- version: [conversion_de_2015]
+  textes: article 28 de 2015, article 24 de 2026
+  ecart: >-
+    La rente se calcule sur des tables et un taux technique que la caisse choisit sous un
+    plafond ; seul un taux est publié, et ancien : « La retraite est égale à 7,15 % du
+    capital constitutif si elle est demandée sans réversion » (réponse de 2004). Avant le
+    1er juillet 2015, la règle de conversion n'est pas lue.
+  effet: inconnu tant que le volet n'est pas modélisé
+textes_sans_effet: []
+reformes: []
+effet: >-
+  Le modèle ne porte pas ce volet : la rente que la part capitalisée achète n'est ni au
+  scénario 1, ni au compte notionnel.
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-06-30
+  a_relire:
+  - >-
+    Le taux technique et les tables que la caisse retient à chaque date d'effet, ou son
+    tarif de liquidation (rapport annuel, actuaire, commissaire aux comptes).
+  - >-
+    La conversion d'avant le 1er juillet 2015 : statuts de 2009, articles 22 à 28, à
+    relire pour elle seule.
+  lectures:
+  - type: jorf
+    reference: >-
+      statuts de 2015 (JORFARTI000030711362), article 28 ; règlement du 10 juillet 2026
+      (JORFARTI000054436087), articles 2, 3, 23, 24 et 29
+    date: 2026-11-24
+  - type: autre
+    reference: >-
+      Assemblée nationale, question écrite n° 21978 (12e législature), réponse du 19 octobre
+      2004
+    date: 2026-11-24
