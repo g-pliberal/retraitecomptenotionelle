@@ -204,6 +204,9 @@ def test_les_regimes_qu_un_texte_coupe_au_jour():
                        "organic_avant_1973", "cancava_avant_1973",
                        # ordonnance n° 82-270, en vigueur le 1er avril 1983
                        "organic", "cancava",
+                       # arrêté du 21 mars 1983 agréant l'accord du 4 février
+                       # 1983, « application à compter du 01-04-1983 »
+                       "arrco", "arrco_tranche_2", "agirc_entreprises_nouvelles",
                        # loi n° 2023-270, pensions prenant effet à compter du
                        # 1er septembre 2023
                        "cnavpl",

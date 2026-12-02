@@ -97,7 +97,7 @@ liquidation:
       1,25 à 70 ans « Et au delà », jusqu'aux pensions prenant effet le
       30 juin 1956 (fiche coefficients_anticipation_agirc_1947).
   - du: 1956-07-01
-    au: 1983-01-01
+    au: 1983-04-01
     age_ouverture: 60
     age_taux_plein: 65
     duree_requise_trimestres: null
@@ -123,7 +123,7 @@ liquidation:
       vaut plus rien à qui n'avait pas soixante-six ans alors. Nul n'en
       relève après cette période : il aurait plus de quatre-vingt-douze ans
       en 1983.
-  - du: 1983-01-01
+  - du: 1983-04-01
     au: 2011-01-01
     age_ouverture: 60
     age_ouverture_par_generation: age_legal_par_generation
@@ -148,7 +148,13 @@ liquidation:
       — c'est ce que portent les périodes antérieures, sans durée requise.
       La durée est désormais lue à la génération, comme au régime de base,
       ce qui porte aussi Balladur, Fillon et Touraine ; l'âge d'ouverture
-      l'est aussi.
+      l'est aussi. AU 1er AVRIL 1983, et non au 1er janvier : l'arrêté du
+      21 mars 1983 qui agrée l'accord (JORFTEXT000000286775, dont l'index
+      ne garde que la notice) en fixe l'« application à compter du
+      01-04-1983 », et l'accord du 23 décembre 1996 (articles 2 et 3) date
+      la structure financière « à partir du 1er avril 1983 ». Le texte de
+      l'accord n'est pas lu. Les taux de cotisation cités plus haut valent, eux,
+      dès le 1er janvier (section `cotisation`).
   - du: 2011-01-01
     au: 2019-01-01
     age_ouverture: 60

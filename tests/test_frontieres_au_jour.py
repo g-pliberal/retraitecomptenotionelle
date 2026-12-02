@@ -12,6 +12,11 @@ frontière par frontière, la phrase lue.
 - **1er avril 1983.** Arrêté du 27 janvier 1983 (JORFTEXT000000654120) :
   l'Ircantec liquide sans coefficient de réduction les titulaires d'une
   pension à taux plein du régime général « à compter du 01-04-1983 ».
+  Arrêté du 21 mars 1983 (JORFTEXT000000286775), qui agrée l'accord du
+  4 février 1983 : l'Agirc et l'Arrco servent sans abattement dès soixante
+  ans qui a trente-sept ans et demi d'assurance, « application à compter du
+  01-04-1983 » ; l'accord du 23 décembre 1996 (articles 2 et 3) date de même
+  la structure financière « à partir du 1er avril 1983 ».
 - **1er juillet 1984.** Décret n° 73-937, articles 12-2 et 13-8, créés par
   le décret n° 84-560 du 28 juin 1984 (LEGIARTI000006765853,
   LEGIARTI000006765863) : les droits d'avant 1973 des artisans et des
@@ -63,6 +68,10 @@ RACINE_DONNEES = Path(__file__).resolve().parents[1] / "data"
 FRONTIERES = [
     ("fonction_publique_etat", "1964-12-01", "1964-01-01"),
     ("ircantec", "1983-04-01", "1983-01-01"),
+    ("agirc", "1983-04-01", "1983-01-01"),
+    ("agirc_entreprises_nouvelles", "1983-04-01", "1983-01-01"),
+    ("arrco", "1983-04-01", "1983-01-01"),
+    ("arrco_tranche_2", "1983-04-01", "1983-01-01"),
     ("mines", "1992-07-01", "1992-01-01"),
     ("cnavpl", "2010-04-01", "2010-01-01"),
     ("rafp", "2011-06-03", "2011-01-01"),

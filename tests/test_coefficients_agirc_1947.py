@@ -218,7 +218,7 @@ def test_les_periodes_de_l_agirc_se_coupent_aux_jours_de_l_avenant(simulateur):
     """Au jour près, la veille et le jour même : la table de 1947 jusqu'au
     30 juin 1955 ; l'ajournement de l'âge de la liquidation jusqu'au 30 juin
     1956, puis celui de l'âge atteint ce jour-là ; plus rien de tout cela à la
-    période de 1983."""
+    période du 1er avril 1983 (arrêté du 21 mars 1983, JORFTEXT000000286775)."""
     agirc = simulateur.catalogue["agirc"]
 
     def lue(jour: str) -> tuple:
@@ -230,8 +230,8 @@ def test_les_periodes_de_l_agirc_se_coupent_aux_jours_de_l_avenant(simulateur):
     assert lue("1955-07-01") == (None, "par_age_seul", 0.0125, None)
     assert lue("1956-06-30") == (None, "par_age_seul", 0.0125, None)
     assert lue("1956-07-01") == (None, "par_age_seul", 0.0125, "1956-06-30")
-    assert lue("1982-12-31") == (None, "par_age_seul", 0.0125, "1956-06-30")
-    assert lue("1983-01-01") == (None, "aucune", None, None)
+    assert lue("1983-03-31") == (None, "par_age_seul", 0.0125, "1956-06-30")
+    assert lue("1983-04-01") == (None, "aucune", None, None)
 
 
 @pytest.mark.parametrize("annee, age, attendu", [
@@ -291,7 +291,7 @@ def test_le_paquet_porte_les_trois_periodes_de_l_ajournement():
     assert lues[:3] == [
         ("1947-01-01", "1955-07-01", "convention_1947", *ajournement, None),
         ("1955-07-01", "1956-07-01", None, *ajournement, None),
-        ("1956-07-01", "1983-01-01", None, *ajournement, "1956-06-30"),
+        ("1956-07-01", "1983-04-01", None, *ajournement, "1956-06-30"),
     ]
     assert len(lues) > 3
     for periode in agirc["liquidation"][3:]:
