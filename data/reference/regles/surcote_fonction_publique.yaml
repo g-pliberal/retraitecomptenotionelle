@@ -28,13 +28,19 @@ sources:
   prochaine_relecture: 2027-03-31
   a_relire:
   - >-
-    La loi n° 2008-1330, article 89, III, applique ses « trimestres entiers cotisés »
-    et son taux de 1,25 % « aux pensions prenant effet à compter du 1er avril 2009 »
-    (LEGIARTI000019959691) : une pension de janvier à mars 2009 garde l'arrondi à
-    l'entier supérieur et 0,75 %, quand le modèle coupe au 1er janvier 2009 (action
-    191, étape 7, quatrième lot, hors de son lot). Les exemples de la CNRACL pour
-    les générations 1963 à 1966 datent d'avant la suspension de 2026 et ne sont pas
-    transcrits.
+    La loi n° 2008-1330, article 89, III (JORFARTI000019943457), relue au Journal
+    officiel le 2 décembre 2026 : seul le 1° du II (« d'assurance » au lieu de « de
+    service ») vaut « aux pensions prenant effet à compter du 1er avril 2009 » ; les
+    « trimestres entiers cotisés » et le 1,25 % (2° et 3° du II) valent « aux
+    trimestres d'assurance cotisés et effectués à compter du 1er janvier 2009 », de
+    même au décret n° 2008-1497, articles 7 et 9. La note de la version consolidée
+    de L. 14 (LEGIARTI000019959691) mêle les deux. Le moteur coupe le taux au 1er
+    janvier, et arrondit encore le trimestre entamé d'une pension du 1er janvier
+    2009. Restent ouverts : le trimestre entamé à cheval sur 2008 et 2009 (pension
+    du 1er février 2009), que le texte ne range pas, laissé aux trimestres
+    entiers, et le trimestre entier de novembre 2008 à janvier 2009, à 1,25 % ; et le 1°, que le moteur n'applique pas (avant avril 2009, seuls les
+    trimestres de services). Les exemples de la CNRACL pour les générations 1963 à
+    1966 datent d'avant la suspension de 2026 et ne sont pas transcrits.
   lectures:
   - type: legifrance
     reference: >-
@@ -98,7 +104,7 @@ code:
   moteur: >-
     `surcote_bareme: fonction_publique` : 0,75 % dans la limite de vingt trimestres jusqu'en
     2008, 1,25 % depuis (L. 14 III) ; pour une pension prenant effet avant 2009, le
-    trimestre entamé de services compte (coefficientSurcoteDatee).
+    trimestre entamé de services achevés avant 2009 compte (coefficientSurcoteDatee).
   javascript: >-
     moteur/js/droit/liquider.js : liquiderChaqueRegime, coefficientSurcoteDatee ;
     moteur/js/droit/ouvrir.js : ageSurcote, ageOuvertureCommun, derogationActive,

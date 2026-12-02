@@ -197,6 +197,26 @@ def test_de_2004_a_2008_le_trimestre_entame_compte_meme_au_dela_de_la_duree_arro
     assert juste.taux_liquidation == pytest.approx(0.75)
 
 
+@pytest.mark.parametrize("affiliation", [
+    "fonctionnaire_etat", "fonctionnaire_territorial_hospitalier"])
+def test_une_pension_du_1er_janvier_2009_arrondit_ses_trimestres_de_2008(
+        simulateur, affiliation):
+    """Loi n° 2008-1330, article 89, III (JORFARTI000019943457) : les « trimestres
+    entiers cotisés » et le 1,25 % (2° et 3° du II) « sont applicables aux
+    trimestres d'assurance cotisés et effectués à compter du 1er janvier 2009 » ;
+    seul le 1° du II (« d'assurance » au lieu « de service ») attend les
+    pensions prenant effet au 1er avril 2009. Les trimestres effectués avant
+    2009 gardent donc « arrondi à l'entier supérieur ». Né le 1er février 1948,
+    entré à vingt ans, il a ses 160 trimestres à soixante ans, le 1er février
+    2008 ; pension du 1er janvier 2009 : onze mois de services en 2008, tous
+    effectués avant 2009, font quatre trimestres à 0,75 %, et non trois."""
+    carriere, resultat = _calculer(simulateur, affiliation, 1948, 20, 60 + 11 / 12,
+                                   mois=2, jour=1)
+    assert (carriere.date_liquidation.annee, carriere.date_liquidation.mois) == (2009, 1)
+    assert resultat.trimestres_requis == 160
+    assert resultat.taux_liquidation == pytest.approx(0.75 * (1 + 4 * 0.0075))
+
+
 # -- la pension différée ------------------------------------------------------
 
 #: Le coefficient du portage, sous un point d'indice qui rend 1 et note

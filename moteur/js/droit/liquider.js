@@ -4085,7 +4085,7 @@ export function coefficientSurcoteDatee(moteur, periode, carriere, trimestres, r
     }
     courant = courant.plusMois(3);
   }
-  // Le code des pensions, pour une pension prenant effet avant 2009 : « Le
+  // Le code des pensions, pour des services achevés avant 2009 : « Le
   // nombre de trimestres correspondant est arrondi à l'entier supérieur »
   // (L. 14, III, rédaction de la loi n° 2003-775, LEGIARTI000006362704 ;
   // décret n° 2003-1306, article 20, II ; décret n° 2004-1056, article 16) :
@@ -4093,8 +4093,13 @@ export function coefficientSurcoteDatee(moteur, periode, carriere, trimestres, r
   // la durée d'assurance, arrondie au trimestre, n'en laisse pas la place :
   // elle n'est que la condition (« supérieure au nombre de trimestres
   // nécessaires »). Depuis la loi n° 2008-1330, seuls les « trimestres
-  // entiers cotisés ».
-  if (enDuree && fin.rang < SURCOTE_AU_TAUX_DE_2009_DEPUIS.rang && supplementaires > 0
+  // entiers cotisés », mais pour les seuls « trimestres d'assurance cotisés et
+  // effectués à compter du 1er janvier 2009 » (article 89, III,
+  // JORFARTI000019943457) : une pension du 1er janvier 2009, dont le dernier
+  // mois de services est décembre 2008, arrondit encore. Le trimestre entamé
+  // à cheval sur 2008 et 2009 (décembre et janvier, pension du 1er février
+  // 2009), que le texte ne range pas, reste aux trimestres entiers.
+  if (enDuree && fin.rang - 1 < SURCOTE_AU_TAUX_DE_2009_DEPUIS.rang && supplementaires > 0
       && courant.rang < fin.rang && courant.rang + 2 >= fin.rang
       && trimestresCotisesAuMois(carriere, courant, fin) > 1e-9) {
     const dernier = DateMois.depuisRang(fin.rang - 1);
