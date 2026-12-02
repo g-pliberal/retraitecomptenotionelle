@@ -3046,10 +3046,16 @@ inventaire:
     - {reference: "arrêté du 10 juillet 2026 portant approbation du règlement du régime\
         \ complémentaire", id: JORFTEXT000054435960}
     manque: >-
-      Le régime par classes de 1979 à 2015 (décret n° 79-265, art. 2, trois grilles
-      de points) dépend de bornes de revenu fixées par les statuts, hors index, et de
-      montants par décret annuel : le taux proportionnel de 2016 est projeté en arrière
-      sur ces trente-sept ans au niveau estimé, et le rendement de 2016 avec lui.
+      Le régime par classes de 1979 à 2015 (décret n° 79-265, art. 2) est servi classe
+      par classe, mais ses bornes de revenu, fixées par les statuts hors index, ne sont
+      connues que pour 2014 et ramenées au plafond les autres années ; la classe de
+      1979, la classe B pour tous, ne dépend pas du revenu, et l'option n'est pas servie.
+      Les points de ces classes sont comptés au prix de chaque exercice, mais la valeur
+      de service n'est connue qu'en 2012-2016, 2021, 2023 et 2026, et un départ d'avant
+      2012 reçoit celle de 2012 ramenée aux prix. Les régimes des huissiers (1953) et
+      des officiers ministériels (1955), que le décret remplace, lus au Journal officiel,
+      ne sont pas portés : en classe I, l'officier ministériel qui n'est pas huissier
+      y acquiert 92 points de 1956 à 1978.
 
   - code: cipav_complementaire
     nom: Complémentaire de la Cipav

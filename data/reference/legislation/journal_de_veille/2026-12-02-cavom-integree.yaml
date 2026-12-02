@@ -1,0 +1,21 @@
+date: "2026-12-02"
+session: "action 191 : la complémentaire de la CAVOM au modèle, ses classes de 1979 à 2015 comptées en points"
+consulte: >-
+  Le dossier du projet préparé du 24 au 29 novembre (décret n° 79-265,
+  articles 1er, 2 et 6, et leurs rédactions ; décret n° 2012-1522, article 3 ;
+  décrets annuels de la classe spéciale de 1979 à 2015 ; transcriptions des
+  fac-similés de 1982 et de 1989) ; les guides de la caisse de 2021, 2023 et
+  2026 pour la valeur de service, et le mémoire d'actuariat (annexe 6) pour
+  2012 à 2016.
+trouve: >-
+  La caisse sert les points de chaque classe à la valeur de service ; le
+  modèle servait la cotisation revalorisée aux prix au rendement de 2016,
+  6,12 %. Corrigé : le prix du point de chaque exercice (la classe spéciale
+  divisée par vingt points d'aujourd'hui jusqu'en 2012, dix-huit ensuite) et
+  la valeur de service, dans valeurs_point.csv, par scripts/fetch/cavom_points.py.
+  Détail : docs/feuille_de_route/191/2026-12-02-cavom-integree.md.
+reste: >-
+  La valeur de service avant 2012, de 2017 à 2020, en 2022, 2024 et 2025 ;
+  les bornes de revenu des classes, aux statuts du Bulletin officiel ;
+  l'option, le conjoint collaborateur, les exonérations ; les régimes de 1953
+  et de 1955, lus mais non servis.

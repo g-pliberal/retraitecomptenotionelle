@@ -318,6 +318,9 @@ def des_renvois_des_regimes(racine, regimes_lus=None) -> list[Propriete]:
                     j += 1
                 fin = effets[j][1]
                 debut = effets[i - 1][0] if i else depuis - 10000
+                # La première ligne du régime peut citer le texte qui le crée :
+                # avant elle, aucune ligne n'est due.
+                due = compte != 1 if i else z3.And(jour >= depuis, compte != 1)
                 porte = z3.Or(*[dans_p[k] for k in range(len(periodes))
                                 if periodes[k].get(champ) == cible])
                 props.append(Propriete(
@@ -325,7 +328,7 @@ def des_renvois_des_regimes(racine, regimes_lus=None) -> list[Propriete]:
                     f"{code} : le renvoi `{champ}` vaut depuis le {cite['depuis']} ({cite['id']}), "
                     "une seule ligne chaque jour",
                     [debut <= jour, *([jour < fin] if fin else [jour <= 99991231]), _jour_valide(jour),
-                     z3.Or(porte != (jour >= depuis), compte != 1)],
+                     z3.Or(porte != (jour >= depuis), due)],
                     {"date_effet": (jour, "jour")},
                     lambda mod, porte=porte, compte=compte, depuis=depuis: (
                         f"pension du {jour_lu(val(mod, jour))} : "

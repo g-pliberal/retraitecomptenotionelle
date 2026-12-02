@@ -1774,8 +1774,9 @@ def test_la_complementaire_reste_au_depart_quand_nul_texte_lu_ne_la_reporte(
 
 def test_la_date_d_effet_au_trimestre_civil_se_pose_a_la_main(effets_des_liberaux):
     """Les cas posés des fiches. La pension ne change que de date quand son
-    coefficient ne bouge pas : l'officier ministériel, 13 580,64 € par an, un
-    mois de trop, 1 131,72 € ; le pharmacien, 14 548,91 €, un mois, 1 212,41 € ;
+    coefficient ne bouge pas : l'officier ministériel, 17 311,30 € par an
+    (ses classes de 1979 à 2015 comptées en points), un mois de trop,
+    1 442,61 € ; le pharmacien, 14 548,91 €, un mois, 1 212,41 € ;
     le médecin né le 10 mai 1964, 14 056,14 €, un mois, 1 171,35 €. Elle
     gagne les trimestres du report : le médecin né le 10 mars 1964, deux mois
     de trop, 2 337,68 €, puis 14 026,06 / 1,05 × 1,0625 = 14 193,04 € ; l'auxiliaire
@@ -1792,7 +1793,7 @@ def test_la_date_d_effet_au_trimestre_civil_se_pose_a_la_main(effets_des_liberau
         return {p["regime"]: p for p in pensions}[regime]["montant"]
 
     assert montant("officier_ministeriel|1959-05-10|25|62",
-                   "cavom_complementaire") == pytest.approx(13_580.64, abs=0.01)
+                   "cavom_complementaire") == pytest.approx(17_311.30, abs=0.01)
     assert montant("pharmacien|1960-05-10|21|67",
                    "cavp_complementaire") == pytest.approx(14_548.91, abs=0.01)
     assert montant("medecin_liberal|1964-05-10|22|63",
@@ -1870,6 +1871,57 @@ def test_la_cipav_sert_les_points_acquis_a_la_valeur_de_service(simulateur):
     resultat = simulateur.scenario_actuel.calculer(carriere)
     pension = {p.regime: p for p in resultat.pensions_par_regime}["cipav_complementaire"]
     assert pension.montant == pytest.approx((40 + 40 + 36) * 2.89, abs=0.01), pension.detail
+
+
+#: Les points de la complémentaire de la CAVOM, de 1979 à 2015, au texte.
+#: Décret n° 79-265, article 2 : la classe spéciale porte attribution de deux
+#: points, chaque classe des points au prorata de son montant (rédaction
+#: d'origine, JO du 4 avril 1979, p. 763 : classe B, huit points, minimum
+#: obligatoire en 1979) ; depuis 2013, dix-huit points pour la classe
+#: spéciale (décret n° 2012-1522), les points d'avant multipliés par dix.
+#: 1979 : la classe B, 2 760 F, quatre fois la classe spéciale de 690 F
+#: (décret n° 79-329) : 8 × 10 points. 1984, un plafond (15 184 €) : la
+#: classe A, 2 288 F, deux fois 1 144 F (décret n° 84-445) : 4 × 10 points.
+#: 2014, 47 000 € : la classe de 4 718 €, sept fois 674 € (décret
+#: n° 2014-1639) : 7 × 18 points.
+POINTS_DE_LA_CAVOM_AU_TEXTE = {
+    (1979, 30_000.0): 8 * 10,
+    (1984, 15_184.0): 4 * 10,
+    (2014, 47_000.0): 7 * 18,
+}
+
+
+def _carriere_de_la_cavom(annees_et_revenus):
+    from retraite_notionnelle.types_du_pont.carriere import AnneeCarriere
+
+    return Carriere.depuis_lignes(
+        1959, "H", [AnneeCarriere(annee=annee, affiliation="officier_ministeriel",
+                                  revenu=revenu, trimestres_valides=4)
+                    for annee, revenu in annees_et_revenus],
+        age_liquidation=67)
+
+
+@pytest.mark.parametrize("annee,revenu", sorted(POINTS_DE_LA_CAVOM_AU_TEXTE))
+def test_la_cavom_inscrit_les_points_de_la_classe_du_decret(simulateur, annee, revenu):
+    """Une année de 1979 à 2015 à la complémentaire de la CAVOM inscrit les
+    points que l'article 2 du décret n° 79-265 attache à sa classe, et non
+    une cotisation servie au rendement de 2016."""
+    carriere = _carriere_de_la_cavom([(annee, revenu)])
+    points = releve.construire(simulateur.scenario_actuel, carriere).droits.points
+    assert _points_de_l_annee(points, "cavom_complementaire", annee) == pytest.approx(
+        POINTS_DE_LA_CAVOM_AU_TEXTE[annee, revenu], abs=0.01)
+
+
+def test_la_cavom_sert_les_points_des_classes_a_la_valeur_de_service(simulateur):
+    """La pension complémentaire de la CAVOM est le produit des points par la
+    valeur de service, 3,3745 € en 2026 (guide 2026 de la caisse). Trois
+    années, 1979, 1984 et 2014, prises à 67 ans en 2026 :
+    (80 + 40 + 126) × 3,3745 € = 830,13 €. Le moteur servait ces cotisations
+    au rendement de 2016, 6,12 %, aux prix."""
+    carriere = _carriere_de_la_cavom(sorted(POINTS_DE_LA_CAVOM_AU_TEXTE))
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    pension = {p.regime: p for p in resultat.pensions_par_regime}["cavom_complementaire"]
+    assert pension.montant == pytest.approx((80 + 40 + 126) * 3.3745, abs=0.01), pension.detail
 
 
 #: Né le 15 décembre 1960, libéral depuis ses vingt ans : l'âge légal de sa

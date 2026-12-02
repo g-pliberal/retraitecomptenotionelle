@@ -11956,6 +11956,13 @@
   ],
   "rendu": "8453211d7c66819a"
  },
+ "9ac7f8231e094831": {
+  "fonctions": [
+   "liquider.valeur_du_point",
+   "scenario_actuel.conversions_points.echelle"
+  ],
+  "rendu": "8e7d54c6034672b1"
+ },
  "9ad198ea3e558df8": {
   "fonctions": [
    "carriere.date_de_l_age"
@@ -12113,7 +12120,7 @@
   "fonctions": [
    "revalorisation.derniere_valeur_publiee"
   ],
-  "rendu": "604d944799a4ac34"
+  "rendu": "208ebbcdb44939fb"
  },
  "9c2dfe321aa837bd": {
   "fonctions": [

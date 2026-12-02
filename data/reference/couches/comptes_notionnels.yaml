@@ -105,6 +105,10 @@ operations:
   vise: raap_classe_speciale
   motif: le compte reçoit la cotisation que le régime prélève, par classe
 - operation: garder
+  vise: cavom_assiette_2016
+  motif: le compte reçoit la cotisation que le régime prélève, par classe jusqu'en 2015
+    et au taux de 12,5 % depuis
+- operation: garder
   vise: cultes_retraite_complementaire
   motif: le compte reçoit la cotisation que le régime prélève, sur son assiette forfaitaire
 - operation: garder

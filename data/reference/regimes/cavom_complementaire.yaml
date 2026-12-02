@@ -34,11 +34,17 @@ inventaire:
     - {reference: "arrêté du 12 décembre 2024 portant approbation des modifications des statuts (âges et coefficient d'anticipation)", id: JORFTEXT000050823047}
     - {reference: "arrêté du 10 juillet 2026 portant approbation du règlement du régime complémentaire", id: JORFTEXT000054435960}
   manque: >-
-    Le régime par classes de 1979 à 2015 (décret n° 79-265, art. 2, trois
-    grilles de points) dépend de bornes de revenu fixées par les statuts,
-    hors index, et de montants par décret annuel : le taux proportionnel
-    de 2016 est projeté en arrière sur ces trente-sept ans au niveau
-    estimé, et le rendement de 2016 avec lui.
+    Le régime par classes de 1979 à 2015 (décret n° 79-265, art. 2) est
+    servi classe par classe, mais ses bornes de revenu, fixées par les
+    statuts hors index, ne sont connues que pour 2014 et ramenées au
+    plafond les autres années ; la classe de 1979, la classe B pour tous,
+    ne dépend pas du revenu, et l'option n'est pas servie. Les points de ces
+    classes sont comptés au prix de chaque exercice, mais la valeur de
+    service n'est connue qu'en 2012-2016, 2021, 2023 et 2026, et un départ
+    d'avant 2012 reçoit celle de 2012 ramenée aux prix. Les régimes des huissiers (1953) et des officiers
+    ministériels (1955), que le décret remplace, lus au Journal officiel,
+    ne sont pas portés : en classe I, l'officier ministériel qui n'est pas
+    huissier y acquiert 92 points de 1956 à 1978.
 structure:
   type_calcul: points
 liquidation:
@@ -67,14 +73,13 @@ liquidation:
       2013 (LEGIARTI000026892955) — 18, 72, 126, 180, 252 et 360 points,
       mêmes multiples. La classe dépend du revenu selon des bornes fixées
       par les statuts, HORS INDEX, et le montant de la classe spéciale par
-      décret annuel : ni l'un ni l'autre ne permet de reconstituer la
-      cotisation. La réforme du 1er janvier 2016 (décret n° 2015-1875 du
-      30 décembre 2015, article 1er) a converti le régime en cotisation
-      proportionnelle de 12,5 % dans la limite de huit plafonds, que le
-      même décret fait monter de 4 à 7 PASS de 2016 à 2019 ; ce taux est
-      projeté en arrière sur 1979-2015 comme équivalent moyen des classes,
-      au niveau `estimee`, plutôt que de laisser l'officier ministériel
-      sans complémentaire pendant trente-sept ans.
+      décret annuel, lu de 1979 à 2015 : les périodes de
+      cotisation de 1979 à 2015 appellent la classe
+      (`cotisation_par_classes`), sur les bornes d'une grille de 2014
+      ramenées au plafond — voir la période de cotisation de 1980. La fiche
+      y projetait en arrière le taux proportionnel de 12,5 % de la réforme
+      du 1er janvier 2016 (décret n° 2015-1875 du 30 décembre 2015,
+      article 1er).
       LES ÂGES ET LA MINORATION SONT CEUX QUE LE RÈGLEMENT ÉCRIT, et ils
       valent ici comme après 2016 (`age_table: cavom`, `abattement_points:
       cavom`) : la table des statuts de 2024 porte en toutes lettres les
@@ -173,9 +178,72 @@ liquidation:
       atteint l'âge de 67 ans » (2°). Voir les périodes de 2016 et de 2020.
 cotisation:
   - du: 1979-01-01
+    au: 1980-01-01
+    assiette: plafonnee_8_pass
+    taux_cotisation_retraite: 0.0
+    cotisation_par_classes: cavom_assiette_2016
+    textes:
+      cotisation_par_classes: {id: JORFTEXT000000337677, depuis: "1979-01-01"}
+    notes: >-
+      COTISATION PAR CLASSES DE 1979 À 2015, que la fiche remplaçait par le
+      taux de 2016 projeté en arrière. Le régime est institué « A compter du
+      1er janvier 1979 » (décret n° 79-265, article 1er,
+      LEGIARTI000006770097). La rédaction d'origine de l'article 2, lue au
+      fac-similé du Journal officiel du 4 avril 1979, p. 763
+      (JORFTEXT000000337677), nomme les six classes de 1980, de 2 à 28
+      points, mais aucun revenu n'y range l'assuré : « La classe minimum
+      obligatoire est la classe B. Les classes C, D et E constituent des
+      classes d'option. » Le décret n° 79-329 du 19 avril 1979, lu au
+      fac-similé du 28 avril 1979, p. 983, fixe la classe B à 2 760 F. Le
+      modèle l'appelle de tout assuré, sans option
+      (`classes_cotisation_epoques.yaml`, fiche `cavom_assiette_2016`,
+      version `regime_de_1979`). Taux nul : c'est la grille qui décide.
+  - du: 1980-01-01
+    au: 1987-01-01
+    assiette: plafonnee_8_pass
+    taux_cotisation_retraite: 0.0
+    cotisation_par_classes: cavom_assiette_2016
+    notes: >-
+      DÉCRET N° 79-265, ARTICLE 2, RÉDACTION DU DÉCRET N° 80-448 DU 17 JUIN
+      1980 (LEGIARTI000006770098), qui fixe les montants « A partir du
+      1er janvier 1980 » : « six classes de cotisations », la classe
+      spéciale à 2 points, A à 4, B à 8, C à 14, D à 20 et E à 28 ; les
+      montants des classes A à E « sont respectivement égaux à 2, 4, 7, 10
+      et 14 fois le montant de la cotisation de la classe spéciale » ; D et
+      E ne deviennent obligatoires qu'au 1er janvier 1981 et au 1er janvier
+      1982. La classe spéciale est fixée chaque année par décret : 760 F en
+      1980 (n° 80-448), 864 F en 1981 (n° 81-756), 1 000 F en 1982
+      (n° 82-675), 1 090 F en 1983 (n° 83-600), lus au fac-similé, 1 144 F
+      en 1984 (n° 84-445), 1 286 F en 1986. La classe se détermine selon le
+      revenu, dans les conditions des statuts, que ni l'index ni la caisse
+      ne publient : le
+      modèle prend les bornes de la seule grille trouvée, celle d'un mémoire
+      de l'Institut des actuaires pour l'exercice 2014 (36 000, 46 000,
+      59 000, 67 000 et 76 000 €), ramenées au plafond, sur le revenu de
+      l'année. L'option pour une classe supérieure n'est pas servie.
+  - du: 1987-01-01
+    au: 2013-01-01
+    assiette: plafonnee_8_pass
+    taux_cotisation_retraite: 0.0
+    cotisation_par_classes: cavom_assiette_2016
+    notes: >-
+      RÉDACTION DU DÉCRET N° 87-167 DU 9 MARS 1987 (LEGIARTI000006770099) :
+      la classe A est supprimée, une classe F, à 40 points, vaut vingt fois
+      la classe spéciale et n'est obligatoire qu'au 1er janvier 1988. La
+      classe spéciale va de 1 326 F en 1987 (n° 87-296) à 1 770 F en 2001,
+      puis de 284 € en 2002 à 620 € en 2012 (n° 2012-478). Voir la période
+      de 1980.
+  - du: 2013-01-01
     au: 2016-01-01
     assiette: plafonnee_8_pass
-    taux_cotisation_retraite: 0.125
+    taux_cotisation_retraite: 0.0
+    cotisation_par_classes: cavom_assiette_2016
+    notes: >-
+      RÉDACTION DU DÉCRET N° 2012-1522 (LEGIARTI000026892955), pour les
+      cotisations dues à compter du 1er janvier 2013 : 18, 72, 126, 180, 252
+      et 360 points, aux mêmes multiples de la classe spéciale, 630 € en
+      2013, 674 € en 2014 et 694 € en 2015 (n° 2015-1802). Voir la période
+      de 1980.
   - du: 2016-01-01
     au: 2017-01-01
     assiette: plafonnee_4_pass

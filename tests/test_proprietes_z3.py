@@ -159,3 +159,26 @@ def test_un_renvoi_de_regime_qui_ne_vaut_pas_au_jour_qu_il_cite_est_une_surprise
     assert r.statut == "surprise"
     jour = r.surprises[0]["champs"]["date_effet"]
     assert "2012-10-07" <= str(jour) < "2013-01-01", r.surprises
+
+
+def test_la_premiere_ligne_d_un_regime_cite_le_texte_qui_le_cree(regles):
+    """La première ligne d'un régime peut citer le texte qui l'institue : la
+    CAVOM complémentaire cotise par classes « A compter du 1er janvier 1979 »
+    (décret n° 79-265, article 1er). Avant elle, aucune ligne n'est due : ce
+    n'est pas une surprise. Une ligne qui s'ouvre un jour trop tard en reste
+    une, comme un trou entre deux lignes."""
+    controle, _, questions, _ = regles
+    cite = {"cotisation_par_classes": {"id": "JORFTEXT000000337677", "depuis": "1979-01-01"}}
+    juste = [{"du": "1979-01-01", "au": "1980-01-01", "cotisation_par_classes": "f",
+              "textes": cite},
+             {"du": "1980-01-01", "cotisation_par_classes": "f"}]
+    (prop,) = questions.des_renvois_des_regimes(RACINE, [("fictif", juste)])
+    assert controle.verifier(prop, _attendus()).statut == "prouvee"
+    tard = [{**juste[0], "du": "1979-01-02"}, juste[1]]
+    (faux,) = questions.des_renvois_des_regimes(RACINE, [("fictif", tard)])
+    r = controle.verifier(faux, _attendus())
+    assert r.statut == "surprise"
+    assert str(r.surprises[0]["champs"]["date_effet"]) == "1979-01-01", r.surprises
+    trou = [juste[0], {**juste[1], "du": "1980-02-01"}]
+    (faux,) = questions.des_renvois_des_regimes(RACINE, [("fictif", trou)])
+    assert controle.verifier(faux, _attendus()).statut == "surprise"

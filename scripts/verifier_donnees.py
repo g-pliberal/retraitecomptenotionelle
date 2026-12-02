@@ -3955,6 +3955,24 @@ def source_valeurs_point_cipav_estimees() -> dict[tuple, float]:
             for cle, valeur in sorted(charge["estimees"].items())}
 
 
+def source_valeurs_point_cavom_saisies() -> dict[tuple, float]:
+    """Prix et valeur du point de la complémentaire de la CAVOM, saisis depuis
+    les textes et les guides de la caisse : le prix de 1979 à 2015 est la
+    classe spéciale du décret de l'exercice divisée par ses points (décret
+    n° 79-265, article 2) ; la valeur de service, en 2021, 2023 et 2026."""
+    charge = _lire_json("cavom_points.json", "scripts/fetch/cavom_points.py")
+    return {tuple(cle.split("|")): valeur
+            for cle, valeur in sorted(charge["saisies"].items())}
+
+
+def source_valeurs_point_cavom_estimees() -> dict[tuple, float]:
+    """La valeur de service de 2012 à 2016, que seul un mémoire d'actuariat
+    donne (rendement × valeur d'achat)."""
+    charge = _lire_json("cavom_points.json", "scripts/fetch/cavom_points.py")
+    return {tuple(cle.split("|")): valeur
+            for cle, valeur in sorted(charge["estimees"].items())}
+
+
 def source_valeurs_point_cnavpl() -> dict[tuple, float]:
     """Taux des deux tranches des professions libérales, dans les recueils CNAVPL.
 
@@ -10447,6 +10465,31 @@ CERTIFICATIONS = (
         origine="Cotisation de la classe de référence ramenée au rapport des "
                 "plafonds pour les exercices sans décret lu ; valeur de service "
                 "de 2011 à 2014 lue chez des tiers qui citent la caisse",
+        decimales=6,
+        tolerance=5e-7,
+        niveau="estimee",
+    ),
+    Certification(
+        nom="valeurs_point_cavom_saisies",
+        chemin=REFERENCE / "regimes" / "valeurs_point.csv",
+        cles=("regime", "annee", "mesure"),
+        colonne="valeur",
+        source=source_valeurs_point_cavom_saisies,
+        origine="Décret n° 79-265, article 2 (points des classes), décrets "
+                "annuels des cotisations de 1979 à 2015, guides de la CAVOM "
+                "de 2021, 2023 et 2026 (valeur de service)",
+        decimales=6,
+        tolerance=5e-7,
+        niveau="moyenne",
+    ),
+    Certification(
+        nom="valeurs_point_cavom_estimees",
+        chemin=REFERENCE / "regimes" / "valeurs_point.csv",
+        cles=("regime", "annee", "mesure"),
+        colonne="valeur",
+        source=source_valeurs_point_cavom_estimees,
+        origine="Valeur de service de 2012 à 2016, lue dans un mémoire "
+                "d'actuariat (annexe 6, rendement × valeur d'achat)",
         decimales=6,
         tolerance=5e-7,
         niveau="estimee",

@@ -161,6 +161,172 @@ def test_le_plafond_de_la_cavom_monte_par_marches(simulateur):
         assert periode.taux_cotisation_retraite == pytest.approx(0.125), annee
 
 
+# -- la CAVOM de 1979 à 2015 : une classe, et non un taux ------------------------
+
+#: La cotisation de la classe spéciale, classe de référence, que le décret de
+#: chaque exercice fixe, en francs jusqu'en 2001 (`classes_cotisation_epoques.yaml`) :
+#: lue dans les index LEGI et JORF du dépôt, et, pour 1980 à 1983 et 1989, aux
+#: fac-similés du Journal officiel du 24 juin 1980 (décret n° 80-448, art. 2,
+#: p. 1552), du 6 août 1981 (n° 81-756, art. 1er, p. 2155), du 4 août 1982
+#: (n° 82-675, p. 2495), du 8 juillet 1983 (n° 83-600, art. 1er, p. 2102) et du 17 mai
+#: 1989 (n° 89-313, p. 6207). 1979, dont la grille n'a que la classe B, a son test.
+CLASSE_SPECIALE_DE_LA_CAVOM = {
+    1980: (760, "FRF"), 1981: (864, "FRF"), 1983: (1090, "FRF"),
+    1982: (1000, "FRF"), 1984: (1144, "FRF"), 1985: (1224, "FRF"), 1986: (1286, "FRF"),
+    1987: (1326, "FRF"), 1988: (1372, "FRF"), 1989: (1420, "FRF"), 1990: (1450, "FRF"),
+    1991: (1516, "FRF"), 1992: (1568, "FRF"), 1993: (1568, "FRF"), 1994: (1568, "FRF"),
+    1995: (1568, "FRF"), 1996: (1600, "FRF"), 1997: (1628, "FRF"), 1998: (1652, "FRF"),
+    1999: (1680, "FRF"), 2000: (1718, "FRF"), 2001: (1770, "FRF"), 2002: (284, "EUR"),
+    2003: (304, "EUR"), 2004: (320, "EUR"), 2005: (336, "EUR"), 2006: (354, "EUR"),
+    2007: (372, "EUR"), 2008: (394, "EUR"), 2009: (420, "EUR"), 2010: (574, "EUR"),
+    2011: (588, "EUR"), 2012: (620, "EUR"), 2013: (630, "EUR"), 2014: (674, "EUR"),
+    2015: (694, "EUR"),
+}
+
+
+def _classes_de_la_cavom():
+    from pathlib import Path
+
+    from retraite_notionnelle.donnees.regimes import ClassesCotisation
+
+    return ClassesCotisation(Path(__file__).resolve().parents[1] / "data")
+
+
+@pytest.mark.parametrize("annee", sorted(CLASSE_SPECIALE_DE_LA_CAVOM))
+def test_la_classe_speciale_de_la_cavom_est_celle_du_decret_de_l_exercice(annee):
+    """« Le montant des cotisations est fixé par décret sur proposition du
+    conseil d'administration » (décret n° 79-265, article 2) : la première
+    classe de chaque exercice est la classe spéciale du décret annuel."""
+    montant, monnaie = CLASSE_SPECIALE_DE_LA_CAVOM[annee]
+    attendu = montant / 6.55957 if monnaie == "FRF" else float(montant)
+    grille = _classes_de_la_cavom().grille("cavom_complementaire", annee)
+    assert grille[0].cotisation == pytest.approx(attendu, abs=0.005)
+
+
+@pytest.mark.parametrize("annee,francs", [
+    # Décret n° 80-448 du 17 juin 1980, article 2, au fac-similé du Journal
+    # officiel du 24 juin 1980, p. 1552 (JORFTEXT000000883150) : « Classe
+    # spéciale 760 F. Classe A 1 520 Classe B 3 040 Classe C 5 320 Classe D
+    # 7 600 Classe E 10 640 » ; D et E ne sont obligatoires qu'en 1981 et 1982.
+    (1980, (760, 1520, 3040, 5320)),
+    # Décret n° 81-756 du 3 août 1981, article 1er, au fac-similé du Journal
+    # officiel du 6 août 1981, p. 2155 (JORFTEXT000000329422) : 864, 1 728,
+    # 3 456, 6 048, 8 640 et 12 096 francs ; E n'est obligatoire qu'en 1982.
+    (1981, (864, 1728, 3456, 6048, 8640)),
+    # Décret n° 82-675 du 2 août 1982, article 1er, au fac-similé du Journal
+    # officiel du 4 août 1982, p. 2495 (JORFTEXT000000313497) : « Classe
+    # spéciale 1 000 », A 2 000, B 4 000, C 7 000, D 10 000, E 14 000 francs.
+    (1982, (1000, 2000, 4000, 7000, 10000, 14000)),
+    # Décret n° 83-600 du 1er juillet 1983, article 1er, au fac-similé du
+    # Journal officiel du 8 juillet 1983, p. 2102 (JORFTEXT000000328120) : « Classe
+    # spéciale 1 090 F. Classe A 2 180 Classe B 4 360 Classe C 7 630 Classe D
+    # 10 900 Classe E 15 260 ».
+    (1983, (1090, 2180, 4360, 7630, 10900, 15260)),
+    # Décret n° 84-445 du 12 juin 1984, article 1er (LEGIARTI000006767449).
+    (1984, (1144, 2288, 4576, 8008, 11440, 16016)),
+    # Décret n° 85-1090 du 10 octobre 1985, article 1er (LEGIARTI000006768795).
+    (1985, (1224, 2448, 4896, 8568, 12240, 17136)),
+])
+def test_les_decrets_qui_chiffrent_les_six_classes_rendent_les_multiples_de_l_article_2(
+        annee, francs):
+    """Six décrets annuels chiffrent chaque classe : chacune vaut le multiple
+    que l'article 2 écrit, « 2, 4, 7, 10 et 14 fois » la classe spéciale ; la
+    grille de l'exercice n'en garde que les classes obligatoires."""
+    grille = _classes_de_la_cavom().grille("cavom_complementaire", annee)
+    assert [c.cotisation for c in grille] == pytest.approx(
+        [f / 6.55957 for f in francs], abs=0.005)
+
+
+@pytest.mark.parametrize("annee,multiples", [
+    # Version du 24 juin 1980 (LEGIARTI000006770098) : « les classes D et E ne
+    # deviennent obligatoires en fonction du revenu professionnel qu'à compter
+    # du 1er janvier 1981 pour la classe D et du 1er janvier 1982 pour la
+    # classe E ».
+    (1980, (1, 2, 4, 7)),
+    (1981, (1, 2, 4, 7, 10)),
+    (1986, (1, 2, 4, 7, 10, 14)),
+    # Version du 13 mars 1987 (LEGIARTI000006770099) : la classe A n'est plus ;
+    # la classe F, « 20 fois » la classe spéciale, est obligatoire « du 1er
+    # janvier 1988 ».
+    (1987, (1, 4, 7, 10, 14)),
+    (1988, (1, 4, 7, 10, 14, 20)),
+    # Version du 1er janvier 2013 (LEGIARTI000026892955) : 18 à 360 points,
+    # aux mêmes multiples.
+    (2013, (1, 4, 7, 10, 14, 20)),
+    (2015, (1, 4, 7, 10, 14, 20)),
+])
+def test_les_classes_de_la_cavom_suivent_chaque_redaction_de_l_article_2(annee, multiples):
+    grille = _classes_de_la_cavom().grille("cavom_complementaire", annee)
+    speciale = grille[0].cotisation
+    assert [c.cotisation / speciale for c in grille] == pytest.approx(multiples, rel=2e-4)
+
+
+@pytest.mark.parametrize("revenu", [3_000.0, 20_000.0, 200_000.0])
+def test_en_1979_tout_officier_ministeriel_cotise_en_classe_b(revenu):
+    """Décret n° 79-265, article 2, rédaction d'origine, au fac-similé du
+    Journal officiel du 4 avril 1979, p. 763 (JORFTEXT000000337677) : « La
+    classe minimum obligatoire est la classe B. Les classes C, D et E
+    constituent des classes d'option. » Aucun revenu n'y range l'assuré, et le
+    décret n° 79-329, au fac-similé du 28 avril 1979, p. 983 (JORFTEXT000000875117),
+    fixe la classe B à 2 760 F : tout exercice de 1979 l'appelle, l'option
+    n'étant pas servie."""
+    montant, _ = _classes_de_la_cavom().cotisation("cavom_complementaire", 1979, revenu)
+    assert montant == pytest.approx(2760 / 6.55957, abs=0.005)
+
+
+def test_chaque_exercice_de_1979_a_2015_a_le_montant_de_son_decret():
+    """Les décrets de 1979, 1980, 1981 et 1983, lus au fac-similé le 29
+    novembre 2026, ferment la série : aucun exercice ne prend plus la classe
+    spéciale d'un autre, ramenée au plafond."""
+    from pathlib import Path
+
+    import yaml
+
+    chemin = (Path(__file__).resolve().parents[1] / "data" / "reference" / "regimes"
+              / "classes_cotisation_epoques.yaml")
+    montants = yaml.safe_load(chemin.read_text(encoding="utf-8"))[
+        "cavom_complementaire"]["montants"]
+    assert sorted(montants) == list(range(1979, 2016))
+    assert montants[1979]["montant"] == 690
+
+
+@pytest.mark.parametrize("revenu,euros", [
+    (20_000.0, 674.0), (36_000.0, 674.0),   # classe spéciale, « 0 à 36 000€ »
+    (36_000.5, 2_696.0), (46_000.0, 2_696.0),  # classe B
+    (50_000.0, 4_718.0), (59_000.0, 4_718.0),  # classe C
+    (67_000.0, 6_740.0),                     # classe D
+    (76_000.0, 9_436.0),                     # classe E
+    (76_001.0, 13_480.0), (300_000.0, 13_480.0),  # classe F, « 76 001€ et + »
+])
+def test_en_2014_le_revenu_range_l_officier_ministeriel_dans_sa_classe(revenu, euros):
+    """La seule grille de bornes trouvée : un mémoire d'actuariat de l'Institut
+    des actuaires sur le transfert des avoués (figure n° 9, « Système de
+    cotisation du régime complémentaire de la CAVOM en 2012 »), dont les
+    montants sont ceux du décret n° 2014-1639, la classe spéciale à 674 €, et
+    les multiples de l'article 2 : 50 000 € de revenu font la classe C,
+    7 × 674 = 4 718 €, et non 12,5 % du revenu, 6 250 €."""
+    montant, _ = _classes_de_la_cavom().cotisation("cavom_complementaire", 2014, revenu)
+    assert montant == pytest.approx(euros, abs=0.005)
+
+
+def test_de_1979_a_2015_la_cavom_appelle_une_classe_et_non_un_taux(simulateur):
+    """Le modèle projetait sur 1979 à 2015 la règle de 2016, 12,5 % du revenu
+    jusqu'à huit plafonds : chaque exercice appelle le montant de sa classe
+    (`cotisation_par_classes`), au taux nul que le schéma exige, coupé aux
+    rédactions de l'article 2 de 1980, 1987 et 2013."""
+    regime = simulateur.catalogue["cavom_complementaire"]
+    debuts = {1979: 1979, 1980: 1980, 1986: 1980, 1987: 1987, 2012: 1987, 2013: 2013,
+              2015: 2013}
+    for annee, debut in debuts.items():
+        (periode,) = regime.de_l_annee(annee)
+        assert periode.cotisation_par_classes, annee
+        assert periode.taux_cotisation_retraite == 0.0, annee
+        assert periode.debut == debut, annee
+    (periode,) = regime.de_l_annee(2016)
+    assert not periode.cotisation_par_classes
+    assert periode.taux_cotisation_retraite == pytest.approx(0.125)
+
+
 #: La requête du formulaire d'un officier ministériel, au salaire de deux Smic.
 REQUETE_D_OFFICIER_MINISTERIEL = {
     "age_reference": "fixe_apres_bascule", "bascule": "2026",
@@ -247,13 +413,14 @@ def test_l_inapte_de_la_cavom_recoit_un_tiers_de_plus_que_le_valide_de_62_ans(
         inaptes_de_la_cavom):
     """Né le 10 mars 1959, parti à 62 ans le 1er avril 2021 : le valide reçoit
     ses points × 0,75, l'inapte ses points entiers — la pension du premier
-    divisée par 0,75, un tiers de plus (13 564,47 € et 18 085,96 € par an au
-    cas posé, en euros de 2026 : 4 521,49 € de plus)."""
+    divisée par 0,75, un tiers de plus (17 271,44 € et 23 028,59 € par an au
+    cas posé, en euros de 2026 : 5 757,15 € de plus ; les points des classes
+    de 1979 à 2015 comptés depuis le 2 décembre 2026)."""
     valide = inaptes_de_la_cavom["1959-03-10|62|non"]["cavom_complementaire"]["montant"]
     inapte = inaptes_de_la_cavom["1959-03-10|62|oui"]["cavom_complementaire"]["montant"]
-    assert valide == pytest.approx(13_564.47, abs=0.005)
+    assert valide == pytest.approx(17_271.44, abs=0.005)
     assert inapte == pytest.approx(valide / 0.75, abs=0.005)
-    assert inapte - valide == pytest.approx(4_521.49, abs=0.005)
+    assert inapte - valide == pytest.approx(5_757.15, abs=0.005)
 
 
 #: (naissance, âge demandé, inapte) : le jour où la CAVOM sert sa pension, posé
@@ -332,14 +499,14 @@ def test_la_cavom_ouvre_l_inapte_a_62_ans_depuis_2025(
 def test_l_inapte_de_la_cavom_ne_en_1965_gagne_six_mois_de_pension(
         ouvertures_de_l_inapte_de_la_cavom):
     """Né le 10 mars 1965, inapte : servi le 1er avril 2027 et non le
-    1er octobre, six mois de sa pension de 16 635,98 € par an, 8 317,99 €
+    1er octobre, six mois de sa pension de 19 534,57 € par an, 9 767,29 €
     (euros de 2026)."""
     actuel = ouvertures_de_l_inapte_de_la_cavom["1965-03-10|62|oui"]
     assert actuel["liquidation_ouverte"]
     (cavom,) = [p for p in actuel["pensions_par_regime"]
                 if p["regime"] == "cavom_complementaire"]
-    assert cavom["montant"] == pytest.approx(16_635.98, abs=0.005)
-    assert cavom["montant"] / 2 == pytest.approx(8_317.99, abs=0.005)
+    assert cavom["montant"] == pytest.approx(19_534.57, abs=0.005)
+    assert cavom["montant"] / 2 == pytest.approx(9_767.29, abs=0.005)
 
 
 # -- la CPRN -------------------------------------------------------------------
