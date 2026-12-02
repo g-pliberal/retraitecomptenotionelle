@@ -78,6 +78,7 @@ liquidation:
       [bonifications, categorie_active, majoration_enfants, reversion, minimum_garanti]
     textes:
       age_taux_plein_par_generation: {id: LEGIARTI000006400937, depuis: "2004-01-01"}
+      bareme_decote: {id: LEGIARTI000006400937, depuis: "2004-01-01"}
     notes: Alignement Fillon.
   - du: 2009-01-01
     au: 2011-07-01

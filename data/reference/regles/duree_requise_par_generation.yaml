@@ -186,11 +186,29 @@ versions:
       « […] d'une durée au moins égale à 150 trimestres, le taux applicable à leur
       salaire annuel de base est fixé à 50 % »
     lu_le: 2026-11-21
+  - id: LEGIARTI000006760657
+    article: >-
+      décret n° 45-0179 du 29 décembre 1945, article 70, rédaction du décret n° 82-628
+      du 21 juillet 1982
+    en_vigueur: 1982-07-23
+    citation: >-
+      « Pour l'application des articles L. 331, deuxième alinéa, et L. 332 du code de
+      la sécurité sociale », les assurés qui justifient de trimestres « d'une durée au
+      moins égale à 150 trimestres, le taux applicable à leur salaire annuel de base
+      est le "taux plein", soit 50 p. 100 »
+    lu_le: 2026-12-02
+  - id: LEGIARTI000006275868
+    article: ordonnance n° 82-270 du 26 mars 1982, article 9
+    citation: >-
+      « Les dispositions de la présente ordonnance entreront en vigueur le 1er avril
+      1983 »
+    lu_le: 2026-12-02
   hypothese: >-
     avant la codification du 21 décembre 1985, les mêmes 150 trimestres, que
-    l'ordonnance n° 82-270 a fixés et que l'index LEGI ne porte pas ; la valeur
-    que la table du dépôt donnait déjà, depuis la génération 1900, à toute
-    pension d'avant 1994. Les assurés qui ont liquidé avant 1972 devaient trente
+    l'article 70 du décret n° 45-0179 écrit depuis le 23 juillet 1982 pour
+    l'application de L. 331 dans la rédaction de l'ordonnance n° 82-270, en
+    vigueur le 1er avril 1983 ; la valeur que la table du dépôt donnait déjà,
+    depuis la génération 1900, à toute pension d'avant 1994. Les assurés qui ont liquidé avant 1972 devaient trente
     années : la période du régime les porte, et la fiche ne les distingue pas
   fiabilite: haute
   bornes:

@@ -724,6 +724,7 @@ cotisation:
     assiette_plancher: assiette_minimale_agricole
     textes:
       assiette_plancher: {id: LEGIARTI000006774785, depuis: "1990-01-01"}
+      bareme_points: {id: LEGIARTI000006769212, depuis: "1990-01-01"}
   - du: 2003-01-01
     au: 2004-01-01
     assiette: plafonnee

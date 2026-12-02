@@ -455,6 +455,22 @@ RENVOIS_RANGES = {
     # 2,5 p. 100 », le plus petit des trimestres jusqu'au soixante-cinquième
     # anniversaire et de ceux qui manquent aux 150.
     ("regime_general", "decote_par_generation", 1983): ("LEGIARTI000006760657", "1983-04-01"),
+    # Les plus lourds, deuxième lot. Décret n° 2003-1306, article 65, III :
+    # « Jusqu'au 31 décembre 2019, sont fixés comme indiqué dans le tableau
+    # suivant : 1° Le taux du coefficient de minoration » ; « Jusqu'en 2005 Sans
+    # objet », puis « 2006 0,125 % Limite d'age moins 16 trimestres », jusqu'en
+    # 2019 : le tableau de l'État, pour la CNRACL, dès le 1er janvier 2004.
+    ("cnracl", "bareme_decote", 2004): ("LEGIARTI000006400937", "2004-01-01"),
+    # Le même article 70 du décret n° 45-0179 que la décote : le « taux plein »
+    # pour qui justifie « d'une durée au moins égale à 150 trimestres », au
+    # 1er avril 1983 (ordonnance n° 82-270, article 9).
+    ("regime_general", "duree_requise_par_generation", 1983):
+        ("LEGIARTI000006760657", "1983-04-01"),
+    # Décret n° 80-808, article 8-1, inséré par le décret n° 90-832 : « A compter
+    # du 1er janvier 1990, le versement de la cotisation visée au b de l'article
+    # 1123 du code rural donne droit, pour l'année au titre de laquelle elle est
+    # due, à un nombre de points », de 15 à M.
+    ("msa_non_salaries", "bareme_points", 1990): ("LEGIARTI000006769212", "1990-01-01"),
 }
 
 
