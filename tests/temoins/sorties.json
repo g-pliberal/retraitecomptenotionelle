@@ -16346,6 +16346,41 @@
   "script": "comparer-liquidation.mjs",
   "sortie": "493c7e7499e372f8"
  },
+ "52738da51975e8e0": {
+  "entree": {
+   "age_reference": "fixe_apres_bascule",
+   "bascule": "2026",
+   "conversion_acquis": "reference",
+   "debut": "21",
+   "emploi": "cor_2026",
+   "enfants": "0",
+   "euros": "2026",
+   "indexation": "triple_lock_inverse",
+   "interruptions": "",
+   "liquidation": "62",
+   "metier2_debut": "40",
+   "metier2_statut": "agent_sncf",
+   "metier3_debut": "43",
+   "metier3_statut": "avocat",
+   "metier4_debut": "46",
+   "metier4_statut": "marin",
+   "metier5_debut": "49",
+   "metier5_statut": "exploitant_agricole",
+   "metier6_debut": "52",
+   "metier6_statut": "salarie_prive_cadre",
+   "naissance": "1960",
+   "primes": "0",
+   "profil": "ascendant",
+   "projection": "cor_reference",
+   "salaire": "1",
+   "sexe": "H",
+   "statut": "salarie_prive_non_cadre",
+   "stock": "prix",
+   "table": "unisexe"
+  },
+  "script": "comparer-liquidation.mjs",
+  "sortie": "53f7136dd997b2a7"
+ },
  "527a9f8fb1c80703": {
   "entree": {
    "age_reference": "fixe_apres_bascule",
