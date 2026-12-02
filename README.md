@@ -492,7 +492,7 @@ cadre entré à <!--chiffre:mesure(constante?de=construire_tableaux_md&nom=AGE_D
 | 1930 | 1950-1992 | -88,9 % | -87,1 % | +1,9 pt |
 | 1945 | 1965-2007 | -84,6 % | -84,6 % | 0,0 pt |
 | 1958 | 1978-2020 | -80,3 % | -80,8 % | **-0,5 pt** |
-| 1990 | 2010-2052 | -78,0 % | -78,0 % | 0,0 pt |
+| 1990 | 2010-2052 | -76,9 % | -77,0 % | -0,1 pt |
 <!-- generations:fin -->
 
 L'écart change même de signe pour les carrières entièrement postérieures à

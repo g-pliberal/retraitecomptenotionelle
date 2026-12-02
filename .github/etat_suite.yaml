@@ -1,15 +1,22 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
-etat: vert
-sources: f045d560aea94d272662ac884652b3a2908fbed5
-date: 2026-12-01T23:46:49Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/46769957562
+etat: rouge
+sources: eea556bd452745876de3be08ed1a6a0c0c4554f0
+date: 2026-12-02T01:15:19Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/46782872515
+echecs:
+  - "FAILED tests/test_affirmations.py::test_le_controle_passe[simuler.pensions_a_leur_date] - AssertionError: assert (('arrco', 'ar..._2', 'cnracl') == ('cnracl',)"
+  - "FAILED tests/test_referents.py::test_nos_retraites_ouvre_decote_et_surcote_comme_le_depot_sauf_ses_erreurs[cas4] - AssertionError: nosretraites_cas_types, (1951, 9, 18, 0, 'aucune', 60) : (True, 0, 0) chez lui, (True, 0.0, 0.0) au dépôt, (False,) attendus ; sa ligne du registre se relit"
+  - "FAILED tests/test_referents.py::test_nos_retraites_ouvre_decote_et_surcote_comme_le_depot_sauf_ses_erreurs[cas5] - AssertionError: nosretraites_cas_types, (1951, 9, 21, 0, 'aucune', 60) : (False,) chez lui, (True, 10.5, 0.0) au dépôt, (False,) attendus ; sa ligne du registre se relit"
+  - "FAILED tests/test_referents.py::test_nos_retraites_ouvre_decote_et_surcote_comme_le_depot_sauf_ses_erreurs[cas6] - AssertionError: nosretraites_cas_types, (1952, 3, 18, 0, 'aucune', 60) : (True, 0, 0) chez lui, (True, 0.0, 0.0) au dépôt, (False,) attendus ; sa ligne du registre se relit"
+  - "FAILED tests/test_referents.py::test_le_droit_au_31_aout_2023_garde_les_trimestres_d_enfant_reputes_cotises - AssertionError: assert not True"
+  - "FAILED tests/test_cout.py::test_les_trimestres_pour_enfants_datent_le_taux_plein - AssertionError: assert not True"
 presomptions: vert
 durees:
-  fabrique: 569
-  suite: 478
-  tranche_1: 358
-  tranche_2: 469
-  tranche_3: 478
-  tranche_4: 393
-  garde: 154
+  fabrique: 487
+  suite: 639
+  tranche_1: 639
+  tranche_2: 403
+  tranche_3: 406
+  tranche_4: 376
+  garde: 159
