@@ -3326,6 +3326,48 @@ def test_les_statuts_classes_atteignent_un_regime_qui_sert_la_categorie_active(
         assert servants, f"{statut} : aucun régime ne sert la catégorie active"
 
 
+def test_l_age_differe_des_militaires_suit_le_tableau_de_2025():
+    """L'âge de la pension militaire différée (L. 25, 2° à 4°) des nés depuis
+    septembre 1971 : le tableau par génération que la loi n° 2025-1403,
+    article 105, III, 6°, écrit au G du XXIV de l'article 10 de la loi de 2023,
+    pour les pensions qui prennent effet depuis le 1er septembre 2026, et que
+    la caisse appliquait déjà par génération ; non la lecture à la date, de
+    trois à neuf mois plus tardive pour les nés de 1974 à 1978. Les valeurs
+    sont celles du texte (legislation/age_jouissance_differee_militaires_par_version.csv,
+    lignes de 2026)."""
+    from retraite_notionnelle.config import RACINE_DONNEES
+    from retraite_notionnelle.donnees.tables_du_droit import AgesJouissanceMilitaire
+
+    jouissance = AgesJouissanceMilitaire(RACINE_DONNEES)
+    attendu = {1971.667: 52.25, 1972: 52.5, 1973: 52.75, 1974: 52.75, 1975: 52.75,
+               1975.25: 53.0, 1976: 53.25, 1977: 53.5, 1978: 53.75, 1979: 54.0,
+               1990: 54.0}
+    for generation, age in attendu.items():
+        assert jouissance.age(generation)[0] == pytest.approx(age), generation
+
+
+def test_l_age_differe_des_militaires_passe_a_52_ans_sans_palier():
+    """L. 25, 2° à 4°, dans sa rédaction du 1er juillet 2011
+    (LEGIARTI000023031983) : « avant l'âge de cinquante-deux ans », pour les
+    « pensions prenant effet à compter du 1er juillet 2011 » (loi n° 2010-1330,
+    article 118, II). Les paliers de l'article 22 de la même loi ne visent que
+    « les fonctionnaires relevant de la loi n° 83-634 », et le décret
+    n° 2011-2103 ne relève par paliers, pour les militaires, que leurs limites
+    d'âge et leurs durées de services : le militaire qui atteint cinquante ans
+    depuis le 1er juillet 2011 attend cinquante-deux ans, et le service des
+    retraites de l'État donne cet âge à tous ceux nés avant le 1er septembre
+    1971."""
+    from retraite_notionnelle.config import RACINE_DONNEES
+    from retraite_notionnelle.donnees.tables_du_droit import AgesJouissanceMilitaire
+
+    jouissance = AgesJouissanceMilitaire(RACINE_DONNEES)
+    assert jouissance.age(1961.25)[0] == pytest.approx(50.0)
+    for generation in (1961.5, 1962, 1963, 1964, 1965, 1971.5):
+        age, fiabilite = jouissance.age(generation)
+        assert age == pytest.approx(52.0), generation
+        assert fiabilite.name == "HAUTE", generation
+
+
 def test_les_tables_de_la_categorie_active_et_des_militaires_sont_completes():
     """Deux classements, deux catégories militaires, et rien de plus.
 

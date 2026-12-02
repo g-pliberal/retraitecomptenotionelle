@@ -270,16 +270,18 @@ def test_vingt_trimestres_au_sous_officier_de_la_grille(simulateur):
 
 
 def test_elle_porte_le_taux_au_dela_de_75_pour_cent(simulateur):
-    """L'officier né en 1960, de vingt-deux à soixante-deux ans, parti en
-    janvier 2022 : cent soixante trimestres de services, plus que les 156
-    requis, et deux ans de bonification, après trois années servies depuis ses
-    cinquante-neuf ans. « Le pourcentage maximum fixé à l'article L 13
-    peut-être augmenté de cinq points du chef des bonifications » : 164/156 de
-    75 %, quand le policier, de bonification égale, reste au maximum."""
+    """L'officier né en janvier 1960, entré à vingt-trois ans et parti à
+    cinquante-neuf, sa limite d'âge présumée (fiche limite_age_militaires), en
+    janvier 2019 : cent quarante-quatre trimestres de services, moins que les
+    158 requis l'année de ses vingt-cinq ans de services, 2007, et le cinquième
+    de trente-six ans, borné à cinq annuités. « Le pourcentage maximum fixé à
+    l'article L 13 peut-être augmenté de cinq points du chef des
+    bonifications » : 164/158 de 75 %, quand le policier, de bonification
+    égale, reste au maximum."""
     durees, _, pensions = _calculer(
-        simulateur, [Metier(OFFICIER, 22.0, 1.0)], naissance=1960, liquidation=62.0)
-    assert [(e.version, e.services) for e in durees.emplois] == [("loi_du_9_novembre_2010", 8)]
-    assert "× 164/156" in pensions["fonction_publique_etat"].detail
+        simulateur, [Metier(OFFICIER, 23.0, 1.0)], naissance=1960, liquidation=59.0)
+    assert [(e.version, e.services) for e in durees.emplois] == [("loi_du_9_novembre_2010", 20)]
+    assert "× 164/158" in pensions["fonction_publique_etat"].detail
 
 
 def test_une_annuite_de_moins_par_annee_entiere_puis_rien_apres_l_age_legal(simulateur):

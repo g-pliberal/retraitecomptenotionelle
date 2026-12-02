@@ -1,0 +1,541 @@
+schema_version: 1
+id: decote_des_militaires
+intitule: >-
+  Décote de la pension militaire (L. 14, II, du code des pensions civiles et militaires) :
+  le militaire dont la limite d'âge du grade atteint cinquante-sept ans et qui part à
+  cinquante-deux ans ou plus — cinquante-cinq et cinquante ans avant la loi de 2010 — a
+  la décote des fonctionnaires civils, qui s'annule à la limite d'âge de son grade,
+  vingt trimestres au plus ; les autres ont la décote propre aux militaires, comptée sur
+  les services militaires effectifs qui manquent à la durée qui ouvre la liquidation
+  augmentée de dix trimestres, dix trimestres au plus. Aucune décote avant 2006, une
+  montée en charge jusqu'en 2019, et aucune au militaire radié par suite d'infirmité.
+domaine: decote_surcote
+regimes: [fonction_publique_etat]
+etape: liquider_chaque_regime
+face: droit
+etat: approchee
+lit:
+- la limite d'âge du grade détenu à la radiation (fiche limite_age_militaires), au corps
+  et au grade présumés quand la saisie ne les porte pas
+- l'âge à la date d'effet de la radiation et la génération, pour les deux seuils du II
+- les services militaires effectifs, la durée qui ouvre la liquidation de L. 24, II
+  (fiche ouverture_pension_militaire), et la durée des services et bonifications
+- la durée d'assurance tous régimes et la durée requise pour le pourcentage maximum
+  (fiche militaires_duree_requise)
+- l'année où sont réunies les conditions de L. 24, II, pour la montée en charge de la loi
+  de 2003 (legislation/decote_fonction_publique.csv)
+- la radiation par suite d'infirmité ou pour invalidité, qui écarte la décote
+- liquidation.date_effet
+ecrit:
+- le nombre de trimestres de décote et le coefficient de minoration de la pension
+  militaire liquidée (L. 13 et L. 15)
+dates_qui_decident:
+- liquidation.date_effet
+# Le moteur (`droit/liquider.js`, `trimestresDeDecote`) n'applique aujourd'hui que la
+# décote du II à tout militaire. Ce que la fiche lui demandera, à l'intégration : choisir
+# le régime par la limite du grade (`table_du_seuil`) et l'âge de départ (`table`), et,
+# au régime du I, l'âge d'annulation à la limite du grade, diminuée des trimestres de
+# l'article 66, III, de la loi de 2003 jusqu'en 2019.
+versions:
+- id: sans_decote
+  statut: lue
+  textes:
+  - id: LEGIARTI000006362703
+    article: L. 14 du code des pensions civiles et militaires, rédaction de 1964
+    en_vigueur: 1964-12-01
+    citation: >-
+      « Le maximum des annuités liquidables dans la pension civile ou militaire est fixé à
+      trente-sept annuités et demie. Il peut être porté à quarante annuités du chef des
+      bonifications prévues à l'article L. 12. »
+    lu_le: 2026-11-24
+  nee_de: LEGIARTI000006362703
+  bornes:
+    liquidation.date_effet: [null, 2004-01-01]
+  contenu:
+    droit: >-
+      aucun coefficient de minoration : la pension militaire rémunère les annuités
+      liquidables, à 2 % chacune (L. 13), sans décote
+    parametres:
+      existe: false
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    sans objet : la version n'a pas de décote ; aucun exemple cherché
+- id: loi_de_2003
+  statut: lue
+  textes:
+  - id: LEGIARTI000006362704
+    article: L. 14 du code des pensions civiles et militaires, rédaction du 1er janvier 2004
+    en_vigueur: 2004-01-01
+    citation: >-
+      « II. - Les dispositions du I sont applicables aux militaires dont la limite d'âge est
+      supérieure ou égale à cinquante-cinq ans lorsqu'ils sont mis à la retraite à compter
+      de l'âge de cinquante ans. Les dispositions suivantes s'appliquent aux militaires qui
+      ne remplissent pas ces conditions. Lorsque la durée de services militaires effectifs
+      est inférieure à la durée nécessaire pour pouvoir bénéficier d'une liquidation de la
+      pension, définie au II de l'article L. 24, augmentée d'une durée de services
+      effectifs de dix trimestres, un coefficient de minoration de 1,25 % s'applique au
+      montant de la pension militaire liquidée en application des articles L. 13 et L. 15
+      dans la limite de dix trimestres. [...] 2° Soit au nombre de trimestres
+      supplémentaires qui serait nécessaire, à la date de liquidation de la pension, pour
+      atteindre le nombre de trimestres permettant d'obtenir le pourcentage maximum de la
+      pension mentionné à l'article L. 13 dans la limite de vingt trimestres. [...] Le plus
+      petit des deux nombres de trimestres résultant des dispositions du 1° et du 2° du
+      présent II est pris en considération. Le coefficient de minoration n'est pas
+      applicable aux militaires radiés des cadres par suite d'infirmité. » ; et au I :
+      « 1° Soit au nombre de trimestres correspondant à la durée qui sépare l'âge auquel la
+      pension est liquidée de la limite d'âge du grade détenu par le pensionné »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006758610
+    article: loi n° 2003-775 du 21 août 2003, article 66, III
+    en_vigueur: 2004-01-01
+    citation: >-
+      « Jusqu'au 31 décembre 2019, sont fixés comme indiqué dans le tableau suivant : l° Le
+      taux du coefficient de minoration, par dérogation aux dispositions du I et du II de
+      l'article L. 14 ; 2° L'âge auquel s'annule le coefficient de minoration, exprimé par
+      rapport à la limite d'âge, par dérogation au 1° du I de l'article L. 14. » ; colonne
+      « Année au cours de laquelle sont réunies les conditions mentionnées au I et au II de
+      l'article L. 24 » : « Jusqu'en 2005 : Sans objet » ; « 2006 : 0,125 % ; Limite d'âge
+      moins 16 trimestres » ; [...] « 2015 : 1,25 % ; Limite d'âge moins 5 trimestres » ;
+      [...] « 2019 : 1,25 % ; Limite d'âge moins 1 trimestre »
+    lu_le: 2026-11-24
+  nee_de: LEGIARTI000006362704
+  bornes:
+    liquidation.date_effet: [2004-01-01, 2011-07-01]
+  contenu:
+    droit: >-
+      deux décotes, selon la limite d'âge du grade et l'âge de la mise à la retraite. Au
+      militaire dont la limite d'âge est d'au moins cinquante-cinq ans et qui est mis à la
+      retraite à cinquante ans ou plus, celle des fonctionnaires civils (I) : le plus
+      petit des trimestres qui séparent l'âge de la liquidation de la limite d'âge du
+      grade, et de ceux qui manquent à la durée d'assurance pour le pourcentage maximum,
+      vingt au plus. Aux autres, celle des militaires (II) : le plus petit des trimestres de
+      services militaires effectifs qui manquent à la durée de L. 24, II — quinze ans pour
+      le non-officier, vingt-cinq pour l'officier —, augmentée de dix trimestres, dix au
+      plus, et de ceux qui manquent à la durée du pourcentage maximum, vingt au plus
+    conditions: >-
+      aucune décote au militaire radié des cadres par suite d'infirmité (II), ni, au
+      régime du I, au fonctionnaire handicapé ou mis à la retraite pour invalidité ; le
+      nombre de trimestres est arrondi à l'entier supérieur
+    montee_en_charge: >-
+      selon l'année où sont réunies les conditions de L. 24, II : aucune décote jusqu'en
+      2005 ; 0,125 % par trimestre en 2006, 0,125 point de plus chaque année jusqu'à 1,25 %
+      en 2015 ; au régime du I, l'âge d'annulation est la limite d'âge du grade diminuée de
+      seize trimestres en 2006, quatorze en 2007, douze en 2008, puis d'un trimestre de moins
+      chaque année jusqu'à un en 2019 (loi n° 2003-775, article 66, III ;
+      legislation/decote_fonction_publique.csv, colonnes trimestres_avant_limite et
+      coefficient, par année)
+    table:
+      fichier: legislation/ages_decote_militaires_par_version.csv
+      lignes:
+        entree_en_vigueur: ['2004-01-01']
+        nature: [age_de_mise_a_la_retraite]
+      cle: generation
+      valeur: age
+    table_du_seuil:
+      fichier: legislation/ages_decote_militaires_par_version.csv
+      lignes:
+        entree_en_vigueur: ['2004-01-01']
+        nature: [seuil_de_limite_d_age]
+      cle: generation
+      valeur: age
+    parametres:
+      existe: true
+      age_d_annulation_du_i: limite_d_age_du_grade
+      plafond_du_i: 20
+      trimestres_en_sus_du_ii: 10
+      plafond_du_ii: 10
+      plafond_du_2_du_ii: 20
+      coefficient_par_trimestre: 0.0125
+      montee_en_charge: legislation/decote_fonction_publique.csv
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, sur le site du service des retraites de l'État, pages « La
+    décote » et « Le calcul de la pension » des militaires : leur seul exemple militaire
+    prend effet en 2024 (version reforme_2023) ; aucun exemple officiel du dépôt
+    (tests/temoins/exemples_officiels.yaml) ne porte sur un militaire
+- id: loi_de_2010
+  statut: lue
+  textes:
+  - id: LEGIARTI000023031036
+    article: L. 14 du code des pensions civiles et militaires, rédaction du 1er juillet 2011
+    en_vigueur: 2011-07-01
+    citation: >-
+      « II.-Les dispositions du I sont applicables aux militaires dont la limite d'âge est
+      supérieure ou égale à cinquante-sept ans lorsqu'ils sont mis à la retraite à compter
+      de l'âge de cinquante-deux ans. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000023033613
+    article: >-
+      L. 14 du code des pensions civiles et militaires, rédaction du 11 novembre 2010, qui
+      porte en tête l'article 23, II, de la loi n° 2010-1330
+    en_vigueur: 2010-11-11
+    citation: >-
+      « II. - L'évolution des âges mentionnés aux II et III de l'article L. 14 du code des
+      pensions civiles et militaires de retraite, dans sa rédaction antérieure à la présente
+      loi, est fixée par décret dans les conditions définies au II de l'article 22. »
+    lu_le: 2026-11-24
+  - id: JORFARTI000024270489
+    article: décret n° 2011-754 du 28 juin 2011, article 10
+    publie_le: 2011-06-29
+    en_vigueur: 2011-07-01
+    citation: >-
+      « En application du II de l'article 23 de la loi du 9 novembre 2010 susvisée, les âges
+      mentionnés aux II et III de l'article L. 14 du code des pensions civiles et militaires
+      sont fixés, à titre transitoire, conformément aux tableaux figurant aux articles 1er et
+      2 du présent décret. »
+    lu_le: 2026-11-24
+  - id: JORFARTI000024270437
+    article: décret n° 2011-754 du 28 juin 2011, article 2, tableaux
+    publie_le: 2011-06-29
+    citation: >-
+      « Fonctionnaires dont l'âge d'ouverture du droit à pension de retraite était
+      antérieurement fixé à 50 ans [...] Avant le 1er juillet 1961 50 ans Du 1er juillet 1961
+      au 31 décembre 1961 50 ans et 4 mois 1962 50 ans et 8 mois 1963 51 ans 1964 51 ans et 4
+      mois 1965 51 ans et 8 mois A compter de 1966 52 ans » ; et pour cinquante-cinq ans :
+      « Avant le 1er juillet 1956 55 ans [...] 1960 56 ans et 8 mois A compter de 1961 57
+      ans »
+    lu_le: 2026-11-24
+  - id: JORFARTI000024270496
+    article: décret n° 2011-754 du 28 juin 2011, article 12
+    publie_le: 2011-06-29
+    citation: >-
+      « Les dispositions du présent décret sont applicables aux pensions liquidées à compter
+      du 1er juillet 2011. »
+    lu_le: 2026-11-24
+  nee_de: LEGIARTI000023031036
+  bornes:
+    liquidation.date_effet: [2011-07-01, 2012-01-01]
+  contenu:
+    droit: >-
+      les deux décotes de la loi de 2003 ; le seuil de la limite d'âge passe de
+      cinquante-cinq à cinquante-sept ans, et l'âge de la mise à la retraite de cinquante à
+      cinquante-deux ans, par génération : quatre mois de plus pour les militaires nés du
+      1er juillet au 31 décembre 1961 (cinquante-six et quatre mois pour ceux nés au second
+      semestre de 1956), puis quatre mois par année de naissance ; la durée de L. 24, II,
+      que le II augmente de dix trimestres, passe à dix-sept et vingt-sept ans, avec la
+      marche de l'article 9 du décret (fiche ouverture_pension_militaire)
+    montee_en_charge: >-
+      celle de l'article 66, III, de la loi de 2003, par année où sont réunies les
+      conditions de L. 24, II (version loi_de_2003)
+    table:
+      fichier: legislation/ages_decote_militaires_par_version.csv
+      lignes:
+        entree_en_vigueur: ['2011-07-01']
+        nature: [age_de_mise_a_la_retraite]
+      cle: generation
+      valeur: age
+    table_du_seuil:
+      fichier: legislation/ages_decote_militaires_par_version.csv
+      lignes:
+        entree_en_vigueur: ['2011-07-01']
+        nature: [seuil_de_limite_d_age]
+      cle: generation
+      valeur: age
+    parametres:
+      existe: true
+      age_d_annulation_du_i: limite_d_age_du_grade
+      plafond_du_i: 20
+      trimestres_en_sus_du_ii: 10
+      plafond_du_ii: 10
+      plafond_du_2_du_ii: 20
+      coefficient_par_trimestre: 0.0125
+      montee_en_charge: legislation/decote_fonction_publique.csv
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, comme pour la version loi_de_2003 : aucun exemple publié de 2011
+- id: decret_de_decembre_2011
+  statut: lue
+  textes:
+  - id: JORFARTI000025061591
+    article: décret n° 2011-2103 du 30 décembre 2011, article 7
+    publie_le: 2011-12-31
+    en_vigueur: 2012-01-01
+    citation: >-
+      « En application du II de l'article 23 de la loi du 9 novembre 2010 susvisée, les âges
+      mentionnés aux II et III de l'article L. 14 du code des pensions civiles et militaires
+      sont fixés, à titre transitoire, par le décret mentionné au deuxième alinéa de
+      l'article L. 161-17-2 du code de la sécurité sociale et comme indiqué dans les
+      tableaux prévus par l'article 1er du présent décret. »
+    lu_le: 2026-11-24
+  - id: JORFARTI000025061558
+    article: décret n° 2011-2103 du 30 décembre 2011, article 2
+    publie_le: 2011-12-31
+    citation: >-
+      « FONCTIONNAIRES DONT L'ÂGE D'OUVERTURE DU DROIT À PENSION DE RETRAITE était
+      antérieurement fixé à cinquante ans [...] Avant le 1er juillet 1961 50 ans Du 1er
+      juillet 1961 au 31 décembre 1961 50 ans et 4 mois 1962 50 ans et 9 mois 1963 51 ans et
+      2 mois 1964 51 ans et 7 mois A compter de 1965 52 ans » ; « [...] antérieurement fixé
+      à cinquante-cinq ans [...] Avant le 1er juillet 1956 55 ans Du 1er juillet 1956 au 31
+      décembre 1956 55 ans et 4 mois 1957 55 ans et 9 mois 1958 56 ans et 2 mois 1959 56 ans
+      et 7 mois A compter de 1960 57 ans »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000028498863
+    article: L. 14 du code des pensions civiles et militaires, rédaction du 22 janvier 2014
+    en_vigueur: 2014-01-22
+    citation: >-
+      « II. – Les dispositions du I sont applicables aux militaires dont la limite d'âge est
+      supérieure ou égale à cinquante-sept ans lorsqu'ils sont mis à la retraite à compter
+      de l'âge de cinquante-deux ans. » (II inchangé depuis le 1er juillet 2011)
+    lu_le: 2026-11-24
+  nee_de: JORFARTI000025061591
+  bornes:
+    liquidation.date_effet: [2012-01-01, 2018-07-15]
+  contenu:
+    droit: >-
+      les deux décotes de la loi de 2003, aux seuils de 2010 ; la montée des deux âges
+      passe à cinq mois par génération à partir de 1962 : le décret renvoie aux tableaux de
+      son article 1er, écrits pour l'âge de soixante ans ; ceux de cinquante et de
+      cinquante-cinq ans, que le décret de juin 2011 citait, sont à son article 2, et la
+      fiche les lit
+    montee_en_charge: >-
+      celle de l'article 66, III, de la loi de 2003, jusqu'aux conditions réunies en 2019
+      (version loi_de_2003)
+    table:
+      fichier: legislation/ages_decote_militaires_par_version.csv
+      lignes:
+        entree_en_vigueur: ['2012-01-01']
+        nature: [age_de_mise_a_la_retraite]
+      cle: generation
+      valeur: age
+    table_du_seuil:
+      fichier: legislation/ages_decote_militaires_par_version.csv
+      lignes:
+        entree_en_vigueur: ['2012-01-01']
+        nature: [seuil_de_limite_d_age]
+      cle: generation
+      valeur: age
+    parametres:
+      existe: true
+      age_d_annulation_du_i: limite_d_age_du_grade
+      plafond_du_i: 20
+      trimestres_en_sus_du_ii: 10
+      plafond_du_ii: 10
+      plafond_du_2_du_ii: 20
+      coefficient_par_trimestre: 0.0125
+      montee_en_charge: legislation/decote_fonction_publique.csv
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, comme pour la version loi_de_2003 : aucun exemple publié de 2012
+    à 2018
+- id: conges_de_maladie
+  statut: lue
+  textes:
+  - id: LEGIARTI000037200740
+    article: L. 14 du code des pensions civiles et militaires, rédaction du 15 juillet 2018
+    en_vigueur: 2018-07-15
+    citation: >-
+      « Le temps passé en congé de longue durée pour maladie et en congé de longue maladie
+      est assimilé à des services militaires effectifs. »
+    lu_le: 2026-11-24
+  nee_de: LEGIARTI000037200740
+  bornes:
+    liquidation.date_effet: [2018-07-15, 2023-09-01]
+  contenu:
+    droit: >-
+      les deux décotes de 2011 ; au régime du II, le temps passé en congé de longue durée
+      pour maladie et en congé de longue maladie compte comme services militaires
+      effectifs
+    montee_en_charge: >-
+      celle de l'article 66, III, de la loi de 2003, jusqu'aux conditions réunies en 2019 ;
+      1,25 % par trimestre et la limite d'âge du grade ensuite
+    table:
+      fichier: legislation/ages_decote_militaires_par_version.csv
+      lignes:
+        entree_en_vigueur: ['2012-01-01']
+        nature: [age_de_mise_a_la_retraite]
+      cle: generation
+      valeur: age
+    table_du_seuil:
+      fichier: legislation/ages_decote_militaires_par_version.csv
+      lignes:
+        entree_en_vigueur: ['2012-01-01']
+        nature: [seuil_de_limite_d_age]
+      cle: generation
+      valeur: age
+    parametres:
+      existe: true
+      age_d_annulation_du_i: limite_d_age_du_grade
+      plafond_du_i: 20
+      trimestres_en_sus_du_ii: 10
+      plafond_du_ii: 10
+      plafond_du_2_du_ii: 20
+      coefficient_par_trimestre: 0.0125
+      montee_en_charge: legislation/decote_fonction_publique.csv
+      conges_de_maladie_assimiles: true
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : aucun exemple publié de 2018 à 2023
+- id: reforme_2023
+  statut: lue
+  textes:
+  - id: LEGIARTI000047449763
+    article: L. 14 bis du code des pensions civiles et militaires, rédaction du 1er septembre 2023
+    en_vigueur: 2023-09-01
+    citation: >-
+      « Conformément au B du XXX de l'article 10 de la loi n° 2023-270 du 14 avril 2023,
+      ces dispositions s'appliquent aux pensions prenant effet à compter du 1er septembre
+      2023. » ; « L'âge d'annulation de la décote est égal : [...] 4° Pour le militaire
+      mentionné à la première phrase du premier alinéa du II de l'article L. 14 [...], à la
+      limite d'âge de leur grade »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000048834931
+    article: L. 14 bis du code des pensions civiles et militaires, rédaction du 31 décembre 2023
+    en_vigueur: 2023-12-31
+    citation: >-
+      « 4° Pour le fonctionnaire occupant un emploi classé en catégorie active et radié des
+      cadres par limite d'âge ou pour le militaire mentionné à la première phrase du premier
+      alinéa du II de l'article L. 14 [...], à la limite d'âge de leur emploi ou de leur
+      grade »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000053280913
+    article: L. 14 bis du code des pensions civiles et militaires, rédaction du 31 décembre 2025
+    en_vigueur: 2025-12-31
+    citation: >-
+      « Conformément au VI de l'article 105 de la loi n° 2025-1403 du 30 décembre 2025, ces
+      dispositions, dans leur rédaction résultant de l'article précité, s'appliquent aux
+      pensions prenant effet à compter du 1 er septembre 2026. » ; le 4° inchangé
+    lu_le: 2026-11-24
+  - id: LEGIARTI000048844775
+    article: L. 14 du code des pensions civiles et militaires, rédaction du 31 décembre 2023
+    en_vigueur: 2023-12-31
+    citation: >-
+      « 1° Soit au nombre de trimestres correspondant à la durée qui sépare l'âge auquel la
+      pension est liquidée de l'âge d'annulation de la décote prévu à l'article L. 14 bis »
+      ; le II, inchangé depuis 2018
+    lu_le: 2026-11-24
+  nee_de: LEGIARTI000047449763
+  bornes:
+    liquidation.date_effet: [2023-09-01, null]
+  contenu:
+    droit: >-
+      les deux décotes de 2018 ; au régime du I, l'âge d'annulation est désormais écrit à
+      L. 14 bis, 4° : la limite d'âge du grade du militaire, comme avant
+    table:
+      fichier: legislation/ages_decote_militaires_par_version.csv
+      lignes:
+        entree_en_vigueur: ['2012-01-01']
+        nature: [age_de_mise_a_la_retraite]
+      cle: generation
+      valeur: age
+    table_du_seuil:
+      fichier: legislation/ages_decote_militaires_par_version.csv
+      lignes:
+        entree_en_vigueur: ['2012-01-01']
+        nature: [seuil_de_limite_d_age]
+      cle: generation
+      valeur: age
+    parametres:
+      existe: true
+      age_d_annulation_du_i: limite_d_age_du_grade
+      plafond_du_i: 20
+      trimestres_en_sus_du_ii: 10
+      plafond_du_ii: 10
+      plafond_du_2_du_ii: 20
+      coefficient_par_trimestre: 0.0125
+      montee_en_charge: legislation/decote_fonction_publique.csv
+      conges_de_maladie_assimiles: true
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : le service des retraites de l'État publie un exemple de la
+    décote « carrière courte », que le témoin des exemples officiels ne porte pas encore
+    (il demande le grade et les bonifications, que la saisie ne porte pas ; à y ajouter à
+    l'intégration, rejoué sur la seule fonction de la décote) : « Jacques B. sergent dont
+    la limite d'âge d'emploi est fixée à 47 ans est radié des cadres le 1er avril 2024 [...]
+    La durée de ses services militaires effectifs est de 18 ans 2 mois et la durée de ses
+    bonifications, 7 ans 5 mois. 1er calcul [...] 72 trimestres et 60 jours [...] rapportés
+    à 78 trimestres (17 ans convertis en 68 trimestres auxquels s'ajoutent les 10
+    trimestres). Il manque 5 trimestres 30 jours arrondis à 6 trimestres. 2e calcul [...]
+    Il manque 69 trimestres 60 jours arrondis à 70 trimestres. Le résultat le plus
+    avantageux est retenu, soit 6 trimestres de décote. La décote appliquée sera 6
+    trimestres x 1,25 % soit 7,5 %. » La fiche le retrouve : sergent, limite de
+    quarante-sept ans sous le seuil, régime du II ; 17 ans et dix trimestres, 78 ; 6
+    trimestres, 7,5 %. L'exemple dit aussi « 172 trimestres requis » pour un droit ouvert
+    en 2020, quand le C du XXIV de la loi n° 2023-270 en donne 169 à qui peut liquider en
+    2024 et L. 13, III, 167 à qui le pouvait en 2020 (fiche militaires_duree_requise) :
+    sans effet sur la décote, le 2e calcul donnant plus que le 1er
+presomptions: {}
+approximations:
+- ecart: >-
+    le moteur applique la décote du II à tout militaire : celui dont le grade a une limite
+    d'au moins cinquante-sept ans et qui part à cinquante-deux ans ou plus devrait avoir
+    celle du I, qui s'annule à la limite de son grade
+  effet: >-
+    l'officier des armes né en janvier 1969, entré à vingt-deux ans et parti à cinquante-
+    cinq, 152 trimestres pour 166, n'a aucune décote au moteur (26 957 € par an) et en a
+    treize au texte (22 576 €, −16,25 %) ; né en janvier 1966, entré à trente-quatre ans
+    et radié à sa limite de cinquante-neuf ans, il a dix trimestres au moteur (19 903 €)
+    et aucun au texte (22 746 €, +14,3 %) — cas B et E, préparation du 24 novembre 2026
+- ecart: >-
+    le grade n'est pas saisi : le régime suit la limite présumée (fiche
+    limite_age_militaires), cinquante-huit et cinquante-neuf ans, toutes deux au-dessus du
+    seuil ; le sergent, l'adjudant, le personnel navigant et l'officier de l'air, sous le
+    seuil, auraient la décote du II
+  effet: non mesuré
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-11-24
+  a_relire:
+  - >-
+    Le décret n° 2011-2103 renvoie, pour les âges du II de L. 14, « aux tableaux prévus par
+    l'article 1er », écrits pour l'âge de soixante ans ; le décret n° 2011-754 renvoyait aux
+    articles 1er et 2, où sont ceux de cinquante et cinquante-cinq ans. La fiche lit
+    l'article 2 du décret de décembre, au même pas que son article 1er ; le service des
+    retraites de l'État ne dit aujourd'hui que cinquante-sept et cinquante-deux ans.
+  - >-
+    Le seuil de cinquante-sept ans se compare à la limite d'âge du grade telle que la
+    marche du décret n° 2011-2103, article 3, la relève : les deux montent ensemble, et
+    aucune limite d'avant 2011 n'est entre cinquante-quatre et cinquante-six ans, si bien
+    que le choix du régime ne dépend pas de la lecture de ce seuil.
+  lectures:
+  - type: legifrance
+    reference: >-
+      L. 14 du code des pensions civiles et militaires, ses onze rédactions de 1964 à 2023
+      comparées dans l'index LEGI (le II de chacune) ; L. 14 bis, rédactions de 2023 et de
+      2025 ; loi n° 2003-775, article 66 (LEGIARTI000006758610)
+    date: 2026-11-24
+  - type: jorf
+    reference: >-
+      décret n° 2011-754 du 28 juin 2011, articles 2, 10 et 12 ; décret n° 2011-2103 du 30
+      décembre 2011, articles 2 et 7, dans l'index JORF du dépôt
+    date: 2026-11-24
+  - type: autre
+    reference: >-
+      service des retraites de l'État, « Le calcul de la pension » des militaires : la
+      décote « carrière courte » vise les militaires « ayant une limite d'âge inférieure à
+      57 ans et/ou âgés de moins de 52 ans à la date d'effet de la radiation des cadres »,
+      la « carrière longue » se calcule comme celle des fonctionnaires ; exemple de Jacques
+      B.
+    url: >-
+      https://retraitesdeletat.gouv.fr/actif/les-specificites-des-militaires/le-calcul-de-la-pension
+    date: 2026-11-24
+textes_a_rattacher:
+- reference: >-
+    loi n° 2010-1330 du 9 novembre 2010, article 23, II, et article 22, II (la montée des
+    âges par décret), à lire dans leur texte de loi
+code:
+  moteur: >-
+    trimestresDeDecote n'applique aujourd'hui que la décote du II, sur la cible que
+    droitMilitaire calcule (trimestresCible) ; à l'intégration, le choix du régime par
+    la limite du grade (fiche limite_age_militaires) et les deux tables des versions
+    (contenu.table, contenu.table_du_seuil) ; la montée en charge du I suit
+    decote_fonction_publique.csv
+  javascript: >-
+    moteur/js/droit/liquider.js : trimestresDeDecote, decoteOpposable, millesimeDuBareme
+    ; moteur/js/droit/ouvrir.js : droitMilitaire, ageTauxPlein
+  parametres: >-
+    contenu.parametres de chaque version : age_d_annulation_du_i,
+    coefficient_par_trimestre, conges_de_maladie_assimiles, existe, montee_en_charge,
+    plafond_du_2_du_ii, plafond_du_i, plafond_du_ii, trimestres_en_sus_du_ii ;
+    legislation/ages_decote_militaires_par_version.csv : nature, generation, age ;
+    legislation/decote_fonction_publique.csv : annee, trimestres_avant_limite,
+    coefficient
+  tests: [tests/js/moteur.test.js, tests/temoins/simulations.json]
+historique:
+- >-
+  2026-11-24 — née hors de main (pensions des militaires, préparation du 23 novembre et
+  fiches au format de la note de décision 0009) ; à intégrer après l'étape 7 de la note.
+effet: >-
+  Aucun aujourd'hui : le moteur n'applique que la décote du II. À l'intégration, au
+  scénario 1, l'officier parti entre cinquante-deux ans et sa limite sans la durée perd
+  jusqu'à vingt trimestres de décote au lieu de dix (cas B : −16,25 %), et le militaire
+  radié à la limite d'un grade d'au moins cinquante-sept ans n'en a plus (cas E : +14,3 %).

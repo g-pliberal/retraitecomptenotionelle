@@ -1431,16 +1431,17 @@ test("la pension militaire de 2027 se cumule entièrement, plafonnée devant l'e
   // Vingt-quatre ans de services : le non-officier cumule entièrement.
   assert.deepEqual(sorts(militaire({ ...publique, age: 45, fin: 47 }, { 2029: 36000 }, 1983, 44)),
     [`${leCumul.LIBRE}/${leCumul.FP_2027}/moins_de_vingt_cinq_ans_de_services/0`]);
-  // Passé cinquante-neuf ans, la limite d'âge que le modèle prête au non-officier.
-  const fevrier2041 = new DateMois(2041, 2).rang;
-  const agee = militaire({ ...publique, age: 58.5, fin: 60 }, { 2040: 15000, 2041: 36000 });
+  // Passé cinquante-huit ans, la limite du sous-officier de gendarmerie, que le
+  // modèle prête au non-officier (fiche limite_age_militaires).
+  const fevrier2040 = new DateMois(2040, 2).rang;
+  const agee = militaire({ ...publique, age: 57.5, fin: 59 }, { 2039: 15000, 2040: 36000 });
   for (const tranche of agee.tranches) {
     const servie = pension(tranche, "fonction_publique_etat");
-    if (tranche.debut.rang >= fevrier2041) {
+    if (tranche.debut.rang >= fevrier2040) {
       assert.deepEqual([servie.statut, servie.motif, servie.reduction],
         [leCumul.LIBRE, "limite_d_age", 0]);
     } else {
-      assert.ok(tranche.fin.rang <= fevrier2041);
+      assert.ok(tranche.fin.rang <= fevrier2040);
       assert.ok([leCumul.REDUITE, leCumul.PLAFONNEE].includes(servie.statut), servie.statut);
     }
   }

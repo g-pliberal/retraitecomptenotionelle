@@ -39,11 +39,11 @@ RENVOIS_SANS_TEXTE = 230
 #: Les copies d'avant réforme encore dans le dépôt.
 COPIES_D_AVANT_REFORME = ()
 #: Les versions que le moteur lit, sans leurs deux preuves ni ce qui manque.
-VERSIONS_SANS_PREUVES = 232
+VERSIONS_SANS_PREUVES = 229
 #: Parmi les versions ``lue`` que le moteur lit, celles dont un texte au
 #: moins n'a ni date de lecture ni citation : la première preuve y est une
 #: déclaration que rien ne trace.
-VERSIONS_LUES_SANS_TRACE = 150
+VERSIONS_LUES_SANS_TRACE = 148
 #: Les constantes du moteur qui sont du droit à migrer, datées ou non, et
 #: celles d'entre elles dont la fiche reste à désigner.
 CONSTANTES_A_MIGRER = 166

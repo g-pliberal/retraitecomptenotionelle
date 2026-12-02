@@ -1,0 +1,52 @@
+# Les durées de services qui ouvrent la pension militaire, VERSION PAR VERSION
+# ---------------------------------------------------------------------------
+# Les tables de la fiche `ouverture_pension_militaire` (note de décision 0009) :
+# la durée de services effectifs qui fait liquider la pension militaire dès la
+# radiation (L. 24, II, 1° et 2°, du code des pensions civiles et militaires),
+# telle que chaque décret l'écrit pendant la montée de la loi du 9 novembre
+# 2010, SANS FUSION. La loi (article 36) porte ces durées de quinze à
+# dix-sept ans pour le non-officier et de vingt-cinq à vingt-sept ans pour
+# l'officier ; son article 35, II, renvoie la transition à un décret : le
+# décret n° 2011-754, article 9, quatre mois par année, pour les pensions
+# liquidées à compter du 1er juillet 2011 (article 12) ; puis, à compter du
+# 1er janvier 2012, le décret n° 2011-2103, article 6, publié le 31 décembre
+# 2011, qui abroge le premier (article 8, II).
+#
+# La clé n'est pas la génération : c'est l'année où le militaire atteint
+# l'ancienne durée, quinze ou vingt-cinq ans (« année au cours de laquelle est
+# atteinte la durée de services de quinze ans applicable antérieurement »).
+# `annee_atteinte` ouvre la ligne, `annee_atteinte_fin` est la première année
+# qu'elle ne vise plus (`2100` : sans fin) ; `2011.5` pour le 1er juillet 2011.
+# `annees` est la durée exigée en années, les mois en douzièmes arrondis au
+# centième. Avant la loi de 2010, la durée est un paramètre de la version
+# (quinze et vingt-cinq ans), sans table. Lues dans l'index JORF du dépôt le
+# 24 novembre 2026 ; à écrire par un récupérateur à l'intégration.
+# `fiabilite` vaut `haute` : la valeur est recopiée du texte, sans contrôle
+# automatique ; elle passera à `certifiee` quand un récupérateur l'écrira.
+entree_en_vigueur,article,categorie,annee_atteinte,annee_atteinte_fin,annees,fiabilite
+2011-07-01,D2011-754-9,non_officier,1900,2011.5,15.00,haute
+2011-07-01,D2011-754-9,non_officier,2011.5,2012,15.33,haute
+2011-07-01,D2011-754-9,non_officier,2012,2013,15.67,haute
+2011-07-01,D2011-754-9,non_officier,2013,2014,16.00,haute
+2011-07-01,D2011-754-9,non_officier,2014,2015,16.33,haute
+2011-07-01,D2011-754-9,non_officier,2015,2016,16.67,haute
+2011-07-01,D2011-754-9,non_officier,2016,2100,17.00,haute
+2011-07-01,D2011-754-9,officier,1900,2011.5,25.00,haute
+2011-07-01,D2011-754-9,officier,2011.5,2012,25.33,haute
+2011-07-01,D2011-754-9,officier,2012,2013,25.67,haute
+2011-07-01,D2011-754-9,officier,2013,2014,26.00,haute
+2011-07-01,D2011-754-9,officier,2014,2015,26.33,haute
+2011-07-01,D2011-754-9,officier,2015,2016,26.67,haute
+2011-07-01,D2011-754-9,officier,2016,2100,27.00,haute
+2012-01-01,D2011-2103-6,non_officier,1900,2011.5,15.00,haute
+2012-01-01,D2011-2103-6,non_officier,2011.5,2012,15.33,haute
+2012-01-01,D2011-2103-6,non_officier,2012,2013,15.75,haute
+2012-01-01,D2011-2103-6,non_officier,2013,2014,16.17,haute
+2012-01-01,D2011-2103-6,non_officier,2014,2015,16.58,haute
+2012-01-01,D2011-2103-6,non_officier,2015,2100,17.00,haute
+2012-01-01,D2011-2103-6,officier,1900,2011.5,25.00,haute
+2012-01-01,D2011-2103-6,officier,2011.5,2012,25.33,haute
+2012-01-01,D2011-2103-6,officier,2012,2013,25.75,haute
+2012-01-01,D2011-2103-6,officier,2013,2014,26.17,haute
+2012-01-01,D2011-2103-6,officier,2014,2015,26.58,haute
+2012-01-01,D2011-2103-6,officier,2015,2100,27.00,haute

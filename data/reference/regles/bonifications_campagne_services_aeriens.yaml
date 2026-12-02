@@ -1,0 +1,642 @@
+schema_version: 1
+id: bonifications_campagne_services_aeriens
+intitule: >-
+  Bénéfices de campagne et bonification pour services aériens ou sous-marins commandés
+  (L. 12, c et d, du code des pensions civiles et militaires ; article 11, II, de la loi
+  du 20 septembre 1948) : la durée fictive que l'état des services totalise, ajoutée
+  aux services liquidés, et qui seule peut porter le pourcentage de 75 à 80 % ; dans la
+  durée d'assurance depuis 2004 ; à la seule pension qui rémunère quinze ans de services
+  effectifs, ou au radié pour invalidité, depuis le 11 novembre 2010.
+domaine: duree
+regimes:
+- fonction_publique_etat
+etape: compter_les_durees
+face: droit
+etat: manquante
+lit:
+- les trimestres de bénéfices de campagne et de bonification pour services aériens ou
+  sous-marins que l'état des services du militaire totalise, déclarés à la saisie (à
+  créer à l'intégration)
+- les années servies dans les statuts militaire et militaire_officier, pour la borne de
+  R. 21, et les services effectifs de la pension, pour la condition de quinze ans
+- liquidation.date_effet
+ecrit:
+- les trimestres de bonification, aux services liquidés de la fonction publique de
+  l'État, au-delà du pourcentage maximum jusqu'à 80 %, et, depuis 2004, à la durée
+  d'assurance de la décote et de la surcote
+dates_qui_decident:
+- liquidation.date_effet
+# Les deux bonifications se comptent au jour, période par période, selon le lieu, la
+# nature et la date du service (R. 14 à R. 19, R. 20, D. 12), et chacune est arrêtée par
+# l'administration qui instruit la pension (R. 19 : « par voie de décisions du ministre
+# intéressé et du ministre des finances »). Aucune carrière résumée ne les porte : le
+# modèle ne peut que lire leur total, tel que l'état des services le donne. Les
+# paramètres disent ce que le moteur en fera : `existe` ; `nature` ; `statuts`, ceux à
+# qui la saisie les demande ; `au_dela_du_maximum`, si elles portent le pourcentage
+# au-delà du maximum des services, jusqu'au maximum bonifié du régime (quarante
+# annuités, puis 75 % plus cinq points) ; `duree_d_assurance`, si elles entrent dans la
+# durée d'assurance de L. 14, I ; `services_effectifs_exiges_annees`, la durée de
+# services effectifs que la pension doit rémunérer pour qu'elles comptent, et
+# `sans_condition_pour_invalidite` ; `plafond_en_services`, le multiple de la durée du
+# service au-delà duquel la bonification ne va jamais (R. 21), que le moteur opposera au
+# total déclaré ; `fiabilite`.
+versions:
+- id: avant_le_code_de_1948
+  statut: supposee
+  hypothese: >-
+    la loi du 14 avril 1924, qui régit les droits ouverts avant la promulgation du code
+    de 1948 (loi n° 48-1450, article 64), n'est pas dans le dépôt ; on lui prête la règle
+    de 1948, les bénéfices de campagne et les bonifications de services aériens ajoutés
+    aux services du militaire, jusqu'à quarante annuités. Leur existence est sûre : le
+    décret du 1er novembre 1928 en règle l'attribution en son article 10, que les décrets
+    du 10 mars 1936 et du 15 février 1938 modifient, et l'ordonnance n° 45-2613 du
+    2 novembre 1945 annule le décret du 18 décembre 1940 « relatif aux bénéfices de
+    campagne de guerre » ; l'index du Journal officiel n'en garde que les notices
+  fiabilite: estimee
+  textes:
+  - id: JORFTEXT000000483422
+    publie_le: 1936-03-12
+    reference: >-
+      décret du 10 mars 1936 modifiant le décret du 1er novembre 1928, « ART. 10
+      (ATTRIBUTION DES BENEFICES DE CAMPAGNE) » : l'index du Journal officiel n'en
+      garde que la notice
+  - id: JORFTEXT000000522265
+    publie_le: 1945-11-03
+    reference: >-
+      ordonnance n° 45-2613 du 2 novembre 1945, « annulation du décret du 18 décembre
+      1940 relatif aux bénéfices de campagne de guerre » : la notice seule
+  nee_de: JORFTEXT000000483422
+  bornes:
+    liquidation.date_effet: [null, 1948-09-21]
+  contenu:
+    droit: la règle du code de 1948, qui lui est prêtée
+    parametres:
+      existe: true
+      nature: bonification
+      statuts: [militaire, militaire_officier]
+      au_dela_du_maximum: true
+      duree_d_assurance: false
+      services_effectifs_exiges_annees: null
+      sans_condition_pour_invalidite: null
+      plafond_en_services: null
+      fiabilite: estimee
+  exemples: aucun trouvé
+- id: loi_du_20_septembre_1948
+  statut: lue
+  textes:
+  - id: JORFTEXT000000684723
+    article: 11, II
+    en_vigueur: 1948-09-21
+    citation: >-
+      « Sont également prises en compte les bonifications ci-après : [...] 2° Les
+      bénéfices de campagne supputés dans les conditions précisées à l'article suivant
+      qui s'ajoutent éventuellement aux services militaires. [...] 3° Les bonifications
+      spéciales prévues à l'article 13 de la présente loi qui s'ajoutent aux services
+      aériens exécutés par les fonctionnaires civils ou, en dehors d'opérations de
+      guerre, par les militaires. »
+    lu_le: 2026-11-24
+  - id: JORFTEXT000000684723
+    article: 16, I à IV
+    en_vigueur: 1948-09-21
+    citation: >-
+      « Dans la liquidation d'une pension d'ancienneté ou proportionnelle sont comptés :
+      a) Pour leur durée effective : [...] 3° Les bonifications prévues à l'article 11,
+      paragraphe II » ; « Le maximum des annuités liquidables dans la pension
+      d'ancienneté civile ou militaire est fixé à trente-sept annuités et demi. Il peut
+      être porté à quarante annuités : [...] b) Pour la pension militaire, du chef des
+      bonifications pour services hors d'Europe ou pour services aériens, [...] et des
+      bénéfices de campagne quels qu'ils soient » ; « Le maximum des annuités
+      liquidables dans la pension proportionnelle civile ou militaire est fixé à
+      vingt-cinq annuités. [...] b) Pour la pension militaire ; A quarante annuités du
+      chef des avantages visés au paragraphe III, b, ci-dessus. »
+    lu_le: 2026-11-24
+  - id: JORFTEXT000000684723
+    article: 64
+    en_vigueur: 1948-09-21
+    citation: >-
+      « Les dispositions de la présente loi [...] ne sont applicables qu'aux
+      fonctionnaires ou militaires ainsi qu'à leurs ayants cause dont les droits à
+      pension se sont ouverts postérieurement à la date de sa promulgation. »
+    lu_le: 2026-11-24
+  nee_de: JORFTEXT000000684723
+  bornes:
+    liquidation.date_effet: [1948-09-21, 1964-12-01]
+  contenu:
+    droit: >-
+      les bénéfices de campagne et les bonifications de services aériens s'ajoutent aux
+      services militaires, comptés pour leur durée effective, même là où les services
+      ne comptent que pour cinq sixièmes ; ils portent le maximum de trente-sept
+      annuités et demie (pension d'ancienneté) ou de vingt-cinq (pension
+      proportionnelle) à quarante. Le fonctionnaire civil ne garde que les bénéfices de
+      campagne de guerre de l'ancien combattant, et son maximum ne monte qu'avec la
+      campagne double (art. 11, II, 2°, et 16, III, a)
+    conditions: >-
+      aux droits ouverts après la promulgation du 20 septembre 1948 (art. 64), que la
+      date d'effet de la pension approche ; les articles 12 à 15, qui disent les taux
+      de la campagne et le barème des services aériens, ne sont pas transcrits
+    parametres:
+      existe: true
+      nature: bonification
+      statuts: [militaire, militaire_officier]
+      au_dela_du_maximum: true
+      duree_d_assurance: false
+      services_effectifs_exiges_annees: null
+      sans_condition_pour_invalidite: null
+      plafond_en_services: null
+      fiabilite: moyenne
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans la loi n° 48-1450 transcrite du fac-similé du Journal
+    officiel (data/reference/textes/apportes/), qui ne chiffre aucun cas
+- id: code_de_1964
+  statut: lue
+  textes:
+  - id: JORFTEXT000000875638
+    publie_le: 1964-12-30
+    reference: >-
+      loi n° 64-1339 du 26 décembre 1964 portant réforme du code des pensions civiles et
+      militaires de retraite, dont l'index du Journal officiel ne garde que la notice ;
+      l'index LEGI date du 1er décembre 1964 les articles du code qu'elle annexe
+  - id: LEGIARTI000006362703
+    article: L. 14
+    en_vigueur: 1964-12-01
+    citation: >-
+      « Le maximum des annuités liquidables dans la pension civile ou militaire est fixé
+      à trente-sept annuités et demie. Il peut être porté à quarante annuités du chef des
+      bonifications prévues à l'article L. 12. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006362701
+    article: L. 13
+    en_vigueur: 1964-12-01
+    citation: >-
+      « La durée des services et bonifications admissibles en liquidation s'exprime en
+      annuités liquidables. Chaque annuité liquidable est rémunérée à raison de 2 % des
+      émoluments de base »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006362904
+    article: R. 14
+    en_vigueur: 1964-12-01
+    citation: >-
+      « Les bénéfices de campagne prévus à l'article L. 12, c, attribués en sus de la
+      durée effective des services militaires sont décomptés selon les règles ci-après :
+      A. - Double en sus de la durée effective pour le service accompli en opérations
+      de guerre [...] B. - Totalité en sus de la durée effective [...] C. - Totalité en
+      sus ou moitié en sus de la durée effective, selon le degré d'insalubrité ou les
+      conditions d'insécurité du territoire [...] D. - Moitié en sus de la durée
+      effective [...] E. - Moitié de la durée effective, et à titre de bonification
+      seulement, la navigation accomplie, en temps de guerre, à bord des bâtiments
+      ordinaires du commerce. Les bonifications ainsi acquises ne pourront jamais entrer
+      pour plus d'un tiers dans l'évaluation totale des services admis en liquidation. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006362908
+    article: R. 18
+    en_vigueur: 1964-12-01
+    citation: >-
+      « Les bénéfices de campagne sont calculés sur la durée des services qu'ils
+      rémunèrent. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006362911
+    article: R. 19
+    en_vigueur: 1964-12-01
+    citation: >-
+      « La nature et la durée des bénéfices de campagne attribués en conformité des
+      dispositions du présent chapitre sont fixées par voie de décisions du ministre
+      intéressé et du ministre des finances »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006362914
+    article: R. 21
+    en_vigueur: 1964-12-01
+    citation: >-
+      « Quand les services effectifs sont de nature à donner à la fois des droits à
+      plusieurs des bonifications prévues aux articles R. 14 et R. 20, les bonifications
+      ainsi allouées s'additionnent sans que la période supplémentaire fictive accordée
+      comme bonification puisse jamais dépasser le double de la durée effective du
+      service auquel elle se rapporte. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006362548
+    article: D. 12
+    en_vigueur: 1979-01-30
+    citation: >-
+      « Les bonifications prévues par l'article R. 20 sont allouées pour les services
+      aériens exécutés par les personnels militaires, dans les conditions déterminées
+      audit article, en dehors des opérations de guerre, c'est-à-dire en toutes
+      situations ne comportant pas le bénéfice de la campagne double »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006362912
+    article: R. 20
+    en_vigueur: 1982-04-02
+    citation: >-
+      « La durée des services aériens, sous-marins ou subaquatiques est affectée de
+      coefficients variables selon leur nature. Les produits ainsi obtenus représentent
+      un nombre de journées de bonifications. Les bonifications pour services aériens,
+      sous-marins ou subaquatiques sont comptées dans la liquidation de la pension dans
+      la limite de deux ans par année civile de service ouvrant droit à bonification. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006362695
+    article: L. 12
+    en_vigueur: 1982-07-14
+    citation: >-
+      « c) Bénéfices de campagne, notamment en temps de guerre et pour services à la mer
+      et outre-mer. [...] ; d) Bonification pour l'exécution d'un service aérien ou
+      sous-marin commandé. Le décompte des coefficients applicables aux heures de vol ou
+      à la durée des services sous-marins est effectué conformément aux dispositions en
+      vigueur au moment où s'est ouvert le droit à ces bonifications »
+    lu_le: 2026-11-24
+  nee_de: JORFTEXT000000875638
+  bornes:
+    liquidation.date_effet: [1964-12-01, 2004-01-01]
+  contenu:
+    droit: >-
+      les bénéfices de campagne (L. 12, c) et la bonification pour l'exécution d'un
+      service aérien ou sous-marin commandé (L. 12, d) s'ajoutent aux services ; « Il
+      peut être porté à quarante annuités du chef des bonifications prévues à l'article
+      L. 12 » (L. 14), soit 80 % à 2 % l'annuité (L. 13). La campagne compte double,
+      simple ou demie en sus du service (R. 14 à R. 17), la navigation de guerre au
+      commerce une moitié, jamais plus d'un tiers des services liquidés (R. 14, E) ; les
+      heures de vol et de plongée, affectées de coefficients, font des journées de
+      bonification, deux ans au plus par année civile (R. 20, II) ; ensemble, jamais
+      plus du double du service qu'elles rémunèrent (R. 21). Aucune décote : la durée
+      d'assurance n'existe pas encore
+    conditions: aucune durée de services, hors celle qui ouvre la pension
+    parametres:
+      existe: true
+      nature: bonification
+      statuts: [militaire, militaire_officier]
+      au_dela_du_maximum: true
+      duree_d_assurance: false
+      services_effectifs_exiges_annees: null
+      sans_condition_pour_invalidite: null
+      plafond_en_services: 2
+      fiabilite: moyenne
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : l'index du Journal officiel et l'index LEGI, qui ne chiffrent
+    aucun cas ; les barèmes du Service des pensions ne sont pas dans le dépôt
+- id: loi_du_21_aout_2003
+  statut: lue
+  textes:
+  - id: LEGIARTI000006362696
+    article: L. 12
+    en_vigueur: 2004-01-01
+    citation: >-
+      « c) Bénéfices de campagne dans le cas de services militaires, notamment pour
+      services à la mer et outre-mer ; d) Bonification pour l'exécution d'un service
+      aérien ou sous-marin commandé. [...] Le pourcentage maximum fixé à l'article L 13
+      peut-être augmenté de cinq points du chef des bonifications prévues au présent
+      article. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006362702
+    article: L. 13
+    en_vigueur: 2004-01-01
+    citation: >-
+      « I.-La durée des services et bonifications admissibles en liquidation s'exprime en
+      trimestres. [...] Ce pourcentage maximum est fixé à 75 % du traitement ou de la
+      solde mentionné à l'article L. 15. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006362704
+    article: L. 14
+    en_vigueur: 2004-01-01
+    citation: >-
+      « I. - La durée d'assurance totalise la durée des services et bonifications
+      admissibles en liquidation prévue à l'article L. 13, augmentée, le cas échéant, de
+      la durée d'assurance et des périodes reconnues équivalentes validées dans un ou
+      plusieurs autres régimes de retraite de base obligatoires. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006362549
+    article: D. 12
+    en_vigueur: 2004-01-01
+    citation: >-
+      « Les bonifications prévues par l'article R. 20 sont allouées pour les services
+      aériens ou sous-marins exécutés par les personnels militaires »
+    lu_le: 2026-11-24
+  - id: JORFARTI000001644270
+    article: 48, I, 2° et 5°
+    publie_le: 2003-08-22
+    citation: >-
+      « c) Bénéfices de campagne dans le cas de services militaires, notamment pour
+      services à la mer et outre-mer ; » ; « 5° Il est complété par un alinéa ainsi
+      rédigé : « Le pourcentage maximum fixé à l'article L. 13 peut-être augmenté de cinq
+      points du chef des bonifications prévues au présent article. » »
+    lu_le: 2026-11-24
+  - id: JORFARTI000001145696
+    article: 80
+    publie_le: 2003-08-22
+    citation: >-
+      « Sauf disposition spéciale contraire, les dispositions du présent titre entrent en
+      vigueur le 1er janvier 2004. »
+    lu_le: 2026-11-24
+  nee_de: JORFARTI000001644270
+  bornes:
+    liquidation.date_effet: [2004-01-01, 2010-11-11]
+  contenu:
+    droit: >-
+      les mêmes bonifications, en trimestres ; le maximum de 75 % « peut-être augmenté de
+      cinq points du chef des bonifications » (L. 12), et elles entrent dans la durée
+      d'assurance, qui « totalise la durée des services et bonifications admissibles en
+      liquidation » (L. 14, I) : moins de décote, à compter de 2006, et plus tôt la
+      surcote. Les bénéfices de campagne ne vont plus qu'aux « services militaires ».
+      Les règles de décompte de R. 14 à R. 21 demeurent
+    conditions: aucune durée de services, hors celle qui ouvre la pension
+    parametres:
+      existe: true
+      nature: bonification
+      statuts: [militaire, militaire_officier]
+      au_dela_du_maximum: true
+      duree_d_assurance: true
+      services_effectifs_exiges_annees: null
+      sans_condition_pour_invalidite: null
+      plafond_en_services: 2
+      fiabilite: haute
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : la page « Le calcul de la pension » des militaires du service
+    des retraites de l'État, dont le seul exemple (Jacques B., sergent) porte « 7 ans 5
+    mois » de bonifications sans dire lesquelles, et la brochure du ministère des
+    armées de juillet 2025, qui n'en chiffre aucun
+- id: loi_du_9_novembre_2010
+  statut: lue
+  textes:
+  - id: JORFARTI000023022209
+    article: 53, IV
+    publie_le: 2010-11-10
+    citation: >-
+      « IV. ― L'article L. 12 du même code est complété par un alinéa ainsi rédigé :
+      « Les bonifications prévues aux a, c et d du présent article sont prises en compte
+      dès lors que la pension rémunère au moins quinze années de services effectifs.
+      Elles sont prises en compte sans condition de durée pour les fonctionnaires et les
+      militaires radiés des cadres pour invalidité. » » ; le VI de l'article ne date que
+      ses I et III (« applicables aux fonctionnaires radiés des cadres à compter du 1er
+      janvier 2011 ») : le IV vaut dès le lendemain de la publication
+    lu_le: 2026-11-24
+  - id: JORFARTI000023022348
+    article: 118
+    publie_le: 2010-11-10
+    citation: >-
+      « II. ― Les articles 18 à 40, 79, 83 et 84 sont applicables aux pensions prenant
+      effet à compter du 1er juillet 2011. » ; l'article 53 n'y est pas
+    lu_le: 2026-11-24
+  - {id: LEGIARTI000023096747, article: L. 12, en_vigueur: 2011-07-01, lu_le: 2026-11-24}
+  - {id: LEGIARTI000030949157, article: L. 12, en_vigueur: 2015-07-30, lu_le: 2026-11-24}
+  - {id: LEGIARTI000037200561, article: L. 12, en_vigueur: 2018-07-15, lu_le: 2026-11-24}
+  - {id: LEGIARTI000047926152, article: L. 12, en_vigueur: 2023-08-03, lu_le: 2026-11-24}
+  nee_de: JORFARTI000023022209
+  bornes:
+    liquidation.date_effet: [2010-11-11, 2023-09-01]
+  contenu:
+    droit: les mêmes bonifications, sous le même pourcentage de 80 %
+    conditions: >-
+      « prises en compte dès lors que la pension rémunère au moins quinze années de
+      services effectifs », et « sans condition de durée » pour le militaire radié des
+      cadres pour invalidité. Jusqu'en 2014, toute pension militaire hors invalidité
+      rémunère déjà quinze ans de services (L. 6) : la condition ne mord que sur la
+      pension de deux à quinze ans du militaire engagé depuis le 1er janvier 2014
+      (fiche ouverture_pension_militaire), et sur la pension du fonctionnaire civil
+      radié depuis le 1er janvier 2011 avec moins de quinze ans
+    parametres:
+      existe: true
+      nature: bonification
+      statuts: [militaire, militaire_officier]
+      au_dela_du_maximum: true
+      duree_d_assurance: true
+      services_effectifs_exiges_annees: 15
+      sans_condition_pour_invalidite: true
+      plafond_en_services: 2
+      fiabilite: haute
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, aux deux mêmes sources que la version de 2003, qui décrivent les
+    taux sans chiffrer de pension : « double (3 jours retenus dans la liquidation pour 1
+    jour de service effectif) », « simple (2 jours [...]) », « demi (1,5 jours [...]) »,
+    et « le taux de pension porté au maximum à 80% du fait des bonifications » (brochure
+    du ministère des armées, juillet 2025)
+- id: loi_du_14_avril_2023
+  statut: lue
+  textes:
+  - id: JORFARTI000047445097
+    article: 10, III, 1°, b, et XXX, B
+    publie_le: 2023-04-15
+    citation: >-
+      « A l'avant-dernier alinéa, le mot : « au » est remplacé par les mots : « aux a à i
+      du » » ; « Les autres dispositions du présent article, à l'exception des VII et IX,
+      s'appliquent aux pensions prenant effet à compter du 1er septembre 2023. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000047452833
+    article: L. 12
+    en_vigueur: 2023-09-01
+    citation: >-
+      « Le pourcentage maximum fixé à l'article L 13 peut-être augmenté de cinq points du
+      chef des bonifications prévues aux a à i du présent article. Les bonifications
+      prévues aux a, c et d du présent article sont prises en compte dès lors que la
+      pension rémunère au moins quinze années de services effectifs. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000053280361
+    article: L. 12
+    en_vigueur: 2025-12-31
+    citation: >-
+      « Conformément au V de l'article 104 de la ladite loi, ces dispositions
+      s'appliquent aux pensions prenant effet à compter du 1er septembre 2026. » ; seul
+      s'ajoute le b ter, la bonification d'un trimestre par enfant né depuis 2004 ; le c,
+      le d et les deux derniers alinéas, mot pour mot
+    lu_le: 2026-11-24
+  - id: LEGIARTI000047452824
+    article: L. 13
+    en_vigueur: 2023-09-01
+    citation: >-
+      « Ce pourcentage maximum est fixé à 75 % du traitement ou de la solde mentionné à
+      l'article L. 15. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000053280906
+    article: L. 13
+    en_vigueur: 2025-12-31
+    citation: >-
+      « Ce pourcentage maximum est fixé à 75 % du traitement ou de la solde mentionné à
+      l'article L. 15. » ; seul change le renvoi de la durée requise, « à l'article L.
+      161-17-3 » et non plus à son 6°
+    lu_le: 2026-11-24
+  nee_de: JORFARTI000047445097
+  bornes:
+    liquidation.date_effet: [2023-09-01, null]
+  contenu:
+    droit: >-
+      les mêmes bonifications ; les cinq points s'ajoutent « du chef des bonifications
+      prévues aux a à i », et non des bonifications des emplois classés, que la même
+      loi cumule avec le cinquième dans la limite de vingt trimestres : le c et le d n'y
+      entrent pas
+    conditions: la condition de quinze ans, et l'invalidité qui en dispense, inchangées
+    parametres:
+      existe: true
+      nature: bonification
+      statuts: [militaire, militaire_officier]
+      au_dela_du_maximum: true
+      duree_d_assurance: true
+      services_effectifs_exiges_annees: 15
+      sans_condition_pour_invalidite: true
+      plafond_en_services: 2
+      fiabilite: haute
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : la page « Le calcul de la pension » des militaires du service
+    des retraites de l'État, et la brochure du ministère des armées de juillet 2025
+approximations:
+- version: [avant_le_code_de_1948, loi_du_20_septembre_1948, code_de_1964,
+            loi_du_21_aout_2003, loi_du_9_novembre_2010, loi_du_14_avril_2023]
+  ecart: >-
+    la règle manque : la saisie ne demande ni les bénéfices de campagne ni les services
+    aériens ou sous-marins, et le moteur n'en sert aucun, quand le jaune budgétaire du
+    projet de loi de finances pour 2027 (tableau 50, flux de 2025) en compte à 79,4 % des
+    militaires liquidants pour la campagne, 12,8 trimestres en moyenne, et à 57,6 % pour
+    les services aériens ou sous-marins, 12,2 trimestres ; 17,2 trimestres en moyenne
+    sur tous les départs
+  effet: >-
+    l'adjudant né en janvier 1972, engagé à vingt ans et radié à sa limite d'âge de
+    cinquante-deux ans, pension au 1er février 2024 : 37 946,69 € × 75 % × 148/156 =
+    27 000,53 € par an pour le moteur ; avec douze trimestres de campagne, 160/156, soit
+    76,92 % sous le plafond de 80 % : 29 189,76 €, 2 189,23 € de plus (+8,1 %) ; avec les
+    17,2 trimestres moyens, 79,42 % : 30 138,43 € (+11,6 %). Le sous-officier né en
+    janvier 1958, engagé à vingt ans et parti à cinquante ans en 2008 : 27 067,63 € × 75 %
+    × 140/150 = 18 947,34 € ; avec douze trimestres, 76 % : 20 571,40 € (+8,6 %). Le jaune
+    chiffre le gain moyen à 107 € par mois pour la campagne, 78 € pour les services
+    aériens ou sous-marins
+- version: [loi_du_20_septembre_1948, code_de_1964, loi_du_21_aout_2003,
+            loi_du_9_novembre_2010, loi_du_14_avril_2023]
+  ecart: >-
+    le fonctionnaire civil de l'État ne déclarera pas les siens : les bénéfices de
+    campagne de son service militaire (la campagne double des appelés exposés à des
+    situations de combat en Algérie, au Maroc et en Tunisie de 1952 à 1962, décret n°
+    2010-890, pour les pensions liquidées depuis le 19 octobre 1999), et les services
+    aériens des personnels civils (R. 20, I, B)
+  effet: >-
+    non mesuré ; le jaune en compte à 0,9 % des civils de l'État partis en 2025 pour la
+    campagne, 3,5 trimestres, et à 0,4 % pour les services aériens, 13,6 trimestres
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-11-24
+  lectures_divergentes:
+  - >-
+    L'index LEGI ouvre le 1er juillet 2011 la rédaction de L. 12 qui porte la condition
+    de quinze ans, avec la bonification du cinquième de l'article 38 que l'article 118,
+    II, date de ce jour ; l'article 53 de la loi n° 2010-1330, qui écrit la condition, ne
+    date pas son IV, ni l'article 118 : la fiche la fait courir du 11 novembre 2010,
+    lendemain de la publication. Sans effet sur le modèle : de ce jour au 1er juillet
+    2011, toute pension de l'État hors invalidité rémunère quinze ans de services (L. 4
+    jusqu'au 1er janvier 2011, L. 6 pour le militaire jusqu'en 2014).
+  a_relire:
+  - >-
+    Lire L. 12 dans sa rédaction du 1er décembre 1964 : l'index LEGI ne le garde que
+    depuis le 14 juillet 1982, et R. 20 que depuis le 2 avril 1982 ; R. 14 et R. 21, du
+    1er décembre 1964, appliquent déjà le c et le d.
+  - >-
+    Lire les articles 12 à 15 de la loi du 20 septembre 1948, que la transcription du
+    dépôt laisse de côté : les taux de la campagne et le barème des services aériens, et
+    s'ils bornent la bonification comme R. 21.
+  - >-
+    Lire la loi du 14 avril 1924 et le décret du 1er novembre 1928, article 10, pour la
+    version supposée d'avant 1948.
+  - >-
+    Savoir si l'état des services que la caisse remet au militaire totalise les deux
+    bonifications en jours, mois et années, telles que la saisie les demandera, et après
+    les bornes de R. 14, E, R. 20, II, et R. 21.
+  lectures:
+  - type: legifrance
+    reference: >-
+      L. 12 CPCMR, ses huit rédactions de l'index LEGI (LEGIARTI000006362695 à
+      LEGIARTI000053280361), et leur différence mot à mot ; L. 13 et L. 14 de 1964 à 2025 ;
+      R. 14 à R. 21 et D. 12, toutes leurs rédactions ; lus dans l'index LEGI du 23
+      novembre 2026
+    date: 2026-11-23
+  - type: jorf
+    reference: >-
+      loi n° 2003-775 du 21 août 2003, articles 48 et 80 (JORFARTI000001644270,
+      JORFARTI000001145696) ; loi n° 2010-1330 du 9 novembre 2010, articles 53 et 118
+      (JORFARTI000023022209, JORFARTI000023022348) ; loi n° 2023-270 du 14 avril 2023,
+      article 10, III et XXX (JORFARTI000047445097) ; décret n° 2010-890 du 29 juillet
+      2010, articles 1er et 3 (JORFARTI000022594044, JORFARTI000022594047) ; décret n°
+      2011-1429 du 3 novembre 2011, notice (JORFTEXT000024752716)
+    date: 2026-11-23
+  - type: autre
+    reference: >-
+      loi n° 48-1450 du 20 septembre 1948, articles 11, 16 et 64, transcrits du
+      fac-similé du Journal officiel (data/reference/textes/apportes/)
+    url: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000684723
+    date: 1948-09-21
+  - type: autre
+    reference: >-
+      Service des retraites de l'État, « Le calcul de la pension » des militaires : les
+      quatre taux de la campagne, « pris en compte au regard de l'état général des
+      services », la borne du double, les vols « en qualité de passager » exclus ;
+      aucun exemple qui les chiffre
+    url: https://retraitesdeletat.gouv.fr/actif/les-specificites-des-militaires/le-calcul-de-la-pension
+    date: 2026-11-24
+  - type: autre
+    reference: >-
+      Ministère des armées, secrétariat général pour l'administration, « La pension de
+      retraite des militaires », juillet 2025 : les trois taux de la campagne en jours
+      retenus pour un jour de service, le taux « porté au maximum à 80% du fait des
+      bonifications », la décote qui compte « les services effectifs et [...] les
+      bonifications »
+    url: >-
+      https://prod-site-internet-minarm-admin.cloud.defense.gouv.fr/sites/default/files/sga/La%20pension%20de%20retraite%20des%20militaires.pdf
+    date: 2025-07-01
+  - type: autre
+    reference: >-
+      Rapport sur les pensions de retraite de la fonction publique, annexe au projet de
+      loi de finances pour 2027, tableau 50 (legislation/bonifications_jaune.csv), lu
+      par l'action 159 le 13 octobre 2026
+    date: 2026-10-13
+textes_sans_effet:
+- id: LEGIARTI000006362913
+  article: R. 20
+  en_vigueur: 2002-04-14
+  motif: >-
+    la rédaction ne change que la liste des personnels civils (I, B) ; le II, le barème
+    et la limite de deux ans par année civile, mot pour mot
+- id: LEGIARTI000024758994
+  article: R. 14
+  en_vigueur: 2011-11-06
+  motif: >-
+    la rédaction retire au C, 1°, la condition « de père et de mère tous deux
+    Européens » et récrit les tirets des lettres ; les taux, mot pour mot ; le total
+    déclaré n'en dépend pas
+- id: LEGIARTI000048844775
+  article: L. 14
+  en_vigueur: 2023-12-31
+  motif: >-
+    la rédaction dit « aux majorations de durée d'assurance mentionnées à l'article L.
+    12 quater du présent code et à l'article 78 de la loi », là où celle d'avant ne
+    nommait que la majoration de l'article 78 ; la phrase que la fiche lit, « La durée
+    d'assurance totalise la durée des services et bonifications admissibles en
+    liquidation prévue à l'article L. 13 », mot pour mot depuis 2004
+code:
+  moteur: >-
+    la règle manque : la carrière ne porte pas ces bonifications. Elle entrera à
+    l'intégration : deux champs de saisie pour les statuts militaire et
+    militaire_officier, les trimestres de campagne et ceux de services aériens ou
+    sous-marins, tels que l'état des services les donne (moteur/js/saisie.js et
+    moteur/js/contexte.js, liste « un champ de saisie de plus » de moteur/CLAUDE.md) ; ajoutés aux bonifications du régime, au-delà du
+    maximum jusqu'au maximum bonifié, et à la durée d'assurance, si la version le dit ;
+    retirés quand la pension rémunère moins de quinze ans de services effectifs hors
+    invalidité ; bornés au double des services militaires. Sans déclaration, aucun
+    trimestre dans une simulation individuelle, et 17,2 trimestres aux cas types du
+    coût, la moyenne publiée des départs de 2025 (12,8 × 79,4 % + 12,2 × 57,6 %) :
+    décision du propriétaire du 24 novembre 2026, sur la préparation du 23 novembre,
+    que la présomption nommera au vocabulaire à l'intégration
+  javascript: >-
+    moteur/js/droit/compter.js : trimestresDesEmplois ; moteur/js/droit/liquider.js :
+    liquiderChaqueRegime
+  parametres: >-
+    contenu.parametres de chaque version : existe, nature, statuts, au_dela_du_maximum,
+    duree_d_assurance, services_effectifs_exiges_annees, sans_condition_pour_invalidite,
+    plafond_en_services, fiabilite ; legislation/bonifications_jaune.csv : proportion,
+    gain_trimestres
+  tests: [tests/test_bonifications_emplois.py]
+historique:
+- >-
+  2026-11-24 — née hors de main, pour l'intégration des pensions des militaires : la
+  fiche bonification_cinquieme_militaires déclarait l'omission sans la mesurer, et la
+  préparation du 23 novembre 2026 l'a chiffrée par le jaune budgétaire.
+effet: >-
+  Le militaire liquidant de 2025 porte en moyenne 17,2 trimestres de ces bonifications,
+  que le modèle omet : pour l'adjudant né en 1972 et radié à cinquante-deux ans, 8,3
+  points de taux en plus sous le plafond de 80 %, soit +11,6 % de pension ; 79,4 % des
+  militaires partis en 2025 ont des bénéfices de campagne, 57,6 % une bonification pour
+  services aériens ou sous-marins.

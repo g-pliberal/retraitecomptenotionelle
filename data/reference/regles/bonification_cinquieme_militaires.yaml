@@ -360,10 +360,13 @@ approximations:
     Les bénéfices de campagne et les bonifications pour services aériens ou sous-marins
     commandés (L. 12, c et d), qui portent avec le cinquième une part de la durée
     validée des militaires, ne sont pas servis : la saisie ne dit ni les campagnes ni
-    les services aériens, et 376 810 militaires étaient retraités en 2024.
+    les services aériens, et 376 810 militaires étaient retraités en 2024. Leur fiche,
+    bonifications_campagne_services_aeriens, les date et les mesure.
   effet: >-
-    non mesuré ; léger : la coupe du 14 octobre 2026 le déclare sans le faire
-    (action 138, classement du 9 octobre)
+    17,2 trimestres en moyenne par militaire parti en 2025 (jaune budgétaire du projet
+    de loi de finances pour 2027, tableau 50) ; +11,6 % de pension pour l'adjudant né en
+    1972, radié à cinquante-deux ans, qui en porterait autant (fiche
+    bonifications_campagne_services_aeriens)
 sources:
   lu_le: 2026-11-12
   prochaine_relecture: 2027-04-30

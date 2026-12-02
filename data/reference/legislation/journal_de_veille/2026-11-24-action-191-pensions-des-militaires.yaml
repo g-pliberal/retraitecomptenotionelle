@@ -1,0 +1,36 @@
+date: "2026-11-24"
+session: "action 191 : les pensions des militaires dans les versions de leurs fiches, hors de main"
+consulte: >-
+  L'index LEGI et l'index du Journal officiel du dépôt, à jour du 23 novembre
+  2026 : L. 6, L. 12, L. 13, L. 14, L. 24 et L. 25 du code des pensions civiles
+  et militaires depuis 1964, R. 14 à R. 21 et D. 12, L. 4139-16 du code de la
+  défense ; les lois n° 2003-775, 2005-270, 2010-1330, 2014-40, 2023-270 et
+  2025-1403, les décrets n° 2011-754, 2011-2103, 2010-890 et 2011-1429 ; la loi
+  n° 48-1450 transcrite dans le dépôt. Sur Légifrance, les tableaux de L.
+  4139-16 de 2008 et de 2026. Les pages du service des retraites de l'État sur
+  l'ouverture des droits et le calcul de la pension des militaires, et la
+  brochure du ministère des armées de juillet 2025.
+trouve: >-
+  Quatre fiches au format de la note 0009 : limite_age_militaires récrite (huit
+  versions, la table par grade de chaque rédaction), decote_des_militaires,
+  ouverture_pension_militaire et bonifications_campagne_services_aeriens nées,
+  avec cinq tables par version. Le décret n° 2011-2103 vaut depuis le 1er
+  janvier 2012. L'âge différé de L. 25 passe à cinquante-deux ans le 1er
+  juillet 2011 sans montée écrite pour les militaires ; le XXIV, G, de 2023 se
+  lit par génération chez la caisse, et la loi n° 2025-1403 l'écrit ainsi pour
+  les pensions qui prennent effet depuis le 1er septembre 2026. La condition de
+  quinze ans des bonifications de campagne et de services aériens court depuis
+  le 11 novembre 2010 (article 53, IV, de la loi n° 2010-1330, non daté), quand
+  l'index LEGI la date du 1er juillet 2011. L'adjudant a une limite de
+  cinquante-deux ans, non de cinquante-huit. Deux citations fausses du décret
+  n° 2011-2103 (« article 4 » pour l'article 6), dans
+  legislation/duree_services_militaires.csv et regimes/fonction_publique_etat.yaml.
+  Détail : docs/feuille_de_route/191/2026-11-24-pensions-des-militaires.md.
+reste: >-
+  Le tout attend son intégration, l'étape 7 de la note 0009 occupant les
+  fichiers communs : la saisie du grade et des bonifications, la lecture des
+  tables par le moteur, les témoins qui bougent (seize au scénario 1 par la
+  présomption de limite d'âge) et trois cliquets à abaisser. La pratique de la
+  caisse pour les nés de juillet 1961 à 1964 sous L. 25, que le moteur fait
+  monter par paliers, est à relire, et le choix au propriétaire. La fiche
+  militaires_duree_requise reste en prose.

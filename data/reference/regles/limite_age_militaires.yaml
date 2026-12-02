@@ -2,28 +2,46 @@ schema_version: 1
 id: limite_age_militaires
 intitule: >-
   Le militaire de carrière est rayé des cadres à la limite d'âge de son grade et de son
-  corps, de quarante-sept à soixante-sept ans, et le militaire sous contrat à sa limite
-  de durée de services ; la loi de 2010 les a relevées de deux ans. Il peut être maintenu
-  au-delà : trois ans au plus pour les besoins des forces depuis 2023, dix trimestres
+  corps, de quarante-sept à soixante-six ans depuis la loi de 2010, deux de moins avant
+  (L. 4139-16 du code de la défense) : quarante-sept ans pour le sergent et le
+  sergent-chef, cinquante-deux pour l'adjudant, cinquante-huit pour l'adjudant-chef et le
+  sous-officier de gendarmerie, cinquante-neuf pour le major et l'officier des armes,
+  cinquante-deux et cinquante-six pour l'officier de l'air, soixante-deux pour le
+  commissaire et le médecin, soixante-six pour l'ingénieur de l'armement ; le militaire
+  sous contrat l'est à sa limite de durée de services. Le relèvement de 2010 s'est fait
+  de 2011 à 2015, selon l'année où l'ancienne limite était atteinte. Il peut être maintenu
+  au-delà : trois ans au plus pour les besoins des forces depuis août 2023, dix trimestres
   pour l'officier sous contrat ou le commissionné à qui manque la durée du taux maximum,
-  jusqu'à l'âge maximal de la première section pour l'officier général — sans limite
-  d'âge pour celui qui a commandé en chef en temps de guerre —, et par périodes de deux
-  ans renouvelables pour les chefs et les musiciens des orchestres de la Garde
-  républicaine.
+  jusqu'à l'âge maximal de la première section pour l'officier général, et par périodes
+  de deux ans pour les chefs et les musiciens des orchestres de la Garde républicaine.
 domaine: age
 regimes: [fonction_publique_etat, pensions_civiles_1853]
 etape: preparer_la_chronologie
 face: droit
 etat: approchee
 lit:
-- le grade, le corps et le lien au service du militaire — de carrière ou sous contrat —,
-  que la saisie ne porte pas ; elle ne distingue que l'officier du non-officier
-- l'année où la limite d'avant 2011 est atteinte, pour la marche de 2011 à 2014
+- le corps et le grade du militaire à la radiation, que la saisie ne porte pas ; elle ne
+  distingue que l'officier du non-officier, et la fiche présume le corps et le grade de
+  chacun (presomptions)
+- le lien au service — de carrière ou sous contrat —, et les années de services du
+  militaire sous contrat, pour sa limite de durée de services
+- la date où l'ancienne limite d'âge est atteinte, pour la marche du relèvement de 2011 à
+  2014, et l'âge au 1er janvier 2005, pour celle de 2005 à 2011
 ecrit:
 - la date de la radiation des cadres ou des contrôles par limite d'âge ou de durée de
-  services, qui ouvre la pension
+  services, d'où la pension se liquide (fiche ouverture_pension_militaire) et où s'annule
+  la décote du militaire qui y part (fiche decote_des_militaires)
+- la limite d'âge du grade, que lisent l'âge d'annulation de la décote (L. 14, I, 1°, puis
+  L. 14 bis, 4°) et le choix entre les deux décotes du militaire (L. 14, II)
 dates_qui_decident:
 - age_atteint
+# Ce que le moteur lit, version par version (`droit/limite_age.js`, `ageDeLaVersion`) :
+# `limites` ou, depuis le 1er juillet 2011, `limites_avant`, `ecart_de_reference` et
+# `marche`, pour les deux classes que la saisie connaît, au corps et au grade présumés
+# (presomptions) ; la table, pour chaque corps et chaque grade (`emploi` :
+# `<corps>.<grade>`), qu'il lira quand la saisie portera le grade. De 2005 à 2008, les
+# tableaux du texte ne sont pas reproduits : la version est supposée. Le statut de 1972
+# est lu au Journal officiel, sans table : son annexe n'est citée qu'aux lignes présumées.
 versions:
 - id: avant_1972
   statut: supposee
@@ -32,14 +50,15 @@ versions:
     à chaque corps écrivaient et qui ne sont pas lus — ainsi la loi n° 59-1482 du 28
     décembre 1959 « fixant un nouveau régime de limites d'âge pour les militaires non
     officiers des armées de terre et de mer », que la loi n° 2005-270 abroge (article 92,
-    11°) : celles que la fiche supposait avant la lecture du statut, cinquante-sept ans pour
-    le non-officier et soixante-quatre pour l'officier
+    11°) : la fiche leur prête les limites présumées du statut de 1972, cinquante-cinq ans
+    pour le non-officier (la gendarmerie) et cinquante-sept pour l'officier (le colonel des
+    armes de l'armée de terre)
   fiabilite: faible, aucun texte d'avant 1972 n'étant lu
   bornes:
     age_atteint: [null, 1972-07-14]
   contenu:
     parametres:
-      limites: {non_officier: 57, officier: 64}
+      limites: {non_officier: 55, officier: 57}
     droit: >-
       les limites d'âge propres à chaque corps, non lues
   exemples: aucun trouvé
@@ -62,8 +81,10 @@ versions:
     un an d'écart entre la limite de 1972 et la nouvelle limite terminale de
     l'adjudant-chef et du major, trois ans pour le sergent-chef et l'adjudant, ce qui,
     rapproché du tableau de 2005, non lu, peut supposer une annexe retouchée après 1975 — :
-    les deux limites les plus hautes, soixante ans pour le non-officier et soixante-quatre
-    pour l'officier, sont réputées tenues jusqu'à l'abrogation du statut
+    les deux limites présumées, cinquante-cinq ans pour le non-officier de la gendarmerie
+    et cinquante-sept pour le colonel des armes de l'armée de terre, celle-ci lue à la loi
+    de 1975 et prêtée aux années 1972 à 1975, sont réputées tenues jusqu'à l'abrogation du
+    statut
   fiabilite: >-
     haute pour les limites de 1972 et de 1975, lues au Journal officiel ; moyenne pour le
     jour où elles s'appliquent à chaque corps et pour leur tenue de 1976 à 2005
@@ -124,6 +145,17 @@ versions:
       limites normales de l'armée de terre et de la marine, « Major », 55 ans ; à la marine,
       « Maîtres ouvriers tailleurs et cordonniers », 60 ans ; aux poudres et essences,
       « Major », 60 ans ; chaque fois « (Le reste sans changement.) »
+  - id: JORFTEXT000000513976
+    article: >-
+      loi n° 75-1000 du 30 octobre 1975, article 2, A, 1° (Journal officiel du 31 octobre
+      1975, p. 11228)
+    publie_le: 1975-10-31
+    lu_le: 2026-12-02
+    citation: >-
+      « b) Officiers des armes et services autres que les officiers techniciens » ; à la
+      colonne 1, « Officiers des armes de l'armée de terre » : « Colonel ou capitaine de
+      vaisseau », 57 ; « Lieutenant-colonel ou capitaine de frégate », 56 ; « Commandant ou
+      capitaine de corvette », 54 ; « Capitaine ou lieutenant de vaisseau », 52
   - id: LEGIARTI000006405097
     article: loi n° 2005-270 du 24 mars 2005 portant statut général des militaires, article 92, 21°
     en_vigueur: 2005-07-01
@@ -136,7 +168,7 @@ versions:
     age_atteint: [1972-07-14, 2005-07-01]
   contenu:
     parametres:
-      limites: {non_officier: 60, officier: 64}
+      limites: {non_officier: 55, officier: 57}
     droit: >-
       le militaire de carrière est mis à la retraite d'office quand il est rayé des cadres
       par limite d'âge (article 69) ; l'annexe écrit les limites par grade et par corps
@@ -150,8 +182,9 @@ versions:
       pour les maîtres ouvriers de l'armée de terre, les maîtres ouvriers tailleurs et
       cordonniers de la marine et les agents techniques principaux des poudres et des
       essences. Pour les officiers, l'annexe écrit de quarante-sept à soixante-quatre ans,
-      la plus haute au contrôle général des armées. Le modèle oppose la plus haute de la
-      catégorie
+      la plus haute au contrôle général des armées. Sans grade saisi, le modèle oppose au
+      non-officier la limite de la gendarmerie, cinquante-cinq ans, et à l'officier celle du
+      colonel des armes de l'armée de terre, cinquante-sept ans (présomptions)
     conditions: >-
       la loi n° 75-1000 (article 2, A) récrit les limites des officiers des armes et des
       services, qui ne passent pas soixante-trois ans, et celles des médecins ; elle ne
@@ -165,85 +198,255 @@ versions:
     chiffrent un cas ; dans l'index JORF du dépôt, les textes de 1972 à 2005 qui nomment
     l'annexe de la loi n° 72-662 ou la limite d'âge des militaires non officiers n'en
     chiffrent aucun
-- id: avant_2011
+- id: loi_de_2005
   statut: supposee
   hypothese: >-
-    les limites par grade et par corps du statut général du 24 mars 2005 (loi n° 2005-270),
-    dont le tableau n'est pas lu, puis de L. 4139-16 du code de la défense de 2007 à 2011 :
-    deux ans de moins que depuis 2015 pour les limites inférieures à soixante-cinq ans (loi
-    n° 2010-1330, article 33). Les cinquante-sept ans du non-officier sont la limite des
-    sous-officiers des corps ordinaires, non la plus haute de tous les corps, que le
-    statut de 1972 donne à la version qui précède
-  fiabilite: faible pour les valeurs, que les tableaux non lus portent ; haute pour la règle
+    le tableau de l'article 90 de la loi n° 2005-270, du 1er juillet 2005, puis celui de
+    L. 4139-16 qui le codifie le 30 mars 2007, ne sont pas reproduits (« tableau non
+    reproduit, voir le fac-similé », sur Légifrance comme dans l'index) ; ils sont pris
+    égaux à celui du 28 mai 2008 : la codification de 2007 est faite à droit constant, et
+    la loi n° 2008-493 ne fait qu'insérer un alinéa après le tableau des officiers
+    (article 3, 13°)
+  fiabilite: >-
+    haute pour la rédaction du 30 mars 2007, que la loi de 2008 n'a pas changée ;
+    moyenne pour celle de 2005, qu'une loi du 6 février 2007 a pu changer
   textes:
-  - {id: LEGIARTI000006540342, article: "L. 4139-16 code de la défense", en_vigueur: 2007-03-30}
-  nee_de: LEGIARTI000006540342
+  - id: LEGIARTI000006405095
+    article: loi n° 2005-270 du 24 mars 2005, article 90, rédaction du 6 février 2007
+    en_vigueur: 2007-02-06
+    citation: >-
+      « I. - Les limites d'âge et âges maximaux de maintien en première section des
+      militaires sont : 1° Dans le corps militaire du contrôle général des armées [...]
+      soixante-quatre ans. L'âge maximal de maintien en première section est de
+      soixante-cinq ans ; 2° Pour les officiers des armées et formations rattachées,
+      telles que définies par le tableau ci-après (tableau non reproduit). »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006540342
+    article: L. 4139-16 du code de la défense, rédaction du 30 mars 2007
+    en_vigueur: 2007-03-30
+    citation: >-
+      « 3° Pour les sous-officiers des armées et des formations rattachées, telles que
+      définies par le tableau ci-après : (tableau non reproduit, voir le fac-similé) »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006405096
+    article: loi n° 2005-270 du 24 mars 2005, article 91
+    en_vigueur: 2005-07-01
+    citation: >-
+      « I.-Le tableau ci-après précise, au 1er janvier 2005, les années supplémentaires de
+      service que les intéressés sont susceptibles d'accomplir au-delà de l'âge limite en
+      vigueur avant l'entrée en application de la présente loi. »
+    lu_le: 2026-11-24
+  - id: JORFARTI000018871692
+    article: loi n° 2008-493 du 26 mai 2008, article 3, 13°
+    publie_le: 2008-05-27
+    citation: >-
+      « Après le tableau du 2° du I de l'article L.4139-16, il est inséré un alinéa ainsi
+      rédigé : « Les officiers du service de santé des armées du grade de chef des
+      services [...] »
+    lu_le: 2026-11-24
+  nee_de: LEGIARTI000006405096
   bornes:
-    age_atteint: [2005-07-01, 2011-07-01]
+    age_atteint: [2005-07-01, 2008-05-28]
   contenu:
-    parametres:
-      limites: {non_officier: 57, officier: 64}
     droit: >-
-      « Les limites d'âge et âges maximaux de maintien en première section des
-      militaires » par grade et par corps ; les limites de durée de service des militaires
-      sous contrat ; « Les officiers sous contrat et les militaires commissionnés atteignant
-      leur limite de durée de service sont, sur leur demande, maintenus en service pour une
-      durée maximum de dix trimestres et dans la limite de la durée d'assurance nécessaire
-      pour obtenir le pourcentage maximum de la pension » ; les chefs et les musiciens des
-      orchestres de la Garde républicaine, « sur demande agréée, [...] maintenus en service
-      au-delà de la limite d'âge par périodes de deux ans renouvelables » (L. 4139-16,
-      2007)
+      les limites d'âge par grade et par corps de la loi de 2005, et les limites de durée
+      de services du militaire sous contrat : vingt ans pour l'officier sous contrat,
+      quinze pour le commissionné, vingt-cinq pour l'engagé, cinq pour le volontaire
+    transition: >-
+      le militaire en service au 1er janvier 2005 n'atteint la nouvelle limite qu'au
+      terme d'une marche : l'article 91 lui accorde, au-delà de la limite de 1972, de zéro
+      à huit années selon l'écart entre l'ancienne et la nouvelle limite de son grade et
+      la distance qui le sépare au 1er janvier 2005 de l'ancienne (I) ; les sous-officiers
+      de carrière de l'armée de terre ont leur propre tableau (II), ceux de la
+      gendarmerie dont l'écart est d'un an montent par semestre (III), et les officiers
+      généraux gardent les limites de 1972 jusqu'au 31 décembre 2006 (IV)
+    table:
+      fichier: legislation/limites_age_militaires_par_version.csv
+      lignes:
+        entree_en_vigueur: ['2008-05-28']
+      cle: emploi
+      valeur: valeur
+    parametres:
+      limites: {non_officier: 56, officier: 57}
   exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, sur Légifrance et dans l'index : les tableaux de 2005 et de 2007
+    ne sont pas reproduits ; aucun exemple de la marche de l'article 91 n'a été cherché
+    ailleurs
+- id: redaction_de_2008
+  statut: lue
+  textes:
+  - id: LEGIARTI000018882417
+    article: L. 4139-16 du code de la défense, rédaction du 28 mai 2008
+    en_vigueur: 2008-05-28
+    citation: >-
+      tableau des sous-officiers, lu sur Légifrance avec ses cellules fusionnées :
+      « Sous-officiers de carrière de l'armée de terre, de la marine ou de l'air
+      (personnel non navigant), corps de soutien technique et administratif de la
+      gendarmerie nationale » : 45 ans aux grades de sergent et de sergent-chef, 50 à
+      celui d'adjudant, 56 à celui d'adjudant-chef, 57 à celui de major ; « Sous-officiers
+      de gendarmerie » : « 56 (y compris le garde de gendarmerie) », 57 au grade de major ;
+      « Sous-officiers du personnel navigant de l'armée de l'air » : 45 du sergent à
+      l'adjudant, 50 à l'adjudant-chef et au major ; tableau des officiers : « Officiers
+      des armes de l'armée de terre, officiers de marine, officiers spécialisés de la
+      marine, officiers des bases et officiers mécaniciens de l'air » : 57, âge maximal de
+      maintien en première section 61 ; « Officiers de l'air » : 50 aux grades
+      subalternes et de commandant, 54 à ceux de lieutenant-colonel et de colonel
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006405096
+    article: loi n° 2005-270 du 24 mars 2005, article 91
+    en_vigueur: 2005-07-01
+    citation: >-
+      « II.-Par dérogation aux dispositions du I, les années de service supplémentaires que
+      les sous-officiers de carrière de l'armée de terre sont susceptibles d'accomplir
+      au-delà de la limite d'âge en vigueur avant l'entrée en application de la présente
+      loi sont fixées par le tableau suivant. »
+    lu_le: 2026-11-24
+  nee_de: LEGIARTI000018882417
+  bornes:
+    age_atteint: [2008-05-28, 2009-08-07]
+  contenu:
+    droit: >-
+      les limites d'âge par grade et par corps, sur les deux tableaux du I, et les limites
+      de durée de services du II : officiers sous contrat, vingt ans ; militaires
+      commissionnés, quinze ; militaires engagés, vingt-cinq ; volontaires, cinq
+    transition: >-
+      la marche de l'article 91 de la loi n° 2005-270 vaut toujours (version loi_de_2005)
+    table:
+      fichier: legislation/limites_age_militaires_par_version.csv
+      lignes:
+        entree_en_vigueur: ['2008-05-28']
+      cle: emploi
+      valeur: valeur
+    parametres:
+      limites: {non_officier: 56, officier: 57}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : le site du service des retraites de l'État publie les limites
+    d'âge des militaires, sans exemple daté de 2008 ; aucun exemple officiel du dépôt
+    (tests/temoins/exemples_officiels.yaml) ne porte sur un militaire
+- id: redaction_de_2009
+  statut: lue
+  textes:
+  - id: LEGIARTI000020957240
+    article: L. 4139-16 du code de la défense, rédaction du 7 août 2009
+    en_vigueur: 2009-08-07
+    citation: >-
+      « Sous-officiers de gendarmerie, sous-officiers du corps de soutien technique et
+      administratif de la gendarmerie nationale 56 (y compris le grade de gendarme) 57 »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000020933072
+    article: L. 4139-16 du code de la défense, rédaction du 1er août 2009
+    en_vigueur: 2009-08-01
+    citation: >-
+      « Ingénieurs de l'armement, ingénieurs des études et techniques de l'armement,
+      ingénieurs des études et techniques des travaux maritimes, professeurs de
+      l'enseignement maritime, ingénieurs militaires d'infrastructure de la défense 64 65 »
+    lu_le: 2026-11-24
+  nee_de: LEGIARTI000020957240
+  bornes:
+    age_atteint: [2009-08-07, 2011-07-01]
+  contenu:
+    droit: >-
+      les limites de 2008, le corps de soutien technique et administratif de la
+      gendarmerie passant de la ligne des sous-officiers de carrière (45 à 57 ans) à celle
+      de la gendarmerie (56 et 57 ans) ; les ingénieurs militaires d'infrastructure
+      rejoignent la ligne des ingénieurs de l'armement le 1er août 2009
+    transition: >-
+      la marche de l'article 91 de la loi n° 2005-270 vaut toujours (version loi_de_2005)
+    table:
+      fichier: legislation/limites_age_militaires_par_version.csv
+      lignes:
+        entree_en_vigueur: ['2009-08-07']
+      cle: emploi
+      valeur: valeur
+    parametres:
+      limites: {non_officier: 56, officier: 57}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, comme pour la version de 2008 : aucun exemple publié
 - id: loi_de_2010
   statut: lue
   textes:
-  - {id: LEGIARTI000025014602, article: "loi n° 2010-1330, article 33", en_vigueur: 2011-12-23}
-  - reference: >-
-      décret n° 2011-2103 du 30 décembre 2011, articles 3 à 5 (JORFARTI000025061566,
-      JORFARTI000025061571, JORFARTI000025061574)
-    en_vigueur: 2011-12-31
-  - {id: LEGIARTI000023033635, article: "L. 4139-16 code de la défense", en_vigueur: 2011-07-01}
-  nee_de: LEGIARTI000023033635
-  bornes:
-    age_atteint: [2011-07-01, 2023-07-01]
-  contenu:
-    parametres:
-      limites_avant: {non_officier: 57, officier: 64}
-      ecart_de_reference: 0
-      marche:
-      - {depuis: "2011-07-01", mois: 4}
-      - {depuis: "2012-01-01", mois: 9}
-      - {depuis: "2013-01-01", mois: 14}
-      - {depuis: "2014-01-01", mois: 19}
-      - {depuis: "2015-01-01", mois: 24}
-    droit: >-
+  - id: LEGIARTI000023033635
+    article: L. 4139-16 du code de la défense, rédaction du 1er juillet 2011
+    en_vigueur: 2011-07-01
+    citation: >-
+      « Loi n° 2010-1330 du 9 novembre 2010, article 118 II : Les dispositions de
+      l'article 40 sont applicables aux pensions prenant effet à compter du 1er juillet
+      2011. » ; « Sous-officiers de carrière de l'armée de terre, de la marine ou de l'air
+      (personnel non navigant) 47 52 58 59 », lus sur Légifrance : 47 ans aux grades de
+      sergent et de sergent-chef, 52 à celui d'adjudant, 58 à celui d'adjudant-chef, 59 à
+      celui de major
+    lu_le: 2026-11-24
+  - id: LEGIARTI000025014602
+    article: loi n° 2010-1330 du 9 novembre 2010, article 33
+    en_vigueur: 2011-12-23
+    citation: >-
       « la limite d'âge est fixée, à compter du 1er janvier 2015 : 1° A quarante-sept ans
       lorsque cette limite d'âge était fixée antérieurement à quarante-cinq ans ; 2° A
-      cinquante-deux ans [...] cinquante ans ; 3° A cinquante-six ans [...] cinquante-quatre
-      ans ; 4° A cinquante-huit ans [...] cinquante-six ans ; 5° A cinquante-neuf ans [...]
-      cinquante-sept ans ; 6° A soixante ans [...] cinquante-huit ans ; 7° A soixante-deux
-      ans [...] soixante ans ; 8° A soixante-six ans [...] soixante-quatre ans » ; l'âge
-      maximal de maintien en première section, deux ans de plus ; les limites de durée de
-      services de quinze et vingt-cinq ans, dix-sept et vingt-sept ans (article 33)
-    transition: >-
-      selon l'année où la limite antérieure est atteinte : rien avant le 1er juillet 2011 ;
-      quatre mois de plus du 1er juillet au 31 décembre 2011, neuf en 2012, un an et deux
-      mois en 2013, un an et sept mois en 2014, deux ans à partir de 2015 (décret n°
-      2011-2103, articles 3 à 5)
-  exemples: aucun trouvé
-- id: reforme_2023
-  statut: lue
-  textes:
-  - {id: LEGIARTI000047769684, article: "L. 4139-16 code de la défense", en_vigueur: 2023-07-01}
-  - {id: LEGIARTI000054703007, article: "L. 4139-16 code de la défense", en_vigueur: 2026-08-19}
-  - {id: LEGIARTI000047920354, article: "L. 4139-17 code de la défense", en_vigueur: 2023-08-03}
-  - {id: LEGIARTI000047452945, article: "L. 4141-5 code de la défense", en_vigueur: 2023-09-01}
-  nee_de: LEGIARTI000047769684
+      cinquante-deux ans [...] cinquante ans ; [...] 4° A cinquante-huit ans [...]
+      cinquante-six ans ; 5° A cinquante-neuf ans [...] cinquante-sept ans [...] »
+    lu_le: 2026-11-24
+  - id: JORFARTI000024270465
+    article: décret n° 2011-754 du 28 juin 2011, article 6
+    publie_le: 2011-06-29
+    en_vigueur: 2011-07-01
+    citation: >-
+      « Pour les militaires, la limite d'âge applicable avant l'entrée en vigueur de
+      l'article 33 de la loi du 9 novembre 2010 susvisée est relevée, à titre
+      transitoire [...] Avant le 1er juillet 2011 0 Du 1er juillet 2011 au 31 décembre
+      2011 + 4 mois 2012 + 8 mois 2013 + 1 an [...] »
+    lu_le: 2026-11-24
+  - id: JORFARTI000025061566
+    article: décret n° 2011-2103 du 30 décembre 2011, article 3
+    publie_le: 2011-12-31
+    en_vigueur: 2012-01-01
+    citation: >-
+      « ANNÉE AU COURS DE LAQUELLE EST ATTEINTE LA LIMITE D'ÂGE résultant des dispositions
+      de l'article L. 4139-16 du code de la défense combinées, le cas échéant, avec celles
+      de l'article 91 de la loi n° 2005-270 [...] Avant le 1er juillet 2011 0 Du 1er
+      juillet 2011 au 31 décembre 2011 + 4 mois 2012 + 9 mois 2013 + 1 an et 2 mois 2014 +
+      1 an et 7 mois A partir de 2015 + 2 ans »
+    lu_le: 2026-11-24
+  - id: JORFARTI000025061571
+    article: décret n° 2011-2103 du 30 décembre 2011, article 4
+    publie_le: 2011-12-31
+    citation: >-
+      « les limites de durée de services de quinze ans et de vingt-cinq ans applicables
+      avant l'entrée en vigueur de la loi du 9 novembre 2010 susvisée sont relevées, à
+      titre transitoire » (même marche)
+    lu_le: 2026-11-24
+  nee_de: LEGIARTI000023033635
   bornes:
-    age_atteint: [2023-07-01, null]
+    age_atteint: [2011-07-01, 2012-07-01]
   contenu:
+    droit: >-
+      les limites d'âge relevées de deux ans, sauf celles des officiers sous contrat et des
+      volontaires ; les limites de durée de services de quinze et vingt-cinq ans portées à
+      dix-sept et vingt-sept ans ; l'âge maximal de maintien en première section, deux ans
+      de plus
+    transition: >-
+      selon l'année où la limite d'avant la loi — celle de L. 4139-16 combinée, le cas
+      échéant, avec l'article 91 de la loi de 2005 — est atteinte : rien avant le 1er
+      juillet 2011 ; quatre mois de plus du 1er juillet au 31 décembre 2011, neuf en
+      2012, un an et deux mois en 2013, un an et sept mois en 2014, deux ans à partir de
+      2015 (décret n° 2011-2103, articles 3 à 5) ; le décret n° 2011-754, qui le
+      précède, donnait aussi quatre mois au second semestre de 2011
+    table:
+      fichier: legislation/limites_age_militaires_par_version.csv
+      lignes:
+        entree_en_vigueur: ['2011-07-01']
+      cle: emploi
+      valeur: valeur
+    table_avant:
+      fichier: legislation/limites_age_militaires_par_version.csv
+      lignes:
+        entree_en_vigueur: ['2009-08-07']
+      cle: emploi
+      valeur: valeur
     parametres:
-      limites_avant: {non_officier: 57, officier: 64}
+      limites_avant: {non_officier: 56, officier: 57}
       ecart_de_reference: 0
       marche:
       - {depuis: "2011-07-01", mois: 4}
@@ -251,37 +454,241 @@ versions:
       - {depuis: "2013-01-01", mois: 14}
       - {depuis: "2014-01-01", mois: 19}
       - {depuis: "2015-01-01", mois: 24}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : le service des retraites de l'État publie le tableau des limites
+    d'âge des sous-officiers et des officiers (47, 52, 58, 59 ans pour les sous-officiers
+    de carrière), sans cas chiffré de la marche ; aucun exemple officiel du dépôt
+- id: redaction_de_2012
+  statut: lue
+  textes:
+  - id: LEGIARTI000025495505
+    article: L. 4139-16 du code de la défense, rédaction du 1er juillet 2012
+    en_vigueur: 2012-07-01
+    citation: >-
+      « Infirmiers en soins généraux et spécialisés 62 Militaires infirmiers et techniciens
+      des hôpitaux des armées (sous-officiers) excepté ceux du corps des infirmiers en
+      soins généraux et spécialisés, majors des ports (marine) et officiers mariniers de
+      carrière des ports (marine) [59] »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000029227311
+    article: L. 4139-16 du code de la défense, rédaction du 12 juillet 2014
+    en_vigueur: 2014-07-12
+    citation: >-
+      « Commissaires des armées (1), officiers des corps techniques et administratifs,
+      ingénieurs militaires des essences, administrateurs des affaires maritimes,
+      officiers spécialistes de l'armée de terre, officiers logisticiens des essences. 62
+      64 »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000037200606
+    article: L. 4139-16 du code de la défense, rédaction du 1er août 2018
+    en_vigueur: 2018-08-01
+    citation: >-
+      « Infirmiers en soins généraux et spécialisés, infirmiers anesthésistes des hôpitaux
+      des armées, masseurs-kinésithérapeutes des hôpitaux des armées, manipulateurs
+      d'électroradiologie médicale des hôpitaux des armées, orthoptistes des hôpitaux des
+      armées, orthophonistes des hôpitaux des armées 62 »
+    lu_le: 2026-11-24
+  nee_de: LEGIARTI000025495505
+  bornes:
+    age_atteint: [2012-07-01, 2019-01-01]
+  contenu:
     droit: >-
-      les limites par grade et par corps de L. 4139-16, rédaction du 19 août 2026 : pour les
-      sous-officiers de carrière de l'armée de terre, de la marine ou de l'air, quarante-sept
-      ans au grade de sergent, cinquante-deux à celui de sergent-chef, cinquante-huit à
-      celui d'adjudant, cinquante-neuf au-dessus ; pour les officiers des armes de l'armée
-      de terre et de marine, cinquante-neuf ans, l'âge maximal de maintien en première
-      section des officiers généraux étant soixante-trois ans ; jusqu'à soixante-six ans
-      pour les ingénieurs de l'armement et au contrôle général des armées, dont l'âge
-      maximal de maintien en première section est soixante-sept ans. Les tableaux, aplatis
-      dans l'index, se lisent colonne par colonne sur Légifrance. Les limites de durée de
-      service : vingt ans pour l'officier sous contrat,
-      dix-sept pour le commissionné, vingt-sept pour l'engagé, cinq pour le volontaire
-    maintiens: >-
+      les limites de 2011, et une ligne de plus : soixante-deux ans pour les sous-officiers
+      infirmiers en soins généraux et spécialisés, que les autres corps paramédicaux des
+      hôpitaux des armées rejoignent le 1er août 2018 ; les officiers spécialistes de
+      l'armée de terre et les officiers logisticiens des essences, à soixante-six ans du 20
+      décembre 2013 au 11 juillet 2014, sont à soixante-deux ans ensuite
+    transition: >-
+      la marche du décret n° 2011-2103 vaut toujours (version loi_de_2010)
+    table:
+      fichier: legislation/limites_age_militaires_par_version.csv
+      lignes:
+        entree_en_vigueur: ['2012-07-01']
+      cle: emploi
+      valeur: valeur
+    table_avant:
+      fichier: legislation/limites_age_militaires_par_version.csv
+      lignes:
+        entree_en_vigueur: ['2009-08-07']
+      cle: emploi
+      valeur: valeur
+    parametres:
+      limites_avant: {non_officier: 56, officier: 57}
+      ecart_de_reference: 0
+      marche:
+      - {depuis: "2011-07-01", mois: 4}
+      - {depuis: "2012-01-01", mois: 9}
+      - {depuis: "2013-01-01", mois: 14}
+      - {depuis: "2014-01-01", mois: 19}
+      - {depuis: "2015-01-01", mois: 24}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, comme pour la version de 2011 : aucun exemple publié
+- id: redaction_de_2019
+  statut: lue
+  textes:
+  - id: LEGIARTI000037202061
+    article: L. 4139-16 du code de la défense, rédaction du 1er janvier 2019
+    en_vigueur: 2019-01-01
+    citation: >-
+      « La limite d'âge des officiers généraux est celle applicable au grade de colonel,
+      ou dénomination correspondante. Par dérogation, dans le corps des officiers de
+      l'air, la limite d'âge des officiers généraux est fixée à cinquante-neuf ans. »
+    lu_le: 2026-11-24
+  nee_de: LEGIARTI000037202061
+  bornes:
+    age_atteint: [2019-01-01, 2023-08-03]
+  contenu:
+    droit: >-
+      les limites de 2012, et celle des officiers généraux : la limite du colonel de leur
+      corps, cinquante-neuf ans pour ceux de l'air
+    transition: >-
+      la marche du décret n° 2011-2103 vaut toujours (version loi_de_2010)
+    table:
+      fichier: legislation/limites_age_militaires_par_version.csv
+      lignes:
+        entree_en_vigueur: ['2019-01-01']
+      cle: emploi
+      valeur: valeur
+    table_avant:
+      fichier: legislation/limites_age_militaires_par_version.csv
+      lignes:
+        entree_en_vigueur: ['2009-08-07']
+      cle: emploi
+      valeur: valeur
+    parametres:
+      limites_avant: {non_officier: 56, officier: 57}
+      ecart_de_reference: 0
+      marche:
+      - {depuis: "2011-07-01", mois: 4}
+      - {depuis: "2012-01-01", mois: 9}
+      - {depuis: "2013-01-01", mois: 14}
+      - {depuis: "2014-01-01", mois: 19}
+      - {depuis: "2015-01-01", mois: 24}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : aucun exemple publié de la limite d'un officier général
+- id: maintien_de_2023
+  statut: lue
+  textes:
+  - id: LEGIARTI000054703007
+    article: L. 4139-16 du code de la défense, rédaction du 19 août 2026
+    en_vigueur: 2026-08-19
+    citation: >-
+      tableaux lus sur Légifrance avec leurs cellules fusionnées, aux nombres du 1er
+      juillet 2011 : sous-officiers de carrière, 47 ans aux grades de sergent et de
+      sergent-chef, 52 à celui d'adjudant, 58 à celui d'adjudant-chef, 59 à celui de
+      major ; sous-officiers de gendarmerie, « 58 (y compris le grade de gendarme) », 59
+      au grade de major ; personnel navigant, 47 du sergent à l'adjudant, 52 à
+      l'adjudant-chef et au major ; officiers des armes, 59, âge maximal de maintien en
+      première section 63 ; officiers de gendarmerie, 59, 60 au grade de colonel ;
+      officiers de l'air, 52 aux grades subalternes et de commandant, 56 à ceux de
+      lieutenant-colonel et de colonel ; commissaires et corps techniques, médecins, 62 ;
+      ingénieurs de l'armement, 66
+    lu_le: 2026-11-24
+  - id: LEGIARTI000047920354
+    article: L. 4139-17 du code de la défense, rédaction du 3 août 2023
+    en_vigueur: 2023-08-03
+    citation: >-
       « sur demande agréée, être maintenus en service pour répondre aux besoins des forces
       armées [...] pendant une période qui ne peut excéder trois ans à compter de
-      l'atteinte de leur limite d'âge ou de leur limite de durée de service », exclusif des
-      maintiens de L. 4139-16 (L. 4139-17, depuis le 3 août 2023) ; l'officier général
-      maintenu en première section « Sans limite d'âge, quand il a commandé en chef en temps
-      de guerre ou a exercé avec distinction devant l'ennemi le commandement d'une armée »,
-      ou « Temporairement au-delà de la limite d'âge de son grade [...] sans toutefois
-      pouvoir servir au-delà de l'âge maximal de maintien en première section » (L.
-      4141-5) ; les orchestres de la Garde républicaine, par périodes de deux ans
-      renouvelables, sans âge qui les borne (L. 4139-16)
+      l'atteinte de leur limite d'âge ou de leur limite de durée de service »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000047452948
+    article: L. 4139-16 du code de la défense, rédaction du 1er septembre 2023
+    en_vigueur: 2023-09-01
+    citation: >-
+      « Conformément au B du XXX de l'article 10 de la loi n° 2023-270 du 14 avril 2023,
+      ces dispositions s'appliquent aux pensions prenant effet à compter du 1er septembre
+      2023. » ; « Dans ce cas, l'âge d'annulation de la décote retenu pour l'application du
+      1° du I de l'article L. 14 du code des pensions civiles et militaires de retraite
+      correspond au terme de la durée ainsi déterminée. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000047452945
+    article: L. 4141-5 du code de la défense
+    en_vigueur: 2023-09-01
+    citation: >-
+      « Sans limite d'âge, quand il a commandé en chef en temps de guerre ou a exercé avec
+      distinction devant l'ennemi le commandement d'une armée » ; « Temporairement
+      au-delà de la limite d'âge de son grade [...] sans toutefois pouvoir servir au-delà
+      de l'âge maximal de maintien en première section »
+    lu_le: 2026-10-10
+  nee_de: LEGIARTI000047920354
+  bornes:
+    age_atteint: [2023-08-03, null]
+  contenu:
+    droit: >-
+      les limites de 2019, inchangées : les rédactions de 2023 et de 2026 ne touchent que
+      les mots (l'âge d'annulation de la décote du chef des services de santé maintenu,
+      les limites de durée des appelés et des stagiaires, renvoyées à leurs textes)
+    maintiens: >-
+      le maintien en service pour les besoins des forces, sur demande agréée, trois ans au
+      plus après la limite d'âge ou de durée de services, exclusif des maintiens de L.
+      4139-16 (L. 4139-17, depuis le 3 août 2023) ; l'officier général maintenu en
+      première section sans limite d'âge s'il a commandé en chef en temps de guerre, ou
+      temporairement jusqu'à l'âge maximal de la première section (L. 4141-5) ; les
+      orchestres de la Garde républicaine, par périodes de deux ans renouvelables
+    table:
+      fichier: legislation/limites_age_militaires_par_version.csv
+      lignes:
+        entree_en_vigueur: ['2019-01-01']
+      cle: emploi
+      valeur: valeur
+    table_avant:
+      fichier: legislation/limites_age_militaires_par_version.csv
+      lignes:
+        entree_en_vigueur: ['2009-08-07']
+      cle: emploi
+      valeur: valeur
+    parametres:
+      limites_avant: {non_officier: 56, officier: 57}
+      ecart_de_reference: 0
+      marche:
+      - {depuis: "2011-07-01", mois: 4}
+      - {depuis: "2012-01-01", mois: 9}
+      - {depuis: "2013-01-01", mois: 14}
+      - {depuis: "2014-01-01", mois: 19}
+      - {depuis: "2015-01-01", mois: 24}
   exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : le service des retraites de l'État publie le tableau en vigueur,
+    sans cas chiffré ; aucun exemple officiel du dépôt ne porte sur un militaire
 presomptions:
   exceptions_a_la_limite_d_age: >-
-    la limite du militaire, dont le grade et le corps ne sont pas saisis : la plus haute de sa catégorie
+    le militaire dont la saisie ne porte ni le corps ni le grade a la limite du
+    sous-officier de gendarmerie s'il n'est pas officier (cinquante-cinq ans sous le statut
+    de 1972, cinquante-six de 2005 à la loi de 2010, cinquante-huit après la marche), et
+    celle de l'officier des armes s'il l'est (cinquante-sept, puis cinquante-neuf) : les corps les plus nombreux, que la
+    préparation du 23 novembre 2026 recommandait et que le propriétaire a acceptée ; non
+    l'adjudant, dont la limite est de cinquante-deux ans
 approximations:
 - ecart: >-
-    le grade et le corps ne sont pas saisis : le militaire prend la limite la plus haute de
-    sa catégorie, quand celle de son grade est souvent plus basse
+    le corps et le grade ne sont pas saisis : le militaire prend la limite présumée, quand
+    celle de son grade peut être plus basse (quarante-sept ans au sergent, cinquante-deux
+    à l'adjudant et à l'officier de l'air subalterne) ou plus haute (soixante-deux au
+    commissaire et au médecin, soixante-six à l'ingénieur de l'armement)
+  effet: >-
+    non mesuré sur une population ; sur un cas : l'adjudant né en janvier 1972, engagé à
+    vingt ans et saisi parti à cinquante-trois ans, est radié à cinquante-deux s'il
+    déclare son grade, sa pension de 27 000,53 € par an au lieu de 28 527 € partant un an
+    plus tôt (cas A', préparation du 24 novembre 2026)
+- ecart: >-
+    la marche de l'article 91 de la loi n° 2005-270 (2005 à 2011) n'est pas appliquée : le
+    militaire atteint dès 2005 la limite terminale de son grade
+  effet: non mesuré
+- version: avant_1972
+  ecart: >-
+    avant le 14 juillet 1972, les limites sont supposées égales aux limites présumées du
+    statut de 1972 : la loi n° 59-1482 du 28 décembre 1959, qui fixait celles des
+    militaires non officiers des armées de terre et de mer, n'est pas lue
+  effet: non mesuré
+- version: statut_de_1972
+  ecart: >-
+    l'officier a la limite du colonel des armes de l'armée de terre, cinquante-sept ans,
+    quand celle de son grade va de cinquante-deux ans pour le capitaine à cinquante-six
+    pour le lieutenant-colonel (loi n° 75-1000) ; la colonne des armes de l'annexe de
+    1972, avant la loi de 1975, n'est pas relue
   effet: non mesuré
 - ecart: >-
     la limite de durée de services du militaire sous contrat n'est pas saisie
@@ -289,67 +696,56 @@ approximations:
 - ecart: >-
     le maintien en activité de L. 4139-17 pour les besoins des forces n'est pas présumé
   effet: non mesuré
-- version: avant_1972
-  ecart: >-
-    les cinquante-sept ans du non-officier avant le 14 juillet 1972 sont supposés : la loi
-    n° 59-1482 du 28 décembre 1959, qui fixait les limites des militaires non officiers des
-    armées de terre et de mer, n'est pas lue. Sous la convention de la plus haute limite de
-    la catégorie, les maîtres ouvriers avaient probablement déjà soixante ans, comme dans
-    l'annexe de 1972
-  effet: non mesuré
-- version: [statut_de_1972, avant_2011, loi_de_2010, reforme_2023]
-  ecart: >-
-    une rupture au 1er juillet 2005 qu'aucun texte ne produit. La fiche prend pour le
-    non-officier la plus haute limite de tous les corps de 1972 à 2005, soixante ans, et
-    celle des sous-officiers des corps ordinaires, cinquante-sept ans, de 2005 à 2011 comme
-    dans les `limites_avant` des versions `loi_de_2010` et `reforme_2023`. Or le modèle
-    (`limiteDe`, moteur/js/droit/limite_age.js) recule au premier
-    jour d'une version l'âge déjà dépassé à son ouverture : le non-officier né du 1er
-    juillet 1945 au 30 juin 1948, qui n'a pas atteint soixante ans au 30 juin 2005 mais a
-    passé cinquante-sept ans, est radié le 1er juillet 2005, entre cinquante-sept et
-    soixante ans. La loi n° 2005-270 ne fait pas tomber de limite à ce jour : son article
-    91 n'ajoute que des « années supplémentaires de service » au-delà de la limite de
-    1972. La rupture tombera avec la décision du propriétaire sur la « plus haute » (voir
-    `sources.a_relire`)
-  effet: non mesuré
 sources:
-  lu_le: 2026-12-01
-  prochaine_relecture: 2027-10-10
+  lu_le: 2026-12-02
+  prochaine_relecture: 2027-11-24
   a_relire:
   - >-
-    Le tableau de L. 4139-16 dans sa rédaction du 30 mars 2007, que l'index LEGI ne
-    reproduit pas (« voir le fac-similé »), et celui du statut général du 24 mars 2005 (loi
-    n° 2005-270) : lire leurs fac-similés au Journal officiel. Les retouches de l'annexe de
-    la loi n° 72-662 de 1976 à 2005, dont celle de la loi n° 99-894 du 22 octobre 1999
-    (article 53, Journal officiel du 23 octobre 1999, p. 15854 à 15860), et les limites
-    d'avant 1972, dont la loi n° 59-1482 du 28 décembre 1959.
+    Les tableaux de l'article 90 de la loi n° 2005-270 et de L. 4139-16 du 30 mars 2007,
+    que ni l'index ni Légifrance ne reproduisent (« voir le fac-similé ») : lire les
+    fac-similés du Journal officiel du 26 mars 2005 et du 30 mars 2007. Les retouches de
+    l'annexe de la loi n° 72-662 de 1976 à 2005, dont celle de la loi n° 99-894 du 22
+    octobre 1999 (article 53, Journal officiel du 23 octobre 1999, p. 15854 à 15860), la
+    colonne des officiers des armes de l'annexe de 1972, et les limites d'avant 1972, dont
+    la loi n° 59-1482 du 28 décembre 1959.
   - >-
-    Le simulateur ne connaît que l'officier et le non-officier, et leur oppose la limite
-    la plus haute de leur catégorie (décision du propriétaire, le 14 octobre 2026) : la
-    limite du grade attend que la saisie le porte.
+    La marche de l'article 91 de la loi n° 2005-270 se calcule pour chaque militaire, à
+    l'écart entre l'ancienne et la nouvelle limite de son grade : elle attend la table des
+    limites de 1972, lues le 1er décembre 2026 mais non mises en table.
   - >-
-    Quelle « plus haute » pour le non-officier ? Le statut de 1972 est lu à la plus haute
-    de tous les corps, soixante ans, celle des maîtres ouvriers et des agents techniques
-    principaux des poudres et des essences, quand le sous-officier ordinaire part à
-    cinquante-cinq ans au plus. Depuis 2005 la fiche porte la limite des sous-officiers
-    des corps ordinaires, cinquante-sept puis cinquante-neuf ans, alors que les tableaux
-    de L. 4139-16 que l'index LEGI reproduit, aplatis, depuis la rédaction du 28 mai 2008
-    écrivent soixante-quatre ans, soixante-six depuis le 1er juillet 2011, pour les majors
-    sous-chefs de musique, les maîtres ouvriers et les fonctionnaires détachés à la poste
-    interarmées, et soixante puis soixante-deux pour les sous-officiers du service des
-    essences. Au propriétaire de dire laquelle des deux lectures vaut, pour toute la fiche.
+    Le relèvement de 2011 suit l'année où « est atteinte la limite d'âge résultant des
+    dispositions de l'article L. 4139-16 [...] combinées, le cas échéant, avec celles de
+    l'article 91 » : quand la saisie portera le grade, la limite d'avant la loi se lira à
+    la table du 7 août 2009 (table_avant).
   lectures:
   - type: legifrance
     reference: >-
-      L. 4139-16 du code de la défense, rédactions du 30 mars 2007 et du 19 août 2026
-      (LEGIARTI000006540342, LEGIARTI000054703007) ; L. 4139-17 (LEGIARTI000047920354) ; L.
-      4141-5 (LEGIARTI000047452945) ; loi n° 2010-1330, article 33 (LEGIARTI000025014602).
-      Lus dans l'index LEGI du dépôt
-    date: 2026-10-10
+      L. 4139-16 du code de la défense, rédactions du 28 mai 2008 et du 19 août 2026,
+      lues sur Légifrance avec leurs cellules fusionnées
+      (https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000018882417/2008-06-01 et
+      …/LEGIARTI000054703007/2026-11-24) ; celle du 30 mars 2007 (« tableau non
+      reproduit, voir le fac-similé ») ; les dix-sept rédactions, comparées dans l'index
+      LEGI du dépôt (à jour au 23 novembre 2026)
+    date: 2026-11-24
+  - type: legifrance
+    reference: >-
+      loi n° 2005-270, articles 90 et 91 (LEGIARTI000006405095, LEGIARTI000006405096) ;
+      loi n° 72-662, articles 33 et 69 ; loi n° 2010-1330, article 33
+      (LEGIARTI000025014602) ; L. 4139-17 (LEGIARTI000047920354) ; L. 4141-5
+      (LEGIARTI000047452945), dans l'index LEGI
+    date: 2026-11-24
   - type: jorf
     reference: >-
-      décret n° 2011-2103 du 30 décembre 2011, articles 3 à 5, dans l'index JORF du dépôt
-    date: 2026-10-10
+      décret n° 2011-754 du 28 juin 2011, articles 6 à 8 ; décret n° 2011-2103 du 30
+      décembre 2011, articles 3 à 5 ; loi n° 2008-493 du 26 mai 2008, article 3, 13°, dans
+      l'index JORF du dépôt
+    date: 2026-11-24
+  - type: autre
+    reference: >-
+      service des retraites de l'État, page des limites d'âge des militaires, qui donne
+      47 ans aux grades de sergent et de sergent-chef et 52 à celui d'adjudant, comme le
+      tableau de Légifrance
+    date: 2026-11-24
   - type: jorf
     reference: >-
       loi n° 72-662 du 13 juillet 1972 portant statut général des militaires, articles 33, 69
@@ -363,15 +759,23 @@ sources:
       loi n° 2005-270 du 24 mars 2005, articles 91 et 92, et loi n° 99-894 du 22 octobre
       1999, article 53, dans les index LEGI et JORF du dépôt
     date: 2026-12-01
+  - type: jorf
+    reference: >-
+      loi n° 75-1000 du 30 octobre 1975, article 2, A, 1°, tableau des officiers des armes
+      et des services, Journal officiel du 31 octobre 1975, p. 11228, lu en fac-similé
+    date: 2026-12-02
 code:
   javascript: >-
     moteur/js/droit/limite_age.js : radiation, radier, emploiDe, classeDe, limiteDe,
     morceaux, ageDeLaVersion ; moteur/js/droit/departs.js : departsEtDemandes ;
     moteur/js/regimes.js : FichesDatees ; moteur/js/scenario-actuel.js :
     ScenarioActuel.calculer ; moteur/js/echeancier.js : Echeancier.parcourir
+  moteur: >-
+    la table par grade des versions (contenu.table, contenu.table_avant) attend la
+    saisie du grade, à l'intégration ; le moteur lit d'ici là les limites par catégorie
   parametres: >-
     contenu.parametres de chaque version : limites, limites_avant, ecart_de_reference,
-    marche
+    marche ; legislation/limites_age_militaires_par_version.csv : nature, emploi, valeur
   tests: [tests/test_limite_age.py, tests/js/moteur.test.js, tests/temoins/simulations.json]
 historique:
 - >-
@@ -383,18 +787,35 @@ historique:
   limite la plus haute de sa catégorie, et sa pension part de la radiation
   (`droit/limite_age.py`).
 - >-
+  2026-11-24 — récrite au format de la note de décision 0009, hors de main (pensions des
+  militaires) : neuf versions datées au jour ; les tableaux par grade lus sur Légifrance,
+  dont l'index perd les cellules fusionnées, et mis en table ; la présomption passe à la
+  limite du sous-officier de gendarmerie et de l'officier des armes. La fiche disait
+  cinquante-deux ans au sergent-chef et cinquante-huit à l'adjudant : le tableau dit
+  quarante-sept et cinquante-deux.
+- >-
   2026-12-01 — action 191, correction n° 5 : le statut général de 1972 lu au Journal
   officiel. La version `avant_2011`, supposée d'un bloc jusqu'en 2011, est coupée en trois :
   `avant_1972`, supposée comme avant ; `statut_de_1972`, lue, où la plus haute limite du
   non-officier est soixante ans et non cinquante-sept, du 14 juillet 1972 à l'abrogation
   du statut, le 1er juillet 2005 ; `avant_2011`, qui ne garde que 2005 à 2011, inchangée.
+- >-
+  2026-12-02 — les deux récritures fusionnées : les versions `avant_1972` et
+  `statut_de_1972` du 1er décembre, lues, et les versions de 2005 à 2023 du 24 novembre,
+  avec leurs tables. La présomption du 24 novembre vaut pour toute la fiche : sous le
+  statut de 1972, cinquante-cinq ans pour le non-officier (la gendarmerie) et
+  cinquante-sept pour l'officier (le colonel des armes, loi n° 75-1000), et non plus les
+  plus hautes, soixante et soixante-quatre ans ; la rupture du 1er juillet 2005 que la
+  « plus haute » produisait tombe avec elle.
 effet: >-
-  Tout militaire dont le départ saisi passe la limite la plus haute de sa catégorie —
-  cinquante-neuf ans pour le non-officier, soixante-six pour l'officier depuis 2015, deux de
-  moins de 2005 à la loi de 2010, soixante et soixante-quatre ans sous le statut de 1972 —
-  est radié des cadres à cette limite, et sa pension militaire
-  en part : le militaire non officier né en 1975, entré à 21 ans et saisi parti à 64 ans,
-  perd 13 % de sa pension au scénario 1 (témoin `statut_militaire`), mesuré le 14 octobre
-  2026. Approchée : la limite de son grade, souvent plus basse, et la limite de durée de
-  services du militaire sous contrat ne sont pas saisies, et le maintien de L. 4139-17 pour
-  les besoins des forces n'est pas présumé.
+  Tout militaire dont le départ saisi passe la limite présumée — cinquante-huit ans pour le
+  non-officier, cinquante-neuf pour l'officier depuis 2015, deux de moins de 2005 à la loi
+  de 2010, cinquante-cinq et cinquante-sept ans sous le statut de 1972 — est radié des
+  cadres à cette limite, et sa pension militaire en part. Avant la
+  présente récriture, la limite présumée était la plus haute de la catégorie
+  (cinquante-neuf et soixante-six ans) : le militaire non officier né en 1975, entré à 21
+  ans et saisi parti à 64 ans, perdait 13 % de sa pension au scénario 1 (témoin
+  `statut_militaire`), mesuré le 14 octobre 2026. Approchée : le grade et le corps, la
+  limite de durée de services du militaire sous contrat ne sont pas saisis ; la marche de
+  2005 n'est pas appliquée ; le maintien de L. 4139-17 n'est pas
+  présumé.

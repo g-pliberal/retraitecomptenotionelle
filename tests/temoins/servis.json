@@ -3034,7 +3034,7 @@
     "avantages_appliques": [],
     "departs": [
      {
-      "date_effet": "2019-02-01",
+      "date_effet": "2018-02-01",
       "motif": "limite_d_age",
       "regimes": [
        "fonction_publique_etat"
@@ -3052,12 +3052,12 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 36013.479876263445,
+    "pension_annuelle": 35199.97277542592,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "SR 43,150.83 € × taux 75.000% × 168/150, taux maximum 80% atteint ; servie depuis le 1er février 2019, 34,520.67 € à cette date, 35,145.12 € au départ",
-      "montant": 35145.11587236154,
+      "detail": "SR 42,025.94 € × taux 75.000% × 164/150, taux maximum 80% atteint ; servie depuis le 1er février 2018, 33,620.75 € à cette date, 34,331.61 € au départ",
+      "montant": 34331.608771524014,
       "regime": "fonction_publique_etat",
       "type_calcul": "annuites"
      },
@@ -3082,7 +3082,7 @@
     ],
     "taux_liquidation": 0.5,
     "trimestres_requis": 167,
-    "trimestres_valides": 172
+    "trimestres_valides": 168
    },
    "annee_liquidation": 2022,
    "coefficient_euros_constants": 1.0987199972772002,
@@ -4005,15 +4005,23 @@
   "servi": {
    "actuel": {
     "avantages_appliques": [],
-    "departs": [],
+    "departs": [
+     {
+      "date_effet": "1980-02-01",
+      "motif": "limite_d_age",
+      "regimes": [
+       "fonction_publique_etat"
+      ]
+     }
+    ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 13858.738818243317,
+    "pension_annuelle": 13376.775580877202,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "SR 18,478.32 € × taux 75.000% × 150/150, 2 caisses liquidées ensemble (pensions_civiles_1853 puis fonction_publique_etat)",
-      "montant": 13858.738818243317,
+      "detail": "SR 10,680.29 € × taux 75.000% × 152/150, 2 caisses liquidées ensemble (pensions_civiles_1853 puis fonction_publique_etat) ; servie depuis le 1er février 1980, 8,117.02 € à cette date, 13,376.78 € au départ",
+      "montant": 13376.775580877202,
       "regime": "fonction_publique_etat",
       "type_calcul": "annuites"
      }
@@ -4882,15 +4890,30 @@
       "par_regime_sans_anticipation": []
      }
     ],
-    "departs": [],
+    "departs": [
+     {
+      "date_effet": "1980-02-01",
+      "motif": "limite_d_age",
+      "regimes": [
+       "fonction_publique_etat"
+      ]
+     },
+     {
+      "date_effet": "1985-02-01",
+      "motif": "depart",
+      "regimes": [
+       "regime_general"
+      ]
+     }
+    ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 13974.194678909982,
+    "pension_annuelle": 13492.231441543869,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "SR 18,478.32 € × taux 75.000% × 150/150, 2 caisses liquidées ensemble (pensions_civiles_1853 puis fonction_publique_etat)",
-      "montant": 13858.738818243317,
+      "detail": "SR 10,680.29 € × taux 75.000% × 152/150, 2 caisses liquidées ensemble (pensions_civiles_1853 puis fonction_publique_etat) ; servie depuis le 1er février 1980, 8,117.02 € à cette date, 13,376.78 € au départ",
+      "montant": 13376.775580877202,
       "regime": "fonction_publique_etat",
       "type_calcul": "annuites"
      },
@@ -4901,9 +4924,9 @@
       "type_calcul": "annuites"
      }
     ],
-    "taux_liquidation": 0.75,
+    "taux_liquidation": 0.5,
     "trimestres_requis": 150,
-    "trimestres_valides": 152
+    "trimestres_valides": 156
    },
    "annee_liquidation": 1985,
    "coefficient_euros_constants": 2.126415625211265,
@@ -6202,12 +6225,34 @@
   "servi": {
    "actuel": {
     "avantages_appliques": [],
-    "departs": [],
+    "departs": [
+     {
+      "date_effet": "1980-02-01",
+      "motif": "limite_d_age",
+      "regimes": [
+       "fonction_publique_etat"
+      ]
+     },
+     {
+      "date_effet": "1985-02-01",
+      "motif": "depart",
+      "regimes": [
+       "arrco",
+       "arrco_tranche_2"
+      ]
+     }
+    ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 13967.82077838797,
+    "pension_annuelle": 13485.857541021855,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
+     {
+      "detail": "SR 10,680.29 € × taux 75.000% × 152/150, 2 caisses liquidées ensemble (pensions_civiles_1853 puis fonction_publique_etat) ; servie depuis le 1er février 1980, 8,117.02 € à cette date, 13,376.78 € au départ",
+      "montant": 13376.775580877202,
+      "regime": "fonction_publique_etat",
+      "type_calcul": "annuites"
+     },
      {
       "detail": "390.57 points × valeur de service 0.279287 €",
       "montant": 109.08196014465354,
@@ -6219,17 +6264,11 @@
       "montant": 0.0,
       "regime": "arrco_tranche_2",
       "type_calcul": "points"
-     },
-     {
-      "detail": "SR 18,478.32 € × taux 75.000% × 150/150, 2 caisses liquidées ensemble (pensions_civiles_1853 puis fonction_publique_etat)",
-      "montant": 13858.738818243317,
-      "regime": "fonction_publique_etat",
-      "type_calcul": "annuites"
      }
     ],
-    "taux_liquidation": 0.75,
-    "trimestres_requis": 150,
-    "trimestres_valides": 152
+    "taux_liquidation": 0.0,
+    "trimestres_requis": 0,
+    "trimestres_valides": 156
    },
    "annee_liquidation": 1985,
    "coefficient_euros_constants": 2.126415625211265,
@@ -6257,15 +6296,23 @@
   "servi": {
    "actuel": {
     "avantages_appliques": [],
-    "departs": [],
+    "departs": [
+     {
+      "date_effet": "1980-02-01",
+      "motif": "limite_d_age",
+      "regimes": [
+       "fonction_publique_etat"
+      ]
+     }
+    ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 13858.738818243317,
+    "pension_annuelle": 13376.775580877202,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "SR 18,478.32 € × taux 75.000% × 150/150, 2 caisses liquidées ensemble (pensions_civiles_1853 puis fonction_publique_etat)",
-      "montant": 13858.738818243317,
+      "detail": "SR 10,680.29 € × taux 75.000% × 152/150, 2 caisses liquidées ensemble (pensions_civiles_1853 puis fonction_publique_etat) ; servie depuis le 1er février 1980, 8,117.02 € à cette date, 13,376.78 € au départ",
+      "montant": 13376.775580877202,
       "regime": "fonction_publique_etat",
       "type_calcul": "annuites"
      }
@@ -13438,7 +13485,7 @@
     "avantages_appliques": [],
     "departs": [
      {
-      "date_effet": "2019-02-01",
+      "date_effet": "2018-02-01",
       "motif": "limite_d_age",
       "regimes": [
        "fonction_publique_etat"
@@ -13457,12 +13504,12 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 36159.585517808904,
+    "pension_annuelle": 35346.07841697138,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "SR 43,150.83 € × taux 75.000% × 168/150, taux maximum 80% atteint ; servie depuis le 1er février 2019, 34,520.67 € à cette date, 35,145.12 € au départ",
-      "montant": 35145.11587236154,
+      "detail": "SR 42,025.94 € × taux 75.000% × 164/150, taux maximum 80% atteint ; servie depuis le 1er février 2018, 33,620.75 € à cette date, 34,331.61 € au départ",
+      "montant": 34331.608771524014,
       "regime": "fonction_publique_etat",
       "type_calcul": "annuites"
      },
@@ -19683,7 +19730,7 @@
     "avantages_appliques": [],
     "departs": [
      {
-      "date_effet": "2019-02-01",
+      "date_effet": "2018-02-01",
       "motif": "limite_d_age",
       "regimes": [
        "fonction_publique_etat"
@@ -19692,19 +19739,19 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 35145.11587236154,
+    "pension_annuelle": 34331.608771524014,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "SR 43,150.83 € × taux 75.000% × 168/150, taux maximum 80% atteint ; servie depuis le 1er février 2019, 34,520.67 € à cette date, 35,145.12 € au départ",
-      "montant": 35145.11587236154,
+      "detail": "SR 42,025.94 € × taux 75.000% × 164/150, taux maximum 80% atteint ; servie depuis le 1er février 2018, 33,620.75 € à cette date, 34,331.61 € au départ",
+      "montant": 34331.608771524014,
       "regime": "fonction_publique_etat",
       "type_calcul": "annuites"
      }
     ],
     "taux_liquidation": 0.75,
     "trimestres_requis": 150,
-    "trimestres_valides": 168
+    "trimestres_valides": 164
    },
    "annee_liquidation": 2022,
    "coefficient_euros_constants": 1.0987199972772002,

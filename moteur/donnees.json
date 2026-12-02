@@ -1152,7 +1152,7 @@
 "sans_employeur":true
 }
 },
-"ages_jouissance_militaire":{"1900":[50.0,2],"1961.5":[50.333333333333336,0],"1962":[50.75,0],"1963":[51.166666666666664,0],"1964":[51.583333333333336,0],"1965":[52.0,2],"1971.667":[52.25,0],"1972":[52.5,0],"1973":[52.75,0],"1974":[53.25,0],"1975":[53.5,0],"1976":[53.75,0],"1977":[54.0,0]},
+"ages_jouissance_militaire":{"1900":[50.0,2],"1961.5":[52.0,2],"1962":[52.0,2],"1963":[52.0,2],"1964":[52.0,2],"1965":[52.0,2],"1971.667":[52.25,2],"1972":[52.5,2],"1973":[52.75,2],"1975.25":[53.0,2],"1976":[53.25,2],"1977":[53.5,2],"1978":[53.75,2],"1979":[54.0,2]},
 "ages_regimes":{
 "assemblee_nationale":{
 "1900":[60.0,60.0,1,null,null],
@@ -27766,22 +27766,38 @@ null
 "dates_qui_decident":["age_atteint"],
 "id":"limite_age_militaires",
 "versions":[
-{"bornes":{"age_atteint":[null,"1972-07-14"]},"exception_de":null,"id":"avant_1972","parametres":{"limites":{"non_officier":57,"officier":64}},"texte":null},
-{"bornes":{"age_atteint":["1972-07-14","2005-07-01"]},"exception_de":null,"id":"statut_de_1972","parametres":{"limites":{"non_officier":60,"officier":64}},"texte":"JORFTEXT000000509303"},
-{"bornes":{"age_atteint":["2005-07-01","2011-07-01"]},"exception_de":null,"id":"avant_2011","parametres":{"limites":{"non_officier":57,"officier":64}},"texte":"LEGIARTI000006540342"},
+{"bornes":{"age_atteint":[null,"1972-07-14"]},"exception_de":null,"id":"avant_1972","parametres":{"limites":{"non_officier":55,"officier":57}},"texte":null},
+{"bornes":{"age_atteint":["1972-07-14","2005-07-01"]},"exception_de":null,"id":"statut_de_1972","parametres":{"limites":{"non_officier":55,"officier":57}},"texte":"JORFTEXT000000509303"},
+{"bornes":{"age_atteint":["2005-07-01","2008-05-28"]},"exception_de":null,"id":"loi_de_2005","parametres":{"limites":{"non_officier":56,"officier":57}},"texte":"LEGIARTI000006405096"},
+{"bornes":{"age_atteint":["2008-05-28","2009-08-07"]},"exception_de":null,"id":"redaction_de_2008","parametres":{"limites":{"non_officier":56,"officier":57}},"texte":"LEGIARTI000018882417"},
+{"bornes":{"age_atteint":["2009-08-07","2011-07-01"]},"exception_de":null,"id":"redaction_de_2009","parametres":{"limites":{"non_officier":56,"officier":57}},"texte":"LEGIARTI000020957240"},
 {
-"bornes":{"age_atteint":["2011-07-01","2023-07-01"]},
+"bornes":{"age_atteint":["2011-07-01","2012-07-01"]},
 "exception_de":null,
 "id":"loi_de_2010",
-"parametres":{"ecart_de_reference":0,"limites_avant":{"non_officier":57,"officier":64},"marche":[{"depuis":"2011-07-01","mois":4},{"depuis":"2012-01-01","mois":9},{"depuis":"2013-01-01","mois":14},{"depuis":"2014-01-01","mois":19},{"depuis":"2015-01-01","mois":24}]},
+"parametres":{"ecart_de_reference":0,"limites_avant":{"non_officier":56,"officier":57},"marche":[{"depuis":"2011-07-01","mois":4},{"depuis":"2012-01-01","mois":9},{"depuis":"2013-01-01","mois":14},{"depuis":"2014-01-01","mois":19},{"depuis":"2015-01-01","mois":24}]},
 "texte":"LEGIARTI000023033635"
 },
 {
-"bornes":{"age_atteint":["2023-07-01",null]},
+"bornes":{"age_atteint":["2012-07-01","2019-01-01"]},
 "exception_de":null,
-"id":"reforme_2023",
-"parametres":{"ecart_de_reference":0,"limites_avant":{"non_officier":57,"officier":64},"marche":[{"depuis":"2011-07-01","mois":4},{"depuis":"2012-01-01","mois":9},{"depuis":"2013-01-01","mois":14},{"depuis":"2014-01-01","mois":19},{"depuis":"2015-01-01","mois":24}]},
-"texte":"LEGIARTI000047769684"
+"id":"redaction_de_2012",
+"parametres":{"ecart_de_reference":0,"limites_avant":{"non_officier":56,"officier":57},"marche":[{"depuis":"2011-07-01","mois":4},{"depuis":"2012-01-01","mois":9},{"depuis":"2013-01-01","mois":14},{"depuis":"2014-01-01","mois":19},{"depuis":"2015-01-01","mois":24}]},
+"texte":"LEGIARTI000025495505"
+},
+{
+"bornes":{"age_atteint":["2019-01-01","2023-08-03"]},
+"exception_de":null,
+"id":"redaction_de_2019",
+"parametres":{"ecart_de_reference":0,"limites_avant":{"non_officier":56,"officier":57},"marche":[{"depuis":"2011-07-01","mois":4},{"depuis":"2012-01-01","mois":9},{"depuis":"2013-01-01","mois":14},{"depuis":"2014-01-01","mois":19},{"depuis":"2015-01-01","mois":24}]},
+"texte":"LEGIARTI000037202061"
+},
+{
+"bornes":{"age_atteint":["2023-08-03",null]},
+"exception_de":null,
+"id":"maintien_de_2023",
+"parametres":{"ecart_de_reference":0,"limites_avant":{"non_officier":56,"officier":57},"marche":[{"depuis":"2011-07-01","mois":4},{"depuis":"2012-01-01","mois":9},{"depuis":"2013-01-01","mois":14},{"depuis":"2014-01-01","mois":19},{"depuis":"2015-01-01","mois":24}]},
+"texte":"LEGIARTI000047920354"
 }
 ]
 },
@@ -31220,7 +31236,7 @@ null
 {"id":"LEGIARTI000047449763","reference":"code des pensions civiles et militaires de retraite, L. 14 bis (âge d'annulation de la décote, par classement)"},
 {"id":"LEGIARTI000047452796","reference":"code des pensions civiles et militaires de retraite, L. 25 (jouissance différée de la pension militaire)"},
 {"id":"LEGIARTI000047447812","reference":"loi n° 2023-270 du 14 avril 2023, article 10, XXIV (montée en charge des âges classés et militaires)"},
-{"id":"LEGIARTI000025100416","reference":"décret n° 2011-2103 du 30 décembre 2011, articles 2 et 4 (relèvement des âges classés et des durées de services militaires)"}
+{"id":"LEGIARTI000025100416","reference":"décret n° 2011-2103 du 30 décembre 2011, articles 2, 4 et 6 (relèvement des âges classés, des limites de durée de services des militaires et des durées de services qui ouvrent leur pension)"}
 ]
 },
 {

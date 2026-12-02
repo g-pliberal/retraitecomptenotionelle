@@ -1132,15 +1132,15 @@ def test_passe_la_limite_d_age_de_son_grade_le_militaire_cumule_entierement(simu
     """L. 86, 1° : cumule entièrement « le titulaire d'une pension militaire
     qui atteint la limite d'âge du grade qu'il détenait en activité » — pour le
     service des retraites de l'État, qui a « atteint la limite d'âge de [son]
-    ancien grade ». Le modèle prête au non-officier la limite des grades les plus
-    élevés, cinquante-neuf ans (L. 4139-16 du code de la défense) : née le 15
-    janvier 1982, elle les a en janvier 2041, et sa pension est libre dès
-    février."""
-    resultat = _militaire(simulateur, _emploi(58.5, 60, affiliation="contractuel_public"),
-                          {2040: 15000.0, 2041: 36000.0})
+    ancien grade ». Le modèle prête au non-officier la limite du sous-officier
+    de gendarmerie, le corps le plus nombreux, cinquante-huit ans (L. 4139-16
+    du code de la défense ; fiche limite_age_militaires) : née le 15 janvier
+    1982, elle les a en janvier 2040, et sa pension est libre dès février."""
+    resultat = _militaire(simulateur, _emploi(57.5, 59, affiliation="contractuel_public"),
+                          {2039: 15000.0, 2040: 36000.0})
     sorts = _mois_par_mois(resultat, "fonction_publique_etat")
-    avant = {sort[:2] for mois, sort in sorts.items() if mois < DateMois(2041, 2)}
-    apres = {sort for mois, sort in sorts.items() if mois >= DateMois(2041, 2)}
+    avant = {sort[:2] for mois, sort in sorts.items() if mois < DateMois(2040, 2)}
+    apres = {sort for mois, sort in sorts.items() if mois >= DateMois(2040, 2)}
     assert avant and avant <= {(cumul.REDUITE, "depassement"),
                                (cumul.PLAFONNEE, "sous_le_plafond")}
     assert apres == {(cumul.LIBRE, "limite_d_age", 0.0)}

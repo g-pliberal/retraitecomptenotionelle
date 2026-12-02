@@ -1,0 +1,48 @@
+# L'âge de la pension militaire différée, VERSION PAR VERSION
+# -----------------------------------------------------------
+# Les tables de la fiche `ouverture_pension_militaire` (note de décision 0009) :
+# l'âge avant lequel la pension du militaire qui part sans réunir la durée de
+# L. 24, II, ne peut se liquider (L. 25, 2° à 4°, du code des pensions
+# civiles et militaires), tel que chaque texte l'écrit depuis la réforme de
+# 2023, SANS FUSION. Avant elle, l'âge est un paramètre de la version :
+# cinquante ans (L. 25 de 1972 et de 2004), cinquante-deux ans pour les
+# pensions prenant effet à compter du 1er juillet 2011 (loi n° 2010-1330,
+# article 23, I, 3°, et article 118, II), sans transition écrite pour les
+# militaires.
+#
+# Le G du XXIV de l'article 10 de la loi n° 2023-270 laisse cet âge aux
+# militaires nés avant le 1er septembre 1971 ; pour les autres, il est
+# « rehaussé de trois mois à compter du 1er septembre 2023 et augmenté de trois
+# mois par an à partir du 1er janvier 2024 jusqu'à atteindre l'âge de
+# cinquante-quatre ans ». Le texte compte par date ; le service des retraites
+# de l'État l'applique par génération, un trimestre par année de naissance
+# (page « L'ouverture des droits à retraite et l'âge légal de départ » des
+# militaires, lue le 24 novembre 2026) : ce sont les lignes de 2023, de
+# fiabilité `moyenne`. La loi n° 2025-1403, article 105, III, 6°, récrit le G
+# en tableau par génération, pour les pensions prenant effet à compter du
+# 1er septembre 2026 (article 105, VI) : ce sont les lignes de 2026, de
+# fiabilité `haute` (recopiées du texte, sans contrôle automatique).
+#
+# `generation` ouvre la ligne, `generation_fin` est la première génération
+# qu'elle ne vise plus (`2100` : sans fin) ; `1971.667` pour le 1er septembre
+# 1971, `1975.25` pour le 1er avril 1975. Les naissances d'avant le
+# 1er septembre 1971 ne sont pas dans la table : la version les renvoie à sa
+# rédaction antérieure. Lues dans l'index LEGI et l'index JORF du dépôt le
+# 24 novembre 2026 ; à écrire par un récupérateur à l'intégration.
+entree_en_vigueur,article,generation,generation_fin,age,fiabilite
+2023-09-01,LFRSS2023-10-XXIV-G,1971.667,1972,52.25,moyenne
+2023-09-01,LFRSS2023-10-XXIV-G,1972,1973,52.50,moyenne
+2023-09-01,LFRSS2023-10-XXIV-G,1973,1974,52.75,moyenne
+2023-09-01,LFRSS2023-10-XXIV-G,1974,1975,53.00,moyenne
+2023-09-01,LFRSS2023-10-XXIV-G,1975,1976,53.25,moyenne
+2023-09-01,LFRSS2023-10-XXIV-G,1976,1977,53.50,moyenne
+2023-09-01,LFRSS2023-10-XXIV-G,1977,1978,53.75,moyenne
+2023-09-01,LFRSS2023-10-XXIV-G,1978,2100,54.00,moyenne
+2026-09-01,LFSS2026-105-III,1971.667,1972,52.25,haute
+2026-09-01,LFSS2026-105-III,1972,1973,52.50,haute
+2026-09-01,LFSS2026-105-III,1973,1975.25,52.75,haute
+2026-09-01,LFSS2026-105-III,1975.25,1976,53.00,haute
+2026-09-01,LFSS2026-105-III,1976,1977,53.25,haute
+2026-09-01,LFSS2026-105-III,1977,1978,53.50,haute
+2026-09-01,LFSS2026-105-III,1978,1979,53.75,haute
+2026-09-01,LFSS2026-105-III,1979,2100,54.00,haute

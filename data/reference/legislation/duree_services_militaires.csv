@@ -12,10 +12,12 @@
 # dix-huit ans liquide à trente-cinq.
 #
 # LA CLÉ N'EST PAS LA GÉNÉRATION, et c'est ce qui distingue cette table des
-# autres. L'article 4 du décret n° 2011-2103 du 30 décembre 2011 indexe le
-# relèvement sur « l'année au cours de laquelle sont atteintes les limites de
-# durée de services de quinze ans et de vingt-cinq ans antérieurement
-# applicables » : rien avant le 1er juillet 2011, quatre mois au second semestre
+# autres. L'article 6 du décret n° 2011-2103 du 30 décembre 2011 indexe le
+# relèvement sur l'« année au cours de laquelle est atteinte la durée de
+# services de quinze ans applicable antérieurement » à la loi, et de même pour
+# vingt-cinq ans (son article 4 relève au même pas les LIMITES de durée de
+# services de L. 4139-16, qui sont une autre règle) : rien avant le 1er
+# juillet 2011, quatre mois au second semestre
 # 2011, neuf mois en 2012, un an et deux mois en 2013, un an et sept mois en
 # 2014, deux ans à partir de 2015. La colonne `annee_atteinte` porte donc
 # l'année où le militaire réunit l'ancienne durée, `2011.5` désignant le

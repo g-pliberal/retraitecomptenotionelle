@@ -150,13 +150,16 @@ def test_la_loi_de_1975_ramene_la_limite_a_soixante_huit_ans(simulateur):
     assert (radiation.age, radiation.version) == (68.0, "loi_de_1975")
 
 
-def test_le_militaire_prend_la_limite_la_plus_haute_de_sa_categorie(simulateur):
-    """Cinquante-neuf ans pour le non-officier, soixante-six pour l'officier
-    (L. 4139-16), deux de moins avant la loi de 2010, et aucun recul."""
+def test_le_militaire_prend_la_limite_presumee_de_sa_categorie(simulateur):
+    """Sans grade saisi, le non-officier a la limite du sous-officier de
+    gendarmerie, cinquante-huit ans, et l'officier celle de l'officier des
+    armes, cinquante-neuf (L. 4139-16), les corps les plus nombreux ; deux de
+    moins avant la loi de 2010, et aucun recul. Décision du propriétaire du
+    24 novembre 2026, fiche limite_age_militaires."""
     moteur = simulateur.scenario_actuel
-    for statut, naissance, attendue in (("militaire", 1990, 59.0),
-                                        ("militaire_officier", 1990, 66.0),
-                                        ("militaire_officier", 1940, 64.0)):
+    for statut, naissance, attendue in (("militaire", 1990, 58.0),
+                                        ("militaire_officier", 1990, 59.0),
+                                        ("militaire_officier", 1940, 57.0)):
         radiation = limite_age.radiation(moteur, _simple(simulateur, statut, naissance, 75))
         assert (radiation.age, radiation.reculs) == (attendue, ()), statut
 
@@ -165,42 +168,31 @@ def test_le_militaire_prend_la_limite_la_plus_haute_de_sa_categorie(simulateur):
 # (loi n° 72-662 du 13 juillet 1972, article 33 et annexe, lus au Journal
 # officiel du 14 juillet 1972, p. 7433 et 7440 à 7442).
 
-def test_sous_le_statut_de_1972_le_non_officier_n_est_radie_qu_a_soixante_ans(simulateur):
+def test_sous_le_statut_de_1972_le_non_officier_est_radie_a_cinquante_cinq_ans(simulateur):
     """L'annexe du statut, II, écrit les limites des militaires non officiers
-    par grade et par corps ; la plus haute, soixante ans, aux lignes « Maître
-    ouvrier » (armée de terre), « Maîtres ouvriers tailleurs et cordonniers »
-    (marine) et « Agent technique principal » (poudres et essences). Le modèle,
-    qui ne saisit ni le grade ni le corps, oppose la plus haute de la
-    catégorie : soixante ans, et non cinquante-sept.
+    par grade et par corps : « Militaire non officier de la gendarmerie »,
+    55 ans. Sans grade ni corps saisis, le modèle présume le sous-officier de
+    gendarmerie (fiche ``limite_age_militaires``, présomptions), et non plus la
+    plus haute limite de la catégorie, soixante ans, celle des maîtres
+    ouvriers.
 
-    Né le 15 janvier 1931, entré à vingt-deux ans en janvier 1953, départ saisi
-    à cinquante-neuf ans : le 1er février 1990. Il n'aura soixante ans que le
-    15 janvier 1991 : il n'est pas radié, et sa pension part de son départ. Ses
-    services vont de janvier 1953 à janvier 1990, trente-sept ans et un mois :
-    148 trimestres, sans bonification du cinquième, diminuée d'une annuité par
-    année servie après cinquante-cinq ans « jusqu'à l'âge de cinquante-huit
-    ans » (L. 12, i) et nulle au-delà (fiche
-    ``bonification_cinquieme_militaires``) ; sa pension se compte donc à
-    148/150. Le modèle le radiait le 1er février 1988, à cinquante-sept ans,
-    sur trente-cinq ans et un mois de services, 140 trimestres : deux annuités
-    de moins. Saisi parti à soixante-deux ans, il est radié à soixante ans, le
-    1er février 1991."""
+    Né le 15 janvier 1931, entré à vingt-deux ans, départ saisi à
+    cinquante-quatre ans : le 1er février 1985. Il n'aura cinquante-cinq ans
+    que le 15 janvier 1986 : il n'est pas radié, et sa pension part de son
+    départ. Saisi parti à soixante-deux ans, il est radié à cinquante-cinq
+    ans, et sa pension part du 1er février 1986."""
     moteur = simulateur.scenario_actuel
-    carriere = _simple(simulateur, "militaire", 1931, 59)
-    assert carriere.date_liquidation == DateMois(1990, 2)
+    carriere = _simple(simulateur, "militaire", 1931, 54)
+    assert carriere.date_liquidation == DateMois(1985, 2)
     assert limite_age.radiation(moteur, carriere) is None
     assert limite_age.radier(moteur, carriere) is carriere
     assert [(d.date, d.motif) for d in departs.departs(moteur, carriere)] == [
-        (DateMois(1990, 2), departs.MOTIF_DEPART)]
-    resultat = moteur.calculer(carriere)
-    assert resultat.trimestres_valides == 148
-    pension, = (p for p in resultat.pensions_par_regime if p.regime == "fonction_publique_etat")
-    assert "× 148/150" in pension.detail
+        (DateMois(1985, 2), departs.MOTIF_DEPART)]
 
     radiation = limite_age.radiation(moteur, _simple(simulateur, "militaire", 1931, 62))
     assert (radiation.fiche, radiation.version, radiation.limite, radiation.age,
-            radiation.reculs) == ("limite_age_militaires", "statut_de_1972", 60.0, 60.0, ())
-    assert radiation.forcee and radiation.date == DateMois(1991, 2)
+            radiation.reculs) == ("limite_age_militaires", "statut_de_1972", 55.0, 55.0, ())
+    assert radiation.forcee and radiation.date == DateMois(1986, 2)
 
 
 def test_le_statut_de_1972_vaut_du_14_juillet_1972(simulateur):
@@ -208,61 +200,70 @@ def test_le_statut_de_1972_vaut_du_14_juillet_1972(simulateur):
     vigueur soit immédiatement, soit pour celles d'entre elles dont les
     conditions d'application doivent être fixées par décrets, à la date
     d'entrée en vigueur de ces décrets » ; la loi est publiée le 14 juillet
-    1972, jour dont LEGI date ses articles. Né le 13 juillet 1915, le
-    non-officier a cinquante-sept ans la veille : la limite d'avant le statut,
-    que la fiche suppose à cinquante-sept ans et que la correction ne touche
-    pas, le radie, et sa pension part du 1er août 1972. Né le 14 juillet 1915,
-    il les a le jour du statut : sa limite est soixante ans, qu'il atteint le
-    14 juillet 1975, et sa pension part du 1er août 1975."""
+    1972, jour dont LEGI date ses articles. Né le 13 juillet 1917, le
+    non-officier a cinquante-cinq ans la veille : c'est la version d'avant le
+    statut, supposée à la même limite, qui le radie. Né le 14 juillet 1917, il
+    les a le jour du statut, qui le radie. Leur pension part du 1er août
+    1972."""
     moteur = simulateur.scenario_actuel
     veille = limite_age.radiation(moteur, _simple(
-        simulateur, "militaire", 1915, 62, mois_naissance=7, jour_naissance=13))
-    assert (veille.limite, veille.age, veille.date) == (57.0, 57.0, DateMois(1972, 8))
+        simulateur, "militaire", 1917, 62, mois_naissance=7, jour_naissance=13))
+    assert (veille.version, veille.limite, veille.age, veille.date) \
+        == ("avant_1972", 55.0, 55.0, DateMois(1972, 8))
     jour_meme = limite_age.radiation(moteur, _simple(
-        simulateur, "militaire", 1915, 62, mois_naissance=7, jour_naissance=14))
+        simulateur, "militaire", 1917, 62, mois_naissance=7, jour_naissance=14))
     assert (jour_meme.version, jour_meme.limite, jour_meme.age, jour_meme.date) \
-        == ("statut_de_1972", 60.0, 60.0, DateMois(1975, 8))
+        == ("statut_de_1972", 55.0, 55.0, DateMois(1972, 8))
 
 
 def test_le_statut_de_1972_vaut_jusqu_a_son_abrogation_le_1er_juillet_2005(simulateur):
     """La loi n° 2005-270 du 24 mars 2005, article 92, 21°, abroge « La loi n°
     72-662 du 13 juillet 1972 portant statut général des militaires » ; LEGI
-    arrête ses articles au 1er juillet 2005. Né le 15 juin 1945, le non-officier
-    a soixante ans le 15 juin 2005, sous le statut de 1972 encore : radié à
-    soixante ans, sa pension part du 1er juillet 2005, et non du 1er juillet
-    2002, à cinquante-sept ans."""
+    arrête ses articles au 1er juillet 2005. Né le 15 juin 1950, le non-officier
+    a cinquante-cinq ans le 15 juin 2005, sous le statut de 1972 encore : radié
+    à cinquante-cinq ans, sa pension part du 1er juillet 2005. Né le 15 juillet
+    1950, il ne les a que sous le statut de 2005, dont la limite présumée est
+    cinquante-six ans : radié le 15 juillet 2006, sa pension part du 1er août
+    2006."""
     moteur = simulateur.scenario_actuel
     radiation = limite_age.radiation(moteur, _simple(
-        simulateur, "militaire", 1945, 62, mois_naissance=6))
+        simulateur, "militaire", 1950, 62, mois_naissance=6))
     assert (radiation.version, radiation.limite, radiation.age, radiation.date) \
-        == ("statut_de_1972", 60.0, 60.0, DateMois(2005, 7))
+        == ("statut_de_1972", 55.0, 55.0, DateMois(2005, 7))
+    radiation = limite_age.radiation(moteur, _simple(
+        simulateur, "militaire", 1950, 62, mois_naissance=7))
+    assert (radiation.version, radiation.limite, radiation.age, radiation.date) \
+        == ("loi_de_2005", 56.0, 56.0, DateMois(2006, 8))
 
 
-def test_sous_le_statut_de_1972_l_officier_garde_soixante_quatre_ans(simulateur):
-    """L'annexe, I, a) : soixante-quatre ans à la ligne « Contrôleur général »,
-    la plus haute limite des officiers, que la loi n° 75-1000 du 30 octobre
-    1975 (article 2, A) ne touche pas. Né le 15 janvier 1940, l'officier a
-    soixante-quatre ans le 15 janvier 2004 : radié ce jour, sa pension part du
-    1er février 2004, comme avant la correction, mais sur un texte lu."""
+def test_sous_le_statut_de_1972_l_officier_a_la_limite_du_colonel_des_armes(simulateur):
+    """La loi n° 75-1000 du 30 octobre 1975, article 2, A, 1°, récrit le
+    tableau des « Officiers des armes et services autres que les officiers
+    techniciens » : à la colonne des « Officiers des armes de l'armée de
+    terre », 57 ans à la ligne « Colonel ou capitaine de vaisseau » (Journal
+    officiel du 31 octobre 1975, p. 11228). Sans grade saisi, le modèle présume
+    l'officier des armes à sa limite la plus haute hors des généraux, et non
+    plus le contrôleur général, soixante-quatre ans. Né le 15 janvier 1940,
+    l'officier a cinquante-sept ans le 15 janvier 1997 : sa pension part du
+    1er février 1997."""
     moteur = simulateur.scenario_actuel
     radiation = limite_age.radiation(moteur, _simple(simulateur, "militaire_officier", 1940, 75))
     assert (radiation.version, radiation.limite, radiation.age, radiation.date) \
-        == ("statut_de_1972", 64.0, 64.0, DateMois(2004, 2))
+        == ("statut_de_1972", 57.0, 57.0, DateMois(1997, 2))
 
 
-def test_hors_du_statut_de_1972_la_limite_du_militaire_ne_bouge_pas(simulateur):
-    """Ce que la correction ne touche pas : avant le 14 juillet 1972, la limite
-    supposée du non-officier, cinquante-sept ans (né en 1905, il les a en
-    1962), et celle de l'officier, soixante-quatre (né en 1900, en 1964) ;
-    depuis le 1er juillet 2005, où le statut de 2005 n'est pas lu, les
-    cinquante-sept ans supposés du non-officier (né en 1950, il les a en 2007) ;
-    et les limites de la loi de 2010, cinquante-neuf ans pour le non-officier
-    né en 1990."""
+def test_hors_du_statut_de_1972_la_limite_presumee_du_militaire(simulateur):
+    """Avant le 14 juillet 1972, les limites supposées, celles que le statut
+    de 1972 donne aux corps présumés : cinquante-cinq ans au non-officier (né
+    en 1905, il les a en 1960) et cinquante-sept à l'officier (né en 1900, en
+    1957). Depuis le 1er juillet 2005, les cinquante-six ans du sous-officier
+    de gendarmerie (né en 1951, il a cinquante-cinq ans en 2006 et cinquante-six
+    en 2007) ; depuis la loi de 2010, cinquante-huit ans (né en 1990)."""
     moteur = simulateur.scenario_actuel
-    for statut, naissance, attendue in (("militaire", 1905, (57.0, DateMois(1962, 2))),
-                                        ("militaire_officier", 1900, (64.0, DateMois(1964, 2))),
-                                        ("militaire", 1950, (57.0, DateMois(2007, 2))),
-                                        ("militaire", 1990, (59.0, DateMois(2049, 2)))):
+    for statut, naissance, attendue in (("militaire", 1905, (55.0, DateMois(1960, 2))),
+                                        ("militaire_officier", 1900, (57.0, DateMois(1957, 2))),
+                                        ("militaire", 1951, (56.0, DateMois(2007, 2))),
+                                        ("militaire", 1990, (58.0, DateMois(2048, 2)))):
         radiation = limite_age.radiation(moteur, _simple(simulateur, statut, naissance, 75))
         assert (radiation.age, radiation.date) == attendue, (statut, naissance)
         assert radiation.limite == radiation.age and radiation.reculs == ()

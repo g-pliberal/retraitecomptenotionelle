@@ -1,0 +1,55 @@
+# Les deux âges de la décote des militaires, VERSION PAR VERSION
+# ---------------------------------------------------------------
+# La table de chaque version de la fiche `decote_des_militaires` (note de
+# décision 0009) : les âges du II de L. 14 du code des pensions civiles et
+# militaires, tels que chaque texte les écrit, SANS FUSION. Le II applique au
+# militaire la décote des civils (le I) quand sa limite d'âge atteint un seuil
+# (`seuil_de_limite_d_age`) et qu'il est mis à la retraite à compter d'un âge
+# (`age_de_mise_a_la_retraite`) ; les autres ont la décote propre aux
+# militaires.
+#
+# `entree_en_vigueur` est la date d'effet de la rédaction : le 1er janvier
+# 2004 pour la loi n° 2003-775 (cinquante-cinq et cinquante ans) ; le 1er
+# juillet 2011 pour la loi n° 2010-1330 (cinquante-sept et cinquante-deux ans),
+# dont l'article 23, II, renvoie la montée à un décret : le décret n° 2011-754,
+# article 10 (« conformément aux tableaux figurant aux articles 1er et 2 »),
+# quatre mois par génération, pour les pensions liquidées à compter du 1er
+# juillet 2011 (article 12) ; puis, le 1er janvier 2012, le décret n°
+# 2011-2103, article 7, qui renvoie aux tableaux de son article 1er : ceux
+# des fonctionnaires dont l'âge était de cinquante et de cinquante-cinq ans
+# sont à son article 2, cinq mois par génération à partir de 1952. `generation`
+# ouvre la ligne, `generation_fin` est la première génération qu'elle ne vise
+# plus (`2100` : sans fin) ; `1961.5` pour le 1er juillet 1961. Lues dans
+# l'index LEGI et l'index JORF du dépôt le 24 novembre 2026 ; à écrire par un
+# récupérateur à l'intégration.
+# `fiabilite` vaut `haute` : la valeur est recopiée du texte, sans contrôle
+# automatique ; elle passera à `certifiee` quand un récupérateur l'écrira.
+entree_en_vigueur,article,nature,generation,generation_fin,age,fiabilite
+2004-01-01,L14,age_de_mise_a_la_retraite,1900,2100,50.00,haute
+2004-01-01,L14,seuil_de_limite_d_age,1900,2100,55.00,haute
+2011-07-01,D2011-754-2,age_de_mise_a_la_retraite,1900,1961.5,50.00,haute
+2011-07-01,D2011-754-2,age_de_mise_a_la_retraite,1961.5,1962,50.33,haute
+2011-07-01,D2011-754-2,age_de_mise_a_la_retraite,1962,1963,50.67,haute
+2011-07-01,D2011-754-2,age_de_mise_a_la_retraite,1963,1964,51.00,haute
+2011-07-01,D2011-754-2,age_de_mise_a_la_retraite,1964,1965,51.33,haute
+2011-07-01,D2011-754-2,age_de_mise_a_la_retraite,1965,1966,51.67,haute
+2011-07-01,D2011-754-2,age_de_mise_a_la_retraite,1966,2100,52.00,haute
+2011-07-01,D2011-754-2,seuil_de_limite_d_age,1900,1956.5,55.00,haute
+2011-07-01,D2011-754-2,seuil_de_limite_d_age,1956.5,1957,55.33,haute
+2011-07-01,D2011-754-2,seuil_de_limite_d_age,1957,1958,55.67,haute
+2011-07-01,D2011-754-2,seuil_de_limite_d_age,1958,1959,56.00,haute
+2011-07-01,D2011-754-2,seuil_de_limite_d_age,1959,1960,56.33,haute
+2011-07-01,D2011-754-2,seuil_de_limite_d_age,1960,1961,56.67,haute
+2011-07-01,D2011-754-2,seuil_de_limite_d_age,1961,2100,57.00,haute
+2012-01-01,D2011-2103-2,age_de_mise_a_la_retraite,1900,1961.5,50.00,haute
+2012-01-01,D2011-2103-2,age_de_mise_a_la_retraite,1961.5,1962,50.33,haute
+2012-01-01,D2011-2103-2,age_de_mise_a_la_retraite,1962,1963,50.75,haute
+2012-01-01,D2011-2103-2,age_de_mise_a_la_retraite,1963,1964,51.17,haute
+2012-01-01,D2011-2103-2,age_de_mise_a_la_retraite,1964,1965,51.58,haute
+2012-01-01,D2011-2103-2,age_de_mise_a_la_retraite,1965,2100,52.00,haute
+2012-01-01,D2011-2103-2,seuil_de_limite_d_age,1900,1956.5,55.00,haute
+2012-01-01,D2011-2103-2,seuil_de_limite_d_age,1956.5,1957,55.33,haute
+2012-01-01,D2011-2103-2,seuil_de_limite_d_age,1957,1958,55.75,haute
+2012-01-01,D2011-2103-2,seuil_de_limite_d_age,1958,1959,56.17,haute
+2012-01-01,D2011-2103-2,seuil_de_limite_d_age,1959,1960,56.58,haute
+2012-01-01,D2011-2103-2,seuil_de_limite_d_age,1960,2100,57.00,haute
