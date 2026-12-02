@@ -106,6 +106,7 @@ from retraite_notionnelle.donnees.equilibre import (
 from retraite_notionnelle.donnees.population import Population
 from retraite_notionnelle.revalorisation_servie import RevalorisationServie
 from facade import Simulateur, ouvrir
+from outils_pont import base_au_depart_declare
 from outils_garantie import cout_garantie, cout_garantie_par_sexe
 
 
@@ -2605,7 +2606,7 @@ def test_les_trimestres_pour_enfants_datent_le_taux_plein():
         assert resultat.taux_liquidation == pytest.approx(0.5)
         assert resultat.trimestres_valides >= resultat.trimestres_requis
         plus_tot = actuel.calculer(cas._carriere(simulateur, generation, age - 0.25))
-        assert not plus_tot.liquidation_ouverte
+        assert not base_au_depart_declare(plus_tot)["liquidation_ouverte"]
 
 
 def test_la_variante_absolue_reproduit_l_ancienne_grille():

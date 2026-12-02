@@ -31,6 +31,7 @@ from retraite_notionnelle.impot_revenu import (
 
 import facade
 from facade import Carriere, Simulateur, foyer, releve
+from outils_pont import base_au_depart_declare
 
 RACINE = Path(__file__).resolve().parents[1]
 REGISTRE = RACINE / "data" / "reference" / "referents.yaml"
@@ -918,7 +919,10 @@ def test_nos_retraites_ouvre_decote_et_surcote_comme_le_depot_sauf_ses_erreurs(
     resultat = moteur_2019.calculer(_carriere_nos_retraites(moteur_2019, *cas))
     base = 0.75 if FAMILLES_NR[cas[4]][1] == "fonctionnaire_etat" else 0.5
     taux = resultat.taux_liquidation / base
-    au_depot = (resultat.liquidation_ouverte, round(100 * max(0.0, 1 - taux), 6),
+    # L'ouverture de la base au départ : l'Agirc-Arrco qui s'y demande seule
+    # (accord du 18 mars 2011) ne l'ouvre pas.
+    au_depot = (base_au_depart_declare(resultat)["liquidation_ouverte"],
+                round(100 * max(0.0, 1 - taux), 6),
                 round(100 * max(0.0, taux - 1), 6))
     assert au_depot[:len(attendu)] == pytest.approx(attendu, abs=1e-6), (
         f"nosretraites_cas_types, {cas} : {chez_lui} chez lui, {au_depot} au dépôt, "
@@ -940,7 +944,7 @@ def test_le_droit_au_31_aout_2023_garde_les_trimestres_d_enfant_reputes_cotises(
     sans_enfant = moteur_2019.calculer(
         _carriere_nos_retraites(moteur_2019, *cas[:4], "aucune", cas[5]))
     assert (mere.liquidation_ouverte, mere.motif_ouverture) == (True, "carriere_longue")
-    assert not sans_enfant.liquidation_ouverte
+    assert not base_au_depart_declare(sans_enfant)["liquidation_ouverte"]
 
 
 # ---- EDIFIS, rejoué : l'Agirc-Arrco ---------------------------------------------
