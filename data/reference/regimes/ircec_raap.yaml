@@ -119,6 +119,8 @@ cotisation:
     points_maximum: 6
     assiette_forfaitaire: raap_classe_speciale
     assiette_repere_smic: 1
+    textes:
+      cotisation_par_classes: {id: LEGIARTI000006781619, depuis: "1981-01-01"}
     notes: >-
       LA CLASSE SPÉCIALE, SIX POINTS PAR AN. De 1981 à 2015, « le régime
       comporte cinq classes de cotisation ainsi définies : Classe

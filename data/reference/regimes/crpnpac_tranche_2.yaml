@@ -111,6 +111,8 @@ liquidation:
     decote_par_la_duree_seule: decote_crpn
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion]
+    textes:
+      decote_par_la_duree_seule: {id: LEGIARTI000044496243, depuis: "2022-01-01"}
     notes: >-
       DEPUIS LE 1ER JANVIER 2022, LA DURÉE SEULE. « La pension est dite à
       taux plein si l'affilié justifie […] d'au moins trente annuités […].

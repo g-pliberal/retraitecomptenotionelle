@@ -225,6 +225,8 @@ liquidation:
     age_sans_coefficient_de_l_inapte: 62
     categories_sans_coefficient: [taux_plein_anciens_deportes_internes, taux_plein_anciens_combattants_prisonniers]
     avantages_non_contributifs: [reversion, majoration_enfants]
+    textes:
+      surcote_trimestres_cotises: {id: JORFARTI000047977908, depuis: "2024-01-01"}
     notes: >-
       Appel ramené à 129,5 %, soit 8,16 %. C'est le dernier taux que le
       barème de l'IPP porte, et il le porte encore pour 2026 : la caisse,

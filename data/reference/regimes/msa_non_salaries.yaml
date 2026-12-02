@@ -543,6 +543,8 @@ liquidation:
     calcul_provisoire_non_salaries: pension_non_salaries_agricoles_2026
     avantages_non_contributifs:
       [majoration_enfants, minimum_vieillesse, pension_majoree_reference, reversion]
+    textes:
+      salaire_reference_par_generation: {id: LEGIARTI000051289367, depuis: "2026-01-01"}
     notes: >-
       LES PENSIONS DE 2026 ET DE 2027 SONT LIQUIDÉES DEUX FOIS. D'abord par
       les dispositions de l'ancienne section du code rural, « dans leur
@@ -720,6 +722,8 @@ cotisation:
     bareme_points: retraite_proportionnelle_msa
     assiette_repere_smic: 400
     assiette_plancher: assiette_minimale_agricole
+    textes:
+      assiette_plancher: {id: LEGIARTI000006774785, depuis: "1990-01-01"}
   - du: 2003-01-01
     au: 2004-01-01
     assiette: plafonnee

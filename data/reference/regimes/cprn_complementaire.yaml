@@ -123,6 +123,9 @@ liquidation:
     surcote_trimestres_cotises: surcote_par_age_seul
     surcote_age_maximum: 70
     avantages_non_contributifs: [reversion]
+    textes:
+      surcote_points: {id: JORFARTI000028387445, depuis: "2014-01-01"}
+      surcote_trimestres_cotises: {id: JORFARTI000028387445, depuis: "2014-01-01"}
     notes: >-
       VERSION DU 1ER JANVIER 2014 (LEGIARTI000028325795, décret n°
       2013-1157) : le taux de la section C n'est plus écrit dans le décret

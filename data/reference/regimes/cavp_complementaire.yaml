@@ -143,6 +143,8 @@ liquidation:
     surcote_trimestres_maximum: 12
     effet_au_trimestre_civil: [2009-06-07, null]
     avantages_non_contributifs: [reversion, majoration_enfants]
+    textes:
+      surcote_points: {id: JORFARTI000024270214, depuis: "2011-06-30"}
     notes: >-
       AU 30 JUIN 2011, et non au 1er janvier 2012 : l'arrêté du 23 juin
       2011 (JORFTEXT000024270202), publié le 29 juin sans date propre,

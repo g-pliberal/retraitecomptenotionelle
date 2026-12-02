@@ -379,6 +379,62 @@ RENVOIS_RANGES = {
     # RAFP : décret n° 2004-569, article 6 : depuis le 3 juin 2011, l'ouverture
     # des droits est subordonnée à « l'âge mentionné à l'article L. 161-17-2 ».
     ("rafp", "age_ouverture_par_generation", 2011): ("LEGIARTI000024113145", "2011-06-03"),
+    # Les statuts des sections libérales, approuvés par arrêté. CAVP : l'arrêté
+    # du 23 juin 2011, annexe, publié le 29 juin sans date propre : la pension
+    # « est majorée lorsqu'elle est liquidée au-delà de l'âge permettant
+    # d'obtenir une retraite à taux plein » ; et, pour les directeurs de
+    # laboratoire, la prestation à « l'âge fixé à l'article L. 351-8 (1°) »
+    # (article 12), demandée dès « l'âge fixé à l'article L. 161-17-2 »
+    # (article 14).
+    ("cavp_complementaire", "surcote_points", 2011): ("JORFARTI000024270214", "2011-06-30"),
+    ("asv_directeurs_laboratoire", "age_ouverture_par_generation", 2011):
+        ("JORFARTI000024270214", "2011-06-30"),
+    ("asv_directeurs_laboratoire", "age_taux_plein_par_generation", 2011):
+        ("JORFARTI000024270214", "2011-06-30"),
+    # CPRN : l'arrêté du 16 décembre 2013, qui « prend effet au 1er janvier
+    # 2014 » (article 2), rédige l'article 16 : la majoration « à la pension
+    # des notaires ayant continué à exercer et à cotiser », « 0,5 % par
+    # trimestre au-delà de l'âge du taux plein, jusqu'à l'âge de 70 ans ».
+    ("cprn_complementaire", "surcote_points", 2014): ("JORFARTI000028387445", "2014-01-01"),
+    ("cprn_complementaire", "surcote_trimestres_cotises", 2014):
+        ("JORFARTI000028387445", "2014-01-01"),
+    # Cavamac : l'arrêté du 4 août 2023, annexe, 7°, a, en vigueur le 1er janvier
+    # 2024 (article 2) : à l'article 16 des statuts, qui majore la pension par
+    # année au-delà de l'âge du taux plein, « le mot : « différée » est remplacée
+    # par les mots : « cotisée dans le présent régime » ».
+    ("cavamac_complementaire", "surcote_trimestres_cotises", 2024):
+        ("JORFARTI000047977908", "2024-01-01"),
+    # Ircec, RAAP : décret n° 62-420, article 2, rédaction du 25 juillet 1981 :
+    # « A compter du 1er janvier 1981, le régime comporte cinq classes de
+    # cotisation », dont la « Classe spéciale : portant attribution annuelle de
+    # 6 points de retraite ».
+    ("ircec_raap", "cotisation_par_classes", 1981): ("LEGIARTI000006781619", "1981-01-01"),
+    # CRPN : R. 426-11, II, du code de l'aviation civile, rédaction du décret
+    # n° 2021-1637, « applicables aux pensions prenant effet à compter du
+    # 1er janvier 2022 » : le taux plein à trente annuités, et « une décote égale
+    # à 5 % par annuité manquante ».
+    ("crpnpac", "decote_par_la_duree_seule", 2022): ("LEGIARTI000044496243", "2022-01-01"),
+    ("crpnpac_tranche_2", "decote_par_la_duree_seule", 2022):
+        ("LEGIARTI000044496243", "2022-01-01"),
+    # Cavimac : décret n° 2006-1325, article 2, II, en vigueur le lendemain de sa
+    # publication : la pension d'avant 1998 allouée dès soixante ans, au
+    # « coefficient de minoration fixé au 2° du I et au II de l'article R. 351-27 »,
+    # qui compte les trimestres jusqu'à l'âge du 1° de L. 351-8.
+    ("cavimac", "age_taux_plein_par_generation", 2006): ("JORFARTI000001085913", "2006-11-02"),
+    # Exploitants agricoles. Décret n° 90-498, article 9, II : le montant des
+    # cotisations annuelles de vieillesse du a et du b de l'article 1123 du code
+    # rural « ne peut être inférieur à celui des cotisations qui seraient
+    # calculées respectivement sur un revenu égal à 800 et 400 fois le montant du
+    # salaire minimum de croissance en vigueur au 1er janvier de l'année
+    # considérée » ; 400 pour le b, la cotisation qui ouvre les points ; et
+    # « pour l'année 1990 », sur les bases « définies à l'article 9 » (article 2). L. 732-18, rédaction de la loi n° 2025-199, pour les pensions prenant
+    # effet à compter du 1er janvier 2026 : calculées « dans les conditions
+    # définies aux chapitres Ier à IV […] du titre V du livre III du code de la
+    # sécurité sociale », le « salaire annuel de base » devenant le « revenu
+    # annuel moyen ».
+    ("msa_non_salaries", "assiette_plancher", 1990): ("LEGIARTI000006774785", "1990-01-01"),
+    ("msa_non_salaries", "salaire_reference_par_generation", 2026):
+        ("LEGIARTI000051289367", "2026-01-01"),
 }
 
 

@@ -178,6 +178,7 @@ liquidation:
       [minimum_contributif, minimum_vieillesse, reversion]
     textes:
       age_ouverture_par_generation: {id: JORFARTI000001085913, depuis: "2006-11-02"}
+      age_taux_plein_par_generation: {id: JORFARTI000001085913, depuis: "2006-11-02"}
     notes: >-
       Taux repris du régime général, comme l'exigent R. 382-89 pour la part
       de l'assuré et R. 382-90 pour celle de la congrégation : « le taux de

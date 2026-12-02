@@ -133,6 +133,9 @@ liquidation:
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion]
+    textes:
+      age_ouverture_par_generation: {id: JORFARTI000024270214, depuis: "2011-06-30"}
+      age_taux_plein_par_generation: {id: JORFARTI000024270214, depuis: "2011-06-30"}
     notes: >-
       AU 30 JUIN 2011, et non au 1er janvier 2009, POUR LA LIQUIDATION :
       l'arrêté du 23 juin 2011 (JORFTEXT000024270202, annexe,
