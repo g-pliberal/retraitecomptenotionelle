@@ -22116,7 +22116,7 @@ null
 "id":"age_annulation_decote",
 "versions":[
 {"bornes":{"liquidation.date_effet":[null,"1983-04-01"]},"exception_de":null,"fiabilite":1,"id":"avant_l_ordonnance_de_1982","parametres":{"age":null},"texte":null},
-{"bornes":{"liquidation.date_effet":["1983-04-01","1985-12-21"]},"exception_de":null,"fiabilite":1,"id":"ordonnance_de_1982","parametres":{"age":65},"texte":"LEGIARTI000006275868"},
+{"bornes":{"liquidation.date_effet":["1983-04-01","1985-12-21"]},"exception_de":null,"fiabilite":1,"id":"ordonnance_de_1982","parametres":{"age":65},"texte":"LEGIARTI000006760657"},
 {"bornes":{"liquidation.date_effet":["1985-12-21","2011-07-01"]},"exception_de":null,"fiabilite":2,"id":"soixante_cinq_ans","parametres":{"age":65},"texte":"LEGIARTI000006749434"},
 {"bornes":{"liquidation.date_effet":["2011-07-01",null]},"exception_de":null,"fiabilite":2,"id":"age_legal_plus_cinq","parametres":{},"renvois":[{"date":"liquidation.date_effet","de":"assure","fiche":"age_legal_par_generation","mois":60,"valeur":"age"}],"texte":"LEGIARTI000023030950"}
 ]
@@ -25908,7 +25908,7 @@ null
 "id":"age_annulation_decote",
 "versions":[
 {"bornes":{"liquidation.date_effet":[null,"1983-04-01"]},"exception_de":null,"fiabilite":1,"id":"avant_l_ordonnance_de_1982","parametres":{"age":null},"texte":null},
-{"bornes":{"liquidation.date_effet":["1983-04-01","1985-12-21"]},"exception_de":null,"fiabilite":1,"id":"ordonnance_de_1982","parametres":{"age":65},"texte":"LEGIARTI000006275868"},
+{"bornes":{"liquidation.date_effet":["1983-04-01","1985-12-21"]},"exception_de":null,"fiabilite":1,"id":"ordonnance_de_1982","parametres":{"age":65},"texte":"LEGIARTI000006760657"},
 {"bornes":{"liquidation.date_effet":["1985-12-21","2011-07-01"]},"exception_de":null,"fiabilite":2,"id":"soixante_cinq_ans","parametres":{"age":65},"texte":"LEGIARTI000006749434"},
 {"bornes":{"liquidation.date_effet":["2011-07-01","2023-09-01"]},"exception_de":null,"fiabilite":2,"id":"age_legal_plus_cinq","parametres":{},"renvois":[{"date":"liquidation.date_effet","de":"assure","fiche":"age_legal_par_generation","mois":60,"valeur":"age"}],"texte":"LEGIARTI000023030950"},
 {
