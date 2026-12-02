@@ -1557,13 +1557,15 @@ function etrangerFormulaire(saisie, contexte) {
         periode === null || periode.activite === ACTIVITES_A_L_ETRANGER[0][0]
           ? "" : periode.activite)
       + g.liste(`etranger${rang}_avv`, "Assurance volontaire",
-        [["", "aucune"], ["1", "1re catégorie"], ["2", "2e catégorie"], ["3", "3e catégorie"]],
+        [["", "aucune"], ["1", "1re catégorie"], ["2", "2e catégorie"], ["3", "3e catégorie"],
+          ["4", "4e catégorie"]],
         periode?.avv ?? "", "", {},
         rang > 1 ? "" : "Le salarié expatrié qui cotise à l'assurance volontaire de la "
           + "Caisse des Français de l'étranger valide ses trimestres comme en France, "
           + "sur un salaire forfaitaire : le plafond de la sécurité sociale en 1re "
-          + "catégorie, ses trois quarts en 2e, sa moitié en 3e, son quart avant le "
-          + "trimestre de ses vingt-deux ans.");
+          + "catégorie, ses trois quarts en 2e, sa moitié en 3e, son quart en 4e, "
+          + "d'office depuis 1969 jusqu'au trimestre de ses vingt-deux ans. Avant "
+          + "1969, l'ordre était inverse : la 1re classe d'alors se déclare en 4e.");
     return ligne(`Période hors de France n° ${rang}`, champs, periode === null);
   });
   const pensions = [...saisie.pensions_etrangeres, null].slice(0, ETRANGER_MAXIMUM);

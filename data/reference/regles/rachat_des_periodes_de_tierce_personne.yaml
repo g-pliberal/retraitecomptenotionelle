@@ -1,0 +1,823 @@
+schema_version: 1
+id: rachat_des_periodes_de_tierce_personne
+intitule: >-
+  La personne qui a rempli, sans être rémunérée, les fonctions et obligations de la
+  tierce personne auprès de son conjoint ou d'un membre de sa famille infirme ou
+  invalide peut racheter les cotisations d'assurance volontaire vieillesse de ces
+  périodes, depuis le 1er juillet 1930 (loi n° 65-883 du 20 octobre 1965, article 2 ;
+  décret n° 88-673 du 6 mai 1988). Le rachat porte à son compte, comme un salaire, le
+  forfait de sa catégorie, la 3e (la moitié du plafond) depuis 1980, et lui donne des
+  trimestres cotisés. Ouvert par les décrets de 1966 et de 1980 pour des délais brefs,
+  rouvert par celui de 1988 pour les demandes présentées avant le 1er janvier 2003, il
+  est fermé par le texte de 2003 à 2010, quand la caisse le reçoit dans les dix ans qui
+  suivent la fin des fonctions ; depuis 2011, il se demande dans ce délai, à un prix
+  revalorisé et actualisé de 2,5 % par année à la date de la proposition de rachat.
+domaine: cotisations
+regimes: [regime_general]
+etape: acquerir_les_droits
+face: droit
+etat: pas_encore_modelisee
+effet: Non saisissable dans le simulateur, comme tous les rachats (fiche rachats_et_versements).
+lit:
+- >-
+  les périodes où la personne a rempli les fonctions de tierce personne, leurs dates,
+  et son lien avec l'infirme ou l'invalide (la saisie n'a pas ces périodes)
+- >-
+  la date de dépôt de la demande de rachat, que la caisse fixe au premier jour du mois
+  qui suit la réception de l'imprimé (demande.rachat ; voir
+  sources.lectures_divergentes) ; l'âge du demandeur à cette date pour les demandes de
+  1992 à 2010 ; depuis 2003, la date où les fonctions
+  ont cessé, d'où court le délai ; depuis 2011, celle de la proposition de rachat, que
+  la caisse retient pour celle du versement
+- >-
+  le plafond annuel (data/reference/macro/plafond_securite_sociale.csv), dont la
+  moitié fait la 3e catégorie, et pour 1930 à 1970 le tableau annexé à l'arrêté du 4
+  juillet 1980 (tables/rachat_salaires_forfaitaires_1930_1970.csv, colonne moitie)
+- >-
+  les coefficients de revalorisation des salaires portés au compte
+  (data/reference/legislation/revalorisation_salaires.csv, depuis le 1er octobre 2017
+  seulement) ; depuis 2011, les taux de la vieillesse du régime général
+  (data/reference/regimes/taux_cotisation_annuels.csv), avant, ceux de l'assurance
+  volontaire (barème de la Cnav)
+ecrit:
+- >-
+  pour chaque trimestre civil racheté, le quart du forfait annuel de la catégorie,
+  porté au compte du régime général comme un salaire de l'année rachetée (supposé :
+  voir sources.a_relire)
+- >-
+  des trimestres d'assurance, cotisés (exposé de la Cnav « Période rachetable », §
+  Incidence sur la retraite)
+dates_qui_decident:
+- demande.rachat
+versions:
+- id: sans_droit_avant_1966
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006755713, article: "loi n° 65-883 du 20 octobre 1965, article 2", en_vigueur: 1965-10-21,
+     citation: "« La personne qui justifie avoir rempli les fonctions et obligations de la tierce personne auprès d'un infirme ou invalide, dans les conditions visées à l'article précédent peut acquérir des droits à l'assurance volontaire, pour la couverture du risque vieillesse, moyennant le versement des cotisations afférentes aux périodes pendant lesquelles elle a rempli ces fonctions. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006755714, article: "loi n° 65-883 du 20 octobre 1965, article 3", en_vigueur: 1965-10-21,
+     citation: "« Un décret déterminera les modalités d'application de la présente loi et précisera, notamment, les délais dans lesquels les intéressés devront demander leur affiliation, le mode de calcul des cotisations et les coefficients de revalorisation qui leur seront applicables. »",
+     lu_le: 2026-11-24}
+  bornes:
+    demande.rachat: [null, 1966-12-31]   # le décret n° 66-1058, qui applique la loi, entre en vigueur le 31 décembre 1966
+  contenu:
+    droit: aucun
+    raison: >-
+      la faculté de racheter naît de l'article 2 de la loi n° 65-883, qui attend son
+      décret pour les délais, le calcul et les coefficients (article 3) ; le décret n°
+      66-1058 l'applique le 31 décembre 1966 (article 7). Avant lui, aucun texte ne dit
+      comment racheter
+    parametres:
+      existe: false
+  exemples: aucun trouvé
+- id: loi_65_883
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006761896, article: "décret n° 66-1058 du 30 décembre 1966, article 7", en_vigueur: 1966-12-31,
+     citation: "« Les personnes visées au second alinéa de l'article L. 244 du Code de la sécurité sociale ainsi que les personnes visées à l'article 2 de la loi du 20 octobre 1965 peuvent, pour les périodes durant lesquelles elles ont exercé, depuis le 1er juillet 1930, les fonctions et obligations de la tierce personne auprès de leur conjoint ou d'un membre de leur famille infirme ou invalide et bénéficiaire, à ce titre, d'une allocation ou majoration, acquérir des droits à l'assurance volontaire vieillesse, moyennant le versement de cotisations afférentes à ces périodes. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006761899, article: "décret n° 66-1058, article 9", en_vigueur: 1966-12-31,
+     citation: "« Un arrêté du ministre des Affaires sociales détermine, en fonction des catégories visées à l'article 5, les sommes forfaitaires à prendre en considération pour le calcul, à raison de 9 p. 100, des cotisations à verser pour les périodes au titre desquelles l'adhésion à l'assurance volontaire vieillesse est sollicitée. Les cotisations correspondant aux sommes forfaitaires visées à l'alinéa précédent sont majorées, compte tenu des coefficients de revalorisation servant au calcul des pensions et rentes en vigueur à la date de promulgation de la loi du 20 octobre 1965 susvisée. Le versement des cotisations de rachat peut être échelonné, avec l'accord de la caisse compétente, sur une période dont la durée ne peut excéder quatre ans. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006761893, article: "décret n° 66-1058, article 5", en_vigueur: 1966-12-31,
+     citation: "« […] Il est égal : Pour la première catégorie, à 25 p. 100 de ce plafond ; Pour la seconde catégorie, à 50 p. 100 dudit plafond. […] »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006761900, article: "décret n° 66-1058, article 10", en_vigueur: 1966-12-31,
+     citation: "« La demande de rachat ne peut concerner des périodes postérieures à la date d'entrée en jouissance d'une pension ou rente de vieillesse. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006761901, article: "décret n° 66-1058, article 11", en_vigueur: 1966-12-31,
+     citation: "« Les droits des personnes qui demandent le bénéfice des dispositions de l'article 2 de la loi du 20 octobre 1965 sont liquidés suivant les règles en vigueur pour le régime général de l'assurance vieillesse. Toutefois, les personnes âgées d'au moins soixante ans au 1er avril 1946 restent régies par les dispositions du décret du 28 octobre 1935 et des textes qui l'ont complété et modifié. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006761902, article: "décret n° 66-1058, article 12", en_vigueur: 1966-12-31,
+     citation: "« Les bénéficiaires des dispositions du présent décret, âgés au 31 octobre 1965 d'au moins soixante-cinq ans ou, en cas d'inaptitude, soixante ans, peuvent obtenir la liquidation de leurs droits à l'assurance vieillesse à compter, au plus tôt, du 1er novembre 1965, sous réserve que leur demande de pension ou de rente soit formulée dans le délai de trois mois qui suivra leur demande de rachat. […] »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006761903, article: "décret n° 66-1058, article 13", en_vigueur: 1966-12-31,
+     citation: "« La mise en paiement des pensions ou rentes correspondant au rachat est ajournée jusqu'au moment où le versement des cotisations de rachat est terminé. »",
+     lu_le: 2026-11-24}
+  - {id: JORFTEXT000000847647, article: "arrêté du 16 janvier 1967 (titre seul à l'index JORF : « COTISATIONS DE RACHAT D'ASSURANCE VOLONTAIRE VIEILLESSE EN CE QUI CONCERNE LA « TIERCE PERSONNE » »)", publie_le: 1967-02-08, lu_le: 2026-11-24}
+  - reference: "Cnav, exposé « Conditions relatives à la fonction de tierce personne » (versement_volontaire_cotisation_rachat_assistance_invalide_ex), § Anciennes dispositions"
+    citation: "« Avant la loi du 02/01/1978, la personne assistée devait bénéficier d'un avantage pour tierce personne au titre d'un régime social légal ou réglementaire. Décret 66/1058 du 30/12/1966 »"
+    lu_le: 2026-11-24
+  nee_de: LEGIARTI000006761896
+  bornes:
+    demande.rachat: [1966-12-31, 1980-07-17]   # 17 juillet 1980 : le décret n° 80-541, publié ce jour, abroge celui de 1966
+  contenu:
+    droit: >-
+      la personne qui adhère à l'assurance volontaire comme tierce personne (fiche
+      assurance_volontaire_tierce_personne), et celle qui a rempli ces fonctions sans
+      adhérer (article 2 de la loi), rachètent les périodes accomplies depuis le 1er
+      juillet 1930 auprès d'un conjoint ou d'un membre de la famille infirme ou invalide
+      titulaire, à ce titre, d'une allocation ou majoration, et antérieures à l'entrée en
+      jouissance d'une pension de vieillesse. La cotisation est de 9 % des sommes
+      forfaitaires que l'arrêté du 16 janvier 1967 fixe par catégorie de l'article 5 (la
+      1re au quart du plafond annuel, la 2e à la moitié), majorée par les coefficients de
+      revalorisation en vigueur au 20 octobre 1965 ; elle s'échelonne sur quatre ans au
+      plus, et la pension n'est payée qu'une fois le rachat soldé. Qui avait soixante-cinq
+      ans (soixante en cas d'inaptitude) au 31 octobre 1965 liquide au plus tôt le 1er
+      novembre 1965, s'il demande sa pension dans les trois mois de sa demande de rachat ;
+      les droits se liquident selon les règles du régime général, sauf pour qui avait
+      soixante ans au 1er avril 1946 (décret du 28 octobre 1935). Le délai de la demande
+      n'est pas lu
+    parametres:
+      premiere_periode: 1930-07-01
+      condition_de_l_infirme: titulaire d'une allocation ou majoration pour tierce personne
+      categories: "celles de l'article 5 du décret : 1re, 25 % du plafond annuel ; 2e, 50 %"
+      sommes_forfaitaires: "arrêté du 16 janvier 1967, titre seul à l'index"
+      taux: 0.09
+      coefficients_de_revalorisation: en vigueur le 20 octobre 1965, jour de la promulgation de la loi
+      echelonnement_annees_au_plus: 4
+      delai_de_la_demande: "non lu (article 8 du décret, absent de l'index)"
+  exemples: aucun trouvé
+- id: decret_80_541
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000516129, article: "décret n° 80-541 du 4 juillet 1980 relatif à l'admission à l'assurance volontaire, pour les risques invalidité et vieillesse, des membres de la famille d'un infirme ou invalide qui remplissent ou ont rempli bénévolement auprès de ce dernier le rôle de tierce personne", publie_le: 1980-07-17, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006760869, article: "décret n° 80-541, article 9", en_vigueur: 1980-07-17,
+     citation: "« Les personnes qui justifient avoir rempli entre le 1er juillet 1930 et la date de publication du présent décret les fonctions et obligations de la tierce personne dans les conditions fixées à l'article 1er peuvent acquérir, pour la ou les périodes durant lesquelles elles ont exercé cette activité, des droits à l'assurance volontaire pour la couverture du risque vieillesse moyennant le versement des cotisations afférentes à ces périodes. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006760870, article: "décret n° 80-541, article 10", en_vigueur: 1980-07-17,
+     citation: "« La demande de rachat doit être présentée dans un délai de deux ans à compter de la publication du présent décret. […] »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006760862, article: "décret n° 80-541, article 2", en_vigueur: 1980-07-17,
+     citation: "« […] Les personnes qui, postérieurement à la date de publication du présent décret, viennent à remplir les mêmes conditions doivent présenter leur demande dans un délai de deux ans à compter du début de leur activité au service de l'infirme ou de l'invalide. […] »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006760872, article: "décret n° 80-541, article 12", en_vigueur: 1980-07-17,
+     citation: "« Pour les personnes mentionnées à l'article 2 (2ème alinéa) du présent décret le rachat peut en outre porter, dans la limite de deux ans, sur tout ou partie de la période qui s'est écoulée entre la date à laquelle les intéressés ont rempli les conditions d'affiliation et la date d'effet de cette affiliation. Dans ce cas, la demande de rachat doit être présentée dans le semestre, suivant la date d'effet de l'affiliation. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006760873, article: "décret n° 80-541, article 13", en_vigueur: 1980-07-17,
+     citation: "« Le montant des cotisations dues pour les périodes mentionnées aux article 9 et 12 ci-dessus est calculé en appliquant à des sommes forfaitaires fixées par arrêté du ministre chargé de la sécurité sociale le taux de 9 p. 100 pour les périodes antérieures au 1er octobre 1967 et, pour les périodes postérieures à cette dernière date, le ou les taux fixés par application de l'article 104 (par. 1) du décret susvisé du 29 décembre 1945. Ces cotisations sont majorées compte tenu des coefficients de revalorisation servant au calcul des pensions en vigueur à la date de la demande de rachat. Le versement des cotisations de rachat peut être échelonné, avec l'accord de la caisse compétente, sur une période dont la durée ne peut excéder quatre ans. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006760874, article: "décret n° 80-541, article 14", en_vigueur: 1980-07-17,
+     citation: "« La demande de rachat ne peut concerner des périodes postérieures à la date d'entrée en jouissance d'une pension ou rente de vieillesse. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006760875, article: "décret n° 80-541, article 15", en_vigueur: 1980-07-17,
+     citation: "« Les bénéficiaires des dispositions du présent titre âgés au 31 janvier 1978 d'au moins soixante ans peuvent obtenir la liquidation de leurs droits à l'assurance vieillesse à compter, au plus tôt, du 1er février 1978, sous réserve que leur demande de pension soit formulée dans les six mois suivant la notification par la caisse compétente de leur admission au rachat des cotisations d'assurance volontaire vieillesse. […] »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006760879, article: "décret n° 80-541, article 16", en_vigueur: 1980-07-17,
+     citation: "« La mise en paiement des pensions correspondant au rachat est ajournée jusqu'au moment où le versement des cotisations de rachat est terminé. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006782612, article: "arrêté du 4 juillet 1980 relatif aux cotisations de rachat d'assurance volontaire vieillesse dues par les personnes assumant bénévolement les obligations d'une tierce personne auprès d'un membre de leur famille, article 1er et tableau annexé", en_vigueur: 1980-07-17,
+     citation: "« Les sommes annuelles forfaitaires à prendre en considération pour le calcul des cotisations rétroactives d'assurance volontaire vieillesse à verser par les personnes visées à l'article 9 du décret n° 80-541 du 4 juillet 1980 sont égales aux chiffres figurant dans le tableau annexé au présent arrêté. Pour les années postérieures à 1979, l'assiette annuelle est égale à la moitié du plafond des revenus soumis aux cotisations de sécurité sociale. » Tableau : 1930, 33,10 F ; 1960, 3.420,00 ; 1968, 7.200,00 ; 1975, 16.500,00 ; 1979, 26.820,00.",
+     lu_le: 2026-11-24}
+  - reference: "Cnav, exposé « Délai de la demande » (versement_volontaire_cotisation_rachat_assistance_invalide_demande_ex), § Anciennes dispositions"
+    citation: >-
+      « Avant le 06/05/1988, la demande de rachat devait être présentée dans les 2 ans à
+      partir du 17/07/1980. Les personnes qui remplissaient les conditions après le
+      17/07/1980, disposaient de 6 mois à partir de l'affiliation à l'assurance
+      volontaire pour déposer une demande de rachat. […] les personnes qui assumaient les
+      fonctions de tierce personne au 17/07/1980, et n'avaient pas demandé leur
+      affiliation à l'assurance volontaire dans le délai imparti, pouvaient racheter
+      seulement les périodes du 01/07/30 au 01/10/1980. »
+    lu_le: 2026-11-24
+  - reference: "Cnav, exposé « Conditions relatives à la fonction de tierce personne » (versement_volontaire_cotisation_rachat_assistance_invalide_ex)"
+    citation: >-
+      « Pendant les périodes visées par le rachat, le demandeur doit : être membre de la
+      famille de l'infirme ou invalide, c'est à dire conjoint, ascendant, descendant,
+      collatéral ou allié jusqu'au 3e degré ; assurer les fonctions de tierce personne,
+      même à temps partiel ; cohabiter avec la personne infirme ou invalide ou résider à
+      proximité ; résider en métropole ou dans un département d'outre-mer. ne pas être
+      rémunéré pour les fonctions de tierce personne. Lettre Cnav du 26/12/1980 § 11 […]
+      Circulaire Cnav 94/80 du 24/10/1980 § I […] »
+    lu_le: 2026-11-24
+  nee_de: JORFTEXT000000516129
+  bornes:
+    demande.rachat: [1980-07-17, 1985-12-21]   # 21 décembre 1985 : le code de la sécurité sociale (décret n° 85-1353) remplace les articles 9 à 14 et 16
+  contenu:
+    droit: >-
+      la personne qui a rempli sans rémunération les fonctions de tierce personne, entre
+      le 1er juillet 1930 et le 17 juillet 1980, auprès de son conjoint ou d'un membre de
+      sa famille infirme ou invalide que le contrôle médical juge avoir besoin de
+      l'assistance constante d'une tierce personne (articles 1er et 11 ; plus de
+      condition d'allocation depuis la loi n° 78-2) — selon la caisse, un ascendant, un
+      descendant, un collatéral ou un allié jusqu'au troisième degré, avec qui elle
+      cohabite ou près de qui elle réside, même à temps partiel, en métropole ou dans un
+      département d'outre-mer (circulaire Cnav 94/80 du 24 octobre 1980 et lettres de la
+      Cnav jusqu'en 1990 ; voir sources.lectures_divergentes) —, rachète ces périodes si
+      elle le demande avant le 17 juillet 1982, sans dépasser l'entrée en jouissance de
+      sa pension. Qui vient à remplir les conditions après le 17 juillet 1980 rachète en
+      outre, dans la limite de deux ans, la période qui sépare le jour où il les a
+      remplies de l'effet de son affiliation à l'assurance volontaire, s'il le demande
+      dans le semestre qui suit cet effet (article 12). La cotisation applique aux sommes
+      annuelles forfaitaires de l'arrêté du 4 juillet 1980 — de 33,10 F en 1930 à 26 820
+      F en 1979, puis la moitié du plafond annuel — 9 % avant le 1er octobre 1967 et le
+      taux de l'assurance volontaire de chaque période ensuite, majorés par les
+      coefficients de revalorisation en vigueur à la date de la demande ; elle s'échelonne
+      sur quatre ans au plus, et la pension attend qu'elle soit payée. Qui avait soixante
+      ans au 31 janvier 1978 liquide au plus tôt le 1er février 1978 s'il demande sa
+      pension dans les six mois de son admission au rachat (article 15). La caisse rachète
+      par trimestres civils entiers, jusqu'au 1er octobre 1980
+    table:
+      fichier: legislation/rachat_salaires_forfaitaires_1930_1970.csv   # à poser : tables/ de ce dossier ; le tableau de l'arrêté du 4 juillet 1980 reprend la colonne moitie pour 1930 à 1970, sans un écart sur 41 années
+      lignes: {}
+      cle: annee
+      valeur: moitie
+    parametres:
+      premiere_periode: 1930-07-01
+      fin_des_periodes: 1980-07-17
+      delai_de_la_demande: "deux ans depuis le 17 juillet 1980 ; pour le rachat de l'article 12, le semestre qui suit l'effet de l'affiliation"
+      rachat_avant_l_affiliation_annees_au_plus: 2
+      sommes_forfaitaires: "tableau de l'arrêté du 4 juillet 1980 jusqu'en 1979 (la moitié du plafond annuel de 1969 à 1979) ; la moitié du plafond annuel depuis 1980"
+      taux_avant_1967_10_01: 0.09
+      taux_ensuite: "celui de l'assurance volontaire vieillesse de chaque période (barème de la Cnav : 8,50 % au 1er octobre 1967, 10,25 % au 1er janvier 1974, 12,90 % au 1er janvier 1979)"
+      coefficients_de_revalorisation: en vigueur à la date de la demande de rachat
+      echelonnement_annees_au_plus: 4
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et la base de législation
+    de la Cnav : aucun exemple publié trouvé. Calcul posé à la main sur le texte : un
+    trimestre de 1960, demandé en 1981, cotise 3 420 × 9 % ÷ 4 = 76,95 F, fois le
+    coefficient de revalorisation des salaires de 1960 en vigueur en 1981, que le dépôt
+    n'a pas (revalorisation_salaires.csv commence le 1er octobre 2017). La somme de
+    1960, 3 420 F, est aussi la 3e catégorie du tableau annexé à l'arrêté du 11 décembre
+    1970 (copie de la Cnav, AT_11121970), et la moitié du plafond annuel de 6 840 F
+- id: code_de_1985
+  statut: supposee
+  hypothese: >-
+    Le décret n° 85-1353 codifie le décret n° 80-541 et en remplace les articles 9 à 14
+    et 16 le 21 décembre 1985 ; les articles R. 742-17 à R. 742-21 de cette
+    codification, que le décret n° 88-711 abroge le 10 mai 1988, sont absents de
+    l'index. La notice de ce décret dit qu'il intègre au code « les dispositions
+    réglementaires antérieures à la codification non incluses du fait de forclusion », et
+    R. 742-10 n'a gardé de l'article 2 du décret de 1980 que l'alinéa des personnes qui
+    remplissent les conditions après le 18 juillet 1980 : la codification de 1985 ne
+    reprendrait que le rachat encore ouvert, celui de l'article 12 (deux ans au plus
+    avant l'affiliation, demandés dans le semestre de son effet), aux mêmes sommes, taux
+    et coefficients ; le rachat de l'article 9, forclos depuis le 17 juillet 1982, n'y
+    serait plus. L'article 15 reste hors du code jusqu'au 8 mai 1988.
+  fiabilite: moyenne
+  textes:
+  - {id: JORFTEXT000000866621, article: "décret n° 85-1353 du 17 décembre 1985 relatif au code de la sécurité sociale (partie Législative et partie Décrets en Conseil d'Etat)", publie_le: 1985-12-21, lu_le: 2026-11-24}
+  - {id: JORFTEXT000000313156, article: "décret n° 88-711 du 9 mai 1988 (notice de l'index JORF : « […] ABROGE LES ART. […] R742-17,R742-18,R742-19,R742-20,R742-21 […] REOUVERTURE POUR 15 ANS DES DELAIS DE RACHAT POUR L'ENSEMBLE DES CATEGORIES. […] INTEGRATION DANS LE CODE DE LA SECURITE SOCIALE DES DISPOSITIONS REGLEMENTAIRES ANTERIEURES A LA CODIFICATION NON INCLUSES DU FAIT DE FORCLUSION. »)", publie_le: 1988-05-10, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006752530, article: "R. 742-10 CSS", en_vigueur: 1985-12-21,
+     citation: "« Les personnes qui, postérieurement à la date du 18 juillet 1980, viennent à remplir les conditions requises doivent présenter leur demande dans un délai de deux ans à compter du début de leur activité au service de l'infirme ou de l'invalide. […] »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006760875, article: "décret n° 80-541, article 15 (hors du code, en vigueur jusqu'au 8 mai 1988)", en_vigueur: 1980-07-17, lu_le: 2026-11-24}
+  nee_de: JORFTEXT000000866621
+  bornes:
+    demande.rachat: [1985-12-21, 1988-05-08]   # 8 mai 1988 : le décret n° 88-673, publié ce jour, rouvre le rachat ; R. 742-17 à R. 742-21 ne tombent que le 10 mai
+  contenu:
+    droit: >-
+      supposé : seul le rachat de l'article 12 du décret n° 80-541 reste ouvert, deux ans
+      au plus de la période qui sépare le jour où la personne remplit les conditions
+      d'affiliation de l'effet de son affiliation, demandés dans le semestre qui suit cet
+      effet, aux conditions, sommes, taux et coefficients de la version decret_80_541 ; qui avait
+      soixante ans au 31 janvier 1978 garde l'article 15
+    parametres:
+      rachat_avant_l_affiliation_annees_au_plus: 2
+      delai_de_la_demande: le semestre qui suit l'effet de l'affiliation
+  exemples: aucun trouvé
+- id: decret_88_673
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000501457, article: "décret n° 88-673 du 6 mai 1988 relatif au rachat de cotisations d'assurance vieillesse par les membres de la famille d'un infirme ou invalide qui remplissent ou ont rempli bénévolement auprès de ce dernier le rôle de tierce personne (notice de l'index JORF : « REOUVERTURE DU DELAI: 01-01-2003. MODIFICATION DES CONDITIONS DE RACHAT (TAUX,MONTANT,PAIEMENT). […] ABROGE L'ART. 15 DU DECRET 80541 DU 04-07-1980. »)", publie_le: 1988-05-08, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006772819, article: "décret n° 88-673, article 1er", en_vigueur: 1988-05-08,
+     citation: "« Les personnes qui justifient avoir rempli après le 30 juin 1930 le fonctions et obligations de la tierce personne dans les conditions fixées à l'article R. 742-9 du code de la sécurité sociale peuvent acquérir, pour la ou les périodes durant lesquelles elles ont rempli ces fonctions, des droits à l'assurance volontaire pour la couverture du risque vieillesse moyennant le versement des cotisations afférentes à ces périodes. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006772820, article: "décret n° 88-673, article 2", en_vigueur: 1988-05-08,
+     citation: "« Les demandes de rachat doivent être présentées par les personnes mentionnées à l'article 1er avant le 1er janvier 2003. […] Les demandes de rachat comportent obligatoirement une déclaration signée du demandeur et attestant, sur l'honneur, que celui-ci assume ou a assumé effectivement auprès de son conjoint ou d'un membre de sa famille infirme ou invalide, sans recevoir de rémunération, les fonctions et obligations de la tierce personne. Le demandeur doit fournir les justifications prévues à l'article R. 742-12 du code de la sécurité sociale. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006772822, article: "décret n° 88-673, article 3", en_vigueur: 1988-05-08,
+     citation: "« La caisse chargée de la gestion du risque vieillesse apprécie, sur avis du service du contrôle médical, si l'infirme ou l'invalide est dans l'obligation d'avoir recours, pour accomplir les actes ordinaires de la vie, à l'assistance constante d'une tierce personne. […] »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006772823, article: "décret n° 88-673, article 4", en_vigueur: 1988-05-08,
+     citation: "« La demande de rachat doit porter sur la totalité des périodes mentionnées à l'article R. 742-10 code de la sécurité sociale. Toutefois, la demande de rachat peut être limitée à une partie de ces périodes lorsque l'application de la règle fixée à l'alinéa précédent aurait pour effet, compte tenu des périodes d'assurance retenues par ailleurs, de porter au-delà de quatre-vingts trimestres la durée d'assurance susceptible d'être prise en compte à la date de cette demande. Dans ce cas, le rachat ne peut être demandé que dans l'ordre chronologique de la ou des périodes. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006772825, article: "décret n° 88-673, article 5, premier alinéa", en_vigueur: 1988-05-08,
+     citation: "« Le montant des cotisations dues par les interessés est calculé en appliquant à l'assiette forfaitaire fixée pour les cotisations de la troisième des quatre catégories d'assurés sociaux mentionnées à l'article R. 742-4 du code de la sécurité sociale, majorée compte tenu des coefficients de revalorisation servant au calcul des pensions en vigueur à la date de la demande de rachat, le taux de 9 p. 100 pour les périodes sur lesquelles porte le rachat antérieures au 1er octobre 1967 et, pour les périodes postérieures à cette dernière date, le taux en vigueur pour chacune des périodes donnant lieu au rachat. […] »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006772826, article: "décret n° 88-673, article 6", en_vigueur: 1988-05-08,
+     citation: "« A la demande de l'assuré et sous réserve de l'accord de la caisse compétente, le versement des cotisations dues peut être échelonné sur une période de quatre ans au plus à compter de la notification de l'admission au rachat. […] »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006772828, article: "décret n° 88-673, article 7", en_vigueur: 1988-05-08,
+     citation: "« La demande de rachat ne peut concerner des périodes postérieures à la date d'entrée en jouissance d'une prestation de vieillesse. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006772829, article: "décret n° 88-673, article 8", en_vigueur: 1988-05-08,
+     citation: "« La mise en paiement des pensions correspondant au rachat est ajournée jusqu'au moment où le versement des cotisations de rachat est terminé. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006772830, article: "décret n° 88-673, article 9", en_vigueur: 1988-05-08,
+     citation: "« Les pensions sont liquidées suivant les règles en vigueur pour l'assurance vieillesse du régime général de sécurité sociale. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006772831, article: "décret n° 88-673, article 10", en_vigueur: 1988-05-08,
+     citation: "« Les assurés âgés d'au moins soixante ans à la date de dépôt de leur demande de rachat peuvent obtenir la liquidation de leurs droits à l'assurance vieillesse à compter, au plus tôt, du premier jour du mois suivant la date de ce dépôt, sous réserve que leur demande de pension ait été formulée dans les six mois suivant la date à laquelle leur aura été notifiée la décision faisant droit à leur demande de rachat. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006772832, article: "décret n° 88-673, article 11", en_vigueur: 1988-05-08,
+     citation: "« En cas de rachat effectué par une personne déjà titulaire d'une prestation de vieillesse, celle-ci est révisée avec effet au premier jour du mois civil suivant la demande de rachat, compte tenu des périodes validées au titre du rachat, dans la limite du nombre maximum de trimestres susceptibles d'être pris en compte à la date d'entrée en jouissance initiale de cette prestation. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006772834, article: "décret n° 88-673, article 12", en_vigueur: 1988-05-08,
+     citation: "« Est abrogé l'article 15 du décret n° 80-541 du 4 juillet 1980. »",
+     lu_le: 2026-11-24}
+  - reference: "Cnav, exposé « Montant du rachat » (versement_volontaire_cotisation_rachat_assistance_invalide_montant_ex), § Anciennes dispositions, Avant 2011"
+    citation: >-
+      « Les personnes qui ont occupé les fonctions de tierce personne ont été classées
+      d'office dans la 3e catégorie. […] Avant 1971, ces salaires forfaitaires étaient
+      fixés par arrêtés. Depuis le 01/01/1971, le salaire forfaitaire correspondait à un
+      pourcentage du salaire plafond soumis à cotisations de sécurité sociale, soit 50 %
+      du plafond pour la 3e catégorie. […] Les salaires forfaitaires n'étaient pas
+      réduits quand les fonctions de tierce personne étaient exercées à temps partiel. »
+    lu_le: 2026-11-24
+  - reference: "Cnav, exposé « Période rachetable » (versement_volontaire_cotisation_rachat_assistance_invalide_calcul_periode_rachetable_ex)"
+    citation: >-
+      « La période de rachat peut toutefois être limitée si le total des périodes à
+      racheter et des périodes d'assurance de l'intéressé dépasse 80 trimestres au régime
+      général à la date de la demande. L'assuré peut aussi limiter son rachat : à la durée
+      nécessaire pour l'obtention du taux plein ; ou à la durée nécessaire pour obtenir
+      une retraite complète. En cas de limitation, le rachat est effectué dans l'ordre
+      chronologique, en partant des périodes les plus anciennes. Circulaire Cnav 38/93 du
+      21/04/1993 § 123 Circulaire Cnav 2012/80 du 14/12/2012 § 222 »
+    lu_le: 2026-11-24
+  nee_de: JORFTEXT000000501457
+  bornes:
+    demande.rachat: [1988-05-08, 1992-01-01]   # 1er janvier 1992 : le second alinéa de l'article 5 (taux de la demande, coefficient d'âge)
+  contenu:
+    droit: >-
+      la personne qui a rempli après le 30 juin 1930, sans rémunération, les fonctions de
+      tierce personne auprès de son conjoint ou d'un membre de sa famille infirme ou
+      invalide (conditions de R. 742-9, et celles que la caisse y ajoute depuis 1980 :
+      parenté jusqu'au troisième degré, cohabitation ou résidence à proximité, en
+      métropole ou dans un département d'outre-mer, version decret_80_541), que le
+      contrôle médical juge avoir eu besoin de l'assistance constante d'une tierce
+      personne, rachète ces périodes si elle le demande avant le 1er janvier 2003, sur
+      l'honneur et avec les justifications de R. 742-12, sans dépasser l'entrée en
+      jouissance de sa pension. La demande porte sur toutes ces périodes, par trimestres
+      civils entiers ; selon la caisse, elle peut se limiter, les périodes les plus
+      anciennes d'abord, si elle porte au-delà de 80 trimestres la durée d'assurance au
+      régime général à la date de la demande, ou à la durée qui donne le taux plein ou
+      une retraite complète (circulaires Cnav 38/93 et 2012/80 ; voir
+      sources.lectures_divergentes). Pour chaque trimestre racheté, l'assiette est
+      le quart du forfait annuel de la 3e catégorie de l'assurance volontaire, la moitié
+      du plafond (les tableaux annexés aux arrêtés du 11 décembre 1970 et du 4 juillet
+      1980 pour 1930 à 1970 ; voir sources.a_relire pour les années d'avant 1969), porté
+      au compte comme un salaire ; la cotisation y applique les coefficients de
+      revalorisation en vigueur à la date de la demande, puis 9 % avant le 1er octobre
+      1967 et le taux de l'assurance volontaire vieillesse de chaque période ensuite. Elle
+      s'échelonne sur quatre ans au plus ; la pension attend qu'elle soit payée, se
+      liquide selon les règles du régime général et, pour qui a soixante ans à la
+      demande, au plus tôt le premier jour du mois qui suit, s'il la demande dans les six
+      mois de l'admission au rachat ; la pension déjà servie est révisée au premier jour
+      du mois qui suit la demande de rachat
+    table:
+      fichier: legislation/rachat_salaires_forfaitaires_1930_1970.csv   # à poser : tables/ de ce dossier ; colonne moitie jusqu'en 1970, la moitié du plafond annuel ensuite
+      lignes: {}
+      cle: annee
+      valeur: moitie
+    parametres:
+      premiere_periode: 1930-07-01
+      demande_avant: 2003-01-01
+      categorie: 3
+      assiette_en_part_du_plafond_annuel: 0.50
+      limite_de_la_totalite_trimestres: 80
+      limite_comptee_au: regime_general   # pratique de la caisse
+      autres_limites: [duree_du_taux_plein, duree_de_la_retraite_complete]   # pratique de la caisse
+      taux_avant_1967_10_01: 0.09
+      taux_ensuite: celui de l'assurance volontaire vieillesse de chaque période
+      coefficients_de_revalorisation: en vigueur à la date de la demande de rachat
+      echelonnement_annees_au_plus: 4
+      age_de_la_liquidation_au_mois_qui_suit: 60
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et la base de législation
+    de la Cnav : aucun exemple publié trouvé. Calcul posé à la main sur le texte : un
+    trimestre de 1975 demandé en 1990 porte 16 500 ÷ 4 = 4 125 F au compte (la moitié du
+    plafond annuel de 33 000 F, 5 031 € dans plafond_securite_sociale.csv) et cotise 4
+    125 × c × 10,25 % = 422,81 × c F, où 10,25 % est le taux vieillesse de l'assurance
+    volontaire au 1er janvier 1974 (barème de la Cnav) et c le coefficient de
+    revalorisation des salaires de 1975 en vigueur en 1990, que le dépôt n'a pas
+- id: cotisation_de_1992
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006772825, article: "décret n° 88-673, article 5, second alinéa", en_vigueur: 1988-05-08,
+     citation: "« A compter du 1er janvier 1992, toutefois, le montant des cotisations dues par les intéressés est calculé en appliquant à l'assiette forfaitaire déterminée, comme il est dit au premier alinéa, le taux en vigueur à la date de la demande de rachat. Ces cotisations sont minorées ou majorées selon des coefficients tenant compte de l'âge de l'intéressé à la date de la demande de rachat, fixés par arrêté du ministre chargé de la sécurité sociale en fonction des données démographiques prises en considération en vue de l'équilibre financier de l'assurance vieillesse. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006788309, article: "arrêté du 27 décembre 1991 fixant le coefficient de minoration ou de majoration par âge applicable au montant des cotisations de rachat, article 1er", en_vigueur: 1991-12-31,
+     citation: "« Le coefficient tenant compte de l'âge de l'intéressé à la date de la demande de rachat qui minore ou majore le montant des cotisations de rachat pour l'assurance vieillesse au titre du régime général de sécurité sociale des salariés est celui qui figure dans le barème ci-après : âge limite de l'intéressé à la date du dépôt de sa demande de rachat : Moins de 30 ans; coefficient : 0,980 De 30 ans à moins de 35 ans; coefficient : 0,986 De 35 ans à moins de 40 ans; coefficient : 0,992 De 40 ans à moins de 45 ans; coefficient : 1 De 45 ans à moins de 50 ans; coefficient : 1,013 De 50 ans à moins de 55 ans; coefficient : 1,032 De 55 ans à moins de 60 ans; coefficient : 1,064 De 60 ans à moins de 65 ans; coefficient : 1,113 65 ans et plus; coefficient : 1,186 »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006788310, article: "arrêté du 27 décembre 1991, article 2", en_vigueur: 1991-12-31,
+     citation: "« Les sommes dues en application des dispositions de l'article précédent sont arrondies au franc le plus proche. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006788311, article: "arrêté du 27 décembre 1991, article 3", en_vigueur: 1991-12-31,
+     citation: "« Le présent arrêté prend effet pour toute demande de rachat déposée à compter du 1er janvier 1992. »",
+     lu_le: 2026-11-24}
+  - {id: JORFTEXT000000357708, article: "décret n° 92-461 du 19 mai 1992 relatif aux demandes de rachat de cotisations d'assurance vieillesse et d'assurance volontaire vieillesse et modifiant le code de la sécurité sociale", publie_le: 1992-05-23, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006772827, article: "décret n° 88-673, article 6 (rédaction du décret n° 92-461)", en_vigueur: 1992-05-23,
+     citation: "« […] Si, à l'expiration de cette période, la totalité des cotisations n'a pas été versée, le rachat est annulé et les versements effectués sont remboursés à l'intéressé. A compter du 1er janvier 1992, les cotisations versées suivant les dispositions du premier alinéa du présent article sont majorées d'un taux fixé par arrêté du ministre chargé de la sécurité sociale compte tenu du loyer de l'argent. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006772824, article: "décret n° 88-673, article 4 (rédaction du décret n° 92-461)", en_vigueur: 1992-05-23,
+     citation: "« La demande de rachat doit porter sur la totalité des périodes mentionnées à l'article 1er du présent décret. […] »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006772821, article: "décret n° 88-673, article 2 (rédaction du décret n° 92-461)", en_vigueur: 1992-05-23,
+     citation: "« Les demandes de rachat doivent être présentées par les personnes mentionnées à l'article 1er avant le 1er janvier 2003. Elles sont adressées aux organismes mentionnés à l'article R. 351-37-2 du code de la sécurité sociale. […] »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006772833, article: "décret n° 88-673, article 11 (rédaction du décret n° 92-461)", en_vigueur: 1992-05-23, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006788450, article: "arrêté du 23 mars 1992 relatif au taux de majoration applicable au montant des cotisations de rachat dont le versement est échelonné, article 1er", en_vigueur: 1992-03-26,
+     citation: "« Le taux de majoration applicable au montant des cotisations de rachat dont le versement est échelonné est fixé à 10 p. 100. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006788452, article: "arrêté du 23 mars 1992, article 2", en_vigueur: 1992-03-26,
+     citation: "« Le taux de majoration s'applique pour tout rachat dont le versement total n'a pas été acquitté dans un délai de six mois à compter de la notification d'admission au rachat ainsi qu'aux montants de cotisations de rachat restant à payer constatés au terme de chaque période successive de douze mois suivant le délai de six mois précité. […] »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006788455, article: "arrêté du 23 mars 1992, article 5", en_vigueur: 1992-03-26,
+     citation: "« Le présent arrêté prend effet pour toute demande de rachat déposée à compter du 1er avril 1992. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006788451, article: "arrêté du 23 mars 1992, article 1er (rédaction de l'arrêté du 17 juillet 2000)", en_vigueur: 2000-08-01,
+     citation: "« Le taux de majoration applicable au montant des cotisations de rachat dont le versement est échelonné est fixé à 5%. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006791711, article: "arrêté du 17 juillet 2000 relatif au taux de majoration applicable au montant des cotisations de rachat dont le versement est échelonné, article 2", en_vigueur: 2000-08-01,
+     citation: "« Le présent arrêté prend effet à compter du premier jour du mois civil qui suit sa publication au Journal officiel de la République française. »",
+     lu_le: 2026-11-24}
+  - reference: "Cnav, exposé « Délais de paiement » (versement_volontaire_cotisation_rachat_assistance_invalide_paiement_ex), § Anciennes dispositions"
+    citation: "« En cas de paiement échelonné pour les rachats demandés avant 2011, une majoration annuelle de 5 % s'appliquait aux sommes restant dues. Avant le 01/08/2000, cette majoration était de 10 %. Arrêtés des 23/03/1992, 17/07/2000 art.1 »"
+    lu_le: 2026-11-24
+  - reference: "Cnav, barème des taux de l'assurance volontaire (assurance_volontaire_cotisation_volontaire_taux_bar), lignes de 1991 à 2006"
+    citation: "01/07/1991 : 15,90 % (risque vieillesse/veuvage), « Arrêté du 28/06/1991 » ; inchangé aux lignes du 01/01/1997, du 01/01/1999 et du 01/01/2006"
+    lu_le: 2026-11-24
+  - reference: "Cnav, exposé « Montant du rachat » (versement_volontaire_cotisation_rachat_assistance_invalide_montant_ex), § Anciennes dispositions, Avant 2011"
+    citation: >-
+      « Les cotisations de rachat étaient calculées en appliquant au salaire forfaitaire :
+      les coefficients de revalorisation en vigueur à la date de la demande de rachat ; le
+      taux de la cotisation d'assurance volontaire vieillesse correspondant à chacune des
+      périodes rachetées ; un coefficient de minoration ou majoration en fonction de l'âge
+      du demandeur à la date de sa demande de rachat. […] Css art. R351-37-5, art.
+      R742-24, art. R742-39 Arrêté du 27/12/1991 Circulaire ministérielle 95/SS du
+      31/12/1992 § V Circulaire Cnav 38/93 du 21/04/1993 § 33 »
+    lu_le: 2026-11-24
+  nee_de: LEGIARTI000006772825
+  bornes:
+    demande.rachat: [1992-01-01, 2003-01-01]   # 1er janvier 2003 : la fin du délai de l'article 2 ; la caisse applique ensuite le délai de la lettre ministérielle du 25 mars 2003
+  contenu:
+    droit: >-
+      la version decret_88_673, sauf la cotisation : pour les demandes déposées depuis le
+      1er janvier 1992, elle est minorée ou majorée par un coefficient selon l'âge du
+      demandeur à la date de la demande, de 0,980 avant trente ans à 1,186 à soixante-cinq
+      ans et plus, et la somme est arrondie au franc. La caisse garde le taux de
+      l'assurance volontaire vieillesse de chaque période rachetée (9 % avant le 1er
+      octobre 1967), avec les coefficients de revalorisation de la date de la demande ;
+      le second alinéa de l'article 5 dit le taux en vigueur à la date de la demande (voir
+      sources.lectures_divergentes). Le versement échelonné est majoré de
+      10 % pour les demandes déposées depuis le 1er avril 1992, sur ce qui reste dû six
+      mois après l'admission puis au bout de chaque période de douze mois, de 5 % depuis
+      le 1er août 2000 ; depuis le 23 mai 1992, le rachat non soldé au bout des quatre ans
+      est annulé et les versements remboursés. Le salaire porté au compte ne change pas
+    parametres:
+      taux: "celui de l'assurance volontaire vieillesse de chaque période rachetée, 9 % avant le 1er octobre 1967 (pratique de la caisse ; à la lettre, celui de la date de la demande, 15,90 % du 1er juillet 1991 à 2010)"
+      coefficients_d_age:
+        moins_de_30: 0.980
+        de_30_a_35: 0.986
+        de_35_a_40: 0.992
+        de_40_a_45: 1.000
+        de_45_a_50: 1.013
+        de_50_a_55: 1.032
+        de_55_a_60: 1.064
+        de_60_a_65: 1.113
+        a_partir_de_65: 1.186
+      arrondi: au franc le plus proche
+      majoration_annuelle_de_l_echelonnement: "10 % pour les demandes déposées depuis le 1er avril 1992 ; 5 % depuis le 1er août 2000"
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et la base de législation
+    de la Cnav : aucun exemple publié trouvé. Calcul posé à la main selon la pratique de
+    la caisse : un trimestre de 1975 demandé en 1995 à cinquante ans porte 4 125 F au
+    compte et cotise 4 125 × c × 10,25 % × 1,032 = 436,34 × c F, arrondi au franc, où
+    10,25 % est le taux vieillesse de l'assurance volontaire en 1975 (barème de la Cnav)
+    et c le coefficient de revalorisation des salaires de 1975 en vigueur en 1995, que le
+    dépôt n'a pas ; 676,86 × c F à la lettre, au taux de 1995, 15,90 %
+- id: lettre_ministerielle_de_2003
+  statut: supposee
+  hypothese: >-
+    L'article 2 du décret n° 88-673 ne reçoit que les demandes présentées avant le 1er
+    janvier 2003, et aucun texte de l'index ne le rouvre avant le décret n° 2010-1776.
+    L'exposé de la caisse dit qu'« avant 2003, il n'y avait pas de délai pour déposer la
+    demande de rachat », sur la foi d'une lettre ministérielle du 25 mars 2003, et donne
+    pour règle les dix ans qui suivent la fin des fonctions : la caisse a donc reçu les
+    demandes de 2003 à 2010 dans ce délai, et les a calculées comme elle décrit les
+    rachats d'avant 2011 (coefficients de revalorisation de la date de la demande, taux
+    de chaque période, coefficient d'âge). La lettre n'est pas lue.
+  fiabilite: moyenne
+  textes:
+  - {id: LEGIARTI000006772821, article: "décret n° 88-673, article 2 (rédaction du décret n° 92-461, en vigueur jusqu'au 1er janvier 2011)", en_vigueur: 1992-05-23,
+     citation: "« Les demandes de rachat doivent être présentées par les personnes mentionnées à l'article 1er avant le 1er janvier 2003. […] »",
+     lu_le: 2026-11-24}
+  - reference: "Cnav, exposé « Délai de la demande » (versement_volontaire_cotisation_rachat_assistance_invalide_demande_ex)"
+    citation: >-
+      « L'intéressé doit déposer sa demande de rachat dans les 10 ans après qu'il a cessé
+      de remplir les fonctions de tierce personne. Circulaire Cnav 2012/80 du 14/12/2012 §
+      45 […] Anciennes dispositions Avant 2003, il n'y avait pas de délai pour déposer la
+      demande de rachat de cotisations. Lettre ministérielle du 25/03/2003 »
+    lu_le: 2026-11-24
+  - reference: "Cnav, exposé « Délais de paiement » (versement_volontaire_cotisation_rachat_assistance_invalide_paiement_ex), § Anciennes dispositions"
+    citation: "« En cas de paiement échelonné pour les rachats demandés avant 2011, une majoration annuelle de 5 % s'appliquait aux sommes restant dues. »"
+    lu_le: 2026-11-24
+  bornes:
+    demande.rachat: [2003-01-01, 2011-01-01]   # 2003 : la fin du délai de l'article 2 et la lettre ministérielle du 25 mars 2003 ; 2011 : le décret n° 2010-1776 (article 6)
+  contenu:
+    droit: >-
+      la version cotisation_de_1992, telle que la caisse l'applique, la demande étant
+      reçue dans les dix ans qui suivent la fin des fonctions de tierce personne ; le texte
+      la refuse (voir sources.lectures_divergentes). Le versement échelonné est majoré de
+      5 % par an
+    parametres:
+      delai_de_la_demande_annees: 10
+      delai_compte_depuis: la fin des fonctions de tierce personne
+      majoration_annuelle_de_l_echelonnement: 0.05
+  exemples: aucun trouvé
+- id: decret_2010_1776
+  statut: lue
+  textes:
+  - {id: JORFARTI000023336728, article: "décret n° 2010-1776 du 31 décembre 2010 relatif à l'assurance volontaire vieillesse et invalidité et au rachat de cotisations, article 6", publie_le: 2011-01-01,
+     citation: "« Les dispositions des articles 1er à 4 du présent décret sont applicables aux demandes d'adhésion et de rachat déposées à compter du 1er janvier 2011. […] »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000023416641, article: "décret n° 88-673, article 2 (rédaction du décret n° 2010-1776)", en_vigueur: 2011-01-01,
+     citation: "« Les demandes de rachat sont adressées aux organismes mentionnés à l'article R. 351-37-2 du code de la sécurité sociale dans un délai de dix ans après que le demandeur cesse de remplir les fonctions mentionnées à l'article 1er. […] »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000023416636, article: "décret n° 88-673, article 5 (rédaction du décret n° 2010-1776)", en_vigueur: 2011-01-01,
+     citation: "« Le montant des cotisations dues au titre du rachat est calculé en appliquant à l'assiette forfaitaire afférente à la troisième catégorie d'assurés volontaires définie en application de l'article R. 742-4 : 1° Les coefficients de revalorisation en vigueur à la date du versement, applicables aux salaires et aux cotisations servant de base au calcul des pensions ou rentes en vertu de l'article L. 351-11 ; 2° Les taux de cotisations pour le risque vieillesse incombant au salarié et à l'employeur, applicables lors de la période d'activité en cause ou, pour les périodes d'activité antérieures au 1er octobre 1967, le taux de 9 % ; 3° Une actualisation au taux de 2,5 % par année civile révolue séparant la date du versement de la fin de la période d'activité en cause. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000023416634, article: "décret n° 88-673, article 6 (rédaction du décret n° 2010-1776)", en_vigueur: 2011-01-01,
+     citation: "« A la demande de l'assuré et sous réserve de l'accord de la caisse compétente, le versement des cotisations dues peut être échelonné sur une période de quatre ans au plus à compter de la notification de l'admission au rachat. Si, à l'expiration de cette période, la totalité des cotisations n'a pas été versée, le rachat est annulé et les versements effectués sont remboursés à l'intéressé. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000023416630, article: "décret n° 88-673, article 10 (rédaction du décret n° 2010-1776)", en_vigueur: 2011-01-01,
+     citation: "« Les assurés peuvent obtenir la liquidation de leurs droits à l'assurance vieillesse à compter, au plus tôt, du premier jour du mois suivant la date de dépôt de leur demande de rachat, sous réserve que leur demande de prestation de vieillesse ait été formulée dans les six mois suivant la date à laquelle leur aura été notifiée la décision faisant droit à leur demande de rachat. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006772824, article: "décret n° 88-673, article 4 (rédaction du décret n° 92-461, toujours en vigueur)", en_vigueur: 1992-05-23, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006772833, article: "décret n° 88-673, article 11 (rédaction du décret n° 92-461, toujours en vigueur)", en_vigueur: 1992-05-23, lu_le: 2026-11-24}
+  - reference: "Cnav, exposé « Montant du rachat » (versement_volontaire_cotisation_rachat_assistance_invalide_montant_ex)"
+    citation: >-
+      « Le montant du rachat est calculé de la façon suivante : Assiette forfaitaire 3e
+      catégorie × coefficient de revalorisation des salaires × taux de cotisations ×
+      majoration d'actualisation. Le résultat est arrondi sur la 2e décimale, au centime
+      d'euro le plus proche […] Le montant obtenu est multiplié par le nombre de
+      trimestres de rachat. »
+    lu_le: 2026-11-24
+  - reference: "Cnav, exposé « Période rachetable » (versement_volontaire_cotisation_rachat_assistance_invalide_calcul_periode_rachetable_ex), § Incidence sur la retraite"
+    citation: >-
+      « Les trimestres de rachat sont pris en compte pour le taux et la durée
+      d'assurance. Ils ont la nature de trimestres cotisés. Les salaires correspondant à
+      l'assiette forfaitaire de la 3e catégorie sont reportés au relevé de carrière. Les
+      années pour lesquelles ces rachats sont effectués sont retenues pour le calcul du
+      salaire annuel moyen. »
+    lu_le: 2026-11-24
+  - reference: "Cnav, exposé « Délai de la demande » (versement_volontaire_cotisation_rachat_assistance_invalide_demande_ex)"
+    citation: "« L'intéressé doit déposer sa demande de rachat dans les 10 ans après qu'il a cessé de remplir les fonctions de tierce personne. Circulaire Cnav 2012/80 du 14/12/2012 § 45 »"
+    lu_le: 2026-11-24
+  - reference: "Cnav, exposé « Montant du rachat » (versement_volontaire_cotisation_rachat_assistance_invalide_montant_ex), § Majoration d'actualisation"
+    citation: >-
+      « les coefficients de revalorisation en vigueur à la date de versement du rachat. En
+      pratique, il est retenu le coefficient de revalorisation en vigueur à la date de la
+      proposition de rachat ; […] Une majoration à titre d'actualisation de 2,5 % par
+      année civile révolue séparant la date de versement de la fin de la période visée
+      par le rachat est appliquée. En pratique, la date de proposition de rachat est
+      retenue pour la date de versement. Le nombre d'années civiles révolues tient compte
+      de l'année de la fin de la période de rachat et exclut l'année d'envoi à l'assuré
+      des éléments d'information préalable. […] Le coefficient de majoration est arrondi
+      sur la 3e décimale […] Circulaire Cnav 2012/80 du 14/12/2012 § 2215 »
+    lu_le: 2026-11-24
+  - reference: "Cnav, exposé « Conditions relatives à la fonction de tierce personne » (versement_volontaire_cotisation_rachat_assistance_invalide_ex)"
+    citation: "« Le rachat peut être effectué par le conjoint survivant à la place de l'assuré. Circulaire Cnav 2012/80 du 14/12/2012 § 2241 »"
+    lu_le: 2026-11-24
+  nee_de: JORFARTI000023336728
+  bornes:
+    demande.rachat: [2011-01-01, null]
+  contenu:
+    droit: >-
+      la personne qui a rempli après le 30 juin 1930, sans rémunération, les fonctions de
+      tierce personne auprès de son conjoint ou d'un membre de sa famille infirme ou
+      invalide (conditions de R. 742-9, et celles de la caisse : version decret_80_541),
+      ou son conjoint survivant à sa place (exposé de la caisse, circulaire Cnav 2012/80,
+      § 2241), rachète ces périodes si la demande est faite dans les dix ans qui suivent
+      la fin de ces fonctions, sans dépasser l'entrée en jouissance de la pension. La
+      demande porte sur toutes les périodes, par trimestres civils entiers ; selon la
+      caisse, elle peut se limiter, les plus anciennes d'abord, au-delà de 80 trimestres
+      d'assurance au régime général, ou à la durée qui donne le taux plein ou une
+      retraite complète (version decret_88_673). Pour chaque trimestre racheté, la
+      cotisation applique à l'assiette de la 3e catégorie de l'assurance volontaire (le
+      quart de la moitié du plafond annuel de l'année rachetée ; le tableau de 1980 pour
+      1930 à 1970) les coefficients de revalorisation, le taux vieillesse du régime
+      général de la période rachetée, part du salarié et part de l'employeur (9 % avant le
+      1er octobre 1967), et une actualisation de 2,5 % par année civile révolue. La caisse
+      prend la date de la proposition de rachat pour celle du versement, à laquelle le
+      texte prend les coefficients et arrête l'actualisation ; elle compte les années de
+      celle où finit la période rachetée à celle qui précède l'envoi de la proposition,
+      arrondit le coefficient d'actualisation au millième, et le montant d'un trimestre
+      au centime (circulaire Cnav 2012/80, § 2215 et § 2216 ; voir
+      sources.lectures_divergentes). Cette assiette est portée au compte de l'année
+      rachetée, et ses trimestres sont cotisés (exposé de la Cnav). Le versement
+      s'échelonne sur quatre ans au plus, sans majoration, sous peine d'annulation ; la
+      pension attend qu'il soit soldé, et peut prendre effet au plus tôt le premier jour
+      du mois qui suit la demande de rachat, si elle est demandée dans les six mois de
+      l'admission : la condition de soixante ans de 1988 tombe
+    table:
+      fichier: legislation/rachat_salaires_forfaitaires_1930_1970.csv   # à poser : tables/ de ce dossier ; colonne moitie jusqu'en 1970, la moitié du plafond annuel ensuite
+      lignes: {}
+      cle: annee
+      valeur: moitie
+    parametres:
+      premiere_periode: 1930-07-01
+      delai_de_la_demande_annees: 10
+      delai_compte_depuis: la fin des fonctions de tierce personne
+      conjoint_survivant: true   # pratique de la caisse
+      categorie: 3
+      assiette_en_part_du_plafond_annuel: 0.50
+      limite_de_la_totalite_trimestres: 80
+      limite_comptee_au: regime_general   # pratique de la caisse
+      autres_limites: [duree_du_taux_plein, duree_de_la_retraite_complete]   # pratique de la caisse
+      taux: "vieillesse du régime général, salarié et employeur, de la période rachetée (data/reference/regimes/taux_cotisation_annuels.csv)"
+      taux_avant_1967_10_01: 0.09
+      coefficients_de_revalorisation: en vigueur à la date de la proposition de rachat (pratique de la caisse ; à la lettre, du versement)
+      actualisation_par_annee_civile_revolue: 0.025
+      actualisation_annees: "de l'année où finit la période rachetée, comprise, à celle de l'envoi de la proposition, exclue"
+      actualisation_composee: true   # supposé : l'arrondi au millième de l'exposé n'a de sens que pour une puissance
+      arrondi_du_coefficient_d_actualisation: 0.001
+      arrondi_du_montant_d_un_trimestre: 0.01
+      echelonnement_annees_au_plus: 4
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et la base de législation
+    de la Cnav : aucun exemple publié trouvé. Calcul posé à la main selon la pratique de
+    la caisse : quatre trimestres de 2024 rachetés, proposition et versement en mars
+    2026. Assiette : 46 368 ÷ 2 ÷ 4 = 5 796 € par trimestre (plafond de 2024) ;
+    coefficient en vigueur le 1er janvier 2026 pour les salaires de 2024, 1,031 ; taux
+    vieillesse de 2024, 15,45 % plafonné et 2,42 % déplafonné, 17,87 % ; deux années,
+    2024 et 2025, 1,025 × 1,025 = 1,050625 arrondi à 1,051. Par trimestre, 5 796 × 1,031
+    × 17,87 % × 1,051 = 1 122,31 € ; en tout 4 489,24 € ; 23 184 € portés au compte de
+    2024. À la lettre, 1 094,55 € et 4 378,20 € (voir sources.lectures_divergentes)
+approximations: []
+textes_sans_effet:
+- id: LEGIARTI000047961879
+  article: R. 742-10 CSS, rédaction du 1er septembre 2023 (décret n° 2023-752)
+  en_vigueur: 2023-09-01
+  motif: >-
+    l'article ne règle que le délai de l'adhésion : « La demande d'affiliation est
+    présentée dans un délai de dix ans à compter du début de l'activité au service de
+    l'infirme ou de l'invalide ou à compter de la date à laquelle les intéressés cessent
+    de relever de l'assurance vieillesse du régime général de sécurité sociale en
+    application des dispositions du 3° de l'article L. 381-2 » ; la fiche de l'adhésion
+    (assurance_volontaire_tierce_personne, version loi_2023_270) le suit. Le rachat a son
+    délai à l'article 2 du décret n° 88-673 (« dans un délai de dix ans après que le
+    demandeur cesse de remplir les fonctions mentionnées à l'article 1er »), et l'article
+    1er renvoie aux « conditions fixées à l'article R. 742-9 », non à R. 742-10, que la
+    fiche ne lit que pour la codification de 1985 (version code_de_1985)
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-11-30
+  lectures_divergentes:
+  - >-
+    La revalorisation et l'actualisation, depuis 2011. Le texte prend les coefficients
+    en vigueur à la date du versement, et compte les années civiles révolues entre la fin
+    de la période et le versement. La caisse prend la date de la proposition de rachat
+    pour celle du versement, compte l'année où finit la période et exclut celle de
+    l'envoi, et arrondit le coefficient d'actualisation au millième (exposé « Montant du
+    rachat », circulaire Cnav 2012/80, § 2215). Exemple : quatre trimestres de 2024,
+    proposés et versés en mars 2026. Le texte donne 1,025 (une année, 2025), soit 1
+    094,55 € par trimestre et 4 378,20 € en tout ; la caisse compte 2024 et 2025, 1,025 ×
+    1,025 = 1,050625 arrondi à 1,051, soit 5 796 × 1,031 × 17,87 % × 1,051 = 1 122,31 €
+    par trimestre et 4 489,24 €, 111,04 € de plus (4 485,00 € si elle n'actualise pas en
+    intérêts composés). Proposé en décembre 2025 et versé en janvier 2026, le même rachat
+    prend chez elle le coefficient de 2025, 1,022, et une année : 1 084,99 € par
+    trimestre, 4 339,96 €, contre 4 378,20 € selon le texte. La fiche suit la caisse,
+    dont la circulaire de 2012 est postérieure au décret (version decret_2010_1776) :
+    4 489,24 €, et non 4 378,20 €.
+  - >-
+    Les demandes de 2003 à 2010. Le texte les refuse : l'article 2 du décret n° 88-673 ne
+    reçoit que les demandes présentées avant le 1er janvier 2003, jusqu'au décret n°
+    2010-1776. L'exposé de la caisse ne voit pas de délai avant 2003 (« Lettre
+    ministérielle du 25/03/2003 ») et applique ensuite les dix ans qui suivent la fin des
+    fonctions. Exemple : une femme aide sa mère de 1995 à 2004 et demande le rachat le 1er
+    mars 2006. Selon le texte, la demande est irrecevable ; elle doit la refaire entre le
+    1er janvier 2011 et le 31 décembre 2014, aux règles de 2011. Selon la caisse, elle
+    rachète en 2006 ses 40 trimestres, et 14 856 € sont portés au compte de 2004 (la
+    moitié du plafond de 29 712 €). Si ses fonctions avaient cessé fin 1999, le texte ne
+    lui laisserait rien après 2002, les dix ans étant échus fin 2009, avant la
+    réouverture ; la caisse, jusqu'à fin 2009. La fiche suit la caisse, dont la lettre
+    ministérielle de 2003 est postérieure au décret (version lettre_ministerielle_de_2003,
+    supposée) : 40 trimestres rachetés en 2006, et non une demande irrecevable.
+  - >-
+    Le conjoint survivant. Le décret n° 88-673 ne donne le rachat qu'à la personne qui a
+    rempli les fonctions (article 1er) ; l'exposé de la caisse ajoute : « Le rachat peut
+    être effectué par le conjoint survivant à la place de l'assuré. Circulaire Cnav
+    2012/80 du 14/12/2012 § 2241 ». Exemple : une femme aide son père de 2010 à 2019 et
+    meurt en 2021 sans avoir racheté ; son veuf demande le rachat en 2026, dans les dix
+    ans. La caisse le reçoit : 40 trimestres, 20 262 € portés au compte de 2019 (la
+    moitié du plafond de 40 524 €), qui servent la réversion ; le texte ne le permet pas.
+    La fiche suit la caisse depuis 2011 (version decret_2010_1776) : 40 trimestres et 20
+    262 € pour 2019, et non rien.
+  - >-
+    La résidence et la cohabitation. Ni R. 742-9 ni le décret n° 88-673 ne demandent de
+    résider en France ou de vivre avec l'infirme ; l'exposé de la caisse exige, pendant
+    les périodes rachetées, de « cohabiter avec la personne infirme ou invalide ou
+    résider à proximité » et de « résider en métropole ou dans un département
+    d'outre-mer » (lettres et circulaires de la Cnav de 1980 à 1990). Exemple : une femme
+    aide sa mère au Maroc de 2005 à 2014 et demande le rachat en 2016 : 40 trimestres
+    selon le texte, 15 096 € portés au compte de 2005 (la moitié du plafond de 30 192 €) ;
+    aucun selon la caisse. La fiche suit la caisse, dont les lettres et circulaires sont
+    postérieures au décret de 1980 (versions decret_80_541 et suivantes) : aucun
+    trimestre, et non 40.
+  - >-
+    Le taux des demandes de 1992 à 2002. Le second alinéa de l'article 5 du décret n°
+    88-673 applique, depuis le 1er janvier 1992, le taux en vigueur à la date de la
+    demande ; l'exposé de la caisse décrit les rachats d'avant 2011 au « taux de la
+    cotisation d'assurance volontaire vieillesse correspondant à chacune des périodes
+    rachetées », avec le coefficient d'âge. Exemple : un trimestre de 1975 demandé en 1995
+    à cinquante ans cotise 4 125 × c × 15,90 % × 1,032 = 676,86 × c F selon le texte, 4
+    125 × c × 10,25 % × 1,032 = 436,34 × c F selon la caisse, 35,5 % de moins (c, le
+    coefficient de revalorisation des salaires de 1975 en vigueur en 1995). Le salaire
+    porté au compte, 4 125 F, est le même. La fiche suit la caisse, dont les circulaires
+    de 1992 et 1993 sont postérieures au décret (versions cotisation_de_1992 et
+    lettre_ministerielle_de_2003) : 436,34 × c F, et non 676,86 × c F. L'exposé cite
+    pourtant R. 742-39, qui dit pour les rachats des expatriés le taux de la date de la
+    demande : à relire avec la circulaire Cnav 38/93, § 33.
+  - >-
+    La limite de quatre-vingts trimestres. L'article 4 du décret n° 88-673 permet de ne
+    racheter qu'une partie des périodes quand, « compte tenu des périodes d'assurance
+    retenues par ailleurs », le rachat porterait la durée d'assurance au-delà de 80
+    trimestres, sans dire de quel régime ; l'exposé de la caisse compte les « 80
+    trimestres au régime général », et permet aussi de limiter le rachat « à la durée
+    nécessaire pour l'obtention du taux plein » ou « pour obtenir une retraite
+    complète », que le texte ne prévoit pas. Exemple : 70 trimestres de fonctionnaire, 20
+    au régime général et 30 de tierce personne. Tous régimes comptés, 120 trimestres
+    dépassent 80 : la personne peut limiter son rachat, les plus anciennes périodes
+    d'abord ; selon la caisse, 50 ne les dépassent pas, et elle rachète les 30 trimestres,
+    ou rien. La fiche suit la caisse, dont les circulaires de 1993 et de 2012 sont
+    postérieures au décret (versions decret_88_673 et suivantes) : 30 trimestres
+    rachetés, et non un rachat limité.
+  - >-
+    La date de la demande. Les textes la datent du jour où elle est présentée (article 2
+    du décret n° 88-673 : « doivent être présentées […] avant le 1er janvier 2003 » ;
+    article 6 du décret n° 2010-1776 : « demandes […] déposées à compter du 1er janvier
+    2011 ») ; la caisse fixe la date de dépôt « au 1er jour du mois qui suit la date de
+    réception de cet imprimé » (exposé « Délai de la demande », § Dépôt de la demande :
+    circulaire ministérielle 81/3SS du 8 janvier 1981, circulaire Cnav 43/81 du 17 avril
+    1981, lettre Cnav du 26 octobre 1994).
+    Exemple : un imprimé reçu le 15 décembre 2010 est déposé le 1er janvier 2011 selon la
+    caisse, et suit les règles de 2011 (version decret_2010_1776) ; selon le texte, il
+    l'est le 15 décembre 2010, et suit celles d'avant (version
+    lettre_ministerielle_de_2003). La fiche suit la caisse, dont la lettre de 1994 est
+    postérieure au décret de 1988 et que l'exposé d'aujourd'hui reconduit : demande.rachat
+    au 1er janvier 2011, et non au 15 décembre 2010.
+  a_relire:
+  - >-
+    Les circulaires et lettres que citent les exposés de la Cnav : ministérielles 81/3SS
+    du 8 janvier 1981, du 11 octobre 1988 et 95/SS du 31 décembre 1992 ; Cnav 94/80 du 24
+    octobre 1980, 38/93 du 21 avril 1993 et 2012/80 du 14 décembre 2012 ; la lettre
+    ministérielle du 25 mars 2003, qui fonde la pratique des demandes de 2003 à 2010. Non
+    lues.
+  - >-
+    Texte ambigu : « A compter du 1er janvier 1992 » (article 5, second alinéa, du décret
+    n° 88-673) peut viser les demandes déposées depuis cette date ou les cotisations
+    versées depuis ; la fiche le lit des demandes, comme l'article 3 de l'arrêté du 27
+    décembre 1991 pour le coefficient d'âge. Une demande de 1991 soldée en 1992 en
+    dépend.
+  - >-
+    Texte ambigu, depuis 2011 : l'actualisation de 2,5 % « par année civile révolue » se
+    compose-t-elle ? Un trimestre de la fin de 2005 versé en 2026 compte vingt années
+    selon le texte, 1,025 puissance 20 = 1,639 en intérêts composés ou 1,500 en intérêts
+    simples ; vingt et une selon la caisse, 1,680 ou 1,525. L'arrondi au millième de
+    l'exposé suggère une puissance.
+  - >-
+    Texte ambigu, depuis 2011 : « la fin de la période d'activité en cause » peut être
+    celle de chaque trimestre racheté ou celle de toute la période de tierce personne ;
+    l'exposé de la caisse dit « la fin de la période visée par le rachat ». Pour des
+    fonctions de 2005 à 2014 versées en 2026, un trimestre de 2005 compte vingt années
+    dans la première lecture, onze dans la seconde : 1,639 ou 1,312 en intérêts composés.
+  - >-
+    Texte ambigu, pour les années d'avant 1969 : la « troisième des quatre catégories »
+    (article 5 du décret n° 88-673, puis R. 742-4 depuis 2011) valait les trois quarts du
+    plafond jusqu'en 1968, quand les catégories se numérotaient du plus bas au plus haut
+    (fiche assurance_volontaire_categories), et la moitié depuis. Pour 1968, 10 800 F
+    l'an à la lettre de l'époque, 7 200 F aux tableaux de 1970 et de 1980 et selon la
+    caisse ; la fiche prend la moitié.
+  - >-
+    Les périodes déjà assurées : rien dans le décret n° 88-673 n'exclut du rachat les
+    trimestres où la personne relevait de l'assurance vieillesse des parents au foyer, ou
+    cotisait par ailleurs ; l'exposé de la caisse ne les retient que s'ils ouvrent ou
+    ferment la période et complètent déjà l'année (lettre Cnav du 5 mai 1987). Un
+    trimestre ne compte qu'une fois, mais deux salaires peuvent alors être portés au
+    compte de la même année.
+  - >-
+    Le rachat n'est pas saisissable (fiche rachats_et_versements, pas encore modélisée),
+    ni les périodes de tierce personne : docs/limites/3-systeme-actuel.md compte parmi les
+    rachats absents celui des périodes « d'assistance bénévole à un proche invalide ».
+  - >-
+    L'ancien article L. 244, second alinéa, dans les rédactions de la loi n° 65-883 et de
+    la loi n° 78-2 du 2 janvier 1978, absent de l'index ; les articles 3 et 8 du décret n°
+    66-1058, absents (le délai de la demande de rachat de 1966 à 1980 n'est pas lu) ;
+    l'arrêté du 16 janvier 1967, qui fixe les sommes forfaitaires du rachat de 1966,
+    titre seul au JORF.
+  - >-
+    Les articles R. 742-17 à R. 742-21 de la codification de 1985, absents de l'index ; le
+    décret n° 88-711, notice seule. La version code_de_1985 en est supposée.
+  - >-
+    Les coefficients de revalorisation des salaires avant le 1er octobre 2017
+    (data/reference/legislation/revalorisation_salaires.csv commence là) : aucun rachat
+    versé avant 2018 ne se chiffre ; les taux de l'assurance volontaire d'avant 2011 ne
+    sont qu'au barème de la Cnav, hors du dépôt.
+  - >-
+    Le salaire porté au compte pour un trimestre racheté est supposé le quart du forfait
+    annuel de la catégorie : les textes ne disent que l'assiette de la cotisation ;
+    l'exposé de la Cnav dit que « les salaires correspondant à l'assiette forfaitaire de
+    la 3e catégorie sont reportés au relevé de carrière » et que le montant se calcule
+    par trimestre puis se multiplie « par le nombre de trimestres de rachat ».
+historique:
+- >-
+  2026-11-24 — proposée par le chantier du régime « Caisse des Français de l'étranger et
+  assurance volontaire vieillesse ».
+- >-
+  2026-12-02 — posée au dépôt, sans code : le modèle ne porte pas encore cette règle.

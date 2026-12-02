@@ -1,0 +1,268 @@
+schema_version: 1
+id: validation_des_periodes_d_indemnite_de_soins_aux_tuberculeux
+intitule: >-
+  Le pensionné à 100 % pour tuberculose qui a perçu l'indemnité de soins de l'article L. 41
+  du code des pensions militaires d'invalidité, ou son conjoint survivant, fait entrer ces
+  périodes au régime général de trois façons. Depuis le 1er décembre 1982 (loi n° 82-599,
+  décret n° 85-34, L. 161-21), ces périodes sont validées gratuitement, trente-six
+  trimestres au plus, quand elles succèdent à des périodes d'assurance, et le rachat ne vaut
+  plus que pour le reste (rachat_des_periodes_d_indemnite_de_soins_aux_tuberculeux) ;
+  l'assurance volontaire, ouverte aux demandes du 1er janvier 1981 au 30 novembre 1982, a
+  sa fiche (assurance_volontaire_indemnite_de_soins_aux_tuberculeux).
+domaine: duree
+regimes: [regime_general]
+etape: compter_les_durees
+face: droit
+etat: pas_encore_modelisee
+effet: >-
+  Non saisissable : la saisie n'a pas de période d'indemnité de soins aux tuberculeux, et «
+  tubercul » n'a aucune occurrence dans src/ ni dans moteur/js/ (Grep du 24 novembre 2026).
+  La limite du système actuel (docs/limites/3-systeme-actuel.md) compte la validation, «
+  trente-six trimestres au plus », parmi les périodes assimilées que le modèle ne sert pas.
+lit:
+- >-
+  les périodes de service de l'indemnité (L. 41 CPMI), y compris les hospitalisations dues
+  à l'affection, l'activité professionnelle qui ne l'a pas suspendue et le régime où elle
+  a cotisé (la saisie n'a pas de telle période)
+- >-
+  les périodes de pension d'invalidité à 100 % pour tuberculose qui ont précédé
+  l'attribution de l'indemnité, que la Cnav valide aussi (absent de la saisie)
+- >-
+  si ces périodes succèdent à une période d'assurance, de service national, de
+  mobilisation ou de captivité, ou de travail en Allemagne validable (la liste de la
+  Cnav), et le régime affilié avant l'indemnité (R. 173-18)
+- la date d'effet de la pension (liquidation.date_effet)
+ecrit:
+- >-
+  validation gratuite : des trimestres assimilés, trente-six au plus, comptés de date à
+  date par périodes de 90 jours, chacun dans l'année civile où finit sa période, sans
+  salaire
+dates_qui_decident:
+- liquidation.date_effet  # la validation gratuite, et la révision des pensions liquidées avant le 1er décembre 1982
+versions:
+- id: validation_gratuite_loi_82_599
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006756165, article: "loi n° 82-599 du 13 juillet 1982, article 28, rédaction d'origine", en_vigueur: 1982-12-01,
+     citation: "« II - Ont la faculté de demander la validation des périodes mentionnées au quatrième alinéa de l'article L. 342 du code de la sécurité sociale, dans un délai fixé par voie réglementaire les personnes qui ont cessé de bénéficier de l'indemnité de soins aux tuberculeux ou leurs conjoints survivants. Cette faculté leur est offerte quelle que soit la date d'entrée en jouissance de la pension. III - Les rachats afférents aux périodes validées en application de l'article L. 342, quatrième alinéa, du code de la sécurité sociale, opérés en application des articles 23 et 24 de la loi n° 78-753 du 17 juillet 1978 précitée, sont annulés et remboursés aux intéressés. […] »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006756169, article: "loi n° 82-599, article 31", en_vigueur: 1982-12-01,
+     citation: "« […] Les dispositions des autres articles de la présente loi sont applicables à compter du 1er décembre 1982. […] »",
+     lu_le: 2026-11-24}
+  - id: JORFARTI000002280329
+    article: "loi n° 84-2 du 2 janvier 1984 portant diverses mesures d'ordre social, article 20"
+    publie_le: 1984-01-03
+    citation: >-
+      « 1° Le paragraphe I de l'article 28 de la loi n° 82-599 du 13 juillet 1982 relative
+      aux prestations de vieillesse, d'invalidité et de veuvage est remplacé par les
+      dispositions suivantes : "I. — Les périodes de versement de l'indemnité de soins aux
+      tuberculeux prévue à l'article L. 41 du code des pensions militaires d'invalidité et
+      des victimes de la guerre, y compris celles au cours desquelles les intéressés ont été
+      hospitalisés en raison de l'affection ayant justifié le service de cette indemnité,
+      sont prises en considération pour l'ouverture et le calcul des droits à pension de
+      vieillesse, dans des conditions et limites fixées par décret en Conseil d'Etat,
+      lorsqu'elles succèdent à des périodes d'assurance ou à des périodes validables au
+      titre de l'article 3 de la loi n° 73-1051 du 21 novembre 1973 […]" »
+    lu_le: 2026-11-24
+  - {id: JORFTEXT000000516226, article: "décret n° 85-34 du 9 janvier 1985", publie_le: 1985-01-10, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006768189, article: "décret n° 85-34, article 2", en_vigueur: 1985-01-10,
+     citation: "« Les périodes définies au I de l'article 28 de la loi du 13 juillet 1982 susvisée sont prises en compte pour l'ouverture et la liquidation des droits à la pension mentionnée à l'article L. 331 du code de la sécurité sociale à condition qu'elles soient antérieures à l'entrée en jouissance de ladite pension. Ces périodes sont calculées de date à date décomptées en trimestres ; toute fraction de trimestre est comptée pour un trimestre. Le nombre total de trimestres retenu ne peut excéder trente-six. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006768190, article: "décret n° 85-34, article 3", en_vigueur: 1985-01-10,
+     citation: "« […] Conformément aux dispositions de l'article 31 de la loi du 13 juillet 1982 susvisée, cette révision prend effet au plus tôt au 1er décembre 1982. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006741253, article: "L. 161-21 CSS", en_vigueur: 1985-12-21,
+     citation: "« Les périodes de versement de l'indemnité de soins aux tuberculeux prévue à l'article L. 41 du code des pensions militaires d'invalidité et des victimes de la guerre, y compris celles au cours desquelles les intéressés ont été hospitalisés en raison de l'affection ayant justifié le service de cette indemnité, sont prises en considération pour l'ouverture et le calcul des droits à pension de vieillesse, dans des conditions et limites fixées par décret en Conseil d'Etat, lorsqu'elles succèdent à des périodes d'assurance ou à des périodes validables au titre de l'article L. 161-19. Ont la faculté de demander la validation des périodes mentionnées au premier alinéa du présent article, les personnes qui ont cessé de bénéficier de l'indemnité de soins aux tuberculeux ou leurs conjoints survivants. Cette faculté leur est offerte quelle que soit la date d'entrée en jouissance de la pension. Les rachats afférents aux périodes validées en application du premier alinéa du présent article, opérés en application de l'article L. 742-4, sont annulés et remboursés aux intéressés. […] »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006750035, article: "R. 351-15 CSS", en_vigueur: 1987-10-01,
+     citation: "« Les périodes définies au premier alinéa de l'article L. 161-21 sont prises en compte pour l'ouverture et la liquidation des droits à la pension mentionnée à l'article L. 351-1 à condition qu'elles soient antérieures à l'entrée en jouissance de ladite pension. Ces périodes sont calculées de date à date et décomptées en trimestres ; toute fraction de trimestre est comptée pour un trimestre. Le nombre total de trimestres retenu ne peut excéder trente-six. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006749356, article: "R. 351-16 CSS", en_vigueur: 1985-12-21,
+     citation: "« Les prestations de vieillesse ayant fait l'objet d'une liquidation sont révisées pour tenir compte des périodes validées dans les conditions fixées par les articles R. 351-15 et R. 351-18, dans la limite du maximum de trimestres d'assurance susceptibles d'être pris en compte à la date d'entrée en jouissance initiale de ces prestations. Conformément aux dispositions de l'article 31 de la loi n° 82-599 du 13 juillet 1982, cette révision prend effet au plus tôt au 1er décembre 1982. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006750037, article: "R. 351-17 CSS", en_vigueur: 1987-10-01, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006749357, article: "R. 351-18 CSS", en_vigueur: 1985-12-21,
+     citation: "« Lorsque, en application du quatrième alinéa de l'article L. 161-21, les cotisations afférentes aux périodes définies au premier alinéa de cet article sont remboursées, lesdites périodes sont validées dans le régime général de sécurité sociale dans les limites fixées à l'article R. 351-15, sauf si cette validation incombe, en vertu de l'article R. 173-18, à un autre régime obligatoire d'assurance vieillesse. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006747888, article: "R. 173-18 CSS", en_vigueur: 1985-12-21,
+     citation: "« Lorsqu'un assuré a relevé, successivement ou simultanément, du régime général de sécurité sociale et d'un ou plusieurs autres régimes mentionnés au cinquième alinéa de l'article L. 161-21, le régime compétent pour valider les périodes définies au premier alinéa dudit article est celui auquel incombe l'assimilation des périodes de mobilisation ou de captivité prévu à l'article L. 161-19 ou à défaut, celui auquel était affilié l'intéressé antérieurement à l'attribution de l'indemnité de soins aux tuberculeux prévue à l'article L. 41 du code des pensions militaires d'invalidité et des victimes de la guerre. Lorsqu'il y a concurrence entre plusieurs régimes de retraite, le régime compétent est celui auprès duquel l'intéressé justifie de la plus longue durée d'assurance. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006794232, article: "L. 41 du code des pensions militaires d'invalidité et des victimes de la guerre", en_vigueur: 1959-02-10,
+     citation: "« Sous réserve qu'il remplisse les conditions définies par décret, tout pensionné à 100 % pour tuberculose a droit à une indemnité de soins. […] »",
+     lu_le: 2026-11-24}
+  - reference: "Cnav, exposé « Rachat - Indemnité de soins aux tuberculeux » (versement_volontaire_cotisation_rachat_ist_ex), § Bénéficiaires"
+    citation: >-
+      « Les périodes de perception de l'indemnité aux soins aux tuberculeux peuvent être
+      validées gratuitement dans la limite de 36 trimestres. » (Circulaire Cnav 2011/38 du
+      18/05/2011)
+    lu_le: 2026-11-24
+  - reference: >-
+      Cnav, exposé « Périodes assimilées - Indemnité de soins aux tuberculeux »
+      (periode_assimilee_ist_ist_ex, modifié le 24 octobre 2025,
+      sources/cnav/ex_periode_assimilee_ist_ist_ex.txt), § Périodes validables et §
+      Décompte des périodes
+    citation: >-
+      « Sont également retenues : les périodes d'hospitalisation pour tuberculose qui ont
+      entraîné la suspension du service de l'indemnité ; les périodes avant l'attribution de
+      l'indemnité, pendant lesquelles l'intéressé a bénéficié d'une pension d'invalidité
+      définitive ou temporaire à 100 % en raison de cette affection. » (Circulaire Cnav
+      2017/1 du 13/01/2017 fiche 3.26) — « Les périodes sont validées, si elles suivent :
+      une période d'assurance ; une période de service national ; une période de
+      mobilisation ou de captivité, ou de travail en Allemagne validable dans le cadre de
+      l'accord complémentaire n° 4 du 10/07/1950. » (Circulaire ministérielle du 23/12/1985)
+      — « La validation de périodes assimilées est limitée à 36 trimestres. Elles sont
+      retenues de date à date, par périodes de 90 jours. Le nombre de trimestres est
+      éventuellement arrondi au chiffre supérieur. Les trimestres sont validés dans l'année
+      civile où finit chaque période de 90 jours. Si la dernière période est inférieure à 90
+      jours, le trimestre supplémentaire est affecté : soit à l'année à laquelle il se
+      rapporte : soit à l'année qui comprend le début de la période si cette solution est
+      plus favorable à l'assuré. » (Circulaire Cnav 34/85 du 29/03/1985 § 311 ; Lettre Cnav
+      du 19/11/1985)
+    lu_le: 2026-11-24
+  nee_de: LEGIARTI000006756165
+  bornes:
+    liquidation.date_effet: [null, null]   # toute date d'effet : la pension liquidée avant le 1er décembre 1982 est révisée, au plus tôt à cette date (R. 351-16)
+  contenu:
+    droit: >-
+      les périodes de service de l'indemnité, hospitalisations dues à l'affection
+      comprises, et, comme la Cnav les valide, celles de pension d'invalidité à 100 % pour
+      tuberculose qui ont précédé l'attribution de l'indemnité, comptent pour ouvrir et
+      calculer la pension du régime général lorsqu'elles succèdent à une période
+      d'assurance, de service national, de mobilisation ou de captivité, ou de travail en
+      Allemagne validable (la liste de la Cnav ; L. 161-21 dit les périodes d'assurance et
+      celles de L. 161-19), et qu'elles précèdent l'entrée en jouissance de la pension :
+      comptées comme la Cnav le fait, de date à date par périodes de 90 jours, le nombre
+      arrondi au supérieur (R. 351-15 dit en trimestres, toute fraction pour un trimestre),
+      trente-six au plus, chacun dans l'année civile où finit sa période, sans salaire. Les
+      demandent celui qui a cessé de percevoir l'indemnité ou son
+      conjoint survivant, quelle que soit la date d'entrée en jouissance de la pension ;
+      celle qui est liquidée est révisée, au plus tôt au 1er décembre 1982, dans la limite
+      des trimestres de sa date d'effet initiale. Valide le régime chargé de la
+      mobilisation ou de la captivité, sinon celui de l'affiliation d'avant l'indemnité, et,
+      entre plusieurs, celui de la plus longue durée d'assurance (R. 173-18). Les rachats
+      faits pour ces périodes sont annulés et remboursés, et les périodes validées
+    parametres:
+      trimestres_au_plus: 36
+      decompte: de date à date par périodes de 90 jours, le nombre arrondi au supérieur   # la Cnav ; le texte : en trimestres, toute fraction pour un trimestre
+      annee_du_trimestre: celle où finit sa période de 90 jours ; la dernière, incomplète, à son année ou à celle du début de la période si c'est plus favorable   # la Cnav
+      periodes_avant_l_attribution: pension d'invalidité à 100 % pour tuberculose   # la Cnav ; le texte ne les nomme pas
+      condition: succéder à une période d'assurance, de service national, de mobilisation ou de captivité, ou de travail en Allemagne validable   # la Cnav
+      revision_des_pensions_liquidees_au_plus_tot: 1982-12-01
+      salaire_porte: null
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et la base de législation
+    de la Cnav : aucun publié trouvé (l'exposé de la Cnav « Périodes assimilées -
+    Indemnité de soins aux tuberculeux » n'en donne aucun). Calcul posé à la main sur la
+    pratique de la Cnav : indemnité servie du 15 mars 1960 au 20 novembre 1971, après des
+    périodes d'assurance, soit 4 268 jours et 48 périodes de 90 jours (47,4 arrondi au
+    supérieur) ; 36 sont validées, la 36e finissant le 26 janvier 1969 : 3 trimestres en
+    1960, 4 de 1961 à 1968, 1 en 1969 ; le reste, du 27 janvier 1969 au 20 novembre 1971,
+    se rachète (R. 742-25). Par le texte, 47 trimestres (lectures_divergentes).
+approximations: []
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-11-30
+  lectures_divergentes:
+  - >-
+    Le décompte. La fiche suit la Cnav, qui documente sa pratique : les périodes sont
+    retenues « de date à date, par périodes de 90 jours », le nombre « éventuellement
+    arrondi au chiffre supérieur », chaque trimestre allant à l'année civile où finit sa
+    période (exposé « Périodes assimilées - Indemnité de soins aux tuberculeux »,
+    sources/cnav/ex_periode_assimilee_ist_ist_ex.txt ; circulaire Cnav 34/85, § 311 ;
+    lettre Cnav du 19 novembre 1985). Le texte, R. 351-15, calcule les périodes « de date à
+    date » et les décompte « en trimestres ; toute fraction de trimestre est comptée pour
+    un trimestre ». Exemple : indemnité servie du 15 mars 1960 au 20 novembre 1967, après
+    des périodes d'assurance ; par la Cnav, que suit la fiche, 2 807 jours, soit 32
+    trimestres ; par le texte, 7 ans, 8 mois et 5 jours, soit 31 trimestres (28, plus 2
+    pour six mois, plus 1 pour la fraction).
+  - >-
+    Les périodes d'avant l'indemnité. La fiche suit la Cnav, qui valide aussi « les
+    périodes avant l'attribution de l'indemnité, pendant lesquelles l'intéressé a bénéficié
+    d'une pension d'invalidité définitive ou temporaire à 100 % en raison de cette
+    affection » (même exposé ; circulaire Cnav 2017/1, fiche 3.26). Le texte, L. 161-21, ne
+    prend que les périodes de versement de l'indemnité, hospitalisations dues à
+    l'affection comprises. Exemple : pension d'invalidité à 100 % pour tuberculose servie
+    depuis le 1er avril 1957, indemnité de soins du 1er avril 1959 au 31 mars 1965, après
+    des périodes d'assurance ; par la Cnav, que suit la fiche, les huit ans, 2 922 jours,
+    soit 33 trimestres validés ; par le texte, les six ans de l'indemnité seuls, 24
+    trimestres (25 au décompte de la Cnav, 2 192 jours).
+  a_relire:
+  - >-
+    Absent de l'index : le I de l'article 28 de la loi n° 82-599 dans sa rédaction de 1982,
+    qui insère un quatrième alinéa à l'article L. 342 de l'ancien code.
+  - >-
+    Quand l'indemnité a duré plus de trente-six trimestres, aucun texte ne dit lesquels la
+    validation prend ; le rachat porte sur le reste, et le salaire forfaitaire de ses années
+    en dépend. Seul le rachat limité suit l'ordre chronologique (R. 742-25 depuis 1988 ; la
+    Cnav part « des périodes les plus anciennes »).
+  - >-
+    R. 351-15 et R. 351-17, dans leur rédaction du 21 décembre 1985, renvoient au « premier
+    alinéa de l'article L. 161-19 » (mobilisation et captivité) au lieu de L. 161-21,
+    jusqu'à leur rédaction du 1er octobre 1987.
+  - >-
+    La condition de succession. La fiche suit la liste de la Cnav, qui valide les périodes
+    qui suivent « une période d'assurance », « une période de service national » ou « une
+    période de mobilisation ou de captivité, ou de travail en Allemagne validable dans le
+    cadre de l'accord complémentaire n° 4 du 10/07/1950 » (circulaire ministérielle du 23
+    décembre 1985). Le texte est ambigu : L. 161-21 dit « des périodes
+    d'assurance ou [...] des périodes validables au titre de l'article L. 161-19 », qui ne
+    nomme le service national légal que depuis le 26 décembre 2001 (LEGIARTI000006740717),
+    et le travail en Allemagne jamais ; si ces périodes valent périodes d'assurance, la
+    liste de la Cnav en est la lecture, sinon elle s'en écarte pour les pensions d'avant
+    2002 (service national) et pour toutes (travail en Allemagne). La circulaire du 23
+    décembre 1985, dont l'index JORF n'a que la notice, le dira.
+  - >-
+    Les circulaires et lettres que cite l'exposé « Périodes assimilées - Indemnité de soins
+    aux tuberculeux » : circulaire ministérielle du 23 décembre 1985 (notice seule à l'index
+    JORF, JORFTEXT000000869795), circulaires Cnav 34/85 (§ 31, 311 à 313), 63/86 et 2017/1
+    (fiche 3.26), lettre Cnav du 19 novembre 1985, lettre ministérielle du 25 février 1987 ;
+    l'article qui reprend L. 41 depuis la recodification de 2017 (ordonnance n° 2015-1781,
+    décret n° 2016-1903), que l'index garde en vigueur.
+  - >-
+    La saisie n'a pas de période d'indemnité de soins aux tuberculeux : la validation n'entre
+    pas au compte (voir effet).
+  - >-
+    Les cotisations d'assurance volontaire versées depuis 1981 pour des périodes que la
+    validation de 1982 rend gratuites : aucun texte lu ne les rembourse (R. 351-19 ne vise
+    que les cotisations « rachetées en application de l'article L. 742-4 »), ni ne dit si
+    leurs salaires restent au compte à côté des trimestres validés.
+  - >-
+    Les autres régimes qui nomment l'indemnité, hors de ce chantier : trois décrets lus
+    (textes_a_rattacher) ; titres seuls à l'index JORF, non lus, les décrets n° 86-1285
+    (ouvriers des établissements industriels de l'État), n° 89-876 (code de la sécurité
+    sociale et décret n° 73-937 du 2 octobre 1973), n° 90-162 (code rural, article 1038,
+    assurances sociales agricoles, publié le jour où le décret n° 85-993 cesse d'être en
+    vigueur à l'index), n° 90-1215 (clercs et employés de notaires), n° 93-430 (décret n°
+    68-960, titre tronqué), n° 95-982 (Opéra national de Paris), n° 2004-1056 (ouvriers de
+    l'État), n° 2007-262 (Banque de France), n° 2008-627 (industries électriques et
+    gazières), n° 2008-637 (RATP), n° 2008-639 (SNCF), les décrets de cessation d'activité
+    des maîtres de l'enseignement privé (n° 93-1156, 2002-1333, 2003-243, 2005-1525), et
+    l'article L. 5552-16 du code des transports (ordonnance n° 2010-1307, marins).
+textes_a_rattacher:
+- {id: LEGIARTI000006768512, article: "décret n° 85-993 du 19 septembre 1985, article 3 (salariés agricoles)", en_vigueur: 1985-09-22,
+   change: "pour le régime des salariés agricoles, hors de ce chantier : les périodes du I de l'article 28 de la loi n° 82-599 comptent pour la pension « à condition qu'elles soient antérieures à l'entrée en jouissance de ladite pension », de date à date, et « Le nombre total de trimestres retenu ne peut excéder trente-six » ; le texte quitte l'index le 21 février 1990"}
+textes_sans_effet:
+- id: LEGIARTI000006769419
+  article: décret n° 86-513 du 13 mars 1986, article 1er (marins)
+  en_vigueur: 1986-03-16
+  motif: >-
+    il vaut pour le régime des marins, que cette fiche du régime général ne porte pas :
+    les périodes de L. 161-21 comptent pour les pensions de L. 3 du code des pensions de
+    retraite des marins « à condition : 1° Qu'elles soient antérieures à l'entrée en
+    jouissance de la pension dans laquelle elles doivent être rémunérées » ; à la fiche
+    des marins de le rattacher
+- id: LEGIARTI000006454362
+  article: décret n° 87-25 du 15 janvier 1987, article 1er (pensions civiles et militaires)
+  en_vigueur: 1987-01-17
+  motif: >-
+    il vaut pour le régime des fonctionnaires de l'État, que cette fiche du régime
+    général ne porte pas : les périodes de L. 161-21 sont prises en compte pour la
+    constitution du droit et la liquidation de la pension « sans donner lieu à versement
+    de la retenue pour pensions » ; à une fiche des fonctionnaires de le rattacher
+historique:
+- >-
+  2026-11-24 — proposée par le chantier du régime « Caisse des Français de l'étranger et
+  assurance volontaire vieillesse ».
+- >-
+  2026-12-02 — posée au dépôt, sans code : le modèle ne porte pas encore cette règle.

@@ -1138,7 +1138,7 @@ export function avecPeriodesAssimilees(chronologie, declarees, personne_ = ASSUR
  * La chronologie, et l'assurance volontaire vieillesse que l'assuré a payée
  * hors de France (L. 742-1, 3e alinéa, 1°) : chaque période déclarée,
  * `{debut, fin, categorie, affiliation}` — ses deux dates au premier jour d'un
- * trimestre civil, la fin exclue, la catégorie de 1 à 3 —, devient une période
+ * trimestre civil, la fin exclue, la catégorie de 1 à 4 —, devient une période
  * d'activité AJOUTÉE à la carrière, sous le statut `affiliation`, que la
  * carrière porte au compte au forfait de sa catégorie
  * (`forfaitDeLAssuranceVolontaire`, dans `carriere.js`). Comme une activité
@@ -1160,8 +1160,8 @@ export function avecAssuranceVolontaire(chronologie, declarees, personne_ = ASSU
   const premier = emplois.map((f) => f.debut).sort()[0];
   declarees.forEach((declaree, i) => {
     const { debut, fin, categorie, affiliation } = declaree;
-    if (![1, 2, 3].includes(categorie)) {
-      throw new Error(`une assurance volontaire en catégorie « ${categorie} » : 1, 2 ou 3`);
+    if (![1, 2, 3, 4].includes(categorie)) {
+      throw new Error(`une assurance volontaire en catégorie « ${categorie} » : 1, 2, 3 ou 4`);
     }
     for (const date of [debut, fin]) {
       if (!/^\d{4}-(01|04|07|10)-01$/.test(date)) {

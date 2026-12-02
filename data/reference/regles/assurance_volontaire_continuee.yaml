@@ -1,0 +1,363 @@
+schema_version: 1
+id: assurance_volontaire_continuee
+intitule: >-
+  L'assuré qui cesse de relever de l'assurance obligatoire d'un régime de salariés
+  (régime général, régime spécial, salariés agricoles) peut continuer à cotiser à
+  l'assurance volontaire vieillesse du régime général, s'il en relevait depuis six mois
+  au moins et s'il le demande dans les six mois. Il est classé dans une catégorie
+  d'après sa rémunération des six derniers mois ; le salaire forfaitaire de sa
+  catégorie est porté à son compte chaque trimestre, cumulé aux salaires de
+  l'assurance obligatoire. Qui quitte la métropole ne s'assure que pour la vieillesse
+  (et le veuvage) ; s'il part à l'étranger, il s'adresse depuis le 1er mars 2011 à la
+  Caisse des Français de l'étranger.
+domaine: cotisations
+regimes: [regime_general]
+etape: acquerir_les_droits
+face: droit
+etat: pas_encore_modelisee
+effet: >-
+  Non portée par le modèle : l'assuré qui quitte l'assurance obligatoire et continue à
+  cotiser n'a rien à son compte. Un salarié qui quitte son emploi le 31 mars 2026, en
+  1re catégorie, porterait 24 030 € au compte pour 2026.
+lit:
+- >-
+  la date à laquelle la personne cesse de relever de l'assurance obligatoire (À CRÉER :
+  affiliation_obligatoire.fin) et la durée de cette affiliation, six mois au moins
+- la rémunération soumise à cotisations des six derniers mois, qui fait la catégorie
+- >-
+  la date de la demande d'adhésion (demande.adhesion), la résidence (en
+  France, hors de la métropole, à l'étranger) et les trimestres cotisés (la
+  saisie n'a pas d'assurance volontaire continuée)
+ecrit:
+- >-
+  pour chaque trimestre civil cotisé, le salaire forfaitaire de la catégorie (fiche
+  assurance_volontaire_categories), porté au compte du régime général et cumulé aux
+  salaires de l'assurance obligatoire de l'année (R. 742-8)
+dates_qui_decident:
+- demande.adhesion
+- affiliation_obligatoire.fin
+versions:
+- id: avant_1962
+  statut: supposee
+  hypothese: >-
+    Les rédactions des articles 98 à 104 du décret n° 45-0179 antérieures au décret n°
+    62-1246 ne sont pas dans l'index. La circulaire du 2 janvier 1963 dit que le décret
+    de 1962 a « légalisé » une pratique plus large que le texte (des membres de la
+    famille d'assurés y étaient admis) et a fermé l'assurance aux anciens salariés
+    agricoles, qui y étaient admis. La fiche suppose les mêmes conditions que la version
+    decret_de_1962 (six mois d'affiliation, demande dans les six mois), les anciens
+    salariés agricoles en plus.
+  fiabilite: faible
+  textes:
+  - reference: >-
+      circulaire ministérielle n° 1 SS du 2 janvier 1963 relative à l'application du
+      décret n° 62-1246 du 20 octobre 1962 sur l'assurance volontaire, § I et § II (copie
+      de la Cnav, CR_MIN_1SS_02011963, sources/cnav/refs/)
+    # sans date de publication ici : la circulaire décrit après coup le droit d'avant
+    # 1962, qui ne naît pas d'elle ; la version est connue à toute date d'observation
+    citation: >-
+      « La faculté d'adhérer à l'assurance sociale volontaire est ainsi [...] offerte
+      aux personnes suivantes : 1° - Les anciens assurés obligatoires qui cessent de
+      remplir les conditions d'assujettissement obligatoire [...] 2° - Le conjoint
+      survivant ou, à défaut de conjoint survivant, le ou les enfants [...] d'un assuré
+      obligatoire décédé [...] 4° - Les membres de la famille de l'employeur qui
+      travaillent dans l'établissement du chef de famille, à savoir : le conjoint et les
+      enfants du chef d'entreprise, ainsi que les pupilles dont il est le tuteur et les
+      enfants recueillis par lui, sous réserve de ne pas percevoir de rémunération. »
+      — « Il en résulte que les anciens assurés sociaux obligatoires du régime des
+      assurances sociales des professions agricoles qui, sous l'empire de l'ancienne
+      réglementation, étaient admis, sur leur demande, au bénéfice de l'assurance
+      sociale volontaire, ne peuvent plus solliciter le bénéfice de cette assurance. »
+      — « La demande doit être formulée dans le délai de six mois qui suit : - pour les
+      anciens assurés obligatoires, la date à laquelle ils ont cessé de relever de cette
+      assurance ; - pour le conjoint survivant ou les orphelins mineurs d'un assuré
+      obligatoire décédé, la date du décès de l'assuré ; [...] - pour les membres de la
+      famille de l'employeur, la date à laquelle ils ont commencé de travailler dans
+      l'entreprise familiale. »
+    lu_le: 2026-11-24
+  bornes:
+    demande.adhesion: [null, 1962-10-26]
+  contenu:
+    droit: >-
+      l'ancien assuré social, y compris des assurances sociales agricoles, qui cesse
+      d'être assujetti à l'assurance obligatoire s'assure volontairement s'il en relevait
+      depuis six mois et le demande dans les six mois de la fin de son affiliation
+    parametres:
+      affiliation_obligatoire_minimale: 6 mois
+      delai_de_la_demande: 6 mois après la fin de l'affiliation obligatoire
+  exemples: aucun trouvé
+- id: decret_de_1962
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006760686, article: "décret n° 45-0179 du 29 décembre 1945, article 98", en_vigueur: 1962-10-26,
+     citation: "« 1. Ont la faculté de demander le bénéfice de l'assurance volontaire prévue par l'article L. 244 du Code de la sécurité sociale les personnes suivantes : 1 - Les anciens assurés sociaux qui cessent de remplir les conditions d'assujettissement obligatoire soit au régime général des assurances sociales des professions non agricoles visé au livre III du Code de la sécurité sociale, soit à l'un des régimes spéciaux visés à l'article 3 du Code de la sécurité sociale, soit, enfin, au régime d'assurances sociales des étudiants visé au livre VI, titre Ier, du Code de la sécurité sociale. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006760687, article: "décret n° 45-0179, article 99", en_vigueur: 1962-10-26,
+     citation: "« La demande doit être formulée dans le délai de six mois qui suit : Pour les anciens assurés sociaux visés au 1. de l'article précédent, la date à laquelle ils ont cessé de relever de l'assurance obligatoire ; »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006760715, article: "décret n° 45-0179, article 100", en_vigueur: 1962-10-26,
+     citation: "« Les personnes visées aux 1 et 3 de l'article 98 précédent doivent, à l'appui de leur demande, justifier qu'elles relevaient, depuis au moins six mois, de l'assurance sociale obligatoire soit à titre personnel, soit à titre d'ayant droit [...] »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006760692, article: "décret n° 45-0179, article 103", en_vigueur: 1962-10-26,
+     citation: "« Les pensions d'invalidité et les pensions de vieillesse sont calculées par référence au salaire annuel correspondant aux cotisations de l'assurance volontaire effectivement versées au cours de la période de référence. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006760693, article: "décret n° 45-0179, article 104", en_vigueur: 1962-10-26,
+     citation: "« Elles sont exigibles à compter du premier jour du trimestre civil qui suit la demande d'affiliation à l'assurance sociale volontaire. Toutefois, les intéressés peuvent demander que l'affiliation prenne effet à compter du premier jour du trimestre civil au cours duquel la demande est présentée. [...] 8. En cas de radiation ou de résiliation, les périodes au cours desquelles les cotisations ont été acquittées, au titre de l'assurance vieillesse, entrent en ligne de compte pour l'ouverture du droit à pension et pour le calcul de ladite pension. »",
+     lu_le: 2026-11-24}
+  - reference: >-
+      circulaire ministérielle n° 1 SS du 2 janvier 1963 relative à l'application du
+      décret n° 62-1246 du 20 octobre 1962 sur l'assurance volontaire, § I et § II (copie
+      de la Cnav, CR_MIN_1SS_02011963, sources/cnav/refs/)
+    publie_le: 1963-01-02
+    citation: >-
+      « La faculté d'adhérer à l'assurance sociale volontaire est ainsi [...] offerte
+      aux personnes suivantes : 1° - Les anciens assurés obligatoires qui cessent de
+      remplir les conditions d'assujettissement obligatoire [...] 2° - Le conjoint
+      survivant ou, à défaut de conjoint survivant, le ou les enfants [...] d'un assuré
+      obligatoire décédé [...] 4° - Les membres de la famille de l'employeur qui
+      travaillent dans l'établissement du chef de famille, à savoir : le conjoint et les
+      enfants du chef d'entreprise, ainsi que les pupilles dont il est le tuteur et les
+      enfants recueillis par lui, sous réserve de ne pas percevoir de rémunération. »
+      — « Il en résulte que les anciens assurés sociaux obligatoires du régime des
+      assurances sociales des professions agricoles qui, sous l'empire de l'ancienne
+      réglementation, étaient admis, sur leur demande, au bénéfice de l'assurance
+      sociale volontaire, ne peuvent plus solliciter le bénéfice de cette assurance. »
+      — « La demande doit être formulée dans le délai de six mois qui suit : - pour les
+      anciens assurés obligatoires, la date à laquelle ils ont cessé de relever de cette
+      assurance ; - pour le conjoint survivant ou les orphelins mineurs d'un assuré
+      obligatoire décédé, la date du décès de l'assuré ; [...] - pour les membres de la
+      famille de l'employeur, la date à laquelle ils ont commencé de travailler dans
+      l'entreprise familiale. »
+    lu_le: 2026-11-24
+  - {id: JORFTEXT000000302274, article: "décret n° 62-1246 du 20 octobre 1962 relatif à l'assurance sociale volontaire (titre seul à l'index)", publie_le: 1962-10-26, lu_le: 2026-11-24}
+  nee_de: JORFTEXT000000302274
+  bornes:
+    demande.adhesion: [1962-10-26, 1968-08-03]
+  contenu:
+    droit: >-
+      peuvent s'assurer volontairement pour l'invalidité et la vieillesse, ou pour la
+      seule vieillesse s'ils quittent la métropole : l'ancien assuré obligatoire du
+      régime général ou d'un régime spécial (non plus des assurances sociales agricoles),
+      qui en relevait depuis six mois, dans les six mois de la fin de son affiliation ;
+      l'ancien étudiant n'a que l'assurance maladie volontaire ; le conjoint survivant d'un assuré obligatoire, dans
+      les six mois du décès ; le conjoint et les enfants de l'employeur qui travaillent
+      sans rémunération dans l'entreprise familiale, dans les six mois de leur début.
+      L'adhésion prend effet au premier jour du trimestre civil qui suit la demande, ou
+      de celui de la demande s'ils le veulent. Qui touche ou peut toucher une pension de
+      vieillesse ne s'assure pas pour l'invalidité et la vieillesse (la circulaire
+      l'entend de qui a 65 ans et la durée d'une pension entière)
+    parametres:
+      affiliation_obligatoire_minimale: 6 mois
+      delai_de_la_demande: 6 mois après la fin de l'affiliation obligatoire, le décès de l'assuré ou le début du travail familial
+      effet: 1er jour du trimestre civil suivant la demande, ou de celui de la demande, au choix
+      categorie: rémunération des six derniers mois (fiche assurance_volontaire_categories)
+  exemples: aucun trouvé
+- id: ordonnance_de_1967
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006760688, article: "décret n° 45-0179, article 101, rédaction du 20 avril 1968", en_vigueur: 1968-04-20,
+     citation: "« 2. Les personnes visées au 1. de l'article 98 ci-dessus sont classées dans la catégorie correspondant à leur rémunération professionnelle ayant donné lieu au versement des cotisations de sécurité sociale au titre du régime obligatoire, au cours des six derniers mois. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006760690, article: "décret n° 45-0179, article 102, rédaction du 20 avril 1968", en_vigueur: 1968-04-20,
+     citation: "« 2. Les anciens assurés sociaux visés au 1. de l'article 98 ci-dessus, qui cessent de remplir les conditions d'assujettissement obligatoire au régime d'assurances sociales des étudiants [...] ne peuvent s'affilier à l'assurance volontaire que pour le risque maladie, les charges de la maternité et le risque décès. 3. Les anciens assurés sociaux visés au 1. de l'article 98 ci-dessus, qui cessent de remplir les conditions d'assujettissement obligatoire à l'un des régimes de sécurité sociale applicable aux salariés, parce qu'ils transportent leur domicile hors du territoire métropolitain ne peuvent, en ce qui les concerne, s'affilier que pour le risque vieillesse. [...] 4. La faculté d'adhérer à l'assurance sociale volontaire pour le risque invalidité et vieillesse n'est pas ouverte aux personnes qui bénéficient ou sont susceptibles de bénéficier d'un avantage de vieillesse acquis au titre soit du régime général, soit d'un régime spécial de sécurité sociale, non plus qu'à celles qui relèvent d'une organisation autonome d'allocation de vieillesse [...] »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006760691, article: "décret n° 45-0179, article 102, rédaction du 8 janvier 1981", en_vigueur: 1981-01-08,
+     citation: "« [...] ne peuvent, en ce qui les concerne, s'affilier que pour les risques vieillesse et veuvage. [...] 5. Les assurés volontaires à l'assurance vieillesse visés à l'article L. 244 du code de la sécurité sociale sont affiliés de plein droit à l'assurance veuvage. »",
+     lu_le: 2026-11-24}
+  - reference: >-
+      Cnav, exposé « Assurance volontaire » (versement_volontaire_cotisation_assurance_volontaire_ex),
+      § Bénéficiaires
+    citation: >-
+      « Avant le 03/08/1968, ont pu cotiser à l'assurance volontaire, sous certaines
+      conditions : les ayants droit d'un ancien assuré obligatoire ; le membre de la
+      famille qui travaille dans l'entreprise familiale sans rémunération ; le chauffeur
+      de taxi propriétaire de son véhicule. Ordonnance 67/709 du 21/08/1967 art.7-2 »
+    lu_le: 2026-11-24
+  bornes:
+    demande.adhesion: [1968-08-03, 1985-12-21]
+  contenu:
+    droit: >-
+      la version decret_de_1962, sans les publics que l'ordonnance n° 67-709 ferme le 3
+      août 1968 (ayants droit, membres de la famille dans l'entreprise familiale) :
+      reste l'ancien assuré obligatoire. L'ancien étudiant n'a toujours que l'assurance
+      maladie volontaire (article 102, rédaction du 20 avril 1968) ; qui quitte la
+      métropole s'assure pour la vieillesse, et le veuvage depuis le 8 janvier 1981
+    parametres:
+      affiliation_obligatoire_minimale: 6 mois
+      delai_de_la_demande: 6 mois après la fin de l'affiliation obligatoire
+      effet: 1er jour du trimestre civil suivant la demande, ou de celui de la demande, au choix
+      categorie: rémunération des six derniers mois (fiche assurance_volontaire_categories)
+  exemples: aucun trouvé
+- id: code_de_1985
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006744544, article: "L. 742-1 CSS", en_vigueur: 1985-12-21,
+     citation: "« La faculté de s'assurer volontairement, pour les risques invalidité et vieillesse, est accordée aux personnes qui, ayant été affiliées obligatoirement pendant une durée déterminée, cessent de remplir les conditions de l'assurance obligatoire. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006752124, article: "R. 742-1 CSS, rédaction du 23 mai 1992 (celle de 1985 n'est pas dans l'index)", en_vigueur: 1992-05-23,
+     citation: "« Ont la faculté de demander le bénéfice de l'assurance volontaire prévue par l'article L. 742-1, les anciens assurés sociaux qui cessent de remplir les conditions d'assujettissement obligatoire soit au régime général de sécurité sociale mentionné au livre III, soit à l'un des régimes spéciaux mentionnés à l'article L. 711-1, soit au régime des assurances sociales agricoles. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006752523, article: "R. 742-2 CSS", en_vigueur: 1985-12-21,
+     citation: "« Les personnes mentionnées à l'article R. 742-1 et qui désirent bénéficier de l'assurance sociale volontaire doivent adresser une demande à la caisse primaire d'assurance maladie dans la circonscription de laquelle est située leur résidence. Toutefois, pour les anciens assurés sociaux qui transportent leur domicile hors du territoire métropolitain, la demande doit être adressée à la caisse primaire de leur dernière résidence. La demande d'adhésion doit être formulée dans le délai de six mois. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006752524, article: "R. 742-3 CSS", en_vigueur: 1985-12-21,
+     citation: "« Les personnes mentionnées à l'article R. 742-1 doivent, à l'appui de leur demande, justifier qu'elles relevaient depuis au moins six mois de l'assurance sociale obligatoire soit à titre personnel, soit à titre d'ayant droit [...] »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006752525, article: "R. 742-4 CSS", en_vigueur: 1985-12-21,
+     citation: "« Les personnes mentionnées à l'article R. 742-1 sont classées dans la catégorie correspondant à leur rémunération professionnelle ayant donné lieu au versement des cotisations de sécurité sociale au titre du régime obligatoire, au cours des six derniers mois. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006752126, article: "R. 742-5 CSS, rédaction du 23 mai 1992 (celle de 1985 n'est pas dans l'index)", en_vigueur: 1992-05-23,
+     citation: "« Les assurés volontaires peuvent s'affilier, soit pour les risques invalidité, vieillesse et veuvage, soit pour les risques vieillesse et veuvage seuls en ce qui concerne uniquement les anciens assurés sociaux mentionnés à l'article R. 742-1 qui cessent de remplir les conditions d'assujettissement obligatoire à l'un des régimes de sécurité sociale applicable aux salariés, parce qu'ils transportent leur domicile hors du territoire métropolitain. La faculté d'adhérer à l'assurance sociale volontaire pour les risques invalidité, vieillesse et veuvage n'est pas ouverte aux personnes qui bénéficient ou sont susceptibles de bénéficier d'un avantage de vieillesse acquis au titre soit du régime général, soit du régime des assurances sociales agricoles, soit du régime spécial de sécurité sociale, non plus qu'à celles qui relèvent d'une organisation autonome d'allocation de vieillesse prévue au titre II du livre VI. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006752526, article: "R. 742-6 CSS", en_vigueur: 1985-12-21,
+     citation: "« Elles sont exigibles à compter du premier jour du trimestre civil qui suit la demande d'affiliation à l'assurance sociale volontaire. Toutefois, les intéressés peuvent demander que l'affiliation prenne effet à compter du premier jour du trimestre civil au cours duquel la demande est présentée. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006752527, article: "R. 742-7 CSS", en_vigueur: 1985-12-21,
+     citation: "« En cas de radiation ou de résiliation, les périodes au cours desquelles les cotisations ont été acquittées, au titre de l'assurance vieillesse, entrent en ligne de compte pour l'ouverture du droit à pension et pour le calcul de ladite pension. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000031483809, article: "R. 742-8 CSS", en_vigueur: 1990-11-30,
+     citation: "« Les pensions d'invalidité et les pensions de vieillesse sont calculées par référence au salaire annuel correspondant aux cotisations de l'assurance volontaire effectivement versées au cours de la période de référence. [...] Les périodes d'assurance obligatoire et d'assurance volontaire se cumulent pour l'ouverture du droit aux prestations d'assurance vieillesse et d'invalidité et pour le calcul de ces prestations. »",
+     lu_le: 2026-11-24}
+  bornes:
+    demande.adhesion: [1985-12-21, 2011-03-01]
+  contenu:
+    droit: >-
+      la version decret_de_1962, codifiée ; le public s'étend aux anciens assurés des
+      assurances sociales agricoles (rédaction de 1992 de R. 742-1, seule lue). La
+      demande va à la caisse primaire de la résidence, ou de la dernière résidence pour
+      qui quitte la métropole, dans les six mois
+    parametres:
+      affiliation_obligatoire_minimale: 6 mois
+      delai_de_la_demande: 6 mois après la fin de l'affiliation obligatoire
+      effet: 1er jour du trimestre civil suivant la demande, ou de celui de la demande, au choix
+      categorie: rémunération des six derniers mois (fiche assurance_volontaire_categories)
+      caisse: caisse primaire d'assurance maladie de la résidence (de la dernière résidence pour qui quitte la métropole)
+  exemples: aucun trouvé
+- id: caisse_des_francais_de_l_etranger
+  statut: lue
+  textes:
+  - {id: LEGIARTI000023416657, article: "R. 742-2 CSS, rédaction du décret n° 2010-1776", en_vigueur: 2011-01-01,
+     citation: "« Décret n° 2010-1776 du 31 décembre 2010 article 6 : Ces dispositions sont applicables aux demandes d'adhésion présentées à compter du 1er mars 2011. [...] Par dérogation à l'alinéa précédent, les anciens assurés sociaux qui transportent leur domicile à l'étranger et qui souhaitent s'affilier à l'assurance volontaire au titre du seul risque vieillesse, adressent leur demande à la Caisse des Français de l'étranger. Pour la mise en œuvre en ce qui les concerne des dispositions de la présente sous-section, la Caisse des Français de l'étranger est substituée à la caisse primaire d'assurance maladie et à l'union pour le recouvrement des cotisations de sécurité sociale et d'allocations familiales. La demande d'adhésion doit être formulée dans le délai de six mois. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000024113232, article: "R. 742-2 CSS", en_vigueur: 2011-06-03,
+     citation: "« [...] les anciens assurés sociaux qui transportent leur domicile à l'étranger et qui souhaitent s'affilier à l'assurance volontaire au titre des seuls risques vieillesse et veuvage, adressent leur demande à la Caisse des Français de l'étranger. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000023416527, article: "R. 742-6 CSS, rédaction du décret n° 2010-1776", en_vigueur: 2011-01-01,
+     citation: "« Ces dispositions sont applicables aux demandes d'adhésion et de rachat déposées à compter du 1er janvier 2011. L'assiette des cotisations trimestrielles exigibles de chacune des catégories d'assurés sociaux volontaires mentionnées à l'article R. 742-4, pour la couverture des risques prévus à l'article R. 742-5, est fixée par arrêté du ministre chargé de la sécurité sociale et du ministre chargé du budget. Le taux de ces cotisations est égal, pour le risque vieillesse, à la somme des taux de cotisations, à la charge de l'employeur et du salarié, prévues aux deuxième et quatrième alinéas de l'article L. 241-3, à laquelle il convient d'ajouter 0,9 % pour le risque invalidité. »",
+     lu_le: 2026-11-24}
+  - {id: JORFTEXT000023336674, article: "décret n° 2010-1776 du 31 décembre 2010 relatif à l'assurance volontaire vieillesse et invalidité et au rachat de cotisations", publie_le: 2011-01-01, lu_le: 2026-11-24}
+  nee_de: JORFTEXT000023336674
+  bornes:
+    demande.adhesion: [2011-03-01, null]
+  contenu:
+    droit: >-
+      la version code_de_1985 ; qui part vivre à l'étranger et ne s'assure que pour la
+      vieillesse et le veuvage adresse sa demande, dans les six mois, à la Caisse des
+      Français de l'étranger, qui tient alors lieu de caisse primaire et d'Urssaf. Le
+      taux de la cotisation est, depuis les demandes du 1er janvier 2011, celui de la
+      vieillesse du régime général (part de l'employeur et du salarié), plus 0,9 % pour
+      l'invalidité ; il ne change rien au salaire porté au compte
+    parametres:
+      affiliation_obligatoire_minimale: 6 mois
+      delai_de_la_demande: 6 mois après la fin de l'affiliation obligatoire
+      effet: 1er jour du trimestre civil suivant la demande, ou de celui de la demande, au choix
+      categorie: rémunération des six derniers mois (fiche assurance_volontaire_categories)
+      caisse: Caisse des Français de l'étranger pour qui part à l'étranger et ne s'assure que pour la vieillesse ; sinon la caisse primaire
+      taux_invalidite_en_plus: 0,9 %
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et la base de législation
+    de la Cnav : aucun cas d'application publié. le barème de la Cnav (« Cotisation
+    volontaire, montant », année 2026, circulaire Cnav 2026/23 du 6 août 2026) donne
+    pour un trimestre de 2026 en 1re catégorie un salaire forfaitaire de 12 015,00 €,
+    une cotisation invalidité, vieillesse et veuvage de 2 266,00 € et une cotisation
+    vieillesse et veuvage de 2 158,00 € : 48 060 € ÷ 4 = 12 015 € (plafond 2026,
+    data/reference/macro/plafond_securite_sociale.csv) ; 2 158 ÷ 12 015 = 17,96 % ; 2
+    266 ÷ 12 015 = 18,86 %, soit 0,90 % de plus pour l'invalidité, comme le dit R.
+    742-6. Calcul posé à la main sur le texte : un salarié quitte son emploi en France
+    le 31 mars 2026, rangé en 1re catégorie par ses six derniers mois, part vivre au
+    Portugal et demande le 20 juin 2026 l'assurance vieillesse seule ; la demande va à
+    la Caisse des Français de l'étranger, dans le délai ; l'adhésion prend effet au 1er
+    juillet 2026 (ou au 1er avril s'il le demande), et 2026 porte au compte 2 × 12 015 =
+    24 030 € (ou 3 × 12 015 = 36 045 €). Demandée le 2 octobre 2026, hors des six mois,
+    elle est refusée
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-11-24
+  lectures_divergentes: []
+  a_relire:
+  - >-
+    Le décret n° 62-1246 du 20 octobre 1962 (titre seul à l'index JORF) et l'ordonnance n°
+    67-709 du 21 août 1967, article 7-2, avec le texte qui fixe au 3 août 1968 la fermeture
+    des publics : non lus ; la date vient de la Cnav.
+  - >-
+    Le retour des anciens salariés agricoles, que le décret de 1962 avait exclus : la
+    rédaction de R. 742-1 de 1992 les nomme, celle de 1985 n'est pas dans l'index.
+  - >-
+    Le délai de six mois court de la fin de l'affiliation obligatoire : l'article 99 du
+    décret n° 45-0179 le dit, R. 742-2 ne nomme pas son point de départ, la Cnav le lit
+    comme l'article 99 (circulaire ministérielle du 2 janvier 1963, § II).
+  - >-
+    Les rédactions de R. 742-1 et de R. 742-5 en vigueur du 21 décembre 1985 au 22 mai 1992
+    : absentes de l'index LEGI ; la version code_de_1985 cite celles de 1992.
+  - >-
+    Les rédactions des articles 98 à 104 du décret n° 45-0179 antérieures au 26 octobre
+    1962, et celles des articles 101 et 102 antérieures au 20 avril 1968 : absentes de
+    l'index.
+  - >-
+    L'assurance volontaire des apprentis et des contrats de professionnalisation en
+    mobilité à l'étranger. R. 742-6 (depuis le 1er janvier 2019) leur ouvre un mandataire
+    dans l'Union européenne, et l'arrêté du 27 août 2020 les range en 4e catégorie (fiche
+    assurance_volontaire_categories) ; hors de l'Union, les articles L. 6222-42 et L.
+    6325-25 du code du travail (rédactions de 2019) assurent leur couverture « par une
+    adhésion à une assurance volontaire », sans dire laquelle. Qui peut adhérer, et dans
+    quel délai : à lire.
+  - >-
+    La superposition des périodes d'assurance volontaire et obligatoire sous les
+    règlements européens et les conventions (circulaire ministérielle 93/62 du 13 juillet
+    1993, citée par la Cnav) : non lue.
+textes_a_rattacher: []
+textes_sans_effet:
+- id: LEGIARTI000047453412
+  article: L. 742-1 CSS
+  en_vigueur: 2023-09-01
+  motif: >-
+    « 3° de l'article L. 381-2 » au lieu de « 2° de l'article L. 381-1 », dans l'alinéa
+    de la tierce personne (loi n° 2023-270) ; le premier alinéa, l'assurance continuée, inchangé
+- id: LEGIARTI000024113228
+  article: R. 742-5 CSS
+  en_vigueur: 2011-06-03
+  motif: >-
+    ôte la phrase qui affiliait de plein droit les assurés volontaires à l'assurance
+    veuvage ; le choix entre invalidité, vieillesse et veuvage, ou vieillesse et veuvage
+    seuls pour qui part hors de la métropole, et l'exclusion de qui a ou peut avoir un
+    avantage de vieillesse, inchangés
+- id: LEGIARTI000034622996
+  article: R. 742-3 CSS
+  en_vigueur: 2017-05-06
+  motif: >-
+    ôte « soit à titre personnel, soit à titre d'ayant droit, » et la carte
+    d'immatriculation : les six mois d'assurance obligatoire à justifier, par les
+    derniers bulletins de paie, restent
+- id: LEGIARTI000037941993
+  article: R. 742-6 CSS
+  en_vigueur: 2019-01-01
+  motif: >-
+    la caisse primaire « reçoit et instruit la demande » au lieu d'une immatriculation
+    faite à sa diligence ; le mandataire de qui part hors de la métropole verse les
+    cotisations ; s'y ajoute celui des apprentis en mobilité dans l'Union européenne
+    (sources.a_relire) ; l'effet de l'affiliation, au trimestre qui suit la demande ou,
+    sur option, à celui de la demande, inchangé
+- id: LEGIARTI000006760689
+  article: décret n° 45-0179 du 29 décembre 1945, article 101
+  en_vigueur: 1982-07-01
+  motif: >-
+    « du plafond fixé pour l'assiette des cotisations » au lieu « du plafond annuel »
+    (le plafond annuel moyen de l'arrêté du 29 juin 1982, même valeur à l'année) ; le
+    reste à l'identique
+historique:
+- >-
+  2026-11-24 — proposée par le chantier du régime « Caisse des Français de l'étranger et
+  assurance volontaire vieillesse ».
+- >-
+  2026-12-02 — posée au dépôt, sans code : le modèle ne porte pas encore cette règle.

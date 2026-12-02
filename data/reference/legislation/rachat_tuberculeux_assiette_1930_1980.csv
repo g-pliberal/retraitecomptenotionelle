@@ -1,0 +1,63 @@
+# Assiette annuelle forfaitaire du rachat des cotisations d'assurance volontaire vieillesse
+# des titulaires de l'indemnité de soins aux tuberculeux, années 1930 à 1980, en francs courants.
+# Source : tableau annexé à l'arrêté du 30 décembre 1980 relatif au rachat des cotisations
+# d'assurance volontaire vieillesse par les titulaires de l'indemnité de soins aux tuberculeux
+# (LEGIARTI000006784713, en vigueur le 1er janvier 1981), lu à l'index LEGI du dépôt le
+# 24 novembre 2026 et recopié tel quel ; son article 1er (LEGIARTI000006784712) en fait
+# l'assiette des « cotisations rétroactives », et la prend égale, après 1980, à la moitié du
+# plafond annuel de la sécurité sociale, qui n'est pas dans ce fichier.
+# entree_en_vigueur : celle de l'arrêté ; elle désigne les lignes de la version
+# rachat_decret_80_1143 de la fiche rachat_des_periodes_d_indemnite_de_soins_aux_tuberculeux.
+# annee : l'année rachetée ; assiette_annuelle : en francs.
+entree_en_vigueur,annee,assiette_annuelle
+1981-01-01,1930,33.10
+1981-01-01,1931,33.10
+1981-01-01,1932,33.10
+1981-01-01,1933,33.10
+1981-01-01,1934,33.10
+1981-01-01,1935,33.10
+1981-01-01,1936,36.84
+1981-01-01,1937,46.02
+1981-01-01,1938,50.72
+1981-01-01,1939,55.26
+1981-01-01,1940,55.26
+1981-01-01,1941,82.86
+1981-01-01,1942,128.94
+1981-01-01,1943,128.94
+1981-01-01,1944,159.62
+1981-01-01,1945,322.16
+1981-01-01,1946,391.68
+1981-01-01,1947,502.38
+1981-01-01,1948,719.34
+1981-01-01,1949,851.62
+1981-01-01,1950,970.60
+1981-01-01,1951,1367.88
+1981-01-01,1952,1639.76
+1981-01-01,1953,1660.38
+1981-01-01,1954,1771.80
+1981-01-01,1955,1941.18
+1981-01-01,1956,2163.94
+1981-01-01,1957,2640
+1981-01-01,1958,3000
+1981-01-01,1959,3300
+1981-01-01,1960,3420
+1981-01-01,1961,4050
+1981-01-01,1962,4800
+1981-01-01,1963,5220
+1981-01-01,1964,5700
+1981-01-01,1965,6120
+1981-01-01,1966,6480
+1981-01-01,1967,6840
+1981-01-01,1968,7200
+1981-01-01,1969,8160
+1981-01-01,1970,9000
+1981-01-01,1971,9900
+1981-01-01,1972,10980
+1981-01-01,1973,12240
+1981-01-01,1974,13920
+1981-01-01,1975,16500
+1981-01-01,1976,18960
+1981-01-01,1977,21660
+1981-01-01,1978,24000
+1981-01-01,1979,26820
+1981-01-01,1980,30060

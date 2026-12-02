@@ -1,0 +1,230 @@
+schema_version: 1
+id: assurance_volontaire_indemnite_de_soins_aux_tuberculeux
+intitule: >-
+  Le pensionné à 100 % pour tuberculose qui a perçu l'indemnité de soins de l'article L. 41
+  du code des pensions militaires d'invalidité, ou son conjoint survivant, fait entrer ces
+  périodes au régime général de trois façons. Le titulaire a pu, par une demande faite du
+  1er janvier 1981 au 30 novembre 1982, adhérer à une assurance volontaire qui lui était
+  propre (décret n° 80-1143), et y rester ensuite : la Cnav tient l'adhésion fermée depuis
+  le 1er décembre 1982 (article 17 du décret n° 85-34). Le rachat
+  (rachat_des_periodes_d_indemnite_de_soins_aux_tuberculeux) et la validation gratuite
+  (validation_des_periodes_d_indemnite_de_soins_aux_tuberculeux) ont leur fiche.
+domaine: duree
+regimes: [regime_general]
+etape: compter_les_durees
+face: droit
+etat: pas_encore_modelisee
+effet: >-
+  Non saisissable : la saisie n'a pas de période d'indemnité de soins aux tuberculeux, et «
+  tubercul » n'a aucune occurrence dans src/ ni dans moteur/js/ (Grep du 24 novembre 2026).
+  La limite du système actuel (docs/limites/3-systeme-actuel.md) compte cette assurance
+  volontaire parmi ce que la saisie ne dit pas.
+lit:
+- >-
+  les périodes de service de l'indemnité (L. 41 CPMI), y compris les hospitalisations dues
+  à l'affection, l'activité professionnelle qui ne l'a pas suspendue et le régime où elle
+  a cotisé (la saisie n'a pas de telle période)
+- >-
+  la date de la demande d'adhésion (demande.adhesion)
+ecrit:
+- >-
+  assurance volontaire (adhésions demandées du 1er janvier 1981 au 30 novembre 1982) : pour
+  chaque trimestre couvert, le quart du salaire forfaitaire annuel de la 3e catégorie (la
+  moitié du plafond), porté au compte du régime général
+dates_qui_decident:
+- demande.adhesion
+versions:
+- id: assurance_volontaire_avant_1981
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000680626, article: "décret n° 80-1143 du 30 décembre 1980 relatif à l'assurance volontaire vieillesse des titulaires de l'indemnité de soins aux tuberculeux", publie_le: 1981-01-01,
+     lu_le: 2026-11-24}
+  bornes:
+    demande.adhesion: [null, 1981-01-01]
+  contenu:
+    droit: aucun
+    raison: >-
+      l'assurance volontaire propre au titulaire de l'indemnité naît du titre Ier du décret
+      n° 80-1143, en vigueur le 1er janvier 1981 ; avant, il n'a que celle de l'ancien
+      assuré obligatoire, s'il en remplit les conditions (fiche
+      assurance_volontaire_continuee)
+    parametres:
+      existe: false
+  exemples: aucun trouvé
+- id: assurance_volontaire_decret_80_1143
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006768316, article: "décret n° 80-1143, article 1er", en_vigueur: 1981-01-01,
+     citation: "« Les titulaires de l'indemnité de soins prévue à l'article L. 41 du code des pensions militaires d'invalidité et des victimes de guerre, qui désirent bénéficier de l'assurance volontaire vieillesse, doivent adresser une demande à la caisse primaire d'assurance maladie de leur lieu de résidence ou, lorsqu'ils résident dans les territoires d'outre-mer, à Mayotte ou à l'étranger, de leur dernière résidence en France métropolitaine ou dans un département d'outre-mer. […] »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006768317, article: "décret n° 80-1143, article 2", en_vigueur: 1981-01-01,
+     citation: "« Les personnes qui, au jour de la publication du présent décret, sont titulaires de l'indemnité de soins disposent d'un délai de deux ans à compter de ce jour pour présenter leur demande d'admission à l'assurance volontaire. Les personnes qui deviennent titulaires de cette indemnité postérieurement à cette même date disposent d'un délai de deux ans à compter de la date de notification de la décision leur accordant le bénéfice de l'indemnité. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006768320, article: "décret n° 80-1143, article 4", en_vigueur: 1981-01-01,
+     citation: "« L'admission à l'assurance volontaire vieillesse prend effet au premier jour du trimestre civil suivant la date de réception de la demande, sous réserve de l'application des dispositions de l'article 7. […] La suppression de l'indemnité emporte radiation de l'assurance volontaire à compter du premier jour du trimestre civil suivant la date d'effet de la décision de l'autorité susmentionnée. […] »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006768321, article: "décret n° 80-1143, article 5", en_vigueur: 1981-01-01,
+     citation: "« Les cotisations sont dues à compter de la date d'admission à l'assurance volontaire et payables d'avance à la caisse primaire d'assurance maladie dans les quinze premiers jours de chaque trimestre civil. […] »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006768322, article: "décret n° 80-1143, article 6", en_vigueur: 1981-01-01,
+     citation: "« Le montant de la cotisation est calculé chaque année sur la base du salaire forfaitaire déterminé pour la 3ème catégorie d'assurés volontaires en application de l'article 101 du décret susvisé du 29 décembre 1945, et du taux afférent à la couverture du risque vieillesse fixé par l'arrêté interministériel prévu à l'article 104 (par. 1) du même décret. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006768323, article: "décret n° 80-1143, article 7", en_vigueur: 1981-01-01,
+     citation: "« Les droits à l'assurance volontaire vieillesse sont acquis au titre des périodes indemnisées moyennant le versement des cotisations correspondantes lorsque durant ces périodes le titulaire de l'indemnité n'a acquis aucun droit à pension en raison d'une activité professionnelle. »",
+     lu_le: 2026-11-24}
+  - {id: JORFTEXT000000680626, article: "décret n° 80-1143 du 30 décembre 1980", publie_le: 1981-01-01, lu_le: 2026-11-24}
+  - reference: >-
+      Cnav, barème « Montant trimestriel des cotisations volontaires » avant 2013
+      (montants_cv_avant_2013), 3e catégorie, salaire forfaitaire et cotisation du risque
+      vieillesse (sources/cnav/montants_cv_avant_2013_3e_categorie.txt)
+    citation: >-
+      01/01/1981 : 8.595,00 F et 1.117,00 F ; 01/01/1984 : 12.165,00 F et 1.703,00 F ;
+      01/07/1984 : 12.735,00 F et 1.783,00 F
+    lu_le: 2026-11-24
+  - reference: >-
+      Cnav, exposé « Assurance volontaire » (versement_volontaire_cotisation_assurance_volontaire_ex,
+      sources/cnav/ex_versement_volontaire_cotisation_assurance_volontaire_ex.txt), §
+      Bénéficiaires et § Prise en compte pour la retraite
+    citation: >-
+      « le bénéficiaire de l'indemnité de soins aux tuberculeux avant le 01/12/1982 ; » —
+      « L'assuré qui cotise à l'assurance volontaire au titre de l'assurance vieillesse est
+      censé avoir perçu les salaires correspondant à ses cotisations. Ces salaires sont
+      reportés sur son relevé de carrière. »
+    lu_le: 2026-11-24
+  - reference: >-
+      Cnav, exposé « Périodes assimilées - Indemnité de soins aux tuberculeux »
+      (periode_assimilee_ist_ist_ex, modifié le 24 octobre 2025,
+      sources/cnav/ex_periode_assimilee_ist_ist_ex.txt), § Anciennes dispositions
+    citation: >-
+      « Avant le 01/12/1982, l'assuré titulaire de l'indemnité de soins aux tuberculeux
+      pouvaient adhérer à l'assurance volontaire s'il avait cessé toute activité
+      professionnelle. Cette disposition continuait de s'appliquer à l'assuré qui a adhéré à
+      l'assurance volontaire avant le 01/12/1982. » (Décret 80/1143 du 30/12/1980 ; Décret
+      85/34 du 09/01/1985 art. 17)
+    lu_le: 2026-11-24
+  nee_de: JORFTEXT000000680626
+  bornes:
+    demande.adhesion: [1981-01-01, 1982-12-01]   # 1er janvier 1981 : entrée en vigueur du décret ; 1er décembre 1982 : la Cnav ferme l'adhésion (article 17 du décret n° 85-34), quand l'index LEGI garde les articles 1er à 7 jusqu'au 9 janvier 1985 (lectures_divergentes)
+  contenu:
+    droit: >-
+      le titulaire de l'indemnité, et non son conjoint, adhère à l'assurance volontaire
+      vieillesse par une demande à la caisse primaire de sa résidence (de sa dernière
+      résidence en France s'il vit à l'étranger, à la Cnav sinon), dans les deux ans de la
+      publication du décret s'il est alors titulaire, de la notification de l'indemnité
+      sinon. L'admission prend effet au premier jour du trimestre civil qui suit la
+      réception de la demande ; la suppression de l'indemnité radie au premier jour du
+      trimestre qui suit. La cotisation se calcule chaque année sur le salaire forfaitaire
+      de la 3e catégorie (la moitié du plafond, fiche assurance_volontaire_categories) au
+      taux du risque vieillesse de l'assurance volontaire, et se paie d'avance chaque
+      trimestre. Les droits ne s'acquièrent que pour les périodes indemnisées où le
+      titulaire n'a acquis aucun droit à pension par une activité professionnelle ; le
+      salaire forfaitaire va au compte comme un salaire. La Cnav n'admet que les demandes
+      faites avant le 1er décembre 1982, et l'adhésion faite avant continue ensuite selon
+      ces règles (article 17 du décret n° 85-34, selon ses exposés)
+    parametres:
+      public: titulaire de l'indemnité
+      adhesions_anterieures_maintenues: true   # la Cnav : « Cette disposition continuait de s'appliquer à l'assuré qui a adhéré […] avant le 01/12/1982 »
+      delai_de_la_demande_annees: 2
+      delai_compte_depuis: publication du décret, ou notification de l'indemnité qui lui est postérieure
+      effet_de_l_admission: premier jour du trimestre civil suivant la réception de la demande
+      categorie: 3
+      taux_vieillesse_1981_1983: 0.13        # barème de la Cnav du taux de l'assurance volontaire
+      taux_vieillesse_depuis_1984: 0.14
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et la base de législation
+    de la Cnav : aucun publié trouvé pour ce public. Calcul posé à la main sur l'article
+    6 : en 1981, le salaire forfaitaire de la 3e catégorie est de 34 380 F l'an (4 × 8
+    595 F, la moitié du plafond annuel de 68 760 F), et la cotisation de 34 380 F × 13 %
+    = 4 469,40 F, soit 1 117,35 F par trimestre ; le barème de la Cnav porte 1 117 F,
+    arrondi au franc.
+- id: assurance_volontaire_abrogee_en_1985
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000516226, article: "décret n° 85-34 du 9 janvier 1985 relatif aux droits à l'assurance vieillesse du régime général de la sécurité sociale des titulaires de l'indemnité de soins aux tuberculeux", publie_le: 1985-01-10,
+     citation: "« ABROGATION DES ART. 1 A 7 DU DECRET SUSVISE. » (notice de l'index JORF)",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006768187, article: "décret n° 85-34, article 17", publie_le: 1985-01-10,
+     citation: "« a modifié les dispositions suivantes » (seul texte que l'index LEGI en donne)",
+     lu_le: 2026-11-24}
+  - reference: >-
+      Cnav, exposé « Périodes assimilées - Indemnité de soins aux tuberculeux »
+      (periode_assimilee_ist_ist_ex, modifié le 24 octobre 2025,
+      sources/cnav/ex_periode_assimilee_ist_ist_ex.txt), § Anciennes dispositions
+    citation: >-
+      « Avant le 01/12/1982, l'assuré titulaire de l'indemnité de soins aux tuberculeux
+      pouvaient adhérer à l'assurance volontaire s'il avait cessé toute activité
+      professionnelle. Cette disposition continuait de s'appliquer à l'assuré qui a adhéré à
+      l'assurance volontaire avant le 01/12/1982. » (Décret 80/1143 du 30/12/1980 ; Décret
+      85/34 du 09/01/1985 art. 17)
+    lu_le: 2026-11-24
+  - reference: >-
+      Cnav, exposé « Assurance volontaire » (versement_volontaire_cotisation_assurance_volontaire_ex,
+      sources/cnav/ex_versement_volontaire_cotisation_assurance_volontaire_ex.txt), §
+      Bénéficiaires
+    citation: "« le bénéficiaire de l'indemnité de soins aux tuberculeux avant le 01/12/1982 ; »"
+    lu_le: 2026-11-24
+  nee_de: JORFTEXT000000516226
+  bornes:
+    demande.adhesion: [1982-12-01, null]   # la Cnav : plus d'adhésion à compter du 1er décembre 1982, date d'effet de la loi n° 82-599 (article 17 du décret n° 85-34)
+  contenu:
+    droit: aucun
+    raison: >-
+      le décret n° 85-34 abroge les articles 1er à 7 du décret n° 80-1143 ; la Cnav n'admet
+      plus d'adhésion demandée à compter du 1er décembre 1982, date d'effet de la
+      validation gratuite, et maintient l'assuré qui a adhéré avant, en se fondant sur
+      l'article 17 de ce décret, dont l'index ne donne pas le texte (lectures_divergentes).
+      Les périodes de l'indemnité se valident désormais gratuitement, trente-six trimestres
+      au plus, et se rachètent au-delà
+    parametres:
+      existe: false
+  exemples: aucun trouvé
+approximations: []
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-11-30
+  lectures_divergentes:
+  - >-
+    La fin de l'assurance volontaire. La fiche suit la Cnav, qui documente sa pratique et la
+    fonde sur un texte : son exposé « Assurance volontaire » ne l'ouvre qu'au « bénéficiaire
+    de l'indemnité de soins aux tuberculeux avant le 01/12/1982 », et l'exposé « Périodes
+    assimilées - Indemnité de soins aux tuberculeux » ajoute que la disposition « continuait
+    de s'appliquer à l'assuré qui a adhéré à l'assurance volontaire avant le 01/12/1982 »,
+    en citant l'article 17 du décret n° 85-34 ; le rachat change de règles à la même date
+    (article 13 du décret n° 80-1143, rédaction de 1985). Le texte lu dit autre chose : à
+    l'index LEGI, les articles 1er à 7 du décret n° 80-1143 restent en vigueur jusqu'au 9
+    janvier 1985, veille de la publication du décret n° 85-34, dont ni l'index ni la
+    notice du JORF ne datent l'abrogation, et la circulaire Cnav 2017/01 (fiche 4.13,
+    sources/cnav/fiche_4_13.txt) compte encore « les titulaires de l'indemnité de soins aux
+    tuberculeux » parmi les assurés volontaires, sans date. Exemple : indemnité notifiée le
+    1er juin 1983, adhésion demandée le 15 mars 1984. Par la Cnav, que suit la fiche,
+    l'adhésion est refusée : aucun salaire au compte pour 1984, et ces trimestres ne
+    comptent que par la validation gratuite. Par le texte lu, l'assuré est admis au 1er
+    avril 1984 (article 4), cotise 12 165 F × 14 % = 1 703,10 F au deuxième trimestre puis
+    12 735 F × 14 % = 1 782,90 F à chacun des deux suivants (1 703 F et 1 783 F au barème de
+    la Cnav), et 37 635 F de salaires vont à son compte pour 1984.
+  a_relire:
+  - >-
+    L'article 17 du décret n° 85-34, sur lequel la Cnav ferme l'adhésion au 1er décembre
+    1982 : l'index LEGI n'en donne que « a modifié les dispositions suivantes »
+    (LEGIARTI000006768187), et la notice du JORF ne date pas l'abrogation des articles 1er à
+    7 du décret n° 80-1143. Le lire au Journal officiel du 10 janvier 1985
+    (JORFTEXT000000516226) confirmera la borne que la fiche prend de la Cnav, et dira si une
+    demande reçue en octobre ou en novembre 1982, admise au 1er janvier 1983 (article 4),
+    vaut adhésion « avant le 01/12/1982 » : la fiche la garde, la date qui décide étant
+    celle de la demande.
+  - >-
+    La saisie n'a pas de période d'indemnité de soins aux tuberculeux : l'assurance volontaire
+    n'entre pas au compte (voir effet).
+  - >-
+    Les cotisations d'assurance volontaire versées depuis 1981 pour des périodes que la
+    validation de 1982 rend gratuites : aucun texte lu ne les rembourse (R. 351-19 ne vise
+    que les cotisations « rachetées en application de l'article L. 742-4 »), ni ne dit si
+    leurs salaires restent au compte à côté des trimestres validés.
+textes_a_rattacher: []
+historique:
+- >-
+  2026-11-24 — proposée par le chantier du régime « Caisse des Français de l'étranger et
+  assurance volontaire vieillesse ».
+- >-
+  2026-12-02 — posée au dépôt, sans code : le modèle ne porte pas encore cette règle.

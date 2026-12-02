@@ -549,10 +549,13 @@ const CODE_D_ETAT = /^[A-Z]{2}$/;
  */
 /**
  * Les catégories d'assurance volontaire que la saisie reçoit sur une période
- * hors de France (R. 742-4) : la 4e, celle des moins de vingt-deux ans, ne se
- * choisit pas, elle s'applique.
+ * hors de France (R. 742-4), dans l'ordre d'aujourd'hui, par leur part du
+ * plafond : la 4e, le quart, s'applique d'elle-même aux moins de vingt-deux
+ * ans depuis 1969, et se déclare pour la plus basse classe d'avant 1969 (la
+ * « 1re classe » d'alors) ou pour l'apprenti en mobilité (arrêté du 27 août
+ * 2020 ; fiche `assurance_volontaire_categories`).
  */
-export const CATEGORIES_D_ASSURANCE_VOLONTAIRE_SAISIES = Object.freeze(["1", "2", "3"]);
+export const CATEGORIES_D_ASSURANCE_VOLONTAIRE_SAISIES = Object.freeze(["1", "2", "3", "4"]);
 
 /**
  * Le premier trimestre que l'assurance volontaire des salariés expatriés peut
@@ -561,6 +564,14 @@ export const CATEGORIES_D_ASSURANCE_VOLONTAIRE_SAISIES = Object.freeze(["1", "2"
  * du trimestre civil qui suit la demande.
  */
 const DEBUT_DE_L_ASSURANCE_VOLONTAIRE = new DateMois(1966, 7);
+
+/**
+ * De 1969 au 26 décembre 2020, la 4e catégorie n'admet que les moins de
+ * vingt-deux ans (arrêté du 9 décembre 1968 ; note (1) de l'annexe de l'arrêté
+ * du 11 décembre 1970) ; l'apprenti en mobilité y entre le 27 décembre 2020
+ * (arrêté du 27 août 2020), au trimestre qui suit.
+ */
+const QUATRIEME_DES_SEULS_JEUNES = [new DateMois(1969, 1), new DateMois(2021, 1)];
 
 export const ACTIVITES_A_L_ETRANGER = [
   ["salariee", "salariée"],
@@ -3071,8 +3082,8 @@ export class Saisie {
 
   /**
    * L'assurance volontaire vieillesse d'une période hors de France (L. 742-1,
-   * 3e alinéa, 1°) : sa catégorie, de 1 à 3 — la 4e, celle des moins de
-   * vingt-deux ans, s'applique d'elle-même (R. 742-4, R. 742-34) —, pour une
+   * 3e alinéa, 1°) : sa catégorie, de 1 à 4 — la 4e, celle des moins de
+   * vingt-deux ans, s'applique aussi d'elle-même (R. 742-4, R. 742-34) —, pour une
    * activité salariée, sur une carrière de métiers, depuis juillet 1966, sur
    * au moins un trimestre civil entier, après le premier emploi déclaré.
    */
@@ -3083,8 +3094,8 @@ export class Saisie {
     if (!CATEGORIES_D_ASSURANCE_VOLONTAIRE_SAISIES.includes(periode.avv)) {
       throw new ErreurSaisie(
         `${quoi} : « ${periode.avv} » n'est pas une catégorie d'assurance volontaire `
-        + "— 1, 2 ou 3 ; la 4e, celle des moins de vingt-deux ans, s'applique "
-        + "d'elle-même.",
+        + "— 1, 2, 3 ou 4 ; la 4e, celle des moins de vingt-deux ans, s'applique "
+        + "d'elle-même depuis 1969.",
       );
     }
     if (periode.activite !== ACTIVITES_A_L_ETRANGER[0][0]) {
@@ -3112,6 +3123,20 @@ export class Saisie {
         `${quoi} : l'assurance volontaire se paie par trimestre civil entier, et la `
         + "période n'en couvre aucun.",
       );
+    }
+    if (periode.avv === "4") {
+      const anniversaire = new DateMois(this.naissance + 22, this.naissance_mois);
+      const bascule = new DateMois(anniversaire.annee,
+        Math.floor((anniversaire.mois - 1) / 3) * 3 + 1).plusMois(3);
+      const [depuis, jusque] = QUATRIEME_DES_SEULS_JEUNES;
+      const debutAdulte = Math.max(premier.rang, bascule.rang, depuis.rang);
+      if (debutAdulte < Math.min(fin.rang, jusque.rang)) {
+        throw new ErreurSaisie(
+          `${quoi} : de 1969 à 2020, la 4e catégorie n'admet que les moins de `
+          + "vingt-deux ans (arrêté du 9 décembre 1968) ; l'apprenti en mobilité "
+          + "dans l'Union s'y déclare depuis 2021.",
+        );
+      }
     }
     const carriere = this.dateDe(this.debut);
     if (premier.rang < carriere.rang) {

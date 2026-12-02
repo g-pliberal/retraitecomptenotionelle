@@ -1,0 +1,387 @@
+schema_version: 1
+id: assurance_volontaire_non_salaries_hors_de_france
+intitule: >-
+  Le travailleur non salarié qui exerce hors de France (artisan, commerçant, profession
+  libérale, avocat) peut adhérer à l'assurance volontaire vieillesse du régime de
+  non-salariés dont relève son activité. Il cotise sur le revenu d'une catégorie, une
+  part du plafond (artisans et commerçants), ou sur son revenu (professions libérales,
+  depuis le 25 mai 2020), et sa pension se calcule sur le revenu qui correspond aux
+  cotisations versées, cumulé à celui de l'assurance obligatoire. Ouverte aux Français
+  par la loi n° 65-555 du 10 juillet 1965 (décret n° 66-304) ; sans condition de
+  nationalité mais après cinq ans d'assurance maladie française pour les demandes
+  déposées depuis 2011 ; la Caisse des Français de l'étranger (CFE) reçoit les demandes
+  depuis le 25 mai 2020.
+domaine: cotisations
+regimes: [cancava, organic, rsi, regime_general, cnavpl, cnbf]
+etape: acquerir_les_droits
+face: droit
+etat: pas_encore_modelisee
+effet: >-
+  Non portée par le modèle : la saisie refuse l'assurance volontaire d'une activité
+  non salariée hors de France. En 2026, le revenu minimum de l'artisan ou du
+  commerçant est de 2 404 €.
+lit:
+- >-
+  les périodes d'activité non salariée hors de France, la profession (artisanale,
+  commerciale, libérale, d'avocat) et le dernier revenu professionnel non salarié (À
+  CRÉER : la saisie n'a pas d'activité non salariée hors de France)
+- >-
+  la date de la demande d'adhésion (demande.adhesion), et le premier jour de
+  l'activité à l'étranger, d'où courent le délai et l'effet rétroactif
+ecrit:
+- >-
+  pour chaque année couverte, le revenu de la catégorie (artisans et commerçants) ou le
+  revenu déclaré (professions libérales, depuis 2020), porté au compte du régime de
+  non-salariés de l'activité comme un revenu d'assurance obligatoire (D. 742-34 de 1985,
+  D. 742-27 depuis 2020)
+dates_qui_decident:
+- demande.adhesion
+- periode.debut        # l'année que la cotisation couvre : catégories depuis 1973, revenu des libéraux depuis 2020
+versions:
+- id: sans_droit_avant_1966
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006755711, article: "loi n° 65-555, article 7", en_vigueur: 1965-07-11}
+  - {id: LEGIARTI000006761881, article: "décret n° 66-304 du 13 mai 1966, article 1er", en_vigueur: 1966-05-17}
+  nee_de: LEGIARTI000006755711
+  bornes:
+    demande.adhesion: [null, 1966-05-17]
+  contenu:
+    droit: aucun
+    raison: >-
+      l'assurance volontaire des non-salariés hors de France naît de l'article 4 de la
+      loi n° 65-555, que le décret n° 66-304 rend applicable aux demandes à compter du 17
+      mai 1966 (article 7 de la loi : « Les modalités d'application des articles 4 et 5
+      seront déterminées par un décret »)
+  exemples: aucun trouvé
+- id: loi_65_555
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006755709, article: "loi n° 65-555 du 10 juillet 1965, article 5", en_vigueur: 1965-07-11,
+     citation: "« Les personnes qui adhéreront à l'assurance volontaire prévue par l'article 4 ci-dessus peuvent, pour des périodes postérieures au 1er janvier 1949 [...] pendant lesquelles elles ont exercé leur activité hors du territoire français, acquérir des droits aux prestations d'allocations vieillesse ou d'assurance vieillesse moyennant le versement de cotisations afférentes à ces périodes. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006755711, article: "loi n° 65-555, article 7", en_vigueur: 1965-07-11,
+     citation: "« Les modalités d'application des articles 4 et 5 seront déterminées par un décret qui précisera notamment les délais dans lesquels les intéressés devront demander leur affiliation. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006761881, article: "décret n° 66-304 du 13 mai 1966, article 1er", en_vigueur: 1966-05-17,
+     citation: "« Les personnes de nationalité française visées à l'article 4 de la loi du 10 juillet 1965 exerçant une des activités professionnelles énumérées aux articles L. 646 à L. 649 du Code de la sécurité sociale peuvent adhérer volontairement au régime d'assurance vieillesse institué en application du livre VIII, titre Ier, dudit code ou en application du livre VII, titre II, chapitre IV, du Code rural, pour le groupe des professions auquel elles appartiennent. L'adhésion volontaire implique l'adhésion aux régimes d'assurance complémentaire éventuellement institués en application des articles L. 658 et L. 659 du Code de la sécurité sociale pour les ressortissants de la profession exercée par les intéressés. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006764309, article: "décret n° 73-1215 du 29 décembre 1973, article 7", en_vigueur: 1973-12-30,
+     citation: "« I. - Les assurés volontaires visés à l'article 1er (1°, 2° et 3°) sont, en vue du calcul du montant de leur cotisation, répartis en trois catégories, chacune de ces catégories correspondant à un pourcentage du plafond annuel visé à l'article L. 663-9 du Code de la sécurité sociale. Ce pourcentage est déterminé par un arrêté du ministre chargé de la sécurité sociale et du ministre chargé du budget. II. - Les intéressés sont classés dans la catégorie correspondant à leur dernier revenu professionnel non-salarié, ou à défaut d'un tel revenu dans la catégorie la plus élevée. »",
+     lu_le: 2026-11-24}
+  bornes:
+    demande.adhesion: [1966-05-17, 1981-05-03]
+  contenu:
+    droit: >-
+      le Français qui exerce hors de France une activité artisanale, commerciale ou
+      libérale adhère à l'assurance volontaire du régime de vieillesse de son groupe de
+      professions, et par elle à ses régimes complémentaires. Pour les artisans et les
+      commerçants, depuis le décret n° 73-1215, la cotisation est celle d'une des trois
+      catégories, chacune une part du plafond fixée par arrêté, la catégorie étant celle
+      du dernier revenu non salarié, ou la plus élevée à défaut. Les délais de la demande
+      (article 3 du décret n° 66-304) et les cotisations d'avant 1973 ne sont pas lus
+    parametres:
+      nationalite_francaise: requise
+      regime: celui du groupe de professions (artisans, commerçants, libéraux)
+      categories_artisans_commercants: 3        # depuis le décret n° 73-1215 ; parts du plafond : arrêté non trouvé
+      classement: dernier revenu professionnel non salarié, sinon la catégorie la plus élevée
+  exemples: aucun trouvé
+- id: delais_de_1981
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006761885, article: "décret n° 66-304, article 2, rédaction du décret n° 81-426 du 28 avril 1981", en_vigueur: 1981-05-03,
+     citation: "« Les demandes d'adhésion à l'assurance volontaire et les demandes de validation des périodes d'activité professionnelle prévues par les articles 5 et 7 de la loi du 10 juillet 1965 susvisée doivent être présentées : Avant le 1er juillet 1982 en ce qui concerne : 1° Les personnes exerçant ou ayant exercé leur activité hors du territoire français à la date de publication au Journal officiel du décret n° 81-426 du 28 avril 1981 ; 2° Les conjoints survivants des personnes visées au 1° ci-dessus. Dans un délai de deux ans à compter du premier jour de l'exercice de leur activité à l'étranger, en ce qui concerne les personnes dont l'activité hors de France a commencé postérieurement à la date de publication au Journal officiel du décret n° 81-426 du 28 avril 1981. [...] Les demandes d'adhésion à l'assurance volontaire et les demandes de validation sont adressées à la caisse désignée dans chaque organisation autonome par arrêté du ministre chargé de la sécurité sociale et du ministre de l'agriculture, chacun en ce qui le concerne. »",
+     lu_le: 2026-11-24}
+  - {id: JORFTEXT000000503728, article: "décret n° 81-426 du 28 avril 1981 fixant, en ce qui concerne les travailleurs non salariés, de nouvelles modalités d'application de la loi n° 65-555", publie_le: 1981-05-03, lu_le: 2026-11-24}
+  nee_de: JORFTEXT000000503728
+  bornes:
+    demande.adhesion: [1981-05-03, 1982-12-04]
+  contenu:
+    droit: >-
+      la version loi_65_555 ; la demande se présente avant le 1er juillet 1982 pour qui
+      exerçait hors de France à la publication du décret n° 81-426, dans les deux ans du
+      premier jour d'activité à l'étranger pour qui y est parti depuis
+    parametres:
+      nationalite_francaise: requise
+      delai_de_la_demande: "avant le 1er juillet 1982, ou deux ans du premier jour à l'étranger"
+  exemples: aucun trouvé
+- id: code_de_1985
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006744548, article: "L. 742-6 CSS", en_vigueur: 1985-12-21,
+     citation: "« Peuvent adhérer volontairement à l'assurance vieillesse des travailleurs non-salariés : 1°) les personnes de nationalité française exerçant une des activités professionnelles énumérées aux articles L. 622-3 à L. 622-5 et résidant hors du territoire français. Les modalités d'application de cette disposition sont déterminées par un décret qui précise notamment les délais dans lesquels les intéressés doivent demander leur affiliation »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006738530, article: "D. 742-14 CSS", en_vigueur: 1985-12-21,
+     citation: "« Les demandes d'adhésion à l'assurance volontaire et les demandes de validation des périodes d'activité professionnelle prévues par l'article L. 742-7 doivent être présentées : 1°) avant le 1er juillet 1985 en ce qui concerne : a. les personnes exerçant ou ayant exercé leur activité hors du territoire français au 4 décembre 1982 ; b. les conjoints survivants des personnes mentionnées au a. ci-dessus ; 2°) dans un délai de deux ans à compter du premier jour de l'exercice de leur activité à l'étranger, en ce qui concerne les personnes dont l'activité hors de France a commencé postérieurement au 4 décembre 1982. Ce nouveau délai ne pourra toutefois expirer avant le 1er juillet 1985. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006738958, article: "D. 742-22 CSS", en_vigueur: 1985-12-21,
+     citation: "« L'affiliation à l'assurance volontaire prend effet à compter du premier jour du trimestre civil qui suit la demande. Toutefois, les personnes mentionnées au 1° de l'article L. 742-6 peuvent demander que leur affiliation à l'assurance volontaire prenne effet au premier jour du trimestre civil suivant la date à laquelle elles ont commencé à exercer une activité professionnelle non salariée à l'étranger »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006738962, article: "D. 742-24 CSS", en_vigueur: 1985-12-21,
+     citation: "« Les assurés volontaires mentionnés aux 1°, 2° et 3° de l'article L. 742-6 sont, en vue du calcul du montant de leur cotisation, répartis en trois catégories, chacune de ces catégories correspondant à un pourcentage du plafond annuel mentionné à l'article L. 633-10. Ce pourcentage est déterminé par un arrêté du ministre chargé de la sécurité sociale et du ministre chargé du budget. Les intéressés sont classés dans la catégorie correspondant à leur dernier revenu professionnel non salarié ou, à défaut d'un tel revenu, dans la catégorie la plus élevée. [...] Le montant de la cotisation est déterminé en appliquant au revenu de la catégorie le taux de la cotisation en vigueur dans l'assurance obligatoire. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006738970, article: "D. 742-31 CSS", en_vigueur: 1985-12-21,
+     citation: "« Sous réserve, le cas échéant, des dispositions des articles D. 742-22, D. 742-23 et D. 742-33 la cotisation est annuelle. Elle est répartie en deux fractions semestrielles exigibles respectivement le 1er janvier et le 1er juillet »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006738973, article: "D. 742-34 CSS", en_vigueur: 1985-12-21,
+     citation: "« L'assurance volontaire donne droit, dans les mêmes conditions que l'assurance obligatoire, aux prestations de l'assurance vieillesse et, s'il y a lieu, de l'assurance invalidité-décès, sous réserve des dispositions de l'article L. 742-10. Les pensions de vieillesse sont calculées par référence au revenu annuel correspondant aux cotisations de l'assurance volontaire effectivement versées. Les périodes d'assurance obligatoire et d'assurance volontaire se cumulent pour l'ouverture du droit aux prestations et pour le calcul de celles-ci. »",
+     lu_le: 2026-11-24}
+  - {id: JORFTEXT000000699762, article: "décret de décembre 1982 sur les délais (pour les non-salariés, le décret n° 82-1022 du 3 décembre 1982 que cite l'arrêté du 14 septembre 1966 ; titre seul)", publie_le: 1982-12-05, lu_le: 2026-11-24}
+  nee_de: LEGIARTI000006744548
+  bornes:
+    demande.adhesion: [1982-12-04, 1989-12-23]
+  contenu:
+    droit: >-
+      la version loi_65_555, codifiée : le Français non salarié qui réside hors de France
+      adhère à l'assurance volontaire du régime de sa profession ; la demande se présente
+      avant le 1er juillet 1985 pour qui exerçait à l'étranger le 4 décembre 1982, dans les
+      deux ans du premier jour à l'étranger pour qui y est parti depuis. L'affiliation
+      prend effet au trimestre qui suit la demande, ou, s'il le demande, au trimestre qui
+      suit le début de l'activité à l'étranger. La cotisation est annuelle, payée par
+      semestre, sur le revenu de la catégorie ; la pension se calcule sur le revenu qui
+      correspond aux cotisations versées et se cumule à l'assurance obligatoire
+    parametres:
+      nationalite_francaise: requise
+      delai_de_la_demande: "avant le 1er juillet 1985, ou deux ans du premier jour à l'étranger"
+      effet: trimestre qui suit la demande, ou trimestre qui suit le début de l'activité à l'étranger
+      categories_artisans_commercants: 3
+      periodicite: annuelle, deux fractions semestrielles
+  exemples: aucun trouvé
+- id: delais_de_1989
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006738531, article: "D. 742-14 CSS", en_vigueur: 1989-12-23,
+     citation: "« Les demandes d'adhésion à l'assurance volontaire et les demandes de validation des périodes d'activité professionnelle prévues par l'article L. 742-7 doivent être présentées : 1° Avant le 1er janvier 2003 en ce qui concerne : a) Les personnes exerçant ou ayant exercé leur activité hors du territoire français ; b) Les conjoints survivants des personnes mentionnées au a ci-dessus. 2° Dans un délai de deux ans à compter du premier jour de l'exercice de leur activité à l'étranger pour les personnes qui commencent à y exercer leur activité. Ce dernier délai ne pourra toutefois expirer avant le 1er janvier 2003. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006738967, article: "D. 742-28 CSS", en_vigueur: 2006-12-13,
+     citation: "« Le montant de la cotisation annuelle ne peut être inférieur à celui de la cotisation qui serait due au titre d'un revenu égal à 200 fois le montant horaire du salaire minimum de croissance en vigueur le 1er janvier de l'année considérée. »",
+     lu_le: 2026-11-24}
+  - {id: LEGITEXT000006067418, article: "décret n° 89-919 du 21 décembre 1989 modifiant le code de la sécurité sociale (adhésion à l'assurance volontaire vieillesse)", publie_le: 1989-12-23, lu_le: 2026-11-24}
+  nee_de: LEGIARTI000006738531
+  bornes:
+    demande.adhesion: [1989-12-23, 2011-01-01]
+  contenu:
+    droit: >-
+      la version code_de_1985, les délais rouverts : avant le 1er janvier 2003, ou dans les
+      deux ans du premier jour à l'étranger sans finir avant cette date. Depuis le 13
+      décembre 2006, la cotisation annuelle ne descend pas sous celle d'un revenu de 200
+      SMIC horaires au 1er janvier
+    parametres:
+      nationalite_francaise: requise
+      delai_de_la_demande: "avant le 1er janvier 2003, ou deux ans du premier jour à l'étranger"
+      revenu_minimum_en_smic_horaires: 200     # depuis le 13 décembre 2006
+  exemples: aucun trouvé
+- id: loi_2009_1646
+  statut: lue
+  textes:
+  - {id: LEGIARTI000021539129, article: "L. 742-6 CSS", en_vigueur: 2011-01-01,
+     citation: "« LOI n° 2009-1646 du 24 décembre 2009 art 72 : les présentes dispositions sont applicables aux demandes d'adhésion et de rachat déposées à compter d'une date fixée par décret et au plus tard au 1er janvier 2011. Peuvent adhérer volontairement à l'assurance vieillesse des travailleurs non-salariés : 1°) les personnes ayant été à la charge, à quelque titre que ce soit, d'un régime obligatoire français d'assurance maladie pendant une durée déterminée, exerçant une des activités professionnelles énumérées aux articles L. 622-3 à L. 622-5 et résidant hors du territoire français. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000023412314, article: "D. 742-15 CSS", en_vigueur: 2011-01-01,
+     citation: "« La durée minimale prévue au 1° de l'article L. 742-6 et aux deux premiers alinéas de l'article L. 742-7 est de cinq années. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000023412321, article: "D. 742-14 CSS", en_vigueur: 2011-01-01,
+     citation: "« Les demandes d'adhésion à l'assurance volontaire prévues par l'article L. 742-6 doivent être présentées dans un délai de dix ans à compter du premier jour de l'exercice de l'activité à l'étranger. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000028498778, article: "L. 742-6 CSS", en_vigueur: 2014-01-22,
+     citation: "« exerçant une des activités professionnelles énumérées aux articles L. 622-3 à L. 622-5 ou L. 723-1 et résidant hors du territoire français »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000030818697, article: "D. 742-21 CSS", en_vigueur: 2015-07-01,
+     citation: "« La caisse compétente pour recevoir les demandes d'adhésion est : 1°) La caisse de base du régime social des indépendants mentionnée à l'article R. 611-61, en ce qui concerne les personnes mentionnées au 1° de l'article L. 742-6 »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000030818653, article: "D. 742-39 CSS", en_vigueur: 2015-07-01,
+     citation: "« Les personnes mentionnées au 1° de l'article L. 742-6 peuvent demander que leur affiliation à l'assurance volontaire prenne effet au premier jour du trimestre civil suivant la date à laquelle elles ont commencé à exercer une activité professionnelle non salariée à l'étranger, sans que le nombre d'années prises en compte puisse excéder cinq années pour les personnes exerçant une profession mentionnée à l'article L. 622-5. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000033713901, article: "L. 742-6 CSS", en_vigueur: 2017-01-01,
+     citation: "« 1°) les personnes ayant été à la charge, à quelque titre que ce soit, du régime mentionné à l'article L. 613-1 et résidant hors du territoire français »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000037063958, article: "L. 742-6 CSS", en_vigueur: 2018-06-14,
+     citation: "« Peuvent adhérer volontairement à l'assurance vieillesse des travailleurs indépendants relevant du livre VI du présent code : 1° Les personnes ayant exercé une des activités relevant de l'article L. 611-1 et résidant hors du territoire français »",
+     lu_le: 2026-11-24}
+  nee_de: LEGIARTI000021539129
+  bornes:
+    demande.adhesion: [2011-01-01, 2019-07-01]
+  contenu:
+    droit: >-
+      la version delais_de_1989, sans condition de nationalité : le demandeur a été cinq
+      ans à la charge d'un régime obligatoire français d'assurance maladie, et demande
+      dans les dix ans du premier jour de son activité à l'étranger. Les avocats y entrent
+      le 22 janvier 2014 ; depuis le 1er juillet 2015, l'artisan ou le commerçant demande à
+      la caisse de base du régime social des indépendants, le libéral à sa section
+      professionnelle, et le libéral ne remonte pas plus de cinq ans en arrière. Le public
+      se réécrit en 2017 et en 2018 (avoir relevé du régime des indépendants, puis avoir
+      exercé une de leurs activités), la durée de cinq ans restant au décret
+    parametres:
+      nationalite_francaise: null
+      affiliation_maladie_prealable_annees: 5
+      delai_de_la_demande_annees: 10
+      delai_compte_depuis: premier jour d'activité à l'étranger
+      retroactivite_maximale_liberaux_annees: 5     # depuis le 1er juillet 2015
+  exemples: aucun trouvé
+- id: sans_delai_de_2019
+  statut: lue
+  textes:
+  - {id: LEGIARTI000038676880, article: "D. 742-14 CSS", en_vigueur: 2019-07-01,
+     citation: "« Les personnes mentionnées à l'article L. 742-7 doivent présenter leur demande dans un délai de dix ans à compter du dernier jour de l'exercice de leur activité à l'étranger, ou de celle de leur conjoint décédé. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000038676876, article: "D. 742-20 CSS", en_vigueur: 2020-01-01,
+     citation: "« Les demandes d'adhésion à l'assurance volontaire doivent être présentées dans le délai de six mois qui suit la date d'effet de la radiation de l'intéressé à titre de cotisant obligatoire, en ce qui concerne les personnes mentionnées aux 2° et 3° de l'article L. 742-6 »",
+     lu_le: 2026-11-24}
+  nee_de: LEGIARTI000038676880
+  bornes:
+    demande.adhesion: [2019-07-01, 2020-05-25]
+  contenu:
+    droit: >-
+      la version loi_2009_1646 sans délai de demande : D. 742-14 ne garde que le délai du
+      rachat, et D. 742-20 ne vise plus le 1° de L. 742-6, comme pour le salarié (fiche
+      assurance_volontaire_salaries_hors_de_france, version decret_2019_603) ; le décret
+      modificateur n'est pas lu, la date concorde avec le décret n° 2019-603
+    parametres:
+      affiliation_maladie_prealable_annees: 5
+      delai_de_la_demande_annees: null
+  exemples: aucun trouvé
+- id: decret_2020_621
+  statut: lue
+  textes:
+  - {id: LEGIARTI000041966882, article: "D. 742-13 CSS", en_vigueur: 2020-05-25,
+     citation: "« Pour pouvoir être affilié à l'assurance vieillesse en application des dispositions du 1° de l'article L. 742-6, les personnes mentionnées à cet alinéa doivent justifier d'une durée d'affiliation aux régimes obligatoires de sécurité sociale en France d'au moins cinq années. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000041966858, article: "D. 742-15 CSS", en_vigueur: 2020-05-25,
+     citation: "« Les demandes d'adhésion à l'assurance volontaire doivent être présentées : 1° Dans un délai de dix ans à compter du premier jour de l'exercice de l'activité à l'étranger en ce qui concerne les personnes mentionnées au 1° de l'article L. 742-6 »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000041966852, article: "D. 742-17 CSS", en_vigueur: 2020-05-25,
+     citation: "« La caisse compétente pour recevoir les demandes d'adhésion est : 1°) La Caisse des Français de l'étranger en ce qui concerne les personnes mentionnées au 1° de l'article L. 742-6 »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000041967272, article: "D. 742-18 CSS", en_vigueur: 2020-05-25,
+     citation: "« Les personnes mentionnées au 1° de l'article L. 742-6 peuvent demander que leur affiliation à l'assurance volontaire prenne effet au premier jour du trimestre civil suivant la date à laquelle elles ont commencé à exercer une activité professionnelle non salariée à l'étranger, sans que le nombre d'années prises en compte puisse excéder cinq années pour les personnes exerçant une profession mentionnée à l'article L. 640-1. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000041967256, article: "D. 742-20 CSS", en_vigueur: 2020-05-25,
+     citation: "« Sous réserve, le cas échéant, des dispositions des articles D. 742-18, D. 742-19 et D. 742-26 la cotisation est annuelle. Pour les personnes affiliées à l'assurance volontaire au titre d'une activité autre que celles mentionnées aux articles L. 640-1 et L. 651-1, elle est répartie en deux fractions semestrielles »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000041967250, article: "D. 742-21 CSS", en_vigueur: 2020-05-25,
+     citation: "« Les assurés volontaires mentionnés aux 1° et 2° de l'article L. 742-6, affiliées au titre d'une activité autre que celles mentionnées aux articles L. 640-1 et L. 651-1, sont, en vue du calcul du montant de leur cotisation, répartis en trois catégories, chacune de ces catégories correspondant à un pourcentage du plafond annuel mentionné au premier alinéa de l'article L. 213-1. Ce pourcentage est déterminé par un arrêté du ministre chargé de la sécurité sociale et du ministre chargé du budget. Les intéressés sont classés dans la catégorie correspondant à leur dernier revenu professionnel non salarié ou, à défaut d'un tel revenu, dans la catégorie la plus élevée. [...] Le montant de la cotisation est déterminé en appliquant au revenu de la catégorie le taux de la cotisation en vigueur dans l'assurance obligatoire. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000041967231, article: "D. 742-24 CSS", en_vigueur: 2020-05-25,
+     citation: "« Pour les assurés volontaires mentionnés au 1° de l'article L. 742-6, affiliées au titre d'une activité mentionnée aux articles L. 640-1 et L. 651-1, les cotisations dues au titre des deux premières années sont assises, à titre provisionnel, sur les revenus d'activité non salariés de la dernière année civile d'activité entière, tels qu'ils sont définis à l'article L. 131-6. Les cotisations des années suivantes sont assises sur les revenus d'activité non salariés tels qu'ils sont communiqués à la caisse par les assurés. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000041967224, article: "D. 742-25 CSS", en_vigueur: 2020-05-25,
+     citation: "« Le montant de la cotisation annuelle ne peut être inférieur : -Pour les assurés volontaires affiliés au titre d'une activité autre que celles mentionnées aux articles L. 640-1 et L. 651-1, à celui de la cotisation qui serait due au titre d'un revenu égal à 200 fois le montant horaire du salaire minimum de croissance en vigueur le 1er janvier de l'année considérée ; -Pour les assurés volontaire affiliés au titre d'une activité mentionnée à l'article L. 640-1, à celui de la cotisation minimale mentionnée à l'article D. 642-4. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000041967161, article: "D. 742-39 CSS", en_vigueur: 2020-05-25,
+     citation: "« L'affiliation à l'assurance volontaire prend effet à compter du premier jour du trimestre civil qui suit la demande, sous réserve des deux alinéas suivants. Les personnes mentionnées au 1° de l'article L. 742-6 peuvent demander que leur affiliation à l'assurance volontaire prenne effet au premier jour du trimestre civil suivant la date à laquelle elles ont commencé à exercer une activité professionnelle non salariée à l'étranger, sans que le nombre d'années prises en compte puisse excéder cinq années pour les personnes exerçant une profession mentionnée à l'article L. 622-5. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000041967201, article: "D. 742-27 CSS", en_vigueur: 2020-05-25,
+     citation: "« Les pensions de vieillesse sont calculées par référence au revenu annuel correspondant aux cotisations de l'assurance volontaire effectivement versées. Les périodes d'assurance obligatoire et d'assurance volontaire se cumulent pour l'ouverture du droit aux prestations et pour le calcul de celles-ci. »",
+     lu_le: 2026-11-24}
+  - {id: JORFTEXT000041904619, article: "décret n° 2020-621 du 22 mai 2020 procédant au regroupement et à la mise en cohérence des dispositions du code de la sécurité sociale applicables aux travailleurs indépendants (décrets simples)", publie_le: 2020-05-24, lu_le: 2026-11-24}
+  nee_de: JORFTEXT000041904619
+  bornes:
+    demande.adhesion: [2020-05-25, null]
+  contenu:
+    droit: >-
+      le travailleur indépendant qui exerce hors de France, après cinq ans d'affiliation
+      aux régimes obligatoires français, adhère par la CFE à l'assurance volontaire de son
+      régime, dans les dix ans du premier jour de son activité à l'étranger. L'affiliation
+      peut remonter au trimestre qui suit ce premier jour, sur cinq ans au plus pour le
+      libéral. L'artisan et le commerçant cotisent sur le revenu de leur catégorie, par
+      semestre, au moins sur 200 SMIC horaires au 1er janvier ; le libéral et l'avocat sur
+      leur revenu (provisionnel les deux premières années), au moins la cotisation
+      minimale de D. 642-4 pour le libéral. La pension se calcule sur le revenu qui
+      correspond aux cotisations versées
+    parametres:
+      affiliation_prealable_annees: 5          # aux régimes obligatoires, et non plus à l'assurance maladie
+      delai_de_la_demande_annees: 10
+      delai_compte_depuis: premier jour d'activité à l'étranger
+      caisse_de_la_demande: CFE
+      retroactivite_maximale_liberaux_annees: 5
+      revenu_minimum_en_smic_horaires: 200     # artisans et commerçants
+      assiette_liberaux: revenu d'activité non salarié (L. 131-6)
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et la base de législation
+    de la Cnav : aucun publié trouvé (la base de la Cnav ne traite pas cette assurance).
+    Calculs posés à la main sur le texte : en 2026, le revenu minimum de l'artisan ou du
+    commerçant est de 200 × 12,02 = 2 404 € (SMIC horaire au 1er janvier 2026,
+    data/reference/macro/ smic_horaire.csv) ; un libéral installé à l'étranger le 1er
+    janvier 2015 qui demande le 1er mars 2026 est hors délai depuis le 1er janvier 2025
+    (D. 742-15, 1°), alors que le salarié dans le même cas n'a plus de délai depuis le
+    1er juillet 2019
+approximations: []
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-11-30
+  lectures_divergentes:
+  - >-
+    Le délai de dix ans revient le 25 mai 2020 pour le non-salarié (D. 742-15, 1°, du
+    décret n° 2020-621, qui regroupe les textes des indépendants), alors que le décret de
+    2019 l'avait ôté, et qu'il reste ôté pour le salarié (R. 742-32). Rien ne dit si le
+    regroupement l'a voulu ; la pratique de la CFE n'est pas connue. Sans effet sur le
+    modèle, qui ne lit pas la date de la demande.
+  a_relire:
+  - >-
+    L'article 3 du décret n° 66-304 (délais de 1966), absent de l'index ; les décrets n°
+    68-762, n° 70-1166 et n° 74-571 qui les ont rouverts (cités par l'arrêté du 14
+    septembre 1966), titres seuls.
+  - >-
+    Le décret n° 2015-769 du 29 juin 2015 (assurance volontaire vieillesse des
+    travailleurs non salariés), dont l'index ne donne que les articles du code qu'il
+    réécrit.
+  - >-
+    L'arrêté qui fixe la part du plafond de chacune des trois catégories des artisans et
+    commerçants (décret n° 73-1215, article 7 ; D. 742-24 de 1985 ; D. 742-21 depuis 2020) :
+    ni l'index LEGI ni l'index JORF ne le donnent. Sans lui, aucun revenu de catégorie ne
+    se chiffre.
+  - >-
+    La cotisation d'avant 1973 (classes des régimes d'artisans et de commerçants en points)
+    et celle des libéraux avant le 25 mai 2020 : textes non lus.
+  - >-
+    Les exploitants agricoles hors de France (loi n° 65-555, article 6, deuxième phrase ;
+    décret n° 91-1106 ; arrêté du 22 octobre 1991, LEGIARTI000006788205) : régime agricole,
+    hors de ce chantier.
+  - >-
+    Les publics 2° à 4° de L. 742-6, qui ne vivent pas à l'étranger : l'indépendant qui
+    cesse avant l'âge de la pension, celui qui met son fonds en location-gérance, le
+    conjoint collaborateur, la personne qui participe à l'activité. Ils relèvent des fiches
+    des indépendants (conjoint_collaborateur_independants pour les conjoints).
+  - >-
+    La saisie n'a pas d'activité non salariée hors de France : une telle période n'entre
+    au compte d'aucun régime. Voir le LISEZ-MOI, écart E8.
+textes_sans_effet:
+- id: LEGIARTI000041966876
+  article: D. 742-14 CSS
+  en_vigueur: 2020-05-25
+  motif: >-
+    vise les personnes du 2° de L. 742-6, qui cessent leur activité non salariée, et non
+    celles du 1°, hors de France
+- id: LEGIARTI000041967243
+  article: D. 742-22 CSS
+  en_vigueur: 2020-05-25
+  motif: >-
+    l'assiette des assurés du 3° de L. 742-6 ; celle des assurés du 1° est à D. 742-21,
+    cité
+- id: LEGIARTI000041967197
+  article: D. 742-28 CSS
+  en_vigueur: 2020-05-25
+  motif: >-
+    la validation des périodes par rachat : fiche
+    rachat_des_periodes_non_salariees_hors_de_france, qui la cite
+- id: LEGIARTI000041967176
+  article: D. 742-31 CSS
+  en_vigueur: 2020-05-25
+  motif: >-
+    la liquidation de qui rachète : fiche
+    rachat_des_periodes_non_salariees_hors_de_france
+- id: LEGIARTI000006788206
+  article: arrêté du 22 octobre 1991, article 1er
+  en_vigueur: 2005-04-22
+  motif: >-
+    les exploitants agricoles hors de France, que la fiche ne couvre pas (sources.a_relire)
+    : renvois au code rural mis à jour (L. 731-42, L. 731-10, L. 741-1, D. 731-127, D.
+    731-131)
+
+historique:
+- >-
+  2026-11-24 — proposée par le chantier du régime « Caisse des Français de l'étranger et
+  assurance volontaire vieillesse ».
+- >-
+  2026-12-02 — posée au dépôt, sans code : le modèle ne porte pas encore cette règle.

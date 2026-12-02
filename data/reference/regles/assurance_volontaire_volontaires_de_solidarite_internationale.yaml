@@ -1,0 +1,165 @@
+schema_version: 1
+id: assurance_volontaire_volontaires_de_solidarite_internationale
+intitule: >-
+  Le volontaire de solidarité internationale (avant 1995, le volontaire pour le
+  développement) est affilié à l'assurance volontaire vieillesse du régime général
+  (L. 742-1) par l'association qui l'envoie, sans demande ni délai : depuis 1986 selon
+  la Cnav, par le décret n° 95-94 et l'arrêté du 2 mai 1995, puis par le décret n°
+  2005-600. Le décret n° 2022-1067 ne nomme plus que l'adhésion à la Caisse des
+  Français de l'étranger. Ses trimestres portent au compte le salaire forfaitaire de sa
+  catégorie.
+domaine: cotisations
+regimes: [regime_general]
+etape: acquerir_les_droits
+face: droit
+etat: approchee
+effet: >-
+  Non portée par le modèle : le volontaire affilié par son association n'a rien à son
+  compte au titre de sa mission ; la saisie n'a pas ce statut.
+lit:
+- >-
+  les périodes de volontariat de la personne (la saisie n'a pas ce statut,
+  qui se déclare comme une assurance volontaire d'expatrié) et leur catégorie
+ecrit:
+- >-
+  pour chaque trimestre civil de la mission, le salaire forfaitaire de la catégorie
+  (fiche assurance_volontaire_categories), porté au compte du régime général
+dates_qui_decident:
+- periode.debut   # le trimestre que la cotisation couvre
+versions:
+- id: sans_droit_avant_1986
+  statut: supposee
+  hypothese: >-
+    La circulaire de la Cnav date de 1986 l'affiliation des volontaires pour le
+    développement, sans jour ni texte ; la fiche prend le 1er janvier 1986. Avant, le
+    volontaire n'a que la voie commune de la fiche assurance_volontaire_salaries_hors_de_france,
+    sur sa demande.
+  fiabilite: moyenne
+  textes:
+  - reference: "circulaire Cnav n° 2014-47 du 9 octobre 2014, point 2.3 (sources/cnav/c2014_47.txt)"
+    # sans date de publication ici : la circulaire décrit après coup un droit qui ne
+    # naît pas d'elle ; la version est connue à toute date d'observation
+    citation: >-
+      « L'affiliation à l'assurance volontaire a été mise en place en 1986 en faveur des
+      volontaires pour le développement, remplacés en 1995 par les volontaires pour la
+      solidarité internationale. »
+    lu_le: 2026-11-24
+  bornes:
+    periode.debut: [null, 1986-01-01]
+  contenu:
+    droit: aucun
+    raison: aucune affiliation par l'association avant 1986, selon la Cnav
+  exemples: aucun trouvé
+- id: volontaires_pour_le_developpement
+  statut: supposee
+  hypothese: >-
+    Le texte de 1986 n'est ni dans l'index LEGI ni, par son titre, dans l'index JORF
+    (recherche des titres de 1985 à 1987 sur « volontaire » et « développement » ou
+    « coopération ») ; la fiche suit la circulaire de la Cnav.
+  fiabilite: moyenne
+  textes:
+  - reference: "circulaire Cnav n° 2014-47 du 9 octobre 2014, point 2.3 (sources/cnav/c2014_47.txt)"
+    citation: >-
+      « Le volontaire est affilié à l'assurance volontaire vieillesse prévue à l'article
+      L.742-1 du code de la sécurité sociale. L'affiliation à l'assurance volontaire a été
+      mise en place en 1986 en faveur des volontaires pour le développement, remplacés en
+      1995 par les volontaires pour la solidarité internationale. »
+    lu_le: 2026-11-24
+  bornes:
+    periode.debut: [1986-01-01, 1995-02-01]
+  contenu:
+    droit: >-
+      le volontaire pour le développement est affilié à l'assurance volontaire vieillesse
+      par l'association qui l'envoie ; sa catégorie n'est pas lue
+  exemples: aucun trouvé
+- id: decret_de_1995
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006489194, article: "décret n° 95-94 du 30 janvier 1995, article 4", en_vigueur: 1995-02-01,
+     citation: "« La protection sociale visée à l'article 3 est assurée à compter de la date d'effet du contrat et comprend : - pour les volontaires : la couverture maladie, maternité, invalidité, décès, accident du travail, maladie professionnelle, vieillesse, ainsi qu'une mutuelle complémentaire et une assurance rapatriement sanitaire ; […] »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006789967, article: "arrêté du 2 mai 1995 relatif à la couverture sociale et aux primes de réinsertion des volontaires pour la solidarité internationale, article 1er", en_vigueur: 1995-05-06,
+     citation: "« Les volontaires pour la solidarité internationale qui remplissent les conditions fixées à l'article 1er du décret n° 95-94 du 30 janvier 1995 susvisé sont affiliés à la Caisse des Français de l'étranger pour les garanties suivantes : […] Ils sont également affiliés à l'assurance volontaire vieillesse prévue à l'article L. 742-1 du code de la sécurité sociale. »",
+     lu_le: 2026-11-24}
+  nee_de: LEGIARTI000006489194
+  bornes:
+    periode.debut: [1995-02-01, 2005-05-29]
+  contenu:
+    droit: >-
+      le volontaire pour la solidarité internationale a la couverture vieillesse dès la
+      date d'effet de son contrat (décret, article 4) ; il est affilié à l'assurance
+      volontaire vieillesse de L. 742-1 (arrêté, article 1er) ; sa catégorie n'est pas
+      lue. Du 1er février au 5 mai 1995, le décret seul : la fiche y suppose la même
+      affiliation, que la Cnav fait courir sans rupture depuis 1986
+  exemples: aucun trouvé
+- id: decret_2005_600
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006489683, article: "décret n° 2005-600 du 27 mai 2005, article 12", en_vigueur: 2005-05-29,
+     citation: "« Le volontaire de solidarité internationale est également affilié à l'assurance volontaire vieillesse prévue à l'article L. 742-1 du code de la sécurité sociale. »",
+     lu_le: 2026-11-24}
+  - reference: "circulaire Cnav n° 2014-47 du 9 octobre 2014, point 2.3 (sources/cnav/c2014_47.txt)"
+    publie_le: 2014-10-09
+    citation: >-
+      « Le volontaire est affilié à l'assurance volontaire vieillesse prévue à l'article
+      L.742-1 du code de la sécurité sociale. »
+    lu_le: 2026-11-24
+  nee_de: LEGIARTI000006489683
+  bornes:
+    periode.debut: [2005-05-29, 2022-07-31]
+  contenu:
+    droit: >-
+      le volontaire de solidarité internationale (loi n° 2005-159) est affilié à
+      l'assurance volontaire vieillesse de L. 742-1 ; sa catégorie n'est pas lue
+  exemples: aucun trouvé
+- id: decret_2022_1067
+  statut: supposee
+  hypothese: >-
+    Le décret n° 2022-1067 ne nomme plus l'assurance volontaire vieillesse : il fait
+    adhérer le volontaire à la Caisse des Français de l'étranger, et la loi (article 5)
+    exige une couverture vieillesse. La fiche suppose que cette couverture reste
+    l'assurance volontaire de L. 742-1, la seule assurance vieillesse que la CFE
+    recueille ; aucun texte ni page de la Cnav postérieurs à juillet 2022 ne l'ont dit.
+  fiabilite: moyenne
+  textes:
+  - {id: LEGIARTI000046116760, article: "décret n° 2022-1067 du 28 juillet 2022, article 11", en_vigueur: 2022-07-31,
+     citation: "« L'Etat, sous forme de versement à l'association agréée qui en fait la demande, contribue forfaitairement, pour chaque volontaire de solidarité internationale, à la couverture maladie, maternité, invalidité, décès, accident du travail, maladie professionnelle et vieillesse. Pour le volontaire effectuant sa mission à l'étranger, cette contribution est versée à condition qu'il adhère à la Caisse des Français de l'étranger pour la durée de sa mission. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000043904052, article: "loi n° 2005-159 du 23 février 2005, article 5", en_vigueur: 2021-08-06,
+     citation: "« L'association ou le groupement d'intérêt public affilie le volontaire et ses ayants droit, à compter de la date d'effet du contrat, à un régime de sécurité sociale lui garantissant des droits d'un niveau identique à celui du régime général de la sécurité sociale française. Ce régime de sécurité sociale assure la couverture des risques maladie, maternité, invalidité, décès, vieillesse, accidents du travail et maladies professionnelles. »",
+     lu_le: 2026-11-24}
+  nee_de: LEGIARTI000046116760
+  bornes:
+    periode.debut: [2022-07-31, null]
+  contenu:
+    droit: >-
+      le volontaire en mission à l'étranger adhère à la Caisse des Français de
+      l'étranger pour la durée de sa mission, et sa couverture vieillesse est, par
+      hypothèse, l'assurance volontaire de L. 742-1 ; sa catégorie n'est pas lue
+  exemples: aucun trouvé
+approximations:
+- version: decret_2005_600
+  ecart: >-
+    la saisie n'a pas de volontaire de solidarité internationale : sa mission se déclare
+    comme une assurance volontaire d'expatrié, dans la catégorie qu'il a cotisée
+  effet: nul si la catégorie déclarée est celle de la cotisation
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-11-24
+  lectures_divergentes: []
+  a_relire:
+  - >-
+    L'article 5 de la loi n° 2005-159 dans sa rédaction de 2005 à 2021
+    (LEGIARTI000006238950) et les articles 6 et 7, que la fiche n'a pas cités.
+  - >-
+    La catégorie du volontaire : ni les décrets, ni l'arrêté du 2 mai 1995, ni la
+    circulaire de la Cnav ne la disent ; l'arrêté ne parle que de « mesures de réduction
+    des cotisations d'assurances volontaires » (article 2).
+  - Le texte de 1986 sur les volontaires pour le développement.
+textes_a_rattacher: []
+historique:
+- >-
+  2026-11-24 — proposée par le chantier du régime « Caisse des Français de l'étranger et
+  assurance volontaire vieillesse ».
+- >-
+  2026-12-02 — posée au dépôt, sans code : le modèle ne porte pas encore cette règle.

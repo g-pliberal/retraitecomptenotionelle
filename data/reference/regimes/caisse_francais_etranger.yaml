@@ -16,14 +16,51 @@ inventaire:
   textes:
     - {reference: "loi n° 84-604 du 13 juillet 1984 et décret n° 84-780 du 9 août 1984", id: LEGITEXT000006064599}
     - {reference: "code de la sécurité sociale, L. 742-1 (assurance volontaire vieillesse des salariés hors de France)", id: LEGIARTI000047453412}
+    - {reference: "loi n° 65-555 du 10 juillet 1965 (salariés et non-salariés hors de France, adhésion et rachat depuis 1930)", id: LEGITEXT000006068255}
+    - {reference: "code de la sécurité sociale, L. 742-2 (rachat des périodes salariées hors de France)", id: LEGIARTI000021539134}
+    - {reference: "code de la sécurité sociale, L. 742-6 (non-salariés hors de France)", id: LEGIARTI000037063958}
+    - {reference: "code de la sécurité sociale, R. 742-2 (assurance volontaire continuée de qui part à l'étranger, demande à la CFE depuis le 1er mars 2011)", id: LEGIARTI000024113232}
+    - {reference: "code de la sécurité sociale, R. 742-32 (délai de la demande des salariés hors de France)", id: LEGIARTI000038673022}
+    - {reference: "code de la sécurité sociale, D. 742-1 (parent chargé de famille, cinq ans d'assurance maladie française depuis 2011)", id: LEGIARTI000023412331}
+    - {reference: "code de la sécurité sociale, D. 742-15 (délai de la demande des non-salariés hors de France)", id: LEGIARTI000041966858}
+    - {reference: "décret n° 2010-1776 du 31 décembre 2010 (assurance volontaire vieillesse et invalidité, rachat)", id: JORFTEXT000023336674}
+    - {reference: "décret n° 2010-1738 du 30 décembre 2010 (assurance volontaire vieillesse des non-salariés et du parent, rachat)", id: JORFTEXT000023334433}
+    - {reference: "décret n° 2020-621 du 22 mai 2020 (travailleurs indépendants, dont l'assurance volontaire hors de France)", id: JORFTEXT000041904619}
+    - {reference: "arrêté du 9 décembre 1968 (les quatre catégories), complété par l'arrêté du 27 août 2020 (apprentis en mobilité)", id: JORFTEXT000000443149}
+    - {reference: "décret n° 2005-600 du 27 mai 2005, article 12 (volontaires de solidarité internationale)", id: LEGIARTI000006489683}
+    - {reference: "loi n° 65-883 du 20 octobre 1965 (tierce personne bénévole d'un proche invalide, adhésion et rachat depuis 1930)", id: JORFTEXT000000691972}
+    - {reference: "code de la sécurité sociale, R. 742-9 (tierce personne, depuis le 1er septembre 2023)", id: LEGIARTI000047961884}
+    - {reference: "décret n° 88-673 du 6 mai 1988 (rachat des périodes de tierce personne)", id: LEGITEXT000006066742}
+    - {reference: "décret n° 80-1143 du 30 décembre 1980 (assurance volontaire et rachat des titulaires de l'indemnité de soins aux tuberculeux)", id: JORFTEXT000000680626}
+    - {reference: "code de la sécurité sociale, L. 742-4 (rachat des périodes d'indemnité de soins aux tuberculeux)", id: LEGIARTI000006744132}
+    - {reference: "code de la sécurité sociale, L. 161-21 (validation gratuite des périodes d'indemnité de soins aux tuberculeux, trente-six trimestres au plus)", id: LEGIARTI000006741253}
   manque: >-
     Le statut `assure_volontaire_expatrie`, que la saisie pose sur une période
     hors de France par sa catégorie (`etranger1_avv` et ses suivants), route le régime
-    général sur le salaire forfaitaire de la classe (R. 742-4 : le plafond,
-    ses trois quarts, sa moitié, son quart avant le trimestre des vingt-deux
-    ans), par trimestre civil entier, depuis juillet 1966 ; les trimestres se
-    décomptent comme ceux de l'assurance obligatoire (R. 742-8, R. 351-9).
-    Non portés : l'assurance volontaire des non-salariés (L. 742-6), du
-    parent chargé de famille, de la tierce personne, le rachat de L. 742-2,
-    la superposition aux périodes que la coordination fait compter, et la
-    retraite complémentaire individuelle que la CFE propose par contrat.
+    général sur le salaire forfaitaire de la catégorie (R. 742-4 : le plafond,
+    ses trois quarts, sa moitié, son quart), par trimestre civil entier, depuis
+    juillet 1966 ; le quart s'applique d'office avant le trimestre des vingt-deux ans
+    depuis 1969 seulement, et le salaire trimestriel s'arrondit à l'euro depuis 2014,
+    comme au barème de la Cnav (fiche assurance_volontaire_categories) ; les trimestres
+    se décomptent comme ceux de l'assurance obligatoire (R. 742-8, R. 351-9). Les
+    fiches posées le 2 décembre 2026 écrivent, versions datées et citées, ce qui reste
+    à porter : le délai et le public des salariés hors de France
+    (assurance_volontaire_salaries_hors_de_france) et des volontaires de solidarité
+    internationale (assurance_volontaire_volontaires_de_solidarite_internationale) ;
+    l'assurance volontaire des non-salariés hors de France
+    (assurance_volontaire_non_salaries_hors_de_france) ; le rachat des périodes
+    salariées et non salariées hors de France (rachat_des_periodes_salariees_hors_de_france,
+    rachat_des_periodes_non_salariees_hors_de_france) ; l'assurance volontaire continuée
+    (assurance_volontaire_continuee) ; celle du parent chargé de famille et son assiette
+    (assurance_volontaire_parent_charge_de_famille,
+    assurance_volontaire_parent_charge_de_famille_assiette) ; celle de la tierce personne
+    et son rachat (assurance_volontaire_tierce_personne,
+    rachat_des_periodes_de_tierce_personne) ; les périodes d'indemnité de soins aux
+    tuberculeux, par l'assurance volontaire, le rachat et la validation gratuite
+    (assurance_volontaire_indemnite_de_soins_aux_tuberculeux,
+    rachat_des_periodes_d_indemnite_de_soins_aux_tuberculeux,
+    validation_des_periodes_d_indemnite_de_soins_aux_tuberculeux). Non portés et sans
+    fiche : la superposition aux périodes que la coordination fait compter, la retraite
+    complémentaire individuelle que la CFE propose par contrat, le remboursement du rachat
+    de 2023 à 2025 (loi n° 2023-270, non lue), et le public des apprentis en mobilité hors
+    de l'Union européenne.

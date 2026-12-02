@@ -1,0 +1,325 @@
+schema_version: 1
+id: assurance_volontaire_salaries_hors_de_france
+intitule: >-
+  Le salarié qui travaille hors de France peut cotiser à l'assurance volontaire
+  vieillesse du régime général, dans la catégorie de sa dernière rémunération à
+  l'étranger : les salaires forfaitaires de ses trimestres sont portés à son compte et
+  comptent comme des salaires d'assurance obligatoire. Ouverte aux Français salariés à
+  l'étranger par la loi n° 65-555 du 10 juillet 1965 (trimestres depuis juillet 1966) ;
+  sans condition de nationalité, mais après cinq ans d'assurance maladie française,
+  pour les demandes déposées depuis 2011 ; sans délai de demande depuis le 1er juillet
+  2019. La Caisse des Français de l'étranger (CFE) reçoit la demande et les cotisations.
+domaine: cotisations
+regimes: [regime_general]
+etape: acquerir_les_droits
+face: droit
+etat: approchee
+effet: >-
+  Le public et le délai de la demande des salariés hors de France ; le modèle ne lit
+  pas la date de la demande, et prend toute période déclarée pour recevable depuis
+  juillet 1966.
+lit:
+- les périodes de travail hors de France de la personne, leur nature (salariée), et la
+  catégorie d'assurance volontaire qu'elle y déclare
+- >-
+  la date de la demande d'adhésion (demande.adhesion), que la saisie ne
+  demande pas
+ecrit:
+- pour chaque trimestre civil entier de la période, le salaire forfaitaire de la
+  catégorie (fiche assurance_volontaire_categories), porté au compte du régime général
+  sous le statut assure_volontaire_expatrie
+dates_qui_decident:
+- periode.debut        # le trimestre que la cotisation couvre : le public existe-t-il ?
+- demande.adhesion
+versions:
+- id: avant_la_loi_de_1965
+  statut: supposee
+  hypothese: >-
+    Avant juillet 1966, des publics plus étroits cotisaient déjà à l'assurance volontaire
+    vieillesse du régime général depuis l'étranger, sur les classes de l'assurance
+    volontaire (fiche assurance_volontaire_categories) : les anciens assurés sociaux qui
+    ont quitté le territoire métropolitain (décret n° 56-926 du 14 septembre 1956,
+    « régime transitoire, conditions à remplir, cotisations »), les salariés français de
+    Tunisie et du Maroc (loi n° 59-939 du 31 juillet 1959, qui insère un alinéa à
+    l'article L. 244), le cadre auxiliaire de l'enseignement français à l'étranger (loi
+    n° 60-793 du 2 août 1960), les salariés français résidant ou ayant résidé dans
+    certains États et territoires d'outre-mer (loi n° 61-1413 du 22 décembre 1961,
+    décret n° 63-356 du 6 avril 1963). Leurs conditions et leurs dates ne sont pas lues :
+    le JORF de l'index n'en porte que les titres et des résumés.
+  fiabilite: faible
+  textes:
+  - {id: JORFTEXT000000328346, article: "décret n° 56-926 du 14 septembre 1956 (assurance volontaire vieillesse d'anciens assurés sociaux qui ont quitté le territoire métropolitain)", publie_le: 1956-09-18,
+     citation: "résumé de l'index : « REGIME TRANSITOIRE CONDITIONS A REMPLIR COTISATIONS. »", lu_le: 2026-11-24}
+  - {id: JORFTEXT000000693648, article: "loi n° 59-939 du 31 juillet 1959 (salariés français de Tunisie et du Maroc)", publie_le: 1959-08-05,
+     citation: "résumé de l'index : « ART. 1 : INSERTION D'UN NOUVEL ALINEA A L'ART. 244 DU CODE DE LA SECURITE SOCIALE ART. 2 : AFFILIATION AU REGIME, DROITS DES VEUVES DES SALARIES »", lu_le: 2026-11-24}
+  - {id: LEGITEXT000006068203, article: "loi n° 60-793 du 2 août 1960 (cadre auxiliaire de l'enseignement français à l'étranger)", publie_le: 1960-08-04, lu_le: 2026-11-24}
+  - {id: LEGITEXT000006068210, article: "loi n° 61-1413 du 22 décembre 1961 (salariés français de certains États et des territoires d'outre-mer)", publie_le: 1961-12-23, lu_le: 2026-11-24}
+  bornes:
+    periode.debut: [null, 1966-07-01]
+  contenu:
+    droit: >-
+      pour ces publics seulement, l'assurance volontaire vieillesse du régime général,
+      ses salaires forfaitaires portés au compte comme aujourd'hui
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et la base de législation
+    de la Cnav : aucun trouvé (cherché : la base de la Cnav, qui ne cite ni ces lois ni
+    ces décrets)
+- id: loi_65_555
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006755707, article: "loi n° 65-555 du 10 juillet 1965, article 2", en_vigueur: 1965-07-11,
+     citation: "« Les travailleurs salariés ou assimilés visés au deuxième alinéa de l'article L. 244 du Code de la sécurité sociale qui adhèrent à l'assurance volontaire pourront, pour les périodes durant lesquelles ils ont exercé, depuis le 1er juillet 1930, une activité salariée hors du territoire français, acquérir des droits à l'assurance vieillesse moyennant le versement des cotisations afférentes à ces périodes. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006755708, article: "loi n° 65-555, article 3", en_vigueur: 1965-07-11,
+     citation: "« Un décret déterminera les modalités d'application du présent titre et précisera notamment les délais dans lesquels les intéressés devront demander leur affiliation, le mode de calcul des cotisations et les coefficients de revalorisation qui leur seront applicables. »",
+     lu_le: 2026-11-24}
+  - {id: JORFTEXT000000514617, article: "décret n° 66-303 du 13 mai 1966, pris pour l'application du titre Ier de la loi du 10 juillet 1965", publie_le: 1966-05-17, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006760719, article: "article 105-1 du décret n° 45-0179 (décret n° 66-303)", en_vigueur: 1966-05-17,
+     citation: "« Les dispositions du chapitre 1 du présent titre sont applicables, dans les conditions fixées ci-après, aux personnes de nationalité française exerçant ou ayant exercé une activité professionnelle salariée ou assimilée hors du territoire français. Ces dispositions sont également applicables aux veuves de salariés ou assimilés dont le conjoint aurait rempli les conditions fixées par le présent chapitre. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006760696, article: "article 105-4 du décret n° 45-0179 (décret n° 66-303)", en_vigueur: 1966-05-17,
+     citation: "« Les intéressés sont rangés dans la classe de cotisations correspondant à la rémunération afférente à leur dernière activité salariée à l'étranger. Les demandes prévues à l'article 105-3 doivent être présentées à la caisse nationale d'assurance vieillesse des travailleurs salariés. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006752546, article: "R. 742-30 CSS", en_vigueur: 1985-12-21,
+     citation: "« Les dispositions de la sous-section 2 de la présente section sont applicables, dans les conditions fixées ci-après, aux personnes de nationalité française exerçant ou ayant exercé une activité professionnelle salariée ou assimilée hors du territoire français. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000023416488, article: "R. 742-34 CSS", en_vigueur: 2011-01-01,
+     citation: "« Pour l'adhésion à l'assurance volontaire vieillesse, les intéressés sont rangés dans la classe de cotisations correspondant à la rémunération afférente à leur dernière activité salariée à l'étranger. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006753136, article: "R. 742-34 CSS", en_vigueur: 1985-12-21,
+     citation: "« Les intéressés sont rangés dans la classe de cotisations correspondant à la rémunération afférente à leur dernière activité salariée à l'étranger. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000037941993, article: "R. 742-6 CSS", en_vigueur: 2019-01-01,
+     citation: "« Elles sont exigibles à compter du premier jour du trimestre civil qui suit la demande d'affiliation à l'assurance sociale volontaire. Toutefois, les intéressés peuvent demander que l'affiliation prenne effet à compter du premier jour du trimestre civil au cours duquel la demande est présentée. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006752527, article: "R. 742-7 CSS", en_vigueur: 1985-12-21,
+     citation: "« En cas de radiation ou de résiliation, les périodes au cours desquelles les cotisations ont été acquittées, au titre de l'assurance vieillesse, entrent en ligne de compte pour l'ouverture du droit à pension et pour le calcul de ladite pension. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006752549, article: "R. 742-35 CSS", en_vigueur: 1985-12-21,
+     citation: "« Les droits des personnes qui demandent le bénéfice de l'article L. 742-2 sont liquidés suivant les règles en vigueur pour le régime général de l'assurance vieillesse. »",
+     lu_le: 2026-11-24}
+  nee_de: LEGIARTI000006755707
+  bornes:
+    periode.debut: [1966-07-01, null]          # le trimestre qui suit le décret n° 66-303 publié le 17 mai 1966
+    demande.adhesion: [null, 1974-05-28]
+  contenu:
+    droit: >-
+      le Français salarié ou assimilé hors du territoire français adhère à l'assurance
+      volontaire vieillesse du régime général (ancien article L. 244, deuxième alinéa,
+      qu'a complété la loi n° 65-555 ; L. 742-1, troisième alinéa, 1°, depuis 1985). Il
+      est rangé dans la catégorie de sa dernière rémunération à l'étranger, la 4e s'il a
+      moins de vingt-deux ans (fiche assurance_volontaire_categories). L'adhésion prend
+      effet au premier jour du trimestre civil qui suit la demande, ou de celui de la
+      demande s'il le demande ; les cotisations se paient par trimestre civil. Les
+      salaires forfaitaires des trimestres payés sont portés au compte, se cumulent aux
+      salaires d'assurance obligatoire et restent acquis après radiation ; la pension se
+      liquide aux règles du régime général. Les délais de la demande sont ceux des
+      décrets d'application, non lus avant 1974 (versions delais_de_1974 et suivantes)
+    parametres:
+      nationalite_francaise: requise
+      affiliation_maladie_prealable: null
+      risque: vieillesse
+      categorie: dernière rémunération salariée à l'étranger
+      premier_trimestre: 1966-07-01
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et la base de législation
+    de la Cnav : aucun trouvé (cherché : les exposés de la Cnav, qui ne donnent que le
+    barème)
+- id: delais_de_1974
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006760716, article: "article 105-3 du décret n° 45-0179, rédaction du décret n° 74-570 du 17 mai 1974 (l'index la date du 17 mai 1966, jour où l'article est né : les rédactions de 1966 et de 1970 n'y sont pas)", en_vigueur: 1966-05-17,
+     citation: "« Les demandes d'adhésion à l'assurance volontaire vieillesse formées en application de la loi du 10 juillet 1965 doivent être présentées : Avant le 1er juillet 1979 en ce qui concerne : 1 - Les salariés exerçant leur activité hors du terrain français à la date de publication au Journal officiel du décret n° 74-570 du 17 mai 1974 ; 2 - Les personnes mentionnées à l'article 2 de ladite loi. Dans un délai de deux ans à compter du premier jour de l'exercice de leur activité à l'étranger, en ce qui concerne les personnes dont l'activité hors de France a commencé postérieurement à la date de publication au Journal officiel du décret n° 74-570 du 17 mai 1974 et qui ne peuvent bénéficier des dispositions de l'article 102 (par. 3) du présent décret. Ce dernier délai ne pourra toutefois expirer avant le 30 juin 1979. Les délais fixés au présent article ne sont pas applicables aux salariés dont l'affiliation était obligatoire au régime de sécurité sociale applicable en Algérie pour la période antérieure au 1er juillet 1962. »",
+     lu_le: 2026-11-24}
+  - {id: JORFTEXT000000883424, article: "décret n° 74-570 du 17 mai 1974 fixant, en ce qui concerne les salariés, de nouvelles modalités d'application de la loi n° 65-555", publie_le: 1974-05-28, lu_le: 2026-11-24}
+  nee_de: JORFTEXT000000883424
+  bornes:
+    periode.debut: [1966-07-01, null]
+    demande.adhesion: [1974-05-28, 1980-12-03]   # la date de l'index JORF ; le texte dit « la date de publication »
+  contenu:
+    droit: >-
+      la version loi_65_555 ; la demande se présente avant le 1er juillet 1979 pour qui
+      travaillait hors de France à la publication du décret n° 74-570, dans les deux ans
+      du premier jour d'activité à l'étranger pour qui y est parti depuis, sans que ce délai
+      finisse avant le 30 juin 1979 ; aucun délai pour qui était affilié en Algérie avant
+      le 1er juillet 1962. L'ancien assuré qui part à l'étranger a l'assurance continuée
+      (article 102, § 3, du décret n° 45-0179 ; fiche assurance_volontaire_continuee)
+    parametres:
+      nationalite_francaise: requise
+      delai_de_la_demande: "avant le 1er juillet 1979, ou deux ans du premier jour à l'étranger"
+  exemples: aucun trouvé
+- id: delais_de_1980
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006760717, article: "article 105-3 du décret n° 45-0179, rédaction du décret n° 80-960 du 27 novembre 1980", en_vigueur: 1980-12-03,
+     citation: "« Les demandes d'adhésion à l'assurance volontaire vieillesse formées en application de la loi n° 65-555 du 10 juillet 1965 doivent être présentées : Avant le 1er juillet 1982 en ce qui concerne : 1° Les salariés exerçant leur activité hors du territoire français à la date de publication au Journal officiel du décret n° 80-960 du 27 novembre 1980 ; 2° Les personnes mentionnées à l'article 2 de ladite loi. Dans un délai de deux ans à compter du premier jour de l'exercice de leur activité à l'étranger, en ce qui concerne les personnes dont l'activité hors de France a commencé postérieurement à la date de publication au Journal officiel du décret n° 80-960 du 27 novembre 1980 et qui ne peuvent bénéficier des dispositions de l'article 102 (par. 3) du présent décret. Ce dernier délai ne pourra toutefois expirer avant le 30 juin 1982. »",
+     lu_le: 2026-11-24}
+  - {id: JORFTEXT000000307415, article: "décret n° 80-960 du 27 novembre 1980", publie_le: 1980-12-03, lu_le: 2026-11-24}
+  nee_de: JORFTEXT000000307415
+  bornes:
+    periode.debut: [1966-07-01, null]
+    demande.adhesion: [1980-12-03, 1982-12-04]
+  contenu:
+    droit: >-
+      la version delais_de_1974, les délais rouverts : avant le 1er juillet 1982, ou dans
+      les deux ans du premier jour d'activité à l'étranger sans finir avant le 30 juin 1982
+    parametres:
+      nationalite_francaise: requise
+      delai_de_la_demande: "avant le 1er juillet 1982, ou deux ans du premier jour à l'étranger"
+  exemples: aucun trouvé
+- id: delais_de_1982
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006753132, article: "R. 742-32 CSS", en_vigueur: 1985-12-21,
+     citation: "« Les demandes d'adhésion à l'assurance volontaire vieillesse formées en application du troisième alinéa de l'article L. 742-1, doivent être présentées : 1°) avant le 1er juillet 1985 en ce qui concerne : a. les salariés exerçant leur activité hors du territoire français à la date du 4 décembre 1982 ; b. les personnes mentionnées à l'article L. 742-2 ; 2°) dans un délai de deux ans à compter du premier jour de l'exercice de leur activité à l'étranger, en ce qui concerne les personnes dont l'activité hors de France a commencé postérieurement au 4 décembre 1982 et qui ne peuvent bénéficier des dispositions du deuxième alinéa de l'article R. 742-5. Ce dernier délai ne pourra toutefois expirer avant le 30 juin 1985. Les délais fixés au présent article ne sont pas applicables aux salariés dont l'affiliation était obligatoire au régime de sécurité sociale applicable en Algérie pour la période antérieure au 1er juillet 1962. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006760718, article: "article 105-3 du décret n° 45-0179, rédaction du décret n° 82-1030", en_vigueur: 1982-12-05,
+     citation: "« Avant le 1er juillet 1985 en ce qui concerne : 1° Les salariés exerçant leur activité hors du territoire français à la date de publication au Journal officiel du décret n° 82-1030 du 3 décembre 1982. 2° Les personnes mentionnées à l'article 2 de ladite loi. Dans un délai de deux ans à compter du premier jour de l'exercice de leur activité à l'étranger […] Ce dernier délai ne pourra toutefois expirer avant le 30 juin 1985. »",
+     lu_le: 2026-11-24}
+  - {id: JORFTEXT000000699762, article: "décret n° 82-1030 du 3 décembre 1982 relatif aux délais de recevabilité des demandes d'adhésion à l'assurance volontaire vieillesse (modifie les articles 105-3 et 105-8 du décret n° 45-0179)", publie_le: 1982-12-05, lu_le: 2026-11-24}
+  nee_de: JORFTEXT000000699762
+  bornes:
+    periode.debut: [1966-07-01, null]
+    demande.adhesion: [1982-12-04, 1988-05-10]
+  contenu:
+    droit: >-
+      la version loi_65_555 ; la demande se présente avant le 1er juillet 1985 pour qui
+      travaillait hors de France le 4 décembre 1982, dans les deux ans du premier jour
+      d'activité à l'étranger pour qui y est parti depuis, sans que ce délai finisse avant
+      le 30 juin 1985 ; aucun délai pour qui était affilié en Algérie avant le 1er juillet
+      1962. La Caisse des Français de l'étranger, créée par la loi n° 84-604 du 13 juillet
+      1984, reçoit les adhésions depuis le 1er janvier 1985
+    parametres:
+      nationalite_francaise: requise
+      delai_de_la_demande: "avant le 1er juillet 1985, ou deux ans du premier jour à l'étranger"
+  exemples: aucun trouvé
+- id: delais_de_1988
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006753133, article: "R. 742-32 CSS", en_vigueur: 1988-05-10,
+     citation: "« Les demandes d'adhésion à l'assurance volontaire vieillesse formées en application du 1° du troisième alinéa de l'article L. 742-1 doivent être présentées : 1° Avant le 1er janvier 2003 en ce qui concerne : a) les salariés exerçant leur activité hors du territoire français ; b) les personnes mentionnées à l'article L. 742-2 ; 2° Dans un délai de deux ans à compter du premier jour de l'exercice de leur activité à l'étranger pour les personnes qui commencent à y exercer leur activité. Ce dernier délai ne pourra toutefois expirer avant le 1er janvier 2003. »",
+     lu_le: 2026-11-24}
+  - {id: JORFTEXT000000313156, article: "décret n° 88-711 du 9 mai 1988 (rachat de cotisations d'assurance vieillesse du régime général), JO du 10 mai 1988 : la date concorde, l'article modifié n'est pas lu", publie_le: 1988-05-10, lu_le: 2026-11-24}
+  nee_de: LEGIARTI000006753133
+  bornes:
+    periode.debut: [1966-07-01, null]
+    demande.adhesion: [1988-05-10, 2011-01-01]
+  contenu:
+    droit: >-
+      la version delais_de_1982, les délais rouverts : avant le 1er janvier 2003, ou dans
+      les deux ans du premier jour d'activité à l'étranger sans finir avant cette date
+    parametres:
+      nationalite_francaise: requise
+      delai_de_la_demande: "avant le 1er janvier 2003, ou deux ans du premier jour à l'étranger"
+  exemples: aucun trouvé
+- id: loi_2009_1646
+  statut: lue
+  textes:
+  - {id: LEGIARTI000021539138, article: "L. 742-1 CSS", en_vigueur: 2011-01-01,
+     citation: "« 1° Les personnes salariées ou assimilées travaillant hors du territoire français et ayant été à la charge, à quelque titre que ce soit, d'un régime obligatoire français d'assurance maladie pendant une durée déterminée par décret » ; « applicables aux demandes d'adhésion et de rachat déposées à compter d'une date fixée par décret et au plus tard au 1er janvier 2011 » (loi n° 2009-1646, article 72)",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000023416503, article: "R. 742-30 CSS", en_vigueur: 2011-01-01,
+     citation: "« Décret n° 2010-1776 du 31 décembre 2010 article 6 : Ces dispositions sont applicables aux demandes d'adhésion et de rachat déposées à compter du 1er janvier 2011. Les dispositions de la sous-section 2 de la présente section sont applicables […] aux personnes exerçant ou ayant exercé une activité professionnelle salariée ou assimilée hors du territoire français et ayant été à la charge, à quelque titre que ce soit, d'un régime obligatoire français d'assurance maladie pendant une durée de cinq ans. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000023416498, article: "R. 742-32 CSS", en_vigueur: 2011-01-01,
+     citation: "« Les demandes d'adhésion à l'assurance volontaire vieillesse formées en application du 1° de l'article L. 742-1 doivent être présentées dans un délai de dix ans à compter du premier jour de l'exercice de leur activité à l'étranger. »",
+     lu_le: 2026-11-24}
+  nee_de: LEGIARTI000021539138
+  bornes:
+    periode.debut: [1966-07-01, null]
+    demande.adhesion: [2011-01-01, 2019-07-01]
+  contenu:
+    droit: >-
+      la version loi_65_555, sans condition de nationalité ; le demandeur a été à la
+      charge d'un régime obligatoire français d'assurance maladie pendant cinq ans, et
+      demande dans les dix ans du premier jour de son activité à l'étranger
+    parametres:
+      nationalite_francaise: null
+      affiliation_maladie_prealable_annees: 5
+      delai_de_la_demande_annees: 10
+      delai_compte_depuis: premier jour d'activité à l'étranger
+  exemples: aucun trouvé
+- id: decret_2019_603
+  statut: lue
+  textes:
+  - {id: JORFARTI000038636849, article: "décret n° 2019-603 du 18 juin 2019 relatif à la réforme de la Caisse des Français de l'étranger, article 1er", publie_le: 2019-06-19,
+     citation: "« L'article R. 742-32 du code de la sécurité sociale est ainsi modifié : 1° Le premier alinéa est supprimé ; 2° Au second alinéa, devenu le premier, après les mots : « leur demande », sont insérés les mots : « d'adhésion à l'assurance volontaire vieillesse ». »",
+     lu_le: 2026-11-24}
+  - {id: JORFARTI000038649082, article: "décret n° 2019-603, article 7, I", publie_le: 2019-06-19,
+     citation: "« Le présent décret entre en vigueur le premier jour du trimestre civil qui suit sa publication. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000038673022, article: "R. 742-32 CSS", en_vigueur: 2019-07-01,
+     citation: "« Les personnes mentionnées à l'article L. 742-2 doivent présenter leur demande d'adhésion à l'assurance volontaire vieillesse dans un délai de dix ans à compter du dernier jour de l'exercice de leur activité à l'étranger, ou de celle de leur conjoint décédé. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000047453412, article: "L. 742-1 CSS", en_vigueur: 2023-09-01,
+     citation: "« 1° Les personnes salariées ou assimilées travaillant hors du territoire français et ayant été à la charge, à quelque titre que ce soit, d'un régime obligatoire français d'assurance maladie pendant une durée déterminée par décret »",
+     lu_le: 2026-11-24}
+  nee_de: JORFARTI000038636849
+  bornes:
+    periode.debut: [1966-07-01, null]
+    demande.adhesion: [2019-07-01, null]
+  contenu:
+    droit: >-
+      la version loi_2009_1646, sans délai de demande pour le salarié qui travaille hors
+      de France ; le délai de dix ans ne reste qu'à qui veut racheter (fiche
+      rachat_des_periodes_salariees_hors_de_france), compté depuis le dernier jour à l'étranger
+    parametres:
+      nationalite_francaise: null
+      affiliation_maladie_prealable_annees: 5
+      delai_de_la_demande_annees: null
+  exemples: aucun trouvé
+approximations:
+- version: loi_65_555
+  ecart: >-
+    le modèle ne lit ni la date de la demande, ni la nationalité, ni l'affiliation
+    maladie préalable : toute assurance volontaire déclarée sur une période salariée hors
+    de France est reçue, depuis juillet 1966
+  effet: nul pour qui a cotisé ; la saisie suppose la cotisation payée
+- version: avant_la_loi_de_1965
+  ecart: >-
+    la saisie refuse toute assurance volontaire avant juillet 1966
+    (DEBUT_DE_L_ASSURANCE_VOLONTAIRE, saisie.js), y compris pour les publics que les
+    textes de 1956 à 1961 y admettaient
+  effet: >-
+    un salarié français de Tunisie dans la plus haute classe en 1962 : 9 600 F (1 463,51
+    €) au compte selon la version supposée, rien selon le modèle ; voir le LISEZ-MOI,
+    écart E3
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-11-30
+  lectures_divergentes:
+  - >-
+    L'exposé de la Cnav « Assurance volontaire » (modifié le 20 juillet 2026) écrit encore
+    que « la personne qui exerce une activité salariée hors de France doit faire sa demande
+    dans les 10 ans à partir du 1er jour d'exercice de l'activité à l'étranger », en citant
+    R. 742-32 : le décret n° 2019-603 a supprimé ce délai le 1er juillet 2019. Sans effet
+    sur le modèle, qui ne lit pas la date de la demande.
+  a_relire:
+  - >-
+    Les délais de demande d'avant 1974 : les rédactions de 1966 et de 1970 de l'article
+    105-3 du décret n° 45-0179 (décrets n° 66-303 et n° 70-1167), que l'index LEGI ne garde
+    pas et dont l'index JORF n'a que les titres.
+  - La circulaire ministérielle 93/62 du 13 juillet 1993, § III (superposition).
+  - >-
+    La superposition à une période que la coordination fait compter (règlements européens,
+    conventions) : « le cumul de périodes d'assurance obligatoire et d'assurance volontaire
+    répond à des règles de superposition » (exposé de la Cnav, circulaire ministérielle
+    93/62 du 13 juillet 1993, § III, non lue). Une relation à écrire avec la fiche
+    totalisation_des_periodes_etrangeres.
+  - >-
+    Les indemnités journalières versées par la CFE à un assuré volontaire : depuis 2014,
+    la CFE cotise à sa place, et ses trimestres sont cotisés, non assimilés (exposé de la
+    Cnav, circulaire Cnav 2015/20 du 10 avril 2015). La saisie n'a pas d'arrêt de travail
+    hors de France.
+  - >-
+    Le volontaire de solidarité internationale, affilié par son association sans demande
+    ni délai, a sa fiche : assurance_volontaire_volontaires_de_solidarite_internationale.
+historique:
+- >-
+  2026-11-24 — proposée par le chantier du régime « Caisse des Français de l'étranger et
+  assurance volontaire vieillesse » ; l'étape 10 de l'action 177 avait porté la version
+  loi_65_555 sans fiche.
+- >-
+  2026-12-02 — posée au dépôt, sans code : le modèle ne porte pas encore cette règle.

@@ -91,20 +91,30 @@ export function finDeLaQuatriemeCategorie(naissance, bareme) {
  * Le salaire forfaitaire que l'assurance volontaire porte au compte de
  * l'année `annee`, pour la période [ouverture, cloture) en `categorie` : le
  * plafond de l'année, pour chaque mois couvert, à la part de sa catégorie, la
- * 4e jusqu'au trimestre des vingt-deux ans. La période se compte en
- * trimestres civils entiers, que la chronologie a déjà arrondis.
+ * 4e jusqu'au trimestre des vingt-deux ans pour une période ouverte depuis
+ * 1969 (l'arrêté du 9 décembre 1968 vise l'âge « à la date de la demande », à
+ * compter de 1969 ; avant, aucune règle d'âge : fiche
+ * `assurance_volontaire_categories`), le salaire de chaque
+ * trimestre arrondi à l'euro depuis 2014, comme le barème de la Cnav. La
+ * période se compte en trimestres civils entiers, que la chronologie a déjà
+ * arrondis.
  */
 export function forfaitDeLAssuranceVolontaire(macro, categorie, annee, ouverture, cloture,
   naissance) {
   const bareme = baremeDeLAssuranceVolontaire(macro.paquet);
   const parts = bareme.parts_du_plafond;
+  const plafond = macro.plafond_securite_sociale.valeur(annee);
+  const trimestriel = annee >= bareme.arrondi_trimestriel_a_l_euro_depuis
+    ? (part) => Math.round(plafond * part / 4) : (part) => plafond * part / 4;
+  if (ouverture.annee < bareme.age_de_la_4e_categorie_depuis) {
+    return trimestriel(parts[categorie]) * moisTravailles(annee, ouverture, cloture) / 3;
+  }
   const bascule = finDeLaQuatriemeCategorie(naissance, bareme);
   const jeune = moisTravailles(annee, ouverture,
     bascule.rang < cloture.rang ? bascule : cloture);
   const adulte = moisTravailles(annee,
     bascule.rang > ouverture.rang ? bascule : ouverture, cloture);
-  return macro.plafond_securite_sociale.valeur(annee) * (
-    parts[4] * jeune + parts[categorie] * adulte) / MOIS_PAR_AN;
+  return (trimestriel(parts[4]) * jeune + trimestriel(parts[categorie]) * adulte) / 3;
 }
 
 /** L'affiliation obligatoire du 1er juillet 2007 (loi n° 2005-882, art. 15, XIV). */

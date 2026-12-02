@@ -171,6 +171,7 @@ constantes:
   "moteur/js/saisie.js : DEFAUTS": {classe: hors, raison: saisie}
   "moteur/js/saisie.js : NAISSANCE_MAXIMALE": {classe: hors, raison: saisie}
   "moteur/js/saisie.js : NAISSANCE_MINIMALE": {classe: hors, raison: saisie}
+  "moteur/js/saisie.js : QUATRIEME_DES_SEULS_JEUNES": {classe: hors, raison: saisie}
   "moteur/js/scenario-actuel.js : DROITS_CONTREFACTUELS": {classe: droit, fiches: [fin_de_la_suspension_2028]}
   "moteur/js/scenario-actuel.js : PARENTS_MEILLEURES_ANNEES_DEPUIS": {classe: droit, fiches: [sam_parents_24_23]}
 

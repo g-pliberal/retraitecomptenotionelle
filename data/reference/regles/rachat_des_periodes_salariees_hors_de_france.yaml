@@ -1,0 +1,279 @@
+schema_version: 1
+id: rachat_des_periodes_salariees_hors_de_france
+intitule: >-
+  Le salarié qui a travaillé hors de France depuis le 1er juillet 1930 (L. 742-2) peut
+  racheter ces périodes au régime général en adhérant à l'assurance volontaire.
+  Jusqu'aux demandes de 2010, le rachat portait au compte les salaires forfaitaires de
+  sa catégorie, comme l'assurance volontaire ; depuis les demandes de 2011, il se paie
+  au barème du versement pour la retraite (L. 351-14-1) et donne des trimestres, pour
+  le taux seul ou pour le taux et la durée, sans salaire.
+domaine: duree
+regimes: [regime_general]
+etape: compter_les_durees
+face: droit
+etat: pas_encore_modelisee
+effet: Non saisissable dans le simulateur, comme tous les rachats (fiche rachats_et_versements).
+lit:
+- les périodes de travail salarié hors de France, leurs dates
+- >-
+  la date de la demande de rachat (demande.rachat), sa catégorie avant 2011,
+  son option et le nombre de trimestres rachetés depuis
+ecrit:
+- >-
+  avant 2011 : les salaires forfaitaires de la catégorie, année par année, portés au
+  compte du régime général
+- >-
+  depuis 2011 : des trimestres d'assurance, au taux seul ou au taux et à la durée, les
+  seconds cotisés
+dates_qui_decident:
+- demande.rachat
+versions:
+- id: sans_droit_avant_1966
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006755707, article: "loi n° 65-555 du 10 juillet 1965, article 2", en_vigueur: 1965-07-11}
+  bornes:
+    demande.rachat: [null, 1966-05-17]
+  contenu:
+    droit: aucun
+    raison: >-
+      le rachat des périodes salariées hors de France naît de l'article 2 de la loi n°
+      65-555 ; le décret n° 66-303 et l'arrêté du 13 mai 1966, publiés le 17 mai 1966,
+      l'ouvrent aux demandes
+  exemples: aucun trouvé
+- id: salaries_loi_65_555
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006755707, article: "loi n° 65-555 du 10 juillet 1965, article 2", en_vigueur: 1965-07-11,
+     citation: "« Les travailleurs salariés ou assimilés visés au deuxième alinéa de l'article L. 244 du Code de la sécurité sociale qui adhèrent à l'assurance volontaire pourront, pour les périodes durant lesquelles ils ont exercé, depuis le 1er juillet 1930, une activité salariée hors du territoire français, acquérir des droits à l'assurance vieillesse moyennant le versement des cotisations afférentes à ces périodes. La même faculté est offerte, dans les mêmes conditions, aux personnes de nationalité française qui ont exercé leur activité hors du territoire français et au conjoint survivant des salariés qui auraient pu bénéficier du présent article. »",
+     lu_le: 2026-11-24}
+  - reference: >-
+      arrêté interministériel du 13 mai 1966 relatif à la fixation des salaires
+      forfaitaires constituant l'assiette des cotisations dues par les personnes
+      sollicitant leur adhésion à l'assurance volontaire vieillesse pour les périodes
+      pendant lesquelles elles ont exercé une activité salariée à l'étranger, article 1er
+      et tableau annexé (copie de la Cnav, AT_13051966 ; titre seul à l'index)
+    id: JORFTEXT000000291349
+    publie_le: 1966-05-17
+    citation: >-
+      « Les salaires annuels forfaitaires constituant pour chacune des années 1930 à 1965
+      incluse l'assiette des cotisations rétroactives à verser dans le cadre de l'article
+      2 de la loi du 10 juillet 1965 sont égaux, compte tenu de la classe dans laquelle
+      les intéressés sont rangés, aux chiffres figurant dans le tableau ci-annexé. »
+    lu_le: 2026-11-24
+  - reference: >-
+      arrêté interministériel du 11 décembre 1970, articles 1er et 2 et tableau annexé
+      (copie de la Cnav, AT_11121970 ; titre seul à l'index)
+    id: LEGITEXT000006073445
+    publie_le: 1970-12-16
+    citation: >-
+      « Les salaires annuels forfaitaires constituant pour chacune des années 1930 à 1970
+      incluse l'assiette des cotisations rétroactives […] sont égaux, compte tenu de la
+      classe dans laquelle les intéressés sont rangés, aux chiffres figurant dans le
+      tableau ci-annexé. Les cotisations correspondant aux salaires visés à l'alinéa
+      précédent sont majorées compte tenu des coefficients de revalorisation en vigueur à
+      la date de la demande de rachat. » — « Pour les périodes postérieures au 31
+      décembre 1970, les salaires annuels forfaitaires sont égaux à ceux qui sont fixés
+      par les arrêtés interministériels pris en application de l'article 101 (§ 1er) du
+      décret n° 45-0179 du 29 décembre 1945 modifié. »
+    lu_le: 2026-11-24
+  - {id: LEGIARTI000006753134, article: "R. 742-33 CSS", en_vigueur: 1985-12-21,
+     citation: "« La demande de rachat au titre de l'assurance volontaire, en application de l'article L. 742-2, doit porter sur la totalité des périodes d'activité antérieures à la date de cette demande. Toutefois, la demande de rachat peut être limitée à une partie de ces périodes lorsque l'application de la règle fixée à l'alinéa précédent aurait pour effet, compte tenu des périodes d'assurance retenues par ailleurs, de porter au-delà de 80 trimestres la durée d'assurance susceptible d'être prise en compte à la date de cette demande. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006753143, article: "R. 742-39 CSS", en_vigueur: 1985-12-21, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006753142, article: "R. 742-38 CSS", en_vigueur: 1988-05-10,
+     citation: "« La demande de rachat ne peut concerner des périodes d'activité postérieures à la date d'entrée en jouissance d'une prestation de vieillesse. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006752550, article: "R. 742-36 CSS", en_vigueur: 1985-12-21,
+     citation: "« Les périodes assimilées à des périodes d'activité salariée pour l'application de l'article L. 742-2 sont ; 1°) les périodes postérieures au 30 juin 1930, pendant lesquelles les travailleurs ont été contraints de suspendre leur activité salariée à la suite de leur appel sous les drapeaux […] »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006752548, article: "R. 742-31 CSS", en_vigueur: 1985-12-21,
+     citation: "« Ne peuvent donner lieu à rachat les périodes prises en compte antérieurement à l'accession à l'indépendance des Etats qui étaient placés sous la souveraineté, le protectorat ou la tutelle de la France soit au titre de la loi n° 64-1330 du 26 décembre 1964 […] soit d'un régime obligatoire de vieillesse ayant fonctionné dans l'un desdits Etats et qui font l'objet d'une garantie de l'Etat français. »",
+     lu_le: 2026-11-24}
+  - reference: "Cnav, exposé « Montant du rachat » (rachat_activite_hors_france_montant_ex), § Anciennes dispositions"
+    citation: >-
+      « Les salaires forfaitaires à reporter au relevé de carrière étaient fixés pour
+      chaque catégorie. Les cotisations de rachat étaient calculées sur la base de
+      salaires forfaitaires correspondant à la catégorie du demandeur. »
+    lu_le: 2026-11-24
+  nee_de: LEGIARTI000006755707
+  bornes:
+    demande.rachat: [1966-05-17, 1992-01-01]   # 17 mai 1966 : décret n° 66-303 et arrêté du 13 mai 1966 publiés ; 1992 : R. 742-39, alinéa du 1er janvier 1992
+  contenu:
+    droit: >-
+      le salarié qui adhère à l'assurance volontaire (fiche
+      assurance_volontaire_salaries_hors_de_france), le Français qui a travaillé hors de
+      France, et le conjoint survivant, rachètent les périodes de salariat à l'étranger
+      depuis le 1er juillet 1930, ainsi que le service militaire, la guerre et les troubles
+      qui les ont suspendues (R. 742-36), hors celles que garantit la loi n° 64-1330 ou un
+      régime d'outre-mer garanti par l'État (R. 742-31). La demande porte sur toutes les
+      périodes antérieures, sauf à dépasser 80 trimestres (R. 742-33 ; circulaire
+      ministérielle 95/SS du 31 décembre 1992 : les trimestres validés gratuitement par
+      suite du rachat n'y comptent pas), par trimestres civils entiers. Le demandeur est
+      rangé dans la catégorie de sa dernière rémunération à l'étranger (R. 742-34) ; pour
+      chaque année rachetée, le salaire forfaitaire annuel de sa catégorie est porté à son
+      compte : celui des tableaux annexés aux arrêtés du 13 mai 1966 (années 1930 à 1965)
+      et du 11 décembre 1970 (1930 à 1970), puis, depuis 1971, celui de l'assurance
+      volontaire (fiche assurance_volontaire_categories). La cotisation applique à ce
+      salaire, revalorisé à la date de la demande, 9 % avant le 1er octobre 1967 et le taux
+      de chaque période ensuite ; elle s'échelonne sur quatre ans au plus, et la pension
+      attend qu'elle soit payée
+    table:
+      fichier: legislation/rachat_salaires_forfaitaires_1930_1970.csv   # à poser : tables/ de ce dossier
+      lignes: {}
+      cle: annee
+      valeur: plafond
+    parametres:
+      premiere_periode: 1930-07-01
+      limite_de_la_totalite_trimestres: 80
+      categories_du_tableau_de_1966: "1re classe = le quart du plafond ; 4e classe = le plafond"
+      parts_du_plafond_de_la_table: {quart: 0.25, moitie: 0.50, trois_quarts: 0.75, plafond: 1.00}   # colonnes de la table, exactes de 1930 à 1970
+      categories_du_tableau_de_1970: "1re catégorie = le plafond ; 4e = le quart, aux moins de vingt-deux ans à la date de la demande"
+      taux_avant_1967_10_01: 0.09
+      echelonnement_annees_au_plus: 4
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et la base de législation
+    de la Cnav : aucun exemple chiffré d'une demande trouvé (cherché : les exposés de la
+    Cnav, qui décrivent la règle au passé, et les circulaires citées). Le tableau de
+    1970 se recoupe au plafond : 1re catégorie 6 840 F en 1960, 18 000 F en 1970, soit
+    le plafond annuel de ces années.
+- id: salaries_cotisation_de_1992
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006753145, article: "R. 742-39 CSS", en_vigueur: 1992-05-23,
+     citation: "« A compter du 1er janvier 1992, le montant des cotisations dues par les intéressés est calculé en appliquant aux salaires forfaitaires déterminés et majorés comme il est dit aux premier et deuxième alinéas le taux en vigueur à la date de la demande de rachat. Ces cotisations sont minorées ou majorées selon des coefficients tenant compte de l'âge de l'intéressé à la date de la demande de rachat, fixés par arrêté du ministre chargé de la sécurité sociale […] »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006753135, article: "R. 742-33 CSS", en_vigueur: 1988-05-10,
+     citation: "« Dans ce cas, le rachat ne peut être demandé que dans l'ordre chronologique de la ou des périodes. »",
+     lu_le: 2026-11-24}
+  - reference: "Cnav, exposé « Montant du rachat », § Anciennes dispositions (coefficients de l'arrêté du 27 décembre 1991)"
+    citation: "de 0,980 avant 30 ans à 1,186 à 65 ans et plus, 1,000 de 40 à 45 ans"
+    lu_le: 2026-11-24
+  nee_de: LEGIARTI000006753145
+  bornes:
+    demande.rachat: [1992-01-01, 2011-01-01]
+  contenu:
+    droit: >-
+      la version salaries_loi_65_555, la cotisation calculée au taux en vigueur à la date
+      de la demande, et minorée ou majorée selon l'âge du demandeur ; le salaire porté au
+      compte ne change pas
+    parametres:
+      coefficients_d_age: "arrêté du 27 décembre 1991, que l'exposé de la Cnav reproduit"
+  exemples: aucun trouvé
+- id: salaries_loi_2009_1646
+  statut: lue
+  textes:
+  - {id: LEGIARTI000021539134, article: "L. 742-2 CSS", en_vigueur: 2011-01-01,
+     citation: "« LOI n° 2009-1646 du 24 décembre 2009 art 72 : les présentes dispositions sont applicables aux demandes d'adhésion et de rachat déposées à compter d'une date fixée par décret et au plus tard au 1er janvier 2011. […] Les cotisations sont égales à celles dues en application de l'article L. 351-14-1. La même faculté est offerte, dans les mêmes conditions, aux personnes ayant été à la charge, à quelque titre que ce soit, d'un régime obligatoire français d'assurance maladie pendant une durée déterminée par décret, qui ont exercé leur activité hors du territoire français et au conjoint survivant des salariés qui auraient pu bénéficier du présent article. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000023416503, article: "R. 742-30 CSS", en_vigueur: 2011-01-01,
+     citation: "« […] ayant été à la charge, à quelque titre que ce soit, d'un régime obligatoire français d'assurance maladie pendant une durée de cinq ans. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000038673022, article: "R. 742-32 CSS", en_vigueur: 2019-07-01,
+     citation: "« Les personnes mentionnées à l'article L. 742-2 doivent présenter leur demande d'adhésion à l'assurance volontaire vieillesse dans un délai de dix ans à compter du dernier jour de l'exercice de leur activité à l'étranger, ou de celle de leur conjoint décédé. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000023416482, article: "R. 742-39 CSS", en_vigueur: 2011-01-01,
+     citation: "« Le montant des cotisations dues au titre du rachat est égal à celui des cotisations prévues au premier alinéa de l'article L. 351-14-1. Pour les assurés âgés de soixante-sept ans ou plus à la date de présentation de leur demande de rachat, le montant des cotisations est égal au montant des cotisations prévues par le premier alinéa de l'article L. 351-14-1 pour les assurés âgés de soixante-deux ans, diminué de 2,5 % par année révolue au-delà de cet âge. Le tarif applicable est déterminé en fonction de la rémunération afférente aux douze derniers mois d'activité salariée à l'étranger. […] La mise en paiement des pensions liquidées en faveur des intéressés est ajournée jusqu'au moment où le versement des cotisations dont il s'agit est terminé. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000023416492, article: "R. 742-37 CSS", en_vigueur: 2011-01-01,
+     citation: "« Les assurés peuvent obtenir la liquidation de leurs droits à l'assurance vieillesse à compter, au plus tôt, du premier jour du mois suivant la date de dépôt de leur demande de rachat, sous réserve que leur demande de prestation de vieillesse ait été formulée dans les six mois suivant la date à laquelle leur aura été notifiée la décision faisant droit à leur demande de rachat. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000023416577, article: "R. 351-29 CSS", en_vigueur: 2011-01-01,
+     citation: "« Ne sont pas prises en compte pour la détermination du salaire annuel moyen défini au présent article les années comprenant une période au titre de laquelle un versement de cotisations a été effectué en application de l'article L. 351-14-1 ou en application, en ce qui concerne des demandes de rachat déposées à compter du 1er janvier 2011, des articles L. 351-14 ou L. 742-2. »",
+     lu_le: 2026-11-24}
+  - reference: "Cnav, exposé « Calcul de la période rachetable » (rachat_activite_hors_france_calcul_periode_rachetable_ex), § Décompte des trimestres et § Incidence sur la retraite"
+    citation: >-
+      « Les trimestres de rachat se décomptent de date à date, par périodes de 90 jours
+      successifs. […] Les trimestres sont validés dans l'année civile où finit chaque
+      période de 90 jours. […] La prise en compte du rachat ne peut pas conduire à retenir
+      plus de 4 trimestres par année civile. » — « Si le rachat est effectué au titre du
+      taux et de la durée d'assurance, les trimestres de rachat sont des trimestres de
+      cotisations à la charge de l'assuré. Ils sont retenus en tant que trimestres
+      cotisés. »
+    lu_le: 2026-11-24
+  nee_de: LEGIARTI000021539134
+  bornes:
+    demande.rachat: [2011-01-01, null]
+  contenu:
+    droit: >-
+      le salarié qui a travaillé hors de France depuis le 1er juillet 1930, et le conjoint
+      survivant, rachètent, sans condition de nationalité, s'ils ont été à la charge d'un
+      régime obligatoire français d'assurance maladie pendant cinq ans (le bénéficiaire de
+      la validation gratuite de l'Algérie en est dispensé, circulaire Cnav 2012/80, §
+      3222) et demandent dans les dix ans du dernier jour d'activité à l'étranger. Il
+      choisit ses périodes, les plus anciennes d'abord dans chaque pays, dans la limite de
+      la durée qui donne le taux plein ou une retraite complète s'il le veut. Le trimestre
+      se compte par 90 jours de date à date, dans l'année où il finit, quatre au plus par
+      année civile. Le rachat vaut, au choix, pour le taux seul, ou pour le taux et la
+      durée d'assurance ; dans le second cas, ses trimestres sont cotisés, et comptent pour
+      la carrière longue et le début d'activité. La cotisation est celle du versement pour
+      la retraite (L. 351-14-1, fiche rachats_et_versements), selon l'âge, l'option et la
+      rémunération des douze derniers mois à l'étranger ; à soixante-sept ans ou plus,
+      celle de soixante-deux ans diminuée de 2,5 % par année révolue. Aucun salaire n'est
+      porté au compte, et l'année qui comprend une période rachetée sort du salaire annuel
+      moyen (R. 351-29)
+    parametres:
+      affiliation_maladie_prealable_annees: 5
+      delai_de_la_demande_annees: 10
+      delai_compte_depuis: dernier jour d'activité à l'étranger
+      jours_par_trimestre: 90
+      trimestres_par_annee_au_plus: 4
+      options: [taux, taux_et_duree]
+      salaire_porte: null
+      annees_dans_le_salaire_annuel_moyen: false
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et la base de législation
+    de la Cnav : aucun exemple chiffré d'une demande trouvé ; le barème du versement
+    pour la retraite, que la fiche rachats_et_versements cite (circulaire Cnav 2026-04),
+    en donne le prix.
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-11-30
+  lectures_divergentes: []
+  a_relire:
+  - L'arrêté du 27 décembre 1991 (coefficients d'âge), titre seul à l'index.
+  - >-
+    La circulaire Cnav 2012/80 du 14 décembre 2012, que les exposés citent pour la
+    période rachetable, la limite et l'option.
+  - >-
+    Le rachat n'est pas saisissable (fiche rachats_et_versements, pas encore modélisée) :
+    ni ses salaires forfaitaires d'avant 2011, ni ses trimestres depuis. Voir le LISEZ-MOI,
+    écart E9.
+  - >-
+    Le remboursement du rachat : « Les assurés nés à compter du 01/09/1961, dont aucune
+    retraite de base ou complémentaire obligatoire française n'était attribuée, pouvai[en]t
+    demander le remboursement de leur rachat », payé avant le 15 avril 2023, sur demande
+    déposée du 14 avril 2023 au 14 avril 2025 (exposé de la Cnav « Rachat de cotisations -
+    Activité hors de France », circulaire Cnav 2024/25 du 1er août 2024, § 5.2 ; loi n°
+    2023-270, non lue). Un rachat remboursé ne compte plus ; la saisie ne le dirait pas.
+  - >-
+    Le rachat des fonctionnaires et militaires partis sans droit à pension, pour leurs
+    services à l'étranger avant le 1er janvier 1989, ouvert jusqu'au décret du 27 avril 2012
+    (même exposé, circulaires Cnav 46/73 et 48/90) : texte non lu.
+textes_sans_effet:
+- id: LEGIARTI000053335651
+  article: "R. 351-29 CSS"
+  en_vigueur: 2026-01-01
+  lu_le: 2026-11-24
+  motif: >-
+    les années ôtées du salaire annuel moyen comprennent toujours celles d'un rachat de L.
+    742-2 demandé depuis 2011, comme dans la rédaction de 2011 que cite la version
+    salaries_loi_2009_1646 : « Ne sont pas prises en compte pour la détermination du
+    salaire annuel moyen défini au présent article : 1° Les années comprenant une période
+    au titre de laquelle un versement de cotisations a été effectué en application de
+    l'article L. 351-14-1 ou en application, en ce qui concerne des demandes de rachat
+    présentées à compter du 1 er janvier 2011, des articles L. 351-14, L. 742-2 et R.
+    382-138 et de la loi n° 85-1274 du 4 décembre 1985 portant amélioration des retraites
+    des rapatriés ; […] » ; seuls s'ajoutent R. 382-138 et la loi n° 85-1274, hors de
+    cette fiche
+textes_a_rattacher:
+- {id: LEGIARTI000023416503, article: "R. 742-30 CSS", en_vigueur: 2011-01-01,
+   change: "pour la fiche totalisation_des_periodes_etrangeres : la durée d'affiliation à l'assurance maladie que L. 742-2 exige depuis 2011 est de « cinq ans » ; les « vingt trimestres d'assurance » que l'exposé de la Cnav y ajoute ne sont pas dans le texte"}
+historique:
+- >-
+  2026-11-24 — proposée par le chantier du régime « Caisse des Français de l'étranger et
+  assurance volontaire vieillesse ».
+- >-
+  2026-12-02 — posée au dépôt, sans code : le modèle ne porte pas encore cette règle.

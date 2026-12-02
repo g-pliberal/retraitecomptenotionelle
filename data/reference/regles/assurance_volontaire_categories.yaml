@@ -1,0 +1,357 @@
+schema_version: 1
+id: assurance_volontaire_categories
+intitule: >-
+  Le salaire forfaitaire de l'assurance volontaire vieillesse du régime général, par
+  catégorie : quatre classes, du quart du plafond à sa totalité. Numérotées du plus bas
+  au plus haut jusqu'au 31 décembre 1968 (la 1re classe valait le quart du plafond),
+  du plus haut au plus bas depuis le 1er janvier 1969 (la 1re catégorie vaut le
+  plafond, la 4e son quart et revient aux moins de vingt-deux ans, et depuis le 27
+  décembre 2020 aux apprentis en mobilité dans l'Union européenne). Ce salaire est
+  porté au compte de l'assuré : il fait le salaire annuel moyen et les trimestres,
+  comme un salaire d'assurance obligatoire.
+domaine: cotisations
+regimes: [regime_general]
+etape: acquerir_les_droits
+face: droit
+etat: approchee
+effet: >-
+  Le salaire forfaitaire de chaque catégorie, porté au compte du régime général.
+  Depuis le 2 décembre 2026, le modèle n'applique la règle des vingt-deux ans que
+  depuis 1969, laisse déclarer la 4e catégorie et arrondit le trimestre à l'euro
+  depuis 2014 : 1967, né le 10 février 1946, classe des trois quarts, 1 564,50 € au
+  compte au lieu de 521,50 € ; 2026, 3e catégorie, 24 032 € au lieu de 24 030 €.
+lit:
+- la catégorie que la personne déclare pour une période d'assurance volontaire
+- sa date de naissance, pour la 4e catégorie
+- le plafond annuel de la sécurité sociale de chaque année (data/reference/macro/plafond_securite_sociale.csv)
+ecrit:
+- pour chaque trimestre civil d'assurance volontaire, le salaire forfaitaire de sa
+  catégorie, porté au compte du régime général et cumulé aux salaires d'assurance
+  obligatoire de l'année
+dates_qui_decident:
+- periode.debut   # le premier jour du trimestre civil que la cotisation couvre
+versions:
+- id: classes_de_1946
+  statut: supposee
+  hypothese: >-
+    Quatre classes en montants trimestriels fixes, la 1re la plus basse, tels que le
+    barème de la Cnav les donne pour les cotisations d'avant le 1er avril 1949 ;
+    l'arrêté du 31 mai 1946 qui les fixe n'est pas lu (ni dans l'index LEGI, ni dans
+    la base de la Cnav, qui ne le cite qu'en référence).
+  fiabilite: moyenne
+  textes:
+  - reference: >-
+      Cnav, base de législation, barème « Montants des cotisations volontaires avant
+      2013 » (assurance_volontaire_cotisation_volontaire_montant_bar, page héritée
+      decMONTANTCV.js), ligne « Avant le 01/04/1949 », référence « Arrêté du 31/05/1946 »
+    citation: "7.500 AF | 15.000 AF | 22.500 AF | 30.000 AF (salaire de la 1re à la 4e classe)"
+    lu_le: 2026-11-24
+  bornes:
+    periode.debut: [null, 1949-04-01]
+  contenu:
+    droit: >-
+      l'assuré volontaire cotise sur le salaire de sa classe ; ce salaire est porté à
+      son compte
+    parametres:
+      montants_trimestriels_anciens_francs: {1: 7500, 2: 15000, 3: 22500, 4: 30000}
+      ordre: la 1re classe est la plus basse
+  unites: {unite: anciens francs par trimestre civil}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et la base de législation
+    de la Cnav : aucun exemple d'application trouvé ; le barème de la Cnav n'est qu'une
+    table
+- id: classes_de_1949
+  statut: lue
+  textes:
+  - reference: >-
+      arrêté interministériel du 21 mars 1949 fixant le montant des cotisations
+      d'assurances sociales à verser par les assurés volontaires, article 1er (copie de
+      la Cnav, AT_21031949, sources/cnav/refs/AT_21031949.txt ; JORF du 30 mars 1949,
+      titre seul à l'index)
+    id: JORFTEXT000000433499
+    publie_le: 1949-03-30
+    citation: >-
+      « Les assurés volontaires sont répartis en quatre classes de cotisations. Le
+      salaire annuel de base retenu pour le calcul des prestations est déterminé en
+      fonction du salaire limite prévu pour le calcul des cotisations d'assurances
+      sociales et fixé : - Pour la 1er classe, à 25 p. 100 de ce salaire ; - Pour la 2e
+      classe, à 50 p. 100 de ce salaire ; - Pour la 3e classe, à 75 p. 100 de ce salaire
+      ; - Pour la 4e classe, à 100 p. 100 de ce salaire. Sont rangés : - dans la première
+      classe, les assurés dont la rémunération annuelle est inférieure ou égale à 30 p.
+      100 du salaire limite visé ci-dessus ; - dans la deuxième classe, ceux dont la
+      rémunération annuelle est supérieure à 30 p. 100 de ce salaire mais inférieure ou
+      égale à 60 p. 100 ; - dans la troisième classe, ceux dont la rémunération annuelle
+      est supérieure à 60 p. 100 de ce salaire mais inférieure ou égale à 90 p. 100 ; -
+      dans la quatrième classe, ceux dont la rémunération annuelle est supérieure à 90
+      p. 100 de ce même salaire. »
+    lu_le: 2026-11-24
+  nee_de: JORFTEXT000000433499
+  bornes:
+    periode.debut: [1949-04-01, 1963-01-01]   # 1er avril : le barème de la Cnav ; 1963 : l'arrêté du 1er février 1963, article 3
+  contenu:
+    droit: >-
+      quatre classes, chacune un pourcentage du salaire limite des cotisations (le
+      plafond) ; la classe se choisit par la rémunération annuelle antérieure, selon
+      l'article 102 du décret du 29 décembre 1945 ; aucune règle d'âge
+    parametres:
+      parts_du_plafond: {1: 0.25, 2: 0.50, 3: 0.75, 4: 1.00}
+      classement_par_la_remuneration: {1: "≤ 30 %", 2: "30 à 60 %", 3: "60 à 90 %", 4: "> 90 %"}
+      quatrieme_categorie_des_jeunes: null
+  unites: {unite: part du plafond annuel, ancrage: trimestre civil}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et la base de législation
+    de la Cnav : aucun cas d'application publié. Barème de la Cnav : 16 500, 33 000, 49
+    500 et 66 000 anciens francs par trimestre au 1er avril 1949 (le quart, la moitié,
+    les trois quarts et la totalité de 66 000 AF) ; 600, 1 200, 1 800 et 2 400 F au 1er
+    janvier 1962 (plafond de 9 600 F l'an). Passent : le quart à la totalité du plafond
+    trimestriel.
+- id: categories_de_1963
+  statut: supposee
+  hypothese: >-
+    Quatre catégories, chacune un pourcentage du plafond annuel, classées par la
+    rémunération des six derniers mois (circulaire ministérielle 1/SS du 2 janvier
+    1963, § V, 1°) ; l'ordre de 1949 garde — la 1re catégorie au quart du plafond, la
+    4e au plafond —, comme le barème de la Cnav et le tableau annexé à l'arrêté du 13
+    mai 1966 le montrent ; aucune règle d'âge, que ni la circulaire de 1963 ni
+    l'arrêté de 1949 ne portent et que l'arrêté du 9 décembre 1968 crée. L'article 1er
+    de l'arrêté du 1er février 1963 dans sa rédaction d'origine, et l'arrêté du 20
+    septembre 1967 qui l'a modifié, ne sont pas lus.
+  fiabilite: haute   # pour les parts : deux tables de la Cnav concordent ; moyenne pour l'absence de règle d'âge
+  textes:
+  - reference: >-
+      circulaire ministérielle n° 1 SS du 2 janvier 1963 relative à l'application du
+      décret n° 62-1246 du 20 octobre 1962 sur l'assurance volontaire, § V, 1° (copie
+      de la Cnav, CR_MIN_1SS_02011963)
+    publie_le: 1963-01-02
+    citation: >-
+      « Les assurés sociaux volontaires sont, en vue du montant de la cotisation,
+      répartis en quatre catégories, chacune de ces catégories correspondant à un
+      pourcentage du plafond annuel fixé pour le calcul des cotisations de sécurité
+      sociale du régime général. […] les assurés volontaires sont classés dans la
+      catégorie correspondant à la rémunération ayant donné lieu, au cours des six
+      derniers mois d'activité professionnelle antérieure, au versement des cotisations
+      du régime obligatoire. »
+    lu_le: 2026-11-24
+  - {id: LEGITEXT000006073549, article: "arrêté du 1er février 1963 fixant le montant des cotisations d'assurances sociales à verser par les assurés volontaires, article 3",
+     en_vigueur: 1963-01-01,
+     citation: "« Les dispositions du présent arrêté sont applicables à compter du 1er janvier 1963, et abrogent les dispositions des arrêtés des 21 mars 1949 et 16 janvier 1962. »",
+     lu_le: 2026-11-24}
+  - reference: >-
+      Cnav, barème « Montants des cotisations volontaires avant 2013 », lignes du 1er
+      janvier 1963 au 1er janvier 1968
+    citation: "01/01/1968 : 900,00 F | 1.800,00 F | 2.700,00 F | 3.600,00 F (salaire de la 1re à la 4e catégorie)"
+    lu_le: 2026-11-24
+  bornes:
+    periode.debut: [1963-01-01, 1969-01-01]
+  contenu:
+    droit: >-
+      la version classes_de_1949, la classe devenue catégorie, son assiette étant un
+      pourcentage du plafond annuel, et le classement fait sur la rémunération des six
+      derniers mois
+    parametres:
+      parts_du_plafond: {1: 0.25, 2: 0.50, 3: 0.75, 4: 1.00}
+      quatrieme_categorie_des_jeunes: null
+  unites: {unite: part du plafond annuel, ancrage: trimestre civil}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et la base de législation
+    de la Cnav : aucun cas d'application publié. Barème de la Cnav : 652,50, 1 305, 1
+    957,50 et 2 610 F par trimestre au 1er janvier 1963 (plafond de 10 440 F l'an) ;
+    900, 1 800, 2 700 et 3 600 F en 1968 (14 400 F). Passent. Une coquille du barème :
+    au 1er janvier 1967, la 4e catégorie y est de 3 240 F, quand la cotisation « tous
+    risques » de 718 F à 21 % (arrêté du 29 septembre 1966) et le tableau de l'arrêté du
+    11 décembre 1970 (13 680 F l'an) la donnent à 3 420 F.
+- id: categories_de_1969
+  statut: lue
+  textes:
+  - reference: >-
+      arrêté interministériel du 9 décembre 1968 relatif au montant des cotisations à
+      verser par les assurés volontaires au titre de l'article L. 244 du code de la
+      sécurité sociale, articles 1er et 2 (copie de la Cnav, AT_09121968 ; JORF du 28
+      décembre 1968, titre seul à l'index ; son article 1er complété par l'arrêté du 27
+      août 2020, version apprentis_en_mobilite_de_2020)
+    id: JORFTEXT000000443149
+    publie_le: 1968-12-28
+    citation: >-
+      « Cette assiette est égale : Pour la 1ère catégorie : à 100 p. 100 de ce plafond ;
+      Pour la 2e catégorie : à 75 p. 100 de ce plafond ; Pour la 3e catégorie : à 50 p.
+      100 de ce plafond ; Pour la 4e catégorie : à 25 p. 100 de ce plafond ; Sont
+      rangées : dans la 1ère catégorie, les personnes dont les ressources annuelles sont
+      égales ou supérieures au plafond visé ci-dessus ; dans la 2e catégorie, celles
+      dont les ressources annuelles sont inférieures au montant du plafond susmentionné
+      et supérieures ou égales à la moitié de ce plafond ; dans la 3e catégorie, celles
+      dont les ressources annuelles sont inférieures à la moitié du plafond
+      susmentionné ; dans la 4e catégorie, et quelles que soient leurs ressources, les
+      requérants qui, à la date de la demande, sont âgés de moins de vingt-deux ans. »
+      — « Les dispositions du présent arrêté, qui abrogent toutes dispositions
+      contraires, sont applicables à compter du 1er janvier 1969. »
+    lu_le: 2026-11-24
+  - {id: LEGIARTI000006782675, article: "arrêté du 1er février 1963, article 1er (rédaction de l'arrêté du 29 juin 1982)",
+     en_vigueur: 1982-07-01,
+     citation: "« L'assiette retenue pour le calcul des cotisations et des prestations est déterminée en fonction du plafond annuel moyen des cotisations de sécurité sociale. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006752525, article: "R. 742-4 CSS", en_vigueur: 1985-12-21,
+     citation: "« Les assurés sociaux volontaires sont, en vue du calcul du montant de la cotisation, répartis en quatre catégories, chacune de ces catégories correspondant à un pourcentage de la somme des plafonds mensuels de l'année […]. Ce pourcentage est déterminé par arrêté […]. Les personnes mentionnées à l'article R. 742-1 sont classées dans la catégorie correspondant à leur rémunération professionnelle ayant donné lieu au versement des cotisations de sécurité sociale au titre du régime obligatoire, au cours des six derniers mois. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000031483809, article: "R. 742-8 CSS", en_vigueur: 1990-11-30,
+     citation: "« Les pensions d'invalidité et les pensions de vieillesse sont calculées par référence au salaire annuel correspondant aux cotisations de l'assurance volontaire effectivement versées au cours de la période de référence. […] Les périodes d'assurance obligatoire et d'assurance volontaire se cumulent pour l'ouverture du droit aux prestations d'assurance vieillesse et d'invalidité et pour le calcul de ces prestations. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000037941993, article: "R. 742-6 CSS", en_vigueur: 2019-01-01,
+     citation: "« L'assiette des cotisations trimestrielles exigibles de chacune des catégories d'assurés sociaux volontaires mentionnées à l'article R. 742-4 […] est fixée par arrêté du ministre chargé de la sécurité sociale et du ministre chargé du budget. »",
+     lu_le: 2026-11-24}
+  - reference: >-
+      Cnav, exposé « Assurance volontaire » (versement_volontaire_cotisation_assurance_volontaire_ex,
+      modifié le 20 juillet 2026), § Cotisations
+    citation: >-
+      « quel que soit leur revenu : personnes âgées de moins de 22 ans. Cette
+      classification est valable jusqu'à la fin du trimestre civil qui comprend le 22e
+      anniversaire. »
+    lu_le: 2026-11-24
+  nee_de: JORFTEXT000000443149
+  bornes:
+    periode.debut: [1969-01-01, 2020-12-27]
+  contenu:
+    droit: >-
+      quatre catégories, la 1re au plafond annuel, la 2e à ses trois quarts, la 3e à sa
+      moitié, la 4e à son quart ; la catégorie se choisit par les ressources (les six
+      derniers mois de rémunération ayant donné lieu à cotisation, R. 742-4 ; pour un
+      salarié expatrié, sa dernière rémunération à l'étranger, R. 742-34, fiche
+      assurance_volontaire_salaries_hors_de_france) ; le requérant de moins de
+      vingt-deux ans à la date de sa demande est rangé dans la 4e, quelles que soient ses
+      ressources, et le reste, selon la Cnav, jusqu'à la fin du trimestre civil de son
+      vingt-deuxième anniversaire. Le salaire forfaitaire est porté au compte et se
+      cumule aux salaires d'assurance obligatoire (R. 742-8 ; R. 742-7 après radiation)
+    parametres:
+      parts_du_plafond: {1: 1.00, 2: 0.75, 3: 0.50, 4: 0.25}
+      classement_par_les_ressources: {1: "≥ plafond", 2: "de la moitié au plafond", 3: "< moitié"}
+      age_de_la_4e_categorie: 22
+      fin_de_la_4e_categorie: fin du trimestre civil du 22e anniversaire   # pratique de la Cnav
+    plafond: >-
+      le « plafond annuel » servant au calcul des cotisations jusqu'au 30 juin 1982 ; le
+      « plafond annuel moyen » depuis (arrêté du 29 juin 1982) ; « la somme des plafonds
+      mensuels de l'année » (R. 742-4) : la même valeur annuelle, que le modèle lit au
+      plafond de l'année
+  unites:
+    unite: part du plafond annuel, ancrage trimestre civil
+    arrondi: >-
+      le barème de la Cnav arrondit le salaire trimestriel à l'euro le plus proche depuis
+      2014 (2015, 2e catégorie : 7 133 € pour 7 132,50 €), non en 2013 (6 943,50 €) ;
+      aucun texte lu ne le prescrit (L. 130-1 et L. 133-10 arrondissent les cotisations)
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et la base de législation
+    de la Cnav : aucun cas d'application publié. Barème de la Cnav, montants par
+    trimestre : 4 080, 3 060, 2 040 et 1 020 F au 1er janvier 1969 (plafond de 16 320 F
+    l'an) ; 12 015, 9 011, 6 008 et 3 004 € en 2026 (circulaire Cnav 2026/23 du 6 août
+    2026 ; plafond de 48 060 €). Passent : depuis le 2 décembre 2026, le modèle arrondit
+    le trimestre à l'euro depuis 2014 comme la Cnav, 6 008 € en 3e catégorie, 24 032 €
+    l'an (6 007,50 € et 24 030 € auparavant).
+- id: apprentis_en_mobilite_de_2020
+  statut: lue
+  textes:
+  - {id: JORFARTI000042739489, article: "arrêté du 27 août 2020 modifiant l'arrêté du 9 décembre 1968, article 1er",
+     publie_le: 2020-12-26, en_vigueur: 2020-12-27,
+     citation: "« L'article 1er de l'arrêté du 9 décembre 1968 susvisé est ainsi modifié : 1° Au premier alinéa, la référence « L. 244 » est remplacée par la référence « L. 742-1 » ; 2° Le dernier alinéa est complété par les mots : « ainsi que les apprentis et bénéficiaires de contrat de professionnalisation qui partent en mobilité, au sens des articles L. 6222-42 et L. 6325-25 du code du travail, dans un Etat de l'Union européenne autre que la France pendant leur formation ou leur apprentissage ». »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000037941993, article: "R. 742-6 CSS", en_vigueur: 2019-01-01,
+     citation: "« Les apprentis et bénéficiaires de contrat de professionnalisation qui partent en mobilité, au sens des articles L. 6222-42 et L. 6325-25 du code du travail, dans un Etat de l'Union européenne autre que la France pendant leur formation ou leur apprentissage peuvent désigner un mandataire résidant en France et chargé, par eux, d'assurer le versement des cotisations d'assurance sociale volontaire pour les risques invalidité et vieillesse. »",
+     lu_le: 2026-11-24}
+  nee_de: JORFARTI000042739489
+  bornes:
+    periode.debut: [2020-12-27, null]
+  contenu:
+    droit: >-
+      la version categories_de_1969, inchangée, à un ajout près : la 4e catégorie reçoit
+      aussi, quelles que soient leurs ressources, les apprentis et les bénéficiaires d'un
+      contrat de professionnalisation partis en mobilité dans un autre État de l'Union
+      européenne pendant leur formation (articles L. 6222-42 et L. 6325-25 du code du
+      travail). L'arrêté n'a pas de date d'effet propre : il vaut le lendemain de sa
+      publication
+    parametres:
+      parts_du_plafond: {1: 1.00, 2: 0.75, 3: 0.50, 4: 0.25}
+      quatrieme_categorie_sans_condition_de_ressources:
+      - moins de vingt-deux ans à la date de la demande
+      - apprentis et contrats de professionnalisation en mobilité dans l'Union européenne
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et la base de législation
+    de la Cnav : aucun trouvé : ni le barème ni l'exposé de la Cnav, lus le 24 novembre
+    2026, ne nomment les apprentis en mobilité. Calcul sur le texte : un apprenti de
+    vingt-quatre ans en mobilité en Espagne en 2026 cotise en 4e catégorie, 3 004 € par
+    trimestre au barème de la Cnav, quel que soit son salaire.
+approximations:
+- version: apprentis_en_mobilite_de_2020
+  ecart: >-
+    le modèle ne connaît pas les apprentis en mobilité : il prend la catégorie que la
+    saisie déclare, la 4e se déclarant depuis le 2 décembre 2026
+  effet: >-
+    nul si la saisie déclare la 4e catégorie ; sinon, en 2026, 6 008 € par trimestre au
+    lieu de 3 004 € pour un apprenti de vingt-deux ans ou plus déclaré en 3e
+- version: categories_de_1969
+  ecart: >-
+    le modèle ne lit pas la date de la demande : il la tient pour le premier jour de la
+    période ; il range dans la 4e catégorie tout trimestre antérieur à la fin du
+    trimestre du vingt-deuxième anniversaire d'une période ouverte depuis 1969, ce qui
+    suppose la demande faite avant cet âge, comme elle l'est quand la période commence
+    avant
+  effet: nul quand la période d'assurance volontaire commence avant vingt-deux ans
+- version: categories_de_1963
+  ecart: >-
+    la saisie dit la catégorie dans l'ordre d'aujourd'hui, par sa part du plafond : la
+    « 1re classe » d'avant 1969, le quart, se déclare en 4e (le formulaire le dit) ; une
+    période déclarée à cheval sur 1969 garde sa part, quand la caisse a renuméroté la
+    classe sans en changer la part
+  effet: nul quand la saisie suit l'aide du formulaire
+- version: categories_de_1963
+  ecart: >-
+    le plafond du paquet est en euros arrondis : 2 086 € pour 13 680 F en 1967
+  effet: au plus 0,40 € par an au compte (1 564,50 € pour 1 564,13 € en 1967)
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-11-30
+  lectures_divergentes:
+  - >-
+    Le barème de la Cnav porte 3 240 F en 4e catégorie au 1er janvier 1967 ; la
+    cotisation qu'il donne (718 F à 21 %) et l'arrêté du 11 décembre 1970 portent 3 420 F.
+  a_relire:
+  - >-
+    L'arrêté du 1er février 1963, article 1er, rédaction d'origine, et l'arrêté du 20
+    septembre 1967 : les seuils de classement de 1963 à 1968 et l'absence de règle d'âge,
+    supposée. Le JORF du 20 février 1963 (JORFTEXT000000623600) n'est qu'un titre à
+    l'index.
+  - L'arrêté du 31 mai 1946, pour les classes d'avant le 1er avril 1949.
+textes_a_rattacher:
+- {reference: "arrêté du 29 juin 1982 (copie de la Cnav, AT_29061982 ; JORFTEXT000000490129)", en_vigueur: 1982-07-01,
+   change: "« plafond annuel moyen » au lieu du plafond de l'année : la même valeur annuelle ; sans effet sur le salaire porté à l'année"}
+code:
+  moteur: >-
+    Le barème de l'assurance volontaire, au statut assure_volontaire_expatrie
+    (affiliations.yaml), porte les versions categories_de_1963, categories_de_1969 et
+    apprentis_en_mobilite_de_2020 : les parts du plafond dans l'ordre d'aujourd'hui (la
+    1re classe d'avant 1969 se déclare en 4e, et la 4e ne se déclare de 1969 à 2020
+    qu'avant vingt-deux ans), la 4e d'office jusqu'au trimestre des vingt-deux ans pour
+    une période ouverte depuis 1969, le trimestre arrondi à l'euro depuis 2014. Le modèle ne
+    court que depuis juillet 1966 : classes_de_1946 et classes_de_1949 n'y servent pas.
+  javascript: >-
+    moteur/js/carriere.js : forfaitDeLAssuranceVolontaire, finDeLaQuatriemeCategorie,
+    baremeDeLAssuranceVolontaire ; moteur/js/saisie.js :
+    CATEGORIES_D_ASSURANCE_VOLONTAIRE_SAISIES ; moteur/js/chronologie.js :
+    avecAssuranceVolontaire
+  parametres: >-
+    contenu.parametres de chaque version : age_de_la_4e_categorie, classement_par_la_remuneration, classement_par_les_ressources, fin_de_la_4e_categorie, montants_trimestriels_anciens_francs, ordre, parts_du_plafond, quatrieme_categorie_des_jeunes, quatrieme_categorie_sans_condition_de_ressources ;
+    legislation/affiliations.yaml : affiliations.assure_volontaire_expatrie.assurance_volontaire.parts_du_plafond,
+    affiliations.assure_volontaire_expatrie.assurance_volontaire.age_de_la_4e_categorie,
+    affiliations.assure_volontaire_expatrie.assurance_volontaire.age_de_la_4e_categorie_depuis,
+    affiliations.assure_volontaire_expatrie.assurance_volontaire.arrondi_trimestriel_a_l_euro_depuis
+  tests: tests/js/assurance-volontaire.test.js, tests/test_assurance_volontaire_formulaire.py
+historique:
+- >-
+  2026-11-24 — proposée par le chantier du régime « Caisse des Français de l'étranger et
+  assurance volontaire vieillesse » : les catégories d'avant 1969, que la note de l'étape
+  10 de l'action 177 supposait celles d'aujourd'hui, lues.
+- >-
+  2026-12-02 — posée au dépôt ; le modèle porte désormais les versions de 1963 (aucune
+  règle d'âge avant 1969), de 1969 (l'arrondi trimestriel de la Cnav depuis 2014) et de
+  2020 (la 4e catégorie se déclare).

@@ -81,6 +81,21 @@ dates:
   notification:
     sorte: fait
     dit: un acte de la caisse
+  demande.adhesion:
+    sorte: fait
+    dit: >-
+      la demande d'adhésion à une assurance volontaire, qui en décide le délai
+      et le public (R. 742-32, D. 742-15, R. 742-10)
+  demande.rachat:
+    sorte: fait
+    dit: >-
+      la demande de rachat de périodes passées (L. 742-2, L. 742-7, rachats de
+      la tierce personne et de l'indemnité de soins aux tuberculeux)
+  affiliation_obligatoire.fin:
+    sorte: fait
+    dit: >-
+      la fin de l'affiliation à une assurance obligatoire, d'où court le délai
+      de l'assurance volontaire continuée (R. 742-2)
   # -- les faits d'une personne liée ---------------------------------------
   enfant.naissance:
     sorte: fait

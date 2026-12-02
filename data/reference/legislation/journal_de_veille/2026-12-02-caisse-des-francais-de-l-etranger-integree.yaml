@@ -1,0 +1,21 @@
+date: "2026-12-02"
+session: "action 191 : la Caisse des Français de l'étranger au dépôt, ses quatorze fiches posées et les catégories d'avant 1969 au modèle"
+consulte: >-
+  Le dossier du projet préparé le 24 novembre (quatorze fiches, trois tables,
+  copies de la base de législation de la Cnav) ; la fiche
+  assurance_volontaire_categories : circulaire 1 SS du 2 janvier 1963,
+  arrêté du 9 décembre 1968, arrêté du 27 août 2020, barèmes de la Cnav de
+  1963 à 2026 ; l'index LEGI et JORF du dépôt, à jour au 30 novembre 2026,
+  par textes.py --inscrire.
+trouve: >-
+  Le modèle appliquait dès 1966 la règle des vingt-deux ans, née de l'arrêté
+  du 9 décembre 1968 ; il ne laissait pas déclarer la 4e catégorie (la plus
+  basse classe d'avant 1969, l'apprenti en mobilité depuis 2020) ; il
+  n'arrondissait pas le salaire trimestriel à l'euro comme la Cnav depuis
+  2014. Corrigé. Détail :
+  docs/feuille_de_route/191/2026-12-02-caisse-des-francais-de-l-etranger-integree.md.
+reste: >-
+  Les règles des treize autres fiches, que le modèle ne porte pas :
+  non-salariés hors de France, rachats, assurance continuée, parent chargé
+  de famille, tierce personne, indemnité de soins aux tuberculeux ; les dix
+  points ouverts du dossier, à trancher à l'intégration de chacune.

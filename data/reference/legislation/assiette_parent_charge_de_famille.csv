@@ -1,0 +1,64 @@
+# Assiette trimestrielle de l assurance volontaire du parent charge de famille.
+# Source des colonnes date..cotisation : bareme de la Cnav (assurance_volontaire_personne_chargee_famille_bar), copie du 24 novembre 2026.
+# smic_1er_janvier : data/reference/macro/smic_horaire.csv (en francs avant 2002, x 6,55957) ; heures_cnav = assiette / smic ;
+# heures_texte : 520 (decret 75-467), 13 x duree legale (D. 742-3 de 1988 : 39 h, puis 35 h des 2000), 507 (D. 742-3 de 2002).
+# version : la version de la fiche assurance_volontaire_parent_charge_de_famille_assiette dont la ligne releve (par la date).
+date,assiette_cnav,unite,taux_pct,cotisation_cnav,smic_1er_janvier,heures_cnav,heures_texte,assiette_texte,version
+1974-07-01,2823.6,F,10.25,289.0,5.43,520.0,520,2823.6,cinq_cent_vingt_heures
+1975-01-01,3510.0,F,10.25,360.0,6.75,520.0,520,3510.0,cinq_cent_vingt_heures
+1976-01-01,4102.8,F,10.75,441.0,7.89,520.0,520,4102.8,cinq_cent_vingt_heures
+1976-10-01,4102.8,F,11.15,457.0,7.89,520.0,520,4102.8,cinq_cent_vingt_heures
+1977-01-01,4648.8,F,11.15,518.0,8.94,520.0,520,4648.8,cinq_cent_vingt_heures
+1978-01-01,5231.2,F,11.15,583.0,10.06,520.0,520,5231.2,cinq_cent_vingt_heures
+1979-01-01,5881.2,F,12.90,759.0,11.31,520.0,520,5881.2,cinq_cent_vingt_heures
+1980-01-01,6723.6,F,12.90,867.0,12.93,520.0,520,6723.6,cinq_cent_vingt_heures
+1981-01-01,7690.8,F,13.00,1000.0,14.79,520.0,520,7690.8,cinq_cent_vingt_heures
+1982-01-01,9438.0,F,13.00,1227.0,18.15,520.0,520,9438.0,cinq_cent_vingt_heures
+1983-01-01,10550.8,F,13.00,1372.0,20.29,520.0,520,10550.8,cinq_cent_vingt_heures
+1984-01-01,11845.6,F,14.00,1658.0,22.78,520.0,520,11845.6,cinq_cent_vingt_heures
+1985-01-01,12667.2,F,14.00,1773.0,24.36,520.0,520,12667.2,cinq_cent_vingt_heures
+1986-01-01,13540.8,F,14.00,1896.0,26.04,520.0,520,13540.8,cinq_cent_vingt_heures
+1986-08-01,13540.8,F,14.70,1990.0,26.04,520.0,520,13540.8,cinq_cent_vingt_heures
+1987-01-01,13998.4,F,14.70,2058.0,26.92,520.0,520,13998.4,cinq_cent_vingt_heures
+1987-07-01,13998.4,F,14.90,2086.0,26.92,520.0,520,13998.4,cinq_cent_vingt_heures
+1988-01-01,14476.8,F,14.90,2157.0,27.84,520.0,520,14476.8,cinq_cent_vingt_heures
+1988-07-01,14114.88,F,14.90,2103.0,27.84,507.0,507,14114.88,treize_fois_la_duree_legale
+1989-01-01,14581.32,F,15.90,2318.0,28.76,507.0,507,14581.32,treize_fois_la_duree_legale
+1990-01-01,15164.37,F,15.90,2411.0,29.91,507.0,507,15164.37,treize_fois_la_duree_legale
+1991-01-01,16193.58,F,15.90,2575.0,31.94,507.0,507,16193.58,treize_fois_la_duree_legale
+1992-01-01,16558.62,F,15.90,2633.0,32.66,507.0,507,16558.62,treize_fois_la_duree_legale
+1993-01-01,17268.42,F,15.90,2746.0,34.06,507.0,507,17268.42,treize_fois_la_duree_legale
+1994-01-01,17658.81,F,15.90,2808.0,34.83,507.0,507,17658.81,treize_fois_la_duree_legale
+1995-01-01,18028.92,F,15.90,2867.0,35.56,507.0,507,18028.92,treize_fois_la_duree_legale
+1996-01-01,18748.86,F,15.90,2981.0,36.98,507.0,507,18748.86,treize_fois_la_duree_legale
+1997-01-01,19220.37,F,15.90,3056.0,37.91,507.0,507,19220.37,treize_fois_la_duree_legale
+1998-01-01,19991.01,F,15.90,3179.0,39.43,507.0,507,19991.01,treize_fois_la_duree_legale
+1999-01-01,20391.54,F,15.90,3242.0,40.22,507.0,507,20391.54,treize_fois_la_duree_legale
+2000-01-01,20645.04,F,15.90,3283.0,40.72,507.0,455,18527.6,treize_fois_la_duree_legale
+2001-01-01,21304.14,F,15.90,3387.0,42.02,507.0,455,19119.1,treize_fois_la_duree_legale
+2002-01-01,3382.0,€,15.90,538.0,6.67,507.05,455,3034.85,treize_fois_la_duree_legale
+2003-01-01,3462.81,€,15.90,551.0,6.83,507.0,507,3462.81,cinq_cent_sept_heures
+2004-01-01,3645.33,€,15.90,580.0,7.19,507.0,507,3645.33,cinq_cent_sept_heures
+2005-01-01,3858.27,€,15.90,613.0,7.61,507.0,507,3858.27,cinq_cent_sept_heures
+2006-01-01,4071.21,€,15.90,647.0,8.03,507.0,507,4071.21,cinq_cent_sept_heures
+2007-01-01,4192.89,€,15.90,667.0,8.27,507.0,507,4192.89,cinq_cent_sept_heures
+2008-01-01,4279.08,€,15.90,680.0,8.44,507.0,507,4279.08,cinq_cent_sept_heures
+2009-01-01,4415.97,€,15.90,702.0,8.71,507.0,507,4415.97,cinq_cent_sept_heures
+2010-01-01,4492.02,€,15.90,714.0,8.86,507.0,507,4492.02,cinq_cent_sept_heures
+2011-01-01,4563.0,€,16.65,760.0,9.0,507.0,507,4563.0,cinq_cent_sept_heures
+2012-01-01,4675.0,€,16.65,778.0,9.22,507.05,507,4674.54,cinq_cent_sept_heures
+2012-11-01,4675.0,€,16.85,778.0,9.22,507.05,507,4674.54,cinq_cent_sept_heures
+2013-01-01,4781.0,€,16.85,806.0,9.43,507.0,507,4781.01,cinq_cent_sept_heures
+2014-01-01,4832.0,€,17.25,834.0,9.53,507.03,507,4831.71,cinq_cent_sept_heures
+2015-01-01,4872.0,€,17.45,850.0,9.61,506.97,507,4872.27,cinq_cent_sept_heures
+2016-01-01,4903.0,€,17.65,865.0,9.67,507.03,507,4902.69,cinq_cent_sept_heures
+2017-01-01,4948.0,€,17.75,878.0,9.76,506.97,507,4948.32,cinq_cent_sept_heures
+2018-01-01,5009.0,€,17.75,889.0,9.88,506.98,507,5009.16,cinq_cent_sept_heures
+2019-01-01,5085.0,€,17.75,903.0,10.03,506.98,507,5085.21,cinq_cent_sept_heures
+2020-01-01,5146.0,€,17.75,913.0,10.15,507.0,507,5146.05,cinq_cent_sept_heures
+2021-01-01,5197.0,€,17.75,922.0,10.25,507.02,507,5196.75,cinq_cent_sept_heures
+2022-01-01,5359.0,€,17.75,951.0,10.57,507.0,507,5358.99,cinq_cent_sept_heures
+2023-01-01,5714.0,€,17.75,1014.0,11.27,507.01,507,5713.89,cinq_cent_sept_heures
+2024-01-01,5907.0,€,17.87,1056.0,11.65,507.04,507,5906.55,cinq_cent_sept_heures
+2025-01-01,6023.0,€,17.87,1076.0,11.88,506.99,507,6023.16,cinq_cent_sept_heures
+2026-01-01,6094.0,€,17.96,1094.0,12.02,506.99,507,6094.14,cinq_cent_sept_heures

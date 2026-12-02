@@ -1346,12 +1346,18 @@ affiliations:
     famille: hors_emploi
     sans_employeur: true
     menu: false
-    # R. 742-4, arrêté du 9 décembre 1968, exposé « Assurance volontaire » de
-    # la Cnav : le salaire forfaitaire de chaque catégorie, en part du plafond,
-    # la 4e jusqu'au trimestre civil du 22e anniversaire.
+    # Fiche assurance_volontaire_categories. R. 742-4, arrêté du 9 décembre
+    # 1968, exposé « Assurance volontaire » de la Cnav : le salaire forfaitaire
+    # de chaque catégorie, en part du plafond, dans l'ordre d'aujourd'hui (la
+    # 1re classe d'avant 1969, le quart du plafond, se déclare en 4e) ; la 4e
+    # jusqu'au trimestre civil du 22e anniversaire, pour une période ouverte
+    # depuis 1969 seulement (l'arrêté de 1968 vise l'âge à la demande) ; le salaire trimestriel arrondi à
+    # l'euro depuis 2014, comme le barème de la Cnav.
     assurance_volontaire:
       parts_du_plafond: {1: 1.0, 2: 0.75, 3: 0.5, 4: 0.25}
       age_de_la_4e_categorie: 22
+      age_de_la_4e_categorie_depuis: 1969
+      arrondi_trimestriel_a_l_euro_depuis: 2014
     periodes:
       - {debut: 1966, fin: null, regimes: [regime_general]}
     note: >-

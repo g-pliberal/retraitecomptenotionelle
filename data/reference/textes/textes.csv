@@ -4,12 +4,21 @@ ani_2019_05_10,Accord national interprofessionnel du 10 mai 2019 relatif au rég
 ani_2023_10_05,Accord national interprofessionnel du 5 octobre 2023 relatif à la retraite complémentaire Agirc-Arrco
 arrete_1951_12_12,Arrêté du 12 décembre 1951 relatif aux modalités de fonctionnement du régime de retraites complémentaire des assurances sociales institué par le décret n° 51-1445 du 12 décembre 1951.
 arrete_1960_02_17,Arrêté du 17 février 1960 relatif aux modalités de fonctionnement du régime de retraites complémentaire des assurances sociales institué par le décret n° 59-1569 du 31 décembre 1959.
+arrete_1963_02_01,Arrêté du 1 février 1963 FIXANT LE MONTANT DES COTISATIONS D'ASSURANCES SOCIALES A VERSER PAR LES ASSURES VOLONTAIRES.
 arrete_1963_11_13,Arrêté du 13 novembre 1963 pris pour l'application du décret du 30 octobre 1963 modifié relatif au régime d'allocation viagère des gérants de débits de tabac.
 arrete_1970_12_30,Arrêté du 30 décembre 1970 relatif aux modalités de fonctionnement du régime de retraites complémentaire des assurances sociales institué par le décret du 23 décembre 1970
 arrete_1971_03_10,Arrêté du 10 mars 1971 relatif au régime de retraite complémentaire des agents non titulaires de l'Etat et des collectivités publiques.
+arrete_1980_07_04,Arrêté du 4 juillet 1980 RELATIF AUX COTISATIONS DE RACHAT D'ASSURANCE VOLONTAIRE VIEILLESSE DUES PAR LES PERSONNES ASSUMANT BENEVOLEMENT LES OBLIGATIONS D'UNE TIERCE PERSONNE AUPRES D'UN MEMBRE DE LEUR FAMILLE.
+arrete_1980_12_30,Arrêté du 30 décembre 1980 relatif au rachat des cotisations d'assurance volontaire vieillesse par les titulaires de l'indemnité de soins aux tuberculeux prévue à l'article L41 du code des pensions militaires d'invalidité et des victimes de guerre.
+arrete_1983_09_12,Arrêté du 12 septembre 1983 FIXANT LE TAUX DES COTISATIONS AU REGIME DE PROTECTION SOCIALE DE SAINT-PIERRE-ET-MIQUELON.
 arrete_1984_02_22,"Arrêté du 22 février 1984 DU 22 FEVRIER 1984 PORTANT APPROBATION DES STATUTS DE LA SECTION PROFESSIONNELLE DES AUXILIAIRES MEDICAUX RELATIFS AU REGIME D'ASSURANCE VIEILLESSE COMPLEMENTAIRE DES INFIRMIERS, MASSEURS-KINESITHERAPEUTES, PEDICURES, ORTHOPHONISTES ET ORTHOPTISTES."
 arrete_1986_01_08,"Arrêté du 8 janvier 1986 relatif à la revalorisation de divers avantages de vieillesse, d'invalidité et d'accident du travail du régime général de la sécurité sociale et des prestations d'assurance vieillesse des travailleurs non-salariés des professions artisanales, industrielles et commerciales."
 arrete_1986_10_09,"Arrêté du 9 octobre 1986 relatif à la revalorisation de divers avantages de vieillesse, d'invalidité et d'accident du travail du régime général de la sécurité sociale et des prestations d'assurance vieillesse des travailleurs non-salariés des professions artisanales, industrielles et commerciales"
+arrete_1991_10_22,Arrêté du 22 octobre 1991 déterminant les modalités de calcul des cotisations d'assurance volontaire vieillesse dues au titre d'une activité agricole non salariée exercée hors du territoire français par les personnes bénéficiaires de la loi n° 65-555 du 10 juillet 1965.
+arrete_1991_12_27,Arrêté du 27 décembre 1991 fixant le coefficient de minoration ou de majoration par âge applicable au montant des cotisations de rachat.
+arrete_1992_03_23,Arrêté du 23 mars 1992 relatif au taux de majoration applicable au montant des cotisations de rachat dont le versement est échelonné.
+arrete_1995_05_02,Arrêté du 2 mai 1995 relatif à la couverture sociale et aux primes de réinsertion des volontaires pour la solidarité internationale
+arrete_2000_07_17,Arrêté du 17 juillet 2000 relatif au taux de majoration applicable au montant des cotisations de rachat dont le versement est échelonné
 arrete_2004_11_26,Arrêté du 26 novembre 2004 portant application du décret n° 2004-569 du 18 juin 2004 relatif à la retraite additionnelle de la fonction publique
 arrete_2007_10_01,Arrêté du 1er octobre 2007 portant approbation des statuts du régime complémentaire d'assurance vieillesse de la Caisse autonome de retraite des chirurgiens-dentistes
 arrete_2011_04_13,Arrêté du 13 avril 2011 portant approbation des statuts du régime d'assurance vieillesse complémentaire de la section professionnelle des chirurgiens-dentistes et des sages-femmes
@@ -57,9 +66,12 @@ avenant_2025_12_11_n31,Avenant n° 31 du 11 décembre 2025 à l'accord national 
 code_de_l_aviation_civile,Code de l'aviation civile
 code_de_l_education,Code de l'éducation
 code_de_la_defense,Code de la défense
+code_des_communes,Code des communes
+code_des_pensions_militaires_d_invalidite_et_des_victimes_de,Code des pensions militaires d'invalidité et des victimes de la guerre
 code_du_service_national,Code du service national
 code_du_travail,Code du travail
 code_general_de_la_fonction_publique,Code général de la fonction publique
+code_general_des_collectivites_territoriales,Code général des collectivités territoriales
 code_general_des_impots,Code général des impôts
 code_monetaire_et_financier,Code monétaire et financier
 code_rural_ancien,Code rural (ancien)
@@ -92,6 +104,7 @@ decret_2004_878,Décret n°2004-878 du 26 août 2004 relatif au compte épargne-
 decret_2005_1004,Décret n°2005-1004 du 22 août 2005 relatif au régime d'assurance vieillesse de base des professions libérales
 decret_2005_1683,"Décret n°2005-1683 du 28 décembre 2005 fixant pour l'année 2005 les cotisations aux régimes d'assurance vieillesse complémentaire des professions libérales et au régime d'assurance vieillesse complémentaire instauré par le décret n° 62-420 du 11 avril 1962 modifié relatif au régime d'assurance vieillesse complémentaire commun aux artistes graphiques et plastiques et aux professeurs de musique, musiciens, auteurs et compositeurs"
 decret_2005_368,"Décret n°2005-368 du 19 avril 2005 relatif à la partie réglementaire du livre VII du code rural et modifiant la partie réglementaire des livres Ier, II, III, IV, V, VI et VIII du même code"
+decret_2005_600,Décret n°2005-600 du 27 mai 2005 pris pour l'application de la loi n° 2005-159 du 23 février 2005 relative au contrat de volontariat de solidarité internationale.
 decret_2006_1325,"Décret n°2006-1325 du 31 octobre 2006 relatif à la caisse d'assurance vieillesse, maladie et invalidité des cultes et modifiant le code de la sécurité sociale (troisième partie : Décrets)."
 decret_2006_1579,"Décret n°2006-1579 du 11 décembre 2006 fixant pour l'année 2006 les cotisations aux régimes d'assurance vieillesse complémentaire des professions libérales et au régime d'assurance vieillesse complémentaire commun aux artistes graphiques et plastiques et aux professeurs de musique, musiciens, auteurs et compositeurs."
 decret_2006_933,Décret n°2006-933 du 28 juillet 2006 relatif aux conditions de cessation d'activité des maîtres et documentalistes contractuels ou agréés des établissements d'enseignement privés liés à l'Etat par contrat pris pour l'application de l'article L. 914-1 du code de l'éducation.
@@ -140,6 +153,7 @@ decret_2017_1000,Décret n° 2017-1000 du 10 mai 2017 relatif à l'assurance vie
 decret_2019_632,Décret n° 2019-632 du 24 juin 2019 modifiant le décret n° 2011-2085 du 30 décembre 2011 relatif à l'exonération générale sur les bas salaires et au taux des cotisations et de la contribution sociales applicables à Mayotte
 decret_2019_797,Décret n° 2019-797 du 26 juillet 2019 relatif au régime d'assurance chômage
 decret_2021_945,"Décret n° 2021-945 du 16 juillet 2021 fixant pour 2021 les paramètres des régimes des prestations complémentaires de vieillesse des directeurs de laboratoires privés d'analyses médicales non médecins et des sages-femmes et du régime d'assurance vieillesse complémentaire des artistes-auteurs, ainsi que les cotisations d'assurance vieillesse complémentaire et d'invalidité-décès des professions libérales"
+decret_2022_1067,Décret n° 2022-1067 du 28 juillet 2022 pris pour l'application de la loi n° 2005-159 du 23 février 2005 relative au contrat de volontariat de solidarité internationale
 decret_2022_1633,"Décret n° 2022-1633 du 23 décembre 2022 réformant les régimes des prestations complémentaires de vieillesse des directeurs de laboratoires privés d'analyses médicales non médecins et des chirurgiens-dentistes et fixant pour 2022 les paramètres des régimes des prestations complémentaires de vieillesse des sages-femmes et des médecins, des régimes d'assurance vieillesse complémentaire, d'invalidité-décès des professionnels libéraux et des régimes d'assurance vieillesse complémentaire des artistes-auteurs"
 decret_2023_435,"Décret n° 2023-435 du 3 juin 2023 portant application des articles 10, 11 et 17 de la loi n° 223-270 du 14 avril 2023 de financement rectificative de la sécurité sociale pour 2023"
 decret_2023_966,"Décret n° 2023-966 du 20 octobre 2023 portant application des articles 19, 20 et 26 de la loi n° 2023-270 du 14 avril 2023 de financement rectificative de la sécurité sociale pour 2023"
@@ -177,7 +191,10 @@ decret_63_1104,Décret n°63-1104 du 30 octobre 1963 relatif au régime d'alloca
 decret_64_994,Décret n°64-994 du 17 septembre 1964 RELATIF AU REGIME D'ASSURANCE VIEILLESSE DES TRAVAILLEURS NON-SALARIES DES PROFESSIONS ARTISANALES.
 decret_65_773,Décret n°65-773 du 9 septembre 1965 portant règlement d'administration publique et modifiant le décret n° 49-1416 du 5 octobre 1949 pris pour l'application de l'article 3 de l'ordonnance n° 45-993 du 17 mai 1945 et relatif au régime de retraite des tributaires de la caisse nationale de retraites des agents des collectivités locales
 decret_65_836,Décret n°65-836 du 24 septembre 1965 RELATIF AU REGIME DES PENSIONS DES OUVRIERS DES ETABLISSEMENTS INDUSTRIELS DE L'ETAT
+decret_66_1058,"Décret n°66-1058 du 30 décembre 1966 PORTANT APPLICATION DE LA LOI N° 65-883 DU 20 OCTOBRE 1965, RELATIVE A L'ADMISSION A L'ASSURANCE VOLONTAIRE DU CONJOINT OU DU MEMBRE DE LA FAMILLE DU GRAND INVALIDE REMPLISSANT OU AYANT REMPLI BENEVOLEMENT AUPRES DE CE DERNIER LE ROLE DE ""TIERCE PERSONNE""."
 decret_66_248,Décret n°66-248 du 31 mars 1966 RELATIF AU REGIME D'ASSURANCE VIEILLESSE DES TRAVAILLEURS NON-SALARIES DES PROFESSIONS INDUSTRIELLES ET COMMERCIALES.
+decret_66_304,Décret n°66-304 du 13 mai 1966 PORTANT APPLICATION AUX TRAVAILLEURS NON-SALARIES DE LA LOI N° 65-555 DU 10 JUILLET 1965 *EXPATRIES*.
+decret_66_807,"Décret n°66-807 du 28 octobre 1966 portant application aux ayants cause des fonctionnaires tributaires du régime local de retraites du Haut-Rhin, du Bas-Rhin et de la Moselle de certaines dispositions du code des pensions civiles et militaires de retraite"
 decret_66_808,"Décret n°66-808 du 28 octobre 1966 autorisant les tributaires du régime local de retraites du Haut-Rhin, du Bas-Rhin et de la Moselle et du régime spécial de retraites prévu par le décret n° 50-461 du 21 avril 1950 à opter pour le régime général du code des pensions civiles et militaires de retraite"
 decret_67_1169,Décret n°67-1169 du 22 décembre 1967 relatif au régime d'assurance vieillesse complémentaire des agents généraux d'assurances.
 decret_68_20,Décret n°68-20 du 5 janvier 1968 fixant les conditions d'application de la loi n° 66-496 du 11 juillet 1966 relative à la création de corps de fonctionnaires de l'Etat pour l'administration de la Polynésie française.
@@ -196,6 +213,7 @@ decret_74_191,"Décret n°74-191 du 26 février 1974 RELATIF A LA LIQUIDATION EN
 decret_74_436,Décret n°74-436 du 15 mai 1974 FIXANT LES MODALITES D'APPLICATION DE LA LOI N° 73-1051 DU 21 NOVEMBRE 1973 AINSI QUE DU N° 74-435 DU 15 MAI 1974 PORTANT AMELIORATION DES CONDITIONS D'ATTRIBUTION DES AVANTAGES DE VIEILLESSE DES TRAVAILLEURS NON-SALARIES DES PROFESSIONS LIBERALES AYANT LA QUALITE D'ANCIENS PRISONNIERS DE GUERRE ET D'ANCIENS COMBATTANTS
 decret_74_54,Décret n°74-54 du 23 janvier 1974 FIXANT LES MODALITES D'APPLICATION DE LA LOI N° 73-1051 DU 21 NOVEMBRE 1973 PERMETTANT AUX ANCIENS COMBATTANTS ET AUX ANCIENS PRISONNIERS DE GUERRE DE BENEFICIER ENTRE SOIXANTE ET SOIXANTE CINQ ANS D'UNE PENSION DE RETRAITE CALCULEE SUR LE TAUX APPLICABLE A L'AGE DE SOIXANTE CINQ ANS.
 decret_75_109,"Décret n°75-109 du 24 février 1975 RELATIF A DIVERSES AMELIORATIONS ET SIMPLIFICATIONS EN MATIERE DE PENSIONS OU ALLOCATIONS DES CONJOINTS SURVIVANTS, DES MERES DE FAMILLE ET DES PERSONNES AGEES, ET NOTAMMENT A L'APPLICATION DE LA LOI N° 75-3 DU 3 JANVIER 1975."
+decret_75_467,Décret n°75-467 du 11 juin 1975 RELATIF A L'ASSURANCE VOLONTAIRE DES MERES DE FAMILLE ET DES FEMMES CHARGEES DE FAMILLE.
 decret_75_891,Décret n°75-891 du 23 septembre 1975 RENDANT OBLIGATOIRE LE REGIME DE PRESTATIONS SUPPLEMENTAIRES DE VIEILLESSE DES AUXILIAIRES MEDICAUX CONVENTIONNES.
 decret_76_153,Décret n°76-153 du 13 février 1976 RELATIF A L'ASSURANCE VIEILLESSE DES MERES AYANT AU FOYER UN ENFANT HANDICAPE.
 decret_76_405,"Décret n°76-405 du 10 mai 1976 FIXANT LES MODALITES D'APPLICATION AUX ASSURES RELEVANT DE L'EX-REGIME LOCAL D'ASSURANCE DES DEPARTEMENTS DU HAUT-RHIN, DU BAS-RHIN ET DE LA MOSELLE DE LA LOI N° 75-1279 DU 30 DECEMBRE 1975 RELATIVE AUX CONDITIONS D'ACCES A LA RETRAITE DE CERTAINS TRAVAILLEURS MANUELS."
@@ -208,6 +226,8 @@ decret_79_262,"Décret n°79-262 du 21 mars 1979 RELATIF AU REGIME D'ASSURANCE V
 decret_79_265,"Décret n°79-265 du 27 mars 1979 relatif au régime d'assurance vieillesse complémentaire des officiers ministériels, officiers publics et des compagnies judiciaires."
 decret_79_535,"Décret n°79-535 du 3 juillet 1979 relatif à l'assurance vieillesse des mères de famille et des femmes résidant dans les départements d'outre-mer, qui ont la charge d'un enfant handicapé ou d'un adulte handicapé."
 decret_79_607,Décret n°79-607 du 3 juillet 1979 RELATIF AU REGIME D'ASSURANCE VIEILLESSE DES MINISTRES DES CULTES ET MEMBRES DES CONGREGATIONS ET COLLECTIVITES RELIGIEUSES INSTITUE PAR LA LOI N° 78-4 DU 2 JANVIER 1978
+decret_80_1143,Décret n°80-1143 du 30 décembre 1980 relatif à l'assurance volontaire vieillesse des titulaires de l'indemnité de soins aux tuberculeux prévue à l'article L. 41 du code des pensions militaires d'invalidité et des victimes de guerre.
+decret_80_541,"Décret n°80-541 du 4 juillet 1980 RELATIF A L'ADMISSION A L'ASSURANCE VOLONTAIRE, POUR LES RISQUES INVALIDITE ET VIEILLESSE, DES MEMBRES DE LA FAMILLE D'UN INFIRME OU INVALIDE, QUI REMPLISSENT OU ONT REMPLI BENEVOLEMENT AUPRES DE CE DERNIER LE ROLE DE TIERCE PERSONNE."
 decret_80_7,Décret n°80-7 du 2 janvier 1980 relatif aux conditions de cessation d'activité de certains maitres contractuels ou agréés des établissements d'enseignement privés sous contrat
 decret_80_808,"Décret n°80-808 du 14 octobre 1980 relatif aux retraites des personnes non-salariées de l'agriculture, pris pour l'application de l'article 18 de la loi n° 80-502 du 4 juillet 1980 d'orientation agricole"
 decret_81_1046,"Décret n°81-1046 du 24 novembre 1981 relatif au régime des prestations supplémentaires de vieillesse des directeurs de laboratoires privés d'analyses médicales, non médecins, conventionnés."
@@ -223,21 +243,31 @@ decret_84_143,"Décret n°84-143 du 22 février 1984 relatif au régime d'assura
 decret_84_254,Décret n°84-254 du 5 avril 1984 RENDANT OBLIGATOIRE LE REGIME DE PRESTATIONS SUPPLEMENTAIRES DE VIEILLESSE DES SAGES-FEMMES CONVENTIONNEES.
 decret_84_295,Décret n°84-295 du 20 avril 1984 PORTANT APPLICATION DE L'ARTICLE R. 322-7 DU CODE DU TRAVAIL
 decret_84_442,"Décret n°84-442 du 12 juin 1984 relatif au montant des cotisations du régime d'assurance vieillesse complémentaire et du régime d'assurance invalidité-décès des architectes, agréés en architecture, ingénieurs, techniciens, experts et conseils."
+decret_84_445,"Décret n°84-445 du 12 juin 1984 fixant pour l'année 1984 les cotisations des régimes d'assurance vieillesse complémentaire et d'assurance invalidité-décès des officiers ministériels, officiers publics et des compagnies judiciaires."
 decret_84_447,Décret n°84-447 du 12 juin 1984 fixant pour l'année 1984 le montant des cotisations du régime d'assurance vieillesse complémentaire et du régime d'assurance invalidité-décès des experts-comptables et des comptables agréés.
 decret_84_585,Décret n°84-585 du 6 juillet 1984 relatif au financement des régimes de protection sociale des personnes non-salariées des professions agricoles et à la fixation des cotisations pour 1984.
 decret_84_936,"Décret n°84-936 du 22 octobre 1984 relatif à la périodicité des cotisations de sécurité sociale des personnes non-salariées agricoles, au recouvrement de ces cotisations par voie d'appel ou de prélèvement et aux majorations de retard."
+decret_85_1090,"Décret n°85-1090 du 10 octobre 1985 fixant pour l'année 1985 les cotisations des régimes d'assurance vieillesse complémentaire et d'assurance invalidité-décès des officiers ministériels, officiers publics et des compagnies judiciaires."
 decret_85_1092,"Décret n°85-1092 du 10 octobre 1985 relatif au montant des cotisations du régime d'assurance vieillesse complémentaire et du régime d'assurance invalidité-décès des architectes, agréés en architecture, ingénieurs, techniciens, experts et conseils"
 decret_85_1148,"Décret n° 85-1148 du 24 octobre 1985 modifié relatif à la rémunération des personnels civils et militaires de l'Etat, des personnels des collectivités territoriales et des personnels des établissements publics d'hospitalisation"
+decret_85_209,Décret n°85-209 du 14 février 1985 relatif à l'assurance volontaire des mères de famille et des femmes chargées de famille de nationalité française résidant à l'étranger.
+decret_85_34,Décret n°85-34 du 9 janvier 1985 relatif aux droits à l'assurance vieillesse du régime général de la sécurité sociale des titulaires de l'indemnité de soins aux tuberculeux mentionnée à l'article L. 41 du code des pensions militaires d'invalidité et des victimes de guerre.
 decret_85_735,Décret n°85-735 du 18 juillet 1985 relatif au financement du régime de protection sociale des personnes non-salariées des professions agricoles pour 1985.
 decret_85_830,Décret n°85-830 du 2 août 1985 portant diverses dispositions d'application de la loi n° 85-17 du 4 janvier 1985 relative aux mesures en faveur des jeunes familles et des familles nombreuses.
+decret_85_993,Décret n°85-993 du 19 septembre 1985 relatif à la validation par le régime des assurances sociales agricoles des périodes pendant lesquelles les assurés ont perçu l'indemnité de soins aux tuberculeux mentionnée à l'article L. 41 du code des pensions militaires d'invalidité et des victimes de guerre.
 decret_86_1022,Décret n°86-1022 du 8 septembre 1986 fixant pour l'année 1986 les cotisations des régimes d'assurance vieillesse complémentaire et d'assurance invalidité-décès des travailleurs non-salariés des professions libérales
 decret_86_1084,Décret n°86-1084 du 7 octobre 1986 relatif à l'harmonisation des pensions de retraite des personnes non-salariées de l'agriculture avec celles des salariés du régime général de la sécurité sociale
 decret_86_166,Décret n°86-166 du 31 janvier 1986 modifiant le décret n° 82-1105 du 23 décembre 1982 relatif aux indices de la fonction publique.
+decret_86_513,Décret n°86-513 du 13 mars 1986 relatif à la validation des périodes de versement de l'indemnité de soins aux tuberculeux pour le calcul des pensions servies par la caisse de retraite des marins.
 decret_86_596,"Décret n°86-596 du 14 mars 1986 relatif au financement du régime de protection sociale des personnes non-salariées des professions agricoles pour 1986, ainsi qu'à certaines dispositions d'ordre permanent"
 decret_87_175,Décret n°87-175 du 16 mars 1987 portant création et organisation d'un régime de retraite au profit des salariés du secteur privé et des salariés de droit privé du secteur public à Mayotte
+decret_87_25,Décret n°87-25 du 15 janvier 1987 relatif à la prise en compte des périodes de versement de l'indemnité de soins aux tuberculeux au titre du code des pensions civiles et militaires de retraite
 decret_87_270,"Décret n°87-270 du 15 avril 1987 portant application de l'article R. 322-7 du code du travail *allocation spéciale du fonds national de l'emploi, FNE*"
+decret_87_296,Décret n°87-296 du 29 avril 1987 fixant pour l'année 1987 les cotisations des régimes d'assurance vieillesse complémentaire et d'assurance invalidité-décès des professions libérales
 decret_87_612,Décret n°87-612 du 31 juillet 1987 relatif au financement du régime de protection sociale des personnes non salariées des professions agricoles pour 1987 ainsi qu'à certaines dispositions d'ordre permanent
 decret_87_664,"Décret n°87-664 du 13 août 1987 portant majoration exceptionnelle pour 1987 des cotisations d'assurance maladie, invalidité et maternité ainsi que des cotisations d'assurance vieillesse du régime de protection sociale des personnes non-salariées des professions agricoles"
+decret_88_495,Décret n°88-495 du 2 mai 1988 modifiant le code de la sécurité sociale (troisième partie : Décrets simples) et relatif à l'assurance volontaire invalidité parentale
+decret_88_673,Décret n°88-673 du 6 mai 1988 relatif au rachat de cotisations d'assurance vieillesse par les membres de la famille d'un infirme ou invalide qui remplissent ou ont rempli bénévolement auprès de ce dernier le rôle de tierce personne
 decret_88_688,Décret n°88-688 du 7 mai 1988 relatif au financement du régime de protection sociale des personnes non salariées des professions agricoles pour 1988 ainsi qu'à certaines dispositions d'ordre permanent
 decret_89_110,Décret n°89-110 du 20 février 1989 pris pour l'application de la loi n° 87-563 du 17 juillet 1987 portant réforme du régime d'assurance vieillesse applicable à Saint-Pierre-et-Miquelon
 decret_89_157,"Décret n°89-157 du 8 mars 1989 fixant les modalités du transfert au régime général de sécurité sociale, au 1er janvier 1989, des obligations contractées par le Crédit foncier de France à l'égard de ses agents et anciens agents ainsi que de leurs ayants droit pour la couverture des risques invalidité et vieillesse"
@@ -256,6 +286,7 @@ decret_93_426,Décret n°93-426 du 18 mars 1993 fixant la contribution à verser
 decret_94_690,Décret n°94-690 du 9 août 1994 relatif au calcul des cotisations sociales dues au régime de protection sociale des personnes non salariées des professions agricoles et assises sur les revenus mentionnés à l'article 1003-12 du code rural
 decret_94_715,Décret n°94-715 du 18 août 1994 relatif au financement du régime de protection sociale des personnes non salariées des professions agricoles pour 1994 ainsi qu'à certaines dispositions d'ordre permanent
 decret_95_1038,Décret n°95-1038 du 21 septembre 1995 relatif au financement du régime de protection sociale des personnes non salariées des professions agricoles pour 1995 ainsi qu'à certaines dispositions d'ordre permanent
+decret_95_94,Décret n°95-94 du 30 janvier 1995 relatif aux volontaires et aux associations de volontariat pour la solidarité internationale
 decret_96_679,Décret n°96-679 du 30 juillet 1996 relatif au financement du régime de protection sociale des personnes non salariées des professions agricoles pour 1996 ainsi qu'à certaines dispositions d'ordre permanent
 decret_96_72,"Décret n°96-72 du 29 janvier 1996 pris pour l'application des articles 9, 11 et 20 de la loi n° 87-563 du 17 juillet 1987 portant réforme du régime d'assurance vieillesse applicable à Saint-Pierre-et-Miquelon"
 decret_97_1022,Décret n°97-1022 du 6 novembre 1997 relatif à l'attribution de l'indemnité de sujétions spéciales de police allouée aux fonctionnaires actifs de la police nationale.
@@ -279,6 +310,8 @@ loi_2003_1312,Loi n° 2003-1312 du 30 décembre 2003 de Finances rectificative p
 loi_2003_775,Loi n° 2003-775 du 21 août 2003 portant réforme des retraites (1).
 loi_2004_1370,Loi n° 2004-1370 du 20 décembre 2004 de financement de la sécurité sociale pour 2005 (1)
 loi_2004_803,Loi n° 2004-803 du 9 août 2004 relative au service public de l'électricité et du gaz et aux entreprises électriques et gazières
+loi_2005_159,Loi n° 2005-159 du 23 février 2005 relative au contrat de volontariat de solidarité internationale (1).
+loi_2005_270,Loi n° 2005-270 du 24 mars 2005 portant statut général des militaires (1).
 loi_2010_1330,LOI n° 2010-1330 du 9 novembre 2010 portant réforme des retraites (1)
 loi_2011_1977,LOI n° 2011-1977 du 28 décembre 2011 de finances pour 2012 (1)
 loi_2014_1654,LOI n° 2014-1654 du 29 décembre 2014 de finances pour 2015 (1)
@@ -290,15 +323,20 @@ loi_2026_103,LOI n° 2026-103 du 19 février 2026 de finances pour 2026 (1)
 loi_47_1465,Loi n° 47-1465 du 8 août 1947 relative à certaines dispositions d'ordre financier.
 loi_48_1469,Loi n° 48-1469 du 22 septembre 1948 portant réforme du régime des pensions des marins français du commerce et de la pèche.
 loi_52_401,Loi n° 52-401 du 14 avril 1952 de finances pour l'exercice 1952.
+loi_53_306,Loi n° 53-306 du 10 avril 1953 concernant l'institution de recettes au profit de l'établissement national des invalides de la marine (1).
 loi_57_444,Loi n° 57-444 du 8 avril 1957 instituant un régime particulier de retraites en faveur des personnels actifs de police (1).
 loi_64_1330,Loi n° 64-1330 du 26 décembre 1964 portant prise en charge et revalorisation de droits et avantages sociaux consentis à des français ayant résidé en Algérie (1).
+loi_65_555,Loi n°65-555 du 10 juillet 1965 ACCORDANT AUX FRANCAIS EXERCANT OU AYANT EXERCE A L'ETRANGER UNE ACTIVITE PROFESSIONNELLE SALARIEE OU NON-SALARIEE LA FACULTE D'ACCESSION AU REGIME DE L'ASSURANCE VOLONTAIRE VIEILLESSE *EXPATRIES*.
+loi_65_883,"Loi n° 65-883 du 20 octobre 1965 RELATIVE A L'ADMISSION A L'ASSURANCE VOLONTAIRE DU CONJOINT OU DU MEMBRE DE LA FAMILLE DU GRAND INVALIDE REMPLISSANT OU AYANT REMPLI BENEVOLEMENT AUPRES DE CE DERNIER LE ROLE DE "" TIERCE PERSONNE ""."
 loi_71_1132,Loi n° 71-1132 du 31 décembre 1971 portant amélioration des pensions de vieillesse du régime général de sécurité sociale et du régime des travailleurs salariés agricoles.
+loi_72_1201,Loi n° 72-1201 du 23 décembre 1972 portant affiliation des maires et adjoints au régime de retraite complémentaire des agents non titulaires des collectivités publiques
 loi_74_696,Loi n° 74-696 du 7 août 1974 relative à la radiodiffusion et à la télévision
 loi_75_1278,Loi n° 75-1278 du 30 décembre 1975 DE FINANCES POUR 1976
 loi_75_1279,Loi n° 75-1279 du 30 décembre 1975 RELATIVE AUX CONDITIONS D'ACCES A LA RETRAITE DE CERTAINS TRAVAILLEURS MANUELS.
 loi_75_1280,Loi n° 75-1280 du 30 décembre 1975 relative à la limite d'âge des fonctionnaires de l'Etat
 loi_75_3,"Loi n° 75-3 du 3 janvier 1975 PORTANT DIVERSES AMELIORATIONS ET SIMPLIFICATIONS EN MATIERE DE PENSIONS OU ALLOCATIONS DES CONJOINTS SURVIVANTS, DES MERES DE FAMILLE ET DES PERSONNES AGEES."
 loi_77_657,Loi n° 77-657 du 28 juin 1977 PORTANT MAJORATION DES PENSIONS DE VIEILLESSE DE CERTAINS RETRAITES.
+loi_78_753,"Loi n° 78-753 du 17 juillet 1978 portant diverses mesures d'amélioration des relations entre l'administration et le public et diverses dispositions d'ordre administratif, social et fiscal"
 loi_79_563,Loi n°79-563 du 6 juillet 1979 relative à l'indemnité des représentants au Parlement européen.
 loi_82_599,Loi n° 82-599 du 13 juillet 1982 RELATIVE AUX PRESTATIONS DE VIEILLESSE D'INVALIDITE ET DE VEUVAGE
 loi_83_1179,Loi n° 83-1179 du 29 décembre 1983 de finances pour 1984 (1)
@@ -313,9 +351,11 @@ loi_87_563,Loi n° 87-563 du 17 juillet 1987 portant réforme du régime d'assur
 loi_89_1007,Loi n° 89-1007 du 31 décembre 1989 relative au corps des ingénieurs du contrôle de la navigation aérienne (1)
 loi_89_18,Loi n° 89-18 du 13 janvier 1989 portant diverses mesures d'ordre social (1)
 loi_90_1067,Loi n° 90-1067 du 28 novembre 1990 relative à la fonction publique territoriale et portant modification de certains articles du code des communes (1)
+loi_92_108,Loi n° 92-108 du 3 février 1992 relative aux conditions d'exercice des mandats locaux (1)
 loi_96_452,"Loi n° 96-452 du 28 mai 1996 portant diverses mesures d'ordre sanitaire, social et statutaire (1)"
 loi_97_1164,Loi n° 97-1164 du 19 décembre 1997 de financement de la sécurité sociale pour 1998 (1)
 loi_99_209,Loi n° 99-209 organique du 19 mars 1999 relative à la Nouvelle-Calédonie (1)
+loi_du_10_aout_1871_relative_aux_conseils_generaux,Loi du 10 août 1871 relative aux conseils généraux
 loi_du_12_juillet_1937_instituant_une_caisse_de_retraite_et,Loi du 12 juillet 1937 instituant une caisse de retraite et d'assistance des clercs de notaires.
 loi_du_14_avril_1924_portant_reforme_du_regime_des_pensions,Loi du 14 avril 1924 portant réforme du régime des pensions civiles et des pensions militaires.
 loi_du_18_aout_1936_concernant_les_mises_a_la_retraite_par_a,Loi du 18 août 1936 concernant les mises à la retraite par ancienneté.

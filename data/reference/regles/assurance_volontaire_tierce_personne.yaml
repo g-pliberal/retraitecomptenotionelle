@@ -1,0 +1,605 @@
+schema_version: 1
+id: assurance_volontaire_tierce_personne
+intitule: >-
+  La personne qui, sans être rémunérée, remplit les fonctions et obligations de la
+  tierce personne auprès de son conjoint ou d'un membre de sa famille infirme ou
+  invalide peut adhérer à l'assurance volontaire invalidité et vieillesse du régime
+  général (L. 742-1, deuxième alinéa ; R. 742-9 à R. 742-16), ouverte par la loi n°
+  65-883 du 20 octobre 1965. Elle cotise chaque trimestre sur une assiette forfaitaire :
+  une part du plafond jusqu'au 17 juillet 1980, puis des heures de SMIC (173,33 par
+  mois, puis les 52/12 de la durée légale de la semaine, puis 169 depuis le 13 octobre
+  2002), portée à son compte comme un salaire. Celle qui relève de l'assurance
+  vieillesse des parents au foyer, puis, depuis le 1er septembre 2023, de celle des
+  aidants, n'y est assurée que pour l'invalidité (R. 742-9) ; depuis 2004, la loi en
+  écarte celle qui peut y prétendre (L. 742-1).
+domaine: cotisations
+regimes: [regime_general]
+etape: acquerir_les_droits
+face: droit
+etat: pas_encore_modelisee
+effet: >-
+  Non portée par le modèle : l'aidant bénévole d'un proche invalide n'a rien à son
+  compte. En 2026, 169 heures de SMIC par mois, 24 092,64 € au compte sur l'année.
+lit:
+- >-
+  les trimestres où la personne a rempli les fonctions de tierce personne et cotisé à
+  cette assurance, et le risque couvert, invalidité et vieillesse ou invalidité seule (À
+  CRÉER : la saisie n'a pas cette assurance volontaire)
+- >-
+  la date de la demande d'adhésion (demande.adhesion), le début de l'activité
+  au service de l'infirme ou de l'invalide, et la fin de l'affiliation à l'assurance
+  vieillesse des parents au foyer ou des aidants, d'où courent les délais
+- >-
+  le SMIC horaire au 1er juillet de l'année précédente
+  (data/reference/macro/smic_horaire_releves.csv, et smic_horaire.csv quand aucun
+  relèvement ne sépare le 1er janvier du 1er juillet) ; avant le 17 juillet 1980, le
+  plafond annuel (data/reference/macro/plafond_securite_sociale.csv)
+ecrit:
+- >-
+  pour chaque trimestre cotisé au titre de la vieillesse, l'assiette forfaitaire, portée
+  au compte du régime général comme un salaire et cumulée aux autres salaires de
+  l'année (fiche n° 4.13 de la circulaire Cnav 2017-1) ; rien pour la personne assurée
+  au seul titre de l'invalidité
+dates_qui_decident:
+- periode.debut       # le premier jour du trimestre civil que la cotisation couvre : l'assiette, et le public écarté en 2004 et en 2023
+- demande.adhesion
+versions:
+- id: sans_droit_avant_1966
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000691972, article: "loi n° 65-883 du 20 octobre 1965 (notice de l'index JORF : « RELATIVE A L'ADMISSION A L'ASSURANCE VOLONTAIRE DU CONJOINT OU DU MEMBRE DE LA FAMILLE DU GRAND INVALIDE REMPLISSANT OU AYANT REMPLI BENEVOLEMENT AUPRES DE CE DERNIER LE ROLE DE TIERCE PERSONNE INSERTION D'UN NOUVEL ALINEA A L'ART. L244 DU CODE DE LA SECURITE SOCIALE »)",
+     publie_le: 1965-10-21, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006760693, article: "décret n° 45-0179 du 29 décembre 1945, article 104", en_vigueur: 1962-10-26,
+     citation: "« Elles sont exigibles à compter du premier jour du trimestre civil qui suit la demande d'affiliation à l'assurance sociale volontaire. Toutefois, les intéressés peuvent demander que l'affiliation prenne effet à compter du premier jour du trimestre civil au cours duquel la demande est présentée. »",
+     lu_le: 2026-11-24}
+  bornes:
+    periode.debut: [null, 1966-10-01]   # le trimestre du 31 décembre 1966, jour où le décret n° 66-1058 entre en vigueur
+  contenu:
+    droit: aucun
+    raison: >-
+      la faculté naît de la loi n° 65-883, que le décret n° 66-1058 applique le 31
+      décembre 1966 ; une cotisation couvre au plus tôt le trimestre de la demande, celui
+      qui commence le 1er octobre 1966 (article 104 du décret n° 45-0179). Les périodes
+      antérieures ne s'acquièrent que par rachat (fiche
+      rachat_des_periodes_de_tierce_personne)
+    parametres:
+      existe: false
+  exemples: aucun trouvé
+- id: loi_65_883
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006755714, article: "loi n° 65-883 du 20 octobre 1965, article 3", en_vigueur: 1965-10-21,
+     citation: "« Un décret déterminera les modalités d'application de la présente loi et précisera, notamment, les délais dans lesquels les intéressés devront demander leur affiliation, le mode de calcul des cotisations et les coefficients de revalorisation qui leur seront applicables. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006761889, article: "décret n° 66-1058 du 30 décembre 1966, article 1er", en_vigueur: 1966-12-31,
+     citation: "« Les dispositions du chapitre Ier du titre III du décret susvisé du 29 décembre 1945 sont applicables au conjoint ou au membre de la famille de l'infirme ou de l'invalide, visés au second alinéa de l'article L. 244 du Code de la sécurité sociale, dans les conditions et sous les réserves prévues par le présent décret. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006761891, article: "décret n° 66-1058, article 2", en_vigueur: 1966-12-31,
+     citation: "« Les personnes qui réunissent au jour de la publication du présent décret les conditions fixées à l'article L. 244, second alinéa, du Code de la sécurité sociale disposent d'un délai d'un an pour présenter leur demande d'adhésion. Les personnes qui, postérieurement au jour de la publication du présent décret, viendront à réunir les conditions fixées par l'article L. 244 devront présenter leur demande dans un délai de six mois à compter : Soit de leur début d'activité au service de l'infirme ou de l'invalide ; Soit de la date à laquelle l'avantage pour tierce personne a été attribué à ce dernier si cette attribution est, en fait, postérieure au début d'activité de l'intéressé au service de l'infirme ou de l'invalide. […] »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006761895, article: "décret n° 66-1058, article 4", en_vigueur: 1966-12-31,
+     citation: "« A - Une pièce justifiant de leur qualité de conjoint, d'ascendant, de descendant, de collatéral jusqu'au 3è degré ou d'allié au même degré de l'infirme ou de l'invalide à l'assistance duquel ils consacrent leur activité ; B - Une fiche d'état civil ; C - Une attestation de domicile ; D - Une attestation délivrée par le service ou l'organisme compétent prouvant que l'infirme ou l'invalide est bénéficiaire d'une allocation ou majoration pour tierce personne, servie au titre d'un régime social légal ou réglementaire […] »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006761893, article: "décret n° 66-1058, article 5", en_vigueur: 1966-12-31,
+     citation: "« Le salaire fictif de base retenu pour le calcul des cotisations est déterminé en fonction du plafond annuel fixé pour l'assiette des cotisations du régime de sécurité sociale applicable aux salariés ou assimilés. Il est égal : Pour la première catégorie, à 25 p. 100 de ce plafond ; Pour la seconde catégorie, à 50 p. 100 dudit plafond. Sont rangés dans la première catégorie, les assurés volontaires qui consacrent leur activité au service d'un infirme ou invalide dont le montant de l'allocation ou majoration pour tierce personne n'excède pas 60 p. 100 du chiffre de la majoration prévue à l'article 4 du décret n° 61-272 du 28 mars 1961 ; Sont rangés dans la seconde catégorie, ceux qui consacrent leur activité au service d'un infirme ou invalide titulaire d'une allocation ou majoration pour tierce personne d'un montant supérieur au pourcentage ci-dessus visé de ladite majoration. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006761894, article: "décret n° 66-1058, article 6", en_vigueur: 1966-12-31,
+     citation: "« L'assurance volontaire, souscrite dans les conditions des articles précédents, ne peut ouvrir droit, en faveur de l'invalide ou de l'infirme, aux prestations des assurances sociales à titre de membre de la famille de l'assuré […] »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006760692, article: "décret n° 45-0179, article 103", en_vigueur: 1962-10-26,
+     citation: "« Les pensions d'invalidité et les pensions de vieillesse sont calculées par référence au salaire annuel correspondant aux cotisations de l'assurance volontaire effectivement versées au cours de la période de référence. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006760693, article: "décret n° 45-0179, article 104", en_vigueur: 1962-10-26, lu_le: 2026-11-24}
+  - reference: "Cnav, barème des taux de l'assurance volontaire (assurance_volontaire_cotisation_volontaire_taux_bar), lignes du 1er octobre 1966 au 1er août 1979"
+    citation: "01/10/1966 : 9,00 % (vieillesse) et 1,00 % (invalidité) ; 01/10/1967 : 8,50 % et 0,90 % ; 01/01/1974 : 10,25 % et 0,90 % ; 01/01/1976 : 10,75 % ; 01/10/1976 : 11,15 % ; 01/01/1979 : 12,90 % et 0,90 %"
+    lu_le: 2026-11-24
+  - reference: "Cnav, exposé « Conditions relatives à la fonction de tierce personne » (rachat_assistance_invalide_ex), § Anciennes dispositions"
+    citation: "« Avant la loi du 02/01/1978, la personne assistée devait bénéficier d'un avantage pour tierce personne au titre d'un régime social légal ou réglementaire. »"
+    lu_le: 2026-11-24
+  nee_de: LEGIARTI000006761889
+  bornes:
+    periode.debut: [1966-10-01, 1980-07-17]   # 17 juillet 1980 : le décret n° 80-541, publié ce jour, abroge celui de 1966 (article 18)
+  contenu:
+    droit: >-
+      le conjoint, ou l'ascendant, le descendant, le collatéral ou l'allié jusqu'au
+      troisième degré, qui consacre son activité sans rémunération à un infirme ou
+      invalide titulaire d'une allocation ou majoration pour tierce personne d'un régime
+      social, adhère à l'assurance volontaire du décret n° 45-0179, vieillesse comprise ;
+      l'infirme n'en tire aucun droit comme membre de sa famille. Il demande dans l'année
+      qui suit la publication du décret s'il remplit déjà les conditions, sinon dans les
+      six mois du début de son activité, ou de l'attribution de l'avantage à l'infirme si
+      elle vient après. Il est rangé dans la 1re catégorie, au salaire fictif de 25 % du
+      plafond annuel, si l'allocation ou la majoration de l'infirme n'excède pas 60 % de
+      la majoration de l'article 4 du décret n° 61-272, dans la 2e, à 50 %, au-delà. La
+      cotisation, trimestrielle et payée d'avance au taux de l'assurance volontaire fixé
+      par arrêté, est due du trimestre qui suit la demande, ou de celui de la demande
+      s'il le demande ; la pension se calcule sur le salaire qui correspond aux
+      cotisations versées. La loi n° 78-2 du 2 janvier 1978 récrit L. 244, second alinéa
+      (article 15, I, absent de l'index) ; le décret qui l'applique n'arrive que le 17
+      juillet 1980, et celui de 1966 reste en vigueur jusque-là
+    parametres:
+      categories: 2
+      salaire_fictif_en_part_du_plafond_annuel: {premiere: 0.25, seconde: 0.50}
+      seuil_de_la_seconde_categorie: "allocation ou majoration de l'infirme au-delà de 60 % de la majoration de l'article 4 du décret n° 61-272 (montant non lu)"
+      delai_de_la_demande: "un an depuis le 31 décembre 1966 pour qui remplit déjà les conditions ; six mois du début de l'activité, ou de l'attribution de l'avantage, ensuite"
+      effet: trimestre qui suit la demande, ou trimestre de la demande sur option
+      condition_de_l_infirme: titulaire d'une allocation ou majoration pour tierce personne
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et la base de législation
+    de la Cnav : aucun publié trouvé. Calcul posé à la main sur le texte : en 1975, le
+    plafond annuel est de 33 000 F (sa moitié, 16 500 F, est au tableau annexé à
+    l'arrêté du 4 juillet 1980 ; 5 031 € dans
+    data/reference/macro/plafond_securite_sociale.csv) ; la 2e catégorie porte 16 500 F
+    l'an au compte, 4 125 F par trimestre, et cotise 4 125 × (10,25 % + 0,90 %) = 459,94
+    F par trimestre (taux du barème de la Cnav au 1er janvier 1974) ; la 1re, 8 250 F
+    l'an, 2 062,50 F et 229,97 F par trimestre
+- id: decret_80_541
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000516129, article: "décret n° 80-541 du 4 juillet 1980 relatif à l'admission à l'assurance volontaire, pour les risques invalidité et vieillesse, des membres de la famille d'un infirme ou d'un invalide (notice de l'index JORF : « TEXTE PARTIELLEMENT ABROGE ET INCORPORE DANS LE CODE DE LA SECURITE SOCIALE A L'EXCEPTION DE L'ART. 15 APPLICATION DE L'ART. L244 (2EME ALINEA) DU CODE DE LA SECURITE SOCIALE (CET ALINEA EST ISSU DE L'ART. 15 DE LA LOI 782 DU 02-01-1978) »)",
+     publie_le: 1980-07-17, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006760861, article: "décret n° 80-541, article 1er", en_vigueur: 1980-07-17,
+     citation: "« Les personnes qui, sans recevoir de rémunération remplissent effectivement les fonctions et obligations de la tierce personne auprès de leur conjoint ou d'un membre de leur famille infirme ou invalide sont, sur leur demande, affiliées à l'assurance volontaire pour les risques invalidité et vieillesse ou, si elles relèvent de l'assurance vieillesse du régime général de la sécurité sociale par application de l'article L. 242-2 (3e alinéa) du code de la sécurité sociale, pour le risque invalidité seul. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006760862, article: "décret n° 80-541, article 2", en_vigueur: 1980-07-17,
+     citation: "« Les personnes qui réunissent à la date de publication du présent décret les conditions requises disposent pour présenter leur demande d'un délai de deux ans à compter de la même date. Les personnes qui, postérieurement à la date de publication du présent décret, viennent à remplir les mêmes conditions doivent présenter leur demande dans un délai de deux ans à compter du début de leur activité au service de l'infirme ou de l'invalide. Ce délai est, le cas échéant, prolongé jusqu'à la fin de la deuxième année suivant la date où les intéressés cessent de relever de l'assurance vieillesse du régime général de la sécurité sociale par application de l'article L. 242-2 (3ème alinéa) du code de la sécurité sociale. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006760866, article: "décret n° 80-541, article 6", en_vigueur: 1980-07-17,
+     citation: "« La cotisation des assurés est calculée sur la base d'une assiette forfaitaire correspondant par mois à 173,33 fois le montant du salaire horaire minimum de croissance. Le salaire minimum à prendre en considération est fixé, au 1er janvier de chaque année, au montant dudit salaire en vigueur au 1er juillet de l'année civile précédente. Sont applicables pour chacun des risques invalidité et vieillesse les taux fixés pour ces mêmes risques par l'arrêté interministériel prévu par l'article 104 (par. 1) du décret susvisé du 29 décembre 1945. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006760867, article: "décret n° 80-541, article 7", en_vigueur: 1980-07-17,
+     citation: "« Les dispositions de l'article 104 du décret susvisé du 29 décembre 1945 sont applicables aux personnes mentionnées à l'article 1er du présent décret. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006760868, article: "décret n° 80-541, article 8", en_vigueur: 1980-07-17,
+     citation: "« Les pensions sont liquidées suivant les règles en vigueur pour l'assurance vieillesse et l'assurance invalidité obligatoire du régime général de la sécurité sociale. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006744544, article: "L. 742-1 CSS", en_vigueur: 1985-12-21,
+     citation: "« La même faculté est accordée, pour les mêmes risques, aux personnes qui, sans recevoir de rémunération, remplissent effectivement les fonctions et obligations de la tierce personne auprès de leur conjoint ou d'un membre de leur famille infirme ou invalide médicalement reconnu être dans l'obligation d'avoir recours, pour accomplir les actes ordinaires de la vie, à l'assistance constante d'une tierce personne, dans des conditions fixées par décret en Conseil d'Etat. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006752528, article: "R. 742-9 CSS", en_vigueur: 1985-12-21,
+     citation: "« Les personnes qui, sans recevoir de rémunération, remplissent effectivement les fonctions et obligations de la tierce personne auprès de leur conjoint ou d'un membre de leur famille infirme ou invalide sont, sur leur demande, affiliées à l'assurance volontaire pour les risques invalidité et vieillesse ou, si elles relèvent de l'assurance vieillesse du régime général de sécurité sociale par application du deuxième alinéa de l'article L. 381-1, pour le risque invalidité seul. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006752530, article: "R. 742-10 CSS", en_vigueur: 1985-12-21,
+     citation: "« Les personnes qui, postérieurement à la date du 18 juillet 1980, viennent à remplir les conditions requises doivent présenter leur demande dans un délai de deux ans à compter du début de leur activité au service de l'infirme ou de l'invalide. Ce délai est, le cas échéant, prolongé jusqu'à la fin de la deuxième année suivant la date où les intéressés cessent de relever de l'assurance vieillesse du régime général de sécurité sociale par application du deuxième alinéa de l'article L. 381-1. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006752531, article: "R. 742-11 CSS", en_vigueur: 1985-12-21,
+     citation: "« La demande est adressée à la caisse primaire d'assurance maladie dont relève le demandeur. Elle comporte obligatoirement une déclaration signée du demandeur et attestant, sur l'honneur, que celui-ci assume effectivement auprès de son conjoint ou d'un membre de sa famille infirme ou invalide, sans recevoir de rémunération, les fonctions et obligations de la tierce personne. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006752532, article: "R. 742-12 CSS", en_vigueur: 1985-12-21,
+     citation: "« 1°) une pièce justifiant de sa qualité de conjoint, d'ascendant, de descendant, de collatéral jusqu'au troisième degré ou d'allié au même degré de l'infirme ou de l'invalide à l'assistance duquel il consacre son activité ; 2°) une fiche d'état civil ; 3°) une attestation de domicile ; 4°) tout document de nature à établir que l'infirme ou l'invalide est dans l'obligation d'avoir recours pour accomplir les actes ordinaires de la vie à l'assistance constante d'une tierce personne, notamment : a. soit une pièce délivrée par le service ou l'organisme compétent attestant que l'intéressé est bénéficiaire d'une allocation ou majoration pour tierce personne servie au titre d'un régime social législatif ou réglementaire ; b. soit une décision de la commission de l'éducation spéciale ou de la commission technique d'orientation et de reclassement professionnel instituées par la loi n° 75-534 du 30 juin 1975. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006752534, article: "R. 742-13 CSS", en_vigueur: 1985-12-21,
+     citation: "« La caisse primaire d'assurance maladie apprécie, sur avis du service du contrôle médical, si l'infirme ou l'invalide est dans l'obligation d'avoir recours pour accomplir les actes ordinaires de la vie à l'assistance constante d'une tierce personne. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006753120, article: "R. 742-14 CSS", en_vigueur: 1985-12-21,
+     citation: "« La cotisation des assurés est calculée sur la base d'une assiette forfaitaire correspondant par mois à 173,33 fois le montant du salaire horaire minimum de croissance. Le salaire minimum à prendre en considération est fixé, au 1er janvier de chaque année , au montant dudit salaire en vigueur au 1er juillet de l'année civile précédente. Sont applicables pour chacun des risques invalidité et vieillesse les taux fixés pour ces mêmes risques par l'arrêté interministériel prévu au premier alinéa de l'article R. 742-6. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006752535, article: "R. 742-15 CSS", en_vigueur: 1985-12-21,
+     citation: "« Les dispositions des articles R. 742-6 et R. 742-7 sont applicables aux personnes mentionnées à l'article R. 742-9. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006752536, article: "R. 742-16 CSS", en_vigueur: 1985-12-21,
+     citation: "« Les pensions sont liquidées suivant les règles en vigueur pour l'assurance vieillesse et l'assurance invalidité obligatoire du régime général de sécurité sociale. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006752526, article: "R. 742-6 CSS", en_vigueur: 1985-12-21,
+     citation: "« Les cotisations sont payables d'avance à l'union pour le recouvrement des cotisations de sécurité sociale et d'allocations familiales, dans les quinze premiers jours de chaque trimestre civil *période*. Elles sont exigibles à compter du premier jour du trimestre civil qui suit la demande d'affiliation à l'assurance sociale volontaire. Toutefois, les intéressés peuvent demander que l'affiliation prenne effet à compter du premier jour du trimestre civil au cours duquel la demande est présentée. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006752527, article: "R. 742-7 CSS", en_vigueur: 1985-12-21,
+     citation: "« L'assuré qui s'abstient de verser la cotisation trimestrielle à l'échéance prescrite au deuxième alinéa de l'article R. 742-6 est radié de l'assurance volontaire. […] En cas de radiation ou de résiliation, les périodes au cours desquelles les cotisations ont été acquittées, au titre de l'assurance vieillesse, entrent en ligne de compte pour l'ouverture du droit à pension et pour le calcul de ladite pension. »",
+     lu_le: 2026-11-24}
+  - reference: "Cnav, exposé « Assurance volontaire » (versement_volontaire_cotisation_assurance_volontaire_ex), § Anciennes dispositions, « Avant le 09/05/1988 - Assiette forfaitaire »"
+    citation: "« Avant le décret du 09/05/2002, l'assiette forfaitaire mensuelle correspondait à 173,33 fois le Smic horaire. Décret 80/541 du 04/07/1980 art 6 » (la date du décret de 1988 est mal écrite)"
+    lu_le: 2026-11-24
+  nee_de: JORFTEXT000000516129
+  bornes:
+    periode.debut: [1980-07-17, 1988-05-10]   # 10 mai 1988 : le décret n° 88-711, publié ce jour, remplace les deux premiers alinéas de R. 742-14
+  contenu:
+    droit: >-
+      la personne qui, sans rémunération, remplit les fonctions de tierce personne auprès
+      de son conjoint ou d'un parent ou allié jusqu'au troisième degré, médicalement
+      reconnu dans l'obligation d'avoir recours à l'assistance constante d'une tierce
+      personne pour les actes ordinaires de la vie, est affiliée sur sa demande à
+      l'assurance volontaire invalidité et vieillesse, ou pour la seule invalidité si
+      l'assurance vieillesse des parents au foyer la couvre (L. 242-2, troisième alinéa,
+      de l'ancien code, puis L. 381-1, deuxième alinéa) ; l'infirme n'a plus à toucher une
+      allocation pour tierce personne, une décision de la commission de l'éducation
+      spéciale ou de la COTOREP suffisant. Elle demande à la caisse primaire, avec une
+      déclaration sur l'honneur, dans les deux ans de la publication du décret si elle
+      remplit déjà les conditions, sinon dans les deux ans du début de son activité,
+      délai prolongé jusqu'à la fin de la deuxième année qui suit sa sortie de
+      l'assurance des parents au foyer ; la caisse décide sur l'avis du contrôle médical.
+      L'assiette d'un mois est 173,33 fois le SMIC horaire en vigueur au 1er juillet de
+      l'année précédente, retenu au 1er janvier ; s'y appliquent les taux de l'assurance
+      volontaire, invalidité et vieillesse, fixés par arrêté. La cotisation se paie
+      d'avance chaque trimestre, due du trimestre qui suit la demande ou, sur option, de
+      celui de la demande ; faute de paiement, la personne est radiée, et les trimestres
+      payés au titre de la vieillesse restent acquis. La pension se liquide selon les
+      règles du régime général. Le code de 1985 reprend ces règles (R. 742-9 à R. 742-16),
+      à une date près (voir sources.a_relire)
+    parametres:
+      heures_de_smic_par_mois: 173.33
+      smic: horaire, en vigueur au 1er juillet de l'année précédente, retenu au 1er janvier
+      delai_de_la_demande_annees: 2
+      delai_compte_depuis: "le 17 juillet 1980 pour qui remplit déjà les conditions ; sinon le début de l'activité, prolongé jusqu'à la fin de la deuxième année qui suit la sortie de l'assurance des parents au foyer"
+      risque_si_assurance_des_parents_au_foyer: invalidite_seule
+      taux: "ceux de l'arrêté de l'assurance volontaire : 13,00 % (vieillesse) et 0,90 % (invalidité) au 1er janvier 1981, 14,90 % et 0,90 % au 1er juillet 1987 (barème de la Cnav)"
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et la base de législation
+    de la Cnav : aucun trouvé : la Cnav ne publie pas de barème de cette assiette, et le
+    dépôt n'a pas le SMIC du 1er juillet de 1979 à 1997 (smic_horaire_releves.csv
+    commence en 1998 ; smic_horaire.csv porte celui du 1er janvier, que des relèvements
+    de milieu d'année séparaient alors du 1er juillet précédent)
+- id: decret_88_711
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006753121, article: "R. 742-14 CSS", en_vigueur: 1988-05-10,
+     citation: "« La cotisation des assurés est calculée sur la base d'une assiette forfaitaire correspondant par mois au produit du montant du salaire horaire minimum de croissance par les cinquante-deux douzièmes de la durée légale hebdomadaire du travail. Le salaire minimum et la durée légale du travail à prendre en considération au 1er janvier de chaque année sont ceux en vigueur au 1er juillet de l'année civile précédente. Sont applicables pour chacun des risques invalidité et vieillesse les taux fixés pour ces mêmes risques par l'arrêté interministériel prévu au premier alinéa de l'article R. 742-6. »",
+     lu_le: 2026-11-24}
+  - {id: JORFTEXT000000313156, article: "décret n° 88-711 du 9 mai 1988 (notice de l'index JORF : « MODIFIE LES ART. R742-14 (AL. 1,2 REMPLACE) […] »)", publie_le: 1988-05-10, lu_le: 2026-11-24}
+  - reference: "Cnav, exposé « Assurance volontaire » (versement_volontaire_cotisation_assurance_volontaire_ex), § Anciennes dispositions, « Avant le 13/10/2002 - Fonctions de tierce personne »"
+    citation: "« La base forfaitaire mensuelle était égale au Smic multiplié par les 52/12e de la durée légale hebdomadaire du travail. Décret 88/711 du 09/05/1988 art.3 »"
+    lu_le: 2026-11-24
+  - reference: "Cnav, barème des taux de l'assurance volontaire (assurance_volontaire_cotisation_volontaire_taux_bar)"
+    citation: "01/01/1989 : 15,90 % (vieillesse) et 0,90 % (invalidité), arrêté du 30/12/1988 ; les mêmes au 01/07/1991, au 01/01/1997, au 01/01/1999 et au 01/01/2006 (arrêtés du 27/12/2005)"
+    lu_le: 2026-11-24
+  nee_de: JORFTEXT000000313156
+  bornes:
+    periode.debut: [1988-05-10, 2002-10-13]   # 13 octobre 2002 : le décret n° 2002-1253, publié ce jour
+  contenu:
+    droit: >-
+      la version decret_80_541, l'assiette d'un mois devenue le SMIC horaire multiplié par
+      les cinquante-deux douzièmes de la durée légale hebdomadaire du travail, l'un et
+      l'autre en vigueur au 1er juillet de l'année précédente : 169 heures à 39 heures.
+      La durée légale est de 35 heures au 1er juillet 2000 et 2001 dans les entreprises de
+      plus de vingt salariés (loi n° 98-461 du 13 juin 1998, non relue ici) ; lu à la
+      lettre, le texte peut donner 151,67 heures aux assiettes de 2001 et des trois
+      premiers trimestres de 2002, ce que la fiche ne tranche pas (voir sources.a_relire)
+    parametres:
+      heures_de_smic_par_mois: "52/12 de la durée légale hebdomadaire : 169 à 39 heures, 151,67 à 35 heures"
+      smic_et_duree_legale: en vigueur au 1er juillet de l'année précédente
+      taux: "15,90 % (vieillesse) et 0,90 % (invalidité) depuis le 1er janvier 1989 (barème de la Cnav)"
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et la base de législation
+    de la Cnav : aucun publié trouvé pour la tierce personne. Calcul posé à la main sur
+    le texte : en 1999, SMIC du 1er juillet 1998, 40,22 F (6,131499 €,
+    smic_horaire_releves.csv), durée légale de 39 heures : 169 × 40,22 = 6 797,18 F par
+    mois, 20 391,54 F par trimestre, 81 566,16 F portés au compte sur l'année ;
+    cotisation 20 391,54 × 16,80 % = 3 425,78 F par trimestre, 183,52 F pour
+    l'invalidité seule. Le barème de la Cnav du parent chargé de famille porte le même
+    trimestre en 1999 (20 391,54 F, 507 heures du SMIC du 1er janvier 1999, égal à celui
+    du 1er juillet 1998), ce qui recoupe le calcul
+- id: decret_2002_1253
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006753122, article: "R. 742-14 CSS", en_vigueur: 2002-10-13,
+     citation: "« La cotisation des assurés est calculée sur la base d'une assiette forfaitaire égale, par mois, à 169 fois le salaire horaire minimum de croissance en vigueur au 1er juillet de l'année civile précédente. Sont applicables pour chacun des risques invalidité et vieillesse les taux fixés pour ces mêmes risques par l'arrêté interministériel prévu au premier alinéa de l'article R. 742-6. »",
+     lu_le: 2026-11-24}
+  - {id: JORFTEXT000000414467, article: "décret n° 2002-1253 du 11 octobre 2002 modifiant les articles R. 381-3 et R. 742-14 du code de la sécurité sociale", publie_le: 2002-10-13, lu_le: 2026-11-24}
+  - reference: "Cnav, circulaire carrière 2017-1 du 13 janvier 2017, fiche n° 4.13 « L'assurance volontaire vieillesse », § 2"
+    publie_le: 2017-01-13
+    citation: >-
+      « L'assurance volontaire donne lieu au report au compte individuel de l'assuré du
+      montant de l'assiette retenue pour le versement des cotisations volontaires. » —
+      « Pour les personnes remplissant les fonctions et obligations de la tierce personne
+      auprès de leur conjoint ou d'un membre de leur famille, les cotisations sont
+      calculées sur la base d'une assiette forfaitaire égale, par mois, à 169 fois le
+      salaire horaire minimum de croissance en vigueur au 1er juillet de l'année civile
+      précédente. »
+    lu_le: 2026-11-24
+  nee_de: JORFTEXT000000414467
+  bornes:
+    periode.debut: [2002-10-13, 2004-01-01]   # 1er janvier 2004 : loi n° 2003-775, article 34, III
+  contenu:
+    droit: >-
+      la version decret_88_711, l'assiette d'un mois fixée à 169 fois le SMIC horaire en
+      vigueur au 1er juillet de l'année précédente, sans renvoi à la durée légale ; elle
+      est portée au compte comme un salaire
+    parametres:
+      heures_de_smic_par_mois: 169
+      smic: horaire, en vigueur au 1er juillet de l'année précédente
+      taux: "15,90 % (vieillesse) et 0,90 % (invalidité) (barème de la Cnav)"
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et la base de législation
+    de la Cnav : aucun publié trouvé pour la tierce personne. Calcul posé à la main sur
+    le texte : en 2003, SMIC du 1er juillet 2002, 6,83 € (smic_horaire_releves.csv) :
+    169 × 6,83 = 1 154,27 € par mois, 3 462,81 € par trimestre, 13 851,24 € portés au
+    compte sur l'année ; cotisation 3 462,81 × 16,80 % = 581,75 € par trimestre. Le
+    barème de la Cnav du parent chargé de famille porte le même trimestre en 2003 (3
+    462,81 €)
+- id: loi_2003_775
+  statut: lue
+  textes:
+  - {id: JORFARTI000002429703, article: "loi n° 2003-775 du 21 août 2003 portant réforme des retraites, article 34", publie_le: 2003-08-22,
+     citation: "« II. - Le deuxième alinéa de l'article L. 742-1 du même code est complété par les mots : « , lorsqu'elles ne peuvent prétendre au bénéfice des dispositions du 2° de l'article L. 381-1 ». III. - Les dispositions des I et II sont applicables à compter du 1er janvier 2004. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006744547, article: "L. 742-1 CSS", en_vigueur: 2004-01-01,
+     citation: "« […] à l'assistance constante d'une tierce personne, dans des conditions fixées par décret en Conseil d'Etat, lorsqu'elles ne peuvent prétendre au bénéfice des dispositions du 2° de l'article L. 381-1. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006742946, article: "L. 381-1 CSS", en_vigueur: 2004-01-01,
+     citation: "« En outre, est affilié obligatoirement à l'assurance vieillesse du régime général de sécurité sociale, pour autant que ses ressources ou celles du ménage ne dépassent pas le plafond du complément familial et que cette affiliation ne soit pas acquise à un autre titre, la personne et, pour un couple, l'un ou l'autre de ses membres : […] 2°) ou assumant, au foyer familial, la charge d'un handicapé adulte dont l'incapacité permanente est au moins égale au taux ci-dessus rappelé et dont le maintien au foyer est reconnu souhaitable par la commission prévue à l'article L. 323-11 du code du travail, dès lors que ledit handicapé est son conjoint, ascendant, descendant ou collatéral ou l'ascendant, descendant ou collatéral d'un des membres du couple. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000028498895, article: "L. 381-1 CSS", en_vigueur: 2014-02-01,
+     citation: "« En outre, est affilié obligatoirement à l'assurance vieillesse du régime général de sécurité sociale et qu'elle n'exerce aucune activité professionnelle ou seulement une activité à temps partiel la personne et, pour un couple, l'un ou l'autre de ses membres […] » (la condition de ressources disparaît ; la phrase est telle que l'index la consolide)",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006752533, article: "R. 742-12 CSS", en_vigueur: 2005-12-20,
+     citation: "« b. soit une décision de la commission des droits et de l'autonomie des personnes handicapées mentionnée à l'article L. 146-9 du code de l'action sociale et des familles. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006752528, article: "R. 742-9 CSS (rédaction de 1985, en vigueur jusqu'au 31 août 2023)", en_vigueur: 1985-12-21, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006752530, article: "R. 742-10 CSS (rédaction de 1985, en vigueur jusqu'au 31 décembre 2010)", en_vigueur: 1985-12-21, lu_le: 2026-11-24}
+  nee_de: JORFARTI000002429703
+  bornes:
+    periode.debut: [2004-01-01, 2023-09-01]
+    demande.adhesion: [null, 2011-01-01]   # 2011 : décret n° 2010-1776, article 6, pour les demandes déposées depuis
+  contenu:
+    droit: >-
+      la version decret_2002_1253 ; la faculté est refusée à qui peut prétendre à
+      l'assurance vieillesse des parents au foyer au titre du 2° de L. 381-1 : la charge,
+      au foyer, d'un adulte handicapé dont l'incapacité atteint le taux requis, que la
+      commission reconnaît, et qui est son conjoint, son ascendant, son descendant ou son
+      collatéral ; cette assurance exige des ressources sous le plafond du complément
+      familial jusqu'au 31 janvier 2014, plus ensuite. R. 742-9, inchangé, assure pour la
+      seule invalidité la personne qui « relève » de cette assurance (voir
+      sources.a_relire). Le délai reste celui de 1985, deux ans du début de l'activité,
+      prolongé jusqu'à la fin de la deuxième année qui suit la sortie de l'assurance des
+      parents au foyer ; le taux, celui de l'arrêté jusqu'au 31 décembre 2010, puis celui
+      de R. 742-6, que le barème de la caisse applique depuis le 1er janvier 2011 à tous
+      les adhérents, ceux d'avant 2011 compris (voir sources.lectures_divergentes)
+    parametres:
+      exclusion: "qui peut prétendre à l'assurance vieillesse des parents au foyer (L. 381-1, 2°)"
+      risque_si_assurance_des_parents_au_foyer: invalidite_seule
+      delai_de_la_demande_annees: 2
+      taux: "15,90 % (vieillesse) et 0,90 % (invalidité), arrêtés du 27 décembre 2005, jusqu'au 31 décembre 2010 ; ceux de R. 742-6 depuis le 1er janvier 2011, 16,65 % et 0,90 % ce jour-là (barème de la Cnav, « Décret 2010/1776 »)"
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et la base de législation
+    de la Cnav : aucun publié trouvé. Calcul posé à la main sur le texte : en 2010, SMIC
+    du 1er juillet 2009, 8,82 € (smic_horaire_releves.csv) : 169 × 8,82 = 1 490,58 € par
+    mois, 4 471,74 € par trimestre, 17 886,96 € portés au compte sur l'année ;
+    cotisation 4 471,74 × 16,80 % = 751,25 € par trimestre, 40,25 € pour l'invalidité
+    seule
+- id: decret_2010_1776
+  statut: lue
+  textes:
+  - {id: JORFARTI000023336728, article: "décret n° 2010-1776 du 31 décembre 2010 relatif à l'assurance volontaire vieillesse et invalidité et au rachat de cotisations, article 6", publie_le: 2011-01-01,
+     citation: "« Les dispositions des articles 1er à 4 du présent décret sont applicables aux demandes d'adhésion et de rachat déposées à compter du 1er janvier 2011. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000023416522, article: "R. 742-10 CSS", en_vigueur: 2011-01-01,
+     citation: "« La demande d'affiliation est présentée dans un délai de dix ans à compter du début de l'activité au service de l'infirme ou de l'invalide ou à compter de la date à laquelle les intéressés cessent de relever de l'assurance vieillesse du régime général de sécurité sociale en application des dispositions du 2° de l'article L. 381-1. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000023416517, article: "R. 742-14 CSS", en_vigueur: 2011-01-01,
+     citation: "« La cotisation des assurés est calculée sur la base d'une assiette forfaitaire égale, par mois, à 169 fois le salaire horaire minimum de croissance en vigueur au 1er juillet de l'année civile précédente. Sont applicables pour chacun des risques invalidité et vieillesse les taux prévus à l'article R. 742-6. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000023416527, article: "R. 742-6 CSS", en_vigueur: 2011-01-01,
+     citation: "« Le taux de ces cotisations est égal, pour le risque vieillesse, à la somme des taux de cotisations, à la charge de l'employeur et du salarié, prévues aux deuxième et quatrième alinéas de l'article L. 241-3, à laquelle il convient d'ajouter 0,9 % pour le risque invalidité. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000021539138, article: "L. 742-1 CSS (le renvoi au 2° de L. 381-1 inchangé)", en_vigueur: 2011-01-01, lu_le: 2026-11-24}
+  - reference: "Cnav, barème des taux de l'assurance volontaire (assurance_volontaire_cotisation_volontaire_taux_bar)"
+    citation: "01/01/2011 : 16,65 % (vieillesse) et 0,90 % (invalidité), « Décret 2010/1776 du 31/12/2010 » ; 01/11/2012 : 16,85 % ; 01/01/2014 : 17,25 % ; 01/01/2015 : 17,45 % ; 01/01/2016 : 17,65 % ; « Depuis le 01/01/2018 » : 17,75 %"
+    lu_le: 2026-11-24
+  nee_de: JORFARTI000023336728
+  bornes:
+    periode.debut: [2004-01-01, 2023-09-01]
+    demande.adhesion: [2011-01-01, null]
+  contenu:
+    droit: >-
+      la version loi_2003_775, pour les demandes déposées depuis le 1er janvier 2011 : le
+      délai est de dix ans, à compter du début de l'activité ou de la sortie de
+      l'assurance des parents au foyer ; le taux est celui de R. 742-6, la somme des taux
+      de la vieillesse du régime général, part de l'employeur et du salarié, plafonnée et
+      déplafonnée (L. 241-3, deuxième et quatrième alinéas), plus 0,9 % pour
+      l'invalidité
+    parametres:
+      exclusion: "qui peut prétendre à l'assurance vieillesse des parents au foyer (L. 381-1, 2°)"
+      delai_de_la_demande_annees: 10
+      delai_compte_depuis: début de l'activité, ou sortie de l'assurance des parents au foyer
+      taux_vieillesse: "somme des taux de L. 241-3, deuxième et quatrième alinéas, employeur et salarié"
+      taux_invalidite: 0.009
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et la base de législation
+    de la Cnav : aucun publié trouvé pour la tierce personne. Calcul posé à la main sur
+    le texte : en 2020, SMIC du 1er juillet 2019, 10,03 € (smic_horaire.csv au 1er
+    janvier 2019 ; smic_horaire_releves.csv n'a aucun relèvement en 2019) : 169 × 10,03
+    = 1 695,07 € par mois, 5 085,21 € par trimestre, 20 340,84 € portés au compte sur
+    l'année ; taux 15,45 % + 2,30 % = 17,75 % (régime général, data/reference/regimes/
+    taux_cotisation_annuels.csv, comme au barème de la Cnav depuis 2018), plus 0,90 % :
+    5 085,21 × 18,65 % = 948,39 € par trimestre, 948 € à l'euro près
+- id: loi_2023_270
+  statut: lue
+  textes:
+  - {id: JORFARTI000047445112, article: "loi n° 2023-270 du 14 avril 2023 de financement rectificative de la sécurité sociale pour 2023, article 25", publie_le: 2023-04-15,
+     citation: "« 6° A la fin du deuxième alinéa de l'article L. 742-1, les mots : « 2° de l'article L. 381-1 » sont remplacés par les mots : « 3° de l'article L. 381-2 » ; […] III.-Le présent article, à l'exception du 2° du I, entre en vigueur à des dates fixées par décret, et au plus tard le 1er septembre 2023. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000047453412, article: "L. 742-1 CSS", en_vigueur: 2023-09-01,
+     citation: "« […] dans des conditions fixées par décret en Conseil d'Etat, lorsqu'elles ne peuvent prétendre au bénéfice des dispositions du 3° de l'article L. 381-2. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000047453417, article: "L. 381-2 CSS", en_vigueur: 2023-09-01,
+     citation: "« En outre, est affilié obligatoirement à l'assurance vieillesse du régime général de sécurité sociale, pour autant qu'il n'exerce aucune activité professionnelle ou seulement une activité à temps partiel, la personne ou, pour un couple, l'un ou l'autre de ses membres : […] 3° Ou apportant son aide à une personne adulte en situation de handicap dont la commission prévue à l'article L. 146-9 du code de l'action sociale et des familles reconnaît que l'état nécessite une assistance ou une présence définie dans des conditions fixées par décret et dont le taux d'incapacité permanente est au moins égal au taux mentionné au 1° du présent article et qui est, pour le bénéficiaire, une des personnes mentionnées aux 1° à 9° de l'article L. 3142-16 du code du travail. »",
+     lu_le: 2026-11-24}
+  - {id: JORFARTI000047956349, article: "décret n° 2023-752 du 10 août 2023, article 3", publie_le: 2023-08-11,
+     citation: "« 10° A l'article R. 742-9, les mots : « du deuxième alinéa de l'article L. 381-1 » sont remplacés par les mots : « de l'article L. 381-2 » ; 11° A l'article R. 742-10, les mots : « 2° de l'article L. 381-1 » sont remplacés par les mots : « 3° de l'article L. 381-2 ». »",
+     lu_le: 2026-11-24}
+  - {id: JORFARTI000047956382, article: "décret n° 2023-752, article 6", publie_le: 2023-08-11,
+     citation: "« I. - Les dispositions du présent décret entrent en vigueur le 1er septembre 2023. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000047961884, article: "R. 742-9 CSS", en_vigueur: 2023-09-01,
+     citation: "« […] sont, sur leur demande, affiliées à l'assurance volontaire pour les risques invalidité et vieillesse ou, si elles relèvent de l'assurance vieillesse du régime général de sécurité sociale par application de l'article L. 381-2, pour le risque invalidité seul. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000047961879, article: "R. 742-10 CSS", en_vigueur: 2023-09-01,
+     citation: "« La demande d'affiliation est présentée dans un délai de dix ans à compter du début de l'activité au service de l'infirme ou de l'invalide ou à compter de la date à laquelle les intéressés cessent de relever de l'assurance vieillesse du régime général de sécurité sociale en application des dispositions du 3° de l'article L. 381-2. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000037941993, article: "R. 742-6 CSS (le taux de 2011 inchangé)", en_vigueur: 2019-01-01, lu_le: 2026-11-24}
+  - reference: "Cnav, exposé « Assurance volontaire » (versement_volontaire_cotisation_assurance_volontaire_ex), § Cotisations"
+    citation: >-
+      « La cotisation est calculée trimestriellement. Le montant est arrondi à l'euro le
+      plus proche. Quand le montant se termine par 50 centimes, il est arrondi à l'euro
+      supérieur. » — « La cotisation des assurés qui assument les fonctions de tierce
+      personne est calculée sur une assiette forfaitaire mensuelle égale à 169 fois le
+      Smic horaire en vigueur au 1er juillet de l'année civile précédente. »
+    lu_le: 2026-11-24
+  - reference: "Cnav, barème des montants de l'assurance volontaire (assurance_volontaire_cotisation_volontaire_montant_bar), 2026, circulaire Cnav 2026/23 du 06/08/2026"
+    citation: "3e classe : salaire forfaitaire 6 008,00 € ; cotisations invalidité, vieillesse et veuvage 1 133,00 € ; vieillesse et veuvage 1 079,00 €"
+    lu_le: 2026-11-24
+  nee_de: JORFARTI000047445112
+  bornes:
+    periode.debut: [2023-09-01, null]
+  contenu:
+    droit: >-
+      la version decret_2010_1776, l'assurance vieillesse des aidants (L. 381-2, 3°)
+      prenant la place de celle des parents au foyer : la faculté est refusée à qui peut
+      y prétendre, l'aidant sans activité ou à temps partiel, sans condition de
+      ressources, d'un adulte handicapé dont la commission reconnaît le besoin
+      d'assistance, dont l'incapacité atteint le taux du 1° de L. 381-2, et qui est l'un
+      des proches de L. 3142-16 du code du travail ; R. 742-9 assure pour la seule
+      invalidité la personne qui relève de L. 381-2, quel qu'en soit l'alinéa ; le délai
+      de dix ans court du début de l'activité ou de la sortie de l'assurance des aidants.
+      L'assiette d'un mois reste 169 fois le SMIC horaire du 1er juillet de l'année
+      précédente ; le taux, celui de R. 742-6, pour tous les adhérents, comme le barème de
+      la caisse l'applique (voir sources.lectures_divergentes)
+    parametres:
+      exclusion: "qui peut prétendre à l'assurance vieillesse des aidants (L. 381-2, 3°)"
+      risque_si_assurance_des_aidants: invalidite_seule
+      delai_de_la_demande_annees: 10
+      delai_compte_depuis: début de l'activité, ou sortie de l'assurance vieillesse des aidants
+      heures_de_smic_par_mois: 169
+      taux_2026: {vieillesse: 0.1796, invalidite: 0.009}   # 15,45 % + 2,51 %, régime général 2026 (taux_cotisation_annuels.csv)
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans les exemples officiels du dépôt et la base de législation
+    de la Cnav : aucun publié trouvé pour la tierce personne. Calcul posé à la main sur
+    le texte : en 2026, SMIC du 1er juillet 2025, 11,88 € (en vigueur du 1er novembre
+    2024 au 31 décembre 2025, smic_horaire_releves.csv et smic_horaire.csv) : 169 ×
+    11,88 = 2 007,72 € par mois, 6 023,16 € par trimestre, 24 092,64 € portés au compte
+    sur l'année ; cotisation 6 023,16 × (17,96 % + 0,90 %) = 1 135,97 €, soit 1 136 € à
+    l'euro près, 54 € pour l'invalidité seule (54,21 €). Le taux de 18,86 % se recoupe
+    sur le barème de la Cnav de 2026 : 1 133 € pour 6 008 € en 3e classe. En 2027, SMIC
+    du 1er juillet 2026, 12,31 € (arrêté du 22 mai 2026) : 169 × 12,31 = 2 080,39 € par
+    mois
+approximations: []
+textes_sans_effet:
+- id: LEGIARTI000047453431
+  article: L. 381-1 CSS, rédaction du 1er septembre 2023 (loi n° 2023-270, article 25)
+  en_vigueur: 2023-09-01
+  motif: >-
+    l'article ne garde que les parents au foyer, la personne « bénéficiaire du complément
+    familial, de l'allocation de base de la prestation d'accueil du jeune enfant ou de la
+    prestation partagée d'éducation de l'enfant » ; l'aidant d'un adulte handicapé passe
+    le même jour au 3° de L. 381-2, que L. 742-1 vise désormais (« lorsqu'elles ne peuvent
+    prétendre au bénéfice des dispositions du 3° de l'article L. 381-2 ») et que la
+    version loi_2023_270 cite
+- id: LEGIARTI000051289896
+  article: L. 381-2 CSS, rédaction du 1er janvier 2026 (loi n° 2025-199, article 87)
+  en_vigueur: 2026-01-01
+  motif: >-
+    seul change l'alinéa des non-salariés qui interrompent leur activité pour un proche :
+    « Le travailleur non salarié, mentionné à l'article L. 611-1 du présent code, à
+    l'article L. 722-4 du code rural et de la pêche maritime ou au 2° de l'article L.
+    722-10 du même code ainsi que le conjoint collaborateur mentionné à l'article L. 661-1
+    du présent code ou aux articles L. 321-5 et L. 732-34 du code rural et de la pêche
+    maritime » devient « Les travailleurs non salariés et les conjoints collaborateurs
+    mentionnés aux articles L. 611-1 et L. 661-1 du présent code ainsi que les personnes
+    mentionnées à l'article L. 722-15 du code rural et de la pêche maritime », article qui
+    vise, le même jour, les mêmes « personnes non salariées occupées dans les exploitations
+    ou entreprises remplissant les conditions fixées au 1° de l'article L. 722-4 […], aux
+    collaborateurs d'exploitation ou d'entreprise agricole mentionnés à l'article L. 321-5
+    ainsi qu'aux aides […] » (L. 722-15 du code rural, rédaction du même jour) : R. 742-9,
+    qui n'assure que pour l'invalidité la personne qui relève de L. 381-2, touche les
+    mêmes personnes. Le 3°, que vise L. 742-1 (« apportant son aide à une personne adulte
+    en situation de handicap […] »), ne change pas
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-11-30
+  lectures_divergentes:
+  - >-
+    Le délai de la demande depuis le 1er septembre 2023. R. 742-10 compte les dix ans du
+    début de l'activité ou de la sortie de l'assurance vieillesse des aidants (3° de L.
+    381-2) ; l'exposé de la Cnav « Assurance volontaire » les compte encore « soit du
+    début de son activité au service de du membre de sa famille invalide ; soit de la fin
+    de son affiliation à l'assurance vieillesse des parents au foyer. Css art. R742-10,
+    art. L381-1 ». Exemple : une femme aide son mari handicapé depuis le 1er octobre
+    2023, affiliée à l'assurance des aidants du 1er octobre 2023 au 31 décembre 2025 ;
+    elle en sort quand la commission ramène l'incapacité de son mari sous le taux requis,
+    et continue de l'aider. Selon le texte, elle peut demander jusqu'au 31 décembre 2035
+    ; selon l'exposé, qui ne connaît que l'assurance des parents au foyer, où elle n'a
+    jamais été, jusqu'au 30 septembre 2033. Demandée le 1er juin 2034, l'adhésion est
+    recevable selon le texte, avec effet au 1er juillet 2034, et hors délai selon
+    l'exposé ; au barème de 2026, chaque année d'adhésion porte 24 092,64 € au compte. La
+    fiche suit le texte : l'exposé est manifestement périmé, antérieur au décret n°
+    2023-752 qu'il contredit ; il renvoie à « art. L381-1 » et à l'assurance des parents
+    au foyer, qui n'assure plus l'aidant depuis le 1er septembre 2023 (L. 381-1 ne garde
+    que le bénéficiaire « du complément familial, de l'allocation de base de la prestation
+    d'accueil du jeune enfant ou de la prestation partagée d'éducation de l'enfant »).
+  - >-
+    Le taux des adhérents d'avant 2011. Le décret n° 2010-1776 n'applique le nouveau R.
+    742-14, qui renvoie aux taux de R. 742-6, qu'aux demandes d'adhésion déposées depuis
+    le 1er janvier 2011 (article 6) ; à la lettre, qui a adhéré avant reste au taux de
+    l'arrêté, 15,90 % et 0,90 % au dernier arrêté connu (27 décembre 2005). Le barème de
+    la Cnav n'a qu'un taux pour tous, 16,65 % au 1er janvier 2011 (« Décret 2010/1776 »).
+    Exemple : adhérente depuis 2005, elle cotise au premier trimestre de 2026 6 023,16 ×
+    16,80 % = 1 011,89 € selon la lettre, 6 023,16 × 18,86 % = 1 135,97 € (1 136 €) selon
+    le barème. Sans effet sur la pension, qui se calcule sur l'assiette, la même dans les
+    deux lectures. La fiche suit le barème de la caisse, postérieur au décret, dans les
+    versions loi_2003_775 et loi_2023_270 : 1 135,97 €, et non 1 011,89 €.
+  a_relire:
+  - >-
+    Texte ambigu : « les cinquante-deux douzièmes de la durée légale hebdomadaire du
+    travail » en vigueur au 1er juillet 2000 et au 1er juillet 2001, quand elle est de 35
+    heures dans les entreprises de plus de vingt salariés et de 39 dans les autres (loi
+    n° 98-461, non relue ici). À 35 heures, l'assiette d'un mois de 2002 serait 151,67 ×
+    6,665071 = 1 010,87 € (SMIC du 1er juillet 2001, 43,72 F), à 39 heures 169 ×
+    6,665071 = 1 126,40 € ; en 2001, 6 373,03 F ou 7 101,38 F (SMIC du 1er juillet
+    2000, 42,02 F). Aucun barème de la Cnav ne le dit pour la tierce personne ; pour le
+    parent chargé de famille, elle garde 39 heures (fiche
+    assurance_volontaire_parent_charge_de_famille_assiette), et le décret n° 2002-1253
+    fixe ensuite 169 heures. Sept trimestres en dépendent.
+  - >-
+    Texte ambigu, depuis 2004 : L. 742-1 refuse la faculté à qui « peut prétendre » à
+    l'assurance vieillesse des parents au foyer, puis des aidants, quand R. 742-9 affilie
+    pour la seule invalidité qui en « relève ». Lus ensemble, la personne qui y est
+    affiliée garde l'assurance invalidité ; celle qui pourrait y prétendre sans l'avoir
+    demandée n'a plus rien. À relire avec les circulaires de 2004 et de 2023.
+  - >-
+    Le décret n° 2023-752 entre en vigueur le 1er septembre 2023 (article 6, I) ; la note
+    de l'index sous R. 742-9 et R. 742-10 renvoie « aux conditions d'application prévues
+    au III dudit article », mais ce III ne traite que de la majoration exceptionnelle des
+    pensions, hors des ressources du logement et de la complémentaire santé : rien ne
+    retarde la nouvelle rédaction.
+  - >-
+    R. 742-10 de 1985 vise qui remplit les conditions « postérieurement à la date du 18
+    juillet 1980 », quand le décret n° 80-541, publié le 17 juillet, comptait de sa
+    publication : un jour d'écart pour qui les remplit le 17 ou le 18 juillet 1980.
+  - >-
+    Les circulaires que citent les exposés de la Cnav : ministérielle 81/3SS du 8 janvier
+    1981, Cnav 94/80 du 24 octobre 1980 et 2012/80 du 14 décembre 2012, non lues.
+  - >-
+    La saisie n'a pas cette assurance volontaire : ses trimestres n'entrent au compte
+    d'aucun régime (docs/limites/3-systeme-actuel.md : « Ni l'assurance volontaire
+    vieillesse que l'assuré choisit, hors celle du salarié expatrié — la tierce personne
+    d'un proche invalide […] »).
+  - >-
+    L'ancien article L. 244, second alinéa, dans les rédactions de la loi n° 65-883
+    (article 1er) et de la loi n° 78-2 du 2 janvier 1978 (article 15, I) : absent de
+    l'index LEGI, notice seule au JORF. Ce que la loi de 1978 a changé — la condition
+    d'allocation de l'infirme, que l'exposé de la Cnav date de cette loi — n'est lu que
+    dans le décret n° 80-541.
+  - >-
+    Les articles 3 et 8 du décret n° 66-1058, absents de l'index ; le montant de la
+    majoration de l'article 4 du décret n° 61-272, qui sépare les deux catégories de 1966,
+    non lu.
+  - >-
+    Le SMIC horaire au 1er juillet de 1979 à 1997 : le dépôt n'a que celui du 1er janvier
+    (data/reference/macro/smic_horaire.csv), que des relèvements de milieu d'année
+    séparaient alors du 1er juillet précédent ; sans lui, aucune assiette de 1980 à 1998
+    ne se chiffre sûrement.
+  - >-
+    Les arrêtés de taux de l'assurance volontaire, du 29 septembre 1966 aux arrêtés du 27
+    décembre 2005 : lus au barème de la Cnav, non dans l'index.
+historique:
+- >-
+  2026-11-24 — proposée par le chantier du régime « Caisse des Français de l'étranger et
+  assurance volontaire vieillesse ».
+- >-
+  2026-12-02 — posée au dépôt, sans code : le modèle ne porte pas encore cette règle.

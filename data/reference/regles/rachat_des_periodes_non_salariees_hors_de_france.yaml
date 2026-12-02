@@ -1,0 +1,138 @@
+schema_version: 1
+id: rachat_des_periodes_non_salariees_hors_de_france
+intitule: >-
+  Le non-salarié qui a exercé hors de France depuis le 1er janvier 1949 (depuis le 1er
+  juillet 1952 dans les professions de l'ancien article L. 649) peut racheter ces
+  périodes en adhérant à l'assurance volontaire de son régime (L. 742-7). Jusqu'aux
+  demandes de 2010, au versement forfaitaire par année et par classe que fixaient des
+  arrêtés ; depuis les demandes de 2011, au prix du versement pour la retraite de son
+  régime (L. 351-14-1, L. 643-2 ou L. 653-5), pour des trimestres.
+domaine: duree
+regimes: [regime_general, rsi, cnavpl, cnbf]
+etape: compter_les_durees
+face: droit
+etat: pas_encore_modelisee
+effet: Non saisissable dans le simulateur, comme tous les rachats (fiche rachats_et_versements).
+lit:
+- les périodes de travail non salarié hors de France, leurs dates et la profession
+- >-
+  la date de la demande de rachat (demande.rachat), sa classe avant 2011, son
+  option et le nombre de trimestres rachetés depuis
+ecrit:
+- >-
+  avant 2011 : les droits que le versement forfaitaire ouvre dans le régime du
+  non-salarié (non lus)
+- >-
+  depuis 2011 : des trimestres d'assurance, au prix du versement pour la retraite de
+  son régime
+dates_qui_decident:
+- demande.rachat
+versions:
+- id: sans_droit_avant_1966
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006755710, article: "loi n° 65-555 du 10 juillet 1965, article 6", en_vigueur: 1965-07-11}
+  bornes:
+    demande.rachat: [null, 1966-09-30]
+  contenu:
+    droit: aucun
+    raison: >-
+      le rachat des périodes non salariées hors de France naît de l'article 5 de la loi
+      n° 65-555, qui attend les arrêtés de son article 6 ; le premier, du 14 septembre
+      1966, est publié le 30 septembre 1966
+  exemples: aucun trouvé
+- id: non_salaries_loi_65_555
+  statut: supposee
+  hypothese: >-
+    Le non-salarié qui adhère à l'assurance volontaire de son organisation autonome (fiche
+    assurance_volontaire_non_salaries_hors_de_france) rachète ses périodes à l'étranger
+    depuis le 1er janvier 1949 (depuis le 1er juillet 1952 dans les professions de
+    l'article L. 649 de l'ancien code), au montant forfaitaire par année et par classe
+    que fixent des arrêtés ; ces arrêtés (dont celui du 14 septembre 1966, « cotisation
+    forfaitaire annuelle à verser par les personnes visées aux articles 4 et 5 de la loi
+    du 10 juillet 1965 ») ne sont pas lus.
+  fiabilite: moyenne
+  textes:
+  - {id: LEGIARTI000006755709, article: "loi n° 65-555, article 5", en_vigueur: 1965-07-11,
+     citation: "« Les personnes qui adhéreront à l'assurance volontaire prévue par l'article 4 ci-dessus peuvent, pour des périodes postérieures au 1er janvier 1949 ou, dans les professions visées à l'article L. 649, postérieures au 1er juillet 1952, pendant lesquelles elles ont exercé leur activité hors du territoire français, acquérir des droits aux prestations d'allocations vieillesse ou d'assurance vieillesse moyennant le versement de cotisations afférentes à ces périodes. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006755710, article: "loi n° 65-555, article 6", en_vigueur: 1965-07-11,
+     citation: "« Des arrêtés fixeront forfaitairement pour chacune des années à prendre en considération, et pour chaque classe de cotisation, le montant du versement à effectuer par les intéressés. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000006744136, article: "L. 742-7 CSS", en_vigueur: 1985-12-21, lu_le: 2026-11-24}
+  - {id: JORFTEXT000000626489, article: "arrêté du 14 septembre 1966 (cotisation forfaitaire annuelle des articles 4 et 5 de la loi n° 65-555)", publie_le: 1966-09-30, lu_le: 2026-11-24}
+  bornes:
+    demande.rachat: [1966-09-30, 2011-01-01]
+  contenu:
+    droit: >-
+      pour les périodes de non-salariat à l'étranger depuis 1949, un versement forfaitaire
+      par année et par classe ; les points ou les droits qu'il ouvre dans chaque
+      organisation ne sont pas lus
+  exemples: aucun trouvé
+- id: non_salaries_loi_2009_1646
+  statut: lue
+  textes:
+  - {id: LEGIARTI000021539127, article: "L. 742-7 CSS", en_vigueur: 2011-01-01, lu_le: 2026-11-24}
+  - {id: LEGIARTI000037063948, article: "L. 742-7 CSS", en_vigueur: 2018-06-14,
+     citation: "« Les personnes mentionnées au 1° de l'article L. 742-6 qui adhèrent à l'assurance volontaire prévue audit article peuvent, pour les périodes postérieures au 1er janvier 1949, pendant lesquelles elles ont exercé leur activité hors du territoire français, acquérir des droits aux prestations d'assurance vieillesse moyennant le versement de cotisations fixées par référence à celles dues, selon leur activité, en application des articles L. 351-14-1, L. 643-2 ou L. 653-5. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000023412314, article: "D. 742-15 CSS", en_vigueur: 2011-01-01,
+     citation: "« La durée minimale prévue au 1° de l'article L. 742-6 et aux deux premiers alinéas de l'article L. 742-7 est de cinq années. »",
+     lu_le: 2026-11-24}
+  - {id: LEGIARTI000041967189, article: "D. 742-29 CSS", en_vigueur: 2020-05-25, lu_le: 2026-11-24}
+  - {id: LEGIARTI000041967183, article: "D. 742-30 CSS", en_vigueur: 2020-05-25, lu_le: 2026-11-24}
+  - {id: LEGIARTI000041967197, article: "D. 742-28 CSS", en_vigueur: 2020-05-25, lu_le: 2026-11-24}
+  nee_de: LEGIARTI000021539127
+  bornes:
+    demande.rachat: [2011-01-01, null]
+  contenu:
+    droit: >-
+      le non-salarié qui adhère à l'assurance volontaire au titre d'une activité exercée
+      hors de France, celui qui a été cinq ans à la charge d'un régime obligatoire
+      français d'assurance maladie, et le conjoint survivant, rachètent les périodes
+      d'activité à l'étranger depuis le 1er janvier 1949, au prix du versement pour la
+      retraite de leur régime (L. 351-14-1 pour les artisans et commerçants, L. 643-2 pour
+      les libéraux, L. 653-5 pour les avocats), demandé dans les dix ans du dernier jour à
+      l'étranger (D. 742-14 de 2019, D. 742-29 depuis 2020) ; à soixante-sept ans ou plus,
+      le prix de soixante-deux ans diminué de 2,5 % par année révolue (D. 742-15 de 2011,
+      D. 742-28 depuis 2020)
+    parametres:
+      affiliation_maladie_prealable_annees: 5
+      delai_de_la_demande_annees: 10
+      premiere_periode: 1949-01-01
+  exemples: aucun trouvé
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-11-30
+  lectures_divergentes: []
+  a_relire:
+  - >-
+    Les arrêtés de rachat des artisans, commerçants et libéraux d'avant 2011, titres
+    seuls à l'index ; l'article 3 du décret n° 66-304 (délais des non-salariés de 1966),
+    absent de l'index.
+  - >-
+    Le rachat n'est pas saisissable (fiche rachats_et_versements, pas encore modélisée) :
+    ni ses versements d'avant 2011, ni ses trimestres depuis.
+  - >-
+    Les non-salariés agricoles : l'arrêté du 14 septembre 1966 (rédaction en vigueur du 3
+    février 1983 au 25 octobre 1991, LEGIARTI000006782253) fait payer « la cotisation
+    individuelle prévue par l'article 1123 (1°-a) du Code rural » et une contribution
+    cadastrale « calculée sur une assiette égale à 6.400 F de revenu cadastral », le rachat
+    valant ce montant annuel multiplié par le nombre d'années à valider ; l'arrêté du 22
+    octobre 1991 (LEGIARTI000006788207) le remplace pour les demandes depuis 1990. Le
+    régime agricole n'est pas de ce chantier.
+textes_a_rattacher: []
+textes_sans_effet:
+- id: LEGIARTI000041966858
+  article: D. 742-15 CSS
+  en_vigueur: 2020-05-25
+  motif: >-
+    porte désormais les délais de la demande d'adhésion (fiche
+    assurance_volontaire_non_salaries_hors_de_france) ; ce qu'il disait du rachat depuis
+    2011 (durée minimale, montant) est passé à D. 742-28 à D. 742-30, cités
+historique:
+- >-
+  2026-11-24 — proposée par le chantier du régime « Caisse des Français de l'étranger et
+  assurance volontaire vieillesse ».
+- >-
+  2026-12-02 — posée au dépôt, sans code : le modèle ne porte pas encore cette règle.
