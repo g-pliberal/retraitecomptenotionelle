@@ -1,9 +1,9 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: rouge
-sources: eea556bd452745876de3be08ed1a6a0c0c4554f0
-date: 2026-12-02T01:15:19Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/46782872515
+sources: b8a12ba72581a437a75b24860512204ce9d71544
+date: 2026-12-02T01:35:11Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/46785876568
 echecs:
   - "FAILED tests/test_affirmations.py::test_le_controle_passe[simuler.pensions_a_leur_date] - AssertionError: assert (('arrco', 'ar..._2', 'cnracl') == ('cnracl',)"
   - "FAILED tests/test_referents.py::test_nos_retraites_ouvre_decote_et_surcote_comme_le_depot_sauf_ses_erreurs[cas4] - AssertionError: nosretraites_cas_types, (1951, 9, 18, 0, 'aucune', 60) : (True, 0, 0) chez lui, (True, 0.0, 0.0) au dépôt, (False,) attendus ; sa ligne du registre se relit"
@@ -13,10 +13,10 @@ echecs:
   - "FAILED tests/test_cout.py::test_les_trimestres_pour_enfants_datent_le_taux_plein - AssertionError: assert not True"
 presomptions: vert
 durees:
-  fabrique: 487
-  suite: 639
-  tranche_1: 639
-  tranche_2: 403
-  tranche_3: 406
-  tranche_4: 376
-  garde: 159
+  fabrique: 492
+  suite: 530
+  tranche_1: 377
+  tranche_2: 530
+  tranche_3: 368
+  tranche_4: 362
+  garde: 150
