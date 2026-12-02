@@ -1,15 +1,17 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: vert
-sources: 3352f79ba1a14fb81a5bb6281204ad536edd403f
-date: 2026-12-02T04:34:04Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/46807539573
-presomptions: vert
+sources: 28a6abe6258d964bdd318ea47811fe8a26281cd6
+date: 2026-12-02T05:09:37Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/46811891356
+presomptions: rouge
+presomptions_echecs:
+  - "FAILED tests/test_simulateur.py::test_les_exploitants_agricoles_ont_la_surcote_du_regime_general - assert 1.0875 == 1.0375 ± 1.0e-06"
 durees:
-  fabrique: 747
-  suite: 555
-  tranche_1: 416
-  tranche_2: 406
-  tranche_3: 413
-  tranche_4: 555
-  garde: 162
+  fabrique: 751
+  suite: 715
+  tranche_1: 363
+  tranche_2: 373
+  tranche_3: 494
+  tranche_4: 715
+  garde: 237
