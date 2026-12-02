@@ -1,21 +1,20 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: rouge
-sources: 562da0fa4e05d58ba89c1457671ef3e98d35e698
-date: 2026-12-02T18:29:59Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/46935540538
+sources: 48b6016ff9a310679960ab6bce808b2fef67c45d
+date: 2026-12-02T19:32:57Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/46948674612
 echecs:
-  - "FAILED tests/test_web_revues.py::test_aucune_page_ne_compte_plus_de_quatre_systemes[/caisses] - AssertionError: /caisses : un décompte périmé — ['9-580 du 22 avril 1949, article 2 (la cotisation, cinq fois la référence en répartition) statuts du régime co']"
   - "FAILED tests/test_controle_drees_panorama.py::test_la_garantie_de_la_page_sert_plus_de_monde_et_coute_plus_que_l_aspa_et_l_asv - assert (37261.6812122853 - 6774.052340945117) < 30476"
   - "FAILED tests/test_avantages.py::test_toute_fiche_qui_sert_un_avantage_a_sa_ligne_d_inventaire - AssertionError: fiches appliquées qui servent un avantage sans ligne d'inventaire : cnbf_majoration_duree_assurance"
 presomptions: rouge
 presomptions_echecs:
   - "FAILED tests/test_avocats_regime_de_base.py::test_la_majoration_de_duree_pour_enfants_compte_a_la_cnbf - assert 11980.841828882272 == 12606.60119760479 ± 1"
 durees:
-  fabrique: 752
-  suite: 635
-  tranche_1: 392
-  tranche_2: 635
-  tranche_3: 503
-  tranche_4: 570
-  garde: 156
+  fabrique: 495
+  suite: 623
+  tranche_1: 623
+  tranche_2: 292
+  tranche_3: 417
+  tranche_4: 523
+  garde: 192
