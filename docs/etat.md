@@ -29,7 +29,7 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 
 - Confrontées à au moins un exemple officiel : **69 sur 287** (228 exemples : 220 reproduits, 8 en écart connu, section 2).
 - Citées dans le code par leur identifiant : **139 sur 287**. Le lien entre une règle et le code qui l'applique n'existe pas encore pour les autres.
-- Désignées par les interrupteurs des fichiers de régime : **55 sur 287**, par 956 renvois ; chacune déclare la valeur que le moteur lit (`code.interrupteurs`) et dit ce qu'il en fait.
+- Désignées par les interrupteurs des fichiers de régime : **55 sur 287**, par 950 renvois ; chacune déclare la valeur que le moteur lit (`code.interrupteurs`) et dit ce qu'il en fait.
 - Mûres, sans rien qui manque à leur contrat : **216 sur 287**. Une fiche tirée d'un registre ne sait pas encore son domaine, ses régimes, son étape ni ses versions : ce qui lui manque est à faire (section 3).
 - Découpées en versions : **224 sur 287**, soit 945 versions, dont 170 supposées ; le partage des versions se contrôle sur chacune.
 - Réformes du calendrier : 127, dont 10 déclarées non appliquées.
@@ -133,9 +133,9 @@ Non gardées : `complement_differentiel_rco / avant_le_complement`, `complement_
 
 | Statut | Rédactions |
 |---|---|
-| rattachées à une version | 2 090 |
+| rattachées à une version | 2 091 |
 | sans effet | 153 |
-| à rattacher | 633 |
+| à rattacher | 632 |
 | à examiner | 6 005 |
 | sans statut | 9 140 |
 
@@ -540,7 +540,7 @@ Et 36 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
   | `code` | 1 |
   | `regimes` | 1 |
 
-- **Les textes** : 633 rédactions à rattacher à une version de la fiche qui les cite, 6 005 à examiner, et 9 140 sans statut, que le cliquet tient à 9 140 au plus. Les textes qui en ont le plus : `css` 4 692, `decret_46_2769` 938, `rural` 834, `cpcmr` 561, `decret_90_1215` 319 (`python scripts/textes.py`).
+- **Les textes** : 632 rédactions à rattacher à une version de la fiche qui les cite, 6 005 à examiner, et 9 140 sans statut, que le cliquet tient à 9 140 au plus. Les textes qui en ont le plus : `css` 4 692, `decret_46_2769` 938, `rural` 834, `cpcmr` 561, `decret_90_1215` 319 (`python scripts/textes.py`).
 - **La loi modifiée** (note de décision 0009, sixième cliquet) : aucune rédaction inscrite depuis la pose n'attend la réponse d'une fiche ; et, d'avant la pose, 0 dont la fiche ne dit rien et 429 qu'elle cite sans y répondre, que le cliquet tient à 0 et 429 au plus (`python scripts/textes.py --sans-reponse`).
 - **Les relectures prévues les plus proches** : 2026-11-30 (`majoration_dix_pour_cent`) ; 2026-12-31 (`age_legal_par_generation`) ; 2026-12-31 (`agirc_arrco_valeur_achat`) ; 2026-12-31 (`carriere_longue`) ; 2026-12-31 (`certification_legi_perimee`).
 - **Les régimes hors champ** : 22, chacun avec sa raison dans l'inventaire.
