@@ -1,0 +1,360 @@
+schema_version: 1
+id: cnbf_pension_de_base
+intitule: >-
+  Régime de base des avocats : un forfait fixé chaque année par l'assemblée générale
+  de la caisse, servi entier ou au prorata de la durée. Avant 2004, à 65 ans, entier
+  après quarante ans d'exercice, stage compris, proportionnel aux années après vingt
+  ans, puis quinze ans depuis le 1er février 1989, et, de 1992 à 2003, une fraction de
+  l'allocation de L. 643-1 en deçà ; depuis 2004, au prorata des trimestres validés par
+  la caisse sur cent soixante, puis sur la durée de L. 351-1 depuis le 2 juillet 2010,
+  avec, sous soixante trimestres, une fraction de l'AVTS jusqu'aux pensions de 2016.
+domaine: duree
+regimes: [cnbf]
+etape: liquider_chaque_regime
+face: droit
+etat: approchee
+effet: >-
+  Corrigé le 2 décembre 2026. Le modèle proratisait le forfait sur la durée de la
+  génération à toute date : il servait trop aux carrières courtes (2015, quarante
+  trimestres : 4 086,72 € au lieu de 2 253,30 € ; 1987, quinze ans : 3 803,57 € au lieu
+  de rien ; 1995, douze ans : 3 738,88 € au lieu de 2 015,62 €), proratisait sur 161 au
+  lieu de 160 de 2004 à juillet 2010 (94,71 € par an de moins), et ne comptait pas
+  l'exercice d'avant 1948 (né en 1915, inscrit en 1940 : 4 850,17 € au lieu de 6 062,72
+  €).
+lit:
+- la date d'effet de la pension (fiche `cnbf_date_d_effet`)
+- >-
+  avant 2004, les années d'exercice de la profession, stage compris, y compris celles
+  d'avant le 12 janvier 1948 (R. 723-36, R. 723-39)
+- >-
+  depuis 2004, les trimestres validés par la caisse, majoration pour enfants comprise
+  (fiche `cnbf_majoration_duree_assurance`), et la durée d'assurance tous régimes
+- le forfait du barème de l'année de la date d'effet (bloc `servi` du régime)
+- l'AVTS à la date d'effet (`legislation/pension_minimum_avant_1983.csv`)
+ecrit:
+- le montant de la pension de base avant décote, surcote et majorations
+dates_qui_decident: [liquidation.date_effet]
+versions:
+- id: avant_la_loi_de_1948
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000695329, article: "loi n° 48-50 du 12 janvier 1948 relative aux droits de plaidoirie des avocats, qui crée la caisse", en_vigueur: 1948-01-13, publie_le: 1948-01-13}
+  bornes:
+    liquidation.date_effet: [null, 1948-01-13]
+  contenu:
+    droit: aucun régime de base des avocats avant la loi du 12 janvier 1948, qui le crée
+    parametres: {existe: false}
+  exemples: aucun trouvé
+  exemples_cherches: sans objet, le régime n'existant pas (2 décembre 2026)
+- id: loi_de_1948
+  statut: supposee
+  textes:
+  - {id: JORFTEXT000000695329, article: "loi n° 48-50 du 12 janvier 1948 relative aux droits de plaidoirie des avocats", en_vigueur: 1948-01-13, publie_le: 1948-01-13}
+  nee_de: JORFTEXT000000695329
+  bornes:
+    liquidation.date_effet: [1948-01-13, 1959-01-02]
+  contenu:
+    droit: >-
+      la pension entière à soixante-cinq ans après quarante ans d'exercice, stage
+      compris, la profession cessée ; aucune pension proportionnelle, que R. 723-35
+      n'ouvre, dans sa rédaction de 1985, qu'à une cessation « survenue
+      postérieurement au 1er janvier 1959 »
+    parametres: {age: 65, annees_pension_entiere: 40, pension_proportionnelle: false}
+  hypothese: >-
+    les décrets d'avant la codification de 1985 (n° 55-413, JORFTEXT000000868690 ;
+    n° 60-883, JORFTEXT000000522389) ne sont dans l'index JORF que par leur sommaire ;
+    la version reprend ce que la codification de 1985, faite à droit constant, en a
+    gardé
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    aucun trouvé (cherché aux barèmes et fiches pratiques de la caisse)
+- id: pension_proportionnelle_de_1959
+  statut: supposee
+  textes:
+  - {id: JORFTEXT000000522389, article: "décret n° 60-883 (sommaire seul dans l'index JORF)"}
+  nee_de: JORFTEXT000000522389
+  bornes:
+    liquidation.date_effet: [1959-01-02, 1985-12-21]
+  contenu:
+    droit: >-
+      comme la version `code_de_1985`, dont elle reprend le contenu : la pension
+      entière après quarante ans d'exercice, proportionnelle après vingt
+    parametres: {age: 65, annees_pension_entiere: 40, annees_pension_proportionnelle: 20}
+  hypothese: même raison que `loi_de_1948`
+  exemples: aucun trouvé
+- id: code_de_1985
+  statut: lue
+  textes:
+  - id: LEGIARTI000006752415
+    article: "code de la sécurité sociale, R. 723-30"
+    en_vigueur: 1985-12-21
+    citation: >-
+      « Le droit à pension est acquis à tout avocat, lorsque, au moment où il cesse
+      son activité professionnelle, il a exercé sa profession pendant quarante ans,
+      stage compris, et qu'il a atteint l'âge de soixante-cinq ans. »
+  - id: LEGIARTI000006752984
+    article: "code de la sécurité sociale, R. 723-35"
+    en_vigueur: 1985-12-21
+    citation: >-
+      « Le droit à pension proportionnelle est acquis aux avocats et anciens avocats
+      âgés de soixante-cinq ans qui, lors de la cessation de leur activité
+      professionnelle, survenue postérieurement au 1er janvier 1959, comptaient vingt
+      ans d'exercice [...] Le montant de la retraite est calculé sur celui de la
+      retraite normale proportionnellement au nombre d'années pendant lesquelles le
+      bénéficiaire a exercé la profession »
+  - id: LEGIARTI000006752427
+    article: "code de la sécurité sociale, R. 723-38"
+    en_vigueur: 1985-12-21
+    citation: >-
+      « il n'est pas tenu compte des fractions de temps inférieures à six mois. Les
+      fractions de temps égales ou supérieures à six mois comptent pour un an. »
+  - id: LEGIARTI000006752423
+    article: "code de la sécurité sociale, R. 723-36"
+    en_vigueur: 1985-12-21
+    citation: >-
+      « est pris en compte, dès l'affiliation de l'intéressé à la caisse nationale des
+      barreaux français, outre la durée d'exercice de la profession d'avocat en France
+      métropolitaine [...] »
+  - id: LEGIARTI000006752430
+    article: "code de la sécurité sociale, R. 723-39"
+    en_vigueur: 1985-12-21
+    citation: >-
+      « Pour le calcul de la pension, sont assimilés aux services accomplis dans la
+      métropole le stage et l'exercice de la profession antérieurement au 12 janvier
+      1948 auprès des juridictions des pays mentionnés à l'article R. 723-36. »
+  - {id: LEGIARTI000006752434, article: "code de la sécurité sociale, R. 723-41", en_vigueur: 1985-12-21, citation: "« Le montant de la retraite est fixé par l'assemblée générale sur proposition du conseil d'administration. »"}
+  nee_de: LEGIARTI000006752415
+  bornes:
+    liquidation.date_effet: [1985-12-21, 1989-02-01]
+  contenu:
+    droit: >-
+      à soixante-cinq ans, la pension entière après quarante années d'exercice, stage
+      compris ; la pension proportionnelle après vingt, au prorata des années sur
+      quarante ; rien en deçà. Les années comptent depuis l'inscription, avant 1948
+      comme après, une fraction de six mois et plus pour un an
+    parametres: {age: 65, annees_pension_entiere: 40, annees_pension_proportionnelle: 20, arrondi_des_annees: six_mois}
+  exemples: aucun trouvé
+- id: quinze_ans
+  statut: lue
+  textes:
+  - id: LEGIARTI000006752985
+    article: "code de la sécurité sociale, R. 723-35"
+    en_vigueur: 1989-02-01
+    citation: >-
+      « Le droit à pension proportionnelle est acquis aux avocats et anciens avocats
+      âgés de soixante-cinq ans qui, lors de la cessation de leur activité
+      professionnelle, survenue postérieurement au 1er janvier 1959, comptaient quinze
+      ans d'exercice de la profession d'avocat. »
+  nee_de: LEGIARTI000006752985
+  bornes:
+    liquidation.date_effet: [1989-02-01, 1992-01-01]
+  contenu:
+    droit: comme `code_de_1985`, la pension proportionnelle dès quinze ans
+    parametres: {age: 65, annees_pension_entiere: 40, annees_pension_proportionnelle: 15}
+  exemples: aucun trouvé
+- id: fraction_de_l_allocation
+  statut: lue
+  textes:
+  - id: LEGIARTI000006744359
+    article: "code de la sécurité sociale, L. 723-11"
+    en_vigueur: 1992-01-01
+    citation: >-
+      « Les assurés ne justifiant pas d'une durée d'assurance déterminée ont droit à
+      une fraction de l'allocation visée à l'article L. 643-1 en fonction de cette
+      durée. »
+  - id: LEGIARTI000006743784
+    article: "code de la sécurité sociale, L. 643-1"
+    en_vigueur: 1985-12-21
+    citation: >-
+      « L'allocation de vieillesse du régime des professions libérales est liquidée et
+      calculée en fonction du montant de l'allocation aux vieux travailleurs salariés
+      [...] compte tenu de la durée d'assurance de l'assuré ou périodes assimilées dans
+      la limite d'un maximum. »
+  - {id: LEGIARTI000006752986, article: "code de la sécurité sociale, R. 723-35", en_vigueur: 2001-06-22}
+  nee_de: LEGIARTI000006744359
+  bornes:
+    liquidation.date_effet: [1992-01-01, 2004-01-01]
+  contenu:
+    droit: >-
+      comme `quinze_ans` ; sous quinze ans d'exercice, une fraction de l'allocation des
+      professions libérales, au plus l'AVTS
+    parametres: {age: 65, annees_pension_entiere: 40, annees_pension_proportionnelle: 15, sous_le_seuil: fraction_de_l_allocation_l_643_1}
+  hypothese: >-
+    la fraction elle-même : ni le décret n° 92-887 (LEGITEXT000006079827) ni le code ne
+    la disent ; la version sert l'AVTS au prorata des années sur quinze, borne haute
+    sûre (L. 643-1 la plafonne à l'AVTS)
+  exemples: aucun trouvé
+- id: loi_de_2003
+  statut: lue
+  textes:
+  - id: LEGIARTI000006744100
+    article: "code de la sécurité sociale, L. 723-10-1, I"
+    en_vigueur: 2004-01-01
+    citation: >-
+      « Lorsque l'intéressé a accompli la durée d'assurance fixée en application du
+      deuxième alinéa de l'article L. 351-1 dans le présent régime et dans un ou
+      plusieurs autres régimes d'assurance vieillesse de base, le montant de la pension
+      de retraite est calculé en proportion de la durée d'assurance à la Caisse
+      nationale des barreaux français. »
+  - id: LEGIARTI000006752426
+    article: "code de la sécurité sociale, R. 723-37"
+    en_vigueur: 2004-12-30
+    citation: >-
+      « 1° Si ce nombre est au moins égal à cent soixante, le montant de la pension de
+      retraite est celui fixé en application de l'article R. 723-43 ; 2° Si ce nombre
+      est inférieur à cent soixante et au moins égal à soixante, le montant de la
+      pension est celui fixé en application de l'article R. 723-43 calculé
+      proportionnellement au nombre de trimestres validés ; 3° Si ce nombre est
+      inférieur à soixante, il est fait application des dispositions de l'article
+      L. 723-11. La fraction de l'allocation aux vieux travailleurs salariés est
+      calculée proportionnellement au nombre de trimestres validés par la Caisse
+      nationale des barreaux français. »
+  - {id: LEGIARTI000021667117, article: "code de la sécurité sociale, R. 723-37", en_vigueur: 2010-01-09}
+  - {id: LEGIARTI000006744360, article: "code de la sécurité sociale, L. 723-11", en_vigueur: 2004-01-01}
+  - {id: LEGIARTI000006752440, article: "code de la sécurité sociale, R. 723-43", en_vigueur: 2004-12-30, citation: "« Le montant de la pension de retraite est fixé par l'assemblée générale sur proposition du conseil d'administration. »"}
+  - id: JORFARTI000001653736
+    article: "décret n° 2004-1449 du 23 décembre 2004, article 4"
+    publie_le: 2004-12-30
+    change: >-
+      ses dispositions sur la pension s'appliquent depuis le 1er janvier 2004 ; son III
+      garde les modalités d'avant 2004 à qui comptait au 31 décembre 2003 au moins
+      cent soixante-neuf trimestres à la caisse et continue d'exercer, si elles lui
+      sont plus favorables
+  nee_de: LEGIARTI000006744100
+  bornes:
+    liquidation.date_effet: [2004-01-01, 2010-07-02]
+  contenu:
+    droit: >-
+      le forfait entier dès cent soixante trimestres validés par la caisse ; de
+      soixante à cent cinquante-neuf, le forfait × trimestres / 160 ; sous soixante,
+      l'AVTS × trimestres / 60
+    parametres: {denominateur: 160, seuil_trimestres: 60, sous_le_seuil: avts, denominateur_avts: 60}
+    conditions: >-
+      le dénominateur de l'AVTS est la pratique de la caisse : « L'AVTS pour 60
+      trimestres est de 3 379,92 € » (barème 2016) ; le texte dit seulement
+      « proportionnellement au nombre de trimestres validés »
+  exemples: aucun trouvé
+- id: duree_de_l_article_l_351_1
+  statut: lue
+  textes:
+  - id: LEGIARTI000022417469
+    article: "code de la sécurité sociale, R. 723-37"
+    en_vigueur: 2010-07-02
+    citation: >-
+      « 1° Si ce nombre est au moins égal à la durée d'assurance telle qu'elle résulte
+      de l'application du deuxième alinéa de l'article L. 351-1, le montant de la
+      pension de retraite est celui fixé en application de l'article R. 723-43 ; 2° Si
+      ce nombre est inférieur à la durée d'assurance [...] et au moins égal à
+      soixante, [...] calculé proportionnellement au nombre de trimestres validés ;
+      3° Si ce nombre est inférieur à soixante, il est fait application des
+      dispositions de l'article L. 723-11. »
+  - {id: JORFARTI000022414909, article: "décret n° 2010-734 du 30 juin 2010, article 2", publie_le: 2010-07-01}
+  nee_de: LEGIARTI000022417469
+  bornes:
+    liquidation.date_effet: [2010-07-02, 2017-01-01]
+  contenu:
+    droit: >-
+      le dénominateur devient la durée requise de la génération (L. 351-1) ; le seuil de
+      soixante trimestres et l'AVTS demeurent
+    parametres: {denominateur: duree_requise_de_la_generation, seuil_trimestres: 60, sous_le_seuil: avts, denominateur_avts: 60}
+  exemples: aucun trouvé
+- id: sans_seuil
+  statut: lue
+  textes:
+  - id: JORFARTI000033680703
+    article: "loi n° 2016-1827 du 23 décembre 2016, article 48"
+    publie_le: 2016-12-24
+    change: >-
+      abroge L. 723-11 ; « s'applique aux pensions prenant effet à compter du 1er
+      janvier 2017 »
+  - {id: LEGIARTI000034596074, article: "code de la sécurité sociale, R. 723-37", en_vigueur: 2017-05-06}
+  - id: LEGIARTI000038770282
+    article: "code de la sécurité sociale, R. 653-1"
+    en_vigueur: 2019-07-08
+    citation: >-
+      « 2° Si ce nombre est inférieur à la durée d'assurance telle qu'elle résulte de
+      l'application du deuxième alinéa de l'article L. 351-1, le montant de la pension
+      est celui fixé en application de l'article R. 653-7 calculé proportionnellement
+      au nombre de trimestres validés. »
+  - {id: LEGIARTI000047961076, article: "code de la sécurité sociale, R. 653-7", en_vigueur: 2023-09-01}
+  nee_de: JORFARTI000033680703
+  bornes:
+    liquidation.date_effet: [2017-01-01, null]
+  contenu:
+    droit: >-
+      le forfait × min(trimestres de la caisse, durée requise) / durée requise, sans
+      seuil. Entre le 1er janvier et le 6 mai 2017, R. 723-37, 3° renvoie à un article
+      abrogé : la loi l'emporte, et la fiche pratique « Ma retraite CNBF : quel montant
+      ? » (2024) décrit la même règle, sans seuil
+    parametres: {denominateur: duree_requise_de_la_generation, seuil_trimestres: null}
+  exemples: aucun trouvé
+approximations:
+- version: [loi_de_1948, pension_proportionnelle_de_1959, code_de_1985, quinze_ans, fraction_de_l_allocation]
+  ecart: >-
+    l'année d'exercice se compte au trimestre, non à l'année arrondie à six mois
+    (R. 723-38) : au plus un an de durée d'écart
+  effet: au plus 2,5 % de la pension
+- version: [loi_de_2003, duree_de_l_article_l_351_1]
+  ecart: >-
+    le III de l'article 4 du décret n° 2004-1449 (les modalités d'avant 2004, et la
+    « majoration au-delà de 220 trimestres » que le barème imprime, 4 811 € en 2026)
+    n'est pas servi : sa règle d'avant 2004 n'est pas dans le code
+  effet: non mesuré (carrières de plus de cinquante-cinq ans d'exercice)
+- version: [fraction_de_l_allocation, loi_de_2003, duree_de_l_article_l_351_1]
+  ecart: >-
+    la fraction de l'AVTS servie sous soixante trimestres n'est ni minorée par la
+    décote ni majorée par la surcote : aucun texte lu ne dit si R. 723-38 et R. 723-39,
+    qui visent « la pension », s'appliquent à la fraction de L. 723-11
+  effet: >-
+    né en octobre 1951, parti à 64 ans avec quarante trimestres : 1 971,64 € servis,
+    1 873,06 € si la décote s'appliquait
+- version: [loi_de_1948, pension_proportionnelle_de_1959]
+  ecart: >-
+    R. 723-35 date la pension proportionnelle par la cessation « survenue
+    postérieurement au 1er janvier 1959 », le modèle par la date d'effet, qui la suit :
+    l'avocat qui cesse avant 1959 et liquide après est servi au prorata
+  effet: cohortes nées avant 1894 seulement
+textes_sans_effet:
+- id: LEGIARTI000021537907
+  article: code de la sécurité sociale, L. 643-1
+  en_vigueur: 2009-12-28
+  motif: >-
+    la fiche ne lit L. 643-1 que par le renvoi de L. 723-11 dans sa rédaction de 1992
+    à 2003 (version `fraction_de_l_allocation`) ; depuis le 1er janvier 2004, la
+    fraction servie sous soixante trimestres est celle de l'AVTS, que R. 723-37, 3°
+    fixe sans passer par L. 643-1 : « La fraction de l'allocation aux vieux
+    travailleurs salariés est calculée proportionnellement au nombre de trimestres
+    validés par la Caisse nationale des barreaux français ». Une rédaction de
+    L. 643-1 de 2009 ne touche donc aucune pension de la CNBF
+code:
+  moteur: >-
+    le forfait du bloc `servi` au prorata des trimestres de la caisse sur
+    `duree_proratisation_trimestres` (160 jusqu'au 1er juillet 2010) ou la durée de
+    la génération ; sous `seuil_du_forfait`, rien ou l'AVTS au prorata ;
+    l'exercice d'avant 1948 par `exercice_valide_avant`
+  javascript: >-
+    moteur/js/droit/liquider.js : sousLeSeuilDuForfait, trimestresDAvantLeRegime,
+    dureeProratisation
+  parametres: >-
+    contenu.parametres de chaque version : age, annees_pension_entiere,
+    annees_pension_proportionnelle, arrondi_des_annees, denominateur, denominateur_avts,
+    existe, pension_proportionnelle, seuil_trimestres, sous_le_seuil ;
+    regimes/cnbf.yaml : seuil_du_forfait, exercice_valide_avant,
+    duree_proratisation_trimestres, pension_forfaitaire_annuelle
+  tests: [tests/test_avocats_regime_de_base.py]
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-11-24
+  lectures:
+  - type: legifrance
+    reference: >-
+      code de la sécurité sociale, L. 723-1 à L. 723-23, R. 723-1 à R. 723-56,
+      L. 651-1 à L. 653-8, R. 652-1 à R. 653-8 et D. 652-1, toutes leurs versions,
+      lues dans les index LEGI et JORF du dépôt
+    date: 2026-11-24
+  - type: autre
+    reference: >-
+      barèmes des cotisations et prestations de la CNBF de 2016 à 2026, et ses fiches
+      pratiques (dossier du projet architecture/avocats-regime-de-base/sources.md, avec
+      leurs empreintes)
+    date: 2026-11-24

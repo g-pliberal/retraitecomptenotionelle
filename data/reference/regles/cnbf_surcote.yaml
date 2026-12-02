@@ -4,13 +4,100 @@ intitule: >-
   Régime de base des avocats : la pension est majorée de 0,75 % par trimestre cotisé
   accompli du 1er janvier 2004 au 30 juin 2010, et de 1,25 % par trimestre accompli
   depuis le 1er juillet 2010, après l'âge de L. 351-1 et au-delà de la durée requise.
+domaine: decote_surcote
 regimes: [cnbf]
+etape: liquider_chaque_regime
+face: droit
 etat: conforme
 effet: >-
   La fiche servait 0,75 % à tout trimestre de surcote : un avocat né en 1945, parti
   à 68 ans en 2013, recevait 24 % au lieu de 28,25 %. Depuis le 23 septembre 2026,
   `surcote_bareme: cnbf` et deux lignes de `legislation/surcote_baremes.csv` ; tenu
   par tests/test_sections_juridiques.py.
+dates_qui_decident: [liquidation.date_effet]
+versions:
+- id: avant_2004
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006744100, article: "code de la sécurité sociale, L. 723-10-1, I", en_vigueur: 2004-01-01}
+  bornes:
+    liquidation.date_effet: [null, 2004-01-01]
+  contenu:
+    droit: aucune surcote avant la loi du 21 août 2003
+    parametres: {existe: false}
+  exemples: aucun trouvé
+  exemples_cherches: sans objet (2 décembre 2026)
+- id: loi_de_2003
+  statut: lue
+  textes:
+  - id: LEGIARTI000006752431
+    article: "code de la sécurité sociale, R. 723-39"
+    en_vigueur: 2004-12-30
+    citation: >-
+      « La majoration prévue au dernier alinéa du I de l'article L. 723-10-1 est
+      applicable au titre des périodes d'activité ayant donné lieu à cotisations à la
+      charge de l'assuré accomplies à compter du 1er janvier 2004 après l'âge prévu au
+      premier alinéa de l'article L. 351-1 et au-delà de la limite mentionnée au
+      deuxième alinéa du même article. Cette majoration est égale à 0,75 % par
+      trimestre. »
+  bornes:
+    liquidation.date_effet: [2004-01-01, 2010-07-02]
+  contenu:
+    parametres: {taux_par_trimestre: 0.0075}
+  exemples: aucun trouvé
+- id: deux_taux
+  statut: lue
+  textes:
+  - id: LEGIARTI000022417476
+    article: "code de la sécurité sociale, R. 723-39"
+    en_vigueur: 2010-07-02
+    citation: >-
+      « Cette majoration est égale à 0, 75 % par trimestre accompli à compter du 1er
+      janvier 2004 et avant le 1er juillet 2010 et à 1, 25 % par trimestre accompli à
+      compter du 1er juillet 2010. »
+  - {id: LEGIARTI000025014525, article: "code de la sécurité sociale, L. 723-10-1", en_vigueur: 2011-12-23}
+  - {id: LEGIARTI000038770288, article: "code de la sécurité sociale, R. 653-3", en_vigueur: 2019-07-08}
+  bornes:
+    liquidation.date_effet: [2010-07-02, 2023-09-01]
+  contenu:
+    parametres: {taux_par_trimestre: {avant_2010_07_01: 0.0075, depuis_2010_07_01: 0.0125}}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    aucun cas d'application publié ; la règle se lit dans :
+    CNBF, fiche « Ma retraite CNBF : quel montant ? » (2024) : « Une majoration de
+    0,75 % à partir du 1er janvier 2004 et 1,25 % à partir du 1er juillet 2010 »
+- id: loi_de_2023
+  statut: lue
+  textes:
+  - id: LEGIARTI000047453090
+    article: "code de la sécurité sociale, L. 653-2, avant-dernier alinéa"
+    en_vigueur: 2023-09-01
+    citation: >-
+      « Pour les assurés qui bénéficient d'au moins un trimestre de majoration de durée
+      d'assurance au titre des articles L. 351-4, L. 351-4-1 ou L. 351-5, la durée
+      d'assurance ayant donné lieu à cotisations à la charge de l'assuré, accomplie
+      l'année précédant l'âge mentionné à l'article L. 161-17-2, lorsque celui-ci est
+      égal ou supérieur à soixante-trois ans, et au delà de la limite mentionnée au
+      deuxième alinéa de l'article L. 351-1 ouvre droit à une majoration de pension »
+  - {id: LEGIARTI000053280412, article: "code de la sécurité sociale, L. 653-2", en_vigueur: 2025-12-31}
+  - {id: LEGIARTI000047985846, article: "code de la sécurité sociale, R. 653-3", en_vigueur: 2023-09-01}
+  nee_de: LEGIARTI000047453090
+  bornes:
+    liquidation.date_effet: [2023-09-01, null]
+  contenu:
+    droit: >-
+      les deux taux de `deux_taux`, et la surcote parentale : 1,25 % par trimestre
+      cotisé l'année qui précède l'âge légal, quatre au plus, la durée requise atteinte
+      (fiche `surcote_parentale`, `legislation/surcote_parentale.csv`)
+    parametres: {surcote_parentale: true}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    aucun cas d'application publié ; la règle se lit dans :
+    CNBF, fiche « Ma retraite CNBF : quel montant ? » (2024) : « une bonification de
+    leur retraite de base à raison de 1,25 % pour chaque trimestre cotisé
+    supplémentaire (dans la limite de 4 trimestres) entre 63 et 64 ans [...] Cette
+    surcote parentale ne s'applique qu'aux pensions prenant effet à compter du 1er
+    octobre 2023 » (le premier trimestre civil après le 1er septembre 2023)
 sources:
   lu_le: 2026-09-23
   prochaine_relecture: 2027-03-31
@@ -51,7 +138,8 @@ code:
     moteur/js/droit/ouvrir.js : ageSurcote, ageOuvertureCommun ; moteur/js/regimes.js :
     SurcoteBaremes
   parametres: >-
-    regimes/cnbf.yaml : surcote_par_trimestre, duree_requise_trimestres, age_ouverture ;
-    legislation/surcote_baremes.csv : cnbf
+    contenu.parametres de chaque version : existe, taux_par_trimestre,
+    surcote_parentale ; regimes/cnbf.yaml : surcote_par_trimestre,
+    duree_requise_trimestres, age_ouverture ; legislation/surcote_baremes.csv : cnbf
   tests: [tests/test_sections_juridiques.py, tests/js/moteur.test.js,
     tests/temoins/simulations.json]

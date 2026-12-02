@@ -24,7 +24,7 @@ import { Fiabilite } from "./serie.js";
 import { REGIME_DE_MAYOTTE } from "./macro.js";
 import { primesSoumises } from "./primes.js";
 import {
-  assietteDuCollaborateur, dispenseDeDebut, exemptionPasseLAge, secondePartDeRco,
+  assietteDeLExercice, assietteDuCollaborateur, dispenseDeDebut, forfaitDeLExercice, exemptionPasseLAge, secondePartDeRco,
 } from "./droit/acquerir.js";
 
 /** Le seul régime dont la contribution employeur est un taux d'équilibre. */
@@ -751,6 +751,14 @@ export class ConstructeurCompte {
           continue;
         }
 
+        // L'AVANT-DERNIÈRE ANNÉE et LE DÉBUT D'EXERCICE : le compte porte ce
+        // qui a été versé, sur l'assiette même que le régime prélève (voir
+        // `assietteDeLExercice`) ; sous le taux uniforme, plus haut, le régime
+        // ne fait que délimiter l'assiette, comme pour la dispense de début.
+        if (ligne.cotise) {
+          base = assietteDeLExercice(this.macro, periode, carriere, ligne, base, part,
+            this.macro.plafond_securite_sociale.valeur(annee)).base;
+        }
         let assiette = this._assiette(base, annee, borneBasse, borneHaute, part);
         // L'assiette d'avant tout minimum, que lit la seconde part de la RCO.
         const assietteSansMinimum = assiette;
@@ -810,11 +818,14 @@ export class ConstructeurCompte {
         // points, PLUS 11,35 % du revenu. Le forfait est dû quel que soit le
         // revenu et ne s'annule donc pas avec l'assiette.
         let forfait = 0.0;
-        if (periode.cotisation_forfaitaire_euros !== null
-            && periode.cotisation_forfaitaire_euros !== undefined) {
+        const forfaitDeLAnnee = forfaitDeLExercice(periode, carriere, ligne);
+        if (forfaitDeLAnnee !== null) {
           const reference = periode.cotisation_forfaitaire_annee || annee;
-          forfait = periode.cotisation_forfaitaire_euros
-            * this.macro.coefficientPrix(reference, annee) * part;
+          // L'année partielle : le forfait au prorata des mois, sauf là où le
+          // régime le veut entier (`forfait_entier_l_annee_partielle` : la
+          // CNBF avant 2023, R. 652-19).
+          forfait = forfaitDeLAnnee * this.macro.coefficientPrix(reference, annee)
+            * (periode.forfait_entier_l_annee_partielle ? 1.0 : part);
         }
         // LA COTISATION PAR CLASSES. La Cipav, avant 2023, ne prélevait ni un
         // taux ni un forfait : elle rangeait l'assuré dans un des huit paliers

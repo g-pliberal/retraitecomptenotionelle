@@ -21,7 +21,7 @@ inventaire:
   couverture: partiel
   statuts: [avocat]
   textes:
-    - {reference: "loi n° 48-1490 du 31 décembre 1948", id: null}
+    - {reference: "loi n° 48-50 du 12 janvier 1948 relative aux droits de plaidoirie des avocats", id: JORFTEXT000000695329}
     - {reference: "code de la sécurité sociale, L. 723-1 (rédaction de 1985)", id: LEGIARTI000006744085}
     - {reference: "code de la sécurité sociale, R. 653-3 (surcote à 0,75 % puis 1,25 % depuis le 1er juillet 2010)", id: LEGIARTI000047985846}
     - {reference: "code de la sécurité sociale, L. 653-3 (majoration pour trois enfants depuis 2023)", id: LEGIARTI000047453367}
@@ -36,7 +36,7 @@ structure:
   type_calcul: forfaitaire
 liquidation:
   - du: 1948-01-01
-    au: 2004-01-01
+    au: 1959-01-02
     age_ouverture: 65
     age_taux_plein: 65
     duree_requise_trimestres: 160
@@ -44,8 +44,28 @@ liquidation:
     salaire_reference: sans_objet
     decote_par_trimestre: null
     surcote_par_trimestre: null
+    effet_au_trimestre_civil: [1948-01-01, null]
+    seuil_du_forfait: {trimestres: 160, sous_le_seuil: aucune}
+    exercice_valide_avant: {avocat: 1948-01-13}
     avantages_non_contributifs: [reversion]
+    textes:
+      seuil_du_forfait: {id: LEGIARTI000006752984, depuis: "1985-12-21"}
+      exercice_valide_avant: {id: LEGIARTI000006752430, depuis: "1985-12-21"}
+      effet_au_trimestre_civil: {id: LEGIARTI000006752439, depuis: "1985-12-21"}
     notes: >-
+      AVANT 1959, LA PENSION ENTIÈRE SEULE : R. 723-35 n'ouvre la pension
+      proportionnelle qu'à une cessation « survenue postérieurement au
+      1er janvier 1959 » — la ligne suivante s'ouvre donc le 2 janvier, et la
+      pension qui prend effet le 1er janvier 1959 reste à celle-ci ; la pension entière demande quarante ans
+      d'exercice, stage compris (R. 723-30), l'exercice d'avant le 12 janvier
+      1948 compris (R. 723-36, R. 723-39). SUPPOSÉ : les décrets n° 55-413 et
+      n° 60-883 ne sont dans l'index que par leur sommaire ; la ligne reprend
+      la codification de 1985, faite à droit constant (fiche
+      `cnbf_pension_de_base`).
+      LA PENSION PREND EFFET au premier jour du trimestre civil qui suit
+      celui où les conditions sont remplies et la liquidation demandée
+      (R. 723-43, 1985 ; supposé avant, la codification étant faite à droit
+      constant ; fiche `cnbf_date_d_effet`).
       Régime de base FORFAITAIRE : la pension ne dépend pas du revenu mais
       de la durée. Dans un compte notionnel, cette déconnexion disparaît
       entièrement — c'est l'un des régimes les plus transformés par la
@@ -62,23 +82,97 @@ liquidation:
       aucune série historique n'en est publiée. Le report par les prix
       suppose que le forfait les a suivis, ce qui est vrai depuis les années
       2000 mais l'est moins avant.
+  - du: 1959-01-02
+    au: 1989-02-01
+    age_ouverture: 65
+    age_taux_plein: 65
+    duree_requise_trimestres: 160
+    taux_plein: 1.0
+    salaire_reference: sans_objet
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    effet_au_trimestre_civil: [1948-01-01, null]
+    seuil_du_forfait: {trimestres: 80, sous_le_seuil: aucune}
+    exercice_valide_avant: {avocat: 1948-01-13}
+    avantages_non_contributifs: [reversion]
+    textes:
+      seuil_du_forfait: {id: LEGIARTI000006752984, depuis: "1985-12-21"}
+      exercice_valide_avant: {id: LEGIARTI000006752430, depuis: "1985-12-21"}
+      effet_au_trimestre_civil: {id: LEGIARTI000006752439, depuis: "1985-12-21"}
+    notes: >-
+      LA PENSION PROPORTIONNELLE après vingt ans d'exercice, au prorata des
+      années sur les quarante de la pension entière ; rien en deçà (R. 723-35,
+      supposé avant le 21 décembre 1985). Pour le reste, la ligne précédente.
+  - du: 1989-02-01
+    au: 1992-01-01
+    age_ouverture: 65
+    age_taux_plein: 65
+    duree_requise_trimestres: 160
+    taux_plein: 1.0
+    salaire_reference: sans_objet
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    effet_au_trimestre_civil: [1948-01-01, null]
+    seuil_du_forfait: {trimestres: 60, sous_le_seuil: aucune}
+    exercice_valide_avant: {avocat: 1948-01-13}
+    avantages_non_contributifs: [reversion]
+    textes:
+      seuil_du_forfait: {id: LEGIARTI000006752985, depuis: "1989-02-01"}
+      exercice_valide_avant: {id: LEGIARTI000006752430, depuis: "1985-12-21"}
+      effet_au_trimestre_civil: {id: LEGIARTI000006752439, depuis: "1985-12-21"}
+    notes: >-
+      QUINZE ANS depuis le 1er février 1989 (R. 723-35) ; rien en deçà.
+  - du: 1992-01-01
+    au: 2004-01-01
+    age_ouverture: 65
+    age_taux_plein: 65
+    duree_requise_trimestres: 160
+    taux_plein: 1.0
+    salaire_reference: sans_objet
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    effet_au_trimestre_civil: [1948-01-01, null]
+    seuil_du_forfait: {trimestres: 60, sous_le_seuil: avts}
+    exercice_valide_avant: {avocat: 1948-01-13}
+    avantages_non_contributifs: [reversion]
+    textes:
+      seuil_du_forfait: {id: LEGIARTI000006744359, depuis: "1992-01-01"}
+      exercice_valide_avant: {id: LEGIARTI000006752430, depuis: "1985-12-21"}
+      effet_au_trimestre_civil: {id: LEGIARTI000006752439, depuis: "1985-12-21"}
+    notes: >-
+      DE 1992 À 2003, sous quinze ans, « une fraction de l'allocation visée à
+      l'article L. 643-1 en fonction de cette durée » (L. 723-11), elle-même
+      au plus l'AVTS : SUPPOSÉE l'AVTS au prorata des trimestres sur soixante,
+      la règle que la caisse appliquera de 2004 à 2016.
   - du: 2004-01-01
-    au: 2016-01-01
+    au: 2010-04-01
     age_ouverture: 62
     age_ouverture_par_generation: age_legal_par_generation
     age_taux_plein: 67
     age_taux_plein_par_generation: age_annulation_decote
     duree_requise_trimestres: 172
     duree_requise_par_generation: duree_requise_par_generation
+    duree_proratisation_trimestres: 160
     taux_plein: 1.0
     salaire_reference: sans_objet
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0075
     surcote_bareme: cnbf_surcote
+    effet_au_trimestre_civil: [2004-01-01, null]
+    seuil_du_forfait: {trimestres: 60, sous_le_seuil: avts, pensions_jusqu_au: 2017-01-01}
     avantages_non_contributifs: [reversion]
     textes:
       age_ouverture_par_generation: {id: LEGIARTI000006744100, depuis: "2004-01-01"}
+      effet_au_trimestre_civil: {id: LEGIARTI000006752992, depuis: "2004-01-01"}
+      seuil_du_forfait: {id: LEGIARTI000006744360, depuis: "2004-01-01"}
     notes: >-
+      CENT SOIXANTE : jusqu'au 1er juillet 2010, le forfait entier dès cent
+      soixante trimestres validés par la caisse, au prorata au-dessous
+      (R. 723-37, 1°, appliqué depuis le 1er janvier 2004 par le décret
+      n° 2004-1449, article 4) ; la proratisation se fait sur le plus petit
+      de 160 et de la durée de la génération (fiche `cnbf_pension_de_base`).
+      LA PENSION PREND EFFET au premier jour du trimestre civil qui suit la
+      demande (R. 723-44, puis R. 653-8 ; fiche `cnbf_date_d_effet`).
       AVANT 2016, AUCUN BARÈME PUBLIÉ : la période porte les valeurs
       du barème de 2016 — pension de 16 581 €, forfait de 1 510 €,
       3,0 % proportionnels — ramenées par l'indice des prix. Les
@@ -136,7 +230,35 @@ liquidation:
       2017 à 2020, et la cotisation surestimée d'environ 8 %. La série
       est portée depuis le 23 septembre 2026 : une période par barème de
       2016 à 2026, avec celui de 2024 lu dans Internet Archive.
-  - du: 2016-01-01
+  - du: 2010-04-01
+    au: 2010-07-02
+    age_ouverture: 62
+    age_ouverture_par_generation: age_legal_par_generation
+    age_taux_plein: 67
+    age_taux_plein_par_generation: age_annulation_decote
+    duree_requise_trimestres: 172
+    duree_requise_par_generation: duree_requise_par_generation
+    duree_proratisation_trimestres: 160
+    taux_plein: 1.0
+    salaire_reference: sans_objet
+    decote_par_trimestre: 0.0125
+    surcote_par_trimestre: 0.0075
+    surcote_bareme: cnbf_surcote
+    effet_au_trimestre_civil: [2004-01-01, null]
+    seuil_du_forfait: {trimestres: 60, sous_le_seuil: avts, pensions_jusqu_au: 2017-01-01}
+    avantages_non_contributifs: [reversion, mda]
+    textes:
+      age_ouverture_par_generation: {id: LEGIARTI000006744100, depuis: "2004-01-01"}
+      effet_au_trimestre_civil: {id: LEGIARTI000006752992, depuis: "2004-01-01"}
+      seuil_du_forfait: {id: LEGIARTI000006744360, depuis: "2004-01-01"}
+      mda: {id: LEGIARTI000021537913, depuis: "2010-04-01"}
+    notes: >-
+      LA MAJORATION DE DURÉE POUR ENFANTS : L. 723-10-1-1 ouvre L. 351-4 aux
+      pensions prenant effet à compter du 1er avril 2010 (loi n° 2009-1646,
+      article 65, VIII) ; R. 723-40, 5°, puis R. 653-4, 5° la comptent comme
+      trimestres de la caisse (fiche `cnbf_majoration_duree_assurance`).
+      Pour le reste, la ligne précédente, dont la note dit tout.
+  - du: 2010-07-02
     au: 2023-09-01
     age_ouverture: 62
     age_ouverture_par_generation: age_legal_par_generation
@@ -149,11 +271,20 @@ liquidation:
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0075
     surcote_bareme: cnbf_surcote
-    avantages_non_contributifs: [reversion]
+    effet_au_trimestre_civil: [2004-01-01, null]
+    seuil_du_forfait: {trimestres: 60, sous_le_seuil: avts, pensions_jusqu_au: 2017-01-01}
+    avantages_non_contributifs: [reversion, mda]
+    textes:
+      age_ouverture_par_generation: {id: LEGIARTI000006744100, depuis: "2004-01-01"}
+      effet_au_trimestre_civil: {id: LEGIARTI000006752992, depuis: "2004-01-01"}
+      seuil_du_forfait: {id: LEGIARTI000006744360, depuis: "2004-01-01"}
+      duree_requise_par_generation: {id: LEGIARTI000022417469, depuis: "2010-07-02"}
     notes: >-
-      Barème CNBF 2016 : retraite de base forfaitaire de 16 581 €
-      au taux plein  cotisation forfaitaire de 1 510 € à partir de la
-      sixième année, 3,0 % du revenu net.
+      LE DÉCRET n° 2010-734 remplace « cent soixante » par la durée de
+      L. 351-1 : la proratisation se fait sur la durée de la génération.
+      Pour le reste, les deux lignes précédentes. Le barème de 2016, le
+      premier publié, ne change que les montants (bloc `servi`) : la ligne
+      de 2016, qui ne coupait rien, est fondue dans celle-ci.
   - du: 2023-09-01
     age_ouverture: 62
     age_ouverture_par_generation: age_legal_par_generation
@@ -166,7 +297,10 @@ liquidation:
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0075
     surcote_bareme: cnbf_surcote
-    avantages_non_contributifs: [reversion, majoration_enfants]
+    effet_au_trimestre_civil: [2004-01-01, null]
+    avantages_non_contributifs: [reversion, mda, majoration_enfants, surcote_parentale]
+    textes:
+      surcote_parentale: {id: LEGIARTI000047453090, depuis: "2023-09-01"}
     notes: >-
       AU 1er SEPTEMBRE 2023, et non au 1er janvier 2024 : L. 653-3
       s'applique « aux pensions prenant effet à compter du 1er septembre
@@ -181,84 +315,346 @@ liquidation:
       trois enfants (`majoration_enfants`). La fiche la date de 2024, à
       l'année près, comme la surcote de la CNAVPL de la même loi ; la caisse
       écrit « au 1er octobre 2023 ou postérieure pour le régime de base ».
-      La majoration de durée d'assurance que le même article ouvre
-      (L. 351-4 à L. 351-4-2) n'est pas portée.
+      L. 653-2, avant-dernier alinéa, y ajoute la surcote parentale
+      (`surcote_parentale`) ; la majoration de durée pour enfants est
+      portée depuis le 1er avril 2010 (`mda`). Avec la date d'effet au
+      trimestre civil, la première pension de la ligne prend effet le
+      1er octobre 2023, la date qu'écrit la caisse.
 cotisation:
   - du: 1948-01-01
-    au: 2004-01-01
-    assiette: forfaitaire
-    taux_cotisation_retraite: 0.09
-  - du: 2004-01-01
+    au: 1992-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 1510
+    cotisation_forfaitaire_par_annee_d_exercice: [275, 552, 867, 1182, 1182, 1510]
+    forfait_entier_l_annee_partielle: true
+    cotisation_forfaitaire_annee: 2016
+    notes: >-
+      L. 723-5 (1985) : la caisse perçoit les droits de plaidoirie et « une
+      cotisation annuelle obligatoire », forfaitaire. AUCUNE COTISATION SUR LE
+      REVENU : la proportionnelle naît de la loi du 19 janvier 1991, et le 9 %
+      du revenu que portait cette ligne n'avait pas de texte (fiche
+      `cnbf_cotisation_proportionnelle`). Le forfait est celui de 2016 ramené
+      par les prix, aucun montant n'étant publié avant 2016, et sa gradation
+      selon l'ancienneté de même (L. 723-5 : « graduée suivant l'âge lors de
+      la prestation de serment et l'ancienneté » ; fiche
+      `cnbf_cotisation_forfaitaire`).
+  - du: 1992-01-01
+    au: 2001-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.014
+    assiette_annee_de_revenu: {avocat: 2}
+    assiette_de_debut: {avocat: [3, 2]}
+    cotisation_forfaitaire_euros: 1510
+    cotisation_forfaitaire_par_annee_d_exercice: [275, 552, 867, 1182, 1182, 1510]
+    forfait_entier_l_annee_partielle: true
+    cotisation_forfaitaire_annee: 2016
+    notes: >-
+      Décret n° 92-923, article 1 : 1,4 % « pour l'exercice 1992 », sur le
+      revenu de l'avant-dernière année (R. 723-16-1) ; les deux premières
+      années, le tiers puis la moitié du plafond de la sécurité sociale
+      (`assiette_de_debut`). SUPPOSÉS : le taux de 1993 à 2000, qu'aucun autre
+      texte ne fixe, et l'absence de plafond, introuvable.
+  - du: 2001-01-01
+    au: 2002-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.02
+    assiette_annee_de_revenu: {avocat: 2}
+    assiette_de_debut: {avocat: [3, 2]}
+    cotisation_forfaitaire_euros: 1510
+    cotisation_forfaitaire_par_annee_d_exercice: [275, 552, 867, 1182, 1182, 1510]
+    forfait_entier_l_annee_partielle: true
+    cotisation_forfaitaire_annee: 2016
+    notes: >-
+      Décret n° 2000-1327 : 2 %.
+  - du: 2002-01-01
+    au: 2012-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.02
+    assiette_annee_de_revenu: {avocat: 2}
+    assiette_de_debut: {avocat: [3, 2]}
+    cotisation_forfaitaire_euros: 1510
+    cotisation_forfaitaire_par_annee_d_exercice: [275, 552, 867, 1182, 1182, 1510]
+    forfait_entier_l_annee_partielle: true
+    cotisation_forfaitaire_annee: 2016
+    reduction_du_forfait_a_l_accouchement: 0.25
+    notes: >-
+      Décret n° 2000-1327 : 2 % « dans la limite de sept fois la première
+      tranche » de la complémentaire, première tranche d'avant 2016
+      introuvable : le plafond n'est pas porté. Revenu de l'avant-dernière
+      année (R. 723-19). Depuis le 18 janvier 2002, le quart du forfait
+      est remis l'année d'un accouchement (L. 723-5-1, puis L. 652-8).
+  - du: 2012-01-01
+    au: 2013-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.0203
+    assiette_annee_de_revenu: {avocat: 2}
+    assiette_de_debut: {avocat: [3, 2]}
+    cotisation_forfaitaire_euros: 1510
+    cotisation_forfaitaire_par_annee_d_exercice: [275, 552, 867, 1182, 1182, 1510]
+    forfait_entier_l_annee_partielle: true
+    cotisation_forfaitaire_annee: 2016
+    reduction_du_forfait_a_l_accouchement: 0.25
+    notes: >-
+      D. 723-2-0 (LEGIARTI000026117523) : 2,03 % en 2012.
+  - du: 2013-01-01
+    au: 2014-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.022
+    cotisation_forfaitaire_euros: 1510
+    cotisation_forfaitaire_par_annee_d_exercice: [275, 552, 867, 1182, 1182, 1510]
+    forfait_entier_l_annee_partielle: true
+    cotisation_forfaitaire_annee: 2016
+    reduction_du_forfait_a_l_accouchement: 0.25
+    notes: >-
+      D. 723-2-0 : 2,20 % en 2013 ; depuis 2013, le revenu de l'année,
+      régularisé (L. 723-5 rédigé le 23 décembre 2011 ; R. 723-19 du
+      31 décembre 2012).
+  - du: 2014-01-01
+    au: 2015-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.026
+    cotisation_forfaitaire_euros: 1510
+    cotisation_forfaitaire_par_annee_d_exercice: [275, 552, 867, 1182, 1182, 1510]
+    forfait_entier_l_annee_partielle: true
+    cotisation_forfaitaire_annee: 2016
+    reduction_du_forfait_a_l_accouchement: 0.25
+    notes: >-
+      D. 723-2-0 (LEGIARTI000028435862) : 2,60 % en 2014.
+  - du: 2015-01-01
     au: 2016-01-01
     assiette: deplafonnee
-    taux_cotisation_retraite: 0.0300
+    taux_cotisation_retraite: 0.028
     cotisation_forfaitaire_euros: 1510
+    cotisation_forfaitaire_par_annee_d_exercice: [275, 552, 867, 1182, 1182, 1510]
+    forfait_entier_l_annee_partielle: true
     cotisation_forfaitaire_annee: 2016
+    reduction_du_forfait_a_l_accouchement: 0.25
+    notes: >-
+      D. 723-2-0 (LEGIARTI000029924547) : 2,80 % en 2015.
   - du: 2016-01-01
     au: 2017-01-01
     assiette: deplafonnee
-    taux_cotisation_retraite: 0.0300
+    borne_basse_euros: 0
+    borne_haute_euros: 291718
+    taux_cotisation_retraite: 0.03
     cotisation_forfaitaire_euros: 1510
+    cotisation_forfaitaire_par_annee_d_exercice: [275, 552, 867, 1182, 1182, 1510]
+    forfait_entier_l_annee_partielle: true
     cotisation_forfaitaire_annee: 2016
+    reduction_du_forfait_a_l_accouchement: 0.25
+    notes: >-
+      DEPUIS 2016, LES BARÈMES : la proportionnelle « dans la limite » de
+      sept fois la première tranche de la complémentaire (D. 723-1-1, puis
+      D. 652-1 ; R. 652-32), 291 718 € de 2016 à 2020, 297 549 € depuis
+      2021 ; le forfait de croisière du barème de l'année.
+  - du: 2016-01-01
+    au: 2017-01-01
+    tranche: 2
+    assiette: deplafonnee
+    borne_basse_euros: 0
+    borne_haute_euros: 291718
+    taux_cotisation_retraite: 0.02040816
+    assiette_annee_de_revenu: {avocat: 2}
+    notes: >-
+      CONTRIBUTION ÉQUIVALENTE AUX DROITS DE PLAIDOIRIE : 13 € par 637 €
+      du revenu de l'avant-dernière année, sous le même plafond (R. 652-31,
+      R. 652-32 ; fiche `cnbf_droits_de_plaidoirie`) ; l'avocat qui plaide
+      en déduit les droits versés, que le modèle ne connaît pas : chacun
+      paie la contribution de qui ne plaide pas.
   - du: 2017-01-01
     au: 2018-01-01
     assiette: deplafonnee
-    taux_cotisation_retraite: 0.0310
+    borne_basse_euros: 0
+    borne_haute_euros: 291718
+    taux_cotisation_retraite: 0.031
     cotisation_forfaitaire_euros: 1525
+    cotisation_forfaitaire_par_annee_d_exercice: [278, 558, 876, 1194, 1194, 1525]
+    forfait_entier_l_annee_partielle: true
     cotisation_forfaitaire_annee: 2017
+    reduction_du_forfait_a_l_accouchement: 0.25
+  - du: 2017-01-01
+    au: 2018-01-01
+    tranche: 2
+    assiette: deplafonnee
+    borne_basse_euros: 0
+    borne_haute_euros: 291718
+    taux_cotisation_retraite: 0.02188552
+    assiette_annee_de_revenu: {avocat: 2}
   - du: 2018-01-01
     au: 2019-01-01
     assiette: deplafonnee
-    taux_cotisation_retraite: 0.0310
+    borne_basse_euros: 0
+    borne_haute_euros: 291718
+    taux_cotisation_retraite: 0.031
     cotisation_forfaitaire_euros: 1540
+    cotisation_forfaitaire_par_annee_d_exercice: [281, 564, 885, 1206, 1206, 1540]
+    forfait_entier_l_annee_partielle: true
     cotisation_forfaitaire_annee: 2018
+    reduction_du_forfait_a_l_accouchement: 0.25
+  - du: 2018-01-01
+    au: 2019-01-01
+    tranche: 2
+    assiette: deplafonnee
+    borne_basse_euros: 0
+    borne_haute_euros: 291718
+    taux_cotisation_retraite: 0.02155887
+    assiette_annee_de_revenu: {avocat: 2}
   - du: 2019-01-01
     au: 2020-01-01
     assiette: deplafonnee
-    taux_cotisation_retraite: 0.0310
+    borne_basse_euros: 0
+    borne_haute_euros: 291718
+    taux_cotisation_retraite: 0.031
     cotisation_forfaitaire_euros: 1555
+    cotisation_forfaitaire_par_annee_d_exercice: [284, 570, 894, 1218, 1218, 1555]
+    forfait_entier_l_annee_partielle: true
     cotisation_forfaitaire_annee: 2019
+    reduction_du_forfait_a_l_accouchement: 0.25
+  - du: 2019-01-01
+    au: 2020-01-01
+    tranche: 2
+    assiette: deplafonnee
+    borne_basse_euros: 0
+    borne_haute_euros: 291718
+    taux_cotisation_retraite: 0.0226087
+    assiette_annee_de_revenu: {avocat: 2}
   - du: 2020-01-01
     au: 2021-01-01
     assiette: deplafonnee
-    taux_cotisation_retraite: 0.0310
+    borne_basse_euros: 0
+    borne_haute_euros: 291718
+    taux_cotisation_retraite: 0.031
     cotisation_forfaitaire_euros: 1190
+    cotisation_forfaitaire_par_annee_d_exercice: [58, 116, 182, 932, 932, 1190]
+    forfait_entier_l_annee_partielle: true
     cotisation_forfaitaire_annee: 2020
+    reduction_du_forfait_a_l_accouchement: 0.25
+    notes: >-
+      Le forfait est celui du barème RÉVISÉ, réduit de 25 % au titre
+      de la crise sanitaire (1 586 € avant la mesure).
+  - du: 2020-01-01
+    au: 2021-01-01
+    tranche: 2
+    assiette: deplafonnee
+    borne_basse_euros: 0
+    borne_haute_euros: 291718
+    taux_cotisation_retraite: 0.02394107
+    assiette_annee_de_revenu: {avocat: 2}
   - du: 2021-01-01
     au: 2022-01-01
     assiette: deplafonnee
-    taux_cotisation_retraite: 0.0310
+    borne_basse_euros: 0
+    borne_haute_euros: 297549
+    taux_cotisation_retraite: 0.031
     cotisation_forfaitaire_euros: 1610
+    cotisation_forfaitaire_par_annee_d_exercice: [294, 590, 926, 1261, 1261, 1610]
+    forfait_entier_l_annee_partielle: true
     cotisation_forfaitaire_annee: 2021
+    reduction_du_forfait_a_l_accouchement: 0.25
+  - du: 2021-01-01
+    au: 2022-01-01
+    tranche: 2
+    assiette: deplafonnee
+    borne_basse_euros: 0
+    borne_haute_euros: 297549
+    taux_cotisation_retraite: 0.02372263
+    assiette_annee_de_revenu: {avocat: 2}
   - du: 2022-01-01
     au: 2023-01-01
     assiette: deplafonnee
-    taux_cotisation_retraite: 0.0310
+    borne_basse_euros: 0
+    borne_haute_euros: 297549
+    taux_cotisation_retraite: 0.031
     cotisation_forfaitaire_euros: 1658
+    cotisation_forfaitaire_par_annee_d_exercice: [303, 608, 954, 1299, 1299, 1658]
+    forfait_entier_l_annee_partielle: true
     cotisation_forfaitaire_annee: 2022
+    reduction_du_forfait_a_l_accouchement: 0.25
+  - du: 2022-01-01
+    au: 2023-01-01
+    tranche: 2
+    assiette: deplafonnee
+    borne_basse_euros: 0
+    borne_haute_euros: 297549
+    taux_cotisation_retraite: 0.02559055
+    assiette_annee_de_revenu: {avocat: 2}
   - du: 2023-01-01
     au: 2024-01-01
     assiette: deplafonnee
-    taux_cotisation_retraite: 0.0310
+    borne_basse_euros: 0
+    borne_haute_euros: 297549
+    taux_cotisation_retraite: 0.031
     cotisation_forfaitaire_euros: 1774
+    cotisation_forfaitaire_par_annee_d_exercice: [324, 651, 1021, 1390, 1390, 1774]
     cotisation_forfaitaire_annee: 2023
+    reduction_du_forfait_a_l_accouchement: 0.25
+  - du: 2023-01-01
+    au: 2024-01-01
+    tranche: 2
+    assiette: deplafonnee
+    borne_basse_euros: 0
+    borne_haute_euros: 297549
+    taux_cotisation_retraite: 0.02380952
+    assiette_annee_de_revenu: {avocat: 2}
   - du: 2024-01-01
     au: 2025-01-01
     assiette: deplafonnee
-    taux_cotisation_retraite: 0.0310
+    borne_basse_euros: 0
+    borne_haute_euros: 297549
+    taux_cotisation_retraite: 0.031
     cotisation_forfaitaire_euros: 1845
+    cotisation_forfaitaire_par_annee_d_exercice: [337, 677, 1062, 1446, 1446, 1845]
     cotisation_forfaitaire_annee: 2024
+    reduction_du_forfait_a_l_accouchement: 0.25
+  - du: 2024-01-01
+    au: 2025-01-01
+    tranche: 2
+    assiette: deplafonnee
+    borne_basse_euros: 0
+    borne_haute_euros: 297549
+    taux_cotisation_retraite: 0.02288732
+    assiette_annee_de_revenu: {avocat: 2}
   - du: 2025-01-01
     au: 2026-01-01
     assiette: deplafonnee
-    taux_cotisation_retraite: 0.0320
+    borne_basse_euros: 0
+    borne_haute_euros: 297549
+    taux_cotisation_retraite: 0.032
     cotisation_forfaitaire_euros: 1921
+    cotisation_forfaitaire_par_annee_d_exercice: [351, 705, 1106, 1505, 1505, 1921]
     cotisation_forfaitaire_annee: 2025
+    reduction_du_forfait_a_l_accouchement: 0.25
+  - du: 2025-01-01
+    au: 2026-01-01
+    tranche: 2
+    assiette: deplafonnee
+    borne_basse_euros: 0
+    borne_haute_euros: 297549
+    taux_cotisation_retraite: 0.02268761
+    assiette_annee_de_revenu: {avocat: 2}
   - du: 2026-01-01
     assiette: deplafonnee
-    taux_cotisation_retraite: 0.0320
+    borne_basse_euros: 0
+    borne_haute_euros: 297549
+    taux_cotisation_retraite: 0.032
     cotisation_forfaitaire_euros: 1988
+    cotisation_forfaitaire_par_annee_d_exercice: [363, 730, 1145, 1558, 1558, 1988]
     cotisation_forfaitaire_annee: 2026
+    reduction_du_forfait_a_l_accouchement: 0.25
+  - du: 2026-01-01
+    tranche: 2
+    assiette: deplafonnee
+    borne_basse_euros: 0
+    borne_haute_euros: 297549
+    taux_cotisation_retraite: 0.02264808
+    assiette_annee_de_revenu: {avocat: 2}
+    notes: >-
+      CONTRIBUTION ÉQUIVALENTE AUX DROITS DE PLAIDOIRIE : 13 € par 574 €
+      du revenu de l'avant-dernière année, sous le même plafond (R. 652-31,
+      R. 652-32 ; fiche `cnbf_droits_de_plaidoirie`) ; l'avocat qui plaide
+      en déduit les droits versés, que le modèle ne connaît pas : chacun
+      paie la contribution de qui ne plaide pas.
 servi:
   - du: 1948-01-01
     au: 2017-01-01

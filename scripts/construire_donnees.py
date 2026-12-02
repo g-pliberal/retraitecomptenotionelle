@@ -924,6 +924,16 @@ def _champs_du_paquet(p) -> dict:
                 **({"assiette_de_debut": {statut: list(diviseurs) for statut, diviseurs
                                           in p.assiette_de_debut}}
                    if p.assiette_de_debut else {}),
+                # Celles de la CNBF : absent, le forfait de croisière
+                # chaque année, sans remise à l'accouchement.
+                **({"cotisation_forfaitaire_par_annee_d_exercice": list(
+                       p.cotisation_forfaitaire_par_annee_d_exercice)}
+                   if p.cotisation_forfaitaire_par_annee_d_exercice else {}),
+                **({"forfait_entier_l_annee_partielle": True}
+                   if p.forfait_entier_l_annee_partielle else {}),
+                **({"reduction_du_forfait_a_l_accouchement":
+                       p.reduction_du_forfait_a_l_accouchement}
+                   if p.reduction_du_forfait_a_l_accouchement else {}),
                 # Celles du NRCO des commerçants de 2004 à 2008 : absent,
                 # aucun forfait en bases mensuelles.
                 **({"assiette_de_debut_en_bases_mensuelles": {
@@ -1048,6 +1058,13 @@ def _regles_des_sections(p) -> dict:
         # CAVOM, la CARPIMKO, la CAVP, la CARMF depuis le 18 juillet 2026.
         "effet_au_trimestre_civil": (list(p.effet_au_trimestre_civil)
                                      if p.effet_au_trimestre_civil else None),
+        # La CNBF : le seuil de durée de son forfait jusqu'aux pensions de
+        # 2016, et l'exercice d'avant le 12 janvier 1948.
+        "seuil_du_forfait": (dict(zip(("trimestres", "sous_le_seuil", "pensions_jusqu_au"),
+                                      p.seuil_du_forfait))
+                             if p.seuil_du_forfait else None),
+        "exercice_valide_avant": (dict(p.exercice_valide_avant)
+                                  if p.exercice_valide_avant else None),
     }
     return {cle: valeur for cle, valeur in champs.items() if valeur is not None}
 

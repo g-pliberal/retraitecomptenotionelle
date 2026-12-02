@@ -121,6 +121,104 @@ export function anneesDejaExercees(carriere, affiliation, annee, maximum) {
 }
 
 /**
+ * L'assiette de l'exercice quand elle n'est pas le revenu de l'année.
+ *
+ * L'AVANT-DERNIÈRE ANNÉE (`assiette_annee_de_revenu`) : jusqu'aux cotisations
+ * de 2008, le RCO des artisans et celui des commerçants sont assis sur le
+ * revenu de l'avant-dernière année, sans ajustement, l'exercice ouvert depuis
+ * deux ans ; celui du conjoint collaborateur à l'option, de 2007 à 2012, sur
+ * la fraction du revenu du chef de l'avant-dernière année, que porte sa ligne
+ * de cette année-là, et au forfait sur celui de l'année ; l'avocat à la CNBF
+ * jusqu'en 2012 (R. 723-19). LE DÉBUT D'EXERCICE (`assiette_de_debut`,
+ * `assiette_de_debut_en_bases_mensuelles`) : l'artisan qui commence cotise au
+ * RCO sur un tiers, puis sur la moitié du plafond, jusqu'en 2008, l'avocat de
+ * même à la CNBF de 1992 à 2012 ; le commerçant au NRCO, sur dix-huit puis
+ * vingt-sept bases mensuelles des prestations familiales, de 2004 à 2008.
+ * Les points (`acquerirLesDroits`) et le compte (`ConstructeurCompte`) la
+ * lisent tous deux : le compte porte ce qui a été versé.
+ *
+ * @returns {{base: number, forfaitDeDebut: boolean}}
+ */
+export function assietteDeLExercice(macro, periode, carriere, ligne, base, part, passPlein) {
+  const decalage = periode.assiette_annee_de_revenu?.[ligne.affiliation];
+  if (decalage && ligne.cotise && CONJOINTS_COLLABORATEURS.has(ligne.affiliation)) {
+    const anterieur = ligne.forfait_conjoint ? 0.0
+      : revenuALOption(carriere, ligne.affiliation, ligne.annee - decalage);
+    if (anterieur > 0) {
+      base = anterieur * part;
+    }
+  } else if (decalage && ligne.cotise) {
+    // L'exercice plus jeune que le décalage : le revenu de l'année visée,
+    // nul s'il n'y en a pas — le forfait du début, qui suit, le remplace là
+    // où le régime en a un (RCO, CNBF jusqu'en 2012) ; la contribution
+    // équivalente aux droits de plaidoirie n'a rien à prélever (R. 652-31).
+    base = revenuDeLAnnee(carriere, ligne.affiliation, ligne.annee - decalage) * part;
+  }
+  let forfaitDeDebut = false;
+  const diviseurs = periode.assiette_de_debut?.[ligne.affiliation];
+  if (diviseurs && ligne.cotise) {
+    const rang = anneesDejaExercees(carriere, ligne.affiliation, ligne.annee,
+      diviseurs.length);
+    if (rang < diviseurs.length) {
+      base = passPlein / diviseurs[rang] * part;
+      forfaitDeDebut = true;
+    }
+  }
+  const multiples = periode.assiette_de_debut_en_bases_mensuelles?.[ligne.affiliation];
+  if (multiples && ligne.cotise) {
+    const rang = anneesDejaExercees(carriere, ligne.affiliation, ligne.annee,
+      multiples.length);
+    if (rang < multiples.length) {
+      base = multiples[rang]
+        * macro.base_mensuelle_prestations_familiales.valeur(ligne.annee - 1)
+        * part;
+      forfaitDeDebut = true;
+    }
+  }
+  return { base, forfaitDeDebut };
+}
+
+/**
+ * Le forfait de l'année en euros de `cotisation_forfaitaire_annee`, avant les
+ * prix et la part de l'année : `cotisation_forfaitaire_euros`, ou, GRADUÉ
+ * selon l'ancienneté (`cotisation_forfaitaire_par_annee_d_exercice`), la
+ * valeur du rang de l'année parmi celles que l'assuré a cotisées au même
+ * statut, la dernière au-delà et dès soixante-cinq ans (L. 652-7) ; moins la
+ * part remise l'année d'un accouchement
+ * (`reduction_du_forfait_a_l_accouchement`, L. 652-8). `null` : aucun forfait.
+ */
+export function forfaitDeLExercice(periode, carriere, ligne) {
+  if (periode.cotisation_forfaitaire_euros === null
+      || periode.cotisation_forfaitaire_euros === undefined) {
+    return null;
+  }
+  let forfait = periode.cotisation_forfaitaire_euros;
+  const gradue = periode.cotisation_forfaitaire_par_annee_d_exercice;
+  if (gradue && gradue.length) {
+    let rang = 0;
+    if (ligne.annee - carriere.annee_naissance >= 65) {
+      rang = gradue.length - 1;
+    } else {
+      const avant = new Set();
+      for (const l of carriere.lignes) {
+        if (l.annee < ligne.annee && l.affiliation === ligne.affiliation && l.cotise) {
+          avant.add(l.annee);
+        }
+      }
+      rang = Math.min(avant.size, gradue.length - 1);
+    }
+    forfait = gradue[rang];
+  }
+  const remise = periode.reduction_du_forfait_a_l_accouchement;
+  if (remise && carriere.sexe === "F"
+      && carriere.naissancesDesEnfants.some(
+        ([, naissance]) => Number(String(naissance).slice(0, 4)) === ligne.annee)) {
+    forfait *= 1 - remise;
+  }
+  return forfait;
+}
+
+/**
  * LA DISPENSE DE DÉBUT D'EXERCICE (`dispense_de_debut`) : ce que cette ligne
  * est dispensée de cotiser à ce régime, sans points — `"entiere"`, toute la
  * cotisation ; `"proportionnelle"`, sa seule part proportionnelle, le forfait
@@ -740,51 +838,12 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
           // les primes restent au RAFP.
           base = baseLigne * (1.0 - ligne.part_primes);
         }
-        // L'AVANT-DERNIÈRE ANNÉE : jusqu'aux cotisations de 2008, le RCO des
-        // artisans et celui des commerçants sont assis sur le revenu de
-        // l'avant-dernière année, sans ajustement, l'exercice ouvert depuis
-        // deux ans ; celui du conjoint collaborateur à l'option, de 2007 à
-        // 2012, sur la fraction du revenu du chef de l'avant-dernière année,
-        // que porte sa ligne de cette année-là, et au forfait sur celui de
-        // l'année : voir acquerir.py.
-        const decalage = periode.assiette_annee_de_revenu?.[ligne.affiliation];
-        if (decalage && ligne.cotise && CONJOINTS_COLLABORATEURS.has(ligne.affiliation)) {
-          const anterieur = ligne.forfait_conjoint ? 0.0
-            : revenuALOption(carriere, ligne.affiliation, ligne.annee - decalage);
-          if (anterieur > 0) {
-            base = anterieur * part;
-          }
-        } else if (decalage && ligne.cotise
-            && anneesDejaExercees(carriere, ligne.affiliation, ligne.annee, decalage)
-              >= decalage) {
-          base = revenuDeLAnnee(carriere, ligne.affiliation, ligne.annee - decalage) * part;
-        }
-        // LE DÉBUT D'EXERCICE : l'artisan qui commence cotise au RCO sur un
-        // tiers, puis sur la moitié du plafond, jusqu'en 2008 ; le commerçant
-        // au NRCO, sur dix-huit puis vingt-sept bases mensuelles des
-        // prestations familiales, de 2004 à 2008 ; depuis 2009, le forfait
-        // est régularisé : voir acquerir.py.
-        const diviseurs = periode.assiette_de_debut?.[ligne.affiliation];
-        let forfaitDeDebut = false;
-        if (diviseurs && ligne.cotise) {
-          const rang = anneesDejaExercees(carriere, ligne.affiliation, ligne.annee,
-            diviseurs.length);
-          if (rang < diviseurs.length) {
-            base = passPlein / diviseurs[rang] * part;
-            forfaitDeDebut = true;
-          }
-        }
-        const multiples = periode.assiette_de_debut_en_bases_mensuelles?.[ligne.affiliation];
-        if (multiples && ligne.cotise) {
-          const rang = anneesDejaExercees(carriere, ligne.affiliation, ligne.annee,
-            multiples.length);
-          if (rang < multiples.length) {
-            base = multiples[rang]
-              * moteur.macro.base_mensuelle_prestations_familiales.valeur(ligne.annee - 1)
-              * part;
-            forfaitDeDebut = true;
-          }
-        }
+        // L'AVANT-DERNIÈRE ANNÉE et LE DÉBUT D'EXERCICE : voir
+        // `assietteDeLExercice`.
+        const exercice = assietteDeLExercice(
+          moteur.macro, periode, carriere, ligne, base, part, passPlein);
+        base = exercice.base;
+        const forfaitDeDebut = exercice.forfaitDeDebut;
         // Commissions de la CAVAMAC, produits de l'office de la CPRN : le
         // facteur reconstitue l'assiette depuis le revenu, avant les bornes.
         if (periode.assiette_facteur_revenu !== null

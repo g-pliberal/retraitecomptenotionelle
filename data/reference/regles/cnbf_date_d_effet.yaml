@@ -1,0 +1,111 @@
+schema_version: 1
+id: cnbf_date_d_effet
+intitule: >-
+  Régime de base des avocats : la pension prend effet au premier jour du trimestre
+  civil qui suit la demande, les conditions remplies ; avant 2004, au premier jour du
+  trimestre civil qui suit celui où les conditions sont remplies et la liquidation
+  demandée.
+domaine: age
+regimes: [cnbf]
+etape: ouvrir_le_droit
+face: droit
+etat: conforme
+effet: >-
+  Corrigé le 2 décembre 2026. Le modèle servait la pension au premier du mois qui suit,
+  comme au régime général : né le 16 mai 1958, parti à 62 ans, l'avocat touche sa
+  pension de base le 1er juillet 2020, non le 1er juin ; la majoration pour trois
+  enfants de 2023 vaut donc dès la demande d'août, servie le 1er octobre.
+lit: [le jour où les conditions sont remplies]
+ecrit: [la date d'effet de la pension de base]
+dates_qui_decident: [liquidation.date_effet]
+versions:
+- id: avant_la_loi_de_1948
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000695329, article: "loi n° 48-50 du 12 janvier 1948 relative aux droits de plaidoirie des avocats, qui crée la caisse", en_vigueur: 1948-01-13, publie_le: 1948-01-13}
+  bornes:
+    liquidation.date_effet: [null, 1948-01-13]
+  contenu:
+    droit: aucun régime de base des avocats avant la loi du 12 janvier 1948, qui le crée
+    parametres: {existe: false}
+  exemples: aucun trouvé
+  exemples_cherches: sans objet, le régime n'existant pas (2 décembre 2026)
+- id: trimestre_qui_suit_les_conditions
+  statut: lue
+  textes:
+  - id: LEGIARTI000006752439
+    article: "code de la sécurité sociale, R. 723-43"
+    en_vigueur: 1985-12-21
+    citation: >-
+      « La pension est payable à trimestre échu ; les arrérages sont dus à partir du
+      premier jour du trimestre civil qui suit celui au cours duquel l'avocat a rempli
+      les conditions d'attribution de la pension et a demandé la liquidation de
+      celle-ci. »
+  nee_de: LEGIARTI000006752439
+  bornes:
+    liquidation.date_effet: [1948-01-13, 2004-01-01]
+  contenu:
+    parametres: {effet_au_trimestre_civil: true}
+  hypothese: avant le 21 décembre 1985, par la codification à droit constant
+  exemples: aucun trouvé
+- id: trimestre_qui_suit_la_demande
+  statut: lue
+  textes:
+  - id: LEGIARTI000006752992
+    article: "code de la sécurité sociale, R. 723-44"
+    en_vigueur: 2004-12-30
+    citation: >-
+      « L'entrée en jouissance de la pension de retraite est fixée au premier jour du
+      trimestre civil qui suit la demande de l'intéressé, sous réserve que les
+      conditions d'attribution soient remplies. »
+  - {id: LEGIARTI000022417480, article: "code de la sécurité sociale, R. 723-44", en_vigueur: 2010-07-02}
+  - id: LEGIARTI000038770303
+    article: "code de la sécurité sociale, R. 653-8"
+    en_vigueur: 2019-07-08
+    citation: >-
+      « L'entrée en jouissance de la pension de retraite est fixée au premier jour du
+      trimestre civil qui suit la demande de l'intéressé, sous réserve que les
+      conditions d'attribution soient remplies. »
+  nee_de: LEGIARTI000006752992
+  bornes:
+    liquidation.date_effet: [2004-01-01, null]
+  contenu:
+    parametres: {effet_au_trimestre_civil: true}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    aucun cas d'application publié ; la valeur se lit dans :
+    la caisse date du « 1er octobre 2023 » ce que la loi n° 2023-270 ouvre aux
+    pensions prenant effet depuis le 1er septembre 2023 (fiches « Réforme des retraites
+    2023 » et « Ma retraite CNBF : quel montant ? ») : le premier trimestre civil qui
+    suit
+approximations:
+- ecart: >-
+    la demande faite d'avance, l'avocat né un 1er janvier, avril, juillet ou octobre
+    peut partir le jour de son anniversaire ; le moteur (`auTrimestreCivil`) reporte
+    la date présumée, le premier du mois qui suit, au trimestre suivant
+  effet: un trimestre de pension, pour un jour de naissance sur quatre-vingt-dix
+code:
+  moteur: >-
+    `effet_au_trimestre_civil` sur toutes les lignes de liquidation de la CNBF
+  javascript: >-
+    moteur/js/droit/departs.js : auTrimestreCivil
+  parametres: >-
+    contenu.parametres de chaque version : effet_au_trimestre_civil, existe ;
+    regimes/cnbf.yaml : effet_au_trimestre_civil
+  tests: [tests/test_avocats_regime_de_base.py, tests/test_sections_liberales.py, tests/test_frontieres_au_jour.py]
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-11-24
+  lectures:
+  - type: legifrance
+    reference: >-
+      code de la sécurité sociale, L. 723-1 à L. 723-23, R. 723-1 à R. 723-56,
+      L. 651-1 à L. 653-8, R. 652-1 à R. 653-8 et D. 652-1, toutes leurs versions,
+      lues dans les index LEGI et JORF du dépôt
+    date: 2026-11-24
+  - type: autre
+    reference: >-
+      barèmes des cotisations et prestations de la CNBF de 2016 à 2026, et ses fiches
+      pratiques (dossier du projet architecture/avocats-regime-de-base/sources.md, avec
+      leurs empreintes)
+    date: 2026-11-24

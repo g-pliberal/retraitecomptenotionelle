@@ -1602,10 +1602,13 @@ TRIMESTRE_CIVIL = {
     "carpimko_complementaire": [("1984-01-01", "1987-06-05"), ("2026-07-18", None)],
     "cavp_complementaire": [("2009-06-07", None)],
     "carmf_complementaire": [("2026-07-18", None)],
+    # La CNBF : « au premier jour du trimestre civil qui suit » (R. 723-43 en
+    # 1985, supposé avant ; R. 723-44 depuis 2004 ; R. 653-8 depuis 2019).
+    "cnbf": [("1948-01-01", None)],
 }
 
 
-def test_les_quatre_caisses_portent_la_date_d_effet_au_trimestre_civil(simulateur):
+def test_les_cinq_caisses_portent_la_date_d_effet_au_trimestre_civil(simulateur):
     """Chaque premier du mois de 1949 à 2040, la période qui liquide une
     pension de ce jour dit si le texte lu la reporte au trimestre civil
     (`effet_au_trimestre_civil`, [depuis, jusqu'à)) ; aucun autre régime ne

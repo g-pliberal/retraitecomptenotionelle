@@ -90,9 +90,11 @@ def test_la_complementaire_de_l_avocat_suit_les_tranches_en_euros_de_son_bareme(
 
 
 def test_la_base_de_l_avocat_preleve_son_forfait_de_croisiere(simulateur):
-    """Le forfait de la sixième année, 1 988 €, et 3,2 % du revenu."""
+    """Le forfait de la sixième année, 1 988 €, 3,2 % du revenu, et la
+    contribution équivalente aux droits de plaidoirie, 13 € par 574 € du
+    revenu de l'avant-dernière année, ici le même (R. 652-31 ; barème 2026)."""
     assert _retraite(simulateur, "avocat", 2026, 60_000.0)["cnbf"] == pytest.approx(
-        1_988 + 0.032 * 60_000, abs=0.01)
+        1_988 + 0.032 * 60_000 + 13 * 60_000 / 574, abs=0.01)
 
 
 # -- la Cipav d'avant 2023, à la grille de sa fiche pratique 2022 ------------

@@ -48,6 +48,8 @@ COTISATION = frozenset({
     "taux_cotisation_retraite", "perimetre_taux", "part_salariale",
     "taux_cotisation_deplafonnee", "part_salariale_deplafonnee",
     "cotisation_forfaitaire_euros", "cotisation_forfaitaire_annee",
+    "cotisation_forfaitaire_par_annee_d_exercice", "reduction_du_forfait_a_l_accouchement",
+    "forfait_entier_l_annee_partielle",
     "cotisation_par_classes", "part_assurance_maladie_forfait",
     "part_assurance_maladie_taux", "dispense_de_debut", "exemption_passe_l_age",
     "taux_calcul_points", "points_maximum", "points_au_prorata_des_cotisations",

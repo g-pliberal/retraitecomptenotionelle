@@ -12,7 +12,7 @@
   "valeur": "8320b50a8e185a69"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard": {
-  "valeur": "77762f88ab229627"
+  "valeur": "0267585076edf2e6"
  },
  "test_cycle_de_vie_portage.py::contributions agent_chemins_fer_secondaires-1930": {
   "valeur": "713dde7075f725b1"
@@ -96,10 +96,10 @@
   "valeur": "9d74fcc32a7feb9d"
  },
  "test_independants.py::points d'avant 1973": {
-  "valeur": "d25d5b326beeefc0"
+  "valeur": "4d0a1de61f566c1a"
  },
  "test_independants.py::points d'invalidité": {
-  "valeur": "d064879742129d4c"
+  "valeur": "35629a4e218d2e2a"
  },
  "test_independants.py::test_l_assiette_minimale_de_2022_est_celle_du_decret_n_2022_1438": {
   "valeur": "7999c6de06290f1d"
@@ -108,7 +108,7 @@
   "valeur": "92baa091df9a4195"
  },
  "test_independants.py::test_les_deux_moteurs_servent_les_memes_droits_aux_dispenses": {
-  "valeur": "6b3dc576d3839c13"
+  "valeur": "d93206f2d6277e87"
  },
  "test_lectures_decision_29.py::cas types sous le taux 0.1123": {
   "valeur": "d5927d688b7d32fe"
@@ -120,7 +120,7 @@
   "valeur": "69b7a4bacf0811c9"
  },
  "test_moteur.py::simulations des variantes": {
-  "valeur": "faf359c08bf785ea"
+  "valeur": "257f2ec97e17b998"
  },
  "test_pcv_sante.py::pcv des professions de santé": {
   "valeur": "3ef2f9f1f84528b3"
@@ -216,18 +216,18 @@
   "valeur": "ba2a9aa693f6f807"
  },
  "test_solde_fusion.py::grille sous l'hypothèse B": {
-  "valeur": "daa605c89c0ff883"
+  "valeur": "d0976c179b1da215"
  },
  "test_solde_fusion.py::grille sous l'hypothèse C": {
-  "valeur": "521164a3c791d8d3"
+  "valeur": "df10fcb1cf3ab7da"
  },
  "test_stock_age_legal.py::pensions des cas sous droit_commun": {
-  "valeur": "cce68b194d743c0f"
+  "valeur": "64a1a992a7cd017d"
  },
  "test_stock_age_legal.py::pensions des cas sous tout_droit": {
-  "valeur": "b2ab98b567a93888"
+  "valeur": "c539ac2c007616f6"
  },
  "test_web.py::carrières tirées au hasard": {
-  "valeur": "150234d7a0bc7228"
+  "valeur": "8ecf0cf4414ee3ba"
  }
 }

@@ -754,6 +754,31 @@ champs_periode:
       l'inapte attend l'âge de sa génération.
     defaut: null
 
+  seuil_du_forfait:
+    description: >-
+      Régime FORFAITAIRE : sous `trimestres` du régime, la pension n'est pas
+      le forfait au prorata, mais rien (`sous_le_seuil: aucune`) ou
+      l'allocation aux vieux travailleurs salariés de la date d'effet au
+      prorata des trimestres sur le seuil (`sous_le_seuil: avts`), pour les
+      pensions prenant effet avant `pensions_jusqu_au` (AAAA-MM-JJ ; absent :
+      toujours). La CNBF : la pension entière seule avant 1959, la pension
+      proportionnelle après vingt ans d'exercice, quinze depuis le 1er février
+      1989 (R. 723-35), et, de 1992 aux pensions de 2016, « une fraction de
+      l'allocation » en deçà (L. 723-11 ; R. 723-37, 3° : « La fraction de
+      l'allocation aux vieux travailleurs salariés est calculée
+      proportionnellement au nombre de trimestres validés »). `null` : aucun
+      seuil.
+    defaut: null
+
+  exercice_valide_avant:
+    description: >-
+      Une table, du statut à un jour (AAAA-MM-JJ) : les années de ce statut
+      antérieures au jour comptent aux trimestres du régime, sans cotisation,
+      quatre par année entière. L'exercice de la profession d'avocat avant la
+      loi du 12 janvier 1948, « stage compris » (R. 723-30, R. 723-36,
+      R. 723-39). `null` : rien.
+    defaut: null
+
   effet_au_trimestre_civil:
     description: >-
       Régimes en points : les dates présumées — le premier du mois qui suit
@@ -1526,6 +1551,36 @@ champs_periode:
       l'année courante par l'indice des PRIX, faute d'une série publiée sur
       toute la durée — même convention que `pension_forfaitaire_annuelle`.
       `null` : le régime n'a pas de part forfaitaire.
+
+  cotisation_forfaitaire_par_annee_d_exercice:
+    description: >-
+      Le forfait GRADUÉ selon l'ancienneté, en euros de
+      `cotisation_forfaitaire_annee` : la première valeur l'année de
+      l'inscription, la deuxième l'année suivante, et ainsi de suite, la
+      dernière au-delà et dès soixante-cinq ans. C'est la cotisation
+      forfaitaire de la CNBF, « graduée suivant l'âge lors de la prestation
+      de serment et l'ancienneté d'exercice » (L. 723-5, puis L. 652-7) :
+      363, 730, 1 145, 1 558, 1 558 puis 1 988 € en 2026. Les années
+      d'exercice se comptent parmi celles que l'assuré a cotisées au même
+      statut. `null` : `cotisation_forfaitaire_euros` chaque année.
+    defaut: null
+
+  forfait_entier_l_annee_partielle:
+    description: >-
+      Le forfait dû ENTIER l'année de l'inscription ou de la cessation, et non
+      au prorata des mois de l'année comme le revenu : la cotisation annuelle
+      de la CNBF avant 2023, que R. 652-19 proratise « à compter du 1er
+      janvier 2023 ». `null` : au prorata.
+    defaut: null
+
+  reduction_du_forfait_a_l_accouchement:
+    description: >-
+      La part du forfait remise à l'assurée l'année où elle accouche : « Sont
+      exonérées du paiement du quart de la cotisation mentionnée au premier
+      alinéa de l'article L. 652-7 les femmes ayant accouché durant
+      l'année » (L. 652-8 ; L. 723-5-1 depuis le 18 janvier 2002). `null` :
+      aucune remise.
+    defaut: null
 
   assiette_forfaitaire:
     description: >-

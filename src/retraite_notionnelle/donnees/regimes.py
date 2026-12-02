@@ -221,6 +221,29 @@ def _bornes_par_annee(fiche: dict | None) -> tuple[tuple[int, float], ...]:
                         for annee, euros in (fiche or {}).items()))
 
 
+def _jour_iso(jour) -> str | None:
+    """Un jour du YAML, lu comme une date ou écrit AAAA-MM-JJ, en AAAA-MM-JJ."""
+    if jour is None:
+        return None
+    texte = jour.isoformat() if hasattr(jour, "isoformat") else str(jour)
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", texte):
+        raise ValueError(f"{texte!r} n'est pas une date AAAA-MM-JJ")
+    return texte
+
+
+def _seuil_du_forfait(seuil, lieu: str) -> tuple[int, str, str | None] | None:
+    """Le seuil de durée d'un régime forfaitaire : les trimestres, ce qui est
+    servi en deçà (``aucune``, ``avts``), et le jour où il cesse de valoir
+    pour les pensions qui prennent effet (``None`` : toujours)."""
+    if seuil is None:
+        return None
+    sous = seuil.get("sous_le_seuil")
+    if sous not in ("aucune", "avts"):
+        raise ValueError(f"{lieu} : `seuil_du_forfait.sous_le_seuil` vaut « aucune » ou "
+                         f"« avts », et non {sous!r}")
+    return int(seuil["trimestres"]), sous, _jour_iso(seuil.get("pensions_jusqu_au"))
+
+
 def _effet_au_trimestre_civil(bornes, lieu: str) -> tuple[str, str | None] | None:
     """Les dates présumées qu'une période reporte au trimestre civil, [début,
     fin) au jour, en AAAA-MM-JJ ; ``None`` sans déclaration."""
@@ -906,6 +929,19 @@ class PeriodeRegime:
     #: bornes sont celles du texte lu, non celles de la période. ``None`` : la
     #: pension prend effet le premier du mois (``droit/departs.py``).
     effet_au_trimestre_civil: tuple[str, str | None] | None = None
+    #: LE SEUIL DU FORFAIT : sous ce nombre de trimestres du régime, la
+    #: pension forfaitaire n'est pas servie au prorata, mais rien (``aucune``)
+    #: ou l'allocation aux vieux travailleurs salariés de la date d'effet au
+    #: prorata des trimestres sur le seuil (``avts``), pour les pensions qui
+    #: prennent effet avant le jour dit : la CNBF, vingt ans d'exercice de 1959
+    #: à 1989, quinze ensuite (R. 723-35), une fraction de l'allocation de
+    #: 1992 à 2016 (L. 723-11 ; R. 723-37, 3°). ``None`` : aucun seuil.
+    seuil_du_forfait: tuple[int, str, str | None] | None = None
+    #: L'EXERCICE QUI COMPTE AVANT LE RÉGIME, statut par statut : les années
+    #: d'un statut antérieures au jour dit comptent à la durée du régime, sans
+    #: cotisation — l'exercice de la profession d'avocat avant la loi du
+    #: 12 janvier 1948 (R. 723-36, R. 723-39). Vide : rien.
+    exercice_valide_avant: tuple[tuple[str, str], ...] = ()
     #: L'AJOURNEMENT FIGÉ À UN JOUR : ``par_age_seul`` ne compte pas au-delà de
     #: l'âge que l'assuré avait atteint ce jour (AAAA-MM-JJ), quand il liquide
     #: après. L'Agirc cesse d'appliquer ses coefficients d'ajournement « à
@@ -967,6 +1003,20 @@ class PeriodeRegime:
     #: D. 633-6, pose les mêmes multiples. Vide : aucun forfait. Voir
     #: ``acquerir``.
     assiette_de_debut_en_bases_mensuelles: tuple[tuple[str, tuple[int, ...]], ...] = ()
+    #: LE FORFAIT GRADUÉ SELON L'ANCIENNETÉ, en euros de
+    #: `cotisation_forfaitaire_annee` : la première valeur l'année de
+    #: l'inscription, la suivante l'année d'après, la dernière au-delà et dès
+    #: soixante-cinq ans — la CNBF, « graduée suivant l'âge lors de la
+    #: prestation de serment et l'ancienneté » (L. 723-5 ; L. 652-7). Vide :
+    #: `cotisation_forfaitaire_euros` chaque année. Voir ``compte``.
+    cotisation_forfaitaire_par_annee_d_exercice: tuple[float, ...] = ()
+    #: LA PART DU FORFAIT REMISE l'année d'un accouchement : un quart à la
+    #: CNBF depuis 2002 (L. 723-5-1 ; L. 652-8). Zéro : aucune.
+    reduction_du_forfait_a_l_accouchement: float = 0.0
+    #: LE FORFAIT DÛ ENTIER l'année de l'inscription ou de la cessation, et
+    #: non au prorata des mois : la CNBF avant 2023, que R. 652-19 proratise
+    #: depuis. Faux : au prorata, comme le revenu.
+    forfait_entier_l_annee_partielle: bool = False
     #: LA DISPENSE DE DROIT DU DÉBUT D'EXERCICE, sans points : le nombre
     #: d'années dispensées, l'âge que l'affilié ne doit pas avoir atteint
     #: quand l'exercice débute, la première année de cotisation que la fiche
@@ -2470,6 +2520,12 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
     "assiette_de_debut": lambda p, lieu: tuple(sorted(
         (str(statut), tuple(int(d) for d in diviseurs)) for statut, diviseurs
         in (p.get("assiette_de_debut") or {}).items())),
+    "cotisation_forfaitaire_par_annee_d_exercice": lambda p, lieu: tuple(
+        float(v) for v in p.get("cotisation_forfaitaire_par_annee_d_exercice") or ()),
+    "forfait_entier_l_annee_partielle": lambda p, lieu: bool(
+        p.get("forfait_entier_l_annee_partielle") or False),
+    "reduction_du_forfait_a_l_accouchement": lambda p, lieu: float(
+        p.get("reduction_du_forfait_a_l_accouchement") or 0.0),
     "assiette_de_debut_en_bases_mensuelles": lambda p, lieu: tuple(sorted(
         (str(statut), tuple(int(m) for m in multiples)) for statut, multiples
         in (p.get("assiette_de_debut_en_bases_mensuelles") or {}).items())),
@@ -2599,6 +2655,10 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
         "taux_cotisation_deplafonnee_non_salarie"),
     "points_gratuits": lambda p, lieu: _points_gratuits(p.get("points_gratuits")),
     "points_invalidite": lambda p, lieu: _points_invalidite(p.get("points_invalidite")),
+    "seuil_du_forfait": lambda p, lieu: _seuil_du_forfait(p.get("seuil_du_forfait"), lieu),
+    "exercice_valide_avant": lambda p, lieu: tuple(sorted(
+        (str(statut), _jour_iso(jour))
+        for statut, jour in (p.get("exercice_valide_avant") or {}).items())),
     "effet_au_trimestre_civil": lambda p, lieu: _effet_au_trimestre_civil(
         p.get("effet_au_trimestre_civil"),
         lieu),

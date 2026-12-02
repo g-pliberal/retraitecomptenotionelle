@@ -133,16 +133,19 @@ def _avantage(resultat, code: str, regime: str) -> float:
 def test_l_avocat_majore_pour_trois_enfants_des_le_1er_septembre_2023(simulateur):
     """L. 653-3, que crée l'article 21 de la loi n° 2023-270, étend L. 351-12
     aux avocats pour « les pensions prenant effet à compter du 1er septembre
-    2023 » : un dixième de la pension de base au père de trois enfants parti
-    ce jour-là, rien à celui du 1er août. Le dépôt attendait janvier 2024."""
+    2023 », et la pension de la CNBF prend effet « au premier jour du
+    trimestre civil qui suit la demande » (R. 653-8) : un dixième de la
+    pension de base au père de trois enfants qui la demande en août, servie
+    le 1er octobre — la date qu'écrit la caisse —, rien à celui de juillet,
+    servie le 1er juillet. Le dépôt attendait janvier 2024."""
+    effet, juillet = _calculer(simulateur, "avocat", 1956, 6, 67.0, 27.0, enfants=3)
+    assert effet == "2023-07-01"
+    assert _avantage(juillet, "majoration_enfants", "cnbf") == 0.0
     effet, aout = _calculer(simulateur, "avocat", 1956, 7, 67.0, 27.0, enfants=3)
     assert effet == "2023-08-01"
-    assert _avantage(aout, "majoration_enfants", "cnbf") == 0.0
-    effet, septembre = _calculer(simulateur, "avocat", 1956, 8, 67.0, 27.0, enfants=3)
-    assert effet == "2023-09-01"
-    base = next(p.montant for p in septembre.pensions_par_regime if p.regime == "cnbf")
+    base = next(p.montant for p in aout.pensions_par_regime if p.regime == "cnbf")
     assert base > 0
-    assert _avantage(septembre, "majoration_enfants", "cnbf") == pytest.approx(0.10 * base)
+    assert _avantage(aout, "majoration_enfants", "cnbf") == pytest.approx(0.10 * base)
 
 
 def test_la_base_des_liberaux_majore_la_duree_pour_enfant_au_1er_avril_2010(simulateur):

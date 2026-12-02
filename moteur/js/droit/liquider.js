@@ -717,6 +717,12 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
       : (code1948 !== null ? code1948.trimestres
         : (auJour ? durees.servicesLiquidables(membres)
           : cumulPlafonne(acquisParRegime, membresDeLaDuree)));
+    // L'EXERCICE D'AVANT LE RÉGIME : celui de l'avocat avant la loi du
+    // 12 janvier 1948, stage compris (R. 723-30, R. 723-36, R. 723-39). Voir
+    // `trimestresDAvantLeRegime`.
+    if (periode.exercice_valide_avant) {
+      numerateur += trimestresDAvantLeRegime(carriere, periode.exercice_valide_avant);
+    }
     // La durée d'assurance que sa décote lit, au jour, sans arrondi (L. 14, I).
     const ecartAuJour = auJour && durees.dureeAuJour(membres)
       ? durees.ecartAuJourDe(membres) : 0.0;
@@ -949,6 +955,14 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
     tauxRetenu = Math.max(tauxRetenu, taux);
     const prorata = Math.min(trimestresRegime / proratisation, rapportMaximum);
     let montant = salaireReference * taux * prorata;
+    // LE SEUIL DU FORFAIT : sous lui, rien, ou une fraction de l'AVTS. Voir
+    // `sousLeSeuilDuForfait`.
+    const sousLeSeuil = forfaitaire
+      ? sousLeSeuilDuForfait(moteur, periode, carriere, trimestresRegime) : null;
+    if (sousLeSeuil !== null) {
+      montant = sousLeSeuil[0];
+      fiabiliteGlobale = Math.min(fiabiliteGlobale, sousLeSeuil[1]);
+    }
     // LE MAXIMUM DES PENSIONS : la pension calculée ne passe pas la part du
     // plafond de l'année que la date d'effet fixe, multipliée par ce que le taux
     // gagne au-delà du taux plein ; la surcote s'applique à la pension ramenée
@@ -1182,7 +1196,8 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
           + `(${membres.slice(1).join(", ")} puis ${membres[0]})`)
         + (pourInvalidite === null ? ""
           : ", retraite pour invalidité"
-            + (detailInvalidite ? ` : ${detailInvalidite}` : ""));
+            + (detailInvalidite ? ` : ${detailInvalidite}` : ""))
+        + (sousLeSeuil === null ? "" : `, ${sousLeSeuil[2]}`);
     if (fractionCultes !== null) {
       // Les deux fractions des cultes, chacune avec son montant ; avant 1998,
       // la seule qui existe.
@@ -2784,6 +2799,63 @@ export function nombreDAnneesRetenues(moteur, periode, carriere, generation,
  *
  * @returns {[number, number|null]} durée de proratisation, et fiabilité.
  */
+/**
+ * Les trimestres d'un statut antérieurs au jour que la période nomme
+ * (`exercice_valide_avant`) : quatre par année entière, au prorata de la part
+ * de l'année que la ligne porte, l'année du jour exclue. L'avocat compte à la
+ * CNBF l'exercice d'avant la loi du 12 janvier 1948, « stage compris »
+ * (R. 723-30), sans cotisation (R. 723-36, R. 723-39).
+ */
+export function trimestresDAvantLeRegime(carriere, table) {
+  let trimestres = 0;
+  for (const [statut, jour] of Object.entries(table)) {
+    const annee = Number(String(jour).slice(0, 4));
+    for (const ligne of carriere.lignes) {
+      if (ligne.affiliation === statut && ligne.annee < annee) {
+        trimestres += Math.round(4 * Math.min(1, ligne.fraction_annee));
+      }
+    }
+  }
+  return trimestres;
+}
+
+/**
+ * La pension d'un régime forfaitaire sous son seuil de durée
+ * (`seuil_du_forfait`), pour une pension qui prend effet avant le jour qu'il
+ * dit : rien (`aucune`), ou l'allocation aux vieux travailleurs salariés de la
+ * date d'effet au prorata des trimestres sur le seuil (`avts`) — la CNBF,
+ * « La fraction de l'allocation aux vieux travailleurs salariés est calculée
+ * proportionnellement au nombre de trimestres validés » (R. 723-37, 3°),
+ * « L'AVTS pour 60 trimestres » (barème 2016). L'allocation n'est ni minorée
+ * ni majorée : la décote et la surcote sont celles de la pension (R. 723-38,
+ * R. 723-39). `null` au-dessus du seuil, ou sans seuil.
+ *
+ * @returns {[number, number, string] | null} montant, fiabilité, détail.
+ */
+export function sousLeSeuilDuForfait(moteur, periode, carriere, trimestres) {
+  const seuil = periode.seuil_du_forfait;
+  if (!seuil || trimestres >= seuil.trimestres) {
+    return null;
+  }
+  const effet = dateDEffet(carriere);
+  if (effet !== null && seuil.pensions_jusqu_au && effet >= seuil.pensions_jusqu_au) {
+    return null;
+  }
+  if (seuil.sous_le_seuil === "aucune" || trimestres <= 0) {
+    return [0.0, Fiabilite.CERTIFIEE,
+      `sous le seuil de ${seuil.trimestres} trimestres : aucune pension`];
+  }
+  const date = carriere.dateLiquidation;
+  const lue = moteur.minimumContributif.avts(date.annee, date.mois);
+  if (lue === null) {
+    return [0.0, Fiabilite.ESTIMEE, "AVTS inconnue à la date d'effet"];
+  }
+  const montant = lue[0] * trimestres / seuil.trimestres;
+  return [montant, lue[1],
+    `fraction de l'AVTS ${formatFixe(montant, 2, true)} € `
+    + `(${trimestres}/${seuil.trimestres})`];
+}
+
 export function dureeProratisation(moteur, periode, carriere, requis) {
   // La durée que la période écrit : la retraite forfaitaire des exploitants
   // agricoles de 1986 à 1989. Voir le Python.

@@ -1,0 +1,24 @@
+date: "2026-12-02"
+session: "action 191 : le régime de base des avocats (CNBF) au dépôt, ses huit fiches posées et ses règles au modèle"
+consulte: >-
+  Le dossier du projet préparé le 24 novembre (architecture/avocats-regime-de-base/ :
+  huit fiches, le fichier du régime proposé, vingt-deux cas chiffrés) ; les
+  citations des fiches, lues dans les index LEGI et JORF le 24 novembre (L. 723-*,
+  R. 723-*, L. 652-*, R. 652-*, R. 653-*, D. 652-1, D. 723-2-0, décrets n° 92-923,
+  n° 2000-1327, n° 2004-1449, n° 2010-734) ; les barèmes de la caisse de 2016 à
+  2026 ; les tranches de la complémentaire du dépôt (sept fois 41 674 € puis
+  42 507 €) ; veille_droit.py, sans rien de neuf sur la CNBF. L'index LEGI n'est
+  pas dans ce conteneur : textes.py --inscrire n'a pas tourné.
+trouve: >-
+  Le modèle prélevait 9 % du revenu avant 2004 sans texte, 3 % sans plafond sur le
+  revenu de l'année ensuite, le forfait de croisière dès la première année, ni la
+  contribution équivalente ni la remise à l'accouchement ; il servait la pension
+  au premier du mois, sans seuil de durée ni fraction de l'AVTS, sans l'exercice
+  d'avant 1948, sans majoration de durée pour enfants, proratisée sur la durée de
+  la génération dès 2004. Corrigé. Détail :
+  docs/feuille_de_route/191/2026-12-02-avocats-regime-de-base-integre.md.
+reste: >-
+  Le maintien des règles d'avant 2004 (décret n° 2004-1449, article 4, III) et la
+  majoration au-delà de 220 trimestres ; les montants d'avant 2016, ramenés par
+  les prix ; les rédactions des articles cités à inscrire par textes.py
+  --inscrire, l'index LEGI à portée.

@@ -1,0 +1,173 @@
+schema_version: 1
+id: cnbf_cotisation_proportionnelle
+intitule: >-
+  Régime de base des avocats : une cotisation sur le revenu professionnel, créée par
+  la loi du 19 janvier 1991, de 1,4 % en 1992 à 3,20 % depuis 2025, dans la limite
+  d'un plafond (sept fois la première tranche de la complémentaire depuis 2001) ;
+  assise sur le revenu de l'avant-dernière année jusqu'en 2012, les deux premières
+  années au forfait, puis sur celui de l'année, par régularisation.
+domaine: cotisations
+regimes: [cnbf]
+etape: acquerir_les_droits
+face: cotisation
+etat: approchee
+effet: >-
+  Corrigé le 2 décembre 2026. Le modèle prélevait 9 % du revenu de 1948 à 2003, sans
+  texte, puis 3 % sans plafond sur le revenu de l'année : en 1985, l'avocat à deux
+  salaires moyens payait le double de celui à un, au lieu du même forfait ; en 2014, 3 %
+  au lieu de 2,60 % ; en 2010, sur le revenu de 2010 au lieu de celui de 2008 ; en 2026,
+  à 416 677 € de revenu, 13 333,66 € au lieu de 9 521,57 €.
+lit: [le revenu de l'année et de l'avant-dernière, l'année d'exercice]
+ecrit: [la cotisation proportionnelle de l'année]
+dates_qui_decident: [revenu.annee]
+versions:
+- id: aucune
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006744352, article: "code de la sécurité sociale, L. 723-5", en_vigueur: 1985-12-21}
+  bornes:
+    revenu.annee: [null, 1992-01-01]
+  contenu:
+    droit: >-
+      aucune cotisation sur le revenu : la caisse perçoit les droits de plaidoirie et la
+      cotisation forfaitaire. L. 723-5 la crée le 20 janvier 1991, à un taux « fixé par
+      décret », que seul le décret n° 92-923 fixe, pour 1992
+    parametres: {taux: 0}
+  exemples: aucun trouvé
+- id: decret_de_1992
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006744353, article: "code de la sécurité sociale, L. 723-5", en_vigueur: 1991-01-20}
+  - id: LEGIARTI000006776623
+    article: "décret n° 92-923 du 2 septembre 1992, article 1"
+    en_vigueur: 1992-09-08
+    citation: >-
+      « Le taux de la cotisation proportionnelle prévue au deuxième alinéa de l'article
+      L. 723-5 est fixé pour l'exercice 1992 à 1,4 p. 100 dans la limite plafond de la
+      deuxième tranche de revenus du régime de retraite complémentaire mentionné à
+      l'article L. 723-14. »
+  - id: LEGIARTI000006752390
+    article: "code de la sécurité sociale, R. 723-16-1"
+    en_vigueur: 1992-09-02
+    citation: >-
+      « les revenus professionnels nets imposables qu'ils ont réalisés au cours de
+      l'avant-dernière année civile [...] La cotisation dont sont redevables les
+      assurés en début d'activité est assise sur un revenu forfaitaire qui ne peut
+      excéder au titre de l'année ou de la fraction d'année de début d'exercice le
+      tiers du plafond prévu à l'article L. 241-3 et qui est égal à la moitié dudit
+      plafond au titre de l'année suivante. »
+  nee_de: LEGIARTI000006776623
+  bornes:
+    revenu.annee: [1992-01-01, 2001-01-01]
+  contenu:
+    parametres: {taux: 0.014, assiette_annee_de_revenu: 2, assiette_de_debut_diviseurs_du_pss: [3, 2], plafond: null}
+  hypothese: >-
+    le taux de 1993 à 2000 (aucun autre texte n'en fixe : 1,4 % gardé) ; le plafond,
+    celui de la deuxième tranche de la complémentaire, dont aucune valeur d'avant 2016
+    n'a été trouvée (aucun plafond porté) ; le forfait de la première année, pris à
+    son maximum, le tiers du plafond de la sécurité sociale
+  exemples: aucun trouvé
+- id: decret_de_2000
+  statut: lue
+  textes:
+  - id: LEGIARTI000006776624
+    article: "décret n° 92-923, article 1 (décret n° 2000-1327)"
+    en_vigueur: 2000-12-30
+    citation: >-
+      « Le taux de la cotisation proportionnelle prévue au deuxième alinéa de l'article
+      L. 723-5 est fixé à 2 % dans la limite de sept fois la première tranche de
+      revenus du régime de retraite complémentaire mentionné à l'article L. 723-14. »
+  - {id: LEGIARTI000006752396, article: "code de la sécurité sociale, R. 723-19", en_vigueur: 2004-12-30}
+  nee_de: LEGIARTI000006776624
+  bornes:
+    revenu.annee: [2001-01-01, 2012-01-01]
+  contenu:
+    parametres: {taux: 0.02, assiette_annee_de_revenu: 2, assiette_de_debut_diviseurs_du_pss: [3, 2], plafond: 7_fois_c1}
+  hypothese: la première tranche C1 d'avant 2016, introuvable (aucun plafond porté)
+  exemples: aucun trouvé
+- id: d_723_2_0
+  statut: lue
+  textes:
+  - {id: LEGIARTI000026117523, article: "code de la sécurité sociale, D. 723-2-0", en_vigueur: 2012-07-04, change: "2,03 % en 2012, 2,20 % en 2013"}
+  - {id: LEGIARTI000028435862, article: "code de la sécurité sociale, D. 723-2-0", en_vigueur: 2014-01-01, change: "2,60 % en 2014"}
+  - {id: LEGIARTI000029924547, article: "code de la sécurité sociale, D. 723-2-0", en_vigueur: 2015-01-01, change: "2,80 % en 2015, 3,00 % en 2016, 3,10 % à compter de 2017"}
+  - id: LEGIARTI000025013865
+    article: "code de la sécurité sociale, L. 723-5"
+    en_vigueur: 2011-12-23
+    citation: >-
+      « une cotisation assise sur les revenus définis en application des articles
+      L. 131-6, L. 131-6-1 et L. 131-6-2 dans la limite d'un plafond fixé par décret »
+  - {id: LEGIARTI000026892147, article: "code de la sécurité sociale, R. 723-19", en_vigueur: 2012-12-31}
+  nee_de: LEGIARTI000026117523
+  bornes:
+    revenu.annee: [2012-01-01, 2016-01-01]
+  contenu:
+    parametres:
+      taux: {2012: 0.0203, 2013: 0.022, 2014: 0.026, 2015: 0.028}
+      assiette_annee_de_revenu: {2012: 2, 2013: 0}
+      plafond: 7_fois_c1
+  hypothese: >-
+    la bascule sur le revenu de l'année aux cotisations de 2013 : la loi du 21 décembre
+    2011 (article 37, XXII) ne dit pas sa date d'application ; le forfait des deux
+    premières années et l'avant-dernière année disparaissent de R. 723-19 le 31
+    décembre 2012, et la fiche « Les cotisations » décrit depuis des provisions
+    régularisées
+  exemples: aucun trouvé
+- id: d_723_1_1
+  statut: lue
+  textes:
+  - {id: LEGIARTI000031794004, article: "code de la sécurité sociale, D. 723-1-1", en_vigueur: 2016-01-01, change: "3,10 %, et 3 % en 2016 par dérogation"}
+  - {id: LEGIARTI000038788897, article: "code de la sécurité sociale, D. 652-1", en_vigueur: 2019-07-08, change: "3,10 %"}
+  nee_de: LEGIARTI000031794004
+  bornes:
+    revenu.annee: [2016-01-01, 2025-01-01]
+  contenu:
+    parametres:
+      taux: {2016: 0.030, 2017: 0.031}
+      plafond_euros: {2016: 291718, 2017: 291718, 2018: 291718, 2019: 291718, 2020: 291718, 2021: 297549, 2022: 297549, 2023: 297549, 2024: 297549}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    aucun cas d'application publié ; la valeur se lit dans :
+    barèmes 2016 à 2024 ; fiche « Les cotisations » (2021) : « Le taux de cette
+    cotisation est de 3,10% des revenus nets professionnels plafonnés à 297.549 € »
+- id: d_652_1_de_2025
+  statut: lue
+  textes:
+  - {id: LEGIARTI000052567887, article: "code de la sécurité sociale, D. 652-1", en_vigueur: 2025-11-14, change: "3,20 %, pour les périodes courant à compter du 1er janvier 2025"}
+  nee_de: LEGIARTI000052567887
+  bornes:
+    revenu.annee: [2025-01-01, null]
+  contenu:
+    parametres: {taux: 0.032, plafond_euros: {2025: 297549, 2026: 297549}}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    barèmes 2025 et 2026 (« 3,2 % », « Plafond 297 549 € »)
+code:
+  moteur: >-
+    `taux_cotisation_retraite` de chaque année, `assiette_annee_de_revenu` et
+    `assiette_de_debut` jusqu'en 2012, `borne_haute_euros` depuis 2016 ; le compte
+    porte l'assiette prélevée
+  javascript: >-
+    moteur/js/droit/acquerir.js : assietteDeLExercice ; moteur/js/compte.js : ConstructeurCompte
+  parametres: >-
+    contenu.parametres de chaque version : assiette_annee_de_revenu,
+    assiette_de_debut_diviseurs_du_pss, plafond, plafond_euros, taux ;
+    regimes/cnbf.yaml : taux_cotisation_retraite, assiette_annee_de_revenu,
+    assiette_de_debut, borne_haute_euros
+  tests: [tests/test_avocats_regime_de_base.py, tests/test_fiche_des_liberaux.py]
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-11-24
+  lectures:
+  - type: legifrance
+    reference: >-
+      code de la sécurité sociale, L. 723-1 à L. 723-23, R. 723-1 à R. 723-56,
+      L. 651-1 à L. 653-8, R. 652-1 à R. 653-8 et D. 652-1, toutes leurs versions,
+      lues dans les index LEGI et JORF du dépôt
+    date: 2026-11-24
+  - type: autre
+    reference: >-
+      barèmes des cotisations et prestations de la CNBF de 2016 à 2026, et ses fiches
+      pratiques (dossier du projet architecture/avocats-regime-de-base/sources.md, avec
+      leurs empreintes)
+    date: 2026-11-24

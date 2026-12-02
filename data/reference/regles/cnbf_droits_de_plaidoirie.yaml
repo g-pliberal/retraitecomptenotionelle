@@ -1,0 +1,149 @@
+schema_version: 1
+id: cnbf_droits_de_plaidoirie
+intitule: >-
+  Régime de base des avocats : les droits de plaidoirie, versés à la caisse par
+  l'avocat qui plaide, et, depuis 1995, la contribution équivalente de celui dont la
+  plaidoirie n'est pas l'activité principale : (revenu de l'avant-dernière année /
+  valeur en revenu d'un droit − droits versés) × montant d'un droit, l'assiette bornée
+  à sept fois la première tranche de la complémentaire ; ensemble, le tiers des
+  charges du régime.
+domaine: cotisations
+regimes: [cnbf]
+etape: acquerir_les_droits
+face: cotisation
+etat: approchee
+effet: >-
+  Corrigé le 2 décembre 2026. Le modèle ne prélevait pas la contribution équivalente aux
+  droits de plaidoirie : 642,84 € de moins en 2026 à l'avocat qui gagnait 28 384 € en
+  2024, 6 738,91 € au plafond. Elle n'est portée que depuis 2016, faute de la valeur en
+  revenu des années antérieures.
+lit: [le revenu de l'avant-dernière année]
+ecrit: [la contribution équivalente de l'année, droits compris]
+dates_qui_decident: [revenu.annee]
+versions:
+- id: avant_la_loi_de_1948
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000695329, article: "loi n° 48-50 du 12 janvier 1948 relative aux droits de plaidoirie des avocats, qui crée la caisse", en_vigueur: 1948-01-13, publie_le: 1948-01-13}
+  bornes:
+    revenu.annee: [null, 1948-01-13]
+  contenu:
+    droit: aucun régime de base des avocats avant la loi du 12 janvier 1948, qui le crée
+    parametres: {existe: false}
+  exemples: aucun trouvé
+  exemples_cherches: sans objet, le régime n'existant pas (2 décembre 2026)
+- id: droits_seuls
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000695329, article: "loi n° 48-50 du 12 janvier 1948", publie_le: 1948-01-13}
+  - {id: LEGIARTI000006744349, article: "code de la sécurité sociale, L. 723-3", en_vigueur: 1985-12-21}
+  bornes:
+    revenu.annee: [1948-01-13, 1995-01-01]
+  contenu:
+    droit: les droits de plaidoirie seuls, à la plaidoirie
+  hypothese: le montant d'un droit avant 2011 (8,84 € jusqu'au 25 novembre 2011 ; son histoire antérieure introuvable) ; non porté, le modèle ne comptant pas les plaidoiries
+  exemples: aucun trouvé
+- id: contribution_de_1995
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006744351, article: "code de la sécurité sociale, L. 723-3", en_vigueur: 1994-07-27}
+  - id: LEGIARTI000006498312
+    article: "décret n° 95-161 du 15 février 1995, article 10"
+    en_vigueur: 1995-02-17
+    citation: >-
+      « la Caisse nationale des barreaux français constate le montant moyen de revenu
+      professionnel correspondant à l'activité qui donne lieu à la perception d'un
+      droit de plaidoirie »
+  - {id: LEGIARTI000006498313, article: "décret n° 95-161, article 11", en_vigueur: 1995-02-17}
+  - {id: LEGIARTI000030047412, article: "code de la sécurité sociale, R. 723-26-3", en_vigueur: 2015-01-01, citation: "« Le montant du droit de plaidoirie est fixé à 13 euros. »"}
+  nee_de: LEGIARTI000006498312
+  bornes:
+    revenu.annee: [1995-01-01, 2016-01-01]
+  contenu:
+    droit: la contribution équivalente, à la même formule que `code_de_2019`
+    parametres: {droit_euros: {avant_2011_11_26: 8.84, depuis_2011_11_26: 13}}
+  hypothese: >-
+    la valeur en revenu d'un droit, que la caisse constate chaque année et ne publie
+    dans ses barèmes que depuis 2016 : la contribution n'est pas portée avant 2016
+  exemples: aucun trouvé
+- id: code_de_2019
+  statut: lue
+  textes:
+  - id: LEGIARTI000037063237
+    article: "code de la sécurité sociale, L. 652-6"
+    en_vigueur: 2018-06-14
+    citation: >-
+      « Lorsque leur activité principale n'est pas la plaidoirie, les avocats non
+      salariés et les sociétés d'avocats [...] versent une contribution équivalente aux
+      droits de plaidoirie. »
+  - {id: LEGIARTI000038770176, article: "code de la sécurité sociale, R. 652-28", en_vigueur: 2019-07-08, change: "13 €"}
+  - id: LEGIARTI000038770185
+    article: "code de la sécurité sociale, R. 652-31"
+    en_vigueur: 2019-07-08
+    citation: >-
+      « elle divise le montant total des revenus professionnels et des rémunérations
+      nets imposables pour l'ensemble des avocats affiliés l'avant-dernière année à la
+      caisse [...] par le nombre de droits de plaidoirie nécessaires à la couverture du
+      tiers des charges prévisionnelles du régime d'assurance vieillesse de base [...]
+      La caisse déduit du résultat ainsi obtenu les droits de plaidoirie qui lui ont été
+      reversés »
+  - id: LEGIARTI000038770188
+    article: "code de la sécurité sociale, R. 652-32"
+    en_vigueur: 2019-07-08
+    citation: >-
+      « dans la limite, pour l'avocat redevable et chacun de ses salariés, de sept fois
+      le plafond de la première tranche du régime de retraite complémentaire »
+  nee_de: LEGIARTI000037063237
+  bornes:
+    revenu.annee: [2016-01-01, null]
+  contenu:
+    droit: >-
+      droits et contribution, ensemble : 13 € × min(revenu de l'avant-dernière année,
+      plafond) / valeur en revenu ; soit un taux de 13/V sur le revenu de N-2
+    parametres:
+      droit_euros: 13
+      valeur_en_revenu: {2016: 637, 2017: 594, 2018: 603, 2019: 575, 2020: 543, 2021: 548, 2022: 508, 2023: 546, 2024: 568, 2025: 573, 2026: 574}
+      taux_equivalent: {2016: 0.020408, 2017: 0.021886, 2018: 0.021559, 2019: 0.022609, 2020: 0.023941, 2021: 0.023723, 2022: 0.025591, 2023: 0.023810, 2024: 0.022887, 2025: 0.022688, 2026: 0.022648}
+      plafond_euros: {2016: 291718, 2017: 291718, 2018: 291718, 2019: 291718, 2020: 291718, 2021: 297549, 2022: 297549, 2023: 297549, 2024: 297549, 2025: 297549, 2026: 297549}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    aucun cas d'application publié ; la valeur se lit dans :
+    fiche « Les cotisations » (2021) : « 1- Nombre de droits théoriques dus en
+    fonction du bénéfice net : (Revenu professionnel de l'avant-dernière année) /
+    (montant moyen national d'une plaidoirie) = NT 2- Déduction des droits
+    effectivement payés à la CNBF au cours de l'avant-dernière année = NT-DPayés.
+    3- Contribution = (NT-DPayés) x 13 € »
+approximations:
+- ecart: >-
+    le modèle ne sait pas le nombre des plaidoiries : il porte à chacun la contribution
+    de qui ne plaide pas, 13/V de son revenu, ce que paient aussi, droits compris,
+    l'avocat qui plaide moins que son revenu ne l'y obligerait ; celui qui plaide
+    davantage paie plus
+  effet: non mesuré (aucune statistique des droits par avocat)
+code:
+  moteur: >-
+    une seconde tranche de cotisation chaque année depuis 2016, au taux de 13 € sur la
+    valeur en revenu, sur le revenu de l'avant-dernière année, sous le plafond
+  javascript: >-
+    moteur/js/droit/acquerir.js : assietteDeLExercice ; moteur/js/compte.js : ConstructeurCompte
+  parametres: >-
+    contenu.parametres de chaque version : droit_euros, existe, plafond_euros,
+    taux_equivalent, valeur_en_revenu ; regimes/cnbf.yaml : taux_cotisation_retraite,
+    assiette_annee_de_revenu, borne_haute_euros
+  tests: [tests/test_avocats_regime_de_base.py, tests/test_fiche_des_liberaux.py]
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-11-24
+  lectures:
+  - type: legifrance
+    reference: >-
+      code de la sécurité sociale, L. 723-1 à L. 723-23, R. 723-1 à R. 723-56,
+      L. 651-1 à L. 653-8, R. 652-1 à R. 653-8 et D. 652-1, toutes leurs versions,
+      lues dans les index LEGI et JORF du dépôt
+    date: 2026-11-24
+  - type: autre
+    reference: >-
+      barèmes des cotisations et prestations de la CNBF de 2016 à 2026, et ses fiches
+      pratiques (dossier du projet architecture/avocats-regime-de-base/sources.md, avec
+      leurs empreintes)
+    date: 2026-11-24

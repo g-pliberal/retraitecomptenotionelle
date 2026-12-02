@@ -28,7 +28,12 @@ LISTE = outils.RACINE / "tests" / "cliquets_du_droit_date" / "constantes.yaml"
 #: du propriétaire : la ligne de la base des libéraux du 1er septembre au
 #: 31 décembre 2023 répète les trois valeurs que le chargeur exige de toute
 #: ligne (`docs/feuille_de_route/191/2026-11-23-separation-des-axes-etape-6.md`).
-VALEURS_DE_REPLI = 370
+#: Relevé à 373 le 2 décembre 2026 : la ligne de la CNBF de 2004 se coupe au
+#: 1er avril 2010 (la majoration de durée pour enfants, L. 723-10-1-1) et au
+#: 2 juillet 2010 (la proratisation sur 160, R. 723-37), et la ligne du milieu
+#: répète les trois valeurs ; celle de 2016, qui ne coupait rien, est fondue
+#: (`docs/feuille_de_route/191/2026-12-02-avocats-regime-de-base-integre.md`).
+VALEURS_DE_REPLI = 373
 #: Les renvois, en séries, qui ne citent pas le texte qui les fait.
 RENVOIS_SANS_TEXTE = 230
 #: Les copies d'avant réforme encore dans le dépôt.

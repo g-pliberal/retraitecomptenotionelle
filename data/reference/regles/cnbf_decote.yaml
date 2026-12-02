@@ -1,0 +1,98 @@
+schema_version: 1
+id: cnbf_decote
+intitule: >-
+  Régime de base des avocats : 1,25 % de la pension par trimestre manquant, vingt au
+  plus, le plus petit des trimestres qui séparent l'âge de la liquidation de 65 ans,
+  puis de l'âge du 1° de L. 351-8, et de ceux qui manquent à la durée de L. 351-1 ;
+  aucune avant 2004.
+domaine: decote_surcote
+regimes: [cnbf]
+etape: liquider_chaque_regime
+face: droit
+etat: conforme
+effet: >-
+  Aucun écart : 1,25 % par trimestre, vingt au plus, le plus petit des deux comptes,
+  depuis 2004 ; aucune décote avant.
+lit: [l'âge et la durée tous régimes à la date d'effet]
+ecrit: [le coefficient de minoration]
+dates_qui_decident: [liquidation.date_effet]
+versions:
+- id: avant_2004
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006752984, article: "code de la sécurité sociale, R. 723-35", en_vigueur: 1985-12-21}
+  bornes:
+    liquidation.date_effet: [null, 2004-01-01]
+  contenu:
+    droit: aucune minoration ; la pension proportionnelle tient lieu de décote
+    parametres: {existe: false}
+  exemples: aucun trouvé
+- id: loi_de_2003
+  statut: lue
+  textes:
+  - id: LEGIARTI000006752428
+    article: "code de la sécurité sociale, R. 723-38"
+    en_vigueur: 2004-12-30
+    citation: >-
+      « La réduction prévue au troisième alinéa du I de l'article L. 723-10-1 est
+      fonction soit du nombre de trimestres correspondant à la durée séparant l'âge
+      auquel la pension de retraite prend effet du soixante-cinquième anniversaire,
+      soit du nombre de trimestres supplémentaires qui serait nécessaire, à la date
+      d'effet de la pension de retraite, pour relever du deuxième alinéa du I de
+      l'article L. 723-10-1. Le plus petit de ces nombres est pris en considération.
+      Le coefficient de minoration est égal à 1,25 % par trimestre manquant dans la
+      limite de vingt trimestres. »
+  - {id: LEGIARTI000006744100, article: "code de la sécurité sociale, L. 723-10-1, I", en_vigueur: 2004-01-01}
+  nee_de: LEGIARTI000006744100
+  bornes:
+    liquidation.date_effet: [2004-01-01, 2011-06-03]
+  contenu:
+    parametres: {taux_par_trimestre: 0.0125, plafond_trimestres: 20, age_d_annulation: 65}
+  exemples: aucun trouvé
+- id: loi_de_2010
+  statut: lue
+  textes:
+  - {id: LEGIARTI000024113046, article: "code de la sécurité sociale, R. 723-38", en_vigueur: 2011-06-03}
+  - {id: LEGIARTI000038770285, article: "code de la sécurité sociale, R. 653-2", en_vigueur: 2019-07-08}
+  - {id: LEGIARTI000047633285, article: "code de la sécurité sociale, R. 653-2", en_vigueur: 2023-09-01}
+  nee_de: LEGIARTI000024113046
+  bornes:
+    liquidation.date_effet: [2011-06-03, null]
+  contenu:
+    droit: >-
+      l'âge d'annulation devient celui du 1° de L. 351-8 (fiche `age_annulation_decote`),
+      65 ans pour les publics du 1° bis et du 1° ter ; 1,25 % et vingt trimestres
+      inchangés
+    parametres: {taux_par_trimestre: 0.0125, plafond_trimestres: 20, age_d_annulation: age_l_351_8_1}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    aucun cas d'application publié ; la valeur se lit dans :
+    CNBF, fiche « Ma retraite CNBF : quel montant ? » (janvier 2024) : « Une
+    minoration de 1,25 % par trimestre manquant (dans la limite de 25 %) »
+code:
+  moteur: >-
+    `decote_par_trimestre` et l'âge du taux plein de la génération, sur le plus petit
+    des deux comptes, vingt trimestres au plus, comme au régime général
+  javascript: >-
+    moteur/js/droit/liquider.js : liquiderChaqueRegime
+  parametres: >-
+    contenu.parametres de chaque version : age_d_annulation, existe, plafond_trimestres,
+    taux_par_trimestre ; regimes/cnbf.yaml : decote_par_trimestre,
+    age_taux_plein_par_generation
+  tests: [tests/test_avocats_regime_de_base.py]
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-11-24
+  lectures:
+  - type: legifrance
+    reference: >-
+      code de la sécurité sociale, L. 723-1 à L. 723-23, R. 723-1 à R. 723-56,
+      L. 651-1 à L. 653-8, R. 652-1 à R. 653-8 et D. 652-1, toutes leurs versions,
+      lues dans les index LEGI et JORF du dépôt
+    date: 2026-11-24
+  - type: autre
+    reference: >-
+      barèmes des cotisations et prestations de la CNBF de 2016 à 2026, et ses fiches
+      pratiques (dossier du projet architecture/avocats-regime-de-base/sources.md, avec
+      leurs empreintes)
+    date: 2026-11-24
