@@ -68,7 +68,6 @@ liquidation:
     duree_requise_trimestres: 150
     trimestres_retenus_maximum: 128
     taux_plein: 0.5
-    decote_par_generation: decote_regime_general
     salaire_reference: '10_meilleures_annees'
     regles_du_salaire_annuel_moyen: salaire_annuel_moyen
     decote_par_trimestre: 0.025
@@ -94,7 +93,6 @@ liquidation:
     duree_requise_trimestres: 150
     trimestres_retenus_maximum: 136
     taux_plein: 0.5
-    decote_par_generation: decote_regime_general
     salaire_reference: '10_meilleures_annees'
     regles_du_salaire_annuel_moyen: salaire_annuel_moyen
     decote_par_trimestre: 0.025
@@ -112,7 +110,6 @@ liquidation:
     duree_requise_trimestres: 150
     trimestres_retenus_maximum: 144
     taux_plein: 0.5
-    decote_par_generation: decote_regime_general
     salaire_reference: '10_meilleures_annees'
     regles_du_salaire_annuel_moyen: salaire_annuel_moyen
     decote_par_trimestre: 0.025
@@ -129,7 +126,6 @@ liquidation:
     age_taux_plein: 65
     duree_requise_trimestres: 150
     taux_plein: 0.5
-    decote_par_generation: decote_regime_general
     salaire_reference: '10_meilleures_annees'
     regles_du_salaire_annuel_moyen: salaire_annuel_moyen
     decote_par_trimestre: 0.025
@@ -147,7 +143,6 @@ liquidation:
     age_taux_plein: 65
     duree_requise_trimestres: 150
     taux_plein: 0.5
-    decote_par_generation: decote_regime_general
     salaire_reference: '10_meilleures_annees'
     regles_du_salaire_annuel_moyen: salaire_annuel_moyen
     decote_par_trimestre: 0.025
@@ -170,7 +165,6 @@ liquidation:
     age_taux_plein: 65
     duree_requise_trimestres: 150
     taux_plein: 0.5
-    decote_par_generation: decote_regime_general
     salaire_reference: '10_meilleures_annees'
     regles_du_salaire_annuel_moyen: salaire_annuel_moyen
     decote_par_trimestre: 0.025
@@ -202,6 +196,8 @@ liquidation:
     surcote_par_trimestre: null
     duree_majoree_apres_taux_plein: majoration_duree_apres_65_ans
     avantages_non_contributifs: [minimum_contributif, minimum_vieillesse, majoration_enfants, mda, avpf, reversion, periodes_assimilees]
+    textes:
+      decote_par_generation: {id: LEGIARTI000006774002, depuis: "1983-04-01"}
     notes: >-
       Mêmes règles que le régime général sur 1983-1993 : la MSA les applique à l'identique.
       En vigueur le 1er avril 1983 (décret n° 82-1054, article 2) : la période liquide depuis
@@ -248,6 +244,7 @@ liquidation:
     avantages_non_contributifs: [minimum_contributif, minimum_vieillesse, majoration_enfants, mda, avpf, reversion, periodes_assimilees, carriere_longue]
     textes:
       duree_majoree_tous_regimes: {id: JORFARTI000002055400, depuis: "2004-01-01"}
+      surcote_bareme: {id: LEGIARTI000006585724, depuis: "2004-01-01"}
     notes: >-
       Mêmes règles que le régime général sur 2004-2008 : la MSA les applique à l'identique.
   - du: 2009-01-01

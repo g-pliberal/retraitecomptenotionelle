@@ -471,6 +471,34 @@ RENVOIS_RANGES = {
     # 1123 du code rural donne droit, pour l'année au titre de laquelle elle est
     # due, à un nombre de points », de 15 à M.
     ("msa_non_salaries", "bareme_points", 1990): ("LEGIARTI000006769212", "1990-01-01"),
+    # Les plus lourds, troisième lot. Code rural, L. 732-24, rédaction du 1er
+    # janvier 2026 : la pension des affiliés d'avant 2016 « cumule : 1° Un
+    # montant calculé dans les conditions prévues à l'article L. 732-18 [...]
+    # sur les bases des seuls revenus des années à compter du 1er janvier
+    # 2016 » et, au 2° b, la part des points d'avant 2016 ; « aux pensions
+    # prenant effet à compter du 1er janvier 2026 » (loi n° 2025-199, article
+    # 87, VIII, C ; rédaction de la loi n° 2025-1403, article 103, III).
+    ("msa_non_salaries", "meilleures_annees_non_salaries", 2026):
+        ("LEGIARTI000053280317", "2026-01-01"),
+    # Code rural, L. 732-25-1 : la durée accomplie « après l'âge prévu à
+    # l'article L. 732-18 et au-delà de la durée minimale prévue à l'article
+    # L. 732-25, donne lieu à une majoration de la pension dans des conditions
+    # fixées par décret » ; « applicables aux périodes accomplies à compter du
+    # 1er janvier 2004 » (loi n° 2003-775, article 99, VI). Le décret, D. 732-42,
+    # date les trimestres comme D. 351-1-4 : le barème du régime général.
+    ("msa_non_salaries", "surcote_points", 2004): ("LEGIARTI000006585547", "2004-01-01"),
+    ("msa_non_salaries", "surcote_bareme", 2004): ("LEGIARTI000006585547", "2004-01-01"),
+    # Décret n° 50-1225, article 55, rédaction du décret n° 82-1054 : « Pour
+    # chaque trimestre ainsi retenu, le coefficient de minoration à appliquer
+    # au " taux plein " est 2,5 p. 100 », en vigueur le 1er avril 1983 (son
+    # article 2). Avant, le taux croît avec l'âge seul : aucun renvoi.
+    ("msa_salaries", "decote_par_generation", 1983): ("LEGIARTI000006774002", "1983-04-01"),
+    # Code rural, L. 742-3 : « sont applicables au régime des assurances
+    # sociales agricoles : 1° Les dispositions suivantes du livre III du code de
+    # la sécurité sociale : [...] titre V à l'exception du chapitre VII », où
+    # L. 351-1-2 crée la surcote des périodes accomplies depuis le 1er janvier
+    # 2004.
+    ("msa_salaries", "surcote_bareme", 2004): ("LEGIARTI000006585724", "2004-01-01"),
 }
 
 

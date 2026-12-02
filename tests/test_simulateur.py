@@ -6849,10 +6849,16 @@ def test_la_pension_agricole_de_2026_prend_le_plus_favorable_des_deux_calculs(si
     # avec le maximum de points de 2026, l'année entière où le chef cesse
     # (L. 731-10-1), et non son seul mois de janvier, il la passe, et il est
     # servi.
+    # Sa surcote, cinq trimestres et non quatre : à 62 ans et demi le 15
+    # juillet 2024, il compte au titre de cette année « un nombre de
+    # trimestres égal au nombre de trimestres civils entiers suivant celui au
+    # cours duquel est survenu cet anniversaire » (D. 732-42), le quatrième,
+    # puis les quatre de 2025 : 6,25 %, et 25 231,50 € × 1,0625 / 1,05.
     haut = pension(1962, niveau=3.0, debut=17)
+    assert "coefficient de majoration 1.0625" in haut.detail
     assert haut.detail.endswith(
         "calcul provisoire de 2026 et 2027, que le recalcul de 2028 ne dépasse pas "
-        "(25,231.50 €)")
+        "(25,531.88 €)")
     assert haut.montant > 24_030.0 * 1.05
 
 
@@ -7752,6 +7758,32 @@ def test_la_cnavpl_sert_la_surcote_du_regime_general(simulateur):
     assert apres.surcote_par_trimestre == pytest.approx(0.0125)
 
 
+def test_la_msa_des_non_salaries_date_sa_surcote_comme_d_732_42(simulateur):
+    """D. 732-42, rédaction du 1er janvier 2009 (LEGIARTI000020090088), pour
+    les assurés « dont la pension prend effet postérieurement au 31 décembre
+    2008 » : « A. Pour les trimestres accomplis avant le 1er janvier 2009 : a)
+    3 % par année pour la première année ou 0,75 % par trimestre » ; « B. Pour
+    les trimestres accomplis à compter du 1er janvier 2009, 5 % par année après
+    le soixantième anniversaire de l'assuré ou 1, 25 % par trimestre ». Le taux
+    plat de 1,25 % de la période comptait au même taux les trimestres de 2008.
+    """
+    scenario = simulateur.scenario_actuel
+    for annee in (2004, 2010, 2020):
+        periode = _periode(simulateur, "msa_non_salaries", annee)
+        assert periode.surcote_points == "regime_general"
+        assert periode.surcote_bareme == "regime_general"
+    periode = _periode(simulateur, "msa_non_salaries", 2010)
+    # Né en 1948, entré à dix-huit ans, parti à soixante-deux ans, le 1er
+    # janvier 2010 : trois trimestres de 2008 après ses soixante ans, la
+    # première année, à 0,75 % ; quatre de 2009 à 1,25 %.
+    carriere = simulateur.carriere_simple(
+        annee_naissance=1948, sexe="H", affiliation="exploitant_agricole",
+        age_debut=18, age_liquidation=62,
+    )
+    assert liquider.abattement_points(scenario,
+        periode, carriere, 176, 160, 62.0, 2010) == pytest.approx(1.0 + 0.0075 * 3 + 0.0125 * 4)
+
+
 def test_la_carmf_majore_des_62_ans_puis_moins_apres_65_et_plus_rien_a_70(simulateur):
     """Article 15 des statuts depuis le 1er janvier 2017 : « 1,25 % par
     trimestre séparant le premier jour du trimestre civil suivant celui où le
@@ -8033,8 +8065,12 @@ def test_les_exploitants_agricoles_ont_la_surcote_du_regime_general(simulateur):
     )
     periode = _periode(simulateur, "msa_non_salaries", 2017)
     assert periode.type_calcul == "mixte" and periode.surcote_points == "regime_general"
+    # Entré en 1975, il atteint les 165 trimestres requis au premier trimestre
+    # de 2016 : seuls les trois suivants sont « au-delà de la durée minimale ».
+    # Le taux plat de la période en comptait huit, les huit trimestres cotisés
+    # depuis l'âge légal, sans dater la durée.
     assert liquider.abattement_points(scenario,
-        periode, carriere, 173, 165, 64.0, 2017) == pytest.approx(1.0 + 0.0125 * 8)
+        periode, carriere, 172, 165, 64.0, 2017) == pytest.approx(1.0 + 0.0125 * 3)
 
 
 def test_toute_surcote_ecrite_par_une_fiche_en_points_est_servie(simulateur):

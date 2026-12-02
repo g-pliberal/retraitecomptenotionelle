@@ -294,8 +294,12 @@ liquidation:
     decote_par_generation: bareme_minoration_regimes_en_points
     surcote_par_trimestre: 0.0075
     surcote_points: surcote_regime_general
+    surcote_bareme: surcote_regime_general
     avantages_non_contributifs:
       [majoration_enfants, minimum_vieillesse, pension_majoree_reference, reversion]
+    textes:
+      surcote_points: {id: LEGIARTI000006585547, depuis: "2004-01-01"}
+      surcote_bareme: {id: LEGIARTI000006585547, depuis: "2004-01-01"}
     notes: >-
       Loi du 4 mars 2002 créant la retraite complémentaire obligatoire (RCO)
       des non-salariés agricoles, en points. Cette fiche ne porte plus que
@@ -382,6 +386,7 @@ liquidation:
     decote_par_generation: bareme_minoration_regimes_en_points
     surcote_par_trimestre: 0.0125
     surcote_points: surcote_regime_general
+    surcote_bareme: surcote_regime_general
     avantages_non_contributifs:
       [majoration_enfants, minimum_vieillesse, pension_majoree_reference, reversion]
     notes: >-
@@ -455,6 +460,7 @@ liquidation:
     decote_par_generation: bareme_minoration_regimes_en_points
     surcote_par_trimestre: 0.0125
     surcote_points: surcote_regime_general
+    surcote_bareme: surcote_regime_general
     avantages_non_contributifs:
       [majoration_enfants, minimum_vieillesse, pension_majoree_reference, reversion]
     notes: >-
@@ -539,12 +545,14 @@ liquidation:
     decote_par_generation: bareme_minoration_regimes_en_points
     surcote_par_trimestre: 0.0125
     surcote_points: surcote_regime_general
+    surcote_bareme: surcote_regime_general
     meilleures_annees_non_salaries: pension_non_salaries_agricoles_2026
     calcul_provisoire_non_salaries: pension_non_salaries_agricoles_2026
     avantages_non_contributifs:
       [majoration_enfants, minimum_vieillesse, pension_majoree_reference, reversion]
     textes:
       salaire_reference_par_generation: {id: LEGIARTI000051289367, depuis: "2026-01-01"}
+      meilleures_annees_non_salaries: {id: LEGIARTI000053280317, depuis: "2026-01-01"}
     notes: >-
       LES PENSIONS DE 2026 ET DE 2027 SONT LIQUIDÉES DEUX FOIS. D'abord par
       les dispositions de l'ancienne section du code rural, « dans leur
@@ -621,6 +629,7 @@ liquidation:
     decote_par_generation: bareme_minoration_regimes_en_points
     surcote_par_trimestre: 0.0125
     surcote_points: surcote_regime_general
+    surcote_bareme: surcote_regime_general
     meilleures_annees_non_salaries: pension_non_salaries_agricoles_2026
     avantages_non_contributifs:
       [majoration_enfants, minimum_vieillesse, pension_majoree_reference, reversion]
