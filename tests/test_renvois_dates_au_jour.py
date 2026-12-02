@@ -367,6 +367,15 @@ RENVOIS_RANGES = {
     ("comedie_francaise", "duree_requise_par_generation", 2008):
         ("LEGIARTI000018253625", "2008-07-01"),
     ("comedie_francaise", "bareme_decote", 2008): ("LEGIARTI000018253625", "2008-07-01"),
+    # CRPCEN : décret n° 90-1215, articles 85 (la durée) et 85-1, I et II (la
+    # décote et la surcote ; le calendrier, article 85-2), dans la rédaction du
+    # décret n° 2008-147, qui « entre en vigueur au 1er juillet 2008 à
+    # l'exception du c du 1° de l'article 1er » (article 2,
+    # JORFARTI000018126264), l'âge de l'article 84, en vigueur le 18 février.
+    # L'index LEGI arrête l'ancien article 85 au 30 juin 2008.
+    ("crpcen", "duree_requise_par_generation", 2008): ("LEGIARTI000018129115", "2008-07-01"),
+    ("crpcen", "bareme_decote", 2008): ("LEGIARTI000018129112", "2008-07-01"),
+    ("crpcen", "age_surcote_regimes_speciaux", 2008): ("LEGIARTI000018129112", "2008-07-01"),
     # Les complémentaires des agents publics, sur une ligne qui suit une autre.
     # Ircantec : l'arrêté du 30 décembre 1970, article 16, paragraphe 4, dans la
     # rédaction du décret du 23 septembre 2008 : « A compter du 1er janvier 2010 »,

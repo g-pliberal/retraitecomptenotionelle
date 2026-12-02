@@ -69,7 +69,7 @@ structure:
   type_calcul: annuites
 liquidation:
   - du: 1937-01-01
-    au: 2008-01-01
+    au: 2008-07-01
     age_ouverture: 55
     age_taux_plein: 60
     duree_requise_trimestres: 150
@@ -99,7 +99,7 @@ liquidation:
       dans le notariat — l'essentiel des affiliés —, soixante ans celui
       des hommes et des carrières courtes ; la fiche garde le premier, et
       l'inventaire porte le second comme manque.
-  - du: 2008-01-01
+  - du: 2008-07-01
     au: 2009-01-01
     age_ouverture: 55
     age_taux_plein: 60
@@ -117,7 +117,26 @@ liquidation:
     age_surcote_regimes_speciaux: surcote_regimes_speciaux
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     avantages_non_contributifs: [enfants_crpcen, majoration_enfants, reversion]
+    textes:
+      duree_requise_par_generation: {id: LEGIARTI000018129115, depuis: "2008-07-01"}
+      bareme_decote: {id: LEGIARTI000018129112, depuis: "2008-07-01"}
+      age_surcote_regimes_speciaux: {id: LEGIARTI000018129112, depuis: "2008-07-01"}
     notes: >-
+      LA LIGNE S'OUVRE AU 1ER JUILLET 2008 : le décret n° 2008-147 « entre en
+      vigueur au 1er juillet 2008 à l'exception du c du 1° de l'article 1er »
+      (article 2, JORFARTI000018126264), l'âge de l'article 84, en vigueur le
+      18 février ; les articles 85, 85-1 et 85-2 nouveaux, la durée, la
+      décote et la surcote, courent du 1er juillet (LEGIARTI000018129115,
+      LEGIARTI000018129112, LEGIARTI000018129109). La ligne s'ouvrait au
+      1er janvier ; aucun résultat ne bougeait, le calendrier de la durée,
+      la décote (1er juillet 2010) et la surcote (trimestres après le
+      1er juillet 2008) ayant leurs propres dates ; le calendrier de la
+      durée et celui de la décote sont à l'article 85-2. Du 18 février au
+      30 juin 2008, le c du 1° ouvre le droit à cinquante-cinq ans à
+      l'assuré né avant juillet 1953 qui a vingt-cinq années de versement,
+      comme l'ancienne ligne ; du 1er janvier au 17 février, l'ancien
+      article 84 ne l'ouvrait qu'à l'assurée, et la ligne garde son
+      approximation nommée.
       L'ÂGE SUIT L'ARTICLE 84 DU DÉCRET N° 90-1215, VERSION PAR VERSION. Depuis
       le 18 février 2008 (décret n° 2008-147, LEGIARTI000018129122), la
       porte de cinquante-cinq ans avec vingt-cinq années de cotisations
