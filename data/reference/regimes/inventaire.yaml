@@ -1787,25 +1787,122 @@ inventaire:
     couverture: partiel
     statuts: [marin]
     textes:
-    - {reference: "décret-loi du 17 juin 1938 relatif à la réorganisation et à l'unification\
-        \ du régime d'assurance des marins", id: null}
-    - {reference: 'code des pensions de retraite des marins, R. 13', id: null}
+    - {reference: "loi du 12 avril 1941 déterminant le régime des pensions de retraite\
+        \ des marins français de commerce, de pêche ou de plaisance et des agents du\
+        \ service général à bord des navires, articles 4, 12 à 16, 54 à 56, 62 et 63\
+        \ (JO de l'État français du 6 mai 1941, p. 1911-1917)", id: JORFTEXT000000512335}
+    - {reference: "ordonnance n° 45-2050 du 8 septembre 1945, article 12 : tableau des\
+        \ salaires forfaitaires de l'article 55 (fac-similé du JO du 9 septembre 1945)",
+      id: JORFTEXT000000513977}
+    - {reference: "loi n° 46-2240 du 16 octobre 1946, article 4 : nouvel article 55,\
+        \ gains effectifs et salaire taxé minimum par catégorie (fac-similé du JO du\
+        \ 17 octobre 1946)", id: JORFTEXT000000868431}
+    - {reference: "loi n° 47-1683 du 3 septembre 1947, article 2 : majoration des taux\
+        \ de l'article 56 pour le second semestre 1947, et article 3 : salaires minima\
+        \ taxables (fac-similé du JO du 4 septembre 1947)", id: JORFTEXT000000316036}
+    - {reference: "loi n° 48-1469 du 22 septembre 1948 portant réforme du régime des\
+        \ pensions des marins français du commerce et de la pêche, articles 1er, 4,\
+        \ 14, 15 et 29 (JO du 23 septembre 1948, p. 9366-9369)", id: JORFTEXT000000522971}
+    - {reference: "décret n° 48-1709 du 5 novembre 1948 relatif au salaire forfaitaire\
+        \ servant de base au calcul des cotisations des marins et des contributions\
+        \ des armateurs", id: JORFTEXT000000495511}
+    - {reference: "décret n° 52-540 du 7 mai 1952, article 1er : classement des fonctions\
+        \ en vingt catégories et salaire forfaitaire de chacune ; les cotisations et\
+        \ contributions y sont dues aux « taux prévus par l'article 56 de la loi du\
+        \ 12 avril 1941, modifié »", id: JORFTEXT000000502199}
+    - {reference: "loi n° 53-306 du 10 avril 1953, article 1er : un décret « majorera\
+        \ de 23 P. 100 les salaires forfaitaires, avec effet du 1er janvier 1953 »",
+      id: LEGIARTI000006759087}
+    - {reference: "loi n° 56-1327 du 29 décembre 1956 de finances pour 1957, article\
+        \ 50-I : taux de l'article 2 de la loi n° 53-306 au 1er janvier 1957 (fac-similé\
+        \ du JO du 30 décembre 1956, p. 12644)", id: null}
+    - {reference: "ordonnance n° 58-1383 du 31 décembre 1958, article 1er : barème de\
+        \ l'article 56 de la loi de 1941, au 1er janvier 1959 (fac-similé du JO du 1er\
+        \ janvier 1959, p. 4)", id: JORFTEXT000000705213}
+    - {reference: "décret n° 68-292 du 21 mars 1968 portant codification des textes\
+        \ déterminant le régime des pensions de retraite des marins (code en vigueur\
+        \ le 31 mars 1968)", id: JORFTEXT000000335854}
+    - {reference: "code des pensions de retraite des marins, R. 2 (cinquante ans et\
+        \ vingt-cinq ans de services)", id: LEGIARTI000006791972}
+    - {reference: 'même code, R. 3 (pension proportionnelle)', id: LEGIARTI000006791973}
+    - {reference: "même code, R. 5, rédaction du 30 juillet 1987 (pension spéciale :\
+        \ cinquante-cinq ans, soixante sans autre pension)", id: LEGIARTI000006791976}
+    - {reference: "même code, R. 11 et R. 12 (salaire de référence, décompte au semestre)",
+      id: LEGIARTI000006791987}
+    - {reference: "même code, R. 13, rédaction du 31 mars 1968 (vingt-cinq annuités\
+        \ au plus avant cinquante-cinq ans, sans exception)", id: LEGIARTI000006791989}
+    - {reference: "même code, R. 13, rédaction du 7 novembre 1985 (exception de cinquante-deux\
+        \ ans et demi)", id: LEGIARTI000006791990}
+    - {reference: 'même code, R. 14 (bonification pour enfants)', id: LEGIARTI000006791991}
+    - {reference: "même code, R. 24, rédaction d'origine (barème : contribution patronale\
+        \ 11,25, ouvrière 7,50), lue au Journal officiel du 31 mars 1968", id: JORFTEXT000000335854}
+    - {reference: "décret n° 72-179 du 29 février 1972 (R. 24 : 12,60 et 7,50 au 1er\
+        \ octobre 1971, article 3)", id: JORFTEXT000000336175}
+    - {reference: "décret n° 73-853 du 28 août 1973 (R. 24 : 13,32 et 7,74 au 1er octobre\
+        \ 1973, article 2)", id: JORFTEXT000000497228}
+    - {reference: "décret n° 74-173 du 26 février 1974 (R. 24 : 14,82 et 7,74 au 1er\
+        \ janvier 1974, article 2 ; abroge le n° 73-853, article 3), lu sur fac-similé\
+        \ (Journal officiel du 28 février 1974, p. 2339), absent de l'index", id: null}
+    - {reference: "décret n° 75-71 du 4 février 1975 (R. 24 : 15,48 et 7,96 au 1er septembre\
+        \ 1974, article 2)", id: JORFTEXT000000335269}
+    - {reference: "décret n° 75-974 du 22 octobre 1975 (R. 24 : 16,14 et 8,18 au 1er\
+        \ septembre 1975, article 2)", id: JORFTEXT000000499988}
+    - {reference: "décret n° 76-190 du 24 février 1976 (R. 24 : 16,39 et 8,43 au 1er\
+        \ mars 1976, article 2)", id: JORFTEXT000000303891}
+    - {reference: "décret n° 76-981 du 29 octobre 1976 (R. 24 : 17,02 et 8,64 au 1er\
+        \ octobre 1976, article 1er ; 17,22 et 8,84 au 1er novembre 1976, article 2)",
+      id: JORFTEXT000000862045}
+    - {reference: "décret n° 77-929 du 10 août 1977 (R. 24 : 17,70 et 9 au 1er juillet\
+        \ 1977, article 1er)", id: JORFTEXT000000519194}
+    - {reference: "décret n° 83-1273 du 30 décembre 1983 (R. 24 : 17,70 et 10 au 1er\
+        \ janvier 1984, article 1er)", id: JORFTEXT000000691357}
+    - {reference: "même code, R. 24, rédactions du 20 janvier 1984 au 1er septembre\
+        \ 1991 (barème des cotisations et contributions)", id: LEGIARTI000006792009}
+    - {reference: "décret n° 91-301 du 4 mars 1991 fixant les taux des cotisations personnelles\
+        \ et des contributions patronales à la caisse de retraite des marins, effet\
+        \ au 1er février 1991 (article 4)", id: JORFTEXT000000718308}
+    - {reference: "décret n° 2008-338 du 14 avril 2008, article 8 : cotisation personnelle\
+        \ de 10,85 % pour les services à la pêche et aux cultures marines", id: LEGIARTI000018650859}
+    - {reference: "code des transports, L. 5552-4 à L. 5552-12, depuis le 1er décembre\
+        \ 2010", id: LEGIARTI000023079263}
     - {reference: 'code de la sécurité sociale, R. 711-1 4°', id: LEGIARTI000048031379}
-    - {reference: "arrêtés annuels portant majoration des salaires forfaitaires des\
-        \ marins, 2008-2026 (grille des vingt catégories)", id: JORFARTI000017964781}
+    - {reference: "décrets puis arrêtés annuels portant majoration des salaires forfaitaires\
+        \ des marins : décrets n° 48-1709 du 5 novembre 1948 à n° 71-704 du 27 août\
+        \ 1971, et arrêtés du 10 août 1973 au 2 janvier 2004, lus sur les fac-similés\
+        \ du Journal officiel imprimé et transcrits ; 29 décembre 2004, 2 janvier 2006\
+        \ (et son rectificatif), 26 décembre 2006, transcrits ; 2008 à 2026 lus dans\
+        \ l'index (grille des vingt catégories)", id: JORFARTI000017964781}
+    - {reference: "loi n° 53-306 du 10 avril 1953, article 1er : majoration de 23 %\
+        \ des salaires forfaitaires au 1er janvier 1953", id: LEGIARTI000006759087}
+    - {reference: "loi n° 51-238 du 28 février 1951, article 3 : taux de la contribution\
+        \ patronale (7,25 au commerce, 6,75 à la pêche) et de la cotisation du marin\
+        \ (6,50) au 1er janvier 1951 (fac-similé du JO du 1er mars 1951, p. 2084)",
+      id: null}
+    - {reference: "loi n° 53-306 du 10 avril 1953, article 2 : taux de la contribution\
+        \ patronale (7,50) et de la cotisation du marin (6,75) au 1er janvier 1953 (fac-similé\
+        \ du JO du 11 avril 1953, p. 3404)", id: null}
+    - {reference: "décret-loi du 17 juin 1938 relatif à la réorganisation et à l'unification\
+        \ du régime d'assurance des marins : la caisse générale de prévoyance ; la loi\
+        \ de 1941 en applique les articles 73 à 76 à la caisse de retraites (article\
+        \ 60)", id: null}
     manque: >-
-      La grille des vingt catégories est lue au Journal officiel depuis 2008 (`salaires_forfaitaires.csv`,
-      arrêtés annuels) et appliquée : le marin est rangé chaque année dans la catégorie
-      dont le forfait approche le plus son revenu annualisé, convention nommée dans
-      la fiche. Avant 2008, les textes de l'index ne portent pas les montants : la grille
-      de 2008 est ramenée par le salaire moyen, au niveau estimé. Les trois âges sont
-      appliqués depuis le 22 septembre 2026 (ancienneté à cinquante ans pour vingt-cinq
-      ans de services, proportionnelle à cinquante-cinq, spéciale avec l'autre pension
-      ou à soixante ans), comme la levée du plafond de vingt-cinq annuités à cinquante-deux
-      ans et demi et la bonification dès deux enfants. Manquent : la catégorie MOYENNE
-      des trente-six derniers mois (R. 11) et le décompte au semestre (R. 12), le taux
-      de 1 % de la petite pêche outre-mer, la pension d'invalidité, la cessation anticipée
-      amiante.
+      La grille de 1951, estimée de la plus proche lue par le salaire moyen : le décret
+      de 1951 n'a pas de texte indexé. Les autres grilles des vingt catégories sont
+      lues au Journal officiel : celle d'origine, en huit lignes, dans la loi du 12
+      avril 1941 (article 55) ; celle du 1er juillet de 56 années de 1948 à 2004 sur
+      les fac-similés du Journal officiel imprimé (quarante-neuf décrets et arrêtés,
+      transcrits dans textes/apportes/) ; depuis 2005 dans l'édition électronique (arrêtés
+      du 29 décembre 2004, du 2 janvier 2006 et du 26 décembre 2006, transcrits) et
+      l'index (2008 à 2026). Celle de 1953 à 1955 est celle du décret n° 53-456, qui
+      fait au 1er janvier 1953 la majoration de 23 % de la loi n° 53-306, en arrondissant.
+      Chaque année, le modèle prend la grille du 1er juillet. Les taux de la cotisation
+      du marin sont lus depuis 1941. Manquent aussi : la loi du 14 juillet 1908 et ses
+      suites, avant 1941 ; la pension d'avant 1948 selon l'ordonnance n° 45-2050 et
+      les lois n° 46-2240 et 47-1683, lues pour la cotisation et l'assiette seulement
+      ; l'âge de la pension spéciale sans autre pension avant le 30 juillet 1987 ; la
+      catégorie MOYENNE des trente-six derniers mois (R. 11) et le décompte au semestre
+      (R. 12) ; le taux de 1 % de la petite pêche outre-mer, la pension d'invalidité,
+      la cessation anticipée amiante.
 
   - code: mines
     nom: Régime spécial de sécurité sociale dans les mines (CANSSM)

@@ -2,23 +2,29 @@
 texte: loi_1948_09_22_pensions_des_marins
 titre: Loi n° 48-1469 du 22 septembre 1948 portant réforme du régime des pensions des marins français
   du commerce et de la pêche
-publication: Journal officiel n° 226 du 23 septembre 1948, p. 9366-9367
+publication: Journal officiel n° 226 du 23 septembre 1948, p. 9366-9369
 source: Légifrance (DILA), fac-similé du Journal officiel, Lois et décrets
 adresse: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000522971
 vues:
 - 6
 - 7
+- 8
+- 9
 articles:
 - 1er à 4
+- 14 et 15
+- 29
 versions:
 - marins_ouverture_cinquante_ans#loi_du_12_avril_1941
 - marins_salaire_de_reference#loi_du_12_avril_1941
 lu_le: 2026-11-22
 etabli: Transcription faite par une session Claude Code depuis la couche texte du fac-similé de la DILA,
   lue colonne par colonne, coquilles corrigées ; les passages douteux (chiffres, renvois) ont été relus
-  sur l'image de la page, le reste non. Les passages entre crochets sont des notes du dépôt, pas le texte.
+  sur l'image de la page, le reste non. Les articles 14, 15 et 29, ajoutés le 24 novembre 2026, ont été lus sur
+  l'image des pages 9367 à 9369, rendues à 200 points par pouce, tableau compris. Les passages entre
+  crochets sont des notes du dépôt, pas le texte.
 confrontee_a_l_image: false
-sha256: bdc7598df388a7e1b7371685020e2b673ed6cedd8136d5a7176c36a3adfa17ee
+sha256: f5c813c30f96c4962227822fb55b2b2a6f09674eddc026ec807beab94d6c3a6a
 rediffusion:
   statut: libre
   texte: 'Acte officiel publié au Journal officiel, que le droit d''auteur ne protège pas ; fac-similé
@@ -91,4 +97,32 @@ Art. 4. — Les articles 12, 13, 14 et 15 de la loi du 12 avril 1941, modifiés 
 
 L'article 18 de la loi du 12 avril 1941 est abrogé.
 
-[Fin de l'article 4. Les articles 5 et suivants de la loi (pages 9367 et suivantes) ne sont pas transcrits.]
+[Fin de l'article 4.]
+
+[…]
+
+Art. 14. — L'article 55 de la loi du 12 avril 1941, modifié par l'article 4 de la loi du 16 octobre 1946 et par l'article 3 de la loi du 3 septembre 1947, est remplacé par les dispositions suivantes :
+
+« Art. 55. — Les cotisations des marins et les contributions des armateurs sont fixées en fonction d'un salaire forfaitaire déterminé, par décret contresigné par le ministre des travaux publics, des transports et du tourisme et par le ministre des finances et des affaires économiques, en tenant compte des fonctions remplies par les intéressés et du salaire moyen correspondant à ces fonctions, en application des règlements en vigueur ou des conventions collectives.
+
+« Pour la détermination de ce salaire forfaitaire, les marins sont classés par catégories fixant les équivalences de fonctions reconnues pour l'application de la présente loi.
+
+« En cas de modification générale des salaires dépassant 5 p. 100 par rapport aux taux antérieurs, il sera, dans les mêmes formes, procédé à la revision des salaires forfaitaires ».
+
+Art. 15. — Le barème figurant au paragraphe 2 de l'article 56 de la loi du 12 avril 1941 est modifié comme suit :
+
+| Situation des marins | Contribution patronale | Cotisation des marins | Total |
+|---|---:|---:|---:|
+| Marins et agents du service général ; Etrangers admis à concourir à pension | 6,25 | 6 | 12,25 |
+| Autochtones des territoires d'outre-mer et autres territoires et pays de l'Union française | 6,25 | 0 | 6,25 |
+| Etrangers non admis à concourir à pension | 12,25 | 0 | 12,25 |
+
+[Une accolade du Journal officiel réunit les deux premières situations sur une seule ligne de taux.]
+
+[…]
+
+Art. 29. — Les dispositions de la présente loi auront effet pour compter du 1er janvier 1948, sauf en ce qui concerne les articles 14 et 17, qui seront applicables à compter du 1er juillet 1948 pour l'armement à la pêche et du 1er octobre 1948 pour l'armement au commerce.
+
+Pour la période du 1er janvier au 1er juillet 1948, le salaire minimum taxable au profit de l'établissement national des invalides de la marine est fixé à 120 p. 100 du salaire prévu à l'article 3 de la loi du 3 septembre 1947.
+
+[Seuls sont transcrits les articles 1er à 4, 14, 15 et 29 (pages 9366 à 9369).]

@@ -212,6 +212,10 @@ def test_les_regimes_qu_un_texte_coupe_au_jour():
                        "cnavpl",
                        # décret n° 2006-1325, en vigueur le 2 novembre 2006
                        "cavimac",
+                       # code des pensions de retraite des marins, en vigueur le
+                       # 31 mars 1968 (décret n° 68-292) ; son article R. 13,
+                       # récrit par le décret n° 85-1159, le 7 novembre 1985
+                       "marins",
                        # décrets de juin 2008, pour les pensions prenant effet
                        # à compter du 1er juillet 2008
                        "sncf", "ratp", "ieg", "opera_de_paris", "comedie_francaise",

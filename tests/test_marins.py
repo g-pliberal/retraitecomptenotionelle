@@ -5,16 +5,18 @@ les rédactions du code des pensions de retraite des marins — le décret
 n° 68-292 du 21 mars 1968 le crée en abrogeant la loi du 12 avril 1941, le
 décret n° 79-791 du 13 septembre 1979 remplace son article R. 14, le décret
 n° 85-1159 du 5 novembre 1985 son article R. 13, le décret n° 99-265 du
-1er avril 1999 lui ajoute R. 31 — et dans les articles du code des transports
-qui reprennent sa partie législative depuis le 1er décembre 2010 :
+1er avril 1999 lui ajoute R. 31 —, dans les articles du code des transports
+qui reprennent sa partie législative depuis le 1er décembre 2010, et, depuis
+le 24 novembre 2026, dans la loi du 12 avril 1941 et la loi n° 48-1469 du
+22 septembre 1948, lues sur les fac-similés du Journal officiel :
 l'ouverture de la pension d'ancienneté à cinquante ans et le plafond de ses
 annuités avant cinquante-cinq ans (`marins_ouverture_cinquante_ans`), la
 bonification pour enfants (`marins_bonification_enfants`), le salaire de
 référence (`marins_salaire_de_reference`).
 
 Chaque paramètre d'une version porte le nom du champ de la période qui le
-porterait. La fiche de régime `regimes/marins.yaml`, une seule période depuis
-1930, en porte la valeur ; sinon, la fiche déclare l'écart, et le test qui
+porterait. La fiche de régime `regimes/marins.yaml`, en lignes datées au jour
+depuis 1930, en porte la valeur ; sinon, la fiche déclare l'écart, et le test qui
 suit `ECARTS_DECLARES` le tient, cas par cas. Une période couvre des années
 entières : une version qui commence en cours d'année se confronte aux années
 qu'elle couvre en entier.
@@ -41,29 +43,41 @@ PERIODES = periodes_ecrites(lire_fiche_de_regime(REFERENCE / "regimes" / "marins
 #: La première année de la fiche de régime, et la dernière que les
 #: confrontations parcourent.
 DEBUT, HORIZON = 1930, 2050
-#: Les versions du salaire de référence, qui lisent toutes la règle de R. 11
-#: et de R. 12.
-SALAIRE = ("loi_du_12_avril_1941", "code_de_1968", "contrats_simultanes")
+#: Les versions du salaire de référence qui lisent la règle de R. 11 et de
+#: R. 12, dans le code depuis 1968 ; celle de la loi n° 48-1469 en lit la
+#: devancière, les nouveaux articles 12 et 13 de la loi de 1941.
+SALAIRE = ("code_de_1968", "contrats_simultanes")
+#: Les versions d'avant 1948, la loi du 12 avril 1941 et celle qu'elle
+#: abroge, présumée pareille : une pension de base et un supplément sur le
+#: salaire moyen des DIX dernières années (article 14).
+AVANT_1948 = ("avant_1941", "loi_du_12_avril_1941")
 
 #: Ce que le modèle fait autrement que le droit : la fiche, la version, le
 #: champ que la version lit et que la période des marins porte autrement, ou
 #: ne porte pas, et l'article que cite l'approximation qui le déclare.
-#: Avant le 7 novembre 1985, R. 13 plafonne à vingt-cinq annuités toute
-#: pension d'ancienneté liquidée avant cinquante-cinq ans, sans l'exception
-#: des cinquante-deux ans et demi que le modèle sert dès 1930 ; la
-#: bonification ne compte que l'enfant élevé neuf ans, condition que le
-#: modèle n'oppose pas ; le salaire de référence est la catégorie des
-#: trente-six derniers mois, ou de fonctions supérieures tenues cinq ans, sur
-#: des services décomptés au semestre, quand le modèle prend la catégorie de
-#: la dernière année, rangée par le revenu, et compte au trimestre.
-#: L'abattement au-delà de huit fois le traitement de l'indice 100 (R. 11, 3°),
-#: la période le porte depuis le 3 novembre 2026 : il n'est plus un écart.
+#: La bonification ne compte que l'enfant élevé jusqu'à seize ans (1941), neuf
+#: ans avant ses seize ans (1979), conditions que le modèle n'oppose pas ; le
+#: salaire de référence est, de 1941 à 1947, le salaire moyen des dix dernières
+#: années, de 1948 à 1968 la dernière catégorie tenue un an, depuis 1968 la
+#: catégorie des trente-six derniers mois, ou de fonctions supérieures tenues
+#: cinq ans, sur des services décomptés au semestre depuis 1948, quand le
+#: modèle prend la catégorie de la dernière année, rangée par le revenu, et
+#: compte au trimestre. L'abattement au-delà de huit fois le traitement de
+#: l'indice 100 (R. 11, 3°), la période le porte depuis le 3 novembre 2026, et
+#: celui de six fois le minimum vital (1948) depuis le 24 novembre : ils ne
+#: sont pas des écarts. Le plafond de vingt-cinq annuités sans exception avant
+#: le 7 novembre 1985 non plus : la fiche de régime, coupée au jour, le porte.
 ECARTS_DECLARES = [
-    *[("marins_ouverture_cinquante_ans", version, champ, "R. 13")
-      for version in ("loi_du_12_avril_1941", "code_de_1968")
-      for champ in ("duree_maximum_levee_age", "duree_maximum_levee_trimestres")],
+    ("marins_bonification_enfants", "loi_du_12_avril_1941", "age_de_fin_d_education",
+     "article 16"),
     ("marins_bonification_enfants", "neuf_ans_d_education", "annees_d_education", "R. 14"),
     ("marins_bonification_enfants", "neuf_ans_d_education", "age_de_fin_d_education", "R. 14"),
+    *[("marins_salaire_de_reference", version, "mois_de_reference", "article 14")
+      for version in AVANT_1948],
+    *[("marins_salaire_de_reference", "loi_n_48_1469", champ, article)
+      for champ, article in (("mois_de_reference", "article 12"),
+                             ("annees_de_fonctions_superieures", "article 12"),
+                             ("mois_du_decompte_des_services", "article 13"))],
     *[("marins_salaire_de_reference", version, champ, article)
       for version in SALAIRE
       for champ, article in (("mois_de_reference", "R. 11"),
@@ -261,7 +275,7 @@ def test_la_serie_ne_s_ecarte_du_bareme_a_que_la_ou_la_fiche_le_declare():
                for a in fiche.get("approximations") or [])
 
 
-def test_aucune_categorie_n_a_atteint_le_plafond_de_r_11_de_2008_a_2026():
+def test_aucune_categorie_n_a_atteint_le_plafond_de_r_11_de_2005_a_2026():
     """R. 11, 3° : « Lorsque le salaire ainsi défini excède huit fois le montant
     du traitement brut correspondant à l'indice 100 dans la fonction publique,
     la portion dépassant cette limite n'est comptée que pour moitié. » Le
@@ -270,21 +284,22 @@ def test_aucune_categorie_n_a_atteint_le_plafond_de_r_11_de_2008_a_2026():
     (5 907,34 € pour cent points, article 3) : 208 × 59,0734 = 12 287,2672 €,
     et le plafond vaut huit fois plus, 98 298,1376 €. La vingtième catégorie de
     l'arrêté de 2026, 76 867,05 €, en reste loin ; et d'une année à l'autre,
-    aucun forfait publié depuis 2008 n'atteint le plafond de son 1er janvier,
-    le plus bas de l'année."""
+    aucun forfait publié depuis 2005 n'atteint le plafond de son 1er janvier,
+    le plus bas de l'année. De 1985 à 2004 :
+    `test_de_1985_a_2004_la_vingtieme_categorie_lue_reste_sous_le_plafond`."""
     lus = _versions("marins_salaire_de_reference")[-1]["contenu"]["parametres"]
     points = {int(l["annee"]): float(l["valeur"])
               for l in _lignes("legislation/point_indice_fonction_publique.csv")}
     grilles: dict[int, dict[int, float]] = {}
     for ligne in _lignes("regimes/salaires_forfaitaires.csv"):
-        if ligne["regime"] == "marins":
+        if ligne["regime"] == "marins" and int(ligne["annee"]) >= 2005:
             grilles.setdefault(int(ligne["annee"]), {})[int(ligne["categorie"])] = float(
                 ligne["montant_annuel"])
     plafond_2026 = lus["plafond_en_traitements_de_l_indice_100"] * _indice_au("2026-01-01") \
         * points[2026]
     assert round(plafond_2026, 4) == 98298.1376
     assert grilles[2026][20] == 76867.05
-    assert sorted(grilles) == list(range(2008, 2027))
+    assert sorted(grilles) == list(range(2005, 2027))
     for annee, grille in grilles.items():
         plafond = 8 * _indice_au(f"{annee}-01-01") * points[annee]
         assert max(grille.values()) < plafond, annee
@@ -295,10 +310,12 @@ def test_avant_le_5_novembre_1985_le_plafond_n_est_pas_lu_et_la_fiche_le_declare
     n° 74-652 et leurs modifications) ne sont, dans les index du dépôt, qu'en
     analyses : la série s'ouvre sur la rédaction d'origine de l'article 7, au
     5 novembre 1985. Avant, le modèle n'abat pas, et une approximation de la
-    fiche le déclare, pour les deux versions qui couvrent ces années."""
+    fiche le déclare, pour les deux versions qui abattent — celle de la loi
+    n° 48-1469, au-delà de six fois le minimum vital, et celle du code de
+    1968."""
     assert INDICE_100[0][0] == "1985-11-05"
     fiche = carte.fiches()["marins_salaire_de_reference"]
-    assert any({"loi_du_12_avril_1941", "code_de_1968"} <= set(a.get("version") or [])
+    assert any({"loi_n_48_1469", "code_de_1968"} <= set(a.get("version") or [])
                and "85-1148" in str(a.get("textes") or "")
                for a in fiche.get("approximations") or [])
 
@@ -378,38 +395,26 @@ def test_le_marin_qui_passe_le_plafond_liquide_un_salaire_abattu(simulateur):
 
 
 # ---------------------------------------------------------------------------
-# La grille d'avant 2008, estimée : la limite que la fiche déclare
+# La grille lue, et le plafond : ce que la fiche déclare
 # ---------------------------------------------------------------------------
 
-#: Les deux seuls montants réels de la grille d'avant 2008 que l'index JORF du
-#: dépôt garde, chacun dans un rectificatif : l'année, la catégorie, le forfait
-#: annuel en euros, l'identifiant. « Pour le salaire forfaitaire par mois de la
-#: 13e catégorie, au lieu de: << 14 773,03 >>, lire: << 14 733,03 >> » (arrêté
-#: du 31 janvier 1995, qui corrige celui du 29 décembre 1994, « pour compter du
-#: 1er janvier 1995 ») : 14 733,03 × 12 = 176 796,36 F par an, au taux de
-#: « 6,55957 F pour un euro » (paragraphe d'explication publié avec le décret
-#: n° 2001-1203, après ses signatures). « en ce qui concerne la 10e
-#: catégorie, au lieu de : « 25 243,53 », lire : « 25 243,83 » » (rectificatif de
-#: l'arrêté du 2 janvier 2006, « pour compter du 1er janvier 2006 »).
-GRILLE_REELLE_AVANT_2008 = [
-    (1995, 13, 14733.03 * 12 / 6.55957, "JORFARTI000002373607"),
-    (2006, 10, 25243.83, "JORFARTI000001490715"),
-]
+#: Le montant de la grille du 1er janvier 1995 que l'index JORF du dépôt garde,
+#: dans un rectificatif : l'année, la catégorie, le forfait annuel en euros,
+#: l'identifiant. « Pour le salaire forfaitaire par mois de la 13e catégorie, au
+#: lieu de: << 14 773,03 >>, lire: << 14 733,03 >> » (arrêté du 31 janvier 1995,
+#: qui corrige celui du 29 décembre 1994, « pour compter du 1er janvier 1995 ») :
+#: 14 733,03 × 12 = 176 796,36 F par an, au taux de « 6,55957 F pour un euro »
+#: (paragraphe d'explication publié avec le décret n° 2001-1203, après ses
+#: signatures). L'arrêté du 29 décembre 1994 n'est pas transcrit : pour 1995, le
+#: modèle prend la grille du 1er juillet, celle de l'arrêté du 30 juin 1995.
+RECTIFICATIF_DE_1995 = (1995, 13, 14733.03 * 12 / 6.55957, "JORFARTI000002373607")
 #: La grille du 1er janvier 1995 ne vaut que six mois : l'arrêté du 30 juin 1995
 #: « portant majoration des salaires forfaitaires » les modifie « pour compter du
 #: 1er juillet 1995, conformément au tableau ci-joint » (article 1er), tableau
-#: que l'index ne porte pas (« Vous pouvez consulter le tableau dans le JO no 0164
-#: du 16/07/95 Page 10596 ») ; l'arrêté du 30 décembre 1995, « pour compter du
-#: 1er janvier 1996 » (article 1er).
+#: que l'index renvoie au Journal officiel imprimé (« Vous pouvez consulter le
+#: tableau dans le JO no 0164 du 16/07/95 Page 10596 »), où le dépôt le lit ;
+#: l'arrêté du 30 décembre 1995, « pour compter du 1er janvier 1996 » (article 1er).
 GRILLES_DE_1995 = ("JORFARTI000001014013", "JORFARTI000001014119", "JORFARTI000001593286")
-#: Le plafond de R. 11, 3° au 1er janvier 1995, au droit : l'indice majoré 158
-#: de l'article 7 (depuis le 1er août 1991), au point de « 31 422 F » pour cent
-#: points (article 3, LEGIARTI000006454440), huit fois : 397 174,08 F.
-PLAFOND_DU_1ER_JANVIER_1995 = 8 * 158 * 314.22 / 6.55957
-#: Le plafond du droit au second semestre 1995, jusqu'au 31 octobre : l'indice
-#: majoré 158 (article 7, LEGIARTI000006454542), au point de « 31 799 F à compter
-#: du 1er mars 1995 » (article 3, LEGIARTI000006454441), huit fois : 401 939,36 F.
-PLAFOND_DU_1ER_JUILLET_1995 = 8 * 158 * 317.99 / 6.55957
 #: Le point de cent indices majorés que l'article 3 du décret n° 85-1148 « est
 #: fixée à » le 1er janvier de chaque année de 1986 à 2007, et le 1er décembre
 #: 1985 : jour : (ce que la rédaction en vigueur ce jour-là écrit, rédaction). En
@@ -533,7 +538,7 @@ def test_en_1994_le_texte_ne_dit_pas_lequel_des_deux_points_fait_le_plafond_et_l
     référence, compté pour moitié au-delà du plafond, à 44,33 € au plus (calcul
     posé à la main dans la note des retouches de R-M1-ter, le 3 novembre 2026).
     Du 1er août au 30 novembre, le plafond du modèle est sous les deux lectures.
-    La vingtième catégorie de la grille du modèle reste sous l'une et l'autre.
+    La vingtième catégorie de la grille lue de 1994 reste sous l'une et l'autre.
     La fiche déclare cette convention du modèle et son effet au plus."""
     from facade import liquider
 
@@ -548,7 +553,7 @@ def test_en_1994_le_texte_ne_dit_pas_lequel_des_deux_points_fait_le_plafond_et_l
     assert (round(proche, 2), round(ecart, 2), round(ecart / 2, 2)) == (88.63, 88.65, 44.33)
     en_aout = liquider.plafond_du_salaire_de_reference(moteur, periode, 1994, 8)
     assert all(en_aout < 8 * _indice_au("1994-08-01") * _point(ecrit) for ecrit in aout)
-    assert _forfait_estime(simulateur, 1994, 20) < general
+    assert 1994 in _annees_publiees() and _forfait_du_modele(simulateur, 1994, 20) < general
     for legi, (alinea, par_derogation) in POINTS_DE_1994.items():
         texte = _texte_legi(legi)
         if texte is not None:
@@ -573,22 +578,27 @@ def _dixiemes(valeur: float, vers_le_haut: bool = False) -> str:
     return f"{arrondi:.1f}".replace(".", ",")
 
 
-def _forfait_estime(simulateur, annee: int, categorie: int) -> float:
-    """Le forfait d'une catégorie une année que la grille ne publie pas : celui de
-    2008, lu, ramené par le salaire moyen, tel que le moteur le range."""
+def _annees_publiees() -> list[int]:
+    return sorted({int(l["annee"]) for l in _lignes("regimes/salaires_forfaitaires.csv")
+                   if l["regime"] == "marins"})
+
+
+def _forfait_du_modele(simulateur, annee: int, categorie: int) -> float:
+    """Le forfait d'une catégorie tel que le moteur le range : celui de la grille
+    lue, à son niveau, l'année qu'elle couvre ; une année sans grille lue, celui de
+    l'année lue la plus proche — la plus ancienne à égale distance —, ramené par
+    le salaire moyen, estimé."""
     from facade import SALAIRE_MOYEN, salaire_moyen_annuel
     from retraite_notionnelle.donnees.chargement import Fiabilite
 
+    publiees = _annees_publiees()
+    ancre = min(publiees, key=lambda a: (abs(a - annee), a))
     moyen = lambda a: salaire_moyen_annuel(simulateur.macro, a)  # noqa: E731
-    de_2008 = next(float(l["montant_annuel"])
-                   for l in _lignes("regimes/salaires_forfaitaires.csv")
-                   if l["regime"] == "marins" and l["annee"] == "2008"
-                   and int(l["categorie"]) == categorie)
-    estime = de_2008 * moyen(annee) / moyen(2008)
+    attendu = _grille(ancre)[categorie] * moyen(annee) / moyen(ancre)
     forfait, rangee, fiabilite = simulateur.scenario_actuel.grilles.forfait(
-        "marins", annee, estime, SALAIRE_MOYEN)
-    assert rangee == categorie and forfait == pytest.approx(estime, rel=1e-12)
-    assert fiabilite == Fiabilite.ESTIMEE
+        "marins", annee, attendu, SALAIRE_MOYEN)
+    assert rangee == categorie and forfait == pytest.approx(attendu, rel=1e-12)
+    assert (fiabilite == Fiabilite.ESTIMEE) == (annee not in publiees), annee
     return forfait
 
 
@@ -598,54 +608,28 @@ def _limite_de_la_grille() -> str:
     return limite["ecart"] + " " + limite["effet"]
 
 
-def _ecart_de_1995(simulateur) -> float:
-    annee, categorie, reel, _ = GRILLE_REELLE_AVANT_2008[0]
-    return reel / _forfait_estime(simulateur, annee, categorie)
-
-
-def test_la_grille_d_avant_2008_est_sous_les_deux_montants_reels_et_la_fiche_le_dit(
-        simulateur):
-    """Avant 2008, la grille du modèle est celle de 2008 ramenée par le salaire
-    moyen. Les deux montants réels que l'index garde la dépassent : 26 952,43 €
-    pour la 13e catégorie du 1er janvier 1995, 25 243,83 € pour la 10e du
-    1er janvier 2006. La fiche déclare la limite : les deux rectificatifs, les
-    forfaits que le modèle prend, les écarts, et ce qu'ils font de la vingtième
-    de 1995 — 48 735,45 € à la structure de 2008, 80,5 % du plafond du jour.
-    Ces chiffres de 1995 ne valent que du 1er janvier au 30 juin, borne qui suit
-    chacun d'eux : la grille du 1er juillet, majorée, n'est pas lue, et la fiche
-    le dit, avec ce que la majoration devrait atteindre pour que la vingtième
-    passe le plafond du droit du second semestre ; et le taux du franc, d'un
-    paragraphe d'explication."""
+def test_la_grille_de_1995_est_celle_du_1er_juillet_et_la_fiche_dit_l_ecart_du_premier_semestre():
+    """Le modèle n'a qu'une grille par année, celle du 1er juillet : pour 1995,
+    celle de l'arrêté du 30 juin 1995, lue sur le fac-similé du Journal officiel
+    (n° 164 du 16 juillet 1995, p. 10596), où la 13e catégorie vaut 177 680,32 F
+    par an, soit 27 087,19 €. Du 1er janvier au 30 juin 1995, la grille en vigueur
+    est celle de l'arrêté du 29 décembre 1994, dont l'index garde un montant, que
+    corrige l'arrêté du 31 janvier 1995 (`RECTIFICATIF_DE_1995`) : 176 796,36 F par
+    an, soit 26 952,43 €. Le modèle en est 0,5 % plus haut pour le marin de la 13e
+    catégorie dont la pension prend effet au premier semestre de 1995. La fiche le
+    dit, avec le rectificatif, le paragraphe d'explication qui donne le taux du
+    franc, et les textes qui bornent le semestre."""
+    annee, categorie, reel, identifiant = RECTIFICATIF_DE_1995
+    modele = _grille(annee)[categorie]
+    assert round(reel, 2) == 26952.43
+    assert modele == round(177680.32 / 6.55957, 2) == 27087.19
     dit = _limite_de_la_grille()
-    assert "26 952,43 €" in dit and "176 796,36 F" in dit and "2e sous-colonne" in dit
+    assert "176 796,36 F" in dit and "26 952,43 €" in dit and identifiant in dit
     assert "paragraphe d'explication" in dit and "JORFTEXT000000580421" in dit
-    assert "cette grille ne vaut que du 1er janvier au 30 juin 1995" in dit
     assert "pour compter du 1er juillet 1995" in dit and "pour compter du 1er janvier 1996" in dit
     assert all(identifiant in dit for identifiant in GRILLES_DE_1995)
-    #: Ce qui suit, dans la fiche, l'écart du réel au modèle, puis celui de la
-    #: pension : en 1995, la borne du semestre.
-    suites = {1995: (", du 1er janvier au 30 juin 1995",
-                     " au plus pour le marin des plus hautes catégories dont la pension prend"
-                     " effet du 1er janvier au 30 juin 1995"),
-              2006: ("", " en 2006")}
-    for annee, categorie, reel, identifiant in GRILLE_REELLE_AVANT_2008:
-        modele = _forfait_estime(simulateur, annee, categorie)
-        assert modele < reel, annee
-        assert identifiant in dit and f"le modèle prend {_euros(modele)} €" in dit, annee
-        plus_haut, plus_bas = suites[annee]
-        assert f"{_dixiemes(100 * (reel / modele - 1))} % plus haut{plus_haut}" in dit, annee
-        assert f"de {_dixiemes(100 * (1 - modele / reel))} %{plus_bas}" in dit, annee
-    vingtieme_1995 = _forfait_estime(simulateur, 1995, 20)
-    structure = {annee: _grille(annee)[20] / _grille(annee)[13] for annee in (2008, 2026)}
-    assert round(structure[2008], 4) == round(structure[2026], 4)
-    estimee = GRILLE_REELLE_AVANT_2008[0][2] * structure[2008]
-    assert f"vaut {structure[2008]:.4f} fois la treizième".replace(".", ",") in dit
-    assert f"le modèle prend {_euros(vingtieme_1995)} € en 1995" in dit
-    assert f"vaudrait {_euros(estimee)} €" in dit
-    assert f"à {_dixiemes(100 * estimee / PLAFOND_DU_1ER_JANVIER_1995)} % de celui du 1er janvier 1995" in dit
-    assert f"{_euros(PLAFOND_DU_1ER_JANVIER_1995)} €" in dit
-    assert f"{_euros(PLAFOND_DU_1ER_JUILLET_1995)} €" in dit
-    assert f"la relevait de plus de {_dixiemes(100 * (PLAFOND_DU_1ER_JUILLET_1995 / estimee - 1))} %" in dit
+    assert f"le modèle prend {_euros(modele)} €" in dit
+    assert f"{_dixiemes(100 * (modele / reel - 1))} % plus haut" in dit
 
 
 def _grille(annee: int) -> dict[int, float]:
@@ -654,43 +638,407 @@ def _grille(annee: int) -> dict[int, float]:
             if l["regime"] == "marins" and int(l["annee"]) == annee}
 
 
-def test_de_1985_a_2007_la_vingtieme_estimee_reste_sous_le_plafond_meme_relevee(simulateur):
-    """De 1985 à 2007, aucune grille n'est lue : que la vingtième catégorie reste
-    sous le plafond de R. 11, 3° n'est qu'une estimation. Le plafond se pose
-    depuis le texte, au 1er janvier (au 1er décembre en 1985) : huit fois le
-    traitement de l'indice majoré de l'article 7, au point de l'article 3
-    (`_plafond_du_texte`). Le rapport de la vingtième de la grille du modèle à ce
-    plafond culmine en 2005 ; relevée de l'écart du 1er janvier 1995, le plus
-    grand des deux montants réels, elle reste sous le plafond. La fiche écrit
-    ces deux rapports."""
-    rapports = {int(jour[:4]): _forfait_estime(simulateur, int(jour[:4]), 20)
-                / _plafond_du_texte(jour) for jour in POINT_DE_L_ARTICLE_3}
-    assert sorted(rapports) == list(range(1985, 2008))
+def test_de_1985_a_2004_la_vingtieme_categorie_lue_reste_sous_le_plafond(simulateur):
+    """De 1985 à 2004, la grille est lue, et la vingtième catégorie reste sous le
+    plafond de R. 11, 3°, posé depuis le texte au 1er janvier (au 1er décembre en
+    1985), le plus bas de l'année : huit fois le traitement de l'indice majoré de
+    l'article 7, au point de l'article 3 (`_plafond_du_texte`). La fiche écrit où
+    le rapport culmine ; de 2005 à 2026,
+    `test_aucune_categorie_n_a_atteint_le_plafond_de_r_11_de_2005_a_2026`."""
+    rapports = {int(jour[:4]): _forfait_du_modele(simulateur, int(jour[:4]), 20)
+                / _plafond_du_texte(jour) for jour in POINT_DE_L_ARTICLE_3
+                if int(jour[:4]) < 2005}
+    assert sorted(rapports) == list(range(1985, 2005))
+    assert set(rapports) <= set(_annees_publiees())
     culmine = max(rapports, key=rapports.get)
-    ecart = _ecart_de_1995(simulateur)
-    assert culmine == 2005 and ecart > 1 and rapports[culmine] * ecart < 1
+    assert rapports[culmine] < 1
     point = next(a for a in carte.fiches()["marins_salaire_de_reference"]["approximations"]
                  if "articles 3 et 5" in str(a["textes"]))["effet"]
-    assert f"au plus {_dixiemes(100 * rapports[culmine])} % du plafond ({culmine})" in point
-    assert (f"sous {_dixiemes(100 * rapports[culmine] * ecart, True)} % du plafond de 1985 à "
-            f"2007 ({culmine})") in _limite_de_la_grille()
+    assert f"au plus {_dixiemes(100 * rapports[culmine], True)} % du plafond ({culmine})" in point
 
 
-def test_avant_1985_les_seuils_de_l_indice_100_montent_sous_la_grille_relevee(simulateur):
-    """De 1968 à 1984, la vingtième catégorie de la grille du modèle ne passe huit
-    fois le traitement de l'indice 100 que s'il était celui d'un indice majoré
-    plus bas qu'un seuil : 76,5 en 1968, 102,8 en 1980, le plus haut ; relevés de
-    l'écart de 1995, 87,6 et 117,7. La fiche les écrit."""
+def test_avant_1985_les_seuils_de_l_indice_100_se_lisent_sur_la_grille_lue(simulateur):
+    """De 1968 à 1984, le traitement de l'indice 100 n'est pas lu : la vingtième
+    catégorie de la grille du modèle, lue chaque année, ne passe huit fois ce
+    traitement que s'il était celui d'un indice majoré plus bas qu'un seuil, au
+    point de l'année. La fiche écrit le seuil de 1968, le plus haut, et l'indice
+    majoré entier au-dessus duquel l'abattement n'aurait mordu aucune année."""
     points = {int(l["annee"]): float(l["valeur"])
               for l in _lignes("legislation/point_indice_fonction_publique.csv")}
-    seuils = {annee: _forfait_estime(simulateur, annee, 20) / (8 * points[annee])
+    seuils = {annee: _forfait_du_modele(simulateur, annee, 20) / (8 * points[annee])
               for annee in range(1968, 1985)}
     plus_haut = max(seuils, key=seuils.get)
-    ecart = _ecart_de_1995(simulateur)
-    assert plus_haut == 1980
+    lues = {annee: seuil for annee, seuil in seuils.items() if annee in _annees_publiees()}
+    plus_haut_lu = max(lues, key=lues.get)
     avant = next(a for a in carte.fiches()["marins_salaire_de_reference"]["approximations"]
                  if "depuis le 5 novembre 1985" in str(a["textes"]))["effet"]
-    assert f"{_dixiemes(seuils[1968])} en 1968, à {_dixiemes(seuils[1980])} en 1980" in avant
-    assert (f"monteraient de {_dixiemes(seuils[1968])} et {_dixiemes(seuils[1980])} à "
-            f"{_dixiemes(seuils[1968] * ecart)} et {_dixiemes(seuils[1980] * ecart)}") \
-        in _limite_de_la_grille()
+    assert f"au moins celui de l'indice majoré {math.ceil(seuils[plus_haut])} :" in avant
+    assert (f"inférieur à {_dixiemes(seuils[1968])} en 1968, à {_dixiemes(seuils[plus_haut])} "
+            f"en {plus_haut}, le plus haut de ces seuils") in avant
+    if plus_haut_lu != plus_haut:
+        assert f"à {_dixiemes(lues[plus_haut_lu])} en {plus_haut_lu} sur une grille lue" in avant
+
+
+def test_depuis_2010_la_grille_du_1er_avril_vaut_de_janvier_a_mars_et_la_fiche_le_dit():
+    """Depuis 2009, chaque arrêté prend effet au 1er avril (l'index JORF : le
+    1er avril 2009, JORFARTI000020481126, puis chaque année) ; le modèle, qui n'a
+    qu'une grille par année, celle du 1er juillet, la prend aussi de janvier à mars,
+    où celle de l'année d'avant reste en vigueur — en 2009, celle du 1er septembre
+    2008, que la grille du dépôt ne porte pas : la mesure part de 2010. L'écart est
+    la majoration de l'année, 5,6 % au plus, en 2023 : 13 821,60 € pour la
+    1re catégorie, contre 13 088,64 € (arrêtés de 2023 et de 2022). La fiche le dit."""
+    majorations = {annee: max(_grille(annee)[c] / _grille(annee - 1)[c] - 1
+                              for c in range(1, 21))
+                   for annee in range(2010, 2027)}
+    culmine = max(majorations, key=majorations.get)
+    assert (culmine, _grille(2023)[1], _grille(2022)[1]) == (2023, 13821.60, 13088.64)
+    # La majoration est la même pour les vingt catégories, au centime près : elle
+    # s'arrondit au dixième, et non vers le haut.
+    assert (f"de la majoration de l'année, {_dixiemes(100 * majorations[culmine])} % "
+            f"au plus ({culmine})") in _limite_de_la_grille()
+
+
+# ---------------------------------------------------------------------------
+# La grille de 2005 à 2007, transcrite du Journal officiel électronique
+# ---------------------------------------------------------------------------
+
+#: Les trois arrêtés « portant majoration des salaires forfaitaires » de 2005 à
+#: 2007, que l'index JORF du dépôt ne porte qu'en titre et que le Journal
+#: officiel électronique donne en entier : leur transcription, la date d'effet
+#: que leur article 1er écrit (« pour compter du 1er janvier »), leur
+#: identifiant.
+ARRETES_TRANSCRITS = [
+    ("arrete_2004_12_29_salaires_forfaitaires_marins", "2005-01-01", "JORFTEXT000000607180"),
+    ("arrete_2006_01_02_salaires_forfaitaires_marins", "2006-01-01", "JORFTEXT000000636439"),
+    ("arrete_2006_12_26_salaires_forfaitaires_marins", "2007-01-01", "JORFTEXT000000646465"),
+]
+
+
+def _recuperateur():
+    """Le récupérateur de la grille, `scripts/fetch/jorf_salaires_forfaitaires_marins.py`."""
+    import importlib.util
+    import sys
+
+    from retraite_notionnelle.config import RACINE_PROJET
+
+    nom = "jorf_salaires_forfaitaires_marins"
+    specification = importlib.util.spec_from_file_location(
+        nom, RACINE_PROJET / "scripts" / "fetch" / f"{nom}.py")
+    module = importlib.util.module_from_spec(specification)
+    sys.modules[nom] = module
+    specification.loader.exec_module(module)
+    return module
+
+
+def test_la_grille_de_2005_a_2007_est_celle_des_arretes_transcrits():
+    """Le récupérateur lit les trois transcriptions, rectificatif appliqué — « en
+    ce qui concerne la 10e catégorie, au lieu de : « 25243,53 », lire :
+    « 25243,83 » » (Journal officiel du 21 janvier 2006) —, et la grille du
+    dépôt en porte les soixante montants annuels. La transcription se recoupe
+    chiffre par chiffre : chaque montant par jour est le trois-cent-soixantième
+    du montant annuel, arrondi au centime, et chaque montant de 2006 et de 2007
+    l'arrondi au centime de 1,018 fois celui de l'année d'avant — le montant
+    rectifié compris, que le tableau publié le 7 janvier 2006 écrivait faux."""
+    from decimal import ROUND_HALF_UP, Decimal
+
+    recuperateur = _recuperateur()
+    arretes = [a for a in recuperateur.lire_transcriptions() if a["date_effet"] >= "2005"]
+    assert [(a["transcription"], a["date_effet"], a["id"]) for a in arretes] \
+        == ARRETES_TRANSCRITS
+    grilles = {int(a["date_effet"][:4]): {int(c): m for c, m in a["montants"].items()}
+               for a in arretes}
+    assert grilles[2006][10] == 25243.83
+    for annee, grille in grilles.items():
+        assert sorted(grille) == list(range(1, 21)) and _grille(annee) == grille, annee
+    centime = Decimal("0.01")
+    for annee in (2006, 2007):
+        for categorie in range(1, 21):
+            majore = Decimal(str(grilles[annee - 1][categorie])) * Decimal("1.018")
+            assert Decimal(str(grilles[annee][categorie])) \
+                == majore.quantize(centime, ROUND_HALF_UP), (annee, categorie)
+    for transcription, _, _ in ARRETES_TRANSCRITS:
+        corps = (REFERENCE / "textes" / "apportes" / f"{transcription}.md").read_text(
+            encoding="utf-8")
+        lignes = recuperateur._LIGNE_TRANSCRITE.findall(corps)
+        assert len(lignes) == 20, transcription
+        for categorie, annuel, par_jour in lignes:
+            annuel = Decimal(annuel.replace(",", "."))
+            assert Decimal(par_jour.replace(",", ".")) \
+                == (annuel / 360).quantize(centime, ROUND_HALF_UP), (transcription, categorie)
+
+
+def test_un_rectificatif_qui_ne_vise_aucun_montant_arrete_la_lecture():
+    """Le rectificatif remplace un montant du tableau par un autre : celui qui
+    n'en vise aucun dit une transcription fausse, et le récupérateur s'arrête
+    plutôt que de garder le montant d'avant."""
+    recuperateur = _recuperateur()
+    entete = ("---\ntexte: essai\ntitre: Arrêté d'essai\n"
+              "publication: Journal officiel du 7 janvier 2006\n"
+              "adresse: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000000001\n---\n")
+    tableau = "\n".join(
+        f"| {c} | {1000 + c},00 | {f'{(1000 + c) / 360:.2f}'.replace('.', ',')} |"
+        for c in range(1, 21))
+    corps = f"modifiés, pour compter du 1er janvier 2006 :\n\n{tableau}\n\n"
+    lu = recuperateur.lire_transcription(
+        entete + corps + "au lieu de : « 1010,00 », lire : « 1010,30 »")
+    assert lu["montants"]["10"] == 1010.30 and lu["date_effet"] == "2006-01-01"
+    with pytest.raises(ValueError, match="ne vise pas un montant"):
+        recuperateur.lire_transcription(
+            entete + corps + "au lieu de : « 999,99 », lire : « 1000,00 »")
+
+
+# ---------------------------------------------------------------------------
+# Les grilles de 1948 à 2004, transcrites des fac-similés du Journal officiel
+# ---------------------------------------------------------------------------
+
+#: Des montants des grilles du 1er juillet d'avant 2005, tels que le Journal
+#: officiel les publie, et ce qu'ils valent en euros au centime le plus proche :
+#: le franc du 1er janvier 1960 vaut cent anciens francs (ordonnance n° 58-1341
+#: du 27 décembre 1958), l'euro 6,55957 francs (règlement (CE) n° 2866/98 du
+#: 31 décembre 1998). Puis le texte, et le niveau de la ligne : `certifiee` quand
+#: la grille du 1er juillet est sûre — 1965, 1975, 1988 et 1991 le sont depuis
+#: la lecture du 6e lot, le décret n° 65-893 et les arrêtés d'automne prenant
+#: effet au 1er octobre 1965, au 1er septembre 1975, au 1er octobre 1988 et au
+#: 1er septembre 1991 ; `haute` quand un texte non lu peut prendre effet avant le
+#: 1er juillet — 1949 et 1950, le décret n° 51-326 ; `moyenne` pour la grille de
+#: 1948, qui ne vaut au 1er juillet que
+#: pour la pêche (le commerce au 1er octobre), et pour la 9e catégorie de 1983,
+#: que le Journal officiel publie à 83 230,86 F par an et 6 936,66 F par mois.
+GRILLE_LUE = [
+    (1948, 1, "60000", "AF", "48-1709", 91.47, "moyenne"),
+    (1949, 1, "60000", "AF", "48-1709", 91.47, "haute"),
+    (1952, 1, "100800", "AF", "52-540", 153.67, "certifiee"),
+    (1953, 1, "125280", "AF", "53-456", 190.99, "certifiee"),
+    (1955, 20, "1496160", "AF", "53-456", 2280.88, "certifiee"),
+    (1956, 20, "1645200", "AF", "56-301", 2508.09, "certifiee"),
+    (1960, 10, "7617,60", "NF", "60-396", 1161.30, "certifiee"),
+    (1963, 1, "2484", "NF", "62-1283", 378.68, "certifiee"),
+    (1965, 7, "8506,82", "F", "65-11", 1296.86, "certifiee"),
+    (1966, 10, "10659,36", "F", "65-893", 1625.01, "certifiee"),
+    (1972, 18, "42448", "F", "72-884", 6471.16, "certifiee"),
+    (1974, 20, "72712,29", "F", "arrêté du 18 septembre 1974", 11084.92, "certifiee"),
+    (1975, 10, "30987,73", "F", "arrêté du 22 mai 1975", 4724.05, "certifiee"),
+    (1978, 18, "104588,66", "F", "arrêté du 27 juillet 1978", 15944.44, "certifiee"),
+    (1983, 9, "83230,86", "F", "arrêté du 23 décembre 1982", 12688.46, "moyenne"),
+    (1985, 10, "105685,57", "F", "arrêté du 19 juin 1985", 16111.66, "certifiee"),
+    (1995, 13, "177680,32", "F", "arrêté du 30 juin 1995", 27087.19, "certifiee"),
+    (1999, 20, "339311,61", "F", "arrêté du 29 décembre 1998", 51727.72, "certifiee"),
+    (2002, 1, "10469,43", "€", "arrêté du 31 décembre 2001", 10469.43, "certifiee"),
+    (2004, 20, "56050,33", "€", "arrêté du 2 janvier 2004", 56050.33, "certifiee"),
+]
+
+#: Les années dont la grille du 1er juillet est dans un texte que le dépôt n'a
+#: pas lu : le décret n° 51-326 (1951), sans texte indexé le jour de sa
+#: parution.
+SANS_GRILLE_LUE = (1951,)
+
+#: Les lignes que le Journal officiel imprime sans que leurs deux montants se
+#: répondent, gardées telles qu'imprimées, au niveau `moyenne` (`GRILLE_LUE`) : la
+#: 9e catégorie de l'arrêté du 23 décembre 1982, 83 230,86 F par an et 6 936,66 F
+#: par mois, douzième de 83 239,92 F. Le rectificatif paru au Journal officiel du
+#: 18 janvier 1983, p. 617, n'est pas lu (6e lot des fac-similés).
+COQUILLES = {("arrete_1982_12_23_salaires_forfaitaires_marins", "9")}
+
+
+def _fiabilite(annee: int) -> dict[int, str]:
+    return {int(l["categorie"]): l["fiabilite"]
+            for l in _lignes("regimes/salaires_forfaitaires.csv")
+            if l["regime"] == "marins" and int(l["annee"]) == annee}
+
+
+@pytest.mark.parametrize("annee, categorie, publie, unite, texte, euros, niveau", GRILLE_LUE,
+                         ids=[f"{a}-{c}" for a, c, *_ in GRILLE_LUE])
+def test_la_grille_d_avant_2005_est_celle_que_publie_le_journal_officiel(
+        annee, categorie, publie, unite, texte, euros, niveau):
+    """Chaque montant de la grille du dépôt d'avant 2005 est celui du Journal
+    officiel, converti en euros, et sa ligne porte le niveau que la chaîne des
+    textes lui laisse."""
+    assert _grille(annee)[categorie] == euros
+    assert _fiabilite(annee)[categorie] == niveau
+
+
+def test_seules_les_annees_dont_le_texte_n_est_pas_lu_restent_sans_grille():
+    """De 1948 à 2004, la grille du dépôt a ses vingt catégories chaque année,
+    sauf celle dont le texte n'est pas lu ; le moteur ramène celles-ci de la
+    grille lue la plus proche (`_forfait_du_modele`)."""
+    annees = {int(l["annee"]) for l in _lignes("regimes/salaires_forfaitaires.csv")
+              if l["regime"] == "marins" and int(l["annee"]) < 2005}
+    assert annees == set(range(1948, 2005)) - set(SANS_GRILLE_LUE)
+    for annee in annees:
+        assert sorted(_grille(annee)) == list(range(1, 21)), annee
+
+
+def test_la_grille_de_1953_a_1955_est_celle_du_decret_n_53_456():
+    """Loi n° 53-306 du 10 avril 1953, article 1er : un décret « majorera de
+    23 P. 100 les salaires forfaitaires, avec effet du 1er janvier 1953 ». Le
+    décret n° 53-456 du 19 mai 1953 (Journal officiel du 20 mai 1953, p. 4570)
+    l'a fait, « à partir du 1er janvier 1953 », en arrondissant : 10 440 F par
+    mois et 125 280 F par an pour la 1re catégorie, et non 100 800 F × 1,23 =
+    123 984 F ; 524 160 F pour la 10e, 1 496 160 F pour la 20e. Soit 190,99 €,
+    799,08 € et 2 280,88 €, certifiés : le décret n° 56-301 le remplace au
+    1er janvier 1956."""
+    for annee in (1953, 1954, 1955):
+        assert {c: _grille(annee)[c] for c in (1, 10, 20)} \
+            == {1: 190.99, 10: 799.08, 20: 2280.88}, annee
+        assert set(_fiabilite(annee).values()) == {"certifiee"}, annee
+
+
+def test_le_recuperateur_lit_chaque_tableau_transcrit_et_le_recoupe():
+    """Le récupérateur lit les tableaux transcrits des fac-similés de 1948 à
+    2004 — en anciens francs, en francs, puis en euros —, chacun avec sa date
+    d'effet. La transcription se recoupe chiffre par chiffre : le second montant
+    de chaque ligne est le douzième du montant annuel (arrondi ou tronqué au
+    centime, au franc pour les anciens francs) ou, depuis 1995, son
+    trois-cent-soixantième, arrondi au centime ; sauf une coquille du Journal
+    officiel (`COQUILLES`), que le recoupement doit voir."""
+    from decimal import ROUND_DOWN, ROUND_HALF_UP, Decimal
+
+    recuperateur = _recuperateur()
+    arretes = [a for a in recuperateur.lire_transcriptions() if a["date_effet"] < "2005"]
+    assert {a["unite"] for a in arretes} == {"AF", "F", "€"}
+    publications = {a["transcription"]: a for a in arretes}
+    assert publications["decret_1948_11_05_salaires_forfaitaires_marins"]["date_effet"] \
+        == "1948-07-01"
+    assert publications["arrete_1985_06_19_salaires_forfaitaires_marins"]["montants"]["10"] \
+        == 16111.66
+    for arrete in arretes:
+        corps = (REFERENCE / "textes" / "apportes" / f"{arrete['transcription']}.md").read_text(
+            encoding="utf-8")
+        lignes = recuperateur._LIGNE_TRANSCRITE.findall(corps)
+        assert [int(c) for c, _, _ in lignes] == list(range(1, 21)), arrete["transcription"]
+        pas = Decimal("1") if arrete["unite"] == "AF" else Decimal("0.01")
+        for categorie, annuel, second in lignes:
+            annuel = Decimal(annuel.replace(",", "."))
+            second = Decimal(second.replace(",", "."))
+            candidats = {(annuel / 12).quantize(pas, ROUND_HALF_UP),
+                         (annuel / 12).quantize(pas, ROUND_DOWN),
+                         (annuel / 360).quantize(pas, ROUND_HALF_UP)}
+            coquille = (arrete["transcription"], categorie) in COQUILLES
+            assert (second in candidats) != coquille, (arrete["transcription"], categorie)
+
+
+# ---------------------------------------------------------------------------
+# La fiche de régime, au jour près
+# ---------------------------------------------------------------------------
+
+def _jour(valeur) -> date:
+    return valeur if isinstance(valeur, date) else date.fromisoformat(str(valeur))
+
+
+def test_au_jour_pres_chaque_ligne_de_liquidation_porte_ce_que_la_version_lit():
+    """La confrontation par années entières ne voit une version née en cours
+    d'année qu'au 1er janvier suivant : le code, né le 31 mars 1968, en 1969 ;
+    la levée du plafond à cinquante-deux ans et demi, du 7 novembre 1985, en
+    1986. Au jour près : la fiche de régime ne se coupe que le jour où naît une
+    version du lot, ses lignes se suivent sans trou, et chaque ligne de
+    liquidation qui couvre un jour d'une version porte, pour chaque champ
+    qu'elle a, la valeur que la version lit, ou l'écart est déclaré."""
+    declares = {(nom, version, champ) for nom, version, champ, _ in ECARTS_DECLARES}
+    lignes = lire_fiche_de_regime(REFERENCE / "regimes" / "marins.yaml")["liquidation"]
+    naissances = {_bornes(v)[0] for nom in LOT for v in _versions(nom)}
+    assert _jour(lignes[0]["du"]) == date(DEBUT, 1, 1) and lignes[-1].get("au") is None
+    for avant, apres in zip(lignes, lignes[1:]):
+        assert _jour(avant["au"]) == _jour(apres["du"]) and _jour(apres["du"]) in naissances
+    for nom in LOT:
+        for version in _versions(nom):
+            debut, fin = _bornes(version)
+            couvrent = [l for l in lignes
+                        if (fin is None or _jour(l["du"]) < fin)
+                        and (debut is None or l.get("au") is None or _jour(l["au"]) > debut)]
+            assert couvrent, (nom, version["id"])
+            for champ, lu in (version["contenu"].get("parametres") or {}).items():
+                if (nom, version["id"], champ) in declares:
+                    continue
+                for ligne in couvrent:
+                    if champ in ligne:
+                        assert _valeur(ligne[champ]) == _valeur(lu), \
+                            (nom, version["id"], champ, ligne["du"])
+
+
+def test_avant_le_7_novembre_1985_le_plafond_de_vingt_cinq_annuites_est_sans_exception(
+        simulateur):
+    """R. 13, rédaction d'origine (décret n° 68-292) : « le maximum des annuités
+    liquidables dans les pensions d'ancienneté dont la liquidation est demandée
+    avant cinquante-cinq ans est fixé à vingt-cinq annuités » ; le décret
+    n° 85-1159 du 5 novembre 1985 n'en excepte qu'à compter du 7 novembre 1985
+    le marin de cinquante-deux ans et demi qui réunit trente-sept annuités et
+    demie. Né en janvier 1930, embarqué à quinze ans, le marin qui part à
+    cinquante-deux ans et demi, en juillet 1982, a ses trente-sept annuités et
+    demie et n'en liquide que vingt-cinq, 100/150 ; né en janvier 1934, il part
+    en juillet 1986 et les liquide toutes, 150/150."""
+    def detail(naissance: int) -> str:
+        carriere = simulateur.carriere_simple(
+            annee_naissance=naissance, sexe="H", affiliation="marin", age_debut=15,
+            age_liquidation=52.5, niveau_salaire=1.0, profil_carriere="plat",
+            jour_naissance=1)
+        return next(p for p in simulateur.scenario_actuel.calculer(carriere).pensions_par_regime
+                    if p.regime == "marins").detail
+
+    assert "100/150" in detail(1930)
+    assert "150/150" in detail(1934)
+
+
+#: Le taux de la cotisation des marins sur le forfait, au 1er janvier de
+#: l'année où il commence à valoir, et ce que la note de sa ligne cite : le
+#: texte qui le fixe, ou la marque des années qu'aucun texte lu ne fonde.
+COTISATION = [
+    (1930, 0.05, "[HYPOTHÈSE]"),
+    (1941, 0.05, "article 56"),
+    (1948, 0.06, "article 15"),
+    (1951, 0.065, "51-238"),
+    (1953, 0.0675, "53-306"),
+    (1957, 0.0675, "56-1327"),
+    (1959, 0.075, "58-1383"),
+    (1968, 0.075, "68-292"),
+    (1974, 0.0774, "74-173"),
+    (1975, 0.0796, "75-71"),
+    (1976, 0.0818, "75-974"),
+    (1977, 0.0884, "76-981"),
+    (1978, 0.09, "77-929"),
+    (1984, 0.10, "83-1273"),
+    (1987, 0.107, "86-891"),
+    (1988, 0.109, "87-472"),
+    (1989, 0.119, "88-1225"),
+    (1992, 0.1085, "91-301"),
+]
+
+
+def test_la_cotisation_des_marins_suit_les_textes_qui_la_fixent():
+    """Loi du 12 avril 1941, article 56 : « cotisation des marins » de 5 % ; loi
+    n° 48-1469, article 15 : 6 % au 1er janvier 1948 ; R. 24 du code de 1968,
+    rédaction d'origine : 7,50 % ; décrets n° 73-853 : 7,74 % au 1er octobre
+    1973, que le n° 74-173 abroge et garde au 1er janvier 1974 ; n° 75-71 :
+    7,96 % au 1er septembre 1974 ; n° 75-974 : 8,18 % au
+    1er septembre 1975 ; n° 76-981 : 8,84 % au 1er novembre 1976 ; n° 77-929 :
+    9 % au 1er juillet 1977 ; n° 83-1273 : 10 % au 1er janvier 1984 ; R. 24,
+    rédaction du décret n° 86-891 : 10,7 % au 1er août 1986 ; décret
+    n° 87-472 : 10,90 % du 1er juillet 1987 ; décret n° 88-1225 : 11,90 % au
+    1er janvier 1989 ; décret n° 91-301 : 10,85 % au 1er février 1991 (fac-
+    similés du Journal officiel). Par la convention des taux annuels, chacun
+    vaut au 1er janvier de l'année qui suit, sauf celui qui prend effet un
+    1er janvier ; celui du décret n° 76-190 (8,43 % du 1er mars au 1er octobre
+    1976) n'en commande aucune. L'ordonnance n° 58-1383 du 31 décembre 1958
+    (Journal officiel du 1er janvier 1959, p. 4) : « Marins, cas général »,
+    contribution ouvrière 7,50, au 1er janvier 1959 ; la loi n° 56-1327,
+    article 50-I (Journal officiel du 30 décembre 1956, p. 12644) : « Marins
+    et agents du service général », cotisations ouvrières 6,75, au 1er janvier
+    1957 ; la loi n° 51-238 du 28 février 1951, article 3 (Journal officiel
+    du 1er mars 1951, p. 2083 et 2084) : « Marins et agents du service
+    général », cotisation des marins 6,50, au 1er janvier 1951 ; la loi
+    n° 53-306, article 2 (Journal officiel du 11 avril 1953,
+    p. 3404) : « Marins et A. D. S. G. », cotisation ouvrière 6,75, au
+    1er janvier 1953. Avant 1941, aucun texte lu : la ligne porte le taux
+    d'après, et le dit
+    ([HYPOTHÈSE]) ; la ligne d'un taux lu n'en porte aucune."""
+    lignes = lire_fiche_de_regime(REFERENCE / "regimes" / "marins.yaml")["cotisation"]
+    assert [(_jour(l["du"]).year, l["taux_cotisation_retraite"]) for l in lignes] \
+        == [(annee, taux) for annee, taux, _ in COTISATION]
+    for ligne, (annee, _, cite) in zip(lignes, COTISATION):
+        assert _jour(ligne["du"]) == date(annee, 1, 1)
+        notes = " ".join(ligne["notes"].split())
+        assert notes.startswith("[HYPOTHÈSE]" if cite == "[HYPOTHÈSE]" else "[LU]"), annee
+        assert ("[HYPOTHÈSE]" in notes) == (cite == "[HYPOTHÈSE]"), annee
+        assert cite in notes, annee
+    for annee in range(DEBUT, HORIZON + 1):
+        taux = next(t for a, t, _ in reversed(COTISATION) if a <= annee)
+        assert _periode(annee)["taux_cotisation_retraite"] == taux, annee

@@ -889,6 +889,10 @@ def test_journal_de_certification_decrit_les_series_certifiees():
         "taux_cotisation_saint_pierre_et_miquelon": "regimes/taux_cotisation_annuels.csv",
         "taux_cotisation_saint_pierre_et_miquelon_analyse": "regimes/taux_cotisation_annuels.csv",
         "salaires_forfaitaires_marins": "regimes/salaires_forfaitaires.csv",
+        # Les grilles des marins dont un texte non lu laisse un doute, au même
+        # fichier, aux niveaux « haute » et « moyenne ».
+        "salaires_forfaitaires_marins_haute": "regimes/salaires_forfaitaires.csv",
+        "salaires_forfaitaires_marins_moyenne": "regimes/salaires_forfaitaires.csv",
         "employeur_public_texte":
             "legislation/contribution_employeur_public.csv",
         # Le jaune pensions, lu dans le PDF : deux contrôles sur le même
@@ -1544,17 +1548,19 @@ def test_la_cotisation_est_celle_de_chaque_annee_et_non_une_moyenne(catalogue):
 
 
 def test_la_grille_des_marins_est_lue_et_le_marin_range_dans_sa_categorie(catalogue):
-    """Vingt forfaits par an depuis 2008, croissants, lus au Journal officiel ;
-    le moteur prend la catégorie la plus proche du revenu, et ramène la grille
-    de 2008 par le salaire moyen avant."""
+    """Vingt forfaits par an depuis 1948, croissants, lus au Journal officiel,
+    sauf une année dont le texte n'est pas lu ; chaque montant lu porte le
+    niveau de sa ligne. Le moteur prend la catégorie la plus proche du revenu,
+    et ramène la grille lue la plus proche par le salaire moyen ailleurs, et
+    avant 1948."""
     from retraite_notionnelle.donnees.chargement import Fiabilite
     from retraite_notionnelle.donnees.regimes import SalairesForfaitaires
 
     grilles = SalairesForfaitaires(RACINE_DONNEES)
     assert grilles.regimes == ("marins",)
     annees = grilles.annees("marins")
-    assert annees[0] == 2008 and annees[-1] >= 2025
-    assert set(annees) == set(range(annees[0], annees[-1] + 1))
+    assert annees[0] == 1948 and annees[-1] >= 2025
+    assert set(annees) == set(range(annees[0], annees[-1] + 1)) - {1951}
     for annee in annees:
         grille = grilles._table["marins"][annee]
         assert [c.categorie for c in grille] == list(range(1, 21)), annee
@@ -1564,10 +1570,20 @@ def test_la_grille_des_marins_est_lue_et_le_marin_range_dans_sa_categorie(catalo
     assert (forfait, categorie, fiabilite) == (11549.33, 1, Fiabilite.CERTIFIEE)
     forfait, categorie, _ = grilles.forfait("marins", 2008, 200000.0, lambda a: 1.0)
     assert (forfait, categorie) == (59899.76, 20)
-    # Avant 2008 : la grille de 2008, ramenée par l'indice fourni, estimée.
+    # 2005 : 11 023,26 € pour la 1re catégorie (arrêté du 29 décembre 2004).
+    forfait, categorie, fiabilite = grilles.forfait("marins", 2005, 12000.0, lambda a: 1.0)
+    assert (forfait, categorie, fiabilite) == (11023.26, 1, Fiabilite.CERTIFIEE)
+    # 1949 : 60 000 anciens francs pour la 1re catégorie (décret n° 48-1709),
+    # 91,47 €, au niveau haut, le décret n° 51-326 n'étant pas lu ; 1953 : la
+    # grille du décret n° 53-456, qui arrondit la majoration de 23 % de la loi
+    # n° 53-306, 125 280 anciens francs, certifiée.
+    assert grilles.forfait("marins", 1949, 100.0, lambda a: 1.0) == (91.47, 1, Fiabilite.HAUTE)
+    assert grilles.forfait("marins", 1953, 200.0, lambda a: 1.0) == (190.99, 1, Fiabilite.CERTIFIEE)
+    # 1951, sans grille lue : celle de 1950, la plus ancienne des deux plus
+    # proches, ramenée par l'indice fourni, estimée.
     forfait, categorie, fiabilite = grilles.forfait(
-        "marins", 1990, 6000.0, lambda a: {1990: 0.5, 2008: 1.0}[a])
-    assert (forfait, categorie, fiabilite) == pytest.approx((5774.665, 1, Fiabilite.ESTIMEE))
+        "marins", 1951, 150.0, lambda a: {1950: 1.0, 1951: 2.0}[a])
+    assert (forfait, categorie, fiabilite) == pytest.approx((182.94, 1, Fiabilite.ESTIMEE))
     assert catalogue["marins"].de_l_annee(2024)[0].assiette_grille == "marins"
 
 

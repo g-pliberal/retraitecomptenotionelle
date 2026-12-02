@@ -1,3 +1,17 @@
+# FICHE PRÉPARÉE, NON ADOPTÉE — 24 novembre 2026.
+# À poser dans data/reference/regimes/marins.yaml, à la place du fichier actuel,
+# quand l'étape 7 de la note 0009 aura rendu les fichiers communs, avec les
+# transcriptions de textes/, les lignes de donnees/ et les versions de fiches de
+# versions-proposees.yaml (LISEZ-MOI.md, « Adopter la fiche »).
+# Elle se lit sans erreur par le chargeur du dépôt (CatalogueRegimes, essai du
+# 24 novembre 2026 sur l'arbre de main à c069f9f, dans une copie du dossier).
+# [LU] : lu au Journal officiel (fac-similé de la DILA ou édition électronique,
+#   transcrit dans textes/) ou dans la base LEGI par l'index DILA du dépôt, à
+#   jour au 23 novembre 2026 ; l'article est cité.
+# [HYPOTHÈSE] : non lu, à confirmer (LISEZ-MOI.md, « Ce qui manque ») ; la ligne
+#   dit quelle valeur elle porte et pourquoi.
+# [APPROXIMATION] : lu, mais le modèle ne sait pas le servir tel quel ; la ligne
+#   dit ce qu'il sert à la place.
 code: marins
 rang: 600
 nom: Établissement national des invalides de la marine (ENIM)
@@ -30,29 +44,260 @@ inventaire:
   couverture: partiel
   statuts: [marin]
   textes:
-    - {reference: "décret-loi du 17 juin 1938 relatif à la réorganisation et à l'unification du régime d'assurance des marins", id: null}
-    - {reference: "code des pensions de retraite des marins, R. 13", id: null}
+    - {reference: "loi du 12 avril 1941 déterminant le régime des pensions de retraite des marins français de commerce, de pêche ou de plaisance et des agents du service général à bord des navires, articles 4, 12 à 16, 54 à 56, 62 et 63 (JO de l'État français du 6 mai 1941, p. 1911-1917)", id: JORFTEXT000000512335}
+    - {reference: "ordonnance n° 45-2050 du 8 septembre 1945, article 12 : tableau des salaires forfaitaires de l'article 55 (fac-similé du JO du 9 septembre 1945)", id: JORFTEXT000000513977}
+    - {reference: "loi n° 46-2240 du 16 octobre 1946, article 4 : nouvel article 55, gains effectifs et salaire taxé minimum par catégorie (fac-similé du JO du 17 octobre 1946)", id: JORFTEXT000000868431}
+    - {reference: "loi n° 47-1683 du 3 septembre 1947, article 2 : majoration des taux de l'article 56 pour le second semestre 1947, et article 3 : salaires minima taxables (fac-similé du JO du 4 septembre 1947)", id: JORFTEXT000000316036}
+    - {reference: "loi n° 48-1469 du 22 septembre 1948 portant réforme du régime des pensions des marins français du commerce et de la pêche, articles 1er, 4, 14, 15 et 29 (JO du 23 septembre 1948, p. 9366-9369)", id: JORFTEXT000000522971}
+    - {reference: "décret n° 48-1709 du 5 novembre 1948 relatif au salaire forfaitaire servant de base au calcul des cotisations des marins et des contributions des armateurs", id: JORFTEXT000000495511}
+    - {reference: "décret n° 52-540 du 7 mai 1952, article 1er : classement des fonctions en vingt catégories et salaire forfaitaire de chacune ; les cotisations et contributions y sont dues aux « taux prévus par l'article 56 de la loi du 12 avril 1941, modifié »", id: JORFTEXT000000502199}
+    - {reference: "loi n° 53-306 du 10 avril 1953, article 1er : un décret « majorera de 23 P. 100 les salaires forfaitaires, avec effet du 1er janvier 1953 »", id: LEGIARTI000006759087}
+    - {reference: "loi n° 56-1327 du 29 décembre 1956 de finances pour 1957, article 50-I : taux de l'article 2 de la loi n° 53-306 au 1er janvier 1957 (fac-similé du JO du 30 décembre 1956, p. 12644)", id: null}
+    - {reference: "ordonnance n° 58-1383 du 31 décembre 1958, article 1er : barème de l'article 56 de la loi de 1941, au 1er janvier 1959 (fac-similé du JO du 1er janvier 1959, p. 4)", id: JORFTEXT000000705213}
+    - {reference: "décret n° 68-292 du 21 mars 1968 portant codification des textes déterminant le régime des pensions de retraite des marins (code en vigueur le 31 mars 1968)", id: JORFTEXT000000335854}
+    - {reference: "code des pensions de retraite des marins, R. 2 (cinquante ans et vingt-cinq ans de services)", id: LEGIARTI000006791972}
+    - {reference: "même code, R. 3 (pension proportionnelle)", id: LEGIARTI000006791973}
+    - {reference: "même code, R. 5, rédaction du 30 juillet 1987 (pension spéciale : cinquante-cinq ans, soixante sans autre pension)", id: LEGIARTI000006791976}
+    - {reference: "même code, R. 11 et R. 12 (salaire de référence, décompte au semestre)", id: LEGIARTI000006791987}
+    - {reference: "même code, R. 13, rédaction du 31 mars 1968 (vingt-cinq annuités au plus avant cinquante-cinq ans, sans exception)", id: LEGIARTI000006791989}
+    - {reference: "même code, R. 13, rédaction du 7 novembre 1985 (exception de cinquante-deux ans et demi)", id: LEGIARTI000006791990}
+    - {reference: "même code, R. 14 (bonification pour enfants)", id: LEGIARTI000006791991}
+    - {reference: "même code, R. 24, rédaction d'origine (barème : contribution patronale 11,25, ouvrière 7,50), lue au Journal officiel du 31 mars 1968", id: JORFTEXT000000335854}
+    - {reference: "décret n° 72-179 du 29 février 1972 (R. 24 : 12,60 et 7,50 au 1er octobre 1971, article 3)", id: JORFTEXT000000336175}
+    - {reference: "décret n° 73-853 du 28 août 1973 (R. 24 : 13,32 et 7,74 au 1er octobre 1973, article 2)", id: JORFTEXT000000497228}
+    - {reference: "décret n° 74-173 du 26 février 1974 (R. 24 : 14,82 et 7,74 au 1er janvier 1974, article 2 ; abroge le n° 73-853, article 3), lu sur fac-similé (Journal officiel du 28 février 1974, p. 2339), absent de l'index", id: null}
+    - {reference: "décret n° 75-71 du 4 février 1975 (R. 24 : 15,48 et 7,96 au 1er septembre 1974, article 2)", id: JORFTEXT000000335269}
+    - {reference: "décret n° 75-974 du 22 octobre 1975 (R. 24 : 16,14 et 8,18 au 1er septembre 1975, article 2)", id: JORFTEXT000000499988}
+    - {reference: "décret n° 76-190 du 24 février 1976 (R. 24 : 16,39 et 8,43 au 1er mars 1976, article 2)", id: JORFTEXT000000303891}
+    - {reference: "décret n° 76-981 du 29 octobre 1976 (R. 24 : 17,02 et 8,64 au 1er octobre 1976, article 1er ; 17,22 et 8,84 au 1er novembre 1976, article 2)", id: JORFTEXT000000862045}
+    - {reference: "décret n° 77-929 du 10 août 1977 (R. 24 : 17,70 et 9 au 1er juillet 1977, article 1er)", id: JORFTEXT000000519194}
+    - {reference: "décret n° 83-1273 du 30 décembre 1983 (R. 24 : 17,70 et 10 au 1er janvier 1984, article 1er)", id: JORFTEXT000000691357}
+    - {reference: "même code, R. 24, rédactions du 20 janvier 1984 au 1er septembre 1991 (barème des cotisations et contributions)", id: LEGIARTI000006792009}
+    - {reference: "décret n° 91-301 du 4 mars 1991 fixant les taux des cotisations personnelles et des contributions patronales à la caisse de retraite des marins, effet au 1er février 1991 (article 4)", id: JORFTEXT000000718308}
+    - {reference: "décret n° 2008-338 du 14 avril 2008, article 8 : cotisation personnelle de 10,85 % pour les services à la pêche et aux cultures marines", id: LEGIARTI000018650859}
+    - {reference: "code des transports, L. 5552-4 à L. 5552-12, depuis le 1er décembre 2010", id: LEGIARTI000023079263}
     - {reference: "code de la sécurité sociale, R. 711-1 4°", id: LEGIARTI000048031379}
-    - {reference: "arrêtés annuels portant majoration des salaires forfaitaires des marins, 2008-2026 (grille des vingt catégories)", id: JORFARTI000017964781}
+    - {reference: "décrets puis arrêtés annuels portant majoration des salaires forfaitaires des marins : décrets n° 48-1709 du 5 novembre 1948 à n° 71-704 du 27 août 1971, et arrêtés du 10 août 1973 au 2 janvier 2004, lus sur les fac-similés du Journal officiel imprimé et transcrits ; 29 décembre 2004, 2 janvier 2006 (et son rectificatif), 26 décembre 2006, transcrits ; 2008 à 2026 lus dans l'index (grille des vingt catégories)", id: JORFARTI000017964781}
+    - {reference: "loi n° 53-306 du 10 avril 1953, article 1er : majoration de 23 % des salaires forfaitaires au 1er janvier 1953", id: LEGIARTI000006759087}
+    - {reference: "loi n° 51-238 du 28 février 1951, article 3 : taux de la contribution patronale (7,25 au commerce, 6,75 à la pêche) et de la cotisation du marin (6,50) au 1er janvier 1951 (fac-similé du JO du 1er mars 1951, p. 2084)", id: null}
+    - {reference: "loi n° 53-306 du 10 avril 1953, article 2 : taux de la contribution patronale (7,50) et de la cotisation du marin (6,75) au 1er janvier 1953 (fac-similé du JO du 11 avril 1953, p. 3404)", id: null}
+    - {reference: "décret-loi du 17 juin 1938 relatif à la réorganisation et à l'unification du régime d'assurance des marins : la caisse générale de prévoyance ; la loi de 1941 en applique les articles 73 à 76 à la caisse de retraites (article 60)", id: null}
   manque: >-
-    La grille des vingt catégories est lue au Journal officiel depuis 2008
-    (`salaires_forfaitaires.csv`, arrêtés annuels) et appliquée : le marin
-    est rangé chaque année dans la catégorie dont le forfait approche le
-    plus son revenu annualisé, convention nommée dans la fiche. Avant 2008,
-    les textes de l'index ne portent pas les montants : la grille de 2008
-    est ramenée par le salaire moyen, au niveau estimé. Les trois âges
-    sont appliqués depuis le 22 septembre 2026 (ancienneté à cinquante ans
-    pour vingt-cinq ans de services, proportionnelle à cinquante-cinq,
-    spéciale avec l'autre pension ou à soixante ans), comme la levée du
-    plafond de vingt-cinq annuités à cinquante-deux ans et demi et la
-    bonification dès deux enfants. Manquent : la catégorie MOYENNE des
-    trente-six derniers mois (R. 11) et le décompte au semestre (R. 12),
-    le taux de 1 % de la petite pêche outre-mer, la pension d'invalidité,
-    la cessation anticipée amiante.
+    La grille de 1951, estimée de la plus proche lue par le
+    salaire moyen : le décret de 1951 n'a pas de texte indexé. Les
+    autres grilles des vingt catégories
+    sont lues au Journal officiel : celle d'origine, en huit lignes, dans la
+    loi du 12 avril 1941 (article 55) ; celle du 1er juillet de 56 années de
+    1948 à 2004 sur les fac-similés du Journal officiel imprimé
+    (quarante-neuf décrets et arrêtés, transcrits dans textes/apportes/) ;
+    depuis 2005 dans l'édition électronique (arrêtés du 29 décembre 2004, du
+    2 janvier 2006 et du 26 décembre 2006, transcrits) et l'index (2008 à
+    2026). Celle de 1953 à 1955 est celle du décret n° 53-456, qui fait au
+    1er janvier 1953 la majoration de 23 % de la loi n° 53-306, en
+    arrondissant. Chaque année, le modèle prend la
+    grille du 1er juillet. Les taux de la cotisation du marin sont lus
+    depuis 1941. Manquent aussi : la loi du 14 juillet 1908
+    et ses suites, avant 1941 ; la pension d'avant 1948 selon l'ordonnance
+    n° 45-2050 et les lois n° 46-2240 et 47-1683, lues pour la cotisation et
+    l'assiette seulement ; l'âge de la pension spéciale sans autre pension
+    avant le 30 juillet 1987 ; la catégorie MOYENNE des trente-six derniers
+    mois (R. 11) et le décompte au semestre (R. 12) ; le taux de 1 % de la
+    petite pêche outre-mer, la pension d'invalidité, la cessation anticipée
+    amiante.
 structure:
   type_calcul: annuites
 liquidation:
   - du: 1930-01-01
+    au: 1941-01-01
+    age_ouverture: 50
+    age_taux_plein: 50
+    duree_requise_trimestres: 150
+    age_ouverture_services: 50
+    services_ouverture_annees: 25
+    pension_speciale_services_annees: 15
+    pension_speciale_age_sans_autre_pension: 60
+    duree_maximum_avant_age: null
+    duree_maximum_avant_age_trimestres: null
+    duree_maximum_levee_age: null
+    duree_maximum_levee_trimestres: null
+    taux_plein: 0.75
+    salaire_reference: dernier_salaire
+    plafond_en_traitements_de_l_indice_100: null
+    part_au_dela_du_plafond: null
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    taux_majoration_enfants: [0.0, 0.0, 0.05, 0.10, 0.15]
+    avantages_non_contributifs: [bonifications, categorie_active, majoration_enfants, reversion]
+    notes: >-
+      [HYPOTHÈSE] Avant le 1er janvier 1941, la loi du 14 juillet 1908 sur
+      les pensions des marins et ses suites, que la loi de 1941 abroge
+      (« Sont abrogées toutes les dispositions des lois antérieures
+      concernant le régime des pensions de retraites des marins », article
+      63), ne sont pas lues. La ligne porte en arrière celle de 1941, qui
+      suit : aucune pension liquidée avant 1941 n'entre dans une carrière
+      que le simulateur saisit.
+  - du: 1941-01-01
+    au: 1948-01-01
+    age_ouverture: 50
+    age_taux_plein: 50
+    duree_requise_trimestres: 150
+    age_ouverture_services: 50
+    services_ouverture_annees: 25
+    pension_speciale_services_annees: 15
+    pension_speciale_age_sans_autre_pension: 60
+    duree_maximum_avant_age: null
+    duree_maximum_avant_age_trimestres: null
+    duree_maximum_levee_age: null
+    duree_maximum_levee_trimestres: null
+    taux_plein: 0.75
+    salaire_reference: dernier_salaire
+    plafond_en_traitements_de_l_indice_100: null
+    part_au_dela_du_plafond: null
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    taux_majoration_enfants: [0.0, 0.0, 0.05, 0.10, 0.15]
+    avantages_non_contributifs: [bonifications, categorie_active, majoration_enfants, reversion]
+    notes: >-
+      [LU] Loi du 12 avril 1941 (JO de l'État français du 6 mai 1941), qui
+      « aur[a] effet pour compter du 1er janvier 1941 » (article 62). LES
+      ÂGES : la pension d'ancienneté « est acquise, à partir de l'âge de
+      cinquante ans, aux marins français qui ont accompli […] trois cents
+      mois de services » (article 4, premier alinéa : 50 ans et 25 ans) ;
+      la pension proportionnelle l'est aussi « à partir de l'âge de
+      cinquante ans », pour cent quatre-vingts mois de services dont
+      dix-huit dans les trois dernières années, à qui n'a pas cessé de
+      naviguer depuis plus de cinq ans (deuxième alinéa : `age_ouverture`
+      50). Aucun report de jouissance à cinquante-cinq ans, aucun plafond
+      d'annuités avant cet âge : ils viennent en 1948. LES ENFANTS : « La
+      pension […] est bonifiée de 5 p. 100 pour tous titulaires ayant élevé
+      deux enfants jusqu'à l'âge de seize ans », 10 % pour trois, 15 % au
+      plus au-delà (article 16). [APPROXIMATION] LA FORMULE n'est pas celle
+      des annuités : « La pension d'ancienneté comprend une pension de base
+      et, éventuellement, un supplément » (article 12), une pension de base
+      fixe par catégorie, de 5 000 F (6e) à 10 000 F (1re) par an (article
+      13), et un supplément sur le salaire moyen des dix dernières années
+      au-delà d'un minimum (article 14), la somme bornée à ce salaire moyen
+      (article 15). Le modèle sert à sa place la formule de 1948, 2 % du
+      forfait de la dernière catégorie par annuité, sans plafond avant
+      cinquante-cinq ans. [HYPOTHÈSE] La pension SPÉCIALE, à moins de quinze
+      ans de services, n'existe pas dans la loi de 1941 ; la ligne garde les
+      valeurs d'aujourd'hui, faute de savoir ce que touchait alors le marin
+      sans quinze ans. L'ordonnance n° 45-2050 du 8 septembre 1945
+      (JORFTEXT000000513977), qui modifie le deuxième alinéa de l'article 4
+      (pension proportionnelle) et les articles 12 à 15, n'est pas lue
+      (fac-similé JORF_19450909_212 demandé) : elle coupera peut-être la
+      ligne en 1945.
+  - du: 1948-01-01
+    au: 1968-03-31
+    age_ouverture: 55
+    age_taux_plein: 55
+    duree_requise_trimestres: 150
+    age_ouverture_services: 50
+    services_ouverture_annees: 25
+    pension_speciale_services_annees: 15
+    pension_speciale_age_sans_autre_pension: 60
+    duree_maximum_avant_age: 55
+    duree_maximum_avant_age_trimestres: 100
+    duree_maximum_levee_age: null
+    duree_maximum_levee_trimestres: null
+    taux_plein: 0.75
+    salaire_reference: dernier_salaire
+    plafond_en_traitements_de_l_indice_100: 4.8
+    part_au_dela_du_plafond: 0.5
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    taux_majoration_enfants: [0.0, 0.0, 0.05, 0.10, 0.15]
+    avantages_non_contributifs: [bonifications, categorie_active, majoration_enfants, reversion]
+    notes: >-
+      [LU] Loi n° 48-1469 du 22 septembre 1948, dont les dispositions « auront
+      effet pour compter du 1er janvier 1948 » (article 29) — et non du
+      23 septembre, jour de sa publication. LES ÂGES : « Le droit à la
+      pension d'ancienneté est acquis lorsque se trouve remplie la double
+      condition de cinquante ans d'âge et de vingt-cinq années de services »
+      (nouvel article 4, I) ; celui qui continue à naviguer voit sa
+      jouissance reportée à cinquante-cinq ans, report que le modèle ne
+      saisit pas ; « Le droit à la pension proportionnelle est acquis après
+      quinze années accomplies de services et cinquante ans d'âge, mais la
+      jouissance en est différée jusqu'à ce que l'intéressé ait atteint
+      l'âge de cinquante-cinq ans » (II : `age_ouverture` 55). LA FORMULE :
+      2 p. 100 du salaire annuel par année de service, « sans que le nombre
+      des annuités liquidables puisse dépasser 25 » pour la pension
+      d'ancienneté demandée avant cinquante-cinq ans, ni « 37 1/2 » pour la
+      pension liquidée à cinquante-cinq ans (nouvel article 14), sans
+      l'exception des cinquante-deux ans et demi, qui ne vient qu'en 1985.
+      LE SALAIRE : celui de la catégorie « dans laquelle l'intéressé s'est
+      trouvé classé en dernier lieu avant la liquidation » (nouvel article
+      12) ; « Lorsque le salaire ainsi défini excède six fois le minimum
+      vital calculé comme en matière de pensions civiles et militaires, la
+      portion dépassant cette limite n'est comptée que pour moitié » (3°),
+      ce minimum étant « représenté par 80 p. 100 du traitement brut
+      afférent à l'indice 100 » (loi n° 48-1450 du 20 septembre 1948,
+      article 65) : six fois 80 %, 4,8 traitements de l'indice 100, que le
+      moteur n'applique pas tant que la série du traitement de l'indice 100
+      ne remonte pas avant le 5 novembre 1985. [HYPOTHÈSE] La définition
+      du minimum vital a pu changer avant 1968 (code des pensions civiles
+      de 1964) : à relire. La pension SPÉCIALE, à moins de quinze ans, n'est
+      pas dans la loi de 1948 non plus ; la ligne garde les valeurs
+      d'aujourd'hui. La loi n° 50-1028 du 22 août 1950 (JORFTEXT000000878182,
+      effet au 1er juillet 1950) modifie le troisième alinéa du I de
+      l'article 4, l'exception au report de jouissance des marins de la
+      pêche en première zone : elle ne touche aucun champ de la ligne
+      (fac-similé JORF_19500824_200 demandé).
+  - du: 1968-03-31
+    au: 1985-11-07
+    age_ouverture: 55
+    age_taux_plein: 55
+    duree_requise_trimestres: 150
+    age_ouverture_services: 50
+    services_ouverture_annees: 25
+    pension_speciale_services_annees: 15
+    pension_speciale_age_sans_autre_pension: 60
+    duree_maximum_avant_age: 55
+    duree_maximum_avant_age_trimestres: 100
+    duree_maximum_levee_age: null
+    duree_maximum_levee_trimestres: null
+    taux_plein: 0.75
+    taux_maximum_bonifie: 0.80
+    salaire_reference: dernier_salaire
+    plafond_en_traitements_de_l_indice_100: 8
+    part_au_dela_du_plafond: 0.5
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    taux_majoration_enfants: [0.0, 0.0, 0.05, 0.10, 0.15]
+    avantages_non_contributifs: [bonifications, categorie_active, majoration_enfants, reversion]
+    notes: >-
+      [LU] Code des pensions de retraite des marins (décret n° 68-292, en
+      vigueur le 31 mars 1968), dans la base LEGI. LES ÂGES : « Le droit à
+      pension d'ancienneté est acquis lorsque se trouve remplie la double
+      condition de cinquante ans d'âge et de vingt-cinq années de services
+      […]. L'âge d'entrée en jouissance de la pension, prévu au deuxième
+      alinéa de l'article L. 4, est fixé à cinquante-cinq ans » (R. 2) ; la
+      pension proportionnelle, quinze ans de services et cinquante ans, en
+      jouissance à cinquante-cinq (R. 3). LA FORMULE : « La pension
+      d'ancienneté dont le marin demande la liquidation avant l'âge de
+      cinquante-cinq ans est égale, par année de service, à 2 % du salaire
+      annuel défini à l'article R. 11, sans que le nombre des annuités
+      liquidables puisse dépasser vingt-cinq » ; à cinquante-cinq ans,
+      « trente-sept et demie », et « le nombre maximum des annuités
+      liquidables ne peut être supérieur à quarante » du chef des
+      bonifications (R. 13, rédaction du 31 mars 1968,
+      LEGIARTI000006791989 : `taux_maximum_bonifie` 80 %). AUCUNE exception
+      à cinquante-deux ans et demi : le marin qui part à cet âge avec
+      trente-sept ans et demi de services touche 50 % du forfait, non 75 %.
+      LE SALAIRE : la catégorie des trois dernières années, ou la catégorie
+      moyenne des trente-six derniers mois (non servie), ou celle de
+      fonctions supérieures tenues cinq ans, « huit fois le montant du
+      traitement brut correspondant à l'indice 100 » au-delà duquel la
+      portion compte pour moitié (R. 11). [HYPOTHÈSE] LA PENSION SPÉCIALE :
+      jusqu'au 28 janvier 1987, elle n'est due qu'à certains marins (L. 7 :
+      devenus officiers ou fonctionnaires, ou sans autres droits et avec la
+      durée minimale de l'article L. 336 du code de la sécurité sociale) et,
+      à défaut d'autre pension, entre en jouissance « lorsque l'intéressé
+      atteint l'âge prévu à l'article L. 345 du code de la sécurité
+      sociale » (L. 8, 2° b), article du code de 1956 que la base LEGI ne
+      porte pas ; le soixante ans de R. 5 ne vient que le 30 juillet 1987.
+      La ligne garde soixante ans, à confirmer.
+  - du: 1985-11-07
     age_ouverture: 55
     age_taux_plein: 55
     duree_requise_trimestres: 150
@@ -65,6 +310,7 @@ liquidation:
     duree_maximum_levee_age: 52.5
     duree_maximum_levee_trimestres: 150
     taux_plein: 0.75
+    taux_maximum_bonifie: 0.80
     salaire_reference: dernier_salaire
     # R. 11, 3° : au-delà de huit fois le traitement de l'indice 100, la
     # portion du salaire « n'est comptée que pour moitié » (fiche
@@ -76,102 +322,296 @@ liquidation:
     taux_majoration_enfants: [0.0, 0.0, 0.05, 0.10, 0.15]
     avantages_non_contributifs: [bonifications, categorie_active, majoration_enfants, reversion]
     notes: >-
-      LA FORMULE, ELLE, EST STABLE ET VÉRIFIÉE : « les pensions servies en
-      application des dispositions du présent code sont calculées à raison
-      de 2 % du salaire annuel défini à l'article R. 11 par annuité de
-      service. Le maximum des annuités liquidables dans les pensions
-      d'ancienneté est fixé à trente-sept annuités et demie. Il peut être
-      porté à quarante annuités du chef des bonifications » — article R. 13
-      du code des pensions de retraite des marins, dans sa rédaction en
-      vigueur depuis le 7 novembre 1985, lue dans la base LEGI. Les 150
-      trimestres et les 75 % de cette fiche sont donc ceux du droit, et la
-      période unique est justifiée pour ce qui est de la formule.
-      LE PLAFOND DE VINGT-CINQ ANNUITÉS EST PORTÉ, depuis que le même
-      article a été lu en entier : « en outre, le maximum des annuités
-      liquidables dans les pensions d'ancienneté dont la liquidation est
-      demandée avant cinquante-cinq ans est fixé à vingt-cinq annuités ».
-      Un marin parti à cinquante ans ne dépasse donc pas 50 % du salaire
-      forfaitaire, quand la fiche lui en accordait 75 %. C'est la seule
-      règle du catalogue où l'ÂGE borne la DURÉE, d'où les deux champs
-      `duree_maximum_avant_age` que le moteur a appris à lire.
-      L'EXCEPTION DES CINQUANTE-DEUX ANS ET DEMI EST PORTÉE depuis le
-      22 septembre 2026 : le même alinéa écarte le plafond « au profit
-      d'un marin âgé d'au moins cinquante-deux ans et demi, réunissant
-      trente-sept annuités et demie de services » (`duree_maximum_levee_*`)
-      — l'embarqué de quinze ans, que la page de l'ENIM range sous
-      « 52 ans et demi ». Celle de la pension d'invalidité (L. 6, R. 4)
-      ne l'est pas : le modèle ne liquide pas d'invalidité.
-      LES ÂGES SONT CEUX DE 1968, ET N'ONT PAS BOUGÉ : l'article R. 2
-      — inchangé depuis le 31 mars 1968 — acquiert le droit « lorsque se
-      trouve remplie la double condition de cinquante ans d'âge et de
-      vingt-cinq années de services » et fixe « l'âge d'entrée en jouissance
-      de la pension à cinquante-cinq ans ». Ces cinquante-cinq ans sont
-      ceux du deuxième alinéa de l'ancien L. 4, aujourd'hui L. 5552-5 du
-      code des transports : la borne de l'entrée en jouissance de celui
-      qui CONTINUE à naviguer, non l'âge d'ouverture. La fiche portait
-      cinquante-cinq et refusait donc le départ à cinquante ans que le
-      plafond de R. 13 suppose et que l'ENIM décrit — « Gaspard, marin, a
-      50 ans et réunit 25 ans de services […] Il peut prétendre au
-      versement d'une pension d'ancienneté ». Elle porte depuis le
-      22 septembre 2026 `age_ouverture_services: 50` pour vingt-cinq ans
-      de services dans le régime ; `age_ouverture` reste cinquante-cinq,
-      l'âge de la pension proportionnelle (quinze ans, R. 3) et de la
-      pension spéciale (moins de quinze ans, R. 5 et L. 5552-12).
-      LA PENSION SPÉCIALE, moins de quinze ans de services, entre en
-      jouissance avec l'autre pension de base de l'assuré, jamais avant
-      cinquante-cinq ans, et à soixante ans sans autre pension (L. 5552-12
-      du code des transports, R. 5) : `pension_speciale_*` depuis le
-      22 septembre 2026. Avant, le modèle l'ouvrait à cinquante-cinq ans
-      dans tous les cas, et un polypensionné passé dix ans par la mer
-      liquidait TOUTE sa carrière à cinquante-cinq ans, régime général
-      compris. La page de l'ENIM, elle, écrit « l'âge légal
-      d'ouverture du droit à pension de retraite du régime général […]
-      (64 ans pour les assurés nés à partir de 1968) » et, trois lignes
-      plus bas, l'exemple d'Henry « à 60 ans » : la page se contredit, et
-      c'est R. 5, lu dans LEGI, qui dit soixante.
-      LA BONIFICATION POUR ENFANTS EST PORTÉE depuis le 22 septembre
-      2026 : 5 % pour deux enfants, 10 % pour trois, 15 % au-delà (R. 14,
-      `taux_majoration_enfants`). La fiche ne la déclarait pas, et le
-      marin père de deux enfants perdait 5 % de pension.
-      Le plus ancien régime de retraite français (Colbert, 1673).
-      Cotisations et pensions assises sur des SALAIRES FORFAITAIRES par
-      catégorie, non sur la rémunération réelle.
-      CE QUI MANQUE N'EST PAS SEULEMENT LA GRILLE, et c'est ce qui rend
-      l'obstacle plus sérieux qu'il n'y paraît. Le décret n° 2020-649 du
-      28 mai 2020, qui réécrit le décret n° 48-1709 du 5 novembre 1948,
-      définit bien « les vingt catégories de classement des fonctions des
-      marins » — mais il les définit par le MÉTIER, non par le revenu :
-      « 1re : apprenti ; 2e : matelot de moins de 18 ans ; 3e : élève
-      officier, matelot léger… ». Et il renvoie les montants ailleurs : « le
-      montant des salaires forfaitaires est fixé par arrêté des ministres
-      chargés de la mer, de la sécurité sociale et du budget ».
-      LA GRILLE EST LUE, ET APPLIQUÉE. Les arrêtés annuels « portant
-      majoration des salaires forfaitaires » publient les vingt montants
-      depuis 2008 (JORFARTI000017964781 … JORFARTI000053743024 en 2026),
-      et `salaires_forfaitaires.csv` les porte, lus au Journal officiel
-      par `scripts/fetch/jorf_salaires_forfaitaires_marins.py`, grille en
-      vigueur au 1er juillet de chaque année. Une carrière saisie porte
-      un revenu, pas une fonction à bord : le moteur range le marin,
-      chaque année, dans la catégorie dont le forfait approche le plus
-      son revenu annualisé (`assiette_grille: marins`), et cotise comme
-      il liquide sur ce forfait — le salaire de référence est celui de
-      la catégorie de la dernière année, quand R. 11 retient la catégorie
-      MOYENNE des trente-six derniers mois, ou celle de fonctions
-      supérieures tenues cinq ans au moins ; et le décompte des services
-      se fait au semestre (R. 12 : la fraction égale ou supérieure à trois
-      mois compte pour six, l'autre est négligée), quand le modèle compte
-      au trimestre. La grille de 2026 a été recoupée le 22 septembre 2026
-      sur la page « Les salaires forfaitaires » de l'ENIM : les vingt
-      montants, au centime. C'est une
-      CONVENTION, la seule qui rende la grille applicable, et elle est
-      nommée. Avant 2008, les textes de l'index ne portent pas les
-      montants (décrets de 1956 à 1961, arrêtés de 1991 à 2006 : visas et
-      titres seuls) : la grille de 2008 est ramenée par le salaire moyen,
-      et ces années sont marquées estimées.
-      Ouverture dès 50 ans sous conditions de services embarqués.
+      [LU] LA FORMULE : « les pensions servies en application des
+      dispositions du présent code sont calculées à raison de 2 % du salaire
+      annuel défini à l'article R. 11 par annuité de service. Le maximum des
+      annuités liquidables dans les pensions d'ancienneté est fixé à
+      trente-sept annuités et demie. Il peut être porté à quarante annuités
+      du chef des bonifications » (R. 13, rédaction du 7 novembre 1985,
+      LEGIARTI000006791990 : `taux_maximum_bonifie` 80 %). LE PLAFOND DE
+      VINGT-CINQ ANNUITÉS : « le maximum des annuités liquidables dans les
+      pensions d'ancienneté dont la liquidation est demandée avant
+      cinquante-cinq ans est fixé à vingt-cinq annuités ». L'EXCEPTION DES
+      CINQUANTE-DEUX ANS ET DEMI, née ce jour-là : le plafond ne joue pas
+      « au profit d'un marin âgé d'au moins cinquante-deux ans et demi,
+      réunissant trente-sept annuités et demie de services »
+      (`duree_maximum_levee_*`) ; celle de la pension d'invalidité (L. 6,
+      R. 4) n'est pas portée : le modèle ne liquide pas d'invalidité. LES
+      ÂGES sont ceux de 1968, inchangés (R. 2, R. 3), repris depuis le
+      1er décembre 2010 par le code des transports (L. 5552-4 à L. 5552-9,
+      qui renvoient au décret). `age_ouverture_services` 50 pour vingt-cinq
+      ans de services ; `age_ouverture` 55, celui de la pension
+      proportionnelle et de la pension spéciale. LA PENSION SPÉCIALE : depuis
+      le 28 janvier 1987, « Le marin qui ne peut prétendre à l'attribution
+      d'une pension d'ancienneté ou d'une pension proportionnelle a droit à
+      une pension spéciale proportionnelle à la durée de ses services »
+      (L. 7, LEGIARTI000006791891 ; L. 5552-11 depuis 2010) ; elle entre en
+      jouissance avec l'autre pension, « L'âge minimum prévu au premier
+      alinéa de l'article L. 8 est fixé à cinquante-cinq ans. L'âge minimum
+      prévu au deuxième alinéa de l'article L. 8 est fixé à soixante ans »
+      (R. 5, rédaction du 30 juillet 1987, LEGIARTI000006791976). Du
+      7 novembre 1985 au 30 juillet 1987, l'âge sans autre pension est
+      celui de l'article L. 345 du code de la sécurité sociale, puis aucun
+      décret ne le fixe : la ligne porte soixante ans dès 1985, à confirmer
+      (voir la ligne précédente). LES ENFANTS : 5 % pour deux enfants, 10 %
+      pour trois, 15 % au-delà (R. 14), élevés neuf ans au moins depuis le
+      15 septembre 1979 (fiche `marins_bonification_enfants`). Le modèle
+      range le marin chaque année dans la catégorie dont le forfait approche
+      le plus son revenu annualisé (`assiette_grille: marins`) et liquide sur
+      la catégorie de la dernière année : la catégorie moyenne des
+      trente-six derniers mois et le décompte au semestre (R. 11, R. 12) ne
+      sont pas servis (fiche `marins_salaire_de_reference`).
 cotisation:
   - du: 1930-01-01
+    au: 1941-01-01
+    assiette: forfaitaire
+    assiette_grille: marins
+    taux_cotisation_retraite: 0.05
+    perimetre_taux: agent_seul
+    notes: >-
+      [HYPOTHÈSE] La cotisation d'avant 1941 (loi du 14 juillet 1908 et ses
+      suites) n'est pas lue : la ligne porte en arrière les 5 % de 1941.
+  - du: 1941-01-01
+    au: 1948-01-01
+    assiette: forfaitaire
+    assiette_grille: marins
+    taux_cotisation_retraite: 0.05
+    perimetre_taux: agent_seul
+    notes: >-
+      [LU] Loi du 12 avril 1941, article 56 : « Inscrits maritimes et agents
+      du service général » : contribution patronale 4,25 p. 100, cotisation
+      des marins 5, total 9,25 ; effet au 1er janvier 1941 (article 62). Le
+      salaire taxable est le gain effectif au long cours, aux grandes pêches
+      et pour les équipages à salaire fixe, ailleurs « les salaires
+      théoriques forfaitaires fixés pour chaque catégorie » (article 55),
+      dont le tableau de 1941 est dans donnees/grille_1941.csv ; le modèle
+      cotise partout sur le forfait de la grille. Ni l'ordonnance n° 45-2050
+      du 8 septembre 1945 (article 12 : le tableau de l'article 55) ni la loi
+      n° 46-2240 du 16 octobre 1946 (article 4 : l'article 55) ne touchent à
+      l'article 56 ; la loi n° 47-1683 du 3 septembre 1947 en majore les taux
+      « à titre transitoire et pour le deuxième semestre 1947 » de « 1 p. 100
+      des salaires » pour la cotisation des marins et de 2 pour la
+      contribution patronale, pêche exonérée (article 2) : par la convention
+      du 1er janvier, 1947 garde 5 %.
+  - du: 1948-01-01
+    au: 1951-01-01
+    assiette: forfaitaire
+    assiette_grille: marins
+    taux_cotisation_retraite: 0.06
+    perimetre_taux: agent_seul
+    notes: >-
+      [LU] Loi n° 48-1469 du 22 septembre 1948, article 15, nouveau barème de
+      l'article 56 : « Marins et agents du service général ; Etrangers admis
+      à concourir à pension » : contribution patronale 6,25, cotisation des
+      marins 6, total 12,25 ; effet au 1er janvier 1948 (article 29, qui
+      n'en excepte que les articles 14 et 17). Le salaire forfaitaire de
+      toutes les catégories, fixé par décret (nouvel article 55), vaut à la
+      pêche au 1er juillet 1948 et au commerce au 1er octobre 1948 ;
+      d'ici là, le salaire minimum taxable est de 120 % de celui de la loi
+      du 3 septembre 1947.
+  - du: 1951-01-01
+    au: 1953-01-01
+    assiette: forfaitaire
+    assiette_grille: marins
+    taux_cotisation_retraite: 0.065
+    perimetre_taux: agent_seul
+    notes: >-
+      [LU] Loi n° 51-238 du 28 février 1951 (crédits de la marine marchande
+      pour 1951), article 3 (Journal officiel du 1er mars 1951, p. 2083 et
+      2084, fac-similé) : il remplace les deux derniers alinéas de
+      l'article 56 de la loi du 12 avril 1941, modifié par l'article 15 de
+      la loi du 22 septembre 1948, avec effet au 1er janvier 1951 ; « Marins
+      et agents du service général ; Etrangers admis à concourir à pension »
+      : contribution patronale 7,25 au commerce et 6,75 à la pêche,
+      cotisation des marins 6,50, total 13,75 et 13,25. La loi n° 53-306
+      remplace ce barème au 1er janvier 1953.
+  - du: 1953-01-01
+    au: 1957-01-01
+    assiette: forfaitaire
+    assiette_grille: marins
+    taux_cotisation_retraite: 0.0675
+    perimetre_taux: agent_seul
+    notes: >-
+      [LU] Loi n° 53-306 du 10 avril 1953, article 2 (Journal officiel du
+      11 avril 1953, p. 3404, fac-similé) : il remplace les deux derniers
+      alinéas de l'article 36 [sic, pour 56] de la loi du 12 avril 1941,
+      modifié par l'article 15 de la loi du 22 septembre 1948 et l'article 3
+      de la loi du 28 février 1951, avec effet au 1er janvier 1953 ;
+      barème « Commerce et pêche », « Marins et A. D. S. G. ; Etrangers
+      admis à concourir à pension » : contribution patronale 7,50,
+      cotisation ouvrière 6,75, total 14,25. La loi n° 56-1327 modifie ces
+      taux au 1er janvier 1957 (article 50-I).
+  - du: 1957-01-01
+    au: 1959-01-01
+    assiette: forfaitaire
+    assiette_grille: marins
+    taux_cotisation_retraite: 0.0675
+    perimetre_taux: agent_seul
+    notes: >-
+      [LU] Loi n° 56-1327 du 29 décembre 1956 de finances pour 1957
+      (Journal officiel du 30 décembre 1956, p. 12644, fac-similé),
+      article 50-I : « A compter du 1er janvier 1957, les taux prévus à
+      l'article 2 de la loi n° 53-306 du 10 avril 1953 sont modifiés »
+      : « Marins et agents du service général ; Etrangers admis à
+      concourir à pension » : contributions patronales 9,25, cotisations
+      ouvrières 6,75, total 16. L'ordonnance n° 58-1383 les remplace au
+      1er janvier 1959.
+  - du: 1959-01-01
+    au: 1968-01-01
+    assiette: forfaitaire
+    assiette_grille: marins
+    taux_cotisation_retraite: 0.075
+    perimetre_taux: agent_seul
+    notes: >-
+      [LU] Ordonnance n° 58-1383 du 31 décembre 1958 (Journal officiel
+      du 1er janvier 1959, p. 4, fac-similé), article 1er : les deux
+      derniers alinéas de l'article 56 de la loi du 12 avril 1941 sont
+      remplacés, avec effet du 1er janvier 1959, par un barème : «
+      Marins, cas général ; Etrangers admis à concourir à pension » :
+      contribution patronale 11,25, contribution ouvrière 7,50, total
+      18,75. Le code de 1968 (R. 24, rédaction d'origine) reprend les
+      mêmes taux ; l'index ne connaît aucun texte sur ce barème entre
+      les deux.
+  - du: 1968-01-01
+    au: 1974-01-01
+    assiette: forfaitaire
+    assiette_grille: marins
+    taux_cotisation_retraite: 0.075
+    perimetre_taux: agent_seul
+    notes: >-
+      [LU] Code des pensions de retraite des marins (décret n° 68-292 du
+      21 mars 1968, Journal officiel du 31 mars 1968), R. 24, rédaction
+      d'origine : « Marins, cas général » : contribution patronale
+      11,25, contribution ouvrière 7,50, total 18,75. Le décret n°
+      72-179 du 29 février 1972 porte la contribution patronale à 12,60
+      au 1er octobre 1971 (article 3) et garde les 7,50 ; il vise R. 24
+      sans rédaction intermédiaire. Pour 1968, la ligne prend la
+      rédaction du 31 mars, qui reprend les taux de l'ordonnance n°
+      58-1383 ; l'index ne connaît aucun texte entre les deux.
+  - du: 1974-01-01
+    au: 1975-01-01
+    assiette: forfaitaire
+    assiette_grille: marins
+    taux_cotisation_retraite: 0.0774
+    perimetre_taux: agent_seul
+    notes: >-
+      [LU] Décret n° 74-173 du 26 février 1974 (Journal officiel du 28
+      février 1974, p. 2339, fac-similé ; absent de l'index) : R. 24,
+      « Marins (cas général) », contribution patronale 14,82, cotisation
+      ouvrière 7,74, total 22,56, effet au 1er janvier 1974 (article 2) ;
+      il abroge le décret n° 73-853 du 28 août 1973 (article 3), qui
+      avait porté la cotisation ouvrière à 7,74 au 1er octobre 1973
+      (article 2). Le taux du marin reste celui de 1973 ; seule la part
+      patronale monte.
+  - du: 1975-01-01
+    au: 1976-01-01
+    assiette: forfaitaire
+    assiette_grille: marins
+    taux_cotisation_retraite: 0.0796
+    perimetre_taux: agent_seul
+    notes: >-
+      [LU] Décret n° 75-71 du 4 février 1975 (Journal officiel du 6
+      février 1975) : R. 24, contribution patronale 15,48, cotisation
+      ouvrière 7,96, total 23,44, effet au 1er septembre 1974 (article
+      2).
+  - du: 1976-01-01
+    au: 1977-01-01
+    assiette: forfaitaire
+    assiette_grille: marins
+    taux_cotisation_retraite: 0.0818
+    perimetre_taux: agent_seul
+    notes: >-
+      [LU] Décret n° 75-974 du 22 octobre 1975 (Journal officiel du 24
+      octobre 1975) : R. 24, contribution patronale 16,14, cotisation
+      ouvrière 8,18, total 24,32, effet au 1er septembre 1975 (article
+      2). Le décret n° 76-190 du 24 février 1976 les porte à 16,39 et
+      8,43 « à compter du 1er mars 1976 » (article 2) : 1976 garde le
+      taux du 1er janvier.
+  - du: 1977-01-01
+    au: 1978-01-01
+    assiette: forfaitaire
+    assiette_grille: marins
+    taux_cotisation_retraite: 0.0884
+    perimetre_taux: agent_seul
+    notes: >-
+      [LU] Décret n° 76-981 du 29 octobre 1976 (Journal officiel du 31
+      octobre 1976) : R. 24, 17,02 et 8,64 « à compter du 1er octobre
+      1976 » (article 1er), puis contribution patronale 17,22,
+      cotisation ouvrière 8,84, total 26,06 « pour compter du 1er
+      novembre 1976 » (article 2).
+  - du: 1978-01-01
+    au: 1984-01-01
+    assiette: forfaitaire
+    assiette_grille: marins
+    taux_cotisation_retraite: 0.09
+    perimetre_taux: agent_seul
+    notes: >-
+      [LU] Décret n° 77-929 du 10 août 1977 (Journal officiel du 14 août
+      1977) : R. 24 « à compter du 1er juillet 1977 » : contribution
+      patronale 17,70, cotisation ouvrière 9, total 26,70. Le décret n°
+      83-1273 vise R. 24 « modifié par le décret n° 77-929 » : aucune
+      rédaction entre les deux.
+  - du: 1984-01-01
+    au: 1987-01-01
+    assiette: forfaitaire
+    assiette_grille: marins
+    taux_cotisation_retraite: 0.10
+    perimetre_taux: agent_seul
+    notes: >-
+      [LU] Décret n° 83-1273 du 30 décembre 1983 (Journal officiel du 20
+      janvier 1984) : R. 24 « à compter du 1er janvier 1984 » :
+      contribution patronale 17,70, cotisation ouvrière 10, total 27,70
+      (LEGIARTI000006792009, que LEGI date du 20 janvier, jour de la
+      publication). Le décret n° 86-891 le change au 1er août 1986 :
+      1986 garde le taux du 1er janvier.
+  - du: 1987-01-01
+    au: 1988-01-01
+    assiette: forfaitaire
+    assiette_grille: marins
+    taux_cotisation_retraite: 0.107
+    perimetre_taux: agent_seul
+    notes: >-
+      [LU] R. 24, rédaction du 1er août 1986 (décret n° 86-891,
+      LEGIARTI000006792010) : cotisation ouvrière 10,7 %, contribution
+      patronale 17,70 %.
+  - du: 1988-01-01
+    au: 1989-01-01
+    assiette: forfaitaire
+    assiette_grille: marins
+    taux_cotisation_retraite: 0.109
+    perimetre_taux: agent_seul
+    notes: >-
+      [LU] Décret n° 87-472 du 30 juin 1987 : « le taux des cotisations
+      personnelles dues à la caisse de retraite des marins est porté à
+      10,90 % pour la période du 01-07-1987 au 30-06-1988 » (analyse de
+      l'index JORF), par dérogation à R. 24 (LEGIARTI000006792011) ; le
+      décret n° 88-1225 remplace au 1er janvier 1989 « le taux de 10,90 %
+      applicable à la cotisation ouvrière » : il valait donc encore au
+      second semestre de 1988.
+  - du: 1989-01-01
+    au: 1992-01-01
+    assiette: forfaitaire
+    assiette_grille: marins
+    taux_cotisation_retraite: 0.119
+    perimetre_taux: agent_seul
+    notes: >-
+      [LU] Décret n° 88-1225 du 30 décembre 1988 : 11,90 % au 1er janvier
+      1989, total 29,60 % avec la contribution patronale de 17,70 %
+      (R. 24, LEGIARTI000006792012) ; inchangé pour le cas général par le
+      décret n° 90-328 (rémunérations depuis le 1er mars 1990). Le décret
+      n° 91-301 l'abaisse au 1er février 1991 : 1991 garde le taux du
+      1er janvier.
+  - du: 1992-01-01
     assiette: forfaitaire
     assiette_grille: marins
     taux_cotisation_retraite: 0.1085
     perimetre_taux: agent_seul
+    notes: >-
+      [LU] Décret n° 91-301 du 4 mars 1991 (Journal officiel n° 71 du
+      23 mars 1991, fac-similé), tableau de l'article 1er : « Marins (cas
+      général) » : contribution patronale 19,30, cotisation personnelle
+      10,85, total 30,15 ; effet au 1er février 1991 (article 4). La baisse
+      de 1,05 point suit la création de la contribution sociale
+      généralisée (remise forfaitaire de l'article 2). Le décret n° 2008-338 le redit pour la pêche : « 10,85 % » de
+      cotisation personnelle (article 8). C'est le taux que la fiche portait
+      seul depuis 1930.

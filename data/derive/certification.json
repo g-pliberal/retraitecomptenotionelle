@@ -10,7 +10,7 @@
    "niveau": "haute",
    "source": "DILA, base LEGI, code de la sécurité sociale L. 351-8, 1°, et R. 351-27, par les versions de la fiche age_annulation_decote",
    "valeurs": 77,
-   "verifiee_le": "2026-11-21"
+   "verifiee_le": "2026-11-29"
   },
   "age_conjoncturel_depart": {
    "ajoutees": 0,
@@ -65,7 +65,7 @@
    "niveau": "certifiee",
    "source": "DILA, base LEGI, code de la sécurité sociale L. 161-17-2 et D. 161-2-1-9, par les versions de la fiche age_legal_par_generation",
    "valeurs": 79,
-   "verifiee_le": "2026-11-21"
+   "verifiee_le": "2026-11-29"
   },
   "allocation_supplementaire_cnav": {
    "ajoutees": 0,
@@ -945,7 +945,7 @@
    "niveau": "haute",
    "source": "dérivée des quotients INED de Vallin et Meslé",
    "valeurs": 28,
-   "verifiee_le": "2026-11-21"
+   "verifiee_le": "2026-11-29"
   },
   "esperances_projetees": {
    "ajoutees": 0,
@@ -2180,15 +2180,37 @@
    "verifiee_le": "2026-10-16"
   },
   "salaires_forfaitaires_marins": {
-   "ajoutees": 380,
+   "ajoutees": 20,
    "colonne": "montant_annuel",
    "corrigees": 0,
-   "empreinte": "d4170672424d311e",
-   "identiques": 0,
+   "empreinte": "3f4fed304178f4c1",
+   "identiques": 1479,
    "niveau": "certifiee",
-   "source": "DILA, base JORF, arrêtés annuels portant majoration des salaires forfaitaires des marins",
-   "valeurs": 380,
-   "verifiee_le": "2026-09-14"
+   "source": "DILA, base JORF, décrets et arrêtés portant majoration des salaires forfaitaires des marins ; ceux de 1948 à 2007, du Journal officiel imprimé puis électronique, par leurs transcriptions",
+   "valeurs": 1499,
+   "verifiee_le": "2026-11-29"
+  },
+  "salaires_forfaitaires_marins_haute": {
+   "ajoutees": 0,
+   "colonne": "montant_annuel",
+   "corrigees": 0,
+   "empreinte": "e61151441e340309",
+   "identiques": 40,
+   "niveau": "haute",
+   "source": "DILA, Journal officiel imprimé, décrets et arrêtés portant majoration des salaires forfaitaires des marins, par leurs transcriptions ; un texte suivant, non lu, peut avoir changé la grille avant le 1er juillet",
+   "valeurs": 40,
+   "verifiee_le": "2026-11-29"
+  },
+  "salaires_forfaitaires_marins_moyenne": {
+   "ajoutees": 0,
+   "colonne": "montant_annuel",
+   "corrigees": 0,
+   "empreinte": "8857c5199bd8602c",
+   "identiques": 21,
+   "niveau": "moyenne",
+   "source": "DILA, Journal officiel imprimé, décret n° 48-1709 et arrêté du 23 décembre 1982, par leurs transcriptions ; le montant même reste en doute",
+   "valeurs": 21,
+   "verifiee_le": "2026-11-29"
   },
   "smic_annuel": {
    "ajoutees": 75,
@@ -2518,7 +2540,7 @@
    "niveau": "haute",
    "source": "OpenFisca-France, barème IPP de la cotisation forfaitaire annuelle de la garantie minimale de points (gmp_cot_f_a), transcrit le 2 octobre 2026",
    "valeurs": 29,
-   "verifiee_le": "2026-11-21"
+   "verifiee_le": "2026-11-29"
   },
   "valeurs_point_independants": {
    "ajoutees": 0,
@@ -2551,7 +2573,7 @@
    "niveau": "haute",
    "source": "Ircantec, page « Valeur du point » et paramètres annuels, 2022-2026, lus le 23 septembre 2026",
    "valeurs": 23,
-   "verifiee_le": "2026-11-21"
+   "verifiee_le": "2026-11-29"
   },
   "valeurs_point_msa": {
    "ajoutees": 1,

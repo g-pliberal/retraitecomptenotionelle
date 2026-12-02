@@ -1,8 +1,9 @@
 schema_version: 1
 id: marins_bonification_enfants
 intitule: >-
-  Bonification de la pension des marins pour enfants élevés neuf ans : 5 % pour
-  deux enfants, 10 % pour trois, 15 % au-delà.
+  Bonification de la pension des marins pour enfants : 5 % pour deux enfants, 10 % pour
+  trois, 15 % au-delà, élevés jusqu'à seize ans depuis 1941, neuf ans au moins avant leurs
+  seize ans depuis le 15 septembre 1979.
 domaine: enfants
 regimes: [marins]
 etape: completer_tous_regimes
@@ -10,9 +11,10 @@ face: droit
 etat: approchee
 lit:
 - >-
-  le nombre d'enfants que le marin a élevés, depuis le 15 septembre 1979 « pendant au
-  moins neuf ans, soit avant leur seizième anniversaire, soit avant l'âge où ils ont
-  cessé d'être à charge » (R. 14)
+  le nombre d'enfants que le marin a élevés, depuis 1941 « jusqu'à l'âge de seize ans »
+  (loi du 12 avril 1941, article 16), depuis le 15 septembre 1979 « pendant au moins neuf
+  ans, soit avant leur seizième anniversaire, soit avant l'âge où ils ont cessé d'être à
+  charge » (R. 14)
 - la pension de chaque régime des marins, avant la bonification
 - la date d'effet de sa pension
 ecrit:
@@ -22,33 +24,59 @@ ecrit:
 dates_qui_decident:
 - liquidation.date_effet
 versions:
-- id: loi_du_12_avril_1941
+- id: avant_1941
   statut: supposee
   hypothese: >-
-    les pensions qui prennent effet avant le 31 mars 1968 relèvent de la loi du 12 avril
-    1941, que le décret n° 68-292 du 21 mars 1968 abroge en la codifiant, et que les index
-    du dépôt ne portent pas : la fiche présume que le code de 1968 en reprend la
-    bonification, dès deux enfants, et les taux que R. 14 écrit en 1979
-  fiabilite: faible, ni la loi de 1941 ni la rédaction de 1968 de R. 14 n'ont été lues
+    les pensions qui prennent effet avant le 1er janvier 1941 relèvent de la loi du
+    14 juillet 1908 et de ses suites, que la loi du 12 avril 1941 abroge (article 63), et
+    que la fiche n'a pas lues : elle présume la bonification de 1941
+  fiabilite: >-
+    faible, la loi de 1908 n'étant pas lue ; sans effet sur ce que le modèle calcule, aucune
+    carrière que le site saisit n'atteignant cinquante ans avant 1950
   textes:
-  - {id: JORFTEXT000000335854, article: "décret n° 68-292 du 21 mars 1968 portant codification des textes législatifs et réglementaires déterminant le régime des pensions de retraite des marins : « création d'un code des pensions de retraite des marins, abroge la loi du 12-04-1941 » (analyse du Journal officiel)", en_vigueur: 1968-03-31, publie_le: 1968-03-31}
+  - {id: JORFTEXT000000512335, article: "loi du 12 avril 1941, article 63, qui abroge les lois antérieures", en_vigueur: 1941-01-01, publie_le: 1941-05-06}
   bornes:
-    liquidation.date_effet: [null, 1968-03-31]
+    liquidation.date_effet: [null, 1941-01-01]
   contenu:
     parametres:
       taux_majoration_enfants: [0.0, 0.0, 0.05, 0.10, 0.15]
-    droit: celui de la version code_de_1968, présumé
+    droit: celui de la version loi_du_12_avril_1941, présumé
   exemples: aucun trouvé
-- id: code_de_1968
-  statut: supposee
-  hypothese: >-
-    L. 17, lu, bonifie depuis le 31 mars 1968 la pension « pour les titulaires ayant élevé
-    au moins deux enfants jusqu'à un âge déterminé, d'un pourcentage qui varie suivant le
-    nombre des enfants » ; la rédaction de 1968 de R. 14, qui fixait cet âge et ces taux,
-    et que le décret n° 79-791 du 13 septembre 1979 remplace, n'est pas dans l'index LEGI,
-    qui ne date R. 14 que de 1979 : la fiche présume les taux de 1979
-  fiabilite: moyenne, la bonification dès deux enfants étant lue dans L. 17, ses taux non
+  exemples_cherches: aucun exemple d'une pension de marin d'avant 1941 (24 novembre 2026)
+- id: loi_du_12_avril_1941
+  statut: lue
   textes:
+  - {id: JORFTEXT000000512335, article: "loi du 12 avril 1941 déterminant le régime des pensions de retraite des marins français de commerce, de pêche ou de plaisance et des agents du service général à bord des navires, article 16 et article 62 (JO de l'État français n° 125 du 6 mai 1941, p. 1912 ; transcription textes/apportes/loi_1941_04_12_pensions_des_marins.md)", en_vigueur: 1941-01-01, publie_le: 1941-05-06, lu_le: 2026-11-22}
+  - {id: JORFTEXT000000522971, article: "loi n° 48-1469 du 22 septembre 1948, qui remplace les articles 4 et 12 à 15 de la loi de 1941 et abroge son article 18, sans toucher à l'article 16", en_vigueur: 1948-01-01, publie_le: 1948-09-23}
+  - {id: JORFTEXT000000335854, article: "décret n° 68-292 du 21 mars 1968 portant codification : « création d'un code des pensions de retraite des marins, abroge la loi du 12-04-1941 » (analyse du Journal officiel)", en_vigueur: 1968-03-31, publie_le: 1968-03-31}
+  nee_de: JORFTEXT000000512335
+  bornes:
+    liquidation.date_effet: [1941-01-01, 1968-03-31]
+  contenu:
+    parametres:
+      taux_majoration_enfants: [0.0, 0.0, 0.05, 0.10, 0.15]
+      age_de_fin_d_education: 16
+    droit: >-
+      « La pension telle qu'elle est déterminée par l'application des dispositions
+      ci-dessus est bonifiée de 5 p. 100 pour tous titulaires ayant élevé deux enfants
+      jusqu'à l'âge de seize ans. Si le nombre des enfants élevés jusqu'à l'âge de seize ans
+      est de trois, la bonification est portée à 10 p. 100. S'il est supérieur à 3, la
+      bonification est portée à 15 p. 100 au maximum » (article 16)
+    conditions: >-
+      la bonification commence à DEUX enfants, comme en 1979 ; l'enfant compte s'il a été
+      élevé « jusqu'à l'âge de seize ans », sans durée minimale écrite. La loi n° 48-1469
+      remplace les articles 4 et 12 à 15 et abroge l'article 18 (article 4) : l'article 16
+      reste, et s'applique à la pension en annuités de 1948 ; la couche texte de ses autres
+      articles ne nomme pas l'article 16 (cherché, non relu sur l'image). L'ordonnance
+      n° 45-2050 du 8 septembre 1945, qui modifie la loi de 1941, n'est pas lue
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    la loi n'écrit aucun exemple ; l'ENIM n'en publie pas pour les pensions d'avant 1968
+    (24 novembre 2026)
+- id: code_de_1968
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000335854, article: "code des pensions de retraite des marins, R. 14, rédaction d'origine (décret n° 68-292 du 21 mars 1968, Journal officiel du 31 mars 1968, p. 3363, fac-similé), que l'index LEGI ne porte pas", en_vigueur: 1968-03-31, publie_le: 1968-03-31}
   - {id: LEGIARTI000006791911, article: "code des pensions de retraite des marins, L. 17", en_vigueur: 1968-03-31, publie_le: 1968-03-31}
   - {id: JORFTEXT000000335558, article: "décret n° 79-791 du 13 septembre 1979 : « bonifications pour enfants : remplace l'art. R14 du code » (analyse du Journal officiel)", en_vigueur: 1979-09-15, publie_le: 1979-09-15}
   nee_de: LEGIARTI000006791911
@@ -58,11 +86,16 @@ versions:
     parametres:
       taux_majoration_enfants: [0.0, 0.0, 0.05, 0.10, 0.15]
     droit: >-
-      « La pension est bonifiée pour les titulaires ayant élevé au moins deux enfants
-      jusqu'à un âge déterminé, d'un pourcentage qui varie suivant le nombre des enfants »
-      (L. 17)
+      « La pension telle qu'elle est déterminée par application des dispositions ci-dessus
+      est bonifiée de 5 p. 100 pour tous titulaires ayant élevé deux enfants jusqu'à l'âge
+      de seize ans. Si le nombre des enfants élevés jusqu'à l'âge de seize ans est de
+      trois, la bonification est portée à 10 p. 100. S'il est supérieur à trois, la
+      bonification est portée à 15 p. 100. » (R. 14, rédaction de 1968) ; L. 17 en pose le
+      principe, « pour les titulaires ayant élevé au moins deux enfants jusqu'à un âge
+      déterminé »
     conditions: >-
-      l'âge jusqu'auquel l'enfant doit avoir été élevé, que fixait R. 14, n'est pas lu
+      l'enfant compte s'il a été élevé jusqu'à seize ans, comme en 1941 ; la rédaction de
+      1968 ne demande aucune durée d'éducation, que le décret n° 79-791 introduit (neuf ans)
   exemples: aucun trouvé
 - id: neuf_ans_d_education
   statut: lue
@@ -107,28 +140,50 @@ approximations:
     5 % de pension de trop au marin pour chaque enfant de moins de neuf ans à la date
     d'effet qui fait son deuxième, son troisième ou son quatrième, 15 % au plus ; non
     mesuré
-- version: [loi_du_12_avril_1941, code_de_1968]
-  textes: L. 17
+- version: [loi_du_12_avril_1941]
+  textes: loi du 12 avril 1941, article 16
   ecart: >-
-    la condition d'avoir élevé l'enfant « jusqu'à un âge déterminé » (L. 17), que fixait la
-    rédaction de 1968 de R. 14, non lue, n'est pas opposée
-  effet: non mesuré
+    la condition d'avoir élevé l'enfant « jusqu'à l'âge de seize ans » n'est pas opposée :
+    le modèle compte tout enfant déclaré, même celui qui n'a pas seize ans à la date
+    d'effet
+  effet: >-
+    5 % de pension de trop au marin pour chaque enfant de moins de seize ans à la date
+    d'effet qui fait son deuxième, son troisième ou son quatrième, 15 % au plus, pour les
+    pensions qui prennent effet de 1950 — la première année qu'une carrière saisie atteint
+    cinquante ans — au 30 mars 1968 ; non mesuré
+- version: [code_de_1968]
+  textes: R. 14, rédaction de 1968
+  ecart: >-
+    la condition d'avoir élevé l'enfant « jusqu'à l'âge de seize ans » (R. 14) n'est pas
+    opposée : le modèle compte tout enfant déclaré, même celui qui n'a pas seize ans à la
+    date d'effet
+  effet: >-
+    5 % de pension de trop au marin pour chaque enfant de moins de seize ans à la date
+    d'effet qui fait son deuxième, son troisième ou son quatrième, 15 % au plus, pour les
+    pensions qui prennent effet du 31 mars 1968 au 14 septembre 1979 ; non mesuré
 effet: >-
   La fiche ne déclarait aucune majoration pour enfants : un marin père de deux enfants
   perdait 5 % de pension, de trois enfants 10 %. Le barème propre est porté depuis
   le 22 septembre 2026 (`taux_majoration_enfants`), et c'est le seul du catalogue
   qui commence à DEUX enfants. Approchée depuis le 2 novembre 2026 : la condition de
   neuf ans d'éducation avant seize ans n'est pas opposée, le modèle ne connaissant que
-  le nombre d'enfants.
+  le nombre d'enfants. Le 24 novembre 2026, les taux d'avant 1968, présumés, sont lus dans
+  la loi du 12 avril 1941 (article 16) : les mêmes, pour l'enfant élevé jusqu'à seize ans ;
+  aucun montant ne change. Le 29 novembre 2026, ceux de 1968 à 1979, présumés, sont lus
+  dans la rédaction d'origine de R. 14 (Journal officiel du 31 mars 1968) : les mêmes
+  encore, au même âge.
 sources:
-  lu_le: 2026-11-02
-  prochaine_relecture: 2027-11-02
+  lu_le: 2026-11-29
+  prochaine_relecture: 2027-11-24
   a_relire:
   - >-
     La rédaction de 1968 de R. 14, que le décret n° 79-791 remplace : l'âge jusqu'auquel
     l'enfant devait avoir été élevé, et les taux. Le Journal officiel du 31 mars 1968, qui
     publie le code en annexe du décret n° 68-292, la porte ; l'index JORF n'en a que
-    l'analyse.
+    l'analyse (fac-similé JORF_19680331_77 demandé).
+  - >-
+    L'ordonnance n° 45-2050 du 8 septembre 1945, qui modifie la loi de 1941 : si elle touche
+    à l'article 16 (fac-similé JORF_19450909_212 demandé).
   lectures:
   - type: legifrance
     reference: >-
@@ -153,6 +208,13 @@ sources:
       décret n° 79-791 du 13 septembre 1979 (« bonifications pour enfants : remplace l'art.
       R14 du code »), leurs seules analyses
     date: 2026-11-02
+  - type: jorf
+    reference: >-
+      fac-similés du Journal officiel servis par Légifrance (DILA) : loi du 12 avril 1941,
+      article 16 (JO de l'État français n° 125 du 6 mai 1941) ; loi n° 48-1469 du
+      22 septembre 1948, article 4 (JO n° 226 du 23 septembre 1948), lus sur l'image et
+      transcrits dans textes/apportes/
+    date: 2026-11-22
 historique:
 - >-
   2026-11-02 — lue au droit (action 130) : trois versions sur la date d'effet — la loi du
@@ -160,13 +222,20 @@ historique:
   taux de 1979 ; depuis le 15 septembre 1979, 5 %, 10 % et 15 % pour l'enfant élevé neuf
   ans avant ses seize ans. Approchée, de conforme : la condition d'éducation n'est pas
   opposée.
+- >-
+  2026-11-24 — l'article 16 de la loi du 12 avril 1941 lu sur le fac-similé du Journal
+  officiel (DILA) : 5 %, 10 % et 15 % pour deux, trois, plus de trois enfants élevés
+  jusqu'à seize ans, du 1er janvier 1941 au 30 mars 1968, la loi n° 48-1469 ne touchant pas
+  à l'article ; la version présumée de 1941 se coupe en deux (avant 1941, présumée ;
+  1941, lue). Aucun montant ne change.
 code:
   moteur: >-
     La période des marins porte son barème (`taux_majoration_enfants`) : rien pour un
     enfant, 5 % pour deux, 10 % pour trois, 15 % au-delà, que `_taux_majoration_enfants`
     lit avant le barème commun ; `completer` le sert dès deux enfants, seul barème du
-    catalogue qui commence si tôt. Le nombre d'enfants seul l'ouvre : la condition de
-    neuf ans d'éducation avant seize ans n'est pas opposée.
+    catalogue qui commence si tôt. Le nombre d'enfants seul l'ouvre : ni la condition
+    d'éducation jusqu'à seize ans (1941), ni celle de neuf ans avant seize ans (1979) ne
+    sont opposées.
   javascript: >-
     moteur/js/droit/completer.js : completer, tauxMajorationEnfants
   parametres: >-
@@ -176,7 +245,7 @@ code:
   tests:
   - >-
     tests/test_marins.py, qui confronte chaque version à la période des marins et tient
-    l'écart déclaré
+    les écarts déclarés
   - tests/test_oracle.py
   - tests/test_simulateur.py
   - >-

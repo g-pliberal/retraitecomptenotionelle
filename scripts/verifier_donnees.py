@@ -5104,23 +5104,80 @@ def source_minimum_garanti_reference() -> dict[tuple, float]:
     return {(annee,): valeur for annee, valeur in sorted(serie.items())}
 
 
+def _salaires_forfaitaires_marins(niveau: str) -> dict[tuple, float]:
+    """Les montants de la série des marins que le récupérateur range à ``niveau``."""
+    donnees = _lire_json("jorf_salaires_forfaitaires_marins.json",
+                         "scripts/fetch/jorf_salaires_forfaitaires_marins.py")
+    niveaux = donnees.get("niveaux", {})
+    return {
+        tuple(cle.split("|")): valeur
+        for cle, valeur in sorted(donnees["serie"].items())
+        if niveaux.get(cle, "certifiee") == niveau
+    }
+
+
 def source_salaires_forfaitaires_marins() -> dict[tuple, float]:
     """Les salaires forfaitaires des marins, par catégorie et par année, au JORF.
 
     Cotisations et pensions des marins sont assises sur un salaire FORFAITAIRE
     par catégorie de fonction à bord, non sur la rémunération réelle. Le
-    *Journal officiel* en est le producteur : chaque année depuis 2008, un
-    arrêté « portant majoration des salaires forfaitaires » publie les vingt
+    *Journal officiel* en est le producteur : un décret, puis un arrêté
+    « portant majoration des salaires forfaitaires » publie les vingt
     montants ; ``scripts/fetch/jorf_salaires_forfaitaires_marins.py`` les lit
-    dans l'index du dépôt et retient la grille en vigueur au 1er juillet.
+    dans l'index du dépôt depuis 2008, de 1948 à 2007 dans les transcriptions
+    du Journal officiel, imprimé puis électronique
+    (``data/reference/textes/apportes/``), et retient la grille en vigueur au
+    1er juillet. Ici, les montants que la chaîne des textes établit sans doute.
     """
-    return {
-        tuple(cle.split("|")): valeur
-        for cle, valeur in sorted(
-            _serie_json("jorf_salaires_forfaitaires_marins.json",
-                        "scripts/fetch/jorf_salaires_forfaitaires_marins.py").items()
-        )
-    }
+    return _salaires_forfaitaires_marins("certifiee")
+
+
+def source_salaires_forfaitaires_marins_haute() -> dict[tuple, float]:
+    """Les salaires forfaitaires des marins qu'un texte non lu peut avoir
+    changés avant le 1er juillet : 1949 et 1950 (``NIVEAUX`` du récupérateur,
+    qui dit lequel)."""
+    return _salaires_forfaitaires_marins("haute")
+
+
+def source_salaires_forfaitaires_marins_moyenne() -> dict[tuple, float]:
+    """Les salaires forfaitaires des marins dont le montant même reste en
+    doute : 1948, où la grille ne vaut au 1er juillet que pour la pêche ; la
+    9e catégorie de 1983, imprimée avec une coquille."""
+    return _salaires_forfaitaires_marins("moyenne")
+
+
+ENTETE_SALAIRES_FORFAITAIRES = (
+    "# Salaires forfaitaires des marins, par catégorie et par année",
+    "# source_id: jorf_salaires_forfaitaires_marins",
+    "# unite: euros courants par an",
+    "#",
+    "# Cotisations et pensions des marins ne sont pas assises sur le salaire",
+    "# réel mais sur un SALAIRE FORFAITAIRE fixé par catégorie de fonction à",
+    "# bord — vingt catégories, de l'apprenti à la vingtième — dont le",
+    "# montant est fixé par arrêté (décret n° 2020-649, réécrivant le décret",
+    "# n° 48-1709). Chaque arrêté est lu dans l'index JORF du dépôt — les",
+    "# décrets et arrêtés de 1948 à 2007, au Journal officiel imprimé puis",
+    "# électronique, dans leurs transcriptions (data/reference/textes/apportes/) —,",
+    "# et la grille retenue pour une année est celle en vigueur au 1er juillet,",
+    "# en euros au centime : le franc de 1960 vaut cent anciens francs, l'euro",
+    "# 6,55957 francs.",
+    "#",
+    "# 1951 manque : sa grille du 1er juillet est dans un texte que le dépôt ne",
+    "# lit pas encore. Les montants de 1949 et 1950 sont `haute`, un",
+    "# texte non lu pouvant les avoir changés avant le 1er juillet ; ceux de 1948",
+    "# et la 9e catégorie de 1983, `moyenne` (le récupérateur dit pourquoi,",
+    "# `NIVEAUX`).",
+    "#",
+    "# Une carrière saisie porte un revenu, pas une fonction à bord : le",
+    "# moteur range le marin, chaque année, dans la catégorie dont le forfait",
+    "# est le plus proche de son revenu annualisé — convention nommée dans",
+    "# la fiche `marins` —, et cotise comme il liquide sur ce forfait. Une",
+    "# année sans grille prend la grille lue la plus proche, ramenée par le",
+    "# salaire moyen (estimee).",
+    "#",
+    "# Écrit par scripts/verifier_donnees.py --appliquer depuis",
+    "# data/brut/jorf_salaires_forfaitaires_marins.json.",
+)
 
 
 #: Part de la cotisation d'assurances sociales d'avant 1967 que le modèle
@@ -11498,32 +11555,49 @@ CERTIFICATIONS = (
         cles=("regime", "annee", "categorie"),
         colonne="montant_annuel",
         source=source_salaires_forfaitaires_marins,
-        origine="DILA, base JORF, arrêtés annuels portant majoration des "
-                "salaires forfaitaires des marins",
+        origine="DILA, base JORF, décrets et arrêtés portant majoration des "
+                "salaires forfaitaires des marins ; ceux de 1948 à 2007, du "
+                "Journal officiel imprimé puis électronique, par leurs "
+                "transcriptions",
         decimales=2,
         tolerance=0.005,
         unite=" €",
-        entete=(
-            "# Salaires forfaitaires des marins, par catégorie et par année",
-            "# source_id: jorf_salaires_forfaitaires_marins",
-            "# unite: euros courants par an",
-            "#",
-            "# Cotisations et pensions des marins ne sont pas assises sur le salaire",
-            "# réel mais sur un SALAIRE FORFAITAIRE fixé par catégorie de fonction à",
-            "# bord — vingt catégories, de l'apprenti à la vingtième — dont le",
-            "# montant est fixé par arrêté (décret n° 2020-649, réécrivant le décret",
-            "# n° 48-1709). Chaque arrêté est lu dans l'index JORF du dépôt, et la",
-            "# grille retenue pour une année est celle en vigueur au 1er juillet.",
-            "#",
-            "# Une carrière saisie porte un revenu, pas une fonction à bord : le",
-            "# moteur range le marin, chaque année, dans la catégorie dont le forfait",
-            "# est le plus proche de son revenu annualisé — convention nommée dans",
-            "# la fiche `marins` —, et cotise comme il liquide sur ce forfait. Avant",
-            "# 2008, la grille de 2008 est ramenée par le salaire moyen (estimee).",
-            "#",
-            "# Écrit par scripts/verifier_donnees.py --appliquer depuis",
-            "# data/brut/jorf_salaires_forfaitaires_marins.json.",
-        ),
+        entete=ENTETE_SALAIRES_FORFAITAIRES,
+    ),
+    # Les montants des marins dont la chaîne des textes laisse un doute, sur le
+    # même fichier : un texte non lu qui peut avoir changé la grille avant le
+    # 1er juillet (`haute`), un montant même incertain (`moyenne`). Le
+    # récupérateur dit lesquels et pourquoi (`NIVEAUX`).
+    Certification(
+        nom="salaires_forfaitaires_marins_haute",
+        chemin=REFERENCE / "regimes" / "salaires_forfaitaires.csv",
+        cles=("regime", "annee", "categorie"),
+        colonne="montant_annuel",
+        source=source_salaires_forfaitaires_marins_haute,
+        origine="DILA, Journal officiel imprimé, décrets et arrêtés portant "
+                "majoration des salaires forfaitaires des marins, par leurs "
+                "transcriptions ; un texte suivant, non lu, peut avoir changé "
+                "la grille avant le 1er juillet",
+        decimales=2,
+        tolerance=0.005,
+        unite=" €",
+        niveau="haute",
+        entete=ENTETE_SALAIRES_FORFAITAIRES,
+    ),
+    Certification(
+        nom="salaires_forfaitaires_marins_moyenne",
+        chemin=REFERENCE / "regimes" / "salaires_forfaitaires.csv",
+        cles=("regime", "annee", "categorie"),
+        colonne="montant_annuel",
+        source=source_salaires_forfaitaires_marins_moyenne,
+        origine="DILA, Journal officiel imprimé, décret n° 48-1709 et "
+                "arrêté du 23 décembre 1982, par leurs transcriptions ; le "
+                "montant même reste en doute",
+        decimales=2,
+        tolerance=0.005,
+        unite=" €",
+        niveau="moyenne",
+        entete=ENTETE_SALAIRES_FORFAITAIRES,
     ),
     # La lecture du Journal officiel PASSE EN PREMIER : les deux sources qui
     # suivent ne touchent qu'aux lignes qu'elle ne couvre pas, l'une parce

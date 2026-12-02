@@ -1,10 +1,12 @@
 schema_version: 1
 id: marins_salaire_de_reference
 intitule: >-
-  Salaire de référence des marins : forfait de la catégorie des trois dernières années,
-  ou catégorie moyenne des trente-six derniers mois, ou de fonctions supérieures tenues
-  cinq ans, compté pour moitié au-delà de huit fois le traitement de l'indice 100 ;
-  services décomptés au semestre.
+  Salaire de référence des marins : de 1941 à 1947, une pension de base par catégorie et
+  un supplément sur le salaire moyen des dix dernières années ; depuis 1948, le forfait de
+  la dernière catégorie, depuis 1968 de la catégorie des trois dernières années, ou
+  catégorie moyenne des trente-six derniers mois, ou de fonctions supérieures tenues cinq
+  ans, compté pour moitié au-delà de six fois le minimum vital (1948), de huit fois le
+  traitement de l'indice 100 (1968) ; services décomptés au semestre.
 domaine: salaire_de_reference
 regimes: [marins]
 etape: liquider_chaque_regime
@@ -15,7 +17,9 @@ lit:
   les catégories dans lesquelles le marin a été classé, mois par mois, les trente-six
   derniers mois avant la liquidation, et celles de fonctions supérieures qu'il a tenues
   cinq ans au moins (R. 11)
-- les salaires forfaitaires de ces catégories, que fixent les arrêtés annuels
+- >-
+  les salaires forfaitaires de ces catégories, que fixent les décrets puis les arrêtés
+  annuels, et, de 1941 à 1947, les salaires taxés des dix dernières années
 - >-
   le traitement de l'indice 100 de la fonction publique à la date d'effet (R. 11, 3°) :
   celui de l'indice majoré que l'article 7 du décret n° 85-1148 lui fait correspondre,
@@ -30,48 +34,131 @@ ecrit:
 dates_qui_decident:
 - liquidation.date_effet
 versions:
-- id: loi_du_12_avril_1941
+- id: avant_1941
   statut: supposee
   hypothese: >-
-    lu au Journal officiel sur Gallica le 21 novembre 2026. Du 23 septembre 1948 au 31 mars
-    1968, la loi n° 48-1469 du 22 septembre 1948 (JO du 23 septembre 1948, p. 9366-9367),
-    qui remplace les articles 12 à 15 de la loi du 12 avril 1941 : « La pension
-    d'ancienneté, proportionnelle ou exceptionnelle, est calculée en fonction du salaire
-    annuel forfaitaire correspondant, en application de l'article 55 ci-après, à la
-    catégorie dans laquelle l'intéressé s'est trouvé classé en dernier lieu avant la
-    liquidation de la pension » (nouvel article 12) — la catégorie de la dernière année,
-    celle du modèle ; la catégorie immédiatement inférieure à qui a cotisé moins d'un an à
-    la dernière (1°), celle de fonctions supérieures tenues cinq ans (2°), et, au-delà de
-    « six fois le minimum vital calculé comme en matière de pensions civiles et
-    militaires », la portion comptée pour moitié (3°) ; la fraction de semestre de trois
-    mois au moins comptée six mois (nouvel article 13). Du 6 mai 1941 au 22 septembre
-    1948, la loi du 12 avril 1941 (JO du 6 mai 1941) dans sa rédaction d'origine : « La
-    pension d'ancienneté comprend une pension de base et, éventuellement, un supplément »
-    (article 12) — un tarif fixe par catégorie, de 5 000 F à 10 000 F par an, et un
-    supplément sur le salaire moyen des dix dernières années (articles 13 et 14), que le
-    modèle ne sert pas : il liquide, dès 1930, le forfait de la dernière année comme
-    après 1948. Présumé : l'ordonnance du 8 septembre 1945, qui avait déjà modifié ces
-    articles, non lue
-  fiabilite: faible, la règle de 1948 à 1968 étant lue dans la loi n° 48-1469, le tarif de 1941 non servi
+    les pensions qui prennent effet avant le 1er janvier 1941 relèvent de la loi du
+    14 juillet 1908 et de ses suites, que la loi du 12 avril 1941 abroge (article 63), et
+    que la fiche n'a pas lues : elle présume la règle de 1941
+  fiabilite: >-
+    faible, la loi de 1908 n'étant pas lue ; sans effet sur ce que le modèle liquide, aucune
+    carrière que le site saisit (naissance en 1900 au plus tôt) n'atteignant cinquante ans
+    avant 1950
   textes:
-  - {id: LEGIARTI000006757996, article: "loi n° 48-1469 du 22 septembre 1948, article 13, qui porte l'allocation minima des agents du service général à 0,75 % du salaire forfaitaire de leurs fonctions par annuité", en_vigueur: 1948-01-01}
-  - {id: JORFTEXT000000335854, article: "décret n° 68-292 du 21 mars 1968 portant codification des textes législatifs et réglementaires déterminant le régime des pensions de retraite des marins : « création d'un code des pensions de retraite des marins, abroge la loi du 12-04-1941 » (analyse du Journal officiel)", en_vigueur: 1968-03-31, publie_le: 1968-03-31}
+  - {id: JORFTEXT000000512335, article: "loi du 12 avril 1941, article 63, qui abroge les lois antérieures", en_vigueur: 1941-01-01, publie_le: 1941-05-06}
   bornes:
-    liquidation.date_effet: [null, 1968-03-31]
+    liquidation.date_effet: [null, 1941-01-01]
   contenu:
     parametres:
       assiette: forfaitaire
       assiette_grille: marins
-      mois_de_reference: 36
+      mois_de_reference: 120
+      plafond_en_traitements_de_l_indice_100: null
+      part_au_dela_du_plafond: null
+    droit: celui de la version loi_du_12_avril_1941, présumé
+  exemples: aucun trouvé
+  exemples_cherches: aucun exemple d'une pension de marin d'avant 1941 (24 novembre 2026)
+- id: loi_du_12_avril_1941
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000512335, article: "loi du 12 avril 1941 déterminant le régime des pensions de retraite des marins français de commerce, de pêche ou de plaisance et des agents du service général à bord des navires, articles 12 à 15, 55 et 62 (JO de l'État français n° 125 du 6 mai 1941, p. 1911-1917 ; transcription textes/apportes/loi_1941_04_12_pensions_des_marins.md)", en_vigueur: 1941-01-01, publie_le: 1941-05-06, lu_le: 2026-11-22}
+  nee_de: JORFTEXT000000512335
+  bornes:
+    liquidation.date_effet: [1941-01-01, 1948-01-01]
+  contenu:
+    parametres:
+      assiette: forfaitaire
+      assiette_grille: marins
+      mois_de_reference: 120
+      plafond_en_traitements_de_l_indice_100: null
+      part_au_dela_du_plafond: null
+    droit: >-
+      « La pension d'ancienneté comprend une pension de base et, éventuellement, un
+      supplément » (article 12) ; « La pension de base est déterminée selon le tarif
+      ci-après » : 10 000 F par an pour la 1re catégorie (capitaines au long cours, officiers
+      mécaniciens de 1re classe), 8 600 F pour la 2e, 8 000 F pour la 3e, 6 500 F pour la 4e,
+      6 000 F pour la 5e, 5 000 F pour la 6e, « Marins ne figurant pas dans les catégories
+      précédentes » (article 13) ; « La pension est augmentée d'un supplément lorsque le
+      salaire moyen annuel, calculé sur la base des dix dernières années de services de
+      l'intéressé, est supérieur à l'un des minima ci-après » — de 14 400 F (1re) à 6 000 F
+      (6e) —, « Moitié de la partie du salaire moyen comprise entre le minimum et 18.000 fr. ;
+      Deux cinquièmes de la partie comprise entre 18.000 et 30.000 fr. ; Un tiers de la
+      partie dépassant 30.000 fr. » (article 14) ; un supplément minimum par mois de services,
+      de 3 F (6e) à 6 F (1re) à la pêche en 2e zone, de 7 F à 14 F pour les services
+      « ayant donné lieu à versements proportionnels aux salaires réels », et « La pension de
+      base prévue à l'article 13 augmentée du supplément de pension, ne peut dépasser le
+      montant du salaire moyen annuel taxé pendant les dix dernières années précédant la
+      liquidation » (article 15)
+    conditions: >-
+      le salaire taxé est « les gains effectifs des marins » au long cours et aux grandes
+      pêches, au cabotage, à la pêche industrielle et à la navigation côtière pour les
+      marins « engagés à salaires fixes ou assurés d'un minimum de salaires » ; « Dans tous
+      les autres cas, les salaires taxables servant de base au calcul du versement sont les
+      salaires théoriques forfaitaires fixés pour chaque catégorie » — de 17 280 F à 1 800 F
+      par an à la pêche en 2e zone, de 13 680 F à 1 440 F pour les autres services, en huit
+      lignes (article 55, tableau transcrit) —, plancher du salaire taxé partout ; « Pour la
+      détermination du salaire moyen, aucune période de service ne peut être décomptée sur
+      la base d'un salaire annuel inférieur à 6.000 fr. » (article 14). Les montants de 1941
+      sont en francs : l'ordonnance n° 45-2050 du 8 septembre 1945 modifie les articles 12 à
+      15, les lois du 16 octobre 1946 (article 4) et du 3 septembre 1947 (article 3)
+      l'article 55 (loi n° 48-1469, articles 4 et 14) ; aucune n'est lue
+      (`textes_a_relire`)
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    la loi n'écrit aucun exemple ; l'ENIM n'en publie pas pour les pensions d'avant 1968
+    (24 novembre 2026)
+- id: loi_n_48_1469
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000522971, article: "loi n° 48-1469 du 22 septembre 1948 portant réforme du régime des pensions des marins français du commerce et de la pêche, article 4 (nouveaux articles 12 à 14 de la loi du 12 avril 1941), article 14 (nouvel article 55) et article 29 (JO n° 226 du 23 septembre 1948, p. 9366-9369 ; transcription textes/apportes/loi_1948_09_22_pensions_des_marins.md)", en_vigueur: 1948-01-01, publie_le: 1948-09-23, lu_le: 2026-11-22}
+  - {id: LEGIARTI000006757996, article: "même loi, article 13, qui porte l'allocation minima des agents du service général à 0,75 % du salaire forfaitaire de leurs fonctions par annuité", en_vigueur: 1948-01-01}
+  - {id: JORFTEXT000000684723, article: "loi n° 48-1450 du 20 septembre 1948 portant réforme du régime des pensions civiles et militaires, article 65 : « En attendant la fixation du minimum vital prévu à l'article 32 de la loi du 19 octobre 1946 relative au statut général des fonctionnaires, ce minimum sera, pour l'application de la présente loi, représenté par 80 p. 100 du traitement brut afférent à l'indice 100 prévu à l'article 1er du décret du 10 juillet 1948 » (transcription textes/apportes/loi_1948_09_20_pensions_civiles_et_militaires.md)", publie_le: 1948-09-21}
+  - {id: JORFTEXT000000335854, article: "décret n° 68-292 du 21 mars 1968 portant codification : « création d'un code des pensions de retraite des marins, abroge la loi du 12-04-1941 » (analyse du Journal officiel)", en_vigueur: 1968-03-31, publie_le: 1968-03-31}
+  nee_de: JORFTEXT000000522971
+  bornes:
+    liquidation.date_effet: [1948-01-01, 1968-03-31]
+  contenu:
+    parametres:
+      assiette: forfaitaire
+      assiette_grille: marins
+      mois_de_reference: 12
       annees_de_fonctions_superieures: 5
-      plafond_en_traitements_de_l_indice_100: 8
+      plafond_en_traitements_de_l_indice_100: 4.8
       part_au_dela_du_plafond: 0.5
       mois_du_decompte_des_services: 6
     droit: >-
-      de 1948 à 1968, le forfait de la dernière catégorie, abattu de moitié au-delà de six
-      fois le minimum vital, abattement que le modèle n'applique pas avant le 5 novembre
-      1985 ; avant 1948, le tarif de 1941, non servi
+      « La pension d'ancienneté, proportionnelle ou exceptionnelle, est calculée en fonction
+      du salaire annuel forfaitaire correspondant, en application de l'article 55 ci-après,
+      à la catégorie dans laquelle l'intéressé s'est trouvé classé en dernier lieu avant la
+      liquidation de la pension. Toutefois : 1° Si l'intéressé a cotisé moins d'un an au
+      taux de cette catégorie, la pension est calculée sur la base du salaire de la catégorie
+      immédiatement inférieure ; 2° Si, au cours de sa carrière, l'intéressé a occupé pendant
+      cinq ans au moins des fonctions supérieures à celles de sa dernière activité et s'il
+      apporte la preuve que cette situation est due à des circonstances indépendantes de sa
+      volonté et sauf le cas où elle aurait été due à une mesure disciplinaire, la pension
+      est calculée sur la base du salaire de la catégorie correspondant auxdites fonctions ;
+      3° Lorsque le salaire ainsi défini excède six fois le minimum vital calculé comme en
+      matière de pensions civiles et militaires, la portion dépassant cette limite n'est
+      comptée que pour moitié » (nouvel article 12) ; « Dans le décompte final des services
+      entrant en compte pour la pension, la fraction de semestre égale ou supérieure à trois
+      mois est comptée pour six mois ; la fraction de semestre inférieure à trois mois est
+      négligée » (nouvel article 13)
+    conditions: >-
+      `mois_de_reference` 12 : la dernière catégorie, tenue un an au moins (1°) ;
+      `plafond_en_traitements_de_l_indice_100` 4,8 : six fois le minimum vital, que l'article
+      65 de la loi n° 48-1450 fait de 80 % du traitement brut de l'indice 100, soit 4,8
+      traitements de l'indice 100 — définition à relire jusqu'en 1968 (`sources`). Les
+      cotisations sont assises, depuis l'article 14 de la loi, sur « un salaire forfaitaire
+      déterminé, par décret », par catégorie (nouvel article 55), au 1er juillet 1948 pour
+      l'armement à la pêche, au 1er octobre 1948 pour l'armement au commerce (article 29) ;
+      du 1er janvier au 1er juillet 1948, « le salaire minimum taxable […] est fixé à 120 p.
+      100 du salaire prévu à l'article 3 de la loi du 3 septembre 1947 ». La date d'effet de
+      la loi est celle de l'article 29, le 1er janvier 1948, et non celle de sa publication,
+      le 23 septembre 1948
   exemples: aucun trouvé
+  exemples_cherches: >-
+    la loi n'écrit aucun exemple ; l'ENIM n'en publie pas pour les pensions d'avant 1968
+    (24 novembre 2026)
 - id: code_de_1968
   statut: lue
   textes:
@@ -128,7 +215,9 @@ versions:
       correspondant à ces fonctions », les marins « classés par catégorie », et révisé quand
       les salaires montent de plus de 5 % (L. 42) ; « Le montant des pensions d'ancienneté,
       proportionnelles ou spéciales est fixé par voie réglementaire sur la base du salaire
-      forfaitaire défini à l'article L. 42 » (L. 14)
+      forfaitaire défini à l'article L. 42 » (L. 14). La catégorie des trois dernières années
+      (1968) remplace la dernière catégorie tenue un an (1948), et le plafond de huit fois le
+      traitement de l'indice 100, celui de six fois le minimum vital
   exemples: aucun trouvé
 - id: contrats_simultanes
   statut: lue
@@ -187,36 +276,70 @@ versions:
       2026, quand la vingtième catégorie est à 76 867,05 €
   exemples: [enim_bonification_deux_enfants]
 approximations:
-- version: [loi_du_12_avril_1941, code_de_1968, contrats_simultanes]
-  textes: R. 11, 1° et 2°
+- version: [avant_1941, loi_du_12_avril_1941]
+  textes: >-
+    loi du 12 avril 1941, article 12 (pension de base et supplément), article 13 (tarif),
+    article 14 (salaire moyen des dix dernières années), article 15 (supplément minimum et
+    plafond) et article 55 (salaire taxé)
+  ecart: >-
+    avant le 1er janvier 1948, la pension d'ancienneté n'est pas une suite d'annuités : un
+    tarif fixe par catégorie, de 5 000 F à 10 000 F par an, et un supplément sur le salaire
+    moyen taxé des dix dernières années (moitié jusqu'à 18 000 F, deux cinquièmes jusqu'à
+    30 000 F, un tiers au-delà), le tout borné à ce salaire moyen, lus au JO du 6 mai 1941 ;
+    le salaire taxé est le gain effectif au long cours, aux grandes pêches et pour les
+    équipages à salaire fixe, le forfait de la catégorie ailleurs. Le modèle sert à la place
+    la formule de 1948, 2 % du forfait de la dernière catégorie par annuité, sans plafond
+    d'annuités, et cotise partout sur le forfait de la grille
+  effet: >-
+    nul sur ce que le modèle liquide : aucune carrière que le site saisit (naissance en 1900
+    au plus tôt, moteur/js/saisie.js) n'atteint cinquante ans, l'âge d'ouverture, avant
+    1950. Sur les cotisations de 1930 à 1947, que les comptes notionnels reçoivent, non
+    mesuré : le gain effectif du marin au long cours n'est pas saisi autrement que par le
+    revenu, que le modèle range dans la catégorie la plus proche
+- version: [loi_n_48_1469, code_de_1968, contrats_simultanes]
+  textes: >-
+    R. 11, 1° et 2° ; loi n° 48-1469, article 4 : nouvel article 12, 1° et 2°, et nouvel
+    article 13 de la loi du 12 avril 1941
   ecart: >-
     le modèle liquide le forfait de la catégorie de la DERNIÈRE année, rangée par le revenu
     annualisé (la catégorie dont le forfait en est le plus proche), proratisé sur ses mois,
-    et non la catégorie des trois dernières années ou leur catégorie moyenne de trente-six
-    mois (1°), ni celle de fonctions supérieures tenues cinq ans au moins (2°) : une
-    carrière saisie porte un revenu, pas une fonction à bord
+    et non, depuis 1968, la catégorie des trois dernières années ou leur catégorie moyenne
+    de trente-six mois (R. 11, 1°), ni celle de fonctions supérieures tenues cinq ans au
+    moins (R. 11, 2°) ; de 1948 à 1968, la dernière catégorie est celle de la loi, mais ni
+    la catégorie immédiatement inférieure de qui a cotisé moins d'un an à la dernière
+    (nouvel article 12, 1°), ni celle de fonctions supérieures tenues cinq ans (2°) ne sont
+    servies : une carrière saisie porte un revenu, pas une fonction à bord
   effet: >-
-    nul pour le marin resté dans la même catégorie ses trois dernières années, sans
-    fonctions supérieures tenues cinq ans ; le salaire d'une catégorie entière pour celui
-    qui finit sa carrière plus bas qu'il ne l'a tenue ; non mesuré
-- version: [loi_du_12_avril_1941, code_de_1968]
-  textes: R. 11, 3° ; décret n° 85-1148, article 7, depuis le 5 novembre 1985
+    nul pour le marin resté dans la même catégorie ses trois dernières années (sa dernière
+    année de 1948 à 1968), sans fonctions supérieures tenues cinq ans ; le salaire d'une
+    catégorie entière pour celui qui finit sa carrière plus bas qu'il ne l'a tenue ; non
+    mesuré
+- version: [loi_n_48_1469, code_de_1968]
+  textes: >-
+    R. 11, 3° ; décret n° 85-1148, article 7, depuis le 5 novembre 1985 ; loi n° 48-1469,
+    nouvel article 12, 3° ; loi n° 48-1450, article 65
   ecart: >-
     avant le 5 novembre 1985, le traitement de l'indice 100 n'est pas lu : les décrets de
     rémunération qui le fixaient (n° 68-566 du 21 juin 1968, n° 70-393 du 12 mai 1970,
     n° 74-652 du 19 juillet 1974 et leurs modifications) ne sont, dans les index JORF et
     LEGI du dépôt, qu'en analyses, et Légifrance refuse l'outil de la session. Le modèle
-    n'abat pas les pensions qui prennent effet avant ; avant le 31 mars 1968, l'abattement
-    n'est que présumé (loi du 12 avril 1941)
+    n'abat pas les pensions qui prennent effet avant ; du 1er janvier 1948 au 30 mars 1968,
+    l'abattement est celui de la loi n° 48-1469, au-delà de six fois le minimum vital,
+    « représenté par 80 p. 100 du traitement brut afférent à l'indice 100 » (loi n° 48-1450,
+    article 65), 4,8 traitements de l'indice 100, que la période porte et que le modèle
+    n'applique pas davantage, faute de la même série ; avant 1948, aucun abattement
   effet: >-
-    nul tant que ce traitement valait au moins celui de l'indice majoré 103 : de 1968 à 1984,
-    la vingtième catégorie de la grille du modèle, celle de 2008 ramenée par le salaire
-    moyen, ne passe huit fois le traitement de l'indice 100 que s'il était celui d'un indice
-    majoré inférieur à 76,5 en 1968, à 102,8 en 1980, le plus haut de ces seuils, au point
-    de leur année ; il valait celui de l'indice majoré 150 au
-    5 novembre 1985, et le barème du décret n° 82-1105 que le dépôt tient
-    (`grilles/bareme/indices.csv`) donne l'indice majoré 150 à l'indice brut 100 en 1983 et
-    1984 — une lecture du barème, pas de l'article qui fixait le traitement de l'indice 100
+    nul tant que ce traitement valait au moins celui de l'indice majoré 132 : de 1968 à 1984,
+    la vingtième catégorie de la grille du modèle, lue chaque année, ne passe huit fois le
+    traitement de l'indice 100 que s'il était celui d'un indice majoré inférieur à 93,2 en
+    1968, à 131,3 en 1978, le plus haut de ces seuils, au point de leur année ; il valait celui de l'indice majoré 150 au 5 novembre 1985, et le barème du
+    décret n° 82-1105 que le dépôt tient (`grilles/bareme/indices.csv`) donne l'indice
+    majoré 150 à l'indice brut 100 en 1983 et 1984 — une lecture du barème, pas de
+    l'article qui fixait le traitement de l'indice 100. De 1968 à 1982, non démontré :
+    si l'indice brut 100 valait alors un indice majoré plus bas que le seuil de l'année,
+    l'abattement mordait sur la vingtième catégorie, et le modèle, qui ne l'applique pas,
+    en surestime la pension. De 1948 à 1968, non mesuré : la grille est lue, mais pas la
+    série du traitement de l'indice 100
 - version: [code_de_1968, contrats_simultanes]
   textes: décret n° 85-1148, articles 3 et 5 ; R. 11, 3°
   ecart: >-
@@ -230,14 +353,12 @@ approximations:
     12 287,2672 €, quand le barème B du décret n° 2023-519 (JORFARTI000047749261) écrit
     12 287,27 € ; le plafond de 2026 vaut 98 298,14 € au lieu de 98 298,16 €
   effet: >-
-    nul de 2008 à 2026, prouvé sur les grilles publiées, que le dépôt lit : aucun forfait
-    n'approche le plafond, la vingtième catégorie restant sous 79 % de lui ; de 1985 à 2007,
-    les arrêtés ne sont pas lus (approximation des arrêtés annuels, ci-dessous) : sur la
-    grille que le modèle estime, la vingtième catégorie atteint au plus 75,1 % du plafond (2005),
-    et il faudrait que la grille réelle fût plus haute d'un tiers pour qu'il morde — très
-    probable, non démontré ; le plafond du modèle est plus bas que celui du droit après un
-    relèvement du point en cours d'année. En projection, sous le point gardé et la grille
-    portée par le salaire moyen, la vingtième catégorie le passe en 2037
+    nul de 1985 à 2026, prouvé sur les grilles lues : aucun forfait n'approche le plafond,
+    la vingtième catégorie restant sous 79 % de lui de 2005 à 2026, et atteignant au plus
+    83,6 % du plafond (1988) de 1985 à 2004, sur une grille de fiabilité haute cette
+    année-là ; le plafond du modèle est plus bas que celui du droit après un relèvement
+    du point en cours d'année. En projection, sous le point gardé et la grille portée par
+    le salaire moyen, la vingtième catégorie le passe en 2037
 - version: [code_de_1968]
   textes: décret n° 85-1148, article 3, rédactions du 21 décembre 1993 et du 19 juillet 1994 ; R. 11, 3°
   ecart: >-
@@ -263,8 +384,8 @@ approximations:
     de la valeur que le droit retiendra. Au-delà du plafond, la portion n'étant comptée que
     pour moitié, le salaire de référence d'un marin qui le passe s'en déplace de 44,33 € par
     an au plus. Aucune pension que le modèle calcule n'en change : la vingtième catégorie de
-    sa grille reste sous l'un et l'autre plafond (approximation des articles 3 et 5,
-    ci-dessus). Du 1er août au 30 novembre 1994, le plafond du modèle est sous les deux
+    la grille lue de 1994 reste sous l'un et l'autre plafond (approximation des articles 3
+    et 5, ci-dessus). Du 1er août au 30 novembre 1994, le plafond du modèle est sous les deux
     lectures, l'écart tenant alors au point du 1er janvier (même approximation)
 - version: [code_de_1968, contrats_simultanes]
   textes: décret n° 85-1148, article 7 ; décret n° 82-1105, barème A
@@ -282,125 +403,88 @@ approximations:
     1985 et de 8 × 2 × 40,2892 = 644,63 € en 1986, de décembre 1985 à février 1986, et de
     8 × 5 × 51,2015 = 2 048,06 € en mai et juin 2001, au point du modèle ; aucune catégorie
     n'en approche
-- version: [loi_du_12_avril_1941, code_de_1968, contrats_simultanes]
-  textes: R. 12
+- version: [loi_n_48_1469, code_de_1968, contrats_simultanes]
+  textes: "R. 12 ; loi n° 48-1469, article 4 : nouvel article 13 de la loi du 12 avril 1941"
   ecart: >-
     le modèle compte les services au trimestre ; le décompte final les arrondit au
-    semestre, la fraction de trois mois ou plus comptant pour six mois, l'autre négligée
+    semestre, la fraction de trois mois ou plus comptant pour six mois, l'autre négligée,
+    depuis le 1er janvier 1948 (nouvel article 13, puis R. 12)
   effet: un trimestre de moins que le droit au plus, quand la fraction de semestre fait trois à cinq mois ; non mesuré
-- version: [loi_du_12_avril_1941]
-  textes: loi du 12 avril 1941, articles 12 à 14, rédaction d'origine ; loi n° 48-1469 du 22 septembre 1948, article 12, 1° et 3°
-  ecart: >-
-    avant le 23 septembre 1948, la pension est un tarif fixe par catégorie et un supplément
-    sur le salaire moyen des dix dernières années (moitié jusqu'à 18 000 F, deux
-    cinquièmes jusqu'à 30 000 F, un tiers au-delà), lus au JO du 6 mai 1941 : le modèle sert
-    le forfait de la dernière catégorie, comme après 1948. De 1948 à 1968, la catégorie
-    inférieure de qui a cotisé moins d'un an à la dernière n'est pas servie, et aucun
-    abattement n'est appliqué, quand le droit compte pour moitié la portion au-delà de six
-    fois le minimum vital des pensions civiles et militaires, que le dépôt ne porte pas. Les servir demande la série du minimum vital de 1948 à 1968 et la catégorie
-    suivie au mois
-  effet: >-
-    non mesuré : le tarif de 1941 et la série du minimum vital ne sont pas au dépôt ; les
-    pensions de marins liquidées avant 1968 sont peu nombreuses dans les carrières que le
-    site simule
 - version: [contrats_simultanes]
   textes: R. 31
   ecart: >-
     la catégorie moyenne des contrats à temps partiel simultanés n'est pas portée : le
     modèle ne connaît pas de catégorie
   effet: non mesuré
-- version: [loi_du_12_avril_1941, code_de_1968, contrats_simultanes]
-  textes: les arrêtés annuels de majoration des salaires forfaitaires
+- version: [avant_1941, loi_du_12_avril_1941, loi_n_48_1469, code_de_1968, contrats_simultanes]
+  textes: les décrets, puis les arrêtés annuels de majoration des salaires forfaitaires
   ecart: >-
-    avant 2008, les montants des arrêtés ne sont pas lus (décrets de 1956 à 1961, arrêtés
-    de 1991 à 2006 : visas et titres seuls dans l'index) : la grille de 2008 est ramenée
-    par le salaire moyen, de fiabilité estimée. Ce que l'index en garde : l'arrêté du
-    29 décembre 1994 modifie les forfaits « pour compter du 1er janvier 1995, conformément
-    au tableau ci-joint » (article 1er, JORFARTI000001974748), tableau qu'il ne porte pas, et
-    l'arrêté du 31 janvier 1995 en corrige un montant, « Pour le salaire forfaitaire par
-    mois de la 13e catégorie, au lieu de: << 14 773,03 >>, lire: << 14 733,03 >>. »
-    (JORFARTI000002373607), soit 14 733,03 × 12 = 176 796,36 F par an, sans en écrire
-    l'unité — le franc des textes réglementaires, qu'un paragraphe d'explication, que
-    l'index JORF donne à la suite des signatures du décret n° 2001-1203 et hors de ses
-    articles (JORFTEXT000000580421), dit lire « à compter du 1er janvier 2002 comme des
-    références à l'euro, en appliquant le taux de conversion de 6,55957 F pour un euro,
-    avec arrondissement à la deuxième décimale », « En application des règlements
-    communautaires », dont le n° 2866/98 « concernant les taux de conversion entre l'euro
-    et les monnaies des États membres adoptant l'euro » ; cette grille ne vaut que du
-    1er janvier au 30 juin 1995 : l'arrêté du 30 juin 1995 « portant majoration des
-    salaires forfaitaires » les modifie « pour compter du 1er juillet 1995, conformément au
-    tableau ci-joint » (article 1er, JORFARTI000001014013), et l'arrêté du 30 décembre 1995
-    « pour compter du 1er janvier 1996 » (article 1er, JORFARTI000001593286) ; l'arrêté du
-    2 janvier 2006 modifie les forfaits « pour compter
-    du 1er janvier 2006 » (article 1, JORFARTI000001105232), et son rectificatif écrit, dans la « 2e sous-colonne » du tableau, « en ce qui concerne la
-    10e catégorie, au lieu de : « 25 243,53 », lire : « 25 243,83 » » (JORFARTI000001490715),
-    sans nommer la sous-colonne : un forfait annuel par sa grandeur, une déduction — la
-    10e catégorie vaut « 25 980,90 » « Par an » et « 72,17 » « Par jour » au 1er janvier 2008
-    (arrêté du 31 décembre 2007, JORFARTI000017964781). Ce qu'il ne dit pas : la vingtième
-    catégorie d'aucune année d'avant 2008, l'écart des autres années, la structure de la
-    grille d'avant 2008 — le nombre de ses catégories, leurs rapports —, ni la grille du
-    1er juillet au 31 décembre 1995, que l'arrêté du 30 juin 1995 renvoie au Journal
-    officiel imprimé (« Vous pouvez consulter le tableau dans le JO no 0164 du 16/07/95 Page
-    10596 », JORFARTI000001014119) : son titre dit une majoration, et rien de ce que l'index
-    en porte — le texte (JORFTEXT000000188385), ses articles 1er et 2, son visa et le titre
-    de son tableau (JORFARTI000001014013, JORFARTI000001594620, JORFARTI000001977662,
-    JORFARTI000001014119) — n'en donne un montant ni un taux ; l'article L. 42 qu'il vise
-    (LEGIARTI000006791949) n'en fixe pas non plus : « En cas de modification générale des
-    salaires dépassant 5 % par rapport aux taux antérieurs, il est procédé à la révision du
-    salaire forfaitaire », sans dire de combien, ni interdire une révision plus petite
+    le modèle n'a qu'une grille par année, celle en vigueur au 1er juillet, quand les
+    textes la changent à des dates qui varient avant 1993, au 1er janvier de 1993 à 2008,
+    au 1er avril depuis 2009, et certaines années deux ou trois fois (1968, 1973, 1989,
+    1990, 1992, 1995, 2008, et sans doute 1975, 1988 et 1991, qu'un arrêté d'automne, non
+    lu, majore aussi) : le forfait de l'année fait l'assiette des cotisations du marin et
+    le salaire de référence de la pension qui prend effet cette année-là, au montant du
+    1er juillet. La grille est lue
+    au Journal officiel, en euros au centime : de 1948 à 2004, les décrets (1948 à 1971)
+    et les arrêtés (1973 à 2004) sur les fac-similés du Journal officiel imprimé, lus le
+    29 novembre 2026 et transcrits (`textes/apportes/*_salaires_forfaitaires_marins.md`) ;
+    de 2005 à 2007, au Journal officiel électronique, transcrits ; depuis 2008, dans
+    l'index. Le franc du 1er janvier 1960 vaut cent anciens francs, et l'euro 6,55957
+    francs, taux qu'un paragraphe d'explication, que l'index JORF donne à la suite des
+    signatures du décret n° 2001-1203 et hors de ses articles (JORFTEXT000000580421), dit
+    appliquer « avec arrondissement à la deuxième décimale ». Une année n'a pas de
+    grille lue, son texte n'étant pas au dépôt — 1951 (décret n° 51-326) — : le
+    modèle y ramène la grille lue la plus proche par le salaire
+    moyen, de fiabilité estimée, comme avant 1948, où la grille de 1941, en huit lignes
+    de francs, est lue (loi du 12 avril 1941, article 55) mais ne se raccorde pas aux
+    vingt catégories. Sont de fiabilité moyenne la grille de 1948, qui ne vaut au
+    1er juillet que pour la pêche, le commerce l'attendant au 1er octobre (décret
+    n° 48-1709, article 4) ; la 9e catégorie de 1983, imprimée 83 230,86 F par an pour
+    6 936,66 F par mois. Sont de fiabilité haute les grilles de 1949 et 1950, que le
+    décret n° 51-326, non lu, a pu changer avant le 1er juillet
   effet: >-
-    mesuré sur les deux seuls montants que l'index garde, la grille estimée est trop basse :
-    la 13e catégorie du 1er janvier 1995, « 14 733,03 » F par mois (arrêté du 31 janvier
-    1995, JORFARTI000002373607), 26 952,43 € par an, quand le modèle prend 23 530,15 € — le
-    réel 14,5 % plus haut, du 1er janvier au 30 juin 1995 ; la 10e catégorie de 2006,
-    « 25 243,83 » € (rectificatif du 21 janvier 2006, JORFARTI000001490715), quand le modèle prend 24 709,23 € — 2,2 % plus
-    haut ; ailleurs non mesuré, et la convention du forfait le plus proche du revenu en
-    amortit l'effet sur la pension tant que le revenu du marin tombe dans la grille, à une
-    catégorie près. L'effet possible sur les carrières d'avant 2008 : le forfait de chaque
-    année d'avant 2008 fait l'assiette des cotisations du marin — ce que son compte reçoit
-    aux scénarios en comptes notionnels — et le salaire de référence d'une pension qui prend
-    effet avant 2008. Au-delà de la vingtième catégorie, l'écart ne s'amortit plus : le
-    modèle prend 42 547,27 € en 1995 ; la vingtième réelle du 1er janvier 1995, si elle suit
-    l'écart de la treizième et la structure de 2008 (la vingtième y vaut 1,8082 fois la
-    treizième, comme en 2026), vaudrait 48 735,45 € — un salaire de référence et une pension
-    plus bas que le droit de 12,7 % au plus pour le marin des plus hautes catégories dont la
-    pension prend effet du 1er janvier au 30 juin 1995, de 2,1 % en 2006 si l'écart de la
-    dixième vaut pour lui. Du 1er juillet au 31 décembre 1995, la grille est celle de
-    l'arrêté du 30 juin 1995, majorée selon son titre, quand le modèle n'en a qu'une pour
-    l'année : l'écart du salaire de référence, de la pension et des cotisations y est plus
-    grand, d'un montant inconnu, l'arrêté ne donnant pas de quoi le refaire. Sur le plafond
-    de R. 11, 3°, la vingtième réelle du 1er janvier 1995 ainsi estimée serait à 80,5 % de
-    celui du 1er janvier 1995 (8 × 158 × 314,22 F = 397 174,08 F, 60 548,80 €) ; au second
-    semestre, elle ne passerait celui du droit — 61 275,26 € jusqu'au 31 octobre (8 × 158 ×
-    317,99 F = 401 939,36 F : « 31 799 F à compter du 1er mars 1995 », article 3 du décret
-    n° 85-1148, LEGIARTI000006454441 ; l'indice majoré 158, article 7,
-    LEGIARTI000006454542), plus haut au 1er novembre — que si la majoration du 1er juillet
-    1995 la relevait de plus de 25,7 % ; la grille du modèle relevée tout entière de l'écart
-    du 1er janvier 1995, le plus grand des deux mesurés, et non le plus grand possible,
-    laisserait la vingtième sous 86,1 % du plafond de 1985 à 2007 (2005), et l'abattement ne
-    mordrait toujours pas ; les seuils d'avant 1985 de l'approximation de R. 11, 3°
-    monteraient de 76,5 et 102,8 à 87,6 et 117,7. Chaque montant se calcule sans arrondi en
-    chemin, sur les salaires moyens du modèle non arrondis : arrondis au centime, ou les
-    facteurs à six décimales, ils déplacent le dernier centime (24 709,22 ou 24 709,24 € pour
-    24 709,23 € ; 48 735,44 € pour 48 735,45 €)
+    mesuré là où la grille en vigueur et celle du 1er juillet sont l'une et l'autre lues.
+    Depuis 2010, la grille prend effet au 1er avril : de janvier à mars, le forfait du
+    modèle passe celui en vigueur de la majoration de l'année, 5,6 % au plus (2023), sur
+    la pension qui prend effet ces mois-là et sur les cotisations de ces mois. En 1995, le
+    seul montant que l'index garde d'une grille de premier semestre : la 13e catégorie du
+    1er janvier 1995, « 14 733,03 » F par mois (arrêté du 31 janvier 1995,
+    JORFARTI000002373607), 176 796,36 F par an, soit 26 952,43 €, quand le modèle prend
+    27 087,19 € — 177 680,32 F, la grille de l'arrêté du 30 juin 1995, qui modifie les
+    forfaits « pour compter du 1er juillet 1995, conformément au tableau ci-joint »
+    (article 1er, JORFARTI000001014013), tableau que l'index renvoie au Journal officiel
+    imprimé (« Vous pouvez consulter le tableau dans le JO no 0164 du 16/07/95 Page
+    10596 », JORFARTI000001014119), où le dépôt le lit, et que l'arrêté du 30 décembre 1995
+    remplace « pour compter du 1er janvier 1996 » (article 1er, JORFARTI000001593286) — :
+    0,5 % plus haut, pour le marin de la 13e catégorie dont la pension prend effet du
+    1er janvier au 30 juin 1995. Ailleurs avant 2010, non mesuré : plusieurs tableaux de
+    milieu d'année ne sont pas transcrits ; la convention du forfait le plus proche du
+    revenu amortit l'écart sur la pension tant que le revenu du marin tombe dans la
+    grille, à une catégorie près. L'année sans grille lue, et celles d'avant 1948,
+    non mesurées
 effet: >-
   Le modèle prend la catégorie de la DERNIÈRE année, rangée par le revenu, et compte
   les services au trimestre ; la caisse prend la catégorie moyenne de trente-six
   mois et arrondit au semestre (R. 12 : quatorze ans huit mois et vingt-sept jours
-  font quatorze ans et demi). La grille lue, depuis 2008, est exacte : les vingt montants de
+  font quatorze ans et demi). La grille est lue de 1948 à 2026 : les vingt montants de
   2026 publiés par l'ENIM sont ceux du dépôt, au centime, comme les trois montants de
-  2024 que cite son exemple ; celle d'avant 2008, estimée, est sous les deux montants réels
-  que l'index garde (approximation des arrêtés annuels). L'abattement de R. 11, 3°,
+  2024 que cite son exemple ; ceux de 1948 à 2007 sont ceux des décrets et arrêtés
+  transcrits du Journal officiel ; 1951, sans texte lu, prend la grille lue la
+  plus proche, ramenée par le salaire moyen, et chaque année a la grille du 1er juillet
+  (approximation des arrêtés annuels). L'abattement de R. 11, 3°,
   au-delà de huit fois le traitement de l'indice 100, est appliqué depuis le 3 novembre 2026 : ce traitement est
   celui de l'indice brut 100, l'indice majoré 208 depuis 2024 (article 7 du décret
   n° 85-1148), et non de l'indice majoré 100 ; le plafond, 98 298,14 € en 2026, aucune
-  catégorie ne l'a atteint de 2008 à 2026, sur les grilles publiées ; de 1985 à 2007, rien
-  de ce que le modèle calcule n'est abattu, mais sur une grille qu'il estime, et que les
-  montants de 1995 et de 2006 montrent trop basse ; en projection, la vingtième catégorie
-  le passe en 2037.
+  catégorie ne l'a atteint de 1985 à 2026, sur les grilles lues ; en projection, la
+  vingtième catégorie le passe en 2037. Depuis le 24 novembre 2026, la règle d'avant 1968 est lue : de 1948 à
+  1968, la dernière catégorie tenue un an, abattue au-delà de 4,8 traitements de l'indice
+  100 (non appliqué, faute de la série) ; de 1941 à 1947, une pension de base et un
+  supplément, que le modèle ne sert pas, sans effet sur les carrières que le site saisit,
+  qui n'atteignent pas cinquante ans avant 1950.
 sources:
-  lu_le: 2026-11-12
-  prochaine_relecture: 2027-11-03
+  lu_le: 2026-11-29
+  prochaine_relecture: 2027-11-29
   a_relire:
   - >-
     Un parcours ne porte pas de catégorie : la moyenne des trente-six mois et la
@@ -412,13 +496,25 @@ sources:
     les index du dépôt ne portent qu'en analyses. Tant qu'ils ne sont pas lus, le modèle
     n'abat pas les pensions d'avant cette date.
   - >-
-    La grille des salaires forfaitaires d'avant 2008 : les tableaux des arrêtés annuels, au
-    Journal officiel imprimé (fac-similés de Légifrance), que l'index ne porte pas — la
-    vingtième catégorie de quelques années (1986, 1995, 2000, 2005) suffirait à prouver que
-    le plafond de R. 11, 3° n'a pas été atteint, la grille entière à corriger l'estimation,
-    que les montants réels de 1995 et de 2006 montrent trop basse ; celui de l'arrêté du
-    30 juin 1995 (JO n° 164 du 16 juillet 1995, page 10596) dirait de combien le second
-    semestre 1995 s'écarte. Au propriétaire de dire s'il faut les chercher.
+    Les textes des salaires forfaitaires que le dépôt n'a pas lus : ceux des grilles du
+    1er juillet de 1951 (décret n° 51-326 du 14 mars 1951, qui modifie le n° 48-1709 et a
+    pu changer aussi celles de 1949 et 1950), que le modèle estime ; le
+    rectificatif du 18 janvier 1983 (9e catégorie, au Journal officiel complémentaire
+    n° 14 de ce jour) ; les tableaux
+    de milieu d'année des textes lus que le dépôt n'a pas transcrits (1er octobre 1968,
+    1er octobre 1973, 1er octobre 1989, 1er janvier et 1er septembre 1990, 1er janvier
+    1992) et l'arrêté du 29 décembre 1994 (1er janvier 1995), qui mesureraient la
+    convention du 1er juillet. Le sixième lot du dossier de préparation des marins
+    (fac-similes-a-telecharger.md) les liste, sauf le décret n° 51-326, dont le jour de
+    parution n'a pas de texte indexé, et les tableaux de milieu d'année, déjà dans les
+    fac-similés lus.
+  - >-
+    La règle d'avant 1948 telle que l'ont modifiée l'ordonnance n° 45-2050 du 8 septembre
+    1945 (articles 4 et 12 à 15 de la loi de 1941), la loi n° 46-2240 du 16 octobre 1946
+    (article 4 : l'article 55) et la loi n° 47-1683 du 3 septembre 1947 (article 3 :
+    l'article 55), et la définition du minimum vital de 1948 à 1968 — l'article 65 de la loi
+    n° 48-1450 le pose « en attendant la fixation du minimum vital prévu à l'article 32 de
+    la loi du 19 octobre 1946 » : un texte a pu le fixer autrement avant le code de 1968.
   lectures:
   - type: legifrance
     reference: >-
@@ -518,6 +614,26 @@ sources:
       l'incrément du 3 novembre 2026, l'arrêté du 2 août 1995 portant classement des
       officiers des navires transportant des passagers (JORFTEXT000000554960), sans montant
     date: 2026-11-03
+  - type: jorf
+    reference: >-
+      fac-similés du Journal officiel servis par Légifrance (DILA) : loi du 12 avril 1941,
+      articles 12 à 16, 54 à 56, 62 et 63 (JO de l'État français n° 125 du 6 mai 1941) ; loi
+      n° 48-1469 du 22 septembre 1948, articles 1er à 4, 14, 15 et 29 (JO n° 226 du
+      23 septembre 1948), lus sur l'image et transcrits dans textes/apportes/ ; Journal
+      officiel électronique : arrêtés des salaires forfaitaires du 29 décembre 2004
+      (JORFTEXT000000607180), du 2 janvier 2006 (JORFTEXT000000636439) et son rectificatif
+      (JORFTEXT000000636134), du 26 décembre 2006 (JORFTEXT000000646465), transcrits
+    date: 2026-11-24
+  - type: jorf
+    reference: >-
+      fac-similés du Journal officiel imprimé servis par Légifrance (DILA), que le
+      propriétaire a téléchargés : les décrets n° 48-1709, 52-540, 56-301, 58-177, 60-396,
+      61-1022, 62-1283, 64-107, 65-11, 67-786, 68-768, 69-868, 70-509 et 71-704, et les
+      trente arrêtés de 1973 à 2004 portant majoration des salaires forfaitaires des
+      marins, lus sur l'image, chaque tableau recoupé ligne à ligne par son second montant,
+      et transcrits dans textes/apportes/ ; dans l'index LEGI, la loi n° 53-306 du
+      10 avril 1953, article 1er (LEGIARTI000006759087)
+    date: 2026-11-29
 textes_sans_effet:
 - id: LEGIARTI000042562120
   article: décret n° 48-1108 du 10 juillet 1948, article 1er
@@ -570,6 +686,43 @@ historique:
   Journal officiel sur Gallica : de 1948 à 1968, la catégorie de la dernière année, celle
   du modèle, mais l'abattement au-delà de six fois le minimum vital ; avant 1948, un tarif
   par catégorie et un supplément. Déclarés, sans changer de règle de calcul.
+- >-
+  2026-11-24 — la loi du 12 avril 1941 et la loi n° 48-1469 relues sur les fac-similés du
+  Journal officiel de la DILA, que le propriétaire préfère à Gallica (22 novembre 2026) :
+  la loi de 1948 a effet au 1er janvier 1948 (article 29), non au 23 septembre ; la version
+  présumée de 1941 se coupe en trois — avant 1941, présumée ; 1941, une pension de base et
+  un supplément ; 1948, la dernière catégorie tenue un an, abattue au-delà de six fois le
+  minimum vital, 4,8 traitements de l'indice 100 —, que la fiche de régime porte au jour.
+  La grille de 2005 à 2007, lue au Journal officiel électronique et transcrite, est posée :
+  la grille d'avant 2005 se ramène de celle de 2005, et non plus de 2008 ; la 13e catégorie
+  de 1995 passe de 23 530,15 € à 24 388,03 €, l'écart au réel de 12,7 % à 9,5 %. La pension
+  d'un marin parti avant 2008 change ; le récit en est au dossier de préparation.
+- >-
+  2026-11-29 — les grilles de 1948 à 2004 lues sur les fac-similés du Journal officiel
+  imprimé que le propriétaire a téléchargés : quarante-quatre décrets et arrêtés,
+  transcrits, que le récupérateur lit, en anciens francs, en francs, puis en euros ; la
+  grille de 1953 à 1955 calculée de la loi n° 53-306. Elles remplacent la grille de 2005
+  ramenée par le salaire moyen, sauf en 1951, 1966, 1972, 1974 et 1978, dont le texte
+  n'est pas lu : la 13e catégorie de 1995 passe de 24 388,03 € à 27 087,19 €, celle du
+  1er juillet, 0,5 % au-dessus du montant du 1er janvier que l'index garde. La vingtième
+  catégorie reste sous le plafond de R. 11, 3° de 1985 à 2004, au plus à 83,6 % (1988),
+  ce qui n'était qu'estimé ; avant 1985, les seuils de l'indice majoré montent de 79,2
+  et 106,5 à 93,2 et 133,1. La convention du 1er juillet est déclarée, avec son effet
+  mesuré depuis 2010 : 5,6 % au plus de janvier à mars (2023). Aucune règle de calcul ne
+  change ; la pension et les cotisations d'un marin d'avant 2005 changent.
+- >-
+  2026-11-29 (soir) — le sixième lot des fac-similés lu : les grilles du décret
+  n° 53-456 (1953 à 1955, qui arrondit la majoration de 23 % : 125 280 anciens francs
+  pour la 1re catégorie, et non 123 984), du décret n° 65-893 (1966), du décret
+  n° 72-884 (1972) et de l'arrêté du 18 septembre 1974 (1974), transcrites ; les textes
+  d'automne de 1965, 1975, 1988 et 1991 prennent effet au 1er octobre ou au
+  1er septembre, et les grilles du 1er juillet de ces années deviennent certaines. Le
+  forfait de 1974 passe, pour la 1re catégorie, de 1 051,55 € estimés à 1 182,35 € lus
+  (+12,4 %), pour la 20e, de 10 415,49 € à 11 084,92 € (+6,4 %) ; 1972, +3,5 % ; 1966,
+  -1,9 %. Puis l'arrêté du 27 juillet 1978, au Journal officiel complémentaire du
+  6 août 1978 : la grille du 1er juillet 1978, 15 220,23 F pour la 1re catégorie, soit
+  2 320,31 € au lieu de 2 351,42 € estimés (-1,3 % sur toute la grille). Reste sans
+  grille lue 1951. Aucune règle de calcul ne change.
 code:
   moteur: >-
     La période des marins liquide le dernier salaire (`salaire_reference`) :
@@ -579,8 +732,9 @@ code:
     proche du revenu annualisé de l'année (`SalairesForfaitaires.forfait`), proratisé
     sur ses mois : la catégorie de la dernière année, rangée par le revenu, et non la
     catégorie moyenne des trente-six derniers mois, ni celle de fonctions supérieures
-    tenues cinq ans. Hors des années que la grille publie, la plus proche est portée
-    par le salaire moyen, de fiabilité estimée. Au-delà de huit fois le traitement de
+    tenues cinq ans. Hors des années dont la grille est lue, depuis 1948 sauf cinq, la plus
+    proche est portée par le salaire moyen, de fiabilité estimée ; une grille lue porte le
+    niveau de sa ligne. Au-delà de huit fois le traitement de
     l'indice 100 à la date d'effet (`plafond_du_salaire_de_reference`, que la période
     arme de `plafond_en_traitements_de_l_indice_100`), la portion du salaire ne compte
     que pour moitié (`abattre_au_dela_du_plafond`, `part_au_dela_du_plafond`) : le
