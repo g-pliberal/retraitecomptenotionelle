@@ -169,6 +169,9 @@ def test_la_page_cas_types_ouvre_sur_la_proposition():
 #: à voir avec le nombre de systèmes comparés.
 COMPTES_LEGITIMES = (
     "fois les prix",
+    # La part répartie de la CAVP, « cinq fois la cotisation de référence »
+    # (décret n° 49-580, article 2), que la page des caisses cite.
+    "fois la cotisation de",
 )
 
 

@@ -2919,8 +2919,8 @@ inventaire:
     couverture: partiel
     statuts: [pharmacien, biologiste_liberal]
     textes:
-    - {reference: "décret n° 49-580 du 22 avril 1949, article 2 (la cotisation, cinq\
-        \ fois la référence en répartition)", id: LEGIARTI000054168167}
+    - {reference: "décret n° 49-580 du 22 avril 1949, article 2 (la part répartie, cinq\
+        \ fois la cotisation de référence)", id: LEGIARTI000054168167}
     - {reference: "statuts du régime complémentaire, annexe de l'arrêté du 11 mai 2009",
       id: JORFARTI000020694605}
     - {reference: "statuts du régime complémentaire, annexe de l'arrêté du 23 juin 2011",
