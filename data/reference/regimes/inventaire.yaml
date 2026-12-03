@@ -1692,18 +1692,22 @@ inventaire:
         \ le traitement indiciaire, la durée d'assurance et la durée moyenne de retraite)",
       id: LEGITEXT000033737524}
     - {reference: "décret n° 98-1096 du 4 décembre 1998 portant création du fonds de\
-        \ gestion de l'allocation temporaire complémentaire (visé par le décret n° 2016-1892,\
-        \ absent de l'index)", id: null}
+        \ gestion de l'allocation temporaire complémentaire (visé par le décret n° 2016-1892\
+        \ ; titre lu, articles non lus)", id: JORFTEXT000000574356}
     - {reference: "Caisse des dépôts, carte des régimes, fonds et mandats gérés par\
         \ la direction des politiques sociales, février 2026 (« ATC ICNA », rubrique\
         \ Retraite)", id: null}
     manque: >-
-      Aucun statut ne distingue l'ICNA du fonctionnaire civil de l'État, et ni l'allocation
-      ni le complément ne sont portés : il manque le corps dans la saisie, l'indemnité
-      spéciale de qualification d'un premier contrôleur année par année, qui n'est pas
-      dans le dépôt, et la formule du complément individuel temporaire, que le Journal
-      officiel ne publie qu'en image. La fiche `atc_icna_allocation` lit l'article 6-1
-      version par version.
+      Aucun statut ne distingue l'ICNA du fonctionnaire civil de l'État (il se saisit
+      sous le statut super-actif, qui lui oppose 25 puis 27 ans de services et refuse
+      sa bonification du cinquième), et le moteur ne sait pas servir une prestation
+      temporaire : ni l'allocation ni le complément ne sont servis. Les deux fiches
+      sont lues au texte depuis le 24 novembre 2026 (action 191) : `atc_icna_allocation`,
+      version par version à la date de radiation et ligne par ligne au mois de perception,
+      et `atc_icna_complement_individuel`, sa formule de 2016 lue au fac-similé. L'indemnité
+      spéciale de qualification d'un premier contrôleur, mois par mois de 1998 à 2026,
+      chaque montant à son arrêté, est préparée hors du dépôt (dossier du projet `architecture/atc-icna/`,
+      versions-proposees.yaml, § 2), à verser avec la prestation temporaire.
 
   - code: cantonniers_etat
     nom: >-
@@ -3379,9 +3383,9 @@ inventaire:
     - {reference: "décret n° 2008-1044 du 10 octobre 2008, articles 1er à 5 (forfait,\
         \ ajustement, points, valeur de service)", id: LEGIARTI000019600602}
     manque: >-
-      Les points d'avant 2008, que l'index ne porte pas : la fiche présume la règle
-      de 2010, 24,5 points par an, et le forfait de 2008. Les valeurs de service propres
-      aux points acquis avant 2006, par tranche d'années. L'arrondi au dixième supérieur
+      La série de l'index AMV d'avant 2008, qui fait la cotisation et la valeur du point
+      avant le décret de 2008 (présumées sur 2007 et 2008). La pension en cours de service,
+      qui suit la grille des tranches et non les prix. L'arrondi au dixième supérieur
       des points d'ajustement, et l'assiette de l'avant-dernière année. Le partage du
       forfait et de l'ajustement avec l'assurance maladie, lu pour 2025, est présumé
       à toutes les années.
@@ -3407,11 +3411,12 @@ inventaire:
     - {reference: "décret n° 2007-458 du 25 mars 2007, articles 1er à 3 (forfait, ajustement,\
         \ valeur de service)", id: LEGIARTI000006261863}
     manque: >-
-      Les points d'avant 2007, exprimés en lettre clé C, que l'index ne chiffre pas
-      : la fiche présume la règle de 2007, dix points par an, et le forfait de 2007.
-      Les valeurs de service des points d'avant 2006, le rachat des années de 1946 à
-      1977, la borne de 420 points jusqu'en 2021, l'arrondi au centième supérieur. Le
-      partage avec l'assurance maladie, lu pour 2025, est présumé à toutes les années.
+      La série de la lettre clé C, qui fait la cotisation avant 2007 (présumée sur le
+      forfait de 2007) et la valeur du point avant 1995 (sur 200 F de 1995). La pension
+      en cours de service, qui suit la grille des tranches et non les prix. Le rachat
+      des années de 1946 à 1977, la borne de 420 points jusqu'en 2021, l'arrondi au
+      centième supérieur. Le partage avec l'assurance maladie, lu pour 2025, est présumé
+      à toutes les années.
 
   - code: asv_sages_femmes
     nom: >-
@@ -3437,9 +3442,9 @@ inventaire:
       Le forfait d'avant 2008, une fois et demie le forfait d'accouchement simple (D.
       645-2), que le dépôt ne chiffre pas : la fiche présume les 229 € de 2008 projetés
       en arrière sur les prix. Les forfaits fixes en euros, projetés sur les prix entre
-      deux textes. La valeur de service, 6,10 € en 2025, ramenée aux autres années par
-      les prix, quand le décret la fige en euros pour les points liquidés depuis 2012.
-      Le rachat des années de 1946 à 1983, six points l'année. Le partage avec l'assurance
+      deux textes. La valeur de service d'avant le 9 mars 2008, présumée sur 6,10 €
+      de 2008 ; la pension liquidée depuis 2012, que le décret ne revalorise pas. Le
+      rachat des années de 1946 à 1983, six points l'année. Le partage avec l'assurance
       maladie, lu pour 2025, est présumé à toutes les années.
 
   - code: asv_directeurs_laboratoire
@@ -3463,16 +3468,14 @@ inventaire:
     - {reference: "décret n° 2007-597 du 24 avril 2007, articles 1er à 3 (forfait, ajustement,\
         \ valeur de service)", id: LEGIARTI000046813870}
     manque: >-
-      Les points d'avant 2008, que l'index ne chiffre pas : la fiche présume la règle
-      de 2008, 262 points par an sans ajustement, et le forfait de 2008. Les valeurs
-      de service propres aux points acquis avant 2006, par tranche d'années, de 0,35
-      à 1,40 € en 2008, plus hautes que celle des points d'après, qui sert à tous. La
-      revalorisation du forfait sur le coefficient de L. 161-25 majoré de deux points
-      depuis 2023, et celle de la valeur de service minorée d'un demi-point depuis 2022
-      : les prix en tiennent lieu. Le coefficient d'anticipation, présumé. L'arrondi
-      au dixième supérieur des points d'ajustement, et l'assiette de l'avant-dernière
-      année. Le partage avec l'assurance maladie, lu pour 2025, est présumé à toutes
-      les années.
+      La série de la lettre-clé KB, qui fait la cotisation et la valeur du point avant
+      2007 (présumées sur 1,92 € de 2007, interpolée depuis 9,20 F en 1981). La pension
+      en cours de service, qui suit la grille des tranches et non les prix. La revalorisation
+      du forfait sur le coefficient de L. 161-25 majoré de deux points depuis 2023,
+      et celle de la valeur de service minorée d'un demi-point depuis 2022 : les prix
+      en tiennent lieu. Le coefficient d'anticipation, présumé. L'arrondi au dixième
+      supérieur des points d'ajustement, et l'assiette de l'avant-dernière année. Le
+      partage avec l'assurance maladie, lu pour 2025, est présumé à toutes les années.
 
   - code: cnbf
     nom: Caisse nationale des barreaux français, régime de base

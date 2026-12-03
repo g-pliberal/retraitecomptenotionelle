@@ -1,17 +1,17 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: vert
-sources: da08dd2fde76affe0058133c609e80dbca98960b
-date: 2026-12-03T10:21:33Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47081573977
+sources: f4b0af3dc86681f877ea96a48a87b31168596e5f
+date: 2026-12-03T10:42:19Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47083195767
 presomptions: rouge
 presomptions_echecs:
   - "FAILED tests/test_asv_tranches.py::test_chirurgienne_dentiste_nee_en_1955_partie_en_2022 - assert 164.01000000000002 == 164.49 ± 0.01"
 durees:
-  fabrique: 604
-  suite: 595
-  tranche_1: 595
-  tranche_2: 513
-  tranche_3: 370
-  tranche_4: 300
-  garde: 224
+  fabrique: 612
+  suite: 512
+  tranche_1: 466
+  tranche_2: 337
+  tranche_3: 391
+  tranche_4: 512
+  garde: 300
