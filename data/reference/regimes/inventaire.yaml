@@ -750,9 +750,7 @@ inventaire:
     nom: >-
       Institution générale de retraite des agents non titulaires de l'État
     famille: complementaire_prive
-    population: >-
-      Non-titulaires de l'État, sous le plafond (jusqu'à trois plafonds hors IPACTE),
-      avant l'Ircantec
+    population: Non-titulaires de l'État, sous le plafond, avant l'Ircantec
     creation: 1960
     fermeture: 1970
     extinction: 1971
@@ -760,7 +758,7 @@ inventaire:
     integre_dans: ircantec
     gestionnaire: igrante
     couverture: partiel
-    statuts: [contractuel_public]
+    statuts: [contractuel_public, contractuel_public_non_cadre]
     textes:
     - {reference: 'décret n° 59-1569 du 31 décembre 1959, article 2 (assiette)', id: LEGITEXT000006060876}
     - {reference: 'arrêté du 17 février 1960, article 15 (répartition)', id: LEGIARTI000006381706}
@@ -769,10 +767,31 @@ inventaire:
     manque: >-
       Les taux et leur appel sont lus aux fac-similés de 1960 et de 1968 ; le salaire
       de référence, fixé hors du Journal officiel, est celui de l'IPACTE ; l'âge prend
-      le barème du successeur (article 5 bis absent de LEGI) ; et la fiche ne porte
-      que la tranche sous le plafond, celle de l'agent qui relève aussi de l'IPACTE
-      — les autres non-titulaires cotisaient jusqu'à trois plafonds, part qu'aucun statut
-      ne distingue.
+      le barème du successeur (article 5 bis absent de LEGI). La fiche porte la tranche
+      sous le plafond ; celle d'un à trois plafonds du non-titulaire hors IPACTE est
+      la fiche igrante_tranche_2.
+
+  - code: igrante_tranche_2
+    nom: IGRANTE, tranche 2 des non-titulaires hors IPACTE
+    famille: complementaire_prive
+    population: >-
+      Non-titulaires de l'État ni ingénieurs ni cadres A, d'un à trois plafonds, avant
+      l'Ircantec
+    creation: 1960
+    fermeture: 1970
+    extinction: 1971
+    succede_a: []
+    integre_dans: ircantec
+    gestionnaire: igrante
+    couverture: partiel
+    statuts: [contractuel_public_non_cadre]
+    textes:
+    - {reference: 'décret n° 59-1569 du 31 décembre 1959, article 2 (assiette)', id: LEGIARTI000006368165}
+    - {reference: "décret n° 51-1445 du 12 décembre 1951, article 2 (affiliés de l'IPACTE)",
+      id: LEGIARTI000006368158}
+    manque: >-
+      Les limites de la fiche igrante, dont elle prend les taux, les points et la liquidation
+      : salaire de référence emprunté à l'IPACTE, âge pris au barème du successeur.
 
   - code: ircantec
     nom: >-

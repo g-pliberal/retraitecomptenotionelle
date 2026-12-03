@@ -1,0 +1,118 @@
+code: igrante_tranche_2
+rang: 191
+nom: Institution générale de retraite des agents non titulaires de l'État, tranche 2 (hors IPACTE)
+famille: complementaire_prive
+etage: complementaire
+source_id: ircantec_points
+fiabilite: moyenne
+creation: 1960
+fermeture: 1970
+extinction: 1971
+succede_a: []
+integre_dans: ircantec
+population: >-
+  Agents non titulaires de l'État qui ne relèvent pas de l'IPACTE, ni
+  ingénieurs ni de catégorie A, sur la part de rémunération comprise entre un
+  et trois plafonds des assurances sociales. Celui qui relève de l'IPACTE y
+  cotise sur cette part, et n'a donc pas de tranche 2 à l'IGRANTE : c'est
+  pourquoi elle forme une fiche à part, que l'affiliation donne aux uns et pas
+  aux autres, comme la tranche 2 de l'Arrco des non-cadres.
+hors_repartition: false
+inventaire:
+  section: prive_complementaires
+  rang: 101
+  gestionnaire: igrante
+  nom: IGRANTE, tranche 2 des non-titulaires hors IPACTE
+  population: Non-titulaires de l'État ni ingénieurs ni cadres A, d'un à trois plafonds, avant l'Ircantec
+  couverture: partiel
+  statuts: [contractuel_public_non_cadre]
+  textes:
+    - {reference: "décret n° 59-1569 du 31 décembre 1959, article 2 (assiette)", id: LEGIARTI000006368165}
+    - {reference: "décret n° 51-1445 du 12 décembre 1951, article 2 (affiliés de l'IPACTE)", id: LEGIARTI000006368158}
+  manque: >-
+    Les limites de la fiche igrante, dont elle prend les taux, les points et
+    la liquidation : salaire de référence emprunté à l'IPACTE, âge pris au
+    barème du successeur.
+structure:
+  type_calcul: points
+  points_de: igrante
+liquidation:
+  - du: 1960-01-01
+    au: 1971-01-01
+    age_ouverture: 60
+    age_taux_plein: 65
+    duree_requise_trimestres: null
+    duree_requise_par_generation: duree_requise_par_generation
+    taux_plein: 1.0
+    salaire_reference: carriere_entiere
+    abattement_points: coefficient_anticipation_ircantec
+    decote_par_trimestre: 0.01
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [reversion]
+    notes: >-
+      LES LIGNES DE LA FICHE igrante, dont cette tranche sert les points.
+      UNE FICHE FERMÉE SE LIQUIDE SOUS LE DROIT DE LA DATE D'EFFET.
+      Jusqu'au 1er avril 1983, la durée du taux plein, seule, n'exonère pas de l'abattement d'anticipation : l'article 16 de l'arrêté du 30 décembre 1970 n'exonère avant cette date, à l'âge et à la durée, que la femme de la loi du 12 juillet 1977, dès le 30 septembre 1978 (5°), l'agent de soixante-trois ans et de cent cinquante trimestres, dès le 1er juillet 1982 (6° a, que l'article garde jusqu'au 31 décembre 2003), et l'ancien agent de soixante ans et de quarante trimestres, inscrit comme demandeur d'emploi au 1er février 1982 et au chômage à l'entrée en jouissance de sa pension, du 1er juillet 1982 au 31 mars 1983 (6° b), que le moteur ne sert pas ; le 5° et le 6° a), le moteur les lit dans la version de la date d'effet de la fiche coefficient_anticipation_ircantec (5 novembre 2026) ; à compter de cette date, il exonère qui a le taux plein au régime général (6° c) et II). Les points de ce régime, que l'Ircantec reprend en 1971, se liquident avant comme après.
+      `duree_requise_par_generation` dit la durée que la période lit depuis cette date ; le moteur ne la lit qu'à compter d'elle, et la table par année d'âge jusqu'au 31 août 1983, dans la version de la fiche coefficient_anticipation_ircantec qui vaut à la date d'effet de la pension (5 novembre 2026).
+      Sans elle, un assuré au taux plein voyait cette ligne-là abattue de 4 à 22 % après le 1er avril 1983.
+      TAUX LUS DANS LE TEXTE : « les taux de cotisation à la charge des
+      bénéficiaires et des services employeurs sont respectivement fixés à
+      1,40 p. 100 et 2,10 p. 100 » — 3,5 % en tout, 40 % à la charge de
+      l'agent, ce que l'article 15 de l'arrêté du 17 février 1960 confirme
+      par un second chemin —, article 2 du décret n° 59-1569
+      (LEGIARTI000006368165), celui de l'assiette. L'Ircantec reprend ces
+      taux mot pour mot au 1er janvier 1971 (décret n° 70-1277, art. 7,
+      LEGIARTI000006368121 : « 1,40 % et 2,10 % » sous le plafond) et les
+      appelle à 60 %. La version consolidée est celle du décret n° 68-1029
+      (JORFTEXT000000869583), lu au fac-similé : 1 % et 1,5 % de 1960 à
+      1967, appelés en entier ; 1,40 % et 2,10 % dès 1968, appelés à 2,5 %
+      (lignes de cotisation ci-dessous). Âges
+      estimés, barème du successeur (65 ans, l'escalier de l'article 16 de
+      l'arrêté du 30 décembre 1970 : 0,88 à 62 ans, 0,78 à 60, 0,43 à 55) : l'article 5 bis ajouté par le
+      décret n° 60-1019 (JORFTEXT000000305990, « limite d'âge ») est
+      absent de LEGI. DÉCRET N° 59-1569 DU 31 DÉCEMBRE 1959
+      (LEGITEXT000006060876, JORFTEXT000000486546), en vigueur en 1960,
+      abrogé et remplacé par l'Ircantec au 1er janvier 1971. L'ASSIETTE
+      est lue dans l'article 2 (LEGIARTI000006368165) : « l'ensemble de la
+      rémunération […] dans la limite du triple du plafond des cotisations
+      du régime général. Toutefois, en ce qui concerne le personnel
+      affilié au régime […] créé par le décret du 12 décembre 1951, les
+      cotisations ne sont assises que sur la fraction de la rémunération
+      inférieure audit plafond ». La fiche porte cette dernière assiette —
+      la tranche 1 —, celle de l'agent qui relève aussi de l'IPACTE :
+      c'est ainsi que le statut `contractuel_public` route les deux
+      institutions sans qu'elles se recouvrent. Les agents hors IPACTE
+      cotisaient jusqu'à trois plafonds : le statut
+      `contractuel_public_non_cadre` leur donne aussi la fiche
+      igrante_tranche_2, d'un à trois plafonds (décision du 1er décembre
+      2026). La RÉPARTITION vient de
+      l'article 15 de l'arrêté du 17 février 1960 (LEGIARTI000006381706) :
+      « le service employeur effectue un versement égal à une fois et
+      demie le précédent », soit 40/60 — ce que le rapport 1,40 / 3,50 dit
+      aussi.
+cotisation:
+  - du: 1960-01-01
+    au: 1968-01-01
+    assiette: tranche_1_3_pass
+    taux_cotisation_retraite: 0.025
+    part_salariale: 0.40
+    taux_calcul_points: 0.025
+    notes: >-
+      Les taux de la fiche igrante, sur la part de un à trois plafonds :
+      « l'ensemble de la rémunération [...] dans la limite du triple du
+      plafond des cotisations du régime général », la restriction au plafond
+      ne visant que « le personnel affilié au régime [...] créé par le décret
+      du 12 décembre 1951 » (décret n° 59-1569, article 2,
+      LEGIARTI000006368165). Les points sont des points IGRANTE (`points_de`) :
+      majorés de 40 % en 1968 et de 3,5 % en 1971 comme les autres
+      (regimes/conversions_points.csv), et repris par l'Ircantec.
+  - du: 1968-01-01
+    au: 1971-01-01
+    assiette: tranche_1_3_pass
+    taux_cotisation_retraite: 0.025
+    part_salariale: 0.40
+    taux_calcul_points: 0.035
+    notes: >-
+      1,40 % et 2,10 % dès le 1er janvier 1968 (décret n° 68-1029), appelés
+      à 1 % et 1,50 % (arrêté du 26 novembre 1968, article 2), comme la
+      tranche sous le plafond.

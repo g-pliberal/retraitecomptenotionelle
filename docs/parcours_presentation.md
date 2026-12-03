@@ -242,7 +242,7 @@ facture en <!--chiffre:mesure(coefficient?scenario=1&quoi=annee)-->2070<!--/--> 
 Si quelqu'un veut sa propre carrière : le plus exact est son relevé de
 carrière, le PDF d'info-retraite.fr, à déposer en tête du formulaire — le
 simulateur l'écrit année par année. Sans relevé : la naissance et le départ,
-le statut dans la liste (<!--chiffre:entrees(moteur/donnees.json:affiliations)-->soixante-dix-neuf<!--/-->, du salarié du privé au député), le
+le statut dans la liste (<!--chiffre:entrees(moteur/donnees.json:affiliations)-->quatre-vingts<!--/-->, du salarié du privé au député), le
 revenu net mensuel. « Ajouter une période » permet un deuxième métier ou une
 interruption, « Retirer cette période » l'enlève, et « Réinitialiser » ramène
 l'exemple. Ne pas ouvrir « Options de modélisation » en salle.
@@ -373,8 +373,8 @@ puis « Qu'est-ce qui décide du résultat ? ». On peut s'arrêter au titre.
 Puis descendre, par-dessus « Pour aller plus loin », jusqu'à « D'où viennent
 les chiffres », le bon endroit pour conclure : « Rien ici n'est à
 croire sur parole. » <!--chiffre:somme(moteur/donnees.json:certification.series.*.valeurs)-->445 216<!--/--> valeurs recontrôlées automatiquement contre le
-fichier de l'institution qui les produit, sur <!--chiffre:entrees(moteur/donnees.json:certification.series)-->246<!--/--> séries ; <!--chiffre:entrees(moteur/donnees.json:inventaire)-->115<!--/--> régimes
-recensés dont <!--chiffre:entrees(moteur/donnees.json:regimes)-->84<!--/--> calculés ; <!--chiffre:valeur(moteur/donnees.json:institutions_citees)-->45<!--/--> institutions citées. Ce compte mesure la
+fichier de l'institution qui les produit, sur <!--chiffre:entrees(moteur/donnees.json:certification.series)-->246<!--/--> séries ; <!--chiffre:entrees(moteur/donnees.json:inventaire)-->116<!--/--> régimes
+recensés dont <!--chiffre:entrees(moteur/donnees.json:regimes)-->85<!--/--> calculés ; <!--chiffre:valeur(moteur/donnees.json:institutions_citees)-->45<!--/--> institutions citées. Ce compte mesure la
 fidélité de la recopie, non la justesse des pensions : si on vous le demande,
 la réponse est que les pensions se contrôlent ailleurs, sur les exemples
 publiés par les caisses, et que `docs/limites.md` dit lesquels. Le code et

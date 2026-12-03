@@ -116,7 +116,7 @@ STATUTS = (
     "aide_soignant",
     "fonctionnaire_territorial_hospitalier_super_actif", "sapeur_pompier_professionnel",
     "ouvrier_etat_actif", "militaire", "militaire_officier",
-    "contractuel_public", "agent_sncf",
+    "contractuel_public", "contractuel_public_non_cadre", "agent_sncf",
     "agent_ratp", "agent_ieg", "artisan", "commercant",
     "conjoint_collaborateur_artisan", "conjoint_collaborateur_commercant", "profession_liberale",
     "liberal_non_reglemente",

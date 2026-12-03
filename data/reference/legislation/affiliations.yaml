@@ -702,7 +702,7 @@ affiliations:
       modèle ne connaît pas le grade et ne peut donc opposer que la durée.
 
   contractuel_public:
-    libelle: Agent non titulaire de la fonction publique
+    libelle: Agent non titulaire de la fonction publique, ingénieur ou cadre A avant 1971
     famille: public
     periodes:
       - {debut: 1945, fin: 1948, regimes: [regime_general]}
@@ -719,6 +719,28 @@ affiliations:
       l'IPACTE (article 2). Le statut route les deux, sur deux assiettes qui
       ne se recouvrent pas, jusqu'à leur remplacement par l'Ircantec au
       1er janvier 1971.
+      Avant 1971, l'IPACTE n'affilie que l'ingénieur ou l'agent de
+      catégorie A (décret n° 51-1445, article 2) : c'est ce statut ; le non
+      cadre est `contractuel_public_non_cadre`.
+
+  contractuel_public_non_cadre:
+    libelle: Agent non titulaire de la fonction publique, ni ingénieur ni cadre A avant 1971
+    famille: public
+    periodes:
+      - {debut: 1945, fin: 1959, regimes: [regime_general]}
+      - {debut: 1960, fin: 1970, regimes: [regime_general, igrante, igrante_tranche_2]}
+      - {debut: 1971, fin: null, regimes: [regime_general, ircantec]}
+    note: >-
+      Décision du 1er décembre 2026, « deux statuts ». Le non-titulaire
+      qui n'est ni ingénieur ni de catégorie A ne relève pas de l'IPACTE
+      (décret n° 51-1445, article 2, LEGIARTI000006368158) : avant 1960,
+      il n'a que le régime général. L'IGRANTE l'affilie dès le 1er janvier
+      1960 sur « l'ensemble de la rémunération [...] dans la limite du
+      triple du plafond » (décret n° 59-1569, article 2,
+      LEGIARTI000006368165) : la tranche sous le plafond (fiche igrante)
+      et celle d'un à trois plafonds (fiche igrante_tranche_2, sur le
+      modèle de la tranche 2 de l'Arrco des non-cadres). L'Ircantec les
+      reprend au 1er janvier 1971, sans distinction de catégorie.
 
   artisan:
     libelle: Artisan

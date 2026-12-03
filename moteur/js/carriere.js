@@ -2964,6 +2964,7 @@ export const PROFIL_PAR_AFFILIATION = {
   fonctionnaire_territorial_hospitalier_super_actif: "public_territoriale",
   sapeur_pompier_professionnel: "public_territoriale",
   contractuel_public: "public_non_titulaire",
+  contractuel_public_non_cadre: "public_non_titulaire",
   maitre_enseignement_prive: "public_non_titulaire",
   profession_liberale: "cadre",
   liberal_non_reglemente: "cadre",

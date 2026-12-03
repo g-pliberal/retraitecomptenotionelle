@@ -64,7 +64,9 @@ VALEURS_DE_REPLI = 404
 #: sans texte comme ceux de l'Arrco et de l'Agirc-Arrco qu'elle reprend.
 #: Relevé à 238 le 3 décembre 2026 : l'âge légal par génération de la rente de
 #: la Compagnie générale des eaux, sans texte comme celui de la CCI.
-RENVOIS_SANS_TEXTE = 238
+#: Relevé à 240 le 3 décembre 2026 : la tranche 2 de l'IGRANTE reprend les
+#: deux renvois de la fiche igrante, sans texte comme les siens.
+RENVOIS_SANS_TEXTE = 240
 #: Les copies d'avant réforme encore dans le dépôt.
 COPIES_D_AVANT_REFORME = ()
 #: Les versions que le moteur lit, sans leurs deux preuves ni ce qui manque.

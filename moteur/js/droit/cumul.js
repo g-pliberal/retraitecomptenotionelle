@@ -165,7 +165,7 @@ export const OUTRE_MER = new Set(["cafat_nouvelle_caledonie", "cps_polynesie",
   "wallis_et_futuna", "fonctionnaires_pacifique", "crfm_mayotte", "elus_pacifique"]);
 export const AGIRC_ARRCO = new Set(["agirc", "agirc_arrco", "agirc_entreprises_nouvelles",
   "arrco", "arrco_cultes", "arrco_tranche_2", "carcom", "arrco_tranche_2_entreprises_nouvelles",
-  "igrante", "ipacte", "regimes_professionnels_integres", "unirs"]);
+  "igrante", "igrante_tranche_2", "ipacte", "regimes_professionnels_integres", "unirs"]);
 export const INDEPENDANTS = new Set(["artisan", "commercant", "micro_entrepreneur",
   "liberal_non_reglemente", "gerant_debit_tabac"]);
 /** Le RCI et les complémentaires qu'il a reprises en 2013, dont il sert les points. */
@@ -209,7 +209,7 @@ export function groupeDeLActivite(moteur, affiliation, annee) {
   if (regimes.includes("msa_non_salaries")) return "exploitants";
   const famille = moteur.affiliations.famille(affiliation);
   if (["prive", "special", "agricole"].includes(famille)
-      || affiliation === "contractuel_public") {
+      || limiteDAge.STATUTS_CONTRACTUELS.has(affiliation)) {
     return "salaries";
   }
   if (famille === "public") return "fonctionnaires";

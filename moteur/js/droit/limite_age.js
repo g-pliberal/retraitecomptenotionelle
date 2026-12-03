@@ -70,7 +70,7 @@ export const OFFICIER = "officier";
 /** Les statuts de la police nationale et de la surveillance pénitentiaire. */
 export const STATUTS_DE_POLICE = new Set(["policier", "fonctionnaire_etat_super_actif"]);
 /** Les statuts d'agent contractuel de droit public (L. 556-11 CGFP). */
-export const STATUTS_CONTRACTUELS = new Set(["contractuel_public"]);
+export const STATUTS_CONTRACTUELS = new Set(["contractuel_public", "contractuel_public_non_cadre"]);
 /** Les régimes dont l'emploi a sa propre limite d'âge, et la fiche qui la porte. */
 export const FICHE_DU_REGIME = Object.freeze({
   fspoeie: FICHE_DES_OUVRIERS, sncf: FICHE_SNCF_RATP, ratp: FICHE_SNCF_RATP,
