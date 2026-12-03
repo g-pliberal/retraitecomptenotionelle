@@ -519,8 +519,9 @@ def test_le_paquet_est_a_jour(contexte):
     contexte est partagée.
 
     Juste après une régénération réussie, rien à refaire : l'empreinte de ce
-    que le paquet lit et écrit n'a pas bougé (``fabrique.py`` ; GitHub, qui
-    n'a pas de mémoire, refait tout).
+    que le paquet lit et écrit n'a pas bougé (``fabrique.py`` ; GitHub, après
+    un envoi, reprend la mémoire de la fabrique de sa course, et chaque nuit
+    refait tout).
     """
     if fabrique.a_jour("paquet"):
         pytest.skip("paquet inchangé depuis la dernière fabrication")

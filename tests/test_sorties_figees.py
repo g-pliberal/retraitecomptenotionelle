@@ -18,6 +18,7 @@ import json
 import shutil
 
 import outils_sorties
+from retraite_notionnelle import fabrique
 import pytest
 from outils_sorties import empreinte_de_l_entree, empreinte_de_la_sortie, sortie_figee
 
@@ -99,8 +100,12 @@ def test_une_sortie_qui_bouge_arrete_le_test(temoin_vide):
 
 def test_le_temoin_refait_revient_a_l_octet():
     """Chaque script relancé sur ses entrées : le témoin revient à l'octet.
-    C'est ce que la fabrique refait (``scripts/construire_temoins.py``)."""
+    C'est ce que la fabrique refait (``scripts/construire_temoins.py``) :
+    juste après elle, rien à refaire (``fabrique.py``), comme
+    ``test_web.py::test_les_temoins_du_portage_sont_a_jour``."""
     _sans_node()
+    if fabrique.a_jour("témoins"):
+        pytest.skip("témoins inchangés depuis la dernière fabrication")
     import importlib.util
 
     chemin = outils_sorties.TEMOIN_DES_SORTIES.parents[2] / "scripts" / "construire_temoins.py"

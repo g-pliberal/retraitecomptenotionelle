@@ -42,7 +42,8 @@ de la proposition, qui s'écrit en couche (`data/CLAUDE.md`).
   scénario par scénario, et le diff des témoins, chiffre par chiffre. Une
   étape dont rien n'a bougé ne se relance pas, et la suite ne revérifie pas
   ce qu'elle vient de fabriquer (`.cache/fabrique.json`, que
-  `FABRIQUE_SANS_MEMOIRE=1` ignore) ; GitHub, sans mémoire, refait tout.
+  `FABRIQUE_SANS_MEMOIRE=1` ignore) ; GitHub la passe de sa fabrique à sa
+  suite après un envoi, et chaque nuit refait et revérifie tout.
 - **Ce qui reste en Python** (note de décision 0006) : la fabrique des
   données — acquérir, certifier, lire le YAML, fabriquer le paquet —, ce qui
   calcule une population, un agrégat ou une étude sous les réglages de

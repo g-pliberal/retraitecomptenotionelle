@@ -691,7 +691,9 @@ def test_chaque_travail_de_la_course_joue_l_arbre_de_la_fabrique():
     assert travaux["suite"]["strategy"] == {
         "fail-fast": False, "matrix": {"tranche": list(range(1, tranches + 1))}}
     suite = next(e for e in travaux["suite"]["steps"] if e.get("id") == "suite")
-    assert suite["env"] == {"TRANCHE": "${{ matrix.tranche }}"}
+    assert suite["env"] == {
+        "TRANCHE": "${{ matrix.tranche }}",
+        "FABRIQUE_SANS_MEMOIRE": "${{ github.event_name != 'push' && '1' || '' }}"}
     assert 'python -m pytest --tranche "$TRANCHE/$TRANCHES"' in suite["run"]
     assert '--junitxml="$RUNNER_TEMP/tranche/durees.xml"' in suite["run"]
     # Un travail rouge se voit rouge, son issue rendue.
@@ -728,6 +730,21 @@ def test_chaque_travail_de_la_course_joue_l_arbre_de_la_fabrique():
     assert verdict["if"] == ("needs.fabrique.outputs.issue != 'success' || "
                              "steps.course.outputs.suite != 'success' || "
                              "steps.course.outputs.garde != 'success'")
+
+
+def test_la_suite_ne_refait_ce_que_la_fabrique_vient_de_faire_qu_apres_un_envoi():
+    """Après un envoi, la tranche reprend la mémoire de la fabrique de SA course
+    (``.cache/fabrique.json``, passée avec ses fichiers) : les tests qui
+    refabriquent un fichier pour le comparer à ce que la fabrique vient
+    d'écrire se sautent, huit minutes de calcul (geste 4 du diagnostic du 2
+    décembre). Chaque nuit, et à la main, la course vérifie tout :
+    ``FABRIQUE_SANS_MEMOIRE`` y fait refabriquer, et deux constructions
+    successives doivent encore rendre les mêmes octets."""
+    flux = _flux_des_tests()
+    assert [c["cron"] for c in flux[True]["schedule"]] == ["0 2 * * *"]
+    (suite,) = [e for e in flux["jobs"]["suite"]["steps"] if e.get("id") == "suite"]
+    assert suite["env"]["FABRIQUE_SANS_MEMOIRE"] == (
+        "${{ github.event_name != 'push' && '1' || '' }}")
 
 
 def test_chaque_tranche_recupere_les_textes_et_les_fichiers_de_la_drees():
@@ -805,9 +822,11 @@ def test_la_fabrique_passe_son_arbre_et_ses_calculs_aux_travaux_suivants(tmp_pat
     (fabrique / "sous" / "né").write_bytes(b"z\n")
     (fabrique / ".cache" / "calculs" / "e1").mkdir(parents=True)
     (fabrique / ".cache" / "calculs" / "e1" / "fabrique").write_bytes(b"f")
+    (fabrique / ".cache" / "fabrique.json").write_bytes(b'{"t\xc3\xa9moins": "e1"}\n')
     jouer("fabrique", "passer", fabrique, tmp_path / "t1")
     artefact = tmp_path / "t1" / "fabrique"
-    assert sorted(c.name for c in artefact.iterdir()) == ["calculs.tar", "fabrique.patch"]
+    assert sorted(c.name for c in artefact.iterdir()) == [
+        "calculs.tar", "fabrique.json", "fabrique.patch"]
 
     # Chaque travail la reprend, par la même étape.
     reprises = {nom: next(e for e in travaux[nom]["steps"] if e.get("id") == "reprendre")["run"]
@@ -822,6 +841,10 @@ def test_la_fabrique_passe_son_arbre_et_ses_calculs_aux_travaux_suivants(tmp_pat
         (temp / "fabrique").symlink_to(artefact, target_is_directory=True)
         jouer("suite", "reprendre", tranche, temp)
         assert arbre(tranche) == arbre(fabrique)
+        # Ce que la fabrique vient de faire, la tranche le sait : les tests
+        # qui le referaient se sautent (geste 4 du diagnostic du 2 décembre).
+        assert (tranche / ".cache" / "fabrique.json").read_bytes() == (
+            fabrique / ".cache" / "fabrique.json").read_bytes()
         assert git("status", "--porcelain", cwd=tranche).split() == git(
             "status", "--porcelain", cwd=fabrique).split()
         # La tranche fait un calcul de plus, et le rend seul.

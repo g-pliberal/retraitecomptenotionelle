@@ -9,8 +9,10 @@ fabriqué est à jour n'ont pas à le refabriquer : une retouche du site ne
 refait ni le paquet ni le chiffrage, et la suite ne refait pas ce que la
 régénération vient de faire.
 
-Sur une machine neuve — celle de GitHub —, rien n'est gardé : tout se refait,
-et tout se vérifie. ``FABRIQUE_SANS_MEMOIRE=1`` fait de même ici.
+Sur une machine neuve, rien n'est gardé : tout se refait, et tout se vérifie.
+GitHub passe cette mémoire de sa fabrique aux tranches de sa suite, après un
+envoi, et chaque nuit s'en passe (``tests.yml``). ``FABRIQUE_SANS_MEMOIRE=1``
+s'en passe ici.
 """
 
 from __future__ import annotations

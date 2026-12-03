@@ -49,6 +49,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Chaque nuit, à 2 h UTC, la course vérifie tout : sans la mémoire de la
+  # fabrique, la suite refabrique ce que la fabrique vient d'écrire et le
+  # compare, octet par octet (geste 4 du diagnostic du 2 décembre 2026).
+  schedule:
+    - cron: "0 2 * * *"
 
 permissions:
   contents: write
@@ -132,8 +137,10 @@ jobs:
           python scripts/regenerer.py
 
       # Ce que les travaux suivants reprennent : les fichiers refaits, en un
-      # correctif — changés, nés ou partis, binaires compris —, et la mémoire
-      # des calculs, celle reprise et ceux que la fabrique vient de faire.
+      # correctif — changés, nés ou partis, binaires compris —, la mémoire
+      # des calculs, celle reprise et ceux que la fabrique vient de faire, et
+      # celle de la fabrique, de cette course seule (`.cache/fabrique.json`) :
+      # la suite ne refabrique pas ce qu'elle vient d'écrire.
       - name: Passer la main
         id: passer
         if: steps.fabriquer.outcome == 'success'
@@ -142,6 +149,9 @@ jobs:
           git add -A
           git diff --cached --binary HEAD > "$RUNNER_TEMP/fabrique/fabrique.patch"
           tar -cf "$RUNNER_TEMP/fabrique/calculs.tar" .cache/calculs
+          if [ -f .cache/fabrique.json ]; then
+            cp .cache/fabrique.json "$RUNNER_TEMP/fabrique/fabrique.json"
+          fi
 
       - uses: actions/upload-artifact@v6
         if: steps.fabriquer.outcome == 'success'
@@ -185,7 +195,8 @@ jobs:
           name: fabrique
           path: ${{ runner.temp }}/fabrique
 
-      # Les fichiers que la fabrique a refaits, et la mémoire de ses calculs ;
+      # Les fichiers que la fabrique a refaits, la mémoire de ses calculs et
+      # la sienne ;
       # le témoin `reprise` date ce qui se calcule après.
       - name: Reprendre la fabrique
         id: reprendre
@@ -195,6 +206,10 @@ jobs:
           fi
           if [ -f "$RUNNER_TEMP/fabrique/calculs.tar" ]; then
             tar -xf "$RUNNER_TEMP/fabrique/calculs.tar"
+          fi
+          if [ -f "$RUNNER_TEMP/fabrique/fabrique.json" ]; then
+            mkdir -p .cache
+            cp "$RUNNER_TEMP/fabrique/fabrique.json" .cache/fabrique.json
           fi
           touch "$RUNNER_TEMP/reprise"
 
@@ -228,6 +243,7 @@ jobs:
         shell: bash
         env:
           TRANCHE: ${{ matrix.tranche }}
+          FABRIQUE_SANS_MEMOIRE: ${{ github.event_name != 'push' && '1' || '' }}
         run: |
           mkdir -p "$RUNNER_TEMP/tranche"
           trap 'echo "$? $SECONDS" > "$RUNNER_TEMP/tranche/issue.txt"' EXIT
@@ -289,7 +305,8 @@ jobs:
           name: fabrique
           path: ${{ runner.temp }}/fabrique
 
-      # Les fichiers que la fabrique a refaits, et la mémoire de ses calculs ;
+      # Les fichiers que la fabrique a refaits, la mémoire de ses calculs et
+      # la sienne ;
       # le témoin `reprise` date ce qui se calcule après.
       - name: Reprendre la fabrique
         id: reprendre
@@ -299,6 +316,10 @@ jobs:
           fi
           if [ -f "$RUNNER_TEMP/fabrique/calculs.tar" ]; then
             tar -xf "$RUNNER_TEMP/fabrique/calculs.tar"
+          fi
+          if [ -f "$RUNNER_TEMP/fabrique/fabrique.json" ]; then
+            mkdir -p .cache
+            cp "$RUNNER_TEMP/fabrique/fabrique.json" .cache/fabrique.json
           fi
           touch "$RUNNER_TEMP/reprise"
 
@@ -378,6 +399,10 @@ jobs:
           fi
           if [ -f "$RUNNER_TEMP/fabrique/calculs.tar" ]; then
             tar -xf "$RUNNER_TEMP/fabrique/calculs.tar"
+          fi
+          if [ -f "$RUNNER_TEMP/fabrique/fabrique.json" ]; then
+            mkdir -p .cache
+            cp "$RUNNER_TEMP/fabrique/fabrique.json" .cache/fabrique.json
           fi
           touch "$RUNNER_TEMP/reprise"
 
