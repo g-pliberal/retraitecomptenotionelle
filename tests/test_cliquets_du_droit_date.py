@@ -41,13 +41,19 @@ LISTE = outils.RACINE / "tests" / "cliquets_du_droit_date" / "constantes.yaml"
 #: jouissance à l'âge légal du régime général (décret n° 98-183, art. 7, 2°),
 #: par génération depuis 2011, ses deux lignes portant l'âge que le chargeur
 #: exige (`docs/feuille_de_route/191/2026-12-03-cci-roubaix-integree.md`).
-VALEURS_DE_REPLI = 387
+#: Relevé à 400 le 3 décembre 2026 : la CARCOM reprend, ligne par ligne, les
+#: âges et les durées de l'Arrco puis de l'Agirc-Arrco, par génération depuis
+#: 1983, avec les valeurs que le chargeur exige
+#: (`docs/feuille_de_route/191/2026-12-03-carcom-integree.md`).
+VALEURS_DE_REPLI = 400
 #: Les renvois, en séries, qui ne citent pas le texte qui les fait. Relevé de
 #: 230 à 232 le 2 décembre 2026 : la fiche de la CANSSM cite les trois textes
 #: que l'État cite, et laisse sans texte, comme lui, l'âge et la durée par
 #: génération. Relevé à 233 le 3 décembre 2026 : l'âge légal par génération
 #: de la rente de la CCI de Roubaix, sans texte comme celui de l'État.
-RENVOIS_SANS_TEXTE = 233
+#: Relevé à 237 le 3 décembre 2026 : les renvois par génération de la CARCOM,
+#: sans texte comme ceux de l'Arrco et de l'Agirc-Arrco qu'elle reprend.
+RENVOIS_SANS_TEXTE = 237
 #: Les copies d'avant réforme encore dans le dépôt.
 COPIES_D_AVANT_REFORME = ()
 #: Les versions que le moteur lit, sans leurs deux preuves ni ce qui manque.

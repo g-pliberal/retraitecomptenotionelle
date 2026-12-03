@@ -518,22 +518,38 @@ def test_la_coupe_ne_change_pas_ce_que_le_moteur_lit():
         *asf["exonerations"],
         {"motifs": ["taux_plein_a_soixante_cinq_ans"],
          "regimes": ["agirc", "agirc_arrco", "agirc_entreprises_nouvelles", "arrco",
-                     "arrco_tranche_2", "arrco_tranche_2_entreprises_nouvelles", "unirs"]}]}
+                     "arrco_tranche_2", "arrco_tranche_2_entreprises_nouvelles", "unirs"]},
+        # Les mineurs de fond, sans coefficient dès soixante ans pour trente
+        # ans de services miniers (accord de 1961, annexe A, article 19, 4 ;
+        # accord de 2017, article 85, 1 ; tests/test_carcom.py).
+        {"motifs": ["mineur_de_fond"],
+         "regimes": ["agirc_arrco", "arrco", "arrco_tranche_2",
+                     "arrco_tranche_2_entreprises_nouvelles", "carcom", "unirs"]}],
+        "mineurs_de_fond": {"age": 60, "services_annees": 30, "regime_des_services": "mines"}}
+    # Depuis 2019, l'article 85, 1 vise la retraite complémentaire entière, les
+    # points de l'Agirc d'avant 2019 compris ; de 2011 à 2018, l'annexe A de
+    # l'accord de 1961 n'exonère que les régimes de l'Arrco.
+    unifie = {**parents, "exonerations": [
+        *parents["exonerations"][:-1],
+        {**parents["exonerations"][-1], "regimes": [
+            "agirc", "agirc_arrco", "agirc_entreprises_nouvelles", "arrco", "arrco_tranche_2",
+            "arrco_tranche_2_entreprises_nouvelles", "carcom", "unirs"]}]}
     # La version en vigueur nomme en outre le taux plein de la carrière longue
     # (L. 351-8, 4° ter, pensions prenant effet à compter du 1er septembre
     # 2023), que la complémentaire suit comme les autres (article 84, 3, de
     # l'accord de 2017 ; tests/test_sauvegarde_de_2023.py).
-    en_vigueur = {**parents, "exonerations": [
-        {**parents["exonerations"][0],
-         "motifs": [*parents["exonerations"][0]["motifs"], "taux_plein_carriere_longue"]},
-        *parents["exonerations"][1:]]}
+    en_vigueur = {**unifie, "exonerations": [
+        {**unifie["exonerations"][0],
+         "motifs": [*unifie["exonerations"][0]["motifs"], "taux_plein_carriere_longue"]},
+        *unifie["exonerations"][1:]]}
     assert not any("trimestres_manquants_des_l_age_legal" in v["contenu"]["parametres"]
                    for v in _versions(ANTICIPATION) if v not in versions)
     lus = {}
     for v in versions:
         debut = _bornes(v, "liquidation.date_effet")[0]
         quand = ("asf" if debut < date(2011, 7, 1)
-                 else "parents" if debut < date(2023, 3, 16) else "en_vigueur")
+                 else "parents" if debut < date(2019, 1, 1)
+                 else "unifie" if debut < date(2023, 3, 16) else "en_vigueur")
         parametres = dict(v["contenu"]["parametres"])
         assert parametres.pop("trimestres_manquants_des_l_age_legal", None) == (
             debut < date(2023, 3, 16)), v["id"]
@@ -547,6 +563,7 @@ def test_la_coupe_ne_change_pas_ce_que_le_moteur_lit():
         lus.setdefault(quand, set()).add(json.dumps(parametres, sort_keys=True))
     assert lus == {"asf": {json.dumps(asf, sort_keys=True)},
                    "parents": {json.dumps(parents, sort_keys=True)},
+                   "unifie": {json.dumps(unifie, sort_keys=True)},
                    "en_vigueur": {json.dumps(en_vigueur, sort_keys=True)}}
 
 

@@ -242,7 +242,18 @@ export function ouvrir(moteur, releve, regimes = null) {
     sansLaBase = new Set(codes.filter(devance));
     const suitSaBase = codes.some((code) => !SANS_LEUR_BASE.has(code)
       && !ETAGES_DE_BASE.has(moteur.catalogue.obtenir(code).etage) && !devance(code));
-    reference = suitSaBase ? bases : { ...reference, requis: bases.requis };
+    // La CARCOM, complémentaire en points de l'Arrco qui se demande à son
+    // âge, oppose la durée du taux plein que sa ligne lit, celle du régime
+    // général (accord du 23 décembre 1996, article 2 ; accord du 13 novembre
+    // 2003) : non celle du régime des mines, cent vingt trimestres, qu'est
+    // sa base ; la tranche 2 qui part avec elle, de même.
+    const siennes = codes.filter((code) => SANS_LEUR_BASE.has(code))
+      .map((code) => periodeDeLiquidation(moteur.catalogue.obtenir(code),
+        carriere.dateLiquidation))
+      .filter((periode) => periode !== null && periode.abattement_points === "agirc_arrco");
+    const requis = siennes.length === 0 ? bases.requis
+      : Math.max(...siennes.map((periode) => dureeRequise(moteur, periode, carriere)[0]));
+    reference = suitSaBase ? { ...bases, requis } : { ...reference, requis };
   }
   // UNE COMPLÉMENTAIRE QUI DEVANCE LE RÉGIME GÉNÉRAL, partie seule ou avec une
   // autre base — la pension de la CNRACL d'une infirmière de catégorie

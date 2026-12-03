@@ -628,14 +628,16 @@ def test_le_mineur_passe_sa_limite_dans_l_interet_du_service(simulateur):
     limite », maintien sans borne, présumé accordé autant que le départ saisi
     le demande. Né en 1930, il a cinquante-cinq ans en 1985, et né en 1950, en
     2005 : parti à soixante ans, il n'est pas radié, et sa pension part de son
-    départ."""
+    départ, avec sa complémentaire, la CARCOM, que le statut route depuis
+    1961 (tests/test_carcom.py)."""
     moteur = simulateur.scenario_actuel
     for naissance, version in ((1930, "decret_de_1954"), (1950, "article_125_de_1993")):
         carriere = _simple(simulateur, "mineur", naissance, 60)
         radiation = limite_age.radiation(moteur, carriere)
         assert (radiation.fiche, radiation.version, radiation.limite, radiation.age,
                 sorted(radiation.regimes)) \
-            == (limite_age.FICHE_MINES, version, 55.0, 60.0, ["mines"]), naissance
+            == (limite_age.FICHE_MINES, version, 55.0, 60.0,
+                ["arrco_tranche_2", "carcom", "mines"]), naissance
         assert not radiation.forcee and radiation.date == carriere.date_liquidation
         assert _reculs(radiation) == [
             (limite_age.MAINTIEN_DANS_L_INTERET_DU_SERVICE, 55.0, 60.0, True)]

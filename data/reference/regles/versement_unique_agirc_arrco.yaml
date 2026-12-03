@@ -13,6 +13,7 @@ regimes:
 - arrco_tranche_2
 - arrco_tranche_2_entreprises_nouvelles
 - arrco_cultes
+- carcom
 - agirc
 - agirc_entreprises_nouvelles
 - agirc_arrco
@@ -84,7 +85,7 @@ versions:
     parametres:
       existe: true
       allocations:
-      - regimes: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, arrco_cultes]
+      - regimes: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, arrco_cultes, carcom]
         seuil_points: 100
         seuil_compris: true
       - regimes: [agirc, agirc_entreprises_nouvelles]
@@ -123,7 +124,7 @@ versions:
       existe: true
       allocations:
       - regimes: [agirc_arrco, arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles,
-          arrco_cultes, agirc, agirc_entreprises_nouvelles]
+          arrco_cultes, carcom, agirc, agirc_entreprises_nouvelles]
         seuil_points: 100
         seuil_compris: true
         point: agirc_arrco
@@ -152,7 +153,7 @@ versions:
       existe: true
       allocations:
       - regimes: [agirc_arrco, arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles,
-          arrco_cultes, agirc, agirc_entreprises_nouvelles]
+          arrco_cultes, carcom, agirc, agirc_entreprises_nouvelles]
         seuil_points: 100
         seuil_compris: true
         point: agirc_arrco
@@ -180,7 +181,7 @@ versions:
       existe: true
       allocations:
       - regimes: [agirc_arrco, arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles,
-          arrco_cultes, agirc, agirc_entreprises_nouvelles]
+          arrco_cultes, carcom, agirc, agirc_entreprises_nouvelles]
         seuil_points: 100
         seuil_compris: true
         point: agirc_arrco
@@ -206,7 +207,7 @@ versions:
       existe: true
       allocations:
       - regimes: [agirc_arrco, arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles,
-          arrco_cultes, agirc, agirc_entreprises_nouvelles]
+          arrco_cultes, carcom, agirc, agirc_entreprises_nouvelles]
         seuil_points: 100
         seuil_compris: true
         point: agirc_arrco
@@ -232,7 +233,7 @@ versions:
       existe: true
       allocations:
       - regimes: [agirc_arrco, arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles,
-          arrco_cultes, agirc, agirc_entreprises_nouvelles]
+          arrco_cultes, carcom, agirc, agirc_entreprises_nouvelles]
         seuil_points: 100
         seuil_compris: true
         point: agirc_arrco
@@ -261,7 +262,7 @@ versions:
       existe: true
       allocations:
       - regimes: [agirc_arrco, arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles,
-          arrco_cultes, agirc, agirc_entreprises_nouvelles]
+          arrco_cultes, carcom, agirc, agirc_entreprises_nouvelles]
         seuil_points: 100
         seuil_compris: true
         point: agirc_arrco

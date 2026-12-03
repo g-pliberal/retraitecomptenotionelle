@@ -32,11 +32,11 @@ def _ecrits():
             yield chemin.name, brut
 
 
-def test_les_quatre_vingt_deux_regimes_calcules_sont_ecrits_en_quatre_blocs():
+def test_les_quatre_vingt_trois_regimes_calcules_sont_ecrits_en_quatre_blocs():
     ecrits = dict(_ecrits())
     calcules = [c.name for c, f in fichiers_de_regimes(RACINE_DONNEES) if "liquidation" in f]
     assert sorted(ecrits) == sorted(calcules)
-    assert len(ecrits) == 82  # la CCI de Roubaix, le 3 décembre 2026
+    assert len(ecrits) == 83  # la CARCOM, le 3 décembre 2026
     for nom, brut in ecrits.items():
         assert "periodes" not in brut, nom
         assert {"structure", "liquidation", "cotisation"} <= set(brut), nom

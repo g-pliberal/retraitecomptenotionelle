@@ -164,7 +164,7 @@ export const OUTRE_MER = new Set(["cafat_nouvelle_caledonie", "cps_polynesie",
   "cps_polynesie_tranche_b", "cps_saint_pierre_et_miquelon", "cssm_mayotte",
   "wallis_et_futuna", "fonctionnaires_pacifique", "crfm_mayotte", "elus_pacifique"]);
 export const AGIRC_ARRCO = new Set(["agirc", "agirc_arrco", "agirc_entreprises_nouvelles",
-  "arrco", "arrco_cultes", "arrco_tranche_2", "arrco_tranche_2_entreprises_nouvelles",
+  "arrco", "arrco_cultes", "arrco_tranche_2", "carcom", "arrco_tranche_2_entreprises_nouvelles",
   "igrante", "ipacte", "regimes_professionnels_integres", "unirs"]);
 export const INDEPENDANTS = new Set(["artisan", "commercant", "micro_entrepreneur",
   "liberal_non_reglemente", "gerant_debit_tabac"]);

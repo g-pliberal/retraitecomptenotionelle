@@ -1050,7 +1050,9 @@ affiliations:
     famille: special
     releve_par: salarie_prive_non_cadre
     periodes:
-      - {debut: 1930, fin: null, regimes: [mines], entres_avant: 2010-09}
+      - {debut: 1930, fin: 1960, regimes: [mines], entres_avant: 2010-09}
+      - {debut: 1961, fin: 2018, regimes: [mines, carcom, arrco_tranche_2], entres_avant: 2010-09}
+      - {debut: 2019, fin: null, regimes: [mines, carcom], entres_avant: 2010-09}
       - {debut: 2010, fin: 2018, regimes: [regime_general, arrco, arrco_tranche_2],
          entres_depuis: 2010-09}
       - {debut: 2019, fin: null, regimes: [regime_general, agirc_arrco],
@@ -1060,7 +1062,15 @@ affiliations:
       n° 2010-975 du 27 août 2010) ; celui qui était déjà là le garde jusqu'à
       sa retraite. La borne était écrite « 2011 », ce qui prêtait le régime au
       recruté d'octobre 2010 : elle est au mois, maintenant que la carrière
-      date l'entrée.
+      date l'entrée. Sa complémentaire est celle des ouvriers des
+      Charbonnages, la CARCOM (protocole UNIRS–Charbonnages de France du
+      25 avril 1960, arrêté du 6 novembre 1967, JORFTEXT000000849607), en
+      points de l'Arrco puis de l'Agirc-Arrco (fiche `carcom`), routée depuis
+      1961 ; la tranche 2 de l'Arrco jusqu'en 2018, comme pour le salarié non
+      cadre. Les services d'avant 1961 ne sont pas validés : le protocole qui
+      le dirait n'est pas lu. Les employés, techniciens et agents de maîtrise,
+      qui avaient leur caisse de 1948 à 1970 (la CAREM), sont routés comme les
+      ouvriers, faute d'un statut à eux (décision C du 29 novembre 2026).
 
   agent_cci_roubaix:
     libelle: Employé de l'ancienne chambre de commerce et d'industrie de Roubaix

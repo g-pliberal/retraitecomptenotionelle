@@ -150,7 +150,10 @@ def test_la_majoration_des_mines_reste_hors_de_leur_cotisation():
     accessoires, à l'exception de ceux mentionnés aux articles 139 et 141 »
     (décret n° 46-2769, art. 91) : la majoration d'un dixième pour trois
     enfants (art. 139) n'en paie pas, et la part de la cotisation dans la
-    pension majorée tombe à 0,50 % divisés par 1,1."""
+    pension majorée tombe à 0,50 % divisés par 1,1. Depuis le 3 décembre 2026,
+    la complémentaire de la CARCOM s'y ajoute, qui ne paie pas la cotisation
+    des mines : la part se rapporte à la pension entière, majorations
+    comprises."""
     comparaison, montants = _simuler({
         "naissance": "1960-03-01", "sexe": "M", "statut": "mineur",
         "debut": "1980-09-01", "liquidation": "2020-03-01", "unite_revenu": "moyen",
@@ -161,8 +164,11 @@ def test_la_majoration_des_mines_reste_hors_de_leur_cotisation():
                      if a.code == "majoration_enfants" for code, part in a.par_regime
                      if code == "mines")
     assert majoration == pytest.approx(0.1 * mines)
+    total = sum(p.montant for p in actuel.pensions_par_regime) + sum(
+        a.montant for a in actuel.avantages_appliques if a.code == "majoration_enfants")
+    assert any(p.regime == "carcom" and p.montant > 0 for p in actuel.pensions_par_regime)
     assert module("contexte").part_des_regimes_speciaux(
-        montants.bareme, actuel) == pytest.approx(0.005 / 1.1)
+        montants.bareme, actuel) == pytest.approx(0.005 * mines / total)
 
 
 def test_une_ligne_paie_le_taux_de_son_regime(pensions):

@@ -69,11 +69,11 @@
 # nombre d'enfants à partir de zéro, le dernier valant au-delà.
 regimes,acquis_debut,acquis_fin,servi_debut,servi_fin,bareme,fiabilite
 arrco arrco_tranche_2 arrco_tranche_2_entreprises_nouvelles unirs,1900,1998,1900,2100,0 0 0 0.10 0.15 0.20 0.25 0.30,moyenne
-arrco arrco_tranche_2 arrco_tranche_2_entreprises_nouvelles arrco_cultes,1999,2011,1900,2100,0 0 0 0.05,haute
-arrco arrco_tranche_2 arrco_tranche_2_entreprises_nouvelles arrco_cultes,2012,2018,1900,2100,0 0 0 0.10,haute
+arrco arrco_tranche_2 arrco_tranche_2_entreprises_nouvelles arrco_cultes carcom,1999,2011,1900,2100,0 0 0 0.05,haute
+arrco arrco_tranche_2 arrco_tranche_2_entreprises_nouvelles arrco_cultes carcom,2012,2018,1900,2100,0 0 0 0.10,haute
 agirc agirc_entreprises_nouvelles,1900,2011,1900,1994,0 0 0 0.10 0.15 0.20 0.25 0.30,moyenne
 agirc agirc_entreprises_nouvelles,1900,2011,1995,1995,0 0 0 0.096 0.144 0.192 0.24 0.288,moyenne
 agirc agirc_entreprises_nouvelles,1900,2011,1996,1996,0 0 0 0.085 0.1275 0.17 0.2125 0.255,moyenne
 agirc agirc_entreprises_nouvelles,1900,2011,1997,2100,0 0 0 0.08 0.12 0.16 0.20 0.24,haute
 agirc agirc_entreprises_nouvelles,2012,2018,1900,2100,0 0 0 0.10,haute
-agirc_arrco arrco_cultes,2019,2100,1900,2100,0 0 0 0.10,haute
+agirc_arrco arrco_cultes carcom,2019,2100,1900,2100,0 0 0 0.10,haute

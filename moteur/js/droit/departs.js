@@ -645,8 +645,17 @@ export function departsEtDemandes(moteur, carriereSaisie) {
   // suivent la base, mais la devancent au départ déclaré quand elle n'ouvre
   // pas encore et qu'elles s'ouvrent déjà : « au plus tôt dix ans avant »
   // l'âge normal (article 16, I). Avant leur âge, elles suivent la base.
+  // La tranche 2 de l'Arrco du mineur partage les années de la CARCOM, qui
+  // n'est servie qu'à soixante ans (décision A du 29 novembre 2026) : elle
+  // part avec elle, sans la devancer.
+  const aLeurAge = new Set(unites.map((unite, i) => [unite, i])
+    .filter(([unite]) => unite.size === 1 && SANS_LEUR_BASE.has([...unite][0]))
+    .map(([, i]) => i));
   const propres = new Map();
-  for (const code of suivies.keys()) {
+  for (const [code, indices] of suivies) {
+    if ([...indices].some((i) => aLeurAge.has(i))) {
+      continue;
+    }
     const periode = liquidationDe(moteur, code, carriere);
     if (periode !== null
         && ouvrirLeDroit.ageAuPlusTotSansLaBase(moteur, periode, carriere) !== null) {

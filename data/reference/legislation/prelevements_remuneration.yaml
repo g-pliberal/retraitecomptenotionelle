@@ -991,6 +991,7 @@ pensions:
       - arrco_tranche_2
       - agirc_entreprises_nouvelles
       - arrco_tranche_2_entreprises_nouvelles
+      - carcom
       - unirs
       - regimes_professionnels_integres
       - ircantec

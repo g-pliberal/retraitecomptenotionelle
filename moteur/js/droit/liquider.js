@@ -3870,8 +3870,29 @@ export function exonereParMotif(moteur, regle, periode, carriere, ageLiquidation
         && parentAuTauxPleinDuRegimeGeneral(moteur, carriere, ageLiquidation)) {
       return true;
     }
+    if (motifs.includes("mineur_de_fond")
+        && mineurDeFond(moteur, regle.mineurs_de_fond, carriere, ageLiquidation)) {
+      return true;
+    }
   }
   return false;
+}
+
+/**
+ * Le mineur de fond : « 30 ans de services miniers validés par la CANSSM,
+ * dont 15 ans au fond », sans coefficient « à partir de 60 ans » (accord du
+ * 8 décembre 1961, annexe A, article 19, 4, du 1er juillet 2011 ; accord du
+ * 17 novembre 2017, article 85, 1). Les services sont les années des statuts
+ * que le régime des services route ; le modèle ne sait pas qui a travaillé au
+ * fond, et tient les quinze ans pour acquis de qui a les trente.
+ */
+export function mineurDeFond(moteur, regle, carriere, ageLiquidation) {
+  if (regle == null || ageLiquidation + 1e-9 < regle.age) {
+    return false;
+  }
+  const { servies } = ouvrir.servicesDansLeRegime(
+    moteur, { regime: regle.regime_des_services }, carriere);
+  return servies + 1e-9 >= regle.services_annees;
 }
 
 /**

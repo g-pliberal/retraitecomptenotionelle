@@ -1,0 +1,289 @@
+# Fiche préparée le 24 novembre 2026 hors du dépôt, relue le 29 novembre
+# (dossier du projet architecture/complementaires-des-mines/), intégrée le
+# 3 décembre 2026. Marques : [LU] lu dans le texte cité ; [HYPOTHÈSE] valeur
+# d'attente, non lue, le texte à lire nommé ; [À LIRE] faute du texte. Le texte
+# qui manque d'abord : le protocole du 25 avril 1960 entre l'UNIRS et les
+# Charbonnages de France, que le Journal officiel ne publie pas (il n'imprime,
+# le 11 janvier 1968, vue 32, que l'avis d'approbation de son avenant du
+# 30 juin 1967) : archives de l'Agirc-Arrco (ex-UNIRS), des Charbonnages de
+# France ou de l'ANGDM.
+code: carcom
+rang: 145
+nom: >-
+  Régime complémentaire de retraite des ouvriers mineurs des Charbonnages de
+  France (Caisse de retraite complémentaire des ouvriers mineurs, CARCOM), dans
+  l'UNIRS et l'Arrco, puis l'Agirc-Arrco
+famille: complementaire_prive
+etage: complementaire
+source_id: agirc_arrco_points   # [HYPOTHÈSE] ses points sont ceux de l'Arrco ; une source propre quand le protocole sera lu
+fiabilite: estimee
+creation: 1961     # [LU] protocole UNIRS–Charbonnages de France du 25 avril 1960 (titre de l'arrêté du 6 novembre 1967, JORFTEXT000000849607) ; caisse créée le 25 avril 1961 (sa fiche chez Malakoff Humanis, relevée le 28 septembre 2026)
+fermeture: null    # ses mineurs y cotisent depuis 2019 en points de l'Agirc-Arrco, comme l'Arrco des cultes ; le régime des mines est fermé aux recrutés depuis le 1er septembre 2010 (décret n° 2010-975)
+extinction: null
+succede_a: []
+integre_dans: null # ses points passent à l'Agirc-Arrco au 1er janvier 2019 (points_de), la fiche reste pour ses règles de liquidation
+population: >-
+  Ouvriers des Charbonnages de France et des houillères de bassin, affiliés
+  au régime spécial de la sécurité sociale dans les mines ; depuis 1995 la
+  caisse, devenue interprofessionnelle, affilie aussi d'autres salariés, que
+  le modèle range ailleurs. Ce sont ses points de l'Arrco, puis de
+  l'Agirc-Arrco, servis sous une règle propre aux mineurs de fond.
+hors_repartition: false
+inventaire:
+  section: prive_complementaires
+  rang: 55
+  gestionnaire: agirc_arrco
+  nom: Caisse de retraite complémentaire des ouvriers mineurs (CARCOM)
+  population: Ouvriers mineurs des Charbonnages de France
+  couverture: partiel
+  statuts: [mineur]
+  textes:
+    - {reference: "avis de l'arrêté du 6 novembre 1967 approuvant « l'avenant en date du 30 juin 1967 au protocole d'accord du 25 avril 1960 » entre l'UNIRS et les Charbonnages de France, Journal officiel du 11 janvier 1968, p. 456 ; ni le protocole ni l'avenant ne sont publiés", id: JORFTEXT000000849607}
+    - {reference: "arrêté du 26 octobre 1990 approuvant les modifications des statuts de la caisse de retraites complémentaires des ouvriers mineurs (Carcom)", id: JORFTEXT000000526094}
+    - {reference: "arrêté du 10 juillet 1992 approuvant la modification des statuts de la Caisse de retraite complémentaire des ouvriers mineurs", id: JORFTEXT000000359644}
+    - {reference: "arrêté du 31 janvier 1995 : la caisse « prend la dénomination de Caisse interprofessionnelle de retraites complémentaires (Carcom) »", id: JORFARTI000001551380}
+    - {reference: "accord national interprofessionnel du 17 novembre 2017 relatif au régime Agirc-Arrco, article 85, 1, « Mineurs de fond » (KALIARTI000054087466, hors JORF)", id: null}
+    - {reference: "décret n° 2004-1466 du 23 décembre 2004 relatif à l'ANGDM, article 2, 3° (allocations de raccordement, allocations anticipées de retraite complémentaire)", id: LEGIARTI000036405021}
+  manque: >-
+    Le protocole de 1960 n'est pas publié au Journal officiel, qui n'imprime
+    en 1968 que l'avis d'approbation de son avenant du 30 juin 1967 : le taux
+    de cotisation, la part de l'ouvrier, la validation des services d'avant
+    1961 et l'âge de la liquidation avant 2011 sont ceux de l'Arrco, par
+    hypothèse. La condition
+    des quinze ans au fond n'est pas connue du modèle, qui la tient pour
+    remplie par tout ouvrier de trente ans de services. L'allocation que
+    l'employeur, puis l'ANGDM, verse du départ du mineur à ses soixante ans
+    (« allocations anticipées de retraite complémentaire », décret
+    n° 2004-1466, art. 2, 3°) n'est pas servie : son barème est dans des
+    protocoles non publiés.
+structure:
+  type_calcul: points
+  points_de:
+    - {du: 1961-01-01, regime: arrco}         # [HYPOTHÈSE] le premier appel de cotisations n'est pas lu ; l'UNIRS signe le protocole en 1960 et fonde l'Arrco en décembre 1961
+    - {du: 2019-01-01, regime: agirc_arrco}   # [LU] régime unifié, accord du 17 novembre 2017
+liquidation:
+  # Chaque ligne reprend les valeurs de la ligne de même date de la fiche
+  # `arrco` (puis `agirc_arrco`) ; les coupures sont celles où la règle des
+  # mineurs change, au jour. Cette règle est une exonération du coefficient
+  # d'anticipation : elle va, comme celles des mères de famille ouvrières ou
+  # des anciens combattants, à la fiche `coefficients_anticipation_agirc_arrco`,
+  # par un motif `mineur_de_fond` à créer (LISEZ-MOI.md, adoption, étape 3),
+  # qui vaut aussi pour l'employé des mines de quinze ans au fond.
+  - du: 1961-01-01
+    au: 1983-04-01
+    age_ouverture: 60                 # [HYPOTHÈSE] l'Arrco du temps ; le protocole de 1960 peut avoir dit cinquante-cinq ans
+    age_taux_plein: 65                # [HYPOTHÈSE] idem
+    duree_requise_trimestres: null
+    taux_plein: 1.0
+    abattement_points: coefficients_anticipation_agirc_arrco
+    plafond_majoration_regime: arrco
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: 0.01
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [majoration_enfants, reversion]
+    notes: >-
+      [À LIRE] Le protocole du 25 avril 1960 et son avenant du 30 juin 1967,
+      approuvé le 6 novembre 1967, qu'aucun JO ne publie : à quel âge
+      l'ouvrier parti à cinquante ou cinquante-cinq ans touchait sa
+      complémentaire, et sous quel coefficient. En attendant, les
+      règles de l'Arrco de la même période (fiche `arrco`).
+  - du: 1983-04-01
+    au: 1997-01-01
+    age_ouverture: 60
+    age_ouverture_par_generation: age_legal_par_generation
+    age_taux_plein: 65
+    duree_requise_trimestres: null
+    duree_requise_par_generation: duree_requise_par_generation
+    taux_plein: 1.0
+    abattement_points: coefficients_anticipation_agirc_arrco
+    plafond_majoration_regime: arrco
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: 0.01
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [majoration_enfants, reversion]
+    notes: >-
+      [HYPOTHÈSE] La structure financière exonère de soixante à soixante-cinq
+      ans qui a la durée du taux plein ; ses bénéficiaires de 1983 à 1996 ne
+      sont pas lus (fiche `coefficients_anticipation_agirc_arrco`, version
+      `structure_financiere`) : les mineurs y étaient-ils ? Ils y sont en 1997.
+  - du: 1997-01-01
+    au: 2004-01-01
+    age_ouverture: 60
+    age_ouverture_par_generation: age_legal_par_generation
+    age_taux_plein: 65
+    duree_requise_trimestres: null
+    duree_requise_par_generation: duree_requise_par_generation
+    taux_plein: 1.0
+    abattement_points: coefficients_anticipation_agirc_arrco
+    plafond_majoration_regime: arrco
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: 0.01
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [majoration_enfants, reversion]
+    notes: >-
+      [LU, par la fiche `coefficients_anticipation_agirc_arrco`, versions
+      `structure_financiere_de_1996` et `regime_unique_arrco_1999`] Accord du
+      23 décembre 1996, article 2 : de soixante à soixante-cinq ans, avec la
+      durée du taux plein et la pension de vieillesse liquidée, pas de
+      coefficient pour les salariés en activité, les chômeurs, « les mineurs
+      et les anciens combattants d'Afrique du Nord » ; l'AGFF reprend la
+      structure financière le 1er avril 2001 « aux mêmes conditions ». Le
+      mineur parti à cinquante ou cinquante-cinq ans avec ses trente ans de
+      services n'a pas toujours la durée du taux plein du régime général : il
+      prend alors le coefficient de son âge. Une question écrite du 22 janvier
+      2001 (n° 56746, sans réponse) décrit « un coefficient de minoration de
+      22 % sur la retraite complémentaire (CARCOM) » pour qui part « avant
+      l'âge de soixante ans » : 0,78 est le coefficient de soixante ans, celui
+      du mineur sans la durée du taux plein. Lecture la plus vraisemblable, à
+      confirmer par les statuts de la caisse. Le modèle exonère déjà, de
+      soixante à soixante-cinq ans, quiconque a la durée : le mineur qui l'a
+      est servi comme le texte le veut, sans motif à ajouter.
+  - du: 2004-01-01
+    au: 2011-01-01
+    age_ouverture: 60
+    age_ouverture_par_generation: age_legal_par_generation
+    age_taux_plein: 65
+    duree_requise_trimestres: null
+    duree_requise_par_generation: duree_requise_par_generation
+    taux_plein: 1.0
+    abattement_points: coefficients_anticipation_agirc_arrco
+    plafond_majoration_regime: arrco
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: 0.01
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [majoration_enfants, reversion]
+    notes: >-
+      [LU, fiche des coefficients, version `accord_du_13_novembre_2003`] De
+      soixante à soixante-cinq ans, sans coefficient pour qui a liquidé à taux
+      plein sa pension du régime général ou agricole ; les mineurs n'y sont
+      pas nommés, et leur pension des mines n'est ni l'une ni l'autre. [À LIRE]
+      Si la règle des mineurs de fond de l'annexe A, article 19, 4, existe
+      déjà : la fiche des coefficients ne la lit qu'à partir du 1er juillet
+      2011.
+  - du: 2011-01-01
+    au: 2011-07-01
+    age_ouverture: 60
+    age_ouverture_par_generation: age_legal_par_generation
+    age_taux_plein: 65
+    age_taux_plein_par_generation: age_annulation_decote
+    duree_requise_trimestres: null
+    duree_requise_par_generation: duree_requise_par_generation
+    taux_plein: 1.0
+    abattement_points: coefficients_anticipation_agirc_arrco
+    plafond_majoration_regime: arrco
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: 0.01
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [majoration_enfants, reversion]
+    notes: >-
+      La ligne de l'Arrco du 1er janvier 2011 (âge du taux plein par
+      génération, loi n° 2010-1330), la règle des mineurs n'étant lue qu'au
+      1er juillet 2011.
+  - du: 2011-07-01
+    au: 2019-01-01
+    age_ouverture: 60
+    age_ouverture_par_generation: age_legal_par_generation
+    age_ouverture_services: 60       # accord de 1961, annexe A, art. 19, 4 ; accord de 2017, art. 85, 1
+    services_ouverture_annees: 30
+    age_taux_plein: 65
+    age_taux_plein_par_generation: age_annulation_decote
+    duree_requise_trimestres: null
+    duree_requise_par_generation: duree_requise_par_generation
+    taux_plein: 1.0
+    abattement_points: coefficients_anticipation_agirc_arrco
+    plafond_majoration_regime: arrco
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: 0.01
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [majoration_enfants, reversion]
+    notes: >-
+      [LU, fiche des coefficients, versions `accord_du_18_mars_2011` et
+      `accord_du_30_octobre_2015`] Accord du 8 décembre 1961, annexe A,
+      article 19, « 4 - Mineurs de fond », qui ont « 30 ans de services
+      miniers » validés par la caisse des mines, dont quinze au fond : sans
+      coefficient dès soixante ans, durée ou non. C'est le motif
+      `mineur_de_fond` à créer dans la fiche des coefficients ; le modèle ne
+      sait pas qui a travaillé au fond, et le tient pour vrai de tout ouvrier
+      de trente ans de services (`manque`).
+  - du: 2019-01-01
+    au: 2024-01-01
+    age_ouverture: 62
+    age_ouverture_par_generation: age_legal_par_generation
+    age_ouverture_services: 60       # accord de 1961, annexe A, art. 19, 4 ; accord de 2017, art. 85, 1
+    services_ouverture_annees: 30
+    age_taux_plein: 67
+    age_taux_plein_par_generation: age_annulation_decote
+    duree_requise_trimestres: 172
+    duree_requise_par_generation: duree_requise_par_generation
+    taux_plein: 1.0
+    abattement_points: coefficients_anticipation_agirc_arrco
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [majoration_enfants, reversion, coefficient_solidarite]
+    notes: >-
+      [LU le 24 novembre 2026, index KALI] Accord national interprofessionnel
+      du 17 novembre 2017, article 85, 1, le même dans ses trois rédactions
+      (KALIARTI000036731928 du 1er janvier 2019, KALIARTI000047751205 du
+      16 mars 2023, KALIARTI000054087466 du 1er septembre 2025) : « Les
+      salariés, relevant du régime spécial de la sécurité sociale dans les
+      mines, qui ont accompli 30 ans de services miniers validés par la
+      CANSSM, dont 15 ans au fond dans un emploi au plus égal à l'échelle 12
+      (échelle 4,5 pour les mines de fer de l'Est), peuvent bénéficier d'une
+      retraite complémentaire liquidée sans application de coefficients
+      d'anticipation à partir de 60 ans. » Les autres prennent la règle
+      commune de la fiche `agirc_arrco`. Avant soixante ans, rien n'est servi
+      au mineur qui a les trente ans : l'ANGDM lui verse une allocation
+      (décret n° 2004-1466, art. 2, 3°) « établi[e] en fonction de leurs
+      points AGIRC-ARRCO » (mission flash de l'Assemblée nationale, mai
+      2021), hors du modèle (LISEZ-MOI.md, décision B).
+  - du: 2024-01-01
+    age_ouverture: 62
+    age_ouverture_par_generation: age_legal_par_generation
+    age_ouverture_services: 60       # accord de 1961, annexe A, art. 19, 4 ; accord de 2017, art. 85, 1
+    services_ouverture_annees: 30
+    age_taux_plein: 67
+    age_taux_plein_par_generation: age_annulation_decote
+    duree_requise_trimestres: 172
+    duree_requise_par_generation: duree_requise_par_generation
+    taux_plein: 1.0
+    abattement_points: coefficients_anticipation_agirc_arrco
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [majoration_enfants, reversion]
+    notes: >-
+      [LU] Le même article 85, 1. Le coefficient de solidarité disparaît comme
+      dans la fiche `agirc_arrco`.
+cotisation:
+  # [HYPOTHÈSE] Tranche 1 : les taux effectifs de la fiche `arrco`, puis de
+  # `agirc_arrco`, faute du protocole de 1960, que le JO ne publie pas. La
+  # tranche 2 reste routée à `arrco_tranche_2` jusqu'en 2018 et suit ici les
+  # lignes `tranche: 2` de l'Agirc-Arrco depuis 2019.
+  - {du: 1961-01-01, au: 1967-01-01, assiette: tranche_1, taux_cotisation_retraite: 0.025, part_salariale: 0.4}
+  - {du: 1967-01-01, au: 1971-01-01, assiette: tranche_1, taux_cotisation_retraite: 0.04, part_salariale: 0.4}
+  - {du: 1971-01-01, au: 1972-01-01, assiette: tranche_1, taux_cotisation_retraite: 0.041, part_salariale: 0.4}
+  - {du: 1972-01-01, au: 1973-01-01, assiette: tranche_1, taux_cotisation_retraite: 0.042, part_salariale: 0.4}
+  - {du: 1973-01-01, au: 1974-01-01, assiette: tranche_1, taux_cotisation_retraite: 0.043, part_salariale: 0.4}
+  - {du: 1974-01-01, au: 1983-01-01, assiette: tranche_1, taux_cotisation_retraite: 0.044, part_salariale: 0.4}
+  - {du: 1983-01-01, au: 1987-01-01, assiette: tranche_1, taux_cotisation_retraite: 0.046, part_salariale: 0.4}
+  - {du: 1987-01-01, au: 1988-01-01, assiette: tranche_1, taux_cotisation_retraite: 0.047, part_salariale: 0.4}
+  - {du: 1988-01-01, au: 1991-01-01, assiette: tranche_1, taux_cotisation_retraite: 0.048, part_salariale: 0.4}
+  - {du: 1991-01-01, au: 1992-01-01, assiette: tranche_1, taux_cotisation_retraite: 0.0492, part_salariale: 0.4}
+  - {du: 1992-01-01, au: 1996-01-01, assiette: tranche_1, taux_cotisation_retraite: 0.05, part_salariale: 0.4}
+  - {du: 1996-01-01, au: 1997-01-01, assiette: tranche_1, taux_cotisation_retraite: 0.05625, part_salariale: 0.4}
+  - {du: 1997-01-01, au: 1998-01-01, assiette: tranche_1, taux_cotisation_retraite: 0.0625, part_salariale: 0.4}
+  - {du: 1998-01-01, au: 1999-01-01, assiette: tranche_1, taux_cotisation_retraite: 0.06875, part_salariale: 0.4}
+  - {du: 1999-01-01, au: 2014-01-01, assiette: tranche_1, taux_cotisation_retraite: 0.075, part_salariale: 0.4}
+  - {du: 2014-01-01, au: 2015-01-01, assiette: tranche_1, taux_cotisation_retraite: 0.07625, part_salariale: 0.4}
+  - {du: 2015-01-01, au: 2019-01-01, assiette: tranche_1, taux_cotisation_retraite: 0.0775, part_salariale: 0.4}
+  - {du: 2019-01-01, assiette: tranche_1, taux_cotisation_retraite: 0.0787, taux_calcul_points: 0.062, part_salariale: 0.4002541296060991}
+  - {du: 2019-01-01, tranche: 2, assiette: tranche_2, taux_cotisation_retraite: 0.2159, taux_calcul_points: 0.17, part_salariale: 0.4001852709587772}
+servi:
+  - du: 1961-01-01
+    au: 2019-01-01
+    plafond_majoration_enfants: 1000.0   # celui de la fiche `arrco`
+    plafond_majoration_annee: 2011
+  - du: 2019-01-01
+    plafond_majoration_enfants: 2367.48  # celui de la fiche `agirc_arrco`
+    plafond_majoration_annee: 2025

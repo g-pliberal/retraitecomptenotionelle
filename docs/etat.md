@@ -4,7 +4,7 @@
 
 ## 1. Où en est-on
 
-**Les régimes.** L'inventaire en compte 114 : 36 modélisés, 46 partiels, 22 hors champ, 3 routages.
+**Les régimes.** L'inventaire en compte 115 : 36 modélisés, 47 partiels, 22 hors champ, 3 routages.
 
 Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, où un polypensionné compte dans chacune de ses caisses) :
 
@@ -29,7 +29,7 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 
 - Confrontées à au moins un exemple officiel : **70 sur 315** (232 exemples : 224 reproduits, 8 en écart connu, section 2).
 - Citées dans le code par leur identifiant : **142 sur 315**. Le lien entre une règle et le code qui l'applique n'existe pas encore pour les autres.
-- Désignées par les interrupteurs des fichiers de régime : **57 sur 315**, par 983 renvois ; chacune déclare la valeur que le moteur lit (`code.interrupteurs`) et dit ce qu'il en fait.
+- Désignées par les interrupteurs des fichiers de régime : **57 sur 315**, par 1 009 renvois ; chacune déclare la valeur que le moteur lit (`code.interrupteurs`) et dit ce qu'il en fait.
 - Mûres, sans rien qui manque à leur contrat : **236 sur 315**. Une fiche tirée d'un registre ne sait pas encore son domaine, ses régimes, son étape ni ses versions : ce qui lui manque est à faire (section 3).
 - Découpées en versions : **253 sur 315**, soit 1105 versions, dont 191 supposées ; le partage des versions se contrôle sur chacune.
 - Réformes du calendrier : 127, dont 10 déclarées non appliquées.
@@ -223,12 +223,12 @@ Non gardées : `complement_differentiel_rco / avant_le_complement`, `complement_
 | Assurance vieillesse des non-salariés agricoles (MSA) | 1 023 064 | Le barème en points de 1981 à 1989 se lit sur un revenu cadastral que le modèle n'a pas, et déduit du revenu par convention |
 | Retraite complémentaire obligatoire des non-salariés agricoles | 616 621 | Les points gratuits des chefs d'exploitation pour leurs années d'avant 2003 sont servis |
 | Caisse nationale d'assurance vieillesse des professions libérales, régime de base | 460 991 | Le libéral non réglementé installé depuis 2019 relève du régime général et du RCI, celui installé avant reste à la CNAVPL et à la Cipav : le statut `liberal_non_reglemen… |
-| Régime spécial de sécurité sociale dans les mines (CANSSM) | 86 133 | La complémentaire des mineurs n'est pas routée : le statut `mineur` ne cotise qu'au régime des mines. |
+| Régime spécial de sécurité sociale dans les mines (CANSSM) | 86 133 | La complémentaire des ouvriers est routée depuis le 3 décembre 2026 : la CARCOM, « caisse de retraites complémentaires des ouvriers mineurs » (protocole du 25 avril 1960… |
 | Caisse de retraite et de prévoyance des clercs et employés de notaires | 70 377 | Deux âges avant 2008 — soixante ans, ou cinquante-cinq pour l'assurée justifiant de vingt-cinq années de cotisations — et le moteur n'en porte qu'un : la fiche garde le… |
 | Régime des marins (ENIM) | 62 598 | La grille de 1951, estimée de la plus proche lue par le salaire moyen : le décret de 1951 n'a pas de texte indexé. |
 | Caisse nationale des barreaux français, régime de base | 16 590 | La retraite forfaitaire et la cotisation de croisière sont celles de chaque barème depuis 2016 |
 
-Et 38 régimes partiels sans effectif dans l'enquête (outre-mer, sections libérales, régimes fermés…).
+Et 39 régimes partiels sans effectif dans l'enquête (outre-mer, sections libérales, régimes fermés…).
 
 **Les règles approchées, absentes ou à vérifier**, avec ce que leur fiche dit de leur effet :
 

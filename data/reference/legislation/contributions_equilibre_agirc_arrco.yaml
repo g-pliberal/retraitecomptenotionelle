@@ -53,7 +53,7 @@ contributions:
 
   - code: asf
     libelle: "Cotisation à l'Association pour la gestion de la structure financière (ASF)"
-    regimes: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles,
+    regimes: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, carcom,
               agirc, agirc_entreprises_nouvelles]
     jusqu_au: 2001-03-31
     statuts_exclus:
@@ -114,7 +114,7 @@ contributions:
 
   - code: agff
     libelle: "Cotisation à l'Association pour la gestion du fonds de financement de l'Agirc et de l'Arrco (AGFF)"
-    regimes: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles,
+    regimes: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, carcom,
               agirc, agirc_entreprises_nouvelles]
     jusqu_au: 2018-12-31
     note: >-
@@ -205,7 +205,7 @@ contributions:
 
   - code: ceg
     libelle: "Contribution d'équilibre général (CEG)"
-    regimes: [agirc_arrco, arrco_cultes]
+    regimes: [agirc_arrco, arrco_cultes, carcom]
     note: >-
       Accord national interprofessionnel du 17 novembre 2017, article 37, 1° :
       « afin de financer plus particulièrement les charges d'anticipation du
@@ -226,7 +226,7 @@ contributions:
 
   - code: cet
     libelle: "Contribution d'équilibre technique (CET)"
-    regimes: [agirc_arrco]
+    regimes: [agirc_arrco, carcom]
     due_au_dela_de_plafonds: 1
     note: >-
       Accord national interprofessionnel du 17 novembre 2017, article 37, 2° :

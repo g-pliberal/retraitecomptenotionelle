@@ -207,6 +207,9 @@ def test_les_regimes_qu_un_texte_coupe_au_jour():
                        # arrêté du 21 mars 1983 agréant l'accord du 4 février
                        # 1983, « application à compter du 01-04-1983 »
                        "arrco", "arrco_tranche_2", "agirc_entreprises_nouvelles",
+                       # la même, et l'accord du 18 mars 2011 (annexe A,
+                       # article 19, 4, les mineurs de fond), au 1er juillet 2011
+                       "carcom",
                        # loi n° 2023-270, pensions prenant effet à compter du
                        # 1er septembre 2023
                        "cnavpl",

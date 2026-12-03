@@ -82,6 +82,11 @@ pivots:
     # Le barème est celui de l'Arrco puis de l'Agirc-Arrco, hors LEGI.
     - {texte: "Code de la sécurité sociale", num: L921-1, parametres: [affiliation]}
     - {texte: "Code de la sécurité sociale", num: R382-89, parametres: [assiette_forfaitaire, assiette_repere_smic]}
+  carcom:
+    # La complémentaire des ouvriers mineurs : son protocole de 1960 n'est pas
+    # publié ; ses points sont ceux de l'Arrco puis de l'Agirc-Arrco, que
+    # L. 921-4 rend obligatoires, comme ceux de l'Arrco.
+    - {texte: "Code de la sécurité sociale", num: L921-4, parametres: [obligation]}
   ipacte:
     # L'article 7 porte l'assiette ET le taux (4,25 / 8,25 %) ; aucun article d'âge.
     - {texte: "Décret n° 51-1445", num: "7", parametres: [assiette, taux_cotisation_retraite]}

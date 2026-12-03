@@ -90,16 +90,28 @@ def test_les_versions_datent_le_protocole_et_la_structure_financiere(simulateur)
     # régime général à soixante-cinq ans (accord du 18 mars 2011, article 1er ;
     # accord du 17 novembre 2017, article 84, 3), hors l'Arrco des cultes, dont
     # la pension de base est celle de la CAVIMAC. Et la demande, sans la
-    # base, « au plus tôt, 10 ans avant l'âge » du 1° de L. 351-8.
+    # base, « au plus tôt, 10 ans avant l'âge » du 1° de L. 351-8. Et le
+    # mineur de fond, dès soixante ans, pour trente ans de services miniers
+    # (accord de 1961, annexe A, article 19, 4 ; accord de 2017, article 85,
+    # 1 ; tests/test_carcom.py).
     parents = regle(FICHE, "2011-07-01")
     complementaires = ["agirc", "agirc_arrco", "agirc_entreprises_nouvelles", "arrco",
                        "arrco_tranche_2", "arrco_tranche_2_entreprises_nouvelles", "unirs"]
     assert parents == {**asf, "anticipation_maximale_annees": 10,
                        "regimes_anticipes": complementaires, "exonerations": [
         *asf["exonerations"],
-        {"motifs": [categories.FICHE_DES_SOIXANTE_CINQ_ANS], "regimes": complementaires}]}
-    assert regle(FICHE, "2016-01-01") == regle(FICHE, "2019-01-01") == parents
-    assert regle(FICHE, "2023-03-01") == parents
+        {"motifs": [categories.FICHE_DES_SOIXANTE_CINQ_ANS], "regimes": complementaires},
+        {"motifs": ["mineur_de_fond"],
+         "regimes": ["agirc_arrco", "arrco", "arrco_tranche_2",
+                     "arrco_tranche_2_entreprises_nouvelles", "carcom", "unirs"]}],
+        "mineurs_de_fond": {"age": 60, "services_annees": 30, "regime_des_services": "mines"}}
+    assert regle(FICHE, "2016-01-01") == parents
+    # Depuis 2019, la retraite complémentaire entière du mineur de fond,
+    # points de l'Agirc compris (accord de 2017, article 85, 1).
+    unifie = {**parents, "exonerations": [*parents["exonerations"][:-1], {
+        "motifs": ["mineur_de_fond"], "regimes": [*complementaires[:-1], "carcom", "unirs"]}]}
+    assert regle(FICHE, "2019-01-01") == regle(FICHE, "2023-03-01") == unifie
+    parents = unifie
     # La version en vigueur nomme aussi le taux plein de la carrière longue
     # (L. 351-8, 4° ter), que le régime général sert aux pensions prenant
     # effet à compter du 1er septembre 2023 : la complémentaire le suit
@@ -108,7 +120,7 @@ def test_les_versions_datent_le_protocole_et_la_structure_financiere(simulateur)
                                           "exonerations": [
         {"motifs": ["inaptitude", *categories.FICHES_DES_CATEGORIES,
                     categories.FICHE_DE_LA_CARRIERE_LONGUE], "regimes": None},
-        parents["exonerations"][1]]}
+        *parents["exonerations"][1:]]}
 
 
 # -- la structure financière, au 1er avril 1983 ------------------------------------

@@ -13,14 +13,16 @@ import { DateMois, MOIS_PAR_AN, origineDesAges } from "../calendrier.js";
  * base : elles forment une unité à elles. La CRPNPAC, ses deux tranches,
  * « dès lors qu'il réunit [...] 1° Avoir atteint l'âge de cinquante ans »
  * (R. 426-11 du code de l'aviation civile). La CAVOM, la CARPIMKO et la
- * CPRN, chacune à l'âge de ses statuts, avant la base ou après. Voir
- * `SANS_LEUR_BASE` (commun.py). L'Ircantec n'en est pas : elle suit la base,
+ * CPRN, chacune à l'âge de ses statuts, avant la base ou après. La CARCOM,
+ * celle des ouvriers mineurs, à soixante ans quand la pension des mines part
+ * à cinquante ou cinquante-cinq (décision A du 29 novembre 2026 : accord du
+ * 17 novembre 2017, article 85, 1 ; reprise de 1971). L'Ircantec n'en est pas : elle suit la base,
  * mais la devance quand celle-ci n'ouvre pas encore
  * (`ouvrir.ageAuPlusTotSansLaBase`, `departs.departsEtDemandes`).
  */
 export const SANS_LEUR_BASE = new Set(["carpv_complementaire", "cavec_complementaire",
   "cavom_complementaire", "carpimko_complementaire", "cprn_complementaire",
-  "crpnpac", "crpnpac_tranche_2"]);
+  "crpnpac", "crpnpac_tranche_2", "carcom"]);
 
 /** La fiche des coefficients d'anticipation de l'Ircantec (article 16). */
 export const FICHE_DES_COEFFICIENTS_IRCANTEC = "coefficient_anticipation_ircantec";

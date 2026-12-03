@@ -10,7 +10,7 @@ domaine: duree
 regimes: [agirc, agirc_arrco, agirc_entreprises_nouvelles, arrco, arrco_cultes,
   arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, asv_conventionnes,
   banque_de_france, cancava, cancava_avant_1973, carcdsf_complementaire,
-  carmf_complementaire, carpimko_complementaire, cavimac, cavp_complementaire,
+  carcom, carmf_complementaire, carpimko_complementaire, cavimac, cavp_complementaire,
   cipav_complementaire, cnavpl, cnbf, cnbf_complementaire, cnracl, comedie_francaise,
   crpcen, enseignants_prive_additionnel, fonction_publique_etat, fspoeie, ieg, igrante,
   ipacte, ircantec, ircec_raap, ircec_raap_taux_amenage, ircec_racd, ircec_racl,

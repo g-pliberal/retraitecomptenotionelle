@@ -415,7 +415,8 @@ test("la limite d'âge du mineur et le jour où elle naît sont ceux du Python",
     assert.deepEqual(
       [radiee.fiche, radiee.version, radiee.limite, radiee.age, [...radiee.regimes].sort(),
         radiee.forcee, radiee.date.rang],
-      [limiteAge.FICHE_MINES, version, 55, 60, ["mines"], false, carriere.dateLiquidation.rang]);
+      [limiteAge.FICHE_MINES, version, 55, 60, ["arrco_tranche_2", "carcom", "mines"], false,
+        carriere.dateLiquidation.rang]);
     assert.deepEqual(reculs(radiee), [[limiteAge.MAINTIEN_DANS_L_INTERET_DU_SERVICE, 55, 60, true]]);
     assert.equal(limiteAge.radier(scenario, carriere), carriere);
   }

@@ -179,6 +179,19 @@ A_L_ANNEE_D_EFFET = {
         "ci-dessus)"))
        for code in ("agirc", "agirc_entreprises_nouvelles", "arrco",
                     "arrco_tranche_2", "ircantec")},
+    ("carcom", "duree"): ((1983, 2003, (
+        "les mêmes bascules que l'Arrco, dont la CARCOM reprend les lignes : "
+        "l'ASF du 4 février 1983, puis la bascule de 2003 (R. 351-45, ci-dessus)")),
+        (2024, 2027, (
+            "la durée du régime général que la ligne lit à la génération : la "
+            "loi n° 2023-270 (L. 161-17-3, pensions prenant effet à compter du "
+            "1er septembre 2023), puis sa suspension par la loi n° 2025-1403, "
+            "article 105 (pensions prenant effet à compter du 1er septembre "
+            "2026), et la fin de la suspension en 2028. Le mineur de fond l'ouvre "
+            "à soixante ans (accord de 2017, article 85, 1 ; tests/test_carcom.py), "
+            "avant l'âge légal de sa génération : ses départs de soixante ans à "
+            "cet âge traversent ces dates, que le salarié, qui attend l'âge "
+            "légal, ne voit pas"))),
 }
 
 #: (régime, paramètre) : les années où la règle bascule aujourd'hui, et ce que

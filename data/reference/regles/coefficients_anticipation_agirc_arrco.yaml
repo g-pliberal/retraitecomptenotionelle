@@ -9,7 +9,7 @@ intitule: >-
   avantageux.
 domaine: decote_surcote
 regimes: [agirc, agirc_arrco, agirc_entreprises_nouvelles, arrco, arrco_cultes,
-  arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, unirs]
+  arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, carcom, unirs]
 etat: approchee
 etape: liquider_chaque_regime
 face: droit
@@ -560,6 +560,10 @@ versions:
       - motifs: [taux_plein_a_soixante_cinq_ans]
         regimes: [agirc, agirc_arrco, agirc_entreprises_nouvelles, arrco, arrco_tranche_2,
           arrco_tranche_2_entreprises_nouvelles, unirs]
+      - motifs: [mineur_de_fond]
+        regimes: [agirc_arrco, arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles,
+          carcom, unirs]
+      mineurs_de_fond: {age: 60, services_annees: 30, regime_des_services: mines}
   exemples: aucun trouvé
 - id: accord_du_30_octobre_2015
   statut: lue
@@ -612,6 +616,10 @@ versions:
       - motifs: [taux_plein_a_soixante_cinq_ans]
         regimes: [agirc, agirc_arrco, agirc_entreprises_nouvelles, arrco, arrco_tranche_2,
           arrco_tranche_2_entreprises_nouvelles, unirs]
+      - motifs: [mineur_de_fond]
+        regimes: [agirc_arrco, arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles,
+          carcom, unirs]
+      mineurs_de_fond: {age: 60, services_annees: 30, regime_des_services: mines}
   exemples: aucun trouvé
 - id: regime_unifie
   statut: lue
@@ -702,6 +710,10 @@ versions:
       - motifs: [taux_plein_a_soixante_cinq_ans]
         regimes: [agirc, agirc_arrco, agirc_entreprises_nouvelles, arrco, arrco_tranche_2,
           arrco_tranche_2_entreprises_nouvelles, unirs]
+      - motifs: [mineur_de_fond]
+        regimes: [agirc, agirc_arrco, agirc_entreprises_nouvelles, arrco, arrco_tranche_2,
+          arrco_tranche_2_entreprises_nouvelles, carcom, unirs]
+      mineurs_de_fond: {age: 60, services_annees: 30, regime_des_services: mines}
   exemples: aucun trouvé
 - id: avenant_15
   statut: lue
@@ -761,6 +773,10 @@ versions:
       - motifs: [taux_plein_a_soixante_cinq_ans]
         regimes: [agirc, agirc_arrco, agirc_entreprises_nouvelles, arrco, arrco_tranche_2,
           arrco_tranche_2_entreprises_nouvelles, unirs]
+      - motifs: [mineur_de_fond]
+        regimes: [agirc, agirc_arrco, agirc_entreprises_nouvelles, arrco, arrco_tranche_2,
+          arrco_tranche_2_entreprises_nouvelles, carcom, unirs]
+      mineurs_de_fond: {age: 60, services_annees: 30, regime_des_services: mines}
   exemples:
   - agirc_arrco_tranche_c_63_ans_11_mois
   - aa_livret4_minoration_64_ans_6_mois
@@ -807,15 +823,17 @@ approximations:
     annexe V, article 5 ; accord du 17 novembre 2017, article 85, 1 ; circulaire
     2020-02-DRJ, fiche 3, I.1.3.1
   ecart: >-
-    Le modèle ne connaît pas les mineurs de fond : l'accord de 2017, comme avant lui
-    l'article 19 de l'annexe A, sert sans coefficient dès 60 ans qui a trente ans de
-    services miniers validés par la caisse des mines, dont quinze au fond ; l'annexe V
-    de 1947 exonérait à l'Agirc le mineur qui avait la durée, ses services miniers
-    comptés.
+    L'accord de 2017, comme avant lui l'article 19 de l'annexe A, sert sans coefficient
+    dès 60 ans qui a trente ans de services miniers validés par la caisse des mines,
+    dont quinze au fond (`mineur_de_fond`, `mineurs_de_fond`, depuis le 3 décembre
+    2026) : le modèle ne sait pas qui a travaillé au fond, et tient les quinze ans pour
+    acquis de qui a les trente ans de services. L'annexe V de 1947 exonérait à l'Agirc
+    le mineur qui avait la durée, ses services miniers comptés, que le modèle ne sert
+    pas à part.
   effet: >-
-    non mesuré : le mineur de fond qui liquide sa complémentaire avant l'âge du taux
-    plein sans la durée en reçoit les points, dans le modèle, sous le coefficient de
-    l'âge, jusqu'à 22 % de moins à 62 ans
+    non mesuré : le mineur de jour de trente ans de services, sans quinze ans au fond,
+    reçoit dans le modèle ses points sans coefficient dès 60 ans, là où le texte lui
+    applique celui de l'âge, 36 % de moins à 60 ans pour la génération 1960
 - version: [accord_du_18_mars_2011, accord_du_30_octobre_2015, regime_unifie, avenant_15]
   textes: >-
     convention du 14 mars 1947, annexe I, article 6, § 3 a) ; accord du 17 novembre
@@ -891,8 +909,9 @@ sources:
     Lu le 3 novembre 2026 : les articles 84, 3 et 85, 3, et avant eux les annexes E et V,
     nomment le régime général et le régime agricole, dont la caisse lit la durée « tous
     régimes de base confondus » (circulaire 2020-02-DRJ, fiche 3, I.1.2.2), comme le
-    moteur. Les mineurs de fond, que le moteur ne connaît pas, sont une approximation de
-    la fiche. Rien n'est lu pour les clercs de notaire.
+    moteur. Les mineurs de fond, que le moteur sert depuis le 3 décembre 2026 sans
+    savoir qui a travaillé au fond, sont une approximation de la fiche. Rien n'est lu
+    pour les clercs de notaire.
   - >-
     Non lus : la version consolidée de l'accord au 1er janvier 2026, sur Calaméo, qui
     refuse la requête — ses avenants l'ont été par les circulaires de la caisse, 2023-01-DRJ
@@ -1475,12 +1494,14 @@ code:
     (`trimestres_manquants_des_l_age_legal`), le coefficient est celui de l'âge seul
     avant l'âge légal, hors carrière longue et hors la pension provisoire de la
     retraite progressive (`provisoire`) ; tests/test_simulateur.py,
-    tests/test_retraite_progressive.py.
+    tests/test_retraite_progressive.py. Depuis le 1er juillet 2011, le mineur de fond de
+    `mineurs_de_fond` (`mineurDeFond`), ses services miniers comptés dans les statuts
+    que le régime des mines route (`ouvrir.servicesDansLeRegime`) ; tests/test_carcom.py.
   javascript: >-
     moteur/js/droit/liquider.js : liquiderChaqueRegime, abattementPoints,
     coefficientPourAge, coefficientAnticipation, PALIERS_ANTICIPATION,
     COEFFICIENT_ANTICIPATION_PLANCHER, exonerationsAgircArrco, exonereParMotif,
-    parentAuTauxPleinDuRegimeGeneral ; moteur/js/droit/commun.js :
+    parentAuTauxPleinDuRegimeGeneral, mineurDeFond ; moteur/js/droit/commun.js :
     FICHE_DES_COEFFICIENTS_AGIRC_ARRCO ;
     moteur/js/droit/categories.js : ageDuParentDeTroisEnfants ; moteur/js/droit/acquerir.js : acquerir,
     Droits ; moteur/js/droit/ouvrir.js : ageTauxPlein, ageAuPlusTotSansLaBase, ouvrir ;
@@ -1488,14 +1509,16 @@ code:
   parametres: >-
     contenu.parametres de chaque version : exoneration_au_taux_plein, exonerations,
     trimestres_manquants_des_l_age_legal, anticipation_maximale_annees,
-    regimes_anticipes ;
+    regimes_anticipes, mineurs_de_fond ;
     regimes/agirc.yaml, regimes/agirc_arrco.yaml,
     regimes/agirc_entreprises_nouvelles.yaml, regimes/arrco.yaml,
     regimes/arrco_cultes.yaml, regimes/arrco_tranche_2.yaml,
-    regimes/arrco_tranche_2_entreprises_nouvelles.yaml, regimes/unirs.yaml :
+    regimes/arrco_tranche_2_entreprises_nouvelles.yaml, regimes/carcom.yaml,
+    regimes/unirs.yaml :
     age_taux_plein, age_taux_plein_par_generation, duree_requise_trimestres,
     duree_requise_par_generation
   tests: [tests/test_simulateur.py, tests/test_exonerations_agirc_arrco.py,
     tests/test_agirc_arrco_au_droit.py, tests/test_taux_plein_a_soixante_cinq_ans.py,
+    tests/test_carcom.py,
     tests/test_retraite_progressive.py, tests/test_oracle.py, tests/js/moteur.test.js,
     tests/temoins/simulations.json]

@@ -17,6 +17,7 @@ regimes:
 - unirs
 - regimes_professionnels_integres
 - arrco_cultes
+- carcom
 etape: liquider_chaque_regime
 face: droit
 etat: approchee

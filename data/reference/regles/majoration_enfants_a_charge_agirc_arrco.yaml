@@ -7,7 +7,7 @@ intitule: >-
   servie : à l'Arrco depuis le 1er janvier 1999, à l'Agirc depuis le 1er janvier 2012, à
   l'Agirc-Arrco depuis 2019.
 domaine: enfants
-regimes: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, arrco_cultes, agirc,
+regimes: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, arrco_cultes, carcom, agirc,
   agirc_entreprises_nouvelles, agirc_arrco]
 etape: completer_tous_regimes
 face: droit
@@ -74,7 +74,7 @@ versions:
       age: 18
       assiette: allocation
       allocations:
-      - regimes: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, arrco_cultes]
+      - regimes: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, arrco_cultes, carcom]
   exemples: aucun trouvé
 - id: accord_du_18_mars_2011
   statut: lue
@@ -102,7 +102,7 @@ versions:
       age: 18
       assiette: droits_bruts
       allocations:
-      - regimes: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, arrco_cultes]
+      - regimes: [arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles, arrco_cultes, carcom]
       - regimes: [agirc, agirc_entreprises_nouvelles]
   exemples: aucun trouvé
 - id: accord_du_17_novembre_2017
@@ -135,7 +135,7 @@ versions:
       assiette: droits_bruts
       allocations:
       - regimes: [agirc_arrco, arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles,
-          arrco_cultes, agirc, agirc_entreprises_nouvelles]
+          arrco_cultes, carcom, agirc, agirc_entreprises_nouvelles]
   exemples: aucun trouvé
 approximations:
 - version: [accord_du_25_avril_1996, accord_du_18_mars_2011, accord_du_17_novembre_2017]
