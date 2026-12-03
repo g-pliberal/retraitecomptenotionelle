@@ -1,0 +1,24 @@
+date: "2026-12-03"
+session: "action 191, intégration de la fiche des non-titulaires d'avant l'Ircantec : l'IPACTE et l'IGRANTE"
+consulte: >-
+  Les quatorze transcriptions des fac-similés du Journal officiel lus le 29 novembre
+  2026 (dossier du projet architecture/non-titulaires-avant-ircantec/, entrées aux
+  textes apportés) : décret n° 51-1445 et arrêté du 12 décembre 1951 ; décret n°
+  53-1305 et arrêté du 31 décembre 1953 ; arrêté du 20 février 1959 ; décrets n°
+  59-1568 et 59-1569 et arrêté du 31 décembre 1959 ; arrêté du 17 février 1960 ;
+  arrêté du 21 janvier 1963 ; décrets n° 68-1028 et 68-1029 et arrêtés du 26
+  novembre 1968. L'arrêté du 10 mars 1971 (LEGIARTI000006382664) à l'index LEGI.
+  scripts/veille_droit.py, le 3 décembre : rien de neuf sur ces régimes.
+trouve: >-
+  Les majorations de points de 1960 et de 1968 (IPACTE) et de 1968 et 1971 (IGRANTE)
+  ne valent que pour les pensions prises ou servies depuis leur date ; le modèle les
+  portait dès l'acquisition (IPACTE) ou pas du tout (IGRANTE). La part appelée de
+  1959 à 1967, l'assiette de 4,75 plafonds dès 1961, les taux de l'IGRANTE de 1960 à
+  1967 et les salaires de référence au franc près. Corrigé, avec
+  tests/test_non_titulaires_avant_l_ircantec.py : une année 1955 à 1,5 plafond vaut
+  288,24 points dans une pension de 1965 au lieu de 403,54.
+reste: >-
+  Le second statut du contractuel non cadre (IGRANTE seule, jusqu'à trois plafonds),
+  à l'envoi suivant ; la liquidation d'avant 1971 sous le droit propre des deux
+  régimes ; la valeur du point d'avant 1971 (quatre numéros du JO à lire) ; les
+  salaires de référence de l'IGRANTE, fixés hors du Journal officiel.

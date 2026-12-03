@@ -736,17 +736,15 @@ inventaire:
     - {reference: "arrêté du 26 novembre 1968 (points majorés de 40 %, cotisations appelées)",
       id: JORFTEXT000000850733}
     manque: >-
-      Les taux, les âges et la table d'anticipation sont lus au fac-similé ; le modèle
-      compte chaque année au taux des points d'une pension prise depuis 1968, majorations
-      de 1960 et de 1968 comprises, et sert donc trop de points à qui liquide plus tôt
-      ; il ne sert ni l'ajournement d'avant 1960, ni le versement unique sous 500 points,
-      ni la validation des services antérieurs, ni l'entrée en jouissance au trimestre
-      civil jusqu'au 20 janvier 1967 ; il sert l'allocation sans les dix années de services
-      que l'arrêté de 1951 exige (article 5), faute desquelles l'agent ne reçoit que
-      le remboursement de ses cotisations (article 17) ; il affilie tout contractuel
-      au-dessus du plafond dès 1949, sans les conditions de l'article 2 ni la date d'extension
-      des services industriels et commerciaux ; la cotisation versée de 1960 à 1967
-      est estimée.
+      Les taux, leur part appelée, les majorations des points, les âges et la table
+      d'anticipation sont lus au fac-similé ; le modèle ne sert ni l'ajournement d'avant
+      1960, ni le versement unique sous 500 points, ni la validation des services antérieurs,
+      ni l'entrée en jouissance au trimestre civil jusqu'au 20 janvier 1967 ; il sert
+      l'allocation sans les dix années de services que l'arrêté de 1951 exige (article
+      5), faute desquelles l'agent ne reçoit que le remboursement de ses cotisations
+      (article 17) ; il affilie tout contractuel au-dessus du plafond dès 1949, sans
+      les conditions de l'article 2 ni la date d'extension des services industriels
+      et commerciaux.
 
   - code: igrante
     nom: >-
@@ -769,11 +767,12 @@ inventaire:
     - {reference: "décret n° 68-1029 du 26 novembre 1968 (taux, corps absent de l'index)",
       id: JORFTEXT000000869583}
     manque: >-
-      Le taux (1,40 % et 2,10 %) est lu dans l'article 2, version consolidée unique,
-      l'appel est prolongé de l'Ircantec et l'âge prend le barème du successeur (article
-      5 bis absent de LEGI) ; et la fiche ne porte que la tranche sous le plafond, celle
-      de l'agent qui relève aussi de l'IPACTE — les autres non-titulaires cotisaient
-      jusqu'à trois plafonds, part qu'aucun statut ne distingue.
+      Les taux et leur appel sont lus aux fac-similés de 1960 et de 1968 ; le salaire
+      de référence, fixé hors du Journal officiel, est celui de l'IPACTE ; l'âge prend
+      le barème du successeur (article 5 bis absent de LEGI) ; et la fiche ne porte
+      que la tranche sous le plafond, celle de l'agent qui relève aussi de l'IPACTE
+      — les autres non-titulaires cotisaient jusqu'à trois plafonds, part qu'aucun statut
+      ne distingue.
 
   - code: ircantec
     nom: >-

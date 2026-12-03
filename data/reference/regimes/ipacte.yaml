@@ -34,10 +34,8 @@ inventaire:
     - {reference: "décret n° 68-1028 du 26 novembre 1968 (4,25 % et 8,25 % en 1968)", id: JORFTEXT000000887488}
     - {reference: "arrêté du 26 novembre 1968 (points majorés de 40 %, cotisations appelées)", id: JORFTEXT000000850733}
   manque: >-
-    Les taux, les âges et la table d'anticipation sont lus au fac-similé ; le
-    modèle compte chaque année au taux des points d'une pension prise depuis
-    1968, majorations de 1960 et de 1968 comprises, et sert donc trop de
-    points à qui liquide plus tôt ; il ne sert ni l'ajournement d'avant 1960,
+    Les taux, leur part appelée, les majorations des points, les âges et la
+    table d'anticipation sont lus au fac-similé ; le modèle ne sert ni l'ajournement d'avant 1960,
     ni le versement unique sous 500 points, ni la validation des services
     antérieurs, ni l'entrée en jouissance au trimestre civil jusqu'au 20
     janvier 1967 ; il sert l'allocation sans les dix années de services que
@@ -45,7 +43,7 @@ inventaire:
     que le remboursement de ses cotisations (article 17) ; il affilie tout
     contractuel au-dessus du plafond dès 1949, sans les conditions de
     l'article 2 ni la date d'extension des services industriels et
-    commerciaux ; la cotisation versée de 1960 à 1967 est estimée.
+    commerciaux.
 structure:
   type_calcul: points
 liquidation:
@@ -128,9 +126,8 @@ liquidation:
       rémunération excédant le plafond des assurances sociales » jusqu'à
       quatre plafonds (article 7) ; « toutefois et à compter du 1er janvier
       1961, cette limite est portée à 4,75 fois le plafond » (rédaction
-      consolidée, LEGIARTI000006368159) : c'est la tranche B du moteur, de un
-      à quatre plafonds ; le trois-quarts de plafond ajouté en 1961 n'a pas
-      d'assiette. Sous le plafond, l'agent relève de l'IGRANTE à partir de
+      consolidée, LEGIARTI000006368159) : la tranche B du moteur, de un à
+      quatre plafonds, puis, dès 1961, la tranche d'un à 4,75 plafonds. Sous le plafond, l'agent relève de l'IGRANTE à partir de
       1960 (décret n° 59-1569, article 2). La conversion en points Ircantec
       est de un pour un (regimes/conversions_points.csv).
 cotisation:
@@ -139,7 +136,7 @@ cotisation:
     assiette: tranche_b
     taux_cotisation_retraite: 0.08
     part_salariale: 0.25
-    taux_calcul_points: 0.126
+    taux_calcul_points: 0.08
     notes: >-
       « Le taux de la cotisation du bénéficiaire est fixé à 2 p. 100 ; le
       service employeur verse une cotisation de 6 p. 100 » (décret n°
@@ -161,17 +158,16 @@ cotisation:
       et celui des points acquis au 31 décembre 1967 « de 40 p. 100 », à
       compter du 1er janvier 1968 (arrêté du 26 novembre 1968, article 2,
       article 8 quinquies, Journal officiel du 27 novembre 1968, p. 11140).
-      `taux_calcul_points` porte ces deux majorations dès l'acquisition, 8 %
-      × 9/8 × 1,4 = 12,6 % : c'est le compte de toute pension qui prend effet
-      depuis le 1er janvier 1968, et de toutes celles de l'Ircantec. Plus tôt,
-      les points étaient ceux de 8 %, puis de 9 % de 1960 à 1967 : le modèle
-      en sert 1,575 et 1,4 fois trop.
+      `taux_calcul_points` compte les points de l'année à 8 % ; les deux
+      majorations sont des changements d'échelle (regimes/conversions_points.csv,
+      1,125 en 1960 et 1,40 en 1968), que reçoit la pension qui prend effet
+      depuis leur date, et la pension servie à cette date.
   - du: 1954-01-01
-    au: 1960-01-01
+    au: 1959-01-01
     assiette: tranche_b
     taux_cotisation_retraite: 0.02
     part_salariale: 0.25
-    taux_calcul_points: 0.126
+    taux_calcul_points: 0.08
     notes: >-
       Le décret n° 53-1305 garde 2 % et 6 %, et permet de suspendre « le
       versement d'une partie des cotisations pendant une période déterminée »
@@ -184,31 +180,58 @@ cotisation:
       que le rectificatif du 19 janvier 1954, p. 696, corrige en 31) : 2 %
       versés, un appel de 25 %, partagé par déduction entre l'agent, 0,5 %,
       et l'employeur, 1,5 %, la suspension portant sur les deux cotisations,
-      et les points de 8 %, majorés en 1960 et en 1968 comme les précédents. `taux_calcul_points` compte ces points, et non le taux
-      d'appel de regimes/valeurs_point.csv, qui prolonge sur 1951-1970 les
-      60 % de l'Ircantec de 1971 (niveau `estimee`) : faux au regard des
-      textes, il ne touche plus les points.
-  - du: 1960-01-01
-    au: 1968-01-01
+      et les points de 8 %, majorés en 1960 et en 1968 comme les précédents.
+  - du: 1959-01-01
+    au: 1960-01-01
     assiette: tranche_b
-    taux_cotisation_retraite: 0.067
-    part_salariale: 0.276119
-    taux_calcul_points: 0.126
+    taux_cotisation_retraite: 0.04
+    part_salariale: 0.25
+    taux_calcul_points: 0.08
+    notes: >-
+      « A dater du 1er janvier 1959, le versement des cotisations [...] est
+      suspendu à concurrence de la moitié de leur montant » (arrêté du 20
+      février 1959, Journal officiel du 24 février 1959) : 4 % versés, les
+      points toujours de 8 %.
+  - du: 1960-01-01
+    au: 1961-01-01
+    assiette: tranche_b
+    taux_cotisation_retraite: 0.045
+    part_salariale: 0.277778
+    taux_calcul_points: 0.09
     notes: >-
       « Le taux de la cotisation du bénéficiaire est fixé à 2,5 p. 100 ; le
       service employeur verse une cotisation de 6,5 p. 100 » dès le 1er
       janvier 1960 (décret n° 59-1568, article 1er, Journal officiel du 6
       janvier 1960, p. 203), et « le taux de 9 p. 100 est substitué au taux de
       8 p. 100 » dans le calcul des points (arrêté du 31 décembre 1959,
-      article 6) : 9 % majorés de 40 % en 1968, 12,6 %. La COTISATION VERSÉE
-      est estimée : les cotisations « restent » appelées à 1,85 % et 4,85 % au
-      1er janvier 1968 (arrêté du 26 novembre 1968, article 3), un appel déjà
-      en vigueur, que le modèle reporte à 1960 ; la suspension des trois
-      quarts, qui valait encore en 1960, l'abaisserait à 2,25 %. Elle ne
-      touche pas les points.
+      article 6). La suspension de moitié vaut encore : 4,5 % versés, dont 1,25 %
+      par l'agent. L'assiette monte à 4,75 plafonds « à compter du 1er
+      janvier 1961 » (décret n° 51-1445, article 7, rédaction du décret n°
+      61-377). La suspension est ramenée « au quart » dès le 1er janvier 1963,
+      aux taux « arrondis et fixés à 1,85 p. 100 pour les affiliés et à 4,85
+      p. 100 pour les services employeurs » (arrêté du 21 janvier 1963,
+      Journal officiel du 25 janvier 1963) : 6,7 % versés.
+  - du: 1961-01-01
+    au: 1963-01-01
+    assiette: tranche_2_ircantec
+    taux_cotisation_retraite: 0.045
+    part_salariale: 0.277778
+    taux_calcul_points: 0.09
+    notes: >-
+      Comme en 1960, sur la part de la rémunération comprise entre un et
+      4,75 plafonds (décret n° 61-377).
+  - du: 1963-01-01
+    au: 1968-01-01
+    assiette: tranche_2_ircantec
+    taux_cotisation_retraite: 0.067
+    part_salariale: 0.276119
+    taux_calcul_points: 0.09
+    notes: >-
+      La suspension ramenée au quart : 1,85 % et 4,85 % appelés (arrêté du
+      21 janvier 1963) ; les points toujours de 9 %.
   - du: 1968-01-01
     au: 1971-01-01
-    assiette: tranche_b
+    assiette: tranche_2_ircantec
     taux_cotisation_retraite: 0.067
     part_salariale: 0.276119
     taux_calcul_points: 0.125

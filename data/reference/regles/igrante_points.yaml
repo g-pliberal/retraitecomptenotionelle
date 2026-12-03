@@ -81,7 +81,8 @@ versions:
   - {id: JORFTEXT000000305990, reference: "décret n° 60-1019 du 19 septembre 1960 ajoutant un article 5 bis (limite d'âge, indemnité de licenciement, allocation de retraite), analyse seule", publie_le: 1960-09-24}
   - {id: JORFTEXT000000338058, reference: "décret n° 61-451 du 18 avril 1961 étendant le régime aux agents non titulaires des départements, des communes et de leurs établissements, analyse seule", publie_le: 1961-05-09}
   - {id: JORFTEXT000000847862, reference: "arrêté du 12 janvier 1967 modifiant l'arrêté du 17 février 1960, analyse seule", publie_le: 1967-01-20}
-  - {id: JORFTEXT000000869583, reference: "décret n° 68-1029 du 26 novembre 1968 modifiant l'article 2, alinéa 4 (taux), titre seul", publie_le: 1968-11-27}
+  - {id: JORFTEXT000000869583, reference: "décret n° 68-1029 du 26 novembre 1968 modifiant l'article 2, alinéa 4 (taux), au fac-similé du Journal officiel du 27 novembre 1968", publie_le: 1968-11-27, lu_le: 2026-11-29}
+  - {id: JORFTEXT000000486546, reference: "décret n° 59-1569 du 31 décembre 1959, au fac-similé du Journal officiel du 6 janvier 1960 : article 2 dans sa rédaction d'origine (1 % et 1,5 %)", publie_le: 1960-01-06, lu_le: 2026-11-29}
   nee_de: LEGIARTI000006368165
   bornes:
     revenu.annee: [1960-01-01, 1971-01-01]
@@ -104,12 +105,14 @@ versions:
       inférieure audit plafond » (article 2)
     taux: >-
       « Les taux de cotisation à la charge des bénéficiaires et des services employeurs
-      sont respectivement fixés à 1,40 p. 100 et 2,10 p. 100 » ; un arrêté peut
-      suspendre une partie des versements sans toucher « le calcul des points ni celui
-      de la valeur du point » (article 2) : un taux d'appel, que l'index ne chiffre pas.
-      L'article 15 de l'arrêté confirme la répartition : l'employeur verse « une fois et
-      demie » ce que verse l'agent. LEGI ne garde qu'une rédaction consolidée de
-      l'article 2, que le décret n° 68-1029 a modifié au quatrième alinéa, celui du taux
+      sont respectivement fixés à 1,40 p. 100 et 2,10 p. 100 » dès le 1er janvier 1968,
+      dans la rédaction du décret n° 68-1029, la seule que LEGI garde ; la rédaction
+      d'origine, lue au fac-similé du 6 janvier 1960, fixe 1 % et 1,5 %, appelés en
+      entier. Un arrêté peut suspendre une partie des versements sans toucher « le
+      calcul des points ni celui de la valeur du point » (article 2) : dès 1968, les taux
+      « restent » appelés à 1 % et 1,50 % (arrêté du 26 novembre 1968, article 2), 2,5 %
+      versés pour des points de 3,5 %. L'article 15 de l'arrêté confirme la
+      répartition : l'employeur verse « une fois et demie » ce que verse l'agent
     points: >-
       un compte de points, que la cotisation de l'année divisée par le salaire de
       référence alimente (arrêté, articles 12 et 14, analyse seule) ; pour 1951 à 1959,
@@ -177,19 +180,6 @@ versions:
       l'IPACTE (décret n° 78-44, article 1er)
   exemples: aucun trouvé
 approximations:
-- version: reprise_majoree_par_l_ircantec
-  ecart: >-
-    La majoration de 3,5 % n'est pas portée : le modèle sert les points IGRANTE à la
-    valeur de service de l'Ircantec, recopiée dans la série igrante de valeurs_point.csv
-    jusqu'en 2026, puis les convertit un pour un (conversions_points.csv, igrante ->
-    ircantec, coefficient 1, dont le commentaire tient la fusion pour faite « sans
-    changer l'unité de compte »). Le test
-    test_un_regime_ferme_ne_vaut_jamais_plus_que_son_successeur exige un coefficient
-    au plus égal à 1 : la règle lue le contredit, et le test sera à revoir avec la
-    correction.
-  effet: >-
-    non mesuré ; 3,5 % des points acquis ou validés à l'IGRANTE avant 1971 manquent à
-    toute pension Ircantec qui en compte
 - version: trois_plafonds
   ecart: >-
     Le statut `contractuel_public` cotise à l'IGRANTE sur la seule tranche 1, l'assiette
@@ -202,18 +192,14 @@ approximations:
     auxiliaires, de 1960 à 1970
 - version: trois_plafonds
   ecart: >-
-    Le taux d'appel de l'Ircantec de 1971, 60 %, est prolongé sur 1960-1970
-    (regimes/valeurs_point.csv, niveau `estimee`), et la fiche de régime cotise 3,5 % ×
-    0,6 = 2,1 % ; le taux d'avant le décret n° 68-1029 n'est pas lu, et les salaires de
-    référence de 1960 à 1970 sont ceux de l'IPACTE (article 8 de l'arrêté du 12
-    décembre 1951), prêtés à l'IGRANTE. Les points ne suivent que le taux contractuel ;
-    la cotisation payée, que le compte notionnel reprend, suit le taux d'appel.
-  effet: non mesuré
+    Les salaires de référence de 1960 à 1970, fixés « par décision » hors du Journal
+    officiel (arrêté du 17 février 1960, article 14), sont ceux de l'IPACTE (article 8
+    de l'arrêté du 12 décembre 1951), prêtés à l'IGRANTE.
+  effet: non mesuré ; aucun document de la caisse ne les donne
 - version: [services_d_avant_1960, trois_plafonds]
   ecart: >-
     Ni la validation des services d'avant 1960, ni les points gratuits des congés de
-    maladie, de maternité et d'accident du travail depuis 1966, ni la majoration de
-    l'article 12 ter ne sont portés : le modèle ouvre l'IGRANTE en 1960, et ne compte
+    maladie, de maternité et d'accident du travail depuis 1966 ne sont portés : le modèle ouvre l'IGRANTE en 1960, et ne compte
     que les années cotisées.
   effet: >-
     non mesuré ; les agents entrés avant 1960, nés avant 1942 environ, et les congés
@@ -256,25 +242,31 @@ code:
     moteur/js/droit/acquerir.js : acquerir ; moteur/js/droit/liquider.js :
     valeurDuPoint ; moteur/js/regimes.js : ConversionsPoints
   parametres: >-
-    regimes/igrante.yaml : assiette, taux_cotisation_retraite ;
+    regimes/igrante.yaml : assiette, taux_cotisation_retraite, taux_calcul_points ;
     regimes/valeurs_point.csv : igrante ; regimes/conversions_points.csv : igrante
   tests: >-
-    tests/test_donnees.py : test_les_precurseurs_de_l_ircantec_ne_se_recouvrent_pas ;
+    tests/test_non_titulaires_avant_l_ircantec.py ; tests/test_donnees.py :
+    test_les_precurseurs_de_l_ircantec_ne_se_recouvrent_pas ;
     tests/test_simulateur.py : test_un_regime_ferme_ne_vaut_jamais_plus_que_son_successeur
   moteur: >-
-    Ses données : regimes/igrante.yaml, une période de 1960 à 1970 sur la tranche 1, au
-    taux effectif de 2,1 %, routée par le statut contractuel_public. valeur_du_point
-    sert les points IGRANTE à la valeur de l'Ircantec jusqu'en 2026, puis les convertit
-    un pour un (regimes/conversions_points.csv, 1971, coefficient 1) ;
-    regimes/valeurs_point.csv porte ses salaires de référence de 1947 à 1970, le taux
-    d'appel estimé et la valeur de service jusqu'en 2026.
+    Ses données : regimes/igrante.yaml, deux périodes de 1960 à 1970 sur la tranche 1,
+    2,5 % versés, points à 2,5 % puis à 3,5 % dès 1968, routées par le statut
+    contractuel_public. regimes/conversions_points.csv majore ses points de 40 % au 1er
+    janvier 1968 et de 3,5 % au 1er janvier 1971, pour la pension qui prend effet depuis
+    ces dates. valeur_du_point sert les points IGRANTE à la valeur de l'Ircantec jusqu'en
+    2026, puis les convertit un pour un (1971, coefficient 1) ; regimes/valeurs_point.csv
+    porte ses salaires de référence, sa part appelée et sa valeur de service.
 historique:
 - >-
   2026-10-13 — écrite à l'étape 2 de l'action 145 : l'IGRANTE n'avait que la fiche
   générique de liquidation. La lecture trouve la majoration de 3,5 % des points au
   transfert à l'Ircantec (arrêté du 10 mars 1971), que le modèle ne porte pas, et
   l'exclusion des auxiliaires ; elle ne change aucun chiffre.
+- >-
+  2026-12-03 — les taux de 1960 et de 1968 et les majorations de 1968 et de 1971 sont
+  lus aux fac-similés (décrets n° 59-1569 et 68-1029, arrêté du 26 novembre 1968,
+  arrêté du 10 mars 1971) et portés par le modèle.
 effet: >-
   Les agents non titulaires de l'État et des collectivités de 1960 à 1970, et ceux qui
   ont validé des services antérieurs : leurs points IGRANTE, que l'Ircantec sert,
-  majorés de 3,5 % par le droit et non par le modèle.
+  majorés de 40 % en 1968 et de 3,5 % en 1971.

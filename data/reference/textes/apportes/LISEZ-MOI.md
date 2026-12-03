@@ -127,6 +127,14 @@ propriétaire (dossier Téléchargements).
 | `JORF_19800110_8.pdf` | décret n° 80-7 | `cdd6e56bfa03578850e4ab0b71e68a110d67e3af1e089f349f57b82ee79bee81` |
 | `JORF_19810312_60.pdf` | décret n° 81-234 | `cdd8ed9cda8b2cf7a3d537c7ae12aa7f583ac01986a6d9e25fd7614781c29bcf` |
 | `JORF_19850611_133.pdf` | décret n° 85-586 | `cbe12699d2c14730caf2c463355d15b59a79fec5adffde9de3a79760de406e86` |
+| `JORF_19511218_298.pdf` | décret n° 51-1445, arrêté du 12 décembre 1951 | `aef750bf37dec855da078bd95083e5a1228b3f0080f6cf910ddb2aedfcffe4e9` |
+| `JORF_19540103_2.pdf` | décret n° 53-1305 | `a66b2109ad70b16bd288c872ef9c6681d23c2273df86e4a452801214d0cae50c` |
+| `JORF_19540119_14.pdf` | rectificatif de l'arrêté du 31 décembre 1953 | `d9351c7209f912b3d5bad9e22106b0943ecf8d2ec0f5466ca20ebdcdbe67d81d` |
+| `JORF_19590224_46.pdf` | arrêté du 20 février 1959 | `373d50da6a9e9062eeed4a646a82052ebe03c48bf8a7015d0faf180e91ec3ab3` |
+| `JORF_19600106_4.pdf` | décrets n° 59-1568 et 59-1569, arrêté du 31 décembre 1959 | `78d755f755ea8eae72e2e5f2db53eab509853e87eba1c747ef201ce7c5cc53f9` |
+| `JORF_19600301_51.pdf` | arrêté du 17 février 1960 | `dac8d907790e72d7c67044b7463486805f3f1623a6e35f4cf0b00d468f733ea0` |
+| `JORF_19630125_21.pdf` | arrêté du 21 janvier 1963 | `a227e3767fd65e51a4baa67cead1b36a370bd060d30dd39b815201acc7cccd37` |
+| `JORF_19681127_279.pdf` | décrets n° 68-1028 et 68-1029, arrêtés du 26 novembre 1968 | `198587beca5d1cc94add5841956faa550fcde66034a3c7e10bfaf40923015e13` |
 
 Le fac-similé d'un numéro se rouvre depuis la page du texte sur Légifrance
 (`adresse`), bouton « Télécharger le Journal officiel… (version papier

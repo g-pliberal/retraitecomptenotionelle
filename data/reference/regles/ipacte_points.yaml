@@ -258,26 +258,13 @@ approximations:
     Le statut `contractuel_public` cotise à l'IPACTE sur toute la tranche B, sans les
     conditions de l'article 2 : un contractuel qui n'est ni ingénieur ni de catégorie
     A, ou qui est payé moins que l'indice 225, reçoit des points IPACTE au-dessus du
-    plafond, au taux des points de 12,6 % puis de 12,5 %, quand le droit ne lui
-    donnait, de 1960 à 1970, que l'IGRANTE jusqu'à trois plafonds, au taux de 3,5 %
+    plafond, au taux des points de 8 %, puis de 9 % et de 12,5 %, quand le droit ne lui
+    donnait, de 1960 à 1970, que l'IGRANTE jusqu'à trois plafonds, au taux de 2,5 %, puis 3,5 % dès 1968
     (fiche igrante_points), et avant 1960 rien, hors la validation que l'IGRANTE ouvrit
     en 1960 ; le temps incomplet, exclu jusqu'en 1970, n'est pas distingué.
   effet: >-
     non mesuré ; les seuls contractuels payés au-dessus du plafond de 1949 à 1970, un
     petit nombre que les sources lues ne chiffrent pas
-- version: [quatre_plafonds, quatre_plafonds_trois_quarts]
-  ecart: >-
-    La fiche de régime compte les points de chaque année au taux d'une pension qui
-    prend effet depuis le 1er janvier 1968, les majorations de 1960 et de 1968 portées
-    dès l'acquisition (`taux_calcul_points` : 8 % × 9/8 × 1,4 = 12,6 % avant 1960, 9 % ×
-    1,4 = 12,6 % de 1960 à 1967, 12,5 % ensuite) : une pension qui prend effet avant
-    1960 reçoit 1,575 fois trop de points de ses années d'avant 1960, une pension prise
-    de 1960 à 1967, 1,4 fois trop. La cotisation versée de 1960 à 1967, 6,7 %, reporte
-    l'appel de 1968, une estimation, quand la suspension des trois quarts, si elle
-    valait encore, la ramènerait à 2,25 %.
-  effet: >-
-    les pensions de l'IPACTE prises avant 1968, d'agents nés avant 1913 : non mesuré ;
-    la cotisation versée de 1960 à 1967 ne touche que le compte notionnel
 - version: [quatre_plafonds, quatre_plafonds_trois_quarts]
   ecart: >-
     L'allocation est servie sans les dix années de services que l'arrêté de 1951 exige
@@ -288,14 +275,6 @@ approximations:
   effet: >-
     les pensions de l'IPACTE prises avant 1971 après moins de dix ans de services : non
     mesuré ; avant le 1er janvier 1959, toutes, l'IPACTE n'ayant que dix ans
-- version: quatre_plafonds_trois_quarts
-  ecart: >-
-    L'assiette de la fiche de régime est la tranche B, d'un à quatre plafonds ; le
-    trois quarts de plafond ajouté en 1961 n'est pas porté.
-  effet: >-
-    les seules rémunérations au-delà de quatre plafonds de 1961 à 1970 : jusqu'à un
-    cinquième des points de ces années pour un agent payé 4,75 plafonds ou plus, dont
-    l'assiette est de 3,75 plafonds et non de 3
 - version: services_de_1914_a_1946
   ecart: >-
     Les services antérieurs à l'affiliation ne se valident pas, et les points gratuits
@@ -326,15 +305,6 @@ sources:
     La valeur du point après le 30 juin 1951, que l'arrêté fait fixer « d'après les
     résultats constatés » (article 15) : regimes/valeurs_point.csv porte 11 F pour 1951
     sans texte lu.
-  - >-
-    regimes/valeurs_point.csv, que scripts/verifier_donnees.py écrit : son taux d'appel
-    de l'IPACTE, 60 % de 1951 à 1970 (niveau `estimee`), contredit les textes lus, 100 %
-    de 1949 à 1953, 25 % de 1954 à 1959 et 53,6 % de 1968 à 1970 ; ses salaires de
-    référence, d'OpenFisca, sont au millième d'euro (0,079 € pour les 52 F de 1950, qui
-    en valent 0,0792735). `taux_calcul_points` rend le premier sans effet sur les
-    points, le second les écarte de 0,35 % au plus ; les deux se corrigent dans les
-    compléments de scripts/fetch/openfisca_points.py, à la prochaine passe de
-    certification.
   lectures:
   - type: legifrance
     reference: >-
@@ -377,19 +347,23 @@ code:
     regimes/ipacte.yaml : assiette, taux_cotisation_retraite, taux_calcul_points ;
     regimes/valeurs_point.csv : ipacte ; regimes/conversions_points.csv : ipacte
   tests: >-
-    tests/test_ipacte.py ; tests/test_donnees.py :
+    tests/test_ipacte.py ; tests/test_non_titulaires_avant_l_ircantec.py ; tests/test_donnees.py :
     test_les_precurseurs_de_l_ircantec_ne_se_recouvrent_pas ; tests/test_simulateur.py :
     test_un_regime_ferme_ne_vaut_jamais_plus_que_son_successeur
   moteur: >-
-    Ses données : regimes/ipacte.yaml, quatre périodes de 1949 à 1970 sur la tranche B,
-    routées par le statut contractuel_public, qui portent la cotisation versée (8 %, 2
-    %, 6,7 % et 6,7 %) et le taux des points (`taux_calcul_points`, 12,6 %, puis 12,5 %
-    dès 1968). acquerir compte les points d'une année : l'assiette au taux des points,
-    divisée par le salaire de référence. valeur_du_point sert les points IPACTE à la
-    valeur de l'Ircantec, recopiée dans la série ipacte jusqu'en 2026, puis les
-    convertit un pour un (regimes/conversions_points.csv, 1971, coefficient 1) ;
-    regimes/valeurs_point.csv porte ses salaires de référence de 1947 à 1970, son taux
-    d'appel, sans effet sur ses points, et sa valeur de service jusqu'en 2026.
+    Ses données : regimes/ipacte.yaml, sept périodes de 1949 à 1970, sur la tranche B
+    puis, dès 1961, d'un à 4,75 plafonds, routées par le statut contractuel_public, qui
+    portent la cotisation versée (8 %, 2 %, 4 %, 4,5 %, 6,7 %) et le taux des points
+    (`taux_calcul_points`, 8 %, 9 % dès 1960, 12,5 % dès 1968). acquerir compte les
+    points d'une année : l'assiette au taux des points, divisée par le salaire de
+    référence, puis l'échelle de regimes/conversions_points.csv : les majorations d'un
+    huitième en 1960 et de 40 % en 1968, pour la pension qui prend effet depuis leur
+    date (revalorisation les donne à celle qui est servie). valeur_du_point sert les
+    points IPACTE à la valeur de l'Ircantec, recopiée dans la série ipacte jusqu'en
+    2026, puis les convertit un pour un (1971, coefficient 1) ; regimes/valeurs_point.csv
+    porte ses salaires de référence de 1947 à 1970, au franc de l'arrêté, sa part
+    appelée lue aux textes, sans effet sur ses points, et sa valeur de service
+    jusqu'en 2026.
 historique:
 - >-
   2026-10-13 — écrite à l'étape 2 de l'action 145 : l'IPACTE n'avait que la fiche
@@ -402,6 +376,12 @@ historique:
   des points de 1960 et de 1968, les salaires de référence de 1949 et 1950, la table
   d'anticipation de 1951 et la majoration pour enfants sont lus, et la fiche de régime
   les porte.
+- >-
+  2026-12-03 — les majorations de 1960 et de 1968 deviennent des changements d'échelle
+  (regimes/conversions_points.csv) : la pension prise avant 1968 n'a plus les points
+  d'une pension de 1968 ; la part appelée de 1959 à 1967 (4 %, 4,5 %, 6,7 %), l'assiette
+  de 4,75 plafonds dès 1961 et les salaires de référence au franc sont lus aux
+  fac-similés (arrêtés du 20 février 1959 et du 21 janvier 1963, décret n° 61-377).
 effet: >-
   Les agents contractuels de l'État et des collectivités payés au-dessus du plafond de
   1949 à 1970, aujourd'hui nés avant 1950 environ : leurs points IPACTE, que l'Ircantec

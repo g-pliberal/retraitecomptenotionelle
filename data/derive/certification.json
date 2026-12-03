@@ -1,5 +1,5 @@
 {
- "dernier_passage_le": "2026-12-02",
+ "dernier_passage_le": "2026-12-03",
  "series": {
   "age_annulation_decote": {
    "ajoutees": 0,
@@ -2426,10 +2426,10 @@
    "colonne": "valeur",
    "corrigees": 0,
    "empreinte": "b33c217a6e4229a3",
-   "identiques": 299,
+   "identiques": 255,
    "niveau": "haute",
    "source": "OpenFisca-France-Pension, paramètres des régimes en points",
-   "valeurs": 299,
+   "valeurs": 255,
    "verifiee_le": "2026-10-05"
   },
   "valeurs_point_agirc_arrco": {
@@ -2569,10 +2569,10 @@
    "colonne": "valeur",
    "corrigees": 0,
    "empreinte": "91ac7e9cfe4737e5",
-   "identiques": 40,
+   "identiques": 9,
    "niveau": "estimee",
-   "source": "Taux d'appel de l'Ircantec 1971 prolongé sur l'IPACTE et l'IGRANTE (décret 70-1277, art. 7, LEGIARTI000006368121)",
-   "valeurs": 40,
+   "source": "Taux d'appel de l'Ircantec de 1971 prolongé sur les années de la série de l'IGRANTE d'avant sa création (1951-1959)",
+   "valeurs": 9,
    "verifiee_le": "2026-10-05"
   },
   "valeurs_point_gmp": {
@@ -2653,15 +2653,15 @@
    "verifiee_le": "2026-10-05"
   },
   "valeurs_point_texte": {
-   "ajoutees": 0,
+   "ajoutees": 77,
    "colonne": "valeur",
    "corrigees": 0,
    "empreinte": "797526995e651de2",
    "identiques": 5,
    "niveau": "moyenne",
-   "source": "Valeurs saisies dans le texte : ANI du 17 novembre 2017, art. 3 ; arrêté du 12 décembre 1951, art. 8 (LEGIARTI000006381673) ; annexe de l'arrêté du 17 février 1960 (LEGIARTI000006381707)",
-   "valeurs": 5,
-   "verifiee_le": "2026-10-05"
+   "source": "Valeurs saisies dans le texte : ANI du 17 novembre 2017, art. 3 ; arrêté du 12 décembre 1951, art. 8 et annexe III (salaires de référence de l'IPACTE, prêtés à l'IGRANTE) ; arrêtés des 31 décembre 1953, 20 février 1959, 21 janvier 1963 et 26 novembre 1968 (part appelée), aux fac-similés du Journal officiel",
+   "valeurs": 82,
+   "verifiee_le": "2026-12-03"
   },
   "valeurs_point_unirs": {
    "ajoutees": 0,

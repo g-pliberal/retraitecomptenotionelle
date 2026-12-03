@@ -27,9 +27,10 @@ inventaire:
     - {reference: "arrêté du 17 février 1960, article 15 (répartition)", id: LEGIARTI000006381706}
     - {reference: "décret n° 68-1029 du 26 novembre 1968 (taux, corps absent de l'index)", id: JORFTEXT000000869583}
   manque: >-
-    Le taux (1,40 % et 2,10 %) est lu dans l'article 2, version consolidée
-    unique, l'appel est prolongé de l'Ircantec et l'âge prend le barème du
-    successeur (article 5 bis absent de LEGI) ; et la fiche ne porte que la
+    Les taux et leur appel sont lus aux fac-similés de 1960 et de 1968 ; le
+    salaire de référence, fixé hors du Journal officiel, est celui de
+    l'IPACTE ; l'âge prend le barème du successeur (article 5 bis absent de
+    LEGI) ; et la fiche ne porte que la
     tranche sous le plafond, celle de l'agent qui relève aussi de l'IPACTE —
     les autres non-titulaires cotisaient jusqu'à trois plafonds, part
     qu'aucun statut ne distingue.
@@ -61,10 +62,10 @@ liquidation:
       (LEGIARTI000006368165), celui de l'assiette. L'Ircantec reprend ces
       taux mot pour mot au 1er janvier 1971 (décret n° 70-1277, art. 7,
       LEGIARTI000006368121 : « 1,40 % et 2,10 % » sous le plafond) et les
-      appelle à 60 % : appel prolongé sur 1960-1970
-      (regimes/valeurs_point.csv, `estimee`), effectif 3,5 % × 0,6 = 2,1
-      %. Réserve : version consolidée unique ; le décret n° 68-1029
-      (JORFTEXT000000869583) a modifié ce taux et n'a que son titre. Âges
+      appelle à 60 %. La version consolidée est celle du décret n° 68-1029
+      (JORFTEXT000000869583), lu au fac-similé : 1 % et 1,5 % de 1960 à
+      1967, appelés en entier ; 1,40 % et 2,10 % dès 1968, appelés à 2,5 %
+      (lignes de cotisation ci-dessous). Âges
       estimés, barème du successeur (65 ans, l'escalier de l'article 16 de
       l'arrêté du 30 décembre 1970 : 0,88 à 62 ans, 0,78 à 60, 0,43 à 55) : l'article 5 bis ajouté par le
       décret n° 60-1019 (JORFTEXT000000305990, « limite d'âge ») est
@@ -88,7 +89,30 @@ liquidation:
       aussi.
 cotisation:
   - du: 1960-01-01
+    au: 1968-01-01
+    assiette: tranche_1
+    taux_cotisation_retraite: 0.025
+    part_salariale: 0.40
+    taux_calcul_points: 0.025
+    notes: >-
+      1 % pour l'agent et 1,5 % pour l'employeur (décret n° 59-1569, Journal
+      officiel du 6 janvier 1960), appelés en entier ; la cotisation divisée
+      par le salaire de référence fait les points (arrêté du 17 février 1960,
+      article 12). Les points acquis au 31 décembre 1967 sont majorés de 40 %
+      au 1er janvier 1968 (article 12 ter, arrêté du 26 novembre 1968), et
+      ceux du 31 décembre 1970 de 3,5 % « avant transfert » à l'Ircantec
+      (arrêté du 10 mars 1971, LEGIARTI000006382664) : des changements
+      d'échelle (regimes/conversions_points.csv). Le salaire de référence,
+      fixé « par décision » hors du Journal officiel (article 14), est
+      emprunté à l'IPACTE.
+  - du: 1968-01-01
     au: 1971-01-01
     assiette: tranche_1
-    taux_cotisation_retraite: 0.021   # 3,5 % contractuels × appel 60 %
-    part_salariale: 0.40   # 1,40 % agent / 2,10 % employeur, décret 59-1569 art. 2
+    taux_cotisation_retraite: 0.025
+    part_salariale: 0.40
+    taux_calcul_points: 0.035
+    notes: >-
+      1,40 % et 2,10 % dès le 1er janvier 1968 (décret n° 68-1029, Journal
+      officiel du 27 novembre 1968), qui « restent » appelés à 1 % et 1,50 %
+      (arrêté du 26 novembre 1968, article 2) : 2,5 % versés, les points de
+      3,5 %.

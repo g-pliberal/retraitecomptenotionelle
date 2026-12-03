@@ -29,7 +29,10 @@ et 8,25 %, la suspension n'affectant pas les points (décret n° 68-1028, JO du
 article 2, p. 11140). Toute pension qui prend effet depuis 1968, et toutes
 celles de l'Ircantec, comptent donc 8 % × 9/8 × 1,4 = 12,6 % de l'assiette
 pour chaque année d'avant 1960, 9 % × 1,4 = 12,6 % de 1960 à 1967, 12,5 %
-ensuite. La fiche prenait 12,5 % dès 1951, et rien avant.
+ensuite. La fiche prenait 12,5 % dès 1951, et rien avant. Les majorations
+sont des changements d'échelle (regimes/conversions_points.csv) : une
+pension qui prend effet plus tôt n'a que celles d'avant elle
+(tests/test_non_titulaires_avant_l_ircantec.py).
 
 **La liquidation d'avant 1960 a sa table.** « L'allocation de retraite est
 liquidée à l'âge de soixante-cinq ans. Cependant, elle peut faire l'objet d'un
@@ -80,11 +83,10 @@ SALAIRES_DE_REFERENCE = {
     1965: 1.82 / NOUVEAUX_FRANCS_PAR_EURO,
     1969: 2.42 / NOUVEAUX_FRANCS_PAR_EURO,
 }
-#: regimes/valeurs_point.csv tient ces salaires d'OpenFisca, au millième
-#: d'euro : 0,079 € pour les 52 F de 1950, qui en valent 0,0792735, l'écart
-#: le plus grand, 0,35 %. Un taux des points de 12,5 % au lieu de 12,6 %
-#: s'écarterait de 0,8 %.
-ARRONDI_D_OPENFISCA = 4e-3
+#: regimes/valeurs_point.csv tient ces salaires au millionième d'euro, au
+#: franc de l'arrêté (il tenait ceux d'OpenFisca, au millième, jusqu'au
+#: 3 décembre 2026 : 0,079 € pour les 52 F de 1950, qui en valent 0,0792735).
+ARRONDI_D_OPENFISCA = 1e-5
 TAUX_DES_POINTS = {1949: AVANT_1960, 1950: AVANT_1960, 1953: AVANT_1960,
                    1955: AVANT_1960, 1959: AVANT_1960, 1965: DE_1960_A_1967,
                    1969: DEPUIS_1968}
@@ -109,18 +111,20 @@ def _agent(simulateur, naissance: int, mois: int, debut: float, liquidation: flo
 def test_l_ipacte_prend_effet_le_1er_janvier_1949():
     """Article 3 du décret : le régime, sa première cotisation et sa première
     liquidation datent du 1er janvier 1949, et ses cotisations changent au
-    1er janvier 1954, 1960 et 1968."""
+    1er janvier 1954, 1959, 1960, 1961 (l'assiette), 1963 et 1968."""
     ipacte = CatalogueRegimes(RACINE_DONNEES)["ipacte"]
     assert ipacte.creation == 1949
     assert ipacte.liquidation[0]["du"] == "1949-01-01"
     assert [(ligne["du"], ligne["au"]) for ligne in ipacte.cotisation] == [
-        (1949, 1953), (1954, 1959), (1960, 1967), (1968, 1970)]
+        (1949, 1953), (1954, 1958), (1959, 1959), (1960, 1960), (1961, 1962),
+        (1963, 1967), (1968, 1970)]
 
 
 def test_les_points_de_l_annee_suivent_les_taux_et_les_majorations_lus(simulateur):
     """L'agent payé bien au-dessus de quatre plafonds cotise sur trois
-    plafonds, la tranche B du modèle : ses points de l'année valent trois
-    plafonds au taux des points, divisés par le salaire de référence. En
+    plafonds, la tranche B du modèle, et sur 3,75 dès 1961 (décret n° 61-377) :
+    ses points de l'année valent cette assiette au taux des points, divisée
+    par le salaire de référence. En
     1950, 26 000 F de cotisation à 8 % achètent 500 points à 52 F, que 1960
     porte à 562,5 et 1968 à 787,5."""
     carriere = _agent(simulateur, 1915, 1, 34.0, 65.0, salaire=12.0)
@@ -130,7 +134,8 @@ def test_les_points_de_l_annee_suivent_les_taux_et_les_majorations_lus(simulateu
     points = {annee: credit for code, annee, credit, _ in droits.points if code == "ipacte"}
     plafond = simulateur.macro.plafond_securite_sociale
     for annee, reference in SALAIRES_DE_REFERENCE.items():
-        attendu = 3 * plafond(annee) * TAUX_DES_POINTS[annee] / reference
+        plafonds = 3 if annee < 1961 else 3.75
+        attendu = plafonds * plafond(annee) * TAUX_DES_POINTS[annee] / reference
         assert points.get(annee) == pytest.approx(attendu, rel=ARRONDI_D_OPENFISCA), annee
 
 

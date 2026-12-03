@@ -166,54 +166,54 @@ SUBSTITUTIONS = {"arrco": ("unirs", 1999)}
 #: * Le taux d'appel Agirc-Arrco est fixé à 127 % par l'accord national
 #:   interprofessionnel du 17 novembre 2017 : cotiser 7,87 % sur la tranche 1
 #:   n'ouvre des droits que sur 6,20 %. Une seule valeur, stable depuis 2019.
-#: * Le salaire de référence de l'IPACTE pour 1955 : « 74 F pour l'année 1955
-#:   (arrêté du 12 septembre 1956) », article 8 de l'arrêté du 12 décembre 1951
-#:   (LEGIARTI000006381673), confirmé par l'annexe de l'arrêté du 17 février
-#:   1960 (LEGIARTI000006381707). OpenFisca-France-Pension porte 0,130 € sur
-#:   la série IPACTE — la seule des quatre-vingt-dix-huit clés où elle diverge
-#:   de la série IGRANTE, qui dit 0,113. 74 F ÷ 6,55957 ÷ 10 = 0,112812 €.
-#: * Le salaire de référence de l'IPACTE et de l'IGRANTE pour 1948 : « 37 »
-#:   anciens francs, colonne « Salaire de référence » de l'annexe de l'arrêté
-#:   du 17 février 1960 (LEGIARTI000006381707), qui donne 26 pour 1947 et 42
-#:   pour 1949. OpenFisca-France-Pension porte 0,56 € pour 1948 sur les deux
-#:   séries, dix fois trop, quand ses valeurs de 1947 et de 1949 (0,040 et
-#:   0,064) sont justes : une décimale glissée dans la conversion, que les
-#:   barèmes de l'IPP, d'où elle vient, n'ont pas (0,37 F). 37 F ÷ 100 ÷
-#:   6,55957 = 0,056406 € : les points acquis en 1948 sortaient dix fois trop
-#:   peu nombreux.
-#: * Le taux d'appel de l'IPACTE et de l'IGRANTE, 1951-1970. Les décrets
-#:   51-1445 (art. 7) et 59-1569 (art. 2) fixent des taux CONTRACTUELS — la
-#:   réduction des cotisations « n'affecte pas le calcul des points » — sans
-#:   chiffrer l'appel ; l'Ircantec, qui reprend ces deux barèmes mot pour mot
-#:   au 1er janvier 1971 (décret 70-1277, art. 7, LEGIARTI000006368121),
-#:   appelle à 60 % (Caisse des dépôts, série certifiée). La valeur est
-#:   PROLONGÉE en arrière sur les deux prédécesseurs : c'est une continuité,
-#:   pas une lecture, et elle vaut le niveau `estimee`, non `moyenne` — voir
-#:   `COMPLEMENTS_ESTIMES`.
 COMPLEMENTS = {
     "agirc_arrco|2019|taux_appel": 1.27,
-    "ipacte|1955|salaire_reference": 0.112812,
-    "igrante|1955|salaire_reference": 0.112812,
-    "ipacte|1948|salaire_reference": 0.056406,
-    "igrante|1948|salaire_reference": 0.056406,
 }
 ORIGINE_COMPLEMENTS = (
     "Valeurs saisies dans le texte : accord national interprofessionnel du "
     "17 novembre 2017, article 3 (taux d'appel de 127 %) ; arrêté du 12 décembre "
-    "1951, article 8, et annexe de l'arrêté du 17 février 1960 (salaire de "
-    "référence 1955 : 74 F) ; annexe de l'arrêté du 17 février 1960 (salaire de "
-    "référence 1948 : 37 F)"
+    "1951, article 8 et annexe III, au fac-similé du Journal officiel du "
+    "18 décembre 1951 (salaires de référence de l'IPACTE, 1947-1970, prêtés à "
+    "l'IGRANTE) ; arrêtés du 31 décembre 1953, du 20 février 1959, du 21 janvier "
+    "1963 et du 26 novembre 1968, aux fac-similés (part appelée de l'IPACTE et "
+    "de l'IGRANTE, 1949-1970)"
 )
-#: Prolongements assumés, sans texte : niveau `estimee`.
+#: Les salaires de référence de l'IPACTE, au franc de l'arrêté du 12 décembre
+#: 1951 (article 8, LEGIARTI000006381673 ; annexe III pour 1947-1950, lue au
+#: fac-similé) : OpenFisca les porte au millième d'euro, et faux en 1948 (dix
+#: fois trop) et en 1955 (0,130 € pour 74 F). L'IGRANTE fixait les siens par
+#: décision, hors du Journal officiel (arrêté du 17 février 1960, article 14) :
+#: le dépôt lui prête ceux de l'IPACTE. La part appelée, lue aux fac-similés :
+#: l'IPACTE appelle ses 8 % en entier de 1949 à 1953, le quart de 1954 à 1958,
+#: la moitié de 1959 à 1962, 6,70 % sur 9 % de 1963 à 1967 et sur 12,5 % de
+#: 1968 à 1970 ; l'IGRANTE ses 2,5 % en entier jusqu'en 1967, puis 2,5 % sur
+#: 3,5 % (action 191, 3 décembre 2026).
+_ANCIEN_FRANC, _FRANC = 655.957, 6.55957
+_SALAIRES_DE_REFERENCE_EN_FRANCS = {
+    1947: 26, 1948: 37, 1949: 42, 1950: 52, 1951: 63, 1952: 63, 1953: 63, 1954: 65,
+    1955: 74, 1956: 80, 1957: 97, 1958: 116, 1959: 125, 1960: 1.29, 1961: 1.36,
+    1962: 1.49, 1963: 1.64, 1964: 1.74, 1965: 1.82, 1966: 1.89, 1967: 1.97,
+    1968: 2.26, 1969: 2.42, 1970: 2.59}
+_PART_APPELEE = {
+    "ipacte": {**{a: 1.0 for a in range(1949, 1954)}, **{a: 0.25 for a in range(1954, 1959)},
+               **{a: 0.5 for a in range(1959, 1963)}, **{a: 6.70 / 9 for a in range(1963, 1968)},
+               **{a: 6.70 / 12.5 for a in range(1968, 1971)}},
+    "igrante": {**{a: 1.0 for a in range(1960, 1968)}, **{a: 2.5 / 3.5 for a in range(1968, 1971)}},
+}
+for _regime in ("ipacte", "igrante"):
+    for _annee, _francs in _SALAIRES_DE_REFERENCE_EN_FRANCS.items():
+        COMPLEMENTS[f"{_regime}|{_annee}|salaire_reference"] = round(
+            _francs / (_ANCIEN_FRANC if _annee < 1960 else _FRANC), 6)
+    for _annee, _part in _PART_APPELEE[_regime].items():
+        COMPLEMENTS[f"{_regime}|{_annee}|taux_appel"] = round(_part, 6)
+#: Prolongements assumés, sans texte : niveau `estimee`. Les parts appelées
+#: de l'IGRANTE avant sa création, en 1960, que la série porte depuis 1951.
 COMPLEMENTS_ESTIMES = {
-    f"{regime}|{annee}|taux_appel": 0.6
-    for regime in ("ipacte", "igrante")
-    for annee in range(1951, 1971)
+    f"igrante|{annee}|taux_appel": 0.6 for annee in range(1951, 1960)
 }
 ORIGINE_COMPLEMENTS_ESTIMES = (
     "Taux d'appel de l'Ircantec au 1er janvier 1971 (60 %, Caisse des dépôts), "
-    "prolongé sur l'IPACTE et l'IGRANTE dont le décret 70-1277 reprend les "
-    "barèmes ; aucun texte de l'index ne chiffre leur appel"
+    "prolongé sur les années de la série de l'IGRANTE d'avant sa création"
 )
 
 SORTIE = Path("data/brut/openfisca_points.json")

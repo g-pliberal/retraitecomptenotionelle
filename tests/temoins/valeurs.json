@@ -12,7 +12,7 @@
   "valeur": "8320b50a8e185a69"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard": {
-  "valeur": "8db8d5a6f65e81c1"
+  "valeur": "f7aeaf84b6e5514c"
  },
  "test_cycle_de_vie_portage.py::contributions agent_chemins_fer_secondaires-1930": {
   "valeur": "713dde7075f725b1"
@@ -216,10 +216,10 @@
   "valeur": "a4939c70d7a0e626"
  },
  "test_solde_fusion.py::grille sous l'hypothèse B": {
-  "valeur": "fc92ee0c65fc4a1c"
+  "valeur": "227a4a2c813267b1"
  },
  "test_solde_fusion.py::grille sous l'hypothèse C": {
-  "valeur": "7c1828b54f87ef00"
+  "valeur": "b478248e006a621e"
  },
  "test_stock_age_legal.py::pensions des cas sous droit_commun": {
   "valeur": "64a1a992a7cd017d"
@@ -228,6 +228,6 @@
   "valeur": "c539ac2c007616f6"
  },
  "test_web.py::carrières tirées au hasard": {
-  "valeur": "97757539ff5a719f"
+  "valeur": "ed440d3f3739f976"
  }
 }

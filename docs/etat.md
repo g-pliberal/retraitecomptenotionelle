@@ -36,12 +36,12 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 
 **La carte de justesse** (`src/retraite_notionnelle/noyau/justesse.py`, action 194). L'état de la carte des règles, ci-dessus, est un mot que la fiche déclare ; celui-ci se calcule depuis les preuves, et personne ne l'écrit. Une partie est une règle sur une période : une version de fiche, ou la fiche entière tant qu'elle n'est pas découpée. Elle est prouvée quand son texte est lu avec sa trace et qu'une grille indépendante — des valeurs attendues posées depuis le seul texte, sans lire le code, sur chaque seuil de la règle — est verte ; un exemple officiel, un autre moteur ou le simulateur d'une caisse en sont des témoins, qui ne prouvent pas seuls.
 
-**22 parties prouvées sur 1202**, dont 10 avec témoin et 12 au texte seul. 19 fausses (section 2), 751 approchées, 266 non vérifiées, 144 hors champ. Un cliquet tient les parties prouvées (`tests/cliquets_de_justesse/prouvees.yaml`) : aucune ne recule sans le dire.
+**22 parties prouvées sur 1202**, dont 10 avec témoin et 12 au texte seul. 19 fausses (section 2), 750 approchées, 267 non vérifiées, 144 hors champ. Un cliquet tient les parties prouvées (`tests/cliquets_de_justesse/prouvees.yaml`) : aucune ne recule sans le dire.
 
 | Famille de régimes | Parties | Prouvées | Fausses | Approchées | Non vérifiées | Hors champ | Texte tracé | Témoignées par un exemple officiel |
 |---|---|---|---|---|---|---|---|---|
 | salariés du privé, régimes de base | 410 | 22 | 6 | 208 | 93 | 81 | 183 | 49 |
-| salariés du privé, complémentaires | 201 | 13 | 1 | 130 | 50 | 7 | 75 | 24 |
+| salariés du privé, complémentaires | 201 | 13 | 1 | 129 | 51 | 7 | 75 | 24 |
 | fonction publique | 274 | 13 | 7 | 144 | 65 | 45 | 92 | 36 |
 | artisans, commerçants et autres non-salariés | 249 | 20 | 4 | 154 | 56 | 15 | 97 | 46 |
 | régimes agricoles | 289 | 22 | 6 | 177 | 71 | 13 | 126 | 49 |
@@ -49,7 +49,7 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 | régimes spéciaux | 277 | 22 | 2 | 171 | 64 | 18 | 71 | 33 |
 | retraite additionnelle, en capitalisation | 40 | 5 | 3 | 11 | 10 | 11 | 9 | 13 |
 | sans famille | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
-| toute la carte | 1202 | 22 | 19 | 751 | 266 | 144 | 463 | 94 |
+| toute la carte | 1202 | 22 | 19 | 750 | 267 | 144 | 463 | 94 |
 
 Une partie compte dans chaque famille de ses régimes, et une fois dans le total. Parmi les 1202 parties, 196 sont des versions supposées, qu'aucune grille ne peut prouver tant que leur texte n'est pas retrouvé ; 56 ont un exemple officiel que leur fiche cite sans dire pour quelle version, et qui ne témoigne donc pour aucune. Les confrontations aux autres moteurs que 43 fiches racontent en prose ne valent pas témoin : rien n'y dit, cas par cas, ce qui concorde. La carte ne connaît encore que les règles : les barèmes, les régimes de bout en bout, les cas types et les totaux n'y ont pas leurs preuves (section 4).
 

@@ -83,6 +83,19 @@
 #     changer l'unité de compte : les séries que ce dépôt porte pour les trois
 #     régimes sont d'ailleurs identiques année par année. Coefficient 1.
 #
+#   ipacte, 1960 et 1968 ; igrante, 1968 et 1971 — les majorations
+#     forfaitaires des points acquis, sans successeur : « Le nombre total de
+#     points de retraite acquis avant le 1er janvier 1960 est majoré
+#     forfaitairement de un huitième » (arrêté du 31 décembre 1959, article 1er,
+#     IPACTE) ; « Le nombre de points acquis au 31 décembre 1967 est majoré
+#     forfaitairement de 40 p. 100 » (arrêtés du 26 novembre 1968, IPACTE et
+#     IGRANTE) ; « Avant transfert à l'I.R.C.A.N.T.E.C., le nombre de points
+#     attribués au 31 décembre 1970 [...] (I.G.R.A.N.T.E.) est majoré
+#     forfaitairement de 3,50 % » (arrêté du 10 mars 1971, article 1er,
+#     LEGIARTI000006382664). Elles portent sur tous les points acquis, ceux des
+#     allocations déjà liquidées compris : la pension prise après elles les
+#     reçoit, la pension servie aussi, à leur date. Action 191, 3 décembre 2026.
+#
 #   rco_artisans -> rci, 2013 — création du régime complémentaire des
 #     indépendants. L'article 8 de son règlement fixe le coefficient, et la
 #     circulaire RSI 2013/004 du 17 janvier 2013 en publie le calcul :
@@ -106,7 +119,11 @@ arrco,1999,,0.387464,haute
 unirs,1999,arrco,0.387464,haute
 arrco,2019,agirc_arrco,1.000000,haute
 agirc,2019,agirc_arrco,0.347791548,haute
+ipacte,1960,,1.125000,haute
+ipacte,1968,,1.400000,haute
 ipacte,1971,ircantec,1.000000,moyenne
+igrante,1968,,1.400000,haute
+igrante,1971,,1.035000,haute
 igrante,1971,ircantec,1.000000,moyenne
 rco_artisans,2013,rci,0.277800,haute
 carmf_complementaire,1991,,1.330000,haute
