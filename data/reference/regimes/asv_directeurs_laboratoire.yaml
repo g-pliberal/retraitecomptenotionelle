@@ -83,11 +83,10 @@ inventaire:
     - {reference: "décret n° 81-1046 du 24 novembre 1981 relatif au régime des prestations supplémentaires de vieillesse des directeurs de laboratoires privés d'analyses médicales", id: LEGITEXT000006063390}
     - {reference: "décret n° 2007-597 du 24 avril 2007, articles 1er à 3 (forfait, ajustement, valeur de service)", id: LEGIARTI000046813870}
   manque: >-
-    Les points d'avant 2008, que l'index ne chiffre pas : la fiche présume
-    la règle de 2008, 262 points par an sans ajustement, et le forfait de
-    2008. Les valeurs de service propres aux points acquis avant 2006, par
-    tranche d'années, de 0,35 à 1,40 € en 2008, plus hautes que celle des
-    points d'après, qui sert à tous. La revalorisation du forfait sur le
+    La série de la lettre-clé KB, qui fait la cotisation et la valeur du
+    point avant 2007 (présumées sur 1,92 € de 2007, interpolée depuis
+    9,20 F en 1981). La pension en cours de service, qui suit la grille des
+    tranches et non les prix. La revalorisation du forfait sur le
     coefficient de L. 161-25 majoré de deux points depuis 2023, et celle
     de la valeur de service minorée d'un demi-point depuis 2022 : les prix
     en tiennent lieu. Le coefficient d'anticipation, présumé. L'arrondi au
@@ -107,6 +106,9 @@ liquidation:
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion]
+    valeur_par_tranche: asv_directeurs_laboratoire_valeur_de_service
+    textes:
+      valeur_par_tranche: {id: LEGIARTI000006743830, depuis: "2006-01-01"}
     notes: >-
       PRÉSOMPTION, AVANT LE DÉCRET DE 2007 ; DE 1981 AU 20 DÉCEMBRE 1985, l'âge
       du taux plein, 65 ans, est présumé sans texte (voir la description du
@@ -133,6 +135,7 @@ liquidation:
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion]
+    valeur_par_tranche: asv_directeurs_laboratoire_valeur_de_service
     textes:
       age_ouverture_par_generation: {id: JORFARTI000024270214, depuis: "2011-06-30"}
       age_taux_plein_par_generation: {id: JORFARTI000024270214, depuis: "2011-06-30"}
@@ -146,14 +149,37 @@ liquidation:
       LEGIARTI000006263088), dont le tiers au biologiste.
 cotisation:
   - du: 1981-01-01
+    au: 1982-01-01
+    assiette: plafonnee_5_pass
+    taux_cotisation_retraite: 0.000000
+    part_assurance_maladie_forfait: 0.666667
+    part_assurance_maladie_taux: 0.5
+    cotisation_forfaitaire_euros: 57.60
+    cotisation_forfaitaire_annee: 2007
+    points_par_trimestre_valide: 16.375
+    notes: >-
+      Le régime n'est obligatoire qu'au 1er juillet 1981 (décret
+      n° 81-1046) : le modèle ne sert que le second semestre, la moitié
+      des 131 points et de la cotisation de l'année.
+  - du: 1982-01-01
     au: 2008-01-01
     assiette: plafonnee_5_pass
     taux_cotisation_retraite: 0.000000
     part_assurance_maladie_forfait: 0.666667
     part_assurance_maladie_taux: 0.5
-    cotisation_forfaitaire_euros: 360.00
-    cotisation_forfaitaire_annee: 2008
-    points_par_trimestre_valide: 65.5
+    cotisation_forfaitaire_euros: 115.20
+    cotisation_forfaitaire_annee: 2007
+    points_par_trimestre_valide: 32.75
+    notes: >-
+      POINTS : 131 par année cotisée, 4 585 lettres-clés KB après 35 ans
+      (décret n° 81-1046, résumé du Journal officiel, JORFTEXT000000507409),
+      et « 131 points » pour 2007 (décret n° 2007-597, art. 1er) : 32,75 par
+      trimestre, depuis le 3 décembre 2026 (action 191) ; la règle de 2008,
+      262 points, était présumée avant. COTISATION : « 150 fois la valeur au
+      1er janvier de chaque année de la lettre KB » (même résumé), appelée à
+      40 %, soit 60 KB, dont la série n'est pas lue : 115,20 € au tarif de
+      2007 (1,92 €), projetés sur les prix ; 84,15 € en 1981 au texte
+      (9,20 F) ; les caisses en paient le double.
   - du: 2008-01-01
     au: 2009-01-01
     assiette: plafonnee_5_pass
@@ -250,5 +276,46 @@ cotisation:
       vieillesse des professions libérales, CNAVPL, 2025, p. 93-94).
 servi:
   - du: 1981-01-01
+    au: 1982-01-01
+    valeur_point_euros: 1.4025
+    valeur_point_annee: null
+    notes: >-
+      La lettre-clé KB de l'exercice, dont la série n'est pas lue :
+      interpolée, en euros courants, entre ses deux valeurs connues, 9,20 F
+      (1,4025 €) au 1er janvier 1981 et 1,92 € au premier semestre 2007
+      (décret n° 2007-597, art. 3), de 1,2 % l'an ; la KB monte moins vite
+      que les prix, que la projection de 2025 suivait jusqu'au 3 décembre
+      2026 (action 191).
+  - {du: 1982-01-01, au: 1983-01-01, valeur_point_euros: 1.4195, valeur_point_annee: null}
+  - {du: 1983-01-01, au: 1984-01-01, valeur_point_euros: 1.4368, valeur_point_annee: null}
+  - {du: 1984-01-01, au: 1985-01-01, valeur_point_euros: 1.4543, valeur_point_annee: null}
+  - {du: 1985-01-01, au: 1986-01-01, valeur_point_euros: 1.4719, valeur_point_annee: null}
+  - {du: 1986-01-01, au: 1987-01-01, valeur_point_euros: 1.4898, valeur_point_annee: null}
+  - {du: 1987-01-01, au: 1988-01-01, valeur_point_euros: 1.5079, valeur_point_annee: null}
+  - {du: 1988-01-01, au: 1989-01-01, valeur_point_euros: 1.5262, valeur_point_annee: null}
+  - {du: 1989-01-01, au: 1990-01-01, valeur_point_euros: 1.5448, valeur_point_annee: null}
+  - {du: 1990-01-01, au: 1991-01-01, valeur_point_euros: 1.5636, valeur_point_annee: null}
+  - {du: 1991-01-01, au: 1992-01-01, valeur_point_euros: 1.5826, valeur_point_annee: null}
+  - {du: 1992-01-01, au: 1993-01-01, valeur_point_euros: 1.6018, valeur_point_annee: null}
+  - {du: 1993-01-01, au: 1994-01-01, valeur_point_euros: 1.6213, valeur_point_annee: null}
+  - {du: 1994-01-01, au: 1995-01-01, valeur_point_euros: 1.6410, valeur_point_annee: null}
+  - {du: 1995-01-01, au: 1996-01-01, valeur_point_euros: 1.6609, valeur_point_annee: null}
+  - {du: 1996-01-01, au: 1997-01-01, valeur_point_euros: 1.6811, valeur_point_annee: null}
+  - {du: 1997-01-01, au: 1998-01-01, valeur_point_euros: 1.7015, valeur_point_annee: null}
+  - {du: 1998-01-01, au: 1999-01-01, valeur_point_euros: 1.7222, valeur_point_annee: null}
+  - {du: 1999-01-01, au: 2000-01-01, valeur_point_euros: 1.7431, valeur_point_annee: null}
+  - {du: 2000-01-01, au: 2001-01-01, valeur_point_euros: 1.7643, valeur_point_annee: null}
+  - {du: 2001-01-01, au: 2002-01-01, valeur_point_euros: 1.7858, valeur_point_annee: null}
+  - {du: 2002-01-01, au: 2003-01-01, valeur_point_euros: 1.8075, valeur_point_annee: null}
+  - {du: 2003-01-01, au: 2004-01-01, valeur_point_euros: 1.8294, valeur_point_annee: null}
+  - {du: 2004-01-01, au: 2005-01-01, valeur_point_euros: 1.8517, valeur_point_annee: null}
+  - {du: 2005-01-01, au: 2006-01-01, valeur_point_euros: 1.8742, valeur_point_annee: null}
+  - {du: 2006-01-01, au: 2007-01-01, valeur_point_euros: 1.8969, valeur_point_annee: null}
+  - du: 2007-01-01
     valeur_point_euros: 0.3927
     valeur_point_annee: 2025
+    notes: >-
+      La valeur des points acquis depuis 2006 ; ceux d'avant ont la valeur
+      de leur tranche de cinq années (fiche
+      `asv_directeurs_laboratoire_valeur_de_service`, que la liquidation
+      nomme par `valeur_par_tranche`).

@@ -45,10 +45,10 @@ inventaire:
     - {reference: "décret n° 75-891 du 23 septembre 1975 rendant obligatoire le régime de prestations supplémentaires de vieillesse des auxiliaires médicaux conventionnés", id: LEGITEXT000006062390}
     - {reference: "décret n° 2008-1044 du 10 octobre 2008, articles 1er à 5 (forfait, ajustement, points, valeur de service)", id: LEGIARTI000019600602}
   manque: >-
-    Les points d'avant 2008, que l'index ne porte pas : la fiche présume
-    la règle de 2010, 24,5 points par an, et le forfait de 2008. Les
-    valeurs de service propres aux points acquis avant 2006, par tranche
-    d'années. L'arrondi au dixième supérieur des points d'ajustement, et
+    La série de l'index AMV d'avant 2008, qui fait la cotisation et la
+    valeur du point avant le décret de 2008 (présumées sur 2007 et 2008).
+    La pension en cours de service, qui suit la grille des tranches et non
+    les prix. L'arrondi au dixième supérieur des points d'ajustement, et
     l'assiette de l'avant-dernière année. Le partage du forfait et de
     l'ajustement avec l'assurance maladie, lu pour 2025, est présumé à
     toutes les années.
@@ -65,6 +65,7 @@ liquidation:
     salaire_reference: carriere_entiere
     decote_par_trimestre: 0.0125
     abattement_points: asv_auxiliaires_medicaux_coefficients_d_age
+    valeur_par_tranche: asv_auxiliaires_medicaux_valeur_de_service
     decote_annulee_par_la_duree: asv_auxiliaires_medicaux_coefficients_d_age
     age_sans_coefficient_de_l_inapte: 60
     categories_sans_coefficient: [taux_plein_anciens_combattants_prisonniers]
@@ -72,23 +73,21 @@ liquidation:
     avantages_non_contributifs: [reversion]
     textes:
       abattement_points: {id: JORFARTI000054435915, depuis: "2026-07-18"}
+      valeur_par_tranche: {id: LEGIARTI000006743830, depuis: "2006-01-01"}
       decote_annulee_par_la_duree: {id: JORFARTI000054435915, depuis: "2026-07-18"}
     notes: >-
-      PRÉSOMPTION, AVANT LE DÉCRET DE 2008. Le régime, facultatif depuis
-      le décret n° 71-544, est rendu obligatoire au 1er juillet 1975 (décret
-      n° 75-891) ; ses articles 2 à 4, qui fixaient la cotisation en
-      lettres clés, sont abrogés en 2008 et l'index ne les porte pas, ni
-      le nombre de points qu'une année ouvrait. La fiche présume la règle
-      permanente du décret n° 2008-1044 — 24,5 points par an, 6,125 par
-      trimestre validé, sans ajustement — et le forfait de 2008, 400 €
-      dont le tiers à l'auxiliaire, projeté en arrière sur les prix
-      (convention du dépôt pour un montant sans série). Les points acquis
-      avant 2006 ont une valeur de service propre à leur tranche d'années
-      — 2,30 € de 1960 à 1975, 2,20 € de 1976 à 1987, 1,90 € de 1988 à
-      1997, 1,60 € de 1998 à 2005, à compter de 2011 (décret n° 2008-1044,
-      art. 5, II, 2°, LEGIARTI000019600614) — que le modèle, qui ne
-      connaît qu'une valeur par régime, ne sert pas : il les vaut au point
-      d'après 2006. Niveau `estimee`.
+      AVANT LE DÉCRET DE 2008. Le régime, facultatif depuis le décret
+      n° 71-544, est rendu obligatoire au 1er juillet 1975 (décret
+      n° 75-891) : 44 points par année cotisée (art. 3, 2°), servis à
+      l'index AMV de l'exercice, dont la série n'est pas lue (lignes
+      `cotisation` et `servi`, depuis le 3 décembre 2026, action 191 ;
+      la règle de 2010, 24,5 points, était présumée avant). Depuis le
+      décret de 2008, les points acquis avant 2006 ont une valeur de
+      service propre à leur tranche d'années — 2,30 € de 1960 à 1975,
+      2,20 € de 1976 à 1987, 1,90 € de 1988 à 1997, 1,60 € de 1998 à 2005,
+      à compter de 2011 (art. 5, II, 2°, LEGIARTI000019600614) — : fiche
+      `asv_auxiliaires_medicaux_valeur_de_service`, qui ne donne aucune
+      tranche avant 2008. Niveau `estimee`.
   - du: 2008-01-01
     age_ouverture: 60
     age_taux_plein: 65
@@ -98,6 +97,7 @@ liquidation:
     salaire_reference: carriere_entiere
     decote_par_trimestre: 0.0125
     abattement_points: asv_auxiliaires_medicaux_coefficients_d_age
+    valeur_par_tranche: asv_auxiliaires_medicaux_valeur_de_service
     decote_annulee_par_la_duree: asv_auxiliaires_medicaux_coefficients_d_age
     age_sans_coefficient_de_l_inapte: 60
     categories_sans_coefficient: [taux_plein_anciens_combattants_prisonniers]
@@ -113,14 +113,39 @@ liquidation:
       toutes les années.
 cotisation:
   - du: 1975-01-01
+    au: 1976-01-01
+    assiette: plafonnee_5_pass
+    taux_cotisation_retraite: 0.000000
+    part_assurance_maladie_forfait: 0.666667
+    part_assurance_maladie_taux: 0.6
+    cotisation_forfaitaire_euros: 44.00
+    cotisation_forfaitaire_annee: 2007
+    points_par_trimestre_valide: 5.5
+    notes: >-
+      Le régime n'est obligatoire qu'au 1er juillet 1975 (décret n° 75-891),
+      facultatif avant : le modèle, qui ne sait pas qui avait adhéré, ne
+      sert que le second semestre, 22 points, la moitié des 44 de l'année,
+      répartis sur les trimestres de 1975 ; la moitié de la cotisation.
+  - du: 1976-01-01
     au: 2008-01-01
     assiette: plafonnee_5_pass
     taux_cotisation_retraite: 0.000000
     part_assurance_maladie_forfait: 0.666667
     part_assurance_maladie_taux: 0.6
-    cotisation_forfaitaire_euros: 133.33
-    cotisation_forfaitaire_annee: 2008
-    points_par_trimestre_valide: 6.125
+    cotisation_forfaitaire_euros: 88.00
+    cotisation_forfaitaire_annee: 2007
+    points_par_trimestre_valide: 11.0
+    notes: >-
+      POINTS : 44 par année cotisée, en index AMV (décret n° 75-891, art.
+      3, 2°, LEGIARTI000006765969), 11 par trimestre validé, depuis le
+      3 décembre 2026 (action 191), au lieu de la règle de 2010 (24,5)
+      présumée jusque-là. La réforme de 2008 « divise par deux le nombre
+      de points acquis par an ainsi que la valeur de ce point » (réponse à
+      la question écrite n° 36827, 13e législature). COTISATION : quarante
+      fois l'index AMV (décret n° 71-544, art. 1er, d), dont la série n'est
+      pas lue : présumée à 88 € de 2007, le tiers du forfait total de « 264
+      euros par an en 2007 » (même réponse), projetés sur les prix ; les
+      caisses en paient le double (D. 645-3).
   - du: 2008-01-01
     au: 2009-01-01
     assiette: plafonnee_5_pass
@@ -206,5 +231,21 @@ cotisation:
       LEGIARTI000052567941).
 servi:
   - du: 1975-01-01
+    au: 2008-01-01
+    valeur_point_euros: 2.60
+    valeur_point_annee: 2008
+    notes: >-
+      Avant le décret n° 2008-1044, le point vaut l'index AMV de
+      l'exercice, dont la série n'est pas lue : présumé à 2,60 € de 2008,
+      la valeur que le décret donne à l'exercice 2008 pour tous les points
+      d'avant 2006 (art. 5, LEGIARTI000019600614), projetée en arrière sur
+      les prix (fiche `asv_auxiliaires_medicaux_valeur_de_service`).
+  - du: 2008-01-01
     valeur_point_euros: 1.49
     valeur_point_annee: 2025
+    notes: >-
+      La valeur des points acquis depuis 2006 (1,20 € pour l'exercice
+      2009, revalorisée sur les prix depuis 2010 : art. 5, III) ; ceux
+      d'avant 2006 ont la valeur de leur tranche d'années (fiche
+      `asv_auxiliaires_medicaux_valeur_de_service`, que la liquidation
+      nomme par `valeur_par_tranche`).

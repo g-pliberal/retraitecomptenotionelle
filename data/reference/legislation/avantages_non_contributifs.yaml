@@ -1696,6 +1696,9 @@ avantages:
       - asv_medecins_ajustement
       - asv_autres_professions_de_sante
       - asv_auxiliaires_medicaux_coefficients_d_age
+      - asv_auxiliaires_medicaux_valeur_de_service
+      - asv_chirurgiens_dentistes_valeur_de_service
+      - asv_directeurs_laboratoire_valeur_de_service
       - carmf_asv_minoration_enfants
     creation: 1972
     fin: null

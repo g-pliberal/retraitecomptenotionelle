@@ -1,0 +1,257 @@
+schema_version: 1
+id: asv_auxiliaires_medicaux_valeur_de_service
+intitule: >-
+  Prestations complémentaires de vieillesse des auxiliaires médicaux : depuis le décret de
+  2008, les points acquis avant 2006 sont servis à une valeur propre à leur tranche
+  d'années d'acquisition — 2,30 € pour 1960 à 1975, 2,20 € pour 1976 à 1987, 1,90 € pour
+  1988 à 1997, 1,60 € pour 1998 à 2005, à compter de l'exercice 2011 —, les points acquis
+  depuis 2006 à la valeur de service du régime ; avant 2008, une seule valeur pour tous
+  les points.
+domaine: points
+regimes: [asv_auxiliaires_medicaux]
+etape: liquider_chaque_regime
+face: droit
+etat: approchee
+lit:
+- la date d'effet de la pension, qui choisit la grille de l'exercice
+- l'année d'acquisition de chaque point
+- la valeur de service du régime (`servi` de `regimes/asv_auxiliaires_medicaux.yaml`), pour
+  les points acquis hors des tranches
+ecrit:
+- >-
+  la valeur de service moyenne des points de l'auxiliaire, que `liquider_chaque_regime`
+  multiplie par ses points
+dates_qui_decident:
+- liquidation.date_effet
+versions:
+- id: index_amv_de_l_exercice
+  statut: supposee
+  hypothese: >-
+    avant le décret n° 2008-1044, la prestation vaut les points multipliés par une valeur
+    unique, celle de l'index AMV de l'exercice (décret n° 75-891, article 3, abrogé en 2008,
+    que l'index de la DILA ne porte pas) ; la série de l'index, fixée par arrêté, n'est pas
+    lue : la fiche de régime présume 2,60 € de 2008, la valeur que le décret de 2008 donne
+    à l'exercice 2008 pour tous les points d'avant 2006, projetée en arrière sur les prix
+  fiabilite: estimee
+  bornes:
+    liquidation.date_effet: [null, 2008-01-01]
+  contenu:
+    parametres:
+      tranches: []
+      revalorisation_des_tranches: aucune
+    droit: une seule valeur de service pour tous les points, celle de l'index AMV de l'exercice
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, aux guides de la CNAVPL (2025) et de la caisse, et aux réponses
+    ministérielles : aucun exemple chiffré de cette grille n'est publié
+- id: grille_de_2008_exercice_2008
+  statut: lue
+  textes:
+  - id: LEGIARTI000019600614
+    article: décret n° 2008-1044 du 10 octobre 2008, article 5
+    en_vigueur: 2008-10-12
+    citation: >-
+      « 2. S'agissant des points liquidés à compter du 1er janvier 2008 : a) S'agissant des
+      points acquis au titre des années 1960 à 1975 : 2, 60 € pour l'exercice 2008 et le
+      premier semestre de l'exercice 2009 […] III.-La valeur de service mentionnée au
+      troisième alinéa […] : 2, 60 € pour l'exercice 2008 ; 1, 20 € pour l'exercice
+      2009. »
+  bornes:
+    liquidation.date_effet: [2008-01-01, 2009-01-01]
+  contenu:
+    parametres:
+      tranches:
+      - {acquis_de: null, acquis_jusqu_en: null, valeur_euros: 2.60}
+      revalorisation_des_tranches: aucune
+    droit: 2,60 € pour tous les points, ceux d'avant 2006 et ceux d'après
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, aux guides de la CNAVPL (2025) et de la caisse, et aux réponses
+    ministérielles : aucun exemple chiffré de cette grille n'est publié
+- id: grille_de_2008_premier_semestre_2009
+  statut: lue
+  textes:
+  - id: LEGIARTI000019600614
+    article: décret n° 2008-1044 du 10 octobre 2008, article 5, II, 2° et III
+    en_vigueur: 2008-10-12
+    citation: >-
+      « 2, 60 € pour l'exercice 2008 et le premier semestre de l'exercice 2009 » (points
+      d'avant 2006, chaque tranche) ; « 1, 20 € pour l'exercice 2009 » (points depuis
+      2006)
+  bornes:
+    liquidation.date_effet: [2009-01-01, 2009-07-01]
+  contenu:
+    parametres:
+      tranches:
+      - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 2.60}
+      - {acquis_de: 2006, acquis_jusqu_en: null, valeur_euros: 1.20}
+      revalorisation_des_tranches: aucune
+    droit: 2,60 € pour les points d'avant 2006, 1,20 € pour les points depuis 2006
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, aux guides de la CNAVPL (2025) et de la caisse, et aux réponses
+    ministérielles : aucun exemple chiffré de cette grille n'est publié
+- id: grille_de_2008_second_semestre_2009
+  statut: lue
+  textes:
+  - id: LEGIARTI000019600614
+    article: décret n° 2008-1044 du 10 octobre 2008, article 5, II, 2° et III
+    en_vigueur: 2008-10-12
+    citation: >-
+      « 2, 50 € pour le second semestre de l'exercice 2009 » (1960 à 1975) ; « 2, 47 € »
+      (1976 à 1987) ; « 2, 37 € » (1988 à 1997) ; « 2, 27 € » (1998 à 2005) ; « 1, 20 €
+      pour l'exercice 2009 » (points depuis 2006)
+  bornes:
+    liquidation.date_effet: [2009-07-01, 2010-01-01]
+  contenu:
+    parametres:
+      tranches:
+      - {acquis_de: null, acquis_jusqu_en: 1975, valeur_euros: 2.50}
+      - {acquis_de: 1976, acquis_jusqu_en: 1987, valeur_euros: 2.47}
+      - {acquis_de: 1988, acquis_jusqu_en: 1997, valeur_euros: 2.37}
+      - {acquis_de: 1998, acquis_jusqu_en: 2005, valeur_euros: 2.27}
+      - {acquis_de: 2006, acquis_jusqu_en: null, valeur_euros: 1.20}
+      revalorisation_des_tranches: aucune
+    droit: la valeur de chaque tranche au second semestre 2009, 1,20 € depuis 2006
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, aux guides de la CNAVPL (2025) et de la caisse, et aux réponses
+    ministérielles : aucun exemple chiffré de cette grille n'est publié
+- id: grille_de_2008_exercice_2010
+  statut: lue
+  textes:
+  - id: LEGIARTI000019600614
+    article: décret n° 2008-1044 du 10 octobre 2008, article 5, II, 2° et III
+    en_vigueur: 2008-10-12
+    citation: >-
+      « 2, 40 € pour l'exercice 2010 » (1960 à 1975) ; « 2, 33 € » (1976 à 1987) ;
+      « 2, 13 € » (1988 à 1997) ; « 1, 93 € » (1998 à 2005) ; « A compter de l'exercice
+      2010, le montant de cette valeur de service est revalorisé conformément à
+      l'évolution annuelle moyenne des prix à la consommation hors tabac de l'année
+      précédente » (points depuis 2006)
+  bornes:
+    liquidation.date_effet: [2010-01-01, 2011-01-01]
+  contenu:
+    parametres:
+      tranches:
+      - {acquis_de: null, acquis_jusqu_en: 1975, valeur_euros: 2.40}
+      - {acquis_de: 1976, acquis_jusqu_en: 1987, valeur_euros: 2.33}
+      - {acquis_de: 1988, acquis_jusqu_en: 1997, valeur_euros: 2.13}
+      - {acquis_de: 1998, acquis_jusqu_en: 2005, valeur_euros: 1.93}
+      revalorisation_des_tranches: aucune
+    droit: >-
+      la valeur de chaque tranche pour l'exercice 2010 ; les points depuis 2006 à la valeur
+      de service du régime, revalorisée sur les prix
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, aux guides de la CNAVPL (2025) et de la caisse, et aux réponses
+    ministérielles : aucun exemple chiffré de cette grille n'est publié
+- id: grille_de_2008_depuis_2011
+  statut: lue
+  textes:
+  - id: LEGIARTI000019600614
+    article: décret n° 2008-1044 du 10 octobre 2008, article 5, II, 2°
+    en_vigueur: 2008-10-12
+    citation: >-
+      « a) S'agissant des points acquis au titre des années 1960 à 1975 : […] 2, 30 € à
+      compter de l'exercice 2011. b) […] années 1976 à 1987 : […] 2, 20 € à compter de
+      l'exercice 2011. c) […] années 1988 à 1997 : […] 1, 90 € à compter de l'exercice
+      2011. d) […] années 1998 à 2005 : […] 1, 60 € à compter de l'exercice 2011. »
+  bornes:
+    liquidation.date_effet: [2011-01-01, null]
+  contenu:
+    parametres:
+      tranches:
+      - {acquis_de: null, acquis_jusqu_en: 1975, valeur_euros: 2.30}
+      - {acquis_de: 1976, acquis_jusqu_en: 1987, valeur_euros: 2.20}
+      - {acquis_de: 1988, acquis_jusqu_en: 1997, valeur_euros: 1.90}
+      - {acquis_de: 1998, acquis_jusqu_en: 2005, valeur_euros: 1.60}
+      revalorisation_des_tranches: aucune
+    droit: >-
+      la valeur de chaque tranche, en euros courants, sans clause de revalorisation : gelée
+      depuis 2011 ; les points depuis 2006 à la valeur de service du régime
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    aucun exemple publié par la caisse ; calcul posé au texte : infirmière née en janvier 1955,
+    conventionnée de 1980 à 2021, partie en 2022 : 352 points de 1980-1987 × 2,20 € + 440
+    de 1988-1997 × 1,90 € + 352 de 1998-2005 × 1,60 € = 2 173,60 €, plus les points depuis
+    2006 à la valeur du régime (`tests/test_asv_tranches.py`)
+approximations:
+- version: [grille_de_2008_exercice_2008, grille_de_2008_premier_semestre_2009,
+    grille_de_2008_second_semestre_2009, grille_de_2008_exercice_2010]
+  ecart: >-
+    la valeur que la version donne est celle de l'exercice de la date d'effet ; la pension
+    en cours de service suit ensuite la grille (2,60 € en 2008, 2,30 € à 1,60 € depuis
+    2011), quand le modèle la revalorise sur les prix comme les autres pensions
+  effet: >-
+    une pension liquidée en 2008 ou 2009 est surestimée en service à partir de 2010 : ses
+    points d'avant 2006 passent au texte de 2,60 € à 1,60 € à 2,30 €
+- version: [grille_de_2008_depuis_2011]
+  ecart: >-
+    la pension en cours de service n'est pas revalorisée sur ses points d'avant 2006 (aucune
+    clause aux I et II de l'article 5) ; le modèle revalorise toute la pension servie sur
+    les prix
+  effet: >-
+    surestime la pension servie des années après la liquidation, d'autant plus que la part
+    d'avant 2006 est grande
+textes_sans_effet:
+- id: LEGIARTI000026799784
+  article: article L. 645-5 du code de la sécurité sociale
+  en_vigueur: 2012-12-19
+  motif: >-
+    la rédaction de 2012 garde mot pour mot le deuxième alinéa (« Cette valeur, fixée par
+    décret, peut varier selon l'année durant laquelle les points ont été acquis ») et
+    n'ajoute qu'une valeur plus favorable possible pour la réversion
+- id: LEGIARTI000019600602
+  article: décret n° 2008-1044 du 10 octobre 2008, article 1er
+  en_vigueur: 2008-10-12
+  motif: >-
+    le forfait et les points qu'il ouvre (« 44 pour l'exercice 2008 », « 26,5 pour
+    l'exercice 2009 », 24,5 ensuite) : l'acquisition, que portent les lignes `cotisation`
+    de la fiche de régime, non la valeur de service
+code:
+  interrupteurs:
+    valeur_par_tranche: asv_auxiliaires_medicaux_valeur_de_service
+  moteur: >-
+    `serviceParTranche` (liquider.js) lit la version en vigueur à la date d'effet
+    (`fichesDatees`), range chaque point de l'auxiliaire dans la tranche de son année
+    d'acquisition, et sert ceux qui n'en ont pas à la valeur du régime ; la formule affiche
+    la valeur moyenne et le détail des tranches
+  javascript: >-
+    moteur/js/droit/liquider.js : serviceParTranche
+  parametres: >-
+    contenu.parametres de chaque version : tranches, revalorisation_des_tranches ; regimes/asv_auxiliaires_medicaux.yaml :
+    valeur_par_tranche, valeur_point_euros, valeur_point_annee
+  tests:
+  - >-
+    tests/test_asv_tranches.py, test_auxiliaire_nee_en_1955_partie_en_2022,
+    test_auxiliaire_ne_en_1944_parti_en_2009
+historique:
+- >-
+  2026-12-03 — intégrée (action 191) depuis la préparation du 24 novembre 2026 (dossier du
+  projet `architecture/asv-professionnels-de-sante/`) : le moteur, qui ne connaissait qu'une
+  valeur par régime, servait les points d'avant 2006 à la valeur des points d'après.
+effet: >-
+  Infirmière née en janvier 1955, conventionnée de 25 à 67 ans, partie en 2022 : le modèle
+  servait 1 563,08 € par an (1 132,78 points × 1,379856 €) ; au texte, 44 points par an
+  jusqu'en 2007 et la grille des tranches, 2 911,52 €.
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-11-24
+  a_relire:
+  - >-
+    La série de l'index AMV avant 2008 (arrêtés), qui ferait la valeur des pensions
+    liquidées avant le décret de 2008 et la cotisation ; la valeur de fin 2007, 2,60 € ou
+    2,20 € (réponse à la question écrite n° 36827, 13e législature).
+  - >-
+    La pension en cours de service, qui suit la grille et non les prix : à porter au
+    moteur de la revalorisation servie.
+  lectures:
+  - type: legifrance
+    reference: >-
+      décret n° 2008-1044 du 10 octobre 2008, articles 1er à 5 (LEGIARTI000019600602 à
+      LEGIARTI000019600614) ; article L. 645-5 du code de la sécurité sociale
+      (LEGIARTI000006743830, LEGIARTI000026799784), dans l'index LEGI du dépôt, à jour du
+      23 novembre 2026
+    date: 2026-11-24
+reformes: []

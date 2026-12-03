@@ -12,7 +12,7 @@
   "valeur": "8320b50a8e185a69"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard": {
-  "valeur": "a9fe5d5031fdbc76"
+  "valeur": "c5a48c2ebecf3b48"
  },
  "test_cycle_de_vie_portage.py::contributions agent_chemins_fer_secondaires-1930": {
   "valeur": "713dde7075f725b1"
@@ -108,7 +108,7 @@
   "valeur": "52682af55266e694"
  },
  "test_independants.py::test_les_deux_moteurs_servent_les_memes_droits_aux_dispenses": {
-  "valeur": "bfad5fa4067fd772"
+  "valeur": "6adeee9e812213b5"
  },
  "test_lectures_decision_29.py::cas types sous le taux 0.1123": {
   "valeur": "d5927d688b7d32fe"
@@ -123,7 +123,7 @@
   "valeur": "7b954154f036f7f9"
  },
  "test_pcv_sante.py::pcv des professions de santé": {
-  "valeur": "be2ac60f6cdce810"
+  "valeur": "bf1ffda0bcef0484"
  },
  "test_pont.py::carrières de la grille": {
   "valeur": "5c6079634a23369f"
@@ -228,6 +228,6 @@
   "valeur": "c539ac2c007616f6"
  },
  "test_web.py::carrières tirées au hasard": {
-  "valeur": "92b98316cf412459"
+  "valeur": "97757539ff5a719f"
  }
 }

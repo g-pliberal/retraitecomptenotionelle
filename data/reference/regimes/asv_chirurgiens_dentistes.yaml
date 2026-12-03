@@ -43,9 +43,10 @@ inventaire:
     - {reference: "décret n° 78-283 du 28 février 1978 rendant obligatoire le régime de prestations supplémentaires de vieillesse des chirurgiens-dentistes conventionnés", id: LEGITEXT000006062837}
     - {reference: "décret n° 2007-458 du 25 mars 2007, articles 1er à 3 (forfait, ajustement, valeur de service)", id: LEGIARTI000006261863}
   manque: >-
-    Les points d'avant 2007, exprimés en lettre clé C, que l'index ne
-    chiffre pas : la fiche présume la règle de 2007, dix points par an, et
-    le forfait de 2007. Les valeurs de service des points d'avant 2006, le
+    La série de la lettre clé C, qui fait la cotisation avant 2007 (présumée
+    sur le forfait de 2007) et la valeur du point avant 1995 (sur 200 F de
+    1995). La pension en cours de service, qui suit la grille des tranches
+    et non les prix. Le
     rachat des années de 1946 à 1977, la borne de 420 points jusqu'en
     2021, l'arrondi au centième supérieur. Le partage avec l'assurance
     maladie, lu pour 2025, est présumé à toutes les années.
@@ -62,6 +63,9 @@ liquidation:
     salaire_reference: carriere_entiere
     decote_par_trimestre: 0.0125
     decote_trimestres_maximum: 12
+    valeur_par_tranche: asv_chirurgiens_dentistes_valeur_de_service
+    textes:
+      valeur_par_tranche: {id: LEGIARTI000006743830, depuis: "2006-01-01"}
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion, majoration_enfants]
     notes: >-
@@ -81,6 +85,22 @@ liquidation:
       Niveau `estimee`.
 cotisation:
   - du: 1978-01-01
+    au: 1995-01-01
+    assiette: plafonnee_5_pass
+    taux_cotisation_retraite: 0.000000
+    part_assurance_maladie_forfait: 0.666667
+    part_assurance_maladie_taux: 0.5
+    cotisation_forfaitaire_euros: 1050.00
+    cotisation_forfaitaire_annee: 2007
+    points_par_trimestre_valide: 2.8
+    notes: >-
+      POINTS : « 11,2 points » par année cotisée jusqu'au 31 décembre 1994
+      (décret n° 78-283, art. 3), 2,8 par trimestre, depuis le 3 décembre
+      2026 (action 191) ; la règle de 2007, dix points, était présumée
+      avant. COTISATION : treize fois la lettre clé C (décret n° 71-544,
+      art. 1er, b), dont la série n'est pas lue : la présomption de 1 050 €
+      de 2007 sur les prix la surestime.
+  - du: 1995-01-01
     au: 2007-01-01
     assiette: plafonnee_5_pass
     taux_cotisation_retraite: 0.000000
@@ -89,6 +109,11 @@ cotisation:
     cotisation_forfaitaire_euros: 1050.00
     cotisation_forfaitaire_annee: 2007
     points_par_trimestre_valide: 2.5
+    notes: >-
+      POINTS : dix par année cotisée depuis 1995 (décret n° 78-283, art.
+      3 ; décret n° 96-676 après l'annulation du décret n° 95-442 par le
+      Conseil d'État le 17 janvier 1997). COTISATION : 46,33 puis cinquante
+      fois la lettre clé C (D. 645-2), non chiffrée.
   - du: 2007-01-01
     au: 2008-01-01
     assiette: plafonnee_5_pass
@@ -219,5 +244,26 @@ cotisation:
       87-88).
 servi:
   - du: 1978-01-01
+    au: 1995-01-01
+    valeur_point_euros: 30.489803
+    valeur_point_annee: 1995
+    notes: >-
+      Deux fois la lettre clé C de l'exercice (décret n° 78-283, art. 3),
+      dont la série n'est pas lue : présumée à 200 F de 1995 (30,489803 €)
+      projetés en arrière sur les prix.
+  - du: 1995-01-01
+    au: 2007-01-01
+    valeur_point_euros: 30.489803
+    valeur_point_annee: null
+    notes: >-
+      200 F, soit 30,489803 €, pour tous les points, de l'exercice 1995 à
+      l'exercice 2006, sans revalorisation (décret n° 78-283, art. 3,
+      LEGIARTI000006768412 à LEGIARTI000006768414).
+  - du: 2007-01-01
     valeur_point_euros: 28.5747
     valeur_point_annee: 2025
+    notes: >-
+      La valeur des points acquis depuis 2006 ; ceux d'avant ont la valeur
+      de leur tranche (avant 1995, de 1995 à 2005 : fiche
+      `asv_chirurgiens_dentistes_valeur_de_service`, que la liquidation
+      nomme par `valeur_par_tranche`).

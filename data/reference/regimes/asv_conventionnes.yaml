@@ -818,10 +818,25 @@ cotisation:
     points_ajustement_maximum: 9
 servi:
   - du: 1972-01-01
-    au: 1999-01-01
-    valeur_point_euros: 15.55
-    valeur_point_annee: 2011
-  - du: 1999-01-01
+    au: 1994-01-01
+    valeur_point_euros: 12.958165
+    valeur_point_annee: 1990
+    notes: >-
+      « Jusqu'au 31 décembre 1993 la valeur du point est égale à la valeur
+      du tarif de la consultation » (décret n° 72-968, art. 2,
+      LEGIARTI000006765944) ; la série du tarif n'est pas lue, sauf « 85FRS
+      AU 01-01-1990 » (résumé du décret n° 90-1167, JORFTEXT000000160852) :
+      85 F, 12,958165 €, de 1990, projetés sur les prix, depuis le
+      3 décembre 2026 (action 191), au lieu de 15,55 € de 2011.
+  - du: 1994-01-01
+    au: 1999-03-28
+    valeur_point_euros: 15.244902
+    valeur_point_annee: 1994
+    notes: >-
+      100 F au 1er janvier 1994, revalorisés comme les pensions du régime
+      général (décret n° 72-968, art. 2, LEGIARTI000006765944) : les prix
+      en tiennent lieu.
+  - du: 1999-03-28
     au: 2012-01-01
     valeur_point_euros: 15.55
     valeur_point_annee: null

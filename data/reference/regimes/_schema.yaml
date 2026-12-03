@@ -1316,6 +1316,21 @@ champs_periode:
     valeurs: ["cavp_valeur_par_generation"]
     defaut: null
 
+  valeur_par_tranche:
+    description: >-
+      La valeur du point dépend-elle de l'année où il a été acquis ? Depuis
+      2006, les points des ASV des professions de santé acquis avant 2006
+      ont une valeur de service propre à leur tranche d'années (L. 645-5,
+      deuxième alinéa ; décrets n° 2007-458, 2007-597 et 2008-1044). La
+      période renvoie à la fiche qui donne, version par version, la valeur
+      de chaque tranche ; les points hors des tranches gardent la valeur du
+      régime.
+    renvoi: true
+    valeurs: ["asv_auxiliaires_medicaux_valeur_de_service",
+              "asv_chirurgiens_dentistes_valeur_de_service",
+              "asv_directeurs_laboratoire_valeur_de_service"]
+    defaut: null
+
   bareme_trimestre:
     description: >-
       Nom d'une table `legislation/bareme_trimestre_<nom>.csv` qui donne, par

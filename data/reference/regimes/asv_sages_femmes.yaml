@@ -43,9 +43,9 @@ inventaire:
     Le forfait d'avant 2008, une fois et demie le forfait d'accouchement
     simple (D. 645-2), que le dépôt ne chiffre pas : la fiche présume les
     229 € de 2008 projetés en arrière sur les prix. Les forfaits fixes en
-    euros, projetés sur les prix entre deux textes. La valeur de service,
-    6,10 € en 2025, ramenée aux autres années par les prix, quand le décret
-    la fige en euros pour les points liquidés depuis 2012. Le rachat des
+    euros, projetés sur les prix entre deux textes. La valeur de service
+    d'avant le 9 mars 2008, présumée sur 6,10 € de 2008 ; la pension
+    liquidée depuis 2012, que le décret ne revalorise pas. Le rachat des
     années de 1946 à 1983, six points l'année. Le partage avec l'assurance
     maladie, lu pour 2025, est présumé à toutes les années.
 structure:
@@ -146,5 +146,22 @@ cotisation:
       libérales, CNAVPL, 2025, p. 90-91).
 servi:
   - du: 1984-01-01
+    au: 2008-03-09
     valeur_point_euros: 6.10
-    valeur_point_annee: 2025
+    valeur_point_annee: 2008
+    notes: >-
+      0,04 fois le forfait d'accouchement de l'exercice (décret n° 84-254,
+      art. 3), dont la série n'est pas lue : le 9 mars 2008, le texte le
+      remplace par « 6,10 euros » (6,10 / 0,04 = 152,50 €, le forfait de
+      début 2008) ; présumé à 6,10 € de 2008 projetés en arrière sur les
+      prix.
+  - du: 2008-03-09
+    valeur_point_euros: 6.10
+    valeur_point_annee: null
+    notes: >-
+      6,10 € en euros courants depuis le 9 mars 2008 (décret n° 84-254,
+      art. 3, LEGIARTI000018250544), et gelé pour toute liquidation depuis
+      2012 (décret n° 2011-2002, art. 2, LEGIARTI000025075122), depuis le
+      3 décembre 2026 (action 191) : 6,10 € de 2025 étaient projetés en
+      arrière sur les prix. La pension liquidée depuis 2012 n'est pas
+      revalorisée ; le modèle la revalorise sur les prix.

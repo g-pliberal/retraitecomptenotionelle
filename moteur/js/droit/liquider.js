@@ -407,7 +407,11 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
           // LA VALEUR SELON LA GÉNÉRATION : la série est celle de la génération
           // de référence, que la fiche de la période multiplie pour les autres.
           const generation = coefficientDeGeneration(moteur, periode, carriere);
-          const service = valeur[0] * generation;
+          // LA VALEUR PAR TRANCHE D'ACQUISITION (L. 645-5) : la formule
+          // affiche la moyenne des valeurs, et le détail des tranches.
+          const parTranche = serviceParTranche(moteur, periode, carriere, droits.points, code,
+            valeur[0] * generation, anneeLiquidation, points);
+          const service = parTranche === null ? valeur[0] * generation : parTranche.moyenne;
           const fiabiliteService = valeur[1];
           // COEFFICIENT DE DURÉE de la proportionnelle agricole : la pension
           // vaut « points × valeur du point × 37,5 / durée requise ».
@@ -436,6 +440,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
             + (generation === 1.0 ? "" : ` (${sansZerosInutiles(valeur[0], 6)} € × `
               + `${sansZerosInutiles(generation, 6)} pour la génération)`)
             + (coefficientDuree === 1.0 ? "" : ` × ${formatFixe(coefficientDuree, 4)}`)
+            + (parTranche === null ? "" : ` (moyenne : ${parTranche.texte})`)
             // Les points gratuits sont DANS le compte : la formule se refait
             // sur le total, et le lecteur voit ce qu'il n'a pas cotisé.
             + (!gratuits ? "" : ` (dont ${formatFixe(gratuits, 2, true)} points gratuits)`),
@@ -2022,6 +2027,81 @@ export function coefficientDeGeneration(moteur, periode, carriere) {
   const tranche = regle.multiplicateur_par_generation.find(
     (t) => t.nes_jusqu_en === null || carriere.annee_naissance <= t.nes_jusqu_en);
   return tranche.multiplicateur;
+}
+
+/**
+ * La valeur de service par tranche d'années d'acquisition, quand la période
+ * renvoie à une fiche qui la donne (`valeur_par_tranche`) : « Les points non
+ * liquidés et acquis antérieurement au 1er janvier 2006 ouvrent droit à un
+ * montant annuel de pension égal à la somme des produits du nombre de points
+ * acquis chaque année par une valeur de service du point. Cette valeur […]
+ * peut varier selon l'année durant laquelle les points ont été acquis et selon
+ * l'année de liquidation de la pension » (L. 645-5, deuxième alinéa).
+ *
+ * La version en vigueur à la date d'effet donne ses `tranches` — les années
+ * `acquis_de` à `acquis_jusqu_en`, bornes comprises, `null` pour ouvertes, et
+ * leur `valeur_euros`, en euros courants de cette version — ; les points
+ * acquis hors de toute tranche gardent `service`, la valeur du régime. Quand
+ * `revalorisation_des_tranches` vaut `comme_le_point`, les valeurs suivent
+ * celle du régime depuis l'année `revalorisees_depuis` (les directeurs de
+ * laboratoire, depuis 2011 : décret n° 2007-597, art. 3).
+ *
+ * Rend null sans tranche ; sinon la valeur moyenne d'un point, que la formule
+ * affiche, et le détail des tranches.
+ */
+export function serviceParTranche(moteur, periode, carriere, credits, code, service,
+  anneeLiquidation, points) {
+  if (!periode.valeur_par_tranche || !(points > 0)) {
+    return null;
+  }
+  const regle = moteur.fichesDatees.regle(
+    periode.valeur_par_tranche, dateDEffet(carriere) ?? ouvrir.SANS_DATE_D_EFFET);
+  if (regle === null) {
+    throw new Error(`${periode.valeur_par_tranche} : aucune version à la date d'effet`);
+  }
+  const tranches = regle.tranches ?? [];
+  if (tranches.length === 0) {
+    return null;
+  }
+  let facteur = 1.0;
+  if (regle.revalorisation_des_tranches === "comme_le_point") {
+    facteur = valeurPointFiche(moteur, periode, anneeLiquidation)
+      / valeurPointFiche(moteur, periode, regle.revalorisees_depuis);
+  } else if (regle.revalorisation_des_tranches !== "aucune") {
+    throw new Error(`${periode.valeur_par_tranche} : revalorisation des tranches `
+      + `${regle.revalorisation_des_tranches} inconnue`);
+  }
+  const acquis = tranches.map(() => 0.0);
+  for (const [regime, annee, credites] of credits) {
+    if (regime !== code) {
+      continue;
+    }
+    const rang = tranches.findIndex((t) => (t.acquis_de ?? -Infinity) <= annee
+      && annee <= (t.acquis_jusqu_en ?? Infinity));
+    if (rang >= 0) {
+      acquis[rang] += credites;
+    }
+  }
+  const hors = points - acquis.reduce((somme, p) => somme + p, 0.0);
+  let montant = hors * service;
+  const morceaux = [];
+  tranches.forEach((t, rang) => {
+    if (acquis[rang] <= 0) {
+      return;
+    }
+    const valeur = t.valeur_euros * facteur;
+    montant += acquis[rang] * valeur;
+    const annees = t.acquis_de === null && t.acquis_jusqu_en === null ? ""
+      : t.acquis_de === null ? ` acquis jusqu'en ${t.acquis_jusqu_en}`
+        : t.acquis_jusqu_en === null ? ` acquis depuis ${t.acquis_de}`
+          : ` acquis de ${t.acquis_de} à ${t.acquis_jusqu_en}`;
+    morceaux.push(`${formatFixe(acquis[rang], 2, true)} points${annees} × `
+      + `${sansZerosInutiles(valeur, 6)} €`);
+  });
+  if (hors > 1e-9) {
+    morceaux.push(`${formatFixe(hors, 2, true)} points × ${sansZerosInutiles(service, 6)} €`);
+  }
+  return { moyenne: montant / points, texte: morceaux.join(", ") };
 }
 
 /**

@@ -1,0 +1,224 @@
+schema_version: 1
+id: asv_chirurgiens_dentistes_valeur_de_service
+intitule: >-
+  Prestations complémentaires de vieillesse des chirurgiens-dentistes : depuis le décret de
+  2007, les points acquis avant 1995 et ceux de 1995 à 2005 sont servis chacun à leur
+  valeur — 23,25 € et 27,50 € à compter de l'exercice 2011 —, les points acquis depuis 2006
+  à la valeur de service du régime ; avant 2007, une seule valeur pour tous les points, deux
+  fois la lettre clé C puis 200 F.
+domaine: points
+regimes: [asv_chirurgiens_dentistes]
+etape: liquider_chaque_regime
+face: droit
+etat: approchee
+lit:
+- la date d'effet de la pension, qui choisit la grille de l'exercice
+- l'année d'acquisition de chaque point
+- la valeur de service du régime (`servi` de `regimes/asv_chirurgiens_dentistes.yaml`), pour
+  les points acquis hors des tranches
+ecrit:
+- >-
+  la valeur de service moyenne des points du chirurgien-dentiste, que
+  `liquider_chaque_regime` multiplie par ses points
+dates_qui_decident:
+- liquidation.date_effet
+versions:
+- id: une_valeur_pour_tous_les_points
+  statut: lue
+  textes:
+  - id: LEGIARTI000006768412
+    article: décret n° 78-283 du 28 février 1978, article 3
+    en_vigueur: 1995-01-01
+    citation: >-
+      une valeur de service unique, deux fois la lettre clé C de l'exercice jusqu'en 1994,
+      200 F pour les exercices 1995 à 2006 (rédactions LEGIARTI000006768412 à
+      LEGIARTI000006768414) ; la fiche de régime porte la valeur (`servi`)
+  bornes:
+    liquidation.date_effet: [null, 2007-01-01]
+  contenu:
+    parametres:
+      tranches: []
+      revalorisation_des_tranches: aucune
+    droit: une seule valeur de service pour tous les points
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    aucun exemple publié par la caisse ; calcul posé au texte : chirurgien-dentiste né en janvier 1935, conventionné de 1978 à
+    1999, parti en 2000 : 17 × 11,2 + 5 × 10 = 240,4 points × 200 F = 7 329,75 € par an
+    (`tests/test_asv_tranches.py`)
+- id: grille_de_2007_exercice_2007
+  statut: lue
+  textes:
+  - id: LEGIARTI000006261865
+    article: décret n° 2007-458 du 25 mars 2007, article 3
+    en_vigueur: 2007-03-28
+    citation: >-
+      « b) Pour les points liquidés à compter du 1er janvier 2007 : 30,49 euros pour
+      l'exercice 2007 » (II, 1 et 2) ; « III. - […] a) 30,49 euros pour l'exercice 2007 »
+  bornes:
+    liquidation.date_effet: [2007-01-01, 2008-01-01]
+  contenu:
+    parametres:
+      tranches:
+      - {acquis_de: null, acquis_jusqu_en: null, valeur_euros: 30.49}
+      revalorisation_des_tranches: aucune
+    droit: 30,49 € pour tous les points
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, aux guides de la CNAVPL (2025) et de la caisse, et aux réponses
+    ministérielles : aucun exemple chiffré de cette grille n'est publié
+- id: grille_de_2007_exercice_2008
+  statut: lue
+  textes:
+  - id: LEGIARTI000006261865
+    article: décret n° 2007-458 du 25 mars 2007, article 3
+    en_vigueur: 2007-03-28
+    citation: >-
+      « 29 euros pour l'exercice 2008 » (II, 1, b et 2, b) ; « b) 21,90 euros pour
+      l'exercice 2008 » (III)
+  bornes:
+    liquidation.date_effet: [2008-01-01, 2009-01-01]
+  contenu:
+    parametres:
+      tranches:
+      - {acquis_de: null, acquis_jusqu_en: 2005, valeur_euros: 29.0}
+      - {acquis_de: 2006, acquis_jusqu_en: null, valeur_euros: 21.90}
+      revalorisation_des_tranches: aucune
+    droit: 29 € pour les points d'avant 2006, 21,90 € pour ceux d'après
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, aux guides de la CNAVPL (2025) et de la caisse, et aux réponses
+    ministérielles : aucun exemple chiffré de cette grille n'est publié
+- id: grille_de_2007_exercice_2009
+  statut: lue
+  textes:
+  - id: LEGIARTI000006261865
+    article: décret n° 2007-458 du 25 mars 2007, article 3, II
+    en_vigueur: 2007-03-28
+    citation: >-
+      « 27 euros pour l'exercice 2009 » (points acquis avant le 31 décembre 1994) ; « 28,5
+      euros pour l'exercice 2009 » (points acquis à compter du 1er janvier 1995)
+  bornes:
+    liquidation.date_effet: [2009-01-01, 2010-01-01]
+  contenu:
+    parametres:
+      tranches:
+      - {acquis_de: null, acquis_jusqu_en: 1994, valeur_euros: 27.0}
+      - {acquis_de: 1995, acquis_jusqu_en: 2005, valeur_euros: 28.5}
+      revalorisation_des_tranches: aucune
+    droit: >-
+      27 € et 28,50 € ; les points depuis 2006 à la valeur de service du régime, revalorisée
+      sur les prix depuis 2009
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, aux guides de la CNAVPL (2025) et de la caisse, et aux réponses
+    ministérielles : aucun exemple chiffré de cette grille n'est publié
+- id: grille_de_2007_exercice_2010
+  statut: lue
+  textes:
+  - id: LEGIARTI000006261865
+    article: décret n° 2007-458 du 25 mars 2007, article 3, II
+    en_vigueur: 2007-03-28
+    citation: >-
+      « 25 euros pour l'exercice 2010 » (avant 1995) ; « 28 euros pour l'exercice 2010 »
+      (depuis 1995)
+  bornes:
+    liquidation.date_effet: [2010-01-01, 2011-01-01]
+  contenu:
+    parametres:
+      tranches:
+      - {acquis_de: null, acquis_jusqu_en: 1994, valeur_euros: 25.0}
+      - {acquis_de: 1995, acquis_jusqu_en: 2005, valeur_euros: 28.0}
+      revalorisation_des_tranches: aucune
+    droit: 25 € et 28 €
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, aux guides de la CNAVPL (2025) et de la caisse, et aux réponses
+    ministérielles : aucun exemple chiffré de cette grille n'est publié
+- id: grille_de_2007_depuis_2011
+  statut: lue
+  textes:
+  - id: LEGIARTI000006261865
+    article: décret n° 2007-458 du 25 mars 2007, article 3, II
+    en_vigueur: 2007-03-28
+    citation: >-
+      « 23,25 euros à compter de l'exercice 2011 » (points acquis avant le 31 décembre
+      1994) ; « 27,5 euros à compter de l'exercice 2011 » (points acquis à compter du
+      1er janvier 1995)
+  bornes:
+    liquidation.date_effet: [2011-01-01, null]
+  contenu:
+    parametres:
+      tranches:
+      - {acquis_de: null, acquis_jusqu_en: 1994, valeur_euros: 23.25}
+      - {acquis_de: 1995, acquis_jusqu_en: 2005, valeur_euros: 27.5}
+      revalorisation_des_tranches: aucune
+    droit: 23,25 € et 27,50 €, en euros courants, sans clause de revalorisation
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    aucun exemple publié par la caisse ; calcul posé au texte : née en janvier 1955, conventionnée de 1982 à 2021, partie en
+    2022 : 145,6 points de 1982-1994 × 23,25 € + 110 de 1995-2005 × 27,50 €, plus les
+    points depuis 2006 à la valeur du régime (`tests/test_asv_tranches.py`)
+approximations:
+- version: [grille_de_2007_exercice_2007, grille_de_2007_exercice_2008,
+    grille_de_2007_exercice_2009, grille_de_2007_exercice_2010, grille_de_2007_depuis_2011]
+  ecart: >-
+    la pension en cours de service suit la grille (30,49 € en 2007, puis 23,25 € et
+    27,50 € depuis 2011) ; le modèle la revalorise sur les prix
+  effet: surestime la pension servie après la liquidation
+- version: [une_valeur_pour_tous_les_points, grille_de_2007_exercice_2007,
+    grille_de_2007_exercice_2008, grille_de_2007_exercice_2009, grille_de_2007_exercice_2010]
+  ecart: >-
+    le plafond de 420 points servis jusqu'à l'exercice 2021 (décret n° 78-283, article 3)
+    n'est pas appliqué ; il ne joue qu'au-delà de 37,5 années d'avant 1995
+  effet: aucun sur les carrières du modèle, qui commencent au plus tôt en 1978
+textes_sans_effet:
+- id: LEGIARTI000054168487
+  article: décret n° 78-283, article 3
+  en_vigueur: 2026-07-01
+  motif: >-
+    un mot : la prestation « supplémentaire » devient « complémentaire » (décret
+    n° 2026-418) ; ni les points ni la valeur de service ne changent
+code:
+  interrupteurs:
+    valeur_par_tranche: asv_chirurgiens_dentistes_valeur_de_service
+  moteur: >-
+    `serviceParTranche` (liquider.js) lit la version en vigueur à la date d'effet et range
+    chaque point dans la tranche de son année d'acquisition ; les autres gardent la valeur
+    du régime
+  javascript: >-
+    moteur/js/droit/liquider.js : serviceParTranche
+  parametres: >-
+    contenu.parametres de chaque version : tranches, revalorisation_des_tranches ;
+    regimes/asv_chirurgiens_dentistes.yaml : valeur_par_tranche, valeur_point_euros,
+    valeur_point_annee
+  tests:
+  - >-
+    tests/test_asv_tranches.py, test_chirurgienne_dentiste_nee_en_1955_partie_en_2022,
+    test_chirurgien_dentiste_ne_en_1935_parti_en_2000
+historique:
+- >-
+  2026-12-03 — intégrée (action 191) depuis la préparation du 24 novembre 2026 (dossier du
+  projet `architecture/asv-professionnels-de-sante/`).
+effet: >-
+  Chirurgien-dentiste né en janvier 1935, conventionné de 1978 à 1999 : le modèle servait
+  4 152,83 € (220 points × 18,88 €), le texte 7 329,75 € (240,4 points à 200 F). Née en
+  1955, partie en 2022 : 10 703,79 € au modèle, 10 763,00 € au texte.
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-11-24
+  a_relire:
+  - >-
+    La série de la lettre clé C des chirurgiens-dentistes avant 1995, qui fait la valeur du
+    point et la cotisation de 1978 à 1994 (présumées sur 200 F de 1995 projetés sur les
+    prix).
+  - >-
+    La pension en cours de service, qui suit la grille et non les prix : à porter au
+    moteur de la revalorisation servie.
+  lectures:
+  - type: legifrance
+    reference: >-
+      décret n° 78-283 du 28 février 1978, article 3 (LEGIARTI000006768412 à
+      LEGIARTI000006768414) ; décret n° 2007-458 du 25 mars 2007, article 3
+      (LEGIARTI000006261865), dans l'index LEGI du dépôt, à jour du 23 novembre 2026
+    date: 2026-11-24
+reformes: []

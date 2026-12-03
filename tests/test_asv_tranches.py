@@ -1,0 +1,123 @@
+"""L'ASV des professionnels de santé : les points d'avant les réformes de
+2007-2008 et la valeur de service par tranche d'années d'acquisition.
+
+Fiche préparée le 24 novembre 2026 hors du dépôt (dossier du projet
+`architecture/asv-professionnels-de-sante/`), intégrée le 3 décembre. Chaque
+montant attendu est un calcul posé à la main sur le texte (aucun exemple
+publié par une caisse n'a été trouvé) :
+
+- les points par année : 44 pour l'auxiliaire médical depuis le 1er juillet
+  1975 (décret n° 75-891, art. 3) ; 11,2 pour le chirurgien-dentiste jusqu'en
+  1994, 10 ensuite (décret n° 78-283, art. 3) ; 131 pour le directeur de
+  laboratoire (décret n° 81-1046 : 4 585 KB après 35 ans) ;
+- la valeur de service des points d'avant 2006, propre à leur tranche
+  d'années (L. 645-5, deuxième alinéa) : décret n° 2008-1044, art. 5
+  (auxiliaires), n° 2007-458, art. 3 (chirurgiens-dentistes), n° 2007-597,
+  art. 3 (directeurs de laboratoire) ;
+- avant les réformes, une valeur unique : 200 F pour le chirurgien-dentiste
+  de 1995 à 2006 ; 6,10 € en euros courants pour la sage-femme depuis le
+  9 mars 2008 (décret n° 2011-2002) ; le tarif de la consultation, 85 F au
+  1er janvier 1990, pour le médecin (décret n° 72-968, art. 2 ; résumé du
+  décret n° 90-1167).
+
+Les points acquis depuis 2006 gardent la valeur de service du moteur, sauf
+quand le texte en écrit une à la date d'effet (1,20 € pour l'exercice 2009 de
+l'auxiliaire) : l'écart attendu est tout entier dans les années d'avant.
+"""
+
+from __future__ import annotations
+
+import pytest
+
+from facade import Carriere, Simulateur
+from retraite_notionnelle.types_du_pont.carriere import Metier
+
+FRANC = 6.55957
+
+
+@pytest.fixture(scope="module")
+def s() -> Simulateur:
+    return Simulateur()
+
+
+def _pension(s, statut: str, entree: int, naissance: int, depart: int, regime: str):
+    c = Carriere.depuis_parcours(
+        annee_naissance=naissance, sexe="F",
+        metiers=[Metier(statut, float(entree), 1.0)], age_liquidation=float(depart),
+        macro=s.macro, mois_naissance=1)
+    r = s.scenario_actuel.calculer(c)
+    return next(p for p in r.pensions_par_regime if p.regime == regime)
+
+
+def _points_et_service(detail: str) -> tuple[float, float]:
+    """Les points et la valeur de service que la formule affiche."""
+    points, reste = detail.split(" points × valeur de service ")
+    return float(points.replace(",", "")), float(reste.split(" €")[0])
+
+
+def test_auxiliaire_nee_en_1955_partie_en_2022(s):
+    """352 points de 1980-1987 × 2,20 € + 440 de 1988-1997 × 1,90 € + 352 de
+    1998-2005 × 1,60 € = 2 173,60 €, plus les points depuis 2006 (88 de 2006
+    et 2007, 44 de 2008, 26,5 de 2009, 24,5 l'an ensuite et l'ajustement) à
+    la valeur de service de 2022."""
+    p = _pension(s, "auxiliaire_medical", 25, 1955, 67, "asv_auxiliaires_medicaux")
+    assert "acquis de 1976 à 1987" in p.detail
+    points, _ = _points_et_service(p.detail)
+    depuis_2006 = points - 1144
+    assert depuis_2006 == pytest.approx(88 + 44 + 26.5 + 12 * 24.5, abs=90)
+    assert p.montant == pytest.approx(2173.60 + depuis_2006 * 1.379856, abs=0.05)
+
+
+def test_auxiliaire_ne_en_1944_parti_en_2009(s):
+    """Obligatoire au 1er juillet 1975 : 22 points de 1975, 44 l'an ensuite.
+    Au premier semestre 2009, 2,60 € pour tous les points d'avant 2006,
+    1,20 € pour l'exercice 2009 aux points depuis 2006 (décret n° 2008-1044,
+    art. 5, II et III) : (22 + 30 × 44) × 2,60 + 3 × 44 × 1,20 = 3 647,60 €."""
+    p = _pension(s, "auxiliaire_medical", 31, 1944, 65, "asv_auxiliaires_medicaux")
+    assert p.montant == pytest.approx(3647.60, abs=0.01)
+
+
+def test_chirurgienne_dentiste_nee_en_1955_partie_en_2022(s):
+    """145,6 points de 1982-1994 × 23,25 € + 110 de 1995-2005 × 27,50 €
+    (décret n° 2007-458, art. 3, depuis l'exercice 2011), plus les points
+    depuis 2006 à la valeur de service de 2022."""
+    p = _pension(s, "chirurgien_dentiste_ou_sage_femme", 27, 1955, 67,
+                 "asv_chirurgiens_dentistes")
+    points, _ = _points_et_service(p.detail)
+    depuis_2006 = points - 255.6
+    assert depuis_2006 == pytest.approx(164.49, abs=0.01)
+    assert p.montant == pytest.approx(3385.20 + 3025.00 + depuis_2006 * 26.46239, abs=0.05)
+
+
+def test_chirurgien_dentiste_ne_en_1935_parti_en_2000(s):
+    """17 × 11,2 + 5 × 10 = 240,4 points au point de 200 F."""
+    p = _pension(s, "chirurgien_dentiste_ou_sage_femme", 43, 1935, 65,
+                 "asv_chirurgiens_dentistes")
+    assert p.montant == pytest.approx(240.4 * 200 / FRANC, abs=0.01)
+
+
+@pytest.mark.parametrize("naissance,entree,points", [(1950, 34, 558), (1945, 39, 468)])
+def test_sage_femme_au_point_de_6_10_euros_courants(s, naissance, entree, points):
+    """6,10 € le point en euros courants depuis le 9 mars 2008 : 558 points
+    en 2015, 468 en 2010."""
+    p = _pension(s, "sage_femme", entree, naissance, 65, "asv_sages_femmes")
+    assert p.montant == pytest.approx(points * 6.10, abs=0.01)
+
+
+def test_directeur_de_laboratoire_ne_en_1945_parti_en_2010(s):
+    """131 points par an de 1982 à 2007 ; du second semestre 2007 à 2010,
+    1,20 € (1982-1986), 1,00 € (1987-1991), 0,80 € (1992-1996), 0,55 €
+    (1997-2001) et 0,35 € (2002-2005) : 2 508,65 €, plus les points depuis
+    2006 à la valeur de service du moteur, 0,307503 €."""
+    p = _pension(s, "biologiste_liberal", 37, 1945, 65, "asv_directeurs_laboratoire")
+    points, _ = _points_et_service(p.detail)
+    depuis_2006 = points - 24 * 131
+    assert depuis_2006 == pytest.approx(2 * 131 + 2 * 262, abs=40)
+    assert p.montant == pytest.approx(2508.65 + depuis_2006 * 0.307503, abs=0.05)
+
+
+def test_medecin_ne_en_1925_parti_en_1990(s):
+    """Le point vaut le tarif de la consultation, 85 F au 1er janvier 1990."""
+    p = _pension(s, "medecin_liberal", 40, 1925, 65, "asv_conventionnes")
+    points, _ = _points_et_service(p.detail)
+    assert p.montant == pytest.approx(points * 85 / FRANC, abs=0.01)

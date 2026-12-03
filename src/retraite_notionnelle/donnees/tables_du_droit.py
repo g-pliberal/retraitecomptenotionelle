@@ -801,7 +801,9 @@ class FichesDatees:
     la surcote du régime général, que ``SurcoteBaremes`` du portage lit à la
     date d'effet de la pension, chaque trimestre au taux de sa date, et les
     régimes où le revenu de l'année dit ses trimestres, que
-    ``plafondDeLAnneeDEmploi`` du portage lit à l'année de la ligne.
+    ``plafondDeLAnneeDEmploi`` du portage lit à l'année de la ligne, et les
+    valeurs de service des ASV par tranche d'années d'acquisition, que
+    ``serviceParTranche`` du portage lit à la date d'effet de la pension.
     """
 
     NOMS = ("salaire_annuel_moyen", "sam_indemnites_de_maternite", "sam_annees_d_avant_1947",
@@ -845,7 +847,10 @@ class FichesDatees:
             "taux_plein_carriere_longue", "points_agricoles_au_revenu_cadastral",
             "age_annulation_decote", "duree_requise_par_generation", "carriere_longue",
             "surcote_regime_general", "trimestres_au_revenu", "un_statut_par_annee",
-            "cavp_valeur_par_generation")
+            "cavp_valeur_par_generation",
+            "asv_auxiliaires_medicaux_valeur_de_service",
+            "asv_chirurgiens_dentistes_valeur_de_service",
+            "asv_directeurs_laboratoire_valeur_de_service")
 
     def __init__(self, racine: Path) -> None:
         self._fiches: dict[str, dict] = {}

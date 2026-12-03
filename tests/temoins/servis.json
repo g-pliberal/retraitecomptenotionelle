@@ -147,12 +147,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 29807.512699312647,
+    "pension_annuelle": 30861.89004833786,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "333.91 points × valeur de service 22.847938 €",
-      "montant": 7629.241444998885,
+      "detail": "354.31 points × valeur de service 24.508273 € (moyenne : 190.40 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 53.91 points × 22.847938 €)",
+      "montant": 8683.618794024102,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -888,12 +888,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 39660.7431639217,
+    "pension_annuelle": 39077.194408527954,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "437.67 points × valeur de service 29.583566 €",
-      "montant": 12947.773469864207,
+      "detail": "449.67 points × valeur de service 27.496354 € (moyenne : 112.00 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 227.67 points × 29.583566 €)",
+      "montant": 12364.224714470456,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -1187,12 +1187,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 41501.81170573367,
+    "pension_annuelle": 41027.43950954374,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "467.43 points × valeur de service 28.307758 €",
-      "montant": 13232.03065147745,
+      "detail": "487.83 points × valeur de service 26.151597 € (moyenne : 190.40 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 187.43 points × 28.307758 €)",
+      "montant": 12757.65845528752,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -1523,12 +1523,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 31449.759004144646,
+    "pension_annuelle": 32286.51628234241,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "362.12 points × valeur de service 23.625153 €",
-      "montant": 8555.051668191285,
+      "detail": "382.52 points × valeur de service 24.552706 € (moyenne : 190.40 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 82.12 points × 23.625153 €)",
+      "montant": 9391.808946389052,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -2091,12 +2091,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 36483.70618455738,
+    "pension_annuelle": 36100.044302108865,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "433.12 points × valeur de service 28.307758 €",
-      "montant": 12260.53419233481,
+      "detail": "448.72 points × valeur de service 26.468591 € (moyenne : 145.60 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 193.12 points × 28.307758 €)",
+      "montant": 11876.8723098863,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -2468,12 +2468,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 26616.814175402185,
+    "pension_annuelle": 27372.87663779019,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "393.16 points × valeur de service 23.913348 €",
-      "montant": 9401.771259648165,
+      "detail": "413.56 points × valeur de service 24.561937 € (moyenne : 190.40 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 113.16 points × 23.913348 €)",
+      "montant": 10157.833722036168,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -2641,12 +2641,12 @@
     "departs": [],
     "liquidation_ouverte": false,
     "motif_ouverture": "non_ouverte",
-    "pension_annuelle": 16190.379325518199,
+    "pension_annuelle": 16590.790613684152,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "9,179.63 points × valeur de service 0.324679 € × coefficient d'anticipation 0.7500",
-      "montant": 2235.323949681938,
+      "detail": "5,577.13 points × valeur de service 0.630129 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.478197 €, 655.00 points acquis de 1982 à 1986 × 1.267026 €, 655.00 points acquis de 1987 à 1991 × 1.055855 €, 655.00 points acquis de 1992 à 1996 × 0.844684 €, 655.00 points acquis de 1997 à 2001 × 0.58072 €, 524.00 points acquis de 2002 à 2005 × 0.369549 €, 2,367.63 points × 0.324679 €) × coefficient d'anticipation 0.7500",
+      "montant": 2635.7352378478913,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -2856,12 +2856,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 42041.926024912296,
+    "pension_annuelle": 41458.37726951855,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "437.67 points × valeur de service 29.583566 €",
-      "montant": 12947.773469864207,
+      "detail": "449.67 points × valeur de service 27.496354 € (moyenne : 112.00 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 227.67 points × 29.583566 €)",
+      "montant": 12364.224714470456,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -2980,12 +2980,12 @@
     "departs": [],
     "liquidation_ouverte": false,
     "motif_ouverture": "non_ouverte",
-    "pension_annuelle": 16249.741399871957,
+    "pension_annuelle": 16332.96341699657,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "9,087.21 points × valeur de service 0.345619 € × coefficient d'anticipation 0.7500",
-      "montant": 2355.533158493498,
+      "detail": "6,368.96 points × valeur de service 0.510551 € (moyenne : 622.25 points acquis de 1987 à 1991 × 1.123953 €, 655.00 points acquis de 1992 à 1996 × 0.899162 €, 655.00 points acquis de 1997 à 2001 × 0.618174 €, 524.00 points acquis de 2002 à 2005 × 0.393384 €, 3,912.71 points × 0.345619 €) × coefficient d'anticipation 0.7500",
+      "montant": 2438.755175618112,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -3386,12 +3386,12 @@
     "departs": [],
     "liquidation_ouverte": false,
     "motif_ouverture": "non_ouverte",
-    "pension_annuelle": 15040.082339577883,
+    "pension_annuelle": 15438.289358987913,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "8,983.13 points × valeur de service 0.324679 € × coefficient d'anticipation 0.7500",
-      "montant": 2187.4744212746873,
+      "detail": "5,429.76 points × valeur de service 0.634941 € (moyenne : 49.12 points acquis jusqu'en 1981 × 1.478197 €, 655.00 points acquis de 1982 à 1986 × 1.267026 €, 655.00 points acquis de 1987 à 1991 × 1.055855 €, 655.00 points acquis de 1992 à 1996 × 0.844684 €, 655.00 points acquis de 1997 à 2001 × 0.58072 €, 524.00 points acquis de 2002 à 2005 × 0.369549 €, 2,236.63 points × 0.324679 €) × coefficient d'anticipation 0.7500",
+      "montant": 2585.681440684719,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -3851,12 +3851,12 @@
     "departs": [],
     "liquidation_ouverte": false,
     "motif_ouverture": "non_ouverte",
-    "pension_annuelle": 18266.92311691693,
+    "pension_annuelle": 18217.035353482293,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "9,141.47 points × valeur de service 0.389031 € × coefficient d'anticipation 0.7500",
-      "montant": 2667.239434859194,
+      "detail": "6,816.22 points × valeur de service 0.511985 € (moyenne : 229.25 points acquis de 1987 à 1991 × 1.26513 €, 655.00 points acquis de 1992 à 1996 × 1.012104 €, 655.00 points acquis de 1997 à 2001 × 0.695822 €, 524.00 points acquis de 2002 à 2005 × 0.442796 €, 4,752.97 points × 0.389031 €) × coefficient d'anticipation 0.7500",
+      "montant": 2617.351671424557,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -4382,12 +4382,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 12444.228054470474,
+    "pension_annuelle": 15823.137742048553,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "6,288.00 points × valeur de service 0.285391 € × coefficient d'anticipation 0.8500",
-      "montant": 1525.356307421921,
+      "detail": "3,078.50 points × valeur de service 1.8742 € × coefficient d'anticipation 0.8500",
+      "montant": 4904.265995000001,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -4444,12 +4444,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 4274.077548119761,
+    "pension_annuelle": 4739.805422186397,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "275.62 points × valeur de service 0.731923 € × coefficient d'anticipation 0.8000",
-      "montant": 161.3889976342956,
+      "detail": "473.00 points × valeur de service 1.657286 € × coefficient d'anticipation 0.8000",
+      "montant": 627.1168717009323,
       "regime": "asv_auxiliaires_medicaux",
       "type_calcul": "points"
      },
@@ -4649,12 +4649,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 3778.439397298955,
+    "pension_annuelle": 4163.580876984925,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "251.12 points × valeur de service 0.712972 € × coefficient d'anticipation 0.7500",
-      "montant": 134.28383773886185,
+      "detail": "429.00 points × valeur de service 1.614376 € × coefficient d'anticipation 0.7500",
+      "montant": 519.4253174248324,
       "regime": "asv_auxiliaires_medicaux",
       "type_calcul": "points"
      },
@@ -4836,12 +4836,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 3749.870701964816,
+    "pension_annuelle": 4135.012181650786,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "251.12 points × valeur de service 0.712972 € × coefficient d'anticipation 0.7500",
-      "montant": 134.28383773886185,
+      "detail": "429.00 points × valeur de service 1.614376 € × coefficient d'anticipation 0.7500",
+      "montant": 519.4253174248324,
       "regime": "asv_auxiliaires_medicaux",
       "type_calcul": "points"
      },
@@ -4983,12 +4983,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 16946.05477435066,
+    "pension_annuelle": 18402.088560288004,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "1,127.13 points × valeur de service 1.246938 € × coefficient d'anticipation 0.8500",
-      "montant": 1194.640508000322,
+      "detail": "1,748.63 points × valeur de service 1.783364 € (moyenne : 22.00 points acquis jusqu'en 1975 × 2.3 €, 528.00 points acquis de 1976 à 1987 × 2.2 €, 440.00 points acquis de 1988 à 1997 × 1.9 €, 352.00 points acquis de 1998 à 2005 × 1.6 €, 406.63 points × 1.246938 €) × coefficient d'anticipation 0.8500",
+      "montant": 2650.674293937667,
       "regime": "asv_auxiliaires_medicaux",
       "type_calcul": "points"
      },
@@ -5706,12 +5706,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 27009.591282529116,
+    "pension_annuelle": 27846.34856072688,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "375.13 points × valeur de service 23.625153 €",
-      "montant": 8862.456158470797,
+      "detail": "395.53 points × valeur de service 24.522192 € (moyenne : 190.40 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 95.13 points × 23.625153 €)",
+      "montant": 9699.213436668566,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -5917,12 +5917,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 22452.677017686285,
+    "pension_annuelle": 24995.98165224011,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "300.00 points × valeur de service 22.020985 €",
-      "montant": 6606.295365446176,
+      "detail": "320.40 points × valeur de service 28.556804 € (moyenne : 300.40 points acquis jusqu'en 2005 × 29 €, 20.00 points acquis depuis 2006 × 21.9 €)",
+      "montant": 9149.599999999999,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -6516,12 +6516,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 18253.695659144403,
+    "pension_annuelle": 19754.10856699352,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "1,175.35 points × valeur de service 1.284015 € × coefficient d'anticipation 0.9000",
-      "montant": 1358.2486868102592,
+      "detail": "1,799.35 points × valeur de service 1.765245 € (moyenne : 528.00 points acquis de 1976 à 1987 × 2.2 €, 440.00 points acquis de 1988 à 1997 × 1.9 €, 352.00 points acquis de 1998 à 2005 × 1.6 €, 479.35 points × 1.284015 €) × coefficient d'anticipation 0.9000",
+      "montant": 2858.661594659378,
       "regime": "asv_auxiliaires_medicaux",
       "type_calcul": "points"
      },
@@ -7008,12 +7008,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 23077.844359318377,
+    "pension_annuelle": 24119.04199148078,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "336.41 points × valeur de service 22.847938 € × coefficient d'anticipation 0.9875",
-      "montant": 7590.281773970663,
+      "detail": "356.81 points × valeur de service 24.49664 € (moyenne : 190.40 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 56.41 points × 22.847938 €) × coefficient d'anticipation 0.9875",
+      "montant": 8631.479406133065,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -7217,12 +7217,12 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 4999.8276026197545,
+    "pension_annuelle": 5513.349575534382,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "251.12 points × valeur de service 0.712972 €",
-      "montant": 179.04511698514915,
+      "detail": "429.00 points × valeur de service 1.614376 €",
+      "montant": 692.5670898997765,
       "regime": "asv_auxiliaires_medicaux",
       "type_calcul": "points"
      },
@@ -7354,7 +7354,7 @@
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "288.49 points × valeur de service 47.258485 €",
+      "detail": "288.49 points × valeur de service 47.258485 € (moyenne : 288.49 points × 47.258485 €)",
       "montant": 13633.768620184992,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
@@ -7468,12 +7468,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 20162.64121231816,
+    "pension_annuelle": 23483.41362841587,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "297.50 points × valeur de service 21.418483 €",
-      "montant": 6371.998583902289,
+      "detail": "317.90 points × valeur de service 30.49 € (moyenne : 317.90 points × 30.49 €)",
+      "montant": 9692.770999999999,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -7530,12 +7530,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 15472.264304939801,
+    "pension_annuelle": 19248.69277929177,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "6,288.00 points × valeur de service 0.285391 € × coefficient d'anticipation 0.9500",
-      "montant": 1704.8099906480293,
+      "detail": "3,078.50 points × valeur de service 1.8742 € × coefficient d'anticipation 0.9500",
+      "montant": 5481.238465,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -7900,12 +7900,12 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 18665.146891699453,
+    "pension_annuelle": 19125.619873090298,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "9,048.63 points × valeur de service 0.324679 € × coefficient d'anticipation 0.8625",
-      "montant": 2533.93790368867,
+      "detail": "5,446.13 points × valeur de service 0.637476 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.478197 €, 655.00 points acquis de 1982 à 1986 × 1.267026 €, 655.00 points acquis de 1987 à 1991 × 1.055855 €, 655.00 points acquis de 1992 à 1996 × 0.844684 €, 655.00 points acquis de 1997 à 2001 × 0.58072 €, 524.00 points acquis de 2002 à 2005 × 0.369549 €, 2,236.63 points × 0.324679 €) × coefficient d'anticipation 0.8625",
+      "montant": 2994.4108850795164,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -8326,12 +8326,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 24908.38610541499,
+    "pension_annuelle": 27451.690739968813,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "300.00 points × valeur de service 22.020985 €",
-      "montant": 6606.295365446176,
+      "detail": "320.40 points × valeur de service 28.556804 € (moyenne : 300.40 points acquis jusqu'en 2005 × 29 €, 20.00 points acquis depuis 2006 × 21.9 €)",
+      "montant": 9149.599999999999,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -8389,12 +8389,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 3749.870701964816,
+    "pension_annuelle": 4135.012181650786,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "251.12 points × valeur de service 0.712972 € × coefficient d'anticipation 0.7500",
-      "montant": 134.28383773886185,
+      "detail": "429.00 points × valeur de service 1.614376 € × coefficient d'anticipation 0.7500",
+      "montant": 519.4253174248324,
       "regime": "asv_auxiliaires_medicaux",
       "type_calcul": "points"
      },
@@ -8442,11 +8442,11 @@
       "a_charge": [],
       "code": "majoration_enfants",
       "detail": "jusqu'à 10% selon le régime",
-      "montant": 1757.4650846541786,
+      "montant": 1841.1408124739555,
       "par_regime": [
        [
         "asv_chirurgiens_dentistes",
-        886.2456158470798
+        969.9213436668566
        ],
        [
         "carcdsf_complementaire",
@@ -8456,7 +8456,7 @@
       "par_regime_sans_anticipation": [
        [
         "asv_chirurgiens_dentistes",
-        886.2456158470798
+        969.9213436668566
        ],
        [
         "carcdsf_complementaire",
@@ -8468,12 +8468,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 28767.056367183293,
+    "pension_annuelle": 29687.489373200835,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "375.13 points × valeur de service 23.625153 €",
-      "montant": 8862.456158470797,
+      "detail": "395.53 points × valeur de service 24.522192 € (moyenne : 190.40 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 95.13 points × 23.625153 €)",
+      "montant": 9699.213436668566,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -8549,12 +8549,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 17266.933916975944,
+    "pension_annuelle": 18990.742291369927,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "1,082.82 points × valeur de service 1.231911 €",
-      "montant": 1333.9377971738475,
+      "detail": "1,704.32 points × valeur de service 1.794115 € (moyenne : 22.00 points acquis jusqu'en 1975 × 2.3 €, 528.00 points acquis de 1976 à 1987 × 2.2 €, 440.00 points acquis de 1988 à 1997 × 1.9 €, 352.00 points acquis de 1998 à 2005 × 1.6 €, 362.32 points × 1.231911 €)",
+      "montant": 3057.746171567833,
       "regime": "asv_auxiliaires_medicaux",
       "type_calcul": "points"
      },
@@ -8864,12 +8864,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 42041.926024912296,
+    "pension_annuelle": 41458.37726951855,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "437.67 points × valeur de service 29.583566 €",
-      "montant": 12947.773469864207,
+      "detail": "449.67 points × valeur de service 27.496354 € (moyenne : 112.00 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 227.67 points × 29.583566 €)",
+      "montant": 12364.224714470456,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -9047,12 +9047,12 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 18674.09628876957,
+    "pension_annuelle": 19122.027053910766,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "9,328.00 points × valeur de service 0.325263 € × coefficient d'anticipation 0.8375",
-      "montant": 2541.0203816644016,
+      "detail": "5,725.50 points × valeur de service 0.623334 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.480858 €, 655.00 points acquis de 1982 à 1986 × 1.269307 €, 655.00 points acquis de 1987 à 1991 × 1.057756 €, 655.00 points acquis de 1992 à 1996 × 0.846205 €, 655.00 points acquis de 1997 à 2001 × 0.581766 €, 524.00 points acquis de 2002 à 2005 × 0.370215 €, 2,516.00 points × 0.325263 €) × coefficient d'anticipation 0.8375",
+      "montant": 2988.951146805596,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -9284,12 +9284,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 16831.12531609563,
+    "pension_annuelle": 18554.93369048961,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "1,081.85 points × valeur de service 1.231911 €",
-      "montant": 1332.7457042104488,
+      "detail": "1,703.35 points × valeur de service 1.794434 € (moyenne : 22.00 points acquis jusqu'en 1975 × 2.3 €, 528.00 points acquis de 1976 à 1987 × 2.2 €, 440.00 points acquis de 1988 à 1997 × 1.9 €, 352.00 points acquis de 1998 à 2005 × 1.6 €, 361.35 points × 1.231911 €)",
+      "montant": 3056.554078604434,
       "regime": "asv_auxiliaires_medicaux",
       "type_calcul": "points"
      },
@@ -9900,7 +9900,7 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "carriere_longue",
-    "pension_annuelle": 18674.86200238746,
+    "pension_annuelle": 19632.462889945506,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -9910,8 +9910,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "1,237.53 points × valeur de service 1.542606 € × coefficient d'anticipation 0.8500 ; servie à partir du 1er janvier 2027, 1,622.67 € de 2027, soit 1,552.69 € de 2024",
-      "montant": 1552.689720523067,
+      "detail": "1,759.15 points × valeur de service 1.75447 € (moyenne : 297.00 points acquis de 1976 à 1987 × 2.2 €, 440.00 points acquis de 1988 à 1997 × 1.9 €, 352.00 points acquis de 1998 à 2005 × 1.6 €, 670.15 points × 1.542606 €) × coefficient d'anticipation 0.8500 ; servie à partir du 1er janvier 2027, 2,623.43 € de 2027, soit 2,510.29 € de 2024",
+      "montant": 2510.2906080811117,
       "regime": "asv_auxiliaires_medicaux",
       "type_calcul": "points"
      },
@@ -9979,12 +9979,12 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 16932.322717780215,
+    "pension_annuelle": 17335.38733878661,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "9,541.95 points × valeur de service 0.328639 € × coefficient d'anticipation 0.7500",
-      "montant": 2351.8960381049055,
+      "detail": "5,988.58 points × valeur de service 0.613381 € (moyenne : 49.12 points acquis jusqu'en 1981 × 1.496229 €, 655.00 points acquis de 1982 à 1986 × 1.282482 €, 655.00 points acquis de 1987 à 1991 × 1.068735 €, 655.00 points acquis de 1992 à 1996 × 0.854988 €, 655.00 points acquis de 1997 à 2001 × 0.587804 €, 524.00 points acquis de 2002 à 2005 × 0.374057 €, 2,795.45 points × 0.328639 €) × coefficient d'anticipation 0.7500",
+      "montant": 2754.9606591113024,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -10171,12 +10171,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 34278.62571876803,
+    "pension_annuelle": 33889.294441710685,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "429.93 points × valeur de service 28.307758 €",
-      "montant": 12170.48973234487,
+      "detail": "445.83 points × valeur de service 26.424942 € (moyenne : 148.40 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 187.43 points × 28.307758 €)",
+      "montant": 11781.158455287521,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -11267,12 +11267,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 32040.552879339477,
+    "pension_annuelle": 32564.427232820453,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "424.70 points × valeur de service 24.742592 €",
-      "montant": 10508.214752441812,
+      "detail": "445.10 points × valeur de service 24.78556 € (moyenne : 190.40 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 144.70 points × 24.742592 €)",
+      "montant": 11032.08910592279,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -11330,12 +11330,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 8819.161784901798,
+    "pension_annuelle": 10872.070493636616,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "880.41 points × valeur de service 1.166742 €",
-      "montant": 1027.215208754008,
+      "detail": "1,502.54 points × valeur de service 2.049947 € (moyenne : 16.50 points acquis jusqu'en 1975 × 2.4 €, 528.00 points acquis de 1976 à 1987 × 2.33 €, 440.00 points acquis de 1988 à 1997 × 2.13 €, 352.00 points acquis de 1998 à 2005 × 1.93 €, 166.04 points × 1.166742 €)",
+      "montant": 3080.1239174888256,
       "regime": "asv_auxiliaires_medicaux",
       "type_calcul": "points"
      },
@@ -11566,12 +11566,12 @@
     "departs": [],
     "liquidation_ouverte": false,
     "motif_ouverture": "non_ouverte",
-    "pension_annuelle": 16792.80322362558,
+    "pension_annuelle": 17195.867844631975,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "9,541.95 points × valeur de service 0.328639 € × coefficient d'anticipation 0.7500",
-      "montant": 2351.8960381049055,
+      "detail": "5,988.58 points × valeur de service 0.613381 € (moyenne : 49.12 points acquis jusqu'en 1981 × 1.496229 €, 655.00 points acquis de 1982 à 1986 × 1.282482 €, 655.00 points acquis de 1987 à 1991 × 1.068735 €, 655.00 points acquis de 1992 à 1996 × 0.854988 €, 655.00 points acquis de 1997 à 2001 × 0.587804 €, 524.00 points acquis de 2002 à 2005 × 0.374057 €, 2,795.45 points × 0.328639 €) × coefficient d'anticipation 0.7500",
+      "montant": 2754.9606591113024,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -11629,12 +11629,12 @@
     "departs": [],
     "liquidation_ouverte": false,
     "motif_ouverture": "non_ouverte",
-    "pension_annuelle": 13654.06573591493,
+    "pension_annuelle": 14041.304390651985,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "8,127.19 points × valeur de service 0.313998 € × coefficient d'anticipation 0.7500",
-      "montant": 1913.938009946627,
+      "detail": "4,524.69 points × valeur de service 0.67811 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.429568 €, 655.00 points acquis de 1982 à 1986 × 1.225344 €, 655.00 points acquis de 1987 à 1991 × 1.02112 €, 655.00 points acquis de 1992 à 1996 × 0.816896 €, 655.00 points acquis de 1997 à 2001 × 0.561616 €, 524.00 points acquis de 2002 à 2005 × 0.357392 €, 1,315.19 points × 0.313998 €) × coefficient d'anticipation 0.7500",
+      "montant": 2301.176664683684,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -11691,12 +11691,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 17074.723402491134,
+    "pension_annuelle": 21049.91127023005,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "6,288.00 points × valeur de service 0.285391 €",
-      "montant": 1794.5368322610834,
+      "detail": "3,078.50 points × valeur de service 1.8742 €",
+      "montant": 5769.724700000001,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -11753,12 +11753,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 39660.7431639217,
+    "pension_annuelle": 39077.194408527954,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "437.67 points × valeur de service 29.583566 €",
-      "montant": 12947.773469864207,
+      "detail": "449.67 points × valeur de service 27.496354 € (moyenne : 112.00 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 227.67 points × 29.583566 €)",
+      "montant": 12364.224714470456,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -11872,12 +11872,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 33118.712095067436,
+    "pension_annuelle": 33955.46937326521,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "372.46 points × valeur de service 23.625153 €",
-      "montant": 8799.538319903486,
+      "detail": "392.86 points × valeur de service 24.528273 € (moyenne : 190.40 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 92.46 points × 23.625153 €)",
+      "montant": 9636.295598101255,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -12032,12 +12032,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 23206.75714023815,
+    "pension_annuelle": 26527.52955633586,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "297.50 points × valeur de service 21.418483 €",
-      "montant": 6371.998583902289,
+      "detail": "317.90 points × valeur de service 30.49 € (moyenne : 317.90 points × 30.49 €)",
+      "montant": 9692.770999999999,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -12678,12 +12678,12 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 14832.978442470447,
+    "pension_annuelle": 15227.783740521065,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "8,406.77 points × valeur de service 0.320133 € × coefficient d'anticipation 0.7500",
-      "montant": 2018.464207131821,
+      "detail": "4,804.27 points × valeur de service 0.669757 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.457502 €, 655.00 points acquis de 1982 à 1986 × 1.249287 €, 655.00 points acquis de 1987 à 1991 × 1.041073 €, 655.00 points acquis de 1992 à 1996 × 0.832858 €, 655.00 points acquis de 1997 à 2001 × 0.57259 €, 524.00 points acquis de 2002 à 2005 × 0.364375 €, 1,594.77 points × 0.320133 €) × coefficient d'anticipation 0.7500",
+      "montant": 2413.2695051824403,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -12963,12 +12963,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 27009.591282529116,
+    "pension_annuelle": 27846.34856072688,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "375.13 points × valeur de service 23.625153 €",
-      "montant": 8862.456158470797,
+      "detail": "395.53 points × valeur de service 24.522192 € (moyenne : 190.40 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 95.13 points × 23.625153 €)",
+      "montant": 9699.213436668566,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -13100,12 +13100,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 22774.522131089783,
+    "pension_annuelle": 23815.719763252186,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "331.41 points × valeur de service 22.847938 € × coefficient d'anticipation 0.9875",
-      "montant": 7477.470079902135,
+      "detail": "351.81 points × valeur de service 24.520071 € (moyenne : 190.40 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 51.41 points × 22.847938 €) × coefficient d'anticipation 0.9875",
+      "montant": 8518.667712064538,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -13163,12 +13163,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 24259.72239114401,
+    "pension_annuelle": 26803.027025697833,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "300.00 points × valeur de service 22.020985 €",
-      "montant": 6606.295365446176,
+      "detail": "320.40 points × valeur de service 28.556804 € (moyenne : 300.40 points acquis jusqu'en 2005 × 29 €, 20.00 points acquis depuis 2006 × 21.9 €)",
+      "montant": 9149.599999999999,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -13225,12 +13225,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 5234.444505733404,
+    "pension_annuelle": 5916.88612028315,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "373.62 points × valeur de service 0.830297 € × coefficient d'anticipation 0.7500",
-      "montant": 232.6648865166598,
+      "detail": "649.00 points × valeur de service 1.880034 € × coefficient d'anticipation 0.7500",
+      "montant": 915.1065010664058,
       "regime": "asv_auxiliaires_medicaux",
       "type_calcul": "points"
      },
@@ -13363,12 +13363,12 @@
     "departs": [],
     "liquidation_ouverte": false,
     "motif_ouverture": "non_ouverte",
-    "pension_annuelle": 14629.919038124604,
+    "pension_annuelle": 15024.724336175224,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "8,406.77 points × valeur de service 0.320133 € × coefficient d'anticipation 0.7500",
-      "montant": 2018.464207131821,
+      "detail": "4,804.27 points × valeur de service 0.669757 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.457502 €, 655.00 points acquis de 1982 à 1986 × 1.249287 €, 655.00 points acquis de 1987 à 1991 × 1.041073 €, 655.00 points acquis de 1992 à 1996 × 0.832858 €, 655.00 points acquis de 1997 à 2001 × 0.57259 €, 524.00 points acquis de 2002 à 2005 × 0.364375 €, 1,594.77 points × 0.320133 €) × coefficient d'anticipation 0.7500",
+      "montant": 2413.2695051824403,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -13426,12 +13426,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 26344.634170199828,
+    "pension_annuelle": 27181.391448397597,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "320.70 points × valeur de service 23.625153 €",
-      "montant": 7576.659660957522,
+      "detail": "341.10 points × valeur de service 24.66532 € (moyenne : 190.40 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 40.70 points × 23.625153 €)",
+      "montant": 8413.41693915529,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -13623,12 +13623,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 38605.47778878813,
+    "pension_annuelle": 38221.815906339616,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "433.12 points × valeur de service 28.307758 €",
-      "montant": 12260.53419233481,
+      "detail": "448.72 points × valeur de service 26.468591 € (moyenne : 145.60 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 193.12 points × 28.307758 €)",
+      "montant": 11876.8723098863,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -13685,12 +13685,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 20617.00724980019,
+    "pension_annuelle": 23160.311884354014,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "300.00 points × valeur de service 22.020985 €",
-      "montant": 6606.295365446176,
+      "detail": "320.40 points × valeur de service 28.556804 € (moyenne : 300.40 points acquis jusqu'en 2005 × 29 €, 20.00 points acquis depuis 2006 × 21.9 €)",
+      "montant": 9149.599999999999,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -14088,12 +14088,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 43123.167460606564,
+    "pension_annuelle": 43165.498214415995,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "446.74 points × valeur de service 26.46239 €",
-      "montant": 11821.690400362726,
+      "detail": "467.14 points × valeur de service 25.397385 € (moyenne : 190.40 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 166.74 points × 26.46239 €)",
+      "montant": 11864.021154172155,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -14219,12 +14219,12 @@
     "departs": [],
     "liquidation_ouverte": false,
     "motif_ouverture": "non_ouverte",
-    "pension_annuelle": 19787.969752003653,
+    "pension_annuelle": 19590.854379880082,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "9,212.38 points × valeur de service 0.41368 € × coefficient d'anticipation 0.7500",
-      "montant": 2858.2298944642353,
+      "detail": "7,411.13 points × valeur de service 0.47876 € (moyenne : 360.25 points acquis de 1992 à 1996 × 1.076229 €, 655.00 points acquis de 1997 à 2001 × 0.739907 €, 524.00 points acquis de 2002 à 2005 × 0.47085 €, 5,871.88 points × 0.41368 €) × coefficient d'anticipation 0.7500",
+      "montant": 2661.1145223406656,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -14283,7 +14283,7 @@
       "a_charge": [],
       "code": "minimum_vieillesse",
       "detail": "allocation aux vieux travailleurs salariés et allocation supplémentaire, sous le plafond d'une personne seule",
-      "montant": 959.1249944547571,
+      "montant": 445.6030215401297,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      }
@@ -14295,8 +14295,8 @@
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "251.12 points × valeur de service 0.712972 €",
-      "montant": 179.04511698514915,
+      "detail": "429.00 points × valeur de service 1.614376 €",
+      "montant": 692.5670898997765,
       "regime": "asv_auxiliaires_medicaux",
       "type_calcul": "points"
      },
@@ -15084,12 +15084,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 22589.230539837976,
+    "pension_annuelle": 23630.42817200038,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "331.06 points × valeur de service 22.847938 € × coefficient d'anticipation 0.9875",
-      "montant": 7469.456044287539,
+      "detail": "351.46 points × valeur de service 24.521761 € (moyenne : 190.40 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 51.06 points × 22.847938 €) × coefficient d'anticipation 0.9875",
+      "montant": 8510.65367644994,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -15218,7 +15218,7 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "carriere_longue",
-    "pension_annuelle": 16872.225258955685,
+    "pension_annuelle": 18153.2015754381,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -15228,8 +15228,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "1,130.10 points × valeur de service 1.246938 € × coefficient d'anticipation 0.7500 ; servie à partir du 1er décembre 2017, 1,056.87 € de 2017, soit 1,056.87 € de 2017",
-      "montant": 1056.8702889428064,
+      "detail": "1,752.22 points × valeur de service 1.778958 € (moyenne : 16.50 points acquis jusqu'en 1975 × 2.3 €, 528.00 points acquis de 1976 à 1987 × 2.2 €, 440.00 points acquis de 1988 à 1997 × 1.9 €, 352.00 points acquis de 1998 à 2005 × 1.6 €, 415.72 points × 1.246938 €) × coefficient d'anticipation 0.7500 ; servie à partir du 1er décembre 2017, 2,337.85 € de 2017, soit 2,337.85 € de 2017",
+      "montant": 2337.846605425222,
       "regime": "asv_auxiliaires_medicaux",
       "type_calcul": "points"
      },
@@ -15329,12 +15329,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 50490.44071587389,
+    "pension_annuelle": 50016.06851968396,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "470.62 points × valeur de service 28.307758 €",
-      "montant": 13322.07511146739,
+      "detail": "491.02 points × valeur de service 26.165565 € (moyenne : 190.40 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 190.62 points × 28.307758 €)",
+      "montant": 12847.70291527746,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -15391,12 +15391,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 17306.225522949877,
+    "pension_annuelle": 19030.03389734386,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "1,083.79 points × valeur de service 1.231911 €",
-      "montant": 1335.129890137246,
+      "detail": "1,705.29 points × valeur de service 1.793796 € (moyenne : 22.00 points acquis jusqu'en 1975 × 2.3 €, 528.00 points acquis de 1976 à 1987 × 2.2 €, 440.00 points acquis de 1988 à 1997 × 1.9 €, 352.00 points acquis de 1998 à 2005 × 1.6 €, 363.29 points × 1.231911 €)",
+      "montant": 3058.9382645312307,
       "regime": "asv_auxiliaires_medicaux",
       "type_calcul": "points"
      },
@@ -15642,11 +15642,11 @@
       "a_charge": [],
       "code": "majoration_enfants",
       "detail": "jusqu'à 10% selon le régime",
-      "montant": 1390.1105955435883,
+      "montant": 1722.1878371533592,
       "par_regime": [
        [
         "asv_chirurgiens_dentistes",
-        637.199858390229
+        969.2770999999999
        ],
        [
         "carcdsf_complementaire",
@@ -15656,7 +15656,7 @@
       "par_regime_sans_anticipation": [
        [
         "asv_chirurgiens_dentistes",
-        637.199858390229
+        969.2770999999999
        ],
        [
         "carcdsf_complementaire",
@@ -15668,12 +15668,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 24578.163794666245,
+    "pension_annuelle": 28231.01345237373,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "297.50 points × valeur de service 21.418483 €",
-      "montant": 6371.998583902289,
+      "detail": "317.90 points × valeur de service 30.49 € (moyenne : 317.90 points × 30.49 €)",
+      "montant": 9692.770999999999,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -15730,12 +15730,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 5727.040533526077,
+    "pension_annuelle": 6384.220774233752,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "300.12 points × valeur de service 0.754935 €",
-      "montant": 226.57473106322158,
+      "detail": "517.00 points × valeur de service 1.709391 €",
+      "montant": 883.754971770897,
       "regime": "asv_auxiliaires_medicaux",
       "type_calcul": "points"
      },
@@ -15793,12 +15793,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 26616.814175402185,
+    "pension_annuelle": 27372.87663779019,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "393.16 points × valeur de service 23.913348 €",
-      "montant": 9401.771259648165,
+      "detail": "413.56 points × valeur de service 24.561937 € (moyenne : 190.40 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 113.16 points × 23.913348 €)",
+      "montant": 10157.833722036168,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -15856,12 +15856,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 29652.792370558192,
+    "pension_annuelle": 30408.854832946192,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "393.16 points × valeur de service 23.913348 €",
-      "montant": 9401.771259648165,
+      "detail": "413.56 points × valeur de service 24.561937 € (moyenne : 190.40 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 113.16 points × 23.913348 €)",
+      "montant": 10157.833722036168,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -15974,12 +15974,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 35956.85039042686,
+    "pension_annuelle": 35577.98428150895,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "428.12 points × valeur de service 28.307758 € × coefficient d'anticipation 0.9875",
-      "montant": 11967.507960578168,
+      "detail": "443.72 points × valeur de service 26.447867 € (moyenne : 145.60 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 188.12 points × 28.307758 €) × coefficient d'anticipation 0.9875",
+      "montant": 11588.641851660264,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -16204,12 +16204,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 50240.73083556154,
+    "pension_annuelle": 49766.35863937161,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "467.43 points × valeur de service 28.307758 €",
-      "montant": 13232.03065147745,
+      "detail": "487.83 points × valeur de service 26.151597 € (moyenne : 190.40 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 187.43 points × 28.307758 €)",
+      "montant": 12757.65845528752,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -16266,12 +16266,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 13819.224539289402,
+    "pension_annuelle": 14277.21777029153,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "7,091.72 points × valeur de service 0.302633 € × coefficient d'anticipation 0.8500",
-      "montant": 1824.2594880536794,
+      "detail": "3,489.22 points × valeur de service 0.769513 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.4 €, 655.00 points acquis de 1982 à 1986 × 1.2 €, 655.00 points acquis de 1987 à 1991 × 1 €, 655.00 points acquis de 1992 à 1996 × 0.8 €, 655.00 points acquis de 1997 à 2001 × 0.55 €, 524.00 points acquis de 2002 à 2005 × 0.35 €, 279.72 points × 0.302633 €) × coefficient d'anticipation 0.8500",
+      "montant": 2282.2527190558094,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -16590,12 +16590,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 19692.252124265608,
+    "pension_annuelle": 20631.130380515606,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "1,208.80 points × valeur de service 1.516075 €",
-      "montant": 1832.6376560490512,
+      "detail": "1,647.55 points × valeur de service 1.6822 € (moyenne : 110.00 points acquis de 1976 à 1987 × 2.2 €, 440.00 points acquis de 1988 à 1997 × 1.9 €, 352.00 points acquis de 1998 à 2005 × 1.6 €, 745.55 points × 1.516075 €)",
+      "montant": 2771.515912299051,
       "regime": "asv_auxiliaires_medicaux",
       "type_calcul": "points"
      },
@@ -17129,12 +17129,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 4295.280400144557,
+    "pension_annuelle": 4788.165580675313,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "300.12 points × valeur de service 0.754935 € × coefficient d'anticipation 0.7500",
-      "montant": 169.93104829741617,
+      "detail": "517.00 points × valeur de service 1.709391 € × coefficient d'anticipation 0.7500",
+      "montant": 662.8162288281727,
       "regime": "asv_auxiliaires_medicaux",
       "type_calcul": "points"
      },
@@ -17825,12 +17825,12 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 22888.747063958454,
+    "pension_annuelle": 23423.589768604656,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "9,524.50 points × valeur de service 0.325263 €",
-      "montant": 3097.9683971398163,
+      "detail": "5,922.00 points × valeur de service 0.613443 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.480858 €, 655.00 points acquis de 1982 à 1986 × 1.269307 €, 655.00 points acquis de 1987 à 1991 × 1.057756 €, 655.00 points acquis de 1992 à 1996 × 0.846205 €, 655.00 points acquis de 1997 à 2001 × 0.581766 €, 524.00 points acquis de 2002 à 2005 × 0.370215 €, 2,712.50 points × 0.325263 €)",
+      "montant": 3632.8111017860183,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -17959,12 +17959,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 38270.67538951359,
+    "pension_annuelle": 37881.344112456245,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "429.93 points × valeur de service 28.307758 €",
-      "montant": 12170.48973234487,
+      "detail": "445.83 points × valeur de service 26.424942 € (moyenne : 148.40 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 187.43 points × 28.307758 €)",
+      "montant": 11781.158455287521,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -18115,12 +18115,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 24973.43506208066,
+    "pension_annuelle": 26014.63269424306,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "336.41 points × valeur de service 22.847938 € × coefficient d'anticipation 0.9875",
-      "montant": 7590.281773970663,
+      "detail": "356.81 points × valeur de service 24.49664 € (moyenne : 190.40 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 56.41 points × 22.847938 €) × coefficient d'anticipation 0.9875",
+      "montant": 8631.479406133065,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -18304,12 +18304,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 6786.199787193411,
+    "pension_annuelle": 7696.1219399264055,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "373.62 points × valeur de service 0.830297 €",
-      "montant": 310.2198486888797,
+      "detail": "649.00 points × valeur de service 1.880034 €",
+      "montant": 1220.1420014218745,
       "regime": "asv_auxiliaires_medicaux",
       "type_calcul": "points"
      },
@@ -18578,12 +18578,12 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 23308.724607892702,
+    "pension_annuelle": 23849.11897981313,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "9,803.95 points × valeur de service 0.328639 €",
-      "montant": 3221.964903577811,
+      "detail": "6,201.45 points × valeur de service 0.60669 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.496229 €, 655.00 points acquis de 1982 à 1986 × 1.282482 €, 655.00 points acquis de 1987 à 1991 × 1.068735 €, 655.00 points acquis de 1992 à 1996 × 0.854988 €, 655.00 points acquis de 1997 à 2001 × 0.587804 €, 524.00 points acquis de 2002 à 2005 × 0.374057 €, 2,991.95 points × 0.328639 €)",
+      "montant": 3762.3592754982424,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -18641,12 +18641,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 25243.276146770408,
+    "pension_annuelle": 25802.409775804095,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "10,641.67 points × valeur de service 0.340036 €",
-      "montant": 3618.5484311100918,
+      "detail": "7,039.17 points × valeur de service 0.59349 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.548114 €, 655.00 points acquis de 1982 à 1986 × 1.326955 €, 655.00 points acquis de 1987 à 1991 × 1.105796 €, 655.00 points acquis de 1992 à 1996 × 0.884637 €, 655.00 points acquis de 1997 à 2001 × 0.608188 €, 524.00 points acquis de 2002 à 2005 × 0.387029 €, 3,829.67 points × 0.340036 €)",
+      "montant": 4177.682060143779,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -18870,12 +18870,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 55758.15500874077,
+    "pension_annuelle": 54781.59719725658,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "510.17 points × valeur de service 30.101278 €",
-      "montant": 15356.702153203272,
+      "detail": "530.57 points × valeur de service 27.103312 € (moyenne : 190.40 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 230.17 points × 30.101278 €)",
+      "montant": 14380.144341719082,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -19211,12 +19211,12 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 26898.886555044293,
+    "pension_annuelle": 27493.592245900763,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "10,939.72 points × valeur de service 0.363671 €",
-      "montant": 3978.4536496966793,
+      "detail": "7,386.34 points × valeur de service 0.619137 € (moyenne : 49.12 points acquis jusqu'en 1981 × 1.65572 €, 655.00 points acquis de 1982 à 1986 × 1.419189 €, 655.00 points acquis de 1987 à 1991 × 1.182657 €, 655.00 points acquis de 1992 à 1996 × 0.946126 €, 655.00 points acquis de 1997 à 2001 × 0.650461 €, 524.00 points acquis de 2002 à 2005 × 0.41393 €, 4,193.22 points × 0.363671 €)",
+      "montant": 4573.159340553148,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -19290,12 +19290,12 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 13872.689564613356,
+    "pension_annuelle": 14259.928219350411,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "8,127.19 points × valeur de service 0.313998 € × coefficient d'anticipation 0.7500",
-      "montant": 1913.938009946627,
+      "detail": "4,524.69 points × valeur de service 0.67811 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.429568 €, 655.00 points acquis de 1982 à 1986 × 1.225344 €, 655.00 points acquis de 1987 à 1991 × 1.02112 €, 655.00 points acquis de 1992 à 1996 × 0.816896 €, 655.00 points acquis de 1997 à 2001 × 0.561616 €, 524.00 points acquis de 2002 à 2005 × 0.357392 €, 1,315.19 points × 0.313998 €) × coefficient d'anticipation 0.7500",
+      "montant": 2301.176664683684,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -19352,12 +19352,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 49458.84218915014,
+    "pension_annuelle": 48909.72618915014,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "478.12 points × valeur de service 28.5747 €",
-      "montant": 13662.012529768528,
+      "detail": "498.52 points × valeur de service 26.303879 € (moyenne : 190.40 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 198.12 points × 28.5747 €)",
+      "montant": 13112.896529768524,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -19414,12 +19414,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 22058.68709339262,
+    "pension_annuelle": 25379.459509490327,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "297.50 points × valeur de service 21.418483 €",
-      "montant": 6371.998583902289,
+      "detail": "317.90 points × valeur de service 30.49 € (moyenne : 317.90 points × 30.49 €)",
+      "montant": 9692.770999999999,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -19476,12 +19476,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 20717.896179611107,
+    "pension_annuelle": 21777.523548711888,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "1,297.93 points × valeur de service 1.542606 € × coefficient d'anticipation 0.9000",
-      "montant": 1801.9788051358612,
+      "detail": "1,819.56 points × valeur de service 1.747437 € (moyenne : 297.00 points acquis de 1976 à 1987 × 2.2 €, 440.00 points acquis de 1988 à 1997 × 1.9 €, 352.00 points acquis de 1998 à 2005 × 1.6 €, 730.56 points × 1.542606 €) × coefficient d'anticipation 0.9000",
+      "montant": 2861.606174236643,
       "regime": "asv_auxiliaires_medicaux",
       "type_calcul": "points"
      },
@@ -19538,12 +19538,12 @@
     "departs": [],
     "liquidation_ouverte": false,
     "motif_ouverture": "non_ouverte",
-    "pension_annuelle": 16388.277663423993,
+    "pension_annuelle": 16450.24255524524,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "9,152.71 points × valeur de service 0.345619 € × coefficient d'anticipation 0.7500",
-      "montant": 2372.5116919132875,
+      "detail": "6,499.96 points × valeur de service 0.499383 € (moyenne : 556.75 points acquis de 1987 à 1991 × 1.123953 €, 655.00 points acquis de 1992 à 1996 × 0.899162 €, 655.00 points acquis de 1997 à 2001 × 0.618174 €, 524.00 points acquis de 2002 à 2005 × 0.393384 €, 4,109.21 points × 0.345619 €) × coefficient d'anticipation 0.7500",
+      "montant": 2434.476583734535,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -19601,12 +19601,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 22452.677017686285,
+    "pension_annuelle": 24995.98165224011,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "300.00 points × valeur de service 22.020985 €",
-      "montant": 6606.295365446176,
+      "detail": "320.40 points × valeur de service 28.556804 € (moyenne : 300.40 points acquis jusqu'en 2005 × 29 €, 20.00 points acquis depuis 2006 × 21.9 €)",
+      "montant": 9149.599999999999,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -20471,12 +20471,12 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 20034.68583045206,
+    "pension_annuelle": 20943.73600545206,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "1,214.98 points × valeur de service 1.516075 €",
-      "montant": 1842.0004814042493,
+      "detail": "1,643.98 points × valeur de service 1.673409 € (moyenne : 88.00 points acquis de 1976 à 1987 × 2.2 €, 440.00 points acquis de 1988 à 1997 × 1.9 €, 352.00 points acquis de 1998 à 2005 × 1.6 €, 763.98 points × 1.516075 €)",
+      "montant": 2751.050656404249,
       "regime": "asv_auxiliaires_medicaux",
       "type_calcul": "points"
      },
@@ -20664,7 +20664,7 @@
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "435.22 points × valeur de service 44.861785 €",
+      "detail": "435.22 points × valeur de service 44.861785 € (moyenne : 435.22 points × 44.861785 €)",
       "montant": 19524.67647458396,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
@@ -20795,12 +20795,12 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 24433.7824284679,
+    "pension_annuelle": 24990.245036980727,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "10,232.02 points × valeur de service 0.338411 €",
-      "montant": 3462.6300848255582,
+      "detail": "6,629.52 points × valeur de service 0.606242 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.540719 €, 655.00 points acquis de 1982 à 1986 × 1.320616 €, 655.00 points acquis de 1987 à 1991 × 1.100513 €, 655.00 points acquis de 1992 à 1996 × 0.880411 €, 655.00 points acquis de 1997 à 2001 × 0.605282 €, 524.00 points acquis de 2002 à 2005 × 0.38518 €, 3,420.02 points × 0.338411 €)",
+      "montant": 4019.092693338385,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -20858,12 +20858,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 3823.2006765452425,
+    "pension_annuelle": 4336.72264945987,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "251.12 points × valeur de service 0.712972 €",
-      "montant": 179.04511698514915,
+      "detail": "429.00 points × valeur de service 1.614376 €",
+      "montant": 692.5670898997765,
       "regime": "asv_auxiliaires_medicaux",
       "type_calcul": "points"
      },
@@ -20920,12 +20920,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 48683.24523274372,
+    "pension_annuelle": 48208.87303655379,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "470.62 points × valeur de service 28.307758 €",
-      "montant": 13322.07511146739,
+      "detail": "491.02 points × valeur de service 26.165565 € (moyenne : 190.40 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 190.62 points × 28.307758 €)",
+      "montant": 12847.70291527746,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -20982,12 +20982,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 8562.357982713296,
+    "pension_annuelle": 10102.039514264408,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "880.41 points × valeur de service 1.166742 € × coefficient d'anticipation 0.7500",
-      "montant": 770.411406565506,
+      "detail": "1,502.54 points × valeur de service 2.049947 € (moyenne : 16.50 points acquis jusqu'en 1975 × 2.4 €, 528.00 points acquis de 1976 à 1987 × 2.33 €, 440.00 points acquis de 1988 à 1997 × 2.13 €, 352.00 points acquis de 1998 à 2005 × 1.93 €, 166.04 points × 1.166742 €) × coefficient d'anticipation 0.7500",
+      "montant": 2310.0929381166193,
       "regime": "asv_auxiliaires_medicaux",
       "type_calcul": "points"
      },
@@ -21228,12 +21228,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 42806.191865222274,
+    "pension_annuelle": 42848.522619031704,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "446.02 points × valeur de service 26.46239 €",
-      "montant": 11802.783761908624,
+      "detail": "466.42 points × valeur de service 25.395753 € (moyenne : 190.40 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 166.02 points × 26.46239 €)",
+      "montant": 11845.114515718053,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -21824,7 +21824,7 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 12136.143875241964,
+    "pension_annuelle": 13194.369136367173,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -21834,8 +21834,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "994.96 points × valeur de service 1.284015 € × coefficient d'anticipation 0.8500 ; servie à partir du 1er avril 2019, 1,085.91 € de 2019, soit 1,074.04 € de 2018",
-      "montant": 1074.0359569308268,
+      "detail": "1,497.09 points × valeur de service 1.694148 € (moyenne : 253.00 points acquis de 1976 à 1987 × 2.2 €, 440.00 points acquis de 1988 à 1997 × 1.9 €, 352.00 points acquis de 1998 à 2005 × 1.6 €, 452.09 points × 1.284015 €) × coefficient d'anticipation 0.8500 ; servie à partir du 1er avril 2019, 2,155.84 € de 2019, soit 2,132.26 € de 2018",
+      "montant": 2132.2612180560354,
       "regime": "asv_auxiliaires_medicaux",
       "type_calcul": "points"
      },
@@ -22335,7 +22335,7 @@
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "435.88 points × valeur de service 46.445686 €",
+      "detail": "435.88 points × valeur de service 46.445686 € (moyenne : 435.88 points × 46.445686 €)",
       "montant": 20244.6369954587,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
@@ -22519,12 +22519,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 5075.467088392215,
+    "pension_annuelle": 5628.518938846346,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "275.62 points × valeur de service 0.731923 € × coefficient d'anticipation 0.9500",
-      "montant": 191.649434690726,
+      "detail": "473.00 points × valeur de service 1.657286 € × coefficient d'anticipation 0.9500",
+      "montant": 744.701285144857,
       "regime": "asv_auxiliaires_medicaux",
       "type_calcul": "points"
      },
@@ -22652,12 +22652,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 22092.125814046558,
+    "pension_annuelle": 25412.898230144267,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "297.50 points × valeur de service 21.418483 €",
-      "montant": 6371.998583902289,
+      "detail": "317.90 points × valeur de service 30.49 € (moyenne : 317.90 points × 30.49 €)",
+      "montant": 9692.770999999999,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -22817,12 +22817,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 34278.62571876803,
+    "pension_annuelle": 33889.294441710685,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "429.93 points × valeur de service 28.307758 €",
-      "montant": 12170.48973234487,
+      "detail": "445.83 points × valeur de service 26.424942 € (moyenne : 148.40 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 187.43 points × 28.307758 €)",
+      "montant": 11781.158455287521,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -23249,7 +23249,7 @@
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "438.0828 points × valeur de service 60.250638 €",
+      "detail": "438.0828 points × valeur de service 60.250638 € (moyenne : 438.08 points × 60.250638 €)",
       "montant": 26394.76881013377,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
@@ -23383,12 +23383,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 23482.71329293454,
+    "pension_annuelle": 26026.017927488363,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "300.00 points × valeur de service 22.020985 €",
-      "montant": 6606.295365446176,
+      "detail": "320.40 points × valeur de service 28.556804 € (moyenne : 300.40 points acquis jusqu'en 2005 × 29 €, 20.00 points acquis depuis 2006 × 21.9 €)",
+      "montant": 9149.599999999999,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -23563,12 +23563,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 55327.21506127795,
+    "pension_annuelle": 54852.842865088016,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "473.12 points × valeur de service 28.307758 €",
-      "montant": 13392.844506076228,
+      "detail": "493.52 points × valeur de service 26.176416 € (moyenne : 190.40 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 193.12 points × 28.307758 €)",
+      "montant": 12918.472309886298,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -23641,12 +23641,12 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 16631.64981301187,
+    "pension_annuelle": 17079.09581746924,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "8,210.27 points × valeur de service 0.320133 € × coefficient d'anticipation 0.8500",
-      "montant": 2234.122546503662,
+      "detail": "4,607.77 points × valeur de service 0.684666 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.457502 €, 655.00 points acquis de 1982 à 1986 × 1.249287 €, 655.00 points acquis de 1987 à 1991 × 1.041073 €, 655.00 points acquis de 1992 à 1996 × 0.832858 €, 655.00 points acquis de 1997 à 2001 × 0.57259 €, 524.00 points acquis de 2002 à 2005 × 0.364375 €, 1,398.27 points × 0.320133 €) × coefficient d'anticipation 0.8500",
+      "montant": 2681.5685509610307,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -23888,7 +23888,7 @@
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "435.55 points × valeur de service 45.646866 €",
+      "detail": "435.55 points × valeur de service 45.646866 € (moyenne : 435.55 points × 45.646866 €)",
       "montant": 19881.3970194628,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
@@ -24495,12 +24495,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 29652.792370558192,
+    "pension_annuelle": 30408.854832946192,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "393.16 points × valeur de service 23.913348 €",
-      "montant": 9401.771259648165,
+      "detail": "413.56 points × valeur de service 24.561937 € (moyenne : 190.40 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 113.16 points × 23.913348 €)",
+      "montant": 10157.833722036168,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -24557,12 +24557,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 18801.888246319162,
+    "pension_annuelle": 20239.76891442443,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "1,187.32 points × valeur de service 1.290178 € × coefficient d'anticipation 0.9000",
-      "montant": 1378.6747471637502,
+      "detail": "1,791.82 points × valeur de service 1.746547 € (moyenne : 484.00 points acquis de 1976 à 1987 × 2.2 €, 440.00 points acquis de 1988 à 1997 × 1.9 €, 352.00 points acquis de 1998 à 2005 × 1.6 €, 515.82 points × 1.290178 €) × coefficient d'anticipation 0.9000",
+      "montant": 2816.555415269013,
       "regime": "asv_auxiliaires_medicaux",
       "type_calcul": "points"
      },
@@ -25294,12 +25294,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 16279.029338228793,
+    "pension_annuelle": 16679.440626394746,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "9,245.13 points × valeur de service 0.324679 € × coefficient d'anticipation 0.7500",
-      "montant": 2251.2737924843545,
+      "detail": "5,642.63 points × valeur de service 0.626583 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.478197 €, 655.00 points acquis de 1982 à 1986 × 1.267026 €, 655.00 points acquis de 1987 à 1991 × 1.055855 €, 655.00 points acquis de 1992 à 1996 × 0.844684 €, 655.00 points acquis de 1997 à 2001 × 0.58072 €, 524.00 points acquis de 2002 à 2005 × 0.369549 €, 2,433.13 points × 0.324679 €) × coefficient d'anticipation 0.7500",
+      "montant": 2651.685080650308,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -25413,12 +25413,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 42041.926024912296,
+    "pension_annuelle": 41458.37726951855,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "437.67 points × valeur de service 29.583566 €",
-      "montant": 12947.773469864207,
+      "detail": "449.67 points × valeur de service 27.496354 € (moyenne : 112.00 points acquis jusqu'en 1994 × 23.25 €, 110.00 points acquis de 1995 à 2005 × 27.5 €, 227.67 points × 29.583566 €)",
+      "montant": 12364.224714470456,
       "regime": "asv_chirurgiens_dentistes",
       "type_calcul": "points"
      },
@@ -25841,12 +25841,12 @@
     "departs": [],
     "liquidation_ouverte": false,
     "motif_ouverture": "non_ouverte",
-    "pension_annuelle": 15629.041176368257,
+    "pension_annuelle": 16029.292364059133,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "8,834.74 points × valeur de service 0.324549 € × coefficient d'anticipation 0.7500",
-      "montant": 2150.4792604631193,
+      "detail": "5,232.24 points × valeur de service 0.650003 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.477606 €, 655.00 points acquis de 1982 à 1986 × 1.26652 €, 655.00 points acquis de 1987 à 1991 × 1.055433 €, 655.00 points acquis de 1992 à 1996 × 0.844346 €, 655.00 points acquis de 1997 à 2001 × 0.580488 €, 524.00 points acquis de 2002 à 2005 × 0.369402 €, 2,022.74 points × 0.324549 €) × coefficient d'anticipation 0.7500",
+      "montant": 2550.7304481539963,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -25969,12 +25969,12 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 15762.035985573428,
+    "pension_annuelle": 16162.287173264303,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "8,834.74 points × valeur de service 0.324549 € × coefficient d'anticipation 0.7500",
-      "montant": 2150.4792604631193,
+      "detail": "5,232.24 points × valeur de service 0.650003 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.477606 €, 655.00 points acquis de 1982 à 1986 × 1.26652 €, 655.00 points acquis de 1987 à 1991 × 1.055433 €, 655.00 points acquis de 1992 à 1996 × 0.844346 €, 655.00 points acquis de 1997 à 2001 × 0.580488 €, 524.00 points acquis de 2002 à 2005 × 0.369402 €, 2,022.74 points × 0.324549 €) × coefficient d'anticipation 0.7500",
+      "montant": 2550.7304481539963,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -26031,12 +26031,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 18174.523922030305,
+    "pension_annuelle": 19701.27233390942,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "1,163.50 points × valeur de service 1.269969 € × coefficient d'anticipation 0.9000",
-      "montant": 1329.8488091230236,
+      "detail": "1,785.00 points × valeur de service 1.778149 € (moyenne : 22.00 points acquis jusqu'en 1975 × 2.3 €, 528.00 points acquis de 1976 à 1987 × 2.2 €, 440.00 points acquis de 1988 à 1997 × 1.9 €, 352.00 points acquis de 1998 à 2005 × 1.6 €, 443.00 points × 1.269969 €) × coefficient d'anticipation 0.9000",
+      "montant": 2856.5972210021378,
       "regime": "asv_auxiliaires_medicaux",
       "type_calcul": "points"
      },

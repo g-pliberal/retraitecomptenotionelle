@@ -1,0 +1,193 @@
+schema_version: 1
+id: asv_directeurs_laboratoire_valeur_de_service
+intitule: >-
+  Prestations complémentaires de vieillesse des directeurs de laboratoire non médecins :
+  depuis le second semestre 2007, les points acquis avant 2006 sont servis à une valeur
+  propre à leur tranche de cinq années d'acquisition — de 1,40 € pour 1977 à 1981 à 0,35 €
+  pour 2002 à 2005, jusqu'en 2010 —, revalorisée depuis 2011 comme celle des points acquis
+  depuis 2006 ; avant 2007, une seule valeur, la lettre-clé KB.
+domaine: points
+regimes: [asv_directeurs_laboratoire]
+etape: liquider_chaque_regime
+face: droit
+etat: approchee
+lit:
+- la date d'effet de la pension, qui choisit la grille de l'exercice
+- l'année d'acquisition de chaque point
+- la valeur de service du régime (`servi` de `regimes/asv_directeurs_laboratoire.yaml`), pour
+  les points acquis hors des tranches, et pour revaloriser les tranches depuis 2011
+ecrit:
+- >-
+  la valeur de service moyenne des points du directeur de laboratoire, que
+  `liquider_chaque_regime` multiplie par ses points
+dates_qui_decident:
+- liquidation.date_effet
+versions:
+- id: lettre_kb_de_l_exercice
+  statut: supposee
+  hypothese: >-
+    le point vaut la lettre-clé KB de l'exercice, pour tous les points ; la série de la KB
+    n'est pas dans l'index : la fiche de régime l'interpole entre 9,20 F (1,4025 €) au
+    1er janvier 1981 et 1,92 € au premier semestre 2007
+  fiabilite: estimee
+  bornes:
+    liquidation.date_effet: [null, 2007-01-01]
+  contenu:
+    parametres:
+      tranches: []
+      revalorisation_des_tranches: aucune
+    droit: une seule valeur de service pour tous les points
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, aux guides de la CNAVPL (2025) et de la caisse, et aux réponses
+    ministérielles : aucun exemple chiffré de cette grille n'est publié
+- id: grille_de_2007_premier_semestre
+  statut: lue
+  textes:
+  - id: LEGIARTI000006263091
+    article: décret n° 2007-597 du 24 avril 2007, article 3
+    en_vigueur: 2007-04-26
+    citation: >-
+      « 1,92 euros pour le premier semestre de l'exercice 2007 » (I, II et III)
+  bornes:
+    liquidation.date_effet: [2007-01-01, 2007-07-01]
+  contenu:
+    parametres:
+      tranches:
+      - {acquis_de: null, acquis_jusqu_en: null, valeur_euros: 1.92}
+      revalorisation_des_tranches: aucune
+    droit: 1,92 € pour tous les points
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, aux guides de la CNAVPL (2025) et de la caisse, et aux réponses
+    ministérielles : aucun exemple chiffré de cette grille n'est publié
+- id: grille_de_2007_jusqu_en_2010
+  statut: lue
+  textes:
+  - id: LEGIARTI000006263091
+    article: décret n° 2007-597 du 24 avril 2007, article 3, II, 2°
+    en_vigueur: 2007-04-26
+    citation: >-
+      « a) […] années 1977 à 1981 : […] 1,40 euros pour le second semestre de l'exercice
+      2007 et les exercices 2008, 2009 et 2010. b) […] années 1982 à 1986 : […] 1,20 euros
+      […]. c) […] années 1987 à 1991 : […] 1,00 euros […]. d) […] années 1992 à 1996 : […]
+      0,80 euros […]. e) […] années 1997 à 2001 : […] 0,55 euros […]. f) […] années 2002
+      à 2005 : […] 0,35 euros […]. »
+  bornes:
+    liquidation.date_effet: [2007-07-01, 2011-01-01]
+  contenu:
+    parametres:
+      tranches:
+      - {acquis_de: null, acquis_jusqu_en: 1981, valeur_euros: 1.40}
+      - {acquis_de: 1982, acquis_jusqu_en: 1986, valeur_euros: 1.20}
+      - {acquis_de: 1987, acquis_jusqu_en: 1991, valeur_euros: 1.00}
+      - {acquis_de: 1992, acquis_jusqu_en: 1996, valeur_euros: 0.80}
+      - {acquis_de: 1997, acquis_jusqu_en: 2001, valeur_euros: 0.55}
+      - {acquis_de: 2002, acquis_jusqu_en: 2005, valeur_euros: 0.35}
+      revalorisation_des_tranches: aucune
+    droit: >-
+      la valeur de chaque tranche, fixe jusqu'en 2010 ; les points depuis 2006 à la valeur
+      de service du régime (0,30 € au second semestre 2007, puis revalorisée)
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    aucun exemple publié par la caisse ; calcul posé au texte : directeur né en janvier 1945, conventionné de 1982 à 2009, parti
+    en 2010 : 655 points × 1,20 € + 655 × 1,00 € + 655 × 0,80 € + 655 × 0,55 € + 524 ×
+    0,35 € = 2 508,65 €, plus les points depuis 2006 à la valeur du régime
+    (`tests/test_asv_tranches.py`)
+- id: grille_de_2007_revalorisee
+  statut: lue
+  textes:
+  - id: LEGIARTI000006263091
+    article: décret n° 2007-597 du 24 avril 2007, article 3, II
+    en_vigueur: 2007-04-26
+    citation: >-
+      « A compter de l'exercice 2011, ces valeurs de service sont revalorisées conformément
+      à l'évolution annuelle moyenne des prix à la consommation hors tabac de l'année
+      précédente. »
+  - id: LEGIARTI000046813849
+    article: décret n° 2007-597, article 3
+    en_vigueur: 2022-12-25
+    citation: >-
+      revalorisation des exercices « 2013 à 2020 inclus, d'un pourcentage égal à
+      l'évolution annuelle moyenne des prix à la consommation hors tabac de l'année
+      précédente, diminué de deux points » ; « diminué de 0,50 point à compter de
+      l'exercice 2022 et jusqu'à l'exercice 2034 »
+  bornes:
+    liquidation.date_effet: [2011-01-01, null]
+  contenu:
+    parametres:
+      tranches:
+      - {acquis_de: null, acquis_jusqu_en: 1981, valeur_euros: 1.40}
+      - {acquis_de: 1982, acquis_jusqu_en: 1986, valeur_euros: 1.20}
+      - {acquis_de: 1987, acquis_jusqu_en: 1991, valeur_euros: 1.00}
+      - {acquis_de: 1992, acquis_jusqu_en: 1996, valeur_euros: 0.80}
+      - {acquis_de: 1997, acquis_jusqu_en: 2001, valeur_euros: 0.55}
+      - {acquis_de: 2002, acquis_jusqu_en: 2005, valeur_euros: 0.35}
+      revalorisation_des_tranches: comme_le_point
+      revalorisees_depuis: 2010
+    droit: >-
+      les valeurs de 2010, revalorisées depuis 2011 par les mêmes règles que celle des
+      points depuis 2006 : le moteur les fait suivre la valeur de service du régime depuis
+      2010
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, aux guides de la CNAVPL (2025) et de la caisse, et aux réponses
+    ministérielles : aucun exemple chiffré de cette grille n'est publié
+approximations:
+- version: [grille_de_2007_revalorisee]
+  ecart: >-
+    la valeur du régime, que les tranches suivent, est celle de la fiche de régime : 0,3927 €
+    de 2025 projetés sur les prix, et non la suite des revalorisations de l'article 3 (prix
+    moins deux points de 2013 à 2020, L. 161-25 moins 0,5 point depuis 2022)
+  effet: >-
+    les tranches suivent les prix depuis 2010 au lieu des revalorisations moindres du texte :
+    surestimées d'environ 1,5 % l'an de 2013 à 2020
+- version: [grille_de_2007_premier_semestre, grille_de_2007_jusqu_en_2010]
+  ecart: >-
+    la pension en cours de service suit la grille (1,92 € puis 1,40 € à 0,35 €) ; le modèle
+    la revalorise sur les prix
+  effet: surestime la pension servie d'une liquidation du premier semestre 2007
+code:
+  interrupteurs:
+    valeur_par_tranche: asv_directeurs_laboratoire_valeur_de_service
+  moteur: >-
+    `serviceParTranche` (liquider.js) lit la version en vigueur à la date d'effet, range
+    chaque point dans la tranche de son année d'acquisition et, depuis 2011, multiplie la
+    valeur de la tranche par le rapport de la valeur du régime à la date d'effet à celle
+    de 2010 (`comme_le_point`)
+  javascript: >-
+    moteur/js/droit/liquider.js : serviceParTranche
+  parametres: >-
+    contenu.parametres de chaque version : tranches, revalorisation_des_tranches,
+    revalorisees_depuis ; regimes/asv_directeurs_laboratoire.yaml : valeur_par_tranche,
+    valeur_point_euros, valeur_point_annee
+  tests:
+  - tests/test_asv_tranches.py, test_directeur_de_laboratoire_ne_en_1945_parti_en_2010
+historique:
+- >-
+  2026-12-03 — intégrée (action 191) depuis la préparation du 24 novembre 2026 (dossier du
+  projet `architecture/asv-professionnels-de-sante/`).
+effet: >-
+  Directeur de laboratoire né en janvier 1945, conventionné de 1982 à 2009, parti en
+  2010 : le modèle servait 2 267,19 € (7 372,89 points × 0,307503 €, 262 points par an
+  dès 1982), le texte 2 761,69 € (131 points par an jusqu'en 2007 et la grille).
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-11-24
+  a_relire:
+  - >-
+    La série de la lettre-clé KB de 1981 à 2007, qui ferait la valeur des pensions
+    liquidées avant 2007 (interpolée) et la cotisation.
+  - >-
+    Les années 1977 à 1981, que la grille connaît et que le régime, obligatoire au
+    1er juillet 1981, ne servait qu'aux adhérents du régime facultatif.
+  lectures:
+  - type: legifrance
+    reference: >-
+      décret n° 2007-597 du 24 avril 2007, article 3 (LEGIARTI000006263091,
+      LEGIARTI000025678937, LEGIARTI000038358452, LEGIARTI000042907308,
+      LEGIARTI000046813849) ; décret n° 81-1046 du 24 novembre 1981 (résumé du Journal
+      officiel, JORFTEXT000000507409), dans les index LEGI et JORF du dépôt, à jour du
+      23 novembre 2026
+    date: 2026-11-24
+reformes: []

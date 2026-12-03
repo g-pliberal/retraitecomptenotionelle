@@ -68,15 +68,20 @@ def test_chaque_profession_de_sante_a_son_etage(simulateur, statut, code):
 
 
 def test_les_points_de_l_auxiliaire_medical(simulateur):
-    """Quarante ans, de 1985 à 2024 : 24,5 points par an pour le forfait (la
-    règle de 2010, présumée avant 2008, sauf 2008 et 2009), plus l'ajustement
-    depuis 2010, que le texte compte sur la cotisation totale — 40 % payés par
-    l'auxiliaire, le tiers du forfait —, au point de 1,49 € en 2025."""
+    """Quarante ans, de 1985 à 2024 : 44 points par an jusqu'en 2007 (décret
+    n° 75-891, art. 3), 44 en 2008, 26,5 en 2009 et 24,5 depuis 2010 pour le
+    forfait, plus l'ajustement depuis 2010, que le texte compte sur la
+    cotisation totale — 40 % payés par l'auxiliaire, le tiers du forfait —.
+    Les points d'avant 2006 à la valeur de leur tranche (décret n° 2008-1044,
+    art. 5), les autres au point de 1,49 € en 2025."""
     pension = _pcv(simulateur, "auxiliaire_medical")["asv_auxiliaires_medicaux"]
-    forfait = 38 * 24.5 + 44 + 26.5
+    forfait = 23 * 44 + 44 + 26.5 + 15 * 24.5
     points = float(pension.detail.split(" points")[0].replace(",", ""))
     assert forfait < points < forfait + 15 * 9
-    assert "valeur de service 1.49 €" in pension.detail
+    assert "132.00 points acquis de 1976 à 1987 × 2.2 €" in pension.detail
+    assert "440.00 points acquis de 1988 à 1997 × 1.9 €" in pension.detail
+    assert "352.00 points acquis de 1998 à 2005 × 1.6 €" in pension.detail
+    assert f"{forfait - 924 + (points - forfait):,.2f} points × 1.49 €" in pension.detail
 
 
 def test_la_part_de_l_assurance_maladie_est_au_compte(simulateur):
@@ -148,13 +153,17 @@ def test_la_sage_femme_a_ses_dix_huit_points(simulateur):
 
 
 def test_le_biologiste_a_ses_262_points(simulateur):
-    """262 points de forfait par an, et jusqu'à cinquante d'ajustement depuis
-    2008, au point de 0,3927 € en 2025 (décret n° 2007-597) ; le pharmacien
-    d'officine n'a pas cet étage."""
+    """131 points par an jusqu'en 2007 (décret n° 81-1046), 262 de forfait
+    depuis 2008, et jusqu'à cinquante d'ajustement, les points d'avant 2006 à
+    la valeur de leur tranche (décret n° 2007-597, art. 3), les autres au
+    point de 0,3927 € en 2025 ; le pharmacien d'officine n'a pas cet étage."""
     pension = _pcv(simulateur, "biologiste_liberal")["asv_directeurs_laboratoire"]
     points = float(pension.detail.split(" points")[0].replace(",", ""))
-    assert 40 * 262 < points < 40 * 262 + 17 * 50
-    assert "valeur de service 0.39" in pension.detail
+    forfait = 23 * 131 + 17 * 262
+    assert forfait < points < forfait + 17 * 50
+    assert "262.00 points acquis de 1982 à 1986 × " in pension.detail
+    assert "524.00 points acquis de 2002 à 2005 × " in pension.detail
+    assert " × 0.3927 €)" in pension.detail
     assert "asv_directeurs_laboratoire" not in _pcv(simulateur, "pharmacien")
 
 

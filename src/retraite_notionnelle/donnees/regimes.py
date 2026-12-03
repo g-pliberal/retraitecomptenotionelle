@@ -764,6 +764,12 @@ class PeriodeRegime:
     #: ``valeurs_point.csv`` est la valeur de référence ou doit être ramenée à
     #: la base (``cavp_valeur_par_generation``, la complémentaire de la CAVP).
     valeur_par_generation: str | None
+    #: VALEUR DE SERVICE PAR TRANCHE D'ANNÉES D'ACQUISITION : le nom de la
+    #: fiche de ``data/reference/regles/`` dont la version en vigueur à la date
+    #: d'effet donne, pour les points acquis dans chaque tranche d'années, une
+    #: valeur propre (L. 645-5, deuxième alinéa : les ASV des professions de
+    #: santé depuis 2006) ; les autres points gardent la valeur du régime.
+    valeur_par_tranche: str | None
     #: PLAFOND DE LA DURÉE LIQUIDÉE, levé pour les trimestres accomplis avant un
     #: âge : « le nombre maximum de trimestres susceptibles d'être pris en
     #: compte pour le calcul de la pension est de cent-vingt ; toutefois, pour
@@ -2110,6 +2116,7 @@ INTERRUPTEURS: dict[str, object] = {
     "calcul_provisoire_non_salaries": False,
     "fractions_des_cultes": False,
     "valeur_par_generation": None,
+    "valeur_par_tranche": None,
 }
 
 
@@ -2625,6 +2632,7 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
     ),
     "bareme_trimestre": lambda p, lieu: p.get("bareme_trimestre"),
     "valeur_par_generation": lambda p, lieu: p.get("valeur_par_generation"),
+    "valeur_par_tranche": lambda p, lieu: p.get("valeur_par_tranche"),
     "trimestres_maximum": lambda p, lieu: (
         None if p.get("trimestres_maximum") is None
         else int(p["trimestres_maximum"])
