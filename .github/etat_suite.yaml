@@ -1,15 +1,18 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
-etat: vert
-sources: e5b477392205430227e2600efab75c2854d0725d
-date: 2026-12-03T15:46:11Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47137776865
+etat: rouge
+sources: 33f27497406c7adb6d7f61048a16f60cc043b6d6
+date: 2026-12-03T16:38:32Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47148650937
+echecs:
+  - "FAILED tests/test_donnees.py::test_les_statuts_de_l_inventaire_routent_bien_vers_le_regime - AssertionError: regime_general : inventaire ['agent_banque_de_france', 'agent_cci_roubaix', 'agent_chemins_fer_secondaires', 'agent_compagnie_generale_eaux', 'agent_ieg', 'agent_ratp', 'agent_seita', 'agent_sncf', 'agent_statutaire_canssm', 'artisan', 'artiste_auteur', 'assure_volontaire_expatrie', 'auteur_dramatique', 'auteur_lyrique', 'clerc_de_notaire', 'commercant', 'conjoint_collaborateur_artisan', 'conjoint_collaborateur_commercant', 'contractuel_public', 'elu_local', 'gerant_debit_tabac', 'liberal_non_reglemente', 'maitre_enseignement_prive', 'membre_cese', 'micro_entrepreneur', 'mineur', 'personnel_navigant', 'salarie_prive_cadre', 'salarie_prive_cadre_entreprise_recente', 'salarie_prive_non_cadre', 'salarie_prive_non_cadre_entreprise_recente', 'salarie_regime_professionnel_integre'], routage ['agent_banque_de_france', 'agent_cci_roubaix', 'agent_chemins_fer_secondaires', 'agent_compagnie_generale_eaux', 'agent_ieg', 'agent_ratp', 'agent_seita', 'agent_sncf', 'agent_statutaire_canssm', 'artisan', 'artiste_auteur', 'assure_volontaire_expatrie', 'auteur_dramatique', 'auteur_lyrique', 'clerc_de_notaire', 'commercant', 'conjoint_collaborateur_artisan', 'conjoint_collaborateur_commercant', 'contractuel_public', 'contractuel_public_non_cadre', 'elu_local', 'gerant_debit_tabac', 'liberal_non_reglemente', 'maitre_enseignement_prive', 'membre_cese', 'micro_entrepreneur', 'mineur', 'personnel_navigant', 'salarie_prive_cadre', 'salarie_prive_cadre_entreprise_recente', 'salarie_prive_non_cadre', 'salarie_prive_non_cadre_entreprise_recente', 'salarie_regime_professionnel_integre']"
+  - "FAILED tests/test_donnees.py::test_tout_regime_calcule_a_ses_articles_pivots - AssertionError: pivots sans fiche : [] ; fiches sans pivot : ['igrante_tranche_2']"
 presomptions: vert
 durees:
-  fabrique: 677
-  suite: 619
-  tranche_1: 485
-  tranche_2: 388
-  tranche_3: 619
-  tranche_4: 546
-  garde: 298
+  fabrique: 630
+  suite: 565
+  tranche_1: 328
+  tranche_2: 533
+  tranche_3: 565
+  tranche_4: 384
+  garde: 228
