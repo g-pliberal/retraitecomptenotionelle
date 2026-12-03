@@ -54,6 +54,22 @@ structure:
   type_calcul: points
 liquidation:
   - du: 1978-01-01
+    au: 2006-01-01
+    age_ouverture: 62
+    age_ouverture_par_generation: age_legal_par_generation
+    age_taux_plein: 67
+    age_taux_plein_par_generation: age_annulation_decote
+    duree_requise_trimestres: null
+    taux_plein: 1.0
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: 0.0125
+    decote_trimestres_maximum: 12
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [reversion, majoration_enfants]
+    notes: >-
+      Comme la ligne suivante, sans la valeur de service par tranche, dont le
+      texte (L. 645-5 CSS) vaut depuis le 1er janvier 2006.
+  - du: 2006-01-01
     age_ouverture: 62
     age_ouverture_par_generation: age_legal_par_generation
     age_taux_plein: 67

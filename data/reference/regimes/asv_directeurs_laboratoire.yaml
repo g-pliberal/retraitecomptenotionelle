@@ -97,6 +97,19 @@ structure:
   type_calcul: points
 liquidation:
   - du: 1981-01-01
+    au: 2006-01-01
+    age_ouverture: 60
+    age_taux_plein: 65
+    duree_requise_trimestres: null
+    taux_plein: 1.0
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: 0.0125
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [reversion]
+    notes: >-
+      Comme la ligne suivante, sans la valeur de service par tranche, dont le
+      texte (L. 645-5 CSS) vaut depuis le 1er janvier 2006.
+  - du: 2006-01-01
     au: 2011-06-30
     age_ouverture: 60
     age_taux_plein: 65

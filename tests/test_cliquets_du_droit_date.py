@@ -50,7 +50,11 @@ LISTE = outils.RACINE / "tests" / "cliquets_du_droit_date" / "constantes.yaml"
 #: n° 91-408, art. 12), à son âge légal par génération depuis 2011, comme
 #: celle de la CCI de Roubaix
 #: (`docs/feuille_de_route/191/2026-12-03-compagnie-generale-eaux-integree.md`).
-VALEURS_DE_REPLI = 402
+#: Relevé à 404 le 3 décembre 2026 : la ligne des chirurgiens-dentistes se
+#: coupe au 1er janvier 2006, jour où la valeur de service par tranche
+#: (L. 645-5) se cite, et chaque moitié porte les deux âges que le chargeur
+#: exige à côté de l'âge par génération (contrôle Z3 des renvois).
+VALEURS_DE_REPLI = 404
 #: Les renvois, en séries, qui ne citent pas le texte qui les fait. Relevé de
 #: 230 à 232 le 2 décembre 2026 : la fiche de la CANSSM cite les trois textes
 #: que l'État cite, et laisse sans texte, comme lui, l'âge et la durée par
