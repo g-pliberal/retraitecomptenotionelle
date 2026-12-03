@@ -63,6 +63,8 @@ export const REGIMES_RADIES = new Set(["fonction_publique_etat", "cnracl", "pens
 export const SEDENTAIRE = "sedentaire";
 export const ACTIVE = "active";
 export const POLICE_PENITENTIAIRE = "police_penitentiaire";
+/** L'ingénieur du contrôle de la navigation aérienne (L. 556-10 CGFP). */
+export const ICNA = "icna";
 export const NON_OFFICIER = "non_officier";
 export const OFFICIER = "officier";
 /** Les statuts de la police nationale et de la surveillance pénitentiaire. */
@@ -141,6 +143,9 @@ export function emploiDe(moteur, affiliation, annee, entree = null) {
   }
   if (STATUTS_DE_POLICE.has(affiliation)) {
     return [FICHE_DE_LA_LIMITE, POLICE_PENITENTIAIRE];
+  }
+  if (active === ICNA) {
+    return [FICHE_DE_LA_LIMITE, ICNA];
   }
   return [FICHE_DE_LA_LIMITE, active ? ACTIVE : SEDENTAIRE];
 }
@@ -536,7 +541,11 @@ export function radiation(moteur, carriere) {
     }
   }
   let candidats = [];
-  if (!militaire(classe)) {
+  // Une limite « sans possibilité de report » (L. 556-10 CGFP, l'ingénieur du
+  // contrôle de la navigation aérienne) : ni recul ni prolongation.
+  const deSaLimite = fiche(moteur, nom).versions.find((v) => v.id === version);
+  const sansReport = (deSaLimite?.parametres.sans_report ?? []).includes(classe);
+  if (!militaire(classe) && !sansReport) {
     let civiles;
     let regime;
     if (nom === FICHE_DES_CONTRACTUELS) {

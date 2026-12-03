@@ -240,6 +240,13 @@ export class DureesProratisation extends TableParGeneration {
 }
 
 /** La fiche de l'âge légal, et la date qui choisit sa version. */
+/**
+ * Les classements de l'emploi : la catégorie active, la super-active, et
+ * l'ingénieur du contrôle de la navigation aérienne, qui a les âges de la
+ * seconde et la durée de services de la première (loi n° 89-1007, article 4).
+ */
+export const CLASSEMENTS_ACTIFS = Object.freeze(["active", "super_active", "icna"]);
+
 export const FICHE_DE_L_AGE_LEGAL = "age_legal_par_generation";
 const DATE_D_EFFET = "liquidation.date_effet";
 
@@ -3543,7 +3550,9 @@ export class Affiliations {
   }
 
   /**
-   * Classement de l'emploi : "active", "super_active" ou null.
+   * Classement de l'emploi : "active", "super_active", "icna" ou null. Le
+   * troisième est celui de l'ingénieur du contrôle de la navigation aérienne,
+   * qui a l'âge de la super-active, mais la durée de services de l'active.
    *
    * Le classement tient à l'EMPLOI, pas à la personne ni au régime : un
    * aide-soignant et un rédacteur territorial cotisent à la même CNRACL, et
@@ -3555,10 +3564,10 @@ export class Affiliations {
     if (classement === null) {
       return null;
     }
-    if (classement !== "active" && classement !== "super_active") {
+    if (!CLASSEMENTS_ACTIFS.includes(classement)) {
       throw new Error(
         `${affiliation} : classement inconnu ${classement} `
-        + "(attendu 'active' ou 'super_active')",
+        + "(attendu 'active', 'super_active' ou 'icna')",
       );
     }
     return classement;

@@ -110,7 +110,7 @@ GENERATIONS_BALAYEES = (1925, 1935, 1945, 1955, 1965)
 
 STATUTS = (
     "salarie_prive_non_cadre", "salarie_prive_cadre", "fonctionnaire_etat",
-    "fonctionnaire_etat_actif", "fonctionnaire_etat_super_actif", "policier",
+    "fonctionnaire_etat_actif", "fonctionnaire_etat_super_actif", "policier", "icna",
     "fonctionnaire_territorial_hospitalier",
     "fonctionnaire_territorial_hospitalier_actif", "fonctionnaire_hospitalier_actif",
     "aide_soignant",

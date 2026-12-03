@@ -178,7 +178,12 @@ export const GROUPES_COMPLEMENTAIRES_2027 = new Set(["rci", "ircantec", "rco_agr
   "liberales"]);
 export const ALIGNES = new Set(["regime_general"]);
 /** La limite d'âge de l'emploi quitté, avant 2004, selon son classement. */
-export const LIMITES_D_AGE_1970 = { aucune: 65.0, active: 60.0, super_active: 55.0 };
+export const LIMITES_D_AGE_1970 = {
+  aucune: 65.0, active: 60.0, super_active: 55.0,
+  // L'ingénieur du contrôle de la navigation aérienne, corps de 1990 :
+  // cinquante-sept ans depuis 1995 (loi n° 89-1007, article 3).
+  icna: 57.0,
+};
 export const GROUPES_DE_BASE = new Set(["salaries", "independants", "liberaux", "avocats",
   "exploitants", "fonction_publique"]);
 

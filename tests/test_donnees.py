@@ -3277,6 +3277,7 @@ def test_les_statuts_classes_et_militaires_sont_ceux_qu_on_attend():
         "fonctionnaire_etat_actif": "active",
         "fonctionnaire_etat_super_actif": "super_active",
         "policier": "super_active",
+        "icna": "icna",
         "fonctionnaire_territorial_hospitalier_actif": "active",
         "fonctionnaire_hospitalier_actif": "active",
         "aide_soignant": "active",
@@ -3309,6 +3310,11 @@ def test_les_statuts_classes_et_militaires_sont_ceux_qu_on_attend():
         for annee in (1950, 1980, 2004, 2005, 2026):
             assert (affiliations.regimes(classe, annee)
                     == affiliations.regimes(commun, annee)), (classe, annee)
+    # Le corps des ICNA naît le 2 janvier 1990 : rien avant, l'État ensuite.
+    assert not affiliations.regimes("icna", 1980)
+    for annee in (1990, 2004, 2005, 2026):
+        assert (affiliations.regimes("icna", annee)
+                == affiliations.regimes("fonctionnaire_etat", annee)), annee
 
 
 def test_les_statuts_classes_atteignent_un_regime_qui_sert_la_categorie_active(

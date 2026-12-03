@@ -63,6 +63,7 @@ export const TRIMESTRES_DECOTE_MILITAIRE = 10;
 const SURCOTE_EMPLOIS_CLASSES = {
   active: [1966 + 8 / 12, 5.0],
   super_active: [1971 + 8 / 12, 10.0],
+  icna: [1971 + 8 / 12, 10.0],
 };
 
 /** Âge de la surcote d'avant la réforme de 2023, laissé aux classés plus âgés. */
@@ -639,12 +640,50 @@ export function derogationActive(moteur, periode, carriere) {
   if (!coordonner.regimesRoutes(moteur, statuts).has(periode.regime)) {
     return null;
   }
-  const servies = carriere.dureeDeService(statuts, borneCarriere(carriere));
+  const borne = borneCarriere(carriere);
+  let comptes = statuts;
+  if (classement === CLASSEMENT_ICNA) {
+    if (!icnaALaRadiation(moteur, periode, carriere, statuts, borne)) {
+      return null;
+    }
+    comptes = Object.keys(classements);
+  }
+  const servies = carriere.dureeDeService(comptes, borne);
   if (servies + 1e-9 < compter.servicesActifsRequis(
-    moteur, carriere, classement, statuts, derogation.servicesRequis)) {
+    moteur, carriere, classement, comptes, derogation.servicesRequis)) {
     return null;
   }
   return derogation;
+}
+
+/**
+ * Le classement de l'ingénieur du contrôle de la navigation aérienne, dont
+ * l'âge minoré demande « quinze années de services actifs » (loi n° 89-1007,
+ * article 4), de tout emploi classé, et non les seules années du corps.
+ */
+const CLASSEMENT_ICNA = "icna";
+
+/** La fiche de l'âge minoré de l'ICNA, lue à la date d'effet de la pension. */
+export const FICHE_DE_L_AGE_MINORE_ICNA = "age_minore_icna";
+
+/**
+ * Jusqu'au 31 août 2023, l'âge minoré ne va qu'aux ICNA qui l'ont atteint « à
+ * la date de radiation des cadres » (loi n° 89-1007, article 4) : la dernière
+ * année des services du régime est servie dans le corps. Depuis le 1er
+ * septembre, L. 24, I, 1° l'ouvre aussi à « l'ancien ingénieur ». La version
+ * de la fiche le dit (`en_fonction`).
+ */
+function icnaALaRadiation(moteur, periode, carriere, statuts, borne) {
+  const version = moteur.fichesDatees.version(
+    FICHE_DE_L_AGE_MINORE_ICNA, dateDEffet(carriere) ?? SANS_DATE_D_EFFET);
+  if (version === null || !version.parametres.en_fonction) {
+    return true;
+  }
+  const duRegime = moteur.affiliations.codes.filter(
+    (code) => coordonner.regimesRoutes(moteur, [code]).has(periode.regime));
+  const publiques = carriere.bornesDeService(duRegime, borne);
+  const dansLeCorps = carriere.bornesDeService(statuts, borne);
+  return publiques !== null && dansLeCorps !== null && dansLeCorps[1] >= publiques[1];
 }
 
 /**

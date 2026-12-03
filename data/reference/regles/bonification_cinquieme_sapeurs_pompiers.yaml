@@ -72,7 +72,7 @@ versions:
       regime: cnracl
       classement: active
       services_comptes: [fonctionnaire_etat, fonctionnaire_etat_actif,
-                         fonctionnaire_etat_super_actif, policier, fonctionnaire_territorial_hospitalier,
+                         fonctionnaire_etat_super_actif, policier, icna, fonctionnaire_territorial_hospitalier,
                          fonctionnaire_territorial_hospitalier_actif,
                          fonctionnaire_hospitalier_actif, aide_soignant,
                          fonctionnaire_territorial_hospitalier_super_actif,
@@ -112,7 +112,7 @@ versions:
       regime: cnracl
       classement: active
       services_comptes: [fonctionnaire_etat, fonctionnaire_etat_actif,
-                         fonctionnaire_etat_super_actif, policier, fonctionnaire_territorial_hospitalier,
+                         fonctionnaire_etat_super_actif, policier, icna, fonctionnaire_territorial_hospitalier,
                          fonctionnaire_territorial_hospitalier_actif,
                          fonctionnaire_hospitalier_actif, aide_soignant,
                          fonctionnaire_territorial_hospitalier_super_actif,
@@ -150,7 +150,7 @@ versions:
       regime: cnracl
       classement: active
       services_comptes: [fonctionnaire_etat, fonctionnaire_etat_actif,
-                         fonctionnaire_etat_super_actif, policier, fonctionnaire_territorial_hospitalier,
+                         fonctionnaire_etat_super_actif, policier, icna, fonctionnaire_territorial_hospitalier,
                          fonctionnaire_territorial_hospitalier_actif,
                          fonctionnaire_hospitalier_actif, aide_soignant,
                          fonctionnaire_territorial_hospitalier_super_actif,
@@ -193,7 +193,7 @@ versions:
       regime: cnracl
       classement: active
       services_comptes: [fonctionnaire_etat, fonctionnaire_etat_actif,
-                         fonctionnaire_etat_super_actif, policier, fonctionnaire_territorial_hospitalier,
+                         fonctionnaire_etat_super_actif, policier, icna, fonctionnaire_territorial_hospitalier,
                          fonctionnaire_territorial_hospitalier_actif,
                          fonctionnaire_hospitalier_actif, aide_soignant,
                          fonctionnaire_territorial_hospitalier_super_actif,

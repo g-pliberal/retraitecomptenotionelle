@@ -106,11 +106,30 @@
 # corps, celui de la police nationale au premier chef. D'où sa fiabilité
 # `moyenne`, quand le reste de la table est lu dans les textes eux-mêmes.
 #
-# CE QUE LA TABLE NE PORTE PAS. Les dix-sept années des ingénieurs du contrôle
-# de la navigation aérienne et les trente-deux années des égoutiers et des
-# identificateurs de l'institut médico-légal : le modèle ne connaît pas le corps
-# d'appartenance, et retient la durée de la population la plus nombreuse —
-# police et surveillance pénitentiaire. Voir `docs/limites.md`.
+# L'INGÉNIEUR DU CONTRÔLE DE LA NAVIGATION AÉRIENNE a son classement, `icna`,
+# depuis le 3 décembre 2026 (statut `icna`). Son âge est l'âge minoré de la
+# super-active ; sa durée de services, quinze ans, celle de la loi n° 89-1007
+# (article 4), relevée comme la catégorie active (`duree_services_actifs.csv`) ;
+# son âge d'annulation, sa limite d'âge, cinquante-sept ans (article 3,
+# rédaction de la loi n° 95-116), portée à cinquante-neuf dès la génération
+# 1963 par l'article 31 de la loi n° 2010-1330 : le tableau « limite d'âge
+# antérieurement fixée à 57 ans » du décret n° 2011-754, article 4
+# (LEGIARTI000024272415), au pas de cinq mois du décret n° 2011-2103 (fiche
+# `limite_age_fonction_publique`) ; puis cinquante-neuf ans, « par
+# dérogation », pour les pensions prenant effet depuis le 1er septembre 2023
+# (L. 14 bis, 6°). Deux lectures y sont déclarées, d'où la fiabilité `moyenne`
+# des lignes nées depuis septembre 1971 : le 6° n'est que dans la rédaction de
+# L. 14 bis du 31 décembre 2023 (LEGIARTI000048834931), et la pension de
+# septembre à décembre 2023 relevait du 3°, cinquante-sept ans, sans que l'on
+# sache si le 6° rétroagit ; la durée requise est celle de la super-active
+# (XXIV, B, 2°), dont l'ICNA a l'âge minoré, quand son départ est d'un alinéa
+# propre de L. 24 : lu comme le droit commun (XXIV, C), elle donnerait un
+# trimestre de plus aux nés d'avril à décembre 1974 et 1975.
+#
+# CE QUE LA TABLE NE PORTE PAS. Les trente-deux années des égoutiers et des
+# identificateurs de l'institut médico-légal : le modèle ne connaît pas leur
+# corps, et retient la durée de la population la plus nombreuse — police et
+# surveillance pénitentiaire. Voir `docs/limites.md`.
 classement,generation,age_ouverture,age_annulation,services_requis_annees,duree_requise_trimestres,fiabilite
 active,1900,55.00,60.00,15,,haute
 active,1956.5,55.33,60.33,15,,haute
@@ -142,3 +161,21 @@ super_active,1976,53.25,57.00,25,172,haute
 super_active,1977,53.50,57.00,25,172,haute
 super_active,1978,53.75,57.00,25,172,haute
 super_active,1979,54.00,57.00,25,172,haute
+icna,1900,50.00,57.00,15,,moyenne
+icna,1959.5,50.00,57.33,15,,haute
+icna,1960,50.00,57.75,15,,haute
+icna,1961,50.00,58.17,15,,haute
+icna,1961.5,50.33,58.17,15,,haute
+icna,1962,50.75,58.58,15,,haute
+icna,1963,51.17,59.00,15,,haute
+icna,1964,51.58,59.00,15,,haute
+icna,1965,52.00,59.00,15,,haute
+icna,1971.667,52.25,59.00,15,169,moyenne
+icna,1972,52.50,59.00,15,169,moyenne
+icna,1973,52.75,59.00,15,170,moyenne
+icna,1974,52.75,59.00,15,170,moyenne
+icna,1975.25,53.00,59.00,15,171,moyenne
+icna,1976,53.25,59.00,15,172,moyenne
+icna,1977,53.50,59.00,15,172,moyenne
+icna,1978,53.75,59.00,15,172,moyenne
+icna,1979,54.00,59.00,15,172,moyenne

@@ -1,0 +1,169 @@
+schema_version: 1
+id: bonification_cinquieme_icna
+intitule: >-
+  Bonification du cinquième des ingénieurs du contrôle de la navigation aérienne : un
+  cinquième des services effectifs accomplis en cette qualité, cinq années au plus, aux
+  services liquidés dans la limite du pourcentage de 75 % et à la durée d'assurance de la
+  décote, sans condition de durée de services ; à l'ingénieur en fonction jusqu'en août
+  2023, aux anciens ingénieurs aussi depuis.
+domaine: duree
+regimes:
+- fonction_publique_etat
+etape: compter_les_durees
+face: droit
+etat: approchee
+lit:
+- les années servies dans le statut icna, jusqu'à la liquidation
+- la dernière année des services du code des pensions, servie ou non comme ICNA, jusqu'en
+  août 2023
+- liquidation.date_effet
+ecrit:
+- les trimestres de bonification, aux services liquidés de la fonction publique de
+  l'État et à sa durée d'assurance pour la décote (Durees.emplois)
+dates_qui_decident:
+- liquidation.date_effet
+# Les paramètres que le moteur lit (`trimestresDesEmplois`, moteur/js/droit/compter.js)
+# sont ceux des bonifications des emplois classés. La condition est celle du militaire,
+# `duree_dans_l_emploi`, sans durée : l'article 5 n'en pose aucune ; `en_fonction`, tant
+# que la loi ne vise que « les ingénieurs », exige que la dernière année des services du
+# code des pensions soit servie comme ICNA.
+versions:
+- id: avant_le_corps
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006450769, article: "loi n° 89-1007, article 5", en_vigueur: 1990-01-02, lu_le: 2026-12-03}
+  nee_de: LEGIARTI000006450769
+  bornes:
+    liquidation.date_effet: [null, 1990-01-02]
+  contenu:
+    droit: >-
+      aucune bonification : le corps naît de la loi n° 89-1007 du 31 décembre 1989, en
+      vigueur le 2 janvier 1990 ; celle des officiers contrôleurs d'avant (loi n° 64-650)
+      n'est pas lue
+    parametres:
+      existe: false
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    les instructions de la DGAC de 2011, 2014 et 2017 au Bulletin officiel, et la page
+    « Les bonifications » du service des retraites de l'État, le 24 novembre 2026 : aucune
+    pension d'ICNA chiffrée
+- id: loi_de_1989
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006450769, article: "loi n° 89-1007, article 5", en_vigueur: 1990-01-02, lu_le: 2026-12-03}
+  nee_de: LEGIARTI000006450769
+  bornes:
+    liquidation.date_effet: [1990-01-02, 2023-09-01]
+  contenu:
+    droit: >-
+      « Les ingénieurs du contrôle de la navigation aérienne bénéficient, dans la limite
+      de cinq années, d'une bonification pour la liquidation de leur pension égale au
+      cinquième des services effectifs qu'ils ont accomplis en cette qualité »
+    conditions: >-
+      aucune durée de services ; l'ingénieur, c'est-à-dire l'agent qui l'est à sa
+      radiation des cadres
+    parametres:
+      existe: true
+      nature: bonification
+      statuts: [icna]
+      regime: fonction_publique_etat
+      services_comptes: [fonctionnaire_etat, fonctionnaire_etat_actif,
+                         fonctionnaire_etat_super_actif, policier, icna, militaire,
+                         militaire_officier]
+      fraction: 0.2
+      plafond_trimestres: 20
+      condition: duree_dans_l_emploi
+      annees_dans_l_emploi: 0
+      en_fonction: true
+      age_de_reduction: null
+      age_de_suppression: null
+      au_dela_du_maximum: false
+      cumul_maximum_trimestres: null
+      fiabilite: haute
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    les instructions de la DGAC de 2011, 2014 et 2017 au Bulletin officiel, et la page
+    « Les bonifications » du service des retraites de l'État, le 24 novembre 2026 : aucune
+    pension d'ICNA chiffrée
+- id: loi_du_14_avril_2023
+  statut: lue
+  textes:
+  - {id: LEGIARTI000047453015, article: "loi n° 89-1007, article 5", en_vigueur: 2023-09-01, lu_le: 2026-12-03}
+  nee_de: LEGIARTI000047453015
+  bornes:
+    liquidation.date_effet: [2023-09-01, null]
+  contenu:
+    droit: >-
+      la même bonification, aux « ingénieurs et anciens ingénieurs du contrôle de la
+      navigation aérienne », pour les pensions prenant effet à compter du 1er septembre
+      2023 (loi n° 2023-270, article 10, XXX, B) ; cumulée avec les bonifications des
+      autres emplois classés et des militaires « dans la limite de vingt trimestres »
+      (L. 12)
+    parametres:
+      existe: true
+      nature: bonification
+      statuts: [icna]
+      regime: fonction_publique_etat
+      services_comptes: [fonctionnaire_etat, fonctionnaire_etat_actif,
+                         fonctionnaire_etat_super_actif, policier, icna, militaire,
+                         militaire_officier]
+      fraction: 0.2
+      plafond_trimestres: 20
+      condition: duree_dans_l_emploi
+      annees_dans_l_emploi: 0
+      en_fonction: false
+      age_de_reduction: null
+      age_de_suppression: null
+      au_dela_du_maximum: false
+      cumul_maximum_trimestres: 20
+      fiabilite: haute
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    les instructions de la DGAC de 2011, 2014 et 2017 au Bulletin officiel, et la page
+    « Les bonifications » du service des retraites de l'État, le 24 novembre 2026 : aucune
+    pension d'ICNA chiffrée
+approximations:
+- version: [loi_de_1989, loi_du_14_avril_2023]
+  ecart: >-
+    Les services de technicien de la navigation aérienne et d'officier contrôleur
+    accomplis avant 1990, que l'article 5 assimile, et ceux des techniciens supérieurs
+    nommés ICNA de 2025 à 2034 (loi n° 2025-127, article 196), ne se saisissent pas :
+    seules les années du statut icna comptent.
+  effet: non mesuré ; ne joue que pour les carrières commencées avant 1990
+sources:
+  lu_le: 2026-12-03
+  prochaine_relecture: 2027-06-30
+  lectures:
+  - type: legifrance
+    reference: >-
+      loi n° 89-1007 du 31 décembre 1989, article 5, ses deux rédactions dans l'index
+      LEGI du dépôt, à jour au 30 novembre 2026 (LEGIARTI000006450769,
+      LEGIARTI000047453015)
+    date: 2026-12-03
+  - type: autre
+    reference: >-
+      dossier du projet architecture/atc-icna/, versions-proposees.yaml, section
+      corps_icna_a_la_saisie, et cas_chiffres.py, cas 5 (24 novembre 2026)
+    date: 2026-11-24
+code:
+  javascript: >-
+    moteur/js/regimes.js : FichesDatees ; moteur/js/droit/compter.js :
+    trimestresDesEmplois, trimestresDUnEmploi, conditionDUnEmploi ;
+    moteur/js/droit/liquider.js : liquiderChaqueRegime
+  parametres: >-
+    contenu.parametres de chaque version : existe, nature, statuts, regime,
+    services_comptes, fraction, plafond_trimestres, condition, annees_dans_l_emploi,
+    en_fonction, age_de_reduction, age_de_suppression, au_dela_du_maximum,
+    cumul_maximum_trimestres, fiabilite
+  tests: [tests/test_icna.py]
+  moteur: >-
+    Le paquet du site porte ses versions.
+historique:
+- >-
+  2026-12-03 — née avec le statut icna (action 191) : l'ICNA ne se saisissait que sous
+  le statut super-actif de la police, dont la bonification exige vingt-sept ans de
+  services.
+effet: >-
+  L'ICNA : un cinquième de ses années de services dans le corps, vingt trimestres au plus,
+  sans condition de durée ; dix-huit trimestres au cas 5 du dossier du projet, ICNA
+  vingt-deux ans.

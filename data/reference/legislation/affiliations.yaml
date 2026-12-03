@@ -549,6 +549,27 @@ affiliations:
       indemnite_sujetions_speciales_police). La part de primes reste
       l'assiette du RAFP : l'indemnité, soumise à retenue, n'en est pas.
 
+  icna:
+    libelle: Contrôleur aérien, ingénieur du contrôle de la navigation aérienne (ICNA)
+    famille: public
+    categorie_active: icna
+    periodes:
+      - {debut: 1990, fin: 2004, regimes: [fonction_publique_etat]}
+      - {debut: 2005, fin: null, regimes: [fonction_publique_etat, rafp]}
+    note: >-
+      Le corps de la loi n° 89-1007 du 31 décembre 1989, en vigueur le
+      2 janvier 1990. Son classement, `icna`, lui donne l'âge minoré de la
+      super-active (L. 24, I, 1°), mais après quinze ans de services actifs,
+      relevés à dix-sept selon l'année où ils sont atteints, comme la
+      catégorie active (loi n° 89-1007, article 4 ; loi n° 2010-1330, article
+      35) ; sa limite d'âge, cinquante-sept ans puis cinquante-neuf, « sans
+      possibilité de report » (L. 556-10 CGFP) ; l'âge d'annulation de la
+      décote, la limite d'âge du grade, puis cinquante-neuf ans (L. 14 bis,
+      6°) ; et la bonification du cinquième, sans condition de durée (article
+      5 ; fiche bonification_cinquieme_icna). Ni les officiers contrôleurs
+      d'avant 1990 ni l'allocation temporaire complémentaire du fonds
+      `atc_icna` ne sont servis.
+
   fonctionnaire_territorial_hospitalier_actif:
     libelle: Fonctionnaire territorial ou hospitalier, emploi de catégorie active
     famille: public

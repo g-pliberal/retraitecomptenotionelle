@@ -24,7 +24,10 @@
 #
 # Les ANNÉES À DÉCIMALES coupent en cours d'année : `2011.5` est le 1er juillet
 # 2011. La première ligne de chaque classement est la durée de base, celle que
-# `categorie_active.csv` porte (`services_requis_annees`).
+# `categorie_active.csv` porte (`services_requis_annees`). L'ingénieur du
+# contrôle de la navigation aérienne (`icna`) suit la marche de l'active : ses
+# quinze ans de services actifs (loi n° 89-1007, article 4) sont « les quinze
+# ans » que l'article 35 relève.
 classement,annee_atteinte,annees_requises,fiabilite
 active,1900,15.00,haute
 active,2011.5,15.33,haute
@@ -38,3 +41,9 @@ super_active,2012,25.75,haute
 super_active,2013,26.17,haute
 super_active,2014,26.58,haute
 super_active,2015,27.00,haute
+icna,1900,15.00,haute
+icna,2011.5,15.33,haute
+icna,2012,15.75,haute
+icna,2013,16.17,haute
+icna,2014,16.58,haute
+icna,2015,17.00,haute

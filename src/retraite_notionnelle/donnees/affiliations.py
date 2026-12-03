@@ -39,6 +39,11 @@ def rang_borne(borne: int | str) -> int:
 #: code du YAML -> libellé du groupe. Sept groupes de deux à seize statuts se
 #: parcourent ; soixante-deux à la file ne se parcouraient pas. L'ordre va du
 #: plus commun au plus rare, et « hors emploi » ferme la marche.
+#: Les classements de l'emploi ; ``icna``, l'ingénieur du contrôle de la
+#: navigation aérienne, a les âges de la super-active et la durée de services
+#: de l'active. Voir ``CLASSEMENTS_ACTIFS`` de ``moteur/js/regimes.js``.
+CLASSEMENTS_ACTIFS: tuple[str, ...] = ("active", "super_active", "icna")
+
 FAMILLES_STATUT: dict[str, str] = {
     "prive": "Salariés du privé",
     "public": "Fonction publique et militaires",
@@ -250,7 +255,7 @@ class Affiliations:
         return None if depuis is None else int(depuis)
 
     def categorie_active(self, affiliation: str) -> str | None:
-        """Classement de l'emploi : ``active``, ``super_active`` ou rien.
+        """Classement de l'emploi : ``active``, ``super_active``, ``icna`` ou rien.
 
         Le classement tient à l'EMPLOI, pas à la personne ni au régime : un
         aide-soignant et un rédacteur territorial cotisent à la même CNRACL, et
@@ -261,10 +266,10 @@ class Affiliations:
         classement = self._profils.get(affiliation, {}).get("categorie_active")
         if classement is None:
             return None
-        if classement not in ("active", "super_active"):
+        if classement not in CLASSEMENTS_ACTIFS:
             raise ValueError(
                 f"{affiliation} : classement inconnu {classement!r} "
-                "(attendu 'active' ou 'super_active')"
+                "(attendu 'active', 'super_active' ou 'icna')"
             )
         return classement
 

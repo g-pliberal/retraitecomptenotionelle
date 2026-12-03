@@ -2151,3 +2151,10 @@ test("l'étudiant, l'apprenti et l'enfant infirme restent à charge jusqu'à vin
       prolongee.majoration_forfaitaire_enfants_etapes);
   }
 });
+
+test("la limite d'âge de l'ICNA quitté avant 2004 est de cinquante-sept ans", () => {
+  // Loi n° 89-1007, article 3, rédaction du 5 février 1995 : « cinquante-sept
+  // ans, sans possibilité de report » ; le cumul d'avant 2004 la lit sur
+  // l'emploi quitté (fiche cumul_emploi_retraite_fonction_publique).
+  assert.equal(leCumul.LIMITES_D_AGE_1970.icna, 57.0);
+});

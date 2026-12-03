@@ -809,6 +809,7 @@ class FichesDatees:
     NOMS = ("salaire_annuel_moyen", "sam_indemnites_de_maternite", "sam_annees_d_avant_1947",
             "revenu_annuel_moyen_independants",
             "bonification_cinquieme_police_penitentiaire",
+            "bonification_cinquieme_icna", "age_minore_icna",
             "bonification_cinquieme_sapeurs_pompiers",
             "bonification_cinquieme_militaires",
             "majoration_duree_hospitaliers_actifs",

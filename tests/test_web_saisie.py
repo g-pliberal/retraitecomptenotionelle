@@ -1875,7 +1875,7 @@ def test_les_statuts_payes_a_l_indice_sont_ceux_de_l_etat_et_de_la_cnracl():
     attendus = {code for code in affiliations.codes
                 if {"fonction_publique_etat", "cnracl"}
                 & set(affiliations.regimes(code, parametres.annee_courante))}
-    assert len(attendus) == 12
+    assert len(attendus) == 13  # avec le contrôleur aérien (ICNA), le 3 décembre 2026
     assert set(SAISIE.STATUTS_A_L_INDICE) == attendus
 
 

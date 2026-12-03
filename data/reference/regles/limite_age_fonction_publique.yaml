@@ -115,7 +115,8 @@ versions:
     age_atteint: [1985-01-01, 2011-07-01]
   contenu:
     parametres:
-      limites: {sedentaire: 67, active: 60, police_penitentiaire: 55}
+      limites: {sedentaire: 67, active: 60, police_penitentiaire: 55, icna: 57}
+      sans_report: [icna]
       paliers:
       - {depuis: "1985-07-01", sedentaire: 66}
       - {depuis: "1986-01-01", sedentaire: 65}
@@ -137,6 +138,12 @@ versions:
       atteint la limite d'âge qui lui est applicable » ; « Si aucune limite d'âge n'est
       déterminée par le statut particulier, la limite d'âge à prendre en considération est
       celle fixée pour les agents de l'Etat » (décret n° 65-773, article 2)
+    icna: >-
+      l'ingénieur du contrôle de la navigation aérienne, corps créé le 2 janvier 1990 :
+      cinquante-cinq ans (loi n° 89-1007, article 3, LEGIARTI000006450766), puis, depuis le
+      5 février 1995, « cinquante-sept ans, sans possibilité de report »
+      (LEGIARTI000006450767) ; ni recul ni prolongation, que le paramètre `sans_report`
+      refuse à sa classe
     services_au_dela: >-
       « Les services accomplis postérieurement à la limite d'âge ne peuvent être pris en
       compte dans une pension, sauf dans les cas exceptionnels prévus par une loi » (L. 10,
@@ -160,7 +167,8 @@ versions:
     age_atteint: [2011-07-01, 2022-03-01]
   contenu:
     parametres:
-      limites_avant: {sedentaire: 65, active: 60, police_penitentiaire: 55}
+      limites_avant: {sedentaire: 65, active: 60, police_penitentiaire: 55, icna: 57}
+      sans_report: [icna]
       ecart_de_reference: 5
       marche:
       - {depuis: "2011-07-01", mois: 4}
@@ -205,7 +213,8 @@ versions:
     age_atteint: [2022-03-01, 2023-06-14]
   contenu:
     parametres:
-      limites_avant: {sedentaire: 65, active: 60, police_penitentiaire: 55}
+      limites_avant: {sedentaire: 65, active: 60, police_penitentiaire: 55, icna: 57}
+      sans_report: [icna]
       ecart_de_reference: 5
       marche:
       - {depuis: "2011-07-01", mois: 4}
@@ -251,7 +260,8 @@ versions:
     age_atteint: [2023-06-14, null]
   contenu:
     parametres:
-      limites_avant: {sedentaire: 65, active: 60, police_penitentiaire: 55}
+      limites_avant: {sedentaire: 65, active: 60, police_penitentiaire: 55, icna: 57}
+      sans_report: [icna]
       ecart_de_reference: 5
       marche:
       - {depuis: "2011-07-01", mois: 4}
@@ -291,6 +301,19 @@ approximations:
 - ecart: >-
     le corps n'est pas saisi : le policier prend la limite du corps d'encadrement et
     d'application
+  effet: non mesuré
+- version: [loi_de_1984, loi_de_2010, code_general_2022, reforme_2023]
+  ecart: >-
+    « sans possibilité de report » (loi n° 89-1007, article 3, puis L. 556-10 CGFP) est lu
+    comme refusant à l'ingénieur du contrôle de la navigation aérienne tout recul et toute
+    prolongation de sa limite d'âge, le recul pour enfants compris ; aucune instruction de
+    la DGAC ni décision publiée ne le dit
+  effet: non mesuré ; ne joue que pour l'ICNA dont le départ saisi passe sa limite
+- version: [loi_de_1984]
+  ecart: >-
+    l'ingénieur du contrôle de la navigation aérienne prend cinquante-sept ans dès 1990,
+    quand la loi n° 89-1007 lui donnait cinquante-cinq ans jusqu'au 4 février 1995 : seuls
+    les ICNA nés avant 1940 sont touchés
   effet: non mesuré
 - ecart: >-
     le corps n'est pas saisi : l'actif hors de la police prend soixante-deux ans, soixante
@@ -376,7 +399,7 @@ code:
     ScenarioActuel.calculer ; moteur/js/echeancier.js : Echeancier.parcourir
   parametres: >-
     contenu.parametres de chaque version : limites, paliers, limites_avant,
-    ecart_de_reference, marche
+    ecart_de_reference, marche, sans_report
   tests: [tests/test_limite_age.py, tests/js/moteur.test.js, tests/temoins/simulations.json]
 historique:
 - >-

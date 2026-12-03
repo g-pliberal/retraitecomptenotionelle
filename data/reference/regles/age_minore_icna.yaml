@@ -1,0 +1,115 @@
+schema_version: 1
+id: age_minore_icna
+intitule: >-
+  L'âge minoré de l'ingénieur du contrôle de la navigation aérienne : à l'ingénieur qui
+  l'a atteint à sa radiation des cadres, après quinze, puis dix-sept années de services
+  actifs ; depuis septembre 2023, à l'ancien ingénieur aussi.
+domaine: age
+regimes:
+- fonction_publique_etat
+etape: ouvrir_le_droit
+face: droit
+etat: approchee
+lit:
+- les années servies dans les emplois classés, et la dernière année des services du code
+  des pensions, servie ou non comme ICNA
+- liquidation.date_effet
+ecrit:
+- l'âge minoré de la génération (legislation/categorie_active.csv, classement icna),
+  ouvert ou non
+dates_qui_decident:
+- liquidation.date_effet
+# `en_fonction` : la dernière année des services du régime doit être servie dans le
+# statut icna. L'âge, la durée de services et l'âge d'annulation de la décote sont au
+# classement `icna` de `categorie_active.csv` et de `duree_services_actifs.csv`.
+versions:
+- id: loi_de_1989
+  statut: lue
+  textes:
+  - id: LEGIARTI000023033655
+    article: loi n° 89-1007, article 4
+    en_vigueur: 2011-07-01
+    lu_le: 2026-12-03
+    citation: >-
+      « la jouissance de la pension civile est immédiate pour les ingénieurs du contrôle
+      de la navigation aérienne qui ont atteint, à la date de radiation des cadres, l'âge
+      de cinquante-deux ans et qui ont accompli dix-sept ans, au moins, de services
+      effectifs dans des emplois classés dans la catégorie active »
+  - id: LEGIARTI000006450768
+    article: loi n° 89-1007, article 4
+    en_vigueur: 1990-01-02
+    lu_le: 2026-11-24
+    citation: >-
+      cinquante ans, et quinze années de services actifs « ou de la catégorie B » (dossier
+      du projet architecture/atc-icna/, section corps_icna_a_la_saisie)
+  nee_de: LEGIARTI000006450768
+  bornes:
+    liquidation.date_effet: [null, 2023-09-01]
+  contenu:
+    droit: >-
+      le corps naît le 2 janvier 1990, et rien ne se lit avant ; l'âge minoré à
+      l'ingénieur en fonction à sa radiation, qui justifie des services
+      effectifs dans des emplois classés en catégorie active : quinze ans, puis dix-sept
+      (loi n° 2010-1330, article 35)
+    parametres:
+      en_fonction: true
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    les instructions de la DGAC de 2011, 2014 et 2017 au Bulletin officiel, le 24 novembre
+    2026 : aucune pension d'ICNA chiffrée
+- id: loi_du_14_avril_2023
+  statut: lue
+  textes:
+  - id: LEGIARTI000047452804
+    article: L. 24 CPCMR
+    en_vigueur: 2023-09-01
+    lu_le: 2026-11-24
+    citation: >-
+      « dix-sept années de service dans les services actifs », pour l'ingénieur ou
+      l'ancien ingénieur du contrôle de la navigation aérienne
+  nee_de: LEGIARTI000047452804
+  bornes:
+    liquidation.date_effet: [2023-09-01, null]
+  contenu:
+    droit: >-
+      l'âge minoré à l'ingénieur et à l'ancien ingénieur qui ont dix-sept années de
+      services actifs (L. 24, I, 1°)
+    parametres:
+      en_fonction: false
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    les instructions de la DGAC de 2011, 2014 et 2017 au Bulletin officiel, le 24 novembre
+    2026 : aucune pension d'ICNA chiffrée
+approximations:
+- version: [loi_de_1989]
+  ecart: >-
+    avant le 1er juillet 2011, la loi n° 89-1007 disait cinquante ans et quinze années de
+    services actifs « ou de la catégorie B » (LEGIARTI000006450768) : le modèle lit les
+    mêmes âges et durées dans le classement, sans les services de la catégorie B d'avant
+    1990, que la saisie ne dit pas
+  effet: non mesuré ; ne joue que pour les carrières commencées avant 1990
+sources:
+  lu_le: 2026-12-03
+  prochaine_relecture: 2027-06-30
+  lectures:
+  - type: legifrance
+    reference: >-
+      loi n° 89-1007, article 4, ses rédactions dans l'index LEGI du dépôt, à jour au
+      30 novembre 2026 ; L. 24 CPCMR, rédaction du 1er septembre 2023
+    date: 2026-12-03
+code:
+  javascript: >-
+    moteur/js/regimes.js : FichesDatees ; moteur/js/droit/ouvrir.js : derogationActive,
+    icnaALaRadiation
+  parametres: >-
+    contenu.parametres de chaque version : en_fonction
+  tests: [tests/test_icna.py]
+  moteur: >-
+    Le paquet du site porte ses versions.
+historique:
+- >-
+  2026-12-03 — née avec le statut icna (action 191), sur la relecture de Fable 5.2 : le
+  moteur ouvrait l'âge minoré à l'ancien ICNA avant septembre 2023.
+effet: >-
+  L'ancien ICNA, sédentaire à sa radiation avant septembre 2023, n'a pas l'âge minoré ;
+  depuis, il l'a.

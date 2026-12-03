@@ -447,7 +447,7 @@ export const INDICES = [
  */
 export const STATUTS_A_L_INDICE = Object.freeze([
   "fonctionnaire_etat", "fonctionnaire_etat_actif", "fonctionnaire_etat_super_actif",
-  "policier", "militaire", "militaire_officier",
+  "policier", "icna", "militaire", "militaire_officier",
   "fonctionnaire_territorial_hospitalier", "fonctionnaire_territorial_hospitalier_actif",
   "fonctionnaire_territorial_hospitalier_super_actif", "fonctionnaire_hospitalier_actif",
   "aide_soignant", "sapeur_pompier_professionnel",

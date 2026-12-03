@@ -91,8 +91,8 @@ export const FICHE_DES_MILITAIRES = "bonification_cinquieme_militaires";
  * septembre 2023 bornent. Voir `FICHES_DES_EMPLOIS` du Python.
  */
 export const FICHES_DES_EMPLOIS = Object.freeze([
-  "bonification_cinquieme_police_penitentiaire", "bonification_cinquieme_sapeurs_pompiers",
-  FICHE_DES_MILITAIRES, "majoration_duree_hospitaliers_actifs",
+  "bonification_cinquieme_police_penitentiaire", "bonification_cinquieme_icna",
+  "bonification_cinquieme_sapeurs_pompiers", FICHE_DES_MILITAIRES, "majoration_duree_hospitaliers_actifs",
 ]);
 
 /**
