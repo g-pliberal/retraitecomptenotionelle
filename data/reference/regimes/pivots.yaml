@@ -31,6 +31,10 @@ pivots:
     hors_legi: >-
       Loi du 14 mars 1941, antérieure au dump ; l'AVTS ne subsiste que comme
       référence de montant (L. 732-24 du code rural).
+  msa_salaries:
+    - {texte: "Code rural", num: L742-3, parametres: [alignement]}
+    - {texte: "Code de la sécurité sociale", num: L351-1, parametres: [taux_plein, salaire_reference]}
+    - {texte: "Code de la sécurité sociale", num: R351-27, parametres: [decote_par_trimestre]}
   regime_general:
     - {texte: "Code de la sécurité sociale", num: L351-1, parametres: [taux_plein, salaire_reference]}
     - {texte: "Code de la sécurité sociale", num: L351-8, parametres: [age_taux_plein]}
@@ -40,10 +44,6 @@ pivots:
     - {texte: "Code de la sécurité sociale", num: R351-29, parametres: [salaire_reference]}
     - {texte: "Code de la sécurité sociale", num: R351-6, parametres: [duree_proratisation]}
     - {texte: "Code de la sécurité sociale", num: D351-1-4, parametres: [surcote_par_trimestre]}
-  msa_salaries:
-    - {texte: "Code rural", num: L742-3, parametres: [alignement]}
-    - {texte: "Code de la sécurité sociale", num: L351-1, parametres: [taux_plein, salaire_reference]}
-    - {texte: "Code de la sécurité sociale", num: R351-27, parametres: [decote_par_trimestre]}
 
   # --- Complémentaires du privé ------------------------------------------
   agirc:
@@ -52,86 +52,57 @@ pivots:
       JORF et hors KALI ; seuls L. 921-1 et L. 921-4 encadrent le régime. Le
       barème est lu dans OpenFisca-France (scripts/fetch/openfisca_cotisations.py),
       les avis d'extension du JORF ne le chiffrant qu'à partir de 2004.
-  unirs:
-    hors_legi: >-
-      Accord du 15 mai 1957 entre partenaires sociaux, hors JORF et hors
-      KALI ; la fédération Agirc-Arrco est la seule source de son barème.
-  arrco:
-    - {texte: "Code de la sécurité sociale", num: L921-4, parametres: [obligation]}
-  agirc_entreprises_nouvelles:
-    hors_legi: >-
-      Même convention de 1947 que l'Agirc, hors JORF et hors KALI ; le barème des
-      entreprises créées après 1981 est lu dans OpenFisca-France.
-  arrco_tranche_2_entreprises_nouvelles:
-    hors_legi: >-
-      Même accord de 1996 que la tranche 2 de l'Arrco, hors JORF ; le barème des
-      entreprises créées après 1997 est lu dans OpenFisca-France.
-  arrco_tranche_2:
-    hors_legi: >-
-      Accords du 8 décembre 1961 et du 25 avril 1996 entre partenaires
-      sociaux, hors JORF ; le taux de la tranche 2 est lu dans OpenFisca-France
-      (barème des entreprises adhérentes avant 1997).
   agirc_arrco:
     hors_legi: >-
       Accord national interprofessionnel du 17 novembre 2017, étendu par
       l'arrêté du 24 avril 2018 (JORFTEXT000036847920) qui n'en reprend pas
       le texte ; barème et coefficients lus chez la fédération.
+  agirc_entreprises_nouvelles:
+    hors_legi: >-
+      Même convention de 1947 que l'Agirc, hors JORF et hors KALI ; le barème des
+      entreprises créées après 1981 est lu dans OpenFisca-France.
+  arrco:
+    - {texte: "Code de la sécurité sociale", num: L921-4, parametres: [obligation]}
   arrco_cultes:
     # L. 921-1 porte l'affiliation depuis sa version du 20 décembre 2005 ;
     # R. 382-89 le forfait du SMIC, que l'Agirc-Arrco reprend comme assiette.
     # Le barème est celui de l'Arrco puis de l'Agirc-Arrco, hors LEGI.
     - {texte: "Code de la sécurité sociale", num: L921-1, parametres: [affiliation]}
     - {texte: "Code de la sécurité sociale", num: R382-89, parametres: [assiette_forfaitaire, assiette_repere_smic]}
+  arrco_tranche_2:
+    hors_legi: >-
+      Accords du 8 décembre 1961 et du 25 avril 1996 entre partenaires
+      sociaux, hors JORF ; le taux de la tranche 2 est lu dans OpenFisca-France
+      (barème des entreprises adhérentes avant 1997).
+  arrco_tranche_2_entreprises_nouvelles:
+    hors_legi: >-
+      Même accord de 1996 que la tranche 2 de l'Arrco, hors JORF ; le barème des
+      entreprises créées après 1997 est lu dans OpenFisca-France.
   carcom:
     # La complémentaire des ouvriers mineurs : son protocole de 1960 n'est pas
     # publié ; ses points sont ceux de l'Arrco puis de l'Agirc-Arrco, que
     # L. 921-4 rend obligatoires, comme ceux de l'Arrco.
     - {texte: "Code de la sécurité sociale", num: L921-4, parametres: [obligation]}
-  ipacte:
-    # L'article 7 porte l'assiette ET le taux (4,25 / 8,25 %) ; aucun article d'âge.
-    - {texte: "Décret n° 51-1445", num: "7", parametres: [assiette, taux_cotisation_retraite]}
   igrante:
     # L'article 2 porte l'assiette ET le taux (1,40 / 2,10 %) ; aucun article d'âge.
     - {texte: "Décret n° 59-1569", num: "2", parametres: [assiette, taux_cotisation_retraite]}
   igrante_tranche_2:
     # La tranche 2 (un à trois plafonds) se lit au même article 2 que l'IGRANTE.
     - {texte: "Décret n° 59-1569", num: "2", parametres: [assiette, taux_cotisation_retraite]}
+  ipacte:
+    # L'article 7 porte l'assiette ET le taux (4,25 / 8,25 %) ; aucun article d'âge.
+    - {texte: "Décret n° 51-1445", num: "7", parametres: [assiette, taux_cotisation_retraite]}
   ircantec:
     - {texte: "Arrêté du 30 décembre 1970", num: "16", parametres: [age_ouverture, age_taux_plein, decote_par_trimestre, surcote_points]}
     - {texte: "Décret n°70-1277", num: "5", parametres: [taux_cotisation_retraite]}
     - {texte: "Décret n°70-1277", num: "7", parametres: [taux_cotisation_retraite]}
     - {texte: "Décret n° 2008-996", num: "", parametres: [taux_cotisation_retraite, valeur_point]}
+  unirs:
+    hors_legi: >-
+      Accord du 15 mai 1957 entre partenaires sociaux, hors JORF et hors
+      KALI ; la fédération Agirc-Arrco est la seule source de son barème.
 
   # --- Fonction publique -------------------------------------------------
-  pensions_civiles_1853:
-    hors_legi: >-
-      Lois du 9 juin 1853 et du 14 avril 1924, antérieures au dump de la
-      DILA ; aucune version consolidée dans LEGI.
-  fonction_publique_etat:
-    - {texte: "Code des pensions civiles et militaires de retraite", num: L13, parametres: [duree_requise_trimestres, taux_plein]}
-    - {texte: "Code des pensions civiles et militaires de retraite", num: L14, parametres: [decote_par_trimestre, surcote_par_trimestre, bareme_decote]}
-    - {texte: "Code des pensions civiles et militaires de retraite", num: L24, parametres: [age_ouverture]}
-    - {texte: "Code des pensions civiles et militaires de retraite", num: L61, parametres: [taux_cotisation_retraite]}
-  cnracl:
-    - {texte: "Décret n°2003-1306", num: "25", parametres: [age_ouverture]}
-    - {texte: "Décret n°2003-1306", num: "15", parametres: [duree_requise_trimestres, taux_plein]}
-    - {texte: "Décret n°2003-1306", num: "20", parametres: [decote_par_trimestre, surcote_par_trimestre]}
-    - {texte: "Décret n°91-613", num: "5", parametres: [contribution_employeur]}
-  fspoeie:
-    - {texte: "Décret n°2004-1056", num: "9", parametres: [duree_requise_trimestres, taux_plein]}
-    - {texte: "Décret n°2004-1056", num: "20", parametres: [age_ouverture]}
-    - {texte: "Code des pensions civiles et militaires de retraite", num: L61, parametres: [taux_cotisation_retraite]}
-  cci_roubaix:
-    # Le décret n° 98-183 fixe la rente garantie et son entrée en jouissance ;
-    # la cotisation est celle de l'article 16-1 du décret n° 91-613.
-    - {texte: "Décret n°98-183", num: "5", parametres: [duree_requise_trimestres, taux_plein]}
-    - {texte: "Décret n°98-183", num: "7", parametres: [age_ouverture]}
-    - {texte: "Décret n°91-613", num: "16-1", parametres: [taux_cotisation_retraite]}
-  compagnie_generale_eaux:
-    # Le décret n° 91-408 fixe la rente et son entrée en jouissance ; la
-    # retenue est celle des arrêtés de 1984 à 1988, hors de l'index.
-    - {texte: "Décret n°91-408", num: "10", parametres: [duree_requise_trimestres, taux_plein]}
-    - {texte: "Décret n°91-408", num: "12", parametres: [age_ouverture]}
   canssm_personnel:
     # Le statut (titre II, article 40, annexé à l'arrêté du 13 novembre 2009)
     # renvoie au code des pensions, qui date la liquidation ; la retenue est
@@ -141,61 +112,40 @@ pivots:
     - {texte: "Code des pensions civiles et militaires de retraite", num: L14, parametres: [decote_par_trimestre, surcote_par_trimestre, bareme_decote]}
     - {texte: "Code des pensions civiles et militaires de retraite", num: L24, parametres: [age_ouverture]}
     - {texte: "Décret n°91-613", num: "14", parametres: [taux_cotisation_retraite]}
+  cci_roubaix:
+    # Le décret n° 98-183 fixe la rente garantie et son entrée en jouissance ;
+    # la cotisation est celle de l'article 16-1 du décret n° 91-613.
+    - {texte: "Décret n°98-183", num: "5", parametres: [duree_requise_trimestres, taux_plein]}
+    - {texte: "Décret n°98-183", num: "7", parametres: [age_ouverture]}
+    - {texte: "Décret n°91-613", num: "16-1", parametres: [taux_cotisation_retraite]}
+  cnracl:
+    - {texte: "Décret n°2003-1306", num: "25", parametres: [age_ouverture]}
+    - {texte: "Décret n°2003-1306", num: "15", parametres: [duree_requise_trimestres, taux_plein]}
+    - {texte: "Décret n°2003-1306", num: "20", parametres: [decote_par_trimestre, surcote_par_trimestre]}
+    - {texte: "Décret n°91-613", num: "5", parametres: [contribution_employeur]}
+  compagnie_generale_eaux:
+    # Le décret n° 91-408 fixe la rente et son entrée en jouissance ; la
+    # retenue est celle des arrêtés de 1984 à 1988, hors de l'index.
+    - {texte: "Décret n°91-408", num: "10", parametres: [duree_requise_trimestres, taux_plein]}
+    - {texte: "Décret n°91-408", num: "12", parametres: [age_ouverture]}
+  fonction_publique_etat:
+    - {texte: "Code des pensions civiles et militaires de retraite", num: L13, parametres: [duree_requise_trimestres, taux_plein]}
+    - {texte: "Code des pensions civiles et militaires de retraite", num: L14, parametres: [decote_par_trimestre, surcote_par_trimestre, bareme_decote]}
+    - {texte: "Code des pensions civiles et militaires de retraite", num: L24, parametres: [age_ouverture]}
+    - {texte: "Code des pensions civiles et militaires de retraite", num: L61, parametres: [taux_cotisation_retraite]}
+  fspoeie:
+    - {texte: "Décret n°2004-1056", num: "9", parametres: [duree_requise_trimestres, taux_plein]}
+    - {texte: "Décret n°2004-1056", num: "20", parametres: [age_ouverture]}
+    - {texte: "Code des pensions civiles et militaires de retraite", num: L61, parametres: [taux_cotisation_retraite]}
+  pensions_civiles_1853:
+    hors_legi: >-
+      Lois du 9 juin 1853 et du 14 avril 1924, antérieures au dump de la
+      DILA ; aucune version consolidée dans LEGI.
   rafp:
     - {texte: "Décret n°2004-569", num: "9", parametres: [age_ouverture]}
     - {texte: "Décret n°2004-569", num: "2", parametres: [taux_cotisation_retraite, assiette]}
 
   # --- Non-salariés ------------------------------------------------------
-  cancava:
-    - {texte: "Code de la sécurité sociale", num: L634-2, parametres: [alignement]}
-  organic:
-    - {texte: "Code de la sécurité sociale", num: L634-2, parametres: [alignement]}
-  # Les droits d'avant 1973 (action 138, étape 18) : servis à part (L. 634-3),
-  # leurs points lus par l'équivalence de D. 634-8, liquidés selon l'article 3
-  # du décret n° 73-937.
-  cancava_avant_1973:
-    - {texte: "Code de la sécurité sociale", num: L634-3, parametres: [type_calcul]}
-    - {texte: "Code de la sécurité sociale", num: D634-8, parametres: [points_maximum]}
-    - {texte: "Décret n°73-937", num: "3", parametres: [age_ouverture, duree_requise_trimestres, decote_par_trimestre]}
-  organic_avant_1973:
-    - {texte: "Code de la sécurité sociale", num: L634-3, parametres: [type_calcul]}
-    - {texte: "Code de la sécurité sociale", num: D634-8, parametres: [points_maximum]}
-    - {texte: "Décret n°73-937", num: "3", parametres: [age_ouverture, duree_requise_trimestres, decote_par_trimestre]}
-  rsi:
-    - {texte: "Code de la sécurité sociale", num: L634-2, parametres: [alignement]}
-  rco_artisans:
-    - {texte: "Code de la sécurité sociale", num: D635-7, parametres: [taux_cotisation_retraite, assiette]}
-    - {texte: "Décret n°78-351", num: "5", parametres: [taux_cotisation_retraite]}
-  nric:
-    - {texte: "Code de la sécurité sociale", num: D635-10, parametres: [taux_cotisation_retraite]}
-  rci:
-    - {texte: "Code de la sécurité sociale", num: D635-7, parametres: [taux_cotisation_retraite, assiette]}
-    - {texte: "Arrêté du 9 février 2012", num: "", parametres: [valeur_point, age_ouverture]}
-  cnavpl:
-    - {texte: "Code de la sécurité sociale", num: L643-3, parametres: [age_ouverture, age_taux_plein]}
-    - {texte: "Code de la sécurité sociale", num: D643-1, parametres: [points_maximum, points_par_trimestre_valide]}
-    - {texte: "Code de la sécurité sociale", num: D642-3, parametres: [taux_cotisation_retraite, assiette]}
-    - {texte: "Code de la sécurité sociale", num: D643-3, parametres: [decote_par_trimestre]}
-    - {texte: "Code de la sécurité sociale", num: R643-8, parametres: [surcote_par_trimestre]}
-  ircec_raap:
-    - {texte: "Décret n°62-420", num: "1", parametres: [creation]}
-    # L'article 2 porte les classes de 1981 à 2015, puis le taux proportionnel.
-    - {texte: "Décret n°62-420", num: "2", parametres: [cotisation_par_classes, points_maximum, taux_cotisation_retraite]}
-    - {texte: "Arrêté du 21 novembre 2013", num: "", parametres: [taux_cotisation_retraite, valeur_point]}
-  ircec_raap_taux_amenage:
-    # Le II de l'article 2 : la moitié du taux pour qui cotise au RACD ou au
-    # RACL, depuis la rédaction du 1er janvier 2016.
-    - {texte: "Décret n°62-420", num: "2", parametres: [taux_cotisation_retraite, assiette]}
-    - {texte: "Décret n° 2015-1877", num: "3", parametres: [taux_cotisation_retraite]}
-  carmf_complementaire:
-    - {texte: "Décret n°49-579", num: "2", parametres: [taux_cotisation_retraite, assiette]}
-  asv_conventionnes:
-    - {texte: "Décret n°72-968", num: "2", parametres: [points_par_trimestre_valide]}
-    - {texte: "Code de la sécurité sociale", num: "D645-2", parametres: [cotisation_forfaitaire_euros]}
-    - {texte: "Code de la sécurité sociale", num: "D645-3", parametres: [cotisation_forfaitaire_euros]}
-    - {texte: "Décret n° 2011-1644", num: "1", parametres: [cotisation_forfaitaire_euros]}
-    - {texte: "Décret n° 2011-1644", num: "2", parametres: [taux_cotisation_retraite, assiette]}
-    - {texte: "Décret n° 2011-1644", num: "4", parametres: [valeur_point_euros]}
   asv_auxiliaires_medicaux:
     - {texte: "Décret n° 2008-1044", num: "1", parametres: [cotisation_forfaitaire_euros, points_par_trimestre_valide]}
     - {texte: "Décret n° 2008-1044", num: "2", parametres: [taux_cotisation_retraite, assiette]}
@@ -206,24 +156,37 @@ pivots:
     - {texte: "Décret n° 2007-458", num: "1", parametres: [cotisation_forfaitaire_euros, points_par_trimestre_valide]}
     - {texte: "Décret n° 2007-458", num: "2", parametres: [taux_cotisation_retraite, assiette, points_ajustement_au_plafond]}
     - {texte: "Décret n° 2007-458", num: "3", parametres: [valeur_point_euros]}
-  asv_sages_femmes:
-    - {texte: "Décret n° 84-254", num: "3", parametres: [points_par_trimestre_valide]}
-    - {texte: "Décret n° 2011-2002", num: "1", parametres: [cotisation_forfaitaire_euros]}
-    - {texte: "Décret n° 2011-2002", num: "2", parametres: [valeur_point_euros]}
+  asv_conventionnes:
+    - {texte: "Décret n°72-968", num: "2", parametres: [points_par_trimestre_valide]}
+    - {texte: "Code de la sécurité sociale", num: "D645-2", parametres: [cotisation_forfaitaire_euros]}
+    - {texte: "Code de la sécurité sociale", num: "D645-3", parametres: [cotisation_forfaitaire_euros]}
+    - {texte: "Décret n° 2011-1644", num: "1", parametres: [cotisation_forfaitaire_euros]}
+    - {texte: "Décret n° 2011-1644", num: "2", parametres: [taux_cotisation_retraite, assiette]}
+    - {texte: "Décret n° 2011-1644", num: "4", parametres: [valeur_point_euros]}
   asv_directeurs_laboratoire:
     - {texte: "Décret n° 2007-597", num: "1", parametres: [cotisation_forfaitaire_euros, points_par_trimestre_valide]}
     - {texte: "Décret n° 2007-597", num: "2", parametres: [taux_cotisation_retraite, assiette, points_ajustement_au_plafond]}
     - {texte: "Décret n° 2007-597", num: "3", parametres: [valeur_point_euros]}
-  organic_conjoints_batiment:
-    - {texte: "Code de la sécurité sociale", num: "D635-36", parametres: [taux_cotisation_retraite, assiette]}
-    - {texte: "Code de la sécurité sociale", num: "D635-35", parametres: [type_calcul]}
+  asv_sages_femmes:
+    - {texte: "Décret n° 84-254", num: "3", parametres: [points_par_trimestre_valide]}
+    - {texte: "Décret n° 2011-2002", num: "1", parametres: [cotisation_forfaitaire_euros]}
+    - {texte: "Décret n° 2011-2002", num: "2", parametres: [valeur_point_euros]}
+  cancava:
+    - {texte: "Code de la sécurité sociale", num: L634-2, parametres: [alignement]}
+  # Les droits d'avant 1973 (action 138, étape 18) : servis à part (L. 634-3),
+  # leurs points lus par l'équivalence de D. 634-8, liquidés selon l'article 3
+  # du décret n° 73-937.
+  cancava_avant_1973:
+    - {texte: "Code de la sécurité sociale", num: L634-3, parametres: [type_calcul]}
+    - {texte: "Code de la sécurité sociale", num: D634-8, parametres: [points_maximum]}
+    - {texte: "Décret n°73-937", num: "3", parametres: [age_ouverture, duree_requise_trimestres, decote_par_trimestre]}
   carcdsf_complementaire:
     hors_legi: >-
       Décret n° 2008-1490 et statuts approuvés par arrêté : les millésimes
       du forfait sont des décrets annuels lus par jorf_cotisations_liberales.py,
       pas des versions consolidées.
-  cavp_complementaire:
-    - {texte: "Décret n°49-580", num: "2", parametres: [cotisation_forfaitaire_euros]}
+  carmf_complementaire:
+    - {texte: "Décret n°49-579", num: "2", parametres: [taux_cotisation_retraite, assiette]}
   carpimko_complementaire:
     - {texte: "Décret n°84-143", num: "2", parametres: [taux_cotisation_retraite, cotisation_forfaitaire_euros]}
   carpv_complementaire:
@@ -239,15 +202,33 @@ pivots:
       classes lue dans l'arrêté et non dans un article consolidé.
   cavom_complementaire:
     - {texte: "Décret n°79-265", num: "2", parametres: [taux_cotisation_retraite, cotisation_par_classes]}
+  cavp_complementaire:
+    - {texte: "Décret n°49-580", num: "2", parametres: [cotisation_forfaitaire_euros]}
   cipav_complementaire:
     - {texte: "Décret n°79-262", num: "2", parametres: [taux_cotisation_retraite, cotisation_par_classes]}
-  cprn_complementaire:
-    - {texte: "Décret n°49-578", num: "2", parametres: [taux_cotisation_retraite, assiette_facteur_revenu]}
+  cnavpl:
+    - {texte: "Code de la sécurité sociale", num: L643-3, parametres: [age_ouverture, age_taux_plein]}
+    - {texte: "Code de la sécurité sociale", num: D643-1, parametres: [points_maximum, points_par_trimestre_valide]}
+    - {texte: "Code de la sécurité sociale", num: D642-3, parametres: [taux_cotisation_retraite, assiette]}
+    - {texte: "Code de la sécurité sociale", num: D643-3, parametres: [decote_par_trimestre]}
+    - {texte: "Code de la sécurité sociale", num: R643-8, parametres: [surcote_par_trimestre]}
   cnbf:
     - {texte: "Code de la sécurité sociale", num: R723-43, parametres: [cotisation_forfaitaire_euros]}
     - {texte: "Code de la sécurité sociale", num: L723-1, parametres: [affiliation]}
   cnbf_complementaire:
     - {texte: "Décret n°79-316", num: "1", parametres: [creation, taux_cotisation_retraite]}
+  cprn_complementaire:
+    - {texte: "Décret n°49-578", num: "2", parametres: [taux_cotisation_retraite, assiette_facteur_revenu]}
+  ircec_raap:
+    - {texte: "Décret n°62-420", num: "1", parametres: [creation]}
+    # L'article 2 porte les classes de 1981 à 2015, puis le taux proportionnel.
+    - {texte: "Décret n°62-420", num: "2", parametres: [cotisation_par_classes, points_maximum, taux_cotisation_retraite]}
+    - {texte: "Arrêté du 21 novembre 2013", num: "", parametres: [taux_cotisation_retraite, valeur_point]}
+  ircec_raap_taux_amenage:
+    # Le II de l'article 2 : la moitié du taux pour qui cotise au RACD ou au
+    # RACL, depuis la rédaction du 1er janvier 2016.
+    - {texte: "Décret n°62-420", num: "2", parametres: [taux_cotisation_retraite, assiette]}
+    - {texte: "Décret n° 2015-1877", num: "3", parametres: [taux_cotisation_retraite]}
   msa_non_salaries:
     - {texte: "Code rural", num: L732-18, parametres: [age_ouverture]}
     - {texte: "Code rural", num: L732-25, parametres: [age_taux_plein, duree_requise_trimestres, decote_par_trimestre]}
@@ -262,17 +243,121 @@ pivots:
     - {texte: "Code rural", num: L732-56, parametres: [affiliation, points_gratuits]}
     - {texte: "Code rural", num: D732-154, parametres: [points_gratuits]}
     - {texte: "Code rural", num: D732-151, parametres: [points_gratuits]}
+  nric:
+    - {texte: "Code de la sécurité sociale", num: D635-10, parametres: [taux_cotisation_retraite]}
+  organic:
+    - {texte: "Code de la sécurité sociale", num: L634-2, parametres: [alignement]}
+  organic_avant_1973:
+    - {texte: "Code de la sécurité sociale", num: L634-3, parametres: [type_calcul]}
+    - {texte: "Code de la sécurité sociale", num: D634-8, parametres: [points_maximum]}
+    - {texte: "Décret n°73-937", num: "3", parametres: [age_ouverture, duree_requise_trimestres, decote_par_trimestre]}
+  organic_conjoints_batiment:
+    - {texte: "Code de la sécurité sociale", num: "D635-36", parametres: [taux_cotisation_retraite, assiette]}
+    - {texte: "Code de la sécurité sociale", num: "D635-35", parametres: [type_calcul]}
+  rci:
+    - {texte: "Code de la sécurité sociale", num: D635-7, parametres: [taux_cotisation_retraite, assiette]}
+    - {texte: "Arrêté du 9 février 2012", num: "", parametres: [valeur_point, age_ouverture]}
+  rco_artisans:
+    - {texte: "Code de la sécurité sociale", num: D635-7, parametres: [taux_cotisation_retraite, assiette]}
+    - {texte: "Décret n°78-351", num: "5", parametres: [taux_cotisation_retraite]}
+  rsi:
+    - {texte: "Code de la sécurité sociale", num: L634-2, parametres: [alignement]}
 
   # --- Régimes spéciaux --------------------------------------------------
-  sncf:
-    # L'article 13 porte la décote et son âge de référence, l'article 37-1 le
-    # calendrier des âges par génération et celui de la surcote, l'article 35
-    # la table de durée requise ; les articles 3 (pension proportionnelle) et
-    # 17 (entrée en jouissance) ne datent aucun paramètre de la fiche.
-    - {texte: "Décret n° 2008-639", num: "37-1", parametres: [age_ouverture, age_taux_plein, age_surcote_regimes_speciaux]}
-    - {texte: "Décret n° 2008-639", num: "13", parametres: [decote_par_trimestre, bareme_decote, age_taux_plein]}
-    - {texte: "Décret n° 2008-639", num: "35", parametres: [duree_requise_table]}
-    - {texte: "Décret n° 2008-639", num: "6", parametres: [duree_requise_trimestres, taux_plein]}
+  assemblees_parlementaires:
+    hors_legi: >-
+      Règlement de la Caisse de pensions des députés, pris par le Bureau de
+      l'Assemblée nationale et publié sur son site, jamais au JORF.
+  banque_de_france:
+    # Le règlement annexé est l'article « Annexe » du décret, quatorze versions.
+    - {texte: "Décret n° 2007-262", num: "Annexe", parametres: [age_ouverture, taux_cotisation_retraite, duree_requise_trimestres]}
+  cafat_nouvelle_caledonie:
+    hors_legi: >-
+      Délibérations du congrès de la Nouvelle-Calédonie, compétence locale ;
+      le CLEISS et la CAFAT en publient le résumé chiffré.
+  cavimac:
+    - {texte: "Code de la sécurité sociale", num: R382-89, parametres: [assiette_forfaitaire]}
+    - {texte: "Code de la sécurité sociale", num: L382-27, parametres: [type_calcul, alignement]}
+  cese_membres:
+    hors_legi: >-
+      Règlement de la caisse de retraites des membres du CESE, arrêté par le
+      Bureau du Conseil et publié sur lecese.fr, hors JORF.
+  # La loi du 22 juillet 1922 est dans l'index LEGI, version par version
+  # (lu le 13 octobre 2026) : l'article 12 dit les âges et les durées, le 13
+  # le taux par année et le salaire de référence. La fiche n'en est pas
+  # encore coupée : le calendrier le dit.
+  chemins_fer_secondaires:
+    - {texte: "Loi du 22 juillet 1922 relative aux retraites des agents des chemins de fer secondaires", num: "12",
+       parametres: [age_ouverture, age_taux_plein, duree_requise_trimestres]}
+    - {texte: "Loi du 22 juillet 1922 relative aux retraites des agents des chemins de fer secondaires", num: "13",
+       parametres: [taux_plein, salaire_reference]}
+  comedie_francaise:
+    - {texte: "Décret n°68-960", num: "12", parametres: [age_ouverture]}
+  cps_polynesie:
+    hors_legi: >-
+      Délibérations de l'assemblée de la Polynésie française, compétence
+      locale ; le CLEISS en publie le résumé chiffré.
+  cps_polynesie_tranche_b:
+    hors_legi: >-
+      Délibérations de l'assemblée de la Polynésie française, compétence
+      locale ; le CLEISS en publie le résumé chiffré.
+  cps_saint_pierre_et_miquelon:
+    - {texte: "Loi n° 87-563", num: "5", parametres: [duree_requise_trimestres, age_ouverture, age_taux_plein]}
+    - {texte: "Décret n°89-110", num: "9", parametres: [duree_requise_trimestres, taux_plein, decote_par_trimestre]}
+    - {texte: "Décret n° 2017-1000", num: "3", parametres: [salaire_reference, age_ouverture]}
+  crpcen:
+    - {texte: "Décret n°90-1215", num: "84", parametres: [age_ouverture]}
+    - {texte: "Décret n°90-1215", num: "85-1", parametres: [duree_requise_trimestres]}
+    - {texte: "Décret n°90-1215", num: "85-2", parametres: [decote_par_trimestre]}
+  crpnpac:
+    - {texte: "Code de l'aviation civile", num: R426-11, parametres: [age_ouverture]}
+    - {texte: "Code de l'aviation civile", num: R426-16-1, parametres: [taux_plein, duree_requise_trimestres]}
+    - {texte: "Code de l'aviation civile", num: R426-6, parametres: [taux_cotisation_retraite]}
+  crpnpac_tranche_2:
+    - {texte: "Code de l'aviation civile", num: R426-16-1-1, parametres: [assiette]}
+  cssm_mayotte:
+    - {texte: "Décret n°87-175", num: "2", parametres: [age_ouverture, age_taux_plein, duree_requise_trimestres]}
+    - {texte: "Décret n°2003-589", num: "2", parametres: [age_ouverture]}
+    - {texte: "Décret n°2003-589", num: "9", parametres: [duree_requise_trimestres, taux_plein]}
+    - {texte: "Décret n°2003-589", num: "10", parametres: [age_taux_plein]}
+    - {texte: "Décret n°2003-589", num: "11", parametres: [decote_par_trimestre]}
+  enseignants_prive_additionnel:
+    - {texte: "Décret n°2005-1233", num: "2", parametres: [assiette]}
+    - {texte: "Décret n°2005-1233", num: "7", parametres: [type_calcul]}
+    - {texte: "Arrêté du 28 juillet 2006", num: "1", parametres: [taux_cotisation_retraite, part_salariale]}
+  fonctionnaires_pacifique:
+    hors_legi: >-
+      Lois du pays et délibérations du congrès de la Nouvelle-Calédonie, hors
+      JORF ; la direction de la fonction publique en publie les chiffres.
+  gerants_debits_tabac:
+    - {texte: "Arrêté du 13 novembre 1963", num: "5 bis", parametres: [taux_cotisation_retraite]}
+    - {texte: "Arrêté du 13 novembre 1963", num: "6", parametres: [assiette]}
+    - {texte: "Arrêté du 13 novembre 1963", num: "17", parametres: [type_calcul]}
+  ieg:
+    # L'annexe 3 du statut national porte les âges et la retenue ; sa rédaction
+    # de 2023 (décret n° 2023-692) n'est pas consolidée et se lit au JORF.
+    - {texte: "Décret n°46-1541", num: "Annexe 3", parametres: [age_ouverture, taux_cotisation_retraite]}
+    - {texte: "Décret n° 2011-290", num: "", parametres: [age_ouverture, duree_requise_trimestres]}
+  ircec_racd:
+    - {texte: "Décret n°64-226", num: "2", parametres: [taux_cotisation_retraite, assiette]}
+  ircec_racl:
+    - {texte: "Décret n°61-1304", num: "1", parametres: [assiette]}
+  marins:
+    - {texte: "Code des pensions de retraite des marins", num: L14, parametres: [age_ouverture]}
+    - {texte: "Code des pensions de retraite des marins", num: R2, parametres: [age_ouverture, duree_requise_trimestres]}
+    - {texte: "Code des pensions de retraite des marins", num: R11, parametres: [salaire_reference]}
+    - {texte: "Code des pensions de retraite des marins", num: R13, parametres: [taux_plein, duree_maximum_avant_age_trimestres]}
+  mines:
+    - {texte: "Décret n°46-2769", num: "147", parametres: [pension_forfaitaire_annuelle]}
+    - {texte: "Décret n°46-2769", num: "131", parametres: [valeur_point_euros]}
+    - {texte: "Décret n°46-2769", num: "146", parametres: [age_ouverture, duree_requise_trimestres]}
+  opera_de_paris:
+    - {texte: "Décret n°68-382", num: "6", parametres: [age_ouverture]}
+    - {texte: "Décret n°68-382", num: "14", parametres: [duree_requise_trimestres, taux_plein]}
+  port_strasbourg:
+    hors_legi: >-
+      Règlement de retraite du port autonome de Strasbourg, acte de
+      l'établissement ; LEGI ne porte que des décrets de compensation.
   ratp:
     # L'article 6 porte les âges cibles, l'article 51-1 leur calendrier par
     # génération et celui de la surcote, l'article 24 l'âge de référence de la
@@ -283,95 +368,6 @@ pivots:
     - {texte: "Décret n° 2008-637", num: "24", parametres: [age_taux_plein, bareme_decote]}
     - {texte: "Décret n° 2008-637", num: "51", parametres: [duree_requise_table]}
     - {texte: "Décret n° 2008-637", num: "17", parametres: [decote_par_trimestre, bareme_decote]}
-  ieg:
-    # L'annexe 3 du statut national porte les âges et la retenue ; sa rédaction
-    # de 2023 (décret n° 2023-692) n'est pas consolidée et se lit au JORF.
-    - {texte: "Décret n°46-1541", num: "Annexe 3", parametres: [age_ouverture, taux_cotisation_retraite]}
-    - {texte: "Décret n° 2011-290", num: "", parametres: [age_ouverture, duree_requise_trimestres]}
-  marins:
-    - {texte: "Code des pensions de retraite des marins", num: L14, parametres: [age_ouverture]}
-    - {texte: "Code des pensions de retraite des marins", num: R2, parametres: [age_ouverture, duree_requise_trimestres]}
-    - {texte: "Code des pensions de retraite des marins", num: R11, parametres: [salaire_reference]}
-    - {texte: "Code des pensions de retraite des marins", num: R13, parametres: [taux_plein, duree_maximum_avant_age_trimestres]}
-  mines:
-    - {texte: "Décret n°46-2769", num: "147", parametres: [pension_forfaitaire_annuelle]}
-    - {texte: "Décret n°46-2769", num: "131", parametres: [valeur_point_euros]}
-    - {texte: "Décret n°46-2769", num: "146", parametres: [age_ouverture, duree_requise_trimestres]}
-  cavimac:
-    - {texte: "Code de la sécurité sociale", num: R382-89, parametres: [assiette_forfaitaire]}
-    - {texte: "Code de la sécurité sociale", num: L382-27, parametres: [type_calcul, alignement]}
-  crpnpac:
-    - {texte: "Code de l'aviation civile", num: R426-11, parametres: [age_ouverture]}
-    - {texte: "Code de l'aviation civile", num: R426-16-1, parametres: [taux_plein, duree_requise_trimestres]}
-    - {texte: "Code de l'aviation civile", num: R426-6, parametres: [taux_cotisation_retraite]}
-  crpnpac_tranche_2:
-    - {texte: "Code de l'aviation civile", num: R426-16-1-1, parametres: [assiette]}
-  crpcen:
-    - {texte: "Décret n°90-1215", num: "84", parametres: [age_ouverture]}
-    - {texte: "Décret n°90-1215", num: "85-1", parametres: [duree_requise_trimestres]}
-    - {texte: "Décret n°90-1215", num: "85-2", parametres: [decote_par_trimestre]}
-  banque_de_france:
-    # Le règlement annexé est l'article « Annexe » du décret, quatorze versions.
-    - {texte: "Décret n° 2007-262", num: "Annexe", parametres: [age_ouverture, taux_cotisation_retraite, duree_requise_trimestres]}
-  opera_de_paris:
-    - {texte: "Décret n°68-382", num: "6", parametres: [age_ouverture]}
-    - {texte: "Décret n°68-382", num: "14", parametres: [duree_requise_trimestres, taux_plein]}
-  comedie_francaise:
-    - {texte: "Décret n°68-960", num: "12", parametres: [age_ouverture]}
-  port_strasbourg:
-    hors_legi: >-
-      Règlement de retraite du port autonome de Strasbourg, acte de
-      l'établissement ; LEGI ne porte que des décrets de compensation.
-  enseignants_prive_additionnel:
-    - {texte: "Décret n°2005-1233", num: "2", parametres: [assiette]}
-    - {texte: "Décret n°2005-1233", num: "7", parametres: [type_calcul]}
-    - {texte: "Arrêté du 28 juillet 2006", num: "1", parametres: [taux_cotisation_retraite, part_salariale]}
-  cps_saint_pierre_et_miquelon:
-    - {texte: "Loi n° 87-563", num: "5", parametres: [duree_requise_trimestres, age_ouverture, age_taux_plein]}
-    - {texte: "Décret n°89-110", num: "9", parametres: [duree_requise_trimestres, taux_plein, decote_par_trimestre]}
-    - {texte: "Décret n° 2017-1000", num: "3", parametres: [salaire_reference, age_ouverture]}
-  cssm_mayotte:
-    - {texte: "Décret n°87-175", num: "2", parametres: [age_ouverture, age_taux_plein, duree_requise_trimestres]}
-    - {texte: "Décret n°2003-589", num: "2", parametres: [age_ouverture]}
-    - {texte: "Décret n°2003-589", num: "9", parametres: [duree_requise_trimestres, taux_plein]}
-    - {texte: "Décret n°2003-589", num: "10", parametres: [age_taux_plein]}
-    - {texte: "Décret n°2003-589", num: "11", parametres: [decote_par_trimestre]}
-  ircec_racd:
-    - {texte: "Décret n°64-226", num: "2", parametres: [taux_cotisation_retraite, assiette]}
-  ircec_racl:
-    - {texte: "Décret n°61-1304", num: "1", parametres: [assiette]}
-  gerants_debits_tabac:
-    - {texte: "Arrêté du 13 novembre 1963", num: "5 bis", parametres: [taux_cotisation_retraite]}
-    - {texte: "Arrêté du 13 novembre 1963", num: "6", parametres: [assiette]}
-    - {texte: "Arrêté du 13 novembre 1963", num: "17", parametres: [type_calcul]}
-  assemblees_parlementaires:
-    hors_legi: >-
-      Règlement de la Caisse de pensions des députés, pris par le Bureau de
-      l'Assemblée nationale et publié sur son site, jamais au JORF.
-  cese_membres:
-    hors_legi: >-
-      Règlement de la caisse de retraites des membres du CESE, arrêté par le
-      Bureau du Conseil et publié sur lecese.fr, hors JORF.
-  cps_polynesie:
-    hors_legi: >-
-      Délibérations de l'assemblée de la Polynésie française, compétence
-      locale ; le CLEISS en publie le résumé chiffré.
-  cps_polynesie_tranche_b:
-    hors_legi: >-
-      Délibérations de l'assemblée de la Polynésie française, compétence
-      locale ; le CLEISS en publie le résumé chiffré.
-  cafat_nouvelle_caledonie:
-    hors_legi: >-
-      Délibérations du congrès de la Nouvelle-Calédonie, compétence locale ;
-      le CLEISS et la CAFAT en publient le résumé chiffré.
-  wallis_et_futuna:
-    hors_legi: >-
-      Délibérations de l'assemblée territoriale de Wallis-et-Futuna, hors
-      JORF ; la CPSWF publie le barème sur son site.
-  fonctionnaires_pacifique:
-    hors_legi: >-
-      Lois du pays et délibérations du congrès de la Nouvelle-Calédonie, hors
-      JORF ; la direction de la fonction publique en publie les chiffres.
   regimes_professionnels_integres:
     hors_legi: >-
       Accord professionnel de la banque du 13 septembre 1993 et règlements
@@ -380,12 +376,16 @@ pivots:
     - {texte: "Décret n°62-766", num: "108", parametres: [taux_cotisation_retraite]}
     - {texte: "Décret n°62-766", num: "110", parametres: [age_ouverture]}
     - {texte: "Décret n°62-766", num: "118", parametres: [avantages_non_contributifs]}
-  # La loi du 22 juillet 1922 est dans l'index LEGI, version par version
-  # (lu le 13 octobre 2026) : l'article 12 dit les âges et les durées, le 13
-  # le taux par année et le salaire de référence. La fiche n'en est pas
-  # encore coupée : le calendrier le dit.
-  chemins_fer_secondaires:
-    - {texte: "Loi du 22 juillet 1922 relative aux retraites des agents des chemins de fer secondaires", num: "12",
-       parametres: [age_ouverture, age_taux_plein, duree_requise_trimestres]}
-    - {texte: "Loi du 22 juillet 1922 relative aux retraites des agents des chemins de fer secondaires", num: "13",
-       parametres: [taux_plein, salaire_reference]}
+  sncf:
+    # L'article 13 porte la décote et son âge de référence, l'article 37-1 le
+    # calendrier des âges par génération et celui de la surcote, l'article 35
+    # la table de durée requise ; les articles 3 (pension proportionnelle) et
+    # 17 (entrée en jouissance) ne datent aucun paramètre de la fiche.
+    - {texte: "Décret n° 2008-639", num: "37-1", parametres: [age_ouverture, age_taux_plein, age_surcote_regimes_speciaux]}
+    - {texte: "Décret n° 2008-639", num: "13", parametres: [decote_par_trimestre, bareme_decote, age_taux_plein]}
+    - {texte: "Décret n° 2008-639", num: "35", parametres: [duree_requise_table]}
+    - {texte: "Décret n° 2008-639", num: "6", parametres: [duree_requise_trimestres, taux_plein]}
+  wallis_et_futuna:
+    hors_legi: >-
+      Délibérations de l'assemblée territoriale de Wallis-et-Futuna, hors
+      JORF ; la CPSWF publie le barème sur son site.

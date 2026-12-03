@@ -5907,16 +5907,15 @@ de statuts et les `manque` de la page Méthode.
 
 **Reprise, au 3 décembre 2026.** L'action réduit ce que coûte un changement
 du modèle, en temps et en jetons, sans céder sur les vérifications. La suite
-complète tourne chez GitHub après chaque envoi ; depuis le 3 décembre, elle
-ne refait plus ce que sa fabrique vient d'écrire (une course de nuit revérifie
-tout), les témoins se construisent en parallèle, le verdict dit quelle pension
-bouge et de combien, et la fabrique abaisse elle-même les cliquets du droit
-daté. Une course passe d'environ 23 à 21 minutes ; la tranche la plus lente
-tient aux tests d'écran. Par quoi commencer : relever la durée des courses de
-la semaine, et voir si les poids des tranches répartissent `test_ecrans.py`.
-Le propriétaire veut voir combien de fois main rougit avant d'assouplir sa
-règle d'un seul chantier à la fois. Dernière note :
-`2026-12-03-les-cinq-gestes-de-la-suite.md`.
+complète tourne chez GitHub après chaque envoi, et la fabrique abaisse
+elle-même les cliquets du droit daté. Depuis le 3 décembre au soir, deux
+intégrations de régimes différents ne se heurtent plus sur les fichiers
+communs : les comptes de régimes et de statuts se lisent à la source, les
+carrières tirées au hasard sont stables, les cliquets se bornent régime par
+régime, les articles pivots sont rangés. Par quoi commencer : relever, sur une
+semaine, combien d'envois sont encore refusés et combien de fois main rougit ;
+la règle d'un seul chantier à la fois devient une règle par régime. Dernière
+note : `2026-12-03-trois-fiches-de-front.md`.
 
 **Demande**, le 28 septembre 2026, l'action 132 close : « On passe un temps
 interminable à faire ces changements. Pourquoi ? Est-ce qu'on peut aller plus

@@ -106,7 +106,8 @@ PROSE = Etape("prose", "verifier_prose.py", ("--corriger",), (),
 #: Les bornes des cliquets du droit daté, abaissées à leur compte du jour
 #: (geste 7 du diagnostic de la suite du 2 décembre 2026).
 CLIQUETS = Etape("cliquets", "abaisser_cliquets.py", (), ("--verifier",),
-                 "tests/test_cliquets_du_droit_date.py (les bornes qui baissent)")
+                 "tests/test_cliquets_du_droit_date.py et "
+                 "tests/cliquets_du_droit_date/par_regime.yaml (les bornes qui baissent)")
 CONSERVATION = Etape("conservation", "conservation.py", (), (),
                      "rien : un contrôle")
 

@@ -32,11 +32,14 @@ def _ecrits():
             yield chemin.name, brut
 
 
-def test_les_quatre_vingt_cinq_regimes_calcules_sont_ecrits_en_quatre_blocs():
+def test_les_regimes_calcules_sont_ecrits_en_quatre_blocs():
     ecrits = dict(_ecrits())
     calcules = [c.name for c, f in fichiers_de_regimes(RACINE_DONNEES) if "liquidation" in f]
     assert sorted(ecrits) == sorted(calcules)
-    assert len(ecrits) == 85  # la tranche 2 de l'IGRANTE, le 3 décembre 2026
+    # Un plancher, que la fiche qui naît n'a pas à relever : un compte exact,
+    # récrit par chaque intégration, faisait se heurter deux chantiers de
+    # régimes différents sur cette ligne (étude du 3 décembre 2026).
+    assert len(ecrits) >= 85
     for nom, brut in ecrits.items():
         assert "periodes" not in brut, nom
         assert {"structure", "liquidation", "cotisation"} <= set(brut), nom

@@ -124,26 +124,37 @@ def test_le_compte_notionnel_porte_les_deux_cotisations(simulateur):
             > seule.notionnel_retroactif.pension_annuelle)
 
 
-def _parcours_tires_au_hasard(graine: int, nombre: int) -> list[dict]:
+def _parcours_tires_au_hasard(graine: int, nombre: int,
+                              statuts: list[str] | None = None) -> list[dict]:
     """Les parcours tirés — graine fixe —, chacun avec une à deux activités
-    cumulées, parmi les statuts du paquet que le portage lit."""
-    paquet = Path(__file__).resolve().parents[1] / "moteur" / "donnees.json"
-    statuts = list(json.loads(paquet.read_text(encoding="utf-8"))["affiliations"])
-    alea = random.Random(graine)
+    cumulées, parmi les statuts du paquet que le portage lit. Chaque parcours
+    a son propre tirage, et ses statuts se tirent par ``choisir`` : un statut
+    qui naît ne redistribue pas les autres (``tests/test_tirages_stables.py``)."""
+    from outils_tirage import choisir
+
+    if statuts is None:
+        paquet = Path(__file__).resolve().parents[1] / "moteur" / "donnees.json"
+        statuts = list(json.loads(paquet.read_text(encoding="utf-8"))["affiliations"])
     parcours = []
-    for _ in range(nombre):
+    for rang in range(nombre):
+        alea = random.Random(f"{graine}:{rang}")
+        places = iter(range(100))
+
+        def tirer_un_statut() -> str:
+            return choisir(graine, rang, next(places), parmi=statuts)
+
         debut = alea.randint(16 * 12, 28 * 12) / 12
         liquidation = alea.randint(60 * 12, 69 * 12) / 12
-        metiers = [{"affiliation": alea.choice(statuts), "age_debut": debut,
+        metiers = [{"affiliation": tirer_un_statut(), "age_debut": debut,
                     "niveau_salaire": round(alea.uniform(0.3, 3.0), 3)}]
         changement = alea.randint(int(debut) + 2, int(liquidation) - 2)
         if alea.random() < 0.5:
-            metiers.append({"affiliation": alea.choice(statuts),
+            metiers.append({"affiliation": tirer_un_statut(),
                             "age_debut": float(changement),
                             "niveau_salaire": round(alea.uniform(0.3, 3.0), 3)})
         for _ in range(alea.randint(1, 2)):
             ouverture = alea.randint(int(debut * 12) + 1, int(liquidation * 12) - 13)
-            cumul = {"affiliation": alea.choice(statuts),
+            cumul = {"affiliation": tirer_un_statut(),
                      "age_debut": ouverture / 12,
                      "niveau_salaire": round(alea.uniform(0.1, 1.5), 3),
                      "cumul": True}
@@ -194,7 +205,10 @@ def test_le_portage_javascript_concorde_sur_des_cumuls_tires_au_hasard():
 
     assert len(obtenus) == len(parcours)
     assert sum("resultat" in o for o in obtenus) >= 20, "trop peu de parcours simulés"
-    assert valeur_figee("cumuls_tires_au_hasard", obtenus) == obtenus
+    # Un témoin par parcours : deux chantiers qui en déplacent chacun
+    # quelques-uns se fusionnent entrée par entrée (`.gitattributes`, `cles`).
+    for rang, obtenu in enumerate(obtenus):
+        assert valeur_figee(f"cumuls_tires_au_hasard/{rang:02d}", obtenu) == obtenu
 
 
 # -- l'activité accessoire de l'agent d'un régime spécial ----------------------

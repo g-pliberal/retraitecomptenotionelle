@@ -25,49 +25,15 @@ from retraite_notionnelle.noyau import carte
 LISTE = outils.RACINE / "tests" / "cliquets_du_droit_date" / "constantes.yaml"
 
 #: Les valeurs de repli écrites à côté d'un renvoi, ligne de liquidation par
-#: ligne de liquidation. Relevé de 367 à 370 le 23 novembre 2026, sur décision
-#: du propriétaire : la ligne de la base des libéraux du 1er septembre au
-#: 31 décembre 2023 répète les trois valeurs que le chargeur exige de toute
-#: ligne (`docs/feuille_de_route/191/2026-11-23-separation-des-axes-etape-6.md`).
-#: Relevé à 373 le 2 décembre 2026 : la ligne de la CNBF de 2004 se coupe au
-#: 1er avril 2010 (la majoration de durée pour enfants, L. 723-10-1-1) et au
-#: 2 juillet 2010 (la proratisation sur 160, R. 723-37), et la ligne du milieu
-#: répète les trois valeurs ; celle de 2016, qui ne coupait rien, est fondue
-#: (`docs/feuille_de_route/191/2026-12-02-avocats-regime-de-base-integre.md`).
-#: Relevé à 385 le 2 décembre 2026 : la fiche du personnel de la CANSSM, qui
-#: suit le code des pensions par renvoi, reprend les quatre lignes de l'État
-#: depuis 2004 et leurs trois valeurs que le chargeur exige
-#: (`docs/feuille_de_route/191/2026-12-02-canssm-personnel-integre.md`).
-#: Relevé à 387 le 3 décembre 2026 : la rente de la CCI de Roubaix entre en
-#: jouissance à l'âge légal du régime général (décret n° 98-183, art. 7, 2°),
-#: par génération depuis 2011, ses deux lignes portant l'âge que le chargeur
-#: exige (`docs/feuille_de_route/191/2026-12-03-cci-roubaix-integree.md`).
-#: Relevé à 400 le 3 décembre 2026 : la CARCOM reprend, ligne par ligne, les
-#: âges et les durées de l'Arrco puis de l'Agirc-Arrco, par génération depuis
-#: 1983, avec les valeurs que le chargeur exige
-#: (`docs/feuille_de_route/191/2026-12-03-carcom-integree.md`).
-#: Relevé à 402 le 3 décembre 2026 : la rente de la Compagnie générale des
-#: eaux entre en jouissance dans les conditions du régime général (décret
-#: n° 91-408, art. 12), à son âge légal par génération depuis 2011, comme
-#: celle de la CCI de Roubaix
-#: (`docs/feuille_de_route/191/2026-12-03-compagnie-generale-eaux-integree.md`).
-#: Relevé à 404 le 3 décembre 2026 : la ligne des chirurgiens-dentistes se
-#: coupe au 1er janvier 2006, jour où la valeur de service par tranche
-#: (L. 645-5) se cite, et chaque moitié porte les deux âges que le chargeur
-#: exige à côté de l'âge par génération (contrôle Z3 des renvois).
-VALEURS_DE_REPLI = 404
-#: Les renvois, en séries, qui ne citent pas le texte qui les fait. Relevé de
-#: 230 à 232 le 2 décembre 2026 : la fiche de la CANSSM cite les trois textes
-#: que l'État cite, et laisse sans texte, comme lui, l'âge et la durée par
-#: génération. Relevé à 233 le 3 décembre 2026 : l'âge légal par génération
-#: de la rente de la CCI de Roubaix, sans texte comme celui de l'État.
-#: Relevé à 237 le 3 décembre 2026 : les renvois par génération de la CARCOM,
-#: sans texte comme ceux de l'Arrco et de l'Agirc-Arrco qu'elle reprend.
-#: Relevé à 238 le 3 décembre 2026 : l'âge légal par génération de la rente de
-#: la Compagnie générale des eaux, sans texte comme celui de la CCI.
-#: Relevé à 240 le 3 décembre 2026 : la tranche 2 de l'IGRANTE reprend les
-#: deux renvois de la fiche igrante, sans texte comme les siens.
-RENVOIS_SANS_TEXTE = 240
+#: ligne de liquidation, et les renvois, en séries, qui ne citent pas le texte
+#: qui les fait : bornés RÉGIME PAR RÉGIME, une ligne chacun, dans
+#: ``PAR_REGIME``. Un compte global, relevé par chaque intégration sur la même
+#: ligne, faisait se heurter deux chantiers de régimes différents (étude du
+#: 3 décembre 2026, « Faire avancer trois fiches de front ») : chacun ne
+#: récrit plus que la ligne de son régime. Une hausse s'y écrit à la main, sa
+#: raison dans la note de la fiche ; l'histoire des hausses d'avant est dans
+#: ``git log -p`` de ce fichier et dans les notes qu'elle cite.
+PAR_REGIME = outils.RACINE / "tests" / "cliquets_du_droit_date" / "par_regime.yaml"
 #: Les copies d'avant réforme encore dans le dépôt.
 COPIES_D_AVANT_REFORME = ()
 #: Les versions que le moteur lit, sans leurs deux preuves ni ce qui manque.
@@ -109,13 +75,21 @@ def _baisse_seulement(nombre: int, pose: int, quoi: str) -> None:
     assert nombre <= pose, f"{nombre} {quoi}, le cliquet en admet {pose} : il ne peut que baisser"
 
 
-def _valeurs_de_repli() -> int:
-    return len(outils.valeurs_de_repli(outils.blocs_des_regimes()))
+def _valeurs_de_repli() -> dict[str, int]:
+    """Les valeurs de repli à côté d'un renvoi, par régime."""
+    comptes: dict[str, int] = {}
+    for regime, *_ in outils.valeurs_de_repli(outils.blocs_des_regimes()):
+        comptes[regime] = comptes.get(regime, 0) + 1
+    return comptes
 
 
-def _renvois_sans_texte() -> int:
-    series = outils.renvois(outils.blocs_des_regimes())
-    return sum(1 for s in series if outils.texte_cite(s) is None)
+def _renvois_sans_texte() -> dict[str, int]:
+    """Les renvois sans texte cité, par régime."""
+    comptes: dict[str, int] = {}
+    for serie in outils.renvois(outils.blocs_des_regimes()):
+        if outils.texte_cite(serie) is None:
+            comptes[serie["regime"]] = comptes.get(serie["regime"], 0) + 1
+    return comptes
 
 
 def _versions_lues(garder) -> int:
@@ -141,11 +115,23 @@ def _constantes_du_droit() -> list[dict]:
             if entree["classe"] == "droit"]
 
 
+#: Ce que compte chaque section de ``PAR_REGIME``, régime par régime : la
+#: fabrique l'abaisse (``scripts/abaisser_cliquets.py``), un test la compare.
+COMPTES_PAR_REGIME = {
+    "valeurs_de_repli": _valeurs_de_repli,
+    "renvois_sans_texte": _renvois_sans_texte,
+}
+
+
+def bornes_par_regime() -> dict[str, dict[str, int]]:
+    """Les bornes de ``PAR_REGIME``, section par section."""
+    lues = yaml.safe_load(PAR_REGIME.read_text(encoding="utf-8")) or {}
+    return {section: dict(lues.get(section) or {}) for section in COMPTES_PAR_REGIME}
+
+
 #: Ce que compte chaque borne, par son nom : la fabrique l'abaisse
 #: (``scripts/abaisser_cliquets.py``), chaque test la compare.
 COMPTES = {
-    "VALEURS_DE_REPLI": _valeurs_de_repli,
-    "RENVOIS_SANS_TEXTE": _renvois_sans_texte,
     "VERSIONS_SANS_PREUVES": _versions_sans_preuves,
     "VERSIONS_LUES_SANS_TRACE": _versions_lues_sans_trace,
     "CONSTANTES_A_MIGRER": lambda: len(_constantes_du_droit()),
@@ -354,19 +340,70 @@ def test_un_renvoi_cite_son_texte_a_la_ligne_ou_il_commence():
 
 # --- Les cinq cliquets, sur le dépôt ---------------------------------------
 
+def _baisse_seulement_par_regime(section: str, quoi: str) -> None:
+    bornes = bornes_par_regime()[section]
+    montes = {regime: (compte, bornes.get(regime, 0))
+              for regime, compte in COMPTES_PAR_REGIME[section]().items()
+              if compte > bornes.get(regime, 0)}
+    assert not montes, (
+        f"{quoi} au-delà de leur borne, régime par régime (compte, borne) : {montes} ; "
+        f"le cliquet ne peut que baisser. Une hausse voulue s'écrit à la ligne du régime, "
+        f"dans {PAR_REGIME.relative_to(outils.RACINE)}, sa raison dans la note de la fiche")
+
+
 def test_les_valeurs_de_repli_des_renvois_ne_peuvent_que_baisser():
     """Un renvoi est le droit du régime à sa date, et perd sa valeur de repli
     (note 0009, « Le fichier de régime garde son droit propre et ses
     renvois ») ; une valeur ne se retire qu'une fois montrée morte (son
-    rectificatif du 19 novembre)."""
-    _baisse_seulement(_valeurs_de_repli(), VALEURS_DE_REPLI,
-                      "valeurs de repli à côté d'un renvoi")
+    rectificatif du 19 novembre). Bornées régime par régime."""
+    _baisse_seulement_par_regime("valeurs_de_repli", "valeurs de repli à côté d'un renvoi")
 
 
 def test_les_renvois_sans_texte_cite_ne_peuvent_que_baisser():
     """« Chaque renvoi […] prend la date du texte qui la fait, au jour et non à
-    l'année, et cite ce texte. » Un renvoi de plus naît donc cité."""
-    _baisse_seulement(_renvois_sans_texte(), RENVOIS_SANS_TEXTE, "renvois sans texte cité")
+    l'année, et cite ce texte. » Un renvoi de plus naît donc cité. Bornés
+    régime par régime."""
+    _baisse_seulement_par_regime("renvois_sans_texte", "renvois sans texte cité")
+
+
+def test_les_bornes_par_regime_sont_des_lignes_de_compteur():
+    """Une ligne par régime, faite de son nom et d'un seul nombre, rangées par
+    ordre alphabétique : deux chantiers sur deux régimes écrivent deux lignes
+    différentes, et deux baisses d'une même ligne s'additionnent
+    (``scripts/fusionner.py``, ``compteurs``), comme ``.gitattributes`` le
+    déclare."""
+    import re
+
+    lignes = PAR_REGIME.read_text(encoding="utf-8").splitlines()
+    sections = [l[:-1] for l in lignes if re.fullmatch(r"[a-z_]+:", l)]
+    assert sections == list(COMPTES_PAR_REGIME)
+    for section, bornes in bornes_par_regime().items():
+        assert list(bornes) == sorted(bornes), section
+        assert all(isinstance(n, int) and n >= 0 for n in bornes.values()), section
+    corps = [l for l in lignes if l.startswith("  ")]
+    assert all(re.fullmatch(r"  [a-z0-9_]+: \d+", l) for l in corps)
+    attributs = (outils.RACINE / ".gitattributes").read_text(encoding="utf-8")
+    assert re.search(r"^tests/cliquets_du_droit_date/par_regime\.yaml\s+merge=compteurs$",
+                     attributs, re.MULTILINE)
+
+
+def test_la_fabrique_abaisse_les_bornes_par_regime_et_ne_les_releve_jamais():
+    """``abaisser_cliquets.py`` récrit la ligne d'un régime à son compte quand
+    il est plus bas, met à zéro un régime qui n'en compte plus, et ne touche
+    jamais une ligne dont le compte monte."""
+    import importlib.util
+
+    chemin = outils.RACINE / "scripts" / "abaisser_cliquets.py"
+    specification = importlib.util.spec_from_file_location("abaisser_cliquets", chemin)
+    script = importlib.util.module_from_spec(specification)
+    specification.loader.exec_module(script)
+    texte = ("# Les bornes.\nvaleurs_de_repli:\n  agirc: 12\n  carcom: 13\n  cnbf: 3\n"
+             "renvois_sans_texte:\n  agirc: 5\n  carcom: 4\n")
+    comptes = {"valeurs_de_repli": {"agirc": 10, "carcom": 14},
+               "renvois_sans_texte": {"agirc": 5, "carcom": 2}}
+    assert script.abaisser_par_regime(texte, comptes) == (
+        "# Les bornes.\nvaleurs_de_repli:\n  agirc: 10\n  carcom: 13\n  cnbf: 0\n"
+        "renvois_sans_texte:\n  agirc: 5\n  carcom: 2\n")
 
 
 def test_les_copies_d_avant_reforme_ne_peuvent_que_partir():

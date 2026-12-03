@@ -752,16 +752,26 @@ def test_le_portage_javascript_retrouve_les_chiffres_du_modele():
     assert execution.returncode == 0, execution.stdout + execution.stderr
 
 
-def _requetes_au_hasard() -> list[dict]:
+def _requetes_au_hasard(statuts: list[str] | None = None) -> list[dict]:
     """Les requêtes du test suivant : soixante carrières tirées au hasard,
-    graine fixe, donc reproductibles."""
+    graine fixe, donc reproductibles. Chaque carrière a son propre tirage, et
+    ses statuts se tirent par ``choisir`` : un statut qui naît ne redistribue
+    pas les autres (``tests/test_tirages_stables.py``)."""
     import random
 
-    saisies = Saisies()
-    alea = random.Random(20260828)
-    statuts = list(saisies.simulateur().affiliations.codes)
+    from outils_tirage import choisir
+
+    graine = 20260828
+    if statuts is None:
+        statuts = list(Saisies().simulateur().affiliations.codes)
     requetes = []
-    for _ in range(60):
+    for rang in range(60):
+        alea = random.Random(f"{graine}:{rang}")
+        places = iter(range(100))
+
+        def tirer_un_statut() -> str:
+            return choisir(graine, rang, next(places), parmi=statuts)
+
         # Les âges sont tirés EN MOIS, et le mois de naissance avec : c'est là
         # que le portage a le plus de chances de diverger, puisque le mois
         # commande la date de liquidation, les mois cotisés de l'année du
@@ -772,7 +782,7 @@ def _requetes_au_hasard() -> list[dict]:
             "naissance": str(alea.randint(1900, 2005)),
             "naissance_mois": str(alea.randint(1, 12)),
             "sexe": alea.choice(["H", "F"]),
-            "statut": alea.choice(statuts),
+            "statut": tirer_un_statut(),
             "debut": str(debut // 12),
             "debut_mois": str(debut % 12),
             "liquidation": str(liquidation // 12),
@@ -805,7 +815,7 @@ def _requetes_au_hasard() -> list[dict]:
         ))
         for rang, age_changement in enumerate(changements, start=2):
             requete[f"metier{rang}_debut"] = str(age_changement)
-            requete[f"metier{rang}_statut"] = alea.choice(statuts)
+            requete[f"metier{rang}_statut"] = tirer_un_statut()
             requete[f"metier{rang}_salaire"] = f"{alea.uniform(0.1, 9):.3f}"
         requetes.append(requete)
     return requetes
@@ -833,7 +843,10 @@ def test_le_portage_javascript_concorde_sur_des_carrieres_tirees_au_hasard():
     assert len(sorties) == 60
     calculees = sum("resultat" in sortie for sortie in sorties)
     assert 0 < calculees < 60, f"{calculees} carrières calculées sur 60"
-    assert valeur_figee("carrières tirées au hasard", sorties) == sorties
+    # Un témoin par carrière : deux chantiers qui en déplacent chacun
+    # quelques-unes se fusionnent entrée par entrée (`.gitattributes`, `cles`).
+    for rang, sortie in enumerate(sorties):
+        assert valeur_figee(f"carrières tirées au hasard/{rang:02d}", sortie) == sortie
 
 
 @pytest.mark.parametrize("nom,champs", [

@@ -63,6 +63,7 @@ tests/temoins/droit.json        merge=cles
 tests/temoins/servis.json       merge=cles
 tests/temoins/valeurs.json      merge=cles
 tests/test_cliquets_du_droit_date.py merge=compteurs
+tests/cliquets_du_droit_date/par_regime.yaml merge=compteurs
 data/reference/textes/perimetre.yaml merge=compteurs
 
 # Les fichiers fabriqués par un script ne se fusionnent pas ligne à ligne.

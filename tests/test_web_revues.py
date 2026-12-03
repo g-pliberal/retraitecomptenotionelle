@@ -117,13 +117,18 @@ def test_le_menu_des_statuts_est_groupe_par_famille(page):
     option reste une option : le script qui grise les statuts fermés les
     parcourt par ``menu.options``, que les groupes ne cachent pas.
     """
-    from retraite_notionnelle.donnees.affiliations import FAMILLES_STATUT
+    from retraite_notionnelle.config import RACINE_DONNEES
+    from retraite_notionnelle.donnees.affiliations import FAMILLES_STATUT, Affiliations
 
     texte = page("/simuler")
     premier = re.search(r'<select id="statut".*?</select>', texte, re.S).group(0)
     groupes = re.findall(r'<optgroup label="([^"]+)">', premier)
     assert groupes == list(FAMILLES_STATUT.values())
-    assert premier.count("<option") == 79  # avec le contractuel non cadre d'avant 1971, le 3 décembre 2026
+    # Une option par statut que le registre met au menu : le compte se lit
+    # dans le registre, et la fiche qui ajoute un statut n'a rien à récrire ici.
+    affiliations = Affiliations(RACINE_DONNEES)
+    au_menu = [code for code in affiliations.codes if affiliations.au_menu(code)]
+    assert premier.count("<option") == len(au_menu) >= 79
     sncf = re.search(r'<optgroup label="Régimes spéciaux">(.*?)</optgroup>', premier).group(1)
     assert 'value="agent_sncf"' in sncf
     prive = re.search(r'<optgroup label="Salariés du privé">(.*?)</optgroup>', premier).group(1)
