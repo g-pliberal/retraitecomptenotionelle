@@ -36,7 +36,7 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 
 **La carte de justesse** (`src/retraite_notionnelle/noyau/justesse.py`, action 194). L'état de la carte des règles, ci-dessus, est un mot que la fiche déclare ; celui-ci se calcule depuis les preuves, et personne ne l'écrit. Une partie est une règle sur une période : une version de fiche, ou la fiche entière tant qu'elle n'est pas découpée. Elle est prouvée quand son texte est lu avec sa trace et qu'une grille indépendante — des valeurs attendues posées depuis le seul texte, sans lire le code, sur chaque seuil de la règle — est verte ; un exemple officiel, un autre moteur ou le simulateur d'une caisse en sont des témoins, qui ne prouvent pas seuls.
 
-**22 parties prouvées sur 1202**, dont 10 avec témoin et 12 au texte seul. 19 fausses (section 2), 750 approchées, 267 non vérifiées, 144 hors champ. Un cliquet tient les parties prouvées (`tests/cliquets_de_justesse/prouvees.yaml`) : aucune ne recule sans le dire.
+**22 parties prouvées sur 1202**, dont 10 avec témoin et 12 au texte seul. 19 fausses (section 2), 751 approchées, 266 non vérifiées, 144 hors champ. Un cliquet tient les parties prouvées (`tests/cliquets_de_justesse/prouvees.yaml`) : aucune ne recule sans le dire.
 
 | Famille de régimes | Parties | Prouvées | Fausses | Approchées | Non vérifiées | Hors champ | Texte tracé | Témoignées par un exemple officiel |
 |---|---|---|---|---|---|---|---|---|
@@ -45,11 +45,11 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 | fonction publique | 274 | 13 | 7 | 144 | 65 | 45 | 92 | 36 |
 | artisans, commerçants et autres non-salariés | 249 | 20 | 4 | 154 | 56 | 15 | 97 | 46 |
 | régimes agricoles | 289 | 22 | 6 | 177 | 71 | 13 | 126 | 49 |
-| libéraux et avocats | 325 | 13 | 0 | 225 | 64 | 23 | 139 | 30 |
+| libéraux et avocats | 325 | 13 | 0 | 226 | 63 | 23 | 139 | 30 |
 | régimes spéciaux | 277 | 22 | 2 | 171 | 64 | 18 | 71 | 33 |
 | retraite additionnelle, en capitalisation | 40 | 5 | 3 | 11 | 10 | 11 | 9 | 13 |
 | sans famille | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
-| toute la carte | 1202 | 22 | 19 | 750 | 267 | 144 | 463 | 94 |
+| toute la carte | 1202 | 22 | 19 | 751 | 266 | 144 | 463 | 94 |
 
 Une partie compte dans chaque famille de ses régimes, et une fois dans le total. Parmi les 1202 parties, 196 sont des versions supposées, qu'aucune grille ne peut prouver tant que leur texte n'est pas retrouvé ; 56 ont un exemple officiel que leur fiche cite sans dire pour quelle version, et qui ne témoigne donc pour aucune. Les confrontations aux autres moteurs que 43 fiches racontent en prose ne valent pas témoin : rien n'y dit, cas par cas, ce qui concorde. La carte ne connaît encore que les règles : les barèmes, les régimes de bout en bout, les cas types et les totaux n'y ont pas leurs preuves (section 4).
 
@@ -573,7 +573,7 @@ Et 40 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
   | `regimes` | 1 |
 
 - **Les textes** : 622 rédactions à rattacher à une version de la fiche qui les cite, 6 182 à examiner, et 9 051 sans statut, que le cliquet tient à 9 051 au plus. Les textes qui en ont le plus : `css` 4 630, `decret_46_2769` 938, `rural` 834, `cpcmr` 544, `decret_90_1215` 319 (`python scripts/textes.py`).
-- **La loi modifiée** (note de décision 0009, sixième cliquet) : 2 rédactions inscrites depuis la pose attendent la réponse d'une fiche, la suite échoue après le 2026-12-16 ; et, d'avant la pose, 1 dont la fiche ne dit rien et 428 qu'elle cite sans y répondre, que le cliquet tient à 0 et 428 au plus (`python scripts/textes.py --sans-reponse`).
+- **La loi modifiée** (note de décision 0009, sixième cliquet) : 2 rédactions inscrites depuis la pose attendent la réponse d'une fiche, la suite échoue après le 2026-12-16 ; et, d'avant la pose, 0 dont la fiche ne dit rien et 428 qu'elle cite sans y répondre, que le cliquet tient à 0 et 428 au plus (`python scripts/textes.py --sans-reponse`).
 - **Les relectures prévues les plus proches** : 2026-11-30 (`majoration_dix_pour_cent`) ; 2026-12-31 (`age_legal_par_generation`) ; 2026-12-31 (`agirc_arrco_valeur_achat`) ; 2026-12-31 (`carriere_longue`) ; 2026-12-31 (`certification_legi_perimee`).
 - **Les régimes hors champ** : 22, chacun avec sa raison dans l'inventaire.
 

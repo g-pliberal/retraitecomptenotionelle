@@ -1,0 +1,144 @@
+schema_version: 1
+id: atc_icna_complement_individuel
+intitule: >-
+  L'ingénieur radié des cadres depuis le 1er janvier 2012 par limite d'âge ou pour
+  invalidité sans avoir le pourcentage maximum de sa pension civile reçoit, pendant
+  treize ans et en plus de l'allocation, un complément individuel temporaire fixé à sa
+  radiation et jamais revalorisé.
+domaine: depart_anticipe
+regimes: [atc_icna]
+etape: liquider_chaque_regime
+face: droit
+etat: pas_encore_modelisee
+lit:
+  - la date et le motif de la radiation (limite d'âge ou invalidité seulement)
+  - le traitement indiciaire brut annuel de L. 15 CPCM
+  - la durée d'assurance tous régimes, plafonnée à la durée requise ; la durée requise du taux plein
+  - l'espérance de vie à soixante ans de l'INSEE ; la limite d'âge de l'agent
+  - depuis le 22 août 2025, les majorations de L. 12 bis et L. 12 ter, à exclure quand elles réduisent le complément
+ecrit:
+  - le complément annuel, servi treize ans, non revalorisé
+dates_qui_decident:
+  - radiation   # « défini pour les treize années au moment de la cessation des services »
+versions:
+  - id: sans_complement
+    statut: lue
+    textes:
+      - {id: LEGIARTI000030024692, article: "loi n° 89-1007, art. 6-1, II", en_vigueur: 2015-01-01, lu_le: 2026-11-24, citation: "« radiés des cadres par limite d'âge ou pour invalidité à compter du 1er janvier 2012 »"}
+    nee_de: LEGIARTI000030024692
+    bornes:
+      radiation: [null, 2012-01-01]
+    contenu:
+      droit: aucun complément
+    exemples: aucun trouvé
+    exemples_cherches: >-
+      le 24 novembre 2026 : la note technique de la DGAC du 29 septembre 2017 (§ 5.1) donne
+      les taux par période d'un radié du 1er juillet 2015, sans montant ; elle entrera aux
+      exemples officiels quand le moteur servira l'allocation ; sans objet
+  - id: formule_2016
+    statut: lue
+    textes:
+      - {id: LEGIARTI000030024692, article: "art. 6-1, II, créé par la loi n° 2014-1654, art. 124", en_vigueur: 2015-01-01}
+      - {id: LEGIARTI000033737533, article: "décret n° 2016-1892, art. 1er", en_vigueur: 2016-12-30, lu_le: 2026-11-24}
+    nee_de: LEGIARTI000030024692
+    bornes:
+      radiation: [2012-01-01, 2025-08-22]
+    contenu:
+      beneficiaire: >-
+        radié par limite d'âge ou pour invalidité « lorsqu'ils n'ont pas pu acquérir la
+        durée des services et bonifications nécessaire pour obtenir le pourcentage
+        maximum » de L. 13 ; jamais sur sa demande
+      droit: >-
+        CIT = TIB x 75 % x [Min(DA ; Max(150 ; DAR - 16)) / Max(150 ; DAR - 16) - DA / DAR]
+        x (DMR + 60 - LA) / 13, par an, jamais négatif, pendant la durée de l'allocation,
+        cumulé avec elle
+      reversion: >-
+        « Le second alinéa du même I s'applique au complément individuel temporaire » :
+        le second alinéa du I est celui des ayants droit (fiche atc_icna_allocation,
+        `reversion`) ; le complément se reverse comme l'allocation. Le II ne dit rien du
+        cumul du complément avec une rémunération
+      parametres:
+        duree_mois: 156
+        plancher_trimestres: 150
+        ecart_trimestres: 16
+        revalorisation: aucune
+      lecture: >-
+        le terme entre crochets est la part de pension qui manque à l'agent par rapport à
+        une durée requise allégée de seize trimestres (au moins 150) ; (DMR + 60 - LA) les
+        années de retraite espérées au-delà de la limite d'âge ; la somme est étalée sur
+        treize ans
+    exemples: aucun trouvé
+    exemples_cherches: >-
+      le 24 novembre 2026 : la note technique de la DGAC du 29 septembre 2017 (§ 5.1) donne
+      les taux par période d'un radié du 1er juillet 2015, sans montant ; elle entrera aux
+      exemples officiels quand le moteur servira l'allocation ; aucun publié ; cas 6 de cas_chiffres.py, calculé à la main sous hypothèses
+  - id: majorations_exclues
+    statut: lue
+    textes:
+      - {id: LEGIARTI000052121381, article: "décret n° 2016-1892, art. 1-1 (décret n° 2025-833)", en_vigueur: 2025-08-22, lu_le: 2026-11-24}
+    nee_de: LEGIARTI000052121381
+    bornes:
+      radiation: [2025-08-22, null]
+    contenu:
+      droit: la formule de 2016 ; les majorations de L. 12 bis et L. 12 ter sortent de DA quand elles diminuent le complément
+      lecture: >-
+        le complément se fixe à la cessation : la version se choisit à la radiation.
+        Que la caisse recalcule les compléments des radiés d'avant le 22 août 2025, le
+        décret ne le dit pas, et la pratique n'est pas connue
+    exemples: aucun trouvé
+    exemples_cherches: >-
+      le 24 novembre 2026 : ni la caisse ni la DGAC ne publient de complément chiffré
+      depuis le décret n° 2025-833 ; cas 6 de cas_chiffres.py, calculé à la main sous
+      hypothèses
+approximations:
+- version: [formule_2016, majorations_exclues]
+  ecart: >-
+    LA DMR est présumée : l'espérance de vie à soixante ans du sexe de l'agent, de l'année
+    qui précède sa radiation (data/reference/mortalite/esperances_vie.csv, e60,
+    certifiée) ; le décret dit « l'espérance de vie à soixante ans fournie par l'INSEE »
+    sans l'année ni le sexe, et la pratique de la caisse n'est pas publiée. LA DAR : la
+    durée requise de la pension civile, celle de L. 13, III pour qui peut liquider avant
+    soixante ans (duree_requise_avant_soixante_ans.csv) ; ce III est abrogé au
+    1er septembre 2023 (LEGIARTI000047452824) et ne survit, par l'article 10, XXIV de la
+    loi n° 2023-270, que pour les nés avant le 1er septembre 1971 : pour un ICNA plus
+    jeune, la durée requise de L. 13, I. Le second alinéa du I, que le II applique au
+    complément, est lu dans le texte de 1997 (deux alinéas, le second celui des ayants
+    droit) ; le découpage des rédactions depuis 2006 n'est pas vérifié au fac-similé
+  effet: >-
+    au cas 6, 4 639,42 € par an avec l'espérance de vie des hommes, 5 384,71 € avec celle
+    des femmes ; non servi par le moteur
+- version: [majorations_exclues]
+  ecart: >-
+    la borne du 22 août 2025 est présumée : le décret n° 2025-833 dit seulement « le
+    texte entre en vigueur le lendemain de sa publication », sans mesure transitoire ;
+    la version se choisit donc à la radiation, et les compléments des radiés d'avant
+    ne sont pas recalculés
+  effet: >-
+    nul pour qui n'a pas de majoration de L. 12 bis ou L. 12 ter ; non mesuré sinon, le
+    moteur ne sert pas le complément
+textes_sans_effet:
+- id: LEGIARTI000053279787
+  article: loi n° 89-1007, article 6-1
+  en_vigueur: 2025-12-31
+  motif: >-
+    la rédaction de la loi n° 2025-1403 ne change que le cumul de l'allocation avec une
+    rémunération (« sauf dans les cas prévus au C du III de l'article L. 161-22 du code
+    de la sécurité sociale », au lieu du I de L. 86 du code des pensions), pour une
+    première pension de base depuis le 1er janvier 2027 ; ni les bénéficiaires ni la
+    formule du complément individuel (fiche `atc_icna_allocation`)
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-11-24
+  a_relire:
+    - Un complément publié par la caisse ou la DGAC, avec ses données, qui dirait l'année et le sexe de la DMR.
+    - Le découpage en alinéas du I de l'article 6-1 depuis la loi n° 2006-1771, au fac-similé, qui dit le « second alinéa » que le II applique au complément.
+  lectures:
+    - {type: legifrance, reference: "loi n° 89-1007, art. 6-1, II ; décret n° 2016-1892, art. 1er et 1-1", date: 2026-11-24}
+    - {type: autre, reference: "Bulletin officiel : note technique de la DGAC du 29 septembre 2017, § 5.1", date: 2026-11-24}
+historique:
+  - 2026-11-24 — née de la version `complement_individuel` de atc_icna_allocation, qui mêlait deux prestations sous une borne qui n'était que de l'une.
+effet: >-
+  pour le cas 6 (radié par limite d'âge en 2025 avec 156 trimestres sur 167),
+  4 639,42 € par an pendant treize ans, 60 312,44 € en tout, que le moteur ne sert pas.
+
+# ---------------------------------------------------------------------------
