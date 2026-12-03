@@ -18,3 +18,8 @@ tests/test_textes.py::test_la_liste_du_depot_tient_et_son_cliquet_est_juste test
 # du panorama, les référents et les affirmations du site.
 tests/test_prose_ancres.py tests/test_avantages.py::test_toute_fiche_qui_sert_un_avantage_a_sa_ligne_d_inventaire tests/test_avantages.py::test_une_fiche_hors_inventaire_existe_et_dit_pourquoi tests/test_web_revues.py::test_aucune_page_ne_compte_plus_de_quatre_systemes tests/test_controle_drees_panorama.py::test_la_garantie_de_la_page_sert_plus_de_monde_et_coute_plus_que_l_aspa_et_l_asv tests/test_cout.py::test_les_trimestres_pour_enfants_datent_le_taux_plein
 tests/test_referents.py::test_nos_retraites_ouvre_decote_et_surcote_comme_le_depot_sauf_ses_erreurs tests/test_referents.py::test_le_droit_au_31_aout_2023_garde_les_trimestres_d_enfant_reputes_cotises tests/test_affirmations.py::test_le_controle_passe
+# La cohérence des registres que chaque fiche de régime écrit — inventaire,
+# routage des statuts, articles pivots —, dont le manque a rougi main le
+# 3 décembre 2026 ; sans elle, trois fiches menées de front s'arrêteraient
+# toutes au même rouge (tests/test_registres_ranges.py).
+tests/test_donnees.py tests/test_registres_ranges.py

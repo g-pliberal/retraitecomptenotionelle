@@ -33,3 +33,19 @@ def test_les_articles_pivots_sont_ranges_par_ordre_alphabetique_dans_chaque_fami
         assert regimes == sorted(regimes), (
             f"{PIVOTS.name} : un régime se range à sa place alphabétique dans sa "
             f"famille, non à la fin ({regimes})")
+
+
+def test_les_registres_que_chaque_fiche_ecrit_se_verifient_avant_l_envoi():
+    """Le 3 décembre 2026, main a rougi d'une fiche oubliée dans le routage
+    des statuts et dans les articles pivots (``test_donnees.py``), que la
+    suite rapide ne joue pas. Avec plusieurs chantiers de front, un rouge en
+    arrête plusieurs : la cohérence des registres se joue au filet d'avant
+    envoi (``scripts/pousser.sh``), sur le travail de tous réuni."""
+    from retraite_notionnelle.config import RACINE_DONNEES
+
+    filet = (RACINE_DONNEES.parent / "tests" / "filet_avant_envoi.txt").read_text(
+        encoding="utf-8")
+    lots = [ligne.split() for ligne in filet.splitlines()
+            if ligne.strip() and not ligne.startswith("#")]
+    au_filet = {test for lot in lots for test in lot}
+    assert {"tests/test_donnees.py", "tests/test_registres_ranges.py"} <= au_filet

@@ -31,6 +31,10 @@ l'option A : les retirer.
 - *Les articles pivots.* Rangés par ordre alphabétique dans chaque famille,
   et `tests/test_registres_ranges.py` le tient : deux régimes ne s'ajoutent
   plus à la même fin de famille.
+- *Le filet d'avant envoi* joue aussi `test_donnees.py`, la cohérence des
+  registres que chaque fiche écrit, dont le manque a rougi main le jour même :
+  avec plusieurs chantiers de front, un rouge en arrêterait plusieurs. Sept
+  secondes de plus.
 
 **Reste.** Les vrais croisements restent des conflits, et c'est voulu : deux
 chantiers sur un même régime, ou dont l'un déplace les cas de l'autre (l'UNIRS
