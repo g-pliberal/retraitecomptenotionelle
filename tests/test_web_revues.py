@@ -163,16 +163,39 @@ def test_la_page_cas_types_ouvre_sur_la_proposition():
     assert "génération 2000, système 4" in corps
 
 
-#: Les tournures où un nombre écrit en toutes lettres NE compte pas les
-#: systèmes. Sans cette liste, le contrôle ci-dessous se déclencherait sur des
-#: phrases justes : un indice qui vaut « près de cinq fois les prix » n'a rien
-#: à voir avec le nombre de systèmes comparés.
-COMPTES_LEGITIMES = (
-    "fois les prix",
-    # La part répartie de la CAVP, « cinq fois la cotisation de référence »
-    # (décret n° 49-580, article 2), que la page des caisses cite.
-    "fois la cotisation de",
-)
+def decomptes_perimes(texte: str) -> list[str]:
+    """Les passages du texte qui comptent plus de quatre systèmes, par TROIS
+    FORMES : un numéro de système au-delà de quatre ; un décompte en toutes
+    lettres suivi d'un mot qui désigne les systèmes ; « calculée N fois » ou
+    « calculée de N façons », quel que soit N. « N fois » seul n'en est pas
+    une : c'est un multiplicateur (« cinq fois la cotisation de référence »,
+    « près de cinq fois les prix »), sur lequel le contrôle a sonné à tort le
+    2 décembre 2026 (geste 8 du diagnostic de la suite)."""
+    motifs = (
+        r"\b(?:systèmes?|scénarios?) [5-9]\b",
+        r"\b(?:cinq|six|sept|huit|neuf) "
+        r"(?:systèmes?|scénarios?|calculs?|montants?|courbes?|barres?|façons?)\b",
+        r"calculées? (?:de )?(?!quatre)\w+ (?:fois|façons)",
+    )
+    return [texte[max(0, t.start() - 50):t.end() + 50]
+            for motif in motifs for t in re.finditer(motif, texte, re.I)]
+
+
+@pytest.mark.parametrize("phrase, faute", [
+    ("Votre carrière, calculée six fois", True),
+    ("Six calculs pour votre carrière", True),
+    ("les six systèmes comparés", True),
+    ("le système 5", True),
+    ("calculée de cinq façons", True),
+    # Un multiplicateur ne compte pas les systèmes : le détecteur a sonné le
+    # 2 décembre 2026 sur une citation de la CAVP (geste 8 du diagnostic).
+    ("cinq fois la référence", False),
+    ("près de cinq fois les prix", False),
+    ("six fois le plafond de la sécurité sociale", False),
+    ("calculée quatre fois", False),
+])
+def test_un_decompte_perime_se_reconnait_a_sa_forme(phrase, faute):
+    assert bool(decomptes_perimes(phrase)) is faute, decomptes_perimes(phrase)
 
 
 @pytest.mark.parametrize("chemin", list(TITRES))
@@ -188,11 +211,8 @@ def test_aucune_page_ne_compte_plus_de_quatre_systemes(chemin):
     publier, qui portait la même phrase et qui voyage sans le site autour
     d'elle.
 
-    Il ne cherche donc plus des tournures connues, mais TROIS FORMES :
-
-    * un numéro de système au-delà de quatre, qui n'a plus de référent ;
-    * un décompte en toutes lettres suivi d'un mot qui désigne les systèmes ;
-    * « calculée N fois » ou « calculée de N façons », quel que soit N.
+    Il ne cherche donc plus des tournures connues, mais trois formes
+    (:func:`decomptes_perimes`).
 
     Le compte du MODÈLE n'est pas visé : il en calcule toujours six, et les
     commentaires du code le disent. Ce test ne lit que ce qui s'affiche, sur
@@ -203,29 +223,8 @@ def test_aucune_page_ne_compte_plus_de_quatre_systemes(chemin):
                    if chemin == "/simuler" else {})[1]
     texte = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", corps)))
 
-    def fautes(motif: str) -> list[str]:
-        # La tournure légitime se reconnaît à ce qui SUIT le nombre — « cinq
-        # fois les prix » —, donc sur la fenêtre, pas sur la correspondance,
-        # qui s'arrête au mot compté.
-        trouvees = []
-        for t in re.finditer(motif, texte, re.I):
-            fenetre = texte[t.start():t.end() + 24]
-            if any(bon in fenetre for bon in COMPTES_LEGITIMES):
-                continue
-            trouvees.append(texte[max(0, t.start() - 50):t.end() + 50])
-        return trouvees
-
-    numeros = fautes(r"\b(?:systèmes?|scénarios?) [5-9]\b")
-    assert not numeros, f"{chemin} : un numéro au-delà de quatre — {numeros}"
-
-    decomptes = fautes(
-        r"\b(?:cinq|six|sept|huit|neuf) "
-        r"(?:systèmes?|scénarios?|calculs?|montants?|courbes?|barres?|façons?|fois)\b"
-    )
-    assert not decomptes, f"{chemin} : un décompte périmé — {decomptes}"
-
-    calculees = fautes(r"calculées? (?:de )?(?!quatre)\w+ (?:fois|façons)")
-    assert not calculees, f"{chemin} : « calculée » mal comptée — {calculees}"
+    fautes = decomptes_perimes(texte)
+    assert not fautes, f"{chemin} : plus de quatre systèmes comptés — {fautes}"
 
 
 
