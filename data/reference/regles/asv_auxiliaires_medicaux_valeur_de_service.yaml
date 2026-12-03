@@ -194,6 +194,22 @@ approximations:
   effet: >-
     surestime la pension servie des années après la liquidation, d'autant plus que la part
     d'avant 2006 est grande
+- version: [index_amv_de_l_exercice]
+  ecart: >-
+    l'index AMV de 2007 n'est pas lu : la valeur de service le présume à 2,60 € de 2008
+    projetés sur les prix (2,53 € en 2007), quand la cotisation de la fiche de régime le
+    présume à 2,20 € (88 € = 40 × 2,20 €, le tiers des « 264 euros par an en 2007 » de la
+    réponse à la question écrite n° 36827) ; les deux lectures que laisse la réponse sont
+    retenues chacune d'un côté, faute de série
+  effet: >-
+    la pension d'avant 2008 au plus haut des deux lectures (+15 % sur 2,20 €) ; la
+    cotisation, qui ne fait que le compte notionnel, au plus bas
+- version: [grille_de_2008_exercice_2010, grille_de_2008_depuis_2011]
+  ecart: >-
+    les points depuis 2006 gardent la valeur du régime projetée en arrière sur les prix
+    depuis 1,49 € de 2025 : 1,166742 € en 2010, quand le texte la porte à 1,20 € en 2009,
+    revalorisée ensuite
+  effet: environ 3 % sur les points depuis 2006, une petite part de la pension
 textes_sans_effet:
 - id: LEGIARTI000026799784
   article: article L. 645-5 du code de la sécurité sociale

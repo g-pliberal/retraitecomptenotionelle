@@ -4,8 +4,9 @@ intitule: >-
   Prestations complémentaires de vieillesse des directeurs de laboratoire non médecins :
   depuis le second semestre 2007, les points acquis avant 2006 sont servis à une valeur
   propre à leur tranche de cinq années d'acquisition — de 1,40 € pour 1977 à 1981 à 0,35 €
-  pour 2002 à 2005, jusqu'en 2010 —, revalorisée depuis 2011 comme celle des points acquis
-  depuis 2006 ; avant 2007, une seule valeur, la lettre-clé KB.
+  pour 2002 à 2005, jusqu'en 2010 —, revalorisée sur les prix en 2011 et 2012, gelée de
+  2013 à 2020, puis revalorisée de L. 161-25 moins un demi-point ; avant 2007, une seule
+  valeur, la lettre-clé KB.
 domaine: points
 regimes: [asv_directeurs_laboratoire]
 etape: liquider_chaque_regime
@@ -61,6 +62,40 @@ versions:
   exemples_cherches: >-
     le 24 novembre 2026, aux guides de la CNAVPL (2025) et de la caisse, et aux réponses
     ministérielles : aucun exemple chiffré de cette grille n'est publié
+- id: grille_de_2007_second_semestre
+  statut: lue
+  textes:
+  - id: LEGIARTI000006263091
+    article: décret n° 2007-597 du 24 avril 2007, article 3, II, 2°
+    en_vigueur: 2007-04-26
+    citation: >-
+      « a) […] années 1977 à 1981 : […] 1,40 euros pour le second semestre de l'exercice
+      2007 et les exercices 2008, 2009 et 2010. b) […] années 1982 à 1986 : […] 1,20 euros
+      […]. c) […] années 1987 à 1991 : […] 1,00 euros […]. d) […] années 1992 à 1996 : […]
+      0,80 euros […]. e) […] années 1997 à 2001 : […] 0,55 euros […]. f) […] années 2002
+      à 2005 : […] 0,35 euros […]. »
+  bornes:
+    liquidation.date_effet: [2007-07-01, 2008-01-01]
+  contenu:
+    parametres:
+      tranches:
+      - {acquis_de: null, acquis_jusqu_en: 1981, valeur_euros: 1.40}
+      - {acquis_de: 1982, acquis_jusqu_en: 1986, valeur_euros: 1.20}
+      - {acquis_de: 1987, acquis_jusqu_en: 1991, valeur_euros: 1.00}
+      - {acquis_de: 1992, acquis_jusqu_en: 1996, valeur_euros: 0.80}
+      - {acquis_de: 1997, acquis_jusqu_en: 2001, valeur_euros: 0.55}
+      - {acquis_de: 2002, acquis_jusqu_en: 2005, valeur_euros: 0.35}
+      - {acquis_de: 2006, acquis_jusqu_en: null, valeur_euros: 0.30}
+      revalorisation_des_tranches: aucune
+    droit: >-
+      la valeur de chaque tranche ; « 0,30 euros pour le second semestre de l'exercice
+      2007 » aux points depuis 2006 (III)
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    aucun exemple publié par la caisse ; calcul posé au texte : directeur né en janvier 1945, conventionné de 1982 à 2009, parti
+    en 2010 : 655 points × 1,20 € + 655 × 1,00 € + 655 × 0,80 € + 655 × 0,55 € + 524 ×
+    0,35 € = 2 508,65 €, plus les points depuis 2006 à la valeur du régime
+    (`tests/test_asv_tranches.py`)
 - id: grille_de_2007_jusqu_en_2010
   statut: lue
   textes:
@@ -74,7 +109,7 @@ versions:
       0,80 euros […]. e) […] années 1997 à 2001 : […] 0,55 euros […]. f) […] années 2002
       à 2005 : […] 0,35 euros […]. »
   bornes:
-    liquidation.date_effet: [2007-07-01, 2011-01-01]
+    liquidation.date_effet: [2008-01-01, 2011-01-01]
   contenu:
     parametres:
       tranches:
@@ -94,7 +129,7 @@ versions:
     en 2010 : 655 points × 1,20 € + 655 × 1,00 € + 655 × 0,80 € + 655 × 0,55 € + 524 ×
     0,35 € = 2 508,65 €, plus les points depuis 2006 à la valeur du régime
     (`tests/test_asv_tranches.py`)
-- id: grille_de_2007_revalorisee
+- id: grille_de_2007_exercice_2011
   statut: lue
   textes:
   - id: LEGIARTI000006263091
@@ -104,57 +139,112 @@ versions:
       « A compter de l'exercice 2011, ces valeurs de service sont revalorisées conformément
       à l'évolution annuelle moyenne des prix à la consommation hors tabac de l'année
       précédente. »
+  bornes:
+    liquidation.date_effet: [2011-01-01, 2012-01-01]
+  contenu:
+    parametres:
+      tranches:
+      - {acquis_de: null, acquis_jusqu_en: 1981, valeur_euros: 1.4213}
+      - {acquis_de: 1982, acquis_jusqu_en: 1986, valeur_euros: 1.2183}
+      - {acquis_de: 1987, acquis_jusqu_en: 1991, valeur_euros: 1.0152}
+      - {acquis_de: 1992, acquis_jusqu_en: 1996, valeur_euros: 0.8122}
+      - {acquis_de: 1997, acquis_jusqu_en: 2001, valeur_euros: 0.5584}
+      - {acquis_de: 2002, acquis_jusqu_en: 2005, valeur_euros: 0.3553}
+      revalorisation_des_tranches: aucune
+    droit: >-
+      les valeurs de 2010, revalorisées des prix de 2010 (1,01522, série des prix du dépôt)
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, aux guides de la CNAVPL (2025) et de la caisse, et aux réponses
+    ministérielles : aucun exemple chiffré de cette grille n'est publié
+- id: grille_de_2007_gelee_de_2013_a_2020
+  statut: lue
+  textes:
+  - id: LEGIARTI000025678937
+    article: décret n° 2007-597, article 3, II
+    en_vigueur: 2013-01-01
+    citation: >-
+      pour les exercices « 2013 à 2020 inclus, d'un pourcentage égal à l'évolution annuelle
+      moyenne des prix à la consommation hors tabac de l'année précédente, diminué de deux
+      points. Toutefois, pour ces mêmes exercices, lorsque l'évolution […] est inférieure à
+      2 %, il n'est pas procédé à une revalorisation des valeurs de service »
+  bornes:
+    liquidation.date_effet: [2012-01-01, 2022-01-01]
+  contenu:
+    parametres:
+      tranches:
+      - {acquis_de: null, acquis_jusqu_en: 1981, valeur_euros: 1.4513}
+      - {acquis_de: 1982, acquis_jusqu_en: 1986, valeur_euros: 1.244}
+      - {acquis_de: 1987, acquis_jusqu_en: 1991, valeur_euros: 1.0367}
+      - {acquis_de: 1992, acquis_jusqu_en: 1996, valeur_euros: 0.8293}
+      - {acquis_de: 1997, acquis_jusqu_en: 2001, valeur_euros: 0.5702}
+      - {acquis_de: 2002, acquis_jusqu_en: 2005, valeur_euros: 0.3628}
+      revalorisation_des_tranches: aucune
+    droit: >-
+      les valeurs de 2010 revalorisées des prix de 2010 et de 2011 (1,0366614) pour
+      l'exercice 2012, puis gelées : l'inflation hors tabac n'a atteint 2 % aucune année de
+      2012 à 2019, et le texte ne revalorise que de l'excédent sur deux points ; l'exercice
+      2021 est présumé gelé de même
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, aux guides de la CNAVPL (2025) et de la caisse, et aux réponses
+    ministérielles : aucun exemple chiffré de cette grille n'est publié
+- id: grille_de_2007_depuis_2022
+  statut: lue
+  textes:
   - id: LEGIARTI000046813849
     article: décret n° 2007-597, article 3
     en_vigueur: 2022-12-25
     citation: >-
-      revalorisation des exercices « 2013 à 2020 inclus, d'un pourcentage égal à
-      l'évolution annuelle moyenne des prix à la consommation hors tabac de l'année
-      précédente, diminué de deux points » ; « diminué de 0,50 point à compter de
+      « le montant de cette valeur de service est revalorisé chaque année sur la base du
+      coefficient mentionné à l'article L. 161-25 […], diminué de 0,50 point à compter de
       l'exercice 2022 et jusqu'à l'exercice 2034 »
   bornes:
-    liquidation.date_effet: [2011-01-01, null]
+    liquidation.date_effet: [2022-01-01, null]
   contenu:
     parametres:
       tranches:
-      - {acquis_de: null, acquis_jusqu_en: 1981, valeur_euros: 1.40}
-      - {acquis_de: 1982, acquis_jusqu_en: 1986, valeur_euros: 1.20}
-      - {acquis_de: 1987, acquis_jusqu_en: 1991, valeur_euros: 1.00}
-      - {acquis_de: 1992, acquis_jusqu_en: 1996, valeur_euros: 0.80}
-      - {acquis_de: 1997, acquis_jusqu_en: 2001, valeur_euros: 0.55}
-      - {acquis_de: 2002, acquis_jusqu_en: 2005, valeur_euros: 0.35}
+      - {acquis_de: null, acquis_jusqu_en: 1981, valeur_euros: 1.4513}
+      - {acquis_de: 1982, acquis_jusqu_en: 1986, valeur_euros: 1.244}
+      - {acquis_de: 1987, acquis_jusqu_en: 1991, valeur_euros: 1.0367}
+      - {acquis_de: 1992, acquis_jusqu_en: 1996, valeur_euros: 0.8293}
+      - {acquis_de: 1997, acquis_jusqu_en: 2001, valeur_euros: 0.5702}
+      - {acquis_de: 2002, acquis_jusqu_en: 2005, valeur_euros: 0.3628}
       revalorisation_des_tranches: comme_le_point
-      revalorisees_depuis: 2010
+      revalorisees_depuis: 2021
     droit: >-
-      les valeurs de 2010, revalorisées depuis 2011 par les mêmes règles que celle des
-      points depuis 2006 : le moteur les fait suivre la valeur de service du régime depuis
-      2010
+      les valeurs gelées, revalorisées depuis 2022 comme le point du régime, que le modèle
+      fait suivre les prix (le texte : L. 161-25 moins 0,5 point)
   exemples: aucun trouvé
   exemples_cherches: >-
     le 24 novembre 2026, aux guides de la CNAVPL (2025) et de la caisse, et aux réponses
     ministérielles : aucun exemple chiffré de cette grille n'est publié
 approximations:
-- version: [grille_de_2007_revalorisee]
+- version: [grille_de_2007_depuis_2022]
   ecart: >-
-    la valeur du régime, que les tranches suivent, est celle de la fiche de régime : 0,3927 €
-    de 2025 projetés sur les prix, et non la suite des revalorisations de l'article 3 (prix
-    moins deux points de 2013 à 2020, L. 161-25 moins 0,5 point depuis 2022)
-  effet: >-
-    les tranches suivent les prix depuis 2010 au lieu des revalorisations moindres du texte :
-    surestimées d'environ 1,5 % l'an de 2013 à 2020
-- version: [grille_de_2007_premier_semestre, grille_de_2007_jusqu_en_2010]
+    depuis 2022, les tranches suivent la valeur de service du régime, que le modèle projette
+    sur les prix (0,3927 € de 2025), au lieu du coefficient de L. 161-25 diminué de 0,5 point
+  effet: environ 0,5 % l'an de trop sur les points d'avant 2006 depuis 2022
+- version: [grille_de_2007_gelee_de_2013_a_2020]
   ecart: >-
-    la pension en cours de service suit la grille (1,92 € puis 1,40 € à 0,35 €) ; le modèle
-    la revalorise sur les prix
-  effet: surestime la pension servie d'une liquidation du premier semestre 2007
+    l'exercice 2021 est présumé gelé : ni la rédaction du 31 décembre 2020
+    (LEGIARTI000042907308) ni celle de 2022 ne disent sa revalorisation dans ce qui est lu
+  effet: au plus l'inflation de 2020 (0,5 %) sur les points d'avant 2006
+- version: [grille_de_2007_premier_semestre, grille_de_2007_second_semestre,
+    grille_de_2007_jusqu_en_2010, grille_de_2007_exercice_2011, grille_de_2007_gelee_de_2013_a_2020]
+  ecart: >-
+    la pension en cours de service suit la grille ; le modèle la revalorise sur les prix ;
+    et les points depuis 2006 gardent, de 2008 à 2021, la valeur du régime projetée en
+    arrière sur les prix depuis 2025 (0,307503 € en 2010, contre environ 0,313 € au texte)
+  effet: de 2 à 3 % sur les points depuis 2006 ; plus sur la pension servie
 code:
   interrupteurs:
     valeur_par_tranche: asv_directeurs_laboratoire_valeur_de_service
   moteur: >-
     `serviceParTranche` (liquider.js) lit la version en vigueur à la date d'effet, range
-    chaque point dans la tranche de son année d'acquisition et, depuis 2011, multiplie la
+    chaque point dans la tranche de son année d'acquisition et, depuis 2022, multiplie la
     valeur de la tranche par le rapport de la valeur du régime à la date d'effet à celle
-    de 2010 (`comme_le_point`)
+    de 2021 (`comme_le_point`)
   javascript: >-
     moteur/js/droit/liquider.js : serviceParTranche
   parametres: >-
@@ -162,7 +252,10 @@ code:
     revalorisees_depuis ; regimes/asv_directeurs_laboratoire.yaml : valeur_par_tranche,
     valeur_point_euros, valeur_point_annee
   tests:
-  - tests/test_asv_tranches.py, test_directeur_de_laboratoire_ne_en_1945_parti_en_2010
+  - >-
+    tests/test_asv_tranches.py, test_directeur_de_laboratoire_ne_en_1945_parti_en_2010,
+    test_les_tranches_du_laboratoire_gelees_de_2013_a_2020,
+    test_les_points_neufs_du_laboratoire_a_0_30_euro_au_second_semestre_2007
 historique:
 - >-
   2026-12-03 — intégrée (action 191) depuis la préparation du 24 novembre 2026 (dossier du

@@ -2641,12 +2641,12 @@
     "departs": [],
     "liquidation_ouverte": false,
     "motif_ouverture": "non_ouverte",
-    "pension_annuelle": 16590.790613684152,
+    "pension_annuelle": 16553.369436566853,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "5,577.13 points × valeur de service 0.630129 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.478197 €, 655.00 points acquis de 1982 à 1986 × 1.267026 €, 655.00 points acquis de 1987 à 1991 × 1.055855 €, 655.00 points acquis de 1992 à 1996 × 0.844684 €, 655.00 points acquis de 1997 à 2001 × 0.58072 €, 524.00 points acquis de 2002 à 2005 × 0.369549 €, 2,367.63 points × 0.324679 €) × coefficient d'anticipation 0.7500",
-      "montant": 2635.7352378478913,
+      "detail": "5,577.13 points × valeur de service 0.621183 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.4513 €, 655.00 points acquis de 1982 à 1986 × 1.244 €, 655.00 points acquis de 1987 à 1991 × 1.0367 €, 655.00 points acquis de 1992 à 1996 × 0.8293 €, 655.00 points acquis de 1997 à 2001 × 0.5702 €, 524.00 points acquis de 2002 à 2005 × 0.3628 €, 2,367.63 points × 0.324679 €) × coefficient d'anticipation 0.7500",
+      "montant": 2598.31406073059,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -2980,12 +2980,12 @@
     "departs": [],
     "liquidation_ouverte": false,
     "motif_ouverture": "non_ouverte",
-    "pension_annuelle": 16332.96341699657,
+    "pension_annuelle": 16222.33696595858,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "6,368.96 points × valeur de service 0.510551 € (moyenne : 622.25 points acquis de 1987 à 1991 × 1.123953 €, 655.00 points acquis de 1992 à 1996 × 0.899162 €, 655.00 points acquis de 1997 à 2001 × 0.618174 €, 524.00 points acquis de 2002 à 2005 × 0.393384 €, 3,912.71 points × 0.345619 €) × coefficient d'anticipation 0.7500",
-      "montant": 2438.755175618112,
+      "detail": "6,368.96 points × valeur de service 0.487391 € (moyenne : 622.25 points acquis de 1987 à 1991 × 1.0367 €, 655.00 points acquis de 1992 à 1996 × 0.8293 €, 655.00 points acquis de 1997 à 2001 × 0.5702 €, 524.00 points acquis de 2002 à 2005 × 0.3628 €, 3,912.71 points × 0.345619 €) × coefficient d'anticipation 0.7500",
+      "montant": 2328.128724580122,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -3386,12 +3386,12 @@
     "departs": [],
     "liquidation_ouverte": false,
     "motif_ouverture": "non_ouverte",
-    "pension_annuelle": 15438.289358987913,
+    "pension_annuelle": 15401.198515303953,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "5,429.76 points × valeur de service 0.634941 € (moyenne : 49.12 points acquis jusqu'en 1981 × 1.478197 €, 655.00 points acquis de 1982 à 1986 × 1.267026 €, 655.00 points acquis de 1987 à 1991 × 1.055855 €, 655.00 points acquis de 1992 à 1996 × 0.844684 €, 655.00 points acquis de 1997 à 2001 × 0.58072 €, 524.00 points acquis de 2002 à 2005 × 0.369549 €, 2,236.63 points × 0.324679 €) × coefficient d'anticipation 0.7500",
-      "montant": 2585.681440684719,
+      "detail": "5,429.76 points × valeur de service 0.625833 € (moyenne : 49.12 points acquis jusqu'en 1981 × 1.4513 €, 655.00 points acquis de 1982 à 1986 × 1.244 €, 655.00 points acquis de 1987 à 1991 × 1.0367 €, 655.00 points acquis de 1992 à 1996 × 0.8293 €, 655.00 points acquis de 1997 à 2001 × 0.5702 €, 524.00 points acquis de 2002 à 2005 × 0.3628 €, 2,236.63 points × 0.324679 €) × coefficient d'anticipation 0.7500",
+      "montant": 2548.590597000756,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -3851,12 +3851,12 @@
     "departs": [],
     "liquidation_ouverte": false,
     "motif_ouverture": "non_ouverte",
-    "pension_annuelle": 18217.035353482293,
+    "pension_annuelle": 18121.46154731968,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "6,816.22 points × valeur de service 0.511985 € (moyenne : 229.25 points acquis de 1987 à 1991 × 1.26513 €, 655.00 points acquis de 1992 à 1996 × 1.012104 €, 655.00 points acquis de 1997 à 2001 × 0.695822 €, 524.00 points acquis de 2002 à 2005 × 0.442796 €, 4,752.97 points × 0.389031 €) × coefficient d'anticipation 0.7500",
-      "montant": 2617.351671424557,
+      "detail": "6,816.22 points × valeur de service 0.49329 € (moyenne : 229.25 points acquis de 1987 à 1991 × 1.166918 €, 655.00 points acquis de 1992 à 1996 × 0.933467 €, 655.00 points acquis de 1997 à 2001 × 0.641822 €, 524.00 points acquis de 2002 à 2005 × 0.40837 €, 4,752.97 points × 0.389031 €) × coefficient d'anticipation 0.7500",
+      "montant": 2521.777865261942,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -7900,12 +7900,12 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 19125.619873090298,
+    "pension_annuelle": 19082.585519405402,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "5,446.13 points × valeur de service 0.637476 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.478197 €, 655.00 points acquis de 1982 à 1986 × 1.267026 €, 655.00 points acquis de 1987 à 1991 × 1.055855 €, 655.00 points acquis de 1992 à 1996 × 0.844684 €, 655.00 points acquis de 1997 à 2001 × 0.58072 €, 524.00 points acquis de 2002 à 2005 × 0.369549 €, 2,236.63 points × 0.324679 €) × coefficient d'anticipation 0.8625",
-      "montant": 2994.4108850795164,
+      "detail": "5,446.13 points × valeur de service 0.628315 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.4513 €, 655.00 points acquis de 1982 à 1986 × 1.244 €, 655.00 points acquis de 1987 à 1991 × 1.0367 €, 655.00 points acquis de 1992 à 1996 × 0.8293 €, 655.00 points acquis de 1997 à 2001 × 0.5702 €, 524.00 points acquis de 2002 à 2005 × 0.3628 €, 2,236.63 points × 0.324679 €) × coefficient d'anticipation 0.8625",
+      "montant": 2951.3765313946196,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -9047,12 +9047,12 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 19122.027053910766,
+    "pension_annuelle": 19076.101090967815,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "5,725.50 points × valeur de service 0.623334 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.480858 €, 655.00 points acquis de 1982 à 1986 × 1.269307 €, 655.00 points acquis de 1987 à 1991 × 1.057756 €, 655.00 points acquis de 1992 à 1996 × 0.846205 €, 655.00 points acquis de 1997 à 2001 × 0.581766 €, 524.00 points acquis de 2002 à 2005 × 0.370215 €, 2,516.00 points × 0.325263 €) × coefficient d'anticipation 0.8375",
-      "montant": 2988.951146805596,
+      "detail": "5,725.50 points × valeur de service 0.613756 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.4513 €, 655.00 points acquis de 1982 à 1986 × 1.244 €, 655.00 points acquis de 1987 à 1991 × 1.0367 €, 655.00 points acquis de 1992 à 1996 × 0.8293 €, 655.00 points acquis de 1997 à 2001 × 0.5702 €, 524.00 points acquis de 2002 à 2005 × 0.3628 €, 2,516.00 points × 0.325263 €) × coefficient d'anticipation 0.8375",
+      "montant": 2943.025183862647,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -9979,12 +9979,12 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 17335.38733878661,
+    "pension_annuelle": 17273.39848301006,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "5,988.58 points × valeur de service 0.613381 € (moyenne : 49.12 points acquis jusqu'en 1981 × 1.496229 €, 655.00 points acquis de 1982 à 1986 × 1.282482 €, 655.00 points acquis de 1987 à 1991 × 1.068735 €, 655.00 points acquis de 1992 à 1996 × 0.854988 €, 655.00 points acquis de 1997 à 2001 × 0.587804 €, 524.00 points acquis de 2002 à 2005 × 0.374057 €, 2,795.45 points × 0.328639 €) × coefficient d'anticipation 0.7500",
-      "montant": 2754.9606591113024,
+      "detail": "5,988.58 points × valeur de service 0.59958 € (moyenne : 49.12 points acquis jusqu'en 1981 × 1.4513 €, 655.00 points acquis de 1982 à 1986 × 1.244 €, 655.00 points acquis de 1987 à 1991 × 1.0367 €, 655.00 points acquis de 1992 à 1996 × 0.8293 €, 655.00 points acquis de 1997 à 2001 × 0.5702 €, 524.00 points acquis de 2002 à 2005 × 0.3628 €, 2,795.45 points × 0.328639 €) × coefficient d'anticipation 0.7500",
+      "montant": 2692.97180333475,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -11566,12 +11566,12 @@
     "departs": [],
     "liquidation_ouverte": false,
     "motif_ouverture": "non_ouverte",
-    "pension_annuelle": 17195.867844631975,
+    "pension_annuelle": 17133.878988855424,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "5,988.58 points × valeur de service 0.613381 € (moyenne : 49.12 points acquis jusqu'en 1981 × 1.496229 €, 655.00 points acquis de 1982 à 1986 × 1.282482 €, 655.00 points acquis de 1987 à 1991 × 1.068735 €, 655.00 points acquis de 1992 à 1996 × 0.854988 €, 655.00 points acquis de 1997 à 2001 × 0.587804 €, 524.00 points acquis de 2002 à 2005 × 0.374057 €, 2,795.45 points × 0.328639 €) × coefficient d'anticipation 0.7500",
-      "montant": 2754.9606591113024,
+      "detail": "5,988.58 points × valeur de service 0.59958 € (moyenne : 49.12 points acquis jusqu'en 1981 × 1.4513 €, 655.00 points acquis de 1982 à 1986 × 1.244 €, 655.00 points acquis de 1987 à 1991 × 1.0367 €, 655.00 points acquis de 1992 à 1996 × 0.8293 €, 655.00 points acquis de 1997 à 2001 × 0.5702 €, 524.00 points acquis de 2002 à 2005 × 0.3628 €, 2,795.45 points × 0.328639 €) × coefficient d'anticipation 0.7500",
+      "montant": 2692.97180333475,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -11629,12 +11629,12 @@
     "departs": [],
     "liquidation_ouverte": false,
     "motif_ouverture": "non_ouverte",
-    "pension_annuelle": 14041.304390651985,
+    "pension_annuelle": 14029.820734151986,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "4,524.69 points × valeur de service 0.67811 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.429568 €, 655.00 points acquis de 1982 à 1986 × 1.225344 €, 655.00 points acquis de 1987 à 1991 × 1.02112 €, 655.00 points acquis de 1992 à 1996 × 0.816896 €, 655.00 points acquis de 1997 à 2001 × 0.561616 €, 524.00 points acquis de 2002 à 2005 × 0.357392 €, 1,315.19 points × 0.313998 €) × coefficient d'anticipation 0.7500",
-      "montant": 2301.176664683684,
+      "detail": "4,524.69 points × valeur de service 0.674726 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.4213 €, 655.00 points acquis de 1982 à 1986 × 1.2183 €, 655.00 points acquis de 1987 à 1991 × 1.0152 €, 655.00 points acquis de 1992 à 1996 × 0.8122 €, 655.00 points acquis de 1997 à 2001 × 0.5584 €, 524.00 points acquis de 2002 à 2005 × 0.3553 €, 1,315.19 points × 0.313998 €) × coefficient d'anticipation 0.7500",
+      "montant": 2289.6930081836845,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -12678,12 +12678,12 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 15227.783740521065,
+    "pension_annuelle": 15219.192486081307,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "4,804.27 points × valeur de service 0.669757 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.457502 €, 655.00 points acquis de 1982 à 1986 × 1.249287 €, 655.00 points acquis de 1987 à 1991 × 1.041073 €, 655.00 points acquis de 1992 à 1996 × 0.832858 €, 655.00 points acquis de 1997 à 2001 × 0.57259 €, 524.00 points acquis de 2002 à 2005 × 0.364375 €, 1,594.77 points × 0.320133 €) × coefficient d'anticipation 0.7500",
-      "montant": 2413.2695051824403,
+      "detail": "4,804.27 points × valeur de service 0.667372 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.4513 €, 655.00 points acquis de 1982 à 1986 × 1.244 €, 655.00 points acquis de 1987 à 1991 × 1.0367 €, 655.00 points acquis de 1992 à 1996 × 0.8293 €, 655.00 points acquis de 1997 à 2001 × 0.5702 €, 524.00 points acquis de 2002 à 2005 × 0.3628 €, 1,594.77 points × 0.320133 €) × coefficient d'anticipation 0.7500",
+      "montant": 2404.6782507426806,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -13363,12 +13363,12 @@
     "departs": [],
     "liquidation_ouverte": false,
     "motif_ouverture": "non_ouverte",
-    "pension_annuelle": 15024.724336175224,
+    "pension_annuelle": 15016.133081735465,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "4,804.27 points × valeur de service 0.669757 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.457502 €, 655.00 points acquis de 1982 à 1986 × 1.249287 €, 655.00 points acquis de 1987 à 1991 × 1.041073 €, 655.00 points acquis de 1992 à 1996 × 0.832858 €, 655.00 points acquis de 1997 à 2001 × 0.57259 €, 524.00 points acquis de 2002 à 2005 × 0.364375 €, 1,594.77 points × 0.320133 €) × coefficient d'anticipation 0.7500",
-      "montant": 2413.2695051824403,
+      "detail": "4,804.27 points × valeur de service 0.667372 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.4513 €, 655.00 points acquis de 1982 à 1986 × 1.244 €, 655.00 points acquis de 1987 à 1991 × 1.0367 €, 655.00 points acquis de 1992 à 1996 × 0.8293 €, 655.00 points acquis de 1997 à 2001 × 0.5702 €, 524.00 points acquis de 2002 à 2005 × 0.3628 €, 1,594.77 points × 0.320133 €) × coefficient d'anticipation 0.7500",
+      "montant": 2404.6782507426806,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -14219,12 +14219,12 @@
     "departs": [],
     "liquidation_ouverte": false,
     "motif_ouverture": "non_ouverte",
-    "pension_annuelle": 19590.854379880082,
+    "pension_annuelle": 19525.66679568474,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "7,411.13 points × valeur de service 0.47876 € (moyenne : 360.25 points acquis de 1992 à 1996 × 1.076229 €, 655.00 points acquis de 1997 à 2001 × 0.739907 €, 524.00 points acquis de 2002 à 2005 × 0.47085 €, 5,871.88 points × 0.41368 €) × coefficient d'anticipation 0.7500",
-      "montant": 2661.1145223406656,
+      "detail": "7,411.13 points × valeur de service 0.467032 € (moyenne : 360.25 points acquis de 1992 à 1996 × 0.992609 €, 655.00 points acquis de 1997 à 2001 × 0.682486 €, 524.00 points acquis de 2002 à 2005 × 0.434244 €, 5,871.88 points × 0.41368 €) × coefficient d'anticipation 0.7500",
+      "montant": 2595.9269381453223,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -17825,12 +17825,12 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 23423.589768604656,
+    "pension_annuelle": 23368.752797926507,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "5,922.00 points × valeur de service 0.613443 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.480858 €, 655.00 points acquis de 1982 à 1986 × 1.269307 €, 655.00 points acquis de 1987 à 1991 × 1.057756 €, 655.00 points acquis de 1992 à 1996 × 0.846205 €, 655.00 points acquis de 1997 à 2001 × 0.581766 €, 524.00 points acquis de 2002 à 2005 × 0.370215 €, 2,712.50 points × 0.325263 €)",
-      "montant": 3632.8111017860183,
+      "detail": "5,922.00 points × valeur de service 0.604184 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.4513 €, 655.00 points acquis de 1982 à 1986 × 1.244 €, 655.00 points acquis de 1987 à 1991 × 1.0367 €, 655.00 points acquis de 1992 à 1996 × 0.8293 €, 655.00 points acquis de 1997 à 2001 × 0.5702 €, 524.00 points acquis de 2002 à 2005 × 0.3628 €, 2,712.50 points × 0.325263 €)",
+      "montant": 3577.97413110787,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -18578,12 +18578,12 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 23849.11897981313,
+    "pension_annuelle": 23765.73145250634,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "6,201.45 points × valeur de service 0.60669 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.496229 €, 655.00 points acquis de 1982 à 1986 × 1.282482 €, 655.00 points acquis de 1987 à 1991 × 1.068735 €, 655.00 points acquis de 1992 à 1996 × 0.854988 €, 655.00 points acquis de 1997 à 2001 × 0.587804 €, 524.00 points acquis de 2002 à 2005 × 0.374057 €, 2,991.95 points × 0.328639 €)",
-      "montant": 3762.3592754982424,
+      "detail": "6,201.45 points × valeur de service 0.593244 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.4513 €, 655.00 points acquis de 1982 à 1986 × 1.244 €, 655.00 points acquis de 1987 à 1991 × 1.0367 €, 655.00 points acquis de 1992 à 1996 × 0.8293 €, 655.00 points acquis de 1997 à 2001 × 0.5702 €, 524.00 points acquis de 2002 à 2005 × 0.3628 €, 2,991.95 points × 0.328639 €)",
+      "montant": 3678.9717481914518,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -18641,12 +18641,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 25802.409775804095,
+    "pension_annuelle": 25622.65187992814,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "7,039.17 points × valeur de service 0.59349 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.548114 €, 655.00 points acquis de 1982 à 1986 × 1.326955 €, 655.00 points acquis de 1987 à 1991 × 1.105796 €, 655.00 points acquis de 1992 à 1996 × 0.884637 €, 655.00 points acquis de 1997 à 2001 × 0.608188 €, 524.00 points acquis de 2002 à 2005 × 0.387029 €, 3,829.67 points × 0.340036 €)",
-      "montant": 4177.682060143779,
+      "detail": "7,039.17 points × valeur de service 0.567954 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.4513 €, 655.00 points acquis de 1982 à 1986 × 1.244 €, 655.00 points acquis de 1987 à 1991 × 1.0367 €, 655.00 points acquis de 1992 à 1996 × 0.8293 €, 655.00 points acquis de 1997 à 2001 × 0.5702 €, 524.00 points acquis de 2002 à 2005 × 0.3628 €, 3,829.67 points × 0.340036 €)",
+      "montant": 3997.924164267823,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -19211,12 +19211,12 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 27493.592245900763,
+    "pension_annuelle": 27256.870692867597,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "7,386.34 points × valeur de service 0.619137 € (moyenne : 49.12 points acquis jusqu'en 1981 × 1.65572 €, 655.00 points acquis de 1982 à 1986 × 1.419189 €, 655.00 points acquis de 1987 à 1991 × 1.182657 €, 655.00 points acquis de 1992 à 1996 × 0.946126 €, 655.00 points acquis de 1997 à 2001 × 0.650461 €, 524.00 points acquis de 2002 à 2005 × 0.41393 €, 4,193.22 points × 0.363671 €)",
-      "montant": 4573.159340553148,
+      "detail": "7,386.34 points × valeur de service 0.587089 € (moyenne : 49.12 points acquis jusqu'en 1981 × 1.527101 €, 655.00 points acquis de 1982 à 1986 × 1.308974 €, 655.00 points acquis de 1987 à 1991 × 1.090847 €, 655.00 points acquis de 1992 à 1996 × 0.872614 €, 655.00 points acquis de 1997 à 2001 × 0.599982 €, 524.00 points acquis de 2002 à 2005 × 0.381749 €, 4,193.22 points × 0.363671 €)",
+      "montant": 4336.437787519978,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -19290,12 +19290,12 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 14259.928219350411,
+    "pension_annuelle": 14248.444562850413,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "4,524.69 points × valeur de service 0.67811 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.429568 €, 655.00 points acquis de 1982 à 1986 × 1.225344 €, 655.00 points acquis de 1987 à 1991 × 1.02112 €, 655.00 points acquis de 1992 à 1996 × 0.816896 €, 655.00 points acquis de 1997 à 2001 × 0.561616 €, 524.00 points acquis de 2002 à 2005 × 0.357392 €, 1,315.19 points × 0.313998 €) × coefficient d'anticipation 0.7500",
-      "montant": 2301.176664683684,
+      "detail": "4,524.69 points × valeur de service 0.674726 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.4213 €, 655.00 points acquis de 1982 à 1986 × 1.2183 €, 655.00 points acquis de 1987 à 1991 × 1.0152 €, 655.00 points acquis de 1992 à 1996 × 0.8122 €, 655.00 points acquis de 1997 à 2001 × 0.5584 €, 524.00 points acquis de 2002 à 2005 × 0.3553 €, 1,315.19 points × 0.313998 €) × coefficient d'anticipation 0.7500",
+      "montant": 2289.6930081836845,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -19538,12 +19538,12 @@
     "departs": [],
     "liquidation_ouverte": false,
     "motif_ouverture": "non_ouverte",
-    "pension_annuelle": 16450.24255524524,
+    "pension_annuelle": 16343.902408850196,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "6,499.96 points × valeur de service 0.499383 € (moyenne : 556.75 points acquis de 1987 à 1991 × 1.123953 €, 655.00 points acquis de 1992 à 1996 × 0.899162 €, 655.00 points acquis de 1997 à 2001 × 0.618174 €, 524.00 points acquis de 2002 à 2005 × 0.393384 €, 4,109.21 points × 0.345619 €) × coefficient d'anticipation 0.7500",
-      "montant": 2434.476583734535,
+      "detail": "6,499.96 points × valeur de service 0.47757 € (moyenne : 556.75 points acquis de 1987 à 1991 × 1.0367 €, 655.00 points acquis de 1992 à 1996 × 0.8293 €, 655.00 points acquis de 1997 à 2001 × 0.5702 €, 524.00 points acquis de 2002 à 2005 × 0.3628 €, 4,109.21 points × 0.345619 €) × coefficient d'anticipation 0.7500",
+      "montant": 2328.1364373394904,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -20795,12 +20795,12 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 24990.245036980727,
+    "pension_annuelle": 24824.223397056405,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "6,629.52 points × valeur de service 0.606242 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.540719 €, 655.00 points acquis de 1982 à 1986 × 1.320616 €, 655.00 points acquis de 1987 à 1991 × 1.100513 €, 655.00 points acquis de 1992 à 1996 × 0.880411 €, 655.00 points acquis de 1997 à 2001 × 0.605282 €, 524.00 points acquis de 2002 à 2005 × 0.38518 €, 3,420.02 points × 0.338411 €)",
-      "montant": 4019.092693338385,
+      "detail": "6,629.52 points × valeur de service 0.581199 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.4513 €, 655.00 points acquis de 1982 à 1986 × 1.244 €, 655.00 points acquis de 1987 à 1991 × 1.0367 €, 655.00 points acquis de 1992 à 1996 × 0.8293 €, 655.00 points acquis de 1997 à 2001 × 0.5702 €, 524.00 points acquis de 2002 à 2005 × 0.3628 €, 3,420.02 points × 0.338411 €)",
+      "montant": 3853.0710534140653,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -23641,12 +23641,12 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 17079.09581746924,
+    "pension_annuelle": 17069.35906243751,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "4,607.77 points × valeur de service 0.684666 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.457502 €, 655.00 points acquis de 1982 à 1986 × 1.249287 €, 655.00 points acquis de 1987 à 1991 × 1.041073 €, 655.00 points acquis de 1992 à 1996 × 0.832858 €, 655.00 points acquis de 1997 à 2001 × 0.57259 €, 524.00 points acquis de 2002 à 2005 × 0.364375 €, 1,398.27 points × 0.320133 €) × coefficient d'anticipation 0.8500",
-      "montant": 2681.5685509610307,
+      "detail": "4,607.77 points × valeur de service 0.68218 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.4513 €, 655.00 points acquis de 1982 à 1986 × 1.244 €, 655.00 points acquis de 1987 à 1991 × 1.0367 €, 655.00 points acquis de 1992 à 1996 × 0.8293 €, 655.00 points acquis de 1997 à 2001 × 0.5702 €, 524.00 points acquis de 2002 à 2005 × 0.3628 €, 1,398.27 points × 0.320133 €) × coefficient d'anticipation 0.8500",
+      "montant": 2671.831795929303,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -25294,12 +25294,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 16679.440626394746,
+    "pension_annuelle": 16642.019449277446,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "5,642.63 points × valeur de service 0.626583 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.478197 €, 655.00 points acquis de 1982 à 1986 × 1.267026 €, 655.00 points acquis de 1987 à 1991 × 1.055855 €, 655.00 points acquis de 1992 à 1996 × 0.844684 €, 655.00 points acquis de 1997 à 2001 × 0.58072 €, 524.00 points acquis de 2002 à 2005 × 0.369549 €, 2,433.13 points × 0.324679 €) × coefficient d'anticipation 0.7500",
-      "montant": 2651.685080650308,
+      "detail": "5,642.63 points × valeur de service 0.617741 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.4513 €, 655.00 points acquis de 1982 à 1986 × 1.244 €, 655.00 points acquis de 1987 à 1991 × 1.0367 €, 655.00 points acquis de 1992 à 1996 × 0.8293 €, 655.00 points acquis de 1997 à 2001 × 0.5702 €, 524.00 points acquis de 2002 à 2005 × 0.3628 €, 2,433.13 points × 0.324679 €) × coefficient d'anticipation 0.7500",
+      "montant": 2614.2639035330067,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -25841,12 +25841,12 @@
     "departs": [],
     "liquidation_ouverte": false,
     "motif_ouverture": "non_ouverte",
-    "pension_annuelle": 16029.292364059133,
+    "pension_annuelle": 15992.694535578226,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "5,232.24 points × valeur de service 0.650003 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.477606 €, 655.00 points acquis de 1982 à 1986 × 1.26652 €, 655.00 points acquis de 1987 à 1991 × 1.055433 €, 655.00 points acquis de 1992 à 1996 × 0.844346 €, 655.00 points acquis de 1997 à 2001 × 0.580488 €, 524.00 points acquis de 2002 à 2005 × 0.369402 €, 2,022.74 points × 0.324549 €) × coefficient d'anticipation 0.7500",
-      "montant": 2550.7304481539963,
+      "detail": "5,232.24 points × valeur de service 0.640677 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.4513 €, 655.00 points acquis de 1982 à 1986 × 1.244 €, 655.00 points acquis de 1987 à 1991 × 1.0367 €, 655.00 points acquis de 1992 à 1996 × 0.8293 €, 655.00 points acquis de 1997 à 2001 × 0.5702 €, 524.00 points acquis de 2002 à 2005 × 0.3628 €, 2,022.74 points × 0.324549 €) × coefficient d'anticipation 0.7500",
+      "montant": 2514.132619673088,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },
@@ -25969,12 +25969,12 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 16162.287173264303,
+    "pension_annuelle": 16125.689344783397,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "5,232.24 points × valeur de service 0.650003 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.477606 €, 655.00 points acquis de 1982 à 1986 × 1.26652 €, 655.00 points acquis de 1987 à 1991 × 1.055433 €, 655.00 points acquis de 1992 à 1996 × 0.844346 €, 655.00 points acquis de 1997 à 2001 × 0.580488 €, 524.00 points acquis de 2002 à 2005 × 0.369402 €, 2,022.74 points × 0.324549 €) × coefficient d'anticipation 0.7500",
-      "montant": 2550.7304481539963,
+      "detail": "5,232.24 points × valeur de service 0.640677 € (moyenne : 65.50 points acquis jusqu'en 1981 × 1.4513 €, 655.00 points acquis de 1982 à 1986 × 1.244 €, 655.00 points acquis de 1987 à 1991 × 1.0367 €, 655.00 points acquis de 1992 à 1996 × 0.8293 €, 655.00 points acquis de 1997 à 2001 × 0.5702 €, 524.00 points acquis de 2002 à 2005 × 0.3628 €, 2,022.74 points × 0.324549 €) × coefficient d'anticipation 0.7500",
+      "montant": 2514.132619673088,
       "regime": "asv_directeurs_laboratoire",
       "type_calcul": "points"
      },

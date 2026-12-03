@@ -166,11 +166,20 @@ approximations:
     27,50 € depuis 2011) ; le modèle la revalorise sur les prix
   effet: surestime la pension servie après la liquidation
 - version: [une_valeur_pour_tous_les_points, grille_de_2007_exercice_2007,
-    grille_de_2007_exercice_2008, grille_de_2007_exercice_2009, grille_de_2007_exercice_2010]
+    grille_de_2007_exercice_2008, grille_de_2007_exercice_2009, grille_de_2007_exercice_2010,
+    grille_de_2007_depuis_2011]
   ecart: >-
-    le plafond de 420 points servis jusqu'à l'exercice 2021 (décret n° 78-283, article 3)
-    n'est pas appliqué ; il ne joue qu'au-delà de 37,5 années d'avant 1995
-  effet: aucun sur les carrières du modèle, qui commencent au plus tôt en 1978
+    « Le montant de la prestation supplémentaire annuelle ne peut être supérieur à la
+    valeur de 420 points jusqu'à l'exercice 2021 » (décret n° 78-283, article 3,
+    LEGIARTI000006768413 à LEGIARTI000046813895) n'est pas appliqué. Avant 2007, aucune
+    carrière ne l'atteint (29 années au plus, 315 points environ) ; de 2007 à 2021, une
+    carrière commencée tôt le dépasse (17 × 11,2 + 23 × 10 = 420,4 points pour 1978-2017,
+    plus l'ajustement), et le texte ne dit pas à quelle valeur se comptent les « 420
+    points » quand chaque tranche a la sienne
+  effet: >-
+    née en 1953, conventionnée de 25 à 67 ans, partie en 2020 : 444,01 points servis au
+    lieu de 420, environ 5 % de trop ; aucun effet pour une pension prenant effet depuis
+    2022
 textes_sans_effet:
 - id: LEGIARTI000054168487
   article: décret n° 78-283, article 3

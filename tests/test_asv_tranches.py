@@ -64,7 +64,8 @@ def test_auxiliaire_nee_en_1955_partie_en_2022(s):
     assert "acquis de 1976 à 1987" in p.detail
     points, _ = _points_et_service(p.detail)
     depuis_2006 = points - 1144
-    assert depuis_2006 == pytest.approx(88 + 44 + 26.5 + 12 * 24.5, abs=90)
+    forfait = 88 + 44 + 26.5 + 12 * 24.5
+    assert forfait < depuis_2006 < forfait + 12 * 9
     assert p.montant == pytest.approx(2173.60 + depuis_2006 * 1.379856, abs=0.05)
 
 
@@ -121,3 +122,41 @@ def test_medecin_ne_en_1925_parti_en_1990(s):
     p = _pension(s, "medecin_liberal", 40, 1925, 65, "asv_conventionnes")
     points, _ = _points_et_service(p.detail)
     assert p.montant == pytest.approx(points * 85 / FRANC, abs=0.01)
+
+
+def _pension_au_mois(s, statut, entree, naissance, mois, depart, regime):
+    c = Carriere.depuis_parcours(
+        annee_naissance=naissance, sexe="F",
+        metiers=[Metier(statut, float(entree), 1.0)], age_liquidation=float(depart),
+        macro=s.macro, mois_naissance=mois)
+    r = s.scenario_actuel.calculer(c)
+    return next(p for p in r.pensions_par_regime if p.regime == regime)
+
+
+def test_les_tranches_du_laboratoire_gelees_de_2013_a_2020(s):
+    """Revalorisées sur les prix de l'année précédente en 2011 et 2012, puis,
+    « pour les exercices 2013 à 2020 inclus », des prix diminués de deux
+    points, et pas du tout sous 2 % (décret n° 2007-597, art. 3, II,
+    LEGIARTI000025678937) : l'inflation n'a pas atteint 2 %, la tranche
+    1982-1986 reste à 1,20 € × 1,0366614 (prix de 2009 à 2011) = 1,244 € en
+    2020."""
+    p = _pension(s, "biologiste_liberal", 27, 1955, 65, "asv_directeurs_laboratoire")
+    assert "acquis de 1982 à 1986 × 1.244 €" in p.detail
+
+
+def test_les_points_neufs_du_laboratoire_a_0_30_euro_au_second_semestre_2007(s):
+    """« 0,30 euros pour le second semestre de l'exercice 2007 » (art. 3,
+    III) : parti en août 2007."""
+    p = _pension_au_mois(s, "biologiste_liberal", 30, 1942, 7, 65,
+                         "asv_directeurs_laboratoire")
+    assert "acquis depuis 2006 × 0.3 €" in p.detail
+
+
+@pytest.mark.parametrize("naissance,francs", [(1927, (85, 100)), (1932, (100, 102))])
+def test_le_point_des_medecins_entre_ses_ancrages(s, naissance, francs):
+    """85 F au 1er janvier 1990, 100 F au 1er janvier 1994, 102 F au 28 mars
+    1999 (décret n° 72-968, art. 2) : entre deux ancrages, la valeur ne sort
+    pas de leur intervalle (parti en 1992, en 1997)."""
+    p = _pension(s, "medecin_liberal", 40, naissance, 65, "asv_conventionnes")
+    _, service = _points_et_service(p.detail)
+    assert francs[0] / FRANC < service < francs[1] / FRANC

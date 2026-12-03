@@ -198,7 +198,7 @@ def test_les_regimes_qu_un_texte_coupe_au_jour():
                        "carcdsf_complementaire",
                        # arrêté du 31 juillet 2015, en vigueur le 3 octobre 2015
                        "carpimko_complementaire",
-                       # décret n° 2008-283, en vigueur le 9 mars 2008 : le
+                       # décret n° 2008-232, en vigueur le 9 mars 2008 : le
                        # point à 6,10 € en euros courants
                        "asv_sages_femmes",
                        # règlement de 2007, « à compter du 1er avril 2007 »
