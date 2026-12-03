@@ -1,42 +1,181 @@
+# Fiche préparée le 24 novembre 2026 hors du dépôt (dossier du projet
+# architecture/cci-roubaix/), intégrée le 3 décembre 2026 avec le statut
+# `agent_cci_roubaix` (legislation/affiliations.yaml) et la rente revalorisée
+# comme les pensions du régime général (`FORFAITS_REVALORISES_COMME_LES_PENSIONS`,
+# moteur/js/droit/liquider.js). [LU] : décret n° 98-183, circulaire Cnav
+# n° 34/98, décret n° 91-613, art. 16-1 (dossier du projet, textes/).
+# [HYPOTHÈSE] : non lu, à confirmer (note 191/2026-12-03-cci-roubaix-integree.md).
 code: cci_roubaix
+rang: 616          # après la CANSSM (615), avant la Cavimac (620)
 nom: >-
   Régime spécial de retraite du personnel de l'ancienne chambre de commerce et d'industrie de Roubaix
 famille: special
+# La rente garantie est une pension du RÉGIME GÉNÉRAL (décret n° 98-183,
+# art. 5) : l'étage de base. Le complément de l'Arrco et de l'Agirc, qui
+# refait la pension du régime spécial, n'est pas modélisé.
+etage: base
+source_id: legifrance_textes
+fiabilite: moyenne
 population: >-
-  Salariés de l'ancienne chambre de commerce et d'industrie de Roubaix,
-  fondue dans la chambre de Lille-Roubaix-Tourcoing : régime spécial pour
-  l'invalidité et la vieillesse, servi par la « caisse de retraites des
-  employés de la chambre de commerce et d'industrie de Roubaix », à une
-  cotisation vieillesse de 25,75 % en 1992, dont 7,35 % à la charge de
-  l'agent (décret n° 91-613, article 16-1). Le régime prend fin au
+  Employés de l'ancienne chambre de commerce et d'industrie de Roubaix
+  recrutés avant le 1er janvier 1967 : régime spécial d'invalidité et de
+  vieillesse « créé en 1911 » et resté applicable faute du décret
+  d'immatriculation que prévoyait le décret du 8 juin 1946 (Conseil d'État,
+  6 avril 2001, n° 193922), servi par la « caisse de retraites des employés
+  de la chambre de commerce et d'industrie de Roubaix » (décret n° 84-104,
+  article 2) et administré par la chambre de Lille-Roubaix-Tourcoing, qui
+  l'a « mis en extinction à compter du 1er janvier 1967 » après la fusion
+  des trois chambres (circulaire Cnav n° 34/98). Cotisation vieillesse de
+  25,75 %, dont 7,35 % à la charge de l'agent, du 19 septembre 1992 au
+  29 décembre 1997 (décret n° 91-613, article 16-1). Le régime prend fin au
   1er janvier 1998 (loi n° 97-1164, article 20) : pensions en cours et
-  droits non liquidés deviennent des rentes du régime général, la chambre
-  verse 28,6 millions de francs et couvre le reste par une institution du
-  livre IX.
-creation: null
-fermeture: 1997
-extinction: null
+  droits non liquidés deviennent des rentes garanties du régime général, la
+  chambre verse 28,6 millions de francs au régime général et fait servir le
+  reste par l'Arrco et l'Agirc.
+# Créé en 1911 selon le Conseil d'État, « institué en 1912 » selon le
+# rapport n° 73 (1997-1998) du Sénat ; fermé aux recrutés du 1er janvier
+# 1967 ; éteint au 31 décembre 1997, ses droits repris par le régime
+# général (rentes garanties) et par l'Arrco et l'Agirc (complément).
+creation: 1911
+fermeture: 1967
+extinction: 1997
 succede_a: []
 integre_dans: regime_general
+hors_repartition: false
 inventaire:
   section: speciaux
   rang: 220
   gestionnaire: caisse_cci_roubaix
   nom: Régime spécial de retraite de l'ancienne chambre de commerce et d'industrie de Roubaix
-  population: Salariés de l'ancienne CCI de Roubaix avant 1998
-  couverture: a_modeliser
-  statuts: []
+  population: Employés de l'ancienne CCI de Roubaix recrutés avant 1967, jusqu'en 1997
+  couverture: partiel
+  statuts: [agent_cci_roubaix]
   textes:
     - {reference: "décret n° 84-104 du 9 février 1984, article 2 (« Caisse de retraites des employés de la chambre de commerce et d'industrie de Roubaix », contributrice au fonds spécial d'allocation vieillesse)", id: LEGIARTI000006766410}
-    - {reference: "décret n° 91-613 du 28 juin 1991, article 16-1, créé par le décret n° 92-998 du 14 septembre 1992 (cotisation vieillesse de 25,75 % du régime spécial de l'ex-chambre de commerce de Roubaix)", id: LEGIARTI000006776001}
+    - {reference: "décret n° 91-613 du 28 juin 1991, article 16-1, créé par le décret n° 92-998 du 14 septembre 1992 et abrogé par le décret n° 97-1249 du 29 décembre 1997 (cotisation vieillesse de 25,75 % du régime spécial de l'ex-chambre de commerce de Roubaix)", id: LEGIARTI000006776001}
     - {reference: "loi n° 97-1164 du 19 décembre 1997 de financement de la sécurité sociale pour 1998, article 20 (fin du régime spécial au 1er janvier 1998)", id: LEGIARTI000006757374}
     - {reference: "décret n° 98-183 du 17 mars 1998 fixant les modalités d'intégration au régime général (rentes de 62 150 F pour 150 trimestres ; contribution de 28 600 000 F)", id: LEGITEXT000005625415}
+    - {reference: "arrêté du 28 janvier 1998 autorisant la chambre de Lille Métropole à emprunter 35 000 000 F pour financer le transfert « au régime général de sécurité sociale et aux régimes de l'ARRCO et de l'AGIRC »", id: JORFARTI000002100673}
+    - {reference: "arrêté du 2 avril 1998 fixant les acomptes dus par la Cnav à la chambre de Lille-Roubaix-Tourcoing (264 000 F par mois)", id: JORFTEXT000000389526}
+    - {reference: "circulaire Cnav n° 34/98 du 2 juin 1998 (intégration au régime général ; salaire de référence de 124 300 F ; complément de l'Arrco et de l'Agirc), base de législation de la Cnav", id: null}
   manque: >-
-    Aucun statut ne porte le salarié de la chambre : ses années d'avant
-    1998 sont simulées au régime général, quand la loi les lui rend en
-    rente forfaitaire du régime général — 62 150 F par an pour cent
-    cinquante trimestres validés depuis le 1er juillet 1930, en
-    cent-cinquantièmes au-dessous —, et la pension du régime spécial des
-    salariés partis avant 1998, comme la couverture que la chambre assure
-    au-delà, ne sont pas lues. La fiche `cci_roubaix_transfert_1998`
-    décrit les rentes.
+    La rente garantie de l'affilié non liquidé en 1998 est servie : 62 150 F
+    pour cent cinquante trimestres, en cent-cinquantièmes au-dessous, sans
+    décote, revalorisée comme les pensions du régime général, à côté de la
+    pension de droit commun. Manquent : le règlement du régime spécial, d'où
+    se tirent la pension d'avant 1998 (supposée égale à la rente) et le
+    complément de l'Arrco et de l'Agirc qui la refait depuis (non servi) ;
+    le remplacement, à l'échéance du 1er janvier 1998, de la pension du
+    pensionné de 1997 par la rente immédiate ; la durée de date à date de
+    la rente (décret n° 98-183, art. 5, 1°), comptée ici par trimestres
+    civils. La fiche `cci_roubaix_transfert_1998` décrit les rentes, version
+    par version.
+structure:
+  type_calcul: forfaitaire
+liquidation:
+  - du: 1930-01-01
+    au: 1998-01-01
+    age_ouverture: 60
+    age_taux_plein: 60
+    duree_requise_trimestres: 150
+    taux_plein: 1.0
+    salaire_reference: sans_objet
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [reversion]
+    notes: >-
+      [HYPOTHÈSE] LA PENSION DU RÉGIME SPÉCIAL N'EST PAS LUE : son règlement
+      (1911) n'est ni dans LEGI, ni au JORF, ni dans KALI, ni dans la base
+      de la Cnav. La ligne lui suppose la valeur de la rente garantie qui la
+      remplace au 1er janvier 1998 (décret n° 98-183, art. 5), ramenée par
+      les prix à la date d'effet, à soixante ans : un plancher, le
+      complément de l'Arrco et de l'Agirc la portant « à hauteur de la
+      prestation précédemment servie » (circulaire Cnav n° 34/98, § 61).
+      Version `regime_special` de la fiche `cci_roubaix_transfert_1998`,
+      supposée.
+  - du: 1998-01-01
+    au: 2011-07-01
+    age_ouverture: 60
+    age_taux_plein: 60
+    duree_requise_trimestres: 150
+    taux_plein: 1.0
+    salaire_reference: sans_objet
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [reversion]
+    notes: >-
+      [LU] LA RENTE GARANTIE DU RÉGIME GÉNÉRAL : 62 150 F par an pour cent
+      cinquante trimestres validés par le régime spécial du 1er juillet 1930
+      au 31 décembre 1997, en cent-cinquantièmes au-dessous (décret
+      n° 98-183, art. 5 et 7), soit « 50 % d'un salaire annuel de référence
+      de 124 300 F » (circulaire Cnav n° 34/98, § 211) : le forfait du bloc
+      `servi` est déjà la rente à taux plein, d'où `taux_plein: 1.0`, et il
+      ne dépend pas du salaire. Aucune décote ni surcote : le décret ne
+      prend au régime général que la date d'entrée en jouissance (art. 7 ;
+      circulaire, § 325), à l'âge légal du régime général ou à la date
+      d'effet de sa pension (art. 7, 2°). Servie à côté de la pension de
+      droit commun, sans entrer dans son prorata ni sous son maximum
+      (§ 31215) ; ses trimestres comptent pour le taux plein de celle-ci
+      (§ 12).
+  - du: 2011-07-01
+    au: 2023-09-01
+    age_ouverture: 62
+    age_ouverture_par_generation: age_legal_par_generation
+    age_taux_plein: 62
+    duree_requise_trimestres: 150
+    taux_plein: 1.0
+    salaire_reference: sans_objet
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [reversion]
+    notes: >-
+      [LU] La rente entre en jouissance « dans les conditions » du régime
+      général (décret n° 98-183, art. 7, 2°) : son âge légal, par
+      génération depuis la loi n° 2010-1330, sans décote.
+  - du: 2023-09-01
+    age_ouverture: 64
+    age_ouverture_par_generation: age_legal_par_generation
+    age_taux_plein: 64
+    duree_requise_trimestres: 150
+    taux_plein: 1.0
+    salaire_reference: sans_objet
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [reversion]
+    notes: >-
+      [LU] L'âge légal du régime général depuis la loi n° 2023-270, par
+      génération, sans décote.
+cotisation:
+  - du: 1930-01-01
+    au: 1993-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.2575
+    part_salariale: 0.285437   # 7,35 / 25,75
+    notes: >-
+      [HYPOTHÈSE] Le taux d'avant le 19 septembre 1992 n'est pas publié, ni
+      l'assiette : la ligne suppose celui de 1992 sur tout le salaire.
+  - du: 1993-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.2575
+    part_salariale: 0.285437   # 7,35 / 25,75
+    notes: >-
+      [LU] « Le taux de la cotisation d'assurance vieillesse due pour les
+      agents en activité relevant du régime spécial de sécurité sociale de
+      l'ex-chambre de commerce de Roubaix est fixé à 25,75 p. 100, soit
+      18,40 p. 100 à la charge de l'employeur et 7,35 p. 100 à la charge de
+      l'agent » (décret n° 91-613, art. 16-1, LEGIARTI000006776001), du
+      19 septembre 1992 au 29 décembre 1997 : la ligne part du 1er janvier
+      1993, les taux qui changent en cours d'année attendant l'action 182.
+      [HYPOTHÈSE] L'assiette n'est pas dite : tout le salaire. La ligne
+      reste ouverte, comme celle de tout régime fermé : le statut n'y route
+      plus personne depuis le 1er janvier 1998 (loi n° 97-1164, art. 20).
+servi:
+  - du: 1930-01-01
+    pension_forfaitaire_annuelle: 9474.71   # 62 150 F / 6,55957
+    pension_forfaitaire_annee: 1998
+    notes: >-
+      [LU] 62 150 F au 1er janvier 1998 (décret n° 98-183, art. 5),
+      revalorisés « par les coefficients applicables aux pensions du régime
+      général parus postérieurement au 1er janvier 1998 » (circulaire,
+      § 325) : 14 224,86 € par an au 31 décembre 2026 pour cent cinquante
+      trimestres. Avant 1998, ramenés par les prix (ligne supposée).

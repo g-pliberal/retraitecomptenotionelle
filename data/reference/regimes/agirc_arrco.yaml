@@ -18,7 +18,7 @@ inventaire:
   gestionnaire: agirc_arrco
   population: Salariés du secteur privé
   couverture: modelise
-  statuts: [salarie_prive_non_cadre, salarie_prive_cadre, salarie_agricole, personnel_navigant,
+  statuts: [salarie_prive_non_cadre, agent_cci_roubaix, salarie_prive_cadre, salarie_agricole, personnel_navigant,
             agent_sncf, agent_ratp, agent_ieg, mineur, clerc_de_notaire,
             agent_banque_de_france, agent_seita,
             agent_chemins_fer_secondaires, salarie_prive_cadre_entreprise_recente,

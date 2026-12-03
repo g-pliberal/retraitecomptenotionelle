@@ -1062,6 +1062,33 @@ affiliations:
       recruté d'octobre 2010 : elle est au mois, maintenant que la carrière
       date l'entrée.
 
+  agent_cci_roubaix:
+    libelle: Employé de l'ancienne chambre de commerce et d'industrie de Roubaix
+    famille: special
+    releve_par: salarie_prive_non_cadre
+    periodes:
+      - {debut: 1930, fin: 1997, regimes: [cci_roubaix], entres_avant: 1967}
+      - {debut: 1967, fin: 1997, regimes: [regime_general, arrco, arrco_tranche_2],
+         entres_depuis: 1967}
+      - {debut: 1998, fin: 2018, regimes: [regime_general, arrco, arrco_tranche_2]}
+      - {debut: 2019, fin: null, regimes: [regime_general, agirc_arrco]}
+    note: >-
+      « Seuls les personnels de l'ancienne C.C.I. de Roubaix recrutés avant
+      le 1er janvier 1967 sont restés affiliés à ce régime » (circulaire Cnav
+      n° 34/98, préambule) : le recruté d'après relève du régime général et
+      de l'Arrco, comme le salarié non cadre. Les périodes du régime comptent
+      depuis le 1er juillet 1930 (décret n° 98-183, art. 5, 1°). « A compter
+      de cette date [le 1er janvier 1998] les salariés qui relevaient de ce
+      régime sont affiliés au régime général de la sécurité sociale pour les
+      risques invalidité et vieillesse et aux régimes complémentaires de
+      l'ARRCO et de l'AGIRC » (préambule ; loi n° 97-1164, art. 20). Les
+      années de la chambre ne cotisent ni au régime général ni à l'Arrco :
+      elles valent la rente garantie (`cci_roubaix`), et comptent pour le
+      taux plein de la pension du régime général (circulaire, § 12). Le
+      complément de l'Arrco et de l'Agirc qui refait la pension du régime
+      spécial n'est pas modélisé : son règlement n'est pas trouvé. Le cadre
+      de 1998 à 2018 se saisit en salarié cadre du privé.
+
   agent_statutaire_canssm:
     libelle: Agent statutaire de la CANSSM (caisse de sécurité sociale des mines)
     famille: special

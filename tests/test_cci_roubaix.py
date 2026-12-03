@@ -1,0 +1,150 @@
+"""L'ancienne CCI de Roubaix au texte : la rente garantie du régime général.
+
+Fiche préparée le 24 novembre 2026 hors du dépôt (dossier du projet
+`architecture/cci-roubaix/`), intégrée le 3 décembre. Chaque valeur attendue
+vient d'un texte ou des calculs posés à la main de la fiche (`calculs.py`,
+`calculs-sortie.txt`), jamais de ce que rend le code :
+
+- « une rente garantie égale à 50 % d'un salaire annuel de référence de
+  124 300 F » (circulaire Cnav n° 34/98, § 211) : 62 150 F par an pour cent
+  cinquante trimestres, « à autant de cent-cinquantième qu'elles justifient
+  de trimestres » au-dessous (décret n° 98-183, art. 5 et 7), quel que soit
+  le salaire ; 62 150 F / 6,55957 = 9 474,71 €.
+- Revalorisée « par les coefficients applicables aux pensions du régime
+  général parus postérieurement au 1er janvier 1998 » (circulaire, § 325),
+  non par les prix.
+- Sans décote ni surcote : le décret ne prend au régime général que la date
+  d'entrée en jouissance (art. 7 ; circulaire, § 325).
+- Servie à côté de la pension de droit commun des années au régime général,
+  sans entrer dans son prorata (§ 31215), ses trimestres comptant pour le
+  taux plein (§ 12).
+- Le régime est fermé aux recrutés du 1er janvier 1967 (circulaire,
+  préambule) ; il cotise à 25,75 % de 1992 à 1997 (décret n° 91-613,
+  art. 16-1).
+"""
+
+from __future__ import annotations
+
+import csv
+
+import pytest
+
+from retraite_notionnelle.config import RACINE_DONNEES
+from retraite_notionnelle.types_du_pont.carriere import LigneRelevee
+
+from facade import Carriere, Simulateur
+
+STATUT = "agent_cci_roubaix"
+REGIME = "cci_roubaix"
+PRIVE = "salarie_prive_non_cadre"
+# 124 300 F du plafond de 1997 (164 638,65 F) : le salaire de référence.
+PART_DU_PLAFOND = 0.755
+
+
+@pytest.fixture(scope="module")
+def s() -> Simulateur:
+    return Simulateur()
+
+
+@pytest.fixture(scope="module")
+def plafonds() -> dict[int, float]:
+    with open(RACINE_DONNEES / "reference" / "macro" / "plafond_securite_sociale.csv", encoding="utf-8") as f:
+        lignes = [l for l in csv.reader(x for x in f if x.strip() and not x.startswith("#"))]
+    return {int(l[0]): float(l[1]) for l in lignes if l[0][:1].isdigit()}
+
+
+def _resultat(s, naissance, lignes, age=60.0):
+    releve = [LigneRelevee(annee, statut, revenu, 4) for annee, statut, revenu in lignes]
+    carriere = Carriere.depuis_releve(
+        annee_naissance=naissance, sexe="H", releve=releve, age_liquidation=age,
+        macro=s.macro, mois_naissance=3, jour_naissance=15)
+    return s.scenario_actuel.calculer(carriere)
+
+
+def _pensions(s, naissance, lignes, age=60.0) -> dict:
+    return {p.regime: p for p in _resultat(s, naissance, lignes, age).pensions_par_regime
+            if p.montant}
+
+
+def _annees(statut, debut, fin, plafonds, part=PART_DU_PLAFOND):
+    return [(a, statut, part * plafonds[a]) for a in range(debut, fin + 1)]
+
+
+# -- le statut -------------------------------------------------------------------
+
+def test_les_annees_de_la_chambre_vont_au_seul_regime_special(s):
+    assert set(s.affiliations.regimes(STATUT, 1980, 1960)) == {REGIME}
+
+
+def test_le_recrute_de_1967_releve_du_droit_commun(s):
+    """« Seuls les personnels de l'ancienne C.C.I. de Roubaix recrutés avant
+    le 1er janvier 1967 sont restés affiliés à ce régime » (préambule)."""
+    assert set(s.affiliations.regimes(STATUT, 1980, 1970)) == set(
+        s.affiliations.regimes(PRIVE, 1980, 1970))
+
+
+def test_depuis_1998_le_regime_general_et_l_arrco(s):
+    """Loi n° 97-1164, art. 20 : le régime prend fin au 1er janvier 1998."""
+    assert set(s.affiliations.regimes(STATUT, 2000, 1960)) == set(
+        s.affiliations.regimes(PRIVE, 2000, 1960))
+
+
+# -- la rente --------------------------------------------------------------------
+
+def test_cas_c_rente_differee_sans_decote(s, plafonds):
+    """Né en mars 1940, à la chambre de 1960 à 1989 (120 trimestres), sans
+    autre activité, pension à 60 ans en avril 2000 : 49 720 F au 1er janvier
+    1998, revalorisés de 1,2 % en 1999 et 0,5 % en 2000, 7 709,08 €, sans
+    décote ; le moteur, faute de statut, servait 3 074,67 € au taux de 25 %."""
+    pensions = _pensions(s, 1940, _annees(STATUT, 1960, 1989, plafonds))
+    assert set(pensions) == {REGIME}
+    assert pensions[REGIME].montant == pytest.approx(7709.08, abs=0.01)
+    assert "120/150" in pensions[REGIME].detail
+
+
+def test_la_rente_ne_depend_pas_du_salaire(s, plafonds):
+    """Forfaitaire : à 50 % comme à 100 % du plafond, la même rente."""
+    basse = _pensions(s, 1940, _annees(STATUT, 1960, 1989, plafonds, 0.5))[REGIME]
+    haute = _pensions(s, 1940, _annees(STATUT, 1960, 1989, plafonds, 1.0))[REGIME]
+    assert basse.montant == pytest.approx(haute.montant)
+    assert basse.montant == pytest.approx(7709.08, abs=0.01)
+
+
+def test_cent_cinquante_trimestres_au_plus(s, plafonds):
+    """Né en mars 1940, à la chambre de 1958 à 1997 (160 trimestres) : 62 150 F
+    pour 150 trimestres, 9 474,71 € en 1998, 9 636,34 € en avril 2000."""
+    pensions = _pensions(s, 1940, _annees(STATUT, 1958, 1997, plafonds))
+    assert pensions[REGIME].montant == pytest.approx(9636.34, abs=0.01)
+
+
+def test_cas_b_la_rente_a_cote_de_la_pension_de_droit_commun(s, plafonds):
+    """Né en mars 1945, à la chambre de 1965 à 1997 (132 trimestres), au
+    régime général de 1998 à 2004 (28 trimestres), parti à 60 ans en avril
+    2005 : rente de 54 692 F revalorisée, 9 325,75 € ; la pension de droit
+    commun sur ses seuls 28 trimestres, au taux plein, que les années de la
+    chambre lui ouvrent (§ 12)."""
+    lignes = _annees(STATUT, 1965, 2004, plafonds)
+    pensions = _pensions(s, 1945, lignes)
+    assert pensions[REGIME].montant == pytest.approx(9325.75, abs=0.01)
+    assert "taux 50.000% × 28/" in pensions["regime_general"].detail
+
+
+def test_le_recrute_de_1970_n_a_pas_de_rente(s, plafonds):
+    pensions = _pensions(s, 1950, _annees(STATUT, 1970, 2009, plafonds), age=60.5)
+    assert REGIME not in pensions
+    assert "regime_general" in pensions
+
+
+# -- la cotisation ---------------------------------------------------------------
+
+def test_la_retenue_de_1995_est_de_7_35_sur_25_75(s):
+    """« fixé à 25,75 p. 100, soit 18,40 p. 100 à la charge de l'employeur
+    et 7,35 p. 100 à la charge de l'agent » (décret n° 91-613, art. 16-1)."""
+    carriere = Carriere.depuis_releve(
+        annee_naissance=1940, sexe="H",
+        releve=[LigneRelevee(a, STATUT, 20000.0, 4) for a in range(1960, 1998)],
+        age_liquidation=60, macro=s.macro, mois_naissance=3, jour_naissance=15)
+    detail = s.constructeur.cotisation_annuelle(carriere, 1995)
+    # Le compte, sous les réglages par défaut, ne porte que la part de l'agent.
+    assert dict(detail.par_regime)[REGIME] == pytest.approx(
+        detail.assiette_retenue * 0.0735, rel=1e-5)

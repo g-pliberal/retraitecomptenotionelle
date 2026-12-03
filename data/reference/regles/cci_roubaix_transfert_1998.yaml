@@ -1,114 +1,489 @@
 schema_version: 1
 id: cci_roubaix_transfert_1998
 intitule: >-
-  Au 1er janvier 1998, le régime spécial de l'ancienne chambre de commerce et
-  d'industrie de Roubaix prend fin pour l'invalidité et la vieillesse : ses pensions en
-  cours et les droits non liquidés deviennent des rentes du régime général, de 62 150 F
-  par an pour cent cinquante trimestres validés depuis le 1er juillet 1930 et en
-  cent-cinquantièmes au-dessous ; les pensions de retraite pour invalidité des moins de
-  soixante ans deviennent des pensions d'invalidité de 62 150 F.
+  Le régime spécial de retraite des employés de l'ancienne chambre de commerce et
+  d'industrie de Roubaix, fermé aux recrutés du 1er janvier 1967, prend fin au 1er
+  janvier 1998 pour l'invalidité et la vieillesse : le régime général sert alors aux
+  pensionnés et aux anciens affiliés une rente garantie de 62 150 F par an pour cent
+  cinquante trimestres validés depuis le 1er juillet 1930, en cent-cinquantièmes
+  au-dessous, revalorisée comme ses pensions, immédiate à soixante ans révolus au 1er
+  janvier 1998, différée sinon ; les pensionnés d'invalidité de moins de soixante ans
+  reçoivent une pension d'invalidité de 62 150 F ; la chambre de Lille-Roubaix-Tourcoing
+  fait servir le reste par l'Arrco et l'Agirc (loi n° 97-1164, article 20 ; décret
+  n° 98-183).
 domaine: coordination
 regimes: [cci_roubaix, regime_general]
 etape: coordonner_les_affiliations
 face: droit
-etat: pas_encore_modelisee
+etat: approchee
 lit:
-- les périodes d'affiliation au régime spécial du 1er juillet 1930 au 31 décembre 1997, telles qu'il les a validées
-- "la situation au 31 décembre 1997 : pension de retraite, de retraite pour invalidité ou de réversion en cours, âge"
+- >-
+  les périodes d'affiliation au régime spécial du 1er juillet 1930 au 31 décembre 1997,
+  telles qu'il les a validées pour sa pension, de date à date
+- >-
+  les arrêts de travail indemnisés par la chambre (D. 172-6), le service national, les
+  périodes de L. 351-3 et les enfants (L. 351-4), quand aucun autre régime ne les compte
+- >-
+  la situation au 31 décembre 1997 : pension de retraite, de retraite pour invalidité ou
+  de réversion servie, et l'âge au 1er janvier 1998
+- la date d'effet de la pension de vieillesse du régime général, si l'assuré en a une
 ecrit:
-- une rente du régime général, immédiate ou différée, ou une pension d'invalidité, et leur réversion
+- >-
+  une rente garantie du régime général, à jouissance immédiate au 1er janvier 1998 ou
+  différée, revalorisée comme les pensions de ce régime, et sa réversion
+- >-
+  une pension d'invalidité du régime général de 62 150 F jusqu'à soixante ans, pour le
+  pensionné d'invalidité de moins de soixante ans, et sa réversion
+- >-
+  rien du complément que servent l'Arrco et l'Agirc, que la fiche nomme sans le chiffrer
 dates_qui_decident:
 - liquidation.date_effet
+- pension.echeance
 versions:
 - id: regime_special
   statut: supposee
   hypothese: >-
-    avant 1998, la caisse de retraites des employés de la chambre sert ses propres
-    pensions, sur un règlement que l'index ne publie pas ; la cotisation vieillesse est
-    de 25,75 % de 1992 à 1997, dont 7,35 % à la charge de l'agent (décret n° 91-613,
-    article 16-1)
-  fiabilite: faible pour le montant, haute pour l'existence du régime
+    Jusqu'au 31 décembre 1997, la caisse de retraites des employés de la chambre sert
+    ses propres pensions de vieillesse, d'invalidité et de réversion, selon un règlement
+    que ni LEGI, ni le JORF, ni KALI, ni la base de la Cnav ne portent : la pension
+    n'est pas lue. Ce que les textes en disent : un régime spécial « créé en 1911 »,
+    resté applicable faute du décret d'immatriculation que prévoyait l'article 65 du
+    décret du 8 juin 1946 (Conseil d'État, 6 avril 2001, n° 193922 ; « institué en
+    1912 » selon le rapport n° 73 du Sénat, 1997-1998) ; « mis en extinction à compter
+    du 1er janvier 1967 » après la fusion des chambres de Lille, Roubaix et Tourcoing,
+    « seuls les personnels de l'ancienne C.C.I. de Roubaix recrutés avant le 1er janvier
+    1967 sont restés affiliés à ce régime » (circulaire Cnav n° 34/98) ; une cotisation
+    vieillesse de 25,75 %, dont 7,35 % à la charge de l'agent, du 19 septembre 1992 au
+    29 décembre 1997 (décret n° 91-613, article 16-1, LEGIARTI000006776001), seul taux
+    publié ; six cotisants, 117 retraités et 119 futurs retraités en 1997 pour une
+    charge de 6,1 millions de francs par an (rapports n° 73 et n° 79 du Sénat,
+    1997-1998 ; l'annexe de la loi de financement pour 1997 comptait 0 cotisant et 111
+    retraités, dont 95 de droit propre). Le modèle n'a ni statut ni pension pour ces
+    années : qui les déclare est simulé salarié du privé.
+  fiabilite: faible pour le montant, haute pour l'existence du régime et sa fermeture de 1967
+  textes: []
   bornes:
     liquidation.date_effet: [null, 1998-01-01]
+    pension.echeance: [null, 1998-01-01]
   contenu:
-    droit: une pension du régime spécial, dont les règles ne sont pas lues
+    droit: >-
+      une pension du régime spécial, dont les règles ne sont pas lues ; en 1998, pendant
+      qu'elle avance les prestations, la chambre les paie le 25 de chaque mois (arrêté du
+      2 avril 1998, article 1er, JORFARTI000002196346)
+    population: >-
+      les agents de la chambre de Roubaix recrutés avant le 1er janvier 1967 ; ceux
+      recrutés depuis relèvent du régime général et des complémentaires de droit commun
+      (circulaire Cnav n° 34/98, préambule)
   exemples: aucun trouvé
-- id: rentes_de_transfert
+  exemples_cherches: >-
+    le 24 novembre 2026 : les index LEGI, JORF et KALI du dépôt (« Roubaix », « chambre
+    de commerce » et « régime spécial », « Lille-Roubaix-Tourcoing ») ; la base de
+    législation de la Cnav (circulaire n° 34/98, exposés « régime intégré CCI de
+    Roubaix », lettre du 31 mars 2005) ; les rapports n° 73 (tome IV) et n° 79 du Sénat
+    sur le projet de loi de financement pour 1998 ; l'arrêt du Conseil d'État du 6 avril
+    2001, n° 193922 ; Gallica, que son pare-feu ferme aux requêtes automatiques : aucun
+    règlement du régime, aucune pension chiffrée
+- id: rentes_des_pensionnes_de_1997
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: LEGIARTI000006757374, article: "loi n° 97-1164 du 19 décembre 1997, article 20", en_vigueur: 1997-12-23, publie_le: 1997-12-23, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006772197, article: "décret n° 98-183 du 17 mars 1998, article 1er", en_vigueur: 1998-03-20, publie_le: 1998-03-20, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006772198, article: "décret n° 98-183, article 2", en_vigueur: 1998-03-20, publie_le: 1998-03-20, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006772199, article: "décret n° 98-183, article 3", en_vigueur: 1998-03-20, publie_le: 1998-03-20, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006772200, article: "décret n° 98-183, article 4", en_vigueur: 1998-03-20, publie_le: 1998-03-20, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006772201, article: "décret n° 98-183, article 5", en_vigueur: 1998-03-20, publie_le: 1998-03-20, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006772202, article: "décret n° 98-183, article 6", en_vigueur: 1998-03-20, publie_le: 1998-03-20, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006772203, article: "décret n° 98-183, article 7, 1°", en_vigueur: 1998-03-20, publie_le: 1998-03-20, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006772204, article: "décret n° 98-183, article 8", en_vigueur: 1998-03-20, publie_le: 1998-03-20, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006772205, article: "décret n° 98-183, article 9", en_vigueur: 1998-03-20, publie_le: 1998-03-20, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006772206, article: "décret n° 98-183, article 10", en_vigueur: 1998-03-20, publie_le: 1998-03-20, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006772208, article: "décret n° 98-183, article 12", en_vigueur: 1998-03-20, publie_le: 1998-03-20, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006772211, article: "décret n° 98-183, article 15", en_vigueur: 1998-03-20, publie_le: 1998-03-20, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006772213, article: "décret n° 98-183, article 17", en_vigueur: 1998-03-20, publie_le: 1998-03-20, lu_le: 2026-11-24}
+  nee_de: LEGIARTI000006757374
+  bornes:
+    liquidation.date_effet: [null, 1998-01-01]
+    pension.echeance: [1998-01-01, null]
+  contenu:
+    parametres:
+      rente_annuelle_pour_150_trimestres: {francs: 62150, euros: 9474.71, au: 1998-01-01, source: "décret n° 98-183, art. 5, deuxième alinéa"}
+      salaire_annuel_de_reference: {francs: 124300, part_du_plafond_de_1997: 0.7549, source: "circulaire Cnav n° 34/98, § 211"}
+      taux: {valeur: 0.50, source: "circulaire Cnav n° 34/98, § 211"}
+      duree_de_reference_trimestres: {valeur: 150, source: "art. 5, deuxième et sixième alinéas"}
+      trimestres_par_annee_civile_au_plus: {valeur: 4, source: "art. 5, sixième alinéa"}
+      periodes_comptees: {du: 1930-07-01, au: 1997-12-31, source: "art. 5, 1°"}
+      arrondi_au_trimestre_superieur: {jours_restants_au_moins: 45, source: "art. 5, 1°"}
+      age_de_la_rente_immediate: {au_moins: 60, au: 1998-01-01, source: "art. 5, premier alinéa"}
+      entree_de_la_rente_differee: {valeur: premier jour du mois qui suit le soixantième anniversaire, source: "art. 7"}
+      pension_d_invalidite_annuelle: {francs: 62150, jusqu_a_l_age: 60, source: "art. 2 et 3"}
+      pension_d_invalidite_de_veuf_ou_de_veuve: {age_moins_de: 55, au_moins: allocation aux vieux travailleurs salariés, source: "art. 4"}
+    droit: >-
+      Loi, article 20 : « A compter du 1er janvier 1998, les salariés et les anciens
+      salariés de l'ancienne chambre de commerce et d'industrie de Roubaix et leurs
+      ayants droit qui relevaient antérieurement, pour les risques invalidité et
+      vieillesse, du régime spécial de cette chambre sont affiliés ou pris en charge,
+      pour ces risques, par le régime général de sécurité sociale. Il est mis fin à ce
+      régime spécial à compter de la même date » ; les obligations envers les
+      bénéficiaires au 31 décembre 1997 « sont transférées au régime général de sécurité
+      sociale dans la limite des règles qui sont propres à celui-ci concernant l'âge de
+      l'ouverture du droit, la durée maximale d'assurance et le montant maximal de la
+      pension » ; pour le reste, la chambre de Lille-Roubaix-Tourcoing « pourvoit, à
+      compter du 1er janvier 1998, aux couvertures complémentaires nécessaires en
+      application des titres Ier et II du livre IX ». Décret, article 5 : les titulaires
+      au 31 décembre 1997 d'une pension de retraite du régime spécial « ont droit, au 1er
+      janvier 1998, à une rente à jouissance immédiate […] s'ils sont âgés d'au moins
+      soixante ans à cette dernière date. Le montant annuel de cette rente est fixé à
+      62 150 F pour les personnes justifiant d'une durée d'assurance d'au moins cent
+      cinquante trimestres. Pour les personnes justifiant d'une durée d'assurance
+      inférieure, ce montant est réduit à autant de cent-cinquantième qu'elles
+      justifient de trimestres d'assurance » ; la durée retenue « correspond : 1° Aux
+      périodes comprises entre le 1er juillet 1930 et le 31 décembre 1997 telles qu'elles
+      ont été validées par le régime spécial pour le calcul de sa pension […] ; ces
+      périodes sont retenues de date à date, le nombre de trimestres correspondant étant
+      arrondi au chiffre immédiatement inférieur ou supérieur, selon que le nombre de
+      jours restant est inférieur ou au moins égal à quarante-cinq », 2° les arrêts de
+      travail indemnisés par la chambre
+      (D. 172-6), 3° les périodes des 2°, 3°, 5° et 6° de L. 351-3 et 4° les majorations
+      de L. 351-4 et L. 351-5, ces deux dernières si aucun autre régime ne les compte,
+      sans porter à plus de quatre les trimestres d'une année civile « ni à plus de cent
+      cinquante le nombre global » ; « Les bonifications de durée d'assurance accordées
+      par le régime spécial sont exclues du calcul de la rente » ; « Le montant de la
+      rente déterminé en application des alinéas 2 à 6 est revalorisé dans les mêmes
+      conditions que celles fixées pour les pensions de vieillesse du régime général de
+      sécurité sociale ». Article 7, 1° : la rente des pensionnés de moins
+      de soixante ans au 1er janvier 1998 est garantie à cette date, « liquidée au 1er
+      janvier 1998 », son « entrée en jouissance […] fixée au premier jour du mois
+      suivant leur soixantième anniversaire ». Article 2 : le pensionné d'invalidité de
+      moins de soixante ans reçoit une pension d'invalidité du régime général dont « Le
+      montant annuel […] est fixé à 62 150 F », revalorisée comme ces pensions ;
+      article 3 : elle « est supprimée lorsque le titulaire atteint l'âge de soixante ans
+      et est remplacée par la rente prévue à l'article 7 », servie toutefois dès la date
+      d'effet de sa pension du régime général s'il en a une, et alors « le montant de la
+      rente ne doit pas être porté au montant de l'allocation aux vieux travailleurs
+      salariés, s'il lui est inférieur ». Articles 9 et 10 : il en va de même des
+      pensions servies au 31 décembre 1997 en application de D. 173-1.
+    reversion: >-
+      Article 6 : le titulaire d'une pension de réversion du régime spécial au 31
+      décembre 1997 a droit au 1er janvier 1998 à une rente de réversion « si, à cette
+      dernière date, ils satisfont aux conditions fixées dans ce dernier régime pour
+      l'ouverture du droit à pension de réversion », égale au taux de réversion du
+      régime général appliqué à la rente de l'article 5 de l'assuré, majorée selon
+      L. 353-1 et L. 353-5 s'il n'a pas de réversion du régime général ; article 8 :
+      sinon, une rente de réversion différée, « liquidée au 1er janvier 1998 », qui
+      prend effet quand il remplit ces conditions. Article 4 : la pension d'invalidité
+      et la rente qui la remplace sont réversibles ; avant cinquante-cinq ans, en pension
+      d'invalidité de veuf ou de veuve, qui « ne peut pas être d'un montant inférieur à
+      celui de l'allocation aux vieux travailleurs salariés », remplacée à cinquante-cinq ans par
+      une pension de vieillesse de veuf ou de veuve d'un montant égal. Article 12 :
+      l'allocation de veuvage, pour les décès postérieurs au 31 décembre 1997.
+    regles_du_regime_general_au_1er_janvier_1998: >-
+      La rente immédiate prend effet le 1er janvier 1998 quelle que soit la date d'effet
+      de la pension du régime spécial : les règles du régime général qu'elle emprunte
+      sont celles de ce jour, et non celles de cette date d'effet, ce qu'aucun renvoi
+      daté à la date d'effet ne peut dire. Au 1er janvier 1998 : minimum contributif
+      38 948,67 F par an (5 937,69 €, `minimum_contributif.csv`), sous la rente à tout
+      nombre de trimestres, qu'il soit entier ou proratisé en cent-cinquantièmes ;
+      maximum, 50 % du plafond de 1998, 84 539,74 F (25 776 € par an), au-dessus de la
+      rente ; allocation aux vieux travailleurs salariés 17 336 F (2 642,86 €,
+      `pension_minimum_avant_1983.csv`), minimum de la réversion ; taux de réversion
+      54 % (R. 353-1 en 1998 ; circulaire, § 4113) ; seuil du versement forfaitaire
+      unique 805,82 F par an (circulaire, § 3114). Calculs de `calculs.py`, sauf les
+      deux valeurs que la circulaire écrit.
+    renvois_a_ecrire:
+    - {fiche: revalorisation_des_pensions, date: pension.echeance, porte: "les coefficients parus après le 1er janvier 1998 (circulaire, § 25 et § 325)", attend: "la fiche n'a pas encore de versions"}
+    - {fiche: majoration_dix_pour_cent, date: pension.echeance, porte: "L. 351-12, appréciée au 1er janvier 1998", attend: "la fiche n'a pas encore de versions"}
+    - {fiche: reversion, date: conjoint.deces, porte: "le taux et les conditions de la réversion du régime général (articles 5, 6 et 8)", attend: "la fiche se choisit à deux dates, liquidation.date_effet et conjoint.deces"}
+    pratique: >-
+      Circulaire Cnav n° 34/98 du 2 juin 1998 : la rente est « égale à 50 % d'un salaire
+      annuel de référence de 124 300 F. Cette somme représente 75,49 % du salaire plafond
+      annuel du régime général en 1997 » (§ 211) ; la rente immédiate part du 1er janvier
+      1998, et son montant « doit être comparé systématiquement avec le minimum et le
+      maximum des pensions du régime général » : le minimum contributif « entier ou proratisé en
+      150èmes », le maximum, « 50 % du salaire plafond » (§ 3111, § 3112) ; s'y ajoutent
+      la majoration de 10 % pour enfants, celle pour conjoint à charge, proratisée en
+      cent-cinquantièmes sous cent cinquante trimestres, et celle pour tierce personne
+      (§ 3113) ; la majoration de durée pour enfant, huit trimestres par enfant, s'impute
+      sur la rente de l'agent féminin déjà pensionnée (§ 2121) ; une rente de moins de
+      805,82 F par an au 1er janvier 1998 se paie en un versement forfaitaire unique de
+      quinze annuités (§ 3114) ; L. 161-22 ne suspend pas la rente immédiate (§ 3115) ;
+      le pensionné du régime général touche la rente avec sa pension, « en faisant masse
+      […] ; le montant global n'est pas arrondi », et « Le cumul intégral de la pension
+      du régime général au maximum […] et de la rente garantie a été admis : il peut
+      donc être supérieur à 50 % du salaire plafond » (§ 31215) ; la rente de réversion
+      vaut 54 % de la rente, au moins l'allocation aux vieux travailleurs salariés
+      « entier ou proratisé en 60èmes » (D. 353-1), au plus 54 % du maximum de l'assuré
+      (§ 4113 à § 41132). Le complément de l'Arrco et de l'Agirc « complète à compter du
+      1er janvier 1998 la rente garantie due par le régime général à hauteur de la
+      prestation précédemment servie ou à servir par l'ex-C.C.I. de Roubaix » et « a le
+      caractère juridique d'une pension d'un régime complémentaire » (§ 61). Exposés
+      « Rente garantie » et « Rente de réversion garantie » de la Cnav, au 24 octobre
+      2025 : le montant de 1998 « est enregistré sur le relevé de carrière » ; le
+      versement forfaitaire unique est abrogé par le décret n° 2016-117 ; la rente de
+      réversion attribuée depuis le 1er juillet 2004 suit la condition de ressources.
+    conditions: >-
+      Le décret est publié le 20 mars 1998, mais il dit lui-même sa date : il fixe « les
+      modalités d'intégration au régime général de sécurité sociale, au 1er janvier
+      1998 », ses rentes naissent « au 1er janvier 1998 » (articles 5 et 6) ou y sont
+      « liquidée[s] » (articles 7 et 8) : la version vaut pour les échéances depuis le
+      1er janvier 1998, la chambre ayant avancé les prestations jusqu'à la fin de 1998
+      (article 16). Elle vise les pensions liquidées avant 1998 : c'est l'échéance, et non
+      la date d'effet, qui la choisit. Tous les articles cités n'ont qu'une rédaction à
+      l'index LEGI du 23 novembre 2026.
+  unites:
+    rente_annuelle_pour_150_trimestres: francs par an au 1er janvier 1998, revalorisés depuis par les coefficients des pensions du régime général parus après cette date
+    euros: francs divisés par 6,55957
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    six exemples TROUVÉS mais non versés : ceux de la circulaire Cnav n° 34/98 (§ 11,
+    § 141, § 211, § 4113, § 41131), refaits par `calculs.py` au franc près, attendent
+    au dossier du projet (`architecture/cci-roubaix/exemples-officiels-proposes.yaml`)
+    que l'oracle sache rejouer des périodes au jour et trois grandeurs neuves
+    (trimestres de la rente, rente et réversion de 1998) ; aucun autre trouvé
+    (exposés de la Cnav, rapports du Sénat)
+- id: rentes_des_affilies_non_liquides
   statut: lue
   textes:
-  - {id: LEGIARTI000006757374, article: "loi n° 97-1164 du 19 décembre 1997, article 20", en_vigueur: 1997-12-23}
-  - {id: LEGIARTI000006772198, article: "décret n° 98-183 du 17 mars 1998, article 2", en_vigueur: 1998-03-20}
-  - {id: LEGIARTI000006772199, article: "décret n° 98-183, article 3", en_vigueur: 1998-03-20}
-  - {id: LEGIARTI000006772201, article: "décret n° 98-183, article 5", en_vigueur: 1998-03-20}
-  - {id: LEGIARTI000006772202, article: "décret n° 98-183, article 6", en_vigueur: 1998-03-20}
-  - {id: LEGIARTI000006772203, article: "décret n° 98-183, article 7", en_vigueur: 1998-03-20}
-  - {id: LEGIARTI000006772204, article: "décret n° 98-183, article 8", en_vigueur: 1998-03-20}
-  - {id: LEGIARTI000006772209, article: "décret n° 98-183, article 13", en_vigueur: 1998-03-20}
+  - {id: LEGIARTI000006757374, article: "loi n° 97-1164 du 19 décembre 1997, article 20", en_vigueur: 1997-12-23, publie_le: 1997-12-23, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006772201, article: "décret n° 98-183 du 17 mars 1998, article 5, alinéas 2 à 9", en_vigueur: 1998-03-20, publie_le: 1998-03-20, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006772203, article: "décret n° 98-183, article 7, 2°", en_vigueur: 1998-03-20, publie_le: 1998-03-20, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006772207, article: "décret n° 98-183, article 11", en_vigueur: 1998-03-20, publie_le: 1998-03-20, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006772208, article: "décret n° 98-183, article 12", en_vigueur: 1998-03-20, publie_le: 1998-03-20, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006772211, article: "décret n° 98-183, article 15", en_vigueur: 1998-03-20, publie_le: 1998-03-20, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006735518, article: "code de la sécurité sociale, D. 173-1 (les droits non liquidés à ce titre au 31 décembre 1997 deviennent la rente : décret n° 98-183, article 7, 2°)", en_vigueur: 1985-12-21}
   nee_de: LEGIARTI000006757374
   bornes:
     liquidation.date_effet: [1998-01-01, null]
   contenu:
-    principe: >-
-      les salariés et anciens salariés « sont affiliés ou pris en charge, pour ces
-      risques, par le régime général » ; « Il est mis fin à ce régime spécial » ; les
-      obligations envers les bénéficiaires au 31 décembre 1997 passent au régime
-      général « dans la limite des règles qui sont propres à celui-ci concernant l'âge de
-      l'ouverture du droit, la durée maximale d'assurance et le montant maximal de la
-      pension », la chambre de Lille-Roubaix-Tourcoing pourvoyant au reste par une
-      couverture complémentaire du livre IX (article 20, I à III)
-    rente_immediate: >-
-      aux titulaires d'une pension de retraite au 31 décembre 1997 âgés d'au moins
-      soixante ans : « Le montant annuel de cette rente est fixé à 62 150 F pour les
-      personnes justifiant d'une durée d'assurance d'au moins cent cinquante
-      trimestres », réduit à autant de cent-cinquantièmes que de trimestres ; durée :
-      périodes du 1er juillet 1930 au 31 décembre 1997 validées par le régime spécial,
-      de date à date, arrondies au trimestre (article 5)
-    invalidite: >-
-      les titulaires d'une pension de retraite pour invalidité de moins de soixante ans
-      reçoivent une pension d'invalidité du régime général de 62 150 F, revalorisée comme
-      ces pensions (article 2), remplacée à soixante ans par la rente de l'article 7
-      (article 3)
-    rente_differee: >-
-      le régime général « garantit » une rente à jouissance différée, liquidée au
-      1er janvier 1998, aux pensionnés de moins de soixante ans, servie le mois qui suit
-      leur soixantième anniversaire, et aux affiliés dont les droits n'étaient pas
-      liquidés, servie aux conditions d'entrée en jouissance des pensions du régime
-      général (article 7)
-    reversion: >-
-      rente de réversion au taux du régime général, immédiate ou différée selon les
-      conditions de ce régime, majorée selon L. 353-1 et L. 353-5 (articles 6 et 8) ;
-      pension d'invalidité de veuf ou de veuve avant cinquante-cinq ans (article 4) ;
-      allocation de veuvage (article 12)
-    retraite_progressive: >-
-      les périodes postérieures au 30 juin 1930 comptent pour L. 351-15 (article 11)
-    contribution: >-
-      la chambre de Lille-Roubaix-Tourcoing verse au régime général 28 600 000 F au plus
-      tard le 31 décembre 1998 (article 13)
+    parametres:
+      rente_annuelle_pour_150_trimestres: {francs: 62150, euros: 9474.71, au: 1998-01-01, source: "décret n° 98-183, art. 5, deuxième alinéa"}
+      salaire_annuel_de_reference: {francs: 124300, part_du_plafond_de_1997: 0.7549, source: "circulaire Cnav n° 34/98, § 211"}
+      taux: {valeur: 0.50, source: "circulaire Cnav n° 34/98, § 211"}
+      duree_de_reference_trimestres: {valeur: 150, source: "art. 5, deuxième et sixième alinéas"}
+      trimestres_par_annee_civile_au_plus: {valeur: 4, source: "art. 5, sixième alinéa"}
+      periodes_comptees: {du: 1930-07-01, au: 1997-12-31, source: "art. 5, 1°"}
+      arrondi_au_trimestre_superieur: {jours_restants_au_moins: 45, source: "art. 5, 1°"}
+    droit: >-
+      Article 7 : « L'assurance vieillesse du régime général de sécurité sociale
+      garantit, au 1er janvier 1998, une rente de jouissance différée : […] 2° Aux
+      personnes ayant été affiliées au régime spécial de retraite de l'ancienne chambre
+      de commerce et d'industrie de Roubaix et dont les droits à retraite correspondant
+      à cette affiliation n'ont pas été liquidés, au 31 décembre 1997, soit au titre de
+      ce régime spécial, soit au titre de l'article D. 173-1 du code de la sécurité
+      sociale. La rente est liquidée au 1er janvier 1998. Son montant est déterminé et
+      revalorisé dans les conditions définies aux alinéas 2 à 6 et 8 de l'article 5 […]
+      Pour les personnes mentionnées au 2° ci-dessus, l'entrée en jouissance de la rente
+      est fixée dans les conditions définies pour les pensions de vieillesse du régime
+      général de sécurité sociale. Lorsque les intéressés ont par ailleurs acquis des
+      droits à pension de vieillesse du régime général de sécurité sociale, la date
+      d'entrée en jouissance de la rente coïncide avec celle fixée pour cette pension.
+      Les dispositions des alinéas 7 et 9 de l'article 5 sont applicables […] Les droits
+      éventuels aux majorations visées au septième alinéa de l'article 5 sont appréciés
+      à la date d'entrée en jouissance de la rente. Les règles fixées pour le service
+      des pensions de vieillesse du régime général de sécurité sociale sont applicables
+      aux titulaires de la rente. » Le montant est donc celui de l'article 5, 62 150 F
+      pour cent cinquante trimestres au 1er janvier 1998, en cent-cinquantièmes
+      au-dessous ; ni le décret ni la circulaire (§ 325) n'y appliquent de coefficient
+      de minoration ou de majoration : seule la date d'entrée en jouissance suit le
+      régime général, ce que la fiche lit ainsi. Article 11 : les périodes d'affiliation postérieures
+      au 30 juin 1930 comptent pour la retraite progressive (L. 351-15), et la rente se
+      sert alors comme la pension du régime général. Article 12 : l'allocation de
+      veuvage. Article 15 : la Cnav fixe la rente, la caisse qui sert la pension du
+      régime général la liquide et la sert.
+    renvois:
+    - fiche: age_legal_par_generation
+      valeur: age
+      de: assure
+      date: liquidation.date_effet
+    - fiche: pension_maximale_regime_general
+      valeur: pourcentages
+      de: assure
+      date: liquidation.date_effet
+    - fiche: majoration_conjoint_a_charge
+      valeur: existe
+      de: assure
+      date: liquidation.date_effet
+    - fiche: versement_forfaitaire_unique
+      valeur: seuils
+      de: assure
+      date: liquidation.date_effet
+    - fiche: retraite_progressive
+      valeur: fraction
+      de: assure
+      date: liquidation.date_effet
+    renvois_a_ecrire:
+    - {fiche: revalorisation_des_pensions, date: pension.echeance, porte: "les coefficients parus après le 1er janvier 1998, jusqu'à l'entrée en jouissance puis à chaque échéance (circulaire, § 325)", attend: "la fiche n'a pas encore de versions"}
+    - {fiche: minimum_contributif, date: liquidation.date_effet, porte: "le minimum, comparé à la rente seule (exposé « Rente garantie »)", attend: "les versions de la fiche ne portent pas le montant, que porte une table"}
+    - {fiche: majoration_dix_pour_cent, date: liquidation.date_effet, porte: "L. 351-12", attend: "la fiche n'a pas encore de versions"}
+    - {fiche: majoration_duree_assurance_enfants, date: liquidation.date_effet, porte: "les trimestres par enfant, sur la rente si l'agent féminin n'a jamais cotisé au régime général (§ 2122)", attend: "la fiche se choisit à deux dates, liquidation.date_effet et enfant.naissance"}
+    - {fiche: carriere_longue, date: liquidation.date_effet, porte: "l'âge de départ anticipé, que la rente suit par la pratique de la Cnav (lettre du 31 mars 2005)", attend: "la version d'avant 2004 ne porte pas age_depart"}
+    - {fiche: reversion, date: conjoint.deces, porte: "le taux et les conditions de la réversion du régime général (article 5, neuvième alinéa)", attend: "la fiche se choisit à deux dates"}
+    - {fiche: cumul_emploi_retraite_et_retraite_progressive, date: liquidation.date_effet, porte: "la condition de cessation d'activité (circulaire, § 326)", attend: "la fiche se choisit à trois dates"}
+    pratique: >-
+      Circulaire Cnav n° 34/98 : la rente différée part, pour les autres agents, « selon
+      les règles du régime général » (§ 322) ; son montant de 1998 « est ensuite
+      revalorisé par les coefficients applicables aux pensions du régime général parus
+      postérieurement au 1er janvier 1998 jusqu'à la date d'entrée en jouissance de la
+      rente. A cette date, selon la réglementation en vigueur dans le régime général il
+      est procédé aux comparaisons avec le minimum et le maximum » (§ 325) ; elle est,
+      « comme la pension du régime général, soumise aux dispositions de l'article
+      L. 161-22 » (§ 326) ; la majoration de durée pour enfant s'impute sur la pension
+      du régime général si l'agent féminin y a cotisé, sur la rente sinon (§ 2122) ;
+      quatre trimestres par année de temps partiel comptent pour le taux plein de la
+      pension du régime général, mais deux (temps de 50 % ou 60 %) ou trois (75 % ou
+      80 %) pour la rente (§ 12). Lettre de la Cnav du 31 mars 2005 : la rente « n'est pas
+      visée par les dispositions d'anticipation » de 2003, mais la caisse n'est « pas
+      opposé[e] à faire rétroagir à la date d'effet fixée pour la retraite anticipée le
+      point de départ de la rente garantie (soit au plus tôt à partir de l'âge de 56
+      ans) », quand l'assuré a des droits au régime général. Exposé « Rente garantie »
+      de la Cnav, au 24 octobre 2025 : les montants de la retraite et de la rente « sont
+      comparés séparément au minimum contributif et au maximum » ; « Avant 2011, la
+      majoration pour conjoint à charge était attribuée avec la retraite du régime
+      général. Elle était calculée en totalisant les trimestres de la CCIR et du régime
+      général. »
+    conditions: >-
+      La rente est « liquidée au 1er janvier 1998 » pour tous, mais entre en jouissance
+      à la date d'effet de la pension de vieillesse du régime général, ou aux conditions
+      de cette pension : la date d'effet choisit la version, et les renvois à l'âge
+      légal, à la carrière longue et aux majorations suivent la date d'effet. Aucune
+      rédaction du décret n'a changé depuis 1998 : la rente suit les réformes du régime
+      général par ses seuls renvois.
   unites:
-    rente: francs par an en 1998, revalorisés comme les pensions du régime général
+    rente_annuelle_pour_150_trimestres: francs par an au 1er janvier 1998, revalorisés jusqu'à l'entrée en jouissance puis à chaque échéance
+    euros: francs divisés par 6,55957
   exemples: aucun trouvé
+  exemples_cherches: >-
+    la circulaire n° 34/98 ne chiffre aucune rente différée revalorisée ; ses exemples
+    de durée et de montant, qui valent pour les deux versions, attendent au dossier du
+    projet (`architecture/cci-roubaix/exemples-officiels-proposes.yaml`) que l'oracle
+    sache les rejouer. Aucun autre trouvé
+approximations:
+- version: [rentes_des_pensionnes_de_1997, rentes_des_affilies_non_liquides]
+  ecart: >-
+    la durée se compterait au trimestre civil, quatre par année d'affiliation, et non de
+    date à date avec un arrondi à quarante-cinq jours sur le total des périodes (§ 11) :
+    un trimestre au plus d'écart
+  effet: 414,33 F par an au plus en 1998 (un cent-cinquantième de 62 150 F), 63,16 €
+- version: [rentes_des_pensionnes_de_1997, rentes_des_affilies_non_liquides]
+  ecart: >-
+    le temps partiel compte deux ou trois trimestres par an pour la rente et quatre pour
+    le taux plein (§ 12), ce que la saisie ne distingue pas
+  effet: non mesuré
+- version: [regime_special, rentes_des_pensionnes_de_1997, rentes_des_affilies_non_liquides]
+  ecart: >-
+    le complément que l'Arrco et l'Agirc servent depuis 1998 « à hauteur de la
+    prestation précédemment servie ou à servir par l'ex-C.C.I. de Roubaix » (§ 61)
+    suppose la pension du régime spécial, dont le règlement n'est pas lu : ni la pension
+    d'avant 1998 ni la somme servie depuis ne sont chiffrables
+  effet: >-
+    non mesuré ; ordre de grandeur, une charge de 6,1 millions de francs par an pour
+    111 à 117 pensions en 1997, et un acompte de la Cnav de 264 000 F par mois en 1998,
+    soit à peu près la moitié de cette charge
+- version: [regime_special]
+  ecart: >-
+    le modèle sert à la pension prenant effet avant 1998 la rente garantie qui la
+    remplace au 1er janvier 1998, ramenée par les prix, à soixante ans, faute du
+    règlement du régime spécial ; il ne remplace pas non plus, à l'échéance du
+    1er janvier 1998, la pension servie par la rente immédiate
+  effet: non mesuré, le règlement n'étant pas lu ; un plancher de la pension réelle
+textes_sans_effet:
+- id: LEGIARTI000006772196
+  article: décret n° 98-183 du 17 mars 1998, article 18
+  en_vigueur: 1998-03-20
+  motif: >-
+    l'article d'exécution : « La ministre de l'emploi et de la solidarité, le ministre de
+    l'économie, des finances et de l'industrie et le secrétaire d'Etat au budget sont
+    chargés, chacun en ce qui le concerne, de l'exécution du présent décret » ; il ne
+    fixe aucune règle
 sources:
-  lu_le: 2026-10-04
-  prochaine_relecture: 2027-10-04
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-11-24
   a_relire:
   - >-
-    Le décret ne dit pas d'où viennent les 62 150 F, inférieurs aux 64 650 F du
-    transfert de la Compagnie générale des eaux sept ans plus tôt : chercher leur
-    fondement, et lire la couverture complémentaire que la chambre a mise en place pour
-    le reste des droits (article 20, III).
+    Le règlement du régime spécial (1911 selon le Conseil d'État, 1912 selon le Sénat) :
+    âge, durée, salaire de référence, taux, réversion et invalidité. Non trouvé ; à
+    chercher aux archives de la CCI Grand Lille et aux archives départementales du
+    Nord, et dans Gallica, fermé aux requêtes automatiques.
+  - >-
+    L'accord par lequel l'Arrco et l'Agirc reprennent les droits que le régime général
+    ne prend pas (41,4 millions de francs selon le rapport n° 73 du Sénat ; emprunt de
+    35 millions de francs autorisé par l'arrêté du 28 janvier 1998) : comment le
+    complément se calcule et se revalorise. Non trouvé dans KALI.
+  - >-
+    La part du complément dans les pensions servies aujourd'hui : en 1998, l'acompte
+    mensuel de 264 000 F que la Cnav verse à la chambre (arrêté du 2 avril 1998) fait
+    3,168 millions de francs par an, la moitié des 6,1 millions de charge ; calcul de
+    cette fiche, qu'aucune source ne publie.
+  - >-
+    Les pensionnés de moins de soixante ans au 1er janvier 1998 nés depuis 1951 : le
+    décret fixe l'entrée en jouissance de leur rente au mois qui suit leurs soixante
+    ans, quand l'âge légal du régime général a monté depuis 2011 ; la pratique de la
+    caisse n'est pas lue, et la population est petite.
+  - >-
+    Les effectifs se contredisent : neuf cotisants selon M. Jacquat, « 6 actifs, 117
+    retraités et 119 futurs retraités » selon M. Bonrepaux (rapporteurs de l'Assemblée,
+    cités par le rapport n° 79 du Sénat ; le rapport n° 73 reprend six cotisants),
+    « 0 actifs cotisants et 111 retraités, dont 95 de droits propres » selon l'annexe de
+    la loi de financement pour 1997. La fusion des chambres date de 1966 (« à compter
+    de 1966 », Conseil d'État ; « juillet 1996 », coquille du rapport n° 79), la
+    fermeture du régime du 1er janvier 1967 (circulaire, rapports du Sénat).
   lectures:
   - type: legifrance
     reference: >-
-      loi n° 97-1164 du 19 décembre 1997, article 20 (LEGIARTI000006757374) ; décret
-      n° 98-183 du 17 mars 1998 (LEGITEXT000005625415), articles 1er à 18 ; décret
-      n° 91-613, article 16-1 (LEGIARTI000006776001)
-    date: 2026-10-04
+      loi n° 97-1164 du 19 décembre 1997, article 20 (LEGIARTI000006757374) et annexe
+      (LEGIARTI000006757354) ; décret n° 98-183 du 17 mars 1998 (LEGITEXT000005625415),
+      articles 1er à 18 (LEGIARTI000006772196 à LEGIARTI000006772213) ; décret n° 91-613,
+      articles 16-1 et 17 (LEGIARTI000006776001, LEGIARTI000006776003) ; décret
+      n° 84-104, article 2 (LEGIARTI000006766410) ; code de la sécurité sociale, D. 173-1
+      (LEGIARTI000006735518). Index LEGI du dépôt, à jour au 23 novembre 2026
+    date: 2026-11-24
+  - type: jorf
+    reference: >-
+      décret n° 92-998 du 14 septembre 1992, articles 1er et 2 (JORFARTI000001769054,
+      JORFARTI000002155936) ; arrêté du 28 janvier 1998 autorisant la chambre de Lille
+      Métropole à emprunter (JORFARTI000002100673) ; arrêté du 2 avril 1998 fixant les
+      acomptes de la Cnav (JORFTEXT000000389526) ; décret n° 97-1249 du 29 décembre 1997,
+      qui abroge l'article 16-1. Index JORF du dépôt
+    date: 2026-11-24
+  - type: circulaire_cnav
+    reference: >-
+      circulaire Cnav n° 34/98 du 2 juin 1998 ; lettre Cnav du 31 mars 2005
+    date: 2026-11-24
+  - type: autre
+    reference: >-
+      base de législation de la Cnav, exposés
+      « Intégration », « Rente garantie », « Rente de réversion garantie », « Majoration
+      de la rente de réversion garantie » et « Allocation de veuvage » du régime intégré
+      CCI de Roubaix, modifiés le 24 octobre 2025. API de legislation.lassuranceretraite.fr
+    date: 2026-11-24
+  - type: autre
+    reference: >-
+      Sénat, rapport n° 73 (1997-1998), tome IV, et rapport n° 79 (1997-1998), sur
+      l'article 14 du projet de loi de financement de la sécurité sociale pour 1998
+    date: 2026-11-24
+  - type: autre
+    reference: >-
+      Conseil d'État, 6 avril 2001, n° 193922, chambre de commerce et d'industrie de
+      Lille-Roubaix-Tourcoing
+    date: 2026-11-24
 historique:
 - >-
   2026-10-04 — née avec l'action 145 : la caisse de Roubaix, contributrice du fonds
   spécial jusqu'en 1993 sous le nom de la chambre de Lille-Roubaix-Tourcoing, n'avait
   pas de ligne d'inventaire.
+- >-
+  2026-11-24 — remplie au format de la note 0009 : trois versions datées sur la date
+  d'effet et l'échéance (le régime spécial supposé, les rentes des pensionnés de 1997,
+  celles des affiliés non liquidés), la circulaire n° 34/98 lue, d'où le salaire de
+  référence de 124 300 F et le complément de l'Arrco et de l'Agirc, qui répondent aux
+  deux questions de la relecture du 4 octobre.
 effet: >-
-  Les salariés de l'ancienne chambre de Roubaix entrés avant 1998 : leurs années
-  d'avant 1998 valent une rente forfaitaire du régime général, et non une pension
-  calculée sur leur salaire.
+  Les agents de la chambre de Roubaix recrutés avant 1967 : leurs années d'avant 1998
+  valent au régime général une rente forfaitaire, 62 150 F par an pour cent cinquante
+  trimestres (9 474,71 €, 14 224,86 € revalorisés en 2026), sans décote ni lien avec
+  leur salaire, et non une pension calculée sur leurs salaires. L'ancien agent né en
+  mars 1940, parti de la chambre en 1990 avec cent vingt trimestres et pensionné à
+  soixante ans en 2000, reçoit 7 709,08 € par an de rente, que le modèle lui sert
+  depuis le 3 décembre 2026 (statut `agent_cci_roubaix`) ; avant, faute de statut, il
+  le simulait salarié du privé au salaire de référence de la rente, et lui servait
+  3 074,67 € au régime général, avec la décote.

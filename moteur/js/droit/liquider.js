@@ -40,6 +40,37 @@ import { TRIMESTRES_DECOTE_MILITAIRE } from "./ouvrir.js";
 /** La version du schéma de l'étape. */
 export const SCHEMA_VERSION = 1;
 
+/**
+ * Les forfaits revalorisés « par les coefficients applicables aux pensions du
+ * régime général parus postérieurement » à leur millésime, et non par les
+ * prix : la rente garantie de l'ancienne CCI de Roubaix (circulaire Cnav
+ * n° 34/98, § 325), dont le millésime, 1998, est celui du bloc `servi`.
+ */
+export const FORFAITS_REVALORISES_COMME_LES_PENSIONS = new Set(["cci_roubaix"]);
+
+/**
+ * Le forfait d'un régime forfaitaire à l'année de liquidation : par les prix,
+ * sauf `FORFAITS_REVALORISES_COMME_LES_PENSIONS`, que les coefficients de
+ * L. 161-23-1 portent de leur millésime au mois de la date d'effet, celui-ci
+ * compris ; avant leur millésime, par les prix encore. La revalorisation de 2020 par tranche lit la rente seule : le
+ * complément de l'Arrco et de l'Agirc n'est pas modélisé.
+ */
+export function forfaitALaLiquidation(moteur, code, periode, carriere, anneeLiquidation,
+  noterFiabilite) {
+  const millesime = periode.pension_forfaitaire_annee ?? anneeLiquidation;
+  const effet = carriere.dateLiquidation;
+  if (FORFAITS_REVALORISES_COMME_LES_PENSIONS.has(code) && effet.annee >= millesime
+      && effet.annee === anneeLiquidation) {
+    const [coefficient, fiabilite] = moteur.revalorisationsPensions.generale(
+      dateIso(millesime, 1, 1), dateIso(effet.annee, effet.mois, 1), false,
+      periode.pension_forfaitaire_annuelle / MOIS_PAR_AN);
+    noterFiabilite(fiabilite);
+    return periode.pension_forfaitaire_annuelle * coefficient;
+  }
+  return periode.pension_forfaitaire_annuelle
+    * moteur.macro.coefficientPrix(millesime, anneeLiquidation);
+}
+
 /** Premier trimestre que la surcote puisse compter (loi du 21 août 2003). */
 const SURCOTE_DEPUIS = new DateMois(2004, 1);
 
@@ -633,9 +664,8 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
       nationale ? 0 : trimestresEtrangersAuSalaireMoyen(moteur, carriere, durees, famille))
       : null;
     let salaireReference = forfaitaire
-      ? periode.pension_forfaitaire_annuelle * moteur.macro.coefficientPrix(
-        periode.pension_forfaitaire_annee ?? anneeLiquidation, anneeLiquidation,
-      )
+      ? forfaitALaLiquidation(moteur, code, periode, carriere, anneeLiquidation,
+        (fiabilite) => { fiabiliteGlobale = Math.min(fiabiliteGlobale, fiabilite); })
       : salaireDeReference(
         moteur, code, carriere, periode, anneeLiquidation, plafonner,
         carriere.annee_naissance, avpf, membres, enfantsMajores,

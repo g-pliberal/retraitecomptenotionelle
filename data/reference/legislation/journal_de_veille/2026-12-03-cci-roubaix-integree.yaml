@@ -1,0 +1,21 @@
+date: "2026-12-03"
+session: "action 191 : l'ancienne CCI de Roubaix au modèle, son statut, la rente garantie du régime général"
+consulte: >-
+  Le dossier du projet préparé le 24 novembre (loi n° 97-1164, article 20 ;
+  décret n° 98-183, articles 1er à 18 ; décret n° 91-613, article 16-1 ;
+  D. 173-1 du code de la sécurité sociale ; circulaire Cnav n° 34/98 ;
+  rapports n° 73 et 79 du Sénat ; Conseil d'État, 6 avril 2001,
+  n° 193922). `scripts/veille_droit.py` : rien de neuf sur ces textes.
+trouve: >-
+  La rente garantie : 62 150 F pour cent cinquante trimestres, en
+  cent-cinquantièmes au-dessous, sans décote, revalorisée comme les pensions
+  du régime général, servie à côté de la pension de droit commun. Le régime
+  fermé aux recrutés du 1er janvier 1967. Posés : statut agent_cci_roubaix,
+  fichier du régime, revalorisation du forfait dans liquider.js, fiche
+  cci_roubaix_transfert_1998 approchée, D. 173-1 rattaché, article 18 sans
+  effet. Détail : docs/feuille_de_route/191/2026-12-03-cci-roubaix-integree.md.
+reste: >-
+  Le règlement du régime spécial (pension d'avant 1998, supposée ; complément
+  de l'Arrco et de l'Agirc, non servi) ; le passage de la pension du
+  pensionné de 1997 à la rente au 1er janvier 1998 ; la durée de date à
+  date ; les six exemples de la circulaire, au dossier du projet.

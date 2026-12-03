@@ -229,7 +229,11 @@ def test_les_regimes_qu_un_texte_coupe_au_jour():
                        # par renvoi au code des pensions (statut, article 40) :
                        # le 1er décembre 1964, le 1er juillet 2011, le
                        # 1er septembre 2023, comme l'État
-                       "canssm_personnel"}
+                       "canssm_personnel",
+                       # l'âge légal du régime général, que la rente suit
+                       # (décret n° 98-183, art. 7, 2°) : le 1er juillet 2011,
+                       # le 1er septembre 2023
+                       "cci_roubaix"}
 
 
 # -- les deux moteurs ----------------------------------------------------------

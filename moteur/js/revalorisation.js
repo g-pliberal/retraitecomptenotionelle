@@ -60,6 +60,9 @@ export const REGIMES_FONCTION_PUBLIQUE = new Set([
 export const REGIMES_REGLE_GENERALE = new Set([
   "regime_general", "avts", "assurances_sociales", "msa_salaries",
   "msa_non_salaries", "rsi", "cancava", "organic", "cssm_mayotte",
+  // La rente garantie de l'ancienne CCI de Roubaix est une pension du
+  // régime général (décret n° 98-183, art. 5 ; circulaire Cnav n° 34/98, § 325).
+  "cci_roubaix",
 ]);
 
 /** Une date ISO, à partir de ses trois nombres. */

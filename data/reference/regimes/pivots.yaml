@@ -113,6 +113,12 @@ pivots:
     - {texte: "Décret n°2004-1056", num: "9", parametres: [duree_requise_trimestres, taux_plein]}
     - {texte: "Décret n°2004-1056", num: "20", parametres: [age_ouverture]}
     - {texte: "Code des pensions civiles et militaires de retraite", num: L61, parametres: [taux_cotisation_retraite]}
+  cci_roubaix:
+    # Le décret n° 98-183 fixe la rente garantie et son entrée en jouissance ;
+    # la cotisation est celle de l'article 16-1 du décret n° 91-613.
+    - {texte: "Décret n°98-183", num: "5", parametres: [duree_requise_trimestres, taux_plein]}
+    - {texte: "Décret n°98-183", num: "7", parametres: [age_ouverture]}
+    - {texte: "Décret n°91-613", num: "16-1", parametres: [taux_cotisation_retraite]}
   canssm_personnel:
     # Le statut (titre II, article 40, annexé à l'arrêté du 13 novembre 2009)
     # renvoie au code des pensions, qui date la liquidation ; la retenue est
