@@ -48,6 +48,7 @@ export const COTISATION = new Set([
   "forfait_entier_l_annee_partielle",
   "cotisation_par_classes", "part_assurance_maladie_forfait",
   "part_assurance_maladie_taux", "dispense_de_debut", "exemption_passe_l_age",
+  "affiliation_des_l_age",
   "taux_calcul_points", "points_maximum", "points_au_prorata_des_cotisations",
   "points_minimum_annuels", "points_par_trimestre_valide",
   "points_ajustement_par_forfait", "points_ajustement_maximum",

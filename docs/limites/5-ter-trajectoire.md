@@ -115,7 +115,7 @@ publiée, le coût du système actuel est la masse de pensions des cas types, mi
 à l'échelle par l'ancrage qui la rend égale à la dépense de cette année-là. La
 même formule, appliquée aux années publiées, devrait retrouver ce qui a été
 dépensé (`Avenir.reconstitution`) ; elle s'en écarte de <!--chiffre:mesure(reconstitution?annee=2000)-->−2,9<!--/--> % en 2000, de
-<!--chiffre:mesure(reconstitution?annee=2009)-->−9,9<!--/--> % en 2009 et de <!--chiffre:mesure(reconstitution?annee=2020)-->−0,5<!--/--> % en 2020, et de <!--chiffre:mesure(reconstitution?annee=1990)-->−6,3<!--/--> % en 1990. La masse du
+<!--chiffre:mesure(reconstitution?annee=2009)-->−9,9<!--/--> % en 2009 et de <!--chiffre:mesure(reconstitution?annee=2020)-->−0,6<!--/--> % en 2020, et de <!--chiffre:mesure(reconstitution?annee=1990)-->−6,2<!--/--> % en 1990. La masse du
 modèle croît donc plus vite que la dépense réelle, et l'ancrage reporte cette
 dérive sur l'avenir : c'est le symptôme le plus direct de l'écart au COR.
 L'ancrage suppose, sans le vérifier, que l'écart des cas types au réel est le
@@ -229,7 +229,7 @@ le COR les tient stables. La Cnav du modèle suit celle du COR ; la fonction pub
 de l'État du modèle recule de
 <!--chiffre:mesure(decomposition?facteur=pension_relative&groupe=fpe&de=2025&a=2070)-->−34,0<!--/--> %,
 moins que la sienne, et l'Agirc-Arrco de
-<!--chiffre:mesure(decomposition?facteur=pension_relative&groupe=agirc_arrco&de=2025&a=2070)-->−27,8<!--/--> %.
+<!--chiffre:mesure(decomposition?facteur=pension_relative&groupe=agirc_arrco&de=2025&a=2070)-->−27,7<!--/--> %.
 Ce qui reste de ce dernier écart tient aux têtes : le COR fait croître les
 retraités de l'Agirc-Arrco plus vite que ceux de la Cnav, ce que la grille,
 dont chaque carrière du privé a les deux, ne peut pas faire. La dépense des

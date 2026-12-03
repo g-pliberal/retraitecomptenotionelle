@@ -107,3 +107,54 @@ def test_le_caledonien_lit_l_unirs_jusqu_en_1961(simulateur):
         frozenset({"unirs"}), 1995)
     assert affiliations.services_passes("salarie_nouvelle_caledonie", 1962) == (
         frozenset({"arrco", "arrco_tranche_2"}), 1995)
+
+
+def test_l_affiliation_ne_commence_qu_au_vingt_et_unieme_anniversaire(simulateur):
+    """« L'adhésion prenait effet au premier jour du contrat de travail et au
+    plus tôt à partir du 21e anniversaire de l'intéressé » (CEE 1967, p. 50,
+    règle que l'assemblée générale du 15 décembre 1965 garde). Né en juillet
+    1939 et salarié dès 16 ans : rien de 1958 à 1959, les six mois de juillet
+    à décembre 1960, l'année 1961 entière."""
+    reference = _salaires_de_reference()
+    carriere = simulateur.carriere_simple(
+        annee_naissance=1939, sexe="H", affiliation=STATUT, mois_naissance=7,
+        age_debut=16, age_liquidation=65, niveau_salaire=1.0, profil_carriere="plat")
+    revenu = {l.annee: l.revenu for l in carriere.lignes}
+    points = _points(simulateur, carriere)
+    compte = _compte(simulateur)
+    for annee in (1958, 1959):
+        assert points.get(("unirs", annee), 0.0) == 0.0
+        assert dict(compte.cotisation_annuelle(carriere, annee).par_regime).get(
+            "unirs", 0.0) == 0.0
+    assert points[("unirs", 1960)] == pytest.approx(
+        6 / 12 * 0.04 * revenu[1960] / reference[1960], rel=1e-6)
+    assert dict(compte.cotisation_annuelle(carriere, 1960).par_regime)["unirs"] == (
+        pytest.approx(6 / 12 * 0.025 * revenu[1960], rel=1e-6))
+    assert points[("unirs", 1961)] == pytest.approx(
+        0.04 * revenu[1961] / reference[1961], rel=1e-6)
+
+
+def test_l_annee_des_21_ans_n_est_pas_proratisee_deux_fois(simulateur):
+    """Embauché le mois de ses 21 ans, en juillet 1960 : ses six mois de 1960
+    sont tous affiliés, et donnent 4 % de leur salaire en points."""
+    reference = _salaires_de_reference()
+    carriere = simulateur.carriere_simple(
+        annee_naissance=1939, sexe="H", affiliation=STATUT, mois_naissance=7,
+        age_debut=21, age_liquidation=65, niveau_salaire=1.0, profil_carriere="plat")
+    revenu = {l.annee: l.revenu for l in carriere.lignes}
+    points = _points(simulateur, carriere)
+    assert points[("unirs", 1960)] == pytest.approx(
+        0.04 * revenu[1960] / reference[1960], rel=1e-6)
+
+
+def test_les_services_passes_caledoniens_n_ont_pas_la_borne_de_21_ans(simulateur):
+    """La période de 1958 à 1961 ne sert au Calédonien que de barème à des
+    services passés, que l'Arrco valide depuis 1995 : la borne d'affiliation
+    de l'UNIRS ne les touche pas."""
+    carriere = simulateur.carriere_simple(
+        annee_naissance=1939, sexe="H", affiliation="salarie_nouvelle_caledonie",
+        mois_naissance=7, age_debut=16, age_liquidation=65, niveau_salaire=1.0,
+        profil_carriere="plat")
+    points = _points(simulateur, carriere)
+    assert points.get(("unirs", 1958), 0.0) > 0.0
+    assert points[("unirs", 1960)] == pytest.approx(points[("unirs", 1961)], rel=0.1)

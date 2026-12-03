@@ -1473,6 +1473,17 @@ champs_periode:
       aucune exemption.
     defaut: null
 
+  affiliation_des_l_age:
+    description: >-
+      Régimes en points : l'âge à partir duquel le salarié est affilié — rien
+      les années d'avant celle de l'anniversaire, les mois depuis le sien dans
+      son année, ni cotisation ni points. « L'adhésion prenait effet au premier
+      jour du contrat de travail et au plus tôt à partir du 21e anniversaire de
+      l'intéressé » (UNIRS, règlement, décrit par l'étude de la CEE de 1967,
+      p. 50). Sous le taux commun, le régime ne fait que délimiter l'assiette.
+      `null` : dès le premier jour.
+    defaut: null
+
   assiette_plancher:
     description: >-
       L'assiette est-elle relevée au repère quand elle lui est inférieure ?

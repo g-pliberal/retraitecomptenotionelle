@@ -955,6 +955,10 @@ def _champs_du_paquet(p) -> dict:
                 **({"exemption_passe_l_age": dict(zip(
                        ("age", "depuis"), p.exemption_passe_l_age))}
                    if p.exemption_passe_l_age else {}),
+                # La période de l'UNIRS de 1958 : absente, l'affiliation dès
+                # le premier jour.
+                **({"affiliation_des_l_age": p.affiliation_des_l_age}
+                   if p.affiliation_des_l_age is not None else {}),
                 # La fiche datée du salaire annuel moyen, aux seules
                 # périodes qui y renvoient : absente, la moyenne annuelle.
                 **({"regles_du_salaire_annuel_moyen": p.regles_du_salaire_annuel_moyen}

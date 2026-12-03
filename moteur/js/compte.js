@@ -24,7 +24,7 @@ import { Fiabilite } from "./serie.js";
 import { REGIME_DE_MAYOTTE } from "./macro.js";
 import { primesSoumises } from "./primes.js";
 import {
-  assietteDeLExercice, assietteDuCollaborateur, dispenseDeDebut, forfaitDeLExercice, exemptionPasseLAge, secondePartDeRco,
+  assietteDeLExercice, assietteDuCollaborateur, dispenseDeDebut, forfaitDeLExercice, exemptionPasseLAge, partAffiliee, secondePartDeRco,
 } from "./droit/acquerir.js";
 
 /** Le seul régime dont la contribution employeur est un taux d'équilibre. */
@@ -700,6 +700,13 @@ export class ConstructeurCompte {
             && exemptionPasseLAge(periode, carriere, ligne))) {
           continue;
         }
+        // L'AFFILIATION À PARTIR D'UN ÂGE : le compte ne porte que les mois
+        // cotisés. Sous le taux commun, le régime ne fait que délimiter
+        // l'assiette, et reste. Voir `partAffiliee`.
+        const affiliee = acquisitionCommune ? 1.0 : partAffiliee(periode, carriere, ligne);
+        if (affiliee <= 0) {
+          continue;
+        }
         const [borneBasse, borneHaute] = this._bornesProratisees(
           periode, annee, part, sansEmployeur && code === REGIME_DE_MAYOTTE,
         );
@@ -933,6 +940,12 @@ export class ConstructeurCompte {
           patronale *= validee;
           assiette *= validee;
           assietteSalaire *= validee;
+        }
+        if (affiliee < 1.0) {
+          montant *= affiliee;
+          patronale *= affiliee;
+          assiette *= affiliee;
+          assietteSalaire *= affiliee;
         }
         if (nature !== null) {
           const achat = this.valeursPoint.achat(periode.points_de || code, annee);

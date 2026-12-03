@@ -284,6 +284,38 @@ export function exemptionPasseLAge(periode, carriere, ligne) {
 }
 
 /**
+ * L'AFFILIATION À PARTIR D'UN ÂGE (`affiliation_des_l_age`) : la part de
+ * l'année que la ligne cotise à ce régime, et qui lui donne des points. À
+ * l'UNIRS, « L'adhésion prenait effet au premier jour du contrat de travail
+ * et au plus tôt à partir du 21e anniversaire de l'intéressé » (règlement,
+ * décrit par l'étude de la CEE de 1967, p. 50) : rien les années d'avant
+ * celle de l'anniversaire, les mois depuis celui de l'anniversaire dans son
+ * année, l'année entière ensuite. 1 sans condition d'âge. Ne vaut pas pour
+ * les services passés qu'une période sert de barème (le Calédonien, que
+ * l'Arrco valide depuis 1995) : l'appelant l'écarte. Le Python ne fait que
+ * porter le champ au paquet.
+ */
+export function partAffiliee(periode, carriere, ligne) {
+  const age = periode.affiliation_des_l_age;
+  if (age === null || age === undefined) {
+    return 1.0;
+  }
+  const anniversaire = carriere.moisDeLAnniversaire(Number(age));
+  if (ligne.annee < anniversaire.annee) {
+    return 0.0;
+  }
+  if (ligne.annee > anniversaire.annee) {
+    return 1.0;
+  }
+  // Les mois de la ligne sont présumés les derniers de l'année, comme ceux
+  // d'une première embauche : une ligne de six mois commencée le mois des
+  // 21 ans est entière. La ligne porte déjà sa part de l'année.
+  const moisAffilies = 13 - anniversaire.mois;
+  const moisDeLaLigne = 12 * (ligne.fraction_annee > 0 ? ligne.fraction_annee : 1.0);
+  return Math.min(1.0, moisAffilies / moisDeLaLigne);
+}
+
+/**
  * L'assiette minimale que la ligne oppose à l'un de ces régimes : celle du
  * régime de BASE d'un indépendant (D. 633-2, D. 642-4) ; jusqu'en 2015, celle
  * de la COMPLÉMENTAIRE des artisans et des commerçants, qui tombe avec celle de
@@ -812,6 +844,11 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
         if (dispensee === "entiere" || exemptionPasseLAge(periode, carriere, ligne)) {
           continue;
         }
+        // L'AFFILIATION À PARTIR D'UN ÂGE. Voir `partAffiliee`.
+        const affiliee = services.has(code) ? 1.0 : partAffiliee(periode, carriere, ligne);
+        if (affiliee <= 0) {
+          continue;
+        }
         // BARÈME D'UN AUTRE RÉGIME : une tranche que tous les affiliés ne
         // cotisent pas forme une fiche à part, dont les points restent ceux
         // du régime d'origine. Voir `points_de`.
@@ -1155,7 +1192,7 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
           // de 1999 n'en produisaient que 11,15.
           const [echelle, fiabiliteEchelle] = moteur.conversionsPoints
             .echelle(bareme, ligne.annee, anneeLiquidation);
-          crediter(code, ligne.annee, pointsAnnee * validee * echelle,
+          crediter(code, ligne.annee, pointsAnnee * validee * affiliee * echelle,
             Boolean(periode.points_abattus_a_l_age));
           fiabilitePoints.set(code, Math.min(
             fiabilitePoints.get(code) ?? Fiabilite.CERTIFIEE, fiabiliteAchat,
@@ -1163,7 +1200,8 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
           ));
         } else {
           cotisations.push([code, ligne.annee,
-            cotisation * moteur.macro.coefficientPrix(ligne.annee, anneeLiquidation)]);
+            cotisation * affiliee
+              * moteur.macro.coefficientPrix(ligne.annee, anneeLiquidation)]);
         }
       }
     }

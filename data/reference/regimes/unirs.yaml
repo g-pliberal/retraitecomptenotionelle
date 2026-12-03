@@ -131,7 +131,16 @@ cotisation:
     taux_cotisation_retraite: 0.025
     taux_calcul_points: 0.04
     part_salariale: 0.40
+    affiliation_des_l_age: 21
     notes: >-
+      L'ÂGE : « L'adhésion prenait effet au premier jour du contrat de travail et
+      au plus tôt à partir du 21e anniversaire de l'intéressé » ; l'assemblée
+      générale du 15 décembre 1965 n'a changé que la période probatoire, et garde
+      « au plus tôt à partir du 21e anniversaire » (CEE 1967, p. 50). Ni
+      cotisation ni points avant l'année des 21 ans, les mois depuis
+      l'anniversaire dans son année (`affiliation_des_l_age`) ; le dépôt comptait
+      l'UNIRS dès 16 ans. La période probatoire de six mois ou d'un an, cotisée
+      rétroactivement à son terme, ne retire rien.
       LE DÉBUT : le régime naît le 1er janvier 1958 — « services accomplis avant
       l'existence du régime (avant le 1-1-1958) », et les services d'après donnent
       « un nombre de points égal à celui qui aurait été inscrit au compte de

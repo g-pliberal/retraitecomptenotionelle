@@ -1039,6 +1039,11 @@ class PeriodeRegime:
     #: II) : les années civiles d'après celle de l'anniversaire. ``None`` :
     #: aucune exemption. Voir ``acquerir.exemption_passe_l_age``.
     exemption_passe_l_age: tuple[int, int] | None = None
+    #: L'AFFILIATION À PARTIR D'UN ÂGE : rien avant l'année de cet
+    #: anniversaire, les mois depuis le sien dans son année — l'UNIRS, « au plus
+    #: tôt à partir du 21e anniversaire » (CEE 1967, p. 50), ``21.0``. ``None`` :
+    #: dès le premier jour. Voir ``partAffiliee``, moteur/js/droit/acquerir.js.
+    affiliation_des_l_age: float | None = None
 
     def prise_en_charge(self, forfait: float, proportionnelle: float) -> float:
         """Ce que l'assurance maladie verse en plus de ce que paie le
@@ -2548,6 +2553,10 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
         None if p.get("exemption_passe_l_age") is None
         else (int(p["exemption_passe_l_age"]["age"]),
               int(p["exemption_passe_l_age"]["depuis"]))
+    ),
+    "affiliation_des_l_age": lambda p, lieu: (
+        None if p.get("affiliation_des_l_age") is None
+        else float(p["affiliation_des_l_age"])
     ),
     "points_par_trimestre_valide": lambda p, lieu: (
         None if p.get("points_par_trimestre_valide") is None
