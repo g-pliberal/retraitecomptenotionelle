@@ -41,4 +41,10 @@ chantiers sur un même régime, ou dont l'un déplace les cas de l'autre (l'UNIR
 et la Compagnie des eaux), passent l'un après l'autre. La règle 2 du projet
 est à récrire en « un seul chantier à la fois par régime et par cas témoins
 qu'il déplace » ; c'est l'orchestration qui la récrit. À mesurer sur une
-semaine : combien d'envois `pousser.sh` refuse encore.
+semaine : combien d'envois `pousser.sh` refuse encore. Mais ses refus ne
+laissent aujourd'hui aucune trace : il les écrit à l'écran de la session, dans
+un conteneur qui disparaît, et GitHub ne voit que ce qui part. L'historique de
+main ne dit que les envois rejoués derrière ceux d'un autre. Le bilan demande
+donc un relevé horodaté de chaque tentative et de son issue, déposé hors du
+conteneur, que `pousser.sh`, une garde, ne peut écrire qu'avec l'accord du
+propriétaire (remarque relayée par lui le 3 décembre).
