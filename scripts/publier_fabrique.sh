@@ -23,7 +23,10 @@
 # que le verdict porte : une course qui s'allonge se voit ; DUREES_SUITE, le
 # tableau de ce que chaque fichier de tests a duré (`scripts/durees_suite.py`),
 # que la course ne passe que partie sans mémoire des calculs, et qui se publie
-# alors comme le verdict, dans `.github/durees_suite.tsv`.
+# alors comme le verdict, dans `.github/durees_suite.tsv` ; BOUGE, le fichier
+# où la fabrique a relevé ce que les témoins ont bougé, et de combien la plus
+# grande pension (`resumer_temoins.py --verdict`), que le verdict et le
+# message du commit reprennent.
 #
 # Sortie : `en_ligne=oui` dans GITHUB_OUTPUT quand une suite verte sur main est
 # poussée avec ses fichiers, et alors seulement : `tests.yml` met le site en ligne (action 163).
@@ -97,12 +100,21 @@ ecrire_le_verdict() {
             echo "durees:"
             printf '%s' "$durees"
         fi
+        if [ -n "$bouge" ]; then
+            printf '%s\n' "$bouge"
+        fi
     } > "$fichier"
     printf '%s\t%s\t%s\t%s\n' "$quand" "${source:0:7}" "$etat" "$garde" >> "$journal"
     if [ -n "$durees_suite" ]; then
         cp "$durees_suite" "$tableau"
     fi
 }
+
+# Ce que la fabrique a relevé, s'il est lisible : un bloc `bouge:`.
+bouge=
+if [ -s "${BOUGE:-}" ] && head -n 1 "$BOUGE" | grep -qx 'bouge:'; then
+    bouge=$(cat "$BOUGE")
+fi
 
 # Le tableau des durées se lit avant que l'arbre ne se remette à la tête.
 durees_suite=
@@ -156,7 +168,7 @@ for essai in 1 2 3 4 5; do
     if [ "$garde" = rouge ]; then
         titre="$titre ; garde des présomptions ROUGE"
     fi
-    git commit --quiet -m "$titre" -m "${COURSE:-}"
+    git commit --quiet -m "$titre" -m "${COURSE:-}" ${bouge:+-m "$bouge"}
     if git push --quiet origin "HEAD:refs/heads/$branche"; then
         pousse=oui
         break

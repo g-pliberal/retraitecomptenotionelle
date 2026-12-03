@@ -197,6 +197,28 @@ def ecrire(resume: Resume, depuis: str, extremes: int = 1) -> str:
     return "\n".join(lignes)
 
 
+def _euros(montant: float) -> str:
+    """« 21 012 € » : l'euro entier, les milliers espacés."""
+    return f"{round(montant):,}".replace(",", " ") + " €"
+
+
+def verdict(avant: dict, apres: dict) -> str:
+    """Ce qui a bougé, au format du verdict de la course
+    (``.github/etat_suite.yaml``, geste 6 du diagnostic du 2 décembre 2026) :
+    combien de témoins bougent, et le plus grand écart de pension, chiffré."""
+    resume = resumer(avant, apres)
+    lignes = ["bouge:", f"  temoins: {resume.bougent} sur {resume.temoins}"]
+    ecarts = [(abs(ecart), nom, m) for m in resume.mouvements
+              for nom, ecart in m.ecarts.items()]
+    if ecarts:
+        _, nom, m = max(ecarts, key=lambda t: (t[0], t[1]))
+        pa, pb = _pension(avant[nom], m.scenario), _pension(apres[nom], m.scenario)
+        texte = (f"{nom}, scénario {m.numero} : {_euros(pa)} → {_euros(pb)} par an "
+                 f"({pourcent(m.ecarts[nom])})").replace('"', "'")
+        lignes.append(f'  plus_grand_ecart: "{texte}"')
+    return "\n".join(lignes) + "\n"
+
+
 def _lire_revision(revision: str, chemin: str) -> dict:
     """Le fichier tel que ``revision`` le porte ; vide s'il n'y est pas."""
     lu = subprocess.run(["git", "-C", str(RACINE), "show", f"{revision}:{chemin}"],
@@ -217,11 +239,16 @@ def main(argv: list[str] | None = None) -> int:
                            help="la révision de référence (défaut : HEAD)")
     analyseur.add_argument("--extremes", type=int, default=1, metavar="N",
                            help="combien de baisses et de hausses nommer (défaut : 1)")
+    analyseur.add_argument("--verdict", action="store_true",
+                           help="au format du verdict de la course GitHub")
     arguments = analyseur.parse_args(argv)
     avant = _lire_revision(arguments.depuis, SIMULATIONS)
     if not avant:
         print(f"{SIMULATIONS} n'existe pas à {arguments.depuis}", file=sys.stderr)
         return 1
+    if arguments.verdict:
+        print(verdict(avant, _lire_ici(SIMULATIONS)), end="")
+        return 0
     resume = resumer(avant, _lire_ici(SIMULATIONS),
                      _lire_revision(arguments.depuis, PAGES), _lire_ici(PAGES))
     print(ecrire(resume, arguments.depuis, arguments.extremes))

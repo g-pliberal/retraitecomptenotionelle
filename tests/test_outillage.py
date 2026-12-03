@@ -114,7 +114,8 @@ def test_la_garde_rejoue_les_tests_rapides_sous_d_autres_presomptions():
 def _publier(tmp_path, garde: str, sortie: str, suite: str = "success",
              branche: str = "main", bouge: bool | str = False,
              durees: str | None = None, refait: bool = False,
-             durees_suite: Path | None = None) -> tuple[dict, str]:
+             durees_suite: Path | None = None,
+             releve: Path | None = None) -> tuple[dict, str]:
     """Joue ``publier_fabrique.sh`` dans un dépôt jetable qui pousse sur un
     dépôt nu : le verdict qu'il écrit, et le titre de son commit. Ce qu'il
     rend à GitHub (``GITHUB_OUTPUT``) s'écrit dans ``tmp_path / "sortie_github"`` ;
@@ -122,7 +123,8 @@ def _publier(tmp_path, garde: str, sortie: str, suite: str = "success",
     qu'une session envoie, ou, s'il vaut ``"verdict"``, du seul verdict d'une
     autre course. ``refait`` : la course a refait le fichier ``a`` ; ``durees``,
     ce que ses étapes ont duré (``DUREES``) ; ``durees_suite``, le tableau des
-    durées de ses tests (``DUREES_SUITE``)."""
+    durées de ses tests (``DUREES_SUITE``) ; ``releve``, ce que la fabrique
+    a relevé des témoins qui bougent (``BOUGE``)."""
     import yaml
 
     nu, depot = tmp_path / "origine.git", tmp_path / "depot"
@@ -168,7 +170,8 @@ def _publier(tmp_path, garde: str, sortie: str, suite: str = "success",
                        "GARDE": garde, "SORTIE_GARDE": str(tmp_path / "garde.txt"),
                        "GITHUB_OUTPUT": str(tmp_path / "sortie_github"),
                        **({"DUREES": durees} if durees else {}),
-                       **({"DUREES_SUITE": str(durees_suite)} if durees_suite else {})})
+                       **({"DUREES_SUITE": str(durees_suite)} if durees_suite else {}),
+                       **({"BOUGE": str(releve)} if releve else {})})
     verdict = yaml.safe_load((depot / ".github" / "etat_suite.yaml").read_text(encoding="utf-8"))
     titre = subprocess.run(["git", "log", "-1", "--format=%s", branche], cwd=nu,
                            capture_output=True, text=True, check=True).stdout.strip()
@@ -246,6 +249,34 @@ def test_le_verdict_dit_ce_que_chaque_etape_a_dure(tmp_path):
     assert verdict["durees"] == {"fabrique": 470, "suite": 2162, "garde": 175}
     verdict, _ = _publier(tmp_path / "sans", "success", "1 passed\n")
     assert "durees" not in verdict
+
+
+def test_le_verdict_porte_ce_que_la_fabrique_a_bouge(tmp_path):
+    """Ce que la fabrique a relevé des témoins (``resumer_temoins.py
+    --verdict``, passé par ``BOUGE``) s'écrit au verdict tel quel ; sans lui,
+    le verdict n'en dit rien. La fabrique le relève après avoir passé la main,
+    sans que son échec n'arrête la course."""
+    bouge = tmp_path / "bouge.yaml"
+    tmp_path.mkdir(exist_ok=True)
+    bouge.write_text('bouge:\n  temoins: 2 sur 3\n  plus_grand_ecart: "b, scénario 6 : '
+                     '800 € → 720 € par an (−10,00 %)"\n', encoding="utf-8")
+    verdict, _ = _publier(tmp_path / "avec", "success", "1 passed\n", releve=bouge)
+    assert verdict["bouge"] == {
+        "temoins": "2 sur 3",
+        "plus_grand_ecart": "b, scénario 6 : 800 € → 720 € par an (−10,00 %)"}
+    verdict, _ = _publier(tmp_path / "sans", "success", "1 passed\n")
+    assert "bouge" not in verdict
+    flux = _flux_des_tests()["jobs"]
+    etapes = flux["fabrique"]["steps"]
+    rang = next(i for i, e in enumerate(etapes) if e.get("id") == "passer")
+    releve = etapes[rang + 1]
+    assert releve["if"] == "steps.fabriquer.outcome == 'success'"
+    assert releve["continue-on-error"] is True
+    assert ('python scripts/resumer_temoins.py --verdict > '
+            '"$RUNNER_TEMP/fabrique/bouge.yaml"') in releve["run"]
+    publier = next(e for e in flux["publier"]["steps"]
+                   if "publier_fabrique.sh" in e.get("run", ""))
+    assert publier["env"]["BOUGE"] == "${{ runner.temp }}/fabrique/bouge.yaml"
 
 
 def test_les_durees_de_la_suite_se_relevent_par_fichier(tmp_path):
@@ -723,6 +754,7 @@ def test_chaque_travail_de_la_course_joue_l_arbre_de_la_fabrique():
         "SORTIE_GARDE": "${{ runner.temp }}/course/garde.txt",
         "DUREES": "${{ steps.course.outputs.durees }}",
         "DUREES_SUITE": "${{ steps.course.outputs.durees_suite }}",
+        "BOUGE": "${{ runner.temp }}/fabrique/bouge.yaml",
         "COURSE": "${{ github.server_url }}/${{ github.repository }}/actions/runs/"
                   "${{ github.run_id }}"}
     verdict = travaux["publier"]["steps"][-1]
@@ -1198,6 +1230,24 @@ def test_le_resume_dit_combien_bougent_de_combien_et_lesquels():
     assert ("- scénario 1 : 2 sur 3 bougent, −2,50 % en médiane ; de −10,00 % (b) "
             "à +5,00 % (a) ; 1 hausse, 1 baisse de plus de 1 %.") in texte
     assert "- scénario 6 : aucune pension ne bouge, sur 3." in texte
+
+
+def test_le_verdict_de_la_course_dit_ce_qui_a_bouge_avec_un_exemple_chiffre():
+    """Sur GitHub, une pension qui change entrait sur main sans que personne
+    ne voie de combien (diagnostic du 2 décembre, geste 6) : le verdict dit
+    combien de témoins bougent, et le plus grand écart de pension, chiffré en
+    euros, avant et après."""
+    avant = {"a": _temoin(actuel=21345.0), "b": _temoin(actuel=2000.0, notionnel_liberal=800.0),
+             "c": _temoin(actuel=3000.0)}
+    apres = {"a": _temoin(actuel=21012.4), "b": _temoin(actuel=2000.0, notionnel_liberal=720.0),
+             "c": _temoin(actuel=3000.0)}
+    assert resumer_temoins.verdict(avant, apres) == (
+        "bouge:\n"
+        "  temoins: 2 sur 3\n"
+        '  plus_grand_ecart: "b, scénario 6 : 800 € → 720 € par an (−10,00 %)"\n')
+    assert resumer_temoins.verdict(avant, dict(avant)) == (
+        "bouge:\n"
+        "  temoins: 0 sur 3\n")
 
 
 def test_rien_ne_bouge_se_dit_en_une_ligne():

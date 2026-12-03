@@ -153,6 +153,14 @@ jobs:
             cp .cache/fabrique.json "$RUNNER_TEMP/fabrique/fabrique.json"
           fi
 
+      # Ce que les témoins ont bougé, et la plus grande pension qui bouge,
+      # chiffrée, que le verdict reprend (geste 6 du diagnostic du 2 décembre
+      # 2026) ; son échec n'arrête pas la course.
+      - name: Ce qui a bougé
+        if: steps.fabriquer.outcome == 'success'
+        continue-on-error: true
+        run: python scripts/resumer_temoins.py --verdict > "$RUNNER_TEMP/fabrique/bouge.yaml"
+
       - uses: actions/upload-artifact@v6
         if: steps.fabriquer.outcome == 'success'
         with:
@@ -442,6 +450,7 @@ jobs:
           SORTIE_GARDE: ${{ runner.temp }}/course/garde.txt
           DUREES: ${{ steps.course.outputs.durees }}
           DUREES_SUITE: ${{ steps.course.outputs.durees_suite }}
+          BOUGE: ${{ runner.temp }}/fabrique/bouge.yaml
           COURSE: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: bash scripts/publier_fabrique.sh
 
