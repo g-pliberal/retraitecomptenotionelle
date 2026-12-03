@@ -5,8 +5,9 @@ versions de fiche (action 191, étape 1).
 les renvois sans texte cité ; les copies d'avant réforme, nommées une à une ;
 les versions reprises sans leurs deux preuves ni ce qui manque ; les chiffres
 de la loi dans le code des règles. » Chaque nombre est posé ici, à sa valeur
-du jour : un test échoue quand il monte, et quand il baisse, pour qu'on
-l'abaisse. Aucun ne dit que le droit est juste : ils tiennent la migration.
+du jour : un test échoue quand il monte ; quand il baisse, la fabrique de
+GitHub l'abaisse (``scripts/abaisser_cliquets.py``, par ``COMPTES``). Aucun
+ne dit que le droit est juste : ils tiennent la migration.
 
 Ce qui se compte, et comment, est dans ``outils_droit_date.py``.
 """
@@ -106,7 +107,93 @@ RAISONS = {
 
 def _baisse_seulement(nombre: int, pose: int, quoi: str) -> None:
     assert nombre <= pose, f"{nombre} {quoi}, le cliquet en admet {pose} : il ne peut que baisser"
-    assert nombre == pose, f"{nombre} {quoi}, et le cliquet en admet encore {pose} : l'abaisser"
+
+
+def _valeurs_de_repli() -> int:
+    return len(outils.valeurs_de_repli(outils.blocs_des_regimes()))
+
+
+def _renvois_sans_texte() -> int:
+    series = outils.renvois(outils.blocs_des_regimes())
+    return sum(1 for s in series if outils.texte_cite(s) is None)
+
+
+def _versions_lues(garder) -> int:
+    fiches = carte.fiches()
+    return sum(1 for nom in FichesDatees.NOMS if nom in fiches
+               for version in fiches[nom].get("versions") or []
+               if isinstance(version, dict) and garder(version))
+
+
+def _versions_lues_sans_trace() -> int:
+    return _versions_lues(lambda version: version.get("statut", "lue") == "lue"
+                          and not _lecture_tracee(version))
+
+
+def _versions_sans_preuves() -> int:
+    return _versions_lues(lambda version: not _a_ses_deux_preuves(version)
+                          and not _dit_ce_qui_manque(version))
+
+
+def _constantes_du_droit() -> list[dict]:
+    constantes, sans_date, _ = _liste()
+    return [entree for entree in {**constantes, **sans_date}.values()
+            if entree["classe"] == "droit"]
+
+
+#: Ce que compte chaque borne, par son nom : la fabrique l'abaisse
+#: (``scripts/abaisser_cliquets.py``), chaque test la compare.
+COMPTES = {
+    "VALEURS_DE_REPLI": _valeurs_de_repli,
+    "RENVOIS_SANS_TEXTE": _renvois_sans_texte,
+    "VERSIONS_SANS_PREUVES": _versions_sans_preuves,
+    "VERSIONS_LUES_SANS_TRACE": _versions_lues_sans_trace,
+    "CONSTANTES_A_MIGRER": lambda: len(_constantes_du_droit()),
+    "CONSTANTES_SANS_FICHE": lambda: sum(1 for entree in _constantes_du_droit()
+                                         if not entree["fiches"]),
+}
+
+
+def test_un_cliquet_qui_baisse_ne_fait_plus_echouer_la_suite():
+    """Un cliquet échouait aussi quand son compte baissait, « pour qu'on
+    l'abaisse » : chaque progrès écrivait dans ce fichier commun, et deux
+    chantiers s'y croisaient (diagnostic de la suite du 2 décembre 2026,
+    geste 7). Il n'échoue plus que s'il monte ; la fabrique de GitHub
+    l'abaisse (``scripts/abaisser_cliquets.py``)."""
+    import pytest
+
+    _baisse_seulement(403, 404, "valeurs de repli")
+    _baisse_seulement(404, 404, "valeurs de repli")
+    with pytest.raises(AssertionError, match="il ne peut que baisser"):
+        _baisse_seulement(405, 404, "valeurs de repli")
+
+
+def test_la_fabrique_abaisse_les_cliquets_et_ne_les_releve_jamais():
+    """``abaisser_cliquets.py`` récrit chaque borne à son compte du jour quand
+    il est plus bas, et seulement alors : une hausse reste à écrire à la main,
+    avec sa raison, et la suite la refuse d'ici là."""
+    import importlib.util
+
+    chemin = outils.RACINE / "scripts" / "abaisser_cliquets.py"
+    specification = importlib.util.spec_from_file_location("abaisser_cliquets", chemin)
+    script = importlib.util.module_from_spec(specification)
+    specification.loader.exec_module(script)
+    texte = ("#: Relevé à 404 le 3 décembre 2026.\nVALEURS_DE_REPLI = 404\n"
+             "RENVOIS_SANS_TEXTE = 240\nCONSTANTES_A_MIGRER = 166\n")
+    assert script.abaisser(texte, {"VALEURS_DE_REPLI": 400, "RENVOIS_SANS_TEXTE": 250,
+                                   "CONSTANTES_A_MIGRER": 166}) == (
+        "#: Relevé à 404 le 3 décembre 2026.\nVALEURS_DE_REPLI = 400\n"
+        "RENVOIS_SANS_TEXTE = 240\nCONSTANTES_A_MIGRER = 166\n")
+
+
+def test_chaque_borne_du_fichier_a_son_compte():
+    """Chaque borne posée ici se compte par ``COMPTES``, que la fabrique lit
+    pour l'abaisser : une borne sans compte ne baisserait jamais."""
+    import re
+
+    texte = (outils.RACINE / "tests" / "test_cliquets_du_droit_date.py").read_text(
+        encoding="utf-8")
+    assert set(re.findall(r"^([A-Z_]+) = \d+$", texte, re.MULTILINE)) == set(COMPTES)
 
 
 # --- Ce que le relevé compte, sur des cas fabriqués ------------------------
@@ -272,16 +359,14 @@ def test_les_valeurs_de_repli_des_renvois_ne_peuvent_que_baisser():
     (note 0009, « Le fichier de régime garde son droit propre et ses
     renvois ») ; une valeur ne se retire qu'une fois montrée morte (son
     rectificatif du 19 novembre)."""
-    ecrites = outils.valeurs_de_repli(outils.blocs_des_regimes())
-    _baisse_seulement(len(ecrites), VALEURS_DE_REPLI, "valeurs de repli à côté d'un renvoi")
+    _baisse_seulement(_valeurs_de_repli(), VALEURS_DE_REPLI,
+                      "valeurs de repli à côté d'un renvoi")
 
 
 def test_les_renvois_sans_texte_cite_ne_peuvent_que_baisser():
     """« Chaque renvoi […] prend la date du texte qui la fait, au jour et non à
     l'année, et cite ce texte. » Un renvoi de plus naît donc cité."""
-    series = outils.renvois(outils.blocs_des_regimes())
-    sans_texte = [s for s in series if outils.texte_cite(s) is None]
-    _baisse_seulement(len(sans_texte), RENVOIS_SANS_TEXTE, "renvois sans texte cité")
+    _baisse_seulement(_renvois_sans_texte(), RENVOIS_SANS_TEXTE, "renvois sans texte cité")
 
 
 def test_les_copies_d_avant_reforme_ne_peuvent_que_partir():
@@ -375,12 +460,7 @@ def test_les_versions_lues_sans_trace_de_leur_lecture_ne_peuvent_que_baisser():
     déclaration. Ce nombre dit combien de ces déclarations ne gardent aucune
     trace de la lecture, pour un texte au moins. Il ne prouve pas la lecture,
     qu'une relecture seule vérifie ; il mesure ce qui reste à relire."""
-    fiches = carte.fiches()
-    sans = [(nom, version["id"]) for nom in FichesDatees.NOMS if nom in fiches
-            for version in fiches[nom].get("versions") or []
-            if isinstance(version, dict) and version.get("statut", "lue") == "lue"
-            and not _lecture_tracee(version)]
-    _baisse_seulement(len(sans), VERSIONS_LUES_SANS_TRACE,
+    _baisse_seulement(_versions_lues_sans_trace(), VERSIONS_LUES_SANS_TRACE,
                       "versions lues par le moteur sans trace de leur lecture")
 
 
@@ -389,12 +469,7 @@ def test_les_versions_lues_par_le_moteur_sans_leurs_preuves_ne_peuvent_que_baiss
     avec ce qui a été cherché. » Les versions reprises sont celles des fiches
     que le moteur lit par leurs versions (``FichesDatees.NOMS``) : une fiche
     qui y entre apporte ses versions, qui naissent donc prouvées."""
-    fiches = carte.fiches()
-    sans = [(nom, version["id"]) for nom in FichesDatees.NOMS if nom in fiches
-            for version in fiches[nom].get("versions") or []
-            if isinstance(version, dict)
-            and not _a_ses_deux_preuves(version) and not _dit_ce_qui_manque(version)]
-    _baisse_seulement(len(sans), VERSIONS_SANS_PREUVES,
+    _baisse_seulement(_versions_sans_preuves(), VERSIONS_SANS_PREUVES,
                       "versions lues par le moteur sans leurs deux preuves ni ce qui manque")
 
 
@@ -448,8 +523,7 @@ def test_les_constantes_du_droit_a_migrer_ne_peuvent_que_baisser():
     """« Les chiffres de la loi quittent le code des règles pour les
     versions. » Le nombre des constantes classées ``droit`` ne peut que
     baisser, et celui des constantes dont la fiche reste à désigner aussi."""
-    constantes, sans_date, _ = _liste()
-    droit = [entree for entree in {**constantes, **sans_date}.values() if entree["classe"] == "droit"]
-    _baisse_seulement(len(droit), CONSTANTES_A_MIGRER, "constantes du droit dans le moteur")
-    _baisse_seulement(sum(1 for entree in droit if not entree["fiches"]), CONSTANTES_SANS_FICHE,
+    _baisse_seulement(COMPTES["CONSTANTES_A_MIGRER"](), CONSTANTES_A_MIGRER,
+                      "constantes du droit dans le moteur")
+    _baisse_seulement(COMPTES["CONSTANTES_SANS_FICHE"](), CONSTANTES_SANS_FICHE,
                       "constantes du droit sans fiche désignée")

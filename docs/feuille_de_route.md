@@ -5905,20 +5905,18 @@ de statuts et les `manque` de la page Méthode.
 
 ### 135. Aller plus vite sans rien céder : l'outillage d'un changement de résultats — `en cours`
 
-**Reprise, au 21 novembre 2026.** L'action réduit ce que coûte un changement
-du modèle, en temps et en jetons, sans céder sur les vérifications. La
-vérification complète tourne chez GitHub après chaque envoi. Le script
-d'envoi rejoue juste avant les tests des fichiers que tous les chantiers
-écrivent. Depuis le 21 novembre, deux chantiers qui déplacent des cas
-témoins différents, ou abaissent le même compteur, ne s'attendent plus : le
-rebasage fusionne les témoins cas par cas, additionne les baisses, et refait
-le paquet de données ; un chantier qui attend commite sans
-publier (`pousser.sh --retenir`). Par quoi commencer : relever sur une semaine d'envois
-combien de refus le rebasage évite et lesquels restent. Restent aussi :
-répartir sur les cœurs les calculs du paquet, relever la durée des
-corrections. Le propriétaire veut voir ce résultat avant d'assouplir sa règle
-d'un seul chantier à la fois. Notes : `reprise.py 135` les liste ; la
-dernière, `2026-11-21-retenue.md`.
+**Reprise, au 3 décembre 2026.** L'action réduit ce que coûte un changement
+du modèle, en temps et en jetons, sans céder sur les vérifications. La suite
+complète tourne chez GitHub après chaque envoi ; depuis le 3 décembre, elle
+ne refait plus ce que sa fabrique vient d'écrire (une course de nuit revérifie
+tout), les témoins se construisent en parallèle, le verdict dit quelle pension
+bouge et de combien, et la fabrique abaisse elle-même les cliquets du droit
+daté. Une course passe d'environ 23 à 21 minutes ; la tranche la plus lente
+tient aux tests d'écran. Par quoi commencer : relever la durée des courses de
+la semaine, et voir si les poids des tranches répartissent `test_ecrans.py`.
+Le propriétaire veut voir combien de fois main rougit avant d'assouplir sa
+règle d'un seul chantier à la fois. Dernière note :
+`2026-12-03-les-cinq-gestes-de-la-suite.md`.
 
 **Demande**, le 28 septembre 2026, l'action 132 close : « On passe un temps
 interminable à faire ces changements. Pourquoi ? Est-ce qu'on peut aller plus

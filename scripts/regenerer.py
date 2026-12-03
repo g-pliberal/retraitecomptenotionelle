@@ -103,6 +103,10 @@ TABLEAU_DE_BORD = Etape("tableau de bord", "tableau_de_bord.py", (), ("--verifie
                         "docs/etat.md")
 PROSE = Etape("prose", "verifier_prose.py", ("--corriger",), (),
               "les chiffres ancrés des documents")
+#: Les bornes des cliquets du droit daté, abaissées à leur compte du jour
+#: (geste 7 du diagnostic de la suite du 2 décembre 2026).
+CLIQUETS = Etape("cliquets", "abaisser_cliquets.py", (), ("--verifier",),
+                 "tests/test_cliquets_du_droit_date.py (les bornes qui baissent)")
 CONSERVATION = Etape("conservation", "conservation.py", (), (),
                      "rien : un contrôle")
 
@@ -110,7 +114,7 @@ CONSERVATION = Etape("conservation", "conservation.py", (), (),
 #: d'étapes. Les branches d'un même temps ne se lisent pas l'une l'autre.
 TEMPS: tuple[tuple[tuple[Etape, ...], ...], ...] = (
     ((INVENTAIRE, REGIMES),),
-    ((PAQUET, ACCUEIL, TEMOINS), (CHIFFRAGE,), (TABLEAUX,)),
+    ((PAQUET, ACCUEIL, TEMOINS), (CHIFFRAGE,), (TABLEAUX,), (CLIQUETS,)),
     ((PAGES, TABLEAU_DE_BORD, PROSE, CONSERVATION),),
 )
 #: Ce que ``--prose`` relance : ce qui ne lit que les documents et les registres.
