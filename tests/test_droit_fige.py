@@ -169,6 +169,47 @@ def test_chaque_fichier_qui_appelle_le_droit_se_relance_pour_refaire_le_temoin()
         f"tests/{fichier}" for fichier in outils_pont.fichiers_qui_appellent_le_droit()]
 
 
+def test_les_temoins_des_valeurs_et_du_droit_se_refont_en_meme_temps_que_le_reste(
+        monkeypatch):
+    """Les témoins des valeurs et du droit relancent chacun des tests, dans
+    leur processus à eux : deux minutes et demie sur quatre minutes de
+    témoins, mesurées le 3 décembre 2026. Ils tournent donc en même temps,
+    l'un avec l'autre et avec ce que le pont calcule (diagnostic de la suite
+    du 2 décembre, geste 5) : chacun attend ici que l'autre ait commencé, ce
+    qu'une construction en série ne permettrait jamais."""
+    import threading
+
+    racine = outils_pont.TEMOIN_DU_DROIT.parents[2]
+    chemin = racine / "scripts" / "construire_temoins.py"
+    specification = importlib.util.spec_from_file_location("construire_temoins", chemin)
+    construire_temoins = importlib.util.module_from_spec(specification)
+    specification.loader.exec_module(construire_temoins)
+    partis = {"valeurs": threading.Event(), "droit": threading.Event(),
+              "pont": threading.Event()}
+
+    def rejoindre(nom, autres):
+        partis[nom].set()
+        for autre in autres:
+            assert partis[autre].wait(10), f"{nom} attend {autre}, qui n'est pas parti"
+        return {nom: {}}
+
+    monkeypatch.setattr(construire_temoins, "valeurs",
+                        lambda: rejoindre("valeurs", ("droit", "pont")))
+    monkeypatch.setattr(construire_temoins, "droit",
+                        lambda: rejoindre("droit", ("valeurs", "pont")))
+    monkeypatch.setattr(construire_temoins, "servis",
+                        lambda figes: rejoindre("pont", ("valeurs", "droit")))
+    monkeypatch.setattr(construire_temoins, "sorties", lambda figes: {})
+    monkeypatch.setattr(construire_temoins, "_simulations", lambda: {})
+    monkeypatch.setattr(construire_temoins, "_pages", lambda: {})
+    fichiers = construire_temoins.construire()
+    assert list(fichiers) == [construire_temoins.SERVIS, construire_temoins.SORTIES,
+                              construire_temoins.VALEURS, construire_temoins.DROIT,
+                              construire_temoins.SIMULATIONS, construire_temoins.PAGES]
+    assert json.loads(fichiers[construire_temoins.VALEURS]) == {"valeurs": {}}
+    assert json.loads(fichiers[construire_temoins.DROIT]) == {"droit": {}}
+
+
 def test_le_temoin_du_depot_est_ecrit_et_trie():
     """Le témoin du dépôt existe, chaque entrée porte ses fonctions et son
     rendu, et ses fonctions sont toutes celles que le pont relit."""
