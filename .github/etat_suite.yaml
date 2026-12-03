@@ -1,15 +1,24 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
-etat: vert
-sources: 836a35adfb34677ab030ac2fc0dcbd14fd0bc979
-date: 2026-12-02T23:37:23Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/46992652737
-presomptions: vert
+etat: rouge
+sources: baa25111238165e0bd95e635ba2fa51df2da66e1
+date: 2026-12-03T00:19:10Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/46999021301
+echecs:
+  - "FAILED tests/test_donnees.py::test_journal_de_certification_decrit_les_series_certifiees - AssertionError: ('legislation/contribution_employeur_public.csv', 'haute')"
+  - "FAILED tests/test_donnees.py::test_les_regimes_publies_sont_charges - AssertionError: assert ('canssm_pers...', 'ieg', ...) == ('cnracl', 'c... 'mines', ...)"
+  - "FAILED tests/test_donnees.py::test_les_statuts_de_l_inventaire_routent_bien_vers_le_regime - AssertionError: regime_general : inventaire ['agent_banque_de_france', 'agent_chemins_fer_secondaires', 'agent_ieg', 'agent_ratp', 'agent_seita', 'agent_sncf', 'artisan', 'artiste_auteur', 'assure_volontaire_expatrie', 'auteur_dramatique', 'auteur_lyrique', 'clerc_de_notaire', 'commercant', 'conjoint_collaborateur_artisan', 'conjoint_collaborateur_commercant', 'contractuel_public', 'elu_local', 'gerant_debit_tabac', 'liberal_non_reglemente', 'maitre_enseignement_prive', 'membre_cese', 'micro_entrepreneur', 'mineur', 'personnel_navigant', 'salarie_prive_cadre', 'salarie_prive_cadre_entreprise_recente', 'salarie_prive_non_cadre', 'salarie_prive_non_cadre_entreprise_recente', 'salarie_regime_professionnel_integre'], routage ['agent_banque_de_france', 'agent_chemins_fer_secondaires', 'agent_ieg', 'agent_ratp', 'agent_seita', 'agent_sncf', 'agent_statutaire_canssm', 'artisan', 'artiste_auteur', 'assure_volontaire_expatrie', 'auteur_dramatique', 'auteur_lyrique', 'clerc_de_notaire', 'commercant', 'conjoint_collaborateur_artisan', 'conjoint_collaborateur_commercant', 'contractuel_public', 'elu_local', 'gerant_debit_tabac', 'liberal_non_reglemente', 'maitre_enseignement_prive', 'membre_cese', 'micro_entrepreneur', 'mineur', 'personnel_navigant', 'salarie_prive_cadre', 'salarie_prive_cadre_entreprise_recente', 'salarie_prive_non_cadre', 'salarie_prive_non_cadre_entreprise_recente', 'salarie_regime_professionnel_integre']"
+  - "FAILED tests/test_donnees.py::test_tout_regime_calcule_a_ses_articles_pivots - AssertionError: pivots sans fiche : [] ; fiches sans pivot : ['canssm_personnel']"
+presomptions: rouge
+presomptions_echecs:
+  - "FAILED tests/test_canssm_personnel.py::test_la_coordination_porte_le_salaire_de_chaque_annee - AssertionError: assert 12 == 13"
+  - "FAILED tests/test_canssm_personnel.py::test_la_retenue_de_l_agent_est_de_7_85[2017] - KeyError: 'canssm_personnel'"
+  - "FAILED tests/test_canssm_personnel.py::test_le_traitement_et_la_pension_sont_ceux_de_l_etat - assert 32394.439193674123 == 32254.020176716003 ± 0.032254"
 durees:
-  fabrique: 573
-  suite: 738
-  tranche_1: 520
-  tranche_2: 480
-  tranche_3: 738
-  tranche_4: 321
-  garde: 178
+  fabrique: 574
+  suite: 691
+  tranche_1: 473
+  tranche_2: 691
+  tranche_3: 506
+  tranche_4: 503
+  garde: 172
