@@ -124,6 +124,9 @@ propriétaire (dossier Téléchargements).
 | `JORF_19710331_76.pdf` | décret n° 71-239 | `f3a17052cca0a2a9a6b7bd1eeff472ce6aed6f839d1dcc59b0d06dce93121a1e` |
 | `JORF_19740517_117.pdf` | décret n° 74-443 | `c9a361afcb4f7de9f08cb2c1e41ee6119685e89593587e7a590b1fb3260b5c5c` |
 | `JORF_19810820_194.pdf` | décret n° 81-790 | `962e6db7c78f909934ef5ddd1f5e3db200d856852deef2616adfd3645f803e74` |
+| `JORF_19800110_8.pdf` | décret n° 80-7 | `cdd6e56bfa03578850e4ab0b71e68a110d67e3af1e089f349f57b82ee79bee81` |
+| `JORF_19810312_60.pdf` | décret n° 81-234 | `cdd8ed9cda8b2cf7a3d537c7ae12aa7f583ac01986a6d9e25fd7614781c29bcf` |
+| `JORF_19850611_133.pdf` | décret n° 85-586 | `cbe12699d2c14730caf2c463355d15b59a79fec5adffde9de3a79760de406e86` |
 
 Le fac-similé d'un numéro se rouvre depuis la page du texte sur Légifrance
 (`adresse`), bouton « Télécharger le Journal officiel… (version papier

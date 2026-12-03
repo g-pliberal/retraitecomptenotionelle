@@ -368,9 +368,9 @@ versions:
       soixante-cinq ans, soixante pour l'échelle des instituteurs (article 3), à partir du
       1er septembre 1982, où le titre Ier entre en application (article 12)
     financement: >-
-      l'État, « intégralement » (articles 7 et 9) ; la Caisse des dépôts liquide et paie,
-      puis l'Association pour la prévoyance collective depuis le 1er juin 1987 (circulaire
-      Cnav 62/87)
+      l'État, « intégralement » (articles 7 et 9) ; la Caisse des dépôts liquide et paie
+      (l'Association pour la prévoyance collective ne lui succède que le 1er juin 1987,
+      sous la version decret_de_1985 : circulaire Cnav 62/87)
   exemples: aucun trouvé
   exemples_cherches: >-
     le 24 novembre 2026 : les exemples officiels du dépôt (aucun cas du RETREP), les 37
@@ -592,12 +592,17 @@ versions:
       trimestres_de_proratisation: 160
     borne: >-
       les dossiers « liquidés depuis le 1er janvier 2005 », que l'instruction fait
-      recalculer ; elle vaut jusqu'au décret n° 2006-933, qui abroge le décret n° 80-7
+      recalculer ; la fiche la coupe au décret n° 2006-933, qui abroge le décret n° 80-7,
+      faute d'autre borne : la réponse n° 89055, du 22 août 2006, dit encore les avantages
+      « calculés conformément à cette directive », et la suite n'est dans aucune source
+      lue (sources.a_relire)
     calcul: >-
       celui de la version decret_de_1993, à une différence près, que la caisse applique sur
       instruction du ministère : l'avantage de base se proratise « sur la base de 160
-      trimestres », la durée des départs de 2008, quelle que soit la génération du maître.
-      La fiche y lit le dénominateur du prorata ; voir sources.a_relire
+      trimestres », la durée « exigée [...] à compter de 2008 et au-delà », pour « les
+      maîtres concernés » ; la diffusion Cnav 2005/8 ne la lie qu'aux « enseignants nés à
+      compter de 1949 ». La fiche y lit le dénominateur du prorata, sans trancher pour les
+      générations de 1944 à 1948 ; voir sources.a_relire
     fin_du_service: le taux plein du régime général (articles 5 et 8)
     reversion: celle des articles 8-1 à 8-3, inchangés
   exemples: aucun trouvé
@@ -1242,6 +1247,22 @@ sources:
     « calculé[s] sur la base d'une durée de proratisation de 160 trimestres » pour les
     maîtres nés depuis 1949.
   - >-
+    La fin de l'instruction de 2005 : la réponse ministérielle n° 89055, du 22 août 2006,
+    la dit encore appliquée ; la fiche la coupe au 29 juillet 2006, date du décret
+    n° 2006-933, sans texte qui le dise.
+  - >-
+    Les âges de 2011 entre le 1er juillet et le 19 octobre 2011 : le décret n° 2011-1316,
+    publié le 19 octobre, applique ses tableaux aux liquidations « intervenant entre le
+    1er juillet 2011 et le 1er janvier 2016 », et la fiche coupe au 1er juillet ; un maître
+    né le 15 juillet 1951, parti le 1er septembre 2011, avait soixante ans selon le texte
+    alors en vigueur, la fiche lui en demande soixante et quatre mois. La pratique de la
+    caisse décide.
+  - >-
+    Les dispenses d'âge de 1981 (incapacité permanente, mères de famille, femme infirme)
+    sont au titre Ier, que l'article 12 du décret n° 80-7 n'applique qu'au 1er septembre
+    1982, quand les articles 13 et 14 exigent jusque-là des maîtres « âgés d'au moins »
+    leur âge transitoire : leur effet de 1981 à août 1982 n'est pas établi.
+  - >-
     Le salaire de référence de l'avantage : « les règles suivies par le régime général »
     ne disent pas si le salaire annuel moyen se prend sur toute la carrière au régime
     général ou sur les seules années d'enseignement ; la circulaire Cnav 2025/9 dit le
@@ -1282,8 +1303,9 @@ textes_sans_effet:
   citation: "le revenu de remplacement mentionné à l'article L. 5421-1 du code du travail"
   lu_le: 2026-11-24
   motif: >-
-    L. 351-2 du code du travail renuméroté L. 5421-1 par la recodification de ce code ; le
-    revenu de remplacement que l'avantage ne cumule pas reste le même
+    la recodification du code du travail : la rédaction de 2008 dit L. 351-2 « devenu
+    l'article L. 5421-2 », celle de 2015 cite L. 5421-1 ; le revenu de remplacement que
+    l'avantage ne cumule pas reste le même
 - id: LEGIARTI000041435366
   article: R. 914-128, rédaction du 1er janvier 2020
   en_vigueur: 2020-01-01

@@ -1559,9 +1559,15 @@ inventaire:
     textes:
     - {reference: "décret n° 80-7 du 2 janvier 1980 relatif aux conditions de cessation\
         \ d'activité de certains maîtres contractuels ou agréés des établissements d'enseignement\
-        \ privés sous contrat (versions de 1980 à 2006 dans l'index LEGI)", id: LEGITEXT000006063310}
+        \ privés sous contrat (rédactions de 1980 à 2006 dans l'index LEGI ; ses articles\
+        \ cessent le 29 juillet 2006)", id: LEGITEXT000006063310}
+    - {reference: "décret n° 2006-933 du 28 juillet 2006 relatif aux conditions de cessation\
+        \ d'activité des maîtres et documentalistes contractuels ou agréés des établissements\
+        \ d'enseignement privés liés à l'État par contrat (Journal officiel du 29 juillet\
+        \ 2006)", id: LEGITEXT000006054113}
     - {reference: "code de l'éducation, R. 914-120 à R. 914-140 (codification du décret\
-        \ n° 80-7, depuis le 29 décembre 2008), R. 914-120", id: LEGIARTI000020055876}
+        \ n° 2006-933 par le décret n° 2008-1429, depuis le 29 décembre 2008), R. 914-120",
+      id: LEGIARTI000020055876}
     - {reference: "code de l'éducation, L. 914-1-1, créé par l'article 129 de la loi\
         \ n° 2011-1977 du 28 décembre 2011 de finances pour 2012 (« avantages temporaires\
         \ de retraite », « régime temporaire de retraite »)", id: LEGIARTI000025058639}
@@ -1576,8 +1582,8 @@ inventaire:
       les âges de la fonction publique), la condition de quinze ans de services, et
       l'avantage lui-même : une pension du régime général et de la complémentaire liquidées
       comme à l'âge du taux plein, sur les seuls services d'enseignement, servies jusqu'à
-      la pension réelle du régime général à taux plein, puis éteintes. La fiche `retrep_avantages_temporaires`
-      le décrit version par version.
+      la pension réelle du régime général, puis éteintes. La fiche `retrep_avantages_temporaires`
+      le décrit en dix versions, du 1er janvier 1980 à aujourd'hui.
 
   - code: caisses_locales_alsace_moselle
     nom: >-
