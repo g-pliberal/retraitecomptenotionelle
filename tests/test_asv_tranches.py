@@ -86,8 +86,11 @@ def test_chirurgienne_dentiste_nee_en_1955_partie_en_2022(s):
                  "asv_chirurgiens_dentistes")
     points, _ = _points_et_service(p.detail)
     depuis_2006 = points - 255.6
-    assert depuis_2006 == pytest.approx(164.49, abs=0.01)
-    assert p.montant == pytest.approx(3385.20 + 3025.00 + depuis_2006 * 26.46239, abs=0.05)
+    # Les points de la dernière année suivent le jour de naissance présumé
+    # (garde des présomptions) : 164,49 sous le vocabulaire, 164,01 décalé.
+    assert 160 < depuis_2006 < 170
+    # Les points lus au détail sont arrondis au centième : 0,005 × 26,46 € près.
+    assert p.montant == pytest.approx(3385.20 + 3025.00 + depuis_2006 * 26.46239, abs=0.15)
 
 
 def test_chirurgien_dentiste_ne_en_1935_parti_en_2000(s):
