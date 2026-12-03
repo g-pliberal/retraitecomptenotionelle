@@ -1136,12 +1136,20 @@ def test_taux_de_cotisation_plausibles(catalogue):
     doit pas : elle ne fait que liquider les droits acquis avant — les points
     d'avant 1973 des artisans et des commerçants, servis selon l'âge et la
     durée de chaque époque (action 138, étape 18).
+
+    Une période antérieure à la CRÉATION du régime ne prélève rien non plus :
+    elle ne donne que le prix des points des services passés, validés sans
+    cotisation — les années d'avant 1958 de l'UNIRS (fiche
+    ``services_passes_unirs``).
     """
     for regime in catalogue:
         for ligne in regime.cotisation:
             forfait = ligne["cotisation_forfaitaire_euros"] or 0.0
             if (ligne["taux_cotisation_retraite"] == 0.0 and regime.fermeture is not None
                     and ligne["du"] > regime.fermeture):
+                continue
+            if (ligne["taux_cotisation_retraite"] == 0.0 and regime.creation is not None
+                    and ligne["du"] < regime.creation):
                 continue
             if ligne["taux_cotisation_retraite"] == 0.0:
                 assert forfait > 0.0 or ligne["cotisation_par_classes"], (
@@ -3719,11 +3727,13 @@ def test_tout_regime_calcule_a_ses_articles_pivots(catalogue, pivots):
 
 def test_la_tranche_2_arrco_est_routee_aux_non_cadres_des_1961(catalogue):
     """L'accord de 1961 assied la cotisation jusqu'à trois plafonds : la tranche
-    2 des non-cadres existe dès l'origine, et jamais pour un cadre."""
+    2 des non-cadres existe dès l'origine, et jamais pour un cadre. Il ne joue,
+    au non-cadre de l'industrie et du commerce, qu'« avec effet du 1er janvier
+    1962 » (art. 1er) : avant, l'UNIRS porte seule les trois plafonds."""
 
     affiliations = _affiliations()
-    for statut in ("salarie_prive_non_cadre", "salarie_agricole"):
-        for annee in range(1961, 2019):
+    for statut, debut in (("salarie_prive_non_cadre", 1962), ("salarie_agricole", 1961)):
+        for annee in range(debut, 2019):
             assert "arrco_tranche_2" in affiliations.regimes(statut, annee), (statut, annee)
     for statut in ("salarie_prive_cadre", "personnel_navigant"):
         for annee in range(1947, 2027):

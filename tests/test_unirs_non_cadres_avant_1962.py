@@ -1,0 +1,109 @@
+"""Brouillon des tests à voir rouges avant d'appliquer la fiche proposée de
+l'UNIRS (dépôt « unirs-non-cadres-avant-1962 », 24 novembre 2026).
+
+Les valeurs attendues viennent des textes, non du moteur :
+- le régime commence le 1er janvier 1958 (étude CEE de 1967, p. 51 : « avant
+  l'existence du régime (avant le 1-1-1958) ») et l'accord du 8 décembre 1961
+  ne joue qu'« avec effet du 1er janvier 1962 » (art. 1er) ;
+- l'assiette va jusqu'à trois plafonds (règlement de l'UNIRS, art. 10, cité
+  par la CEE, p. 49) ;
+- les retraites sont « calculées sur le taux uniforme de 4 % » depuis le
+  1er janvier 1966 (accord du 18 novembre 1965, CEE, p. 49) : les points d'une
+  année valent 4 % de l'assiette divisés par le salaire de référence de
+  l'année (valeurs_point.csv, série `unirs`) ;
+- la cotisation est d'au moins 2,5 %, à 60 % pour l'employeur (CEE, p. 49) ;
+- les services antérieurs au 1er janvier 1958 sont validés sans cotisation
+  (CEE, p. 51 ; règlement de l'UNIRS d'avril 1982, extrait GERESO B60.1).
+"""
+
+from __future__ import annotations
+
+import csv
+from pathlib import Path
+
+import pytest
+
+from retraite_notionnelle.config import PartCotisation, RACINE_PROJET
+
+import facade
+from facade import ConstructeurCompte, Simulateur
+from facade import releve as _releve
+
+STATUT = "salarie_prive_non_cadre"
+
+
+def _salaires_de_reference() -> dict[int, float]:
+    chemin = Path(RACINE_PROJET) / "data/reference/regimes/valeurs_point.csv"
+    lignes = (l for l in chemin.read_text().splitlines() if l and not l.startswith("#"))
+    return {int(l[1]): float(l[3]) for l in csv.reader(lignes)
+            if l[0] == "unirs" and l[2] == "salaire_reference"}
+
+
+@pytest.fixture
+def simulateur(request) -> Simulateur:
+    return facade.simulateur_du_test(request)
+
+
+def _carriere(simulateur, naissance, niveau=1.0):
+    return simulateur.carriere_simple(
+        annee_naissance=naissance, sexe="H", affiliation=STATUT, mois_naissance=1,
+        age_debut=21, age_liquidation=65, niveau_salaire=niveau, profil_carriere="plat")
+
+
+def _points(simulateur, carriere):
+    droits = _releve.construire(simulateur.scenario_actuel, carriere).droits
+    return {(code, annee): valeur for code, annee, valeur, _ in droits.points}
+
+
+def _compte(simulateur):
+    return ConstructeurCompte(
+        simulateur.macro, simulateur.catalogue, simulateur.affiliations,
+        simulateur.indexation, simulateur.parametres.avec(part_cotisation=PartCotisation.TOTALE))
+
+
+def test_le_regime_cotise_de_1958_a_1961(simulateur):
+    compte, carriere = _compte(simulateur), _carriere(simulateur, 1930)
+    assert "unirs" not in compte.cotisation_annuelle(carriere, 1957).regimes
+    for annee in (1958, 1961):
+        assert "unirs" in compte.cotisation_annuelle(carriere, annee).regimes
+        assert "arrco" not in compte.cotisation_annuelle(carriere, annee).regimes
+    assert "arrco" in compte.cotisation_annuelle(carriere, 1962).regimes
+
+
+def test_la_cotisation_est_de_2_5_pour_cent_jusqu_a_trois_plafonds(simulateur):
+    carriere = _carriere(simulateur, 1930, niveau=2.5)
+    revenu = {l.annee: l.revenu for l in carriere.lignes}[1959]
+    plafond = simulateur.macro.plafond_securite_sociale(1959)
+    assert plafond < revenu < 3 * plafond   # 2,5 salaires moyens : entre un et trois plafonds
+    par_regime = dict(_compte(simulateur).cotisation_annuelle(carriere, 1959).par_regime)
+    assert par_regime["unirs"] == pytest.approx(0.025 * revenu, rel=1e-6)
+
+
+def test_les_points_valent_quatre_pour_cent_de_l_assiette(simulateur):
+    reference, carriere = _salaires_de_reference(), _carriere(simulateur, 1930)
+    revenu = {l.annee: l.revenu for l in carriere.lignes}
+    points = _points(simulateur, carriere)
+    for annee in (1958, 1961):
+        assert points[("unirs", annee)] == pytest.approx(
+            0.04 * revenu[annee] / reference[annee], rel=1e-6)
+
+
+def test_les_services_d_avant_1958_sont_valides_sans_cotisation(simulateur):
+    reference, carriere = _salaires_de_reference(), _carriere(simulateur, 1920)
+    revenu = {l.annee: l.revenu for l in carriere.lignes}
+    points = _points(simulateur, carriere)
+    for annee in (1949, 1957):
+        assert points[("unirs", annee)] == pytest.approx(
+            0.04 * revenu[annee] / reference[annee], rel=1e-6)
+        assert "unirs" not in _compte(simulateur).cotisation_annuelle(carriere, annee).regimes
+
+
+def test_le_caledonien_lit_l_unirs_jusqu_en_1961(simulateur):
+    """Ses services passés suivent le non-cadre de métropole : l'UNIRS jusqu'en
+    1961, l'Arrco dès 1962 (accord du 8 décembre 1961, art. 1er), servis à une
+    pension prise depuis 1995."""
+    affiliations = simulateur.affiliations
+    assert affiliations.services_passes("salarie_nouvelle_caledonie", 1961) == (
+        frozenset({"unirs"}), 1995)
+    assert affiliations.services_passes("salarie_nouvelle_caledonie", 1962) == (
+        frozenset({"arrco", "arrco_tranche_2"}), 1995)

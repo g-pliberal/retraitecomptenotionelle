@@ -103,10 +103,22 @@ affiliations:
     famille: prive
     periodes:
       - {debut: 1930, fin: 1944, regimes: [assurances_sociales]}
-      - {debut: 1945, fin: 1956, regimes: [regime_general]}
-      - {debut: 1957, fin: 1960, regimes: [regime_general, unirs]}
-      - {debut: 1961, fin: 2018, regimes: [regime_general, arrco, arrco_tranche_2]}
+      - {debut: 1945, fin: 1948, regimes: [regime_general]}
+      - {debut: 1949, fin: 1957, regimes: [regime_general, unirs], services_passes: {regimes: [unirs], pension_depuis: 1958}}
+      - {debut: 1958, fin: 1961, regimes: [regime_general, unirs]}
+      - {debut: 1962, fin: 2018, regimes: [regime_general, arrco, arrco_tranche_2]}
       - {debut: 2019, fin: null, regimes: [regime_general, agirc_arrco]}
+    note: >-
+      L'UNIRS de 1958 à 1961 : son régime commence au 1er janvier 1958 (étude de
+      la CEE de 1967, p. 51), et l'Arrco ne lui succède qu'« avec effet du 1er
+      janvier 1962 » (accord du 8 décembre 1961, art. 1er). Les années d'avant
+      1958 sont des services passés, validés sans cotisation (fiche
+      services_passes_unirs) : leurs points, au barème de la ligne de 1949 de
+      regimes/unirs.yaml, ne servent qu'une pension prise depuis 1958, et le
+      compte notionnel n'en porte rien. Avant 1949, faute de salaire de
+      référence, rien encore. L'année d'avant 21 ans, que l'UNIRS validait à
+      75 % dans son règlement d'avril 1982, compte entière : le statut ne
+      connaît pas l'âge.
 
   salarie_prive_cadre:
     libelle: Salarié du secteur privé, cadre
@@ -123,9 +135,10 @@ affiliations:
     famille: prive
     periodes:
       - {debut: 1930, fin: 1944, regimes: [assurances_sociales]}
-      - {debut: 1945, fin: 1956, regimes: [regime_general]}
-      - {debut: 1957, fin: 1960, regimes: [regime_general, unirs]}
-      - {debut: 1961, fin: 1996, regimes: [regime_general, arrco]}
+      - {debut: 1945, fin: 1948, regimes: [regime_general]}
+      - {debut: 1949, fin: 1957, regimes: [regime_general, unirs], services_passes: {regimes: [unirs], pension_depuis: 1958}}
+      - {debut: 1958, fin: 1961, regimes: [regime_general, unirs]}
+      - {debut: 1962, fin: 1996, regimes: [regime_general, arrco]}
       - {debut: 1997, fin: 2018, regimes: [regime_general, arrco, arrco_tranche_2_entreprises_nouvelles]}
       - {debut: 2019, fin: null, regimes: [regime_general, agirc_arrco]}
     note: >-
@@ -157,9 +170,10 @@ affiliations:
     libelle: Maître de l'enseignement privé sous contrat
     famille: prive
     periodes:
-      - {debut: 1945, fin: 1956, regimes: [regime_general]}
-      - {debut: 1957, fin: 1960, regimes: [regime_general, unirs]}
-      - {debut: 1961, fin: 2004, regimes: [regime_general, arrco, arrco_tranche_2]}
+      - {debut: 1945, fin: 1948, regimes: [regime_general]}
+      - {debut: 1949, fin: 1957, regimes: [regime_general, unirs], services_passes: {regimes: [unirs], pension_depuis: 1958}}
+      - {debut: 1958, fin: 1961, regimes: [regime_general, unirs]}
+      - {debut: 1962, fin: 2004, regimes: [regime_general, arrco, arrco_tranche_2]}
       - {debut: 2005, fin: 2018, regimes: [regime_general, arrco, arrco_tranche_2, enseignants_prive_additionnel]}
       - {debut: 2019, fin: null, regimes: [regime_general, agirc_arrco, enseignants_prive_additionnel]}
     note: >-
@@ -377,9 +391,9 @@ affiliations:
     libelle: Salarié de Nouvelle-Calédonie
     famille: outre_mer
     periodes:
-      - {debut: 1958, fin: 1960, regimes: [cafat_nouvelle_caledonie, unirs],
+      - {debut: 1958, fin: 1961, regimes: [cafat_nouvelle_caledonie, unirs],
          services_passes: {regimes: [unirs], pension_depuis: 1995}}
-      - {debut: 1961, fin: 1994, regimes: [cafat_nouvelle_caledonie, arrco, arrco_tranche_2],
+      - {debut: 1962, fin: 1994, regimes: [cafat_nouvelle_caledonie, arrco, arrco_tranche_2],
          services_passes: {regimes: [arrco, arrco_tranche_2], pension_depuis: 1995}}
       - {debut: 1995, fin: 2018, regimes: [cafat_nouvelle_caledonie, arrco, arrco_tranche_2]}
       - {debut: 2019, fin: null, regimes: [cafat_nouvelle_caledonie, agirc_arrco]}
@@ -395,7 +409,7 @@ affiliations:
       tard le 1er Janvier 1995 » (art. 2). Les années d'avant sont des
       services passés, validés « gratuitement » (art. 6) s'ils sont « reconnus
       par la CAFAT » (guide réglementaire Agirc-Arrco de 2016, titre
-      II.4.2.1.3) : depuis 1958, avec le barème de l'UNIRS avant 1961, comme
+      II.4.2.1.3) : depuis 1958, avec le barème de l'UNIRS avant 1962, comme
       au non-cadre de métropole. Le modèle routait l'Arrco dès 1961 comme une
       année cotisée, et le compte notionnel y portait trente-quatre ans de
       cotisations jamais versées. Les adhésions volontaires d'avant 1995
@@ -1250,17 +1264,17 @@ affiliations:
     releve_par: salarie_prive_non_cadre
     periodes:
       - {debut: 1930, fin: 1954, regimes: [chemins_fer_secondaires], entres_avant: 1955}
-      - {debut: 1955, fin: 1956, regimes: [regime_general]}
-      - {debut: 1957, fin: 1960, regimes: [regime_general, unirs]}
-      - {debut: 1961, fin: 2018, regimes: [regime_general, arrco, arrco_tranche_2]}
+      - {debut: 1955, fin: 1957, regimes: [regime_general, unirs], services_passes: {regimes: [unirs], pension_depuis: 1958}}
+      - {debut: 1958, fin: 1961, regimes: [regime_general, unirs]}
+      - {debut: 1962, fin: 2018, regimes: [regime_general, arrco, arrco_tranche_2]}
       - {debut: 2019, fin: null, regimes: [regime_general, agirc_arrco]}
     note: >-
       Régime fermé en 1954. Ensuite, le droit commun du salarié du privé non
-      cadre, année pour année : le régime général seul, l'UNIRS de 1957 à
-      1960, puis l'Arrco. Le statut laissait ces agents sans l'UNIRS que le
-      statut de droit commun porte : un test exige désormais qu'un statut
-      fermé route, après sa fermeture, exactement ce que route le statut qui
-      le relève.
+      cadre, année pour année : le régime général et les services passés de
+      l'UNIRS jusqu'en 1957, l'UNIRS de 1958 à 1961, puis l'Arrco. Le statut
+      laissait ces agents sans l'UNIRS que le statut de droit commun porte :
+      un test exige désormais qu'un statut fermé route, après sa fermeture,
+      exactement ce que route le statut qui le relève.
 
   artiste_auteur:
     libelle: Artiste-auteur (écrivain, illustrateur, photographe…)

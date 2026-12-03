@@ -5,12 +5,14 @@ famille: complementaire_prive
 etage: complementaire
 source_id: agirc_arrco_points
 fiabilite: estimee
-creation: 1957
+creation: 1958
 fermeture: 1961
 extinction: 1962
 succede_a: []
 integre_dans: arrco
-population: Salariés non cadres, avant la généralisation de 1961.
+population: >-
+  Salariés non cadres d'une entreprise adhérente à une institution de l'UNIRS, de 1958 à
+  1961, et leurs services antérieurs, validés sans cotisation.
 hors_repartition: false
 inventaire:
   section: prive_complementaires
@@ -22,21 +24,51 @@ inventaire:
             maitre_enseignement_prive, agent_chemins_fer_secondaires,
             salarie_nouvelle_caledonie]
   textes:
-    - {reference: "accord du 15 mai 1957 créant l'UNIRS (hors JORF)", id: null}
+    - {reference: "accord du 15 mai 1957 créant l'UNIRS, dont le régime prend effet le
+        1er janvier 1958 (hors JORF, non lu)", id: null}
+    - {reference: "règlement de l'UNIRS, articles 3, 10 et 17, cités par l'étude de la
+        Commission des Communautés européennes de 1967, p. 48 à 50 ; sa rédaction
+        d'avril 1982 sur les services passés, reproduite par GERESO, fiche B60.1
+        (hors JORF)", id: null}
+    - {reference: "accord du 18 novembre 1965, taux uniforme de 4 % au 1er janvier 1966
+        (hors JORF ; CEE 1967, p. 49)", id: null}
+    - {reference: "accord national interprofessionnel du 8 décembre 1961, art. 1er,
+        agréé par arrêté du 27 mars 1962 (Journal officiel du 31 mars 1962)",
+       id: JORFTEXT000000435809}
   manque: >-
-    L'UNIRS tient lieu de toutes les institutions fédérées avant 1961 — CRI,
-    CIRCC, CGRCR, IRPSIMMEC, CAPIMMEC et les autres —, dont aucune n'a de
-    fiche propre : chacune avait son barème, et le dépôt n'en connaît qu'un ;
-    et ce barème n'est chiffré nulle part dans l'index (deux occurrences du
-    nom avant 1975, sans taux) : 2,5 % par continuité avec l'Arrco de 1962.
-    Il sert aussi de barème aux services passés calédoniens de 1958 à 1960,
-    que l'Arrco valide sans cotisation depuis 1995.
+    Le règlement de l'UNIRS n'est pas lu : la fiche en tient ce que l'étude de la CEE
+    de 1967 en cite (articles 3, 10 et 17) ou en décrit d'après les bulletins de
+    l'UNIRS de 1963 à 1966, et l'extrait de sa rédaction d'avril 1982 sur les services
+    passés. LES INSTITUTIONS FÉDÉRÉES n'avaient pas de barème à elles : l'UNIRS,
+    « à la fois un régime, et la fédération des organismes qui en assurent la gestion
+    administrative », cinquante institutions en décembre 1963, « est chargée
+    d'interpréter le règlement » et « procède [...] à la compensation des charges et
+    des cotisations entre les institutions membres » (règlement, art. 3, CEE p. 48) ;
+    elle visait des « paramètres de fonctionnement identiques, réglementation
+    commune » (guide Agirc-Arrco, 1.3). Ce qui variait, c'est le taux de l'entreprise,
+    de 2,5 % à 4 % : la fiche cotise au minimum et compte les points à 4 %, le taux que
+    l'accord du 18 novembre 1965 donne à toutes les retraites depuis le 1er janvier
+    1966. Au-delà de 4 %, le régime supplémentaire des salariés (RSRS), facultatif, que
+    37 institutions géraient pour 125 000 cotisants, n'est pas porté. Les institutions
+    restées EN DEHORS de l'UNIRS — « un certain nombre d'institutions
+    interprofessionnelles, et surtout des institutions professionnelles » (guide,
+    1.3) : la CNRO du bâtiment, associée par un accord de compensation (art. 35 du
+    règlement), l'ISICA des industries alimentaires, la caisse des coopératives de
+    consommation, l'IRCACIM des métaux (KALI, accords de 1956 à 1961) —, chacune à son
+    règlement, ne sont pas distinguées. La CGRCR et la CAPIMMEC, que l'inventaire
+    nommait, sont des institutions de cadres, de l'Agirc (KALI : accord du 30 juin
+    1998, art. 3 ; convention des entreprises d'architecture du 27 février 2003,
+    art. XIV.2) ; la CRI, la CIRCC et l'IRPSIMMEC n'ont pas été trouvées. Les années
+    d'avant 1949 n'ont pas de salaire de référence au dépôt : leurs services passés
+    attendent du code (fiche services_passes_unirs). Il sert aussi de barème aux
+    services passés calédoniens de 1958 à 1961, que l'Arrco valide sans cotisation
+    depuis 1995.
 structure:
   type_calcul: points
 liquidation:
-  - du: 1957-01-01
+  - du: 1949-01-01
     au: 1962-01-01
-    age_ouverture: 65
+    age_ouverture: 60
     age_taux_plein: 65
     duree_requise_trimestres: null
     duree_requise_par_generation: duree_requise_par_generation
@@ -48,31 +80,94 @@ liquidation:
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion]
     notes: >-
-      UNE FICHE FERMÉE SE LIQUIDE SOUS LE DROIT D'APRÈS SA FERMETURE.
-      L'abattement d'anticipation ne s'applique « à l'âge seul » que jusqu'à l'ASF de 1983, qui exonère qui a le taux plein au régime de base ; le moteur lit cette règle dans la période du régime à l'ANNÉE DE LIQUIDATION, et la dernière période d'un régime fermé avant 1983 est forcément antérieure — alors qu'aucune de ses pensions n'a été liquidée avant.
-      `duree_requise_par_generation` le dit : cette fiche est liquidée sous le droit commun, exonération comprise.
-      Sans lui, un assuré au taux plein voyait cette ligne-là abattue de 4 à 22 %.
-      Accord du 15 mai 1957 créant l'UNIRS, hors JORF ; l'index n'en porte
-      que le nom, avant 1975, dans un arrêté d'approbation (protocole
-      UNIRS-Charbonnages de France, JORFTEXT000000849607) et un décret de
-      subvention (n° 74-127, JORFTEXT000000875512), et rien dans LEGI.
-      AUCUNE SOURCE NE DATE SON BARÈME : la fiche portait 4 %, le taux
-      minimal de l'Arrco de 1967. Elle porte désormais 2,5 %, la première
-      valeur datée de l'Arrco (1er janvier 1962, OpenFisca-France), par
-      continuité — l'UNIRS est la caisse dont le point a servi de
-      référence au régime unifié, et l'accord de 1961 a généralisé son
-      barème sans le relever. Le niveau reste `estimee`. Les valeurs du
-      point sont celles de la fédération (regimes/valeurs_point.csv, série
-      `unirs` depuis 1949), et la conversion de 1999 est portée par
-      regimes/conversions_points.csv.
+      LA LIGNE COMMENCE EN 1949, avec le barème des services passés (cotisation),
+      que le chargeur veut couvert ; aucune pension de l'UNIRS ne prend effet avant
+      1958 (`pension_depuis`, legislation/affiliations.yaml). L'ÂGE : « L'article 17
+      du règlement de l'UNIRS fixe à 65 ans l'âge normal de liquidation de
+      l'allocation de retraite. Toutefois les intéressés peuvent demander
+      l'ajournement ou, à partir de 60 ans, l'anticipation de cette liquidation »
+      (CEE 1967, p. 50) : ouverture à 60 ans (le dépôt portait 65, que le moteur ne
+      lisait pas : il servait déjà ces points à 60 ans), taux plein à 65. « en cas
+      d'inaptitude au travail reconnue par la sécurité sociale, la liquidation peut
+      avoir lieu, sur demande de l'intéressé, à partir de 60 ans, sans abattement »
+      (idem) : non porté, comme à l'Arrco d'avant le 1er juillet 1976 (fiche
+      coefficients_anticipation_agirc_arrco, version l_age_seul). L'ABATTEMENT : la
+      table des accords, à toute date. La table de l'UNIRS, de 0,75 à 60 ans à 0,95 à
+      64 ans pour une pension prise jusqu'en 1964, et son ajournement sont dans la
+      fiche coefficients_anticipation_unirs, que le moteur ne sait pas encore lire :
+      une fiche fermée se liquide sur sa dernière ligne à toute date
+      (moteur/js/droit/commun.js, jourDeLiquidation), et la table doit se choisir à
+      la date d'effet — CODE. UNE FICHE FERMÉE SE LIQUIDE SOUS LE DROIT D'APRÈS SA
+      FERMETURE : `duree_requise_par_generation` porte l'exonération de 1983, comme
+      avant. Les MAJORATIONS de l'UNIRS — 20 % pour les participants nés avant le
+      1er avril 1886, 5 % pour vingt ans de présence continue dans l'entreprise à
+      65 ans, 10 % par enfant à charge de moins de vingt ans (CEE 1967, p. 52) — et
+      sa RÉVERSION — 60 % à la veuve dès 50 ans, 50 % au veuf dès 65 ans, 30 % à
+      chaque orphelin mineur, sans coefficient d'anticipation, mariage de deux ans
+      au moins avant le décès sauf s'il précède le 15 mai 1957 (idem) — ne sont pas
+      portées : le moteur sert la réversion de la fiche commune. Elles sont décrites
+      en 1966, et leurs dates ne sont pas lues.
 cotisation:
-  - du: 1957-01-01
+  - du: 1949-01-01
+    au: 1958-01-01
+    assiette: plafonnee_3_pass
+    taux_cotisation_retraite: 0.0
+    taux_calcul_points: 0.04
+    part_salariale: 0.40
+    notes: >-
+      AUCUNE COTISATION : les années d'avant le régime sont des services passés,
+      validés sans contrepartie (fiche services_passes_unirs), que
+      legislation/affiliations.yaml déclare (`services_passes`, servis à une pension
+      prise depuis 1958). La ligne ne dit que le prix de leurs points : 4 % du salaire
+      de l'année jusqu'à trois plafonds, divisés par le salaire de référence de
+      l'année (regimes/valeurs_point.csv, série `unirs`, depuis 1949), la règle que
+      l'Arrco du régime unique leur applique (« des salaires de référence ARRCO sont
+      définis pour tous les exercices antérieurs à 1999 », « normalement validés sur
+      la base du taux de 4 % », GERESO, B60.3). Avant 1949, aucun salaire de
+      référence au dépôt : rien, CODE.
+  - du: 1958-01-01
     au: 1962-01-01
-    assiette: tranche_1
+    assiette: plafonnee_3_pass
     taux_cotisation_retraite: 0.025
-    part_salariale: 0.40   # prédécesseur de l'Arrco, même répartition — estimée
+    taux_calcul_points: 0.04
+    part_salariale: 0.40
+    notes: >-
+      LE DÉBUT : le régime naît le 1er janvier 1958 — « services accomplis avant
+      l'existence du régime (avant le 1-1-1958) », et les services d'après donnent
+      « un nombre de points égal à celui qui aurait été inscrit au compte de
+      l'intéressé si l'adhésion de l'entreprise avait pris effet le 1er janvier
+      1958 » (CEE 1967, p. 51). Le dépôt cotisait dès 1957. LA FIN : la
+      généralisation joue « avec effet du 1er janvier 1962 » (accord du 8 décembre
+      1961, art. 1er) ; 1961 est donc encore de l'UNIRS, que le dépôt donnait à
+      l'Arrco. L'ASSIETTE : « la rémunération brute qui donne lieu au versement
+      forfaitaire » ; « Toutefois, la fraction de rémunération supérieure à trois
+      fois le plafond annuel des salaires soumis à cotisation au titre de la sécurité
+      sociale ne donne pas lieu à cotisation » (règlement, art. 10, cité par la CEE,
+      p. 49) : de zéro à trois plafonds, quand le dépôt s'arrêtait au premier. LE
+      TAUX : « Antérieurement à l'accord du 18 novembre 1965 les taux de cotisation
+      pratiqués par l'UNIRS étaient au minimum de 2,5 % et au maximum de 4 % »
+      (idem) ; en décembre 1960, 21,6 % des participants à 2,5 %, 12,5 % à 3 %,
+      17,2 % à 3,33 %, 5 % à 3,5 %, 46,3 % à 4 % (tableau n° 20), 3,51 % en moyenne
+      en décembre 1965. La fiche cotise au minimum, comme l'Arrco du dépôt cotise au
+      taux obligatoire ; les accords de branche de 1958 et 1959 (transports
+      routiers, « au taux global de 4 % », KALIARTI000005849609) montrent des taux
+      plus hauts. LES POINTS : « à dater du 1er janvier 1966, les retraites sont
+      calculées sur le taux uniforme de 4 % » ; « Il en résulte dès à présent une
+      revalorisation de toutes les retraites complémentaires calculées sur un taux
+      inférieur à 4 % et déjà liquidées » — de 60 % pour 2,5 % (accord du 18
+      novembre 1965, CEE, p. 49). `taux_calcul_points` compte donc l'année à 4 % de
+      l'assiette, divisés par le salaire de référence de l'année, et non à 2,5 %.
+      Une pension liquidée de 1958 à 1965 l'était au taux de l'entreprise jusqu'au
+      1er janvier 1966 : le modèle la sert d'emblée à 4 %. LA PART SALARIALE : « 60 %
+      à la charge de l'employeur et 40 % à la charge du salarié » (CEE, p. 49), qui
+      n'était qu'estimée.
 servi:
-  - du: 1957-01-01
+  - du: 1949-01-01
     au: 1962-01-01
     plafond_majoration_enfants: 1000.0
     plafond_majoration_annee: 2011
+    notes: >-
+      Le plafond de 1 000 euros de l'accord du 18 mars 2011, « au titre de l'Arrco »,
+      que la fiche gardait : les points de l'UNIRS sont depuis 1999 ceux de l'Arrco
+      (regimes/conversions_points.csv). La ligne commence avec celle de la
+      liquidation.

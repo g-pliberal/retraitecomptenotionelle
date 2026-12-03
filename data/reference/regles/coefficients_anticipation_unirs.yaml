@@ -1,0 +1,194 @@
+schema_version: 1
+id: coefficients_anticipation_unirs
+intitule: >-
+  De 1958 à 1964, « L'article 17 du règlement de l'UNIRS fixe à 65 ans l'âge normal de
+  liquidation », et la retraite se prend dès soixante ans par anticipation : les points sont
+  alors affectés d'un coefficient par année d'âge, de 0,75 à soixante ans à 0,95 à
+  soixante-quatre ; l'ajournement les majore. En 1965, les majorations d'ajournement
+  disparaissent et la table monte à celle des accords, 0,78 à soixante ans.
+domaine: decote_surcote
+regimes: [unirs]
+etape: liquider_chaque_regime
+face: droit
+etat: approchee
+lit:
+- l'âge révolu de l'assuré à la date d'effet de sa pension
+- les points de l'UNIRS inscrits à son compte
+ecrit:
+- le coefficient d'anticipation ou d'ajournement des points de l'UNIRS
+dates_qui_decident:
+- liquidation.date_effet
+# Les versions forment un partage de la date d'effet de la pension (§ 4.1). Le
+# moteur ne les lit pas : la ligne de liquidation de regimes/unirs.yaml renvoie à
+# la fiche coefficients_anticipation_agirc_arrco, dont il sert la table des accords
+# à toute date (approximations). Servir celle de 1958 demande du code : une fiche
+# fermée se liquide sur sa dernière ligne à toute date (moteur/js/droit/commun.js,
+# jourDeLiquidation), et la table se choisit ici à la date d'effet.
+versions:
+- id: avant_l_unirs
+  statut: lue
+  textes:
+  - reference: >-
+      Commission des Communautés européennes, « Les régimes complémentaires de sécurité
+      sociale dans les pays de la CEE », étude de 1967, chapitre France (hors JORF)
+    article: p. 51, « Validation des services passés »
+    citation: >-
+      « services accomplis avant l'existence du régime (avant le 1-1-1958) »
+    lu_le: 2026-11-24
+    empreinte: sha256:9f6e0bace6c8ebe720955646dd04c2568669e58ec4014d1989d693a7914efea3
+  bornes:
+    liquidation.date_effet: [null, 1958-01-01]
+  contenu:
+    droit: aucune pension de l'UNIRS, qui n'existe pas
+    parametres:
+      existe: false
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : l'étude de la CEE de 1967 et le document n° 13 du COR du 28
+    janvier 2009 ; sans objet avant le régime
+- id: reglement_de_l_unirs
+  statut: supposee
+  hypothese: >-
+    la table est celle de la colonne « 1957-1965 » de l'UNIRS au tableau du COR, et le
+    règlement de l'UNIRS qui la porte (article 17) n'est pas lu. Sa fin est prise au 1er
+    janvier 1965 : le COR écrit que les surcotes ont été supprimées « en 1965 à l'ARRCO
+    (UNIRS) » et que les coefficients d'anticipation ont alors été revus à la hausse,
+    sans dater ni nommer l'avenant
+  fiabilite: moyenne
+  textes:
+  - reference: >-
+      Conseil d'orientation des retraites, séance du 28 janvier 2009, document n° 13,
+      tableau « ARRCO (UNIRS) », colonne « 1957-1965 » (hors JORF)
+    article: p. 14 et 15
+    citation: >-
+      « 60 ans 0,75 » ; « 61 ans 0,80 » ; « 62 ans 0,85 » ; « 63 ans 0,90 » ; « 64 ans
+      0,95 » ; « 65 ans 1,05 » ; « 66 ans 1,10 » ; « 67 ans 1,15 » ; « 68 ans 1,20 » ;
+      « 69 ans 1,25 » — « Il existait à l'origine des surcotes pour les liquidations après
+      65 ans. Ces surcotes ont été supprimées en 1955 à l'AGIRC et en 1965 à l'ARRCO
+      (UNIRS). Ces années-là, les coefficients d'anticipation ont été revus à la hausse »
+    lu_le: 2026-11-24
+    empreinte: sha256:f207610a976cfbf2a1714df543b34272db267ab55660ca72edec931839dbeb09
+  - reference: >-
+      règlement de l'UNIRS, article 17, d'après l'étude de la Commission des Communautés
+      européennes de 1967 (hors JORF)
+    article: p. 50
+    citation: >-
+      « L'article 17 du règlement de l'UNIRS fixe à 65 ans l'âge normal de liquidation de
+      l'allocation de retraite. Toutefois les intéressés peuvent demander l'ajournement ou,
+      à partir de 60 ans, l'anticipation de cette liquidation. »
+    lu_le: 2026-11-24
+    empreinte: sha256:9f6e0bace6c8ebe720955646dd04c2568669e58ec4014d1989d693a7914efea3
+  bornes:
+    liquidation.date_effet: [1958-01-01, 1965-01-01]
+  contenu:
+    droit: >-
+      à soixante-cinq ans, la retraite normale ; de soixante à soixante-quatre ans, les
+      points affectés du coefficient de l'âge révolu, de 0,75 à 0,95 ; au-delà de
+      soixante-cinq ans, de 1,05 à 1,25 — à soixante-cinq ans déjà au tableau du COR, qui
+      n'y écrit pas de 1,00, quand l'âge normal est de soixante-cinq ans et que la colonne
+      de l'Agirc de 1947, à côté, prend 1,05 à soixante-six ans comme son texte
+    beneficiaire: le participant de l'UNIRS qui liquide avant ou après soixante-cinq ans
+    parametres:
+      existe: true
+      age_minimum: 60
+      age_normal: 65
+      anticipation: {60: 0.75, 61: 0.80, 62: 0.85, 63: 0.90, 64: 0.95}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : le document n° 13 du COR (son exemple, « Monsieur Durand », vaut
+    0,78 à soixante ans, la table d'après 1983), l'étude de la CEE de 1967, et l'index
+    JORF et KALI (« UNIRS », « coefficient d'anticipation ») : aucun exemple d'avant 1965
+- id: table_des_accords_de_1965
+  statut: supposee
+  hypothese: >-
+    le COR date de 1965 la suppression des surcotes et la hausse des coefficients
+    d'anticipation de l'UNIRS, et sa colonne « 1965-1983 » donne la table des accords ;
+    l'étude de la CEE, d'après le bulletin de l'UNIRS de janvier 1966, écrit déjà
+    l'abattement « maximum de 22 % (retraite liquidée à 60 ans) ». Le jour n'est pas lu :
+    le 1er janvier 1965 est supposé
+  fiabilite: moyenne
+  textes:
+  - reference: >-
+      Conseil d'orientation des retraites, séance du 28 janvier 2009, document n° 13,
+      tableau « ARRCO (UNIRS) », colonne « 1965-1983 » (hors JORF)
+    article: p. 15
+    citation: >-
+      « 60 ans 0,78 » ; « 61 ans 0,83 » ; « 62 ans 0,88 » ; « 63 ans 0,92 » ; « 64 ans
+      0,96 »
+    lu_le: 2026-11-24
+    empreinte: sha256:f207610a976cfbf2a1714df543b34272db267ab55660ca72edec931839dbeb09
+  - reference: >-
+      règlement de l'UNIRS, article 17, d'après l'étude de la Commission des Communautés
+      européennes de 1967 (hors JORF)
+    article: p. 50
+    citation: >-
+      « Dans ce dernier cas, les points de retraite inscrits à leur compte sont affectés
+      d'un abattement maximum de 22 % (retraite liquidée à 60 ans). »
+    lu_le: 2026-11-24
+    empreinte: sha256:9f6e0bace6c8ebe720955646dd04c2568669e58ec4014d1989d693a7914efea3
+  bornes:
+    liquidation.date_effet: [1965-01-01, null]
+  contenu:
+    droit: >-
+      plus de table de l'UNIRS : celle des accords, sans majoration d'ajournement (fiche
+      coefficients_anticipation_agirc_arrco)
+    parametres:
+      existe: false
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : le document n° 13 du COR et l'étude de la CEE de 1967 ; les
+    exemples d'après 1983 relèvent de la fiche coefficients_anticipation_agirc_arrco
+approximations:
+- version: [reglement_de_l_unirs]
+  ecart: >-
+    Le moteur sert aux points de l'UNIRS la table des accords à toute date : 0,78 au lieu
+    de 0,75 à soixante ans, 0,83 au lieu de 0,80 à soixante et un, 0,88 au lieu de 0,85,
+    0,92 au lieu de 0,90, 0,96 au lieu de 0,95 à soixante-quatre, pour une pension prise
+    de 1958 à 1964.
+  effet: >-
+    mesuré le 24 novembre 2026 : homme né en janvier 1900, carrière plate au salaire moyen
+    depuis 21 ans, parti à 60 ans en 1960, 50,61 € par an de l'UNIRS au coefficient de
+    0,78 (fiche proposée, services passés de 1949 à 1957 compris), 48,66 € à celui de
+    0,75 : 1,95 € de moins, 3,8 % de sa part de l'UNIRS
+- version: [reglement_de_l_unirs]
+  ecart: >-
+    L'ajournement n'est pas servi : ni de 1,05 à 1,25 au-delà de soixante-cinq ans, ni la
+    lecture du COR, qui l'écrit dès soixante-cinq.
+  effet: >-
+    aucun dans le simulateur, qui commence aux nés de 1900 : une pension prise à 65 ans
+    avant le 1er janvier 1965 est d'un assuré né avant 1900 ; à la lecture du COR, 5 % de
+    plus sur les points de l'UNIRS d'un départ à 65 ans de 1958 à 1964
+- version: [reglement_de_l_unirs]
+  ecart: >-
+    « en cas d'inaptitude au travail reconnue par la sécurité sociale, la liquidation peut
+    avoir lieu, sur demande de l'intéressé, à partir de 60 ans, sans abattement » (CEE
+    1967, p. 50) : le modèle abat l'inapte comme les autres, ce que fait aussi l'Arrco
+    jusqu'au 30 juin 1976 (fiche coefficients_anticipation_agirc_arrco, version
+    l_age_seul).
+  effet: non mesuré
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-11-01
+  a_relire:
+  - >-
+    Le règlement de l'UNIRS, article 17, dans sa rédaction de 1958, et l'avenant qui, en
+    1965, supprime l'ajournement et relève la table : leurs dates, et si l'ajournement
+    commence à soixante-cinq ou à soixante-six ans.
+code:
+  javascript: >-
+    moteur/js/droit/liquider.js : coefficientPourAge, abattementPoints
+  parametres: >-
+    contenu.parametres de chaque version : existe, age_minimum, age_normal, anticipation ;
+    regimes/unirs.yaml : abattement_points
+  tests:
+  - tests/test_exonerations_agirc_arrco.py
+  moteur: >-
+    `abattement_points: agirc_arrco` sert aux points de l'UNIRS la table des accords, par
+    trimestre, à toute date (`coefficientPourAge`) ; la table de 1958 attend une valeur de
+    `bareme_anticipation` lue à la date d'effet, comme `convention_1947` l'est à la ligne
+    de l'Agirc de l'année.
+effet: >-
+  Le non-cadre parti avant 65 ans de 1958 à 1964 : sur ses points de l'UNIRS, 0,75 au lieu
+  de 0,78 à 60 ans, 3,8 % de cette part ; pour l'homme né en 1900, parti à 60 ans en 1960
+  après une carrière au salaire moyen, 1,95 € de moins par an. L'ajournement ne touche aucun
+  assuré du simulateur, qui commence aux nés de 1900.

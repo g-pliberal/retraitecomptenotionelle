@@ -638,7 +638,7 @@ avantages:
       ouvrent des points d'Agirc-Arrco et d'Ircantec que le salarié n'a pas
       payés ; l'Unédic verse la contrepartie pour le chômage.
     base_legale: [accords nationaux interprofessionnels Agirc-Arrco, décret Ircantec]
-    fiches: [services_passes_outre_mer]
+    fiches: [services_passes_outre_mer, services_passes_unirs]
     creation: 1962
     fin: null
     regimes: Agirc-Arrco, Ircantec

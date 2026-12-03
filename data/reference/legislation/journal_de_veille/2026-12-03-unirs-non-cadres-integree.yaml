@@ -1,0 +1,21 @@
+date: "2026-12-03"
+session: "action 191 : l'UNIRS des non-cadres au modèle, de 1958 à 1961, avec ses services passés"
+consulte: >-
+  Le dossier du projet préparé le 24 novembre (étude de la CEE de 1967,
+  p. 14-15 et 48-52 ; COR, document n° 13 de 2009, p. 10-15 ; GERESO,
+  fiches B60 ; accord Arrco consolidé de 2018, art. 21 et 31 ; guide
+  Agirc-Arrco ; accord du 8 décembre 1961, agréé le 27 mars 1962,
+  JORFTEXT000000435809). `scripts/veille_droit.py` : rien de neuf sur ces
+  textes.
+trouve: >-
+  L'UNIRS cotise de 1958 à 1961 à 2,5 % jusqu'à trois plafonds, ses points
+  comptés à 4 % ; les années de 1949 à 1957 sont des services passés,
+  validés sans cotisation, servis à une pension prise depuis 1958 ; l'Arrco
+  dès 1962. Posés : regimes/unirs.yaml, les statuts du non-cadre, fiches
+  services_passes_unirs et coefficients_anticipation_unirs. Détail :
+  docs/feuille_de_route/191/2026-12-03-unirs-non-cadres-integree.md.
+reste: >-
+  Le début en 1957 ou 1958 (la CEE contre le COR et l'IPP) ; l'adhésion au
+  21e anniversaire ; les services passés d'avant 1949 ; la table de 1958 à
+  1964 et l'ajournement ; l'Arrco tranche 2 du mineur et les cadres dès
+  1961 ; l'accord du 15 mai 1957 et le règlement de l'UNIRS, introuvables.

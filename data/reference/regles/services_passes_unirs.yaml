@@ -1,0 +1,257 @@
+schema_version: 1
+id: services_passes_unirs
+intitule: >-
+  Les services d'un non-cadre antérieurs au 1er janvier 1958, quand l'UNIRS n'existait pas,
+  sont validés sans cotisation : chaque année accomplie depuis son vingt et unième
+  anniversaire — depuis le seizième, à 75 %, dans les règlements des années 1980 — vaut des
+  points de l'UNIRS, à une pension prise depuis 1958 ; le compte notionnel, qui ne porte que
+  ce qui a été versé, n'en porte rien.
+domaine: periodes_assimilees
+regimes: [unirs]
+etape: acquerir_les_droits
+face: droit
+etat: approchee
+lit:
+- le statut et le salaire de chaque année d'avant 1958, et l'âge de l'assuré
+- la date d'effet de la pension
+- regimes/valeurs_point.csv (salaire de référence de l'UNIRS, depuis 1949)
+- legislation/affiliations.yaml (`services_passes` des périodes d'avant 1958)
+ecrit:
+- au scénario 1, les points de l'UNIRS des années d'avant 1958
+- au compte notionnel, rien
+dates_qui_decident:
+- revenu.annee
+- liquidation.date_effet
+# Les versions forment un partage de la date d'effet de la pension (§ 4.1). Le
+# moteur ne les lit pas : il compte chaque année d'avant 1958 que
+# legislation/affiliations.yaml déclare en `services_passes` au barème de la ligne
+# de cotisation de 1949 à 1958 de regimes/unirs.yaml, 4 % du salaire divisés par le
+# salaire de référence de l'année, la règle de la dernière version, à toute date.
+versions:
+- id: avant_l_unirs
+  statut: lue
+  textes:
+  - reference: >-
+      Commission des Communautés européennes, « Les régimes complémentaires de sécurité
+      sociale dans les pays de la CEE », étude de 1967, chapitre France (hors JORF)
+    article: p. 51, « Validation des services passés »
+    citation: >-
+      « services accomplis avant l'existence du régime (avant le 1-1-1958) »
+    lu_le: 2026-11-24
+    empreinte: sha256:9f6e0bace6c8ebe720955646dd04c2568669e58ec4014d1989d693a7914efea3
+  bornes:
+    liquidation.date_effet: [null, 1958-01-01]
+  contenu:
+    droit: aucun, le régime ne servant rien avant d'exister
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : l'étude de la CEE de 1967, le document n° 13 du COR du 28
+    janvier 2009, la fiche B60 de GERESO, le guide réglementaire Agirc-Arrco, l'accord du
+    8 décembre 1961 mis à jour en 2018, et l'index KALI (« UNIRS », « services passés ») :
+    aucun calcul chiffré de services passés d'un participant
+- id: reglement_de_l_unirs_1958
+  statut: supposee
+  hypothese: >-
+    le règlement de l'UNIRS de 1958 n'est pas lu : l'étude de la CEE le décrit d'après ses
+    bulletins de juillet 1963 à janvier 1966 et le Juris-classeur, et la fiche suppose que
+    cette description vaut depuis le 1er janvier 1958. Sa fin est supposée au 1er avril
+    1982, date de la rédaction qui suit, dont l'entrée en vigueur n'est pas lue
+  fiabilite: moyenne
+  textes:
+  - reference: >-
+      Commission des Communautés européennes, étude de 1967, chapitre France, d'après le
+      règlement de l'UNIRS, ses bulletins n° 20 (juillet 1963) à 30 (janvier 1966) et le
+      Juris-classeur de la sécurité sociale, fascicule 813 (hors JORF)
+    article: p. 51, « Validation des services passés » et « Conditions particulières pour
+      la validation des services des anciens salariés »
+    citation: >-
+      « Le régime de l'UNIRS permet, de façon très libérale, la validation des services
+      passés [...]. Pour la période antérieure à 1958 le calcul des points à attribuer à
+      l'intéressé, pour chacune des années de service, se fait sur la base du salaire
+      mensuel moyen perçu au cours des trois dernières années validables, dont on déduit,
+      en appliquant une cotisation fictive de 1 %, une moyenne de référence (nombre moyen
+      de points acquis par année pour une cotisation de 1 %). Le nombre de points
+      effectivement attribué par année est obtenu en multipliant cette moyenne de
+      référence par le taux de cotisation choisi par l'entreprise lors de son adhésion. » ;
+      les anciens salariés « doivent pouvoir justifier avoir été occupés dans l'entreprise
+      pendant une période continue d'au moins six mois entre leur 21e et leur 65e
+      anniversaire »
+    lu_le: 2026-11-24
+    empreinte: sha256:9f6e0bace6c8ebe720955646dd04c2568669e58ec4014d1989d693a7914efea3
+  - reference: accord du 18 novembre 1965 (hors JORF), d'après la même étude
+    article: p. 49
+    citation: >-
+      « à dater du 1er janvier 1966, les retraites sont calculées sur le taux uniforme de
+      4 % » ; « Il en résulte dès à présent une revalorisation de toutes les retraites
+      complémentaires calculées sur un taux inférieur à 4 % et déjà liquidées »
+    lu_le: 2026-11-24
+    empreinte: sha256:9f6e0bace6c8ebe720955646dd04c2568669e58ec4014d1989d693a7914efea3
+  bornes:
+    liquidation.date_effet: [1958-01-01, 1982-04-01]
+  contenu:
+    droit: >-
+      chaque année de service d'avant 1958, depuis le vingt et unième anniversaire, vaut la
+      moyenne de référence — les points à 1 % du salaire moyen des trois dernières années
+      validables — multipliée par le taux de l'entreprise, puis par 4 % pour toutes les
+      retraites depuis le 1er janvier 1966
+    beneficiaire: >-
+      le participant d'une entreprise adhérente, et l'ancien salarié d'une entreprise
+      adhérente ou disparue qui y a travaillé six mois de suite entre 21 et 65 ans
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : l'étude de la CEE de 1967 (p. 48 à 52), le document n° 13 du
+    COR du 28 janvier 2009, l'index KALI (accords de branche de 1956 à 1964 qui renvoient
+    au règlement de l'UNIRS) : aucun calcul chiffré
+- id: reglement_de_l_unirs_avril_1982
+  statut: lue
+  hypothese: >-
+    la borne de début est la date de la rédaction reproduite, avril 1982 ; celle où ses
+    règles — la moyenne de toute l'affiliation, les années d'avant 21 ans à 75 % — sont
+    entrées en vigueur n'est pas lue
+  textes:
+  - reference: >-
+      règlement de l'UNIRS, rédaction d'avril 1982, extrait reproduit par GERESO, « Les
+      retraites », fiche B60.1, mise à jour 09-2014 (hors JORF)
+    article: « Régime de l'UNIRS - Extrait règlement avril 1982 »
+    citation: >-
+      « le nombre de points attribués pour chaque année validable est égal au produit de
+      la moyenne de référence par le taux de cotisation en vigueur dans l'entreprise au
+      titre de laquelle la validation est effectuée ; la moyenne de référence est la
+      moyenne annuelle des points calculée sur une cotisation fictive de 1 % qui ont été
+      inscrits au compte du participant entre sa première affiliation au régime de l'UNIRS
+      et le premier jour de l'exercice au cours duquel se situe son 55e anniversaire.
+      [...] Les années antérieures à 1948 éventuellement comprises dans la période de
+      référence donnent lieu, pour le calcul de la moyenne de référence, à l'attribution
+      forfaitaire de 36 points. Les années de services antérieures à 1958 qui
+      correspondent à une activité professionnelle complète ne peuvent être validées sur
+      la base d'une moyenne de référence inférieure à 36 points. Les années de services
+      validables antérieures au 21e anniversaire du participant sont reconstituées mais le
+      nombre de points correspondant est affecté du coefficient de 0,75. »
+    lu_le: 2026-11-24
+    empreinte: sha256:0e8120f2549187b8c15aeee6d16db50a44a8dd83408d2cc4ef5ecda822f456b3
+  bornes:
+    liquidation.date_effet: [1982-04-01, 1999-01-01]
+  contenu:
+    droit: >-
+      chaque année d'avant 1958 vaut la moyenne de référence — les points à 1 % de toute
+      l'affiliation jusqu'à l'année des 55 ans, 36 au moins pour une année d'activité
+      complète — multipliée par le taux de l'entreprise, 4 % au moins depuis 1966 ;
+      avant 21 ans, à 75 %
+    beneficiaire: le participant d'une entreprise adhérente, pour ses services antérieurs
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : la fiche B60 de GERESO, dont « Quelques exemples de validation »
+    ne reproduit que le règlement, sans calcul chiffré
+- id: regime_unique_depuis_1999
+  statut: lue
+  textes:
+  - reference: >-
+      GERESO, « Les retraites », fiches B60.2 et B60.3, mise à jour 09-2014, d'après les
+      lettres circulaires Arrco n° 97-50 du 26 octobre 1997 et n° 98-15 du 11 mai 1998
+      (hors JORF)
+    article: « Services passés accomplis avant l'âge de 21 ans » ; « Modalités de calcul
+      des droits » ; « Taux de validation »
+    citation: >-
+      « En règle générale, le calcul des droits est effectué par priorité sur la base des
+      salaires qui ont été perçus par l'intéressé. [...] À cette fin, des salaires de
+      référence ARRCO sont définis pour tous les exercices antérieurs à 1999. » ; « Les
+      services passés dans des entreprises disparues sont normalement validés sur la base
+      du taux de 4 %. » ; « L'abattement de 25 % est maintenu pour la validation des
+      services accomplis avant 21 ans. »
+    lu_le: 2026-11-24
+    empreinte: sha256:0e8120f2549187b8c15aeee6d16db50a44a8dd83408d2cc4ef5ecda822f456b3
+  - reference: >-
+      accord national interprofessionnel du 8 décembre 1961, « Textes mis à jour au 1er
+      janvier 2018 », Agirc-Arrco (hors JORF)
+    article: annexe A, article 21, § 2 (p. 37) ; article 31 (p. 49 et 50)
+    citation: >-
+      « Les services passés effectués entre 16 et 65 ans, avant que l'affiliation soit
+      obligatoire, sont validables. Le montant des droits susceptibles d'être reconnus
+      pour ces périodes de services antérieurs au 1er janvier 1976 est calculé sur la base
+      d'un forfait annuel égal à 65 points. » ; « L'institution chargée de la liquidation
+      doit calculer les droits correspondant aux périodes validables au titre du présent
+      Accord, lorsque ces droits n'ont pas été comptabilisés par une institution. »
+    lu_le: 2026-11-24
+    empreinte: sha256:5af24910e87017e7f50ce4db12f5329edf3bb286e1c69749de19a559419d9e03
+  bornes:
+    liquidation.date_effet: [1999-01-01, null]
+  contenu:
+    droit: >-
+      les droits déjà inscrits par l'institution d'adhésion, gardés et convertis en 1999 ;
+      sinon, chaque année d'avant 1958 de 16 à 65 ans vaut 4 % de son salaire divisés par
+      le salaire de référence Arrco de l'année, à 75 % avant 21 ans ; sans salaire connu,
+      65 points Arrco par an (texte de 2018, dont la date du forfait n'est pas lue)
+    beneficiaire: le salarié qui justifie de services passés dans le secteur d'une entreprise adhérente
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : les fiches B60.2 et B60.3 de GERESO et l'accord mis à jour en
+    2018 : aucun calcul chiffré de services passés
+approximations:
+- version: [reglement_de_l_unirs_1958, reglement_de_l_unirs_avril_1982,
+    regime_unique_depuis_1999]
+  ecart: >-
+    Le modèle compte chaque année d'avant 1958 à 4 % de son propre salaire, divisés par le
+    salaire de référence de l'année — la règle du régime unique —, et non à la moyenne de
+    référence de l'UNIRS, ni au taux de l'entreprise avant 1966. Pour une carrière plate au
+    salaire moyen, les deux se rejoignent : 202,3 points par an à la moyenne des années
+    1955 à 1957, de 198,0 à 232,9 au salaire de chaque année de 1949 à 1957. Les années
+    d'avant 21 ans comptent entières, faute de borne d'âge dans un statut, et le plancher
+    de 36 points n'est pas porté.
+  effet: >-
+    mesuré le 24 novembre 2026 pour les années de 1949 à 1957 : homme né en 1920, carrière
+    plate au salaire moyen de 21 à 65 ans, 528,84 € de pension de plus par an en 1985
+    (10 111,94 € au lieu de 9 583,10 €), dont 9 années validées
+- version: [reglement_de_l_unirs_1958, reglement_de_l_unirs_avril_1982,
+    regime_unique_depuis_1999]
+  ecart: >-
+    Les années d'avant 1949 n'ont pas de salaire de référence au dépôt
+    (regimes/valeurs_point.csv commence en 1949), et n'ont donc aucun point : il y faut du
+    code, ou la série que le régime unique dit définie « pour tous les exercices
+    antérieurs à 1999 », à trouver.
+  effet: >-
+    non porté ; à la règle de l'UNIRS (202,3 points par an pour un salaire moyen), 225,25 €
+    par an en 1965 pour l'homme né en 1900 (28 années), 452,07 € en 1985 pour celui né en
+    1920 (8 années)
+- version: [reglement_de_l_unirs_1958]
+  ecart: >-
+    Toutes les années d'avant 1958 valent des points à une pension prise depuis 1958, comme
+    si toutes les entreprises avaient adhéré dès la création. En octobre 1960, 3 500 000
+    salariés relevaient « de l'UNIRS et du régime du bâtiment », de 1 000 000 à 1 500 000
+    de régimes indépendants, et il en restait à couvrir de 1 500 000 à 2 000 000 dans les
+    secteurs du CNPF (CEE 1967, p. 15) : la pension prise de 1958 à 1961 d'un salarié non
+    couvert n'avait pas ces points. Depuis 1962, la validation suit l'adhésion obligatoire.
+  effet: non mesuré
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-11-01
+  a_relire:
+  - >-
+    Le règlement de l'UNIRS dans sa rédaction de 1958 (articles 2, 5, 10, 15, 17 et 35, que
+    citent l'étude de la CEE et l'accord des métaux de la région parisienne du 11 décembre
+    1961, KALIARTI000005834346), et ses rédactions de 1966 à 1982 : la date du passage de
+    la moyenne des trois dernières années à celle de toute l'affiliation, et celle de la
+    validation des années d'avant 21 ans à 75 %.
+  - >-
+    La date d'où le forfait de 65 points de l'article 21, § 2, de l'annexe A s'applique, et
+    la table des « salaires de référence ARRCO [...] définis pour tous les exercices
+    antérieurs à 1999 », dont les années d'avant 1949.
+code:
+  javascript: >-
+    moteur/js/regimes.js : Affiliations.servicesPasses ; moteur/js/droit/acquerir.js :
+    acquerir
+  parametres: >-
+    legislation/affiliations.yaml : affiliations ; regimes/unirs.yaml :
+    taux_calcul_points, taux_cotisation_retraite, assiette ; regimes/valeurs_point.csv :
+    unirs, salaire_reference
+  tests:
+  - tests/test_unirs_non_cadres_avant_1962.py
+  moteur: >-
+    acquerir compte les années d'avant 1958 comme des années validées, à 4 % de leur
+    salaire divisés par le salaire de référence, à une pension prise depuis 1958 ; rien
+    avant 1949, ni borne d'âge.
+effet: >-
+  Les non-cadres du privé partis depuis 1958 avec des années d'avant 1958 : pour une
+  carrière plate au salaire moyen de 21 à 65 ans, 75,28 € de plus par an en 1965 pour
+  l'homme né en 1900, 528,84 € en 1985 pour celui né en 1920, 537,11 € en 1995 pour celui
+  né en 1930, par les années de 1949 à 1957 ; les années d'avant 1949, non portées, en
+  vaudraient 225,25 € et 452,07 € de plus aux deux premiers.

@@ -53,9 +53,10 @@ def test_les_services_passes_se_lisent(simulateur):
 def test_un_service_passe_precede_la_generalisation(simulateur):
     """Un service passé est un régime de sa période, et sa période finit avant
     l'année d'où une pension le sert : sans quoi une année serait à la fois
-    cotisée et validée sans cotisation. Trois périodes d'outre-mer, et les
+    cotisée et validée sans cotisation. Trois périodes d'outre-mer, les
     deux d'avant 1979 des statuts des cultes (fiche
-    ``cultes_fractions_de_pension``)."""
+    ``cultes_fractions_de_pension``), et les quatre d'avant 1958 des statuts
+    du non-cadre (fiche ``services_passes_unirs``)."""
     affiliations = simulateur.affiliations
     vus = 0
     for statut in affiliations.codes:
@@ -67,7 +68,7 @@ def test_un_service_passe_precede_la_generalisation(simulateur):
             assert set(regle["regimes"]) <= set(periode["regimes"]), (statut, periode)
             assert periode["fin"] is not None, (statut, periode)
             assert periode["fin"] < int(regle["pension_depuis"]), (statut, periode)
-    assert vus == 5
+    assert vus == 9
 
 
 def test_le_compte_ne_porte_pas_les_services_passes(simulateur):

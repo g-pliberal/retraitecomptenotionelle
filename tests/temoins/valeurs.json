@@ -12,7 +12,7 @@
   "valeur": "8320b50a8e185a69"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard": {
-  "valeur": "1d7bef12836c6640"
+  "valeur": "8a1a3b010b27dd34"
  },
  "test_cycle_de_vie_portage.py::contributions agent_chemins_fer_secondaires-1930": {
   "valeur": "713dde7075f725b1"
@@ -162,13 +162,13 @@
   "valeur": "2d78dc8a08d2992a"
  },
  "test_pont.py::coût des avantages": {
-  "valeur": "8026938bbc19aa02"
+  "valeur": "761a774f88bd62fd"
  },
  "test_pont.py::dates des départs des facteurs de la dépense": {
   "valeur": "3f02fbdd62b702eb"
  },
  "test_pont.py::décomposition des avantages": {
-  "valeur": "4c36593a35ea4d98"
+  "valeur": "ff7f363a26aabbf1"
  },
  "test_pont.py::grille d'essai du coût": {
   "valeur": "32a0213d3c00f092"
@@ -216,10 +216,10 @@
   "valeur": "a4939c70d7a0e626"
  },
  "test_solde_fusion.py::grille sous l'hypothèse B": {
-  "valeur": "d0976c179b1da215"
+  "valeur": "fc92ee0c65fc4a1c"
  },
  "test_solde_fusion.py::grille sous l'hypothèse C": {
-  "valeur": "df10fcb1cf3ab7da"
+  "valeur": "7c1828b54f87ef00"
  },
  "test_stock_age_legal.py::pensions des cas sous droit_commun": {
   "valeur": "64a1a992a7cd017d"
@@ -228,6 +228,6 @@
   "valeur": "c539ac2c007616f6"
  },
  "test_web.py::carrières tirées au hasard": {
-  "valeur": "5fd55d910a469727"
+  "valeur": "92b98316cf412459"
  }
 }

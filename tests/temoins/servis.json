@@ -4586,7 +4586,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 12313.924367918156,
+    "pension_annuelle": 12329.816282313288,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -4600,6 +4600,12 @@
       "montant": 115.45586066666667,
       "regime": "regime_general",
       "type_calcul": "annuites"
+     },
+     {
+      "detail": "56.90 points × valeur de service 0.279287 €",
+      "montant": 15.891914395131165,
+      "regime": "unirs",
+      "type_calcul": "points"
      }
     ],
     "taux_liquidation": 0.75,
@@ -4768,7 +4774,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 12868.376203479946,
+    "pension_annuelle": 12884.268117875077,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -4782,6 +4788,12 @@
       "montant": 12752.92034281328,
       "regime": "sncf",
       "type_calcul": "annuites"
+     },
+     {
+      "detail": "56.90 points × valeur de service 0.279287 €",
+      "montant": 15.891914395131165,
+      "regime": "unirs",
+      "type_calcul": "points"
      }
     ],
     "taux_liquidation": 0.75,
@@ -4902,13 +4914,14 @@
       "date_effet": "1985-02-01",
       "motif": "depart",
       "regimes": [
-       "regime_general"
+       "regime_general",
+       "unirs"
       ]
      }
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 13492.231441543869,
+    "pension_annuelle": 13508.123355939,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -4922,6 +4935,12 @@
       "montant": 115.45586066666667,
       "regime": "regime_general",
       "type_calcul": "annuites"
+     },
+     {
+      "detail": "56.90 points × valeur de service 0.279287 €",
+      "montant": 15.891914395131165,
+      "regime": "unirs",
+      "type_calcul": "points"
      }
     ],
     "taux_liquidation": 0.5,
@@ -6303,11 +6322,18 @@
       "regimes": [
        "fonction_publique_etat"
       ]
+     },
+     {
+      "date_effet": "1985-02-01",
+      "motif": "depart",
+      "regimes": [
+       "unirs"
+      ]
      }
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 13376.775580877202,
+    "pension_annuelle": 13392.714766547788,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -6315,11 +6341,17 @@
       "montant": 13376.775580877202,
       "regime": "fonction_publique_etat",
       "type_calcul": "annuites"
+     },
+     {
+      "detail": "57.07 points × valeur de service 0.279287 €",
+      "montant": 15.939185670585688,
+      "regime": "unirs",
+      "type_calcul": "points"
      }
     ],
-    "taux_liquidation": 0.75,
-    "trimestres_requis": 150,
-    "trimestres_valides": 152
+    "taux_liquidation": 0.0,
+    "trimestres_requis": 0,
+    "trimestres_valides": 156
    },
    "annee_liquidation": 1985,
    "coefficient_euros_constants": 2.126415625211265,
@@ -10959,7 +10991,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 12198.468507251491,
+    "pension_annuelle": 12214.407692922077,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -10967,6 +10999,12 @@
       "montant": 12198.468507251491,
       "regime": "cnracl",
       "type_calcul": "annuites"
+     },
+     {
+      "detail": "57.07 points × valeur de service 0.279287 €",
+      "montant": 15.939185670585688,
+      "regime": "unirs",
+      "type_calcul": "points"
      }
     ],
     "taux_liquidation": 0.75,
@@ -12695,7 +12733,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 13858.738818243317,
+    "pension_annuelle": 13874.678003913903,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -12703,6 +12741,12 @@
       "montant": 13858.738818243317,
       "regime": "fspoeie",
       "type_calcul": "annuites"
+     },
+     {
+      "detail": "57.07 points × valeur de service 0.279287 €",
+      "montant": 15.939185670585688,
+      "regime": "unirs",
+      "type_calcul": "points"
      }
     ],
     "taux_liquidation": 0.75,
@@ -13869,7 +13913,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 12752.92034281328,
+    "pension_annuelle": 12768.859528483867,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -13877,6 +13921,12 @@
       "montant": 12752.92034281328,
       "regime": "sncf",
       "type_calcul": "annuites"
+     },
+     {
+      "detail": "57.07 points × valeur de service 0.279287 €",
+      "montant": 15.939185670585688,
+      "regime": "unirs",
+      "type_calcul": "points"
      }
     ],
     "taux_liquidation": 0.75,
@@ -16471,13 +16521,14 @@
       "date_effet": "1985-02-01",
       "motif": "depart",
       "regimes": [
-       "regime_general"
+       "regime_general",
+       "unirs"
       ]
      }
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 11528.64622649784,
+    "pension_annuelle": 11542.233813305676,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -16491,6 +16542,12 @@
       "montant": 40.68447495052086,
       "regime": "regime_general",
       "type_calcul": "annuites"
+     },
+     {
+      "detail": "56.90 points × valeur de service 0.279287 € × coefficient d'anticipation 0.8550",
+      "montant": 13.587586807837146,
+      "regime": "unirs",
+      "type_calcul": "points"
      }
     ],
     "taux_liquidation": 0.32499999999999996,
@@ -17318,11 +17375,18 @@
       "regimes": [
        "ieg"
       ]
+     },
+     {
+      "date_effet": "1985-02-01",
+      "motif": "depart",
+      "regimes": [
+       "unirs"
+      ]
      }
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 11487.961751547318,
+    "pension_annuelle": 11501.589755295669,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -17330,11 +17394,17 @@
       "montant": 11487.961751547318,
       "regime": "ieg",
       "type_calcul": "annuites"
+     },
+     {
+      "detail": "57.07 points × valeur de service 0.279287 € × coefficient d'anticipation 0.8550",
+      "montant": 13.628003748350764,
+      "regime": "unirs",
+      "type_calcul": "points"
      }
     ],
-    "taux_liquidation": 0.75,
-    "trimestres_requis": 150,
-    "trimestres_valides": 132
+    "taux_liquidation": 0.0,
+    "trimestres_requis": 0,
+    "trimestres_valides": 136
    },
    "annee_liquidation": 1985,
    "coefficient_euros_constants": 2.126415625211265,
@@ -24176,7 +24246,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 13974.194678909982,
+    "pension_annuelle": 13990.086593305114,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -24190,6 +24260,12 @@
       "montant": 115.45586066666667,
       "regime": "regime_general",
       "type_calcul": "annuites"
+     },
+     {
+      "detail": "56.90 points × valeur de service 0.279287 €",
+      "montant": 15.891914395131165,
+      "regime": "unirs",
+      "type_calcul": "points"
      }
     ],
     "taux_liquidation": 0.75,
@@ -25820,7 +25896,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 13858.738818243317,
+    "pension_annuelle": 13874.678003913903,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -25828,6 +25904,12 @@
       "montant": 13858.738818243317,
       "regime": "fonction_publique_etat",
       "type_calcul": "annuites"
+     },
+     {
+      "detail": "57.07 points × valeur de service 0.279287 €",
+      "montant": 15.939185670585688,
+      "regime": "unirs",
+      "type_calcul": "points"
      }
     ],
     "taux_liquidation": 0.75,
@@ -26018,7 +26100,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 13974.194678909982,
+    "pension_annuelle": 13990.086593305114,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -26032,6 +26114,12 @@
       "montant": 115.45586066666667,
       "regime": "regime_general",
       "type_calcul": "annuites"
+     },
+     {
+      "detail": "56.90 points × valeur de service 0.279287 €",
+      "montant": 15.891914395131165,
+      "regime": "unirs",
+      "type_calcul": "points"
      }
     ],
     "taux_liquidation": 0.75,

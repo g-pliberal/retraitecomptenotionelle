@@ -72,8 +72,8 @@ def test_au_plafond_du_bareme_le_revenu_est_le_plafond(moteur):
      "un an de services rétablit à l'Ircantec, qui n'est pas le régime du statut"),
     ("fonctionnaire_etat", 2015, "additionnel", 30,
      "le RAFP compte les primes, non la rémunération"),
-    ("salarie_prive_non_cadre", 1950, "complementaire", 10,
-     "l'Arrco n'existe pas encore"),
+    ("exploitant_agricole", 1990, "complementaire", 10,
+     "la complémentaire des exploitants ne naît qu'en 2003"),
 ])
 def test_des_points_qui_ne_disent_aucun_revenu(moteur, statut, annee, etage, points,
                                                raison):
