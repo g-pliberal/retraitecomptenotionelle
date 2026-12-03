@@ -1,0 +1,17 @@
+date: "2026-12-03"
+session: "action 191 : les services passés de l'UNIRS d'avant 21 ans, lus à la date d'effet"
+consulte: >-
+  La fiche services_passes_unirs et ses sources : l'étude de la CEE de 1967,
+  p. 50 et 51 ; le règlement d'avril 1982 (GERESO, B60.1) ; les fiches B60.2
+  et B60.3 et l'accord du 8 décembre 1961 mis à jour en 2018. veille_droit.py
+  lancé : rien de neuf sur l'UNIRS. Aucun texte du JORF ni de LEGI.
+trouve: >-
+  « affecté du coefficient de 0,75 » (avril 1982) ; « L'abattement de 25 % est
+  maintenu » (régime unique de 1999). Au règlement de 1958, rien avant 21 ans,
+  inféré de la p. 50 (supposé, la p. 51 ne le dit pas). Posé : `parametres`
+  age et coefficient_avant_l_age dans les trois versions, lus par le moteur.
+  Détail : docs/feuille_de_route/191/2026-12-03-unirs-services-passes-avant-21-ans.md.
+reste: >-
+  La borne basse de 16 ans du régime unique ; les années 1958 à 1961 d'avant
+  21 ans, non affiliées, que les textes de 1982 et 1999 valideraient peut-être
+  à 75 % ; la date du 1er avril 1982, supposée.

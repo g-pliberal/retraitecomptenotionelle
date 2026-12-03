@@ -116,9 +116,9 @@ affiliations:
       services_passes_unirs) : leurs points, au barème de la ligne de 1949 de
       regimes/unirs.yaml, ne servent qu'une pension prise depuis 1958, et le
       compte notionnel n'en porte rien. Avant 1949, faute de salaire de
-      référence, rien encore. L'année d'avant 21 ans, que l'UNIRS validait à
-      75 % dans son règlement d'avril 1982, compte entière : le statut ne
-      connaît pas l'âge.
+      référence, rien encore. L'année d'avant 21 ans suit la version de la
+      fiche à la date d'effet : rien au règlement de 1958, 75 % depuis sa
+      rédaction d'avril 1982.
 
   salarie_prive_cadre:
     libelle: Salarié du secteur privé, cadre

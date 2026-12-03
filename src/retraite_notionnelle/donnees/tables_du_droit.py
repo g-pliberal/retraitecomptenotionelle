@@ -803,7 +803,9 @@ class FichesDatees:
     régimes où le revenu de l'année dit ses trimestres, que
     ``plafondDeLAnneeDEmploi`` du portage lit à l'année de la ligne, et les
     valeurs de service des ASV par tranche d'années d'acquisition, que
-    ``serviceParTranche`` du portage lit à la date d'effet de la pension.
+    ``serviceParTranche`` du portage lit à la date d'effet de la pension, et
+    la borne d'âge des services passés de l'UNIRS, que
+    ``partDesServicesPasses`` du portage lit à la date d'effet de la pension.
     """
 
     NOMS = ("salaire_annuel_moyen", "sam_indemnites_de_maternite", "sam_annees_d_avant_1947",
@@ -851,7 +853,8 @@ class FichesDatees:
             "cavp_valeur_par_generation",
             "asv_auxiliaires_medicaux_valeur_de_service",
             "asv_chirurgiens_dentistes_valeur_de_service",
-            "asv_directeurs_laboratoire_valeur_de_service")
+            "asv_directeurs_laboratoire_valeur_de_service",
+            "services_passes_unirs")
 
     def __init__(self, racine: Path) -> None:
         self._fiches: dict[str, dict] = {}

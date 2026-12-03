@@ -23,10 +23,11 @@ dates_qui_decident:
 - revenu.annee
 - liquidation.date_effet
 # Les versions forment un partage de la date d'effet de la pension (§ 4.1). Le
-# moteur ne les lit pas : il compte chaque année d'avant 1958 que
-# legislation/affiliations.yaml déclare en `services_passes` au barème de la ligne
-# de cotisation de 1949 à 1958 de regimes/unirs.yaml, 4 % du salaire divisés par le
-# salaire de référence de l'année, la règle de la dernière version, à toute date.
+# moteur en lit, à cette date, la borne d'âge (`parametres`, partDesServicesPasses,
+# moteur/js/droit/acquerir.js) ; pour le reste, il compte chaque année d'avant 1958
+# que legislation/affiliations.yaml déclare en `services_passes` au barème de la
+# ligne de cotisation de 1949 à 1958 de regimes/unirs.yaml, 4 % du salaire divisés
+# par le salaire de référence de l'année, la règle de la dernière version.
 versions:
 - id: avant_l_unirs
   statut: lue
@@ -55,7 +56,11 @@ versions:
     le règlement de l'UNIRS de 1958 n'est pas lu : l'étude de la CEE le décrit d'après ses
     bulletins de juillet 1963 à janvier 1966 et le Juris-classeur, et la fiche suppose que
     cette description vaut depuis le 1er janvier 1958. Sa fin est supposée au 1er avril
-    1982, date de la rédaction qui suit, dont l'entrée en vigueur n'est pas lue
+    1982, date de la rédaction qui suit, dont l'entrée en vigueur n'est pas lue. Rien
+    n'est validé avant le 21e anniversaire : la page 51 ne le dit pas des services
+    d'avant 1958, la fiche l'infère de la p. 50 (adhésion « au plus tôt à partir du 21e
+    anniversaire »), des six mois « entre leur 21e et leur 65e anniversaire » des
+    anciens salariés, et du « sont reconstituées mais » de 1982, qui innove
   fiabilite: moyenne
   textes:
   - reference: >-
@@ -97,6 +102,9 @@ versions:
     beneficiaire: >-
       le participant d'une entreprise adhérente, et l'ancien salarié d'une entreprise
       adhérente ou disparue qui y a travaillé six mois de suite entre 21 et 65 ans
+    parametres:
+      age: 21
+      coefficient_avant_l_age: 0.0
   exemples: aucun trouvé
   exemples_cherches: >-
     le 24 novembre 2026 : l'étude de la CEE de 1967 (p. 48 à 52), le document n° 13 du
@@ -138,6 +146,9 @@ versions:
       complète — multipliée par le taux de l'entreprise, 4 % au moins depuis 1966 ;
       avant 21 ans, à 75 %
     beneficiaire: le participant d'une entreprise adhérente, pour ses services antérieurs
+    parametres:
+      age: 21
+      coefficient_avant_l_age: 0.75
   exemples: aucun trouvé
   exemples_cherches: >-
     le 24 novembre 2026 : la fiche B60 de GERESO, dont « Quelques exemples de validation »
@@ -182,6 +193,9 @@ versions:
       le salaire de référence Arrco de l'année, à 75 % avant 21 ans ; sans salaire connu,
       65 points Arrco par an (texte de 2018, dont la date du forfait n'est pas lue)
     beneficiaire: le salarié qui justifie de services passés dans le secteur d'une entreprise adhérente
+    parametres:
+      age: 21
+      coefficient_avant_l_age: 0.75
   exemples: aucun trouvé
   exemples_cherches: >-
     le 24 novembre 2026 : les fiches B60.2 et B60.3 de GERESO et l'accord mis à jour en
@@ -195,8 +209,10 @@ approximations:
     référence de l'UNIRS, ni au taux de l'entreprise avant 1966. Pour une carrière plate au
     salaire moyen, les deux se rejoignent : 202,3 points par an à la moyenne des années
     1955 à 1957, de 198,0 à 232,9 au salaire de chaque année de 1949 à 1957. Les années
-    d'avant 21 ans comptent entières, faute de borne d'âge dans un statut, et le plancher
-    de 36 points n'est pas porté.
+    d'avant 21 ans suivent la version de la date d'effet (rien au règlement de 1958, 75 %
+    depuis avril 1982) ; le plancher de 36 points n'est pas porté, ni la borne basse de
+    16 ans du régime unique (« entre 16 et 65 ans ») : une année d'avant 16 ans compte
+    à 75 %.
   effet: >-
     mesuré le 24 novembre 2026 pour les années de 1949 à 1957 : homme né en 1920, carrière
     plate au salaire moyen de 21 à 65 ans, 528,84 € de pension de plus par an en 1985
@@ -238,8 +254,9 @@ sources:
 code:
   javascript: >-
     moteur/js/regimes.js : Affiliations.servicesPasses ; moteur/js/droit/acquerir.js :
-    acquerir
+    acquerir, partDesServicesPasses
   parametres: >-
+    contenu.parametres de chaque version : age, coefficient_avant_l_age ;
     legislation/affiliations.yaml : affiliations ; regimes/unirs.yaml :
     taux_calcul_points, taux_cotisation_retraite, assiette ; regimes/valeurs_point.csv :
     unirs, salaire_reference
@@ -248,7 +265,8 @@ code:
   moteur: >-
     acquerir compte les années d'avant 1958 comme des années validées, à 4 % de leur
     salaire divisés par le salaire de référence, à une pension prise depuis 1958 ; rien
-    avant 1949, ni borne d'âge.
+    avant 1949. Avant 21 ans, la version de la date d'effet (partDesServicesPasses) :
+    rien jusqu'au 1er avril 1982, 75 % depuis.
 effet: >-
   Les non-cadres du privé partis depuis 1958 avec des années d'avant 1958 : pour une
   carrière plate au salaire moyen de 21 à 65 ans, 75,28 € de plus par an en 1965 pour

@@ -16,7 +16,7 @@ import {
 } from "../carriere.js";
 import { nomFiabilite, Fiabilite } from "../serie.js";
 import { primesSoumises } from "../primes.js";
-import { periodeDeLiquidation } from "./commun.js";
+import { dateDEffet, periodeDeLiquidation } from "./commun.js";
 import * as compter from "./compter.js";
 import * as liquider from "./liquider.js";
 import * as ouvrir from "./ouvrir.js";
@@ -313,6 +313,48 @@ export function partAffiliee(periode, carriere, ligne) {
   const moisAffilies = 13 - anniversaire.mois;
   const moisDeLaLigne = 12 * (ligne.fraction_annee > 0 ? ligne.fraction_annee : 1.0);
   return Math.min(1.0, moisAffilies / moisDeLaLigne);
+}
+
+/**
+ * Les fiches qui disent ce que valent, à la date d'effet de la pension, les
+ * services passés d'un régime accomplis avant son âge d'affiliation.
+ */
+export const FICHES_DES_SERVICES_PASSES = { unirs: "services_passes_unirs" };
+
+/**
+ * LES SERVICES PASSÉS AVANT UN ÂGE : la part des points d'une année de
+ * services accomplis avant la création du régime, validés sans cotisation,
+ * que la version de sa fiche à la date d'effet de la pension donne aux mois
+ * d'avant l'âge (`age`, `coefficient_avant_l_age`). À l'UNIRS : rien avant
+ * 21 ans au règlement de 1958 (supposé : CEE 1967, p. 50), 75 % depuis la rédaction
+ * d'avril 1982 (« affecté du coefficient de 0,75 »), et au régime unique de
+ * 1999 (fiche `services_passes_unirs`). Les mois de l'année des 21 ans se
+ * comptent comme dans `partAffiliee`. 1 sans fiche, sans version, ou pour
+ * une année où le régime existait (le Calédonien de 1958 à 1961).
+ */
+export function partDesServicesPasses(moteur, regime, carriere, ligne) {
+  const nom = FICHES_DES_SERVICES_PASSES[regime.code] ?? null;
+  const date = dateDEffet(carriere);
+  if (nom === null || date === null || ligne.annee >= regime.creation) {
+    return 1.0;
+  }
+  const version = moteur.fichesDatees.versionAuxDates(nom, {
+    "liquidation.date_effet": date, "revenu.annee": `${ligne.annee}-01-01`,
+  });
+  if (version === null || version.parametres.age === undefined) {
+    return 1.0;
+  }
+  const { age, coefficient_avant_l_age: coefficient } = version.parametres;
+  const anniversaire = carriere.moisDeLAnniversaire(Number(age));
+  if (ligne.annee < anniversaire.annee) {
+    return coefficient;
+  }
+  if (ligne.annee > anniversaire.annee) {
+    return 1.0;
+  }
+  const moisDeLaLigne = 12 * (ligne.fraction_annee > 0 ? ligne.fraction_annee : 1.0);
+  const apres = Math.min(1.0, (13 - anniversaire.mois) / moisDeLaLigne);
+  return apres + coefficient * (1.0 - apres);
 }
 
 /**
@@ -845,7 +887,10 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
           continue;
         }
         // L'AFFILIATION À PARTIR D'UN ÂGE. Voir `partAffiliee`.
-        const affiliee = services.has(code) ? 1.0 : partAffiliee(periode, carriere, ligne);
+        // LES SERVICES PASSÉS AVANT UN ÂGE. Voir `partDesServicesPasses`.
+        const affiliee = services.has(code)
+          ? partDesServicesPasses(moteur, regime, carriere, ligne)
+          : partAffiliee(periode, carriere, ligne);
         if (affiliee <= 0) {
           continue;
         }

@@ -158,3 +158,55 @@ def test_les_services_passes_caledoniens_n_ont_pas_la_borne_de_21_ans(simulateur
     points = _points(simulateur, carriere)
     assert points.get(("unirs", 1958), 0.0) > 0.0
     assert points[("unirs", 1960)] == pytest.approx(points[("unirs", 1961)], rel=0.1)
+
+
+def test_les_services_passes_d_avant_21_ans_valent_75_pour_cent(simulateur):
+    """« Les années de services validables antérieures au 21e anniversaire du
+    participant sont reconstituées mais le nombre de points correspondant est
+    affecté du coefficient de 0,75 » (règlement de l'UNIRS, avril 1982) ;
+    « L'abattement de 25 % est maintenu » au régime unique de 1999. Né en
+    juillet 1929, salarié dès 16 ans, parti à 65 ans en 1994 : 1949 à 75 %,
+    1950 à 75 % ses six premiers mois et entier les six autres, 1951 entier."""
+    reference = _salaires_de_reference()
+    carriere = simulateur.carriere_simple(
+        annee_naissance=1929, sexe="H", affiliation=STATUT, mois_naissance=7,
+        age_debut=16, age_liquidation=65, niveau_salaire=1.0, profil_carriere="plat")
+    revenu = {l.annee: l.revenu for l in carriere.lignes}
+    points = _points(simulateur, carriere)
+    plein = {a: 0.04 * revenu[a] / reference[a] for a in (1949, 1950, 1951)}
+    assert points[("unirs", 1949)] == pytest.approx(0.75 * plein[1949], rel=1e-6)
+    assert points[("unirs", 1950)] == pytest.approx(
+        (6 / 12 * 0.75 + 6 / 12) * plein[1950], rel=1e-6)
+    assert points[("unirs", 1951)] == pytest.approx(plein[1951], rel=1e-6)
+
+
+def test_la_regle_d_avant_21_ans_se_lit_a_la_date_d_effet():
+    """Le règlement de 1958, supposé ne valider les services passés que depuis
+    le 21e anniversaire (CEE 1967, p. 50) ; celui d'avril 1982 et le régime
+    unique de 1999 les reconstituent avant, à 75 %."""
+    from retraite_notionnelle.donnees.tables_du_droit import FichesDatees
+    from retraite_notionnelle.config import RACINE_DONNEES
+
+    fiches = FichesDatees(RACINE_DONNEES)
+    for date, coefficient in (("1970-01-01", 0.0), ("1982-03-01", 0.0),
+                              ("1982-04-01", 0.75), ("2000-01-01", 0.75)):
+        version = fiches.version_aux_dates("services_passes_unirs", {
+            "liquidation.date_effet": date, "revenu.annee": "1950-01-01"})
+        assert version["parametres"] == {
+            "age": 21, "coefficient_avant_l_age": coefficient}, date
+
+
+def test_une_pension_d_avant_avril_1982_ne_valide_rien_avant_21_ans(simulateur):
+    """Le moteur lit la version à la date d'effet : né en juillet 1929,
+    salarié dès 16 ans, parti en 1981 à 52 ans, sous le règlement de 1958 :
+    1949 ne vaut rien, 1950 ses six derniers mois, 1951 entier."""
+    reference = _salaires_de_reference()
+    carriere = simulateur.carriere_simple(
+        annee_naissance=1929, sexe="H", affiliation=STATUT, mois_naissance=7,
+        age_debut=16, age_liquidation=52, niveau_salaire=1.0, profil_carriere="plat")
+    revenu = {l.annee: l.revenu for l in carriere.lignes}
+    points = _points(simulateur, carriere)
+    plein = {a: 0.04 * revenu[a] / reference[a] for a in (1950, 1951)}
+    assert points.get(("unirs", 1949), 0.0) == 0.0
+    assert points[("unirs", 1950)] == pytest.approx(6 / 12 * plein[1950], rel=1e-6)
+    assert points[("unirs", 1951)] == pytest.approx(plein[1951], rel=1e-6)
