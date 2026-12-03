@@ -30,8 +30,9 @@ cd "$racine" || exit 1
 # qu'à l'écran d'une session, dans un conteneur qui disparaît, et GitHub ne
 # voit que ce qui part : rien ne permettait de compter, sur une semaine,
 # combien d'envois le rebasage refuse encore. Un fichier par jour et par
-# conteneur, sous `POUSSER_RELEVE` (par défaut le dossier commun des fichiers
-# du projet), que deux chantiers n'écrivent jamais ensemble. Le dossier se crée
+# session (par hôte hors d'une session), sous `POUSSER_RELEVE` (par défaut le
+# dossier commun des fichiers du projet), que deux chantiers n'écrivent jamais
+# ensemble. Le dossier se crée
 # si son parent existe ; sinon — un poste, hors d'un projet — le relevé se tait.
 # Rien de l'envoi n'en dépend. Le script se relance lui-même, sa sortie
 # d'erreur recopiée à l'écran et retenue pour la raison du refus.
@@ -62,7 +63,8 @@ if [ -z "${POUSSER_DANS_LE_RELEVE:-}" ] && [ "${1:-}" != --retenir ]; then
         if [ "$issue" = refusé ] && [ -n "$erreurs" ]; then
             raison=$(grep '^pousser:' "$erreurs" | tail -n 1 | tr '\t' ' ' | cut -c1-400)
         fi
-        hote=$(hostname 2>/dev/null || uname -n)
+        # Les conteneurs portent tous le même nom d'hôte : la session les distingue.
+        hote="${CLAUDE_CODE_SESSION_ID:-$(hostname 2>/dev/null || uname -n)}"
         mkdir -p "$releve" 2>/dev/null \
             && printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
                 "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$hote" \

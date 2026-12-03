@@ -1163,3 +1163,20 @@ def test_sans_dossier_du_releve_l_envoi_part_quand_meme(atelier, tmp_path):
     assert acheve.returncode == 0, acheve.stderr
     assert tete_distante(distant, "main") == tete
     assert not (tmp_path / "absent").exists()
+
+
+def test_chaque_session_a_son_fichier_au_releve(atelier, tmp_path):
+    """Les conteneurs des sessions portent tous le même nom d'hôte : le
+    fichier se nomme par la session, que deux chantiers n'écrivent jamais
+    ensemble."""
+    _, session = atelier
+    releve = tmp_path / "releve"
+    commiter(session, "travail.txt")
+    acheve = subprocess.run(
+        ["env", f"POUSSER_RELEVE={releve}", "CLAUDE_CODE_SESSION_ID=session_01ABCDEF",
+         "bash", str(SCRIPT)], cwd=session, capture_output=True, text=True,
+        encoding="utf-8")
+    assert acheve.returncode == 0, acheve.stderr
+    (fichier,) = releve.glob("*.tsv")
+    assert fichier.name.endswith("-session_01ABCDEF.tsv")
+    assert fichier.read_text(encoding="utf-8").split("\t")[1] == "session_01ABCDEF"
