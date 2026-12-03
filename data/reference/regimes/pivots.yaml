@@ -124,6 +124,11 @@ pivots:
     - {texte: "Décret n°98-183", num: "5", parametres: [duree_requise_trimestres, taux_plein]}
     - {texte: "Décret n°98-183", num: "7", parametres: [age_ouverture]}
     - {texte: "Décret n°91-613", num: "16-1", parametres: [taux_cotisation_retraite]}
+  compagnie_generale_eaux:
+    # Le décret n° 91-408 fixe la rente et son entrée en jouissance ; la
+    # retenue est celle des arrêtés de 1984 à 1988, hors de l'index.
+    - {texte: "Décret n°91-408", num: "10", parametres: [duree_requise_trimestres, taux_plein]}
+    - {texte: "Décret n°91-408", num: "12", parametres: [age_ouverture]}
   canssm_personnel:
     # Le statut (titre II, article 40, annexé à l'arrêté du 13 novembre 2009)
     # renvoie au code des pensions, qui date la liquidation ; la retenue est

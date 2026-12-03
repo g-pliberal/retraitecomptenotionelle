@@ -1,0 +1,180 @@
+"""La Compagnie générale des eaux au texte : la rente du régime général.
+
+Fiche préparée le 24 novembre 2026 hors du dépôt (dossier du projet
+`architecture/compagnie-generale-des-eaux/`), complétée le 29, intégrée le
+3 décembre. Chaque valeur attendue vient du texte ou du calcul posé à la main
+de la fiche (`outils/rente_cge.py`, qui ne lit rien du moteur), jamais de ce
+que rend le code :
+
+- 64 650 F par an pour cent cinquante trimestres validés depuis le
+  1er juillet 1930, « à autant de cent-cinquantièmes » au-dessous (décret
+  n° 91-408, art. 10), soit « 129 300 F x 50 x n / 100 X 150 » (circulaire
+  Cnav n° 49/91, § 21), quel que soit le salaire ; 64 650 F / 6,55957 =
+  9 855,83 €.
+- Revalorisée « dans les mêmes conditions que celles fixées pour les
+  pensions de vieillesse du régime général » (art. 10, huitième alinéa),
+  par leurs coefficients « parus postérieurement au 1er janvier 1991 »
+  (83/91, § 125), non par les prix.
+- Différée « quelle que soit la durée de leurs services » (83/91, § 121),
+  elle entre en jouissance avec la pension du régime général (art. 12), à
+  côté d'elle ; les trimestres de la compagnie comptent pour le taux plein
+  (49/91, § 12).
+- Le régime prend fin au 1er janvier 1991 (loi n° 91-73, art. 17) ; la
+  retenue de l'agent est de 7 % en 1984, 8,9 % en 1989 (arrêtés des
+  25 janvier 1984 et 29 décembre 1988, lus au fac-similé du JO).
+"""
+
+from __future__ import annotations
+
+import csv
+import datetime
+from types import SimpleNamespace
+
+import pytest
+
+from retraite_notionnelle.config import RACINE_DONNEES
+from retraite_notionnelle.types_du_pont.carriere import LigneRelevee
+
+from facade import Carriere, Simulateur
+
+STATUT = "agent_compagnie_generale_eaux"
+REGIME = "compagnie_generale_eaux"
+PRIVE = "salarie_prive_non_cadre"
+
+
+@pytest.fixture(scope="module")
+def s() -> Simulateur:
+    return Simulateur()
+
+
+@pytest.fixture(scope="module")
+def plafonds() -> dict[int, float]:
+    with open(RACINE_DONNEES / "reference" / "macro" / "plafond_securite_sociale.csv", encoding="utf-8") as f:
+        lignes = [l for l in csv.reader(x for x in f if x.strip() and not x.startswith("#"))]
+    return {int(l[0]): float(l[1]) for l in lignes if l[0][:1].isdigit()}
+
+
+def _pensions(s, naissance, lignes, age=60.0) -> dict:
+    releve = [LigneRelevee(annee, statut, revenu, 4) for annee, statut, revenu in lignes]
+    carriere = Carriere.depuis_releve(
+        annee_naissance=naissance, sexe="H", releve=releve, age_liquidation=age,
+        macro=s.macro, mois_naissance=3, jour_naissance=15)
+    return {p.regime: p for p in s.scenario_actuel.calculer(carriere).pensions_par_regime
+            if p.montant}
+
+
+def _annees(statut, debut, fin, plafonds, part=0.8):
+    return [(a, statut, part * plafonds[a]) for a in range(debut, fin + 1)]
+
+
+# -- le statut -------------------------------------------------------------------
+
+def test_les_annees_de_la_compagnie_vont_au_seul_regime_special(s):
+    assert set(s.affiliations.regimes(STATUT, 1980, 1950)) == {REGIME}
+
+
+def test_depuis_1991_le_regime_general_et_l_arrco(s):
+    """Loi n° 91-73, art. 17, I : le régime prend fin au 1er janvier 1991."""
+    for annee in (1991, 2000, 2020):
+        assert set(s.affiliations.regimes(STATUT, annee, 1950)) == set(
+            s.affiliations.regimes(PRIVE, annee, 1950))
+
+
+# -- la rente --------------------------------------------------------------------
+
+def test_l_agent_en_poste_en_1990_rente_et_pension_de_droit_commun(s, plafonds):
+    """Né en mars 1935, à la compagnie de 1955 à 1990 (144 trimestres), au
+    régime général de 1991 à 1994 (16), parti à 60 ans en avril 1995 :
+    62 064 F au 1er janvier 1991, 9 461,59 €, × 1,083727 = 10 253,78 € ; la
+    pension du régime général sur ses seuls 16 trimestres, au taux plein."""
+    lignes = _annees(STATUT, 1955, 1990, plafonds) + _annees(PRIVE, 1991, 1994, plafonds)
+    pensions = _pensions(s, 1935, lignes)
+    assert pensions[REGIME].montant == pytest.approx(10253.78, abs=0.01)
+    assert "144/150" in pensions[REGIME].detail
+    assert "taux 50.000% × 16/" in pensions["regime_general"].detail
+
+
+def test_cent_cinquante_trimestres_au_plus(s, plafonds):
+    """À la compagnie de 1950 à 1990 (164 trimestres) : 64 650 F, la rente
+    entière, 10 681,03 € en avril 1995 (décret, art. 10, sixième alinéa)."""
+    pensions = _pensions(s, 1935, _annees(STATUT, 1950, 1990, plafonds))
+    assert pensions[REGIME].montant == pytest.approx(10681.03, abs=0.01)
+
+
+def test_la_rente_ne_depend_pas_du_salaire(s, plafonds):
+    """Forfaitaire : à 50 % comme à 100 % du plafond, la même rente."""
+    basse = _pensions(s, 1935, _annees(STATUT, 1955, 1990, plafonds, 0.5))[REGIME]
+    haute = _pensions(s, 1935, _annees(STATUT, 1955, 1990, plafonds, 1.0))[REGIME]
+    assert basse.montant == pytest.approx(haute.montant)
+    assert basse.montant == pytest.approx(10253.78, abs=0.01)
+
+
+def test_le_partant_de_1970_a_sa_rente_differee_et_le_taux_plein(s, plafonds):
+    """Né en mars 1940, à la compagnie de 1960 à 1969 (40 trimestres), puis
+    salarié du privé de 1970 à 1999 (120), pension en avril 2000 : 17 240 F
+    au 1er janvier 1991, × 1,156017 = 3 038,27 € (83/91, § 121, « quelle que
+    soit la durée de leurs services ») ; 160 trimestres tous régimes, le taux
+    plein, que les trimestres de la compagnie lui ouvrent (49/91, § 12)."""
+    lignes = _annees(STATUT, 1960, 1969, plafonds) + _annees(PRIVE, 1970, 1999, plafonds)
+    pensions = _pensions(s, 1940, lignes)
+    assert pensions[REGIME].montant == pytest.approx(3038.27, abs=0.01)
+    assert "taux 50.000% × 120/" in pensions["regime_general"].detail
+
+
+# -- la cotisation ---------------------------------------------------------------
+
+@pytest.mark.parametrize("annee, retenue", [(1985, 0.07), (1989, 0.089)])
+def test_la_retenue_de_l_agent(s, annee, retenue):
+    """« 7 p. 100 » sur les traitements dus depuis le 1er janvier 1984
+    (arrêté du 25 janvier 1984) ; 8,9 % depuis le 1er janvier 1989 (arrêté du
+    29 décembre 1988) ; l'allocation de la compagnie n'est pas publiée."""
+    carriere = Carriere.depuis_releve(
+        annee_naissance=1935, sexe="H",
+        releve=[LigneRelevee(a, STATUT, 20000.0, 4) for a in range(1955, 1991)],
+        age_liquidation=60, macro=s.macro, mois_naissance=3, jour_naissance=15)
+    detail = s.constructeur.cotisation_annuelle(carriere, annee)
+    assert dict(detail.par_regime)[REGIME] == pytest.approx(
+        detail.assiette_retenue * retenue, rel=1e-5)
+
+
+# -- la rente servie -------------------------------------------------------------
+
+@pytest.mark.parametrize("regime", [REGIME, "cci_roubaix"])
+@pytest.mark.parametrize("depart, fin, attendu", [
+    # Effet au 1er janvier 1991 : la rente « liquidée au 1er janvier 1991 »
+    # (art. 12) ne prend que le 1,008 du 1er juillet (loi n° 91-738).
+    (datetime.date(1991, 1, 1), datetime.date(1991, 12, 31), 1.008),
+    # Effet au 1er juillet 1995 : le 1,005 de ce jour est déjà au forfait,
+    # porté « jusqu'à la date d'entrée en jouissance » (83/91, § 125).
+    (datetime.date(1995, 7, 1), datetime.date(1995, 12, 31), 1.0),
+])
+def test_le_coefficient_du_jour_d_effet_n_est_pas_servi_deux_fois(
+        s, regime, depart, fin, attendu):
+    """Le forfait est porté à la liquidation par les coefficients des pensions
+    jusqu'au mois d'effet compris (`forfaitALaLiquidation`) ; servi, il suit
+    ceux d'après, comme une pension du régime général, sans recompter celui
+    du jour d'effet."""
+    from facade import PensionServie
+    pension = SimpleNamespace(regime=regime, type_calcul="forfaitaire")
+    coefficient, regle, _ = PensionServie(s).coefficient(
+        pension, depart.year, depart, fin, None)
+    assert coefficient == pytest.approx(attendu, rel=1e-12)
+    assert regle == "regime_general"
+
+
+def test_la_majoration_de_dix_pour_cent_pour_trois_enfants(s, plafonds):
+    """La rente « est assortie, le cas échéant, des majorations visées aux
+    articles L. 351-10 (premier alinéa), L. 351-12 » (décret n° 91-408,
+    art. 10, septième alinéa) : « la majoration de 10% pour enfants peut être
+    attribuée dans les conditions du régime général » (83/91, § 1121 D).
+    Le cas du premier test, père de trois enfants : 10 % de 10 253,78 €,
+    1 025,38 €, servis à côté de la rente."""
+    lignes = _annees(STATUT, 1955, 1990, plafonds) + _annees(PRIVE, 1991, 1994, plafonds)
+    releve = [LigneRelevee(annee, statut, revenu, 4) for annee, statut, revenu in lignes]
+    carriere = Carriere.depuis_releve(
+        annee_naissance=1935, sexe="H", releve=releve, age_liquidation=60.0,
+        macro=s.macro, mois_naissance=3, jour_naissance=15, nombre_enfants=3,
+        naissances_enfants=["1960-01", "1962-01", "1964-01"])
+    resultat = s.scenario_actuel.calculer(carriere)
+    majoration = next(a for a in resultat.avantages_appliques if a.code == "majoration_enfants")
+    assert dict(majoration.par_regime)[REGIME] == pytest.approx(1025.38, abs=0.01)

@@ -24,7 +24,7 @@ inventaire:
   nom: Arrco, tranche 2 des non-cadres
   population: Non-cadres, entre un et trois plafonds
   couverture: modelise
-  statuts: [salarie_prive_non_cadre, agent_cci_roubaix, salarie_agricole, mineur, agent_seita,
+  statuts: [salarie_prive_non_cadre, agent_cci_roubaix, agent_compagnie_generale_eaux, salarie_agricole, mineur, agent_seita,
             agent_chemins_fer_secondaires,
             maitre_enseignement_prive,
             salarie_saint_pierre_et_miquelon, salarie_nouvelle_caledonie,

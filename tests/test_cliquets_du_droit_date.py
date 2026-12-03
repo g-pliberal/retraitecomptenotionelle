@@ -45,7 +45,12 @@ LISTE = outils.RACINE / "tests" / "cliquets_du_droit_date" / "constantes.yaml"
 #: âges et les durées de l'Arrco puis de l'Agirc-Arrco, par génération depuis
 #: 1983, avec les valeurs que le chargeur exige
 #: (`docs/feuille_de_route/191/2026-12-03-carcom-integree.md`).
-VALEURS_DE_REPLI = 400
+#: Relevé à 402 le 3 décembre 2026 : la rente de la Compagnie générale des
+#: eaux entre en jouissance dans les conditions du régime général (décret
+#: n° 91-408, art. 12), à son âge légal par génération depuis 2011, comme
+#: celle de la CCI de Roubaix
+#: (`docs/feuille_de_route/191/2026-12-03-compagnie-generale-eaux-integree.md`).
+VALEURS_DE_REPLI = 402
 #: Les renvois, en séries, qui ne citent pas le texte qui les fait. Relevé de
 #: 230 à 232 le 2 décembre 2026 : la fiche de la CANSSM cite les trois textes
 #: que l'État cite, et laisse sans texte, comme lui, l'âge et la durée par
@@ -53,7 +58,9 @@ VALEURS_DE_REPLI = 400
 #: de la rente de la CCI de Roubaix, sans texte comme celui de l'État.
 #: Relevé à 237 le 3 décembre 2026 : les renvois par génération de la CARCOM,
 #: sans texte comme ceux de l'Arrco et de l'Agirc-Arrco qu'elle reprend.
-RENVOIS_SANS_TEXTE = 237
+#: Relevé à 238 le 3 décembre 2026 : l'âge légal par génération de la rente de
+#: la Compagnie générale des eaux, sans texte comme celui de la CCI.
+RENVOIS_SANS_TEXTE = 238
 #: Les copies d'avant réforme encore dans le dépôt.
 COPIES_D_AVANT_REFORME = ()
 #: Les versions que le moteur lit, sans leurs deux preuves ni ce qui manque.

@@ -1,0 +1,41 @@
+date: "2026-11-24"
+session: "fiches des régimes au format de la note 0009 : la Compagnie générale des eaux, préparée hors de main"
+consulte: >-
+  L'index LEGI et JORF du dépôt (dump de la DILA du 13 juillet 2025, incréments
+  jusqu'au 23 novembre 2026) : décret n° 46-1378, article 61 (LEGIARTI000006761348) ;
+  code de la sécurité sociale, R. 711-1 dans ses rédactions de 1985, 1991 et 2023
+  (LEGIARTI000006752039, LEGIARTI000006752040, LEGIARTI000048031379), D. 172-6,
+  D. 173-1 à D. 173-4 et la rédaction de 2004 de D. 173-4 (LEGIARTI000006735518 à
+  LEGIARTI000006735522), L. 351-1, L. 351-10 et R. 351-25 de 1985 à 1991 ; décret
+  n° 50-132, articles 1er à 4 ; décret n° 84-104, article 2 (LEGIARTI000006766410) ;
+  loi n° 91-73, article 17 (LEGIARTI000006696468) ; décret n° 91-408, ses vingt-quatre
+  articles (LEGITEXT000006067636) et les rédactions ultérieures de ses articles 9 et 16
+  (LEGIARTI000047961850) ; les deux arrêtés du 26 avril 1991 (JORFTEXT000000864974,
+  JORFTEXT000000864973) ; le décret n° 91-489 (JORFTEXT000000866470) ; l'arrêté du 2
+  novembre 1992 (JORFTEXT000000528223) ; les notices des quatre arrêtés de 1984 à 1988
+  sur le règlement des retraites de la compagnie. L'index KALI du dépôt (dump du 8
+  novembre 2026). Les pages Légifrance de ces quatre arrêtés, qui n'en servent que le
+  fac-similé, derrière un captcha. La base de législation de la Cnav : circulaires
+  49/91, 83/91, 47/92, 79/93, 103/93, 34/98 et 2014/29, lettre du 18 avril 2005, et les
+  sept exposés de 2025 sur le régime intégré de la compagnie, que la veille du jour
+  (scripts/veille_droit.py) ne dit pas changés.
+trouve: >-
+  La fiche compagnie_generale_eaux_transfert_1991 est récrite au format de la note 0009,
+  dans le dossier architecture/compagnie-generale-des-eaux/ des fichiers du projet, rien
+  sur main : trois versions sur la date d'effet et l'échéance (régime spécial jusqu'en
+  1990, pensions en cours converties, rentes de transfert), vingt-cinq textes cités, sept
+  exemples des circulaires de la Cnav rejoués au calcul au texte. L'origine des 64 650 F
+  est lue : 50 % d'un salaire de 129 300 F (49/91, § 21). La rente se revalorise comme les
+  pensions du régime général, par le premier coefficient depuis 1994 (103/93, § 31), et
+  non par les prix. Le modèle simule l'agent en salarié du privé : au salaire moyen, la
+  base du droit dépasse la sienne de 3 à 7 %, payé 60 % du salaire moyen de 67 % (six cas
+  chiffrés au commit 266157c9).
+reste: >-
+  Le règlement des retraites de la compagnie, au seul Journal officiel papier : quatre
+  numéros à télécharger (fac-similes-a-telecharger.md du dossier). L'accord d'entreprise
+  et la caisse « dite caisse chapeau » qui servent le complément depuis 1991 ; l'avenant
+  du 24 septembre 1991 à la convention des cadres du 14 mars 1947, que l'index KALI ne
+  porte pas ; la lettre Cnav du 31 mars 2005 ; les taux de cotisation d'avant 1991.
+  L'intégration au dépôt : les sept exemples au fichier commun, avec leurs grandeurs dans
+  tests/test_oracle.py ; le cliquet des rédactions sans statut de 9150 à 9145 ;
+  l'inventaire refait ; la relecture sur Fable 5.2 avant main.

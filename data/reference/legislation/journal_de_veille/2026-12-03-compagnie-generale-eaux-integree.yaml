@@ -1,0 +1,25 @@
+date: "2026-12-03"
+session: "action 191 : la Compagnie générale des eaux au modèle, son statut, la rente du régime général"
+consulte: >-
+  Le dossier du projet préparé le 24 novembre et complété le 29 (loi
+  n° 91-73, article 17 ; décret n° 91-408, ses vingt-quatre articles ;
+  circulaires Cnav n° 49/91, 83/91, 47/92 ; arrêtés de 1984 à 1988 sur la
+  retenue, lus au fac-similé). Une recherche du règlement des retraites de la
+  compagnie sur le web, le 3 décembre : rien que le décret n° 91-408 et les
+  circulaires déjà lues. `scripts/veille_droit.py` : rien de neuf sur ces
+  textes.
+trouve: >-
+  La rente : 64 650 F au 1er janvier 1991 pour cent cinquante trimestres, en
+  cent-cinquantièmes au-dessous, sans décote, revalorisée comme les pensions
+  du régime général, servie avec la pension de droit commun des années
+  d'après 1990, les trimestres de la compagnie comptant pour le taux. Posés :
+  statut agent_compagnie_generale_eaux, fichier du régime, forfait revalorisé
+  comme les pensions (liquider.js), fiche compagnie_generale_eaux_transfert_1991
+  approchée. Détail :
+  docs/feuille_de_route/191/2026-12-03-compagnie-generale-eaux-integree.md.
+reste: >-
+  Le règlement des retraites d'avant 1991 (pension supposée égale à la rente)
+  et l'allocation de la compagnie ; l'accord d'entreprise et la caisse
+  chapeau du complément depuis 1991 (non servi) ; l'avenant cadres du
+  24 septembre 1991 ; la durée de date à date et le temps partiel ; les sept
+  exemples de la Cnav, au dossier du projet.

@@ -1,48 +1,219 @@
+# Fiche préparée le 24 novembre 2026 hors du dépôt (dossier du projet
+# architecture/compagnie-generale-des-eaux/), complétée le 29 par les
+# fac-similés du JO, intégrée le 3 décembre 2026 avec le statut
+# `agent_compagnie_generale_eaux` (legislation/affiliations.yaml) et la rente
+# revalorisée comme les pensions du régime général
+# (`FORFAITS_REVALORISES_COMME_LES_PENSIONS`, moteur/js/droit/liquider.js).
+# [LU] : loi n° 91-73, art. 17 ; décret n° 91-408 ; circulaires Cnav n° 49/91,
+# 83/91 ; arrêtés de 1984 à 1988 sur la retenue (dossier du projet, textes/).
+# [HYPOTHÈSE] : non lu, à confirmer
+# (note 191/2026-12-03-compagnie-generale-eaux-integree.md).
 code: compagnie_generale_eaux
+rang: 617          # après la CCI de Roubaix (616), avant la Cavimac (620)
 nom: >-
   Régime spécial de sécurité sociale du personnel de la Compagnie générale des eaux
 famille: special
+# La rente est une pension du RÉGIME GÉNÉRAL (décret n° 91-408, art. 10) :
+# l'étage de base. Le complément que la compagnie sert depuis 1991 n'est pas
+# modélisé.
+etage: base
+source_id: legifrance_textes
+fiabilite: moyenne
 population: >-
-  Salariés de la Compagnie générale des eaux qui relevaient, avant 1991,
-  de son régime spécial d'assurance maladie, maternité, invalidité,
-  vieillesse et décès — un régime antérieur à la sécurité sociale, maintenu
-  par l'article 61 du décret n° 46-1378 puis par le 9° de R. 711-1 du code
-  de la sécurité sociale, et servi par la caisse de retraites de la
-  compagnie. Le régime prend fin au 1er janvier 1991 (loi n° 91-73,
-  article 17) : les pensions en cours et les droits non liquidés
-  deviennent des rentes du régime général, forfaitaires et proportionnelles
-  à la durée validée depuis le 1er juillet 1930, et la compagnie verse au
-  régime général une contribution de 40 millions de francs.
-creation: null
+  Agents du cadre titulaire de la Compagnie générale des eaux qui relevaient,
+  avant 1991, de son régime spécial d'assurance maladie, maternité,
+  invalidité, vieillesse et décès — un régime antérieur à la sécurité
+  sociale, maintenu par l'article 61 du décret n° 46-1378 puis par le 9° de
+  R. 711-1 du code de la sécurité sociale, et servi par la caisse de retraites
+  de la compagnie selon son règlement des retraites ; le personnel de la région
+  lyonnaise en est sorti pour le régime général au 1er janvier 1971. Le régime
+  prend fin au 1er janvier 1991 (loi n° 91-73, article 17) : les pensions en
+  cours et les droits non liquidés deviennent des rentes du régime général,
+  forfaitaires — 64 650 F par an pour cent cinquante trimestres validés depuis
+  le 1er juillet 1930, en cent-cinquantièmes au-dessous — et revalorisées comme
+  ses pensions ; la compagnie pourvoit au-delà par sa caisse de retraites et un
+  accord d'entreprise, et verse au régime général une contribution de 40
+  millions de francs.
+# [HYPOTHÈSE] La date de création du régime n'est pas publiée : 1930, d'où
+# comptent les périodes de la rente (décret n° 91-408, art. 10, 1er juillet 1930).
+creation: 1930
 fermeture: 1990
-extinction: null
+extinction: 1990
 succede_a: []
 integre_dans: regime_general
+hors_repartition: false
 inventaire:
   section: speciaux
   rang: 210
   gestionnaire: caisse_compagnie_generale_eaux
-  population: Salariés de la Compagnie générale des eaux avant 1991
-  couverture: a_modeliser
-  statuts: []
+  nom: Régime spécial de sécurité sociale de la Compagnie générale des eaux
+  population: Agents du cadre titulaire de la Compagnie générale des eaux, jusqu'en 1990
+  couverture: partiel
+  statuts: [agent_compagnie_generale_eaux]
   textes:
     - {reference: "décret n° 46-1378 du 8 juin 1946, article 61, 9° (la Compagnie générale des eaux reste soumise à une organisation spéciale de sécurité sociale)", id: LEGIARTI000006761348}
     - {reference: "code de la sécurité sociale, R. 711-1, 9°, rédaction du 21 décembre 1985 au 17 mai 1991", id: LEGIARTI000006752039}
+    - {reference: "décret n° 50-132 du 20 janvier 1950, puis code de la sécurité sociale, D. 173-1 à D. 173-4 (coordination de l'agent qui quitte la compagnie sans droit à pension)", id: LEGIARTI000006735518}
+    - {reference: "arrêtés des 25 janvier 1984, 29 juin 1987, 21 juin 1988 et 29 décembre 1988 sur le règlement des retraites de la compagnie, dont les annexes, lues au fac-similé du Journal officiel, ne publient que les articles 48 et 53 (la retenue du salarié)", id: JORFTEXT000000680990}
     - {reference: "décret n° 84-104 du 9 février 1984, article 2 (« Caisse de retraites de la Compagnie générale des eaux » parmi les organismes qui contribuent au fonds spécial d'allocation vieillesse)", id: LEGIARTI000006766410}
-    - {reference: "loi n° 91-73 du 18 janvier 1991 portant dispositions relatives à la santé publique et aux assurances sociales, article 17 (fin du régime spécial au 1er janvier 1991)", id: JORFARTI000001952341}
-    - {reference: "décret n° 91-408 du 26 avril 1991 fixant les modalités d'intégration au régime général, articles 10 à 18 (rentes de 64 650 F pour 150 trimestres)", id: JORFTEXT000000504104}
+    - {reference: "loi n° 91-73 du 18 janvier 1991 portant dispositions relatives à la santé publique et aux assurances sociales, article 17 (fin du régime spécial au 1er janvier 1991, complément de la compagnie)", id: LEGIARTI000006696468}
+    - {reference: "décret n° 91-408 du 26 avril 1991 fixant les modalités d'intégration au régime général, articles 10 à 18 et 22 (rentes de 64 650 F pour 150 trimestres)", id: LEGITEXT000006067636}
     - {reference: "arrêté du 26 avril 1991 fixant la contribution de la Compagnie générale des eaux au régime général (40 millions de francs)", id: JORFTEXT000000864974}
     - {reference: "décret n° 91-489 du 14 mai 1991 supprimant le régime spécial de la Compagnie générale des eaux de R. 711-1", id: JORFTEXT000000866470}
+    - {reference: "arrêté du 2 novembre 1992 étendant à la compagnie la convention collective nationale de retraite et de prévoyance des cadres du 14 mars 1947 (avenant du 24 septembre 1991)", id: JORFTEXT000000528223}
+    - {reference: "circulaires Cnav n° 49/91 du 28 mai 1991, 83/91 du 4 septembre 1991 et 47/92 du 28 avril 1992 (relevé des carrières, calcul et service de la rente garantie, période transitoire)", id: null}
   manque: >-
-    Aucun statut ne porte le salarié de la compagnie : ses années d'avant
-    1991 sont simulées au régime général comme celles d'un salarié du
-    privé, quand la loi les lui rend en rente forfaitaire — 64 650 F par an
-    pour cent cinquante trimestres validés, en cent-cinquantièmes
-    au-dessous, revalorisée comme les pensions du régime général. Ne sont
-    pas lus : les avantages que la compagnie sert au-delà, par une
-    institution de prévoyance et un accord d'entreprise substitué à la
-    convention collective du 22 mai 1969 qui réglait le régime spécial
-    (IV de l'article 17) ; l'extension de la convention de 1947 à la
-    compagnie (arrêté du 2 novembre 1992) ; la pension du régime spécial
-    des salariés partis avant 1991. La fiche
-    `compagnie_generale_eaux_transfert_1991` décrit les rentes.
+    La rente du régime général de l'agent non liquidé en 1991 est servie :
+    64 650 F par an au 1er janvier 1991 pour cent cinquante trimestres, en
+    cent-cinquantièmes au-dessous, sans décote, revalorisée comme les
+    pensions du régime général, à côté de la pension de droit commun des
+    années d'après 1990, ses trimestres comptant pour le taux. Manquent : la
+    pension du règlement des retraites jusqu'en 1990 (âge, durée, taux),
+    dont les quatre arrêtés de 1984 à 1988 ne publient que la retenue du
+    salarié, supposée ici égale à la rente ; l'allocation de la compagnie au
+    compte des retraites (article 53), qu'il faudrait aux comptes
+    notionnels ; l'accord d'entreprise substitué à la convention collective
+    du 22 mai 1969 et la caisse de retraites « dite caisse chapeau » qui
+    servent le complément de la compagnie depuis 1991 (IV de l'article 17),
+    non servi ; l'avenant du 24 septembre 1991 qui étend aux cadres la
+    convention de 1947 ; la durée de date à date de la rente et le décompte
+    du temps partiel (49/91, § 12), comptés ici par trimestres civils ; la
+    région lyonnaise, sortie du régime au 1er janvier 1971, qui se saisit en
+    salarié du privé. La fiche `compagnie_generale_eaux_transfert_1991`
+    décrit la rente au jour, version par version, et ses sept exemples.
+structure:
+  type_calcul: forfaitaire
+liquidation:
+  - du: 1930-01-01
+    au: 1991-01-01
+    age_ouverture: 60
+    age_taux_plein: 60
+    duree_requise_trimestres: 150
+    taux_plein: 1.0
+    salaire_reference: sans_objet
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [reversion]
+    notes: >-
+      [HYPOTHÈSE] LA PENSION DU RÈGLEMENT DES RETRAITES N'EST PAS LUE : les
+      quatre arrêtés de 1984 à 1988, lus au fac-similé du Journal officiel,
+      n'en publient que la retenue (articles 48 et 53) ; ni LEGI, ni le
+      JORF, ni KALI, ni la base de la Cnav ne la donnent. La ligne lui
+      suppose la valeur de la rente qui la remplace au 1er janvier 1991
+      (décret n° 91-408, art. 10), ramenée par les prix à la date d'effet,
+      à soixante ans, quelle que soit la durée : la condition de quinze
+      années de service que laisse lire la circulaire Cnav n° 49/91 (§ 112),
+      et la coordination du partant (D. 173-1 à D. 173-4), ne sont pas
+      posées. Version `regime_special` de la fiche
+      `compagnie_generale_eaux_transfert_1991`, supposée.
+  - du: 1991-01-01
+    au: 2011-07-01
+    age_ouverture: 60
+    age_taux_plein: 60
+    duree_requise_trimestres: 150
+    taux_plein: 1.0
+    salaire_reference: sans_objet
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [reversion, majoration_enfants]
+    notes: >-
+      [LU] LA RENTE DU RÉGIME GÉNÉRAL : 64 650 F par an pour cent cinquante
+      trimestres validés au régime spécial du 1er juillet 1930 au
+      31 décembre 1990, en cent-cinquantièmes au-dessous (décret
+      n° 91-408, art. 10), soit « 129 300 F x 50 x n / 100 X 150 »
+      (circulaire Cnav n° 49/91, § 21) : le forfait du bloc `servi` est déjà
+      la rente à taux plein, d'où `taux_plein: 1.0`, et il ne dépend pas du
+      salaire. Assortie de la majoration de 10 % pour trois enfants « dans
+      les conditions du régime général » (art. 10, septième alinéa ; 83/91,
+      § 1121 D). Différée « quelle que soit la durée de leurs services »
+      (83/91, § 121), elle entre en jouissance « dans les conditions
+      définies pour les pensions de vieillesse du régime général », avec sa
+      pension quand l'assuré en a une (art. 12) : à soixante ans, sans
+      décote ni surcote, le montant étant celui de l'article 10. Servie à
+      côté de la pension de droit commun, sans entrer dans son prorata ;
+      ses trimestres comptent pour le taux plein de celle-ci (49/91, § 12).
+  - du: 2011-07-01
+    au: 2023-09-01
+    age_ouverture: 62
+    age_ouverture_par_generation: age_legal_par_generation
+    age_taux_plein: 62
+    duree_requise_trimestres: 150
+    taux_plein: 1.0
+    salaire_reference: sans_objet
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [reversion, majoration_enfants]
+    notes: >-
+      [LU] La rente entre en jouissance « dans les conditions définies pour
+      les pensions de vieillesse du régime général » (décret n° 91-408,
+      art. 12) : son âge légal, par génération depuis la loi n° 2010-1330,
+      sans décote.
+  - du: 2023-09-01
+    age_ouverture: 64
+    age_ouverture_par_generation: age_legal_par_generation
+    age_taux_plein: 64
+    duree_requise_trimestres: 150
+    taux_plein: 1.0
+    salaire_reference: sans_objet
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [reversion, majoration_enfants]
+    notes: >-
+      [LU] L'âge légal du régime général depuis la loi n° 2023-270, par
+      génération, sans décote.
+cotisation:
+  - du: 1930-01-01
+    au: 1984-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.07
+    perimetre_taux: agent_seul
+    notes: >-
+      [HYPOTHÈSE] La retenue d'avant 1984 n'est pas publiée : la ligne
+      suppose celle de 1984 ; l'allocation de la compagnie, qui l'abonde au
+      compte spécial des retraites (article 53, I), n'est publiée à aucune
+      date, d'où le périmètre de l'agent seul. L'assiette n'est pas dite :
+      tout le traitement.
+  - du: 1984-01-01
+    au: 1988-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.07
+    perimetre_taux: agent_seul
+    notes: >-
+      [LU] « 7 p. 100 » sur les traitements dus depuis le 1er janvier 1984
+      (arrêté du 25 janvier 1984, annexe, article 53, fac-similé du JO du
+      2 février 1984). [HYPOTHÈSE] La ligne garde 7 % jusqu'à la fin de
+      1987 : le passage à 7,7 %, dans aucun arrêté de l'index, et les
+      7,9 % du 1er juillet 1987 (7,7 % relevés de 0,2 point, arrêté du
+      29 juin 1987) changent en cours d'année, ce qu'attend l'action 182.
+  - du: 1988-01-01
+    au: 1989-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.079
+    perimetre_taux: agent_seul
+    notes: >-
+      [LU] 7,9 % : 7,7 % relevés de 0,2 point jusqu'au 30 juin 1988 (arrêté
+      du 29 juin 1987), puis 7,9 % sur les traitements versés depuis le
+      1er juillet 1988 (arrêté du 21 juin 1988, fac-similé du JO du 30 juin
+      1988).
+  - du: 1989-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.089
+    perimetre_taux: agent_seul
+    notes: >-
+      [LU] 8,9 % depuis le 1er janvier 1989 (arrêté du 29 décembre 1988,
+      fac-similé du JO du 31 décembre 1988), jusqu'à la fin du régime. La
+      ligne reste ouverte, comme celle de tout régime fermé : le statut n'y
+      route plus personne depuis le 1er janvier 1991 (loi n° 91-73,
+      art. 17).
+servi:
+  - du: 1930-01-01
+    pension_forfaitaire_annuelle: 9855.83   # 64 650 F / 6,55957
+    pension_forfaitaire_annee: 1991
+    notes: >-
+      [LU] 64 650 F au 1er janvier 1991 (décret n° 91-408, art. 10),
+      revalorisés « dans les mêmes conditions que celles fixées pour les
+      pensions de vieillesse du régime général » (art. 10, huitième
+      alinéa), « aux mêmes dates et selon les mêmes taux » (49/91, § 28),
+      par les coefficients « parus postérieurement au 1er janvier 1991 »
+      (83/91, § 125), non par les prix. Avant 1991, ramenés par les prix
+      (ligne supposée).

@@ -63,6 +63,10 @@ export const REGIMES_REGLE_GENERALE = new Set([
   // La rente garantie de l'ancienne CCI de Roubaix est une pension du
   // régime général (décret n° 98-183, art. 5 ; circulaire Cnav n° 34/98, § 325).
   "cci_roubaix",
+  // Celle de la Compagnie générale des eaux aussi (décret n° 91-408, art. 10).
+  // Leur forfait, servi, suit `FORFAITS_REVALORISES_COMME_LES_PENSIONS`
+  // (`PensionServie.coefficient`), avant la règle des régimes spéciaux.
+  "compagnie_generale_eaux",
 ]);
 
 /** Une date ISO, à partir de ses trois nombres. */
@@ -355,6 +359,16 @@ export class PensionServie {
     }
     if (REGIMES_FONCTION_PUBLIQUE.has(code)) {
       return this._fonctionPublique(anneeLiquidation, depart, jusqua, mensuel2019);
+    }
+    if (liquider.FORFAITS_REVALORISES_COMME_LES_PENSIONS.has(code)) {
+      // Le forfait est déjà porté jusqu'au mois d'effet compris
+      // (`forfaitALaLiquidation`) : servi, il suit les coefficients des
+      // pensions du régime général d'après sa date d'effet (circulaires Cnav
+      // n° 83/91, § 125, et n° 34/98, § 325).
+      const [coefficient, fiabilite] = this.revalorisations.generale(
+        depart, jusqua, false, mensuel2019,
+      );
+      return [coefficient, REGLE_GENERALE, fiabilite];
     }
     if (regime.famille === "special") {
       const [coefficient, fiabiliteSerie] = this.revalorisations.generale(

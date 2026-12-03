@@ -1099,6 +1099,32 @@ affiliations:
       spécial n'est pas modélisé : son règlement n'est pas trouvé. Le cadre
       de 1998 à 2018 se saisit en salarié cadre du privé.
 
+  agent_compagnie_generale_eaux:
+    libelle: Agent de la Compagnie générale des eaux
+    famille: special
+    releve_par: salarie_prive_non_cadre
+    periodes:
+      - {debut: 1930, fin: 1990, regimes: [compagnie_generale_eaux], entres_avant: 1991}
+      - {debut: 1991, fin: 2018, regimes: [regime_general, arrco, arrco_tranche_2]}
+      - {debut: 2019, fin: null, regimes: [regime_general, agirc_arrco]}
+    note: >-
+      L'agent du cadre titulaire relève jusqu'en 1990 du régime spécial de
+      la compagnie (décret n° 46-1378, art. 61, puis R. 711-1, 9°), dont les
+      périodes comptent depuis le 1er juillet 1930 (décret n° 91-408,
+      art. 10). Le régime prend fin au 1er janvier 1991 (loi n° 91-73,
+      art. 17, I) : l'agent relève depuis du régime général, et
+      [HYPOTHÈSE] de l'Arrco comme le salarié non cadre, ce que l'Arrco a
+      fait des non-cadres de la compagnie n'étant pas lu. Les années de la compagnie ne cotisent ni
+      au régime général ni à l'Arrco : elles valent la rente du régime
+      général (`compagnie_generale_eaux`), « quelle que soit la durée de
+      leurs services » (circulaire Cnav n° 83/91, § 121), et comptent pour
+      le taux plein de sa pension (49/91, § 12). Le complément que la
+      compagnie sert depuis 1991 par sa caisse de retraites et un accord
+      d'entreprise (art. 17, IV) n'est pas modélisé : l'accord n'est pas
+      trouvé. Le personnel de la région lyonnaise, au régime général dès le
+      1er janvier 1971 (49/91, § 11), se saisit en salarié du privé à partir
+      de 1971 ; le cadre d'après 1990, en salarié cadre du privé.
+
   agent_statutaire_canssm:
     libelle: Agent statutaire de la CANSSM (caisse de sécurité sociale des mines)
     famille: special

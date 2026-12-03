@@ -236,7 +236,10 @@ def test_les_regimes_qu_un_texte_coupe_au_jour():
                        # l'âge légal du régime général, que la rente suit
                        # (décret n° 98-183, art. 7, 2°) : le 1er juillet 2011,
                        # le 1er septembre 2023
-                       "cci_roubaix"}
+                       "cci_roubaix",
+                       # de même pour la rente de la Compagnie générale des eaux
+                       # (décret n° 91-408, art. 12)
+                       "compagnie_generale_eaux"}
 
 
 # -- les deux moteurs ----------------------------------------------------------

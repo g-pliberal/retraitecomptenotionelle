@@ -155,8 +155,9 @@ inventaire:
     integre_dans: null
     gestionnaire: cnav
     couverture: modelise
-    statuts: [salarie_prive_non_cadre, agent_cci_roubaix, salarie_prive_cadre, assure_volontaire_expatrie,
-      contractuel_public, artisan, commercant, conjoint_collaborateur_artisan, conjoint_collaborateur_commercant,
+    statuts: [salarie_prive_non_cadre, agent_cci_roubaix, agent_compagnie_generale_eaux,
+      salarie_prive_cadre, assure_volontaire_expatrie, contractuel_public, artisan,
+      commercant, conjoint_collaborateur_artisan, conjoint_collaborateur_commercant,
       artiste_auteur, personnel_navigant, agent_sncf, agent_ratp, agent_ieg, mineur,
       clerc_de_notaire, agent_banque_de_france, agent_seita, agent_statutaire_canssm,
       agent_chemins_fer_secondaires, salarie_prive_cadre_entreprise_recente, salarie_prive_non_cadre_entreprise_recente,
@@ -509,10 +510,11 @@ inventaire:
     integre_dans: agirc_arrco
     gestionnaire: arrco
     couverture: partiel
-    statuts: [salarie_prive_non_cadre, agent_cci_roubaix, salarie_prive_cadre, salarie_agricole,
-      personnel_navigant, mineur, agent_seita, agent_chemins_fer_secondaires, salarie_prive_cadre_entreprise_recente,
-      salarie_prive_non_cadre_entreprise_recente, maitre_enseignement_prive, salarie_saint_pierre_et_miquelon,
-      salarie_nouvelle_caledonie, salarie_regime_professionnel_integre]
+    statuts: [salarie_prive_non_cadre, agent_cci_roubaix, agent_compagnie_generale_eaux,
+      salarie_prive_cadre, salarie_agricole, personnel_navigant, mineur, agent_seita,
+      agent_chemins_fer_secondaires, salarie_prive_cadre_entreprise_recente, salarie_prive_non_cadre_entreprise_recente,
+      maitre_enseignement_prive, salarie_saint_pierre_et_miquelon, salarie_nouvelle_caledonie,
+      salarie_regime_professionnel_integre]
     textes:
     - {reference: "accord national interprofessionnel du 8 décembre 1961, agréé par\
         \ arrêté du 27 mars 1962 (Journal officiel du 31 mars 1962)", id: null}
@@ -535,9 +537,9 @@ inventaire:
     integre_dans: agirc_arrco
     gestionnaire: arrco
     couverture: modelise
-    statuts: [salarie_prive_non_cadre, agent_cci_roubaix, salarie_agricole, mineur,
-      agent_seita, agent_chemins_fer_secondaires, maitre_enseignement_prive, salarie_saint_pierre_et_miquelon,
-      salarie_nouvelle_caledonie, salarie_regime_professionnel_integre]
+    statuts: [salarie_prive_non_cadre, agent_cci_roubaix, agent_compagnie_generale_eaux,
+      salarie_agricole, mineur, agent_seita, agent_chemins_fer_secondaires, maitre_enseignement_prive,
+      salarie_saint_pierre_et_miquelon, salarie_nouvelle_caledonie, salarie_regime_professionnel_integre]
     textes:
     - {reference: "accord national interprofessionnel du 8 décembre 1961, agréé par\
         \ arrêté du 27 mars 1962 (Journal officiel du 31 mars 1962)", id: null}
@@ -655,11 +657,12 @@ inventaire:
     integre_dans: null
     gestionnaire: agirc_arrco
     couverture: modelise
-    statuts: [salarie_prive_non_cadre, agent_cci_roubaix, salarie_prive_cadre, salarie_agricole,
-      personnel_navigant, agent_sncf, agent_ratp, agent_ieg, mineur, clerc_de_notaire,
-      agent_banque_de_france, agent_seita, agent_chemins_fer_secondaires, salarie_prive_cadre_entreprise_recente,
-      salarie_prive_non_cadre_entreprise_recente, maitre_enseignement_prive, salarie_saint_pierre_et_miquelon,
-      salarie_nouvelle_caledonie, salarie_regime_professionnel_integre]
+    statuts: [salarie_prive_non_cadre, agent_cci_roubaix, agent_compagnie_generale_eaux,
+      salarie_prive_cadre, salarie_agricole, personnel_navigant, agent_sncf, agent_ratp,
+      agent_ieg, mineur, clerc_de_notaire, agent_banque_de_france, agent_seita, agent_chemins_fer_secondaires,
+      salarie_prive_cadre_entreprise_recente, salarie_prive_non_cadre_entreprise_recente,
+      maitre_enseignement_prive, salarie_saint_pierre_et_miquelon, salarie_nouvelle_caledonie,
+      salarie_regime_professionnel_integre]
     textes:
     - {reference: "accord national interprofessionnel du 17 novembre 2017 (hors JORF)",
       id: null}
@@ -2381,47 +2384,67 @@ inventaire:
 
   - code: compagnie_generale_eaux
     nom: >-
-      Régime spécial de sécurité sociale du personnel de la Compagnie générale des eaux
+      Régime spécial de sécurité sociale de la Compagnie générale des eaux
     famille: special
-    population: Salariés de la Compagnie générale des eaux avant 1991
-    creation: null
+    population: >-
+      Agents du cadre titulaire de la Compagnie générale des eaux, jusqu'en 1990
+    creation: 1930
     fermeture: 1990
-    extinction: null
+    extinction: 1990
     succede_a: []
     integre_dans: regime_general
     gestionnaire: caisse_compagnie_generale_eaux
-    couverture: a_modeliser
-    statuts: []
+    couverture: partiel
+    statuts: [agent_compagnie_generale_eaux]
     textes:
     - {reference: "décret n° 46-1378 du 8 juin 1946, article 61, 9° (la Compagnie générale\
         \ des eaux reste soumise à une organisation spéciale de sécurité sociale)",
       id: LEGIARTI000006761348}
     - {reference: "code de la sécurité sociale, R. 711-1, 9°, rédaction du 21 décembre\
         \ 1985 au 17 mai 1991", id: LEGIARTI000006752039}
+    - {reference: "décret n° 50-132 du 20 janvier 1950, puis code de la sécurité sociale,\
+        \ D. 173-1 à D. 173-4 (coordination de l'agent qui quitte la compagnie sans\
+        \ droit à pension)", id: LEGIARTI000006735518}
+    - {reference: "arrêtés des 25 janvier 1984, 29 juin 1987, 21 juin 1988 et 29 décembre\
+        \ 1988 sur le règlement des retraites de la compagnie, dont les annexes, lues\
+        \ au fac-similé du Journal officiel, ne publient que les articles 48 et 53 (la\
+        \ retenue du salarié)", id: JORFTEXT000000680990}
     - {reference: "décret n° 84-104 du 9 février 1984, article 2 (« Caisse de retraites\
         \ de la Compagnie générale des eaux » parmi les organismes qui contribuent au\
         \ fonds spécial d'allocation vieillesse)", id: LEGIARTI000006766410}
     - {reference: "loi n° 91-73 du 18 janvier 1991 portant dispositions relatives à\
         \ la santé publique et aux assurances sociales, article 17 (fin du régime spécial\
-        \ au 1er janvier 1991)", id: JORFARTI000001952341}
+        \ au 1er janvier 1991, complément de la compagnie)", id: LEGIARTI000006696468}
     - {reference: "décret n° 91-408 du 26 avril 1991 fixant les modalités d'intégration\
-        \ au régime général, articles 10 à 18 (rentes de 64 650 F pour 150 trimestres)",
-      id: JORFTEXT000000504104}
+        \ au régime général, articles 10 à 18 et 22 (rentes de 64 650 F pour 150 trimestres)",
+      id: LEGITEXT000006067636}
     - {reference: "arrêté du 26 avril 1991 fixant la contribution de la Compagnie générale\
         \ des eaux au régime général (40 millions de francs)", id: JORFTEXT000000864974}
     - {reference: "décret n° 91-489 du 14 mai 1991 supprimant le régime spécial de la\
         \ Compagnie générale des eaux de R. 711-1", id: JORFTEXT000000866470}
+    - {reference: "arrêté du 2 novembre 1992 étendant à la compagnie la convention collective\
+        \ nationale de retraite et de prévoyance des cadres du 14 mars 1947 (avenant\
+        \ du 24 septembre 1991)", id: JORFTEXT000000528223}
+    - {reference: "circulaires Cnav n° 49/91 du 28 mai 1991, 83/91 du 4 septembre 1991\
+        \ et 47/92 du 28 avril 1992 (relevé des carrières, calcul et service de la rente\
+        \ garantie, période transitoire)", id: null}
     manque: >-
-      Aucun statut ne porte le salarié de la compagnie : ses années d'avant 1991 sont
-      simulées au régime général comme celles d'un salarié du privé, quand la loi les
-      lui rend en rente forfaitaire — 64 650 F par an pour cent cinquante trimestres
-      validés, en cent-cinquantièmes au-dessous, revalorisée comme les pensions du régime
-      général. Ne sont pas lus : les avantages que la compagnie sert au-delà, par une
-      institution de prévoyance et un accord d'entreprise substitué à la convention
-      collective du 22 mai 1969 qui réglait le régime spécial (IV de l'article 17) ;
-      l'extension de la convention de 1947 à la compagnie (arrêté du 2 novembre 1992)
-      ; la pension du régime spécial des salariés partis avant 1991. La fiche `compagnie_generale_eaux_transfert_1991`
-      décrit les rentes.
+      La rente du régime général de l'agent non liquidé en 1991 est servie : 64 650
+      F par an au 1er janvier 1991 pour cent cinquante trimestres, en cent-cinquantièmes
+      au-dessous, sans décote, revalorisée comme les pensions du régime général, à côté
+      de la pension de droit commun des années d'après 1990, ses trimestres comptant
+      pour le taux. Manquent : la pension du règlement des retraites jusqu'en 1990 (âge,
+      durée, taux), dont les quatre arrêtés de 1984 à 1988 ne publient que la retenue
+      du salarié, supposée ici égale à la rente ; l'allocation de la compagnie au compte
+      des retraites (article 53), qu'il faudrait aux comptes notionnels ; l'accord d'entreprise
+      substitué à la convention collective du 22 mai 1969 et la caisse de retraites
+      « dite caisse chapeau » qui servent le complément de la compagnie depuis 1991
+      (IV de l'article 17), non servi ; l'avenant du 24 septembre 1991 qui étend aux
+      cadres la convention de 1947 ; la durée de date à date de la rente et le décompte
+      du temps partiel (49/91, § 12), comptés ici par trimestres civils ; la région
+      lyonnaise, sortie du régime au 1er janvier 1971, qui se saisit en salarié du privé.
+      La fiche `compagnie_generale_eaux_transfert_1991` décrit la rente au jour, version
+      par version, et ses sept exemples.
 
   - code: cci_roubaix
     nom: >-

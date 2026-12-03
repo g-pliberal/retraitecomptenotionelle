@@ -44,9 +44,13 @@ export const SCHEMA_VERSION = 1;
  * Les forfaits revalorisés « par les coefficients applicables aux pensions du
  * régime général parus postérieurement » à leur millésime, et non par les
  * prix : la rente garantie de l'ancienne CCI de Roubaix (circulaire Cnav
- * n° 34/98, § 325), dont le millésime, 1998, est celui du bloc `servi`.
+ * n° 34/98, § 325), dont le millésime, 1998, est celui du bloc `servi` ; la
+ * rente de la Compagnie générale des eaux, de 1991 (décret n° 91-408, art. 10,
+ * huitième alinéa ; circulaire Cnav n° 83/91, § 125).
  */
-export const FORFAITS_REVALORISES_COMME_LES_PENSIONS = new Set(["cci_roubaix"]);
+export const FORFAITS_REVALORISES_COMME_LES_PENSIONS = new Set([
+  "cci_roubaix", "compagnie_generale_eaux",
+]);
 
 /**
  * Le forfait d'un régime forfaitaire à l'année de liquidation : par les prix,

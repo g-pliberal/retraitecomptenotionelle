@@ -1,138 +1,853 @@
 schema_version: 1
 id: compagnie_generale_eaux_transfert_1991
 intitule: >-
-  Au 1er janvier 1991, le régime spécial de la Compagnie générale des eaux prend fin :
-  ses pensions en cours et les droits de ses affiliés non liquidés deviennent des
-  rentes du régime général, de 64 650 F par an pour cent cinquante trimestres validés
-  depuis le 1er juillet 1930 et en cent-cinquantièmes au-dessous, revalorisées comme
-  ses pensions ; les salariés en activité cotisent depuis au régime général, la
-  compagnie prenant en charge l'écart de cotisation.
+  Les périodes accomplies au régime spécial de la Compagnie générale des eaux, du 1er
+  juillet 1930 au 31 décembre 1990, valent jusqu'en 1990 la pension de son règlement des
+  retraites, ou, à l'agent qui le quitte sans droit, celle du régime général par la
+  coordination ; depuis le 1er janvier 1991, une rente du régime général de 64 650 F par an
+  pour cent cinquante trimestres, en cent-cinquantièmes au-dessous, revalorisée comme ses
+  pensions et servie avec elles, la compagnie pourvoyant au-delà.
 domaine: coordination
 regimes: [compagnie_generale_eaux, regime_general]
 etape: coordonner_les_affiliations
 face: droit
-etat: pas_encore_modelisee
+etat: approchee
 lit:
-- les périodes d'affiliation au régime spécial, du 1er juillet 1930 au 31 décembre 1990, telles qu'il les a validées
-- les périodes d'arrêt de travail indemnisées par la compagnie, et les périodes et majorations que le régime général aurait validées
-- "la situation au 31 décembre 1990 : pension en cours ou non, âge, réversion"
+- >-
+  les périodes d'affiliation au régime spécial, du 1er juillet 1930 au 31 décembre 1990 (au
+  31 décembre 1970 pour le personnel de la région lyonnaise), de date à date, telles que la
+  compagnie les a validées, et la quotité de chaque année à temps partiel
+- >-
+  les arrêts de travail que la compagnie a indemnisés (D. 172-6), le service national
+  précédé d'une affiliation, les périodes de guerre, de chômage et de détention, et les
+  enfants qui ouvrent une majoration de durée d'assurance
+- "la situation au 31 décembre 1990 : pension de la compagnie servie ou non, âge au 1er janvier 1991, pension de réversion servie ou non"
+- la date d'effet de la pension du régime général, que la rente différée suit
 ecrit:
-- une rente du régime général, immédiate ou différée, et sa réversion
+- >-
+  une rente du régime général, immédiate au 1er janvier 1991 ou différée, revalorisée comme
+  ses pensions, avec ses majorations et sa réversion
+- >-
+  les trimestres de la compagnie, que le régime général compte dans la durée d'assurance
+  de l'assuré, sans les rémunérer une seconde fois
 dates_qui_decident:
 - liquidation.date_effet
+- pension.echeance
 versions:
 - id: regime_special
   statut: supposee
   hypothese: >-
-    avant 1991, le régime spécial de la compagnie, maintenu par l'article 61 du
-    décret n° 46-1378 et par R. 711-1, sert ses propres pensions selon la convention
-    collective du 22 mai 1969 « relatives au régime spécial », que l'index ne publie pas
-  fiabilite: faible pour le montant, haute pour l'existence du régime
+    jusqu'au 31 décembre 1990, l'agent du « cadre titulaire 1 » (circulaire Cnav 49/91,
+    résumé) liquide la pension du règlement des retraites de la compagnie, que les ministres
+    de l'intérieur, du budget et des affaires sociales approuvent en vertu de la loi du 15
+    février 1941 et de la loi validée du 3 juillet 1941, qui interdit aux régimes des
+    services concédés « D'AVANTAGES SUPERIEURS A CEUX CONSENTIS PAR LES REGIMES GENERAUX DE
+    RETRAITE DES FONCTIONNAIRES ET AGENTS DE L'ETAT » (article 1er, notice
+    JORFTEXT000000314596). Le règlement n'est publié que par ses modifications : les quatre
+    arrêtés de 1984 à 1988, lus au fac-similé du Journal officiel, n'en donnent que les
+    articles 48 et 53, sur la retenue ; la pension, son âge, sa durée et son taux ne sont
+    dans aucun texte publié lu. N'en sont connus, outre la retenue, que deux traits :
+    une durée de quinze années de service,
+    que la Cnav ne dit pas mais laisse lire en rangeant les pensions de coordination sous le
+    titre « Agents ayant accompli moins de quinze années de service à la CGE » (49/91,
+    § 112) ; une « majoration spéciale » de l'article 27 du règlement pour la retraite pour
+    invalidité (83/91, § 1113 C). Le modèle simule l'agent en salarié du privé
+  fiabilite: >-
+    faible pour la pension du règlement, qu'aucun texte publié ne chiffre ; haute pour la
+    retenue de 1984 à 1990, lue au fac-similé, et pour la coordination du partant, lue
+  textes:
+  - id: LEGIARTI000006761348
+    article: décret n° 46-1378 du 8 juin 1946, article 61, 9°
+    en_vigueur: 1946-06-09
+    publie_le: 1946-06-09
+    citation: >-
+      « Restent soumis à une organisation spéciale de sécurité sociale, s'ils jouissent déjà
+      d'un régime spécial au titre de l'une ou de plusieurs des législations de sécurité
+      sociale : [...] 9° La Compagnie générale des eaux »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006752039
+    article: code de la sécurité sociale, R. 711-1, 9°, rédaction du 21 décembre 1985
+    en_vigueur: 1985-12-21
+    citation: >-
+      « Restent soumis à une organisation spéciale de sécurité sociale [...] : [...] 9°) la
+      compagnie générale des eaux »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006761399
+    article: décret n° 50-132 du 20 janvier 1950, article 1er
+    en_vigueur: 1950-01-29
+    citation: >-
+      « 3° Aux assurés qui ont cessé d'être soumis à un régime spécial de retraites sans
+      avoir droit à une pension d'invalidité ou de vieillesse à jouissance immédiate ou
+      différée »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006761400
+    article: décret n° 50-132, article 2
+    en_vigueur: 1950-01-29
+    citation: >-
+      « aux avantages dont ils auraient bénéficié sous le régime général des assurances
+      sociales si ce régime leur avait été applicable durant la ou les périodes où ils ont
+      été soumis à un régime spécial de retraites postérieurement au 30 juin 1930 »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006761401
+    article: décret n° 50-132, article 3
+    en_vigueur: 1950-01-29
+    citation: >-
+      « La charge desdits avantages est répartie entre les différents régimes de retraites
+      auquel l'assuré a été soumis proportionnellement aux périodes d'affiliation à chacun
+      desdits régimes postérieures au 30 juin 1930 »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006735518
+    article: code de la sécurité sociale, D. 173-1, rédaction du 21 décembre 1985
+    en_vigueur: 1985-12-21
+    citation: >-
+      « 3°) aux assurés qui ont cessé d'être soumis à un régime spécial de retraites sans
+      avoir droit à une pension d'invalidité ou de vieillesse à jouissance immédiate ou
+      différée et qui ne sont devenus ultérieurement tributaires ni d'un autre régime
+      spécial ni du régime général de sécurité sociale »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006735519
+    article: code de la sécurité sociale, D. 173-2, rédaction du 21 décembre 1985
+    en_vigueur: 1985-12-21
+    citation: >-
+      « Les intéressés sont supposés [...] avoir donné lieu au versement des cotisations
+      prévues par le régime général pendant les périodes au cours desquelles ils ont été
+      soumis à un régime spécial »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006735520
+    article: code de la sécurité sociale, D. 173-3, rédaction du 21 décembre 1985
+    en_vigueur: 1985-12-21
+    citation: >-
+      « Chaque régime auquel l'assuré a été affilié supporte la charge de la prestation qui
+      lui incombe, sur la base des seules périodes valables au regard dudit régime »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006735521
+    article: code de la sécurité sociale, D. 173-4, rédaction du 21 décembre 1985
+    en_vigueur: 1985-12-21
+    citation: >-
+      « le conjoint survivant peut prétendre à la pension de réversion prévue à l'article
+      L. 353-1 si les conditions exigées par ledit article se trouvent remplies »
+    lu_le: 2026-11-24
+  - id: JORFTEXT000000493520
+    article: >-
+      arrêté du 25 janvier 1984 approuvant les modifications du règlement des retraites de
+      la Compagnie générale des eaux, annexe, articles 48 et 53, I, au Journal officiel du 2
+      février 1984, numéro complémentaire, p. 1181, lu au fac-similé
+    en_vigueur: 1984-01-01
+    publie_le: 1984-02-02
+    citation: >-
+      « Il est opéré sur les traitements des agents intéressés par le présent règlement une
+      retenue de 7 p. 100. Ce versement est viré au compte spécial des retraités visé à
+      l'article 52 » (article 53, I) ; les dispositions « sont applicables aux cotisations
+      assises sur les traitements dus à compter du 1er janvier 1984 »
+    lu_le: 2026-11-29
+  - id: JORFTEXT000000472411
+    article: >-
+      arrêté du 29 juin 1987 modifiant le règlement des retraites de la Compagnie générale
+      des eaux, annexe, articles 48 et 53, I, au Journal officiel du 30 juin 1987, p. 7027 et
+      7028, lu au fac-similé
+    en_vigueur: 1987-07-01
+    publie_le: 1987-06-30
+    citation: >-
+      « Il est opéré sur les traitements des agents intéressés par le présent règlement une
+      retenue de 7,7 p. 100. [...] Le taux de cette cotisation est relevé exceptionnellement
+      de 0,2 p. 100 pendant la période comprise entre le 1er juillet 1987 et le 30 juin 1988
+      » (article 53, I) ; les dispositions « sont applicables aux cotisations assises sur les
+      traitements versés au titre de la période du 1er juillet 1987 au 30 juin 1988 »
+      (article 2 de l'arrêté)
+    lu_le: 2026-11-29
+  - id: JORFTEXT000000680990
+    article: >-
+      arrêté du 21 juin 1988 portant approbation du règlement des retraites de la Compagnie
+      générale des eaux, annexe, articles 48 et 53, I, au Journal officiel du 30 juin 1988,
+      p. 8652, lu au fac-similé
+    en_vigueur: 1988-07-01
+    publie_le: 1988-06-30
+    citation: >-
+      « Il est opéré sur les traitements des agents intéressés par le présent règlement une
+      retenue de 7, 9 p. 100. Ce versement est viré au compte spécial des retraités, visé à
+      l'article 52. Le taux de la retenue ainsi que le calcul de l'allocation versée par la
+      compagnie seront révisés dans le cas où des dispositions concernant l'un ou l'autre des
+      risques vieillesse, invalidité, décès viendraient à être imposées pour les agents de la
+      compagnie appartenant au cadre titulaire » (article 53, I), sur les traitements «
+      versés à compter du 1er juillet 1988 » (article 2 de l'arrêté)
+    lu_le: 2026-11-29
+  - id: JORFTEXT000000684385
+    article: >-
+      arrêté du 29 décembre 1988 modifiant le règlement des retraites de la Compagnie
+      générale des eaux, annexe, articles 48 et 53, I, au Journal officiel du 31 décembre
+      1988, lu au fac-similé ; l'index LEGI porte l'arrêté (LEGITEXT000006058694), «
+      Annexes non reproduites »
+    en_vigueur: 1989-01-01
+    publie_le: 1988-12-31
+    citation: >-
+      « Il est opéré sur les traitements des agents intéressés par le présent règlement une
+      retenue de 8,9 p. 100. Ce versement est viré au compte spécial des retraités visé à
+      l'article 52 » (article 53, I), sur les traitements « versés à compter du 1er janvier
+      1989 » (article 2 de l'arrêté)
+    lu_le: 2026-11-29
   bornes:
     liquidation.date_effet: [null, 1991-01-01]
+    pension.echeance: [null, 1991-01-01]
   contenu:
-    droit: une pension du régime spécial, dont les règles ne sont pas lues
+    droit: >-
+      la pension du régime spécial, que la compagnie sert par sa caisse de retraites selon
+      son règlement des retraites, non lu ; l'article 61 du décret n° 46-1378, puis le 9°
+      de R. 711-1, maintiennent le régime
+    partants: >-
+      l'agent qui quitte la compagnie sans droit à pension relève de la coordination :
+      décret n° 50-132, articles 1er à 3, puis D. 173-1 à D. 173-4. Le régime général lui
+      sert les avantages « dont ils auraient bénéficié sous le régime général [...] si ce
+      régime leur avait été applicable » pendant ses périodes à la compagnie d'après le 30
+      juin 1930 (article 2, D. 173-2), chaque régime supportant la charge de ses périodes
+      (article 3, D. 173-3), la compagnie servant sa part : 49/91, § 112, nomme « les
+      pensions de retraites de droit direct ou de droit dérivé servies par la CGE au 31
+      décembre 1990 en application des règles de coordination (art. D 173-1 et suivants) »,
+      sous le titre « Agents ayant accompli moins de quinze années de service à la CGE ».
+      Le conjoint survivant a la réversion de L. 353-1, aux mêmes conditions (D. 173-4)
+    lyonnais: >-
+      « le personnel de la région lyonnaise (effectif de 80 personnes environ) [...] a été
+      affilié au régime général dès le 1er janvier 1971 » (49/91, § 11) : ses années de
+      compagnie s'arrêtent au 31 décembre 1970
+    cotisation: >-
+      une retenue sur le traitement, « virée au compte spécial des retraités, visé à
+      l'article 52 », avec « l'allocation versée par la compagnie », dont le calcul n'est pas
+      publié (article 53, I) : 7 % sur les traitements dus depuis le 1er janvier 1984
+      (arrêté du 25 janvier 1984) ; 7,7 %, relevés de 0,2 point du 1er juillet 1987 au 30
+      juin 1988 (arrêté du 29 juin 1987), le passage de 7 à 7,7 % n'étant dans aucun arrêté
+      de l'index ; 7,9 % sur les traitements versés depuis le 1er juillet 1988 (arrêté du 21
+      juin 1988) ; 8,9 % depuis le 1er janvier 1989 (arrêté du 29 décembre 1988), jusqu'à
+      la fin du régime. L'agent détaché pour un mandat électif ou syndical garde ses années
+      de service s'il verse la même retenue (article 48)
   exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, dans la base de législation de la Cnav : les circulaires n° 49/91,
+    83/91 et 47/92 et les sept exposés du régime intégré de la compagnie, qui ne chiffrent
+    aucune pension du régime spécial ni aucune pension de coordination ; le 29 novembre
+    2026, les fac-similés du Journal officiel des 2 février 1984, 30 juin 1987, 30 juin
+    1988 et 31 décembre 1988, dont les annexes ne publient du règlement que les articles
+    sur la retenue
+- id: pensions_en_cours_converties
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - id: LEGIARTI000006696468
+    article: loi n° 91-73 du 18 janvier 1991, article 17
+    publie_le: 1991-01-20
+    en_vigueur: 1991-01-20
+    citation: >-
+      « A compter du 1er janvier 1991, les salariés et les anciens salariés de la Compagnie
+      générale des eaux et leurs ayants droit [...] sont affiliés ou pris en charge par le
+      régime général de sécurité sociale [...]. Il est mis fin à compter de la même date au
+      régime spécial de la Compagnie générale des eaux » (I) ; les obligations du régime
+      spécial envers ses bénéficiaires au 31 décembre 1990 « sont transférées au régime
+      général de sécurité sociale dans la limite des règles qui sont propres à celui-ci
+      concernant l'âge de l'ouverture du droit, la durée maximale d'assurance et le montant
+      maximal de la pension » (III)
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006775865
+    article: décret n° 91-408 du 26 avril 1991, article 10
+    publie_le: 1991-05-03
+    en_vigueur: 1991-05-03
+    citation: >-
+      « Le montant annuel de cette rente est fixé à 64 650 F pour les personnes justifiant
+      d'une durée d'assurance d'au moins 150 trimestres. Pour les personnes justifiant
+      d'une durée d'assurance inférieure, ce montant est réduit à autant de
+      cent-cinquantièmes qu'elles justifient de trimestres d'assurance. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006775866
+    article: décret n° 91-408, article 11
+    publie_le: 1991-05-03
+    en_vigueur: 1991-05-03
+    citation: >-
+      « Le montant de la rente de réversion est déterminé en appliquant à la rente de droit
+      direct dont eût bénéficié l'assuré au 1er janvier 1991 si les dispositions de
+      l'article 10 lui avaient été applicables le taux fixé pour les pensions de réversion
+      du régime général. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006775867
+    article: décret n° 91-408, article 12
+    publie_le: 1991-05-03
+    en_vigueur: 1991-05-03
+    citation: >-
+      « Pour les personnes visées au 1° ci-dessus, l'entrée en jouissance de la rente est
+      fixée au premier jour du mois suivant leur soixantième anniversaire. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006775868
+    article: décret n° 91-408, article 13
+    publie_le: 1991-05-03
+    en_vigueur: 1991-05-03
+    citation: >-
+      « La rente de réversion prend effet lorsque les intéressés satisfont aux conditions
+      définies pour l'ouverture du droit à pension de réversion du régime général »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006775869
+    article: décret n° 91-408, article 14
+    publie_le: 1991-05-03
+    en_vigueur: 1991-05-03
+    citation: >-
+      « Les dispositions de l'article 10 sont applicables aux titulaires d'une pension de
+      retraite servie au 31 décembre 1990 par la Compagnie générale des eaux en application
+      de l'article D. 173-1 du code de la sécurité sociale. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006775870
+    article: décret n° 91-408, article 15
+    publie_le: 1991-05-03
+    en_vigueur: 1991-05-03
+    citation: >-
+      « Les dispositions de l'article 11 sont applicables aux titulaires d'une pension de
+      réversion servie au 31 décembre 1990 par la Compagnie générale des eaux en
+      application de l'article D. 173-1 du code de la sécurité sociale. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006775877
+    article: décret n° 91-408, article 22
+    publie_le: 1991-05-03
+    en_vigueur: 1991-05-03
+    citation: >-
+      « La Caisse nationale d'assurance vieillesse des travailleurs salariés est chargée de
+      la détermination du montant, au 1er janvier 1991, de la rente due ou garantie au titre
+      des articles 10, 12 et 14. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006775878
+    article: décret n° 91-408, article 23
+    publie_le: 1991-05-03
+    en_vigueur: 1991-05-03
+    citation: >-
+      « La Compagnie générale des eaux est autorisée à faire l'avance, au plus tard jusqu'au
+      31 décembre 1991, des prestations dues par le régime général en application des titres
+      Ier et II. »
+    lu_le: 2026-11-24
+  nee_de: LEGIARTI000006696468
+  bornes:
+    liquidation.date_effet: [null, 1991-01-01]
+    pension.echeance: [1991-01-01, null]
+  contenu:
+    droit: >-
+      la pension de la compagnie servie au 31 décembre 1990, au titre du régime spécial ou
+      de la coordination (articles 10 et 14), devient une rente de l'assurance vieillesse du
+      régime général : « à jouissance immédiate » au 1er janvier 1991 pour les pensionnés «
+      âgés d'au moins soixante ans à cette dernière date » (article 10), différée sinon au
+      « premier jour du mois suivant [son] soixantième anniversaire » (article 12, 1°), « ou
+      au jour même du 60e anniversaire pour les personnes nées le premier jour d'un mois »
+      (83/91, § 122)
+    montant: >-
+      « 64 650 F pour les personnes justifiant d'une durée d'assurance d'au moins 150
+      trimestres », réduit « à autant de cent-cinquantièmes qu'elles justifient de
+      trimestres » (article 10) : 50 % d'un salaire de référence de 129 300 F, « 98,66 % du
+      salaire plafond annuel moyen du régime général en 1990 », par la formule « 129 300 F
+      x 50 x n / 100 X 150 » (49/91, § 21), dont le montant « n'est pas arrondi » (§ 22)
+    duree_retenue: >-
+      article 10, troisième à sixième alinéas : 1° les périodes du 1er juillet 1930 au 31
+      décembre 1990 « telles qu'elles ont été validées par le régime spécial pour le calcul
+      de sa pension », le service national légal seulement s'il suit une affiliation, «
+      retenues de date à date, le nombre de trimestres correspondant étant arrondi au
+      chiffre immédiatement inférieur ou supérieur selon que le nombre de jours restant est
+      soit inférieur, soit égal ou supérieur à quarante-cinq » ; 2° les arrêts de travail
+      que la compagnie a indemnisés (D. 172-6) ; 3° les périodes des 2°, 3°, 5° et 6° de
+      L. 351-3 ; 4° les majorations de L. 351-4 et L. 351-5, ces deux dernières sous réserve
+      qu'aucun régime ne les compte déjà ; au plus « 4 [...] au titre d'une année civile et
+      [...] 150 » en tout ; « Les bonifications de durée d'assurance accordées par le
+      régime spécial sont exclues du calcul de la rente. » La Cnav soustrait jour, mois et
+      année en mois de trente jours, et arrondit sur le total des périodes discontinues
+      (49/91, § 11 et § 141) ; une année à temps partiel ne compte, pour la rente, que «
+      deux trimestres si le pourcentage de la durée du temps de travail est de 50 % ou 60 %
+      », « trois trimestres si [...] 75 % ou 80 % » (§ 12)
+    majorations: >-
+      la rente est assortie des majorations de L. 351-10 (premier alinéa), L. 351-12, L.
+      351-13 et L. 355-1 (deuxième alinéa) (article 10, septième alinéa). Le minimum de
+      L. 351-10 reste sans effet, « le montant de la rente garantie dépassant en l'état
+      actuel de la réglementation le montant du minimum contributif » (83/91, § 1112 C).
+      Quand l'assuré a une pension du régime général, la majoration pour conjoint à charge
+      et celle pour tierce personne s'attachent à cette pension (§ 1121 D), la première
+      proratisée sur « la totalité de leur durée d'assurance à la CGE et au régime général
+      » : « 128/150 » pour 120 trimestres à la compagnie et 8 au régime général
+    prestation_globale: >-
+      « La prestation à servir par le régime général est calculée en faisant masse de la
+      pension du régime général (tous les éléments compris) et de la rente garantie ; le
+      montant global n'est pas arrondi » ; « L'adjonction de la rente garantie ne peut
+      modifier le montant de la pension de droit direct du régime général » ; « Le cumul
+      intégral de la pension du régime général au maximum [...] et de la rente garantie a
+      été admis : il peut donc être supérieur à 50 % du salaire plafond de sécurité sociale
+      » ; « Cet ensemble de prestations peut rémunérer une durée d'assurance supérieure à
+      150 trimestres » (83/91, § 1121 B et E). La Cnav compare la retraite et la rente «
+      séparément au minimum et au maximum » (exposé « Rente garantie », 2025)
+    reversion: >-
+      la pension de réversion de la compagnie servie au 31 décembre 1990 devient une rente
+      de réversion, immédiate si le conjoint remplit au 1er janvier 1991 les conditions de
+      la réversion du régime général (article 11), différée jusqu'à ce qu'il les remplisse
+      sinon (article 13) ; la Cnav l'ouvre aux conjoints « âgées de 55 ans au moins au 1er
+      janvier 1991 » qui remplissent « Toutes les conditions exigées dans le régime général
+      » (83/91, § 211 et § 2111). Son montant est le taux des pensions de réversion du
+      régime général appliqué à la rente de l'article 10 : 52 % en 1991, soit 33 618 F par
+      an pour 64 650 F ; porté au minimum de l'allocation aux vieux travailleurs salariés,
+      entier ou en soixantièmes, « 33 618 F x 60 [/ 150] = 13 447,20 F portée à 15 245,00 F
+      par an au 1er janvier 1991 » ; sans dépasser « 52 % du maximum qui était opposable à
+      l'agent décédé, c'est-à-dire 26 % du salaire plafond » (83/91, § 2113). Des
+      majorations de L. 353-1 et L. 353-5 (article 11), la Cnav ne sert que celle de 10 %
+      pour enfants, les pensionnés de la compagnie ne faisant pas valoir, « En accord avec la
+      CGE », celle de L. 353-5 (§ 2114)
+    revalorisation: >-
+      « Le montant de la rente déterminé en application des alinéas 2 à 6 est revalorisé
+      dans les mêmes conditions que celles fixées pour les pensions de vieillesse du régime
+      général » (article 10, huitième alinéa) : « majorée aux mêmes dates et selon les
+      mêmes taux que les pensions du régime général » (49/91, § 28), par les coefficients «
+      parus postérieurement au 1er janvier 1991 » (83/91, § 125) ; depuis 1994, le premier
+      des deux coefficients annuels s'applique « aux rentes résultant de la prise en charge
+      des droits des assurés ayant appartenu à un régime intégré au régime général »
+      (103/93, § 31)
+    caisse: >-
+      la Cnav fixe le montant au 1er janvier 1991 (article 22), la compagnie demandant la
+      rente pour ses pensionnés, dans les droits desquels elle est subrogée ; elle en a fait
+      l'avance « au plus tard jusqu'au 31 décembre 1991 » (article 23), prorogée par
+      l'administration, la Cnav prenant le paiement de mai à juillet 1992 (circulaire 47/92,
+      § 11)
+    parametres:
+      rente_entiere_francs_1991: 64650
+      salaire_de_reference_francs_1991: 129300
+      taux: 0.50
+      trimestres_de_la_rente_entiere: 150
+      trimestres_par_annee_civile: 4
+      jours_d_arrondi_au_trimestre_superieur: 45
+      debut_des_periodes: 1930-07-01
+      fin_des_periodes: 1990-12-31
+      fin_des_periodes_lyonnaises: 1970-12-31
+      age_de_la_rente_immediate: 60
+      fiabilite: haute
+  unites:
+    rente: >-
+      francs par an au 1er janvier 1991, non arrondis ; en euros depuis 2002, à 6,55957
+      francs l'euro ; revalorisée par les coefficients des pensions du régime général
+      postérieurs au 1er janvier 1991
+    trimestres: entiers, de 0 à 150, quatre au plus par année civile
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    sept exemples TROUVÉS mais non versés : ceux des circulaires Cnav n° 49/91 (§ 141,
+    durées de 141, 132, 135 et 150 trimestres) et 83/91 (§ 2113, réversion de 150 et de
+    60 trimestres ; § 1121 D, majoration pour conjoint de 128/150), refaits par
+    `outils/rente_cge.py` et ses vingt-cinq tests, attendent au dossier du projet
+    (`architecture/compagnie-generale-des-eaux/depot/tests/temoins/exemples_officiels_proposes.yaml`)
+    que l'oracle sache rejouer des périodes au jour et quatre grandeurs neuves
+    (trimestres de la rente, réversion avant minimum et au 1er janvier 1991, prorata de
+    la majoration pour conjoint) ; aucun autre trouvé
 - id: rentes_de_transfert
   statut: lue
   textes:
-  - {id: JORFARTI000001952341, article: "loi n° 91-73 du 18 janvier 1991, article 17", publie_le: 1991-01-20, en_vigueur: 1991-01-01}
-  - {id: JORFARTI000001543934, article: "décret n° 91-408 du 26 avril 1991, article 10", publie_le: 1991-05-03}
-  - {id: JORFARTI000000965964, article: "décret n° 91-408, article 10, alinéas 2 et suivants", publie_le: 1991-05-03}
-  - {id: JORFARTI000001737987, article: "décret n° 91-408, article 11", publie_le: 1991-05-03}
-  - {id: JORFARTI000002297422, article: "décret n° 91-408, article 12", publie_le: 1991-05-03}
-  - {id: JORFARTI000001737988, article: "décret n° 91-408, article 13", publie_le: 1991-05-03}
-  - {id: JORFARTI000001737989, article: "décret n° 91-408, article 16", publie_le: 1991-05-03}
-  - {id: JORFARTI000001348274, article: "décret n° 91-408, article 18", publie_le: 1991-05-03}
-  nee_de: JORFARTI000001952341
+  - id: LEGIARTI000006696468
+    article: loi n° 91-73 du 18 janvier 1991, article 17
+    publie_le: 1991-01-20
+    en_vigueur: 1991-01-20
+    citation: >-
+      « Il est mis fin à compter de la même date au régime spécial de la Compagnie générale
+      des eaux » (I) ; « Pour celles des obligations mentionnées au paragraphe III
+      ci-dessus qui ne sont pas prises en charge par le régime général de sécurité sociale,
+      la Compagnie générale des eaux pourvoit, à compter du 1er janvier 1991, aux
+      couvertures complémentaires nécessaires » (IV)
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006775865
+    article: décret n° 91-408 du 26 avril 1991, article 10
+    publie_le: 1991-05-03
+    en_vigueur: 1991-05-03
+    citation: >-
+      « La prise en compte des périodes visées aux 1°, 2°, 3° et 4° ci-dessus ne peut avoir
+      pour effet de porter à un chiffre supérieur à 4 le nombre de trimestres d'assurance
+      valable au titre d'une année civile et à 150 le nombre global de trimestres
+      d'assurance retenu pour le calcul de la rente. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006775867
+    article: décret n° 91-408, article 12
+    publie_le: 1991-05-03
+    en_vigueur: 1991-05-03
+    citation: >-
+      « 2° Aux personnes ayant été affiliées au régime spécial de la Compagnie générale des
+      eaux et dont les droits à retraite correspondant à cette affiliation n'ont pas été
+      liquidés, au 31 décembre 1990 [...]. Pour les personnes visées au 2° ci-dessus,
+      l'entrée en jouissance de la rente est fixée dans les conditions définies pour les
+      pensions de vieillesse du régime général. Lorsque les intéressés ont par ailleurs
+      acquis des droits à pension de vieillesse du régime général, la date d'entrée en
+      jouissance de la rente coïncide avec celle fixée pour cette pension. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006775871
+    article: décret n° 91-408, article 16, rédaction d'origine
+    publie_le: 1991-05-03
+    en_vigueur: 1991-05-03
+    citation: >-
+      « La rente visée au premier alinéa de l'article 12 due aux personnes dont la pension
+      de vieillesse du régime général de sécurité sociale est liquidée dans le cadre de
+      l'article L. 351-15 du code de la sécurité sociale est servie dans les mêmes
+      conditions que celles fixées pour cette pension. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006775872
+    article: décret n° 91-408, article 17
+    publie_le: 1991-05-03
+    en_vigueur: 1991-05-03
+    citation: >-
+      « Les conjoints survivants des personnes bénéficiant ou susceptibles de bénéficier
+      d'un avantage de droit direct en application des articles 4 à 6, 10, 12 et 14 et
+      décédées postérieurement au 31 décembre 1990 ont droit, le cas échéant, à
+      l'allocation de veuvage »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006775873
+    article: décret n° 91-408, article 18
+    publie_le: 1991-05-03
+    en_vigueur: 1991-05-03
+    citation: >-
+      « La Compagnie générale des eaux prend en charge, pour ceux de ses salariés qui
+      relevaient antérieurement au 1er janvier 1991 du régime spécial [...], une partie de
+      la cotisation des intéressés affectée au risque vieillesse. »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006775877
+    article: décret n° 91-408, article 22
+    publie_le: 1991-05-03
+    en_vigueur: 1991-05-03
+    citation: >-
+      « Lorsque la personne susceptible de bénéficier de l'une des prestations visées à
+      l'alinéa précédent a par ailleurs acquis des droits directs ou dérivés [...] au titre
+      de l'assurance vieillesse du régime général de sécurité sociale, la liquidation et le
+      service de cette prestation sont assurés par la caisse qui a ou aura la charge du
+      service de ces droits. »
+    lu_le: 2026-11-24
+  - id: JORFTEXT000000864974
+    article: arrêté du 26 avril 1991 fixant la contribution de la Compagnie générale des eaux au régime général, notice
+    publie_le: 1991-05-03
+    citation: >-
+      « LA CONTRIBUTION DE LA COMPAGNIE GENERALE DES EAUX AU REGIME GENERAL DE LA SECURITE
+      SOCIALE [...] EST FIXEE A 40 MILLIONS DE FRANCS »
+    lu_le: 2026-11-24
+  nee_de: LEGIARTI000006696468
   bornes:
     liquidation.date_effet: [1991-01-01, null]
   contenu:
-    principe: >-
-      « Il est mis fin à compter de la même date au régime spécial » ; les obligations
-      envers les bénéficiaires au 31 décembre 1990 sont transférées au régime général
-      « dans la limite des règles qui sont propres à celui-ci concernant l'âge de
-      l'ouverture du droit, la durée maximale d'assurance et le montant maximal de la
-      pension » (article 17, I et III)
-    rente_immediate: >-
-      aux titulaires d'une pension de retraite au 31 décembre 1990 âgés d'au moins
-      soixante ans : « Le montant annuel de cette rente est fixé à 64650 F pour les
-      personnes justifiant d'une durée d'assurance d'au moins 150 trimestres », réduit
-      « à autant de cent-cinquantièmes qu'elles justifient de trimestres » (article 10)
-    duree_retenue: >-
-      les périodes du 1er juillet 1930 au 31 décembre 1990 validées par le régime
-      spécial, de date à date, arrondies au trimestre selon que le reste atteint
-      quarante-cinq jours ; les arrêts de travail indemnisés par la compagnie ; les
-      périodes de L. 351-3 et les majorations de L. 351-4 et L. 351-5 que le régime
-      général aurait accordées ; quatre trimestres au plus par année, et rien de ce
-      qu'un autre régime compte déjà (article 10)
-    rente_differee: >-
-      liquidée au 1er janvier 1991 et calculée de même pour les pensionnés de moins de
-      soixante ans, servie au premier jour du mois qui suit leur soixantième
-      anniversaire, et pour les affiliés dont les droits n'étaient pas liquidés, servie
-      à la date d'effet de leur pension du régime général (article 12)
+    droit: >-
+      l'affilié dont les droits n'étaient pas liquidés au 31 décembre 1990, ni par le
+      régime spécial ni par la coordination, a une rente différée, « liquidée au 1er
+      janvier 1991 », dont le montant est « déterminé et revalorisé dans les conditions
+      définies aux alinéas 2 à 6 et 8 de l'article 10 » (article 12, 2°) : 64 650 F pour
+      cent cinquante trimestres validés, en cent-cinquantièmes au-dessous, comptés comme le
+      dit la version pensions_en_cours_converties, « et ce, quelle que soit la durée de
+      leurs services » (83/91, § 121). Les périodes de l'agent parti avant 1978 sans droit,
+      dont la compagnie n'a pas d'archives, sont reconstituées à sa demande par sa caisse
+      de retraites, qui calcule la rente au 1er janvier 1991 et la notifie (49/91, § 24)
+    entree_en_jouissance: >-
+      « dans les conditions définies pour les pensions de vieillesse du régime général » ;
+      quand l'intéressé a des droits au régime général, elle « coïncide avec celle fixée
+      pour cette pension » (article 12) : la rente suit la pension du régime général,
+      retraite anticipée comprise, « au plus tôt à l'âge de 55 ans » pour l'assuré
+      handicapé (lettre Cnav du 18 avril 2005, qui renvoie pour la carrière longue à une
+      lettre du 31 mars 2005, non lue). Sans droit au régime général, à l'âge de L. 351-1,
+      que le renvoi lit
+    periode_transitoire: >-
+      la compagnie « a continué d'attribuer des retraites jusqu'au 30/04/1992 » (exposé «
+      Intégration », 2025) : à l'agent « devenu titulaire entre le 1er janvier 1991 et le 30
+      avril 1992 d'une pension de retraite servie par la CGE », la Cnav transpose l'article
+      10 : la rente part de « celui de la pension de retraite servie par la CGE » (47/92,
+      § 2121 et § 2221), au « premier jour du mois suivant le 60° anniversaire » pour l'agent
+      plus jeune (§ 2131), et, s'il n'a pas demandé sa pension du régime général, « sans
+      pouvoir être antérieur au 60ème anniversaire de l'assuré » (§ 2231)
+    prestation_globale: >-
+      la rente s'ajoute à la pension du régime général sans la modifier, et l'ensemble peut
+      dépasser le maximum et rémunérer plus de cent cinquante trimestres, comme dans la
+      version pensions_en_cours_converties (83/91, § 1121 B et E, que le § 121 étend à la
+      rente différée) ; au point de départ, la rente revalorisée depuis 1991 est comparée
+      au minimum et au maximum des pensions « selon la réglementation en vigueur dans le
+      régime général » à cette date (§ 125). Les trimestres de la compagnie comptent dans la
+      durée d'assurance du régime général : le relevé porte quatre trimestres pour chaque
+      année à temps partiel « en vue de sauvegarder les droits ultérieurs des actifs à la
+      pension du régime général au taux plein au sens de l'article L.351-1 » (49/91, § 12)
+    majorations: >-
+      celles du septième alinéa de l'article 10, « appréciés à la date d'entrée en
+      jouissance de la rente » (article 12) ; la majoration pour conjoint à charge et celle
+      pour tierce personne s'attachent à la pension du régime général quand l'assuré en a
+      une (83/91, § 121 et § 1121 D)
     reversion: >-
-      au taux des pensions de réversion du régime général appliqué à la rente que
-      l'assuré aurait eue, immédiate si les conditions du régime général sont remplies
-      au 1er janvier 1991, différée sinon, majorée selon L. 353-1 et L. 353-5
-      (articles 11 et 13)
+      « La rente est réversible dans les conditions d'ouverture de droit et de service et
+      au taux définis pour les pensions de réversion du régime général » (article 10,
+      dixième alinéa, que l'article 12 rend applicable) : 52 % avant le 1er janvier 1995, 54 %
+      depuis, au minimum de l'allocation aux vieux travailleurs salariés, entier ou en
+      soixantièmes,
+      et sous le plafond de ressources depuis le 1er juillet 2004 (exposé « Rente de
+      réversion garantie », 2025) ; à défaut de réversion, l'allocation de veuvage
+      (article 17)
     retraite_progressive: >-
-      les périodes d'affiliation postérieures au 30 juin 1930 comptent pour la retraite
-      progressive de L. 351-15, la rente étant servie comme la pension (article 16)
-    cotisation: >-
-      la compagnie prend en charge, pour ses salariés qui relevaient du régime spécial,
-      la différence entre la cotisation vieillesse du régime général et celle qui
-      résulterait du taux salarial appliqué à l'assiette du régime spécial (article
-      18) ; elle verse au régime général une contribution de 40 millions de francs
-      (arrêté du 26 avril 1991)
+      les périodes d'affiliation au régime spécial d'après le 30 juin 1930 comptent pour la
+      retraite progressive, et la rente « est servie dans les mêmes conditions que celles
+      fixées pour cette pension » (article 16)
+    cumul: >-
+      « Le service de la rente garantie est soumis à la condition de cessation d'activité
+      [...]. La rente garantie est servie seule, si la retraite du régime général est
+      suspendue en raison de la reprise de l'activité salariée » (exposé « Rente garantie
+      », 2025, qui cite 83/91 et 34/98)
+    revalorisation: >-
+      comme les pensions de vieillesse du régime général, par leurs coefficients postérieurs
+      au 1er janvier 1991, jusqu'à l'entrée en jouissance puis après (83/91, § 125), le
+      premier des deux coefficients annuels depuis 1994 (103/93, § 31), y compris, en 2020,
+      la modulation du coefficient selon le montant mensuel des pensions de l'assuré, rente
+      comprise, que porte la fiche de la revalorisation des pensions
+    rachat: >-
+      les trimestres qui ont servi de base au calcul de la rente « doivent être totalisés
+      avec les trimestres d'assurance retenus par le régime général pour l'application des
+      règles de limitation du rachat », 80 ou 150 trimestres (79/93, § 112)
     au_dela: >-
-      « Pour celles des obligations […] qui ne sont pas prises en charge par le régime
-      général », la compagnie « pourvoit » aux couvertures complémentaires par une
-      institution de prévoyance et un accord d'entreprise qui se substitue à la
-      convention collective du 22 mai 1969 (article 17, IV)
+      ce que le régime général ne prend pas en charge, la compagnie y « pourvoit » par une
+      institution du titre III du livre VII et par « un accord collectif d'entreprise [...]
+      qui se substituera aux stipulations de la convention collective du 22 mai 1969
+      relatives au régime spécial », un décret y suppléant à défaut d'accord avant le 31
+      mars 1991 (article 17, IV) ; le décret n° 91-408 nomme ces « prestations de retraite
+      servies par la Compagnie générale des eaux [...] en complément » (article 9, 3°, et
+      article 3, 2°), et la Cnav la caisse des retraites de la compagnie « dite " caisse
+      chapeau " » (47/92, § 131). Ni l'accord ni le décret supplétif ne sont lus ; l'avenant
+      du 24 septembre 1991 étend la convention des cadres de 1947 à la compagnie (arrêté du
+      2 novembre 1992), sans que l'index dise s'il valide les années d'avant 1991
+    cotisation: >-
+      depuis 1991, le salarié venu du régime spécial cotise au régime général au taux de
+      droit commun, la compagnie prenant en charge la différence entre cette cotisation et
+      celle de son taux salarial appliqué à l'assiette du régime spécial (article 18),
+      avantage qui n'entre pas dans l'assiette (article 17, V) ; la compagnie a versé au
+      régime général une contribution de 40 millions de francs au titre du transfert
+      (arrêté du 26 avril 1991)
+    renvois:
+    - fiche: age_legal_par_generation
+      valeur: age
+      de: assure
+      date: liquidation.date_effet
+      texte: LEGIARTI000006775867
+    parametres:
+      rente_entiere_francs_1991: 64650
+      salaire_de_reference_francs_1991: 129300
+      taux: 0.50
+      trimestres_de_la_rente_entiere: 150
+      trimestres_par_annee_civile: 4
+      jours_d_arrondi_au_trimestre_superieur: 45
+      debut_des_periodes: 1930-07-01
+      fin_des_periodes: 1990-12-31
+      fin_des_periodes_lyonnaises: 1970-12-31
+      fin_de_la_periode_transitoire: 1992-05-01
+      fiabilite: haute
   unites:
-    rente: francs par an en 1991, revalorisés comme les pensions du régime général
+    rente: >-
+      francs par an au 1er janvier 1991, non arrondis ; en euros depuis 2002, à 6,55957
+      francs l'euro ; revalorisée par les coefficients des pensions du régime général
+      postérieurs au 1er janvier 1991
+    trimestres: entiers, de 0 à 150, quatre au plus par année civile
   exemples: aucun trouvé
+  exemples_cherches: >-
+    les quatre exemples de durée et de majoration pour conjoint des circulaires n° 49/91
+    et 83/91, communs à la version pensions_en_cours_converties, attendent au dossier du
+    projet que l'oracle sache les rejouer ; aucune rente différée revalorisée chiffrée
+textes_sans_effet:
+- id: LEGIARTI000006752040
+  reference: code de la sécurité sociale, R. 711-1, rédaction du 17 mai 1991
+  motif: >-
+    le décret n° 91-489 ôte la compagnie de la liste, désormais « 9°) la Banque de France ;
+    10°) le Théâtre national de l'Opéra de Paris et la Comédie Française », après que la loi
+    a mis fin au régime au 1er janvier 1991 : la borne des versions est celle de la loi, et
+    rien de la rente n'en dépend
+- id: LEGIARTI000048031379
+  reference: code de la sécurité sociale, R. 711-1, rédaction du 1er septembre 2023
+  motif: >-
+    la liste, d'où la compagnie est sortie le 17 mai 1991, n'y change que pour la Banque de
+    France : « 9°) la Banque de France, pour les agents titulaires recrutés avant le 1er
+    septembre 2023 » (décret n° 2023-839)
+- id: LEGIARTI000006735522
+  reference: code de la sécurité sociale, D. 173-4, rédaction du 25 août 2004
+  motif: >-
+    elle ôte seulement la phrase « Le montant de la pension est déterminé sans tenir compte
+    de l'avantage de réversion dont le conjoint survivant est éventuellement titulaire au
+    titre du régime spécial de retraites dont relevait le de cujus » ; depuis 1991, la
+    compagnie n'a plus de régime spécial à coordonner, ses périodes valant une rente
+    (article 12 du décret n° 91-408)
+- id: LEGIARTI000047961850
+  reference: décret n° 91-408, article 16, rédaction du 1er septembre 2023
+  motif: >-
+    le renvoi passe de L. 351-15 à L. 161-22-1-5, où le décret n° 2023-753 range la
+    retraite progressive ; la règle reste mot pour mot : la rente « est servie dans les
+    mêmes conditions que celles fixées pour cette pension »
+textes_a_relire:
+- id: JORFTEXT000000528223
+  reference: arrêté du 2 novembre 1992 portant extension et élargissement de l'avenant du 24 septembre 1991 à la convention collective nationale du 14 mars 1947, JO du 11 novembre 1992
+  publie_le: 1992-11-11
+  question: >-
+    l'avenant étend le régime des cadres à la compagnie : valide-t-il les années d'avant
+    1991, et pour quels points ? L'index ne porte ni son texte ni l'avis du 5 novembre 1991
+    qu'il vise
+approximations:
+- version: [pensions_en_cours_converties, rentes_de_transfert]
+  ecart: >-
+    la durée se compte au trimestre civil, quatre par année d'affiliation, et non de date
+    à date avec un arrondi à quarante-cinq jours sur le total des périodes (article 10,
+    troisième alinéa, 1°) : un trimestre au plus d'écart
+  effet: 431 F par an au plus en 1991 (un cent-cinquantième de 64 650 F), 65,71 €
+- version: [pensions_en_cours_converties, rentes_de_transfert]
+  ecart: >-
+    le temps partiel compte deux ou trois trimestres par an pour la rente et quatre pour
+    le taux plein (49/91, § 12), ce que la saisie ne distingue pas ; les majorations de
+    durée et de montant de l'article 10, septième alinéa, la réversion à 52 % portée au
+    minimum, et la majoration pour conjoint à charge ne sont pas servies
+  effet: non mesuré
+- version: [pensions_en_cours_converties]
+  ecart: >-
+    la pension servie au 31 décembre 1990 n'est pas remplacée, à l'échéance du 1er janvier
+    1991, par la rente immédiate : le modèle sert la pension d'effet antérieur sur la ligne
+    supposée du régime spécial
+  effet: non mesuré
+- version: [regime_special, pensions_en_cours_converties, rentes_de_transfert]
+  ecart: >-
+    le complément que la compagnie sert depuis 1991 par sa caisse de retraites et un
+    accord d'entreprise (loi n° 91-73, article 17, IV) n'est pas lu, ni servi ; l'agent
+    reçoit l'Arrco des seules années d'après 1990
+  effet: non mesuré, l'accord n'étant pas lu
+- version: [regime_special]
+  ecart: >-
+    le modèle sert à la pension prenant effet avant 1991 la rente qui la remplace au
+    1er janvier 1991, ramenée par les prix, à soixante ans, quelle que soit la durée,
+    faute du règlement des retraites ; la condition de quinze années de service et la
+    coordination du partant (D. 173-1 à D. 173-4) ne sont pas posées
+  effet: non mesuré, le règlement n'étant pas lu
+invariants:
+- la rente de n trimestres vaut n/150 de la rente entière, 64 650 F au 1er janvier 1991
+- au plus 150 trimestres pour la rente, et quatre par année civile
+- >-
+  le minimum contributif ne relève jamais la rente, la rente entière dépassant le minimum
+  entier, et les deux se réduisant en cent-cinquantièmes (83/91, § 1112 C)
+effet: >-
+  L'agent de la compagnie entré avant 1991 : ses années d'avant 1991 valent une rente
+  forfaitaire du régime général, 64 650 F au 1er janvier 1991 pour cent cinquante
+  trimestres, sans lien avec son salaire, que le modèle sert depuis le 3 décembre 2026
+  (statut `agent_compagnie_generale_eaux`) ; avant, faute de statut, il le simulait en
+  salarié du privé, régime général sur son salaire et points Arrco. L'agent né en mars 1935,
+  à la compagnie de 1955 à 1990 puis au régime général jusqu'en 1994, reçoit en avril 1995
+  10 253,78 € de rente (144/150) et la pension du régime général de ses seize trimestres
+  d'après 1990, au taux plein. Ce que la compagnie sert au-delà n'est pas lu.
 sources:
-  lu_le: 2026-11-12
-  prochaine_relecture: 2027-10-04
-  a_relire:
-  - >-
-    Le décret ne dit pas d'où viennent les 64 650 F : ce n'est pas la moitié du plafond
-    annuel de 1990, que la série du dépôt donne à 131 040 F (19 977 euros), ni la pension
-    maximale du régime général, 64 800 F au 1er janvier 1990, 66 240 F au 1er juillet,
-    68 040 F au 1er janvier 1991 (barème de la Cnav, lu le 8 octobre 2026). Chercher son
-    origine avant de l'écrire comme une règle qu'un autre transfert pourrait suivre.
-  - >-
-    Lire l'accord d'entreprise substitué à la convention du 22 mai 1969, et l'arrêté du
-    2 novembre 1992 étendant la convention de 1947 à la compagnie, pour savoir ce que
-    les cadres et les autres salariés ont reçu au-delà de la rente.
+  lu_le: 2026-11-29
+  prochaine_relecture: 2027-11-29
   lectures:
-  - type: jorf
-    reference: >-
-      loi n° 91-73 du 18 janvier 1991, article 17 (JORFARTI000001952341) ; décret
-      n° 91-408 du 26 avril 1991 (JORFTEXT000000504104), articles 3 à 23, que l'index
-      range sous le titre « Décret du 26 avril 1991 portant délégation de signature » ;
-      arrêté du 26 avril 1991 (JORFTEXT000000864974)
-    date: 2026-10-04
   - type: legifrance
     reference: >-
-      décret n° 46-1378, article 61 (LEGIARTI000006761348) ; R. 711-1 du code de la
-      sécurité sociale, rédaction de 1985 (LEGIARTI000006752039)
-    date: 2026-10-04
+      index LEGI du dépôt : loi n° 91-73 du 18 janvier 1991, article 17
+      (LEGIARTI000006696468) ; décret n° 91-408 du 26 avril 1991, ses vingt-quatre articles
+      et les secondes rédactions de ses articles 9 et 16 ; décret n° 46-1378, article 61 ;
+      décret n° 50-132, articles 1er à 4 ; code de la sécurité sociale, D. 172-6, D. 173-1
+      à D. 173-4, R. 711-1, L. 351-1, L. 351-10 et R. 351-25 dans leurs rédactions de 1985
+      à 1991
+    date: 2026-11-24
+  - type: jorf
+    reference: >-
+      index JORF du dépôt : loi n° 91-73, article 17 (JORFARTI000001952341) ; notice du
+      décret n° 91-408 (JORFTEXT000000504104) ; les deux arrêtés du 26 avril 1991
+      (JORFTEXT000000864974, JORFTEXT000000864973) ; décret n° 91-489 du 14 mai 1991
+      (JORFTEXT000000866470) ; arrêté du 2 novembre 1992 (JORFTEXT000000528223) ; notices
+      des quatre arrêtés de 1984 à 1988 sur le règlement des retraites
+    date: 2026-11-24
+  - type: legifrance
+    reference: >-
+      fac-similés du Journal officiel du 2 février 1984 (numéro complémentaire), des 30 juin
+      1987 et 30 juin 1988 et du 31 décembre 1988, que Légifrance sert derrière un captcha,
+      téléchargés par le propriétaire le 29 novembre 2026 et lus : les quatre arrêtés sur le
+      règlement des retraites et leurs annexes ; le numéro principal du 2 février 1984 et le
+      second fichier du 31 décembre 1988 ne les portent pas
+    date: 2026-11-29
+    url: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000680990
+  - type: jorf
+    reference: >-
+      index JORF du dépôt : loi du 15 février 1941 sur l'approbation des règlements de
+      retraites (JORFTEXT000000313181) et loi du 3 juillet 1941 sur les retraites des
+      services concédés (JORFTEXT000000314596), notices ; index LEGI : arrêté du 29 décembre
+      1988 (LEGITEXT000006058694), sans ses annexes
+    date: 2026-11-29
+  - type: circulaire_cnav
+    reference: >-
+      circulaire Cnav n° 49/91 du 28 mai 1991, intégration du régime spécial de la
+      Compagnie générale des eaux au régime général (CR_CN_4991_28051991), lue le 24
+      novembre 2026
+    date: 1991-05-28
+    url: https://legislation.lassuranceretraite.fr/
+  - type: circulaire_cnav
+    reference: >-
+      circulaire Cnav n° 83/91 du 4 septembre 1991, même objet, droits directs et de
+      réversion (CR_CN_8391_04091991), lue le 24 novembre 2026
+    date: 1991-09-04
+    url: https://legislation.lassuranceretraite.fr/
+  - type: circulaire_cnav
+    reference: >-
+      circulaire Cnav n° 47/92 du 28 avril 1992, période transitoire du 1er janvier 1991 au
+      30 avril 1992 (CR_CN_4792_28041992), lue le 24 novembre 2026
+    date: 1992-04-28
+    url: https://legislation.lassuranceretraite.fr/
+  - type: circulaire_cnav
+    reference: >-
+      circulaire Cnav n° 79/93 du 31 août 1993, rachat de cotisations d'assurance
+      vieillesse, § 112 : les trimestres de la rente des régimes intégrés comptent pour les
+      limites du rachat (CR_CN_7993_31081993), lue le 24 novembre 2026
+    date: 1993-08-31
+    url: https://legislation.lassuranceretraite.fr/
+  - type: circulaire_cnav
+    reference: >-
+      circulaire Cnav n° 103/93 du 30 décembre 1993, réforme du calcul et de la
+      revalorisation des pensions au 1er janvier 1994, § 31 : le premier coefficient
+      s'applique aux rentes des régimes intégrés (CR_CN_10393_30121993), lue le 24 novembre
+      2026
+    date: 1993-12-30
+    url: https://legislation.lassuranceretraite.fr/
+  - type: circulaire_cnav
+    reference: >-
+      lettre Cnav du 18 avril 2005, retraite anticipée des assurés handicapés, trimestres
+      des régimes intégrés, paiement de la rente garantie (LE_CN_18042005), lue le 24
+      novembre 2026
+    date: 2005-04-18
+    url: https://legislation.lassuranceretraite.fr/
+  - type: circulaire_cnav
+    reference: >-
+      exposés de la Cnav sur le régime intégré de la compagnie, mis à jour le 24 octobre
+      2025 : intégration, rente garantie, rente de réversion garantie, majoration de la
+      rente de réversion, retraite de substitution garantie, allocation de veuvage, pension
+      de vieillesse de veuve ou de veuf (regime_integre_cge_*_ex), lus le 24 novembre 2026
+    date: 2025-10-24
+    url: https://legislation.lassuranceretraite.fr/
+  lectures_divergentes:
+  - >-
+    Le temps partiel : la circulaire 49/91, § 12, ne compte pour la rente que deux
+    trimestres par année travaillée à 50 ou 60 %, trois à 75 ou 80 %, les quatre du relevé
+    ne servant qu'au taux plein du régime général ; l'exposé « Rente garantie » de 2025 dit
+    que « Les années de travail à temps partiel étaient retenues pour 4 trimestres
+    d'assurance » pour calculer la rente. La fiche suit la circulaire, instruction aux
+    caisses de 1991 ; le montant inscrit au relevé de chaque assuré tranche son cas.
+  a_relire:
+  - >-
+    Le règlement des retraites de la compagnie lui-même : les quatre arrêtés de 1984 à 1988,
+    lus au fac-similé, n'en publient que les articles 48 et 53, sur la retenue ; la pension (âge,
+    durée, taux, article 27) et l'allocation de la compagnie (article 52) ne sont publiées
+    nulle part. Les demander à la caisse de retraites de la compagnie dirait la pension du
+    régime spécial (version regime_special) et ce que l'accord d'entreprise de 1991 a pu
+    garantir au-delà de la rente.
+  - >-
+    L'accord collectif d'entreprise substitué à la convention collective du 22 mai 1969,
+    ou le décret qui y aurait suppléé faute d'accord avant le 31 mars 1991 (article 17, IV),
+    et le règlement de la « caisse chapeau » : non trouvés dans les index.
+  - >-
+    L'avenant du 24 septembre 1991 étendant aux cadres de la compagnie la convention du 14
+    mars 1947, et l'avis du Journal officiel du 5 novembre 1991 : non trouvés ; et ce que
+    l'Arrco a fait des non-cadres.
+  - >-
+    La lettre Cnav du 31 mars 2005 sur la carrière longue et les trimestres des régimes
+    intégrés, que celle du 18 avril cite : non lue.
 historique:
 - >-
   2026-10-04 — née avec l'action 145. L'inventaire tenait la compagnie pour un régime
   « cité de mémoire » sans texte de retraite (docs/regimes.md) : la loi de 1991 et son
   décret le documentent.
-textes_sans_effet:
-- id: LEGIARTI000048031379
-  reference: R. 711-1 du code de la sécurité sociale, rédaction du 1er septembre 2023
-  motif: >-
-    la liste des régimes spéciaux, d'où la compagnie est sortie le 17 mai 1991, n'y
-    change que pour la Banque de France : « 9°) la Banque de France, pour les agents
-    titulaires recrutés avant le 1er septembre 2023 » (décret n° 2023-839)
-effet: >-
-  Les salariés de la compagnie entrés avant 1991, partis depuis : leurs années d'avant
-  1991 valent une rente forfaitaire du régime général, et non une pension calculée sur
-  leur salaire annuel moyen comme le simulerait le modèle.
+- >-
+  2026-11-24 — récrite au format de la note de décision 0009, à la demande du propriétaire
+  que chaque régime ait sa fiche remplie : trois versions sur la date d'effet et
+  l'échéance, chaque valeur citée à son texte et aux circulaires de la Cnav ; l'origine
+  des 64 650 F trouvée (49/91, § 21 : 50 % de 129 300 F, 98,66 % du plafond moyen de
+  1990) ; la coordination du partant d'avant 1991, la période transitoire de 1991-1992 et
+  le complément de la compagnie écrits ; sept exemples de la Cnav proposés.
+- >-
+  2026-11-29 — les fac-similés du Journal officiel de 1984 à 1988, téléchargés par le
+  propriétaire, lus : le règlement n'est publié que par ses articles sur la retenue (7 % en
+  1984, 7,7 % en 1987, 7,9 % en 1988, 8,9 % en 1989), non par sa pension, qui reste
+  supposée.
+- >-
+  2026-12-03 — intégrée au modèle : statut `agent_compagnie_generale_eaux`, la rente servie
+  par le fichier du régime, revalorisée comme les pensions du régime général ; la fiche
+  passe `approchee`, ses approximations dites.
+reformes: []
