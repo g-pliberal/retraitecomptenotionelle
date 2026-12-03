@@ -50,3 +50,9 @@ et de l'Agirc qui la refait depuis 1998, non servi ; le remplacement, à
 l'échéance du 1er janvier 1998, de la pension du pensionné de 1997 par la
 rente immédiate ; la durée de date à date ; la revalorisation de 2020 par
 tranche, qui lit la rente seule.
+
+**Le rouge de l'envoi.** La course de GitHub sur `f254c55` a rougi d'un seul
+test : le balayage des témoins de simulation, qui veut chaque statut témoigné
+(`test_le_balayage_des_temoins_couvre_tous_les_statuts`, de la suite du site,
+non de la rapide). Le statut entre à `scripts/construire_temoins.py`, et ses
+témoins sont faits ; réparé dans la demi-heure.
