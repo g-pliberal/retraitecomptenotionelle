@@ -82,6 +82,9 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.ref_name }}
+          # Assez d'histoire pour retrouver le dernier main publié (« Ce qui
+          # a bougé », plus bas).
+          fetch-depth: 200
 
       # Le commit de la course : celui que chaque travail reprend.
       - name: Les sources de la course
@@ -153,13 +156,17 @@ jobs:
             cp .cache/fabrique.json "$RUNNER_TEMP/fabrique/fabrique.json"
           fi
 
-      # Ce que les témoins ont bougé, et la plus grande pension qui bouge,
-      # chiffrée, que le verdict reprend (geste 6 du diagnostic du 2 décembre
-      # 2026) ; son échec n'arrête pas la course.
+      # Ce que les témoins ont bougé depuis les derniers fichiers que la course
+      # a publiés — l'envoi porte souvent ses témoins refaits —, et la plus grande
+      # pension qui bouge, chiffrée, que le verdict reprend (geste 6 du
+      # diagnostic du 2 décembre 2026) ; son échec n'arrête pas la course.
       - name: Ce qui a bougé
         if: steps.fabriquer.outcome == 'success'
         continue-on-error: true
-        run: python scripts/resumer_temoins.py --verdict > "$RUNNER_TEMP/fabrique/bouge.yaml"
+        run: |
+          depuis=$(git log -1 --format=%H --author='github-actions\[bot\]' --grep='^Fabriqué par GitHub' HEAD)
+          depuis=${depuis:-HEAD}
+          python scripts/resumer_temoins.py --verdict --depuis "$depuis" > "$RUNNER_TEMP/fabrique/bouge.yaml"
 
       - uses: actions/upload-artifact@v6
         if: steps.fabriquer.outcome == 'success'

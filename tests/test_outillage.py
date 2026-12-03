@@ -272,8 +272,15 @@ def test_le_verdict_porte_ce_que_la_fabrique_a_bouge(tmp_path):
     releve = etapes[rang + 1]
     assert releve["if"] == "steps.fabriquer.outcome == 'success'"
     assert releve["continue-on-error"] is True
-    assert ('python scripts/resumer_temoins.py --verdict > '
+    # Depuis le dernier main que la course a publié, et non depuis l'envoi,
+    # qui porte souvent ses propres témoins refaits : la course du 3 décembre
+    # 2026 sur a1bd120 disait « 0 sur 966 » d'un envoi qui en bougeait.
+    assert ('python scripts/resumer_temoins.py --verdict --depuis "$depuis" > '
             '"$RUNNER_TEMP/fabrique/bouge.yaml"') in releve["run"]
+    assert ("--author='github-actions\\[bot\\]' --grep='^Fabriqué par GitHub'"
+            in releve["run"])
+    (depart,) = [e for e in etapes if e.get("uses", "").startswith("actions/checkout@")]
+    assert depart["with"]["fetch-depth"] == 200
     publier = next(e for e in flux["publier"]["steps"]
                    if "publier_fabrique.sh" in e.get("run", ""))
     assert publier["env"]["BOUGE"] == "${{ runner.temp }}/fabrique/bouge.yaml"
@@ -706,7 +713,7 @@ def test_chaque_travail_de_la_course_joue_l_arbre_de_la_fabrique():
                     if e.get("uses", "").startswith("actions/checkout@")]
         return etape["with"]
 
-    assert depart("fabrique") == {"ref": "${{ github.ref_name }}"}
+    assert depart("fabrique") == {"ref": "${{ github.ref_name }}", "fetch-depth": 200}
     assert travaux["fabrique"]["outputs"]["sources"] == "${{ steps.sources.outputs.sha }}"
     for nom in ("suite", "garde"):
         assert travaux[nom]["needs"] == "fabrique"
@@ -1144,6 +1151,10 @@ def test_l_ordre_suit_ce_que_chaque_etape_lit():
     premier, milieu, dernier = regenerer.TEMPS
     assert regenerer.INVENTAIRE in premier[0]
     assert (regenerer.PAQUET, regenerer.ACCUEIL, regenerer.TEMOINS) in milieu
+    # Les cliquets s'abaissent après l'inventaire et avant les chiffres ancrés,
+    # qui peuvent les citer (geste 7 du diagnostic du 2 décembre 2026).
+    assert (regenerer.CLIQUETS,) in milieu
+    assert regenerer.CLIQUETS.script == "abaisser_cliquets.py"
     assert dernier == ((regenerer.PAGES, regenerer.TABLEAU_DE_BORD, regenerer.PROSE,
                         regenerer.CONSERVATION),)
     assert regenerer.etapes(regenerer.TEMPS_PROSE) == [
