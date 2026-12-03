@@ -2909,10 +2909,11 @@ def employeurs() -> ContributionsEmployeurPubliques:
 
 
 def test_les_regimes_publies_sont_charges(employeurs):
-    """Trois régimes hier, neuf aujourd'hui : cinq sont venus du Journal
-    officiel, le FSPOEIE du jaune pensions."""
+    """Trois régimes hier, dix aujourd'hui : cinq sont venus du Journal
+    officiel, le FSPOEIE du jaune pensions, le personnel de la CANSSM des
+    articles 99 et 104 du décret n° 46-2769 (le 2 décembre 2026)."""
     assert employeurs.regimes == (
-        "cnracl", "comedie_francaise", "fonction_publique_etat", "fspoeie", "ieg",
+        "canssm_personnel", "cnracl", "comedie_francaise", "fonction_publique_etat", "fspoeie", "ieg",
         "mines", "opera_de_paris", "ratp", "sncf",
     )
 

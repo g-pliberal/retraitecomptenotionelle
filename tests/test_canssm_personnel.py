@@ -49,7 +49,7 @@ def s() -> Simulateur:
 
 def _carriere(s, naissance, metiers, depart, part_primes=0.0):
     return Carriere.depuis_parcours(
-        annee_naissance=naissance, sexe="H",
+        annee_naissance=naissance, sexe="H", jour_naissance=15,
         metiers=[Metier(affiliation=a, age_debut=d) for a, d in metiers],
         age_liquidation=depart, macro=s.macro, part_primes=part_primes)
 

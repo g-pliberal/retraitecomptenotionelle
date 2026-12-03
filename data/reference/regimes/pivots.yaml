@@ -113,6 +113,15 @@ pivots:
     - {texte: "Décret n°2004-1056", num: "9", parametres: [duree_requise_trimestres, taux_plein]}
     - {texte: "Décret n°2004-1056", num: "20", parametres: [age_ouverture]}
     - {texte: "Code des pensions civiles et militaires de retraite", num: L61, parametres: [taux_cotisation_retraite]}
+  canssm_personnel:
+    # Le statut (titre II, article 40, annexé à l'arrêté du 13 novembre 2009)
+    # renvoie au code des pensions, qui date la liquidation ; la retenue est
+    # celle de l'article 14 du décret n° 91-613. Le statut lui-même n'est
+    # qu'au JORF.
+    - {texte: "Code des pensions civiles et militaires de retraite", num: L13, parametres: [duree_requise_trimestres, taux_plein]}
+    - {texte: "Code des pensions civiles et militaires de retraite", num: L14, parametres: [decote_par_trimestre, surcote_par_trimestre, bareme_decote]}
+    - {texte: "Code des pensions civiles et militaires de retraite", num: L24, parametres: [age_ouverture]}
+    - {texte: "Décret n°91-613", num: "14", parametres: [taux_cotisation_retraite]}
   rafp:
     - {texte: "Décret n°2004-569", num: "9", parametres: [age_ouverture]}
     - {texte: "Décret n°2004-569", num: "2", parametres: [taux_cotisation_retraite, assiette]}

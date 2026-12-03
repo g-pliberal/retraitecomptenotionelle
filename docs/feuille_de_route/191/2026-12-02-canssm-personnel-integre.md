@@ -37,7 +37,12 @@ puis seize verts avec celui du traitement de l'État. Trois cliquets relevés, l
 propriétaire : les valeurs de repli, de 373 à 385, les trois que le chargeur
 exige de chacune des quatre lignes à renvoi ; les renvois sans texte, de 230 à
 232, l'âge et la durée par génération, que l'État ne cite pas non plus ; le
-compte des régimes calculés, de 80 à 81. Sept témoins de simulation neufs.
+compte des régimes calculés, de 80 à 81. Sept témoins de simulation neufs. Le
+premier envoi a rougi main : les tests des données (le régime dans les
+pivots, les listes de statuts du régime général et de l'Ircantec, la
+contribution de l'employeur en `moyenne`, faute de série certifiée) et ceux
+de la fiche sous présomptions décalées, qui datent désormais le jour de
+naissance ; réparés dans l'heure.
 
 **Reste.** Le statut d'avant le 21 septembre 1993 et la retenue d'avant
 juillet 1991 ; le règlement de la complémentaire « du type IRCANTEC » ; la

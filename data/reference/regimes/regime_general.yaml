@@ -29,7 +29,7 @@ inventaire:
   couverture: modelise
   statuts: [salarie_prive_non_cadre, salarie_prive_cadre, assure_volontaire_expatrie, contractuel_public, artisan, commercant, conjoint_collaborateur_artisan, conjoint_collaborateur_commercant,
             artiste_auteur, personnel_navigant, agent_sncf, agent_ratp, agent_ieg, mineur,
-            clerc_de_notaire, agent_banque_de_france, agent_seita,
+            clerc_de_notaire, agent_banque_de_france, agent_seita, agent_statutaire_canssm,
             agent_chemins_fer_secondaires, salarie_prive_cadre_entreprise_recente,
             salarie_prive_non_cadre_entreprise_recente,
             maitre_enseignement_prive,

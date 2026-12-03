@@ -158,8 +158,8 @@ inventaire:
     statuts: [salarie_prive_non_cadre, salarie_prive_cadre, assure_volontaire_expatrie,
       contractuel_public, artisan, commercant, conjoint_collaborateur_artisan, conjoint_collaborateur_commercant,
       artiste_auteur, personnel_navigant, agent_sncf, agent_ratp, agent_ieg, mineur,
-      clerc_de_notaire, agent_banque_de_france, agent_seita, agent_chemins_fer_secondaires,
-      salarie_prive_cadre_entreprise_recente, salarie_prive_non_cadre_entreprise_recente,
+      clerc_de_notaire, agent_banque_de_france, agent_seita, agent_statutaire_canssm,
+      agent_chemins_fer_secondaires, salarie_prive_cadre_entreprise_recente, salarie_prive_non_cadre_entreprise_recente,
       maitre_enseignement_prive, elu_local, auteur_dramatique, auteur_lyrique, gerant_debit_tabac,
       micro_entrepreneur, membre_cese, salarie_regime_professionnel_integre, liberal_non_reglemente]
     textes:
@@ -719,7 +719,7 @@ inventaire:
     integre_dans: null
     gestionnaire: ircantec
     couverture: modelise
-    statuts: [contractuel_public, elu_local, membre_cese]
+    statuts: [contractuel_public, elu_local, membre_cese, agent_statutaire_canssm]
     textes:
     - {reference: décret n° 70-1277 du 23 décembre 1970, id: null}
     - {reference: "arrêté du 30 décembre 1970 relatif aux modalités de fonctionnement\
