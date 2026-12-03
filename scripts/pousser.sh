@@ -23,6 +23,57 @@ racine=$(git rev-parse --show-toplevel 2>/dev/null) || {
     echo "pousser: pas dans un dépôt git" >&2; exit 1; }
 cd "$racine" || exit 1
 
+# Le relevé des tentatives (3 décembre 2026, accord du propriétaire) : chaque
+# tentative d'envoi — un tour qui a des commits à publier, ou un refus — s'écrit
+# en une ligne horodatée, date, hôte, branche, tête, commits à envoyer, issue
+# (envoyé, retenu, refusé) et la raison d'un refus. Ses refus ne s'écrivaient
+# qu'à l'écran d'une session, dans un conteneur qui disparaît, et GitHub ne
+# voit que ce qui part : rien ne permettait de compter, sur une semaine,
+# combien d'envois le rebasage refuse encore. Un fichier par jour et par
+# conteneur, sous `POUSSER_RELEVE` (par défaut le dossier commun des fichiers
+# du projet), que deux chantiers n'écrivent jamais ensemble. Le dossier se crée
+# si son parent existe ; sinon — un poste, hors d'un projet — le relevé se tait.
+# Rien de l'envoi n'en dépend. Le script se relance lui-même, sa sortie
+# d'erreur recopiée à l'écran et retenue pour la raison du refus.
+if [ -z "${POUSSER_DANS_LE_RELEVE:-}" ] && [ "${1:-}" != --retenir ]; then
+    releve="${POUSSER_RELEVE:-/mnt/project-files/journal-des-envois}"
+    a_envoyer=$(git rev-list --count origin/main..HEAD 2>/dev/null || echo 0)
+    erreurs=$(mktemp 2>/dev/null || echo "")
+    if [ -n "$erreurs" ]; then
+        { POUSSER_DANS_LE_RELEVE=1 bash "$ici/$(basename "${BASH_SOURCE[0]}")" "$@" 2>&1 1>&3 3>&- \
+            | tee "$erreurs" >&2; } 3>&1
+        code=${PIPESTATUS[0]}
+    else
+        POUSSER_DANS_LE_RELEVE=1 bash "$ici/$(basename "${BASH_SOURCE[0]}")" "$@"
+        code=$?
+    fi
+    reste=$(git rev-list --count origin/main..HEAD 2>/dev/null || echo "?")
+    if [ "$code" -ne 0 ]; then
+        issue="refusé"
+    elif [ "$a_envoyer" -gt 0 ] && [ "$reste" = 0 ]; then
+        issue="envoyé"
+    elif [ "$a_envoyer" -gt 0 ]; then
+        issue="retenu"
+    else
+        issue=""
+    fi
+    if [ -n "$issue" ] && [ -d "$(dirname "$releve")" ]; then
+        raison=""
+        if [ "$issue" = refusé ] && [ -n "$erreurs" ]; then
+            raison=$(grep '^pousser:' "$erreurs" | tail -n 1 | tr '\t' ' ' | cut -c1-400)
+        fi
+        hote=$(hostname 2>/dev/null || uname -n)
+        mkdir -p "$releve" 2>/dev/null \
+            && printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
+                "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$hote" \
+                "$(git rev-parse --abbrev-ref HEAD 2>/dev/null)" \
+                "$(git rev-parse --short=7 HEAD 2>/dev/null)" "$a_envoyer" "$issue" "$raison" \
+                >> "$releve/$(date -u +%Y-%m-%d)-$hote.tsv" 2>/dev/null
+    fi
+    [ -n "$erreurs" ] && rm -f "$erreurs"
+    exit "$code"
+fi
+
 # La retenue (21 novembre 2026) : enregistrer sans publier. Le hook `Stop`
 # publie à chaque fin de tour tout ce qui est commité, sur quelque branche que
 # ce soit ; un chantier qui attend son tour n'avait donc que le non-commité ou

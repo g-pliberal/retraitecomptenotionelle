@@ -32,9 +32,11 @@ def git(depot: Path, *arguments: str) -> str:
 
 
 def pousser(depot: Path, *options: str) -> subprocess.CompletedProcess:
+    # Le relevé des tentatives va à côté du dépôt simulé, jamais dans les
+    # fichiers du projet (voir « le relevé des tentatives », plus bas).
     return subprocess.run(
-        ["bash", str(SCRIPT), *options], cwd=depot, capture_output=True, text=True,
-        encoding="utf-8",
+        ["env", f"POUSSER_RELEVE={depot.parent / 'releve'}", "bash", str(SCRIPT), *options],
+        cwd=depot, capture_output=True, text=True, encoding="utf-8",
     )
 
 
@@ -733,7 +735,8 @@ def _poser_le_paquet(atelier, tmp_path):
 
 def en_panne_de_paquet(depot: Path) -> subprocess.CompletedProcess:
     """``pousser.sh``, le script du paquet en échec."""
-    return subprocess.run(["env", "PAQUET_EN_PANNE=1", "bash", str(SCRIPT)], cwd=depot,
+    return subprocess.run(["env", "PAQUET_EN_PANNE=1", f"POUSSER_RELEVE={depot.parent / 'releve'}",
+                           "bash", str(SCRIPT)], cwd=depot,
                           capture_output=True, text=True, encoding="utf-8")
 
 
@@ -1087,3 +1090,76 @@ def test_un_paquet_a_moitie_ecrit_par_un_hook_interrompu_se_refait(atelier, tmp_
     assert git(session, "show", f"{tete_distante(distant, 'main')}:moteur/donnees.json") == \
         '["base", "carmf", "cipav"]'
 
+
+
+# -- le relevé des tentatives ---------------------------------------------------
+#
+# Le 3 décembre 2026, le propriétaire a voulu compter sur une semaine combien
+# d'envois le script refuse encore, chantiers menés de front. Ses refus ne
+# s'écrivaient qu'à l'écran d'une session, dans un conteneur qui disparaît :
+# chaque tentative s'écrit désormais, une ligne horodatée, dans un fichier par
+# conteneur, sous le dossier que nomme ``POUSSER_RELEVE`` (les fichiers du
+# projet par défaut, communs aux chantiers et durables).
+
+def _pousser_avec_releve(depot: Path, releve: Path) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        ["env", f"POUSSER_RELEVE={releve}", "bash", str(SCRIPT)], cwd=depot,
+        capture_output=True, text=True, encoding="utf-8",
+    )
+
+
+def _lignes_du_releve(releve: Path) -> list[list[str]]:
+    fichiers = sorted(releve.glob("*.tsv"))
+    return [ligne.split("\t") for f in fichiers
+            for ligne in f.read_text(encoding="utf-8").splitlines() if ligne]
+
+
+def test_un_envoi_reussi_s_ecrit_au_releve(atelier, tmp_path):
+    distant, session = atelier
+    releve = tmp_path / "releve"
+    tete = commiter(session, "travail.txt")
+
+    acheve = _pousser_avec_releve(session, releve)
+    assert acheve.returncode == 0, acheve.stderr
+    assert tete_distante(distant, "main") == tete
+    (ligne,) = _lignes_du_releve(releve)
+    date, hote, branche, commit, nombre, issue, raison = ligne
+    assert date.endswith("Z") and "T" in date
+    assert hote and branche == "claude/essai"
+    assert commit == tete[:7] and nombre == "1"
+    assert issue == "envoyé" and raison == ""
+
+
+def test_un_refus_s_ecrit_au_releve_avec_sa_raison(atelier, tmp_path):
+    distant, session = atelier
+    releve = tmp_path / "releve"
+    git(session, "config", "user.email", "prenom.nom@exemple.fr")
+    commiter(session, "travail.txt")
+
+    acheve = _pousser_avec_releve(session, releve)
+    assert acheve.returncode != 0
+    assert "adresse nominative" in acheve.stderr, "le refus se lit toujours à l'écran"
+    (ligne,) = _lignes_du_releve(releve)
+    assert ligne[5] == "refusé"
+    assert "adresse nominative" in ligne[6]
+
+
+def test_rien_a_envoyer_ne_s_ecrit_pas(atelier, tmp_path):
+    """Le hook de fin de tour lance le script à chaque tour : un tour sans
+    commit n'est pas une tentative."""
+    _, session = atelier
+    releve = tmp_path / "releve"
+    acheve = _pousser_avec_releve(session, releve)
+    assert acheve.returncode == 0, acheve.stderr
+    assert _lignes_du_releve(releve) == []
+
+
+def test_sans_dossier_du_releve_l_envoi_part_quand_meme(atelier, tmp_path):
+    """Hors d'un projet — un poste, un dossier absent —, le relevé se tait, et
+    rien de l'envoi n'en dépend."""
+    distant, session = atelier
+    tete = commiter(session, "travail.txt")
+    acheve = _pousser_avec_releve(session, tmp_path / "absent" / "releve")
+    assert acheve.returncode == 0, acheve.stderr
+    assert tete_distante(distant, "main") == tete
+    assert not (tmp_path / "absent").exists()

@@ -50,6 +50,12 @@ from pathlib import Path
 
 import pytest
 
+# Le relevé des tentatives d'envoi de ``scripts/pousser.sh`` (son en-tête)
+# s'écrit par défaut dans les fichiers du projet : les envois que la suite
+# simule s'écrivent dans un dossier jetable, jamais là.
+os.environ["POUSSER_RELEVE"] = os.path.join(
+    __import__("tempfile").mkdtemp(prefix="releve-des-envois-"), "releve")
+
 from retraite_notionnelle import memoire
 
 NIVEAUX = {
