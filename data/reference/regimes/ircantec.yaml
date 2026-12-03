@@ -26,7 +26,7 @@ inventaire:
     interrégimes : une assiette aux deux tiers des émoluments, non un
     régime distinct)
   couverture: modelise
-  statuts: [contractuel_public,
+  statuts: [contractuel_public, contractuel_public_non_cadre,
             elu_local, membre_cese, agent_statutaire_canssm]
   textes:
     - {reference: "décret n° 70-1277 du 23 décembre 1970", id: null}

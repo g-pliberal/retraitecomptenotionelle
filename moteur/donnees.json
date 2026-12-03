@@ -30925,6 +30925,7 @@ null
 "salarie_prive_cadre",
 "assure_volontaire_expatrie",
 "contractuel_public",
+"contractuel_public_non_cadre",
 "artisan",
 "commercant",
 "conjoint_collaborateur_artisan",
@@ -31414,7 +31415,7 @@ null
 "nom":"Institution de retraite complémentaire des agents non titulaires de l'État et des collectivités publiques",
 "population":"Agents non titulaires des trois fonctions publiques, élus locaux, membres du CESE entrés en fonction depuis le 1er septembre 2023, praticiens hospitaliers (le « régime des médecins » de l'échantillon interrégimes : une assiette aux deux tiers des émoluments, non un régime distinct)",
 "raison_hors_champ":"",
-"statuts":["contractuel_public","elu_local","membre_cese","agent_statutaire_canssm"],
+"statuts":["contractuel_public","contractuel_public_non_cadre","elu_local","membre_cese","agent_statutaire_canssm"],
 "succede_a":["ipacte","igrante"],
 "textes":[
 {"id":null,"reference":"décret n° 70-1277 du 23 décembre 1970"},
