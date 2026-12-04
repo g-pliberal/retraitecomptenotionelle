@@ -292,8 +292,8 @@ approximations:
     mensuel du 1er janvier 2003, au prorata de la durée). Les coefficients de
     revalorisation des salaires sont ceux du régime général jusqu'en 2003, quand des
     arrêtés préfectoraux les fixaient (décret n° 87-175, article 10) ; ceux des
-    pensions servies, jusqu'en 2012, quand les arrêtés de l'article 13 de l'ordonnance
-    fixaient les leurs. La majoration pour
+    pensions servies, jusqu'en 2003, et en 2003 aucun arrêté ne les revalorise. La
+    majoration pour
     enfants de la fiche de régime (`majoration_enfants`) n'a pas de texte à Mayotte, où
     le décret de 1987 ne donne qu'une bonification de durée (article 5) ; elle suit la
     pension de 1987, non celle de 2003.
@@ -318,18 +318,19 @@ approximations:
   ecart: >-
     Les salaires portés au compte reçoivent, depuis le 4 décembre 2026, les
     coefficients des arrêtés de Mayotte de 2004 à 2012 (ordonnance n° 2002-411, article
-    13 ; `legislation/mayotte_revalorisation.csv`) ; les pensions servies, non : elles
-    suivent les coefficients du régime général sur ces neuf revalorisations, que les
-    mêmes arrêtés fixent aussi pour elles. Le modèle n'a que des salaires annuels :
+    13 ; `legislation/mayotte_revalorisation.csv`) ; les pensions servies aussi,
+    depuis le 4 décembre 2026, chaque arrêté visant celles « liquidées avec entrée en
+    jouissance antérieure » à sa date. Le modèle n'a que des salaires annuels :
     celui de l'année d'un arrêté d'avril (2009 à 2012) en reçoit le coefficient pour
     l'année entière, comme le barème des salaires de la Cnav, quand l'arrêté ne vise
     que ses trois premiers mois. Depuis 2013, les salaires reçoivent les coefficients
     des salaires du régime général : l'article 13 récrit par la loi n° 2012-1404
-    (article 81) ne vise plus que les pensions servies, et la rédaction de 2012 de
-    l'article 7 du décret n° 2003-589, qui dirait ceux des salaires, n'est pas relue.
+    (article 81) ne vise plus que les pensions servies, et l'article 7 du décret
+    n° 2003-589, relu dans sa rédaction du 21 octobre 2012 (LEGIARTI000026514457) et
+    dans celle de 2018, renvoie pour les salaires « aux dispositions mentionnées à
+    l'article 13 », qui n'en dit plus rien : aucun texte lu ne les fixe.
   effet: >-
-    les pensions de Mayotte servies entre 2004 et 2012 : environ ×1,16 au lieu de
-    ×1,440 sur ces années ; les salaires des années 2009 à 2012, de neuf mois de
+    les salaires des années 2009 à 2012, de neuf mois de
     revalorisation au plus ; les salaires depuis 2013, à l'écart près entre les
     coefficients des salaires et des pensions du régime général
 - version: [ordonnance_de_2002, duree_a_la_generation]

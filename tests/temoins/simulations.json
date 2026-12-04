@@ -360945,16 +360945,16 @@
    },
    "aujourd_hui": {
     "actuel": {
-     "coefficient_majoration": 1.8173950144981887,
+     "coefficient_majoration": 2.248247125721927,
      "fiabilite": "haute",
      "majoration_enfants": 0.0,
-     "mensuel_decembre_2019": 48.30687633842609,
-     "minimum_vieillesse": 11846.590985441451,
+     "mensuel_decembre_2019": 59.75904798575601,
+     "minimum_vieillesse": 11686.214887885853,
      "par_regime": [
       {
        "au_depart": 179.97408000000001,
-       "aujourd_hui": 676.4890145585493,
-       "coefficient": 1.8173950144981887,
+       "aujourd_hui": 836.8651121141464,
+       "coefficient": 2.248247125721927,
        "fiabilite": "haute",
        "majoration_exceptionnelle": 0.0,
        "regime": "cssm_mayotte",
@@ -361329,16 +361329,16 @@
    },
    "aujourd_hui": {
     "actuel": {
-     "coefficient_majoration": 1.4835487533767973,
+     "coefficient_majoration": 1.8352555135454043,
      "fiabilite": "haute",
      "majoration_enfants": 0.0,
-     "mensuel_decembre_2019": 312.33365841115216,
-     "minimum_vieillesse": 8149.16256199844,
+     "mensuel_decembre_2019": 386.3789898108507,
+     "minimum_vieillesse": 7112.232479408973,
      "par_regime": [
       {
        "au_depart": 1417.318128,
-       "aujourd_hui": 4373.91743800156,
-       "coefficient": 1.483548753376797,
+       "aujourd_hui": 5410.847520591027,
+       "coefficient": 1.8352555135454043,
        "fiabilite": "haute",
        "majoration_exceptionnelle": 0.0,
        "regime": "cssm_mayotte",
@@ -361713,16 +361713,16 @@
    },
    "aujourd_hui": {
     "actuel": {
-     "coefficient_majoration": 1.2709824652515531,
+     "coefficient_majoration": 1.3899155960781995,
      "fiabilite": "haute",
      "majoration_enfants": 0.0,
-     "mensuel_decembre_2019": 542.0142220505946,
-     "minimum_vieillesse": 4932.718239016967,
+     "mensuel_decembre_2019": 592.7336065767122,
+     "minimum_vieillesse": 4222.444483853951,
      "par_regime": [
       {
        "au_depart": 5972.0428632984695,
-       "aujourd_hui": 7590.361760983033,
-       "coefficient": 1.2709824652515531,
+       "aujourd_hui": 8300.635516146049,
+       "coefficient": 1.3899155960781993,
        "fiabilite": "haute",
        "majoration_exceptionnelle": 0.0,
        "regime": "cssm_mayotte",

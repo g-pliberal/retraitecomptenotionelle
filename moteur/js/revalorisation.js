@@ -16,6 +16,7 @@
  */
 
 import { premierJanvier } from "./axes.js";
+import { REGIME_DE_MAYOTTE } from "./macro.js";
 import { DateMois } from "./calendrier.js";
 import { RevalorisationStock, SituationFoyer } from "./config.js";
 import {
@@ -377,9 +378,9 @@ export class PensionServie {
       const fiabilite = depart < DEBUT_REGLE_GENERALE_PUBLIC ? Fiabilite.ESTIMEE : fiabiliteSerie;
       return [coefficient, REGLE_REGIME_SPECIAL, fiabilite];
     }
-    const [generale, fiabilite] = this.revalorisations.generale(
-      debutAnnee, jusqua, false, mensuel2019,
-    );
+    const [generale, fiabilite] = code === REGIME_DE_MAYOTTE
+      ? this._mayotte(debutAnnee, depart, jusqua, mensuel2019)
+      : this.revalorisations.generale(debutAnnee, jusqua, false, mensuel2019);
     // Les majorations forfaitaires de 1972 à 1982 venues jusqu'à l'échéance.
     let coefficient = generale;
     for (const [jour, taux] of majorationsForfaitaires(this.actuel, pension, depart)) {
@@ -391,6 +392,39 @@ export class PensionServie {
       return [coefficient, REGLE_GENERALE, fiabilite];
     }
     return [coefficient, REGLE_PAR_DEFAUT, Math.min(fiabilite, Fiabilite.MOYENNE)];
+  }
+
+  /**
+   * Le régime des salariés de Mayotte : de 2004 à 2012, les arrêtés de
+   * l'article 13 de l'ordonnance n° 2002-411 (« les pensions de vieillesse
+   * liquidées avec entrée en jouissance antérieure au [1er avril 2012] sont
+   * revalorisées à cette date d'un coefficient égal à [1,021] ») au lieu des
+   * revalorisations du régime général de ces dates : chacun pour une pension
+   * prenant effet avant sa date, son entrée en jouissance la recevant déjà
+   * dans ses salaires (`coefficientRevalorisationDeMayotte`). Avant et après,
+   * le régime général (article 13 récrit le 19 décembre 2012 : L. 161-23-1).
+   */
+  _mayotte(debutAnnee, depart, jusqua, mensuel2019) {
+    const arretes = (this.actuel.macro?._revalorisationDeMayotte ?? [])
+      .map(([annee, mois, valeur]) => [dateIso(annee, mois, 1), valeur]);
+    if (arretes.length === 0) {
+      return this.revalorisations.generale(debutAnnee, jusqua, false, mensuel2019);
+    }
+    const premiere = arretes[0][0];
+    const derniere = arretes[arretes.length - 1][0];
+    const horsArretes = this.revalorisations.generales
+      .filter((ligne) => ligne.date_effet < premiere || ligne.date_effet > derniere);
+    let [coefficient, fiabilite] = produit(RevalorisationsPensions.retenues(
+      horsArretes, debutAnnee, jusqua, false, mensuel2019,
+    ));
+    for (const [date, valeur] of arretes) {
+      if (date > depart && date <= jusqua) {
+        coefficient *= valeur;
+        // Lus au Journal officiel : « haute » (`mayotte_revalorisation.csv`).
+        fiabilite = Math.min(fiabilite, Fiabilite.HAUTE);
+      }
+    }
+    return [coefficient, fiabilite];
   }
 
   _fonctionPublique(anneeLiquidation, depart, jusqua, mensuel2019) {

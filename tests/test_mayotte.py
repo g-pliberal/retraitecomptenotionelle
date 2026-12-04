@@ -1134,6 +1134,56 @@ def test_la_pension_liquidee_a_nouveau_se_revalorise_comme_les_pensions(
         en_2010.coefficient / en_2003.coefficient, rel=1e-12)
 
 
+#: Les neuf arrêtés de l'article 13 de l'ordonnance n° 2002-411, lus au
+#: Journal officiel : « les pensions de vieillesse liquidées avec entrée en
+#: jouissance antérieure au [1er janvier 2004 ... 1er avril 2012] sont
+#: revalorisées à cette date d'un coefficient égal à [...] ».
+ARRETES_DE_MAYOTTE = {"2004-01-01": 1.037, "2005-01-01": 1.031, "2006-01-01": 1.032,
+                      "2007-01-01": 1.040, "2008-01-01": 1.080, "2009-04-01": 1.050,
+                      "2010-04-01": 1.038, "2011-04-01": 1.044, "2012-04-01": 1.021}
+
+
+def test_de_2004_a_2012_la_pension_servie_suit_les_arretes_de_mayotte(
+        simulateur, pension_de_l_an_2000):
+    """Servie depuis 2003, la pension reçoit les neuf arrêtés : × 1,43975 de
+    2003 à 2012, et non les coefficients du régime général (× 1,16 environ)."""
+    import facade
+    carriere, resultat = pension_de_l_an_2000
+    en_2003 = _mayotte(facade.faire_vivre(simulateur, carriere, resultat, 2003).regimes)
+    en_2012 = _mayotte(facade.faire_vivre(simulateur, carriere, resultat, 2012).regimes)
+    produit = 1.037 * 1.031 * 1.032 * 1.040 * 1.080 * 1.050 * 1.038 * 1.044 * 1.021
+    assert en_2012.aujourd_hui / en_2003.aujourd_hui == pytest.approx(produit, rel=1e-12)
+
+
+def test_une_pension_de_fevrier_2009_recoit_l_arrete_d_avril_2009(simulateur):
+    """Née le 15 janvier 1949, partie à soixante ans le 1er février 2009 :
+    entrée en jouissance avant le 1er avril 2009, elle en reçoit l'arrêté,
+    puis ceux de 2010 à 2012, et rien d'autre jusqu'à la fin de 2012."""
+    import facade
+    salaires = {a: 5_000.0 for a in range(1987, 2009)}
+    carriere = _carriere_de_mayotte(1949, salaires, 60)
+    assert date_d_effet(carriere) == "2009-02-01"
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    servie = _mayotte(facade.faire_vivre(simulateur, carriere, resultat, 2012).regimes)
+    assert servie.coefficient == pytest.approx(1.050 * 1.038 * 1.044 * 1.021, rel=1e-12)
+    # Les arrêtés sont lus au Journal officiel, la fiabilité « haute » du fichier.
+    from retraite_notionnelle.donnees.chargement import Fiabilite
+    assert servie.fiabilite == Fiabilite.HAUTE
+
+
+def test_une_pension_de_fevrier_2012_recoit_l_arrete_puis_le_regime_general(simulateur):
+    """Partie le 1er février 2012 : l'arrêté du 1er avril 2012 (1,021), puis la
+    revalorisation du régime général du 1er avril 2013 (1,013), article 13
+    récrit le 19 décembre 2012."""
+    import facade
+    salaires = {a: 5_000.0 for a in range(1987, 2012)}
+    carriere = _carriere_de_mayotte(1952, salaires, 60)
+    assert date_d_effet(carriere) == "2012-02-01"
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    servie = _mayotte(facade.faire_vivre(simulateur, carriere, resultat, 2013).regimes)
+    assert servie.coefficient == pytest.approx(1.021 * 1.013, rel=1e-12)
+
+
 def test_la_liquidation_a_nouveau_ne_lit_que_les_salaires_de_la_premiere(simulateur):
     """Une ligne de l'année du départ, 2000, n'entrait pas au salaire moyen de
     la pension de 2000 : elle n'entre pas davantage à celui de sa liquidation
