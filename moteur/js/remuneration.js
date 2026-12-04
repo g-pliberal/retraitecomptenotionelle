@@ -1121,10 +1121,11 @@ export function blocDroitEnVigueur(catalogue, affiliations, statut, annee,
       // Les bornes en euros, qui priment : le plafond propre du RCI de
       // l'année, les tranches que la CNBF et la CARPIMKO fixent en euros.
       let [basEuros, hautEuros] = periode.bornesEnEuros(annee);
-      // L'indépendant de Mayotte cotise sous le plafond de sa caisse, et non
-      // sous celui de la Sécurité sociale (ordonnance n° 96-1122, art. 28-2 ;
-      // décret n° 2011-2085, art. 4-2), comme le compte le lui porte.
-      if (sansEmployeur && code === REGIME_DE_MAYOTTE) {
+      // Le salarié et l'indépendant de Mayotte cotisent sous le plafond de leur
+      // caisse, et non sous celui de la Sécurité sociale (décret n° 2003-589,
+      // art. 21 ; ordonnance n° 96-1122, art. 28-2 ; décret n° 2011-2085,
+      // art. 4-2), comme le compte le leur porte.
+      if (code === REGIME_DE_MAYOTTE) {
         const plafond = exigeLaMacro(macro, code, annee).plafondDeCotisations(annee, true);
         basEuros ??= basse * plafond;
         hautEuros ??= haute === null ? null : haute * plafond;

@@ -510,6 +510,152 @@ process.stdout.write(JSON.stringify(fiche.lignes.filter((l) => l.retraite)
     assert json.loads(execution.stdout) == [["cssm_mayotte", 1520.12, 0.0]]
 
 
+# -- le salarié de Mayotte, aux taux de sa caisse ------------------------------
+#: Le salarié et son employeur cotisent à la vieillesse de base de la caisse de
+#: Mayotte à ses taux, et non à ceux du régime général : 4 % et 10 %
+#: (« fixés à 10 % pour l'employeur et à 4 % pour le salarié », décret
+#: n° 2003-589, article 21, LEGIARTI000006781041, « gains et rémunérations
+#: perçus à compter du 1er janvier 2003 » ; « inchangés » en 2002 selon la notice
+#: du même décret ; présumés de 1987 à 2001), puis, depuis 2012, les deux
+#: premières colonnes du tableau de l'article 4 du décret n° 2011-2085, dans la
+#: rédaction en vigueur au 1er janvier de l'année, comme partout dans le dépôt
+#: (LEGIARTI000025097520 pour 2012, 4,11 %, que la rédaction du 21 octobre 2012
+#: ramène à 4,00 % sans effet rétroactif ; LEGIARTI000026514552 de 2013 à 2025 ;
+#: LEGIARTI000053469930 depuis 2026), rien sur la totalité. (salarié, employeur).
+TAUX_DU_SALARIE = {
+    **{annee: (0.0400, 0.1000) for annee in range(1987, 2012)},
+    2012: (0.0411, 0.0990), 2013: (0.0411, 0.0990), 2014: (0.0422, 0.0990),
+    2015: (0.0433, 0.0990), 2016: (0.0444, 0.0990), 2017: (0.0455, 0.0990),
+    2018: (0.0466, 0.0990), 2019: (0.0477, 0.0990), 2020: (0.0488, 0.0990),
+    2021: (0.0499, 0.0990), 2022: (0.0510, 0.0990), 2023: (0.0521, 0.0990),
+    2024: (0.0532, 0.0990), 2025: (0.0543, 0.0990), 2026: (0.0554, 0.0990),
+}
+
+
+def test_le_salarie_de_mayotte_cotise_aux_taux_de_sa_caisse(compte_en_deux_moteurs):
+    """Un salaire sous les deux plafonds, celui de la caisse (6 384 € de 1988
+    à 1995, 10 944 € en 2005) et celui de la Sécurité sociale : 14 % de 1987 à
+    2011, 700 € sur 5 000 € en 1988 et 1995, 1 400 € sur 10 000 € en 2005 et
+    2011 (le modèle prêtait 14,60 % à 15,80 % et une part sur la totalité, ceux
+    du régime général), puis, sur 10 000 €, 14,01 % en 2012, 14,23 % en 2015,
+    15,44 % en 2026. Dans les deux moteurs."""
+    naissance = dict(annee_naissance=1965, sexe="F", jour_naissance=15, age_liquidation=64.0)
+    salaires = {1988: 5_000.0, 1995: 5_000.0, 2005: 10_000.0, 2011: 10_000.0,
+                2012: 10_000.0, 2015: 10_000.0, 2026: 10_000.0}
+    annees = tuple(salaires)
+    lignes = [dict(annee=annee, revenu=revenu, affiliation=STATUT, trimestres_valides=4)
+              for annee, revenu in salaires.items()]
+    attendus = {1988: 700.0, 1995: 700.0, 2005: 1400.0, 2011: 1400.0,
+                2012: 1401.0, 2015: 1423.0, 2026: 1544.0}
+    for annee in annees:
+        assert compte_en_deux_moteurs(naissance, lignes, annee) == {
+            "cssm_mayotte": attendus[annee]}, annee
+
+
+def test_le_taux_du_salarie_de_mayotte_est_celui_de_sa_caisse_chaque_annee(simulateur):
+    """Le taux et la part salariale de chaque année, lus par le chargeur."""
+    regime = simulateur.catalogue["cssm_mayotte"]
+    for annee, (salariale, patronale) in TAUX_DU_SALARIE.items():
+        (periode,) = [p for p in regime.de_l_annee(annee) if p.assiette == "plafonnee"]
+        total = salariale + patronale
+        assert (periode.taux_cotisation_retraite, periode.part_salariale,
+                periode.taux_cotisation_deplafonnee) == pytest.approx(
+                    (total, salariale / total, 0.0), abs=5e-6), annee
+
+
+def test_la_cotisation_de_2015_sur_12_000_euros_est_de_1_707_60_euros(compte_en_deux_moteurs):
+    """9,90 % à l'employeur, 4,33 % au salarié en 2015, sous le plafond de la
+    caisse (16 800 €) : 12 000 × 14,23 % = 1 707,60 €, quand les taux du régime
+    général en faisaient 2 094,00 €."""
+    naissance = dict(annee_naissance=1965, sexe="F", jour_naissance=15, age_liquidation=64.0)
+    lignes = [dict(annee=2015, revenu=12_000.0, affiliation=STATUT, trimestres_valides=4)]
+    assert compte_en_deux_moteurs(naissance, lignes, 2015) == {"cssm_mayotte": 1707.60}
+
+
+def test_le_salarie_de_mayotte_cotise_sous_le_plafond_de_sa_caisse(compte_en_deux_moteurs):
+    """Les taux de l'article 21 du décret n° 2003-589 sont ceux des cotisations
+    « mentionnés au même article » 19, II, de l'ordonnance n° 2002-411, assises
+    sous le plafond de la caisse ; depuis 2012, l'article 28-2 de l'ordonnance
+    n° 96-1122, « dans la limite du plafond » de l'article 28-1. 30 000 € en
+    2020 : 23 208 × 14,78 % = 3 430,14 €, non 30 000 × 15,45 % + 30 000 ×
+    2,30 % = 5 325 € ; 20 000 € en 2005 : 10 944 × 14 % = 1 532,16 €. Le
+    plafond de la caisse n'est une série du dépôt que depuis 2005 : avant,
+    celui de la Sécurité sociale tient lieu."""
+    naissance = dict(annee_naissance=1965, sexe="F", jour_naissance=15, age_liquidation=64.0)
+    lignes = [dict(annee=annee, revenu=revenu, affiliation=STATUT, trimestres_valides=4)
+              for annee, revenu in ((2005, 20_000.0), (2020, 30_000.0))]
+    assert compte_en_deux_moteurs(naissance, lignes, 2005) == {"cssm_mayotte": 1532.16}
+    assert compte_en_deux_moteurs(naissance, lignes, 2020) == {"cssm_mayotte": 3430.14}
+
+
+def test_la_fiche_de_paie_du_salarie_de_mayotte_preleve_les_taux_de_sa_caisse(simulateur):
+    """12 000 € en 2015 : 4,33 % au salarié, 519,60 €, 9,90 % à l'employeur,
+    1 188,00 € ; 30 000 € en 2020, sous le plafond de la caisse (23 208 €) :
+    4,88 % et 9,90 %, 1 132,55 € et 2 297,59 €. Dans les deux moteurs."""
+    from retraite_notionnelle.config import RACINE_DONNEES
+    from retraite_notionnelle.remuneration import (
+        ConstructeurFiche, bloc_droit_en_vigueur, charger_prelevements, smic_annuel)
+
+    macro = simulateur.macro
+    profil = charger_prelevements(RACINE_DONNEES).profil("salarie_prive")
+    attendus = {(2015, 12_000.0): [519.60, 1188.00], (2020, 30_000.0): [1132.55, 2297.59]}
+    for (annee, salaire), attendu in attendus.items():
+        bloc = bloc_droit_en_vigueur(simulateur.catalogue, simulateur.affiliations,
+                                     STATUT, annee, macro=macro)
+        fiche = ConstructeurFiche(profil).fiche(
+            annee, salaire, macro.plafond_securite_sociale(annee), smic_annuel(macro, annee),
+            bloc)
+        retraite = {ligne.code: [round(ligne.salarie, 2), round(ligne.employeur, 2)]
+                    for ligne in fiche.lignes if ligne.code == "cssm_mayotte"}
+        assert retraite == {"cssm_mayotte": attendu}, annee
+    if shutil.which("node") is None:
+        pytest.skip("node absent : le portage JavaScript n'est pas vérifiable ici")
+    script = """
+import { readFileSync } from "node:fs";
+import { Contexte } from "./moteur/js/contexte.js";
+import { ConstructeurFiche, blocDroitEnVigueur, smicAnnuel } from "./moteur/js/remuneration.js";
+const contexte = new Contexte(JSON.parse(readFileSync("moteur/donnees.json", "utf8")));
+const simulateur = contexte.simulateur();
+const macro = simulateur.macro;
+const profil = simulateur.baremePrelevements.profil("salarie_prive");
+const sortie = [[2015, 12000], [2020, 30000]].map(([annee, salaire]) => {
+  const bloc = blocDroitEnVigueur(simulateur.catalogue, simulateur.affiliations,
+    "salarie_mayotte", annee, 0.0, macro);
+  const fiche = new ConstructeurFiche(profil).fiche(
+    annee, salaire, macro.plafond_securite_sociale.valeur(annee), smicAnnuel(macro, annee), bloc);
+  return fiche.lignes.filter((l) => l.code === "cssm_mayotte").map((l) => [l.code,
+    Math.round(l.salarie * 100) / 100, Math.round(l.employeur * 100) / 100]);
+});
+process.stdout.write(JSON.stringify(sortie));
+"""
+    execution = subprocess.run(["node", "--input-type=module", "-e", script], cwd=RACINE,
+                               capture_output=True, text=True, encoding="utf-8", check=False)
+    assert execution.returncode == 0, execution.stderr[-2000:]
+    assert json.loads(execution.stdout) == [[["cssm_mayotte", 519.60, 1188.00]],
+                                            [["cssm_mayotte", 1132.55, 2297.59]]]
+
+
+def test_le_taux_du_salarie_de_mayotte_dit_sa_fiabilite():
+    """La table dit d'où vient chaque taux du salarié : présumé de 1987 à 2001
+    (`estimee`), les arrêtés préfectoraux n'étant pas lus ; lu dans la notice
+    du décret n° 2003-589 pour 2002 (`moyenne`) ; lu dans un article depuis
+    2003 (`certifiee`)."""
+    import csv
+
+    chemin = RACINE / "data" / "reference" / "regimes" / "taux_cotisation_annuels.csv"
+    lignes = csv.DictReader(l for l in chemin.read_text(encoding="utf-8").splitlines()
+                            if not l.startswith("#"))
+    fiabilites = {(int(l["annee"]), l["mesure"]): l["fiabilite"] for l in lignes
+                  if l["regime"] == "cssm_mayotte" and not l["mesure"].endswith("_non_salarie")}
+    assert min(a for a, _ in fiabilites) == 1987
+    for annee in range(1987, 2027):
+        attendue = ("estimee" if annee < 2002 else "moyenne" if annee < 2003
+                    else "certifiee")
+        for mesure in ("taux_plafonne", "part_salariale", "taux_deplafonne",
+                       "part_salariale_deplafonnee"):
+            assert fiabilites[(annee, mesure)] == attendue, (annee, mesure)
+
+
 #: Les deux rédactions de l'article 4-2, I, telles que l'index LEGI les porte,
 #: raccourcies de ce que le lecteur ne lit pas : la note d'application, le
 #: tableau de la vieillesse, et le II, que le lecteur ne doit pas prendre.
@@ -576,7 +722,8 @@ def test_le_taux_se_lit_dans_les_redactions_de_l_article_4_2():
 
 
 #: Les deux rédactions de l'article 4 qui couvrent 2012 à 2018, telles que
-#: l'index LEGI les porte, raccourcies au tableau de 2012 à 2019.
+#: l'index LEGI les porte, raccourcies au tableau de 2012 à 2019, et de la seconde,
+#: à ses colonnes de 2020 à 2025 jusqu'à la contribution d'assurance maladie.
 REDACTIONS_4 = [
     ("LEGIARTI000025097520", "2012-01-01",
      "Le taux des cotisations mentionnées aux articles 28-2, 28-4, 28-5 de "
@@ -612,7 +759,13 @@ REDACTIONS_4 = [
      "2016 4,44 % 9,90 % 0,00 % 3,00 % 2,00 % 5,40 % 18,30 % 16,93 % "
      "2017 4,55 % 9,90 % 0,00 % 3,00 % 2,00 % 5,40 % 18,30 % 16,93 % "
      "2018 4,66 % 9,90 % 0,00 % 3,00 % 2,00 % 5,40 % 18,30 % 16,93 % "
-     "2019 4,77 % 9,90 % 0,35 % 3,00 % 2,00 % 5,40 % 18,30 % 16,93 %"),
+     "2019 4,77 % 9,90 % 0,35 % 3,00 % 2,00 % 5,40 % 18,30 % 16,93 % "
+     "2020 4,88 % 9,90 % 0,75 % 3,00 % 2,35 % 5,40 % "
+     "2021 4,99 % 9,90 % 0,75 % 3,00 % 2,71 % 5,40 % "
+     "2022 5,10 % 9,90 % 0,75 % 3,00 % 3,06 % 5,40 % "
+     "2023 5,21 % 9,90 % 0,75 % 3,70 % 3,41 % 5,40 % "
+     "2024 5,32 % 9,90 % 0,75 % 4,40 % 3,77 % 5,40 % "
+     "2025 5,43 % 9,90 % 0,75 % 5,10 % 4,12 % 5,40 %"),
 ]
 
 
@@ -654,6 +807,64 @@ def test_une_redaction_de_l_article_4_2_illisible_arrete_le_recuperateur():
             "LEGIARTI000000000000", "2030-01-01",
             "I.-La cotisation est assise sur la totalité du revenu. Année Cotisation "
             "2030 18,00 % II.-Rien.")
+
+
+#: La rédaction de l'article 4 en vigueur depuis le 1er janvier 2026, telle que
+#: l'index LEGI la porte : le tableau tourné, les années d'abord, puis chaque
+#: cotisation et ses deux parts, année après année.
+REDACTION_4_DE_2026 = (
+    "LEGIARTI000053469930", "2026-01-01",
+    "Conformément à l'article 3 du décret n° 2026-82 du 30 décembre 2025, ces "
+    "dispositions [...] entrent en vigueur le 1er janvier 2026 [...]. Le taux des "
+    "cotisations mentionnées aux articles 28-2, 28-4, 28-5 de l'ordonnance du 20 "
+    "décembre 1996 susvisée et le taux de la contribution prévue à l'article 28-3 de "
+    "cette même ordonnance sont fixés, pour la période allant du 1 er janvier 2026 au "
+    "1 er janvier 2036 conformément au tableau suivant : 2026 2027 2028 2029 2030 2031 "
+    "2032 2033 2034 2035 2036 COTISATION au régime d'assurance vieillesse obligatoire "
+    "de base Salariale Patronale 5,54% 9,90% 5,66% 9,90% 5,78% 9,90% 5,90% 9,90% 6,02% "
+    "9,90% 6,14% 9,90% 6,26% 9,90% 6,38% 9,90% 6,50% 9,90% 6,62% 9,90% 6,75% 9,90% "
+    "COTISATION d'assurance maladie-maternité, invalidité et décès Salariale Patronale "
+    "0,75% 5,80% 0,75% 6,50%")
+
+
+def test_le_tableau_tourne_de_2026_se_lit():
+    """Les années en tête, puis les deux parts de la vieillesse de base, année
+    après année ; rien de la maladie, qui suit."""
+    redaction = _recuperateur().lire_article_4(*REDACTION_4_DE_2026)
+    assert redaction["parts"][2026] == (0.0554, 0.099)
+    assert redaction["parts"][2036] == (0.0675, 0.099)
+    assert sorted(redaction["parts"]) == list(range(2026, 2037))
+
+
+def test_un_tableau_tourne_lu_de_travers_arrete_le_recuperateur():
+    """Les parts rangées ligne par ligne, une année en double ou manquante :
+    rien n'est écrit plutôt qu'un taux deviné."""
+    recuperateur = _recuperateur()
+    ident, debut, texte = REDACTION_4_DE_2026
+    en_lignes = texte.replace(
+        "5,54% 9,90% 5,66% 9,90% 5,78% 9,90%", "5,54% 5,66% 5,78% 9,90% 9,90% 9,90%")
+    with pytest.raises(ValueError, match="patronale"):
+        recuperateur.lire_article_4(ident, debut, en_lignes)
+    with pytest.raises(ValueError, match="années"):
+        recuperateur.lire_article_4(ident, debut, texte.replace("2028 2029", "2028 2028"))
+
+
+def test_le_taux_du_salarie_se_lit_dans_les_redactions_de_l_article_4():
+    """Depuis 2012, la série du salarié et de son employeur : les deux parts de
+    la rédaction en vigueur le 1er janvier de l'année, comme partout dans le
+    dépôt ; 2012 à 4,11 %, la rédaction du 21 octobre 2012, qui écrit 4,00 %,
+    n'entrant en vigueur que le lendemain de sa publication (décret
+    n° 2012-1168, articles 19 et 23)."""
+    recuperateur = _recuperateur()
+    redactions = [recuperateur.lire_article_4(*r)
+                  for r in (*REDACTIONS_4, REDACTION_4_DE_2026)]
+    serie = recuperateur.salaries(redactions, derniere=2026)
+    lues = {int(a): (t["salariale"], t["patronale"], t["article"]) for a, t in serie.items()}
+    assert sorted(lues) == list(range(2012, 2027))
+    assert lues[2012] == (0.0411, 0.099, "LEGIARTI000025097520")
+    assert lues[2013] == (0.0411, 0.099, "LEGIARTI000026514552")
+    assert lues[2019] == (0.0477, 0.099, "LEGIARTI000026514552")
+    assert lues[2026] == (0.0554, 0.099, "LEGIARTI000053469930")
 
 
 # -- l'âge du taux plein de 2023 à 2025, et la bascule de septembre 2026 -------

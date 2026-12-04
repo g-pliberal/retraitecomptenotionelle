@@ -48,7 +48,11 @@ l'indépendant est présumée.
 Sortie : ``data/brut/dila_taux_mayotte.json``, que
 ``scripts/verifier_donnees.py`` confronte aux mesures ``taux_plafonne_non_salarie``
 et ``taux_deplafonne_non_salarie`` de ``cssm_mayotte`` : ``series`` depuis 2019,
-``presumees`` de 2012 à 2018.
+``presumees`` de 2012 à 2018 ; et ``salaries``, depuis 2012, aux quatre mesures
+du salarié et de son employeur, que le dépôt leur prêtait du régime général :
+les deux mêmes colonnes de l'article 4, dans la rédaction en vigueur au
+1er janvier de l'année, celle du 1er janvier 2026 au tableau tourné, les années
+en tête.
 """
 
 from __future__ import annotations
@@ -84,6 +88,12 @@ TABLEAU_DES_PARTS = re.compile(
     r"ANNÉE civile COTISATION au régime d'assurance vieillesse obligatoire de base\b",
     re.IGNORECASE)
 DEUX_PARTS = re.compile(r"\b(\d{4}) (\d+,\d+) % (\d+,\d+) %")
+#: Le tableau tourné de la rédaction de 2026 : les années en tête, puis la
+#: vieillesse de base et ses deux parts, année après année.
+TABLEAU_TOURNE = re.compile(
+    r"tableau suivant : ((?:\d{4} )+)COTISATION au régime d'assurance vieillesse "
+    r"obligatoire de base Salariale Patronale ((?:\d+,\d+ ?% ?)+)", re.IGNORECASE)
+PART = re.compile(r"(\d+,\d+) ?%")
 
 
 def _taux(texte: str) -> float:
@@ -118,6 +128,21 @@ def lire_article_4(ident: str, debut: str, texte: str) -> dict:
     parts salariale et patronale de la vieillesse de base, ses deux premières
     colonnes."""
     texte = texte.replace("’", "'")
+    tourne = TABLEAU_TOURNE.search(texte)
+    if tourne is not None:
+        annees = [int(a) for a in tourne.group(1).split()]
+        if annees != list(range(annees[0], annees[0] + len(annees))):
+            raise ValueError(f"{ident} : des années qui ne se suivent pas {annees}")
+        taux = [_taux(t) for t in PART.findall(tourne.group(2))]
+        if len(taux) != 2 * len(annees):
+            raise ValueError(f"{ident} : {len(annees)} années pour {len(taux)} taux")
+        parts = {a: (taux[2 * i], taux[2 * i + 1]) for i, a in enumerate(annees)}
+        # La part patronale est la même chaque année, et passe la salariale :
+        # des parts rangées ligne par ligne se trahissent.
+        if len({p for _, p in parts.values()}) != 1 or any(s >= p for s, p in parts.values()):
+            raise ValueError(f"{ident} : une part patronale qui varie ou passe sous la "
+                             f"salariale, le tableau est lu de travers {parts}")
+        return {"id": ident, "debut": debut, "parts": parts}
     tableau = TABLEAU_DES_PARTS.search(texte)
     if tableau is None:
         raise ValueError(f"{ident} : le tableau n'ouvre pas sur la vieillesse de base "
@@ -135,12 +160,31 @@ def presumees(redactions: list[dict]) -> dict[str, dict]:
     """De 2012 à 2018, la somme des deux parts de la vieillesse de base, dans
     la rédaction de l'article 4 en vigueur le 31 décembre de l'année ; rien sur
     la totalité du revenu."""
+    return _parts_au_31_decembre(redactions, ANNEES_PRESUMEES)
+
+
+def salaries(redactions: list[dict], derniere: int = DERNIERE_ANNEE) -> dict[str, dict]:
+    """Depuis 2012, le taux du salarié et de son employeur : les deux parts de
+    la vieillesse de base, dans la rédaction en vigueur le 1er janvier de
+    l'année, comme partout dans le dépôt — 4,11 % en 2012, la rédaction du
+    21 octobre 2012, qui écrit 4,00 %, n'entrant en vigueur que le lendemain de
+    sa publication (décret n° 2012-1168, articles 19 et 23) ; rien sur la
+    totalité du salaire."""
+    return _parts_au(redactions, range(ANNEES_PRESUMEES.start, derniere + 1), "01-01")
+
+
+def _parts_au_31_decembre(redactions: list[dict], annees: range) -> dict[str, dict]:
+    return _parts_au(redactions, annees, "12-31")
+
+
+def _parts_au(redactions: list[dict], annees: range, jour_de_l_annee: str
+              ) -> dict[str, dict]:
     sortie: dict[str, dict] = {}
-    for annee in ANNEES_PRESUMEES:
-        jour = f"{annee}-12-31"
+    for annee in annees:
+        jour = f"{annee}-{jour_de_l_annee}"
         candidates = [r for r in redactions if r["debut"] <= jour]
         if not candidates:
-            raise ValueError(f"{annee} : aucune rédaction de l'article 4 au 31 décembre")
+            raise ValueError(f"{annee} : aucune rédaction de l'article 4 au {jour}")
         redaction = max(candidates, key=lambda r: r["debut"])
         if annee not in redaction["parts"]:
             raise ValueError(f"{annee} : absente du tableau de {redaction['id']}")
@@ -183,12 +227,12 @@ def main() -> int:
         print(f"article {ARTICLE} du {TEXTE} absent de l'index", file=sys.stderr)
         return 1
     redactions = [lire_redaction(ident, debut, texte) for ident, debut, _, texte in lignes]
-    # Les rédactions de l'article 4 en vigueur avant 2019, les seules qui
-    # couvrent les années présumées.
+    # Toutes les rédactions de l'article 4 : celles d'avant 2019 couvrent les
+    # années présumées de l'indépendant, toutes, la série du salarié.
     lignes_4 = db.execute(
         "SELECT id, date, texte FROM doc WHERE replace(num, ' ', '') = ?"
-        " AND titre LIKE ? AND date < ? ORDER BY date",
-        (ARTICLE_DES_PARTS, f"{TEXTE}%", f"{ANNEES_PRESUMEES.stop}-01-01")).fetchall()
+        " AND titre LIKE ? ORDER BY date",
+        (ARTICLE_DES_PARTS, f"{TEXTE}%")).fetchall()
     if not lignes_4:
         print(f"article {ARTICLE_DES_PARTS} du {TEXTE} absent de l'index", file=sys.stderr)
         return 1
@@ -203,6 +247,7 @@ def main() -> int:
         "series": series(redactions),
         "redactions_article_4": [{"id": r["id"], "debut": r["debut"]} for r in parts],
         "presumees": presumees(parts),
+        "salaries": salaries(parts),
     }
     SORTIE.parent.mkdir(parents=True, exist_ok=True)
     SORTIE.write_text(json.dumps(donnees, ensure_ascii=False, indent=1) + "\n",

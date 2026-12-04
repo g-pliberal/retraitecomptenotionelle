@@ -46,10 +46,10 @@ inventaire:
     que depuis 2005 : celui de la Sécurité sociale tient lieu avant, quand
     le décret n° 2003-589 (article 21) le fixe à 825 € par mois dès 2003 et
     que des arrêtés préfectoraux le fixaient de 1987 à 2002 (décret
-    n° 87-175, articles 9 et 21). Les cotisations du salarié restent assises
-    sur le plafond et aux taux du régime général, quand la caisse a les
-    siens, en convergence jusqu'en 2036, et que l'article 28-2 de
-    l'ordonnance n° 96-1122 les borne, depuis 2012, au plafond de la caisse.
+    n° 87-175, articles 9 et 21). Les cotisations du salarié sont aux taux
+    de la caisse depuis le 4 décembre 2026 (10 % et 4 % jusqu'en 2011, puis
+    l'article 4 du décret n° 2011-2085), sous son plafond depuis 2005 ;
+    avant 2005, sous celui de la Sécurité sociale, faute de série.
     Salaire de référence sur vingt-cinq ans dès 2003, quand le
     décret n° 2003-589 (article 7) en compte seize à vingt-quatre pour les
     générations 1956 à 1964 liquidant de 2018 à 2027. De 1987 à 2002, la
@@ -91,10 +91,11 @@ liquidation:
     surcote_par_trimestre: null
     avantages_non_contributifs: [minimum_vieillesse, majoration_enfants, reversion]
     notes: >-
-      TAUX PRÊTÉS DU RÉGIME GÉNÉRAL : la caisse de sécurité sociale de
-      Mayotte a ses taux (9,90 % employeur et 5,32 % salarié en 2024, en
-      convergence jusqu'en 2036), qui ne sont pas une série du dépôt ;
-      niveau `estimee`. PLAFOND DE LA CAISSE : le salaire annuel moyen ne
+      TAUX DE LA CAISSE : 10 % à l'employeur et 4 % au salarié de
+      1987 à 2011 (décret n° 2003-589, art. 21), puis l'article 4 du
+      décret n° 2011-2085, 9,90 % et 4,00 % à 6,75 % jusqu'en 2036,
+      sous le plafond de la caisse, rien sur la totalité
+      (`taux_cotisation_annuels.csv`). PLAFOND DE LA CAISSE : le salaire annuel moyen ne
       retient les salaires que « dans la limite du plafond annuel de
       cotisations » de la caisse (décret n° 2003-589, art. 7,
       LEGIARTI000033155445 ; art. 21 pour son montant,
@@ -127,10 +128,11 @@ liquidation:
     surcote_par_trimestre: null
     avantages_non_contributifs: [minimum_vieillesse, majoration_enfants, reversion]
     notes: >-
-      TAUX PRÊTÉS DU RÉGIME GÉNÉRAL : la caisse de sécurité sociale de
-      Mayotte a ses taux (9,90 % employeur et 5,32 % salarié en 2024, en
-      convergence jusqu'en 2036), qui ne sont pas une série du dépôt ;
-      niveau `estimee`. PLAFOND DE LA CAISSE : le salaire annuel moyen ne
+      TAUX DE LA CAISSE : 10 % à l'employeur et 4 % au salarié de
+      1987 à 2011 (décret n° 2003-589, art. 21), puis l'article 4 du
+      décret n° 2011-2085, 9,90 % et 4,00 % à 6,75 % jusqu'en 2036,
+      sous le plafond de la caisse, rien sur la totalité
+      (`taux_cotisation_annuels.csv`). PLAFOND DE LA CAISSE : le salaire annuel moyen ne
       retient les salaires que « dans la limite du plafond annuel de
       cotisations » de la caisse (décret n° 2003-589, art. 7,
       LEGIARTI000033155445 ; art. 21 pour son montant,
@@ -387,10 +389,11 @@ liquidation:
     surcote_par_trimestre: null
     avantages_non_contributifs: [minimum_vieillesse, majoration_enfants, reversion]
     notes: >-
-      TAUX PRÊTÉS DU RÉGIME GÉNÉRAL : la caisse de sécurité sociale de
-      Mayotte a ses taux (9,90 % employeur et 5,32 % salarié en 2024, en
-      convergence jusqu'en 2036), qui ne sont pas une série du dépôt ;
-      niveau `estimee`. PLAFOND DE LA CAISSE : le salaire annuel moyen ne
+      TAUX DE LA CAISSE : 10 % à l'employeur et 4 % au salarié de
+      1987 à 2011 (décret n° 2003-589, art. 21), puis l'article 4 du
+      décret n° 2011-2085, 9,90 % et 4,00 % à 6,75 % jusqu'en 2036,
+      sous le plafond de la caisse, rien sur la totalité
+      (`taux_cotisation_annuels.csv`). PLAFOND DE LA CAISSE : le salaire annuel moyen ne
       retient les salaires que « dans la limite du plafond annuel de
       cotisations » de la caisse (décret n° 2003-589, art. 7,
       LEGIARTI000033155445 ; art. 21 pour son montant,
@@ -548,10 +551,11 @@ liquidation:
     surcote_par_trimestre: null
     avantages_non_contributifs: [minimum_vieillesse, majoration_enfants, reversion]
     notes: >-
-      TAUX PRÊTÉS DU RÉGIME GÉNÉRAL : la caisse de sécurité sociale de
-      Mayotte a ses taux (9,90 % employeur et 5,32 % salarié en 2024, en
-      convergence jusqu'en 2036), qui ne sont pas une série du dépôt ;
-      niveau `estimee`. PLAFOND DE LA CAISSE : le salaire annuel moyen ne
+      TAUX DE LA CAISSE : 10 % à l'employeur et 4 % au salarié de
+      1987 à 2011 (décret n° 2003-589, art. 21), puis l'article 4 du
+      décret n° 2011-2085, 9,90 % et 4,00 % à 6,75 % jusqu'en 2036,
+      sous le plafond de la caisse, rien sur la totalité
+      (`taux_cotisation_annuels.csv`). PLAFOND DE LA CAISSE : le salaire annuel moyen ne
       retient les salaires que « dans la limite du plafond annuel de
       cotisations » de la caisse (décret n° 2003-589, art. 7,
       LEGIARTI000033155445 ; art. 21 pour son montant,
@@ -596,10 +600,11 @@ liquidation:
     surcote_par_trimestre: null
     avantages_non_contributifs: [minimum_vieillesse, majoration_enfants, reversion]
     notes: >-
-      TAUX PRÊTÉS DU RÉGIME GÉNÉRAL : la caisse de sécurité sociale de
-      Mayotte a ses taux (9,90 % employeur et 5,32 % salarié en 2024, en
-      convergence jusqu'en 2036), qui ne sont pas une série du dépôt ;
-      niveau `estimee`. PLAFOND DE LA CAISSE : le salaire annuel moyen ne
+      TAUX DE LA CAISSE : 10 % à l'employeur et 4 % au salarié de
+      1987 à 2011 (décret n° 2003-589, art. 21), puis l'article 4 du
+      décret n° 2011-2085, 9,90 % et 4,00 % à 6,75 % jusqu'en 2036,
+      sous le plafond de la caisse, rien sur la totalité
+      (`taux_cotisation_annuels.csv`). PLAFOND DE LA CAISSE : le salaire annuel moyen ne
       retient les salaires que « dans la limite du plafond annuel de
       cotisations » de la caisse (décret n° 2003-589, art. 7,
       LEGIARTI000033155445 ; art. 21 pour son montant,
@@ -645,10 +650,11 @@ liquidation:
     surcote_par_trimestre: null
     avantages_non_contributifs: [minimum_vieillesse, majoration_enfants, reversion]
     notes: >-
-      TAUX PRÊTÉS DU RÉGIME GÉNÉRAL : la caisse de sécurité sociale de
-      Mayotte a ses taux (9,90 % employeur et 5,32 % salarié en 2024, en
-      convergence jusqu'en 2036), qui ne sont pas une série du dépôt ;
-      niveau `estimee`. PLAFOND DE LA CAISSE : le salaire annuel moyen ne
+      TAUX DE LA CAISSE : 10 % à l'employeur et 4 % au salarié de
+      1987 à 2011 (décret n° 2003-589, art. 21), puis l'article 4 du
+      décret n° 2011-2085, 9,90 % et 4,00 % à 6,75 % jusqu'en 2036,
+      sous le plafond de la caisse, rien sur la totalité
+      (`taux_cotisation_annuels.csv`). PLAFOND DE LA CAISSE : le salaire annuel moyen ne
       retient les salaires que « dans la limite du plafond annuel de
       cotisations » de la caisse (décret n° 2003-589, art. 7,
       LEGIARTI000033155445 ; art. 21 pour son montant,
@@ -698,10 +704,11 @@ liquidation:
     surcote_par_trimestre: null
     avantages_non_contributifs: [minimum_vieillesse, majoration_enfants, reversion]
     notes: >-
-      TAUX PRÊTÉS DU RÉGIME GÉNÉRAL : la caisse de sécurité sociale de
-      Mayotte a ses taux (9,90 % employeur et 5,32 % salarié en 2024, en
-      convergence jusqu'en 2036), qui ne sont pas une série du dépôt ;
-      niveau `estimee`. PLAFOND DE LA CAISSE : le salaire annuel moyen ne
+      TAUX DE LA CAISSE : 10 % à l'employeur et 4 % au salarié de
+      1987 à 2011 (décret n° 2003-589, art. 21), puis l'article 4 du
+      décret n° 2011-2085, 9,90 % et 4,00 % à 6,75 % jusqu'en 2036,
+      sous le plafond de la caisse, rien sur la totalité
+      (`taux_cotisation_annuels.csv`). PLAFOND DE LA CAISSE : le salaire annuel moyen ne
       retient les salaires que « dans la limite du plafond annuel de
       cotisations » de la caisse (décret n° 2003-589, art. 7,
       LEGIARTI000033155445 ; art. 21 pour son montant,
@@ -740,142 +747,227 @@ liquidation:
       avant 1956, quatre de plus par génération jusqu'à 160 pour 1965,
       puis 162 à 172 de 1966 à 1973.
 cotisation:
+  # 1987-1990 : la « montée en puissance » des taux jusqu'en 1991 (notice du décret n° 2003-589) n'est pas lue ; 14 %, le taux d'arrivée, en borne haute (fiabilité estimee)
   - du: 1987-01-01
+    au: 1991-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.1400
+    part_salariale: 0.2857
+    taux_cotisation_deplafonnee: 0.0000
+    part_salariale_deplafonnee: 0.0000
+  # 1991-2002 : 10 % employeur, 4 % salarié, « qui reste inchangé » en 2003 (notice du décret n° 2003-589, JORFTEXT000000240389, « inchangé » en 2002 : moyenne ; avant, estimee, arrêtés préfectoraux non lus)
+  - du: 1991-01-01
     au: 2003-01-01
     assiette: plafonnee
-    taux_cotisation_retraite: 0.1461
-    part_salariale: 0.4390
-    taux_cotisation_deplafonnee: 0.0044
+    taux_cotisation_retraite: 0.1400
+    part_salariale: 0.2857
+    taux_cotisation_deplafonnee: 0.0000
     part_salariale_deplafonnee: 0.0000
+  # 2003-2011 : « fixés à 10 % pour l'employeur et à 4 % pour le salarié » (décret n° 2003-589, art. 21, LEGIARTI000006781041 ; certifiee)
   - du: 2003-01-01
-    au: 2004-01-01
-    assiette: plafonnee
-    taux_cotisation_retraite: 0.1475
-    part_salariale: 0.4441
-    taux_cotisation_deplafonnee: 0.0160
-    part_salariale_deplafonnee: 0.0000
-  - du: 2004-01-01
-    au: 2005-01-01
-    assiette: plafonnee
-    taux_cotisation_retraite: 0.1487
-    part_salariale: 0.4445
-    taux_cotisation_deplafonnee: 0.0170
-    part_salariale_deplafonnee: 0.0000
-  - du: 2005-01-01
-    au: 2006-01-01
-    assiette: plafonnee
-    taux_cotisation_retraite: 0.1487
-    part_salariale: 0.4445
-    taux_cotisation_deplafonnee: 0.0170
-    part_salariale_deplafonnee: 0.0588
-  - du: 2006-01-01
-    au: 2007-01-01
-    assiette: plafonnee
-    taux_cotisation_retraite: 0.1487
-    part_salariale: 0.4445
-    taux_cotisation_deplafonnee: 0.0170
-    part_salariale_deplafonnee: 0.0588
-  - du: 2007-01-01
-    au: 2008-01-01
-    assiette: plafonnee
-    taux_cotisation_retraite: 0.1487
-    part_salariale: 0.4445
-    taux_cotisation_deplafonnee: 0.0170
-    part_salariale_deplafonnee: 0.0588
-  - du: 2008-01-01
-    au: 2009-01-01
-    assiette: plafonnee
-    taux_cotisation_retraite: 0.1487
-    part_salariale: 0.4445
-    taux_cotisation_deplafonnee: 0.0170
-    part_salariale_deplafonnee: 0.0588
-  - du: 2009-01-01
-    au: 2010-01-01
-    assiette: plafonnee
-    taux_cotisation_retraite: 0.1495
-    part_salariale: 0.4448
-    taux_cotisation_deplafonnee: 0.0170
-    part_salariale_deplafonnee: 0.0588
-  - du: 2010-01-01
-    au: 2011-01-01
-    assiette: plafonnee
-    taux_cotisation_retraite: 0.1495
-    part_salariale: 0.4448
-    taux_cotisation_deplafonnee: 0.0170
-    part_salariale_deplafonnee: 0.0588
-  - du: 2011-01-01
     au: 2012-01-01
     assiette: plafonnee
-    taux_cotisation_retraite: 0.1533
-    part_salariale: 0.4463
-    taux_cotisation_deplafonnee: 0.0210
-    part_salariale_deplafonnee: 0.1429
+    taux_cotisation_retraite: 0.1400
+    part_salariale: 0.2857
+    taux_cotisation_deplafonnee: 0.0000
+    part_salariale_deplafonnee: 0.0000
+  # 2012 : 4,11 % salarié + 9,90 % employeur (décret n° 2011-2085, art. 4, LEGIARTI000025097520, rédaction en vigueur au 1er janvier 2012, convention du dépôt ; certifiee) ; celle du 21 octobre 2012 (LEGIARTI000026514552) écrit 4,00 %, sans effet rétroactif (décret n° 2012-1168, art. 19 et 23)
   - du: 2012-01-01
     au: 2013-01-01
     assiette: plafonnee
-    taux_cotisation_retraite: 0.1533
-    part_salariale: 0.4463
-    taux_cotisation_deplafonnee: 0.0210
-    part_salariale_deplafonnee: 0.1429
+    taux_cotisation_retraite: 0.1401
+    part_salariale: 0.2934
+    taux_cotisation_deplafonnee: 0.0000
+    part_salariale_deplafonnee: 0.0000
+  # 2013 : 4,11 % salarié + 9,90 % employeur (décret n° 2011-2085, art. 4, LEGIARTI000026514552, rédaction du 21 octobre 2012 ; certifiee)
   - du: 2013-01-01
     au: 2014-01-01
     assiette: plafonnee
-    taux_cotisation_retraite: 0.1533
-    part_salariale: 0.4463
-    taux_cotisation_deplafonnee: 0.0210
-    part_salariale_deplafonnee: 0.1429
+    taux_cotisation_retraite: 0.1401
+    part_salariale: 0.2934
+    taux_cotisation_deplafonnee: 0.0000
+    part_salariale_deplafonnee: 0.0000
+  # 2014 : 4,22 % salarié + 9,90 % employeur (décret n° 2011-2085, art. 4, LEGIARTI000026514552, rédaction du 21 octobre 2012 ; certifiee)
   - du: 2014-01-01
     au: 2015-01-01
     assiette: plafonnee
-    taux_cotisation_retraite: 0.1533
-    part_salariale: 0.4463
-    taux_cotisation_deplafonnee: 0.0210
-    part_salariale_deplafonnee: 0.1429
+    taux_cotisation_retraite: 0.1412
+    part_salariale: 0.2989
+    taux_cotisation_deplafonnee: 0.0000
+    part_salariale_deplafonnee: 0.0000
+  # 2015 : 4,33 % salarié + 9,90 % employeur (décret n° 2011-2085, art. 4, LEGIARTI000026514552, rédaction du 21 octobre 2012 ; certifiee)
   - du: 2015-01-01
     au: 2016-01-01
     assiette: plafonnee
-    taux_cotisation_retraite: 0.1533
-    part_salariale: 0.4463
-    taux_cotisation_deplafonnee: 0.0210
-    part_salariale_deplafonnee: 0.1429
+    taux_cotisation_retraite: 0.1423
+    part_salariale: 0.3043
+    taux_cotisation_deplafonnee: 0.0000
+    part_salariale_deplafonnee: 0.0000
+  # 2016 : 4,44 % salarié + 9,90 % employeur (décret n° 2011-2085, art. 4, LEGIARTI000026514552, rédaction du 21 octobre 2012 ; certifiee)
   - du: 2016-01-01
     au: 2017-01-01
     assiette: plafonnee
-    taux_cotisation_retraite: 0.1533
-    part_salariale: 0.4463
-    taux_cotisation_deplafonnee: 0.0210
-    part_salariale_deplafonnee: 0.1429
+    taux_cotisation_retraite: 0.1434
+    part_salariale: 0.3096
+    taux_cotisation_deplafonnee: 0.0000
+    part_salariale_deplafonnee: 0.0000
+  # 2017 : 4,55 % salarié + 9,90 % employeur (décret n° 2011-2085, art. 4, LEGIARTI000026514552, rédaction du 21 octobre 2012 ; certifiee)
   - du: 2017-01-01
     au: 2018-01-01
     assiette: plafonnee
-    taux_cotisation_retraite: 0.1533
-    part_salariale: 0.4463
-    taux_cotisation_deplafonnee: 0.0210
-    part_salariale_deplafonnee: 0.1429
+    taux_cotisation_retraite: 0.1445
+    part_salariale: 0.3149
+    taux_cotisation_deplafonnee: 0.0000
+    part_salariale_deplafonnee: 0.0000
+  # 2018 : 4,66 % salarié + 9,90 % employeur (décret n° 2011-2085, art. 4, LEGIARTI000026514552, rédaction du 21 octobre 2012 ; certifiee)
   - du: 2018-01-01
+    au: 2019-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.1456
+    part_salariale: 0.3201
+    taux_cotisation_deplafonnee: 0.0000
+    part_salariale_deplafonnee: 0.0000
+  # 2019 : 4,77 % salarié + 9,90 % employeur (décret n° 2011-2085, art. 4, LEGIARTI000026514552, rédaction du 21 octobre 2012 ; certifiee)
+  - du: 2019-01-01
+    au: 2020-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.1467
+    part_salariale: 0.3252
+    taux_cotisation_deplafonnee: 0.0000
+    part_salariale_deplafonnee: 0.0000
+  # 2020 : 4,88 % salarié + 9,90 % employeur (décret n° 2011-2085, art. 4, LEGIARTI000026514552, rédaction du 21 octobre 2012 ; certifiee)
+  - du: 2020-01-01
+    au: 2021-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.1478
+    part_salariale: 0.3302
+    taux_cotisation_deplafonnee: 0.0000
+    part_salariale_deplafonnee: 0.0000
+  # 2021 : 4,99 % salarié + 9,90 % employeur (décret n° 2011-2085, art. 4, LEGIARTI000026514552, rédaction du 21 octobre 2012 ; certifiee)
+  - du: 2021-01-01
+    au: 2022-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.1489
+    part_salariale: 0.3351
+    taux_cotisation_deplafonnee: 0.0000
+    part_salariale_deplafonnee: 0.0000
+  # 2022 : 5,10 % salarié + 9,90 % employeur (décret n° 2011-2085, art. 4, LEGIARTI000026514552, rédaction du 21 octobre 2012 ; certifiee)
+  - du: 2022-01-01
     au: 2023-01-01
     assiette: plafonnee
-    taux_cotisation_retraite: 0.1533
-    part_salariale: 0.4463
-    taux_cotisation_deplafonnee: 0.0210
-    part_salariale_deplafonnee: 0.1429
+    taux_cotisation_retraite: 0.1500
+    part_salariale: 0.3400
+    taux_cotisation_deplafonnee: 0.0000
+    part_salariale_deplafonnee: 0.0000
+  # 2023 : 5,21 % salarié + 9,90 % employeur (décret n° 2011-2085, art. 4, LEGIARTI000026514552, rédaction du 21 octobre 2012 ; certifiee)
   - du: 2023-01-01
+    au: 2024-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.1511
+    part_salariale: 0.3448
+    taux_cotisation_deplafonnee: 0.0000
+    part_salariale_deplafonnee: 0.0000
+  # 2024 : 5,32 % salarié + 9,90 % employeur (décret n° 2011-2085, art. 4, LEGIARTI000026514552, rédaction du 21 octobre 2012 ; certifiee)
+  - du: 2024-01-01
+    au: 2025-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.1522
+    part_salariale: 0.3495
+    taux_cotisation_deplafonnee: 0.0000
+    part_salariale_deplafonnee: 0.0000
+  # 2025 : 5,43 % salarié + 9,90 % employeur (décret n° 2011-2085, art. 4, LEGIARTI000026514552, rédaction du 21 octobre 2012 ; certifiee)
+  - du: 2025-01-01
     au: 2026-01-01
     assiette: plafonnee
-    taux_cotisation_retraite: 0.1545
-    part_salariale: 0.4466
-    taux_cotisation_deplafonnee: 0.0241
-    part_salariale_deplafonnee: 0.1660
+    taux_cotisation_retraite: 0.1533
+    part_salariale: 0.3542
+    taux_cotisation_deplafonnee: 0.0000
+    part_salariale_deplafonnee: 0.0000
+  # 2026 : 5,54 % salarié + 9,90 % employeur (décret n° 2011-2085, art. 4, LEGIARTI000053469930, rédaction du 1er janvier 2026 ; certifiee)
   - du: 2026-01-01
     au: 2027-01-01
     assiette: plafonnee
-    taux_cotisation_retraite: 0.1545
-    part_salariale: 0.4466
-    taux_cotisation_deplafonnee: 0.0241
-    part_salariale_deplafonnee: 0.1660
+    taux_cotisation_retraite: 0.1544
+    part_salariale: 0.3588
+    taux_cotisation_deplafonnee: 0.0000
+    part_salariale_deplafonnee: 0.0000
+  # 2027 : 5,66 % salarié + 9,90 % employeur (décret n° 2011-2085, art. 4, LEGIARTI000053469930, rédaction du 1er janvier 2026 ; certifiee)
   - du: 2027-01-01
+    au: 2028-01-01
     assiette: plafonnee
-    taux_cotisation_retraite: 0.1545
-    part_salariale: 0.4466
-    taux_cotisation_deplafonnee: 0.0241
-    part_salariale_deplafonnee: 0.1660
+    taux_cotisation_retraite: 0.1556
+    part_salariale: 0.3638
+    taux_cotisation_deplafonnee: 0.0000
+    part_salariale_deplafonnee: 0.0000
+  # 2028 : 5,78 % salarié + 9,90 % employeur (décret n° 2011-2085, art. 4, LEGIARTI000053469930, rédaction du 1er janvier 2026 ; certifiee)
+  - du: 2028-01-01
+    au: 2029-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.1568
+    part_salariale: 0.3686
+    taux_cotisation_deplafonnee: 0.0000
+    part_salariale_deplafonnee: 0.0000
+  # 2029 : 5,90 % salarié + 9,90 % employeur (décret n° 2011-2085, art. 4, LEGIARTI000053469930, rédaction du 1er janvier 2026 ; certifiee)
+  - du: 2029-01-01
+    au: 2030-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.1580
+    part_salariale: 0.3734
+    taux_cotisation_deplafonnee: 0.0000
+    part_salariale_deplafonnee: 0.0000
+  # 2030 : 6,02 % salarié + 9,90 % employeur (décret n° 2011-2085, art. 4, LEGIARTI000053469930, rédaction du 1er janvier 2026 ; certifiee)
+  - du: 2030-01-01
+    au: 2031-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.1592
+    part_salariale: 0.3781
+    taux_cotisation_deplafonnee: 0.0000
+    part_salariale_deplafonnee: 0.0000
+  # 2031 : 6,14 % salarié + 9,90 % employeur (décret n° 2011-2085, art. 4, LEGIARTI000053469930, rédaction du 1er janvier 2026 ; certifiee)
+  - du: 2031-01-01
+    au: 2032-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.1604
+    part_salariale: 0.3828
+    taux_cotisation_deplafonnee: 0.0000
+    part_salariale_deplafonnee: 0.0000
+  # 2032 : 6,26 % salarié + 9,90 % employeur (décret n° 2011-2085, art. 4, LEGIARTI000053469930, rédaction du 1er janvier 2026 ; certifiee)
+  - du: 2032-01-01
+    au: 2033-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.1616
+    part_salariale: 0.3874
+    taux_cotisation_deplafonnee: 0.0000
+    part_salariale_deplafonnee: 0.0000
+  # 2033 : 6,38 % salarié + 9,90 % employeur (décret n° 2011-2085, art. 4, LEGIARTI000053469930, rédaction du 1er janvier 2026 ; certifiee)
+  - du: 2033-01-01
+    au: 2034-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.1628
+    part_salariale: 0.3919
+    taux_cotisation_deplafonnee: 0.0000
+    part_salariale_deplafonnee: 0.0000
+  # 2034 : 6,50 % salarié + 9,90 % employeur (décret n° 2011-2085, art. 4, LEGIARTI000053469930, rédaction du 1er janvier 2026 ; certifiee)
+  - du: 2034-01-01
+    au: 2035-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.1640
+    part_salariale: 0.3963
+    taux_cotisation_deplafonnee: 0.0000
+    part_salariale_deplafonnee: 0.0000
+  # 2035 : 6,62 % salarié + 9,90 % employeur (décret n° 2011-2085, art. 4, LEGIARTI000053469930, rédaction du 1er janvier 2026 ; certifiee)
+  - du: 2035-01-01
+    au: 2036-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.1652
+    part_salariale: 0.4007
+    taux_cotisation_deplafonnee: 0.0000
+    part_salariale_deplafonnee: 0.0000
+  # 2036 : 6,75 % salarié + 9,90 % employeur (décret n° 2011-2085, art. 4, LEGIARTI000053469930, rédaction du 1er janvier 2026 ; certifiee)
+  - du: 2036-01-01
+    au: null
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.1665
+    part_salariale: 0.4054
+    taux_cotisation_deplafonnee: 0.0000
+    part_salariale_deplafonnee: 0.0000

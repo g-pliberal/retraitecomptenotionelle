@@ -1,0 +1,20 @@
+date: "2026-12-04"
+session: "action 191 : le salarié de Mayotte cotise aux taux de sa caisse, sous son plafond"
+consulte: >-
+  Index LEGI de la DILA, à jour au 30 novembre 2026 : décret n° 2011-2085,
+  article 4, ses trois rédactions (LEGIARTI000025097520, LEGIARTI000026514552,
+  LEGIARTI000053469930) ; décret n° 2003-589, article 21, ses trois rédactions
+  (LEGIARTI000006781041, LEGIARTI000023019089, LEGIARTI000026514398). Index
+  JORF : notice du décret n° 2003-589 (JORFTEXT000000240389). Dossier du
+  projet architecture/salaries-de-mayotte (24 novembre 2026).
+trouve: >-
+  10 % et 4 % de 2003 à 2011 ; « montée en puissance des cotisations jusqu'en
+  1991 », taux « inchangé » en 2003 ; depuis 2012, 9,90 % et 4,11 % à 6,75 %
+  jusqu'en 2036, sous le plafond de la caisse, rien sur la totalité ; la
+  rédaction de 2026 récrit le même tableau, tourné. Posé :
+  taux_cotisation_annuels.csv (série du salarié de cssm_mayotte),
+  legislation/taux_cotisation_mayotte.csv, bloc cotisation de cssm_mayotte.
+  Détail : docs/feuille_de_route/191/2026-12-04-mayotte-cotisations-du-salarie.md.
+reste: >-
+  Les arrêtés préfectoraux des taux et du plafond de 1987 à 2002 (décret
+  n° 87-175, article 21), non lus ; le plafond de la caisse de 2003 et 2004.

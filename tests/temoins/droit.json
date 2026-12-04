@@ -1449,7 +1449,7 @@
   "fonctions": [
    "fusion.fusionner"
   ],
-  "rendu": "7763cc9150641d82"
+  "rendu": "ff1b3f985869a148"
  },
  "13cdebdf63d7573c": {
   "fonctions": [
@@ -9147,6 +9147,13 @@
   ],
   "rendu": "c5c4bfe05838c9a6"
  },
+ "77ce8e007f92b499": {
+  "fonctions": [
+   "liquider.valeur_du_point",
+   "scenario_actuel.conversions_points.echelle"
+  ],
+  "rendu": "46541981d2b9ca42"
+ },
  "77dc891a8cad71a6": {
   "fonctions": [
    "invalidite.exigences_du_handicap"
@@ -15666,7 +15673,7 @@
   "fonctions": [
    "revalorisation.derniere_valeur_publiee"
   ],
-  "rendu": "67c76c7ee8283b68"
+  "rendu": "a267223a8eddd437"
  },
  "c7fec9befd6f6185": {
   "fonctions": [

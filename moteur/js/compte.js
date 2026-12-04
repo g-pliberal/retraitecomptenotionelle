@@ -439,7 +439,9 @@ export class ConstructeurCompte {
    * de la Sécurité sociale. L'indépendant de Mayotte cotise « dans la limite
    * du plafond prévu au deuxième alinéa du I de l'article 28-1 » de
    * l'ordonnance n° 96-1122 (article 28-2, depuis 2012 ; décret n° 2011-2085,
-   * article 4-2, depuis 2019), le plafond « créé à Mayotte » (action 177).
+   * article 4-2, depuis 2019), le plafond « créé à Mayotte » (action 177) ;
+   * le salarié aussi, sous le plafond de l'article 19, II, de l'ordonnance
+   * n° 2002-411 (décret n° 2003-589, article 21), puis du même article 28-2.
    */
   _bornesProratisees(periode, annee, fraction, mahorais = false) {
     const [basse, haute] = periode.bornesAssietteEnEuros(
@@ -708,7 +710,7 @@ export class ConstructeurCompte {
           continue;
         }
         const [borneBasse, borneHaute] = this._bornesProratisees(
-          periode, annee, part, sansEmployeur && code === REGIME_DE_MAYOTTE,
+          periode, annee, part, code === REGIME_DE_MAYOTTE,
         );
 
         // Traitement seul ou primes seules, celles du RAFP dans la limite de

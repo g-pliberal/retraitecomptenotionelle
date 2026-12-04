@@ -1,0 +1,26 @@
+# Taux de la cotisation vieillesse du salarié de Mayotte, avant l'article 4 de 2012
+# ---------------------------------------------------------------------------------
+# source_id: dila_legi_taux_mayotte
+#
+# La caisse de sécurité sociale de Mayotte a ses taux, et non ceux du régime
+# général. Une ligne par texte : les taux en vigueur À COMPTER du jour `du`,
+# en pourcentages, la part de l'employeur et celle du salarié, sous le plafond
+# de la caisse ; rien sur la totalité. Depuis 2012, l'article 4 du décret
+# n° 2011-2085 les fixe année par année, et scripts/fetch/dila_legi_taux_mayotte.py
+# les lit dans toutes ses rédactions (série `salaries`) : ce fichier s'arrête
+# donc au 31 décembre 2011.
+#
+# `niveau` : `certifiee` quand le texte est lu dans son article (décret
+# n° 2003-589, article 21) ; `moyenne` en 2002, que la notice du même décret
+# dit au taux de l'article 21, « inchangé » (index JORF) ; `estimee` de 1987
+# à 2001 : les arrêtés préfectoraux qui fixaient le taux (décret n° 87-175,
+# article 21) ne sont pas lus, la notice dit une « montée en puissance des
+# cotisations jusqu'en 1991 », et 14 %, le taux de 2002, tient lieu, en
+# borne haute avant 1991.
+#
+# scripts/verifier_donnees.py en tire la table annuelle, au 1er janvier de
+# chaque année (taux_cotisation_annuels.csv).
+du,employeur,salarie,niveau,texte
+1987-01-01,10,4,estimee,"décret n° 87-175 du 16 mars 1987, article 21 : taux « fixé par arrêté préfectoral », non lu ; montée en puissance jusqu'en 1991, puis taux présumés égaux à ceux de 2002"
+2002-01-01,10,4,moyenne,"notice du décret n° 2003-589 du 1er juillet 2003 (JORFTEXT000000240389) : régime « pris effet 01-01-1987, avec une montée en puissance des cotisations jusqu'en 1991 » ; l'article 21 fixe « le taux des cotisations, qui reste inchangé » : 10 % et 4 % la veille du décret"
+2003-01-01,10,4,certifiee,"décret n° 2003-589 du 1er juillet 2003, article 21 (LEGIARTI000006781041) : « fixés à 10 % pour l'employeur et à 4 % pour le salarié », « applicables aux gains et rémunérations perçus à compter du 1er janvier 2003 » ; inchangés dans les rédactions du 8 novembre 2010 et du 21 octobre 2012 (LEGIARTI000026514398)"

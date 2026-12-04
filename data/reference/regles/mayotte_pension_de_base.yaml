@@ -289,12 +289,15 @@ approximations:
     caisse
 - version: [ordonnance_de_2002, duree_a_la_generation]
   ecart: >-
-    Les cotisations restent assises sur le plafond et aux taux du régime général : la
-    caisse a les siens, que l'ordonnance n° 96-1122 (article 28-2, II) fait converger
-    jusqu'en 2036, et qu'aucune série du dépôt ne porte. Le non-salarié paie seul le
-    taux entier du régime général, quand l'article 4-2 du décret n° 2011-2085 lui donne
-    5,85 % en 2019 et 10,05 % en 2025 ; aucun texte lu ne dit son taux de 2012 à 2018.
-  effet: la cotisation est celle du régime général ; la pension de base n'en dépend pas
+    Les cotisations sont aux taux de la caisse (10 % et 4 % jusqu'en 2011, décret
+    n° 2003-589, article 21 ; puis l'article 4 du décret n° 2011-2085, et son article
+    4-2 pour le non-salarié depuis 2019), sous le plafond de la caisse depuis 2005 ;
+    avant 2005, sous celui de la Sécurité sociale, faute de série ; les taux d'avant
+    2002 sont présumés (montée en puissance jusqu'en 1991 non lue), et celui du
+    non-salarié de 2012 à 2018, qu'aucun texte lu ne dit.
+  effet: >-
+    le compte porte trop, avant 2005, aux salaires au-dessus du plafond de la caisse ;
+    la pension de base n'en dépend pas
 - version: duree_a_la_generation
   ecart: >-
     Le non-salarié de Mayotte : 2012 compte entière, quand l'affiliation part du
@@ -501,7 +504,7 @@ effet: >-
   régime général et non à celle du décret. Les non-salariés de Mayotte, depuis 2012 :
   leur pension est simulée à la caisse de Mayotte, leurs trimestres au revenu cotisé et,
   depuis 2019, à l'assiette minimale, trois trimestres pour l'artisan qui déclare
-  1 000 € ; leur cotisation, au taux du régime général.
+  1 000 € ; leur cotisation, au taux de leur caisse.
 textes_sans_effet:
 - id: LEGIARTI000051284545
   article: ordonnance n° 96-1122 du 20 décembre 1996, article 28-1

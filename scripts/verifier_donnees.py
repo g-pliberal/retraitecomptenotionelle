@@ -1023,20 +1023,15 @@ PREMIERE_ANNEE_NON_SALARIES_AU_REGIME_GENERAL = 2018
 
 #: Régimes qui n'ont pas de barème propre et portent celui du régime général :
 #: les cultes, dont la cotisation est celle du droit commun sur une assiette
-#: forfaitaire, et la caisse de Mayotte, dont les taux sont fixés
-#: localement — ceux de l'article 4 du décret
-#: n° 2011-2085, une part salariale et une part patronale, que le dépôt ne lit,
-#: depuis le 5 novembre 2026, que pour présumer le taux de l'indépendant de 2012
-#: à 2018 (`source_taux_cotisation_mayotte_presume`) : le salarié et son
-#: employeur gardent la série du régime général ; le taux propre de
-#: l'indépendant, depuis 2019, a sa source (`source_taux_cotisation_mayotte`).
-#: Ils suivent la
-#: série que le dépôt tient pour le régime général — celle qu'il a certifiée
-#: depuis 1982 comprise —, et non une transcription qui s'en écarterait ; la
-#: SUBSTITUTION reste une décision de modélisation, d'où le niveau `haute`.
+#: forfaitaire. Ils suivent la série que le dépôt tient pour le régime
+#: général — celle qu'il a certifiée depuis 1982 comprise —, et non une
+#: transcription qui s'en écarterait ; la SUBSTITUTION reste une décision de
+#: modélisation, d'où le niveau `haute`. La caisse de Mayotte n'en est plus
+#: depuis le 4 décembre 2026 : son salarié cotise à ses taux, lus dans l'article
+#: 4 du décret n° 2011-2085 depuis 2012 (`source_taux_cotisation_mayotte_salaries`)
+#: et transcrits avant (`legislation/taux_cotisation_mayotte.csv`).
 TAUX_ALIGNES = (
     ("cavimac", 1979),
-    ("cssm_mayotte", 1987),
 )
 
 #: La première année de la caisse de Saint-Pierre-et-Miquelon dans la table
@@ -1214,6 +1209,73 @@ def source_taux_cotisation_mayotte_presume() -> dict[tuple, float]:
     return valeurs
 
 
+def _taux_du_salarie_de_mayotte(annee: str, salariale: float, patronale: float,
+                                valeurs: dict[tuple, float]) -> None:
+    cle = ("cssm_mayotte", annee)
+    valeurs[(*cle, "taux_plafonne")] = round(salariale + patronale, 6)
+    valeurs[(*cle, "part_salariale")] = round(salariale / (salariale + patronale), 6)
+    valeurs[(*cle, "taux_deplafonne")] = 0.0
+    valeurs[(*cle, "part_salariale_deplafonnee")] = 0.0
+
+
+def source_taux_cotisation_mayotte_salaries() -> dict[tuple, float]:
+    """Le taux du salarié de Mayotte et de son employeur depuis 2012, lu dans
+    les rédactions de l'article 4 du décret n° 2011-2085.
+
+    Les deux premières colonnes du tableau, la vieillesse de base, salariale
+    et patronale — 4,11 % et 9,90 % en 2012, 5,54 % et 9,90 % en 2026 —, dans la
+    rédaction en vigueur le 1er janvier de l'année, comme partout dans la
+    table ; « dans la limite du plafond » de la caisse (ordonnance
+    n° 96-1122, article 28-2), rien sur la totalité. Le dépôt leur prêtait la
+    série du régime général.
+    """
+    charge = _lire_json("dila_taux_mayotte.json", "scripts/fetch/dila_legi_taux_mayotte.py")
+    if "salaries" not in charge:
+        raise SourceAbsente("dila_taux_mayotte.json sans la série du salarié "
+                            "(relancer scripts/fetch/dila_legi_taux_mayotte.py)")
+    valeurs: dict[tuple, float] = {}
+    for annee, taux in sorted(charge["salaries"].items()):
+        _taux_du_salarie_de_mayotte(annee, taux["salariale"], taux["patronale"], valeurs)
+    return valeurs
+
+
+#: La dernière année que la transcription de Mayotte couvre : l'article 4 du
+#: décret n° 2011-2085 prend la suite en 2012.
+DERNIERE_ANNEE_MAYOTTE_TRANSCRITE = 2011
+
+
+def _taux_mayotte_transcrits(niveau: str) -> dict[tuple, float]:
+    """Les taux du salarié de Mayotte de 1987 à 2011, du niveau donné, au
+    1er janvier de chaque année (`legislation/taux_cotisation_mayotte.csv`)."""
+    chemin = REFERENCE / "legislation" / "taux_cotisation_mayotte.csv"
+    textes = sorted(charger_csv(chemin), key=lambda ligne: ligne["du"])
+    valeurs: dict[tuple, float] = {}
+    for annee in range(int(textes[0]["du"][:4]), DERNIERE_ANNEE_MAYOTTE_TRANSCRITE + 1):
+        en_vigueur = [ligne for ligne in textes if ligne["du"] <= f"{annee}-01-01"][-1]
+        if en_vigueur["niveau"] == niveau:
+            _taux_du_salarie_de_mayotte(str(annee), float(en_vigueur["salarie"]) / 100,
+                                        float(en_vigueur["employeur"]) / 100, valeurs)
+    return valeurs
+
+
+def source_taux_cotisation_mayotte_decret_2003() -> dict[tuple, float]:
+    """10 % à l'employeur, 4 % au salarié, de 2003 à 2011 (décret n° 2003-589,
+    article 21)."""
+    return _taux_mayotte_transcrits("certifiee")
+
+
+def source_taux_cotisation_mayotte_notice() -> dict[tuple, float]:
+    """Les mêmes taux en 2002, que la notice du décret n° 2003-589 dit
+    inchangés par son article 21."""
+    return _taux_mayotte_transcrits("moyenne")
+
+
+def source_taux_cotisation_mayotte_montee() -> dict[tuple, float]:
+    """De 1987 à 2001, les arrêtés préfectoraux, non lus : 14 %, le taux de
+    2002, présumé, en borne haute pendant la montée en puissance jusqu'en 1991."""
+    return _taux_mayotte_transcrits("estimee")
+
+
 def _taux_saint_pierre_et_miquelon(niveau: str) -> dict[tuple, float]:
     """Les taux de l'archipel au 1er janvier de chaque année, du niveau donné.
 
@@ -1283,7 +1345,7 @@ def source_taux_cotisation_saint_pierre_et_miquelon_analyse() -> dict[tuple, flo
 def source_taux_cotisation_alignes() -> dict[tuple, float]:
     """Les régimes qui portent la série du régime général, faute d'en publier une.
 
-    Les cultes et Mayotte n'ont pas de barème lisible :
+    Les cultes n'ont pas de barème lisible :
     leurs fiches recopiaient la moyenne du régime général, et cette source leur
     donne sa série ANNÉE PAR ANNÉE, telle que le dépôt la tient — certifiée
     depuis 1982, transcrite avant. Elle la lit dans le fichier de référence
@@ -11784,6 +11846,51 @@ CERTIFICATIONS = (
         tolerance=5e-7,
         niveau="estimee",
     ),
+    # Le salarié de Mayotte et son employeur, à leurs taux (4 décembre 2026) :
+    # l'article 4 du décret n° 2011-2085 depuis 2012, l'article 21 du décret
+    # n° 2003-589 de 2003 à 2011, sa notice en 2002, une présomption avant.
+    Certification(
+        nom="taux_cotisation_mayotte_salaries",
+        chemin=REFERENCE / "regimes" / "taux_cotisation_annuels.csv",
+        cles=("regime", "annee", "mesure"),
+        colonne="valeur",
+        source=source_taux_cotisation_mayotte_salaries,
+        origine="DILA, base LEGI, décret n° 2011-2085 du 30 décembre 2011, article 4",
+        decimales=6,
+        tolerance=5e-7,
+    ),
+    Certification(
+        nom="taux_cotisation_mayotte_decret_2003",
+        chemin=REFERENCE / "regimes" / "taux_cotisation_annuels.csv",
+        cles=("regime", "annee", "mesure"),
+        colonne="valeur",
+        source=source_taux_cotisation_mayotte_decret_2003,
+        origine="DILA, base LEGI, décret n° 2003-589 du 1er juillet 2003, article 21",
+        decimales=6,
+        tolerance=5e-7,
+    ),
+    Certification(
+        nom="taux_cotisation_mayotte_notice",
+        chemin=REFERENCE / "regimes" / "taux_cotisation_annuels.csv",
+        cles=("regime", "annee", "mesure"),
+        colonne="valeur",
+        source=source_taux_cotisation_mayotte_notice,
+        origine="DILA, base JORF, notice du décret n° 2003-589 (JORFTEXT000000240389)",
+        decimales=6,
+        tolerance=5e-7,
+        niveau="moyenne",
+    ),
+    Certification(
+        nom="taux_cotisation_mayotte_montee",
+        chemin=REFERENCE / "regimes" / "taux_cotisation_annuels.csv",
+        cles=("regime", "annee", "mesure"),
+        colonne="valeur",
+        source=source_taux_cotisation_mayotte_montee,
+        origine="présomption : le taux de 2002, de 1987 à 2001 (arrêtés préfectoraux non lus)",
+        decimales=6,
+        tolerance=5e-7,
+        niveau="estimee",
+    ),
     Certification(
         nom="taux_cotisation_annuels",
         chemin=REFERENCE / "regimes" / "taux_cotisation_annuels.csv",
@@ -11820,9 +11927,10 @@ CERTIFICATIONS = (
             "# scripts/fetch/dila_legi_taux_cotisation.py et versés `certifiee` ;",
             "# data/brut/openfisca_cotisations.json ne comble que le reste, au",
             "# niveau `haute` — OpenFisca transcrit les décrets sans en être le",
-            "# producteur. Les cultes et Mayotte portent la série du régime",
-            "# général, faute d'un barème propre ; Saint-Pierre-et-Miquelon, ses",
-            "# taux propres (legislation/taux_cotisation_saint_pierre_et_miquelon.csv).",
+            "# producteur. Les cultes portent la série du régime général, faute",
+            "# d'un barème propre ; Mayotte et Saint-Pierre-et-Miquelon, leurs",
+            "# taux propres (legislation/taux_cotisation_mayotte.csv,",
+            "# legislation/taux_cotisation_saint_pierre_et_miquelon.csv).",
             "#",
             "# Écrit par scripts/verifier_donnees.py --appliquer.",
         ),
@@ -11860,7 +11968,7 @@ CERTIFICATIONS = (
         cles=("regime", "annee", "mesure"),
         colonne="valeur",
         source=source_taux_cotisation_alignes,
-        origine="la série du régime général du dépôt, que les cultes et Mayotte "
+        origine="la série du régime général du dépôt, que les cultes "
                 "portent faute d'un barème propre",
         decimales=6,
         tolerance=5e-7,

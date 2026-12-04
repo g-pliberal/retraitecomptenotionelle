@@ -891,6 +891,10 @@ def test_journal_de_certification_decrit_les_series_certifiees():
         "taux_cotisation_non_salaries": "regimes/taux_cotisation_annuels.csv",
         "taux_cotisation_mayotte": "regimes/taux_cotisation_annuels.csv",
         "taux_cotisation_mayotte_presume": "regimes/taux_cotisation_annuels.csv",
+        "taux_cotisation_mayotte_salaries": "regimes/taux_cotisation_annuels.csv",
+        "taux_cotisation_mayotte_decret_2003": "regimes/taux_cotisation_annuels.csv",
+        "taux_cotisation_mayotte_notice": "regimes/taux_cotisation_annuels.csv",
+        "taux_cotisation_mayotte_montee": "regimes/taux_cotisation_annuels.csv",
         "taux_cotisation_alignes": "regimes/taux_cotisation_annuels.csv",
         "taux_cotisation_saint_pierre_et_miquelon": "regimes/taux_cotisation_annuels.csv",
         "taux_cotisation_saint_pierre_et_miquelon_analyse": "regimes/taux_cotisation_annuels.csv",
@@ -1692,20 +1696,29 @@ def test_les_taux_du_journal_officiel_sont_certifies_et_dates_au_1er_janvier(cat
               for regime in ("regime_general", "msa_salaries")}
     assert (min(annees["regime_general"]), max(annees["regime_general"])) == (1982, 2026)
     assert (min(annees["msa_salaries"]), max(annees["msa_salaries"])) == (1980, 2026)
-    # Ailleurs, le seul taux propre de l'indépendant de Mayotte, depuis 2019
-    # (décret n° 2011-2085, article 4-2, `test_mayotte.py`), et les taux de
-    # Saint-Pierre-et-Miquelon depuis 1987, que leurs arrêtés et décrets fixent
-    # (correction n° 11, `test_cotisation_saint_pierre_et_miquelon.py`).
+    # Ailleurs, les taux de Mayotte : celui de l'indépendant depuis 2019
+    # (décret n° 2011-2085, article 4-2), ceux du salarié depuis 2003 (décret
+    # n° 2003-589, article 21, puis l'article 4 du décret de 2011,
+    # `test_mayotte.py`) ; et les taux de Saint-Pierre-et-Miquelon depuis 1987,
+    # que leurs arrêtés et décrets fixent (correction n° 11,
+    # `test_cotisation_saint_pierre_et_miquelon.py`).
     assert sorted({(r, m) for r, a, m in certifiees
                    if r not in ("regime_general", "msa_salaries")}) == [
         ("cps_saint_pierre_et_miquelon", "part_salariale"),
         ("cps_saint_pierre_et_miquelon", "part_salariale_deplafonnee"),
         ("cps_saint_pierre_et_miquelon", "taux_deplafonne"),
         ("cps_saint_pierre_et_miquelon", "taux_plafonne"),
+        ("cssm_mayotte", "part_salariale"),
+        ("cssm_mayotte", "part_salariale_deplafonnee"),
+        ("cssm_mayotte", "taux_deplafonne"),
         ("cssm_mayotte", "taux_deplafonne_non_salarie"),
+        ("cssm_mayotte", "taux_plafonne"),
         ("cssm_mayotte", "taux_plafonne_non_salarie")]
     assert min(a for r, a, _ in certifiees if r == "cps_saint_pierre_et_miquelon") == 1987
-    assert min(a for r, a, _ in certifiees if r == "cssm_mayotte") == 2019
+    assert min(a for r, a, m in certifiees
+               if r == "cssm_mayotte" and m.endswith("_non_salarie")) == 2019
+    assert min(a for r, a, m in certifiees
+               if r == "cssm_mayotte" and not m.endswith("_non_salarie")) == 2003
 
     # LA DATE. La hausse du 30 juillet 1986 ne commande que 1987.
     assert certifiees[("regime_general", 1986, "taux_plafonne")] == pytest.approx(0.139)
