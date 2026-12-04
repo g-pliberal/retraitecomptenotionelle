@@ -603,6 +603,36 @@ function reversionDuCese(moteur, table, fiche, carriere, conjoint, regime, base,
 }
 
 /**
+ * La réversion du régime spécial du personnel de la CCI de Paris (règlement de
+ * 1997, titre A, article 8 ; titre B, article 4) : au conjoint marié depuis cinq
+ * ans au décès, 50 % de la pension demandée dès cinquante ans, 55 % à
+ * cinquante-cinq ans, au plus tôt (au mois qui suit le décès ou les cinquante
+ * ans) ; le taux majoré de 1 % par enfant de moins de dix-huit ans à la date
+ * d'effet, 5 % au plus ; la majoration pour enfants de la pension reversée au
+ * même taux, les enfants tenus pour élevés par le survivant ; arrêtée à l'union
+ * nouvelle. Depuis 2006, la ligne sert le tout, régime général et chambre.
+ */
+function reversionDeLaCciParis(parametres, carriere, conjoint, regime, base, part, deces,
+  lendemain, majorations, fiche, version, fiabilite, ligne) {
+  const dateEffet = aLAge(conjoint.naissance, lendemain, Number(parametres.age_minimum));
+  const majore = chrono.anneesRevolues(conjoint.naissance, dateEffet)
+    >= Number(parametres.age_du_taux_majore);
+  const aCharge = enfantsDeMoinsDe(carriere, dateEffet,
+    Math.trunc(Number(parametres.enfants_a_charge_moins_de_ans)));
+  const taux = Number(majore ? parametres.taux_majore : parametres.taux)
+    + Math.min(Number(parametres.majoration_maximale),
+      aCharge * Number(parametres.majoration_par_enfant_a_charge));
+  if (!mariageDure(conjoint, deces, 0, Number(parametres.mariage_minimum_annees))) {
+    return ligne(regime, base, 0.0, "mariage", fiche, version, taux, dateEffet, fiabilite)
+      .avec({ part });
+  }
+  const majoration = taux * ((majorations ?? {})[regime] ?? 0.0) * part;
+  return jusquAuRemariage(ligne(regime, base, taux * base * part + majoration, "servie",
+    fiche, version, taux, dateEffet, fiabilite, majoration).avec({ part }),
+  parametres, conjoint);
+}
+
+/**
  * La condition de l'article 24 de l'annexe 3 au statut national des IEG : voir
  * `_mariage_ieg` du Python.
  */
@@ -1925,6 +1955,12 @@ export function reversion(moteur, pensions, carriere, annee, decesSuppose = null
     if (fiche.id === "reversion_cese") {
       lignes.set(regime, reversionDuCese(moteur, table, fiche, carriere, conjoint, regime,
         base, part, deces, lendemain, depart, enfants, annee, avantLeDepart, fiabilite, ligne));
+      autresBases += lignes.get(regime).montant;
+      continue;
+    }
+    if (fiche.id === "reversion_cci_paris") {
+      lignes.set(regime, reversionDeLaCciParis(parametres, carriere, conjoint, regime, base,
+        part, deces, lendemain, majorations, fiche, version, fiabilite, ligne));
       autresBases += lignes.get(regime).montant;
       continue;
     }

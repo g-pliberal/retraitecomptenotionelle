@@ -1,0 +1,274 @@
+schema_version: 1
+id: reversion_cci_paris
+intitule: >-
+  Pension de réversion du régime spécial du personnel de la CCI de Paris (règlement de
+  1997, titre A, article 8 ; titre B, article 4) : au conjoint survivant marié depuis
+  cinq ans, 50 % de la pension s'il la demande dès cinquante ans, 55 % à cinquante-cinq
+  ans, le taux majoré de 1 % par enfant à sa charge, 5 % au plus ; la majoration pour
+  enfants reversée au parent qui les a élevés ; partagée au prorata des mariages avec
+  les ex-conjoints non remariés ; supprimée au remariage, au concubinage et, depuis
+  2001, au pacs. Sans condition de ressources. Depuis 2006, le régime général et la
+  chambre la servent ensemble, sous l'obligation de compensation intégrale.
+domaine: reversion
+regimes:
+- cci_paris
+etape: liquider_chaque_regime
+face: droit
+etat: approchee
+lit:
+- conjoint.deces
+- union.debut, d'un mariage, pour les cinq ans d'union au décès
+- la naissance du survivant, qui dit son âge à la demande et le taux
+- les enfants de l'assuré de moins de dix-huit ans à la date d'effet, que le modèle tient
+  pour issus de l'union et à la charge fiscale du survivant
+- les précédents conjoints de l'assuré, leur mariage, leur divorce et leur remariage,
+  que le partage au prorata des mariages lit
+- l'union nouvelle du survivant, sa forme et sa date
+- la pension du défunt au régime spécial, et sa majoration pour enfants
+ecrit:
+- la pension de réversion du survivant, au régime spécial de la chambre
+# Les versions forment un partage de la date du décès : les deux décrets de
+# modification n'ont pas de date d'effet propre, et la réversion naît du décès.
+dates_qui_decident:
+- conjoint.deces
+versions:
+- id: avant_1998
+  statut: supposee
+  hypothese: >-
+    le règlement d'avant 1998 n'est lu ni au Journal officiel ni au Bulletin officiel :
+    on lui prête l'article 8 du règlement de 1997, que le texte de 1997 ne présente pas
+    comme nouveau
+  fiabilite: moyenne
+  bornes:
+    conjoint.deces: [null, 1998-01-01]
+  contenu:
+    droit: celui du règlement de 1997
+    parametres:
+      taux: 0.50
+      age_minimum: 50
+      age_du_taux_majore: 55
+      taux_majore: 0.55
+      majoration_par_enfant_a_charge: 0.01
+      majoration_maximale: 0.05
+      enfants_a_charge_moins_de_ans: 18
+      mariage_minimum_annees: 5
+      ex_conjoints: non_remaries
+      perte_au_remariage: [mariage, pacs, concubinage]
+      fiabilite: moyenne
+  exemples: aucun trouvé
+- id: reglement_de_1997
+  statut: lue
+  textes:
+  - id: JORFTEXT000000752576
+    article: >-
+      règlement annexé au décret n° 97-1325, titre A, article 8, I à V ; titre B,
+      article 4 (Bulletin officiel du ministère de l'emploi et de la solidarité,
+      n° 98/01, p. 28)
+    en_vigueur: 1998-01-01
+    lu_le: 2026-11-24
+  bornes:
+    conjoint.deces: [1998-01-01, 2001-04-19]
+  contenu:
+    droit: >-
+      « Le conjoint ou le concubin survivant a droit, sous réserve d'une durée de mariage
+      ou de concubinage d'au moins 5 ans, à une partie de la pension de retraite ou
+      d'invalidité obtenue par l'assuré décédé, ou qui aurait été obtenue par l'assuré
+      en activité, le jour de son décès » ; « si le survivant demande à bénéficier de la
+      pension de réversion dès l'âge de cinquante ans, celle-ci se monte à 50 % de la
+      pension de retraite du défunt ; si la demande est effectuée à l'âge de
+      cinquante-cinq ans, la pension de réversion est égale à 55 % de la pension du
+      défunt » (article 8, I)
+    enfants: >-
+      « Les majorations pour enfants associées à la pension directe ne sont attribuées
+      qu'au parent qui a élevé les enfants ayant ouvert droit à majoration. Pendant
+      toute la période au cours de laquelle le conjoint ou le concubin survivant a
+      fiscalement à sa charge des enfants issus de son union avec le défunt ou des
+      enfants handicapés fiscalement à sa charge, le taux de réversion est majoré de 1 %
+      par enfant répondant aux critères précédents, dans la limite maximale de 5 % »
+      (article 8, I)
+    partage: >-
+      « cette pension est partagée au prorata du nombre des années de mariage entre le
+      conjoint survivant et les ex-conjoints » (article 8, III)
+    suspension: >-
+      « En cas de remariage ou de concubinage, la pension de réversion ne peut être
+      accordée ou est supprimée, même si les conditions ci-dessus sont remplies »
+      (article 8, IV)
+    titre_b: >-
+      « les pensions de réversion sont réglées dans les conditions et selon les
+      modalités prévues au titre A » (titre B, article 4)
+    parametres:
+      taux: 0.50
+      age_minimum: 50
+      age_du_taux_majore: 55
+      taux_majore: 0.55
+      majoration_par_enfant_a_charge: 0.01
+      majoration_maximale: 0.05
+      enfants_a_charge_moins_de_ans: 18
+      mariage_minimum_annees: 5
+      ex_conjoints: non_remaries
+      perte_au_remariage: [mariage, pacs, concubinage]
+      fiabilite: haute
+  exemples: aucun trouvé
+- id: modification_de_2001
+  statut: lue
+  textes:
+  - id: JORFTEXT000000404453
+    article: >-
+      modifications du 19 juin 2000, titre A, article 8 (Bulletin officiel n° 2001-21,
+      p. 1394)
+    publie_le: 2001-04-18
+    lu_le: 2026-11-24
+  bornes:
+    # Le lendemain du Journal officiel ; le 20 avril sous la lecture du « jour franc ».
+    conjoint.deces: [2001-04-19, 2006-01-01]
+  contenu:
+    droit: >-
+      les mêmes taux, la même majoration ; « Le conjoint, le partenaire d'un pacte civil
+      de solidarité ou le concubin survivant a droit, si le mariage, le pacte civil de
+      solidarité ou le concubinage ont duré au moins cinq ans », et le pacs suspend la
+      réversion comme le remariage
+    parametres:
+      taux: 0.50
+      age_minimum: 50
+      age_du_taux_majore: 55
+      taux_majore: 0.55
+      majoration_par_enfant_a_charge: 0.01
+      majoration_maximale: 0.05
+      enfants_a_charge_moins_de_ans: 18
+      mariage_minimum_annees: 5
+      ex_conjoints: non_remaries
+      perte_au_remariage: [mariage, pacs, concubinage]
+      fiabilite: haute
+  exemples: aucun trouvé
+- id: transfert_de_2006
+  statut: lue
+  textes:
+  - id: JORFARTI000001497936
+    article: décret n° 2006-1748, article 2
+    publie_le: 2006-12-30
+    lu_le: 2026-11-24
+  - id: JORFARTI000001680091
+    article: loi n° 2005-882, article 70, IV
+    lu_le: 2026-11-24
+  - reference: Conseil d'État, 3 octobre 2008, n° 289896
+    lu_le: 2026-11-24
+  bornes:
+    conjoint.deces: [2006-01-01, null]
+  contenu:
+    droit: >-
+      le régime général sert, sur la rente de l'assuré, « le taux fixé pour les pensions
+      de réversion du régime général » (décret n° 2006-1748, article 2) ; la chambre
+      « pourvoit, à compter du 1er janvier 2006, aux couvertures complémentaires
+      nécessaires » (loi n° 2005-882, article 70, IV), par une prestation de maintien de
+      droits de réversion (dispositif de la chambre, articles 8 et 12) ; le Conseil
+      d'État y lit « une obligation de compensation intégrale des droits antérieurement
+      détenus », et annule l'article 12 du dispositif « en tant qu'[il n'assure] pas aux
+      retraités […] la compensation intégrale des avantages d'assurance vieillesse »
+    parametres:
+      taux: 0.50
+      age_minimum: 50
+      age_du_taux_majore: 55
+      taux_majore: 0.55
+      majoration_par_enfant_a_charge: 0.01
+      majoration_maximale: 0.05
+      enfants_a_charge_moins_de_ans: 18
+      mariage_minimum_annees: 5
+      ex_conjoints: non_remaries
+      perte_au_remariage: [mariage, pacs, concubinage]
+      fiabilite: moyenne
+  exemples: aucun trouvé
+approximations:
+- version: transfert_de_2006
+  ecart: >-
+    depuis 2006, la ligne sert la réversion du règlement en entier, comme la pension de
+    l'assuré, que le modèle sert entière au régime spécial : la part du régime général
+    (54 % de la rente, à ses conditions d'âge) et celle de la chambre ne sont pas
+    distinguées, et la réversion du régime général sur la rente, quand elle passe celle
+    du règlement (survivant de cinquante à cinquante-quatre ans, rente de plus de
+    92,6 % de la pension), n'est pas servie ; le dispositif de la chambre n'est lu que
+    dans une copie non officielle de 2017, et ce que la chambre sert depuis l'arrêt de
+    2008 n'est pas connu
+  effet: non mesuré
+- ecart: >-
+    le survivant demande sa réversion au plus tôt, au mois qui suit le décès ou ses
+    cinquante ans : celui de cinquante à cinquante-quatre ans a 50 % pour toujours, sans
+    attendre les 55 % de ses cinquante-cinq ans
+  effet: non mesuré
+- ecart: >-
+    les enfants de l'assuré de moins de dix-huit ans à la date d'effet tiennent lieu des
+    enfants issus de l'union à la charge fiscale du survivant ; l'enfant handicapé à sa
+    charge, celui qui y reste au-delà de dix-huit ans, n'est pas compté ; la majoration
+    du taux est gardée après que l'enfant a quitté sa charge
+  effet: non mesuré
+- ecart: >-
+    « majoré de 1 % par enfant » se lit en points : 52 % pour deux enfants, et non 50 %
+    majorés de 2 % (51 %) ; le texte ne tranche pas
+  effet: un point de réversion par enfant à charge, au plus cinq
+- ecart: >-
+    la réversion « suspendue » ou « supprimée » à l'union nouvelle n'est pas rétablie
+    quand l'union prend fin ; le pacs l'arrête quelle que soit la date du décès,
+    l'union se jugeant à sa propre date
+  effet: non mesuré
+- ecart: >-
+    la majoration pour enfants de la pension est reversée au taux de la réversion, les
+    enfants déclarés tenus pour élevés par le survivant
+  effet: non mesuré
+- ecart: >-
+    seul le conjoint marié est servi : le concubin et le partenaire d'un pacs survivants,
+    sous leurs conditions propres (certificat de concubinage, aucun conjoint, ex-conjoint
+    ou enfant de moins de vingt et un ans ayant droit), les pensions d'orphelin (10 %
+    jusqu'à vingt et un ans), le plafond du total à la pension du défunt et le secours
+    du conseil paritaire de surveillance ne sont pas portés ; le partage lit les
+    ex-conjoints non remariés au décès sans vérifier leurs cinq ans de mariage, ni
+    écarter celui qui vit en concubinage ou est pacsé, et compte les mariages en mois,
+    quand le texte dit « années »
+  effet: non mesuré
+presomptions:
+  reversion_demandee_dans_l_annee: >-
+    la date d'effet, au premier jour du mois qui suit le décès, ou qui suit les cinquante
+    ans du survivant : « La date d'entrée en jouissance d'une pension […] [est]
+    nécessairement le premier du mois qui suit la survenance de l'événement » (titre A,
+    article 12, 1)
+  deces_apres_le_depart: >-
+    la réversion que la page montre sans décès déclaré, pour un décès supposé juste
+    après le départ, ou cette année pour qui est déjà parti
+sources:
+  lu_le: 2026-12-04
+  prochaine_relecture: 2027-12-04
+  a_relire:
+  - >-
+    Ouverte le 4 décembre 2026 : jusque-là, le modèle ne servait aucune réversion du
+    régime spécial de la chambre (`non_portee`).
+  - >-
+    Le règlement d'avant 1998 ; ce que la chambre sert depuis l'arrêt de 2008 au
+    conjoint de cinquante à cinquante-quatre ans, aux concubins et aux orphelins
+    (demande à la chambre préparée, non envoyée).
+  lectures:
+  - type: autre
+    reference: >-
+      Bulletin officiel emploi-solidarité n° 98/01, p. 28 (règlement de 1997) et
+      n° 2001-21, p. 1394 (modifications du 19 juin 2000)
+    date: 2026-11-24
+  - type: autre
+    reference: Conseil d'État, 3 octobre 2008, n° 289896
+    date: 2026-11-24
+code:
+  javascript: >-
+    moteur/js/droit/reversion.js : reversion, reversionDeLaCciParis, mariageDure,
+    partDuSurvivant, admisAilleurs, jusquAuRemariage, enfantsDeMoinsDe ;
+    moteur/js/regimes.js : Reversions
+  parametres: >-
+    contenu.parametres de chaque version : fiabilite, taux, age_minimum,
+    age_du_taux_majore, taux_majore, majoration_par_enfant_a_charge,
+    majoration_maximale, enfants_a_charge_moins_de_ans, mariage_minimum_annees,
+    ex_conjoints, perte_au_remariage
+  tests: tests/test_reversion.py
+historique:
+- >-
+  2026-12-04 — née de l'intégration de la CCI de Paris (action 191) : le modèle ne
+  servait aucune réversion au conjoint d'un agent de la chambre, motif `non_portee`.
+effet: >-
+  Tout conjoint survivant d'un agent ou ancien agent de la chambre pensionné avant
+  2006. Veuve de 66 ans d'un ancien agent mort le 15 novembre 2026 avec 20 000 € de
+  pension : 11 000 € par an au lieu de rien ; 10 000 € à 52 ans, 10 400 € avec deux
+  enfants mineurs.

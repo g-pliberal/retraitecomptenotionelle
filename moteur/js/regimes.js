@@ -2062,7 +2062,7 @@ Reversions.FICHES = Object.freeze([
   "reversion_rafp", "reversion_ircantec", "reversion_rci", "reversion_crpcen",
   "reversion_ieg", "reversion_sncf", "reversion_carcdsf", "reversion_cavamac",
   "reversion_fspoeie", "reversion_cnavpl", "reversion_carmf", "reversion_asv_medecins",
-  "reversion_cese", "majoration_forfaitaire_reversion",
+  "reversion_cese", "reversion_cci_paris", "majoration_forfaitaire_reversion",
 ]);
 
 /**

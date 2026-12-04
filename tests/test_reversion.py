@@ -2165,6 +2165,131 @@ def test_le_deces_en_exercice_au_cese_n_est_pas_porte(simulateur):
     assert (ligne.montant, ligne.motif) == (0.0, "non_portee")
 
 
+
+# -- la CCI de Paris : le régime spécial de son personnel (RSAV) -----------------------
+#
+# Règlement de 1997 annexé au décret n° 97-1325 (Bulletin officiel du ministère de
+# l'emploi et de la solidarité, n° 98/01, p. 28), titre A, article 8 ; titre B,
+# article 4 : « les pensions de réversion sont réglées dans les conditions et selon
+# les modalités prévues au titre A » ; modifications du 19 juin 2000 (n° 2001-21,
+# p. 1394), qui y font entrer le partenaire d'un pacte civil de solidarité.
+
+def _reversion_de_la_cci(simulateur, carriere, base=20000.0, annee=2026, **options):
+    ligne, = reversion(simulateur.scenario_actuel, [("cci_paris", base, HAUTE)],
+                       carriere, annee, **options).regimes
+    return ligne
+
+
+@pytest.mark.parametrize("conjoint, taux, montant, effet", [
+    # 66 ans au décès : « si la demande est effectuée à l'âge de cinquante-cinq
+    # ans, la pension de réversion est égale à 55 % ».
+    ("1960-03-15", 0.55, 11000.0, "2026-12-01"),
+    # 52 ans : « si le survivant demande à bénéficier de la pension de réversion
+    # dès l'âge de cinquante ans, celle-ci se monte à 50 % », demandée tout de suite.
+    ("1974-03-15", 0.50, 10000.0, "2026-12-01"),
+    # 45 ans : rien avant cinquante ans, 50 % au mois qui suit.
+    ("1981-03-10", 0.50, 10000.0, "2031-04-01"),
+])
+def test_la_cci_reverse_cinquante_ou_cinquante_cinq_pour_cent_selon_l_age(
+        simulateur, conjoint, taux, montant, effet):
+    """Titre A, article 8, I : le taux tient à l'âge de la demande. Ancien agent
+    né en 1940, parti à 60 ans, mort le 15 novembre 2026 avec 20 000 euros de
+    pension, marié en 1985 ; jusqu'au 4 décembre 2026, le modèle n'en servait
+    rien, motif « non_portee »."""
+    carriere = _carriere(simulateur, 1940, 60.0, conjoint, "2026-11-15", mariage="1985-06")
+    ligne = _reversion_de_la_cci(simulateur, carriere)
+    assert (ligne.taux, round(ligne.montant, 2), ligne.motif, ligne.date_effet) == (
+        taux, montant, "servie", effet)
+
+
+@pytest.mark.parametrize("mariage, enfants, servie", [
+    # Quatre ans et onze mois de mariage au décès : rien.
+    ("2021-12", 0, False),
+    # Le texte ne lève pas la condition pour un enfant.
+    ("2021-12", 1, False),
+    # Cinq ans : servie.
+    ("2021-11", 0, True),
+])
+def test_la_cci_demande_cinq_ans_de_mariage(simulateur, mariage, enfants, servie):
+    """Titre A, article 8, I : « sous réserve d'une durée de mariage ou de
+    concubinage d'au moins 5 ans ». Décès le 15 novembre 2026, veuve de 66 ans."""
+    carriere = _carriere(simulateur, 1940, 60.0, "1960-03-15", "2026-11-15",
+                         mariage=mariage, enfants=enfants)
+    ligne = _reversion_de_la_cci(simulateur, carriere)
+    assert (round(ligne.montant, 2), ligne.motif) == (
+        (11000.0, "servie") if servie else (0.0, "mariage"))
+
+
+@pytest.mark.parametrize("naissances, taux", [
+    # Deux enfants de moins de dix-huit ans au décès : 50 % + 2 %.
+    (("2010-05-01", "2012-05-01"), 0.52),
+    # Un enfant majeur et un mineur : 51 %.
+    (("2005-05-01", "2012-05-01"), 0.51),
+    # Six enfants mineurs : la majoration s'arrête à 5 %.
+    (("2009-05-01", "2010-05-01", "2011-05-01", "2012-05-01", "2013-05-01",
+      "2014-05-01"), 0.55),
+])
+def test_la_cci_majore_le_taux_d_un_pour_cent_par_enfant_a_charge(simulateur, naissances,
+                                                                     taux):
+    """Titre A, article 8, I : « Pendant toute la période au cours de laquelle le
+    conjoint […] a fiscalement à sa charge des enfants issus de son union avec le
+    défunt […], le taux de réversion est majoré de 1 % par enfant […], dans la
+    limite maximale de 5 % ». Veuve de 52 ans au décès, demandée tout de suite."""
+    carriere = _carriere(simulateur, 1940, 60.0, "1974-03-15", "2026-11-15",
+                         mariage="1995-06", enfants=len(naissances), naissances=naissances)
+    ligne = _reversion_de_la_cci(simulateur, carriere)
+    assert ligne.taux == pytest.approx(taux)
+    assert ligne.montant == pytest.approx(taux * 20000.0)
+
+
+def test_la_cci_reverse_la_majoration_pour_enfants_au_parent_qui_les_a_eleves(simulateur):
+    """Titre A, article 8, I : « Les majorations pour enfants associées à la
+    pension directe ne sont attribuées qu'au parent qui a élevé les enfants » :
+    le modèle tient les enfants déclarés pour élevés par le survivant. Trois
+    enfants majeurs, 1 720 euros de majoration sur 20 000 : 55 % de 21 720,
+    soit 11 946 euros."""
+    carriere = _carriere(simulateur, 1940, 60.0, "1960-03-15", "2026-11-15",
+                         mariage="1965-06", enfants=3,
+                         naissances=("1966-05-01", "1968-05-01", "1970-05-01"))
+    ligne = _reversion_de_la_cci(simulateur, carriere, majorations={"cci_paris": 1720.0})
+    assert (round(ligne.montant, 2), round(ligne.majoration, 2)) == (11946.0, 946.0)
+
+
+def test_la_reversion_de_la_cci_se_partage_avec_l_ex_conjoint(simulateur):
+    """Titre A, article 8, III : la pension « est partagée au prorata du nombre
+    des années de mariage entre le conjoint survivant et les ex-conjoints » ; IV :
+    l'ex-conjoint remarié n'y a pas droit. 240 mois avec la survivante, 120 avec
+    la précédente : les deux tiers de 11 000 euros."""
+    carriere = _carriere(simulateur, 1940, 60.0, "1960-03-15", "2026-11-10",
+                         mariage="2006-11",
+                         ex_conjoints=({"naissance": "1945", "mariage": "1965-06",
+                                        "divorce": "1975-06", "remariage": None},
+                                       {"naissance": "1950", "mariage": "1980-06",
+                                        "divorce": "1990-06", "remariage": "1995-06"}))
+    ligne = _reversion_de_la_cci(simulateur, carriere)
+    assert ligne.part == pytest.approx(240 / 360)
+    assert ligne.montant == pytest.approx(11000.0 * 240 / 360)
+
+
+@pytest.mark.parametrize("union, deces", [
+    ("mariage", "2026-11-15"),
+    ("concubinage", "2026-11-15"),
+    # Le pacs suspend la réversion depuis les modifications de 2001, qui se
+    # lisent à la date de l'union, même après un décès de 2000.
+    ("pacs", "2026-11-15"),
+    ("pacs", "2000-11-15"),
+])
+def test_la_reversion_de_la_cci_s_arrete_a_l_union_nouvelle(simulateur, union, deces):
+    """Titre A, article 8, IV : « En cas de remariage ou de concubinage, la
+    pension de réversion ne peut être accordée ou est supprimée » ; le partenaire
+    d'un pacs y entre avec les modifications du 19 juin 2000 (Bulletin officiel
+    n° 2001-21). Union nouvelle le 10 mars, deux ans après le décès."""
+    carriere = _carriere(simulateur, 1935, 60.0, "1940-03-15", deces, mariage="1965-06",
+                         nouvelle_union=union, union_depuis=f"{int(deces[:4]) + 2}-03-10")
+    ligne = _reversion_de_la_cci(simulateur, carriere, annee=int(deces[:4]))
+    assert ligne.montant > 0
+    assert ligne.fin == f"{int(deces[:4]) + 2}-04-01"
+
 #: Un médecin né le 1er juin 1950, installé à trente ans, parti à soixante-sept
 #: ans, mort en août 2026 ; son épouse, née en 1952, mariée en 1975.
 MEDECIN = {"statut": "medecin_liberal", "naissance": "1950-06-01", "debut": "30",
