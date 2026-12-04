@@ -1,25 +1,26 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: rouge
-sources: 286c3377bafb465b80006960175a3a4b2d9a3abc
-date: 2026-12-04T09:27:06Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47303447344
+sources: 15d98a004abb8d6191faf56c8d6ad2bab4d4bf23
+date: 2026-12-04T09:47:34Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47305332756
 echecs:
-  - "FAILED tests/test_web.py::test_le_balayage_des_temoins_couvre_tous_les_statuts - AssertionError: statuts sans témoin, donc sans comparaison Python/JavaScript : salarie_prive_non_cadre_generalise_en_1973"
+  - "FAILED tests/test_regle_de_chacun.py::test_une_generation_garde_sa_regle_quelle_que_soit_l_annee_de_son_depart - AssertionError: L'âge d'ouverture ou la durée requise d'une génération change avec l'année de son départ, sans que le texte du régime soit déclaré le vouloir : {('cafat_nouvelle_caledonie', 'age'): ([(2023, 2026)], [2009, 2010, 2011, 2012, 2013, 2014, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035, 2036, 2037, 2038, 2039, 2040, 2041, 2042, 2043, 2044, 2045, 2046, 2047, 2048, 2049, 2050, 2051, 2052, 2053, 2054, 2055, 2056, 2057, 2058, 2059, 2060, 2061, 2062, 2063, 2064, 2065, 2066])}"
   - "FAILED tests/test_web.py::test_toute_formule_affichee_retrouve_le_montant_de_sa_ligne - AssertionError: exploitant_agricole/1955/64 msa_non_salaries : « (1,273.00 points × valeur de service 3.954594 € × 0.9036 + forfait 3,2 » donne 8,909.87 €, la ligne affiche 8,982.60 €"
   - "FAILED tests/test_carte.py::test_le_code_de_chaque_fiche_tient - assert ['cese_pensio...l'allocation\"] == []"
-  - "FAILED tests/test_regle_de_chacun.py::test_une_generation_garde_sa_regle_quelle_que_soit_l_annee_de_son_depart - AssertionError: L'âge d'ouverture ou la durée requise d'une génération change avec l'année de son départ, sans que le texte du régime soit déclaré le vouloir : {('cafat_nouvelle_caledonie', 'age'): ([(2023, 2026)], [2009, 2010, 2011, 2012, 2013, 2014, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035, 2036, 2037, 2038, 2039, 2040, 2041, 2042, 2043, 2044, 2045, 2046, 2047, 2048, 2049, 2050, 2051, 2052, 2053, 2054, 2055, 2056, 2057, 2058, 2059, 2060, 2061, 2062, 2063, 2064, 2065, 2066])}"
+  - "FAILED tests/test_droit.py::test_chaque_etape_ecrit_ce_que_le_temoin_fige - AssertionError: 2 entrée(s) de comparer-droit.mjs absente(s) du témoin des sorties : les y ajouter par FIGER_SORTIES=1 python -m pytest <ce fichier>"
+  - "FAILED tests/test_liquidation.py::test_la_liquidation_et_le_journal_sont_ceux_du_temoin - AssertionError: 2 entrée(s) de comparer-liquidation.mjs absente(s) du témoin des sorties : les y ajouter par FIGER_SORTIES=1 python -m pytest <ce fichier>"
 presomptions: rouge
 presomptions_echecs:
   - "FAILED tests/test_carte.py::test_le_code_de_chaque_fiche_tient - assert ['cese_pensio...l'allocation\"] == []"
 durees:
-  fabrique: 555
-  suite: 472
-  tranche_1: 258
-  tranche_2: 338
-  tranche_3: 432
-  tranche_4: 472
-  garde: 235
+  fabrique: 534
+  suite: 538
+  tranche_1: 538
+  tranche_2: 531
+  tranche_3: 254
+  tranche_4: 323
+  garde: 309
 bouge:
-  temoins: 27 sur 973
+  temoins: 27 sur 980
   plus_grand_ecart: "statut_salarie_mayotte_1955, scénario 2 : 2 900 € → 1 194 € par an (−58,82 %)"
