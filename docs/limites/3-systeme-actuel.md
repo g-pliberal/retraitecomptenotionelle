@@ -457,8 +457,13 @@ l'Institut des politiques publiques (PENSIPP). Écarts connus :
   qui précèdent la retraite : celles de l'assurance chômage et de solidarité,
   l'allocation aux adultes handicapés, le revenu de solidarité active,
   l'allocation des travailleurs de l'amiante, le revenu de remplacement des
-  cessations anticipées d'activité, l'avantage temporaire des maîtres du privé
-  (fiche `retrep_avantages_temporaires`, pas encore modélisée). Il lit la fin
+  cessations anticipées d'activité. L'avantage temporaire des maîtres du privé
+  (fiche `retrep_avantages_temporaires`) ne l'est qu'en partie : le maître « à
+  soixante ans » sous contrat, avec quinze ans de services, le touche au taux
+  plein, minoré depuis 2006, et sa pension du régime général ne part qu'à sa
+  fin ; ni l'échelle des instituteurs et ses âges anticipés, ni les dispenses
+  d'âge, ni la majoration pour enfants, ni la réversion de 1981 à 2006, ni la
+  durée réduite aux seuls services d'une carrière mêlée. Il lit la fin
   de l'indemnisation du chômage, qui borne les trimestres assimilés (fiche
   `fin_indemnisation_chomage`) ; la date d'effet est celle que la saisie
   déclare : il n'oblige pas l'allocataire du revenu de solidarité active à

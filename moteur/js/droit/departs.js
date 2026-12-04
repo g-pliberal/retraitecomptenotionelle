@@ -35,12 +35,16 @@ import * as limiteAge from "./limite_age.js";
 import * as liquidation from "./liquidation.js";
 import * as ouvrirLeDroit from "./ouvrir.js";
 import * as lesProgressives from "./progressive.js";
+import * as retrep from "./retrep.js";
 
 /** L'étage des régimes qui forment une unité. */
 export const ETAGES_DES_UNITES = new Set(["base", "integre"]);
 
 /** Le RAFP, que l'article 6 du décret n° 2004-569 n'ouvre qu'à l'âge légal. */
 export const RAFP = "rafp";
+
+/** Le régime général, que l'avantage temporaire du RETREP précède. */
+const REGIME_GENERAL = "regime_general";
 
 export { SANS_LEUR_BASE };
 
@@ -61,6 +65,11 @@ export const MOTIF_LIMITE = "limite_d_age";
  * qui suit » la demande, reportée du premier du mois à ce jour.
  */
 export const MOTIF_TRIMESTRE = "trimestre_civil";
+/**
+ * La pension du régime général du maître de l'enseignement privé, qui ne
+ * part qu'à la fin de son avantage temporaire (`retrep.js`).
+ */
+export const MOTIF_AVANTAGE_TEMPORAIRE = "avantage_temporaire";
 
 /**
  * Ce qu'une demande devient quand elle ne date pas sa pension : servie avec la
@@ -601,6 +610,8 @@ export function departsEtDemandes(moteur, carriereSaisie) {
   if (limite !== null && !limite.forcee) {
     limite = null;
   }
+  // L'avantage temporaire du maître de l'enseignement privé (`retrep.js`).
+  const avantage = retrep.examiner(moteur, carriereSaisie);
   const dates = unites.map((unite, i) => {
     const voulueDe = () => {
       let voulue = null;
@@ -629,7 +640,12 @@ export function departsEtDemandes(moteur, carriereSaisie) {
         ? [voulue, MOTIF_DEMANDE] : presumee;
     }
     let presumee;
-    if (ouvertures[i].rang > declare.rang) {
+    if (avantage !== null && unite.has(REGIME_GENERAL)
+        && ouvertures[i].rang <= avantage.fin.rang) {
+      // Le maître de l'enseignement privé touche l'avantage temporaire de
+      // l'État jusqu'à sa fin, puis la pension du régime général.
+      presumee = [avantage.fin, MOTIF_AVANTAGE_TEMPORAIRE];
+    } else if (ouvertures[i].rang > declare.rang) {
       presumee = [ouvertures[i], MOTIF_OUVERTURE];
     } else {
       const sortie = sortieDe(carriere, unite, routes);
@@ -693,7 +709,8 @@ export function departsEtDemandes(moteur, carriereSaisie) {
     }
   }
   if (ouvertures.every((ouverture) => ouverture.rang > declare.rang)
-      && dates.every(([, motif]) => motif !== MOTIF_DEMANDE)
+      && dates.every(([, motif]) => motif !== MOTIF_DEMANDE
+        && motif !== MOTIF_AVANTAGE_TEMPORAIRE)
       && [...propres.values()].every((ouverture) => ouverture.rang > declare.rang)) {
     return [unique, []];
   }
@@ -760,7 +777,7 @@ export function departsEtDemandes(moteur, carriereSaisie) {
     }
     const motifs = new Set([...regimes].map((code) => parRegime.get(code)[1]));
     for (const retenu of [MOTIF_DEMANDE, MOTIF_SORTIE, MOTIF_RADIATION, MOTIF_LIMITE,
-      MOTIF_INVALIDITE, MOTIF_OUVERTURE, MOTIF_TRIMESTRE]) {
+      MOTIF_INVALIDITE, MOTIF_AVANTAGE_TEMPORAIRE, MOTIF_OUVERTURE, MOTIF_TRIMESTRE]) {
       if (motifs.has(retenu)) {
         return retenu;
       }

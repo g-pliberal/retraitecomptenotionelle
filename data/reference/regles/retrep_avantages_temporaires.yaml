@@ -12,7 +12,7 @@ domaine: depart_anticipe
 regimes: [retrep]
 etape: liquider_chaque_regime
 face: droit
-etat: pas_encore_modelisee
+etat: approchee
 lit:
 - la date de naissance du maître, et, depuis le 1er juillet 2011, l'âge légal et l'âge anticipé de la catégorie active de sa génération
 - ses services d'enseignement sous contrat ou agrément, ceux accomplis sur l'échelle indiciaire des instituteurs titulaires, et, jusqu'au 28 juillet 2006, ceux qui les complètent dans les classes du premier degré du privé ou comme instituteur titulaire du public
@@ -750,6 +750,7 @@ versions:
       age_ouverture:
       - {depuis: "2006-07-29", echelle_des_instituteurs: 55, autres: 60}
       services_requis_ans: 15
+      minoration: enseignant_titulaire_du_public
     borne: >-
       le décret n° 2006-933, publié au Journal officiel du 29 juillet 2006 et en vigueur ce
       jour-là (LEGI) ; codifié à droit constant aux articles R. 914-120 et suivants du code
@@ -886,6 +887,7 @@ versions:
   contenu:
     parametres:
       services_requis_ans: 15
+      minoration: enseignant_titulaire_du_public
       age_ouverture_par_naissance:
       - {nes_depuis: null, ans: 60, mois: 0}
       - {nes_depuis: "1951-07-01", ans: 60, mois: 4}
@@ -1023,6 +1025,7 @@ versions:
        texte: JORFARTI000026348441}
     parametres:
       services_requis_ans: 15
+      minoration: enseignant_titulaire_du_public
     borne: >-
       le décret n° 2012-1023, publié au Journal officiel du 6 septembre 2012, « entre en
       vigueur le lendemain de sa publication » ; il n'a pas d'effet rétroactif
@@ -1113,6 +1116,7 @@ versions:
        texte: LEGIARTI000024685069}
     parametres:
       services_requis_ans: 15
+      minoration: enseignant_titulaire_du_public
     borne: >-
       les pensions « prenant effet à compter du 1er septembre 2023 » (décret n° 2023-435,
       article 13, I)

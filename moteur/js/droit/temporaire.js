@@ -27,6 +27,7 @@
 
 import * as coordonner from "./coordonner.js";
 import * as limiteAge from "./limite_age.js";
+import * as retrep from "./retrep.js";
 
 /** La fiche de l'allocation, lue à la date de radiation. */
 export const FICHE_ALLOCATION_ICNA = "atc_icna_allocation";
@@ -199,7 +200,7 @@ export function allocationIcna(moteur, carriere, sortie) {
 }
 
 /** Les prestations temporaires que le scénario 1 sait servir. */
-export const PRESTATIONS = [allocationIcna];
+export const PRESTATIONS = [allocationIcna, retrep.prestation];
 
 /** Les prestations temporaires de cette carrière, dans l'ordre de `PRESTATIONS`. */
 export function servir(moteur, carriere, sortie) {

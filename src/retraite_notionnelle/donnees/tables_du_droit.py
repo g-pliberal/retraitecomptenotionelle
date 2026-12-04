@@ -808,7 +808,9 @@ class FichesDatees:
     ``partDesServicesPasses`` du portage lit à la date d'effet de la pension,
     et l'allocation temporaire complémentaire des ICNA et l'indemnité qu'elle
     sert en fraction, que ``allocationIcna`` (``moteur/js/droit/temporaire.js``)
-    lit à la date de radiation et au mois de perception.
+    lit à la date de radiation et au mois de perception,
+    et l'avantage temporaire des maîtres du privé, que ``retrep.examiner`` du
+    portage lit à la date d'effet de la pension.
     """
 
     NOMS = ("salaire_annuel_moyen", "sam_indemnites_de_maternite", "sam_annees_d_avant_1947",
@@ -859,7 +861,7 @@ class FichesDatees:
             "asv_auxiliaires_medicaux_valeur_de_service",
             "asv_chirurgiens_dentistes_valeur_de_service",
             "asv_directeurs_laboratoire_valeur_de_service",
-            "services_passes_unirs")
+            "services_passes_unirs", "retrep_avantages_temporaires")
 
     def __init__(self, racine: Path) -> None:
         self._fiches: dict[str, dict] = {}

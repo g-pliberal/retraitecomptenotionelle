@@ -1952,6 +1952,11 @@ hors_inventaire:
     L'indemnité d'un premier contrôleur n'est pas un droit : c'est le montant,
     mois par mois, dont l'allocation temporaire complémentaire des ICNA sert une
     fraction (fiche atc_icna_allocation).
+  retrep_avantages_temporaires: >-
+    L'avantage temporaire des maîtres de l'enseignement privé est payé par
+    l'État seul, hors des régimes, entre la cessation et la pension du régime
+    général : une prestation temporaire, que le coût des avantages ne chiffre
+    pas encore (action 191, note du 4 décembre 2026).
   taux_plein_et_proratisation: >-
     La règle commune du taux plein et du prorata : elle dit ce que la durée
     cotisée achète, et rien de ce qu'elle n'achète pas.
