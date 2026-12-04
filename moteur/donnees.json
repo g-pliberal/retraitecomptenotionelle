@@ -27666,6 +27666,22 @@ null
 {"bornes":{"revenu.annee":["2026-01-01",null]},"exception_de":null,"id":"deux_parts_2026","parametres":{"existe":true,"seuils_en_plafonds":[0.4,0.6,1.0,2.0],"taux_aux_seuils":[0.01,0.013,0.018,0.03]},"texte":"JORFARTI000049888585"}
 ]
 },
+"crpn_bonification_enfants":{
+"dates_qui_decident":["liquidation.date_effet"],
+"id":"crpn_bonification_enfants",
+"versions":[
+{"bornes":{"liquidation.date_effet":[null,"1984-07-01"]},"exception_de":null,"id":"avant_le_code_de_1984","parametres":{},"texte":null},
+{"bornes":{"liquidation.date_effet":["1984-07-01","2005-01-01"]},"exception_de":null,"id":"part_de_la_premiere_tranche_de_1984","parametres":{"enfants_minimum":3,"majoration_de_la_premiere_tranche":0.025},"texte":"LEGIARTI000006845228"},
+{"bornes":{"liquidation.date_effet":["2005-01-01","2013-01-02"]},"exception_de":null,"id":"plafond_mensuel_de_2005","parametres":{"annuites_maximum":25,"enfants_minimum":3,"taux_du_plafond_mensuel_par_annuite":0.0012},"texte":"LEGIARTI000006845231"},
+{
+"bornes":{"liquidation.date_effet":["2013-01-02",null]},
+"exception_de":null,
+"id":"enfants_eleves_de_2013",
+"parametres":{"age_de_l_enfant":21,"annees_d_education":9,"annuites_maximum":25,"code_des_transports_depuis":"2023-11-01","enfants_minimum":3,"taux_du_plafond_mensuel_par_annuite":0.0012},
+"texte":"LEGIARTI000026911765"
+}
+]
+},
 "crpn_majoration_temporaire":{
 "dates_qui_decident":["liquidation.date_effet"],
 "id":"crpn_majoration_temporaire",
@@ -32296,7 +32312,7 @@ null
 "fermeture":null,
 "gestionnaires":["crpn"],
 "integre_dans":null,
-"manque":"Le taux d'appel de 1995 à 2011 n'est pas appliqué ; ceux de 2017 à 2023, de 105 % à 110 % selon la réserve et le conseil, ne sont pas publiés, et les périodes gardent 105 % jusqu'en 2025, quand R. 426-8 puis D. 6527-15 écrivent 111 % dès 2024 ; les conditions de 2012 à 2021, qui montent à l'année d'effet (âge, annuités et leur somme, décret n° 2011-1500, article 26, I et II), ne sont pas portées. Ni les vingt-cinq meilleures annuités, ni la majoration pour enfants (fiche crpn_bonification_enfants). Le minimum par annuité, le talon, est lu dans la fiche crpn_talon depuis le 4 décembre 2026 ; la majoration temporaire, servie à part depuis 2005, dans la fiche crpn_majoration_temporaire depuis la même date.",
+"manque":"Le taux d'appel de 1995 à 2011 n'est pas appliqué ; ceux de 2017 à 2023, de 105 % à 110 % selon la réserve et le conseil, ne sont pas publiés, et les périodes gardent 105 % jusqu'en 2025, quand R. 426-8 puis D. 6527-15 écrivent 111 % dès 2024 ; les conditions de 2012 à 2021, qui montent à l'année d'effet (âge, annuités et leur somme, décret n° 2011-1500, article 26, I et II), ne sont pas portées, les vingt-cinq meilleures annuités non plus. Le minimum par annuité, le talon, est lu dans la fiche crpn_talon depuis le 4 décembre 2026 ; la majoration temporaire, servie à part depuis 2005, dans la fiche crpn_majoration_temporaire, et la bonification pour trois enfants, dans la fiche crpn_bonification_enfants, depuis la même date.",
 "nom":"Caisse de retraite du personnel navigant professionnel de l'aéronautique civile, tranche 1",
 "population":"Personnel navigant technique et commercial",
 "raison_hors_champ":"",
