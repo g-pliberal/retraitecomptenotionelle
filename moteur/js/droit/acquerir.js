@@ -1181,12 +1181,14 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
         // sauf là où le régime la veut entière.
         // `forfaitAnnuel`, celui de l'année pleine, reste le dénominateur des
         // points d'ajustement de l'ASV, plus bas, comme avant.
+        // Le forfait gradué selon l'ancienneté et remis l'année d'un
+        // accouchement (la CNBF) : `forfaitDeLExercice`, comme le compte.
         let forfait = 0.0;
         let forfaitAnnuel = 0.0;
-        if (periode.cotisation_forfaitaire_euros !== null
-            && periode.cotisation_forfaitaire_euros !== undefined) {
+        const forfaitDeLAnnee = forfaitDeLExercice(periode, carriere, ligne);
+        if (forfaitDeLAnnee !== null) {
           const reference = periode.cotisation_forfaitaire_annee || ligne.annee;
-          forfaitAnnuel = periode.cotisation_forfaitaire_euros
+          forfaitAnnuel = forfaitDeLAnnee
             * moteur.macro.coefficientPrix(reference, ligne.annee);
           forfait = forfaitAnnuel
             * (periode.forfait_entier_l_annee_partielle ? 1.0 : part);

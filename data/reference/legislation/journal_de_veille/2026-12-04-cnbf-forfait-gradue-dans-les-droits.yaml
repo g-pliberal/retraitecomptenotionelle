@@ -1,0 +1,16 @@
+date: "2026-12-04"
+session: "action 191 : la CNBF, le forfait gradué et la remise à l'accouchement lus dans les droits"
+consulte: >-
+  Le fichier du régime (regimes/cnbf.yaml, barèmes de 2016 à 2026) ; les fiches
+  cnbf_cotisation_forfaitaire et cnbf_pension_de_base ; le dossier du projet
+  architecture/avocats-regime-de-base/ (LISEZ-MOI, sources.md) sur le décret
+  n° 2004-1449, article 4, III ; une recherche sur la toile, sans le texte de
+  l'article ; veille_droit.py, rien de neuf sur la CNBF.
+trouve: >-
+  Le compteur des droits prenait le forfait de croisière dès la première année
+  et sans la remise d'un quart l'année d'un accouchement (L. 652-7, L. 652-8),
+  que le compte appliquait. Corrigé. Détail :
+  docs/feuille_de_route/191/2026-12-04-cnbf-forfait-gradue-dans-les-droits.md.
+reste: >-
+  Le maintien des règles d'avant 2004 (décret n° 2004-1449, article 4, III) et la
+  majoration au-delà de 220 trimestres : la règle n'est dans aucun texte lu.
