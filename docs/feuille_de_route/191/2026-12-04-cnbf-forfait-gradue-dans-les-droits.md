@@ -29,7 +29,7 @@ modalités d'avant 2004, si plus favorables, à qui comptait 169 trimestres au
 31 décembre 2003 ; la seule différence connue serait la « majoration au-delà
 de 220 trimestres » des barèmes (4 811 € en 2026), dont la règle n'est ni au
 code ni dans les décrets lus (n° 55-413, n° 60-883, au seul sommaire de
-l'index) : texte manquant, renvoyé au lot de Gilles.
+l'index) : texte manquant, soumis au propriétaire.
 
 **Relecture**, sur Fable 5.2 : publiable ; aucun autre régime à forfait ne
 bouge, l'ASV comprise. Suite : un quatrième essai, l'année du départ depuis
@@ -37,7 +37,23 @@ bouge, l'ASV comprise. Suite : un quatrième essai, l'année du départ depuis
 retire le prorata. La fiche de paie (`remuneration.js`, et son jumeau
 `remuneration.py`) garde le forfait de croisière : elle ne connaît ni le rang
 d'exercice, ni l'âge, ni les naissances ; les y porter est un chantier des
-deux jumeaux, renvoyé au lot.
+deux jumeaux, soumis au propriétaire.
 
-**Reste.** A19, le texte de la majoration au-delà de 220 trimestres ; le
-forfait gradué de la fiche de paie.
+**A19, suite.** Les décrets n° 55-413 et n° 60-883, lus aux fac-similés du
+projet (JO du 14 avril 1955, p. 3703-3706 ; du 23 août 1960, p. 7831-7832), ne
+portent aucune majoration au-delà de quarante ans : le montant est fixé par
+l'assemblée générale (art. 32), les modalités par le règlement intérieur
+(art. 38). Le III de l'article 4 du décret n° 2004-1449 compare la règle
+d'avant 2004 à R. 723-39, la surcote : c'est un supplément par année au-delà
+de quarante, fixé par la caisse, hors du Journal officiel. En chemin : la
+pension proportionnelle demande TRENTE ans d'exercice dès 1955 (art. 30), et
+encore en 1960 ; le modèle n'en sert aucune avant 1959, puis l'ouvre à vingt
+ans en citant le décret n° 60-883. L'index du JORF date le passage à vingt ans
+du décret n° 69-1059 (JO du 28 novembre 1969) ; les décrets n° 62-905
+(art. 30, alinéa 1) et n° 76-1060 (art. 29 à 35) le touchent aussi. Ces trois
+textes sont à lire avant de corriger.
+
+**Reste.** A19, la délibération de la caisse sur la majoration au-delà de
+220 trimestres ; le seuil de trente ans, de 1955 à 1969, après lecture des
+décrets n° 62-905, n° 69-1059 et n° 76-1060 ; le forfait gradué de la fiche de
+paie.
