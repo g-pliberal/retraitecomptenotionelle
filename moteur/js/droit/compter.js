@@ -814,6 +814,76 @@ const isoDuJour = (jour) => {
     + `${String(date.getUTCDate()).padStart(2, "0")}`;
 };
 
+/**
+ * La valeur d'une table par génération ou par année que la fiche écrit en clés
+ * `avant_AAAA`, `AAAA` et `depuis_AAAA` ; `null` si aucune clé ne vaut.
+ */
+export function valeurParAnnee(table, annee) {
+  for (const [cle, valeur] of Object.entries(table ?? {})) {
+    const [, borne, an] = /^(?:(avant|depuis)_)?(\d{4})$/.exec(cle) ?? [];
+    if (an === undefined) {
+      continue;
+    }
+    const n = Number(an);
+    if ((borne === "avant" && annee < n) || (borne === "depuis" && annee >= n)
+        || (borne === undefined && annee === n)) {
+      return Number(valeur);
+    }
+  }
+  return null;
+}
+
+/** La bonification des enfants de la CCI de Paris (fiche `cci_paris_enfants`). */
+export const BONIFICATION_CCI_PARIS = "enfants_cci_paris";
+const FICHE_DES_ENFANTS_CCI_PARIS = "cci_paris_enfants";
+const FICHE_DU_TITRE_CCI_PARIS = "cci_paris_droit_a_pension";
+
+/**
+ * Le titre de l'agent de la CCI de Paris pour une pension qui prend effet à
+ * `effet` (AAAA-MM-JJ) : `{titreA, duree, servies, bonification}`, `null` hors
+ * d'une période qui porte la bonification de la chambre.
+ *
+ * Le titre A demande la durée de service de la génération (règlement de 1997,
+ * article 1er A ; quinze ans avant 1998), que les bonifications d'âge et de
+ * service de la mère réduisent d'un cinquième au plus (titre A, article 6) ;
+ * la mère de trois enfants l'a aussi par la durée de son année d'effet ; les
+ * autres agents relèvent du titre B, qui n'a « ni bonification ni
+ * majoration » (titre B, article 3). Durées en années.
+ */
+export function titreDeLaCciParis(moteur, periode, carriere, effet) {
+  if (!(periode.avantages_non_contributifs ?? []).includes(BONIFICATION_CCI_PARIS)) {
+    return null;
+  }
+  const dates = { "liquidation.date_effet": effet, "enfant.naissance": effet };
+  const droit = moteur.fichesDatees.versionAuxDates(FICHE_DU_TITRE_CCI_PARIS, dates)
+    ?.parametres ?? {};
+  const duree = valeurParAnnee(droit.duree_titre_a_par_generation, carriere.annee_naissance)
+    ?? periode.services_ouverture_annees ?? null;
+  if (duree === null) {
+    return null;
+  }
+  const statuts = moteur.affiliations.codes
+    .filter((code) => coordonner.regimesRoutes(moteur, [code]).has(periode.regime));
+  const servies = carriere.dureeDeService(statuts, coordonner.borneCarriere(carriere));
+  const nes = carriere.naissancesDesEnfants.map(([, jour]) => jour).filter((jour) => jour < effet);
+  let trimestres = 0;
+  for (const naissance of nes) {
+    trimestres += moteur.majorationsEnfants.parEnfant(
+      BONIFICATION_CCI_PARIS, carriere.sexe, naissance, effet, nes)?.services ?? 0;
+  }
+  const reduction = Number(moteur.fichesDatees.versionAuxDates(
+    FICHE_DES_ENFANTS_CCI_PARIS, dates)?.parametres?.reduction_maximale_de_la_duree ?? 0);
+  const bonification = Math.min(trimestres / 4, reduction * duree);
+  // La mère de trois enfants a la durée du titre A de son année d'effet, en
+  // service effectif (article 1er A ; article 6, « Toutefois »).
+  const meres = valeurParAnnee(droit.duree_titre_a_meres_par_annee, Number(effet.slice(0, 4)));
+  const mere = meres !== null && carriere.sexe === "F" && nes.length >= 3
+    && servies + 1e-9 >= meres;
+  return {
+    titreA: mere || servies + bonification + 1e-9 >= duree, duree, servies, bonification,
+  };
+}
+
 /** La date d'effet de la pension (AAAA-MM-JJ). Voir `date_d_effet` du Python. */
 export function dateDEffet(carriere) {
   const mois = carriere.age_liquidation !== null ? carriere.dateLiquidation.mois : 1;
@@ -1548,6 +1618,12 @@ export function majorationPourEnfants(moteur, carriere, trimestresParRegime, ann
       // que sur la durée d'assurance : la CNAVPL depuis 2010 (L. 643-1-1).
       // Une bonification entre aux services, qu'il n'a pas.
       if (periode.type_calcul !== "annuites" && dispositif !== MAJORATION_DE_DUREE) {
+        continue;
+      }
+      // Le titre B de la CCI de Paris n'a « ni bonification ni majoration »
+      // (titre B, article 3) : l'enfant revient au régime suivant.
+      if (dispositif === BONIFICATION_CCI_PARIS
+          && titreDeLaCciParis(moteur, periode, carriere, dateEffet)?.titreA === false) {
         continue;
       }
       candidats.push([code, valides, dispositif, periode]);

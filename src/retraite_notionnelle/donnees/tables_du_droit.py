@@ -813,7 +813,9 @@ class FichesDatees:
     portage lit à la date d'effet de la pension (``cafat_pension_de_base``),
     et les départs de la CCI de Paris avant l'âge de son titre, que
     ``ouvrir.departsDuReglementCciParis`` lit à la date d'effet de la pension
-    (``cci_paris_departs_anticipes``, ``cci_paris_droit_a_pension``),
+    (``cci_paris_departs_anticipes``, ``cci_paris_droit_a_pension``), et la
+    part des bonifications de ses mères qui compte pour le titre A, que
+    ``compter.titreDeLaCciParis`` lit à la même date (``cci_paris_enfants``),
     et l'avantage temporaire des maîtres du privé, que ``retrep.examiner`` du
     portage lit à la date d'effet de la pension, et le talon des navigants, que
     ``talonDesNavigants`` du portage lit à la date d'effet de la pension.
@@ -869,7 +871,7 @@ class FichesDatees:
             "asv_directeurs_laboratoire_valeur_de_service",
             "services_passes_unirs", "retrep_avantages_temporaires",
             "cafat_pension_de_base", "retraite_proportionnelle_msa", "crpn_talon",
-            "cci_paris_departs_anticipes", "cci_paris_droit_a_pension",
+            "cci_paris_departs_anticipes", "cci_paris_droit_a_pension", "cci_paris_enfants",
             "retraite_forfaitaire_du_conjoint_agricole", "crpn_majoration_temporaire",
             "decote_crpn")
 
@@ -969,6 +971,7 @@ class MajorationsPourEnfants:
         "enfants_ratp": "enfants_ratp",
         "enfants_ieg": "enfants_ieg",
         "enfants_crpcen": "enfants_crpcen",
+        "enfants_cci_paris": "cci_paris_enfants",
     }
     #: Les bénéficiaires qu'une version peut désigner.
     BENEFICIAIRES = ("mere",)
@@ -1037,6 +1040,14 @@ class MajorationsPourEnfants:
             # compte tous les enfants, quelle que soit leur naissance.
             trimestres = int(parametres["trimestres_second_de_deux"])
             services = int(parametres["services_second_de_deux"])
+        neuf_ans = parametres.get("eleve_neuf_ans")
+        if (neuf_ans is not None
+                and chronologie.annees_revolues(naissance, date_effet) >= int(neuf_ans["age"])):
+            # L'ENFANT ÉLEVÉ NEUF ANS avant seize ans a sa bonification doublée
+            # à la CCI de Paris (règlement de 1997, titre A, article 6) :
+            # celui qui a neuf ans à la date d'effet.
+            trimestres = int(neuf_ans["trimestres"])
+            services = int(neuf_ans["services"])
         if parametres.get("par_annee_d_education"):
             # D. 351-1-7 : un trimestre à la naissance, puis un au terme de
             # chaque année d'éducation, dans la limite de la version.

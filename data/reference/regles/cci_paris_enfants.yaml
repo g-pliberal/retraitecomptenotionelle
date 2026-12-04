@@ -1,0 +1,222 @@
+schema_version: 1
+id: cci_paris_enfants
+intitule: >-
+  L'agent féminin de la CCI de Paris a une bonification d'âge et de service d'un
+  an par enfant, deux pour l'enfant élevé neuf ans avant seize ans, qui ne réduit
+  pas de plus d'un cinquième la durée du titre A ; la pension du titre A est
+  majorée de 10 % pour trois enfants, 5 % par enfant au-delà, la majoration
+  réduite de 0,95 en 1998 à 0,75 en 2003 ; le titre B n'a ni bonification ni
+  majoration.
+domaine: enfants
+regimes: [cci_paris]
+etape: compter_les_durees
+face: droit
+etat: approchee
+lit:
+- enfant.naissance, et l'âge de l'enfant à la date d'effet (élevé neuf ans avant seize ans)
+- le sexe de l'agent
+- le titre de l'agent, A ou B (fiche cci_paris_droit_a_pension)
+- liquidation.date_effet
+ecrit:
+- les années de bonification de chaque enfant, aux services du régime et à la durée
+  tous régimes, dans le régime que la priorité entre régimes désigne
+- la part des bonifications qui compte pour la durée du titre A
+- l'absence de bonification et de majoration au titre B
+dates_qui_decident:
+- enfant.naissance
+- liquidation.date_effet
+# `contenu.parametres` est ce que le moteur lit (MajorationsPourEnfants, dans
+# les deux moteurs) : les années de bonification sont des trimestres de
+# services du régime. La majoration de pension est portée par les lignes du
+# régime (`taux_majoration_enfants`, le coefficient de l'année de la ligne).
+versions:
+- id: avant_1998
+  statut: supposee
+  hypothese: >-
+    Le règlement d'avant 1998 n'est pas lu : ni le JORF ni le Bulletin officiel
+    ne le portent. Le texte de 1997 ne présente pas la bonification comme
+    nouvelle : on lui prête celle du règlement de 1997, son cinquième et son
+    titre B sans bonification ni majoration, le titre A s'y jugeant sur les
+    quinze ans de la ligne du régime (`services_ouverture_annees`) ; et la
+    majoration sans coefficient, que le texte de 1997 date du 1er janvier 1998.
+  fiabilite: faible
+  bornes:
+    liquidation.date_effet: [null, 1998-01-01]
+  contenu:
+    droit: >-
+      un an de bonification par enfant, deux pour l'enfant élevé neuf ans, à la
+      mère ; la majoration de 10 % et 5 %, sans coefficient
+    beneficiaire: la mère
+    parametres:
+      trimestres_par_enfant: 4
+      services_par_enfant: 4
+      eleve_neuf_ans: {age: 9, trimestres: 8, services: 8}
+      reduction_maximale_de_la_duree: 0.2
+      beneficiaire: mere
+      condition: tout_enfant
+      fiabilite: estimee
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    recherche de la préparation du 24 novembre 2026 : le Bulletin officiel (n° 98/01,
+    99/42, 2001-21), les réponses aux questions écrites n° 68289, 73172, 73184, 71859,
+    99079, 106077, 32739 et 121189, l'arrêt du Conseil d'État n° 289896 et le
+    dispositif d'accompagnement de la chambre : aucun calcul de pension
+- id: reglement_de_1997
+  statut: lue
+  bornes:
+    liquidation.date_effet: [1998-01-01, 2006-01-01]
+  textes:
+  - id: JORFTEXT000000752576
+    article: "règlement annexé, titre A, article 6 (BO n° 98/01, p. 28)"
+    en_vigueur: 1998-01-01
+    citation: >-
+      « Les agents féminins bénéficient d'une bonification d'âge et de service
+      d'une année par enfant. Cette bonification est portée à deux ans pour
+      chaque enfant élevé au moins neuf ans avant l'âge de seize ans et ayant
+      été réellement à la charge de l'agent ou à celle de son conjoint qui en a
+      eu la garde. En aucun cas, les bonifications ne peuvent avoir pour effet
+      de réduire de plus d'un cinquième la durée des services exigée pour
+      prétendre à une pension de retraite. » ; « Ces bonifications sont
+      étendues au père divorcé qui a la garde de ses enfants, au veuf ou au
+      célibataire qui a élevé ses enfants lui-même. » ; « Le nombre d'annuités
+      pris en considération pour la liquidation de la pension ne peut être
+      supérieur à quarante. »
+  - id: JORFTEXT000000752576
+    article: "règlement annexé, titre A, article 6"
+    citation: >-
+      « La pension est majorée de 10 % pour tout agent ayant élevé trois
+      enfants jusqu'à l'âge de seize ans et de 5 % pour chaque enfant au-delà
+      du troisième. » ; « A compter du 1er janvier 1998, ces majorations
+      subissent un abattement par application des coefficients de minoration
+      selon l'échéancier ci-dessous : ANNÉE COEFFICIENT DE MINORATION 1998
+      0,95 1999 0,90 2000 0,86 2001 0,81 2002 0,77 2003 0,75 »
+  - id: JORFTEXT000000752576
+    article: "règlement annexé, titre B, article 3"
+    citation: >-
+      « Aucune bonification ni majoration n'interviennent dans la
+      détermination des pensions des agents relevant du titre B. »
+  contenu:
+    droit: >-
+      Un an de bonification par enfant, deux pour l'enfant élevé neuf ans avant
+      seize ans, à la mère, comptés aux annuités de la pension et à la durée du
+      titre A, celle-ci réduite d'un cinquième au plus ; la majoration de la
+      pension du titre A, au coefficient de l'année d'effet. Le titre B n'a ni
+      l'une ni l'autre.
+    beneficiaire: la mère
+    parametres:
+      trimestres_par_enfant: 4
+      services_par_enfant: 4
+      eleve_neuf_ans: {age: 9, trimestres: 8, services: 8}
+      reduction_maximale_de_la_duree: 0.2
+      beneficiaire: mere
+      condition: tout_enfant
+      fiabilite: estimee
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    recherche de la préparation du 24 novembre 2026 : le Bulletin officiel (n° 98/01,
+    99/42, 2001-21), les réponses aux questions écrites n° 68289, 73172, 73184, 71859,
+    99079, 106077, 32739 et 121189, l'arrêt du Conseil d'État n° 289896 et le
+    dispositif d'accompagnement de la chambre : aucun calcul de pension
+- id: regime_ferme
+  statut: lue
+  bornes:
+    liquidation.date_effet: [2006-01-01, null]
+  textes:
+  - id: JORFARTI000001680091
+    article: "loi n° 2005-882, article 70, I"
+    en_vigueur: 2006-01-01
+    citation: >-
+      « Il est mis fin à ce régime spécial » au 1er janvier 2006
+  contenu:
+    droit: >-
+      le régime ne liquide plus : les enfants de l'agent relèvent des régimes qui
+      reprennent ses années
+    parametres:
+      trimestres_par_enfant: 0
+      services_par_enfant: 0
+      beneficiaire: mere
+      condition: tout_enfant
+      fiabilite: certifiee
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    recherche de la préparation du 24 novembre 2026 : le Bulletin officiel (n° 98/01,
+    99/42, 2001-21), les réponses aux questions écrites n° 68289, 73172, 73184, 71859,
+    99079, 106077, 32739 et 121189, l'arrêt du Conseil d'État n° 289896 et le
+    dispositif d'accompagnement de la chambre : aucun calcul de pension
+approximations:
+- version: [avant_1998, reglement_de_1997]
+  ecart: >-
+    L'enfant élevé neuf ans avant seize ans est l'enfant qui a neuf ans à la date
+    d'effet, la mère l'ayant élevé depuis sa naissance ; la bonification du père
+    divorcé gardien, du veuf ou du célibataire qui a élevé ses enfants n'est pas
+    portée, le modèle ne sachant pas qui les a élevés ; la bonification d'âge ne
+    l'est que pour la durée du titre A, pas pour l'âge de soixante ans ; la règle
+    de l'agent étranger (enfants élevés en France, article 10) non plus.
+    Lectures retenues, que le texte ne dit pas : l'annuité de bonification à
+    2 %, comme les annuités d'avant 1998, et non à 1,8 % ; les quarante annuités
+    au plus, en taux (80 % là où 36 annuités à 2 %, 2 à 1,8 % et 2 de
+    bonification feraient 79,6 %) ; la bonification entière aux annuités, le
+    cinquième ne bornant que le droit ; la mère de trois enfants au titre A par
+    la durée de son année d'effet, en service effectif ; les années qui
+    manquent à l'agent du titre B pour le titre A comptées sans bonification,
+    le titre B n'en ayant aucune (titre B, article 3) : la mère de quinze ans
+    de service à qui il en faut vingt est abattue de 11,25 %, et non de 4 %
+    comme si ses bonifications réduisaient la durée. L'enfant sans date de
+    naissance, présumé né aux trente ans de sa mère, compte deux ans ; la
+    majoration lit le nombre d'enfants déclaré.
+  effet: non mesuré
+- version: [avant_1998]
+  ecart: >-
+    La durée du titre A d'avant 1998, quinze ans, n'est pas réduite par les
+    bonifications à l'ouverture du droit (le chemin commun du régime) : la
+    pension les compte au titre A, l'âge d'ouverture non.
+  effet: non mesuré
+presomptions:
+  enfant_eleve_neuf_ans: >-
+    l'enfant qui a neuf ans à la date d'effet a été élevé neuf ans avant seize ans,
+    et réellement à la charge de sa mère
+sources:
+  lu_le: 2026-12-04
+  prochaine_relecture: 2027-11-24
+  a_relire:
+  - >-
+    Le rendement de l'annuité de bonification (2 % ou 1,8 %), la bonification
+    d'âge, les années manquantes du titre B de la mère (avec ou sans ses
+    bonifications), et la lecture du coefficient de minoration (année d'effet ou année de
+    paiement), à demander à la chambre (demande-a-la-cci.md, point 4).
+  lectures:
+  - type: autre
+    reference: >-
+      règlement du régime spécial d'assurance vieillesse et d'assurance maladie du
+      personnel de la CCI de Paris, au Bulletin officiel du ministère de l'emploi et de
+      la solidarité n° 98/01, p. 28 (copie du dossier du projet
+      architecture/cci-paris/textes/)
+    date: 2026-12-04
+code:
+  javascript: >-
+    moteur/js/regimes.js : MajorationsPourEnfants ;
+    src/retraite_notionnelle/donnees/tables_du_droit.py : MajorationsPourEnfants ;
+    moteur/js/droit/compter.js : titreDeLaCciParis, majorationPourEnfants ;
+    moteur/js/droit/ouvrir.js : departsDuReglementCciParis ;
+    moteur/js/droit/completer.js : completer
+  parametres: >-
+    contenu.parametres de chaque version : trimestres_par_enfant,
+    services_par_enfant, eleve_neuf_ans, reduction_maximale_de_la_duree,
+    beneficiaire, condition, fiabilite ; regimes/cci_paris.yaml :
+    avantages_non_contributifs, taux_majoration_enfants
+  tests: [tests/test_cci_paris.py]
+  moteur: >-
+    MajorationsPourEnfants lit les versions de cette fiche ; la bonification de
+    l'agent du titre B n'est pas accordée, et l'enfant revient alors au régime que
+    la priorité désigne ensuite. Le paquet du site porte ses versions.
+historique:
+- >-
+  2026-12-04 — préparée le 24 novembre 2026 hors du dépôt (dossier du projet
+  architecture/cci-paris/), intégrée à la quatrième étape de la CCI de Paris : la
+  bonification des mères, et la majoration servie à tort au titre B.
+effet: >-
+  Depuis le 4 décembre 2026, la mère qui relève du titre A a ses années de
+  bonification, et l'agent du titre B n'a plus la majoration pour enfants. Née en
+  janvier 1940, à la chambre de 1970 à 1999, trois enfants nés de 1965 à 1969 :
+  six annuités de plus à 2 % ; l'agent du titre B père de trois enfants perd les
+  8,6 % de 2000.

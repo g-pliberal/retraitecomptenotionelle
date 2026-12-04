@@ -32,6 +32,7 @@ const LIBELLE_MAJORATION = {
   enfants_ratp: "Trimestres pour enfants de la RATP",
   enfants_ieg: "Trimestres pour enfants des IEG",
   enfants_crpcen: "Trimestres pour enfants de la CRPCEN",
+  enfants_cci_paris: "Bonification pour enfants de la CCI de Paris",
 };
 
 /**

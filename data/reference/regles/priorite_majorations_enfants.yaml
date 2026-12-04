@@ -35,6 +35,10 @@ fiches:
   role: >-
     les majorations de la CRPCEN, que la CRPCEN accorde en priorité aux mêmes
     conditions
+- fiche: cci_paris_enfants
+  role: >-
+    la bonification des mères de la CCI de Paris, au titre A seulement, que la
+    chambre accorde en priorité aux mêmes conditions
 - fiche: majoration_duree_assurance_enfants
   role: >-
     la majoration du régime général et des régimes alignés, que le régime général

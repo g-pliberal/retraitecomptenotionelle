@@ -1175,24 +1175,8 @@ export const FICHE_DES_DEPARTS_CCI_PARIS = "cci_paris_departs_anticipes";
 /** Le droit à pension de la CCI de Paris : la durée du titre A, le titre B à soixante ans. */
 export const FICHE_DU_DROIT_CCI_PARIS = "cci_paris_droit_a_pension";
 
-/**
- * La valeur d'une table par génération ou par année que la fiche écrit en clés
- * `avant_AAAA`, `AAAA` et `depuis_AAAA` ; `null` si aucune clé ne vaut.
- */
-export function valeurParAnnee(table, annee) {
-  for (const [cle, valeur] of Object.entries(table ?? {})) {
-    const [, borne, an] = /^(?:(avant|depuis)_)?(\d{4})$/.exec(cle) ?? [];
-    if (an === undefined) {
-      continue;
-    }
-    const n = Number(an);
-    if ((borne === "avant" && annee < n) || (borne === "depuis" && annee >= n)
-        || (borne === undefined && annee === n)) {
-      return Number(valeur);
-    }
-  }
-  return null;
-}
+/** Voir `compter.valeurParAnnee`. */
+export const valeurParAnnee = compter.valeurParAnnee;
 
 /**
  * Les voies que le règlement de la CCI de Paris ouvre avant l'âge de son titre,
@@ -1244,7 +1228,11 @@ export function departsDuReglementCciParis(moteur, periode, carriere) {
   // Le titre A de la génération (article 1er A), à soixante ans : la ligne du
   // régime ne porte que la durée de qui a soixante ans l'année de la ligne.
   const dureeTitreA = valeurParAnnee(droit.duree_titre_a_par_generation, generation);
-  const ageTitreA = atteint(dureeTitreA);
+  // Les bonifications de la mère réduisent la durée du titre A d'un cinquième
+  // au plus (titre A, article 6 ; `compter.titreDeLaCciParis`).
+  const titre = compter.titreDeLaCciParis(moteur, periode, carriere, effet);
+  const bonification = titre?.bonification ?? 0.0;
+  const ageTitreA = atteint(dureeTitreA === null ? null : dureeTitreA - bonification);
   if (ageTitreA !== null && droit.age_titre_a != null) {
     voies.push({ age: Math.max(droit.age_titre_a, ageTitreA), abattement: () => 0.0 });
   }
@@ -1283,7 +1271,7 @@ export function departsDuReglementCciParis(moteur, periode, carriere) {
       });
     }
   }
-  if (dureeTitreA !== null && servies + 1e-9 < dureeTitreA) {
+  if (dureeTitreA !== null && servies + bonification + 1e-9 < dureeTitreA) {
     const titreB = droit.titre_b_a_60_ans ?? null;
     if (titreB !== null && effet <= titreB.jusqu_au
         && servies + 1e-9 >= titreB.anciennete_minimale_annees
@@ -1308,7 +1296,7 @@ export function departsDuReglementCciParis(moteur, periode, carriere) {
   if (voies.length === 0) {
     return null;
   }
-  const titreA = dureeTitreA !== null && servies + 1e-9 >= dureeTitreA;
+  const titreA = dureeTitreA !== null && servies + bonification + 1e-9 >= dureeTitreA;
   return {
     ageOuverture: Math.min(...voies.map((voie) => voie.age)),
     // La voie la plus douce parmi celles que l'âge ouvre ; aucune au titre A

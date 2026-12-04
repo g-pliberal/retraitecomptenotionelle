@@ -1878,6 +1878,14 @@ export class MajorationsPourEnfants {
       trimestres = Number(parametres.trimestres_second_de_deux);
       services = Number(parametres.services_second_de_deux);
     }
+    const neufAns = parametres.eleve_neuf_ans ?? null;
+    if (neufAns !== null && anneesRevolues(naissance, dateEffet) >= Number(neufAns.age)) {
+      // L'ENFANT ÉLEVÉ NEUF ANS avant seize ans a sa bonification doublée à la
+      // CCI de Paris (règlement de 1997, titre A, article 6) : celui qui a neuf
+      // ans à la date d'effet. Voir `par_enfant` du Python.
+      trimestres = Number(neufAns.trimestres);
+      services = Number(neufAns.services);
+    }
     if (parametres.par_annee_d_education) {
       // D. 351-1-7 : un trimestre à la naissance, puis un au terme de chaque
       // année d'éducation, dans la limite de la version.
@@ -1917,6 +1925,7 @@ MajorationsPourEnfants.FICHES = Object.freeze({
   enfants_ratp: "enfants_ratp",
   enfants_ieg: "enfants_ieg",
   enfants_crpcen: "enfants_crpcen",
+  enfants_cci_paris: "cci_paris_enfants",
 });
 /** Les bénéficiaires qu'une version peut désigner. */
 MajorationsPourEnfants.BENEFICIAIRES = Object.freeze(["mere"]);

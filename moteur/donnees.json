@@ -15391,7 +15391,14 @@ null
 "servi_en_partie":""
 },
 {
-"base_legale":["Décret n° 2008-639 du 30 juin 2008 art. 7 V et 13 III (SNCF)","Décret n° 2008-637 du 30 juin 2008 art. 20 et 24 III (RATP)","Statut national du personnel des IEG annexe 3 art. 12 à 14","Décret n° 90-1215 du 20 décembre 1990 art. 92 (CRPCEN)"],
+"base_legale":[
+"Décret n° 2008-639 du 30 juin 2008 art. 7 V et 13 III (SNCF)",
+"Décret n° 2008-637 du 30 juin 2008 art. 20 et 24 III (RATP)",
+"Statut national du personnel des IEG annexe 3 art. 12 à 14",
+"Décret n° 90-1215 du 20 décembre 1990 art. 92 (CRPCEN)",
+"Règlement du régime spécial de la CCI de Paris (décret n° 97-1325)",
+"titre A art. 6"
+],
 "code":"trimestres_enfants_regimes_speciaux",
 "creation":1990,
 "etat_modele":"chiffre",
@@ -15400,8 +15407,8 @@ null
 "libelle":"Trimestres pour enfants de la SNCF, de la RATP, des IEG et de la CRPCEN",
 "ligne_cascade":"majoration_duree_assurance",
 "mesurable_par":"modele",
-"quoi":"À la SNCF, deux trimestres de durée d'assurance par enfant à la mère qui a accouché après son recrutement, pour la décote seulement. À la RATP et aux IEG, une année de services par enfant né avant le 1er juillet 2008 — deux pour le second d'une fratrie de deux aux IEG —, puis deux trimestres de durée pour le premier enfant de la fratrie et quatre pour les suivants. À la CRPCEN, quatre trimestres au taux par enfant né avant le 1er juillet 2006, puis deux et quatre trimestres de durée. Les congés pris pour élever un enfant comptent en outre, dans les quatre régimes.",
-"regimes":"SNCF, RATP, IEG, CRPCEN",
+"quoi":"À la SNCF, deux trimestres de durée d'assurance par enfant à la mère qui a accouché après son recrutement, pour la décote seulement. À la RATP et aux IEG, une année de services par enfant né avant le 1er juillet 2008 — deux pour le second d'une fratrie de deux aux IEG —, puis deux trimestres de durée pour le premier enfant de la fratrie et quatre pour les suivants. À la CRPCEN, quatre trimestres au taux par enfant né avant le 1er juillet 2006, puis deux et quatre trimestres de durée. Les congés pris pour élever un enfant comptent en outre, dans ces quatre régimes. À la CCI de Paris, jusqu'à la fin du régime en 2005, une année de bonification par enfant à la mère du titre A, deux pour l'enfant élevé neuf ans.",
+"regimes":"SNCF, RATP, IEG, CRPCEN, CCI de Paris (jusqu'en 2005)",
 "sans_chiffre":"",
 "servi_en_partie":""
 },
@@ -27341,6 +27348,27 @@ null
 "texte":"JORFTEXT000000398294"
 },
 {"bornes":{"liquidation.date_effet":["2006-01-01",null]},"exception_de":null,"id":"regime_ferme","parametres":{},"texte":"JORFARTI000001680091"}
+]
+},
+"cci_paris_enfants":{
+"dates_qui_decident":["enfant.naissance","liquidation.date_effet"],
+"id":"cci_paris_enfants",
+"versions":[
+{
+"bornes":{"liquidation.date_effet":[null,"1998-01-01"]},
+"exception_de":null,
+"id":"avant_1998",
+"parametres":{"beneficiaire":"mere","condition":"tout_enfant","eleve_neuf_ans":{"age":9,"services":8,"trimestres":8},"fiabilite":"estimee","reduction_maximale_de_la_duree":0.2,"services_par_enfant":4,"trimestres_par_enfant":4},
+"texte":null
+},
+{
+"bornes":{"liquidation.date_effet":["1998-01-01","2006-01-01"]},
+"exception_de":null,
+"id":"reglement_de_1997",
+"parametres":{"beneficiaire":"mere","condition":"tout_enfant","eleve_neuf_ans":{"age":9,"services":8,"trimestres":8},"fiabilite":"estimee","reduction_maximale_de_la_duree":0.2,"services_par_enfant":4,"trimestres_par_enfant":4},
+"texte":"JORFTEXT000000752576"
+},
+{"bornes":{"liquidation.date_effet":["2006-01-01",null]},"exception_de":null,"id":"regime_ferme","parametres":{"beneficiaire":"mere","condition":"tout_enfant","fiabilite":"certifiee","services_par_enfant":0,"trimestres_par_enfant":0},"texte":"JORFARTI000001680091"}
 ]
 },
 "coefficient_anticipation_ircantec":{
@@ -190122,7 +190150,7 @@ null
 "age_taux_plein":65.0,
 "age_taux_plein_par_generation":false,
 "au":"1998-01-01",
-"avantages_non_contributifs":["majoration_enfants","reversion"],
+"avantages_non_contributifs":["majoration_enfants","enfants_cci_paris","reversion"],
 "bareme_decote":"regime_aligne",
 "bareme_trimestre":null,
 "capital_seuil_points":null,
@@ -190179,7 +190207,7 @@ null
 "age_taux_plein_par_generation":false,
 "annuites_au_taux_de_leur_annee":true,
 "au":"1999-01-01",
-"avantages_non_contributifs":["majoration_enfants","reversion"],
+"avantages_non_contributifs":["majoration_enfants","enfants_cci_paris","reversion"],
 "bareme_decote":"regime_aligne",
 "bareme_trimestre":null,
 "capital_seuil_points":null,
@@ -190236,7 +190264,7 @@ null
 "age_taux_plein_par_generation":false,
 "annuites_au_taux_de_leur_annee":true,
 "au":"2000-01-01",
-"avantages_non_contributifs":["majoration_enfants","reversion"],
+"avantages_non_contributifs":["majoration_enfants","enfants_cci_paris","reversion"],
 "bareme_decote":"regime_aligne",
 "bareme_trimestre":null,
 "capital_seuil_points":null,
@@ -190293,7 +190321,7 @@ null
 "age_taux_plein_par_generation":false,
 "annuites_au_taux_de_leur_annee":true,
 "au":"2001-01-01",
-"avantages_non_contributifs":["majoration_enfants","reversion"],
+"avantages_non_contributifs":["majoration_enfants","enfants_cci_paris","reversion"],
 "bareme_decote":"regime_aligne",
 "bareme_trimestre":null,
 "capital_seuil_points":null,
@@ -190350,7 +190378,7 @@ null
 "age_taux_plein_par_generation":false,
 "annuites_au_taux_de_leur_annee":true,
 "au":"2002-01-01",
-"avantages_non_contributifs":["majoration_enfants","reversion"],
+"avantages_non_contributifs":["majoration_enfants","enfants_cci_paris","reversion"],
 "bareme_decote":"regime_aligne",
 "bareme_trimestre":null,
 "capital_seuil_points":null,
@@ -190407,7 +190435,7 @@ null
 "age_taux_plein_par_generation":false,
 "annuites_au_taux_de_leur_annee":true,
 "au":"2003-01-01",
-"avantages_non_contributifs":["majoration_enfants","reversion"],
+"avantages_non_contributifs":["majoration_enfants","enfants_cci_paris","reversion"],
 "bareme_decote":"regime_aligne",
 "bareme_trimestre":null,
 "capital_seuil_points":null,
@@ -190464,7 +190492,7 @@ null
 "age_taux_plein_par_generation":false,
 "annuites_au_taux_de_leur_annee":true,
 "au":"2006-01-01",
-"avantages_non_contributifs":["majoration_enfants","reversion"],
+"avantages_non_contributifs":["majoration_enfants","enfants_cci_paris","reversion"],
 "bareme_decote":"regime_aligne",
 "bareme_trimestre":null,
 "capital_seuil_points":null,
@@ -207839,6 +207867,27 @@ null
 "parametres":{"fiabilite":"haute","limites":[{"natures":["service_national"],"trimestres":4},{"natures":["incapacite_temporaire"],"trimestres":4},{"natures":["chomage"],"trimestres":4},{"natures":["maternite"],"trimestres":null},{"natures":["invalidite"],"trimestres":2},{"natures":["avpf"],"trimestres":4}]},
 "texte":"LEGIARTI000047634564"
 }
+]
+},
+"cci_paris_enfants":{
+"dates_qui_decident":["enfant.naissance","liquidation.date_effet"],
+"id":"cci_paris_enfants",
+"versions":[
+{
+"bornes":{"liquidation.date_effet":[null,"1998-01-01"]},
+"exception_de":null,
+"id":"avant_1998",
+"parametres":{"beneficiaire":"mere","condition":"tout_enfant","eleve_neuf_ans":{"age":9,"services":8,"trimestres":8},"fiabilite":"estimee","reduction_maximale_de_la_duree":0.2,"services_par_enfant":4,"trimestres_par_enfant":4},
+"texte":null
+},
+{
+"bornes":{"liquidation.date_effet":["1998-01-01","2006-01-01"]},
+"exception_de":null,
+"id":"reglement_de_1997",
+"parametres":{"beneficiaire":"mere","condition":"tout_enfant","eleve_neuf_ans":{"age":9,"services":8,"trimestres":8},"fiabilite":"estimee","reduction_maximale_de_la_duree":0.2,"services_par_enfant":4,"trimestres_par_enfant":4},
+"texte":"JORFTEXT000000752576"
+},
+{"bornes":{"liquidation.date_effet":["2006-01-01",null]},"exception_de":null,"id":"regime_ferme","parametres":{"beneficiaire":"mere","condition":"tout_enfant","fiabilite":"certifiee","services_par_enfant":0,"trimestres_par_enfant":0},"texte":"JORFARTI000001680091"}
 ]
 },
 "enfants_crpcen":{

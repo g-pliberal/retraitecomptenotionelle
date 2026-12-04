@@ -23,7 +23,7 @@ import {
   periodeDeLiquidation,
 } from "./commun.js";
 import { pointsGratuits } from "./acquerir.js";
-import { trimestresDeLaLigneEntre } from "./compter.js";
+import { titreDeLaCciParis, trimestresDeLaLigneEntre } from "./compter.js";
 import * as etranger from "./etranger.js";
 import { plancherDeLaSubstitution, substitution } from "./invalidite.js";
 import * as liquider from "./liquider.js";
@@ -2012,6 +2012,12 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
       const periode = periodeDeLiquidation(regime, carriere.dateLiquidation);
       if (periode === null
           || !periode.avantages_non_contributifs.includes("majoration_enfants")) {
+        continue;
+      }
+      // Le titre B de la CCI de Paris n'a « ni bonification ni majoration »
+      // (titre B, article 3).
+      if (titreDeLaCciParis(moteur, periode, carriere,
+        dateDEffet(carriere) ?? ouvrir.SANS_DATE_D_EFFET)?.titreA === false) {
         continue;
       }
       let taux = tauxMajorationEnfants(regime, carriere.nombre_enfants, periode);

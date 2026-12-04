@@ -427,3 +427,120 @@ def test_le_pere_de_trois_enfants_n_a_pas_la_voie_des_meres(s, plafonds):
     carriere = _carriere_de(s, 1956, _annees(STATUT, 1983, 2000, plafonds), 45.0,
                             sexe="H", nombre_enfants=3)
     assert _ouverture_de(s, carriere) >= 60.0
+
+
+# -- les enfants (titre A, article 6 ; titre B, article 3) -------------------------
+#
+# « Les agents féminins bénéficient d'une bonification d'âge et de service d'une
+# année par enfant. Cette bonification est portée à deux ans pour chaque enfant
+# élevé au moins neuf ans avant l'âge de seize ans […]. En aucun cas, les
+# bonifications ne peuvent avoir pour effet de réduire de plus d'un cinquième la
+# durée des services exigée pour prétendre à une pension de retraite. » ; « La
+# pension est majorée de 10 % pour tout agent ayant élevé trois enfants », × 0,86
+# en 2000, × 0,77 en 2002 (titre A, article 6). « Aucune bonification ni
+# majoration n'interviennent dans la détermination des pensions des agents
+# relevant du titre B » (titre B, article 3). Lecture retenue, que le texte ne
+# dit pas : l'annuité de bonification à 2 %, comme les annuités d'avant 1998.
+
+def _majoration_servie(s, carriere) -> float:
+    resultat = s.scenario_actuel.calculer(carriere)
+    return sum(dict(a.par_regime).get(REGIME, 0.0) for a in resultat.avantages_appliques
+               if a.code == "majoration_enfants")
+
+
+def test_le_titre_b_n_a_pas_la_majoration_pour_enfants(s, plafonds):
+    """Né en janvier 1940, dix-sept ans à la chambre (1983 à 1999), père de trois
+    enfants : titre B à soixante ans, abattu de 4 % ; aucune majoration."""
+    carriere = _carriere_de(s, 1940, _annees(STATUT, 1983, 1999, plafonds), 60.0,
+                            nombre_enfants=3)
+    assert _majoration_servie(s, carriere) == 0.0
+
+
+def test_le_titre_a_garde_la_majoration_de_8_6_pour_cent_en_2000(s, plafonds):
+    """Né en janvier 1940, à la chambre de 1965 à 1999, père de trois enfants :
+    10 % × 0,86 de la pension (cas C2 du dossier)."""
+    carriere = _carriere_de(s, 1940, _annees(STATUT, 1965, 1999, plafonds), 60.0,
+                            nombre_enfants=3)
+    assert _majoration_servie(s, carriere) == pytest.approx(
+        0.086 * _pension_de(s, carriere).montant, rel=1e-4)
+
+
+def test_la_mere_a_deux_annees_de_bonification_par_enfant_eleve_neuf_ans(s, plafonds):
+    """Née en janvier 1940, à la chambre de 1970 à 1999, trois enfants nés en
+    1965, 1967 et 1969, pension au 1er février 2000 : 28 annuités d'avant 1998
+    et six de bonification à 2 %, deux à 1,8 %."""
+    carriere = _carriere_de(s, 1940, _annees(STATUT, 1970, 1999, plafonds), 60.0,
+                            sexe="F", nombre_enfants=3,
+                            naissances_enfants=("1965", "1967", "1969"))
+    pension = _pension_de(s, carriere)
+    assert pension.montant == pytest.approx(
+        _salaire_de_reference(pension) * ((28 + 6) * 0.02 + 2 * 0.018), rel=1e-4)
+
+
+def test_l_enfant_qui_n_a_pas_neuf_ans_vaut_une_annee(s, plafonds):
+    """Née en janvier 1956, à la chambre de 1983 à 2000, trois enfants nés en
+    1985, 1990 et 1995, partie à quarante-cinq ans (effet au 1er février 2001) :
+    le dernier n'a pas neuf ans, 2 + 2 + 1 années de bonification ; 15 annuités
+    d'avant 1998 et 5 de bonification à 2 %, 3 à 1,8 %."""
+    carriere = _carriere_de(s, 1956, _annees(STATUT, 1983, 2000, plafonds), 45.0,
+                            sexe="F", nombre_enfants=3,
+                            naissances_enfants=("1985", "1990", "1995"))
+    pension = _pension_de(s, carriere)
+    assert pension.montant == pytest.approx(
+        _salaire_de_reference(pension) * ((15 + 5) * 0.02 + 3 * 0.018), rel=1e-4)
+
+
+def test_la_bonification_ouvre_le_titre_a(s, plafonds):
+    """Née en janvier 1942 (vingt ans pour le titre A), à la chambre de 1985 à
+    2001 (17 ans), deux enfants nés en 1970 et 1972 : quatre années de
+    bonification, le cinquième de vingt ans, font le titre A ; à soixante ans,
+    effet au 1er février 2002, sans abattement : 13 annuités d'avant 1998 et
+    4 de bonification à 2 %, 4 à 1,8 %. L'homme de la même carrière relève du
+    titre B, abattu de 8,5 %."""
+    carriere = _carriere_de(s, 1942, _annees(STATUT, 1985, 2001, plafonds), 60.0,
+                            sexe="F", nombre_enfants=2, naissances_enfants=("1970", "1972"))
+    pension = _pension_de(s, carriere)
+    assert pension.montant == pytest.approx(
+        _salaire_de_reference(pension) * ((13 + 4) * 0.02 + 4 * 0.018), rel=1e-4)
+
+
+def test_la_bonification_ne_reduit_la_duree_que_d_un_cinquieme(s, plafonds):
+    """Née en janvier 1942, à la chambre de 1987 à 2001 (15 ans), trois enfants
+    nés en 1966, 1968 et 1970 : six années de bonification, quatre au plus pour
+    le droit (le cinquième de vingt), 19 ans : titre B, sans bonification ni
+    majoration, abattu de 11,25 % pour les cinq années qui manquent ; 11
+    annuités à 2 %, 4 à 1,8 %."""
+    carriere = _carriere_de(s, 1942, _annees(STATUT, 1987, 2001, plafonds), 60.0,
+                            sexe="F", nombre_enfants=3,
+                            naissances_enfants=("1966", "1968", "1970"))
+    pension = _pension_de(s, carriere)
+    assert pension.montant == pytest.approx(
+        _salaire_de_reference(pension) * (11 * 0.02 + 4 * 0.018) * 0.8875, rel=1e-4)
+    assert _majoration_servie(s, carriere) == 0.0
+
+
+def test_la_mere_de_trois_enfants_au_titre_a_par_la_duree_des_meres(s, plafonds):
+    """Née en janvier 1953, à la chambre de 1983 à 1997 (15 ans, la durée des
+    mères de 1998 ; vingt pour sa génération), trois enfants nés en 1990, 1992
+    et 1994, partie à quarante-cinq ans, effet au 1er février 1998 : titre A
+    par les « conditions du titre A qui leur sont spécifiques » (article 3) ;
+    un an de bonification par enfant de moins de neuf ans, 15 + 3 annuités à
+    2 % ; majoration de 10 % × 0,95."""
+    carriere = _carriere_de(s, 1953, _annees(STATUT, 1983, 1997, plafonds), 45.0,
+                            sexe="F", nombre_enfants=3,
+                            naissances_enfants=("1990", "1992", "1994"))
+    pension = _pension_de(s, carriere)
+    assert pension.montant == pytest.approx(
+        _salaire_de_reference(pension) * (15 + 3) * 0.02, rel=1e-4)
+    assert _majoration_servie(s, carriere) == pytest.approx(0.095 * pension.montant, rel=1e-4)
+
+
+def test_l_enfant_ne_apres_l_effet_n_a_pas_de_bonification(s, plafonds):
+    """La mère du cas de 2000, un quatrième enfant né après le départ : six
+    années de bonification, pas sept."""
+    carriere = _carriere_de(s, 1940, _annees(STATUT, 1970, 1999, plafonds), 60.0,
+                            sexe="F", nombre_enfants=4,
+                            naissances_enfants=("1965", "1967", "1969", "2001"))
+    pension = _pension_de(s, carriere)
+    assert pension.montant == pytest.approx(
+        _salaire_de_reference(pension) * ((28 + 6) * 0.02 + 2 * 0.018), rel=1e-4)
