@@ -32,11 +32,10 @@ dates_qui_decident:
 # bonification pour enfants et le minimum ont chacun leur fiche depuis le 24 novembre
 # 2026.
 effet: >-
-  Les navigants de plus de trente annuités partis depuis 2016, dont le modèle borne la
-  pension à trente annuités quand le texte en compte jusqu'à « a »/360, quarante en 2026 :
-  né le 10 février 1968, entré à dix-huit ans, parti le 1er mars 2026 avec quarante
-  annuités, il reçoit du modèle 40 459,91 € par an, quand le texte donne 74 % du même
-  salaire, environ 54 000 € (+33 %) ; et tous ceux de plus de vingt-cinq annuités, dont
+  Les navigants de plus de vingt-cinq annuités, dont le modèle compte les annuités
+  au-delà de vingt-cinq au salaire moyen de la carrière, sans le coefficient TV du
+  salaire moyen indexé majoré : trente-cinq annuités à cinquante-cinq ans en 2021,
+  +6 % ; et tous ceux de plus de vingt-cinq annuités, dont
   le modèle prend la carrière entière plutôt que les vingt-cinq meilleures.
 sources:
   lu_le: 2026-11-24
@@ -630,20 +629,23 @@ approximations:
     annuités
 - version: [salaire_moyen_majore, salaire_brut_reconstitue, jours_cotises_2027]
   ecart: >-
-    La fiche de régime borne la pension à trente annuités (`duree_requise_trimestres:
-    120`, taux plein 55,5 % et 42 %) à toute date depuis 2012, quand le texte la borne à
-    « a »/360 annuités, de vingt-six en 2012 à quarante en 2026, puis à tous les jours
-    cotisés, les annuités au-delà de vingt-cinq comptant au coefficient TV.
+    Le moteur compte les annuités jusqu'à « a »/360, sans descendre sous trente : trente
+    de 2012 à 2016, puis une de plus par année d'effet, quarante en 2026, sans limite
+    depuis 2027 (le 4 décembre 2026 ; trente à toute date avant), au salaire moyen de la
+    carrière entière, sans le coefficient TV. R. 426-16-1 borne à « a »/360, vingt-six
+    en 2012 ; la notice 3125 de la caisse simplifie « a », compte toute la carrière et
+    pondère par TV les annuités au-delà de vingt-cinq : la lecture des deux, de 2012 à
+    2016 et au-delà de « a »/360, attend le propriétaire.
   effet: >-
-    Mesuré par le portage le 24 novembre 2026, requête du simulateur au statut
-    personnel_navigant, salaire 2, carrières où « a » vaut le temps validé : né le 10
-    février 1968, entré à dix-huit ans, parti le 1er mars 2026 à cinquante-huit ans avec
-    quarante annuités, le modèle sert 40 459,91 € (« SR 72 900,73 € × taux 55,500 % ×
-    120/120 ») ; TV vaut 1, et le texte 1,85 % × 40, 74 % du même salaire, environ 54 000
-    € (+33 %) ; né le 10 février 1966, entré à vingt ans, parti le 1er mars 2021 à
-    cinquante-cinq ans avec trente-cinq annuités, 34 409,82 € (« SR 61 999,67 € ×
-    55,500 % ») quand le texte, TV valant 0,80, donne 61,1 % du salaire, environ 37 900 €
-    (+10 %)
+    Mesuré par le portage le 4 décembre 2026, requête du simulateur au statut
+    personnel_navigant, salaire 2 : né le 1er février 1968, entré à seize ans, parti à
+    cinquante-huit ans en 2026 avec quarante-deux annuités, 53 743,86 € (« SR 72 626,84 €
+    × taux 55,500 % × 160/120 », 40 308 € avant) ; TV vaut 1, la notice compterait 42
+    annuités (−5 %), R. 426-16-1 quarante ; né le 10 février 1966, entré à vingt ans,
+    parti à cinquante-cinq ans en 2021 avec trente-cinq annuités, le modèle compte 35
+    annuités pleines quand TV, 0,80, en fait 33 selon la notice (+6 %) ; de 2012 à 2016,
+    trente annuités quand le texte en retient de vingt-six à vingt-neuf (2012, trente
+    annuités : +15 %) et la notice 25 + TV × (N − 25)
 - version: [tranches_en_plafonds_de_2005, salaire_moyen_majore]
   ecart: >-
     La fiche de régime coupe la première tranche à quatre plafonds à toute date
@@ -666,12 +668,14 @@ code:
     les deux tranches sont deux fiches de régime, parce que la liquidation ne retient
     qu'une période active par régime : la première tranche à 1,85 % par annuité jusqu'à
     quatre plafonds, la deuxième à 1,4 % de quatre à huit plafonds, vingt-cinq annuités
-    au plus jusqu'en 2011 (taux plein 46,25 % et 35 %), trente depuis 2012 (55,5 % et 42
-    %), sur la carrière entière ; les versions ne sont pas lues par le moteur : ni « a
-    », ni TV, ni k, ni les vingt-cinq meilleures annuités.
+    au plus jusqu'en 2011 (taux plein 46,25 % et 35 %), trente au taux plein depuis 2012
+    (55,5 % et 42 %), sur la carrière entière ; le moteur lit dans les versions la
+    limite des annuités (`annuites_maximum`, puis « a » par année d'effet, sans
+    descendre sous trente : limiteDesAnnuitesDesNavigants), non TV, k ni les vingt-cinq
+    meilleures annuités.
   javascript: >-
     moteur/js/regimes.js : CatalogueRegimes ; moteur/js/droit/liquider.js :
-    liquiderChaqueRegime
+    liquiderChaqueRegime, limiteDesAnnuitesDesNavigants
   parametres: >-
     contenu.parametres de chaque version : taux_premiere_tranche, taux_deuxieme_tranche,
     annuites_maximum, meilleures_annuites, limite_de_la_premiere_tranche_en_1962,
@@ -681,6 +685,7 @@ code:
     : taux_plein, duree_requise_trimestres, salaire_reference, assiette
   tests:
   - tests/test_crpn_par_version.py
+  - tests/js/crpn-limite-des-annuites.test.js, joué par tests/test_crpn_limite_des_annuites.py
   - >-
     tests/temoins/simulations.json, les carrières du statut personnel_navigant, que le
     portage rejoue

@@ -1,0 +1,19 @@
+date: "2026-12-04"
+session: "action 191 : la limite des annuités de la pension des navigants lue par le moteur dans la fiche crpn_pension_des_navigants"
+consulte: >-
+  La fiche crpn_pension_des_navigants, ses citations de R. 426-16-1 (rédactions
+  de 1984, 2012, 2013 et 2018), R. 426-5, d, R. 6527-40 et R. 6527-43, les
+  lignes plafond_a_jours de legislation/crpn_par_version.csv, la notice 3125 de
+  la caisse ; le sommaire de scripts/veille_droit.py, sans rien de neuf pour la
+  caisse.
+trouve: >-
+  Le moteur bornait la pension à trente annuités depuis 2012, quand le texte la
+  borne à « a »/360, quarante en 2026, et ne la borne plus depuis 2027 : parti
+  en 2026 avec quarante-deux annuités, 53 744 € au lieu de 40 308 €. Corrigé
+  sans descendre sous trente : la notice de la caisse simplifie « a » et
+  pondère par TV, contre la limite littérale de vingt-six annuités en 2012.
+  Détail : docs/feuille_de_route/191/2026-12-04-crpn-la-limite-des-annuites.md.
+reste: >-
+  La lecture de la caisse contre R. 426-16-1, de 2012 à 2016 et au-delà de
+  « a »/360, et le coefficient TV, au fac-similé du Journal officiel du
+  13 novembre 2011 ; puis les vingt annuités de l'ouverture.

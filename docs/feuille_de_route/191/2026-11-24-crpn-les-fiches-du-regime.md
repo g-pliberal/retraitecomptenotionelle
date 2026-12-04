@@ -1,15 +1,15 @@
 # Les navigants de l'aviation civile : la caisse en sept fiches, au format de la note 0009
 
 **Reprise, au 4 décembre 2026.** Les sept fiches de la
-caisse des navigants sont sur `main`. Le moteur en lit trois : le talon, la
-majoration temporaire, servie depuis 2005 à côté de la pension, et la décote
-de 2012 à 2021. Reste le modèle, une règle à la fois, dans cet ordre : la
-borne des trente annuités, les vingt annuités de l'ouverture, le taux
-d'appel, la bonification pour enfants, la limite de la première tranche, les
-vingt-cinq meilleures années ; puis la majoration de 1995, faute de la limite
-de la deuxième tranche. La majoration de 1984, et l'application de la
-rédaction de 2012 aux pensions liquidées avant, attendent le propriétaire.
-Commencer par la note `191/2026-12-04-crpn-la-decote-de-2012.md`.
+caisse des navigants sont sur `main`. Le moteur en lit quatre : le talon, la
+majoration temporaire, la décote de 2012 à 2021, et la limite des annuités
+(« a »/360, sans descendre sous trente). Reste le modèle, une règle à la
+fois : les vingt annuités de l'ouverture, le taux d'appel, la bonification
+pour enfants, la limite de la première tranche, les vingt-cinq meilleures
+années ; puis la majoration de 1995. Attendent le propriétaire : la majoration
+de 1984, la rédaction de 2012 aux pensions liquidées avant, et la notice de la
+caisse (« a » simplifié, TV) contre R. 426-16-1. Commencer par la note
+`191/2026-12-04-crpn-la-limite-des-annuites.md`.
 
 Le 24 novembre 2026, sur Opus 5.5, à la demande du propriétaire : une
 session par régime, chaque fiche remplie en entier au format de la note

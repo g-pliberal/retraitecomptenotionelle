@@ -936,11 +936,22 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
       allocationViagere = enAllocationViagere(moteur, code, durees, membres,
         periode.allocation_viagere ?? null);
     }
-    let trimestresRegime = Math.min(numerateur, proratisation + bonifications);
+    // LES NAVIGANTS ont leur limite d'annuités, qui n'est pas la durée du taux
+    // plein depuis 2012 : voir `limiteDesAnnuitesDesNavigants`.
+    const limiteNavigants = REGIMES_DU_TALON.includes(code)
+      ? limiteDesAnnuitesDesNavigants(moteur, carriere) : null;
+    // La caisse, dans sa notice 3125, ne borne pas les annuités par « a »,
+    // qu'elle simplifie, mais pondère celles au-delà de vingt-cinq par TV :
+    // jusqu'à ce que le propriétaire tranche, la limite ne descend pas sous
+    // la durée du taux plein, trente annuités, de 2012 à 2016.
+    let trimestresRegime = limiteNavigants !== null
+      ? Math.min(numerateur, Math.max(limiteNavigants, proratisation))
+      : Math.min(numerateur, proratisation + bonifications);
     // Rapport des trimestres liquidables à la durée requise, borné au taux
     // maximum — 80/75 avec des bonifications, un sans elles.
-    const rapportMaximum = bonifications
-      ? periode.taux_maximum_bonifie / periode.taux_plein : 1.0;
+    const rapportMaximum = limiteNavigants !== null
+      ? Math.max(1.0, limiteNavigants / proratisation)
+      : (bonifications ? periode.taux_maximum_bonifie / periode.taux_plein : 1.0);
     if (periode.duree_maximum_avant_age !== null
         && periode.duree_maximum_avant_age !== undefined
         && periode.duree_maximum_avant_age_trimestres !== null
@@ -4255,6 +4266,39 @@ function decoteDesNavigants(moteur, periode, carriere, ageLiquidation, annuitesP
   const effet = carriere.dateLiquidation;
   const regle = moteur.fichesDatees.regle(FICHE_DE_LA_DECOTE_DES_NAVIGANTS, dateDEffet(carriere));
   return anneesManquantesDesNavigants(regle, effet.annee, ageLiquidation, annuitesPropres / 4);
+}
+
+/**
+ * La limite des annuités de la pension des navigants, en trimestres (fiche
+ * `crpn_pension_des_navigants`). Avant 2012, « dans la limite de vingt-cinq »
+ * (R. 426-16-1, rédaction de 1984 : `annuites_maximum`). Depuis 2012, « dans
+ * la limite d'une durée [...] égale à la valeur "a" [...] divisée par 360 »
+ * (R. 426-16-1, rédaction du décret n° 2011-1500, puis R. 6527-43), « a »
+ * bornée à 9 360 jours pour les pensions prenant effet en 2012, 360 de plus
+ * chaque année, 14 400 en 2026 (R. 426-5, d ; `plafond_a_jours`), puis à
+ * tous les jours cotisés depuis 2027 (R. 6527-40) : aucune limite.
+ * `null` hors de la fiche.
+ */
+const FICHE_DE_LA_PENSION_DES_NAVIGANTS = "crpn_pension_des_navigants";
+
+export function limiteDesAnnuitesDesNavigants(moteur, carriere) {
+  const regle = moteur.fichesDatees.regle(FICHE_DE_LA_PENSION_DES_NAVIGANTS,
+    dateDEffet(carriere));
+  if (regle === null) {
+    return null;
+  }
+  if (regle.annuites_maximum != null) {
+    return 4 * Number(regle.annuites_maximum);
+  }
+  if (regle.jours_par_annuite == null) {
+    return null;
+  }
+  const lignes = (regle.par_annee_d_effet ?? {}).plafond_a_jours;
+  if (lignes === undefined || lignes.length === 0) {
+    return Infinity;
+  }
+  const jours = aLAnneeDEffet(lignes, carriere.dateLiquidation.annee);
+  return jours === null ? null : 4 * jours / Number(regle.jours_par_annuite);
 }
 
 export function trimestresDeDecote(moteur, periode, carriere, trimestres, requis, ageLiquidation,
