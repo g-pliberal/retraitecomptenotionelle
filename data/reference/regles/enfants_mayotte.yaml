@@ -221,7 +221,7 @@ code:
   parametres: >-
     contenu.parametres de chaque version : trimestres_par_enfant, services_par_enfant,
     beneficiaire, fiabilite, age_minimum, enfants_maximum, par_annee_d_education,
-    annees_par_trimestre_d_education, trimestres_d_education_par_beneficiaire
+    annees_par_trimestre_d_education
   tests: [tests/test_mayotte.py, tests/js/mayotte-enfants.test.js]
   moteur: >-
     MajorationsPourEnfants lit les versions de cette fiche. Le paquet du site porte ses
