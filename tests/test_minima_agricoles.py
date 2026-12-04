@@ -68,7 +68,9 @@ REVENU_D_UN_AIDE_FAMILIAL = 100.0 / 6.55957
 def _aide_familial(carriere: Carriere, avant: int) -> Carriere:
     """La même carrière, aide familial avant de reprendre l'exploitation en
     ``avant`` : ses années agricoles d'avant comptent dans la durée agricole,
-    et presque pas dans les points au compte, qui sont ceux du chef. Depuis
+    et pas dans les points au compte, qui sont ceux du chef (avant 1994,
+    l'aide familial n'a que la retraite forfaitaire : code rural ancien,
+    art. 1122-1). Depuis
     le 4 décembre 2026, chaque annuité de chef d'avant 1981 vaut au moins
     quinze points, seize pour une pension de 1994 à 2025 (R. 732-69,
     R. 732-73), et 1968, 1969 et 1970 en valent une de plus (décret
@@ -639,7 +641,7 @@ def test_la_revision_se_minore_au_plus_fort_des_deux_coefficients(simulateur):
                    for rang, c in enumerate(coefficients) if manque > rang)
 
     de_1997, de_1999 = [0.15, 0.15, 0.20, 0.20, 0.20, 0.10], [0.15, 0.15, 0.10, 0.10, 0.10, 0.40]
-    for debut, niveau, chef_en in ((26.0, 0.3, 1974), (27.0, 0.3, 1964)):
+    for debut, niveau, chef_en in ((26.0, 0.3, 1973), (27.0, 0.3, 1964)):
         carriere = _chef(simulateur, 1932, 62, niveau=niveau, debut=debut,
                          aide_familial_avant=chef_en, petite_jusqu=1994)
         resultat, _, _ = _resultat(simulateur, carriere)
@@ -1290,9 +1292,12 @@ def test_une_reversion_ouverte_apres_le_depart_revise_la_majoration(simulateur):
     révision de la majoration de pension » (D. 732-114). Dès le mois où sa
     réversion commence, qui suit le décès, le 2° de D. 732-110, II, porte
     toutes ses périodes au montant du chef, et la réversion se retranche de la
-    PMR (D. 732-112) : 468,91 € en décembre 2018, au lieu des 988,13 € de la
-    liquidation menés par le coefficient. Rien ne change avant, ni sans
-    réversion ; depuis 2022, la PMR unique la retranche de même."""
+    PMR (D. 732-112) : 1 548,28 € en décembre 2018, au lieu des 2 067,50 € de
+    la liquidation menés par le coefficient — 468,91 € et 988,13 € jusqu'au
+    4 décembre 2026, quand ses années d'avant 1994 avaient encore des points
+    (code rural ancien, art. 1122-1 : la retraite forfaitaire seule). Rien ne
+    change avant, ni sans réversion ; depuis 2022, la PMR unique la retranche
+    de même."""
     sans, veuve = _veuve(simulateur, None), _veuve(simulateur, {"debut": "2018-06",
                                                                  "mensuel": 150.0})
     resultats = [_resultat(simulateur, carriere) for carriere in (sans, veuve)]
@@ -1307,7 +1312,7 @@ def test_une_reversion_ouverte_apres_le_depart_revise_la_majoration(simulateur):
         menee = resultat.exploitant_agricole.pmr * _base(vivante).coefficient
         assert vivante.exploitant.pmr == pytest.approx(revisee - menee, abs=1e-6)
         if annee == 2018:
-            assert (round(revisee, 2), round(menee, 2)) == (468.91, 988.13)
+            assert (round(revisee, 2), round(menee, 2)) == (1548.28, 2067.5)
     vivantes = {carriere is veuve: faire_vivre(simulateur, carriere, r, 2026)
                 for carriere, (r, _, _) in zip((sans, veuve), resultats)}
     assert vivantes[True].exploitant.pmr < vivantes[False].exploitant.pmr

@@ -119,11 +119,12 @@ def test_une_pension_de_1984_sert_ses_points_de_1981_a_1983(simulateur):
 def test_le_bareme_ne_vaut_que_pour_le_chef_d_exploitation(simulateur):
     """Le barème compte les points des cotisations « du 1°, b, de l'article
     1123 », celles du chef. Le conjoint et l'aide familial, que le modèle ne
-    distingue pas avant 2004, n'y entrent pas : leurs années restent où elles
-    étaient, au rendement de leurs cotisations."""
+    distingue pas avant 2004, n'y entrent pas : avant 1994, ils n'ont que la
+    retraite forfaitaire (code rural ancien, art. 1122 et 1122-1), ni points
+    ni cotisation portée au rendement."""
     droits = _droits(simulateur, _chef(1928, affiliation="collaborateur_agricole"))
     assert not [annee for regime, annee, _, _ in droits.points
                 if regime == "msa_non_salaries"]
     cotisees = {annee for regime, annee, _ in droits.cotisations
                 if regime == "msa_non_salaries"}
-    assert cotisees == set(ANNEES)
+    assert cotisees == set()

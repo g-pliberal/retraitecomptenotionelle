@@ -29469,6 +29469,14 @@ null
 }
 ]
 },
+"retraite_proportionnelle_msa":{
+"dates_qui_decident":["revenu.annee"],
+"id":"retraite_proportionnelle_msa",
+"versions":[
+{"bornes":{"revenu.annee":[null,"1994-01-01"]},"exception_de":null,"id":"famille_sans_proportionnelle","parametres":{"affiliations_sans_proportionnelle":["collaborateur_agricole"]},"texte":"LEGIARTI000006581025"},
+{"bornes":{"revenu.annee":["1994-01-01",null]},"exception_de":null,"id":"aide_familial_proportionnelle","parametres":{"affiliations_sans_proportionnelle":[]},"texte":"LEGIARTI000006581032"}
+]
+},
 "retrep_avantages_temporaires":{
 "dates_qui_decident":["liquidation.date_effet"],
 "id":"retrep_avantages_temporaires",

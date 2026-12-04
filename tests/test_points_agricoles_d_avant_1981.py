@@ -117,7 +117,7 @@ def test_une_pension_de_2010_compte_1968_a_1970_dans_la_majoration(simulateur):
     assert _moyenne(detail) == 22.43
 
 
-def test_le_conjoint_collaborateur_reste_au_rendement(simulateur):
+def test_le_conjoint_collaborateur_n_a_pas_les_annuites_du_chef(simulateur):
     """Le barème compte les cotisations du chef (« du 1°, b, de
     l'article 1123 ») : le collaborateur des mêmes années n'a ni plancher ni
     annuité supplémentaire."""

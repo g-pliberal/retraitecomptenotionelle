@@ -5377,8 +5377,9 @@ R. 111-2 ; la condition de L. 816-1 ; le tableau de 2008 des régimes
 
 **Reprise, au 4 décembre 2026.** Les années 1981 à 1989 du chef ont les points du barème au
 revenu cadastral (note `points-agricoles-de-1981-a-1989`) ; celles d'avant 1981, quinze points au
-moins et 1968 à 1970 doublées (note `annuites-agricoles-d-avant-1981`). Restent : leurs barèmes,
-après la décision sur la convention et 1952 ; le conjoint avant 1994 ; le plan de 1994 ; le champ
+moins et 1968 à 1970 doublées (note `annuites-agricoles-d-avant-1981`) ; le conjoint et l'aide
+familial d'avant 1994, la forfaitaire seule (note `conjoint-agricole-d-avant-1994`). Restent : les
+barèmes d'avant 1981, après la décision sur la convention et 1952 ; le plan de 1994 ; le champ
 des points du relevé. Au propriétaire : le taux du compte d'avant 2003, et le
 17,37 % de 2003 à 2025 ; 1952 dans la moyenne P ; des classes, l'acte vétérinaire, dix décrets et la
 loi n° 52-799 au fac-similé, la grille de 2008 ; l'ASF de 1983 à 2003 ; l'ajournement

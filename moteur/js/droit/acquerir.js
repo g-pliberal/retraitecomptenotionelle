@@ -530,6 +530,28 @@ export function annuitesDuChefDAvant1981(moteur, carriere) {
   return annuites;
 }
 
+/** La fiche de la retraite proportionnelle des non-salariés agricoles. */
+export const FICHE_DE_LA_RETRAITE_PROPORTIONNELLE_MSA = "retraite_proportionnelle_msa";
+
+/**
+ * Vrai quand l'année de la ligne n'ouvre AUCUNE RETRAITE PROPORTIONNELLE à
+ * son statut, au régime de base des non-salariés agricoles : avant le
+ * 1er janvier 1994, le conjoint et les membres de la famille du chef n'ont
+ * que la retraite forfaitaire (code rural ancien, art. 1122 et 1122-1) — ni
+ * points ni cotisation portée au rendement ; leurs trimestres, que compte
+ * `compter`, restent. Les statuts sont ceux de la version de la fiche que
+ * choisit l'année (`affiliations_sans_proportionnelle`).
+ */
+export function sansRetraiteProportionnelle(fichesDatees, code, ligne) {
+  if (code !== "msa_non_salaries") {
+    return false;
+  }
+  const version = fichesDatees.versionAuxDates(FICHE_DE_LA_RETRAITE_PROPORTIONNELLE_MSA,
+    { "revenu.annee": `${ligne.annee}-01-01` });
+  return version !== null
+    && (version.parametres.affiliations_sans_proportionnelle ?? []).includes(ligne.affiliation);
+}
+
 /**
  * L'assiette FORFAITAIRE du collaborateur d'exploitation et de l'aide
  * familial, en SMIC horaires, ou `null` : 400 SMIC au régime de base depuis
@@ -843,6 +865,8 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
   // Dernière année cotisée dans chaque régime : elle désigne, dans une
   // chaîne de succession, la caisse qui liquide.
   const derniereAnneeParRegime = new Map();
+  // Les régimes dont une année n'ouvre que la retraite forfaitaire.
+  const forfaitairesSeuls = new Set();
   // Le chômage aux régimes complémentaires : voir acquerir.py.
   const chomage = chomageComplementaires(moteur.macro.paquet);
   // La date que les lignes ne disent pas : convention ou rupture.
@@ -930,6 +954,12 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
       derniereAnneeParRegime.set(
         code, Math.max(derniereAnneeParRegime.get(code) ?? 0, ligne.annee),
       );
+      // Le conjoint et l'aide familial d'avant 1994 : la retraite
+      // forfaitaire seule. Voir `sansRetraiteProportionnelle`.
+      if (sansRetraiteProportionnelle(moteur.fichesDatees, code, ligne)) {
+        forfaitairesSeuls.add(code);
+        continue;
+      }
       for (const [tranche, periode] of regime.deLAnnee(ligne.annee).entries()) {
         // LA DISPENSE DE DÉBUT D'EXERCICE : ni cotisation ni points, ou la
         // seule part proportionnelle, plus bas. Voir `dispenseDeDebut`.
@@ -1341,6 +1371,13 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
   const cumulCotisations = new Map();
   for (const [code, , montant] of cotisations) {
     cumulCotisations.set(code, (cumulCotisations.get(code) ?? 0.0) + montant);
+  }
+  // Le régime où une année n'ouvre que la retraite forfaitaire se liquide
+  // quand même, sur sa seule durée : `sansRetraiteProportionnelle`.
+  for (const code of forfaitairesSeuls) {
+    if (!cumulCotisations.has(code)) {
+      cumulCotisations.set(code, 0.0);
+    }
   }
 
   const plafonds = [];

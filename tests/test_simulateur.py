@@ -6226,9 +6226,9 @@ def test_la_pension_agricole_de_2026_majore_les_points_de_chef_de_1952_a_1972(si
     que le test refait à la main : T = 3,19 P - 57,23 % pour P de 19,51 à
     27,34, puis 2p × (1 + T) arrondi à l'entier supérieur, que valent ses
     trois meilleures années, 1968 à 1970. Le conjoint collaborateur des
-    mêmes années, dont les points ne sont pas ceux d'un chef (décret
-    n° 86-1084, article 2), garde p, arrondi à l'entier le plus proche
-    (R. 732-66). Dans les deux moteurs."""
+    mêmes années n'a, avant 1994, que la retraite forfaitaire (code rural
+    ancien, art. 1122 et 1122-1) : aucun point, ni majoré ni retenu. Dans
+    les deux moteurs."""
     import json
     import re
     import shutil
@@ -6268,8 +6268,7 @@ def test_la_pension_agricole_de_2026_majore_les_points_de_chef_de_1952_a_1972(si
     assert abs(majores - round(majores)) > 0.02
     assert moyenne_arrondie(chef) == (math.ceil(majores), 3)
     assert "majorés" not in collaborateur
-    assert abs(par_an - round(par_an) - 0.5) > 0.02
-    assert moyenne_arrondie(collaborateur) == (math.floor(par_an + 0.5), 3)
+    assert "points" not in collaborateur, collaborateur
     if shutil.which("node") is None:
         pytest.skip("node absent : le portage JavaScript n'est pas vérifiable ici")
     script = """
@@ -6383,9 +6382,11 @@ def test_la_pension_agricole_de_1986_a_2025_majore_les_points_de_chef_de_1952_a_
     valeur, le taux T de D. 732-77, et la majoration T × 2 × R × 0,51 %.
     Le chef commence en 1971, après les annuités supplémentaires de 1968 à
     1970 (décret n° 68-571), que tient tests/test_points_agricoles_d_avant_1981.py.
-    Le conjoint collaborateur des mêmes années, qui n'est pas chef, n'a rien :
-    la majoration est l'écart des deux pensions, au coefficient d'âge près.
-    Parti le 1er juin 1986, avant le 1er juillet, le chef n'a rien non plus
+    Le conjoint collaborateur des mêmes années n'a, avant 1994, que la
+    retraite forfaitaire (code rural ancien, art. 1122 et 1122-1) : l'écart
+    des deux pensions est le rendement des cotisations du chef et sa
+    majoration, au coefficient d'âge près.
+    Parti le 1er juin 1986, avant le 1er juillet, le chef n'a pas de majoration
     (article 2, « prenant effet postérieurement au 30 juin 1986 ») ; parti
     le 1er juillet 1986, à 9 000 € : P = 45,9 / 2,254 = 20,36 points, 7,72 %.
     Parti en février 1999 à 12 000 €, chef jusqu'en 1975 : P = 61,2 / 2,982 =
@@ -6436,10 +6437,14 @@ def test_la_pension_agricole_de_1986_a_2025_majore_les_points_de_chef_de_1952_a_
         cotisees = (fin - 1970) * revenu * 0.085
         assert f"cotisations revalorisées {cotisees:,.0f} €" in chef.detail
         assert "majoration des points" not in collaborateur.detail
+        assert "rendement" not in collaborateur.detail, collaborateur.detail
+        age = re.search(r"coefficient de majoration ([\d.]+)", chef.detail)
+        coefficient_age = float(age.group(1)) if age else 1.0
         trouve = motif.search(chef.detail)
         if texte is None:
             assert trouve is None, chef.detail
-            assert chef.montant == collaborateur.montant
+            assert chef.montant - collaborateur.montant == pytest.approx(
+                cotisees * 0.06 * coefficient_age, rel=1e-4)
             continue
         assert trouve is not None, chef.detail
         depart = naissance + 65
@@ -6458,10 +6463,8 @@ def test_la_pension_agricole_de_1986_a_2025_majore_les_points_de_chef_de_1952_a_
         assert float(trouve.group(3)) == pytest.approx(moyenne, abs=0.005)
         assert float(trouve.group(2)) == pytest.approx(taux * 100, abs=0.005)
         assert float(trouve.group(1).replace(",", "")) == pytest.approx(majoration, abs=0.005)
-        age = re.search(r"coefficient de majoration ([\d.]+)", chef.detail)
-        coefficient_age = float(age.group(1)) if age else 1.0
         assert chef.montant - collaborateur.montant == pytest.approx(
-            majoration * coefficient_age, rel=1e-4)
+            (cotisees * 0.06 + majoration) * coefficient_age, rel=1e-4)
     if shutil.which("node") is None:
         pytest.skip("node absent : le portage JavaScript n'est pas vérifiable ici")
     script = """
