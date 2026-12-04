@@ -187,6 +187,11 @@ def test_les_regimes_qu_un_texte_coupe_au_jour():
                        # 1947 : sa table au 1er juillet 1955, la fin de
                        # l'ajournement au 1er juillet 1956
                        "agirc",
+                       # délibération n° 300 du 17 juin 1961, service des
+                       # prestations au 1er septembre 1961 (article 48) ;
+                       # délibération n° 74 du 22 mai 1985, en vigueur le
+                       # 1er juin 1985 : l'abattement de 1,25 à 1,5 %
+                       "cafat_nouvelle_caledonie",
                        # statuts de 2011, en vigueur le 1er juillet 2011
                        "cavamac_complementaire",
                        # article 15 des statuts récrit, en vigueur le 10 janvier 2024

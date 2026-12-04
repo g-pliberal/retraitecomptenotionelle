@@ -222,3 +222,71 @@ def test_avant_toute_ouverture_le_depart_n_est_pas_ouvert(simulateur):
     assert resultat.motif_ouverture == "non_ouverte"
     pension = next(p for p in resultat.pensions_par_regime if p.regime == CAFAT)
     assert "coefficient d'anticipation 0.8500" in pension.detail, pension.detail
+
+
+# -- Avant 2009 : dès 55 ans (délibération n° 300 du 17 juin 1961, article 3) --
+#
+# « Toutefois, les bénéficiaires peuvent demander à partir de 55 ans
+# l'anticipation de la liquidation de leur pension de retraite. Dans ce cas, le
+# taux de la pension de retraite est affecté d'un abattement de 5 p.cent par
+# année » (JONC n° 4986 du 3 août 1961) ; « Ce taux d'abattement est décomposé
+# en 4 taux trimestriels de 1,25 %. Le nombre de trimestres d'anticipation sera
+# déterminé en considérant les fractions de trimestre, comme un trimestre
+# entier » (n° 51 du 20 février 1963, article 3 nouveau, JONC n° 5078) ; sans
+# abattement dès 55 ans avec « au moins 25 ans (y compris la validation
+# gratuite) » d'activité donnant lieu à points (n° 262 du 7 janvier 1976,
+# JONC n° 5803) ; « le nombre de points attribués à l'assuré est affecté d'un
+# abattement de 6 % par année […] décomposé en 4 taux trimestriels de 1,50 % »,
+# sans abattement avec 30 ans (n° 74 du 22 mai 1985, article 3, JONC n° 6350) ;
+# « à compter du 1er juillet 1998, lire “31 ans” » (n° 264/CP du 17 mars 1998,
+# article 2), suspendu (n° 128 du 28 juillet 1998 et son erratum, JONC n° 7318
+# et 7324). Les valeurs sont posées à la main sur ces textes : aucun exemple
+# publié n'a été trouvé (préparation du 24 novembre 2026).
+
+@pytest.mark.parametrize("cas, naissance, mois, entree, depart, coefficient", [
+    # 1962 : né le 1er janvier 1905, parti à 57 ans : trois années, 15 %, que
+    # l'on compte par année (5 %) ou par trimestre (1,25 %).
+    ("1962, trois années", 1905, 1, 53, 57, 0.85),
+    # 1er octobre 1966 : né le 1er septembre 1910, parti à 56 ans et 1 mois :
+    # 3 ans et 11 mois, seize trimestres, 20 % ; aucune durée ne l'annule.
+    ("1966, seize trimestres", 1910, 9, 48, 56 + 1 / 12, 0.80),
+    # 1er avril 1980 : né le 1er mars 1925, parti à 55 ans et 1 mois avec
+    # vingt-six ans d'activité : sans abattement (25 ans, 1976).
+    ("1980, vingt-six ans", 1925, 3, 29, 55 + 1 / 12, 1.0),
+    # Le même avec vingt ans : 4 ans et 11 mois, vingt trimestres, 25 %.
+    ("1980, vingt ans", 1925, 3, 35, 55 + 1 / 12, 0.75),
+    # 1er août 1992 : né le 1er juin 1935, parti à 57 ans et 2 mois avec
+    # vingt-huit ans : 2 ans et 10 mois, douze trimestres, 18 % des points.
+    ("1992, vingt-huit ans", 1935, 6, 29 + 2 / 12, 57 + 2 / 12, 0.82),
+    # Le même avec trente ans et six mois : sans abattement (30 ans, 1985).
+    ("1992, trente ans", 1935, 6, 26 + 8 / 12, 57 + 2 / 12, 1.0),
+    # 1er août 1998 : né le 1er juin 1943, parti à 55 ans et 2 mois avec 30
+    # ans et 6 mois : il en faut 31 depuis le 1er juillet 1998 ; vingt
+    # trimestres (4 ans et 10 mois), 30 %.
+    ("août 1998, trente ans et demi", 1943, 6, 24 + 8 / 12, 55 + 2 / 12, 0.70),
+    # Le même parti deux mois plus tard, le 1er octobre 1998 : la montée est
+    # suspendue (n° 128, publiée le 25 août, l'erratum le 22 septembre), 30
+    # ans suffisent.
+    ("octobre 1998, trente ans et demi", 1943, 6, 24 + 10 / 12, 55 + 4 / 12, 1.0),
+    # 1er avril 2007 : né le 1er mars 1952, parti à 55 ans et 1 mois avec 31
+    # ans : sans abattement.
+    ("2007, trente et un ans", 1952, 3, 24 + 1 / 12, 55 + 1 / 12, 1.0),
+    # Le même avec 25 ans : vingt trimestres, 30 %.
+    ("2007, vingt-cinq ans", 1952, 3, 30 + 1 / 12, 55 + 1 / 12, 0.70),
+])
+def test_avant_2009_la_pension_s_ouvre_des_55_ans(
+        simulateur, cas, naissance, mois, entree, depart, coefficient):
+    _servie_au_depart_avec(_cafat(simulateur, naissance, mois, entree, depart), coefficient)
+
+
+def test_avant_2009_avant_55_ans_le_depart_n_est_pas_ouvert(simulateur):
+    """Né le 1er janvier 1935, vingt-sept ans, parti à 54 ans et 9 mois en
+    octobre 1989 : avant 55 ans, aucun régime ne s'ouvre, et le départ est
+    refusé ; l'abattement affiché est celui des vingt trimestres, 30 %."""
+    carriere = simulateur.carriere_parcours(
+        annee_naissance=1935, mois_naissance=1, jour_naissance=1, sexe="H",
+        metiers=[Metier(STATUT, 27.75, 1.0)], age_liquidation=54.75, part_primes=0.0)
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    assert resultat.motif_ouverture == "non_ouverte"
+    pension = next(p for p in resultat.pensions_par_regime if p.regime == CAFAT)
+    assert "coefficient d'anticipation 0.7000" in pension.detail, pension.detail

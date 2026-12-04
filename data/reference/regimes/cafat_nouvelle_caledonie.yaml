@@ -42,8 +42,11 @@ inventaire:
     porté ; l'anticipation est portée depuis 2009 (délibération n° 458,
     articles 2 à 4 : vingt puis dix trimestres, 1,5 % d'abattement par
     trimestre compté sur l'âge, sans abattement avec la durée de la date
-    d'effet), sur la durée de toute la carrière ; celle d'avant 2009, dès 55
-    ans, ne l'est pas ; taux de 2026
+    d'effet), et avant 2009 dès 55 ans (délibération n° 300 du 17 juin
+    1961, article 3, et ses rédactions : 1,25 % puis 1,5 % par trimestre,
+    sans abattement avec 25 puis 30 ans), sur la durée de toute la carrière ;
+    la majoration du report au-delà de 60 ans, jusqu'en mai 1985, ne l'est
+    pas ; taux de 2026
     projeté sur toute la période ; plafond de 548 600 FCFP remplacé
     par le plafond national. Le statut `salarie_nouvelle_caledonie` route
     aussi l'Agirc-Arrco du non-cadre, obligatoire depuis le 1er janvier
@@ -58,7 +61,7 @@ structure:
   type_calcul: points
 liquidation:
   - du: 1958-01-01
-    au: 2009-01-01
+    au: 1961-09-01
     age_ouverture: 60
     age_taux_plein: 60
     duree_requise_trimestres: 140
@@ -85,11 +88,89 @@ liquidation:
       Nouvelle-Calédonie, 2022, p. 62), de 10,35 % en 2015 à 9,00 % en
       2026, et 12,45 % en 2001 (conseil économique et social, avis
       n° 12/2008) ; le moteur sert celui de l'année de la liquidation
-      aux cotisations revalorisées sur les prix. AVANT 2023 : 60 ans et 35
-      années d'activité, « 1,5 % de réduction par trimestre d'anticipation
-      manquant », dans la limite de dix trimestres. AVANT 2009 : la
-      pension ne s'ouvre qu'à l'âge de liquidation ; l'anticipation dès 55
-      ans des délibérations n° 300 de 1961 à n° 128 de 1998 n'est pas portée.
+      aux cotisations revalorisées sur les prix.
+      AVANT LE 1ER SEPTEMBRE 1961 : la délibération n° 300 du 17 juin
+      1961 ne sert aucune pension avant cette date (articles 1er et 48)
+      ; la naissance du régime en 1958 et les services d'avant 1961
+      (articles 9 et 10) attendent le chantier de la complémentaire des
+      salariés de 1961 à 1972, qui touche les mêmes fichiers.
+  - du: 1961-09-01
+    au: 1985-06-01
+    age_ouverture: 60
+    age_taux_plein: 60
+    duree_requise_trimestres: 140
+    taux_plein: 1.0
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: 0.0125
+    regles_de_l_anticipation: cafat_pension_de_base
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [reversion]
+    notes: >-
+      SOURCE : fiche « La sécurité sociale des salariés en Nouvelle-
+      Calédonie » et fiche de cotisations 2026 du CLEISS, page « Le
+      montant de ma retraite » de la CAFAT (cafat.nc), lues par
+      scripts/fetch/sites_institutionnels.py ; délibérations du congrès,
+      hors JORF. COTISATION 2026 : « retraite : 9,80 % [employeur], 4,20 %
+      [salarié], 14,00 % » jusqu'à 548 600 FCFP par mois (4 597 €, 1,17
+      plafond national — la fiche prend le plafond national). POINTS : «
+      les cotisations que vous avez versées ont été divisées chaque année
+      par une valeur de référence dont le montant est fixé par le conseil
+      d'administration », « la valeur du point retraite est de 256,09
+      F.cfp du 01/04/2026 au 31/03/2027 » ; le rendement de
+      `rendements_points.csv` est celui que le conseil d'administration
+      fixe chaque année, « le rapport entre la valeur de service et la
+      valeur de référence » (Chambre territoriale des comptes de
+      Nouvelle-Calédonie, 2022, p. 62), de 10,35 % en 2015 à 9,00 % en
+      2026, et 12,45 % en 2001 (conseil économique et social, avis
+      n° 12/2008) ; le moteur sert celui de l'année de la liquidation
+      aux cotisations revalorisées sur les prix.
+      DE SEPTEMBRE 1961 À MAI 1985 : la fiche `cafat_pension_de_base`
+      (version de la date d'effet) ouvre la pension dès 55 ans, « le
+      taux de la pension de retraite [...] affecté d'un abattement de 5
+      % par année [...] décomposé en 4 taux trimestriels de 1,25 % », la
+      fraction de trimestre comptant pour un trimestre (délibération n°
+      300, article 3, rédaction de la délibération n° 51 du 20 février
+      1963) ; sans abattement avec 25 ans d'activité donnant lieu à
+      points depuis 1976 (délibération n° 262 du 7 janvier 1976) ; la
+      majoration de la pension liquidée après 60 ans (article 5), 1 % du
+      salaire moyen utile par trimestre, n'est pas portée.
+  - du: 1985-06-01
+    au: 2009-01-01
+    age_ouverture: 60
+    age_taux_plein: 60
+    duree_requise_trimestres: 140
+    taux_plein: 1.0
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: 0.015
+    regles_de_l_anticipation: cafat_pension_de_base
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [reversion]
+    notes: >-
+      SOURCE : fiche « La sécurité sociale des salariés en Nouvelle-
+      Calédonie » et fiche de cotisations 2026 du CLEISS, page « Le
+      montant de ma retraite » de la CAFAT (cafat.nc), lues par
+      scripts/fetch/sites_institutionnels.py ; délibérations du congrès,
+      hors JORF. COTISATION 2026 : « retraite : 9,80 % [employeur], 4,20 %
+      [salarié], 14,00 % » jusqu'à 548 600 FCFP par mois (4 597 €, 1,17
+      plafond national — la fiche prend le plafond national). POINTS : «
+      les cotisations que vous avez versées ont été divisées chaque année
+      par une valeur de référence dont le montant est fixé par le conseil
+      d'administration », « la valeur du point retraite est de 256,09
+      F.cfp du 01/04/2026 au 31/03/2027 » ; le rendement de
+      `rendements_points.csv` est celui que le conseil d'administration
+      fixe chaque année, « le rapport entre la valeur de service et la
+      valeur de référence » (Chambre territoriale des comptes de
+      Nouvelle-Calédonie, 2022, p. 62), de 10,35 % en 2015 à 9,00 % en
+      2026, et 12,45 % en 2001 (conseil économique et social, avis
+      n° 12/2008) ; le moteur sert celui de l'année de la liquidation
+      aux cotisations revalorisées sur les prix.
+      DE JUIN 1985 À 2008 : la fiche `cafat_pension_de_base` ouvre la
+      pension dès 55 ans, « le nombre de points attribués à l'assuré
+      [...] affecté d'un abattement de 6 % par année [...] décomposé en
+      4 taux trimestriels de 1,50 % », sans abattement avec 30 ans
+      d'activité donnant lieu à points (délibération n° 74 du 22 mai
+      1985, article 3), 31 ans en juillet et août 1998 (n° 264/CP du 17
+      mars 1998, article 2, suspendu par la n° 128 du 28 juillet 1998).
   - du: 2009-01-01
     au: 2023-01-01
     age_ouverture: 60

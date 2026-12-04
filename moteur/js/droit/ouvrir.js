@@ -1006,7 +1006,10 @@ function ligneDatee(table, jour) {
 /**
  * L'anticipation que la fiche datée de la période porte
  * (`regles_de_l_anticipation`), à la date d'effet de la pension ; `null` sans
- * elle. La CAFAT depuis 2009 (délibération n° 458, articles 1er à 4) : l'âge
+ * elle. La CAFAT avant 2009 : 60 ans, dès 55 ans avec un abattement par
+ * trimestre, sans lui avec 25 ans (1976), puis 30 ans (1985) d'activité
+ * donnant lieu à points (délibération n° 300 du 17 juin 1961, article 3,
+ * et ses rédactions). Depuis 2009 (délibération n° 458, articles 1er à 4) : l'âge
  * de liquidation de la date d'effet (`ageDeLiquidation`) ; la pension s'ouvre
  * plus tôt du nombre maximum de trimestres d'anticipation (`ageOuverture`) —
  * vingt pour qui avait 35 ans au 1er janvier 2009, jusqu'au 30 juin 2013, de
@@ -1053,7 +1056,10 @@ export function anticipationDeLaFiche(moteur, periode, carriere) {
     ageOuverture = Math.min(ageOuverture, ageAuGarde);
   }
   const transitoire = regle.duree_sans_abattement_selon_la_duree_au ?? null;
-  let requisMois = regle.duree_sans_abattement_mois ?? null;
+  // Une durée datée dans la version, ou une seule : la délibération n° 264/CP
+  // du 17 mars 1998 porte les 30 ans à 31 le 1er juillet 1998.
+  const duree = regle.duree_sans_abattement_mois ?? null;
+  let requisMois = Array.isArray(duree) ? ligneDatee(duree, jour)?.mois ?? null : duree;
   if (transitoire !== null) {
     const auJour = moisAvant(transitoire.date);
     for (const ligne of transitoire.table) {

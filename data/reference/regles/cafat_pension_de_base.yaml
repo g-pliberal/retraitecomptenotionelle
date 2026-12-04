@@ -4,9 +4,10 @@ intitule: >-
   Le salarié de Nouvelle-Calédonie reçoit de la CAFAT une pension en points : chaque
   année, sa cotisation vieillesse divisée par une valeur de référence que le conseil
   d'administration fixe, servie au produit des points par la valeur du point ; à
-  l'âge de liquidation, 60 ans jusqu'en 2022 et 62 ans depuis 2026, ou jusqu'à dix
-  trimestres plus tôt avec un abattement de 1,5 % des points par trimestre, sans
-  abattement pour qui justifie d'une durée d'assurance de 35 à 37 années ; sur un
+  l'âge de liquidation, 60 ans jusqu'en 2022 et 62 ans depuis 2026, ou plus tôt, dès
+  55 ans jusqu'en 2008 puis jusqu'à dix trimestres avant, avec un abattement de 1,25 %
+  (jusqu'en 1985) puis 1,5 % par trimestre, sans abattement pour qui justifie de 25
+  ans (1976), 30 ans (1985), puis 35 à 37 années d'assurance ; sur un
   salaire plafonné au plafond du territoire, à 14 % depuis avril 2009.
 domaine: points
 regimes: [cafat_nouvelle_caledonie]
@@ -33,20 +34,199 @@ versions:
 - id: regime_de_1961
   statut: supposee
   hypothese: >-
-    le régime de prévoyance et de retraite de la délibération n° 300 du 17 juin 1961,
-    non lue, que la loi du pays n° 2009-3 reprend comme période d'assurance (Lp. 100-6) :
-    le dépôt lui prête les points, l'âge de 60 ans et la durée de 35 années qui ouvraient
-    le taux plein avant 2023
+    avant le 1er septembre 1961, où la délibération n° 300 du 17 juin 1961 ouvre le
+    recouvrement des cotisations et le service des prestations (article 48), le dépôt
+    prête au régime, qu'il fait naître en 1958, les points et l'âge de 60 ans ; la date
+    de naissance du régime et les services d'avant 1961 (articles 9 et 10) attendent le
+    chantier de la complémentaire des salariés de 1961 à 1972, qui touche les mêmes
+    fichiers
   fiabilite: >-
-    faible : le texte n'est pas sur Juridoc dans la version consolidée trouvée ; la
-    fiche des paramètres de la CAFAT n'en cite que la bonification pour conjoint à
-    charge et le minimum de pension par années de cotisation
+    faible : avant le 1er septembre 1961, la délibération n° 300 ne sert aucune pension
+    (préparation du 24 novembre 2026, articles 1er et 48) ; la version ne couvre que
+    les années que le dépôt route déjà
   bornes:
-    liquidation.date_effet: [null, 2009-01-01]
+    liquidation.date_effet: [null, 1961-09-01]
   contenu:
     droit: >-
-      non lu ; la borne basse ouverte ne sert qu'à couvrir toutes les dates, le régime
-      couvrant les salariés depuis 1958 à l'inventaire
+      la borne basse ouverte ne sert qu'à couvrir toutes les dates, le régime couvrant
+      les salariés depuis 1958 à l'inventaire
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    recherche de la préparation du 24 novembre 2026 : sans objet, le régime ne servant
+    aucune pension avant le 1er septembre 1961
+- id: deliberation_300_de_1961
+  statut: lue
+  textes:
+  - {reference: "délibération n° 300 du 17 juin 1961 instituant un régime de prévoyance et de retraite au profit des travailleurs salariés, articles 3 à 5 et 48 (JONC n° 4986 du 3 août 1961, p. 553 à 557)", en_vigueur: 1961-09-01, lu_le: 2026-12-04}
+  bornes:
+    liquidation.date_effet: [1961-09-01, 1963-04-01]
+  contenu:
+    ouverture: >-
+      « L'assurance vieillesse garantit une pension de retraite à l'assuré qui atteint
+      l'âge de 60 ans et qui justifie de la cessation d'activité salariée » ; « Toutefois
+      les bénéficiaires peuvent demander à partir de 55 ans l'anticipation de la
+      liquidation de leur pension de retraite. Dans ce cas, le taux de la pension de
+      retraite est affecté d'un abattement de 5 p.cent par année » (article 3) ; aucune
+      durée ne l'annule ; la fraction d'année n'est pas réglée, et la fiche la compte au
+      trimestre, 1,25 % chacun, comme le texte de 1963 qui « décompose » le même taux ;
+      « la pension est majorée de 4 p.cent du salaire moyen utile par année postérieure
+      à ces âges. En aucun cas cette majoration ne pourra dépasser vingt pour cent »
+      (article 5), non portée
+    parametres:
+      age_de_liquidation:
+      - {depuis: "1961-09-01", age: 60.0}
+      abattement_par_trimestre: 0.0125
+      trimestres_d_anticipation:
+      - {depuis: "1961-09-01", trimestres: 20}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    recherche de la préparation du 24 novembre 2026 : les sommaires du JONC de 1961 à
+    1963, dont les arrêtés de novembre 1961 ; les cas de tests/test_cafat_anticipation.py
+    sont posés à la main sur l'article 3
+- id: deliberation_51_de_1963
+  statut: lue
+  textes:
+  - {reference: "délibération n° 51 du 20 février 1963 modifiant la délibération n° 300, articles 3, 5 et 12 nouveaux (JONC n° 5078 du 18 mars 1963, p. 171 à 177)", en_vigueur: 1963-04-01, lu_le: 2026-12-04}
+  - {reference: "délibération n° 107 du 21 juin 1974, articles 1er à 3 : le salaire de référence sur le coût de la vie, la valeur du point sur le SMIG horaire du mois (JONC n° 5712 du 28 juin 1974, p. 723 et 724)", en_vigueur: 1975-01-01, lu_le: 2026-12-04}
+  bornes:
+    liquidation.date_effet: [1963-04-01, 1976-01-01]
+  contenu:
+    ouverture: >-
+      à 60 ans ; « Toutefois, les bénéficiaires peuvent demander à partir de 55 ans
+      l'anticipation de la liquidation de leur pension de Retraite. Dans ce cas, le taux
+      de la pension de retraite est affecté d'un abattement de 5 % par année. Ce taux
+      d'abattement est décomposé en 4 taux trimestriels de 1,25 %. Le nombre de
+      trimestres d'anticipation sera déterminé en considérant les fractions de
+      trimestre, comme un trimestre entier d'anticipation » (article 3 nouveau) ; aucune
+      durée ne l'annule ; la majoration de report, 1 % du salaire moyen utile par
+      trimestre, « En aucun cas [...] vingt pour cent de la pension liquidée sur la base
+      des points acquis à l'âge de 60 ans » (article 5 nouveau), non portée ; l'entrée en
+      jouissance « au premier jour du mois suivant la cessation de paiement des
+      salaires » (article 12 nouveau), d'où la borne au 1er avril 1963 du texte publié le
+      18 mars, muet sur sa date d'effet
+    parametres:
+      age_de_liquidation:
+      - {depuis: "1963-04-01", age: 60.0}
+      abattement_par_trimestre: 0.0125
+      trimestres_d_anticipation:
+      - {depuis: "1963-04-01", trimestres: 20}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    recherche de la préparation du 24 novembre 2026 : les sommaires du JONC de 1963 à
+    1975 ; le départ à 56 ans et 1 mois au 1er octobre 1966, seize trimestres, 20 %,
+    posé à la main sur l'article 3 nouveau
+- id: deliberation_262_de_1976
+  statut: lue
+  textes:
+  - {reference: "délibération n° 262 du 7 janvier 1976 modifiant la délibération n° 300, articles 1er (article 3) et 7 (JONC n° 5803 du 16 janvier 1976, p. 78 et 79)", en_vigueur: 1976-01-01, lu_le: 2026-12-04}
+  bornes:
+    liquidation.date_effet: [1976-01-01, 1985-06-01]
+  contenu:
+    ouverture: >-
+      à 60 ans, ou dès 55 ans, « le taux de la pension est affecté d'un abattement de 5 %
+      par année. Ce taux d'abattement est décomposé en 4 taux trimestriels de 1,25 % »,
+      la fraction de trimestre comptant pour un trimestre ; « Les travailleurs ayant
+      exercé une activité salariée donnant lieu à attribution de points pendant au moins
+      25 ans (y compris la validation gratuite), pourront demander à partir de 55 ans,
+      la liquidation de leur retraite sans abattement » (article 3 nouveau) ; « La
+      présente délibération prendra effet pour compter du 1er janvier 1976 et sera
+      applicable à compter de la même date aux retraites liquidées antérieurement »
+      (article 7) ; la majoration de report de 1963 demeure, non portée
+    parametres:
+      age_de_liquidation:
+      - {depuis: "1976-01-01", age: 60.0}
+      abattement_par_trimestre: 0.0125
+      trimestres_d_anticipation:
+      - {depuis: "1976-01-01", trimestres: 20}
+      duree_sans_abattement_mois: 300
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    recherche de la préparation du 24 novembre 2026 : les sommaires du JONC de 1976 à
+    1985 ; le départ à 55 ans et 1 mois au 1er avril 1980, sans abattement avec 26 ans,
+    abattu de 25 % avec 20 ans, posé à la main sur l'article 3 nouveau
+- id: deliberation_74_de_1985
+  statut: lue
+  textes:
+  - {reference: "délibération n° 74 du 22 mai 1985 modifiant la délibération n° 300, articles 2 (article 3), 5 et 25, et son rectificatif (JONC n° 6350 du 28 mai 1985, p. 663 à 667 ; n° 6362, p. 1098)", en_vigueur: 1985-06-01, lu_le: 2026-12-04}
+  bornes:
+    liquidation.date_effet: [1985-06-01, 1998-04-01]
+  contenu:
+    ouverture: >-
+      à 60 ans, ou dès 55 ans, « le nombre de points attribués à l'assuré est affecté
+      d'un abattement de 6 % par année. Ce taux d'abattement est décomposé en 4 taux
+      trimestriels de 1,50 % », la fraction de trimestre comptant pour un trimestre ;
+      « Les travailleurs ayant exercé une activité salariée donnant lieu à attribution
+      de points pendant au moins 30 ans (y compris la validation gratuite), pourront
+      demander, à partir de 55 ans, la liquidation de leur retraite sans abattement »
+      (article 3) ; après 60 ans, les points acquis s'ajoutent, sans majoration
+      (article 5) ; « La présente délibération prendra effet à compter du premier jour
+      du mois suivant sa publication [...] exception faite de ses articles 2, 6, 13 qui
+      ne s'appliqueront qu'aux prestations de vieillesse dont la liquidation est
+      demandée après la publication de cette délibération » (article 25) : la date
+      d'effet du 1er juin 1985 approche la date de la demande
+    parametres:
+      age_de_liquidation:
+      - {depuis: "1985-06-01", age: 60.0}
+      abattement_par_trimestre: 0.015
+      trimestres_d_anticipation:
+      - {depuis: "1985-06-01", trimestres: 20}
+      duree_sans_abattement_mois: 360
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    recherche de la préparation du 24 novembre 2026 : les sommaires du JONC de 1985 à
+    1998 ; le départ à 57 ans et 2 mois au 1er août 1992, douze trimestres, 18 % avec
+    28 ans, sans abattement avec 30 ans, posé à la main sur l'article 3
+- id: deliberation_264_cp_de_1998
+  statut: lue
+  textes:
+  - {reference: "délibération n° 264/CP du 17 mars 1998 relative au régime de retraite des salariés, articles 1er et 2 (JONC n° 7288 du 24 mars 1998, p. 1202 et 1203)", en_vigueur: 1998-04-01, lu_le: 2026-12-04}
+  bornes:
+    liquidation.date_effet: [1998-04-01, 1998-09-01]
+  contenu:
+    ouverture: >-
+      « à l'assuré qui atteint l'âge de 60 ans, justifiant d'au moins cinq années
+      d'activité salariée [sur] le Territoire et d'affiliation [au] présent régime »
+      (article 1er) ; « Au dernier alinéa de l'article 3 [...] l'expression “30 ans” est
+      remplacée comme suit : à compter du 1er juillet 1998, lire “31 ans” », jusqu'à
+      35 ans le 1er juillet 2002 (article 2, I) ; le texte, muet sur sa date d'effet,
+      vaut au 1er avril 1998, le premier du mois qui suit sa publication ; l'abattement
+      de 1985
+    parametres:
+      age_de_liquidation:
+      - {depuis: "1998-04-01", age: 60.0}
+      abattement_par_trimestre: 0.015
+      trimestres_d_anticipation:
+      - {depuis: "1998-04-01", trimestres: 20}
+      duree_sans_abattement_mois:
+      - {depuis: "1998-04-01", mois: 360}
+      - {depuis: "1998-07-01", mois: 372}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    recherche de la préparation du 24 novembre 2026 : les sommaires du JONC de 1998 ; le
+    départ à 55 ans et 2 mois au 1er août 1998 avec 30 ans et 6 mois, vingt trimestres,
+    30 %, posé à la main sur l'article 2
+- id: suspension_de_1998
+  statut: lue
+  textes:
+  - {reference: "délibération n° 128 du 28 juillet 1998, article 1er, et son erratum : « L'application de l'article 2 de la délibération n° 264/CP [...] est suspendue » (JONC n° 7318 du 25 août 1998, p. 3611 ; erratum, n° 7324, p. 4072)", en_vigueur: 1998-09-01, lu_le: 2026-12-04}
+  - {reference: "conseil économique et social de Nouvelle-Calédonie, avis n° 12/2008 du 17 octobre 2008 : « L'allongement de la durée d'activité de 30 à 35 ans conjugué au recul de l'âge de départ en retraite (de 55 à 57 ans et demi) » (JONC n° 8253 du 28 octobre 2008, p. 7554)", en_vigueur: 2008-10-28, lu_le: 2026-12-04}
+  bornes:
+    liquidation.date_effet: [1998-09-01, 2009-01-01]
+  contenu:
+    ouverture: >-
+      la règle de 1985 et l'article 1er de 1998 : à 60 ans avec cinq années, ou dès 55
+      ans, 1,5 % des points par trimestre, sans abattement avec 30 ans d'activité
+      donnant lieu à points ; la montée à 35 ans, suspendue, ne s'est pas faite, ce que
+      l'avis de 2008 et la table transitoire de 2009 (« 30 ans et plus » au 1er janvier
+      2009) confirment ; la délibération, publiée le 25 août 1998 et muette sur sa date
+      d'effet, vaut au 1er septembre
+    parametres:
+      age_de_liquidation:
+      - {depuis: "1998-09-01", age: 60.0}
+      abattement_par_trimestre: 0.015
+      trimestres_d_anticipation:
+      - {depuis: "1998-09-01", trimestres: 20}
+      duree_sans_abattement_mois: 360
     valeurs: >-
       le rendement, « rapport entre le prix d'acquisition (valeur de référence) d'un
       point de retraite au cours d'une année donnée et sa valeur de service », « qui
@@ -58,11 +238,9 @@ versions:
       2000 » (rapport de 2022, p. 63)
   exemples: aucun trouvé
   exemples_cherches: >-
-    recherche de la préparation du 24 novembre 2026 : les sommaires du JONC de 1961 à
-    2022 (les décisions du conseil d'administration n'y paraissent pas), le site de la
-    CAFAT, le CLEISS, les rapports de l'IEOM, les avis du conseil économique et social,
-    le rapport de la chambre territoriale des comptes de 2022 : aucun cas chiffré avant
-    2023
+    recherche de la préparation du 24 novembre 2026 : l'avis n° 12/2008 décrit la règle,
+    sans cas chiffré ; le départ à 55 ans et 1 mois au 1er avril 2007, sans abattement
+    avec 31 ans, posé à la main
 - id: reforme_de_2009
   statut: lue
   textes:
@@ -245,7 +423,7 @@ versions:
     mois ; en 2026, de 59 ans et 6 mois à 61 ans et 9 mois ; les trente lignes rejouées
     par tests/test_cafat_anticipation.py
 approximations:
-- version: [regime_de_1961, reforme_de_2009, reforme_de_2022]
+- version: [regime_de_1961, deliberation_300_de_1961, deliberation_51_de_1963, deliberation_262_de_1976, deliberation_74_de_1985, deliberation_264_cp_de_1998, suspension_de_1998, reforme_de_2009, reforme_de_2022]
   ecart: >-
     Le rendement est celui que la caisse fixe chaque année, de 10,35 % en 2015 à 9 % en
     2026, d'après l'annexe de la chambre puis les fiches des paramètres, et celui du
@@ -287,9 +465,38 @@ approximations:
     parti à 58 ans en 2020, est servi sans abattement quand la CAFAT, qui ne compte
     que ses seize ans, l'abattrait de 12 % ; le reste non mesuré : les salaires
     au-dessus du plafond national, dont les points manquent
-- version: regime_de_1961
+- version: [deliberation_300_de_1961, deliberation_51_de_1963, deliberation_262_de_1976, deliberation_74_de_1985, deliberation_264_cp_de_1998, suspension_de_1998]
   ecart: >-
-    La délibération n° 300 du 17 juin 1961 n'est pas lue, ni le taux de cotisation
+    L'anticipation dès 55 ans est portée depuis le 4 décembre 2026 (article 3 de la
+    délibération n° 300 et ses rédactions), avec ces approximations. La durée qui annule
+    l'abattement (25 ans en 1976, 30 ans en 1985, 31 ans en juillet et août 1998) est
+    celle de toute la carrière, quand le texte compte l'activité salariée donnant lieu à
+    points du seul régime, validation gratuite comprise. De septembre 1961 à mars 1963,
+    la fraction d'année d'anticipation n'est pas réglée : la fiche compte 1,25 % par
+    trimestre, comme le texte de 1963 ; compter l'année entamée pour une année
+    abattrait jusqu'à 3,75 points de plus. La majoration du report au-delà de 60 ans,
+    jusqu'en mai 1985 (article 5 : 4 % du salaire moyen utile par année, 1 % par
+    trimestre depuis 1963, 20 % de la pension acquise à 60 ans au plus), n'est pas
+    portée ; ni la reprise de l'abattement de qui reprend une activité (article 13), ni
+    la levée de l'abattement des pensions déjà liquidées en 1976 (n° 262, article 7),
+    le moteur liquidant une fois ; ni les âges abaissés (activités pénibles,
+    dangereuses, inaptitude, article 4) ; ni la durée minimale de cinq années. La
+    durée se lit en trimestres entiers par année civile : 30 ans exacts, entré et parti
+    en cours de trimestre, peuvent n'en compter que 119, et l'abattement tombe alors
+    entier. Trois bornes sont des lectures du dépôt : le 1er juin 1985, quand l'article
+    25 de la délibération n° 74 réserve son article 2, la règle portée, aux
+    liquidations « demandée[s] après la publication » du 28 mai 1985 ; le 1er
+    septembre 1998, quand la délibération n° 128, publiée le 25 août, suspend
+    « l'article 1 » de la n° 264/CP, et que seul son erratum du 22 septembre lit
+    « l'article 2 » (au 1er octobre, par la même convention) ; et les 31 ans de
+    juillet et août 1998, que la caisse a pu ne pas appliquer.
+  effet: >-
+    le report : 30 ans de points à 60 ans, parti à 62 ans et 1 mois avant juin 1985,
+    serait servi 56 % du salaire moyen au lieu de 48 % (+16,7 %, préparation du 24
+    novembre 2026) ; le reste non mesuré
+- version: [regime_de_1961, deliberation_300_de_1961, deliberation_51_de_1963, deliberation_262_de_1976, deliberation_74_de_1985, deliberation_264_cp_de_1998, suspension_de_1998]
+  ecart: >-
+    Le taux de cotisation
     d'avant avril 2009 : la fiche de régime projette 14 % et les paramètres de 2009 sur
     toute la période depuis 1958. Deux avis du conseil économique et social le font de
     13 %, 9,1 % patronal et 3,9 % salarial (avis n° 04/2007, p. 3, et n° 01/2009, p. 2 :
@@ -301,10 +508,9 @@ sources:
   prochaine_relecture: 2027-05-02
   a_relire:
   - >-
-    Lire la délibération n° 300 du 17 juin 1961 et la loi du pays n° 2009-3 dans sa
-    rédaction de 2009, et la rédaction initiale des articles 1er à 4 de la délibération
-    n° 458, que la version consolidée de 2022 remplace ; relever le taux de cotisation
-    d'avant avril 2009 et la « valeur du point gratuit » (85 % de la valeur du point).
+    Relever le taux de cotisation d'avant avril 2009 (onze paliers lus par la
+    préparation du 24 novembre 2026, qui attendent l'action 182) et la « valeur du
+    point gratuit » (85 % de la valeur du point).
   - >-
     Suivre le projet de 2026 qui déplafonne la cotisation vieillesse et crée une seconde
     tranche (avis n° 5 et n° 20 de 2026 du CESE de Nouvelle-Calédonie) : la version
@@ -332,7 +538,7 @@ code:
   moteur: >-
     une fiche de régime en points, une période par année de la montée de 2023 à 2026,
     au rendement de chaque année de rendements_points.csv, servi à l'année de la
-    liquidation ; depuis 2009, `regles_de_l_anticipation` des périodes nomme cette
+    liquidation ; depuis septembre 1961, `regles_de_l_anticipation` des périodes nomme cette
     fiche, dont la version de la date d'effet donne l'âge de liquidation, la limite
     d'anticipation, l'abattement par trimestre compté sur l'âge seul et la durée qui
     l'annule
@@ -352,7 +558,8 @@ code:
     cafat_nouvelle_caledonie
   tests: >-
     tests/test_cafat_anticipation.py, le barème d'abattement de la CAFAT et les cas posés
-    à la main sur les articles 2 à 4 de la délibération n° 458 ;
+    à la main sur les articles 2 à 4 de la délibération n° 458, et sur l'article 3 de la
+    délibération n° 300 de 1961 à 2008 ;
     tests/test_caisses_du_pacifique.py, le rendement recoupé à l'annexe de la chambre,
     aux fiches des paramètres et à l'avis du conseil économique et social ;
     tests/temoins/simulations.json, les carrières du statut salarie_nouvelle_caledonie,
@@ -371,6 +578,14 @@ historique:
   novembre 2026). La pension de 2026 baisse d'un dixième, celle d'avant 2001 monte d'un
   quart.
 - >-
+  2026-12-04 — l'anticipation de 1961 à 2008 (action 191) : la délibération n° 300 du
+  17 juin 1961 et ses rédactions de 1963, 1976, 1985 et 1998, lues au JONC, ouvrent la
+  pension dès 55 ans, abattue de 1,25 % (jusqu'en mai 1985) puis 1,5 % par trimestre,
+  sans abattement avec 25 ans (1976) puis 30 ans (1985) ; la version supposée de 1961
+  ne couvre plus que les liquidations d'avant le 1er septembre 1961. Né en juin 1935,
+  28 ans, parti à 57 ans et 2 mois en août 1992 : servi dès le départ, abattu de 18 %,
+  au lieu d'être différé à 60 ans.
+- >-
   2026-12-04 — l'anticipation depuis 2009 (action 191) : la pension s'ouvre vingt puis
   dix trimestres avant l'âge de liquidation, dix-huit avec 39 ans depuis 2026, abattue
   de 1,5 % par trimestre compté sur l'âge seul, sans abattement avec la durée de la
@@ -380,5 +595,5 @@ historique:
 effet: >-
   Les salariés de Nouvelle-Calédonie : leur pension est simulée en points au bon âge de
   liquidation et au rendement de l'année de leur départ, avec l'anticipation depuis 2009,
-  mais sans celle d'avant 2009 ni le minimum de pension, et sur le plafond national au
+  et dès 55 ans de 1961 à 2008, mais sans la majoration du report d'avant 1985 ni le minimum de pension, et sur le plafond national au
   lieu de celui du territoire.
