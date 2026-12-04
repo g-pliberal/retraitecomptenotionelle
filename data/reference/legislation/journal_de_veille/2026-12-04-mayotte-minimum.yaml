@@ -1,0 +1,24 @@
+date: "2026-12-04"
+session: "action 191 : le minimum de pension des salariés de Mayotte, de 2003 à aujourd'hui"
+consulte: >-
+  Index LEGI de la DILA, à jour au 30 novembre 2026 : ordonnance n° 2002-411,
+  article 14 (LEGIARTI000006698325, 025022535, 035903390, 034110000) ; décret
+  n° 2003-589, article 15, cinq rédactions (LEGIARTI000006781034, 026514433,
+  038016451, 048241284, 051228498). Barèmes de la Cnav « Montant du minimum
+  contributif » et « Plafond des retraites pour l'attribution du minimum
+  contributif » de Mayotte, « Smic mensuel - Mayotte ». Dossier du projet
+  architecture/salaries-de-mayotte, exemples Cnav de 2013 et de 2021.
+trouve: >-
+  De 2003 à 2018, 50 % du Smig mensuel de Mayotte aux conditions du taux
+  plein, proratisé par la Cnav ; depuis 2019, 55,44 % de 151,67 heures du
+  Smic de Mayotte, majoré à 8 347,09 € par an, servi par paliers (article 15,
+  III) ; au 1er novembre 2023, 8 509,61 € et 10 170,86 €, puis le barème de la
+  Cnav. Posé : legislation/mayotte_minimum.csv, codes minimum_de_mayotte et
+  minimum_de_mayotte_par_paliers de cssm_mayotte, fiche
+  mayotte_pension_de_base. Détail :
+  docs/feuille_de_route/191/2026-12-04-mayotte-minimum.md.
+reste: >-
+  Le plafond des retraites que la Cnav oppose au minimum depuis 2024, sans
+  texte trouvé ; la durée des autres régimes du polypensionné ; les montants
+  de 2020, 2022 et 2023, revalorisés faute de barème ; le minimum du décret
+  de 1987 (article 12), qui attend le Smig d'avant 2002.

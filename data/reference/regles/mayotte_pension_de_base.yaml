@@ -287,9 +287,9 @@ approximations:
     pension qu'il ouvre hors des conditions du décret, à cinquante-cinq ans sans 120
     trimestres, n'est pas liquidée à nouveau, la minoration de 2003 attendant sa
     lecture. La réversion lit la pension liquidée en 1987, non celle de 2003. La
-    liquidation à nouveau se fait au taux plein : le minimum de l'ordonnance (article
-    14 ; décret n° 2003-589, article 15, 50 % du SMIG mensuel), que le modèle ne porte
-    pour aucune pension de Mayotte, s'y appliquerait toujours. Les coefficients de
+    liquidation à nouveau se fait au taux plein, et porte depuis le 4 décembre 2026 le
+    minimum de l'ordonnance (article 14 ; décret n° 2003-589, article 15, 50 % du SMIG
+    mensuel du 1er janvier 2003, au prorata de la durée). Les coefficients de
     revalorisation sont ceux du régime général, aux salaires comme aux pensions, quand
     des arrêtés préfectoraux les fixaient (décret n° 87-175, article 10) puis un arrêté
     qui ajoute le différentiel des SMIG (ordonnance, article 13). La majoration pour
@@ -298,11 +298,9 @@ approximations:
     pension de 1987, non celle de 2003.
   effet: >-
     non mesuré ; les pensions de Mayotte liquidées de 1987 à 2002, sur quinze ans au
-    plus de carrière dans le régime : le minimum, avant 2003 avec soixante trimestres et
-    toujours depuis 2003, de l'ordre de 3 000 € par an en 2003 (50 % de 169 heures du
-    SMIG de 3,02 €, par mois), qui passe la pension liquidée à nouveau des petits
-    salaires ; avant soixante ans sans 120 trimestres, le modèle sert une pension que le
-    droit ne sert pas encore
+    plus de carrière dans le régime : leur minimum de 1987 à 2002, avec soixante
+    trimestres, faute du SMIG de ces années ; avant soixante ans sans 120 trimestres, le
+    modèle sert une pension que le droit ne sert pas encore
 - version: duree_a_la_generation
   ecart: >-
     Le salaire annuel moyen se calcule sur seize à vingt-quatre années pour les
@@ -324,6 +322,28 @@ approximations:
     la fiche valide moins vite que le droit les années d'avant 2002, et porte au
     salaire annuel moyen la part des salaires d'avant 2005 qui dépasse le plafond de la
     caisse
+- version: [ordonnance_de_2002, duree_a_la_generation]
+  ecart: >-
+    Le minimum de l'article 15 est porté depuis le 4 décembre 2026
+    (`legislation/mayotte_minimum.csv`), à trois écarts près. Ses montants de 2020, de
+    2022 et du 1er janvier 2023 sont ceux de 2019 et de 2021 revalorisés au coefficient
+    des pensions, la Cnav n'en publiant pas le barème (2021, 645,45 € par mois, est
+    celui de son exemple, 0,02 € sous 2019 revalorisé). La durée de l'assuré qui a
+    aussi cotisé ailleurs n'est pas « rapportée à la durée d'assurance accomplie [...]
+    dans un ou plusieurs autres régimes » quand elle passe la durée requise
+    (ordonnance, article 14, rédaction de 2019) : le modèle lit la seule durée de
+    Mayotte. Le plafond des retraites que la Cnav oppose au minimum depuis 2024 (1 410,89
+    € par mois en 2026, barème « Plafond des retraites pour l'attribution du minimum
+    contributif - Mayotte ») n'est pas appliqué, aucun texte lu ne le posant à Mayotte.
+    Le palier majoré se lit à 70 % de la durée d'assurance (article 15, III, 3°), non
+    de la durée cotisée que le II nomme. La réversion part de la pension portée au
+    minimum, comme au régime général ; l'écrêtement du minimum contributif d'un
+    polypensionné du régime général lit la pension de Mayotte avant son minimum.
+  effet: >-
+    les pensions de 2020, de 2022 et de 2023 au minimum, à moins de 0,1 % ; les
+    polypensionnés de Mayotte, dont le minimum est trop fort ; les pensions de Mayotte
+    depuis 2024 de qui touche plus de 1 367 € par mois de pensions, que le minimum ne
+    devrait pas relever
 - version: [ordonnance_de_2002, duree_a_la_generation]
   ecart: >-
     Les cotisations sont aux taux de la caisse (10 % et 4 % jusqu'en 2011, décret
@@ -542,12 +562,22 @@ historique:
   21, I ; décret n° 2003-589, article 16) ; cinq meilleures années de 2003 à 2005
   (article 7, II). 6 000 € par an de 1987 à 1999, parti en février 2000 : 1 390,90 €
   au départ, non 735,80 € ; 3 068,33 € servis en 2003, non 1 474,56 €.
+- >-
+  2026-12-04 — action 191 : le minimum de la caisse, aux conditions du taux plein
+  (ordonnance n° 2002-411, article 14 ; décret n° 2003-589, article 15) : de 2003 à
+  2018, 50 % du SMIG mensuel de Mayotte au prorata de la durée ; depuis 2019, 60 % du
+  montant minimal plus 20 ou 40 % du montant proratisé, du montant majoré à 70 % de la
+  durée. Exemples de la Cnav : 3 393,00 € par an en 2013 (50 trimestres sur 104), non
+  2 239,55 € ; en 2021, 5 271,84 €, 6 645,96 € et 8 109,24 €. La pension liquidée à
+  nouveau en 2003 y est portée : 3 000 € par an de 1987 à 1999, parti en février 2000,
+  2 488,10 € servis en 2003, non 1 534,16 €.
 effet: >-
   Les salariés de Mayotte : leur pension est simulée au droit depuis 2003, à leur
   salaire moyen près pour les nés avant 1965, et à leurs trimestres d'avant 2002 et à
-  leur plafond d'avant 2005 près ; celles de 1987 à 2002 le sont à la formule du
-  décret n° 87-175, liquidées à nouveau au 1er janvier 2003, sans leur minimum ni
-  leurs conditions d'ouverture. Les non-salariés de Mayotte, depuis 2012 :
+  leur plafond d'avant 2005 près, et portées depuis 2003 au minimum de la caisse ;
+  celles de 1987 à 2002 le sont à la formule du décret n° 87-175, liquidées à nouveau
+  au 1er janvier 2003, minimum compris, sans le minimum de 1987 ni leurs conditions
+  d'ouverture. Les non-salariés de Mayotte, depuis 2012 :
   leur pension est simulée à la caisse de Mayotte, leurs trimestres au revenu cotisé et,
   depuis 2019, à l'assiette minimale, trois trimestres pour l'artisan qui déclare
   1 000 € ; leur cotisation, au taux de leur caisse.

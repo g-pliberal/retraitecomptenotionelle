@@ -35,6 +35,7 @@ inventaire:
     - {reference: "ordonnance n° 2002-411 du 27 mars 2002 et décret n° 2003-589 du 1er juillet 2003, articles 2, 9, 10 et 11 (âge, durée, taux plein, coefficient de minoration)", id: LEGIARTI000033155436}
     - {reference: "décret n° 2024-766 du 8 juillet 2024 et décret n° 2026-345 du 7 mai 2026 (relèvement de l'âge, générations 1962 à 1969)", id: LEGIARTI000054059636}
     - {reference: "décret n° 2003-589 du 1er juillet 2003, articles 7, 8 et 21 (salaire annuel moyen au plafond de la caisse, trimestres au Smig mahorais, montant du plafond)", id: LEGIARTI000048241292}
+    - {reference: "ordonnance n° 2002-411, article 14, et décret n° 2003-589, article 15 (minimum de pension, ses paliers depuis 2019)", id: LEGIARTI000051228498}
     - {reference: "ordonnance n° 2011-1923 du 22 décembre 2011, article 20 (chapitre II « Assurance de base des travailleurs non salariés des professions artisanales, industrielles et commerciales, et agricoles », articles 23-1 à 23-4 de l'ordonnance de 2002)", id: LEGIARTI000025017034}
     - {reference: "ordonnance n° 2002-411, article 23-4 (la pension des non-salariés suit les règles du chapitre Ier, revenu annuel moyen adapté par décret)", id: LEGIARTI000025021012}
     - {reference: "décret n° 2012-1168 du 17 octobre 2012 relatif au développement de la sécurité sociale à Mayotte, article 9 (chapitre III : dispositions relatives aux travailleurs non salariés, articles 31 et suivants du décret n° 2003-589)", id: JORFARTI000026511524}
@@ -59,7 +60,12 @@ inventaire:
     minoration), la pension liquidée à nouveau au 1er janvier 2003 ; les
     conditions d'ouverture de ce décret (cinquante-cinq ans avec 120
     trimestres, soixante avec 20, rien en deçà) et son minimum (22,5 % du
-    Smig annuel avec soixante trimestres) ne sont pas portées. Au 1er
+    Smig annuel avec soixante trimestres) ne sont pas portées. Depuis 2003,
+    le minimum de la caisse depuis le 4 décembre 2026 (ordonnance, article
+    14 ; décret n° 2003-589, article 15 ; `mayotte_minimum.csv`), la
+    pension liquidée à nouveau en 2003 comprise, sans le plafond des
+    retraites que la Cnav lui oppose depuis 2024 ni la durée des autres
+    régimes du polypensionné. Au 1er
     janvier 2028, l'ordonnance n° 2026-647 fond le régime dans le code de la
     sécurité sociale (L. 759-22), ce que la fiche ne porte pas (fiche
     mayotte_pension_de_base).
@@ -144,7 +150,7 @@ liquidation:
     nombre_de_meilleures_annees: 5
     decote_par_trimestre: 0.0250
     surcote_par_trimestre: null
-    avantages_non_contributifs: [minimum_vieillesse, majoration_enfants, reversion]
+    avantages_non_contributifs: [minimum_vieillesse, minimum_de_mayotte, majoration_enfants, reversion]
     notes: >-
       TAUX DE LA CAISSE : 10 % à l'employeur et 4 % au salarié de
       1987 à 2011 (décret n° 2003-589, art. 21), puis l'article 4 du
@@ -192,7 +198,7 @@ liquidation:
     nombre_de_meilleures_annees: 5
     decote_par_trimestre: 0.0250
     surcote_par_trimestre: null
-    avantages_non_contributifs: [minimum_vieillesse, majoration_enfants, reversion]
+    avantages_non_contributifs: [minimum_vieillesse, minimum_de_mayotte, majoration_enfants, reversion]
     notes: >-
       TAUX, PLAFOND ET VALIDATION DES TRIMESTRES comme en 2003. ÂGE,
       DURÉE ET TAUX PLEIN À L'ANNÉE D'EFFET DE LA PENSION (ordonnance n°
@@ -220,7 +226,7 @@ liquidation:
     nombre_de_meilleures_annees: 5
     decote_par_trimestre: 0.0250
     surcote_par_trimestre: null
-    avantages_non_contributifs: [minimum_vieillesse, majoration_enfants, reversion]
+    avantages_non_contributifs: [minimum_vieillesse, minimum_de_mayotte, majoration_enfants, reversion]
     notes: >-
       TAUX, PLAFOND ET VALIDATION DES TRIMESTRES comme en 2003. ÂGE,
       DURÉE ET TAUX PLEIN À L'ANNÉE D'EFFET DE LA PENSION (ordonnance n°
@@ -247,7 +253,7 @@ liquidation:
     salaire_reference: 25_meilleures_annees
     decote_par_trimestre: 0.0250
     surcote_par_trimestre: null
-    avantages_non_contributifs: [minimum_vieillesse, majoration_enfants, reversion]
+    avantages_non_contributifs: [minimum_vieillesse, minimum_de_mayotte, majoration_enfants, reversion]
     notes: >-
       TAUX, PLAFOND ET VALIDATION DES TRIMESTRES comme en 2003. ÂGE,
       DURÉE ET TAUX PLEIN À L'ANNÉE D'EFFET DE LA PENSION (ordonnance n°
@@ -274,7 +280,7 @@ liquidation:
     salaire_reference: 25_meilleures_annees
     decote_par_trimestre: 0.0250
     surcote_par_trimestre: null
-    avantages_non_contributifs: [minimum_vieillesse, majoration_enfants, reversion]
+    avantages_non_contributifs: [minimum_vieillesse, minimum_de_mayotte, majoration_enfants, reversion]
     notes: >-
       TAUX, PLAFOND ET VALIDATION DES TRIMESTRES comme en 2003. ÂGE,
       DURÉE ET TAUX PLEIN À L'ANNÉE D'EFFET DE LA PENSION (ordonnance n°
@@ -301,7 +307,7 @@ liquidation:
     salaire_reference: 25_meilleures_annees
     decote_par_trimestre: 0.0250
     surcote_par_trimestre: null
-    avantages_non_contributifs: [minimum_vieillesse, majoration_enfants, reversion]
+    avantages_non_contributifs: [minimum_vieillesse, minimum_de_mayotte, majoration_enfants, reversion]
     notes: >-
       TAUX, PLAFOND ET VALIDATION DES TRIMESTRES comme en 2003. ÂGE,
       DURÉE ET TAUX PLEIN À L'ANNÉE D'EFFET DE LA PENSION (ordonnance n°
@@ -328,7 +334,7 @@ liquidation:
     salaire_reference: 25_meilleures_annees
     decote_par_trimestre: 0.0250
     surcote_par_trimestre: null
-    avantages_non_contributifs: [minimum_vieillesse, majoration_enfants, reversion]
+    avantages_non_contributifs: [minimum_vieillesse, minimum_de_mayotte, majoration_enfants, reversion]
     notes: >-
       TAUX, PLAFOND ET VALIDATION DES TRIMESTRES comme en 2003. ÂGE,
       DURÉE ET TAUX PLEIN À L'ANNÉE D'EFFET DE LA PENSION (ordonnance n°
@@ -355,7 +361,7 @@ liquidation:
     salaire_reference: 25_meilleures_annees
     decote_par_trimestre: 0.0250
     surcote_par_trimestre: null
-    avantages_non_contributifs: [minimum_vieillesse, majoration_enfants, reversion]
+    avantages_non_contributifs: [minimum_vieillesse, minimum_de_mayotte, majoration_enfants, reversion]
     notes: >-
       TAUX, PLAFOND ET VALIDATION DES TRIMESTRES comme en 2003. ÂGE,
       DURÉE ET TAUX PLEIN À L'ANNÉE D'EFFET DE LA PENSION (ordonnance n°
@@ -382,7 +388,7 @@ liquidation:
     salaire_reference: 25_meilleures_annees
     decote_par_trimestre: 0.0250
     surcote_par_trimestre: null
-    avantages_non_contributifs: [minimum_vieillesse, majoration_enfants, reversion]
+    avantages_non_contributifs: [minimum_vieillesse, minimum_de_mayotte, majoration_enfants, reversion]
     notes: >-
       TAUX, PLAFOND ET VALIDATION DES TRIMESTRES comme en 2003. ÂGE,
       DURÉE ET TAUX PLEIN À L'ANNÉE D'EFFET DE LA PENSION (ordonnance n°
@@ -410,7 +416,7 @@ liquidation:
     salaire_reference: 25_meilleures_annees
     decote_par_trimestre: 0.0250
     surcote_par_trimestre: null
-    avantages_non_contributifs: [minimum_vieillesse, majoration_enfants, reversion]
+    avantages_non_contributifs: [minimum_vieillesse, minimum_de_mayotte, majoration_enfants, reversion]
     notes: >-
       TAUX DE LA CAISSE : 10 % à l'employeur et 4 % au salarié de
       1987 à 2011 (décret n° 2003-589, art. 21), puis l'article 4 du
@@ -451,7 +457,7 @@ liquidation:
     salaire_reference: 25_meilleures_annees
     decote_par_trimestre: 0.0250
     surcote_par_trimestre: null
-    avantages_non_contributifs: [minimum_vieillesse, majoration_enfants, reversion]
+    avantages_non_contributifs: [minimum_vieillesse, minimum_de_mayotte, majoration_enfants, reversion]
     notes: >-
       TAUX, PLAFOND ET VALIDATION DES TRIMESTRES comme en 2003. ÂGE À LA
       GÉNÉRATION depuis le décret n° 2012-1168, en vigueur le 21 octobre
@@ -475,7 +481,7 @@ liquidation:
     salaire_reference: 25_meilleures_annees
     decote_par_trimestre: 0.0250
     surcote_par_trimestre: null
-    avantages_non_contributifs: [minimum_vieillesse, majoration_enfants, reversion]
+    avantages_non_contributifs: [minimum_vieillesse, minimum_de_mayotte, majoration_enfants, reversion]
     notes: >-
       TAUX, PLAFOND ET VALIDATION DES TRIMESTRES comme en 2003. ÂGE À LA
       GÉNÉRATION depuis le décret n° 2012-1168, en vigueur le 21 octobre
@@ -499,7 +505,7 @@ liquidation:
     salaire_reference: 25_meilleures_annees
     decote_par_trimestre: 0.0250
     surcote_par_trimestre: null
-    avantages_non_contributifs: [minimum_vieillesse, majoration_enfants, reversion]
+    avantages_non_contributifs: [minimum_vieillesse, minimum_de_mayotte, majoration_enfants, reversion]
     notes: >-
       TAUX, PLAFOND ET VALIDATION DES TRIMESTRES comme en 2003. ÂGE À LA
       GÉNÉRATION depuis le décret n° 2012-1168, en vigueur le 21 octobre
@@ -523,7 +529,7 @@ liquidation:
     salaire_reference: 25_meilleures_annees
     decote_par_trimestre: 0.0250
     surcote_par_trimestre: null
-    avantages_non_contributifs: [minimum_vieillesse, majoration_enfants, reversion]
+    avantages_non_contributifs: [minimum_vieillesse, minimum_de_mayotte, majoration_enfants, reversion]
     notes: >-
       TAUX, PLAFOND ET VALIDATION DES TRIMESTRES comme en 2003. ÂGE À LA
       GÉNÉRATION depuis le décret n° 2012-1168, en vigueur le 21 octobre
@@ -547,7 +553,7 @@ liquidation:
     salaire_reference: 25_meilleures_annees
     decote_par_trimestre: 0.0250
     surcote_par_trimestre: null
-    avantages_non_contributifs: [minimum_vieillesse, majoration_enfants, reversion]
+    avantages_non_contributifs: [minimum_vieillesse, minimum_de_mayotte, majoration_enfants, reversion]
     notes: >-
       TAUX, PLAFOND ET VALIDATION DES TRIMESTRES comme en 2003. ÂGE À LA
       GÉNÉRATION depuis le décret n° 2012-1168, en vigueur le 21 octobre
@@ -562,6 +568,55 @@ liquidation:
       LEGIARTI000026514449) : 120 trimestres pour les pensions prenant
       effet en 2017.
   - du: 2018-01-01
+    au: 2019-01-01
+    age_ouverture: 62
+    age_taux_plein: 67
+    duree_requise_trimestres: 172
+    age_table: mayotte_2012
+    duree_requise_table: [mayotte_2018]
+    taux_plein: 0.50
+    salaire_reference: 25_meilleures_annees
+    decote_par_trimestre: 0.0250
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [minimum_vieillesse, minimum_de_mayotte, majoration_enfants, reversion]
+    notes: >-
+      TAUX DE LA CAISSE : 10 % à l'employeur et 4 % au salarié de
+      1987 à 2011 (décret n° 2003-589, art. 21), puis l'article 4 du
+      décret n° 2011-2085, 9,90 % et 4,00 % à 6,75 % jusqu'en 2036,
+      sous le plafond de la caisse, rien sur la totalité
+      (`taux_cotisation_annuels.csv`). PLAFOND DE LA CAISSE : le salaire annuel moyen ne
+      retient les salaires que « dans la limite du plafond annuel de
+      cotisations » de la caisse (décret n° 2003-589, art. 7,
+      LEGIARTI000033155445 ; art. 21 pour son montant,
+      LEGIARTI000026514398), lu depuis 2005 dans
+      `legislation/mayotte_smig_et_plafond.csv`, 3 022 € par mois en 2026 ;
+      avant 2005, celui de la Sécurité sociale tient lieu, et les
+      cotisations restent assises sur ce dernier. VALIDATION DES
+      TRIMESTRES : autant de trimestres que le salaire représente de fois
+      200 heures — 150 depuis 2017 — du Smig mahorais du 1er janvier (décret
+      n° 87-175, art. 3, LEGIARTI000006770151 ; décret n° 2003-589, art. 8,
+      LEGIARTI000048241292), lu depuis 2002 dans la même série ; de 1987 à
+      2001, faute de série, au SMIC national, plus élevé : la fiche y valide
+      moins vite que le droit.
+      ÂGE À LA GÉNÉRATION depuis le décret n° 2012-1168, en
+      vigueur le 21 octobre 2012 (art. 2, LEGIARTI000026514429 ; table
+      `mayotte_2012` de `legislation/ages_regimes.csv`) : soixante ans
+      avant 1956, soixante ans et quatre mois pour 1956, quatre mois de
+      plus par génération jusqu'à soixante-deux ans à compter de 1961 ;
+      taux plein à « l'âge prévu à l'article 2 augmenté de cinq années »
+      (art. 10, LEGIARTI000026514415). Les âges et la durée écrits ici
+      ne sont que les cibles des tables, qui répondent pour toute
+      génération. DURÉE À LA GÉNÉRATION pour les pensions prenant effet
+      à compter du 1er janvier 2018 (art. 9 dans la rédaction du décret
+      n° 2016-1246, LEGIARTI000033155436 ; table `mayotte_2018` de
+      `legislation/duree_requise_regimes_speciaux.csv`) : 120 trimestres
+      avant 1956, quatre de plus par génération jusqu'à 160 pour 1965,
+      puis 162 à 172 de 1966 à 1973. La fiche portait, année par année,
+      l'âge et la durée de la génération qui atteint l'ouverture cette
+      année-là, faux pour toutes les autres : 136 trimestres en 2020,
+      ceux de 1959, à un Mahorais né en 1955 dont le droit en demande
+      120.
+  - du: 2019-01-01
     au: 2023-09-01
     age_ouverture: 62
     age_taux_plein: 67
@@ -572,7 +627,7 @@ liquidation:
     salaire_reference: 25_meilleures_annees
     decote_par_trimestre: 0.0250
     surcote_par_trimestre: null
-    avantages_non_contributifs: [minimum_vieillesse, majoration_enfants, reversion]
+    avantages_non_contributifs: [minimum_vieillesse, minimum_de_mayotte_par_paliers, majoration_enfants, reversion]
     notes: >-
       TAUX DE LA CAISSE : 10 % à l'employeur et 4 % au salarié de
       1987 à 2011 (décret n° 2003-589, art. 21), puis l'article 4 du
@@ -621,7 +676,7 @@ liquidation:
     salaire_reference: 25_meilleures_annees
     decote_par_trimestre: 0.0250
     surcote_par_trimestre: null
-    avantages_non_contributifs: [minimum_vieillesse, majoration_enfants, reversion]
+    avantages_non_contributifs: [minimum_vieillesse, minimum_de_mayotte_par_paliers, majoration_enfants, reversion]
     notes: >-
       TAUX DE LA CAISSE : 10 % à l'employeur et 4 % au salarié de
       1987 à 2011 (décret n° 2003-589, art. 21), puis l'article 4 du
@@ -671,7 +726,7 @@ liquidation:
     salaire_reference: 25_meilleures_annees
     decote_par_trimestre: 0.0250
     surcote_par_trimestre: null
-    avantages_non_contributifs: [minimum_vieillesse, majoration_enfants, reversion]
+    avantages_non_contributifs: [minimum_vieillesse, minimum_de_mayotte_par_paliers, majoration_enfants, reversion]
     notes: >-
       TAUX DE LA CAISSE : 10 % à l'employeur et 4 % au salarié de
       1987 à 2011 (décret n° 2003-589, art. 21), puis l'article 4 du
@@ -725,7 +780,7 @@ liquidation:
     salaire_reference: 25_meilleures_annees
     decote_par_trimestre: 0.0250
     surcote_par_trimestre: null
-    avantages_non_contributifs: [minimum_vieillesse, majoration_enfants, reversion]
+    avantages_non_contributifs: [minimum_vieillesse, minimum_de_mayotte_par_paliers, majoration_enfants, reversion]
     notes: >-
       TAUX DE LA CAISSE : 10 % à l'employeur et 4 % au salarié de
       1987 à 2011 (décret n° 2003-589, art. 21), puis l'article 4 du

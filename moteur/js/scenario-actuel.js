@@ -100,6 +100,10 @@ export class ScenarioActuel {
     // Les règles datées du salaire annuel moyen : voir `FichesDatees`.
     this.fichesDatees = new FichesDatees(paquet);
     this.minimumContributif = new MinimumContributif(paquet, macro);
+    // Le minimum des salariés de Mayotte, ses montants datés lus de même :
+    // voir `minimumDeMayotte` (`droit/liquider.js`).
+    this.minimumDeMayotte = new MinimumContributif(
+      { minimum_contributif: paquet.minimum_de_mayotte ?? {} }, macro);
     this.decoteFonctionPublique = new DecoteFonctionPublique(paquet);
     this.decoteRegimesSpeciaux = new DecoteRegimesSpeciaux(paquet);
     // Sa référence suit les revalorisations des pensions civiles (L. 17, L. 16).

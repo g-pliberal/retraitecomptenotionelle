@@ -37,6 +37,7 @@ export const FICHES = {
   minimum_contributif: "minimum_contributif",
   minimum_garanti: "minimum_garanti",
   minimum_pension_sncf: "minimum_pension_sncf",
+  minimum_de_mayotte: "mayotte_pension_de_base",
   surcote_parentale: "surcote_parentale",
   majoration_enfants: "majoration_dix_pour_cent",
   pension_majoree_reference: "pension_majoree_reference",
@@ -1816,6 +1817,39 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
         // La pension relevée : sa réversion est portée à 54 % du minimum
         // (article 18), quoi que sa revalorisation en fasse.
         par_regime: partsSncf,
+      });
+    }
+  }
+
+  const deMayotte = liquidees.minimaDeMayotte ?? [];
+  if (avantagesNonContributifs && deMayotte.length > 0) {
+    // LE MINIMUM DE MAYOTTE (décret n° 2003-589, article 15) : la pension de
+    // vieillesse « ne peut être inférieure » au minimum, qui la remplace ; la
+    // majoration pour enfants vient après. Voir `minimumDeMayotte`.
+    let releveMayotte = 0.0;
+    for (const eligible of deMayotte) {
+      const pension = pensions[eligible.indice];
+      const { montant: minimum, fiabilite, detail } = eligible.minimum;
+      if (pension.montant < minimum) {
+        const complement = minimum - pension.montant;
+        releveMayotte += complement;
+        fiabiliteGlobale = Math.min(fiabiliteGlobale, fiabilite);
+        pensions[eligible.indice] = {
+          ...pension,
+          montant: minimum,
+          detail: `${pension.detail} = ${formatFixe(pension.montant, 2, true)} €, porté au `
+            + `${detail} = ${formatFixe(minimum, 2, true)} € par `
+            + `+ ${formatFixe(complement, 2, true)} €`,
+        };
+      }
+    }
+    if (releveMayotte > 0) {
+      total += releveMayotte;
+      avantages.push({
+        code: "minimum_de_mayotte",
+        libelle: "Minimum de pension de Mayotte",
+        montant: releveMayotte,
+        detail: "article 15 du décret n° 2003-589, aux conditions du taux plein",
       });
     }
   }

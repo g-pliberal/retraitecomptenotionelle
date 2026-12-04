@@ -1167,6 +1167,15 @@ export class MinimumContributif {
   }
 
   /**
+   * Le montant de `mesure` en vigueur le premier jour du mois, revalorisé sur
+   * le SMIC au-delà du dernier connu : `[valeur, fiabilité]`, ou null avant le
+   * premier. Le minimum de Mayotte le lit (`minimumDeMayotte`).
+   */
+  montant(mesure, annee, mois = 1) {
+    return this._enVigueur(mesure, annee, mois);
+  }
+
+  /**
    * L'allocation aux vieux travailleurs salariés en vigueur le premier jour du
    * mois, en euros par an, revalorisée sur les prix au-delà du dernier montant ;
    * `null` avant 1945. Voir `avts` du Python.

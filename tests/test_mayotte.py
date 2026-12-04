@@ -940,7 +940,8 @@ def _pension_de_l_an_2000() -> Carriere:
         1940, "H", [AnneeCarriere(annee=annee, revenu=revenu, affiliation=STATUT,
                                   trimestres_valides=4)
                     for annee, revenu in SALAIRES_DE_1987_A_1999.items()],
-        age_liquidation=60, mois_naissance=1)
+        age_liquidation=60, mois_naissance=1,
+        jour_naissance=15)
 
 
 def _cinq_meilleures(macro, annee_effet: int, mois_effet: int) -> float:
@@ -1042,7 +1043,8 @@ def test_la_liquidation_a_nouveau_ne_lit_que_les_salaires_de_la_premiere(simulat
               for annee, revenu in SALAIRES_DE_1987_A_1999.items()]
     lignes.append(AnneeCarriere(annee=2000, revenu=500.0, affiliation=STATUT,
                                 trimestres_valides=0))
-    carriere = Carriere.depuis_lignes(1940, "H", lignes, age_liquidation=60, mois_naissance=1)
+    carriere = Carriere.depuis_lignes(1940, "H", lignes, age_liquidation=60, mois_naissance=1,
+        jour_naissance=15)
     resultat = simulateur.scenario_actuel.calculer(carriere)
     servie = _mayotte(facade.faire_vivre(simulateur, carriere, resultat, 2003).regimes)
     assert servie.aujourd_hui == pytest.approx(
@@ -1059,7 +1061,8 @@ def test_sans_le_taux_plein_de_2003_la_pension_n_est_pas_liquidee_a_nouveau(simu
     carriere = Carriere.depuis_lignes(
         1940, "H", [AnneeCarriere(annee=annee, revenu=6_000.0, affiliation=STATUT,
                                   trimestres_valides=4) for annee in range(1987, 1996)],
-        age_liquidation=56, mois_naissance=1)
+        age_liquidation=56, mois_naissance=1,
+        jour_naissance=15)
     resultat = simulateur.scenario_actuel.calculer(carriere)
     servie = _mayotte(facade.faire_vivre(simulateur, carriere, resultat, 2003).regimes)
     assert servie.a_nouveau == 0.0
@@ -1073,8 +1076,9 @@ def test_une_pension_de_2003_n_est_pas_liquidee_a_nouveau(simulateur):
     carriere = Carriere.depuis_lignes(
         1943, "H", [AnneeCarriere(annee=annee, revenu=6_000.0, affiliation=STATUT,
                                   trimestres_valides=4) for annee in range(1987, 2003)],
-        age_liquidation=60, mois_naissance=1)
-    assert date_d_effet(carriere).startswith("2003-")
+        age_liquidation=60, mois_naissance=1,
+        jour_naissance=15)
+    assert date_d_effet(carriere) == "2003-02-01"
     resultat = simulateur.scenario_actuel.calculer(carriere)
     assert all(getattr(p, "liquidee_a_nouveau", None) is None
                for p in resultat.pensions_par_regime)
@@ -1098,3 +1102,153 @@ def test_seul_le_regime_de_mayotte_porte_les_deux_champs():
                 parcourir(valeur, code)
     parcourir(donnees)
     assert porteurs == {"cssm_mayotte"}
+
+
+# LE MINIMUM DE MAYOTTE (étape 1 du dossier). « Pour les assurés réunissant
+# une durée minimale d'assurance, la pension de vieillesse ne peut être
+# inférieure à un minimum fixé en pourcentage du salaire minimum [...]
+# applicable à Mayotte » (ordonnance n° 2002-411, article 14, rédaction de
+# 2003, LEGIARTI000006698325) ; « il correspond à 50 % du salaire minimum
+# garanti mensuel en vigueur à Mayotte », aux conditions du taux plein
+# (décret n° 2003-589, article 15, LEGIARTI000006781034), au prorata de la
+# durée, comme la Cnav le calcule (exemple « Minimum contributif avant le
+# 01/01/2019 - Mayotte »). Depuis le 1er janvier 2019, le montant minimal et
+# ses trois paliers (article 15, III, LEGIARTI000038016451) ; depuis le
+# 1er novembre 2023, ses montants de la rédaction du 22 octobre 2023
+# (LEGIARTI000048241284), ceux du barème de la Cnav « Montant du minimum
+# contributif - Mayotte ». Le modèle ne servait aucun minimum.
+
+
+def _petite_carriere(naissance: int, mois: int, debut: int, trimestres: int, age: float,
+                     revenu: float = 3_000.0) -> Carriere:
+    """Des années entières à `revenu` depuis `debut`, puis une année de deux
+    trimestres si le compte est impair de deux, jusqu'à `trimestres`."""
+    lignes = []
+    annee = debut
+    reste = trimestres
+    while reste > 0:
+        valides = min(4, reste)
+        lignes.append(AnneeCarriere(annee=annee, revenu=revenu * valides / 4,
+                                    affiliation=STATUT, trimestres_valides=valides))
+        reste -= valides
+        annee += 1
+    return Carriere.depuis_lignes(naissance, "H", lignes, age_liquidation=age,
+                                  mois_naissance=mois,
+                                  jour_naissance=15)
+
+
+def test_le_minimum_de_2013_porte_la_pension_a_282_75_euros_par_mois(simulateur):
+    """Exemple de la Cnav : retraite au 1er décembre 2013, 50 trimestres à
+    Mayotte, 104 requis, l'âge du taux plein atteint ; « 588,12 × 50 ÷ 104 =
+    282,75 € » par mois, 50 % du Smig mensuel de 2013 (1 176,24 €)
+    proratisé, plus avantageux que la pension calculée : 3 393,00 € par an."""
+    carriere = _petite_carriere(1948, 9, 2001, 50, 65 + 2 / 12)
+    assert date_d_effet(carriere) == "2013-12-01"
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    mayotte = _mayotte(resultat.pensions_par_regime)
+    assert mayotte.montant == pytest.approx(3_393.00, abs=0.005)
+    assert "minimum de Mayotte" in mayotte.detail
+
+
+@pytest.mark.parametrize("trimestres, cnav_mensuel", [
+    # M. Y : 50 trimestres sur 124, du tiers à la moitié.
+    (50, 439.32),
+    # M. Z : 80 sur 124, de la moitié à 70 % ; la caisse tronque au centime.
+    (80, 553.83),
+])
+def test_le_minimum_de_2021_suit_les_paliers_de_l_article_15(
+        simulateur, trimestres, cnav_mensuel):
+    """Exemples de la Cnav « Minimum contributif - Mayotte » : nés en 1956,
+    partis en 2021 à l'âge du taux plein, 124 trimestres requis, minimum de
+    645,45 € par mois au 1er janvier 2021 ; 60 % du minimum, plus 20 % (du
+    tiers à la moitié de la durée) ou 40 % (de la moitié à 70 %) du minimum
+    proratisé (article 15, III, 1° et 2°)."""
+    carriere = _petite_carriere(1956, 1, 2021 - (trimestres + 3) // 4, trimestres, 65 + 4 / 12)
+    assert date_d_effet(carriere) == "2021-06-01"
+    part = 0.20 if trimestres < 62 else 0.40
+    attendu = 12 * (0.60 * 645.45 + part * 645.45 * trimestres / 124)
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    mayotte = _mayotte(resultat.pensions_par_regime)
+    assert mayotte.montant == pytest.approx(attendu, rel=1e-9)
+    assert mayotte.montant == pytest.approx(12 * cnav_mensuel, abs=0.12)
+
+
+def test_a_70_pour_cent_de_la_duree_le_minimum_est_majore(simulateur):
+    """M. B, 111 trimestres cotisés sur 124 (90 %) : « (60 % × 705.35) +
+    [40 % × (705.35 × 111 ÷ 124)] = 675,77 € » par mois, soit 8 109,24 € par
+    an, au minimum majoré de 2021 (article 15, III, 3°)."""
+    carriere = _petite_carriere(1956, 1, 1993, 111, 65 + 4 / 12)
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    mayotte = _mayotte(resultat.pensions_par_regime)
+    assert mayotte.montant == pytest.approx(
+        12 * (0.60 * 705.35 + 0.40 * 705.35 * 111 / 124), rel=1e-9)
+    assert mayotte.montant == pytest.approx(8_109.24, abs=0.12)
+
+
+def test_sous_le_tiers_de_la_duree_le_minimum_est_proratise(simulateur):
+    """Sous le tiers de la durée de l'article 9, ni palier : le montant
+    minimal « est réduit au prorata de cette durée » (ordonnance, article 14,
+    rédaction de 2019, LEGIARTI000034110000). 30 trimestres sur 124."""
+    carriere = _petite_carriere(1956, 1, 2012, 30, 65 + 4 / 12, revenu=1_500.0)
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    assert _mayotte(resultat.pensions_par_regime).montant == pytest.approx(
+        12 * 645.45 * 30 / 124, rel=1e-9)
+
+
+def test_depuis_novembre_2023_le_minimum_est_celui_du_bareme_de_la_cnav(simulateur):
+    """Né en janvier 1958, parti à soixante-sept ans au 1er février 2025, au
+    taux plein de l'âge, 80 trimestres sur les 132 de sa génération (de la
+    moitié à 70 %) : le minimum de 8 972,30 € par an au 1er janvier 2025
+    (barème de la Cnav, circulaire 2025/8 ; rédaction du 22 octobre 2023,
+    revalorisée)."""
+    carriere = _petite_carriere(1958, 1, 2005, 80, 67)
+    assert date_d_effet(carriere) == "2025-02-01"
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    assert _mayotte(resultat.pensions_par_regime).montant == pytest.approx(
+        0.60 * 8_972.30 + 0.40 * 8_972.30 * 80 / 132, rel=1e-9)
+
+
+def test_sans_le_taux_plein_le_minimum_n_est_pas_du(simulateur):
+    """« Attribué aux personnes qui réunissent les conditions d'obtention du
+    taux plein » (article 15, I) : partie à soixante-deux ans en 2021 avec
+    80 trimestres sur 124, la pension minorée reste ce qu'elle est."""
+    carriere = _petite_carriere(1956, 1, 2008, 80, 62)
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    mayotte = _mayotte(resultat.pensions_par_regime)
+    assert "minimum de Mayotte" not in mayotte.detail
+    assert mayotte.montant < 0.60 * 12 * 645.45
+
+
+def test_la_pension_liquidee_a_nouveau_en_2003_est_portee_au_minimum(simulateur):
+    """La liquidation à nouveau de 2003 suit « les règles établies par le
+    présent titre » (ordonnance, article 21, I), le minimum de l'article 14
+    compris : 3 000 € par an de 1987 à 1999, parti en février 2000, 52
+    trimestres sur 64 ; 50 % du Smig mensuel du 1er janvier 2003 (510,38 €)
+    × 12 × 52/64 passe la pension recalculée."""
+    import facade
+    carriere = Carriere.depuis_lignes(
+        1940, "H", [AnneeCarriere(annee=annee, revenu=3_000.0, affiliation=STATUT,
+                                  trimestres_valides=4) for annee in range(1987, 2000)],
+        age_liquidation=60, mois_naissance=1,
+        jour_naissance=15)
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    servie = _mayotte(facade.faire_vivre(simulateur, carriere, resultat, 2003).regimes)
+    minimum = 0.50 * 510.38 * 12 * 52 / 64
+    assert 0.50 * 52 / 64 * _cinq_meilleures(simulateur.macro, 2003, 1) / 2 < minimum
+    assert servie.aujourd_hui == pytest.approx(minimum, rel=1e-9)
+
+
+@pytest.mark.parametrize("trimestres, attendu_mensuel", [
+    # Le tiers juste de 120 : « supérieure ou égale au tiers » (III, 1°).
+    (40, 0.60 * 645.45 + 0.20 * 645.45 * 40 / 120),
+    # 70 % juste : le montant majoré (III, 3°).
+    (84, 0.60 * 705.35 + 0.40 * 705.35 * 84 / 120),
+])
+def test_les_bornes_des_paliers_sont_comprises(simulateur, trimestres, attendu_mensuel):
+    """Né en janvier 1955, 120 trimestres requis (article 9), parti en juin
+    2021 au taux plein de l'âge : à la borne, le palier du dessus."""
+    carriere = _petite_carriere(1955, 1, 2021 - (trimestres + 3) // 4, trimestres, 66)
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    assert date_d_effet(carriere).startswith("2021-")
+    assert _mayotte(resultat.pensions_par_regime).montant == pytest.approx(
+        12 * attendu_mensuel, rel=1e-9)

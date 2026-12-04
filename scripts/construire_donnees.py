@@ -46,6 +46,7 @@ from retraite_notionnelle.donnees.caracteristiques import CaracteristiquesRetrai
 from retraite_notionnelle.donnees.credits_ministeres import CreditsMinisteres  # noqa: E402
 from retraite_notionnelle.donnees.assiette import POSTES_ASSIETTE  # noqa: E402
 from retraite_notionnelle.donnees.chargement import (  # noqa: E402
+    Fiabilite,
     SerieAnnuelle,
     charger_accords_internationaux,
     charger_serie_annuelle,
@@ -1929,6 +1930,23 @@ def _minimum_contributif() -> dict:
     }
 
 
+def _minimum_de_mayotte() -> dict:
+    """Les montants datés du minimum de pension des salariés de Mayotte et de
+    sa majoration, en euros par an (décret n° 2003-589, article 15 ;
+    `legislation/mayotte_minimum.csv`), que le moteur lit comme ceux du
+    minimum contributif (`MinimumContributif`)."""
+    import csv
+
+    chemin = DONNEES / "reference" / "legislation" / "mayotte_minimum.csv"
+    montants: dict[str, list] = {}
+    with chemin.open(encoding="utf-8") as flux:
+        for ligne in csv.DictReader(l for l in flux if not l.lstrip().startswith("#")):
+            montants.setdefault(ligne["mesure"], []).append([
+                ligne["date"], float(ligne["valeur"]),
+                int(Fiabilite.depuis_texte(ligne["fiabilite"]))])
+    return {"montants": {mesure: sorted(datees) for mesure, datees in sorted(montants.items())}}
+
+
 def _pension_majoree_reference() -> dict:
     """Les montants datés de la pension majorée de référence des non-salariés
     agricoles et des plafonds de son écrêtement, et la fiche dont le moteur lit
@@ -2927,6 +2945,7 @@ def construire(bilan: bytes, agregats: bytes) -> bytes:
         "contribution_employeur_militaires": _contribution_employeur_militaires(),
         "contribution_etat_retraite_seule": _contribution_etat_retraite_seule(),
         "minimum_contributif": _minimum_contributif(),
+        "minimum_de_mayotte": _minimum_de_mayotte(),
         "pension_majoree_reference": _pension_majoree_reference(),
         "complement_differentiel_rco": _complement_differentiel_rco(),
         "cultes_maximum_pension": _maximum_des_cultes(),

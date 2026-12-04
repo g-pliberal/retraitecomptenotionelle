@@ -1,0 +1,64 @@
+# Le minimum de pension des salariés de Mayotte, en euros par an
+# ---------------------------------------------------------------
+# source_id: cnav_mayotte
+#
+# DE 2003 À 2018, « 50 % du salaire minimum garanti mensuel en vigueur à
+# Mayotte » (décret n° 2003-589, article 15, LEGIARTI000006781034 et
+# LEGIARTI000026514433), aux conditions du taux plein, au prorata de la durée
+# (exemple Cnav « Minimum contributif avant le 01/01/2019 - Mayotte ») : le
+# Smig mensuel est celui du barème de la Cnav « Smic mensuel - Mayotte », 169
+# heures jusqu'en 2017, 151,67 depuis 2018, à chaque relèvement ; aucune ligne
+# de minimum majoré.
+#
+# DEPUIS 2019, le montant minimal et le montant majoré de l'article 15, II
+# (LEGIARTI000038016451), « revalorisés aux mêmes dates et dans les mêmes
+# conditions que celles prévues pour les pensions » : 2019 au texte, 2021 à
+# l'exemple de la Cnav, 2020, 2022 et le 1er janvier 2023 revalorisés au
+# coefficient des pensions, fiabilité `estimee`, la Cnav n'en publiant pas le
+# barème. DEPUIS LE 1er NOVEMBRE 2023, la rédaction du 22 octobre 2023
+# (LEGIARTI000048241284 : 53,74264 % de 1 820 heures du Smic de Mayotte, et
+# 10 170,86 € majoré), puis le barème de la Cnav « Montant du minimum
+# contributif » de Mayotte, à chaque 1er janvier.
+#
+# Le moteur lit le montant en vigueur le premier jour du mois de la date
+# d'effet (`MinimumContributif`, paquet `minimum_de_mayotte`).
+date,mesure,valeur,fiabilite,source
+2003-01-01,minimum,3062.28,haute,"50 % du Smig mensuel de Mayotte, 510.38 € (Cnav, Smic mensuel - Mayotte), × 12"
+2003-07-01,minimum,3204.24,haute,"50 % du Smig mensuel de Mayotte, 534.04 € (Cnav, Smic mensuel - Mayotte), × 12"
+2004-01-01,minimum,3295.50,haute,"50 % du Smig mensuel de Mayotte, 549.25 € (Cnav, Smic mensuel - Mayotte), × 12"
+2004-07-01,minimum,3528.72,haute,"50 % du Smig mensuel de Mayotte, 588.12 € (Cnav, Smic mensuel - Mayotte), × 12"
+2005-07-01,minimum,3883.62,haute,"50 % du Smig mensuel de Mayotte, 647.27 € (Cnav, Smic mensuel - Mayotte), × 12"
+2006-07-01,minimum,4238.52,haute,"50 % du Smig mensuel de Mayotte, 706.42 € (Cnav, Smic mensuel - Mayotte), × 12"
+2007-07-01,minimum,4958.46,haute,"50 % du Smig mensuel de Mayotte, 826.41 € (Cnav, Smic mensuel - Mayotte), × 12"
+2008-07-01,minimum,5566.86,haute,"50 % du Smig mensuel de Mayotte, 927.81 € (Cnav, Smic mensuel - Mayotte), × 12"
+2009-07-01,minimum,6013.02,haute,"50 % du Smig mensuel de Mayotte, 1002.17 € (Cnav, Smic mensuel - Mayotte), × 12"
+2010-07-01,minimum,6418.62,haute,"50 % du Smig mensuel de Mayotte, 1069.77 € (Cnav, Smic mensuel - Mayotte), × 12"
+2011-01-01,minimum,6520.02,haute,"50 % du Smig mensuel de Mayotte, 1086.67 € (Cnav, Smic mensuel - Mayotte), × 12"
+2012-01-01,minimum,6783.66,haute,"50 % du Smig mensuel de Mayotte, 1130.61 € (Cnav, Smic mensuel - Mayotte), × 12"
+2012-07-01,minimum,6925.62,haute,"50 % du Smig mensuel de Mayotte, 1154.27 € (Cnav, Smic mensuel - Mayotte), × 12"
+2013-01-01,minimum,7057.44,haute,"50 % du Smig mensuel de Mayotte, 1176.24 € (Cnav, Smic mensuel - Mayotte), × 12"
+2014-01-01,minimum,7209.54,haute,"50 % du Smig mensuel de Mayotte, 1201.59 € (Cnav, Smic mensuel - Mayotte), × 12"
+2015-01-01,minimum,7361.64,haute,"50 % du Smig mensuel de Mayotte, 1226.94 € (Cnav, Smic mensuel - Mayotte), × 12"
+2016-01-01,minimum,7402.20,haute,"50 % du Smig mensuel de Mayotte, 1233.70 € (Cnav, Smic mensuel - Mayotte), × 12"
+2017-01-01,minimum,7473.18,haute,"50 % du Smig mensuel de Mayotte, 1245.53 € (Cnav, Smic mensuel - Mayotte), × 12"
+2018-01-01,minimum,6788.58,haute,"50 % du Smig mensuel de Mayotte, 1131.43 € (Cnav, Smic mensuel - Mayotte), × 12"
+2019-01-01,minimum,7638.36,haute,"55,44 % × 151,67 h × 7,57 €, × 12 (art. 15, II, 2019)"
+2019-01-01,minimum_majore,8347.09,haute,"art. 15, II, rédaction du 1er janvier 2019"
+2020-01-01,minimum,7714.74,estimee,"2019 revalorisé de 1,0 % (L. 161-23-1 ; loi n° 2019-1446, art. 81)"
+2020-01-01,minimum_majore,8430.56,estimee,"2019 revalorisé de 1,0 % (L. 161-23-1 ; loi n° 2019-1446, art. 81)"
+2021-01-01,minimum,7745.40,haute,"645,45 € par mois, × 12 (exemple Cnav « Minimum contributif - Mayotte »)"
+2021-01-01,minimum_majore,8464.20,haute,"705,35 € par mois, × 12 (même exemple)"
+2022-01-01,minimum,7830.60,estimee,"revalorisé de 1,1 % (L. 161-25)"
+2022-01-01,minimum_majore,8557.31,estimee,"revalorisé de 1,1 % (L. 161-25)"
+2022-07-01,minimum,8143.82,estimee,"revalorisé de 4,0 % (loi n° 2022-1158, art. 9)"
+2022-07-01,minimum_majore,8899.60,estimee,"revalorisé de 4,0 % (loi n° 2022-1158, art. 9)"
+2023-01-01,minimum,8208.97,estimee,"revalorisé de 0,8 % (L. 161-25)"
+2023-01-01,minimum_majore,8970.80,estimee,"revalorisé de 0,8 % (L. 161-25)"
+2023-11-01,minimum,8509.61,haute,"art. 15, II, rédaction du 22 octobre 2023 ; Cnav, circulaire 2024/4"
+2023-11-01,minimum_majore,10170.86,haute,"art. 15, II, rédaction du 22 octobre 2023 ; Cnav, circulaire 2024/4"
+2024-01-01,minimum,8796.38,haute,"Cnav, circulaires 2024/3 et 2024/21"
+2024-01-01,minimum_majore,10513.61,haute,"Cnav, circulaires 2024/3 et 2024/21"
+2025-01-01,minimum,8972.30,haute,"Cnav, circulaire 2025/8"
+2025-01-01,minimum_majore,10723.88,haute,"Cnav, circulaire 2025/8"
+2026-01-01,minimum,9075.50,haute,"Cnav, circulaire 2025/34"
+2026-01-01,minimum_majore,10847.22,haute,"Cnav, circulaire 2025/34"

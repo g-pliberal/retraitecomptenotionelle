@@ -129,7 +129,7 @@ export const COTISATIONS_DE_BASE_DU_CHEF = [[800, 0.0332, 0.0332], [600, 0.1155,
 export class Pensions {
   constructor({ personne, regimes, minimum, garanti, requis, taux, fiabilite,
     agricole = null, plafonds = [], allocationsViageres = [], anticipations = [], surcotesDesPoints = [],
-    supplements = [], minimaDePension = [] }) {
+    supplements = [], minimaDePension = [], minimaDeMayotte = [] }) {
     this.personne = personne;
     this.regimes = regimes;
     this.minimum = minimum;
@@ -174,6 +174,11 @@ export class Pensions {
      * `{indice, ouvert}` (`minimumDePensionOuvert`).
      */
     this.minimaDePension = minimaDePension;
+    /**
+     * Les pensions de Mayotte que leur minimum relève : `{indice, minimum}`
+     * (`minimumDeMayotte`).
+     */
+    this.minimaDeMayotte = minimaDeMayotte;
   }
 
   /** Les pensions, telles que le schéma de l'étape les décrit. */
@@ -230,6 +235,11 @@ export class Pensions {
     }
     for (const eligible of this.minimaDePension) {
       regimes[eligible.indice].minimum_de_pension = { ouvert: eligible.ouvert };
+    }
+    for (const eligible of this.minimaDeMayotte) {
+      regimes[eligible.indice].minimum_de_mayotte = {
+        montant: eligible.minimum.montant, detail: eligible.minimum.detail,
+      };
     }
     return {
       schema_version: SCHEMA_VERSION, personne: this.personne, regimes,
@@ -288,6 +298,8 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
   const eligiblesGaranti = [];
   // Les pensions de la SNCF que le minimum de pension peut relever.
   const eligiblesMinimumDePension = [];
+  // Les pensions de Mayotte que leur minimum relève : `{indice, minimum}`.
+  const eligiblesMinimumDeMayotte = [];
   // Les pensions du code des pensions, que le plafond de L. 18 borne.
   const eligiblesPlafond = [];
   // Les pensions proportionnelles du code de 1948, que l'article 18, V, ne
@@ -1298,6 +1310,19 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         eligiblesMinimumDePension.push({ indice: indicePension, ouvert });
       }
     }
+    const regleDeMayotte = regleDuMinimumDeMayotte(periode);
+    if (regleDeMayotte !== null && (trimestres >= requis
+        || ageLiquidation >= ouvrir.ageTauxPlein(moteur, periode, carriere)
+        || invalidite.tauxPleinDeLInapte(moteur, code, carriere, ageLiquidation)
+        || regimesDuHandicap.has(code))) {
+      // LE MINIMUM DE MAYOTTE, aux conditions du taux plein (décret
+      // n° 2003-589, article 15, I) : l'étape qui complète y porte la pension.
+      const minimum = minimumDeMayotte(moteur, regleDeMayotte, anneeLiquidation,
+        carriere.moisLiquidation, trimestresRegime, proratisation);
+      if (minimum !== null) {
+        eligiblesMinimumDeMayotte.push({ indice: indicePension, minimum });
+      }
+    }
     if (REGIMES_CODE_DES_PENSIONS.has(code) && !forfaitaire) {
       // LE PLAFOND DE L. 18 : la pension majorée pour enfants ne peut excéder
       // le traitement ou la solde qui l'a liquidée. Voir le Python.
@@ -1363,7 +1388,8 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
     // nomme : voir `liquideeANouveau`.
     const aNouveau = periode.liquidee_a_nouveau_le
       ? liquideeANouveau(moteur, code, carriere, periode.liquidee_a_nouveau_le,
-        trimestres, trimestresRegime, ageLiquidation, avpf, membres)
+        trimestres, trimestresRegime, ageLiquidation, avpf, membres,
+        contexte === null || !contexte.neutralise("avantages_non_contributifs"))
       : null;
     pensions.push({
       regime: code,
@@ -1411,6 +1437,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
     surcotesDesPoints,
     supplements: eligiblesSupplement,
     minimaDePension: eligiblesMinimumDePension,
+    minimaDeMayotte: eligiblesMinimumDeMayotte,
   });
 }
 
@@ -1490,6 +1517,67 @@ function releverAuTalon(moteur, carriere, anneeLiquidation, pensions, navigants)
   const estimee = (version.parametres.annees_estimees ?? []).map(Number).includes(anneeLiquidation)
     || (publiees.length > 0 && anneeLiquidation > Math.max(...publiees));
   return estimee ? Fiabilite.ESTIMEE : null;
+}
+
+/**
+ * La règle du minimum de Mayotte que la période sert, ou null : « prorata »,
+ * le minimum de 2003 à 2018 au prorata de la durée, « paliers », celui de
+ * l'article 15, III, depuis 2019.
+ */
+export function regleDuMinimumDeMayotte(periode) {
+  const avantages = periode.avantages_non_contributifs ?? [];
+  if (avantages.includes("minimum_de_mayotte_par_paliers")) {
+    return "paliers";
+  }
+  return avantages.includes("minimum_de_mayotte") ? "prorata" : null;
+}
+
+/**
+ * Le minimum de Mayotte d'une pension prenant effet le premier jour de ce
+ * mois, en euros par an : `{montant, fiabilite, detail}`, ou null avant le
+ * premier montant connu. La durée est celle du régime, rapportée à la durée
+ * requise (article 9), bornée à un.
+ *
+ * De 2003 à 2018, « 50 % du salaire minimum garanti mensuel en vigueur à
+ * Mayotte » (décret n° 2003-589, article 15, rédaction de 2003), au prorata
+ * de la durée, comme la Cnav le calcule (exemple « Minimum contributif avant
+ * le 01/01/2019 - Mayotte »). Depuis 2019, le montant minimal, réduit au
+ * prorata sous le tiers de la durée (ordonnance n° 2002-411, article 14),
+ * puis 60 % du montant plus 20 % du montant proratisé du tiers à la moitié,
+ * 40 % de la moitié à 70 %, et du montant MAJORÉ à 70 % et au-delà (article
+ * 15, III, 1° à 3°). Les montants : `legislation/mayotte_minimum.csv`.
+ */
+export function minimumDeMayotte(moteur, regle, annee, mois, trimestresRegime, proratisation) {
+  const lu = moteur.minimumDeMayotte.montant("minimum", annee, mois);
+  if (lu === null || !(proratisation > 0)) {
+    return null;
+  }
+  const [base, fiabilite] = lu;
+  const duree = Math.min(trimestresRegime / proratisation, 1.0);
+  const fraction = `${trimestresRegime}/${proratisation}`;
+  if (regle === "prorata" || duree < 1 / 3) {
+    return {
+      montant: base * duree, fiabilite,
+      detail: `minimum de Mayotte ${formatFixe(base, 2, true)} € × ${fraction}`,
+    };
+  }
+  let montant = base;
+  let nom = "minimum de Mayotte";
+  let fiabiliteLue = fiabilite;
+  if (duree >= 0.7) {
+    const majore = moteur.minimumDeMayotte.montant("minimum_majore", annee, mois);
+    if (majore !== null) {
+      [montant, fiabiliteLue] = [majore[0], Math.min(fiabilite, majore[1])];
+      nom = "minimum majoré de Mayotte";
+    }
+  }
+  const part = duree < 0.5 ? 0.2 : 0.4;
+  return {
+    montant: 0.6 * montant + part * montant * duree,
+    fiabilite: fiabiliteLue,
+    detail: `${nom} ${formatFixe(montant, 2, true)} € × (60 % + `
+      + `${part < 0.3 ? 20 : 40} % × ${fraction})`,
+  };
 }
 
 /**
@@ -3283,7 +3371,7 @@ export function moyenneSelonLaRegle(regle, valeurs, trimestres, validantes, nomb
  * lecture.
  */
 export function liquideeANouveau(moteur, code, carriere, le, trimestres, trimestresRegime,
-  ageLiquidation, avpf, membres) {
+  ageLiquidation, avpf, membres, avecMinimum = true) {
   const nouvelle = moteur.catalogue.obtenir(code).aLaDate(le);
   if (nouvelle === null) {
     return null;
@@ -3300,8 +3388,19 @@ export function liquideeANouveau(moteur, code, carriere, le, trimestres, trimest
     ["plafonnee", "tranche_1", "tranche_a"].includes(nouvelle.assiette),
     carriere.annee_naissance, avpf, membres, 0, null, null, false, false, null, null,
     carriere.anneeLiquidation);
-  return [le, salaire * (nouvelle.taux_plein || 0.5)
-    * Math.min(trimestresRegime / proratisation, 1.0)];
+  let montant = salaire * (nouvelle.taux_plein || 0.5)
+    * Math.min(trimestresRegime / proratisation, 1.0);
+  // Le minimum de Mayotte compte parmi « les règles établies par le présent
+  // titre » (article 14) : la pension liquidée à nouveau y est portée.
+  const regle = regleDuMinimumDeMayotte(nouvelle);
+  if (avecMinimum && regle !== null) {
+    const minimum = minimumDeMayotte(moteur, regle, annee, Number(le.slice(5, 7)),
+      trimestresRegime, proratisation);
+    if (minimum !== null) {
+      montant = Math.max(montant, minimum.montant);
+    }
+  }
+  return [le, montant];
 }
 
 /**
