@@ -2436,7 +2436,7 @@ inventaire:
     famille: special
     population: Agents de la CCI de Paris, jusqu'au 31 décembre 2005
     creation: 1949
-    fermeture: 2005
+    fermeture: 2006
     extinction: 2006
     succede_a: []
     integre_dans: regime_general

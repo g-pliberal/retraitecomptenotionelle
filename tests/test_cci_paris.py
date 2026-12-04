@@ -184,6 +184,24 @@ def test_depuis_2006_les_annees_de_la_chambre_sont_retablies_au_droit_commun(s, 
         c: round(p.montant, 2) for c, p in attendu.items()}
 
 
+def test_en_2005_le_regime_special_liquide_seul_ses_annees(s, plafonds):
+    """Né en janvier 1945, salarié de 1963 à 1974, à la chambre de 1975 à 2004,
+    pension au 1er février 2005 : le régime spécial vit jusqu'au 31 décembre
+    2005 (loi n° 2005-882, art. 70, I) et liquide ses seules années, le
+    régime général les siennes. Trente ans de chambre : vingt-trois annuités
+    d'avant 1998 à 2 %, sept depuis à 1,8 %, soit 92 + 28 × 160 / 177,78 =
+    117,2 trimestres sur 160 (titre A, 80 % en quarante annuités) ; douze ans
+    de privé, 48 trimestres au régime général."""
+    lignes = _annees(PRIVE, 1963, 1974, plafonds) + _annees(STATUT, 1975, 2004, plafonds)
+    pensions = _pensions(s, 1945, lignes)
+    cci = pensions[REGIME]
+    assert "ensemble" not in cci.detail
+    assert "117.2/160" in cci.detail
+    assert cci.montant == pytest.approx(_salaire_de_reference(cci) * 0.80 * 117.2 / 160, rel=1e-4)
+    assert "regime_general" in pensions
+    assert "× 48/" in pensions["regime_general"].detail
+
+
 # -- la cotisation ---------------------------------------------------------------
 
 def test_la_retenue_de_1995_est_de_8_35_sur_27_93(s):

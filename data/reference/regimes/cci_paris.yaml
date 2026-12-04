@@ -26,7 +26,7 @@ population: >-
 # « depuis 1949 » : question écrite n° 68289 (Assemblée nationale, 12e
 # législature), dans le texte de la question, non de la réponse.
 creation: 1949
-fermeture: 2005
+fermeture: 2006   # ouvert aux agents jusqu'au 31 décembre 2005 (loi n° 2005-882, art. 70, I)
 extinction: 2006
 succede_a: []
 integre_dans: regime_general
