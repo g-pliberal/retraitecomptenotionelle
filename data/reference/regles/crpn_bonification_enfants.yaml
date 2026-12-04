@@ -9,7 +9,7 @@ domaine: enfants
 regimes: [crpnpac, crpnpac_tranche_2]
 etape: liquider_chaque_regime
 face: droit
-etat: manquante
+etat: approchee
 lit:
 - les enfants eus ou adoptés par l'affilié, et, depuis 2013, ceux qu'il a élevés et eus à
   sa charge neuf ans avant leurs vingt et un ans, pendant son affiliation cotisée
@@ -21,11 +21,45 @@ ecrit:
 dates_qui_decident:
 - liquidation.date_effet
 effet: >-
-  Les navigants parents de trois enfants, que le modèle liquide sans bonification : 120,15
-  € par mois en 2026 pour vingt-cinq annuités (1 441,80 € par an) ; né le 10 février 1971,
-  entré à vingt-cinq ans, parti le 1er mars 2026 avec trente annuités et trois enfants, il
-  reçoit du modèle 16 911,54 € par an de la caisse, comme sans enfant (essai du 24
-  novembre 2026), quand le texte y ajoute 1 441,80 €.
+  Les navigants parents de trois enfants : 120,15 € par mois en 2026 pour vingt-cinq
+  annuités (1 441,80 € par an), avant la décote, que la caisse y applique ; né le 10 février 1971, entré à vingt-cinq
+  ans à 0,8 fois le salaire moyen, parti le 1er mars 2026 avec trente annuités et trois
+  enfants, il reçoit 29 129,54 € par an de la caisse au lieu de 27 687,74 € (talon
+  compris, essai du 4 décembre 2026) ; né en 1950, parti à cinquante ans en 2000,
+  9 991,97 € au lieu de 9 748,27 € (+2,5 %).
+approximations:
+- version: [plafond_mensuel_de_2005, enfants_eleves_de_2013]
+  ecart: >-
+    les annuités sont celles que le modèle compte à la caisse, au trimestre, cotisées ou
+    rachetées ; le texte compte jusqu'au 31 octobre 2023 toute annuité validée, gratuite
+    comprise, que la saisie ne distingue pas
+  effet: non mesuré ; ne joue que sous vingt-cinq annuités
+- version: [plafond_mensuel_de_2005, enfants_eleves_de_2013]
+  ecart: >-
+    le plafond est celui de l'année d'effet, puis la bonification suit la revalorisation
+    de la pension ; jusqu'au 31 octobre 2023, le texte prend le plafond « en vigueur »,
+    que la bonification servie peut suivre chaque année
+  effet: >-
+    non mesuré ; nul à la liquidation, l'écart entre la hausse du plafond et la
+    revalorisation des pensions après
+- version: [part_de_la_premiere_tranche_de_1984, plafond_mensuel_de_2005]
+  ecart: >-
+    les enfants sont ceux que la carrière déclare, sans distinguer l'enfant élevé, qui ne
+    compte que depuis le 2 janvier 2013, de l'enfant eu ou adopté
+  effet: non mesuré ; ne joue que pour qui a élevé sans les avoir eus certains des trois
+- version: [plafond_mensuel_de_2005, enfants_eleves_de_2013]
+  ecart: >-
+    la bonification s'ajoute à la pension relevée au talon, et non au talon lui-même : ni
+    le texte ni les notices ne tranchent ; la page du SNPNC la dit « versée en plus de la
+    pension », le talon comparé à « la pension cotisée »
+  effet: >-
+    jusqu'à la bonification entière, 1 441,80 € par an en 2026, pour qui est sous le talon
+- version: [plafond_mensuel_de_2005, enfants_eleves_de_2013]
+  ecart: >-
+    la bonification entre dans la pension de la caisse : la décomposition contributive la
+    compte contributive, ou, si une majoration de durée la neutralise, à cette majoration,
+    comme le talon
+  effet: aucun sur la pension servie ; la part non contributive en est sous-estimée
 sources:
   lu_le: 2026-11-24
   prochaine_relecture: 2027-06-30
@@ -65,6 +99,10 @@ sources:
     novembre 2023 (R. 6527-45). La caisse applique aussi la décote à la bonification, que
     le texte, qui majore « la pension », permet de lire ainsi.
   a_relire:
+  - >-
+    La réversion : R. 426-19 visait les trois premiers alinéas de R. 426-16-1 ;
+    R. 6527-55, rédaction du 1er octobre 2024, vise R. 6527-34, R. 6527-43 et R. 6527-46,
+    non R. 6527-45. Le modèle reverse la pension bonifiée.
   - >-
     La part de la première tranche majorée de 2,5 % de 1984 à 2004 : avant ou après la
     limite de vingt-cinq annuités, et l'enfant adopté, que la rédaction de 2005 nomme
@@ -214,6 +252,7 @@ versions:
       taux_du_plafond_mensuel_par_annuite: 0.0012
       annees_d_education: 9
       age_de_l_enfant: 21
+      code_des_transports_depuis: 2023-11-01
   exemples: aucun trouvé
   exemples_cherches: >-
     le 24 novembre 2026 : les barèmes 2026 de la caisse donnent « Bonification : montant
@@ -226,21 +265,28 @@ reformes:
 - navigants_2005
 code:
   moteur: >-
-    la règle manque : la pension de la caisse est liquidée sans bonification, dans les
-    deux moteurs, et trois enfants ne la changent pas (la fiche de régime ne porte que la
-    réversion dans ses avantages non contributifs) ; elle entrera dans la liquidation de
-    chaque régime, avec les enfants que la carrière déclare.
+    depuis le 4 décembre 2026, la liquidation de chaque régime majore la pension de la
+    première tranche de la caisse, relevée au talon le cas échéant, de la bonification de
+    la version de la date d'effet, pour le nombre d'enfants que la carrière déclare : de
+    1984 à 2004, 2,5 % de la pension de la première tranche ; depuis 2005, 0,12 % du
+    plafond de l'année d'effet par annuité cotisée ou rachetée, vingt-cinq au plus,
+    décote faite, comme la caisse. Approchée (voir approximations) ; retirée quand les
+    avantages non contributifs sont neutralisés.
   javascript: >-
-    moteur/js/droit/liquider.js : liquiderChaqueRegime
+    moteur/js/droit/liquider.js : bonificationDesNavigants, bonifierPourEnfants
   parametres: >-
     contenu.parametres de chaque version : enfants_minimum,
     majoration_de_la_premiere_tranche, annuites_maximum,
-    taux_du_plafond_mensuel_par_annuite, annees_d_education, age_de_l_enfant ;
-    regimes/crpnpac.yaml, regimes/crpnpac_tranche_2.yaml : avantages_non_contributifs
-  tests: [tests/test_crpn_par_version.py]
+    taux_du_plafond_mensuel_par_annuite, annees_d_education, age_de_l_enfant,
+    code_des_transports_depuis
+  tests: [tests/test_crpn_par_version.py, tests/js/crpn-bonification-enfants.test.js,
+    tests/test_crpn_bonification_enfants.py]
 historique:
 - >-
   2026-11-24 — la fiche naît (note de décision 0009) : la bonification pour trois
   enfants, que la fiche crpn_pension_des_navigants disait en prose et en approximation, se
   découpe en versions, des 2,5 % de la première tranche de 1984 aux enfants élevés de
   2013 ; elle reste manquante.
+- >-
+  2026-12-04 — le moteur lit la fiche (action 191) : 2,5 % de la première tranche de 1984
+  à 2004, 0,12 % du plafond par annuité depuis 2005, décote faite, comme la caisse.

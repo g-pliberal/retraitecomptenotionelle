@@ -251,6 +251,7 @@ avantages:
       - majoration_enfants_regimes_speciaux
       - sections_liberales_majoration_enfants
       - marins_bonification_enfants
+      - crpn_bonification_enfants
     creation: 1945
     fin: null
     regimes: tous les régimes de base, Agirc-Arrco, Ircantec

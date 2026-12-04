@@ -1498,6 +1498,11 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
     fiabiliteGlobale = Math.min(fiabiliteGlobale, releverAuTalon(
       moteur, carriere, anneeLiquidation, pensions, navigants) ?? fiabiliteGlobale);
   }
+  // La bonification pour enfants, un avantage non contributif aussi, majore la
+  // pension, relevée au talon le cas échéant (« la pension est majorée »).
+  if (avecLeTalon && navigants.length) {
+    bonifierPourEnfants(moteur, carriere, anneeLiquidation, pensions, navigants);
+  }
 
   return new Pensions({
     personne: carriere.personne,
@@ -1594,6 +1599,72 @@ function releverAuTalon(moteur, carriere, anneeLiquidation, pensions, navigants)
   const estimee = (version.parametres.annees_estimees ?? []).map(Number).includes(anneeLiquidation)
     || (publiees.length > 0 && anneeLiquidation > Math.max(...publiees));
   return estimee ? Fiabilite.ESTIMEE : null;
+}
+
+/**
+ * La bonification pour enfants des navigants (fiche
+ * `crpn_bonification_enfants`), que `FichesDatees` lit à la date d'effet.
+ */
+const FICHE_DE_LA_BONIFICATION = "crpn_bonification_enfants";
+
+/**
+ * La bonification annuelle, avant décote, d'une pension des navigants :
+ * `null` sans version, ou sous `enfants_minimum` enfants. De 1984 à 2004,
+ * une part de `premiereTranche`, la pension de la première tranche
+ * (R. 426-16-1, rédaction de 1984) ; depuis 2005, une part du plafond
+ * mensuel par annuité, `annuites_maximum` au plus, douze mois par an, soit la
+ * même part du plafond annuel `plafondAnnuel` (R. 426-16-1, rédaction de
+ * 2005, puis R. 6527-45).
+ */
+export function bonificationDesNavigants(regle, trimestres, enfants, plafondAnnuel,
+  premiereTranche) {
+  if (regle === null || regle.enfants_minimum == null
+      || !(enfants >= Number(regle.enfants_minimum))) {
+    return null;
+  }
+  if (regle.majoration_de_la_premiere_tranche != null) {
+    return Number(regle.majoration_de_la_premiere_tranche) * premiereTranche;
+  }
+  if (regle.annuites_maximum == null || regle.taux_du_plafond_mensuel_par_annuite == null) {
+    return null;
+  }
+  const annuites = Math.min(trimestres / 4, Number(regle.annuites_maximum));
+  return Number(regle.taux_du_plafond_mensuel_par_annuite) * annuites * plafondAnnuel;
+}
+
+/**
+ * Majore de la bonification pour enfants la pension de la première tranche
+ * de la caisse des navigants. Depuis 2005, la caisse retranche la décote de
+ * la bonification (notice 3125 : « - décote éventuelle ») ; de 1984 à 2004,
+ * la majoration porte sur la part de la première tranche telle qu'elle est
+ * servie. Les enfants sont ceux de la carrière, eus, adoptés ou élevés.
+ */
+function bonifierPourEnfants(moteur, carriere, anneeLiquidation, pensions, navigants) {
+  const regle = moteur.fichesDatees.regle(FICHE_DE_LA_BONIFICATION, dateDEffet(carriere));
+  const premiere = navigants.find((n) => pensions[n.indice].regime === REGIMES_DU_TALON[0]);
+  if (regle === null || premiere === undefined || premiere.facteurDecote <= 0) {
+    return;
+  }
+  const pension = pensions[premiere.indice];
+  const parTranche = regle.majoration_de_la_premiere_tranche != null;
+  const avantDecote = bonificationDesNavigants(regle, premiere.trimestres,
+    carriere.nombre_enfants, moteur.macro.plafond_securite_sociale.valeur(anneeLiquidation),
+    pension.montant);
+  if (avantDecote === null || avantDecote <= 0) {
+    return;
+  }
+  const bonification = parTranche ? avantDecote : avantDecote * premiere.facteurDecote;
+  // R. 426-16-1, puis R. 6527-45 du code des transports, depuis le jour que la
+  // version dit (`code_des_transports_depuis`).
+  const depuis = regle.code_des_transports_depuis ?? null;
+  const article = depuis !== null && dateDEffet(carriere) >= String(depuis)
+    ? "R. 6527-45" : "R. 426-16-1";
+  pension.montant += bonification;
+  pension.detail += `, bonifiée pour ${carriere.nombre_enfants} enfants`
+    + (parTranche ? " (2,5 % de la première tranche, R. 426-16-1)"
+      : ` (0,12 % du plafond mensuel par annuité, ${Math.min(premiere.trimestres / 4,
+        Number(regle.annuites_maximum))} annuités, ${article})`)
+    + ` : + ${formatFixe(bonification, 2, true)} €`;
 }
 
 /**

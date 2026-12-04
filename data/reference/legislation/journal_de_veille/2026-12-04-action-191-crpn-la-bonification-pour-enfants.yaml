@@ -1,0 +1,15 @@
+date: "2026-12-04"
+session: "action 191 : la bonification pour trois enfants de la caisse des navigants, lue dans la fiche crpn_bonification_enfants"
+consulte: >-
+  La fiche crpn_bonification_enfants, ses citations de R. 426-16-1 (rédactions
+  de 1984, 1990, 1995, 2005, 2012, 2013 et 2018) et de R. 6527-45 du code des
+  transports ; la page « La bonification pour enfants » de la caisse, relue le
+  4 décembre 2026 (« Plafond mensuel Sécurité sociale X 0,12 % X annuités
+  cotisées (limitées à 25) »). veille_droit.py ne signale rien de la caisse.
+trouve: >-
+  Le modèle liquidait la pension sans bonification. Trois enfants, trente
+  annuités, départ en mars 2026 : 29 129,54 € au lieu de 27 687,74 €. Détail :
+  docs/feuille_de_route/191/2026-12-04-crpn-la-bonification-pour-enfants.md.
+reste: >-
+  Le plafond « en vigueur » qui suit la bonification servie jusqu'au 31 octobre
+  2023 ; l'enfant élevé avant 2013 ; la part de 1984 avant ou après la limite.
