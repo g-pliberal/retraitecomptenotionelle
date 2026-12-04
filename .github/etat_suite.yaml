@@ -1,18 +1,11 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
-etat: vert
-sources: 9179ac7c68d980fab4031304f4be45a2a880b1ec
-date: 2026-12-04T08:26:12Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47294541400
-presomptions: vert
+etat: rouge
+sources: 04a73e76673c80c21b914848a9d9ff024b4bc877
+date: 2026-12-04T08:38:29Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47295835087
+echecs:
+  - "scripts/regenerer.py a échoué"
+presomptions: non_jouee
 durees:
-  fabrique: 629
-  suite: 504
-  tranche_1: 423
-  tranche_2: 381
-  tranche_3: 350
-  tranche_4: 504
-  garde: 238
-bouge:
-  temoins: 4 sur 973
-  plus_grand_ecart: "statut_parlementaire_1965, scénario 4 : 6 144 € → 9 198 € par an (+49,71 %)"
+  fabrique: 684
