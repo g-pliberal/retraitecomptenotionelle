@@ -1,0 +1,140 @@
+schema_version: 1
+id: services_passes_cadres_1974
+intitule: >-
+  Les années d'un cadre antérieures à son affiliation obligatoire à l'Arrco, au 1er janvier
+  1974, sont des services passés : l'Arrco les valide, sans cotisation, à une pension prise
+  depuis ; le compte notionnel, qui ne porte que ce qui a été versé, n'en porte rien.
+domaine: periodes_assimilees
+regimes: [arrco]
+etape: acquerir_les_droits
+face: droit
+etat: approchee
+lit:
+- le statut de l'année — salarié cadre — et la date d'effet de la pension
+- le salaire de l'année, les taux et le prix d'achat du point d'une année cotisée
+- legislation/affiliations.yaml (`services_passes` des périodes de 1961 à 1973 des statuts
+  salarie_prive_cadre et salarie_prive_cadre_entreprise_recente)
+ecrit:
+- au scénario 1, les points Arrco de l'année, ceux d'une année cotisée
+- au compte notionnel, rien
+dates_qui_decident:
+- revenu.annee
+- liquidation.date_effet
+versions:
+- id: avant_l_affiliation_des_cadres
+  statut: lue
+  textes:
+  - reference: >-
+      accord national interprofessionnel de retraite du 8 décembre 1961, agréé par arrêté
+      du 27 mars 1962 (Journal officiel du 31 mars 1962)
+    article: >-
+      annexe I, article 4 — l'obligation vise le personnel « ouvrier et mensuel » et exclut
+      les cadres de la convention du 14 mars 1947
+    lu_le: 2026-11-23
+  bornes:
+    liquidation.date_effet: [null, 1974-01-01]
+  contenu:
+    droit: >-
+      aucun : une pension de cadre prise avant 1974 n'a aucun point Arrco ; elle relève de
+      l'Agirc
+  exemples: aucun trouvé
+- id: depuis_l_affiliation_des_cadres
+  statut: lue
+  textes:
+  - reference: >-
+      protocole d'accord du 6 juin 1973, agréé par arrêté du 23 décembre 1974, Journal
+      officiel du 29 décembre 1974, p. 13222-13223, lu au fac-similé
+    article: articles 1er, 2 et 3
+    citation: >-
+      les entreprises « sont tenues [...] d'affilier à une institution de retraites
+      complémentaires membre de [...] (Arrco) : 1° Les cadres et collaborateurs relevant du
+      régime de retraites et de prévoyance des cadres institué par la convention du 14 mars
+      1947 » (art. 1er), « sur la base d'une cotisation contractuelle de 4 p. 100 [...] dans
+      la limite d'un plafond individuel égal à celui de la sécurité sociale » (art. 2) ;
+      « L'obligation prévue à l'article 1er prendra effet : Le 1er janvier 1974 pour les
+      cadres [...] dont le taux de la cotisation au régime des cadres [...] assise sur la
+      tranche de rémunération supérieure au plafond de la sécurité sociale, est inférieur ou
+      égal à 12 p. 100 ; Le 1er janvier 1975 [...] supérieur à 12 p. 100 et inférieur ou
+      égal à 15 p. 100 ; Le 1er janvier 1976 [...] supérieur à 15 p. 100 » (art. 3)
+    lu_le: 2026-12-04
+  - reference: >-
+      avenant n° 7 du 23 novembre 1973 à l'annexe I de l'accord du 8 décembre 1961, même
+      Journal officiel, p. 13223, lu au fac-similé
+    article: annexe I, article 4, § 2 ; article 2 de l'avenant
+    citation: >-
+      « Sont visés par l'article 1er ci-dessus, dès la naissance du contrat de travail [...]
+      § 2. — Les cadres et collaborateurs relevant du régime de retraites et de prévoyance
+      des cadres » ; « Le présent avenant prend effet au 1er janvier 1974. »
+    lu_le: 2026-12-04
+  - reference: >-
+      accord du 8 décembre 1961, « Textes mis à jour au 1er janvier 2018 », publié par
+      l'Agirc-Arrco (hors JORF)
+    article: annexe A, article 21, § 2
+    citation: >-
+      « Les services passés effectués entre 16 et 65 ans, avant que l'affiliation soit
+      obligatoire, sont validables. »
+    lu_le: 2026-11-23
+    empreinte: sha256:5af24910e87017e7f50ce4db12f5329edf3bb286e1c69749de19a559419d9e03
+  bornes:
+    liquidation.date_effet: [1974-01-01, null]
+  contenu:
+    droit: >-
+      les années de 1961 à 1973 valent les points Arrco d'une année cotisée, sans rien au
+      compte notionnel ; depuis 1974, des années cotisées
+  exemples: aucun trouvé
+approximations:
+- version: [avant_l_affiliation_des_cadres, depuis_l_affiliation_des_cadres]
+  ecart: >-
+    L'obligation tombe en 1974, 1975 ou 1976 selon le taux de tranche B du cadre à l'Agirc
+    (protocole, art. 3). Le statut porte le taux contractuel de 8 % de la fiche de l'Agirc,
+    d'où 1974 ; le cadre d'une entreprise cotisant à plus de 12 % reste compté cotisant en
+    1974, voire en 1975. L'entreprise qui cotisait déjà pour ses cadres sous le plafond
+    avant le 6 juin 1973 (art. 4, 1°), affiliée en 1974 quel que soit son taux, ou qui a
+    devancé l'obligation (art. 4, 2°), n'est pas distinguée : le modèle ne connaît pas
+    l'employeur, et le compte notionnel de ce cadre-là perd des cotisations versées. La
+    maille est l'année.
+  effet: >-
+    Cadre né le 15 janvier 1930, au double du salaire moyen, de 21 à 65 ans : pension du
+    scénario 1 inchangée, 21 100,73 € par an ; compte notionnel rétroactif de 3 630,75 à
+    3 414,15 € (−6,0 %), au calcul du 4 décembre 2026. Né le 15 janvier 1908, parti en
+    1973 : 164,92 € d'Arrco en moins au scénario 1.
+- version: [depuis_l_affiliation_des_cadres]
+  ecart: >-
+    Les points d'un service passé sont ceux d'une année cotisée, au taux que le modèle
+    prête à l'Arrco du cadre avant 1974. C'est une convention : le protocole ne dit rien de
+    la validation, que la règle de 2018 fait d'un forfait de 65 points par année d'avant
+    1976 ; les règles de validation des institutions en 1974 ne sont pas lues. Les années
+    de 1947 à 1960 du cadre, que la même règle de 2018 valide, n'ont aucun point Arrco au
+    modèle ; la pension prise avant 1974 ne reçoit rien de l'Arrco, aucun texte lu ne
+    disant ce qu'a reçu le cadre déjà retraité.
+  effet: non mesuré
+sources:
+  lu_le: 2026-12-04
+  prochaine_relecture: 2027-12-01
+  lectures:
+  - type: autre
+    reference: >-
+      dossier « complementaire-1961-1972 » du 23 novembre 2026, § 6 ; fac-similé
+      JORF_19741229_304.pdf (sha256 011cd3e1…)
+    date: 2026-11-23
+  a_relire:
+  - >-
+    Les règles de validation des services passés des cadres par les institutions de l'Arrco
+    en 1974 (taux, salaire retenu, forfait), non lues.
+code:
+  javascript: >-
+    moteur/js/regimes.js : Affiliations.servicesPasses ; moteur/js/droit/acquerir.js :
+    acquerir ; moteur/js/compte.js : ConstructeurCompte._cotisationLigne
+  parametres: >-
+    legislation/affiliations.yaml : affiliations.salarie_prive_cadre,
+    affiliations.salarie_prive_cadre_entreprise_recente
+  tests:
+  - tests/test_cadres_arrco_1974.py
+  - tests/test_services_passes.py
+  moteur: >-
+    acquerir ne compte les services passés qu'à une pension prise depuis 1974, et leurs
+    points sont ceux d'une année cotisée.
+effet: >-
+  Le cadre ne cotise plus à l'Arrco de 1961 à 1973 : sa pension du scénario 1 prise depuis
+  1974 ne change pas, son compte notionnel perd ces cotisations que personne n'a versées ;
+  la pension prise avant 1974 perd l'Arrco qu'elle n'avait pas.

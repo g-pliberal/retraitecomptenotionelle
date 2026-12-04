@@ -158,8 +158,19 @@ affiliations:
       - {debut: 1930, fin: 1944, regimes: [assurances_sociales]}
       - {debut: 1945, fin: 1946, regimes: [regime_general]}
       - {debut: 1947, fin: 1960, regimes: [regime_general, agirc]}
-      - {debut: 1961, fin: 2018, regimes: [regime_general, arrco, agirc]}
+      - {debut: 1961, fin: 1973, regimes: [regime_general, arrco, agirc], services_passes: {regimes: [arrco], pension_depuis: 1974}}
+      - {debut: 1974, fin: 2018, regimes: [regime_general, arrco, agirc]}
       - {debut: 2019, fin: null, regimes: [regime_general, agirc_arrco]}
+    note: >-
+      L'accord du 8 décembre 1961 exclut les cadres (annexe I, art. 4). Le
+      protocole du 6 juin 1973, agréé par arrêté du 23 décembre 1974 (JO du
+      29 décembre 1974, p. 13222-13223), les affilie à l'Arrco à 4 % sous le
+      plafond le 1er janvier 1974 si leur taux de tranche B est d'au plus 12 %,
+      le 1er janvier 1975 jusqu'à 15 %, le 1er janvier 1976 au-delà (art. 3).
+      Le statut porte le taux contractuel de 8 % de la fiche de l'Agirc, donc
+      1974. Les années de 1961 à 1973 sont des services passés, validés à une
+      pension prise depuis 1974 (accord consolidé de 2018, annexe A, art. 21,
+      § 2) ; le compte notionnel n'en porte rien (fiche services_passes_cadres_1974).
 
   salarie_prive_non_cadre_entreprise_recente:
     libelle: Salarié du secteur privé, non cadre, entreprise créée après 1997
@@ -187,7 +198,8 @@ affiliations:
       - {debut: 1930, fin: 1944, regimes: [assurances_sociales]}
       - {debut: 1945, fin: 1946, regimes: [regime_general]}
       - {debut: 1947, fin: 1960, regimes: [regime_general, agirc]}
-      - {debut: 1961, fin: 1980, regimes: [regime_general, arrco, agirc]}
+      - {debut: 1961, fin: 1973, regimes: [regime_general, arrco, agirc], services_passes: {regimes: [arrco], pension_depuis: 1974}}
+      - {debut: 1974, fin: 1980, regimes: [regime_general, arrco, agirc]}
       - {debut: 1981, fin: 2018, regimes: [regime_general, arrco, agirc_entreprises_nouvelles]}
       - {debut: 2019, fin: null, regimes: [regime_general, agirc_arrco]}
     note: >-

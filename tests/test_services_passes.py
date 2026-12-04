@@ -58,7 +58,9 @@ def test_un_service_passe_precede_la_generalisation(simulateur):
     ``cultes_fractions_de_pension``), et les cinq d'avant 1958 des statuts
     du non-cadre, dont le maître de l'échelle des instituteurs (fiche
     ``services_passes_unirs``), et les trois d'avant 1973 du non-cadre d'un
-    secteur sans complémentaire (fiche ``services_passes_generalisation_1973``)."""
+    secteur sans complémentaire (fiche ``services_passes_generalisation_1973``),
+    et les deux d'avant 1974 des statuts du cadre (fiche
+    ``services_passes_cadres_1974``)."""
     affiliations = simulateur.affiliations
     vus = 0
     for statut in affiliations.codes:
@@ -70,7 +72,7 @@ def test_un_service_passe_precede_la_generalisation(simulateur):
             assert set(regle["regimes"]) <= set(periode["regimes"]), (statut, periode)
             assert periode["fin"] is not None, (statut, periode)
             assert periode["fin"] < int(regle["pension_depuis"]), (statut, periode)
-    assert vus == 13
+    assert vus == 15
 
 
 def test_le_compte_ne_porte_pas_les_services_passes(simulateur):

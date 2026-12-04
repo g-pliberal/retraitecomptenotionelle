@@ -37,10 +37,12 @@ inventaire:
     services antérieurs (art. 5) ; le statut « salarié non cadre » est celui de l'entreprise
     couverte, et le non-cadre d'un secteur non couvert choisit le statut
     salarie_prive_non_cadre_generalise_en_1973, dont le compte notionnel ne
-    porte rien avant 1973 (fiche services_passes_generalisation_1973). Restent
-    les cadres, affiliés à l'Arrco seulement en 1974, 1975 ou 1976 (protocole
-    du 6 juin 1973), et les années d'avant 21 ans de 1962 à 1973, que le
-    modèle compte cotisées.
+    porte rien avant 1973 (fiche services_passes_generalisation_1973). Le
+    cadre n'est affilié qu'en 1974, 1975 ou 1976 selon son taux de tranche B
+    (protocole du 6 juin 1973) : ses années de 1961 à 1973 sont des services
+    passés, validés à une pension prise depuis 1974, convention du taux de
+    8 % de l'Agirc (fiche services_passes_cadres_1974). Restent les années
+    d'avant 21 ans de 1962 à 1973, que le modèle compte cotisées.
 structure:
   type_calcul: points
 liquidation:

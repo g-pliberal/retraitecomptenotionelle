@@ -1843,7 +1843,10 @@ def test_la_garantie_de_la_page_sert_plus_de_monde_et_coute_plus_que_l_aspa_et_l
         * macro.coefficient_prix(parametres.annee_euros_constants, 2024))
     assert 11.0 < garantie.beneficiaires / allocataires < 11.7
     assert 9.3 < garantie.beneficiaires / personnes < 9.8
-    assert 7.75 < en_courants / depenses < 8.15
+    # 8,15 le 4 décembre 2026 : le cadre affilié à l'Arrco en 1974 seulement
+    # (fiche services_passes_cadres_1974) a un compte notionnel plus maigre,
+    # que la garantie complète davantage.
+    assert 7.75 < en_courants / depenses < 8.3
     complement = en_courants * 1e6 / garantie.beneficiaires / 12
     assert 340 < complement < 370 and complement < moyenne_aspa
 
@@ -1912,8 +1915,13 @@ def test_la_garantie_de_la_page_sert_plus_de_monde_et_coute_plus_que_l_aspa_et_l
         # ses services passés (action 191) : la garantie monte de 37 262 à
         # 37 346 au 15 ; avant : 6 774,05 et 30 487,63 au 15, 6 794,29 et
         # 30 415,93 au 1er, ce jeu-là décalé du même écart, non remesuré.
-        15: ((6_722, 6_822), (30_544, 30_604)),   # mesuré : 6 772,19 et 30 573,56
-        1: ((6_742, 6_842), (30_472, 30_532)),    # déduit : 6 792,4 et 30 501,9
+        # Remesuré le 4 décembre 2026, le cadre affilié à l'Arrco en 1974
+        # seulement (action 191), avec ce que main portait alors (CESE,
+        # annuités agricoles, vétérinaires) : la garantie monte de 37 346 à
+        # 37 518 au 15 ; avant : 6 772,19 et 30 573,56 au 15, 6 792,4 et
+        # 30 501,9 au 1er, ce jeu-là décalé du même écart, non remesuré.
+        15: ((6_699, 6_799), (30_739, 30_799)),   # mesuré : 6 749,11 et 30 769,05
+        1: ((6_719, 6_819), (30_667, 30_727)),    # déduit : 6 769,1 et 30 697,4
     }[jour]
     assert bas_minima < minima < haut_minima
     assert bas_net < en_courants - minima < haut_net
