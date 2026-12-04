@@ -893,7 +893,8 @@ inventaire:
       2024 ; les conditions de 2012 à 2021, qui montent à l'année d'effet (âge, annuités
       et leur somme, décret n° 2011-1500, article 26, I et II), ne sont pas portées.
       Ni les vingt-cinq meilleures annuités, ni la majoration temporaire de cinquante-cinq
-      ans à l'âge légal, ni celle des enfants, ni le minimum par annuité (fiche crpn_pension_des_navigants).
+      ans à l'âge légal, ni celle des enfants, ni le minimum par annuité (fiches crpn_majoration_temporaire,
+      crpn_bonification_enfants et crpn_talon).
 
   - code: crpnpac_tranche_2
     nom: Caisse de retraite du personnel navigant, tranche 2
