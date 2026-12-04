@@ -1907,6 +1907,13 @@ def _refaire_la_formule(detail: str) -> float | None:
         r"cotisations revalorisées ([\d,]+) € × rendement ([\d.]+)%", detail)
     if cotisations:
         montant += sans_virgules(cotisations.group(1)) * float(cotisations.group(2)) / 100
+    # Les annuités du chef agricole d'avant 1981, portées au plancher (R. 732-69,
+    # décret n° 68-571) : ce qu'elles ajoutent au rendement de leurs cotisations.
+    annuites_du_chef = re.search(
+        r"annuités de chef d'avant 1981 : [^=]*?([\d,]+\.\d+) € de plus que leur rendement",
+        detail)
+    if annuites_du_chef:
+        montant += sans_virgules(annuites_du_chef.group(1))
     # Le coefficient d'un régime en points se nomme par ce qu'il fait :
     # « anticipation » quand il retire, « majoration » quand il ajoute — c'est
     # le cas de l'Ircantec liquidée après le taux plein, et lui seul.
