@@ -2771,7 +2771,8 @@ def test_droits_non_cotises_disent_ce_que_le_moteur_sert(page, contexte):
                      texte)
     non_mesures = [a for a in contexte.inventaire_avantages().avantages
                    if a.etat_modele == "integre" and a.mesurable_par == "aucune"]
-    assert len(non_mesures) == 4
+    # Le cinquième, le talon des navigants, intégré le 4 décembre 2026.
+    assert len(non_mesures) == 5
     assert "ne sont pas encore mesurés" in texte
     for avantage in non_mesures:
         assert avantage.libelle in texte

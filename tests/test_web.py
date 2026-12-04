@@ -1867,7 +1867,11 @@ def _refaire_la_formule(detail: str) -> float | None:
         # le minimum garanti, dit son montant.
         supplements = re.findall(
             r"supplément de [\d.]+% du traitement[^,]*, ([\d,]+\.\d+) €", detail)
+        # Le talon des navigants dit ce qu'il ajoute, la décote faite
+        # (R. 6527-47, `releverAuTalon`).
+        talon = re.search(r"relevée au talon de [^:]*: \+ ([\d,]+\.\d+) €", detail)
         return (montant + fraction_des_cultes()
+                + (sans_virgules(talon.group(1)) if talon else 0.0)
                 + (sans_virgules(plancher.group(1)) if plancher else 0.0)
                 + sum(sans_virgules(supplement) for supplement in supplements))
 
