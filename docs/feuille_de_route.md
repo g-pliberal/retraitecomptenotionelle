@@ -7909,14 +7909,15 @@ avec son test. Le modèle et le site gardent PyYAML seul.
 
 ### 177. Les écarts que les barèmes de la Cnav ont trouvés au modèle : chacun corrigé dans les deux moteurs, ou sa limite dite — `en cours`
 
-**Reprise, au 21 novembre 2026.** Étapes 1 à 10 faites ; la 10e porte
+**Reprise, au 4 décembre 2026.** Étapes 1 à 10 faites ; la 10e porte
 l'assurance volontaire des salariés expatriés au régime général, au salaire
 forfaitaire de sa catégorie (`177/2026-11-21-etape-10-assurance-volontaire-des-expatries.md`).
 Par quoi commencer : la relecture des étapes 9 et 10. Au propriétaire, avant
 d'y toucher : le salarié de Mayotte (plafond de la caisse depuis 2012) ; la
-cessation de 2012 (décret n° 2012-443, article 10, II). Candidats déclarés :
-l'invalide exonéré de complémentaire (D. 635-2, 2013) ; le minimum au revenu
-nul ; l'assurance volontaire des non-salariés (L. 742-6). Opus.
+cessation de 2012 (décret n° 2012-443, article 10, II). Candidats déclarés,
+encore ouverts au 4 décembre : l'invalide exonéré de complémentaire (D. 635-2,
+2013) ; le minimum au revenu nul. L'assurance volontaire des non-salariés
+(L. 742-6) est servie depuis le 24 novembre. Opus.
 
 **D'où elle vient.** Le 31 octobre 2026, l'étape 2 de l'action 175 — les
 barèmes de la base de législation de la Cnav confrontés, un à un, aux séries
