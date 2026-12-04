@@ -6379,15 +6379,17 @@ def test_la_garantie_vieillesse_que_l_impot_finance_se_dit_sous_les_etages(page)
 
 # -- les prestations temporaires (action 191) ---------------------------------
 
-#: Né en avril 1966, contrôleur aérien de 30 à 52 ans : l'allocation temporaire
-#: complémentaire de la loi n° 89-1007, article 6-1, treize ans de sa radiation
-#: (``tests/js/atc-icna-allocation.test.js``, le cas 5 du dossier).
-_ICNA_RADIE_A_52_ANS = {"profil": "ascendant", "naissance": "1966", "naissance_mois": "4",
+#: Né le 1er avril 1966, contrôleur aérien de 30 à 52 ans : l'allocation
+#: temporaire complémentaire de la loi n° 89-1007, article 6-1, treize ans de sa
+#: radiation (``tests/js/atc-icna-allocation.test.js``, le cas 5 du dossier :
+#: 237 626,73 €). Le jour est déclaré, non présumé : la garde des présomptions
+#: le change.
+_ICNA_RADIE_A_52_ANS = {"profil": "ascendant", "naissance": "1966-04-01",
                         "statut": "icna", "debut": "30", "liquidation": "52"}
-#: Née en 1949, maîtresse de l'enseignement privé sous contrat à 28 ans, partie
+#: Née le 15 janvier 1949, maîtresse de l'enseignement privé sous contrat à 28 ans, partie
 #: à 60 : l'avantage temporaire du RETREP jusqu'à la décote la plus proche,
 #: mai 2013 (cas B de ``tests/test_retrep_moteur.py``, R. 914-127).
-_MAITRESSE_DU_PRIVE_A_60_ANS = {"profil": "ascendant", "naissance": "1949", "sexe": "F",
+_MAITRESSE_DU_PRIVE_A_60_ANS = {"profil": "ascendant", "naissance": "1949-01-15", "sexe": "F",
                                 "statut": "maitre_enseignement_prive", "debut": "28",
                                 "liquidation": "60"}
 
@@ -6402,8 +6404,9 @@ def _note_temporaire(page, requete: dict) -> str:
 
 def test_la_page_dit_l_allocation_temporaire_du_controleur_aerien(page):
     texte = _note_temporaire(page, _ICNA_RADIE_A_52_ANS)
-    assert texte.startswith("Une allocation temporaire complémentaire, du 1er mai 2018 "
-                            "au 1er mai 2031."), texte
+    assert texte.startswith("Une allocation temporaire complémentaire, du 1er avril 2018 "
+                            "au 1er avril 2031."), texte
+    assert f"En tout, {_euros_du_cumul(237626.73)} bruts" in texte, texte
     # 150 % de l'indemnité d'un premier contrôleur, 1 185,54 € par mois en
     # 2018 ; 64 % des 1 976,11 € de 2025 à la fin (fiche
     # indemnite_speciale_qualification_icna).

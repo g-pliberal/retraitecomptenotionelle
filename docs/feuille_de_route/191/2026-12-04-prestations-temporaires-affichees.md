@@ -16,10 +16,12 @@ ses dates, sa mensualité, sa minoration et son total. Toutes deux disent que
 le montant du système 1 ne les compte pas. Un code inconnu reçoit une note
 générique. Trois tests dans `tests/test_web.py`, vus rouges.
 
-**Chiffre.** Né en avril 1966, ICNA de 30 à 52 ans : « du 1er mai 2018 au
-1er mai 2031 », 1 778 € par mois les deux premières années, 238 560 € en
-tout, où la page ne disait rien. Née en 1949, maîtresse du privé partie à
-60 ans : 1 281 € par mois, minoré de 4,5 %, jusqu'au 1er mai 2013. Aucun
-témoin ne bouge.
+**Chiffre.** Né le 1er avril 1966, ICNA de 30 à 52 ans : « du 1er avril
+2018 au 1er avril 2031 », 1 778 € par mois les deux premières années,
+237 627 € en tout (237 626,73 € au moteur), où la page ne disait rien. Née
+le 15 janvier 1949, maîtresse du privé partie à 60 ans : 1 281 € par mois,
+minoré de 4,5 %, jusqu'au 1er mai 2013. Les tests déclarent le jour de
+naissance : présumé, le 15, il décale d'un mois la radiation du contrôleur,
+et la garde des présomptions le change. Aucun témoin ne bouge.
 
 **Reste.** La place de ces prestations dans les montants perçus sur la vie.
