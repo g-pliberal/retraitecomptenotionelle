@@ -24,9 +24,12 @@ marquée estimée.
 
 **Ce qui bouge.** Né le 10 février 1971, trente annuités à 0,8 fois le salaire
 moyen, parti le 1er mars 2026 : 17 499,84 € par an de la caisse avant,
-27 687,74 € après (+58 %). Trois témoins de simulation montent au scénario 1 :
-navigant né en 1955 (+15,77 %), en 1965 (+9,16 %), le 20 septembre 1968
-(+6,11 %).
+27 687,74 € après (+58 %). Quatre témoins de simulation montent au
+scénario 1, leur pension totale : le navigant par défaut (+15,50 %), né le
+20 septembre 1968 (+27,30 %), en 1965 (+30,49 %), en 1955 (+39,40 %, de
+43 736,88 € à 60 967,18 €). Ils comptent plus de trente annuités, que le
+talon compte toutes (43 pour celui de 1955), quand la pension, à tort,
+s'arrête encore à trente : c'est la règle suivante de la liste.
 
 **L'oracle.** La grandeur `taux_des_regimes` (le taux de la formule affichée,
 décote faite) ; les deux exemples de la page « La décote » de la caisse, que le
