@@ -1,0 +1,16 @@
+date: "2026-12-04"
+session: "action 191 : la CCI de Paris, la mère d'un enfant handicapé"
+consulte: >-
+  Les modifications du 21 juin 1999 du règlement de la CCI de Paris, BO
+  n° 99/42, p. 2865 (titre A, article 3, mères dont un enfant est handicapé),
+  copiées au dossier du projet architecture/cci-paris/textes/.
+  `scripts/veille_droit.py` : rien de neuf sur ce texte, le régime étant fermé
+  depuis 2006.
+trouve: >-
+  La mère d'un enfant handicapé (allocation d'éducation spéciale, pas
+  d'internat) a depuis novembre 1999 les dispositions des mères de trois
+  enfants. Posé : `compter.mereDUnEnfantHandicapeCciParis`, fiche
+  cci_paris_departs_anticipes. Détail :
+  docs/feuille_de_route/191/2026-12-04-cci-paris-mere-enfant-handicape.md.
+reste: >-
+  L'inapte, l'invalide, la cessation progressive, l'interdiction de cumul.

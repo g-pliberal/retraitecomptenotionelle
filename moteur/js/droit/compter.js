@@ -857,6 +857,29 @@ const FICHE_DU_TITRE_CCI_PARIS = "cci_paris_droit_a_pension";
  * autres agents relèvent du titre B, qui n'a « ni bonification ni
  * majoration » (titre B, article 3). Durées en années.
  */
+/**
+ * La mère d'un enfant handicapé de la CCI de Paris, à qui la modification du
+ * 21 juin 1999 étend « les dispositions spécifiques aux mères de trois
+ * enfants » (titre A, article 3 ; `meres_d_un_enfant_handicape` de la fiche
+ * `cci_paris_departs_anticipes`) : un enfant invalide à 80 % que la saisie
+ * déclare, reconnu au plus tard à la date d'effet — dès sa naissance,
+ * l'allocation d'éducation spéciale n'attendant pas le premier anniversaire.
+ */
+export function mereDUnEnfantHandicapeCciParis(moteur, carriere, effet) {
+  if (carriere.sexe !== "F") {
+    return false;
+  }
+  const departs = moteur.fichesDatees.versionAuxDates(
+    "cci_paris_departs_anticipes", { "liquidation.date_effet": effet })?.parametres ?? {};
+  if ((departs.meres_d_un_enfant_handicape ?? null) === null) {
+    return false;
+  }
+  return carriere.naissancesDesEnfants.some(([enfant]) => {
+    const depuis = chrono.invaliditeDeLEnfant(carriere.chronologie, enfant);
+    return depuis !== null && depuis <= effet;
+  });
+}
+
 export function titreDeLaCciParis(moteur, periode, carriere, effet) {
   if (!(periode.avantages_non_contributifs ?? []).includes(BONIFICATION_CCI_PARIS)) {
     return null;
@@ -884,7 +907,8 @@ export function titreDeLaCciParis(moteur, periode, carriere, effet) {
   // La mère de trois enfants a la durée du titre A de son année d'effet, en
   // service effectif (article 1er A ; article 6, « Toutefois »).
   const meres = valeurParAnnee(droit.duree_titre_a_meres_par_annee, Number(effet.slice(0, 4)));
-  const mere = meres !== null && carriere.sexe === "F" && nes.length >= 3
+  const mere = meres !== null && carriere.sexe === "F"
+    && (nes.length >= 3 || mereDUnEnfantHandicapeCciParis(moteur, carriere, effet))
     && servies + 1e-9 >= meres;
   return {
     titreA: mere || servies + bonification + 1e-9 >= duree, duree, servies, bonification,

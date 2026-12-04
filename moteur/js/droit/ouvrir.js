@@ -1189,7 +1189,9 @@ export const valeurParAnnee = compter.valeurParAnnee;
  * trimestres tous régimes, dont vingt à vingt-cinq ans à la chambre, et
  * l'abattement de l'âge du départ (10 % à 57 ans, 6,5 % à 58, 3 % à 59) ; la
  * mère de trois enfants, quel que soit son âge, avec la durée du titre A de
- * l'année de son départ, sans abattement. Titre B, article 2 (fiche
+ * l'année de son départ, sans abattement ; depuis la modification de 1999,
+ * aux mêmes conditions, la mère d'un enfant handicapé (l'enfant invalide à
+ * 80 % de la saisie, `compter.mereDUnEnfantHandicapeCciParis`). Titre B, article 2 (fiche
  * `cci_paris_droit_a_pension`) : l'agent qui n'a pas la durée du titre A de sa
  * génération part à soixante ans, jusqu'au 31 décembre 2002, avec quinze ans
  * d'ancienneté et 150 trimestres tous régimes ; et, pour une pension prenant
@@ -1248,7 +1250,11 @@ export function departsDuReglementCciParis(moteur, periode, carriere) {
     && jusquAuDepart.some((ligne) => ligne.annee === derniere
       && statuts.includes(ligne.affiliation));
   const meres = enActivite ? departs.meres_de_trois_enfants ?? null : null;
-  if (meres !== null && carriere.sexe === "F" && carriere.nombre_enfants >= meres.enfants) {
+  // Depuis la modification de 1999, la mère d'un enfant handicapé « aux
+  // conditions » des mères de trois enfants.
+  const handicape = compter.mereDUnEnfantHandicapeCciParis(moteur, carriere, effet);
+  if (meres !== null && carriere.sexe === "F"
+      && (carriere.nombre_enfants >= meres.enfants || handicape)) {
     const age = atteint(valeurParAnnee(meres.duree_par_annee_de_depart, anneeDEffet));
     if (age !== null) {
       voies.push({ age, abattement: () => 0.0 });

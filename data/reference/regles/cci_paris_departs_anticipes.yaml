@@ -4,8 +4,8 @@ intitule: >-
   Depuis le 1er juillet 1998, l'agent de la CCI de Paris peut partir dès
   cinquante-sept ans, sans abattement avec trente à trente-trois ans de
   service, avec un abattement de 10 %, 6,5 % ou 3 % avec 150 trimestres dont
-  vingt à vingt-cinq ans de service ; la mère de trois enfants, à tout âge ;
-  l'inapte, à cinquante-cinq ans ; l'invalide de deuxième ou troisième
+  vingt à vingt-cinq ans de service ; la mère de trois enfants, à tout âge,
+  et depuis novembre 1999 celle d'un enfant handicapé ; l'inapte, à cinquante-cinq ans ; l'invalide de deuxième ou troisième
   catégorie, aussitôt.
 domaine: depart_anticipe
 regimes: [cci_paris]
@@ -210,15 +210,23 @@ approximations:
 - version: [reglement_de_1997, modification_de_1999]
   ecart: >-
     L'inapte à l'emploi à cinquante-cinq ans, l'invalide de deuxième ou troisième
-    catégorie, la mère d'un enfant handicapé et la cessation progressive
-    d'activité ne sont pas portés : le modèle ne sait ni l'inaptitude constatée par
-    le médecin-chef de la chambre, ni l'invalidité qu'elle reconnaît, ni le
-    handicap d'un enfant. L'interdiction de cumul n'est pas portée. L'ancienneté
+    catégorie et la cessation progressive d'activité ne sont pas portés : le
+    modèle ne sait ni l'inaptitude constatée par le médecin-chef de la chambre,
+    ni l'invalidité qu'elle reconnaît. L'interdiction de cumul n'est pas portée.
+    La mère d'un enfant handicapé, depuis la modification de 1999, l'est par
+    l'enfant invalide à 80 % que la saisie déclare, reconnu au plus tard à la
+    date d'effet, dès sa naissance : ce taux justifie à lui seul l'allocation
+    d'éducation spéciale. Ne sont pas saisis : l'enfant de 50 à 80 %, qui ne la
+    justifie que placé en établissement ou soigné à domicile ; l'internat,
+    supposé absent ; passé vingt ans, la reconnaissance de la COTOREP et la
+    charge fiscale, supposées. L'ancienneté
     est la durée de service au régime, la durée tous régimes celle de la carrière
     jusqu'à l'année du départ.
   effet: >-
     ces départs restent ouverts à soixante ans, au titre A, ou à soixante-cinq, au
-    titre B
+    titre B; la mère d'un enfant handicapé de 50 à 80 % attend
+    soixante ans ; celle dont l'enfant vit en internat, ou dont l'enfant de plus
+    de vingt ans n'a ni la COTOREP ni la charge fiscale, part à tort
 sources:
   lu_le: 2026-11-24
   prochaine_relecture: 2027-11-24
@@ -256,9 +264,17 @@ historique:
   2026-12-04 — préparée le 24 novembre 2026 hors du dépôt (dossier du projet
   architecture/cci-paris/), intégrée à la deuxième étape de la CCI de Paris : les
   départs à partir de cinquante-sept ans et de la mère de trois enfants.
+- >-
+  2026-12-04 — la mère d'un enfant handicapé, depuis la modification de 1999, par
+  l'enfant invalide à 80 % de la saisie (écart A16, règle 1 du projet).
 effet: >-
   Depuis le 4 décembre 2026, l'agent de la chambre part dès cinquante-sept ans
   depuis le 1er juillet 1998, et la mère de trois enfants à tout âge depuis 1998.
   Né en janvier 1942, salarié de 1960 à 1974 puis à la chambre de 1975 à 1998,
   parti à cinquante-sept ans en février 1999 : le modèle ne lui ouvrait rien avant
   soixante ans ; il sert la pension du régime spécial abattue de 10 %.
+  Depuis le même jour, la mère d'un enfant handicapé part à tout âge depuis
+  novembre 1999, au titre A par la durée des mères : née en janvier 1956, à la
+  chambre de 1984 à 2000, un enfant né en 1985 invalide à 80 %, partie à
+  quarante-cinq ans, elle attendait soixante ans (7 201,34 €) ; elle touche dès
+  février 2001 8 063,78 €.

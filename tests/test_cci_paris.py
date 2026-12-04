@@ -544,3 +544,81 @@ def test_l_enfant_ne_apres_l_effet_n_a_pas_de_bonification(s, plafonds):
     pension = _pension_de(s, carriere)
     assert pension.montant == pytest.approx(
         _salaire_de_reference(pension) * ((28 + 6) * 0.02 + 2 * 0.018), rel=1e-4)
+
+
+# -- la mère d'un enfant handicapé (modification du 21 juin 1999) ------------------
+#
+# Titre A, article 3 (BO n° 99/42, p. 2865), pour les pensions prenant effet
+# depuis le 1er novembre 1999 : « Les dispositions spécifiques aux mères de trois
+# enfants ou plus sont étendues aux mères ayant un enfant handicapé aux
+# conditions suivantes : une commission départementale d'éducation spéciale
+# (CDES) a reconnu à l'enfant un taux d'incapacité qui justifie l'attribution de
+# l'allocation d'éducation spéciale […] ; l'enfant […] ne vit pas en internat
+# dans un établissement spécialisé. » L'enfant invalide à 80 % que la saisie
+# déclare justifie l'allocation (L. 541-1 du code de la sécurité sociale) ;
+# l'internat n'est pas saisi, supposé absent.
+
+def _mere_d_un_enfant(s, plafonds, naissance, chambre, age, invalide_depuis,
+                      sexe="F", enfant="1985"):
+    invalides = [] if invalide_depuis is False else [{"enfant": 1, "depuis": invalide_depuis}]
+    return _carriere_de(s, naissance, _annees(STATUT, *chambre, plafonds), age,
+                        sexe=sexe, nombre_enfants=1, naissances_enfants=(enfant,),
+                        enfants_invalides=invalides)
+
+
+def test_la_mere_d_un_enfant_handicape_part_a_tout_age_depuis_novembre_1999(s, plafonds):
+    """Née en janvier 1956, à la chambre de 1983 à 2000 (18 ans ; la durée des
+    mères de 2001 en demande 17), un enfant né en 1985, invalide depuis sa
+    naissance : partie à quarante-cinq ans, effet au 1er février 2001,
+    jouissance immédiate sans abattement ; deux années de bonification pour
+    l'enfant élevé neuf ans, 15 + 2 annuités à 2 %, 3 à 1,8 %."""
+    carriere = _mere_d_un_enfant(s, plafonds, 1956, (1983, 2000), 45.0, None)
+    assert _ouverture_de(s, carriere) <= 45.0
+    pension = _pension_de(s, carriere)
+    assert pension.montant == pytest.approx(
+        _salaire_de_reference(pension) * ((15 + 2) * 0.02 + 3 * 0.018), rel=1e-4)
+
+
+def test_la_mere_d_un_enfant_valide_attend_soixante_ans(s, plafonds):
+    carriere = _mere_d_un_enfant(s, plafonds, 1956, (1983, 2000), 45.0, False)
+    assert _ouverture_de(s, carriere) >= 60.0
+
+
+def test_l_enfant_reconnu_handicape_apres_le_depart_n_ouvre_rien(s, plafonds):
+    carriere = _mere_d_un_enfant(s, plafonds, 1956, (1983, 2000), 45.0, "2002")
+    assert _ouverture_de(s, carriere) >= 60.0
+
+
+def test_avant_novembre_1999_l_enfant_handicape_n_ouvre_rien(s, plafonds):
+    """Née en janvier 1954, à la chambre de 1983 à 1998 (16 ans ; 15,5 en
+    1999) : partie à quarante-cinq ans, effet au 1er février 1999, avant la
+    modification de 1999."""
+    carriere = _mere_d_un_enfant(s, plafonds, 1954, (1983, 1998), 45.0, None)
+    assert _ouverture_de(s, carriere) >= 60.0
+
+
+def test_la_mere_d_un_enfant_handicape_a_le_titre_a_par_la_duree_des_meres(s, plafonds):
+    """Née en janvier 1956, à la chambre de 1984 à 2000 (17 ans, la durée des
+    mères de 2001 ; vingt pour sa génération, que deux années de bonification
+    n'atteignent pas), un enfant né en 1985, invalide depuis sa naissance :
+    partie à quarante-cinq ans, effet au 1er février 2001, au titre A par les
+    « dispositions spécifiques aux mères de trois enfants » qui lui sont
+    étendues ; 14 + 2 annuités à 2 %, 3 à 1,8 %."""
+    carriere = _mere_d_un_enfant(s, plafonds, 1956, (1984, 2000), 45.0, None)
+    assert _ouverture_de(s, carriere) <= 45.0
+    pension = _pension_de(s, carriere)
+    assert pension.montant == pytest.approx(
+        _salaire_de_reference(pension) * ((14 + 2) * 0.02 + 3 * 0.018), rel=1e-4)
+
+
+def test_l_enfant_handicape_de_moins_d_un_an_ouvre_le_depart(s, plafonds):
+    """L'allocation d'éducation spéciale est due dès la naissance : la mère de
+    2001, un enfant né en septembre 2000, invalide depuis sa naissance, part
+    à quarante-cinq ans."""
+    carriere = _mere_d_un_enfant(s, plafonds, 1956, (1983, 2000), 45.0, None, enfant="2000-09")
+    assert _ouverture_de(s, carriere) <= 45.0
+
+
+def test_le_pere_d_un_enfant_handicape_n_a_pas_la_voie_des_meres(s, plafonds):
+    carriere = _mere_d_un_enfant(s, plafonds, 1956, (1983, 2000), 45.0, None, sexe="H")
+    assert _ouverture_de(s, carriere) >= 60.0
