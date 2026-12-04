@@ -1439,7 +1439,7 @@ def test_un_salaire_de_1995_au_dessus_du_plafond_compte_pour_le_plafond(simulate
     carriere = Carriere.depuis_lignes(
         1952, "F", [AnneeCarriere(annee=1995, revenu=12_000.0, affiliation=STATUT,
                                   trimestres_valides=4)],
-        age_liquidation=60, mois_naissance=5)
+        age_liquidation=60, mois_naissance=5, jour_naissance=15)
     assert date_d_effet(carriere) == "2012-06-01"
     periode = simulateur.catalogue["cssm_mayotte"].a_la_date("2012-06-01")
     sam = liquider.salaire_de_reference(
@@ -1492,7 +1492,7 @@ def _sam_d_un_seul_salaire(simulateur, annee: int, revenu: float, naissance: int
     carriere = Carriere.depuis_lignes(
         naissance, "H", [AnneeCarriere(annee=annee, revenu=revenu, affiliation=STATUT,
                                        trimestres_valides=4)],
-        age_liquidation=age, mois_naissance=mois_naissance)
+        age_liquidation=age, mois_naissance=mois_naissance, jour_naissance=15)
     effet = date_d_effet(carriere)
     periode = simulateur.catalogue["cssm_mayotte"].a_la_date(effet)
     return effet, liquider.salaire_de_reference(
