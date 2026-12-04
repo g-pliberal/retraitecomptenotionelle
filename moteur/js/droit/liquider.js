@@ -925,7 +925,8 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
     // `servicesDuCodeDe1948`).
     const code1948 = auJour && dureesCultes === null
       ? servicesDuCodeDe1948(moteur, durees, membres,
-        () => ouvrir.derogationActive(moteur, periode, carriere) !== null)
+        () => ouvrir.derogationActive(moteur, periode, carriere) !== null,
+        () => ouvrir.servicesDuDroitDe1948(moteur, carriere))
       : null;
     if (code1948 !== null && code1948.proportionnelle) {
       proportionnelles.push(indicePension);

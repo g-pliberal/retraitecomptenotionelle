@@ -1360,7 +1360,7 @@ function ageOuvertureDeDroitCommun(moteur, periode, carriere) {
  * III), et son âge en est réduit d'autant (art. 7, 3°). Sans la durée, la
  * pension proportionnelle, à l'âge du régime (art. 6, III, 3°). Les services
  * sont ceux de tout régime des pensions civiles, collectivités comprises
- * (art. 8, I, 5°), comme au départ des parents.
+ * (art. 8, I, 5°) : `servicesDuDroitDe1948`.
  */
 function ageDuCodeDe1948(moteur, periode, carriere, derogation) {
   const version = moteur.fichesDatees.version(
@@ -1377,13 +1377,27 @@ function ageDuCodeDe1948(moteur, periode, carriere, derogation) {
   const parEnfant = carriere.sexe === "F"
     ? carriere.naissancesDesEnfants.length * reduits.par_enfant_des_femmes_annees : 0;
   const [reductionN, reductionD] = reduits.reduction_par_les_bonifications;
-  const statuts = moteur.affiliations.codes.filter((code) => [...coordonner.regimesRoutes(
-    moteur, [code])].some((regime) => REGIMES_DES_SERVICES_DES_PARENTS.has(regime)));
-  const servies = carriere.dureeDeService(statuts, borneCarriere(carriere));
+  const servies = servicesDuDroitDe1948(moteur, carriere);
   if (servies + Math.min(parEnfant, requises * reductionN / reductionD) + 1e-9 < requises) {
     return periode.age_ouverture;
   }
   return (derogation !== null ? derogation.ageOuverture : periode.age_ouverture) - parEnfant;
+}
+
+/**
+ * Les années de services qui ouvrent le droit au code de 1948 : celles de
+ * l'État et des collectivités, même celles que la pension de l'État ne liquide
+ * pas (loi n° 48-1450, art. 8, I, 1° et 5°, et 11, I) ; l'article 8 ne nomme pas
+ * les ouvriers de l'État.
+ */
+const REGIMES_DES_SERVICES_DE_1948 = new Set(
+  ["fonction_publique_etat", "cnracl", "pensions_civiles_1853"]);
+
+/** Les années de services de {@link REGIMES_DES_SERVICES_DE_1948}. */
+export function servicesDuDroitDe1948(moteur, carriere) {
+  const statuts = moteur.affiliations.codes.filter((code) => [...coordonner.regimesRoutes(
+    moteur, [code])].some((regime) => REGIMES_DES_SERVICES_DE_1948.has(regime)));
+  return carriere.dureeDeService(statuts, borneCarriere(carriere));
 }
 
 /** Les statuts que le régime route, et les années servies dans ceux-ci. */

@@ -245,3 +245,18 @@ def _ouverture(saisies: Saisies, requete: dict) -> tuple[float, bool]:
 ])
 def test_l_age_de_la_pension_d_anciennete(saisies, requete, age, ouverte):
     assert _ouverture(saisies, requete) == (pytest.approx(age), ouverte)
+
+
+def test_les_services_des_collectivites_d_avant_la_caisse_comptent_au_droit(saisies):
+    """Neuf ans dans une collectivité de 1934 à 1942, avant la caisse des
+    collectivités, vingt à l'État, et trois enfants : vingt-neuf ans de services
+    (art. 8, I, 5°) et trois de bonification (art. 8, III, 2°), trente-deux, la
+    pension d'ancienneté, à cinquante-sept ans (art. 7, 3°). L'État ne liquide
+    que ce que le modèle lui route : vingt-trois ans aux cinq sixièmes, 6 900
+    jours, 38 semestres et deux mois, négligés : 76 trimestres, majorés de 10 %."""
+    requete = _requete("1904-01-01", ("fonctionnaire_territorial_hospitalier", 1934, 1942, None),
+                       (SEDENTAIRE, 1943, 1962, None), sexe="F", enfants=3)
+    _, pension, majoration = _etat(saisies, requete)
+    assert "× 76/150" in pension.detail, pension.detail
+    assert "proportionnelle" not in pension.detail, pension.detail
+    assert majoration == pytest.approx(0.10 * pension.montant)

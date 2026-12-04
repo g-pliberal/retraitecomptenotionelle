@@ -51,3 +51,25 @@ l'écart des collectivités et le super-actif, ci-dessus ; la limite d'âge des 
 s'ouvre aussi ; la pension liquidée proportionnelle quand la durée est là mais
 l'âge réduit pas encore atteint ; les réductions d'âge hors d'Europe et des
 services aériens (art. 7, 1° et 2°).
+
+## Suite, le même jour : le droit compte les services des collectivités
+
+Le droit à la pension d'ancienneté se mesure aux services de l'article 8,
+collectivités comprises (8, I, 5°), même quand la pension de l'État ne les
+liquide pas (11, I) : `servicesDuDroitDe1948` (`ouvrir.js`), que
+`servicesDuCodeDe1948` (`compter.js`) lit pour dire ancienneté ou
+proportionnelle ; le montant reste calculé sur ce que la pension liquide. Les
+ouvriers de l'État, que l'article 8 ne nomme pas, n'y comptent plus. Relu sur
+Fable 5.2.
+
+**Exemple.** Une mère de trois enfants née en 1904, neuf ans dans une
+collectivité de 1934 à 1942, puis vingt à l'État, partie en janvier 1963 :
+vingt-neuf ans et trois de bonification, l'ancienneté. Liquidée
+proportionnelle, 9 323 € par an ; d'ancienneté, majorée de 10 %, 10 255 €.
+
+**Au propriétaire** : l'État ne liquide pas les services des collectivités
+d'avant la caisse de 1945, que le modèle ne route à aucune caisse ; l'article
+11 n'écarte que ceux des collectivités « dont les agents ne sont pas
+affiliés » à la caisse, ce qui ne se lit pas à la date. Pratique inconnue.
+Restent aussi le seuil de dix-huit ans et les services militaires (8, I, 1° et
+4°), que le droit ne compte pas encore.

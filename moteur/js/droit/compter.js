@@ -1264,9 +1264,12 @@ export function arrondirLesServices(jours, parametres) {
  * services de l'autre sorte d'abord, puis ceux-ci jusqu'au seuil. Les
  * bonifications suivent la catégorie de l'agent : entières en B, aux cinq
  * sixièmes sinon ; elles entrent à la durée de la pension d'ancienneté sans la
- * réduire de plus d'un cinquième (art. 8, III).
+ * réduire de plus d'un cinquième (art. 8, III). Le droit se mesure aux
+ * services de `servicesDuDroit`, collectivités comprises, quand ils passent ceux
+ * que la pension liquide.
  */
-export function servicesDuCodeDe1948(moteur, durees, membres, categorieB) {
+export function servicesDuCodeDe1948(moteur, durees, membres, categorieB,
+  servicesDuDroit = () => 0.0) {
   const decompte = durees.decompteDe(membres);
   const reduits = decompte === null ? null : (decompte.parametres.services_reduits ?? null);
   if (reduits === null) {
@@ -1316,7 +1319,10 @@ export function servicesDuCodeDe1948(moteur, durees, membres, categorieB) {
     bonifications += durees.horsAnnee.services.get(membre) ?? 0;
   }
   const joursBonifies = bonifications * JOURS_PAR_TRIMESTRE;
-  const anciennete = effectifs + Math.min(joursBonifies, requises * reductionN / reductionD)
+  // Le droit compte aussi les services que la pension ne liquide pas (art. 8,
+  // I, 5°, et 11, I) : `servicesDuDroit`, en années.
+  const duDroit = Math.max(effectifs, servicesDuDroit() * JOURS_PAR_AN);
+  const anciennete = duDroit + Math.min(joursBonifies, requises * reductionN / reductionD)
     + EPSILON_JOURS >= requises;
   const trimestres = arrondirLesServices(
     liquidables + joursBonifies * (b ? 1.0 : part), decompte.parametres);
