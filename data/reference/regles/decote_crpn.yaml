@@ -27,7 +27,11 @@ effet: >-
   la version decote_age_et_duree depuis le 4 décembre 2026 : parti le 1er février 2016 à
   cinquante-trois ans avec vingt-cinq annuités, le navigant a le taux plein (53 + 25 =
   78, la somme de 2016), quand la fiche de régime lui retirait 25 %. Depuis 2022, le
-  modèle rend la décote du texte, au trimestre près.
+  modèle rend la décote du texte, au trimestre près, sur les seules annuités de la caisse
+  depuis le 4 décembre 2026 : né le 1er février 1972, salarié de vingt-deux à trente ans
+  puis navigant jusqu'à cinquante-quatre, il a 30 % de décote (vingt-quatre annuités pour
+  trente), quand le modèle, qui comptait ses trente-deux années tous régimes, ne lui en
+  retirait aucune.
 sources:
   lu_le: 2026-11-24
   prochaine_relecture: 2027-06-30
@@ -566,3 +570,8 @@ historique:
   annuités et la somme de l'année d'effet (article 26, II), le plus grand des deux écarts
   avant cinquante-cinq ans, l'écart à la somme ensuite, sur les annuités de la caisse ;
   la majoration temporaire, servie à la seule pension sans décote, en dépend.
+- >-
+  2026-12-04 — depuis 2022, la décote compte les seules annuités de la caisse (« les
+  services valables pour la retraite tels qu'ils sont définis à l'article R. 426-13 »,
+  puis R. 6527-28), non la durée tous régimes : `trimestresDeDecote` lit pour elle
+  `trimestresPropres`, comme de 2012 à 2021.

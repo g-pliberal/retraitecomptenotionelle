@@ -1,0 +1,16 @@
+date: "2026-12-04"
+session: "action 191 : depuis 2022, la décote des navigants compte les seules annuités de la caisse (écart A22)"
+consulte: >-
+  La fiche decote_crpn, version trente_annuites_duree_seule, et ses citations
+  de R. 426-11, II (rédaction du décret n° 2021-1637), de l'article 26, III du
+  décret n° 2011-1500 et de R. 6527-21 à R. 6527-23 du code des transports,
+  lues le 24 novembre ; scripts/veille_droit.py, sans rien de neuf pour la
+  caisse.
+trouve: >-
+  Le texte compte les « services valables pour la retraite » de la caisse
+  (R. 426-13, puis R. 6527-28) ; le modèle comptait la durée tous régimes.
+  Né en 1972, salarié huit ans puis navigant vingt-quatre, parti en 2026 :
+  30 % de décote, 12 996 € au lieu de 18 565 €. Détail :
+  docs/feuille_de_route/191/2026-12-04-crpn-la-decote-depuis-2022.md.
+reste: >-
+  Les annuités comptées en trimestres, non en jours divisés par 360.

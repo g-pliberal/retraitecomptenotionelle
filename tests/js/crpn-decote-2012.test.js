@@ -105,3 +105,40 @@ test("2012, cinquante et un ans et vingt-neuf annuités : sans décote, la major
   assert.equal(majoration.mois, 132);
   assert.ok(Math.abs(majoration.total - 86_227) <= 0.011, `le total : ${majoration.total}`);
 });
+
+/**
+ * Depuis 2022 (version `trente_annuites_duree_seule`), la décote compte les
+ * seules annuités de la caisse : « trente annuités acquises au titre des
+ * services valables pour la retraite tels qu'ils sont définis à l'article
+ * R. 426-13 » (R. 426-11, II, rédaction du décret n° 2021-1637), puis
+ * « à l'article R. 6527-28 » (R. 6527-22 du code des transports). Les
+ * trimestres d'un autre régime n'y entrent pas.
+ */
+function salariePuisNavigant(annee, salarie, entree, depart) {
+  return Carriere.depuisParcours({
+    annee_naissance: annee, mois_naissance: 2, jour_naissance: 1, sexe: "H",
+    metiers: [
+      { affiliation: "salarie_prive_non_cadre", age_debut: salarie, niveau_salaire: 1.0 },
+      { affiliation: "personnel_navigant", age_debut: entree, niveau_salaire: 1.0 },
+    ],
+    age_liquidation: depart, macro,
+  });
+}
+
+test("2026, vingt-quatre annuités de la caisse après huit ans de salariat : 30 % de décote", () => {
+  // Né en 1972 : trente annuités (R. 6527-22). Vingt-quatre à la caisse, six
+  // manquantes, 6 × 5 % = 30 %, quelles que soient ses huit années du régime
+  // général.
+  const { annuites, facteur } = navigants(salariePuisNavigant(1972, 22, 30, 54));
+  assert.equal(annuites, 24);
+  proche(facteur, 0.70, "le facteur de décote");
+});
+
+test("2022, né en 1965, vingt-trois annuités de la caisse à cinquante-sept ans : 5 %", () => {
+  // Né en 1965, parti à cinquante-cinq ans ou plus : vingt-quatre annuités
+  // (décret n° 2011-1500, article 26, III, 4°). Vingt-trois à la caisse, une
+  // manquante, 5 %, malgré douze années de salariat.
+  const { annuites, facteur } = navigants(salariePuisNavigant(1965, 22, 34, 57));
+  assert.equal(annuites, 23);
+  proche(facteur, 0.95, "le facteur de décote");
+});

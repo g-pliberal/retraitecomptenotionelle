@@ -4557,7 +4557,11 @@ export function trimestresDeDecote(moteur, periode, carriere, trimestres, requis
         Math.round((anticipation.ageDeLiquidation - anticipation.ageOuverture) * 4),
       );
   } else if (periode.decote_par_la_duree_seule) {
-    trimestresDecote = manquantsAge <= 0 ? 0 : Math.max(0, cible - trimestres);
+    // Sur les seules annuités de la caisse, « les services valables pour la
+    // retraite tels qu'ils sont définis » à R. 426-13, puis R. 6527-28 : les
+    // trimestres d'un autre régime n'y entrent pas.
+    const duree = trimestresPropres ?? trimestres;
+    trimestresDecote = manquantsAge <= 0 ? 0 : Math.max(0, cible - duree);
   } else if (navigants !== null) {
     // Aucune décote à l'âge de R. 426-12, soixante ans (`age_taux_plein`).
     trimestresDecote = manquantsAge <= 0 ? 0 : 4 * navigants;
