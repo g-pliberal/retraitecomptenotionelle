@@ -663,10 +663,11 @@ def test_le_salarie_invalide_qui_tient_un_commerce_cotise_au_rci(simulateur):
     """L'exonération de D. 635-2 ne vaut qu'à la pension d'invalidité du régime
     des indépendants : le salarié invalide de 2016 à 2023, servi par le régime
     général, qui tient un commerce, en achète les points du RCI comme s'il
-    n'était pas invalide."""
+    n'était pas invalide. Parti à soixante-sept ans : l'âge du taux plein, que
+    l'invalidité n'avance pas, ne sépare pas les deux pensions."""
     def rci(interruptions):
         carriere = Carriere.depuis_parcours(
-            annee_naissance=1962, sexe="H", macro=simulateur.macro, age_liquidation=62.0,
+            annee_naissance=1962, sexe="H", macro=simulateur.macro, age_liquidation=67.0,
             metiers=[Metier(affiliation="salarie_prive_non_cadre", age_debut=22.0,
                             niveau_salaire=1.0),
                      Metier(affiliation="commercant", age_debut=54.0, age_fin=62.0,
