@@ -950,6 +950,7 @@ servi:
   - du: 2026-01-01
     valeur_point_euros: 4.589
     valeur_point_annee: 2025
+    valeur_point_suit: pensions
     pension_forfaitaire_annuelle: 3905.37
     pension_forfaitaire_annee: 2025
     pension_forfaitaire_suit: pensions
@@ -961,4 +962,5 @@ servi:
       3 940,52 €. Jusqu'au 4 décembre 2026, la fiche la ramenait aux prix :
       3 973,72 € en 2026. La valeur du point, « 4,589 euros au 1er janvier
       2025 [...] revalorisée dans les conditions prévues à l'article
-      L. 161-23-1 » (R. 732-66), suit encore les prix.
+      L. 161-23-1 » (R. 732-66, LEGIARTI000054059787) : 4,630301 € en 2026 ;
+      jusqu'au 4 décembre 2026, la fiche la ramenait aux prix, 4,669308 €.

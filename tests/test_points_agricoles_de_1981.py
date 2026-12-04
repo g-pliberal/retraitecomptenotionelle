@@ -113,10 +113,11 @@ def test_le_plancher_de_seize_points_vaut_aussi_pour_une_pension_de_2026(simulat
     assert "144.00 points × valeur de service" in pension.detail, pension.detail
     assert "16 points par an" in pension.detail, pension.detail
     # Forfait de D. 732-62, 3 905,37 € de 2025 × 1,009 = 3 940,52 € en 2026
-    # (L. 161-23-1), sur 36/169 : 839,40 € ; point à 4,669308 € au rapport
-    # 150/169, coefficient d'anticipation 0,85 : (839,40 + 144 × 4,669308 ×
-    # 150/169) × 0,85, quand 135 points donnaient 1 189,06 €.
-    attendu = (3940.52 * 36 / 169 + 144 * 4.669308 * 150 / 169) * 0.85
+    # (L. 161-23-1), sur 36/169 : 839,40 € ; point de R. 732-66, 4,589 € de
+    # 2025 × 1,009 = 4,630301 € (L. 161-23-1), au rapport 150/169 ;
+    # coefficient d'anticipation 0,85.
+    assert "valeur de service 4.630301 €" in pension.detail, pension.detail
+    attendu = (3940.52 * 36 / 169 + 144 * 4.630301 * 150 / 169) * 0.85
     assert pension.montant == pytest.approx(attendu, abs=0.01)
 
 

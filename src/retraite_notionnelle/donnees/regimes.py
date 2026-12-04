@@ -241,6 +241,15 @@ def _pension_forfaitaire_suit(valeur, lieu: str) -> str | None:
     return valeur
 
 
+def _valeur_point_suit(valeur, lieu: str) -> str | None:
+    """Ce que suit la valeur du point écrite dans la fiche : ``pensions``, ou rien."""
+    if valeur is None:
+        return None
+    if valeur != "pensions":
+        raise ValueError(f"{lieu} : `valeur_point_suit` vaut « pensions », et non {valeur!r}")
+    return valeur
+
+
 def _seuil_du_forfait(seuil, lieu: str) -> tuple[int, str, str | None] | None:
     """Le seuil de durée d'un régime forfaitaire : les trimestres, ce qui est
     servi en deçà (``aucune``, ``avts``), et le jour où il cesse de valoir
@@ -793,6 +802,12 @@ class PeriodeRegime:
     #: Revalorisée sur les prix, comme la loi le prescrit (L. 161-23-1).
     valeur_point_euros: float | None
     valeur_point_annee: int | None
+    #: ``pensions`` : la valeur écrite suit les coefficients de L. 161-23-1
+    #: depuis son millésime, et les prix au-delà de la dernière revalorisation
+    #: parue (R. 732-66 depuis 2026, « 4,589 euros au 1er janvier 2025 [...]
+    #: revalorisée dans les conditions prévues à l'article L. 161-23-1 ») ;
+    #: sinon, les prix.
+    valeur_point_suit: str | None
     #: BARÈME DU TRIMESTRE : le nom d'une table ``legislation/bareme_trimestre_
     #: <nom>.csv`` qui donne, par date d'effet, la valeur du trimestre et le
     #: coefficient de majoration de la durée. La pension minière est « le
@@ -2715,6 +2730,8 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
         None if p.get("valeur_point_euros") is None
         else float(p["valeur_point_euros"])
     ),
+    "valeur_point_suit": lambda p, lieu: _valeur_point_suit(
+        p.get("valeur_point_suit"), lieu),
     "valeur_point_annee": lambda p, lieu: (
         None if p.get("valeur_point_annee") is None
         else int(p["valeur_point_annee"])

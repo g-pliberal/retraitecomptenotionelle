@@ -1220,6 +1220,15 @@ champs_periode:
       10 août 2014, l'AVTS du 1er janvier 2014 revalorisée). Voir
       `forfaitAgricoleEntier` (`moteur/js/droit/liquider.js`).
 
+  valeur_point_suit:
+    description: >-
+      Ce que suit `valeur_point_euros`, faute de quoi elle suit les prix
+      depuis `valeur_point_annee` : `pensions`, les coefficients de
+      L. 161-23-1 depuis le 1er janvier de son millésime, au taux général,
+      puis les prix au-delà de la dernière revalorisation parue (la valeur du
+      point agricole depuis 2026, R. 732-66). Voir `valeurPointFiche`
+      (`moteur/js/droit/liquider.js`).
+
   points_minimum_annuels:
     description: >-
       Points garantis chaque année à qui cotise au régime, quelle que soit son

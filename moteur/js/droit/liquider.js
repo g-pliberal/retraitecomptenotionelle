@@ -76,6 +76,24 @@ export function forfaitALaLiquidation(moteur, code, periode, carriere, anneeLiqu
 }
 
 /**
+ * Le coefficient de L. 161-23-1, au taux général, d'un montant fixé au
+ * 1er janvier de `millesime`, jusqu'au mois `mois` de `annee`, et sa
+ * fiabilité ; au-delà de la dernière revalorisation parue, les prix, comme
+ * le modèle projette les pensions (voir aussi `MinimumGaranti`, `regimes.js`).
+ */
+export function commeLesPensions(moteur, millesime, annee, mois = 1) {
+  let [coefficient, fiabilite] = moteur.revalorisationsPensions.generale(
+    dateIso(millesime, 1, 1), dateIso(annee, mois, 1), false, Infinity);
+  const generales = moteur.revalorisationsPensions.generales;
+  const derniere = generales.length
+    ? Number(generales[generales.length - 1].date_effet.slice(0, 4)) : millesime;
+  if (annee > Math.max(derniere, millesime)) {
+    coefficient *= moteur.macro.coefficientPrix(Math.max(derniere, millesime), annee);
+  }
+  return [coefficient, fiabilite];
+}
+
+/**
  * La retraite forfaitaire agricole entière d'une pension qui prend effet au
  * mois `mois` de `annee`, et sa fiabilité (`null` : celle du millésime). Elle
  * suit ce que la ligne servie dit (`pension_forfaitaire_suit`) :
@@ -103,16 +121,7 @@ export function forfaitAgricoleEntier(moteur, periode, annee, mois = 1) {
   }
   const millesime = periode.pension_forfaitaire_annee ?? annee;
   if (periode.pension_forfaitaire_suit === "pensions" && annee >= millesime) {
-    let [coefficient, fiabilite] = moteur.revalorisationsPensions.generale(
-      dateIso(millesime, 1, 1), dateIso(annee, mois, 1), false, Infinity);
-    // Au-delà de la dernière revalorisation parue, les prix, comme L. 161-23-1
-    // les projette.
-    const generales = moteur.revalorisationsPensions.generales;
-    const derniere = generales.length
-      ? Number(generales[generales.length - 1].date_effet.slice(0, 4)) : millesime;
-    if (annee > Math.max(derniere, millesime)) {
-      coefficient *= moteur.macro.coefficientPrix(Math.max(derniere, millesime), annee);
-    }
+    const [coefficient, fiabilite] = commeLesPensions(moteur, millesime, annee, mois);
     // Le montant du millésime a la fiabilité de l'AVTS qu'il reprend ; celui
     // de 2025, écrit par D. 732-62, celle de l'AVTS de son année aussi.
     const base = moteur.minimumContributif.avts(millesime, 1);
@@ -4538,11 +4547,17 @@ export function trimestresDeDecote(moteur, periode, carriere, trimestres, requis
 /** Valeur de service du point écrite dans la fiche, à l'année demandée.
  *
  * La MSA est seule à publier celle de sa retraite proportionnelle. Une ancre
- * datée suffit : la loi (L. 161-23-1) la revalorise sur les prix.
+ * datée suffit : par les prix, ou, sous `valeur_point_suit: pensions`, par
+ * les coefficients de L. 161-23-1 depuis son millésime (R. 732-66 depuis
+ * 2026, « 4,589 euros au 1er janvier 2025 »).
  */
 export function valeurPointFiche(moteur, periode, annee) {
   if (periode.valeur_point_euros === null || periode.valeur_point_euros === undefined) {
     return 0.0;
+  }
+  const millesime = periode.valeur_point_annee ?? annee;
+  if (periode.valeur_point_suit === "pensions" && annee >= millesime) {
+    return periode.valeur_point_euros * commeLesPensions(moteur, millesime, annee)[0];
   }
   return periode.valeur_point_euros * moteur.macro.coefficientPrix(
     periode.valeur_point_annee ?? annee, annee,
