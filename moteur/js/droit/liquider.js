@@ -1411,6 +1411,10 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
       // Les annuités cotisées ou rachetées, avant la limite de la pension
       // (R. 426-16-1) : le talon n'en écrit aucune.
       navigants.push({ indice: pensions.length - 1, facteurDecote, trimestres: numerateur });
+      if (code === REGIMES_DU_TALON[0]) {
+        // Ce que la majoration temporaire lit (`temporaire.js`).
+        pensions[pensions.length - 1].navigants = [numerateur, facteurDecote];
+      }
     }
   }
 

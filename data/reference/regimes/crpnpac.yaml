@@ -36,10 +36,11 @@ inventaire:
     écrivent 111 % dès 2024 ; les conditions de 2012 à 2021, qui montent à
     l'année d'effet (âge, annuités et leur somme, décret n° 2011-1500,
     article 26, I et II), ne sont pas portées. Ni les vingt-cinq meilleures
-    annuités, ni la majoration temporaire de cinquante-cinq ans à l'âge
-    légal, ni celle des enfants (fiches crpn_majoration_temporaire et
+    annuités, ni la majoration pour enfants (fiche
     crpn_bonification_enfants). Le minimum par annuité, le talon, est lu
-    dans la fiche crpn_talon depuis le 4 décembre 2026.
+    dans la fiche crpn_talon depuis le 4 décembre 2026 ; la majoration
+    temporaire, servie à part depuis 2005, dans la fiche
+    crpn_majoration_temporaire depuis la même date.
 structure:
   type_calcul: annuites
 liquidation:

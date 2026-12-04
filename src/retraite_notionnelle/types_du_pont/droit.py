@@ -81,6 +81,11 @@ class PensionRegime:
     #: au 1er janvier 2003 (ordonnance n° 2002-411, article 21, I ;
     #: ``liquider.liquidee_a_nouveau``). ``None`` : aucune.
     liquidee_a_nouveau: tuple[str, float] | None = None
+    #: La pension de la caisse des navigants (première tranche) : les
+    #: trimestres cotisés ou rachetés avant la limite de la pension, et le
+    #: facteur de sa décote, que la majoration temporaire lit
+    #: (``temporaire.majorationDesNavigants``). ``None`` : une autre pension.
+    navigants: tuple[float, float] | None = None
     #: Les planchers auxquels l'étape « compléter » a comparé la pension,
     #: chacun ``(nature, montant)`` — ``minimum``, la pension minimum d'avant
     #: le 1er avril 1983 (L. 345) ; ``avts`` et ``pension_d_invalidite``, le

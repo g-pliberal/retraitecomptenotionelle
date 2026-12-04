@@ -25,8 +25,11 @@
  * du scénario 1 déjà calculé.
  */
 
+import * as categories from "./categories.js";
+import { periodeDeLiquidation } from "./commun.js";
 import * as coordonner from "./coordonner.js";
 import * as limiteAge from "./limite_age.js";
+import * as ouvrir from "./ouvrir.js";
 import * as retrep from "./retrep.js";
 
 /** La fiche de l'allocation, lue à la date de radiation. */
@@ -199,8 +202,139 @@ export function allocationIcna(moteur, carriere, sortie) {
   };
 }
 
+/** La fiche de la majoration temporaire des navigants, lue à la date d'effet. */
+export const FICHE_MAJORATION_NAVIGANTS = "crpn_majoration_temporaire";
+const NAVIGANTS = "crpnpac";
+
+/** La valeur que la table d'une version donne à l'année, `null` hors d'elle. */
+function aLAnnee(lignes, annee) {
+  const ligne = (lignes ?? []).find(([debut, fin]) => debut <= annee && annee < fin);
+  return ligne === undefined ? null : ligne[2];
+}
+
+/**
+ * La majoration temporaire des navigants (fiche `crpn_majoration_temporaire`)
+ * sous la version `regle` de la date d'effet, pour ces `faits` :
+ * `{ effet, anneeEffet, annuites, sansDecote, dateDeLAge(age), ageLegal,
+ * dureeDuTauxPlein, carriereLongue, plafondMensuel(annee) }` ; une entrée de
+ * prestation sans `code`, `regime` ni `version`, ou `null`.
+ *
+ * Par annuité, vingt-cinq au plus, une part du plafond mensuel : « en
+ * vigueur » à chaque mois servi, puis, depuis le 1er novembre 2023, celui de
+ * la date d'effet (`plafond_de_la_date_de_liquidation`, ou `…_depuis` ce jour). Elle court de l'âge
+ * minimum — celui de l'article 26, II du décret n° 2011-1500 de l'année
+ * d'effet, de 2012 à 2020 — à `age_fin`, à défaut l'âge légal ; depuis 2012, à
+ * la seule pension sans décote, et à qui a les annuités de l'ouverture de
+ * l'année d'effet (article 26, I, puis vingt). Depuis 2023, de soixante-deux
+ * ans à l'âge légal, doublée dans la limite de 40 % du plafond mensuel pour
+ * qui a la durée du taux plein sans la carrière longue. Les versions de 1984
+ * et de 1995, qui n'écrivent pas de part du plafond mensuel, ne servent rien :
+ * le plafond de 1984, annuel ou mensuel, et la limite de la deuxième tranche
+ * de 1995 restent à lire.
+ */
+export function majorationDesNavigants(regle, faits) {
+  if (regle === null || regle.taux_du_plafond_mensuel_par_annuite == null) {
+    return null;
+  }
+  const tables = regle.par_annee_d_effet ?? {};
+  const ouverture = aLAnnee(tables.annuites_ouverture, faits.anneeEffet)
+    ?? regle.annuites_ouverture ?? null;
+  if (ouverture !== null && faits.annuites + 1e-9 < Number(ouverture)) {
+    return null;
+  }
+  if (regle.pension_sans_decote && !faits.sansDecote) {
+    return null;
+  }
+  const ageMinimum = aLAnnee(tables.age_taux_plein, faits.anneeEffet)
+    ?? regle.age_minimum ?? regle.age_minimum_depuis_2021;
+  const parAge = faits.dateDeLAge(Number(ageMinimum));
+  const debut = parAge.rang > faits.effet.rang ? parAge : faits.effet;
+  const fin = faits.dateDeLAge(Number(regle.age_fin ?? faits.ageLegal));
+  if (fin.rang <= debut.rang) {
+    return null;
+  }
+  const annuites = Math.min(faits.annuites, Number(regle.annuites_maximum));
+  const taux = Number(regle.taux_du_plafond_mensuel_par_annuite) * annuites;
+  const double = regle.age_du_doublement != null && faits.dureeDuTauxPlein
+    && !faits.carriereLongue ? faits.dateDeLAge(Number(regle.age_du_doublement)) : null;
+  const depuis = regle.plafond_de_la_date_de_liquidation_depuis ?? null;
+  const fige = Boolean(regle.plafond_de_la_date_de_liquidation)
+    || (depuis !== null && jour(faits.effet) >= depuis);
+  const paliers = [];
+  const parAnnee = new Map();
+  let total = 0.0;
+  for (let mois = debut; mois.rang < fin.rang; mois = mois.plusMois(1)) {
+    const plafond = faits.plafondMensuel(fige ? faits.anneeEffet : mois.annee);
+    let mensualite = auCentime(taux * plafond);
+    let tauxDuMois = taux;
+    if (double !== null && mois.rang >= double.rang) {
+      tauxDuMois = Math.min(taux * Number(regle.coefficient_du_doublement),
+        Number(regle.plafond_du_doublement));
+      mensualite = auCentime(tauxDuMois * plafond);
+    }
+    total += mensualite;
+    parAnnee.set(mois.annee, (parAnnee.get(mois.annee) ?? 0.0) + mensualite);
+    const dernier = paliers.at(-1);
+    if (dernier && dernier.mensualite === mensualite && dernier.au.rang + 1 === mois.rang) {
+      dernier.au = mois;
+    } else {
+      paliers.push({ du: mois, au: mois, taux: tauxDuMois, base: plafond, mensualite });
+    }
+  }
+  return {
+    debut, fin, mois: fin.rang - debut.rang, paliers,
+    annuites: [...parAnnee.entries()].map(([annee, montant]) => [annee, auCentime(montant)]),
+    total: auCentime(total),
+  };
+}
+
+/**
+ * La majoration temporaire servie à ce navigant : la version de sa date
+ * d'effet, les annuités et la décote de sa pension (`navigants` de la pension
+ * de la caisse, `liquider.js`), la durée du taux plein et la carrière longue
+ * du régime général. Présumés : l'affilié couvert par l'assurance maladie
+ * obligatoire, hors de la couverture maladie universelle ; les annuités
+ * validées, toutes à titre onéreux.
+ */
+export function majorationNavigants(moteur, carriere, sortie) {
+  const pension = (sortie.pensions_par_regime ?? []).find(
+    (p) => p.regime === NAVIGANTS && p.navigants);
+  if (pension === undefined || carriere.age_liquidation == null) {
+    return null;
+  }
+  const effet = carriere.dateLiquidation;
+  const version = moteur.fichesDatees.version(FICHE_MAJORATION_NAVIGANTS, jour(effet));
+  if (version === null) {
+    return null;
+  }
+  const [trimestres, facteurDecote] = pension.navigants;
+  const ageLegal = categories.ageLegal(moteur, carriere);
+  let carriereLongue = false;
+  const dureeDuTauxPlein = sortie.trimestres_valides + 1e-9 >= sortie.trimestres_requis;
+  if (dureeDuTauxPlein && version.parametres.age_du_doublement != null
+      && moteur.catalogue.contient("regime_general")) {
+    const general = periodeDeLiquidation(moteur.catalogue.obtenir("regime_general"), effet);
+    carriereLongue = general !== null && general !== undefined
+      && ouvrir.carriereLongueAcquise(moteur, carriere, [["regime_general", general]]) !== null;
+  }
+  const servie = majorationDesNavigants({ ...version.parametres }, {
+    effet, anneeEffet: effet.annee, annuites: trimestres / 4,
+    sansDecote: facteurDecote >= 1.0 - 1e-9,
+    dateDeLAge: (age) => carriere.dateDeLAge(age), ageLegal, dureeDuTauxPlein, carriereLongue,
+    plafondMensuel: (annee) => moteur.macro.plafond_securite_sociale.valeur(annee) / 12,
+  });
+  if (servie === null) {
+    return null;
+  }
+  return {
+    code: FICHE_MAJORATION_NAVIGANTS, regime: NAVIGANTS, version: version.id, ...servie,
+    detail: `majoration temporaire des navigants, du 1er ${servie.debut} au 1er ${servie.fin},`
+      + ` ${Math.min(trimestres / 4, 25)} annuités (version ${version.id})`,
+  };
+}
+
 /** Les prestations temporaires que le scénario 1 sait servir. */
-export const PRESTATIONS = [allocationIcna, retrep.prestation];
+export const PRESTATIONS = [allocationIcna, retrep.prestation, majorationNavigants];
 
 /** Les prestations temporaires de cette carrière, dans l'ordre de `PRESTATIONS`. */
 export function servir(moteur, carriere, sortie) {

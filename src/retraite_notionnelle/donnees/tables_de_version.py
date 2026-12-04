@@ -91,6 +91,24 @@ def _lignes(table: dict, racine: Path) -> list[dict]:
                    for colonne, valeurs in table["lignes"].items())]
 
 
+def par_parametre(fiche: dict, identifiant: str, racine: Path = RACINE_DONNEES) -> dict:
+    """Les lignes que la version désigne, rangées par paramètre :
+    ``{parametre: [[cle, cle_fin exclue, valeur], ...]}``, une ligne que deux
+    rédactions répètent comptée une fois ; ``{}`` sans table. Les fiches de la
+    caisse des navigants désignent ainsi plusieurs paramètres d'une même table
+    (``legislation/crpn_par_version.csv``)."""
+    table = (_version(fiche, identifiant).get("contenu") or {}).get("table")
+    if not table:
+        return {}
+    rangees: dict[str, set] = {}
+    for ligne in _lignes(table, racine):
+        rangees.setdefault(ligne["parametre"], set()).add(
+            (float(ligne[table["cle"]]), float(ligne[f"{table['cle']}_fin"]),
+             float(ligne[table["valeur"]])))
+    return {parametre: [list(l) for l in sorted(lignes)]
+            for parametre, lignes in sorted(rangees.items())}
+
+
 def par_mois(fiche: dict, identifiant: str, racine: Path = RACINE_DONNEES,
              _vues: tuple[str, ...] = (), nom: str = "age") -> dict[int, float]:
     """La table d'une version, résolue : la valeur de chaque mois de naissance

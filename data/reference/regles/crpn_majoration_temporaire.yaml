@@ -9,7 +9,7 @@ domaine: depart_anticipe
 regimes: [crpnpac, crpnpac_tranche_2]
 etape: liquider_chaque_regime
 face: droit
-etat: manquante
+etat: approchee
 lit:
 - l'âge de l'affilié à la date d'effet de la pension et les annuités validées à titre
   onéreux, vingt-cinq au plus
@@ -81,6 +81,14 @@ sources:
     texte ne dit pas si le plafond est annuel ou mensuel. La lecture revient au
     propriétaire (décision en attente au 4 décembre 2026) : la fiche cite le texte et ne
     tranche pas. Un exemple de la caisse d'avant 1995 le dirait.
+  - >-
+    La rédaction de R. 426-16-1 de 2012, qui porte sur « la période de jouissance »,
+    vaut-elle pour les majorations des pensions liquidées avant 2012 (jusqu'à l'âge
+    légal et non plus soixante ans), et le doublement de novembre 2023 pour les pensions
+    déjà liquidées ? Le décret n° 2011-1500 (article 26, X) ne dit que son entrée en
+    vigueur ; l'index LEGI ne porte pas l'article transitoire du décret de 2023. Le
+    moteur tient la version de la date d'effet ; question soumise au propriétaire le 4
+    décembre 2026.
   - >-
     La majoration du conseil d'administration de 1984 à 2004 et le fonds qui la finance
     (« Fonds spécial », R. 426-27, b, puis fonds de majoration) : les cotisations de ce
@@ -296,6 +304,7 @@ versions:
       part_de_la_pension_sous_cmu: 0.05
       taux_sans_assurance_maladie: 0.0112
       age_minimum_depuis_2021: 55
+      pension_sans_decote: true
     table:
       fichier: legislation/crpn_par_version.csv
       lignes:
@@ -376,6 +385,8 @@ versions:
       annuites_ouverture: 20
       taux_du_plafond_mensuel_par_annuite: 0.008
       age_minimum_depuis_2021: 55
+      pension_sans_decote: true
+      plafond_de_la_date_de_liquidation_depuis: 2023-11-01
     table:
       fichier: legislation/crpn_par_version.csv
       lignes:
@@ -463,6 +474,8 @@ versions:
       age_du_doublement: 62
       coefficient_du_doublement: 2
       plafond_du_doublement: 0.4
+      pension_sans_decote: true
+      plafond_de_la_date_de_liquidation: true
   exemples: aucun trouvé
   exemples_cherches: >-
     le 24 novembre 2026 : les barèmes 2026 de la caisse donnent « Majoration : montant
@@ -486,23 +499,41 @@ reformes:
 - navigants_2023
 code:
   moteur: >-
-    la règle manque : la pension de la caisse est liquidée sans majoration, dans les
-    deux moteurs ; elle entrera dans la liquidation de chaque régime, servie de son âge
-    de début à l'âge légal, une fois que la liquidation saura servir une part temporaire
-    de pension.
+    depuis le 4 décembre 2026, le scénario 1 sert la majoration à côté de la pension de
+    la caisse, comme prestation temporaire, de son âge de début à son âge de fin, sous
+    la version de la date d'effet, depuis 2005 ; les versions de 1984 et de 1995 ne
+    servent rien tant que le plafond de 1984 et la limite de la deuxième tranche de 1995
+    ne sont pas lus. Présumés : l'assurance maladie obligatoire hors de la couverture
+    maladie universelle, toutes les annuités à titre onéreux, l'inaptitude jamais
+    saisie ; depuis le 1er novembre 2023, la majoration tenue au plafond de la date
+    d'effet, sans revalorisation, que le texte n'écrit pas ; « sans décote » jugé sur
+    la décote que le moteur calcule, qui de 2012 à 2021 ne suit pas encore l'article
+    26, II et III (fiche decote_crpn) ; la durée du taux plein et la carrière longue
+    du doublement jugées à la date d'effet, la carrière s'arrêtant au départ ; la
+    version de la date d'effet tenue pour toute la jouissance, y compris d'une
+    pension liquidée avant 2012 (sources.a_relire). La liquidation
+    (liquider.js) écrit sur la pension de la caisse ses annuités et sa décote
+    (navigants), que la majoration lit.
   javascript: >-
-    moteur/js/droit/liquider.js : liquiderChaqueRegime
+    moteur/js/droit/temporaire.js : majorationDesNavigants, majorationNavigants
   parametres: >-
     contenu.parametres de chaque version : age_debut, age_fin, annuites_maximum,
     taux_du_plafond_par_annuite, taux_sans_assurance_maladie,
     taux_de_la_limite_de_la_deuxieme_tranche_par_annuite, age_minimum,
     taux_du_plafond_mensuel_par_annuite, part_de_la_pension_sous_cmu, annuites_ouverture,
     age_minimum_depuis_2021, age_du_doublement, coefficient_du_doublement,
-    plafond_du_doublement ; legislation/crpn_par_version.csv : parametre, cle, cle_fin,
+    plafond_du_doublement, pension_sans_decote, plafond_de_la_date_de_liquidation,
+    plafond_de_la_date_de_liquidation_depuis ;
+    legislation/crpn_par_version.csv : parametre, cle, cle_fin,
     valeur
-  tests: [tests/test_crpn_par_version.py]
+  tests: [tests/test_crpn_par_version.py, tests/js/crpn-majoration-temporaire.test.js,
+    tests/test_crpn_majoration_temporaire.py]
 historique:
 - >-
   2026-11-24 — la fiche naît (note de décision 0009) : la majoration temporaire, que la
   fiche crpn_pension_des_navigants disait en prose et en approximation, se découpe en
   versions, du 1 % du plafond de 1984 au doublement de 2023 ; elle reste manquante.
+- >-
+  2026-12-04 — le moteur la sert, depuis 2005 : né le 1er février 1971, trente annuités,
+  parti sans décote en février 2026, 801 € par mois jusqu'à ses soixante-quatre ans,
+  86 508 € en tout.
