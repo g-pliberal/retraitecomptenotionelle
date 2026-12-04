@@ -1,0 +1,16 @@
+date: "2026-12-04"
+session: "action 191, moteur de la CAVAMAC : le cumul emploi-retraite de 2016"
+consulte: >-
+  Les textes du dossier du projet `architecture/cavamac-complementaire/textes/` : l'arrêté du
+  4 mai 2016 (JORFARTI000032511119), les statuts de 2011 (JORFARTI000024270173), l'arrêté du
+  4 août 2023 (JORFARTI000047977908). `scripts/veille_droit.py` lancé ; l'index JORF n'était
+  pas dans le conteneur : rien de neuf n'y a été cherché.
+trouve: >-
+  L'article 14 récrit en 2016 renvoie aux règles de la base (L. 161-22, L. 643-6, D. 643-10) :
+  la complémentaire est réduite comme la base dès juin 2016, et non dès août 2026. Née en
+  1954, partie en 2016, reprise au double du salaire moyen : 410,40 € par mois de
+  complémentaire retirés en 2017.
+reste: >-
+  Ce que la caisse fait de la pension complémentaire en cumul (dépassement entier ou ce que la
+  base n'absorbe pas), au lot du propriétaire ; D. 643-10-1 et L. 161-22-1 A, non lus ; le
+  capital unique, la longue carrière, l'année de cessation, le taux d'appel, au moteur.

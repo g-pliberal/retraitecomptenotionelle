@@ -4,7 +4,7 @@ intitule: >-
   Cumul emploi-retraite de la complémentaire des sections professionnelles des libéraux :
   chaque section l'écrit dans ses statuts. La CARCDSF de 2007 la suspend dès la reprise de
   la profession ; depuis 2011, elle et la CAVAMAC la suspendent pour la même durée que la
-  base (L. 643-6), et la CAVAMAC la règle depuis 2026 comme la base ; la CARMF et la CAVOM
+  base (L. 643-6), et la CAVAMAC la règle depuis 2016 comme la base ; la CARMF et la CAVOM
   de 2020 ne lui font perdre que ce que la base n'absorbe pas du dépassement, la CARPV de
   2011 et la CAVOM de 2026 le dépassement entier ; la CPRN la refuse au notaire libéral.
   Pour la première pension de 2027, L. 161-22 la réduit de ce que les pensions de base
@@ -54,12 +54,16 @@ versions:
      publie_le: 2011-06-29}
   - {id: JORFARTI000024612007, article: "statuts de la CARMF, article 15, 3, arrêté du 28 septembre 2011",
      publie_le: 2011-09-30}
+  - {id: JORFARTI000032511119, article: "statuts de la CAVAMAC, article 14, arrêté du 4 mai 2016",
+     publie_le: 2016-05-11}
   - {id: JORFARTI000034975971, article: "statuts de la CPRN, article 22, arrêté du 31 mai 2017",
      publie_le: 2017-06-21}
   - {id: JORFARTI000042311285, article: "statuts de la CAVOM, article 15, arrêté du 28 août 2020",
      publie_le: 2020-09-06}
   - {id: JORFARTI000044220745, article: "statuts de la CARPV, article 47, arrêté du 18 octobre 2021",
      publie_le: 2021-10-19}
+  - {id: JORFARTI000047977908, article: "statuts de la CAVAMAC, article 14, arrêté du 4 août 2023",
+     publie_le: 2023-08-18}
   - {id: JORFARTI000054436046, article: "règlement de la CAVAMAC, article 3, arrêté du 10 juillet 2026",
      publie_le: 2026-07-17}
   - {id: JORFARTI000054435969, article: "règlement de la CAVOM, article 2, arrêté du 10 juillet 2026",
@@ -79,8 +83,11 @@ versions:
       L. 643-6 [...], le service de la pension du régime complémentaire de vieillesse est
       suspendu pour la même durée » (article 57 ajouté en 2010, article 47 des statuts de
       2011) ; CAVAMAC : le même mot à mot (statuts de 2011, article 14), puis « Un assuré
-      peut poursuivre ou reprendre une activité professionnelle dans les mêmes conditions
-      que pour le régime de base » (règlement de 2026, article 3) ; CARMF : « le service de
+      peut poursuivre ou reprendre une activité professionnelle sous réserve du respect des
+      dispositions mentionnées aux articles L. 161-22, L. 161-22-1 A, L. 643-6 et D. 643-10
+      et D. 643-10.1 du code de la sécurité sociale » (arrêté du 4 mai 2016, en vigueur le
+      12 mai), « dans les mêmes conditions que pour le régime de base » (arrêté du 4 août
+      2023 ; règlement de 2026, article 3) ; CARMF : « le service de
       la pension est suspendu, conjointement à celui des autres pensions des régimes
       obligatoires de vieillesse versées par la caisse et à concurrence du montant du
       dépassement, sans que cette suspension puisse excéder une année » (article 15, 3,
@@ -107,7 +114,7 @@ versions:
         carpv_complementaire: [[2011-02-01, reduite_du_depassement],
           [2022-01-01, sans_suspension]]
         cavamac_complementaire: [[2011-07-01, suspendue_avec_la_base],
-          [2026-08-01, reduite_comme_la_base]]
+          [2016-06-01, reduite_comme_la_base]]
         cavom_complementaire: [[2020-10-01, reduite_apres_la_base],
           [2026-08-01, reduite_du_depassement]]
         cprn_complementaire: [[2017-07-01, incompatible_avec_le_notariat_liberal]]
@@ -143,7 +150,7 @@ approximations:
   ecart: >-
     chaque règle vaut du premier mois entier de sa rédaction : l'arrêté qui la porte vaut,
     sans date d'effet écrite, du lendemain de sa publication (CARCDSF de 2007 et de 2010,
-    CARPV de 2011, CARMF, CPRN, CAVOM de 2020, CAVAMAC et CAVOM de 2026), ou de la date qu'il
+    CARPV de 2011, CAVAMAC de 2016, CARMF, CPRN, CAVOM de 2020, CAVOM de 2026), ou de la date qu'il
     écrit (le 1er juillet 2011 de la CARCDSF et de la CAVAMAC, le 1er janvier 2022 de la
     CARPV) ; de février à juin 2011, l'article 57 de la CARCDSF l'emporte sur l'article 25,
     que l'arrêté de 2010 n'abroge pas
@@ -167,6 +174,18 @@ approximations:
     les mois que D. 643-10-2 suspend la base, et la suit dans ses approximations (fiche
     cumul_emploi_retraite_et_retraite_progressive)
   effet: non mesuré
+- version: [statuts_des_sections]
+  ecart: >-
+    la CAVAMAC de 2016 renvoie aux « dispositions mentionnées aux articles L. 161-22,
+    L. 161-22-1 A, L. 643-6 et D. 643-10 et D. 643-10.1 » sans dire ce que devient sa propre
+    pension : le modèle la lit réduite du dépassement entier, comme la base l'est, sans
+    imputer d'abord ce que la base absorbe, comme pour la rédaction de 2026, « dans les
+    mêmes conditions que pour le régime de base » ; D. 643-10-1 et L. 161-22-1 A ne sont
+    pas lus, et la pratique de la caisse n'est pas connue
+  effet: >-
+    de janvier 2017, où la base libérale est réduite et non plus suspendue, à juillet
+    2026 : l'agent né en 1954, parti en janvier 2016 et repris au double du salaire moyen,
+    perd 410,40 € par mois de complémentaire en 2017, entière avant la correction
 - version: [imputee_apres_les_bases_2027]
   ecart: >-
     le décret qui impute la réduction n'a pas paru : les complémentaires que le modèle
@@ -196,7 +215,8 @@ sources:
       CARCDSF (1er octobre 2007, JORFARTI000001859980 ; 28 décembre 2010,
       JORFARTI000023336805 ; 13 avril 2011, JORFARTI000023909792 et JORFARTI000023909788 ;
       10 juillet 2026, JORFARTI000054435749), CAVAMAC (23 juin 2011, JORFARTI000024270173 et
-      JORFARTI000024270156 ; 10 juillet 2026, JORFARTI000054436046), CARMF (28 septembre
+      JORFARTI000024270156 ; 4 mai 2016, JORFARTI000032511119 ; 4 août 2023,
+      JORFARTI000047977908 ; 10 juillet 2026, JORFARTI000054436046), CARMF (28 septembre
       2011, JORFARTI000024612007 ; 30 novembre 2016, JORFARTI000033521562 ; 10 juillet 2026,
       JORFARTI000054435859), CARPV (11 janvier 2011, JORFARTI000023448554 ; 18 octobre 2021,
       JORFARTI000044220745 et JORFARTI000044220741), CAVOM (28 août 2020,
@@ -238,6 +258,10 @@ historique:
   2026-10-24 — née de la fiche cumul_emploi_retraite_et_retraite_progressive, qui servait
   les complémentaires des sections entières faute d'en avoir lu les statuts, et calculée
   dans les deux moteurs (action 138, étape 12).
+- >-
+  2026-12-04 — la CAVAMAC réduite comme la base dès juin 2016, l'arrêté du 4 mai 2016
+  ayant récrit l'article 14 de ses statuts, et non plus dès août 2026 (action 191, règle 1
+  du projet).
 effet: >-
   Le libéral qui reprend une activité libérale avant le taux plein, au-delà du plafond de la
   sécurité sociale : la dentiste partie avant 2015 perd sa complémentaire avec sa base ; le

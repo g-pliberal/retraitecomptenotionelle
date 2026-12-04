@@ -133,7 +133,7 @@ export const REGLES_DES_SECTIONS = {
   carcdsf_complementaire: [[rang(2007, 11), A_LA_REPRISE], [rang(2011, 2), AVEC_LA_BASE]],
   carmf_complementaire: [[rang(2011, 10), APRES_LA_BASE]],
   carpv_complementaire: [[rang(2011, 2), DEPASSEMENT_ENTIER], [rang(2022, 1), SANS_SUSPENSION]],
-  cavamac_complementaire: [[rang(2011, 7), AVEC_LA_BASE], [rang(2026, 8), COMME_LA_BASE]],
+  cavamac_complementaire: [[rang(2011, 7), AVEC_LA_BASE], [rang(2016, 6), COMME_LA_BASE]],
   cavom_complementaire: [[rang(2020, 10), APRES_LA_BASE], [rang(2026, 8), DEPASSEMENT_ENTIER]],
   cprn_complementaire: [[rang(2017, 7), NOTAIRE_LIBERAL]],
 };

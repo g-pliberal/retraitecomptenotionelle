@@ -721,25 +721,29 @@ def test_la_complementaire_des_veterinaires_jusqu_en_2021(simulateur, naissance,
             assert complementaire.reduction == 0.0
 
 
-def test_la_complementaire_des_agents_d_assurance_suit_sa_base_depuis_2026(simulateur):
-    """Règlement de la CAVAMAC de 2026, article 3 : « Un assuré peut poursuivre
-    ou reprendre une activité professionnelle dans les mêmes conditions que pour
-    le régime de base » ; avant, « suspendu pour la même durée » que la base
-    (statuts de 2011, article 14). La base réduite du dépassement : la
-    complémentaire, entière jusqu'en juillet 2026, perd depuis août le
-    dépassement comme elle."""
-    resultat, _ = _cumul(simulateur, 1962, 62.5,
-                         _emploi(63, 65, affiliation="agent_general_assurance", niveau=2.0),
+@pytest.mark.parametrize("naissance, depart, emploi", [
+    (1954, 62.0, (62.25, 63.5)),
+    (1962, 62.5, (63, 65)),
+])
+def test_la_complementaire_des_agents_d_assurance_suit_sa_base_depuis_juin_2016(
+        simulateur, naissance, depart, emploi):
+    """Statuts de la CAVAMAC de 2011, article 14 : « suspendu pour la même
+    durée » que la base ; l'arrêté du 4 mai 2016 (annexe, II, 3°), en vigueur
+    le 12 mai, le récrit : « Un assuré peut poursuivre ou reprendre une activité
+    professionnelle sous réserve du respect des dispositions mentionnées aux
+    articles L. 161-22, L. 161-22-1 A, L. 643-6 et D. 643-10 [...] », ce que
+    l'arrêté du 4 août 2023 et le règlement de 2026 (article 3) redisent. La
+    base réduite du dépassement (ici en 2017, et de 2025 à 2027) : la
+    complémentaire, que le modèle laissait entière jusqu'en juillet 2026, perd
+    depuis juin 2016, premier mois entier, le dépassement comme elle."""
+    resultat, _ = _cumul(simulateur, naissance, depart,
+                         _emploi(*emploi, affiliation="agent_general_assurance", niveau=2.0),
                          _liberale("agent_general_assurance"))
-    aout = DateMois(2026, 8)
-    servies = _servies(resultat, "cavamac_complementaire")
-    assert {t.debut < aout for t, _ in servies} == {True, False}
+    servies = [(t, c) for t, c in _servies(resultat, "cavamac_complementaire")
+               if _pension(t, "cnavpl").statut == cumul.REDUITE]
+    assert servies
+    assert any(t.debut < DateMois(2026, 8) for t, _ in servies)
     for tranche, complementaire in servies:
-        assert _pension(tranche, "cnavpl").statut == cumul.REDUITE
-        if tranche.debut < aout:
-            assert (complementaire.statut, complementaire.motif) == (cumul.PLAFONNEE,
-                                                                     "base_reduite")
-            continue
         seuil = simulateur.macro.plafond_securite_sociale(tranche.debut.annee) / 12
         assert (complementaire.statut, complementaire.motif) == (cumul.REDUITE, "depassement")
         assert complementaire.reduction == pytest.approx(
