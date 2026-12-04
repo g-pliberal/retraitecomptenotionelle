@@ -300,13 +300,16 @@ approximations:
     pourcentage lu par la durée s'écarte du règlement de 0,4 % au plus (2,013 / 2,02)
 - version: [deux_onze_pour_cent, allocation_viagere_reduite_de_moitie]
   ecart: >-
-    La fiche de régime ne porte ni la condition de cinq années de mandat ni
-    l'allocation viagère : moins de cinq ans de mandat donnent la pension normale au
-    prorata, que le règlement sert aussi, mais réduite de moitié pour les mandats
-    effectués depuis le 16 novembre 2015.
+    L'allocation viagère des mandats de moins de cinq ans (vingt trimestres au régime)
+    compte à moitié les annuités de 2016 et suivantes (`allocation_viagere` de la
+    fiche de régime) : le règlement coupe au 16 novembre 2015, et le mois et demi de
+    2015 qui suit se compte entier. Le seuil se lit aussi en trimestres d'années
+    civiles : un mandat de cinq ans tout juste, commencé en cours d'année, pourrait
+    en valider moins de vingt et tomber à tort en allocation. L'allocation garde la majoration pour enfants que
+    l'article 18 ne donne qu'aux pensions normales et de réversion.
   effet: >-
-    non mesuré ; les membres de moins de cinq ans de mandat depuis 2015, dont
-    l'allocation est comptée double
+    au plus un mois et demi d'annuité, à 1,82 % de l'assiette, compté double ; la
+    majoration de 10 % pour trois enfants servie à tort sur l'allocation
 - version: deux_onze_pour_cent
   ecart: >-
     Le revenu saisi tient lieu d'assiette de référence — 2,06 fois la rémunération —, et
@@ -358,16 +361,19 @@ code:
     liquider_chaque_regime prend la période de l'année de liquidation,
     annuites_au_taux_de_leur_annee compte chaque année au taux de la sienne ; le statut
     membre_cese route les membres entrés depuis le 1er septembre 2023 au régime général
-    et à l'Ircantec.
+    et à l'Ircantec ; en deçà de vingt trimestres au
+    régime, le paramètre `allocation_viagere` de la dernière période de liquidation
+    réduit de moitié les annuités de 2016 et suivantes (articles 8 et 20).
   javascript: >-
     moteur/js/regimes.js : CatalogueRegimes ; moteur/js/droit/liquider.js :
     liquiderChaqueRegime, annuitesAuTauxDeLeurAnnee
   parametres: >-
     regimes/cese_membres.yaml : taux_plein, duree_requise_trimestres,
-    duree_requise_des_annuites, taux_cotisation_retraite ; legislation/affiliations.yaml : affiliations.membre_cese
+    duree_requise_des_annuites, allocation_viagere, taux_cotisation_retraite ; legislation/affiliations.yaml : affiliations.membre_cese
   tests: >-
     tests/temoins/simulations.json, les carrières du statut membre_cese, que le portage
-    rejoue
+    rejoue ; tests/test_regimes_des_elus.py, l'allocation viagère et la
+    pension normale de cinq ans
 historique:
 - >-
   2026-10-13 — écrite à l'étape 2 de l'action 145 : la caisse du Conseil n'avait que la
@@ -387,8 +393,13 @@ historique:
   (`duree_requise_des_annuites`, 142 trimestres jusqu'en 2004, 149, 154, 158, 162, puis
   165), au lieu de la durée requise de la liquidation lue à l'année. Aucun chiffre ne
   change.
+- >-
+  2026-12-04 — régimes des élus : l'allocation viagère des mandats de moins de cinq ans
+  (articles 7, c, 8 et 20), réduite de moitié pour les annuités de 2016 et suivantes.
+  Membre de 2016 à 2018, né en 1965, parti à 63 ans : 2 560 € par an deviennent 1 280 €.
+  Relu sur Fable 5.2.
 effet: >-
   Les anciens membres du CESE désignés avant le 1er septembre 2023 : leurs annuités
   d'avant 2014 se liquident désormais à leur pourcentage, aux coupures de l'année
-  civile près ; le modèle compte encore double l'allocation des mandats courts d'après
-  2015.
+  civile près ; l'allocation viagère des mandats de moins de cinq ans d'après 2015 est
+  réduite de moitié.

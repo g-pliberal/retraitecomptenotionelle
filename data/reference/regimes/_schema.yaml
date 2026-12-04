@@ -490,6 +490,20 @@ champs_periode:
     description: "durée dans le régime qui lève le plafond à `duree_maximum_levee_age`"
     defaut: null
 
+  allocation_viagere:
+    description: >-
+      L'allocation viagère de l'ancien membre du CESE qui n'a pas « un minimum
+      de cinq années de mandat » (règlement de sa caisse, articles 7, c, et 8) :
+      une table de trois clés. En deçà de `en_deca_de_trimestres` trimestres
+      au régime, l'allocation est « proportionnelle au nombre d'annuités »,
+      comme la pension, mais les annuités des années depuis
+      `reduite_des_l_annee` n'y comptent que pour `coefficient` — « la moitié »
+      pour « les mandats effectués à partir du 16 novembre 2015 » (article 20 ;
+      fiche `cese_pension_des_membres`). Ne joue qu'avec
+      `annuites_au_taux_de_leur_annee`. `null` : la pension normale à tout
+      mandat.
+    defaut: null
+
   trimestres_retenus_maximum:
     description: >-
       Nombre de trimestres au plus que la pension retient, quand il est

@@ -390,6 +390,12 @@ class PeriodeRegime:
     #: dans la limite de 128 » en 1972, de 136 en 1973, de 144 en 1974
     #: (décret n° 45-0179, article 72-1 ; décret n° 50-1225, article 59-1).
     trimestres_retenus_maximum: int | None
+    #: L'ALLOCATION VIAGÈRE de l'ancien membre du CESE qui n'a pas cinq années
+    #: de mandat (règlement de sa caisse, articles 7, 8 et 20) : en deçà de
+    #: ``en_deca_de_trimestres`` trimestres au régime, les annuités acquises
+    #: depuis ``reduite_des_l_annee`` ne comptent que pour ``coefficient``.
+    #: Paires (clé, valeur) triées ; vide hors de cette caisse.
+    allocation_viagere: tuple[tuple[str, float], ...]
     #: Âge d'ouverture ABAISSÉ pour qui réunit une durée de services dans le
     #: régime : « la double condition de cinquante ans d'âge et de vingt-cinq
     #: années de services » de l'article R. 2 du code des pensions de retraite
@@ -2324,6 +2330,9 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
         None if p.get("trimestres_retenus_maximum") is None
         else int(p["trimestres_retenus_maximum"])
     ),
+    "allocation_viagere": lambda p, lieu: tuple(sorted(
+        (str(cle), float(valeur))
+        for cle, valeur in (p.get("allocation_viagere") or {}).items())),
     "age_ouverture_services": lambda p, lieu: (
         None if p.get("age_ouverture_services") is None
         else float(p["age_ouverture_services"])

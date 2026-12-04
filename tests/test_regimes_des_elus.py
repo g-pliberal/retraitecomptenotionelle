@@ -4,6 +4,8 @@ Chaque valeur attendue vient du texte, cité au-dessus du test, jamais du moteur
 Préparé le 23 novembre 2026 (fichiers du projet, ``regimes-des-elus/``),
 adopté correction par correction.
 """
+import re
+
 import pytest
 
 from facade import Carriere, ConstructeurCompte, Simulateur
@@ -40,3 +42,59 @@ def test_la_subvention_de_l_assemblee_double_la_retenue_du_depute_au_compte(simu
     totale = _cotisation_de_l_assemblee(s, c, 2021, PartCotisation.TOTALE)
     assert retenue > 0
     assert totale == pytest.approx(3 * retenue, rel=1e-3)
+
+
+def _pension_du_cese(s, debut, fin):
+    """L'ancien membre né en janvier 1965, cadre avant et après son mandat."""
+    c = Carriere.depuis_parcours(
+        annee_naissance=1965, sexe="H", mois_naissance=1, age_liquidation=63.0, macro=s.macro,
+        metiers=[Metier("salarie_prive_cadre", 23.0, 2.0), Metier("membre_cese", debut - 1965, 1.0),
+                 Metier("salarie_prive_cadre", fin - 1965, 2.0)])
+    r = s.scenario_actuel.calculer(c)
+    cese = next(p for p in r.pensions_par_regime if p.regime == "cese_membres")
+    assiette = float(re.search(r"SR ([\d,.]+) €", cese.detail).group(1).replace(",", ""))
+    return cese.montant, assiette
+
+
+def test_l_allocation_viagere_du_cese_est_reduite_de_moitie_pour_les_mandats_d_apres_le_16_novembre_2015(
+        simulateur):
+    # Règlement de la caisse de retraites du CESE au 1er janvier 2025, article 7, c)
+    # (la pension normale suppose « un minimum de cinq années de mandat »), article 8
+    # (à défaut, « une allocation viagère calculée dans les conditions fixées par
+    # l'article 20 ») et article 20 : « Pour les mandats effectués à partir du
+    # 16 novembre 2015 et pour les droits acquis à compter de cette date, le montant
+    # de l'allocation viagère est égal à la moitié du montant calculé dans les
+    # conditions fixées à l'article 17 », lequel donne « 1,82 % […] de l'assiette de
+    # référence, pour chaque annuité ». Membre de 2016 à 2018, trois années :
+    # 3 × 1,82 % × 1/2 = 2,73 % de l'assiette.
+    montant, assiette = _pension_du_cese(simulateur, 2016, 2019)
+    # 75 % sur 165 trimestres, l'écriture du dépôt pour 1,82 % l'an, s'écarte de 0,1 % du règlement
+    assert montant == pytest.approx(assiette * 3 * 0.0182 * 0.5, rel=0.002)
+
+
+def test_cinq_annees_de_mandat_au_cese_ouvrent_la_pension_normale_entiere(simulateur):
+    # Article 7, c) : « un minimum de cinq années de mandat » ouvre la pension
+    # normale de l'article 17, sans la réduction de l'article 20. Membre de 2016 à
+    # 2020, cinq années : 5 × 1,82 % = 9,1 % de l'assiette.
+    montant, assiette = _pension_du_cese(simulateur, 2016, 2021)
+    assert montant == pytest.approx(assiette * 5 * 0.0182, rel=0.002)
+
+
+def test_l_allocation_viagere_des_annuites_d_avant_2015_n_est_pas_reduite(simulateur):
+    # Article 20, premier alinéa : l'allocation est « proportionnelle au nombre
+    # d'annuités de versement » ; la moitié ne vaut que « pour les mandats effectués
+    # à partir du 16 novembre 2015 ». Membre de 2012 à 2014, trois années, au
+    # pourcentage de chacune (article 17) : 1,90 % en 2012, 1,85 % en 2013, 1,82 %
+    # en 2014 — que le dépôt lit 75 % sur 158, 162 et 165 trimestres.
+    montant, assiette = _pension_du_cese(simulateur, 2012, 2015)
+    assert montant == pytest.approx(assiette * (0.0190 + 0.0185 + 0.0182), rel=0.004)
+
+
+def test_l_allocation_viagere_d_un_mandat_a_cheval_ne_reduit_que_les_annuites_d_apres_2015(
+        simulateur):
+    # Article 20 : la moitié vaut « pour les mandats effectués à partir du 16 novembre
+    # 2015 et pour les droits acquis à compter de cette date » ; les annuités d'avant
+    # restent entières. Membre de 2014 à 2017, quatre années : 2 × 1,82 % entières
+    # (2014, 2015) et 2 × 1,82 % × 1/2 (2016, 2017) = 5,46 % de l'assiette.
+    montant, assiette = _pension_du_cese(simulateur, 2014, 2018)
+    assert montant == pytest.approx(assiette * (2 * 0.0182 + 2 * 0.0182 * 0.5), rel=0.002)

@@ -800,7 +800,8 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
       // L'ANNUITÉ AU TAUX DE SON MANDAT, à la caisse du CESE (article 17 de
       // son règlement) : voir liquider.py.
       numerateur = annuitesAuTauxDeLeurAnnee(
-        moteur, code, carriere, durees, membres, proratisation, numerateur);
+        moteur, code, carriere, durees, membres, proratisation, numerateur,
+        periode.allocation_viagere ?? null);
     }
     let trimestresRegime = Math.min(numerateur, proratisation + bonifications);
     // Rapport des trimestres liquidables à la durée requise, borné au taux
@@ -1423,22 +1424,41 @@ export function trimestresHorsForfait(carriere, durees, code, anneeLiquidation) 
  * cotisation pèsent la durée de la liquidation sur la durée requise de leurs
  * annuités (`duree_requise_des_annuites`, un paramètre de cotisation : note de
  * décision 0009, amendement du 22 novembre 2026). Arrondis au centième.
+ *
+ * L'ALLOCATION VIAGÈRE (`allocation`, le paramètre `allocation_viagere` de la
+ * période) : l'ancien membre du CESE qui n'a pas « un minimum de cinq années
+ * de mandat » reçoit, au lieu de la pension normale, une allocation
+ * « proportionnelle au nombre d'annuités », dont le montant, « pour les
+ * mandats effectués à partir du 16 novembre 2015 et pour les droits acquis à
+ * compter de cette date », est « égal à la moitié » (règlement de sa caisse,
+ * articles 7, 8 et 20) : en deçà de `en_deca_de_trimestres` trimestres au
+ * régime, ceux des années depuis `reduite_des_l_annee` pèsent `coefficient`.
  */
 export function annuitesAuTauxDeLeurAnnee(moteur, code, carriere, durees, membres,
-  proratisation, numerateur) {
+  proratisation, numerateur, allocation = null) {
   const regime = moteur.catalogue.obtenir(code);
   const table = regime.famille === "fonction_publique" ? "services" : "assurance";
+  const parLigne = regime.cotisation.map((ligne) => [ligne, (filtre) => durees.cumulPlafonne(
+    table, membres,
+    (annee) => ligne.du <= annee && (ligne.au === null || annee <= ligne.au) && filtre(annee))]);
+  const tous = () => true;
+  const reduite = allocation !== null && parLigne.reduce(
+    (somme, [, acquis]) => somme + acquis(tous), 0.0) < allocation.en_deca_de_trimestres;
   let ajout = 0.0;
-  for (const ligne of regime.cotisation) {
-    const acquis = durees.cumulPlafonne(table, membres,
-      (annee) => ligne.du <= annee && (ligne.au === null || annee <= ligne.au));
+  for (const [ligne, cumul] of parLigne) {
+    const acquis = cumul(tous);
     if (acquis) {
       const requis = ligne.duree_requise_des_annuites;
       if (!requis) {
         throw new Error(`${code} : la cotisation de ${ligne.du} ne dit pas `
           + "la durée requise de ses annuités (duree_requise_des_annuites)");
       }
-      ajout += acquis * proratisation / requis - acquis;
+      let poids = acquis;
+      if (reduite) {
+        const depuis = cumul((annee) => annee >= allocation.reduite_des_l_annee);
+        poids -= depuis * (1.0 - allocation.coefficient);
+      }
+      ajout += poids * proratisation / requis - acquis;
     }
   }
   return arrondi((numerateur + ajout) * 100) / 100;

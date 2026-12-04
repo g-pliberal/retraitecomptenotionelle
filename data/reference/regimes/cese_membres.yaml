@@ -32,11 +32,12 @@ inventaire:
   couverture: partiel
   statuts: [membre_cese]
   textes:
-    - {reference: "règlement de la Caisse de retraites des membres du Conseil économique, social et environnemental au 1er janvier 2025, articles 4, 7 et 17 (lecese.fr, hors JORF)", id: null}
+    - {reference: "règlement de la Caisse de retraites des membres du Conseil économique, social et environnemental au 1er janvier 2025, articles 4, 7, 8, 17 et 20 (lecese.fr, hors JORF)", id: null}
     - {reference: "loi n° 57-761 du 10 juillet 1957 et décret n° 59-601 du 5 mai 1959 (institution de la caisse)", id: null}
   manque: >-
-    La retenue de 3,42 fois celle de la fonction publique est lue, la
-    contribution du Conseil ne l'est pas ; l'assiette de référence de 2,06
+    La retenue de 3,42 fois celle de la fonction publique est lue ; le
+    Conseil ne verse pas de cotisation à taux mais une subvention
+    d'équilibre (article 3), que la fiche ne porte pas ; l'assiette de référence de 2,06
     fois la rémunération et le plafond des trois quarts sont écrits comme
     un taux plein de 154,5 % de l'indemnité.
 structure:
@@ -232,6 +233,17 @@ liquidation:
     age_taux_plein: 62
     age_taux_plein_par_generation: age_annulation_decote
     annuites_au_taux_de_leur_annee: cese_pension_des_membres
+    # L'ALLOCATION VIAGÈRE : moins de cinq années de mandat (vingt
+    # trimestres) n'ouvrent pas la pension normale mais une allocation
+    # « proportionnelle au nombre d'annuités », égale « à la moitié » pour
+    # « les mandats effectués à partir du 16 novembre 2015 » (règlement,
+    # articles 7, c, 8 et 20). La moitié porte sur les annuités de 2016 et
+    # suivantes : le mois et demi de 2015 se compte entier, coupure de
+    # l'année civile comme celles de l'article 17.
+    allocation_viagere:
+      en_deca_de_trimestres: 20
+      reduite_des_l_annee: 2016
+      coefficient: 0.5
     duree_requise_trimestres: 165
     taux_plein: 0.7500
     salaire_reference: carriere_entiere
