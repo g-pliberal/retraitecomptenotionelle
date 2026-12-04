@@ -497,14 +497,17 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
           `cotisations revalorisées ${formatFixe(cumul, 0, true)} € `
           + `× rendement ${formatPourcentage(rendement, 2)}`,
         );
-        // LES POINTS DE CHEF DE 1952 À 1972 SE MAJORENT, pour les pensions
-        // prises du 1er juillet 1986 au 31 décembre 2025 : voir le Python.
-        if (code === coordonner.REGIME_DES_NON_SALARIES_AGRICOLES
-            && carriere.dateLiquidation.rang >= MAJORATION_DE_1952_A_1972_DEPUIS.rang
-            && carriere.dateLiquidation.rang < MAJORATION_DE_1952_A_1972_JUSQU_A.rang) {
-          let valeur = valeurDuPoint(moteur, periode.points_de ?? code, carriere.dateLiquidation);
-          if (valeur === null) {
-            valeur = [valeurPointFiche(moteur, periode, anneeLiquidation), Fiabilite.MOYENNE];
+        // LES ANNUITÉS DU CHEF D'AVANT 1981 : quinze points au moins, et une
+        // de plus en 1968, 1969 et 1970 (`annuitesDuChefDAvant1981`).
+        let cotisationsAgricoles = null;
+        let valeurAgricole = null;
+        let annuitesAgricoles = new Map();
+        if (code === coordonner.REGIME_DES_NON_SALARIES_AGRICOLES) {
+          valeurAgricole = valeurDuPoint(moteur, periode.points_de ?? code,
+            carriere.dateLiquidation);
+          if (valeurAgricole === null) {
+            valeurAgricole = [valeurPointFiche(moteur, periode, anneeLiquidation),
+              Fiabilite.MOYENNE];
           }
           let coefficientDuree = 1.0;
           if (periode.bareme_points === "msa_proportionnelle") {
@@ -513,13 +516,54 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
               coefficientDuree = 37.5 / (requisMsa / 4.0);
             }
           }
-          const cotisations = droits.cotisations
+          valeurAgricole = [valeurAgricole[0] * coefficientDuree, valeurAgricole[1]];
+          cotisationsAgricoles = droits.cotisations
             .filter(([regimeDuCredit]) => regimeDuCredit === code)
             .map(([, annee, cotisation]) => [annee, cotisation]);
-          const chef = [...new Set(cotisations.map(([annee]) => annee))].filter(
-            (annee) => ["chef", "chef_secondaire"].includes(carriere.qualiteAgricole(annee)));
+          annuitesAgricoles = acquerir.annuitesDuChefDAvant1981(moteur, carriere);
+          if (annuitesAgricoles.size > 0 && valeurAgricole[0] > 0) {
+            const pensions = pensionsDesAnneesAgricoles(
+              cotisationsAgricoles, annuitesAgricoles, rendement, valeurAgricole[0]);
+            let deChef = 0.0;
+            let auRendement = 0.0;
+            for (const [annee, cotisation] of cotisationsAgricoles) {
+              if (annuitesAgricoles.has(annee)) {
+                auRendement += cotisation * rendement;
+              }
+            }
+            for (const [annee, pension] of pensions) {
+              if (annuitesAgricoles.has(annee)) {
+                deChef += pension;
+              }
+            }
+            if (deChef > auRendement) {
+              montant += deChef - auRendement;
+              fiabiliteRegime = Math.min(fiabiliteRegime, valeurAgricole[1]);
+              details.push(
+                `annuités de chef d'avant 1981 : ${formatFixe(deChef / valeurAgricole[0], 2)} `
+                + "points, quinze au moins par annuité, et une de plus en 1968, 1969 et "
+                + `1970 (R. 732-69 ; décret n° 68-571), ${formatFixe(deChef - auRendement, 2, true)} `
+                + "€ de plus que leur rendement",
+              );
+            }
+            // La majoration lit la pension de chaque année, plancher compris.
+            cotisationsAgricoles = [...pensions].map(([annee, pension]) =>
+              [annee, rendement > 0 ? pension / rendement : 0.0]);
+          }
+        }
+        // LES POINTS DE CHEF DE 1952 À 1972 SE MAJORENT, pour les pensions
+        // prises du 1er juillet 1986 au 31 décembre 2025 : voir le Python.
+        if (code === coordonner.REGIME_DES_NON_SALARIES_AGRICOLES
+            && carriere.dateLiquidation.rang >= MAJORATION_DE_1952_A_1972_DEPUIS.rang
+            && carriere.dateLiquidation.rang < MAJORATION_DE_1952_A_1972_JUSQU_A.rang) {
+          const valeur = valeurAgricole;
+          const cotisations = cotisationsAgricoles;
+          const chef = anneesDeLaMajorationDe1952A1972(
+            [...new Set(cotisations.map(([annee]) => annee))].filter(
+              (annee) => ["chef", "chef_secondaire"].includes(carriere.qualiteAgricole(annee))),
+            annuitesAgricoles, carriere.dateLiquidation);
           const [majoration, taux, moyenne] = majorationDesPointsDe1952A1972DAvant2026(
-            cotisations, chef, rendement, valeur[0] * coefficientDuree);
+            cotisations, chef, rendement, valeur[0]);
           if (majoration > 0) {
             montant += majoration;
             fiabiliteRegime = Math.min(fiabiliteRegime, valeur[1]);
@@ -1811,6 +1855,51 @@ export const MAJORATION_DE_1952_A_1972_JUSQU_A = new DateMois(2026, 1);
 export const MAJORATION_DE_1952_A_1972_CODIFIEE_DEPUIS = new DateMois(2005, 5);
 
 /**
+ * La pension de chaque année au régime des non-salariés agricoles, des
+ * cotisations restées au rendement : `cotisations`, des [année, cotisation
+ * revalorisée] ; `annuites`, ce qu'`acquerir.annuitesDuChefDAvant1981` rend
+ * des années de chef d'avant 1981. L'année de chef vaut au moins son plancher
+ * en points à la valeur `service`, puis le plancher de R. 732-73 ; l'annuité
+ * supplémentaire de 1968 à 1970 lui ajoute celle du barème, avant ce
+ * dernier plancher. Rend une Map année -> pension.
+ */
+export function pensionsDesAnneesAgricoles(cotisations, annuites, rendement, service) {
+  const parAnnee = new Map();
+  for (const [annee, cotisation] of cotisations) {
+    parAnnee.set(annee, (parAnnee.get(annee) ?? 0.0) + cotisation);
+  }
+  const pensions = new Map();
+  for (const [annee, cotisation] of parAnnee) {
+    const auRendement = cotisation * rendement;
+    const annuite = annuites.get(annee);
+    if (annuite === undefined || service <= 0) {
+      pensions.set(annee, auRendement);
+      continue;
+    }
+    const [bareme, retenu, supplementaire] = annuite;
+    const deLAnnee = Math.max(auRendement, bareme * service);
+    pensions.set(annee, Math.max(deLAnnee, retenu * service)
+      + (supplementaire ? deLAnnee : 0.0));
+  }
+  return pensions;
+}
+
+/**
+ * Les pensions prises du 1er juillet 1986 au 21 avril 2005 écartent de la
+ * majoration des points de 1952 à 1972 « les années pour lesquelles des
+ * points supplémentaires ont été accordés en application du décret susvisé
+ * du 26 juin 1968 ainsi que les points afférents auxdites années » (décret
+ * n° 86-1084, article 2, LEGIARTI000006769405) ; D. 732-77, qui lui succède,
+ * ne les écarte plus.
+ */
+export function anneesDeLaMajorationDe1952A1972(chef, annuites, dateLiquidation) {
+  if (dateLiquidation.rang >= MAJORATION_DE_1952_A_1972_CODIFIEE_DEPUIS.rang) {
+    return chef;
+  }
+  return chef.filter((annee) => !(annuites.get(annee)?.[2] ?? false));
+}
+
+/**
  * La majoration des points de chef de 1952 à 1972 des pensions prises du
  * 1er juillet 1986 au 31 décembre 2025 : un seul taux, celui que fixe leur
  * nombre annuel moyen, sur la pension que valent ces années, sans arrondi
@@ -1886,19 +1975,20 @@ export function pensionDesNonSalariesAgricoles(moteur, periode, carriere, releve
       pointsParAnnee.set(annee, (pointsParAnnee.get(annee) ?? 0.0) + points);
     }
   }
-  let rendement = null;
-  for (const [regimeDuCredit, annee, cotisation] of droits.cotisations) {
-    if (regimeDuCredit !== code || annee >= coupure || service <= 0) {
-      continue;
+  // Les cotisations restées au rendement, comptées en points ; les années de
+  // chef d'avant 1981 au plancher de leur barème (`pensionsDesAnneesAgricoles`).
+  const auRendement = droits.cotisations.filter(([regimeDuCredit, annee]) =>
+    regimeDuCredit === code && annee < coupure && service > 0)
+    .map(([, annee, cotisation]) => [annee, cotisation]);
+  if (auRendement.length > 0) {
+    const [rendement, fiabiliteRendement] = moteur.rendements.rendement(
+      periode.points_de ?? code, Math.min(anneeLiquidation, derniereAnnee(regime)));
+    fiabilite = Math.min(fiabilite, fiabiliteRendement);
+    const pensions = pensionsDesAnneesAgricoles(auRendement,
+      acquerir.annuitesDuChefDAvant1981(moteur, carriere), rendement, service);
+    for (const [annee, pension] of pensions) {
+      pointsParAnnee.set(annee, (pointsParAnnee.get(annee) ?? 0.0) + pension / service);
     }
-    if (rendement === null) {
-      const [lu, fiabiliteRendement] = moteur.rendements.rendement(
-        periode.points_de ?? code, Math.min(anneeLiquidation, derniereAnnee(regime)));
-      rendement = lu;
-      fiabilite = Math.min(fiabilite, fiabiliteRendement);
-    }
-    pointsParAnnee.set(annee,
-      (pointsParAnnee.get(annee) ?? 0.0) + cotisation * rendement / service);
   }
   // Les points de chef de 1952 à 1972, majorés année par année (R. 732-67).
   const [pointsMajores, taux1952, moyenne1952] = majorerLesPointsDe1952A1972(

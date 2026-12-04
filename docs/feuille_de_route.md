@@ -5375,11 +5375,11 @@ R. 111-2 ; la condition de L. 816-1 ; le tableau de 2008 des régimes
 
 ### 131. Les dix fiches nées à la phase 6, relues à la source : les écarts qu'elles montrent, à corriger — `en cours`
 
-**Reprise, au 20 novembre 2026.** Faits, des coupures au mois à la cotisation de 1952 et aux notes
-de `msa_non_salaries.yaml`. Le 20 novembre, les années 1981 à 1989 du chef d'exploitation reçoivent
-les points du barème au revenu cadastral, déduit du revenu par convention (note
-`points-agricoles-de-1981-a-1989`). Restent : les décrets d'avant 1981 de ce barème, au fac-similé,
-et le champ de saisie des points du relevé. Au propriétaire : le taux du compte d'avant 2003, et le
+**Reprise, au 4 décembre 2026.** Les années 1981 à 1989 du chef ont les points du barème au
+revenu cadastral (note `points-agricoles-de-1981-a-1989`) ; celles d'avant 1981, quinze points au
+moins et 1968 à 1970 doublées (note `annuites-agricoles-d-avant-1981`). Restent : leurs barèmes,
+après la décision sur la convention et 1952 ; le conjoint avant 1994 ; le plan de 1994 ; le champ
+des points du relevé. Au propriétaire : le taux du compte d'avant 2003, et le
 17,37 % de 2003 à 2025 ; 1952 dans la moyenne P ; des classes, l'acte vétérinaire, dix décrets et la
 loi n° 52-799 au fac-similé, la grille de 2008 ; l'ASF de 1983 à 2003 ; l'ajournement
 (`decote_avant_1983`) ; la durée du minimum de D. 634-14 ; les 17 % de D. 732-76 ; les années au

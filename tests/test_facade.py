@@ -1449,10 +1449,16 @@ def test_les_tables_des_minima_agricoles_se_lisent_au_portage(simulateur):
 
 
 def _chef_parti_en_1995(simulateur):
-    return Carriere.depuis_parcours(
+    """Une petite exploitation : 6 000 F de revenu par an depuis 1981, quinze
+    points au barème, seize au plancher de R. 732-73, comme chaque annuité
+    d'avant 1981, sous le minimum que les plans de 1997 relèvent."""
+    carriere = Carriere.depuis_parcours(
         annee_naissance=1930, sexe="H", jour_naissance=15,
         metiers=[Metier("exploitant_agricole", 20.0, niveau_salaire=0.3)],
         age_liquidation=65, macro=simulateur.macro)
+    return dataclasses.replace(carriere, lignes=[
+        dataclasses.replace(ligne, revenu=6_000.0 / 6.55957 * ligne.fraction_annee)
+        if ligne.annee >= 1981 else ligne for ligne in carriere.lignes])
 
 
 def test_faire_vivre_se_demande_au_portage(simulateur):

@@ -6217,15 +6217,17 @@ def test_la_pension_agricole_de_2026_majore_les_points_de_chef_de_1952_a_1972(si
     """Le chef d'exploitation de 1968 à 1972, salarié ensuite jusqu'en 2012,
     qui ne liquide qu'en février 2028, à soixante-dix-huit ans, retient au
     régime trois années d'avant 2016 (R. 173-3-2) : ses années de chef y
-    entrent majorées (R. 732-67). Son revenu vaut chaque année 20 000 € de
+    entrent majorées (R. 732-67). Son revenu vaut chaque année 14 000 € de
     2028, ramenés par les prix, sous le plafond de 1968 à 1972 : le moteur,
-    qui n'a pas le barème d'avant 1990, lui donne chaque année les mêmes
-    points, ceux que vaut leur rendement, et leur moyenne P, qu'il affiche,
-    fixe la majoration, que le test refait à la main : T = 3,19 P - 57,23 %
-    pour P de 19,51 à 27,34, puis P × (1 + T) arrondi à l'entier supérieur,
-    que valent ses trois meilleures années. Le conjoint collaborateur des
+    qui n'a pas le barème d'avant 1981, lui donne chaque année les mêmes
+    points p, ceux que vaut leur rendement, au-dessus des quinze du plancher,
+    et une annuité de plus en 1968, 1969 et 1970 (décret n° 68-571) : leur
+    moyenne P = (3 × 2p + 2p) / 5 = 1,6 p, qu'il affiche, fixe la majoration,
+    que le test refait à la main : T = 3,19 P - 57,23 % pour P de 19,51 à
+    27,34, puis 2p × (1 + T) arrondi à l'entier supérieur, que valent ses
+    trois meilleures années, 1968 à 1970. Le conjoint collaborateur des
     mêmes années, dont les points ne sont pas ceux d'un chef (décret
-    n° 86-1084, article 2), garde P, arrondi à l'entier le plus proche
+    n° 86-1084, article 2), garde p, arrondi à l'entier le plus proche
     (R. 732-66). Dans les deux moteurs."""
     import json
     import re
@@ -6239,7 +6241,7 @@ def test_la_pension_agricole_de_2026_majore_les_points_de_chef_de_1952_a_1972(si
         return int(trouve.group(1)), int(trouve.group(2))
 
     macro = simulateur.scenario_actuel.macro
-    lignes = [[dict(annee=annee, revenu=20000.0 / macro.coefficient_prix(annee, 2028),
+    lignes = [[dict(annee=annee, revenu=14000.0 / macro.coefficient_prix(annee, 2028),
                     affiliation=affiliation if annee < 1973 else "salarie_prive_non_cadre")
                for annee in range(1968, 2013)]
               for affiliation in ("exploitant_agricole", "collaborateur_agricole")]
@@ -6259,12 +6261,15 @@ def test_la_pension_agricole_de_2026_majore_les_points_de_chef_de_1952_a_1972(si
     taux, moyenne = float(trouve.group(1)) / 100, float(trouve.group(2))
     assert 19.51 < moyenne <= 27.34
     assert taux == pytest.approx((3.19 * moyenne - 57.23) / 100, abs=2e-4)
-    majores = moyenne * (1 + (3.19 * moyenne - 57.23) / 100)
+    par_an = moyenne / 1.6
+    assert par_an > 15.0
+    majores = 2 * par_an * (1 + (3.19 * moyenne - 57.23) / 100)
     # Loin d'un entier : la moyenne affichée à deux décimales suffit à l'arrondir.
     assert abs(majores - round(majores)) > 0.02
     assert moyenne_arrondie(chef) == (math.ceil(majores), 3)
     assert "majorés" not in collaborateur
-    assert moyenne_arrondie(collaborateur) == (math.floor(moyenne + 0.5), 3)
+    assert abs(par_an - round(par_an) - 0.5) > 0.02
+    assert moyenne_arrondie(collaborateur) == (math.floor(par_an + 0.5), 3)
     if shutil.which("node") is None:
         pytest.skip("node absent : le portage JavaScript n'est pas vérifiable ici")
     script = """
@@ -6368,21 +6373,23 @@ def test_la_pension_agricole_de_1986_a_2025_majore_les_points_de_chef_de_1952_a_
         simulateur):
     """La majoration des points de chef de 1952 à 1972 (décret n° 86-1084,
     article 2, puis D. 732-77) dans la pension que le moteur liquide, posée
-    à la main. Le chef d'exploitation de 1968 à 1972, salarié ensuite, part
+    à la main. Le chef d'exploitation de 1971 à 1972, salarié ensuite, part
     à soixante-cinq ans ; son revenu vaut chaque année R € de son année de
     départ, ramenés par les prix, sous le plafond : chaque année lui vaut au
     régime R × 8,5 % de cotisation, revalorisée aux prix du départ, et
     R × 8,5 % × 6 % de pension. Le moteur la compte en points à la valeur de
     service de la fiche, 4,589 € de 2025 ramenés aux prix du départ, au
     rapport de 37,5 années à la durée requise depuis 1990 : P = R × 0,51 % /
-    valeur, le taux T de D. 732-77, et la majoration T × 5 × R × 0,51 %.
+    valeur, le taux T de D. 732-77, et la majoration T × 2 × R × 0,51 %.
+    Le chef commence en 1971, après les annuités supplémentaires de 1968 à
+    1970 (décret n° 68-571), que tient tests/test_points_agricoles_d_avant_1981.py.
     Le conjoint collaborateur des mêmes années, qui n'est pas chef, n'a rien :
     la majoration est l'écart des deux pensions, au coefficient d'âge près.
     Parti le 1er juin 1986, avant le 1er juillet, le chef n'a rien non plus
     (article 2, « prenant effet postérieurement au 30 juin 1986 ») ; parti
     le 1er juillet 1986, à 9 000 € : P = 45,9 / 2,254 = 20,36 points, 7,72 %.
     Parti en février 1999 à 12 000 €, chef jusqu'en 1975 : P = 61,2 / 2,982 =
-    20,52, 8,23 % sur ses seules années de 1968 à 1972. Parti en février
+    20,52, 8,23 % sur ses seules années de 1971 et 1972. Parti en février
     2009 à 15 000 €, sous D. 732-77 : P = 76,5 / (3,539 × 150 / 152) = 21,90,
     12,63 %. Dans les deux moteurs."""
     import json
@@ -6408,7 +6415,7 @@ def test_la_pension_agricole_de_1986_a_2025_majore_les_points_de_chef_de_1952_a_
         depart = naissance + 65 + (1 if mois == 12 else 0)
         lignes = [dict(annee=annee, revenu=revenu / macro.coefficient_prix(annee, depart),
                        affiliation=affiliation if annee <= fin else "salarie_prive_non_cadre")
-                  for annee in range(1968, depart)]
+                  for annee in range(1971, depart)]
         assert all(ligne["revenu"] < macro.plafond_securite_sociale(ligne["annee"])
                    for ligne in lignes if ligne["annee"] <= fin)
         return lignes, Carriere(annee_naissance=naissance, mois_naissance=mois,
@@ -6426,7 +6433,7 @@ def test_la_pension_agricole_de_1986_a_2025_majore_les_points_de_chef_de_1952_a_
             pensions.append(pension)
             sorties.append([pension.detail, pension.montant])
         chef, collaborateur = pensions
-        cotisees = (fin - 1967) * revenu * 0.085
+        cotisees = (fin - 1970) * revenu * 0.085
         assert f"cotisations revalorisées {cotisees:,.0f} €" in chef.detail
         assert "majoration des points" not in collaborateur.detail
         trouve = motif.search(chef.detail)
@@ -6446,7 +6453,7 @@ def test_la_pension_agricole_de_1986_a_2025_majore_les_points_de_chef_de_1952_a_
         moyenne = par_an / service
         assert 19.51 < moyenne <= 27.34
         taux = (3.19 * moyenne - 57.23) / 100
-        majoration = taux * 5 * par_an
+        majoration = taux * 2 * par_an
         assert trouve.group(4) == texte
         assert float(trouve.group(3)) == pytest.approx(moyenne, abs=0.005)
         assert float(trouve.group(2)) == pytest.approx(taux * 100, abs=0.005)

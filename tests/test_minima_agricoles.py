@@ -16,6 +16,7 @@ from __future__ import annotations
 import dataclasses
 import importlib.util
 import json
+import re
 import math
 import shutil
 import subprocess
@@ -50,11 +51,36 @@ def _chef(simulateur: Simulateur, naissance: int, liquidation: float, niveau: fl
     l'année du départ, que L. 731-10-1 compte entière dès qu'il y travaille."""
     kwargs.setdefault("jour_naissance", 15)
     petite_jusqu = kwargs.pop("petite_jusqu", 1989)
+    aide_familial_avant = kwargs.pop("aide_familial_avant", None)
     carriere = Carriere.depuis_parcours(
         annee_naissance=naissance, sexe=kwargs.pop("sexe", "H"),
         metiers=metiers or [Metier("exploitant_agricole", debut, niveau_salaire=niveau)],
         age_liquidation=liquidation, macro=simulateur.macro, **kwargs)
-    return _petite_exploitation(carriere, petite_jusqu)
+    carriere = _petite_exploitation(carriere, petite_jusqu)
+    return carriere if aide_familial_avant is None else _aide_familial(
+        carriere, aide_familial_avant)
+
+
+#: Le revenu, en euros, d'une année d'aide familial : 100 F.
+REVENU_D_UN_AIDE_FAMILIAL = 100.0 / 6.55957
+
+
+def _aide_familial(carriere: Carriere, avant: int) -> Carriere:
+    """La même carrière, aide familial avant de reprendre l'exploitation en
+    ``avant`` : ses années agricoles d'avant comptent dans la durée agricole,
+    et presque pas dans les points au compte, qui sont ceux du chef. Depuis
+    le 4 décembre 2026, chaque annuité de chef d'avant 1981 vaut au moins
+    quinze points, seize pour une pension de 1994 à 2025 (R. 732-69,
+    R. 732-73), et 1968, 1969 et 1970 en valent une de plus (décret
+    n° 68-571) : un chef de toute sa carrière ne reconstitue plus moins
+    d'années de chef qu'il n'en a fait. Ces tests, qui veulent une durée
+    reconstituée sous la durée agricole, font donc commencer la carrière
+    comme aide familial, au revenu de 100 F."""
+    return dataclasses.replace(carriere, lignes=[
+        dataclasses.replace(ligne, affiliation="collaborateur_agricole",
+                            revenu=REVENU_D_UN_AIDE_FAMILIAL * ligne.fraction_annee)
+        if ligne.annee < avant and ligne.affiliation == "exploitant_agricole"
+        else ligne for ligne in carriere.lignes])
 
 
 #: Le revenu, en euros, des années 1981 à 1989 d'une petite exploitation :
@@ -352,12 +378,20 @@ def test_les_plans_portent_une_carriere_complete_au_minimum_vieillesse(simulateu
         etages.avts + etages.supplementaire, abs=0.01)
 
 
+def _n_du_detail(detail: str) -> float:
+    """La moyenne n que la majoration affiche : « P points : (A - n) × d ».
+    Depuis le 4 décembre 2026, une carrière de chef qui passe par 1968, 1969
+    et 1970 y compte leurs annuités supplémentaires (décret n° 68-571), et sa
+    moyenne passe les seize points de R. 732-73."""
+    trouve = re.search(r"\(([\d.]+) - ([\d.]+)\) × ", detail)
+    assert trouve is not None, detail
+    return float(trouve.group(2))
+
+
 def test_les_points_de_1997_ne_sont_servis_qu_au_tiers(simulateur):
     """26,933 points par année de chef, servis au tiers en 1997, aux deux
     tiers en 1998, entiers en 1999 (décret n° 97-163, articles 1er et 3) ; 29,23
-    en 2001 (décret n° 2001-170). Le chef de 2001 naît en décembre et part le
-    1er janvier : parti en février, il compterait les trente points de l'année
-    entière où il cesse (L. 731-10-1), et sa moyenne passerait les seize."""
+    en 2001 (décret n° 2001-170) : (A - n) × 37,5, n la moyenne affichée."""
     for naissance, mois, age, minimum, part in (
             (1935, 1, 62, 26.933, 1 / 3), (1937, 1, 61, 26.933, 2 / 3),
             (1939, 1, 60, 26.933, 1.0), (1940, 12, 60, 29.23, 1.0)):
@@ -365,8 +399,10 @@ def test_les_points_de_1997_ne_sont_servis_qu_au_tiers(simulateur):
                                                       mois_naissance=mois))
         assert majoration is not None, naissance
         assert f"({minimum:.3f} - " in majoration.detail
-        assert majoration.detail.startswith(
-            f"{(minimum - 16.0) * 37.5 * part:,.2f} points"), majoration.detail
+        n = _n_du_detail(majoration.detail)
+        assert 16.0 < n < minimum
+        points = float(majoration.detail.split(" points", 1)[0].replace(",", ""))
+        assert points == pytest.approx((minimum - n) * 37.5 * part, abs=0.03), majoration.detail
 
 
 def test_les_points_se_minorent_sous_vingt_deux_ans_et_demi_de_chef(simulateur):
@@ -436,18 +472,20 @@ def test_les_plans_se_servent_aux_pensions_deja_liquidees(simulateur):
     restent, et suivent la valeur du point (D. 732-112)."""
     carriere = _chef(simulateur, 1935, 62)
     resultat, avantages, _ = _resultat(simulateur, carriere)
-    assert avantages["majoration_retraite_proportionnelle"].detail.startswith(
-        f"{(26.933 - 16.0) * 37.5 / 3:,.2f} points")
+    detail = avantages["majoration_retraite_proportionnelle"].detail
+    n = _n_du_detail(detail)
+    assert float(detail.split(" points", 1)[0].replace(",", "")) == pytest.approx(
+        (26.933 - n) * 37.5 / 3, abs=0.03)
     assert faire_vivre(simulateur, carriere, resultat, 1997).exploitant is None
     for annee, minimum, part in ((1998, 26.933, 2 / 3), (1999, 26.933, 1.0),
                                  (2001, 29.23, 1.0)):
         revision = faire_vivre(simulateur, carriere, resultat, annee).exploitant
         assert revision.annee_des_plans == annee
-        assert revision.points_servis == pytest.approx((minimum - 16.0) * 37.5 * part,
-                                                       rel=1e-12)
+        assert revision.points_servis == pytest.approx((minimum - n) * 37.5 * part,
+                                                       abs=0.03)
     en_2008 = faire_vivre(simulateur, carriere, resultat, 2008)
     en_2026 = faire_vivre(simulateur, carriere, resultat, 2026)
-    assert en_2008.exploitant.points_servis > (29.23 - 16.0) * 37.5
+    assert en_2008.exploitant.points_servis > (29.23 - n) * 37.5
     assert en_2026.exploitant.annee_des_plans == 2008
     assert en_2026.exploitant.points_servis == en_2008.exploitant.points_servis
     # Les points de 2008, et non ceux de la liquidation, suivent le coefficient.
@@ -510,14 +548,20 @@ def _a_moins_seize(simulateur: Simulateur, annee: int) -> float:
     """A - 16 des pensions dues en ``annee`` depuis 2002 : celui d'une carrière
     complète de chef partie en 1997, que les plans portent à (A - 16) × 37,5
     points ; le décret n° 2002-297 donne le même A aux pensions prises avant
-    1997 (article 5) et à celles prises de 1997 à 2001 (article 4)."""
+    1997 (article 5) et à celles prises de 1997 à 2001 (article 4). Sa moyenne
+    n passe seize (`_n_du_detail`) : ses points au compte sur ses 37,5 années,
+    que A - 16 lui rajoute."""
     carriere = _chef(simulateur, 1935, 62)
-    resultat, _, _ = _resultat(simulateur, carriere)
-    return _servis(simulateur, carriere, resultat, annee) / 37.5
+    resultat, avantages, _ = _resultat(simulateur, carriere)
+    n = _points_au_compte(simulateur, resultat) / 37.5
+    assert n == pytest.approx(
+        _n_du_detail(avantages["majoration_retraite_proportionnelle"].detail), abs=5e-4)
+    return _servis(simulateur, carriere, resultat, annee) / 37.5 + n - 16.0
 
 
 def test_les_pensions_prises_avant_1997_sont_revisees_des_1997(simulateur):
-    """Une carrière complète de chef partie en 1995 à faible revenu : sa durée
+    """Une carrière agricole complète partie en 1995, aide familial jusqu'en
+    1961, chef ensuite à faible revenu : sa durée
     de chef se reconstitue de ses points divisés par seize, et la moyenne n
     vaut donc seize ; P = (A - n) × d, A valant 20 en 1997 — servis au tiers —
     et en 1998 — aux deux tiers —, 23,9 en 1999, 26,96 en 2000, 29,23 en 2001
@@ -525,7 +569,7 @@ def test_les_pensions_prises_avant_1997_sont_revisees_des_1997(simulateur):
     n° 2000-261 ; décret n° 2001-170 et son rectificatif), puis
     (MV1 - AVTS) / (37,5 × VP) (décret n° 2002-297, article 5 ; D. 732-116) ;
     les points de 2008 restent."""
-    carriere = _chef(simulateur, 1930, 65)
+    carriere = _chef(simulateur, 1930, 65, aide_familial_avant=1962, petite_jusqu=1995)
     resultat, _, _ = _resultat(simulateur, carriere)
     assert resultat.exploitant_agricole.plans is None
     assert faire_vivre(simulateur, carriere, resultat, 1996).exploitant is None
@@ -550,7 +594,7 @@ def test_la_duree_reconstituee_se_borne_a_la_duree_agricole(simulateur):
     (décret n° 97-163, article 2, I et II). Depuis 2002, la durée est ramenée
     à trente-sept ans et demi au plus, et n se divise par elle (décret
     n° 2002-297, article 5)."""
-    carriere = _chef(simulateur, 1930, 65, niveau=0.6)
+    carriere = _chef(simulateur, 1930, 65, niveau=0.6, petite_jusqu=1995)
     resultat, _, _ = _resultat(simulateur, carriere)
     points = _points_au_compte(simulateur, resultat)
     agricole = resultat.exploitant_agricole.eligible.duree / 4.0
@@ -563,12 +607,14 @@ def test_la_duree_reconstituee_se_borne_a_la_duree_agricole(simulateur):
 
 
 def test_la_revision_veut_trente_deux_ans_et_demi_puis_vingt_deux_et_demi(simulateur):
-    """Vingt-six ans de chef partis en 1995 : rien tant que la révision veut
+    """Une carrière agricole partie en 1995, aide familial de 1970
+    à 1972, chef ensuite : rien tant que la révision veut
     trente-deux ans et demi d'activité agricole ; depuis 2007, vingt-deux et
     demi, les points minorés de 5,5 % par année manquante sous trente-sept et
     demie, de 4 % en 2008 (décret n° 2006-1638, article 2 ; D. 732-115,
     D. 732-117). Le taux plein n'est pas demandé."""
-    carriere = _chef(simulateur, 1930, 65, debut=40.0, niveau=0.2)
+    carriere = _chef(simulateur, 1930, 65, debut=40.0, niveau=0.2, aide_familial_avant=1973,
+                     petite_jusqu=1995)
     resultat, _, _ = _resultat(simulateur, carriere)
     agricole = resultat.exploitant_agricole.eligible.duree / 4.0
     duree = _points_au_compte(simulateur, resultat) / 16.0
@@ -593,8 +639,9 @@ def test_la_revision_se_minore_au_plus_fort_des_deux_coefficients(simulateur):
                    for rang, c in enumerate(coefficients) if manque > rang)
 
     de_1997, de_1999 = [0.15, 0.15, 0.20, 0.20, 0.20, 0.10], [0.15, 0.15, 0.10, 0.10, 0.10, 0.40]
-    for debut, niveau in ((26.0, 0.3), (29.0, 0.8)):
-        carriere = _chef(simulateur, 1932, 62, niveau=niveau, debut=debut)
+    for debut, niveau, chef_en in ((26.0, 0.3, 1974), (27.0, 0.3, 1964)):
+        carriere = _chef(simulateur, 1932, 62, niveau=niveau, debut=debut,
+                         aide_familial_avant=chef_en, petite_jusqu=1994)
         resultat, _, _ = _resultat(simulateur, carriere)
         agricole = resultat.exploitant_agricole.eligible.duree / 4.0
         duree = _points_au_compte(simulateur, resultat) / 16.0
@@ -606,10 +653,10 @@ def test_la_revision_se_minore_au_plus_fort_des_deux_coefficients(simulateur):
                        minoration(de_la_duree, 37.5 - agricole))
             assert _servis(simulateur, carriere, resultat, annee) == pytest.approx(
                 minimum_moins_seize * duree * part * (1.0 - taux), rel=1e-9), (debut, annee)
-    # Aux cinquante-cinq centièmes du salaire moyen : aux six dixièmes, les
-    # points de 1994, l'année entière où il cesse (L. 731-10-1), passeraient
-    # les dix-sept ans et demi.
-    carriere = _chef(simulateur, 1932, 62, niveau=0.55, debut=29.0)
+    # Aide familial jusqu'en 1977, chef seize ans ensuite, à seize points par
+    # an : sa durée reconstituée reste sous les dix-sept ans et demi.
+    carriere = _chef(simulateur, 1932, 62, niveau=0.55, debut=29.0, aide_familial_avant=1978,
+                     petite_jusqu=1994)
     resultat, _, _ = _resultat(simulateur, carriere)
     assert _points_au_compte(simulateur, resultat) / 16.0 < 17.5
     assert faire_vivre(simulateur, carriere, resultat, 2008).exploitant is None
@@ -631,11 +678,12 @@ def test_la_pmr_de_2009_s_ouvre_aux_pensions_prises_avant(simulateur):
     """Une carrière complète de chef partie en 1995, que les plans révisent de
     1997 à 2008, est portée le 1er janvier 2009 à la pension majorée de
     référence (loi n° 2008-1330, article 77 ; D. 732-109 à D. 732-112) ; rien
-    avant. Sa durée de chef est celle que ses points au compte, divisés par
-    seize, reconstituent : trente ans sur ses quarante-quatre, PMR1 sur eux,
+    avant. Aide familial jusqu'en 1964, chef ensuite. Sa durée de chef est
+    celle que ses points au compte, divisés par seize, reconstituent : une
+    trentaine d'années sur ses quarante-quatre, PMR1 sur elles,
     PMR2 sur le reste de DR (D. 732-110, III ; D. 732-111) ; depuis 2022, la
     PMR unique, entière."""
-    carriere = _chef(simulateur, 1930, 65)
+    carriere = _chef(simulateur, 1930, 65, aide_familial_avant=1965, petite_jusqu=1995)
     resultat, _, _ = _resultat(simulateur, carriere)
     assert resultat.exploitant_agricole.plans is None
     en_2008 = faire_vivre(simulateur, carriere, resultat, 2008).exploitant
@@ -657,14 +705,16 @@ def test_la_pmr_de_2009_s_ouvre_aux_pensions_prises_avant(simulateur):
 
 
 def test_sous_dix_sept_ans_et_demi_reconstitues_la_pmr_de_2009_ne_sert_que_pmr2(simulateur):
-    """Vingt-huit ans de chef partis en 1993 à faible revenu, avant le plancher
+    """Une carrière agricole partie en 1993, aide familial
+    jusqu'en 1976, chef ensuite à faible revenu, avant le plancher
     de seize points de R. 732-73, quinze points par an depuis 1981 : leurs
     points au compte ne reconstituent pas dix-sept ans et demi de chef, sous les
     dix-sept ans et demi qu'exige le 1° de D. 732-110, II, dans sa rédaction
     de 2009 ; en 2009 et 2010, toute la durée est servie à PMR2 (D. 732-110,
     II, 4°, et III). Depuis 2011, la condition tombée, PMR1 sur la durée
     reconstituée, PMR2 sur le reste ; depuis 2022, la PMR unique."""
-    carriere = _chef(simulateur, 1928, 65, niveau=0.1, petite_jusqu=1993)
+    carriere = _chef(simulateur, 1928, 65, niveau=0.1, petite_jusqu=1993,
+                     aide_familial_avant=1977)
     resultat, _, _ = _resultat(simulateur, carriere)
     chef = _points_au_compte(simulateur, resultat) / 16.0
     agricole = resultat.exploitant_agricole.eligible.duree / 4.0
@@ -1001,12 +1051,14 @@ def test_le_veuf_d_avant_1995_parti_avant_1997_garde_vingt_points(simulateur):
     D. 732-116) ; en 1999, la majoration de la retraite passait la première, à
     23,9 (L. 732-33, II). Veuf depuis 1996, sous L. 732-41, le chef parti en
     1995 a les plans de tous."""
-    sans = _chef(simulateur, 1930, 65)
+    petit = {"aide_familial_avant": 1962, "petite_jusqu": 1995}
+    sans = _chef(simulateur, 1930, 65, **petit)
     resultat, _, _ = _resultat(simulateur, sans)
     duree = _points_au_compte(simulateur, resultat) / 16.0
-    veuf = _chef(simulateur, 1930, 65, reversion_agricole={"debut": "1990-03", "mensuel": 150.0})
+    veuf = _chef(simulateur, 1930, 65, reversion_agricole={"debut": "1990-03", "mensuel": 150.0},
+                 **petit)
     depuis_1996 = _chef(simulateur, 1930, 65,
-                        reversion_agricole={"debut": "1996-03", "mensuel": 150.0})
+                        reversion_agricole={"debut": "1996-03", "mensuel": 150.0}, **petit)
     for carriere, avec in ((veuf, True), (depuis_1996, False)):
         resultat, _, _ = _resultat(simulateur, carriere)
         for annee, minimum_moins_seize, part in ((1997, 4.0, 1 / 3), (1998, 4.0, 2 / 3),
@@ -1028,11 +1080,14 @@ def test_le_veuf_d_avant_1995_parti_de_1997_a_2001_garde_26_933_points(simulateu
     3 ; décret n° 2002-297, article 4 ; D. 732-113)."""
     veuf = _chef(simulateur, 1935, 62, reversion_agricole={"debut": "1993-03", "mensuel": 150.0})
     resultat, avantages, _ = _resultat(simulateur, veuf)
-    assert avantages["majoration_retraite_proportionnelle"].detail.startswith(
-        f"{(26.933 - 16.0) * 37.5 / 3:,.2f} points")
+    n = _points_au_compte(simulateur, resultat) / 37.5
+    detail = avantages["majoration_retraite_proportionnelle"].detail
+    assert n == pytest.approx(_n_du_detail(detail), abs=5e-4)
+    assert float(detail.split(" points", 1)[0].replace(",", "")) == pytest.approx(
+        (26.933 - n) * 37.5 / 3, abs=0.01)
     for annee in (1999, 2001, 2002, 2008):
         assert _servis(simulateur, veuf, resultat, annee) == pytest.approx(
-            (26.933 - 16.0) * 37.5, rel=1e-12), annee
+            (26.933 - n) * 37.5, rel=1e-9), annee
     assert _a_moins_seize(simulateur, 2002) > 26.933 - 16.0
 
 
@@ -1405,11 +1460,23 @@ _REVISIONS = [
       "metiers": [{"affiliation": "collaborateur_agricole", "age_debut": 32,
                    "niveau_salaire": 0.3}],
       "reversion_agricole": {"debut": "2001-06", "mensuel": 120.0}}, 2008),
+    # Depuis que leurs annuités de chef d'avant 1981 valent seize points au
+    # moins (R. 732-69, R. 732-73), et 1968 à 1970 une de plus, une carrière
+    # entière de chef à trois dixièmes passerait le minimum : le premier est
+    # aide familial jusqu'en 1970, puis chef, sur une petite exploitation
+    # depuis 1981, au dixième du salaire moyen ; le second, chef sur une
+    # exploitation de deux dixièmes depuis 1981.
     ({**_CHEF_D_AVANT_1997, "metiers": [
-        {"affiliation": "exploitant_agricole", "age_debut": 20, "niveau_salaire": 0.3}],
+        {"affiliation": "collaborateur_agricole", "age_debut": 20, "niveau_salaire": 0.3,
+         "age_fin": 40},
+        {"affiliation": "exploitant_agricole", "age_debut": 40, "niveau_salaire": 0.3,
+         "age_fin": 51},
+        {"affiliation": "exploitant_agricole", "age_debut": 51, "niveau_salaire": 0.1}],
       "reversion_agricole": {"debut": "1990-03", "mensuel": 150.0}}, 2005),
     ({**_CHEF_D_AVANT_1997, "annee_naissance": 1935, "age_liquidation": 62, "metiers": [
-        {"affiliation": "exploitant_agricole", "age_debut": 20, "niveau_salaire": 0.3}],
+        {"affiliation": "exploitant_agricole", "age_debut": 20, "niveau_salaire": 0.3,
+         "age_fin": 46},
+        {"affiliation": "exploitant_agricole", "age_debut": 46, "niveau_salaire": 0.2}],
       "reversion_agricole": {"debut": "1993-03", "mensuel": 150.0}}, 2004),
 ]
 

@@ -33,16 +33,64 @@ versions:
       « Pour les années antérieures à l'entrée en vigueur du présent décret, le nombre de
       points résulte des dispositions des décrets du 30 avril 1965, du 21 janvier 1967, du
       26 juin 1968, du 15 mai 1974 et du 10 février 1975 susvisés. »
+  - id: LEGIARTI000006597478
+    article: code rural et de la pêche maritime, R. 732-69, rédaction du 22 avril 2005
+    en_vigueur: 2005-04-22
+    citation: >-
+      « Pour les années antérieures à 1981, le nombre de points résulte des dispositions
+      des décrets n° 65-346 du 30 avril 1965, n° 67-570 du 21 juin 1967, n° 74-443 du 15
+      mai 1974 et n° 75-97 du 10 février 1975. »
+  - id: decret_1967_06_21_retraite_des_exploitants_agricoles
+    article: décret n° 67-570 du 21 juin 1967, articles 3 et 4 (JO du 18 juillet 1967, p. 7189)
+    citation: >-
+      « Au-dessous de 13.360 AF ou de 133,60 F : 15 [...] Au-dessous de 427 F : 15 »
+  - id: decret_1974_05_15_retraite_des_exploitants_agricoles
+    article: décret n° 74-443 du 15 mai 1974, article 1er (JO du 17 mai 1974, p. 5323)
+    citation: >-
+      « au titre des années 1973 et suivantes [...] Au plus égal à 384 F : 15 »
+  - id: decret_1968_06_26_annuites_supplementaires_agricoles
+    article: décret n° 68-571 du 26 juin 1968, article 1er, deuxième et troisième alinéas
+    citation: >-
+      « Pour chacune des années visées à l'alinéa précédent, les cotisations versées par
+      les chefs d'exploitations ou d'entreprises agricoles non retraités donneront lieu
+      [...] à la validation d'une annuité supplémentaire d'un montant égal à l'annuité
+      résultant de l'application de l'article 1121 du code rural au titre de la même
+      année. Cette validation d'annuités supplémentaires ne pourra avoir pour effet de
+      porter à plus de trente le total des annuités »
+  - id: LEGIARTI000019272803
+    article: décret n° 52-1166 du 18 octobre 1952, article 45
+    citation: >-
+      « Pour l'exercice 1952, les cotisations professionnelles visées aux articles 20 et
+      21 de la loi du 10 juillet 1952 sont égales à la moitié des cotisations annuelles »
   bornes:
     revenu.annee: [null, 1981-01-01]
   contenu:
     parametres:
       existe: false
-    droit: hors de cette fiche
+      points_au_moins: 15.0
+      annuite_supplementaire: [1968, 1969, 1970]
+      part_de_l_annee: {1952: 0.5}
+      sans_plancher_du_bareme: [1952]
+    droit: >-
+      chaque barème de ces années (1952 à 1966, 1967 à 1972, 1973 à 1980) donne au moins
+      15 points par annuité, quel que soit le revenu cadastral ; en 1968, 1969 et 1970, le
+      chef non retraité valide une seconde annuité égale à la première, sans porter le
+      total au-delà de trente annuités : lu comme le total acquis à la fin de 1970 (vingt
+      et une annuités au plus, le régime naissant en 1952), ce plafond ne joue pour
+      personne ; lu à la liquidation, il retirerait l'annuité supplémentaire à qui compte
+      plus de vingt-sept annuités — lecture à trancher, sans exemple de la caisse
     raison: >-
-      les barèmes de ces années sont dans cinq décrets que l'index de la DILA n'a pas en
-      texte ; non lus, ils ne sont pas écrits, et ces années restent au rendement de
-      leurs cotisations
+      le revenu cadastral qui range l'année dans son barème se déduirait du revenu par
+      une convention que le propriétaire n'a pas encore retenue pour ces années : elles
+      restent au rendement de leurs cotisations, porté au moins à quinze points par
+      annuité, et doublé en 1968, 1969 et 1970 ; pour une pension de 1994 à 2025, au
+      moins à seize, 1952 comptant pour une demi-année (R. 732-73). Les points de 1952
+      au barème, dont l'exercice ne cotise que pour moitié (décret n° 52-1166, article
+      45), attendent aussi une décision du propriétaire : 1952 n'a que le plancher de
+      R. 732-73
+    conditions: >-
+      les cotisations cadastrales, celles du chef d'exploitation ; l'annuité
+      supplémentaire est celle du barème, avant le plancher de seize de R. 732-73
   exemples: aucun trouvé
   exemples_cherches: >-
     le 20 novembre 2026, aucun exemple chiffré de points d'avant 1990 n'a été trouvé
@@ -146,8 +194,15 @@ effet: >-
   rapport l'écrit pour une autre cotisation, et pour 1992. En euros, les seuils de revenu
   sont 997 €, 4 705 € et 8 302 € par an. Les points sont portés à seize pour une pension
   de 1994 à 2025 (R. 732-73, qui vise R. 732-69). Les années d'avant 1981 restent au
-  rendement : leurs décrets ne sont pas lus. Tenu par
-  tests/test_points_agricoles_de_1981.py et tests/js/points-agricoles-de-1981.test.js.
+  rendement de leurs cotisations, la convention qui rangerait leur revenu cadastral dans
+  leurs barèmes attendant une décision du propriétaire ; depuis le 4 décembre 2026, ce
+  rendement est porté, pour le chef, à quinze points au moins par annuité (seize pour une
+  pension de 1994 à 2025, la moitié en 1952), et 1968, 1969 et 1970 valent une annuité de
+  plus (décret n° 68-571), que la majoration des points de 1952 à 1972 écarte pour une
+  pension prise avant le 22 avril 2005 (décret n° 86-1084, article 2). Tenu par
+  tests/test_points_agricoles_de_1981.py, tests/js/points-agricoles-de-1981.test.js,
+  tests/test_points_agricoles_d_avant_1981.py et
+  tests/js/points-agricoles-d-avant-1981.test.js.
 sources:
   lu_le: 2026-11-20
   prochaine_relecture: 2027-03-31
@@ -163,10 +218,29 @@ sources:
     1980 pour l'adapter ; la pratique de la caisse sur ce point n'est pas vérifiée, et
     aucun exemple chiffré publié n'a été trouvé.
   - >-
-    Les années d'avant 1981 : l'article 8 renvoie aux « décrets du 30 avril 1965, du 21
-    janvier 1967, du 26 juin 1968, du 15 mai 1974 et du 10 février 1975 », dont l'index
-    de la DILA n'a que des notices. À lire au fac-similé du Journal officiel avant
-    d'écrire leurs barèmes.
+    Les années d'avant 1981 : les décrets sont lus au fac-similé (dossier du projet
+    `architecture/droits-agricoles-avant-1981/`) ; leurs barèmes, qui demandent de
+    déduire le revenu cadastral du revenu par une convention, attendent la décision du
+    propriétaire sur cette convention et sur les points de 1952. Seuls le plancher de
+    quinze points et les annuités de 1968 à 1970, qui n'en dépendent pas, sont servis.
+    Les transcriptions sont à relire à 300 points par pouce avant d'entrer dans
+    data/reference/textes/apportes/.
+  - >-
+    R. 732-69, rédaction de 2005, ne cite plus le décret n° 68-571 parmi ceux dont les
+    points « résultent » ; le décret n° 2005-368 le dit « et demeure abrogé » : ses
+    annuités, validées de 1968 à 1970, sont tenues au compte. L'annuité supplémentaire
+    est celle du barème, avant le plancher de seize de R. 732-73 : lecture, qu'aucun
+    exemple de la caisse ne confirme.
+  - >-
+    La moyenne de la majoration des points de 1952 à 1972 compte 1952 pour une année
+    entière, quand la période commence le 1er juillet 1952 et que ses points sont de
+    moitié : au plancher, la moyenne baisse d'un demi-point environ. Antérieur au
+    plancher ; à corriger avec la décision sur les points de 1952.
+  - >-
+    Le plancher de seize de R. 732-73 n'est servi qu'aux pensions de 1994 à 2025
+    (pointsMsaRetenus) ; R. 732-66 de 2026 lit les points « en application des articles
+    R. 732-69 à R. 732-77 [...] dans leur rédaction antérieure », ce qui pourrait le
+    garder aux pensions de 2026 : à vérifier, pour toutes les années.
   - >-
     Le barème vise les cotisations « du 1°, b, de l'article 1123 », celles du chef
     d'exploitation : le moteur ne le sert qu'à la ligne d'exploitant. Le conjoint et
@@ -228,9 +302,14 @@ code:
     une pension de 1994 à 2025 (R. 732-73).
   javascript: >-
     moteur/js/droit/acquerir.js : acquerir, pointsAuRevenuCadastral,
-    revenuCadastralDeduit, FICHE_DES_POINTS_AU_REVENU_CADASTRAL, pointsMsaRetenus
+    revenuCadastralDeduit, FICHE_DES_POINTS_AU_REVENU_CADASTRAL, pointsMsaRetenus,
+    annuitesDuChefDAvant1981 ; moteur/js/droit/liquider.js : pensionsDesAnneesAgricoles,
+    anneesDeLaMajorationDe1952A1972
   parametres: >-
     contenu.parametres de chaque version : existe, seuils_en_francs, points,
-    revenu_professionnel_pour_un_franc_cadastral ; regimes/msa_non_salaries.yaml :
+    revenu_professionnel_pour_un_franc_cadastral, points_au_moins,
+    annuite_supplementaire, part_de_l_annee, sans_plancher_du_bareme ; regimes/msa_non_salaries.yaml :
     bareme_points, valeur_point_euros, valeur_point_annee
-  tests: [tests/test_points_agricoles_de_1981.py, tests/js/points-agricoles-de-1981.test.js]
+  tests: [tests/test_points_agricoles_de_1981.py, tests/js/points-agricoles-de-1981.test.js,
+          tests/test_points_agricoles_d_avant_1981.py,
+          tests/js/points-agricoles-d-avant-1981.test.js]

@@ -478,6 +478,59 @@ export function pointsMsaRetenus(points, anneeLiquidation) {
 }
 
 /**
+ * LES ANNUITÉS DU CHEF D'AVANT 1981, restées au rendement de leurs
+ * cotisations faute du revenu cadastral qui les rangerait dans leur barème :
+ * chaque barème de ces années commence à quinze points (décret n° 67-570,
+ * articles 3 et 4 ; décret n° 74-443, article 1er), qu'R. 732-69 garde, et
+ * 1968, 1969 et 1970 valident une annuité de plus (décret n° 68-571). La
+ * version de la fiche `points_agricoles_au_revenu_cadastral` de l'année porte
+ * `points_au_moins`, `annuite_supplementaire`, `sans_plancher_du_bareme` et
+ * `part_de_l_annee`. Rend, par
+ * année de chef, [plancher du barème, plancher retenu — seize pour une
+ * pension de 1994 à 2025 (R. 732-73) —, annuité supplémentaire], en points.
+ */
+export function annuitesDuChefDAvant1981(moteur, carriere) {
+  const parts = new Map();
+  for (const ligne of carriere.lignes) {
+    if (ligne.affiliation !== "exploitant_agricole") {
+      continue;
+    }
+    const version = moteur.fichesDatees.versionAuxDates(FICHE_DES_POINTS_AU_REVENU_CADASTRAL,
+      { "revenu.annee": `${ligne.annee}-01-01` });
+    const parametres = version === null ? null : version.parametres;
+    if (parametres === null || parametres.existe
+        || parametres.points_au_moins === null || parametres.points_au_moins === undefined) {
+      continue;
+    }
+    const part = carriere.partCotiseeLigne(ligne);
+    if (part <= 0) {
+      continue;
+    }
+    const deja = parts.get(ligne.annee);
+    parts.set(ligne.annee, [Math.min(1.0, (deja === undefined ? 0.0 : deja[0]) + part),
+      parametres]);
+  }
+  const annuites = new Map();
+  for (const [annee, [part, parametres]] of parts) {
+    // 1952 : les points du barème attendent une décision du propriétaire
+    // (`sans_plancher_du_bareme`) ; R. 732-73 la compte « pour une
+    // demi-année » au plancher de seize (`part_de_l_annee`).
+    const moitie = (parametres.part_de_l_annee ?? {})[annee] ?? 1.0;
+    const sansBareme = (parametres.sans_plancher_du_bareme ?? []).includes(annee);
+    const bareme = sansBareme ? 0.0 : parametres.points_au_moins * part;
+    const seize = pointsMsaRetenus(0.0, carriere.anneeLiquidation) * part * moitie;
+    const retenu = Math.max(bareme, seize);
+    if (retenu <= 0) {
+      continue;
+    }
+    annuites.set(annee, [
+      bareme, retenu, (parametres.annuite_supplementaire ?? []).includes(annee),
+    ]);
+  }
+  return annuites;
+}
+
+/**
  * L'assiette FORFAITAIRE du collaborateur d'exploitation et de l'aide
  * familial, en SMIC horaires, ou `null` : 400 SMIC au régime de base depuis
  * 2004 (D. 731-123, D. 731-120), 600 depuis 2026 ; 1 200 SMIC à la RCO depuis
