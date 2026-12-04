@@ -29,7 +29,7 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 
 - Confrontées à au moins un exemple officiel : **71 sur 341** (236 exemples : 228 reproduits, 8 en écart connu, section 2).
 - Citées dans le code par leur identifiant : **171 sur 341**. Le lien entre une règle et le code qui l'applique n'existe pas encore pour les autres.
-- Désignées par les interrupteurs des fichiers de régime : **64 sur 341**, par 1 072 renvois ; chacune déclare la valeur que le moteur lit (`code.interrupteurs`) et dit ce qu'il en fait.
+- Désignées par les interrupteurs des fichiers de régime : **65 sur 341**, par 1 076 renvois ; chacune déclare la valeur que le moteur lit (`code.interrupteurs`) et dit ce qu'il en fait.
 - Mûres, sans rien qui manque à leur contrat : **253 sur 341**. Une fiche tirée d'un registre ne sait pas encore son domaine, ses régimes, son étape ni ses versions : ce qui lui manque est à faire (section 3).
 - Découpées en versions : **281 sur 341**, soit 1251 versions, dont 209 supposées ; le partage des versions se contrôle sur chacune.
 - Réformes du calendrier : 135, dont 18 déclarées non appliquées.
