@@ -128,7 +128,7 @@ export const COTISATIONS_DE_BASE_DU_CHEF = [[800, 0.0332, 0.0332], [600, 0.1155,
 /** Ce que l'étape « liquider chaque régime » écrit. */
 export class Pensions {
   constructor({ personne, regimes, minimum, garanti, requis, taux, fiabilite,
-    agricole = null, plafonds = [], anticipations = [], surcotesDesPoints = [],
+    agricole = null, plafonds = [], allocationsViageres = [], anticipations = [], surcotesDesPoints = [],
     supplements = [], minimaDePension = [] }) {
     this.personne = personne;
     this.regimes = regimes;
@@ -147,6 +147,11 @@ export class Pensions {
      * traitement qui les a liquidées, et ce que la surcote leur ajoute.
      */
     this.plafonds = plafonds;
+    /**
+     * Les indices des pensions qui sont l'allocation viagère du CESE, que son
+     * règlement ne majore pas pour enfants (article 18).
+     */
+    this.allocationsViageres = allocationsViageres;
     /**
      * Le coefficient d'anticipation de chaque régime en points qu'il réduit,
      * `[régime, coefficient]` : la majoration de l'Agirc-Arrco pour enfants à
@@ -214,6 +219,9 @@ export class Pensions {
         surcote: eligible.surcote,
         ...(eligible.proportionnelle ? { proportionnelle: true } : {}),
       };
+    }
+    for (const indice of this.allocationsViageres) {
+      regimes[indice].allocation_viagere = true;
     }
     for (const eligible of this.supplements) {
       regimes[eligible.indice].supplement = {
@@ -285,6 +293,9 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
   // Les pensions proportionnelles du code de 1948, que l'article 18, V, ne
   // majore pas pour enfants.
   const proportionnelles = [];
+  // Les pensions qui sont l'allocation viagère du CESE (`enAllocationViagere`),
+  // que la majoration pour enfants de l'article 18 de son règlement ne vise pas.
+  const allocationsViageres = [];
   // Les suppléments de pension des primes soumises à retenue.
   const eligiblesSupplement = [];
   // Le coefficient d'anticipation des régimes en points qu'il réduit.
@@ -840,11 +851,14 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
     if (dureesCultes === null) {
       numerateur += durees.servicesDesEmplois(membres);
     }
+    let allocationViagere = false;
     if (periode.annuites_au_taux_de_leur_annee && dureesCultes === null && !auJour) {
       // L'ANNUITÉ AU TAUX DE SON MANDAT, à la caisse du CESE (article 17 de
       // son règlement) : voir liquider.py.
       numerateur = annuitesAuTauxDeLeurAnnee(
         moteur, code, carriere, durees, membres, proratisation, numerateur,
+        periode.allocation_viagere ?? null);
+      allocationViagere = enAllocationViagere(moteur, code, durees, membres,
         periode.allocation_viagere ?? null);
     }
     let trimestresRegime = Math.min(numerateur, proratisation + bonifications);
@@ -1309,6 +1323,9 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         : `${detail} = ${formatFixe(montantApres1997, 2, true)} € ; `
           + `${fractionCultes.detail} = ${formatFixe(fractionCultes.montant, 2, true)} €`;
     }
+    if (allocationViagere) {
+      allocationsViageres.push(indicePension);
+    }
     pensions.push({
       regime: code,
       montant,
@@ -1336,6 +1353,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
     fiabilite: fiabiliteGlobale,
     agricole,
     plafonds: eligiblesPlafond,
+    allocationsViageres,
     anticipations,
     surcotesDesPoints,
     supplements: eligiblesSupplement,
@@ -1480,14 +1498,9 @@ export function trimestresHorsForfait(carriere, durees, code, anneeLiquidation) 
  */
 export function annuitesAuTauxDeLeurAnnee(moteur, code, carriere, durees, membres,
   proratisation, numerateur, allocation = null) {
-  const regime = moteur.catalogue.obtenir(code);
-  const table = regime.famille === "fonction_publique" ? "services" : "assurance";
-  const parLigne = regime.cotisation.map((ligne) => [ligne, (filtre) => durees.cumulPlafonne(
-    table, membres,
-    (annee) => ligne.du <= annee && (ligne.au === null || annee <= ligne.au) && filtre(annee))]);
+  const parLigne = cumulsParLigne(moteur, code, durees, membres);
   const tous = () => true;
-  const reduite = allocation !== null && parLigne.reduce(
-    (somme, [, acquis]) => somme + acquis(tous), 0.0) < allocation.en_deca_de_trimestres;
+  const reduite = enAllocationViagere(moteur, code, durees, membres, allocation);
   let ajout = 0.0;
   for (const [ligne, cumul] of parLigne) {
     const acquis = cumul(tous);
@@ -1506,6 +1519,31 @@ export function annuitesAuTauxDeLeurAnnee(moteur, code, carriere, durees, membre
     }
   }
   return arrondi((numerateur + ajout) * 100) / 100;
+}
+
+/**
+ * Les lignes de cotisation du régime, chacune avec le cumul de ses trimestres
+ * sous un filtre des années.
+ */
+function cumulsParLigne(moteur, code, durees, membres) {
+  const regime = moteur.catalogue.obtenir(code);
+  const table = regime.famille === "fonction_publique" ? "services" : "assurance";
+  return regime.cotisation.map((ligne) => [ligne, (filtre) => durees.cumulPlafonne(
+    table, membres,
+    (annee) => ligne.du <= annee && (ligne.au === null || annee <= ligne.au) && filtre(annee))]);
+}
+
+/**
+ * La pension est-elle l'allocation viagère (`allocation`, le paramètre
+ * `allocation_viagere` de la période) : moins de `en_deca_de_trimestres`
+ * trimestres au régime (règlement de la caisse du CESE, articles 7, c, et 8).
+ */
+export function enAllocationViagere(moteur, code, durees, membres, allocation) {
+  if (allocation === null) {
+    return false;
+  }
+  return cumulsParLigne(moteur, code, durees, membres).reduce(
+    (somme, [, acquis]) => somme + acquis(() => true), 0.0) < allocation.en_deca_de_trimestres;
 }
 
 export function eligibleAgricole(moteur, periode, carriere, releve, membres, trimestres,

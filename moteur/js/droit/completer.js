@@ -1948,6 +1948,11 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
     // La pension proportionnelle du code de 1948 n'est pas majorée (art. 18, V).
     const proportionnelles = new Set((liquidees.plafonds ?? [])
       .filter((eligible) => eligible.proportionnelle).map((eligible) => eligible.indice));
+    // L'allocation viagère du CESE non plus : son règlement ne majore que « les
+    // pensions normales et les pensions de réversion » (article 18).
+    for (const indice of liquidees.allocationsViageres ?? []) {
+      proportionnelles.add(indice);
+    }
     let borneeAuTraitement = false;
     // SANS LE COEFFICIENT D'ANTICIPATION, là où la caisse la calcule ainsi :
     // la majoration se pose sur l'allocation que le coefficient n'a pas

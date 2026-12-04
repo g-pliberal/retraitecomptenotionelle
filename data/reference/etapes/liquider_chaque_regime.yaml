@@ -45,6 +45,7 @@ objets:
       plafond_enfants: {porte: "ce que le plafond de L. 18 lit de la pension d'un régime du code des pensions, qui borne sa majoration pour enfants au traitement", type: objet, objet: plafond_enfants, defaut: null}
       supplement: {porte: "le supplément de pension qu'une prime soumise à retenue ouvre, que l'étape suivante ajoute après le minimum garanti et les majorations", type: objet, objet: supplement, defaut: null}
       minimum_de_pension: {porte: "ce que le minimum de pension de la SNCF lit de ce régime, quand la version de la date d'effet en sert un", type: objet, objet: minimum_de_pension, defaut: null}
+      allocation_viagere: {porte: "la pension est-elle l'allocation viagère du CESE, moins de cinq années de mandat, que l'article 18 de son règlement ne majore pas pour enfants", type: booleen, defaut: false}
 
   minimum:
     champs:

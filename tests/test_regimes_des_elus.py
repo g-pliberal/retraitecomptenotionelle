@@ -44,13 +44,18 @@ def test_la_subvention_de_l_assemblee_double_la_retenue_du_depute_au_compte(simu
     assert totale == pytest.approx(3 * retenue, rel=1e-3)
 
 
-def _pension_du_cese(s, debut, fin):
+def _resultat_du_cese(s, debut, fin, enfants=0):
     """L'ancien membre né en janvier 1965, cadre avant et après son mandat."""
     c = Carriere.depuis_parcours(
         annee_naissance=1965, sexe="H", mois_naissance=1, age_liquidation=63.0, macro=s.macro,
+        nombre_enfants=enfants,
         metiers=[Metier("salarie_prive_cadre", 23.0, 2.0), Metier("membre_cese", debut - 1965, 1.0),
                  Metier("salarie_prive_cadre", fin - 1965, 2.0)])
-    r = s.scenario_actuel.calculer(c)
+    return s.scenario_actuel.calculer(c)
+
+
+def _pension_du_cese(s, debut, fin):
+    r = _resultat_du_cese(s, debut, fin)
     cese = next(p for p in r.pensions_par_regime if p.regime == "cese_membres")
     assiette = float(re.search(r"SR ([\d,.]+) €", cese.detail).group(1).replace(",", ""))
     return cese.montant, assiette
@@ -98,3 +103,30 @@ def test_l_allocation_viagere_d_un_mandat_a_cheval_ne_reduit_que_les_annuites_d_
     # (2014, 2015) et 2 × 1,82 % × 1/2 (2016, 2017) = 5,46 % de l'assiette.
     montant, assiette = _pension_du_cese(simulateur, 2014, 2018)
     assert montant == pytest.approx(assiette * (2 * 0.0182 + 2 * 0.0182 * 0.5), rel=0.002)
+
+
+def _majoration_du_cese(s, debut, fin):
+    """La pension du CESE et la majoration pour enfants qu'elle reçoit, trois enfants."""
+    r = _resultat_du_cese(s, debut, fin, enfants=3)
+    pension = next(p.montant for p in r.pensions_par_regime if p.regime == "cese_membres")
+    majoration = next((dict(a.par_regime).get("cese_membres", 0.0)
+                       for a in r.avantages_appliques if a.code == "majoration_enfants"), 0.0)
+    return pension, majoration
+
+
+def test_la_pension_normale_du_cese_est_majoree_de_dix_pour_cent_pour_trois_enfants(simulateur):
+    # Règlement de la caisse du CESE au 1er janvier 2025, article 18 : « Les pensions
+    # normales et les pensions de réversion sont majorées de 10 % pour trois enfants,
+    # au moins, élevés jusqu'à l'âge de 16 ans ». Membre de 2016 à 2020, cinq années.
+    pension, majoration = _majoration_du_cese(simulateur, 2016, 2021)
+    assert majoration == pytest.approx(0.10 * pension, rel=1e-6)
+
+
+def test_l_allocation_viagere_du_cese_n_est_pas_majoree_pour_enfants(simulateur):
+    # Article 18 : la majoration ne vaut que pour « les pensions normales et les
+    # pensions de réversion » ; article 10 : les règles des pensions normales
+    # s'appliquent à l'allocation viagère « sous réserve […] des articles 18 et 20 ».
+    # Membre de 2016 à 2018, trois années : une allocation, sans majoration.
+    pension, majoration = _majoration_du_cese(simulateur, 2016, 2019)
+    assert pension > 0
+    assert majoration == 0.0

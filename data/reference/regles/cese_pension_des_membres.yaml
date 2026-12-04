@@ -305,11 +305,25 @@ approximations:
     fiche de régime) : le règlement coupe au 16 novembre 2015, et le mois et demi de
     2015 qui suit se compte entier. Le seuil se lit aussi en trimestres d'années
     civiles : un mandat de cinq ans tout juste, commencé en cours d'année, pourrait
-    en valider moins de vingt et tomber à tort en allocation. L'allocation garde la majoration pour enfants que
-    l'article 18 ne donne qu'aux pensions normales et de réversion.
+    en valider moins de vingt et tomber à tort en allocation. Pour une date d'effet
+    d'avant 2014, la fiche de régime ne porte pas `allocation_viagere` : le mandat de
+    moins de cinq ans s'y liquide en pension normale, du même montant, mais majorée
+    pour enfants, que l'article 18 refuse à l'allocation.
   effet: >-
-    au plus un mois et demi d'annuité, à 1,82 % de l'assiette, compté double ; la
-    majoration de 10 % pour trois enfants servie à tort sur l'allocation
+    au plus un mois et demi d'annuité, à 1,82 % de l'assiette, compté double ; avant
+    2014, 10 % de l'allocation servis à tort pour trois enfants (né en 1945, membre de
+    2001 à 2003, parti en 2008 : 197 € par an sur 1 971 €)
+- version: [deux_onze_pour_cent, allocation_viagere_reduite_de_moitie]
+  ecart: >-
+    La réversion des articles 11, 12 et 19 — la moitié de la pension ou de
+    l'allocation hors majoration, à cinquante-cinq ans et sous condition de mariage
+    après le décès d'un ancien membre (article 11), immédiate après le décès d'un
+    membre en exercice (article 12), majorée de 10 % pour trois enfants (article 18) et bornée, pour les droits
+    ouverts depuis le 16 novembre 2015, à la moitié du SMIC mensuel brut — n'a pas
+    de fiche de réversion : le moteur écrit la ligne du régime « non portée », sans
+    montant.
+  effet: >-
+    le conjoint survivant d'un ancien membre ne reçoit rien de la caisse du Conseil
 - version: deux_onze_pour_cent
   ecart: >-
     Le revenu saisi tient lieu d'assiette de référence — 2,06 fois la rémunération —, et
@@ -366,7 +380,8 @@ code:
     réduit de moitié les annuités de 2016 et suivantes (articles 8 et 20).
   javascript: >-
     moteur/js/regimes.js : CatalogueRegimes ; moteur/js/droit/liquider.js :
-    liquiderChaqueRegime, annuitesAuTauxDeLeurAnnee
+    liquiderChaqueRegime, annuitesAuTauxDeLeurAnnee, enAllocationViagere ;
+    moteur/js/droit/completer.js : la majoration pour enfants, qui passe l'allocation
   parametres: >-
     regimes/cese_membres.yaml : taux_plein, duree_requise_trimestres,
     duree_requise_des_annuites, allocation_viagere, taux_cotisation_retraite ; legislation/affiliations.yaml : affiliations.membre_cese
@@ -398,6 +413,12 @@ historique:
   (articles 7, c, 8 et 20), réduite de moitié pour les annuités de 2016 et suivantes.
   Membre de 2016 à 2018, né en 1965, parti à 63 ans : 2 560 € par an deviennent 1 280 €.
   Relu sur Fable 5.2.
+- >-
+  2026-12-04 — régimes des élus : l'allocation viagère n'est plus majorée pour enfants,
+  l'article 18 ne majorant que « les pensions normales et les pensions de réversion ».
+  Pour les dates d'effet depuis 2014, seules à porter l'allocation. Membre de 2016 à
+  2018, trois enfants : 1 408 € par an deviennent 1 280 €. La réversion, que le moteur
+  ne sert pas, inscrite aux écarts. Relu sur Fable 5.2.
 effet: >-
   Les anciens membres du CESE désignés avant le 1er septembre 2023 : leurs annuités
   d'avant 2014 se liquident désormais à leur pourcentage, aux coupures de l'année
