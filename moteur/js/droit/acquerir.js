@@ -833,7 +833,7 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
     // Les services passés : les points d'une année cotisée, à une pension
     // prise depuis la généralisation de l'Arrco au statut seulement. Voir
     // acquerir.py.
-    const [services, generalisation] = moteur.affiliations.servicesPasses(
+    const [services, generalisation, ageDuRegime] = moteur.affiliations.servicesPasses(
       ligne.affiliation, ligne.annee,
       moteur.affiliations.dateEntree(carriere, ligne.affiliation, ligne.annee));
     // LE FORFAIT DU MICRO-ENTREPRENEUR : ses points s'achètent avec la part
@@ -888,7 +888,13 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
         }
         // L'AFFILIATION À PARTIR D'UN ÂGE. Voir `partAffiliee`.
         // LES SERVICES PASSÉS AVANT UN ÂGE. Voir `partDesServicesPasses`.
-        const affiliee = services.has(code)
+        // Ceux d'une année où le régime existait, quand la règle le dit
+        // (`age_du_regime`), valent ceux d'une année cotisée, âge compris :
+        // le non-cadre d'un secteur généralisé en 1973 (fiche
+        // `services_passes_generalisation_1973`).
+        const commeCotisee = services.has(code) && ageDuRegime
+          && ligne.annee >= regime.creation;
+        const affiliee = services.has(code) && !commeCotisee
           ? partDesServicesPasses(moteur, regime, carriere, ligne)
           : partAffiliee(periode, carriere, ligne);
         if (affiliee <= 0) {

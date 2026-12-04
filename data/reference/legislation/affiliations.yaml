@@ -120,6 +120,37 @@ affiliations:
       fiche à la date d'effet : rien au règlement de 1958, 75 % depuis sa
       rédaction d'avril 1982.
 
+  salarie_prive_non_cadre_generalise_en_1973:
+    libelle: Salarié du secteur privé, non cadre, d'un secteur sans complémentaire avant 1973
+    famille: prive
+    periodes:
+      - {debut: 1930, fin: 1944, regimes: [assurances_sociales]}
+      - {debut: 1945, fin: 1948, regimes: [regime_general]}
+      - {debut: 1949, fin: 1957, regimes: [regime_general, unirs], services_passes: {regimes: [unirs], pension_depuis: 1973}}
+      - {debut: 1958, fin: 1961, regimes: [regime_general, unirs],
+         services_passes: {regimes: [unirs], pension_depuis: 1973, age_du_regime: true}}
+      - {debut: 1962, fin: 1972, regimes: [regime_general, arrco, arrco_tranche_2],
+         services_passes: {regimes: [arrco, arrco_tranche_2], pension_depuis: 1973, age_du_regime: true}}
+      - {debut: 1973, fin: 2018, regimes: [regime_general, arrco, arrco_tranche_2]}
+      - {debut: 2019, fin: null, regimes: [regime_general, agirc_arrco]}
+    note: >-
+      Employés de maison, commerce non adhérent, travail temporaire, salariés
+      des professions libérales, associations, gardiens d'immeubles,
+      hôtellerie, coiffure : les secteurs que l'accord du 8 décembre 1961 et
+      ses avenants n'avaient pas atteints (rapport n° 185 du Sénat, 20
+      décembre 1972, qui compte « un million d'actifs » sans complémentaire,
+      non-titulaires de l'État et salariés agricoles compris). La loi n° 72-1223 du
+      29 décembre 1972 les affilie (art. 1er), au plus tard le 1er juillet
+      1973 (art. 6 ; arrêté d'extension du 25 juin 1973, art. 4), et fait
+      valider leurs services antérieurs (art. 5, devenu L. 921-3). Le
+      scénario 1 sert donc les points d'avant 1973, ceux du statut « salarié
+      non cadre », âge d'affiliation compris (`age_du_regime` : rien avant 21
+      ans à l'UNIRS), à une pension prise depuis 1973 ; le compte notionnel
+      n'en porte rien, personne n'ayant cotisé. 1973 est comptée cotisée en
+      entier, la maille étant l'année. Le statut « salarié non cadre » reste
+      celui de l'entreprise couverte, la plus nombreuse (fiche
+      services_passes_generalisation_1973).
+
   salarie_prive_cadre:
     libelle: Salarié du secteur privé, cadre
     famille: prive

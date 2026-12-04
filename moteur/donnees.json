@@ -1180,6 +1180,24 @@
 "releve_par":null,
 "sans_employeur":false
 },
+"salarie_prive_non_cadre_generalise_en_1973":{
+"categorie_active":null,
+"famille":"prive",
+"libelle":"Salarié du secteur privé, non cadre, d'un secteur sans complémentaire avant 1973",
+"part_salariale_seule":false,
+"pension_militaire":null,
+"periodes":[
+{"debut":1930,"fin":1944,"regimes":["assurances_sociales"]},
+{"debut":1945,"fin":1948,"regimes":["regime_general"]},
+{"debut":1949,"fin":1957,"regimes":["regime_general","unirs"],"services_passes":{"pension_depuis":1973,"regimes":["unirs"]}},
+{"debut":1958,"fin":1961,"regimes":["regime_general","unirs"],"services_passes":{"age_du_regime":true,"pension_depuis":1973,"regimes":["unirs"]}},
+{"debut":1962,"fin":1972,"regimes":["regime_general","arrco","arrco_tranche_2"],"services_passes":{"age_du_regime":true,"pension_depuis":1973,"regimes":["arrco","arrco_tranche_2"]}},
+{"debut":1973,"fin":2018,"regimes":["regime_general","arrco","arrco_tranche_2"]},
+{"debut":2019,"fin":null,"regimes":["regime_general","agirc_arrco"]}
+],
+"releve_par":null,
+"sans_employeur":false
+},
 "salarie_regime_professionnel_integre":{
 "categorie_active":null,
 "famille":"prive",

@@ -1,0 +1,170 @@
+schema_version: 1
+id: services_passes_generalisation_1973
+intitule: >-
+  Les années d'un non-cadre d'un secteur que l'accord du 8 décembre 1961 n'avait pas
+  atteint, antérieures à la généralisation de 1973, sont des services passés : la loi du
+  29 décembre 1972 les fait valider par l'institution de rattachement, sans cotisation, à
+  une pension prise depuis ; le compte notionnel, qui ne porte que ce qui a été versé, n'en
+  porte rien.
+domaine: periodes_assimilees
+regimes: [arrco, arrco_tranche_2, unirs]
+etape: acquerir_les_droits
+face: droit
+etat: approchee
+lit:
+- le statut de l'année — non cadre d'un secteur sans complémentaire avant 1973 — et la date
+  d'effet de la pension
+- le salaire de l'année, les taux et le prix d'achat du point d'une année cotisée
+- legislation/affiliations.yaml (`services_passes` des périodes du statut
+  salarie_prive_non_cadre_generalise_en_1973)
+ecrit:
+- au scénario 1, les points UNIRS ou Arrco de l'année, ceux du salarié non cadre couvert
+- au compte notionnel, rien
+dates_qui_decident:
+- revenu.annee
+- liquidation.date_effet
+versions:
+- id: avant_la_generalisation
+  statut: lue
+  textes:
+  - reference: >-
+      loi n° 72-1223 du 29 décembre 1972 portant généralisation de la retraite
+      complémentaire au profit des salariés et anciens salariés, texte définitif adopté par
+      le Sénat le 20 décembre 1972 (n° 82), senat.fr/leg/1972-1973/ta1972_1973_0082.pdf
+    article: article 6
+    citation: >-
+      « La présente loi prendra effet au plus tard six mois après le premier jour du mois
+      suivant sa publication »
+    lu_le: 2026-11-23
+    empreinte: sha256:52d34ec92a8e2bc91805e2cfcd34582e8f43cb644f8f45b1a535853b3597f5c6
+  - reference: >-
+      accord national interprofessionnel de retraite du 8 décembre 1961, agréé par arrêté
+      du 27 mars 1962 (Journal officiel du 31 mars 1962)
+    article: >-
+      article 1er ; annexe I, articles 1er, 2 et 4 ; annexe II — l'obligation ne vise que
+      les entreprises membres d'une organisation adhérente au CNPF, et l'annexe II met
+      « temporairement » hors du champ les secteurs du Conseil national du commerce
+    lu_le: 2026-11-23
+  bornes:
+    liquidation.date_effet: [null, 1973-01-01]
+  contenu:
+    droit: >-
+      aucun : une pension prise avant la généralisation n'a aucun point complémentaire pour
+      les années de ce statut
+  exemples: aucun trouvé
+- id: depuis_la_generalisation
+  statut: lue
+  textes:
+  - id: LEGIARTI000006744391
+    reference: >-
+      loi n° 72-1223 du 29 décembre 1972, texte définitif n° 82 du Sénat ; codifié à
+      L. 731-7, puis L. 921-3 du code de la sécurité sociale
+    article: article 5
+    citation: >-
+      « Les services antérieurs à leur affiliation résultant de l'application de la
+      présente loi, accomplis par les salariés et anciens salariés mentionnés à l'article
+      premier de la présente loi, seront validés par les institutions de rattachement
+      conformément aux règles auxquelles sont soumises ces institutions. »
+    lu_le: 2026-11-23
+    empreinte: sha256:52d34ec92a8e2bc91805e2cfcd34582e8f43cb644f8f45b1a535853b3597f5c6
+  - id: LEGIARTI000006744387
+    reference: >-
+      même loi, codifiée à L. 731-5, puis L. 921-1 du code de la sécurité sociale
+    article: article 1er
+    citation: >-
+      les salariés du régime général ou agricole « et les anciens salariés de même
+      catégorie, qui ne relèvent pas d'un régime complémentaire [...] sont affiliés
+      obligatoirement »
+    lu_le: 2026-11-23
+    empreinte: sha256:52d34ec92a8e2bc91805e2cfcd34582e8f43cb644f8f45b1a535853b3597f5c6
+  - reference: >-
+      arrêté du 25 juin 1973 portant extension de l'accord du 8 décembre 1961, Journal
+      officiel du 27 juin 1973, p. 6810-6811, lu au fac-similé
+    article: articles 1er, 2 et 4
+    citation: >-
+      l'accord est étendu, « pour les catégories de personnel non cadres », « à l'ensemble
+      des activités dont les travailleurs salariés sont assujettis à titre obligatoire à
+      l'assurance vieillesse du régime général » ; l'arrêté « prendra effet au 1er juillet
+      1973 »
+    lu_le: 2026-11-23
+  - reference: >-
+      accord du 8 décembre 1961, « Textes mis à jour au 1er janvier 2018 », publié par
+      l'Agirc-Arrco (hors JORF)
+    article: annexe A, article 21, § 2
+    citation: >-
+      « Les services passés effectués entre 16 et 65 ans, avant que l'affiliation soit
+      obligatoire, sont validables. »
+    lu_le: 2026-11-23
+    empreinte: sha256:5af24910e87017e7f50ce4db12f5329edf3bb286e1c69749de19a559419d9e03
+  bornes:
+    liquidation.date_effet: [1973-01-01, null]
+  contenu:
+    droit: >-
+      les années de 1949 à 1972 valent les points du salarié non cadre couvert — l'UNIRS
+      jusqu'en 1961, l'Arrco et sa tranche 2 depuis 1962 —, sans rien au compte notionnel ;
+      depuis 1973, des années cotisées
+  exemples: aucun trouvé
+approximations:
+- version: [depuis_la_generalisation]
+  ecart: >-
+    Les points d'un service passé sont ceux du statut « salarié non cadre » pour la même
+    année : ceux d'une année cotisée depuis 1958, âge d'affiliation compris — rien avant 21
+    ans à l'UNIRS (`age_du_regime`) —, ceux des services passés de l'UNIRS avant (fiche
+    services_passes_unirs). C'est une convention : la loi renvoie aux règles des
+    institutions, non lues. Le droit valide « conformément aux règles » de
+    l'institution de 1973, qui ne sont pas lues ; la règle de 2018 en fait un forfait de
+    65 points par année d'avant 1976.
+  effet: non mesuré
+- version: [avant_la_generalisation, depuis_la_generalisation]
+  ecart: >-
+    La maille est l'année : 1973 est comptée cotisée en entier, quand l'obligation court du
+    1er juillet ; une pension prise au premier semestre de 1973 reçoit les points validés.
+    Le modèle ne connaît pas le secteur de l'employeur : l'assuré choisit ce statut, et le
+    statut « salarié non cadre » reste celui de l'entreprise couverte, la plus nombreuse
+    (fin 1972, 13 millions de travailleurs couverts, tous régimes confondus, et « un million
+    d'actifs » sans complémentaire, dont une partie des non-titulaires de l'État et des
+    salariés agricoles, que ce statut ne vise pas : rapport n° 185 du Sénat). Les secteurs entrés un à un de 1964 à 1972 par avenant
+    ne sont pas distingués. La pension prise avant 1973 ne reçoit pas l'allocation que la
+    loi a ouverte aux anciens salariés à la généralisation.
+  effet: >-
+    Non-cadre né le 15 janvier 1930, au salaire moyen, de 21 à 65 ans : pension du scénario 1
+    inchangée, 13 792,62 € par an ; compte notionnel rétroactif de 2 757,86 à
+    2 504,79 € (−9,2 %), au calcul du 4 décembre 2026.
+sources:
+  lu_le: 2026-11-23
+  prochaine_relecture: 2027-11-01
+  lectures:
+  - type: autre
+    reference: >-
+      rapport n° 185 de M. Schwint au Sénat, 20 décembre 1972 : les régimes existants
+      couvrent « 13 millions de travailleurs » ; reste « une minorité, évaluée à un million
+      d'actifs et cinq à six cent mille retraités »
+    url: https://www.senat.fr/rap/1972-1973/i1972_1973_0185.pdf
+    date: 1972-12-20
+  - type: autre
+    reference: >-
+      Agirc-Arrco, Focus n° 9 : les services passés font 1,2 % des allocations de 2022 et
+      « concernent un quart des allocataires »
+    url: https://www.agirc-arrco.fr/storage/2024/12/Focus_thematiques_AA_n9_novembre2024.pdf
+    date: 2024-11-01
+  a_relire:
+  - >-
+    Les règles de validation des institutions en 1973 (taux, salaire retenu, borne d'âge),
+    et la liste des secteurs entrés par avenant de 1964 à 1972, dans les fac-similés du
+    Journal officiel, non lus.
+code:
+  javascript: >-
+    moteur/js/regimes.js : Affiliations.servicesPasses ; moteur/js/droit/acquerir.js :
+    acquerir ; moteur/js/compte.js : ConstructeurCompte._cotisationLigne
+  parametres: >-
+    legislation/affiliations.yaml : affiliations.salarie_prive_non_cadre_generalise_en_1973
+  tests:
+  - tests/test_complementaire_generalisee_en_1973.py
+  - tests/test_services_passes.py
+  moteur: >-
+    acquerir ne compte les services passés qu'à une pension prise depuis 1973, et leurs
+    points sont ceux du salarié couvert.
+effet: >-
+  Le non-cadre d'un secteur sans complémentaire avant 1973, statut neuf : sa pension du
+  scénario 1 est celle du salarié couvert, son compte notionnel ne porte plus les
+  cotisations complémentaires que personne n'a versées avant 1973.

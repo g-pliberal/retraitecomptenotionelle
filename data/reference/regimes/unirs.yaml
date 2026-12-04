@@ -20,7 +20,7 @@ inventaire:
   gestionnaire: unirs
   population: Non-cadres du secteur privé, avant l'Arrco
   couverture: partiel
-  statuts: [salarie_prive_non_cadre, salarie_prive_non_cadre_entreprise_recente,
+  statuts: [salarie_prive_non_cadre, salarie_prive_non_cadre_entreprise_recente, salarie_prive_non_cadre_generalise_en_1973,
             maitre_enseignement_prive, maitre_enseignement_prive_instituteur, agent_chemins_fer_secondaires,
             salarie_nouvelle_caledonie]
   textes:

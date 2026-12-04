@@ -22,7 +22,7 @@ inventaire:
             agent_sncf, agent_ratp, agent_ieg, mineur, clerc_de_notaire,
             agent_banque_de_france, agent_seita,
             agent_chemins_fer_secondaires, salarie_prive_cadre_entreprise_recente,
-            salarie_prive_non_cadre_entreprise_recente,
+            salarie_prive_non_cadre_entreprise_recente, salarie_prive_non_cadre_generalise_en_1973,
             maitre_enseignement_prive, maitre_enseignement_prive_instituteur,
             salarie_saint_pierre_et_miquelon,
             salarie_nouvelle_caledonie,

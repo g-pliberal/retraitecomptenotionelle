@@ -3652,15 +3652,18 @@ export class Affiliations {
   /**
    * Ceux des régimes de l'année qui la VALIDENT SANS COTISATION — les
    * services passés, d'avant la généralisation de l'Arrco au statut —, et
-   * l'année à compter de laquelle une pension les sert : `[Set, année]`, un
-   * ensemble vide et zéro sans services passés. Voir carriere.py.
+   * l'année à compter de laquelle une pension les sert, et si l'âge
+   * d'affiliation du régime (`age_du_regime`) borne ceux d'une année où il
+   * existait : `[Set, année, booléen]`, un ensemble vide, zéro et faux sans
+   * services passés. Voir carriere.py.
    */
   servicesPasses(affiliation, annee, anneeEntree = null) {
     const regle = this._periode(affiliation, annee, anneeEntree)?.services_passes ?? null;
     if (!regle) {
-      return [new Set(), 0];
+      return [new Set(), 0, false];
     }
-    return [new Set(regle.regimes ?? []), Number(regle.pension_depuis)];
+    return [new Set(regle.regimes ?? []), Number(regle.pension_depuis),
+      Boolean(regle.age_du_regime)];
   }
 
   /**

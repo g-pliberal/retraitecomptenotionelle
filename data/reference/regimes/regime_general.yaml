@@ -31,7 +31,7 @@ inventaire:
             artiste_auteur, personnel_navigant, agent_sncf, agent_ratp, agent_ieg, mineur,
             clerc_de_notaire, agent_banque_de_france, agent_seita, agent_statutaire_canssm,
             agent_chemins_fer_secondaires, salarie_prive_cadre_entreprise_recente,
-            salarie_prive_non_cadre_entreprise_recente,
+            salarie_prive_non_cadre_entreprise_recente, salarie_prive_non_cadre_generalise_en_1973,
             maitre_enseignement_prive, maitre_enseignement_prive_instituteur,
             elu_local, auteur_dramatique, auteur_lyrique, gerant_debit_tabac, micro_entrepreneur,
             membre_cese,
