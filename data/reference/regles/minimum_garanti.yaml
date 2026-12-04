@@ -8,7 +8,8 @@ intitule: >-
   de 57,5 % par année restant à l'invalidité et à qui avait atteint l'âge d'ouverture
   avant 2011 (L. 17, c). Sans la durée, ouvert à l'âge d'annulation de la décote,
   minoré de neuf, sept, cinq, trois et un trimestres pour un âge d'ouverture atteint
-  de 2011 à 2015.
+  de 2011 à 2015. À la Banque de France, la même réforme vaut depuis 2016 (fiche
+  `minimum_garanti_banque_de_france`).
 regimes: [banque_de_france, cnracl, fonction_publique_etat, fspoeie]
 etat: conforme
 etape: completer_tous_regimes
@@ -219,9 +220,12 @@ code:
     l'invalidité. `completer` porte la pension, surcote parentale comprise, au plancher
     que `MinimumGaranti.montant` lit au barème de l'année (`MinimumGaranti.bareme`) et
     à la référence de la date d'effet, revalorisée comme les pensions civiles
-    (`MinimumGaranti.reference`). La Banque de France le reçoit au même barème, sans
-    le d ni la minoration. Ni l'écrêtement, sans décret, ni les périodes d'AVPF et
-    d'aidant de 2023 ne sont portés.
+    (`MinimumGaranti.reference`). La Banque de France le reçoit au même barème, la
+    condition, le d et la minoration de neuf à un trimestre de 2016 à 2020 valant
+    aux pensions de 2016 et après, sauf à qui avait soixante ans (cinquante-cinq aux
+    emplois classés) avant 2016 (fiche `minimum_garanti_banque_de_france`). Ni
+    l'écrêtement, sans décret, ni les périodes d'AVPF et d'aidant de 2023 ne sont
+    portés.
   javascript: >-
     moteur/js/droit/liquider.js : liquiderChaqueRegime, MINORATION_AGE_MINIMUM_GARANTI ;
     moteur/js/droit/compter.js : Durees.servicesEffectifs ;
@@ -235,6 +239,7 @@ code:
     legislation/minimum_garanti_montants.csv : valeur
   tests:
   - tests/test_fonction_publique_etat.py
+  - tests/test_minimum_garanti_banque_de_france.py
   - tests/test_simulateur.py
   - tests/test_oracle_minima.py
   - tests/test_invalidite.py

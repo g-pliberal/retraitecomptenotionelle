@@ -447,7 +447,7 @@ avantages:
       par durée de services, ouvert au taux plein — ou à qui atteignait l'âge
       d'ouverture de ses droits avant 2011.
     base_legale: [L. 17 CPCMR, loi n° 2003-775 article 66 V]
-    fiches: [minimum_garanti]
+    fiches: [minimum_garanti, minimum_garanti_banque_de_france]
     creation: 1964
     fin: null
     regimes: fonction publique, régimes spéciaux

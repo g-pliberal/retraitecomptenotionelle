@@ -157,6 +157,43 @@ const BAREMES_REGIMES_SPECIAUX = new Set(["regimes_speciaux", "regimes_speciaux_
  */
 export const MINORATION_AGE_MINIMUM_GARANTI = { 2011: 9, 2012: 7, 2013: 5, 2014: 3, 2015: 1 };
 
+/** La fiche du minimum garanti de la Banque de France (article 34 de son règlement). */
+export const FICHE_MINIMUM_GARANTI_BANQUE_DE_FRANCE = "minimum_garanti_banque_de_france";
+
+/**
+ * Ce que l'article 34 du règlement de la Banque de France dit du minimum
+ * garanti de cet agent (fiche `minimum_garanti_banque_de_france`), dans la
+ * version que choisit la date d'effet : `ancienDroit`, le minimum sans
+ * condition et le c sous quinze ans, à la pension d'avant 2016 et à l'agent
+ * qui avait l'âge de la sauvegarde avant sa date (décret n° 2012-701, article
+ * 41, IV) ; sinon, `minoration`, les trimestres ôtés à l'âge d'annulation de
+ * la décote selon l'année où l'âge d'ouverture est atteint (article 72, III).
+ */
+export function regleDuMinimumBanqueDeFrance(moteur, carriere, ageOuverture) {
+  const effet = dateDEffet(carriere);
+  const version = moteur.fichesDatees.versionAuxDates(
+    FICHE_MINIMUM_GARANTI_BANQUE_DE_FRANCE, { "liquidation.date_effet": effet });
+  if (version === null) {
+    throw new Error(`${FICHE_MINIMUM_GARANTI_BANQUE_DE_FRANCE} : aucune version au ${effet}`);
+  }
+  const parametres = version.parametres;
+  if (parametres.sans_condition) {
+    return { ancienDroit: true, minoration: 0 };
+  }
+  const sauvegarde = parametres.sauvegarde;
+  if (sauvegarde !== null) {
+    const age = sauvegarde.age[carriere.emploiDeLaBanque === "active" ? "active" : "sedentaire"];
+    const atteint = carriere.moisDeLAnniversaire(age);
+    const [annee, mois] = sauvegarde.avant.split("-").map(Number);
+    if (atteint.annee * 12 + atteint.mois < annee * 12 + mois) {
+      return { ancienDroit: true, minoration: 0 };
+    }
+  }
+  const anneeOuverture = carriere.moisDeLAnniversaire(ageOuverture).annee;
+  const ligne = (parametres.minoration ?? []).find((l) => l.annee === anneeOuverture);
+  return { ancienDroit: false, minoration: ligne ? ligne.trimestres : 0 };
+}
+
 /**
  * La fiche du maximum des pensions du régime général, que `FichesDatees` lit
  * à la date d'effet (`pensionMaximale`).
@@ -1355,8 +1392,14 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
       // pour les autres est celui d'avant son départ anticipé.
       const ageOuverturePeriode = ouvrir.ageOuverture(moteur, periode, carriere, true, false);
       const parent = ouvrir.departParentTroisEnfants(moteur, periode, carriere);
-      const ancienDroit = carriere.annee_naissance + ageOuverturePeriode < 2011
-        || (parent !== null && parent.ancienCalcul);
+      // La Banque de France a sa réforme à elle, en 2016
+      // (`regleDuMinimumBanqueDeFrance`).
+      const banque = code === "banque_de_france";
+      const regleBanque = banque
+        ? regleDuMinimumBanqueDeFrance(moteur, carriere, ageOuverturePeriode) : null;
+      const ancienDroit = banque ? regleBanque.ancienDroit
+        : carriere.annee_naissance + ageOuverturePeriode < 2011
+          || (parent !== null && parent.ancienCalcul);
       // L'âge d'annulation de la décote qui ouvre le minimum est minoré à
       // titre transitoire, selon l'année où l'âge d'ouverture est atteint
       // (décret n° 2010-1744, article 3).
@@ -1364,7 +1407,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
       const minoration = fonctionPublique
         ? (MINORATION_AGE_MINIMUM_GARANTI[
           carriere.moisDeLAnniversaire(ageOuverturePeriode).annee] ?? 0)
-        : 0;
+        : (banque ? regleBanque.minoration : 0);
       // Le minimum compte les SERVICES EFFECTIFS, sans les bonifications
       // (L. 17), arrondis au décompte final ; avant 2004, le décompte de la
       // pension.
@@ -1386,8 +1429,9 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
           || trimestres + majorationsEmplois + ecartAuJour >= requis - 1e-9
           || (minoration > 0 && ageAnnulation !== null
             && ageLiquidation + 1e-9 >= ageAnnulation - minoration / 4),
-        // Le d et la minoration ne valent que pour la fonction publique.
-        dureeMaximum: fonctionPublique && !ancienDroit && pourInvalidite === null
+        // Le d et la minoration ne valent que pour la fonction publique et,
+        // depuis 2016, la Banque de France.
+        dureeMaximum: (fonctionPublique || banque) && !ancienDroit && pourInvalidite === null
           ? proratisation : null,
       });
     }
