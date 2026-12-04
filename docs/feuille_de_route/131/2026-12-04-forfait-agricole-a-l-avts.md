@@ -39,3 +39,14 @@ littérale non publiée par la caisse. Hors périmètre : depuis 2026, le
 forfait de D. 732-62 suit les prix (`liquider.js`, chemin de 2026) quand le
 texte le revalorise comme les pensions ; les pensions servies au 10 août
 2014 suivent l'AVTS de 2014 ; avant 1981, au propriétaire.
+
+**Le rouge du coût des avantages, réparé le même jour.** Sur la grille du
+coût, la pension majorée de référence et la majoration de la retraite
+proportionnelle n'avaient plus de montant, et `test_toute_ligne_sans_montant_dit_pourquoi`
+le refusait. C'est le droit, non un défaut : le seul cas type agricole (un chef
+à la moitié du salaire moyen) a, parti en 2010, une base de 7 754,31 € au-dessus
+de la PMR entière, 7 671,96 € ; parti en 2005, l'AVTS de 2 956,24 € met
+A = (MV1 − AVTS) / (37,5 × VP) à 33,885 points, sous ses 35,117. La raison
+« cas type au-dessus » est écrite dans l'inventaire, le détail dans la note de coût.
+Pour tenir le budget de mots de /avantages sans relever la limite, quatre
+bases légales agricoles disent « code rural » une seule fois.

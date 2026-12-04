@@ -15485,7 +15485,7 @@ null
 "servi_en_partie":""
 },
 {
-"base_legale":["L. 732-54-1 à L. 732-54-4 code rural","D. 732-109 à D. 732-115 code rural"],
+"base_legale":["L. 732-54-1 à L. 732-54-4 et D. 732-109 à D. 732-115 code rural"],
 "code":"pension_majoree_reference",
 "creation":2009,
 "etat_modele":"chiffre",
@@ -15496,11 +15496,11 @@ null
 "mesurable_par":"modele",
 "quoi":"Le plancher de la pension de base des non-salariés agricoles liquidée au taux plein, au prorata de la durée agricole, depuis 2009 : deux montants jusqu'en 2021, un seul depuis, relevé au minimum contributif majoré ; écrêté de ce que toutes les pensions dépassent d'un plafond.",
 "regimes":"non-salariés agricoles (MSA)",
-"sans_chiffre":"",
+"sans_chiffre":"cas type au-dessus",
 "servi_en_partie":""
 },
 {
-"base_legale":["L. 732-63 code rural","D. 732-166-1 à D. 732-166-6 code rural"],
+"base_legale":["L. 732-63 et D. 732-166-1 à D. 732-166-6 code rural"],
 "code":"complement_differentiel_rco",
 "creation":2015,
 "etat_modele":"chiffre",
@@ -15515,7 +15515,7 @@ null
 "servi_en_partie":""
 },
 {
-"base_legale":["L. 732-54-1 code rural","D. 732-113 et D. 732-141 à D. 732-146 code rural"],
+"base_legale":["L. 732-54-1","D. 732-113 et D. 732-141 à D. 732-146 code rural"],
 "code":"majoration_retraite_proportionnelle",
 "creation":1997,
 "etat_modele":"chiffre",
@@ -15526,7 +15526,7 @@ null
 "mesurable_par":"modele",
 "quoi":"Les plans de revalorisation des retraites agricoles : de 1997 à 2008, la retraite proportionnelle du chef d'exploitation liquidée au taux plein est portée à un nombre minimal de points par année de chef — 26,933 de 1997 à 2000, 29,23 en 2001, depuis 2002 ce qui porte une carrière complète au minimum vieillesse d'une personne seule.",
 "regimes":"non-salariés agricoles (MSA)",
-"sans_chiffre":"",
+"sans_chiffre":"cas type au-dessus",
 "servi_en_partie":""
 },
 {
@@ -15560,7 +15560,7 @@ null
 "servi_en_partie":""
 },
 {
-"base_legale":["L. 732-56 code rural","D. 732-151 code rural","D. 732-154 code rural"],
+"base_legale":["L. 732-56","D. 732-151 et D. 732-154 code rural"],
 "code":"points_gratuits_rco",
 "creation":2003,
 "etat_modele":"chiffre",

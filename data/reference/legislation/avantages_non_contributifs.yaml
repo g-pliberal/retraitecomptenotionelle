@@ -570,13 +570,14 @@ avantages:
       taux plein, au prorata de la durée agricole, depuis 2009 : deux montants
       jusqu'en 2021, un seul depuis, relevé au minimum contributif majoré ;
       écrêté de ce que toutes les pensions dépassent d'un plafond.
-    base_legale: [L. 732-54-1 à L. 732-54-4 code rural, D. 732-109 à D. 732-115 code rural]
+    base_legale: [L. 732-54-1 à L. 732-54-4 et D. 732-109 à D. 732-115 code rural]
     fiches: [pension_majoree_reference]
     creation: 2009
     fin: null
     regimes: non-salariés agricoles (MSA)
     etat_modele: chiffre
     ligne_cascade: pension_majoree_reference
+    sans_chiffre: cas type au-dessus
     cout:
       mesurable_par: modele
       note: >-
@@ -586,6 +587,14 @@ avantages:
         1997 à 2002 ont leur ligne, majoration_retraite_proportionnelle. Les non-salariés agricoles sont le régime où un
         plancher pèse le plus lourd, leur pension contributive étant la plus
         faible du catalogue.
+        SANS CHIFFRE DE 2009 À 2024 (« cas type au-dessus ») depuis le
+        4 décembre 2026 : la retraite forfaitaire vaut l'AVTS (L. 732-24,
+        action 131), et le seul cas type agricole, un chef à la moitié du
+        salaire moyen, a une base qui passe la PMR entière — 7 754,31 € pour
+        un départ en 2010, quand la PMR vaut 7 671,96 € ; il touchait
+        145,09 € quand le forfait suivait les prix. C'est le droit, non un
+        défaut du coût : les exploitants qu'elle sert ont de plus petites
+        carrières que la grille n'a pas.
 
   - code: complement_differentiel_rco
     libelle: Complément différentiel de la retraite complémentaire agricole
@@ -595,7 +604,7 @@ avantages:
       d'exploitation de dix-sept ans et demi à 73, 74 puis 75 % de 1 820 SMIC
       nets agricoles d'une carrière complète, à 85 % depuis novembre 2021, au
       prorata de sa durée, sans dépasser ce montant tous régimes confondus.
-    base_legale: [L. 732-63 code rural, D. 732-166-1 à D. 732-166-6 code rural]
+    base_legale: [L. 732-63 et D. 732-166-1 à D. 732-166-6 code rural]
     fiches: [complement_differentiel_rco, relevement_des_exploitants_2023]
     creation: 2015
     fin: null
@@ -619,13 +628,14 @@ avantages:
       est portée à un nombre minimal de points par année de chef — 26,933 de
       1997 à 2000, 29,23 en 2001, depuis 2002 ce qui porte une carrière
       complète au minimum vieillesse d'une personne seule.
-    base_legale: [L. 732-54-1 code rural, D. 732-113 et D. 732-141 à D. 732-146 code rural]
+    base_legale: [L. 732-54-1, D. 732-113 et D. 732-141 à D. 732-146 code rural]
     fiches: [majoration_retraite_proportionnelle]
     creation: 1997
     fin: 2008
     regimes: non-salariés agricoles (MSA)
     etat_modele: chiffre
     ligne_cascade: majoration_retraite_proportionnelle
+    sans_chiffre: cas type au-dessus
     cout:
       mesurable_par: modele
       note: >-
@@ -633,6 +643,13 @@ avantages:
         liquidation des pensions qui prennent effet de 1997 à 2008 : les
         révisions des pensions déjà liquidées, et les points des conjoints et
         des aides familiaux, ne le sont pas.
+        SANS CHIFFRE (« cas type au-dessus ») depuis le 4 décembre 2026 : le
+        minimum de points depuis 2002 est A = (MV1 − AVTS) / (37,5 × VP)
+        (fiche majoration_retraite_proportionnelle), et le moteur y lit la
+        retraite forfaitaire, devenue l'AVTS (L. 732-24, action 131). Pour le
+        seul cas type agricole, parti en 2005, l'AVTS de 2 956,24 € au lieu
+        de 2 715,46 € met A à 33,885 points par année de chef, sous ses
+        35,117 : il en avait 35,810 et touchait 84,45 €. C'est le texte.
 
   # --- Périodes non cotisées mais validées ---------------------------------
 
@@ -733,7 +750,7 @@ avantages:
       a été chef dix-sept ans et demi et liquide au taux plein. Des années
       cotisées au régime de base, jamais à la complémentaire : c'est la
       complémentaire qui les reconstitue.
-    base_legale: [L. 732-56 code rural, D. 732-151 code rural, D. 732-154 code rural]
+    base_legale: [L. 732-56, D. 732-151 et D. 732-154 code rural]
     fiches: [rco_points_gratuits]
     creation: 2003
     fin: null
