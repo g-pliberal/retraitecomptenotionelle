@@ -29995,6 +29995,7 @@ null
 "age_ouverture":[{"autres":60,"depuis":"2006-07-29","echelle_des_instituteurs":55}],
 "dispenses_d_age":{"cas":["incapacite_permanente","trois_enfants","conjoint_infirme"],"incapacite_sans_duree_de_services":true},
 "majoration_pour_tierce_personne":{"depuis":"2005-09-01","indice":227},
+"majorations_pour_enfants_des_complementaires":true,
 "minimum_de_l_invalide":{"depuis":"2005-09-01","part_du_traitement":0.5,"taux_d_invalidite":60},
 "minoration":"enseignant_titulaire_du_public",
 "rente_viagere_d_invalidite":{"depuis":"2005-09-01","indice_du_seuil":681},
@@ -30028,6 +30029,7 @@ null
 ],
 "dispenses_d_age":{"cas":["incapacite_permanente","trois_enfants","conjoint_infirme"],"incapacite_sans_duree_de_services":true},
 "majoration_pour_tierce_personne":{"depuis":"2005-09-01","indice":227},
+"majorations_pour_enfants_des_complementaires":true,
 "minimum_de_l_invalide":{"depuis":"2005-09-01","part_du_traitement":0.5,"taux_d_invalidite":60},
 "minoration":"enseignant_titulaire_du_public",
 "rente_viagere_d_invalidite":{"depuis":"2005-09-01","indice_du_seuil":681},
@@ -30051,6 +30053,7 @@ null
 "parametres":{
 "dispenses_d_age":{"cas":["incapacite_permanente","trois_enfants","conjoint_infirme"],"incapacite_sans_duree_de_services":true},
 "majoration_pour_tierce_personne":{"depuis":"2005-09-01","indice":227},
+"majorations_pour_enfants_des_complementaires":true,
 "minimum_de_l_invalide":{"depuis":"2005-09-01","part_du_traitement":0.5,"taux_d_invalidite":60},
 "minoration":"enseignant_titulaire_du_public",
 "rente_viagere_d_invalidite":{"depuis":"2005-09-01","indice_du_seuil":681},
@@ -30066,6 +30069,7 @@ null
 "parametres":{
 "dispenses_d_age":{"cas":["incapacite_permanente","trois_enfants","conjoint_infirme"],"incapacite_sans_duree_de_services":true},
 "majoration_pour_tierce_personne":{"depuis":"2005-09-01","indice":227},
+"majorations_pour_enfants_des_complementaires":true,
 "minimum_de_l_invalide":{"depuis":"2005-09-01","part_du_traitement":0.5,"taux_d_invalidite":60},
 "minoration":"enseignant_titulaire_du_public",
 "rente_viagere_d_invalidite":{"depuis":"2005-09-01","indice_du_seuil":681},

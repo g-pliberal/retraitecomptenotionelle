@@ -950,3 +950,51 @@ def test_sans_tierce_personne_aucune_majoration(s):
 def test_avant_septembre_2005_aucune_majoration(s):
     assert _majoration(s.scenario_actuel.calculer(_aidee(s, 1950, 55.5))) is None
     assert _majoration(s.scenario_actuel.calculer(_aidee(s, 1950, 55.75))) is not None
+
+
+# R. 914-124 (décret n° 2006-933, article 5, depuis le 29 juillet 2006) :
+# l'avantage se liquide sur la durée et les droits des services, « b) Des
+# majorations de durée d'assurance prévues aux articles L. 351-4 [...] » et
+# « c) Des majorations pour enfants prévues par les régimes de retraite
+# complémentaire ». La mère de trois enfants nés en 1975, 1977 et 1980,
+# maîtresse depuis 28 ans, partie à 60 ans en février 2009 : l'Arrco majore
+# de 5 % les points acquis depuis 1999 de qui a élevé trois enfants (accord du
+# 25 avril 1996, article 11) ; ceux d'avant, au taux du règlement de chaque
+# caisse, que le régime unique garde (10 % dans la fiche
+# majoration_enfants_agirc_arrco, une hypothèse) ; en 2009, aucun n'est plus à
+# charge. La tranche 2 du non-cadre, que le modèle n'ouvre qu'en 1999, porte
+# 5 % de plus ; la tranche 1, entre 5 et 10 %.
+
+ENFANTS_DE_1975 = ["1975-03", "1977-06", "1980-09"]
+
+
+def _termes(avantage):
+    return {nom: float(montant) for nom, montant
+            in re.findall(r"(\w+) (\d+\.\d\d) €", avantage.detail)}
+
+
+def test_depuis_2006_les_majorations_pour_enfants_des_complementaires(s):
+    sans = _avantage(s.scenario_actuel.calculer(_mere(s, 1949, 28.0, 60.0, [])))
+    avec = _avantage(s.scenario_actuel.calculer(_mere(s, 1949, 28.0, 60.0, ENFANTS_DE_1975)))
+    t_sans, t_avec = _termes(sans), _termes(avec)
+    assert t_avec["arrco_tranche_2"] == pytest.approx(1.05 * t_sans["arrco_tranche_2"],
+                                                      abs=0.01)
+    assert 1.05 * t_sans["arrco"] < t_avec["arrco"] < 1.10 * t_sans["arrco"]
+    # Celle du régime général (L. 351-12), non tranchée, n'y entre pas : sa base ne gagne que les trimestres de L. 351-4, 24 de plus
+    # sur ses 128 (152 pour 161 requis au lieu de 128).
+    assert t_avec["regime_general"] == pytest.approx(
+        t_sans["regime_general"] * 152 / 128, abs=0.02)
+    # La base de l'avantage est la somme de ses termes : la majoration y entre.
+    assert avec.paliers[0].base == pytest.approx(
+        t_avec["arrco"] + t_avec["arrco_tranche_2"] + t_avec["regime_general"], abs=0.02)
+
+
+def test_avant_2006_les_droits_des_seuls_services(s):
+    # Décret n° 80-7, article 8 : « les seuls droits acquis au titre de ces
+    # services », sans les majorations pour enfants, que le décret
+    # n° 2006-933 ajoute. La mère de 1935, maîtresse depuis 28 ans, partie à
+    # 60 ans en 1995.
+    enfants = ["1960-03", "1962-06", "1965-09"]
+    sans = _avantage(s.scenario_actuel.calculer(_mere(s, 1935, 28.0, 60.0, [])))
+    avec = _avantage(s.scenario_actuel.calculer(_mere(s, 1935, 28.0, 60.0, enfants)))
+    assert _termes(avec)["arrco"] == pytest.approx(_termes(sans)["arrco"], abs=0.01)

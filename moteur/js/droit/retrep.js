@@ -54,7 +54,13 @@
  * puis R. 914-133 et R. 914-134 ; `prestationDeLaRente`). Le maître invalide
  * qui a besoin d'une tierce personne a une majoration spéciale, servie pendant
  * l'avantage hors de ce plafond (article 4-4, puis R. 914-136 ;
- * `prestationDeLaMajoration`).
+ * `prestationDeLaMajoration`). Depuis le 29 juillet 2006, l'avantage
+ * complémentaire compte les majorations pour enfants des complémentaires
+ * (décret n° 2006-933, article 5, c), puis R. 914-124, c)), celles des
+ * enfants nés ou élevés ; celle de l'enfant à charge, qui cesse en cours
+ * d'avantage, n'y est pas encore. Celle du régime général (L. 351-12) n'entre
+ * pas dans la base : le « toutefois » ne borne que sa durée, et les « règles
+ * suivies par le régime général » la comprennent peut-être ; non tranché.
  *
  * Ce que ce module ne lit pas encore : les services d'instituteur titulaire du
  * public et ceux du premier degré hors échelle qui complètent les quinze ans
@@ -70,7 +76,9 @@
  * la pension du régime général servie ensuite.
  */
 
-import { periodeDeLiquidation, ageLegalDeLAssure, dateDEffet } from "./commun.js";
+import {
+  periodeDeLiquidation, ageLegalDeLAssure, dateDEffet, partsDeLaMajoration,
+} from "./commun.js";
 import { AnneeCarriere } from "../carriere.js";
 import * as liquidation from "./liquidation.js";
 import * as compter from "./compter.js";
@@ -563,8 +571,11 @@ export function chiffrer(moteur, carriere, avantage) {
   const trimestres = pleine.releve.durees.trimestresAnnonces;
   const requis = pleine.pensions.requis;
   const proratisation = avantage.proratisation;
-  const deduite = version(moteur, carriere)?.parametres?.pension_d_invalidite_deduite === true
+  const parametres = version(moteur, carriere)?.parametres;
+  const deduite = parametres?.pension_d_invalidite_deduite === true
     ? pensionDInvaliditeAuDepart(moteur, carriere) : null;
+  const enfants = parametres?.majorations_pour_enfants_des_complementaires === true
+    ? majorationsDesComplementaires(pleine) : new Map();
   let brut = 0.0;
   const termes = [];
   for (const pension of pleine.regimes) {
@@ -572,6 +583,16 @@ export function chiffrer(moteur, carriere, avantage) {
       continue;
     }
     let montant = pension.montant;
+    const majoration = enfants.get(pension.regime) ?? 0.0;
+    if (majoration !== 0.0) {
+      // R. 914-124, c) : les droits complémentaires comptent « les
+      // majorations pour enfants » de l'institution.
+      montant += majoration;
+      brut += montant;
+      termes.push(`${pension.regime} ${montant.toFixed(2)} € (dont `
+        + `${majoration.toFixed(2)} € de majoration pour enfants)`);
+      continue;
+    }
     const aEchoir = avantage.aEchoir;
     if (pension.regime === REGIME_GENERAL && aEchoir > 0) {
       // Les trimestres à échoir de l'invalide s'ajoutent à sa durée au
@@ -636,6 +657,26 @@ export function chiffrer(moteur, carriere, avantage) {
     + borne
     + `, du ${avantage.debut} au ${avantage.fin}`;
   return { brut, montant, borne: borne !== "", detail };
+}
+
+/**
+ * Les majorations pour enfants nés ou élevés que les complémentaires de
+ * l'avantage servent à la date d'effet, régime par régime
+ * (`partsDeLaMajoration`, sans les enfants à charge, dont la majoration
+ * cesserait en cours d'avantage, que l'avantage sert d'un seul palier) :
+ * depuis le 29 juillet 2006, l'avantage complémentaire les compte (décret
+ * n° 2006-933, article 5, c), puis R. 914-124, c) ;
+ * `majorations_pour_enfants_des_complementaires`). Celle du régime général
+ * (L. 351-12) n'en est pas : non tranché (voir l'en-tête).
+ */
+function majorationsDesComplementaires(pleine) {
+  const parts = new Map();
+  for (const [code, part] of partsDeLaMajoration(pleine.avantages, null, false)) {
+    if (REGIMES_DE_L_AVANTAGE.has(code) && code !== REGIME_GENERAL) {
+      parts.set(code, (parts.get(code) ?? 0.0) + part);
+    }
+  }
+  return parts;
 }
 
 /**

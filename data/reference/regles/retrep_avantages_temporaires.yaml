@@ -919,6 +919,7 @@ versions:
         depuis: '2005-09-01'
         indice: 227
       minoration: enseignant_titulaire_du_public
+      majorations_pour_enfants_des_complementaires: true
     borne: >-
       le décret n° 2006-933, publié au Journal officiel du 29 juillet 2006 et en vigueur ce
       jour-là (LEGI) ; codifié à droit constant aux articles R. 914-120 et suivants du code
@@ -1123,6 +1124,7 @@ versions:
         depuis: '2005-09-01'
         indice: 227
       minoration: enseignant_titulaire_du_public
+      majorations_pour_enfants_des_complementaires: true
       age_ouverture_par_naissance:
       - {nes_depuis: null, ans: 60, mois: 0}
       - {nes_depuis: "1951-07-01", ans: 60, mois: 4}
@@ -1328,6 +1330,7 @@ versions:
         depuis: '2005-09-01'
         indice: 227
       minoration: enseignant_titulaire_du_public
+      majorations_pour_enfants_des_complementaires: true
     borne: >-
       le décret n° 2012-1023, publié au Journal officiel du 6 septembre 2012, « entre en
       vigueur le lendemain de sa publication » ; il n'a pas d'effet rétroactif
@@ -1445,6 +1448,7 @@ versions:
         depuis: '2005-09-01'
         indice: 227
       minoration: enseignant_titulaire_du_public
+      majorations_pour_enfants_des_complementaires: true
     borne: >-
       les pensions « prenant effet à compter du 1er septembre 2023 » (décret n° 2023-435,
       article 13, I)
@@ -1670,6 +1674,15 @@ sources:
     général ou sur les seules années d'enseignement ; la circulaire Cnav 2025/9 dit le
     montant calculé « à partir des années correspondant à la carrière d’enseignant ». La
     pratique de l'Association pour la prévoyance collective reste à confirmer.
+  - >-
+    Les majorations pour enfants, depuis le 29 juillet 2006 : le c) de R. 914-124 fait
+    compter celles des complémentaires, que le moteur ajoute à l'avantage complémentaire
+    (`majorations_pour_enfants_des_complementaires`), pour les enfants nés ou élevés ;
+    celle de l'enfant à charge, qui cesse en cours d'avantage, n'y est pas encore. La
+    majoration de 10 % du régime général (L. 351-12) : le « toutefois » ne borne que la
+    durée d'assurance, et les « règles suivies par le régime général » la comprennent
+    peut-être ; le moteur la laisse hors de l'avantage de base. La pratique de la caisse
+    décide.
   - >-
     La réversion de l'avantage après le 29 juillet 2006, que la circulaire Cnav 2025/9 nomme
     et qu'aucun texte lu ne prévoit.
