@@ -1,27 +1,23 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: rouge
-sources: 4e09835f09faed7eb97a90dad1f0057d53219a9a
-date: 2026-12-04T10:48:55Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47313761587
+sources: 5daf0387f36af570b6af533e59d1700929401280
+date: 2026-12-04T11:11:28Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47318880652
 echecs:
-  - "FAILED tests/test_web.py::test_toute_formule_affichee_retrouve_le_montant_de_sa_ligne - AssertionError: personnel_navigant/1975/67 crpnpac : « SR 22,281.37 € × taux 55.500% × 120/120, relevée au talon de 42,454.54 » donne 12,366.16 €, la ligne affiche 42,454.54 €"
-  - "FAILED tests/test_web.py::test_une_page_depliee_tient_son_budget[/avantages] - AssertionError: /avantages : 7735 mots tout déplié, 7700 au plus"
   - "FAILED tests/test_web_revues.py::test_droits_non_cotises_disent_ce_que_le_moteur_sert - assert 5 == 4"
   - "FAILED tests/test_droit.py::test_chaque_etape_ecrit_ce_que_le_temoin_fige - AssertionError: 18 entrée(s) de comparer-droit.mjs absente(s) du témoin des sorties : les y ajouter par FIGER_SORTIES=1 python -m pytest <ce fichier>"
-  - "FAILED tests/test_ecrans.py::test_aucune_page_ne_se_decale_en_se_chargeant - AssertionError: 1 chargements décalent :"
+  - "FAILED tests/test_web.py::test_toute_formule_affichee_retrouve_le_montant_de_sa_ligne - AssertionError: personnel_navigant/1975/67 crpnpac : « SR 22,281.37 € × taux 55.500% × 120/120, relevée au talon de 42,454.54 » donne 12,366.16 €, la ligne affiche 42,454.54 €"
+  - "FAILED tests/test_web.py::test_une_page_depliee_tient_son_budget[/avantages] - AssertionError: /avantages : 7735 mots tout déplié, 7700 au plus"
   - "FAILED tests/test_liquidation.py::test_la_liquidation_et_le_journal_sont_ceux_du_temoin - AssertionError: 13 entrée(s) de comparer-liquidation.mjs absente(s) du témoin des sorties : les y ajouter par FIGER_SORTIES=1 python -m pytest <ce fichier>"
-presomptions: rouge
-presomptions_echecs:
-  - "FAILED tests/test_mayotte.py::test_une_pension_de_2000_vaut_1_5_pour_cent_par_annee_du_salaire_moyen - AssertionError: assert '2000-01-01' == '2000-02-01'"
-  - "FAILED tests/test_mayotte.py::test_une_pension_de_2003_n_est_pas_liquidee_a_nouveau - AssertionError: assert '2003-01-01' == '2003-02-01'"
+presomptions: vert
 durees:
-  fabrique: 532
-  suite: 568
-  tranche_1: 303
-  tranche_2: 494
-  tranche_3: 568
-  tranche_4: 319
+  fabrique: 542
+  suite: 698
+  tranche_1: 347
+  tranche_2: 557
+  tranche_3: 454
+  tranche_4: 698
   garde: 232
 bouge:
   temoins: 65 sur 988
