@@ -178,3 +178,59 @@ def test_la_majoration_de_dix_pour_cent_pour_trois_enfants(s, plafonds):
     resultat = s.scenario_actuel.calculer(carriere)
     majoration = next(a for a in resultat.avantages_appliques if a.code == "majoration_enfants")
     assert dict(majoration.par_regime)[REGIME] == pytest.approx(1025.38, abs=0.01)
+
+
+# -- la majoration de durée pour enfants (art. 10, 4°) -----------------------------
+
+def _rente_d_une_mere(s, plafonds, lignes, enfants) -> dict:
+    releve = [LigneRelevee(annee, statut, revenu, 4) for annee, statut, revenu in lignes]
+    naissances = ["1958-01", "1960-01", "1962-01"][:enfants]
+    carriere = Carriere.depuis_releve(
+        annee_naissance=1935, sexe="F", releve=releve, age_liquidation=60.0,
+        macro=s.macro, mois_naissance=3, jour_naissance=15, nombre_enfants=enfants,
+        naissances_enfants=naissances)
+    return {p.regime: p.montant for p in s.scenario_actuel.calculer(carriere).pensions_par_regime
+            if p.montant}
+
+
+def test_la_rente_d_une_mere_sans_regime_general_compte_la_majoration_de_duree(s, plafonds):
+    """La durée de la rente compte les « majorations de durée d'assurance
+    visées aux articles L. 351-4 et L. 351-5 [...] telles qu'elles seraient
+    accordées par l'assurance vieillesse du régime général » (décret
+    n° 91-408, art. 10, 4°), imputées « sur la rente garantie [...] si
+    l'intéressée n'a jamais cotisé au régime général » (49/91, § 21) :
+    8 trimestres par enfant. Mère de deux enfants (la majoration de 10 % en
+    veut trois), à la compagnie de 1955 à 1980, rien ensuite : 104 + 16 =
+    120 trimestres, au lieu de 104, sur 150."""
+    lignes = _annees(STATUT, 1955, 1980, plafonds)
+    sans = _rente_d_une_mere(s, plafonds, lignes, 0)[REGIME]
+    avec = _rente_d_une_mere(s, plafonds, lignes, 2)[REGIME]
+    assert avec / sans == pytest.approx(120 / 104, rel=1e-9)
+
+
+def test_la_majoration_de_duree_d_une_mere_passee_au_regime_general_va_a_sa_pension(s, plafonds):
+    """« [L]a majoration est imputée : - soit sur la pension du régime général
+    si l'intéressée a cotisé à ce régime avant ou après le 1er janvier 1991 »
+    (49/91, § 21) : la rente ne bouge pas, la pension du régime général
+    prend les seize trimestres."""
+    lignes = _annees(STATUT, 1955, 1980, plafonds) + _annees(PRIVE, 1991, 1994, plafonds)
+    sans = _rente_d_une_mere(s, plafonds, lignes, 0)
+    avec = _rente_d_une_mere(s, plafonds, lignes, 2)
+    assert avec[REGIME] == pytest.approx(sans[REGIME], rel=1e-12)
+    assert avec["regime_general"] > sans["regime_general"]
+
+
+def test_un_autre_regime_aligne_porte_la_majoration_avant_la_rente(s, plafonds):
+    """La majoration n'entre à la rente que « sous réserve de ne pouvoir être
+    prise[s] en compte au titre [...] d'un autre régime de sécurité sociale
+    par application des règles de coordination » (art. 10, après le 4°) ;
+    « à la condition qu'elles ne soient pas susceptibles d'être validées par
+    le régime général ou un autre régime de retraite » (49/91, § 19).
+    Salariée agricole de 1950 à 1954, puis à la compagnie : la rente reste à
+    104/150, quelle que soit la dernière affiliation."""
+    lignes = (_annees("salarie_agricole", 1950, 1954, plafonds)
+              + _annees(STATUT, 1955, 1980, plafonds))
+    sans = _rente_d_une_mere(s, plafonds, lignes, 0)
+    avec = _rente_d_une_mere(s, plafonds, lignes, 2)
+    assert avec[REGIME] == pytest.approx(sans[REGIME], rel=1e-12)
+    assert avec["msa_salaries"] > sans["msa_salaries"]

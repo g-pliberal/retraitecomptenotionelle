@@ -115,7 +115,7 @@ liquidation:
     salaire_reference: sans_objet
     decote_par_trimestre: null
     surcote_par_trimestre: null
-    avantages_non_contributifs: [reversion, majoration_enfants]
+    avantages_non_contributifs: [reversion, majoration_enfants, mda]
     notes: >-
       [LU] LA RENTE DU RÉGIME GÉNÉRAL : 64 650 F par an pour cent cinquante
       trimestres validés au régime spécial du 1er juillet 1930 au
@@ -132,6 +132,14 @@ liquidation:
       décote ni surcote, le montant étant celui de l'article 10. Servie à
       côté de la pension de droit commun, sans entrer dans son prorata ;
       ses trimestres comptent pour le taux plein de celle-ci (49/91, § 12).
+      Sa durée compte les majorations de durée pour enfants « telles qu'elles
+      seraient accordées par l'assurance vieillesse du régime général »
+      (art. 10, 4°), d'où `mda` : imputées sur la rente de la mère qui n'a
+      « jamais cotisé au régime général », sur la pension de celui-ci sinon
+      (49/91, § 21), et sous réserve qu'aucun autre régime ne les compte
+      (art. 10) : le moteur les donne au régime général d'abord, à tout autre
+      régime aligné ensuite, à la rente en dernier. Le congé parental
+      (L. 351-5) n'est pas servi.
   - du: 2011-07-01
     au: 2023-09-01
     age_ouverture: 62
@@ -142,7 +150,7 @@ liquidation:
     salaire_reference: sans_objet
     decote_par_trimestre: null
     surcote_par_trimestre: null
-    avantages_non_contributifs: [reversion, majoration_enfants]
+    avantages_non_contributifs: [reversion, majoration_enfants, mda]
     notes: >-
       [LU] La rente entre en jouissance « dans les conditions définies pour
       les pensions de vieillesse du régime général » (décret n° 91-408,
@@ -157,7 +165,7 @@ liquidation:
     salaire_reference: sans_objet
     decote_par_trimestre: null
     surcote_par_trimestre: null
-    avantages_non_contributifs: [reversion, majoration_enfants]
+    avantages_non_contributifs: [reversion, majoration_enfants, mda]
     notes: >-
       [LU] L'âge légal du régime général depuis la loi n° 2023-270, par
       génération, sans décote.

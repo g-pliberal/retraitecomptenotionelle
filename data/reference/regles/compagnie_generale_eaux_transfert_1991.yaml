@@ -678,9 +678,11 @@ approximations:
 - version: [pensions_en_cours_converties, rentes_de_transfert]
   ecart: >-
     le temps partiel compte deux ou trois trimestres par an pour la rente et quatre pour
-    le taux plein (49/91, § 12), ce que la saisie ne distingue pas ; les majorations de
-    durée et de montant de l'article 10, septième alinéa, la réversion à 52 % portée au
-    minimum, et la majoration pour conjoint à charge ne sont pas servies
+    le taux plein (49/91, § 12), ce que la saisie ne distingue pas ; la majoration de
+    durée pour congé parental (L. 351-5, article 10, 4°), celle pour enfants des
+    titulaires d'une pension au 31 décembre 1990 (49/91, § 21, 1), le minimum de
+    l'article 10, septième alinéa, la réversion à 52 % portée au minimum, et la
+    majoration pour conjoint à charge ne sont pas servies
   effet: non mesuré
 - version: [pensions_en_cours_converties]
   ecart: >-

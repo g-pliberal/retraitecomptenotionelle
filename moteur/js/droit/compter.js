@@ -1626,7 +1626,13 @@ export function majorationPourEnfants(moteur, carriere, trimestresParRegime, ann
     if (alignes.has(REGIME_GENERAL)) {
       retenue = alignes.get(REGIME_GENERAL)[1];
     } else if (alignes.size > 0) {
-      retenue = retenir(alignes);
+      // LE RÉGIME SPÉCIAL QUI COMPTE LA MAJORATION DE DURÉE ne la porte qu'à
+      // défaut d'un autre : la rente de la Compagnie générale des eaux, « sous
+      // réserve de ne pouvoir être prises en compte au titre [...] d'un autre
+      // régime » (décret n° 91-408, art. 10).
+      const premiers = new Map([...alignes].filter(
+        ([code]) => moteur.catalogue.obtenir(code).famille !== "special"));
+      retenue = retenir(premiers.size > 0 ? premiers : alignes);
     } else if (sansPension.size > 0) {
       enfants.push(retenir(sansPension));
       continue;

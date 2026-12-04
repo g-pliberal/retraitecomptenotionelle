@@ -1,0 +1,18 @@
+date: "2026-12-04"
+session: "action 191 : la Compagnie générale des eaux, la majoration de durée pour enfants à la rente et la retenue de 1987"
+consulte: >-
+  Le dossier du projet : décret n° 91-408, article 10 (LEGI) ; circulaires
+  Cnav n° 49/91 (§ 18, 19 et 21) et 83/91 ; arrêté du 29 juin 1987, au
+  fac-similé du JO du 30 juin 1987, et ceux de 1984 et 1988.
+  `scripts/veille_droit.py` : rien de neuf sur ces textes.
+trouve: >-
+  La rente compte la majoration de durée pour enfants (art. 10, 4°), à
+  défaut du régime général et de tout autre régime : posée (`mda` au fichier
+  du régime, priorité dans compter.js). La retenue est de 7,9 % dès le
+  1er juillet 1987 ; le modèle, qui lit le taux au 1er janvier, garde 7 % en
+  1987 jusqu'à l'action 182. Détail :
+  docs/feuille_de_route/191/2026-12-04-compagnie-generale-eaux-restes.md.
+reste: >-
+  Le congé parental (L. 351-5) ; la majoration des pensionnés au
+  31 décembre 1990 ; la règle du 1er janvier 1991 contre celle de la date
+  d'effet ; la CCI de Roubaix (34/98, § 212) ; le taux de 1987 au mois.
