@@ -18,7 +18,7 @@
   "valeur": "7410986f6c33e1d1"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/02": {
-  "valeur": "2ebb9c68209d2416"
+  "valeur": "b4190aeb59e28c2f"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/03": {
   "valeur": "1526e81d74f4624e"
@@ -48,7 +48,7 @@
   "valeur": "b8523881d64b415d"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/12": {
-  "valeur": "65cecbd3b6767175"
+  "valeur": "5c26cfc1295ffc84"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/13": {
   "valeur": "3d8fb7e30014844f"
@@ -60,7 +60,7 @@
   "valeur": "b05e02fc3f2f9ad1"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/16": {
-  "valeur": "1dea752cf8fef1ec"
+  "valeur": "020348ebbecc002f"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/17": {
   "valeur": "5f1e980f23e64b7b"
@@ -108,10 +108,10 @@
   "valeur": "bd0d8dd2f8334bd8"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/32": {
-  "valeur": "e0610ae3db25f57b"
+  "valeur": "8084377c076b9c36"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/33": {
-  "valeur": "3e70697c8e2226d0"
+  "valeur": "b5863733565d5c09"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/34": {
   "valeur": "7509200a95eb18da"
@@ -126,7 +126,7 @@
   "valeur": "4bbb1ee86c033992"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/38": {
-  "valeur": "cd00aeeb0f5607be"
+  "valeur": "446f06a67b58b06e"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/39": {
   "valeur": "9b8cdb8aa8edad0e"
@@ -240,7 +240,7 @@
   "valeur": "7b954154f036f7f9"
  },
  "test_pcv_sante.py::pcv des professions de santé": {
-  "valeur": "cb7ce139b6c53077"
+  "valeur": "43ca9a81d8bd9414"
  },
  "test_pont.py::carrières de la grille": {
   "valeur": "5c6079634a23369f"
@@ -486,7 +486,7 @@
   "valeur": "94070de8db4cc540"
  },
  "test_web.py::carrières tirées au hasard/47": {
-  "valeur": "21e47536b39a4721"
+  "valeur": "f6ac87ac21f5ce18"
  },
  "test_web.py::carrières tirées au hasard/48": {
   "valeur": "2abc692ce51fc1db"
@@ -522,6 +522,6 @@
   "valeur": "bfec6ab74c74280e"
  },
  "test_web.py::carrières tirées au hasard/59": {
-  "valeur": "332447a5e78b40f3"
+  "valeur": "9fa2e0770968fcea"
  }
 }

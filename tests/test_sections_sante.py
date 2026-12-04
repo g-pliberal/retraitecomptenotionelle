@@ -156,27 +156,27 @@ def test_la_carcdsf_majore_apres_son_age(simulateur):
 #: complémentaire de la CARCDSF, par an en euros de 2026, sa majoration pour
 #: enfants, et le coefficient du détail. Dentiste au double du salaire moyen
 #: depuis ses 20 ans ; les points ne dépendent pas du texte qui liquide, et
-#: chaque montant est celui du taux plein (7 529,1074 €, 7 543,3030 €,
-#: 7 251,9622 €, 7 514,9118 €) multiplié à la main par le coefficient de
+#: chaque montant est celui du taux plein (7 425,1779 €, 7 439,3735 €,
+#: 7 148,0327 €, 7 410,9823 €) multiplié à la main par le coefficient de
 #: l'article 20 des statuts de 2007.
 CARCDSF_A_L_AUTOMNE_2007 = {
     # Né le 1er août 1945, pension au 1er novembre 2007, à 62 ans et 3 mois,
-    # « au cours de la 63e année » : 15 %. 7 529,1074 × 0,85 = 6 399,74 €.
-    ("1945-08-01", "62.25", "H", "0"): (6_399.74, 0.0, 0.85),
+    # « au cours de la 63e année » : 15 %. 7 425,1779 × 0,85 = 6 311,40 €.
+    ("1945-08-01", "62.25", "H", "0"): (6_311.40, 0.0, 0.85),
     # Né le 1er septembre 1945, pension au 1er décembre 2007 : de même,
-    # 7 543,3030 × 0,85 = 6 411,81 €.
-    ("1945-09-01", "62.25", "H", "0"): (6_411.81, 0.0, 0.85),
+    # 7 439,3735 × 0,85 = 6 323,47 €.
+    ("1945-09-01", "62.25", "H", "0"): (6_323.47, 0.0, 0.85),
     # Né le 1er août 1947, pension au 1er novembre 2007, à 60 ans et 3 mois,
-    # « au cours de la 61e année » : 25 %. 7 251,9622 × 0,75 = 5 438,97 €.
-    ("1947-08-01", "60.25", "H", "0"): (5_438.97, 0.0, 0.75),
+    # « au cours de la 61e année » : 25 %. 7 148,0327 × 0,75 = 5 361,02 €.
+    ("1947-08-01", "60.25", "H", "0"): (5_361.02, 0.0, 0.75),
     # Née le 1er août 1945, mère de trois enfants : « à partir de 62 ans pour
     # trois enfants », sans minoration (article 20, II, b), et « majoré de
-    # 10 % » (article 23) : 7 529,11 €, et 0,10 × 7 529,1074 = 752,91 €.
-    ("1945-08-01", "62.25", "F", "3"): (7_529.11, 752.91, 1.0),
+    # 10 % » (article 23) : 7 425,18 €, et 0,10 × 7 425,1779 = 742,52 €.
+    ("1945-08-01", "62.25", "F", "3"): (7_425.18, 742.52, 1.0),
     # Né le 1er juillet 1945, pension au 1er octobre 2007, dix jours avant les
     # statuts : le règlement de 1955, que nul texte lu ne dit ; le modèle y
     # présume la décote de la base, que la durée annule, ce que la fiche déclare.
-    ("1945-07-01", "62.25", "H", "0"): (7_514.91, 0.0, 1.0),
+    ("1945-07-01", "62.25", "H", "0"): (7_410.98, 0.0, 1.0),
 }
 
 
@@ -214,25 +214,25 @@ def test_la_carcdsf_sert_ses_statuts_de_2007_des_le_11_octobre_2007():
 #: (naissance, âge au départ, sexe, enfants) : la pension de la CARCDSF par an
 #: et son coefficient. Dentiste au double du salaire moyen depuis ses 20 ans,
 #: euros de 2026. Les points ne dépendent pas du texte qui liquide : chaque
-#: montant est celui du taux plein (8 507,7438 €, 9 410,8999 €, 8 327,4606 €,
-#: 8 424,8476 €) multiplié à la main par le coefficient du texte en vigueur.
+#: montant est celui du taux plein (8 286,0125 €, 9 300,0343 €, 8 216,5950 €,
+#: 8 350,9372 €) multiplié à la main par le coefficient du texte en vigueur.
 CARCDSF_EN_2011 = {
     # Né le 1er septembre 1950, pension au 1er mars 2011, à 60 ans et 6 mois :
     # statuts de 2007, article 20, « 25 % pour un départ en retraite au cours
-    # de la 61e année ». 8 507,7438 × 0,75 = 6 380,81 €.
-    ("1950-09-01", "60.5", "H", "0"): (6_380.81, 0.75),
+    # de la 61e année ». 8 286,0125 × 0,75 = 6 214,51 €.
+    ("1950-09-01", "60.5", "H", "0"): (6_214.51, 0.75),
     # Né le 1er octobre 1950, pension au 1er janvier 2011, à 60 ans et 3 mois :
-    # de même, 8 327,4606 × 0,75 = 6 245,60 €.
-    ("1950-10-01", "60.25", "H", "0"): (6_245.60, 0.75),
+    # de même, 8 216,5950 × 0,75 = 6 162,45 €.
+    ("1950-10-01", "60.25", "H", "0"): (6_162.45, 0.75),
     # Né le 1er janvier 1944, pension au 1er avril 2011, à 67 ans et 3 mois :
     # les statuts de 2007 ne majorent pas la pension prise après 65 ans.
-    # 9 410,8999 × 1 = 9 410,90 €.
-    ("1944-01-01", "67.25", "H", "0"): (9_410.90, 1.0),
+    # 9 300,0343 × 1 = 9 300,03 €.
+    ("1944-01-01", "67.25", "H", "0"): (9_300.03, 1.0),
     # Né le 1er janvier 1951, pension au 1er juillet 2011, à 60 ans et 6 mois,
     # le jour où les statuts de 2011 entrent en vigueur : leur article 19, « 5 %
     # par année d'anticipation », que le modèle compte au trimestre, dix-huit à
-    # 1,25 %, ce que la fiche déclare ; inchangé. 8 424,8476 × 0,775 = 6 529,26 €.
-    ("1951-01-01", "60.5", "H", "0"): (6_529.26, 0.775),
+    # 1,25 %, ce que la fiche déclare ; inchangé. 8 350,9372 × 0,775 = 6 471,98 €.
+    ("1951-01-01", "60.5", "H", "0"): (6_471.98, 0.775),
 }
 
 
@@ -264,8 +264,8 @@ def test_la_carcdsf_sert_ses_statuts_de_2007_jusqu_au_30_juin_2011():
 #: (naissance, âge au départ, titre déclaré) : la pension de la CARCDSF par an
 #: et son coefficient. Dentiste au double du salaire moyen depuis ses 20 ans,
 #: euros de 2026. Le titre ne change pas les points : chaque montant est celui
-#: du taux plein (7 342,6791 €, 7 912,5616 €, 7 770,0910 €, 8 424,8476 €,
-#: 10 119,9273 €, 11 107,9034 €, 14 145,1440 €, 15 874,5524 €) multiplié à la
+#: du taux plein (7 342,6791 €, 7 912,5616 €, 7 770,0910 €, 8 350,9372 €,
+#: 10 119,9273 €, 11 107,9034 €, 14 052,6810 €, 15 825,9590 €) multiplié à la
 #: main par le coefficient du texte en vigueur.
 CARCDSF_SANS_MINORATION = {
     # Statuts de 2007, article 20, I, a : « A taux plein sans application de
@@ -296,8 +296,8 @@ CARCDSF_SANS_MINORATION = {
     # Statuts de 2011, article 19, I, a : sans minoration « à partir de l'âge
     # prévu à l'article L. 161-17-2 » pour l'inapte, le grand invalide de guerre
     # et l'ancien déporté ou interné. Né le 1er janvier 1951, inapte, pension au
-    # 1er juillet 2011, à 60 ans et 6 mois : 8 424,85 €.
-    ("1951-01-01", "60.5", "inaptitude"): (8_424.85, 1.0),
+    # 1er juillet 2011, à 60 ans et 6 mois : 8 350,94 €.
+    ("1951-01-01", "60.5", "inaptitude"): (8_350.94, 1.0),
     # Né le 1er janvier 1955, pension au 1er janvier 2017, à 62 ans, vingt
     # trimestres avant 67 ans, « 1,50 % par trimestre manquant » :
     # 10 119,9273 × 0,70 = 7 083,95 € au valide ; 10 119,93 € à l'inapte et au
@@ -316,20 +316,20 @@ CARCDSF_SANS_MINORATION = {
     # l'ancien déporté ou interné, les « personnes mentionnées au 5° de l'article
     # L. 351-8 ». Né le 1er janvier 1962, pension au 1er juillet 2024, à 62 ans
     # et 6 mois : « 1,25 % par trimestre manquant […] dans la limite de 15 % »
-    # au valide, 14 145,1440 × 0,85 = 12 023,37 € ; 14 145,14 € à l'inapte.
-    ("1962-01-01", "62.5", ""): (12_023.37, 0.85),
-    ("1962-01-01", "62.5", "inaptitude"): (14_145.14, 1.0),
+    # au valide, 14 052,6810 × 0,85 = 11 944,78 € ; 14 052,68 € à l'inapte.
+    ("1962-01-01", "62.5", ""): (11_944.78, 0.85),
+    ("1962-01-01", "62.5", "inaptitude"): (14_052.68, 1.0),
     # Règlement de 2026, article 3, II, mot pour mot. Né le 1er janvier 1965,
     # pension au 1er octobre 2027, à 62 ans et 9 mois, l'âge de L. 161-17-2 :
-    # 15 874,5524 × 0,85 = 13 493,37 € au valide ; 15 874,55 € à l'inapte, au
+    # 15 825,9590 × 0,85 = 13 452,07 € au valide ; 15 825,96 € à l'inapte, au
     # déporté, et à l'ancien combattant de soixante mois, que D. 351-2 sert dès
     # « l'âge prévu à l'article L. 161-17-2 » ; celui de douze mois attend
     # « l'âge prévu au 1° de l'article L. 351-8 minoré d'un an », 66 ans.
-    ("1965-01-01", "62.75", ""): (13_493.37, 0.85),
-    ("1965-01-01", "62.75", "inaptitude"): (15_874.55, 1.0),
-    ("1965-01-01", "62.75", "deporte"): (15_874.55, 1.0),
-    ("1965-01-01", "62.75", "guerre=60"): (15_874.55, 1.0),
-    ("1965-01-01", "62.75", "guerre=12"): (13_493.37, 0.85),
+    ("1965-01-01", "62.75", ""): (13_452.07, 0.85),
+    ("1965-01-01", "62.75", "inaptitude"): (15_825.96, 1.0),
+    ("1965-01-01", "62.75", "deporte"): (15_825.96, 1.0),
+    ("1965-01-01", "62.75", "guerre=60"): (15_825.96, 1.0),
+    ("1965-01-01", "62.75", "guerre=12"): (13_452.07, 0.85),
 }
 
 
@@ -374,7 +374,7 @@ def test_la_carcdsf_sert_sans_minoration_l_inapte_et_les_categories_de_ses_statu
 #: par an et son coefficient. Dentiste au double du salaire moyen depuis ses
 #: 20 ans, euros de 2026. Le décompte ne change pas les points : chaque montant
 #: est celui du taux plein (10 339,4117 €, 8 562,8780 €, 9 981,0188 €,
-#: 13 865,6396 €, 13 656,6975 €, 17 610,7061 €) multiplié à la main par la
+#: 13 727,8818 €, 13 656,6975 €, 17 610,7061 €) multiplié à la main par la
 #: majoration du texte.
 CARCDSF_MAJOREE = {
     # Né le 1er janvier 1948, 65 ans le 1er janvier 2013, pension au 1er janvier
@@ -394,9 +394,9 @@ CARCDSF_MAJOREE = {
     # Né le 1er janvier 1953, taux plein à 66 ans et 2 mois, le 1er mars 2019,
     # en cours de trimestre ; pension au 1er mars 2022 : onze trimestres civils
     # entiers, d'avril 2019 à décembre 2021, les mois de janvier et de février
-    # 2022 ne faisant pas un trimestre civil. 13 865,6396 × 1,11 = 15 390,86 € ;
+    # 2022 ne faisant pas un trimestre civil. 13 727,8818 × 1,11 = 15 237,95 € ;
     # le modèle comptait douze fois trois mois depuis l'âge, 1,12.
-    ("1953-01-01", "69.1667", ""): (15_390.86, 1.11),
+    ("1953-01-01", "69.1667", ""): (15_237.95, 1.11),
     # Le même au 1er janvier 2022 : les mêmes onze trimestres, que le temps
     # écoulé donnait déjà. 13 656,6975 × 1,11 = 15 158,93 €, inchangé.
     ("1953-01-01", "69", ""): (15_158.93, 1.11),
@@ -441,7 +441,7 @@ def test_la_carcdsf_majore_par_trimestre_civil_entier_d_exercice_liberal():
 #: (naissance, âge au départ) : la pension de la CARCDSF par an et son
 #: coefficient, aux statuts de 2024. Dentiste au double du salaire moyen depuis
 #: ses 20 ans, euros de 2026. Chaque montant est celui du taux plein
-#: (15 710,0892 €, 15 725,3600 €, 15 542,2154 €, 16 342,8792 €) multiplié à la
+#: (15 710,0892 €, 15 586,6655 €, 15 403,5209 €, 16 250,4162 €) multiplié à la
 #: main par la majoration du texte.
 CARCDSF_MAJOREE_DEPUIS_2024 = {
     # Né le 1er janvier 1955, 67 ans le 1er janvier 2022, pension au 1er janvier
@@ -453,18 +453,18 @@ CARCDSF_MAJOREE_DEPUIS_2024 = {
     # l'article L. 351-8 », 67 ans pour toutes les générations, le 1er janvier
     # 2020, et non les 66 ans et 2 mois des statuts de 2017 ; quinze trimestres
     # d'avril 2020 à décembre 2023 à 1 %, un à 1,25 %.
-    # 15 725,3600 × 1,1625 = 18 280,73 € ; le modèle, 1,25, 19 656,70 €.
-    ("1953-01-01", "71.25"): (18_280.73, 1.1625),
+    # 15 586,6655 × 1,1625 = 18 119,50 € ; le modèle, 1,25, 19 656,70 €.
+    ("1953-01-01", "71.25"): (18_119.50, 1.1625),
     # Né le 1er janvier 1954, pension au 1er avril 2024 : 67 ans le 1er janvier
     # 2021, et non 66 ans et 7 mois ; onze trimestres d'avril 2021 à décembre
-    # 2023 à 1 %, un à 1,25 %. 15 542,2154 × 1,1225 = 17 446,14 € ; le modèle,
+    # 2023 à 1 %, un à 1,25 %. 15 403,5209 × 1,1225 = 17 290,45 € ; le modèle,
     # 1,175.
-    ("1954-01-01", "70.25"): (17_446.14, 1.1225),
+    ("1954-01-01", "70.25"): (17_290.45, 1.1225),
     # Né le 1er janvier 1950, pension au 1er juillet 2024 : 67 ans le 1er
     # janvier 2017, vingt-sept trimestres d'avril 2017 à décembre 2023, « dans
-    # la limite de 20 % », et deux à 1,25 %. 16 342,8792 × 1,225 = 20 020,03 € ;
+    # la limite de 20 % », et deux à 1,25 %. 16 250,4162 × 1,225 = 19 906,76 € ;
     # le modèle, 1,25.
-    ("1950-01-01", "74.5"): (20_020.03, 1.225),
+    ("1950-01-01", "74.5"): (19_906.76, 1.225),
 }
 
 
@@ -501,20 +501,20 @@ def test_la_carcdsf_majore_de_1_pour_cent_les_trimestres_d_avant_2024_depuis_67_
 #: (naissance, âge au départ, titre déclaré) : la pension de la CARCDSF par an
 #: et son coefficient, autour du 10 janvier 2024. Dentiste au double du salaire
 #: moyen depuis ses 20 ans, euros de 2026. Le texte qui liquide ne change pas
-#: les points : chaque montant est celui du taux plein (14 007,1918 €,
-#: 14 556,6256 €, 15 472,3486 €, 14 214,8130 €) multiplié à la main par le
+#: les points : chaque montant est celui du taux plein (13 869,8334 €,
+#: 14 556,6256 €, 15 472,3486 €, 13 892,6770 €) multiplié à la main par le
 #: coefficient des statuts en vigueur à la date d'effet.
 CARCDSF_AU_1ER_JANVIER_2024 = {
     # Né le 1er octobre 1961, pension au 1er janvier 2024, à 62 ans et 3 mois,
     # l'âge de L. 161-17-2 : cinquante-sept mois avant 67 ans, dix-neuf
     # trimestres entiers, « 1,50 % par trimestre manquant », sans limite :
-    # 28,5 %. 14 007,1918 × 0,715 = 10 015,14 €.
-    ("1961-10-01", "62.25", ""): (10_015.14, 0.715),
+    # 28,5 %. 13 869,8334 × 0,715 = 9 916,93 €.
+    ("1961-10-01", "62.25", ""): (9_916.93, 0.715),
     # Le même, inapte : sans minoration « à partir de l'âge prévu à l'article
     # L. 161-17-2 » ; ancien combattant, que les statuts de 2017 ne nomment
     # pas : la minoration du valide.
-    ("1961-10-01", "62.25", "inaptitude"): (14_007.19, 1.0),
-    ("1961-10-01", "62.25", "guerre=60"): (10_015.14, 0.715),
+    ("1961-10-01", "62.25", "inaptitude"): (13_869.83, 1.0),
+    ("1961-10-01", "62.25", "guerre=60"): (9_916.93, 0.715),
     # Né le 1er janvier 1958, pension au 1er janvier 2024, à 66 ans : quatre
     # trimestres, 6 %. 14 556,6256 × 0,94 = 13 683,23 €.
     ("1958-01-01", "66", ""): (13_683.23, 0.94),
@@ -526,8 +526,8 @@ CARCDSF_AU_1ER_JANVIER_2024 = {
     ("1953-01-01", "71", ""): (18_412.09, 1.19),
     # Né le 1er novembre 1961, pension au 1er février 2024, à 62 ans et 3 mois :
     # les statuts de 2024, « 1,25 % par trimestre manquant […] dans la limite
-    # de 15 % ». 14 214,8130 × 0,85 = 12 082,59 €.
-    ("1961-11-01", "62.25", ""): (12_082.59, 0.85),
+    # de 15 % ». 13 892,6770 × 0,85 = 11 808,78 €.
+    ("1961-11-01", "62.25", ""): (11_808.78, 0.85),
 }
 
 
@@ -1397,7 +1397,11 @@ DEPARTS_PASSE_75_ANS = {
     # Née le 1er juillet 1951, partie à 76 ans, le 1er juillet 2027 : 75 ans le
     # 1er juillet 2026, exemptée du 1er janvier 2027, le semestre civil qui
     # suit. Les mêmes cotisations, le même semestre de 2027 : 18 595,38 €.
-    ("1951-07-01", "76"): 24_554.97,
+    # Installée le 1er juillet 1981, elle ne cotise que la moitié du forfait de
+    # 1981 (guide du cotisant, « réduit au prorata de la durée
+    # d'affiliation » ; depuis le 4 décembre 2026) : 237,9879 points,
+    # 24 283,55 €.
+    ("1951-07-01", "76"): 24_283.55,
     # Née le 1er janvier 1952, partie à 75 ans et 6 mois, le 1er juillet 2027 :
     # 75 ans le 1er janvier 2027, exemptée du 1er juillet 2027, le jour de son
     # départ. Rien n'est exempté, et la pension reste celle d'avant la

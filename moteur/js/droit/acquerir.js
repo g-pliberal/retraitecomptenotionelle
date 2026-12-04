@@ -1152,13 +1152,22 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
           assiette = 0.0;
         }
         // La cotisation forfaitaire s'ajoute à la proportionnelle, et elle est
-        // due quel que soit le revenu — même convention que dans compte.js.
+        // due quel que soit le revenu — même convention que dans compte.js :
+        // au prorata de l'année incomplète (CARCDSF, statuts, article 10 : « la
+        // cotisation forfaitaire et la cotisation proportionnelle sont
+        // calculées au prorata du nombre réel de trimestres d'affiliation »),
+        // sauf là où le régime la veut entière.
+        // `forfaitAnnuel`, celui de l'année pleine, reste le dénominateur des
+        // points d'ajustement de l'ASV, plus bas, comme avant.
         let forfait = 0.0;
+        let forfaitAnnuel = 0.0;
         if (periode.cotisation_forfaitaire_euros !== null
             && periode.cotisation_forfaitaire_euros !== undefined) {
           const reference = periode.cotisation_forfaitaire_annee || ligne.annee;
-          forfait = periode.cotisation_forfaitaire_euros
+          forfaitAnnuel = periode.cotisation_forfaitaire_euros
             * moteur.macro.coefficientPrix(reference, ligne.annee);
+          forfait = forfaitAnnuel
+            * (periode.forfait_entier_l_annee_partielle ? 1.0 : part);
         }
         let cotisation = assiette * periode.taux_cotisation_retraite + forfait;
         // COTISATION PAR CLASSES : la Cipav, avant 2023, appelait le montant
@@ -1276,7 +1285,7 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
           let ajustement = null;
           if (periode.points_ajustement_par_forfait !== null
               && periode.points_ajustement_par_forfait !== undefined
-              && forfait > 0) {
+              && forfaitAnnuel > 0) {
             // Les points d'AJUSTEMENT de l'ASV des médecins : 18 fois la
             // cotisation proportionnelle sur le forfait, neuf au plus
             // (décret n° 2011-1644, art. 3). Ils suivent le revenu, là où
@@ -1285,7 +1294,7 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
             // comprise (décret n° 2008-1044, art. 4).
             ajustement = periode.points_ajustement_par_forfait
               * periode.ajustementTotal(
-                forfait, assiette * periode.taux_cotisation_retraite);
+                forfaitAnnuel, assiette * periode.taux_cotisation_retraite);
           } else if (periode.points_ajustement_au_plafond !== null
               && periode.points_ajustement_au_plafond !== undefined
               && borneHaute) {

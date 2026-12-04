@@ -994,7 +994,8 @@ def test_la_carpimko_majore_le_report_des_le_3_octobre_2015_dans_les_deux_moteur
     # 1er novembre comme du 1er décembre 2015 ; 1 + 6 × 0,0125 = 1,075.
     # Au 1er novembre 2015, 5 298,1861 € sans majoration (note
     # `130/2026-11-06-e13-surcote-par-age-seul.md`) : × 1,075 = 5 695,55 €,
-    # 397,36 € de plus. Au 1er octobre 2015, l'arrêté n'est pas en vigueur.
+    # 397,36 € de plus. Depuis le 4 décembre 2026, le forfait de l'année
+    # incomplète au prorata : 5 272,4261 €, × 1,075 = 5 667,86 €. Au 1er octobre 2015, l'arrêté n'est pas en vigueur.
     requete = {**REQUETE, "statut": "auxiliaire_medical", "naissance": "1949-03-10"}
     cas = [{"cle": mois, "requete": {**requete, "liquidation": age}}
            for mois, age in (("octobre", "66.5"), ("novembre", "66.5833"),
@@ -1009,7 +1010,7 @@ def test_la_carpimko_majore_le_report_des_le_3_octobre_2015_dans_les_deux_moteur
     assert "majoration" not in pension("octobre")["detail"]
     de_novembre = pension("novembre")
     assert de_novembre["detail"].endswith("coefficient de majoration 1.0750")
-    assert de_novembre["montant"] == pytest.approx(5695.55, abs=0.01)
+    assert de_novembre["montant"] == pytest.approx(5667.86, abs=0.01)
     assert pension("decembre")["detail"].endswith("coefficient de majoration 1.0750")
 
 
@@ -1069,33 +1070,33 @@ def test_la_carpimko_ne_majore_pas_avant_l_age_legal_de_la_base_les_nes_avant_19
 #: bougent pas ; les coefficients, ceux de l'article 12, posés à la main.
 CARPIMKO_STATUTS_DE_1984 = {
     # Né le 10 mars 1925, 60 ans le 10 mars 1985, pension au 1er avril 1985 :
-    # « 0,75 si la liquidation intervient à soixante ans », 114,2748 × 0,75 =
-    # 85,71 €, au lieu de 114,27 € : 28,57 € de moins.
-    ("1925-03-10", "60", ""): (85.71, 0.75),
-    # Le même à 61 ans, le 1er avril 1986 : « 0,80 », 175,9683 × 0,80 = 140,77 €.
-    ("1925-03-10", "61", ""): (140.77, 0.80),
-    # Né le 10 mars 1922, à 64 ans, le 1er avril 1986 : « 0,95 », 175,9683 ×
-    # 0,95 = 167,17 € ; à 65 ans, le 1er avril 1987, sans coefficient, 242,00 €.
-    ("1922-03-10", "64", ""): (167.17, 0.95),
-    ("1922-03-10", "65", ""): (242.00, 1.0),
+    # « 0,75 si la liquidation intervient à soixante ans », 71,4217 × 0,75 =
+    # 53,57 €, au lieu de 71,42 € : 17,85 € de moins.
+    ("1925-03-10", "60", ""): (53.57, 0.75),
+    # Le même à 61 ans, le 1er avril 1986 : « 0,80 », 131,9762 × 0,80 = 105,58 €.
+    ("1925-03-10", "61", ""): (105.58, 0.80),
+    # Né le 10 mars 1922, à 64 ans, le 1er avril 1986 : « 0,95 », 131,9762 ×
+    # 0,95 = 125,38 € ; à 65 ans, le 1er avril 1987, sans coefficient, 196,63 €.
+    ("1922-03-10", "64", ""): (125.38, 0.95),
+    ("1922-03-10", "65", ""): (196.63, 1.0),
     # Article 10, 1° : « soixante ans en cas d'inaptitude au travail, ou s'ils
     # ont la qualité d'ancien déporté ou interné ». Sans coefficient à 60 ans.
-    ("1925-03-10", "60", "inaptitude"): (114.27, 1.0),
-    ("1925-03-10", "60", "deporte"): (114.27, 1.0),
+    ("1925-03-10", "60", "inaptitude"): (71.42, 1.0),
+    ("1925-03-10", "60", "deporte"): (71.42, 1.0),
     # Article 11 : « Les dispositions de la loi du 21 novembre 1973 concernant
     # les anciens prisonniers de guerre et les anciens combattants […] sont
     # applicables au présent régime complémentaire » — 60 ans pour cinquante-
     # quatre mois de captivité ou de services, 64 ans pour six à dix-sept mois
     # (décret n° 74-54, article 1er).
-    ("1925-03-10", "60", "guerre=54"): (114.27, 1.0),
-    ("1925-03-10", "60", "guerre=6"): (85.71, 0.75),
+    ("1925-03-10", "60", "guerre=54"): (71.42, 1.0),
+    ("1925-03-10", "60", "guerre=6"): (53.57, 0.75),
     # Né le 10 mars 1927, pension au 1er avril 1987, la dernière date d'effet
     # que les statuts de 1984 liquident (un trimestre civil, article 11) :
-    # 242,0010 × 0,75 = 181,50 €.
-    ("1927-03-10", "60", ""): (181.50, 0.75),
+    # 196,6258 × 0,75 = 147,47 €.
+    ("1927-03-10", "60", ""): (147.47, 0.75),
     # Né le 10 mars 1930, pension au 1er avril 1990 : après l'arrêté du 20 mai
-    # 1987, dont le texte n'est pas lu, le modèle garde sa lecture, 465,78 €.
-    ("1930-03-10", "60", ""): (465.78, 1.0),
+    # 1987, dont le texte n'est pas lu, le modèle garde sa lecture, 415,87 €.
+    ("1930-03-10", "60", ""): (415.87, 1.0),
 }
 
 
@@ -1829,6 +1830,10 @@ def test_la_date_d_effet_au_trimestre_civil_se_pose_a_la_main(effets_des_liberau
     16 226,46 € au lieu de 14 193,04 €. Les années 1986 à 1995 se comptent à
     leur tour en points, le forfait à quatre points et la proportionnelle au
     même prix : 17 604,69 €, et 17 564,28 / 1,05 × 1,0625 = 17 773,38 €.
+    Depuis le 4 décembre 2026, le forfait de l'année incomplète, celle de
+    l'installation comme celle du départ, ne compte qu'au prorata de ses mois :
+    17 458,54 €, et 17 491,20 / 1,05 × 1,0625 = 17 699,43 € ; l'auxiliaire
+    médical, 5 662,51 / 1,025 × 1,0375 = 5 731,57 €.
     Depuis le 2 décembre 2026, le pharmacien compte ses 183 trimestres à la
     valeur du trimestre, 328,80 / 4 € en 2026 ramenés aux prix de 2027
     (83,6385 €) : 15 305,85 € au lieu de 14 548,91 €."""
@@ -1841,13 +1846,13 @@ def test_la_date_d_effet_au_trimestre_civil_se_pose_a_la_main(effets_des_liberau
     assert montant("pharmacien|1960-05-10|21|67",
                    "cavp_complementaire") == pytest.approx(183 * 83.6385, abs=0.01)
     assert montant("medecin_liberal|1964-05-10|22|63",
-                   "carmf_complementaire") == pytest.approx(17_604.69, abs=0.01)
+                   "carmf_complementaire") == pytest.approx(17_458.54, abs=0.01)
     assert montant("medecin_liberal|1964-03-10|22|63.0833",
                    "carmf_complementaire") == pytest.approx(
-                       17_564.28 / 1.05 * 1.0625, abs=0.01)
+                       17_491.20 / 1.05 * 1.0625, abs=0.01)
     assert montant("auxiliaire_medical|1959-11-10|26|67",
                    "carpimko_complementaire") == pytest.approx(
-                       5_706.01 / 1.025 * 1.0375, abs=0.01)
+                       5_662.51 / 1.025 * 1.0375, abs=0.01)
 
 
 def test_la_page_dit_la_complementaire_servie_au_trimestre_civil():
