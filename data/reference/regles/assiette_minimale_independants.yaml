@@ -160,6 +160,15 @@ textes_sans_effet:
     (LEGIARTI000038680034)
 approximations:
 - ecart: >-
+    le libéral et l'indépendant de Mayotte qui déclarent un revenu nul ne cotisent sur
+    rien : D. 642-4 et l'article 4-2 du décret n° 2011-2085 n'ont pas été relus sur
+    l'année au revenu nul, où le modèle fait cotiser l'artisan et le commerçant au
+    minimum (D. 633-2, D. 635-2 ; la colonne `revenu_nul`), que D. 642-4 dit dans les
+    mêmes termes
+  effet: >-
+    non mesuré ; le libéral qui déclare 0 € une année : le minimum de l'année et ses
+    trimestres, s'il était dû
+- ecart: >-
     Les dispenses (`legislation/dispenses_assiette_minimale.yaml`) se déclarent ligne
     par ligne sur le relevé (`dispense_assiette_minimale`), et, sur le site, par
     années entières (champ « Dispenses de l'assiette minimale », `dispenses`) : toutes
@@ -187,7 +196,11 @@ approximations:
 code:
   moteur: >-
     `_ligne_annuelle` relève, pour l'artisan, le commerçant ou le libéral qui cotise sur
-    un revenu positif, hors du micro-entrepreneur, l'assiette de l'année au minimum que
+    un revenu positif — ou nul, pour l'artisan et le commerçant, que D. 633-2 n'en
+    excepte pas (la colonne `revenu_nul` ; la ligne est alors cotisée, et reçoit au RCO
+    le forfait de début ou l'assiette de l'avant-dernière année ; sauf sur le relevé qui
+    ne lui porte aucun trimestre) —, hors du
+    micro-entrepreneur, l'assiette de l'année au minimum que
     `assiette_minimale` lit pour son statut et l'année dans
     `legislation/assiette_minimale_independants.csv` : 200 SMIC horaires de 1973 à 2011
     — pour le libéral, depuis 2004 et proratisés —, puis 5,25 %, 7,70 % et 11,5 % du
@@ -218,7 +231,7 @@ code:
     ConstructeurCompte._cotisationLigne
   parametres: >-
     legislation/assiette_minimale_independants.csv : statuts, regimes, debut, fin,
-    heures_smic, part_pass, euros, proratise, jours_minimum ;
+    heures_smic, part_pass, euros, proratise, jours_minimum, revenu_nul ;
     legislation/dispenses_assiette_minimale.yaml : familles, dispenses ;
     regimes/carpimko_complementaire.yaml, regimes/cavom_complementaire.yaml :
     assiette_minimale_pass

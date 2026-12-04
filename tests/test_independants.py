@@ -942,6 +942,33 @@ def test_l_assiette_minimale_de_2022_est_celle_du_decret_n_2022_1438(deux_moteur
         assert [metier[a].trimestres_valides for a in (2021, 2022, 2023)] == [3, 3, 3]
 
 
+
+def test_le_minimum_s_oppose_a_l_annee_cotisee_au_revenu_nul(simulateur):
+    """Ni le décret n° 73-76 (article 2), ni D. 633-2, ni, pour la
+    complémentaire, le décret n° 78-351 (article 3, I), D. 635-4 et D. 635-2
+    n'exceptent l'année où le revenu déclaré est nul : « le montant de la
+    cotisation annuelle ne peut être inférieur à » celle de 200 heures du Smic
+    (D. 633-2, LEGIARTI000006737879), puis « ne peut être calculée sur une
+    assiette inférieure à 11,5 % » du plafond (LEGIARTI000041966730). L'artisan
+    et le commerçant qui déclarent 0 € en 2010 cotisent sur 200 × 8,86 € =
+    1 772 €, un trimestre ; en 2020, sur 11,5 % de 41 136 € = 4 730,64 €, trois
+    trimestres à 1 522,50 € : autant qu'à 1 €."""
+    for metier in ("artisan", "commercant"):
+        _, nul = _dispense(simulateur, metier, "", range(2008, 2023), revenu=0.0)
+        _, un = _dispense(simulateur, metier, "", range(2008, 2023), revenu=1.0)
+        assert nul[2010].assiette_minimale_base == pytest.approx(1772.0)
+        assert nul[2020].assiette_minimale_base == pytest.approx(4730.64)
+        assert [nul[a].trimestres_valides for a in (2010, 2020)] == [1, 3]
+        for annee in range(2008, 2023):
+            assert nul[annee].assiette_minimale_base == un[annee].assiette_minimale_base
+            assert nul[annee].trimestres_valides == un[annee].trimestres_valides
+    # Le relevé qui ne porte aucun trimestre à l'année au revenu nul dit qu'elle
+    # n'a rien cotisé : la caisse fait foi, et la complémentaire n'en reçoit rien.
+    carriere = simulateur.carriere_releve(
+        1962, "F", [LigneRelevee(2015, "artisan", 0.0, trimestres=0)], 64.0)
+    (ligne,) = [l for l in carriere.lignes if l.annee == 2015]
+    assert (ligne.assiette_minimale_base, ligne.trimestres_valides) == (0.0, 0)
+
 # --- Le revenu cotisé -----------------------------------------------------------
 
 

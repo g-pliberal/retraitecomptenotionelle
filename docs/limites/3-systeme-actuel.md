@@ -312,8 +312,7 @@ l'Institut des politiques publiques (PENSIPP). Écarts connus :
   ni l'acompte sur le revenu estimé, ni l'assiette inférieure accordée sur
   demande motivée. Il n'exonère pas de la complémentaire l'artisan ou le
   commerçant titulaire d'une pension d'invalidité, comme D. 635-2 le fait
-  depuis 2013, et n'oppose pas le minimum à l'année cotisée au revenu nul, que
-  le texte n'en excepte pas. Il tient pour un début
+  depuis 2013. Il tient pour un début
   d'exercice la reprise après une année sans activité, ce que le texte ne dit
   pas et que R. 242-16 dit des cotisations d'allocations familiales et de base
   de début d'activité, et prend le

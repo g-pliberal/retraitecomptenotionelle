@@ -1551,7 +1551,8 @@ def _assiette_minimale_independants() -> list:
 
     return [
         [sorted(r.statuts), sorted(r.regimes), r.debut, r.fin,
-         r.heures_smic, r.part_pass, r.proratise, r.jours_minimum, r.euros]
+         r.heures_smic, r.part_pass, r.proratise, r.jours_minimum, r.euros,
+         r.revenu_nul]
         for r in charger_assiettes_minimales(DONNEES)
     ]
 

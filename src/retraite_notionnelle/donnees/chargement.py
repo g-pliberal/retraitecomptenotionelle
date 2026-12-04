@@ -629,6 +629,9 @@ class AssietteMinimale:
     #: heures du Smic ni en part du plafond : 4 758 € en 2022 (décret
     #: n° 2022-1438, article 1er).
     euros: float | None = None
+    #: Le minimum s'oppose-t-il à l'année cotisée au revenu nul ? Oui pour
+    #: l'artisan et le commerçant (D. 633-2, D. 635-2) : colonne ``revenu_nul``.
+    revenu_nul: bool = False
 
     def montant(self, pass_annuel: float, smic_horaire: float,
                 part: float) -> float:
@@ -680,6 +683,7 @@ def charger_assiettes_minimales(racine: Path) -> tuple[AssietteMinimale, ...]:
                 proratise=ligne["proratise"].strip().lower() == "oui",
                 jours_minimum=int(ligne["jours_minimum"] or 0),
                 euros=float(ligne["euros"]) if ligne["euros"].strip() else None,
+                revenu_nul=(ligne.get("revenu_nul") or "").strip().lower() == "oui",
             )
             for ligne in csv.DictReader(lignes)
         )
@@ -720,9 +724,9 @@ class ExonerationOutreMer:
     regimes_abattus: frozenset[str] = frozenset()
 
     def exonere(self, revenu: float) -> bool:
-        """Ce revenu est-il exonéré ? Positif, et « égal ou inférieur » au
-        montant du décret ; tout revenu positif sans montant."""
-        return 0 < revenu and (self.euros is None or revenu <= self.euros)
+        """Ce revenu est-il exonéré ? Nul ou positif, et « égal ou inférieur »
+        au montant du décret ; tout revenu sans montant."""
+        return 0 <= revenu and (self.euros is None or revenu <= self.euros)
 
 
 _EXONERATIONS_OUTRE_MER: dict[tuple[str, int, int], tuple[ExonerationOutreMer, ...]] = {}

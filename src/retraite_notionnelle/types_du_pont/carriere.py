@@ -316,7 +316,8 @@ class AnneeCarriere:
 
     @property
     def cotise(self) -> bool:
-        return self.cotisations_versees and self.revenu > 0
+        return self.cotisations_versees and (
+            self.revenu > 0 or self.assiette_minimale_base > 0)
 
     @property
     def revenu_annualise(self) -> float:

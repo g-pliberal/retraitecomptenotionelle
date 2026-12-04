@@ -235,13 +235,13 @@ code:
   moteur: >-
     `ligneAnnuelle` exonère l'année de l'artisan, du commerçant ou du gérant d'un
     débit de tabac qui cotise, hors du micro-entrepreneur, quand elle porte un
-    département d'outre-mer (`outre_mer`) et que son revenu, positif, ne dépasse pas
+    département d'outre-mer (`outre_mer`) et que son revenu, nul ou positif, ne dépasse pas
     le montant que `exonereOutreMer` lit pour son statut et l'année dans
     `legislation/exoneration_independants_outre_mer.csv` (`ExonerationOutreMer.exonere`
     en Python) : l'assiette minimale tombe, l'année ne valide aucun trimestre et ne
     verse pas de cotisation (`cotisations_versees`), si bien que rien n'en va au
     salaire annuel moyen, aux points ni au compte notionnel. De 1973 à 1975, la ligne
-    de la table n'a pas de montant : tout revenu positif est exonéré. De 1976 à 1981,
+    de la table n'a pas de montant : tout revenu est exonéré. De 1976 à 1981,
     `abattementOutreMer` donne la part dont l'année qui n'est pas exonérée est
     abattue : `ligneAnnuelle` valide ses trimestres sur le revenu abattu, et
     `assietteDeReference` le porte au salaire annuel moyen des régimes de la colonne

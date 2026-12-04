@@ -266,7 +266,7 @@ def test_de_1973_a_1975_l_independant_d_outre_mer_n_a_aucun_droit(simulateur, st
                                 naissance=1940).cotise
     regle = exoneration_outre_mer(charger_exonerations_outre_mer(RACINE_DONNEES), statut, 1974)
     assert (regle.debut, regle.fin, regle.euros) == (1973, 1975, None)
-    assert regle.exonere(_euros(40_000.0)) and not regle.exonere(0.0)
+    assert regle.exonere(_euros(40_000.0)) and regle.exonere(0.0)
 
 
 def test_la_pension_ne_doit_rien_aux_annees_1973_a_1975(simulateur):
@@ -289,7 +289,8 @@ def test_l_annee_exoneree_n_ouvre_aucun_droit(simulateur):
     """Une artisane de La Réunion, à 15 000 € par an de 1985 à 2014, puis à 300 €
     en 2015 : sa pension est celle de la même carrière dont l'année 2015 n'a aucun
     revenu ; en métropole, les 300 € lui valent l'assiette minimale, 7,70 % du
-    plafond, et deux trimestres de plus."""
+    plafond, et deux trimestres de plus, que l'année au revenu nul lui vaut
+    aussi (D. 633-2 n'en excepte pas cette année)."""
     actuel = simulateur.scenario_actuel
 
     def pension(departement: str, revenu_2015: float) -> float:
@@ -300,7 +301,8 @@ def test_l_annee_exoneree_n_ouvre_aucun_droit(simulateur):
         return actuel.calculer(carriere).pension_annuelle
 
     assert pension("reunion", 300.0) == pytest.approx(pension("reunion", 0.0))
-    assert pension("", 300.0) > pension("", 0.0)
+    assert pension("", 300.0) == pytest.approx(pension("", 0.0))
+    assert pension("", 0.0) > pension("reunion", 0.0)
 
 
 def test_l_abattement_de_moitie_ouvre_des_droits_sur_le_revenu_entier(simulateur):

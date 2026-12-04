@@ -979,20 +979,6 @@ approximations:
     2013 : le modèle lui donne les points du RCI de son revenu, et le minimum jusqu'en
     2015, que sa cotisation exonérée ne lui achète pas
 - version: [avant_derniere_annee_1979, cotisation_additionnelle_1985, quatre_plafonds_1997,
-    avant_derniere_annee_des_deux_regimes_2004, regularisation_2009, sans_forfait_2012,
-    rci_2013, rci_2015]
-  ecart: >-
-    le modèle n'oppose pas le minimum de la cotisation à l'année cotisée au revenu nul :
-    celui de la base, que celui de la complémentaire suit, tombe quand le revenu déclaré
-    est nul (`carriere.py`, `cotise and revenu > 0 and not micro` ; `carriere.js`, de
-    même) ; ni le décret n° 78-351 (article 3, I), ni D. 635-4, ni D. 635-2 n'en
-    exceptent cette année. Relevé par la relecture R-D2, déclaré, non corrigé
-    (candidat)
-  effet: >-
-    non mesuré ; l'artisan ou le commerçant cotisant qui déclare un revenu nul, de 1979
-    à 2015 : les points du minimum lui manquent, 200 heures du Smic jusqu'en 2011, 5,25 %
-    du plafond de 2012 à 2015
-- version: [avant_derniere_annee_1979, cotisation_additionnelle_1985, quatre_plafonds_1997,
     avant_derniere_annee_des_deux_regimes_2004, regularisation_2009]
   ecart: >-
     le modèle prend pour début d'exercice toute année qu'aucune année d'activité de la
@@ -1403,3 +1389,10 @@ historique:
   la relecture des retouches de R-D2 : le seuil de qui a commencé en 2003, 27 × 347,68 € /
   12 = 782,28 € sous 1 438 €, soit 1,84 mois, dit à l'effet de l'approximation du minimum
   et du forfait de début (`177/2026-11-05-retouches-de-la-relecture-r-d3.md`, ajout daté).
+- >-
+  2026-12-04 — le minimum opposé à l'année cotisée au revenu nul (action 177) : ni le
+  décret n° 78-351, ni D. 635-4, ni D. 635-2, ni pour la base D. 633-2 n'en exceptent
+  cette année ; l'artisane née en 1955 qui déclare 0 € en 2015 cotise sur 7,70 % du
+  plafond à la base, deux trimestres, et 5,25 % au RCI : 7 376,87 € de pension par an
+  devenus 7 472,83 €, dont 88,49 € à la base et 7,47 € au RCI
+  (`177/2026-12-04-minimum-au-revenu-nul.md`).

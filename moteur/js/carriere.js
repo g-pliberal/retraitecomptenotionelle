@@ -273,8 +273,10 @@ export class AnneeCarriere {
     });
   }
 
+  // L'année de l'artisan ou du commerçant au revenu nul cotise sur
+  // l'assiette minimale (D. 633-2) : elle est cotisée.
   get cotise() {
-    return this.cotisations_versees && this.revenu > 0;
+    return this.cotisations_versees && (this.revenu > 0 || this.assiette_minimale_base > 0);
   }
 
   /**
@@ -497,17 +499,17 @@ export function assietteMinimale(paquet, statut, annee, codes = null) {
 
 /**
  * L'indépendant d'outre-mer est-il exonéré de toute cotisation cette année-là ?
- * Oui quand son revenu, positif, ne dépasse pas le montant que
+ * Oui quand son revenu, nul ou positif, ne dépasse pas le montant que
  * `legislation/exoneration_independants_outre_mer.csv` fixe pour son statut
  * (L. 756-3, L. 756-5, D. 756-7) ; de 1973 à 1975, sans montant, tout revenu
- * positif : le versement des cotisations n'y est que facultatif (décret
+ * nul ou positif : le versement des cotisations n'y est que facultatif (décret
  * n° 75-1098, article 11), et le modèle ne le compte pas. Portage de
  * `exoneration_outre_mer` et de `ExonerationOutreMer.exonere`.
  */
 export function exonereOutreMer(paquet, statut, annee, revenu) {
   for (const [statuts, debut, fin, euros] of paquet.exoneration_independants_outre_mer ?? []) {
     if (statuts.includes(statut) && debut <= annee && (fin === null || annee <= fin)) {
-      return revenu > 0 && (euros === null || revenu <= euros);
+      return revenu >= 0 && (euros === null || revenu <= euros);
     }
   }
   return false;
@@ -847,10 +849,15 @@ function ligneAnnuelle({
   // cotise en 2026 sur 450 SMIC horaires et valide trois trimestres au lieu
   // d'un. Le revenu de la ligne reste celui qu'il a déclaré. À Mayotte, le
   // Smic de Mayotte (décret n° 2011-2085, article 4-2).
+  // L'année cotisée au revenu nul la subit aussi, là où le texte ne l'en
+  // excepte pas : l'artisan qui déclare 0 € en 2010 cotise sur 200 heures du
+  // Smic, 1 772 € (D. 633-2 ; colonne `revenu_nul`) ; sauf sur le relevé qui
+  // ne lui porte aucun trimestre : la caisse dit qu'elle n'a rien cotisé.
   let minimale = 0.0;
-  if (cotise && revenu > 0 && !micro) {
+  if (cotise && !micro) {
     const regleMinimale = assietteMinimale(macro.paquet, affiliation, annee);
-    if (regleMinimale !== null) {
+    if (regleMinimale !== null && (revenu > 0
+        || (regleMinimale[9] === true && trimestresDeclares !== 0))) {
       minimale = montantAssietteMinimale(regleMinimale,
         macro.plafond_securite_sociale.valeur(annee),
         macro.smicHoraireDe(annee, macro.statutsDeMayotte.has(affiliation)), part);
