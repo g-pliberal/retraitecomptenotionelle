@@ -3490,6 +3490,31 @@
   "script": "comparer-liquidation.mjs",
   "sortie": "af06d09b63e7b15e"
  },
+ "125bd4ea36b83ccb": {
+  "entree": {
+   "age_reference": "fixe_apres_bascule",
+   "bascule": "2026",
+   "conversion_acquis": "reference",
+   "debut": "21",
+   "emploi": "cor_2026",
+   "enfants": "0",
+   "euros": "2026",
+   "indexation": "triple_lock_inverse",
+   "interruptions": "",
+   "liquidation": "64",
+   "naissance": "1925",
+   "primes": "0",
+   "profil": "ascendant",
+   "projection": "cor_reference",
+   "salaire": "1",
+   "sexe": "H",
+   "statut": "agent_compagnie_generale_eaux",
+   "stock": "prix",
+   "table": "unisexe"
+  },
+  "script": "comparer-droit.mjs",
+  "sortie": "4843b3c4f6ad88ba"
+ },
  "126550f2fe31ca3f": {
   "entree": {
    "releve": {
@@ -4881,6 +4906,31 @@
   },
   "script": "comparer-liquidation.mjs",
   "sortie": "be0c4bf10867967d"
+ },
+ "1a2d47b7357ab96e": {
+  "entree": {
+   "age_reference": "fixe_apres_bascule",
+   "bascule": "2026",
+   "conversion_acquis": "reference",
+   "debut": "21",
+   "emploi": "cor_2026",
+   "enfants": "0",
+   "euros": "2026",
+   "indexation": "triple_lock_inverse",
+   "interruptions": "",
+   "liquidation": "64",
+   "naissance": "1968-09-20",
+   "primes": "0",
+   "profil": "ascendant",
+   "projection": "cor_reference",
+   "salaire": "1",
+   "sexe": "H",
+   "statut": "agent_compagnie_generale_eaux",
+   "stock": "prix",
+   "table": "unisexe"
+  },
+  "script": "comparer-droit.mjs",
+  "sortie": "23bc9b3a60766f06"
  },
  "1a2f79ee4f4a851a": {
   "entree": {
@@ -6458,6 +6508,31 @@
   "script": "comparer-droit.mjs",
   "sortie": "ba934feba31efafe"
  },
+ "20c94fed659100c2": {
+  "entree": {
+   "age_reference": "fixe_apres_bascule",
+   "bascule": "2026",
+   "conversion_acquis": "reference",
+   "debut": "21",
+   "emploi": "cor_2026",
+   "enfants": "0",
+   "euros": "2026",
+   "indexation": "triple_lock_inverse",
+   "interruptions": "1999:2001:chomage_indemnise, 2008:2009:maladie",
+   "liquidation": "64",
+   "naissance": "1970",
+   "primes": "0",
+   "profil": "ascendant",
+   "projection": "cor_reference",
+   "salaire": "1",
+   "sexe": "H",
+   "statut": "salarie_prive_non_cadre",
+   "stock": "prix",
+   "table": "unisexe"
+  },
+  "script": "comparer-liquidation.mjs",
+  "sortie": "f8c9b23fdc10cc2d"
+ },
  "20f1232183c477e7": {
   "entree": {
    "age_reference": "fixe_apres_bascule",
@@ -7830,6 +7905,31 @@
   },
   "script": "comparer-liquidation.mjs",
   "sortie": "9fe96eae71166f37"
+ },
+ "27957f0a20d91c7d": {
+  "entree": {
+   "age_reference": "fixe_apres_bascule",
+   "bascule": "2026",
+   "conversion_acquis": "reference",
+   "debut": "21",
+   "emploi": "cor_2026",
+   "enfants": "0",
+   "euros": "2026",
+   "indexation": "triple_lock_inverse",
+   "interruptions": "",
+   "liquidation": "64",
+   "naissance": "1935",
+   "primes": "0",
+   "profil": "ascendant",
+   "projection": "cor_reference",
+   "salaire": "1",
+   "sexe": "H",
+   "statut": "agent_cci_roubaix",
+   "stock": "prix",
+   "table": "unisexe"
+  },
+  "script": "comparer-liquidation.mjs",
+  "sortie": "6257c6bbc5b01ab9"
  },
  "279706279d6442bb": {
   "entree": {
@@ -10438,6 +10538,32 @@
   "script": "comparer-chronologie.mjs",
   "sortie": "5e6119462a9838f3"
  },
+ "326878b61119d690": {
+  "entree": {
+   "age_reference": "fixe_apres_bascule",
+   "bascule": "2026",
+   "conversion_acquis": "reference",
+   "debut": "1990-09",
+   "emploi": "cor_2026",
+   "enfants": "0",
+   "euros": "2026",
+   "indexation": "triple_lock_inverse",
+   "interruptions": "",
+   "invalidite": "2015-03",
+   "liquidation": "2029-07",
+   "naissance": "1965-06-15",
+   "primes": "0",
+   "profil": "ascendant",
+   "projection": "cor_reference",
+   "salaire": "1",
+   "sexe": "H",
+   "statut": "salarie_prive_non_cadre",
+   "stock": "prix",
+   "table": "unisexe"
+  },
+  "script": "comparer-droit.mjs",
+  "sortie": "ae1330e7e8135802"
+ },
  "329757e177ab6fa3": {
   "entree": {
    "age_reference": "fixe_apres_bascule",
@@ -12360,6 +12486,31 @@
   },
   "script": "comparer-droit.mjs",
   "sortie": "681aea90151992cf"
+ },
+ "3a5cf4f9d279e562": {
+  "entree": {
+   "age_reference": "fixe_apres_bascule",
+   "bascule": "2026",
+   "conversion_acquis": "reference",
+   "debut": "21",
+   "emploi": "cor_2026",
+   "enfants": "0",
+   "euros": "2026",
+   "indexation": "triple_lock_inverse",
+   "interruptions": "",
+   "liquidation": "57",
+   "naissance": "1975",
+   "primes": "0",
+   "profil": "ascendant",
+   "projection": "cor_reference",
+   "salaire": "1",
+   "sexe": "H",
+   "statut": "salarie_prive_non_cadre",
+   "stock": "prix",
+   "table": "unisexe"
+  },
+  "script": "comparer-droit.mjs",
+  "sortie": "a86d0065256784bd"
  },
  "3a6d2fccb88e98ed": {
   "entree": {
@@ -14296,6 +14447,34 @@
   },
   "script": "comparer-liquidation.mjs",
   "sortie": "282f899499e5b26c"
+ },
+ "43e3e6f66f3e3e4a": {
+  "entree": {
+   "age_reference": "fixe_apres_bascule",
+   "bascule": "2026",
+   "conversion_acquis": "reference",
+   "debut": "21",
+   "emploi": "cor_2026",
+   "enfants": "0",
+   "euros": "2026",
+   "indexation": "triple_lock_inverse",
+   "interruptions": "",
+   "liquidation": "64",
+   "metier2_debut": "2020-06",
+   "metier2_statut": "salarie_prive_non_cadre",
+   "naissance": "1975",
+   "primes": "0.2",
+   "profil": "ascendant",
+   "projection": "cor_reference",
+   "radiation_invalidite": "2020-06",
+   "salaire": "1",
+   "sexe": "H",
+   "statut": "fonctionnaire_etat",
+   "stock": "prix",
+   "table": "unisexe"
+  },
+  "script": "comparer-droit.mjs",
+  "sortie": "5465953e630c67c6"
  },
  "4402865676594f30": {
   "entree": {
@@ -16568,6 +16747,31 @@
   "script": "comparer-droit.mjs",
   "sortie": "542cfcf7a357d9c8"
  },
+ "51930a16758de7ee": {
+  "entree": {
+   "age_reference": "fixe_apres_bascule",
+   "bascule": "2026",
+   "conversion_acquis": "reference",
+   "debut": "21",
+   "emploi": "cor_2026",
+   "enfants": "0",
+   "euros": "2026",
+   "indexation": "triple_lock_inverse",
+   "interruptions": "",
+   "liquidation": "64",
+   "naissance": "1935",
+   "primes": "0",
+   "profil": "ascendant",
+   "projection": "cor_reference",
+   "salaire": "1",
+   "sexe": "H",
+   "statut": "contractuel_public_non_cadre",
+   "stock": "prix",
+   "table": "unisexe"
+  },
+  "script": "comparer-liquidation.mjs",
+  "sortie": "f975e943934a237c"
+ },
  "5195ddf8d5ff34fe": {
   "entree": {
    "age_reference": "fixe_apres_bascule",
@@ -18218,6 +18422,31 @@
   "script": "comparer-droit.mjs",
   "sortie": "fcc89176e0163fc7"
  },
+ "58bd6de8baa565c5": {
+  "entree": {
+   "age_reference": "fixe_apres_bascule",
+   "bascule": "2026",
+   "conversion_acquis": "reference",
+   "debut": "40",
+   "emploi": "cor_2026",
+   "enfants": "0",
+   "euros": "2026",
+   "indexation": "triple_lock_inverse",
+   "interruptions": "",
+   "liquidation": "70",
+   "naissance": "1950",
+   "primes": "0",
+   "profil": "ascendant",
+   "projection": "cor_reference",
+   "salaire": "1",
+   "sexe": "H",
+   "statut": "personnel_opera",
+   "stock": "prix",
+   "table": "unisexe"
+  },
+  "script": "comparer-droit.mjs",
+  "sortie": "db721cb856823692"
+ },
  "58c7dbb14459a83a": {
   "entree": [
    {
@@ -18884,6 +19113,31 @@
   },
   "script": "comparer-droit.mjs",
   "sortie": "1cca61cb5924f674"
+ },
+ "5ccc1a24781c672a": {
+  "entree": {
+   "age_reference": "fixe_apres_bascule",
+   "bascule": "2026",
+   "conversion_acquis": "reference",
+   "debut": "1986-09",
+   "emploi": "cor_2026",
+   "enfants": "0",
+   "euros": "2026",
+   "indexation": "triple_lock_inverse",
+   "interruptions": "",
+   "liquidation": "2028-08",
+   "naissance": "1965-07-08",
+   "primes": "0",
+   "profil": "ascendant",
+   "projection": "cor_reference",
+   "salaire": "1",
+   "sexe": "H",
+   "statut": "salarie_prive_non_cadre",
+   "stock": "prix",
+   "table": "unisexe"
+  },
+  "script": "comparer-liquidation.mjs",
+  "sortie": "f3425b04fcfc4f44"
  },
  "5cd9f709b59359f6": {
   "entree": {
@@ -19861,6 +20115,31 @@
   },
   "script": "comparer-droit.mjs",
   "sortie": "c95e439ebca405d4"
+ },
+ "639f4fd71b82c97f": {
+  "entree": {
+   "age_reference": "fixe_apres_bascule",
+   "bascule": "2026",
+   "conversion_acquis": "reference",
+   "debut": "21",
+   "emploi": "cor_2026",
+   "enfants": "7",
+   "euros": "2026",
+   "indexation": "triple_lock_inverse",
+   "interruptions": "",
+   "liquidation": "64",
+   "naissance": "1975",
+   "primes": "0",
+   "profil": "ascendant",
+   "projection": "cor_reference",
+   "salaire": "1",
+   "sexe": "F",
+   "statut": "contractuel_public",
+   "stock": "prix",
+   "table": "unisexe"
+  },
+  "script": "comparer-droit.mjs",
+  "sortie": "a61b23f3e9c69667"
  },
  "63e697d0aae2e055": {
   "entree": {
@@ -22036,6 +22315,33 @@
   },
   "script": "comparer-liquidation.mjs",
   "sortie": "64707df07b89e1f4"
+ },
+ "6cfd1f2b4edda7ed": {
+  "entree": {
+   "age_reference": "fixe_apres_bascule",
+   "bascule": "2026",
+   "conversion_acquis": "reference",
+   "debut": "1990-01",
+   "emploi": "cor_2026",
+   "enfant_invalide": "1:2013-06",
+   "enfants": "1",
+   "euros": "2026",
+   "indexation": "triple_lock_inverse",
+   "interruptions": "",
+   "liquidation": "50",
+   "naissance": "1965-01-15",
+   "naissances": "1995-03",
+   "primes": "0",
+   "profil": "ascendant",
+   "projection": "cor_reference",
+   "salaire": "1",
+   "sexe": "F",
+   "statut": "fonctionnaire_etat",
+   "stock": "prix",
+   "table": "unisexe"
+  },
+  "script": "comparer-droit.mjs",
+  "sortie": "a7a8eb96c3882b77"
  },
  "6d0490a4c809d7bb": {
   "entree": {
@@ -24225,6 +24531,31 @@
   "script": "comparer-liquidation.mjs",
   "sortie": "1578ff465457ca1c"
  },
+ "7805b87a1ef1aa88": {
+  "entree": {
+   "age_reference": "fixe_apres_bascule",
+   "bascule": "2026",
+   "conversion_acquis": "reference",
+   "debut": "21",
+   "emploi": "cor_2026",
+   "enfants": "0",
+   "euros": "2026",
+   "indexation": "triple_lock_inverse",
+   "interruptions": "",
+   "liquidation": "64",
+   "naissance": "1955",
+   "primes": "0",
+   "profil": "ascendant",
+   "projection": "cor_reference",
+   "salaire": "1",
+   "sexe": "H",
+   "statut": "maitre_enseignement_prive_instituteur",
+   "stock": "prix",
+   "table": "unisexe"
+  },
+  "script": "comparer-droit.mjs",
+  "sortie": "ced43bb21b87af26"
+ },
  "781bd75f418224a6": {
   "entree": {
    "age_reference": "fixe_apres_bascule",
@@ -24758,6 +25089,31 @@
   },
   "script": "comparer-droit.mjs",
   "sortie": "e5957bf1c22d2d32"
+ },
+ "7b44a1087831cd39": {
+  "entree": {
+   "age_reference": "fixe_apres_bascule",
+   "bascule": "2026",
+   "conversion_acquis": "reference",
+   "debut": "21",
+   "emploi": "cor_2026",
+   "enfants": "0",
+   "euros": "2026",
+   "indexation": "triple_lock_inverse",
+   "interruptions": "1999:2001:chomage_indemnise, 2008:2009:maladie",
+   "liquidation": "64",
+   "naissance": "1970",
+   "primes": "0",
+   "profil": "ascendant",
+   "projection": "cor_reference",
+   "salaire": "1",
+   "sexe": "H",
+   "statut": "salarie_prive_non_cadre",
+   "stock": "prix",
+   "table": "unisexe"
+  },
+  "script": "comparer-droit.mjs",
+  "sortie": "bd850ae39f5eaa3e"
  },
  "7b4add192ab927c3": {
   "entree": {
@@ -25321,6 +25677,31 @@
   },
   "script": "comparer-droit.mjs",
   "sortie": "c463f132a239de05"
+ },
+ "7f1e6b3d8ca233e0": {
+  "entree": {
+   "age_reference": "fixe_apres_bascule",
+   "bascule": "2026",
+   "conversion_acquis": "reference",
+   "debut": "21",
+   "emploi": "cor_2026",
+   "enfants": "0",
+   "euros": "2026",
+   "indexation": "triple_lock_inverse",
+   "interruptions": "",
+   "liquidation": "75",
+   "naissance": "1975",
+   "primes": "0",
+   "profil": "ascendant",
+   "projection": "cor_reference",
+   "salaire": "1",
+   "sexe": "H",
+   "statut": "contractuel_public",
+   "stock": "prix",
+   "table": "unisexe"
+  },
+  "script": "comparer-droit.mjs",
+  "sortie": "e0965f007ede83a5"
  },
  "7f2055f93447be2f": {
   "entree": {
@@ -26336,6 +26717,31 @@
   "script": "comparer-liquidation.mjs",
   "sortie": "3002d473f53dba83"
  },
+ "84613e43a91dca45": {
+  "entree": {
+   "age_reference": "fixe_apres_bascule",
+   "bascule": "2026",
+   "conversion_acquis": "reference",
+   "debut": "21",
+   "emploi": "cor_2026",
+   "enfants": "0",
+   "euros": "2026",
+   "indexation": "triple_lock_inverse",
+   "interruptions": "",
+   "liquidation": "64",
+   "naissance": "1945",
+   "primes": "0",
+   "profil": "ascendant",
+   "projection": "cor_reference",
+   "salaire": "1",
+   "sexe": "H",
+   "statut": "agent_cci_paris",
+   "stock": "prix",
+   "table": "unisexe"
+  },
+  "script": "comparer-droit.mjs",
+  "sortie": "1c90921c31418caa"
+ },
  "848e992dd24a36a1": {
   "entree": {
    "age_reference": "fixe_apres_bascule",
@@ -27138,6 +27544,31 @@
   "script": "comparer-liquidation.mjs",
   "sortie": "22968ee54c6a84a4"
  },
+ "881831de971458c2": {
+  "entree": {
+   "age_reference": "fixe_apres_bascule",
+   "bascule": "2026",
+   "conversion_acquis": "reference",
+   "debut": "21",
+   "emploi": "cor_2026",
+   "enfants": "0",
+   "euros": "2026",
+   "indexation": "triple_lock_inverse",
+   "interruptions": "",
+   "liquidation": "64",
+   "naissance": "1945",
+   "primes": "0",
+   "profil": "ascendant",
+   "projection": "cor_reference",
+   "salaire": "1",
+   "sexe": "H",
+   "statut": "salarie_prive_non_cadre_generalise_en_1973",
+   "stock": "prix",
+   "table": "unisexe"
+  },
+  "script": "comparer-droit.mjs",
+  "sortie": "1b9e4f0bdc02ec1d"
+ },
  "8847acc216a595a8": {
   "entree": {
    "age_reference": "fixe_apres_bascule",
@@ -27786,6 +28217,31 @@
   "script": "comparer-droit.mjs",
   "sortie": "10fda530416b2272"
  },
+ "8bd0a607d8aa6ad1": {
+  "entree": {
+   "age_reference": "fixe_apres_bascule",
+   "bascule": "2026",
+   "conversion_acquis": "reference",
+   "debut": "21",
+   "emploi": "cor_2026",
+   "enfants": "0",
+   "euros": "2026",
+   "indexation": "triple_lock_inverse",
+   "interruptions": "",
+   "liquidation": "62",
+   "naissance": "1966-04-12",
+   "primes": "0",
+   "profil": "ascendant",
+   "projection": "cor_reference",
+   "salaire": "1",
+   "sexe": "H",
+   "statut": "agent_ratp",
+   "stock": "prix",
+   "table": "unisexe"
+  },
+  "script": "comparer-droit.mjs",
+  "sortie": "de74a48f00f41768"
+ },
  "8be8283eff3d6029": {
   "entree": {
    "age_reference": "fixe_apres_bascule",
@@ -28117,6 +28573,31 @@
   },
   "script": "comparer-liquidation.mjs",
   "sortie": "7b1da1713190cf14"
+ },
+ "8d2ea3c8751c3484": {
+  "entree": {
+   "age_reference": "fixe_apres_bascule",
+   "bascule": "2026",
+   "conversion_acquis": "reference",
+   "debut": "1986-09",
+   "emploi": "cor_2026",
+   "enfants": "0",
+   "euros": "2026",
+   "indexation": "triple_lock_inverse",
+   "interruptions": "",
+   "liquidation": "2028-08",
+   "naissance": "1965-07-08",
+   "primes": "0",
+   "profil": "ascendant",
+   "projection": "cor_reference",
+   "salaire": "1",
+   "sexe": "H",
+   "statut": "salarie_prive_non_cadre",
+   "stock": "prix",
+   "table": "unisexe"
+  },
+  "script": "comparer-droit.mjs",
+  "sortie": "6faea7ab7a7e62d2"
  },
  "8d40dbab91f1eda1": {
   "entree": {
@@ -30094,6 +30575,31 @@
   "script": "comparer-chronologie.mjs",
   "sortie": "f78d044eeafd8161"
  },
+ "9662e9584851744e": {
+  "entree": {
+   "age_reference": "fixe_apres_bascule",
+   "bascule": "2026",
+   "conversion_acquis": "reference",
+   "debut": "21",
+   "emploi": "cor_2026",
+   "enfants": "0",
+   "euros": "2026",
+   "indexation": "triple_lock_inverse",
+   "interruptions": "",
+   "liquidation": "64",
+   "naissance": "1945",
+   "primes": "0",
+   "profil": "ascendant",
+   "projection": "cor_reference",
+   "salaire": "1",
+   "sexe": "H",
+   "statut": "agent_cci_paris",
+   "stock": "prix",
+   "table": "unisexe"
+  },
+  "script": "comparer-liquidation.mjs",
+  "sortie": "2a4ebd1d79001e98"
+ },
  "968b031f603efd8e": {
   "entree": {
    "age_reference": "fixe_apres_bascule",
@@ -31694,6 +32200,31 @@
   "script": "comparer-droit.mjs",
   "sortie": "c16206c8f103c67d"
  },
+ "9d0456ef8c151161": {
+  "entree": {
+   "age_reference": "fixe_apres_bascule",
+   "bascule": "2026",
+   "conversion_acquis": "reference",
+   "debut": "21",
+   "emploi": "cor_2026",
+   "enfants": "0",
+   "euros": "2026",
+   "indexation": "triple_lock_inverse",
+   "interruptions": "",
+   "liquidation": "64",
+   "naissance": "1955",
+   "primes": "0",
+   "profil": "ascendant",
+   "projection": "cor_reference",
+   "salaire": "1",
+   "sexe": "H",
+   "statut": "maitre_enseignement_prive_instituteur",
+   "stock": "prix",
+   "table": "unisexe"
+  },
+  "script": "comparer-liquidation.mjs",
+  "sortie": "34fb3d311234fba3"
+ },
  "9d144cb7e3e2fa7d": {
   "entree": {
    "age_reference": "fixe_apres_bascule",
@@ -32951,6 +33482,32 @@
   },
   "script": "comparer-liquidation.mjs",
   "sortie": "d1d3e9d4eb3fb29e"
+ },
+ "a473a82b3fd27b87": {
+  "entree": {
+   "age_reference": "fixe_apres_bascule",
+   "bascule": "2026",
+   "conversion_acquis": "reference",
+   "debut": "1990-09",
+   "emploi": "cor_2026",
+   "enfants": "0",
+   "euros": "2026",
+   "indexation": "triple_lock_inverse",
+   "interruptions": "",
+   "invalidite": "2015-03",
+   "liquidation": "2029-07",
+   "naissance": "1965-06-15",
+   "primes": "0",
+   "profil": "ascendant",
+   "projection": "cor_reference",
+   "salaire": "1",
+   "sexe": "H",
+   "statut": "salarie_prive_non_cadre",
+   "stock": "prix",
+   "table": "unisexe"
+  },
+  "script": "comparer-liquidation.mjs",
+  "sortie": "3879825b5573f18b"
  },
  "a48500f6ae1b3f04": {
   "entree": {
@@ -34982,6 +35539,31 @@
   "script": "comparer-droit.mjs",
   "sortie": "d74942beadd6592a"
  },
+ "af9adc185b2c3f34": {
+  "entree": {
+   "age_reference": "fixe_apres_bascule",
+   "bascule": "2026",
+   "conversion_acquis": "reference",
+   "debut": "21",
+   "emploi": "cor_2026",
+   "enfants": "7",
+   "euros": "2026",
+   "indexation": "triple_lock_inverse",
+   "interruptions": "",
+   "liquidation": "64",
+   "naissance": "1975",
+   "primes": "0",
+   "profil": "ascendant",
+   "projection": "cor_reference",
+   "salaire": "1",
+   "sexe": "F",
+   "statut": "contractuel_public",
+   "stock": "prix",
+   "table": "unisexe"
+  },
+  "script": "comparer-liquidation.mjs",
+  "sortie": "82fabb7743761f02"
+ },
  "afa6e2de2908ef85": {
   "entree": {
    "age_reference": "fixe_apres_bascule",
@@ -35374,6 +35956,31 @@
   "script": "comparer-liquidation.mjs",
   "sortie": "e2f2f71e11daccc8"
  },
+ "b136e0eed910025f": {
+  "entree": {
+   "age_reference": "fixe_apres_bascule",
+   "bascule": "2026",
+   "conversion_acquis": "reference",
+   "debut": "21",
+   "emploi": "cor_2026",
+   "enfants": "0",
+   "euros": "2026",
+   "indexation": "triple_lock_inverse",
+   "interruptions": "",
+   "liquidation": "64",
+   "naissance": "1968-09-20",
+   "primes": "0",
+   "profil": "ascendant",
+   "projection": "cor_reference",
+   "salaire": "1",
+   "sexe": "H",
+   "statut": "agent_compagnie_generale_eaux",
+   "stock": "prix",
+   "table": "unisexe"
+  },
+  "script": "comparer-liquidation.mjs",
+  "sortie": "21e6a538021df899"
+ },
  "b144f2ae26875aa8": {
   "entree": {
    "age_reference": "fixe_apres_bascule",
@@ -35399,6 +36006,31 @@
   },
   "script": "comparer-droit.mjs",
   "sortie": "12337c72fc3b508f"
+ },
+ "b148d8fae815972f": {
+  "entree": {
+   "age_reference": "fixe_apres_bascule",
+   "bascule": "2026",
+   "conversion_acquis": "reference",
+   "debut": "21",
+   "emploi": "cor_2026",
+   "enfants": "0",
+   "euros": "2026",
+   "indexation": "triple_lock_inverse",
+   "interruptions": "",
+   "liquidation": "64",
+   "naissance": "1935",
+   "primes": "0",
+   "profil": "ascendant",
+   "projection": "cor_reference",
+   "salaire": "1",
+   "sexe": "H",
+   "statut": "agent_cci_roubaix",
+   "stock": "prix",
+   "table": "unisexe"
+  },
+  "script": "comparer-droit.mjs",
+  "sortie": "d5591dd95a843143"
  },
  "b16bc5a711e2319c": {
   "entree": {
@@ -39274,6 +39906,31 @@
   "script": "comparer-liquidation.mjs",
   "sortie": "c73a5e8740472f45"
  },
+ "c47602ca0f342067": {
+  "entree": {
+   "age_reference": "fixe_apres_bascule",
+   "bascule": "2026",
+   "conversion_acquis": "reference",
+   "debut": "21",
+   "emploi": "cor_2026",
+   "enfants": "0",
+   "euros": "2026",
+   "indexation": "triple_lock_inverse",
+   "interruptions": "",
+   "liquidation": "64",
+   "naissance": "1925",
+   "primes": "0",
+   "profil": "ascendant",
+   "projection": "cor_reference",
+   "salaire": "1",
+   "sexe": "H",
+   "statut": "agent_compagnie_generale_eaux",
+   "stock": "prix",
+   "table": "unisexe"
+  },
+  "script": "comparer-liquidation.mjs",
+  "sortie": "7a42647b51da901b"
+ },
  "c48067deec7d5b3d": {
   "entree": {
    "age_reference": "fixe_apres_bascule",
@@ -40836,6 +41493,33 @@
   },
   "script": "comparer-droit.mjs",
   "sortie": "70c0711f667ad8c8"
+ },
+ "cc98373f548eca3e": {
+  "entree": {
+   "age_reference": "fixe_apres_bascule",
+   "bascule": "2026",
+   "conversion_acquis": "reference",
+   "debut": "1990-01",
+   "emploi": "cor_2026",
+   "enfant_invalide": "1:2013-06",
+   "enfants": "1",
+   "euros": "2026",
+   "indexation": "triple_lock_inverse",
+   "interruptions": "",
+   "liquidation": "50",
+   "naissance": "1965-01-15",
+   "naissances": "1995-03",
+   "primes": "0",
+   "profil": "ascendant",
+   "projection": "cor_reference",
+   "salaire": "1",
+   "sexe": "F",
+   "statut": "fonctionnaire_etat",
+   "stock": "prix",
+   "table": "unisexe"
+  },
+  "script": "comparer-liquidation.mjs",
+  "sortie": "599410156e64be6c"
  },
  "cc9dc6e201f8a586": {
   "entree": {
@@ -43396,6 +44080,31 @@
   "script": "comparer-droit.mjs",
   "sortie": "bcbf999925d8925a"
  },
+ "d70ed3864311514b": {
+  "entree": {
+   "age_reference": "fixe_apres_bascule",
+   "bascule": "2026",
+   "conversion_acquis": "reference",
+   "debut": "21",
+   "emploi": "cor_2026",
+   "enfants": "0",
+   "euros": "2026",
+   "indexation": "triple_lock_inverse",
+   "interruptions": "",
+   "liquidation": "64",
+   "naissance": "1935",
+   "primes": "0",
+   "profil": "ascendant",
+   "projection": "cor_reference",
+   "salaire": "1",
+   "sexe": "H",
+   "statut": "contractuel_public_non_cadre",
+   "stock": "prix",
+   "table": "unisexe"
+  },
+  "script": "comparer-droit.mjs",
+  "sortie": "b2635c08d925a55f"
+ },
  "d71adf67d9bc859a": {
   "entree": {
    "age_reference": "fixe_apres_bascule",
@@ -43627,6 +44336,31 @@
   },
   "script": "comparer-liquidation.mjs",
   "sortie": "165a93053d617463"
+ },
+ "d840a181836c78ca": {
+  "entree": {
+   "age_reference": "fixe_apres_bascule",
+   "bascule": "2026",
+   "conversion_acquis": "reference",
+   "debut": "21",
+   "emploi": "cor_2026",
+   "enfants": "0",
+   "euros": "2026",
+   "indexation": "triple_lock_inverse",
+   "interruptions": "",
+   "liquidation": "62",
+   "naissance": "1966-04-12",
+   "primes": "0",
+   "profil": "ascendant",
+   "projection": "cor_reference",
+   "salaire": "1",
+   "sexe": "H",
+   "statut": "agent_ratp",
+   "stock": "prix",
+   "table": "unisexe"
+  },
+  "script": "comparer-liquidation.mjs",
+  "sortie": "e31f5303bbdba311"
  },
  "d84169a9bd05bdfe": {
   "entree": {
@@ -44407,6 +45141,31 @@
   },
   "script": "comparer-liquidation.mjs",
   "sortie": "3f908114cac9d725"
+ },
+ "dc3f64ac2a8eac35": {
+  "entree": {
+   "age_reference": "fixe_apres_bascule",
+   "bascule": "2026",
+   "conversion_acquis": "reference",
+   "debut": "21",
+   "emploi": "cor_2026",
+   "enfants": "0",
+   "euros": "2026",
+   "indexation": "triple_lock_inverse",
+   "interruptions": "",
+   "liquidation": "72",
+   "naissance": "1912",
+   "primes": "0",
+   "profil": "ascendant",
+   "projection": "cor_reference",
+   "salaire": "1",
+   "sexe": "H",
+   "statut": "fonctionnaire_etat",
+   "stock": "prix",
+   "table": "unisexe"
+  },
+  "script": "comparer-droit.mjs",
+  "sortie": "8682b69737ebc59d"
  },
  "dc7c0fbf98eb8355": {
   "entree": {
@@ -50528,6 +51287,31 @@
   },
   "script": "comparer-chronologie.mjs",
   "sortie": "005d74101b9f8990"
+ },
+ "f896b7bae7919e35": {
+  "entree": {
+   "age_reference": "fixe_apres_bascule",
+   "bascule": "2026",
+   "conversion_acquis": "reference",
+   "debut": "21",
+   "emploi": "cor_2026",
+   "enfants": "0",
+   "euros": "2026",
+   "indexation": "triple_lock_inverse",
+   "interruptions": "",
+   "liquidation": "64",
+   "naissance": "1945",
+   "primes": "0",
+   "profil": "ascendant",
+   "projection": "cor_reference",
+   "salaire": "1",
+   "sexe": "H",
+   "statut": "salarie_prive_non_cadre_generalise_en_1973",
+   "stock": "prix",
+   "table": "unisexe"
+  },
+  "script": "comparer-liquidation.mjs",
+  "sortie": "4ed4a1886d00e174"
  },
  "f89cdfcf9f909264": {
   "entree": {
