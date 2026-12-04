@@ -1303,9 +1303,9 @@ inventaire:
     manque: >-
       La fiche est celle des députés, lue dans le règlement de 2018 ; les sénateurs
       y sont assimilés faute d'un règlement publié, et les fonctionnaires des assemblées
-      restent hors fiche. La part versée par l'Assemblée est écrite, « la subvention
-      inscrite dans la Dotation égale au double des retenues » (article 2, 4°), mais
-      n'est pas portée : seule la retenue du député l'est (fiche deputes_pension_des_anciens_deputes).
+      restent hors fiche. La part versée par l'Assemblée, « la subvention inscrite dans
+      la Dotation égale au double des retenues » (article 2, 4°), est portée depuis
+      2018 : le taux est trois fois la retenue ; avant 2018, son montant n'est pas lu.
       La retenue d'avant 2015 est estimée. Les âges des générations nées avant 1969
       sont fixés par un arrêté des Questeurs non publié : la fiche prend ceux de L.
       161-17-2, que le règlement décrit. Deux compléments internes ne sont pas portés.
