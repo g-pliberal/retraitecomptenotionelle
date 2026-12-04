@@ -1914,6 +1914,10 @@ def _refaire_la_formule(detail: str) -> float | None:
         r"coefficient (?:d'anticipation|de majoration) ([\d.]+)", detail)
     if coefficient:
         montant *= float(coefficient.group(1))
+    # La majoration du report de la CAFAT d'avant juin 1985 dit son montant.
+    report = re.search(r"majoration du report de \d+ trimestres[^:]*: ([\d,]+\.\d+) €", detail)
+    if report:
+        montant += sans_virgules(report.group(1))
     # Les deux minima des exploitants disent ce qu'ils ajoutent : la pension
     # majorée de référence en euros, le complément de la RCO en points, à la
     # valeur de service de la formule.

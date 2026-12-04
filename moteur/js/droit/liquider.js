@@ -638,6 +638,17 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         montant *= abattement;
       }
       let detail = formulePoints(details, abattement);
+      const report = ignorerPenaliteAge ? null : majorationDuReport(
+        moteur, periode, carriere, droits, code, rendementDesCotisations, serviceDesPoints);
+      if (report !== null) {
+        montant += report.montant;
+        detail += `, majoration du report de ${report.trimestres} trimestres`
+          + (report.plafonnee
+            ? `, plafonnée à 20 % de la pension à 60 ans ${formatFixe(report.pensionALAge, 2, true)} €`
+            : ` × ${formatPourcentage(report.parTrimestre, 0)} du salaire de la dernière année `
+              + `${formatFixe(report.salaire, 2, true)} €`)
+          + ` : ${formatFixe(report.montant, 2, true)} €`;
+      }
       if (majorees !== null) {
         detail += ", la majoration portant sur "
           + (majorees[3] > 0 ? "les seuls points des " : "les seules cotisations des ")
@@ -4904,6 +4915,109 @@ export function anneesDExercice(moteur, carriere, code, depuis = null) {
     }
   }
   return mois / MOIS_PAR_AN;
+}
+
+/**
+ * La majoration du report de la CAFAT, d'avril 1963 à mai 1985 : « Lorsque
+ * l'assuré demande son admission à pension après l'âge de soixante […] la
+ * pension est majorée de 4 % du salaire moyen utile par année postérieure à
+ * ces âges. En aucun cas cette majoration ne pourra dépasser vingt pour cent
+ * de la pension liquidée sur la base des points acquis à l'âge de 60 ans […]
+ * Le taux de 4 % par an est décomposé en 4 taux trimestriels de 1 % » ; le
+ * salaire moyen utile est, « après 1963, celui de la dernière année de
+ * salariat » (délibération n° 51 du 20 février 1963, article 5 nouveau),
+ * jusqu'à la délibération n° 74 du 22 mai 1985, qui n'ajoute plus que les
+ * points. Lectures du dépôt : le trimestre est révolu après l'âge de la
+ * version ; la dernière année, les douze derniers mois de salaire au régime,
+ * sous le plafond ; la pension à 60 ans, celle des cotisations et des points
+ * des années d'avant, celle de l'anniversaire au prorata de ses mois, au
+ * rendement et à la valeur de la liquidation. Rend `null` sans majoration.
+ */
+export function majorationDuReport(moteur, periode, carriere, droits, code,
+  rendement, service) {
+  const nom = periode.regles_de_l_anticipation ?? null;
+  const jour = nom === null ? null : dateDEffet(carriere);
+  const regle = jour === null ? null : moteur.fichesDatees.regle(nom, jour);
+  const parametres = regle?.majoration_du_report ?? null;
+  if (parametres === null || !regle.age_de_liquidation) {
+    return null;
+  }
+  const age = regle.age_de_liquidation.filter((ligne) => ligne.depuis <= jour)
+    .at(-1)?.age ?? null;
+  const ageLiquidation = carriere.age_liquidation || 0.0;
+  if (age === null) {
+    return null;
+  }
+  const trimestres = Math.floor((ageLiquidation - age) * 4 + 1e-9);
+  if (trimestres <= 0) {
+    return null;
+  }
+  const lignesDuRegime = (annee) => carriere.lignesDe(annee).filter((ligne) => ligne.cotise
+    && coordonner.regimesDe(
+      moteur, ligne, ligne.annee,
+      moteur.affiliations.dateEntree(carriere, ligne.affiliation, ligne.annee),
+      ligne.revenu, moteur.macro.plafond_securite_sociale.valeur(ligne.annee),
+    ).includes(code));
+  // Les douze derniers mois de salaire au régime, chacun sous le plafond.
+  const annees = [...new Set(droits.cotisations.filter(([regime]) => regime === code)
+    .map(([, annee]) => annee))].sort((a, b) => b - a);
+  let reste = 1.0;
+  let salaire = 0.0;
+  for (const annee of annees) {
+    for (const ligne of lignesDuRegime(annee)) {
+      if (reste <= 1e-9 || ligne.fraction_annee <= 0) {
+        continue;
+      }
+      const part = Math.min(reste, ligne.fraction_annee);
+      const plafond = periode.assiette === "plafonnee"
+        ? moteur.macro.plafond_securite_sociale.valeur(annee) * ligne.fraction_annee
+        : ligne.revenu;
+      salaire += Math.min(ligne.revenu, plafond) * part / ligne.fraction_annee;
+      reste -= part;
+    }
+  }
+  // La pension des points acquis à l'âge : l'année de l'anniversaire au
+  // prorata des mois qui le précèdent.
+  // Les mois travaillés de l'année d'entrée sont ses derniers, ceux des
+  // autres années ses premiers ; le mois de l'anniversaire compte « autant de
+  // 30e […] que de jours entre le 1er de ce mois et la date anniversaire ».
+  const anniversaire = carriere.moisDeLAnniversaire(age);
+  const travaille = Math.min(1.0, lignesDuRegime(anniversaire.annee)
+    .reduce((somme, ligne) => somme + ligne.fraction_annee, 0.0));
+  const avant = anniversaire.mois - 1 + ((carriere.jourDeNaissance ?? 1) - 1) / 30;
+  const moisTravailles = MOIS_PAR_AN * travaille;
+  const avantTravailles = anniversaire.annee === carriere.premiereAnnee
+    ? Math.max(0.0, avant - (MOIS_PAR_AN - moisTravailles))
+    : Math.min(avant, moisTravailles);
+  const partDeLAnnee = (annee) => {
+    if (annee < anniversaire.annee) {
+      return 1.0;
+    }
+    if (annee > anniversaire.annee || travaille <= 0) {
+      return 0.0;
+    }
+    return Math.min(1.0, avantTravailles / moisTravailles);
+  };
+  let pensionALAge = 0.0;
+  for (const [regime, annee, montant] of droits.cotisations) {
+    if (regime === code) {
+      pensionALAge += montant * partDeLAnnee(annee) * (rendement ?? 0.0);
+    }
+  }
+  for (const [regime, annee, acquis] of droits.points ?? []) {
+    if (regime === code) {
+      pensionALAge += acquis * partDeLAnnee(annee) * (service ?? 0.0);
+    }
+  }
+  const parTaux = parametres.par_trimestre * trimestres * salaire;
+  const plafond = parametres.plafond_de_la_pension_a_l_age * pensionALAge;
+  if (Math.min(parTaux, plafond) <= 0) {
+    return null;
+  }
+  return {
+    trimestres, salaire, pensionALAge, parTrimestre: parametres.par_trimestre,
+    montant: Math.min(parTaux, plafond), plafonnee: plafond < parTaux,
+  };
 }
 
 /**
