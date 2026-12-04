@@ -3693,7 +3693,21 @@ export function trimestresDeDecote(moteur, periode, carriere, trimestres, requis
   // sur une cible abaissée pour le navigant né avant 1971 qui part à
   // cinquante-cinq ans ou plus (décret n° 2011-1500, article 26, III).
   let trimestresDecote;
-  if (periode.decote_par_la_duree_seule) {
+  // La CAFAT depuis 2009 : « le nombre de trimestres séparant l'âge de
+  // l'assuré à la date d'entrée en jouissance de la pension et l'âge »
+  // de liquidation (délibération n° 458, article 2), l'âge seul, et rien
+  // quand la durée « suffisante d'assurance » est réunie (Lp. 100-3) — jamais
+  // le plus petit d'un compte par l'âge et d'un compte par la durée.
+  const anticipation = ouvrir.anticipationDeLaFiche(moteur, periode, carriere);
+  if (anticipation !== null) {
+    // Au-delà de la limite de l'article 4, la pension ne s'ouvre pas : le
+    // départ refusé n'affiche que l'abattement de la limite.
+    trimestresDecote = anticipation.sansAbattement(trimestres, ageLiquidation) ? 0
+      : Math.min(
+        auTrimestreSuperieur((anticipation.ageDeLiquidation - ageLiquidation) * 4),
+        Math.round((anticipation.ageDeLiquidation - anticipation.ageOuverture) * 4),
+      );
+  } else if (periode.decote_par_la_duree_seule) {
     trimestresDecote = manquantsAge <= 0 ? 0 : Math.max(0, cible - trimestres);
   } else if (periode.decote_annulee_par_la_duree) {
     // Et les régimes spéciaux bornent ce décompte (`borneDeLaDuree`). Arrondi

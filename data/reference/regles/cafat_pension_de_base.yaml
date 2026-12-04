@@ -42,7 +42,7 @@ versions:
     fiche des paramètres de la CAFAT n'en cite que la bonification pour conjoint à
     charge et le minimum de pension par années de cotisation
   bornes:
-    liquidation.date_effet: [null, 2009-01-13]
+    liquidation.date_effet: [null, 2009-01-01]
   contenu:
     droit: >-
       non lu ; la borne basse ouverte ne sert qu'à couvrir toutes les dates, le régime
@@ -57,30 +57,69 @@ versions:
       chambre territoriale des comptes écrit « 12 % en 2008 et [...] plus de 25 % en
       2000 » (rapport de 2022, p. 63)
   exemples: aucun trouvé
+  exemples_cherches: >-
+    recherche de la préparation du 24 novembre 2026 : les sommaires du JONC de 1961 à
+    2022 (les décisions du conseil d'administration n'y paraissent pas), le site de la
+    CAFAT, le CLEISS, les rapports de l'IEOM, les avis du conseil économique et social,
+    le rapport de la chambre territoriale des comptes de 2022 : aucun cas chiffré avant
+    2023
 - id: reforme_de_2009
   statut: lue
   textes:
-  - {reference: "loi du pays n° 2001-016 du 11 janvier 2002 relative à la sécurité sociale en Nouvelle-Calédonie, articles Lp. 100-1 à Lp. 100-13, créés par la loi du pays n° 2009-3 du 7 janvier 2009 (JONC du 13 janvier 2009), version consolidée du 5 mai 2026 sur Juridoc", en_vigueur: 2009-01-13}
-  - {reference: "délibération n° 458 du 8 janvier 2009 portant réforme de la branche assurance vieillesse et veuvage du régime général de sécurité sociale en Nouvelle-Calédonie (JONC du 20 janvier 2009), articles 1er à 30, version consolidée du 13 décembre 2022 sur Juridoc", en_vigueur: 2009-01-20}
-  - {reference: "délibération n° 70/CP du 12 février 2009 modifiant les taux des cotisations de la branche vieillesse (JONC du 24 février 2009), article 1er, au texte de l'article 30 de la délibération n° 458", en_vigueur: 2009-04-01}
-  - {reference: "délibération n° 42/CP du 20 avril 2011 (JONC du 3 mai 2011), articles 1er, 2 et 4 : la réversion de 50 à 60 % au 1er août 2011", en_vigueur: 2011-08-01}
-  - {reference: "délibération n° 261 du 24 janvier 2013 portant diverses mesures d'ordre social (JONC du 6 février 2013), article 3 : les articles 7 et 28 de la délibération n° 458", en_vigueur: 2013-02-06}
+  - {reference: "loi du pays n° 2001-016 du 11 janvier 2002 relative à la sécurité sociale en Nouvelle-Calédonie, articles Lp. 100-1 à Lp. 100-13, créés par la loi du pays n° 2009-3 du 7 janvier 2009 (JONC du 13 janvier 2009), version consolidée du 5 mai 2026 sur Juridoc", en_vigueur: 2009-01-13, lu_le: 2026-11-24}
+  - {reference: "délibération n° 458 du 8 janvier 2009 portant réforme de la branche assurance vieillesse et veuvage du régime général de sécurité sociale en Nouvelle-Calédonie (JONC du 20 janvier 2009), articles 1er à 30, version consolidée du 13 décembre 2022 sur Juridoc", en_vigueur: 2009-01-20, lu_le: 2026-11-24}
+  - {reference: "délibération n° 70/CP du 12 février 2009 modifiant les taux des cotisations de la branche vieillesse (JONC du 24 février 2009), article 1er, au texte de l'article 30 de la délibération n° 458", en_vigueur: 2009-04-01, lu_le: 2026-10-16}
+  - {reference: "délibération n° 42/CP du 20 avril 2011 (JONC du 3 mai 2011), articles 1er, 2 et 4 : la réversion de 50 à 60 % au 1er août 2011", en_vigueur: 2011-08-01, lu_le: 2026-10-16}
+  - {reference: "délibération n° 261 du 24 janvier 2013 portant diverses mesures d'ordre social (JONC du 6 février 2013), article 3 : les articles 7 et 28 de la délibération n° 458", en_vigueur: 2013-02-06, lu_le: 2026-10-16}
   bornes:
-    liquidation.date_effet: [2009-01-13, 2023-01-01]
+    liquidation.date_effet: [2009-01-01, 2023-01-01]
   contenu:
     ouverture: >-
       « une pension de retraite à l'assuré qui en demande la liquidation à partir d'un
       âge déterminé, s'il justifie d'une durée d'assurance supérieure ou égale à la
       durée minimale, à condition qu'il ait cessé son activité salariée » (Lp. 100-2) :
-      60 ans et cinq années jusqu'au 31 décembre 2022 (délibération n° 458, article
-      1er) ; plus tôt, « un abattement définitif de 1,50 % par trimestre d'anticipation
-      » des points, la fraction de trimestre comptant pour un trimestre entier (article
-      2), dans la limite de dix trimestres (article 4) ; sans abattement à 57 ans et 6
-      mois avec 35 années d'assurance (article 3, 2°, dans la rédaction de 2022, qui
-      donne la règle d'avant 2023 : la rédaction de 2009 n'est pas lue) ; l'âge abaissé
-      à 57,5 ans pour dix années d'activités pénibles, d'un an par deux ans d'activités
-      dangereuses jusqu'à 50 ans, à 50 ans pour l'inaptitude (article 5), sans cumul
-      avec l'anticipation (Lp. 100-4)
+      « L'âge de liquidation est fixé à soixante ans. La durée minimale d'assurance est
+      fixée à cinq années » (délibération n° 458, article 1er, rédaction de 2009, JONC
+      n° 8281 du 20 janvier 2009, p. 361 à 369) ; plus tôt, « un abattement définitif
+      de 1,50 % par trimestre d'anticipation » des points, le nombre de trimestres
+      étant celui qui sépare l'âge à l'entrée en jouissance de l'âge de liquidation, la
+      fraction comptant pour un trimestre entier (article 2) : l'âge seul le compte ;
+      « Peuvent solliciter la liquidation de leur pension de retraite sans abattement
+      les assurés justifiant d'une durée d'assurance de 35 ans », et, « à titre
+      transitoire », qui avait au 1er janvier 2009 de 26 à 30 ans d'assurance, avec 34
+      ans et 1 mois (26 ans) à 30 ans et 6 mois (30 ans et plus) (article 3) ; « fixé
+      à : - compter du 1er janvier 2009 : 20 trimestres », 18 au 1er juillet 2009, 16
+      en 2010, 14 en 2011, 12 en 2012, « - compter du 1er juillet 2013 : 10 trimestres.
+      Par dérogation aux dispositions qui précèdent et jusqu'au 31 juin 2013 [lu 30
+      juin], les assurés justifiant au 1er janvier 2009 d'une durée d'assurance d'au
+      moins 35 années peuvent solliciter la liquidation de leur pension de retraite avec
+      20 trimestres d'anticipation » (article 4) ; « La présente loi entre en vigueur le
+      1er janvier 2009 » (loi du pays n° 2009-3, article 25), et les seuils de la
+      délibération courent « à compter du 1er janvier 2009 » ; l'âge abaissé pour
+      activités pénibles (55 ans en 2009, 57,5 ans depuis le 1er juillet 2013),
+      dangereuses (un an par deux ans, 50 ans au plus bas) et pour l'inaptitude (50
+      ans), sans cumul avec l'anticipation (Lp. 100-4), n'est pas porté
+    parametres:
+      age_de_liquidation:
+      - {depuis: "2009-01-01", age: 60.0}
+      abattement_par_trimestre: 0.015
+      trimestres_d_anticipation:
+      - {depuis: "2009-01-01", trimestres: 20}
+      - {depuis: "2009-07-01", trimestres: 18}
+      - {depuis: "2010-07-01", trimestres: 16}
+      - {depuis: "2011-07-01", trimestres: 14}
+      - {depuis: "2012-07-01", trimestres: 12}
+      - {depuis: "2013-07-01", trimestres: 10}
+      anticipation_derogatoire: {duree_au: "2009-01-01", des_mois: 420, trimestres: 20, avant: "2013-07-01"}
+      duree_sans_abattement_mois: 420
+      duree_sans_abattement_selon_la_duree_au:
+        date: "2009-01-01"
+        table:
+        - {des_mois: 312, mois: 409}
+        - {des_mois: 324, mois: 398}
+        - {des_mois: 336, mois: 387}
+        - {des_mois: 348, mois: 376}
+        - {des_mois: 360, mois: 366}
     duree: >-
       « l'année civile pendant laquelle ont été soumis à cotisations des salaires au
       moins égaux à 360 fois le salaire minimum garanti journalier du secteur », en
@@ -130,12 +169,18 @@ versions:
       sous un minimum fixé par arrêté, la pension est remplacée par un versement unique
       de 180 mensualités (article 25)
   exemples: aucun trouvé
+  exemples_cherches: >-
+    recherche de la préparation du 24 novembre 2026 : les sommaires du JONC de 1961 à
+    2022 (les décisions du conseil d'administration n'y paraissent pas), le site de la
+    CAFAT, le CLEISS, les rapports de l'IEOM, les avis du conseil économique et social,
+    le rapport de la chambre territoriale des comptes de 2022 : aucun cas chiffré avant
+    2023
 - id: reforme_de_2022
   statut: lue
   textes:
-  - {reference: "délibération n° 59/CP du 24 février 2022 modifiant la délibération n° 458 du 8 janvier 2009 (JONC du 25 février 2022), articles 1er à 4 : articles 1er, 3, 4 et 29 de la délibération n° 458", en_vigueur: 2022-02-25}
-  - {reference: "délibération n° 285 du 13 décembre 2022 portant modification de la délibération n° 458 (JONC du 27 décembre 2022, erratum au JONC du 16 mars 2023), article 1er : le plafond de 2023", en_vigueur: 2022-12-27}
-  - {reference: "CAFAT, « Fiche des paramètres », janvier 2017 à janvier 2026 et octobre 2026 (cafat.nc, rubrique « Les paramètres ») : valeur du point, valeur de référence, plafond retraite, minimum de pension", en_vigueur: 2017-01-01}
+  - {reference: "délibération n° 59/CP du 24 février 2022 modifiant la délibération n° 458 du 8 janvier 2009 (JONC du 25 février 2022), articles 1er à 4 : articles 1er, 3, 4 et 29 de la délibération n° 458", en_vigueur: 2022-02-25, lu_le: 2026-11-24}
+  - {reference: "délibération n° 285 du 13 décembre 2022 portant modification de la délibération n° 458 (JONC du 27 décembre 2022, erratum au JONC du 16 mars 2023), article 1er : le plafond de 2023", en_vigueur: 2022-12-27, lu_le: 2026-10-16}
+  - {reference: "CAFAT, « Fiche des paramètres », janvier 2017 à janvier 2026 et octobre 2026 (cafat.nc, rubrique « Les paramètres ») : valeur du point, valeur de référence, plafond retraite, minimum de pension", en_vigueur: 2017-01-01, lu_le: 2026-10-16}
   bornes:
     liquidation.date_effet: [2023-01-01, null]
   contenu:
@@ -148,7 +193,36 @@ versions:
       en 2025, 59 ans et 6 mois avec 37 ans depuis 2026 ; qui avait au 1er janvier 2023
       35 années et 57,5 ans garde le taux plein (article 3) ; l'anticipation portée,
       pour 39 années d'assurance, à douze trimestres en 2023 et jusqu'à dix-huit en 2026
-      (article 4)
+      (article 4) ; l'abattement de 1,5 % par trimestre que sépare l'âge à l'entrée en
+      jouissance de l'âge de liquidation, l'âge seul le comptant (article 2) : « réduction
+      de 1,5 % par trimestre d'anticipation, en fonction de l'âge que vous aurez à la date
+      de votre départ à la retraite. Le nombre maximum de trimestres d'anticipation est de
+      10 » ; « les assurés justifiant de 39 ans d'activité peuvent partir à la retraite
+      dès l'âge de 57 ans et 6 mois, sans abattement » (CAFAT, guide de la retraite 2026,
+      p. 6 et 7)
+    parametres:
+      age_de_liquidation:
+      - {depuis: "2023-01-01", age: 60.5}
+      - {depuis: "2024-01-01", age: 61.0}
+      - {depuis: "2025-01-01", age: 61.5}
+      - {depuis: "2026-01-01", age: 62.0}
+      abattement_par_trimestre: 0.015
+      trimestres_d_anticipation:
+      - {depuis: "2023-01-01", trimestres: 10}
+      trimestres_d_anticipation_avec_la_duree:
+        des_mois: 468
+        table:
+        - {depuis: "2023-01-01", trimestres: 12}
+        - {depuis: "2024-01-01", trimestres: 14}
+        - {depuis: "2025-01-01", trimestres: 16}
+        - {depuis: "2026-01-01", trimestres: 18}
+      duree_sans_abattement_mois: 444
+      sans_abattement_transitoire:
+      - {depuis: "2023-01-01", age: 58.0, mois: 426}
+      - {depuis: "2024-01-01", age: 58.5, mois: 432}
+      - {depuis: "2025-01-01", age: 59.0, mois: 438}
+      - {depuis: "2026-01-01", age: 59.5, mois: 444}
+      droit_garde: {au: "2023-01-01", des_mois: 420, age: 57.5}
     cotisations: >-
       14 % sur un plafond de 539 500 F CFP par mois en 2023 (article 29, 5°), 548 600 F
       CFP depuis 2025, soit 4 597 € (fiche des paramètres)
@@ -163,6 +237,13 @@ versions:
       un complément retraite de solidarité sous condition de ressources (fiche des
       paramètres d'octobre 2026)
   exemples: aucun trouvé
+  exemples_cherches: >-
+    un exemple officiel, hors du registre de l'oracle, qui ne chiffre pas de pension :
+    CAFAT, « Taux d'abattement applicables en cas de retraite anticipée », formulaire
+    d'avril 2025 (cafat.nc, attestation-abattement.pdf) : pour une admission en 2024, de
+    58 ans et 6 mois, 15 %, à 60 ans et 9 mois, 1,5 % ; en 2025, de 59 ans à 61 ans et 3
+    mois ; en 2026, de 59 ans et 6 mois à 61 ans et 9 mois ; les trente lignes rejouées
+    par tests/test_cafat_anticipation.py
 approximations:
 - version: [regime_de_1961, reforme_de_2009, reforme_de_2022]
   ecart: >-
@@ -186,17 +267,26 @@ approximations:
     pensions liquidées avant 2001
 - version: [reforme_de_2009, reforme_de_2022]
   ecart: >-
-    L'âge d'ouverture de la fiche de régime est l'âge de liquidation : l'anticipation de
-    dix trimestres avec abattement, et celle sans abattement à 57,5 ans avec 35 années
-    puis 59,5 ans avec 37 années, ne sont pas portées ; la fiche de régime lit la durée
-    en trimestres, quand le droit compte les années en 360es d'un salaire minimum. Le
-    plafond retraite, 548 600 F CFP en 2026, est remplacé par le plafond national, plus
-    bas ; le minimum de pension par années de cotisation, la bonification pour conjoint
-    et le complément de solidarité ne sont pas portés.
+    L'anticipation est portée depuis le 4 décembre 2026 (articles 2 à 4), avec trois
+    approximations. La durée d'assurance est celle de toute la carrière, en
+    trimestres, quand la délibération compte celle du régime en 360es d'un salaire
+    minimum (articles 7 et 8) : l'assuré qui a cotisé ailleurs, en métropole surtout,
+    atteint plus tôt la durée qui annule l'abattement, et les 35 ans de 2009 et de
+    2023 et les 39 ans de 2023 ; l'accord de coordination n'est pas lu. Lue au
+    trimestre, une durée de la table transitoire de 2009 qui tombe en cours de
+    trimestre (34 ans et 1 mois, 33 ans et 2 mois, 31 ans et 4 mois) n'est atteinte
+    qu'au trimestre suivant, jusqu'à deux mois trop tard. Le droit gardé de qui avait
+    35 ans et 57 ans et demi au 1er janvier 2023 lui ouvre la pension dès cette date,
+    sans la limite de l'article 4, lecture du dépôt que l'article 3, 3°, ne dit pas
+    ; les âges abaissés (activités pénibles ou dangereuses, inaptitude) ne sont pas
+    portés. Le plafond retraite, 548 600 F CFP en 2026, est remplacé par le plafond
+    national, plus bas ; le minimum de pension par années de cotisation, la
+    bonification pour conjoint et le complément de solidarité ne sont pas portés.
   effet: >-
-    non mesuré ; les assurés à longue carrière, qui peuvent partir jusqu'à dix-huit
-    trimestres plus tôt, et les salaires au-dessus du plafond national, dont les points
-    manquent
+    la carrière mêlée : vingt ans en métropole puis seize en Nouvelle-Calédonie,
+    parti à 58 ans en 2020, est servi sans abattement quand la CAFAT, qui ne compte
+    que ses seize ans, l'abattrait de 12 % ; le reste non mesuré : les salaires
+    au-dessus du plafond national, dont les points manquent
 - version: regime_de_1961
   ecart: >-
     La délibération n° 300 du 17 juin 1961 n'est pas lue, ni le taux de cotisation
@@ -237,18 +327,32 @@ sources:
     date: 2026-11-02
 reformes: []
 code:
+  interrupteurs:
+    regles_de_l_anticipation: cafat_pension_de_base
   moteur: >-
     une fiche de régime en points, une période par année de la montée de 2023 à 2026,
     au rendement de chaque année de rendements_points.csv, servi à l'année de la
-    liquidation
+    liquidation ; depuis 2009, `regles_de_l_anticipation` des périodes nomme cette
+    fiche, dont la version de la date d'effet donne l'âge de liquidation, la limite
+    d'anticipation, l'abattement par trimestre compté sur l'âge seul et la durée qui
+    l'annule
   javascript: >-
     moteur/js/regimes.js : CatalogueRegimes ; moteur/js/droit/liquider.js :
-    liquiderChaqueRegime
+    liquiderChaqueRegime, trimestresDeDecote ; moteur/js/droit/ouvrir.js :
+    anticipationDeLaFiche
   parametres: >-
     regimes/cafat_nouvelle_caledonie.yaml : age_ouverture, duree_requise_trimestres,
-    decote_par_trimestre, taux_cotisation_retraite ; regimes/rendements_points.csv :
+    decote_par_trimestre, regles_de_l_anticipation, taux_cotisation_retraite ;
+    contenu.parametres de chaque version : abattement_par_trimestre,
+    age_de_liquidation, anticipation_derogatoire, droit_garde,
+    duree_sans_abattement_mois, duree_sans_abattement_selon_la_duree_au,
+    sans_abattement_transitoire, trimestres_d_anticipation,
+    trimestres_d_anticipation_avec_la_duree ;
+    regimes/rendements_points.csv :
     cafat_nouvelle_caledonie
   tests: >-
+    tests/test_cafat_anticipation.py, le barème d'abattement de la CAFAT et les cas posés
+    à la main sur les articles 2 à 4 de la délibération n° 458 ;
     tests/test_caisses_du_pacifique.py, le rendement recoupé à l'annexe de la chambre,
     aux fiches des paramètres et à l'avis du conseil économique et social ;
     tests/temoins/simulations.json, les carrières du statut salarie_nouvelle_caledonie,
@@ -266,7 +370,15 @@ historique:
   social avant, 12,45 % en 2001, au lieu de 10 % constants (action 145, note du 2
   novembre 2026). La pension de 2026 baisse d'un dixième, celle d'avant 2001 monte d'un
   quart.
+- >-
+  2026-12-04 — l'anticipation depuis 2009 (action 191) : la pension s'ouvre vingt puis
+  dix trimestres avant l'âge de liquidation, dix-huit avec 39 ans depuis 2026, abattue
+  de 1,5 % par trimestre compté sur l'âge seul, sans abattement avec la durée de la
+  date d'effet ; le barème d'abattement de la CAFAT rejoué ligne à ligne. Né en
+  janvier 1967, 36 ans, parti à 59 ans et 6 mois en juillet 2026 : 15 436 € dès le
+  départ, au lieu de 18 160 € différés à 62 ans.
 effet: >-
   Les salariés de Nouvelle-Calédonie : leur pension est simulée en points au bon âge de
-  liquidation et au rendement de l'année de leur départ, mais sans l'anticipation ni le
-  minimum de pension, et sur le plafond national au lieu de celui du territoire.
+  liquidation et au rendement de l'année de leur départ, avec l'anticipation depuis 2009,
+  mais sans celle d'avant 2009 ni le minimum de pension, et sur le plafond national au
+  lieu de celui du territoire.

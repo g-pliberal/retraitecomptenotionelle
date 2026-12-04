@@ -992,6 +992,84 @@ export function ageDesEmploisClassesDeLaBanque(moteur, periode, carriere) {
   return age;
 }
 
+/** La dernière ligne d'une table datée (`depuis`, AAAA-MM-JJ) qui vaut au jour dit. */
+function ligneDatee(table, jour) {
+  let retenue = null;
+  for (const ligne of table ?? []) {
+    if (jour >= ligne.depuis) {
+      retenue = ligne;
+    }
+  }
+  return retenue;
+}
+
+/**
+ * L'anticipation que la fiche datée de la période porte
+ * (`regles_de_l_anticipation`), à la date d'effet de la pension ; `null` sans
+ * elle. La CAFAT depuis 2009 (délibération n° 458, articles 1er à 4) : l'âge
+ * de liquidation de la date d'effet (`ageDeLiquidation`) ; la pension s'ouvre
+ * plus tôt du nombre maximum de trimestres d'anticipation (`ageOuverture`) —
+ * vingt pour qui avait 35 ans au 1er janvier 2009, jusqu'au 30 juin 2013, de
+ * douze à dix-huit avec 39 ans depuis 2023 ; et `sansAbattement(trimestres,
+ * age)`, vrai quand la durée d'assurance l'annule — la durée de la fiche, celle
+ * de la table transitoire selon la durée à une date, celle que la table de
+ * 2023 exige à un âge, ou le droit gardé de qui avait une durée et un âge au
+ * 1er janvier 2023 (article 3, 3°), qui ouvre aussi la pension dès cette
+ * date (lecture du dépôt : l'article 3, 3°, ne parle que de l'abattement). La
+ * durée se lit en mois, trois par trimestre de la carrière, toute la
+ * carrière : la délibération compte celle du régime (articles 7 et 8). Le
+ * taux par trimestre est `decote_par_trimestre` de la période, que la fiche
+ * répète (`abattement_par_trimestre`).
+ */
+export function anticipationDeLaFiche(moteur, periode, carriere) {
+  const nom = periode.regles_de_l_anticipation ?? null;
+  const jour = nom === null ? null : dateDEffet(carriere);
+  const regle = jour === null ? null : moteur.fichesDatees.regle(nom, jour);
+  if (regle === null || !regle.age_de_liquidation) {
+    return null;
+  }
+  const ageDeLiquidation = ligneDatee(regle.age_de_liquidation, jour).age;
+  const moisAvant = (date) => 3 * carriere.trimestresCumules(carriere.lignes.filter(
+    (ligne) => ligne.annee < Number(date.slice(0, 4))));
+  const moisAuDepart = 3 * carriere.trimestresCumules(carriere.lignes.filter(
+    (ligne) => ligne.annee <= carriere.anneeLiquidation));
+  let trimestres = ligneDatee(regle.trimestres_d_anticipation, jour)?.trimestres ?? 0;
+  const avecLaDuree = regle.trimestres_d_anticipation_avec_la_duree ?? null;
+  if (avecLaDuree !== null && moisAuDepart + 1e-9 >= avecLaDuree.des_mois) {
+    trimestres = Math.max(trimestres, ligneDatee(avecLaDuree.table, jour)?.trimestres ?? 0);
+  }
+  const derogatoire = regle.anticipation_derogatoire ?? null;
+  if (derogatoire !== null && jour < derogatoire.avant
+      && moisAvant(derogatoire.duree_au) + 1e-9 >= derogatoire.des_mois) {
+    trimestres = Math.max(trimestres, derogatoire.trimestres);
+  }
+  let ageOuverture = ageDeLiquidation - trimestres / 4.0;
+  const garde = regle.droit_garde ?? null;
+  const ageAuGarde = garde === null ? null
+    : carriere.ageAu(new DateMois(Number(garde.au.slice(0, 4)), Number(garde.au.slice(5, 7))));
+  const droitGarde = garde !== null && ageAuGarde + 1e-9 >= garde.age
+    && moisAvant(garde.au) + 1e-9 >= garde.des_mois;
+  if (droitGarde) {
+    ageOuverture = Math.min(ageOuverture, ageAuGarde);
+  }
+  const transitoire = regle.duree_sans_abattement_selon_la_duree_au ?? null;
+  let requisMois = regle.duree_sans_abattement_mois ?? null;
+  if (transitoire !== null) {
+    const auJour = moisAvant(transitoire.date);
+    for (const ligne of transitoire.table) {
+      if (auJour + 1e-9 >= ligne.des_mois) {
+        requisMois = requisMois === null ? ligne.mois : Math.min(requisMois, ligne.mois);
+      }
+    }
+  }
+  const parAge = ligneDatee(regle.sans_abattement_transitoire, jour);
+  const sansAbattement = (trimestresAssurance, age) => droitGarde
+    || (requisMois !== null && 3 * trimestresAssurance + 1e-9 >= requisMois)
+    || (parAge !== null && age + 1e-9 >= parAge.age
+      && 3 * trimestresAssurance + 1e-9 >= parAge.mois);
+  return { ageDeLiquidation, ageOuverture, sansAbattement };
+}
+
 /** `ageOuverture`, sans l'invalidité ni l'inaptitude. */
 function ageOuvertureDeDroitCommun(moteur, periode, carriere) {
   const militaire = droitMilitaire(moteur, periode, carriere);
@@ -1005,6 +1083,10 @@ function ageOuvertureDeDroitCommun(moteur, periode, carriere) {
   const banque = ageDesEmploisClassesDeLaBanque(moteur, periode, carriere);
   if (banque !== null) {
     return banque;
+  }
+  const anticipation = anticipationDeLaFiche(moteur, periode, carriere);
+  if (anticipation !== null) {
+    return anticipation.ageOuverture;
   }
   const commun = ageOuvertureCommun(moteur, periode, carriere);
   const speciale = ouverturePensionSpeciale(moteur, periode, carriere);

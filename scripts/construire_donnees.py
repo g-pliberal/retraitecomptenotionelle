@@ -849,6 +849,7 @@ def _champs_du_paquet(p) -> dict:
                 "surcote_par_trimestre": p.surcote_par_trimestre,
                 "surcote_bareme": p.surcote_bareme,
                 "majoration_apres_age": p.majoration_apres_age,
+                "regles_de_l_anticipation": p.regles_de_l_anticipation,
                 "abattement_points": p.abattement_points,
                 "surcote_points": p.surcote_points,
                 "surcote_age_debut": p.surcote_age_debut,

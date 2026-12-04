@@ -532,6 +532,12 @@ class PeriodeRegime:
     #: fiche datée qui la porte (``majoration_apres_age_crpcen``, décret
     #: n° 90-1215, article 85), ou ``None``.
     majoration_apres_age: str | None
+    #: L'ANTICIPATION de la pension avant l'âge de liquidation : la fiche datée
+    #: qui la porte (``cafat_pension_de_base``, délibération n° 458, articles
+    #: 1er à 4), dont la version de la date d'effet dit l'âge de liquidation,
+    #: la limite en trimestres, l'abattement et la durée qui l'annule, ou
+    #: ``None``.
+    regles_de_l_anticipation: str | None
     #: Barème d'abattement des régimes en points. ``decote_du_regime_de_base``
     #: applique le coefficient de minoration ci-dessus ; ``agirc_arrco``
     #: applique les coefficients d'anticipation propres à ce régime.
@@ -2124,6 +2130,7 @@ INTERRUPTEURS: dict[str, object] = {
     "bareme_decote": "regime_aligne",
     "surcote_bareme": None,
     "majoration_apres_age": None,
+    "regles_de_l_anticipation": None,
     "abattement_points": "decote_du_regime_de_base",
     "bareme_anticipation": None,
     "points_abattus_a_l_age": False,
@@ -2435,6 +2442,7 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
     ),
     "surcote_bareme": lambda p, lieu: p.get("surcote_bareme"),
     "majoration_apres_age": lambda p, lieu: p.get("majoration_apres_age"),
+    "regles_de_l_anticipation": lambda p, lieu: p.get("regles_de_l_anticipation"),
     "abattement_points": lambda p, lieu: p.get("abattement_points", "decote_du_regime_de_base"),
     "bareme_anticipation": lambda p, lieu: p.get("bareme_anticipation"),
     "points_abattus_a_l_age": lambda p, lieu: bool(p.get("points_abattus_a_l_age", False)),
@@ -3169,6 +3177,9 @@ DRAPEAUX_PAR_GENERATION = (
     "surcote_bareme",
     # De même la fiche datée de la majoration après un âge.
     "majoration_apres_age",
+    # De même la fiche datée de l'anticipation, dont les seuils changent au
+    # jour de la date d'effet.
+    "regles_de_l_anticipation",
     # De même la fiche datée du salaire annuel moyen : une période qui y
     # renvoie lit la version de la date d'effet de chaque pension.
     "regles_du_salaire_annuel_moyen",

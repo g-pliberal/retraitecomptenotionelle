@@ -350,7 +350,12 @@ function premiereOuvertureSous(moteur, carriere, periodes) {
  */
 function droitDeLaDate(moteur, vue, periodes) {
   return JSON.stringify([moteur.carriereLongue.portes(vue),
-    periodes.map(([, periode]) => ouvrirLeDroit.dureeRequise(moteur, periode, vue)[0])]);
+    periodes.map(([, periode]) => ouvrirLeDroit.dureeRequise(moteur, periode, vue)[0]),
+    // L'âge que la fiche de l'anticipation ouvre, dont les seuils changent
+    // dans une même période (la limite de la CAFAT, chaque 1er juillet de
+    // 2009 à 2013).
+    periodes.map(([, periode]) => ouvrirLeDroit.anticipationDeLaFiche(
+      moteur, periode, vue)?.ageOuverture ?? null)]);
 }
 
 /**
@@ -386,7 +391,9 @@ export function ouvertureDe(moteur, carriere, unite) {
     return ouverture;
   }
   let droit = droitDeLaDate(moteur, carriere, courantes);
-  for (let mois = declare.plusMois(1); ouverture.rang > mois.rang; mois = mois.plusMois(1)) {
+  // Le mois même de l'ouverture se relit : la règle qui y vaut peut la
+  // repousser (la CAFAT, dont l'âge de liquidation monte au 1er janvier).
+  for (let mois = declare.plusMois(1); ouverture.rang >= mois.rang; mois = mois.plusMois(1)) {
     const periodes = periodesDeLUnite(moteur, unite, mois);
     const vue = carriere.liquideeAu(mois);
     const duMois = droitDeLaDate(moteur, vue, periodes);

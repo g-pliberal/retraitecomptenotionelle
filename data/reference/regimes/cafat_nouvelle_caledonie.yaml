@@ -39,9 +39,11 @@ inventaire:
     quand la caisse achète les points à la valeur de référence de chaque
     année. Le taux d'avant avril 2009, non lu, que deux avis du conseil
     économique et social font de 13 % (calcul du dépôt), n'est pas
-    porté ; l'anticipation de dix trimestres, avec
-    1,5 % d'abattement par trimestre ou sans abattement à 37 années, n'est
-    pas portée (délibération n° 458, articles 2 à 4) ; taux de 2026
+    porté ; l'anticipation est portée depuis 2009 (délibération n° 458,
+    articles 2 à 4 : vingt puis dix trimestres, 1,5 % d'abattement par
+    trimestre compté sur l'âge, sans abattement avec la durée de la date
+    d'effet), sur la durée de toute la carrière ; celle d'avant 2009, dès 55
+    ans, ne l'est pas ; taux de 2026
     projeté sur toute la période ; plafond de 548 600 FCFP remplacé
     par le plafond national. Le statut `salarie_nouvelle_caledonie` route
     aussi l'Agirc-Arrco du non-cadre, obligatoire depuis le 1er janvier
@@ -56,7 +58,7 @@ structure:
   type_calcul: points
 liquidation:
   - du: 1958-01-01
-    au: 2023-01-01
+    au: 2009-01-01
     age_ouverture: 60
     age_taux_plein: 60
     duree_requise_trimestres: 140
@@ -85,7 +87,48 @@ liquidation:
       n° 12/2008) ; le moteur sert celui de l'année de la liquidation
       aux cotisations revalorisées sur les prix. AVANT 2023 : 60 ans et 35
       années d'activité, « 1,5 % de réduction par trimestre d'anticipation
-      manquant », dans la limite de dix trimestres.
+      manquant », dans la limite de dix trimestres. AVANT 2009 : la
+      pension ne s'ouvre qu'à l'âge de liquidation ; l'anticipation dès 55
+      ans des délibérations n° 300 de 1961 à n° 128 de 1998 n'est pas portée.
+  - du: 2009-01-01
+    au: 2023-01-01
+    age_ouverture: 60
+    age_taux_plein: 60
+    duree_requise_trimestres: 140
+    taux_plein: 1.0
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: 0.015
+    regles_de_l_anticipation: cafat_pension_de_base
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [reversion]
+    notes: >-
+      SOURCE : fiche « La sécurité sociale des salariés en Nouvelle-
+      Calédonie » et fiche de cotisations 2026 du CLEISS, page « Le
+      montant de ma retraite » de la CAFAT (cafat.nc), lues par
+      scripts/fetch/sites_institutionnels.py ; délibérations du congrès,
+      hors JORF. COTISATION 2026 : « retraite : 9,80 % [employeur], 4,20 %
+      [salarié], 14,00 % » jusqu'à 548 600 FCFP par mois (4 597 €, 1,17
+      plafond national — la fiche prend le plafond national). POINTS : «
+      les cotisations que vous avez versées ont été divisées chaque année
+      par une valeur de référence dont le montant est fixé par le conseil
+      d'administration », « la valeur du point retraite est de 256,09
+      F.cfp du 01/04/2026 au 31/03/2027 » ; le rendement de
+      `rendements_points.csv` est celui que le conseil d'administration
+      fixe chaque année, « le rapport entre la valeur de service et la
+      valeur de référence » (Chambre territoriale des comptes de
+      Nouvelle-Calédonie, 2022, p. 62), de 10,35 % en 2015 à 9,00 % en
+      2026, et 12,45 % en 2001 (conseil économique et social, avis
+      n° 12/2008) ; le moteur sert celui de l'année de la liquidation
+      aux cotisations revalorisées sur les prix. AVANT 2023 : 60 ans et 35
+      années d'activité, « 1,5 % de réduction par trimestre d'anticipation
+      manquant ». DEPUIS 2009 : la fiche `cafat_pension_de_base`
+      (version de la date d'effet) ouvre la pension avant l'âge de
+      liquidation, vingt puis dix trimestres plus tôt, abattue de 1,5 % par
+      trimestre compté sur l'âge seul, sans abattement avec 35 ans ou la
+      durée de la table transitoire (délibération n° 458, articles 2 à 4) ;
+      le renvoi ne cite aucun identifiant de texte : la délibération, publiée
+      au JONC, est hors de l'index de la DILA (borne du cliquet des renvois
+      sans texte portée à un, le 4 décembre 2026).
   - du: 2023-01-01
     au: 2024-01-01
     age_ouverture: 60.5
@@ -94,6 +137,7 @@ liquidation:
     taux_plein: 1.0
     salaire_reference: carriere_entiere
     decote_par_trimestre: 0.015
+    regles_de_l_anticipation: cafat_pension_de_base
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion]
     notes: >-
@@ -137,6 +181,7 @@ liquidation:
     taux_plein: 1.0
     salaire_reference: carriere_entiere
     decote_par_trimestre: 0.015
+    regles_de_l_anticipation: cafat_pension_de_base
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion]
     notes: >-
@@ -179,6 +224,7 @@ liquidation:
     taux_plein: 1.0
     salaire_reference: carriere_entiere
     decote_par_trimestre: 0.015
+    regles_de_l_anticipation: cafat_pension_de_base
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion]
     notes: >-
@@ -220,6 +266,7 @@ liquidation:
     taux_plein: 1.0
     salaire_reference: carriere_entiere
     decote_par_trimestre: 0.015
+    regles_de_l_anticipation: cafat_pension_de_base
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion]
     notes: >-

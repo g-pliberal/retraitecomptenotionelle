@@ -863,6 +863,17 @@ champs_periode:
     valeurs: ["majoration_apres_age_crpcen"]
     defaut: null
 
+  regles_de_l_anticipation:
+    description: >-
+      La fiche datée de l'anticipation de la pension avant l'âge de
+      liquidation (CAFAT, délibération n° 458 du 8 janvier 2009, articles 1er
+      à 4). La version de la date d'effet dit l'âge de liquidation, le nombre
+      maximum de trimestres d'anticipation, l'abattement par trimestre, compté
+      sur l'âge seul, et la durée qui l'annule. `null` : aucune.
+    renvoi: true
+    valeurs: ["cafat_pension_de_base"]
+    defaut: null
+
   surcote_bareme:
     description: >-
       Barème DATÉ de la surcote, quand le taux dépend de la date à laquelle
