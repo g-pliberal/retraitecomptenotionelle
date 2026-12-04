@@ -309,3 +309,145 @@ def test_avant_1985_seules_les_annees_a_temps_complet_comptent(s):
     # temps complet s'ouvre.
     plein = _institutrice(s, 1928, 35.0, 55.0)
     assert _avantage(s.scenario_actuel.calculer(plein)).debut == DateMois(1983, 2)
+
+
+# Les dispenses d'âge. Le décret n° 81-234 rend les conditions d'âge
+# « pas opposables » au maître en incapacité permanente que la commission de
+# réforme constate, et « aux femmes et aux mères de famille » : mère de trois
+# enfants, ou dont le conjoint est atteint d'une infirmité qui l'empêche
+# d'exercer toute profession (article 2, troisième alinéa, du décret
+# n° 80-7) ; le titre Ier ne s'applique qu'au 1er septembre 1982 (article
+# 12) ; l'incapacité permanente dispense aussi des quinze ans de services
+# (article 1er, troisième alinéa). Depuis le 29 juillet 2006, R. 914-123, 2°
+# et 3° : l'incapacité permanente, de même (R. 914-121, 2°), et les cas des 3° et 4° du I de L. 24 du code des pensions — le parent de
+# trois enfants, le fonctionnaire dont le conjoint est infirme — et de
+# R. 37 ; depuis 2011, le parent de trois enfants qui en réunit les
+# conditions avant 2012 (III de l'article 44 de la loi n° 2010-1330). Le
+# maître en tient la minoration de l'enseignant public dans le même cas.
+
+ENFANTS = ["1970-03", "1972-06", "1975-09"]
+
+
+def _mere(s, naissance: int, entree: float, depart: float, enfants, **options):
+    return Carriere.depuis_parcours(
+        annee_naissance=naissance, sexe="F", metiers=[Metier(MAITRE, entree, 1.0)],
+        age_liquidation=depart, macro=s.macro, mois_naissance=1, jour_naissance=15,
+        nombre_enfants=len(enfants), naissances_enfants=enfants, **options)
+
+
+def _servis(resultat):
+    return [p for p in resultat.prestations_temporaires
+            if p.code == "retrep_avantage_temporaire"]
+
+
+def test_la_mere_de_trois_enfants_part_a_cinquante_ans_en_1995(s):
+    # Née en janvier 1945, maîtresse depuis 25 ans, trois enfants : partie à
+    # 50 ans en février 1995 (version `decret_de_1993`). Sans minoration
+    # avant 2006, l'avantage court jusqu'au taux plein du régime général, à
+    # 65 ans, en février 2010.
+    avantage = _avantage(s.scenario_actuel.calculer(_mere(s, 1945, 25.0, 50.0, ENFANTS)))
+    assert (avantage.debut, avantage.fin) == (DateMois(1995, 2), DateMois(2010, 2))
+    assert avantage.paliers[0].taux == pytest.approx(1.0)
+
+
+def test_sans_ses_trois_enfants_rien_a_cinquante_ans(s):
+    assert not _servis(s.scenario_actuel.calculer(_mere(s, 1945, 25.0, 50.0, ENFANTS[:2])))
+
+
+def test_la_dispense_attend_le_1er_septembre_1982(s):
+    # Les articles 13 et 14 n'admettent jusque-là que les maîtres « âgés
+    # d'au moins » leur âge transitoire : la mère de trois enfants née en
+    # janvier 1932, partie à 50 ans en février 1982, n'a rien ; partie à
+    # 50 ans et 9 mois, le 1er novembre 1982, elle a l'avantage.
+    enfants = ["1957-03", "1959-06", "1962-09"]
+    assert not _servis(s.scenario_actuel.calculer(_mere(s, 1932, 25.0, 50.0, enfants)))
+    tard = _avantage(s.scenario_actuel.calculer(_mere(s, 1932, 25.0, 50.75, enfants)))
+    assert tard.debut == DateMois(1982, 11)
+
+
+def test_en_2009_la_mere_garde_la_minoration_de_l_annee_des_conditions(s):
+    # Née en janvier 1955, maîtresse depuis 25 ans (1980), trois enfants nés
+    # en 1980, 1982 et 1985 : quinze ans de services en 1995, l'année où
+    # elle réunit les conditions du 3° du I de L. 24, que l'article 66 de la
+    # loi n° 2003-775 retient pour la décote de l'enseignante publique :
+    # aucune avant 2006. Partie à 54 ans en février 2009 (version
+    # `decret_de_2006`) : l'avantage, sans minoration, court jusqu'à ce que
+    # la décote du régime général soit nulle, à 67 ans, en février 2022.
+    enfants = ["1980-03", "1982-06", "1985-09"]
+    avantage = _avantage(s.scenario_actuel.calculer(_mere(s, 1955, 25.0, 54.0, enfants)))
+    assert (avantage.debut, avantage.fin) == (DateMois(2009, 2), DateMois(2022, 2))
+    assert avantage.paliers[0].taux == pytest.approx(1.0)
+
+
+def test_depuis_2011_les_conditions_reunies_avant_2012(s):
+    # Le troisième enfant né en 2012 : la mère n'a plus rien sans l'âge
+    # (III de l'article 44 de la loi n° 2010-1330). Née en janvier 1965,
+    # maîtresse depuis 25 ans, partie à 50 ans en février 2015.
+    tard = ["1995-03", "1998-06", "2012-09"]
+    assert not _servis(s.scenario_actuel.calculer(_mere(s, 1965, 25.0, 50.0, tard)))
+    tot = ["1995-03", "1998-06", "2001-09"]
+    avantage = _avantage(s.scenario_actuel.calculer(_mere(s, 1965, 25.0, 50.0, tot)))
+    assert avantage.debut == DateMois(2015, 2)
+
+
+def test_le_maitre_dont_l_epouse_est_infirme_depuis_2006(s):
+    # Le 4° du I de L. 24, que R. 914-123 ouvre au maître depuis 2006 : né
+    # en janvier 1952, maître depuis 25 ans, son épouse invalide depuis
+    # 2005, parti à 56 ans en février 2008. Avant 2006, la dispense n'était
+    # que des « femmes et mères de famille » : né en janvier 1948, parti à
+    # 56 ans en février 2004, il n'a rien.
+    epouse = {"naissance": "1953-03", "sexe": "F", "mariage": "1975-06",
+              "ressources": 0.0, "invalidite": "2003-05"}
+
+    def maitre(naissance):
+        return Carriere.depuis_parcours(
+            annee_naissance=naissance, sexe="H", metiers=[Metier(MAITRE, 25.0, 1.0)],
+            age_liquidation=56.0, macro=s.macro, mois_naissance=1, jour_naissance=15,
+            conjoint=epouse)
+
+    assert _avantage(s.scenario_actuel.calculer(maitre(1952))).debut == DateMois(2008, 2)
+    assert not _servis(s.scenario_actuel.calculer(maitre(1948)))
+
+
+def test_l_incapacite_permanente_sans_age_ni_duree(s):
+    # Née en janvier 1953, maîtresse depuis 45 ans, que la commission de
+    # réforme reconnaît inapte à ses fonctions à 55 ans, en février 2008 :
+    # dix ans de services, l'âge de 55 ans ; l'un et l'autre ne sont plus
+    # opposables (R. 914-121, 2°, et R. 914-123, 2°). L'enseignante publique
+    # radiée pour invalidité n'a pas de décote (L. 14, I) : aucune
+    # minoration.
+    radiee = {"pension": None, "inaptitude": False,
+              "radiation": {"age": 55.0, "imputable": False, "taux": 70}}
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1953, sexe="F", metiers=[Metier(MAITRE, 45.0, 1.0)],
+        age_liquidation=55.0, macro=s.macro, mois_naissance=1, jour_naissance=15,
+        invalidite=radiee)
+    avantage = _avantage(s.scenario_actuel.calculer(carriere))
+    assert avantage.debut == DateMois(2008, 2)
+    assert avantage.paliers[0].taux == pytest.approx(1.0)
+    # Avant 2006, de même (décret n° 80-7, article 1er, troisième alinéa,
+    # que le décret n° 81-234 écrit) : dix ans, servie dès février 1998.
+    avant = Carriere.depuis_parcours(
+        annee_naissance=1943, sexe="F", metiers=[Metier(MAITRE, 45.0, 1.0)],
+        age_liquidation=55.0, macro=s.macro, mois_naissance=1, jour_naissance=15,
+        invalidite=radiee)
+    assert _avantage(s.scenario_actuel.calculer(avant)).debut == DateMois(1998, 2)
+
+
+def test_le_troisieme_enfant_ne_apres_le_depart_ne_dispense_de_rien(s):
+    # Relecture sur Fable 5.2. Née en janvier 1945, maîtresse depuis 25 ans,
+    # partie à 40 ans en février 1985, son troisième enfant né en 1987 : elle
+    # n'était pas « mère de trois enfants » à son départ.
+    enfants = ["1972-03", "1975-06", "1987-09"]
+    assert not _servis(s.scenario_actuel.calculer(_mere(s, 1945, 25.0, 40.0, enfants)))
+
+
+def test_le_conjoint_epouse_apres_le_depart_ne_dispense_de_rien(s):
+    # Relecture sur Fable 5.2 : mariage en 2010, départ en février 2008.
+    epouse = {"naissance": "1953-03", "sexe": "F", "mariage": "2010-06",
+              "ressources": 0.0, "invalidite": "2003-05"}
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1952, sexe="H", metiers=[Metier(MAITRE, 25.0, 1.0)],
+        age_liquidation=56.0, macro=s.macro, mois_naissance=1, jour_naissance=15,
+        conjoint=epouse)
+    assert not _servis(s.scenario_actuel.calculer(carriere))

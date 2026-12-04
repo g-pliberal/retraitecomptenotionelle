@@ -23,9 +23,23 @@
  * active des fonctionnaires (R. 914-123, 1°). Sa minoration est alors celle
  * de l'instituteur titulaire du public, dont l'emploi est de catégorie active.
  *
+ * Les conditions d'âge ne sont pas opposables, depuis le 1er septembre 1982
+ * (décret n° 80-7, article 2, troisième alinéa, que le décret n° 81-234
+ * ajoute), au maître en incapacité permanente, qui n'a pas non plus de durée
+ * de services à justifier (article 1er, troisième alinéa), à la mère de trois
+ * enfants et à la femme dont le conjoint est infirme ; depuis le 29 juillet
+ * 2006, au maître en incapacité permanente, de même, et à qui remplit
+ * les conditions des 3° et 4° du I de L. 24 du code des pensions et de R. 37
+ * (R. 914-121, 2°, et R. 914-123). Le parent de trois enfants en est lu dans
+ * la fiche du fonctionnaire (`ouvrir.departParentTroisEnfants`), sur
+ * l'enseignant public que serait le maître, dont il tient aussi la
+ * minoration de l'année des conditions.
+ *
  * Ce que ce module ne lit pas encore : les services d'instituteur titulaire du
  * public et ceux du premier degré hors échelle qui complètent les quinze ans
- * jusqu'en 2006, la limite d'âge minorée de R. 914-128, les dispenses d'âge,
+ * jusqu'en 2006, la limite d'âge minorée de R. 914-128, les dispenses de la
+ * mère d'un enfant invalide à 80 % et de la femme elle-même infirme hors
+ * incapacité constatée, l'âge abaissé du maître handicapé (L. 24, I, 5°),
  * la majoration de D. 351-1-4,
  * la réversion de 1981 à 2006, la durée limitée aux seuls services quand la
  * carrière en compte d'autres, et les lettres ministérielles qui neutralisent
@@ -38,6 +52,7 @@ import * as liquidation from "./liquidation.js";
 import * as compter from "./compter.js";
 import * as liquider from "./liquider.js";
 import * as ouvrir from "./ouvrir.js";
+import * as invalidite from "./invalidite.js";
 
 /** La fiche du régime. */
 export const FICHE_DU_RETREP = "retrep_avantages_temporaires";
@@ -57,6 +72,9 @@ export const STATUTS_DU_MAITRE = Object.freeze([STATUT_DU_MAITRE, STATUT_DE_L_IN
  */
 const CLASSEMENT_DE_L_INSTITUTEUR = "active";
 const INSTITUTEUR_DU_PUBLIC = "fonctionnaire_etat_actif";
+
+/** L'enseignant titulaire du public des autres maîtres, sédentaire. */
+const ENSEIGNANT_DU_PUBLIC = "fonctionnaire_etat";
 
 /** Le code de la prestation temporaire que le résultat porte. */
 export const CODE_DE_L_AVANTAGE = "retrep_avantage_temporaire";
@@ -220,10 +238,10 @@ export class Avantage {
  * la loi n° 2003-775, par trimestre manquant, sur la durée tous régimes.
  */
 function minorationDuPublic(moteur, carriere, trimestres) {
-  const regime = moteur.catalogue.contient(FONCTION_PUBLIQUE)
-    ? moteur.catalogue.obtenir(FONCTION_PUBLIQUE) : null;
-  const periode = regime === null ? null : periodeDeLiquidation(regime, carriere.dateLiquidation);
-  if (periode === null || periode === undefined) {
+  const periode = periodeDuPublic(moteur, carriere);
+  // L'enseignant public radié pour invalidité n'a pas de décote (L. 14, I).
+  if (periode === null
+      || invalidite.retraitePourInvalidite(moteur, FONCTION_PUBLIQUE, carriere) !== null) {
     return 0.0;
   }
   const [coefficient, ageAnnulation] = liquider.decoteOpposable(
@@ -241,14 +259,78 @@ function minorationDuPublic(moteur, carriere, trimestres) {
 }
 
 /**
- * La carrière de l'instituteur titulaire du public que serait le maître de
- * l'échelle : ses services sur l'échelle, servis dans l'emploi de catégorie
- * active ; ce que la minoration du public lit (R. 914-125).
+ * La carrière de l'enseignant titulaire du public que serait le maître : ses
+ * services de maître servis dans un emploi sédentaire de l'État, et, quand
+ * il remplit la condition de l'échelle (`echelle`), ceux sur l'échelle dans
+ * l'emploi d'instituteur, de catégorie active ; ce que la minoration du
+ * public lit (R. 914-125), et le départ du parent de trois enfants.
  */
-function instituteurDuPublic(carriere) {
+function enseignantDuPublic(carriere, echelle) {
+  const emplois = {
+    [STATUT_DU_MAITRE]: ENSEIGNANT_DU_PUBLIC,
+    [STATUT_DE_L_INSTITUTEUR]: echelle ? INSTITUTEUR_DU_PUBLIC : ENSEIGNANT_DU_PUBLIC,
+  };
   return carriere.avecLignes(carriere.lignes.map((ligne) => (
-    ligne.affiliation === STATUT_DE_L_INSTITUTEUR
-      ? new AnneeCarriere({ ...ligne, affiliation: INSTITUTEUR_DU_PUBLIC }) : ligne)));
+    ligne.affiliation in emplois
+      ? new AnneeCarriere({ ...ligne, affiliation: emplois[ligne.affiliation] }) : ligne)));
+}
+
+/** La période du régime des fonctionnaires de l'État au départ ; null sans elle. */
+function periodeDuPublic(moteur, carriere) {
+  if (!moteur.catalogue.contient(FONCTION_PUBLIQUE)) {
+    return null;
+  }
+  return periodeDeLiquidation(moteur.catalogue.obtenir(FONCTION_PUBLIQUE),
+    carriere.dateLiquidation) ?? null;
+}
+
+/** L'incapacité permanente d'exercer, que la commission de réforme constate. */
+function incapable(carriere, parametres) {
+  return (parametres.dispenses_d_age?.cas ?? []).includes("incapacite_permanente")
+    && carriere.radiationPourInvalidite !== null
+    && carriere.radiationPourInvalidite !== undefined;
+}
+
+/**
+ * Le cas qui rend l'âge inopposable au départ, ou null (`dispenses_d_age` de
+ * la version) : l'incapacité permanente ; le parent de trois enfants, dont
+ * la fiche du fonctionnaire dit les conditions (L. 24, I, 3°, et R. 37 ; III
+ * de l'article 44 de la loi n° 2010-1330) ; le conjoint infirme au départ,
+ * de la femme seule jusqu'en 2006 (« aux femmes et aux mères de famille »),
+ * de tout maître depuis (L. 24, I, 4°).
+ */
+export function dispense(moteur, carriere, parametres, jumeau) {
+  const dispenses = parametres.dispenses_d_age;
+  const date = dateDEffet(carriere);
+  if (dispenses === undefined || dispenses === null || date === null
+      || (dispenses.depuis !== undefined && String(dispenses.depuis) > date)) {
+    return null;
+  }
+  const cas = new Set(dispenses.cas);
+  if (incapable(carriere, parametres)) {
+    return "incapacite_permanente";
+  }
+  if (cas.has("trois_enfants")) {
+    const periode = periodeDuPublic(moteur, jumeau);
+    const parent = periode === null ? null
+      : ouvrir.departParentTroisEnfants(moteur, periode, jumeau);
+    // Les conditions réunies au départ : le troisième enfant né après ne
+    // dispense de rien.
+    if (parent !== null && parent.ageOuverture <= carriere.age_liquidation + EPSILON) {
+      return "trois_enfants";
+    }
+  }
+  // Le conjoint, marié au départ, infirme depuis.
+  const conjoint = carriere.conjoint;
+  const infirmite = conjoint?.invalidite ?? null;
+  if (infirmite !== null && String(infirmite) <= date
+      && (conjoint.mariage === null || conjoint.mariage === undefined
+        || String(conjoint.mariage) <= date)
+      && (cas.has("conjoint_infirme")
+        || (cas.has("conjoint_infirme_de_la_femme") && carriere.sexe === "F"))) {
+    return "conjoint_infirme";
+  }
+  return null;
 }
 
 /**
@@ -321,9 +403,14 @@ function examinerSansMemoire(moteur, carriere) {
   if (parametres.services_requis_ans === undefined) {
     return null;
   }
+  // Le maître en incapacité permanente n'a pas de durée à justifier (décret
+  // n° 80-7, article 1er, troisième alinéa ; R. 914-121, 2°).
+  const sansDuree = incapable(carriere, parametres)
+    && parametres.dispenses_d_age.incapacite_sans_duree_de_services === true;
   const ageDesServices = carriere.ageDeService([...STATUTS_DU_MAITRE],
     Number(parametres.services_requis_ans));
-  if (ageDesServices === null || ageDesServices > carriere.age_liquidation + EPSILON) {
+  if (!sansDuree
+      && (ageDesServices === null || ageDesServices > carriere.age_liquidation + EPSILON)) {
     return null;
   }
   // Le maître doit être sous contrat ou agréé quand il demande l'avantage
@@ -336,20 +423,21 @@ function examinerSansMemoire(moteur, carriere) {
   const commun = ageDOuverture(moteur, carriere, parametres);
   const instituteur = ageDeLInstituteur(moteur, carriere, parametres);
   const ouvert = (age) => age !== null && carriere.age_liquidation + EPSILON >= age;
-  if (!ouvert(commun) && !ouvert(instituteur)) {
+  const echelle = instituteur !== null;
+  // L'enseignant titulaire du public né la même année : l'instituteur, de
+  // catégorie active, pour le maître de l'échelle ; ses services y sont
+  // lus comme ceux de cet emploi.
+  const jumeau = enseignantDuPublic(carriere, echelle);
+  if (!ouvert(commun) && !ouvert(instituteur)
+      && dispense(moteur, carriere, parametres, jumeau) === null) {
     return null;
   }
-  const echelle = instituteur !== null;
   // La durée tous régimes du départ, et celle que le régime général demande
   // à la génération : ce qui date la fin, sans liquider.
   const trimestres = carriere.trimestresActuels;
   const periodeGenerale = periodeDeLiquidation(moteur.catalogue.obtenir(REGIME_GENERAL),
     carriere.dateLiquidation);
   const [requis] = ouvrir.dureeRequise(moteur, periodeGenerale, carriere);
-  // L'enseignant titulaire du public né la même année : l'instituteur, de
-  // catégorie active, pour le maître de l'échelle ; ses services y sont
-  // lus comme ceux de cet emploi.
-  const jumeau = echelle ? instituteurDuPublic(carriere) : carriere;
   const minoration = parametres.minoration === "enseignant_titulaire_du_public"
     ? minorationDuPublic(moteur, jumeau, trimestres) : 0.0;
   const ageFin = ageDeLaFin(moteur, carriere, trimestres, requis, minoration);

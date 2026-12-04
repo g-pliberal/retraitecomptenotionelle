@@ -316,6 +316,10 @@ versions:
           titre Ier « entrera en application le 1er septembre 1982 » (article 12), que les
           articles 13 et 14 n'écartent que jusque-là
       services_requis_ans: 15
+      dispenses_d_age:
+        depuis: '1982-09-01'
+        cas: [incapacite_permanente, trois_enfants, conjoint_infirme_de_la_femme]
+        incapacite_sans_duree_de_services: true
       services_echelle_a_temps_complet: true
     borne: >-
       le décret n° 81-234 « ENTRERA EN VIGUEUR LE 01-01-1981 », publié au Journal officiel
@@ -438,6 +442,9 @@ versions:
       age_ouverture:
       - {depuis: "1985-06-11", echelle_des_instituteurs: 55, autres: 60}
       services_requis_ans: 15
+      dispenses_d_age:
+        cas: [incapacite_permanente, trois_enfants, conjoint_infirme_de_la_femme]
+        incapacite_sans_duree_de_services: true
     borne: >-
       le décret n° 85-586, publié au Journal officiel du 11 juin 1985, ne dit pas sa date
       d'effet : la fiche le date de sa publication, comme LEGI le décret n° 93-1156 ;
@@ -515,6 +522,9 @@ versions:
       age_ouverture:
       - {depuis: "1993-10-12", echelle_des_instituteurs: 55, autres: 60}
       services_requis_ans: 15
+      dispenses_d_age:
+        cas: [incapacite_permanente, trois_enfants, conjoint_infirme_de_la_femme]
+        incapacite_sans_duree_de_services: true
     borne: le décret n° 93-1156, publié au Journal officiel du 12 octobre 1993 et en vigueur ce jour-là (LEGI)
     ouverture: >-
       soixante ans ; cinquante-cinq ans pour quinze années sur l'échelle des instituteurs,
@@ -591,6 +601,9 @@ versions:
       age_ouverture:
       - {depuis: "2005-01-01", echelle_des_instituteurs: 55, autres: 60}
       services_requis_ans: 15
+      dispenses_d_age:
+        cas: [incapacite_permanente, trois_enfants, conjoint_infirme_de_la_femme]
+        incapacite_sans_duree_de_services: true
       trimestres_de_proratisation: 160
     borne: >-
       les dossiers « liquidés depuis le 1er janvier 2005 », que l'instruction fait
@@ -752,6 +765,9 @@ versions:
       age_ouverture:
       - {depuis: "2006-07-29", echelle_des_instituteurs: 55, autres: 60}
       services_requis_ans: 15
+      dispenses_d_age:
+        cas: [incapacite_permanente, trois_enfants, conjoint_infirme]
+        incapacite_sans_duree_de_services: true
       minoration: enseignant_titulaire_du_public
     borne: >-
       le décret n° 2006-933, publié au Journal officiel du 29 juillet 2006 et en vigueur ce
@@ -889,6 +905,9 @@ versions:
   contenu:
     parametres:
       services_requis_ans: 15
+      dispenses_d_age:
+        cas: [incapacite_permanente, trois_enfants, conjoint_infirme]
+        incapacite_sans_duree_de_services: true
       minoration: enseignant_titulaire_du_public
       age_ouverture_par_naissance:
       - {nes_depuis: null, ans: 60, mois: 0}
@@ -1027,6 +1046,9 @@ versions:
        texte: JORFARTI000026348441}
     parametres:
       services_requis_ans: 15
+      dispenses_d_age:
+        cas: [incapacite_permanente, trois_enfants, conjoint_infirme]
+        incapacite_sans_duree_de_services: true
       minoration: enseignant_titulaire_du_public
     borne: >-
       le décret n° 2012-1023, publié au Journal officiel du 6 septembre 2012, « entre en
@@ -1119,6 +1141,9 @@ versions:
        texte: LEGIARTI000024685069}
     parametres:
       services_requis_ans: 15
+      dispenses_d_age:
+        cas: [incapacite_permanente, trois_enfants, conjoint_infirme]
+        incapacite_sans_duree_de_services: true
       minoration: enseignant_titulaire_du_public
     borne: >-
       les pensions « prenant effet à compter du 1er septembre 2023 » (décret n° 2023-435,
@@ -1268,7 +1293,23 @@ sources:
     Les dispenses d'âge de 1981 (incapacité permanente, mères de famille, femme infirme)
     sont au titre Ier, que l'article 12 du décret n° 80-7 n'applique qu'au 1er septembre
     1982, quand les articles 13 et 14 exigent jusque-là des maîtres « âgés d'au moins »
-    leur âge transitoire : leur effet de 1981 à août 1982 n'est pas établi.
+    leur âge transitoire : leur effet de 1981 à août 1982 n'est pas établi. Le moteur les
+    ouvre au 1er septembre 1982 (`dispenses_d_age.depuis`), à la lettre des articles 13
+    et 14 ; la pratique de la caisse décide.
+  - >-
+    Les dispenses d'âge que le moteur lit (`dispenses_d_age`) : l'incapacité permanente
+    constatée, que la saisie dit par la radiation pour invalidité au départ ; la mère de
+    trois enfants, puis le parent du 3° du I de L. 24 et du III de l'article 44 de la loi
+    n° 2010-1330, dont la fiche depart_anticipe_parents_trois_enfants dit les conditions,
+    lues sur l'enseignant public que serait le maître, dont il tient aussi la minoration ;
+    le conjoint infirme au départ, de la femme seule jusqu'en 2006. Ni la mère d'un enfant
+    invalide à 80 %, ni la femme elle-même infirme hors incapacité constatée, ni l'âge
+    abaissé du maître handicapé (L. 24, I, 5°), ni la pension d'invalidité du régime
+    général qui exclut l'avantage (articles 5 et 8 du décret n° 80-7). La minoration du
+    maître dont le conjoint est infirme se lit à l'année du départ ; R. 914-125 vise
+    l'enseignant public « bénéficiant des mêmes conditions d'ouverture des droits », que
+    l'article 66 de la loi n° 2003-775 lirait peut-être à l'année où ces conditions sont
+    réunies : non tranché.
   - >-
     Le salaire de référence de l'avantage : « les règles suivies par le régime général »
     ne disent pas si le salaire annuel moyen se prend sur toute la carrière au régime

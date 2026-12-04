@@ -461,9 +461,12 @@ l'Institut des politiques publiques (PENSIPP). Écarts connus :
   (fiche `retrep_avantages_temporaires`) ne l'est qu'en partie : le maître « à
   soixante ans » sous contrat, avec quinze ans de services, le touche au taux
   plein, minoré depuis 2006, et sa pension du régime général ne part qu'à sa
-  fin ; ni l'échelle des instituteurs et ses âges anticipés, ni les dispenses
-  d'âge, ni la majoration pour enfants, ni la réversion de 1981 à 2006, ni la
-  durée réduite aux seuls services d'une carrière mêlée. Il lit la fin
+  fin ; le maître de l'échelle des instituteurs, à ses âges anticipés ; sans
+  condition d'âge depuis le 1er septembre 1982, l'incapacité permanente, la
+  mère de trois enfants et le conjoint infirme. Ni la mère d'un enfant
+  invalide, ni l'âge abaissé du maître handicapé, ni la majoration pour
+  enfants, ni la réversion de 1981 à 2006, ni la durée réduite aux seuls
+  services d'une carrière mêlée. Il lit la fin
   de l'indemnisation du chômage, qui borne les trimestres assimilés (fiche
   `fin_indemnisation_chomage`) ; la date d'effet est celle que la saisie
   déclare : il n'oblige pas l'allocataire du revenu de solidarité active à
