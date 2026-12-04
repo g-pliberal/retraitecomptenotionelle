@@ -29,18 +29,18 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 
 - Confrontées à au moins un exemple officiel : **70 sur 335** (232 exemples : 224 reproduits, 8 en écart connu, section 2).
 - Citées dans le code par leur identifiant : **157 sur 335**. Le lien entre une règle et le code qui l'applique n'existe pas encore pour les autres.
-- Désignées par les interrupteurs des fichiers de régime : **63 sur 335**, par 1 058 renvois ; chacune déclare la valeur que le moteur lit (`code.interrupteurs`) et dit ce qu'il en fait.
+- Désignées par les interrupteurs des fichiers de régime : **63 sur 335**, par 1 064 renvois ; chacune déclare la valeur que le moteur lit (`code.interrupteurs`) et dit ce qu'il en fait.
 - Mûres, sans rien qui manque à leur contrat : **250 sur 335**. Une fiche tirée d'un registre ne sait pas encore son domaine, ses régimes, son étape ni ses versions : ce qui lui manque est à faire (section 3).
-- Découpées en versions : **275 sur 335**, soit 1225 versions, dont 205 supposées ; le partage des versions se contrôle sur chacune.
-- Réformes du calendrier : 127, dont 10 déclarées non appliquées.
+- Découpées en versions : **275 sur 335**, soit 1231 versions, dont 205 supposées ; le partage des versions se contrôle sur chacune.
+- Réformes du calendrier : 127, dont 11 déclarées non appliquées.
 
 **La carte de justesse** (`src/retraite_notionnelle/noyau/justesse.py`, action 194). L'état de la carte des règles, ci-dessus, est un mot que la fiche déclare ; celui-ci se calcule depuis les preuves, et personne ne l'écrit. Une partie est une règle sur une période : une version de fiche, ou la fiche entière tant qu'elle n'est pas découpée. Elle est prouvée quand son texte est lu avec sa trace et qu'une grille indépendante — des valeurs attendues posées depuis le seul texte, sans lire le code, sur chaque seuil de la règle — est verte ; un exemple officiel, un autre moteur ou le simulateur d'une caisse en sont des témoins, qui ne prouvent pas seuls.
 
-**22 parties prouvées sur 1285**, dont 10 avec témoin et 12 au texte seul. 33 fausses (section 2), 797 approchées, 307 non vérifiées, 126 hors champ. Un cliquet tient les parties prouvées (`tests/cliquets_de_justesse/prouvees.yaml`) : aucune ne recule sans le dire.
+**22 parties prouvées sur 1291**, dont 10 avec témoin et 12 au texte seul. 33 fausses (section 2), 803 approchées, 307 non vérifiées, 126 hors champ. Un cliquet tient les parties prouvées (`tests/cliquets_de_justesse/prouvees.yaml`) : aucune ne recule sans le dire.
 
 | Famille de régimes | Parties | Prouvées | Fausses | Approchées | Non vérifiées | Hors champ | Texte tracé | Témoignées par un exemple officiel |
 |---|---|---|---|---|---|---|---|---|
-| salariés du privé, régimes de base | 410 | 22 | 6 | 209 | 94 | 79 | 185 | 49 |
+| salariés du privé, régimes de base | 416 | 22 | 6 | 215 | 94 | 79 | 191 | 49 |
 | salariés du privé, complémentaires | 205 | 13 | 1 | 134 | 52 | 5 | 79 | 24 |
 | fonction publique | 305 | 13 | 7 | 162 | 94 | 29 | 125 | 36 |
 | artisans, commerçants et autres non-salariés | 249 | 20 | 4 | 154 | 56 | 15 | 97 | 46 |
@@ -49,9 +49,9 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 | régimes spéciaux | 324 | 22 | 16 | 195 | 75 | 16 | 115 | 33 |
 | retraite additionnelle, en capitalisation | 40 | 5 | 3 | 11 | 10 | 11 | 9 | 13 |
 | sans famille | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
-| toute la carte | 1285 | 22 | 33 | 797 | 307 | 126 | 548 | 94 |
+| toute la carte | 1291 | 22 | 33 | 803 | 307 | 126 | 554 | 94 |
 
-Une partie compte dans chaque famille de ses régimes, et une fois dans le total. Parmi les 1285 parties, 205 sont des versions supposées, qu'aucune grille ne peut prouver tant que leur texte n'est pas retrouvé ; 56 ont un exemple officiel que leur fiche cite sans dire pour quelle version, et qui ne témoigne donc pour aucune. Les confrontations aux autres moteurs que 43 fiches racontent en prose ne valent pas témoin : rien n'y dit, cas par cas, ce qui concorde. La carte ne connaît encore que les règles : les barèmes, les régimes de bout en bout, les cas types et les totaux n'y ont pas leurs preuves (section 4).
+Une partie compte dans chaque famille de ses régimes, et une fois dans le total. Parmi les 1291 parties, 205 sont des versions supposées, qu'aucune grille ne peut prouver tant que leur texte n'est pas retrouvé ; 56 ont un exemple officiel que leur fiche cite sans dire pour quelle version, et qui ne témoigne donc pour aucune. Les confrontations aux autres moteurs que 43 fiches racontent en prose ne valent pas témoin : rien n'y dit, cas par cas, ce qui concorde. La carte ne connaît encore que les règles : les barèmes, les régimes de bout en bout, les cas types et les totaux n'y ont pas leurs preuves (section 4).
 
 **Un autre moteur, quantité par quantité.** TRAJECTOiRE (3.3.2) rejoue 85 carrières (`tests/temoins/trajectoire_3/ecarts.json`, `scripts/confronter_trajectoire.py`) : **529 quantités sur 818** concordent. Un écart n'est pas une erreur du dépôt, seul le texte tranche ; il dit où relire. Chaque cas est une carrière entière, que rien ne rattache encore à une règle : ce tableau ne change l'état d'aucune partie.
 
@@ -133,10 +133,10 @@ Non gardées : `complement_differentiel_rco / avant_le_complement`, `complement_
 
 | Statut | Rédactions |
 |---|---|
-| rattachées à une version | 2 504 |
-| sans effet | 174 |
+| rattachées à une version | 2 509 |
+| sans effet | 177 |
 | à rattacher | 622 |
-| à examiner | 6 184 |
+| à examiner | 6 176 |
 | sans statut | 9 045 |
 
 **La personne** (§ 5) : une chronologie de faits datés, dans un réseau de personnes — aujourd'hui l'assuré, ses enfants et son conjoint —, que le relevé et le parcours déclarent (`src/retraite_notionnelle/chronologie.py`, et son jumeau). La carrière que le moteur liquide en est la vue. Ce que la saisie ne dit pas est présumé : 33 présomptions au vocabulaire, dont 3 posent leur fait dans la chronologie ; les autres s'appliquent dans le code, jusqu'à l'étape qui posera le leur.
@@ -177,7 +177,7 @@ Non gardées : `complement_differentiel_rco / avant_le_complement`, `complement_
 | `pas_de_periode_assimilee` | aucune | `apprentissage`, `conge_supplementaire_naissance`, `sportifs_haut_niveau`, `stages_formation_professionnelle` | aucune étape encore : les fiches apprentissage, stages_formation_professionnelle, sportifs_haut_niveau et conge_supplementaire_naissance sont pas_encore_modelisee, et le moteur compte comme aujourd'hui. Une période déclarée (chronologie.avec_periodes_assimilees, et son jumeau JavaScript) ou un emploi en apprentissage (l'attribut apprentissage d'un métier) prend la place de la présomption ; son fait entrera à l'étape `compter_les_durees` |
 | `residence_en_france` | en France | `residence_et_minimum_vieillesse` | foyer_et_net (droit/foyer.py), qui ne sert l'allocation de solidarité aux personnes âgées qu'à qui réside en France ; son jumeau JavaScript ; son fait entrera à l'étape `preparer_la_chronologie` |
 
-**Le relevé des droits** (§ 7.2 et 7.6) : pour chaque demande, quatre étapes le construisent, une par module dans `moteur/js/droit/`, chacune écrivant la donnée que son schéma décrit (`data/reference/etapes/`) ; la liquidation du scénario 1 ne lit que lui. Les relevés des 13 cas types, à chacune de leurs générations — 91 relevés —, comptent 23 089 lignes, dont 782 citent la fiche qui les écrit (3 %) et 14 sa version.
+**Le relevé des droits** (§ 7.2 et 7.6) : pour chaque demande, quatre étapes le construisent, une par module dans `moteur/js/droit/`, chacune écrivant la donnée que son schéma décrit (`data/reference/etapes/`) ; la liquidation du scénario 1 ne lit que lui. Les relevés des 13 cas types, à chacune de leurs générations — 91 relevés —, comptent 23 083 lignes, dont 782 citent la fiche qui les écrit (3 %) et 14 sa version.
 
 | Étape | Module | Ce qu'elle écrit | Fiches qui disent l'appliquer |
 |---|---|---|---|
@@ -186,7 +186,7 @@ Non gardées : `complement_differentiel_rco / avant_le_complement`, `complement_
 | `compter_les_durees` | `droit/compter.js` | les trimestres de chaque compte, par régime et par année ; ceux des enfants | `accident_du_travail_periodes_assimilees`, `apprentissage`, `assurance_volontaire_indemnite_de_soins_aux_tuberculeux`, `bonification_cinquieme_icna`, `bonification_cinquieme_militaires`, `bonification_cinquieme_police_penitentiaire`, `bonification_cinquieme_sapeurs_pompiers`, `bonifications_campagne_services_aeriens`, `cnavpl_majoration_duree_assurance`, `cnbf_majoration_duree_assurance`, `conge_supplementaire_naissance`, `cultes_alsace_moselle_services`, `enfants_crpcen`, `enfants_fonction_publique`, `enfants_ieg`, `enfants_ratp`, `enfants_sncf`, `fin_indemnisation_chomage`, `majoration_duree_assurance_enfants`, `majoration_duree_elus_locaux`, `majoration_duree_hospitaliers_actifs`, `majoration_duree_sapeurs_pompiers_volontaires`, `priorite_majorations_enfants`, `rachat_des_periodes_d_indemnite_de_soins_aux_tuberculeux`, `rachat_des_periodes_non_salariees_hors_de_france`, `rachat_des_periodes_salariees_hors_de_france`, `service_civique`, `services_et_duree_fonction_publique`, `sportifs_haut_niveau`, `stages_formation_professionnelle`, `trimestres_au_revenu`, `validation_des_periodes_d_indemnite_de_soins_aux_tuberculeux`, `volontariat_civil_et_international` |
 | `acquerir_les_droits` | `droit/acquerir.js` | les points et les cotisations, la durée plafonnée, les points gratuits | `agirc_arrco_valeur_achat`, `assiette_minimale_agricole`, `assiette_minimale_independants`, `assiette_rco_independants`, `assurance_volontaire_categories`, `assurance_volontaire_continuee`, `assurance_volontaire_non_salaries_hors_de_france`, `assurance_volontaire_parent_charge_de_famille`, `assurance_volontaire_parent_charge_de_famille_assiette`, `assurance_volontaire_salaries_hors_de_france`, `assurance_volontaire_tierce_personne`, `assurance_volontaire_volontaires_de_solidarite_internationale`, `asv_autres_professions_de_sante`, `asv_medecins_ajustement`, `asv_medecins_points`, `carpimko_assiette_2026`, `cavom_assiette_2016`, `cavp_capitalisation`, `chomage_retraite_complementaire`, `cipav_seconde_tranche`, `cnbf_cotisation_forfaitaire`, `cnbf_cotisation_proportionnelle`, `cnbf_droits_de_plaidoirie`, `cotisation_agricole_de_1952`, `cotisation_par_classes_liberales`, `cotisation_rco_agricole_2026`, `cotisation_vieillesse_agricole_avant_2003`, `crpn_cotisation`, `cultes_retraite_complementaire`, `cultes_retraite_complementaire_taux_specifiques`, `cultes_salaire_annuel_moyen`, `droits_apres_la_premiere_pension`, `exoneration_independants_outre_mer`, `financement_chomage_complementaire`, `garantie_minimale_points_agirc`, `igrante_points`, `ipacte_points`, `ircantec_valeurs_point`, `micro_social_abattement`, `organic_conjoints_de_commercants`, `points_agricoles_au_revenu_cadastral`, `points_au_prorata_des_cotisations`, `points_invalidite_independants`, `rachat_des_periodes_de_tierce_personne`, `rafp_assiette_plafond`, `rafp_compte_epargne_temps`, `rafp_cotisation_volontaire_outre_mer`, `rafp_gipa_hors_plafond`, `ravgdt_allocation_viagere`, `rci_seuil_premiere_tranche`, `rco_points_gratuits`, `rco_points_gratuits_66`, `retraite_proportionnelle_msa`, `services_passes_cadres_1974`, `services_passes_generalisation_1973`, `services_passes_outre_mer`, `services_passes_unirs` |
 
-**La liquidation** (§ 7.3, 7.4 et 7.7) : `liquider(demande, état, contexte)`, une fonction pure (`moteur/js/droit/liquidation.js`), enchaîne l'acquisition et trois étapes, et mesure par des liquidations d'essai ce qu'apporte chaque avantage. L'échéancier (`moteur/js/echeancier.js`) l'appelle au départ, applique à l'échéance les deux étapes qui ne liquident rien, et inscrit tout à son journal (`journal.js`) ; le pilote (`pilote.js`) date les départs des cas types sans rien liquider. Les 987 témoins font chacun de 1 à 12 appels de `liquider`, liquidations d'essai comprises, et au plus 6 par départ ; aucun ne dépasse les 6 par départ que le nombre déclaré accorde (§ 7.8).
+**La liquidation** (§ 7.3, 7.4 et 7.7) : `liquider(demande, état, contexte)`, une fonction pure (`moteur/js/droit/liquidation.js`), enchaîne l'acquisition et trois étapes, et mesure par des liquidations d'essai ce qu'apporte chaque avantage. L'échéancier (`moteur/js/echeancier.js`) l'appelle au départ, applique à l'échéance les deux étapes qui ne liquident rien, et inscrit tout à son journal (`journal.js`) ; le pilote (`pilote.js`) date les départs des cas types sans rien liquider. Les 988 témoins font chacun de 1 à 12 appels de `liquider`, liquidations d'essai comprises, et au plus 6 par départ ; aucun ne dépasse les 6 par départ que le nombre déclaré accorde (§ 7.8).
 
 | Étape | Module | Ce qu'elle écrit | Fiches qui disent l'appliquer |
 |---|---|---|---|
@@ -587,7 +587,7 @@ Et 42 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
   | `code` | 10 |
   | `regimes` | 1 |
 
-- **Les textes** : 622 rédactions à rattacher à une version de la fiche qui les cite, 6 184 à examiner, et 9 045 sans statut, que le cliquet tient à 9 045 au plus. Les textes qui en ont le plus : `css` 4 630, `decret_46_2769` 938, `rural` 834, `cpcmr` 544, `decret_90_1215` 313 (`python scripts/textes.py`).
+- **Les textes** : 622 rédactions à rattacher à une version de la fiche qui les cite, 6 176 à examiner, et 9 045 sans statut, que le cliquet tient à 9 045 au plus. Les textes qui en ont le plus : `css` 4 630, `decret_46_2769` 938, `rural` 834, `cpcmr` 544, `decret_90_1215` 313 (`python scripts/textes.py`).
 - **La loi modifiée** (note de décision 0009, sixième cliquet) : 2 rédactions inscrites depuis la pose attendent la réponse d'une fiche, la suite échoue après le 2026-12-16 ; et, d'avant la pose, 0 dont la fiche ne dit rien et 424 qu'elle cite sans y répondre, que le cliquet tient à 0 et 424 au plus (`python scripts/textes.py --sans-reponse`).
 - **Les relectures prévues les plus proches** : 2026-11-30 (`majoration_dix_pour_cent`) ; 2026-12-31 (`age_legal_par_generation`) ; 2026-12-31 (`agirc_arrco_valeur_achat`) ; 2026-12-31 (`carriere_longue`) ; 2026-12-31 (`certification_legi_perimee`).
 - **Les régimes hors champ** : 22, chacun avec sa raison dans l'inventaire.

@@ -18,7 +18,7 @@
   "valeur": "7410986f6c33e1d1"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/02": {
-  "valeur": "16f70abb7f00a267"
+  "valeur": "898b21e6c4fb202e"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/03": {
   "valeur": "1526e81d74f4624e"
@@ -207,7 +207,7 @@
   "valeur": "7e51ed63f14e9c4c"
  },
  "test_grille_large.py::échantillon daté, bâti et simulé": {
-  "valeur": "d8e57839429355be"
+  "valeur": "a32080739b4a013f"
  },
  "test_independants.py::droits au conjoint": {
   "valeur": "e29d586daeeb1097"
@@ -279,25 +279,25 @@
   "valeur": "2d78dc8a08d2992a"
  },
  "test_pont.py::coût des avantages": {
-  "valeur": "761a774f88bd62fd"
+  "valeur": "83600c6dd58251f4"
  },
  "test_pont.py::dates des départs des facteurs de la dépense": {
   "valeur": "3f02fbdd62b702eb"
  },
  "test_pont.py::décomposition des avantages": {
-  "valeur": "ff7f363a26aabbf1"
+  "valeur": "9a963e37112d532a"
  },
  "test_pont.py::grille d'essai du coût": {
   "valeur": "32a0213d3c00f092"
  },
  "test_pont.py::grille d'essai du coût sous la proposition prospective": {
-  "valeur": "ffb8fb9d5def7050"
+  "valeur": "16414c1c8fb1c7e9"
  },
  "test_pont.py::grille d'essai du coût sous le stock acquis": {
-  "valeur": "98b893bc01af9f8f"
+  "valeur": "cbd3e7db9a86db2a"
  },
  "test_pont.py::grille d'essai du coût sous le stock droit_commun": {
-  "valeur": "46a4485244e0e27b"
+  "valeur": "9a2b40274052bf22"
  },
  "test_pont.py::grille d'essai du coût sur des données d'ailleurs": {
   "valeur": "ca2b3e30f072f59f"
@@ -501,7 +501,7 @@
   "valeur": "bfec6ab74c74280e"
  },
  "test_web.py::carrières tirées au hasard/52": {
-  "valeur": "8f9a9817d3bf8812"
+  "valeur": "e187a0dd5b01a1c4"
  },
  "test_web.py::carrières tirées au hasard/53": {
   "valeur": "df76562f51f6705c"

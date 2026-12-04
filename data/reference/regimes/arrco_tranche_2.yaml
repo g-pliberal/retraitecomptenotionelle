@@ -147,11 +147,24 @@ cotisation:
     assiette: tranche_2_arrco
     taux_cotisation_retraite: 0.025
     part_salariale: 0.4   # OpenFisca, barème salarié / employeur
+    affiliation_des_l_age: 21   # accord de 1961, annexe I, art. 4 ; jusqu'à l'avenant n° 7
+    notes: >-
+      L'ÂGE : l'accord du 8 décembre 1961 vise « le personnel ouvrier et
+      mensuel, âgé de vingt et un ans et d'au plus de soixante-cinq ans »
+      (annexe I, art. 4, JO du 31 mars 1962) : ni cotisation ni points
+      avant l'année des 21 ans, les mois depuis l'anniversaire dans son
+      année (`affiliation_des_l_age`). L'avenant n° 7 du 23 novembre 1973
+      vise le personnel « dès la naissance du contrat de travail », effet
+      au 1er janvier 1974 (JO du 29 décembre 1974, p. 13223, lu au
+      fac-similé) : plus de seuil depuis. Les avenants n° 2 à 6 à l'annexe I
+      (1965-1972) ne sont pas lus ; le seuil est supposé tenu jusqu'en 1973.
+      La borne de 65 ans n'est pas portée.
   - du: 1967-01-01
     au: 1971-01-01
     assiette: tranche_2_arrco
     taux_cotisation_retraite: 0.04
     part_salariale: 0.4   # OpenFisca, barème salarié / employeur
+    affiliation_des_l_age: 21   # accord de 1961, annexe I, art. 4 ; jusqu'à l'avenant n° 7
     notes: >-
       Taux contractuel 4 % appelé à 100 % : 4 % prélevés sur l'assiette,
       dont 40 % à la charge du salarié (OpenFisca-France, valeurs au 1er
@@ -163,6 +176,7 @@ cotisation:
     assiette: tranche_2_arrco
     taux_cotisation_retraite: 0.041
     part_salariale: 0.4   # OpenFisca, barème salarié / employeur
+    affiliation_des_l_age: 21   # accord de 1961, annexe I, art. 4 ; jusqu'à l'avenant n° 7
     notes: >-
       Taux contractuel 4 % appelé à 102,5 % : 4,1 % prélevés sur
       l'assiette, dont 40 % à la charge du salarié (OpenFisca-France,
@@ -175,6 +189,7 @@ cotisation:
     assiette: tranche_2_arrco
     taux_cotisation_retraite: 0.042
     part_salariale: 0.4   # OpenFisca, barème salarié / employeur
+    affiliation_des_l_age: 21   # accord de 1961, annexe I, art. 4 ; jusqu'à l'avenant n° 7
     notes: >-
       Taux contractuel 4 % appelé à 105 % : 4,2 % prélevés sur l'assiette,
       dont 40 % à la charge du salarié (OpenFisca-France, valeurs au 1er
@@ -184,6 +199,7 @@ cotisation:
     assiette: tranche_2_arrco
     taux_cotisation_retraite: 0.043
     part_salariale: 0.4   # OpenFisca, barème salarié / employeur
+    affiliation_des_l_age: 21   # accord de 1961, annexe I, art. 4 ; jusqu'à l'avenant n° 7
     notes: >-
       Taux contractuel 4 % appelé à 107,5 % : 4,3 % prélevés sur
       l'assiette, dont 40 % à la charge du salarié (OpenFisca-France,

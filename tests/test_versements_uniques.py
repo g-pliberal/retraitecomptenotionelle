@@ -136,7 +136,7 @@ def test_la_petite_pension_du_regime_general_est_versee_en_une_fois(simulateur):
 def test_depuis_2016_seule_la_premiere_retraite_d_avant_garde_le_versement(simulateur):
     """Une pension de dix euros prise en 2018 est servie ; celle de 2017 d'une
     fonctionnaire partie en 2012 est remplacée, sur son montant de 2017."""
-    seule = _pensions(simulateur, 1953, 65, [(1973, "salarie_prive_non_cadre", 300.0)])
+    seule = _pensions(simulateur, 1953, 65, [(1974, "salarie_prive_non_cadre", 300.0)])
     assert seule["regime_general"].montant < 157.48
     assert seule["regime_general"].capital is None
     lignes = [(1975, "salarie_prive_non_cadre", 300.0)] + [
@@ -227,11 +227,13 @@ def test_la_base_de_l_artisan_versee_en_une_fois_emporte_le_rci(simulateur):
 
 
 def test_l_arrco_d_avant_2019_compte_ses_points_minores_ou_non(simulateur):
-    """En 2015, 27,95 points de l'Arrco : un capital, la pension annuelle par 17,0
-    à 65 ans ; en 2018, 7,51 points minorés de 5 % : un capital encore."""
-    arrco = _pensions(simulateur, 1950, 65, [(1970, "salarie_prive_non_cadre", 800.0)])["arrco"]
+    """En 2015, les points Arrco d'une année à 21 ans, 1971 (rien avant 21 ans
+    jusqu'en 1973 : accord de 1961, annexe I, art. 4) : un capital, la pension
+    annuelle par 17,0 à 65 ans ; en 2018, ceux de 1974 minorés de 5 % : un
+    capital encore."""
+    arrco = _pensions(simulateur, 1950, 65, [(1971, "salarie_prive_non_cadre", 800.0)])["arrco"]
     assert arrco.capital == pytest.approx(17.0 * arrco.montant)
-    minoree = _pensions(simulateur, 1953, 65, [(1973, "salarie_prive_non_cadre", 300.0)])["arrco"]
+    minoree = _pensions(simulateur, 1953, 65, [(1974, "salarie_prive_non_cadre", 300.0)])["arrco"]
     assert "coefficient d'anticipation" in minoree.detail
     assert minoree.capital == pytest.approx(17.0 * minoree.montant)
 

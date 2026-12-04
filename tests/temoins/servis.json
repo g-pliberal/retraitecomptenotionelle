@@ -3673,7 +3673,7 @@
       "a_charge": [],
       "code": "majoration_enfants",
       "detail": "jusqu'à 10% selon le régime, plafonnée en euros à la complémentaire",
-      "montant": 1331.0969007343035,
+      "montant": 1321.0367486195273,
       "par_regime": [
        [
         "agirc_arrco",
@@ -3681,11 +3681,11 @@
        ],
        [
         "arrco",
-        248.45200433739222
+        238.5509079258907
        ],
        [
         "arrco_tranche_2",
-        1.571248831832329
+        1.4121931285576217
        ],
        [
         "regime_general",
@@ -3699,11 +3699,11 @@
        ],
        [
         "arrco",
-        248.45200433739222
+        238.5509079258907
        ],
        [
         "arrco_tranche_2",
-        1.571248831832329
+        1.4121931285576217
        ],
        [
         "regime_general",
@@ -3715,7 +3715,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 15371.943636311158,
+    "pension_annuelle": 15261.28196304862,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -3725,14 +3725,14 @@
       "type_calcul": "points"
      },
      {
-      "detail": "2,528.23 points × valeur de service 1.2714 €",
-      "montant": 3214.3977716077443,
+      "detail": "2,450.36 points × valeur de service 1.2714 €",
+      "montant": 3115.386807492729,
       "regime": "arrco",
       "type_calcul": "points"
      },
      {
-      "detail": "12.36 points × valeur de service 1.2714 €",
-      "montant": 15.712488318323292,
+      "detail": "11.11 points × valeur de service 1.2714 €",
+      "montant": 14.121931285576217,
       "regime": "arrco_tranche_2",
       "type_calcul": "points"
      },
@@ -10957,18 +10957,18 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 12589.405847881608,
+    "pension_annuelle": 12267.74052588115,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "2,791.14 points × valeur de service 1.2513 € × coefficient d'anticipation 0.9500",
-      "montant": 3317.9219901366164,
+      "detail": "2,523.21 points × valeur de service 1.2513 € × coefficient d'anticipation 0.9500",
+      "montant": 2999.4224347847717,
       "regime": "arrco",
       "type_calcul": "points"
      },
      {
-      "detail": "10.77 points × valeur de service 1.2513 € × coefficient d'anticipation 0.9500",
-      "montant": 12.804838829528087,
+      "detail": "8.11 points × valeur de service 1.2513 € × coefficient d'anticipation 0.9500",
+      "montant": 9.639072180915486,
       "regime": "arrco_tranche_2",
       "type_calcul": "points"
      },
@@ -11030,15 +11030,15 @@
       "a_charge": [],
       "code": "majoration_enfants",
       "detail": "jusqu'à 10% selon le régime, plafonnée en euros à la complémentaire",
-      "montant": 1315.8283640854152,
+      "montant": 1281.9688565064198,
       "par_regime": [
        [
         "arrco",
-        254.40420965273918
+        220.8779406683346
        ],
        [
         "arrco_tranche_2",
-        1.3478777715292727
+        1.0146391769384722
        ],
        [
         "regime_general",
@@ -11048,11 +11048,11 @@
       "par_regime_sans_anticipation": [
        [
         "arrco",
-        254.40420965273918
+        220.8779406683346
        ],
        [
         "arrco_tranche_2",
-        1.3478777715292727
+        1.0146391769384722
        ],
        [
         "regime_general",
@@ -11064,18 +11064,18 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 15422.619371713876,
+    "pension_annuelle": 15050.164788344926,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "2,791.14 points × valeur de service 1.2513 €",
-      "montant": 3492.5494633017015,
+      "detail": "2,523.21 points × valeur de service 1.2513 €",
+      "montant": 3157.2867734576544,
       "regime": "arrco",
       "type_calcul": "points"
      },
      {
-      "detail": "10.77 points × valeur de service 1.2513 €",
-      "montant": 13.478777715292724,
+      "detail": "8.11 points × valeur de service 1.2513 €",
+      "montant": 10.146391769384723,
       "regime": "arrco_tranche_2",
       "type_calcul": "points"
      },
@@ -16041,18 +16041,18 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 11361.89028886354,
+    "pension_annuelle": 11053.768769894681,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "2,660.55 points × valeur de service 1.2513 € × coefficient d'anticipation 0.9100",
-      "montant": 3029.5189961526457,
+      "detail": "2,392.61 points × valeur de service 1.2513 € × coefficient d'anticipation 0.9100",
+      "montant": 2724.4299483945633,
       "regime": "arrco",
       "type_calcul": "points"
      },
      {
-      "detail": "10.77 points × valeur de service 1.2513 € × coefficient d'anticipation 0.9100",
-      "montant": 12.265687720916379,
+      "detail": "8.11 points × valeur de service 1.2513 € × coefficient d'anticipation 0.9100",
+      "montant": 9.233216510140098,
       "regime": "arrco_tranche_2",
       "type_calcul": "points"
      },
@@ -17259,7 +17259,7 @@
       "a_charge": [],
       "code": "minimum_vieillesse",
       "detail": "allocation différentielle, plafond du couple, au plus le montant d'une personne seule",
-      "montant": 6497.197056884819,
+      "montant": 6544.0162898104245,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      }
@@ -17271,8 +17271,8 @@
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "771.53 points × valeur de service 1.2513 €",
-      "montant": 965.4152887941937,
+      "detail": "734.11 points × valeur de service 1.2513 €",
+      "montant": 918.5960558685872,
       "regime": "arrco",
       "type_calcul": "points"
      },
@@ -17301,7 +17301,7 @@
     "regimes": [
      {
       "date_effet": "2023-02-01",
-      "montant": 655.4454602750893,
+      "montant": 623.6586696256688,
       "regime": "arrco"
      },
      {
@@ -19000,12 +19000,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 4692.802943115181,
+    "pension_annuelle": 4645.983710189575,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "771.53 points × valeur de service 1.2513 €",
-      "montant": 965.4152887941937,
+      "detail": "734.11 points × valeur de service 1.2513 €",
+      "montant": 918.5960558685872,
       "regime": "arrco",
       "type_calcul": "points"
      },
@@ -19034,7 +19034,7 @@
     "regimes": [
      {
       "date_effet": "2023-02-01",
-      "montant": 655.4454602750893,
+      "montant": 623.6586696256688,
       "regime": "arrco"
      },
      {
@@ -21081,15 +21081,15 @@
       "a_charge": [],
       "code": "majoration_enfants",
       "detail": "jusqu'à 10% selon le régime, plafonnée en euros à la complémentaire",
-      "montant": 1197.8696254915167,
+      "montant": 1164.0101179125213,
       "par_regime": [
        [
         "arrco",
-        238.06343872395868
+        204.53716973955406
        ],
        [
         "arrco_tranche_2",
-        1.3478777715292727
+        1.0146391769384722
        ],
        [
         "regime_general",
@@ -21099,11 +21099,11 @@
       "par_regime_sans_anticipation": [
        [
         "arrco",
-        238.06343872395868
+        204.53716973955406
        ],
        [
         "arrco_tranche_2",
-        1.3478777715292727
+        1.0146391769384722
        ],
        [
         "regime_general",
@@ -21115,18 +21115,18 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 13824.237399325364,
+    "pension_annuelle": 13482.25637277751,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "2,660.55 points × valeur de service 1.2513 € × coefficient d'anticipation 0.9100",
-      "montant": 3029.5189961526457,
+      "detail": "2,392.61 points × valeur de service 1.2513 € × coefficient d'anticipation 0.9100",
+      "montant": 2724.4299483945633,
       "regime": "arrco",
       "type_calcul": "points"
      },
      {
-      "detail": "10.77 points × valeur de service 1.2513 € × coefficient d'anticipation 0.9100",
-      "montant": 12.265687720916379,
+      "detail": "8.11 points × valeur de service 1.2513 € × coefficient d'anticipation 0.9100",
+      "montant": 9.233216510140098,
       "regime": "arrco_tranche_2",
       "type_calcul": "points"
      },
@@ -25496,7 +25496,7 @@
       "a_charge": [],
       "code": "majoration_enfants",
       "detail": "jusqu'à 10% selon le régime, plafonnée en euros à la complémentaire",
-      "montant": 1396.967034116431,
+      "montant": 1381.0102931494785,
       "par_regime": [
        [
         "agirc_arrco",
@@ -25504,11 +25504,11 @@
        ],
        [
         "arrco",
-        262.42372475086336
+        246.67078055701106
        ],
        [
         "arrco_tranche_2",
-        1.5663745859842855
+        1.3625778128839414
        ],
        [
         "regime_general",
@@ -25522,11 +25522,11 @@
        ],
        [
         "arrco",
-        262.42372475086336
+        246.67078055701106
        ],
        [
         "arrco_tranche_2",
-        1.5663745859842855
+        1.3625778128839414
        ],
        [
         "regime_general",
@@ -25538,7 +25538,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 16320.829873718763,
+    "pension_annuelle": 16145.305723082285,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -25548,14 +25548,14 @@
       "type_calcul": "points"
      },
      {
-      "detail": "2,842.73 points × valeur de service 1.2588 €",
-      "montant": 3578.429745946658,
+      "detail": "2,717.59 points × valeur de service 1.2588 €",
+      "montant": 3420.9003040081348,
       "regime": "arrco",
       "type_calcul": "points"
      },
      {
-      "detail": "12.44 points × valeur de service 1.2588 €",
-      "montant": 15.663745859842852,
+      "detail": "10.82 points × valeur de service 1.2588 €",
+      "montant": 13.625778128839412,
       "regime": "arrco_tranche_2",
       "type_calcul": "points"
      },
