@@ -20,7 +20,18 @@ trimestre en 2006, 0,25 % en 2007, 0,375 % en 2008, avant comme après.
 
 **Relu** sur Fable 5.2, à l'aveugle du raisonnement : conforme.
 
-**Reste, hors de la CNRACL** (règle 2) : le même 0,0125 mort sur 2004-2009
-dans `fonction_publique_etat.yaml`, `fspoeie.yaml` et `canssm_personnel.yaml`.
-La ligne de la CNRACL de juillet 2011 à août 2023 le garde aussi ; il n'y est
-juste qu'à partir de 2015, et reste sans effet.
+**Puis l'État, le FSPOEIE et la CANSSM**, le même soir, le relecteur
+les ayant relevés. Leurs textes, lus sur Légifrance : loi n° 2003-775,
+article 66, III (LEGIARTI000006758610), pour l'État, et la CANSSM qui y
+renvoie ; décret n° 2004-1056, article 50, III (LEGIARTI000006781529, en
+vigueur du 1er janvier 2004 au 1er juillet 2011), pour les ouvriers de
+l'État. Même tableau, « Sans objet » jusqu'en 2005. Les lignes de 2004 et
+de 2009 des trois fiches passent à null ; le paquet ne change que de ces six
+champs, la suite rapide reste verte, aucun montant ne bouge.
+
+**Reste, au propriétaire.** L'article 50, III, du décret n° 2004-1056 écrit
+« 0,325 % » pour 2008, quand la loi de 2003 et le décret de la CNRACL écrivent
+0,375 %. Coquille probable ; le moteur applique 0,375 % aux ouvriers de
+l'État, et la pratique du fonds spécial n'est pas connue. La ligne de
+juillet 2011 à août 2023 garde, dans les quatre fiches, un 1,25 % inerte qui
+n'est juste qu'à partir de 2015.

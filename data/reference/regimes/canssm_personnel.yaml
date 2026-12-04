@@ -157,7 +157,7 @@ liquidation:
     taux_maximum_bonifie: 0.80
     salaire_reference: derniers_6_mois
     bareme_decote: decote_fonction_publique
-    decote_par_trimestre: 0.0125
+    decote_par_trimestre: null
     surcote_par_trimestre: 0.0075
     surcote_bareme: surcote_fonction_publique
     avantages_non_contributifs: [bonifications, majoration_enfants, reversion, minimum_garanti]
@@ -192,7 +192,7 @@ liquidation:
     taux_maximum_bonifie: 0.80
     salaire_reference: derniers_6_mois
     bareme_decote: decote_fonction_publique
-    decote_par_trimestre: 0.0125
+    decote_par_trimestre: null
     surcote_par_trimestre: 0.0125
     surcote_bareme: surcote_fonction_publique
     avantages_non_contributifs: [bonifications, majoration_enfants, reversion, minimum_garanti]

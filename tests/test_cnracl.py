@@ -374,9 +374,13 @@ def test_ni_la_carriere_complete_ni_la_banque_de_france_ne_bougent(simulateur):
                        * actuel.minimum_garanti.ratio_point_indice(1984, 2001))
 
 
-def test_de_2004_a_juin_2011_les_lignes_ne_portent_pas_de_taux_plat_de_decote():
+@pytest.mark.parametrize("code", [
+    "cnracl", "fonction_publique_etat", "fspoeie", "canssm_personnel"])
+def test_de_2004_a_juin_2011_les_lignes_ne_portent_pas_de_taux_plat_de_decote(code):
     """Décret n° 2003-1306, article 65, III (LEGIARTI000006400937, en vigueur
-    au 1er janvier 2004) : le taux du coefficient de minoration est « Sans
+    au 1er janvier 2004) ; pour l'État, loi n° 2003-775, article 66, III
+    (LEGIARTI000006758610), auquel la CANSSM renvoie ; pour les ouvriers de
+    l'État, décret n° 2004-1056, article 50, III (LEGIARTI000006781529) : le taux du coefficient de minoration est « Sans
     objet » jusqu'en 2005, puis 0,125 % en 2006, et monte par le tableau
     jusqu'en 2019. Le barème `decote_fonction_publique` le porte ; les
     lignes de 2004 et de 2009 n'ont pas de taux plat à écrire, et le 1,25 %
@@ -385,7 +389,7 @@ def test_de_2004_a_juin_2011_les_lignes_ne_portent_pas_de_taux_plat_de_decote():
     import yaml
 
     fiche = yaml.safe_load(
-        (RACINE_PROJET / "data" / "reference" / "regimes" / "cnracl.yaml")
+        (RACINE_PROJET / "data" / "reference" / "regimes" / f"{code}.yaml")
         .read_text(encoding="utf-8"))
     for du in ("2004-01-01", "2009-01-01"):
         # De 2009 à juin 2011, le tableau donne 0,5 % puis 0,625 %, non 1,25 %.
