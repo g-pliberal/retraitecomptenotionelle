@@ -40,9 +40,9 @@ inventaire:
     La fiche est celle des députés, lue dans le règlement de 2018 ; les
     sénateurs y sont assimilés faute d'un règlement publié, et les
     fonctionnaires des assemblées restent hors fiche. La part versée par
-    l'Assemblée est écrite, « la subvention inscrite dans la Dotation égale
-    au double des retenues » (article 2, 4°), mais n'est pas portée : seule
-    la retenue du député l'est (fiche deputes_pension_des_anciens_deputes).
+    l'Assemblée, « la subvention inscrite dans la Dotation égale au double
+    des retenues » (article 2, 4°), est portée depuis 2018 : le taux est
+    trois fois la retenue ; avant 2018, son montant n'est pas lu.
     La retenue d'avant 2015 est estimée. Les âges des générations nées
     avant 1969 sont fixés par un arrêté des Questeurs non publié : la fiche
     prend ceux de L. 161-17-2, que le règlement décrit. Deux compléments
@@ -80,10 +80,12 @@ liquidation:
       pour chaque annuité, à un pourcentage des sommes soumises à
       retenue » (art. 21). La fiche écrit le taux plein comme valeur de
       l'annuité × nombre maximal d'annuités, et la durée requise comme
-      ce nombre en trimestres. LA PART DE L'ASSEMBLÉE n'est pas écrite
-      dans le règlement : la fiche ne porte que la retenue du député
-      (part salariale 1), ce qui sous-estime l'effort contributif total
-      ; le Sénat, dont le site ne publie que « 62 à 64 ans » et « 43
+      ce nombre en trimestres. LA PART DE L'ASSEMBLÉE : « la subvention inscrite dans la
+      Dotation égale au double des retenues » (art. 2, 4°) ; depuis 2018,
+      date du règlement lu, le taux de cotisation est le total, trois fois
+      la retenue, dont le député paie le tiers (part salariale 1/3) ;
+      avant 2018, le montant de la subvention n'est pas lu, et la fiche ne
+      porte que la retenue ; le Sénat, dont le site ne publie que « 62 à 64 ans » et « 43
       annuités » (12 juillet 2023), est traité comme l'Assemblée. Avant
       2009 : « jusqu'en 2008 : 2,1100 % — 40 annuités » (tableau de
       l'art. 21), soit un taux plein de 84,4 % de l'indemnité, à 60 ans
@@ -117,10 +119,12 @@ liquidation:
       pour chaque annuité, à un pourcentage des sommes soumises à
       retenue » (art. 21). La fiche écrit le taux plein comme valeur de
       l'annuité × nombre maximal d'annuités, et la durée requise comme
-      ce nombre en trimestres. LA PART DE L'ASSEMBLÉE n'est pas écrite
-      dans le règlement : la fiche ne porte que la retenue du député
-      (part salariale 1), ce qui sous-estime l'effort contributif total
-      ; le Sénat, dont le site ne publie que « 62 à 64 ans » et « 43
+      ce nombre en trimestres. LA PART DE L'ASSEMBLÉE : « la subvention inscrite dans la
+      Dotation égale au double des retenues » (art. 2, 4°) ; depuis 2018,
+      date du règlement lu, le taux de cotisation est le total, trois fois
+      la retenue, dont le député paie le tiers (part salariale 1/3) ;
+      avant 2018, le montant de la subvention n'est pas lu, et la fiche ne
+      porte que la retenue ; le Sénat, dont le site ne publie que « 62 à 64 ans » et « 43
       annuités » (12 juillet 2023), est traité comme l'Assemblée. L'ÂGE
       SE LIT À LA GÉNÉRATION, ET LA DURÉE À L'ÂGE D'OUVERTURE, et non à
       l'année de la liquidation. L'âge : « tout ancien député né à
@@ -172,10 +176,12 @@ liquidation:
       pour chaque annuité, à un pourcentage des sommes soumises à
       retenue » (art. 21). La fiche écrit le taux plein comme valeur de
       l'annuité × nombre maximal d'annuités, et la durée requise comme
-      ce nombre en trimestres. LA PART DE L'ASSEMBLÉE n'est pas écrite
-      dans le règlement : la fiche ne porte que la retenue du député
-      (part salariale 1), ce qui sous-estime l'effort contributif total
-      ; le Sénat, dont le site ne publie que « 62 à 64 ans » et « 43
+      ce nombre en trimestres. LA PART DE L'ASSEMBLÉE : « la subvention inscrite dans la
+      Dotation égale au double des retenues » (art. 2, 4°) ; depuis 2018,
+      date du règlement lu, le taux de cotisation est le total, trois fois
+      la retenue, dont le député paie le tiers (part salariale 1/3) ;
+      avant 2018, le montant de la subvention n'est pas lu, et la fiche ne
+      porte que la retenue ; le Sénat, dont le site ne publie que « 62 à 64 ans » et « 43
       annuités » (12 juillet 2023), est traité comme l'Assemblée. L'ÂGE
       SE LIT À LA GÉNÉRATION, ET LA DURÉE À L'ÂGE D'OUVERTURE, et non à
       l'année de la liquidation. L'âge : « tout ancien député né à
@@ -225,10 +231,12 @@ liquidation:
       pour chaque annuité, à un pourcentage des sommes soumises à
       retenue » (art. 21). La fiche écrit le taux plein comme valeur de
       l'annuité × nombre maximal d'annuités, et la durée requise comme
-      ce nombre en trimestres. LA PART DE L'ASSEMBLÉE n'est pas écrite
-      dans le règlement : la fiche ne porte que la retenue du député
-      (part salariale 1), ce qui sous-estime l'effort contributif total
-      ; le Sénat, dont le site ne publie que « 62 à 64 ans » et « 43
+      ce nombre en trimestres. LA PART DE L'ASSEMBLÉE : « la subvention inscrite dans la
+      Dotation égale au double des retenues » (art. 2, 4°) ; depuis 2018,
+      date du règlement lu, le taux de cotisation est le total, trois fois
+      la retenue, dont le député paie le tiers (part salariale 1/3) ;
+      avant 2018, le montant de la subvention n'est pas lu, et la fiche ne
+      porte que la retenue ; le Sénat, dont le site ne publie que « 62 à 64 ans » et « 43
       annuités » (12 juillet 2023), est traité comme l'Assemblée. L'ÂGE
       SE LIT À LA GÉNÉRATION, ET LA DURÉE À L'ÂGE D'OUVERTURE, et non à
       l'année de la liquidation. L'âge : « tout ancien député né à
@@ -277,10 +285,12 @@ liquidation:
       pour chaque annuité, à un pourcentage des sommes soumises à
       retenue » (art. 21). La fiche écrit le taux plein comme valeur de
       l'annuité × nombre maximal d'annuités, et la durée requise comme
-      ce nombre en trimestres. LA PART DE L'ASSEMBLÉE n'est pas écrite
-      dans le règlement : la fiche ne porte que la retenue du député
-      (part salariale 1), ce qui sous-estime l'effort contributif total
-      ; le Sénat, dont le site ne publie que « 62 à 64 ans » et « 43
+      ce nombre en trimestres. LA PART DE L'ASSEMBLÉE : « la subvention inscrite dans la
+      Dotation égale au double des retenues » (art. 2, 4°) ; depuis 2018,
+      date du règlement lu, le taux de cotisation est le total, trois fois
+      la retenue, dont le député paie le tiers (part salariale 1/3) ;
+      avant 2018, le montant de la subvention n'est pas lu, et la fiche ne
+      porte que la retenue ; le Sénat, dont le site ne publie que « 62 à 64 ans » et « 43
       annuités » (12 juillet 2023), est traité comme l'Assemblée. L'ÂGE
       SE LIT À LA GÉNÉRATION, ET LA DURÉE À L'ÂGE D'OUVERTURE, et non à
       l'année de la liquidation. L'âge : « tout ancien député né à
@@ -328,10 +338,12 @@ liquidation:
       pour chaque annuité, à un pourcentage des sommes soumises à
       retenue » (art. 21). La fiche écrit le taux plein comme valeur de
       l'annuité × nombre maximal d'annuités, et la durée requise comme
-      ce nombre en trimestres. LA PART DE L'ASSEMBLÉE n'est pas écrite
-      dans le règlement : la fiche ne porte que la retenue du député
-      (part salariale 1), ce qui sous-estime l'effort contributif total
-      ; le Sénat, dont le site ne publie que « 62 à 64 ans » et « 43
+      ce nombre en trimestres. LA PART DE L'ASSEMBLÉE : « la subvention inscrite dans la
+      Dotation égale au double des retenues » (art. 2, 4°) ; depuis 2018,
+      date du règlement lu, le taux de cotisation est le total, trois fois
+      la retenue, dont le député paie le tiers (part salariale 1/3) ;
+      avant 2018, le montant de la subvention n'est pas lu, et la fiche ne
+      porte que la retenue ; le Sénat, dont le site ne publie que « 62 à 64 ans » et « 43
       annuités » (12 juillet 2023), est traité comme l'Assemblée. L'ÂGE
       SE LIT À LA GÉNÉRATION, ET LA DURÉE À L'ÂGE D'OUVERTURE, et non à
       l'année de la liquidation. L'âge : « tout ancien député né à
@@ -407,10 +419,12 @@ cotisation:
       pour chaque annuité, à un pourcentage des sommes soumises à
       retenue » (art. 21). La fiche écrit le taux plein comme valeur de
       l'annuité × nombre maximal d'annuités, et la durée requise comme
-      ce nombre en trimestres. LA PART DE L'ASSEMBLÉE n'est pas écrite
-      dans le règlement : la fiche ne porte que la retenue du député
-      (part salariale 1), ce qui sous-estime l'effort contributif total
-      ; le Sénat, dont le site ne publie que « 62 à 64 ans » et « 43
+      ce nombre en trimestres. LA PART DE L'ASSEMBLÉE : « la subvention inscrite dans la
+      Dotation égale au double des retenues » (art. 2, 4°) ; depuis 2018,
+      date du règlement lu, le taux de cotisation est le total, trois fois
+      la retenue, dont le député paie le tiers (part salariale 1/3) ;
+      avant 2018, le montant de la subvention n'est pas lu, et la fiche ne
+      porte que la retenue ; le Sénat, dont le site ne publie que « 62 à 64 ans » et « 43
       annuités » (12 juillet 2023), est traité comme l'Assemblée. L'ÂGE
       SE LIT À LA GÉNÉRATION, ET LA DURÉE À L'ÂGE D'OUVERTURE, et non à
       l'année de la liquidation. L'âge : « tout ancien député né à
@@ -439,13 +453,13 @@ cotisation:
   - du: 2018-01-01
     au: 2019-01-01
     assiette: deplafonnee
-    taux_cotisation_retraite: 0.1031
-    part_salariale: 1.00
+    taux_cotisation_retraite: 0.3093
+    part_salariale: 0.333333
   - du: 2019-01-01
     au: 2020-01-01
     assiette: deplafonnee
-    taux_cotisation_retraite: 0.1058
-    part_salariale: 1.00
+    taux_cotisation_retraite: 0.3174
+    part_salariale: 0.333333
     notes: >-
       SOURCE : règlement de la Caisse de pensions des députés et des
       anciens députés, publié par l'Assemblée nationale
@@ -458,10 +472,12 @@ cotisation:
       pour chaque annuité, à un pourcentage des sommes soumises à
       retenue » (art. 21). La fiche écrit le taux plein comme valeur de
       l'annuité × nombre maximal d'annuités, et la durée requise comme
-      ce nombre en trimestres. LA PART DE L'ASSEMBLÉE n'est pas écrite
-      dans le règlement : la fiche ne porte que la retenue du député
-      (part salariale 1), ce qui sous-estime l'effort contributif total
-      ; le Sénat, dont le site ne publie que « 62 à 64 ans » et « 43
+      ce nombre en trimestres. LA PART DE L'ASSEMBLÉE : « la subvention inscrite dans la
+      Dotation égale au double des retenues » (art. 2, 4°) ; depuis 2018,
+      date du règlement lu, le taux de cotisation est le total, trois fois
+      la retenue, dont le député paie le tiers (part salariale 1/3) ;
+      avant 2018, le montant de la subvention n'est pas lu, et la fiche ne
+      porte que la retenue ; le Sénat, dont le site ne publie que « 62 à 64 ans » et « 43
       annuités » (12 juillet 2023), est traité comme l'Assemblée. L'ÂGE
       SE LIT À LA GÉNÉRATION, ET LA DURÉE À L'ÂGE D'OUVERTURE, et non à
       l'année de la liquidation. L'âge : « tout ancien député né à
@@ -487,5 +503,5 @@ cotisation:
       2,0461 %. Retenue « à compter du 1er janvier 2019 : 10,58 % ».
   - du: 2020-01-01
     assiette: deplafonnee
-    taux_cotisation_retraite: 0.1085
-    part_salariale: 1.00
+    taux_cotisation_retraite: 0.3255
+    part_salariale: 0.333333

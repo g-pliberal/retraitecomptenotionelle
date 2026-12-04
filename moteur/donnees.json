@@ -194601,7 +194601,7 @@ null
 "cotisation_forfaitaire_euros":null,
 "cotisation_par_classes":false,
 "du":2018,
-"part_salariale":1.0,
+"part_salariale":0.333333,
 "part_salariale_deplafonnee":0.0,
 "perimetre_taux":"total",
 "points_ajustement_maximum":null,
@@ -194612,7 +194612,7 @@ null
 "smic_du_mois":false,
 "taux_calcul_points":null,
 "taux_cotisation_deplafonnee":0.0,
-"taux_cotisation_retraite":0.1031
+"taux_cotisation_retraite":0.3093
 },
 {
 "assiette":"deplafonnee",
@@ -194630,7 +194630,7 @@ null
 "cotisation_forfaitaire_euros":null,
 "cotisation_par_classes":false,
 "du":2019,
-"part_salariale":1.0,
+"part_salariale":0.333333,
 "part_salariale_deplafonnee":0.0,
 "perimetre_taux":"total",
 "points_ajustement_maximum":null,
@@ -194641,7 +194641,7 @@ null
 "smic_du_mois":false,
 "taux_calcul_points":null,
 "taux_cotisation_deplafonnee":0.0,
-"taux_cotisation_retraite":0.1058
+"taux_cotisation_retraite":0.3174
 },
 {
 "assiette":"deplafonnee",
@@ -194659,7 +194659,7 @@ null
 "cotisation_forfaitaire_euros":null,
 "cotisation_par_classes":false,
 "du":2020,
-"part_salariale":1.0,
+"part_salariale":0.333333,
 "part_salariale_deplafonnee":0.0,
 "perimetre_taux":"total",
 "points_ajustement_maximum":null,
@@ -194670,7 +194670,7 @@ null
 "smic_du_mois":false,
 "taux_calcul_points":null,
 "taux_cotisation_deplafonnee":0.0,
-"taux_cotisation_retraite":0.1085
+"taux_cotisation_retraite":0.3255
 }
 ],
 "creation":1904,
