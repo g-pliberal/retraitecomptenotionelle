@@ -530,7 +530,12 @@ reformes:
     parametres: [age_taux_plein, decote_par_trimestre, surcote_par_trimestre]
     regimes: [cavamac_complementaire]
     absorbee_par: []
-    non_appliquee: {}
+    non_appliquee:
+      cavamac_complementaire: >-
+        La réforme ne touche que la liquidation, que la fiche coupe au
+        1er janvier 2024 ; la cotisation ne change pas ce jour-là : le taux
+        d'appel de 121,6 % vaut « au titre des périodes courant à compter du
+        1er janvier 2022 » (décret n° 2022-1633), et sa ligne court depuis.
 
   - code: cavom_ages_2025
     date: 2025-01-01

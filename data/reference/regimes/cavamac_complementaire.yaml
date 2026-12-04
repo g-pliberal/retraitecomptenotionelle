@@ -27,20 +27,67 @@ inventaire:
   couverture: partiel
   statuts: [agent_general_assurance]
   textes:
-    - {reference: "décret n° 68-1101 du 5 décembre 1968 et délibérations du conseil d'administration", id: null}
-    - {reference: "statuts du régime complémentaire approuvés par l'arrêté du 23 juin 2011, articles 15, 16 et 18 (âges, minoration, majorations)", id: JORFARTI000024270173}
-    - {reference: "arrêté du 4 août 2023 portant approbation des modifications des statuts (taux plein à 67 ans, minoration trimestrielle au 1er janvier 2024)", id: JORFARTI000047977908}
+    - {reference: "décret n° 67-1169 du 22 décembre 1967 relatif au régime d'assurance vieillesse complémentaire des agents généraux d'assurances, articles 1er et 2 (institution, assiette, taux, taux d'appel)", id: JORFTEXT000000852184}
+    - {reference: "statuts du régime approuvés par l'arrêté du 22 décembre 1967, modifiés par les arrêtés du 30 mars 1972, du 7 juillet 1975, du 2 novembre 1983, du 12 janvier 1990, du 11 août 1998 et du 17 décembre 2007", id: JORFTEXT000000660274}
+    - {reference: "statuts du régime approuvés par l'arrêté du 23 juin 2011, articles 13 à 21 (ouverture, cumul, âges, minoration, majorations, capital unique)", id: JORFARTI000024270173}
+    - {reference: "arrêté du 4 août 2023 portant approbation des modifications des statuts (cumul, taux plein à 67 ans, minoration trimestrielle et longue carrière au 1er janvier 2024)", id: JORFARTI000047977908}
+    - {reference: "règlement du régime approuvé par l'arrêté du 10 juillet 2026, articles 1er à 10", id: JORFARTI000054436046}
   manque: >-
     L'assiette est reconstituée par un facteur moyen de commissions, qui ne
-    décrit aucun assuré en particulier. La règle d'âge d'avant 2011, publiée
-    au seul Bulletin officiel, est supposée celle des statuts de 2011 ; le
-    capital unique versé sous 1 500 points n'est pas porté, ni les 15 % de
-    la longue carrière pour qui part après son âge légal, avant 64 ans.
+    décrit aucun assuré en particulier, et plafonnée à treize plafonds de la
+    sécurité sociale, quand le texte la borne d'un plancher et d'un plafond
+    propres. La part de la cotisation appelée au-delà du taux statutaire
+    ouvre des droits au modèle, qui applique à toute la cotisation versée
+    le rendement de l'année de liquidation, quand le texte dit qu'elle
+    « n'ouvre pas de droit supplémentaire ». La règle d'âge d'avant le
+    1er juillet 2011, publiée au Journal
+    officiel en fac-similé et au Bulletin officiel, est supposée celle des
+    statuts de 2011. Le capital unique versé sous 1 500 points (statuts de
+    2011, article 21 ; règlement de 2026, article 10) n'est pas porté : la
+    pension reste servie en rente. La longue carrière n'a ses 15 % que
+    quand la base ouvre le départ avant l'âge légal : ni l'assuré qui part
+    après son âge légal et avant 64 ans, ni le refus de liquider avant 62
+    ans (avant l'âge légal jusqu'au 31 décembre 2023) ne sont servis. La
+    cotisation de l'année de cessation, « due intégralement jusqu'au
+    31 décembre » (statuts de 2011, article 6), est au modèle proratisée
+    aux mois d'activité.
 structure:
   type_calcul: points
 liquidation:
   - du: 1968-01-01
     au: 2011-07-01
+    textes: {}
+    notes: >-
+      LES STATUTS DE 1967, PRÉSUMÉS CEUX DE 2011. Le régime est institué par
+      le décret n° 67-1169 du 22 décembre 1967 (JORFTEXT000000852184), dont
+      l'article 4 renvoie aux statuts ; ceux-ci sont approuvés par l'arrêté
+      du 22 décembre 1967 (JORFTEXT000000660274, JO du 28 décembre 1967) et
+      modifiés le 30 mars 1972 (JORFTEXT000000283882), le 7 juillet 1975
+      (JORFTEXT000000831972, « modification des art. 4, 5, 8 & 8 bis, 10,
+      14, 15, 17 & 18 »), le 2 novembre 1983 (JORFTEXT000000494188), le
+      12 janvier 1990 (« art. 12 et 15 », Bulletin officiel n° 90-05,
+      JORFTEXT000000342796), le 11 août 1998 (« art. 1er à 10, 12, 13, 15,
+      15 bis, 16, 19 bis et 20 à 23 », Bulletin officiel n° 98-38,
+      JORFARTI000001232209) et le 17 décembre 2007 (articles 1er, 3, 4 et 5
+      seulement, JORFARTI000017890649). L'index de la DILA n'a de ces
+      arrêtés que les titres : les fac-similés du Journal officiel de 1967,
+      1972, 1975 et 1983 sont sur Légifrance, les Bulletins officiels de
+      1990 et de 1998 introuvables en ligne. Aucun renvoi de cette ligne ne
+      cite donc de texte : chacun présume la règle des statuts de 2011 —
+      taux plein à l'âge de L. 161-17-2 augmenté de cinq ans, 65 ans pour
+      ces générations, liquidation dès l'âge légal, 5 % par tranche de
+      douze mois —, aucune majoration, aucune catégorie servie sans
+      minoration. UNE PISTE NON CONFIRMÉE, d'un site tiers : un barème
+      d'anticipation de 0,72 à 60 ans, 0,76 à 61, 0,81 à 62, 0,87 à 63 et
+      0,93 à 64 ans, là où la présomption sert 0,75, 0,80, 0,85, 0,90 et
+      0,95. UN CAPITAL EXISTAIT AUSSI : en 2001, une question écrite
+      (Assemblée nationale, n° 56297, JO du 8 janvier 2001) vise « les
+      dispositions statutaires relatives au remboursement de la
+      contre-valeur des points acquis » pour un agent de 899 points ; son
+      seuil et sa formule ne sont pas lus. L'ÂGE DU TAUX PLEIN se lit à la
+      génération dans la table du 1° de L. 351-8, qui commence à la
+      génération 1930 ; `age_taux_plein`, 65 ans, vaut pour les générations
+      d'avant.
     age_ouverture: 62
     age_ouverture_par_generation: age_legal_par_generation
     age_taux_plein: 65
@@ -53,54 +100,49 @@ liquidation:
     abattement_points: cavamac_minoration_age_seul
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion]
-    notes: >-
-      L'ASSIETTE N'EST PAS LE REVENU, ET C'EST CE QUI TENAIT CETTE SECTION
-      HORS DU CATALOGUE. « À la différence des cotisations de retraite de
-      base assises sur votre revenu professionnel, vos cotisations de
-      retraite complémentaire sont calculées sur la base de vos COMMISSIONS
-      ET RÉMUNÉRATIONS BRUTES réalisées l'année précédente », écrit la
-      caisse — celles que les compagnies versent à l'agent, avant qu'il
-      n'ait payé un loyer, un salarié ou une charge.
-      LE FACTEUR VIENT DE LA CAISSE ELLE-MÊME, et de deux phrases de la même
-      page de statistiques : « la commission moyenne plafonnée augmente de
-      5,0 %, passant de 275 525 € à 286 168 € » et « le revenu moyen déclaré
-      en 2024 par les agents s'élève à 115 443 euros ». Le rapport des deux
-      grandeurs de 2024 — 275 525 / 115 443 — vaut 2,387, et c'est lui que
-      porte `assiette_facteur_revenu`. C'est une MOYENNE DE SECTION : deux
-      agents à même revenu n'ont pas les mêmes commissions, et la fiche ne
-      prétend pas décrire l'un d'eux. Sans ce facteur, elle se tromperait
-      d'un facteur deux et demi, ce qui est pire.
-      LE PLAFOND EST INDEXÉ SUR LA COMMISSION MOYENNE, pas sur celui de la
-      Sécurité sociale : la caisse l'a porté à 625 777 € pour 2026,
-      « soit une augmentation de 4 %, conformément à l'évolution de la
-      commission moyenne ». Treize plafonds de la Sécurité sociale en sont
-      la meilleure approximation indexable — 624 780 € contre 625 777 € en
-      2026, à un millième près ; l'écart atteint 6 % en 2024, et joue sur
-      les seules commissions supérieures à douze plafonds.
-      3,60 % À L'ORIGINE. Le régime est institué par le décret n° 67-1169 du
-      22 décembre 1967 ; le taux double en 1971.
-      LA RÈGLE D'ÂGE N'EST LUE QU'À PARTIR DE 2011, ET ELLE EST PORTÉE EN
-      ARRIÈRE. Les statuts de 1967 et leurs modifications jusqu'en 2007
-      n'ont été publiés qu'au Bulletin officiel : le Journal officiel n'en
-      porte que les titres, ou des articles sans rapport avec l'âge. Le
-      premier texte complet est celui des statuts approuvés par l'arrêté
-      du 23 juin 2011 (JORFARTI000024270173) : taux plein à l'âge de
-      l'article L. 161-17-2 augmenté de cinq ans, liquidation dès cet âge
-      avec une minoration de 5 % par tranche de douze mois d'anticipation,
-      et AUCUNE condition de durée (articles 15 et 16). C'est
-      `abattement_points: cavom`, que la CAVOM, la CARMF de 2000 à 2016 et
-      la CARCDSF de 2008 à 2010 écrivent aussi ; la période la suppose
-      identique avant 2011, comme la fiche de la CAVOM le fait de la
-      sienne. La fiche opposait jusqu'au 23 septembre 2026 la décote du
-      régime de base, que la durée annule : un agent parti à l'âge légal
-      avec sa durée ne perdait rien de sa complémentaire, là où les
-      statuts lui retirent le quart.
-      L'ÂGE DU TAUX PLEIN se lit à la génération dans la table du 1° de
-      L. 351-8, qui commence à la génération 1930 ; `age_taux_plein`, 65
-      ans, vaut pour les générations d'avant, que les statuts de 2011
-      plaçaient au même âge — l'âge légal de 60 ans augmenté de cinq.
   - du: 2011-07-01
     au: 2023-09-01
+    textes:
+      age_ouverture_par_generation: {id: JORFARTI000024270173, depuis: "2011-07-01"}
+      age_taux_plein_par_generation: {id: JORFARTI000024270173, depuis: "2011-07-01"}
+      decote_annulee_par_la_duree: {id: JORFARTI000024270173, depuis: "2011-07-01"}
+      abattement_points: {id: JORFARTI000024270173, depuis: "2011-07-01"}
+      surcote_points: {id: JORFARTI000024270173, depuis: "2011-07-01"}
+    notes: >-
+      LES STATUTS DE 2011, en vigueur le 1er juillet 2011 (arrêté du 23 juin
+      2011, article 2, JORFARTI000024270156, sans disposition transitoire ;
+      annexe JORFARTI000024270173). Taux plein « à l'âge prévu à l'article
+      L. 161-17-2 du code de la sécurité sociale augmenté de cinq années »
+      (article 15) : la table du 1° de L. 351-8 (`age_annulation_decote`).
+      Liquidation « au plus tôt à partir de l'âge prévu à l'article
+      L. 161-17-2 » (article 16, deuxième alinéa : `age_legal_par_generation`)
+      avec « 5 % lorsque la liquidation […] intervient dans les douze mois
+      précédant l'âge requis », jusqu'à « 25 % […] entre le 49e et le 60e
+      mois » (troisième à huitième alinéas : `abattement_points`), l'âge
+      seul, la durée d'assurance n'entrant nulle part
+      (`decote_annulee_par_la_duree`). Au-delà, « une majoration de 5 % […]
+      pour chaque année pleine différée […] dans la limite maximum de 25 % »
+      (premier alinéa : `surcote_points`, vingt trimestres comptés par
+      années pleines). « Majoré de 10 % au profit de l'adhérent ayant eu au
+      moins trois enfants » (article 18). SANS MINORATION dès l'âge de
+      L. 161-17-2 (article 15, a et b) : l'inapte
+      (`age_sans_coefficient_de_l_inapte`) et l'ancien déporté ou interné
+      (`categories_sans_coefficient`). RESTENT MINORÉS, faute de saisie :
+      l'ancien combattant du décret n° 74-436 (article 15, c), le grand
+      invalide (d), l'invalide professionnel à 66 % (e). NON PORTÉS : la
+      majoration de 5 % par enfant handicapé à charge (article 19) ; le
+      CAPITAL UNIQUE (article 21) : « Lorsqu'à la cessation de son activité
+      un adhérent est titulaire de moins de 1 500 points […], la caisse lui
+      verse en une seule fois un capital égal à dix-huit fois le montant
+      annuel de la pension », « au plus tôt lorsqu'il atteint l'âge requis
+      pour l'obtention d'une pension de retraite complémentaire à taux
+      plein », à la valeur de service « en vigueur […] à la date de
+      réception de la demande » — fiche proposée `capital_unique_cavamac` ;
+      la LONGUE CARRIÈRE de la base n'ouvre rien ici avant l'âge de
+      L. 161-17-2, quand le modèle sert la complémentaire dès que la base
+      ouvre le départ, à 25 % de minoration (né le 1er novembre 1961, entré à
+      18 ans, parti à 62 ans en décembre 2023 : 17 714,15 € par an au modèle,
+      rien au texte avant 62 ans et 3 mois).
     age_ouverture: 62
     age_ouverture_par_generation: age_legal_par_generation
     age_taux_plein: 65
@@ -118,54 +160,33 @@ liquidation:
     age_sans_coefficient_de_l_inapte: age_legal_par_generation
     categories_sans_coefficient: [taux_plein_anciens_deportes_internes]
     avantages_non_contributifs: [reversion, majoration_enfants]
-    notes: >-
-      LE SOMMET : appel à 142,86 % (décret n° 2003-1255 du 26 décembre
-      2003), soit 9 % prélevés pour 6,30 % de droits. Quinze ans durant, un
-      agent général verse sept euros pour cinq euros de droits — et le
-      rendement de ce qu'il verse tombe à 3,53 %, le plus bas du catalogue
-      libéral.
-      LES STATUTS DE 2011, servis aux pensions qui prennent effet depuis
-      le 1er juillet 2011 (`date_effet`) : l'arrêté du 23 juin 2011 les met
-      en vigueur ce jour-là, abroge ceux de 1967 et ne porte aucune
-      disposition transitoire (JORFARTI000024270156, …158, annexe
-      JORFARTI000024270173). La fiche ne les servait qu'à partir de 2012
-      jusqu'au 14 novembre 2026. Taux plein « à
-      l'âge prévu à l'article L. 161-17-2 du code de la sécurité sociale
-      augmenté de cinq années » (article 15) — 65 ans avant la génération
-      de juillet 1951, 67 ans depuis celle de 1955, soit la table du 1° de
-      L. 351-8 que la fiche lit à la génération. Avant cet âge, « 5 %
-      lorsque la liquidation […] intervient dans les douze mois précédant
-      l'âge requis », 10 % du 13e au 24e mois, jusqu'à 25 % du 49e au 60e
-      (article 16) : l'année entamée compte entière, et la durée
-      d'assurance n'ouvre rien. Au-delà, « une majoration de 5 % du nombre
-      de points de retraite acquis […] pour chaque année pleine différée
-      […] dans la limite maximum de 25 % » : 1,25 % par trimestre compté
-      par années pleines, vingt trimestres au plus. Et « le nombre des
-      points de retraite acquis dans le présent régime est majoré de 10 %
-      au profit de l'adhérent ayant eu au moins trois enfants »
-      (article 18). NON PORTÉS : la majoration de 5 % par enfant ouvrant
-      droit à l'allocation d'éducation de l'enfant handicapé (article 19),
-      que le modèle ne sait pas dire, et le capital unique de dix-huit
-      fois la pension annuelle versé sous 1 500 points (article 21) — la
-      pension reste servie en rente, comme celle du RAFP sous son seuil.
-      SANS MINORATION, depuis le 14 novembre 2026 (action 130, ligne 27 de
-      la file) : l'inapte, que l'article 15, a, sert « à taux plein sans
-      application d'un coefficient de minoration au plus tôt à partir de
-      l'âge prévu à l'article L. 161-17-2 »
-      (`age_sans_coefficient_de_l_inapte: age_legal_par_generation`,
-      jusqu'au 31 août 2023), puis l'arrêté du 4 août 2023 « à partir de
-      l'âge prévu au IV de l'article L. 643-3 », 62 ans (D. 643-14,
-      D. 351-1-14 ; 62, depuis le 1er septembre 2023) ; l'ancien déporté ou
-      interné de l'article 15, b, puis du 2° de L. 643-4, et, depuis le
-      1er septembre 2023, l'ancien combattant ou prisonnier de guerre du
-      5° de L. 351-8, aux âges de D. 351-2
-      (`categories_sans_coefficient`). RESTENT MINORÉS, faute de saisie ou
-      de texte servi : l'ancien combattant du décret n° 74-436 de 2011 au
-      31 août 2023 (article 15, c), le grand invalide, l'invalide
-      professionnel à 66 %, le travailleur handicapé depuis le
-      1er septembre 2023.
   - du: 2023-09-01
     au: 2024-01-01
+    textes:
+      age_ouverture_par_generation: {id: JORFARTI000024270173, depuis: "2011-07-01"}
+      decote_annulee_par_la_duree: {id: JORFARTI000047977908, depuis: "2023-09-01"}
+      abattement_points: {id: JORFARTI000024270173, depuis: "2011-07-01"}
+      surcote_points: {id: JORFARTI000047977908, depuis: "2023-09-01"}
+    notes: >-
+      L'ARTICLE 15 DE SEPTEMBRE 2023. L'arrêté du 4 août 2023 met en vigueur
+      « le 1er septembre 2023 » les 5°, 6°, 7° b et 8° de son annexe
+      (article 2, 1°, JORFARTI000047977903 ; annexe JORFARTI000047977908) :
+      taux plein « de 67 ans » pour tous (6°, a : `age_taux_plein`, sans
+      table par génération) ; sans minoration, les assurés des 2° et 3° de
+      L. 643-4 « à partir de l'âge prévu au IV de l'article L. 643-3 » —
+      l'inapte à 62 ans (D. 643-14, D. 351-1-14) —, l'invalide
+      professionnel à 66 % dès l'âge de L. 161-17-2 (6°, b) ; la majoration
+      « ne s'applique pas aux années de cotisations versées dans le cadre
+      du dispositif prévu à l'article 14 » (7°, b). L'article 16 de 2011
+      demeure jusqu'au 31 décembre : ouverture à l'âge de L. 161-17-2,
+      5 % par tranche de douze mois avant 67 ans, majoration par année
+      pleine différée depuis 67 ans. CUMUL (5°, a) : « Un assuré peut
+      poursuivre ou reprendre une activité professionnelle dans les mêmes
+      conditions que pour le régime de base », et ses cotisations ouvrent
+      désormais des droits (5°, b, qui supprime « n'ouvre pas de droits
+      supplémentaires et ») — voir la fiche du cumul. La longue carrière
+      n'ouvre toujours rien avant l'âge de L. 161-17-2 ; le capital unique
+      est celui de 2011, au taux plein de 67 ans.
     age_ouverture: 62
     age_ouverture_par_generation: age_legal_par_generation
     age_taux_plein: 67
@@ -182,31 +203,46 @@ liquidation:
     age_sans_coefficient_de_l_inapte: 62
     categories_sans_coefficient: [taux_plein_anciens_deportes_internes, taux_plein_anciens_combattants_prisonniers]
     avantages_non_contributifs: [reversion, majoration_enfants]
-    notes: >-
-      Appel à 129,5 %, soit 8,16 %, comme de 2019 à 2022 : la période ne
-      se sépare que pour les pensions qui prennent effet du 1er septembre
-      au 31 décembre 2023 (`date_effet`).
-      L'ARTICLE 15 DE SEPTEMBRE 2023. L'arrêté du 4 août 2023 met le 6° de
-      son annexe en vigueur « le 1er septembre 2023 » (article 2, 1°,
-      JORFARTI000047977903 ; annexe JORFARTI000047977908) : au premier
-      alinéa de l'article 15, les mots « prévu à l'article L. 161-17-2 du
-      code de la sécurité sociale augmenté de cinq années » « sont
-      remplacés par les mots : « de 67 ans » ». La majoration de 5 % « pour
-      chaque année pleine différée au-delà de l'âge mentionné à
-      l'article 15 » (article 16, inchangé jusqu'au 31 décembre) se compte
-      donc depuis 67 ans pour tous, et non plus depuis 65 ans et 4 mois à
-      66 ans et 7 mois pour les générations de juillet 1951 à 1954. Le
-      barème de 2011 demeure, 5 % par tranche de douze mois avant 67 ans :
-      la minoration trimestrielle n'arrive qu'au 1er janvier 2024 (article
-      2, 2°). SANS MINORATION (6°, b) : les assurés des 2° et 3° de
-      L. 643-4 « à partir de l'âge prévu au IV de l'article L. 643-3 » —
-      l'inapte à 62 ans (D. 643-14, D. 351-1-14), l'ancien déporté ou
-      interné, l'ancien combattant ou prisonnier de guerre du 5° de
-      L. 351-8 aux âges de D. 351-2 —, comme depuis 2024. La fiche gardait
-      jusqu'au 14 novembre 2026 l'âge par génération et la seule catégorie
-      de 2011 jusqu'au 31 décembre 2023 (action 130, ligne 28 de la file).
-      RESTENT MINORÉS : voir la période 2012-2018.
   - du: 2024-01-01
+    au: 2026-07-18
+    textes:
+      age_ouverture_par_generation: {id: JORFARTI000047977908, depuis: "2024-01-01"}
+      decote_annulee_par_la_duree: {id: JORFARTI000047977908, depuis: "2024-01-01"}
+      surcote_points: {id: JORFARTI000047977908, depuis: "2024-01-01"}
+      surcote_trimestres_cotises: {id: JORFARTI000047977908, depuis: "2024-01-01"}
+    notes: >-
+      L'ARTICLE 16 DU 1ER JANVIER 2024 (arrêté du 4 août 2023, article 2,
+      2°, et annexe, 7°, a, c et d). Liquidation dès l'âge de L. 161-17-2
+      « avec application d'un coefficient de minoration […] de 1,25 % par
+      trimestre manquant pour atteindre l'âge mentionné au premier alinéa
+      de l'article 15 », 67 ans (`decote_par_trimestre`, et la décote de la
+      base que `abattement_points` vaut à défaut, la durée n'entrant pas) ;
+      majoration de 5 % « pour chaque année pleine cotisée dans le présent
+      régime », hors cumul (`surcote_trimestres_cotises`). LA LONGUE
+      CARRIÈRE (7°, d) : « Par dérogation au deuxième alinéa et sous
+      réserve que l'assuré réponde aux conditions pour bénéficier du
+      dispositif prévu à l'article L. 351-1-1 […], la retraite
+      complémentaire peut être liquidée au plus tôt : - à 62 ans pour les
+      assurés ayant commencé leur activité avant l'âge de 20 ans ; - à
+      63 ans pour les assurés ayant commencé leur activité avant l'âge de
+      21 ans. Avec, dans les deux cas, l'application d'un coefficient de
+      minoration de 15 %. » (`carriere_longue_minoree_de`,
+      `carriere_longue_minoree_depuis_l_age`). Le modèle n'en sert les 15 %
+      que quand la base ouvre le départ avant l'âge légal. L'assuré qui
+      remplit les conditions et part APRÈS son âge légal, avant 64 ans, y
+      a droit aussi (« réponde aux conditions ») : né le 1er novembre 1961,
+      entré à 18 ans, parti à 62 ans et 3 mois en mars 2024, 0,7625 au
+      modèle, 0,85 au texte, 18 504,32 € au lieu de 20 627,73 € par an ;
+      né le 1er janvier 1964, parti à 63 ans en février 2027 (ligne
+      suivante), 0,80 au lieu de 0,85. Le texte ne dit pas jusqu'à quel âge
+      la dérogation vaut ; lue comme une faculté (« peut être liquidée »),
+      elle cède au droit commun dès qu'il est plus doux, à 64 ans, comme le
+      règlement de 2026 l'écrit. AVANT 62 ANS, le texte n'ouvre rien : né le
+      1er janvier 1968, entré à 16 ans, la base l'ouvre à 60 ans et le
+      modèle sert alors 20 768,07 € par an à 25 % de minoration, le texte
+      rien avant 62 ans. Proposé, faute de champ : la fin de la dérogation à
+      64 ans, et l'ouverture propre de la complémentaire, que la longue
+      carrière de la base ne déplace pas (voir versions-proposees.yaml).
     age_ouverture: 62
     age_ouverture_par_generation: age_legal_par_generation
     age_taux_plein: 67
@@ -225,182 +261,262 @@ liquidation:
     age_sans_coefficient_de_l_inapte: 62
     categories_sans_coefficient: [taux_plein_anciens_deportes_internes, taux_plein_anciens_combattants_prisonniers]
     avantages_non_contributifs: [reversion, majoration_enfants]
+  - du: 2026-07-18
     textes:
-      surcote_trimestres_cotises: {id: JORFARTI000047977908, depuis: "2024-01-01"}
+      age_ouverture_par_generation: {id: JORFARTI000054436046, depuis: "2026-07-18"}
+      decote_annulee_par_la_duree: {id: JORFARTI000054436046, depuis: "2026-07-18"}
+      surcote_points: {id: JORFARTI000054436046, depuis: "2026-07-18"}
+      surcote_trimestres_cotises: {id: JORFARTI000054436046, depuis: "2026-07-18"}
     notes: >-
-      Appel ramené à 129,5 %, soit 8,16 %. C'est le dernier taux que le
-      barème de l'IPP porte, et il le porte encore pour 2026 : la caisse,
-      elle, a publié autre chose — voir la période suivante.
-      LA MINORATION DEVIENT TRIMESTRIELLE AU 1ER JANVIER 2024. L'arrêté
-      du 4 août 2023 (annexe JORFARTI000047977908, dates d'effet à son
-      article 2, JORFARTI000047977903) réécrit les articles 15 et 16 des
-      statuts : taux plein « de 67 ans » au 1er septembre 2023, puis, au
-      1er janvier 2024, une minoration « de 1,25 % par trimestre manquant
-      pour atteindre l'âge mentionné au premier alinéa de l'article 15 »
-      — l'âge seul, toujours, dès l'âge légal, 25 % au plus à soixante-deux
-      ans —, et une majoration de 5 % « pour chaque année pleine COTISÉE
-      dans le présent régime » au-delà de 67 ans, hors années de cumul
-      emploi-retraite. `surcote_trimestres_cotises` ne compte donc que les
-      trimestres cotisés depuis 67 ans, là où les statuts de 2011
-      comptaient le temps écoulé. La caisse l'écrit de même et en publie
-      un exemple chiffré — né le 8 août 1960, départ le 1er juillet 2026,
-      cinq trimestres jusqu'à la date d'effet du taux plein, 6,25 % —, que
-      `tests/temoins/exemples_officiels.yaml` rejoue. LA LONGUE CARRIÈRE,
-      depuis le 14 novembre 2026 (action 130, ligne 29 de la file) : la
-      liquidation dès 62 ou 63 ans des assurés qui ont commencé avant 20
-      ou 21 ans, « avec, dans les deux cas, l'application d'un coefficient
-      de minoration de 15 % » (`carriere_longue_minoree_de`, depuis l'âge de
-      `carriere_longue_minoree_depuis_l_age`), quand la longue carrière
-      ouvre le départ ; le modèle lui opposait la minoration ordinaire, 25 %
-      à 62 ans. RESTE À LA MINORATION ORDINAIRE qui remplit ces conditions
-      et part après son âge légal, avant 64 ans. La majoration pour trois
-      enfants et ce qui n'est pas porté sont ceux des statuts de 2011, voir
-      la période 2012-2018.
+      LE RÈGLEMENT DE 2026, approuvé par l'arrêté du 10 juillet 2026
+      (annexe I, JORFARTI000054436046, JO du 17 juillet, sans date d'effet :
+      le 18), auquel renvoie l'article 4 du décret n° 67-1169 depuis le
+      1er juillet 2026 (décret n° 2026-418, LEGIARTI000054168357) ; du 1er au
+      17 juillet, les statuts, de même règle. Les articles 4 et 5 reprennent
+      mot pour mot les articles 15 et 16 de 2024, et en ajoutent une phrase :
+      « A compter de l'âge de 64 ans, les assurés mentionnés au quatrième et
+      cinquième alinéa n'entrent plus dans le champ de la dérogation. Ils
+      se voient appliquer le régime de droit commun de minoration […] ».
+      Né le 1er janvier 1964, entré à 18 ans, parti à 63 ans en février
+      2027 : 22 360,77 € par an au modèle (0,80), 23 758,32 € au texte
+      (0,85). Né le 1er janvier 1968, entré à 18 ans, parti à 64 ans et
+      6 mois : 0,875, au modèle comme au texte. Le capital unique est
+      l'article 10, mot pour mot celui de 2011 ; le paiement est mensuel,
+      « jusqu'à la fin du mois du décès » (article 9). LA VALEUR DE REPLI
+      d'`age_ouverture`, 62 ans, à côté de son renvoi par génération, est
+      celle de la ligne de 2024, reprise telle quelle : la ligne naît du
+      règlement, qui n'en change pas la règle (borne du cliquet relevée de
+      6 à 7 le 4 décembre 2026).
+    age_ouverture: 62
+    age_ouverture_par_generation: age_legal_par_generation
+    age_taux_plein: 67
+    duree_requise_trimestres: null
+    taux_plein: 1.0
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: 0.0125
+    decote_annulee_par_la_duree: cavamac_minoration_age_seul
+    surcote_par_trimestre: 0.0125
+    surcote_points: cavamac_minoration_age_seul
+    surcote_pas_trimestres: 4
+    surcote_trimestres_maximum: 20
+    surcote_trimestres_cotises: cavamac_minoration_age_seul
+    carriere_longue_minoree_de: 0.15
+    carriere_longue_minoree_depuis_l_age: 62
+    age_sans_coefficient_de_l_inapte: 62
+    categories_sans_coefficient: [taux_plein_anciens_deportes_internes, taux_plein_anciens_combattants_prisonniers]
+    avantages_non_contributifs: [reversion, majoration_enfants]
 cotisation:
   - du: 1968-01-01
     au: 1971-01-01
+    notes: >-
+      « La cotisation est fixée à 3,60 p. 100 du montant des commissions
+      brutes déclarées pour l'année civile précédente à l'administration des
+      contributions directes […] et dans les limites d'un minimum et d'un
+      maximum fixés par lesdits statuts » (décret n° 67-1169, article 2,
+      LEGIARTI000006776893, du 28 décembre 1967 au 31 décembre 1970) ; elle
+      n'est due que par les agents « qui au cours d'une année, ont perçu un
+      montant de commissions au moins égal à un minimum fixé par les
+      statuts » (article 1er, LEGIARTI000006776890). Le plancher, le plafond
+      et le coefficient de référence sont fixés chaque exercice par le
+      comité de gestion, et approuvés par arrêté (16 septembre 1969,
+      2 avril 1971, 19 juin 1975, 25 mars 1977, 22 avril 1980, 19 février
+      1982, 23 août 1984, 22 mars 1989, 1er octobre 1990, 4 septembre 1992),
+      dont l'index n'a que les titres. `plafonnee_13_pass` les approche ;
+      l'assiette de l'année précédente est proposée
+      (`assiette_annee_de_revenu`). `taux_calcul_points` dit le taux qui
+      ouvre les droits, ici le taux même : le moteur ne le lit pas encore
+      sur le chemin des cotisations (voir la ligne de 1993 et LISEZ-MOI.md).
     assiette: plafonnee_13_pass
     assiette_facteur_revenu: 2.387
+    assiette_annee_de_revenu: {agent_general_assurance: 1}
     taux_cotisation_retraite: 0.036
+    taux_calcul_points: 0.036
     part_salariale: 0.673629
   - du: 1971-01-01
     au: 1993-01-01
+    notes: >-
+      6,30 %, ET CE TAUX N'A JAMAIS CHANGÉ DEPUIS (LEGIARTI000006776894, du
+      1er janvier 1971 au 31 décembre 1992 : « 6,30 p. 100 du montant des
+      commissions brutes déclarées pour l'année civile précédente ») : le
+      taux STATUTAIRE, qui ouvre des droits. Jusqu'en 1992, appel à 100 %.
     assiette: plafonnee_13_pass
     assiette_facteur_revenu: 2.387
+    assiette_annee_de_revenu: {agent_general_assurance: 1}
     taux_cotisation_retraite: 0.063
+    taux_calcul_points: 0.063
     part_salariale: 0.673629
-    notes: >-
-      6,30 %, ET CE TAUX N'A JAMAIS CHANGÉ DEPUIS. C'est le taux
-      STATUTAIRE, celui qui ouvre des droits ; tout ce qui bouge après 1992
-      est le TAUX D'APPEL, qui prélève davantage sans rien ouvrir de plus.
-      Jusqu'en 1992 les deux coïncident : appel à 100 %, cotisation égale au
-      droit.
   - du: 1993-01-01
     au: 1998-01-01
+    notes: >-
+      LE PREMIER TAUX D'APPEL : « La cotisation définie à l'alinéa 1er est
+      appelée à hauteur de 110 p. 100. La majoration de cotisation afférente
+      à la fraction du taux d'appel excédant 100 p. 100 n'ouvre pas de droit
+      supplémentaire » (décret n° 92-1372, article 1er, JORFARTI000002156089 ;
+      « Les dispositions du présent décret prennent effet au 1er janvier
+      1993 », article 2, JORFARTI000001899185). 6,30 % × 110 % = 6,93 %.
+      SEULS LES 6,30 % OUVRENT DES DROITS (`taux_calcul_points`), quand le
+      modèle multiplie toute la cotisation versée par le rendement de
+      l'année de LIQUIDATION (`rendements_points.csv`) : l'appel d'une
+      année y ouvre des droits dans le rapport de son taux à celui de la
+      liquidation. 1 000 € de commissions de 2010 (90,03 € versés, 63 €
+      statutaires), liquidés en 2030 : 90,03 × 4,14 % = 3,73 € de pension
+      au modèle, 63 × 5,04 % = 3,18 € au texte si le coefficient de
+      référence suit les prix (euros de 2010 ; +17,4 %). Proposé : lire `taux_calcul_points`
+      sur ce chemin, au rendement technique de 5,04 % (LISEZ-MOI.md).
     assiette: plafonnee_13_pass
     assiette_facteur_revenu: 2.387
+    assiette_annee_de_revenu: {agent_general_assurance: 1}
     taux_cotisation_retraite: 0.0693
+    taux_calcul_points: 0.063
     part_salariale: 0.673629
-    notes: >-
-      LE PREMIER TAUX D'APPEL, et le décret n° 92-1372 du 29 décembre 1992
-      dit exactement ce qu'il fait : « la cotisation définie à l'article 1er
-      est appelée à hauteur de 110 %. La majoration de cotisation afférente
-      à la fraction du taux d'appel excédant 100 % N'OUVRE PAS DE DROIT
-      SUPPLÉMENTAIRE. » 6,30 % × 110 % = 6,93 % prélevés pour 6,30 % de
-      droits — et c'est le montant PRÉLEVÉ qu'un compte notionnel porte.
-      Le rendement de ce qui est versé baisse d'autant : voir
-      `rendements_points.csv`.
   - du: 1998-01-01
-    au: 2001-01-01
+    au: 2002-01-01
+    notes: >-
+      APPEL À 127,5 % (décret n° 97-1056, article 2, JORFARTI000001613333, JO
+      du 21 novembre 1997, sans date d'effet : le premier exercice appelé
+      après lui est 1998) : « La cotisation définie au premier alinéa est
+      appelée à hauteur de 127,5 % ». 6,30 % × 127,5 % = 8,0325 %. Le même
+      article borne l'assiette « entre un minimum dit plancher et un maximum
+      appelé plafond, égal à dix fois la valeur du plancher. La valeur du
+      plancher est égale à 134 710 F », revalorisée « dans les mêmes
+      proportions que la moyenne des commissions » : le plafond de 1998,
+      1 347 100 F, vaut 8,2 plafonds de la sécurité sociale, et non 13 ;
+      sous le plancher, la cotisation n'est pas due (article 1er,
+      LEGIARTI000006776891). Le dernier exercice de ce taux est 2001 : le
+      décret n° 2001-864, publié le 22 septembre 2001 sans date d'effet, est
+      appliqué à partir de l'exercice 2002 (lecture à confirmer : la caisse
+      a pu appeler le solde de 2001 au nouveau taux).
     assiette: plafonnee_13_pass
     assiette_facteur_revenu: 2.387
+    assiette_annee_de_revenu: {agent_general_assurance: 1}
     taux_cotisation_retraite: 0.080325
+    taux_calcul_points: 0.063
     part_salariale: 0.673629
-    notes: >-
-      APPEL PORTÉ À 127,5 % par le décret n° 97-1056 du 13 novembre 1997, et
-      sa notice dit pourquoi en toutes lettres : « d'après les projections
-      réalisées par la CAVAMAC, à rendement inchangé, les réserves du régime
-      seraient totalement épuisées en 2004 […] un projet de réforme visant à
-      en DIMINUER LE RENDEMENT par un relèvement du taux d'appel de la
-      cotisation de 127,5 % ». 6,30 % × 1,275 = 8,0325 %.
-  - du: 2001-01-01
+  - du: 2002-01-01
     au: 2004-01-01
+    notes: >-
+      APPEL À 129,5 % et plafond de douze planchers (décret n° 2001-864,
+      article 1er, JORFARTI000001234936 : « le mot : « dix » est remplacé par
+      le mot : « douze » » ; « le taux de : « 127,5 % » est remplacé par le
+      taux de : « 129,5 % » »). 6,30 % × 129,5 % = 8,1585 %. La fiche d'avant
+      le servait dès 2001.
     assiette: plafonnee_13_pass
     assiette_facteur_revenu: 2.387
+    assiette_annee_de_revenu: {agent_general_assurance: 1}
     taux_cotisation_retraite: 0.081585
+    taux_calcul_points: 0.063
     part_salariale: 0.673629
-    notes: >-
-      Appel à 129,5 % (décret n° 2001-864 du 17 septembre 2001), soit
-      8,1585 %.
   - du: 2004-01-01
     au: 2012-01-01
+    notes: >-
+      LE SOMMET : « A titre transitoire, elle est appelée à hauteur de
+      142,9 % au titre des années 2004 à 2011 inclus » (décret n° 2003-1255,
+      article 1er, JORFARTI000002053080 ; « Le présent décret entre en
+      vigueur le 1er janvier 2004 », article 2, JORFARTI000001863355).
+      6,30 % × 142,9 % = 9,0027 %, et non les 9 % de la fiche d'avant
+      (142,86 %). Le rendement de ce qui est versé tombe à 3,53 %. Depuis
+      2008, la cotisation appelée de l'agent qui exerce aussi les fonctions
+      des 11°, 12° ou 23° de L. 311-3 « ne peut toutefois être inférieur[e] à
+      3,70 % » des commissions (LEGIARTI000006776899) : non porté, le
+      statut ne le dit pas.
     assiette: plafonnee_13_pass
     assiette_facteur_revenu: 2.387
-    taux_cotisation_retraite: 0.09
+    assiette_annee_de_revenu: {agent_general_assurance: 1}
+    taux_cotisation_retraite: 0.090027
+    taux_calcul_points: 0.063
     part_salariale: 0.673629
-    notes: >-
-      LE SOMMET : appel à 142,86 % (décret n° 2003-1255 du 26 décembre
-      2003), soit 9 % prélevés pour 6,30 % de droits. Quinze ans durant, un
-      agent général verse sept euros pour cinq euros de droits — et le
-      rendement de ce qu'il verse tombe à 3,53 %, le plus bas du catalogue
-      libéral.
   - du: 2012-01-01
-    au: 2019-01-01
-    assiette: plafonnee_13_pass
-    assiette_facteur_revenu: 2.387
-    taux_cotisation_retraite: 0.09
-    part_salariale: 0.673629
-  - du: 2019-01-01
-    au: 2023-01-01
-    assiette: plafonnee_13_pass
-    assiette_facteur_revenu: 2.387
-    taux_cotisation_retraite: 0.0816
-    part_salariale: 0.673629
+    au: 2018-01-01
     notes: >-
-      Appel ramené à 129,5 %, soit 8,16 %. C'est le dernier taux que le
-      barème de l'IPP porte, et il le porte encore pour 2026 : la caisse,
-      elle, a publié autre chose — voir la période de 2026.
-      Règles d'âge des statuts de 2011, pour les pensions qui prennent
-      effet jusqu'au 31 août 2023 (`date_effet`) : voir la période
-      2012-2018. L'arrêté du 4 août 2023 récrit l'article 15 au
-      1er septembre 2023 : voir la période suivante.
-  - du: 2023-01-01
-    au: 2024-01-01
+      Le décret n° 2011-1419 (article 1er, JORFARTI000024742191 ; en vigueur
+      le 1er janvier 2012, article 3, JORFARTI000024742214) prolonge les
+      142,9 % « au titre des années 2004 à 2017 inclus », SUPPRIME LE
+      PLANCHER — et avec lui le seuil d'affiliation de l'article 1er —,
+      fixe le plafond « à 413 028 euros au titre de l'année 2011 »,
+      revalorisé comme la commission moyenne (11,7 plafonds de la sécurité
+      sociale en 2011), et assied la première année d'activité « sur la
+      base du plafond annuel prévu à l'article L. 241-3 […] en vigueur
+      l'année de leur nomination », « au prorata du nombre de mois
+      d'activité » (`assiette_de_debut`).
     assiette: plafonnee_13_pass
     assiette_facteur_revenu: 2.387
-    taux_cotisation_retraite: 0.0816
+    assiette_annee_de_revenu: {agent_general_assurance: 1}
+    assiette_de_debut: {agent_general_assurance: [1]}
+    taux_cotisation_retraite: 0.090027
+    taux_calcul_points: 0.063
     part_salariale: 0.673629
+  - du: 2018-01-01
+    au: 2022-01-01
+    notes: >-
+      LA FIN DU TRANSITOIRE : 142,9 % « au titre des années 2004 à 2017
+      inclus », puis 129,5 % (décret n° 67-1169, article 2,
+      LEGIARTI000027749941, du 26 juillet 2013 au 24 décembre 2022). 6,30 %
+      × 129,5 % = 8,1585 % pour les cotisations de 2018 à 2021 : la fiche
+      d'avant gardait 9 % en 2018, soit 841,50 € de trop pour 100 000 € de
+      commissions.
+    assiette: plafonnee_13_pass
+    assiette_facteur_revenu: 2.387
+    assiette_annee_de_revenu: {agent_general_assurance: 1}
+    assiette_de_debut: {agent_general_assurance: [1]}
+    taux_cotisation_retraite: 0.081585
+    taux_calcul_points: 0.063
+    part_salariale: 0.673629
+  - du: 2022-01-01
+    notes: >-
+      APPEL À 121,6 % DEPUIS LES COTISATIONS DE 2022, et non de 2026 : « le
+      taux : « 129,5 % » est remplacé par le taux : « 121,6 % » » (décret
+      n° 2022-1633, article 1er, JORFARTI000046792870), dont « Les
+      dispositions […] s'appliquent aux cotisations et aux prestations dues
+      au titre des périodes courant à compter du 1er janvier 2022 »
+      (article 9, JORFARTI000046792897 ; LEGIARTI000046813836). 6,30 % ×
+      121,6 % = 7,6608 %, que la caisse arrondit : « le taux de cotisation
+      statutaire est de 6,30 % au taux d'appel de 121,6 %, soit un taux de
+      cotisation effectif de 7,66 % […] dont 2,50 % (concours des
+      compagnies mandantes) et 5,16 % (part à la charge de l'assuré) »
+      (paramètres 2026). La fiche d'avant gardait 8,16 % de 2022 à 2025,
+      soit 499,20 € de trop par an pour 100 000 € de commissions. Le
+      plafond est de 625 777 € en 2026, 12,9 plafonds de la sécurité
+      sociale. UN TIERS EST PAYÉ PAR LES COMPAGNIES MANDANTES, « depuis
+      1952, des accords conventionnels successifs » (le gouvernement au
+      Sénat, 2021) : `part_salariale` = 5,16 / 7,66, reporté sur toutes les
+      lignes, son seul niveau étant daté. Le statut `agent_general_assurance`
+      n'est donc pas `sans_employeur`. LE RENDEMENT TECHNIQUE est de 5,04 %
+      (valeur de service sur coefficient de référence : 0,3829 / 7,597 en
+      2023, 0,3994 / 7,9246 en 2024, 0,4123 / 8,1806 en 2026), 4,14 % de ce
+      qui est versé à 121,6 %. Le modèle prend dans `rendements_points.csv`
+      celui de l'année de liquidation, qu'il applique à toutes les années
+      cotisées : voir la ligne de 1993, et versions-proposees.yaml, § 4.
+    assiette: plafonnee_13_pass
+    assiette_facteur_revenu: 2.387
+    assiette_annee_de_revenu: {agent_general_assurance: 1}
+    assiette_de_debut: {agent_general_assurance: [1]}
+    taux_cotisation_retraite: 0.076608
+    taux_calcul_points: 0.063
+    part_salariale: 0.673629
+servi:
+  - du: 1968-01-01
+    au: 2024-01-01
+    notes: >-
+      La valeur de service de 2023, publiée par la caisse (délibération du
+      conseil d'administration, statuts de 2011, article 26), ramenée par les
+      prix aux années d'avant, comme le moteur le fait d'une première valeur
+      connue : une approximation, que la valeur de 2020 lue chez un tiers,
+      0,3601 €, dit grossière. Elle ne sert qu'à compter les points sous le
+      seuil du capital unique (fiche proposée `capital_unique_cavamac`) :
+      la pension reste calculée par le rendement.
+    valeur_point_euros: 0.3829
+    valeur_point_annee: 2023
   - du: 2024-01-01
     au: 2026-01-01
-    assiette: plafonnee_13_pass
-    assiette_facteur_revenu: 2.387
-    taux_cotisation_retraite: 0.0816
-    part_salariale: 0.673629
-  - du: 2026-01-01
-    assiette: plafonnee_13_pass
-    assiette_facteur_revenu: 2.387
-    taux_cotisation_retraite: 0.0766
-    part_salariale: 0.673629
     notes: >-
-      LA BAISSE DU TAUX D'APPEL, que la caisse annonce dans son tableau de
-      paramètres 2026 : « le taux de cotisation statutaire est de 6,30 %
-      au taux d'appel de 121,6 %, soit un taux de cotisation effectif de
-      7,66 % des commissions et rémunérations brutes limitées au plafond,
-      dont 2,50 % (concours des compagnies mandantes) et 5,16 % (part à la
-      charge de l'assuré) ». Le barème de l'IPP porte encore 8,16 % ; la
-      caisse fait foi, comme toujours dans ce dépôt. UN TIERS EST PAYÉ PAR
-      QUELQU'UN D'AUTRE, ET CE N'EST PAS UN EMPLOYEUR. La fiche des taux
-      de la caisse l'énumère à part : « taux de cotisation créateur de
-      droits RCO : 6,30 % ; CONCOURS CONVENTIONNEL DES COMPAGNIES
-      MANDANTES : 2,50 % des commissions brutes plafonnées ; taux d'appel
-      : 121,6 % ; taux de cotisation effectif : 7,66 % », et son tableau
-      de paramètres détaille les 7,66 % « dont 2,50 % (concours des
-      compagnies mandantes) et 5,16 % (part à la charge de l'assuré) ».
-      D'où `part_salariale` = 5,16 / 7,66 = 67,36 %. CE CONCOURS EST AUSSI
-      VIEUX QUE LA PROFESSION L'EST SOUS SA FORME ACTUELLE. Le
-      gouvernement l'a rappelé au Sénat en 2021 : « depuis 1952, des
-      accords conventionnels successifs » font financer le régime en
-      partie par les compagnies, et ce concours représentait alors «
-      environ 90 millions d'euros, soit plus du tiers des ressources du
-      régime » — la même proportion qu'aujourd'hui. C'est pourquoi la part
-      de 2026 est reportée sur toutes les périodes : seul son niveau exact
-      est daté, son existence ne l'est pas. Le statut
-      `agent_general_assurance` n'est DONC PAS marqué `sans_employeur` —
-      c'est le seul libéral du catalogue dans ce cas, et il l'est parce
-      qu'un tiers paie réellement pour lui. LE RENDEMENT EST PUBLIÉ, ET IL
-      EST STABLE : « le coefficient de référence, correspondant au prix
-      d'achat d'un point de retraite : fixé à 8,1806 €, maintenant ainsi
-      le taux de rendement du régime à 5,04 % ». Valeur de service 0,4123
-      € en 2026 : 0,4123 / 8,1806 = 5,0399 %. Le même calcul tombe sur
-      5,04 % en 2023 (0,3829 / 7,597) et en 2024 (0,3994 / 7,9246) — la
-      caisse pilote ce rendement, et le dit. C'est le rendement HORS TAUX
-      D'APPEL ; celui de ce qui est versé se lit dans
-      `rendements_points.csv`. LE DÉCRET NE BOUGE PAS : l'article 2 du
-      décret n° 67-1169, dans ses onze versions (LEGIARTI000006776899 →
-      LEGIARTI000046813836), fixe « la cotisation à 6,30 % du montant des
-      commissions et rémunérations » de 1967 à aujourd'hui ; ce qui change
-      est l'assiette — commissions brutes (2010), plafond de 413 028 €
-      pour 2011 (LEGIARTI000024744283) puis revalorisé chaque année — et
-      le taux d'appel, que les délibérations fixent. Les taux de la fiche
-      sont les taux appelés reconstitués ; 6,30 % est le contractuel.
-      Règles d'âge de l'arrêté du 4 août 2023 : voir la période 2024-2025.
+      Valeur de service de 2024, publiée par la caisse ; celle de 2025 n'est
+      pas lue.
+    valeur_point_euros: 0.3994
+    valeur_point_annee: 2024
+  - du: 2026-01-01
+    notes: >-
+      « Valeur du point 0,4123 € » (paramètres 2026 de la caisse), fixée par
+      le conseil d'administration « avec effet au 1er janvier de chaque
+      année » (règlement de 2026, article 15).
+    valeur_point_euros: 0.4123
+    valeur_point_annee: 2026

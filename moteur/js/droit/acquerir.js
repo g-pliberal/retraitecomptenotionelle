@@ -152,7 +152,11 @@ export function assietteDeLExercice(macro, periode, carriere, ligne, base, part,
     // nul s'il n'y en a pas — le forfait du début, qui suit, le remplace là
     // où le régime en a un (RCO, CNBF jusqu'en 2012) ; la contribution
     // équivalente aux droits de plaidoirie n'a rien à prélever (R. 652-31).
-    base = revenuDeLAnnee(carriere, ligne.affiliation, ligne.annee - decalage) * part;
+    // Les commissions de la CAVAMAC de l'année d'avant : le facteur les
+    // reconstitue de son revenu, comme celles de l'année (le forfait du
+    // début, lui, est le plafond même).
+    base = revenuDeLAnnee(carriere, ligne.affiliation, ligne.annee - decalage) * part
+      * (periode.assiette_facteur_revenu ?? 1);
   }
   let forfaitDeDebut = false;
   const diviseurs = periode.assiette_de_debut?.[ligne.affiliation];
@@ -1009,18 +1013,18 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
           // les primes restent au RAFP.
           base = baseLigne * (1.0 - ligne.part_primes);
         }
-        // L'AVANT-DERNIÈRE ANNÉE et LE DÉBUT D'EXERCICE : voir
-        // `assietteDeLExercice`.
-        const exercice = assietteDeLExercice(
-          moteur.macro, periode, carriere, ligne, base, part, passPlein);
-        base = exercice.base;
-        const forfaitDeDebut = exercice.forfaitDeDebut;
         // Commissions de la CAVAMAC, produits de l'office de la CPRN : le
         // facteur reconstitue l'assiette depuis le revenu, avant les bornes.
         if (periode.assiette_facteur_revenu !== null
             && periode.assiette_facteur_revenu !== undefined) {
           base *= periode.assiette_facteur_revenu;
         }
+        // L'AVANT-DERNIÈRE ANNÉE et LE DÉBUT D'EXERCICE : voir
+        // `assietteDeLExercice`, qui garde le facteur à l'année lue.
+        const exercice = assietteDeLExercice(
+          moteur.macro, periode, carriere, ligne, base, part, passPlein);
+        base = exercice.base;
+        const forfaitDeDebut = exercice.forfaitDeDebut;
         // Le marin cotise sur le salaire forfaitaire de sa catégorie : voir
         // `ConstructeurCompte.cotisationAnnuelle`.
         if (periode.assiette_grille) {

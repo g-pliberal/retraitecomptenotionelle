@@ -746,12 +746,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "carriere_longue",
-    "pension_annuelle": 32004.470778235784,
+    "pension_annuelle": 31012.90243225027,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 588,645 € × rendement 3.89% × coefficient d'anticipation 0.8500",
-      "montant": 19463.546948244464,
+      "detail": "cotisations revalorisées 558,657 € × rendement 3.89% × coefficient d'anticipation 0.8500",
+      "montant": 18471.97860225895,
       "regime": "cavamac_complementaire",
       "type_calcul": "points"
      },
@@ -950,12 +950,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "carriere_longue",
-    "pension_annuelle": 41007.0611176348,
+    "pension_annuelle": 39812.72151409199,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 727,428 € × rendement 4.14% × coefficient d'anticipation 0.8500",
-      "montant": 25598.178194691278,
+      "detail": "cotisations revalorisées 693,488 € × rendement 4.14% × coefficient d'anticipation 0.8500",
+      "montant": 24403.83859114846,
       "regime": "cavamac_complementaire",
       "type_calcul": "points"
      },
@@ -1650,17 +1650,17 @@
       "a_charge": [],
       "code": "majoration_enfants",
       "detail": "jusqu'à 10% selon le régime",
-      "montant": 1382.6362409318629,
+      "montant": 1302.8090579748039,
       "par_regime": [
        [
         "cavamac_complementaire",
-        1382.6362409318629
+        1302.8090579748039
        ]
       ],
       "par_regime_sans_anticipation": [
        [
         "cavamac_complementaire",
-        1382.6362409318629
+        1302.8090579748039
        ]
       ]
      }
@@ -1668,12 +1668,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 26967.339319625156,
+    "pension_annuelle": 26089.240307097505,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 391,682 € × rendement 3.53%",
-      "montant": 13826.362409318628,
+      "detail": "cotisations revalorisées 369,068 € × rendement 3.53%",
+      "montant": 13028.090579748037,
       "regime": "cavamac_complementaire",
       "type_calcul": "points"
      },
@@ -1804,12 +1804,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 32417.977023078904,
+    "pension_annuelle": 31363.393602607088,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 559,198 € × rendement 3.89%",
-      "montant": 21752.786917052326,
+      "detail": "cotisations revalorisées 532,087 € × rendement 3.89%",
+      "montant": 20698.20349658051,
       "regime": "cavamac_complementaire",
       "type_calcul": "points"
      },
@@ -1861,12 +1861,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 23936.507175706087,
+    "pension_annuelle": 23144.950246198663,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 424,503 € × rendement 3.53%",
-      "montant": 14984.973416511995,
+      "detail": "cotisations revalorisées 402,080 € × rendement 3.53%",
+      "montant": 14193.416487004573,
       "regime": "cavamac_complementaire",
       "type_calcul": "points"
      },
@@ -3301,12 +3301,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 16948.716897368045,
+    "pension_annuelle": 16337.840196275294,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 357,230 € × rendement 3.53% × coefficient d'anticipation 0.7500",
-      "montant": 9457.67277143897,
+      "detail": "cotisations revalorisées 334,157 € × rendement 3.53% × coefficient d'anticipation 0.7500",
+      "montant": 8846.79607034622,
       "regime": "cavamac_complementaire",
       "type_calcul": "points"
      },
@@ -3531,7 +3531,7 @@
       "a_charge": [],
       "code": "majoration_duree_assurance",
       "detail": "24 trimestres pour 3 enfants, au titre du régime « cnavpl »",
-      "montant": 581.534797174274,
+      "montant": 581.5347971742704,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      },
@@ -3539,17 +3539,17 @@
       "a_charge": [],
       "code": "majoration_enfants",
       "detail": "jusqu'à 10% selon le régime",
-      "montant": 1332.3310791158156,
+      "montant": 1254.5004762558622,
       "par_regime": [
        [
         "cavamac_complementaire",
-        1332.3310791158156
+        1254.5004762558622
        ]
       ],
       "par_regime_sans_anticipation": [
        [
         "cavamac_complementaire",
-        1332.3310791158156
+        1254.5004762558622
        ]
       ]
      }
@@ -3557,12 +3557,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 25874.41733242762,
+    "pension_annuelle": 25018.280700968135,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 377,431 € × rendement 3.53%",
-      "montant": 13323.310791158154,
+      "detail": "cotisations revalorisées 355,383 € × rendement 3.53%",
+      "montant": 12545.004762558621,
       "regime": "cavamac_complementaire",
       "type_calcul": "points"
      },
@@ -4149,12 +4149,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 36742.303375810116,
+    "pension_annuelle": 35503.830726130494,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 607,961 € × rendement 4.14%",
-      "montant": 25169.575462854846,
+      "detail": "cotisations revalorisées 578,046 € × rendement 4.14%",
+      "montant": 23931.102813175225,
       "regime": "cavamac_complementaire",
       "type_calcul": "points"
      },
@@ -5200,12 +5200,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 36742.303375810116,
+    "pension_annuelle": 35503.830726130494,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 607,961 € × rendement 4.14%",
-      "montant": 25169.575462854846,
+      "detail": "cotisations revalorisées 578,046 € × rendement 4.14%",
+      "montant": 23931.102813175225,
       "regime": "cavamac_complementaire",
       "type_calcul": "points"
      },
@@ -5257,12 +5257,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 20101.274487847702,
+    "pension_annuelle": 19286.772219724033,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 357,230 € × rendement 3.53%",
-      "montant": 12610.230361918628,
+      "detail": "cotisations revalorisées 334,157 € × rendement 3.53%",
+      "montant": 11795.728093794958,
       "regime": "cavamac_complementaire",
       "type_calcul": "points"
      },
@@ -5825,12 +5825,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 30918.558414503706,
+    "pension_annuelle": 29910.6837576827,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 541,655 € × rendement 3.89%",
-      "montant": 21070.3822558827,
+      "detail": "cotisations revalorisées 515,746 € × rendement 3.89%",
+      "montant": 20062.507599061693,
       "regime": "cavamac_complementaire",
       "type_calcul": "points"
      },
@@ -6257,12 +6257,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 25650.962850533033,
+    "pension_annuelle": 24895.056857917276,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 541,655 € × rendement 3.89% × coefficient d'anticipation 0.7500",
-      "montant": 15802.786691912026,
+      "detail": "cotisations revalorisées 515,746 € × rendement 3.89% × coefficient d'anticipation 0.7500",
+      "montant": 15046.88069929627,
       "regime": "cavamac_complementaire",
       "type_calcul": "points"
      },
@@ -6969,12 +6969,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 30918.558414503706,
+    "pension_annuelle": 29910.6837576827,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 541,655 € × rendement 3.89%",
-      "montant": 21070.3822558827,
+      "detail": "cotisations revalorisées 515,746 € × rendement 3.89%",
+      "montant": 20062.507599061693,
       "regime": "cavamac_complementaire",
       "type_calcul": "points"
      },
@@ -8011,12 +8011,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 32417.977023078904,
+    "pension_annuelle": 31363.393602607088,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 559,198 € × rendement 3.89%",
-      "montant": 21752.786917052326,
+      "detail": "cotisations revalorisées 532,087 € × rendement 3.89%",
+      "montant": 20698.20349658051,
       "regime": "cavamac_complementaire",
       "type_calcul": "points"
      },
@@ -10287,12 +10287,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "carriere_longue",
-    "pension_annuelle": 34889.14524251536,
+    "pension_annuelle": 33786.51934919187,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 618,315 € × rendement 4.14% × coefficient d'anticipation 0.8500",
-      "montant": 21758.51277882678,
+      "detail": "cotisations revalorisées 586,982 € × rendement 4.14% × coefficient d'anticipation 0.8500",
+      "montant": 20655.886885503285,
       "regime": "cavamac_complementaire",
       "type_calcul": "points"
      },
@@ -10529,12 +10529,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 25650.962850533033,
+    "pension_annuelle": 24895.056857917276,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 541,655 € × rendement 3.89% × coefficient d'anticipation 0.7500",
-      "montant": 15802.786691912026,
+      "detail": "cotisations revalorisées 515,746 € × rendement 3.89% × coefficient d'anticipation 0.7500",
+      "montant": 15046.88069929627,
       "regime": "cavamac_complementaire",
       "type_calcul": "points"
      },
@@ -11126,12 +11126,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 42276.67994560291,
+    "pension_annuelle": 40835.77877848152,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 606,732 € × rendement 3.89% × coefficient de majoration 1.1500",
-      "montant": 27142.16507329862,
+      "detail": "cotisations revalorisées 574,522 € × rendement 3.89% × coefficient de majoration 1.1500",
+      "montant": 25701.26390617723,
       "regime": "cavamac_complementaire",
       "type_calcul": "points"
      },
@@ -12799,12 +12799,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 26975.548234959402,
+    "pension_annuelle": 26078.40689305852,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 459,638 € × rendement 3.89%",
-      "montant": 17879.935519617815,
+      "detail": "cotisations revalorisées 436,576 € × rendement 3.89%",
+      "montant": 16982.794177716933,
       "regime": "cavamac_complementaire",
       "type_calcul": "points"
      },
@@ -14949,12 +14949,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "carriere_longue",
-    "pension_annuelle": 35350.21662998054,
+    "pension_annuelle": 34241.057588645446,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 626,112 € × rendement 4.14% × coefficient d'anticipation 0.8500",
-      "montant": 22032.874579309577,
+      "detail": "cotisations revalorisées 594,593 € × rendement 4.14% × coefficient d'anticipation 0.8500",
+      "montant": 20923.71553797448,
       "regime": "cavamac_complementaire",
       "type_calcul": "points"
      },
@@ -15960,18 +15960,18 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 22833.734136879262,
+    "pension_annuelle": 22173.325107597433,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 318,839 € × rendement 3.53% × coefficient de majoration 1.1000",
-      "montant": 12380.49947476234,
+      "detail": "cotisations revalorisées 301,831 € × rendement 3.53% × coefficient de majoration 1.1000",
+      "montant": 11720.085346973541,
       "regime": "cavamac_complementaire",
       "type_calcul": "points"
      },
      {
-      "detail": "17,763.41 points × valeur de service 0.5672 € × coefficient de majoration 1.0375",
-      "montant": 10453.234662116924,
+      "detail": "17,763.42 points × valeur de service 0.5672 € × coefficient de majoration 1.0375",
+      "montant": 10453.239760623894,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -15988,12 +15988,12 @@
     "regimes": [
      {
       "date_effet": "2020-07-01",
-      "montant": 7585.291153189104,
+      "montant": 7180.668266110177,
       "regime": "cavamac_complementaire"
      },
      {
       "date_effet": "2020-07-01",
-      "montant": 5680.573741843483,
+      "montant": 5680.576512511678,
       "regime": "cnavpl"
      }
     ]
@@ -16380,12 +16380,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 41184.04649435064,
+    "pension_annuelle": 39800.092504341155,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 608,026 € × rendement 3.89% × coefficient de majoration 1.1000",
-      "montant": 26017.420306013537,
+      "detail": "cotisations revalorisées 575,683 € × rendement 3.89% × coefficient de majoration 1.1000",
+      "montant": 24633.466316004055,
       "regime": "cavamac_complementaire",
       "type_calcul": "points"
      },
@@ -16610,12 +16610,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 31783.073776987323,
+    "pension_annuelle": 30791.74275968364,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 605,887 € × rendement 4.14% × coefficient d'anticipation 0.8000",
-      "montant": 20066.972586273467,
+      "detail": "cotisations revalorisées 575,955 € × rendement 4.14% × coefficient d'anticipation 0.8000",
+      "montant": 19075.641568969782,
       "regime": "cavamac_complementaire",
       "type_calcul": "points"
      },
@@ -16952,12 +16952,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 36742.303375810116,
+    "pension_annuelle": 35503.830726130494,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 607,961 € × rendement 4.14%",
-      "montant": 25169.575462854846,
+      "detail": "cotisations revalorisées 578,046 € × rendement 4.14%",
+      "montant": 23931.102813175225,
       "regime": "cavamac_complementaire",
       "type_calcul": "points"
      },
@@ -17343,12 +17343,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 43511.656133294564,
+    "pension_annuelle": 42031.718931914605,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 616,259 € × rendement 3.89% × coefficient de majoration 1.1500",
-      "montant": 27568.359854799448,
+      "detail": "cotisations revalorisées 583,177 € × rendement 3.89% × coefficient de majoration 1.1500",
+      "montant": 26088.422653419493,
       "regime": "cavamac_complementaire",
       "type_calcul": "points"
      },
@@ -17735,12 +17735,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 20190.263821578086,
+    "pension_annuelle": 19596.59612444752,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 424,503 € × rendement 3.53% × coefficient d'anticipation 0.7500",
-      "montant": 11238.730062383996,
+      "detail": "cotisations revalorisées 402,080 € × rendement 3.53% × coefficient d'anticipation 0.7500",
+      "montant": 10645.06236525343,
       "regime": "cavamac_complementaire",
       "type_calcul": "points"
      },
@@ -17852,18 +17852,18 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 22833.734136879262,
+    "pension_annuelle": 22173.325107597433,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 318,839 € × rendement 3.53% × coefficient de majoration 1.1000",
-      "montant": 12380.49947476234,
+      "detail": "cotisations revalorisées 301,831 € × rendement 3.53% × coefficient de majoration 1.1000",
+      "montant": 11720.085346973541,
       "regime": "cavamac_complementaire",
       "type_calcul": "points"
      },
      {
-      "detail": "17,763.41 points × valeur de service 0.5672 € × coefficient de majoration 1.0375",
-      "montant": 10453.234662116924,
+      "detail": "17,763.42 points × valeur de service 0.5672 € × coefficient de majoration 1.0375",
+      "montant": 10453.239760623894,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -17885,7 +17885,7 @@
      },
      {
       "date_effet": "2020-07-01",
-      "montant": 6311.117427188109,
+      "montant": 6311.120505400474,
       "regime": "cnavpl"
      }
     ]
@@ -19549,17 +19549,17 @@
       "a_charge": [],
       "code": "majoration_enfants",
       "detail": "jusqu'à 10% selon le régime",
-      "montant": 1238.0499474762341,
+      "montant": 1172.0085346973542,
       "par_regime": [
        [
         "cavamac_complementaire",
-        1238.0499474762341
+        1172.0085346973542
        ]
       ],
       "par_regime_sans_anticipation": [
        [
         "cavamac_complementaire",
-        1238.0499474762341
+        1172.0085346973542
        ]
       ]
      }
@@ -19567,18 +19567,18 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 24071.784084355495,
+    "pension_annuelle": 23345.333642294787,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 318,839 € × rendement 3.53% × coefficient de majoration 1.1000",
-      "montant": 12380.49947476234,
+      "detail": "cotisations revalorisées 301,831 € × rendement 3.53% × coefficient de majoration 1.1000",
+      "montant": 11720.085346973541,
       "regime": "cavamac_complementaire",
       "type_calcul": "points"
      },
      {
-      "detail": "17,763.41 points × valeur de service 0.5672 € × coefficient de majoration 1.0375",
-      "montant": 10453.234662116924,
+      "detail": "17,763.42 points × valeur de service 0.5672 € × coefficient de majoration 1.0375",
+      "montant": 10453.239760623894,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -19595,12 +19595,12 @@
     "regimes": [
      {
       "date_effet": "2020-07-01",
-      "montant": 8285.991811201522,
+      "montant": 7898.735092721195,
       "regime": "cavamac_complementaire"
      },
      {
       "date_effet": "2020-07-01",
-      "montant": 6248.631116027831,
+      "montant": 6248.634163762846,
       "regime": "cnavpl"
      }
     ]
@@ -21317,12 +21317,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "carriere_longue",
-    "pension_annuelle": 39171.50346215561,
+    "pension_annuelle": 38005.694429817086,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 697,414 € × rendement 4.14% × coefficient d'anticipation 0.8500",
-      "montant": 24542.007404140106,
+      "detail": "cotisations revalorisées 664,285 € × rendement 4.14% × coefficient d'anticipation 0.8500",
+      "montant": 23376.198371801587,
       "regime": "cavamac_complementaire",
       "type_calcul": "points"
      },
@@ -21506,12 +21506,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "carriere_longue",
-    "pension_annuelle": 35823.103285183155,
+    "pension_annuelle": 34718.28011968252,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 635,161 € × rendement 4.14% × coefficient d'anticipation 0.8500",
-      "montant": 22351.31004387088,
+      "detail": "cotisations revalorisées 603,765 € × rendement 4.14% × coefficient d'anticipation 0.8500",
+      "montant": 21246.486878370244,
       "regime": "cavamac_complementaire",
       "type_calcul": "points"
      },
@@ -22536,12 +22536,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 23936.507175706087,
+    "pension_annuelle": 23144.950246198663,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 424,503 € × rendement 3.53%",
-      "montant": 14984.973416511995,
+      "detail": "cotisations revalorisées 402,080 € × rendement 3.53%",
+      "montant": 14193.416487004573,
       "regime": "cavamac_complementaire",
       "type_calcul": "points"
      },
@@ -23745,12 +23745,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "carriere_longue",
-    "pension_annuelle": 34083.3649965135,
+    "pension_annuelle": 33100.766753849406,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 652,576 € × rendement 4.14% × coefficient d'anticipation 0.7500",
-      "montant": 20262.491606552707,
+      "detail": "cotisations revalorisées 620,931 € × rendement 4.14% × coefficient d'anticipation 0.7500",
+      "montant": 19279.893363888616,
       "regime": "cavamac_complementaire",
       "type_calcul": "points"
      },
@@ -23975,12 +23975,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 31393.76858995346,
+    "pension_annuelle": 30418.47137833076,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 607,961 € × rendement 4.14% × coefficient d'anticipation 0.7875",
-      "montant": 19821.04067699819,
+      "detail": "cotisations revalorisées 578,046 € × rendement 4.14% × coefficient d'anticipation 0.7875",
+      "montant": 18845.74346537549,
       "regime": "cavamac_complementaire",
       "type_calcul": "points"
      },
@@ -24311,12 +24311,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 41226.71015332571,
+    "pension_annuelle": 39836.566931245085,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 609,208 € × rendement 3.89% × coefficient de majoration 1.1000",
-      "montant": 26068.01383292299,
+      "detail": "cotisations revalorisées 576,721 € × rendement 3.89% × coefficient de majoration 1.1000",
+      "montant": 24677.87061084237,
       "regime": "cavamac_complementaire",
       "type_calcul": "points"
      },
@@ -26423,12 +26423,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 31393.76858995346,
+    "pension_annuelle": 30418.47137833076,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 607,961 € × rendement 4.14% × coefficient d'anticipation 0.7875",
-      "montant": 19821.04067699819,
+      "detail": "cotisations revalorisées 578,046 € × rendement 4.14% × coefficient d'anticipation 0.7875",
+      "montant": 18845.74346537549,
       "regime": "cavamac_complementaire",
       "type_calcul": "points"
      },
@@ -26550,12 +26550,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 27523.59996674213,
+    "pension_annuelle": 26706.297815876474,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 559,198 € × rendement 3.89% × coefficient d'anticipation 0.7750",
-      "montant": 16858.409860715554,
+      "detail": "cotisations revalorisées 532,087 € × rendement 3.89% × coefficient d'anticipation 0.7750",
+      "montant": 16041.107709849895,
       "regime": "cavamac_complementaire",
       "type_calcul": "points"
      },
@@ -27270,12 +27270,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "carriere_longue",
-    "pension_annuelle": 28701.96173401283,
+    "pension_annuelle": 27845.477677843395,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "cotisations revalorisées 576,559 € × rendement 3.89% × coefficient d'anticipation 0.7500",
-      "montant": 16821.102671751334,
+      "detail": "cotisations revalorisées 547,202 € × rendement 3.89% × coefficient d'anticipation 0.7500",
+      "montant": 15964.618615581898,
       "regime": "cavamac_complementaire",
       "type_calcul": "points"
      },
