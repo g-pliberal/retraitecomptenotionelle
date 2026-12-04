@@ -42,9 +42,11 @@ def simulateur() -> Simulateur:
 
 def _pension(simulateur: Simulateur, naissance: int, mois: int, entree: float,
              liquidation: float, salaire: float = 0.4):
-    """Une carrière privée, puis la Banque de France jusqu'au départ."""
+    """Une carrière privée, puis la Banque de France jusqu'au départ. L'agent
+    naît le 15 de son mois, que chaque cas dit entier : ses dates d'effet en
+    dépendent."""
     carriere = Carriere.depuis_parcours(
-        annee_naissance=naissance, sexe="H", mois_naissance=mois,
+        annee_naissance=naissance, sexe="H", mois_naissance=mois, jour_naissance=15,
         metiers=[Metier("salarie_prive_non_cadre", 22.0, 0.3),
                  Metier("agent_banque_de_france", entree, salaire)],
         age_liquidation=liquidation, macro=simulateur.macro, part_primes=0.0)
