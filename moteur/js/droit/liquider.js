@@ -998,6 +998,14 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         taux *= coefficientSurcote;
         coefficientSurcote *= coefficientDuMaximum;
       }
+      if (periode.majoration_apres_age) {
+        // LA MAJORATION APRÈS SOIXANTE-CINQ, PUIS SOIXANTE-SEPT ANS, de qui
+        // « a atteint le pourcentage maximum » (CRPCEN, décret n° 90-1215,
+        // article 85) : elle majore la pension que la surcote de l'article
+        // 85-1 multiplie, et s'écrit donc au taux.
+        taux *= coefficientMajorationApresAge(
+          moteur, periode.majoration_apres_age, carriere, code, trimestresRegime, proratisation);
+      }
     }
 
     tauxRetenu = Math.max(tauxRetenu, taux);
@@ -3170,9 +3178,12 @@ export function decoteBanqueDeFrance(moteur, periode, carriere, anneeLiquidation
  * rien à lui seul, achève le trimestre commencé l'année d'avant ; une année
  * qui en valide moins les répartit sur ses mois (`trimestresDeLaLigneEntre`).
  */
-function trimestresCotisesAuMois(carriere, debut, fin) {
+function trimestresCotisesAuMois(carriere, debut, fin, retenue = null) {
   let total = 0.0;
   for (const ligne of carriere.lignes) {
+    if (retenue !== null && !retenue(ligne)) {
+      continue;
+    }
     const moisLigne = Math.round(carriere.partRetenue(ligne.annee) * 12);
     if (!ligne.cotise || moisLigne <= 0) {
       continue;
@@ -3191,6 +3202,47 @@ function trimestresCotisesAuMois(carriere, debut, fin) {
     }
   }
   return total;
+}
+
+/**
+ * Le coefficient de la majoration après un âge (fiche datée que nomme la
+ * période, `majoration_apres_age_crpcen`) : la version de la date d'effet
+ * donne l'âge — par génération quand elle en porte —, le taux par année et
+ * son maximum, et la durée qui donne le pourcentage maximum quand ce n'est
+ * pas celle de la proratisation ; les trimestres cotisés à la caisse depuis le
+ * mois où l'âge est révolu jusqu'à la date d'effet, au mois près, comptent en
+ * années entières, ou, au prorata, en trimestres révolus.
+ */
+export function coefficientMajorationApresAge(moteur, fiche, carriere, code, trimestresRegime,
+  proratisation) {
+  const effet = dateDEffet(carriere);
+  const version = moteur.fichesDatees.versionAuxDates(fiche, { "liquidation.date_effet": effet });
+  if (version === null) {
+    throw new Error(`${fiche} : aucune version au ${effet}`);
+  }
+  const parametres = version.parametres;
+  // « les assurés qui ont atteint ce maximum » : 70 % en soixantièmes de
+  // 1970 à 1977, la durée de proratisation ensuite.
+  const duMaximum = parametres.duree_du_maximum_trimestres ?? proratisation;
+  if (!(parametres.par_annee > 0) || trimestresRegime + 1e-9 < duMaximum) {
+    return 1.0;
+  }
+  let age = parametres.age;
+  for (const generation of parametres.age_par_generation ?? []) {
+    if (carriere.annee_naissance >= generation.depuis) {
+      age = generation.age;
+    }
+  }
+  const debut = carriere.dateDeLAge(age);
+  const fin = carriere.dateLiquidation;
+  // Les seules années « de cotisation » à la caisse : qui a quitté le
+  // notariat avant l'âge n'en a aucune.
+  const aLaCaisse = (ligne) => moteur.affiliations.regimes(ligne.affiliation, ligne.annee,
+    moteur.affiliations.dateEntree(carriere, ligne.affiliation, ligne.annee)).includes(code);
+  const trimestres = debut.rang < fin.rang
+    ? Math.floor(trimestresCotisesAuMois(carriere, debut, fin, aLaCaisse) + 1e-9) : 0;
+  const annees = parametres.annees_entieres ? Math.floor(trimestres / 4) : trimestres / 4;
+  return 1.0 + Math.min(parametres.maximum, parametres.par_annee * annees);
 }
 
 /** La fiche de la surcote propre à la Banque de France (article 33 de son règlement). */

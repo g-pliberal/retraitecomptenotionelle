@@ -1,0 +1,255 @@
+schema_version: 1
+id: majoration_apres_age_crpcen
+intitule: >-
+  Le clerc de notaire qui a atteint le pourcentage maximum de sa pension et cesse son
+  activité après soixante-cinq ans a sa pension majorée de 5 % par année entière de
+  cotisation postérieure à son soixante-cinquième anniversaire, dans la limite de 25 % ;
+  depuis 1990, au prorata des trimestres révolus ; depuis le 19 septembre 2011, après
+  soixante-sept ans, abaissés à soixante-cinq ans pour les nés avant 1957.
+domaine: decote_surcote
+regimes: [crpcen]
+etape: liquider_chaque_regime
+face: droit
+etat: transcrite
+lit:
+- >-
+  la date d'effet de la pension, qui choisit la version
+- >-
+  l'année de naissance, qui dit l'âge depuis le 19 septembre 2011
+- >-
+  les trimestres cotisés entre le mois où l'âge est révolu et la date d'effet, au mois près
+- >-
+  la durée liquidable du régime et celle qui donne le pourcentage maximum
+ecrit:
+- >-
+  le coefficient qui multiplie le taux de la pension, avant la surcote de l'article 85-1
+dates_qui_decident:
+- liquidation.date_effet
+versions:
+- id: avant_le_decret_de_1970
+  statut: supposee
+  hypothese: >-
+    aucune majoration publiée avant le décret n° 70-654 : de 1951 à 1970, la caisse
+    servait une « bonification de retraite » de son règlement intérieur, que le Journal
+    officiel ne porte pas, et que le modèle ne sert donc pas
+  fiabilite: faible
+  textes: []
+  bornes:
+    liquidation.date_effet: [null, 1970-08-01]
+  contenu:
+    parametres:
+      par_annee: 0.0
+      maximum: 0.0
+      age: 65
+      age_par_generation: []
+      annees_entieres: true
+      duree_du_maximum_trimestres: null
+    droit: >-
+      aucune majoration au modèle
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le règlement intérieur de la caisse d'avant 1970, que la préparation de la CRPCEN
+    (fac-similés du Journal officiel, novembre 2026) n'a pas trouvé
+- id: soixante_dixiemes
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000673915, article: "décret n° 70-654 du 17 juillet 1970, article 2 (§ 2 de l'article 22 du décret n° 51-721), fac-similé du JO du 22 juillet 1970", en_vigueur: 1970-08-01, publie_le: 1970-07-22, lu_le: 2026-12-03}
+  nee_de: JORFTEXT000000673915
+  bornes:
+    liquidation.date_effet: [1970-08-01, 1977-02-01]
+  contenu:
+    parametres:
+      par_annee: 0.05
+      maximum: 0.25
+      age: 65
+      age_par_generation: []
+      annees_entieres: true
+      duree_du_maximum_trimestres: 168
+    droit: >-
+      « § 2. — La pension est égale à autant de soixantièmes du salaire annuel fixé au
+      paragraphe 4 ci-après que l'assuré compte d'années d'assurance, sans pouvoir
+      dépasser 70 p. 100 dudit salaire. Toutefois les assurés qui ont atteint ce maximum
+      et qui cessent leur activité après soixante-cinq ans d'âge bénéficient d'une
+      majoration de leur pension de 5 p. 100 pour chaque année entière d'assurance
+      postérieure à leur soixante-cinquième anniversaire, dans la limite d'une
+      bonification maximum de 25 p. 100. » Le décret entre en vigueur « le premier jour
+      du mois suivant celui de sa publication » (article 8), le 1er août 1970
+    conditions: >-
+      le maximum de 70 % s'atteint en quarante-deux années, cent soixante-huit
+      trimestres : la majoration ne vaut qu'au-delà, quand la ligne du modèle de 1937 à
+      2008 calcule la pension en cinquantièmes jusqu'à 75 %. Les années se comptent
+      entières : trente mois en font deux. Les années sont celles d'assurance à la
+      caisse
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    un cas chiffré publié par la CRPCEN ou une circulaire, novembre 2026 : aucun
+- id: annees_entieres
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000699917, article: "décret n° 77-44 du 12 janvier 1977, article 4, II, fac-similé", en_vigueur: 1977-02-01, lu_le: 2026-12-03}
+  - {id: LEGIARTI000006773230, article: "décret n° 51-721, article 22, § 2, rédaction de 1985", en_vigueur: 1985-10-12, lu_le: 2026-12-03}
+  nee_de: JORFTEXT000000699917
+  bornes:
+    liquidation.date_effet: [1977-02-01, 1990-12-30]
+  contenu:
+    parametres:
+      par_annee: 0.05
+      maximum: 0.25
+      age: 65
+      age_par_generation: []
+      annees_entieres: true
+      duree_du_maximum_trimestres: null
+    droit: >-
+      « § 2. — La pension est égale à autant de cinquantièmes du salaire annuel fixé au
+      paragraphe 4 ci-après que l'assuré compte d'années d'assurance, sans pouvoir
+      dépasser 75 p. 100 dudit salaire. Toutefois, les assurés qui ont atteint ce maximum
+      et qui cessent leur activité après soixante-cinq ans d'âge bénéficient d'une
+      majoration de leur pension de 5 p. 100 pour chaque année entière d'assurance
+      postérieure à leur soixante-cinquième anniversaire, dans la limite d'une
+      bonification maximum de 25 p. 100. » (décret n° 77-44, article 4, II, en vigueur le
+      1er février 1977). Le décret n° 78-780 abroge le dernier alinéa du § 2, celui des
+      soixantièmes de l'assurée de cinquante-cinq ans, et non celui-ci (fac-similé lu)
+    conditions: >-
+      le maximum de 75 % en cent cinquante trimestres est celui de la ligne du modèle. Les
+      années se comptent entières : trente mois en font deux. Les années sont celles
+      d'assurance à la caisse
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    un cas chiffré publié par la CRPCEN ou une circulaire, novembre 2026 : aucun ; le cas
+    14 de la préparation de la CRPCEN est posé à la main sur le texte
+- id: au_trimestre
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006775248, article: "décret n° 90-1215, article 85, rédaction d'origine", en_vigueur: 1990-12-30, lu_le: 2026-12-03}
+  - {id: LEGIARTI000018129115, article: "même article, rédaction du décret n° 2008-147", en_vigueur: 2008-07-01, lu_le: 2026-12-03}
+  - {id: LEGIARTI000019375541, article: "même article, rédaction du 24 août 2008", en_vigueur: 2008-08-24, lu_le: 2026-12-03}
+  nee_de: LEGIARTI000006775248
+  bornes:
+    liquidation.date_effet: [1990-12-30, 2011-09-19]
+  contenu:
+    parametres:
+      par_annee: 0.05
+      maximum: 0.25
+      age: 65
+      age_par_generation: []
+      annees_entieres: false
+      duree_du_maximum_trimestres: null
+    droit: >-
+      « Toutefois, les assurés qui ont atteint ce maximum et qui cessent leur activité
+      après soixante-cinq ans bénéficient d'une majoration de leur pension de 5 p. 100
+      pour chaque année entière de cotisation postérieure à leur soixante-cinquième
+      anniversaire dans la limite de 25 p. 100. L'âge de cessation d'activité est
+      augmenté du nombre entier de trimestres révolus depuis le dernier anniversaire, et
+      le taux de bonification est, le cas échéant, calculé au prorata des bonifications
+      prévues pour les années entières. » La rédaction de 2008 garde l'alinéa, sous « le
+      pourcentage maximum résultant des dispositions de l'alinéa précédent », et la
+      surcote de l'article 85-1 s'applique « au montant de la pension calculée en
+      application du I de l'article 85 »
+    conditions: >-
+      1,25 % par trimestre révolu : le prorata des 5 % d'une année. Depuis le 1er juillet
+      2008, la majoration multiplie la pension que la surcote multiplie à son tour
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    un cas chiffré publié par la CRPCEN, novembre 2026 : aucun
+- id: age_par_generation
+  statut: lue
+  textes:
+  - {id: LEGIARTI000024573564, article: "décret n° 90-1215, article 85, I et IV, rédaction du décret n° 2011-1112", en_vigueur: 2011-09-19, lu_le: 2026-12-03}
+  - {id: LEGIARTI000029328475, article: "même article, rédaction du 26 juin 2014", en_vigueur: 2014-06-26, lu_le: 2026-12-03}
+  - {id: LEGIARTI000030058984, article: "même article, rédaction du 1er janvier 2015", en_vigueur: 2015-01-01, lu_le: 2026-12-03}
+  - {id: LEGIARTI000029134265, article: "même article, rédaction du 1er janvier 2017", en_vigueur: 2017-01-01, lu_le: 2026-12-03}
+  - {id: LEGIARTI000047909839, article: "même article, rédaction du 1er janvier 2025", en_vigueur: 2025-01-01, lu_le: 2026-12-03}
+  nee_de: LEGIARTI000024573564
+  bornes:
+    liquidation.date_effet: [2011-09-19, null]
+  contenu:
+    parametres:
+      par_annee: 0.05
+      maximum: 0.25
+      age: 65
+      age_par_generation:
+      - {depuis: 1957, age: 65.33333333333333}
+      - {depuis: 1958, age: 65.66666666666667}
+      - {depuis: 1959, age: 66}
+      - {depuis: 1960, age: 66.33333333333333}
+      - {depuis: 1961, age: 66.66666666666667}
+      - {depuis: 1962, age: 67}
+      annees_entieres: false
+      duree_du_maximum_trimestres: null
+    droit: >-
+      « les assurés qui ont atteint le pourcentage maximum […] et qui cessent leur activité
+      après soixante-sept ans bénéficient d'une majoration de leur pension de 5 % pour
+      chaque année entière de cotisation postérieure à leur soixante-septième anniversaire
+      dans la limite de 25 % », au prorata des trimestres révolus ; « IV. - L'âge de
+      soixante-sept ans mentionné au troisième alinéa du I du présent article s'applique
+      aux assurés nés à compter du 1er janvier 1962. Pour les assurés nés antérieurement à
+      cette date, cet âge est abaissé : a) A soixante-cinq ans pour les assurés nés avant
+      le 1er janvier 1957 ; b) A soixante-cinq ans et quatre mois pour les assurés nés en
+      1957 ; […] f) A soixante-six ans et huit mois pour les assurés nés en 1961. » Les
+      rédactions suivantes, jusqu'à celle du 1er janvier 2025, gardent l'alinéa et le IV
+      au mot près
+    conditions: >-
+      l'âge de la génération, au mois près ; avant 1957, soixante-cinq ans, ce que la
+      version d'avant disait à tous : nul né en 1957 n'a soixante-cinq ans avant 2022
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    un cas chiffré publié par la CRPCEN, novembre 2026 : aucun
+textes_sans_effet: []
+approximations:
+- version: [soixante_dixiemes, annees_entieres, au_trimestre, age_par_generation]
+  ecart: >-
+    le modèle compte les trimestres cotisés à la caisse depuis le mois où l'âge est révolu
+    jusqu'à la date d'effet : il suppose que l'activité de clerc cesse à la date d'effet,
+    et ne lit pas une reprise d'activité. Le maximum se lit sur la durée liquidable du
+    régime ; un maximum atteint après soixante-cinq ans compte, dans la lecture
+    littérale, les années d'après l'âge, et non les seules années d'après le maximum
+  effet: non mesuré
+effet: >-
+  Le modèle ne servait aucune majoration à la CRPCEN avant la surcote de juillet 2008, ni
+  après elle : un clerc né en 1930, au maximum de 75 % avant soixante-cinq ans, parti à
+  soixante-sept ans en février 1997, a 82,5 % au lieu de 75 %, sa pension 10 % plus haute.
+sources:
+  lu_le: 2026-12-03
+  prochaine_relecture: 2027-12-03
+  a_relire:
+  - >-
+    Un exemple chiffré publié par la CRPCEN, qui dirait comment elle compte les années de
+    cotisation d'un polypensionné et l'ordre de la majoration et de la surcote : aucun
+    trouvé.
+  - >-
+    La « bonification de retraite » du règlement intérieur de 1951 à 1970, non publiée.
+  lectures:
+  - type: legifrance
+    reference: >-
+      décret n° 90-1215, article 85, ses huit rédactions de l'index LEGI du dépôt
+      (LEGIARTI000006775248 à LEGIARTI000047909839), lues mot à mot (`dila_cherche.py
+      legi --num 85 --titre clercs --diff`) ; décret n° 51-721, article 22, rédaction de
+      1985 (LEGIARTI000006773230)
+    date: 2026-12-03
+  - type: jorf
+    reference: >-
+      décrets n° 70-654 du 17 juillet 1970 et n° 77-44 du 12 janvier 1977, transcrits sur
+      fac-similé (préparation de la CRPCEN, novembre 2026)
+    date: 2026-12-03
+historique:
+- >-
+  2026-12-03 — née de la note du 2 décembre 2026 sur les clercs de notaires en 2008
+  (action 191, « Trouvé, laissé ») : cinq versions sur la date d'effet.
+reformes: []
+code:
+  interrupteurs:
+    majoration_apres_age: majoration_apres_age_crpcen
+  moteur: >-
+    `majoration_apres_age` d'une période nomme cette fiche ; la version de la date d'effet
+    donne l'âge (par génération depuis 2011), le taux par année, le maximum et le
+    décompte, années entières ou trimestres révolus, des seuls trimestres cotisés à la
+    caisse. La majoration ne vaut que si la durée liquidable atteint celle du maximum
+    (`duree_du_maximum_trimestres`, cent soixante-huit de 1970 à 1977, sinon la durée de
+    proratisation) ; elle multiplie le taux, puis la surcote.
+  javascript: >-
+    moteur/js/droit/liquider.js : liquiderChaqueRegime, coefficientMajorationApresAge,
+    trimestresCotisesAuMois
+  parametres: >-
+    contenu.parametres de chaque version : par_annee, maximum, age, age_par_generation,
+    annees_entieres, duree_du_maximum_trimestres ; regimes/crpcen.yaml : majoration_apres_age
+  tests: [tests/test_majoration_apres_age_crpcen.py]

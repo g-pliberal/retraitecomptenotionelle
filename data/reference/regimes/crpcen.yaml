@@ -78,6 +78,9 @@ liquidation:
     ecretement_salaire_reference: [3, 0.5, 7]
     decote_par_trimestre: null
     surcote_par_trimestre: null
+    majoration_apres_age: majoration_apres_age_crpcen
+    textes:
+      majoration_apres_age: {id: JORFTEXT000000673915, depuis: "1970-08-01"}
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     avantages_non_contributifs: [enfants_crpcen, majoration_enfants, reversion]
     notes: >-
@@ -114,10 +117,12 @@ liquidation:
     bareme_decote: decote_regimes_speciaux
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
+    majoration_apres_age: majoration_apres_age_crpcen
     age_surcote_regimes_speciaux: surcote_regimes_speciaux
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     avantages_non_contributifs: [enfants_crpcen, majoration_enfants, reversion]
     textes:
+      majoration_apres_age: {id: LEGIARTI000018129115, depuis: "2008-07-01"}
       duree_requise_par_generation: {id: LEGIARTI000018129115, depuis: "2008-07-01"}
       bareme_decote: {id: LEGIARTI000018129112, depuis: "2008-07-01"}
       age_surcote_regimes_speciaux: {id: LEGIARTI000018129112, depuis: "2008-07-01"}
@@ -180,6 +185,7 @@ liquidation:
     bareme_decote: decote_regimes_speciaux
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
+    majoration_apres_age: majoration_apres_age_crpcen
     age_surcote_regimes_speciaux: surcote_regimes_speciaux
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     avantages_non_contributifs: [enfants_crpcen, majoration_enfants, reversion]
@@ -227,6 +233,7 @@ liquidation:
     bareme_decote: decote_regimes_speciaux
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
+    majoration_apres_age: majoration_apres_age_crpcen
     age_surcote_regimes_speciaux: surcote_regimes_speciaux
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     avantages_non_contributifs: [enfants_crpcen, majoration_enfants, reversion]
@@ -274,6 +281,7 @@ liquidation:
     bareme_decote: decote_regimes_speciaux
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
+    majoration_apres_age: majoration_apres_age_crpcen
     age_surcote_regimes_speciaux: surcote_regimes_speciaux
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     avantages_non_contributifs: [enfants_crpcen, majoration_enfants, reversion]
@@ -321,6 +329,7 @@ liquidation:
     bareme_decote: decote_regimes_speciaux
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
+    majoration_apres_age: majoration_apres_age_crpcen
     age_surcote_regimes_speciaux: surcote_regimes_speciaux
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     avantages_non_contributifs: [enfants_crpcen, majoration_enfants, reversion]
@@ -368,6 +377,7 @@ liquidation:
     bareme_decote: decote_regimes_speciaux
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
+    majoration_apres_age: majoration_apres_age_crpcen
     age_surcote_regimes_speciaux: surcote_regimes_speciaux
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     avantages_non_contributifs: [enfants_crpcen, majoration_enfants, reversion]
@@ -415,6 +425,7 @@ liquidation:
     bareme_decote: decote_regimes_speciaux
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
+    majoration_apres_age: majoration_apres_age_crpcen
     age_surcote_regimes_speciaux: surcote_regimes_speciaux
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     avantages_non_contributifs: [enfants_crpcen, majoration_enfants, reversion]
@@ -462,6 +473,7 @@ liquidation:
     bareme_decote: decote_regimes_speciaux
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
+    majoration_apres_age: majoration_apres_age_crpcen
     age_surcote_regimes_speciaux: surcote_regimes_speciaux
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     avantages_non_contributifs: [enfants_crpcen, majoration_enfants, reversion]
@@ -509,6 +521,7 @@ liquidation:
     bareme_decote: decote_regimes_speciaux
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
+    majoration_apres_age: majoration_apres_age_crpcen
     age_surcote_regimes_speciaux: surcote_regimes_speciaux
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     avantages_non_contributifs: [enfants_crpcen, majoration_enfants, reversion]
@@ -565,6 +578,7 @@ liquidation:
     bareme_decote: decote_regimes_speciaux
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
+    majoration_apres_age: majoration_apres_age_crpcen
     age_surcote_regimes_speciaux: surcote_regimes_speciaux
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     avantages_non_contributifs: [enfants_crpcen, majoration_enfants, reversion]
@@ -621,6 +635,7 @@ liquidation:
     bareme_decote: decote_regimes_speciaux
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
+    majoration_apres_age: majoration_apres_age_crpcen
     age_surcote_regimes_speciaux: surcote_regimes_speciaux
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     avantages_non_contributifs: [enfants_crpcen, majoration_enfants, reversion]
@@ -677,6 +692,7 @@ liquidation:
     bareme_decote: decote_regimes_speciaux
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
+    majoration_apres_age: majoration_apres_age_crpcen
     age_surcote_regimes_speciaux: surcote_regimes_speciaux
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     avantages_non_contributifs: [enfants_crpcen, majoration_enfants, reversion]
@@ -733,6 +749,7 @@ liquidation:
     bareme_decote: decote_regimes_speciaux
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
+    majoration_apres_age: majoration_apres_age_crpcen
     age_surcote_regimes_speciaux: surcote_regimes_speciaux
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     avantages_non_contributifs: [enfants_crpcen, majoration_enfants, reversion]
@@ -789,6 +806,7 @@ liquidation:
     bareme_decote: decote_regimes_speciaux
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
+    majoration_apres_age: majoration_apres_age_crpcen
     age_surcote_regimes_speciaux: surcote_regimes_speciaux
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     avantages_non_contributifs: [enfants_crpcen, majoration_enfants, reversion]
@@ -846,10 +864,12 @@ liquidation:
     bareme_decote: decote_regimes_speciaux
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: 0.0125
+    majoration_apres_age: majoration_apres_age_crpcen
     age_surcote_regimes_speciaux: surcote_regimes_speciaux
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     avantages_non_contributifs: [enfants_crpcen, majoration_enfants, reversion]
     textes:
+      majoration_apres_age: {id: LEGIARTI000047909839, depuis: "2025-01-01"}
       age_ouverture_par_generation: {id: LEGIARTI000047910068, depuis: "2025-01-01"}
     notes: >-
       Loi du 14 avril 2023 : l'âge d'ouverture passe à 64 ans. La fiche

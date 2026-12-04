@@ -838,6 +838,15 @@ champs_periode:
 
   surcote_par_trimestre: "majoration par trimestre supplémentaire (fraction, null si aucune)"
 
+  majoration_apres_age:
+    description: >-
+      La fiche datée de la majoration de la pension de qui a atteint le
+      pourcentage maximum et cotise au-delà d'un âge (CRPCEN, décret
+      n° 90-1215, article 85 : 5 % par année après soixante-cinq, puis
+      soixante-sept ans, au plus 25 %). La version de la date d'effet dit
+      l'âge, le taux, le maximum et le décompte. `null` : aucune.
+    renvoi: true
+
   surcote_bareme:
     description: >-
       Barème DATÉ de la surcote, quand le taux dépend de la date à laquelle
