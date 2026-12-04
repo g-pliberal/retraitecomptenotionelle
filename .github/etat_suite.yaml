@@ -1,11 +1,20 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: rouge
-sources: 6fc912e5982e2902136e131003798f689223643b
-date: 2026-12-04T08:46:10Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47299248038
+sources: e5915d2ef0892fa3d28b30079fdc4ebe1df8eca5
+date: 2026-12-04T09:08:00Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47300387516
 echecs:
-  - "scripts/regenerer.py a échoué"
-presomptions: non_jouee
+  - "FAILED tests/test_web.py::test_le_balayage_des_temoins_couvre_tous_les_statuts - AssertionError: statuts sans témoin, donc sans comparaison Python/JavaScript : salarie_prive_non_cadre_generalise_en_1973"
+presomptions: vert
 durees:
-  fabrique: 414
+  fabrique: 715
+  suite: 459
+  tranche_1: 459
+  tranche_2: 326
+  tranche_3: 372
+  tranche_4: 374
+  garde: 205
+bouge:
+  temoins: 18 sur 973
+  plus_grand_ecart: "statut_salarie_mayotte_1955, scénario 2 : 2 900 € → 1 194 € par an (−58,82 %)"
