@@ -6375,3 +6375,55 @@ def test_la_garantie_vieillesse_que_l_impot_finance_se_dit_sous_les_etages(page)
             f"{_texte_lu(g.pourcentage(carte))}") in _texte_lu(bloc)
     assert "porte celui du système" not in _texte_lu(
         _depliant_autour_du_depart(page("/simuler", **_PARTI_EN_2044))[0])
+
+
+# -- les prestations temporaires (action 191) ---------------------------------
+
+#: Né en avril 1966, contrôleur aérien de 30 à 52 ans : l'allocation temporaire
+#: complémentaire de la loi n° 89-1007, article 6-1, treize ans de sa radiation
+#: (``tests/js/atc-icna-allocation.test.js``, le cas 5 du dossier).
+_ICNA_RADIE_A_52_ANS = {"profil": "ascendant", "naissance": "1966", "naissance_mois": "4",
+                        "statut": "icna", "debut": "30", "liquidation": "52"}
+#: Née en 1949, maîtresse de l'enseignement privé sous contrat à 28 ans, partie
+#: à 60 : l'avantage temporaire du RETREP jusqu'à la décote la plus proche,
+#: mai 2013 (cas B de ``tests/test_retrep_moteur.py``, R. 914-127).
+_MAITRESSE_DU_PRIVE_A_60_ANS = {"profil": "ascendant", "naissance": "1949", "sexe": "F",
+                                "statut": "maitre_enseignement_prive", "debut": "28",
+                                "liquidation": "60"}
+
+
+def _note_temporaire(page, requete: dict) -> str:
+    corps = page("/simuler", **requete)
+    note = re.search(r'<div class="note"><strong>Un[e]? (?:allocation|avantage) temporaire.*?</div>',
+                     corps, re.S)
+    assert note, "la page ne dit pas la prestation temporaire que le moteur sert"
+    return _texte_du_cumul(note.group(0))
+
+
+def test_la_page_dit_l_allocation_temporaire_du_controleur_aerien(page):
+    texte = _note_temporaire(page, _ICNA_RADIE_A_52_ANS)
+    assert texte.startswith("Une allocation temporaire complémentaire, du 1er mai 2018 "
+                            "au 1er mai 2031."), texte
+    # 150 % de l'indemnité d'un premier contrôleur, 1 185,54 € par mois en
+    # 2018 ; 64 % des 1 976,11 € de 2025 à la fin (fiche
+    # indemnite_speciale_qualification_icna).
+    for taux, mensualite in [("150 %", 1185.54 * 1.5), ("118 %", None),
+                             ("64 %", 1976.11 * 0.64)]:
+        assert taux in texte, texte
+        if mensualite is not None:
+            assert _euros_du_cumul(round(mensualite, 2)) in texte, texte
+    assert "en plus de votre pension civile" in texte, texte
+
+
+def test_la_page_dit_l_avantage_temporaire_du_maitre_du_prive(page):
+    texte = _note_temporaire(page, _MAITRESSE_DU_PRIVE_A_60_ANS)
+    assert texte.startswith("Un avantage temporaire de retraite, du 1er février 2009 "
+                            "au 1er mai 2013."), texte
+    assert "régime général" in texte, texte
+
+
+def test_la_page_ne_dit_aucune_prestation_temporaire_a_qui_n_en_a_pas(page):
+    corps = page("/simuler", profil="ascendant", naissance="1966", statut="policier",
+                 debut="30", liquidation="57")
+    assert not re.search(r'<div class="note"><strong>Un[e]? (?:allocation|avantage) temporaire',
+                         corps)

@@ -2,12 +2,14 @@
 
 **Reprise, au 4 décembre 2026.** Le moteur sert l'allocation temporaire
 complémentaire des contrôleurs aériens, à côté de leur pension civile, dans
-une liste neuve du résultat : les prestations temporaires. Restent deux
-étapes, une session chacune. D'abord le complément individuel temporaire
-(fiche `atc_icna_complement_individuel`), à brancher sur la même liste ; sa
-durée moyenne de retraite reste une présomption à déclarer. Ensuite
-l'affichage au simulateur, où rien ne montre encore ces prestations, et
-leur place dans les montants perçus sur la vie. Détail : cette note.
+une liste neuve du résultat : les prestations temporaires. Le simulateur la
+dit désormais, dans une note sous les montants, comme l'avantage temporaire
+des maîtres du privé (note `2026-12-04-prestations-temporaires-affichees.md`).
+Restent deux étapes, une session chacune. D'abord le complément individuel
+temporaire (fiche `atc_icna_complement_individuel`), à brancher sur la même
+liste ; sa durée moyenne de retraite reste une présomption à déclarer.
+Ensuite la place de ces prestations dans les montants perçus sur la vie, que
+la page ne compte pas encore. Détail : cette note.
 
 **La demande.** Le 3 décembre au soir, le chantier lourd que Gilles a
 accepté pour la nuit : servir l'allocation et le complément des ICNA. Sur

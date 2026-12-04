@@ -4777,6 +4777,99 @@ pension provisoire, soit ${g.euros(progressive.montant_servi / 12)} bruts par mo
 de ${annee}, en plus de votre salaire à temps partiel. ${complete}</div>`;
 }
 
+/** « 1er mai 2018 », d'un `{ annee, mois }` de la sortie du simulateur. */
+function premierDuMois(date) {
+  return `1<sup>er</sup> ${echapper(String(new DateMois(date.annee, date.mois)))}`;
+}
+
+/**
+ * Les paliers d'une prestation temporaire regroupés par taux : la mensualité
+ * suit la base de chaque mois, le taux fait les périodes que le texte nomme.
+ */
+function periodesParTaux(paliers) {
+  const periodes = [];
+  for (const palier of paliers) {
+    const derniere = periodes.at(-1);
+    if (derniere && derniere.taux === palier.taux) {
+      derniere.au = palier.au;
+      derniere.mensualites.push(palier.mensualite);
+    } else {
+      periodes.push({ taux: palier.taux, du: palier.du, au: palier.au,
+        mensualites: [palier.mensualite] });
+    }
+  }
+  return periodes;
+}
+
+/** « 1 778,31 € », ou « de 1 398,94 à 2 331,81 € » quand la base a bougé. */
+function mensualitesDeLaPeriode(mensualites) {
+  const basse = Math.min(...mensualites);
+  const haute = Math.max(...mensualites);
+  return basse === haute ? g.euros(basse)
+    : `de ${g.euros(basse).replace(/\s*€$/, "")} à ${g.euros(haute)}`;
+}
+
+/** L'allocation temporaire complémentaire des contrôleurs aériens (ICNA). */
+function allocationDesControleurs(prestation) {
+  const periodes = periodesParTaux(prestation.paliers);
+  const lignes = periodes.map((periode, rang) => {
+    const fin = { annee: periode.au.annee, mois: periode.au.mois + 1 };
+    if (fin.mois > 12) { fin.annee += 1; fin.mois = 1; }
+    return `<li>du ${premierDuMois(periode.du)} au ${premierDuMois(fin)},
+${formatFixe(periode.taux * 100, 0)} % de l'indemnité, soit
+${mensualitesDeLaPeriode(periode.mensualites)} bruts par mois${rang === periodes.length - 1 ? "." : " ;"}</li>`;
+  });
+  return `<div class="note"><strong>Une allocation temporaire complémentaire, du
+${premierDuMois(prestation.debut)} au ${premierDuMois(prestation.fin)}.</strong>
+Contrôleur aérien jusqu'à votre radiation des cadres, vous la touchez
+${formatFixe(prestation.mois / 12, 0)} ans, en plus de votre pension civile, sur
+l'indemnité spéciale de qualification d'un premier contrôleur :
+<ul>
+${lignes.join("\n")}
+</ul>
+En tout, ${g.euros(prestation.total)} bruts, en euros de chaque année. Le montant
+du système 1, plus haut, ne la compte pas : c'est celui de votre pension, servie
+à vie.</div>`;
+}
+
+/** L'avantage temporaire de retraite des maîtres de l'enseignement privé (RETREP). */
+function avantageDesMaitresDuPrive(prestation) {
+  const periode = periodesParTaux(prestation.paliers);
+  const mensualites = periode.flatMap((p) => p.mensualites);
+  const minoration = periode.length === 1 && periode[0].taux < 1
+    ? `, minoré de ${g.nombre((1 - periode[0].taux) * 100, 1)} % comme la pension `
+      + "d'un enseignant titulaire du public né la même année"
+    : "";
+  return `<div class="note"><strong>Un avantage temporaire de retraite, du
+${premierDuMois(prestation.debut)} au ${premierDuMois(prestation.fin)}.</strong>
+Maître de l'enseignement privé sous contrat, vous le touchez de l'État de votre
+départ jusqu'à votre pension du régime général et de vos complémentaires, qui
+prennent sa suite : ${mensualitesDeLaPeriode(mensualites)} bruts par mois${minoration},
+soit ${g.euros(prestation.total)} en tout, en euros de chaque année. Le montant du
+système 1, plus haut, est celui des pensions qui le suivent, servies à vie.</div>`;
+}
+
+/** Ce que la page dit de chaque prestation temporaire, par son code. */
+const PRESTATIONS_TEMPORAIRES = {
+  atc_icna_allocation: allocationDesControleurs,
+  retrep_avantage_temporaire: avantageDesMaitresDuPrive,
+};
+
+/**
+ * Les prestations temporaires du système 1 (`droit/temporaire.js`), servies à
+ * côté de la pension et hors d'elle : une note chacune, `""` sans elles.
+ */
+function prestationsTemporaires(comparaison) {
+  return (comparaison.actuel.prestations_temporaires ?? [])
+    .map((prestation) => {
+      const dire = PRESTATIONS_TEMPORAIRES[prestation.code];
+      return dire ? dire(prestation)
+        : `<div class="note"><strong>Une prestation temporaire, du
+${premierDuMois(prestation.debut)} au ${premierDuMois(prestation.fin)}</strong> :
+${g.euros(prestation.total)} en tout, en euros de chaque année.</div>`;
+    }).join("");
+}
+
 /**
  * La phrase qui dit, à qui réside en France, ce que la CSG, la CRDS et la CASA
  * de sa tranche prennent à ses pensions étrangères, au mois de la pension
@@ -6146,6 +6239,7 @@ function resultats(contexte, saisie, comparaison = contexte.simuler(saisie)) {
   const echelonnes = departsEchelonnes(contexte, comparaison)
     + demandesNonSuivies(contexte, comparaison);
   const progressive = retraiteProgressive(comparaison);
+  const temporaires = prestationsTemporaires(comparaison);
   const cumulApresDepart = cumulEmploiRetraite(contexte, comparaison);
   const horsDeFrance = carriereHorsDeFrance(comparaison, montants);
 
@@ -6200,7 +6294,7 @@ ${revenuDeduit(contexte, comparaison, saisie, montants)}
   ${fiabilite}
   ${capitalisation}
   ${minimum}
-  ${ouverture}${echelonnes}${progressive}${cumulApresDepart}${horsDeFrance}
+  ${ouverture}${echelonnes}${progressive}${temporaires}${cumulApresDepart}${horsDeFrance}
   ${report}
 </div>
 <div class="carte">
