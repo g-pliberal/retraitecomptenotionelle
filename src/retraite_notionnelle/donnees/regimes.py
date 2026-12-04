@@ -601,6 +601,10 @@ class PeriodeRegime:
     #: la prestation n'est pas attribuée : l'ASV des médecins, « pendant au
     #: moins un an » (décret n° 72-968, article 7). ``None`` : sans condition.
     exercice_minimum_annees: int | None
+    #: Les trimestres d'assurance dans le régime sans lesquels aucune pension
+    #: n'est attribuée : Mayotte de 1992 à 2002, vingt (décret n° 87-175,
+    #: articles 2 et 27). ``None`` : sans condition.
+    assurance_minimum_trimestres: int | None
     #: Le premier jour d'exercice que la durée minimale compte, les années
     #: d'avant le régime comprises : l'ASV, dont les dispositions transitoires
     #: comptent l'exercice sous convention depuis le 1er juillet 1946, sous
@@ -2522,6 +2526,10 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
     "exercice_minimum_annees": lambda p, lieu: (
         None if p.get("exercice_minimum_annees") is None
         else int(p["exercice_minimum_annees"])
+    ),
+    "assurance_minimum_trimestres": lambda p, lieu: (
+        None if p.get("assurance_minimum_trimestres") is None
+        else int(p["assurance_minimum_trimestres"])
     ),
     "exercice_compte_depuis": lambda p, lieu: (
         None if p.get("exercice_compte_depuis") is None

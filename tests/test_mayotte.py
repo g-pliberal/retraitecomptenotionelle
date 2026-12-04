@@ -1134,6 +1134,66 @@ def test_la_pension_liquidee_a_nouveau_se_revalorise_comme_les_pensions(
         en_2010.coefficient / en_2003.coefficient, rel=1e-12)
 
 
+# LES CONDITIONS D'OUVERTURE DU DÉCRET DE 1987 (articles 2 et 27,
+# LEGIARTI000006770150 et LEGIARTI000006770180) : « une pension d'ancienneté
+# aux assurés réunissant 150 trimestres d'assurance à compter de l'âge de
+# soixante ans », et une pension proportionnelle à soixante-cinq ans avec
+# 40 trimestres ; « à titre transitoire », les âges « sont abaissés de cinq
+# ans », les durées sont de 120 et de 20 trimestres. Le régime né en 1987 ne
+# donne pas 120 trimestres avant 2003 : la pension s'ouvre à soixante ans.
+# Sous 20 trimestres, « à l'issue de la période transitoire prévue à
+# l'article 26 » (les cinq premières années du régime), l'assuré « sera
+# remboursé de la part salariale des cotisations versées », sans pension.
+
+
+def _six_mille_euros(naissance: int, de: int, a: int, age: int) -> Carriere:
+    """6 000 € par an, quatre trimestres par an, de ``de`` à ``a`` exclu."""
+    return _carriere_de_mayotte(naissance, {annee: 6_000.0 for annee in range(de, a)}, age)
+
+
+def test_avant_2003_la_pension_de_mayotte_ne_s_ouvre_pas_a_cinquante_cinq_ans(simulateur):
+    """Né en janvier 1940, 32 trimestres de 1987 à 1994, parti à cinquante-cinq
+    ans en 1995 : loin des 120 trimestres de la pension d'ancienneté, il n'a
+    pas l'âge de la pension proportionnelle, soixante ans. Le modèle l'ouvrait
+    à cinquante-cinq ans sans condition."""
+    resultat = simulateur.scenario_actuel.calculer(_six_mille_euros(1940, 1987, 1995, 55))
+    assert resultat.age_ouverture_opposable == 60.0
+    assert not resultat.liquidation_ouverte
+
+
+def test_avant_2003_la_pension_de_mayotte_s_ouvre_a_soixante_ans(simulateur):
+    resultat = simulateur.scenario_actuel.calculer(_six_mille_euros(1940, 1987, 1995, 60))
+    assert resultat.liquidation_ouverte
+    assert _mayotte(resultat.pensions_par_regime).montant > 0
+
+
+def test_de_1992_a_2002_sous_vingt_trimestres_aucune_pension_n_est_attribuee(simulateur):
+    """Née en janvier 1936, 16 trimestres de 1987 à 1990, partie à soixante
+    ans en 1996, après les cinq premières années du régime : la part
+    salariale de ses cotisations lui est remboursée, sans pension. Le modèle
+    servait 45 % × 16/120 du salaire moyen."""
+    resultat = simulateur.scenario_actuel.calculer(_six_mille_euros(1936, 1987, 1991, 60))
+    pension = _mayotte(resultat.pensions_par_regime)
+    assert pension.montant == 0.0
+    assert "20 trimestres" in pension.detail
+
+
+def test_vingt_trimestres_suffisent_a_la_pension_proportionnelle(simulateur):
+    """Né en janvier 1935, 20 trimestres de 1987 à 1991, parti à soixante ans
+    en 1995 : 45 % × 20/120 du salaire moyen des cinq meilleures années."""
+    resultat = simulateur.scenario_actuel.calculer(_six_mille_euros(1935, 1987, 1992, 60))
+    assert _mayotte(resultat.pensions_par_regime).montant > 0
+
+
+def test_pendant_les_cinq_premieres_annees_la_duree_ne_ferme_pas_la_pension(simulateur):
+    """Né en janvier 1931, 16 trimestres de 1987 à 1990, parti à soixante ans
+    en 1991 : « un système provisoire » sert les assurés des cinq premières
+    années, à des règles d'arrêté préfectoral non lues, sans dépasser la
+    pension du décret (article 26) ; le modèle sert ce plafond."""
+    resultat = simulateur.scenario_actuel.calculer(_six_mille_euros(1931, 1987, 1991, 60))
+    assert _mayotte(resultat.pensions_par_regime).montant > 0
+
+
 #: Les neuf arrêtés de l'article 13 de l'ordonnance n° 2002-411, lus au
 #: Journal officiel : « les pensions de vieillesse liquidées avec entrée en
 #: jouissance antérieure au [1er janvier 2004 ... 1er avril 2012] sont

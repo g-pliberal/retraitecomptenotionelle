@@ -280,13 +280,16 @@ approximations:
 - version: decret_de_1987
   ecart: >-
     La formule du décret est portée depuis le 4 décembre 2026, et la liquidation à
-    nouveau de 2003, au taux plein seul. Ne le sont pas : les conditions d'ouverture
-    (cinquante-cinq ans avec 120 trimestres, soixante avec 20, rien en deçà, le modèle
-    ouvrant à cinquante-cinq ans sans condition), le minimum de 22,5 % du SMIG annuel
-    avec soixante trimestres, le système provisoire des cinq premières années ; et la
-    pension qu'il ouvre hors des conditions du décret, à cinquante-cinq ans sans 120
-    trimestres, n'est pas liquidée à nouveau, la minoration de 2003 attendant sa
-    lecture. La réversion n'est pas portée : sa ligne, sans montant, lit depuis le
+    nouveau de 2003, au taux plein seul. Les conditions d'ouverture le sont depuis le
+    4 décembre 2026 : soixante ans, la pension d'ancienneté de cinquante-cinq ans
+    voulant 120 trimestres, qu'un régime né en 1987 ne donne pas avant 2003, et,
+    depuis 1992, aucune pension sous 20 trimestres, sans le remboursement de la part
+    salariale des cotisations que l'article 2 lui substitue. Ne le sont pas : le
+    minimum de 22,5 % du SMIG annuel avec soixante trimestres ; le système provisoire
+    des cinq premières années (article 26), dont l'arrêté préfectoral n'est pas lu, et
+    que le modèle sert jusqu'en 1991 au plafond que l'article lui fixe, la pension du
+    décret, sans condition de durée ; l'inapte, qui partirait à cinquante ans avec 120
+    trimestres ou à cinquante-cinq avec 20 (articles 6 et 27). La réversion n'est pas portée : sa ligne, sans montant, lit depuis le
     4 décembre 2026, pour un décès à compter de 2003, la pension liquidée à nouveau,
     « la pension principale dont bénéficiait [...] l'assuré » (décret n° 2003-589,
     article 17, LEGIARTI000006781037), non celle de 1987. La liquidation à nouveau se
@@ -303,8 +306,8 @@ approximations:
   effet: >-
     non mesuré ; les pensions de Mayotte liquidées de 1987 à 2002, sur quinze ans au
     plus de carrière dans le régime : leur minimum de 1987 à 2002, avec soixante
-    trimestres, faute du SMIG de ces années ; avant soixante ans sans 120 trimestres, le
-    modèle sert une pension que le droit ne sert pas encore
+    trimestres, faute du SMIG de ces années ; de 1987 à 1991, sous 20 trimestres, le
+    modèle sert le plafond du système provisoire, non ce que l'arrêté servait
 - version: [decret_de_1987, ordonnance_de_2002, duree_a_la_generation]
   ecart: >-
     Le SMIG de Mayotte n'est une série du dépôt que depuis 2002, aux barèmes de la
@@ -584,13 +587,22 @@ historique:
   2 239,55 € ; en 2021, 5 271,84 €, 6 645,96 € et 8 109,24 €. La pension liquidée à
   nouveau en 2003 y est portée : 3 000 € par an de 1987 à 1999, parti en février 2000,
   2 488,10 € servis en 2003, non 1 534,16 €.
+- >-
+  2026-12-04 — action 191 : les conditions d'ouverture du décret n° 87-175 (articles
+  2, 26 et 27). Avant 2003, la pension s'ouvre à soixante ans, non à cinquante-cinq
+  sans condition : la pension d'ancienneté de cinquante-cinq ans veut 120 trimestres,
+  hors de portée d'un régime né en 1987 ; depuis 1992, sous 20 trimestres, aucune
+  pension. Né en 1940, 32 trimestres, parti à cinquante-cinq ans en 1995 : départ
+  non ouvert, non 789,44 € ; née en 1936, 16 trimestres, partie en 1996 : rien, non
+  407,32 €. Deux témoins de Mayotte, partis à soixante-quatre ans, n'affichent que
+  l'âge d'ouverture, 60 ans et non 55 ; aucun montant ne bouge.
 effet: >-
   Les salariés de Mayotte : leur pension est simulée au droit depuis 2003, à leur
   salaire moyen près pour les nés avant 1965, et à leurs trimestres d'avant 2002 et à
   leur plafond d'avant 2005 près, et portées depuis 2003 au minimum de la caisse ;
   celles de 1987 à 2002 le sont à la formule du décret n° 87-175, liquidées à nouveau
-  au 1er janvier 2003, minimum compris, sans le minimum de 1987 ni leurs conditions
-  d'ouverture. Les non-salariés de Mayotte, depuis 2012 :
+  au 1er janvier 2003, minimum compris, à leurs conditions d'ouverture, sans le
+  minimum de 1987. Les non-salariés de Mayotte, depuis 2012 :
   leur pension est simulée à la caisse de Mayotte, leurs trimestres au revenu cotisé et,
   depuis 2019, à l'assiette minimale, trois trimestres pour l'artisan qui déclare
   1 000 € ; leur cotisation, au taux de leur caisse.

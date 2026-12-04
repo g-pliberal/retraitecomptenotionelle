@@ -780,6 +780,26 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
       continue;
     }
 
+    const assuranceMinimum = periode.assurance_minimum_trimestres;
+    if (assuranceMinimum !== null && assuranceMinimum !== undefined
+        && cumulPlafonne("assurance", membres) < assuranceMinimum - 1e-9) {
+      // AUCUNE PENSION SOUS LA DURÉE MINIMALE : à Mayotte, de 1992 à 2002,
+      // la pension proportionnelle veut 20 trimestres, sous lesquels
+      // l'assuré « sera remboursé de la part salariale des cotisations
+      // versées » (décret n° 87-175, articles 2 et 27), que le modèle ne
+      // porte pas.
+      pensions.push({
+        regime: code,
+        montant: 0.0,
+        type_calcul: periode.type_calcul,
+        detail: `pension non attribuée : moins de ${assuranceMinimum} trimestres `
+          + "d'assurance (décret n° 87-175, articles 2 et 27) ; le remboursement "
+          + "de la part salariale des cotisations n'est pas porté",
+        fiabilite: regime.fiabilite,
+      });
+      continue;
+    }
+
     // Régimes en annuités.
     // Régimes en annuités — et régimes FORFAITAIRES, dont la pension ne dépend
     // pas du revenu mais de la seule durée. Le second cas se traite comme le
@@ -3428,10 +3448,9 @@ export function moyenneSelonLaRegle(regle, valeurs, trimestres, validantes, nomb
  *
  * Le taux plein seul : la pension d'avant 2003 s'ouvrait à cinquante-cinq ans
  * avec 120 trimestres, à soixante sinon (décret n° 87-175, articles 2 et 27),
- * ce qui la met au taux plein de 2003, soixante ans ou 64 trimestres. Celle
- * que le modèle ouvre hors de ces conditions, à cinquante-cinq ans sans 120
- * trimestres, n'est pas liquidée à nouveau : la minoration de 2003 attend sa
- * lecture.
+ * ce qui la met au taux plein de 2003, soixante ans ou 64 trimestres. Le
+ * départ demandé avant soixante ans, que les périodes d'avant 2003 n'ouvrent pas
+ * (`liquidation_ouverte`), n'est pas liquidé à nouveau.
  */
 export function liquideeANouveau(moteur, code, carriere, le, trimestres, trimestresRegime,
   ageLiquidation, avpf, membres, avecMinimum = true) {

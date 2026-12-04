@@ -1619,6 +1619,16 @@ champs_periode:
       date d'effet. `null` : aucune condition.
     defaut: null
 
+  assurance_minimum_trimestres:
+    description: >-
+      Trimestres d'assurance DANS CE RÉGIME sans lesquels aucune pension
+      n'est attribuée : à Mayotte de 1992 à 2002, la pension
+      proportionnelle veut 20 trimestres, sous lesquels l'assuré « sera
+      remboursé de la part salariale des cotisations versées » (décret
+      n° 87-175, articles 2 et 27). Lue à la période de la date d'effet.
+      `null` : aucune condition.
+    defaut: null
+
   exercice_compte_depuis:
     description: >-
       Le premier jour d'exercice que compte `exercice_minimum_annees`, les

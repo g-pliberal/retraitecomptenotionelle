@@ -58,10 +58,12 @@ inventaire:
     seize à vingt-quatre pour les générations 1956 à 1964 liquidant de 2018
     à 2027. De 1987 à 2002, la formule du décret n° 87-175 depuis le
     4 décembre 2026 (1,5 % par année, 120 trimestres au plus, sans
-    minoration), la pension liquidée à nouveau au 1er janvier 2003 ; les
-    conditions d'ouverture de ce décret (cinquante-cinq ans avec 120
-    trimestres, soixante avec 20, rien en deçà) et son minimum (22,5 % du
-    Smig annuel avec soixante trimestres) ne sont pas portées. Depuis 2003,
+    minoration), la pension liquidée à nouveau au 1er janvier 2003 ; ses
+    conditions d'ouverture depuis le 4 décembre 2026 : soixante ans, les
+    120 trimestres de cinquante-cinq ans n'étant pas à portée avant 2003,
+    et, de 1992 à 2002, aucune pension sous 20 trimestres (articles 2, 26 et
+    27) ; son minimum (22,5 % du Smig annuel avec soixante trimestres)
+    n'est pas porté. Depuis 2003,
     le minimum de la caisse depuis le 4 décembre 2026 (ordonnance, article
     14 ; décret n° 2003-589, article 15 ; `mayotte_minimum.csv`), la
     pension liquidée à nouveau en 2003 comprise, sans le plafond des
@@ -92,8 +94,8 @@ structure:
   type_calcul: annuites
 liquidation:
   - du: 1987-01-01
-    au: 2003-01-01
-    age_ouverture: 55
+    au: 1992-01-01
+    age_ouverture: 60
     age_taux_plein: 65
     duree_requise_trimestres: 120
     taux_plein: 0.45
@@ -128,7 +130,69 @@ liquidation:
       proportionnelle à 65 ans avec 40 trimestres (art. 2,
       LEGIARTI000006770150) ; « à titre transitoire, l'âge […] est abaissé
       de cinq ans » et « la durée d'assurance […] est de 120 trimestres »
-      (art. 27, reproduit en tête de l'article 2). LA PENSION : « 1,5 p.
+      (art. 27, reproduit en tête de l'article 2) : le régime né en 1987
+      ne donnant pas 120 trimestres avant 2003, la pension s'ouvre à
+      soixante ans, avec 20 trimestres. SOUS 20 TRIMESTRES, « un système
+      provisoire » sert les assurés des cinq premières années, à des
+      règles d'arrêté préfectoral non lues, sans dépasser la pension du
+      décret (art. 26, LEGIARTI000006770178) : la période sert ce
+      plafond. LA PENSION : « 1,5 p.
+      100 du salaire annuel moyen visé à l'article 9 par année civile
+      liquidable » (art. 11, LEGIARTI000006770160), sur « le salaire
+      annuel moyen des cinq meilleures années civiles d'assurance » (art.
+      9, LEGIARTI000006770158), « la durée maximum d'assurance
+      susceptible d'être prise en compte » ramenée « à titre transitoire »
+      à 120 trimestres (art. 8 et 27, LEGIARTI000006770157,
+      LEGIARTI000006770180) : 45 % × trimestres ÷ 120, soit 1,5 % par
+      année comptée en trimestres ÷ 4, sans taux plein ni minoration.
+      LIQUIDÉE À NOUVEAU au 1er janvier 2003 aux règles des pensions
+      prenant effet en 2003, si c'est plus favorable (ordonnance
+      n° 2002-411, art. 21, I, LEGIARTI000006698332 ; décret n° 2003-589,
+      art. 16, LEGIARTI000006781035), puis revalorisée comme les pensions.
+  - du: 1992-01-01
+    au: 2003-01-01
+    age_ouverture: 60
+    age_taux_plein: 65
+    duree_requise_trimestres: 120
+    taux_plein: 0.45
+    salaire_reference: 10_meilleures_annees
+    nombre_de_meilleures_annees: 5
+    decote_par_trimestre: null
+    assurance_minimum_trimestres: 20
+    liquidee_a_nouveau_le: 2003-01-01
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [minimum_vieillesse, majoration_enfants, reversion]
+    notes: >-
+      TAUX DE LA CAISSE : 10 % à l'employeur et 4 % au salarié de
+      1987 à 2011 (décret n° 2003-589, art. 21), puis l'article 4 du
+      décret n° 2011-2085, 9,90 % et 4,00 % à 6,75 % jusqu'en 2036,
+      sous le plafond de la caisse, rien sur la totalité
+      (`taux_cotisation_annuels.csv`). PLAFOND DE LA CAISSE : le salaire annuel moyen ne
+      retient les salaires que « dans la limite du plafond annuel de
+      cotisations » de la caisse (décret n° 2003-589, art. 7,
+      LEGIARTI000033155445 ; art. 21 pour son montant,
+      LEGIARTI000026514398), lu depuis 2005 dans
+      `legislation/mayotte_smig_et_plafond.csv`, 3 022 € par mois en 2026 ;
+      de 1987 à 2004 dans `legislation/mayotte_plafond_avant_2005.csv`,
+      estimé de 1988 à 2002 ; les cotisations y sont assises. VALIDATION DES
+      TRIMESTRES : autant de trimestres que le salaire représente de fois
+      200 heures — 150 depuis 2017 — du Smig mahorais du 1er janvier (décret
+      n° 87-175, art. 3, LEGIARTI000006770151 ; décret n° 2003-589, art. 8,
+      LEGIARTI000048241292), lu depuis 2002 dans la même série ; de 1987 à
+      2001, faute de série, au SMIC national, plus élevé : la fiche y valide
+      moins vite que le droit.
+      DÉCRET
+      N° 87-175 : « une pension d'ancienneté aux assurés réunissant 150
+      trimestres d'assurance à compter de l'âge de soixante ans », pension
+      proportionnelle à 65 ans avec 40 trimestres (art. 2,
+      LEGIARTI000006770150) ; « à titre transitoire, l'âge […] est abaissé
+      de cinq ans » et « la durée d'assurance […] est de 120 trimestres »
+      (art. 27, reproduit en tête de l'article 2) : le régime né en 1987
+      ne donnant pas 120 trimestres avant 2003, la pension s'ouvre à
+      soixante ans, avec 20 trimestres. SOUS 20 TRIMESTRES, « à l'issue de
+      la période transitoire prévue à l'article 26 », l'assuré « sera
+      remboursé de la part salariale des cotisations versées » (art. 2) :
+      aucune pension, le remboursement n'étant pas porté. LA PENSION : « 1,5 p.
       100 du salaire annuel moyen visé à l'article 9 par année civile
       liquidable » (art. 11, LEGIARTI000006770160), sur « le salaire
       annuel moyen des cinq meilleures années civiles d'assurance » (art.

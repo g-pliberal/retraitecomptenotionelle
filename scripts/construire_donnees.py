@@ -1055,6 +1055,8 @@ def _regles_des_sections(p) -> dict:
         "surcote_premieres_annees": p.surcote_premieres_annees,
         # L'ASV des médecins, attribuée après un an d'exercice au moins.
         "exercice_minimum_annees": p.exercice_minimum_annees,
+        # Mayotte de 1992 à 2002 : aucune pension sous vingt trimestres.
+        "assurance_minimum_trimestres": p.assurance_minimum_trimestres,
         # Ce qu'elle compte : l'exercice sous convention depuis juillet 1946.
         "exercice_compte_depuis": p.exercice_compte_depuis,
         # L'inapte de la CAVOM de 2016 à 2024, sans coefficient dès 62 ans.
