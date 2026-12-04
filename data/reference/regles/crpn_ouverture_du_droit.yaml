@@ -24,11 +24,10 @@ ecrit:
 dates_qui_decident:
 - liquidation.date_effet
 effet: >-
-  Les navigants partis avant soixante ans sans les annuités que le texte demande, que le
-  modèle sert : né le 10 février 1964, entré à quarante ans, parti le 1er mars 2019 avec
-  quinze annuités, il reçoit 13 778,56 € par an quand le texte, qui en demande 19,5 en
-  2019, ne lui ouvre la caisse qu'à soixante ans ; et, de 1984 à 2011, les départs entre
-  quarante-cinq et cinquante ans, que le modèle refuse.
+  Depuis 2012, le moteur oppose les annuités de l'ouverture, comptées sur les seules
+  années de services dans la caisse (voir approximations). De 1984 à 2011, les
+  départs entre quarante-cinq et cinquante ans, que le modèle refuse, et les conditions
+  des quinze ans de services et des annuités qui suivent la valeur N, qu'il n'oppose pas.
 sources:
   lu_le: 2026-11-24
   prochaine_relecture: 2027-06-30
@@ -428,29 +427,32 @@ approximations:
     services n'est pas mesuré
 - version: vingt_annuites_de_2012
   ecart: >-
-    Le modèle n'oppose pas la condition de vingt annuités, ni celles de l'article 26, I,
-    de 2012 à 2019 : la CRPNPAC se demande à son âge, sans la base, dès cinquante ans,
-    quelle que soit la durée.
+    Les annuités de l'ouverture sont les années de services dans la caisse, au mois
+    près : ni les périodes validées sans cotisation, ni les rachats, que R. 426-13 range
+    parmi les services valables ; et la pension, la décote et la majoration temporaire
+    comptent les mêmes annuités au trimestre, parfois plus haut.
   effet: >-
-    Mesuré par le portage le 24 novembre 2026, même requête : né le 10 février 1964,
-    entré à quarante ans, parti le 1er mars 2019 avec quinze annuités, le modèle sert
-    13 778,56 € par an (« SR 66 203,27 € × taux 41,625 % × 60/120 »), quand le texte
-    demande 19,5 annuités à une pension de 2019 et n'ouvre la caisse sans condition de
-    durée qu'à soixante ans, le 1er mars 2024
+    Relu sur Fable 5.2 le 4 décembre 2026 : né le 1er janvier 1960, navigant de
+    trente-six ans et demi à cinquante-deux ans, effet en janvier 2012 : quinze annuités
+    et demie de services, départ refusé, quand la pension en compterait seize, le seuil
+    de 2012 ; 342 carrières sur 5 200 balayées sont dans ce cas
 reformes:
 - navigants_1984
 - navigants_1995
 - navigants_2012
 code:
   moteur: >-
-    la CRPNPAC, ses deux tranches, se demande à son âge, sans la base (`SANS_LEUR_BASE`) ;
-    l'âge où elle s'ouvre est celui de la fiche de régime, `age_ouverture: 50` à toute
-    date. Aucune version n'est lue par le moteur : ni la condition de vingt annuités
-    depuis 2012, ni, avant 2012, l'anticipation dès quarante-cinq ans, les quinze ans de
-    services et les annuités qui suivent la valeur N.
+    la CRPNPAC, ses deux tranches, se demande à son âge, sans la base (`SANS_LEUR_BASE`).
+    Depuis 2012, le moteur lit la version vingt_annuites_de_2012 : à la date d'effet,
+    cinquante ans et les annuités de l'année d'effet (seize en 2012 à dix-neuf et demie
+    en 2019, puis vingt), comptées sur les années de services dans la caisse au départ
+    demandé ; sans elles, soixante ans, où la décote est nulle. Avant 2012, aucune
+    version n'est lue : l'âge est celui de la fiche de régime, `age_ouverture: 50`, sans
+    l'anticipation dès quarante-cinq ans, les quinze ans de services ni les annuités qui
+    suivent la valeur N.
   javascript: >-
-    moteur/js/droit/ouvrir.js : ouvrir, ageOuverture ; moteur/js/droit/commun.js :
-    SANS_LEUR_BASE
+    moteur/js/droit/ouvrir.js : ouvrir, ageOuverture, ouvertureDesNavigants ;
+    moteur/js/droit/commun.js : SANS_LEUR_BASE
   parametres: >-
     contenu.parametres de chaque version : age_ouverture, age_anticipation,
     annuites_anticipation, annuites_taux_plein, annees_de_services,
@@ -460,7 +462,8 @@ code:
     constante_de_la_proportionnelle_selon_n, annuites_ouverture,
     age_sans_condition_de_duree ; legislation/crpn_par_version.csv : parametre, cle,
     cle_fin, valeur ; regimes/crpnpac.yaml, regimes/crpnpac_tranche_2.yaml : age_ouverture
-  tests: [tests/test_ouverture_des_navigants.py, tests/test_crpn_par_version.py]
+  tests: [tests/test_ouverture_des_navigants.py, tests/test_crpn_par_version.py,
+    tests/test_crpn_ouverture_du_droit.py, tests/js/crpn-ouverture-du-droit.test.js]
 historique:
 - >-
   2026-11-24 — la fiche naît (note de décision 0009) : l'ouverture de la caisse, que la
@@ -468,3 +471,8 @@ historique:
   découpe en versions, de l'âge de cinquante ans de 1984 à la condition de vingt annuités
   de 2012 ; le barème de 2012 à 2019 est dans legislation/crpn_par_version.csv, que lit
   scripts/fetch/dila_legi_crpn.py.
+- >-
+  2026-12-04 — le moteur lit la version vingt_annuites_de_2012 (`ouvertureDesNavigants`) :
+  la caisse ne s'ouvre avant soixante ans qu'avec les annuités de l'année d'effet ; né le
+  1er février 1964, navigant de quarante à cinquante-cinq ans, parti en 2019 avec quinze
+  annuités, le départ est refusé, quand le modèle servait 5 285 € par an.

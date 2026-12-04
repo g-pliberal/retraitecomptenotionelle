@@ -1,0 +1,20 @@
+date: "2026-12-04"
+session: "action 191 : l'ouverture du droit de la caisse des navigants, vingt annuités depuis 2012, lue par le moteur dans la fiche crpn_ouverture_du_droit"
+consulte: >-
+  La fiche crpn_ouverture_du_droit, ses citations de R. 426-11, I (rédactions
+  de 2012 et de 2021), R. 426-12, de l'article 26, I du décret n° 2011-1500 et
+  de R. 6527-21 et R. 6527-23 du code des transports, les lignes
+  annuites_ouverture de legislation/crpn_par_version.csv ; le sommaire de
+  scripts/veille_droit.py, sans rien de neuf pour la caisse. L'index LEGI
+  n'est pas dans ce conteneur : les rédactions sont celles lues le 24 novembre.
+trouve: >-
+  Le moteur ouvrait la caisse à cinquante ans quelle que soit la durée, quand
+  le texte demande les annuités de l'année d'effet (seize en 2012 à dix-neuf et
+  demie en 2019, puis vingt) et, sans elles, soixante ans. Né en 1964, parti à
+  cinquante-cinq ans en 2019 avec quinze annuités : le départ est refusé, au
+  lieu de 5 285 € par an. Détail :
+  docs/feuille_de_route/191/2026-12-04-crpn-l-ouverture-du-droit.md.
+reste: >-
+  L'ouverture d'avant 2012 : l'anticipation dès quarante-cinq ans, les quinze
+  ans de services, les annuités qui suivent la valeur N, que nulle source lue
+  ne publie.

@@ -1335,6 +1335,10 @@ function ageOuvertureDeDroitCommun(moteur, periode, carriere) {
   if (speciale !== null) {
     return speciale;
   }
+  const navigants = ouvertureDesNavigants(moteur, periode, carriere);
+  if (navigants !== null) {
+    return navigants;
+  }
   const parServices = ouvertureParServices(moteur, periode, carriere);
   const age = parServices !== null && parServices < commun ? parServices : commun;
   // La CCI de Paris, avant l'âge de son titre.
@@ -1376,6 +1380,43 @@ export function ouverturePensionSpeciale(moteur, periode, carriere) {
   }
   return Math.max(periode.age_ouverture,
     Math.min(...bases.map((p) => ageOuverture(moteur, p, carriere))));
+}
+
+/** L'ouverture du droit de la caisse des navigants, et ses deux tranches. */
+export const FICHE_DE_L_OUVERTURE_DES_NAVIGANTS = "crpn_ouverture_du_droit";
+const REGIMES_DES_NAVIGANTS = new Set(["crpnpac", "crpnpac_tranche_2"]);
+
+/**
+ * L'âge où s'ouvre la pension des navigants depuis 2012 (fiche
+ * `crpn_ouverture_du_droit`, version `vingt_annuites_de_2012`), ou null hors
+ * d'elle. R. 426-11, I du code de l'aviation civile, puis R. 6527-21 du code
+ * des transports : à la date d'effet, cinquante ans et vingt annuités de
+ * services valables, celles de l'année d'effet de 2012 à 2019 (décret
+ * n° 2011-1500, article 26, I : seize en 2012, dix-neuf et demie en 2019) ;
+ * sans condition de durée à soixante ans (R. 426-12, puis R. 6527-23). Les
+ * annuités sont celles de la carrière au départ demandé : qui les a s'ouvre
+ * au plus tard de cinquante ans et de l'âge où il les atteint ; qui ne les a
+ * pas, à soixante ans. Avant 2012, la fiche n'écrit pas d'annuités
+ * d'ouverture : l'âge du régime.
+ */
+export function ouvertureDesNavigants(moteur, periode, carriere) {
+  if (!REGIMES_DES_NAVIGANTS.has(periode.regime)) {
+    return null;
+  }
+  const effet = dateDEffet(carriere);
+  const regle = effet === null ? null
+    : moteur.fichesDatees.regle(FICHE_DE_L_OUVERTURE_DES_NAVIGANTS, effet);
+  if (regle === null || regle.annuites_ouverture == null) {
+    return null;
+  }
+  const annee = carriere.dateLiquidation.annee;
+  const ligne = (regle.par_annee_d_effet?.annuites_ouverture ?? [])
+    .find(([debut, fin]) => debut <= annee && annee < fin);
+  const requises = Number(ligne === undefined ? regle.annuites_ouverture : ligne[2]);
+  const { statuts, servies } = servicesDansLeRegime(moteur, periode, carriere);
+  const atteint = servies + 1e-9 >= requises ? carriere.ageDeService(statuts, requises) : null;
+  return atteint === null ? Number(regle.age_sans_condition_de_duree)
+    : Math.max(Number(regle.age_ouverture), atteint);
 }
 
 /**

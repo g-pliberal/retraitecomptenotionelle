@@ -873,7 +873,7 @@ class FichesDatees:
             "cafat_pension_de_base", "retraite_proportionnelle_msa", "crpn_talon",
             "cci_paris_departs_anticipes", "cci_paris_droit_a_pension", "cci_paris_enfants",
             "retraite_forfaitaire_du_conjoint_agricole", "crpn_majoration_temporaire",
-            "decote_crpn", "crpn_pension_des_navigants")
+            "decote_crpn", "crpn_pension_des_navigants", "crpn_ouverture_du_droit")
 
     def __init__(self, racine: Path) -> None:
         self._fiches: dict[str, dict] = {}
@@ -894,7 +894,7 @@ class FichesDatees:
                         version.update(tables_de_version.pour_le_moteur(
                             fiche, version["id"], racine))
                 if nom in ("crpn_majoration_temporaire", "decote_crpn",
-                           "crpn_pension_des_navigants"):
+                           "crpn_pension_des_navigants", "crpn_ouverture_du_droit"):
                     # Les annuités de l'ouverture, l'âge, les annuités et la
                     # somme du taux plein de l'article 26 du décret
                     # n° 2011-1500, la limite « a » de R. 426-5, d, par année
