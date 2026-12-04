@@ -1,0 +1,122 @@
+schema_version: 1
+id: retraite_forfaitaire_du_conjoint_agricole
+intitule: >-
+  Pour une pension prise avant le 1er janvier 1986, le conjoint du chef d'exploitation
+  agricole n'a la retraite forfaitaire de ses années de conjoint que s'il ne touche aucun
+  avantage d'un autre régime de sécurité sociale ; la loi n° 86-19 lève la condition.
+regimes: [msa_non_salaries]
+etat: approchee
+etape: liquider_chaque_regime
+lit:
+- le statut de chaque année au régime des non-salariés agricoles
+- les trimestres de l'assuré aux autres régimes de base et intégrés
+- liquidation.date_effet
+ecrit:
+- les trimestres de conjoint que la retraite forfaitaire ne compte pas
+dates_qui_decident:
+- liquidation.date_effet
+versions:
+- id: conjoint_sans_autre_avantage
+  statut: lue
+  hypothese: >-
+    l'index LEGI ne porte l'article 1122 qu'à partir du 5 juillet 1980 ; la fiche suppose
+    que la même condition valait avant, depuis le code rural de 1955 : la loi n° 52-799,
+    dans les articles transcrits au dépôt (titre II, art. 12 à 22), ne parle pas du
+    conjoint, et son titre Ier, qui modifie la loi n° 48-101, n'est pas transcrit
+  textes:
+  - id: LEGIARTI000006581025
+    article: code rural (ancien), article 1122, rédaction du 5 juillet 1980
+    en_vigueur: 1980-07-05
+    citation: >-
+      « le conjoint du chef d'exploitation, âgé de soixante-cinq ans, ou de soixante ans
+      en cas d'inaptitude au travail, perçoit la retraite de base prévue au 1° de
+      l'article 1121 s'il n'est pas lui-même bénéficiaire d'un avantage au titre d'un
+      régime de sécurité sociale »
+  bornes:
+    liquidation.date_effet: [null, 1986-01-01]
+  contenu:
+    parametres:
+      affiliations_sans_cumul: [collaborateur_agricole]
+    droit: >-
+      le conjoint qui touche une pension d'un autre régime de base n'a pas la retraite
+      forfaitaire de ses années de conjoint ; ses années de chef gardent la leur
+    conditions: >-
+      un autre avantage : une pension servie par un autre régime de base ou intégré à la
+      même date ; le statut `collaborateur_agricole`, qui porte aussi l'aide familial, que
+      la condition ne vise pas
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 4 décembre 2026, aucun exemple chiffré de pension de conjoint agricole d'avant 1986
+    dans les exemples officiels du dépôt (tests/temoins/exemples_officiels.yaml)
+- id: conjoint_qui_cumule
+  statut: lue
+  hypothese: >-
+    la loi n° 86-19, publiée le 8 janvier 1986, vaut pour les pensions prenant effet
+    depuis le 1er janvier 1986, comme la période de la loi dans
+    regimes/msa_non_salaries.yaml (l'ouverture à soixante-quatre ans) ; le nota de
+    l'article 1142-5 (LEGIARTI000006581101) le dit des « pensions de retraite prenant
+    effet postérieurement au 31 décembre 1985 », pour les départements d'outre-mer
+  textes:
+  - id: LEGIARTI000006581026
+    article: code rural (ancien), article 1122, rédaction du 8 janvier 1986
+    en_vigueur: 1986-01-08
+    citation: >-
+      « En cas de décès d'un chef d'exploitation ou d'entreprise agricole, son conjoint
+      survivant a droit à une pension de réversion [...] et sous réserve s'il ne soit pas
+      lui-même bénéficiaire d'un avantage au titre d'un régime de sécurité sociale »
+  - id: LEGIARTI000006581029
+    article: code rural (ancien), article 1122-1, rédaction du 8 janvier 1986
+    en_vigueur: 1986-01-08
+    citation: >-
+      « Le conjoint du chef d'exploitation ou d'entreprise agricole et les membres de la
+      famille ont droit à la pension de retraite forfaitaire dans les conditions prévues
+      au 1° du premier alinéa de l'article 1121. »
+  bornes:
+    liquidation.date_effet: [1986-01-01, null]
+  contenu:
+    parametres:
+      affiliations_sans_cumul: []
+    droit: >-
+      le conjoint a la retraite forfaitaire de ses années, quelles que soient ses autres
+      pensions ; la condition ne vise plus que la réversion
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 4 décembre 2026, aucun exemple chiffré dans les exemples officiels du dépôt
+approximations:
+- version: [conjoint_sans_autre_avantage]
+  ecart: >-
+    Le simulateur n'a qu'un statut pour le conjoint et l'aide familial
+    (`collaborateur_agricole`) : la condition, qui ne vise que le conjoint, s'applique
+    aussi à l'aide familial pensionné d'un autre régime (art. 1122-1 de 1980 : « dans les
+    mêmes conditions » que le chef). L'avantage est la pension que les autres régimes
+    servent à la même date ; une réversion, ou l'allocation aux vieux travailleurs
+    salariés, que le simulateur ne saisit pas, n'y entrent pas. Une année où la ligne de
+    conjoint n'est pas l'activité principale garde son forfait. La condition tient au
+    service (« perçoit ») : le conjoint écarté avant 1986 pouvait demander la forfaitaire
+    sous la loi nouvelle ; le simulateur, qui ne liquide qu'une fois, ne la lui sert pas.
+  effet: >-
+    née en 1918, salariée de 1936 à 1949, conjointe de 1952 à 1982, partie à 65 ans en
+    1983 : 1 300,29 € de retraite forfaitaire en moins, sa pension agricole entière jusqu'à
+    sa mort, quand la loi n° 86-19 lui aurait ouvert la forfaitaire en 1986
+effet: >-
+  Depuis le 4 décembre 2026 (action 131), les pensions prises avant le 1er janvier 1986 :
+  le conjoint qu'un autre régime de base pensionne n'a plus la retraite
+  forfaitaire de ses années de conjoint. Née en 1918, salariée de 1936 à 1949, conjointe
+  de 1952 à 1982 et partie en 1983 : 1 300,29 € de moins, toute sa pension agricole ;
+  cheffe de 1970 à 1982 au lieu de conjointe, elle garde le forfait de ses 52 trimestres de
+  cheffe, 545,28 €.
+sources:
+  lu_le: 2026-12-04
+  prochaine_relecture: 2027-06-30
+  a_relire:
+  - >-
+    La rédaction de l'article 1122 d'avant le 5 juillet 1980, du code rural de 1955 à la
+    loi n° 80-502 : le titre Ier de la loi n° 52-799 et l'article 18 de la loi n° 48-101,
+    au fac-similé du Journal officiel.
+code:
+  javascript: >-
+    moteur/js/droit/liquider.js : liquiderChaqueRegime, trimestresDuConjointSansForfait,
+    FICHE_DU_FORFAIT_DU_CONJOINT, eligibleAgricole
+  parametres: >-
+    contenu.parametres de chaque version : affiliations_sans_cumul
+  tests: [tests/test_conjoint_agricole_sans_autre_pension.py]

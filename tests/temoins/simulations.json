@@ -179963,7 +179963,7 @@
    },
    "scenarios": {
     "actuel": {
-     "age_ouverture_opposable": 60.0,
+     "age_ouverture_opposable": 57.0,
      "avantages_appliques": [],
      "liquidation_ouverte": true,
      "minimum_applique": false,

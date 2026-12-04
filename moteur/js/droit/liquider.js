@@ -319,6 +319,18 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
   const bonificationsParRegime = durees.bonificationsParRegime;
   const cumulPlafonne = (table, membres) => durees.cumulPlafonne(table, membres);
   const majorationEnfants = durees.enfants;
+  // Les trimestres de conjoint que le forfait agricole ne compte pas, lus une
+  // fois : les autres régimes se liquident à part pour savoir s'ils servent
+  // une pension (`trimestresDuConjointSansForfait`).
+  let conjointSansForfait = null;
+  const conjointHorsForfait = (code) => {
+    if (conjointSansForfait === null) {
+      conjointSansForfait = trimestresDuConjointSansForfait(moteur, carriere, durees, code,
+        droits.codes, (autres) => liquiderChaqueRegime(moteur, releve, ouverture, contexte,
+          autres, nationale, provisoire).regimes);
+    }
+    return conjointSansForfait;
+  };
 
   for (const code of codes) {
     // La durée tous régimes que le taux de ce régime lit : les périodes hors
@@ -356,7 +368,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
               moteur, periode, carriere, trimestres, requisReference, ageLiquidation,
               anneeLiquidation, durees.trimestresParRegime.get(code) ?? 0),
             regimesDuHandicap.has(code) || categories.tauxPleinDeLaCarriereLongue(
-              moteur, code, carriere, parLaCarriereLongue));
+              moteur, code, carriere, parLaCarriereLongue), conjointHorsForfait(code));
         }
         pensions.push(pension);
         continue;
@@ -477,9 +489,10 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         if (fiabiliteProrataForfait !== null) {
           fiabiliteRegime = Math.min(fiabiliteRegime, fiabiliteProrataForfait);
         }
+        const conjoint = conjointHorsForfait(code);
         const acquis = Math.min(
           Math.max(0, (trimestresParRegime.get(code) ?? 0)
-            - trimestresHorsForfait(carriere, durees, code, anneeLiquidation)),
+            - trimestresHorsForfait(carriere, durees, code, anneeLiquidation) - conjoint),
           proratisationForfait,
         );
         if (proratisationForfait > 0 && acquis > 0) {
@@ -491,8 +504,13 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
           montant += forfait;
           details.push(
             `forfait ${formatFixe(forfait, 2, true)} € `
-            + `(${acquis}/${proratisationForfait})`,
+            + `(${acquis}/${proratisationForfait})`
+            + (conjoint > 0 ? `, hors ${conjoint} trimestres de conjoint, pensionné `
+              + "d'un autre régime (code rural, art. 1122)" : ""),
           );
+        } else if (conjoint > 0) {
+          details.push(`aucun forfait pour ${conjoint} trimestres de conjoint, `
+            + "pensionné d'un autre régime (code rural, art. 1122)");
         }
       }
 
@@ -688,7 +706,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
           moteur, periode, carriere, releve, membres, trimestres, ageLiquidation,
           pensions.length, abattement,
           regimesDuHandicap.has(code) || categories.tauxPleinDeLaCarriereLongue(
-            moteur, code, carriere, parLaCarriereLongue));
+            moteur, code, carriere, parLaCarriereLongue), conjointHorsForfait(code));
       }
       pensions.push({
         regime: code,
@@ -1567,6 +1585,56 @@ export function anneesHorsForfait(carriere, durees, code, anneeLiquidation) {
   return hors;
 }
 
+/** La fiche de la condition de non-cumul du conjoint agricole. */
+export const FICHE_DU_FORFAIT_DU_CONJOINT = "retraite_forfaitaire_du_conjoint_agricole";
+
+/**
+ * Les trimestres de CONJOINT que la retraite forfaitaire des non-salariés
+ * agricoles ne compte pas : pour une pension prise avant le 8 janvier 1986,
+ * le conjoint du chef ne « perçoit la retraite de base [...] s'il n'est pas
+ * lui-même bénéficiaire d'un avantage au titre d'un régime de sécurité
+ * sociale » (code rural ancien, art. 1122, rédaction du 5 juillet 1980) ; la
+ * loi n° 86-19 lève la condition. L'avantage est une pension servie par un
+ * autre régime de base ou intégré, que `pensionsDe` liquide (un `Set` de codes,
+ * leurs pensions) ; les statuts sont ceux de la version de la fiche
+ * `retraite_forfaitaire_du_conjoint_agricole` à la date d'effet.
+ */
+export function trimestresDuConjointSansForfait(moteur, carriere, durees, code, codes,
+  pensionsDe) {
+  const date = dateDEffet(carriere);
+  if (code !== coordonner.REGIME_DES_NON_SALARIES_AGRICOLES || date === null) {
+    return 0;
+  }
+  const version = moteur.fichesDatees.versionAuxDates(FICHE_DU_FORFAIT_DU_CONJOINT,
+    { "liquidation.date_effet": date });
+  const statuts = version === null ? [] : (version.parametres.affiliations_sans_cumul ?? []);
+  if (statuts.length === 0) {
+    return 0;
+  }
+  let hors = 0;
+  const parAnnee = durees.parAnnee.assurance.get(code) ?? new Map();
+  for (const [annee, nombre] of parAnnee) {
+    if (nombre > 0
+        && carriere.lignesDe(annee).some((ligne) => statuts.includes(ligne.affiliation))
+        && carriere.qualiteAgricole(annee) === "collaborateur") {
+      hors += Math.min(nombre, carriere.plafondTrimestres(annee));
+    }
+  }
+  if (hors === 0) {
+    return 0;
+  }
+  const autres = new Set(codes.filter((autre) => autre !== code
+    && ETAGES_DE_SECURITE_SOCIALE.has(moteur.catalogue.obtenir(autre).etage)
+    && (durees.trimestresParRegime.get(autre) ?? 0) > 0));
+  if (autres.size === 0) {
+    return 0;
+  }
+  return pensionsDe(autres).some((pension) => pension.montant > 0) ? hors : 0;
+}
+
+/** Les étages d'un régime de sécurité sociale : la base et les régimes intégrés. */
+const ETAGES_DE_SECURITE_SOCIALE = new Set(["base", "integre"]);
+
 /**
  * Les trimestres du régime des non-salariés agricoles que la retraite
  * forfaitaire ne compte pas (`anneesHorsForfait`). Voir
@@ -1660,7 +1728,7 @@ export function enAllocationViagere(moteur, code, durees, membres, allocation) {
 }
 
 export function eligibleAgricole(moteur, periode, carriere, releve, membres, trimestres,
-  ageLiquidation, indice, coefficient, parLeHandicap) {
+  ageLiquidation, indice, coefficient, parLeHandicap, conjoint = 0) {
   const durees = releve.durees;
   const code = membres[0];
   const requis = ouvrir.dureeRequise(moteur, periode, carriere)[0];
@@ -1679,7 +1747,7 @@ export function eligibleAgricole(moteur, periode, carriere, releve, membres, tri
   const annees = durees.cumulPlafonne("assurance", membres, () => true);
   const toutes = durees.cumulPlafonne("assurance", membres);
   const horsForfait = anneesHorsForfait(carriere, durees, code, carriere.anneeLiquidation);
-  let trimestresSansForfait = 0;
+  let trimestresSansForfait = conjoint;
   for (const nombre of horsForfait.values()) {
     trimestresSansForfait += nombre;
   }

@@ -29511,6 +29511,14 @@ null
 {"bornes":{"liquidation.date_effet":["2023-09-01",null]},"exception_de":null,"id":"pensions_depuis_septembre_2023","parametres":{"due_le":null,"existe":false,"smic_net_horaire":null},"texte":"LEGIARTI000047453258"}
 ]
 },
+"retraite_forfaitaire_du_conjoint_agricole":{
+"dates_qui_decident":["liquidation.date_effet"],
+"id":"retraite_forfaitaire_du_conjoint_agricole",
+"versions":[
+{"bornes":{"liquidation.date_effet":[null,"1986-01-01"]},"exception_de":null,"id":"conjoint_sans_autre_avantage","parametres":{"affiliations_sans_cumul":["collaborateur_agricole"]},"texte":"LEGIARTI000006581025"},
+{"bornes":{"liquidation.date_effet":["1986-01-01",null]},"exception_de":null,"id":"conjoint_qui_cumule","parametres":{"affiliations_sans_cumul":[]},"texte":"LEGIARTI000006581026"}
+]
+},
 "retraite_progressive":{
 "dates_qui_decident":["liquidation.date_effet"],
 "id":"retraite_progressive",

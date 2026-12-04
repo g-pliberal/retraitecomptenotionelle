@@ -869,7 +869,8 @@ class FichesDatees:
             "asv_directeurs_laboratoire_valeur_de_service",
             "services_passes_unirs", "retrep_avantages_temporaires",
             "cafat_pension_de_base", "retraite_proportionnelle_msa", "crpn_talon",
-            "cci_paris_departs_anticipes", "cci_paris_droit_a_pension")
+            "cci_paris_departs_anticipes", "cci_paris_droit_a_pension",
+            "retraite_forfaitaire_du_conjoint_agricole")
 
     def __init__(self, racine: Path) -> None:
         self._fiches: dict[str, dict] = {}

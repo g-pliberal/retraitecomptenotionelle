@@ -1,0 +1,18 @@
+date: "2026-12-04"
+session: "action 131 : le conjoint agricole d'avant 1986 sans autre pension (art. 1122), relu sur Fable 5.2"
+consulte: >-
+  Dans l'index LEGI à jour au 30 novembre 2026 : code rural (ancien), article
+  1122 (LEGIARTI000006581025 à 027), 1122-1 (028 à 032), 1121 (008 et 009),
+  1124 (063) ; décret n° 55-753, articles 34 à 36-2 ; la loi n° 52-799
+  transcrite au dépôt ; scripts/veille_droit.py, rien de neuf sur le régime.
+trouve: >-
+  Pour une pension prenant effet avant le 1er janvier 1986, le conjoint du chef n'a la retraite forfaitaire
+  que s'il n'est bénéficiaire d'aucun avantage d'un régime de sécurité
+  sociale ; la loi n° 86-19 lève la condition, qui ne vise plus que la
+  réversion. Détail :
+  docs/feuille_de_route/131/2026-12-04-conjoint-agricole-sans-autre-pension.md.
+reste: >-
+  La rédaction d'avant le 5 juillet 1980 (loi n° 52-799, titre Ier, au
+  fac-similé) ; le conjoint et l'aide familial, que le modèle ne distingue
+  pas ; le forfait entier à vingt-cinq ans avant 1986, que le modèle
+  proratise sur 150 trimestres.
