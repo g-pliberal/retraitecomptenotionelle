@@ -838,6 +838,49 @@ def test_avant_septembre_2005_aucune_rente(s):
     assert _rente(s.scenario_actuel.calculer(_imputable(s, 1950, 55.75))) is not None
 
 
+# « Le total des avantages temporaires de retraite et de la rente d'invalidité
+# est élevé au montant des avantages de retraite calculés sur la base de la
+# durée d'assurance exigée pour bénéficier d'une pension de retraite […] à taux
+# plein lorsque le maître est admis au bénéfice des avantages de retraite à la
+# suite d'un attentat ou d'une lutte dans l'exercice de ses fonctions » ou d'un
+# acte de dévouement, à 60 % d'invalidité au moins (article 4-1, puis
+# R. 914-134, dernier alinéa). Le relèvement ne change aucun montant du modèle :
+# « en aucun cas » les prestations ne passent le traitement (R. 914-136), et
+# sous lui, l'avantage porté à la moitié du traitement et la rente, 60 % au
+# moins du traitement ou de l'indice 681, dépassent ce que la durée complète
+# ajoute : la base du régime général, au plus la moitié du plafond de la
+# sécurité sociale. Le modèle ne sert donc pas de relèvement, et ce test garde
+# le constat sur une carrière exigeante.
+
+
+def test_l_attentat_ne_releve_rien_que_la_rente_ne_comble_deja(s):
+    # Née en janvier 1955, cadre de 40 à 50 ans à huit fois le salaire de
+    # référence, puis maîtresse à 1,3 fois jusqu'à sa radiation à 60 ans, en
+    # février 2015, pour une invalidité de service de 60 % : ses 80 trimestres
+    # et 28 à échoir, sur 166, laissent sa base à 11 278,36 € ; sur la durée
+    # complète, 8 354,34 € × 166 / 80 = 17 335,26 €, et l'avantage d'une durée
+    # complète, avec l'Agirc et l'Arrco, 29 999,41 + 3 510,98 + 1 743,96
+    # + 17 335,26 = 52 589,61 €. L'avantage, 46 532,71 €, et la rente ramenée
+    # sous le traitement, 8 866,24 €, font déjà ce traitement, 55 398,95 € :
+    # rien à relever.
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1955, sexe="F",
+        metiers=[Metier("salarie_prive_cadre", 40.0, 8.0), Metier(MAITRE, 50.0, 1.3)],
+        age_liquidation=60.0, macro=s.macro, mois_naissance=1, jour_naissance=15,
+        invalidite={"pension": None, "inaptitude": False,
+                    "radiation": {"age": 60.0, "imputable": True, "taux": 60}})
+    resultat = s.scenario_actuel.calculer(carriere)
+    avantage, rente = _avantage(resultat), _rente(resultat)
+    acquise, trimestres, echoir, sur, _ = _regime_general(avantage)
+    assert (trimestres, echoir, sur) == (80, 28, 166)
+    complementaires = sum(float(m) for m in re.findall(
+        r"(?:agirc|arrco|arrco_tranche_2) ([0-9.]+) €", avantage.detail))
+    complete = complementaires + acquise * sur / trimestres
+    assert complete == pytest.approx(52589.61, abs=0.05)
+    assert _annuel(avantage) + _annuel(rente) == pytest.approx(55398.95, abs=0.05)
+    assert _annuel(avantage) + _annuel(rente) > complete
+
+
 # « En outre, si le maître est dans l'obligation d'avoir recours d'une manière
 # constante à l'assistance d'une tierce personne pour accomplir les actes
 # ordinaires de la vie, il a droit à une majoration spéciale dont le montant

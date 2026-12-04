@@ -634,6 +634,11 @@ versions:
     en_vigueur: 2005-11-16
     citation: "La rente d'invalidité ajoutée aux avantages temporaires de retraite ne peut faire bénéficier le titulaire d'un revenu total supérieur à celui qu'il aurait perçu sur la base du traitement afférent à l'indice détenu dans l'échelle de rémunération avant la mise en congé ou la cessation d'activité."
     lu_le: 2026-12-04
+  - id: LEGIARTI000006441864
+    article: décret n° 78-252, article 4-1, rédaction du décret n° 2005-1404
+    en_vigueur: 2005-11-16
+    citation: "Le total des avantages temporaires de retraite et de la rente d'invalidité est élevé au montant des avantages de retraite calculés sur la base de la durée d'assurance exigée pour bénéficier d'une pension de retraite de l'assurance vieillesse du régime général à taux plein lorsque le maître ou documentaliste est admis au bénéfice des avantages de retraite à la suite d'un attentat ou d'une lutte dans l'exercice de ses fonctions ou d'un acte de dévouement dans un intérêt public ou pour avoir exposé ses jours pour sauver la vie d'une ou plusieurs personnes. Toutefois, le taux d'invalidité rémunérable doit être au moins égal à 60 %."
+    lu_le: 2026-12-04
   bornes:
     liquidation.date_effet: [2005-01-01, 2006-07-29]
   contenu:
@@ -693,7 +698,15 @@ versions:
       comme dans L. 28 du code des pensions qu'il recopie (article 4-1, puis R. 914-133
       et R. 914-134 ; `rente_viagere_d_invalidite`) : le moteur la sert pendant
       l'avantage, sous ce plafond ; la rente servie à vie après lui n'est pas encore
-      comptée
+      comptée ; le relèvement de l'attentat, de la lutte, du dévouement ou du
+      sauvetage, à 60 % d'invalidité au moins, au « montant des avantages de retraite
+      calculés sur la base de la durée d'assurance exigée » pour le taux plein, ne
+      change aucun montant : « en aucun cas » les prestations ne passent le
+      traitement (R. 914-136), et sous lui l'avantage, porté à la moitié du
+      traitement, et la rente, 60 % au moins du traitement ou de l'indice 681,
+      dépassent ce que la durée complète ajoute, la base du régime général, au plus
+      la moitié du plafond de la sécurité sociale, que l'indice 681 passe encore en
+      2026
       ; depuis les mêmes faits générateurs, le maître invalide « dans l'obligation
       d'avoir recours d'une manière constante à l'assistance d'une tierce personne »
       a « une majoration spéciale », « perçue en toutes circonstances
@@ -878,6 +891,11 @@ versions:
     en_vigueur: 2008-12-29
     citation: "Le montant de la rente d'invalidité est fixé à une fraction du traitement afférent au dernier indice détenu dans l'échelle de rémunération avant la mise en congé ou la cessation d'activité. Cette fraction est égale au pourcentage d'invalidité."
     lu_le: 2026-12-04
+  - id: LEGIARTI000020055792
+    article: R. 914-134 du code de l'éducation
+    en_vigueur: 2008-12-29
+    citation: "Le total des avantages temporaires de retraite et de la rente d'invalidité est élevé au montant des avantages de retraite calculés sur la base de la durée d'assurance exigée pour bénéficier d'une pension de retraite de l'assurance vieillesse du régime général à taux plein lorsque le maître est admis au bénéfice des avantages de retraite à la suite d'un attentat ou d'une lutte dans l'exercice de ses fonctions ou d'un acte de dévouement dans un intérêt public ou pour avoir exposé ses jours pour sauver la vie d'une ou plusieurs personnes. Toutefois, le taux d'invalidité donnant lieu au versement d'une rente doit être au moins égal à 60 %."
+    lu_le: 2026-12-04
   bornes:
     liquidation.date_effet: [2006-07-29, 2011-07-01]
   contenu:
@@ -944,7 +962,15 @@ versions:
       comme dans L. 28 du code des pensions qu'il recopie (article 4-1, puis R. 914-133
       et R. 914-134 ; `rente_viagere_d_invalidite`) : le moteur la sert pendant
       l'avantage, sous ce plafond ; la rente servie à vie après lui n'est pas encore
-      comptée
+      comptée ; le relèvement de l'attentat, de la lutte, du dévouement ou du
+      sauvetage, à 60 % d'invalidité au moins, au « montant des avantages de retraite
+      calculés sur la base de la durée d'assurance exigée » pour le taux plein, ne
+      change aucun montant : « en aucun cas » les prestations ne passent le
+      traitement (R. 914-136), et sous lui l'avantage, porté à la moitié du
+      traitement, et la rente, 60 % au moins du traitement ou de l'indice 681,
+      dépassent ce que la durée complète ajoute, la base du régime général, au plus
+      la moitié du plafond de la sécurité sociale, que l'indice 681 passe encore en
+      2026
       ; depuis les mêmes faits générateurs, le maître invalide « dans l'obligation
       d'avoir recours d'une manière constante à l'assistance d'une tierce personne »
       a « une majoration spéciale », « perçue en toutes circonstances
@@ -1164,7 +1190,15 @@ versions:
       comme dans L. 28 du code des pensions qu'il recopie (article 4-1, puis R. 914-133
       et R. 914-134 ; `rente_viagere_d_invalidite`) : le moteur la sert pendant
       l'avantage, sous ce plafond ; la rente servie à vie après lui n'est pas encore
-      comptée
+      comptée ; le relèvement de l'attentat, de la lutte, du dévouement ou du
+      sauvetage, à 60 % d'invalidité au moins, au « montant des avantages de retraite
+      calculés sur la base de la durée d'assurance exigée » pour le taux plein, ne
+      change aucun montant : « en aucun cas » les prestations ne passent le
+      traitement (R. 914-136), et sous lui l'avantage, porté à la moitié du
+      traitement, et la rente, 60 % au moins du traitement ou de l'indice 681,
+      dépassent ce que la durée complète ajoute, la base du régime général, au plus
+      la moitié du plafond de la sécurité sociale, que l'indice 681 passe encore en
+      2026
       ; depuis les mêmes faits générateurs, le maître invalide « dans l'obligation
       d'avoir recours d'une manière constante à l'assistance d'une tierce personne »
       a « une majoration spéciale », « perçue en toutes circonstances
@@ -1444,7 +1478,15 @@ versions:
       comme dans L. 28 du code des pensions qu'il recopie (article 4-1, puis R. 914-133
       et R. 914-134 ; `rente_viagere_d_invalidite`) : le moteur la sert pendant
       l'avantage, sous ce plafond ; la rente servie à vie après lui n'est pas encore
-      comptée
+      comptée ; le relèvement de l'attentat, de la lutte, du dévouement ou du
+      sauvetage, à 60 % d'invalidité au moins, au « montant des avantages de retraite
+      calculés sur la base de la durée d'assurance exigée » pour le taux plein, ne
+      change aucun montant : « en aucun cas » les prestations ne passent le
+      traitement (R. 914-136), et sous lui l'avantage, porté à la moitié du
+      traitement, et la rente, 60 % au moins du traitement ou de l'indice 681,
+      dépassent ce que la durée complète ajoute, la base du régime général, au plus
+      la moitié du plafond de la sécurité sociale, que l'indice 681 passe encore en
+      2026
       ; depuis les mêmes faits générateurs, le maître invalide « dans l'obligation
       d'avoir recours d'une manière constante à l'assistance d'une tierce personne »
       a « une majoration spéciale », « perçue en toutes circonstances
@@ -1698,7 +1740,8 @@ textes_a_rattacher:
     lui, et la majoration pour tierce personne au-delà de l'avantage ou sans lui ; les
     trimestres à échoir de R. 914-135, l'avantage d'au moins 50 % du traitement, le
     plafond du traitement, la rente et la majoration pour tierce personne servies
-    pendant l'avantage sont lus depuis le 4 décembre 2026
+    pendant l'avantage, et le relèvement de l'attentat, sans effet sous ce plafond,
+    sont lus depuis le 4 décembre 2026
   change: le montant servi au maître invalide, que les versions ne décrivent pas encore
 - reference: >-
     R. 914-138 à R. 914-140 : le régime additionnel se liquide aussi à la date d'un
