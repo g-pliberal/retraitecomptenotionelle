@@ -805,13 +805,17 @@ class FichesDatees:
     valeurs de service des ASV par tranche d'années d'acquisition, que
     ``serviceParTranche`` du portage lit à la date d'effet de la pension, et
     la borne d'âge des services passés de l'UNIRS, que
-    ``partDesServicesPasses`` du portage lit à la date d'effet de la pension.
+    ``partDesServicesPasses`` du portage lit à la date d'effet de la pension,
+    et l'allocation temporaire complémentaire des ICNA et l'indemnité qu'elle
+    sert en fraction, que ``allocationIcna`` (``moteur/js/droit/temporaire.js``)
+    lit à la date de radiation et au mois de perception.
     """
 
     NOMS = ("salaire_annuel_moyen", "sam_indemnites_de_maternite", "sam_annees_d_avant_1947",
             "revenu_annuel_moyen_independants",
             "bonification_cinquieme_police_penitentiaire",
             "bonification_cinquieme_icna", "age_minore_icna",
+            "atc_icna_allocation", "indemnite_speciale_qualification_icna",
             "bonification_cinquieme_sapeurs_pompiers",
             "bonification_cinquieme_militaires",
             "majoration_duree_hospitaliers_actifs",

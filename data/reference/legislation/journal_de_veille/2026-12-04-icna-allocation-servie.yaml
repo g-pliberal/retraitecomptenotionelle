@@ -1,0 +1,19 @@
+date: "2026-12-04"
+session: "action 191 : l'allocation temporaire complémentaire des ICNA servie par le moteur"
+consulte: >-
+  Le dossier du projet du 24 novembre (architecture/atc-icna/ :
+  versions-proposees.yaml, § 2 et 3 ; cas_chiffres.py) ; la loi n° 89-1007,
+  article 6-1, dans ses six rédactions, et les arrêtés de l'indemnité
+  spéciale de qualification et de la prime de technicité, tels que la fiche
+  les cite. `scripts/veille_droit.py` : rien de neuf sur ces textes.
+trouve: >-
+  L'indemnité d'un premier contrôleur, mois par mois de 1998 à 2026, posée
+  en fiche (indemnite_speciale_qualification_icna) ; l'allocation servie par
+  le moteur à côté de la pension civile, sa version à la radiation, son taux
+  au mois servi. Détail :
+  docs/feuille_de_route/191/2026-12-04-icna-allocation-servie.md.
+reste: >-
+  Le complément individuel temporaire et sa durée moyenne de retraite
+  (l'année et le sexe de l'espérance de vie, pratique de la caisse
+  inconnue) ; l'affichage au simulateur ; l'indemnité au-delà de 2026 ;
+  l'invalidité et l'activité après la radiation, non saisies.

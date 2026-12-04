@@ -965,7 +965,7 @@ FLOTTANTS_DU_RESULTAT = frozenset({
     "interets", "isolement_annuel", "limite_cumul", "majoration", "majoration_enfants",
     "majoration_exceptionnelle", "majoration_forfaitaire_enfants",
     "majoration_petites_retraites", "majoration_trois_enfants", "maximum",
-    "mensuel_decembre_2019", "minimum", "minimum_contributif", "minimum_vieillesse", "montant",
+    "mensualite", "mensuel_decembre_2019", "minimum", "minimum_contributif", "minimum_vieillesse", "montant",
     "montant_a_l_effet", "montant_provisoire", "montant_servi", "non_servi", "part",
     "pension_annuelle", "pension_annuelle_euros_constants", "pension_contributive",
     "pension_figee", "pension_hors_repartition", "pension_mensuelle", "pension_totale",

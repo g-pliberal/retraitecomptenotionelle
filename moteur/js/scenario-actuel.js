@@ -52,6 +52,7 @@ import { ageDeLAspa } from "./droit/invalidite.js";
 import * as limiteAge from "./droit/limite_age.js";
 import * as liquidation from "./droit/liquidation.js";
 import * as lesProgressives from "./droit/progressive.js";
+import * as lesTemporaires from "./droit/temporaire.js";
 
 /** Rang du mois de septembre 2026 : premières pensions des parents à 24/23 ans. */
 const PARENTS_MEILLEURES_ANNEES_DEPUIS = 2026 * 12 + 8;
@@ -337,6 +338,11 @@ export class ScenarioActuel {
     if (demandes.length > 0) {
       sortie.demandes = demandes;
     }
+    // Les prestations temporaires, servies à côté de la pension et hors d'elle
+    // (`droit/temporaire.js`) ; la liquidation fictive n'en sert aucune.
+    if (nature !== "fictive") {
+      sortie.prestations_temporaires = lesTemporaires.servir(this, carriereSaisie, sortie);
+    }
     return sortie;
   }
 }
@@ -382,6 +388,7 @@ export function resultatActuel(resultat, foyer) {
     retraite_progressive: null,
     cumul: null,
     droits_apres_depart: null,
+    prestations_temporaires: [],
     // Le minimum contributif servi, et ce que sa révision relit (R. 173-8).
     minimum_ecrete: resultat.complements.minimumEcrete,
     // Ce que la majoration exceptionnelle de septembre 2023 relit des pensions
@@ -618,6 +625,7 @@ export function resultatDesDeparts(moteur, carriere, departs, liquidations, cont
     retraite_progressive: null,
     cumul: null,
     droits_apres_depart: null,
+    prestations_temporaires: [],
     // Ce que la majoration exceptionnelle de septembre 2023 relit, de chaque
     // départ.
     petites_pensions: liquidations.flatMap((l) => l.complements.petitesPensions ?? []),

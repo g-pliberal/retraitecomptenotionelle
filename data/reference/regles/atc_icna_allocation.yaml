@@ -12,12 +12,12 @@ domaine: depart_anticipe
 regimes: [atc_icna]
 etape: liquider_chaque_regime
 face: droit
-etat: pas_encore_modelisee
+etat: approchee
 lit:
   - la date de radiation des cadres et son motif (limite d'âge, demande, invalidité)
   - l'âge à la radiation ; la date de titularisation dans le corps et les années de services effectifs qui y sont accomplies
   - si l'ingénieur perçoit l'indemnité spéciale de qualification à sa radiation (présumé)
-  - le mois de perception, et l'indemnité d'un premier contrôleur ce mois-là (serie_isq, la série de l'indemnité que la préparation dresse à son § 2, pas encore au dépôt)
+  - le mois de perception, et l'indemnité d'un premier contrôleur ce mois-là (fiche indemnite_speciale_qualification_icna)
   - pour le cumul, les rémunérations d'activité après la radiation, et la date d'entrée en jouissance de la première pension de base
 ecrit:
   - l'allocation, mois par mois, treize ans au plus, et sa réversion aux ayants droit
@@ -39,12 +39,12 @@ versions:
     exemples_cherches: >-
       le 24 novembre 2026 : la note technique de la DGAC du 29 septembre 2017 (§ 5.1) donne
       les taux par période d'un radié du 1er juillet 2015, sans montant ; elle entrera aux
-      exemples officiels quand le moteur servira l'allocation ; cas 2 de cas_chiffres.py (radié le 31 décembre 1997 : rien)
+      exemples officiels ; le moteur sert l'allocation depuis le 4 décembre 2026 (tests/js/atc-icna-allocation.test.js) ; cas 2 de cas_chiffres.py (radié le 31 décembre 1997 : rien)
   - id: huit_ans
     statut: lue
     textes:
       - {id: LEGIARTI000006450772, article: "loi n° 89-1007, art. 6-1", en_vigueur: 1997-12-30, lu_le: 2026-11-24}
-      - {id: JORFARTI000001613345, article: "loi n° 97-1239, art. 46, II", publie_le: 1997-12-30}
+      - {id: JORFARTI000001613345, article: "loi n° 97-1239, art. 46, II", publie_le: 1997-12-30, lu_le: 2026-11-24}
     nee_de: JORFARTI000001613345
     bornes:
       radiation: [1998-01-01, 2004-01-01]
@@ -56,7 +56,9 @@ versions:
       parametres:
         duree_mois: 96
         paliers: [{du_mois: 0, au_mois: 96, taux: 0.75}]
-        base: serie_isq.montants   # lue au mois de perception
+        base: indemnite_speciale_qualification_icna   # lue au mois de perception
+        age_minimum: 50
+        services_requis: []
       reversion: >-
         ayants droit du capital décès des fonctionnaires, s'il meurt en activité,
         détachement, congé parental ou moins de huit ans après la cessation ; partage du
@@ -65,7 +67,7 @@ versions:
     exemples_cherches: >-
       le 24 novembre 2026 : la note technique de la DGAC du 29 septembre 2017 (§ 5.1) donne
       les taux par période d'un radié du 1er juillet 2015, sans montant ; elle entrera aux
-      exemples officiels quand le moteur servira l'allocation ; aucun publié ; cas 2 et 4 de cas_chiffres.py, calculés à la main
+      exemples officiels ; le moteur sert l'allocation depuis le 4 décembre 2026 (tests/js/atc-icna-allocation.test.js) ; aucun publié ; cas 2 et 4 de cas_chiffres.py, calculés à la main
   - id: treize_ans_radies_2004_a_2006
     statut: lue
     textes:
@@ -82,10 +84,12 @@ versions:
         atteindre les huit premières années » ; les cinq dernières années, 64 % ; qui ne
         la perçoit pas : 75 %
       parametres:
+        age_minimum: 50
+        services_requis: []
         duree_mois: 156
         percoit_l_isq:
-          - {du_mois: 0, au_mois: 96, taux: 1.08, perception: [null, 2007-01-01]}
-          - {du_mois: 0, au_mois: 96, taux: 1.18, perception: [2007-01-01, null]}
+          - {du_mois: 0, au_mois: 96, taux: 1.08, perception: [null, "2007-01-01"]}
+          - {du_mois: 0, au_mois: 96, taux: 1.18, perception: ["2007-01-01", null]}
           - {du_mois: 96, au_mois: 156, taux: 0.64}
         ne_percoit_pas_l_isq:
           - {du_mois: 0, au_mois: 156, taux: 0.75}
@@ -98,12 +102,12 @@ versions:
     exemples_cherches: >-
       le 24 novembre 2026 : la note technique de la DGAC du 29 septembre 2017 (§ 5.1) donne
       les taux par période d'un radié du 1er juillet 2015, sans montant ; elle entrera aux
-      exemples officiels quand le moteur servira l'allocation ; aucun publié ; cas 3 de cas_chiffres.py, calculé à la main
+      exemples officiels ; le moteur sert l'allocation depuis le 4 décembre 2026 (tests/js/atc-icna-allocation.test.js) ; aucun publié ; cas 3 de cas_chiffres.py, calculé à la main
   - id: treize_ans_118_64
     statut: lue
     textes:
       - {id: LEGIARTI000006450774, article: "art. 6-1", en_vigueur: 2006-12-31, lu_le: 2026-11-24}
-      - {id: LEGIARTI000030024692, article: "art. 6-1 (le I inchangé ; le II crée le complément : fiche atc_icna_complement_individuel)", en_vigueur: 2015-01-01}
+      - {id: LEGIARTI000030024692, article: "art. 6-1 (le I inchangé ; le II crée le complément : fiche atc_icna_complement_individuel)", en_vigueur: 2015-01-01, lu_le: 2026-11-24}
     nee_de: LEGIARTI000006450774
     bornes:
       radiation: [2007-01-01, 2015-01-01]
@@ -118,6 +122,10 @@ versions:
         en cas de perception pendant cette durée » après la cessation ; vaut pour toutes
         les versions à treize ans
       parametres:
+        age_minimum: 50
+        age_d_ouverture_depuis: "2011-10-13"   # pratique de la DGAC
+        services_requis:
+          - {titularises_depuis: "2007-01-01", annees: 15}
         duree_mois: 156
         percoit_l_isq:
           - {du_mois: 0, au_mois: 96, taux: 1.18}
@@ -136,7 +144,7 @@ versions:
     exemples_cherches: >-
       le 24 novembre 2026 : la note technique de la DGAC du 29 septembre 2017 (§ 5.1) donne
       les taux par période d'un radié du 1er juillet 2015, sans montant ; elle entrera aux
-      exemples officiels quand le moteur servira l'allocation ; aucun publié
+      exemples officiels ; le moteur sert l'allocation depuis le 4 décembre 2026 (tests/js/atc-icna-allocation.test.js) ; aucun publié
   - id: radies_2015_et_2016
     statut: lue
     textes:
@@ -154,10 +162,14 @@ versions:
         ensuite « pour la période restant à courir pour atteindre les deux premières
         années de perception » ; 118 % jusqu'à la huitième année ; 64 % les cinq dernières
       parametres:
+        age_minimum: 50
+        age_d_ouverture_depuis: "2015-01-01"   # pratique de la DGAC, toute la version
+        services_requis:
+          - {titularises_depuis: "2007-01-01", annees: 15}
         duree_mois: 156
         percoit_l_isq:
-          - {du_mois: 0, au_mois: 24, taux: 1.18, perception: [null, 2017-01-01]}
-          - {du_mois: 0, au_mois: 24, taux: 1.50, perception: [2017-01-01, null]}
+          - {du_mois: 0, au_mois: 24, taux: 1.18, perception: [null, "2017-01-01"]}
+          - {du_mois: 0, au_mois: 24, taux: 1.50, perception: ["2017-01-01", null]}
           - {du_mois: 24, au_mois: 96, taux: 1.18}
           - {du_mois: 96, au_mois: 156, taux: 0.64}
         ne_percoit_pas_l_isq:
@@ -169,14 +181,15 @@ versions:
       par période d'un ICNA radié le 1er juillet 2015 — 118 % jusqu'au 31 décembre 2016,
       150 % du 1er janvier au 30 juin 2017, 118 % du 1er juillet 2017 au 30 juin 2023, 64 %
       du 1er juillet 2023 au 30 juin 2028 ; il entrera aux exemples officiels
-      (dgac_2017_atc_radie_1er_juillet_2015) quand le moteur servira l'allocation, aucune
-      grandeur du témoin ne disant un taux par période ; cas 1 de cas_chiffres.py
+      (dgac_2017_atc_radie_1er_juillet_2015) ; le moteur sert l'allocation depuis le
+      4 décembre 2026, et tests/js/atc-icna-allocation.test.js vérifie ces taux par période,
+      qu'aucune grandeur du témoin ne dit ; cas 1 de cas_chiffres.py
   - id: cinquante_deux_ans
     statut: lue
     textes:
       - {id: LEGIARTI000033809571, article: "art. 6-1", en_vigueur: 2017-01-01, lu_le: 2026-11-24}
       - {id: LEGIARTI000053279787, article: "art. 6-1, rédaction de la loi n° 2025-1403 (cumul seul)", en_vigueur: 2025-12-31, lu_le: 2026-11-24}
-      - {id: JORFARTI000051169597, article: "loi n° 2025-127, art. 196 (services de TSEEAC)", publie_le: 2025-02-15}
+      - {id: JORFARTI000051169597, article: "loi n° 2025-127, art. 196 (services de TSEEAC)", publie_le: 2025-02-15, lu_le: 2026-11-24}
     nee_de: LEGIARTI000033809571
     bornes:
       radiation: [2017-01-01, null]
@@ -189,6 +202,10 @@ versions:
         2034, leurs services de contrôle comptent (loi n° 2025-127, art. 196)
       droit: 150 % les deux premières années, 118 % les six suivantes, 64 % les cinq dernières
       parametres:
+        age_minimum: 52
+        services_requis:
+          - {titularises_depuis: "2007-01-01", annees: 15}
+          - {titularises_depuis: "2017-01-01", annees: 17}
         duree_mois: 156
         percoit_l_isq:
           - {du_mois: 0, au_mois: 24, taux: 1.50}
@@ -209,7 +226,7 @@ versions:
     exemples_cherches: >-
       le 24 novembre 2026 : la note technique de la DGAC du 29 septembre 2017 (§ 5.1) donne
       les taux par période d'un radié du 1er juillet 2015, sans montant ; elle entrera aux
-      exemples officiels quand le moteur servira l'allocation ; aucun publié ; cas 5 et 6 de cas_chiffres.py
+      exemples officiels ; le moteur sert l'allocation depuis le 4 décembre 2026 (tests/js/atc-icna-allocation.test.js) ; aucun publié ; cas 5 et 6 de cas_chiffres.py
 approximations:
 - version: [huit_ans, treize_ans_radies_2004_a_2006, treize_ans_118_64, radies_2015_et_2016,
     cinquante_deux_ans]
@@ -224,14 +241,14 @@ approximations:
     reversées » (LEGIARTI000006450774, jusqu'à la rédaction de 2025) ; pour une première pension de base depuis le 1er janvier
     2027, les exceptions sont celles du C du III de L. 161-22 CSS (LEGIARTI000053279787).
     Présumé : aucune rémunération d'activité après la radiation.
-  effet: non mesuré ; le moteur ne sert pas l'allocation
+  effet: non mesuré
 - version: [treize_ans_radies_2004_a_2006, treize_ans_118_64, radies_2015_et_2016,
     cinquante_deux_ans]
   ecart: >-
     l'ingénieur est présumé percevoir l'indemnité à sa radiation (contrôleur en
     fonction) ; ni la saisie ni les sources ne disent la part de ceux qui ne la
     perçoivent pas, et qui reçoivent 75 % sur treize ans
-  effet: non mesuré ; le moteur ne sert pas l'allocation
+  effet: non mesuré
 - version: [treize_ans_radies_2004_a_2006]
   ecart: >-
     108 % est servi dès le premier mois à tout mois de perception d'avant 2007. La
@@ -241,7 +258,19 @@ approximations:
     de la loi n° 2004-1484 n'est pas lu
   effet: >-
     au plus douze mois à 108 % au lieu de 75 %, pour les seuls radiés de 2004 ; non
-    mesuré, le moteur ne sert pas l'allocation
+    mesuré
+- version: [huit_ans, treize_ans_radies_2004_a_2006, treize_ans_118_64, radies_2015_et_2016,
+    cinquante_deux_ans]
+  ecart: >-
+    LE MOTEUR présume la titularisation au 1er janvier de la première année servie dans le
+    corps (la saisie ne dit ni l'école ni le stage) ; la radiation sur demande ou par
+    limite d'âge, l'invalidité n'étant pas saisie ; hors de la pratique de la DGAC (du
+    13 octobre 2011 au 31 décembre 2016), la condition d'âge seule, la pension civile
+    fût-elle encore fermée, comme la loi l'écrit ; chaque mensualité arrondie au centime,
+    le demi-centime montant (la pratique de la caisse n'est pas publiée)
+  effet: >-
+    un entré dans le corps en 2005 ou 2006 et titularisé en 2007 échappe à tort aux quinze
+    ans ; l'arrondi déplace au plus quelques dizaines de centimes sur huit ou treize ans
 sources:
   lu_le: 2026-11-24
   prochaine_relecture: 2027-11-24
@@ -269,8 +298,13 @@ historique:
     1997) ; le mois de perception déclaré comme seconde date qui décide ; les radiés de
     2015-2016 rendus à leur version ; la borne de 2012, qui n'est pas de l'allocation,
     passée à la fiche du complément ; l'exemple de la DGAC versé.
+  - >-
+    2026-12-04 — servie par le moteur (moteur/js/droit/temporaire.js), à côté de la
+    pension civile : paramètres age_minimum, age_d_ouverture_depuis et services_requis
+    ajoutés, l'indemnité lue dans sa fiche (indemnite_speciale_qualification_icna).
 effet: >-
   1 166 allocataires au 31 décembre 2024 (rapport de la caisse) ; pour un radié de
   2018 à 52 ans, 237 626,73 € sur treize ans (cas 5), dont 64 500,21 € projetés
-  (indemnité tenue à 1 976,11 € par mois après 2026), que le moteur ne sert pas.
+  (indemnité tenue à 1 976,11 € par mois après 2026), que le moteur sert depuis le
+  4 décembre 2026.
 

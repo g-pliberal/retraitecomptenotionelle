@@ -1,0 +1,458 @@
+schema_version: 1
+id: indemnite_speciale_qualification_icna
+intitule: >-
+  L'indemnité spéciale de qualification d'un premier contrôleur, mois par mois : le
+  montant que l'allocation temporaire complémentaire des ingénieurs du contrôle de la
+  navigation aérienne sert en fraction, lu au mois de perception (loi n° 89-1007,
+  article 6-1). Jusqu'au 30 juin 2017, un pourcentage du niveau 5 de la prime de
+  technicité ; depuis le 1er juillet 2017, le niveau 5 de la troisième part, en euros.
+domaine: depart_anticipe
+regimes: [atc_icna]
+etape: liquider_chaque_regime
+face: droit
+etat: transcrite
+lit:
+  - le mois de perception de l'allocation
+ecrit:
+  - le montant mensuel de l'indemnité d'un premier contrôleur ce mois-là, et sa devise
+dates_qui_decident:
+  - pension.echeance   # le mois servi : l'allocation suit chaque revalorisation de l'indemnité
+versions:
+  - id: avant_1998
+    statut: lue
+    textes:
+      - {id: JORFARTI000001613345, article: "loi n° 97-1239, art. 46, II", lu_le: 2026-11-24, citation: "« dont la radiation des cadres intervient à compter du 1er janvier 1998 »"}
+    nee_de: JORFARTI000001613345
+    bornes:
+      pension.echeance: [null, 1998-01-01]
+    contenu:
+      droit: >-
+        sans objet : l'allocation ne se perçoit qu'à partir des radiations du
+        1er janvier 1998, et aucun mois d'avant n'en est servi
+      parametres:
+        montant_mensuel: null
+        devise: EUR
+    exemples: aucun trouvé
+    exemples_cherches: sans objet, aucune allocation servie avant 1998
+  - id: isq_au_1998_01_01
+    statut: lue
+    textes:
+      - {id: LEGITEXT000019680562, article: "arrêté du 23 septembre 1998 (ISQ), art. 2 : 145 %, « prend effet au 1er janvier 1998 »", lu_le: 2026-11-24}
+      - {id: JORFTEXT000000373096, article: "arrêté du 11 décembre 1997, prime de technicité niveau 5 : 2 564 F", lu_le: 2026-11-24}
+    nee_de: LEGITEXT000019680562
+    bornes:
+      pension.echeance: [1998-01-01, 1998-07-01]
+    contenu:
+      droit: 145 % du niveau 5 de la prime de technicité, 2564 F, arrondi au centime
+      parametres:
+        montant_mensuel: 3717.80
+        devise: FRF
+    exemples: aucun trouvé
+    exemples_cherches: >-
+      le 24 novembre 2026 : le rapport de la caisse de l'exercice 2024 sert l'allocation sur
+      le niveau 5 ; aucun montant mensuel publié d'un allocataire
+  - id: isq_au_1998_07_01
+    statut: lue
+    textes:
+      - {id: JORFTEXT000000391624, article: "arrêté du 19 novembre 1998 : 2 590 F", lu_le: 2026-11-24}
+    nee_de: JORFTEXT000000391624
+    bornes:
+      pension.echeance: [1998-07-01, 1999-07-01]
+    contenu:
+      droit: 145 % du niveau 5 de la prime de technicité, 2590 F, arrondi au centime
+      parametres:
+        montant_mensuel: 3755.50
+        devise: FRF
+    exemples: aucun trouvé
+    exemples_cherches: >-
+      le 24 novembre 2026 : le rapport de la caisse de l'exercice 2024 sert l'allocation sur
+      le niveau 5 ; aucun montant mensuel publié d'un allocataire
+  - id: isq_au_1999_07_01
+    statut: lue
+    textes:
+      - {id: JORFTEXT000000568444, article: "arrêté du 31 décembre 1999 : 2 598 F", lu_le: 2026-11-24}
+    nee_de: JORFTEXT000000568444
+    bornes:
+      pension.echeance: [1999-07-01, 2000-07-01]
+    contenu:
+      droit: 145 % du niveau 5 de la prime de technicité, 2598 F, arrondi au centime
+      parametres:
+        montant_mensuel: 3767.10
+        devise: FRF
+    exemples: aucun trouvé
+    exemples_cherches: >-
+      le 24 novembre 2026 : le rapport de la caisse de l'exercice 2024 sert l'allocation sur
+      le niveau 5 ; aucun montant mensuel publié d'un allocataire
+  - id: isq_au_2000_07_01
+    statut: lue
+    textes:
+      - {id: JORFTEXT000000767217, article: "arrêté du 6 octobre 2000 : 2 640 F", lu_le: 2026-11-24}
+    nee_de: JORFTEXT000000767217
+    bornes:
+      pension.echeance: [2000-07-01, 2001-01-01]
+    contenu:
+      droit: 145 % du niveau 5 de la prime de technicité, 2640 F, arrondi au centime
+      parametres:
+        montant_mensuel: 3828.00
+        devise: FRF
+    exemples: aucun trouvé
+    exemples_cherches: >-
+      le 24 novembre 2026 : le rapport de la caisse de l'exercice 2024 sert l'allocation sur
+      le niveau 5 ; aucun montant mensuel publié d'un allocataire
+  - id: isq_au_2001_01_01
+    statut: lue
+    textes:
+      - {id: JORFTEXT000000589814, article: "arrêté du 28 mars 2001 : 169 % ; 2 746 F", lu_le: 2026-11-24}
+    nee_de: JORFTEXT000000589814
+    bornes:
+      pension.echeance: [2001-01-01, 2001-07-01]
+    contenu:
+      droit: 169 % du niveau 5 de la prime de technicité, 2746 F, arrondi au centime
+      parametres:
+        montant_mensuel: 4640.74
+        devise: FRF
+    exemples: aucun trouvé
+    exemples_cherches: >-
+      le 24 novembre 2026 : le rapport de la caisse de l'exercice 2024 sert l'allocation sur
+      le niveau 5 ; aucun montant mensuel publié d'un allocataire
+  - id: isq_au_2001_07_01
+    statut: lue
+    textes:
+      - {id: JORFTEXT000000410849, article: "arrêté du 21 février 2002 : 426,83 €", lu_le: 2026-11-24}
+    nee_de: JORFTEXT000000410849
+    bornes:
+      pension.echeance: [2001-07-01, 2002-01-01]
+    contenu:
+      droit: 169 % du niveau 5 de la prime de technicité, 426.83 €, arrondi au centime
+      parametres:
+        montant_mensuel: 721.34
+        devise: EUR
+    exemples: aucun trouvé
+    exemples_cherches: >-
+      le 24 novembre 2026 : le rapport de la caisse de l'exercice 2024 sert l'allocation sur
+      le niveau 5 ; aucun montant mensuel publié d'un allocataire
+  - id: isq_au_2002_01_01
+    statut: lue
+    textes:
+      - {id: JORFTEXT000000410849, article: "arrêté du 21 février 2002 (NOR EQUA0200301A) : 185 %", lu_le: 2026-11-24}
+      - {id: JORFTEXT000000410518, article: "arrêté du 25 février 2002 : 439,17 €", lu_le: 2026-11-24}
+    nee_de: JORFTEXT000000410849
+    bornes:
+      pension.echeance: [2002-01-01, 2002-07-01]
+    contenu:
+      droit: 185 % du niveau 5 de la prime de technicité, 439.17 €, arrondi au centime
+      parametres:
+        montant_mensuel: 812.46
+        devise: EUR
+    exemples: aucun trouvé
+    exemples_cherches: >-
+      le 24 novembre 2026 : le rapport de la caisse de l'exercice 2024 sert l'allocation sur
+      le niveau 5 ; aucun montant mensuel publié d'un allocataire
+  - id: isq_au_2002_07_01
+    statut: lue
+    textes:
+      - {id: JORFTEXT000000417621, article: "arrêté du 16 décembre 2002 : 444,44 €", lu_le: 2026-11-24}
+    nee_de: JORFTEXT000000417621
+    bornes:
+      pension.echeance: [2002-07-01, 2003-01-01]
+    contenu:
+      droit: 185 % du niveau 5 de la prime de technicité, 444.44 €, arrondi au centime
+      parametres:
+        montant_mensuel: 822.21
+        devise: EUR
+    exemples: aucun trouvé
+    exemples_cherches: >-
+      le 24 novembre 2026 : le rapport de la caisse de l'exercice 2024 sert l'allocation sur
+      le niveau 5 ; aucun montant mensuel publié d'un allocataire
+  - id: isq_au_2003_01_01
+    statut: lue
+    textes:
+      - {reference: "arrêté du 8 janvier 2003 (NOR EQUA0201953A) : 200 %", lu_le: 2026-11-24}
+      - {id: JORFTEXT000000239208, article: "arrêté du 12 mai 2003 : 456,88 €", lu_le: 2026-11-24}
+    nee_de: JORFTEXT000000239208
+    bornes:
+      pension.echeance: [2003-01-01, 2003-07-01]
+    contenu:
+      droit: 200 % du niveau 5 de la prime de technicité, 456.88 €, arrondi au centime
+      parametres:
+        montant_mensuel: 913.76
+        devise: EUR
+    exemples: aucun trouvé
+    exemples_cherches: >-
+      le 24 novembre 2026 : le rapport de la caisse de l'exercice 2024 sert l'allocation sur
+      le niveau 5 ; aucun montant mensuel publié d'un allocataire
+  - id: isq_au_2003_07_01
+    statut: lue
+    textes:
+      - {id: JORFTEXT000000247233, article: "arrêté du 9 septembre 2003 : 465,10 € ; redit au 1er janvier 2004 (JORFTEXT000000617753)", lu_le: 2026-11-24}
+    nee_de: JORFTEXT000000247233
+    bornes:
+      pension.echeance: [2003-07-01, 2004-07-01]
+    contenu:
+      droit: 200 % du niveau 5 de la prime de technicité, 465.1 €, arrondi au centime
+      parametres:
+        montant_mensuel: 930.20
+        devise: EUR
+    exemples: aucun trouvé
+    exemples_cherches: >-
+      le 24 novembre 2026 : le rapport de la caisse de l'exercice 2024 sert l'allocation sur
+      le niveau 5 ; aucun montant mensuel publié d'un allocataire
+  - id: isq_au_2004_07_01
+    statut: lue
+    textes:
+      - {id: JORFTEXT000000448365, article: "arrêté du 23 mars 2005 : 474,17 €", lu_le: 2026-11-24}
+    nee_de: JORFTEXT000000448365
+    bornes:
+      pension.echeance: [2004-07-01, 2005-07-01]
+    contenu:
+      droit: 200 % du niveau 5 de la prime de technicité, 474.17 €, arrondi au centime
+      parametres:
+        montant_mensuel: 948.34
+        devise: EUR
+    exemples: aucun trouvé
+    exemples_cherches: >-
+      le 24 novembre 2026 : le rapport de la caisse de l'exercice 2024 sert l'allocation sur
+      le niveau 5 ; aucun montant mensuel publié d'un allocataire
+  - id: isq_au_2005_07_01
+    statut: lue
+    textes:
+      - {id: JORFTEXT000000242621, article: "arrêté du 23 novembre 2005 : 481,95 €", lu_le: 2026-11-24}
+    nee_de: JORFTEXT000000242621
+    bornes:
+      pension.echeance: [2005-07-01, 2006-07-01]
+    contenu:
+      droit: 200 % du niveau 5 de la prime de technicité, 481.95 €, arrondi au centime
+      parametres:
+        montant_mensuel: 963.90
+        devise: EUR
+    exemples: aucun trouvé
+    exemples_cherches: >-
+      le 24 novembre 2026 : le rapport de la caisse de l'exercice 2024 sert l'allocation sur
+      le niveau 5 ; aucun montant mensuel publié d'un allocataire
+  - id: isq_au_2006_07_01
+    statut: lue
+    textes:
+      - {id: JORFTEXT000000460439, article: "arrêté du 8 août 2006 : 491,54 €", lu_le: 2026-11-24}
+    nee_de: JORFTEXT000000460439
+    bornes:
+      pension.echeance: [2006-07-01, 2007-07-01]
+    contenu:
+      droit: 200 % du niveau 5 de la prime de technicité, 491.54 €, arrondi au centime
+      parametres:
+        montant_mensuel: 983.08
+        devise: EUR
+    exemples: aucun trouvé
+    exemples_cherches: >-
+      le 24 novembre 2026 : le rapport de la caisse de l'exercice 2024 sert l'allocation sur
+      le niveau 5 ; aucun montant mensuel publié d'un allocataire
+  - id: isq_au_2007_07_01
+    statut: lue
+    textes:
+      - {id: LEGITEXT000019836596, article: "arrêté du 19 novembre 2008, art. 8 : groupes A, B ou C, 200 %", lu_le: 2026-11-24}
+      - {id: JORFTEXT000017575340, article: "arrêté du 2 novembre 2007 : 497,54 €", lu_le: 2026-11-24}
+    nee_de: LEGITEXT000019836596
+    bornes:
+      pension.echeance: [2007-07-01, 2008-07-01]
+    contenu:
+      droit: 200 % du niveau 5 de la prime de technicité, 497.54 €, arrondi au centime
+      parametres:
+        montant_mensuel: 995.08
+        devise: EUR
+    exemples: aucun trouvé
+    exemples_cherches: >-
+      le 24 novembre 2026 : le rapport de la caisse de l'exercice 2024 sert l'allocation sur
+      le niveau 5 ; aucun montant mensuel publié d'un allocataire
+  - id: isq_au_2008_07_01
+    statut: lue
+    textes:
+      - {id: JORFTEXT000022673274, article: "arrêté du 3 août 2010, art. 5 : 200 %", lu_le: 2026-11-24}
+      - {id: JORFTEXT000020477378, article: "arrêté du 27 février 2009 : 515,05 € ; redit au 1er janvier 2010 (JORFTEXT000022673265)", lu_le: 2026-11-24}
+    nee_de: JORFTEXT000022673274
+    bornes:
+      pension.echeance: [2008-07-01, 2013-01-01]
+    contenu:
+      droit: 200 % du niveau 5 de la prime de technicité, 515.05 €, arrondi au centime
+      parametres:
+        montant_mensuel: 1030.10
+        devise: EUR
+    exemples: aucun trouvé
+    exemples_cherches: >-
+      le 24 novembre 2026 : le rapport de la caisse de l'exercice 2024 sert l'allocation sur
+      le niveau 5 ; aucun montant mensuel publié d'un allocataire
+  - id: isq_au_2013_01_01
+    statut: lue
+    textes:
+      - {id: JORFTEXT000029467060, article: "arrêté du 5 septembre 2014, 1° : 520,20 €", lu_le: 2026-11-24}
+    nee_de: JORFTEXT000029467060
+    bornes:
+      pension.echeance: [2013-01-01, 2014-07-01]
+    contenu:
+      droit: 200 % du niveau 5 de la prime de technicité, 520.2 €, arrondi au centime
+      parametres:
+        montant_mensuel: 1040.40
+        devise: EUR
+    exemples: aucun trouvé
+    exemples_cherches: >-
+      le 24 novembre 2026 : le rapport de la caisse de l'exercice 2024 sert l'allocation sur
+      le niveau 5 ; aucun montant mensuel publié d'un allocataire
+  - id: isq_au_2014_07_01
+    statut: lue
+    textes:
+      - {id: JORFTEXT000029467060, article: "arrêté du 5 septembre 2014, 2° : 525,40 €", lu_le: 2026-11-24}
+    nee_de: JORFTEXT000029467060
+    bornes:
+      pension.echeance: [2014-07-01, 2015-07-01]
+    contenu:
+      droit: 200 % du niveau 5 de la prime de technicité, 525.4 €, arrondi au centime
+      parametres:
+        montant_mensuel: 1050.80
+        devise: EUR
+    exemples: aucun trouvé
+    exemples_cherches: >-
+      le 24 novembre 2026 : le rapport de la caisse de l'exercice 2024 sert l'allocation sur
+      le niveau 5 ; aucun montant mensuel publié d'un allocataire
+  - id: isq_au_2015_07_01
+    statut: lue
+    textes:
+      - {id: JORFTEXT000029467060, article: "arrêté du 5 septembre 2014, 3° : 530,65 €", lu_le: 2026-11-24}
+    nee_de: JORFTEXT000029467060
+    bornes:
+      pension.echeance: [2015-07-01, 2016-07-01]
+    contenu:
+      droit: 200 % du niveau 5 de la prime de technicité, 530.65 €, arrondi au centime
+      parametres:
+        montant_mensuel: 1061.30
+        devise: EUR
+    exemples: aucun trouvé
+    exemples_cherches: >-
+      le 24 novembre 2026 : le rapport de la caisse de l'exercice 2024 sert l'allocation sur
+      le niveau 5 ; aucun montant mensuel publié d'un allocataire
+  - id: isq_au_2016_07_01
+    statut: lue
+    textes:
+      - {id: JORFTEXT000029467060, article: "arrêté du 5 septembre 2014, 4° : 532,77 €", lu_le: 2026-11-24}
+    nee_de: JORFTEXT000029467060
+    bornes:
+      pension.echeance: [2016-07-01, 2017-07-01]
+    contenu:
+      droit: 200 % du niveau 5 de la prime de technicité, 532.77 €, arrondi au centime
+      parametres:
+        montant_mensuel: 1065.54
+        devise: EUR
+    exemples: aucun trouvé
+    exemples_cherches: >-
+      le 24 novembre 2026 : le rapport de la caisse de l'exercice 2024 sert l'allocation sur
+      le niveau 5 ; aucun montant mensuel publié d'un allocataire
+  - id: isq_au_2017_07_01
+    statut: lue
+    textes:
+      - {id: JORFTEXT000034517467, article: "arrêté du 26 avril 2017, art. 2, niveau 5 de la troisième part : 1 185,54 € ; inchangé le 8 décembre 2019 (LEGIARTI000039461723)", lu_le: 2026-11-24}
+    nee_de: JORFTEXT000034517467
+    bornes:
+      pension.echeance: [2017-07-01, 2023-01-01]
+    contenu:
+      droit: le niveau 5 de la troisième part, en euros
+      parametres:
+        montant_mensuel: 1185.54
+        devise: EUR
+    exemples: aucun trouvé
+    exemples_cherches: >-
+      le 24 novembre 2026 : le rapport de la caisse de l'exercice 2024 sert l'allocation sur
+      le niveau 5 ; aucun montant mensuel publié d'un allocataire
+  - id: isq_au_2023_01_01
+    statut: lue
+    textes:
+      - {id: LEGIARTI000046887170, article: "arrêté du 26 avril 2017, art. 2, niveau 5 : 1 227,03 €", lu_le: 2026-11-24}
+    nee_de: LEGIARTI000046887170
+    bornes:
+      pension.echeance: [2023-01-01, 2024-01-01]
+    contenu:
+      droit: le niveau 5 de la troisième part, en euros
+      parametres:
+        montant_mensuel: 1227.03
+        devise: EUR
+    exemples: aucun trouvé
+    exemples_cherches: >-
+      le 24 novembre 2026 : le rapport de la caisse de l'exercice 2024 sert l'allocation sur
+      le niveau 5 ; aucun montant mensuel publié d'un allocataire
+  - id: isq_au_2024_01_01
+    statut: lue
+    textes:
+      - {id: LEGIARTI000048924243, article: "arrêté du 26 avril 2017, art. 2, niveau 5 : 1 276,11 €", lu_le: 2026-11-24}
+    nee_de: LEGIARTI000048924243
+    bornes:
+      pension.echeance: [2024-01-01, 2024-07-01]
+    contenu:
+      droit: le niveau 5 de la troisième part, en euros
+      parametres:
+        montant_mensuel: 1276.11
+        devise: EUR
+    exemples: aucun trouvé
+    exemples_cherches: >-
+      le 24 novembre 2026 : le rapport de la caisse de l'exercice 2024 sert l'allocation sur
+      le niveau 5 ; aucun montant mensuel publié d'un allocataire
+  - id: isq_au_2024_07_01
+    statut: lue
+    textes:
+      - {id: LEGIARTI000049947587, article: "arrêté du 26 avril 2017, art. 2, niveau 5, colonne du 1er juillet 2024 : 1 626,11 €", lu_le: 2026-11-24}
+    nee_de: LEGIARTI000049947587
+    bornes:
+      pension.echeance: [2024-07-01, 2025-01-01]
+    contenu:
+      droit: le niveau 5 de la troisième part, en euros
+      parametres:
+        montant_mensuel: 1626.11
+        devise: EUR
+    exemples: aucun trouvé
+    exemples_cherches: >-
+      le 24 novembre 2026 : le rapport de la caisse de l'exercice 2024 sert l'allocation sur
+      le niveau 5 ; aucun montant mensuel publié d'un allocataire
+  - id: isq_au_2025_01_01
+    statut: lue
+    textes:
+      - {id: LEGIARTI000049947587, article: "arrêté du 26 avril 2017, art. 2, niveau 5, colonne du 1er janvier 2025 : 1 976,11 € ; redit au 1er janvier 2026 (LEGIARTI000053328615)", lu_le: 2026-11-24}
+    nee_de: LEGIARTI000049947587
+    bornes:
+      pension.echeance: [2025-01-01, 2027-01-01]
+    contenu:
+      droit: le niveau 5 de la troisième part, en euros
+      parametres:
+        montant_mensuel: 1976.11
+        devise: EUR
+    exemples: aucun trouvé
+    exemples_cherches: >-
+      le 24 novembre 2026 : le rapport de la caisse de l'exercice 2024 sert l'allocation sur
+      le niveau 5 ; aucun montant mensuel publié d'un allocataire
+  - id: isq_apres_2026
+    statut: supposee
+    hypothese: >-
+      aucune valeur n'est lue au-delà de la rédaction du 1er janvier 2026 de l'arrêté du
+      26 avril 2017 : la série se tient à 1 976,11 € par mois, en euros courants ; les
+      parts de l'allocation perçues après 2026 sont projetées
+    fiabilite: moyenne
+    bornes:
+      pension.echeance: [2027-01-01, null]
+    contenu:
+      droit: le dernier niveau 5 lu, tenu
+      parametres:
+        montant_mensuel: 1976.11
+        devise: EUR
+    exemples: aucun trouvé
+    exemples_cherches: sans objet, valeur projetée
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-11-24
+  a_relire:
+    - L'arrêté qui fixera le niveau 5 de la troisième part au-delà du 1er janvier 2026.
+  lectures:
+    - {type: legifrance, reference: "arrêtés de l'indemnité spéciale de qualification (1998, 2001, 2002, 2003, 2008, 2010, 2017) et de la prime de technicité (1997 à 2014)", date: 2026-11-24}
+    - {type: autre, reference: "Caisse des dépôts, rapport annuel ATC-CIT-ICNA, exercice 2024 : l'allocation servie sur le niveau 5", date: 2026-11-24}
+historique:
+  - >-
+    2026-12-03 — née de la série préparée le 24 novembre 2026 (dossier du projet
+    architecture/atc-icna/, versions-proposees.yaml, § 2), pour que le moteur serve
+    l'allocation temporaire complémentaire.
+effet: >-
+  la base de l'allocation temporaire complémentaire (fiche atc_icna_allocation) :
+  1 976,11 € par mois depuis le 1er janvier 2025, 1 065,54 € en juin 2017.
+

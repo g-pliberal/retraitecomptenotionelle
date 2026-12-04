@@ -279342,6 +279342,123 @@
      "pension_annuelle_euros_constants": 34873.37386258959,
      "pension_hors_repartition": 0.0,
      "pension_mensuelle": 3641.3309485413542,
+     "prestations_temporaires": [
+      {
+       "annuites": [
+        {
+         "annee": 2034,
+         "montant": 32605.87
+        },
+        {
+         "annee": 2035,
+         "montant": 35570.04
+        },
+        {
+         "annee": 2036,
+         "montant": 28614.08
+        },
+        {
+         "annee": 2037,
+         "montant": 27981.72
+        },
+        {
+         "annee": 2038,
+         "montant": 27981.72
+        },
+        {
+         "annee": 2039,
+         "montant": 27981.72
+        },
+        {
+         "annee": 2040,
+         "montant": 27981.72
+        },
+        {
+         "annee": 2041,
+         "montant": 27981.72
+        },
+        {
+         "annee": 2042,
+         "montant": 16243.62
+        },
+        {
+         "annee": 2043,
+         "montant": 15176.52
+        },
+        {
+         "annee": 2044,
+         "montant": 15176.52
+        },
+        {
+         "annee": 2045,
+         "montant": 15176.52
+        },
+        {
+         "annee": 2046,
+         "montant": 15176.52
+        },
+        {
+         "annee": 2047,
+         "montant": 1264.71
+        }
+       ],
+       "code": "atc_icna_allocation",
+       "debut": {
+        "annee": 2034,
+        "mois": 2
+       },
+       "detail": "allocation temporaire complémentaire, 13 ans du 1er février 2034 au 1er février 2047, sur l'indemnité d'un premier contrôleur (version cinquante_deux_ans)",
+       "fin": {
+        "annee": 2047,
+        "mois": 2
+       },
+       "mois": 156,
+       "paliers": [
+        {
+         "au": {
+          "annee": 2036,
+          "mois": 1
+         },
+         "base": 1976.11,
+         "du": {
+          "annee": 2034,
+          "mois": 2
+         },
+         "mensualite": 2964.17,
+         "taux": 1.5
+        },
+        {
+         "au": {
+          "annee": 2042,
+          "mois": 1
+         },
+         "base": 1976.11,
+         "du": {
+          "annee": 2036,
+          "mois": 2
+         },
+         "mensualite": 2331.81,
+         "taux": 1.18
+        },
+        {
+         "au": {
+          "annee": 2047,
+          "mois": 1
+         },
+         "base": 1976.11,
+         "du": {
+          "annee": 2042,
+          "mois": 2
+         },
+         "mensualite": 1264.71,
+         "taux": 0.64
+        }
+       ],
+       "regime": "atc_icna",
+       "total": 314913.0,
+       "version": "cinquante_deux_ans"
+      }
+     ],
      "taux_remplacement": 0.6554277513435111,
      "total_contributif": 43695.97138249625
     },
@@ -280532,6 +280649,181 @@
      "pension_annuelle_euros_constants": 10119.594672772822,
      "pension_hors_repartition": 0.0,
      "pension_mensuelle": 639.2575106626949,
+     "prestations_temporaires": [
+      {
+       "annuites": [
+        {
+         "annee": 2002,
+         "montant": 6746.71
+        },
+        {
+         "annee": 2003,
+         "montant": 8297.82
+        },
+        {
+         "annee": 2004,
+         "montant": 8453.46
+        },
+        {
+         "annee": 2005,
+         "montant": 8605.14
+        },
+        {
+         "annee": 2006,
+         "montant": 8761.44
+        },
+        {
+         "annee": 2007,
+         "montant": 8901.72
+        },
+        {
+         "annee": 2008,
+         "montant": 9113.34
+        },
+        {
+         "annee": 2009,
+         "montant": 9270.96
+        },
+        {
+         "annee": 2010,
+         "montant": 772.58
+        }
+       ],
+       "code": "atc_icna_allocation",
+       "debut": {
+        "annee": 2002,
+        "mois": 2
+       },
+       "detail": "allocation temporaire complémentaire, 8 ans du 1er février 2002 au 1er février 2010, sur l'indemnité d'un premier contrôleur (version huit_ans)",
+       "fin": {
+        "annee": 2010,
+        "mois": 2
+       },
+       "mois": 96,
+       "paliers": [
+        {
+         "au": {
+          "annee": 2002,
+          "mois": 6
+         },
+         "base": 812.46,
+         "du": {
+          "annee": 2002,
+          "mois": 2
+         },
+         "mensualite": 609.35,
+         "taux": 0.75
+        },
+        {
+         "au": {
+          "annee": 2002,
+          "mois": 12
+         },
+         "base": 822.21,
+         "du": {
+          "annee": 2002,
+          "mois": 7
+         },
+         "mensualite": 616.66,
+         "taux": 0.75
+        },
+        {
+         "au": {
+          "annee": 2003,
+          "mois": 6
+         },
+         "base": 913.76,
+         "du": {
+          "annee": 2003,
+          "mois": 1
+         },
+         "mensualite": 685.32,
+         "taux": 0.75
+        },
+        {
+         "au": {
+          "annee": 2004,
+          "mois": 6
+         },
+         "base": 930.2,
+         "du": {
+          "annee": 2003,
+          "mois": 7
+         },
+         "mensualite": 697.65,
+         "taux": 0.75
+        },
+        {
+         "au": {
+          "annee": 2005,
+          "mois": 6
+         },
+         "base": 948.34,
+         "du": {
+          "annee": 2004,
+          "mois": 7
+         },
+         "mensualite": 711.26,
+         "taux": 0.75
+        },
+        {
+         "au": {
+          "annee": 2006,
+          "mois": 6
+         },
+         "base": 963.9,
+         "du": {
+          "annee": 2005,
+          "mois": 7
+         },
+         "mensualite": 722.93,
+         "taux": 0.75
+        },
+        {
+         "au": {
+          "annee": 2007,
+          "mois": 6
+         },
+         "base": 983.08,
+         "du": {
+          "annee": 2006,
+          "mois": 7
+         },
+         "mensualite": 737.31,
+         "taux": 0.75
+        },
+        {
+         "au": {
+          "annee": 2008,
+          "mois": 6
+         },
+         "base": 995.08,
+         "du": {
+          "annee": 2007,
+          "mois": 7
+         },
+         "mensualite": 746.31,
+         "taux": 0.75
+        },
+        {
+         "au": {
+          "annee": 2010,
+          "mois": 1
+         },
+         "base": 1030.1,
+         "du": {
+          "annee": 2008,
+          "mois": 7
+         },
+         "mensualite": 772.58,
+         "taux": 0.75
+        }
+       ],
+       "regime": "atc_icna",
+       "total": 68923.17,
+       "version": "huit_ans"
+      }
+     ],
      "taux_remplacement": 0.22117865006555296,
      "total_contributif": 7671.09012795234
     },
@@ -280940,6 +281232,227 @@
      "pension_annuelle_euros_constants": 23529.833003123706,
      "pension_hors_repartition": 0.0,
      "pension_mensuelle": 1660.6842304018708,
+     "prestations_temporaires": [
+      {
+       "annuites": [
+        {
+         "annee": 2012,
+         "montant": 13370.72
+        },
+        {
+         "annee": 2013,
+         "montant": 14732.04
+        },
+        {
+         "annee": 2014,
+         "montant": 14805.66
+        },
+        {
+         "annee": 2015,
+         "montant": 14953.62
+        },
+        {
+         "annee": 2016,
+         "montant": 15058.02
+        },
+        {
+         "annee": 2017,
+         "montant": 15937.68
+        },
+        {
+         "annee": 2018,
+         "montant": 16787.28
+        },
+        {
+         "annee": 2019,
+         "montant": 16787.28
+        },
+        {
+         "annee": 2020,
+         "montant": 9745.19
+        },
+        {
+         "annee": 2021,
+         "montant": 9105.0
+        },
+        {
+         "annee": 2022,
+         "montant": 9105.0
+        },
+        {
+         "annee": 2023,
+         "montant": 9423.6
+        },
+        {
+         "annee": 2024,
+         "montant": 11144.52
+        },
+        {
+         "annee": 2025,
+         "montant": 1264.71
+        }
+       ],
+       "code": "atc_icna_allocation",
+       "debut": {
+        "annee": 2012,
+        "mois": 2
+       },
+       "detail": "allocation temporaire complémentaire, 13 ans du 1er février 2012 au 1er février 2025, sur l'indemnité d'un premier contrôleur (version treize_ans_118_64)",
+       "fin": {
+        "annee": 2025,
+        "mois": 2
+       },
+       "mois": 156,
+       "paliers": [
+        {
+         "au": {
+          "annee": 2012,
+          "mois": 12
+         },
+         "base": 1030.1,
+         "du": {
+          "annee": 2012,
+          "mois": 2
+         },
+         "mensualite": 1215.52,
+         "taux": 1.18
+        },
+        {
+         "au": {
+          "annee": 2014,
+          "mois": 6
+         },
+         "base": 1040.4,
+         "du": {
+          "annee": 2013,
+          "mois": 1
+         },
+         "mensualite": 1227.67,
+         "taux": 1.18
+        },
+        {
+         "au": {
+          "annee": 2015,
+          "mois": 6
+         },
+         "base": 1050.8,
+         "du": {
+          "annee": 2014,
+          "mois": 7
+         },
+         "mensualite": 1239.94,
+         "taux": 1.18
+        },
+        {
+         "au": {
+          "annee": 2016,
+          "mois": 6
+         },
+         "base": 1061.3,
+         "du": {
+          "annee": 2015,
+          "mois": 7
+         },
+         "mensualite": 1252.33,
+         "taux": 1.18
+        },
+        {
+         "au": {
+          "annee": 2017,
+          "mois": 6
+         },
+         "base": 1065.54,
+         "du": {
+          "annee": 2016,
+          "mois": 7
+         },
+         "mensualite": 1257.34,
+         "taux": 1.18
+        },
+        {
+         "au": {
+          "annee": 2020,
+          "mois": 1
+         },
+         "base": 1185.54,
+         "du": {
+          "annee": 2017,
+          "mois": 7
+         },
+         "mensualite": 1398.94,
+         "taux": 1.18
+        },
+        {
+         "au": {
+          "annee": 2022,
+          "mois": 12
+         },
+         "base": 1185.54,
+         "du": {
+          "annee": 2020,
+          "mois": 2
+         },
+         "mensualite": 758.75,
+         "taux": 0.64
+        },
+        {
+         "au": {
+          "annee": 2023,
+          "mois": 12
+         },
+         "base": 1227.03,
+         "du": {
+          "annee": 2023,
+          "mois": 1
+         },
+         "mensualite": 785.3,
+         "taux": 0.64
+        },
+        {
+         "au": {
+          "annee": 2024,
+          "mois": 6
+         },
+         "base": 1276.11,
+         "du": {
+          "annee": 2024,
+          "mois": 1
+         },
+         "mensualite": 816.71,
+         "taux": 0.64
+        },
+        {
+         "au": {
+          "annee": 2024,
+          "mois": 12
+         },
+         "base": 1626.11,
+         "du": {
+          "annee": 2024,
+          "mois": 7
+         },
+         "mensualite": 1040.71,
+         "taux": 0.64
+        },
+        {
+         "au": {
+          "annee": 2025,
+          "mois": 1
+         },
+         "base": 1976.11,
+         "du": {
+          "annee": 2025,
+          "mois": 1
+         },
+         "mensualite": 1264.71,
+         "taux": 0.64
+        }
+       ],
+       "regime": "atc_icna",
+       "total": 172220.32,
+       "version": "treize_ans_118_64"
+      }
+     ],
      "taux_remplacement": 0.4846211378921633,
      "total_contributif": 19928.21076482245
     },
@@ -281305,6 +281818,149 @@
      "pension_annuelle_euros_constants": 31766.493455303353,
      "pension_hors_repartition": 0.0,
      "pension_mensuelle": 2788.6325063433087,
+     "prestations_temporaires": [
+      {
+       "annuites": [
+        {
+         "annee": 2024,
+         "montant": 24205.87
+        },
+        {
+         "annee": 2025,
+         "montant": 35570.04
+        },
+        {
+         "annee": 2026,
+         "montant": 28614.08
+        },
+        {
+         "annee": 2027,
+         "montant": 27981.72
+        },
+        {
+         "annee": 2028,
+         "montant": 27981.72
+        },
+        {
+         "annee": 2029,
+         "montant": 27981.72
+        },
+        {
+         "annee": 2030,
+         "montant": 27981.72
+        },
+        {
+         "annee": 2031,
+         "montant": 27981.72
+        },
+        {
+         "annee": 2032,
+         "montant": 16243.62
+        },
+        {
+         "annee": 2033,
+         "montant": 15176.52
+        },
+        {
+         "annee": 2034,
+         "montant": 15176.52
+        },
+        {
+         "annee": 2035,
+         "montant": 15176.52
+        },
+        {
+         "annee": 2036,
+         "montant": 15176.52
+        },
+        {
+         "annee": 2037,
+         "montant": 1264.71
+        }
+       ],
+       "code": "atc_icna_allocation",
+       "debut": {
+        "annee": 2024,
+        "mois": 2
+       },
+       "detail": "allocation temporaire complémentaire, 13 ans du 1er février 2024 au 1er février 2037, sur l'indemnité d'un premier contrôleur (version cinquante_deux_ans)",
+       "fin": {
+        "annee": 2037,
+        "mois": 2
+       },
+       "mois": 156,
+       "paliers": [
+        {
+         "au": {
+          "annee": 2024,
+          "mois": 6
+         },
+         "base": 1276.11,
+         "du": {
+          "annee": 2024,
+          "mois": 2
+         },
+         "mensualite": 1914.17,
+         "taux": 1.5
+        },
+        {
+         "au": {
+          "annee": 2024,
+          "mois": 12
+         },
+         "base": 1626.11,
+         "du": {
+          "annee": 2024,
+          "mois": 7
+         },
+         "mensualite": 2439.17,
+         "taux": 1.5
+        },
+        {
+         "au": {
+          "annee": 2026,
+          "mois": 1
+         },
+         "base": 1976.11,
+         "du": {
+          "annee": 2025,
+          "mois": 1
+         },
+         "mensualite": 2964.17,
+         "taux": 1.5
+        },
+        {
+         "au": {
+          "annee": 2032,
+          "mois": 1
+         },
+         "base": 1976.11,
+         "du": {
+          "annee": 2026,
+          "mois": 2
+         },
+         "mensualite": 2331.81,
+         "taux": 1.18
+        },
+        {
+         "au": {
+          "annee": 2037,
+          "mois": 1
+         },
+         "base": 1976.11,
+         "du": {
+          "annee": 2032,
+          "mois": 2
+         },
+         "mensualite": 1264.71,
+         "taux": 0.64
+        }
+       ],
+       "regime": "atc_icna",
+       "total": 306513.0,
+       "version": "cinquante_deux_ans"
+      }
+     ],
      "taux_remplacement": 0.6394043497730023,
      "total_contributif": 33463.590076119704
     },
@@ -281685,6 +282341,123 @@
      "pension_annuelle_euros_constants": 33239.24509279688,
      "pension_hors_repartition": 0.0,
      "pension_mensuelle": 3073.8057109769493,
+     "prestations_temporaires": [
+      {
+       "annuites": [
+        {
+         "annee": 2027,
+         "montant": 8892.51
+        },
+        {
+         "annee": 2028,
+         "montant": 35570.04
+        },
+        {
+         "annee": 2029,
+         "montant": 33672.96
+        },
+        {
+         "annee": 2030,
+         "montant": 27981.72
+        },
+        {
+         "annee": 2031,
+         "montant": 27981.72
+        },
+        {
+         "annee": 2032,
+         "montant": 27981.72
+        },
+        {
+         "annee": 2033,
+         "montant": 27981.72
+        },
+        {
+         "annee": 2034,
+         "montant": 27981.72
+        },
+        {
+         "annee": 2035,
+         "montant": 24780.42
+        },
+        {
+         "annee": 2036,
+         "montant": 15176.52
+        },
+        {
+         "annee": 2037,
+         "montant": 15176.52
+        },
+        {
+         "annee": 2038,
+         "montant": 15176.52
+        },
+        {
+         "annee": 2039,
+         "montant": 15176.52
+        },
+        {
+         "annee": 2040,
+         "montant": 11382.39
+        }
+       ],
+       "code": "atc_icna_allocation",
+       "debut": {
+        "annee": 2027,
+        "mois": 10
+       },
+       "detail": "allocation temporaire complémentaire, 13 ans du 1er octobre 2027 au 1er octobre 2040, sur l'indemnité d'un premier contrôleur (version cinquante_deux_ans)",
+       "fin": {
+        "annee": 2040,
+        "mois": 10
+       },
+       "mois": 156,
+       "paliers": [
+        {
+         "au": {
+          "annee": 2029,
+          "mois": 9
+         },
+         "base": 1976.11,
+         "du": {
+          "annee": 2027,
+          "mois": 10
+         },
+         "mensualite": 2964.17,
+         "taux": 1.5
+        },
+        {
+         "au": {
+          "annee": 2035,
+          "mois": 9
+         },
+         "base": 1976.11,
+         "du": {
+          "annee": 2029,
+          "mois": 10
+         },
+         "mensualite": 2331.81,
+         "taux": 1.18
+        },
+        {
+         "au": {
+          "annee": 2040,
+          "mois": 9
+         },
+         "base": 1976.11,
+         "du": {
+          "annee": 2035,
+          "mois": 10
+         },
+         "mensualite": 1264.71,
+         "taux": 0.64
+        }
+       ],
+       "regime": "atc_icna",
+       "total": 314913.0,
+       "version": "cinquante_deux_ans"
+      }
+     ],
      "taux_remplacement": 0.6554277513435111,
      "total_contributif": 36885.66853172339
     },

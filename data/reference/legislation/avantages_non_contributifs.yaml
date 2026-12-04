@@ -1943,6 +1943,15 @@ avantages:
 # `bonification_*`, `majoration_enfants_*` — renvoie à une ligne ou figure
 # ici, avec sa raison (lecture du 21 novembre 2026).
 hors_inventaire:
+  atc_icna_allocation: >-
+    L'allocation temporaire complémentaire des ICNA se finance par un
+    prélèvement sur l'indemnité spéciale de qualification des ingénieurs en
+    activité (loi n° 89-1007, article 6-2 ; 24,6 % depuis 2004) : une
+    prestation contributive du fonds, non un droit gratuit.
+  indemnite_speciale_qualification_icna: >-
+    L'indemnité d'un premier contrôleur n'est pas un droit : c'est le montant,
+    mois par mois, dont l'allocation temporaire complémentaire des ICNA sert une
+    fraction (fiche atc_icna_allocation).
   taux_plein_et_proratisation: >-
     La règle commune du taux plein et du prorata : elle dit ce que la durée
     cotisée achète, et rien de ce qu'elle n'achète pas.

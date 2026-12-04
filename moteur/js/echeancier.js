@@ -49,6 +49,7 @@ import {
 import {
   etatDuDepart, progressiveServie, resultatActuel, resultatDesDeparts,
 } from "./scenario-actuel.js";
+import * as lesTemporaires from "./droit/temporaire.js";
 
 /** La version du contrat C.7 que `Evenement.donnees` suit. */
 export const SCHEMA_VERSION = 1;
@@ -661,6 +662,9 @@ export class Echeancier {
       resultat.total, (liquidee.age_liquidation || 0.0) >= ageDeLAspa(this.moteur, liquidee),
       contexte, liquidee);
     this.auDepart = resultatActuel(resultat, foyer);
+    // Les prestations temporaires, à côté de la pension (`droit/temporaire.js`).
+    this.auDepart.prestations_temporaires = lesTemporaires.servir(
+      this.moteur, carriere, this.auDepart);
     this.dureesAuDepart = Object.fromEntries(resultat.releve.durees.trimestresParRegime);
     this._inscrire(evenement, `liquidation_${evenement.id}`, "liquidation", resultat,
       evenement.date);
@@ -696,6 +700,8 @@ export class Echeancier {
       this._composantes(evenement, resultat);
     });
     this.auDepart = resultatDesDeparts(this.moteur, carriere, departs, liquidations, contexte);
+    this.auDepart.prestations_temporaires = lesTemporaires.servir(
+      this.moteur, carriere, this.auDepart);
     // Chaque départ compte les durées de ses régimes : la plus longue que l'un
     // d'eux a comptée dans un régime est la sienne.
     this.dureesAuDepart = {};

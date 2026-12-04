@@ -133,7 +133,7 @@ def test_une_valeur_que_le_python_calcule_et_que_le_portage_tient_ne_se_relit_pa
         "age_ouverture_opposable": 62.75, "liquidation_ouverte": True,
         "motif_ouverture": "age_legal", "fiabilite": HAUTE.value, "departs": [],
         "demandes": [], "retraite_progressive": None, "cumul": None,
-        "droits_apres_depart": None, "petites_pensions": [], "chef_d_exploitation": None,
+        "droits_apres_depart": None, "prestations_temporaires": [], "petites_pensions": [], "chef_d_exploitation": None,
         "exploitant_agricole": None})
     assert lu.pension_mensuelle == 1000.0
     assert lu.minimum_ecrete is None  # sans objet : le portage ne l'écrit pas

@@ -26,6 +26,7 @@ import { PatrimoineMenages } from "./patrimoine.js";
 import { VieEnCouple } from "./vie-en-couple.js";
 import { EffectifsCotisants, EffectifsRetraites } from "./effectifs.js";
 import { fusionner } from "./fusion.js";
+import * as lesTemporaires from "./droit/temporaire.js";
 import { BaremePrelevements, remunerationDeLaCarriere } from "./remuneration.js";
 import {
   RevalorisationServie, RevalorisationsPensions, pensionAujourdhui,
@@ -351,6 +352,11 @@ export class Comparaison {
           ...(this.actuel.cumul ? { cumul: this.actuel.cumul.donnees() } : {}),
           ...(this.actuel.droits_apres_depart
             ? { droits_apres_depart: this.actuel.droits_apres_depart.donnees() } : {}),
+          // Les prestations temporaires, hors de la pension annuelle, dites
+          // seulement quand il y en a (`droit/temporaire.js`).
+          ...((this.actuel.prestations_temporaires ?? []).length > 0
+            ? { prestations_temporaires: this.actuel.prestations_temporaires
+              .map(lesTemporaires.donnees) } : {}),
           minimum_applique: this.actuel.minimum_applique,
           liquidation_ouverte: this.actuel.liquidation_ouverte,
           motif_ouverture: this.actuel.motif_ouverture,

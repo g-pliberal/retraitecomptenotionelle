@@ -13,6 +13,40 @@ from .droit import (OUVERTE, AvantageApplique, ChefDExploitation, Cumul, Demande
                     DroitsApresDepart, ExploitantAgricole, MinimumEcrete, PensionRegime,
                     PetitePension)
 from .moteur import Capitalisation, CoefficientConversion, CompteNotionnel, EcartAge
+from ..calendrier import DateMois
+
+
+@dataclass(frozen=True)
+class PalierTemporaire:
+    """Les mois d'une prestation temporaire servis à la même mensualité,
+    ``au`` compris."""
+
+    du: DateMois
+    au: DateMois
+    taux: float
+    #: Le montant dont la mensualité est la fraction, ce mois-là, en euros.
+    base: float
+    mensualite: float
+
+
+@dataclass(frozen=True)
+class PrestationTemporaire:
+    """Une prestation servie pendant une durée bornée, à côté de la pension
+    et hors d'elle (``moteur/js/droit/temporaire.js``), en euros courants de
+    chaque mois servi."""
+
+    code: str
+    regime: str
+    version: str
+    #: Le premier mois servi, et le premier qui ne l'est plus.
+    debut: DateMois
+    fin: DateMois
+    mois: int
+    paliers: tuple[PalierTemporaire, ...]
+    #: Ce que chaque année civile reçoit, ``(annee, montant)``.
+    annuites: tuple[tuple[int, float], ...]
+    total: float
+    detail: str
 
 
 @dataclass(frozen=True)
@@ -132,6 +166,9 @@ class ResultatActuel:
     #: qu'elle constitue (``moteur/js/droit/seconde.js``) ; hors
     #: de la pension du résultat, qui reste celle du départ.
     droits_apres_depart: DroitsApresDepart | None = None
+    #: Les prestations temporaires, servies à côté de la pension et hors
+    #: d'elle (``moteur/js/droit/temporaire.js``) : vide sans elles.
+    prestations_temporaires: tuple[PrestationTemporaire, ...] = ()
     #: Le minimum contributif servi au départ, et ce que sa révision relit
     #: quand une pension étrangère commence après lui (R. 173-8,
     #: ``faireVivre`` de ``moteur/js/revalorisation.js``) ; ``None``
