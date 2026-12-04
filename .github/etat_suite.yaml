@@ -1,18 +1,18 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: vert
-sources: 2ef7d00edede5fb9aaa88af924a48c32b3baad91
-date: 2026-12-04T20:42:12Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47415842322
+sources: 4664ee47b84ac5fa3438d21a4a4951fc7dc471a8
+date: 2026-12-04T20:54:15Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47418644421
 presomptions: vert
 durees:
-  fabrique: 530
-  suite: 552
-  tranche_1: 455
-  tranche_2: 552
-  tranche_3: 397
-  tranche_4: 535
-  garde: 230
+  fabrique: 260
+  suite: 324
+  tranche_1: 234
+  tranche_2: 237
+  tranche_3: 280
+  tranche_4: 324
+  garde: 316
 bouge:
   temoins: 9 sur 988
   plus_grand_ecart: "statut_collaborateur_agricole_1965, scénario 3 : 12 107 € → 12 023 € par an (−0,69 %)"
