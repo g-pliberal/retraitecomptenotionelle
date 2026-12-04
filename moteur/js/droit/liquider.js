@@ -3592,8 +3592,10 @@ export function moyenneSelonLaRegle(regle, valeurs, trimestres, validantes, nomb
  * Le taux plein seul : la pension d'avant 2003 s'ouvrait à cinquante-cinq ans
  * avec 120 trimestres, à soixante sinon (décret n° 87-175, articles 2 et 27),
  * ce qui la met au taux plein de 2003, soixante ans ou 64 trimestres. Le
- * départ demandé avant soixante ans, que les périodes d'avant 2003 n'ouvrent pas
- * (`liquidation_ouverte`), n'est pas liquidé à nouveau.
+ * départ demandé avant soixante ans, que les périodes d'avant 2003 n'ouvrent
+ * pas (`liquidation_ouverte`), sauf à l'inapte, à cinquante-cinq ans de 1992 à
+ * 2002 (articles 6 et 27), n'est pas liquidé à nouveau : l'âge de l'inapte en
+ * 2003 (décret n° 2003-589, article 5) attend la date que lit ce recalcul.
  */
 export function liquideeANouveau(moteur, code, carriere, le, trimestres, trimestresRegime,
   ageLiquidation, avpf, membres, avantagesNonContributifs = true, enfants = null) {

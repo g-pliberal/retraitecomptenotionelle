@@ -1046,7 +1046,8 @@ export function ageOuverture(moteur, periode, carriere, invaliditeComprise = tru
   }
   // La section qui écrit l'âge de son inapte (`age_ouverture_de_l_inapte`) :
   // « a) 62 ans pour les affiliés relevant du a du 2° de l'article L. 643-4 »,
-  // à la CAVOM depuis le 1er janvier 2025. Voir le Python.
+  // à la CAVOM depuis le 1er janvier 2025 ; cinquante-cinq ans à Mayotte de
+  // 1992 à 2002 (décret n° 87-175, articles 6 et 27). Voir le Python.
   const ageDeLInapte = periode.age_ouverture_de_l_inapte ?? null;
   if (ageDeLInapte !== null && carriere.inaptitude) {
     age = Math.min(age, ageDeLInapte);

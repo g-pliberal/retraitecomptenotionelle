@@ -32871,7 +32871,7 @@ null
 "fermeture":null,
 "gestionnaires":["etat"],
 "integre_dans":null,
-"manque":"Aucun statut ne route le ministre du culte concordataire : il n'est ni fonctionnaire de l'État ni salarié du régime général, et sa pension d'État n'est pas calculée. Manquent les règles de la loi locale et de son règlement d'exécution de 1910, dont le texte consolidé n'est pas dans l'index : seules leurs modifications de 2001 et de 2007 y sont, et la presse en résume le reste (dix années de services au moins, pension proportionnelle aux années et au dernier traitement, sans cotisation, un certificat médical avant soixante ans). Manque aussi la coordination avec le régime général pour qui quitte le ministère sans droit. La fiche `cultes_alsace_moselle_pension` dit ce qui est lu et ce qui ne l'est pas.",
+"manque":"Aucun statut ne route le ministre du culte concordataire : il n'est ni fonctionnaire de l'État ni salarié du régime général, et sa pension d'État n'est pas calculée. Ses règles sont lues au texte dans trois fiches : `cultes_alsace_moselle_pension` (dix années de services et l'incapacité, constatée sans médecin passé soixante ans depuis 2001 ; 20/60 du traitement à dix ans, 1/60 par année jusqu'à trente, 1/120 au-delà, 45/60 au plus ; le traitement de la grille de 2007), `cultes_alsace_moselle_services` (le temps de service de l'ordonnance du 16 mars 1910) et `cultes_alsace_moselle_reversion` (les veuves et orphelins des seuls ministres protestants et israélites : 50 % de la pension du mari depuis 1928, 10 % de celle du père par orphelin depuis 1930). Manquent au modèle ces trois règles et la grille des cultes ; aux fiches, les décrets de 1923, 1926, 1928, 1931 et 1934 et l'arrêté du 6 mars 1978, connus par leur seule analyse, et la pratique du bureau des cultes (l'arrondi, la revalorisation, la rédaction du code des pensions qu'il applique aux veuves). Manque aussi la coordination avec le régime général pour qui quitte le ministère sans droit.",
 "nom":"Pensions des ministres des cultes rétribués par l'État en Alsace-Moselle",
 "population":"Ministres des cultes reconnus d'Alsace-Moselle et employés des autorités religieuses",
 "raison_hors_champ":"",
@@ -148278,6 +148278,7 @@ null
 {
 "abattement_points":"decote_du_regime_de_base",
 "age_ouverture":60.0,
+"age_ouverture_de_l_inapte":55.0,
 "age_ouverture_par_generation":false,
 "age_surcote_regimes_speciaux":false,
 "age_surcote_table":null,

@@ -159,6 +159,7 @@ liquidation:
     nombre_de_meilleures_annees: 5
     decote_par_trimestre: null
     assurance_minimum_trimestres: 20
+    age_ouverture_de_l_inapte: 55
     liquidee_a_nouveau_le: 2003-01-01
     surcote_par_trimestre: null
     avantages_non_contributifs: [minimum_vieillesse, majoration_enfants, enfants_mayotte, reversion]
@@ -192,7 +193,15 @@ liquidation:
       soixante ans, avec 20 trimestres. SOUS 20 TRIMESTRES, « à l'issue de
       la période transitoire prévue à l'article 26 », l'assuré « sera
       remboursé de la part salariale des cotisations versées » (art. 2) :
-      aucune pension, le remboursement n'étant pas porté. LA PENSION : « 1,5 p.
+      aucune pension, le remboursement n'étant pas porté. L'INAPTE (art. 7,
+      LEGIARTI000006770156, 50 % d'incapacité) : « Les conditions d'âge
+      fixées à l'article 2 ne sont pas applicables » ; pension d'ancienneté
+      à 55 ans avec 150 trimestres, proportionnelle à 60 avec 40 (art. 6,
+      LEGIARTI000006770154), que l'article 27 (LEGIARTI000006770180)
+      abaisse à 50 avec 120 et à 55 avec 20 : il part à cinquante-cinq ans
+      (`age_ouverture_de_l_inapte`), avec 20 trimestres. De 1987 à 1991,
+      le système provisoire de l'article 26, dont l'arrêté n'est pas lu,
+      n'a ni durée minimale ni âge de l'inapte au modèle. LA PENSION : « 1,5 p.
       100 du salaire annuel moyen visé à l'article 9 par année civile
       liquidable » (art. 11, LEGIARTI000006770160), sur « le salaire
       annuel moyen des cinq meilleures années civiles d'assurance » (art.

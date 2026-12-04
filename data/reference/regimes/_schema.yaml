@@ -801,13 +801,14 @@ champs_periode:
 
   age_ouverture_de_l_inapte:
     description: >-
-      Régimes en points : âge auquel la section ouvre ses droits à l'affilié
-      reconnu inapte au travail, quand sa génération ouvre plus tard, pour
-      une pension que la période liquide — « a) 62 ans pour les affiliés
-      relevant du a du 2° de l'article L. 643-4 » (CAVOM, statuts dans la
-      rédaction de l'arrêté du 12 décembre 2024, article 14, 1°, depuis le
-      1er janvier 2025, et règlement de 2026, article 1er, I). `null` :
-      l'inapte attend l'âge de sa génération.
+      Âge auquel la section ouvre ses droits à l'affilié reconnu inapte au
+      travail, quand elle les ouvre plus tard au valide, pour une pension que la
+      période liquide — « a) 62 ans pour les affiliés relevant du a du 2° de
+      l'article L. 643-4 » (CAVOM, statuts dans la rédaction de l'arrêté du
+      12 décembre 2024, article 14, 1°, depuis le 1er janvier 2025, et
+      règlement de 2026, article 1er, I) ; cinquante-cinq ans à Mayotte de
+      1992 à 2002 (décret n° 87-175, articles 6 et 27), la durée minimale
+      restant exigée. `null` : l'inapte attend l'âge de sa génération.
     defaut: null
 
   seuil_du_forfait:

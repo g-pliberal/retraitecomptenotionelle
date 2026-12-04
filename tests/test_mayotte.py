@@ -1194,6 +1194,63 @@ def test_pendant_les_cinq_premieres_annees_la_duree_ne_ferme_pas_la_pension(simu
     assert _mayotte(resultat.pensions_par_regime).montant > 0
 
 
+# L'INAPTE (décret n° 87-175, article 6, LEGIARTI000006770154) : « Les
+# conditions d'âge fixées à l'article 2 ne sont pas applicables aux salariés
+# reconnus inaptes au travail » ; une pension d'ancienneté à cinquante-cinq ans
+# avec 150 trimestres, une pension proportionnelle à soixante avec 40, que
+# l'article 27 (LEGIARTI000006770180) abaisse « à titre transitoire » de cinq
+# ans et ramène à 120 et à 20 trimestres : cinquante ans avec 120, hors de
+# portée avant 2003, cinquante-cinq avec 20.
+
+
+def _inapte(carriere: Carriere) -> Carriere:
+    """La même carrière, l'inaptitude reconnue au départ."""
+    from dataclasses import replace
+
+    from retraite_notionnelle import chronologie
+    return replace(carriere, chronologie=chronologie.completer(chronologie.du_resume(
+        carriere.annee_naissance, carriere.sexe, carriere.mois_naissance,
+        carriere.age_liquidation, carriere.nombre_enfants, carriere.naissances_enfants,
+        jour_naissance=carriere.jour_naissance, invalidite={"pension": None, "inaptitude": True, "radiation": None})))
+
+
+def test_de_1992_a_2002_l_inapte_part_a_cinquante_cinq_ans_avec_vingt_trimestres(simulateur):
+    """Née en janvier 1940, reconnue inapte, 32 trimestres de 1987 à 1994, partie
+    à cinquante-cinq ans en 1995 : la pension proportionnelle lui est ouverte,
+    1,5 % par année du salaire moyen des cinq meilleures, 8 × 1,5 % = 12 %.
+    Le modèle l'ouvrait à soixante ans, comme au valide."""
+    salaires = {annee: 6_000.0 for annee in range(1987, 1995)}
+    carriere = _inapte(_carriere_de_mayotte(1940, salaires, 55))
+    assert date_d_effet(carriere).startswith("1995-")
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    assert resultat.age_ouverture_opposable == 55.0
+    assert resultat.liquidation_ouverte
+    moyen = _meilleures(simulateur.macro, salaires, 1995, carriere.mois_liquidation, 5)
+    assert _mayotte(resultat.pensions_par_regime).montant == pytest.approx(
+        0.015 * 32 / 4 * moyen, rel=1e-9)
+
+
+def test_l_inapte_sous_vingt_trimestres_n_a_pas_de_pension(simulateur):
+    """Née en janvier 1941, reconnue inapte, 16 trimestres de 1987 à 1990,
+    partie à cinquante-cinq ans en 1996 : sous 20 trimestres, rien."""
+    carriere = _inapte(_six_mille_euros(1941, 1987, 1991, 55))
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    assert resultat.age_ouverture_opposable == 55.0
+    pension = _mayotte(resultat.pensions_par_regime)
+    assert pension.montant == 0.0
+    assert "20 trimestres" in pension.detail
+
+
+def test_l_inapte_n_ouvre_pas_avant_cinquante_cinq_ans(simulateur):
+    """Née en janvier 1941, inapte, 28 trimestres, partie à cinquante-quatre ans
+    en 1995 : 120 trimestres manquent pour cinquante ans, l'âge de
+    cinquante-cinq n'est pas atteint."""
+    carriere = _inapte(_six_mille_euros(1941, 1987, 1994, 54))
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    assert resultat.age_ouverture_opposable == 55.0
+    assert not resultat.liquidation_ouverte
+
+
 #: Les neuf arrêtés de l'article 13 de l'ordonnance n° 2002-411, lus au
 #: Journal officiel : « les pensions de vieillesse liquidées avec entrée en
 #: jouissance antérieure au [1er janvier 2004 ... 1er avril 2012] sont
