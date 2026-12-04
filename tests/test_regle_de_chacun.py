@@ -43,11 +43,17 @@ AGES_DE_DEPART = range(50, 71)
 #: d'une génération peut basculer, et le texte qui le veut ; plusieurs plages
 #: quand le texte en veut plusieurs.
 A_L_ANNEE_D_EFFET = {
-    ("cafat_nouvelle_caledonie", "age"): (2023, 2026, (
+    ("cafat_nouvelle_caledonie", "age"): ((2009, 2014, (
+        "délibération n° 458 du 8 janvier 2009, article 4, rédaction de 2009 (JONC "
+        "n° 8281) : l'anticipation de vingt trimestres en 2009, deux de moins chaque "
+        "1er juillet jusqu'à dix en 2013, vingt jusqu'au 30 juin 2013 pour qui avait "
+        "35 ans au 1er janvier 2009")), (2023, 2075, (
         "délibération n° 458 du 8 janvier 2009, articles 1er à 4, rédaction de la "
         "délibération n° 59/CP du 24 février 2022 : « 60 ans et six mois à compter "
         "du 1er janvier 2023 », six mois de plus chaque 1er janvier jusqu'à 62 ans "
-        "en 2026 (Juridoc, lu le 13 octobre 2026)")),
+        "en 2026 (Juridoc, lu le 13 octobre 2026) ; article 4 : douze à dix-huit "
+        "trimestres d'anticipation avec 39 ans d'assurance, atteints plus tard par "
+        "qui part plus tard"))),
     ("cafat_nouvelle_caledonie", "duree"): (2023, 2026, (
         "même délibération : la durée qui évite l'abattement, 35 ans et 6 mois en "
         "2023, six mois de plus par an jusqu'à 37 ans")),
