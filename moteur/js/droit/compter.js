@@ -1574,15 +1574,18 @@ export function conditionDUnEmploi(moteur, carriere, condition, parametres, serv
  *
  * Chaque enfant compte à sa date : la version de la fiche se lit sur sa
  * naissance et sur la date d'effet de la pension, et la condition qu'elle lui
- * pose sur sa naissance. Un enfant né à la date d'effet ou après n'ouvre rien.
- * Pour chaque enfant, un seul régime les accorde, et R. 173-15 dit lequel :
+ * pose sur sa naissance ; la période qui fige la règle au jour d'un transfert
+ * (`majoration_de_duree_lue_au`) lit la version de ce jour. Un enfant né à la
+ * date d'effet ou après n'ouvre rien. Pour chaque enfant, un seul régime les accorde, et R. 173-15 dit lequel :
  *
  * 1. un RÉGIME SPÉCIAL, qui déclare `bonifications`, passe le premier s'il
  *    peut servir une pension à l'assurée — la durée de services qu'il exige,
  *    `ServicesOuvrantPension` — et si l'enfant y ouvre le droit
  *    (`bonificationOuverte`), même quand il accorde moins (TA Amiens, 2 juin
  *    2017). Entre deux régimes spéciaux, le dernier servi ;
- * 2. sinon le RÉGIME GÉNÉRAL, prioritaire parmi les régimes alignés, et
+ * 2. sinon la rente de la retraitée d'avant un transfert
+ *    (`majoration_de_duree_avant_le_regime_general`), puis le RÉGIME
+ *    GÉNÉRAL, prioritaire parmi les régimes alignés, et
  *    compétent pour l'enfant qui n'ouvre pas droit dans le régime spécial
  *    (circulaire Cnav 2017-01, fiches n° 6.2a et 6.2b) ;
  * 3. sans lui, le régime de la dernière affiliation, puis celui qui compte le
@@ -1671,9 +1674,18 @@ export function majorationPourEnfants(moteur, carriere, trimestresParRegime, ann
     // Ce qu'a coûté d'écarter un régime spécial : la fiabilité de la règle qui
     // l'a écarté, que la majoration servie ailleurs hérite.
     let fiabiliteEcartes = Fiabilite.CERTIFIEE;
+    // Les régimes qui prennent la majoration de durée avant le régime général.
+    const avantLeRegimeGeneral = new Set();
     for (const [code, valides, dispositif, periode] of candidats) {
+      // LA RÈGLE DES ENFANTS FIGÉE AU TRANSFERT : la rente de la Compagnie
+      // générale des eaux compte la majoration « selon la réglementation en
+      // vigueur au 1er janvier 1991 » (circulaire Cnav n° 49/91, § 21), celle
+      // de la CCI de Roubaix selon celle du 1er janvier 1998 (n° 34/98,
+      // § 212) : la version de ce jour, l'âge des enfants à la date d'effet.
+      const lueAu = periode.majoration_de_duree_lue_au ?? null;
       const accorde = moteur.majorationsEnfants.parEnfant(
-        dispositif, carriere.sexe, naissance, dateEffet, nes.map(([, jour]) => jour),
+        dispositif, carriere.sexe, naissance, lueAu ?? dateEffet, nes.map(([, jour]) => jour),
+        dateEffet,
       );
       if (accorde === null) {
         continue;
@@ -1686,6 +1698,9 @@ export function majorationPourEnfants(moteur, carriere, trimestresParRegime, ann
       };
       if (MAJORATIONS_DE_DUREE.has(dispositif)) {
         alignes.set(code, [valides, ouvre]);
+        if (periode.majoration_de_duree_avant_le_regime_general) {
+          avantLeRegimeGeneral.add(code);
+        }
         continue;
       }
       const droit = droitDe(periode);
@@ -1712,7 +1727,14 @@ export function majorationPourEnfants(moteur, carriere, trimestresParRegime, ann
       continue;
     }
     let retenue;
-    if (alignes.has(REGIME_GENERAL)) {
+    const transferes = new Map([...alignes].filter(([code]) => avantLeRegimeGeneral.has(code)));
+    if (transferes.size > 0) {
+      // LA RETRAITÉE D'AVANT LE TRANSFERT, déjà pensionnée du régime général :
+      // sa majoration « avait été laissée à la charge de l'ex-régime spécial
+      // en application de l'art. R. 173-15 », et la Cnav l'impute sur la
+      // rente (49/91, § 21, 1 ; 34/98, § 2121).
+      retenue = retenir(transferes);
+    } else if (alignes.has(REGIME_GENERAL)) {
       retenue = alignes.get(REGIME_GENERAL)[1];
     } else if (alignes.size > 0) {
       // LE RÉGIME SPÉCIAL QUI COMPTE LA MAJORATION DE DURÉE ne la porte qu'à

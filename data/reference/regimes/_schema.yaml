@@ -1158,6 +1158,26 @@ champs_periode:
       (R. 14 de leur code), ce que la page de l'ENIM écrit à l'identique.
     defaut: null
 
+  majoration_de_duree_lue_au:
+    description: >-
+      Le jour (AAAA-MM-JJ) dont la version de la majoration de durée pour
+      enfants (fiche `majoration_duree_assurance_enfants`) s'applique à la
+      période, au lieu de la date d'effet : la rente de la Compagnie générale
+      des eaux la compte « selon la réglementation en vigueur au 1er janvier
+      1991 » (circulaire Cnav n° 49/91, § 21), celle de la CCI de Roubaix
+      selon celle du 1er janvier 1998 (n° 34/98, § 212). L'âge des enfants se
+      lit toujours à la date d'effet. `null` : la version de la date d'effet.
+    defaut: null
+
+  majoration_de_duree_avant_le_regime_general:
+    description: >-
+      La majoration de durée pour enfants va à la période avant le régime
+      général : la retraitée d'avant le transfert, dont la majoration « avait
+      été laissée à la charge de l'ex-régime spécial en application de
+      l'art. R. 173-15 », et que la Cnav impute sur la rente (49/91, § 21, 1 ;
+      34/98, § 2121).
+    defaut: false
+
   plafond_majoration_enfants:
     description: >-
       Plafond en euros par an de la majoration pour enfants, et année à

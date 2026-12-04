@@ -275,3 +275,59 @@ def test_avant_1991_la_majoration_de_dix_pour_cent_pour_trois_enfants(s, plafond
     pension = next(p.montant for p in resultat.pensions_par_regime if p.regime == REGIME)
     majoration = next(a for a in resultat.avantages_appliques if a.code == "majoration_enfants")
     assert dict(majoration.par_regime)[REGIME] == pytest.approx(0.10 * pension, rel=1e-9)
+
+
+# -- la règle des enfants du 1er janvier 1991 (49/91, § 21) ----------------------
+
+def _une_mere(s, naissance, lignes, naissances, age=60.0):
+    releve = [LigneRelevee(annee, statut, revenu, 4) for annee, statut, revenu in lignes]
+    carriere = Carriere.depuis_releve(
+        annee_naissance=naissance, sexe="F", releve=releve, age_liquidation=age,
+        macro=s.macro, mois_naissance=3, jour_naissance=15,
+        nombre_enfants=len(naissances), naissances_enfants=naissances)
+    return {p.regime: p.montant for p in s.scenario_actuel.calculer(carriere).pensions_par_regime
+            if p.montant}
+
+
+def test_avant_1972_la_pension_compte_deja_la_majoration_de_1991(s, plafonds):
+    """La Cnav impute sur la rente de l'agent féminin « déjà retraitée au titre
+    du régime spécial de la CGE avant le 1er janvier 1991 » la majoration
+    « (8 trimestres par enfant élevé pendant 9 ans avant l'âge de 16 ans) »
+    (49/91, § 21, 1) : la règle de 1991, quelle que soit la date de départ, et
+    non celle de la date d'effet, qui ne donne rien avant 1972 (loi
+    n° 71-1132). Née en mars 1905, à la compagnie de 1935 à 1964, partie à
+    60 ans en 1965, deux enfants nés en 1930 et 1932 : 136 trimestres sur
+    150 au lieu de 120."""
+    lignes = _annees(STATUT, 1935, 1964, plafonds)
+    sans = _une_mere(s, 1905, lignes, [])[REGIME]
+    avec = _une_mere(s, 1905, lignes, ["1930-01", "1932-01"])[REGIME]
+    assert avec / sans == pytest.approx(136 / 120, rel=1e-9)
+
+
+def test_apres_2004_la_rente_ne_compte_pas_l_enfant_de_moins_de_neuf_ans(s, plafonds):
+    """La mère qui « n'a jamais cotisé au régime général » a sa majoration sur
+    la rente « selon la réglementation en vigueur au 1er janvier 1991 »
+    (49/91, § 21, 2) : 8 trimestres par enfant élevé neuf ans avant ses seize
+    ans, rien pour l'enfant plus jeune, quand la règle de 2004 lui en
+    donnerait un par année d'éducation. Née en mars 1945, à la compagnie de
+    1961 à 1990, rien ensuite, partie à 60 ans en 2005, enfants nés en 1970
+    et en 2000 : 128 trimestres sur 150, et non 134."""
+    lignes = _annees(STATUT, 1961, 1990, plafonds)
+    sans = _une_mere(s, 1945, lignes, [])[REGIME]
+    avec = _une_mere(s, 1945, lignes, ["1970-01", "2000-01"])[REGIME]
+    assert avec / sans == pytest.approx(128 / 120, rel=1e-9)
+
+
+def test_avant_1991_la_rente_prend_la_majoration_avant_le_regime_general(s, plafonds):
+    """Pour la retraitée d'avant 1991 déjà pensionnée du régime général, « la
+    majoration de durée d'assurance avait été laissée à la charge de
+    l'ex-régime spécial en application de l'art. R. 173-15 », et la Cnav
+    l'impute sur la rente (49/91, § 21, 1). Née en mars 1925, au régime
+    général de 1946 à 1954, à la compagnie de 1955 à 1984, partie à 60 ans en
+    1985, deux enfants : la rente passe de 120 à 136 trimestres, la pension
+    du régime général ne bouge pas."""
+    lignes = _annees(PRIVE, 1946, 1954, plafonds) + _annees(STATUT, 1955, 1984, plafonds)
+    sans = _une_mere(s, 1925, lignes, [])
+    avec = _une_mere(s, 1925, lignes, ["1950-01", "1952-01"])
+    assert avec[REGIME] / sans[REGIME] == pytest.approx(136 / 120, rel=1e-9)
+    assert avec["regime_general"] == pytest.approx(sans["regime_general"], rel=1e-12)

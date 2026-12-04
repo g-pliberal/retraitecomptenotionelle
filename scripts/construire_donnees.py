@@ -991,6 +991,7 @@ def _champs_du_paquet(p) -> dict:
                 **_fractions_des_cultes(p),
                 **_regles_des_marins(p),
                 **_regles_des_sections(p),
+                **_enfants_figes_au_transfert(p),
                 **_plafond_des_primes(p),
                 **_points_gratuits(p),
                 **_points_invalidite(p),
@@ -1017,6 +1018,19 @@ def _regles_des_marins(p) -> dict:
             p.pension_speciale_age_sans_autre_pension,
         "taux_majoration_enfants": (list(p.taux_majoration_enfants)
                                     if p.taux_majoration_enfants else None),
+    }
+    return {cle: valeur for cle, valeur in champs.items() if valeur is not None}
+
+
+def _enfants_figes_au_transfert(p) -> dict:
+    """La règle des enfants figée au jour du transfert de la Compagnie générale
+    des eaux et de la CCI de Roubaix, et seulement là : le moteur JavaScript
+    lit leur absence comme la règle de la date d'effet, après le régime
+    général."""
+    champs = {
+        "majoration_de_duree_lue_au": p.majoration_de_duree_lue_au,
+        "majoration_de_duree_avant_le_regime_general":
+            p.majoration_de_duree_avant_le_regime_general or None,
     }
     return {cle: valeur for cle, valeur in champs.items() if valeur is not None}
 

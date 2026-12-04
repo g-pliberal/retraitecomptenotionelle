@@ -680,6 +680,19 @@ class PeriodeRegime:
     #: de ``_taux_majoration_enfants``. Les marins bonifient dès DEUX enfants,
     #: 5 %, puis 10 % pour trois et 15 % au-delà (R. 14 de leur code).
     taux_majoration_enfants: tuple[float, ...] | None
+    #: LA RÈGLE DES ENFANTS FIGÉE AU JOUR D'UN TRANSFERT : la majoration de
+    #: durée (L. 351-4) que porte la période se lit dans la version de ce
+    #: jour (AAAA-MM-JJ), non dans celle de la date d'effet. La rente de la
+    #: Compagnie générale des eaux la compte « selon la réglementation en
+    #: vigueur au 1er janvier 1991 » (circulaire Cnav n° 49/91, § 21), celle
+    #: de la CCI de Roubaix selon celle du 1er janvier 1998 (n° 34/98,
+    #: § 212). ``None`` : la version de la date d'effet.
+    majoration_de_duree_lue_au: str | None
+    #: La majoration de durée va à cette période AVANT le régime général :
+    #: la retraitée d'avant le transfert, dont la majoration « avait été
+    #: laissée à la charge de l'ex-régime spécial en application de l'art.
+    #: R. 173-15 » (49/91, § 21, 1 ; 34/98, § 2121).
+    majoration_de_duree_avant_le_regime_general: bool
     #: Nombre de points attribués quand l'assiette atteint le repère
     #: ci-dessous. Sert aux régimes dont le barème est écrit en POINTS et non
     #: en prix d'achat — le régime de base des libéraux, la complémentaire
@@ -2587,6 +2600,12 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
         None if p.get("taux_majoration_enfants") is None
         else tuple(float(t) for t in p["taux_majoration_enfants"])
     ),
+    "majoration_de_duree_lue_au": lambda p, lieu: (
+        None if p.get("majoration_de_duree_lue_au") is None
+        else str(p["majoration_de_duree_lue_au"])
+    ),
+    "majoration_de_duree_avant_le_regime_general": lambda p, lieu: bool(
+        p.get("majoration_de_duree_avant_le_regime_general", False)),
     "plafond_majoration_annee": lambda p, lieu: (
         None if p.get("plafond_majoration_annee") is None
         else int(p["plafond_majoration_annee"])

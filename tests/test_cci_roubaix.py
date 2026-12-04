@@ -209,3 +209,55 @@ def test_la_majoration_de_dix_pour_cent_pour_trois_enfants(s, plafonds):
     rente = _montants(resultat)[REGIME]
     majoration = next(a for a in resultat.avantages_appliques if a.code == "majoration_enfants")
     assert dict(majoration.par_regime)[REGIME] == pytest.approx(0.10 * rente, rel=1e-9)
+
+
+# -- la règle des enfants du 1er janvier 1998 (34/98, § 212) ---------------------
+
+def _une_mere(s, naissance, lignes, naissances, age=60.0):
+    releve = [LigneRelevee(annee, statut, revenu, 4) for annee, statut, revenu in lignes]
+    carriere = Carriere.depuis_releve(
+        annee_naissance=naissance, sexe="F", releve=releve, age_liquidation=age,
+        macro=s.macro, mois_naissance=3, jour_naissance=15,
+        nombre_enfants=len(naissances), naissances_enfants=naissances)
+    return _montants(s.scenario_actuel.calculer(carriere))
+
+
+def test_avant_1972_la_pension_compte_deja_la_majoration_de_1998(s, plafonds):
+    """La Cnav impute sur la rente de l'agent féminin « déjà retraitée au titre
+    du régime spécial de l'ex-C.C.I. de Roubaix le 1er janvier 1998 » la
+    majoration « (8 trimestres par enfant élevé pendant 9 ans avant l'âge de
+    16 ans) » (34/98, § 2121) : la règle de 1998, et non celle de la date
+    d'effet, qui ne donne rien avant 1972. Née en mars 1905, à la chambre de
+    1935 à 1964, partie à 60 ans en 1965, deux enfants : 136 trimestres sur
+    150 au lieu de 120."""
+    lignes = _annees(STATUT, 1935, 1964, plafonds)
+    sans = _une_mere(s, 1905, lignes, [])[REGIME]
+    avec = _une_mere(s, 1905, lignes, ["1930-01", "1932-01"])[REGIME]
+    assert avec / sans == pytest.approx(136 / 120, rel=1e-9)
+
+
+def test_apres_2004_la_rente_ne_compte_pas_l_enfant_de_moins_de_neuf_ans(s, plafonds):
+    """La mère qui « n'a jamais cotisé au régime général » a sa majoration sur
+    la rente « selon la réglementation en vigueur au 1er janvier 1998 »
+    (34/98, § 2122) : rien pour l'enfant de moins de neuf ans. Née en mars
+    1945, à la chambre de 1966 à 1995, rien ensuite, partie à 60 ans en 2005,
+    enfants nés en 1970 et en 2000 : 128 trimestres sur 150, et non 134."""
+    lignes = _annees(STATUT, 1966, 1995, plafonds)
+    sans = _une_mere(s, 1945, lignes, [])[REGIME]
+    avec = _une_mere(s, 1945, lignes, ["1970-01", "2000-01"])[REGIME]
+    assert avec / sans == pytest.approx(128 / 120, rel=1e-9)
+
+
+def test_avant_1998_la_rente_prend_la_majoration_avant_le_regime_general(s, plafonds):
+    """Pour la retraitée d'avant 1998 déjà pensionnée du régime général, la
+    majoration « avait été laissée à la charge de l'ex-régime spécial en
+    application de l'article R.173-15 », et la Cnav l'impute sur la rente
+    (34/98, § 2121). Née en mars 1930, au régime général de 1950 à 1959, à la
+    chambre de 1960 à 1989, partie à 60 ans en 1990, deux enfants : la rente
+    passe de 120 à 136 trimestres, la pension du régime général ne bouge
+    pas."""
+    lignes = _annees(PRIVE, 1950, 1959, plafonds) + _annees(STATUT, 1960, 1989, plafonds)
+    sans = _une_mere(s, 1930, lignes, [])
+    avec = _une_mere(s, 1930, lignes, ["1955-01", "1957-01"])
+    assert avec[REGIME] / sans[REGIME] == pytest.approx(136 / 120, rel=1e-9)
+    assert avec["regime_general"] == pytest.approx(sans["regime_general"], rel=1e-12)

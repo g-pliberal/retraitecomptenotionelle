@@ -83,6 +83,8 @@ liquidation:
     decote_par_trimestre: null
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion, majoration_enfants, mda]
+    majoration_de_duree_lue_au: 1998-01-01
+    majoration_de_duree_avant_le_regime_general: true
     notes: >-
       [HYPOTHÈSE] LA PENSION DU RÉGIME SPÉCIAL N'EST PAS LUE : son règlement
       (1911) n'est ni dans LEGI, ni au JORF, ni dans KALI, ni dans la base
@@ -98,10 +100,22 @@ liquidation:
       majoration de durée pour enfants, que la Cnav « impute sur la rente
       garantie » de l'agent féminin « déjà retraitée au titre du régime
       spécial » (circulaire Cnav n° 34/98, § 2121) : d'où
-      `majoration_enfants` et `mda`. Reste un écart : le moteur donne la seconde au
-      régime général d'abord, quand la Cnav l'impute à la rente de la
-      retraitée d'avant 1998 déjà pensionnée du régime général (§ 2121,
-      R. 173-15).
+      `majoration_enfants` et `mda`. La seconde va à la rente avant le
+      régime général, la majoration de la retraitée d'avant 1998 déjà
+      pensionnée de celui-ci ayant été « laissée à la charge de l'ex-régime
+      spécial en application de l'article R.173-15 » (§ 2121) ; elle se lit
+      dans la règle du 1er janvier 1998, « 8 trimestres par enfant élevé
+      pendant 9 ans avant l'âge de 16 ans », et non dans celle de la date
+      d'effet, qui n'en donne aucune avant 1972. [HYPOTHÈSE] L'âge des
+      enfants se lit à la date d'effet de la pension, quand la rente des
+      pensionnés se calcule au 1er janvier 1998 : l'enfant de moins de neuf
+      ans au départ et de neuf ans au transfert n'a rien, lecture prudente
+      d'un texte qui ne tranche pas. La réserve du texte, « déjà pensionnée
+      du régime général » ou sans cotisation à celui-ci, tient par la date
+      d'effet unique du simulateur ; l'assurée qui y a cotisé sans demander
+      sa pension, dont la Cnav met la majoration au régime général, n'y est
+      pas représentable. Un régime spécial à bonifications passe avant la
+      rente (R. 173-15).
   - du: 1998-01-01
     au: 2011-07-01
     age_ouverture: 60
@@ -112,6 +126,7 @@ liquidation:
     decote_par_trimestre: null
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion, majoration_enfants, mda]
+    majoration_de_duree_lue_au: 1998-01-01
     notes: >-
       [LU] LA RENTE GARANTIE DU RÉGIME GÉNÉRAL : 62 150 F par an pour cent
       cinquante trimestres validés par le régime spécial du 1er juillet 1930
@@ -134,7 +149,10 @@ liquidation:
       sur la pension de celui-ci sinon (34/98, § 2122), et seulement si
       aucun autre régime ne les compte (art. 5) : le moteur les donne au
       régime général d'abord, à tout autre régime aligné ensuite, à la
-      rente en dernier. Le congé parental (L. 351-5) n'est pas servi.
+      rente en dernier, et la rente les compte « selon la réglementation en
+      vigueur au 1er janvier 1998 » (§ 2122) : 8 trimestres par enfant élevé
+      neuf ans avant ses seize ans, à la date d'effet. Le congé parental
+      (L. 351-5) n'est pas servi.
   - du: 2011-07-01
     au: 2023-09-01
     age_ouverture: 62
@@ -146,6 +164,7 @@ liquidation:
     decote_par_trimestre: null
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion, majoration_enfants, mda]
+    majoration_de_duree_lue_au: 1998-01-01
     notes: >-
       [LU] La rente entre en jouissance « dans les conditions » du régime
       général (décret n° 98-183, art. 7, 2°) : son âge légal, par
@@ -160,6 +179,7 @@ liquidation:
     decote_par_trimestre: null
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion, majoration_enfants, mda]
+    majoration_de_duree_lue_au: 1998-01-01
     notes: >-
       [LU] L'âge légal du régime général depuis la loi n° 2023-270, par
       génération, sans décote.
