@@ -1,19 +1,17 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: vert
-sources: 17422209fb70e1c5df13408a7676ec13e94de1a4
-date: 2026-12-04T23:30:20Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47443868159
-presomptions: rouge
-presomptions_echecs:
-  - "FAILED tests/test_independants.py::test_le_salarie_invalide_qui_tient_un_commerce_cotise_au_rci - assert 844.2571737062359 == 768.2740280726747 ± 7.7e-04"
+sources: 50aed823bd150e7a92ba949435b79bdef6afc7f8
+date: 2026-12-04T23:59:16Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47447885807
+presomptions: vert
 durees:
-  fabrique: 725
-  suite: 632
-  tranche_1: 296
-  tranche_2: 632
-  tranche_3: 362
-  tranche_4: 336
-  garde: 240
+  fabrique: 716
+  suite: 626
+  tranche_1: 299
+  tranche_2: 626
+  tranche_3: 406
+  tranche_4: 572
+  garde: 233
 bouge:
   temoins: 0 sur 988
