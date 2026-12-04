@@ -504,6 +504,12 @@ def _ecarts(cause: str, quantite: str, observes: dict[str, float],
 #: Les écarts déclarés : (cas, quantité) → (bas, haut, cause), autour de la
 #: valeur que la première exécution a mesurée.
 ECARTS: dict[tuple[str, str], tuple[float, float, str]] = {}
+ARRCO_AVANT_21_ANS = (
+    "le dépôt ne donne aucun point Arrco avant 21 ans jusqu'en 1973 : l'accord du "
+    "8 décembre 1961 ne vise que le personnel « âgé de vingt et un ans » (annexe I, "
+    "art. 4), seuil que l'avenant n° 7 lève au 1er janvier 1974 ; TRAJECTOiRE compte "
+    "les points de 1972 et 1973, à 17 et 18 ans, en sus de la convention des taux")
+ECARTS.update(_ecarts(ARRCO_AVANT_21_ANS, "points_arrco", {"cor_10_1955": -0.2934}, 0.002))
 _A_1964 = ("cor_1_1964", "cor_3_1964", "cor_4_1964", "cor_5_1964",
            "cor_5_primes_constantes_1964", "cor_6_1964", "cor_7_1964", "cor_11_1964")
 ECARTS.update(_ecarts(LOI_2025, "age_ouverture", {c: -0.25 for c in _A_1964}, 1e-6))
