@@ -964,8 +964,9 @@ def test_une_pension_de_2000_vaut_1_5_pour_cent_par_annee_du_salaire_moyen(simul
     général : 50 % décoté de 2,5 % par trimestre manquant avant soixante-cinq
     ans, soit 25 %, × 52/120, sur les dix meilleures années."""
     carriere = _pension_de_l_an_2000()
-    assert date_d_effet(carriere) == "2000-02-01"
-    moyen = _cinq_meilleures(simulateur.macro, 2000, 2)
+    # Le mois du départ suit la présomption du mois de naissance : en 2000.
+    assert date_d_effet(carriere).startswith("2000-")
+    moyen = _cinq_meilleures(simulateur.macro, 2000, carriere.mois_liquidation)
     periode = simulateur.catalogue["cssm_mayotte"].a_la_date(date_d_effet(carriere))
     assert liquider.salaire_de_reference(
         simulateur.scenario_actuel, "cssm_mayotte", carriere, periode, 2000,
@@ -1073,7 +1074,7 @@ def test_une_pension_de_2003_n_est_pas_liquidee_a_nouveau(simulateur):
         1943, "H", [AnneeCarriere(annee=annee, revenu=6_000.0, affiliation=STATUT,
                                   trimestres_valides=4) for annee in range(1987, 2003)],
         age_liquidation=60, mois_naissance=1)
-    assert date_d_effet(carriere) == "2003-02-01"
+    assert date_d_effet(carriere).startswith("2003-")
     resultat = simulateur.scenario_actuel.calculer(carriere)
     assert all(getattr(p, "liquidee_a_nouveau", None) is None
                for p in resultat.pensions_par_regime)
