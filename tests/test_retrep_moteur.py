@@ -14,7 +14,8 @@ pension du régime général et de sa complémentaire ne part qu'à la fin de
 l'avantage.
 
 Valeurs attendues, posées à la main depuis les textes, sur les séries du
-dépôt (dossier du projet `architecture/retrep/`, cas A, B et D) :
+dépôt (dossier du projet `architecture/retrep/`, cas A, B et D), chaque
+maîtresse née le 15 du mois, que le test déclare plutôt que de la présumer :
 
 - A, maîtresse née en janvier 1935, entrée à 28 ans, qui cesse à 60 ans en
   février 1995 (version `decret_de_1993`) : 128 trimestres pour 152 ; sans le
@@ -57,7 +58,7 @@ def s() -> Simulateur:
 def _maitresse(s, naissance: int, entree: float, depart: float):
     return Carriere.depuis_parcours(
         annee_naissance=naissance, sexe="F", metiers=[Metier(MAITRE, entree, 1.0)],
-        age_liquidation=depart, macro=s.macro, mois_naissance=1)
+        age_liquidation=depart, macro=s.macro, mois_naissance=1, jour_naissance=15)
 
 
 def _departs(s, carriere):
@@ -117,7 +118,7 @@ def test_hors_contrat_au_depart_aucun_avantage(s):
     carriere = Carriere.depuis_parcours(
         annee_naissance=1949, sexe="F",
         metiers=[Metier(MAITRE, 28.0, 1.0), Metier("salarie_prive_non_cadre", 45.0, 1.0)],
-        age_liquidation=60.0, macro=s.macro, mois_naissance=1)
+        age_liquidation=60.0, macro=s.macro, mois_naissance=1, jour_naissance=15)
     assert _departs(s, carriere) == [(DateMois(2009, 2), set(), "depart")]
 
 
