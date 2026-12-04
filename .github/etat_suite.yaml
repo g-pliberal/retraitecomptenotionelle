@@ -1,21 +1,27 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: rouge
-sources: 1de548b4fb30fff3dc9db36c48134593e7927f5b
-date: 2026-12-04T13:24:24Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47339005958
+sources: d0c7cfbde13010e8826baf4dedf16017eb3a4feb
+date: 2026-12-04T13:44:20Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47342806725
 echecs:
   - "FAILED tests/test_web.py::test_une_page_depliee_tient_son_budget[/avantages] - AssertionError: /avantages : 7776 mots tout déplié, 7770 au plus"
   - "FAILED tests/test_avantages.py::test_toute_ligne_sans_montant_dit_pourquoi - AssertionError: dispositifs sans montant ET sans raison écrite : pension_majoree_reference, majoration_retraite_proportionnelle"
-presomptions: vert
+presomptions: rouge
+presomptions_echecs:
+  - "FAILED tests/test_mayotte.py::test_un_salaire_de_1995_au_dessus_du_plafond_compte_pour_le_plafond - AssertionError: assert '2012-05-01' == '2012-06-01'"
+  - "FAILED tests/test_mayotte.py::test_un_salaire_de_2003_compte_1_440_fois_dans_une_pension_de_juin_2012 - AssertionError: assert '2012-05-01' == '2012-06-01'"
+  - "FAILED tests/test_mayotte.py::test_le_coefficient_d_avril_2012_ne_vaut_pas_pour_une_pension_de_mars - AssertionError: assert '2012-02-01' == '2012-03-01'"
+  - "FAILED tests/test_mayotte.py::test_apres_2012_les_coefficients_du_regime_general_suivent_ceux_de_mayotte[12-60-2013-01-01-1.0] - AssertionError: assert '2012-12-01' == '2013-01-01'"
+  - "FAILED tests/test_mayotte.py::test_apres_2012_les_coefficients_du_regime_general_suivent_ceux_de_mayotte[5-62-2015-06-01-1.013] - AssertionError: assert '2015-05-01' == '2015-06-01'"
 durees:
-  fabrique: 750
-  suite: 529
-  tranche_1: 367
-  tranche_2: 442
-  tranche_3: 268
-  tranche_4: 529
-  garde: 202
+  fabrique: 558
+  suite: 509
+  tranche_1: 509
+  tranche_2: 312
+  tranche_3: 301
+  tranche_4: 402
+  garde: 184
 bouge:
   temoins: 74 sur 988
-  plus_grand_ecart: "statut_salarie_mayotte_1955, scénario 2 : 2 900 € → 1 194 € par an (−58,82 %)"
+  plus_grand_ecart: "statut_salarie_mayotte_1935, scénario 2 : 843 € → 151 € par an (−82,07 %)"
