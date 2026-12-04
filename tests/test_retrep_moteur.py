@@ -694,3 +694,77 @@ def test_la_comparaison_au_1er_septembre_2005(s):
         _avantage(s.scenario_actuel.calculer(_radiee(s, 1950, 56.0))))
     assert (trimestres, echoir, sur) == (124, 36, 160)
     assert anticipee == pytest.approx(acquise * 160 / 124, abs=0.01)
+
+
+# Depuis les mêmes faits générateurs (décret n° 2005-1404, article 5), « le
+# montant des avantages temporaires de retraite » du maître atteint d'une
+# invalidité d'au moins 60 % « ne peut être inférieur à 50 % du traitement
+# afférent à l'indice détenu dans l'échelle de rémunération depuis six mois
+# au moins », et « en aucun cas le montant total des prestations accordées au
+# maître invalide ne peut excéder le montant du traitement » (décret
+# n° 78-252, article 4-4, puis R. 914-136 du code de l'éducation). Le
+# traitement est celui du dernier mois de service, ramené à l'année : le
+# salaire de la carrière en janvier, × 12.
+
+def _annuel(avantage):
+    return avantage.paliers[0].mensualite * 12
+
+
+def test_invalide_a_70_pour_cent_l_avantage_porte_a_la_moitie_du_traitement(s):
+    # Née en janvier 1960, radiée à 50 ans en février 2010, invalide à 70 % :
+    # son avantage, 16 085,40 € par an, reste sous la moitié de son
+    # traitement de janvier 2010, 2 864,99 € × 12 = 34 379,88 € : il est
+    # porté à 17 189,94 €.
+    avantage = _avantage(s.scenario_actuel.calculer(_radiee(s, 1960, 50.0)))
+    assert _annuel(avantage) == pytest.approx(34379.88 / 2, abs=0.05)
+    assert "50 % du traitement" in avantage.detail
+
+
+def test_invalide_a_50_pour_cent_rien_ne_le_releve(s):
+    # La même, invalide à 50 % : le minimum ne joue pas.
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1960, sexe="F", metiers=[Metier(MAITRE, 25.0, 1.0)],
+        age_liquidation=50.0, macro=s.macro, mois_naissance=1, jour_naissance=15,
+        invalidite={"pension": None, "inaptitude": False,
+                    "radiation": {"age": 50.0, "imputable": False, "taux": 50}})
+    avantage = _avantage(s.scenario_actuel.calculer(carriere))
+    assert _annuel(avantage) == pytest.approx(16085.40, abs=0.05)
+    assert "traitement" not in avantage.detail
+
+
+def test_avant_septembre_2005_aucun_minimum(s):
+    # Relecture sur Fable 5.2. Née en janvier 1950, radiée à 55 ans et demi
+    # en août 2005, invalide à 70 % : le fait générateur précède le
+    # 1er septembre 2005, rien ne relève son avantage ; radiée en novembre
+    # 2005, sous la même version, il est porté à la moitié du traitement.
+    assert "traitement" not in _avantage(
+        s.scenario_actuel.calculer(_radiee(s, 1950, 55.5))).detail
+    assert "50 % du traitement" in _avantage(
+        s.scenario_actuel.calculer(_radiee(s, 1950, 55.75))).detail
+
+
+def test_invalide_a_60_pour_cent_tout_juste_le_minimum_joue(s):
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1960, sexe="F", metiers=[Metier(MAITRE, 25.0, 1.0)],
+        age_liquidation=50.0, macro=s.macro, mois_naissance=1, jour_naissance=15,
+        invalidite={"pension": None, "inaptitude": False,
+                    "radiation": {"age": 50.0, "imputable": False, "taux": 60}})
+    avantage = _avantage(s.scenario_actuel.calculer(carriere))
+    assert _annuel(avantage) == pytest.approx(34379.88 / 2, abs=0.05)
+
+
+def test_l_avantage_ne_depasse_pas_le_traitement(s):
+    # Née en janvier 1950, cadre du privé de 22 à 40 ans à trois fois le
+    # salaire de référence, puis maîtresse à mi-salaire jusqu'à sa radiation
+    # à 56 ans, en février 2006 : l'Agirc et l'Arrco de ses années de cadre
+    # portent son avantage à 18 315,05 € par an, au-delà de son traitement de
+    # janvier 2006, 1 409,84 € × 12 = 16 918,11 € : il y est ramené.
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1950, sexe="F",
+        metiers=[Metier("salarie_prive_cadre", 22.0, 3.0), Metier(MAITRE, 40.0, 0.5)],
+        age_liquidation=56.0, macro=s.macro, mois_naissance=1, jour_naissance=15,
+        invalidite={"pension": None, "inaptitude": False,
+                    "radiation": {"age": 56.0, "imputable": False, "taux": 70}})
+    avantage = _avantage(s.scenario_actuel.calculer(carriere))
+    assert _annuel(avantage) == pytest.approx(16918.11, abs=0.05)
+    assert "ramené au traitement" in avantage.detail

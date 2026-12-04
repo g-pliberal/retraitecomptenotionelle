@@ -46,12 +46,14 @@
  * faits générateurs du 1er septembre 2005, l'avantage du maître dont le
  * contrat est résilié pour invalidité compte « par anticipation les
  * trimestres à échoir » jusqu'au taux plein (décret n° 78-252, article 4-3,
- * puis R. 914-135) : ceux de sa durée au régime général.
+ * puis R. 914-135) : ceux de sa durée au régime général. Son avantage vaut au
+ * moins la moitié de son traitement dès 60 % d'invalidité, et jamais plus que
+ * ce traitement (article 4-4, puis R. 914-136).
  *
  * Ce que ce module ne lit pas encore : les services d'instituteur titulaire du
  * public et ceux du premier degré hors échelle qui complètent les quinze ans
- * jusqu'en 2006, la limite d'âge minorée de R. 914-128, l'avantage d'au
- * moins 50 % du traitement de l'invalide à 60 %, sa rente viagère et la
+ * jusqu'en 2006, la limite d'âge minorée de R. 914-128, la condition des six
+ * mois sur l'indice du traitement de l'invalide, sa rente viagère et la
  * majoration pour tierce personne (R. 914-133, R. 914-134 et R. 914-136), les
  * trimestres à échoir dans les complémentaires, l'inaptitude de
  * plein droit du titulaire d'un avantage servi pour invalidité (lettre
@@ -68,6 +70,7 @@ import * as compter from "./compter.js";
 import * as liquider from "./liquider.js";
 import * as ouvrir from "./ouvrir.js";
 import * as invalidite from "./invalidite.js";
+import { primesSoumises } from "../primes.js";
 
 /** La fiche du régime. */
 export const FICHE_DU_RETREP = "retrep_avantages_temporaires";
@@ -240,8 +243,9 @@ function sousContratAuDepart(carriere) {
  */
 export class Avantage {
   constructor({ version: id, debut, fin, ageFin, minoration, proratisation, echelle = false,
-    aEchoir = 0 }) {
+    aEchoir = 0, invalide = false }) {
     this.aEchoir = aEchoir;
+    this.invalide = invalide;
     this.version = id;
     this.echelle = echelle;
     this.debut = debut;
@@ -513,6 +517,7 @@ function examinerSansMemoire(moteur, carriere) {
     proratisation: parametres.trimestres_de_proratisation ?? null, echelle,
     aEchoir: anticipe(carriere, parametres)
       ? Math.floor((fin.rang - carriere.dateLiquidation.rang) / 3) : 0,
+    invalide: bornePourLInvalide(carriere, parametres),
   });
 }
 
@@ -593,10 +598,68 @@ export function chiffrer(moteur, carriere, avantage) {
     termes.push(`${pension.regime} ${montant.toFixed(2)} €`);
   }
   const minoration = avantage.minoration;
+  let montant = brut * (1.0 - minoration);
+  let borne = "";
+  const traitement = avantage.invalide ? traitementDeLInvalide(moteur, carriere) : null;
+  if (traitement !== null) {
+    // R. 914-136 : au moins la moitié du traitement dès 60 % d'invalidité,
+    // jamais plus que le traitement.
+    const minimum = version(moteur, carriere).parametres.minimum_de_l_invalide;
+    const taux = carriere.radiationPourInvalidite.taux;
+    const plancher = Number(minimum.part_du_traitement) * traitement;
+    if (taux !== null && Number(taux) + 1e-9 >= Number(minimum.taux_d_invalidite)
+        && montant < plancher) {
+      montant = plancher;
+      borne = `, porté à ${(100 * Number(minimum.part_du_traitement)).toFixed(0)} % du `
+        + `traitement de ${traitement.toFixed(2)} € (invalidité de ${Number(taux)} %)`;
+    }
+    if (montant > traitement) {
+      montant = traitement;
+      borne = `, ramené au traitement de ${traitement.toFixed(2)} €`;
+    }
+  }
   const detail = `avantage temporaire (${avantage.version}) : ${termes.join(" + ")}`
     + (minoration > 0 ? ` × (1 − ${(100 * minoration).toFixed(3)} %)` : "")
+    + borne
     + `, du ${avantage.debut} au ${avantage.fin}`;
-  return { brut, montant: brut * (1.0 - minoration), detail };
+  return { brut, montant, borne: borne !== "", detail };
+}
+
+/**
+ * Le maître dont le contrat est résilié pour invalidité depuis la date de
+ * `minimum_de_l_invalide` (faits générateurs du 1er septembre 2005) : son
+ * avantage « ne peut être inférieur à 50 % du traitement » dès 60 %
+ * d'invalidité, et « en aucun cas » les prestations du maître invalide ne
+ * passent ce traitement (décret n° 78-252, article 4-4, puis R. 914-136).
+ */
+function bornePourLInvalide(carriere, parametres) {
+  const depuis = parametres.minimum_de_l_invalide?.depuis;
+  const radiation = carriere.radiationPourInvalidite;
+  return depuis !== undefined && radiation !== null && radiation !== undefined
+    && premierJour(radiation.date) >= String(depuis);
+}
+
+/**
+ * Le traitement « afférent à l'indice détenu dans l'échelle de rémunération »
+ * (R. 914-136), en euros par an : celui de la dernière année de service du
+ * maître des dix ans qui précèdent le départ, le congé compris, ramené à
+ * l'année pleine et au temps complet, primes ôtées (`parts`
+ * de `primes.js`) ; null sans elle. Le modèle ne suit pas les indices : la
+ * condition des six mois sur l'indice n'est pas lue.
+ */
+function traitementDeLInvalide(moteur, carriere) {
+  const statuts = new Set(STATUTS_DU_MAITRE);
+  const table = primesSoumises(moteur.macro.paquet);
+  for (let annee = carriere.anneeLiquidation; annee >= carriere.anneeLiquidation - 10;
+    annee -= 1) {
+    const ligne = carriere.lignesDe(annee).filter((l) => statuts.has(l.affiliation)
+      && l.cotise && l.fraction_annee > 0 && l.revenu > 0).at(-1);
+    if (ligne !== undefined) {
+      const part = table.parts(ligne.affiliation, annee, ligne.part_primes ?? 0.0).traitement;
+      return ligne.revenu * part / (ligne.fraction_annee * (ligne.quotite || 1.0));
+    }
+  }
+  return null;
 }
 
 /**
@@ -636,7 +699,7 @@ export function prestation(moteur, carriere, _sortie = null) {
   if (avantage === null) {
     return null;
   }
-  const { brut, montant, detail } = chiffrer(moteur, carriere, avantage);
+  const { brut, montant, borne, detail } = chiffrer(moteur, carriere, avantage);
   const mois = avantage.fin.rang - avantage.debut.rang;
   const mensualite = montant / 12;
   const parAnnee = new Map();
@@ -649,8 +712,8 @@ export function prestation(moteur, carriere, _sortie = null) {
     code: CODE_DE_L_AVANTAGE, regime: "retrep", version: avantage.version,
     debut: avantage.debut, fin: avantage.fin, mois,
     paliers: [{
-      du: avantage.debut, au: avantage.fin.plusMois(-1), taux: 1.0 - avantage.minoration,
-      base: brut, mensualite,
+      du: avantage.debut, au: avantage.fin.plusMois(-1),
+      taux: borne ? 1.0 : 1.0 - avantage.minoration, base: borne ? montant : brut, mensualite,
     }],
     annuites, total: mensualite * mois, detail,
   };

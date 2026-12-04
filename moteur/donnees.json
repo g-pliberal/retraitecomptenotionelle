@@ -29703,6 +29703,7 @@ null
 "parametres":{
 "age_ouverture":[{"autres":60,"depuis":"2005-01-01","echelle_des_instituteurs":55}],
 "dispenses_d_age":{"cas":["incapacite_permanente","trois_enfants","conjoint_infirme_de_la_femme"],"incapacite_sans_duree_de_services":true},
+"minimum_de_l_invalide":{"depuis":"2005-09-01","part_du_traitement":0.5,"taux_d_invalidite":60},
 "pension_d_invalidite_deduite":true,
 "services_requis_ans":15,
 "trimestres_a_echoir_de_l_invalide":{"depuis":"2005-09-01"},
@@ -29717,6 +29718,7 @@ null
 "parametres":{
 "age_ouverture":[{"autres":60,"depuis":"2006-07-29","echelle_des_instituteurs":55}],
 "dispenses_d_age":{"cas":["incapacite_permanente","trois_enfants","conjoint_infirme"],"incapacite_sans_duree_de_services":true},
+"minimum_de_l_invalide":{"depuis":"2005-09-01","part_du_traitement":0.5,"taux_d_invalidite":60},
 "minoration":"enseignant_titulaire_du_public",
 "services_requis_ans":15,
 "trimestres_a_echoir_de_l_invalide":{"depuis":"2005-09-01"}
@@ -29747,6 +29749,7 @@ null
 {"ans":62,"mois":0,"nes_depuis":"1956-01-01"}
 ],
 "dispenses_d_age":{"cas":["incapacite_permanente","trois_enfants","conjoint_infirme"],"incapacite_sans_duree_de_services":true},
+"minimum_de_l_invalide":{"depuis":"2005-09-01","part_du_traitement":0.5,"taux_d_invalidite":60},
 "minoration":"enseignant_titulaire_du_public",
 "services_instituteurs_par_liquidation":[
 {"ans":15,"liquidations_depuis":"2011-07-01","mois":4},
@@ -29765,14 +29768,26 @@ null
 "bornes":{"liquidation.date_effet":["2012-09-07","2023-09-01"]},
 "exception_de":null,
 "id":"decret_de_2012",
-"parametres":{"dispenses_d_age":{"cas":["incapacite_permanente","trois_enfants","conjoint_infirme"],"incapacite_sans_duree_de_services":true},"minoration":"enseignant_titulaire_du_public","services_requis_ans":15,"trimestres_a_echoir_de_l_invalide":{"depuis":"2005-09-01"}},
+"parametres":{
+"dispenses_d_age":{"cas":["incapacite_permanente","trois_enfants","conjoint_infirme"],"incapacite_sans_duree_de_services":true},
+"minimum_de_l_invalide":{"depuis":"2005-09-01","part_du_traitement":0.5,"taux_d_invalidite":60},
+"minoration":"enseignant_titulaire_du_public",
+"services_requis_ans":15,
+"trimestres_a_echoir_de_l_invalide":{"depuis":"2005-09-01"}
+},
 "texte":"JORFTEXT000026348423"
 },
 {
 "bornes":{"liquidation.date_effet":["2023-09-01",null]},
 "exception_de":null,
 "id":"decret_de_2023",
-"parametres":{"dispenses_d_age":{"cas":["incapacite_permanente","trois_enfants","conjoint_infirme"],"incapacite_sans_duree_de_services":true},"minoration":"enseignant_titulaire_du_public","services_requis_ans":15,"trimestres_a_echoir_de_l_invalide":{"depuis":"2005-09-01"}},
+"parametres":{
+"dispenses_d_age":{"cas":["incapacite_permanente","trois_enfants","conjoint_infirme"],"incapacite_sans_duree_de_services":true},
+"minimum_de_l_invalide":{"depuis":"2005-09-01","part_du_traitement":0.5,"taux_d_invalidite":60},
+"minoration":"enseignant_titulaire_du_public",
+"services_requis_ans":15,
+"trimestres_a_echoir_de_l_invalide":{"depuis":"2005-09-01"}
+},
 "texte":"LEGIARTI000047633447"
 }
 ]
@@ -31724,7 +31739,7 @@ null
 "fermeture":2018,
 "gestionnaires":["arrco"],
 "integre_dans":"agirc_arrco",
-"manque":"L'affiliation n'est obligatoire pour tous que depuis la loi du 29 décembre 1972. La pension prise depuis 1973 n'en change pas, la loi validant les services antérieurs (art. 5) ; le statut « salarié non cadre » est celui de l'entreprise couverte, et le non-cadre d'un secteur non couvert choisit le statut salarie_prive_non_cadre_generalise_en_1973, dont le compte notionnel ne porte rien avant 1973 (fiche services_passes_generalisation_1973). Le cadre n'est affilié qu'en 1974, 1975 ou 1976 selon son taux de tranche B (protocole du 6 juin 1973) : ses années de 1961 à 1973 sont des services passés, validés à une pension prise depuis 1974, convention du taux de 8 % de l'Agirc (fiche services_passes_cadres_1974). Restent les années d'avant 21 ans de 1962 à 1973, que le modèle compte cotisées.",
+"manque":"L'affiliation n'est obligatoire pour tous que depuis la loi du 29 décembre 1972. La pension prise depuis 1973 n'en change pas, la loi validant les services antérieurs (art. 5) ; le statut « salarié non cadre » est celui de l'entreprise couverte, et le non-cadre d'un secteur non couvert choisit le statut salarie_prive_non_cadre_generalise_en_1973, dont le compte notionnel ne porte rien avant 1973 (fiche services_passes_generalisation_1973). Le cadre n'est affilié qu'en 1974, 1975 ou 1976 selon son taux de tranche B (protocole du 6 juin 1973) : ses années de 1961 à 1973 sont des services passés, validés à une pension prise depuis 1974, convention du taux de 8 % de l'Agirc (fiche services_passes_cadres_1974). Le non-cadre n'est affilié qu'à 21 ans jusqu'en 1973 (accord de 1961, annexe I, art. 4 ; avenant n° 7, effet au 1er janvier 1974) : ses années d'avant ne donnent rien, ni la validation à 75 % des services d'avant 21 ans que le régime unique applique aux services passés, non lue pour ces années-là.",
 "nom":"Association des régimes de retraite complémentaire des salariés",
 "population":"Salariés du secteur privé, tranche 1",
 "raison_hors_champ":"",
