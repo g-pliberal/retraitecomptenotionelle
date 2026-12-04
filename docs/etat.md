@@ -14,7 +14,7 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 | régime partiel | 4 354 564 | 11 % |
 | sections libérales, couverture mêlée | 424 386 | 1 % |
 
-*Modélisé ne veut pas dire exact* : les 227 règles approchées de la carte touchent aussi des régimes modélisés (section 2).
+*Modélisé ne veut pas dire exact* : les 228 règles approchées de la carte touchent aussi des régimes modélisés (section 2).
 
 **La carte des règles** (`data/reference/regles/`) : 339 fiches, dont 2 relations. La veille en est une vue (`python scripts/veille_droit.py`).
 
@@ -22,13 +22,13 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 |---|---|
 | conformes | 40 |
 | transcrites | 30 |
-| approchées | 227 |
+| approchées | 228 |
 | pas encore modélisées | 37 |
-| manquantes | 3 |
+| manquantes | 2 |
 | à vérifier | 2 |
 
 - Confrontées à au moins un exemple officiel : **71 sur 339** (236 exemples : 228 reproduits, 8 en écart connu, section 2).
-- Citées dans le code par leur identifiant : **168 sur 339**. Le lien entre une règle et le code qui l'applique n'existe pas encore pour les autres.
+- Citées dans le code par leur identifiant : **169 sur 339**. Le lien entre une règle et le code qui l'applique n'existe pas encore pour les autres.
 - Désignées par les interrupteurs des fichiers de régime : **64 sur 339**, par 1 072 renvois ; chacune déclare la valeur que le moteur lit (`code.interrupteurs`) et dit ce qu'il en fait.
 - Mûres, sans rien qui manque à leur contrat : **251 sur 339**. Une fiche tirée d'un registre ne sait pas encore son domaine, ses régimes, son étape ni ses versions : ce qui lui manque est à faire (section 3).
 - Découpées en versions : **279 sur 339**, soit 1245 versions, dont 208 supposées ; le partage des versions se contrôle sur chacune.
@@ -36,7 +36,7 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 
 **La carte de justesse** (`src/retraite_notionnelle/noyau/justesse.py`, action 194). L'état de la carte des règles, ci-dessus, est un mot que la fiche déclare ; celui-ci se calcule depuis les preuves, et personne ne l'écrit. Une partie est une règle sur une période : une version de fiche, ou la fiche entière tant qu'elle n'est pas découpée. Elle est prouvée quand son texte est lu avec sa trace et qu'une grille indépendante — des valeurs attendues posées depuis le seul texte, sans lire le code, sur chaque seuil de la règle — est verte ; un exemple officiel, un autre moteur ou le simulateur d'une caisse en sont des témoins, qui ne prouvent pas seuls.
 
-**22 parties prouvées sur 1305**, dont 10 avec témoin et 12 au texte seul. 23 fausses (section 2), 821 approchées, 313 non vérifiées, 126 hors champ. Un cliquet tient les parties prouvées (`tests/cliquets_de_justesse/prouvees.yaml`) : aucune ne recule sans le dire.
+**22 parties prouvées sur 1305**, dont 10 avec témoin et 12 au texte seul. 19 fausses (section 2), 824 approchées, 314 non vérifiées, 126 hors champ. Un cliquet tient les parties prouvées (`tests/cliquets_de_justesse/prouvees.yaml`) : aucune ne recule sans le dire.
 
 | Famille de régimes | Parties | Prouvées | Fausses | Approchées | Non vérifiées | Hors champ | Texte tracé | Témoignées par un exemple officiel |
 |---|---|---|---|---|---|---|---|---|
@@ -46,10 +46,10 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 | artisans, commerçants et autres non-salariés | 249 | 20 | 4 | 154 | 56 | 15 | 97 | 46 |
 | régimes agricoles | 292 | 22 | 6 | 179 | 72 | 13 | 130 | 49 |
 | libéraux et avocats | 325 | 13 | 0 | 226 | 63 | 23 | 139 | 30 |
-| régimes spéciaux | 336 | 22 | 6 | 212 | 80 | 16 | 124 | 34 |
+| régimes spéciaux | 336 | 22 | 2 | 215 | 81 | 16 | 124 | 34 |
 | retraite additionnelle, en capitalisation | 40 | 5 | 3 | 11 | 10 | 11 | 9 | 13 |
 | sans famille | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
-| toute la carte | 1305 | 22 | 23 | 821 | 313 | 126 | 565 | 95 |
+| toute la carte | 1305 | 22 | 19 | 824 | 314 | 126 | 565 | 95 |
 
 Une partie compte dans chaque famille de ses régimes, et une fois dans le total. Parmi les 1305 parties, 208 sont des versions supposées, qu'aucune grille ne peut prouver tant que leur texte n'est pas retrouvé ; 56 ont un exemple officiel que leur fiche cite sans dire pour quelle version, et qui ne témoigne donc pour aucune. Les confrontations aux autres moteurs que 43 fiches racontent en prose ne valent pas témoin : rien n'y dit, cas par cas, ce qui concorde. La carte ne connaît encore que les règles : les barèmes, les régimes de bout en bout, les cas types et les totaux n'y ont pas leurs preuves (section 4).
 
@@ -235,7 +235,6 @@ Et 42 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
 | Règle | État | Qui est touché |
 |---|---|---|
 | `bonifications_campagne_services_aeriens` | manquante | Le militaire liquidant de 2025 porte en moyenne 17,2 trimestres de ces bonifications, que le modèle omet : pour l'adjudant né en 1972 et ra… |
-| `crpn_bonification_enfants` | manquante | Les navigants parents de trois enfants, que le modèle liquide sans bonification : 120,15 € par mois en 2026 pour vingt-cinq annuités (1 441… |
 | `minimum_pension_ieg` | manquante | Les petites pensions des IEG — une courte carrière dans la branche, une réversion — sous le plafond de ressources : le modèle ne les relève… |
 | `assurance_volontaire_continuee` | pas_encore_modelisee | Non portée par le modèle : l'assuré qui quitte l'assurance obligatoire et continue à cotiser n'a rien à son compte. |
 | `assurance_volontaire_indemnite_de_soins_aux_tuberculeux` | pas_encore_modelisee | Non saisissable : la saisie n'a pas de période d'indemnité de soins aux tuberculeux, et « tubercul » n'a aucune occurrence dans src/ ni dan… |
@@ -351,6 +350,7 @@ Et 42 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
 | `cotisation_vieillesse_independants_mayotte` | approchee | L'artisane de Mayotte à 10 000 € par an cotise 585 € en 2019, au lieu de 1 775 €, et 935 € en 2024 |
 | `cprn_ages_decote_enfants` | approchee | La fiche lisait les âges du régime général et laissait la durée annuler la décote : un notaire parti à l'âge légal avec sa durée ne perdait… |
 | `cps_polynesie_pension_des_salaries` | approchee | Les salariés de Polynésie française : leur pension de tranche A est simulée au bon âge et à la bonne durée, mais sur un salaire de référenc… |
+| `crpn_bonification_enfants` | approchee | Les navigants parents de trois enfants : 120,15 € par mois en 2026 pour vingt-cinq annuités (1 441,80 € par an), avant la décote, que la ca… |
 | `crpn_cotisation` | approchee | Les navigants en activité, sur la cotisation qui alimente leur compte : depuis le 4 décembre 2026, la fiche de régime porte le taux appelé… |
 | `crpn_majoration_temporaire` | approchee | Les navigants partis sans décote avant l'âge légal, que le modèle sert sans la majoration : 801 € par mois en 2026 pour vingt-cinq annuités… |
 | `crpn_ouverture_du_droit` | approchee | Depuis 2012, le moteur oppose les annuités de l'ouverture, comptées sur les seules années de services dans la caisse (voir approximations). |
@@ -504,9 +504,9 @@ Et 42 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
 | `versement_unique_rci` | approchee | L'artisane de 2020 qui a déclaré 4 000 € : 15,83 points, servis 19,33 € par an |
 | `wallis_et_futuna_pension_des_salaries` | approchee | Les salariés de Wallis-et-Futuna : leur pension est simulée à 60 ans au barème jusqu'à trente ans, et leur cotisation au taux de la retraite |
 
-**Un état peut-être périmé.** Pour 38 des 227 règles approchées, l'effet raconte à l'imparfait l'erreur qui a été corrigée, sans dire ce qui reste. Le tableau ne peut pas savoir si elles sont encore approchées : leur fiche le dira quand elle mûrira, l'écart actuel dans ses approximations, le récit dans son historique.
+**Un état peut-être périmé.** Pour 38 des 228 règles approchées, l'effet raconte à l'imparfait l'erreur qui a été corrigée, sans dire ce qui reste. Le tableau ne peut pas savoir si elles sont encore approchées : leur fiche le dira quand elle mûrira, l'écart actuel dans ses approximations, le récit dans son historique.
 
-**Des approximations non déclarées.** 15 des 227 fiches approchées ne déclarent encore ses approximations, chacune avec son effet ou « non mesuré » : l'effet n'en est dit qu'en mots.
+**Des approximations non déclarées.** 15 des 228 fiches approchées ne déclarent encore ses approximations, chacune avec son effet ou « non mesuré » : l'effet n'en est dit qu'en mots.
 
 **Les exemples officiels que le modèle ne reproduit pas**, entrés en écart connu, avec la règle qui le déclare :
 
@@ -525,7 +525,6 @@ Et 42 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
 **Les parties que la carte de justesse calcule fausses** (section 1) : un écart y est établi. Chacune attend le numéro de l'action qui la corrige, qu'une preuve nomme (`data/reference/preuves/`) ; un écart né d'un exemple officiel n'en porte pas encore.
 
 - `bonifications_campagne_services_aeriens / avant_le_code_de_1948`, `bonifications_campagne_services_aeriens / loi_du_20_septembre_1948`, `bonifications_campagne_services_aeriens / code_de_1964`, `bonifications_campagne_services_aeriens / loi_du_21_aout_2003`, `bonifications_campagne_services_aeriens / loi_du_9_novembre_2010`, `bonifications_campagne_services_aeriens / loi_du_14_avril_2023` : règle connue, absente du modèle ; aucune action nommée par une preuve.
-- `crpn_bonification_enfants / avant_le_code_de_1984`, `crpn_bonification_enfants / part_de_la_premiere_tranche_de_1984`, `crpn_bonification_enfants / plafond_mensuel_de_2005`, `crpn_bonification_enfants / enfants_eleves_de_2013` : règle connue, absente du modèle ; aucune action nommée par une preuve.
 - `decote_avant_1983` : en écart avec `cnav_22_83_taux_acquis_117_trimestres` ; aucune action nommée par une preuve.
 - `minimum_pension_ieg / assiette_minimale_avant_2008`, `minimum_pension_ieg / minimum_2008` : règle connue, absente du modèle ; aucune action nommée par une preuve.
 - `pension_maximale_regime_general / cinquante_pour_cent_du_plafond` : en écart avec `cnav_22_83_taux_acquis_117_trimestres` ; aucune action nommée par une preuve.
