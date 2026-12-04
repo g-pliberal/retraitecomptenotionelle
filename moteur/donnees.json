@@ -15556,7 +15556,7 @@ null
 "servi_en_partie":""
 },
 {
-"base_legale":["ordonnance n° 2002-411 article 14","décret n° 2003-589 article 15"],
+"base_legale":["décret n° 2003-589 article 15"],
 "code":"minimum_de_mayotte",
 "creation":2003,
 "etat_modele":"chiffre",
@@ -15565,9 +15565,9 @@ null
 "libelle":"Minimum de pension de Mayotte",
 "ligne_cascade":"minimum_de_mayotte",
 "mesurable_par":"modele",
-"quoi":"Le plancher de la pension des salariés de Mayotte liquidée au taux plein : de 2003 à 2018, 50 % du Smig mensuel de Mayotte au prorata de la durée ; depuis 2019, un montant minimal et sa majoration, servis par paliers selon la part de la durée requise (60 % du montant, plus 20 ou 40 % du montant proratisé).",
-"regimes":"salariés de Mayotte (CSSM)",
-"sans_chiffre":"La ligne reste vide quand aucune carrière de Mayotte de la grille du coût n'a sa pension sous le minimum.",
+"quoi":"Le plancher de la pension de Mayotte au taux plein, par paliers depuis 2019.",
+"regimes":"Mayotte",
+"sans_chiffre":"Aucune carrière de Mayotte de la grille sous le minimum.",
 "servi_en_partie":""
 },
 {

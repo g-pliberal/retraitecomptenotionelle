@@ -516,26 +516,21 @@ avantages:
     libelle: Minimum de pension de Mayotte
     famille: minima_de_pension
     quoi: >-
-      Le plancher de la pension des salariés de Mayotte liquidée au taux plein
-      : de 2003 à 2018, 50 % du Smig mensuel de Mayotte au prorata de la durée
-      ; depuis 2019, un montant minimal et sa majoration, servis par paliers
-      selon la part de la durée requise (60 % du montant, plus 20 ou 40 % du
-      montant proratisé).
-    base_legale: [ordonnance n° 2002-411 article 14, décret n° 2003-589 article 15]
+      Le plancher de la pension de Mayotte au taux plein, par paliers depuis
+      2019.
+    base_legale: [décret n° 2003-589 article 15]
     fiches: [mayotte_pension_de_base]
     creation: 2003
     fin: null
-    regimes: salariés de Mayotte (CSSM)
+    regimes: Mayotte
     etat_modele: chiffre
     ligne_cascade: minimum_de_mayotte
     sans_chiffre: >-
-      La ligne reste vide quand aucune carrière de Mayotte de la grille du coût
-      n'a sa pension sous le minimum.
+      Aucune carrière de Mayotte de la grille sous le minimum.
     cout:
       mesurable_par: modele
       note: >-
-        Un plancher : il ne coûte que ce qui manque à la pension pour
-        l'atteindre, et rien aux pensions au-dessus.
+        Un plancher.
 
   - code: minimum_vieillesse
     libelle: Minimum vieillesse (ASPA)

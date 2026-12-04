@@ -1838,8 +1838,8 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
           ...pension,
           montant: minimum,
           detail: `${pension.detail} = ${formatFixe(pension.montant, 2, true)} €, porté au `
-            + `${detail} = ${formatFixe(minimum, 2, true)} € par `
-            + `+ ${formatFixe(complement, 2, true)} €`,
+            + `minimum de Mayotte par + ${formatFixe(complement, 2, true)} € (${detail} = `
+            + `${formatFixe(minimum, 2, true)} €)`,
         };
       }
     }

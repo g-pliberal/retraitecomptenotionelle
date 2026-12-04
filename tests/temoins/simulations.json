@@ -75786,7 +75786,7 @@
      "motif_ouverture": "age_legal",
      "par_regime": [
       {
-       "detail": "SR 5,470.35 € × taux 50.000% × 70/172 = 1,113.15 €, porté au minimum de Mayotte 13,553.00 € × (60 % + 20 % × 70/172) = 9,234.95 € par + 8,121.80 €",
+       "detail": "SR 5,470.35 € × taux 50.000% × 70/172 = 1,113.15 €, porté au minimum de Mayotte par + 8,121.80 € (minimum de Mayotte 13,553.00 € × (60 % + 20 % × 70/172) = 9,234.95 €)",
        "montant": 9234.953871396614,
        "regime": "cssm_mayotte"
       }
@@ -287876,7 +287876,7 @@
      "motif_ouverture": "age_legal",
      "par_regime": [
       {
-       "detail": "SR 28,420.70 € × taux 50.000% × 68/160 = 6,039.40 €, porté au minimum de Mayotte 9,894.19 € × (60 % + 20 % × 68/160) = 6,777.52 € par + 738.12 €",
+       "detail": "SR 28,420.70 € × taux 50.000% × 68/160 = 6,039.40 €, porté au minimum de Mayotte par + 738.12 € (minimum de Mayotte 9,894.19 € × (60 % + 20 % × 68/160) = 6,777.52 €)",
        "montant": 6777.5170939883765,
        "regime": "cssm_mayotte"
       }
@@ -288241,7 +288241,7 @@
      "motif_ouverture": "age_legal",
      "par_regime": [
       {
-       "detail": "SR 31,652.46 € × taux 50.000% × 83/166 = 7,913.12 €, porté au minimum de Mayotte 10,639.37 € × (60 % + 40 % × 83/166) = 8,511.50 € par + 598.38 €",
+       "detail": "SR 31,652.46 € × taux 50.000% × 83/166 = 7,913.12 €, porté au minimum de Mayotte par + 598.38 € (minimum de Mayotte 10,639.37 € × (60 % + 40 % × 83/166) = 8,511.50 €)",
        "montant": 8511.496508399525,
        "regime": "cssm_mayotte"
       }

@@ -1859,9 +1859,9 @@ def _refaire_la_formule(detail: str) -> float | None:
         surcote = re.search(r"surcote parentale ([\d.]+)%", detail)
         if surcote:
             montant *= 1 + float(surcote.group(1)) / 100
-        # Les trois planchers disent de combien ils relèvent la pension.
+        # Les quatre planchers disent de combien ils relèvent la pension.
         plancher = re.search(
-            r"porté au minimum (?:contributif|garanti|de pension) par \+ ([\d,]+\.\d+) €",
+            r"porté au minimum (?:contributif|garanti|de pension|de Mayotte) par \+ ([\d,]+\.\d+) €",
             detail)
         # Le supplément de pension de l'aide-soignant, servi après la décote et
         # le minimum garanti, dit son montant.
@@ -4550,7 +4550,10 @@ BUDGETS_DEPLIES: dict[str, int] = {
     # Puis à 7 700 le même jour (action 193) : chaque dispositif dit ce que le
     # modèle en fait dans les mots de la page des caisses, « calculé, chiffré »,
     # « pas encore calculé »…, 46 mots sur 53 lignes ; la prose en a rendu trois.
-    "/avantages": 7700,
+    # Puis à 7 770 le 4 décembre 2026 (action 191) : deux minima de pension
+    # entrent à l'inventaire, le talon des navigants et le minimum de Mayotte,
+    # chacun sa ligne dans les deux tableaux (7 766 mots).
+    "/avantages": 7770,
     # Méthode et sources tout déplié, hors ses deux bases : 5 944 mots le
     # 24 octobre 2026 (action 173, étape 10). Ses dépliants redisaient trois
     # fois que le choix des maturités ne change rien sous les taux à terme,
