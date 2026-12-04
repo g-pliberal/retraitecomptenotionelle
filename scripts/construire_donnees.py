@@ -1171,12 +1171,16 @@ def _ajournement_fige(p) -> dict:
 
 def _liquidation_de_mayotte(p) -> dict:
     """Le nombre des meilleures années du salaire annuel moyen qui n'est ni
-    dix ni vingt-cinq, et le jour d'une liquidation à nouveau, seulement là :
-    les périodes de Mayotte de 1987 à 2005 (décret n° 87-175, article 9 ;
+    dix ni vingt-cinq, à l'année d'effet ou à la génération, et le jour d'une
+    liquidation à nouveau, seulement là : les périodes de Mayotte de 1987 à
+    2027 (décret n° 87-175, article 9 ; décret n° 2003-589, article 7, II ;
     ordonnance n° 2002-411, article 21, I).
     """
     return ({"nombre_de_meilleures_annees": p.nombre_de_meilleures_annees}
             if p.nombre_de_meilleures_annees is not None else {}) | (
+        {"nombre_de_meilleures_annees_par_generation": [
+            list(paire) for paire in p.nombre_de_meilleures_annees_par_generation]}
+        if p.nombre_de_meilleures_annees_par_generation else {}) | (
         {"liquidee_a_nouveau_le": p.liquidee_a_nouveau_le}
         if p.liquidee_a_nouveau_le else {})
 

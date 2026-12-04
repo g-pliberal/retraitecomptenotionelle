@@ -186,8 +186,16 @@ liquidation:
       11, LEGIARTI000006781030). Pensions prenant effet en 2003 : 55
       ans, 64 trimestres, taux plein à 60 ans.
       SALAIRE ANNUEL MOYEN : « pour les pensions prenant effet en
-      2003, 2004 et 2005, le nombre d'années [...] est de cinq années »
-      (art. 7, II, LEGIARTI000006781026).
+      2003, 2004 et 2005, le nombre d'années [...] est de cinq années.
+      A compter de 2006, le nombre d'années est augmenté d'un an tous les
+      deux ans jusqu'en 2009 puis d'une année par an après cette date »
+      (art. 7, II, LEGIARTI000006781026) : six en 2006 et 2007, sept en
+      2008 et 2009, huit en 2010, puis une de plus par an jusqu'à quinze
+      en 2017 (`nombre_de_meilleures_annees` de chaque période) ; de 2018
+      à 2027, seize années pour les nés avant 1957, une de plus par
+      génération jusqu'à vingt-cinq pour 1965 (rédaction du 1er janvier
+      2018, LEGIARTI000033155445 ;
+      `nombre_de_meilleures_annees_par_generation`).
   - du: 2004-01-01
     au: 2005-01-01
     age_ouverture: 55
@@ -251,6 +259,7 @@ liquidation:
     duree_requise_trimestres: 76
     taux_plein: 0.50
     salaire_reference: 25_meilleures_annees
+    nombre_de_meilleures_annees: 6
     decote_par_trimestre: 0.0250
     surcote_par_trimestre: null
     avantages_non_contributifs: [minimum_vieillesse, minimum_de_mayotte, majoration_enfants, reversion]
@@ -278,6 +287,7 @@ liquidation:
     duree_requise_trimestres: 80
     taux_plein: 0.50
     salaire_reference: 25_meilleures_annees
+    nombre_de_meilleures_annees: 6
     decote_par_trimestre: 0.0250
     surcote_par_trimestre: null
     avantages_non_contributifs: [minimum_vieillesse, minimum_de_mayotte, majoration_enfants, reversion]
@@ -305,6 +315,7 @@ liquidation:
     duree_requise_trimestres: 84
     taux_plein: 0.50
     salaire_reference: 25_meilleures_annees
+    nombre_de_meilleures_annees: 7
     decote_par_trimestre: 0.0250
     surcote_par_trimestre: null
     avantages_non_contributifs: [minimum_vieillesse, minimum_de_mayotte, majoration_enfants, reversion]
@@ -332,6 +343,7 @@ liquidation:
     duree_requise_trimestres: 88
     taux_plein: 0.50
     salaire_reference: 25_meilleures_annees
+    nombre_de_meilleures_annees: 7
     decote_par_trimestre: 0.0250
     surcote_par_trimestre: null
     avantages_non_contributifs: [minimum_vieillesse, minimum_de_mayotte, majoration_enfants, reversion]
@@ -359,6 +371,7 @@ liquidation:
     duree_requise_trimestres: 92
     taux_plein: 0.50
     salaire_reference: 25_meilleures_annees
+    nombre_de_meilleures_annees: 8
     decote_par_trimestre: 0.0250
     surcote_par_trimestre: null
     avantages_non_contributifs: [minimum_vieillesse, minimum_de_mayotte, majoration_enfants, reversion]
@@ -386,6 +399,7 @@ liquidation:
     duree_requise_trimestres: 96
     taux_plein: 0.50
     salaire_reference: 25_meilleures_annees
+    nombre_de_meilleures_annees: 9
     decote_par_trimestre: 0.0250
     surcote_par_trimestre: null
     avantages_non_contributifs: [minimum_vieillesse, minimum_de_mayotte, majoration_enfants, reversion]
@@ -414,6 +428,7 @@ liquidation:
     age_table: mayotte_2012
     taux_plein: 0.50
     salaire_reference: 25_meilleures_annees
+    nombre_de_meilleures_annees: 10
     decote_par_trimestre: 0.0250
     surcote_par_trimestre: null
     avantages_non_contributifs: [minimum_vieillesse, minimum_de_mayotte, majoration_enfants, reversion]
@@ -455,6 +470,7 @@ liquidation:
     age_table: mayotte_2012
     taux_plein: 0.50
     salaire_reference: 25_meilleures_annees
+    nombre_de_meilleures_annees: 11
     decote_par_trimestre: 0.0250
     surcote_par_trimestre: null
     avantages_non_contributifs: [minimum_vieillesse, minimum_de_mayotte, majoration_enfants, reversion]
@@ -479,6 +495,7 @@ liquidation:
     age_table: mayotte_2012
     taux_plein: 0.50
     salaire_reference: 25_meilleures_annees
+    nombre_de_meilleures_annees: 12
     decote_par_trimestre: 0.0250
     surcote_par_trimestre: null
     avantages_non_contributifs: [minimum_vieillesse, minimum_de_mayotte, majoration_enfants, reversion]
@@ -503,6 +520,7 @@ liquidation:
     age_table: mayotte_2012
     taux_plein: 0.50
     salaire_reference: 25_meilleures_annees
+    nombre_de_meilleures_annees: 13
     decote_par_trimestre: 0.0250
     surcote_par_trimestre: null
     avantages_non_contributifs: [minimum_vieillesse, minimum_de_mayotte, majoration_enfants, reversion]
@@ -527,6 +545,7 @@ liquidation:
     age_table: mayotte_2012
     taux_plein: 0.50
     salaire_reference: 25_meilleures_annees
+    nombre_de_meilleures_annees: 14
     decote_par_trimestre: 0.0250
     surcote_par_trimestre: null
     avantages_non_contributifs: [minimum_vieillesse, minimum_de_mayotte, majoration_enfants, reversion]
@@ -551,6 +570,7 @@ liquidation:
     age_table: mayotte_2012
     taux_plein: 0.50
     salaire_reference: 25_meilleures_annees
+    nombre_de_meilleures_annees: 15
     decote_par_trimestre: 0.0250
     surcote_par_trimestre: null
     avantages_non_contributifs: [minimum_vieillesse, minimum_de_mayotte, majoration_enfants, reversion]
@@ -576,6 +596,7 @@ liquidation:
     duree_requise_table: [mayotte_2018]
     taux_plein: 0.50
     salaire_reference: 25_meilleures_annees
+    nombre_de_meilleures_annees_par_generation: {1956: 16, 1957: 17, 1958: 18, 1959: 19, 1960: 20, 1961: 21, 1962: 22, 1963: 23, 1964: 24, 1965: 25}
     decote_par_trimestre: 0.0250
     surcote_par_trimestre: null
     avantages_non_contributifs: [minimum_vieillesse, minimum_de_mayotte, majoration_enfants, reversion]
@@ -625,6 +646,7 @@ liquidation:
     duree_requise_table: [mayotte_2018]
     taux_plein: 0.50
     salaire_reference: 25_meilleures_annees
+    nombre_de_meilleures_annees_par_generation: {1956: 16, 1957: 17, 1958: 18, 1959: 19, 1960: 20, 1961: 21, 1962: 22, 1963: 23, 1964: 24, 1965: 25}
     decote_par_trimestre: 0.0250
     surcote_par_trimestre: null
     avantages_non_contributifs: [minimum_vieillesse, minimum_de_mayotte_par_paliers, majoration_enfants, reversion]
@@ -674,6 +696,7 @@ liquidation:
     duree_requise_table: [mayotte_2018]
     taux_plein: 0.50
     salaire_reference: 25_meilleures_annees
+    nombre_de_meilleures_annees_par_generation: {1956: 16, 1957: 17, 1958: 18, 1959: 19, 1960: 20, 1961: 21, 1962: 22, 1963: 23, 1964: 24, 1965: 25}
     decote_par_trimestre: 0.0250
     surcote_par_trimestre: null
     avantages_non_contributifs: [minimum_vieillesse, minimum_de_mayotte_par_paliers, majoration_enfants, reversion]
@@ -724,6 +747,7 @@ liquidation:
     duree_requise_table: [mayotte_2018]
     taux_plein: 0.50
     salaire_reference: 25_meilleures_annees
+    nombre_de_meilleures_annees_par_generation: {1956: 16, 1957: 17, 1958: 18, 1959: 19, 1960: 20, 1961: 21, 1962: 22, 1963: 23, 1964: 24, 1965: 25}
     decote_par_trimestre: 0.0250
     surcote_par_trimestre: null
     avantages_non_contributifs: [minimum_vieillesse, minimum_de_mayotte_par_paliers, majoration_enfants, reversion]
@@ -771,6 +795,7 @@ liquidation:
       avant 1956, quatre de plus par génération jusqu'à 160 pour 1965,
       puis 162 à 172 de 1966 à 1973.
   - du: 2026-09-01
+    au: 2028-01-01
     age_ouverture: 64
     age_taux_plein: 67
     duree_requise_trimestres: 172
@@ -778,6 +803,7 @@ liquidation:
     duree_requise_table: [mayotte_2018]
     taux_plein: 0.50
     salaire_reference: 25_meilleures_annees
+    nombre_de_meilleures_annees_par_generation: {1956: 16, 1957: 17, 1958: 18, 1959: 19, 1960: 20, 1961: 21, 1962: 22, 1963: 23, 1964: 24, 1965: 25}
     decote_par_trimestre: 0.0250
     surcote_par_trimestre: null
     avantages_non_contributifs: [minimum_vieillesse, minimum_de_mayotte_par_paliers, majoration_enfants, reversion]
@@ -824,6 +850,25 @@ liquidation:
       `legislation/duree_requise_regimes_speciaux.csv`) : 120 trimestres
       avant 1956, quatre de plus par génération jusqu'à 160 pour 1965,
       puis 162 à 172 de 1966 à 1973.
+  - du: 2028-01-01
+    age_ouverture: 64
+    age_taux_plein: 67
+    duree_requise_trimestres: 172
+    age_table: mayotte_2026_09
+    duree_requise_table: [mayotte_2018]
+    taux_plein: 0.50
+    salaire_reference: 25_meilleures_annees
+    decote_par_trimestre: 0.0250
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [minimum_vieillesse, minimum_de_mayotte_par_paliers, majoration_enfants, reversion]
+    notes: >-
+      Comme la période qui précède, dont les notes valent ici, sauf le
+      SALAIRE ANNUEL MOYEN, qui revient à vingt-cinq années pour toute
+      génération : la table par génération de l'article 7, II, du décret
+      n° 2003-589 ne vaut que « pour les pensions prenant effet après le
+      31 décembre 2017 et avant le 1er janvier 2028 »
+      (LEGIARTI000033155445). Le régime fondu dans le code de la sécurité
+      sociale au 1er janvier 2028 (ordonnance n° 2026-647) n'est pas porté.
 cotisation:
   # 1987-1990 : la « montée en puissance » des taux jusqu'en 1991 (notice du décret n° 2003-589) n'est pas lue ; 14 %, le taux d'arrivée, en borne haute (fiabilité estimee)
   - du: 1987-01-01

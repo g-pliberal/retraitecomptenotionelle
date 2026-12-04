@@ -349,6 +349,20 @@ champs_periode:
     unite: années
     defaut: null
 
+  nombre_de_meilleures_annees_par_generation:
+    description: >-
+      Le nombre des meilleures années du salaire annuel moyen selon la
+      génération, `{génération: années}` : chaque génération prend le nombre
+      de la plus grande génération écrite qui ne la passe pas, celles d'avant
+      la première le nombre de la première. À Mayotte, pour les pensions
+      prenant effet de 2018 à 2027, « 16 années pour l'assuré né avant
+      1957 » à vingt-quatre pour 1964, vingt-cinq dès 1965 (décret
+      n° 2003-589, article 7, rédaction du 1er janvier 2018). Il prime
+      `salaire_reference`, qui doit être en meilleures années ; absent, ou
+      sans génération connue, ce nombre-là.
+    unite: années
+    defaut: null
+
   liquidee_a_nouveau_le:
     description: >-
       Le jour (AAAA-MM-JJ) où la pension que la période liquide, servie à ce

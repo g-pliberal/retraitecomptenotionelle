@@ -361723,12 +361723,12 @@
      "coefficient_majoration": 1.2709824652515531,
      "fiabilite": "haute",
      "majoration_enfants": 0.0,
-     "mensuel_decembre_2019": 1165.4170622115532,
+     "mensuel_decembre_2019": 1400.5352004493964,
      "minimum_vieillesse": 0.0,
      "par_regime": [
       {
-       "au_depart": 12840.84506641801,
-       "aujourd_hui": 16320.488918429206,
+       "au_depart": 15431.433177156303,
+       "aujourd_hui": 19613.080981866726,
        "coefficient": 1.2709824652515531,
        "fiabilite": "haute",
        "majoration_exceptionnelle": 0.0,
@@ -361737,7 +361737,7 @@
        "relevement_des_exploitants": 0.0
       }
      ],
-     "pension_annuelle": 16320.488918429206,
+     "pension_annuelle": 19613.080981866726,
      "pension_hors_repartition": 0.0
     },
     "annee": 2026,
@@ -361752,8 +361752,8 @@
     "garantie_vieillesse": 9352.306966568165,
     "notionnels": {
      "notionnel_liberal": 12600.0,
-     "notionnel_prospectif": 16320.488918429206,
-     "notionnel_prospectif_employeur": 16320.488918429206,
+     "notionnel_prospectif": 19613.080981866726,
+     "notionnel_prospectif_employeur": 19613.080981866726,
      "notionnel_retroactif": 927.9113673539432,
      "notionnel_retroactif_employeur": 3247.693033431834
     },
@@ -361870,17 +361870,17 @@
      "motif_ouverture": "age_legal",
      "par_regime": [
       {
-       "detail": "SR 25,681.69 € × taux 50.000% × 88/88",
-       "montant": 12840.84506641801,
+       "detail": "SR 30,862.87 € × taux 50.000% × 88/88",
+       "montant": 15431.433177156303,
        "regime": "cssm_mayotte"
       }
      ],
-     "pension_annuelle": 12840.84506641801,
-     "pension_annuelle_euros_constants": 16939.46299164538,
+     "pension_annuelle": 15431.433177156303,
+     "pension_annuelle_euros_constants": 20356.930549385266,
      "pension_hors_repartition": 0.0,
-     "pension_mensuelle": 1070.0704222015008,
-     "taux_remplacement": 0.3702369194102235,
-     "total_contributif": 12840.84506641801
+     "pension_mensuelle": 1285.9527647630252,
+     "taux_remplacement": 0.4449307076009137,
+     "total_contributif": 15431.433177156303
     },
     "notionnel_liberal": {
      "annees_part_employeur": {},
@@ -361943,12 +361943,12 @@
      "rente_capitalisation_obligatoire": 0.0,
      "rente_capitalisation_volontaire": 0.0,
      "taux_remplacement": 0.08895798147057617,
-     "variation_vs_actuel": -0.7597268753956693
+     "variation_vs_actuel": -0.8000632908655786
     },
     "notionnel_prospectif": {
      "annees_part_employeur": {},
-     "capital_droits_acquis": 303932.3393269489,
-     "capital_notionnel": 303932.3393269489,
+     "capital_droits_acquis": 365249.4489608328,
+     "capital_notionnel": 365249.4489608328,
      "capital_par_regime": {
       "cssm_mayotte": 36.479963520000005
      },
@@ -361958,23 +361958,23 @@
      "droits_acquis": null,
      "fiabilite": "estimee",
      "garantie_vieillesse": null,
-     "pension_annuelle": 12840.84506641801,
-     "pension_annuelle_euros_constants": 16939.46299164538,
-     "pension_mensuelle": 1070.0704222015008,
-     "pension_totale": 12840.84506641801,
-     "pension_totale_euros_constants": 16939.46299164538,
-     "pension_totale_mensuelle": 1070.0704222015008,
+     "pension_annuelle": 15431.433177156303,
+     "pension_annuelle_euros_constants": 20356.930549385266,
+     "pension_mensuelle": 1285.9527647630252,
+     "pension_totale": 15431.433177156303,
+     "pension_totale_euros_constants": 20356.930549385266,
+     "pension_totale_mensuelle": 1285.9527647630252,
      "rendement_cumule": 1.0,
      "rente_capitalisation": 0.0,
      "rente_capitalisation_obligatoire": 0.0,
      "rente_capitalisation_volontaire": 0.0,
-     "taux_remplacement": 0.3702369194102235,
+     "taux_remplacement": 0.4449307076009137,
      "variation_vs_actuel": 0.0
     },
     "notionnel_prospectif_employeur": {
      "annees_part_employeur": {},
-     "capital_droits_acquis": 303932.3393269489,
-     "capital_notionnel": 303932.3393269489,
+     "capital_droits_acquis": 365249.4489608328,
+     "capital_notionnel": 365249.4489608328,
      "capital_par_regime": {
       "cssm_mayotte": 127.68
      },
@@ -361984,17 +361984,17 @@
      "droits_acquis": null,
      "fiabilite": "estimee",
      "garantie_vieillesse": null,
-     "pension_annuelle": 12840.84506641801,
-     "pension_annuelle_euros_constants": 16939.46299164538,
-     "pension_mensuelle": 1070.0704222015008,
-     "pension_totale": 12840.84506641801,
-     "pension_totale_euros_constants": 16939.46299164538,
-     "pension_totale_mensuelle": 1070.0704222015008,
+     "pension_annuelle": 15431.433177156303,
+     "pension_annuelle_euros_constants": 20356.930549385266,
+     "pension_mensuelle": 1285.9527647630252,
+     "pension_totale": 15431.433177156303,
+     "pension_totale_euros_constants": 20356.930549385266,
+     "pension_totale_mensuelle": 1285.9527647630252,
      "rendement_cumule": 1.0,
      "rente_capitalisation": 0.0,
      "rente_capitalisation_obligatoire": 0.0,
      "rente_capitalisation_volontaire": 0.0,
-     "taux_remplacement": 0.3702369194102235,
+     "taux_remplacement": 0.4449307076009137,
      "variation_vs_actuel": 0.0
     },
     "notionnel_retroactif": {
@@ -362021,7 +362021,7 @@
      "rente_capitalisation_obligatoire": 0.0,
      "rente_capitalisation_volontaire": 0.0,
      "taux_remplacement": 0.02541654071788421,
-     "variation_vs_actuel": -0.9313506044767983
+     "variation_vs_actuel": -0.9428752830863679
     },
     "notionnel_retroactif_employeur": {
      "annees_part_employeur": {},
@@ -362047,7 +362047,7 @@
      "rente_capitalisation_obligatoire": 0.0,
      "rente_capitalisation_volontaire": 0.0,
      "taux_remplacement": 0.08895798147057617,
-     "variation_vs_actuel": -0.7597268753956693
+     "variation_vs_actuel": -0.8000632908655786
     }
    },
    "unite": {
@@ -362107,12 +362107,12 @@
      "coefficient_majoration": 1.1669991690541694,
      "fiabilite": "haute",
      "majoration_enfants": 0.0,
-     "mensuel_decembre_2019": 1121.4955100748696,
+     "mensuel_decembre_2019": 1300.0715687780475,
      "minimum_vieillesse": 0.0,
      "par_regime": [
       {
-       "au_depart": 13457.946120898436,
-       "aujourd_hui": 15705.411940264257,
+       "au_depart": 15600.85882533657,
+       "aujourd_hui": 18206.189285699184,
        "coefficient": 1.1669991690541694,
        "fiabilite": "haute",
        "majoration_exceptionnelle": 0.0,
@@ -362121,7 +362121,7 @@
        "relevement_des_exploitants": 0.0
       }
      ],
-     "pension_annuelle": 15705.411940264257,
+     "pension_annuelle": 18206.189285699184,
      "pension_hors_repartition": 0.0
     },
     "annee": 2026,
@@ -362136,8 +362136,8 @@
     "garantie_vieillesse": 8537.499163155222,
     "notionnels": {
      "notionnel_liberal": 12600.0,
-     "notionnel_prospectif": 15705.411940264257,
-     "notionnel_prospectif_employeur": 15705.411940264257,
+     "notionnel_prospectif": 18206.189285699184,
+     "notionnel_prospectif_employeur": 18206.189285699184,
      "notionnel_retroactif": 1175.8180394384287,
      "notionnel_retroactif_employeur": 4062.500836844778
     },
@@ -362254,17 +362254,17 @@
      "motif_ouverture": "age_legal",
      "par_regime": [
       {
-       "detail": "SR 26,915.89 € × taux 50.000% × 120/120",
-       "montant": 13457.946120898436,
+       "detail": "SR 31,201.72 € × taux 50.000% × 120/120",
+       "montant": 15600.85882533657,
        "regime": "cssm_mayotte"
       }
      ],
-     "pension_annuelle": 13457.946120898436,
-     "pension_annuelle_euros_constants": 15890.1984993432,
+     "pension_annuelle": 15600.85882533657,
+     "pension_annuelle_euros_constants": 18420.399462728623,
      "pension_hors_repartition": 0.0,
-     "pension_mensuelle": 1121.4955100748696,
-     "taux_remplacement": 0.32727499923445,
-     "total_contributif": 13457.946120898436
+     "pension_mensuelle": 1300.0715687780475,
+     "taux_remplacement": 0.3793870932645652,
+     "total_contributif": 15600.85882533657
     },
     "notionnel_liberal": {
      "annees_part_employeur": {},
@@ -362327,12 +362327,12 @@
      "rente_capitalisation_obligatoire": 0.0,
      "rente_capitalisation_volontaire": 0.0,
      "taux_remplacement": 0.10036045506772837,
-     "variation_vs_actuel": -0.6933451827897397
+     "variation_vs_actuel": -0.7354668705143796
     },
     "notionnel_prospectif": {
      "annees_part_employeur": {},
-     "capital_droits_acquis": 319893.08001830673,
-     "capital_notionnel": 319893.08001830673,
+     "capital_droits_acquis": 370829.7488884977,
+     "capital_notionnel": 370829.7488884977,
      "capital_par_regime": {
       "cssm_mayotte": 86.5277004114
      },
@@ -362342,23 +362342,23 @@
      "droits_acquis": null,
      "fiabilite": "estimee",
      "garantie_vieillesse": null,
-     "pension_annuelle": 13457.946120898436,
-     "pension_annuelle_euros_constants": 15890.1984993432,
-     "pension_mensuelle": 1121.4955100748696,
-     "pension_totale": 13457.946120898436,
-     "pension_totale_euros_constants": 15890.1984993432,
-     "pension_totale_mensuelle": 1121.4955100748696,
+     "pension_annuelle": 15600.85882533657,
+     "pension_annuelle_euros_constants": 18420.399462728623,
+     "pension_mensuelle": 1300.0715687780475,
+     "pension_totale": 15600.85882533657,
+     "pension_totale_euros_constants": 18420.399462728623,
+     "pension_totale_mensuelle": 1300.0715687780475,
      "rendement_cumule": 1.0,
      "rente_capitalisation": 0.0,
      "rente_capitalisation_obligatoire": 0.0,
      "rente_capitalisation_volontaire": 0.0,
-     "taux_remplacement": 0.32727499923445,
+     "taux_remplacement": 0.3793870932645652,
      "variation_vs_actuel": 0.0
     },
     "notionnel_prospectif_employeur": {
      "annees_part_employeur": {},
-     "capital_droits_acquis": 319893.08001830673,
-     "capital_notionnel": 319893.08001830673,
+     "capital_droits_acquis": 370829.7488884977,
+     "capital_notionnel": 370829.7488884977,
      "capital_par_regime": {
       "cssm_mayotte": 266.11379999999997
      },
@@ -362368,17 +362368,17 @@
      "droits_acquis": null,
      "fiabilite": "estimee",
      "garantie_vieillesse": null,
-     "pension_annuelle": 13457.946120898436,
-     "pension_annuelle_euros_constants": 15890.1984993432,
-     "pension_mensuelle": 1121.4955100748696,
-     "pension_totale": 13457.946120898436,
-     "pension_totale_euros_constants": 15890.1984993432,
-     "pension_totale_mensuelle": 1121.4955100748696,
+     "pension_annuelle": 15600.85882533657,
+     "pension_annuelle_euros_constants": 18420.399462728623,
+     "pension_mensuelle": 1300.0715687780475,
+     "pension_totale": 15600.85882533657,
+     "pension_totale_euros_constants": 18420.399462728623,
+     "pension_totale_mensuelle": 1300.0715687780475,
      "rendement_cumule": 1.0,
      "rente_capitalisation": 0.0,
      "rente_capitalisation_obligatoire": 0.0,
      "rente_capitalisation_volontaire": 0.0,
-     "taux_remplacement": 0.32727499923445,
+     "taux_remplacement": 0.3793870932645652,
      "variation_vs_actuel": 0.0
     },
     "notionnel_retroactif": {
@@ -362405,7 +362405,7 @@
      "rente_capitalisation_obligatoire": 0.0,
      "rente_capitalisation_volontaire": 0.0,
      "taux_remplacement": 0.029047534573934098,
-     "variation_vs_actuel": -0.9112442605091099
+     "variation_vs_actuel": -0.9234356279124186
     },
     "notionnel_retroactif_employeur": {
      "annees_part_employeur": {},
@@ -362431,7 +362431,7 @@
      "rente_capitalisation_obligatoire": 0.0,
      "rente_capitalisation_volontaire": 0.0,
      "taux_remplacement": 0.10036045506772837,
-     "variation_vs_actuel": -0.6933451827897397
+     "variation_vs_actuel": -0.7354668705143796
     }
    },
    "unite": {

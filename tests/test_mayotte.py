@@ -993,6 +993,107 @@ def test_une_pension_de_2003_prend_les_cinq_meilleures_annees(simulateur):
         True, 1940) == pytest.approx(_cinq_meilleures(simulateur.macro, 2003, 1), rel=1e-12)
 
 
+# LES ANNÉES DU SALAIRE ANNUEL MOYEN DE 2006 À 2027 (étape 2 du dossier).
+# « A compter de 2006, le nombre d'années est augmenté d'un an tous les deux
+# ans jusqu'en 2009 puis d'une année par an après cette date » (décret
+# n° 2003-589, article 7, II, LEGIARTI000006781026, LEGIARTI000026514457) :
+# 6 en 2006 et 2007, 7 en 2008 et 2009, 8 en 2010, puis un de plus par an,
+# 15 en 2017 (l'exemple de la Cnav de 2013 en prend onze). « Pour les pensions
+# prenant effet après le 31 décembre 2017 et avant le 1er janvier 2028 [...]
+# 16 années pour l'assuré né avant 1957 ; 17 années pour l'assuré né en 1957
+# [...] 24 années pour l'assuré né en 1964 », vingt-cinq dès 1965 (I ;
+# rédaction du 1er janvier 2018, LEGIARTI000033155445). Le modèle en prenait
+# vingt-cinq dès 2006.
+
+ANNEES_A_LA_DATE_D_EFFET = {2006: 6, 2007: 6, 2008: 7, 2009: 7, 2010: 8, 2011: 9,
+                            2012: 10, 2013: 11, 2014: 12, 2015: 13, 2016: 14,
+                            2017: 15}
+
+
+@pytest.mark.parametrize("annee, attendu", sorted(ANNEES_A_LA_DATE_D_EFFET.items()))
+def test_de_2006_a_2017_le_salaire_moyen_prend_une_annee_de_plus(simulateur, annee,
+                                                                 attendu):
+    carriere = _pension_de_l_an_2000()
+    for jour in (f"{annee}-01-01", f"{annee}-12-01"):
+        assert liquider.nombre_d_annees_retenues(
+            simulateur.scenario_actuel, simulateur.catalogue["cssm_mayotte"].a_la_date(jour),
+            carriere, 1940) == attendu, jour
+
+
+@pytest.mark.parametrize("generation, attendu", [
+    (1945, 16), (1956, 16), (1957, 17), (1958, 18), (1960, 20), (1963, 23),
+    (1964, 24), (1965, 25), (1975, 25)])
+@pytest.mark.parametrize("jour", ["2018-01-01", "2020-06-01", "2024-03-01",
+                                  "2026-10-01", "2027-12-01"])
+def test_de_2018_a_2027_le_salaire_moyen_suit_la_generation(simulateur, generation,
+                                                            attendu, jour):
+    carriere = _pension_de_l_an_2000()
+    assert liquider.nombre_d_annees_retenues(
+        simulateur.scenario_actuel, simulateur.catalogue["cssm_mayotte"].a_la_date(jour),
+        carriere, generation) == attendu
+
+
+@pytest.mark.parametrize("generation", [1956, 1960, 1964, 1970])
+def test_des_2028_le_salaire_moyen_revient_a_vingt_cinq_annees(simulateur, generation):
+    """La table vaut « pour les pensions prenant effet [...] avant le 1er
+    janvier 2028 » : au-delà, vingt-cinq années, celles du I."""
+    carriere = _pension_de_l_an_2000()
+    assert liquider.nombre_d_annees_retenues(
+        simulateur.scenario_actuel,
+        simulateur.catalogue["cssm_mayotte"].a_la_date("2028-01-01"),
+        carriere, generation) == 25
+
+
+def _meilleures(macro, salaires: dict, annee_effet: int, mois_effet: int,
+                nombre: int) -> float:
+    """Le salaire annuel moyen des ``nombre`` meilleures années, chacune sous
+    le plafond de Mayotte, revalorisée à la date d'effet."""
+    revalorises = sorted(
+        (min(revenu, macro.plafond_de_cotisations(annee, mayotte=True))
+         * macro.coefficient_revalorisation_portee_au_compte(annee, annee_effet, mois_effet)
+         for annee, revenu in salaires.items()), reverse=True)
+    return sum(revalorises[:nombre]) / nombre
+
+
+def _carriere_de_mayotte(naissance: int, salaires: dict, age: int) -> Carriere:
+    return Carriere.depuis_lignes(
+        naissance, "F", [AnneeCarriere(annee=annee, revenu=revenu, affiliation=STATUT,
+                                       trimestres_valides=4)
+                         for annee, revenu in salaires.items()],
+        age_liquidation=age, mois_naissance=1, jour_naissance=15)
+
+
+def test_une_pension_de_2010_prend_les_huit_meilleures_annees(simulateur):
+    """Née en janvier 1950, 3 000 € de 1987 à 2001 puis 5 000 € jusqu'en 2009,
+    partie à soixante ans en 2010 : les huit années à 5 000 €, et non
+    vingt-cinq, qui prendraient quinze années à 3 000 €."""
+    salaires = {**{a: 3_000.0 for a in range(1987, 2002)},
+                **{a: 5_000.0 for a in range(2002, 2010)}}
+    carriere = _carriere_de_mayotte(1950, salaires, 60)
+    effet = date_d_effet(carriere)
+    assert effet.startswith("2010-")
+    periode = simulateur.catalogue["cssm_mayotte"].a_la_date(effet)
+    assert liquider.salaire_de_reference(
+        simulateur.scenario_actuel, "cssm_mayotte", carriere, periode, 2010,
+        True, 1950) == pytest.approx(_meilleures(
+            simulateur.macro, salaires, 2010, carriere.mois_liquidation, 8), rel=1e-12)
+
+
+def test_une_pension_de_2020_prend_dix_huit_annees_pour_la_generation_1958(simulateur):
+    """Née en janvier 1958, 3 000 € de 1987 à 1999, 8 000 € de 2000 à 2019,
+    partie à soixante-deux ans en 2020 : les dix-huit meilleures années."""
+    salaires = {**{a: 3_000.0 for a in range(1987, 2000)},
+                **{a: 8_000.0 for a in range(2000, 2020)}}
+    carriere = _carriere_de_mayotte(1958, salaires, 62)
+    effet = date_d_effet(carriere)
+    assert effet.startswith("2020-")
+    periode = simulateur.catalogue["cssm_mayotte"].a_la_date(effet)
+    assert liquider.salaire_de_reference(
+        simulateur.scenario_actuel, "cssm_mayotte", carriere, periode, 2020,
+        True, 1958) == pytest.approx(_meilleures(
+            simulateur.macro, salaires, 2020, carriere.mois_liquidation, 18), rel=1e-12)
+
+
 @pytest.fixture(scope="module")
 def pension_de_l_an_2000(simulateur):
     carriere = _pension_de_l_an_2000()

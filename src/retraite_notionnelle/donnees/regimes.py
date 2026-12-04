@@ -989,6 +989,11 @@ class PeriodeRegime:
     #: n° 87-175, article 9 ; décret n° 2003-589, article 7, II). ``None`` :
     #: celui que dit ``salaire_reference``.
     nombre_de_meilleures_annees: int | None = None
+    #: Le même nombre selon la génération, ``((génération, années), …)`` par
+    #: génération croissante : les pensions de Mayotte de 2018 à 2027 (décret
+    #: n° 2003-589, article 7, II, rédaction du 1er janvier 2018). ``()`` :
+    #: aucune table.
+    nombre_de_meilleures_annees_par_generation: tuple[tuple[int, int], ...] = ()
     #: Le jour où la pension servie est liquidée à nouveau aux règles de ce
     #: jour, si c'est plus favorable : les pensions de Mayotte au 1er janvier
     #: 2003 (ordonnance n° 2002-411, article 21, I). ``None`` : jamais.
@@ -2749,6 +2754,9 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
     "nombre_de_meilleures_annees": lambda p, lieu: (
         None if p.get("nombre_de_meilleures_annees") is None
         else int(p["nombre_de_meilleures_annees"])),
+    "nombre_de_meilleures_annees_par_generation": lambda p, lieu: tuple(sorted(
+        (int(generation), int(annees)) for generation, annees in
+        (p.get("nombre_de_meilleures_annees_par_generation") or {}).items())),
     "liquidee_a_nouveau_le": lambda p, lieu: _jour_du_champ(
         p.get("liquidee_a_nouveau_le"), "liquidee_a_nouveau_le", lieu),
 }

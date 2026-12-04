@@ -301,15 +301,6 @@ approximations:
     plus de carrière dans le régime : leur minimum de 1987 à 2002, avec soixante
     trimestres, faute du SMIG de ces années ; avant soixante ans sans 120 trimestres, le
     modèle sert une pension que le droit ne sert pas encore
-- version: duree_a_la_generation
-  ecart: >-
-    Le salaire annuel moyen se calcule sur seize à vingt-quatre années pour les
-    générations 1956 à 1964, quand la fiche de régime en prend vingt-cinq ; de même sur
-    six à quinze années de 2006 à 2017 (décret n° 2003-589, article 7, II), la fiche de
-    régime n'en portant cinq que de 2003 à 2005.
-  effet: >-
-    non mesuré ; les assurés nés avant 1965 liquidant de 2018 à 2027, dont le salaire
-    moyen simulé compte jusqu'à neuf années faibles de trop
 - version: [decret_de_1987, ordonnance_de_2002, duree_a_la_generation]
   ecart: >-
     Le SMIG de Mayotte n'est une série du dépôt que depuis 2002, et le plafond de la

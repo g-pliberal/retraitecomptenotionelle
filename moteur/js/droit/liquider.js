@@ -3415,11 +3415,25 @@ export function liquideeANouveau(moteur, code, carriere, le, trimestres, trimest
  */
 export function nombreDAnneesRetenues(moteur, periode, carriere, generation,
   enfantsMajores = 0) {
-  // LES CINQ MEILLEURES ANNÉES DE MAYOTTE, de 1987 à 2005 (décret n° 87-175,
-  // article 9 ; décret n° 2003-589, article 7, II) : le nombre que la période
+  // LES MEILLEURES ANNÉES DE MAYOTTE, de 1987 à 2017, cinq jusqu'en 2005
+  // (décret n° 87-175, article 9 ; décret n° 2003-589, article 7, II) : le
+  // nombre que la période
   // écrit prime celui de `salaire_reference`.
   if (periode.nombre_de_meilleures_annees != null) {
     return periode.nombre_de_meilleures_annees;
+  }
+  // DE 2018 À 2027, À LA GÉNÉRATION (décret n° 2003-589, article 7, II,
+  // rédaction du 1er janvier 2018) : « 16 années pour l'assuré né avant
+  // 1957 », une de plus par génération, vingt-cinq dès 1965.
+  const table = periode.nombre_de_meilleures_annees_par_generation;
+  if (table && table.length > 0 && generation !== null) {
+    let annees = table[0][1];
+    for (const [depuis, nombre] of table) {
+      if (Math.floor(generation) >= depuis) {
+        annees = nombre;
+      }
+    }
+    return annees;
   }
   let annees = periode.salaire_reference === "10_meilleures_annees" ? 10 : 25;
   if (periode.salaire_reference_par_generation && generation !== null) {
