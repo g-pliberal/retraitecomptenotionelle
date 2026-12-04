@@ -1,21 +1,21 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: rouge
-sources: 9f3c0794b066a0b8737f8950340393f1598b9176
-date: 2026-12-04T13:00:49Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47335992248
+sources: 1de548b4fb30fff3dc9db36c48134593e7927f5b
+date: 2026-12-04T13:24:24Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47339005958
 echecs:
   - "FAILED tests/test_web.py::test_une_page_depliee_tient_son_budget[/avantages] - AssertionError: /avantages : 7776 mots tout déplié, 7770 au plus"
   - "FAILED tests/test_avantages.py::test_toute_ligne_sans_montant_dit_pourquoi - AssertionError: dispositifs sans montant ET sans raison écrite : pension_majoree_reference, majoration_retraite_proportionnelle"
 presomptions: vert
 durees:
-  fabrique: 540
-  suite: 584
-  tranche_1: 365
-  tranche_2: 291
-  tranche_3: 280
-  tranche_4: 584
-  garde: 232
+  fabrique: 750
+  suite: 529
+  tranche_1: 367
+  tranche_2: 442
+  tranche_3: 268
+  tranche_4: 529
+  garde: 202
 bouge:
   temoins: 74 sur 988
   plus_grand_ecart: "statut_salarie_mayotte_1955, scénario 2 : 2 900 € → 1 194 € par an (−58,82 %)"
