@@ -9616,7 +9616,9 @@ def test_la_crpn_decote_par_la_duree_seule_jusqu_a_soixante_ans(simulateur):
         recente = _periode(simulateur, code, 2026)
         assert recente.decote_par_la_duree_seule
         assert recente.age_taux_plein == pytest.approx(60.0)
-        assert recente.taux_cotisation_retraite == pytest.approx(0.2130 * 1.11, abs=1e-5)
+        # 21,30 % appelé à 111 %, chaque part arrondie au centième comme la
+        # caisse le fait : 8,51 % et 15,13 % (notice des cotisations 2026).
+        assert recente.taux_cotisation_retraite == pytest.approx(0.0851 + 0.1513, abs=1e-5)
         assert liquider.trimestres_de_decote(scenario,
             recente, carriere, 100, 120, 57.0, 60.0) == pytest.approx(20.0)
         assert liquider.trimestres_de_decote(scenario,

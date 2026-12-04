@@ -22,10 +22,10 @@ ecrit:
 dates_qui_decident:
 - revenu.annee
 effet: >-
-  Les navigants en activité, sur la cotisation qui alimente leur compte : la fiche de
-  régime porte 21,832 % de 2012 à 2015 et 22,365 % de 2016 à 2025, quand le texte et la
-  caisse appellent 21,51 % en 2012, 23,33 % en 2022, 23,43 % en 2023 et 23,64 % en 2024
-  et 2025, soit 5,4 % de cotisation en moins dans le modèle ces deux années.
+  Les navigants en activité, sur la cotisation qui alimente leur compte : depuis le 4
+  décembre 2026, la fiche de régime porte le taux appelé de chaque exercice, arrondi
+  comme le texte le veut, de 21,51 % en 2012 à 23,64 % depuis 2024 ; restent supposés
+  les 105 % de 2017 à 2021 et l'appel d'avant 2012.
 sources:
   lu_le: 2026-11-24
   prochaine_relecture: 2027-06-30
@@ -568,24 +568,16 @@ approximations:
   effet: >-
     non mesuré : à N = 5, la formule de 2005 appelle 105 % et la cotisation de 18,9 %, 5 %
     au-dessus de celle du modèle
-- version: appel_croissant_de_2012
+- version: appel_selon_le_fonds_de_2016
   ecart: >-
-    La fiche de régime porte 21,832 % chacune des années 2012 à 2015, l'appel moyen de
-    102,5 % ; le texte appelle 101 % à 104 %, un point de plus chaque année, et arrondit
-    chaque part au centième.
+    La fiche de régime porte de 2017 à 2021 les 105 % que le texte écrit pour
+    l'exercice 2016 (8,05 % et 14,31 %, 22,36 %), faute des taux que le conseil
+    d'administration a fixés (sources.a_relire). Le texte ne prévoyant qu'une hausse
+    d'un point au plus par an, les 109,5 % de 2022 supposent au moins 108,5 % en 2021,
+    107,5 % en 2020, 106,5 % en 2019 et 105,5 % en 2018, si le taux n'a jamais baissé.
   effet: >-
-    calculé le 24 novembre 2026 : 21,51 % en 2012, 21,72 % en 2013, 21,94 % en 2014 et
-    22,15 % en 2015 ; la cotisation du modèle est de 1,5 % trop haute en 2012 et de 1,4 %
-    trop basse en 2015
-- version: [appel_selon_le_fonds_de_2016, cent_onze_pour_cent_de_2024]
-  ecart: >-
-    La fiche de régime porte 105 % de 2016 à 2025 (22,365 %), et 111 % depuis 2026 sans
-    l'arrondi au centième de chaque part ; le texte appelle 111 % depuis l'exercice 2024,
-    et la caisse a appelé 109,5 % en 2022 et 110 % en 2023.
-  effet: >-
-    calculé le 24 novembre 2026 : 23,33 % en 2022, 23,43 % en 2023, 23,64 % en 2024 et
-    2025, quand le modèle porte 22,365 % : 4,1 %, 4,5 % et 5,4 % de cotisation en moins,
-    sur le compte notionnel qu'elle alimente ; en 2026, 23,643 % contre 23,64 %
+    non mesuré : à 108,5 % en 2021, la cotisation serait de 23,11 % (8,32 % et
+    14,79 %), 3,4 % au-dessus de celle du modèle
 reformes:
 - navigants_1984
 - navigants_1995
@@ -594,11 +586,11 @@ reformes:
 - navigants_2024
 code:
   moteur: >-
-    la fiche de régime porte, période par période, un taux unique
-    (`taux_cotisation_retraite`), le taux de base multiplié par un taux d'appel moyen, et
-    sa part salariale ; `ConstructeurCompte.tauxEffectif` le lit pour la cotisation qui
-    alimente le compte notionnel. Les versions ne sont pas lues par le moteur : ni
-    l'appel de chaque exercice, ni l'arrondi au centième.
+    la fiche de régime porte, exercice par exercice depuis 2012, un taux unique
+    (`taux_cotisation_retraite`), la somme des deux parts appelées et arrondies au
+    centième, et sa part salariale ; `ConstructeurCompte.tauxEffectif` le lit pour la
+    cotisation qui alimente le compte notionnel. tests/test_crpn_taux_d_appel.py tient
+    chaque exercice de 2012 à 2027 contre le texte et le rapport de gestion de 2023.
   javascript: >-
     moteur/js/compte.js : ConstructeurCompte.tauxEffectif
   parametres: >-
@@ -611,7 +603,7 @@ code:
     legislation/crpn_par_version.csv : parametre, cle, cle_fin, valeur ;
     regimes/crpnpac.yaml, regimes/crpnpac_tranche_2.yaml : taux_cotisation_retraite,
     part_salariale, assiette
-  tests: [tests/test_crpn_par_version.py]
+  tests: [tests/test_crpn_par_version.py, tests/test_crpn_taux_d_appel.py]
 historique:
 - >-
   2026-11-24 — la fiche naît (note de décision 0009) : la cotisation et son taux d'appel,
@@ -619,3 +611,7 @@ historique:
   l'année des revenus ; les taux d'appel écrits sont dans legislation/crpn_par_version.csv,
   que lit scripts/fetch/dila_legi_crpn.py, et ceux de 2022 à 2026 se lisent aux rapports
   et à la notice de la caisse.
+- >-
+  2026-12-04 — la fiche de régime suit le taux appelé de chaque exercice : 101 % à 104 %
+  de 2012 à 2015, 109,5 % en 2022, 110 % en 2023, 111 % depuis 2024, chaque part
+  arrondie au centième ; 105 % reste supposé de 2017 à 2021.
