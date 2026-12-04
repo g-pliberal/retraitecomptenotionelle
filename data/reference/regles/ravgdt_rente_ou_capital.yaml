@@ -1,0 +1,832 @@
+schema_version: 1
+id: ravgdt_rente_ou_capital
+# Proposée le 24 novembre 2026 (fiche neuve). Elle reprend la part « allocation » de l'ancienne
+# fiche ravgdt_allocation_viagere, que choisit la date d'effet.
+intitule: >-
+  L'allocation viagère du gérant de débit de tabac vaut ses points multipliés par la valeur de
+  service du point ; sous cinquante points, un remboursement jusqu'en 1974 ; un minimum de points
+  depuis 1975 (150, 155 en 1977, 300 en 1982) ; depuis 1982, de six à quinze ans de services, un
+  prorata de quinzièmes et, sous 300 points, un capital unique de dix annuités, étendus en 1991 à
+  moins de six ans ; depuis 2006, une rente avec quinze ans (400 points au moins) ou de sept à
+  quinze ans au-delà de 300 points, un capital sinon. Jusqu'aux demandes de 1981, le gérant sans
+  droit pouvait se faire rembourser ses points.
+domaine: points
+regimes: [gerants_debits_tabac]
+etape: liquider_chaque_regime
+face: droit
+etat: approchee
+lit:
+- les points tabac du compte (ravgdt_allocation_viagere)
+- la durée de services, en années complètes
+- la valeur de service du point à la date d'effet, puis à chaque échéance
+  (tables/ravgdt_valeur_de_service.csv)
+- le coefficient de réduction de ravgdt_age_et_reduction
+ecrit:
+- l'allocation annuelle du gérant, ou son capital unique
+dates_qui_decident:
+- liquidation.date_effet
+# La date d'effet choisit la version, et la valeur de service de la première échéance ;
+# l'échéance (pension.echeance) choisit ensuite la valeur de service de chaque paiement, révisée
+# au 1er juillet.
+versions:
+- id: points_par_valeur_du_point_de_1963
+  statut: lue
+  textes:
+  - id: LEGIARTI000006787893
+    article: arrêté du 13 novembre 1963, art. 16, rédaction d'origine
+    en_vigueur: 1963-11-21
+    citation: >-
+      « Les allocations servies aux bénéficiaires du régime sont égales au produit du nombre des
+      points "tabac" accumulés par la valeur du point d'allocation viagère »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006787896
+    article: arrêté du 13 novembre 1963, art. 17, rédaction d'origine
+    en_vigueur: 1963-11-21
+    citation: >-
+      « Cette valeur s'établit à 1 F pour l'année 1963. Pour chacune des années suivantes, cette
+      valeur est déterminée en tenant compte d'un coefficient appliqué au chiffre de l'année 1963
+      et représenté par le rapport suivant : Moyenne arithmétique des remises totales des dix
+      dernières années / Remises totales de l'année 1962 »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006787921
+    article: arrêté du 13 novembre 1963, art. 23, rédaction d'origine
+    en_vigueur: 1963-11-21
+    citation: >-
+      « Ce droit est réservé aux gérants qui ont exercé leurs fonctions pendant au moins trois
+      années. Le remboursement qui ne peut intervenir avant l'âge de soixante-cinq ans est égal à
+      cinq fois le produit du nombre de points "tabac" inscrits au compte de l'intéressé multiplié
+      par la valeur du point d'allocation afférente à l'année précédant la date de liquidation »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006787919
+    article: arrêté du 13 novembre 1963, art. 22, rédaction d'origine
+    en_vigueur: 1963-11-21
+    citation: >-
+      « Les allocations sont payées trimestriellement et d'avance au début de chaque trimestre
+      civil »
+    lu_le: 2026-11-24
+  # L'article 24 d'origine, que LEGI ne porte pas, lu au Journal officiel : `id` est la clé de la
+  # transcription (textes_apportes/<id>.md, à verser sous data/reference/textes/apportes/).
+  - id: arrete_1963_11_13_ravgdt
+    article: >-
+      arrêté du 13 novembre 1963, art. 24, rédaction d'origine, Journal officiel du 21 novembre
+      1963, p. 10377, transcrit dans data/reference/textes/apportes/arrete_1963_11_13_ravgdt.md
+    en_vigueur: 1963-11-21
+    publie_le: 1963-11-21
+    citation: >-
+      « est inférieur à cinquante, il n'est pas versé d'allocation, mais ces points donnent lieu à
+      remboursement. Pour le gérant et la veuve, la valeur de remboursement est égale à cinq fois
+      le produit du nombre de points « tabac » par la valeur du point d'allocation afférente à
+      l'année précédant la date de liquidation »
+    lu_le: 2026-11-29
+  nee_de: LEGIARTI000006787893
+  bornes:
+    liquidation.date_effet: [null, 1971-01-13]
+  # Borne de fin lue : l'arrêté du 4 janvier 1971 (Journal officiel du 13 janvier 1971) récrit
+  # l'article 23 sans date d'application, donc à sa publication, et l'article 24 pour les
+  # « demandes produites postérieurement au 31 décembre 1970 », dont la première date d'effet est
+  # le 1er avril 1971 : une date d'effet du 1er janvier 1971 garde la rédaction de 1963 des deux.
+  contenu:
+    droit: >-
+      l'allocation annuelle vaut les points multipliés par la valeur du point de l'année, payée
+      par trimestre d'avance ; le gérant qui cesse sans remplir les conditions de l'article 11
+      (quinze ans), s'il a exercé trois ans, reçoit à soixante-cinq ans, une fois, cinq fois ses
+      points multipliés par la valeur du point de l'année précédente, et perd tout droit pour son
+      conjoint et ses enfants. Sous cinquante points au compte, aucune allocation : le gérant ou sa
+      veuve reçoit une fois cinq fois ses points multipliés par la valeur du point de l'année
+      précédente, l'orphelin de père et de mère autant de fois ce produit qu'il lui reste d'années
+      jusqu'à sa majorité ; versé au gérant, ce remboursement éteint les droits des siens
+    valeur_du_point: >-
+      1 F pour 1963 ; ensuite, 1 F multiplié par la moyenne des remises totales des dix dernières
+      années divisée par les remises totales de 1962 : les valeurs annuelles ne sont pas lues
+    parametres:
+      coefficient_du_remboursement: 5
+      duree_minimale_du_remboursement_annees: 3
+      age_du_remboursement: 65
+      seuil_du_remboursement_des_petits_comptes_points: 50
+      coefficient_du_remboursement_des_petits_comptes: 5
+  exemples: aucun trouvé
+  exemples_cherches: Légifrance (rédaction de 1964) ; aucun exemple publié
+- id: remboursement_a_coefficients
+  statut: lue
+  textes:
+  - id: LEGIARTI000006787922
+    article: arrêté du 13 novembre 1963, art. 23, rédaction du 13 janvier 1971
+    en_vigueur: 1971-01-13
+    citation: >-
+      « a) Trois ans au moins si sa cessation d'activité est intervenue avant le 31 décembre 1970
+      et après son soixantième anniversaire ; b) Six ans au moins si sa cessation d'activité est
+      intervenue après le 31 décembre 1970 ou avant son soixantième anniversaire » ; « affecté du
+      coefficient : Cinq, pour les gérants visés en a ci-dessus ; Deux, pour les gérants visés en
+      b ci-dessus et dont les services cotisés sont inférieurs à dix ans ; Cinq, pour les gérants
+      visés en b ci-dessus et dont les services cotisés sont au moins égaux à dix ans »
+    lu_le: 2026-11-24
+  - id: arrete_1971_01_04_ravgdt
+    article: >-
+      arrêté du 4 janvier 1971, art. 4 (article 24), 5 et 6 (article 23), Journal officiel du
+      13 janvier 1971, p. 475 et 476, transcrit dans
+      data/reference/textes/apportes/arrete_1971_01_04_ravgdt.md
+    en_vigueur: 1971-01-13
+    publie_le: 1971-01-13
+    citation: >-
+      « Pour le gérant ou sa veuve, la valeur du remboursement est égale à dix fois le produit du
+      nombre de points tabac inscrit à leur compte respectif par la valeur du point d'allocation en
+      vigueur à la date de liquidation » ; « sont applicables aux demandes produites
+      postérieurement au 31 décembre 1970 »
+    lu_le: 2026-11-29
+  nee_de: LEGIARTI000006787922
+  bornes:
+    liquidation.date_effet: [1971-01-13, 1975-01-01]
+  # Bornes lues : le début, celui de la version de 1963 ; la fin, l'arrêté du 18 octobre 1974, qui
+  # remplace le remboursement des petits comptes par un minimum de points pour les liquidations
+  # à partir du 1er janvier 1975 (version minimum_de_150_points). L'article 23 de 1971 vaut, lui,
+  # jusqu'au 1er janvier 1978.
+  contenu:
+    droit: >-
+      l'allocation comme en 1963 ; le remboursement des points du gérant sans droit, à soixante-
+      cinq ans, porte sur les seuls points des remises soumises à cotisation, après trois ou six
+      ans de cotisation selon la date et l'âge de la cessation, à cinq ou deux fois les points
+      multipliés par la valeur du point de l'année précédente ; il supprime tout droit ultérieur
+      sur ces services, ceux du conjoint compris. Sous cinquante points au compte, pour les
+      demandes produites après le 31 décembre 1970, le gérant ou sa veuve reçoit dix fois ses
+      points multipliés par la valeur du point en vigueur à la liquidation, l'orphelin deux fois ce
+      produit par année qui lui reste jusqu'à sa majorité
+    parametres:
+      coefficients_du_remboursement:
+        cessation_avant_1971_apres_60_ans: 5
+        cessation_depuis_1971_ou_avant_60_ans_moins_de_10_ans: 2
+        cessation_depuis_1971_ou_avant_60_ans_au_moins_10_ans: 5
+      seuil_du_remboursement_des_petits_comptes_points: 50
+      coefficient_du_remboursement_des_petits_comptes: 10
+  exemples: aucun trouvé
+  exemples_cherches: Légifrance (rédaction de 1976) ; aucun exemple publié
+- id: minimum_de_150_points
+  statut: lue
+  textes:
+  - id: arrete_1974_10_18_ravgdt
+    article: >-
+      arrêté du 18 octobre 1974, art. 4 (article 24), Journal officiel du 3 novembre 1974,
+      p. 11151, transcrit dans data/reference/textes/apportes/arrete_1974_10_18_ravgdt.md
+    en_vigueur: 1975-01-01
+    publie_le: 1974-11-03
+    citation: >-
+      « Les dispositions qui précèdent s'appliquent aux prestations dont la liquidation doit
+      intervenir avant le 31 décembre 1974, date après laquelle elles sont remplacées par les
+      règles qui suivent » ; « A compter du 1er janvier 1975, tout participant satisfaisant aux
+      conditions fixées par les articles 11 et 19 et dont le total des points tabac est inférieur
+      ou au plus égal à 150 bénéficie d'une allocation dont les arrérages sont calculés sur la base
+      d'un minimum de 150 points tabac »
+    lu_le: 2026-11-29
+  - id: arrete_1977_11_15_ravgdt
+    article: >-
+      arrêté du 15 novembre 1977, art. 2 (article 24), Journal officiel, numéro complémentaire du
+      14 décembre 1977, p. 8291 et 8292, transcrit dans
+      data/reference/textes/apportes/arrete_1977_11_15_ravgdt.md
+    en_vigueur: 1977-01-01
+    publie_le: 1977-12-14
+    citation: >-
+      « A compter du 1er janvier 1977, le total de 150 points tabac mentionné à l'alinéa qui précède
+      est porté à 155 points »
+    lu_le: 2026-11-29
+  nee_de: arrete_1974_10_18_ravgdt
+  bornes:
+    liquidation.date_effet: [1975-01-01, 1978-01-01]
+  # Bornes lues : « A compter du 1er janvier 1975 » (arrêté du 18 octobre 1974) ; l'article 23
+  # change « avec effet du 1er janvier 1978 » (arrêté du 15 novembre 1977), dans la version
+  # suivante, qui garde le minimum de 155 points.
+  contenu:
+    droit: >-
+      l'allocation comme en 1963, sur 150 points au moins pour le gérant qui remplit les
+      conditions des articles 11 et 19, sur 155 points à compter du 1er janvier 1977 ; le
+      remboursement des petits comptes disparaît. Le remboursement des points du gérant sans droit
+      (article 23) reste celui de 1971
+    parametres:
+      minimum_de_points: {1975-01-01: 150, 1977-01-01: 155}
+      coefficients_du_remboursement: ceux de remboursement_a_coefficients
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    les arrêtés du 18 octobre 1974 et du 15 novembre 1977 lus au Journal officiel ; aucun exemple
+    publié
+  # Cas posé à la main : quinze ans de services et 120 points au compte. Une allocation qui prend
+  # effet le 1er avril 1977 se sert sur 155 points, 29,2 % de plus ; au 1er octobre 1974, sur 120.
+- id: remboursement_et_epoux_successifs_de_1978
+  statut: lue
+  textes:
+  - id: LEGIARTI000006787923
+    article: arrêté du 13 novembre 1963, art. 23, I et III, rédaction du 1er janvier 1978
+    en_vigueur: 1978-01-01
+    citation: >-
+      « Le remboursement de points prévu au présent article est effectué en un versement unique et
+      supprime, pour ce gérant, tout droit ultérieur éventuel à une quelconque prestation du régime
+      prenant ces mêmes services en considération » ; « Lorsque deux époux se sont succédé dans la
+      gestion d'un débit sans que ni l'un ni l'autre ait été crédité du minimum d'ancienneté requis
+      pour ouvrir droit à allocation mais que celui ayant été gérant en premier a exercé au moins
+      pendant dix ans et qu'en ajoutant la durée de gestion des deux conjoints on obtient une
+      ancienneté totale de services au moins égale à quinze ans, le conjoint ayant exercé en second
+      peut prétendre à une allocation proportionnelle à ses seuls services propres » ; « L'époux qui
+      a été gérant en premier est décédé en activité »
+    lu_le: 2026-11-24
+  - id: arrete_1977_11_15_ravgdt
+    article: >-
+      arrêté du 15 novembre 1977, art. 2 (article 24) et 3 (articles 20 et 23), Journal officiel,
+      numéro complémentaire du 14 décembre 1977, p. 8291 et 8292, transcrit dans
+      data/reference/textes/apportes/arrete_1977_11_15_ravgdt.md
+    en_vigueur: 1978-01-01
+    publie_le: 1977-12-14
+    citation: >-
+      « Les articles 20 et 23 du règlement intérieur du régime sont modifiés ainsi qu'il suit avec
+      effet du 1er janvier 1978 » ; « le total de 150 points tabac mentionné à l'alinéa qui précède
+      est porté à 155 points »
+    lu_le: 2026-11-29
+  # L'arrêté du 30 décembre 1980, que LEGI ne porte pas, lu au Journal officiel (numéro
+  # complémentaire du 22 janvier 1981).
+  - id: arrete_1980_12_30_ravgdt
+    article: >-
+      arrêté du 30 décembre 1980, art. 1er (article 17), Journal officiel, numéro complémentaire du
+      22 janvier 1981, p. 802, transcrit dans
+      data/reference/textes/apportes/arrete_1980_12_30_ravgdt.md
+    en_vigueur: 1981-01-01
+    publie_le: 1981-01-22
+    citation: >-
+      « Moyenne arithmétique des remises totales des six dernières années » ; « Cette modification
+      prendra effet à partir de 1981 »
+    lu_le: 2026-11-29
+  nee_de: LEGIARTI000006787923
+  bornes:
+    liquidation.date_effet: [1978-01-01, 1982-01-01]
+  # Bornes lues : les articles 20 et 23 changent « avec effet du 1er janvier 1978 » (arrêté du
+  # 15 novembre 1977) ; l'arrêté du 10 novembre 1981 porte le minimum à 300 points « A compter du
+  # 1er janvier 1982 » (version suivante). Ses rédactions des articles 16 et 23 valent à sa
+  # publication, le 20 novembre 1981 : aucune date d'effet ne tombe entre ce jour et le 1er janvier
+  # 1982 (article 13).
+  contenu:
+    droit: >-
+      l'allocation comme en 1963, sur 155 points au moins (article 24, rédaction de 1977) ; le
+      remboursement des points comme en 1971, qui ne supprime plus que les droits du gérant
+      lui-même (son conjoint survivant : ravgdt_reversion) ; quand deux époux se sont succédé à la
+      gérance sans que l'un ou l'autre ait quinze ans de services, le premier ayant géré dix ans au
+      moins et les deux, ensemble, quinze ans, le second a une allocation proportionnelle à ses
+      seuls services propres, si le premier gérait sous des contrats conclus avec les deux époux
+      (règle en vigueur jusqu'à la fin de 1963) ou est mort en activité. La valeur du point suit, à
+      partir de 1981, la moyenne des remises totales des six dernières années, non plus des dix
+      dernières, divisée par les remises totales de 1962
+    parametres:
+      minimum_de_points: 155
+      coefficients_du_remboursement: ceux de remboursement_a_coefficients
+      allocation_du_second_epoux:
+        services_minimum_du_premier_annees: 10
+        services_minimum_des_deux_annees: 15
+        base: les seuls services propres du second
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    Légifrance (rédaction de 1980) ; les arrêtés du 15 novembre 1977 et du 30 décembre 1980 lus au
+    Journal officiel ; aucun exemple publié
+- id: minimum_de_300_points_et_quinziemes_de_1982
+  statut: lue
+  textes:
+  # L'arrêté du 10 novembre 1981, que LEGI ne porte pas, lu au Journal officiel (numéro
+  # complémentaire du 20 novembre 1981).
+  - id: arrete_1981_11_10_ravgdt
+    article: >-
+      arrêté du 10 novembre 1981, art. 1er (article 16), 2, 2° (article 24) et 4 (article 23, III
+      et IV), Journal officiel, numéro complémentaire du 20 novembre 1981, p. 10131 et 10132,
+      transcrit dans data/reference/textes/apportes/arrete_1981_11_10_ravgdt.md
+    en_vigueur: 1981-11-20
+    publie_le: 1981-11-20
+    citation: >-
+      « Pour les bénéficiaires dont le compte est crédité d'au moins quinze ans de services, les
+      allocations annuelles servies sont égales au produit du nombre de « points tabac » accumulés
+      par la valeur du point d'allocation viagère » ; « Les gérants dont le compte est crédité d'au
+      moins six ans mais de moins de quinze ans de gestion et auxquels une requête antérieure n'a
+      pas ouvert droit à une autre prestation du régime peuvent obtenir, sur demande produite après
+      le 1er janvier 1982, une allocation annuelle calculée sur la base d'autant de quinzièmes des
+      points tabac acquis qu'ont été effectuées d'années de services complètes » ; « A compter du
+      1er janvier 1982 » ; « Lorsque le total des points tabac inscrits au compte d'un gérant ayant
+      accompli au moins quinze ans de services est inférieur à 300, l'allocation allouée est
+      calculée sur la base d'un minimum de 300 points » ; « Lorsque le total des points tabac
+      inscrits au compte d'un gérant ayant accompli au moins six ans mais moins de quinze ans de
+      services est inférieur à 300, il est substitué à l'allocation qui résulterait de ses points
+      un versement unique égal à dix fois cette allocation annuelle » ; « Il est de même substitué
+      un versement unique égal à dix annuités de l'allocation complémentaire due en application des
+      dispositions de l'article 23 du règlement intérieur lorsque cette allocation devrait donner
+      lieu au paiement d'une rente calculée sur moins de 150 points tabac » ; « Dans tous les cas
+      où il est effectué, ce versement unique supprime, pour le bénéficiaire et ses ayants droit,
+      tout droit ultérieur à une quelconque prestation du régime prenant ces mêmes services en
+      considération » ; « sous le lien de contrats conclus avec les deux époux conformément à la
+      réglementation restée en vigueur jusqu'à la fin de l'année 1963 » ; « le conjoint ayant
+      exercé en second peut prétendre à une allocation complémentaire égale annuellement au produit
+      du nombre de points tabac inscrits à son compte par la valeur du point d'allocation viagère »
+      ; « Les prestations prévues aux alinéas I et II du présent article 23 seront attribuées au vu
+      des seules demandes produites à cet effet jusqu'au 31 décembre 1981 inclus »
+    lu_le: 2026-11-29
+  - id: LEGIARTI000006787897
+    article: arrêté du 13 novembre 1963, art. 17, rédaction de l'arrêté du 23 février 1983
+    en_vigueur: 1983-03-12
+    citation: >-
+      « Rémises totales des six dernières années x 0,19 / Remises totales de l'année 1962. Cette
+      modification prendra effet à partir de 1983 »
+    lu_le: 2026-11-24
+  - id: arrete_1983_02_23_ravgdt
+    article: >-
+      arrêté du 23 février 1983, art. 1er (article 17), Journal officiel, numéro complémentaire du
+      12 mars 1983, p. 2641, transcrit dans data/reference/textes/apportes/arrete_1983_02_23_ravgdt.md
+    en_vigueur: 1983-01-01
+    publie_le: 1983-03-12
+    citation: >-
+      « Cette modification prendra effet à partir de 1983 »
+    lu_le: 2026-11-29
+  nee_de: arrete_1981_11_10_ravgdt
+  bornes:
+    liquidation.date_effet: [1982-01-01, 1987-09-08]
+  # Bornes lues : « A compter du 1er janvier 1982 » (arrêté du 10 novembre 1981, article 24) ; la
+  # fin, la publication de l'arrêté du 30 juillet 1987, qui récrit l'article 24 sans date
+  # d'application. Une date d'effet du 1er janvier 1982 répond à une demande de 1981 : le gérant de
+  # six à quinze ans n'a pas encore droit à l'allocation (ravgdt_age_et_reduction) et garde le
+  # remboursement de ses points ; les quinzièmes et le capital jouent dès le 1er avril 1982.
+  contenu:
+    droit: >-
+      avec quinze ans de services, les points multipliés par la valeur du point, sur 300 points au
+      moins ; de six à quinze ans, pour une demande produite après le 1er janvier 1982 (effet dès le
+      1er avril 1982), autant de quinzièmes des points que d'années de services complètes, sauf au
+      gérant qu'une requête antérieure a fait bénéficier d'une autre prestation du régime ; de six
+      à quinze ans et sous 300 points au compte, un versement unique de dix fois cette allocation
+      annuelle, qui éteint tout droit ultérieur sur ces services, ceux des ayants droit compris. Le
+      remboursement des points (article 23, I) ne s'attribue plus que sur une demande produite
+      jusqu'au 31 décembre 1981, soit à une date d'effet du 1er janvier 1982 au plus tard. Le
+      second de deux époux gérants n'a plus d'allocation que si le premier, qui a géré dix ans au
+      moins, le faisait sous des contrats conclus avec les deux (règle en vigueur jusqu'à la fin de
+      1963), et les deux quinze ans ensemble : une allocation complémentaire égale à tous ses
+      points multipliés par la valeur du point, versée en une fois, dix annuités, sous 150 points ;
+      le conjoint qui continue le débit du gérant mort en activité relève désormais de l'article
+      23, III, a (ravgdt_reversion). Le minimum de 155 points de 1977, que l'article 24 garde
+      jusqu'en 1987, n'a plus de cas (sources, lectures_divergentes). La valeur du point suit pour
+      1982 la formule de 1981, puis, à partir de 1983, les remises totales des six dernières années
+      multipliées par 0,19, divisées par celles de 1962
+    parametres:
+      minimum_de_points_avec_quinze_ans: 300
+      quinziemes: de six à quinze ans, sur demande produite après le 1er janvier 1982
+      seuil_du_capital_points: 300
+      duree_du_capital_annees: [6, 15]
+      annuites_du_capital: 10
+      reduction_sur_le_minimum_et_le_capital: >-
+        dès le 1er janvier 1987, où s'ouvre l'anticipation (ravgdt_age_et_reduction), lecture
+        retenue : l'article 24 ne l'écrit qu'à partir du 8 septembre 1987
+      remboursement_des_points: sur demande produite jusqu'au 31 décembre 1981
+      allocation_complementaire_du_second_epoux:
+        services_minimum_du_premier_annees: 10
+        services_minimum_des_deux_annees: 15
+        base: tous ses points, sans quinzièmes
+        seuil_du_versement_unique_points: 150
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    l'arrêté du 10 novembre 1981, lu au Journal officiel ; Légifrance, qui l'ignore (rédactions de
+    1982 à 1987) ; aucun exemple publié
+  # Cas posé à la main (cas_chiffres.py, cas 9) : dix ans de services et 450 points, demande de
+  # 1983. Au texte, une allocation sur 450 × 10/15 = 300 points ; selon LEGI, qui ignore l'arrêté,
+  # ni allocation avant 1987 ni quinzièmes avant 1991, mais le remboursement des points.
+- id: minimum_de_300_points_et_capital
+  statut: lue
+  textes:
+  - id: LEGIARTI000006787926
+    article: arrêté du 13 novembre 1963, art. 24, rédaction de l'arrêté du 30 juillet 1987
+    en_vigueur: 1987-09-08
+    citation: >-
+      « Lorsque le total des points tabac inscrits au compte d'un gérant ayant accompli au moins
+      quinze ans de services est inférieur à 300, l'allocation allouée est calculée sur la base
+      d'un minimum de 300 points » ; « Lorsque le total des points tabac inscrits au compte d'un
+      gérant ayant accompli au moins six ans mais moins de quinze ans de services est inférieur à
+      300, il est substitué à l'allocation qui résulterait de ses points un versement unique égal
+      à dix fois cette allocation annuelle. La réduction de l'allocation viagère prévue à
+      l'article 11 s'applique sur les montants déterminés dans les conditions prévues aux deux
+      alinéas qui précèdent »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006787898
+    article: arrêté du 13 novembre 1963, art. 17, rédaction de l'arrêté du 30 juillet 1987
+    en_vigueur: 1987-09-08
+    citation: >-
+      « La valeur du point d'allocation viagère est fixée chaque année par le ministre chargé du
+      budget après avis de la commission prévue à l'article 2 »
+    lu_le: 2026-11-24
+  - id: arrete_1987_07_30_ravgdt
+    article: >-
+      arrêté du 30 juillet 1987, art. 4 (article 24), Journal officiel du 8 septembre 1987,
+      p. 10399 et 10400, transcrit dans data/reference/textes/apportes/arrete_1987_07_30_ravgdt.md
+    en_vigueur: 1987-09-08
+    publie_le: 1987-09-08
+    citation: >-
+      « L'article 24 du règlement intérieur est ainsi rédigé » ; « La réversion éventuelle au profit
+      de son conjoint ou de ses enfants est calculée sur la base de ce minimum réduit dans les
+      proportions prévues par les dispositions des articles 20 et 21 du présent règlement »
+    lu_le: 2026-11-29
+  # L'article 16 de 1981, que LEGI ne porte pas, vaut jusqu'au 17 décembre 1991.
+  - id: arrete_1981_11_10_ravgdt
+    article: >-
+      arrêté du 10 novembre 1981, art. 1er (article 16) et 4 (article 23, III et IV), Journal
+      officiel, numéro complémentaire du 20 novembre 1981, p. 10131 et 10132, transcrit dans
+      data/reference/textes/apportes/arrete_1981_11_10_ravgdt.md
+    en_vigueur: 1981-11-20
+    publie_le: 1981-11-20
+    citation: >-
+      « Pour les bénéficiaires dont le compte est crédité d'au moins quinze ans de services » ;
+      « Les gérants dont le compte est crédité d'au moins six ans mais de moins de quinze ans de
+      gestion […] une allocation annuelle calculée sur la base d'autant de quinzièmes des points
+      tabac acquis qu'ont été effectuées d'années de services complètes » ; « Les prestations
+      prévues aux alinéas I et II du présent article 23 seront attribuées au vu des seules demandes
+      produites à cet effet jusqu'au 31 décembre 1981 inclus »
+    lu_le: 2026-11-29
+  - id: arrete_1990_10_10_ravgdt
+    article: >-
+      arrêté du 10 octobre 1990, art. 3 (article 11), Journal officiel du 24 octobre 1990,
+      p. 12866, transcrit dans data/reference/textes/apportes/arrete_1990_10_10_ravgdt.md
+    en_vigueur: 1991-01-01
+    publie_le: 1990-10-24
+    citation: >-
+      « A compter du 1er janvier 1991, le droit à l'allocation viagère est ouvert aux anciens
+      gérants, quelle que soit la durée de leur gestion » ; « Les droits des anciens gérants qui ont
+      exercé pendant moins d'un an sont liquidés sur la base d'une durée de services égale à une
+      année »
+    lu_le: 2026-11-29
+  nee_de: LEGIARTI000006787926
+  bornes:
+    liquidation.date_effet: [1987-09-08, 1991-12-18]
+  # Bornes lues : les arrêtés du 30 juillet 1987 et du 10 décembre 1991, lus en entier au Journal
+  # officiel, ne disent aucune date d'application ; chacun vaut à sa publication, le 8 septembre
+  # 1987 et le 18 décembre 1991.
+  contenu:
+    droit: >-
+      les points multipliés par la valeur du point, sur 300 points au moins avec quinze ans de
+      services ; de six à quinze ans, autant de quinzièmes des points que d'années complètes
+      (article 16, rédaction de 1981), et sous 300 points au compte un versement unique de dix
+      fois cette allocation annuelle ; la réduction de l'article 11 s'applique au minimum comme au
+      capital. Le remboursement des points n'est plus attribué (article 23, IV, de 1981) ;
+      l'allocation complémentaire du second de deux époux gérants demeure (article 23, III, b, de
+      1981). Du 1er janvier au 17 décembre 1991, le gérant de moins de six ans, qui a désormais
+      droit à l'allocation (ravgdt_age_et_reduction), n'est visé ni par l'article 16 ni par
+      l'article 24 : on lui sert autant de quinzièmes de ses points que d'années complètes, moins
+      d'un an comptant pour un an, sans minimum ni capital (sources, lectures_divergentes)
+    parametres:
+      minimum_de_points_avec_quinze_ans: 300
+      quinziemes: >-
+        de six à quinze ans ; du 1er janvier au 17 décembre 1991, aussi sous six ans (lecture
+        retenue), moins d'un an comptant pour un an
+      seuil_du_capital_points: 300
+      duree_du_capital_annees: [6, 15]
+      annuites_du_capital: 10
+      reduction_sur_le_capital: oui
+      allocation_complementaire_du_second_epoux: celle de minimum_de_300_points_et_quinziemes_de_1982
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    Légifrance (rédactions de 1988 et de 1991), qui ignore l'article 16 de 1981 ; les arrêtés du
+    10 novembre 1981, du 30 juillet 1987 et du 10 octobre 1990 lus au Journal officiel ; aucun
+    exemple publié
+- id: prorata_des_quinziemes
+  statut: lue
+  textes:
+  - id: LEGIARTI000006787894
+    article: arrêté du 13 novembre 1963, art. 16, rédaction de l'arrêté du 10 décembre 1991
+    en_vigueur: 1991-12-18
+    citation: >-
+      « Les gérants dont le compte est crédité de moins de quinze ans de services ont droit à une
+      allocation annuelle calculée sur la base d'autant de quinzièmes des "points tabac" acquis
+      qu'ont été effectuées d'années de services complètes. Les droits des anciens gérants qui ont
+      exercé pendant moins d'un an sont liquidés sur la base d'une durée de services égale à une
+      année »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006787927
+    article: arrêté du 13 novembre 1963, art. 24, rédaction de l'arrêté du 10 décembre 1991
+    en_vigueur: 1991-12-18
+    citation: >-
+      « Lorsque le total des points tabac inscrits au compte d'un gérant ayant accompli moins de
+      quinze ans de services est inférieur à 300, il est substitué à l'allocation qui résulterait
+      de ses points un versement unique égal à dix fois cette allocation annuelle. La réduction de
+      l'allocation viagère prévue à l'article 11 s'applique sur les montants déterminés dans les
+      conditions prévues aux deux alinéas qui précèdent »
+    lu_le: 2026-11-24
+  - id: arrete_1991_12_10_ravgdt
+    article: >-
+      arrêté du 10 décembre 1991, art. 3 (article 16) et 8 (article 24), Journal officiel du
+      18 décembre 1991, p. 16470, transcrit dans
+      data/reference/textes/apportes/arrete_1991_12_10_ravgdt.md
+    en_vigueur: 1991-12-18
+    publie_le: 1991-12-18
+    citation: >-
+      « L'article 16, deuxième alinéa, du règlement intérieur est ainsi rédigé » ; « Les
+      dispositions de l'article 23-1, II et IV sont abrogées » ; « L'article 24 du règlement
+      intérieur est modifié comme suit » ; « Aux deuxième et quatrième alinéas, les mots : « au
+      moins six ans mais » sont supprimés »
+    lu_le: 2026-11-29
+  nee_de: LEGIARTI000006787894
+  bornes:
+    liquidation.date_effet: [1991-12-18, 2006-01-01]
+  # Bornes lues : l'arrêté du 10 décembre 1991, lu en entier au Journal officiel, ne dit aucune
+  # date d'application et vaut à sa publication ; la fin, « en vigueur le 1er janvier 2006 »
+  # (arrêté du 21 décembre 2005).
+  contenu:
+    droit: >-
+      sous quinze ans de services, l'allocation porte sur autant de quinzièmes des points que
+      d'années complètes, moins d'un an comptant pour un an ; avec quinze ans, sur 300 points au
+      moins ; sous quinze ans et sous 300 points au compte, un versement unique de dix fois
+      l'allocation annuelle ; la réduction de l'article 11 s'applique à tout. L'arrêté abroge les
+      I, II et IV de l'article 23 (« l'article 23-1, II et IV ») : seule demeure l'allocation
+      complémentaire du III, celle du second de deux époux gérants sur tous ses points, sans
+      quinzièmes, versée en une fois sous 150 points
+    parametres:
+      quinziemes: oui
+      minimum_de_points_avec_quinze_ans: 300
+      seuil_du_capital_points: 300
+      annuites_du_capital: 10
+      reduction_sur_le_capital: oui
+      allocation_complementaire_du_second_epoux: celle de minimum_de_300_points_et_quinziemes_de_1982
+  exemples: aucun trouvé
+  exemples_cherches: Légifrance (rédactions de 1993, 1997 et 2005) ; aucun exemple publié
+- id: rente_ou_capital_de_2006
+  statut: lue
+  textes:
+  - id: LEGIARTI000006787895
+    article: arrêté du 13 novembre 1963, art. 16, rédaction de l'arrêté du 21 décembre 2005
+    en_vigueur: 2006-01-01
+    citation: >-
+      « les gérants dont le compte est crédité d'au moins 15 ans de service et de plus de 400
+      points. Dans ce cas, l'allocation annuelle est égale au produit du nombre de points accumulés
+      multiplié par la valeur de service du point » ; « les gérants dont le compte est crédité
+      d'au moins 15 ans de service et de moins de 400 points. Dans ce cas, l'allocation annuelle
+      est calculée sur la base d'un minimum de 400 points multiplié par la valeur de service du
+      point » ; « les gérants dont le compte est crédité d'une durée de service comprise entre 7 et
+      15 ans et d'un nombre de points supérieur à 300. Dans ce cas, l'allocation annuelle est égale
+      au nombre de points accumulés multiplié par autant de quinzièmes d'années de service
+      accomplies et par la valeur de service du point » ; « Bénéficient d'une allocation en
+      capital à versement unique, les gérants dont le compte est crédité d'une durée de service
+      inférieure à 7 ans, quel que soit le nombre de points accumulés ou d'une durée de service
+      comprise entre 7 et 15 ans et d'un nombre de points inférieur à 300. Dans ce cas, le capital
+      versé est égal à dix fois le nombre de points accumulés multiplié par autant de quinzièmes
+      d'années de service accomplies, par la valeur de service du point »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006787881
+    article: arrêté du 13 novembre 1963, art. 14, III, rédaction de l'arrêté du 21 décembre 2005
+    en_vigueur: 2006-01-01
+    citation: >-
+      « Cette valeur est révisée le 1er juillet de chaque année, selon les modalités prévues au
+      quatrième alinéa de l'article 4 du décret du 30 octobre 1963 modifié »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006775425
+    article: décret n° 63-1104, art. 4, rédaction du décret n° 2005-1625
+    en_vigueur: 2006-01-01
+    citation: >-
+      « A compter de 2006, la valeur de service du point est sous-indexée chaque année, pendant dix
+      ans, d'un point par rapport à l'inflation hors tabac constatée pour l'année civile
+      précédente. Le montant de l'allocation est égal au produit du nombre des points, tel que
+      déterminé dans les conditions fixées par arrêté du ministre chargé du budget, par la valeur
+      de service du point »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006787920
+    article: arrêté du 13 novembre 1963, art. 22, rédaction du 1er janvier 2006
+    en_vigueur: 2006-01-01
+    citation: >-
+      « Les allocations sont payées trimestriellement et d'avance au début de chaque trimestre
+      civil »
+    lu_le: 2026-11-24
+  # L'article 11 de l'arrêté du 21 décembre 2005, que LEGI n'a pu reporter (il garde l'article 23
+  # dans sa rédaction de 1978 et note « La modification introduite par cet article n'a pu être
+  # réalisée car les a et b du III sont absents »), lu sur Légifrance au Journal officiel.
+  - id: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000457250
+    article: >-
+      arrêté du 21 décembre 2005, art. 11 (article 23, III, a et b), 12 (article 24) et 14, Journal
+      officiel n° 299 du 24 décembre 2005, texte n° 22 (copie : sources/legifrance-pages-lues.txt,
+      bloc 0187)
+    en_vigueur: 2006-01-01
+    publie_le: 2005-12-24
+    citation: >-
+      « Aux a et b du III de l'article 23 du même arrêté, après les mots : « la valeur », il est
+      ajouté les mots : « de service » » ; « L'article 24 est ainsi rédigé » ; « Lorsqu'une
+      allocation de réversion revient à l'ayant droit d'un gérant ayant accompli » ; « Le présent
+      arrêté entre en vigueur le 1er janvier 2006 »
+    lu_le: 2026-11-29
+  - id: https://www.douane.gouv.fr/fiche/regime-dallocations-viageres-des-gerants-de-tabacs-ravgdt
+    article: >-
+      douane.gouv.fr, « Régime d'allocations viagères des gérants de tabacs (RAVGDT) », mise à
+      jour le 31 juillet 2026 (copie : sources/legifrance-pages-lues.txt, bloc 0126)
+    en_vigueur: 2026-07-31
+    citation: >-
+      « seules les années complètes d'activité sont prises en compte pour calculer la durée de
+      service » ; « une activité du 1er août 2002 au 31 janvier 2008 compte pour 5 années de durée
+      de service »
+    lu_le: 2026-11-24
+  nee_de: LEGIARTI000006787895
+  bornes:
+    liquidation.date_effet: [2006-01-01, null]
+  contenu:
+    droit: >-
+      avec quinze ans de services au moins, une rente égale aux points multipliés par la valeur de
+      service, sur 400 points au moins ; de sept à quinze ans et plus de 300 points, une rente
+      égale aux points multipliés par autant de quinzièmes que d'années de service complètes et
+      par la valeur de service ; sous sept ans, ou de sept à quinze ans sous 300 points, un
+      capital unique de dix fois ces points proratisés multipliés par la valeur de service ; moins
+      d'un an compte pour un an. La rente se paie par trimestre d'avance, sur la valeur de service
+      de l'échéance, révisée au 1er juillet. Le second de deux époux gérants garde l'allocation
+      complémentaire de l'article 23, III, b, sur tous ses points multipliés par la valeur de
+      service (arrêté du 21 décembre 2005, article 11) ; l'article 24, récrit pour la seule
+      réversion, ne la verse plus en une fois sous 150 points : elle est servie en rente, quel que
+      soit le nombre de points
+    table:
+      fichier: tables/ravgdt_valeur_de_service.csv   # à poser : sous legislation/, avec le moteur
+      cle: depuis
+      valeur: valeur
+      # La ligne se choisit à l'échéance servie (pension.echeance), non à la date d'effet.
+    parametres:
+      duree_de_la_rente_entiere_annees: 15
+      minimum_de_points_avec_quinze_ans: 400
+      duree_minimale_de_la_rente_annees: 7
+      seuil_de_la_rente_points: 300
+      annuites_du_capital: 10
+      duree_comptee: années complètes, moins d'un an comptant pour un an
+      reduction_sur_le_capital: >-
+        oui, lecture retenue : l'article 24, qui l'écrivait, ne vise plus depuis 2006 que la
+        réversion ; l'article 11 réduit « l'allocation viagère », dont le capital est une forme
+        (sources, lectures_divergentes)
+      allocation_complementaire_du_second_epoux:
+        services_minimum_du_premier_annees: 10
+        services_minimum_des_deux_annees: 15
+        base: tous ses points, sans quinzièmes
+        valeur_du_point: de service
+        seuil_du_versement_unique_points: aucun
+  unites:
+    allocation: euro par an, arrondi au centime (non dit par le texte)
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    l'exemple de la durée de service de la Douane (douane_ravgdt_duree_de_service_2002_2008, « du
+    1er août 2002 au 31 janvier 2008 », cinq ans) attend la grandeur duree_de_service_annees au
+    résultat du moteur pour entrer au catalogue des exemples officiels ;
+    page du RAVGDT sur douane.gouv.fr (31 juillet 2026) : l'exemple de la durée de service, à
+    verser au catalogue des exemples officiels ; aucun
+    montant d'allocation publié. Les cas posés à la main (cas_chiffres.py, cas 1, 3, 4 et 5) ne
+    sont pas officiels
+textes_a_relire:
+- reference: >-
+    les arrêtés ou décisions qui fixent la valeur du point d'allocation viagère de chaque année,
+    de 1964 à 2005 (article 17)
+  question: >-
+    la valeur du point de chaque année, introuvable dans LEGI, sur Légifrance et dans les arrêtés
+    lus au Journal officiel : l'article 17 la dit par une formule sur les remises totales de tous
+    les débits (1963, 1981, puis 1983), séries introuvables, puis « fixée chaque année par le
+    ministre » (1987)
+textes_sans_effet:
+- {id: LEGIARTI000054271296, article: "arrêté, art. 14", en_vigueur: 2026-06-19, motif: "« A compter du 1 er juillet 2026, la valeur de service du point est de 2,44 € » : une ligne de la table de la valeur de service, que la version rente_ou_capital_de_2006 lit ; la règle ne change pas"}
+- {id: LEGIARTI000039392390, article: "décret n° 63-1104, art. 4", en_vigueur: 2019-11-17, motif: "les valeurs du point sont « fixées chaque année par arrêté du ministre chargé du budget dans le respect des objectifs définis au dernier alinéa de l'article 2 », sans l'avis de la commission consultative : procédure ; « Le montant de l'allocation est égal au produit du nombre des points [...] par la valeur de service du point » ne change pas"}
+- {id: LEGIARTI000037438986, article: "arrêté, art. 24", en_vigueur: 2018-09-28, motif: "« Lorsqu'une allocation de réversion revient à l'ayant droit d' un gérant » : l'article ne dit plus que la réversion, que ravgdt_reversion lit (reversion_de_2018) ; l'allocation du gérant n'en change pas"}
+approximations:
+- version: rente_ou_capital_de_2006
+  ecart: >-
+    Le modèle sert une rente à toute durée et à tout nombre de points : ni le prorata des
+    quinzièmes de sept à quinze ans, ni le minimum de 400 points, ni le capital unique ; ni
+    l'allocation complémentaire du second de deux époux gérants (article 23, III, b).
+  effet: >-
+    mesuré le 24 novembre 2026 (sonde_du_modele.py) : 11 exercices de 2015 à 2025 à 40 000 € de
+    remises valent au texte 663,45 points × 11/15 × 2,42 € = 1 177,40 € par an, le modèle 4 928,08 €
+    (4,19 fois) ; 6 exercices de 2020 à 2025 à 20 000 € valent un capital unique de 1 992,23 €, le
+    modèle une rente de 1 278,34 € par an ; 16 exercices de 2005 à 2020 à 8 000 € valent la rente
+    de 400 points, 968,00 €, le modèle 1 590,57 €
+- version: [points_par_valeur_du_point_de_1963, remboursement_a_coefficients, minimum_de_150_points, remboursement_et_epoux_successifs_de_1978, minimum_de_300_points_et_quinziemes_de_1982, minimum_de_300_points_et_capital, prorata_des_quinziemes]
+  ecart: >-
+    Les valeurs du point servi de 1964 à 2005 ne sont pas lues ; le modèle sert toute pension au
+    rendement de 2026, sans le minimum de 150, 155 ou 300 points, les quinzièmes, le capital, le
+    remboursement des points ni l'allocation du second époux.
+  effet: non mesuré
+- version: minimum_de_150_points
+  ecart: >-
+    Le texte donne le minimum, « A compter du 1er janvier 1975 », à « tout participant » : aux
+    arrérages payés depuis, des allocations liquidées avant comprises, une partie que choisit
+    l'échéance. La fiche ne le porte qu'aux allocations qui prennent effet depuis.
+  effet: non mesuré ; il ne touche que des allocations liquidées avant 1975
+- version: minimum_de_300_points_et_quinziemes_de_1982
+  ecart: >-
+    Le texte donne le minimum de 300 points « A compter du 1er janvier 1982 » à « l'allocation
+    allouée » au gérant de quinze ans : peut-être aussi aux arrérages payés depuis des allocations
+    liquidées avant. La fiche ne le porte qu'aux allocations qui prennent effet depuis.
+  effet: non mesuré ; il ne touche que des allocations liquidées avant 1982
+- version: rente_ou_capital_de_2006
+  ecart: >-
+    Après la liquidation, le modèle revalorise l'allocation par sa règle de revalorisation, non
+    par la valeur de service du 1er juillet (sous-indexée d'un point sur l'inflation hors tabac de
+    2006 à 2015, puis fixée chaque année).
+  effet: non mesuré
+sources:
+  lu_le: 2026-11-29
+  prochaine_relecture: 2027-07-31
+  a_relire:
+  - >-
+    Lire chaque 1er juillet la valeur de service (article 14, III, 2) et la reporter dans
+    tables/ravgdt_valeur_de_service.csv.
+  lectures_divergentes:
+  - >-
+    Depuis 2006, aucun texte ne dit si la réduction de l'article 11 s'applique au capital unique :
+    l'article 24 l'écrivait de 1987 à 2005 (« s'applique sur les montants déterminés »), sa
+    rédaction de 2006 ne vise plus que la réversion ; l'article 11 réduit « l'allocation
+    viagère », et l'article 16 nomme le capital « une allocation en capital à versement unique ».
+    On l'applique. Exemple : le cas 4 (six ans, 205,81 points) pris à soixante-trois ans vaut
+    1 773,08 € réduit de 11 %, 1 992,23 € sinon. Pratique de la caisse inconnue.
+  - >-
+    Exactement 300 points de sept à quinze ans : l'article 16 donne la rente au-dessus de 300 et le
+    capital au-dessous ; le cas n'a pas de règle. Les points ayant des décimales, il n'arrive
+    presque jamais ; on le range avec la rente.
+  - >-
+    De 1982 au 8 septembre 1987, l'article 24 garde le minimum de 155 points de 1977 à côté de ce
+    que l'arrêté du 10 novembre 1981 y ajoute : avec quinze ans, le minimum de 300 points le passe ;
+    de six à quinze ans sous 300 points, le versement unique vaut dix fois « l'allocation qui
+    résulterait de ses points ». On tient le minimum de 155 points pour sans cas dès le 1er
+    janvier 1982, comme la rédaction de 1987, qui l'efface. Exemple : dix ans de services et 120
+    points, effet au 1er juillet 1983 : un capital de dix fois 80 points (120 × 10/15) multipliés
+    par la valeur du point ; sur le minimum, il porterait sur 155 points au lieu de 120, 29,2 % de
+    plus. Pratique de la caisse inconnue.
+  - >-
+    Du 1er janvier au 7 septembre 1987, l'anticipation réduit « l'allocation viagère » (article 11)
+    sans que l'article 24 dise encore qu'elle porte sur le minimum de 300 points et le capital : on
+    l'y porte, comme il l'écrit à partir du 8 septembre 1987.
+  - >-
+    Du 1er janvier au 17 décembre 1991, le gérant de moins de six ans a droit à l'allocation
+    (article 11, rédaction de 1990), mais ni l'article 16 (quinze ans et plus, six à quinze ans) ni
+    l'article 24 ne le visent. On lui sert autant de quinzièmes de ses points que d'années
+    complètes, sans minimum ni capital : l'article 11 de 1990, qui compte pour un an moins d'un an
+    de services, n'a de sens qu'avec ce prorata, que l'arrêté du 10 décembre 1991 écrit. Exemple :
+    quatre ans de services et 200 points, effet au 1er juillet 1991 : une allocation sur 53,33
+    points (200 × 4/15) ; sur tous ses points, 3,75 fois plus. Pratique de la caisse inconnue.
+  - >-
+    L'allocation complémentaire du second de deux époux gérants (article 23, III, b, depuis le
+    20 novembre 1981) porte sur le « nombre de points tabac inscrits à son compte » ; l'article 16
+    lui donne aussi, sur les mêmes points, une allocation en quinzièmes sous quinze ans (de six à
+    quinze ans depuis 1982, à toute durée depuis 1991). Le texte ne dit pas si elles s'ajoutent.
+    On sert l'allocation complémentaire seule : les ajouter compterait deux fois les mêmes points.
+    Exemple : huit ans de services et 240 points, une allocation sur 240 points ; ajoutée à celle
+    de l'article 16, sur 128 points (240 × 8/15), elle en ferait 368. Pratique de la caisse
+    inconnue.
+  lectures:
+  - type: legifrance
+    reference: >-
+      arrêté du 13 novembre 1963 consolidé de 1964 à 2026 (articles 14, 16, 17, 22, 23 et 24) ;
+      décret n° 63-1104, article 4
+    date: 2026-11-24
+  - type: jorf
+    reference: >-
+      index JORF du dépôt (data/brut/dila/jorf.sqlite), relevé dans sources/jorf-index-extraits.txt :
+      arrêtés du 30 décembre 1980, du 10 novembre 1981, du 23 février 1983, du 30 juillet 1987 et
+      du 21 décembre 2005
+    date: 2026-11-24
+  - type: jorf
+    reference: >-
+      Journal officiel, fac-similés de la DILA sur Légifrance, téléchargés et lus le 29 novembre
+      2026, transcrits dans textes_apportes/ : arrêtés du 13 novembre 1963 (article 24 d'origine),
+      du 4 janvier 1971, du 18 octobre 1974, du 15 novembre 1977, du 30 décembre 1980, du 10
+      novembre 1981, du 23 février 1983, du 30 juillet 1987, du 10 octobre 1990 et du 10 décembre
+      1991
+    date: 2026-11-29
+  - type: jorf
+    reference: >-
+      Journal officiel sur Légifrance, version initiale : l'arrêté du 21 décembre 2005, lu en
+      entier, copié dans sources/legifrance-pages-lues.txt, blocs 0186 et 0187
+    date: 2026-11-29
+  - type: autre
+    reference: >-
+      douane.gouv.fr, « Régime d'allocations viagères des gérants de tabacs (RAVGDT) », mise à jour
+      le 31 juillet 2026
+    date: 2026-11-24
+reformes: [ravgdt_1963, ravgdt_1990]
+code:
+  javascript: >-
+    moteur/js/droit/liquider.js : liquiderChaqueRegime
+  parametres: >-
+    regimes/gerants_debits_tabac.yaml : type_calcul, taux_plein ;
+    contenu.parametres de chaque version : age_du_remboursement, allocation_complementaire_du_second_epoux, allocation_du_second_epoux, annuites_du_capital, coefficient_du_remboursement, coefficient_du_remboursement_des_petits_comptes, coefficients_du_remboursement, duree_comptee, duree_de_la_rente_entiere_annees, duree_du_capital_annees, duree_minimale_de_la_rente_annees, duree_minimale_du_remboursement_annees, minimum_de_points, minimum_de_points_avec_quinze_ans, quinziemes, reduction_sur_le_capital, reduction_sur_le_minimum_et_le_capital, remboursement_des_points, seuil_de_la_rente_points, seuil_du_capital_points, seuil_du_remboursement_des_petits_comptes_points
+  tests: tests/temoins/simulations.json, les carrières du statut gerant_debit_tabac ; tests/test_ravgdt.py
+  moteur: >-
+    Aujourd'hui : liquiderChaqueRegime sert la cotisation revalorisée multipliée par le rendement
+    de regimes/rendements_points.csv, en rente, sans seuil, minimum ni capital. À créer :
+    allocationTabac (moteur/js/droit/liquider.js), une branche par version ; le capital de 2006
+    par verserEnCapital (moteur/js/droit/completer.js) ; un bloc servi au fichier du régime, avec
+    la table ravgdt_valeur_de_service.csv (tables à verser sous data/reference/legislation/).
+historique:
+- >-
+  2026-11-24 — écrite au format de la note 0009, sur les articles 14, 16, 17, 22, 23 et 24 de
+  l'arrêté et l'article 4 du décret, lus dans toutes leurs rédactions consolidées.
+- >-
+  2026-11-24 — relue dans un contexte neuf : les versions qui portent une hypothèse passent au
+  statut supposee ; la version de 1971 se coupe au 1er janvier 1978, où l'article 23 donne au second
+  de deux époux gérants une allocation sur ses services propres ; la réduction du capital est la
+  lecture retenue ; les arrêtés de 1980 et 1981, absents de LEGI, sont relevés.
+- >-
+  2026-11-29 — l'article 24 lu au Journal officiel dans ses rédactions de 1963, 1971, 1974, 1977
+  et 1987 : sous cinquante points, un remboursement de cinq, puis dix fois les points, jusqu'en
+  1974 ; un minimum de 150 points en 1975, 155 en 1977 (version neuve minimum_de_150_points) ;
+  les bornes de 1971, 1987 et 1991 sont lues, et quatre versions passent au statut lue.
+- >-
+  2026-11-29 — les arrêtés du 30 décembre 1980 et du 10 novembre 1981 lus au Journal officiel : le
+  minimum de 300 points, les quinzièmes de six à quinze ans et le capital sous 300 points partent
+  de 1982, non de 1987 et de 1991 comme le dit LEGI (version neuve
+  minimum_de_300_points_et_quinziemes_de_1982) ; le remboursement des points cesse avec les
+  demandes de 1981 ; l'allocation du second époux devient une allocation complémentaire sur tous
+  ses points, qui survit à 1991 ; la valeur du point suit six années de remises dès 1981 ; la
+  version de 1978 passe au statut lue.
+- >-
+  2026-11-29 — l'arrêté du 21 décembre 2005 lu sur Légifrance au Journal officiel : son article 11
+  garde l'allocation complémentaire du second époux (article 23, III, b), sur la valeur de service,
+  ce que LEGI n'a pu reporter ; l'article 24 récrit ne la verse plus en une fois sous 150 points.
+effet: >-
+  Les gérants de débits de tabac de moins de quinze ans de gestion ou de peu de remises : le modèle
+  leur sert une rente là où le droit proratise, relève à 400 points ou verse un capital.

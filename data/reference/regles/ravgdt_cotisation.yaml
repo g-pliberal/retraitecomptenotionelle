@@ -1,0 +1,713 @@
+schema_version: 1
+id: ravgdt_cotisation
+# Proposée le 24 novembre 2026 (fiche neuve). Elle reprend la part « cotisation » de l'ancienne
+# fiche ravgdt_allocation_viagere et des notes du fichier du régime.
+intitule: >-
+  Le gérant de débit de tabac cotise sur ses remises : au taux fixé par le ministre et sous un
+  plafond de remises jusqu'en 1990, à 2 % des remises brutes sous ce plafond de 1990 à 2005, à
+  2 % de toute la remise en 2006 et 2007, puis à un taux par produit, unique en 2017, distinct
+  pour la Corse depuis le 1er mars 2023 (1,555 % sur le continent depuis 2025). Le fonds des
+  redevances, puis l'État, verse le double ; depuis le 13 mars 2016, une part du droit de
+  consommation sur les tabacs vient en déduction de celui de l'État.
+domaine: cotisations
+regimes: [gerants_debits_tabac]
+etape: foyer_et_net
+face: cotisation
+etat: approchee
+lit:
+- les remises brutes de l'année, que le revenu saisi pour le statut gerant_debit_tabac représente
+- la date des livraisons, qui choisit le taux (« exigible à la livraison des tabacs manufacturés
+  au débitant », depuis 2006), et, depuis 2007, la part des cigares et cigarillos, depuis 2023,
+  la Corse
+ecrit:
+- la cotisation du gérant que la remise nette du droit en vigueur prélève, et celle que le compte
+  notionnel porte
+dates_qui_decident:
+- revenu.annee
+# Le texte choisit le taux à la date de chaque livraison (depuis 2006) ou de chaque facturation
+# (article 7 de l'arrêté, avant 2006) ; le modèle n'a que l'année des remises, `revenu.annee`, et
+# prend le taux en vigueur au 1er janvier (approximations).
+versions:
+- id: cotisation_de_1963
+  statut: supposee
+  textes:
+  - id: LEGIARTI000025103127
+    article: décret n° 63-1104 du 30 octobre 1963, art. 1er, rédaction du 1er janvier 2012
+    en_vigueur: 2012-01-01
+    citation: >-
+      « Il est institué, à compter du 1er janvier 1963, un régime d'allocations viagères en faveur
+      des gérants de débits de tabac ordinaires »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006787840
+    article: arrêté du 13 novembre 1963, art. 5, rédaction d'origine
+    en_vigueur: 1963-11-21
+    citation: >-
+      « Des cotisations mises à la charge des gérants en fonctions et prélevées sur les remises
+      allouées pour la vente des tabacs. Une participation du fonds des redevances des débits de
+      tabac égale au double de la cotisation des gérants »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006787848
+    article: arrêté du 13 novembre 1963, art. 6, rédaction d'origine
+    en_vigueur: 1963-11-21
+    citation: >-
+      « Le taux des cotisations des gérants est fixé par le ministre des finances et des affaires
+      économiques ; lorsque les remises dépassent 30.000 F par an, la fraction qui excède ce
+      chiffre ne supporte pas de cotisation »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006787857
+    article: arrêté du 13 novembre 1963, art. 7, rédaction d'origine
+    en_vigueur: 1963-11-21
+    citation: >-
+      « Les cotisations sont précomptées par le service d'exploitation industrielle des tabacs et
+      des allumettes sur les remises versées lors de chaque facturation »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006787899
+    article: arrêté du 13 novembre 1963, art. 18, rédaction d'origine
+    en_vigueur: 1963-11-21
+    citation: >-
+      « Les limites des tranches de remises figurant aux articles 6 et 15 ci-dessus peuvent être
+      modifiées par le ministre des finances et des affaires économiques, après avis de la
+      commission »
+    lu_le: 2026-11-24
+  # Les rédactions de l'article 6 de 1968 à 1978, lues au Journal officiel : `id` est la clé de la
+  # transcription (textes_apportes/<id>.md, à verser sous data/reference/textes/apportes/).
+  - id: arrete_1968_06_17_ravgdt
+    article: >-
+      arrêté du 17 juin 1968, art. 1er (article 6) et 2, Journal officiel du 3 juillet 1968,
+      p. 6255 et 6256, transcrit dans data/reference/textes/apportes/arrete_1968_06_17_ravgdt.md
+    en_vigueur: 1968-01-01
+    publie_le: 1968-07-03
+    citation: >-
+      « lorsque les remises dépassent 33.000 F par an, la fraction qui excède ce chiffre ne
+      supporte pas de cotisation » ; « Les dispositions du présent arrêté prennent effet du 1er
+      janvier 1968 »
+    lu_le: 2026-11-29
+  - id: arrete_1970_06_22_ravgdt
+    article: >-
+      arrêté du 22 juin 1970, art. 1er (article 6) et 2, Journal officiel du 8 juillet 1970,
+      p. 6415, transcrit dans data/reference/textes/apportes/arrete_1970_06_22_ravgdt.md
+    en_vigueur: 1970-01-01
+    publie_le: 1970-07-08
+    citation: >-
+      « lorsque les remises dépassent 37.200 francs par an, la fraction qui excède ce chiffre ne
+      supporte pas de cotisation » ; « Les dispositions du présent arrêté prennent effet du 1er
+      janvier 1970 »
+    lu_le: 2026-11-29
+  - id: arrete_1972_08_08_ravgdt
+    article: >-
+      arrêté du 8 août 1972, art. 1er (article 6), Journal officiel du 2 septembre 1972, p. 9457
+      et 9458, transcrit dans data/reference/textes/apportes/arrete_1972_08_08_ravgdt.md
+    en_vigueur: 1972-01-01
+    publie_le: 1972-09-02
+    citation: >-
+      « Les articles 6 et 15 de l'arrêté du 13 novembre 1963 sont, à compter du 1er janvier 1972,
+      modifiés comme il suit » ; « lorsque les remises dépassent 43.200 F par an, la fraction qui
+      excède ce chiffre ne supporte pas de cotisation »
+    lu_le: 2026-11-29
+  - id: arrete_1974_10_18_ravgdt
+    article: >-
+      arrêté du 18 octobre 1974, art. 1er (article 6), Journal officiel du 3 novembre 1974,
+      p. 11151, transcrit dans data/reference/textes/apportes/arrete_1974_10_18_ravgdt.md
+    en_vigueur: 1975-01-01
+    publie_le: 1974-11-03
+    citation: >-
+      « Au titre des services accomplis à compter du 1er janvier 1975, les articles 6 et 15 du
+      règlement intérieur » ; « lorsque les remises dépassent 120 000 F par an, la fraction qui
+      excède ce chiffre ne supporte pas de cotisation »
+    lu_le: 2026-11-29
+  - id: arrete_1975_09_05_ravgdt
+    article: >-
+      arrêté du 5 septembre 1975, art. 1er (article 6), Journal officiel du 3 octobre 1975,
+      p. 10247, transcrit dans data/reference/textes/apportes/arrete_1975_09_05_ravgdt.md
+    en_vigueur: 1976-01-01
+    publie_le: 1975-10-03
+    citation: >-
+      « Au titre des services accomplis à compter du 1er janvier 1976, les articles 6 et 15 du
+      règlement intérieur » ; « lorsque les remises dépassent 156 000 F par an, la fraction qui
+      excède ce chiffre ne supporte pas de cotisation »
+    lu_le: 2026-11-29
+  - id: arrete_1977_11_15_ravgdt
+    article: >-
+      arrêté du 15 novembre 1977, art. 1er (article 6), Journal officiel, numéro complémentaire
+      du 14 décembre 1977, p. 8291 et 8292, transcrit dans
+      data/reference/textes/apportes/arrete_1977_11_15_ravgdt.md
+    en_vigueur: 1977-01-01
+    publie_le: 1977-12-14
+    citation: >-
+      « Au titre des services accomplis à compter du 1er janvier 1977, les articles 6 et 15 de
+      l'arrêté du 13 novembre 1963 modifié » ; « lorsque les remises dépassent 192 000 F par an, la
+      fraction qui excède ce chiffre ne supporte pas de cotisation »
+    lu_le: 2026-11-29
+  - id: arrete_1978_07_18_ravgdt
+    article: >-
+      arrêté du 18 juillet 1978, art. 1er (article 6), Journal officiel, numéro complémentaire du
+      10 août 1978, p. 6324, transcrit dans
+      data/reference/textes/apportes/arrete_1978_07_18_ravgdt.md
+    en_vigueur: 1978-01-01
+    publie_le: 1978-08-10
+    citation: >-
+      « Au titre des services accomplis à compter du 1er janvier 1978, les articles 6 et 15 du
+      règlement intérieur » ; « Le taux des cotisations des gérants est fixé par le ministre du
+      budget : lorsque les remises dépassent 217 000 F par an, la fraction qui excède ce chiffre ne
+      supporte pas de cotisation »
+    lu_le: 2026-11-29
+  # L'article 6 de 1981, lu aux numéros complémentaires du Journal officiel (LEGI n'a que celui du
+  # 23 juillet 1981, qu'il garde jusqu'en 2005) : depuis le 10 novembre 1981, le plafond est la
+  # dernière limite des tranches de l'article 15, que chaque arrêté date (exercices 1985 à 1990).
+  - id: arrete_1981_07_23_ravgdt
+    article: >-
+      arrêté du 23 juillet 1981, art. 1er (article 6), Journal officiel, numéro complémentaire du
+      15 août 1981, p. 7311, transcrit dans
+      data/reference/textes/apportes/arrete_1981_07_23_ravgdt.md
+    en_vigueur: 1981-01-01
+    publie_le: 1981-08-15
+    citation: >-
+      « Au titre des services accomplis à compter du 1er janvier 1981, les articles 6 et 15 du
+      règlement intérieur » ; « lorsque les remises dépassent 290 000 F par an, la fraction qui
+      excède ce chiffre ne supporte pas de cotisation »
+    lu_le: 2026-11-29
+  - id: arrete_1981_11_10_ravgdt
+    article: >-
+      arrêté du 10 novembre 1981, art. 1er (article 6), Journal officiel, numéro complémentaire du
+      20 novembre 1981, p. 10131, transcrit dans
+      data/reference/textes/apportes/arrete_1981_11_10_ravgdt.md
+    en_vigueur: 1981-11-20
+    publie_le: 1981-11-20
+    citation: >-
+      « Le taux des cotisations des gérants est fixé par le ministre. Les remises excédant le
+      plafond pris en considération dans le calcul des remises corrigées définies à l'article 15
+      ci-après ne supportent pas de cotisations »
+    lu_le: 2026-11-29
+  - id: arrete_1985_07_31_ravgdt
+    article: >-
+      arrêté du 31 juillet 1985, art. 1er (article 15), Journal officiel du 30 août 1985, p. 10018, transcrit dans
+      data/reference/textes/apportes/arrete_1985_07_31_ravgdt.md
+    en_vigueur: 1985-01-01
+    publie_le: 1985-08-30
+    citation: >-
+      « Au titre des services accomplis à compter du 1er janvier 1985 » ; « La tranche dépassant 484 000 F n'est pas prise en considération »
+    lu_le: 2026-11-29
+  - id: arrete_1986_07_11_ravgdt
+    article: >-
+      arrêté du 11 juillet 1986, art. 1er (article 15), Journal officiel du 20 août 1986, p. 10112, transcrit dans
+      data/reference/textes/apportes/arrete_1986_07_11_ravgdt.md
+    en_vigueur: 1986-01-01
+    publie_le: 1986-08-20
+    citation: >-
+      « Au titre des services accomplis à compter du 1er janvier 1986 » ; « La tranche dépassant 539 000 F n'est pas prise en considération »
+    lu_le: 2026-11-29
+  - id: arrete_1988_11_07_ravgdt
+    article: >-
+      arrêté du 7 novembre 1988, art. 2 (article 15), Journal officiel du 16 novembre 1988, p. 14354, transcrit dans
+      data/reference/textes/apportes/arrete_1988_11_07_ravgdt.md
+    en_vigueur: 1988-01-01
+    publie_le: 1988-11-16
+    citation: >-
+      « Au titre des services accomplis depuis le 1er janvier 1988 » ; « La tranche dépassant 576 600 F n'est pas prise en considération »
+    lu_le: 2026-11-29
+  - id: arrete_1990_10_10_ravgdt
+    article: >-
+      arrêté du 10 octobre 1990, art. 4 (article 15), Journal officiel du 24 octobre 1990, p. 12866, transcrit dans
+      data/reference/textes/apportes/arrete_1990_10_10_ravgdt.md
+    en_vigueur: 1990-01-01
+    publie_le: 1990-10-24
+    citation: >-
+      « Au titre des services accomplis depuis le 1er janvier 1990 » ; « La tranche dépassant 626 200 F n'est pas prise en considération »
+    lu_le: 2026-11-29
+  nee_de: LEGIARTI000006787848
+  bornes:
+    revenu.annee: [null, 1990-10-24]
+  hypothese: >-
+    le taux du gérant, « fixé par le ministre » (article 6), est introuvable : aucun des arrêtés
+    lus au Journal officiel, de 1968 à 1990, ceux de 1981 compris, ne le dit ; la version projette
+    les 2 % de l'article 5 bis de 1990
+  fiabilite: >-
+    faible pour le taux ; haute pour le plafond, lu de 1963 à 1990, et pour la borne de fin
+    (l'arrêté du 10 octobre 1990, lu en entier, ne date pas l'article 5 bis)
+  contenu:
+    droit: >-
+      le gérant en fonctions cotise sur les remises allouées pour la vente des tabacs, précomptées
+      à chaque facturation, au taux que fixe le ministre ; la fraction des remises annuelles qui
+      passe le plafond ne cotise pas ; le fonds des redevances verse le double de la cotisation des
+      gérants. Le plafond suit les rédactions de l'article 6, que l'article 18 permet de relever,
+      chacune pour les remises des exercices qui partent du 1er janvier que dit son arrêté :
+      30 000 F en 1963, 33 000 F en 1968, 37 200 F en 1970, 43 200 F en 1972, 120 000 F en 1975,
+      156 000 F en 1976, 192 000 F en 1977, 217 000 F en 1978, 290 000 F en 1981. Depuis l'arrêté
+      du 10 novembre 1981, le plafond est la dernière limite des tranches de l'article 15 :
+      290 000 F jusqu'en 1984, 484 000 F en 1985, 539 000 F en 1986 et 1987, 576 600 F en 1988 et
+      1989, 626 200 F en 1990
+    table:
+      fichier: tables/ravgdt_plafond_des_remises.csv   # à poser : sous legislation/, avec le moteur
+      # Les lignes que la version prend, par leur date (comme entree_en_vigueur dans les fiches du
+      # dépôt) ; celle de 1990 vaut aussi pour l'exercice 1991, sous deux_pour_cent_de_1990.
+      lignes:
+        depuis: [1963-01-01, 1968-01-01, 1970-01-01, 1972-01-01, 1975-01-01, 1976-01-01, 1977-01-01,
+                 1978-01-01, 1981-01-01, 1985-01-01, 1986-01-01, 1988-01-01, 1990-01-01]
+      cle: depuis
+      valeur: plafond_francs
+    parametres:
+      taux_du_gerant: introuvable
+      part_du_fonds_des_redevances: 2
+  unites:
+    plafond: franc par an, sur les remises de l'année
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    Légifrance (arrêté consolidé au 1er janvier 1964, au 1er janvier 1976, au 1er juin 1980, au
+    1er juin 1987 et au 1er juin 1988), l'index LEGI du dépôt et les arrêtés de 1968 à 1990 lus au
+    Journal officiel : aucun ne dit le taux du ministre ; aucun exemple publié
+  # Cas posé à la main : 200 000 F de remises en 1977 ne cotisent que sur 192 000 F ; à 2 %, si
+  # c'était le taux, 3 840 F, et non 3 120 F sous les 156 000 F que la proposition du 24 novembre
+  # prenait pour 1977 (dates de LEGI, décalées d'un an).
+- id: deux_pour_cent_de_1990
+  statut: lue
+  textes:
+  - id: LEGIARTI000006774753
+    article: décret n° 90-424 du 16 mai 1990, art. 2
+    en_vigueur: 1990-05-24
+    citation: >-
+      « Le taux des cotisations des gérants au régime d'allocation viagère et le taux de la
+      participation du fonds des redevances sont fixés par arrêté »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006787842
+    article: arrêté du 13 novembre 1963, art. 5 bis, rédaction de l'arrêté du 10 octobre 1990
+    en_vigueur: 1990-10-24
+    citation: >-
+      « Le taux des cotisations à la charge des débitants est fixé à 2 % du montant des remises
+      brutes allouées à ces gérants pour la vente des tabacs. Le taux de la participation du fonds
+      des redevances des débits de tabac est égal au double de celui de la cotisation des gérants »
+    lu_le: 2026-11-24
+  # L'article 6 en vigueur est celui de l'arrêté du 10 novembre 1981, que LEGI ignore : il garde
+  # jusqu'en 2005 la rédaction du 23 juillet 1981 et ses 290 000 F (LEGIARTI000006787856).
+  - id: arrete_1981_11_10_ravgdt
+    article: >-
+      arrêté du 10 novembre 1981, art. 1er (article 6), Journal officiel, numéro complémentaire du
+      20 novembre 1981, p. 10131, transcrit dans
+      data/reference/textes/apportes/arrete_1981_11_10_ravgdt.md
+    en_vigueur: 1981-11-20
+    publie_le: 1981-11-20
+    citation: >-
+      « Les remises excédant le plafond pris en considération dans le calcul des remises corrigées
+      définies à l'article 15 ci-après ne supportent pas de cotisations »
+    lu_le: 2026-11-29
+  - id: LEGIARTI000006787858
+    article: arrêté du 13 novembre 1963, art. 7, rédaction du 1er janvier 1977
+    en_vigueur: 1977-01-01
+    citation: >-
+      « Les cotisations sont précomptées sur la remise allouée lors de chaque facturation »
+    lu_le: 2026-11-24
+  - id: arrete_1990_10_10_ravgdt
+    article: >-
+      arrêté du 10 octobre 1990, art. 2 à 4, Journal officiel du 24 octobre 1990, p. 12866,
+      transcrit dans data/reference/textes/apportes/arrete_1990_10_10_ravgdt.md (JORFTEXT000000717365)
+    en_vigueur: 1990-10-24
+    publie_le: 1990-10-24
+    citation: >-
+      « Le règlement intérieur est complété par l'article 5 bis suivant » ; « A compter du 1er
+      janvier 1991, le droit à l'allocation viagère est ouvert aux anciens gérants » ; « Au titre
+      des services accomplis depuis le 1er janvier 1990, l'article 15 du règlement intérieur est
+      ainsi modifié »
+    lu_le: 2026-11-29
+  - id: decret_1990_05_16_ravgdt
+    article: >-
+      décret n° 90-424 du 16 mai 1990, art. 1er et 2, Journal officiel du 24 mai 1990, p. 6199 et
+      6200, transcrit dans data/reference/textes/apportes/decret_1990_05_16_ravgdt.md
+    en_vigueur: 1990-05-24
+    publie_le: 1990-05-24
+    citation: >-
+      « une participation du fonds des redevances des débits de tabac » ; « Le taux des cotisations
+      des gérants au régime d'allocation viagère et le taux de la participation du fonds des
+      redevances sont fixés par arrêté »
+    lu_le: 2026-11-29
+  - id: arrete_1992_09_18_ravgdt
+    article: >-
+      arrêté du 18 septembre 1992, art. 1er (article 15), Journal officiel du 26 septembre 1992, p. 13367, transcrit dans
+      data/reference/textes/apportes/arrete_1992_09_18_ravgdt.md
+    en_vigueur: 1992-01-01
+    publie_le: 1992-09-26
+    citation: >-
+      « Au titre des services accomplis depuis le 1er janvier 1992 » ; « La tranche dépassant 670 800 F n'est pas prise en considération »
+    lu_le: 2026-11-29
+  - id: arrete_1996_07_29_ravgdt
+    article: >-
+      arrêté du 29 juillet 1996, art. 1er (article 15), Journal officiel du 3 août 1996, p. 11777 et 11778, transcrit dans
+      data/reference/textes/apportes/arrete_1996_07_29_ravgdt.md
+    en_vigueur: 1996-01-01
+    publie_le: 1996-08-03
+    citation: >-
+      « Au titre des services accomplis depuis le 1er janvier 1996 » ; « La tranche dépassant 719 800 F n'est pas prise en considération »
+    lu_le: 2026-11-29
+  nee_de: LEGIARTI000006787842
+  bornes:
+    revenu.annee: [1990-10-24, 2006-01-01]
+  # Bornes lues : l'arrêté du 10 octobre 1990, lu en entier au Journal officiel, date son article
+  # 3 et son article 4, non son article 2, qui crée l'article 5 bis et vaut donc dès sa
+  # publication ; la fin est celle de la rédaction de 2006 de l'article 2 du décret. Le plafond est
+  # lu : la dernière limite des tranches de l'article 15 (arrêté du 10 novembre 1981).
+  contenu:
+    droit: >-
+      le gérant cotise 2 % de ses remises brutes, dans la limite du plafond de l'article 6, la
+      dernière limite des tranches de l'article 15 : 626 200 F de remises pour l'exercice 1991,
+      670 800 F de 1992 à 1995, 719 800 F de 1996 à 2005 ; le fonds des redevances verse le
+      double. Une autre lecture ne garde pas le plafond (sources, lectures_divergentes)
+    table:
+      fichier: tables/ravgdt_taux_de_cotisation.csv   # à poser : sous legislation/, avec le moteur
+      lignes:
+        depuis: [1990-10-24]
+      cle: depuis
+      valeur: taux_gerant_pour_cent
+    parametres:
+      taux_du_gerant_pour_cent: 2
+      # tables/ravgdt_plafond_des_remises.csv, par exercice
+      plafond_des_remises_francs: {1990-01-01: 626200, 1992-01-01: 670800, 1996-01-01: 719800}
+      part_du_fonds_des_redevances: 2
+  unites:
+    cotisation: >-
+      le texte ne dit aucun arrondi ; elle se précompte à chaque facturation, et l'on arrondit
+      l'année au centime
+  exemples: aucun trouvé
+  exemples_cherches: Légifrance (arrêté consolidé au 1er juin 1991, 1993, 1996, 1997 et 2005)
+  # Cas posé à la main : 300 000 F de remises brutes en 1995 cotisent 2 %, 6 000 F (914,69 €), sous
+  # le plafond de 670 800 F, non 5 800 F (884,20 €) sous les 290 000 F que LEGI garde ; 800 000 F
+  # cotisent 13 416 F (2 045,26 €), 2 % de 670 800 F ; le fonds verse le double.
+- id: remise_de_l_article_570
+  statut: supposee
+  textes:
+  - id: LEGIARTI000006775419
+    article: décret n° 63-1104 du 30 octobre 1963, art. 2, rédaction du décret n° 2005-1625
+    en_vigueur: 2006-01-01
+    citation: >-
+      « a) Une cotisation de 2 % de la remise visée au 3° du I de l'article 570 du code général des
+      impôts » ; « b) Une cotisation de l'Etat égale au double de celle des débitants » ; « La
+      cotisation visée au a du premier alinéa est exigible à la livraison des tabacs manufacturés
+      au débitant »
+    lu_le: 2026-11-24
+  nee_de: LEGIARTI000006775419
+  bornes:
+    revenu.annee: [2006-01-01, 2007-12-30]
+  hypothese: >-
+    borne de début : Légifrance dit les articles 1er, 3, 4 et 6 du décret modifiés par le décret
+    n° 2005-1625 « en vigueur le 1er janvier 2006 », et LEGI date du même jour la rédaction de
+    l'article 2 ; borne de fin : le lendemain de la publication du décret n° 2007-1861 au Journal
+    officiel du 29 décembre 2007, que LEGI retient, son article lu à l'index JORF ne disant aucune
+    date d'application
+  fiabilite: haute pour la borne de début, moyenne pour la borne de fin
+  contenu:
+    droit: >-
+      le gérant cotise 2 % de la remise de l'article 570 du code général des impôts, sans plafond :
+      l'article 6 de l'arrêté et son plafond sortent de vigueur le 1er janvier 2006 ; la cotisation
+      est due à chaque livraison, liquidée chaque mois par les fournisseurs ; l'État verse le
+      double
+    table:
+      fichier: tables/ravgdt_taux_de_cotisation.csv   # à poser : sous legislation/, avec le moteur
+      lignes:
+        depuis: [2006-01-01]
+      cle: depuis
+      valeur: taux_gerant_pour_cent
+    parametres:
+      taux_du_gerant_pour_cent: 2
+      part_de_l_etat: 2
+  exemples: aucun trouvé
+  exemples_cherches: Légifrance (décret consolidé au 1er juin 2006) ; aucun exemple publié
+- id: taux_par_produit
+  statut: supposee
+  textes:
+  - id: LEGIARTI000017841661
+    article: décret n° 63-1104, art. 2, rédaction du décret n° 2007-1861 du 26 décembre 2007
+    en_vigueur: 2007-12-30
+    citation: >-
+      « 1, 778 % de la remise visée au 3° du I de l'article 570 du code général des impôts, pour les
+      cigares et les cigarillos ; 1, 984 % de la remise visée au 3° du I de l'article 570 du code
+      général des impôts, pour les autres produits du tabac »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000028426767
+    article: décret n° 63-1104, art. 2, rédaction du 1er janvier 2014
+    en_vigueur: 2014-01-01
+    citation: >-
+      « dont les taux sont fixés conformément au tableau ci-après : ANNÉES CIGARES et cigarillos
+      AUTRES produits du tabac 2014 1,778 % 1,831 % 2015 1,778 % 1,820 % 2016 1,778 % 1,809 % »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000032191946
+    article: décret n° 63-1104, art. 2, rédaction du décret n° 2016-289 du 10 mars 2016
+    en_vigueur: 2016-03-13
+    citation: >-
+      « b) Une cotisation de l'Etat égale au double de celle des débitants moins le montant du
+      produit du droit de consommation sur les tabacs versé au bénéfice du régime d'allocations
+      viagères des gérants de débits de tabac (RAVGDT) conformément au j du 7° de l'article L.
+      131-8 du code de la sécurité sociale »
+    lu_le: 2026-11-24
+  nee_de: LEGIARTI000017841661
+  bornes:
+    revenu.annee: [2007-12-30, 2017-01-01]
+  hypothese: >-
+    les 30 décembre 2007 et 21 février 2009 sont les entrées des rédactions dans LEGI, au lendemain
+    de la publication des décrets (celui de 2007, lu à l'index JORF, ne dit aucune date
+    d'application) ; les 1er janvier 2012, 2013 et 2014 et le 13 mars 2016 sont les entrées en
+    vigueur que l'index JORF donne aux décrets n° 2011-2077, n° 2012-1506, n° 2013-1277 et
+    n° 2016-289 ; 2010 et 2011 restent des entrées dans LEGI
+  fiabilite: haute (chaque date de LEGI suit la publication du décret, ou tombe un 1er janvier)
+  contenu:
+    droit: >-
+      deux taux, l'un pour les cigares et cigarillos (1,778 % tout du long), l'autre pour les
+      autres produits du tabac, qui descend de 1,984 % (30 décembre 2007) à 1,958 % (21 février
+      2009), 1,930 % (2010), 1,90 % (2011), 1,876 % (2012), 1,852 % (2013), 1,831 % (2014), 1,820 %
+      (2015) et 1,809 % (2016) ; l'État verse le double, moins, depuis le 13 mars 2016, la part du
+      droit de consommation sur les tabacs affectée au régime
+    table:
+      fichier: tables/ravgdt_taux_de_cotisation.csv   # à poser : sous legislation/, avec le moteur
+      lignes:
+        depuis: [2007-12-30, 2009-02-21, 2010-01-01, 2011-01-01, 2012-01-01, 2013-01-01, 2014-01-01,
+                 2015-01-01, 2016-01-01, 2016-03-13]
+      # La table se lit aussi par produit (colonne produits) : le contrat ne prend qu'une clé.
+      cle: depuis
+      valeur: taux_gerant_pour_cent
+    parametres:
+      part_de_l_etat: >-
+        2, puis, depuis le 13 mars 2016, 2 moins le produit du droit de consommation versé au
+        régime
+  exemples: aucun trouvé
+  exemples_cherches: Légifrance (décret consolidé au 1er juin 2008 et au 24 novembre 2026)
+  # Cas posé à la main : 40 000 € de remises en 2008, dont un dixième sur les cigares, cotisent
+  # 0,9 × 40 000 × 1,984 % + 0,1 × 40 000 × 1,778 % = 714,24 + 71,12 = 785,36 € ; en 2015, tout
+  # en cigarettes, 728,00 €.
+- id: taux_unique
+  statut: supposee
+  textes:
+  - id: LEGIARTI000033841104
+    article: décret n° 63-1104, art. 2, rédaction du 1er janvier 2017
+    en_vigueur: 2017-01-01
+    citation: >-
+      « ANNÉES PRODUITS DU TABAC 2017 1,695 % 2018 1,660 % 2019 1,643 % 2020 1,626 % 2021 1,610 % »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000037964584
+    article: décret n° 63-1104, art. 2, rédaction du 29 décembre 2018
+    en_vigueur: 2018-12-29
+    citation: >-
+      « 2019 1,610 % 2020 1,610 % 2021 1,610 % »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000044832478
+    article: décret n° 63-1104, art. 2, rédaction du décret n° 2021-1864 du 27 décembre 2021
+    en_vigueur: 2022-01-01
+    citation: >-
+      « Conformément à l'article 2 du décret n° 2021-1864 du 27 décembre 2021, ces dispositions
+      entrent en vigueur le 1er janvier 2022 » ; « Année Produits du tabac 2022 1,594 % »
+    lu_le: 2026-11-24
+  nee_de: LEGIARTI000033841104
+  bornes:
+    revenu.annee: [2017-01-01, 2023-03-01]
+  hypothese: >-
+    du 1er janvier au 28 février 2023, la rédaction en vigueur ne donne de taux que pour 2022 ; on
+    prolonge 1,594 %, que le décret n° 2023-123 reprend au 1er mars 2023 sur le continent
+  fiabilite: haute (même taux avant et après)
+  contenu:
+    droit: >-
+      un taux pour tous les produits du tabac, année par année : 1,695 % en 2017, 1,660 % en 2018,
+      1,610 % de 2019 à 2021 (la rédaction du 29 décembre 2018 remplace les 1,643 % et 1,626 % que
+      celle de 2017 prévoyait pour 2019 et 2020, avant qu'ils ne s'appliquent), 1,594 % en 2022 ;
+      l'État verse le double moins la part du droit de consommation
+    table:
+      fichier: tables/ravgdt_taux_de_cotisation.csv   # à poser : sous legislation/, avec le moteur
+      lignes:
+        depuis: [2017-01-01, 2018-01-01, 2019-01-01, 2019-11-17, 2022-01-01, 2023-01-01]
+      cle: depuis
+      valeur: taux_gerant_pour_cent
+  exemples: aucun trouvé
+  exemples_cherches: Légifrance (décret consolidé au 24 novembre 2026, versions de 2017 à 2022)
+  # Cas posé à la main : 40 000 € de remises en 2020 cotisent 1,610 %, soit 644,00 €.
+- id: continent_et_corse
+  statut: lue
+  textes:
+  - id: LEGIARTI000047216040
+    article: décret n° 63-1104, art. 2, rédaction du décret n° 2023-123 du 22 février 2023
+    en_vigueur: 2023-03-01
+    citation: >-
+      « Conformément à l’article 2 du décret n° 2023-123 du 22 février 2023, ces dispositions
+      entrent en vigueur le 1 er mars 2023 »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000048725388
+    article: décret n° 63-1104, art. 2, rédaction du décret n° 2023-1295 du 28 décembre 2023
+    en_vigueur: 2024-01-01
+    citation: >-
+      « Taux de cotisation au RAVGDT sur la remise brute France continentale Corse Au 1er mars 2023
+      1,594 % 1,592 % Au 1er avril 2023 1,586 % 1,584 % Au 1er janvier 2024 1,570 % 1,572 % Au 1er
+      janvier 2025 1,555 % 1,551 % » ; « La cotisation visée au a du premier alinéa est exigible à
+      la livraison des tabacs manufacturés au débitant »
+    lu_le: 2026-11-24
+  nee_de: LEGIARTI000047216040
+  bornes:
+    revenu.annee: [2023-03-01, null]
+  contenu:
+    droit: >-
+      un taux pour la France continentale, un pour la Corse, à des dates en cours d'année : 1,594 %
+      et 1,592 % au 1er mars 2023, 1,586 % et 1,584 % au 1er avril 2023, 1,570 % et 1,572 % au 1er
+      janvier 2024, 1,555 % et 1,551 % depuis le 1er janvier 2025 ; aucun taux n'est fixé pour 2026,
+      celui de 2025 continue
+    table:
+      fichier: tables/ravgdt_taux_de_cotisation.csv   # à poser : sous legislation/, avec le moteur
+      lignes:
+        depuis: [2023-03-01, 2023-04-01, 2024-01-01, 2025-01-01]
+      # La table se lit aussi par territoire (colonne territoire) : le contrat ne prend qu'une clé.
+      cle: depuis
+      valeur: taux_gerant_pour_cent
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    page du RAVGDT sur douane.gouv.fr, mise à jour le 31 juillet 2026, lue le 24 novembre 2026 :
+    elle dit le taux, « égales à 1,570%1 de la remise brute », note 1 « Taux en vigueur à compter
+    du 1er janvier 2024 », que la table rend pour le continent en 2024, sans exemple chiffré ni le
+    taux de 2025 ; Légifrance
+  # Cas posé à la main : 40 000 € de remises en 2025 cotisent 622,00 € sur le continent, 620,40 €
+  # en Corse ; le modèle prélève 800,00 €.
+textes_a_relire:
+- {reference: "les arrêtés du ministre qui fixent le taux des cotisations des gérants, de 1963 à 1990 (article 6 de l'arrêté)", question: "introuvables dans LEGI, sur Légifrance et dans les arrêtés de 1968 à 1990 lus au Journal officiel, qui le disent tous « fixé par le ministre » sans le publier : aucun taux d'avant le 24 octobre 1990 n'est lu"}
+- {reference: "décrets n° 2007-1861 du 26 décembre 2007, de 2009 à 2013 et n° 2016-289 du 10 mars 2016", question: "leurs dispositions d'application, que les bornes de la version taux_par_produit prennent à LEGI"}
+textes_sans_effet:
+- {id: decret_1990_05_16_ravgdt, article: "décret n° 90-424 du 16 mai 1990, lu en entier au Journal officiel du 24 mai 1990", motif: "son analyse à l'index JORF ajoute « LA PART DES DEBITANTS DES FIXEE A 40%,CELLE DE L'ETAT A 60% », qu'aucun de ses trois articles ne dit : il renvoie les deux taux à un arrêté, et l'arrêté du 10 octobre 1990 fixe la participation du fonds au double de la cotisation des gérants"}
+approximations:
+- version: [cotisation_de_1963, deux_pour_cent_de_1990, remise_de_l_article_570, taux_par_produit, taux_unique, continent_et_corse]
+  ecart: >-
+    Le modèle prélève 2 % du revenu saisi, sans plafond, de 1963 à aujourd'hui (fichier du régime,
+    bloc cotisation, deux lignes à 0,0200, coupées au 1er janvier 1990). Le texte ne dit aucun
+    taux avant le 24 octobre 1990 ; il plafonne les remises cotisées jusqu'en 2005 ; il descend
+    sous 2 % depuis le 30 décembre 2007 (1,555 % sur le continent depuis 2025).
+  effet: >-
+    calculé à la main le 24 novembre 2026 : à 40 000 € de remises en 2025, 800,00 € au lieu de
+    622,00 € (+178,00 €, +28,6 %) ; de 2005 à 2025 à 20 000 € par an, 8 400,00 € au lieu de
+    7 491,12 € (+908,88 €, +12,1 %) ; en 1995, à 800 000 F de remises, 2 439,18 € au lieu de
+    2 045,26 € (le plafond de 670 800 F). Les points ne bougent pas : ils se comptent sur les remises, non sur
+    la cotisation ; l'écart touche la remise nette et ce que le compte notionnel porte.
+- version: [cotisation_de_1963, deux_pour_cent_de_1990, taux_par_produit, continent_et_corse]
+  ecart: >-
+    Le texte prend le taux de chaque livraison ; le modèle n'a que le revenu de l'année, et le
+    chargeur borne les lignes de cotisation au 1er janvier « jusqu'au passage au jour »
+    (src/retraite_notionnelle/donnees/axes.py). Le fichier du régime proposé rend donc chaque
+    date du texte au 1er janvier le plus proche : 1990-10-24 à 1991, 2007-12-30 à 2008,
+    2009-02-21 à 2009, 2023-04-01 à 2023. En 2009, 1,958 % toute l'année, et
+    non 1,984 % jusqu'au 20 février (1,9616 % sur l'année, au prorata des jours) ; en 2023,
+    1,586 % toute l'année, et non 1,594 % jusqu'au 31 mars (1,5880 %).
+  effet: >-
+    à 40 000 € de remises, 1,45 € de moins en 2009 et 0,79 € en 2023 ; 2 jours à 1,984 % fin
+    2007, sans effet au centime ; le plafond, lui, change au 1er janvier (« Au titre des services
+    accomplis à compter du 1er janvier », arrêtés de 1974 à 1996). Si la ligne était prise
+    à la date du texte et lue au 1er janvier, l'écart serait de 8,95 € de trop en 2009 et 2,41 €
+    en 2023.
+- version: taux_par_produit
+  ecart: >-
+    Le modèle ne sait pas la part des cigares et cigarillos dans les remises : il prend le taux
+    des autres produits du tabac, de 2007 à 2016.
+  effet: >-
+    à 40 000 € de remises en 2008, dont un dixième sur les cigares : 793,60 € au lieu de 785,36 €
+    (+8,24 €)
+- version: continent_et_corse
+  ecart: le modèle ne sait pas si le débit est en Corse ; il prend le taux du continent
+  effet: à 40 000 € de remises en 2025, 622,00 € au lieu de 620,40 € pour un débit corse (+1,60 €)
+- version: [cotisation_de_1963, deux_pour_cent_de_1990, remise_de_l_article_570, taux_par_produit, taux_unique, continent_et_corse]
+  ecart: >-
+    Le compte notionnel ne porte que la cotisation du gérant (le statut est sans employeur). Le
+    régime reçoit, pour chaque euro du gérant, deux euros de plus : du fonds des redevances
+    jusqu'en 2005, de l'État ensuite, pour partie du droit de consommation sur les tabacs depuis
+    le 13 mars 2016. Que le compte notionnel les porte ou non est une question de la proposition,
+    non du droit en vigueur.
+  effet: non mesuré
+- version: cotisation_de_1963
+  ecart: >-
+    L'article 26 dispense de cotisation, sans droit, le gérant âgé de cinquante-trois ans au moins
+    à la mise en vigueur du régime qui ne pourra réunir quinze ans de services à soixante-huit ans
+    (rédaction d'origine, LEGIARTI000006787934) ; depuis 1971, celui qui a cotisé est admis au
+    régime, sauf restitution demandée avant le 31 décembre 1971 (LEGIARTI000006787935). Le modèle
+    le fait cotiser et lui sert des droits.
+  effet: non mesuré ; il ne touche que des gérants nés en 1910 ou avant, entrés tard dans la gérance
+sources:
+  lu_le: 2026-11-29
+  prochaine_relecture: 2027-01-15
+  a_relire:
+  - >-
+    Chaque janvier, lire si un décret change l'article 2 du décret n° 63-1104 : aucun taux n'est
+    fixé au-delà du 1er janvier 2025.
+  lectures_divergentes:
+  - >-
+    De 1990 à 2005, l'article 5 bis fixe le taux à « 2 % du montant des remises brutes », et
+    l'article 6, dans la rédaction de l'arrêté du 10 novembre 1981, exempte les remises qui
+    passent la dernière limite des tranches de l'article 15 (626 200 F en 1990, 670 800 F en 1992,
+    719 800 F en 1996). La fiche les lit ensemble : 2 % sous le plafond, qui borne aussi les points.
+    L'autre lecture, 2 % de toutes les remises, ferait cotiser 700 000 F de remises en 1995 pour
+    14 000 F au lieu de 13 416 F, 89,03 € de plus. Pratique de la caisse inconnue.
+  - >-
+    La page de la Douane, mise à jour le 31 juillet 2026, donne 1,570 %, « Taux en vigueur à compter
+    du 1er janvier 2024 » ; le décret fixe 1,555 % au 1er janvier 2025. La fiche suit le décret.
+  lectures:
+  - type: legifrance
+    reference: >-
+      index LEGI du dépôt (data/brut/dila/legi.sqlite, à jour au 23 novembre 2026) : décret
+      n° 63-1104, article 2, ses dix-sept rédactions de 1963 à 2024 (LEGIARTI000006775417 à
+      LEGIARTI000048725388) ; décret n° 90-424, article 2 ; arrêté du 13 novembre 1963,
+      articles 5, 5 bis, 6 (neuf rédactions de 1963 à 1981, sans celle du 10 novembre 1981), 7 et
+      18
+    date: 2026-11-24
+  - type: legifrance
+    reference: >-
+      décret n° 63-1104 consolidé au 1er janvier 1964, 1er juin 2005, 1er juin 2006, 1er juin 2008
+      et 24 novembre 2026 ; arrêté du 13 novembre 1963 consolidé aux dates de la fiche
+      ravgdt_allocation_viagere
+    date: 2026-11-24
+  - type: jorf
+    reference: >-
+      index JORF du dépôt (data/brut/dila/jorf.sqlite), relevé dans sources/jorf-index-extraits.txt :
+      arrêtés du 23 juillet 1981, du 10 novembre 1981 et du 10 octobre 1990 ; décrets n° 90-424,
+      n° 2005-1625, n° 2007-1861, n° 2011-2077, n° 2012-1506, n° 2013-1277, n° 2016-289 et
+      n° 2016-1934
+    date: 2026-11-24
+  - type: jorf
+    reference: >-
+      Journal officiel, fac-similés de la DILA sur Légifrance, téléchargés et lus le 29 novembre
+      2026, transcrits dans textes_apportes/ : arrêtés du 17 juin 1968, du 22 juin 1970, du 8 août
+      1972, du 18 octobre 1974, du 5 septembre 1975, du 15 novembre 1977, du 18 juillet 1978, du
+      23 juillet 1981 et du 10 novembre 1981 (article 6) ; du 31 juillet 1985, du 11 juillet 1986,
+      du 7 novembre 1988, du 18 septembre 1992 et du 29 juillet 1996 (article 15, dont la dernière
+      limite est le plafond depuis 1981) ; du 10 octobre 1990 (articles 5, 5 bis et 15) ; décret
+      n° 90-424 du 16 mai 1990, en entier
+    date: 2026-11-29
+  - type: autre
+    reference: >-
+      douane.gouv.fr, « Régime d'allocations viagères des gérants de tabacs (RAVGDT) », mise à jour
+      le 31 juillet 2026
+    date: 2026-11-24
+reformes: [ravgdt_1963, ravgdt_1990]
+# La réforme `ravgdt_2006` (décret n° 2005-1625 : la remise de l'article 570, sans plafond, la
+# cotisation de l'État) est à créer dans legislation/reformes.yaml, fichier commun qu’une étape suivante
+# touchera. Les changements de taux de 2007 à 2025 sont des lignes de la table, non des réformes.
+code:
+  javascript: >-
+    moteur/js/compte.js : ConstructeurCompte
+  parametres: >-
+    regimes/gerants_debits_tabac.yaml : assiette, taux_cotisation_retraite, assiette_facteur_revenu ;
+    contenu.parametres de chaque version : part_de_l_etat, part_du_fonds_des_redevances, plafond_des_remises_francs, taux_du_gerant, taux_du_gerant_pour_cent
+  tests: tests/temoins/simulations.json, les carrières du statut gerant_debit_tabac ; tests/test_ravgdt.py
+  moteur: >-
+    Aujourd'hui : deux lignes de cotisation à 2 %, assiette déplafonnée, sans plafond de remises ;
+    aucune fonction ne lit les versions de cette fiche. À créer : le plafond des remises
+    cotisées jusqu'en 2005 et les taux de 2006 à aujourd'hui, au bloc cotisation du fichier du
+    régime, avec les tables ravgdt_taux_de_cotisation.csv et ravgdt_plafond_des_remises.csv (tables à verser sous data/reference/legislation/).
+historique:
+- >-
+  2026-11-24 — écrite au format de la note 0009, sur les dix-sept rédactions de l'article 2 du
+  décret et les articles 5 à 7 de l'arrêté ; elle corrige la note du fichier du régime, qui disait
+  le taux de 2 % « encore celui que publie la Caisse des dépôts ».
+- >-
+  2026-11-24 — relue dans un contexte neuf : les versions qui portent une hypothèse passent au
+  statut supposee ; la borne de 1981 du plafond est lue à l'index JORF (« A COMPTER DU 01-01-1981 ») ;
+  l'arrêté du 10 novembre 1981, absent de LEGI, et l'article 26 sont relevés.
+- >-
+  2026-11-29 — les arrêtés de 1968 à 1996 et le décret n° 90-424, lus au Journal officiel : le
+  plafond de l'article 6 vaut pour les remises à partir du 1er janvier que dit chaque arrêté, non
+  aux dates de LEGI, soit 192 000 F dès 1977 et 217 000 F dès 1978, que la proposition décalait
+  d'un an ; les bornes de deux_pour_cent_de_1990 sont lues ; le taux d'avant 1990 reste
+  introuvable ; le décret ne fixe aucune part de 40 % ; les lignes des tables se désignent par
+  leurs dates.
+- >-
+  2026-11-29 — les numéros complémentaires de 1981 lus au Journal officiel : 290 000 F au titre des
+  services de 1981 (arrêté du 23 juillet 1981), puis, depuis l'arrêté du 10 novembre 1981, que
+  LEGI ignore, un plafond égal à la dernière limite des tranches de l'article 15 : 484 000 F en
+  1985, jusqu'à 719 800 F de 1996 à 2005, au lieu des 290 000 F que LEGI garde. 300 000 F de
+  remises en 1995 cotisent 6 000 F, non 5 800 F ; deux_pour_cent_de_1990 passe au statut lue.
+effet: >-
+  Les gérants de débits de tabac : la cotisation que le modèle prélève, 2 % toute la carrière, quand
+  le droit plafonne les remises jusqu'en 2005 et descend à 1,555 % en 2025.

@@ -1,0 +1,958 @@
+schema_version: 1
+id: ravgdt_reversion
+# Proposée le 24 novembre 2026 (fiche neuve). Elle reprend la part « réversion » de l'ancienne
+# fiche ravgdt_allocation_viagere.
+intitule: >-
+  Au décès d'un gérant ou ancien gérant de débit de tabac, son conjoint survivant (la veuve seule
+  jusqu'en 1977), et depuis 1981 ses conjoints divorcés, au prorata des mariages depuis 1991,
+  reçoivent une allocation sur la moitié de ses points, puis, depuis 1981, des points que retient
+  son allocation, à soixante ans ou avec un enfant à charge ; chaque orphelin mineur, sur le
+  cinquième puis le quart de ces points ; l'enfant majeur handicapé à charge, sur la moitié.
+  Depuis 1982, un capital sous 150 points de base ; depuis 2006, une rente ou un capital selon la
+  durée de gestion et le nombre de points.
+domaine: reversion
+regimes: [gerants_debits_tabac]
+etape: liquider_chaque_regime
+face: droit
+etat: manquante
+lit:
+- conjoint.deces, la durée de gestion du défunt, ses points et ceux que retient son allocation
+  (ravgdt_rente_ou_capital)
+- l'âge du conjoint survivant, ses enfants à charge, la durée du mariage et les mariages
+  antérieurs, son remariage
+- les enfants mineurs, et les enfants majeurs handicapés à charge, au décès du dernier parent
+ecrit:
+- l'allocation de réversion du conjoint, en rente ou en capital, et celles des orphelins
+dates_qui_decident:
+- conjoint.deces
+# `conjoint.deces` est le décès du gérant, qui ouvre le droit (« Le décès d'un gérant ou ancien
+# gérant ouvre droit »). Deux arrêtés disent leur application par la date de la demande
+# (`demande`) : celui du 4 janvier 1971 (articles 20 et 24, « applicables aux demandes produites
+# postérieurement au 31 décembre 1970 »), que la fiche rend au décès (approximations), et celui du
+# 8 août 1972 (article 21, « applicables aux demandes produites postérieurement au 1er janvier
+# 1972 »), que la version de 1971 garde par la demande. Celui du 10 novembre 1981 n'attribue plus
+# le remboursement au conjoint (article 23, II) que sur une demande produite jusqu'au 31 décembre
+# 1981, quel que soit le décès. Les autres valent à la date qu'ils disent (1er janvier 1978,
+# 1er janvier 1981, 1er janvier 1982), sinon à leur publication.
+versions:
+- id: veuve_de_1963
+  statut: lue
+  textes:
+  - id: LEGIARTI000006787909
+    article: arrêté du 13 novembre 1963, art. 20, rédaction d'origine
+    en_vigueur: 1963-11-21
+    citation: >-
+      « Lorsque le gérant avait accompli, lors de son décès, la durée de service minimum visée soit
+      à l'article 11, soit à l'article 19, sa veuve reçoit, sur sa demande une allocation de
+      réversion. Celle-ci est liquidée sur la base d'un nombre de points égal à 50 % des points du
+      mari » ; « si, à cette date, la veuve est âgée d'au moins soixante ans, ou a au moins deux
+      enfants mineurs à charge » ; « 1° Que le mariage a été contracté au moins deux ans avant le
+      décès du conjoint ; 2° Qu'elle n'a pas contracté un nouveau mariage » ; « Lorsque la veuve
+      reprend la gestion du débit de tabac dont son mari avait la charge, son activité personnelle
+      ne met pas obstacle au service de l'allocation de réversion. Elle acquiert, en raison de cette
+      activité, des droits à une allocation de retraite personnelle dont la liquidation est
+      effectuée dans les conditions définies par le présent règlement, mais sans tenir compte de la
+      condition d'ancienneté visée à l'article 11 »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006787915
+    article: arrêté du 13 novembre 1963, art. 21, rédaction d'origine
+    en_vigueur: 1963-11-21
+    citation: >-
+      « Chaque enfant mineur d'un gérant qui avait accompli, lors de son décès, la durée de service
+      minimum prévue soit à l'article 11, soit à l'article 19 reçoit au décès du dernier parent et
+      jusqu'à sa majorité une allocation calculée sur le cinquième du nombre de points acquis par
+      le de cujus. Si le gérant laisse plus de cinq mineurs, le nombre de points attribués à chacun
+      d'eux est égal au nombre total de points inscrits au compte du gérant divisé par le nombre
+      d'orphelins »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006775421
+    article: décret n° 63-1104 du 30 octobre 1963, art. 3, rédaction d'origine
+    en_vigueur: 1963-11-08
+    citation: >-
+      « Aux veuves de gérants et aux orphelins mineurs de père et mère »
+    lu_le: 2026-11-24
+  # L'article 24 d'origine, que LEGI ne porte pas, lu au Journal officiel : `id` est la clé de la
+  # transcription (textes_apportes/<id>.md, à verser sous data/reference/textes/apportes/).
+  - id: arrete_1963_11_13_ravgdt
+    article: >-
+      arrêté du 13 novembre 1963, art. 24, rédaction d'origine, Journal officiel du 21 novembre
+      1963, p. 10377, transcrit dans data/reference/textes/apportes/arrete_1963_11_13_ravgdt.md
+    en_vigueur: 1963-11-21
+    publie_le: 1963-11-21
+    citation: >-
+      « Pour l'orphelin, cette valeur est égale à autant de fois ce produit qu'il reste d'années à
+      courir jusqu'à la majorité de l'intéressé » ; « Effectué au profit de la veuve, il supprime
+      tout droit à l'allocation pour les orphelins »
+    lu_le: 2026-11-29
+  nee_de: LEGIARTI000006787909
+  bornes:
+    conjoint.deces: [null, 1971-01-01]
+  # Borne de fin lue : l'arrêté du 4 janvier 1971 récrit les articles 20 et 24 pour les « demandes
+  # produites postérieurement au 31 décembre 1970 » (article 5) ; tout décès de 1971 relève donc de
+  # la rédaction de 1971, et un décès d'avant dont la demande vient après aussi (approximations).
+  contenu:
+    droit: >-
+      la veuve d'un gérant qui avait la durée minimale (quinze ans, article 11) reçoit une
+      allocation sur 50 % des points du mari, servie au premier jour du trimestre civil qui suit
+      le décès si elle a soixante ans ou deux enfants mineurs à charge, sinon à ses soixante ans ;
+      mariage de deux ans au moins, pas de remariage ; chaque orphelin mineur de père et de mère,
+      sur le cinquième des points, jusqu'à sa majorité. La veuve qui reprend le débit acquiert en
+      outre une allocation sur ses propres points, sans la condition de quinze ans de l'article 11.
+      Sous cinquante points, ni allocation ni minimum : la veuve reçoit une fois cinq fois ses
+      points multipliés par la valeur du point de l'année précédente, l'orphelin autant de fois ce
+      produit qu'il lui reste d'années jusqu'à sa majorité ; versé à la veuve, ce remboursement
+      éteint les droits des orphelins
+    parametres:
+      part_des_points_du_conjoint: 0.5
+      age_du_conjoint: 60
+      enfants_a_charge_pour_le_service_avant_60_ans: 2
+      duree_du_mariage_annees: 2
+      part_des_points_de_l_orphelin: 0.2
+      remboursement_des_petits_comptes: {seuil_points: 50, coefficient_de_la_veuve: 5}
+      allocation_personnelle_de_la_veuve_qui_reprend_le_debit: sans condition de durée
+  exemples: aucun trouvé
+  exemples_cherches: Légifrance (rédaction de 1964) ; aucun exemple publié
+- id: veuve_de_1971
+  statut: lue
+  textes:
+  - id: LEGIARTI000006787910
+    article: arrêté du 13 novembre 1963, art. 20, rédaction du 13 janvier 1971
+    en_vigueur: 1971-01-13
+    citation: >-
+      « La veuve ayant droit à une allocation de réversion doit, pour en obtenir le service, être
+      âgée d'au moins soixante ans ou, à défaut, avoir au moins un enfant à charge au sens de la
+      législation des assurances sociales. La liquidation de l'allocation de réversion est
+      effectuée sur la base d'un nombre de points tabac égal à 50 % des points acquis par le gérant
+      décédé »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006787916
+    article: arrêté du 13 novembre 1963, art. 21, rédaction de l'arrêté du 8 août 1972
+    en_vigueur: 1972-09-02
+    citation: >-
+      « reçoit au décès du dernier parent et jusqu'à sa majorité une allocation calculée sur le
+      quart du nombre de points tabac acquis par le de cujus » ; « L'allocation d'handicapé est
+      calculée sur la moitié des points tabacs acquis par le participant »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006787918
+    article: arrêté du 13 novembre 1963, art. 21, rédaction du 1er janvier 2006, sa note
+    en_vigueur: 2006-01-01
+    citation: >-
+      « Arrêté du 8 août 1972 art. 3 : les dispositions de cet article sont applicables aux
+      demandes produites postérieurement au 1er janvier 1972 »
+    lu_le: 2026-11-24
+  # LEGI rapporte cette disposition à l'article 3 de l'arrêté du 8 août 1972 ; au Journal officiel,
+  # c'est son article 4.
+  - id: arrete_1971_01_04_ravgdt
+    article: >-
+      arrêté du 4 janvier 1971, art. 4 (articles 20 et 24) et 5, Journal officiel du 13 janvier
+      1971, p. 475 et 476, transcrit dans data/reference/textes/apportes/arrete_1971_01_04_ravgdt.md
+    en_vigueur: 1971-01-01
+    publie_le: 1971-01-13
+    citation: >-
+      « des droits à une allocation complémentaire proportionnelle au total des points tabac
+      inscrits à son compte et liquidée dans les conditions définies par le présent règlement » ;
+      « Pour l'orphelin, cette valeur est égale à autant de fois le double de ce produit qu'il reste
+      d'années à courir jusqu'à la majorité de l'intéressé » ; « sont applicables aux demandes
+      produites postérieurement au 31 décembre 1970 »
+    lu_le: 2026-11-29
+  - id: arrete_1972_08_08_ravgdt
+    article: >-
+      arrêté du 8 août 1972, art. 3 (article 21) et 4, Journal officiel du 2 septembre 1972,
+      p. 9457 et 9458, transcrit dans data/reference/textes/apportes/arrete_1972_08_08_ravgdt.md
+    en_vigueur: 1972-01-01
+    publie_le: 1972-09-02
+    citation: >-
+      « Les dispositions de l'article 21 de l'arrêté du 13 novembre 1963, modifié par l'article 3
+      du présent arrêté, sont applicables aux demandes produites postérieurement au 1er janvier
+      1972 »
+    lu_le: 2026-11-29
+  - id: arrete_1974_10_18_ravgdt
+    article: >-
+      arrêté du 18 octobre 1974, art. 4 (article 24), Journal officiel du 3 novembre 1974,
+      p. 11151, transcrit dans data/reference/textes/apportes/arrete_1974_10_18_ravgdt.md
+    en_vigueur: 1975-01-01
+    publie_le: 1974-11-03
+    citation: >-
+      « L'allocation de réversion de veuve ou d'orphelin d'un participant crédité d'un total de
+      points tabac au plus égal à 150 est calculée sur la base de ce minimum, réduit dans les
+      proportions déterminées respectivement par les dispositions des articles 20 et 21 du présent
+      règlement intérieur »
+    lu_le: 2026-11-29
+  - id: arrete_1977_11_15_ravgdt
+    article: >-
+      arrêté du 15 novembre 1977, art. 2 (article 24), Journal officiel, numéro complémentaire du
+      14 décembre 1977, p. 8291 et 8292, transcrit dans
+      data/reference/textes/apportes/arrete_1977_11_15_ravgdt.md
+    en_vigueur: 1977-01-01
+    publie_le: 1977-12-14
+    citation: >-
+      « A compter du 1er janvier 1977, le total de 150 points tabac mentionné à l'alinéa qui précède
+      est porté à 155 points »
+    lu_le: 2026-11-29
+  nee_de: LEGIARTI000006787910
+  bornes:
+    conjoint.deces: [1971-01-01, 1978-01-01]
+  # Bornes lues : les « demandes produites postérieurement au 31 décembre 1970 » (arrêté du
+  # 4 janvier 1971, article 5) ; les articles 20 et 23 changent « avec effet du 1er janvier 1978 »
+  # (arrêté du 15 novembre 1977, article 3).
+  contenu:
+    droit: >-
+      la veuve, sur 50 % des points, à soixante ans ou avec un enfant à charge ; les orphelins
+      mineurs, sur le cinquième des points pour une demande jusqu'au 1er janvier 1972, sur le
+      quart pour une demande produite après (date : `demande`), et l'enfant majeur handicapé à
+      charge, sur la moitié, après avis de la commission. La veuve qui continue le débit acquiert,
+      même sous quinze ans de services, une allocation complémentaire sur ses propres points. Sous
+      cinquante points, pour les liquidations jusqu'à la fin de 1974, la veuve reçoit dix fois ses
+      points multipliés par la valeur du point, l'orphelin deux fois ce produit par année jusqu'à
+      sa majorité ; à compter du 1er janvier 1975, la réversion d'un gérant crédité de 150 points
+      au plus se calcule sur ce minimum réduit, 75 points pour la veuve et 37,5 pour l'orphelin,
+      puis sur 155 points à compter du 1er janvier 1977 (77,5 et 38,75)
+    parametres:
+      part_des_points_du_conjoint: 0.5
+      age_du_conjoint: 60
+      enfants_a_charge_pour_le_service_avant_60_ans: 1
+      duree_du_mariage_annees: 2
+      part_des_points_de_l_orphelin: {demande_jusqu_au_1972_01_01: 0.2, demande_apres: 0.25}
+      part_des_points_de_l_enfant_handicape: 0.5
+      remboursement_des_petits_comptes: {seuil_points: 50, coefficient_de_la_veuve: 10, liquidations_jusqu_au: 1974-12-31}
+      minimum_du_gerant_pour_la_reversion_points: {1975-01-01: 150, 1977-01-01: 155}
+      allocation_complementaire_du_conjoint_qui_reprend_le_debit: sans condition de durée
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    Légifrance (rédaction de 1976) ; les arrêtés de 1971, 1972, 1974 et 1977 lus au Journal
+    officiel ; aucun exemple publié
+- id: conjoint_survivant_de_1978
+  statut: lue
+  textes:
+  - id: LEGIARTI000006787911
+    article: arrêté du 13 novembre 1963, art. 20, rédaction de l'arrêté du 15 novembre 1977
+    en_vigueur: 1978-01-01
+    citation: >-
+      « a) Le décès d'un gérant ou ancien gérant ayant accompli des services d'une durée au moins
+      égale au minimum prévu aux articles 11 et 19 ouvre droit, à une allocation de réversion au
+      profit de son conjoint survivant » ; « justifier être âgé d'au moins soixante ans s'il
+      s'agit d'une veuve, de soixante-cinq ans s'il s'agit d'un veuf »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006787923
+    article: arrêté du 13 novembre 1963, art. 23, II, rédaction du 1er janvier 1978
+    en_vigueur: 1978-01-01
+    citation: >-
+      « Lorsqu'un gérant ayant cotisé pendant une période au moins égale à dix ans, sans avoir
+      acquis le minimum d'ancienneté requis pour pouvoir prétendre à une allocation, est décédé
+      avant d'avoir demandé le remboursement des points tabac auquel ses services ouvraient droit,
+      son conjoint survivant peut, à l'âge de soixante-cinq ans et sous réserve qu'il ne soit pas
+      remarié, obtenir, sur demande expresse, un remboursement de points égal à 50 % de celui
+      qu'aurait pu obtenir le défunt »
+    lu_le: 2026-11-24
+  - id: arrete_1977_11_15_ravgdt
+    article: >-
+      arrêté du 15 novembre 1977, art. 2 (article 24) et 3 (articles 20 et 23), Journal officiel,
+      numéro complémentaire du 14 décembre 1977, p. 8291 et 8292, transcrit dans
+      data/reference/textes/apportes/arrete_1977_11_15_ravgdt.md
+    en_vigueur: 1978-01-01
+    publie_le: 1977-12-14
+    citation: >-
+      « Les articles 20 et 23 du règlement intérieur du régime sont modifiés ainsi qu'il suit avec
+      effet du 1er janvier 1978 » ; « le conjoint survivant (veuve ou veuf) auquel les services du
+      défunt ouvrent droit à allocation de réversion acquiert, même si ses services personnels sont
+      inférieurs au minimum d'ancienneté exigé par l'article 11, des droits à une allocation
+      complémentaire »
+    lu_le: 2026-11-29
+  # L'article 23, IV, de l'arrêté du 10 novembre 1981, que LEGI ne porte pas : il vaut pour toute
+  # demande produite après 1981, quel que soit le décès.
+  - id: arrete_1981_11_10_ravgdt
+    article: >-
+      arrêté du 10 novembre 1981, art. 4 (article 23, IV), Journal officiel, numéro complémentaire
+      du 20 novembre 1981, p. 10132, transcrit dans
+      data/reference/textes/apportes/arrete_1981_11_10_ravgdt.md
+    en_vigueur: 1981-11-20
+    publie_le: 1981-11-20
+    citation: >-
+      « Les prestations prévues aux alinéas I et II du présent article 23 seront attribuées au vu
+      des seules demandes produites à cet effet jusqu'au 31 décembre 1981 inclus »
+    lu_le: 2026-11-29
+  nee_de: LEGIARTI000006787911
+  bornes:
+    conjoint.deces: [1978-01-01, 1981-01-01]
+  # Bornes lues : les articles 20 et 23 changent « avec effet du 1er janvier 1978 » (arrêté du
+  # 15 novembre 1977) ; l'article 20 a, « avec effet du 1er janvier 1981 » (arrêté du 30 décembre
+  # 1980, version suivante).
+  contenu:
+    droit: >-
+      le conjoint survivant, veuve à soixante ans, veuf à soixante-cinq, ou avec un enfant à
+      charge, sur 50 % des points du gérant décédé ; mariage de deux ans, pas de remariage ; les
+      orphelins comme en 1972. Le conjoint du gérant mort sans le minimum de services mais avec
+      dix ans de cotisation, avant d'avoir demandé le remboursement de ses points, reçoit à
+      soixante-cinq ans, s'il ne s'est pas remarié, la moitié du remboursement qu'aurait eu le
+      défunt (article 23, II), sur une demande produite jusqu'au 31 décembre 1981 (article 23, IV,
+      de 1981). Le conjoint qui continue le débit acquiert, même sous quinze ans de services, une
+      allocation complémentaire sur ses propres points. La réversion d'un gérant crédité de 155
+      points au plus se calcule sur ce minimum réduit (77,5 points pour le conjoint, 38,75 pour
+      l'orphelin)
+    parametres:
+      part_des_points_du_conjoint: 0.5
+      age_du_conjoint: {veuve: 60, veuf: 65}
+      duree_du_mariage_annees: 2
+      part_des_points_de_l_orphelin: 0.25
+      part_des_points_de_l_enfant_handicape: 0.5
+      remboursement_au_conjoint: {cotisation_minimale_du_defunt_annees: 10, age: 65, part_du_remboursement: 0.5, demande_jusqu_au: 1981-12-31}
+      minimum_du_gerant_pour_la_reversion_points: 155
+      allocation_complementaire_du_conjoint_qui_reprend_le_debit: sans condition de durée
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    Légifrance (rédaction de 1980) ; les arrêtés du 15 novembre 1977 et du 10 novembre 1981 lus au
+    Journal officiel ; aucun exemple publié
+- id: conjoint_d_un_allocataire_de_1981
+  statut: lue
+  textes:
+  # L'arrêté du 30 décembre 1980, que LEGI ne porte pas, lu au Journal officiel (numéro
+  # complémentaire du 22 janvier 1981).
+  - id: arrete_1980_12_30_ravgdt
+    article: >-
+      arrêté du 30 décembre 1980, art. 2 (article 20 a), Journal officiel, numéro complémentaire
+      du 22 janvier 1981, p. 802, transcrit dans
+      data/reference/textes/apportes/arrete_1980_12_30_ravgdt.md
+    en_vigueur: 1981-01-01
+    publie_le: 1981-01-22
+    citation: >-
+      « L'article 20 a du règlement intérieur est modifié ainsi qu'il suit avec effet du 1er
+      janvier 1981 » ; « La liquidation de l'allocation de réversion est effectuée sur la base d'un
+      nombre de points tabac égal à 50 p. 100 des points acquis par le gérant décédé » ;
+      « Toutefois, la demande formulée par le conjoint d'un allocataire dans le délai d'un an après
+      le décès du bénéficiaire du droit en principal rétroagira à la date du décès » ; « Le service
+      de l'allocation de réversion prend définitivement fin si l'allocataire se remarie »
+    lu_le: 2026-11-29
+  - id: LEGIARTI000006787911
+    article: arrêté du 13 novembre 1963, art. 20, b, rédaction de l'arrêté du 15 novembre 1977
+    en_vigueur: 1978-01-01
+    citation: >-
+      « De plus, en raison de cette activité, le conjoint survivant (veuve ou veuf) auquel les
+      services du défunt ouvrent droit à allocation de réversion acquiert, même si ses services
+      personnels sont inférieurs au minimum d'ancienneté exigé par l'article 11, des droits à une
+      allocation complémentaire proportionnelle au total des points tabac inscrits à son compte »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006787923
+    article: arrêté du 13 novembre 1963, art. 23, II, rédaction du 1er janvier 1978
+    en_vigueur: 1978-01-01
+    citation: >-
+      « son conjoint survivant peut, à l'âge de soixante-cinq ans et sous réserve qu'il ne soit pas
+      remarié, obtenir, sur demande expresse, un remboursement de points égal à 50 % de celui
+      qu'aurait pu obtenir le défunt »
+    lu_le: 2026-11-24
+  - id: arrete_1981_11_10_ravgdt
+    article: >-
+      arrêté du 10 novembre 1981, art. 4 (article 23, IV), Journal officiel, numéro complémentaire
+      du 20 novembre 1981, p. 10132, transcrit dans
+      data/reference/textes/apportes/arrete_1981_11_10_ravgdt.md
+    en_vigueur: 1981-11-20
+    publie_le: 1981-11-20
+    citation: >-
+      « Les prestations prévues aux alinéas I et II du présent article 23 seront attribuées au vu
+      des seules demandes produites à cet effet jusqu'au 31 décembre 1981 inclus »
+    lu_le: 2026-11-29
+  nee_de: arrete_1980_12_30_ravgdt
+  bornes:
+    conjoint.deces: [1981-01-01, 1981-11-20]
+  # Bornes lues : l'article 20 a change « avec effet du 1er janvier 1981 » (arrêté du 30 décembre
+  # 1980) ; l'arrêté du 10 novembre 1981 récrit l'article 20 sans date d'application, donc à sa
+  # publication, le 20 novembre 1981.
+  contenu:
+    droit: >-
+      comme en 1978 ; de plus, la demande du conjoint d'un allocataire, produite dans l'année du
+      décès, rétroagit au décès : la réversion part du décès, non du premier jour du trimestre
+      civil qui suit. Le remboursement au conjoint (article 23, II) ne s'attribue que sur une
+      demande produite jusqu'au 31 décembre 1981. Le conjoint qui continue le débit acquiert,
+      même sous quinze ans de services, une allocation complémentaire sur ses propres points (article
+      20, b, que l'arrêté de 1980 ne touche pas). La réversion d'un gérant crédité de 155 points au
+      plus se calcule sur ce minimum réduit
+    parametres:
+      part_des_points_du_conjoint: 0.5
+      age_du_conjoint: {veuve: 60, veuf: 65}
+      duree_du_mariage_annees: 2
+      part_des_points_de_l_orphelin: 0.25
+      part_des_points_de_l_enfant_handicape: 0.5
+      retroactivite_au_deces: demande du conjoint d'un allocataire dans l'année du décès
+      remboursement_au_conjoint: celui de conjoint_survivant_de_1978
+      minimum_du_gerant_pour_la_reversion_points: 155
+      allocation_complementaire_du_conjoint_qui_reprend_le_debit: sans condition de durée
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    l'arrêté du 30 décembre 1980, lu au Journal officiel ; Légifrance, qui l'ignore (rédaction de
+    1981) ; aucun exemple publié
+  # Cas posé à la main : l'allocataire meurt le 10 mars 1981, son conjoint a soixante-deux ans et
+  # demande en mai. Au texte, la réversion part du 10 mars ; selon LEGI, du 1er avril 1981.
+- id: moitie_des_points_retenus_de_1981
+  statut: lue
+  textes:
+  # L'arrêté du 10 novembre 1981, que LEGI ne porte pas, lu au Journal officiel (numéro
+  # complémentaire du 20 novembre 1981).
+  - id: arrete_1981_11_10_ravgdt
+    article: >-
+      arrêté du 10 novembre 1981, art. 1er (article 20), 2, 2° (article 24), 3, 2° (article 21) et
+      4 (article 23, III et IV), Journal officiel, numéro complémentaire du 20 novembre 1981,
+      p. 10131 et 10132, transcrit dans data/reference/textes/apportes/arrete_1981_11_10_ravgdt.md
+    en_vigueur: 1981-11-20
+    publie_le: 1981-11-20
+    citation: >-
+      « Le cas échéant, il sera fait application des dispositions de la loi n° 75-617 du 11 juillet
+      1975 » ; « La liquidation de l'allocation de réversion est effectuée, sur la base de la
+      moitié du nombre de points tabac à retenir pour déterminer, conformément à l'article 16
+      ci-dessus, l'allocation acquise par le gérant décédé » ; « Le service de l'allocation de
+      réversion prend définitivement fin si l'allocataire se remarie » ; « Lorsque le conjoint
+      survivant d'un gérant continue la gestion du débit de tabac dont ce gérant avait la charge au
+      moment de son décès, cette activité personnelle ne fait pas obstacle au service de
+      l'allocation de réversion » ; « points tabac base de liquidation de l'allocation du
+      participant » ; « A compter du 1er janvier 1982 » ; « La réversion éventuelle au profit de
+      son conjoint ou de ses enfants est calculée sur la base de ce minimum réduit dans les
+      proportions prévues par les dispositions des articles 20 et 21 du présent règlement » ;
+      « Lorsqu'une allocation de réversion revient à l'ayant droit d'un gérant ayant accompli au
+      moins six ans mais moins de quinze ans de services et que la base de calcul de cette
+      allocation de réversion est inférieure à 150 points tabac, un versement unique égal à dix
+      fois l'allocation annuelle de réversion due est substitué à cette prestation » ; « Lorsqu'un
+      gérant est décédé en activité, son conjoint survivant (veuf ou veuve) qui continue la gestion
+      du débit de tabac dont le défunt avait la charge au moment de son décès peut acquérir par son
+      activité personnelle, même si celle-ci est inférieure au minimum d'ancienneté exigé à
+      l'article 11, des droits à une allocation complémentaire » ; « Le droit à cette allocation
+      est ouvert seulement si le gérant défunt avait exercé au moins quinze ans ou si, le gérant
+      défunt ayant exercé au moins dix ans mais moins de quinze ans, la durée cumulée de gestion des
+      deux conjoints est au moins égale à quinze ans » ; « Cette allocation ne peut être servie
+      qu'en complément d'une allocation de réversion et à partir de l'âge de soixante-cinq ans » ;
+      « Les prestations prévues aux alinéas I et II du présent article 23 seront attribuées au vu
+      des seules demandes produites à cet effet jusqu'au 31 décembre 1981 inclus »
+    lu_le: 2026-11-29
+  - id: LEGIARTI000006787916
+    article: arrêté du 13 novembre 1963, art. 21, rédaction de l'arrêté du 8 août 1972
+    en_vigueur: 1972-09-02
+    citation: >-
+      « reçoit au décès du dernier parent et jusqu'à sa majorité une allocation calculée sur le
+      quart du nombre de points tabac acquis par le de cujus »
+    lu_le: 2026-11-24
+  nee_de: arrete_1981_11_10_ravgdt
+  bornes:
+    conjoint.deces: [1981-11-20, 1986-10-07]
+  # Bornes lues : les arrêtés du 10 novembre 1981 et du 12 septembre 1986, lus en entier au
+  # Journal officiel, ne datent pas leur rédaction de l'article 20 ; chacune vaut à sa
+  # publication, le 20 novembre 1981 et le 7 octobre 1986. L'article 24 ajoute le minimum de 300
+  # points et le capital « A compter du 1er janvier 1982 ».
+  contenu:
+    droit: >-
+      le conjoint survivant, veuve à soixante ans, veuf à soixante-cinq, ou avec un enfant à
+      charge, sur la moitié des points que retient l'allocation du gérant décédé (article 16,
+      quinzièmes compris) ; les conjoints divorcés, le cas échéant, selon la loi du 11 juillet
+      1975 ; mariage de deux ans ; le remariage met fin au service, définitivement ; la demande du
+      conjoint d'un allocataire dans l'année du décès rétroagit au décès ; les orphelins sur le
+      quart, l'enfant majeur handicapé sur la moitié, des points que retient l'allocation du
+      gérant (article 21). Jusqu'au 31 décembre 1981, la réversion d'un gérant crédité de 155
+      points au plus se calcule sur ce minimum réduit ; à compter du 1er janvier 1982, sur la
+      moitié du minimum de 300 points pour un gérant de quinze ans, et de six à quinze ans, sous
+      150 points de base, un versement unique de dix fois l'allocation annuelle de réversion, qui
+      éteint tout droit ultérieur ; le minimum de 155 points n'a plus de cas (fiche
+      ravgdt_rente_ou_capital, sources). Le remboursement au conjoint (article 23, II) ne
+      s'attribue plus que sur une demande produite jusqu'au 31 décembre 1981. Le conjoint qui
+      continue le débit garde sa réversion ; l'allocation complémentaire sur ses propres points,
+      même sous la durée minimale, ne lui est plus ouverte que si le gérant est mort en activité
+      après quinze ans de services, ou dix et quinze ans à eux deux, et ne lui est servie qu'avec
+      la réversion, à soixante-cinq ans ; sous 150 points, en une fois, dix annuités (article 23,
+      III, a)
+    parametres:
+      part_des_points_du_conjoint: 0.5
+      base: les points que retient l'allocation du gérant (article 16), minimum et quinzièmes compris
+      age_du_conjoint: {veuve: 60, veuf: 65}
+      duree_du_mariage_annees: 2
+      part_des_points_de_l_orphelin: 0.25
+      part_des_points_de_l_enfant_handicape: 0.5
+      remariage: fin définitive du service
+      retroactivite_au_deces: demande du conjoint d'un allocataire dans l'année du décès
+      minimum_du_gerant_pour_la_reversion_points: {1981-11-20: 155, 1982-01-01: 300}
+      seuil_du_capital_de_reversion_points: 150
+      annuites_du_capital: 10
+      remboursement_au_conjoint: celui de conjoint_survivant_de_1978
+      allocation_complementaire_du_conjoint_qui_continue_le_debit:
+        deces_du_gerant: en activité
+        services_du_defunt_annees: 15, ou 10 et 15 à eux deux
+        age_du_service: 65
+        servie_avec_la_reversion: true
+        seuil_du_versement_unique_points: 150
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    l'arrêté du 10 novembre 1981, lu au Journal officiel ; Légifrance, qui l'ignore (rédactions de
+    1982 à 1986) ; aucun exemple publié
+  # Cas posé à la main : un gérant meurt en 1984 après dix ans de services et 450 points. Au texte,
+  # la réversion porte sur la moitié de 450 × 10/15 = 300 points, 150 points ; selon LEGI, pas de
+  # réversion, le défunt n'ayant pas quinze ans.
+- id: moitie_des_points_retenus_de_1986
+  statut: lue
+  textes:
+  - id: LEGIARTI000006787912
+    article: arrêté du 13 novembre 1963, art. 20, rédaction du 7 octobre 1986
+    en_vigueur: 1986-10-07
+    citation: >-
+      « Il sera fait application des dispositions de la loi n° 75-617 du 11 juillet 1975 modifiée »
+      ; « La liquidation de l'allocation de réversion est effectuée, sur la base de la moitié du
+      nombre de points tabac à retenir pour déterminer, conformément à l'article 16 ci-dessus,
+      l'allocation acquise par le gérant décédé » ; « Le service de l'allocation de réversion prend
+      fin si l'allocataire se remarie »
+    lu_le: 2026-11-24
+  - id: arrete_1986_09_12_ravgdt
+    article: >-
+      arrêté du 12 septembre 1986, art. 1er (article 20), Journal officiel du 7 octobre 1986,
+      p. 11987, transcrit dans data/reference/textes/apportes/arrete_1986_09_12_ravgdt.md
+    en_vigueur: 1986-10-07
+    publie_le: 1986-10-07
+    citation: >-
+      « aux conjoints survivants de ne pas perdre définitivement ce droit suite à remariage » ;
+      « Il sera fait application des dispositions de la loi n° 75-617 du 11 juillet 1975 modifiée »
+      ; « cette activité personnelle ne fait pas obstacle au service de l'allocation de réversion »
+    lu_le: 2026-11-29
+  - id: LEGIARTI000006787926
+    article: arrêté du 13 novembre 1963, art. 24, rédaction de l'arrêté du 30 juillet 1987
+    en_vigueur: 1987-09-08
+    citation: >-
+      « La réversion éventuelle au profit de son conjoint ou de ses enfants est calculée sur la base
+      de ce minimum réduit dans les proportions prévues par les dispositions des articles 20 et 21
+      du présent règlement » ; « Lorsqu'une allocation de réversion revient à l'ayant droit d'un
+      gérant ayant accompli au moins six ans mais moins de quinze ans de services et que la base de
+      calcul de cette allocation de réversion est inférieure à 150 points tabac, un versement
+      unique égal à dix fois l'allocation annuelle de réversion due est substitué à cette
+      prestation »
+    lu_le: 2026-11-24
+  - id: arrete_1987_07_30_ravgdt
+    article: >-
+      arrêté du 30 juillet 1987, art. 4 (article 24), Journal officiel du 8 septembre 1987,
+      p. 10399 et 10400, transcrit dans data/reference/textes/apportes/arrete_1987_07_30_ravgdt.md
+    en_vigueur: 1987-09-08
+    publie_le: 1987-09-08
+    citation: >-
+      « L'article 24 du règlement intérieur est ainsi rédigé » ; « La réversion éventuelle au profit
+      de son conjoint ou de ses enfants est calculée sur la base de ce minimum réduit dans les
+      proportions prévues par les dispositions des articles 20 et 21 du présent règlement »
+    lu_le: 2026-11-29
+  - id: arrete_1981_11_10_ravgdt
+    article: >-
+      arrêté du 10 novembre 1981, art. 3, 2° (article 21) et 4 (article 23, III, a), Journal
+      officiel, numéro complémentaire du 20 novembre 1981, p. 10132, transcrit dans
+      data/reference/textes/apportes/arrete_1981_11_10_ravgdt.md
+    en_vigueur: 1981-11-20
+    publie_le: 1981-11-20
+    citation: >-
+      « points tabac base de liquidation de l'allocation du participant » ; « Cette allocation ne
+      peut être servie qu'en complément d'une allocation de réversion et à partir de l'âge de
+      soixante-cinq ans »
+    lu_le: 2026-11-29
+  nee_de: LEGIARTI000006787912
+  bornes:
+    conjoint.deces: [1986-10-07, 1991-12-18]
+  # Bornes lues : les arrêtés du 12 septembre 1986 et du 10 décembre 1991, lus en entier au
+  # Journal officiel, ne disent aucune date d'application ; chacun vaut à sa publication. L'arrêté
+  # du 30 juillet 1987 récrit l'article 24 sans rien changer à la réversion depuis 1982 : la
+  # version minimum_et_capital_de_1987, qui en partait, est fondue ici le 29 novembre 2026.
+  contenu:
+    droit: >-
+      comme depuis 1981, sur la moitié des points que retient l'allocation du gérant décédé,
+      minimum de 300 points et quinzièmes compris ; les conjoints divorcés selon la loi du
+      11 juillet 1975 modifiée ; le remariage met fin au service sans éteindre le droit (« de ne
+      pas perdre définitivement ce droit ») ; de six à quinze ans, sous 150 points de base, un
+      versement unique de dix fois l'allocation annuelle de réversion (article 24, redit en
+      1987). Le remboursement au conjoint de l'article 23, II n'a plus de cas : il ne s'attribue
+      que sur une demande produite jusqu'au 31 décembre 1981. L'allocation complémentaire du
+      conjoint qui continue le débit reste celle de l'article 23, III, a
+    parametres:
+      part_des_points_du_conjoint: 0.5
+      base: les points que retient l'allocation du gérant (article 16), minimum et quinzièmes compris
+      age_du_conjoint: {veuve: 60, veuf: 65}
+      duree_du_mariage_annees: 2
+      part_des_points_de_l_orphelin: 0.25
+      part_des_points_de_l_enfant_handicape: 0.5
+      remariage: fin du service, sans perte définitive du droit
+      retroactivite_au_deces: demande du conjoint d'un allocataire dans l'année du décès
+      minimum_du_gerant_pour_la_reversion_points: 300
+      seuil_du_capital_de_reversion_points: 150
+      annuites_du_capital: 10
+      allocation_complementaire_du_conjoint_qui_continue_le_debit: celle de moitie_des_points_retenus_de_1981
+  exemples: aucun trouvé
+  exemples_cherches: Légifrance (rédactions de 1987 et de 1988) ; aucun exemple publié
+- id: sans_duree_minimale_de_1991
+  statut: lue
+  textes:
+  - id: LEGIARTI000006787913
+    article: arrêté du 13 novembre 1963, art. 20, rédaction de l'arrêté du 10 décembre 1991
+    en_vigueur: 1991-12-18
+    citation: >-
+      « Le décès d'un gérant ou ancien gérant ouvre droit à une allocation de réversion au profit
+      de son conjoint survivant » ; « Cette condition d'antériorité des deux ans de mariage n'est
+      pas exigée lorsqu'un enfant est issu de ce mariage » ; « la prestation est répartie entre eux
+      au prorata de la durée respective de chaque mariage »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006787917
+    article: arrêté du 13 novembre 1963, art. 21, rédaction de l'arrêté du 10 décembre 1991
+    en_vigueur: 1991-12-18
+    citation: >-
+      « a) Chaque enfant mineur d'un gérant reçoit au décès du dernier parent et jusqu'à sa
+      majorité une allocation calculée sur le quart du nombre de points tabac acquis par le de
+      cujus »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006787927
+    article: arrêté du 13 novembre 1963, art. 24, rédaction de l'arrêté du 10 décembre 1991
+    en_vigueur: 1991-12-18
+    citation: >-
+      « Lorsqu'une allocation de réversion revient à l'ayant droit d'un gérant ayant accompli
+      moins de quinze ans de services et que la base de calcul de cette allocation de réversion
+      est inférieure à 150 points tabac, un versement unique égal à dix fois l'allocation annuelle
+      de réversion due est substitué à cette prestation »
+    lu_le: 2026-11-24
+  - id: arrete_1991_12_10_ravgdt
+    article: >-
+      arrêté du 10 décembre 1991, art. 5 (article 20), 6 (article 21) et 8 (article 24), Journal
+      officiel du 18 décembre 1991, p. 16470, transcrit dans
+      data/reference/textes/apportes/arrete_1991_12_10_ravgdt.md
+    en_vigueur: 1991-12-18
+    publie_le: 1991-12-18
+    citation: >-
+      « Un droit à l'allocation de réversion est également ouvert dans les mêmes conditions que
+      celles définies ci-dessus au profit du conjoint séparé de corps ou divorcé d'un gérant dont le
+      décès est intervenu après le 31 décembre 1975 » ; « Les dispositions de l'article 23-1, II et
+      IV sont abrogées » ; « Aux deuxième et quatrième alinéas, les mots : « au moins six ans mais »
+      sont supprimés »
+    lu_le: 2026-11-29
+  nee_de: LEGIARTI000006787913
+  bornes:
+    conjoint.deces: [1991-12-18, 2006-01-01]
+  # Bornes lues : l'arrêté du 10 décembre 1991, lu en entier au Journal officiel, ne dit aucune
+  # date d'application et vaut à sa publication ; la fin, « en vigueur le 1er janvier 2006 ».
+  contenu:
+    droit: >-
+      sans durée minimale de gestion ; mariage de deux ans, sauf enfant issu du mariage ;
+      conjoints divorcés ou séparés de corps (décès après 1975) au prorata des mariages ; veuve à
+      soixante ans, veuf à soixante-cinq, ou enfant à charge ; sur la moitié des points que
+      retient l'allocation du défunt (minimum de 300 points compris) ; sous quinze ans de gestion
+      et 150 points de base, un versement unique de dix annuités ; orphelins sur le quart.
+      L'arrêté abroge les I, II et IV de l'article 23 (« l'article 23-1, II et IV ») : l'allocation
+      complémentaire du conjoint qui continue le débit du gérant mort en activité (III, a, de
+      1981) demeure
+    parametres:
+      part_des_points_du_conjoint: 0.5
+      age_du_conjoint: {veuve: 60, veuf: 65}
+      seuil_du_capital_de_reversion_points: 150
+      annuites_du_capital: 10
+      part_des_points_de_l_orphelin: 0.25
+      part_des_points_de_l_enfant_handicape: 0.5
+  exemples: aucun trouvé
+  exemples_cherches: Légifrance (rédactions de 1993, 1997 et 2005) ; aucun exemple publié
+- id: reversion_de_2006
+  statut: lue
+  textes:
+  - id: LEGIARTI000006787914
+    article: arrêté du 13 novembre 1963, art. 20, rédaction de l'arrêté du 21 décembre 2005
+    en_vigueur: 2006-01-01
+    citation: >-
+      « d'être âgé d'au moins soixante ans ou d'avoir un enfant à charge au sens de la législation
+      des assurances sociales » ; « La liquidation de l'allocation de réversion est effectuée sur la
+      base de la moitié du nombre de " points tabac " à retenir pour déterminer, conformément aux
+      articles 11, 14 et 16 ci-dessus, l'allocation acquise par le gérant décédé »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006787928
+    article: arrêté du 13 novembre 1963, art. 24, rédaction de l'arrêté du 21 décembre 2005
+    en_vigueur: 2006-01-01
+    citation: >-
+      « 1. Plus de 15 ans de service : - si la base de cette allocation est de plus de 200 points,
+      l'allocation de réversion est une rente annuelle ; - si la base de cette allocation est de
+      moins de 200 points, l'allocation de réversion est une rente annuelle (minimum de 200
+      points). 2. Une durée d'exercice comprise entre 7 et 15 ans : - si la base de calcul de cette
+      allocation est de moins de 150 points, l'allocation de réversion est un capital sous forme de
+      versement unique ; - si la base de calcul de cette allocation est de plus de 150 points,
+      l'allocation de réversion est une rente annuelle. 3. Une durée d'exercice inférieure à 7 ans
+      : l'allocation est un capital sous forme de versement unique, quel que soit le nombre de
+      points »
+    lu_le: 2026-11-24
+  # L'article 11 de l'arrêté du 21 décembre 2005, que LEGI n'a pu reporter (il garde l'article 23
+  # dans sa rédaction de 1978 et note « La modification introduite par cet article n'a pu être
+  # réalisée car les a et b du III sont absents »), lu sur Légifrance au Journal officiel.
+  - id: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000457250
+    article: >-
+      arrêté du 21 décembre 2005, art. 10 (article 20), 11 (article 23, III, a et b), 12 (article
+      24) et 14, Journal officiel n° 299 du 24 décembre 2005, texte n° 22 (copie :
+      sources/legifrance-pages-lues.txt, bloc 0187)
+    en_vigueur: 2006-01-01
+    publie_le: 2005-12-24
+    citation: >-
+      « Toutefois, ce dernier peut recouvrer son droit à l'allocation de réversion après dissolution
+      de cette nouvelle union, sauf si ce droit est déjà ouvert au profit d'un autre ayant cause » ;
+      « Aux a et b du III de l'article 23 du même arrêté, après les mots : « la valeur », il est
+      ajouté les mots : « de service » » ; « L'article 24 est ainsi rédigé » ; « Lorsqu'une
+      allocation de réversion revient à l'ayant droit d'un gérant ayant accompli » ; « Le présent
+      arrêté entre en vigueur le 1er janvier 2006 »
+    lu_le: 2026-11-29
+  - id: LEGIARTI000017841666
+    article: décret n° 63-1104, art. 3, rédaction du décret n° 2007-1861
+    en_vigueur: 2007-12-30
+    citation: >-
+      « aux veuves de gérants et veufs de gérantes et - aux orphelins de père et de mère »
+    lu_le: 2026-11-24
+  nee_de: LEGIARTI000006787914
+  bornes:
+    conjoint.deces: [2006-01-01, 2018-09-28]
+  # Bornes lues : « Le présent arrêté entre en vigueur le 1er janvier 2006 » (arrêté du 21 décembre
+  # 2005, article 14) ; la fin, l'arrêté du 10 septembre 2018, lu en entier sur Légifrance (bloc
+  # 0189) : deux articles, sans date d'application ; il vaut le lendemain de sa publication, le
+  # 28 septembre 2018 (code civil, article 1er).
+  contenu:
+    droit: >-
+      le conjoint survivant et les conjoints divorcés ou séparés de corps (décès après 1975), au
+      prorata des mariages, à soixante ans ou avec un enfant à charge, veuf comme veuve ; sur la
+      moitié des points que retient l'allocation du défunt ; avec plus de quinze ans de gestion,
+      une rente sur 200 points au moins ; de sept à quinze ans, une rente au-delà de 150 points de
+      base, un capital en deçà ; sous sept ans, un capital ; le montant du capital n'est pas écrit
+      (sources, lectures_divergentes) ; le remariage met fin au service, que la dissolution de la
+      nouvelle union rétablit, sauf si le droit est déjà ouvert à un autre ayant cause ; le
+      conjoint qui continue le débit garde sa réversion, et l'allocation complémentaire du
+      conjoint d'un gérant mort en activité (article 23, III, a, de 1981) demeure, sur la valeur
+      de service (arrêté du 21 décembre 2005, article 11) : l'article 24, récrit pour la seule
+      réversion, ne la verse plus en une fois sous 150 points ; orphelins sur le quart, enfant
+      majeur handicapé sur la moitié
+    parametres:
+      part_des_points_du_conjoint: 0.5
+      age_du_conjoint: 60
+      duree_du_mariage_annees: 2
+      minimum_de_points_plus_de_quinze_ans: 200
+      seuil_de_la_rente_de_sept_a_quinze_ans_points: 150
+      duree_du_capital_annees: 7
+      montant_du_capital: non écrit
+      part_des_points_de_l_orphelin: 0.25
+      part_des_points_de_l_enfant_handicape: 0.5
+      remariage: >-
+        fin du service ; le droit revient à la dissolution de la nouvelle union, sauf s'il est déjà
+        ouvert à un autre ayant cause
+      allocation_complementaire_du_conjoint_qui_continue_le_debit:
+        deces_du_gerant: en activité
+        services_du_defunt_annees: 15, ou 10 et 15 à eux deux
+        age_du_service: 65
+        servie_avec_la_reversion: true
+        valeur_du_point: de service
+        seuil_du_versement_unique_points: aucun
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    page du RAVGDT sur douane.gouv.fr (31 juillet 2026) : les conditions, « calculée sur la base de
+    50% des droits acquis », sans cas chiffré
+- id: reversion_de_2018
+  statut: lue
+  textes:
+  - id: LEGIARTI000037438992
+    article: arrêté du 13 novembre 1963, art. 20, rédaction de l'arrêté du 10 septembre 2018
+    en_vigueur: 2018-09-28
+    citation: >-
+      « Ce partage est opéré à titre définitif lors de la liquidation des droits du premier d'entre
+      eux qui en fait la demande » ; « L'entrée en jouissance de l'allocation de réversion est fixée
+      au premier jour du trimestre civil suivant celui au cours duquel la demande est formulée »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000037438986
+    article: arrêté du 13 novembre 1963, art. 24, rédaction de l'arrêté du 10 septembre 2018
+    en_vigueur: 2018-09-28
+    citation: >-
+      « si la base de cette allocation est de plus de 200 points, l'allocation de réversion est une
+      rente annuelle égale au produit du nombre de points multiplié par la valeur de service du
+      point ; – si la base de cette allocation est de moins de 200 points, l'allocation de
+      réversion est une rente annuelle calculée sur la base de 200 points multipliée par la valeur
+      de service du point »
+    lu_le: 2026-11-24
+  - id: JORFARTI000037436708
+    article: >-
+      arrêté du 10 septembre 2018, art. 1er, 3° (article 20) et 4° (article 24), Journal officiel
+      du 27 septembre 2018, lu en entier sur Légifrance (copie : sources/legifrance-pages-lues.txt,
+      bloc 0189)
+    en_vigueur: 2018-09-28
+    citation: >-
+      « Au dixième alinéa, les mots : « sauf si ce droit est déjà ouvert au profit d'un autre ayant
+      cause ; » sont supprimés » ; « Les trois derniers alinéas sont remplacés par les dispositions
+      suivantes »
+    lu_le: 2026-11-29
+  - id: LEGIARTI000039392413
+    article: arrêté du 13 novembre 1963, art. 21, rédaction du décret n° 2019-1179
+    en_vigueur: 2019-11-17
+    citation: >-
+      « L'admission à cette allocation est autorisée par le ministre chargé du budget statuant
+      après examen du degré d'invalidité et du montant des ressources du postulant »
+    lu_le: 2026-11-24
+  nee_de: LEGIARTI000037438992
+  bornes:
+    conjoint.deces: [2018-09-28, null]
+  # Borne de début lue : l'arrêté du 10 septembre 2018, lu en entier sur Légifrance (bloc 0189),
+  # n'a que deux articles et ne dit aucune date d'application : il vaut le lendemain de sa
+  # publication, le 28 septembre 2018 (code civil, article 1er). Il ne touche pas l'article 23.
+  contenu:
+    droit: >-
+      comme en 2006 ; le partage entre conjoints se fixe à la première demande ; l'allocation part
+      du premier jour du trimestre civil qui suit la demande, sans plus rétroagir au décès ;
+      l'allocataire remarié recouvre son droit à la dissolution de la nouvelle union, même s'il
+      est déjà ouvert à un autre ayant cause ; la rente vaut la base multipliée par la valeur de
+      service, sur 200 points au moins avec plus de quinze ans de gestion
+    parametres:
+      part_des_points_du_conjoint: 0.5
+      age_du_conjoint: 60
+      minimum_de_points_plus_de_quinze_ans: 200
+      seuil_de_la_rente_de_sept_a_quinze_ans_points: 150
+      duree_du_capital_annees: 7
+      montant_du_capital: non écrit
+      remariage: fin du service ; le droit revient à la dissolution de la nouvelle union
+      allocation_complementaire_du_conjoint_qui_continue_le_debit: celle de reversion_de_2006
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    page du RAVGDT sur douane.gouv.fr (31 juillet 2026), sans cas chiffré ; le cas posé à la main
+    (cas_chiffres.py, cas 6 : la moitié de 832,14 points, 416,07 points × 2,42 € = 1 006,89 € par
+    an) n'est pas officiel
+approximations:
+- version: [reversion_de_2006, reversion_de_2018]
+  ecart: >-
+    Le modèle ne sert aucune réversion du régime : aucune fiche de réversion ne le porte, et la
+    ligne du régime vaut 0 (motif non_portee) ; ni la moitié des points, ni les seuils de 200 et de 150
+    points, ni le capital sous sept ans, ni le partage au prorata des mariages, ni l'allocation
+    complémentaire du conjoint qui continue le débit (article 23, III, a) ne sont modélisés.
+  effet: non mesuré
+- version: [veuve_de_1963, veuve_de_1971, conjoint_survivant_de_1978, conjoint_d_un_allocataire_de_1981, moitie_des_points_retenus_de_1981, moitie_des_points_retenus_de_1986, sans_duree_minimale_de_1991, reversion_de_2006, reversion_de_2018]
+  ecart: les allocations d'orphelin et d'enfant majeur handicapé ne sont pas modélisées
+  effet: non mesuré
+- version: [conjoint_survivant_de_1978, conjoint_d_un_allocataire_de_1981, moitie_des_points_retenus_de_1981]
+  ecart: >-
+    le remboursement de points au conjoint du gérant mort sans le minimum de services (article 23,
+    II), attribué sur les seules demandes produites jusqu'au 31 décembre 1981, n'est pas modélisé
+  effet: non mesuré
+- version: [veuve_de_1963, veuve_de_1971, conjoint_survivant_de_1978, conjoint_d_un_allocataire_de_1981, moitie_des_points_retenus_de_1981, moitie_des_points_retenus_de_1986, sans_duree_minimale_de_1991]
+  ecart: >-
+    ni le remboursement des petits comptes (jusqu'aux liquidations de 1974), ni le minimum de
+    réversion (depuis 1975), ni le capital de réversion (depuis 1982) ne sont modélisés ; ni
+    l'allocation complémentaire que le conjoint qui reprend le débit acquiert sur ses propres
+    points sans la durée minimale de l'article 11 (article 20, puis, pour les décès depuis le
+    20 novembre 1981, article 23, III, a), que la fiche range par le décès du gérant quand elle se
+    liquide à la date d'effet du conjoint
+  effet: non mesuré ; il ne touche que des réversions liquidées avant 2006
+- version: [conjoint_d_un_allocataire_de_1981, moitie_des_points_retenus_de_1981, moitie_des_points_retenus_de_1986, sans_duree_minimale_de_1991, reversion_de_2006]
+  ecart: >-
+    La demande du conjoint d'un allocataire, produite dans l'année du décès, rétroagit au décès
+    (depuis le 1er janvier 1981, jusqu'à l'arrêté du 10 septembre 2018) ; le modèle ne sert pas
+    cette réversion.
+  effet: non mesuré ; au plus un trimestre d'arrérages
+- version: [veuve_de_1963, veuve_de_1971]
+  ecart: >-
+    Le texte choisit la rédaction de 1971 par la date de la demande (« demandes produites
+    postérieurement au 31 décembre 1970 »), la fiche par le décès : la veuve d'un gérant mort avant
+    1971 qui demande sa réversion après, à ses soixante ans par exemple, relève au texte de la
+    rédaction de 1971 (un enfant à charge au lieu de deux mineurs, un remboursement des petits
+    comptes de dix fois au lieu de cinq).
+  effet: non mesuré ; il ne touche que des décès d'avant 1971
+sources:
+  lu_le: 2026-11-29
+  prochaine_relecture: 2027-07-31
+  lectures_divergentes:
+  - >-
+    Depuis 2006, l'article 24 dit quand la réversion est un capital, non son montant : celui du
+    gérant vaut dix fois ses points proratisés multipliés par la valeur de service (article 16), et
+    l'article 24 de 1987 à 2005 donnait à la réversion « dix fois l'allocation annuelle de
+    réversion due ». On propose le même calcul. Exemple : la veuve d'un gérant mort après six ans
+    de gestion et 205,81 points recevrait 10 × 205,81 × 6/15 / 2 × 2,42 € = 996,11 €. Pratique de
+    la caisse inconnue.
+  - >-
+    « la moitié du nombre de " points tabac " à retenir pour déterminer, conformément aux articles
+    11, 14 et 16 ci-dessus, l'allocation acquise par le gérant décédé » : on lit les points que
+    retient l'allocation du gérant, minimum de 400 points et quinzièmes compris, comme l'article
+    24 de 1991 le disait du minimum de 300. Exemple : onze ans de gestion et 663,45 points donnent
+    une base de 663,45 × 11/15 / 2 = 243,27 points, 588,70 € par an à 2,42 € ; sur la moitié des
+    points accumulés, 331,73 points, 802,78 €. Le renvoi à l'article 11 laisse aussi ouverte la
+    question d'une réduction pour anticipation reportée sur la réversion. Pratique de la caisse
+    inconnue.
+  - >-
+    « Plus de 15 ans de service » (article 24) laisse quinze ans tout juste dans la case « entre 7
+    et 15 ans », quand l'article 16 donne au gérant la rente entière dès quinze ans. Sans effet
+    tant que la base retient le minimum de 400 points (la moitié, 200, passe 150).
+  - >-
+    L'article 20 renvoie dès le 20 novembre 1981 à la loi du 11 juillet 1975 (« Le cas échéant, il
+    sera fait application des dispositions de la loi n° 75-617 du 11 juillet 1975 »), mais
+    l'arrêté du 12 septembre 1986 se donne pour objet de « permettre aux conjoints divorcés ou
+    séparés de corps de bénéficier de l'allocation de réversion » : on ouvre la réversion au
+    conjoint divorcé dès le 20 novembre 1981, selon cette loi, et depuis le 7 octobre 1986 selon
+    la loi modifiée en 1978 et 1982. Pratique de la caisse inconnue.
+  - >-
+    L'allocation complémentaire du conjoint qui continue le débit (article 23, III, a, depuis le
+    20 novembre 1981) porte sur le « nombre de points tabac inscrits à son compte » ; l'article 16
+    donne aussi à ce conjoint, sur les mêmes points, sa propre allocation, en quinzièmes sous
+    quinze ans (de six à quinze ans depuis 1982, à toute durée depuis 1991). Le texte ne dit pas si
+    elles s'ajoutent. On sert l'allocation complémentaire seule, avec la réversion, à soixante-cinq
+    ans : les ajouter compterait deux fois les mêmes points. Exemple : huit ans de gestion et 240
+    points, une allocation sur 240 points ; ajoutée à celle de l'article 16, sur 128 points (240 ×
+    8/15), elle en ferait 368. Pratique de la caisse inconnue.
+  lectures:
+  - type: legifrance
+    reference: >-
+      arrêté du 13 novembre 1963 consolidé de 1964 à 2026 (articles 20, 21 et 24) ; décret n°
+      63-1104 (article 3)
+    date: 2026-11-24
+  - type: jorf
+    reference: >-
+      index JORF du dépôt (data/brut/dila/jorf.sqlite), relevé dans sources/jorf-index-extraits.txt :
+      arrêtés du 30 décembre 1980, du 10 novembre 1981, du 30 juillet 1987 et du 10 septembre 2018
+    date: 2026-11-24
+  - type: jorf
+    reference: >-
+      Journal officiel, fac-similés de la DILA sur Légifrance, téléchargés et lus le 29 novembre
+      2026, transcrits dans textes_apportes/ : arrêtés du 13 novembre 1963 (article 24 d'origine),
+      du 4 janvier 1971, du 8 août 1972, du 18 octobre 1974, du 15 novembre 1977, du 30 décembre
+      1980, du 10 novembre 1981, du 12 septembre 1986, du 30 juillet 1987 et du 10 décembre 1991
+    date: 2026-11-29
+  - type: jorf
+    reference: >-
+      Journal officiel sur Légifrance, version initiale : les arrêtés du 21 décembre 2005 et du
+      10 septembre 2018, lus en entier, copiés dans sources/legifrance-pages-lues.txt, blocs 0186
+      à 0189
+    date: 2026-11-29
+  - type: autre
+    reference: >-
+      douane.gouv.fr, « Régime d'allocations viagères des gérants de tabacs (RAVGDT) », mise à jour
+      le 31 juillet 2026
+    date: 2026-11-24
+reformes: [ravgdt_1963, ravgdt_1990]
+code:
+  javascript: >-
+    moteur/js/droit/reversion.js : reversion
+  parametres: >-
+    regimes/gerants_debits_tabac.yaml : avantages_non_contributifs ;
+    contenu.parametres de chaque version : age_du_conjoint, allocation_complementaire_du_conjoint_qui_continue_le_debit, allocation_complementaire_du_conjoint_qui_reprend_le_debit, allocation_personnelle_de_la_veuve_qui_reprend_le_debit, annuites_du_capital, base, duree_du_capital_annees, duree_du_mariage_annees, enfants_a_charge_pour_le_service_avant_60_ans, minimum_de_points_plus_de_quinze_ans, minimum_du_gerant_pour_la_reversion_points, montant_du_capital, part_des_points_de_l_enfant_handicape, part_des_points_de_l_orphelin, part_des_points_du_conjoint, remariage, remboursement_au_conjoint, remboursement_des_petits_comptes, retroactivite_au_deces, seuil_de_la_rente_de_sept_a_quinze_ans_points, seuil_du_capital_de_reversion_points
+  tests: tests/temoins/simulations.json, les carrières du statut gerant_debit_tabac ; tests/test_ravgdt.py
+  moteur: >-
+    Aujourd'hui : aucune réversion servie ; le fichier de régime l'ouvre
+    (avantages_non_contributifs, reversion), mais aucune fiche de Reversions.FICHES ne porte le
+    régime, et reversion pose sa ligne à 0 (motif non_portee). À créer : reversionTabac (moteur/js/droit/reversion.js), appelée par la réversion
+    pour le régime gerants_debits_tabac ; le cas 6 du dossier attend une entrée de la façade
+    testée.
+historique:
+- >-
+  2026-11-24 — écrite au format de la note 0009, sur les articles 20, 21 et 24 de l'arrêté et
+  l'article 3 du décret, lus dans toutes leurs rédactions consolidées.
+- >-
+  2026-11-24 — relue dans un contexte neuf : les versions qui portent une hypothèse passent au
+  statut supposee ; la version de 1986 se coupe au 8 septembre 1987 (article 24) ; le remboursement
+  au conjoint de l'article 23, II, entre pour les décès de 1978 à 1986, sans cas ensuite ; les
+  arrêtés de 1980 et 1981, absents de LEGI, sont relevés.
+- >-
+  2026-11-29 — les arrêtés de 1963 à 1991 lus au Journal officiel : la rédaction de 1971 part des
+  demandes de 1971, d'où la borne du 1er janvier 1971 ; l'article 24 donne à la réversion un
+  remboursement des petits comptes jusqu'en 1974, puis un minimum de 150 points en 1975 et 155 en
+  1977 ; l'allocation du conjoint qui reprend le débit, oubliée le 24 novembre, entre pour les
+  décès d'avant le 7 octobre 1986 ; quatre versions passent au statut lue.
+- >-
+  2026-11-29 — les arrêtés du 30 décembre 1980 et du 10 novembre 1981 lus au Journal officiel : la
+  demande du conjoint d'un allocataire rétroagit au décès dès 1981 (version neuve
+  conjoint_d_un_allocataire_de_1981) ; la réversion porte sur la moitié des points que retient
+  l'allocation du gérant dès le 20 novembre 1981, non dès 1986 (version neuve
+  moitie_des_points_retenus_de_1981), et sur la moitié du minimum de 300 points, ou se verse en
+  capital sous 150 points, dès 1982, non dès 1987 ; le remboursement au conjoint cesse avec les
+  demandes de 1981 ; l'allocation complémentaire du conjoint qui continue le débit passe à
+  l'article 23, III, a, sous condition, et survit à 1991 ; la version minimum_et_capital_de_1987,
+  sans règle neuve pour la réversion, est fondue dans celle de 1986 ; toutes les versions
+  d'avant 2006 sont au statut lue.
+- >-
+  2026-11-29 — l'arrêté du 21 décembre 2005 lu sur Légifrance au Journal officiel : son article 11
+  garde l'allocation complémentaire du conjoint qui continue le débit (article 23, III, a), sur la
+  valeur de service, ce que LEGI n'a pu reporter, et l'article 24 récrit ne la verse plus en une
+  fois. L'arrêté du 10 septembre 2018, lu en entier, vaut le 28 septembre 2018 : les versions
+  reversion_de_2006 et reversion_de_2018 passent au statut lue.
+effet: >-
+  Les conjoints et orphelins des gérants de débits de tabac : la réversion, ses seuils et son
+  capital.

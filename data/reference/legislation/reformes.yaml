@@ -1000,7 +1000,7 @@ reformes:
 
   - code: ravgdt_1990
     date: 1990-10-24
-    texte: {reference: "arrêté du 16 octobre 1990 modifiant l'arrêté du 13 novembre 1963 (cotisation des gérants fixée à 2 % des remises brutes, participation du fonds au double)", id: LEGIARTI000006787842}
+    texte: {reference: "arrêté du 10 octobre 1990 modifiant l'arrêté du 13 novembre 1963, JO du 24 octobre 1990 (cotisation des gérants fixée à 2 % des remises brutes, participation du fonds au double)", id: LEGIARTI000006787842}
     parametres: [taux_cotisation_retraite]
     regimes: [gerants_debits_tabac]
     absorbee_par: []

@@ -1,0 +1,607 @@
+schema_version: 1
+id: ravgdt_age_et_reduction
+# Proposée le 24 novembre 2026 (fiche neuve). Elle reprend la part « âge » de l'ancienne fiche
+# ravgdt_allocation_viagere, que choisit la date d'effet.
+intitule: >-
+  L'allocation viagère du gérant de débit de tabac s'ouvre à soixante-cinq ans, après quinze ans
+  de services pour une demande produite jusqu'en 1981, six ans de 1982 à 1990, sans durée depuis
+  1991 ; depuis 1987, elle peut être servie dès soixante ans, réduite à titre définitif de 23 % à
+  6 % selon l'âge où elle prend effet ; l'inaptitude ouvre la liquidation à soixante ans sans
+  réduction, avec quinze ans de services ; elle part du premier jour du trimestre civil qui suit
+  la demande.
+domaine: decote_surcote
+regimes: [gerants_debits_tabac]
+etape: liquider_chaque_regime
+face: droit
+etat: approchee
+lit:
+- l'âge à la date d'effet, la date de la demande et celle de la cessation des fonctions
+- la durée de services du gérant au régime, en années complètes
+- la reconnaissance d'une inaptitude permanente à l'exercice de la profession
+ecrit:
+- l'ouverture du droit au régime, sa date d'effet, et le coefficient de réduction de l'allocation
+  (ravgdt_rente_ou_capital l'applique au montant)
+dates_qui_decident:
+- liquidation.date_effet
+# La date d'effet choisit la version ; elle suit la demande (article 13), que le modèle ne saisit
+# pas : il la prend à la date où l'âge est atteint.
+versions:
+- id: soixante_cinq_ans_et_quinze_ans_de_services
+  statut: lue
+  textes:
+  - id: LEGIARTI000006787865
+    article: arrêté du 13 novembre 1963, art. 11, rédaction d'origine
+    en_vigueur: 1963-11-21
+    citation: >-
+      « Compter au minimum quinze ans de services à la date de cessation de fonctions. Etre âgés
+      de soixante-cinq ans au moins. Toutefois, s'ils restent en fonctions jusqu'à l'âge de
+      soixante-huit ans, les services accomplis jusqu'à cet âge sont retenus pour le décompte de
+      l'allocation »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006775421
+    article: décret n° 63-1104 du 30 octobre 1963, art. 3, rédaction d'origine
+    en_vigueur: 1963-11-08
+    citation: >-
+      « Les gérants de débits de tabac cessent leurs fonctions à l'âge de soixante-cinq ans ;
+      toutefois, ils peuvent être maintenus en exercice jusqu'à l'âge de soixante-huit ans »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006787871
+    article: arrêté du 13 novembre 1963, art. 12, rédaction d'origine
+    en_vigueur: 1963-11-21
+    citation: >-
+      « La liquidation peut être demandée à partir de soixante ans lorsque le gérant est atteint
+      d'une invalidité entraînant une inaptitude permanente à l'exercice de la profession »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006787876
+    article: arrêté du 13 novembre 1963, art. 13, rédaction d'origine
+    en_vigueur: 1963-11-21
+    citation: >-
+      « La demande d'allocation doit être présentée dans les trois mois qui précèdent la cessation
+      des fonctions. L'entrée en jouissance de l'allocation est fixée au premier jour du trimestre
+      civil suivant celui au cours duquel la demande a été formulée »
+    lu_le: 2026-11-24
+  # L'article 12 de 1971, lu au Journal officiel : `id` est la clé de la transcription
+  # (textes_apportes/<id>.md, à verser sous data/reference/textes/apportes/).
+  - id: arrete_1971_01_04_ravgdt
+    article: >-
+      arrêté du 4 janvier 1971, art. 2 (article 12), Journal officiel du 13 janvier 1971, p. 475
+      et 476, transcrit dans data/reference/textes/apportes/arrete_1971_01_04_ravgdt.md
+    en_vigueur: 1971-01-13
+    publie_le: 1971-01-13
+    citation: >-
+      « La liquidation peut être demandée à partir de soixante ans lorsque la cessation de
+      fonctions du gérant résulte d'une invalidité entraînant une inaptitude permanente à
+      l'exercice de la profession »
+    lu_le: 2026-11-29
+  nee_de: LEGIARTI000006787865
+  bornes:
+    liquidation.date_effet: [null, 1974-11-03]
+  # Borne de fin lue : l'arrêté du 18 octobre 1974, lu en entier au Journal officiel du
+  # 3 novembre 1974, date ses articles 1er et 4, non son article 2, qui récrit l'article 11 et vaut
+  # donc à sa publication.
+  contenu:
+    droit: >-
+      à soixante-cinq ans, après quinze ans de services au moins à la cessation des fonctions ;
+      les services comptent jusqu'à soixante-huit ans ; dès soixante ans en cas d'inaptitude
+      permanente, sans réduction écrite (depuis le 13 janvier 1971, quand l'invalidité est la cause
+      de la cessation, article 12, LEGIARTI000006787872). L'allocation entre en jouissance le
+      premier jour du trimestre civil qui suit la demande, présentée dans les trois mois avant la
+      cessation. La veuve qui reprend le débit de son mari acquiert une allocation sans la
+      condition de quinze ans (article 20, fiche ravgdt_reversion)
+    parametres:
+      age_d_ouverture: 65
+      duree_minimale_annees: 15
+      age_limite_des_services_comptes: 68
+      age_d_ouverture_pour_inaptitude: 60
+      reduction: aucune
+      cessation_des_fonctions_requise: true
+  exemples: aucun trouvé
+  exemples_cherches: Légifrance (rédactions de 1964 et de 1976) ; aucun exemple publié
+- id: services_apres_soixante_cinq_ans
+  statut: lue
+  textes:
+  - id: LEGIARTI000006787866
+    article: arrêté du 13 novembre 1963, art. 11, rédaction de l'arrêté du 18 octobre 1974
+    en_vigueur: 1974-11-03
+    citation: >-
+      « Compter au minimum quinze ans de services à la date de cessation de fonctions ; Etre âgé
+      de soixante-cinq ans au moins. Toutefois, les services accomplis postérieurement au
+      soixante-cinquième anniversaire sont retenus pour le décompte de l'allocation »
+    lu_le: 2026-11-24
+  - id: https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000508912/2005-06-01
+    article: >-
+      décret n° 63-1104, art. 3, rédaction du décret n° 74-381 du 2 mai 1974 (JORF du 9 mai 1974),
+      lue sur Légifrance dans la version du décret au 1er juin 2005 ; l'index LEGI du dépôt, filtré
+      par thème, n'a pas cet article
+    en_vigueur: 1974-05-09
+    citation: >-
+      « Les allocations sont attribuées dans les conditions fixées par le règlement intérieur :
+      Aux gérants de débit de tabac ayant cessé leurs fonctions ; Aux veuves de gérants et aux
+      orphelins de père et de mère »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006787872
+    article: arrêté du 13 novembre 1963, art. 12, rédaction du 13 janvier 1971
+    en_vigueur: 1971-01-13
+    citation: >-
+      « La liquidation peut être demandée à partir de soixante ans lorsque la cessation de
+      fonctions du gérant résulte d'une invalidité entraînant une inaptitude permanente à
+      l'exercice de la profession »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006787877
+    article: arrêté du 13 novembre 1963, art. 13, rédaction du 23 juin 1967
+    en_vigueur: 1967-06-23
+    citation: >-
+      « La demande d'allocation doit être présentée, au plus tôt, dans les trois mois qui
+      précèdent la cessation des fonctions »
+    lu_le: 2026-11-24
+  - id: arrete_1974_10_18_ravgdt
+    article: >-
+      arrêté du 18 octobre 1974, art. 2 (article 11), Journal officiel du 3 novembre 1974,
+      p. 11151, transcrit dans data/reference/textes/apportes/arrete_1974_10_18_ravgdt.md
+    en_vigueur: 1974-11-03
+    publie_le: 1974-11-03
+    citation: >-
+      « L'article 11 du règlement intérieur du régime est modifié comme il suit » ; « Toutefois, les
+      services accomplis postérieurement au soixante-cinquième anniversaire sont retenus pour le
+      décompte de l'allocation »
+    lu_le: 2026-11-29
+  - id: arrete_1981_11_10_ravgdt
+    article: >-
+      arrêté du 10 novembre 1981, art. 1er (article 11), Journal officiel, numéro complémentaire du
+      20 novembre 1981, p. 10131, transcrit dans
+      data/reference/textes/apportes/arrete_1981_11_10_ravgdt.md
+    en_vigueur: 1981-11-20
+    publie_le: 1981-11-20
+    citation: >-
+      « une ancienneté de services accomplis avant ou après leur soixante-cinquième anniversaire et
+      au moins égale à » ; « Quinze ans lorsque la demande de liquidation est produite avant le
+      1er janvier 1982 »
+    lu_le: 2026-11-29
+  nee_de: LEGIARTI000006787866
+  bornes:
+    liquidation.date_effet: [1974-11-03, 1982-04-01]
+  # Bornes lues : l'arrêté du 18 octobre 1974, lu en entier, ne date pas sa rédaction de l'article
+  # 11, qui vaut à sa publication ; celui du 10 novembre 1981, que LEGI ignore, garde quinze ans
+  # pour une demande produite avant le 1er janvier 1982, et en demande six après : une demande de
+  # 1982 prend effet le 1er avril 1982 au plus tôt (article 13).
+  contenu:
+    droit: >-
+      à soixante-cinq ans, après quinze ans de services ; les services d'après soixante-cinq ans
+      comptent tous ; le décret n'oblige plus à cesser à soixante-cinq ans ; dès soixante ans en
+      cas d'inaptitude qui fait cesser les fonctions ; entrée en jouissance comme en 1963. Le
+      conjoint qui reprend le débit acquiert une allocation complémentaire sans la condition de
+      quinze ans : jusqu'au 19 novembre 1981, dès que le défunt ouvre la réversion ; depuis, si le
+      défunt avait quinze ans de services, ou dix et quinze à eux deux, servie avec la réversion à
+      soixante-cinq ans (article 23, III, fiche ravgdt_reversion)
+    parametres:
+      age_d_ouverture: 65
+      duree_minimale_annees: 15
+      age_limite_des_services_comptes: null
+      age_d_ouverture_pour_inaptitude: 60
+      reduction: aucune
+      cessation_des_fonctions_requise: true
+  exemples: aucun trouvé
+  exemples_cherches: Légifrance (rédactions de 1976 et de 1980) ; aucun exemple publié
+- id: six_ans_de_services_de_1982
+  statut: lue
+  textes:
+  - id: arrete_1981_11_10_ravgdt
+    article: >-
+      arrêté du 10 novembre 1981, art. 1er (article 11) et 2, 1° (article 12), Journal officiel,
+      numéro complémentaire du 20 novembre 1981, p. 10131 et 10132, transcrit dans
+      data/reference/textes/apportes/arrete_1981_11_10_ravgdt.md
+    en_vigueur: 1981-11-20
+    publie_le: 1981-11-20
+    citation: >-
+      « Le droit à l'allocation viagère est ouvert aux gérants de débit de tabac exploitant à titre
+      personnel ou en qualité de gérant d'une société en nom collectif âgés d'au moins
+      soixante-cinq ans et ayant cessé leurs fonctions » ; « Six ans lorsque la demande de
+      liquidation est produite postérieurement au 31 décembre 1981 » ; « et sous réserve que le
+      demandeur puisse se prévaloir d'une durée de services au moins égale à quinze ans »
+    lu_le: 2026-11-29
+  - id: LEGIARTI000006787872
+    article: arrêté du 13 novembre 1963, art. 12, rédaction du 13 janvier 1971
+    en_vigueur: 1971-01-13
+    citation: >-
+      « La liquidation peut être demandée à partir de soixante ans lorsque la cessation de
+      fonctions du gérant résulte d'une invalidité entraînant une inaptitude permanente à
+      l'exercice de la profession »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006787877
+    article: arrêté du 13 novembre 1963, art. 13, rédaction du 23 juin 1967
+    en_vigueur: 1967-06-23
+    citation: >-
+      « La demande d'allocation doit être présentée, au plus tôt, dans les trois mois qui
+      précèdent la cessation des fonctions »
+    lu_le: 2026-11-24
+  nee_de: arrete_1981_11_10_ravgdt
+  # Bornes lues : l'arrêté du 10 novembre 1981, absent de LEGI, demande six ans pour une demande
+  # produite après le 31 décembre 1981, qui prend effet le 1er avril 1982 au plus tôt (article 13) ;
+  # la fin est « en vigueur le 1er janvier 1987 » (mention de Légifrance sur l'arrêté du
+  # 30 décembre 1986), qui ouvre l'anticipation.
+  bornes:
+    liquidation.date_effet: [1982-04-01, 1987-01-01]
+  contenu:
+    droit: >-
+      à soixante-cinq ans, après six ans de services, accomplis avant ou après cet âge, et la
+      cessation des fonctions ; dès soixante ans en cas d'inaptitude qui fait cesser les
+      fonctions, avec quinze ans de services (article 12) ; entrée en jouissance comme en 1963.
+      Sous quinze ans, l'allocation porte sur des quinzièmes des points, ou se verse en capital
+      sous 300 points (fiche ravgdt_rente_ou_capital)
+    parametres:
+      age_d_ouverture: 65
+      duree_minimale_annees: 6
+      age_limite_des_services_comptes: null
+      age_d_ouverture_pour_inaptitude: 60
+      duree_minimale_pour_inaptitude_annees: 15
+      reduction: aucune
+      cessation_des_fonctions_requise: true
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    l'arrêté du 10 novembre 1981, lu au Journal officiel ; Légifrance, qui l'ignore (rédactions de
+    1982 à 1986) ; aucun exemple publié
+- id: anticipation_et_six_ans_de_services
+  statut: lue
+  textes:
+  - id: LEGIARTI000006787867
+    article: arrêté du 13 novembre 1963, art. 11, rédaction de l'arrêté du 30 décembre 1986
+    en_vigueur: 1987-01-01
+    citation: >-
+      « âgés d'au moins soixante-cinq ans, ayant cessé leurs fonctions et justifiant dans le
+      régime d'une ancienneté de services au moins égale à six ans. Sur demande des gérants,
+      cette allocation peut être servie à partir de soixante ans révolus. Dans ce cas, il est
+      opéré à titre définitif une réduction sur l'allocation viagère de : - 23 % si le service
+      prend effet entre le soixantième et le soixante et unième anniversaire ; - 19 % entre le
+      soixante et unième et le soixante-deuxième anniversaire ; - 15 % entre le soixante-deuxième
+      et le soixante-troisième anniversaire ; - 11 % entre le soixante-troisième et le
+      soixante-quatrième anniversaire ; - 6 % entre le soixante-quatrième et le
+      soixante-cinquième anniversaire »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006787873
+    article: arrêté du 13 novembre 1963, art. 12, rédaction de l'arrêté du 30 juillet 1987
+    en_vigueur: 1987-09-08
+    citation: >-
+      « Le rapport du service médical est établi par référence au barème d'invalidité de la
+      profession de gérant de débit de tabac, publié en annexe au présent arrêté »
+    lu_le: 2026-11-24
+  # LEGI omet de l'article 12 la condition de quinze ans que l'arrêté du 10 novembre 1981 y ajoute,
+  # et qu'aucun arrêté n'ôte avant sa rédaction de 1995, qui la redit.
+  - id: arrete_1981_11_10_ravgdt
+    article: >-
+      arrêté du 10 novembre 1981, art. 2, 1° (article 12), Journal officiel, numéro complémentaire
+      du 20 novembre 1981, p. 10132, transcrit dans
+      data/reference/textes/apportes/arrete_1981_11_10_ravgdt.md
+    en_vigueur: 1981-11-20
+    publie_le: 1981-11-20
+    citation: >-
+      « A l'article 12, à la fin du premier alinéa, la condition supplémentaire suivante » ; « et
+      sous réserve que le demandeur puisse se prévaloir d'une durée de services au moins égale à
+      quinze ans »
+    lu_le: 2026-11-29
+  nee_de: LEGIARTI000006787867
+  # Bornes lues : le début à la mention de Légifrance « en vigueur le 1er janvier 1987 » (l'arrêté
+  # du 30 décembre 1986, que Légifrance date par erreur du JORF du 14 janvier 1986), la fin dans la
+  # rédaction suivante de l'article 11, « A compter du 1er janvier 1991 ».
+  bornes:
+    liquidation.date_effet: [1987-01-01, 1991-01-01]
+  contenu:
+    droit: >-
+      à soixante-cinq ans, après six ans de services et la cessation des fonctions ; dès soixante
+      ans révolus sur demande, avec une réduction définitive selon l'âge où le service prend
+      effet ; dès soixante ans sans réduction en cas d'inaptitude, avec quinze ans de services
+      (article 12, depuis l'arrêté du 10 novembre 1981), au barème d'invalidité de la profession
+      depuis le 8 septembre 1987 ; entrée en jouissance comme en 1963
+    parametres:
+      age_d_ouverture: 65
+      duree_minimale_annees: 6
+      age_d_ouverture_anticipee: 60
+      age_d_ouverture_pour_inaptitude: 60
+      duree_minimale_pour_inaptitude_annees: 15
+      reduction_par_age_a_la_date_d_effet:
+        table:
+        - {age: 60, reduction: 0.23}
+        - {age: 61, reduction: 0.19}
+        - {age: 62, reduction: 0.15}
+        - {age: 63, reduction: 0.11}
+        - {age: 64, reduction: 0.06}
+      cessation_des_fonctions_requise: true
+  exemples: aucun trouvé
+  exemples_cherches: Légifrance (rédactions de 1987 et de 1988) ; aucun exemple publié
+- id: quelle_que_soit_la_duree
+  statut: lue
+  textes:
+  - id: LEGIARTI000006787868
+    article: arrêté du 13 novembre 1963, art. 11, rédaction de l'arrêté du 10 octobre 1990
+    en_vigueur: 1990-10-24
+    citation: >-
+      « A compter du 1er janvier 1991, le droit à l'allocation viagère est ouvert aux anciens
+      gérants, quelle que soit la durée de leur gestion. Les droits des anciens gérants qui ont
+      exercé pendant moins d'un an sont liquidés sur la base d'une durée de services égale à une
+      année »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006787869
+    article: arrêté du 13 novembre 1963, art. 11, rédaction de l'arrêté du 10 décembre 1991
+    en_vigueur: 1991-12-18
+    citation: >-
+      « Le droit à l'allocation viagère est ouvert aux gérants de débit de tabac exploitant à titre
+      personnel ou en qualité de gérant d'une société en nom collectif, âgés d'au moins
+      soixante-cinq ans, ayant cessé leurs fonctions »
+    lu_le: 2026-11-24
+  - id: arrete_1990_10_10_ravgdt
+    article: >-
+      arrêté du 10 octobre 1990, art. 3 (article 11), Journal officiel du 24 octobre 1990,
+      p. 12866, transcrit dans data/reference/textes/apportes/arrete_1990_10_10_ravgdt.md
+    en_vigueur: 1991-01-01
+    publie_le: 1990-10-24
+    citation: >-
+      « L'article 11 du règlement intérieur est complété d'un second alinéa libellé comme suit » ;
+      « A compter du 1er janvier 1991, le droit à l'allocation viagère est ouvert aux anciens
+      gérants, quelle que soit la durée de leur gestion »
+    lu_le: 2026-11-29
+  - id: arrete_1991_12_10_ravgdt
+    article: >-
+      arrêté du 10 décembre 1991, art. 2 (article 11), Journal officiel du 18 décembre 1991,
+      p. 16470, transcrit dans data/reference/textes/apportes/arrete_1991_12_10_ravgdt.md
+    en_vigueur: 1991-12-18
+    publie_le: 1991-12-18
+    citation: >-
+      « Au premier alinéa de l'article 11 du règlement intérieur, les dispositions « et justifiant
+      dans le régime d'une ancienneté de services au moins égale à six ans » sont abrogées »
+    lu_le: 2026-11-29
+  - id: LEGIARTI000006787874
+    article: arrêté du 13 novembre 1963, art. 12, rédaction du 1er janvier 1995
+    en_vigueur: 1995-01-01
+    citation: >-
+      « La liquidation peut être demandée à partir de soixante ans lorsque la cessation de
+      fonctions du gérant résulte d'une invalidité entraînant une inaptitude permanente à
+      l'exercice de la profession sous réserve que le demandeur puisse se prévaloir d'une durée de
+      services au moins égale à quinze ans »
+    lu_le: 2026-11-24
+  - id: JORFARTI000002163387
+    article: arrêté du 26 août 1994, art. 1er (JORF du 6 septembre 1994), à l'index JORF
+    en_vigueur: 1995-01-01
+    citation: >-
+      « L'article 12 du règlement intérieur du régime d'allocation viagère des gérants de débits
+      de tabac est modifié ainsi qu'il suit à compter du 1er janvier 1995 »
+    lu_le: 2026-11-24
+  - id: arrete_1981_11_10_ravgdt
+    article: >-
+      arrêté du 10 novembre 1981, art. 2, 1° (article 12), Journal officiel, numéro complémentaire
+      du 20 novembre 1981, p. 10132, transcrit dans
+      data/reference/textes/apportes/arrete_1981_11_10_ravgdt.md
+    en_vigueur: 1981-11-20
+    publie_le: 1981-11-20
+    citation: >-
+      « et sous réserve que le demandeur puisse se prévaloir d'une durée de services au moins égale
+      à quinze ans »
+    lu_le: 2026-11-29
+  - id: LEGIARTI000006787870
+    article: arrêté du 13 novembre 1963, art. 11, rédaction de l'arrêté du 21 décembre 2005
+    en_vigueur: 2006-01-01
+    citation: >-
+      « Sur demande des gérants, cette allocation peut être servie à partir de soixante ans révolus.
+      Dans ce cas, il est opéré à titre définitif une réduction sur l'allocation viagère de »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000006787878
+    article: arrêté du 13 novembre 1963, art. 13, rédaction du 1er janvier 2006
+    en_vigueur: 2006-01-01
+    citation: >-
+      « La demande d'allocation doit être présentée, au plus tôt, dans les trois mois qui
+      précèdent la cessation des fonctions. L'entrée en jouissance de l'allocation est fixée au
+      premier jour du trimestre civil suivant celui au cours duquel la demande a été formulée »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000017841666
+    article: décret n° 63-1104, art. 3, rédaction du décret n° 2007-1861
+    en_vigueur: 2007-12-30
+    citation: >-
+      « Les allocations sont attribuées dans les conditions fixées par un arrêté du ministre chargé
+      du budget : - aux gérants de débit de tabac ayant cessé leurs fonctions »
+    lu_le: 2026-11-24
+  nee_de: LEGIARTI000006787868
+  bornes:
+    liquidation.date_effet: [1991-01-01, 2018-09-28]
+  # Bornes lues : « A compter du 1er janvier 1991 » (arrêté du 10 octobre 1990) ; la fin,
+  # l'arrêté du 10 septembre 2018, lu en entier sur Légifrance (sources/legifrance-pages-lues.txt,
+  # bloc 0189) : deux articles, sans date d'application ; il vaut le lendemain de sa publication,
+  # le 28 septembre 2018 (code civil, article 1er), date que LEGI retient. L'exigence de quinze ans
+  # pour l'inaptitude vient de l'arrêté du 10 novembre 1981 (article 12), lu au Journal officiel ;
+  # l'arrêté du 26 août 1994 la redit « à compter du 1er janvier 1995 », où LEGI la fait naître.
+  contenu:
+    droit: >-
+      à soixante-cinq ans quelle que soit la durée de gestion, moins d'un an comptant pour un an ;
+      dès soixante ans révolus avec la réduction définitive de 1987 ; dès soixante ans sans
+      réduction en cas d'inaptitude, avec quinze ans de services (article 12, depuis 1981) ; la
+      cessation des fonctions reste une condition (arrêté, article 11 ; décret, article 3) ; entrée
+      en jouissance comme en 1963
+    parametres:
+      age_d_ouverture: 65
+      duree_minimale_annees: 0
+      duree_minimale_comptee_annees: 1
+      age_d_ouverture_anticipee: 60
+      age_d_ouverture_pour_inaptitude: 60
+      duree_minimale_pour_inaptitude_annees: 15
+      reduction_par_age_a_la_date_d_effet: celle de anticipation_et_six_ans_de_services
+      cessation_des_fonctions_requise: true
+  exemples: aucun trouvé
+  exemples_cherches: Légifrance (rédactions de 1991, 1993, 1997, 2005 et 2010) ; aucun exemple
+    publié avant 2026
+- id: liquidation_definitive_sans_cessation
+  statut: lue
+  textes:
+  - id: LEGIARTI000037439002
+    article: arrêté du 13 novembre 1963, art. 11, rédaction de l'arrêté du 10 septembre 2018
+    en_vigueur: 2018-09-28
+    citation: >-
+      « Le droit à l'allocation viagère est ouvert aux gérants de débit de tabac exploitant à titre
+      personnel ou en qualité de gérant d'une société en nom collectif, âgés d'au moins
+      soixante-cinq ans » ; « Une fois l'allocation servie, la continuation ou la reprise
+      d'activité comme gérant de débit de tabac n'entraîne aucune modification des droits liquidés
+      selon les modalités fixées à l'article 16 » ; « La liquidation étant définitive, le gérant
+      cotise à nouveau au régime sans pouvoir prétendre à une réévaluation ultérieure de ses
+      droits »
+    lu_le: 2026-11-24
+  - id: JORFARTI000037436708
+    article: >-
+      arrêté du 10 septembre 2018, art. 1er, 1° (article 11), Journal officiel du 27 septembre
+      2018, lu en entier sur Légifrance (copie : sources/legifrance-pages-lues.txt, bloc 0189)
+    en_vigueur: 2018-09-28
+    citation: >-
+      « Au premier alinéa, les mots : « ayant cessé leurs fonctions » sont supprimés »
+    lu_le: 2026-11-29
+  - id: LEGIARTI000039392423
+    article: arrêté du 13 novembre 1963, art. 12, rédaction du décret n° 2019-1179
+    en_vigueur: 2019-11-17
+    citation: >-
+      « La liquidation peut être demandée à partir de l'âge de soixante ans lorsque la cessation
+      de fonctions du gérant résulte d'une invalidité entraînant une inaptitude permanente à
+      l'exercice de la profession de débitant de tabac et sous réserve que le demandeur puisse se
+      prévaloir d'une durée de services au moins égale à quinze ans »
+    lu_le: 2026-11-24
+  - id: LEGIARTI000017841666
+    article: décret n° 63-1104, art. 3, rédaction du décret n° 2007-1861
+    en_vigueur: 2007-12-30
+    citation: >-
+      « aux gérants de débit de tabac ayant cessé leurs fonctions »
+    lu_le: 2026-11-24
+  nee_de: LEGIARTI000037439002
+  bornes:
+    liquidation.date_effet: [2018-09-28, null]
+  # Borne de début lue : l'arrêté du 10 septembre 2018, lu en entier sur Légifrance (bloc 0189),
+  # n'a que deux articles et ne dit aucune date d'application : il vaut le lendemain de sa
+  # publication, le 28 septembre 2018 (code civil, article 1er).
+  contenu:
+    droit: >-
+      comme la version d'avant, mais l'arrêté ne pose plus la cessation des fonctions : le gérant
+      qui continue ou reprend après la liquidation garde ses droits liquidés et cotise sans en
+      acquérir. Le décret, au-dessus de l'arrêté, réserve toujours l'allocation aux gérants « ayant
+      cessé leurs fonctions » (sources, lectures_divergentes)
+    parametres:
+      age_d_ouverture: 65
+      duree_minimale_annees: 0
+      duree_minimale_comptee_annees: 1
+      age_d_ouverture_anticipee: 60
+      age_d_ouverture_pour_inaptitude: 60
+      duree_minimale_pour_inaptitude_annees: 15
+      reduction_par_age_a_la_date_d_effet: celle de anticipation_et_six_ans_de_services
+      # Le décret, article 3, au-dessus de l'arrêté (sources, lectures_divergentes).
+      cessation_des_fonctions_requise: true
+      points_apres_liquidation: aucun
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    page du RAVGDT sur douane.gouv.fr (mise à jour le 31 juillet 2026) : le barème de réduction et
+    l'inaptitude, sans cas chiffré ; les cas posés à la main (cas_chiffres.py, cas 2 : 2 013,77 €
+    réduits de 11 % à soixante-trois ans, 1 792,26 €) ne sont pas officiels
+textes_sans_effet:
+- {id: arrete_1987_07_30_ravgdt, article: "arrêté du 30 juillet 1987, art. 1er (article 12), lu au Journal officiel du 8 septembre 1987", en_vigueur: 1987-09-08, motif: "le service médical juge l'inaptitude sur un barème d'invalidité publié en annexe, non transcrite : procédure ; les conditions ne changent pas"}
+- {id: LEGIARTI000006787875, article: "arrêté, art. 12", en_vigueur: 2006-01-01, motif: "procédure de reconnaissance de l'inaptitude ; les conditions ne changent pas"}
+- {id: LEGIARTI000031133827, article: "arrêté, art. 12", en_vigueur: 2015-09-04, motif: "procédure ; les conditions ne changent pas"}
+- {id: LEGIARTI000037438997, article: "arrêté, art. 12", en_vigueur: 2018-09-28, motif: "procédure ; les conditions ne changent pas"}
+- {id: LEGIARTI000006787929, article: "arrêté, art. 25", en_vigueur: 1963-11-21, motif: "les gérants âgés de soixante-huit ans au moins à la mise en application du régime, nés en 1895 ou avant : hors des naissances que le modèle accepte (1900 au plus tôt)"}
+approximations:
+- version: [anticipation_et_six_ans_de_services, quelle_que_soit_la_duree, liquidation_definitive_sans_cessation]
+  ecart: >-
+    Le modèle sert l'allocation avant soixante-cinq ans sans la réduction définitive : son fichier
+    de régime n'a ni décote ni barème d'anticipation (liquidation : age_ouverture 65, decote null).
+  effet: >-
+    mesuré le 24 novembre 2026 (sonde_du_modele.py, cas 2) : une gérante née en janvier 1963,
+    partie à soixante-trois ans après 21 exercices à 20 000 € de remises, a droit à 1 792,26 € par
+    an (2 013,77 € réduits de 11 %) ; le modèle lui sert 5 024,46 €, comme à soixante-cinq ans
+- version: [soixante_cinq_ans_et_quinze_ans_de_services, services_apres_soixante_cinq_ans, six_ans_de_services_de_1982, anticipation_et_six_ans_de_services, quelle_que_soit_la_duree, liquidation_definitive_sans_cessation]
+  ecart: >-
+    La date d'effet du modèle est le premier jour du mois qui suit l'âge (fiche
+    date_effet_mois_suivant, qui nomme gerants_debits_tabac) ; le texte la fixe au premier jour du
+    trimestre civil qui suit la demande, présentée au plus tôt trois mois avant la cessation.
+  effet: >-
+    non mesuré par une simulation ; calculé : une gérante née le 15 janvier 1961 qui demande son
+    allocation en janvier 2026 la touche au 1er avril 2026, quand le modèle la sert au 1er février,
+    deux mois plus tôt, soit 335,63 € de plus à 2 013,77 € par an
+- version: [quelle_que_soit_la_duree, liquidation_definitive_sans_cessation]
+  ecart: la liquidation dès soixante ans pour inaptitude, sans réduction, n'est pas modélisée
+  effet: non mesuré
+sources:
+  lu_le: 2026-11-29
+  prochaine_relecture: 2027-07-31
+  lectures_divergentes:
+  - >-
+    Depuis le 28 septembre 2018, l'arrêté (article 11) ne pose plus la cessation des fonctions et
+    admet « la continuation ou la reprise d'activité » après la liquidation ; le décret (article
+    3, rédaction de 2007) attribue toujours l'allocation « aux gérants de débit de tabac ayant
+    cessé leurs fonctions ». Le décret l'emporte sur l'arrêté ; la page de la Douane (31 juillet
+    2026) parle d'« anciens gérants » et de cessation pour la demande. Sans effet sur le modèle,
+    qui ne fait pas continuer l'activité après la liquidation.
+  - >-
+    « si le service prend effet entre le soixantième et le soixante et unième anniversaire » : le
+    jour même du soixante et unième anniversaire appartient aux deux tranches ; on le range dans
+    la suivante (19 %), l'âge se comptant en années révolues à la date d'effet. Pratique de la
+    caisse inconnue ; une date d'effet tombe un premier jour de trimestre, si bien que le cas ne
+    se présente que pour une naissance un 1er janvier, avril, juillet ou octobre.
+  lectures:
+  - type: legifrance
+    reference: >-
+      arrêté du 13 novembre 1963 consolidé de 1964 à 2026 (articles 11, 12 et 13) ; décret n°
+      63-1104 consolidé au 1er janvier 1964, 1er juin 2005, 1er juin 2006, 1er juin 2008 et 24
+      novembre 2026 (article 3)
+    date: 2026-11-24
+  - type: jorf
+    reference: >-
+      index JORF du dépôt (data/brut/dila/jorf.sqlite), relevé dans sources/jorf-index-extraits.txt :
+      arrêtés du 10 novembre 1981, du 30 juillet 1987, du 26 août 1994 et du 10 septembre 2018
+    date: 2026-11-24
+  - type: jorf
+    reference: >-
+      Journal officiel, fac-similés de la DILA sur Légifrance, téléchargés et lus le 29 novembre
+      2026, transcrits dans textes_apportes/ : arrêtés du 4 janvier 1971 (article 12), du
+      18 octobre 1974 (article 11), du 10 novembre 1981 (articles 11 et 12), du 30 juillet 1987
+      (article 12), du 10 octobre 1990 (article 11) et du 10 décembre 1991 (article 11)
+    date: 2026-11-29
+  - type: jorf
+    reference: >-
+      Journal officiel sur Légifrance, version initiale : l'arrêté du 10 septembre 2018, lu en
+      entier (deux articles), copié dans sources/legifrance-pages-lues.txt, blocs 0188 et 0189
+    date: 2026-11-29
+  - type: autre
+    reference: >-
+      douane.gouv.fr, « Régime d'allocations viagères des gérants de tabacs (RAVGDT) », mise à jour
+      le 31 juillet 2026 : le barème de réduction, l'inaptitude sans réduction, l'entrée en
+      jouissance
+    date: 2026-11-24
+reformes: [ravgdt_1963, ravgdt_1990]
+code:
+  javascript: >-
+    moteur/js/droit/ouvrir.js : ageOuverture ; moteur/js/droit/liquider.js : liquiderChaqueRegime
+  parametres: >-
+    regimes/gerants_debits_tabac.yaml : age_ouverture, age_taux_plein, decote_par_trimestre ;
+    contenu.parametres de chaque version : age_d_ouverture, age_d_ouverture_anticipee, age_d_ouverture_pour_inaptitude, age_limite_des_services_comptes, cessation_des_fonctions_requise, duree_minimale_annees, duree_minimale_comptee_annees, duree_minimale_pour_inaptitude_annees, points_apres_liquidation, reduction, reduction_par_age_a_la_date_d_effet
+  tests: tests/temoins/simulations.json, les carrières du statut gerant_debit_tabac ; tests/test_ravgdt.py
+  moteur: >-
+    Aujourd'hui : l'âge d'ouverture de 65 ans du fichier de régime, sans décote ni durée minimale ;
+    la date d'effet de la fiche commune date_effet_mois_suivant. À créer : reductionTabac
+    (moteur/js/droit/liquider.js), qui rend le coefficient de la version à la date d'effet, la
+    valeur ravgdt d'abattement_points au schéma (23, 19, 15, 11 ou 6 % selon l'année d'âge où
+    le service prend effet, à titre définitif), l'ouverture à soixante ans depuis 1987, la durée
+    minimale de services et la cessation des fonctions au fichier du régime (champs à créer au schéma).
+historique:
+- >-
+  2026-11-24 — écrite au format de la note 0009, sur les articles 11, 12 et 13 de l'arrêté et
+  l'article 3 du décret, lus le jour même dans toutes leurs rédactions consolidées.
+- >-
+  2026-11-24 — relue dans un contexte neuf : les versions qui portent une hypothèse passent au
+  statut supposee ; les bornes de 1995 et de 2018 sont lues à l'index JORF ; la cessation des
+  fonctions devient un paramètre, requise dans toutes les versions (le décret l'emporte).
+- >-
+  2026-11-29 — les arrêtés de 1971, 1974, 1987, 1990 et 1991 lus au Journal officiel : la borne
+  du 3 novembre 1974 est lue (l'article 11 de 1974 n'a pas de date d'application), et la première
+  version passe au statut lue ; l'allocation du conjoint qui reprend le débit sans quinze ans de
+  services est signalée, renvoyée à la fiche ravgdt_reversion.
+- >-
+  2026-11-29 — l'arrêté du 10 novembre 1981 lu au Journal officiel : six ans de services suffisent
+  pour une demande produite après le 31 décembre 1981 (version neuve six_ans_de_services_de_1982,
+  effet dès le 1er avril 1982), non dès 1987 comme le dit LEGI ; l'inapte justifie quinze ans
+  depuis cet arrêté, non depuis 1995 ; services_apres_soixante_cinq_ans passe au statut lue.
+- >-
+  2026-11-29 — l'arrêté du 10 septembre 2018 lu en entier sur Légifrance : deux articles, sans date
+  d'application ; il vaut le lendemain de sa publication, le 28 septembre 2018. Les versions
+  quelle_que_soit_la_duree et liquidation_definitive_sans_cessation passent au statut lue.
+effet: >-
+  Les gérants de débits de tabac qui partent avant soixante-cinq ans : le modèle leur sert
+  l'allocation sans la réduction définitive de 6 à 23 %.
