@@ -84,8 +84,8 @@ liquidation:
       navigant parti avec vingt-cinq annuités touche 25/30 du taux plein,
       puis 25 % de moins. TROIS ÉCARTS, NOMMÉS. Le décompte du droit prend
       le PLUS GRAND des deux manques — âge et durée — quand l'affilié a
-      moins de cinquante-cinq ans, quand le moteur prend le plus petit :
-      la fiche décote donc moins que le droit dans ce cas. L'âge d'annulation est celui de l'article R. 426-12, qui écarte la
+      moins de cinquante-cinq ans ; le moteur le lit dans la fiche
+      decote_crpn depuis le 4 décembre 2026. L'âge d'annulation est celui de l'article R. 426-12, qui écarte la
       décote pour la pension prenant effet « à compter d'un âge au moins
       égal à celui mentionné au premier alinéa de l'article L. 6521-4 du
       code des transports » : SOIXANTE ANS, et non soixante-cinq comme la
@@ -158,8 +158,8 @@ liquidation:
       navigant parti avec vingt-cinq annuités touche 25/30 du taux plein,
       puis 25 % de moins. TROIS ÉCARTS, NOMMÉS. Le décompte du droit prend
       le PLUS GRAND des deux manques — âge et durée — quand l'affilié a
-      moins de cinquante-cinq ans, quand le moteur prend le plus petit :
-      la fiche décote donc moins que le droit dans ce cas. L'âge d'annulation est celui de l'article R. 426-12, qui écarte la
+      moins de cinquante-cinq ans ; le moteur le lit dans la fiche
+      decote_crpn depuis le 4 décembre 2026. L'âge d'annulation est celui de l'article R. 426-12, qui écarte la
       décote pour la pension prenant effet « à compter d'un âge au moins
       égal à celui mentionné au premier alinéa de l'article L. 6521-4 du
       code des transports » : SOIXANTE ANS, et non soixante-cinq comme la
@@ -220,8 +220,8 @@ cotisation:
       navigant parti avec vingt-cinq annuités touche 25/30 du taux plein,
       puis 25 % de moins. TROIS ÉCARTS, NOMMÉS. Le décompte du droit prend
       le PLUS GRAND des deux manques — âge et durée — quand l'affilié a
-      moins de cinquante-cinq ans, quand le moteur prend le plus petit :
-      la fiche décote donc moins que le droit dans ce cas. L'âge d'annulation est celui de l'article R. 426-12, qui écarte la
+      moins de cinquante-cinq ans ; le moteur le lit dans la fiche
+      decote_crpn depuis le 4 décembre 2026. L'âge d'annulation est celui de l'article R. 426-12, qui écarte la
       décote pour la pension prenant effet « à compter d'un âge au moins
       égal à celui mentionné au premier alinéa de l'article L. 6521-4 du
       code des transports » : SOIXANTE ANS, et non soixante-cinq comme la
@@ -296,8 +296,8 @@ cotisation:
       navigant parti avec vingt-cinq annuités touche 25/30 du taux plein,
       puis 25 % de moins. TROIS ÉCARTS, NOMMÉS. Le décompte du droit prend
       le PLUS GRAND des deux manques — âge et durée — quand l'affilié a
-      moins de cinquante-cinq ans, quand le moteur prend le plus petit :
-      la fiche décote donc moins que le droit dans ce cas. L'âge d'annulation est celui de l'article R. 426-12, qui écarte la
+      moins de cinquante-cinq ans ; le moteur le lit dans la fiche
+      decote_crpn depuis le 4 décembre 2026. L'âge d'annulation est celui de l'article R. 426-12, qui écarte la
       décote pour la pension prenant effet « à compter d'un âge au moins
       égal à celui mentionné au premier alinéa de l'article L. 6521-4 du
       code des transports » : SOIXANTE ANS, et non soixante-cinq comme la

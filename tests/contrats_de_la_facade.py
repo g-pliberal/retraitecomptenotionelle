@@ -420,6 +420,7 @@ class _Regles_liquider:
             requis,
             age_liquidation,
             age_annulation,
+            trimestres_propres=None,
     ) -> float: ...
     @staticmethod
     def trimestres_de_surcote_regimes_speciaux(

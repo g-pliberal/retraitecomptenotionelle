@@ -15023,17 +15023,17 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 45643.059026344345,
+    "pension_annuelle": 48641.65906803509,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "SR 57,888.03 € × taux 49.950% × 112/120",
-      "montant": 26987.400375216785,
+      "detail": "SR 57,888.03 € × taux 55.500% × 112/120",
+      "montant": 29986.000416907536,
       "regime": "crpnpac",
       "type_calcul": "annuites"
      },
      {
-      "detail": "SR 0.00 € × taux 37.800% × 112/120",
+      "detail": "SR 0.00 € × taux 42.000% × 112/120",
       "montant": 0.0,
       "regime": "crpnpac_tranche_2",
       "type_calcul": "annuites"

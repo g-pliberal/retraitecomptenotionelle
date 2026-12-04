@@ -1,0 +1,18 @@
+date: "2026-12-04"
+session: "action 191 : la décote des navigants de 2012 à 2021 lue par le moteur dans la fiche decote_crpn"
+consulte: >-
+  La fiche decote_crpn, ses citations de R. 426-11, II, A (rédaction du
+  1er janvier 2012), R. 426-12 et du décret n° 2011-1500, article 26, II, et
+  les lignes de l'article 26 dans legislation/crpn_par_version.csv ; le
+  sommaire de scripts/veille_droit.py, sans rien de neuf pour la caisse.
+trouve: >-
+  Le moteur comptait la décote de 2012 à 2021 sur soixante ans et trente
+  annuités, le plus petit des deux écarts : né en 1963, parti à cinquante-trois
+  ans en 2016 avec vingt-cinq annuités, 25 % de décote quand le texte donne le
+  taux plein (pension de première tranche 14 481 € au lieu de 19 308 €, et la
+  majoration temporaire perdue). Corrigé dans le moteur. Détail :
+  docs/feuille_de_route/191/2026-12-04-crpn-la-decote-de-2012.md.
+reste: >-
+  Les écarts au jour divisés par 360 ; la décote depuis 2022 sur les annuités
+  de la caisse ; la borne des trente annuités de la pension, étape suivante.
+  La limite de la deuxième tranche de 1995 n'a pas été croisée.

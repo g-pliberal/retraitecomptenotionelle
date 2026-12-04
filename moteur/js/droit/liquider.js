@@ -964,7 +964,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
       ageAnnulation = ageAnnulationPeriode;
       trimestresDecote = trimestresDeDecote(
         moteur, periode, carriere, trimestres + majorationsEmplois + ecartAuJour, requis,
-        ageLiquidation, ageAnnulation,
+        ageLiquidation, ageAnnulation, numerateur,
       );
       if (auJour && durees.dureeAuJour(membres) && trimestresRegime >= proratisation
           && durees.decompteDe(membres).parametres.decote_ecartee_au_maximum !== false) {
@@ -4152,8 +4152,57 @@ export function retrancheDecote(moteur, periode, carriere) {
   return propre === null ? 0 : propre[1];
 }
 
+/**
+ * La décote des navigants de 2012 à 2021 (fiche `decote_crpn`, version
+ * `decote_age_et_duree`) : R. 426-11, II, A du code de l'aviation civile,
+ * rédaction du 1er janvier 2012, sous l'article 26, II du décret n° 2011-1500.
+ * La pension est à taux plein si l'affilié a l'âge OU les annuités du 1°, ET
+ * si la somme de son âge et de ses annuités atteint celle du 2° ; sinon, 5 %
+ * « par année manquante » : avant cinquante-cinq ans, le plus grand des deux
+ * écarts au 1° ; à cinquante-cinq ans ou plus, l'écart à la somme, « arrondie
+ * à la seconde décimale inférieure ». L'âge, les annuités et la somme sont
+ * ceux de l'année d'effet de 2012 à 2020, ceux de R. 426-11 en 2021. Les
+ * annuités sont celles de la caisse (R. 426-13), l'âge et les écarts comptés
+ * en années. Rend les années manquantes, `null` hors de cette version.
+ */
+const FICHE_DE_LA_DECOTE_DES_NAVIGANTS = "decote_crpn";
+
+function aLAnneeDEffet(lignes, annee) {
+  const ligne = (lignes ?? []).find(([debut, fin]) => debut <= annee && annee < fin);
+  return ligne === undefined ? null : Number(ligne[2]);
+}
+
+export function anneesManquantesDesNavigants(regle, annee, age, annuites) {
+  if (regle === null || regle.somme_taux_plein == null) {
+    return null;
+  }
+  const tables = regle.par_annee_d_effet ?? {};
+  const ageDuTauxPlein = aLAnneeDEffet(tables.age_taux_plein, annee)
+    ?? Number(regle.age_taux_plein);
+  const annuitesDuTauxPlein = aLAnneeDEffet(tables.annuites_taux_plein, annee)
+    ?? Number(regle.annuites_taux_plein);
+  const somme = aLAnneeDEffet(tables.somme_taux_plein, annee) ?? Number(regle.somme_taux_plein);
+  const premier = age + 1e-9 >= ageDuTauxPlein || annuites + 1e-9 >= annuitesDuTauxPlein;
+  if (premier && age + annuites + 1e-9 >= somme) {
+    return 0.0;
+  }
+  const ecart = age + 1e-9 < Number(regle.age_du_decompte_par_la_somme)
+    ? Math.max(ageDuTauxPlein - age, annuitesDuTauxPlein - annuites)
+    : somme - age - annuites;
+  return Math.max(0.0, Math.floor(ecart * 100 + 1e-6) / 100);
+}
+
+function decoteDesNavigants(moteur, periode, carriere, ageLiquidation, annuitesPropres) {
+  if (annuitesPropres === null || !REGIMES_DU_TALON.includes(periode.regime)) {
+    return null;
+  }
+  const effet = carriere.dateLiquidation;
+  const regle = moteur.fichesDatees.regle(FICHE_DE_LA_DECOTE_DES_NAVIGANTS, dateDEffet(carriere));
+  return anneesManquantesDesNavigants(regle, effet.annee, ageLiquidation, annuitesPropres / 4);
+}
+
 export function trimestresDeDecote(moteur, periode, carriere, trimestres, requis, ageLiquidation,
-  ageAnnulation) {
+  ageAnnulation, trimestresPropres = null) {
   // LE MILITAIRE A LA SIENNE, et elle ne compte pas des âges. Le II de
   // l'article L. 14 lui oppose « le nombre de trimestres manquants […] pour
   // atteindre […] la durée de services militaires effectifs nécessaire pour
@@ -4183,6 +4232,9 @@ export function trimestresDeDecote(moteur, periode, carriere, trimestres, requis
   // sur une cible abaissée pour le navigant né avant 1971 qui part à
   // cinquante-cinq ans ou plus (décret n° 2011-1500, article 26, III).
   let trimestresDecote;
+  // La CRPN de 2012 à 2021 (`decoteDesNavigants`) : les années manquantes.
+  const navigants = decoteDesNavigants(moteur, periode, carriere, ageLiquidation,
+    trimestresPropres);
   // La CAFAT depuis 2009 : « le nombre de trimestres séparant l'âge de
   // l'assuré à la date d'entrée en jouissance de la pension et l'âge »
   // de liquidation (délibération n° 458, article 2), l'âge seul, et rien
@@ -4199,6 +4251,9 @@ export function trimestresDeDecote(moteur, periode, carriere, trimestres, requis
       );
   } else if (periode.decote_par_la_duree_seule) {
     trimestresDecote = manquantsAge <= 0 ? 0 : Math.max(0, cible - trimestres);
+  } else if (navigants !== null) {
+    // Aucune décote à l'âge de R. 426-12, soixante ans (`age_taux_plein`).
+    trimestresDecote = manquantsAge <= 0 ? 0 : 4 * navigants;
   } else if (periode.decote_annulee_par_la_duree) {
     // Et les régimes spéciaux bornent ce décompte (`borneDeLaDuree`). Arrondi
     // à l'entier supérieur (L. 14, I) : la durée d'assurance du code des

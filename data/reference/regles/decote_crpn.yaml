@@ -23,12 +23,11 @@ ecrit:
 dates_qui_decident:
 - liquidation.date_effet
 effet: >-
-  Les navigants partis avant soixante ans. De 2012 à 2021, la fiche de régime compte la
-  décote sur soixante ans et trente annuités, au trimestre, quand le texte la compte sur
-  l'âge, les annuités et leur somme de l'année d'effet : parti le 1er février 2016 à
+  Les navigants partis avant soixante ans. De 2012 à 2021, le moteur lit la décote dans
+  la version decote_age_et_duree depuis le 4 décembre 2026 : parti le 1er février 2016 à
   cinquante-trois ans avec vingt-cinq annuités, le navigant a le taux plein (53 + 25 =
-  78, la somme de 2016) et le modèle lui retire 25 %. Depuis 2022, le modèle rend la
-  décote du texte, au trimestre près.
+  78, la somme de 2016), quand la fiche de régime lui retirait 25 %. Depuis 2022, le
+  modèle rend la décote du texte, au trimestre près.
 sources:
   lu_le: 2026-11-24
   prochaine_relecture: 2027-06-30
@@ -498,20 +497,16 @@ approximations:
     de 1995 lui ouvre la caisse au coefficient 0,88 s'il a les annuités de R. 426-11-1
 - version: decote_age_et_duree
   ecart: >-
-    La fiche de régime compte la décote sur soixante ans et trente annuités (120
-    trimestres), à 1,25 % par trimestre manquant, au plus quarante, sur le plus petit des
-    deux écarts ; le texte la compte sur l'âge, les annuités et leur somme de l'année
-    d'effet, au jour, sur le plus grand des écarts avant cinquante-cinq ans et sur la
-    somme ensuite.
+    Le moteur compte l'âge et ses écarts en années, les annuités en trimestres de la
+    caisse ; le texte compte les écarts en jours, divisés par 360 et arrondis au centième
+    inférieur. La décote reste bornée à quarante trimestres (50 %), que le texte n'écrit
+    pas : l'ouverture, qui demande seize à vingt annuités, n'est pas encore opposée.
   effet: >-
-    Mesuré par le portage le 24 novembre 2026, requête du simulateur au statut
-    personnel_navigant, salaire 2 : né le 10 janvier 1963, entré à vingt-huit ans, parti
-    le 1er février 2016 avec vingt-cinq annuités, le modèle sert 20 840,14 € (« SR
-    60 079,67 € × taux 41,625 % × 100/120 », 25 % de décote) quand le texte donne le taux
-    plein, 46,25 % du même salaire, 27 786,85 € (+33 %) ; né le 10 janvier 1962, entré à
-    trente ans, parti le 1er février 2012 avec vingt annuités, le modèle retire 50 % (taux
-    27,75 %) quand le texte retire 30 % (six annuités manquantes à vingt-six) : 10 591,18 €
-    au lieu de 14 827,65 € (+40 %)
+    au plus quelques centièmes d'année, soit quelques dixièmes de point de décote ; la
+    borne ne joue que pour un départ que l'ouverture refuserait. Avant le 4 décembre
+    2026, la fiche de régime comptait sur soixante ans et trente annuités le plus petit
+    des deux écarts : né le 10 janvier 1963, entré à vingt-huit ans, parti le 1er février
+    2016 avec vingt-cinq annuités, 20 840,14 € servis au lieu de 27 786,85 € (+33 %)
 - version: trente_annuites_duree_seule
   ecart: >-
     Le modèle compte les annuités en trimestres (1,25 % par trimestre manquant) ; le
@@ -536,12 +531,14 @@ code:
     sous trente annuités, sans décote à partir de soixante ans. Prime sur
     `decote_annulee_par_la_duree`. La cible de la décote est abaissée par la table
     `crpn_2022` (`legislation/duree_requise_regimes_speciaux.csv`), qui ne répond qu'à qui
-    liquide à cinquante-cinq ans ou plus (colonne `age_minimum`). Les versions d'avant
-    2022 ne sont pas lues par le moteur : la fiche de régime porte, de 2012 à 2021, une
-    décote de la fonction publique (soixante ans, 120 trimestres, 1,25 % par trimestre).
+    liquide à cinquante-cinq ans ou plus (colonne `age_minimum`). De 2012 à 2021, le
+    moteur lit la version decote_age_et_duree (`FichesDatees`, ses lignes de l'article
+    26, II par année d'effet, `par_annee_d_effet`) : `anneesManquantesDesNavigants`, sur
+    les annuités de la caisse. Les versions d'avant 2012 ne sont pas lues : le modèle
+    n'ouvre pas la caisse avant cinquante ans.
   javascript: >-
     moteur/js/droit/liquider.js : liquiderChaqueRegime, decoteOpposable,
-    trimestresDeDecote, retrancheDecote ; moteur/js/droit/ouvrir.js : ageTauxPlein,
+    trimestresDeDecote, retrancheDecote, anneesManquantesDesNavigants ; moteur/js/droit/ouvrir.js : ageTauxPlein,
     dureePropre ; moteur/js/regimes.js : DureesRequisesRegimes
   parametres: >-
     contenu.parametres de chaque version : age_minoration_debut, age_sans_minoration,
@@ -554,7 +551,8 @@ code:
     age_taux_plein, duree_requise_trimestres, duree_requise_table ;
     legislation/duree_requise_regimes_speciaux.csv : crpn_2022, retranche_decote,
     age_minimum
-  tests: [tests/test_simulateur.py, tests/test_crpn_par_version.py]
+  tests: [tests/test_simulateur.py, tests/test_crpn_par_version.py,
+    tests/test_crpn_decote_2012.py, tests/js/crpn-decote-2012.test.js]
 historique:
 - >-
   2026-11-24 — découpée en versions (note de décision 0009) : les coefficients de 1984 et
@@ -563,3 +561,8 @@ historique:
   que le calcul de la pension ; les identifiants decote_age_et_duree et
   trente_annuites_duree_seule passent avec ce qu'ils nommaient. Les tables des textes
   sont dans legislation/crpn_par_version.csv, que lit scripts/fetch/dila_legi_crpn.py.
+- >-
+  2026-12-04 — le moteur lit la version decote_age_et_duree de 2012 à 2021 : l'âge, les
+  annuités et la somme de l'année d'effet (article 26, II), le plus grand des deux écarts
+  avant cinquante-cinq ans, l'écart à la somme ensuite, sur les annuités de la caisse ;
+  la majoration temporaire, servie à la seule pension sans décote, en dépend.
