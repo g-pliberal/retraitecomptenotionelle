@@ -127,6 +127,7 @@ versions:
       age_ouverture:
       - {depuis: "1980-01-01", echelle_des_instituteurs: 61, autres: 63}
       services_requis_ans: 15
+      services_echelle_a_temps_complet: true
     borne: >-
       le 1er janvier 1980, que les articles 13 et 14 donnent aux premières admissions ; le
       décret paraît au Journal officiel du 10 janvier 1980
@@ -315,6 +316,7 @@ versions:
           titre Ier « entrera en application le 1er septembre 1982 » (article 12), que les
           articles 13 et 14 n'écartent que jusque-là
       services_requis_ans: 15
+      services_echelle_a_temps_complet: true
     borne: >-
       le décret n° 81-234 « ENTRERA EN VIGUEUR LE 01-01-1981 », publié au Journal officiel
       du 12 mars 1981
@@ -1034,8 +1036,9 @@ versions:
       l'échelle des instituteurs, l'âge anticipé du 1° du I de L. 24 du code des pensions
       « évolue dans les conditions fixées par le décret prévu au II de l'article 22 » de la
       loi n° 2010-1330, et la durée de services dans celles du décret prévu au II de son
-      article 35 : l'âge et la durée de la catégorie active des fonctionnaires, que ce
-      renvoi ne lit pas encore (voir sources.a_relire) ; sans condition d'âge, les cas de
+      article 35 : l'âge et la durée de la catégorie active des fonctionnaires, que le
+      moteur lit aux tables du classement « active » (droit/retrep.js), sans renvoi
+      déclaré (voir sources.a_relire) ; sans condition d'âge, les cas de
       la version decret_de_2011 (R. 914-123)
     calcul: celui de la version decret_de_2011 (R. 914-124 et L. 914-1-1)
     minoration: celle de la version decret_de_2011 (R. 914-125 et L. 914-1-1)
@@ -1124,7 +1127,7 @@ versions:
       celle de la version decret_de_2012 : l'âge légal, que le renvoi lit, avec quinze
       années de services ; pour l'échelle des instituteurs, l'âge et la durée de la
       catégorie active des fonctionnaires, que la loi n° 2023-270 relève à leur tour et que
-      ce renvoi ne lit pas encore (R. 914-123, rédaction de 2011)
+      le moteur lit aux tables du classement « active » (R. 914-123, rédaction de 2011)
     calcul: >-
       l'avantage se liquide selon les règles du régime général pour un assuré à l'âge du 1°
       de L. 351-8, ou du 4° bis pour l'assuré handicapé, et non plus du 1° ter (R. 914-124)

@@ -891,6 +891,23 @@
 "releve_par":null,
 "sans_employeur":false
 },
+"maitre_enseignement_prive_instituteur":{
+"categorie_active":null,
+"famille":"prive",
+"libelle":"Maître de l'enseignement privé sous contrat, sur l'échelle des instituteurs",
+"part_salariale_seule":false,
+"pension_militaire":null,
+"periodes":[
+{"debut":1945,"fin":1948,"regimes":["regime_general"]},
+{"debut":1949,"fin":1957,"regimes":["regime_general","unirs"],"services_passes":{"pension_depuis":1958,"regimes":["unirs"]}},
+{"debut":1958,"fin":1961,"regimes":["regime_general","unirs"]},
+{"debut":1962,"fin":2004,"regimes":["regime_general","arrco","arrco_tranche_2"]},
+{"debut":2005,"fin":2018,"regimes":["regime_general","arrco","arrco_tranche_2","enseignants_prive_additionnel"]},
+{"debut":2019,"fin":null,"regimes":["regime_general","agirc_arrco","enseignants_prive_additionnel"]}
+],
+"releve_par":null,
+"sans_employeur":false
+},
 "marin":{"categorie_active":null,"famille":"special","libelle":"Marin professionnel","part_salariale_seule":false,"pension_militaire":null,"periodes":[{"debut":1930,"fin":null,"regimes":["marins"]}],"releve_par":null,"sans_employeur":false},
 "medecin_liberal":{
 "categorie_active":null,
@@ -29387,7 +29404,13 @@ null
 "id":"retrep_avantages_temporaires",
 "versions":[
 {"bornes":{"liquidation.date_effet":[null,"1980-01-01"]},"exception_de":null,"id":"avant_le_regime","parametres":{},"texte":"circulaire Cnav n° 2025-9 du 13 mars 2025, introduction"},
-{"bornes":{"liquidation.date_effet":["1980-01-01","1981-01-01"]},"exception_de":null,"id":"decret_de_1980","parametres":{"age_ouverture":[{"autres":63,"depuis":"1980-01-01","echelle_des_instituteurs":61}],"services_requis_ans":15},"texte":"JORFTEXT000000502535"},
+{
+"bornes":{"liquidation.date_effet":["1980-01-01","1981-01-01"]},
+"exception_de":null,
+"id":"decret_de_1980",
+"parametres":{"age_ouverture":[{"autres":63,"depuis":"1980-01-01","echelle_des_instituteurs":61}],"services_echelle_a_temps_complet":true,"services_requis_ans":15},
+"texte":"JORFTEXT000000502535"
+},
 {
 "bornes":{"liquidation.date_effet":["1981-01-01","1985-06-11"]},
 "exception_de":null,
@@ -29398,6 +29421,7 @@ null
 {"autres":61,"depuis":"1982-01-01","echelle_des_instituteurs":57},
 {"autres":60,"depuis":"1982-09-01","echelle_des_instituteurs":55,"lu":"les âges de l'article 2, « cinquante-cinq ans » et « soixante ans », dès que le titre Ier « entrera en application le 1er septembre 1982 » (article 12), que les articles 13 et 14 n'écartent que jusque-là"}
 ],
+"services_echelle_a_temps_complet":true,
 "services_requis_ans":15
 },
 "texte":"JORFTEXT000000862697"
@@ -31179,6 +31203,7 @@ null
 "salarie_prive_cadre_entreprise_recente",
 "salarie_prive_non_cadre_entreprise_recente",
 "maitre_enseignement_prive",
+"maitre_enseignement_prive_instituteur",
 "elu_local",
 "auteur_dramatique",
 "auteur_lyrique",
@@ -31384,7 +31409,7 @@ null
 "nom":"Union nationale des institutions de retraite des salariés",
 "population":"Non-cadres du secteur privé, avant l'Arrco",
 "raison_hors_champ":"",
-"statuts":["salarie_prive_non_cadre","salarie_prive_non_cadre_entreprise_recente","maitre_enseignement_prive","agent_chemins_fer_secondaires","salarie_nouvelle_caledonie"],
+"statuts":["salarie_prive_non_cadre","salarie_prive_non_cadre_entreprise_recente","maitre_enseignement_prive","maitre_enseignement_prive_instituteur","agent_chemins_fer_secondaires","salarie_nouvelle_caledonie"],
 "succede_a":[],
 "textes":[
 {"id":null,"reference":"accord du 15 mai 1957 créant l'UNIRS, dont le régime prend effet le 1er janvier 1958 (hors JORF, non lu)"},
@@ -31419,6 +31444,7 @@ null
 "salarie_prive_cadre_entreprise_recente",
 "salarie_prive_non_cadre_entreprise_recente",
 "maitre_enseignement_prive",
+"maitre_enseignement_prive_instituteur",
 "salarie_saint_pierre_et_miquelon",
 "salarie_nouvelle_caledonie",
 "salarie_regime_professionnel_integre"
@@ -31443,7 +31469,20 @@ null
 "nom":"Arrco, tranche 2 des non-cadres",
 "population":"Non-cadres, entre un et trois plafonds",
 "raison_hors_champ":"",
-"statuts":["salarie_prive_non_cadre","agent_cci_roubaix","agent_compagnie_generale_eaux","salarie_agricole","mineur","agent_seita","agent_chemins_fer_secondaires","maitre_enseignement_prive","salarie_saint_pierre_et_miquelon","salarie_nouvelle_caledonie","salarie_regime_professionnel_integre"],
+"statuts":[
+"salarie_prive_non_cadre",
+"agent_cci_roubaix",
+"agent_compagnie_generale_eaux",
+"salarie_agricole",
+"mineur",
+"agent_seita",
+"agent_chemins_fer_secondaires",
+"maitre_enseignement_prive",
+"maitre_enseignement_prive_instituteur",
+"salarie_saint_pierre_et_miquelon",
+"salarie_nouvelle_caledonie",
+"salarie_regime_professionnel_integre"
+],
 "succede_a":[],
 "textes":[{"id":null,"reference":"accord national interprofessionnel du 8 décembre 1961, agréé par arrêté du 27 mars 1962 (Journal officiel du 31 mars 1962)"},{"id":null,"reference":"accord du 25 avril 1996, article 26 (hors JORF)"}]
 },
@@ -31559,6 +31598,7 @@ null
 "salarie_prive_cadre_entreprise_recente",
 "salarie_prive_non_cadre_entreprise_recente",
 "maitre_enseignement_prive",
+"maitre_enseignement_prive_instituteur",
 "salarie_saint_pierre_et_miquelon",
 "salarie_nouvelle_caledonie",
 "salarie_regime_professionnel_integre"
@@ -31837,7 +31877,7 @@ null
 "nom":"Régime additionnel de retraite des enseignants du privé sous contrat",
 "population":"Maîtres de l'enseignement privé sous contrat",
 "raison_hors_champ":"",
-"statuts":["maitre_enseignement_prive"],
+"statuts":["maitre_enseignement_prive","maitre_enseignement_prive_instituteur"],
 "succede_a":[],
 "textes":[
 {"id":null,"reference":"loi n° 2005-5 du 5 janvier 2005 relative à la situation des maîtres des établissements d'enseignement privés sous contrat"},

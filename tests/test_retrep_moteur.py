@@ -182,3 +182,130 @@ def test_la_minoration_lit_la_duree_de_l_enseignant_public(s):
     avantage = _avantage(resultat)
     assert avantage.paliers[0].taux == pytest.approx(0.995)
     assert avantage.fin == DateMois(2012, 2)
+
+
+# L'échelle des instituteurs (cas C du dossier). Le maître qui a servi
+# quinze ans sur l'échelle indiciaire des instituteurs titulaires part à
+# cinquante-cinq ans (décret n° 80-7, article 2, de 1982 à 2011) ; de
+# juillet 2011 à septembre 2012, aux âges et durées que le décret
+# n° 2011-1316 écrit (articles 8 et 9) ; depuis, à l'âge anticipé du 1° du I
+# de L. 24 du code des pensions et aux durées de l'article 35 de la loi
+# n° 2010-1330, ceux de la catégorie active (R. 914-123, 1°). Sa minoration
+# est celle de l'instituteur titulaire du public né la même année
+# (R. 914-125), dont l'emploi est de catégorie active.
+
+INSTITUTEUR = "maitre_enseignement_prive_instituteur"
+
+
+def _institutrice(s, naissance: int, entree: float, depart: float, mois: int = 1):
+    return Carriere.depuis_parcours(
+        annee_naissance=naissance, sexe="F", metiers=[Metier(INSTITUTEUR, entree, 1.0)],
+        age_liquidation=depart, macro=s.macro, mois_naissance=mois, jour_naissance=15)
+
+
+def test_cas_c_l_institutrice_part_a_59_ans_minoree_de_15_pour_cent(s):
+    # Née en janvier 1967, entrée à 21 ans, trente-huit ans sur l'échelle,
+    # partie à 59 ans en février 2026 (version `decret_de_2023`) : l'âge
+    # anticipé de la catégorie active de 1967, 57 ans et 6 mois, est passé.
+    # Le maître « à soixante ans » n'aurait rien avant l'âge légal. La
+    # minoration de l'instituteur public de 1967 : 1,25 % par trimestre
+    # manquant (L. 14), douze trimestres jusqu'à son âge d'annulation de
+    # 62 ans, moins que les dix-sept qui le séparent de ses 169 trimestres :
+    # 15 %. La décote du régime général de 1967, 1,25 % par trimestre,
+    # vaut 15 % à 64 ans (douze trimestres avant 67 ans) : l'avantage cesse
+    # en février 2031. Son montant : salaire de référence 41 670,11 € × 50 %
+    # × 152/172, et les points de l'Arrco et de l'Agirc-Arrco, 3 511,39 et
+    # 1 129,47 × 1,4386 €, sans coefficient d'anticipation, minorés de 15 %
+    # (cas C du dossier : 21 325 € par an).
+    carriere = _institutrice(s, 1967, 21.0, 59.0)
+    resultat = s.scenario_actuel.calculer(carriere)
+    avantage = _avantage(resultat)
+    assert (avantage.debut, avantage.fin, avantage.mois) == (
+        DateMois(2026, 2), DateMois(2031, 2), 60)
+    assert avantage.paliers[0].taux == pytest.approx(0.85)
+    brut = 41670.11 * 0.5 * 152 / 172 + (3511.39 + 1129.47) * 1.4386
+    assert avantage.paliers[0].mensualite * 12 == pytest.approx(brut * 0.85, rel=2e-3)
+    assert _depart_de(s, carriere, "regime_general") == (DateMois(2031, 2), MOTIF)
+
+
+def test_le_maitre_hors_echelle_n_a_rien_a_59_ans(s):
+    carriere = _maitresse(s, 1967, 21.0, 59.0)
+    assert not [p for p in s.scenario_actuel.calculer(carriere).prestations_temporaires
+                if p.code == "retrep_avantage_temporaire"]
+
+
+def test_avant_2011_l_institutrice_part_a_55_ans(s):
+    # Née en janvier 1945, entrée à 25 ans, partie à 55 ans en février 2000
+    # (version `decret_de_1993`) : trente ans sur l'échelle, l'âge de
+    # cinquante-cinq ans de l'article 2.
+    avantage = _avantage(s.scenario_actuel.calculer(_institutrice(s, 1945, 25.0, 55.0)))
+    assert avantage.debut == DateMois(2000, 2)
+
+
+def test_moins_de_quinze_ans_sur_l_echelle_le_maitre_attend_soixante_ans(s):
+    # Maîtresse hors échelle de 25 à 45 ans, puis sur l'échelle dix ans :
+    # vingt ans de services, mais dix sur l'échelle ; rien à 55 ans.
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1945, sexe="F",
+        metiers=[Metier(MAITRE, 25.0, 1.0), Metier(INSTITUTEUR, 45.0, 1.0)],
+        age_liquidation=55.0, macro=s.macro, mois_naissance=1, jour_naissance=15)
+    assert not [p for p in s.scenario_actuel.calculer(carriere).prestations_temporaires
+                if p.code == "retrep_avantage_temporaire"]
+
+
+def test_en_2011_l_age_et_la_duree_du_decret_n_2011_1316(s):
+    # Née le 15 juillet 1956 : 55 ans et 4 mois (article 9, 1°), que l'on
+    # atteint en novembre 2011, avec 15 ans et 4 mois sur l'échelle pour une
+    # liquidation de 2011 (article 8). Partie à 55 ans et 4 mois, le
+    # 1er décembre 2011 (version `decret_de_2011`) : l'avantage s'ouvre ; à
+    # 55 ans, en août 2011, il ne s'ouvre pas.
+    ouverte = _institutrice(s, 1956, 25.0, 55 + 4 / 12, mois=7)
+    assert _avantage(s.scenario_actuel.calculer(ouverte)).debut == DateMois(2011, 12)
+    tot = _institutrice(s, 1956, 25.0, 55.0, mois=7)
+    assert not [p for p in s.scenario_actuel.calculer(tot).prestations_temporaires
+                if p.code == "retrep_avantage_temporaire"]
+
+
+def test_l_avantage_ne_cesse_pas_avant_que_le_regime_general_s_ouvre(s):
+    # Relecture sur Fable 5.2. Née le 15 janvier 1962, sur l'échelle de 37 à
+    # 57 ans, partie en février 2019 (version `decret_de_2012`) : minorée de
+    # 23,75 %. La décote du régime général « applicable à [sa] pension de
+    # vieillesse » (R. 914-127) ne se lit qu'à partir de l'âge où ce régime
+    # liquide, 62 ans et 6 mois pour 1962 : dix-huit trimestres avant
+    # 67 ans, 22,5 %, la plus proche. L'avantage court jusqu'en août 2024, et
+    # l'Arrco ne part pas avant.
+    carriere = _institutrice(s, 1962, 37.0, 57.0)
+    avantage = _avantage(s.scenario_actuel.calculer(carriere))
+    assert avantage.paliers[0].taux == pytest.approx(1 - 0.2375)
+    assert avantage.fin == DateMois(2024, 8)
+    assert _depart_de(s, carriere, "regime_general") == (DateMois(2024, 8), MOTIF)
+    assert _depart_de(s, carriere, "agirc_arrco") == (DateMois(2024, 8), MOTIF)
+
+
+def test_le_temps_partiel_compte_au_prorata_sur_l_echelle(s):
+    # Depuis le décret n° 85-586, les années sur l'échelle à temps partiel
+    # comptent « au prorata du temps effectivement travaillé » : vingt ans à
+    # mi-temps font dix ans, et non quinze ; rien à 55 ans en 2000.
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1945, sexe="F", metiers=[Metier(INSTITUTEUR, 35.0, 1.0)],
+        age_liquidation=55.0, macro=s.macro, mois_naissance=1, jour_naissance=15,
+        temps_partiel={annee: 0.5 for annee in range(1980, 2001)})
+    assert not [p for p in s.scenario_actuel.calculer(carriere).prestations_temporaires
+                if p.code == "retrep_avantage_temporaire"]
+
+
+def test_avant_1985_seules_les_annees_a_temps_complet_comptent(s):
+    # Le décret n° 80-7 demande « quinze années de services accomplis à temps
+    # complet » sur l'échelle, jusqu'au décret n° 85-586 : née en janvier
+    # 1928, sur l'échelle de 35 ans (1963) à 55 ans (février 1983), à 90 %
+    # depuis 1975 ; douze ans à temps complet, rien à 55 ans.
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1928, sexe="F", metiers=[Metier(INSTITUTEUR, 35.0, 1.0)],
+        age_liquidation=55.0, macro=s.macro, mois_naissance=1, jour_naissance=15,
+        temps_partiel={annee: 0.9 for annee in range(1975, 1984)})
+    assert not [p for p in s.scenario_actuel.calculer(carriere).prestations_temporaires
+                if p.code == "retrep_avantage_temporaire"]
+    # Au prorata, ces années en feraient plus de dix-neuf : la même carrière à
+    # temps complet s'ouvre.
+    plein = _institutrice(s, 1928, 35.0, 55.0)
+    assert _avantage(s.scenario_actuel.calculer(plein)).debut == DateMois(1983, 2)

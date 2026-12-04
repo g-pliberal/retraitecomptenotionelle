@@ -25,7 +25,7 @@ inventaire:
   nom: Régime additionnel de retraite des enseignants du privé sous contrat
   population: Maîtres de l'enseignement privé sous contrat
   couverture: modelise
-  statuts: [maitre_enseignement_prive]
+  statuts: [maitre_enseignement_prive, maitre_enseignement_prive_instituteur]
   textes:
     - {reference: "loi n° 2005-5 du 5 janvier 2005 relative à la situation des maîtres des établissements d'enseignement privés sous contrat", id: null}
     - {reference: "décret n° 2005-1233 du 30 septembre 2005 relatif au régime additionnel de retraite des personnels enseignants", id: LEGITEXT000006052499}

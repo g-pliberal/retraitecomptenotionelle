@@ -184,6 +184,25 @@ affiliations:
       droits pour ses années antérieures — la fraction de 2 % de l'article
       7 — sans avoir cotisé : ils ne sont pas dans la fiche.
 
+  maitre_enseignement_prive_instituteur:
+    libelle: Maître de l'enseignement privé sous contrat, sur l'échelle des instituteurs
+    famille: prive
+    periodes:
+      - {debut: 1945, fin: 1948, regimes: [regime_general]}
+      - {debut: 1949, fin: 1957, regimes: [regime_general, unirs], services_passes: {regimes: [unirs], pension_depuis: 1958}}
+      - {debut: 1958, fin: 1961, regimes: [regime_general, unirs]}
+      - {debut: 1962, fin: 2004, regimes: [regime_general, arrco, arrco_tranche_2]}
+      - {debut: 2005, fin: 2018, regimes: [regime_general, arrco, arrco_tranche_2, enseignants_prive_additionnel]}
+      - {debut: 2019, fin: null, regimes: [regime_general, agirc_arrco, enseignants_prive_additionnel]}
+    note: >-
+      Le maître de `maitre_enseignement_prive`, payé sur l'échelle indiciaire
+      des instituteurs titulaires de l'enseignement public : mêmes régimes,
+      mais ses quinze années sur cette échelle ouvrent l'avantage temporaire
+      du RETREP à cinquante-cinq ans (décret n° 80-7, article 2), puis aux
+      âges et durées du décret n° 2011-1316 de juillet 2011 à septembre 2012,
+      et depuis à ceux de la catégorie active (R. 914-123, 1°, du code de
+      l'éducation ; `droit/retrep.js`).
+
   elu_local:
     libelle: Élu local indemnisé (maire, adjoint, conseiller)
     famille: elus

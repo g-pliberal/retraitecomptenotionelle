@@ -161,8 +161,9 @@ inventaire:
       artiste_auteur, personnel_navigant, agent_sncf, agent_ratp, agent_ieg, mineur,
       clerc_de_notaire, agent_banque_de_france, agent_seita, agent_statutaire_canssm,
       agent_chemins_fer_secondaires, salarie_prive_cadre_entreprise_recente, salarie_prive_non_cadre_entreprise_recente,
-      maitre_enseignement_prive, elu_local, auteur_dramatique, auteur_lyrique, gerant_debit_tabac,
-      micro_entrepreneur, membre_cese, salarie_regime_professionnel_integre, liberal_non_reglemente]
+      maitre_enseignement_prive, maitre_enseignement_prive_instituteur, elu_local, auteur_dramatique,
+      auteur_lyrique, gerant_debit_tabac, micro_entrepreneur, membre_cese, salarie_regime_professionnel_integre,
+      liberal_non_reglemente]
     textes:
     - {reference: "ordonnance n° 45-2250 du 4 octobre 1945 portant organisation de la\
         \ sécurité sociale", id: null}
@@ -488,7 +489,7 @@ inventaire:
     gestionnaire: unirs
     couverture: partiel
     statuts: [salarie_prive_non_cadre, salarie_prive_non_cadre_entreprise_recente, maitre_enseignement_prive,
-      agent_chemins_fer_secondaires, salarie_nouvelle_caledonie]
+      maitre_enseignement_prive_instituteur, agent_chemins_fer_secondaires, salarie_nouvelle_caledonie]
     textes:
     - {reference: "accord du 15 mai 1957 créant l'UNIRS, dont le régime prend effet\
         \ le 1er janvier 1958 (hors JORF, non lu)", id: null}
@@ -542,8 +543,8 @@ inventaire:
     statuts: [salarie_prive_non_cadre, agent_cci_roubaix, agent_compagnie_generale_eaux,
       salarie_prive_cadre, salarie_agricole, personnel_navigant, mineur, agent_seita,
       agent_chemins_fer_secondaires, salarie_prive_cadre_entreprise_recente, salarie_prive_non_cadre_entreprise_recente,
-      maitre_enseignement_prive, salarie_saint_pierre_et_miquelon, salarie_nouvelle_caledonie,
-      salarie_regime_professionnel_integre]
+      maitre_enseignement_prive, maitre_enseignement_prive_instituteur, salarie_saint_pierre_et_miquelon,
+      salarie_nouvelle_caledonie, salarie_regime_professionnel_integre]
     textes:
     - {reference: "accord national interprofessionnel du 8 décembre 1961, agréé par\
         \ arrêté du 27 mars 1962 (Journal officiel du 31 mars 1962)", id: null}
@@ -568,7 +569,8 @@ inventaire:
     couverture: modelise
     statuts: [salarie_prive_non_cadre, agent_cci_roubaix, agent_compagnie_generale_eaux,
       salarie_agricole, mineur, agent_seita, agent_chemins_fer_secondaires, maitre_enseignement_prive,
-      salarie_saint_pierre_et_miquelon, salarie_nouvelle_caledonie, salarie_regime_professionnel_integre]
+      maitre_enseignement_prive_instituteur, salarie_saint_pierre_et_miquelon, salarie_nouvelle_caledonie,
+      salarie_regime_professionnel_integre]
     textes:
     - {reference: "accord national interprofessionnel du 8 décembre 1961, agréé par\
         \ arrêté du 27 mars 1962 (Journal officiel du 31 mars 1962)", id: null}
@@ -690,8 +692,8 @@ inventaire:
       salarie_prive_cadre, salarie_agricole, personnel_navigant, agent_sncf, agent_ratp,
       agent_ieg, mineur, clerc_de_notaire, agent_banque_de_france, agent_seita, agent_chemins_fer_secondaires,
       salarie_prive_cadre_entreprise_recente, salarie_prive_non_cadre_entreprise_recente,
-      maitre_enseignement_prive, salarie_saint_pierre_et_miquelon, salarie_nouvelle_caledonie,
-      salarie_regime_professionnel_integre]
+      maitre_enseignement_prive, maitre_enseignement_prive_instituteur, salarie_saint_pierre_et_miquelon,
+      salarie_nouvelle_caledonie, salarie_regime_professionnel_integre]
     textes:
     - {reference: "accord national interprofessionnel du 17 novembre 2017 (hors JORF)",
       id: null}
@@ -1076,7 +1078,7 @@ inventaire:
     integre_dans: null
     gestionnaire: apc
     couverture: modelise
-    statuts: [maitre_enseignement_prive]
+    statuts: [maitre_enseignement_prive, maitre_enseignement_prive_instituteur]
     textes:
     - {reference: "loi n° 2005-5 du 5 janvier 2005 relative à la situation des maîtres\
         \ des établissements d'enseignement privés sous contrat", id: null}

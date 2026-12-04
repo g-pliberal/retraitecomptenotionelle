@@ -32,7 +32,7 @@ inventaire:
             clerc_de_notaire, agent_banque_de_france, agent_seita, agent_statutaire_canssm,
             agent_chemins_fer_secondaires, salarie_prive_cadre_entreprise_recente,
             salarie_prive_non_cadre_entreprise_recente,
-            maitre_enseignement_prive,
+            maitre_enseignement_prive, maitre_enseignement_prive_instituteur,
             elu_local, auteur_dramatique, auteur_lyrique, gerant_debit_tabac, micro_entrepreneur,
             membre_cese,
             salarie_regime_professionnel_integre,
