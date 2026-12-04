@@ -85,3 +85,17 @@ test("passé soixante-cinq ans, le forfait de croisière dès la première anné
   const age = cotisationsCnbf({ annee_naissance: 1959, age_liquidation: 67, annees: [2024] });
   rapport(jeune.get(2024) / age.get(2024), 337 / 1_845);
 });
+
+test("depuis 2023, le forfait gradué de l'année du départ suit ses mois", () => {
+  // Le forfait entier l'année partielle ne vaut que jusqu'en 2022 (R. 652-19) ;
+  // depuis, il suit la part de l'année. Né le 1er janvier 1961 : parti le
+  // 1er juillet 2025 au deuxième exercice (705 € × 6/12), ou le 1er octobre
+  // 2025 au premier (351 € × 9/12).
+  const deuxieme = cotisationsCnbf({
+    annee_naissance: 1961, age_liquidation: 64.5, annees: [2024, 2025],
+  });
+  const premier = cotisationsCnbf({
+    annee_naissance: 1961, age_liquidation: 64.75, annees: [2025],
+  });
+  rapport(deuxieme.get(2025) / premier.get(2025), (705 * 6 / 12) / (351 * 9 / 12));
+});

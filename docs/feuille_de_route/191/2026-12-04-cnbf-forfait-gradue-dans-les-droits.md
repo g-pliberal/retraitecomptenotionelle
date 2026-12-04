@@ -31,4 +31,13 @@ de 220 trimestres » des barèmes (4 811 € en 2026), dont la règle n'est ni a
 code ni dans les décrets lus (n° 55-413, n° 60-883, au seul sommaire de
 l'index) : texte manquant, renvoyé au lot de Gilles.
 
-**Reste.** A19, le texte de la majoration au-delà de 220 trimestres.
+**Relecture**, sur Fable 5.2 : publiable ; aucun autre régime à forfait ne
+bouge, l'ASV comprise. Suite : un quatrième essai, l'année du départ depuis
+2023, gradué et proratisé (705 × 6/12 contre 351 × 9/12), vu rouge quand on
+retire le prorata. La fiche de paie (`remuneration.js`, et son jumeau
+`remuneration.py`) garde le forfait de croisière : elle ne connaît ni le rang
+d'exercice, ni l'âge, ni les naissances ; les y porter est un chantier des
+deux jumeaux, renvoyé au lot.
+
+**Reste.** A19, le texte de la majoration au-delà de 220 trimestres ; le
+forfait gradué de la fiche de paie.
