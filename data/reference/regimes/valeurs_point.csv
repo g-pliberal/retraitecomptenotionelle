@@ -84,6 +84,15 @@
 # rendement de l'année du départ, appliqué aux cotisations portées aux prix.
 # Avant 1996, une cotisation forfaitaire et une proportionnelle achètent à
 # deux prix : ces années restent au rendement (docs/limites.md).
+# CARPV, régime complémentaire des vétérinaires, depuis 2001 (carpv_points,
+# saisi le 4 décembre 2026). La classe ouvre ses points (16 en classe B, 17
+# depuis 2026), achetés au prix de l'année, appel compris, d'où un taux
+# d'appel de 1 : 30 actes ordinaux × l'appel de 2001 à 2015 (site de la
+# caisse), le décret annuel de 2016 à 2025 (460 € en 2018, décret n°
+# 2018-1033), 10 234 € pour 17 points en 2026. Valeur de service de 1996 à
+# 2026, sauf 2014, 2016, 2017, 2019, 2020 et 2022, qui gardent la dernière
+# connue ; 2018 et 2021, de pages de tiers, sont estimées. Avant 2001, le prix
+# n'est pas publié : ces années restent au rendement (docs/limites.md).
 regime,annee,mesure,valeur,fiabilite
 agirc,1947,salaire_reference,0.039637,certifiee
 agirc,1947,valeur_service,0.006098,certifiee
@@ -774,6 +783,83 @@ carmf_complementaire,2025,valeur_service,76.150000,certifiee
 carmf_complementaire,2026,salaire_reference,1723.003472,moyenne
 carmf_complementaire,2026,taux_appel,1.000000,moyenne
 carmf_complementaire,2026,valeur_service,77.140000,moyenne
+carpv_complementaire,1996,valeur_service,31.980000,moyenne
+carpv_complementaire,1997,valeur_service,30.700000,moyenne
+carpv_complementaire,1998,valeur_service,31.060000,moyenne
+carpv_complementaire,1999,valeur_service,31.210000,moyenne
+carpv_complementaire,2000,valeur_service,31.400000,moyenne
+carpv_complementaire,2001,salaire_reference,260.000000,moyenne
+carpv_complementaire,2001,taux_appel,1.000000,moyenne
+carpv_complementaire,2001,valeur_service,32.030000,moyenne
+carpv_complementaire,2002,salaire_reference,270.320000,moyenne
+carpv_complementaire,2002,taux_appel,1.000000,moyenne
+carpv_complementaire,2002,valeur_service,32.160000,moyenne
+carpv_complementaire,2003,salaire_reference,280.320000,moyenne
+carpv_complementaire,2003,taux_appel,1.000000,moyenne
+carpv_complementaire,2003,valeur_service,32.400000,moyenne
+carpv_complementaire,2004,salaire_reference,303.450000,moyenne
+carpv_complementaire,2004,taux_appel,1.000000,moyenne
+carpv_complementaire,2004,valeur_service,32.700000,moyenne
+carpv_complementaire,2005,salaire_reference,316.850000,moyenne
+carpv_complementaire,2005,taux_appel,1.000000,moyenne
+carpv_complementaire,2005,valeur_service,32.960000,moyenne
+carpv_complementaire,2006,salaire_reference,334.530000,moyenne
+carpv_complementaire,2006,taux_appel,1.000000,moyenne
+carpv_complementaire,2006,valeur_service,33.260000,moyenne
+carpv_complementaire,2007,salaire_reference,352.940000,moyenne
+carpv_complementaire,2007,taux_appel,1.000000,moyenne
+carpv_complementaire,2007,valeur_service,33.220000,moyenne
+carpv_complementaire,2008,salaire_reference,368.930000,moyenne
+carpv_complementaire,2008,taux_appel,1.000000,moyenne
+carpv_complementaire,2008,valeur_service,32.920000,moyenne
+carpv_complementaire,2009,salaire_reference,386.450000,moyenne
+carpv_complementaire,2009,taux_appel,1.000000,moyenne
+carpv_complementaire,2009,valeur_service,33.320000,moyenne
+carpv_complementaire,2010,salaire_reference,397.500000,moyenne
+carpv_complementaire,2010,taux_appel,1.000000,moyenne
+carpv_complementaire,2010,valeur_service,32.920000,moyenne
+carpv_complementaire,2011,salaire_reference,402.600000,moyenne
+carpv_complementaire,2011,taux_appel,1.000000,moyenne
+carpv_complementaire,2011,valeur_service,33.340000,moyenne
+carpv_complementaire,2012,salaire_reference,415.410000,moyenne
+carpv_complementaire,2012,taux_appel,1.000000,moyenne
+carpv_complementaire,2012,valeur_service,33.890000,moyenne
+carpv_complementaire,2013,salaire_reference,426.000000,moyenne
+carpv_complementaire,2013,taux_appel,1.000000,moyenne
+carpv_complementaire,2013,valeur_service,34.400000,moyenne
+carpv_complementaire,2014,salaire_reference,428.740000,moyenne
+carpv_complementaire,2014,taux_appel,1.000000,moyenne
+carpv_complementaire,2015,salaire_reference,441.170000,moyenne
+carpv_complementaire,2015,taux_appel,1.000000,moyenne
+carpv_complementaire,2015,valeur_service,34.620000,moyenne
+carpv_complementaire,2016,salaire_reference,446.000000,moyenne
+carpv_complementaire,2016,taux_appel,1.000000,moyenne
+carpv_complementaire,2017,salaire_reference,451.500000,moyenne
+carpv_complementaire,2017,taux_appel,1.000000,moyenne
+carpv_complementaire,2018,salaire_reference,460.000000,moyenne
+carpv_complementaire,2018,taux_appel,1.000000,moyenne
+carpv_complementaire,2018,valeur_service,34.760000,estimee
+carpv_complementaire,2019,salaire_reference,469.200000,moyenne
+carpv_complementaire,2019,taux_appel,1.000000,moyenne
+carpv_complementaire,2020,salaire_reference,473.440000,moyenne
+carpv_complementaire,2020,taux_appel,1.000000,moyenne
+carpv_complementaire,2021,salaire_reference,487.640000,moyenne
+carpv_complementaire,2021,taux_appel,1.000000,moyenne
+carpv_complementaire,2021,valeur_service,35.780000,estimee
+carpv_complementaire,2022,salaire_reference,503.740000,moyenne
+carpv_complementaire,2022,taux_appel,1.000000,moyenne
+carpv_complementaire,2023,salaire_reference,539.000000,moyenne
+carpv_complementaire,2023,taux_appel,1.000000,moyenne
+carpv_complementaire,2023,valeur_service,37.790000,moyenne
+carpv_complementaire,2024,salaire_reference,570.260000,moyenne
+carpv_complementaire,2024,taux_appel,1.000000,moyenne
+carpv_complementaire,2024,valeur_service,39.420000,moyenne
+carpv_complementaire,2025,salaire_reference,591.360000,moyenne
+carpv_complementaire,2025,taux_appel,1.000000,moyenne
+carpv_complementaire,2025,valeur_service,39.500000,moyenne
+carpv_complementaire,2026,salaire_reference,602.000000,moyenne
+carpv_complementaire,2026,taux_appel,1.000000,moyenne
+carpv_complementaire,2026,valeur_service,39.540000,moyenne
 cavom_complementaire,1979,salaire_reference,5.259500,moyenne
 cavom_complementaire,1980,salaire_reference,5.793000,moyenne
 cavom_complementaire,1981,salaire_reference,6.586000,moyenne

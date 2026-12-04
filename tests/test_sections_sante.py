@@ -1987,6 +1987,75 @@ def test_vingt_annees_au_plafond_valent_deux_cents_points_a_65_ans_en_2016(simul
     assert pension.montant == pytest.approx((200 + 10 / 12) * 78.55, abs=0.05)
 
 
+# -- la CARPV : la complémentaire se compte en points (fiche du 24 novembre 2026) --
+
+#: Le prix d'achat du point de la CARPV (PA), appel compris : « PRIX D'ACHAT
+#: DU POINT : 30 AMO depuis 1997 X taux d'appel » (site de la caisse, table de
+#: 2001 à 2015), puis le décret annuel des cotisations (2016 à 2025 ; décret
+#: n° 2018-1033, article 1er : « valeur d'achat du point : 460 euros » en
+#: 2018), et 10 234 € pour 17 points en 2026 (livret de la caisse).
+PRIX_D_ACHAT_DE_LA_CARPV = {
+    2001: 260.00, 2002: 270.32, 2003: 280.32, 2004: 303.45, 2005: 316.85,
+    2006: 334.53, 2007: 352.94, 2008: 368.93, 2009: 386.45, 2010: 397.50,
+    2011: 402.60, 2012: 415.41, 2013: 426.00, 2014: 428.74, 2015: 441.17,
+    2016: 446.00, 2017: 451.50, 2018: 460.00, 2019: 469.20, 2020: 473.44,
+    2021: 487.64, 2022: 503.74, 2023: 539.00, 2024: 570.26, 2025: 591.36,
+    2026: 10_234 / 17,
+}
+#: La valeur de service, fixée chaque 1er janvier par le conseil
+#: d'administration : table « Point de retraite » de la caisse (1997 à 2013),
+#: lexique de 2015, livrets et rapport annuel (2023 à 2026).
+VALEUR_DE_SERVICE_DE_LA_CARPV = {
+    1997: 30.70, 1998: 31.06, 1999: 31.21, 2000: 31.40, 2001: 32.03,
+    2002: 32.16, 2003: 32.40, 2004: 32.70, 2005: 32.96, 2006: 33.26,
+    2007: 33.22, 2008: 32.92, 2009: 33.32, 2010: 32.92, 2011: 33.34,
+    2012: 33.89, 2013: 34.40, 2015: 34.62, 2023: 37.79, 2024: 39.42,
+    2025: 39.50, 2026: 39.54,
+}
+
+
+def test_le_point_de_la_carpv_s_achete_au_prix_de_l_annee():
+    """Décret n° 50-1318, article 2 (version de 1997) : « Les cotisations des
+    classes […] A, B, C et D donnent respectivement droit à […] 12, 16, 20 et
+    24 points de retraite » ; la pension est le produit des points par la
+    valeur de service, que fixe le conseil d'administration (statuts
+    consolidés de 2013, article 27 ; règlement de 2026, article 4). La classe donne ses points quel que soit l'appel : le
+    taux d'appel de la table est 1."""
+    import csv
+    from pathlib import Path
+
+    chemin = Path(__file__).resolve().parent.parent / "data/reference/regimes/valeurs_point.csv"
+    with chemin.open(encoding="utf-8") as fichier:
+        lignes = csv.DictReader(ligne for ligne in fichier if not ligne.startswith("#"))
+        table = {(int(ligne["annee"]), ligne["mesure"]): float(ligne["valeur"])
+                 for ligne in lignes if ligne["regime"] == "carpv_complementaire"}
+    for annee, prix in PRIX_D_ACHAT_DE_LA_CARPV.items():
+        assert table[annee, "salaire_reference"] == pytest.approx(prix, abs=5e-7), annee
+        assert table[annee, "taux_appel"] == 1.0, annee
+    for annee, service in VALEUR_DE_SERVICE_DE_LA_CARPV.items():
+        assert table[annee, "valeur_service"] == pytest.approx(service), annee
+    # Avant 2001, la caisse ne publie pas le prix d'achat : pas de prix inventé.
+    assert not any(cle[1] == "salaire_reference" and cle[0] < 2001 for cle in table)
+
+
+def test_sept_annees_en_classe_b_valent_cent_douze_points_a_la_carpv(simulateur):
+    """Né le 10 janvier 1961, vétérinaire de janvier 2019 à janvier 2026, en
+    classe B, parti à 65 ans le 1er février 2026, sans minoration : sept années
+    à 16 points (7 507,20 € pour 16 points en 2019, 469,20 € le point ; 9 461,76 €
+    en 2025, 591,36 €), et un mois de 2026 à 17 points l'an (10 234 €),
+    113,42 points, servis 39,54 € l'un : 4 484,50 € par an. Jusqu'au 4 décembre
+    2026, le modèle portait les cotisations aux prix et leur appliquait le
+    rendement de la seule année du départ, 6,57 % : 4 239,46 €. Le prorata au
+    mois de la première et de la dernière année est la convention du modèle ;
+    les statuts de 2021 (article 44) font courir la cotisation du trimestre
+    civil qui suit le début d'activité et proratisent au trimestre : 12 points
+    en 2019, 4,25 en 2026, 112,25 points, 4 438,37 € (écart connu, -1,0 %)."""
+    _, pensions = _calculer(simulateur, "veterinaire", 1961, 65.0, debut=58.0, jour=10)
+    pension = pensions["carpv_complementaire"]
+    assert pension.montant == pytest.approx((7 * 16 + 17 / 12) * 39.54, abs=0.05)
+    assert "rendement" not in pension.detail
+
+
 # -- la CARMF avant 1996 : un forfait de quatre points, une proportionnelle au même prix --
 
 #: « La chronologie des chiffres de la CARMF 2025 », table « Rendement du

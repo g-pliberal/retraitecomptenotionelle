@@ -3991,6 +3991,25 @@ def source_valeurs_point_cavp_estimees() -> dict[tuple, float]:
             for cle, valeur in sorted(charge["estimees"].items())}
 
 
+def source_valeurs_point_carpv_saisies() -> dict[tuple, float]:
+    """Prix d'achat et valeur de service du point de la complémentaire de la
+    CARPV : le prix de 2001 à 2015, 30 actes ordinaux × l'appel, que publiait
+    la caisse ; de 2016 à 2025, le décret annuel ; la valeur de service, de
+    1997 à 2026 hors huit années, lue chez la caisse, et 1996 tirée de 1997 et
+    de sa variation publiée."""
+    charge = _lire_json("carpv_points.json", "scripts/fetch/carpv_points.py")
+    return {tuple(cle.split("|")): valeur
+            for cle, valeur in sorted(charge["saisies"].items())}
+
+
+def source_valeurs_point_carpv_estimees() -> dict[tuple, float]:
+    """La valeur de service de 2018 et de 2021, que seules des pages de tiers
+    donnent."""
+    charge = _lire_json("carpv_points.json", "scripts/fetch/carpv_points.py")
+    return {tuple(cle.split("|")): valeur
+            for cle, valeur in sorted(charge["estimees"].items())}
+
+
 def source_valeurs_point_cnavpl() -> dict[tuple, float]:
     """Taux des deux tranches des professions libérales, dans les recueils CNAVPL.
 
@@ -10533,6 +10552,32 @@ CERTIFICATIONS = (
         source=source_valeurs_point_cavp_estimees,
         origine="Valeur du trimestre de 2009 à 2011, 2014 et 2015, interpolée "
                 "au taux constant entre deux valeurs publiées",
+        decimales=6,
+        tolerance=5e-7,
+        niveau="estimee",
+    ),
+    Certification(
+        nom="valeurs_point_carpv_saisies",
+        chemin=REFERENCE / "regimes" / "valeurs_point.csv",
+        cles=("regime", "annee", "mesure"),
+        colonne="valeur",
+        source=source_valeurs_point_carpv_saisies,
+        origine="Décret n° 50-1318, article 2 (points des classes), site de la "
+                "CARPV (prix d'achat de 2001 à 2015, valeur de service de 1996 "
+                "à 2015), décrets annuels de 2016 à 2025, livrets et rapport "
+                "annuel de 2023 à 2026",
+        decimales=6,
+        tolerance=5e-7,
+        niveau="moyenne",
+    ),
+    Certification(
+        nom="valeurs_point_carpv_estimees",
+        chemin=REFERENCE / "regimes" / "valeurs_point.csv",
+        cles=("regime", "annee", "mesure"),
+        colonne="valeur",
+        source=source_valeurs_point_carpv_estimees,
+        origine="Valeur de service de 2018 et de 2021, lue sur des pages de "
+                "tiers",
         decimales=6,
         tolerance=5e-7,
         niveau="estimee",

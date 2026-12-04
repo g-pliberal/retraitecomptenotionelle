@@ -1,0 +1,15 @@
+date: "2026-12-04"
+session: "action 191 : la série du point de la CARPV, relue sur Fable 5.2"
+consulte: >-
+  scripts/veille_droit.py (rien de neuf sur la CARPV ; une circulaire Cnav
+  2026/37 hors registre, sans rapport) ; le dossier préparé le 24 novembre :
+  décret n° 50-1318, article 2, ses rédactions ; décrets n° 2017-730 et
+  n° 2018-1033 ; lexique, pages et livret 2026 de la caisse.
+trouve: >-
+  Le prix d'achat de 2001 à 2026 et la valeur de service de 1996 à 2026 sauf
+  six années ; 460 € en 2018, qui remplace les 461 € du décret de 2017.
+  Détail : docs/feuille_de_route/191/2026-12-04-carpv-valeurs-du-point.md.
+reste: >-
+  La grille de 2001 à 2015 et la ligne de 2018 de classes_cotisation.csv ; le
+  fichier de régime proposé, qui attend les décisions D1 à D4 ; le prorata au
+  trimestre (statuts de 2021, article 44) ; le prix d'achat de 1997 à 2000.

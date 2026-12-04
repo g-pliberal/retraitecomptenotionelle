@@ -278,6 +278,17 @@ chez des tiers qui citent la caisse ; avant 2011 la valeur de service n'est
 pas connue, et une pension prise plus tôt lit celle de 2011 ramenée par les
 prix.
 
+**Celle de la CARPV depuis 2001** : chaque classe ouvre ses points, 16 en
+classe B, achetés au prix de l'année, que la caisse publiait de 2001 à 2015 et
+que le décret annuel fixe depuis 2016 ; `scripts/fetch/carpv_points.py` le
+verse avec la valeur de service. Trois réserves. Avant 2001, le prix n'est pas
+publié, et ces années restent au rendement de l'année du départ. La grille de
+2001 à 2015 est encore celle de 2016 ramenée par les plafonds (3 741,85 € en
+classe B en 2001, quand le texte donne 4 160 €), et celle de 2018 garde
+16 × 461 € au lieu de 16 × 460 € : la classe B n'y donne pas tout à fait ses
+16 points. Le modèle proratise au mois la première et la dernière année, la
+caisse au trimestre civil (statuts de 2021, article 44).
+
 **Au-delà du dernier barème publié, l'Agirc-Arrco achète ses points au salaire
 de référence que ses accords indexent sur le salaire moyen** : celui du modèle,
 <!--chiffre:valeur(data/reference/macro/hypotheses_projection.yaml:scenarios.cor_reference.salaire_moyen_nominal*100)-->2,45<!--/--> % par an au scénario de référence quand les prix montent de <!--chiffre:valeur(data/reference/macro/hypotheses_projection.yaml:scenarios.cor_reference.inflation*100)-->1,75<!--/--> %, avec
