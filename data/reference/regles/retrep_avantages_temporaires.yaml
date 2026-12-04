@@ -238,6 +238,11 @@ versions:
     en_vigueur: 1981-01-01
     citation: "perçoivent, à compter de cette même date et aussi longtemps qu'ils ne remplissent pas ces conditions, un avantage de retraite liquidé selon les règles suivies par le régime général pour les assurés âgés de soixante-cinq ans"
     lu_le: 2026-11-24
+  - id: LEGIARTI000006441901
+    article: décret n° 80-7, article 5, dernier alinéa, rédaction du décret n° 81-234
+    en_vigueur: 1981-01-01
+    citation: "L'avantage de retraite prévu par le présent article est, le cas échéant, servi aux bénéficiaires d'une pension d'invalidité allouée en application de l'article L. 310 du code de la sécurité sociale sous déduction du montant de cette pension."
+    lu_le: 2026-12-04
   - id: LEGIARTI000006441904
     article: décret n° 80-7, article 8, rédaction du décret n° 81-234
     en_vigueur: 1981-01-01
@@ -320,6 +325,7 @@ versions:
         depuis: '1982-09-01'
         cas: [incapacite_permanente, trois_enfants, conjoint_infirme_de_la_femme]
         incapacite_sans_duree_de_services: true
+      pension_d_invalidite_deduite: true
       services_echelle_a_temps_complet: true
     borne: >-
       le décret n° 81-234 « ENTRERA EN VIGUEUR LE 01-01-1981 », publié au Journal officiel
@@ -357,10 +363,14 @@ versions:
       bonifications de deux ans par enfant des femmes et des périodes de maladie,
       maternité ou invalidité comprises entre deux services (article 5) ; un avantage
       complémentaire selon les règles de l'institution pour un assuré de soixante-cinq ans,
-      sur les seuls droits acquis au titre de ces services (article 8)
+      sur les seuls droits acquis au titre de ces services (article 8) ; l'avantage de
+      base, au titulaire d'une pension d'invalidité de L. 310, « sous déduction du montant
+      de cette pension » (article 5, dernier alinéa ; `pension_d_invalidite_deduite`), que
+      le décret n° 2006-933 ne reprend pas
     fin_du_service: >-
       « aussi longtemps qu'ils ne remplissent pas ces conditions » (articles 5 et 8) : le
-      taux plein du régime général, « à quelque titre que ce soit » (circulaire Cnav 36/87)
+      taux plein du régime général, « à quelque titre que ce soit » (circulaire Cnav 36/87),
+      celui de l'inapte et de l'ex-invalide à soixante ans compris (L. 351-8, 2°)
     reversion: >-
       aux veuves et ex-conjointes non remariées jusqu'à cinquante-cinq ans, aux conditions
       de ressources et de mariage de L. 351 ; aux veufs infirmes ; la réversion
@@ -445,6 +455,7 @@ versions:
       dispenses_d_age:
         cas: [incapacite_permanente, trois_enfants, conjoint_infirme_de_la_femme]
         incapacite_sans_duree_de_services: true
+      pension_d_invalidite_deduite: true
     borne: >-
       le décret n° 85-586, publié au Journal officiel du 11 juin 1985, ne dit pas sa date
       d'effet : la fiche le date de sa publication, comme LEGI le décret n° 93-1156 ;
@@ -525,6 +536,7 @@ versions:
       dispenses_d_age:
         cas: [incapacite_permanente, trois_enfants, conjoint_infirme_de_la_femme]
         incapacite_sans_duree_de_services: true
+      pension_d_invalidite_deduite: true
     borne: le décret n° 93-1156, publié au Journal officiel du 12 octobre 1993 et en vigueur ce jour-là (LEGI)
     ouverture: >-
       soixante ans ; cinquante-cinq ans pour quinze années sur l'échelle des instituteurs,
@@ -604,6 +616,7 @@ versions:
       dispenses_d_age:
         cas: [incapacite_permanente, trois_enfants, conjoint_infirme_de_la_femme]
         incapacite_sans_duree_de_services: true
+      pension_d_invalidite_deduite: true
       trimestres_de_proratisation: 160
     borne: >-
       les dossiers « liquidés depuis le 1er janvier 2005 », que l'instruction fait
@@ -1302,10 +1315,21 @@ sources:
     trois enfants, puis le parent du 3° du I de L. 24 et du III de l'article 44 de la loi
     n° 2010-1330, dont la fiche depart_anticipe_parents_trois_enfants dit les conditions,
     lues sur l'enseignant public que serait le maître, dont il tient aussi la minoration ;
-    le conjoint infirme au départ, de la femme seule jusqu'en 2006. Ni la mère d'un enfant
-    invalide à 80 %, ni la femme elle-même infirme hors incapacité constatée, ni l'âge
-    abaissé du maître handicapé (L. 24, I, 5°), ni la pension d'invalidité du régime
-    général qui exclut l'avantage (articles 5 et 8 du décret n° 80-7). La minoration du
+    le conjoint infirme au départ, de la femme seule jusqu'en 2006. La femme elle-même
+    infirme l'est « dans les conditions prévues au troisième alinéa de l'article 1er » : la
+    commission de réforme, comme l'incapacité permanente, que la saisie dit de même. Le
+    maître handicapé (L. 24, I, 5°) a, à l'âge abaissé, le taux plein du départ anticipé
+    des assurés handicapés, qui clôt l'avantage le jour où il s'ouvre (R. 914-127, 1°) ;
+    depuis le 1er septembre 2023, R. 914-124 liquide pourtant l'avantage du maître
+    handicapé aux âges du 4° bis de L. 351-8, comme si un avantage lui était servi : la
+    pratique de la caisse décide. La pension d'invalidité du
+    régime général n'exclut l'avantage qu'en 1980 (catégories 2 et 3 de L. 310), où l'âge
+    de la version passe celui de la substitution ; de 1981 au 28 juillet 2006, l'avantage
+    de base se sert sous déduction de son montant (`pension_d_invalidite_deduite`), de la
+    première catégorie quand la saisie n'en dit pas, le maître travaillant avec elle ; et
+    l'ex-invalide, inapte (L. 351-8, 2°), a le taux plein du régime général qui clôt
+    l'avantage. Reste la mère d'un enfant invalide à 80 %, que la saisie ne dit pas. La
+    minoration du
     maître dont le conjoint est infirme se lit à l'année du départ ; R. 914-125 vise
     l'enseignant public « bénéficiant des mêmes conditions d'ouverture des droits », que
     l'article 66 de la loi n° 2003-775 lirait peut-être à l'année où ces conditions sont

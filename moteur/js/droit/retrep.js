@@ -35,12 +35,20 @@
  * l'enseignant public que serait le maître, dont il tient aussi la
  * minoration de l'année des conditions.
  *
+ * L'avantage cesse au taux plein du régime général « à quelque titre que ce
+ * soit » (circulaire Cnav 36/87), celui de l'inapte et de l'ex-invalide
+ * compris (L. 351-8, 2°) ; de 1981 au 28 juillet 2006, l'avantage de base se
+ * sert sous déduction de la pension d'invalidité du régime général (décret
+ * n° 80-7, article 5, dernier alinéa). Le maître handicapé qui a l'âge abaissé
+ * de L. 24, I, 5° (R. 914-123) a, au même âge, le taux plein du départ
+ * anticipé des assurés handicapés : aucun avantage ne s'ouvre.
+ *
  * Ce que ce module ne lit pas encore : les services d'instituteur titulaire du
  * public et ceux du premier degré hors échelle qui complètent les quinze ans
- * jusqu'en 2006, la limite d'âge minorée de R. 914-128, les dispenses de la
- * mère d'un enfant invalide à 80 % et de la femme elle-même infirme hors
- * incapacité constatée, l'âge abaissé du maître handicapé (L. 24, I, 5°),
- * la majoration de D. 351-1-4,
+ * jusqu'en 2006, la limite d'âge minorée de R. 914-128, la dispense de la
+ * mère d'un enfant invalide à 80 %, que la saisie ne dit pas, l'inaptitude de
+ * plein droit du titulaire d'un avantage servi pour invalidité (lettre
+ * ministérielle du 29 avril 2013), la majoration de D. 351-1-4,
  * la réversion de 1981 à 2006, la durée limitée aux seuls services quand la
  * carrière en compte d'autres, et les lettres ministérielles qui neutralisent
  * la pension du régime général servie ensuite.
@@ -333,16 +341,56 @@ export function dispense(moteur, carriere, parametres, jumeau) {
   return null;
 }
 
+/** Le premier jour du mois `date`, AAAA-MM-01. */
+function premierJour(date) {
+  return `${String(date.annee).padStart(4, "0")}-${String(date.mois).padStart(2, "0")}-01`;
+}
+
+/**
+ * L'âge où le régime général sert le taux plein à l'inapte et à l'ex-invalide
+ * (L. 351-8, 2° ; fiche `inaptitude_au_travail`), lu dans la version de la
+ * date où il le servirait ; null quand le maître n'est ni l'un ni l'autre.
+ */
+function ageDeLInapte(moteur, carriere) {
+  if (!moteur.invalidites.regimes("inaptitude").has(REGIME_GENERAL)) {
+    return null;
+  }
+  let jour = dateDEffet(carriere);
+  let age = null;
+  // L'âge de la version du départ date une liquidation, dont la version
+  // peut en dire un autre : l'âge légal de 2011 pour un départ de 2008.
+  // L'inaptitude se lit dans la version où l'âge se fixe : celle de 2015
+  // reconnaît l'incapacité de 50 % d'un maître parti avant.
+  let lue = null;
+  for (let tour = 0; tour < 4 && jour !== null; tour += 1) {
+    lue = moteur.invalidites.version("inaptitude", jour);
+    if (lue === null) {
+      return null;
+    }
+    const suivant = Math.max(carriere.age_liquidation,
+      invalidite.ageDeLaFiche(moteur, carriere, lue.parametres.age));
+    if (age !== null && Math.abs(suivant - age) <= EPSILON) {
+      break;
+    }
+    age = suivant;
+    jour = premierJour(carriere.dateDeLAge(age));
+  }
+  return lue !== null && invalidite.reconnuInapte(carriere, lue) ? age : null;
+}
+
 /**
  * L'âge où l'avantage cesse : le premier où la décote du régime général
  * serait la plus proche de la minoration, la plus faible à égalité ; sans
- * minoration, celui du taux plein.
+ * minoration, celui du taux plein. Le taux plein de l'inapte et de
+ * l'ex-invalide en est un, « à quelque titre que ce soit » (circulaire Cnav
+ * 36/87) : la décote y est nulle.
  */
 function ageDeLaFin(moteur, carriere, trimestres, requis, minoration) {
   const periode = periodeDeLiquidation(moteur.catalogue.obtenir(REGIME_GENERAL),
     carriere.dateLiquidation);
   const [coefficient, ageAnnulation] = liquider.decoteOpposable(
     moteur, periode, carriere, carriere.anneeLiquidation);
+  const inapte = ageDeLInapte(moteur, carriere);
   // La décote « applicable à leur pension de vieillesse du régime général »
   // (R. 914-127) ne se lit qu'à l'âge où ce régime liquide : le maître de
   // l'échelle qui part avant ne cesse pas d'être servi plus tôt.
@@ -355,8 +403,9 @@ function ageDeLaFin(moteur, carriere, trimestres, requis, minoration) {
   let decoteRetenue = Infinity;
   for (let mois = 0; debut + mois / 12 <= ageAnnulation + EPSILON; mois += 1) {
     const age = debut + mois / 12;
-    const decote = coefficient * liquider.trimestresDeDecote(
-      moteur, periode, carriere, trimestres, requis, age, ageAnnulation);
+    const decote = inapte !== null && age + EPSILON >= inapte ? 0.0
+      : coefficient * liquider.trimestresDeDecote(
+        moteur, periode, carriere, trimestres, requis, age, ageAnnulation);
     const distance = Math.abs(decote - minoration);
     // À égalité, « le taux de minoration immédiatement inférieur »
     // (R. 914-127) : la décote la plus faible, atteinte plus tard.
@@ -465,6 +514,8 @@ export function chiffrer(moteur, carriere, avantage) {
   const trimestres = pleine.releve.durees.trimestresAnnonces;
   const requis = pleine.pensions.requis;
   const proratisation = avantage.proratisation;
+  const deduite = version(moteur, carriere)?.parametres?.pension_d_invalidite_deduite === true
+    ? pensionDInvaliditeAuDepart(moteur, carriere) : null;
   let brut = 0.0;
   const termes = [];
   for (const pension of pleine.regimes) {
@@ -477,6 +528,15 @@ export function chiffrer(moteur, carriere, avantage) {
       const instruite = Math.min(trimestres, proratisation) / proratisation;
       montant *= propre > 0 ? instruite / propre : 0.0;
     }
+    if (pension.regime === REGIME_GENERAL && deduite !== null) {
+      // « sous déduction du montant de cette pension » : l'avantage de base
+      // seul (article 5), jamais au-dessous de zéro.
+      const servi = Math.max(0.0, montant - deduite);
+      termes.push(`${pension.regime} ${montant.toFixed(2)} € sous déduction de la pension `
+        + `d'invalidité ${deduite.toFixed(2)} €`);
+      brut += servi;
+      continue;
+    }
     brut += montant;
     termes.push(`${pension.regime} ${montant.toFixed(2)} €`);
   }
@@ -485,6 +545,33 @@ export function chiffrer(moteur, carriere, avantage) {
     + (minoration > 0 ? ` × (1 − ${(100 * minoration).toFixed(3)} %)` : "")
     + `, du ${avantage.debut} au ${avantage.fin}`;
   return { brut, montant: brut * (1.0 - minoration), detail };
+}
+
+/**
+ * La pension d'invalidité que le régime général sert au maître le mois où
+ * l'avantage part, en euros par an (L. 310, puis L. 341-4 : la part du salaire
+ * annuel moyen de sa catégorie, dite ou présumée) ; null sans elle.
+ */
+function pensionDInvaliditeAuDepart(moteur, carriere) {
+  const pension = carriere.pensionDInvalidite;
+  const jour = dateDEffet(carriere);
+  if (pension === null || jour === null || pension.debut.rang > carriere.dateLiquidation.rang) {
+    return null;
+  }
+  const regime = invalidite.regimeDeLaPensionDInvalidite(moteur, carriere);
+  const lue = moteur.invalidites.version("substitution", jour);
+  if (regime === null || lue === null) {
+    return null;
+  }
+  // Sous contrat au départ (R. 914-120), le maître exerçait avec sa pension
+  // une activité rémunérée : la première catégorie (L. 310, 1° ; L. 341-4),
+  // quand la saisie n'en dit pas d'autre.
+  const categorie = carriere.pensionDInvalidite.categorie
+    ?? invalidite.CATEGORIE_DE_QUI_TRAVAILLE;
+  const [montant] = invalidite.pensionDInvaliditeServie(moteur, carriere, regime,
+    Number(lue.parametres.taux_des_categories[categorie - 1]),
+    Number(lue.parametres.annees_du_salaire_moyen), carriere.dateLiquidation);
+  return montant;
 }
 
 /**

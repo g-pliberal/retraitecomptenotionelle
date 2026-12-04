@@ -451,3 +451,96 @@ def test_le_conjoint_epouse_apres_le_depart_ne_dispense_de_rien(s):
         age_liquidation=56.0, macro=s.macro, mois_naissance=1, jour_naissance=15,
         conjoint=epouse)
     assert not _servis(s.scenario_actuel.calculer(carriere))
+
+
+# La pension d'invalidité du régime général. Le maître qui « ne rempli[t] pas
+# les conditions pour obtenir du régime général [...] une pension de
+# vieillesse calculée au taux normalement applicable à l'âge de soixante-cinq
+# ans » touche l'avantage « aussi longtemps » qu'il ne les remplit pas
+# (décret n° 80-7, article 5, puis R. 914-124 et R. 914-127) : le taux plein
+# « à quelque titre que ce soit » (circulaire Cnav 36/87), celui de l'inapte
+# et de l'ex-invalide compris (L. 351-8, 2°), à l'âge où il s'ouvre. De 1981
+# au 28 juillet 2006, l'avantage de base est servi au titulaire d'une pension
+# d'invalidité de L. 310 « sous déduction du montant de cette pension »
+# (article 5, dernier alinéa, rédaction du décret n° 81-234) ; le décret
+# n° 2006-933 ne le reprend pas.
+
+INVALIDE_A_50_ANS = {"pension": 50.0, "inaptitude": False, "radiation": None}
+
+
+def _institutrice_invalide(s, naissance: int, invalidite=INVALIDE_A_50_ANS):
+    return Carriere.depuis_parcours(
+        annee_naissance=naissance, sexe="F", metiers=[Metier(INSTITUTEUR, 25.0, 1.0)],
+        age_liquidation=55.0, macro=s.macro, mois_naissance=1, jour_naissance=15,
+        invalidite=invalidite)
+
+
+def test_l_ex_invalide_n_a_l_avantage_que_jusqu_a_60_ans(s):
+    # Née le 15 janvier 1940, institutrice du privé depuis 25 ans, pension
+    # d'invalidité du régime général depuis ses 50 ans (janvier 1990),
+    # partie à 55 ans en février 1995 (version `decret_de_1993`) :
+    # ex-invalide, elle a le taux plein du régime général dès 60 ans
+    # (L. 351-8, 2°) ; l'avantage cesse en février 2000, et non à 65 ans.
+    carriere = _institutrice_invalide(s, 1940)
+    avantage = _avantage(s.scenario_actuel.calculer(carriere))
+    assert (avantage.debut, avantage.fin) == (DateMois(1995, 2), DateMois(2000, 2))
+    assert _depart_de(s, carriere, "regime_general") == (DateMois(2000, 2), MOTIF)
+    assert s.scenario_actuel.calculer(carriere).taux_liquidation == pytest.approx(0.5)
+
+
+def test_de_1981_a_2006_l_avantage_se_sert_sous_deduction_de_la_pension_d_invalidite(s):
+    # La même carrière, avec et sans la pension d'invalidité : l'avantage de
+    # base est diminué du montant de cette pension, que le détail dit ;
+    # l'avantage complémentaire ne l'est pas (article 8). Sous contrat au
+    # départ (R. 914-120), elle travaillait avec sa pension : la première
+    # catégorie, 30 % du salaire annuel moyen (L. 310, 1°), quand elle ne
+    # dit pas la sienne ; la deuxième, qu'elle dit, en vaut 50 %.
+    import re
+
+    def pension_deduite(avantage):
+        return float(re.search(r"pension d'invalidité ([0-9.]+) €", avantage.detail).group(1))
+
+    invalide = _avantage(s.scenario_actuel.calculer(_institutrice_invalide(s, 1940)))
+    valide = _avantage(s.scenario_actuel.calculer(_institutrice(s, 1940, 25.0, 55.0)))
+    assert "sous déduction de la pension d'invalidité" in invalide.detail
+    premiere = pension_deduite(invalide)
+    assert valide.paliers[0].base - invalide.paliers[0].base == pytest.approx(premiere, abs=0.01)
+    deuxieme = pension_deduite(_avantage(s.scenario_actuel.calculer(_institutrice_invalide(
+        s, 1940, dict(INVALIDE_A_50_ANS, categorie=2)))))
+    assert deuxieme == pytest.approx(premiere * 0.50 / 0.30, abs=0.02)
+
+
+def test_depuis_2006_la_pension_d_invalidite_ne_se_deduit_plus(s):
+    # Née le 15 janvier 1953, invalide depuis ses 50 ans (janvier 2003),
+    # partie à 55 ans en février 2008 (version `decret_de_2006`) : aucune
+    # déduction ; ex-invalide, elle a le taux plein du régime général à l'âge
+    # légal de sa génération, 61 ans et 2 mois (L. 161-17-2,
+    # L. 351-8, 2°), le 15 mars 2014 : la décote du régime général y est
+    # nulle, et l'avantage cesse au 1er avril (R. 914-127).
+    invalide = _avantage(s.scenario_actuel.calculer(_institutrice_invalide(s, 1953)))
+    valide = _avantage(s.scenario_actuel.calculer(_institutrice(s, 1953, 25.0, 55.0)))
+    assert "déduction" not in invalide.detail
+    assert invalide.paliers[0].base == pytest.approx(valide.paliers[0].base)
+    assert (invalide.debut, invalide.fin) == (DateMois(2008, 2), DateMois(2014, 4))
+
+
+def test_le_maitre_handicape_part_au_taux_plein_du_regime_general(s):
+    # L'âge abaissé du maître handicapé (R. 914-123, 5°, depuis 2011 ;
+    # article 4, II, du décret n° 2006-933 avant) ouvre l'avantage, mais
+    # celui-ci « cesse[...] d'être versé[...] » dès que le maître « peu[t]
+    # bénéficier d'une pension de vieillesse du régime général [...] à taux
+    # plein » (R. 914-127, 1°) : le départ anticipé des assurés handicapés
+    # (L. 351-1-3) la lui sert au même âge, et l'avantage cesse le jour où il
+    # s'ouvre.
+    # Né le 15 janvier 1960, maître depuis 20 ans, incapable à 50 % depuis,
+    # parti à 55 ans en février 2015 : la pension du régime général au taux
+    # plein, aucun avantage.
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1960, sexe="H", metiers=[Metier(MAITRE, 20.0, 1.0)],
+        age_liquidation=55.0, macro=s.macro, mois_naissance=1, jour_naissance=15,
+        invalidite={"pension": None, "inaptitude": False, "radiation": None,
+                    "handicap": 20.0})
+    resultat = s.scenario_actuel.calculer(carriere)
+    assert not _servis(resultat)
+    assert _departs(s, carriere) == [(DateMois(2015, 2), set(), "depart")]
+    assert resultat.taux_liquidation == pytest.approx(0.5)
