@@ -590,7 +590,7 @@ Et 42 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
   | `regimes` | 1 |
 
 - **Les textes** : 622 rédactions à rattacher à une version de la fiche qui les cite, 6 173 à examiner, et 9 045 sans statut, que le cliquet tient à 9 045 au plus. Les textes qui en ont le plus : `css` 4 630, `decret_46_2769` 938, `rural` 834, `cpcmr` 544, `decret_90_1215` 313 (`python scripts/textes.py`).
-- **La loi modifiée** (note de décision 0009, sixième cliquet) : 2 rédactions inscrites depuis la pose attendent la réponse d'une fiche, la suite échoue après le 2026-12-16 ; et, d'avant la pose, 1 dont la fiche ne dit rien et 424 qu'elle cite sans y répondre, que le cliquet tient à 0 et 424 au plus (`python scripts/textes.py --sans-reponse`).
+- **La loi modifiée** (note de décision 0009, sixième cliquet) : 2 rédactions inscrites depuis la pose attendent la réponse d'une fiche, la suite échoue après le 2026-12-16 ; et, d'avant la pose, 0 dont la fiche ne dit rien et 424 qu'elle cite sans y répondre, que le cliquet tient à 0 et 424 au plus (`python scripts/textes.py --sans-reponse`).
 - **Les relectures prévues les plus proches** : 2026-11-30 (`majoration_dix_pour_cent`) ; 2026-12-31 (`age_legal_par_generation`) ; 2026-12-31 (`agirc_arrco_valeur_achat`) ; 2026-12-31 (`carriere_longue`) ; 2026-12-31 (`certification_legi_perimee`).
 - **Les régimes hors champ** : 22, chacun avec sa raison dans l'inventaire.
 
