@@ -68,6 +68,7 @@ versions:
   statut: lue
   textes:
   - {id: JORFTEXT000000684723, article: 6, en_vigueur: 1948-09-21, lu_le: 2026-11-22}
+  - {id: JORFTEXT000000684723, article: 7, en_vigueur: 1948-09-21, lu_le: 2026-12-04}
   - {id: JORFTEXT000000684723, article: 8, en_vigueur: 1948-09-21, lu_le: 2026-11-22}
   - {id: JORFTEXT000000684723, article: 16, en_vigueur: 1948-09-21, lu_le: 2026-11-22}
   - {id: JORFTEXT000000684723, article: 64, en_vigueur: 1948-09-21, lu_le: 2026-11-22}
@@ -82,7 +83,9 @@ versions:
       de vingt-cinq années de services pour les fonctionnaires qui ont effectivement
       accompli quinze années au moins dans un emploi de la partie active ou de la
       catégorie B » (art. 6, I) ; sinon, à la limite d'âge ou à soixante ans, la pension
-      est proportionnelle (art. 6, III, 3°). Les bonifications « ne peu[vent] avoir pour
+      est proportionnelle (art. 6, III, 3°). « L'âge exigé pour le droit à la pension
+      d'ancienneté est réduit : [...] 3° Pour les femmes fonctionnaires, d'un an pour
+      chacun des enfants qu'elles ont eus » (art. 7). Les bonifications « ne peu[vent] avoir pour
       effet de réduire de plus d'un cinquième la durée des services normalement exigée
       pour prétendre à une pension d'ancienneté » (art. 8, III). Sont comptés « pour
       leur durée effective » les services actifs ou de la catégorie B, et les services
@@ -117,6 +120,9 @@ versions:
         anciennete_active_annees: 25
         anciennete_sedentaire_annees: 30
         reduction_par_les_bonifications: [1, 5]
+        # Art. 8, III, 2°, à la durée de la pension d'ancienneté, et art. 7, 3°,
+        # à son âge : une année pour chaque enfant de la femme fonctionnaire.
+        par_enfant_des_femmes_annees: 1
       pension_proportionnelle:
         maximum_trimestres: 100
   exemples: aucun trouvé

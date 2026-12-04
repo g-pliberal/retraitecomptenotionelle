@@ -1,0 +1,16 @@
+date: "2026-12-04"
+session: "action 191 : l'âge de la pension d'ancienneté au code de 1948"
+consulte: >-
+  La loi n° 48-1450 du 20 septembre 1948, articles 6, 7, 8 et 24, dans la
+  transcription du fac-similé
+  (data/reference/textes/apportes/loi_1948_09_20_pensions_civiles_et_militaires.md) ;
+  python scripts/veille_droit.py, rien de neuf pour ces pensions.
+trouve: >-
+  L'agent de la catégorie B sans vingt-cinq ans de services n'a pas la pension
+  d'ancienneté à cinquante-cinq ans (art. 6, I) ; l'âge des femmes est réduit
+  d'un an par enfant (art. 7, 3°). Corrigé, avec ses tests. Détail :
+  docs/feuille_de_route/191/2026-12-04-age-du-code-des-pensions-de-1948.md.
+reste: >-
+  La pension proportionnelle des mères à quinze ans (art. 6, III, 4°, et 24),
+  la limite d'âge des emplois actifs, les réductions d'âge hors d'Europe et des
+  services aériens (art. 7, 1° et 2°), les retouches de 1949 à 1964.

@@ -215,3 +215,33 @@ def test_le_code_de_1948_vaut_jusqu_au_code_de_1964(saisies, liquidation, trimes
     assert fiches.version("majoration_enfants_plafond_fonction_publique",
                           f"{liquidation}-01")["id"] == (
         "loi_du_20_septembre_1948" if proportionnelle else "code_de_1964")
+
+
+def _ouverture(saisies: Saisies, requete: dict) -> tuple[float, bool]:
+    actuel = saisies.simuler(requete).actuel
+    return actuel.age_ouverture_opposable, actuel.liquidation_ouverte
+
+
+@pytest.mark.parametrize(("requete", "age", "ouverte"), [
+    # Catégorie B, vingt ans de services actifs à cinquante-cinq ans : il
+    # « suffit de cinquante-cinq ans d'âge et de vingt-cinq années de services »
+    # (art. 6, I) ; sans les vingt-cinq ans, la pension n'est que proportionnelle,
+    # à soixante ans (art. 6, III, 3°).
+    (_requete("1907-01-01", (ACTIF, 1942, 1961, None), liquidation="1962-01"), 60.0, False),
+    # Trente ans de services actifs : cinquante-cinq ans suffisent.
+    (_requete("1907-01-01", (ACTIF, 1932, 1961, None), liquidation="1962-01"), 55.0, True),
+    # Une mère de deux enfants, trente et un ans de services sédentaires :
+    # l'âge de la pension d'ancienneté est « réduit [...] d'un an pour chacun
+    # des enfants qu'elles ont eus » (art. 7, 3°), cinquante-huit ans.
+    (_requete("1905-01-01", (SEDENTAIRE, 1932, 1962, None), sexe="F", enfants=2), 58.0, True),
+    # Vingt-neuf ans et un enfant : trente ans avec la bonification, l'âge
+    # réduit d'un an, cinquante-neuf ans ; partie à cinquante-huit, elle attend
+    # (la proportionnelle de la mère de famille, art. 6, III, 4°, différée par
+    # l'article 24 jusqu'à l'ancienneté, ne s'ouvrirait pas avant).
+    (_requete("1905-01-01", (SEDENTAIRE, 1934, 1962, None), sexe="F", enfants=1), 59.0, False),
+    # Catégorie B, vingt-huit ans de services actifs et deux enfants : cinquante-
+    # cinq ans réduits de deux, cinquante-trois.
+    (_requete("1910-01-01", (ACTIF, 1935, 1962, None), sexe="F", enfants=2), 53.0, True),
+])
+def test_l_age_de_la_pension_d_anciennete(saisies, requete, age, ouverte):
+    assert _ouverture(saisies, requete) == (pytest.approx(age), ouverte)

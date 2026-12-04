@@ -1319,6 +1319,10 @@ function ageOuvertureDeDroitCommun(moteur, periode, carriere) {
     return militaire.ageOuverture;
   }
   const derogation = derogationActive(moteur, periode, carriere);
+  const code1948 = ageDuCodeDe1948(moteur, periode, carriere, derogation);
+  if (code1948 !== null) {
+    return code1948;
+  }
   if (derogation !== null) {
     return derogation.ageOuverture;
   }
@@ -1344,6 +1348,42 @@ function ageOuvertureDeDroitCommun(moteur, periode, carriere) {
   // La CCI de Paris, avant l'âge de son titre.
   const reglement = departsDuReglementCciParis(moteur, periode, carriere);
   return reglement !== null && reglement.ageOuverture < age ? reglement.ageOuverture : age;
+}
+
+/**
+ * L'âge du code de 1948 (loi n° 48-1450), ou null quand la version du décompte
+ * à la date d'effet ne réduit aucun service (`services_reduits`) : la pension
+ * d'ancienneté demande trente ans de services, vingt-cinq à l'agent de la
+ * catégorie B, que la dérogation de l'âge nomme, à soixante ans, cinquante-cinq
+ * en B (art. 6, I) ; la femme fonctionnaire y compte une année par enfant, que
+ * les bonifications ne portent pas au-delà d'un cinquième de la durée (art. 8,
+ * III), et son âge en est réduit d'autant (art. 7, 3°). Sans la durée, la
+ * pension proportionnelle, à l'âge du régime (art. 6, III, 3°). Les services
+ * sont ceux de tout régime des pensions civiles, collectivités comprises
+ * (art. 8, I, 5°), comme au départ des parents.
+ */
+function ageDuCodeDe1948(moteur, periode, carriere, derogation) {
+  const version = moteur.fichesDatees.version(
+    compter.FICHE_DU_DECOMPTE, dateDEffet(carriere) ?? SANS_DATE_D_EFFET);
+  const parametres = version === null ? null : version.parametres;
+  const reduits = parametres === null || !parametres.existe
+    || !(parametres.regimes ?? []).includes(periode.regime)
+    ? null : (parametres.services_reduits ?? null);
+  if (reduits === null) {
+    return null;
+  }
+  const requises = derogation !== null
+    ? reduits.anciennete_active_annees : reduits.anciennete_sedentaire_annees;
+  const parEnfant = carriere.sexe === "F"
+    ? carriere.naissancesDesEnfants.length * reduits.par_enfant_des_femmes_annees : 0;
+  const [reductionN, reductionD] = reduits.reduction_par_les_bonifications;
+  const statuts = moteur.affiliations.codes.filter((code) => [...coordonner.regimesRoutes(
+    moteur, [code])].some((regime) => REGIMES_DES_SERVICES_DES_PARENTS.has(regime)));
+  const servies = carriere.dureeDeService(statuts, borneCarriere(carriere));
+  if (servies + Math.min(parEnfant, requises * reductionN / reductionD) + 1e-9 < requises) {
+    return periode.age_ouverture;
+  }
+  return (derogation !== null ? derogation.ageOuverture : periode.age_ouverture) - parEnfant;
 }
 
 /** Les statuts que le régime route, et les années servies dans ceux-ci. */

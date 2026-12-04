@@ -27951,7 +27951,7 @@ null
 "minimum_garanti":"liquidation",
 "pension_proportionnelle":{"maximum_trimestres":100},
 "regimes":["fonction_publique_etat"],
-"services_reduits":{"anciennete_active_annees":25,"anciennete_sedentaire_annees":30,"part":[5,6],"reduction_par_les_bonifications":[1,5]},
+"services_reduits":{"anciennete_active_annees":25,"anciennete_sedentaire_annees":30,"par_enfant_des_femmes_annees":1,"part":[5,6],"reduction_par_les_bonifications":[1,5]},
 "seuil_jours":90,
 "unite_jours":180
 },
