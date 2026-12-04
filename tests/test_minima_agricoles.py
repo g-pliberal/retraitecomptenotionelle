@@ -516,6 +516,26 @@ def test_la_minoration_tombe_en_2001(simulateur):
 
 # -- les pensions prises avant 1997, révisées de 1997 à 2008 ---------------------
 
+def _avts(annee: int, mois: int) -> float:
+    """L'AVTS en vigueur le premier jour du mois, lue dans sa série."""
+    chemin = RACINE / "data/reference/legislation/pension_minimum_avant_1983.csv"
+    jour = f"{annee:04d}-{mois:02d}-01"
+    lignes = [ligne.split(",") for ligne in chemin.read_text(encoding="utf-8").splitlines()
+              if ligne[:1].isdigit()]
+    return float([valeur for date, valeur, *_ in lignes if date <= jour][-1])
+
+
+def _forfait_entier(actuel, periode, carriere) -> float:
+    """La retraite forfaitaire entière de la liquidation : l'AVTS de la date
+    d'effet jusqu'au 9 août 2014 (L. 732-24, `test_forfait_agricole_avts.py`),
+    son millésime ramené aux prix sinon."""
+    if periode.pension_forfaitaire_suit == "avts":
+        return _avts(carriere.date_liquidation.annee, carriere.date_liquidation.mois)
+    assert periode.pension_forfaitaire_suit is None
+    return periode.pension_forfaitaire_annuelle * actuel.macro.coefficient_prix(
+        periode.pension_forfaitaire_annee, carriere.annee_liquidation)
+
+
 def _points_au_compte(simulateur: Simulateur, resultat, hors_forfait: int = 0) -> float:
     """Les points de retraite proportionnelle au compte de la liquidation : la
     pension avant surcote, moins la retraite forfaitaire qu'elle porte, à la
@@ -528,8 +548,7 @@ def _points_au_compte(simulateur: Simulateur, resultat, hors_forfait: int = 0) -
                                             carriere.date_liquidation)
     requis, _ = ouvrir.duree_requise(actuel, periode, carriere)
     proratisation, _ = liquider.duree_proratisation(actuel, periode, carriere, requis)
-    forfait = periode.pension_forfaitaire_annuelle * actuel.macro.coefficient_prix(
-        periode.pension_forfaitaire_annee, carriere.annee_liquidation)
+    forfait = _forfait_entier(actuel, periode, carriere)
     lu = valeur_du_point(actuel, exploitant.regime, carriere.date_liquidation)
     valeur = (lu[0] if lu is not None
               else liquider.valeur_point_fiche(actuel, periode, carriere.annee_liquidation))
@@ -1292,10 +1311,12 @@ def test_une_reversion_ouverte_apres_le_depart_revise_la_majoration(simulateur):
     révision de la majoration de pension » (D. 732-114). Dès le mois où sa
     réversion commence, qui suit le décès, le 2° de D. 732-110, II, porte
     toutes ses périodes au montant du chef, et la réversion se retranche de la
-    PMR (D. 732-112) : 1 548,28 € en décembre 2018, au lieu des 2 067,50 € de
-    la liquidation menés par le coefficient — 468,91 € et 988,13 € jusqu'au
-    4 décembre 2026, quand ses années d'avant 1994 avaient encore des points
-    (code rural ancien, art. 1122-1 : la retraite forfaitaire seule). Rien ne
+    PMR (D. 732-112) : 1 277,82 € en décembre 2018, au lieu des 1 797,04 € de
+    la liquidation menés par le coefficient — 1 548,28 € et 2 067,50 € quand
+    la retraite forfaitaire de 2016 suivait les prix, et non l'AVTS de 2014
+    revalorisée (L. 732-24), 468,91 € et 988,13 € quand ses années d'avant
+    1994 avaient encore des points (code rural ancien, art. 1122-1 : la
+    retraite forfaitaire seule), le tout jusqu'au 4 décembre 2026. Rien ne
     change avant, ni sans réversion ; depuis 2022, la PMR unique la retranche
     de même."""
     sans, veuve = _veuve(simulateur, None), _veuve(simulateur, {"debut": "2018-06",
@@ -1312,7 +1333,7 @@ def test_une_reversion_ouverte_apres_le_depart_revise_la_majoration(simulateur):
         menee = resultat.exploitant_agricole.pmr * _base(vivante).coefficient
         assert vivante.exploitant.pmr == pytest.approx(revisee - menee, abs=1e-6)
         if annee == 2018:
-            assert (round(revisee, 2), round(menee, 2)) == (1548.28, 2067.5)
+            assert (round(revisee, 2), round(menee, 2)) == (1277.82, 1797.04)
     vivantes = {carriere is veuve: faire_vivre(simulateur, carriere, r, 2026)
                 for carriere, (r, _, _) in zip((sans, veuve), resultats)}
     assert vivantes[True].exploitant.pmr < vivantes[False].exploitant.pmr

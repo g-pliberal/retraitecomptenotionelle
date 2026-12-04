@@ -1887,7 +1887,7 @@ def test_la_garantie_de_la_page_sert_plus_de_monde_et_coute_plus_que_l_aspa_et_l
     # Ce que la page déduit de la garantie : les quatre minima de la dernière année observée.
     avantages = memoire.avantages().derniere
     assert avantages.annee == 2024
-    minima = sum(avantages.lignes[code] for code in (
+    minima = sum(avantages.lignes.get(code, 0.0) for code in (
         "minimum_vieillesse", "minimum_contributif", "minimum_garanti",
         "pension_majoree_reference", "complement_differentiel_rco"))
     # Ces lignes dépendent du jour de naissance présumé (voir ci-dessus) : la
@@ -1920,8 +1920,15 @@ def test_la_garantie_de_la_page_sert_plus_de_monde_et_coute_plus_que_l_aspa_et_l
         # annuités agricoles, vétérinaires) : la garantie monte de 37 346 à
         # 37 518 au 15 ; avant : 6 772,19 et 30 573,56 au 15, 6 792,4 et
         # 30 501,9 au 1er, ce jeu-là décalé du même écart, non remesuré.
-        15: ((6_699, 6_799), (30_739, 30_799)),   # mesuré : 6 749,11 et 30 769,05
-        1: ((6_719, 6_819), (30_667, 30_727)),    # déduit : 6 769,1 et 30 697,4
+        # Remesuré le 4 décembre 2026, la retraite forfaitaire agricole à
+        # l'AVTS jusqu'en 2014, puis à l'AVTS de 2014 revalorisée comme les
+        # pensions (action 131, L. 732-24) : la pension de base des
+        # exploitants monte, et la pension majorée de référence qu'elle
+        # absorbe tombe à zéro sur la grille ; avant : 6 749,11 et 30 769,05
+        # au 15, 6 769,1 et 30 697,4 au 1er, ce jeu-là décalé du même écart,
+        # non remesuré.
+        15: ((6_590, 6_690), (30_861, 30_921)),   # mesuré : 6 640,45 et 30 890,60
+        1: ((6_610, 6_710), (30_789, 30_849)),    # déduit : 6 660,4 et 30 819,0
     }[jour]
     assert bas_minima < minima < haut_minima
     assert bas_net < en_courants - minima < haut_net

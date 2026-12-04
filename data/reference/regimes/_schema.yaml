@@ -1209,6 +1209,17 @@ champs_periode:
       montant, un `type_calcul: forfaitaire` retomberait sur la moyenne des
       revenus, c'est-à-dire sur un taux de remplacement de 100 %.
 
+  pension_forfaitaire_suit:
+    description: >-
+      Ce que suit la pension forfaitaire, faute de quoi elle suit les prix
+      depuis `pension_forfaitaire_annee` : `avts`, l'allocation aux vieux
+      travailleurs salariés en vigueur à la date d'effet (la retraite
+      forfaitaire agricole jusqu'au 9 août 2014), le montant écrit ne servant
+      que hors de la série ; `pensions`, les coefficients de L. 161-23-1
+      depuis le 1er janvier de son millésime, au taux général (depuis le
+      10 août 2014, l'AVTS du 1er janvier 2014 revalorisée). Voir
+      `forfaitAgricoleEntier` (`moteur/js/droit/liquider.js`).
+
   points_minimum_annuels:
     description: >-
       Points garantis chaque année à qui cotise au régime, quelle que soit son

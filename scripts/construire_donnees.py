@@ -892,6 +892,7 @@ def _champs_du_paquet(p) -> dict:
                 "borne_haute_euros": p.borne_haute_euros,
                 "pension_forfaitaire_annuelle": p.pension_forfaitaire_annuelle,
                 "pension_forfaitaire_annee": p.pension_forfaitaire_annee,
+                "pension_forfaitaire_suit": p.pension_forfaitaire_suit,
                 "assiette_repere_smic": p.assiette_repere_smic,
                 "assiette_plancher": p.assiette_plancher,
                 "assiette_forfaitaire": p.assiette_forfaitaire,

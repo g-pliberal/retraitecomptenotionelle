@@ -6,7 +6,7 @@
   "valeur": "dab6c9a3438a4ab0"
  },
  "test_avantages.py::par_carriere::1960": {
-  "valeur": "4d9594dfb612e5fe"
+  "valeur": "572a8088fc56ddda"
  },
  "test_cout.py::grille du coût bâtie": {
   "valeur": "8320b50a8e185a69"
@@ -33,7 +33,7 @@
   "valeur": "99e275279d5e2fa8"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/07": {
-  "valeur": "67ef0ebc7e32923a"
+  "valeur": "3acc18155e1fb737"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/08": {
   "valeur": "c26bc4c255458091"
@@ -435,7 +435,7 @@
   "valeur": "bfec6ab74c74280e"
  },
  "test_web.py::carrières tirées au hasard/30": {
-  "valeur": "fce13204470affac"
+  "valeur": "a517b6f80c06d7b2"
  },
  "test_web.py::carrières tirées au hasard/31": {
   "valeur": "bb9e364554b9ff28"

@@ -31,7 +31,7 @@ STRUCTURE = frozenset({"type_calcul", "points_de"})
 #: son millésime.
 SERVI = frozenset({
     "valeur_point_euros", "valeur_point_annee",
-    "pension_forfaitaire_annuelle", "pension_forfaitaire_annee",
+    "pension_forfaitaire_annuelle", "pension_forfaitaire_annee", "pension_forfaitaire_suit",
     "plafond_majoration_enfants", "plafond_majoration_annee",
 })
 

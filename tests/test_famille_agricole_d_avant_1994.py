@@ -64,7 +64,7 @@ def test_avant_1994_ni_points_ni_rendement(simulateur):
     pension = next(p for p in simulateur.scenario_actuel.calculer(carriere).pensions_par_regime
                    if p.regime == "msa_non_salaries")
     assert "rendement" not in pension.detail, pension.detail
-    assert "forfait 2,082.15 € (150/150)" in pension.detail, pension.detail
+    assert "forfait 2,256.25 € (150/150)" in pension.detail, pension.detail
 
 
 def test_de_1990_a_1993_pas_de_points_du_bareme_des_chefs(simulateur):

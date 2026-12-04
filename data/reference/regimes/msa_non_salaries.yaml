@@ -872,12 +872,34 @@ servi:
     pension_forfaitaire_annuelle: 3628.98
     pension_forfaitaire_annee: 2023
   - du: 1981-01-01
-    au: 2026-01-01
+    au: 2014-08-10
     valeur_point_euros: 4.589
     valeur_point_annee: 2025
-    pension_forfaitaire_annuelle: 3628.98
-    pension_forfaitaire_annee: 2023
+    pension_forfaitaire_annuelle: 1722.67
+    pension_forfaitaire_annee: 1983
+    pension_forfaitaire_suit: avts
     notes: >-
+      LA RETRAITE FORFAITAIRE ENTIÈRE EST L'ALLOCATION AUX VIEUX TRAVAILLEURS
+      SALARIÉS DE LA DATE D'EFFET. L'article 1121 de l'ancien code rural, de
+      1980 à 2000, la dit « égal[e] à celui que fixe l'article 1116 [...]
+      pour l'allocation de vieillesse » (LEGIARTI000006581008 à
+      LEGIARTI000006581012), et l'article 1116 : « Le montant de
+      l'allocation vieillesse est égal à celui de l'allocation aux vieux
+      travailleurs salariés » (LEGIARTI000006580998). L'index n'a de 1116 que
+      la version datée du 22 juin 2000 : ses rédactions d'avant ne sont pas
+      lues, et la lecture de 1981 à 1989 est une inférence ; depuis 1990,
+      R. 732-70 la corrobore (« M = PM-AVTS/37,5 x VP »). L. 732-24, du
+      22 juin 2000 au 9 août 2014, l'écrit sans détour : « Une pension de
+      retraite forfaitaire dont le montant maximal [...] est égal à celui de
+      l'allocation aux vieux travailleurs salariés » (LEGIARTI000006585541 à
+      LEGIARTI000006585544). Le moteur lit l'AVTS en vigueur le premier jour
+      du mois de la date d'effet, dans la série de la Cnav, certifiée par les
+      décrets jusqu'en 2003 (`legislation/pension_minimum_avant_1983.csv`) :
+      `pension_forfaitaire_suit: avts`. Le montant écrit ici, l'AVTS du
+      1er janvier 1983, ne sert que hors de la série. Jusqu'au 4 décembre
+      2026, la fiche prenait 3 628,98 € de 2023 ramenés aux prix : 1 572,93 €
+      en 1983, pour une AVTS de 1 722,67 € en janvier et de 1 791,28 € en
+      juillet.
       LES POINTS AU REVENU CADASTRAL, de 1981 à 1989 : « le nombre de points
       acquis chaque année [...] est déterminé suivant le barème annexé au
       présent décret » (décret n° 80-808 du 14 octobre 1980, article 8,
@@ -897,6 +919,34 @@ servi:
       Le reste reprend la période de 1974 : retraite forfaitaire, assiette
       bornée au plafond et taux de 8,5 % par convention pour le compte,
       soixante-cinq ans jusqu'en 1985.
+  - du: 2014-08-10
+    au: 2026-01-01
+    valeur_point_euros: 4.589
+    valeur_point_annee: 2025
+    pension_forfaitaire_annuelle: 3359.80
+    pension_forfaitaire_annee: 2014
+    pension_forfaitaire_suit: pensions
+    notes: >-
+      DEPUIS LE 10 AOÛT 2014, L'AVTS DU 1ER JANVIER 2014 REVALORISÉE COMME
+      LES PENSIONS : L. 732-24 (LEGIARTI000029354474, puis
+      LEGIARTI000031688341) fixe la retraite forfaitaire entière « égal[e]
+      à celui de l'allocation aux vieux travailleurs salariés au 1er
+      janvier 2014 et [...] revalorisé dans les conditions prévues à
+      l'article L. 161-23-1 du code de la sécurité sociale ». L'AVTS valait
+      3 359,80 € au 1er janvier 2014 (circulaire Cnav 2013/29), et les
+      coefficients des pensions la portent à 3 629,01 € au 1er janvier 2023
+      et à 3 905,42 € au 1er janvier 2025, que la caisse publie à
+      3 628,98 € (communiqué de la MSA du 14 février 2023) et D. 732-62 à
+      3 905,37 € : quelques centimes, que le modèle ne retrouve pas. Le
+      texte s'applique depuis le 10 août 2014 (loi n° 2014-892, article 9,
+      V, sans date d'application propre) : une pension d'effet d'avril à
+      août 2014 garde l'AVTS du jour, 3 379,95 €, une pension d'effet de
+      septembre 2014 n'en a que 3 359,80 € ; c'est la lecture littérale, non
+      un montant que la caisse publie. En 2020, le taux est
+      le général, 0,3 %, et non le 1 % des petites pensions, que le montant
+      publié en 2023 exclut. Jusqu'au 4 décembre 2026, la fiche prenait
+      3 628,98 € de 2023 ramenés aux prix : 3 184,73 € en 2018, pour
+      3 390,07 € au texte. Le reste reprend la période de 1981.
   - du: 2026-01-01
     valeur_point_euros: 4.589
     valeur_point_annee: 2025

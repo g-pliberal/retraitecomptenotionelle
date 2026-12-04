@@ -624,9 +624,11 @@ function serviceEtForfait(moteur, periode, regime, requis, quand, an) {
   if (valeur === null || valeur[0] <= 0.0) {
     return null;
   }
-  return [valeur[0], valeur[0] * (requis > 0 ? 37.5 / (requis / 4.0) : 1.0),
-    periode.pension_forfaitaire_annuelle * moteur.macro.coefficientPrix(
-      periode.pension_forfaitaire_annee ?? an, an), valeur[1]];
+  // La retraite forfaitaire de la liquidation (`forfaitAgricoleEntier`).
+  const [forfait, fiabiliteForfait] = liquider.forfaitAgricoleEntier(
+    moteur, periode, an, quand.annee === an ? quand.mois : 1);
+  return [valeur[0], valeur[0] * (requis > 0 ? 37.5 / (requis / 4.0) : 1.0), forfait,
+    fiabiliteForfait === null ? valeur[1] : Math.min(valeur[1], fiabiliteForfait)];
 }
 
 /**

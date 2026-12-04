@@ -231,6 +231,16 @@ def _jour_iso(jour) -> str | None:
     return texte
 
 
+def _pension_forfaitaire_suit(valeur, lieu: str) -> str | None:
+    """Ce que suit la pension forfaitaire : ``avts``, ``pensions``, ou rien."""
+    if valeur is None:
+        return None
+    if valeur not in ("avts", "pensions"):
+        raise ValueError(f"{lieu} : `pension_forfaitaire_suit` vaut « avts » ou "
+                         f"« pensions », et non {valeur!r}")
+    return valeur
+
+
 def _seuil_du_forfait(seuil, lieu: str) -> tuple[int, str, str | None] | None:
     """Le seuil de durée d'un régime forfaitaire : les trimestres, ce qui est
     servi en deçà (``aucune``, ``avts``), et le jour où il cesse de valoir
@@ -685,6 +695,13 @@ class PeriodeRegime:
     #: c'est ce qu'un compte notionnel supprime le plus radicalement.
     pension_forfaitaire_annuelle: float | None
     pension_forfaitaire_annee: int | None
+    #: Ce que suit la pension forfaitaire, faute de quoi elle suit les prix
+    #: depuis son millésime : ``avts``, l'allocation aux vieux travailleurs
+    #: salariés à la date d'effet (la retraite forfaitaire agricole jusqu'au
+    #: 9 août 2014, L. 732-24 et l'ancien article 1121) ; ``pensions``, les
+    #: coefficients de L. 161-23-1 depuis son millésime (depuis le 10 août
+    #: 2014, l'AVTS du 1er janvier 2014 « revalorisé »).
+    pension_forfaitaire_suit: str | None
     #: Nombre de points garantis chaque année à qui cotise au régime, quelle
     #: que soit son assiette. C'est la garantie minimale de points de l'Agirc :
     #: un objectif de 144 points par an de 1989 à 1996, de 120 de 1997 à 2018,
@@ -2568,6 +2585,8 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
         None if p.get("pension_forfaitaire_annee") is None
         else int(p["pension_forfaitaire_annee"])
     ),
+    "pension_forfaitaire_suit": lambda p, lieu: _pension_forfaitaire_suit(
+        p.get("pension_forfaitaire_suit"), lieu),
     "points_minimum_annuels": lambda p, lieu: (
         None if p.get("points_minimum_annuels") is None
         else float(p["points_minimum_annuels"])

@@ -75,6 +75,45 @@ export function forfaitALaLiquidation(moteur, code, periode, carriere, anneeLiqu
     * moteur.macro.coefficientPrix(millesime, anneeLiquidation);
 }
 
+/**
+ * La retraite forfaitaire agricole entière d'une pension qui prend effet au
+ * mois `mois` de `annee`, et sa fiabilité (`null` : celle du millésime). Elle
+ * suit ce que la ligne servie dit (`pension_forfaitaire_suit`) :
+ * - `avts`, l'allocation aux vieux travailleurs salariés en vigueur à la date
+ *   d'effet : « égal à celui que fixe l'article 1116 [...] pour l'allocation
+ *   de vieillesse » (ancien code rural, art. 1121, de 1980 à 2000 ; l'article
+ *   1116, « égal à celui de l'allocation aux vieux travailleurs salariés »,
+ *   n'est à l'index que dans sa version datée du 22 juin 2000), « égal à
+ *   celui de l'allocation aux vieux travailleurs salariés » (L. 732-24, du
+ *   22 juin 2000 au 9 août 2014) ;
+ * - `pensions`, son montant de `pension_forfaitaire_annee` revalorisé par les
+ *   coefficients de L. 161-23-1, au taux général : « égal à celui de
+ *   l'allocation aux vieux travailleurs salariés au 1er janvier 2014 et est
+ *   revalorisé dans les conditions prévues à l'article L. 161-23-1 »
+ *   (L. 732-24 depuis le 10 août 2014). En 2020, la caisse l'a porté de
+ *   0,3 %, non de 1 % : 3 359,80 € de 2014 en font 3 629,01 € au 1er janvier
+ *   2023, qu'elle publie à 3 628,98 €. D'où le montant infini passé à la
+ *   tranche de 2020 ;
+ * - sinon, les prix depuis son millésime, comme `avts` hors de la série.
+ */
+export function forfaitAgricoleEntier(moteur, periode, annee, mois = 1) {
+  if (periode.pension_forfaitaire_suit === "avts") {
+    const lue = moteur.minimumContributif.avts(annee, mois);
+    if (lue !== null) return [lue[0], lue[1]];
+  }
+  const millesime = periode.pension_forfaitaire_annee ?? annee;
+  if (periode.pension_forfaitaire_suit === "pensions" && annee >= millesime) {
+    const [coefficient, fiabilite] = moteur.revalorisationsPensions.generale(
+      dateIso(millesime, 1, 1), dateIso(annee, mois, 1), false, Infinity);
+    // Le montant du millésime a la fiabilité de l'AVTS qu'il reprend.
+    const base = moteur.minimumContributif.avts(millesime, 1);
+    return [(periode.pension_forfaitaire_annuelle ?? 0.0) * coefficient,
+      base === null ? fiabilite : Math.min(fiabilite, base[1])];
+  }
+  return [(periode.pension_forfaitaire_annuelle ?? 0.0)
+    * moteur.macro.coefficientPrix(millesime, annee), null];
+}
+
 /** Premier trimestre que la surcote puisse compter (loi du 21 août 2003). */
 const SURCOTE_DEPUIS = new DateMois(2004, 1);
 
@@ -508,11 +547,14 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
           proratisationForfait,
         );
         if (proratisationForfait > 0 && acquis > 0) {
-          const forfait = periode.pension_forfaitaire_annuelle
-            * moteur.macro.coefficientPrix(
-              periode.pension_forfaitaire_annee ?? anneeLiquidation, anneeLiquidation,
-            )
-            * acquis / proratisationForfait;
+          const effet = carriere.dateLiquidation;
+          const [entier, fiabiliteForfait] = forfaitAgricoleEntier(
+            moteur, periode, anneeLiquidation,
+            effet.annee === anneeLiquidation ? effet.mois : 1);
+          if (fiabiliteForfait !== null) {
+            fiabiliteRegime = Math.min(fiabiliteRegime, fiabiliteForfait);
+          }
+          const forfait = entier * acquis / proratisationForfait;
           montant += forfait;
           details.push(
             `forfait ${formatFixe(forfait, 2, true)} € `

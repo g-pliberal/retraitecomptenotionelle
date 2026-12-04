@@ -25,7 +25,7 @@ export const STRUCTURE = new Set(["type_calcul", "points_de"]);
 /** Les montants que le service revalorise, et leur millésime. */
 export const SERVI = new Set([
   "valeur_point_euros", "valeur_point_annee",
-  "pension_forfaitaire_annuelle", "pension_forfaitaire_annee",
+  "pension_forfaitaire_annuelle", "pension_forfaitaire_annee", "pension_forfaitaire_suit",
   "plafond_majoration_enfants", "plafond_majoration_annee",
 ]);
 
