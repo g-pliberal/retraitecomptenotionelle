@@ -1319,24 +1319,62 @@ def test_la_classe_suit_l_annee_de_revenu_et_le_debut_d_activite():
                                  carriere, "expert_comptable") == (40_000.0, None)
 
 
-def test_la_carpv_de_1998_a_2015_suit_le_taux_d_appel_du_decret():
-    """Action 131 : de 1998 à 2015, la CARPV appelle 480, 600 et 720 actes
-    médicaux vétérinaires au taux d'appel du décret annuel ; l'acte, que rien
-    ne publie, est tiré de la valeur d'achat du point de 2016 au rapport des
-    plafonds (`classes_cotisation_epoques.yaml`)."""
+@pytest.mark.parametrize("annee,prix_d_achat,acte", [
+    (2001, 260.00, 11.24), (2002, 270.32, 11.48), (2008, 368.93, 12.81),
+    (2010, 397.50, 13.25), (2014, 428.74, 14.08), (2015, 441.17, 14.14),
+])
+def test_la_carpv_de_2001_a_2015_appelle_le_prix_d_achat_que_la_caisse_publie(
+        annee, prix_d_achat, acte):
+    """Action 191 : de 2001 à 2015, la classe B de la CARPV est 480 actes
+    médicaux vétérinaires au taux d'appel, soit 16 prix d'achat du point
+    (« 30 AMO depuis 1997 X taux d'appel »), C et D 20 et 24 ; les bornes
+    sont 4 500 et 6 000 actes de l'exercice (décret n° 50-1318, article 2).
+    L'acte et le prix d'achat sont ceux de la table de la caisse (pages
+    « Régime complémentaire » archivées de 2008 à 2016), et non plus tirés
+    du prix de 2016 au rapport des plafonds."""
+    from pathlib import Path
+
+    from retraite_notionnelle.donnees.regimes import ClassesCotisation, Fiabilite
+
+    classes = ClassesCotisation(Path(__file__).resolve().parents[1] / "data")
+    grille = classes.grille("carpv_complementaire", annee)
+    assert [c.cotisation for c in grille] == pytest.approx(
+        [16 * prix_d_achat, 20 * prix_d_achat, 24 * prix_d_achat], abs=0.01)
+    assert [c.revenu_maximum for c in grille] == pytest.approx(
+        [4500 * acte, 6000 * acte, None], abs=0.01)
+    assert grille[0].fiabilite == Fiabilite.HAUTE
+
+
+def test_la_carpv_de_1998_a_2000_ramene_la_grille_de_2001_aux_plafonds():
+    """Action 191 : la caisse ne publie pas l'acte de 1997 à 2000 (« 1997 à
+    2001 | 77,0% | 11,24 * », « * Valeur en 2001 ») ; CONVENTION, la grille de
+    2001 ramenée au rapport des plafonds (26 471 € en 1999, 27 349 € en
+    2001), au même appel de 77 %, et notée estimée."""
+    from pathlib import Path
+
+    from retraite_notionnelle.donnees.regimes import ClassesCotisation, Fiabilite
+
+    classes = ClassesCotisation(Path(__file__).resolve().parents[1] / "data")
+    grille = classes.grille("carpv_complementaire", 1999)
+    rapport = 26471 / 27349
+    assert [c.cotisation for c in grille] == pytest.approx(
+        [4160 * rapport, 5200 * rapport, 6240 * rapport], abs=0.01)
+    assert grille[0].revenu_maximum == pytest.approx(50580 * rapport, abs=0.01)
+    assert grille[0].fiabilite == Fiabilite.ESTIMEE
+
+
+def test_la_carpv_de_2018_appelle_460_euros_le_point():
+    """Action 191 : « valeur d'achat du point : 460 euros » (décret
+    n° 2018-1033 du 26 novembre 2018, article 1er), qui remplace les 461 €
+    du décret n° 2017-730 : 16, 20 et 24 points font 7 360, 9 200 et
+    11 040 €."""
     from pathlib import Path
 
     from retraite_notionnelle.donnees.regimes import ClassesCotisation
 
     classes = ClassesCotisation(Path(__file__).resolve().parents[1] / "data")
-    grille = classes.grille("carpv_complementaire", 2015)
-    assert [c.cotisation for c in grille] == pytest.approx(
-        [7136 * 38040 / 38616 * r for r in (1, 1.25, 1.5)], abs=0.01)
-    assert grille[0].revenu_maximum / grille[1].revenu_maximum == pytest.approx(0.75, rel=1e-4)
-    # De 77 % en 2001 à 104 % en 2015, à plafond constant.
-    b2001 = classes.grille("carpv_complementaire", 2001)[0].cotisation
-    assert b2001 / grille[0].cotisation == pytest.approx(
-        0.77 / 1.04 * 27349 / 38040, rel=1e-3)
+    assert [c.cotisation for c in classes.grille("carpv_complementaire", 2018)] == [
+        7360, 9200, 11040]
 
 
 @pytest.mark.parametrize("regime,annee,francs", [

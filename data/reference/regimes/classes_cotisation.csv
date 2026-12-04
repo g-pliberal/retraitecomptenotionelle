@@ -105,7 +105,8 @@ cavec_complementaire,2026,,30616,haute
 # donnent la grille entière — bornes, montants et points — pour 2024, 2025 et
 # 2026 : ces trois millésimes sont saisis tels quels. Pour 2016 à 2023, les
 # MONTANTS sont le produit du nombre de points par la valeur d'achat que publie
-# le décret (446 € en 2016, 539 € en 2023), et les BORNES sont celles de 2024
+# le décret (446 € en 2016, 539 € en 2023 ; en 2018, 460 €, du décret n° 2018-1033,
+# article 1er, qui remplace les 461 € du décret n° 2017-730), et les BORNES sont celles de 2024
 # indexées sur le plafond de la Sécurité sociale — l'ancre publiée la plus
 # proche. Les trois millésimes publiés montrent ce que vaut cette convention :
 # les bornes ont monté de 1,68 % entre 2024 et 2025 quand le plafond montait de
@@ -122,9 +123,9 @@ carpv_complementaire,2016,,10704,moyenne
 carpv_complementaire,2017,63539,7224,moyenne
 carpv_complementaire,2017,84720,9030,moyenne
 carpv_complementaire,2017,,10836,moyenne
-carpv_complementaire,2018,64355,7376,moyenne
-carpv_complementaire,2018,85808,9220,moyenne
-carpv_complementaire,2018,,11064,moyenne
+carpv_complementaire,2018,64355,7360,moyenne
+carpv_complementaire,2018,85808,9200,moyenne
+carpv_complementaire,2018,,11040,moyenne
 carpv_complementaire,2019,65638,7507.2,moyenne
 carpv_complementaire,2019,87519,9384,moyenne
 carpv_complementaire,2019,,11260.8,moyenne

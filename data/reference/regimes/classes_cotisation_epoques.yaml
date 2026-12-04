@@ -242,19 +242,22 @@ carpv_complementaire:
   # par décret ». Les classes réduites (60 à 360 AMV) ne s'ouvrent que sur
   # demande : elles n'entrent pas, comme depuis 2016.
   #
-  # LE MONTANT DE LA CLASSE B est 480 AMV fois le taux d'appel. Le taux est
-  # lu, exercice par exercice, au décret annuel des cotisations des
-  # complémentaires libérales (`taux_appel`). La valeur de l'AMV ne l'est
-  # pas : l'ordre la fixe, et aucun texte publié au Journal officiel ne la
-  # porte (index LEGI et JORF, 16 octobre 2026). CONVENTION, que la fiche
-  # `cotisation_par_classes_liberales` déclare : la valeur d'achat du point
-  # de 2016, 446 € (décret n° 2015-1802, art. 2), prolonge l'appel de 2015 à
-  # 104 %, comme la classe A de 2013 de la Cipav prolonge sa classe 1 de
-  # 2012 ; l'AMV de chaque exercice antérieur en est tirée au rapport des
-  # plafonds (14,08 € en 2015, 30 AMV par point). Le montant est donc
-  # `estimee`, mais sa pente, de 77 % à 104 % d'appel, est lue.
-  # Le montant de 2016, 16 points à 446 €, est noté à son taux de 104 % : le
-  # chargeur le ramène à un appel de 100 % avant de l'appliquer.
+  # LE MONTANT DE LA CLASSE B est 480 AMV fois le taux d'appel, soit 16
+  # prix d'achat du point : « PRIX D'ACHAT DU POINT 30 AMO depuis 1997 X taux
+  # d'appel ». Le taux est lu, exercice par exercice, au décret annuel des
+  # cotisations des complémentaires libérales (`taux_appel`). L'acte (AMO,
+  # qui vaut l'AMV), que l'ordre fixe et que le Journal officiel ne porte
+  # pas, et le prix d'achat qui en suit sont lus de 2001 à 2015 dans la table
+  # que la caisse publiait (page « Régime complémentaire », captures du 20
+  # novembre 2008 au 23 mai 2016 : « 2001 | 77,00% | 11,24 | 260,00 » à
+  # « 2015 | 104,00% | 14,14 | 441,17 ») ; le rapport annuel de l'ordre
+  # recoupe l'acte de 2010 à 2015. Le prix publié prime sur 30 × acte × appel
+  # (259,64 € en 2001) : c'est lui que la caisse appelle. La caisse ne donne
+  # pas l'acte de 1997 à 2000 (« 1997 à 2001 | 77,0% | 11,24 * », « * Valeur
+  # en 2001 ») : 1998 à 2000 prennent le montant de 2001 au rapport des
+  # plafonds, `estimee`. Chaque montant est noté à son taux d'appel : le
+  # chargeur le ramène à 100 % avant d'appliquer celui de l'exercice. Le
+  # montant de 2016, 16 points à 446 €, est noté à son taux de 104 %.
   #
   # Ce que la grille ne porte pas : le barème réduit du décret n° 97-1112,
   # article 3, II (LEGIARTI000006772123), 304, 380 et 456 AMV pour les
@@ -287,14 +290,46 @@ carpv_complementaire:
       2014: {taux: 1.015, texte: LEGIARTI000029994686, decret: "n° 2014-1639, art. 1"}
       2015: {taux: 1.04, texte: LEGIARTI000031845891, decret: "n° 2015-1802, art. 1"}
   montants:
+      2001: {montant: 4160.00, taux_appel: 0.77, source: "caisse, 16 × 260,00 €"}
+      2002: {montant: 4325.12, taux_appel: 0.785, source: "caisse, 16 × 270,32 €"}
+      2003: {montant: 4485.12, taux_appel: 0.8, source: "caisse, 16 × 280,32 €"}
+      2004: {montant: 4855.20, taux_appel: 0.85, source: "caisse, 16 × 303,45 €"}
+      2005: {montant: 5069.60, taux_appel: 0.87, source: "caisse, 16 × 316,85 €"}
+      2006: {montant: 5352.48, taux_appel: 0.9, source: "caisse, 16 × 334,53 €"}
+      2007: {montant: 5647.04, taux_appel: 0.93, source: "caisse, 16 × 352,94 €"}
+      2008: {montant: 5902.88, taux_appel: 0.96, source: "caisse, 16 × 368,93 €"}
+      2009: {montant: 6183.20, taux_appel: 0.97, source: "caisse, 16 × 386,45 €"}
+      2010: {montant: 6360.00, taux_appel: 1.0, source: "caisse, 16 × 397,50 €"}
+      2011: {montant: 6441.60, taux_appel: 1.0, source: "caisse, 16 × 402,60 €"}
+      2012: {montant: 6646.56, taux_appel: 1.01, source: "caisse, 16 × 415,41 €"}
+      2013: {montant: 6816.00, taux_appel: 1.015, source: "caisse, 16 × 426,00 €"}
+      2014: {montant: 6859.84, taux_appel: 1.015, source: "caisse, 16 × 428,74 €"}
+      2015: {montant: 7058.72, taux_appel: 1.04, source: "caisse, 16 × 441,17 €"}
       2016: {montant: 7136, taux_appel: 1.04, texte: LEGIARTI000031845892, decret: "n° 2015-1802, art. 2 : 16 points à 446 €"}
   bornes:
-    # Les bornes sont 4 500 et 6 000 AMV jusqu'en 2015, 4 500 et 6 000 fois
-    # l'indice de référence depuis (article 2, version du 25 juin 2015,
-    # LEGIARTI000030774327) : ni l'AMV ni l'indice ne sont publiés au Journal
-    # officiel. Les plus anciennes que la caisse publie, celles de son livret
-    # de 2024 (classes_cotisation.csv), ramenées au rapport des plafonds,
-    # comme le CSV le fait déjà pour 2016 à 2023.
+    # Les bornes sont 4 500 et 6 000 AMV jusqu'en 2015 (article 2, versions
+    # de 1997 et de 2012), à l'acte de l'exercice que la caisse publie (plus
+    # haut) ; 1998 à 2000 prennent celles de 2001 au rapport des plafonds.
+    # Depuis 2016, 4 500 et 6 000 fois l'indice de référence (article 2,
+    # version du 25 juin 2015, LEGIARTI000030774327), que nul ne publie : les
+    # plus anciennes bornes de la caisse, celles de son livret de 2024
+    # (classes_cotisation.csv), ramenées au rapport des plafonds, comme le
+    # CSV le fait déjà pour 2016 à 2023.
+    2001: [50580, 67440]
+    2002: [51660, 68880]
+    2003: [52560, 70080]
+    2004: [53550, 71400]
+    2005: [54630, 72840]
+    2006: [55755, 74340]
+    2007: [56925, 75900]
+    2008: [57645, 76860]
+    2009: [59760, 79680]
+    2010: [59625, 79500]
+    2011: [60390, 80520]
+    2012: [61695, 82260]
+    2013: [62955, 83940]
+    2014: [63360, 84480]
+    2015: [63630, 84840]
     2024: [75104, 100140]
 
 cavom_complementaire:

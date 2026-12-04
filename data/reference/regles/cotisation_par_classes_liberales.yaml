@@ -248,14 +248,16 @@ versions:
   hypothese: >-
     la CARPV est lue : depuis le 2 décembre 1997, une classe selon le revenu de
     l'avant-dernière année, en actes médicaux vétérinaires, au taux d'appel que fixe le
-    décret annuel ; la valeur de l'acte n'est publiée nulle part. La CAVEC et la Cipav,
+    décret annuel ; la valeur de l'acte, que le Journal officiel ne porte pas, est celle
+    que la caisse publiait de 2001 à 2015. La CAVEC et la Cipav,
     comme `cavec_de_1987` ; les statuts de la CARPV modifiés le 27 février 2006, et ceux
     de la Cipav refaits au 1er janvier 2007 (arrêté du 3 octobre 2006), sont au seul
     Bulletin officiel ; de 2000 à 2006, la cotisation de la Cipav des anciens affiliés de
     la caisse des géomètres majorée de 33 % (article 2-1), que le simulateur ne pose pas
   fiabilite: >-
     haute pour les classes, les points et l'année de revenu de la CARPV, et pour ses taux
-    d'appel, au texte ; faible pour la valeur de l'acte, et pour l'année de revenu de la
+    d'appel, au texte, et pour la valeur de l'acte de 2001 à 2015, lue à la caisse ;
+    faible pour celle de 1998 à 2000, et pour l'année de revenu de la
     CAVEC et de la Cipav
   textes:
   - id: LEGIARTI000006776823
@@ -883,14 +885,15 @@ approximations:
 - version: [carpv_de_1998, cavec_de_2008, cavec_de_2012, classes_de_2013, carpv_de_2014]
   regime: carpv_complementaire
   ecart: >-
-    la valeur de l'acte médical vétérinaire, que l'ordre fixait, n'est publiée nulle part :
-    le modèle la tire de la valeur d'achat du point de 2016 (446 €), au rapport des
-    plafonds ; les bornes, 4 500 et 6 000 actes, sont celles du livret de 2024 ramenées
-    (CONVENTION, `classes_cotisation_epoques.yaml`) ; le barème réduit des moins de
-    trente-trois ans de 1997 (décret n° 97-1112, article 3) n'est pas porté
+    la valeur de l'acte médical vétérinaire de 1998 à 2000, que la caisse ne publie pas
+    (« 1997 à 2001 | 77,0% | 11,24 * », « * Valeur en 2001 ») : le modèle tire montants et
+    bornes de ceux de 2001 au rapport des plafonds (CONVENTION,
+    `classes_cotisation_epoques.yaml`) ; de 2001 à 2015, l'acte et le prix d'achat sont
+    ceux de la table de la caisse ; le barème réduit des moins de trente-trois ans de 1997
+    (décret n° 97-1112, article 3) n'est pas porté
   effet: >-
-    non mesuré ; la grille de 1998 à 2015 abaisse les pensions des sept cas types
-    vétérinaires de 3,7 % à 14,4 % au scénario 1 (`effet`)
+    non mesuré pour 1998 à 2000 ; la grille lue de 2001 à 2015 relève la classe B de 2001
+    de 3 741,85 € à 4 160 € (+11,2 %), celle de 2014 de 6 771,85 € à 6 859,84 €
 - version: [cipav_de_1979, cavec_de_1980, cavec_de_1987, carpv_de_1998, cavec_de_2008, cavec_de_2012]
   ecart: >-
     un exercice dont le décret annuel n'est pas lu (Cipav de 1979 à 1983 et 1989 ; CAVEC
@@ -1014,10 +1017,11 @@ effet: >-
   tient lieu ; de 1998 à 2015, depuis le 16 octobre 2026, la grille du texte : classes B,
   C et D à 480, 600 et 720 actes médicaux vétérinaires, au taux d'appel que le décret
   annuel fixe et que le moteur lit pour chacun des dix-huit exercices (77 % de 1998 à
-  2001, 104 % en 2015). La valeur de l'acte, que l'ordre fixait, n'est publiée nulle
-  part : CONVENTION, la valeur d'achat du point de 2016 (446 €) prolonge l'appel de 2015,
-  et l'acte de chaque exercice antérieur en est tiré au rapport des plafonds (14,08 € en
-  2015) ; les bornes, 4 500 et 6 000 actes, sont celles du livret de 2024 ramenées. Le
+  2001, 104 % en 2015). La valeur de l'acte, que l'ordre fixait, et le prix d'achat du
+  point qui en suit (16 prix d'achat font la classe B) sont ceux que la caisse publiait
+  de 2001 à 2015 (11,24 € et 260 € en 2001, 14,14 € et 441,17 € en 2015), les bornes 4 500
+  et 6 000 actes de l'exercice ; de 1998 à 2000, que la caisse ne donne pas, CONVENTION :
+  ceux de 2001 au rapport des plafonds. Le
   barème réduit des moins de trente-trois ans de 1997 (décret n° 97-1112, article 3) n'est
   pas porté. L'année de revenu est celle du texte, et la classe de début d'activité
   aussi : l'avant-dernière année à la CAVEC de 2008 à 2018 et à la CARPV de 1998 à 2021,
@@ -1029,8 +1033,10 @@ effet: >-
   ligne. Avant les statuts lus (Cipav avant 2016, CAVEC avant 2008), l'année même.
   Les grilles du texte abaissent les pensions des 24 cas types de la Cipav et de la CAVEC,
   de 2 % à 20 % au scénario 1 ; l'année de revenu et la classe de début en déplacent
-  quinze de plus, de moins de 1 % pour la plupart. La grille de la CARPV de 1998 à 2015
-  abaisse celles des sept cas types vétérinaires, de 3,7 % à 14,4 % au scénario 1.
+  quinze de plus, de moins de 1 % pour la plupart. La grille de la CARPV de 1998 à 2015,
+  lue à la caisse de 2001 à 2015 depuis le 4 décembre 2026, relève celles des sept cas
+  types vétérinaires de 4,9 % à 11,2 % au scénario 1 par rapport à la convention d'avant,
+  tirée du prix de 2016.
 sources:
   lu_le: 2026-11-06
   prochaine_relecture: 2027-03-31
