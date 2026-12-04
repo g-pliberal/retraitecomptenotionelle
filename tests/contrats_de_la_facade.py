@@ -967,6 +967,7 @@ def _depuis_parcours(
         reversion_agricole=None,
         prolongations_de_la_charge=(),
         outre_mer=None,
+        enfants_invalides=(),
 ): ...
 
 
@@ -992,6 +993,7 @@ def _depuis_releve(
         periodes_assimilees=(),
         reversion_agricole=None,
         prolongations_de_la_charge=(),
+        enfants_invalides=(),
 ): ...
 
 

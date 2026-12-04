@@ -1182,7 +1182,7 @@ class DepartParentTroisEnfants:
     fonctionnaire, une fois sa carrière lue (:func:`depart_parent_trois_enfants`)."""
 
     #: L'âge où les conditions sont réunies — quinze ans de services, le
-    #: troisième enfant —, d'où la pension s'ouvre à tout âge.
+    #: troisième enfant ou l'enfant invalide —, d'où la pension s'ouvre à tout âge.
     age_ouverture: float
     #: L'année à laquelle se lisent la durée requise et le barème de décote :
     #: celle des conditions réunies, ou, hors de l'ancien calcul, celle des
@@ -1192,6 +1192,10 @@ class DepartParentTroisEnfants:
     #: et 2°) : l'assuré garde aussi l'article L. 17 d'avant cette loi, le
     #: minimum garanti sans condition.
     ancien_calcul: bool
+    #: Le motif du départ : ``trois_enfants``, ou ``enfant_invalide``, le
+    #: parent d'un enfant de plus d'un an invalide à 80 %, qui a toujours
+    #: l'année de ses conditions.
+    motif: str
     #: La version de la fiche qui vaut.
     version: str
     fiabilite: Fiabilite

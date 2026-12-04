@@ -182,3 +182,165 @@ def test_un_militaire_n_y_a_rien(simulateur):
     carriere = _carriere(simulateur, 1960, 20.0, 45.0, ("1984", "1986", "1988"),
                          statut="militaire")
     assert _depart(simulateur, carriere) is None
+
+
+# Le parent d'un enfant invalide à 80 %. Le 3° du I de L. 24 ouvre la pension
+# à tout âge à la mère « d'un enfant vivant âgé de plus d'un an et atteint
+# d'une invalidité égale ou supérieure à 80 % » dès la rédaction de 1982, au
+# parent depuis le 31 décembre 2004, et ne porte plus que lui depuis le
+# 1er juillet 2011, « à condition qu'il ait, pour cet enfant, interrompu ou
+# réduit son activité » et « accompli quinze années de services effectifs » ;
+# « Les conditions d'ouverture du droit liées à l'enfant doivent être remplies
+# à la date de la demande de pension », sans la limite de 2012 que l'article 44
+# de la loi n° 2010-1330 met aux parents de trois enfants. La durée et la
+# décote sont celles de l'« Année au cours de laquelle sont réunies les
+# conditions mentionnées au I et au II de l'article L. 24 » (loi n° 2003-775,
+# article 66, II et III) ; depuis la loi du 9 novembre 2010, la durée est
+# « celle exigée des fonctionnaires atteignant l'âge mentionné au même
+# troisième alinéa l'année à compter de laquelle la liquidation peut
+# intervenir » (article 5, VI, deuxième alinéa, que l'article 17 de la loi
+# ajoute). Le minimum garanti est dû sans condition à la pension liquidée
+# « pour les motifs prévus aux 2° à 5° du I de l'article L. 24 » (L. 17).
+
+
+def _invalide(simulateur, naissance: int, debut: float, liquidation: float, enfant: str,
+              depuis: str | None, sexe: str = "F", salaire: float = 1.0) -> Carriere:
+    """La carrière d'une fonctionnaire de l'État née le 15 janvier, mère d'un
+    enfant invalide à 80 % depuis `depuis`, ou depuis sa naissance."""
+    return Carriere.depuis_parcours(
+        annee_naissance=naissance, sexe=sexe, metiers=[Metier(ETAT, debut, salaire)],
+        age_liquidation=liquidation, macro=simulateur.macro, mois_naissance=1,
+        jour_naissance=15, part_primes=0.15, nombre_enfants=1, naissances_enfants=(enfant,),
+        enfants_invalides=[{"enfant": 1, "depuis": depuis}])
+
+
+def test_la_mere_d_un_enfant_invalide_part_a_cinquante_ans_en_2000(simulateur):
+    """Le premier cas, la mère d'un seul enfant, né en 1976, invalide depuis sa
+    naissance : il a plus d'un an en février 1977, ses quinze ans de services
+    sont de décembre 1989, qui réunit les conditions (rédaction de 1982).
+    Partie à cinquante ans, en 2000 : 150 trimestres, sans décote. Sans
+    l'invalidité, rien."""
+    carriere = _invalide(simulateur, 1950, 25.0, 50.0, "1976", None)
+    depart = _depart(simulateur, carriere)
+    assert (depart.annee_des_parametres, depart.ancien_calcul, depart.version,
+            depart.motif) == (1989, True, "code_de_1982", "enfant_invalide")
+    assert depart.age_ouverture == pytest.approx(39 + 10 / 12)
+    resultat, pension = _pension(simulateur, carriere)
+    assert (resultat.motif_ouverture, resultat.liquidation_ouverte) == ("age_legal", True)
+    assert resultat.trimestres_requis == 150
+    sans = _carriere(simulateur, 1950, 25.0, 50.0, ("1976",))
+    assert _depart(simulateur, sans) is None
+
+
+def test_en_2008_la_duree_de_l_annee_ou_l_invalidite_est_reconnue(simulateur):
+    """Née en 1958, entrée à vingt-cinq ans, son enfant né en juin 1990
+    reconnu invalide en avril 2006, après ses quinze ans : les conditions sont
+    réunies en 2006, dont elle a la durée, 156 trimestres (article 66, II),
+    partie à cinquante ans en février 2008."""
+    carriere = _invalide(simulateur, 1958, 25.0, 50.0, "1990-06", "2006-04")
+    depart = _depart(simulateur, carriere)
+    assert (depart.annee_des_parametres, depart.ancien_calcul, depart.version,
+            depart.motif) == (2006, True, "loi_du_30_decembre_2004", "enfant_invalide")
+    # Née le 15 janvier 1958 : au 1er avril 2006, 48 ans, 2 mois et 17 jours.
+    assert depart.age_ouverture == pytest.approx(48 + 2 / 12)
+    resultat, pension = _pension(simulateur, carriere)
+    assert resultat.liquidation_ouverte
+    assert resultat.trimestres_requis == 156
+    # La décote de 2006 : 0,125 % par trimestre, vingt trimestres au plus
+    # (article 66, III), 75 % × (1 − 2,5 %).
+    assert "× taux 73.125% ×" in pension.detail
+
+
+def test_depuis_2011_l_enfant_invalide_n_a_pas_la_limite_de_2012(simulateur):
+    """Née en 1965, entrée à vingt-cinq ans, son enfant né en mars 1995
+    reconnu invalide en juin 2013 : les conditions, réunies après 2012, lui
+    ouvrent la pension à cinquante ans, en février 2015, quand trois enfants
+    nés tard ne l'ouvrent plus. Sa durée est celle des fonctionnaires qui
+    atteignent en 2013 l'âge du troisième alinéa du I de l'article 5 de la loi
+    n° 2003-775, soixante ans, nés en 1953 : 165 trimestres (décret
+    n° 2010-1734). Son minimum garanti ne demande ni le taux plein ni l'âge."""
+    carriere = _invalide(simulateur, 1965, 25.0, 50.0, "1995-03", "2013-06")
+    depart = _depart(simulateur, carriere)
+    assert (depart.annee_des_parametres, depart.ancien_calcul, depart.version,
+            depart.motif) == (2013, False, "loi_du_9_novembre_2010", "enfant_invalide")
+    resultat, pension = _pension(simulateur, carriere)
+    assert (resultat.motif_ouverture, resultat.liquidation_ouverte) == ("age_legal", True)
+    assert resultat.trimestres_requis == 165
+    # La décote de 2013 : 1 % par trimestre, vingt trimestres (article 66, III).
+    assert "× taux 60.000% ×" in pension.detail
+    modeste = _invalide(simulateur, 1965, 25.0, 50.0, "1995-03", "2013-06", salaire=0.4)
+    _, pension = _pension(simulateur, modeste)
+    assert "porté au minimum garanti" in pension.detail
+
+
+@pytest.mark.parametrize(("depuis", "sexe"), [("2016-01", "F"), ("2013-06", "H")])
+def test_l_invalidite_reconnue_apres_le_depart_ou_le_pere_n_y_ont_rien(
+        simulateur, depuis, sexe):
+    """L'invalidité reconnue en 2016, après le départ de février 2015, n'ouvre
+    rien ; le père non plus, l'interruption d'activité étant présumée de la
+    mère seule."""
+    carriere = _invalide(simulateur, 1965, 25.0, 50.0, "1995-03", depuis, sexe=sexe)
+    assert _depart(simulateur, carriere) is None
+    resultat, _ = _pension(simulateur, carriere)
+    assert not resultat.liquidation_ouverte
+
+
+def test_la_mere_de_trois_enfants_dont_un_invalide_garde_l_annee_de_l_invalidite(simulateur):
+    """Relecture sur Fable 5.2. Née en 1965, trois enfants de 1990 à 1995,
+    l'aîné reconnu invalide en 2008, partie à cinquante ans en 2015 : hors de
+    l'ancien calcul, le III de l'article 44 n'est qu'une possibilité conservée
+    « par dérogation » et son IV ne vise que les fonctionnaires « mentionnés au
+    III » ; elle remplit le 3° permanent, à l'année de ses conditions, 2008 :
+    160 trimestres (article 66, II) et 0,375 % par trimestre, vingt trimestres,
+    75 % × (1 − 7,5 %) = 69,375 %."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1965, sexe="F", metiers=[Metier(ETAT, 23.0, 1.0)],
+        age_liquidation=50.0, macro=simulateur.macro, mois_naissance=1, jour_naissance=15,
+        part_primes=0.15, nombre_enfants=3, naissances_enfants=("1990", "1992", "1995"),
+        enfants_invalides=[{"enfant": 1, "depuis": "2008"}])
+    depart = _depart(simulateur, carriere)
+    assert (depart.annee_des_parametres, depart.motif) == (2008, "enfant_invalide")
+    resultat, pension = _pension(simulateur, carriere)
+    assert resultat.trimestres_requis == 160
+    assert "× taux 69.375% ×" in pension.detail
+
+
+def test_depuis_septembre_2023_la_duree_du_xxiv_au_mois_des_conditions(simulateur):
+    """Relecture sur Fable 5.2. Née en 1980, entrée à vingt-cinq ans, son enfant
+    né en 2000 reconnu invalide en mars 2026, partie à quarante-sept ans en
+    février 2027 : ses conditions réunies depuis le 1er septembre 2023, la durée
+    est celle du C, 2°, du XXIV de l'article 10 de la loi n° 2023-270, « 169
+    trimestres. Cette durée augmente d'un trimestre au 1er janvier 2025 puis au
+    1er janvier 2027 » : 170 en mars 2026."""
+    carriere = _invalide(simulateur, 1980, 25.0, 47.0, "2000", "2026-03")
+    assert _depart(simulateur, carriere).motif == "enfant_invalide"
+    resultat, _ = _pension(simulateur, carriere)
+    assert resultat.liquidation_ouverte
+    assert resultat.trimestres_requis == 170
+
+
+def test_reunies_apres_soixante_ans_la_duree_de_la_generation(simulateur):
+    """Relecture sur Fable 5.2. Le deuxième alinéa du VI de l'article 5 ne vise
+    que qui remplit les conditions « avant l'âge mentionné au troisième alinéa
+    du I », soixante ans : née en 1960, son enfant reconnu invalide en mars
+    2021, à soixante et un ans, partie avant ses soixante-deux ans, elle a la
+    durée de sa génération, 167 trimestres (L. 161-17-3)."""
+    carriere = _invalide(simulateur, 1960, 25.0, 61.5, "1990", "2021-03")
+    assert _depart(simulateur, carriere).motif == "enfant_invalide"
+    resultat, _ = _pension(simulateur, carriere)
+    assert resultat.liquidation_ouverte
+    assert resultat.trimestres_requis == 167
+
+
+def test_partie_apres_son_age_la_mere_n_a_pas_le_minimum_sans_condition(simulateur):
+    """Relecture sur Fable 5.2. Le minimum garanti est dû sans condition « si la
+    liquidation intervient [...] pour les motifs prévus aux 2° à 5° du I de
+    l'article L. 24 » (L. 17) : partie à soixante-deux ans et demi, après son
+    âge légal, la mère d'un enfant invalide liquide au 1° et le minimum garde
+    sa condition de taux plein ; partie à cinquante-cinq ans, au 3°, elle l'a."""
+    apres = _invalide(simulateur, 1958, 25.0, 62.5, "1990", "2012-01", salaire=0.4)
+    _, pension = _pension(simulateur, apres)
+    assert "porté au minimum garanti" not in pension.detail
+    avant = _invalide(simulateur, 1958, 25.0, 55.0, "1990", "2012-01", salaire=0.4)
+    _, pension = _pension(simulateur, avant)
+    assert "porté au minimum garanti" in pension.detail

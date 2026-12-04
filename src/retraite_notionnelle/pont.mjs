@@ -2000,6 +2000,7 @@ const FAITS_DE_LA_CARRIERE = Object.freeze({
   emploi_retraite: "emploiRetraite",
   retraite_progressive: "retraiteProgressive",
   naissances_des_enfants: "naissancesDesEnfants",
+  enfant_invalide: "enfantInvalide",
   annees_declarees: "anneesDeclarees",
   conjoint: "conjoint",
   ex_conjoints: "exConjoints",

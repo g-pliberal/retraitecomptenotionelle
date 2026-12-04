@@ -82,6 +82,10 @@ const BENEFICIAIRES_DES_PARENTS = ["mere"];
  */
 const CALCULS_DES_PARENTS = ["annee_des_conditions", "loi_du_9_novembre_2010"];
 
+/** Les deux motifs du départ : les trois enfants, l'enfant invalide à 80 %. */
+export const MOTIF_TROIS_ENFANTS = "trois_enfants";
+export const MOTIF_ENFANT_INVALIDE = "enfant_invalide";
+
 /**
  * Les régimes dont les années comptent aux quinze ans de services du parent :
  * les trois du code des pensions, et les pensions civiles d'avant 1948.
@@ -466,11 +470,13 @@ export function dureeRequise(moteur, periode, carriere) {
   // soixante ans l'année de ses soixante ans, d'avant la loi du 14 avril 2023.
   const parent = departParentTroisEnfants(moteur, periode, carriere);
   if (parent !== null) {
-    const lue = dureeDeLAnnee(moteur, periode, anneeOuvertureDesDroits(
-      moteur, periode, carriere,
-      (carriere.age_liquidation !== null && carriere.age_liquidation !== undefined)
-        ? carriere.anneeLiquidation : 9999,
-    ));
+    const lue = parent.motif === MOTIF_ENFANT_INVALIDE
+      ? dureeDuParentDUnEnfantInvalide(moteur, periode, carriere, parent)
+      : dureeDeLAnnee(moteur, periode, anneeOuvertureDesDroits(
+        moteur, periode, carriere,
+        (carriere.age_liquidation !== null && carriere.age_liquidation !== undefined)
+          ? carriere.anneeLiquidation : 9999,
+      ));
     if (lue !== null) {
       return [lue[0], lue[1] === null || lue[1] === undefined
         ? parent.fiabilite : Math.min(lue[1], parent.fiabilite)];
@@ -564,6 +570,33 @@ export function dureeRequiseAvantSoixanteAns(moteur, periode, carriere, derogati
       ouverture.rang, carriere.dateLiquidation.rang));
   }
   if ((militaire !== null || carriereLongue) && ouverture.rang >= DUREE_XXIV_C_DEPUIS.rang) {
+    return moteur.dureesRequisesAvantSoixanteAns.depuis2023(ouverture);
+  }
+  return dureeDeLAnnee(moteur, periode, ouverture.annee);
+}
+
+/**
+ * La durée du parent d'un enfant invalide qui réunit ses conditions avant
+ * soixante ans : celle « exigée des fonctionnaires atteignant l'âge mentionné
+ * au même troisième alinéa [soixante ans] l'année à compter de laquelle la
+ * liquidation peut intervenir » (loi n° 2003-775, article 5, VI, deuxième
+ * alinéa, que l'article 17 de la loi n° 2010-1330 ajoute ; L. 13, III, du code
+ * des pensions de 2014 à 2023) ; à compter du 1er septembre 2023, celle du C,
+ * 2°, du XXIV de l'article 10 de la loi n° 2023-270, au mois des conditions.
+ * Null à soixante ans ou plus : la durée de sa génération.
+ *
+ * @returns {[number, number|null] | null}
+ */
+function dureeDuParentDUnEnfantInvalide(moteur, periode, carriere, parent) {
+  if (parent.ageOuverture >= AGE_DUREE_A_L_OUVERTURE) {
+    return null;
+  }
+  let ouverture = carriere.moisDeLAnniversaire(parent.ageOuverture);
+  if (carriere.age_liquidation !== null && carriere.age_liquidation !== undefined) {
+    ouverture = DateMois.depuisRang(Math.min(
+      ouverture.rang, carriere.dateLiquidation.rang));
+  }
+  if (ouverture.rang >= DUREE_XXIV_C_DEPUIS.rang) {
     return moteur.dureesRequisesAvantSoixanteAns.depuis2023(ouverture);
   }
   return dureeDeLAnnee(moteur, periode, ouverture.annee);
@@ -804,10 +837,12 @@ export function droitMilitaire(moteur, periode, carriere) {
  * l'ancien calcul que garde la loi du 9 novembre 2010, celle des soixante ans,
  * ou de l'âge de la catégorie active (article 44, IV). L'interruption
  * d'activité pour chaque enfant est présumée de la mère seule ; le militaire
- * en est écarté. Voir le Python.
+ * en est écarté. Le parent d'un enfant de plus d'un an invalide à 80 % a le
+ * même départ (même 3°), sans la limite de 2012, à l'année de ses conditions
+ * (`motif` : `enfant_invalide`) ; à la première des deux qui s'ouvre.
  *
  * @returns {{ageOuverture: number, anneeDesParametres: number,
- *   ancienCalcul: boolean, version: string, fiabilite: number} | null}
+ *   ancienCalcul: boolean, motif: string, version: string, fiabilite: number} | null}
  */
 export function departParentTroisEnfants(moteur, periode, carriere) {
   if (!REGIMES_CODE_DES_PENSIONS.has(periode.regime)) {
@@ -836,9 +871,9 @@ export function departParentTroisEnfants(moteur, periode, carriere) {
   if (carriere.sexe !== "F") {
     return null;
   }
-  const enfants = Number(parametres.enfants);
-  const naissances = carriere.naissancesDesEnfants.map(([, naissance]) => naissance).sort();
-  if (naissances.length < enfants) {
+  if (carriere.naissancesDesEnfants.length < Number(parametres.enfants)
+      && ((parametres.enfant_invalide_depuis ?? null) === null
+        || carriere.enfantInvalide === null)) {
     return null;
   }
   if (droitMilitaire(moteur, periode, carriere) !== null) {
@@ -850,22 +885,35 @@ export function departParentTroisEnfants(moteur, periode, carriere) {
   if (services === null) {
     return null;
   }
-  // Le mois où les deux conditions sont réunies : la dernière des deux.
-  const naissance = naissances[enfants - 1];
-  const enfant = new DateMois(Number(naissance.slice(0, 4)), Number(naissance.slice(5, 7)));
-  const reunies = enfant.rang > services.rang ? enfant : services;
-  const avant = parametres.conditions_reunies_avant ?? null;
-  if (avant !== null && reunies.rang >= new DateMois(
-    Number(avant.slice(0, 4)), Number(avant.slice(5, 7))).rang) {
+  const fiabilite = fiabiliteDepuisTexte(parametres.fiabilite);
+  const trois = troisEnfantsReunis(carriere, parametres, services);
+  const invalide = enfantInvalideReuni(carriere, parametres, services, dateEffet);
+  // Le premier des deux qui réunit les conditions ; à égalité, les trois
+  // enfants. Mais hors de l'ancien calcul, l'enfant invalide d'abord : la mère
+  // remplit le 3° permanent, quand le III de l'article 44 n'est qu'une
+  // possibilité conservée « par dérogation », et son IV, l'année des soixante
+  // ans, ne vise que les fonctionnaires « mentionnés au III ».
+  if (invalide !== null && (trois === null || invalide.rang < trois.rang
+      || (calcul === "loi_du_9_novembre_2010"
+        && !ancienCalculDesParents(moteur, periode, carriere, parametres, dateEffet)))) {
+    // L'année des conditions, pour la durée (loi n° 2003-775, article 5, VI,
+    // deuxième alinéa, depuis la loi du 9 novembre 2010) et la décote
+    // (article 66, II et III) ; l'ancien minimum garanti avant 2011.
+    return {
+      ageOuverture: carriere.ageAu(invalide), anneeDesParametres: invalide.annee,
+      ancienCalcul: parametres.calcul === "annee_des_conditions",
+      motif: MOTIF_ENFANT_INVALIDE, version: version.id, fiabilite,
+    };
+  }
+  if (trois === null) {
     return null;
   }
-  const fiabilite = fiabiliteDepuisTexte(parametres.fiabilite);
-  const age = carriere.ageAu(reunies);
+  const age = carriere.ageAu(trois);
   if (calcul === "annee_des_conditions"
       || ancienCalculDesParents(moteur, periode, carriere, parametres, dateEffet)) {
     return {
-      ageOuverture: age, anneeDesParametres: reunies.annee, ancienCalcul: true,
-      version: version.id, fiabilite,
+      ageOuverture: age, anneeDesParametres: trois.annee, ancienCalcul: true,
+      motif: MOTIF_TROIS_ENFANTS, version: version.id, fiabilite,
     };
   }
   const ages = parametres.ages_de_l_annee_retenue;
@@ -878,9 +926,55 @@ export function departParentTroisEnfants(moteur, periode, carriere) {
     ageOuverture: age,
     anneeDesParametres: carriere.annee_naissance + Number(ages[classement]),
     ancienCalcul: false,
+    motif: MOTIF_TROIS_ENFANTS,
     version: version.id,
     fiabilite,
   };
+}
+
+/**
+ * Le mois où le parent de trois enfants réunit ses conditions — le dernier
+ * des trois enfants et des quinze ans de services —, s'il les réunit avant
+ * `conditions_reunies_avant` ; null sinon.
+ */
+function troisEnfantsReunis(carriere, parametres, services) {
+  const enfants = Number(parametres.enfants);
+  const naissances = carriere.naissancesDesEnfants.map(([, naissance]) => naissance).sort();
+  if (naissances.length < enfants) {
+    return null;
+  }
+  const naissance = naissances[enfants - 1];
+  const enfant = new DateMois(Number(naissance.slice(0, 4)), Number(naissance.slice(5, 7)));
+  const reunies = enfant.rang > services.rang ? enfant : services;
+  const avant = parametres.conditions_reunies_avant ?? null;
+  if (avant !== null && reunies.rang >= new DateMois(
+    Number(avant.slice(0, 4)), Number(avant.slice(5, 7))).rang) {
+    return null;
+  }
+  return reunies;
+}
+
+/**
+ * Le mois où le parent d'un enfant invalide réunit ses conditions — l'enfant
+ * de plus d'un an invalide à 80 % (`Carriere.enfantInvalide`) et les quinze
+ * ans de services —, quand la version de la date d'effet ouvre ce départ
+ * (`enfant_invalide_depuis`) et qu'elles le sont au plus tard au départ : « Les
+ * conditions d'ouverture du droit liées à l'enfant doivent être remplies à la
+ * date de la demande de pension » (L. 24, I, 3°, depuis 2011). Null sinon.
+ */
+function enfantInvalideReuni(carriere, parametres, services, dateEffet) {
+  const depuis = parametres.enfant_invalide_depuis ?? null;
+  const enfant = carriere.enfantInvalide;
+  if (depuis === null || enfant === null
+      || (dateEffet !== null && String(depuis) > dateEffet)) {
+    return null;
+  }
+  const reunies = enfant.rang > services.rang ? enfant : services;
+  if (dateEffet !== null && reunies.rang > new DateMois(
+    Number(dateEffet.slice(0, 4)), Number(dateEffet.slice(5, 7))).rang) {
+    return null;
+  }
+  return reunies;
 }
 
 /**
@@ -1969,12 +2063,13 @@ export function ageAnnulationBanqueDeFrance(moteur, periode, carriere) {
  * plus tôt à la liquidation, et c'est cette année-là qui vaut. Le parent de
  * trois enfants les réunit l'année de ses conditions, quand elle précède son
  * âge d'ouverture ; hors de l'ancien calcul, c'est l'année de ses soixante ans,
- * ou de l'âge de sa catégorie active, même postérieure à sa liquidation.
+ * ou de l'âge de sa catégorie active, même postérieure à sa liquidation. Le
+ * parent d'un enfant invalide les réunit toujours l'année de ses conditions.
  */
 export function anneeOuvertureDesDroits(moteur, periode, carriere, anneeLiquidation) {
   const parent = departParentTroisEnfants(moteur, periode, carriere);
   if (parent !== null) {
-    if (!parent.ancienCalcul) {
+    if (!parent.ancienCalcul && parent.motif !== MOTIF_ENFANT_INVALIDE) {
       return parent.anneeDesParametres;
     }
     if (parent.ageOuverture < ageOuverture(moteur, periode, carriere, true, false)) {

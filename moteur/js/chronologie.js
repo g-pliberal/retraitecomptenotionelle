@@ -1229,6 +1229,38 @@ export function avecProlongationsDeLaCharge(chronologie, declarees) {
   return { ...chronologie, faits };
 }
 
+/**
+ * La chronologie, et l'invalidité à 80 % des enfants que la saisie déclare
+ * (L. 24, I, 3°, du code des pensions) : une copie, où chaque déclaration — le
+ * rang de l'`enfant`, dont la naissance est dite, et `depuis` quand il est
+ * invalide, au plus tôt à sa naissance, ou rien, depuis sa naissance —
+ * devient une décision médicale de l'enfant, `invalidite_80`, sans fin, après
+ * les autres faits. Voir `avec_enfants_invalides` du Python.
+ */
+export function avecEnfantsInvalides(chronologie, declarees) {
+  const faits = (chronologie.faits ?? []).map((f) => ({ ...f }));
+  declarees.forEach((declaree, i) => {
+    const enfant = `enfant_${declaree.enfant}`;
+    const naissance_ = faits.find((f) => f.sorte === "naissance" && f.personne === enfant);
+    if (!naissance_) {
+      throw new Error(`l'invalidité de ${enfant}, qui n'a pas de naissance dite`);
+    }
+    let debut = naissance_.debut;
+    if (declaree.depuis !== null && declaree.depuis !== undefined) {
+      const [date, precision] = dateDeclaree(declaree.depuis, `l'invalidité de ${enfant}`);
+      // Comparée à la naissance à la précision où elle est dite.
+      const longueur = { annee: 4, mois: 7, jour: 10 }[precision];
+      if (date.slice(0, longueur) < naissance_.debut.slice(0, longueur)) {
+        throw new Error(`l'invalidité de ${enfant} reconnue le ${date}, avant sa naissance`);
+      }
+      debut = date > naissance_.debut ? date : naissance_.debut;
+    }
+    faits.push(fait(`invalidite_${i + 1}`, enfant, "decision_medicale", debut, null,
+      { decision: "invalidite_80" }));
+  });
+  return { ...chronologie, faits };
+}
+
 // -- compléter : les présomptions ------------------------------------------------
 
 /**
@@ -1470,6 +1502,15 @@ export function retraiteProgressive(chronologie, personne) {
 export function decisionMedicale(chronologie, personne, decision) {
   return faitsDe(chronologie, personne, "decision_medicale")
     .find((f) => f.attributs.decision === decision) ?? null;
+}
+
+/**
+ * Le jour depuis lequel l'enfant `personne` est atteint d'une invalidité égale
+ * ou supérieure à 80 % (la décision médicale `invalidite_80`), s'il est dit.
+ * Voir `invalidite_de_l_enfant` du Python.
+ */
+export function invaliditeDeLEnfant(chronologie, personne) {
+  return decisionMedicale(chronologie, personne, "invalidite_80")?.debut ?? null;
 }
 
 /**

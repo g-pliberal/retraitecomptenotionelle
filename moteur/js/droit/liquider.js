@@ -1242,9 +1242,13 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
           ? durees.servicesEffectifs(membres)
           : (auJour ? numerateur : cumulPlafonne("services", membres)),
         // La pension liquidée pour invalidité a le minimum garanti sans
-        // condition de taux plein, et le c de L. 17 sous quinze ans.
+        // condition de taux plein, et le c de L. 17 sous quinze ans ; celle
+        // du parent d'un enfant invalide, « pour les motifs prévus aux 2° à
+        // 5° du I de l'article L. 24 », aussi (L. 17, depuis 2011).
         ouvert: pourInvalidite !== null
           || ancienDroit
+          || (parent !== null && parent.motif === ouvrir.MOTIF_ENFANT_INVALIDE
+            && ageLiquidation < ageOuverturePeriode - 1e-9)
           || trimestresDecote <= 0
           || trimestres + majorationsEmplois + ecartAuJour >= requis - 1e-9
           || (minoration > 0 && ageAnnulation !== null

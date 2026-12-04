@@ -1108,6 +1108,7 @@ export class Carriere {
     this.lignes_apres_depart = [...lignes_apres_depart];
     this.au_deces = au_deces;
     this._naissancesDesEnfants = undefined;
+    this._enfantInvalide = undefined;
     this._origineDesAges = undefined;
     this._conjoint = undefined;
     this._exConjoints = undefined;
@@ -1562,6 +1563,36 @@ export class Carriere {
       this._naissancesDesEnfants = naissances;
     }
     return this._naissancesDesEnfants;
+  }
+
+  /**
+   * Le premier mois où l'un des enfants est « âgé de plus d'un an et atteint
+   * d'une invalidité égale ou supérieure à 80 % » (L. 24, I, 3°, du code des
+   * pensions) au premier jour : le mois qui suit son premier anniversaire, ou
+   * celui où son invalidité court dès le premier ; null sans enfant invalide.
+   */
+  get enfantInvalide() {
+    if (this._enfantInvalide === undefined) {
+      let premier = null;
+      for (const [enfant, naissance] of this.naissancesDesEnfants) {
+        const depuis = chrono.invaliditeDeLEnfant(this.chronologie, enfant);
+        if (depuis === null) {
+          continue;
+        }
+        const unAn = new DateMois(Number(naissance.slice(0, 4)) + 1,
+          Number(naissance.slice(5, 7))).plusMois(1);
+        let invalide = new DateMois(Number(depuis.slice(0, 4)), Number(depuis.slice(5, 7)));
+        if (Number(depuis.slice(8, 10)) > 1) {
+          invalide = invalide.plusMois(1);
+        }
+        const mois = invalide.rang > unAn.rang ? invalide : unAn;
+        if (premier === null || mois.rang < premier.rang) {
+          premier = mois;
+        }
+      }
+      this._enfantInvalide = premier;
+    }
+    return this._enfantInvalide;
   }
 
   /**
@@ -2391,14 +2422,16 @@ export class Carriere {
     periodes_assimilees = [],
     reversion_agricole = null,
     prolongations_de_la_charge = [],
+    enfants_invalides = [],
   }) {
-    const chronologie = preparer(chrono.avecProlongationsDeLaCharge(
+    const chronologie = preparer(chrono.avecEnfantsInvalides(chrono.avecProlongationsDeLaCharge(
       chrono.avecPeriodesAssimilees(chrono.duReleve({
         annee_naissance, sexe, releve, age_liquidation, mois_naissance,
         nombre_enfants, part_primes, naissances_enfants, jour_naissance,
         presomptions: macro.paquet.presomptions, conjoint, deces, retraite_progressive,
         emploi_retraite, demandes_de_pension, invalidite, etranger, reversion_agricole,
-      }), periodes_assimilees), prolongations_de_la_charge), macro.paquet.presomptions);
+      }), periodes_assimilees), prolongations_de_la_charge), enfants_invalides),
+    macro.paquet.presomptions);
     return Carriere.depuisChronologie(chronologie, macro, chrono.ASSURE, identifiant);
   }
 
@@ -2441,7 +2474,9 @@ export class Carriere {
    * ``outre_mer`` (une `Map`), au département d'outre-mer où l'assuré a
    * travaillé, que portent de même toutes ses activités de l'année ;
    * ``prolongations_de_la_charge``, les études, l'apprentissage et l'infirmité
-   * des enfants, que `avecProlongationsDeLaCharge` reçoit.
+   * des enfants, que `avecProlongationsDeLaCharge` reçoit ;
+   * ``enfants_invalides``, l'invalidité à 80 % des enfants, que
+   * `avecEnfantsInvalides` reçoit.
    *
    * **Une activité CUMULÉE ne remplace pas, elle s'ajoute** : un métier qui
    * porte `cumul: true` court de `age_debut` à `age_fin` (ou jusqu'à la
@@ -2476,8 +2511,9 @@ export class Carriere {
     prolongations_de_la_charge = [],
     outre_mer = null,
     assurance_volontaire = [],
+    enfants_invalides = [],
   }) {
-    const chronologie = preparer(chrono.avecProlongationsDeLaCharge(
+    const chronologie = preparer(chrono.avecEnfantsInvalides(chrono.avecProlongationsDeLaCharge(
       chrono.avecPeriodesAssimilees(chrono.avecAssuranceVolontaire(chrono.duParcours({
         annee_naissance, sexe, metiers, age_liquidation, mois_naissance,
         profil_carriere, interruptions, temps_partiel, nombre_enfants, part_primes,
@@ -2487,7 +2523,7 @@ export class Carriere {
         dispenses, reversion_agricole, outre_mer,
       }), assurance_volontaire.map((periode) => ({
         ...periode, affiliation: ASSURANCE_VOLONTAIRE }))), periodes_assimilees),
-      prolongations_de_la_charge), macro.paquet.presomptions);
+      prolongations_de_la_charge), enfants_invalides), macro.paquet.presomptions);
     return Carriere.depuisChronologie(chronologie, macro, chrono.ASSURE, identifiant);
   }
 

@@ -1028,6 +1028,16 @@ export function formulaire(saisie, contexte, comparaison = null) {
       + "l'ordre des naissances, la sienne dite, son motif (etudes, apprentissage "
       + "ou infirmite) et le mois où ses études ou son apprentissage cessent, "
       + "s'ils cessent avant."),
+    // L'ENFANT INVALIDE À 80 % (L. 24, I, 3°) : facultatif, et des seuls
+    // enfants dont la naissance est dite.
+    g.champ("enfant_invalide", "Enfant invalide à 80 % ou plus",
+      saisie.enfant_invalide, "facultatif : « 2:2006-04 », ou « 2 » depuis sa naissance",
+      "text", { autocomplete: "off", spellcheck: "false" },
+      "La mère fonctionnaire d'un enfant de plus d'un an invalide à 80 % ou plus "
+      + "part à tout âge après quinze ans de services, et la maîtresse du privé "
+      + "touche alors l'avantage temporaire de l'État. Dites son rang dans "
+      + "l'ordre des naissances, la sienne dite, et le mois où son invalidité "
+      + "est reconnue, s'il ne l'est pas depuis sa naissance."),
     g.champ("interruptions", "Interruptions", saisie.interruptions,
       "« 1995:1999:education_enfant », séparées par des virgules"),
     // LE TEMPS PARTIEL (action 136, étape 3 ; fiche temps_partiel_fonction_publique) :

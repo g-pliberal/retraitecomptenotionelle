@@ -2306,3 +2306,58 @@ def test_le_formulaire_date_les_pensions_que_la_carriere_porte(champs, pensions)
     assert "Saisie refusée" not in corps
     assert 'id="progressive"' in corps, "le bloc des dates des pensions manque"
     assert re.findall(r'<input type="date" id="demande_(\w+)"', corps) == pensions
+
+
+#: Une mère de deux enfants, dont le cadet est invalide à 80 % depuis 2006, et
+#: l'aîné depuis sa naissance.
+_INVALIDE = {"naissance": "1960", "sexe": "F", "enfants": "2", "naissances": "1990-03, 1993",
+             "enfant_invalide": " 2:2006-04 , 1 "}
+
+
+def test_la_saisie_dit_l_enfant_invalide_et_depuis_quand(saisies):
+    """L'enfant invalide à 80 % ouvre la pension du parent fonctionnaire à tout
+    âge (L. 24, I, 3°) et dispense le maître du privé de l'âge de l'avantage
+    temporaire : le champ « enfant_invalide » dit, pour chaque enfant dont la
+    naissance est dite, son rang et le mois où son invalidité est reconnue,
+    ou rien s'il l'est depuis sa naissance. La carrière que le portage bâtit
+    en porte les faits (``invalidite_de_l_enfant``) ; l'adresse et le
+    formulaire le gardent tel qu'il est écrit."""
+    carriere = saisies.carriere(_INVALIDE)
+    assert [chronologie.invalidite_de_l_enfant(carriere.chronologie, enfant)
+            for enfant in ("enfant_1", "enfant_2")] == ["1990-03-01", "2006-04-01"]
+    ecrit = _INVALIDE["enfant_invalide"].strip()
+    assert dict(parse_qsl(saisie_du_portage(_INVALIDE).requete()))["enfant_invalide"] == ecrit
+    sans = {cle: valeur for cle, valeur in _INVALIDE.items() if cle != "enfant_invalide"}
+    assert "enfant_invalide" not in dict(parse_qsl(saisie_du_portage(sans).requete()))
+    assert chronologie.invalidite_de_l_enfant(saisies.carriere(sans).chronologie,
+                                              "enfant_1") is None
+    champ = re.search(r'<input[^>]*name="enfant_invalide"[^>]*>',
+                      rendre("/simuler", _INVALIDE)[1])
+    assert champ, "le formulaire ne demande pas l'enfant invalide"
+    assert f'value="{html.escape(ecrit)}"' in champ.group(0)
+
+
+@pytest.mark.parametrize("invalide, motif", [
+    ("1:2006:04", "« 1:2006:04 » : attendu en rang ou rang:depuis, par exemple 2:2006-04."),
+    ("x", "« x » : attendu en rang ou rang:depuis, par exemple 2:2006-04."),
+    ("0", "« 0 » : vous déclarez 2 enfants."),
+    ("3:2006", "« 3:2006 » : vous déclarez 2 enfants."),
+    ("1:2006-13", "« 1:2006-13 » : depuis quand, attendu en AAAA, AAAA-MM ou AAAA-MM-JJ, "
+                  "par exemple 2006-04."),
+    ("1:1989", "« 1:1989 » : il l'est avant sa naissance."),
+    ("1, 1:2000", "« 1:2000 » : l'enfant n° 1 est déjà dit."),
+])
+def test_un_enfant_invalide_mal_dit_est_refuse(invalide, motif):
+    """Chaque entrée se refuse avec ce qui ne va pas : sa forme, un rang hors
+    des enfants déclarés, une date illisible ou qui précède la naissance, un
+    enfant dit deux fois."""
+    with pytest.raises(ErreurSite, match=refus_de_la_saisie(
+            re.escape(f"Enfant invalide à 80 % {motif}"))):
+        saisie_du_portage({**_INVALIDE, "enfant_invalide": invalide})
+
+
+def test_l_enfant_invalide_attend_sa_naissance_dite():
+    with pytest.raises(ErreurSite, match=refus_de_la_saisie(re.escape(
+            "Enfant invalide à 80 % « 2 » : dites d'abord sa naissance, dans "
+            "« Naissance des enfants »."))):
+        saisie_du_portage({**_INVALIDE, "naissances": "1990-03", "enfant_invalide": "2"})

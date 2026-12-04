@@ -529,6 +529,14 @@ def _cas() -> list[dict]:
         "statut": "fonctionnaire_etat", "naissance": "1964-10-09",
         "debut": "1985-01", "liquidation": "2028-10",
     }))
+    # Le 4 décembre 2026, la mère d'un enfant invalide à 80 % (L. 24, I, 3°) :
+    # née le 15 janvier 1965, fonctionnaire de l'État depuis 1990, son enfant
+    # né en mars 1995 reconnu invalide en juin 2013, partie à cinquante ans.
+    cas.append(("fonction_publique_mere_d_un_enfant_invalide", {
+        "statut": "fonctionnaire_etat", "naissance": "1965-01-15", "sexe": "F",
+        "debut": "1990-01", "liquidation": "50", "enfants": "1", "naissances": "1995-03",
+        "enfant_invalide": "1:2013-06",
+    }))
     # Un âge saisi, et non une date : le cadre né le 15 décembre qui part à
     # soixante-quatre ans change d'année de départ.
     cas.append(("jour_decembre_depart_a_un_age", {

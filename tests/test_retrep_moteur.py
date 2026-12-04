@@ -544,3 +544,41 @@ def test_le_maitre_handicape_part_au_taux_plein_du_regime_general(s):
     assert not _servis(resultat)
     assert _departs(s, carriere) == [(DateMois(2015, 2), set(), "depart")]
     assert resultat.taux_liquidation == pytest.approx(0.5)
+
+
+# La mère d'un enfant invalide à 80 %. De 1982 à 2006, les conditions d'âge ne
+# sont pas opposables « Aux femmes et aux mères de famille, Soit lorsqu'elles
+# sont mères [...] d'un enfant vivant âgé de plus d'un an et atteint d'une
+# invalidité égale ou supérieure à 80 p. 100 » (décret n° 80-7, article 2,
+# troisième alinéa) ; depuis le 29 juillet 2006, à qui remplit les conditions
+# du 3° du I de L. 24 (R. 914-121, 2°, et R. 914-123), lues sur l'enseignante
+# publique que serait la maîtresse (fiche depart_anticipe_parents_trois_enfants).
+
+
+def _mere_d_un_invalide(s, naissance: int, depart: float, enfant: str, depuis):
+    return _mere(s, naissance, 25.0, depart, [enfant],
+                 enfants_invalides=[{"enfant": 1, "depuis": depuis}])
+
+
+def test_la_mere_d_un_enfant_invalide_part_a_cinquante_ans_en_1995(s):
+    # Née en janvier 1945, maîtresse depuis 25 ans, son enfant né en 1975
+    # invalide depuis sa naissance : partie à 50 ans en février 1995
+    # (version `decret_de_1993`), l'avantage court jusqu'au taux plein du
+    # régime général, à 65 ans, en février 2010. Sans l'invalidité, rien.
+    avantage = _avantage(s.scenario_actuel.calculer(
+        _mere_d_un_invalide(s, 1945, 50.0, "1975-03", None)))
+    assert (avantage.debut, avantage.fin) == (DateMois(1995, 2), DateMois(2010, 2))
+    assert avantage.paliers[0].taux == pytest.approx(1.0)
+    assert not _servis(s.scenario_actuel.calculer(_mere(s, 1945, 25.0, 50.0, ["1975-03"])))
+
+
+def test_depuis_2011_l_enfant_invalide_dispense_sans_la_limite_de_2012(s):
+    # Née en janvier 1965, maîtresse depuis 25 ans, son enfant né en mars
+    # 1995 reconnu invalide en juin 2013 : partie à 50 ans en février 2015,
+    # l'avantage s'ouvre, quand un troisième enfant né en 2012 n'ouvre rien.
+    avantage = _avantage(s.scenario_actuel.calculer(
+        _mere_d_un_invalide(s, 1965, 50.0, "1995-03", "2013-06")))
+    assert avantage.debut == DateMois(2015, 2)
+    # L'invalidité reconnue après le départ ne dispense de rien.
+    assert not _servis(s.scenario_actuel.calculer(
+        _mere_d_un_invalide(s, 1965, 50.0, "1995-03", "2016-01")))

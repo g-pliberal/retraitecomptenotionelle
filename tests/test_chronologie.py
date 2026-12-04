@@ -520,6 +520,67 @@ def test_une_prolongation_de_la_charge_mal_declaree_est_refusee(declaree, messag
                                                     [declaree])
 
 
+def test_l_enfant_invalide_a_80_pour_cent_est_un_fait_de_l_enfant(macro):
+    """L'enfant « âgé de plus d'un an et atteint d'une invalidité égale ou
+    supérieure à 80 % » (L. 24, I, 3°, du code des pensions) ouvre la pension
+    de son parent fonctionnaire à tout âge : la saisie dit son rang et depuis
+    quand, ou rien s'il l'est depuis sa naissance ; la chronologie en fait une
+    décision médicale de l'enfant, `invalidite_80`, sans fin, que
+    :func:`chronologie.invalidite_de_l_enfant` relit. La carrière en tire le
+    premier mois où l'un des enfants remplit les deux conditions
+    (``enfant_invalide``) : le mois qui suit son premier anniversaire, à
+    « plus d'un an », ou celui où son invalidité est reconnue."""
+    declarees = [{"enfant": 2, "depuis": "1996-05"}, {"enfant": 1, "depuis": None}]
+    construite = chronologie.du_parcours(**TROIS_ENFANTS)
+    avec = chronologie.completer(chronologie.avec_enfants_invalides(construite, declarees))
+    assert chronologie.controler(avec) == []
+    assert [(f["id"], f["personne"], f["sorte"], f["debut"], f["fin"], f["attributs"],
+             f["origine"]) for f in avec["faits"] if f["id"].startswith("invalidite_")] == [
+        ("invalidite_1", "enfant_2", "decision_medicale", "1996-05-01", None,
+         {"decision": "invalidite_80"}, "declare"),
+        ("invalidite_2", "enfant_1", "decision_medicale", "1990-03-01", None,
+         {"decision": "invalidite_80"}, "declare")]
+    assert [chronologie.invalidite_de_l_enfant(avec, enfant)
+            for enfant in ("enfant_1", "enfant_2", "enfant_3")] == [
+        "1990-03-01", "1996-05-01", None]
+    assert chronologie.avec_enfants_invalides(construite, []) == construite
+    sans = chronologie.completer(construite)
+    assert (Carriere.depuis_chronologie(avec, macro).lignes
+            == Carriere.depuis_chronologie(sans, macro).lignes)
+
+    # Les constructeurs de la carrière les reçoivent, d'un parcours ou d'un
+    # relevé ; l'aîné, né en mars 1990, invalide depuis sa naissance, a plus
+    # d'un an le 1er avril 1991.
+    parcours = Carriere.depuis_parcours(macro=macro, **TROIS_ENFANTS,
+                                        enfants_invalides=declarees)
+    assert parcours.chronologie == avec
+    from retraite_notionnelle.calendrier import DateMois
+    assert facade.fait(parcours, "enfant_invalide") == DateMois(1991, 4)
+    seul_le_cadet = Carriere.depuis_parcours(macro=macro, **TROIS_ENFANTS,
+                                             enfants_invalides=declarees[:1])
+    assert facade.fait(seul_le_cadet, "enfant_invalide") == DateMois(1996, 5)
+    assert facade.fait(Carriere.depuis_parcours(macro=macro, **TROIS_ENFANTS),
+                       "enfant_invalide") is None
+    releve = Carriere.depuis_releve(
+        annee_naissance=1965, sexe="F", age_liquidation=64.0, macro=macro,
+        releve=[LigneRelevee(annee=1987, affiliation="salarie_prive", revenu=20000.0)],
+        nombre_enfants=1, naissances_enfants=["1990-03"],
+        enfants_invalides=[{"enfant": 1, "depuis": "2001"}])
+    assert facade.fait(releve, "enfant_invalide") == DateMois(2001, 1)
+
+
+@pytest.mark.parametrize("declaree, message", [
+    ({"enfant": 3, "depuis": None}, "l'invalidité de enfant_3, qui n'a pas de naissance dite"),
+    ({"enfant": 1, "depuis": "1989-12"},
+     "l'invalidité de enfant_1 reconnue le 1989-12-01, avant sa naissance"),
+    ({"enfant": 1, "depuis": "1999-13"}, "l'invalidité de enfant_1 impossible"),
+])
+def test_un_enfant_invalide_mal_declare_est_refuse(declaree, message):
+    with pytest.raises(ValueError, match=message):
+        chronologie.avec_enfants_invalides(chronologie.du_parcours(**TROIS_ENFANTS),
+                                           [declaree])
+
+
 def test_une_carriere_construite_ligne_a_ligne_recoit_sa_chronologie():
     """Sans périodes : sa naissance, ses enfants et son départ, et les
     présomptions qui les complètent."""

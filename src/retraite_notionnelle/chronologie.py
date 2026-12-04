@@ -1168,6 +1168,38 @@ def avec_prolongations_de_la_charge(chronologie: dict, declarees: list | tuple) 
     return {**chronologie, "faits": faits}
 
 
+def avec_enfants_invalides(chronologie: dict, declarees: list | tuple) -> dict:
+    """La chronologie, et l'invalidité à 80 % des enfants que la saisie
+    déclare (L. 24, I, 3°, du code des pensions) : une copie, où chaque
+    déclaration devient une décision médicale de l'enfant, ``invalidite_80``,
+    sans fin, dans l'ordre, après les autres faits, que
+    :func:`invalidite_de_l_enfant` relit.
+
+    Chaque déclaration est une table : le rang de l'``enfant``, dont la
+    naissance est dite, et ``depuis`` quand il est invalide, une année, un mois
+    ou un jour (:func:`date_declaree`), au plus tôt à sa naissance — sans elle,
+    depuis sa naissance."""
+    faits = [dict(f) for f in chronologie.get("faits") or []]
+    for rang, declaree in enumerate(declarees, 1):
+        enfant = f"enfant_{declaree.get('enfant')}"
+        naissance = next((f for f in faits if f["sorte"] == "naissance"
+                          and f["personne"] == enfant), None)
+        if naissance is None:
+            raise ValueError(f"l'invalidité de {enfant}, qui n'a pas de naissance dite")
+        debut = naissance["debut"]
+        if declaree.get("depuis") is not None:
+            debut, precision = date_declaree(declaree["depuis"], f"l'invalidité de {enfant}")
+            # Comparée à la naissance à la précision où elle est dite.
+            longueur = {"annee": 4, "mois": 7, "jour": 10}[precision]
+            if debut[:longueur] < naissance["debut"][:longueur]:
+                raise ValueError(f"l'invalidité de {enfant} reconnue le {debut}, "
+                                 "avant sa naissance")
+            debut = max(debut, naissance["debut"])
+        faits.append(fait(f"invalidite_{rang}", enfant, "decision_medicale", debut, None,
+                          {"decision": "invalidite_80"}))
+    return {**chronologie, "faits": faits}
+
+
 # -- compléter : les présomptions ------------------------------------------------
 
 @lru_cache(maxsize=None)
@@ -1427,6 +1459,14 @@ def prolongations_de_la_charge(chronologie: dict, personne: str
         elif f["sorte"] == "decision_medicale" and f["attributs"].get("decision") == "infirmite":
             prolongations.append((f["debut"], None))
     return prolongations
+
+
+def invalidite_de_l_enfant(chronologie: dict, personne: str) -> str | None:
+    """Le jour depuis lequel l'enfant ``personne`` est atteint d'une invalidité
+    égale ou supérieure à 80 % (la décision médicale ``invalidite_80``), s'il
+    est dit."""
+    decision = decision_medicale(chronologie, personne, "invalidite_80")
+    return None if decision is None else decision["debut"]
 
 
 def titre(chronologie: dict, personne: str, nom: str) -> dict | None:

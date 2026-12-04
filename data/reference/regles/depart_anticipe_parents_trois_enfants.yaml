@@ -46,7 +46,12 @@ dates_qui_decident:
 # par classement) et `ages_de_l_annee_retenue` (l'âge dont l'année est retenue,
 # par classement : le dernier alinéa du I de l'article 5 de la loi n° 2003-775,
 # puis le I de l'article 22 de la loi n° 2010-1330). Un bénéficiaire, un calcul
-# ou un classement que le moteur ne connaît pas l'arrête.
+# ou un classement que le moteur ne connaît pas l'arrête. `enfant_invalide_depuis`
+# ouvre le même départ à la mère d'un enfant de plus d'un an invalide à 80 %
+# (`Carriere.enfantInvalide`) pour les pensions qui prennent effet à compter de
+# cette date, à quinze ans de services, sans `conditions_reunies_avant`, à l'année
+# des conditions réunies (article 66 de la loi n° 2003-775 ; article 5, VI,
+# deuxième alinéa, depuis la loi n° 2010-1330, article 17).
 versions:
 - id: avant_1982
   statut: supposee
@@ -54,7 +59,14 @@ versions:
     la rédaction de L. 24 d'avant le 2 avril 1982 n'est pas dans l'index LEGI ; on lui
     prête celle de 1982, que le décret n° 65-773 portait déjà pour la CNRACL depuis
     1965 : « Pour les agents du sexe féminin : a) Soit lorsqu'elles sont mères de trois
-    enfants vivants » (article 21, 3°)
+    enfants vivants » (article 21, 3°) ; et la mère « d'un enfant vivant âgé de plus de
+    un an et atteint d'une invalidité égale ou supérieure à 80 p. 100 », que l'article
+    21 ajoute le 18 mars 1973 ; on prête cette date aux trois régimes
+    (`enfant_invalide_depuis`), qu'aucun texte de l'État lu ne donne : R*64 du code
+    des pensions, en vigueur le 29 octobre 1972, porte déjà l'enfant invalide pour
+    les militaires féminins, et l'État l'avait sans doute avant. LEGI ôte l'enfant
+    invalide de l'article 21 du 19 juillet au 31 décembre 1977 (LEGIARTI000006368230),
+    sans doute un artefact de consolidation, que la fiche ne suit pas
   fiabilite: faible
   textes:
   - {id: LEGIARTI000006368228, article: 21, en_vigueur: 1965-09-12}
@@ -74,6 +86,7 @@ versions:
       beneficiaire: mere
       enfants: 3
       services_requis_annees: 15
+      enfant_invalide_depuis: 1973-03-18
       conditions_reunies_avant: null
       calcul: annee_des_conditions
       fiabilite: estimee
@@ -112,6 +125,7 @@ versions:
       beneficiaire: mere
       enfants: 3
       services_requis_annees: 15
+      enfant_invalide_depuis: 1973-03-18
       conditions_reunies_avant: null
       calcul: annee_des_conditions
       fiabilite: moyenne
@@ -164,6 +178,7 @@ versions:
       beneficiaire: mere
       enfants: 3
       services_requis_annees: 15
+      enfant_invalide_depuis: 1973-03-18
       conditions_reunies_avant: null
       calcul: annee_des_conditions
       fiabilite: moyenne
@@ -221,6 +236,7 @@ versions:
       beneficiaire: mere
       enfants: 3
       services_requis_annees: 15
+      enfant_invalide_depuis: 1973-03-18
       conditions_reunies_avant: 2012-01-01
       calcul: loi_du_9_novembre_2010
       ancien_calcul_jusqu_a: 2011-07-01
@@ -240,8 +256,9 @@ approximations:
   effet: non mesuré ; les pères qui ont pris deux mois de congé parental pour chacun
 - ecart: >-
     Les enfants comptent à leur naissance, tous vivants ; ceux que L. 18, II, assimile
-    — adoptés, du conjoint, recueillis et élevés neuf ans — et le départ du parent d'un
-    enfant invalide à 80 % ne sont pas saisis.
+    — adoptés, du conjoint, recueillis et élevés neuf ans — ne sont pas saisis.
+    L'enfant invalide à 80 % se déclare, avec le mois où son invalidité est reconnue
+    (`enfant_invalide`), et l'est jusqu'au départ.
   effet: non mesuré
 - ecart: >-
     Le militaire n'en reçoit rien : sa pension s'ouvre à sa durée de services, et le
@@ -280,7 +297,7 @@ presomptions:
     la demande présentée avant le 1er janvier 2011, qui garde l'ancien calcul à la
     pension prenant effet au plus tard le 1er juillet 2011
 sources:
-  lu_le: 2026-11-12
+  lu_le: 2026-12-04
   prochaine_relecture: 2027-04-30
   lectures_divergentes:
   - >-
@@ -293,6 +310,16 @@ sources:
     12 novembre 2010 écrit « un âge d'ouverture des droits correspondant à la date de
     naissance ». Le modèle suit le texte. Les deux lectures ne diffèrent que de l'âge
     d'annulation de la décote, de un à quatre trimestres, pour les nés de 1956 à 1959.
+  - >-
+    La note FO n° 2011-21 (mise à jour du 21 mars 2012) écrit, pour le parent d'un
+    enfant invalide depuis 2011, « prise en compte de l'année au cours de laquelle
+    l'agent atteint l'âge de 60 ans (catégorie sédentaire) » ; l'article 5, VI,
+    deuxième alinéa, de la loi n° 2003-775 (article 17 de la loi n° 2010-1330) dit la
+    durée « exigée des fonctionnaires atteignant l'âge mentionné au même troisième
+    alinéa l'année à compter de laquelle la liquidation peut intervenir », et
+    l'article 44, IV, ne déplace l'année qu'aux parents de trois enfants. Le modèle
+    suit le texte : l'année des conditions réunies, et la génération qui a soixante
+    ans cette année-là. La pratique du service des retraites de l'État décide.
   - >-
     Destinie 2 ne sert aucune décote à la mère qui garde l'ancien calcul (« jamais de
     décote pour les mères de trois enfants ») ; l'article 66, III, lui oppose celle de
@@ -312,6 +339,25 @@ sources:
     n° 18-16.974) : quand le régime sera lu, dire si la caisse l'applique désormais à
     tout parent de trois enfants qui a ses quinze ans de services avant 2017.
   lectures:
+  - type: legifrance
+    reference: >-
+      le 4 décembre 2026, pour le parent d'un enfant invalide à 80 % : L. 24 du code des
+      pensions, ses rédactions du 2 avril 1982 au 1er septembre 2023 (le 3° du I, « mères
+      de trois enfants vivants [...] ou d'un enfant vivant âgé de plus d'un an et atteint
+      d'une invalidité égale ou supérieure à 80 % » en 1982, au parent depuis le 31
+      décembre 2004, seul depuis le 1er juillet 2011, « Les conditions d'ouverture du
+      droit liées à l'enfant doivent être remplies à la date de la demande de pension
+      ») ; décret n° 65-773, article 21, 3°, sans l'enfant invalide en 1965, avec lui
+      depuis le 18 mars 1973 (LEGIARTI000006368229) ; loi n° 2003-775, article 66, II et
+      III (« Année au cours de laquelle sont réunies les conditions mentionnées au I et
+      au II de l'article L. 24 ») ; loi n° 2010-1330, article 17 (JORFARTI000023022395),
+      qui ajoute au VI de l'article 5 la durée des fonctionnaires qui remplissent les
+      conditions avant l'âge, et article 44, III et IV, qui ne visent que les parents
+      de trois enfants ; L. 17, rédaction du 1er juillet 2011, le minimum garanti « si la
+      liquidation intervient [...] pour les motifs prévus aux 2° à 5° du I de l'article
+      L. 24 » ; décret n° 2010-1734, article 9, 165 trimestres pour les nés en 1953 ;
+      dans l'index LEGI et JORF du dépôt à jour au 30 novembre 2026
+    date: 2026-12-04
   - type: legifrance
     reference: >-
       action 184, étape 6, les rédactions en vigueur ou à venir que la fiche n'avait pas
@@ -420,10 +466,11 @@ code:
     dureeDeLAnnee ; moteur/js/droit/liquider.js : liquiderChaqueRegime
   parametres: >-
     contenu.parametres de chaque version : existe, regimes, beneficiaire, enfants,
-    services_requis_annees, conditions_reunies_avant, calcul, fiabilite,
+    services_requis_annees, enfant_invalide_depuis, conditions_reunies_avant, calcul, fiabilite,
     ancien_calcul_jusqu_a, ancien_calcul_a_moins_de, ancien_calcul_au,
     ages_avant_la_loi, ages_de_l_annee_retenue
-  tests: [tests/test_parents_trois_enfants.py, tests/test_oracle_familles.py]
+  tests: [tests/test_parents_trois_enfants.py, tests/test_oracle_familles.py,
+          tests/test_retrep_moteur.py]
   moteur: >-
     liquider_chaque_regime sert le minimum garanti d'avant la loi. Le paquet du site
     porte ses versions.

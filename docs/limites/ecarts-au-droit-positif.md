@@ -633,9 +633,11 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   tout âge depuis le 8 octobre 2026 (fiche
   `depart_anticipe_parents_trois_enfants`), à la durée de l'année de ses
   conditions s'il garde l'ancien calcul, à celle de la génération qui a
-  soixante ans l'année de ses soixante ans sinon ; mais le modèle présume de
-  la mère seule l'interruption d'activité qu'il exige pour chaque enfant, et
-  n'en sert rien au père ni au militaire. Reste dehors le fonctionnaire CIVIL
+  soixante ans l'année de ses soixante ans sinon ; le parent d'un enfant
+  invalide, depuis le 4 décembre 2026, sans la limite de 2012, à la
+  durée de la génération qui a soixante ans l'année de ses conditions ; mais
+  le modèle présume de la mère seule l'interruption d'activité qu'il exige
+  pour chaque enfant, et n'en sert rien au père ni au militaire. Reste dehors le fonctionnaire CIVIL
   non classé et handicapé qui liquide avant soixante ans : le modèle sert son
   départ depuis le 5 octobre 2026, mais sur la durée de sa génération.
 - **Ce qui compte en services dans les régimes spéciaux.** La pension des

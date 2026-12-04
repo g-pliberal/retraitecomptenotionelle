@@ -1328,8 +1328,9 @@ sources:
     de base se sert sous déduction de son montant (`pension_d_invalidite_deduite`), de la
     première catégorie quand la saisie n'en dit pas, le maître travaillant avec elle ; et
     l'ex-invalide, inapte (L. 351-8, 2°), a le taux plein du régime général qui clôt
-    l'avantage. Reste la mère d'un enfant invalide à 80 %, que la saisie ne dit pas. La
-    minoration du
+    l'avantage. La mère d'un enfant de plus d'un an invalide à 80 %, que la saisie dit
+    depuis le 4 décembre 2026 (`enfant_invalide`), est dispensée comme la mère de trois
+    enfants, aux conditions de la même fiche, sans la limite de 2012. La minoration du
     maître dont le conjoint est infirme se lit à l'année du départ ; R. 914-125 vise
     l'enseignant public « bénéficiant des mêmes conditions d'ouverture des droits », que
     l'article 66 de la loi n° 2003-775 lirait peut-être à l'année où ces conditions sont

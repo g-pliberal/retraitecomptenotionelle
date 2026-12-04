@@ -463,9 +463,9 @@ l'Institut des politiques publiques (PENSIPP). Écarts connus :
   plein, minoré depuis 2006, et sa pension du régime général ne part qu'à sa
   fin ; le maître de l'échelle des instituteurs, à ses âges anticipés ; sans
   condition d'âge depuis le 1er septembre 1982, l'incapacité permanente, la
-  mère de trois enfants et le conjoint infirme ; jusqu'au taux plein de
-  l'inapte et de l'ex-invalide, et, de 1981 à 2006, sous déduction de la
-  pension d'invalidité. Ni la mère d'un enfant invalide, ni l'inaptitude de
+  mère de trois enfants ou d'un enfant invalide (L. 24, I, 3°) et le conjoint
+  infirme ; jusqu'au taux plein de l'inapte et de l'ex-invalide, et, de 1981
+  à 2006, sous déduction de la pension d'invalidité. Ni l'inaptitude de
   plein droit de qui le touche pour invalidité, ni la majoration pour
   enfants, ni la réversion de 1981 à 2006, ni la durée réduite aux seuls
   services d'une carrière mêlée. Il lit la fin

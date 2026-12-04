@@ -33,7 +33,8 @@
  * (R. 914-121, 2°, et R. 914-123). Le parent de trois enfants en est lu dans
  * la fiche du fonctionnaire (`ouvrir.departParentTroisEnfants`), sur
  * l'enseignant public que serait le maître, dont il tient aussi la
- * minoration de l'année des conditions.
+ * minoration de l'année des conditions ; la mère d'un enfant de plus d'un an
+ * invalide à 80 % de même (article 2, troisième alinéa, puis L. 24, I, 3°).
  *
  * L'avantage cesse au taux plein du régime général « à quelque titre que ce
  * soit » (circulaire Cnav 36/87), celui de l'inapte et de l'ex-invalide
@@ -45,8 +46,7 @@
  *
  * Ce que ce module ne lit pas encore : les services d'instituteur titulaire du
  * public et ceux du premier degré hors échelle qui complètent les quinze ans
- * jusqu'en 2006, la limite d'âge minorée de R. 914-128, la dispense de la
- * mère d'un enfant invalide à 80 %, que la saisie ne dit pas, l'inaptitude de
+ * jusqu'en 2006, la limite d'âge minorée de R. 914-128, l'inaptitude de
  * plein droit du titulaire d'un avantage servi pour invalidité (lettre
  * ministérielle du 29 avril 2013), la majoration de D. 351-1-4,
  * la réversion de 1981 à 2006, la durée limitée aux seuls services quand la
@@ -303,7 +303,8 @@ function incapable(carriere, parametres) {
  * Le cas qui rend l'âge inopposable au départ, ou null (`dispenses_d_age` de
  * la version) : l'incapacité permanente ; le parent de trois enfants, dont
  * la fiche du fonctionnaire dit les conditions (L. 24, I, 3°, et R. 37 ; III
- * de l'article 44 de la loi n° 2010-1330) ; le conjoint infirme au départ,
+ * de l'article 44 de la loi n° 2010-1330), ou d'un enfant invalide à 80 % ;
+ * le conjoint infirme au départ,
  * de la femme seule jusqu'en 2006 (« aux femmes et aux mères de famille »),
  * de tout maître depuis (L. 24, I, 4°).
  */
@@ -322,10 +323,11 @@ export function dispense(moteur, carriere, parametres, jumeau) {
     const periode = periodeDuPublic(moteur, jumeau);
     const parent = periode === null ? null
       : ouvrir.departParentTroisEnfants(moteur, periode, jumeau);
-    // Les conditions réunies au départ : le troisième enfant né après ne
-    // dispense de rien.
+    // Les conditions réunies au départ : le troisième enfant né après, ou
+    // l'invalidité reconnue après, ne dispense de rien. La mère d'un enfant
+    // invalide à 80 % l'est au même 3° (`enfant_invalide`).
     if (parent !== null && parent.ageOuverture <= carriere.age_liquidation + EPSILON) {
-      return "trois_enfants";
+      return parent.motif;
     }
   }
   // Le conjoint, marié au départ, infirme depuis.

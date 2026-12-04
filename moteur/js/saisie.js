@@ -773,6 +773,11 @@ export const DEFAUTS = Object.freeze({
   //: les études ou l'apprentissage, le mois où ils cessent, s'il le dit. Voir
   //: `prolongationsDeLaChargeDeclarees`.
   charge_enfants: "",
+  //: Les enfants invalides à 80 % ou plus, dont la naissance est dite, qui
+  //: ouvrent la pension du parent fonctionnaire à tout âge (L. 24, I, 3°) :
+  //: « 2:2006-04, 1 », le rang de chacun et le mois où son invalidité est
+  //: reconnue, ou rien, depuis sa naissance. Voir `enfantsInvalidesDeclares`.
+  enfant_invalide: "",
   //: Le conjoint, pour la réversion (docs/architecture.md, § 5.1) : sa
   //: naissance (AAAA ou AAAA-MM), son sexe — l'autre que celui de l'assuré
   //: s'il n'est pas dit (présomption `conjoint_de_l_autre_sexe`) —, la date du
@@ -1080,6 +1085,7 @@ export class Saisie {
       enfants: entier(parametres, "enfants", DEFAUTS.enfants),
       naissances: (parametres.naissances || "").trim(),
       charge_enfants: String(parametres.charge_enfants ?? "").trim(),
+      enfant_invalide: String(parametres.enfant_invalide ?? "").trim(),
       conjoint: (parametres.conjoint || "").trim(),
       conjoint_sexe: (parametres.conjoint_sexe || "").trim().toUpperCase(),
       mariage: (parametres.mariage || "").trim(),
@@ -1276,6 +1282,7 @@ export class Saisie {
     this.outreMerAnalyse();
     this.verifierNaissances();
     this.prolongationsDeLaChargeDeclarees();
+    this.enfantsInvalidesDeclares();
     this.verifierConjoint();
     this.verifierReversionAgricole();
     this.verifierProgressive();
@@ -2529,6 +2536,57 @@ export class Saisie {
   }
 
   /**
+   * Les enfants invalides à 80 % ou plus, tels que `avecEnfantsInvalides` les
+   * reçoit, une entrée du champ `enfant_invalide` après l'autre, séparées
+   * d'une virgule ou d'un point-virgule : le rang de l'`enfant`, de un au
+   * nombre des enfants, dont la naissance est dite, une fois chacun, et
+   * `depuis` quand il est invalide, au plus tôt l'année ou le mois de sa
+   * naissance, ou null, depuis sa naissance. Vide quand rien n'est dit.
+   */
+  enfantsInvalidesDeclares() {
+    const naissances = this.naissancesEnfants();
+    const dits = new Set();
+    return this.enfant_invalide.split(/[,;]/).map((entree) => entree.trim())
+      .filter((entree) => entree)
+      .map((entree) => {
+        const refus = (raison) => new ErreurSaisie(
+          `Enfant invalide à 80 % « ${entree} » : ${raison}`);
+        const morceaux = entree.split(":").map((morceau) => morceau.trim());
+        if (morceaux.length > 2 || !/^\d+$/.test(morceaux[0])) {
+          throw refus("attendu en rang ou rang:depuis, par exemple 2:2006-04.");
+        }
+        const enfant = Number(morceaux[0]);
+        if (!(enfant >= 1 && enfant <= this.enfants)) {
+          throw refus(`vous déclarez ${this.enfants} enfant${this.enfants > 1 ? "s" : ""}.`);
+        }
+        if (enfant > naissances.length) {
+          throw refus("dites d'abord sa naissance, dans « Naissance des enfants ».");
+        }
+        if (dits.has(enfant)) {
+          throw refus(`l'enfant n° ${enfant} est déjà dit.`);
+        }
+        dits.add(enfant);
+        if (morceaux.length === 1) {
+          return { enfant, depuis: null };
+        }
+        let depuis;
+        let precision;
+        try {
+          [depuis, precision] = dateDeclaree(morceaux[1], "depuis quand");
+        } catch {
+          throw refus("depuis quand, attendu en AAAA, AAAA-MM ou AAAA-MM-JJ, "
+            + "par exemple 2006-04.");
+        }
+        const longueur = { annee: 4, mois: 7, jour: 10 }[precision];
+        if (depuis.slice(0, longueur)
+            < naissanceDeclaree(naissances[enfant - 1])[0].slice(0, longueur)) {
+          throw refus("il l'est avant sa naissance.");
+        }
+        return { enfant, depuis: morceaux[1] };
+      });
+  }
+
+  /**
    * Le conjoint que la saisie déclare, tel que la chronologie le reçoit
    * (`personne`, dans `chronologie.js`) ; `null` sans conjoint.
    */
@@ -3605,6 +3663,7 @@ export class Saisie {
       primes: nombreBrut(this.primes), enfants: this.enfants,
       ...(naissances.length ? { naissances: naissances.join(",") } : {}),
       ...(this.charge_enfants ? { charge_enfants: this.charge_enfants } : {}),
+      ...(this.enfant_invalide ? { enfant_invalide: this.enfant_invalide } : {}),
       ...Object.fromEntries([
         ["conjoint", this.conjoint], ["conjoint_sexe", this.conjoint_sexe],
         ["mariage", this.mariage],
