@@ -207,16 +207,27 @@ approximations:
     n° 73-937, art. 12-2, créé par le décret n° 84-560, LEGIARTI000006765853, que
     l'article 3 reprend le 1er janvier 1990) : les fichiers de régime portent les deux
     lignes depuis le 23 novembre 2026. Avant le 1er juillet 1984, l'inaptitude et la
-    grande invalidité ouvraient ces droits à soixante ans, et la captivité ou les services
-    de guerre entre soixante et soixante-cinq ans depuis 1974 (article 2-1 des décrets n°
-    64-993 et n° 66-247, décret n° 74-434), ce que la ligne ne sait pas ; le modèle sert
+    grande invalidité ouvraient ces droits à soixante ans (décret n° 64-994, art. 19 et
+    22 ; décret n° 66-248, art. 7, I, et 15) : le modèle les ouvre à soixante ans à
+    l'inapte que la saisie déclare (`age_ouverture_de_l_inapte`), notion plus large que
+    celle des décrets (64-994, art. 20 ; 66-248, art. 8, qui exige la cessation de toute
+    activité) ; ni au grand invalide, que la saisie ne dit pas, ni à l'ex-invalide du
+    régime des artisans ou des commerçants (décret n° 73-937, art. 9 et 13) ; la ligne
+    de 1949 en fait autant avant 1964 et le 22 avril 1966, sans texte lu. La captivité
+    ou les services de guerre les ouvraient « à un âge compris entre » soixante et
+    soixante-cinq ans depuis 1974 (article 2-1 des décrets n° 64-993,
+    LEGIARTI000006764564, et n° 66-247, LEGIARTI000006764004), l'âge dans chaque
+    fourchette tenant au décret n° 74-434, non lu, ce que la ligne ne sait pas. Depuis
+    le 1er juillet 1984, l'inapte qui n'a pas 150 trimestres subit l'abattement de
+    l'article 12-2, qui n'excepte personne, quand l'article 13 parle encore
+    d'inaptitude : non tranché. Le modèle sert
     ces droits à la première date où ils s'ouvrent, quand l'article 13 du décret n° 73-937
     laisse l'assuré la choisir ; en 2020, la valeur du point est celle des pensions d'au
     plus 2 000 € par mois
   effet: >-
-    l'inapte, le grand invalide et l'ancien prisonnier de soixante à soixante-cinq ans
-    partis avant le 1er juillet 1984 attendent, dans le modèle, leurs soixante-cinq ans
-    ou le 1er juillet 1984 ; non mesuré
+    le grand invalide, l'ex-invalide et l'ancien prisonnier de soixante à soixante-cinq ans partis
+    avant le 1er juillet 1984 attendent, dans le modèle, leurs soixante-cinq ans ou le
+    1er juillet 1984 ; non mesuré
 - ecart: >-
     l'article 3 bis, qui fait liquider ces droits avec la retraite anticipée pour
     carrière longue, et l'article 3 ter, le versement pour la retraite, ne sont pas

@@ -49,6 +49,7 @@ liquidation:
   - du: 1949-01-01
     au: 1973-01-01
     age_ouverture: 65
+    age_ouverture_de_l_inapte: 60
     age_taux_plein: 65
     duree_requise_trimestres: null
     taux_plein: 1.0
@@ -80,6 +81,7 @@ liquidation:
   - du: 1973-01-01
     au: 1984-07-01
     age_ouverture: 65
+    age_ouverture_de_l_inapte: 60
     age_taux_plein: 65
     duree_requise_trimestres: null
     taux_plein: 1.0
@@ -100,9 +102,11 @@ liquidation:
       soixante et soixante-cinq ans depuis 1974 (article 2-1 des décrets n°
       64-993 et n° 66-247, décret n° 74-434), que la ligne ne sait pas. Qui
       part plus tôt les reçoit à soixante-cinq ans, ou le 1er juillet 1984 si
-      la ligne suivante les lui ouvre d'abord. Ce que la ligne ne sait pas :
-      l'inaptitude et la grande invalidité, qui les ouvraient à soixante ans,
-      et la majoration pour ajournement au-delà de soixante-cinq ans (II de
+      la ligne suivante les lui ouvre d'abord. L'inapte les reçoit à soixante
+      ans (`age_ouverture_de_l_inapte`). Ce que la ligne ne sait pas : le
+      grand invalide (L. 36 et L. 37 du code des pensions militaires
+      d'invalidité), qui les recevait aussi à soixante ans et que la saisie ne
+      dit pas, et la majoration pour ajournement au-delà de soixante-cinq ans (II de
       son article 46), dont le barème, du règlement intérieur ou d'un arrêté,
       n'est pas dans l'index. Le modèle les sert à la première date où ils
       s'ouvrent, quand l'article 13 laisse l'assuré choisir la sienne : qui

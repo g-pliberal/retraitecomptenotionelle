@@ -163583,6 +163583,7 @@ null
 {
 "abattement_points":"decote_du_regime_de_base",
 "age_ouverture":65.0,
+"age_ouverture_de_l_inapte":60.0,
 "age_ouverture_par_generation":false,
 "age_surcote_regimes_speciaux":false,
 "age_surcote_table":null,
@@ -163636,6 +163637,7 @@ null
 {
 "abattement_points":"decote_du_regime_de_base",
 "age_ouverture":65.0,
+"age_ouverture_de_l_inapte":60.0,
 "age_ouverture_par_generation":false,
 "age_surcote_regimes_speciaux":false,
 "age_surcote_table":null,
@@ -164803,6 +164805,7 @@ null
 {
 "abattement_points":"decote_du_regime_de_base",
 "age_ouverture":65.0,
+"age_ouverture_de_l_inapte":60.0,
 "age_ouverture_par_generation":false,
 "age_surcote_regimes_speciaux":false,
 "age_surcote_table":null,
@@ -164856,6 +164859,7 @@ null
 {
 "abattement_points":"decote_du_regime_de_base",
 "age_ouverture":65.0,
+"age_ouverture_de_l_inapte":60.0,
 "age_ouverture_par_generation":false,
 "age_surcote_regimes_speciaux":false,
 "age_surcote_table":null,

@@ -1095,3 +1095,23 @@ def test_l_age_au_plus_tot_compte_le_depart_des_handicapes(simulateur):
     assert ouvrir.age_ouverture_droit(actuel, handicape) == pytest.approx(55.0)
     assert ouvrir.age_taux_plein_droit(actuel, handicape) == pytest.approx(55.0)
     assert ouvrir.age_ouverture_droit(actuel, carriere()) > 62.0
+
+
+@pytest.mark.parametrize("statut, regime", [("artisan", "cancava_avant_1973"),
+                                            ("commercant", "organic_avant_1973")])
+def test_avant_le_1er_juillet_1984_l_inapte_recoit_ses_droits_d_avant_1973_a_soixante_ans(
+        saisies, statut, regime):
+    """« au soixantième anniversaire en cas d'inaptitude au travail »
+    (décret n° 64-994, article 19, LEGIARTI000006764521, et article 22) ; « à
+    soixante ans lorsque le requérant est reconnu inapte au travail » (décret
+    n° 66-248, article 15, LEGIARTI000006763977). Né en mars 1918, à son compte
+    depuis 1958, parti à soixante ans en avril 1978 sans la durée : reconnu
+    inapte, il reçoit ses droits d'avant 1973 dès son départ, entiers ; sinon,
+    à soixante-cinq ans, le 1er avril 1983."""
+    champs = {"naissance": "1918-03-15", "statut": statut, "debut": "1958-03",
+              "liquidation": "1978-04"}
+    inapte = _pension(_actuel(saisies, **champs, inaptitude="oui"), regime)
+    assert inapte.date_effet is None
+    assert inapte.montant > 0 and "coefficient" not in inapte.detail, inapte.detail
+    autre = _pension(_actuel(saisies, **champs), regime)
+    assert autre.date_effet == "1983-04-01"
