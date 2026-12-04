@@ -103,9 +103,18 @@ export function forfaitAgricoleEntier(moteur, periode, annee, mois = 1) {
   }
   const millesime = periode.pension_forfaitaire_annee ?? annee;
   if (periode.pension_forfaitaire_suit === "pensions" && annee >= millesime) {
-    const [coefficient, fiabilite] = moteur.revalorisationsPensions.generale(
+    let [coefficient, fiabilite] = moteur.revalorisationsPensions.generale(
       dateIso(millesime, 1, 1), dateIso(annee, mois, 1), false, Infinity);
-    // Le montant du millésime a la fiabilité de l'AVTS qu'il reprend.
+    // Au-delà de la dernière revalorisation parue, les prix, comme L. 161-23-1
+    // les projette.
+    const generales = moteur.revalorisationsPensions.generales;
+    const derniere = generales.length
+      ? Number(generales[generales.length - 1].date_effet.slice(0, 4)) : millesime;
+    if (annee > Math.max(derniere, millesime)) {
+      coefficient *= moteur.macro.coefficientPrix(Math.max(derniere, millesime), annee);
+    }
+    // Le montant du millésime a la fiabilité de l'AVTS qu'il reprend ; celui
+    // de 2025, écrit par D. 732-62, celle de l'AVTS de son année aussi.
     const base = moteur.minimumContributif.avts(millesime, 1);
     return [(periode.pension_forfaitaire_annuelle ?? 0.0) * coefficient,
       base === null ? fiabilite : Math.min(fiabilite, base[1])];
@@ -2461,10 +2470,15 @@ export function pensionDesNonSalariesAgricoles(moteur, periode, carriere, releve
   const pointsB = moyenne * dureeB / 4.0;
   const partB = pointsB * service;
 
-  // 2° a) LA RETRAITE FORFAITAIRE, au prorata de la durée d'avant 2016.
-  const forfait = (periode.pension_forfaitaire_annuelle ?? 0.0)
-    * moteur.macro.coefficientPrix(
-      periode.pension_forfaitaire_annee ?? anneeLiquidation, anneeLiquidation);
+  // 2° a) LA RETRAITE FORFAITAIRE, au prorata de la durée d'avant 2016 :
+  // 3 905,37 € au 1er janvier 2025, « revalorisé dans les conditions prévues
+  // à l'article L. 161-23-1 » (D. 732-62 depuis 2026), par la ligne servie.
+  const effet = carriere.dateLiquidation;
+  const [forfait, fiabiliteForfait] = forfaitAgricoleEntier(
+    moteur, periode, anneeLiquidation, effet.annee === anneeLiquidation ? effet.mois : 1);
+  if (fiabiliteForfait !== null) {
+    fiabilite = Math.min(fiabilite, fiabiliteForfait);
+  }
   const retenueA = Math.min(dureeA, proratisation);
   const partA = proratisation > 0 ? forfait * retenueA / proratisation : 0.0;
 

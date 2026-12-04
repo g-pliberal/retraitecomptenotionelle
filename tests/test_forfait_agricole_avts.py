@@ -91,3 +91,26 @@ def test_en_juillet_2025_le_forfait_rejoint_celui_de_d_732_62(simulateur):
     près."""
     assert _forfait(simulateur, 1960, 6, 65.0, range(1980, 2025))[0] == pytest.approx(
         3905.37, abs=0.10)
+
+
+def test_en_juillet_2026_le_forfait_de_d_732_62_revalorise_comme_les_pensions(simulateur):
+    """D. 732-62 depuis 2026 (LEGIARTI000053352584, décret n° 2025-1410) :
+    « 3 905,37 euros annuel au 1er janvier 2025. Il est revalorisé dans les
+    conditions prévues à l'article L. 161-23-1 » ; × 1,009 au 1er janvier
+    2026 (circulaire Cnav 2025/29) = 3 940,52 €, et non 3 905,37 € ramenés
+    aux prix (3 973,72 €). Née en juin 1961, cheffe de 1981 à 2015, partie à
+    65 ans : 140 trimestres d'avant 2016 sur 168, 3 940,52 × 140 / 168 =
+    3 283,77 €."""
+    montant, prorata = _forfait(simulateur, 1961, 6, 65.0, range(1981, 2016))
+    assert prorata == "140/168"
+    assert montant == pytest.approx(3283.77, abs=0.01)
+
+
+def test_au_dela_de_la_derniere_revalorisation_parue_le_forfait_suit_les_prix(simulateur):
+    """Effet en juillet 2027 : la revalorisation de 2027 n'a pas paru ; le
+    forfait de 2026, 3 940,52 €, suit les prix projetés de 2026 à 2027,
+    comme L. 161-23-1 les fait suivre aux pensions."""
+    prix = simulateur.scenario_actuel.macro.coefficient_prix(2026, 2027)
+    montant, prorata = _forfait(simulateur, 1962, 6, 65.0, range(1981, 2016))
+    assert prorata == "140/169"
+    assert montant == pytest.approx(3940.52 * prix * 140 / 169, abs=0.01)

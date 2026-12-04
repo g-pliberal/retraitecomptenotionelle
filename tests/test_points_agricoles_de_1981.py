@@ -112,10 +112,11 @@ def test_le_plancher_de_seize_points_vaut_aussi_pour_une_pension_de_2026(simulat
                    if p.regime == "msa_non_salaries")
     assert "144.00 points × valeur de service" in pension.detail, pension.detail
     assert "16 points par an" in pension.detail, pension.detail
-    # Forfait 846,47 € sur 36/169, point à 4,669308 € au rapport 150/169,
-    # coefficient d'anticipation 0,85 : (846,47 + 144 × 4,669308 × 150/169)
-    # × 0,85, quand 135 points donnaient 1 195,07 €.
-    attendu = (846.47 + 144 * 4.669308 * 150 / 169) * 0.85
+    # Forfait de D. 732-62, 3 905,37 € de 2025 × 1,009 = 3 940,52 € en 2026
+    # (L. 161-23-1), sur 36/169 : 839,40 € ; point à 4,669308 € au rapport
+    # 150/169, coefficient d'anticipation 0,85 : (839,40 + 144 × 4,669308 ×
+    # 150/169) × 0,85, quand 135 points donnaient 1 189,06 €.
+    attendu = (3940.52 * 36 / 169 + 144 * 4.669308 * 150 / 169) * 0.85
     assert pension.montant == pytest.approx(attendu, abs=0.01)
 
 

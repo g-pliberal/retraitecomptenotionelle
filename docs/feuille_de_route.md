@@ -5377,9 +5377,10 @@ R. 111-2 ; la condition de L. 816-1 ; le tableau de 2008 des régimes
 
 **Reprise, au 4 décembre 2026.** Faits : les points de 1981 à 1989 au revenu cadastral ; quinze
 points au moins avant 1981 ; le conjoint d'avant 1994 ; le plancher de seize en 2026 ; le
-forfait entier, à 25 ans de 1981 à 1985, et à l'AVTS jusqu'en 2025. Restent : le forfait de
-2026, mené aux prix, non aux pensions ; les barèmes d'avant 1981 ; le plan
-de 1994 ; le champ des points du relevé ; la revalorisation du point. Au propriétaire : le
+forfait entier, à 25 ans de 1981 à 1985, à l'AVTS jusqu'en 2025, et de 2026
+revalorisé comme les pensions. Restent : la valeur du point de 2026, menée aux
+prix, non aux pensions ; les barèmes d'avant 1981 ; le plan de 1994 ; le champ
+des points du relevé. Au propriétaire : le
 taux du compte d'avant 2003, et 17,37 % de 2003 à 2025 ; 1952 dans la moyenne P ; des
 textes au fac-similé ; l'ASF de 1983 à 2003 ; l'ajournement ; la durée du minimum de
 D. 634-14 ; les 17 % de D. 732-76 ; les années au prorata ; l'AVI du collaborateur ; le

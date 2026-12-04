@@ -5276,7 +5276,9 @@ def test_la_reforme_agricole_rend_l_exemple_de_la_msa(simulateur):
     assert "moyenne arrondie des 13 meilleures années d'avant 2016, sur 88 trimestres" \
         in pension.detail
     assert "revenu des 6 meilleures années depuis 2016" in pension.detail
-    assert "forfait 2,092.98 € (88/170)" in pension.detail
+    # Le forfait de D. 732-62, 3 905,37 € de 2025 × 1,009 en 2026 (L. 161-23-1),
+    # puis aux prix projetés pour 2027 (× 1,0175), sur 88/170.
+    assert "forfait 2,075.49 € (88/170)" in pension.detail
     # Et le salarié agricole n'a plus que ses six meilleures années sur dix :
     # la part que la première répartition laisse aux régimes alignés.
     salarie = next(

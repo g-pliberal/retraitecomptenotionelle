@@ -30,7 +30,7 @@
   "valeur": "0ad5365f3d48e146"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/06": {
-  "valeur": "134b830004aa6a14"
+  "valeur": "2b8de59865a1de90"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/07": {
   "valeur": "3acc18155e1fb737"
@@ -45,7 +45,7 @@
   "valeur": "425962b8f00dfbcf"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/11": {
-  "valeur": "09c7da135d561cfa"
+  "valeur": "7511d7f3c6dfbd13"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/12": {
   "valeur": "65cecbd3b6767175"
@@ -129,7 +129,7 @@
   "valeur": "cd00aeeb0f5607be"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/39": {
-  "valeur": "5055a2b4f1fc3ea0"
+  "valeur": "d932e1c09a2c3076"
  },
  "test_cycle_de_vie_portage.py::contributions agent_chemins_fer_secondaires-1930": {
   "valeur": "713dde7075f725b1"
@@ -255,7 +255,7 @@
   "valeur": "9ac1714aca64af49"
  },
  "test_pont.py::cases sous la proposition prospective": {
-  "valeur": "c5d3ba3d156610f7"
+  "valeur": "1eb16f706724e958"
  },
  "test_pont.py::cases sous le barème ((1.0, 0.2815, 0.1145), (8.0, 0.2215, 0.0904), (None, 0.024, 0.004))": {
   "valeur": "0d26c184d2834755"
@@ -264,13 +264,13 @@
   "valeur": "b661329e2662feb2"
  },
  "test_pont.py::cases sous le stock acquis": {
-  "valeur": "61db1e4805f92421"
+  "valeur": "badcb0521f2bd994"
  },
  "test_pont.py::cases sous le stock droit_commun": {
-  "valeur": "123e4b1e8426ed87"
+  "valeur": "6337b105d32805ca"
  },
  "test_pont.py::cases sous le stock tout_droit": {
-  "valeur": "123e4b1e8426ed87"
+  "valeur": "6337b105d32805ca"
  },
  "test_pont.py::comptes de la grille du coût sous le barème ((1.0, 0.2815, 0.1145), (8.0, 0.2215, 0.0904), (None, 0.024, 0.004))": {
   "valeur": "b3135ecaadf0f1df"
