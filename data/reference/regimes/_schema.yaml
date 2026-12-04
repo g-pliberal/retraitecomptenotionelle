@@ -846,6 +846,8 @@ champs_periode:
       soixante-sept ans, au plus 25 %). La version de la date d'effet dit
       l'âge, le taux, le maximum et le décompte. `null` : aucune.
     renvoi: true
+    valeurs: ["majoration_apres_age_crpcen"]
+    defaut: null
 
   surcote_bareme:
     description: >-
