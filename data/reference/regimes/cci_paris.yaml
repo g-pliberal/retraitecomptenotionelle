@@ -1,45 +1,361 @@
+# Le régime spécial du personnel de la chambre de commerce et d'industrie de
+# Paris (RSAV), au format de la note 0009 : préparé le 24 novembre 2026 hors du
+# dépôt (dossier du projet `architecture/cci-paris/`), intégré le 4 décembre
+# 2026, première étape (statut `agent_cci_paris`, legislation/affiliations.yaml).
 code: cci_paris
+rang: 618          # après la Compagnie générale des eaux (617), avant la Cavimac (620)
 nom: >-
   Régime spécial d'assurance vieillesse et d'assurance maladie du personnel de la chambre de commerce et d'industrie de Paris (RSAV)
 famille: special
+etage: base
+source_id: legifrance_textes
+fiabilite: moyenne
 population: >-
-  Agents titulaires de la chambre de commerce et d'industrie de Paris :
-  pension de leur régime spécial jusqu'au 31 décembre 2005, financée par
-  une cotisation de 24,68 % en 1991 portée à 29,43 % en 1999, dont 7,35 %
-  à la charge de l'agent en 1991 et 6,95 % depuis 1999 (décret n° 91-613,
-  article 16) ;
-  règlement approuvé par le décret n° 97-1325 du 30 décembre 1997, adopté
-  par la commission paritaire locale et non publié au Journal officiel. Le
-  régime est fermé au 1er janvier 2006 par l'article 70 de la loi
-  n° 2005-882 : vieillesse et invalidité passent au régime général, les
-  droits acquis lui sont transférés « dans la limite des règles qui lui
-  sont propres », tout le personnel est affilié à l'Agirc-Arrco, et la
-  chambre couvre le reste par une institution du livre IX.
-creation: null
+  Personnel titulaire, stagiaire et contractuel de la chambre de commerce et
+  d'industrie de Paris engagé pour un an au moins, à mi-temps au moins
+  (règlement de 1997, titre A, art. 1er B) : pension du régime spécial
+  jusqu'au 31 décembre 2005, au titre A après quinze à vingt ans de service,
+  au titre B sinon ; cotisation de 24,68 % depuis le 1er février 1991 portée à
+  29,43 % en 1999 (décret n° 91-613, articles 16 et 19). Règlement adopté par
+  la commission paritaire locale le 7 octobre 1997, approuvé par le décret
+  n° 97-1325 et publié au Bulletin officiel du ministère de l'emploi et de la
+  solidarité (n° 98/01, p. 28), modifié en 1999 et 2001 ; le Journal officiel
+  ne porte que les décrets. Fermé au 1er janvier 2006 par l'article 70 de la
+  loi n° 2005-882 : vieillesse et invalidité au régime général, tout le
+  personnel à l'Agirc-Arrco, la chambre servant le reste.
+# « depuis 1949 » : question écrite n° 68289 (Assemblée nationale, 12e
+# législature), dans le texte de la question, non de la réponse.
+creation: 1949
 fermeture: 2005
-extinction: null
+extinction: 2006
 succede_a: []
 integre_dans: regime_general
+hors_repartition: false
 inventaire:
   section: speciaux
   rang: 200
   gestionnaire: cci_paris
   nom: Régime spécial d'assurance vieillesse du personnel de la chambre de commerce et d'industrie de Paris
-  population: Agents titulaires de la CCI de Paris
-  couverture: a_modeliser
-  statuts: []
+  population: Agents de la CCI de Paris, jusqu'au 31 décembre 2005
+  couverture: partiel
+  statuts: [agent_cci_paris]
   textes:
-    - {reference: "décret n° 97-1325 du 30 décembre 1997 portant approbation du règlement du régime spécial d'assurance vieillesse et d'assurance maladie du personnel de la CCI de Paris (règlement consultable à la chambre, non publié au JORF)", id: JORFTEXT000000752576}
-    - {reference: "décret n° 91-613 du 28 juin 1991 fixant les taux des cotisations de divers régimes spéciaux, article 16 (24,68 % en 1991, 25,61 % en 1992 … 29,43 % en 1999)", id: LEGIARTI000006775993}
+    - {reference: "décret n° 97-1325 du 30 décembre 1997 portant approbation du règlement du RSAV ; le règlement au Bulletin officiel du ministère de l'emploi et de la solidarité n° 98/01, p. 28", id: JORFTEXT000000752576}
+    - {reference: "décret n° 99-888 du 19 octobre 1999 portant approbation de modifications du règlement ; modifications au BO n° 99/42, p. 2865", id: JORFTEXT000000398294}
+    - {reference: "décret n° 2001-331 du 10 avril 2001 portant approbation de modifications du règlement ; modifications au BO n° 2001-21, p. 1394", id: JORFTEXT000000404453}
+    - {reference: "décret n° 91-613 du 28 juin 1991, article 16 (24,68 % au 1er février 1991 … 29,43 % en 1999)", id: LEGIARTI000006775993}
+    - {reference: "décret n° 91-613, article 19 : effet au 1er février 1991 du II de l'article 16", id: LEGIARTI000006776005}
     - {reference: "arrêté du 23 août 2004 approuvant la convention constitutive du GIP « Information des assurés sur leurs droits à retraite » (la CCIP parmi ses membres)", id: JORFARTI000001284713}
-    - {reference: "loi n° 2005-882 du 2 août 2005 en faveur des petites et moyennes entreprises, article 70 (fin du régime spécial au 1er janvier 2006)", id: JORFARTI000001680091}
-    - {reference: "décret n° 2006-1748 du 23 décembre 2006 portant application de l'article 70 de la loi n° 2005-882 (rentes du régime général, rétablissement des droits depuis le 1er juillet 1930)", id: JORFTEXT000000460859}
-    - {reference: "arrêté du 23 décembre 2006 fixant le montant de la contribution de la CCI de Paris au régime général", id: JORFTEXT000000275406}
+    - {reference: "loi n° 2005-882 du 2 août 2005, article 70 (fin du régime spécial au 1er janvier 2006)", id: JORFARTI000001680091}
+    - {reference: "décret n° 2006-1748 du 23 décembre 2006 (rentes du régime général, rétablissement des droits depuis le 1er juillet 1930)", id: JORFTEXT000000460859}
+    - {reference: "arrêté du 23 décembre 2006 fixant la contribution de la CCI de Paris au régime général (10,5 millions d'euros)", id: JORFTEXT000000275406}
   manque: >-
-    Aucun statut ne porte l'agent de la chambre : un agent entré avant
-    2006 est simulé en salarié du privé, ce que le régime général lui
-    rend depuis 2006 par le rétablissement de ses droits, mais pas la
-    pension du régime spécial des agents partis avant 2006, ni les droits
-    que la chambre couvre au-delà du régime général et de l'Agirc-Arrco.
-    Le règlement de 1997 n'est pas publié ; les rentes de transfert de
-    2006 sont lues, et la fiche `cci_paris_transfert_2006` les décrit.
+    L'agent de la chambre (statut `agent_cci_paris`) a sa pension du régime
+    spécial pour une date d'effet d'avant 2006 : 2 % par annuité d'avant
+    1998, 1,8 % depuis, sur l'indice des 1,5 à 5 meilleures années, au titre
+    A à soixante ans après la durée de service de sa génération, au titre B
+    à soixante-cinq ans ; depuis 2006, ses années sont rétablies au régime
+    général et aux complémentaires. Manquent : le plancher de l'indice 373
+    et le plafond de l'indice 1 098, faute de la série du point parisien ; le
+    plafond de 80 % de la dernière rémunération ; le titre B à soixante ans
+    et son abattement ; la majoration pour enfants, servie à tort au titre B
+    (« Aucune bonification ni majoration », titre B, art. 3) ; les départs
+    anticipés ; les bonifications pour enfants ; depuis 2006, les années de
+    la chambre sans salaire (invalidité, service national), qui restent au
+    régime spécial au lieu d'être rétablies (décret n° 2006-1748, art. 4) ; la revalorisation par le point des actifs ; la rente de 2006
+    des pensionnés et la part de la chambre ; le règlement d'avant 1998 et
+    les taux d'avant le 1er février 1991, supposés.
+structure:
+  type_calcul: annuites
+# Une pension prend effet le premier du mois (titre A, art. 12) : les bornes
+# sont les premiers jours d'effet possibles.
+liquidation:
+  - du: 1949-01-01
+    au: 1998-01-01
+    age_ouverture: 65
+    age_ouverture_services: 60
+    services_ouverture_annees: 15
+    age_taux_plein: 65
+    duree_requise_trimestres: 160
+    taux_plein: 0.80
+    salaire_reference: dernier_salaire
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
+    avantages_non_contributifs: [majoration_enfants, reversion]
+    notes: >-
+      [HYPOTHÈSE] Le règlement d'avant 1998 n'est pas lu (ni le JORF ni le
+      Bulletin officiel ne le portent) : 2 % par annuité, puisque « Chaque
+      annuité acquise avant le 1er janvier 1998 ouvre droit à une pension de
+      retraite égale à 2 % de l'indice de référence » (règlement de 1997, titre
+      A, art. 5, C), quarante annuités au plus ; le titre A à soixante ans après
+      quinze ans de service, que le calendrier de 1997 « augmente
+      progressivement » ; le titre B à soixante-cinq ans ; la majoration pour
+      enfants sans coefficient. Le salaire de référence d'avant 1998 n'est pas
+      connu : le dernier, la période de 1,5 année de 1998 étant « portée
+      progressivement » à cinq ans. Versions `avant_1998` des fiches
+      cci_paris_droit_a_pension et cci_paris_calcul_de_la_pension.
+  - du: 1998-01-01
+    au: 1998-07-01
+    age_ouverture: 65
+    age_ouverture_services: 60
+    services_ouverture_annees: 16
+    age_taux_plein: 65
+    duree_requise_trimestres: 160
+    taux_plein: 0.80
+    salaire_reference: 1_5_meilleures_annees
+    annuites_au_taux_de_leur_annee: cci_paris_calcul_de_la_pension
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    taux_majoration_enfants: [0.0, 0.0, 0.0, 0.095, 0.1425, 0.19, 0.2375, 0.285, 0.3325, 0.38, 0.4275, 0.475, 0.5225]
+    avantages_non_contributifs: [majoration_enfants, reversion]
+    notes: >-
+      [LU] Règlement de 1997 (décret n° 97-1325, BO n° 98/01, p. 28), effet au
+      1er janvier 1998 : l'indice moyen des 1,5 meilleures années (titre A, art.
+      5, A) ; 2 % par annuité d'avant 1998, 1,8 % depuis (art. 5, C), quarante
+      annuités au plus (art. 6) ; le titre A à soixante ans (art. 2) après la
+      durée de service de la génération, seize ans pour les nés en 1938, qui ont
+      soixante ans en 1998 (art. 1er A) ; le titre B à soixante-cinq ans (titre
+      B, art. 1er) ; la majoration pour enfants × 0,95. [APPROCHÉ] La durée du
+      titre A est celle de la génération qui a soixante ans l'année de la ligne
+      ; le plancher de l'indice 373 (2 %) et le plafond de l'indice 1 098 (1,65
+      %), le plafond de 80 % de la dernière rémunération indiciaire, le titre B
+      à soixante ans jusqu'en 2002, les départs anticipés et les bonifications
+      pour enfants ne sont pas portés (fiche cci_paris_calcul_de_la_pension).
+  - du: 1998-07-01
+    au: 1999-01-01
+    age_ouverture: 65
+    age_ouverture_services: 60
+    services_ouverture_annees: 16
+    age_taux_plein: 65
+    duree_requise_trimestres: 160
+    taux_plein: 0.80
+    salaire_reference: 1_5_meilleures_annees
+    annuites_au_taux_de_leur_annee: cci_paris_calcul_de_la_pension
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    taux_majoration_enfants: [0.0, 0.0, 0.0, 0.095, 0.1425, 0.19, 0.2375, 0.285, 0.3325, 0.38, 0.4275, 0.475, 0.5225]
+    avantages_non_contributifs: [majoration_enfants, reversion]
+    notes: >-
+      [LU] « Au 1er juillet 1998 l'âge minimum des départs anticipés est porté à
+      cinquante-sept ans » : la ligne est coupée pour eux, qui ne sont pas
+      portés (une fiche des départs anticipés reste à écrire, au dossier du
+      projet architecture/cci-paris/).
+  - du: 1999-01-01
+    au: 1999-11-01
+    age_ouverture: 65
+    age_ouverture_services: 60
+    services_ouverture_annees: 17
+    age_taux_plein: 65
+    duree_requise_trimestres: 160
+    taux_plein: 0.80
+    salaire_reference: 2_meilleures_annees
+    annuites_au_taux_de_leur_annee: cci_paris_calcul_de_la_pension
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    taux_majoration_enfants: [0.0, 0.0, 0.0, 0.09, 0.135, 0.18, 0.225, 0.27, 0.315, 0.36, 0.405, 0.45, 0.495]
+    avantages_non_contributifs: [majoration_enfants, reversion]
+    notes: >-
+      [LU] L'indice moyen des 2 meilleures années ; dix-sept ans de service pour
+      les nés en 1939 ; majoration × 0,90.
+  - du: 1999-11-01
+    au: 2000-01-01
+    age_ouverture: 65
+    age_ouverture_services: 60
+    services_ouverture_annees: 17
+    age_taux_plein: 65
+    duree_requise_trimestres: 160
+    taux_plein: 0.80
+    salaire_reference: 2_meilleures_annees
+    annuites_au_taux_de_leur_annee: cci_paris_calcul_de_la_pension
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    taux_majoration_enfants: [0.0, 0.0, 0.0, 0.09, 0.135, 0.18, 0.225, 0.27, 0.315, 0.36, 0.405, 0.45, 0.495]
+    avantages_non_contributifs: [majoration_enfants, reversion]
+    notes: >-
+      [LU] Décret n° 99-888 (JO du 22 octobre 1999, BO n° 99/42, p. 2865) : le
+      titre B dès soixante ans sans le taux plein du régime général, avec un
+      abattement de 2 % à 11 % selon les années qui manquent pour le titre A,
+      non porté.
+  - du: 2000-01-01
+    au: 2001-01-01
+    age_ouverture: 65
+    age_ouverture_services: 60
+    services_ouverture_annees: 18
+    age_taux_plein: 65
+    duree_requise_trimestres: 160
+    taux_plein: 0.80
+    salaire_reference: 3_meilleures_annees
+    annuites_au_taux_de_leur_annee: cci_paris_calcul_de_la_pension
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    taux_majoration_enfants: [0.0, 0.0, 0.0, 0.086, 0.129, 0.172, 0.215, 0.258, 0.301, 0.344, 0.387, 0.43, 0.473]
+    avantages_non_contributifs: [majoration_enfants, reversion]
+    notes: >-
+      [LU] L'indice moyen des 3 meilleures années ; dix-huit ans de service pour
+      les nés en 1940 ; majoration × 0,86.
+  - du: 2001-01-01
+    au: 2002-01-01
+    age_ouverture: 65
+    age_ouverture_services: 60
+    services_ouverture_annees: 19
+    age_taux_plein: 65
+    duree_requise_trimestres: 160
+    taux_plein: 0.80
+    salaire_reference: 4_meilleures_annees
+    annuites_au_taux_de_leur_annee: cci_paris_calcul_de_la_pension
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    taux_majoration_enfants: [0.0, 0.0, 0.0, 0.081, 0.1215, 0.162, 0.2025, 0.243, 0.2835, 0.324, 0.3645, 0.405, 0.4455]
+    avantages_non_contributifs: [majoration_enfants, reversion]
+    notes: >-
+      [LU] L'indice moyen des 4 meilleures années ; dix-neuf ans pour les nés en
+      1941 ; majoration × 0,81.
+  - du: 2002-01-01
+    au: 2003-01-01
+    age_ouverture: 65
+    age_ouverture_services: 60
+    services_ouverture_annees: 20
+    age_taux_plein: 65
+    duree_requise_trimestres: 160
+    taux_plein: 0.80
+    salaire_reference: 5_meilleures_annees
+    annuites_au_taux_de_leur_annee: cci_paris_calcul_de_la_pension
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    taux_majoration_enfants: [0.0, 0.0, 0.0, 0.077, 0.1155, 0.154, 0.1925, 0.231, 0.2695, 0.308, 0.3465, 0.385, 0.4235]
+    avantages_non_contributifs: [majoration_enfants, reversion]
+    notes: >-
+      [LU] L'indice moyen des 5 meilleures années ; vingt ans pour les nés en
+      1942 et après ; majoration × 0,77.
+  - du: 2003-01-01
+    au: 2006-01-01
+    age_ouverture: 65
+    age_ouverture_services: 60
+    services_ouverture_annees: 20
+    age_taux_plein: 65
+    duree_requise_trimestres: 160
+    taux_plein: 0.80
+    salaire_reference: 5_meilleures_annees
+    annuites_au_taux_de_leur_annee: cci_paris_calcul_de_la_pension
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    taux_majoration_enfants: [0.0, 0.0, 0.0, 0.075, 0.1125, 0.15, 0.1875, 0.225, 0.2625, 0.3, 0.3375, 0.375, 0.4125]
+    avantages_non_contributifs: [majoration_enfants, reversion]
+    notes: >-
+      [LU] La majoration × 0,75 ; le règlement modifié en 2001 vaut jusqu'à la
+      fin du régime, au 1er janvier 2006.
+  - du: 2006-01-01
+    age_ouverture: 65
+    age_ouverture_services: 60
+    services_ouverture_annees: 20
+    age_taux_plein: 65
+    duree_requise_trimestres: 160
+    taux_plein: 0.80
+    salaire_reference: 5_meilleures_annees
+    annuites_au_taux_de_leur_annee: cci_paris_calcul_de_la_pension
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    taux_majoration_enfants: [0.0, 0.0, 0.0, 0.075, 0.1125, 0.15, 0.1875, 0.225, 0.2625, 0.3, 0.3375, 0.375, 0.4125]
+    avantages_non_contributifs: [majoration_enfants, reversion]
+    notes: >-
+      [LU] « Il est mis fin à ce régime spécial » au 1er janvier 2006 (loi n°
+      2005-882, art. 70, I) : une pension qui prend effet depuis relève du
+      régime général et des complémentaires, qui reprennent les années de la
+      chambre (décret n° 2006-1748 ;
+      `coordonner.REGIMES_FERMES_AU_DROIT_COMMUN`) ; la ligne ne liquide plus
+      rien et reste ouverte, comme celle de tout régime fermé. La part de la
+      chambre n'est pas servie (loi n° 2005-882, art. 70, IV ; dossier du
+      projet architecture/cci-paris/, à poser dans la fiche
+      cci_paris_transfert_2006).
+# Une ligne par année d'acquisition. Assiette : « rémunération mensuelle brute
+# indiciaire et, le cas échéant, […] indemnités permanentes » (titre A, art.
+# 1er B). 160 trimestres pèsent une annuité à 2 % (80 % en quarante ans),
+# 177,78 une annuité à 1,8 %.
+cotisation:
+  - du: 1949-01-01
+    au: 1991-01-01
+    duree_requise_des_annuites: 160
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.2468
+    part_salariale: 0.2978
+    notes: >-
+      [HYPOTHÈSE] Le décret n° 91-613 est le premier texte des taux ; avant
+      lui, la retenue et la part de la chambre ne sont pas connues : la ligne
+      suppose celles du 1er février 1991.
+  - du: 1991-01-01
+    au: 1992-01-01
+    duree_requise_des_annuites: 160
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.2468
+    part_salariale: 0.2978
+    notes: >-
+      [LU] « 24,68 p. 100, soit 17,33 p. 100 à la charge de l'employeur et
+      7,35 p. 100 à la charge de l'agent » (décret n° 91-613, art. 16, II,
+      LEGIARTI000006775993), qui « prennent effet au 1er février 1991 »
+      (art. 19, LEGIARTI000006776005) : janvier 1991 n'est pas lu.
+  - du: 1992-01-01
+    au: 1993-01-01
+    duree_requise_des_annuites: 160
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.2561
+    part_salariale: 0.2968
+    notes: >-
+      [LU] « 25,61 p. 100, soit 18,01 p. 100 à la charge de l'employeur et
+      7,60 p. 100 à la charge de l'agent, à compter du 1er janvier 1992 »
+      (rédaction du décret n° 93-1104, LEGIARTI000006775994).
+  - du: 1993-01-01
+    au: 1994-01-01
+    duree_requise_des_annuites: 160
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.2643
+    part_salariale: 0.2970
+    notes: >-
+      [LU] « 26,43 p. 100, soit 18,58 p. 100 à la charge de l'employeur et
+      7,85 p. 100 à la charge de l'agent, à compter du 1er janvier 1993 ».
+  - du: 1994-01-01
+    au: 1995-01-01
+    duree_requise_des_annuites: 160
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.2718
+    part_salariale: 0.2980
+    notes: >-
+      [LU] « 27,18 p. 100, soit 19,08 p. 100 à la charge de l'employeur et
+      8,10 p. 100 à la charge de l'agent, à compter du 1er janvier 1994 ».
+  - du: 1995-01-01
+    au: 1998-01-01
+    duree_requise_des_annuites: 160
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.2793
+    part_salariale: 0.2990
+    notes: >-
+      [LU] « 27,93 p. 100, soit 19,58 p. 100 à la charge de l'employeur et
+      8,35 p. 100 à la charge de l'agent, à compter du 1er janvier 1995 »,
+      inchangé jusqu'en 1997 (rédactions LEGIARTI000006775995 à
+      LEGIARTI000006775998, qui ne changent que la maladie).
+  - du: 1998-01-01
+    au: 1999-01-01
+    duree_requise_des_annuites: 177.78
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.2868
+    part_salariale: 0.2744
+    notes: >-
+      [LU] « a) 28,68 %, soit 20,08 % à la charge de l'employeur et 8,60 % à
+      la charge de l'agent, à compter du 1er janvier 1998 » (décret
+      n° 97-1249, LEGIARTI000006775999) ; puis 21,98 % et 6,70 % (décret
+      n° 98-758, JO du 29 août 1998, LEGIARTI000006776000), qui ne date pas
+      son effet : lu à compter de septembre 1998. [APPROCHÉ] La part de
+      l'agent est la moyenne de treize mensualités, huit à 8,60 % et cinq à
+      6,70 % : 7,869 / 28,68. Le rendement des annuités tombe à 1,8 % :
+      0,80 / 0,018 × 4 = 177,78 trimestres.
+  - du: 1999-01-01
+    duree_requise_des_annuites: 177.78
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.2943
+    part_salariale: 0.2362
+    notes: >-
+      [LU] « b) 29,43 %, soit 22,48 % à la charge de l'employeur et 6,95 % à
+      la charge de l'agent, à compter du 1er janvier 1999 »
+      (LEGIARTI000006776000) ; la dernière année cotisée est 2005. La ligne
+      reste ouverte, comme celle de tout régime fermé : le statut n'y route
+      plus personne depuis le 1er janvier 2006.

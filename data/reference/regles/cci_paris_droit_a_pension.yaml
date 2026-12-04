@@ -1,0 +1,192 @@
+schema_version: 1
+id: cci_paris_droit_a_pension
+intitule: >-
+  L'agent de la CCI de Paris qui réunit la durée de service du titre A, quinze
+  ans portés à vingt selon sa génération à partir de 1998, a sa pension à
+  soixante ans, au premier du mois qui suit son anniversaire ; les autres
+  relèvent du titre B, à soixante-cinq ans, plus tôt sous conditions.
+domaine: age
+regimes: [cci_paris]
+etape: ouvrir_le_droit
+face: droit
+etat: approchee
+lit:
+- la génération, la durée de service effectif à la CCIP en équivalent temps plein et de cotisation au RSAV
+- pour les mères, le nombre d'enfants et l'année du départ
+- la durée d'assurance tous régimes (150 trimestres), et le taux plein au régime général
+ecrit:
+- le titre (A ou B), l'âge d'ouverture et la date d'effet
+dates_qui_decident: [liquidation.date_effet]
+versions:
+- id: avant_1998
+  statut: supposee
+  bornes: {liquidation.date_effet: [null, 1998-01-01]}
+  hypothese: >-
+    Le règlement d'avant 1998 n'est pas lu : ni le JORF ni le Bulletin
+    officiel ne le portent, et le préambule de 1997 le dit seulement mis à
+    jour (« La présente mise à jour du règlement […] intègre les dispositions
+    adoptées par la commission paritaire locale du 30 mai 1997 »). Ce que
+    le texte de 1997 en laisse voir : quinze ans de service, puisque le
+    calendrier « augmente progressivement » à partir de quinze ans pour les
+    nés avant 1938 ; soixante ans, que le texte de 1997 ne présente pas comme
+    nouveau. La date de 1949 est celle de la question écrite n° 68289
+    (« un régime spécifique d'assurance vieillesse depuis 1949 »), dite par le
+    député, non par le ministre.
+  contenu:
+    titre_a: {duree_service_annees: 15, age: 60}
+    titre_b: {age: 65}
+  exemples: aucun trouvé
+- id: reglement_de_1997
+  statut: lue
+  bornes: {liquidation.date_effet: [1998-01-01, 1999-11-01]}
+  textes:
+  - id: JORFTEXT000000752576
+    article: "règlement annexé, titre A, article 1er A (BO n° 98/01, p. 28)"
+    en_vigueur: 1998-01-01
+    citation: >-
+      « A compter du 1er janvier 1998, la durée de service effectif (équivalent
+      temps plein) et de cotisation permettant de bénéficier des dispositions
+      du titre A augmente progressivement, selon le calendrier suivant :
+      agents nés avant 1938 : 15 ans ; agents nés en 1938 : 16 ans ; agents
+      nés en 1939 : 17 ans ; agents nés en 1940 : 18 ans ; agents nés en
+      1941 : 19 ans ; agents nés en 1942 et après : 20 ans. »
+  - id: JORFTEXT000000752576
+    article: "règlement annexé, titre A, article 1er A, cas des mères"
+    citation: >-
+      « Cas particulier des mères de 3 enfants et plus : 15 ans en 1998 ;
+      15,5 ans en 1999 ; 16 ans en 2000 ; 17 ans en 2001 ; 18 ans en 2002 ;
+      19 ans en 2003 ; 20 ans en 2004. »
+  - id: JORFTEXT000000752576
+    article: "règlement annexé, titre A, article 2"
+    citation: >-
+      « L'agent qui remplit les conditions pour bénéficier des dispositions du
+      titre A peut demander la liquidation de sa pension de retraite dès l'âge
+      de soixante ans révolus […] la retraite prenant effet le 1er du mois
+      suivant le soixantième anniversaire. »
+  - id: JORFTEXT000000752576
+    article: "règlement annexé, titre B, articles 1er et 2"
+    citation: >-
+      « Le droit à la retraite des agents relevant du titre B est acquis à
+      soixante-cinq ans révolus, sous réserve des règles de coordination avec
+      le régime général. Jusqu'au 31 décembre 2002, les agents dont
+      l'ancienneté est au moins égale à quinze ans, mais reste insuffisante
+      pour bénéficier des dispositions du titre A, pourront bénéficier de
+      celles du titre B dès soixante ans s'ils justifient de 150 trimestres de
+      cotisations, tous régimes confondus. »
+  contenu:
+    droit: >-
+      Titre A : la durée de service de la génération (des mères de trois
+      enfants, celle de l'année), la pension à soixante ans, d'office possible
+      à soixante ans, acquise au plus tard à soixante-cinq ; l'affilié parti
+      avant soixante ans sans liquider a une pension différée à soixante ans
+      s'il remplit alors la durée. L'affiliation au titre A suppose de pouvoir
+      réunir la durée « au plus tard à soixante-cinq ans ». Titre B : soixante-
+      cinq ans ; soixante ans, jusqu'au 31 décembre 2002, avec quinze ans
+      d'ancienneté et 150 trimestres tous régimes.
+    parametres:
+      duree_titre_a_par_generation: {avant_1938: 15, 1938: 16, 1939: 17, 1940: 18, 1941: 19, depuis_1942: 20}
+      duree_titre_a_meres_par_annee: {1998: 15, 1999: 15.5, 2000: 16, 2001: 17, 2002: 18, 2003: 19, depuis_2004: 20}
+      age_titre_a: 60
+      effet: premier_du_mois_suivant_l_anniversaire
+      age_titre_b: 65
+      titre_b_a_60_ans: {jusqu_au: 2002-12-31, anciennete_minimale_annees: 15, trimestres_tous_regimes: 150}
+  exemples: aucun trouvé
+- id: modification_de_1999
+  statut: lue
+  bornes: {liquidation.date_effet: [1999-11-01, 2006-01-01]}
+  nee_de: JORFTEXT000000398294
+  textes:
+  - id: JORFTEXT000000398294
+    article: "modifications du 21 juin 1999, titre B, article 2 (BO n° 99/42, p. 2865)"
+    publie_le: 1999-10-22
+    citation: >-
+      « Ajouter : pour les agents dont la durée de cotisations tous régimes
+      confondus ne permet pas la liquidation d'une retraite à taux plein au
+      régime général, le départ dès 60 ans est possible avec application à la
+      pension de retraite d'un abattement déterminé de la façon suivante : »
+  contenu:
+    droit: >-
+      La version de 1997, et le départ du titre B dès soixante ans, sans le
+      taux plein du régime général, avec un abattement selon les années qui
+      manquent pour atteindre le titre A (fiche cci_paris_calcul_de_la_pension).
+      Le texte ne dit rien de l'agent du titre B qui a le taux plein mais pas
+      quinze ans d'ancienneté : il attend soixante-cinq ans.
+    parametres:
+      titre_b_a_60_ans_sans_taux_plein: {abattement: cci_paris_calcul_de_la_pension}
+  exemples: aucun trouvé
+- id: regime_ferme
+  statut: lue
+  bornes: {liquidation.date_effet: [2006-01-01, null]}
+  textes:
+  - id: JORFARTI000001680091
+    article: "loi n° 2005-882 du 2 août 2005, article 70, I"
+    en_vigueur: 2006-01-01
+    citation: « Il est mis fin à ce régime spécial »
+  contenu:
+    droit: >-
+      le régime spécial ne sert plus de pension nouvelle : la rente du régime général,
+      le rétablissement des années de la chambre et la part de la chambre relèvent de
+      la fiche cci_paris_transfert_2006
+  exemples: aucun trouvé
+approximations:
+- version: [reglement_de_1997, modification_de_1999]
+  ecart: >-
+    La durée du titre A est celle de la génération qui a soixante ans l'année de la
+    ligne (seize ans en 1998, dix-sept en 1999, dix-huit en 2000, dix-neuf en 2001,
+    vingt depuis 2002) ; celle des mères de trois enfants n'est pas portée. Le titre
+    B à soixante ans (jusqu'en 2002 avec quinze ans d'ancienneté et 150 trimestres ;
+    depuis novembre 1999 avec un abattement) n'est pas porté : le titre B attend
+    soixante-cinq ans.
+  effet: >-
+    l'agent parti après soixante ans avec la durée d'une génération voisine, celui né
+    en fin d'année dont la pension prend effet l'année suivante (né en décembre 1940,
+    dix-huit ans de service, effet au 1er janvier 2001 : la ligne demande dix-neuf
+    ans), la mère de trois enfants et le titre B à soixante ans voient leur droit
+    ouvert trop tard
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-11-24
+  a_relire:
+  - Le règlement d'avant 1998 (demande à la chambre, demande-a-la-cci.md).
+  lectures:
+  - type: autre
+    reference: >-
+      règlement du régime spécial d'assurance vieillesse et d'assurance maladie du
+      personnel de la CCI de Paris, au Bulletin officiel du ministère de l'emploi et de
+      la solidarité n° 98/01, p. 28, et ses modifications, n° 99/42, p. 2865, et
+      n° 2001-21, p. 1394 (copies du dossier du projet architecture/cci-paris/textes/)
+    date: 2026-11-24
+  - type: legifrance
+    reference: >-
+      décrets n° 97-1325, 99-888, 2001-331 ; décret n° 91-613, art. 16 et 19 ; loi
+      n° 2005-882, art. 70 : index JORF et LEGI du dépôt
+    date: 2026-11-24
+code:
+  moteur: >-
+    l'âge du titre B (`age_ouverture`, soixante-cinq ans), abaissé à soixante ans pour
+    qui réunit la durée de service du titre A (`age_ouverture_services`,
+    `services_ouverture_annees`), celle de la génération qui a soixante ans l'année de
+    la ligne ; liquider_chaque_regime prend la ligne de la date d'effet.
+  javascript: >-
+    moteur/js/droit/ouvrir.js : ouvertureParServices, servicesDansLeRegime
+  parametres: >-
+    regimes/cci_paris.yaml : age_ouverture, age_ouverture_services,
+    services_ouverture_annees ; legislation/affiliations.yaml :
+    affiliations.agent_cci_paris.periodes ; contenu.parametres de chaque version :
+    age_titre_a, age_titre_b, duree_titre_a_meres_par_annee,
+    duree_titre_a_par_generation, effet, titre_b_a_60_ans,
+    titre_b_a_60_ans_sans_taux_plein
+  tests: tests/test_cci_paris.py
+historique:
+- >-
+  2026-12-04 — préparée le 24 novembre 2026 hors du dépôt (dossier du projet
+  architecture/cci-paris/), intégrée à la première étape de la CCI de Paris : le
+  statut agent_cci_paris, la pension du titre A et du titre B jusqu'au 31 décembre
+  2005, le droit commun rétabli depuis.
+effet: >-
+  Depuis le 4 décembre 2026, l'agent de la chambre (statut agent_cci_paris) a la
+  pension du régime spécial pour une date d'effet d'avant 2006 ; il était simulé en
+  salarié du privé. Né en janvier 1940, à la chambre de 1965 à 1999 à 75 % du
+  plafond, parti à soixante ans en février 2000 : 13 679,76 € par an au lieu de
+  6 991,73 €. Depuis 2006, le régime fermé, les fiches ne servent plus de pension :
+  ses années sont rétablies au droit commun (fiche cci_paris_transfert_2006).

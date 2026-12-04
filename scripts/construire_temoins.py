@@ -137,7 +137,7 @@ STATUTS = (
     "personnel_navigant",
     "agent_general_assurance", "notaire",
     "agent_seita", "agent_port_strasbourg", "agent_chemins_fer_secondaires", "agent_statutaire_canssm",
-    "agent_cci_roubaix",
+    "agent_cci_roubaix", "agent_cci_paris",
     "agent_compagnie_generale_eaux",
     "salarie_prive_non_cadre_entreprise_recente", "salarie_prive_cadre_entreprise_recente",
     "salarie_prive_non_cadre_generalise_en_1973",

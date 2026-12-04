@@ -28,7 +28,7 @@ inventaire:
   nom: Assurances sociales (assurance vieillesse)
   population: Salariés de l'industrie et du commerce sous plafond de rémunération
   couverture: modelise
-  statuts: [salarie_prive_non_cadre, salarie_prive_cadre, salarie_agricole,
+  statuts: [salarie_prive_non_cadre, agent_cci_paris, salarie_prive_cadre, salarie_agricole,
             salarie_prive_cadre_entreprise_recente, salarie_prive_non_cadre_entreprise_recente, salarie_prive_non_cadre_generalise_en_1973,
             salarie_regime_professionnel_integre]
   textes:

@@ -1206,6 +1206,28 @@ affiliations:
       spécial n'est pas modélisé : son règlement n'est pas trouvé. Le cadre
       de 1998 à 2018 se saisit en salarié cadre du privé.
 
+  agent_cci_paris:
+    libelle: Agent de la chambre de commerce et d'industrie de Paris
+    famille: special
+    releve_par: salarie_prive_non_cadre
+    periodes:
+      - {debut: 1930, fin: 1944, regimes: [assurances_sociales]}
+      - {debut: 1945, fin: 1948, regimes: [regime_general]}
+      - {debut: 1949, fin: 2005, regimes: [cci_paris]}
+      - {debut: 2006, fin: 2018, regimes: [regime_general, arrco, arrco_tranche_2]}
+      - {debut: 2019, fin: null, regimes: [regime_general, agirc_arrco]}
+    note: >-
+      Le personnel titulaire, stagiaire et contractuel engagé pour un an au
+      moins de la chambre relève de son régime spécial (RSAV) « depuis 1949 »
+      (question écrite n° 68289, 12e législature) et jusqu'au 31 décembre
+      2005 (loi n° 2005-882, art. 70, I). Depuis, le régime général et les
+      complémentaires du salarié ; une pension qui prend effet depuis le
+      1er janvier 2006 rétablit au droit commun les années de la chambre
+      (décret n° 2006-1748 ; `coordonner.REGIMES_FERMES_AU_DROIT_COMMUN`).
+      La part de la chambre (prestation complémentaire, de maintien de
+      droits ou transitoire) n'est pas servie. Avant 1949, le droit commun
+      du salarié, faute de texte.
+
   agent_compagnie_generale_eaux:
     libelle: Agent de la Compagnie générale des eaux
     famille: special

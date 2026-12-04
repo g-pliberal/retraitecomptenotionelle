@@ -11,7 +11,7 @@ domaine: coordination
 regimes: [cci_paris, regime_general, agirc_arrco]
 etape: coordonner_les_affiliations
 face: droit
-etat: pas_encore_modelisee
+etat: approchee
 lit:
 - les périodes d'affiliation au régime spécial du 1er juillet 1930 au 31 décembre 2005, telles qu'il les a validées
 - les périodes d'invalidité indemnisées par le régime spécial d'assurance maladie de la chambre
@@ -23,18 +23,21 @@ dates_qui_decident:
 - liquidation.date_effet
 versions:
 - id: regime_special
-  statut: supposee
-  hypothese: >-
-    jusqu'au 31 décembre 2005, le régime spécial sert ses pensions selon son
-    règlement, approuvé par le décret n° 97-1325 et modifié par les décrets n° 99-888 et
-    n° 2001-331, consultable à la chambre et annoncé au Bulletin officiel du secrétariat
-    d'État à l'industrie, mais absent du Journal officiel ; cotisation de 24,68 % en
-    1991 à 29,43 % en 1999 (décret n° 91-613, article 16)
-  fiabilite: faible pour le montant, haute pour l'existence du régime et ses taux
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000752576, article: "décret n° 97-1325 du 30 décembre 1997 approuvant le règlement ; le règlement au Bulletin officiel du ministère de l'emploi et de la solidarité n° 98/01, p. 28", en_vigueur: 1998-01-01}
+  - {id: JORFTEXT000000398294, article: "décret n° 99-888 du 19 octobre 1999 ; modifications au BO n° 99/42, p. 2865", publie_le: 1999-10-22}
+  - {id: JORFTEXT000000404453, article: "décret n° 2001-331 du 10 avril 2001 ; modifications au BO n° 2001-21, p. 1394", publie_le: 2001-04-18}
   bornes:
     liquidation.date_effet: [null, 2006-01-01]
   contenu:
-    droit: une pension du régime spécial, dont les règles ne sont pas lues
+    droit: >-
+      jusqu'au 31 décembre 2005, le régime spécial sert ses pensions selon son règlement,
+      publié au Bulletin officiel du ministère de l'emploi et de la solidarité avec ses
+      deux modifications : les fiches cci_paris_droit_a_pension et
+      cci_paris_calcul_de_la_pension le disent, version par version ; la partie d'avant
+      1998 reste supposée. Cotisation de 24,68 % depuis le 1er février 1991 (décret
+      n° 91-613, art. 16 et 19) à 29,43 % en 1999 ; avant, non lue.
   exemples: aucun trouvé
 - id: adossement
   statut: lue
@@ -90,15 +93,29 @@ versions:
   unites:
     rente: euros par an, la moitié de 90 % du plafond annuel de 2005, revalorisés comme les pensions du régime général
   exemples: aucun trouvé
+approximations:
+- version: [adossement]
+  ecart: >-
+    L'affilié non pensionné au 31 décembre 2005 est rétabli au régime général
+    (décret n° 2006-1748, art. 4) et, faute du texte de la reconstitution, à
+    l'Arrco du salarié non cadre, au salaire de chaque année
+    (`coordonner.REGIMES_FERMES_AU_DROIT_COMMUN`) ; le cadre n'a pas l'Agirc. Les
+    années de la chambre sans salaire (invalidité, service national), que l'article
+    4 fait aussi prendre au régime général, restent au régime spécial. Ni la rente
+    des pensionnés de 2005 (art. 1er à 3) ni la part de la chambre (loi n° 2005-882,
+    art. 70, IV) ne sont servies.
+  effet: >-
+    à deux plafonds, la complémentaire du non-cadre est en deçà de celle du cadre
+    (16 940,81 € contre 20 716,51 €, sonde de la relecture du 4 décembre 2026) ;
+    deux années sans salaire, effet en 2007 : 6 350,08 € de régime général au lieu
+    de 6 723,61 €
 sources:
   lu_le: 2026-10-04
   prochaine_relecture: 2027-10-04
   a_relire:
   - >-
-    Lire le règlement du régime spécial (décret n° 97-1325 et ses modifications de 1999
-    et 2001), que le Journal officiel ne publie pas, pour les pensions liquidées avant
-    2006 ; et l'arrêté du 23 décembre 2006 qui fixe la contribution de la chambre au
-    régime général (JORFTEXT000000275406).
+    Lire le règlement d'avant 1998, ni au Journal officiel ni au Bulletin officiel
+    (demande à la chambre, dossier du projet architecture/cci-paris/).
   - >-
     Lire ce que la chambre sert au-delà du régime général et de l'Agirc-Arrco
     (article 70, IV) : l'institution du livre IX qu'elle a choisie, et ses règles.
@@ -124,6 +141,13 @@ historique:
   2026-10-04 — née avec l'action 145 : la chambre de Paris, membre du GIP Info
   Retraite en 2004 au même titre que la Banque de France, n'avait pas de ligne
   d'inventaire.
+- >-
+  2026-12-04 — la version regime_special passe lue : le règlement de 1997 et ses
+  modifications sont au Bulletin officiel (dossier du projet architecture/cci-paris/,
+  24 novembre 2026). Le modèle sert la pension du régime spécial avant 2006 (statut
+  agent_cci_paris) et rétablit au droit commun les années de la chambre depuis
+  (`coordonner.REGIMES_FERMES_AU_DROIT_COMMUN`) ; la rente des pensionnés de 2005 et
+  la part de la chambre ne sont pas servies.
 effet: >-
   Les agents titulaires de la chambre partis avant 2006 touchent depuis leur pension
   en deux parts, une rente du régime général et ce que la chambre sert au-delà

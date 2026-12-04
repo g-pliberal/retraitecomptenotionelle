@@ -336,7 +336,7 @@ class PeriodeRegime:
     #: se liquide au taux de son année (``annuites_au_taux_de_leur_annee``) :
     #: un paramètre de cotisation, celui du mandat à la caisse du CESE,
     #: 142 trimestres jusqu'en 2004, puis 149, … (article 17).
-    duree_requise_des_annuites: int | None
+    duree_requise_des_annuites: float | None
     #: Table d'âges PROPRE au régime, lue à la génération dans
     #: ``legislation/ages_regimes.csv`` : l'âge d'ouverture et l'âge du taux
     #: plein que le règlement d'une section écrit lui-même, et qui ne sont pas
@@ -2267,6 +2267,12 @@ def fiche_de_regime(racine: Path, code: str) -> dict:
     return lire_fiche_de_regime(chemin)
 
 
+def _entier_si_rond(valeur: float) -> float:
+    """Une durée en trimestres, entière quand elle l'est : 142 au CESE, 177,78
+    à la CCI de Paris (0,80 / 0,018 × 4, le rendement de 1,8 % par annuité)."""
+    return int(valeur) if valeur.is_integer() else valeur
+
+
 #: La lecture de chaque champ d'une ligne d'un fichier de régime, ``lieu``
 #: nommant la ligne dans les messages : la valeur écrite, mise à son type, ou
 #: son défaut quand la ligne ne l'écrit pas. Chaque champ ne lit que lui-même,
@@ -2303,7 +2309,7 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
         p.get("annuites_au_taux_de_leur_annee", False)),
     "duree_requise_des_annuites": lambda p, lieu: (
         None if p.get("duree_requise_des_annuites") is None
-        else int(p["duree_requise_des_annuites"])),
+        else _entier_si_rond(float(p["duree_requise_des_annuites"]))),
     "age_taux_plein_a_l_ouverture": lambda p, lieu: bool(
         p.get("age_taux_plein_a_l_ouverture", False)
     ),

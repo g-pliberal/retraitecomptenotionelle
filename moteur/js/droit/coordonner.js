@@ -87,6 +87,21 @@ export const REGIMES_RETABLIS = new Set([
  */
 export const REGIMES_COORDONNES_AU_SALAIRE_DE_L_ANNEE = new Set(["canssm_personnel"]);
 /**
+ * LES RÉGIMES FERMÉS AU DROIT COMMUN : à une pension qui prend effet depuis le
+ * 1er janvier de l'année où le régime s'éteint (`extinction`, dans son fichier),
+ * les années du régime sont rétablies, chacune à son salaire, au régime
+ * général et aux complémentaires du statut qu'il nomme. Le régime spécial
+ * du personnel de la CCI de Paris : « Il est mis fin à ce régime spécial » au
+ * 1er janvier 2006 (loi n° 2005-882, art. 70, I), l'affilié non pensionné est
+ * rétabli au régime général depuis le 1er juillet 1930 (décret n° 2006-1748,
+ * art. 4), et ses droits sont pris « le cas échéant, par les régimes de
+ * retraite complémentaire » (art. 70, IV) : supposés reconstitués à l'Arrco du
+ * non-cadre. Fiche `cci_paris_transfert_2006`.
+ */
+export const REGIMES_FERMES_AU_DROIT_COMMUN = new Map([
+  ["cci_paris", "salarie_prive_non_cadre"],
+]);
+/**
  * Pour qui a quitté son régime après le 28 janvier 1950 (décret n° 50-133) ;
  * l'agent parti plus tôt garde la pension au prorata que le modèle sert.
  */
@@ -386,6 +401,21 @@ function retablirSeul(moteur, carriere) {
       }
     }
   }
+  for (const code of REGIMES_FERMES_AU_DROIT_COMMUN.keys()) {
+    const extinction = moteur.catalogue.obtenir(code).extinction;
+    if (extinction === null || anneeLiquidation < extinction) {
+      continue;
+    }
+    for (const ligne of carriere.lignes) {
+      if (ligne.cotise && ligne.annee <= anneeLiquidation && !retablies.has(ligne)
+        && moteur.affiliations.regimes(
+          ligne.affiliation, ligne.annee,
+          moteur.affiliations.dateEntree(carriere, ligne.affiliation, ligne.annee),
+        ).includes(code)) {
+        retablies.set(ligne, ligne.revenu);
+      }
+    }
+  }
   if (retablies.size === 0) {
     return { carriere, retablissements: [] };
   }
@@ -415,6 +445,13 @@ export function regimesDe(moteur, ligne, annee, anneeEntree = null, revenu = nul
   }
   if (!(ligne.revenu_retabli > 0)) {
     return regimes;
+  }
+  const ferme = regimes.find((code) => REGIMES_FERMES_AU_DROIT_COMMUN.has(code));
+  if (ferme !== undefined) {
+    return [
+      ...moteur.affiliations.regimes(REGIMES_FERMES_AU_DROIT_COMMUN.get(ferme), annee),
+      ...regimes.filter((code) => code !== ferme),
+    ];
   }
   let cibles = [];
   for (const statut of STATUTS_DU_RETABLISSEMENT) {

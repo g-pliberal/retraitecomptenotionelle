@@ -21,7 +21,7 @@ inventaire:
   nom: Association des régimes de retraite complémentaire des salariés
   population: Salariés du secteur privé, tranche 1
   couverture: partiel
-  statuts: [salarie_prive_non_cadre, agent_cci_roubaix, agent_compagnie_generale_eaux, salarie_prive_cadre, salarie_agricole, personnel_navigant,
+  statuts: [salarie_prive_non_cadre, agent_cci_roubaix, agent_cci_paris, agent_compagnie_generale_eaux, salarie_prive_cadre, salarie_agricole, personnel_navigant,
             mineur, agent_seita, agent_chemins_fer_secondaires,
             salarie_prive_cadre_entreprise_recente, salarie_prive_non_cadre_entreprise_recente, salarie_prive_non_cadre_generalise_en_1973,
             maitre_enseignement_prive, maitre_enseignement_prive_instituteur,

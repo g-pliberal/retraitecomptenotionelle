@@ -2796,6 +2796,20 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
   } else if (reference === "25_meilleures_annees" || reference === "10_meilleures_annees") {
     retenus = [...revenus].sort((a, b) => b - a).slice(0, nombreDAnneesRetenues(
       moteur, periode, carriere, generation, enfantsMajores));
+  } else if (meilleuresAnneesDuReglement(reference) !== null) {
+    // L'INDICE DES 1,5 À 5 MEILLEURES ANNÉES du personnel de la CCI de Paris
+    // (règlement de 1997, titre A, art. 5, A) : la fraction d'année pèse la
+    // meilleure des années qui suivent.
+    const nombre = meilleuresAnneesDuReglement(reference);
+    const tries = [...revenus].sort((a, b) => b - a);
+    const entieres = Math.min(Math.floor(nombre), tries.length);
+    let somme = tries.slice(0, entieres).reduce((total, valeur) => total + valeur, 0.0);
+    let poids = entieres;
+    if (nombre > Math.floor(nombre) && tries.length > entieres) {
+      somme += (nombre - Math.floor(nombre)) * tries[entieres];
+      poids += nombre - Math.floor(nombre);
+    }
+    return somme / poids;
   } else if (reference === "derniers_6_mois" || reference === "dernier_salaire") {
     // Le traitement des six derniers mois est celui EN VIGUEUR au départ.
     // L'année de la liquidation est incomplète — l'assuré n'y a travaillé que
@@ -2853,6 +2867,18 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
     retenus = revenus;
   }
   return retenus.reduce((total, valeur) => total + valeur, 0.0) / retenus.length;
+}
+
+/**
+ * Le nombre des meilleures années d'un salaire de référence qu'un règlement
+ * pose en deçà de dix, lu dans son nom, ou null : l'indice moyen « des 1,5
+ * meilleures années » de la CCI de Paris en 1998, puis des 2, 3, 4 et 5
+ * (règlement de 1997, titre A, art. 5, A), `1_5_meilleures_annees` à
+ * `5_meilleures_annees`.
+ */
+export function meilleuresAnneesDuReglement(reference) {
+  const lu = /^(\d)(?:_(\d))?_meilleures_annees$/.exec(reference ?? "");
+  return lu === null ? null : Number(lu[1]) + (lu[2] === undefined ? 0 : Number(lu[2]) / 10);
 }
 
 /** La fiche des indemnités journalières de maternité au salaire annuel moyen. */

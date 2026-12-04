@@ -368,8 +368,15 @@ champs_periode:
     defaut: null
 
   salaire_reference:
-    description: "assiette de calcul du salaire de référence"
-    valeurs: ["dernier_salaire", "derniers_6_mois", "10_meilleures_annees",
+    description: >-
+      assiette de calcul du salaire de référence. Les « N meilleures années »
+      de moins de dix ans sont celles du personnel de la CCI de Paris, dont
+      l'indice de référence est la moyenne « des 1,5 meilleures années » en
+      1998, puis des 2, 3, 4 et 5 (règlement de 1997, titre A, art. 5, A) :
+      la fraction d'année pèse la meilleure des années qui suivent.
+    valeurs: ["dernier_salaire", "derniers_6_mois", "1_5_meilleures_annees",
+              "2_meilleures_annees", "3_meilleures_annees", "4_meilleures_annees",
+              "5_meilleures_annees", "10_meilleures_annees",
               "25_meilleures_annees", "carriere_entiere", "sans_objet"]
 
   assiette:

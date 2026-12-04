@@ -26,6 +26,11 @@ import { formatPourcentage } from "./format.js";
 export const ORDRE_SALAIRE_REFERENCE = [
   "derniers_6_mois",
   "dernier_salaire",
+  "1_5_meilleures_annees",
+  "2_meilleures_annees",
+  "3_meilleures_annees",
+  "4_meilleures_annees",
+  "5_meilleures_annees",
   "10_meilleures_annees",
   "25_meilleures_annees",
   "carriere_entiere",

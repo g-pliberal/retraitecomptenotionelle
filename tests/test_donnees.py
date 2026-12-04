@@ -3212,7 +3212,10 @@ def test_les_non_salaries_cotisent_seuls(catalogue):
 
 
 def test_les_parts_salariales_sont_plausibles(catalogue):
-    """Entre un quart et la totalité : aucune erreur de virgule ni d'inversion.
+    """Entre un cinquième et la totalité : aucune erreur de virgule ni
+    d'inversion. La plus basse est celle du personnel de la CCI de Paris
+    depuis 1999, « 29,43 %, soit 22,48 % à la charge de l'employeur et 6,95 %
+    à la charge de l'agent » (décret n° 91-613, art. 16, II, b) : 23,6 %.
 
     Sans exception : celle de Wallis-et-Futuna tenait aux six points de
     prestations familiales que la fiche comptait dans la retraite, à la charge
@@ -3221,7 +3224,7 @@ def test_les_parts_salariales_sont_plausibles(catalogue):
     """
     for regime in catalogue:
         for ligne in regime.cotisation:
-            assert 0.25 <= ligne["part_salariale"] <= 1.0, (
+            assert 0.20 <= ligne["part_salariale"] <= 1.0, (
                 f"{regime.code} {ligne['du']}: {ligne['part_salariale']}"
             )
 

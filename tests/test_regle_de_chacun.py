@@ -122,6 +122,12 @@ A_L_ANNEE_D_EFFET = {
         "soixante-quatre ans à compter du 1er janvier 1986 », un an de moins chaque "
         "1er janvier jusqu'à soixante ans le 1er janvier 1990 (action 175, écart "
         "lourd n° 3 des circulaires, lu le 16 novembre 2026)")),
+    ("cci_paris", "duree"): (1998, 1998, (
+        "règlement annexé à l'arrêté de 1997 (JORFTEXT000000752576), titre A, "
+        "article 5 : « A compter du 1er janvier 1998 » la pension est le produit "
+        "des annuités de référence par le rendement de chacune ; chaque annuité "
+        "pèse le taux de son année, et la durée de l'année du départ ne décide "
+        "plus de rien (action 191, lu le 4 décembre 2026)")),
     ("cnbf", "age"): (2004, 2004, (
         "loi n° 2003-775, article 97, II (JORFARTI000002429604) : L. 723-10-1, "
         "l'âge de L. 351-1 et la durée du taux plein, « entrent en vigueur le "

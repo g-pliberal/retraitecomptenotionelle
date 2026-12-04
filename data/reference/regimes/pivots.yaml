@@ -112,6 +112,10 @@ pivots:
     - {texte: "Code des pensions civiles et militaires de retraite", num: L14, parametres: [decote_par_trimestre, surcote_par_trimestre, bareme_decote]}
     - {texte: "Code des pensions civiles et militaires de retraite", num: L24, parametres: [age_ouverture]}
     - {texte: "Décret n°91-613", num: "14", parametres: [taux_cotisation_retraite]}
+  cci_paris:
+    # Le règlement du régime (décret n° 97-1325) est au Bulletin officiel, non
+    # dans LEGI ; la cotisation est celle de l'article 16 du décret n° 91-613.
+    - {texte: "Décret n°91-613", num: "16", parametres: [taux_cotisation_retraite]}
   cci_roubaix:
     # Le décret n° 98-183 fixe la rente garantie et son entrée en jouissance ;
     # la cotisation est celle de l'article 16-1 du décret n° 91-613.

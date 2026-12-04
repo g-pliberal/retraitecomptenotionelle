@@ -1,0 +1,269 @@
+schema_version: 1
+id: cci_paris_calcul_de_la_pension
+intitule: >-
+  La pension mensuelle du RSAV est le produit de l'indice de référence, du
+  nombre d'annuités, de leur rendement et de la valeur du point parisien,
+  multipliée par 13/12 : 2 % par annuité d'avant 1998, 1,8 % depuis, sauf
+  sous l'indice 373 (2 %) et au-delà de l'indice 1 098 (1,65 %) ; quarante
+  annuités au plus, 80 % de la dernière rémunération indiciaire au plus.
+domaine: salaire_de_reference
+regimes: [cci_paris]
+etape: liquider_chaque_regime
+face: droit
+etat: approchee
+lit:
+- les indices mensuels de rémunération (somme des trois indices de l'article 15 du statut des compagnies consulaires)
+- les annuités de service, avant et depuis le 1er janvier 1998, à temps partiel au prorata
+- la valeur du point parisien à la date de départ ; le dernier indice
+ecrit:
+- la pension mensuelle brute
+dates_qui_decident: [liquidation.date_effet]
+versions:
+- id: avant_1998
+  statut: supposee
+  bornes: {liquidation.date_effet: [null, 1998-01-01]}
+  hypothese: >-
+    2 % par annuité, puisque « Chaque annuité acquise avant le 1er janvier
+    1998 ouvre droit à une pension de retraite égale à 2 % de l'indice de
+    référence » ; quarante annuités au plus, règle que le texte de 1997 ne
+    date pas ; la majoration pour enfants sans coefficient de minoration et
+    pas de plafond de 80 %, que le texte date « A compter du 1er janvier
+    1998 ». L'indice de référence d'avant 1998 n'est pas lu : la période de
+    1,5 année est « portée progressivement à cinq ans » depuis 1998, elle
+    était donc plus courte.
+  contenu:
+    rendement_par_annuite: 0.02
+    annuites_maximum: 40
+    indice_de_reference: inconnu
+  exemples: aucun trouvé
+- id: reglement_de_1997
+  statut: lue
+  bornes: {liquidation.date_effet: [1998-01-01, 1999-11-01]}
+  textes:
+  - id: JORFTEXT000000752576
+    article: "règlement annexé, titre A, article 5 (BO n° 98/01, p. 28)"
+    en_vigueur: 1998-01-01
+    citation: >-
+      « A compter du 1er janvier 1998 la pension de retraite mensuelle est le
+      produit des 4 éléments suivants : indice de référence, nombre d'annuités
+      de référence, rendement de chaque annuité de référence et valeur du
+      point de retraite. »
+  - id: JORFTEXT000000752576
+    article: "règlement annexé, titre A, article 5, A"
+    citation: >-
+      « à compter du 1er janvier 1998 : indice de rémunération moyen des 1,5
+      meilleures années ; à compter du 1er janvier 1999 : indice de
+      rémunération moyen des 2 meilleures années ; à compter du 1er janvier
+      2000 : indice de rémunération moyen des 3 meilleures années ; à compter
+      du 1er janvier 2001 : indice de rémunération moyen des 4 meilleures
+      années ; à compter du 1er janvier 2002 : indice de rémunération moyen
+      des 5 meilleures années. »
+  - id: JORFTEXT000000752576
+    article: "règlement annexé, titre A, article 5, B"
+    citation: >-
+      « la fraction de semestre égale ou supérieure à trois mois est comptée
+      pour six mois et la fraction de semestre inférieure à trois mois est
+      négligée. »
+  - id: JORFTEXT000000752576
+    article: "règlement annexé, titre A, article 5, C"
+    citation: >-
+      « Chaque annuité postérieure au 1er janvier 1998 ouvre droit à une
+      pension de retraite égale à 1,8 % de l'indice de référence de l'agent au
+      moment de son départ à la retraite. Ce taux ne s'applique pas en dessous
+      d'une valeur « plancher » fixée au montant de la rémunération
+      correspondant à l'indice 373 (11 180,49 F valeur au 1er juillet 1997).
+      Le taux qui s'applique sur cette partie de la rémunération reste fixé à
+      2 % pour tous les agents. Au-delà d'une valeur « plafond » fixée au
+      montant de la rémunération correspondant à l'indice 1 098 (32 912,00 F
+      valeur au 1er juillet 1997), le taux qui s'applique sur cette partie de
+      la rémunération est fixé à 1,65 %. »
+  - id: JORFTEXT000000752576
+    article: "règlement annexé, titre A, article 5, D"
+    citation: >-
+      « La pension de retraite mensuelle est calculée à l'aide de la valeur du
+      point parisien, en vigueur au moment du départ en retraite de l'agent,
+      multipliée par 13/12 pour intégrer l'effet du mois de décembre
+      double. »
+  - id: JORFTEXT000000752576
+    article: "règlement annexé, titre A, article 6"
+    citation: >-
+      « Le nombre d'annuités pris en considération pour la liquidation de la
+      pension ne peut être supérieur à quarante. » ; « A compter du 1er
+      janvier 1998, les pensions de retraite brutes (avant déduction des
+      diverses charges) ne peuvent être supérieures à 80 % de la dernière
+      rémunération indiciaire brute d'activité. »
+  - id: JORFTEXT000000752576
+    article: "règlement annexé, titre A, article 12, 2"
+    citation: >-
+      « Les pensions directes dont le montant annuel est inférieur ou égal au
+      produit de dix points d'indice par la valeur annuelle du point parisien
+      feront l'objet d'une liquidation définitive par l'attribution d'un
+      versement unique d'un montant égal à dix-sept fois le montant de la
+      pension annuelle. »
+  - id: JORFTEXT000000752576
+    article: "règlement annexé, titre B, article 3"
+    citation: >-
+      « La pension est calculée selon les modalités prévues aux articles 5 A,
+      B, C du titre A. Aucune bonification ni majoration n'interviennent dans
+      la détermination des pensions des agents relevant du titre B. »
+  contenu:
+    droit: >-
+      pension mensuelle = point × 13/12 × [N1 × 2 % × I + N2 × (2 % × min(I, 373)
+      + 1,8 % × (min(I, 1 098) − 373)⁺ + 1,65 % × (I − 1 098)⁺)], où I est
+      l'indice de référence, N1 les annuités d'avant 1998 et N2 celles d'après,
+      N1 + N2 ≤ 40 ; puis la majoration pour enfants et l'abattement d'un
+      départ anticipé (deux fiches à écrire, au dossier du projet),
+      sous le plafond de 80 % de la dernière rémunération indiciaire. Les
+      valeurs « plancher », « plafond » et les bornes des tranches suivent le
+      point parisien et les revalorisations indiciaires. Le titre B se calcule
+      de même, sans bonification ni majoration ; le texte ne cite pas le D (le
+      point) pour lui, sans quoi la pension n'aurait pas de montant : le point
+      s'y applique (lecture).
+      Lectures retenues, à confirmer par la caisse : le plancher et le plafond
+      modulent le seul taux de 1,8 % — le premier alinéa du C donne 2 % à
+      toute annuité d'avant 1998 ; le plafond de 80 % compare la pension du
+      mois, 13/12 compris, à un mois de rémunération indiciaire (cas C6 :
+      −4,43 % pour quarante annuités ; sous la lecture annuelle, rien).
+      Non dit : quelles annuités tombent au-delà de quarante, celles à 2 % ou
+      celles à 1,8 %.
+    parametres:
+      rendement_avant_1998: 0.02
+      rendement_depuis_1998: {sous_indice_373: 0.02, de_373_a_1098: 0.018, au_dela_de_1098: 0.0165}
+      indices_plancher_plafond: [373, 1098]
+      valeur_du_point_au_1997_07_01_francs_par_mois: 29.97450   # 11 180,49 / 373 = 32 912,00 / 1 098, déduite
+      facteur_mois_double: 13/12
+      meilleures_annees_par_annee_d_effet: {1998: 1.5, 1999: 2, 2000: 3, 2001: 4, depuis_2002: 5}
+      annuites: {arrondi: semestre_si_trois_mois, maximum: 40, temps_partiel: au_prorata}
+      plafond_pension: {part_derniere_remuneration_indiciaire: 0.80, depuis: 1998-01-01}
+      petites_pensions: {seuil: dix_points_annuels, capital: 17_fois_la_pension_annuelle}
+  exemples: aucun trouvé
+- id: modification_de_1999
+  statut: lue
+  bornes: {liquidation.date_effet: [1999-11-01, 2006-01-01]}
+  nee_de: JORFTEXT000000398294
+  textes:
+  - id: JORFTEXT000000398294
+    article: "modifications du 21 juin 1999, titre B, article 2, tableau (BO n° 99/42, p. 2865)"
+    publie_le: 1999-10-22
+    citation: >-
+      « NOMBRE D'ANNÉES MANQUANTES pour atteindre le titre A TAUX D'ABATTEMENT
+      Moins d'un an 2,00 % De 1 an à moins de 2 ans 4,00 % De 2 ans à moins de
+      3 ans 6,00 % De 3 ans à moins de 4 ans 8,50 % De 4 ans à moins de 5 ans
+      11,00 % Par année supplémentaire Majoration de 0,25 % »
+  contenu:
+    droit: >-
+      La version de 1997, et l'abattement du titre B parti à soixante ans sans
+      le taux plein du régime général. Lecture : 0,25 point de plus par année
+      manquante au-delà de cinq (11,25 % de cinq à six ans, 12 % de huit à
+      neuf ; cas C10).
+    parametres:
+      abattement_titre_b_par_annees_manquantes: {moins_de_1: 0.02, 1: 0.04, 2: 0.06, 3: 0.085, 4: 0.11, par_annee_au_dela: 0.0025}
+  exemples: aucun trouvé
+- id: regime_ferme
+  statut: lue
+  bornes: {liquidation.date_effet: [2006-01-01, null]}
+  textes:
+  - id: JORFARTI000001680091
+    article: "loi n° 2005-882 du 2 août 2005, article 70, I"
+    en_vigueur: 2006-01-01
+    citation: « Il est mis fin à ce régime spécial »
+  contenu:
+    droit: >-
+      le régime spécial ne sert plus de pension nouvelle : la rente du régime général,
+      le rétablissement des années de la chambre et la part de la chambre relèvent de
+      la fiche cci_paris_transfert_2006
+  exemples: aucun trouvé
+approximations:
+- version: [reglement_de_1997, modification_de_1999]
+  ecart: >-
+    Le plancher de l'indice 373 (2 % au lieu de 1,8 % sur la part de l'indice qui est
+    en dessous) et le plafond de l'indice 1 098 (1,65 % au-delà) ne sont pas portés :
+    la série du point parisien, qui les chiffre en euros, n'est connue qu'au 1er
+    juillet 1997. Ni le plafond de 80 % de la dernière rémunération indiciaire, ni
+    les annuités comptées au semestre (art. 5, B), ni la liquidation en capital des
+    petites pensions (art. 12, 2) ne sont portés.
+  effet: >-
+    1,8 % sur tout l'indice d'après 1997 : un peu moins pour l'agent payé sous
+    l'indice 373, un peu plus au-delà de 1 098, sur les seules annuités de 1998 à 2005.
+- version: [avant_1998, reglement_de_1997, modification_de_1999]
+  ecart: >-
+    L'indice de référence est le salaire déclaré de chaque année, revalorisé jusqu'à
+    la liquidation comme au régime général, et non l'indice valorisé au point du
+    départ ; le 13/12 est dans le salaire annuel.
+  effet: le salaire de référence suit les coefficients du régime général, non le point parisien
+- version: [reglement_de_1997, modification_de_1999]
+  ecart: >-
+    « Le nombre d'annuités […] ne peut être supérieur à quarante » (art. 6) : le
+    modèle borne la somme des annuités pesées à 80 %, non le nombre des annuités.
+    En carrière mixte de plus de quarante ans, il sert 80 % quand le texte en
+    donne moins (35 annuités d'avant 1998 et 7 depuis : 79 % si les deux
+    dernières tombent, 78,6 % si ce sont deux d'avant 1998 ; le texte ne dit pas
+    lesquelles).
+  effet: au plus un point et demi de trop, au-delà de quarante annuités seulement
+- version: [avant_1998, reglement_de_1997, modification_de_1999]
+  ecart: >-
+    La majoration pour enfants de la ligne du régime (10 % pour trois enfants, 5 %
+    par enfant au-delà, au coefficient de l'année d'effet, 0,75 depuis 2003 où
+    l'échéancier s'arrête) est servie à toute pension, quand le titre B n'en a
+    aucune (« Aucune bonification ni majoration n'interviennent », titre B, art. 3).
+    Ses taux et leurs coefficients attendent la fiche des enfants, au dossier du
+    projet.
+  effet: >-
+    l'agent du titre B parent de trois enfants reçoit la majoration à tort : dix ans
+    de service, soixante-cinq ans, trois enfants, + 8,1 % (sonde de la relecture)
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-11-24
+  a_relire:
+  - >-
+    La série des valeurs du point parisien de 1949 à 2005, que ni le JORF ni
+    le Bulletin officiel ne portent : sans elle, la pension ne se chiffre qu'en
+    points d'indice (demande à la chambre).
+  - Les deux lectures ci-dessus (plafond de 1,65 %, plafond de 80 %) et le quarantième annuité.
+  lectures:
+  - type: autre
+    reference: >-
+      règlement du régime spécial d'assurance vieillesse et d'assurance maladie du
+      personnel de la CCI de Paris, au Bulletin officiel du ministère de l'emploi et de
+      la solidarité n° 98/01, p. 28, et ses modifications, n° 99/42, p. 2865, et
+      n° 2001-21, p. 1394 (copies du dossier du projet architecture/cci-paris/textes/)
+    date: 2026-11-24
+  - type: legifrance
+    reference: >-
+      décrets n° 97-1325, 99-888, 2001-331 ; décret n° 91-613, art. 16 et 19 ; loi
+      n° 2005-882, art. 70 : index JORF et LEGI du dépôt
+    date: 2026-11-24
+code:
+  interrupteurs:
+    annuites_au_taux_de_leur_annee: true
+  moteur: >-
+    `annuites_au_taux_de_leur_annee` : les trimestres de chaque ligne de cotisation
+    pèsent la durée de la liquidation (160 trimestres, 80 %) sur la durée requise de
+    leurs annuités, 160 avant 1998 (2 %) et 177,78 depuis (1,8 %) ; le salaire de
+    référence en 1,5 à 5 meilleures années (`meilleuresAnneesDuReglement`, dans
+    droit/liquider.js), la fraction d'année pesant la meilleure des suivantes ; le
+    taux plein de 80 % borne la somme des annuités pesées.
+  javascript: >-
+    moteur/js/droit/liquider.js : annuitesAuTauxDeLeurAnnee,
+    meilleuresAnneesDuReglement
+  parametres: >-
+    regimes/cci_paris.yaml : taux_plein, duree_requise_trimestres, salaire_reference,
+    duree_requise_des_annuites, taux_majoration_enfants ; contenu.parametres de chaque
+    version : abattement_titre_b_par_annees_manquantes, annuites, facteur_mois_double,
+    indices_plancher_plafond, meilleures_annees_par_annee_d_effet, petites_pensions,
+    plafond_pension, rendement_avant_1998, rendement_depuis_1998,
+    valeur_du_point_au_1997_07_01_francs_par_mois
+  tests: tests/test_cci_paris.py
+historique:
+- >-
+  2026-12-04 — préparée le 24 novembre 2026 hors du dépôt (dossier du projet
+  architecture/cci-paris/), intégrée à la première étape de la CCI de Paris : le
+  statut agent_cci_paris, la pension du titre A et du titre B jusqu'au 31 décembre
+  2005, le droit commun rétabli depuis.
+effet: >-
+  Depuis le 4 décembre 2026, l'agent de la chambre (statut agent_cci_paris) a la
+  pension du régime spécial pour une date d'effet d'avant 2006 ; il était simulé en
+  salarié du privé. Né en janvier 1940, à la chambre de 1965 à 1999 à 75 % du
+  plafond, parti à soixante ans en février 2000 : 13 679,76 € par an au lieu de
+  6 991,73 €. Depuis 2006, le régime fermé, les fiches ne servent plus de pension :
+  ses années sont rétablies au droit commun (fiche cci_paris_transfert_2006).

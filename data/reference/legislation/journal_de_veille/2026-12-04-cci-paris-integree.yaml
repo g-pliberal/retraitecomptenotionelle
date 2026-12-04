@@ -1,0 +1,22 @@
+date: "2026-12-04"
+session: "action 191 : la CCI de Paris au modèle, son statut, la pension du régime spécial jusqu'en 2005"
+consulte: >-
+  Le dossier du projet préparé le 24 novembre (règlement de 1997 au Bulletin
+  officiel n° 98/01, p. 28, et ses modifications n° 99/42 et 2001-21 ;
+  décrets n° 97-1325, 99-888, 2001-331 ; décret n° 91-613, articles 16 et
+  19 ; loi n° 2005-882, article 70 ; décret n° 2006-1748).
+  `scripts/veille_droit.py` : rien de neuf sur ces textes, le régime étant
+  fermé depuis 2006.
+trouve: >-
+  La pension du titre A à soixante ans après seize à vingt ans de service
+  selon la génération ; 2 % par annuité d'avant 1998, 1,8 % depuis ; l'indice
+  des 1,5 à 5 meilleures années ; le titre B à soixante-cinq ans. Posés :
+  statut agent_cci_paris, fichier du régime, fiches cci_paris_droit_a_pension
+  et cci_paris_calcul_de_la_pension, rétablissement au droit commun des
+  pensions de 2006 et après. Détail :
+  docs/feuille_de_route/191/2026-12-04-cci-paris-integree.md.
+reste: >-
+  Les départs anticipés et le titre B à soixante ans ; les bonifications pour
+  enfants et la réversion ; la rente des pensionnés de 2005 et la part de la
+  chambre ; le plancher et le plafond d'indice, faute du point parisien ; le
+  règlement d'avant 1998.

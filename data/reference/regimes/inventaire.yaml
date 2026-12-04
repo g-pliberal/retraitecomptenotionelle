@@ -100,9 +100,9 @@ inventaire:
     integre_dans: regime_general
     gestionnaire: caisses_assurances_sociales
     couverture: modelise
-    statuts: [salarie_prive_non_cadre, salarie_prive_cadre, salarie_agricole, salarie_prive_cadre_entreprise_recente,
-      salarie_prive_non_cadre_entreprise_recente, salarie_prive_non_cadre_generalise_en_1973,
-      salarie_regime_professionnel_integre]
+    statuts: [salarie_prive_non_cadre, agent_cci_paris, salarie_prive_cadre, salarie_agricole,
+      salarie_prive_cadre_entreprise_recente, salarie_prive_non_cadre_entreprise_recente,
+      salarie_prive_non_cadre_generalise_en_1973, salarie_regime_professionnel_integre]
     textes:
     - {reference: loi du 5 avril 1928 sur les assurances sociales, id: null}
     - {reference: loi du 30 avril 1930 modifiant la loi du 5 avril 1928, id: null}
@@ -156,7 +156,7 @@ inventaire:
     integre_dans: null
     gestionnaire: cnav
     couverture: modelise
-    statuts: [salarie_prive_non_cadre, agent_cci_roubaix, agent_compagnie_generale_eaux,
+    statuts: [salarie_prive_non_cadre, agent_cci_roubaix, agent_cci_paris, agent_compagnie_generale_eaux,
       salarie_prive_cadre, assure_volontaire_expatrie, contractuel_public, contractuel_public_non_cadre,
       artisan, commercant, conjoint_collaborateur_artisan, conjoint_collaborateur_commercant,
       artiste_auteur, personnel_navigant, agent_sncf, agent_ratp, agent_ieg, mineur,
@@ -543,7 +543,7 @@ inventaire:
     integre_dans: agirc_arrco
     gestionnaire: arrco
     couverture: partiel
-    statuts: [salarie_prive_non_cadre, agent_cci_roubaix, agent_compagnie_generale_eaux,
+    statuts: [salarie_prive_non_cadre, agent_cci_roubaix, agent_cci_paris, agent_compagnie_generale_eaux,
       salarie_prive_cadre, salarie_agricole, personnel_navigant, mineur, agent_seita,
       agent_chemins_fer_secondaires, salarie_prive_cadre_entreprise_recente, salarie_prive_non_cadre_entreprise_recente,
       salarie_prive_non_cadre_generalise_en_1973, maitre_enseignement_prive, maitre_enseignement_prive_instituteur,
@@ -576,9 +576,9 @@ inventaire:
     gestionnaire: arrco
     couverture: modelise
     statuts: [salarie_prive_non_cadre, salarie_prive_non_cadre_generalise_en_1973, agent_cci_roubaix,
-      agent_compagnie_generale_eaux, salarie_agricole, mineur, agent_seita, agent_chemins_fer_secondaires,
-      maitre_enseignement_prive, maitre_enseignement_prive_instituteur, salarie_saint_pierre_et_miquelon,
-      salarie_nouvelle_caledonie, salarie_regime_professionnel_integre]
+      agent_cci_paris, agent_compagnie_generale_eaux, salarie_agricole, mineur, agent_seita,
+      agent_chemins_fer_secondaires, maitre_enseignement_prive, maitre_enseignement_prive_instituteur,
+      salarie_saint_pierre_et_miquelon, salarie_nouvelle_caledonie, salarie_regime_professionnel_integre]
     textes:
     - {reference: "accord national interprofessionnel du 8 décembre 1961, agréé par\
         \ arrêté du 27 mars 1962 (Journal officiel du 31 mars 1962)", id: null}
@@ -696,7 +696,7 @@ inventaire:
     integre_dans: null
     gestionnaire: agirc_arrco
     couverture: modelise
-    statuts: [salarie_prive_non_cadre, agent_cci_roubaix, agent_compagnie_generale_eaux,
+    statuts: [salarie_prive_non_cadre, agent_cci_roubaix, agent_cci_paris, agent_compagnie_generale_eaux,
       salarie_prive_cadre, salarie_agricole, personnel_navigant, agent_sncf, agent_ratp,
       agent_ieg, mineur, clerc_de_notaire, agent_banque_de_france, agent_seita, agent_chemins_fer_secondaires,
       salarie_prive_cadre_entreprise_recente, salarie_prive_non_cadre_entreprise_recente,
@@ -2417,40 +2417,51 @@ inventaire:
       Régime spécial d'assurance vieillesse du personnel de la chambre de commerce et
       d'industrie de Paris
     famille: special
-    population: Agents titulaires de la CCI de Paris
-    creation: null
+    population: Agents de la CCI de Paris, jusqu'au 31 décembre 2005
+    creation: 1949
     fermeture: 2005
-    extinction: null
+    extinction: 2006
     succede_a: []
     integre_dans: regime_general
     gestionnaire: cci_paris
-    couverture: a_modeliser
-    statuts: []
+    couverture: partiel
+    statuts: [agent_cci_paris]
     textes:
     - {reference: "décret n° 97-1325 du 30 décembre 1997 portant approbation du règlement\
-        \ du régime spécial d'assurance vieillesse et d'assurance maladie du personnel\
-        \ de la CCI de Paris (règlement consultable à la chambre, non publié au JORF)",
-      id: JORFTEXT000000752576}
-    - {reference: "décret n° 91-613 du 28 juin 1991 fixant les taux des cotisations\
-        \ de divers régimes spéciaux, article 16 (24,68 % en 1991, 25,61 % en 1992 …\
-        \ 29,43 % en 1999)", id: LEGIARTI000006775993}
+        \ du RSAV ; le règlement au Bulletin officiel du ministère de l'emploi et de\
+        \ la solidarité n° 98/01, p. 28", id: JORFTEXT000000752576}
+    - {reference: "décret n° 99-888 du 19 octobre 1999 portant approbation de modifications\
+        \ du règlement ; modifications au BO n° 99/42, p. 2865", id: JORFTEXT000000398294}
+    - {reference: "décret n° 2001-331 du 10 avril 2001 portant approbation de modifications\
+        \ du règlement ; modifications au BO n° 2001-21, p. 1394", id: JORFTEXT000000404453}
+    - {reference: "décret n° 91-613 du 28 juin 1991, article 16 (24,68 % au 1er février\
+        \ 1991 … 29,43 % en 1999)", id: LEGIARTI000006775993}
+    - {reference: "décret n° 91-613, article 19 : effet au 1er février 1991 du II de\
+        \ l'article 16", id: LEGIARTI000006776005}
     - {reference: "arrêté du 23 août 2004 approuvant la convention constitutive du GIP\
         \ « Information des assurés sur leurs droits à retraite » (la CCIP parmi ses\
         \ membres)", id: JORFARTI000001284713}
-    - {reference: "loi n° 2005-882 du 2 août 2005 en faveur des petites et moyennes\
-        \ entreprises, article 70 (fin du régime spécial au 1er janvier 2006)", id: JORFARTI000001680091}
-    - {reference: "décret n° 2006-1748 du 23 décembre 2006 portant application de l'article\
-        \ 70 de la loi n° 2005-882 (rentes du régime général, rétablissement des droits\
-        \ depuis le 1er juillet 1930)", id: JORFTEXT000000460859}
-    - {reference: "arrêté du 23 décembre 2006 fixant le montant de la contribution de\
-        \ la CCI de Paris au régime général", id: JORFTEXT000000275406}
+    - {reference: "loi n° 2005-882 du 2 août 2005, article 70 (fin du régime spécial\
+        \ au 1er janvier 2006)", id: JORFARTI000001680091}
+    - {reference: "décret n° 2006-1748 du 23 décembre 2006 (rentes du régime général,\
+        \ rétablissement des droits depuis le 1er juillet 1930)", id: JORFTEXT000000460859}
+    - {reference: "arrêté du 23 décembre 2006 fixant la contribution de la CCI de Paris\
+        \ au régime général (10,5 millions d'euros)", id: JORFTEXT000000275406}
     manque: >-
-      Aucun statut ne porte l'agent de la chambre : un agent entré avant 2006 est simulé
-      en salarié du privé, ce que le régime général lui rend depuis 2006 par le rétablissement
-      de ses droits, mais pas la pension du régime spécial des agents partis avant 2006,
-      ni les droits que la chambre couvre au-delà du régime général et de l'Agirc-Arrco.
-      Le règlement de 1997 n'est pas publié ; les rentes de transfert de 2006 sont lues,
-      et la fiche `cci_paris_transfert_2006` les décrit.
+      L'agent de la chambre (statut `agent_cci_paris`) a sa pension du régime spécial
+      pour une date d'effet d'avant 2006 : 2 % par annuité d'avant 1998, 1,8 % depuis,
+      sur l'indice des 1,5 à 5 meilleures années, au titre A à soixante ans après la
+      durée de service de sa génération, au titre B à soixante-cinq ans ; depuis 2006,
+      ses années sont rétablies au régime général et aux complémentaires. Manquent :
+      le plancher de l'indice 373 et le plafond de l'indice 1 098, faute de la série
+      du point parisien ; le plafond de 80 % de la dernière rémunération ; le titre
+      B à soixante ans et son abattement ; la majoration pour enfants, servie à tort
+      au titre B (« Aucune bonification ni majoration », titre B, art. 3) ; les départs
+      anticipés ; les bonifications pour enfants ; depuis 2006, les années de la chambre
+      sans salaire (invalidité, service national), qui restent au régime spécial au
+      lieu d'être rétablies (décret n° 2006-1748, art. 4) ; la revalorisation par le
+      point des actifs ; la rente de 2006 des pensionnés et la part de la chambre ;
+      le règlement d'avant 1998 et les taux d'avant le 1er février 1991, supposés.
 
   - code: compagnie_generale_eaux
     nom: >-

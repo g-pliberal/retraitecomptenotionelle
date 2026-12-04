@@ -68,17 +68,17 @@ flowchart LR
 
 Le modèle Python lit les données et fabrique le paquet que charge le site,
 `moteur/donnees.json`
-(<!--chiffre:poids(moteur/donnees.json)-->4 458<!--/--> Ko, par
+(<!--chiffre:poids(moteur/donnees.json)-->4 498<!--/--> Ko, par
 `scripts/construire_donnees.py`). Les témoins, dans `tests/temoins/`, le
 moteur JavaScript les simule, par le pont (`scripts/construire_temoins.py`).
 Le moteur d'une carrière n'a plus qu'un exemplaire, en JavaScript : ses
 jumeaux Python sont partis (action 161). Les témoins le tiennent :
-<!--chiffre:entrees(tests/temoins/simulations.json:)-->973<!--/--> simulations
+<!--chiffre:entrees(tests/temoins/simulations.json:)-->987<!--/--> simulations
 complètes, que le portage refait à l'octet (`tests/test_pont.py`), et
 <!--chiffre:entrees(tests/temoins/pages.json:)-->86<!--/--> pages figées, que
 `node --test` rejoue ;
-<!--chiffre:portage(valeurs)-->183 737<!--/--> nombres comparés, dont
-<!--chiffre:portage(identiques)-->99,9<!--/--> % identiques au bit près.
+<!--chiffre:portage(valeurs)-->186 393<!--/--> nombres comparés, dont
+<!--chiffre:portage(identiques)-->100,0<!--/--> % identiques au bit près.
 
 Une exception, voulue : le coût pour toute la population ne se calcule qu'en
 Python. Il voyage tout fait dans le paquet (`data/derive/agregats.json`), et
@@ -295,8 +295,8 @@ Quatre endroits, dans cet ordre :
 L'inventaire compte
 <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire)-->116<!--/-->
 régimes : <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=modelise)-->36<!--/-->
-modélisés, <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=partiel)-->49<!--/-->
-partiels, <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=a_modeliser)-->6<!--/-->
+modélisés, <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=partiel)-->50<!--/-->
+partiels, <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=a_modeliser)-->5<!--/-->
 à modéliser, <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=hors_champ)-->22<!--/-->
 hors champ et <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=routage)-->3<!--/-->
 routages. Les autres comptes, ceux des fiches de règles et de leurs exemples
