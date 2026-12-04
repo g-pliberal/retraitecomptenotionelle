@@ -17842,13 +17842,13 @@ null
 "valeurs":3,
 "verifiee_le":"2026-11-20"
 },
-"valeurs_point_carpv_estimees":{"ajoutees":2,"colonne":"valeur","corrigees":0,"empreinte":"bccd62446c28c433","identiques":0,"niveau":"estimee","source":"Valeur de service de 2018 et de 2021, lue sur des pages de tiers","valeurs":2,"verifiee_le":"2026-12-04"},
+"valeurs_point_carpv_estimees":{"ajoutees":3,"colonne":"valeur","corrigees":0,"empreinte":"144d80d620c2c918","identiques":2,"niveau":"estimee","source":"Valeur de service de 2014, 2018, 2020, 2021 et 2022, lue sur des pages de tiers","valeurs":5,"verifiee_le":"2026-12-04"},
 "valeurs_point_carpv_saisies":{
-"ajoutees":75,
+"ajoutees":0,
 "colonne":"valeur",
 "corrigees":0,
 "empreinte":"178a288f75f3d3b2",
-"identiques":0,
+"identiques":75,
 "niveau":"moyenne",
 "source":"Décret n° 50-1318, article 2 (points des classes), site de la CARPV (prix d'achat de 2001 à 2015, valeur de service de 1996 à 2015), décrets annuels de 2016 à 2025, livrets et rapport annuel de 2023 à 2026",
 "valeurs":75,
@@ -29620,6 +29620,7 @@ null
 "dispenses_d_age":{"cas":["incapacite_permanente","trois_enfants","conjoint_infirme_de_la_femme"],"incapacite_sans_duree_de_services":true},
 "pension_d_invalidite_deduite":true,
 "services_requis_ans":15,
+"trimestres_a_echoir_de_l_invalide":{"depuis":"2005-09-01"},
 "trimestres_de_proratisation":160
 },
 "texte":"https://www.assemblee-nationale.fr/dyn/12/questions/QANR5L12QE55983"
@@ -29628,7 +29629,13 @@ null
 "bornes":{"liquidation.date_effet":["2006-07-29","2011-07-01"]},
 "exception_de":null,
 "id":"decret_de_2006",
-"parametres":{"age_ouverture":[{"autres":60,"depuis":"2006-07-29","echelle_des_instituteurs":55}],"dispenses_d_age":{"cas":["incapacite_permanente","trois_enfants","conjoint_infirme"],"incapacite_sans_duree_de_services":true},"minoration":"enseignant_titulaire_du_public","services_requis_ans":15},
+"parametres":{
+"age_ouverture":[{"autres":60,"depuis":"2006-07-29","echelle_des_instituteurs":55}],
+"dispenses_d_age":{"cas":["incapacite_permanente","trois_enfants","conjoint_infirme"],"incapacite_sans_duree_de_services":true},
+"minoration":"enseignant_titulaire_du_public",
+"services_requis_ans":15,
+"trimestres_a_echoir_de_l_invalide":{"depuis":"2005-09-01"}
+},
 "texte":"LEGIARTI000006253463"
 },
 {
@@ -29664,7 +29671,8 @@ null
 {"ans":16,"liquidations_depuis":"2015-01-01","mois":8},
 {"ans":17,"liquidations_depuis":"2016-01-01","mois":0}
 ],
-"services_requis_ans":15
+"services_requis_ans":15,
+"trimestres_a_echoir_de_l_invalide":{"depuis":"2005-09-01"}
 },
 "texte":"JORFTEXT000024682944"
 },
@@ -29672,14 +29680,14 @@ null
 "bornes":{"liquidation.date_effet":["2012-09-07","2023-09-01"]},
 "exception_de":null,
 "id":"decret_de_2012",
-"parametres":{"dispenses_d_age":{"cas":["incapacite_permanente","trois_enfants","conjoint_infirme"],"incapacite_sans_duree_de_services":true},"minoration":"enseignant_titulaire_du_public","services_requis_ans":15},
+"parametres":{"dispenses_d_age":{"cas":["incapacite_permanente","trois_enfants","conjoint_infirme"],"incapacite_sans_duree_de_services":true},"minoration":"enseignant_titulaire_du_public","services_requis_ans":15,"trimestres_a_echoir_de_l_invalide":{"depuis":"2005-09-01"}},
 "texte":"JORFTEXT000026348423"
 },
 {
 "bornes":{"liquidation.date_effet":["2023-09-01",null]},
 "exception_de":null,
 "id":"decret_de_2023",
-"parametres":{"dispenses_d_age":{"cas":["incapacite_permanente","trois_enfants","conjoint_infirme"],"incapacite_sans_duree_de_services":true},"minoration":"enseignant_titulaire_du_public","services_requis_ans":15},
+"parametres":{"dispenses_d_age":{"cas":["incapacite_permanente","trois_enfants","conjoint_infirme"],"incapacite_sans_duree_de_services":true},"minoration":"enseignant_titulaire_du_public","services_requis_ans":15,"trimestres_a_echoir_de_l_invalide":{"depuis":"2005-09-01"}},
 "texte":"LEGIARTI000047633447"
 }
 ]
@@ -31940,7 +31948,7 @@ null
 "fermeture":null,
 "gestionnaires":["crpn"],
 "integre_dans":null,
-"manque":"Le taux d'appel de 1995 à 2011 n'est pas appliqué ; ceux de 2017 à 2023, de 105 % à 110 % selon la réserve et le conseil, ne sont pas publiés, et les périodes gardent 105 % jusqu'en 2025, quand R. 426-8 puis D. 6527-15 écrivent 111 % dès 2024 ; les conditions de 2012 à 2021, qui montent à l'année d'effet (âge, annuités et leur somme, décret n° 2011-1500, article 26, I et II), ne sont pas portées. Ni les vingt-cinq meilleures annuités, ni la majoration temporaire de cinquante-cinq ans à l'âge légal, ni celle des enfants, ni le minimum par annuité (fiches crpn_majoration_temporaire, crpn_bonification_enfants et crpn_talon).",
+"manque":"Le taux d'appel de 1995 à 2011 n'est pas appliqué ; ceux de 2017 à 2023, de 105 % à 110 % selon la réserve et le conseil, ne sont pas publiés, et les périodes gardent 105 % jusqu'en 2025, quand R. 426-8 puis D. 6527-15 écrivent 111 % dès 2024 ; les conditions de 2012 à 2021, qui montent à l'année d'effet (âge, annuités et leur somme, décret n° 2011-1500, article 26, I et II), ne sont pas portées. Ni les vingt-cinq meilleures annuités, ni la majoration temporaire de cinquante-cinq ans à l'âge légal, ni celle des enfants (fiches crpn_majoration_temporaire et crpn_bonification_enfants). Le minimum par annuité, le talon, est lu dans la fiche crpn_talon depuis le 4 décembre 2026.",
 "nom":"Caisse de retraite du personnel navigant professionnel de l'aéronautique civile, tranche 1",
 "population":"Personnel navigant technique et commercial",
 "raison_hors_champ":"",
@@ -205873,9 +205881,12 @@ null
 "2011":[33.34,1],
 "2012":[33.89,1],
 "2013":[34.4,1],
+"2014":[34.62,0],
 "2015":[34.62,1],
 "2018":[34.76,0],
+"2020":[35.78,0],
 "2021":[35.78,0],
+"2022":[36.16,0],
 "2023":[37.79,1],
 "2024":[39.42,1],
 "2025":[39.5,1],

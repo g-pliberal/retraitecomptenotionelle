@@ -606,6 +606,14 @@ versions:
     en_vigueur: 1993-10-12
     citation: "peuvent cesser leur activité lorsqu'ils atteignent l'âge de soixante ans. Toutefois, ceux d'entre eux qui justifient de quinze années de services […] peuvent cesser leur activité lorsqu'ils atteignent l'âge de cinquante-cinq ans."
     lu_le: 2026-11-24
+  - id: LEGIARTI000006441866
+    article: décret n° 78-252, article 4-3, rédaction du décret n° 2005-1404
+    en_vigueur: 2005-11-16
+    citation: "Les avantages temporaires de retraite rémunérant les services prévus aux articles 4-1 et 4-2 sont calculés selon les règles du régime de base de la sécurité sociale et des régimes de retraite complémentaire obligatoires en prenant en compte par anticipation les trimestres à échoir jusqu'à l'âge auquel le maître ou documentaliste a droit à une pension de vieillesse à la charge du régime général de la sécurité sociale liquidée à taux plein."
+    lu_le: 2026-12-04
+  - reference: décret n° 2005-1404 du 15 novembre 2005, article 5, que LEGI rapporte sous l'article 4-3
+    citation: "Ces dispositions s'appliquent aux faits générateurs survenus à compter du 1er septembre 2005."
+    lu_le: 2026-12-04
   bornes:
     liquidation.date_effet: [2005-01-01, 2006-07-29]
   contenu:
@@ -616,6 +624,8 @@ versions:
       dispenses_d_age:
         cas: [incapacite_permanente, trois_enfants, conjoint_infirme_de_la_femme]
         incapacite_sans_duree_de_services: true
+      trimestres_a_echoir_de_l_invalide:
+        depuis: '2005-09-01'
       pension_d_invalidite_deduite: true
       trimestres_de_proratisation: 160
     borne: >-
@@ -631,6 +641,12 @@ versions:
       maîtres concernés » ; la diffusion Cnav 2005/8 ne la lie qu'aux « enseignants nés à
       compter de 1949 ». La fiche y lit le dénominateur du prorata, sans trancher pour les
       générations de 1944 à 1948 ; voir sources.a_relire
+      ; depuis les faits générateurs du 1er septembre 2005, l'avantage du maître dont le
+      contrat est résilié pour invalidité, imputable au service ou non, compte « par
+      anticipation les trimestres à échoir » jusqu'à l'âge du taux plein du régime
+      général (décret n° 78-252, article 4-3, puis R. 914-135 ;
+      `trimestres_a_echoir_de_l_invalide`) : le moteur les ajoute, en trimestres entiers,
+      à la durée de l'avantage de base
     fin_du_service: le taux plein du régime général (articles 5 et 8)
     reversion: celle des articles 8-1 à 8-3, inchangés
   exemples: aucun trouvé
@@ -771,6 +787,19 @@ versions:
   - reference: circulaire Cnav n° 2015-29 du 5 mai 2015, point 1.1.2
     citation: "L’article 6 de ce décret intègre notamment le dispositif de décote mis en place dans la fonction publique au 1er janvier 2006."
     lu_le: 2026-11-24
+  - id: LEGIARTI000006441866
+    article: décret n° 78-252, article 4-3, rédaction du décret n° 2005-1404
+    en_vigueur: 2005-11-16
+    citation: "Les avantages temporaires de retraite rémunérant les services prévus aux articles 4-1 et 4-2 sont calculés selon les règles du régime de base de la sécurité sociale et des régimes de retraite complémentaire obligatoires en prenant en compte par anticipation les trimestres à échoir jusqu'à l'âge auquel le maître ou documentaliste a droit à une pension de vieillesse à la charge du régime général de la sécurité sociale liquidée à taux plein."
+    lu_le: 2026-12-04
+  - reference: décret n° 2005-1404 du 15 novembre 2005, article 5, que LEGI rapporte sous l'article 4-3
+    citation: "Ces dispositions s'appliquent aux faits générateurs survenus à compter du 1er septembre 2005."
+    lu_le: 2026-12-04
+  - id: LEGIARTI000020055790
+    article: R. 914-135 du code de l'éducation
+    en_vigueur: 2008-12-29
+    citation: "Les avantages temporaires de retraite versés au titre des droits ouverts en application des articles R. 914-115 et R. 914-133 sont calculés selon les règles du régime de base de la sécurité sociale et des régimes de retraite complémentaire obligatoires en prenant en compte par anticipation les trimestres à échoir jusqu'à l'âge auquel le maître a droit à une pension de vieillesse à la charge du régime général de la sécurité sociale liquidée à taux plein."
+    lu_le: 2026-12-04
   bornes:
     liquidation.date_effet: [2006-07-29, 2011-07-01]
   contenu:
@@ -781,6 +810,8 @@ versions:
       dispenses_d_age:
         cas: [incapacite_permanente, trois_enfants, conjoint_infirme]
         incapacite_sans_duree_de_services: true
+      trimestres_a_echoir_de_l_invalide:
+        depuis: '2005-09-01'
       minoration: enseignant_titulaire_du_public
     borne: >-
       le décret n° 2006-933, publié au Journal officiel du 29 juillet 2006 et en vigueur ce
@@ -803,6 +834,12 @@ versions:
       ans ; sur la seule durée et les seuls droits des services de l'article 3, augmentés
       des majorations de durée de L. 351-4, L. 351-4-1 et L. 351-5 et des majorations pour
       enfants des complémentaires (article 5, puis R. 914-124)
+      ; depuis les faits générateurs du 1er septembre 2005, l'avantage du maître dont le
+      contrat est résilié pour invalidité, imputable au service ou non, compte « par
+      anticipation les trimestres à échoir » jusqu'à l'âge du taux plein du régime
+      général (décret n° 78-252, article 4-3, puis R. 914-135 ;
+      `trimestres_a_echoir_de_l_invalide`) : le moteur les ajoute, en trimestres entiers,
+      à la durée de l'avantage de base
     minoration: >-
       quand la durée d'assurance tous régimes est inférieure à celle qu'il faudrait à « un
       enseignant titulaire du public né la même année » pour le pourcentage maximum (L. 13
@@ -913,6 +950,11 @@ versions:
     en_vigueur: 2011-12-30
     citation: "Ces avantages, dont la charge financière est intégralement supportée par l'Etat, sont destinés à permettre à ces personnels de cesser leur activité dans les mêmes conditions que les maîtres titulaires de l'enseignement public. […] Un coefficient de minoration ou de majoration est applicable aux avantages temporaires de retraite dans les mêmes conditions que pour les maîtres titulaires de l'enseignement public."
     lu_le: 2026-11-24
+  - id: LEGIARTI000020055790
+    article: R. 914-135 du code de l'éducation
+    en_vigueur: 2008-12-29
+    citation: "Les avantages temporaires de retraite versés au titre des droits ouverts en application des articles R. 914-115 et R. 914-133 sont calculés selon les règles du régime de base de la sécurité sociale et des régimes de retraite complémentaire obligatoires en prenant en compte par anticipation les trimestres à échoir jusqu'à l'âge auquel le maître a droit à une pension de vieillesse à la charge du régime général de la sécurité sociale liquidée à taux plein."
+    lu_le: 2026-12-04
   bornes:
     liquidation.date_effet: [2011-07-01, 2012-09-07]
   contenu:
@@ -921,6 +963,8 @@ versions:
       dispenses_d_age:
         cas: [incapacite_permanente, trois_enfants, conjoint_infirme]
         incapacite_sans_duree_de_services: true
+      trimestres_a_echoir_de_l_invalide:
+        depuis: '2005-09-01'
       minoration: enseignant_titulaire_du_public
       age_ouverture_par_naissance:
       - {nes_depuis: null, ans: 60, mois: 0}
@@ -967,6 +1011,12 @@ versions:
       parents de trois enfants —, l'avantage complémentaire de même, sur les seuls services
       de R. 914-122 et les majorations de durée et pour enfants (R. 914-124) ; la loi le
       dit aussi depuis le 30 décembre 2011 (L. 914-1-1)
+      ; depuis les faits générateurs du 1er septembre 2005, l'avantage du maître dont le
+      contrat est résilié pour invalidité, imputable au service ou non, compte « par
+      anticipation les trimestres à échoir » jusqu'à l'âge du taux plein du régime
+      général (décret n° 78-252, article 4-3, puis R. 914-135 ;
+      `trimestres_a_echoir_de_l_invalide`) : le moteur les ajoute, en trimestres entiers,
+      à la durée de l'avantage de base
     minoration: >-
       celle de la version decret_de_2006 (R. 914-125, rédaction de 2008), que L. 914-1-1
       étend à la majoration « dans les mêmes conditions que pour les maîtres titulaires » ;
@@ -1051,6 +1101,11 @@ versions:
     en_vigueur: 2011-12-30
     citation: "Les avantages temporaires de retraite sont liquidés en ne prenant en compte que les services mentionnés au 2° du présent article, augmentés des majorations de durée d'assurance prévues aux articles L. 351-4, L. 351-4-1 et L. 351-5 du code de la sécurité sociale"
     lu_le: 2026-11-24
+  - id: LEGIARTI000020055790
+    article: R. 914-135 du code de l'éducation
+    en_vigueur: 2008-12-29
+    citation: "Les avantages temporaires de retraite versés au titre des droits ouverts en application des articles R. 914-115 et R. 914-133 sont calculés selon les règles du régime de base de la sécurité sociale et des régimes de retraite complémentaire obligatoires en prenant en compte par anticipation les trimestres à échoir jusqu'à l'âge auquel le maître a droit à une pension de vieillesse à la charge du régime général de la sécurité sociale liquidée à taux plein."
+    lu_le: 2026-12-04
   bornes:
     liquidation.date_effet: [2012-09-07, 2023-09-01]
   contenu:
@@ -1062,6 +1117,8 @@ versions:
       dispenses_d_age:
         cas: [incapacite_permanente, trois_enfants, conjoint_infirme]
         incapacite_sans_duree_de_services: true
+      trimestres_a_echoir_de_l_invalide:
+        depuis: '2005-09-01'
       minoration: enseignant_titulaire_du_public
     borne: >-
       le décret n° 2012-1023, publié au Journal officiel du 6 septembre 2012, « entre en
@@ -1146,6 +1203,11 @@ versions:
   - reference: circulaire Cnav n° 2025-9 du 13 mars 2025, point 1.1
     citation: "Son montant est calculé selon les règles du régime de l’Assurance retraite ou du régime des salariés agricoles et des retraites complémentaires à partir des années correspondant à la carrière d’enseignant dans un établissement sous contrat avec l’État."
     lu_le: 2026-11-24
+  - id: LEGIARTI000020055790
+    article: R. 914-135 du code de l'éducation
+    en_vigueur: 2008-12-29
+    citation: "Les avantages temporaires de retraite versés au titre des droits ouverts en application des articles R. 914-115 et R. 914-133 sont calculés selon les règles du régime de base de la sécurité sociale et des régimes de retraite complémentaire obligatoires en prenant en compte par anticipation les trimestres à échoir jusqu'à l'âge auquel le maître a droit à une pension de vieillesse à la charge du régime général de la sécurité sociale liquidée à taux plein."
+    lu_le: 2026-12-04
   bornes:
     liquidation.date_effet: [2023-09-01, null]
   contenu:
@@ -1157,6 +1219,8 @@ versions:
       dispenses_d_age:
         cas: [incapacite_permanente, trois_enfants, conjoint_infirme]
         incapacite_sans_duree_de_services: true
+      trimestres_a_echoir_de_l_invalide:
+        depuis: '2005-09-01'
       minoration: enseignant_titulaire_du_public
     borne: >-
       les pensions « prenant effet à compter du 1er septembre 2023 » (décret n° 2023-435,
@@ -1169,6 +1233,12 @@ versions:
     calcul: >-
       l'avantage se liquide selon les règles du régime général pour un assuré à l'âge du 1°
       de L. 351-8, ou du 4° bis pour l'assuré handicapé, et non plus du 1° ter (R. 914-124)
+      ; depuis les faits générateurs du 1er septembre 2005, l'avantage du maître dont le
+      contrat est résilié pour invalidité, imputable au service ou non, compte « par
+      anticipation les trimestres à échoir » jusqu'à l'âge du taux plein du régime
+      général (décret n° 78-252, article 4-3, puis R. 914-135 ;
+      `trimestres_a_echoir_de_l_invalide`) : le moteur les ajoute, en trimestres entiers,
+      à la durée de l'avantage de base
     minoration: >-
       celle des versions précédentes, avec l'âge d'annulation de la décote de L. 14 bis du
       code des pensions (R. 914-125)
@@ -1405,11 +1475,12 @@ textes_sans_effet:
     la remplace pour les fonctionnaires ; le droit sans condition de durée reste entier
 textes_a_rattacher:
 - reference: >-
-    R. 914-133 à R. 914-136 du code de l'éducation : avantages temporaires et rente
-    viagère d'invalidité du maître dont le contrat est résilié pour invalidité, calculés
-    en anticipant les trimestres à échoir jusqu'au taux plein, au moins 50 % du
-    traitement à 60 % d'invalidité
-  change: un départ pour invalidité, avec rente, que les versions ne décrivent pas
+    R. 914-133, R. 914-134 et R. 914-136 du code de l'éducation (décret n° 78-252,
+    articles 4-1 et 4-4, pour les faits générateurs du 1er septembre 2005) : la rente
+    viagère d'invalidité imputable au service, l'avantage d'au moins 50 % du traitement
+    à 60 % d'invalidité, la majoration pour tierce personne et le plafond du traitement ;
+    les trimestres à échoir de R. 914-135 sont lus depuis le 4 décembre 2026
+  change: le montant servi au maître invalide, que les versions ne décrivent pas encore
 - reference: >-
     R. 914-138 à R. 914-140 : le régime additionnel se liquide aussi à la date d'un
     avantage temporaire de retraite, sur une fraction des avantages perçus

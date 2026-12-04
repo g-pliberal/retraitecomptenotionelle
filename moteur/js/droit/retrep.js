@@ -42,11 +42,18 @@
  * sert sous déduction de la pension d'invalidité du régime général (décret
  * n° 80-7, article 5, dernier alinéa). Le maître handicapé qui a l'âge abaissé
  * de L. 24, I, 5° (R. 914-123) a, au même âge, le taux plein du départ
- * anticipé des assurés handicapés : aucun avantage ne s'ouvre.
+ * anticipé des assurés handicapés : aucun avantage ne s'ouvre. Depuis les
+ * faits générateurs du 1er septembre 2005, l'avantage du maître dont le
+ * contrat est résilié pour invalidité compte « par anticipation les
+ * trimestres à échoir » jusqu'au taux plein (décret n° 78-252, article 4-3,
+ * puis R. 914-135) : ceux de sa durée au régime général.
  *
  * Ce que ce module ne lit pas encore : les services d'instituteur titulaire du
  * public et ceux du premier degré hors échelle qui complètent les quinze ans
- * jusqu'en 2006, la limite d'âge minorée de R. 914-128, l'inaptitude de
+ * jusqu'en 2006, la limite d'âge minorée de R. 914-128, l'avantage d'au
+ * moins 50 % du traitement de l'invalide à 60 %, sa rente viagère et la
+ * majoration pour tierce personne (R. 914-133, R. 914-134 et R. 914-136), les
+ * trimestres à échoir dans les complémentaires, l'inaptitude de
  * plein droit du titulaire d'un avantage servi pour invalidité (lettre
  * ministérielle du 29 avril 2013), la majoration de D. 351-1-4,
  * la réversion de 1981 à 2006, la durée limitée aux seuls services quand la
@@ -227,9 +234,14 @@ function sousContratAuDepart(carriere) {
     && STATUTS_DU_MAITRE.includes(ligne.affiliation));
 }
 
-/** Ce que l'avantage ouvert est : ses dates, sa minoration, sa proratisation. */
+/**
+ * Ce que l'avantage ouvert est : ses dates, sa minoration, sa proratisation,
+ * et les trimestres à échoir que l'invalide compte par anticipation.
+ */
 export class Avantage {
-  constructor({ version: id, debut, fin, ageFin, minoration, proratisation, echelle = false }) {
+  constructor({ version: id, debut, fin, ageFin, minoration, proratisation, echelle = false,
+    aEchoir = 0 }) {
+    this.aEchoir = aEchoir;
     this.version = id;
     this.echelle = echelle;
     this.debut = debut;
@@ -499,7 +511,24 @@ function examinerSansMemoire(moteur, carriere) {
   return new Avantage({
     version: lue.id, debut: carriere.dateLiquidation, fin, ageFin, minoration,
     proratisation: parametres.trimestres_de_proratisation ?? null, echelle,
+    aEchoir: anticipe(carriere, parametres)
+      ? Math.floor((fin.rang - carriere.dateLiquidation.rang) / 3) : 0,
   });
+}
+
+/**
+ * Le maître dont le contrat est résilié pour invalidité, imputable au service
+ * ou non, depuis la date de `trimestres_a_echoir_de_l_invalide` (faits
+ * générateurs du 1er septembre 2005, décret n° 2005-1404, article 5) : son
+ * avantage se calcule « en prenant en compte par anticipation les trimestres
+ * à échoir jusqu'à l'âge » du taux plein (décret n° 78-252, article 4-3, puis
+ * R. 914-135).
+ */
+function anticipe(carriere, parametres) {
+  const depuis = parametres.trimestres_a_echoir_de_l_invalide?.depuis;
+  const radiation = carriere.radiationPourInvalidite;
+  return depuis !== undefined && radiation !== null && radiation !== undefined
+    && premierJour(radiation.date) >= String(depuis);
 }
 
 /**
@@ -525,6 +554,27 @@ export function chiffrer(moteur, carriere, avantage) {
       continue;
     }
     let montant = pension.montant;
+    const aEchoir = avantage.aEchoir;
+    if (pension.regime === REGIME_GENERAL && aEchoir > 0) {
+      // Les trimestres à échoir de l'invalide s'ajoutent à sa durée au
+      // régime général, celle qui proratise sa base, sur le dénominateur de
+      // la proratisation ou les 160 trimestres de l'instruction de 2005.
+      const general = pleine.releve.durees.trimestresParRegime.get(REGIME_GENERAL) ?? 0;
+      const periode = periodeDeLiquidation(moteur.catalogue.obtenir(REGIME_GENERAL),
+        carriere.dateLiquidation);
+      const [prorata] = liquider.dureeProratisation(moteur, periode, carriere, requis);
+      const sur = proratisation ?? prorata;
+      const propre = Math.min(general, prorata) / prorata;
+      const acquis = montant;
+      montant *= propre > 0 ? (Math.min(general + aEchoir, sur) / sur) / propre : 0.0;
+      const servi = deduite !== null ? Math.max(0.0, montant - deduite) : montant;
+      termes.push(`${pension.regime} ${acquis.toFixed(2)} € (${general} trimestres et `
+        + `${aEchoir} à échoir, sur ${sur} : ${montant.toFixed(2)} €)`
+        + (deduite !== null ? ` sous déduction de la pension d'invalidité `
+          + `${deduite.toFixed(2)} €` : ""));
+      brut += servi;
+      continue;
+    }
     if (pension.regime === REGIME_GENERAL && proratisation !== null && requis > 0) {
       const propre = Math.min(trimestres, requis) / requis;
       const instruite = Math.min(trimestres, proratisation) / proratisation;

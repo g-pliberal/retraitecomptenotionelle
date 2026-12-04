@@ -39,6 +39,8 @@ maîtresse née le 15 du mois, que le test déclare plutôt que de la présumer 
 
 from __future__ import annotations
 
+import re
+
 import pytest
 
 from retraite_notionnelle.calendrier import DateMois
@@ -582,3 +584,113 @@ def test_depuis_2011_l_enfant_invalide_dispense_sans_la_limite_de_2012(s):
     # L'invalidité reconnue après le départ ne dispense de rien.
     assert not _servis(s.scenario_actuel.calculer(
         _mere_d_un_invalide(s, 1965, 50.0, "1995-03", "2016-01")))
+
+
+# L'avantage du maître dont le contrat est résilié pour invalidité, que le
+# service l'ait causée ou non. Depuis les « faits générateurs survenus à
+# compter du 1er septembre 2005 » (décret n° 2005-1404, article 5), il est
+# « calculé selon les règles du régime de base […] en prenant en compte par
+# anticipation les trimestres à échoir jusqu'à l'âge auquel le maître a droit à
+# une pension de vieillesse […] à taux plein » (décret n° 78-252, article 4-3,
+# puis R. 914-135 du code de l'éducation).
+
+def _radiee(s, naissance: int, age: float, imputable: bool = False):
+    invalidite = {"pension": None, "inaptitude": False,
+                  "radiation": {"age": age, "imputable": imputable, "taux": 70}}
+    return Carriere.depuis_parcours(
+        annee_naissance=naissance, sexe="F", metiers=[Metier(MAITRE, 25.0, 1.0)],
+        age_liquidation=age, macro=s.macro, mois_naissance=1, jour_naissance=15,
+        invalidite=invalidite)
+
+
+def _regime_general(avantage):
+    """La base du régime général, acquise puis anticipée, et le dénominateur."""
+    trouve = re.search(r"regime_general ([0-9.]+) € \(([0-9]+) trimestres et ([0-9]+) à échoir, "
+                       r"sur ([0-9]+) : ([0-9.]+) €\)", avantage.detail)
+    assert trouve, avantage.detail
+    acquise, trimestres, echoir, sur, anticipee = trouve.groups()
+    return float(acquise), int(trimestres), int(echoir), int(sur), float(anticipee)
+
+
+def test_depuis_septembre_2005_l_invalide_compte_les_trimestres_a_echoir(s):
+    # Née le 15 janvier 1953, maîtresse depuis ses 25 ans, son contrat
+    # résilié pour invalidité à 55 ans : l'avantage part en février 2008 et
+    # court jusqu'à l'âge d'annulation de la décote de sa génération, 66 ans
+    # et 2 mois (L. 351-8, 1° ; mars 2019), soit jusqu'en avril 2019. Ses
+    # 120 trimestres (de 25 à 55 ans) gagnent les 44 trimestres entiers des
+    # 134 mois à échoir. La liquidation de février 2008 demande 160
+    # trimestres (R. 351-6, rédaction de 2003, que la liquidation du dépôt
+    # lit à cette date) : 164 en dépassent la durée, et la base du régime
+    # général, 50 % du salaire de référence × 120/160, devient × 160/160.
+    avantage = _avantage(s.scenario_actuel.calculer(_radiee(s, 1953, 55.0)))
+    assert (avantage.debut, avantage.fin) == (DateMois(2008, 2), DateMois(2019, 4))
+    acquise, trimestres, echoir, sur, anticipee = _regime_general(avantage)
+    assert (trimestres, echoir, sur) == (120, 44, 160)
+    assert anticipee == pytest.approx(acquise * 160 / 120, abs=0.01)
+    # Imputable au service ou non (articles 4-1 et 4-2, puis R. 914-133 et
+    # R. 914-115), de même.
+    imputable = _avantage(s.scenario_actuel.calculer(_radiee(s, 1953, 55.0, True)))
+    assert _regime_general(imputable)[1:4] == (120, 44, 160)
+
+
+def test_la_duree_anticipee_ne_depasse_pas_celle_du_taux_plein(s):
+    # Née en janvier 1960, radiée à 50 ans en février 2010 : 100 trimestres,
+    # et 68 à échoir jusqu'à 67 ans (février 2027) ; 168 dépassent les 167
+    # que la génération demande (L. 161-17-3, II, du code de la sécurité
+    # sociale) : la base se prend au taux plein, 167/167.
+    avantage = _avantage(s.scenario_actuel.calculer(_radiee(s, 1960, 50.0)))
+    acquise, trimestres, echoir, sur, anticipee = _regime_general(avantage)
+    assert (trimestres, echoir, sur) == (100, 68, 167)
+    assert anticipee == pytest.approx(acquise * 167 / 100, abs=0.01)
+
+
+def test_avant_septembre_2005_les_seuls_trimestres_acquis(s):
+    # Née en janvier 1943, radiée à 55 ans en février 1998 : l'avantage se
+    # liquide sur ses seuls trimestres, à la date d'effet du décret n° 80-7.
+    avantage = _avantage(s.scenario_actuel.calculer(_radiee(s, 1943, 55.0)))
+    assert "à échoir" not in avantage.detail
+
+
+def test_radiee_a_quarante_ans_la_base_presque_triplee(s):
+    # Née en janvier 1970, maîtresse depuis ses 25 ans, radiée à 40 ans en
+    # février 2010 : 60 trimestres, et 108 à échoir jusqu'à 67 ans (février
+    # 2037) ; 168 restent sous la durée de la génération : la base se prend
+    # sur 168 trimestres, 168/60 de celle des trimestres acquis.
+    avantage = _avantage(s.scenario_actuel.calculer(_radiee(s, 1970, 40.0)))
+    assert (avantage.debut, avantage.fin) == (DateMois(2010, 2), DateMois(2037, 2))
+    acquise, trimestres, echoir, sur, anticipee = _regime_general(avantage)
+    assert (trimestres, echoir) == (60, 108)
+    assert anticipee == pytest.approx(acquise * 168 / 60, abs=0.01)
+
+
+def test_les_trimestres_a_echoir_s_ajoutent_a_la_duree_du_regime_general(s):
+    # Relecture sur Fable 5.2. Née en janvier 1953, fonctionnaire de l'État
+    # de 20 à 35 ans, puis maîtresse jusqu'à sa radiation à 55 ans, en
+    # février 2008 : la base du régime général se proratise sur ses seuls
+    # 80 trimestres de maîtresse, auxquels s'ajoutent les 44 à échoir ; ses
+    # 60 trimestres de fonctionnaire n'y entrent pas : 124/160, soit
+    # × 124/80 la base acquise.
+    invalidite = {"pension": None, "inaptitude": False,
+                  "radiation": {"age": 55.0, "imputable": False, "taux": 70}}
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1953, sexe="F",
+        metiers=[Metier("fonctionnaire_etat", 20.0, 1.0), Metier(MAITRE, 35.0, 1.0)],
+        age_liquidation=55.0, macro=s.macro, mois_naissance=1, jour_naissance=15,
+        invalidite=invalidite)
+    acquise, trimestres, echoir, sur, anticipee = _regime_general(
+        _avantage(s.scenario_actuel.calculer(carriere)))
+    assert (trimestres, echoir, sur) == (80, 44, 160)
+    assert anticipee == pytest.approx(acquise * 124 / 80, abs=0.01)
+
+
+def test_la_comparaison_au_1er_septembre_2005(s):
+    # Relecture sur Fable 5.2. Née en janvier 1950, radiée en août 2005 :
+    # le fait générateur précède le 1er septembre, rien à échoir ; radiée en
+    # février 2006, sous la même version, 124 trimestres et 36 à échoir
+    # (jusqu'à 65 ans, février 2015), sur les 160 de l'instruction de 2005.
+    assert "à échoir" not in _avantage(
+        s.scenario_actuel.calculer(_radiee(s, 1950, 55.5))).detail
+    acquise, trimestres, echoir, sur, anticipee = _regime_general(
+        _avantage(s.scenario_actuel.calculer(_radiee(s, 1950, 56.0))))
+    assert (trimestres, echoir, sur) == (124, 36, 160)
+    assert anticipee == pytest.approx(acquise * 160 / 124, abs=0.01)
