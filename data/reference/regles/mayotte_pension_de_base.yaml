@@ -290,9 +290,10 @@ approximations:
     liquidation à nouveau se fait au taux plein, et porte depuis le 4 décembre 2026 le
     minimum de l'ordonnance (article 14 ; décret n° 2003-589, article 15, 50 % du SMIG
     mensuel du 1er janvier 2003, au prorata de la durée). Les coefficients de
-    revalorisation sont ceux du régime général, aux salaires comme aux pensions, quand
-    des arrêtés préfectoraux les fixaient (décret n° 87-175, article 10) puis un arrêté
-    qui ajoute le différentiel des SMIG (ordonnance, article 13). La majoration pour
+    revalorisation des salaires sont ceux du régime général jusqu'en 2003, quand des
+    arrêtés préfectoraux les fixaient (décret n° 87-175, article 10) ; ceux des
+    pensions servies, jusqu'en 2012, quand les arrêtés de l'article 13 de l'ordonnance
+    fixaient les leurs. La majoration pour
     enfants de la fiche de régime (`majoration_enfants`) n'a pas de texte à Mayotte, où
     le décret de 1987 ne donne qu'une bonification de durée (article 5) ; elle suit la
     pension de 1987, non celle de 2003.
@@ -303,16 +304,34 @@ approximations:
     modèle sert une pension que le droit ne sert pas encore
 - version: [decret_de_1987, ordonnance_de_2002, duree_a_la_generation]
   ecart: >-
-    Le SMIG de Mayotte n'est une série du dépôt que depuis 2002, et le plafond de la
-    caisse que depuis 2005, aux barèmes de la Cnav (`mayotte_smig_et_plafond.csv`) : la
-    fiche de régime valide les années de 1987 à 2001 au SMIC national, et plafonne
-    celles de 1987 à 2004 au plafond de la Sécurité sociale, quand des arrêtés
-    préfectoraux fixaient celui de la caisse jusqu'en 2002 (décret n° 87-175, articles
-    9 et 21) et que le décret n° 2003-589 le fixe à 825 € par mois en 2003 (article 21).
+    Le SMIG de Mayotte n'est une série du dépôt que depuis 2002, aux barèmes de la
+    Cnav (`mayotte_smig_et_plafond.csv`) : la fiche de régime valide les années de 1987
+    à 2001 au SMIC national. Le plafond de la caisse de 1987 à 2004
+    (`mayotte_plafond_avant_2005.csv`, depuis le 4 décembre 2026) est celui de la note
+    du conseil de la caisse de mai 2021 en 1987, de 1988 à 2002 des paliers lus sur
+    son tracé, 6 384 € puis 8 232 € par an, 7 068 € en 1996 entre les deux, quand des
+    arrêtés préfectoraux le fixaient (décret n° 87-175, articles 9 et 21), non lus.
   effet: >-
-    la fiche valide moins vite que le droit les années d'avant 2002, et porte au
-    salaire annuel moyen la part des salaires d'avant 2005 qui dépasse le plafond de la
-    caisse
+    la fiche valide moins vite que le droit les années d'avant 2002 ; les salaires de
+    1988 à 2002 au-dessus du plafond, à l'écart près entre le tracé et l'arrêté
+- version: [decret_de_1987, ordonnance_de_2002, duree_a_la_generation]
+  ecart: >-
+    Les salaires portés au compte reçoivent, depuis le 4 décembre 2026, les
+    coefficients des arrêtés de Mayotte de 2004 à 2012 (ordonnance n° 2002-411, article
+    13 ; `legislation/mayotte_revalorisation.csv`) ; les pensions servies, non : elles
+    suivent les coefficients du régime général sur ces neuf revalorisations, que les
+    mêmes arrêtés fixent aussi pour elles. Le modèle n'a que des salaires annuels :
+    celui de l'année d'un arrêté d'avril (2009 à 2012) en reçoit le coefficient pour
+    l'année entière, comme le barème des salaires de la Cnav, quand l'arrêté ne vise
+    que ses trois premiers mois. Depuis 2013, les salaires reçoivent les coefficients
+    des salaires du régime général : l'article 13 récrit par la loi n° 2012-1404
+    (article 81) ne vise plus que les pensions servies, et la rédaction de 2012 de
+    l'article 7 du décret n° 2003-589, qui dirait ceux des salaires, n'est pas relue.
+  effet: >-
+    les pensions de Mayotte servies entre 2004 et 2012 : environ ×1,16 au lieu de
+    ×1,440 sur ces années ; les salaires des années 2009 à 2012, de neuf mois de
+    revalorisation au plus ; les salaires depuis 2013, à l'écart près entre les
+    coefficients des salaires et des pensions du régime général
 - version: [ordonnance_de_2002, duree_a_la_generation]
   ecart: >-
     Le minimum de l'article 15 est porté depuis le 4 décembre 2026
@@ -339,13 +358,13 @@ approximations:
   ecart: >-
     Les cotisations sont aux taux de la caisse (10 % et 4 % jusqu'en 2011, décret
     n° 2003-589, article 21 ; puis l'article 4 du décret n° 2011-2085, et son article
-    4-2 pour le non-salarié depuis 2019), sous le plafond de la caisse depuis 2005 ;
-    avant 2005, sous celui de la Sécurité sociale, faute de série ; les taux d'avant
-    2002 sont présumés (montée en puissance jusqu'en 1991 non lue), et celui du
-    non-salarié de 2012 à 2018, qu'aucun texte lu ne dit.
+    4-2 pour le non-salarié depuis 2019), sous le plafond de la caisse, estimé de 1988
+    à 2002 (voir l'écart du SMIG) ; les taux d'avant 2002 sont présumés (montée en
+    puissance jusqu'en 1991 non lue), et celui du non-salarié de 2012 à 2018, qu'aucun
+    texte lu ne dit.
   effet: >-
-    le compte porte trop, avant 2005, aux salaires au-dessus du plafond de la caisse ;
-    la pension de base n'en dépend pas
+    le compte, aux salaires d'avant 1991 et à ceux du non-salarié de 2012 à 2018 ; la
+    pension de base n'en dépend pas
 - version: duree_a_la_generation
   ecart: >-
     Le non-salarié de Mayotte : 2012 compte entière, quand l'affiliation part du
@@ -401,9 +420,8 @@ sources:
     rapport au Président de la République.
   - >-
     Relever le SMIG de Mayotte au 1er janvier de 1987 à 2001, et le plafond de la
-    caisse de 1987 à 2004 — les arrêtés préfectoraux du décret n° 87-175, puis le
-    plafond de l'article 21 du décret n° 2003-589 —, que les barèmes de la Cnav ne
-    portent pas.
+    caisse de 1988 à 2002 — les arrêtés préfectoraux du décret n° 87-175 —, que les
+    barèmes de la Cnav ne portent pas, et que le dépôt lit sur un tracé de la caisse.
   - >-
     Le taux de cotisation des non-salariés de Mayotte de 2012 à 2018 : l'article 4 du
     décret n° 2011-2085 ne fixe qu'une part salariale et une part patronale, et le décret

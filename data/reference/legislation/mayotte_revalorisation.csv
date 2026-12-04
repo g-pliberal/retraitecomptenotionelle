@@ -1,0 +1,29 @@
+# Les coefficients de revalorisation des salaires et des pensions de Mayotte, de 2004 à 2012
+# ----------------------------------------------------------------------------------------
+# source_id: legifrance_textes
+#
+# Fichier écrit à la main (action 191). « Les coefficients de revalorisation des
+# cotisations et salaires servant de base au calcul des pensions, ainsi que
+# ceux des pensions de vieillesse déjà liquidées, sont fixés au 1er janvier [au
+# 1er avril depuis le 19 décembre 2008] de chaque année par arrêté
+# interministériel » (ordonnance n° 2002-411, article 13, LEGIARTI000006698324,
+# LEGIARTI000019959475, LEGIARTI000025022538). Chaque arrêté, lu au Journal
+# officiel : « Ce coefficient majore également les cotisations et salaires
+# ayant donné lieu à un versement de cotisations jusqu'au [veille de la date]
+# qui servent de base au calcul des pensions de vieillesse dont l'entrée en
+# jouissance est postérieure à cette date. »
+#
+# Avant 2004, aucun arrêté n'est lu (de 1987 à 2002, des arrêtés préfectoraux,
+# décret n° 87-175, article 10) : le modèle garde ceux du régime général.
+# Depuis 2013, l'article 13 renvoie à L. 161-23-1 (rédaction du 19 décembre
+# 2012, LEGIARTI000026799809) : ceux du régime général.
+date,coefficient,fiabilite,texte
+2004-01-01,1.037,haute,arrêté du 19 janvier 2005 (JORFARTI000001266643)
+2005-01-01,1.031,haute,arrêté du 25 juillet 2005 (JORFARTI000002275188)
+2006-01-01,1.032,haute,arrêté du 6 février 2006 (JORFARTI000001489444)
+2007-01-01,1.040,haute,arrêté du 30 mars 2007 (JORFARTI000002285953)
+2008-01-01,1.080,haute,arrêté du 3 janvier 2008 (JORFARTI000017958404)
+2009-04-01,1.050,haute,arrêté du 26 mai 2009 (JORFARTI000020723559)
+2010-04-01,1.038,haute,arrêté du 17 juin 2010 (JORFARTI000022414922)
+2011-04-01,1.044,haute,arrêté du 3 juin 2011 (JORFARTI000024185603)
+2012-04-01,1.021,haute,arrêté du 16 juillet 2012 (JORFARTI000026205974)

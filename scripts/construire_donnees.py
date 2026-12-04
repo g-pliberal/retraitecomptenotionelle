@@ -56,7 +56,7 @@ from retraite_notionnelle.donnees.chargement import (  # noqa: E402
 )
 from retraite_notionnelle.donnees.depenses import CATEGORIES_DROITS, SYSTEMES  # noqa: E402
 from retraite_notionnelle.donnees.macro import (  # noqa: E402
-    DEPARTEMENTS_D_OUTRE_MER, lire_smic_releve, lire_smic_releves)
+    DEPARTEMENTS_D_OUTRE_MER, charger_plafond_de_mayotte, lire_smic_releve, lire_smic_releves)
 from retraite_notionnelle.donnees.equilibre import (  # noqa: E402
     POSTES,
     POSTES_TRANSFERTS,
@@ -227,12 +227,10 @@ def _series() -> dict:
         "heures_par_trimestre_mayotte": charger_serie_annuelle(
             DONNEES / "reference" / "legislation" / "validation_trimestres_mayotte.csv",
             "heures", nom="heures_par_trimestre_mayotte"),
-        # Le plafond de la caisse de sécurité sociale de Mayotte, depuis 2005,
-        # qui borne le salaire annuel moyen de son régime (décret n° 2003-589,
-        # art. 7).
-        "plafond_mayotte": charger_serie_annuelle(
-            DONNEES / "reference" / "legislation" / "mayotte_smig_et_plafond.csv",
-            "plafond_annuel", nom="plafond_mayotte", sauter_les_vides=True),
+        # Le plafond de la caisse de sécurité sociale de Mayotte, depuis 1987,
+        # qui borne le salaire annuel moyen de son régime (décret n° 87-175,
+        # art. 9 ; décret n° 2003-589, art. 7).
+        "plafond_mayotte": charger_plafond_de_mayotte(DONNEES),
     }
     for sexe in ("H", "F"):
         for mesure in ("e60", "e65"):
@@ -1935,6 +1933,19 @@ def _minimum_contributif() -> dict:
     }
 
 
+def _revalorisation_de_mayotte() -> list:
+    """Les coefficients des arrêtés de Mayotte de 2004 à 2012, [date d'effet,
+    coefficient], sur les salaires portés au compte et les pensions servies
+    (ordonnance n° 2002-411, article 13 ; `legislation/mayotte_revalorisation.csv`),
+    que le moteur substitue à ceux du régime général sur ces dates."""
+    import csv
+
+    chemin = DONNEES / "reference" / "legislation" / "mayotte_revalorisation.csv"
+    with chemin.open(encoding="utf-8") as flux:
+        return sorted([ligne["date"], float(ligne["coefficient"])] for ligne in
+                      csv.DictReader(l for l in flux if not l.lstrip().startswith("#")))
+
+
 def _minimum_de_mayotte() -> dict:
     """Les montants datés du minimum de pension des salariés de Mayotte et de
     sa majoration, en euros par an (décret n° 2003-589, article 15 ;
@@ -2951,6 +2962,7 @@ def construire(bilan: bytes, agregats: bytes) -> bytes:
         "contribution_etat_retraite_seule": _contribution_etat_retraite_seule(),
         "minimum_contributif": _minimum_contributif(),
         "minimum_de_mayotte": _minimum_de_mayotte(),
+        "revalorisation_de_mayotte": _revalorisation_de_mayotte(),
         "pension_majoree_reference": _pension_majoree_reference(),
         "complement_differentiel_rco": _complement_differentiel_rco(),
         "cultes_maximum_pension": _maximum_des_cultes(),

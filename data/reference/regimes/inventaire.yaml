@@ -234,37 +234,37 @@ inventaire:
       Le Smig mahorais, qui valide les trimestres (200 puis 150 heures par trimestre),
       n'est une série du dépôt que depuis 2002 : de 1987 à 2001, la validation se fait
       au SMIC national. Le plafond de la caisse de sécurité sociale de Mayotte, qui
-      borne le salaire annuel moyen, ne l'est que depuis 2005 : celui de la Sécurité
-      sociale tient lieu avant, quand le décret n° 2003-589 (article 21) le fixe à 825
-      € par mois dès 2003 et que des arrêtés préfectoraux le fixaient de 1987 à 2002
-      (décret n° 87-175, articles 9 et 21). Les cotisations du salarié sont aux taux
-      de la caisse depuis le 4 décembre 2026 (10 % et 4 % jusqu'en 2011, puis l'article
-      4 du décret n° 2011-2085), sous son plafond depuis 2005 ; avant 2005, sous celui
-      de la Sécurité sociale, faute de série. Salaire de référence sur cinq ans de 1987
-      à 2005 (décret n° 87-175, article 9 ; décret n° 2003-589, article 7, II), puis
-      sur vingt-cinq, quand le décret n° 2003-589 en compte six à quinze de 2006 à 2017
-      et seize à vingt-quatre pour les générations 1956 à 1964 liquidant de 2018 à 2027.
-      De 1987 à 2002, la formule du décret n° 87-175 depuis le 4 décembre 2026 (1,5
-      % par année, 120 trimestres au plus, sans minoration), la pension liquidée à nouveau
-      au 1er janvier 2003 ; les conditions d'ouverture de ce décret (cinquante-cinq
-      ans avec 120 trimestres, soixante avec 20, rien en deçà) et son minimum (22,5
-      % du Smig annuel avec soixante trimestres) ne sont pas portées. Depuis 2003, le
-      minimum de la caisse depuis le 4 décembre 2026 (ordonnance, article 14 ; décret
-      n° 2003-589, article 15 ; `mayotte_minimum.csv`), la pension liquidée à nouveau
-      en 2003 comprise, sans le plafond des retraites que la Cnav lui oppose depuis
-      2024 ni la durée des autres régimes du polypensionné. Au 1er janvier 2028, l'ordonnance
-      n° 2026-647 fond le régime dans le code de la sécurité sociale (L. 759-22), ce
-      que la fiche ne porte pas (fiche mayotte_pension_de_base). Les non-salariés de
-      Mayotte, affiliés à la même caisse depuis le 1er juillet 2012 avec une pension
-      calculée selon les mêmes règles (ordonnance n° 2002-411, article 23-4), y vont
-      par le statut `independant_mayotte`, 2012 comptée entière ; leurs trimestres se
-      valident au revenu cotisé, comme ceux du salarié (décret n° 2003-589, article
-      8). Le barème de la caisse « Revenu validant un trimestre - Travailleurs indépendants
-      » le redonne en 2025 (135 € de cotisations, 10,05 % de 1 347 €), pas en 2026 (250
-      €, 17,87 % de 1 399,50 € : le taux de la métropole, quand le décret n° 2011-2085
-      donne 10,75 % à Mayotte). Leur cotisation est, depuis 2019, au taux que leur donne
-      l'article 4-2 du décret n° 2011-2085, de 5,85 % en 2019 à 10,75 % en 2026, sous
-      le plafond de la caisse seulement (fiche cotisation_vieillesse_independants_mayotte)
+      borne le salaire annuel moyen, l'est depuis 1987 : 825 € par mois en 2003 (décret
+      n° 2003-589, article 21), de 1988 à 2002 des paliers lus sur un tracé de la caisse,
+      quand des arrêtés préfectoraux, non lus, le fixaient (décret n° 87-175, articles
+      9 et 21). Les cotisations du salarié sont aux taux de la caisse depuis le 4 décembre
+      2026 (10 % et 4 % jusqu'en 2011, puis l'article 4 du décret n° 2011-2085), sous
+      son plafond. Les salaires portés au compte reçoivent de 2004 à 2012 les coefficients
+      des arrêtés de Mayotte (ordonnance n° 2002-411, article 13 ; `legislation/mayotte_revalorisation.csv`).
+      Salaire de référence sur cinq ans de 1987 à 2005 (décret n° 87-175, article 9
+      ; décret n° 2003-589, article 7, II), puis sur vingt-cinq, quand le décret n°
+      2003-589 en compte six à quinze de 2006 à 2017 et seize à vingt-quatre pour les
+      générations 1956 à 1964 liquidant de 2018 à 2027. De 1987 à 2002, la formule du
+      décret n° 87-175 depuis le 4 décembre 2026 (1,5 % par année, 120 trimestres au
+      plus, sans minoration), la pension liquidée à nouveau au 1er janvier 2003 ; les
+      conditions d'ouverture de ce décret (cinquante-cinq ans avec 120 trimestres, soixante
+      avec 20, rien en deçà) et son minimum (22,5 % du Smig annuel avec soixante trimestres)
+      ne sont pas portées. Depuis 2003, le minimum de la caisse depuis le 4 décembre
+      2026 (ordonnance, article 14 ; décret n° 2003-589, article 15 ; `mayotte_minimum.csv`),
+      la pension liquidée à nouveau en 2003 comprise, sans le plafond des retraites
+      que la Cnav lui oppose depuis 2024 ni la durée des autres régimes du polypensionné.
+      Au 1er janvier 2028, l'ordonnance n° 2026-647 fond le régime dans le code de la
+      sécurité sociale (L. 759-22), ce que la fiche ne porte pas (fiche mayotte_pension_de_base).
+      Les non-salariés de Mayotte, affiliés à la même caisse depuis le 1er juillet 2012
+      avec une pension calculée selon les mêmes règles (ordonnance n° 2002-411, article
+      23-4), y vont par le statut `independant_mayotte`, 2012 comptée entière ; leurs
+      trimestres se valident au revenu cotisé, comme ceux du salarié (décret n° 2003-589,
+      article 8). Le barème de la caisse « Revenu validant un trimestre - Travailleurs
+      indépendants » le redonne en 2025 (135 € de cotisations, 10,05 % de 1 347 €),
+      pas en 2026 (250 €, 17,87 % de 1 399,50 € : le taux de la métropole, quand le
+      décret n° 2011-2085 donne 10,75 % à Mayotte). Leur cotisation est, depuis 2019,
+      au taux que leur donne l'article 4-2 du décret n° 2011-2085, de 5,85 % en 2019
+      à 10,75 % en 2026, sous le plafond de la caisse seulement (fiche cotisation_vieillesse_independants_mayotte)
       ; de 2012 à 2018, à la somme présumée des parts salariale et patronale de l'article
       4 du même décret, 13,90 % à 14,56 %, aucun texte lu ne disant le leur ; la neutralisation
       des années d'assimilées (décret n° 2003-589, article 32) n'est pas portée, ni

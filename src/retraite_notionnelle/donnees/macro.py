@@ -112,6 +112,27 @@ def _trimestres_au_seuil(revenu: float, seuil: float) -> int:
     return max(0, min(4, int(revenu / seuil + 1e-9)))
 
 
+def charger_plafond_de_mayotte(racine: Path) -> SerieAnnuelle:
+    """Le plafond annuel des cotisations de la caisse de Mayotte, en euros : de
+    1987 à 2004, le fichier écrit à la main
+    (``legislation/mayotte_plafond_avant_2005.csv`` : la note de la caisse de
+    2021, le décret n° 2003-589, article 21) ; depuis 2005, première année
+    entière du barème de la Cnav (``legislation/mayotte_smig_et_plafond.csv``),
+    que son récupérateur écrit. Le paquet et :attr:`DonneesMacro.plafond_mayotte`
+    la lisent tous deux d'ici."""
+    legislation = racine / "reference" / "legislation"
+    bareme = charger_serie_annuelle(
+        legislation / "mayotte_smig_et_plafond.csv", colonne_valeur="plafond_annuel",
+        nom="plafond_mayotte", sauter_les_vides=True)
+    avant = charger_serie_annuelle(
+        legislation / "mayotte_plafond_avant_2005.csv", colonne_valeur="plafond_annuel",
+        nom="plafond_mayotte")
+    valeurs = {annee: avant.brut(annee) for annee in avant.annees()
+               if annee < bareme.premiere_annee}
+    valeurs.update({annee: bareme.brut(annee) for annee in bareme.annees()})
+    return SerieAnnuelle(valeurs, "plafond_mayotte", "escalier")
+
+
 @dataclass
 class DonneesMacro:
     """Accès unifié aux séries annuelles servant à l'indexation et aux assiettes.
@@ -828,24 +849,16 @@ class DonneesMacro:
     @cached_property
     def plafond_mayotte(self) -> SerieAnnuelle:
         """Le plafond annuel des cotisations de la caisse de sécurité sociale de
-        Mayotte, en vigueur au 1er janvier, en euros : depuis 2005, première
-        année entière du barème de la Cnav (``legislation/mayotte_smig_et_plafond.csv``).
+        Mayotte, en euros, depuis 1987 (:func:`charger_plafond_de_mayotte`).
         Au-delà de la dernière valeur publiée, il suit la croissance du salaire
         moyen, comme le plafond de la Sécurité sociale."""
-        serie = charger_serie_annuelle(
-            self.racine / "reference" / "legislation" / "mayotte_smig_et_plafond.csv",
-            colonne_valeur="plafond_annuel",
-            nom="plafond_mayotte",
-            sauter_les_vides=True,
-        )
-        return self._prolonger_comme_le_plafond(serie, "plafond_mayotte")
+        return self._prolonger_comme_le_plafond(
+            charger_plafond_de_mayotte(self.racine), "plafond_mayotte")
 
     def plafond_de_cotisations(self, annee: int, mayotte: bool = False) -> float:
         """Le plafond annuel des cotisations de l'année, en euros : celui de la
         Sécurité sociale, ou, au régime des salariés de Mayotte (``mayotte``),
-        celui de sa caisse depuis 2005 (:attr:`plafond_mayotte`). Avant 2005,
-        celui de la Sécurité sociale tient lieu : le barème de la Cnav ne
-        remonte pas plus haut."""
+        celui de sa caisse depuis 1987 (:attr:`plafond_mayotte`)."""
         if mayotte and annee >= self.plafond_mayotte.premiere_annee:
             return self.plafond_mayotte(annee)
         return self.plafond_securite_sociale(annee)

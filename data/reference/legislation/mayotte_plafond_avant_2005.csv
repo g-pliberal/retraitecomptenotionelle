@@ -1,0 +1,42 @@
+# Le plafond annuel des cotisations de la caisse de Mayotte, de 1987 à 2004, en euros
+# -----------------------------------------------------------------------------------
+# source_id: legifrance_textes, cnav_mayotte
+#
+# Fichier écrit à la main (action 191) : le barème de la Cnav « Salaire plafond -
+# Mayotte », que scripts/fetch/cnav_mayotte.py transcrit dans
+# mayotte_smig_et_plafond.csv, ne commence qu'au 1er juillet 2004. Le plafond
+# borne le salaire annuel moyen (décret n° 87-175, articles 9 et 21 ; décret
+# n° 2003-589, articles 7 et 21) et l'assiette des cotisations.
+#
+# D'OÙ VIENNENT CES MONTANTS. 1987 : « 2 991 Francs (456 euros) », note du
+# conseil d'administration de la CSSM de mai 2021, figure 3. 1988 à 1996 : le
+# tracé de la même figure (palier de 1988 à 1995, 1996 entre les deux paliers),
+# fiabilité `estimee`. 1997 à 2002 : le palier du tracé, que la notice du décret
+# n° 2003-589 (JORFTEXT000000240389) redonne à 1,50 € près : 825 € « relevé de
+# 20 % par rapport au plafond actuel ». 2003 : « 825 EUR par mois » (décret
+# n° 2003-589, article 21, JORFARTI000002051609). 2004 : 825 € de janvier à
+# juin, 912 € de juillet à décembre (barème Cnav) ; la règle de l'article 21
+# (Smig du 1er janvier, plus trois points) donnerait 912 € dès janvier, et
+# aucun arrêté n'est lu : fiabilité `moyenne`. Les arrêtés préfectoraux qui
+# fixaient le plafond de 1987 à 2002 (décret n° 87-175, article 21) ne sont ni à
+# l'index du Journal officiel ni à la Cnav : au recueil des actes
+# administratifs de la préfecture de Mayotte.
+annee,plafond_annuel,fiabilite
+1987,5472,moyenne
+1988,6384,estimee
+1989,6384,estimee
+1990,6384,estimee
+1991,6384,estimee
+1992,6384,estimee
+1993,6384,estimee
+1994,6384,estimee
+1995,6384,estimee
+1996,7068,estimee
+1997,8232,moyenne
+1998,8232,moyenne
+1999,8232,moyenne
+2000,8232,moyenne
+2001,8232,moyenne
+2002,8232,moyenne
+2003,9900,haute
+2004,10422,moyenne

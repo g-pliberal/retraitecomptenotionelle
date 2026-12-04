@@ -181,8 +181,8 @@ def test_le_salaire_annuel_moyen_de_mayotte_s_ecrete_au_plafond_de_la_caisse(sim
     assert all(macro.plafond_securite_sociale(annee) > 25_000.0
                for annee in PLAFONDS_DE_LA_CAISSE)
     attendu = sum(
-        min(25_000.0, plafond) * macro.coefficient_revalorisation_portee_au_compte(
-            annee, liquidation, carriere.mois_liquidation)
+        min(25_000.0, plafond) * _coefficient_de_mayotte(
+            macro, annee, liquidation, carriere.mois_liquidation)
         for annee, plafond in PLAFONDS_DE_LA_CAISSE.items()) / len(PLAFONDS_DE_LA_CAISSE)
     periode = simulateur.catalogue["cssm_mayotte"].a_la_date(date_d_effet(carriere))
     assert liquider.salaire_de_reference(
@@ -214,8 +214,7 @@ def _sam_attendu(macro, carriere, revalorisation) -> float:
     annees = [a for a in SALAIRES_DE_8_000_EUROS if a < liquidation]
     return sum(
         min(8_000.0 * revalorisation(annee), macro.plafond_de_cotisations(annee, mayotte=True))
-        * macro.coefficient_revalorisation_portee_au_compte(
-            annee, liquidation, carriere.mois_liquidation)
+        * _coefficient_de_mayotte(macro, annee, liquidation, carriere.mois_liquidation)
         for annee in annees) / len(annees)
 
 
@@ -1047,10 +1046,11 @@ def test_des_2028_le_salaire_moyen_revient_a_vingt_cinq_annees(simulateur, gener
 def _meilleures(macro, salaires: dict, annee_effet: int, mois_effet: int,
                 nombre: int) -> float:
     """Le salaire annuel moyen des ``nombre`` meilleures années, chacune sous
-    le plafond de Mayotte, revalorisée à la date d'effet."""
+    le plafond de Mayotte, revalorisée à la date d'effet par les coefficients
+    de Mayotte (:func:`_coefficient_de_mayotte`)."""
     revalorises = sorted(
         (min(revenu, macro.plafond_de_cotisations(annee, mayotte=True))
-         * macro.coefficient_revalorisation_portee_au_compte(annee, annee_effet, mois_effet)
+         * _coefficient_de_mayotte(macro, annee, annee_effet, mois_effet)
          for annee, revenu in salaires.items()), reverse=True)
     return sum(revalorises[:nombre]) / nombre
 
@@ -1353,3 +1353,166 @@ def test_les_bornes_des_paliers_sont_comprises(simulateur, trimestres, attendu_m
     assert date_d_effet(carriere).startswith("2021-")
     assert _mayotte(resultat.pensions_par_regime).montant == pytest.approx(
         12 * attendu_mensuel, rel=1e-9)
+
+
+# ---------------------------------------------------------------------------
+# Le plafond de la caisse avant 2005, et les coefficients de Mayotte de 2004 à
+# 2012 (étape 3 du dossier `salaries-de-mayotte`).
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize("annee, plafond", [
+    # « 2 991 Francs (456 euros) en 1987 » (note du conseil d'administration de
+    # la CSSM, mai 2021, figure 3).
+    (1987, 12 * 456.0),
+    # Le palier de 1988 à 1995, lu sur le tracé de la même figure (estimé).
+    (1995, 12 * 532.0),
+    # Le palier de 1997 à 2002 : la notice du décret n° 2003-589 dit 825 €
+    # « relevé de 20 % par rapport au plafond actuel » (825 / 1,2 = 687,50).
+    (2000, 12 * 686.0),
+    # « 825 EUR par mois » (décret n° 2003-589, article 21, JORFARTI000002051609).
+    (2003, 12 * 825.0),
+    # 825 € jusqu'en juin, 912 € depuis le 1er juillet 2004 (barème Cnav).
+    (2004, 6 * 825.0 + 6 * 912.0),
+])
+def test_le_plafond_de_la_caisse_borne_les_salaires_avant_2005(simulateur, annee, plafond):
+    """Le salaire annuel moyen ne retient les salaires que « dans la limite du
+    plafond annuel de cotisations » de la caisse (décret n° 87-175, articles 9
+    et 21 ; décret n° 2003-589, articles 7 et 21) : le modèle prenait celui de
+    la Sécurité sociale avant 2005, 17 809 € en 1987, 29 184 € en 2003."""
+    assert simulateur.macro.plafond_de_cotisations(annee, mayotte=True) == pytest.approx(plafond)
+
+
+def test_un_salaire_de_1995_au_dessus_du_plafond_compte_pour_le_plafond(simulateur):
+    """12 000 € gagnés en 1995, seul salaire d'une assurée partie à soixante
+    ans le 1er juin 2012 : 6 384 € au salaire annuel moyen, revalorisés, et non
+    12 000 €."""
+    carriere = Carriere.depuis_lignes(
+        1952, "F", [AnneeCarriere(annee=1995, revenu=12_000.0, affiliation=STATUT,
+                                  trimestres_valides=4)],
+        age_liquidation=60, mois_naissance=5)
+    assert date_d_effet(carriere) == "2012-06-01"
+    periode = simulateur.catalogue["cssm_mayotte"].a_la_date("2012-06-01")
+    sam = liquider.salaire_de_reference(
+        simulateur.scenario_actuel, "cssm_mayotte", carriere, periode, 2012, True, 1952)
+    assert sam == pytest.approx(6_384.0 * _coefficient_de_mayotte(
+        simulateur.macro, 1995, 2012, 6), rel=1e-12)
+
+
+#: Les coefficients des arrêtés pris pour l'application de l'article 13 de
+#: l'ordonnance n° 2002-411, lus au Journal officiel : « Ce coefficient majore
+#: également les cotisations et salaires [...] qui servent de base au calcul
+#: des pensions de vieillesse dont l'entrée en jouissance est postérieure ».
+COEFFICIENTS_DE_MAYOTTE = (
+    ((2004, 1), 1.037),   # arrêté du 19 janvier 2005, JORFARTI000001266643
+    ((2005, 1), 1.031),   # arrêté du 25 juillet 2005, JORFARTI000002275188
+    ((2006, 1), 1.032),   # arrêté du 6 février 2006, JORFARTI000001489444
+    ((2007, 1), 1.040),   # arrêté du 30 mars 2007, JORFARTI000002285953
+    ((2008, 1), 1.080),   # arrêté du 3 janvier 2008, JORFARTI000017958404
+    ((2009, 4), 1.050),   # arrêté du 26 mai 2009, JORFARTI000020723559
+    ((2010, 4), 1.038),   # arrêté du 17 juin 2010, JORFARTI000022414922
+    ((2011, 4), 1.044),   # arrêté du 3 juin 2011, JORFARTI000024185603
+    ((2012, 4), 1.021),   # arrêté du 16 juillet 2012, JORFARTI000026205974
+)
+
+
+def _coefficient_de_mayotte(macro, annee: int, annee_effet: int, mois_effet: int) -> float:
+    """Le salaire de ``annee`` dans une pension prenant effet au premier jour
+    de ce mois : les coefficients du régime général jusqu'en 2003, ceux des
+    arrêtés de Mayotte de 2004 à 2012, puis ceux du régime général postérieurs
+    au 1er avril 2012. Un arrêté d'avril de l'année N majore le salaire de
+    l'année N entière, comme le barème des salaires de la Cnav."""
+    if annee > 2012 or (annee_effet, mois_effet) < (2004, 1):
+        return macro.coefficient_revalorisation_portee_au_compte(
+            annee, annee_effet, mois_effet)
+    coefficient = (macro.coefficient_revalorisation_portee_au_compte(annee, 2003, 12)
+                   if annee < 2003 else 1.0)
+    for (an, mois), valeur in COEFFICIENTS_DE_MAYOTTE:
+        recu = an > annee or (mois > 1 and an == annee)
+        if recu and (an, mois) <= (annee_effet, mois_effet):
+            coefficient *= valeur
+    if annee_effet > 2012:
+        # Le régime général donne 1,021 au salaire de 2012 le 1er avril 2012.
+        coefficient *= macro.coefficient_revalorisation_portee_au_compte(
+            2012, annee_effet, mois_effet) / 1.021
+    return coefficient
+
+
+def _sam_d_un_seul_salaire(simulateur, annee: int, revenu: float, naissance: int,
+                           mois_naissance: int, age: int) -> tuple[str, float]:
+    carriere = Carriere.depuis_lignes(
+        naissance, "H", [AnneeCarriere(annee=annee, revenu=revenu, affiliation=STATUT,
+                                       trimestres_valides=4)],
+        age_liquidation=age, mois_naissance=mois_naissance)
+    effet = date_d_effet(carriere)
+    periode = simulateur.catalogue["cssm_mayotte"].a_la_date(effet)
+    return effet, liquider.salaire_de_reference(
+        simulateur.scenario_actuel, "cssm_mayotte", carriere, periode,
+        carriere.annee_liquidation, True, naissance)
+
+
+def test_un_salaire_de_2003_compte_1_440_fois_dans_une_pension_de_juin_2012(simulateur):
+    """8 000 € gagnés en 2003, sous le plafond de 9 900 €, seul salaire d'un
+    assuré né en mai 1952 parti à soixante ans le 1er juin 2012 : les neuf
+    coefficients de Mayotte, 8 000 × 1,43975 = 11 518,00 €, quand ceux du
+    régime général font environ 1,16."""
+    effet, sam = _sam_d_un_seul_salaire(simulateur, 2003, 8_000.0, 1952, 5, 60)
+    assert effet == "2012-06-01"
+    assert sam == pytest.approx(
+        8_000.0 * 1.037 * 1.031 * 1.032 * 1.040 * 1.080 * 1.050 * 1.038 * 1.044 * 1.021,
+        rel=1e-9)
+    assert sam == pytest.approx(11_518.0, abs=0.01)
+
+
+def test_le_coefficient_d_avril_2012_ne_vaut_pas_pour_une_pension_de_mars(simulateur):
+    """Né en février 1952, parti le 1er mars 2012 : l'arrêté du 16 juillet
+    2012 ne majore que les salaires des pensions entrées en jouissance après
+    le 31 mars 2012 ; restent les huit premiers coefficients."""
+    effet, sam = _sam_d_un_seul_salaire(simulateur, 2003, 8_000.0, 1952, 2, 60)
+    assert effet == "2012-03-01"
+    assert sam == pytest.approx(
+        8_000.0 * 1.037 * 1.031 * 1.032 * 1.040 * 1.080 * 1.050 * 1.038 * 1.044,
+        rel=1e-9)
+
+
+@pytest.mark.parametrize("mois_naissance, age, effet, attendu", [
+    # Aucune revalorisation entre le 1er avril 2012 et le 1er avril 2013.
+    (12, 60, "2013-01-01", 1.0),
+    # Celle du régime général au 1er avril 2013, 1,013 (L. 161-23-1), la
+    # suivante n'étant que du 1er octobre 2015.
+    (5, 62, "2015-06-01", 1.013),
+])
+def test_apres_2012_les_coefficients_du_regime_general_suivent_ceux_de_mayotte(
+        simulateur, mois_naissance, age, effet, attendu):
+    """Un salaire de 2003 : les neuf coefficients de Mayotte, puis ceux du
+    régime général postérieurs au 1er avril 2012, sans recompter celui du
+    1er avril 2012 (1,021), que l'arrêté de Mayotte a déjà donné."""
+    naissance = 1952 if effet.startswith("2013") else 1953
+    obtenu, sam = _sam_d_un_seul_salaire(simulateur, 2003, 8_000.0, naissance,
+                                         mois_naissance, age)
+    assert obtenu == effet
+    neuf = 1.037 * 1.031 * 1.032 * 1.040 * 1.080 * 1.050 * 1.038 * 1.044 * 1.021
+    # Le barème de la Cnav arrondit au millième le produit des coefficients
+    # (1,021 × 1,013 = 1,034273, écrit 1,034) : à 0,05 % près.
+    assert sam == pytest.approx(8_000.0 * neuf * attendu, rel=5e-4)
+
+
+def test_un_salaire_de_2009_recoit_l_arrete_d_avril_2009(simulateur):
+    """L'arrêté du 26 mai 2009 majore les salaires « jusqu'au 31 mars 2009 » :
+    le modèle, qui n'a que l'année entière, la lui donne, comme le barème des
+    salaires de la Cnav donne le coefficient d'avril de l'année N à l'année N.
+    Parti le 1er juin 2012 : 1,050 × 1,038 × 1,044 × 1,021."""
+    _, sam = _sam_d_un_seul_salaire(simulateur, 2009, 8_000.0, 1952, 5, 60)
+    assert sam == pytest.approx(8_000.0 * 1.050 * 1.038 * 1.044 * 1.021, rel=1e-9)
+
+
+def test_un_salaire_de_1995_recoit_le_regime_general_jusqu_en_2003_puis_mayotte(simulateur):
+    """5 000 € en 1995, sous le plafond : les coefficients du régime général
+    jusqu'au 1er janvier 2003, aucun arrêté de Mayotte n'étant lu pour ces
+    années (décret n° 87-175, article 10, des arrêtés préfectoraux), puis ceux
+    de Mayotte jusqu'au 1er juin 2012."""
+    macro = simulateur.macro
+    _, sam = _sam_d_un_seul_salaire(simulateur, 1995, 5_000.0, 1952, 5, 60)
+    neuf = 1.037 * 1.031 * 1.032 * 1.040 * 1.080 * 1.050 * 1.038 * 1.044 * 1.021
+    assert sam == pytest.approx(
+        5_000.0 * macro.coefficient_revalorisation_portee_au_compte(1995, 2003, 12) * neuf,
+        rel=1e-9)

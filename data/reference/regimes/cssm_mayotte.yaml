@@ -43,14 +43,15 @@ inventaire:
     Le Smig mahorais, qui valide les trimestres (200 puis 150 heures par
     trimestre), n'est une série du dépôt que depuis 2002 : de 1987 à 2001,
     la validation se fait au SMIC national. Le plafond de la caisse de
-    sécurité sociale de Mayotte, qui borne le salaire annuel moyen, ne l'est
-    que depuis 2005 : celui de la Sécurité sociale tient lieu avant, quand
-    le décret n° 2003-589 (article 21) le fixe à 825 € par mois dès 2003 et
-    que des arrêtés préfectoraux le fixaient de 1987 à 2002 (décret
-    n° 87-175, articles 9 et 21). Les cotisations du salarié sont aux taux
-    de la caisse depuis le 4 décembre 2026 (10 % et 4 % jusqu'en 2011, puis
-    l'article 4 du décret n° 2011-2085), sous son plafond depuis 2005 ;
-    avant 2005, sous celui de la Sécurité sociale, faute de série.
+    sécurité sociale de Mayotte, qui borne le salaire annuel moyen, l'est
+    depuis 1987 : 825 € par mois en 2003 (décret n° 2003-589, article 21),
+    de 1988 à 2002 des paliers lus sur un tracé de la caisse, quand des
+    arrêtés préfectoraux, non lus, le fixaient (décret n° 87-175, articles 9
+    et 21). Les cotisations du salarié sont aux taux de la caisse depuis le
+    4 décembre 2026 (10 % et 4 % jusqu'en 2011, puis l'article 4 du décret
+    n° 2011-2085), sous son plafond. Les salaires portés au compte reçoivent
+    de 2004 à 2012 les coefficients des arrêtés de Mayotte (ordonnance
+    n° 2002-411, article 13 ; `legislation/mayotte_revalorisation.csv`).
     Salaire de référence sur cinq ans de 1987 à 2005 (décret n° 87-175,
     article 9 ; décret n° 2003-589, article 7, II), puis sur vingt-cinq,
     quand le décret n° 2003-589 en compte six à quinze de 2006 à 2017 et
@@ -113,8 +114,8 @@ liquidation:
       LEGIARTI000033155445 ; art. 21 pour son montant,
       LEGIARTI000026514398), lu depuis 2005 dans
       `legislation/mayotte_smig_et_plafond.csv`, 3 022 € par mois en 2026 ;
-      avant 2005, celui de la Sécurité sociale tient lieu, et les
-      cotisations restent assises sur ce dernier. VALIDATION DES
+      de 1987 à 2004 dans `legislation/mayotte_plafond_avant_2005.csv`,
+      estimé de 1988 à 2002 ; les cotisations y sont assises. VALIDATION DES
       TRIMESTRES : autant de trimestres que le salaire représente de fois
       200 heures — 150 depuis 2017 — du Smig mahorais du 1er janvier (décret
       n° 87-175, art. 3, LEGIARTI000006770151 ; décret n° 2003-589, art. 8,
@@ -162,8 +163,8 @@ liquidation:
       LEGIARTI000033155445 ; art. 21 pour son montant,
       LEGIARTI000026514398), lu depuis 2005 dans
       `legislation/mayotte_smig_et_plafond.csv`, 3 022 € par mois en 2026 ;
-      avant 2005, celui de la Sécurité sociale tient lieu, et les
-      cotisations restent assises sur ce dernier. VALIDATION DES
+      de 1987 à 2004 dans `legislation/mayotte_plafond_avant_2005.csv`,
+      estimé de 1988 à 2002 ; les cotisations y sont assises. VALIDATION DES
       TRIMESTRES : autant de trimestres que le salaire représente de fois
       200 heures — 150 depuis 2017 — du Smig mahorais du 1er janvier (décret
       n° 87-175, art. 3, LEGIARTI000006770151 ; décret n° 2003-589, art. 8,
@@ -443,8 +444,8 @@ liquidation:
       LEGIARTI000033155445 ; art. 21 pour son montant,
       LEGIARTI000026514398), lu depuis 2005 dans
       `legislation/mayotte_smig_et_plafond.csv`, 3 022 € par mois en 2026 ;
-      avant 2005, celui de la Sécurité sociale tient lieu, et les
-      cotisations restent assises sur ce dernier. VALIDATION DES
+      de 1987 à 2004 dans `legislation/mayotte_plafond_avant_2005.csv`,
+      estimé de 1988 à 2002 ; les cotisations y sont assises. VALIDATION DES
       TRIMESTRES : autant de trimestres que le salaire représente de fois
       200 heures — 150 depuis 2017 — du Smig mahorais du 1er janvier (décret
       n° 87-175, art. 3, LEGIARTI000006770151 ; décret n° 2003-589, art. 8,
@@ -611,8 +612,8 @@ liquidation:
       LEGIARTI000033155445 ; art. 21 pour son montant,
       LEGIARTI000026514398), lu depuis 2005 dans
       `legislation/mayotte_smig_et_plafond.csv`, 3 022 € par mois en 2026 ;
-      avant 2005, celui de la Sécurité sociale tient lieu, et les
-      cotisations restent assises sur ce dernier. VALIDATION DES
+      de 1987 à 2004 dans `legislation/mayotte_plafond_avant_2005.csv`,
+      estimé de 1988 à 2002 ; les cotisations y sont assises. VALIDATION DES
       TRIMESTRES : autant de trimestres que le salaire représente de fois
       200 heures — 150 depuis 2017 — du Smig mahorais du 1er janvier (décret
       n° 87-175, art. 3, LEGIARTI000006770151 ; décret n° 2003-589, art. 8,
@@ -661,8 +662,8 @@ liquidation:
       LEGIARTI000033155445 ; art. 21 pour son montant,
       LEGIARTI000026514398), lu depuis 2005 dans
       `legislation/mayotte_smig_et_plafond.csv`, 3 022 € par mois en 2026 ;
-      avant 2005, celui de la Sécurité sociale tient lieu, et les
-      cotisations restent assises sur ce dernier. VALIDATION DES
+      de 1987 à 2004 dans `legislation/mayotte_plafond_avant_2005.csv`,
+      estimé de 1988 à 2002 ; les cotisations y sont assises. VALIDATION DES
       TRIMESTRES : autant de trimestres que le salaire représente de fois
       200 heures — 150 depuis 2017 — du Smig mahorais du 1er janvier (décret
       n° 87-175, art. 3, LEGIARTI000006770151 ; décret n° 2003-589, art. 8,
@@ -711,8 +712,8 @@ liquidation:
       LEGIARTI000033155445 ; art. 21 pour son montant,
       LEGIARTI000026514398), lu depuis 2005 dans
       `legislation/mayotte_smig_et_plafond.csv`, 3 022 € par mois en 2026 ;
-      avant 2005, celui de la Sécurité sociale tient lieu, et les
-      cotisations restent assises sur ce dernier. VALIDATION DES
+      de 1987 à 2004 dans `legislation/mayotte_plafond_avant_2005.csv`,
+      estimé de 1988 à 2002 ; les cotisations y sont assises. VALIDATION DES
       TRIMESTRES : autant de trimestres que le salaire représente de fois
       200 heures — 150 depuis 2017 — du Smig mahorais du 1er janvier (décret
       n° 87-175, art. 3, LEGIARTI000006770151 ; décret n° 2003-589, art. 8,
@@ -762,8 +763,8 @@ liquidation:
       LEGIARTI000033155445 ; art. 21 pour son montant,
       LEGIARTI000026514398), lu depuis 2005 dans
       `legislation/mayotte_smig_et_plafond.csv`, 3 022 € par mois en 2026 ;
-      avant 2005, celui de la Sécurité sociale tient lieu, et les
-      cotisations restent assises sur ce dernier. VALIDATION DES
+      de 1987 à 2004 dans `legislation/mayotte_plafond_avant_2005.csv`,
+      estimé de 1988 à 2002 ; les cotisations y sont assises. VALIDATION DES
       TRIMESTRES : autant de trimestres que le salaire représente de fois
       200 heures — 150 depuis 2017 — du Smig mahorais du 1er janvier (décret
       n° 87-175, art. 3, LEGIARTI000006770151 ; décret n° 2003-589, art. 8,
@@ -818,8 +819,8 @@ liquidation:
       LEGIARTI000033155445 ; art. 21 pour son montant,
       LEGIARTI000026514398), lu depuis 2005 dans
       `legislation/mayotte_smig_et_plafond.csv`, 3 022 € par mois en 2026 ;
-      avant 2005, celui de la Sécurité sociale tient lieu, et les
-      cotisations restent assises sur ce dernier. VALIDATION DES
+      de 1987 à 2004 dans `legislation/mayotte_plafond_avant_2005.csv`,
+      estimé de 1988 à 2002 ; les cotisations y sont assises. VALIDATION DES
       TRIMESTRES : autant de trimestres que le salaire représente de fois
       200 heures — 150 depuis 2017 — du Smig mahorais du 1er janvier (décret
       n° 87-175, art. 3, LEGIARTI000006770151 ; décret n° 2003-589, art. 8,

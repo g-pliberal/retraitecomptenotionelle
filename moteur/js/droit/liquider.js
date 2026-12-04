@@ -2876,11 +2876,17 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
     && anneeLiquidation === carriere.anneeLiquidation)
     ? carriere.moisLiquidation
     : 1;
+  // Le régime des salariés de Mayotte a ses propres arrêtés de 2004 à 2012
+  // (ordonnance n° 2002-411, article 13).
+  const auCompte = code === REGIME_DE_MAYOTTE
+    ? (depart, arrivee) => moteur.macro.coefficientRevalorisationDeMayotte(
+      depart, arrivee, moisLiquidation)
+    : (depart, arrivee) => moteur.macro.coefficientRevalorisationPorteeAuCompte(
+      depart, arrivee, moisLiquidation);
   const revaloriser = porteAuCompte
     ? (depart, arrivee) => (anneesDesAssurancesSociales.has(depart)
       ? coefficientDesCotisations(moteur, depart, arrivee, moisLiquidation)
-      : null) ?? moteur.macro.coefficientRevalorisationPorteeAuCompte(
-      depart, arrivee, moisLiquidation)
+      : null) ?? auCompte(depart, arrivee)
     : (depart, arrivee) => {
       if (suitLePoint) {
         const ratio = moteur.minimumGaranti.ratioPointIndice(depart, arrivee);

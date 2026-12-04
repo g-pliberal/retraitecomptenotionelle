@@ -52,6 +52,7 @@ CONSTANTES_SANS_FICHE = 103
 #: une date. La note les distingue des copies, qu'elle nomme une à une.
 TABLES_DU_DROIT_D_AVANT_UNE_DATE = frozenset({
     "duree_requise_avant_soixante_ans.csv",
+    "mayotte_plafond_avant_2005.csv",
     "minimum_vieillesse_avant_2007.csv",
     "pension_minimum_avant_1983.csv",
     "plafond_assujettissement_avant_1947.csv",

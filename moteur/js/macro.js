@@ -206,7 +206,14 @@ export class DonneesMacro {
     this.heures_par_trimestre_mayotte = "heures_par_trimestre_mayotte" in paquet.series
       ? serie("heures_par_trimestre_mayotte") : null;
     /**
-     * Le plafond annuel des cotisations de la caisse de Mayotte, depuis 2005,
+     * Les coefficients des arrêtés de Mayotte de 2004 à 2012, [date, valeur],
+     * à la place de ceux du régime général sur ces dates
+     * (`coefficientRevalorisationDeMayotte`).
+     */
+    this._revalorisationDeMayotte = (paquet.revalorisation_de_mayotte ?? [])
+      .map(([date, valeur]) => [Number(date.slice(0, 4)), Number(date.slice(5, 7)), valeur]);
+    /**
+     * Le plafond annuel des cotisations de la caisse de Mayotte, depuis 1987,
      * prolongé comme celui de la Sécurité sociale (`plafondDeCotisations`).
      */
     this.plafond_mayotte = "plafond_mayotte" in paquet.series
@@ -543,7 +550,7 @@ export class DonneesMacro {
   /**
    * Le plafond annuel des cotisations de l'année : celui de la Sécurité
    * sociale, ou, au régime des salariés de Mayotte (`mayotte`), celui de sa
-   * caisse depuis 2005. Voir `plafond_de_cotisations` du Python.
+   * caisse depuis 1987. Voir `plafond_de_cotisations` du Python.
    */
   plafondDeCotisations(annee, mayotte = false) {
     if (mayotte && this.plafond_mayotte !== null && annee >= this.plafond_mayotte.premiereAnnee) {
@@ -848,6 +855,54 @@ export class DonneesMacro {
       }
     }
     return this.coefficientRevalorisationParRapport(depart, arrivee, moisArrivee);
+  }
+
+  /**
+   * Revalorisation d'un salaire porté au compte du régime des salariés de
+   * Mayotte : les coefficients du régime général jusqu'au 1er janvier 2003 ;
+   * de 2004 à 2012, ceux des arrêtés de Mayotte (ordonnance n° 2002-411,
+   * article 13 : « Ce coefficient majore également les cotisations et salaires
+   * [...] qui servent de base au calcul des pensions de vieillesse dont l'entrée
+   * en jouissance est postérieure à cette date »), chacun pour une pension
+   * prenant effet à sa date ou après, et pour un salaire d'une année d'avant
+   * la sienne, ou de la sienne pour un arrêté d'avril, comme le barème des
+   * salaires de la Cnav ; puis ceux du régime général postérieurs au dernier
+   * arrêté. Un salaire d'après 2012, ou une pension d'avant 2004, n'a que ceux
+   * du régime général.
+   */
+  coefficientRevalorisationDeMayotte(depart, arrivee, moisArrivee = 1) {
+    const arretes = this._revalorisationDeMayotte;
+    if (arretes.length === 0 || arrivee <= depart) {
+      return this.coefficientRevalorisationPorteeAuCompte(depart, arrivee, moisArrivee);
+    }
+    const effet = arrivee * 12 + moisArrivee;
+    const [premiere, premierMois] = arretes[0];
+    const [derniere, dernierMois] = arretes[arretes.length - 1];
+    if (depart > derniere || effet < premiere * 12 + premierMois) {
+      return this.coefficientRevalorisationPorteeAuCompte(depart, arrivee, moisArrivee);
+    }
+    const avant = premiere - 1;
+    let coefficient = depart < avant
+      ? this.coefficientRevalorisationPorteeAuCompte(depart, avant, 12) : 1.0;
+    for (const [annee, mois, valeur] of arretes) {
+      const recu = annee > depart || (mois > 1 && annee === depart);
+      if (recu && annee * 12 + mois <= effet) {
+        coefficient *= valeur;
+      }
+    }
+    if (effet > derniere * 12 + dernierMois) {
+      // Ce que le régime général donne après le dernier arrêté, sans le
+      // sien : le coefficient d'un salaire de son année, divisé par celui que
+      // la colonne de sa date lui donne (1,021 au 1er avril 2012).
+      const colonne = this.colonneDeRevalorisationEnVigueur(derniere, dernierMois);
+      const deja = colonne?.coefficients.get(derniere) ?? 1.0;
+      const vers = arrivee === derniere
+        ? this.colonneDeRevalorisationEnVigueur(arrivee, moisArrivee)?.coefficients.get(derniere)
+          ?? deja
+        : this.coefficientRevalorisationPorteeAuCompte(derniere, arrivee, moisArrivee);
+      coefficient *= vers / deja;
+    }
+    return coefficient;
   }
 
   /**
