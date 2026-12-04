@@ -4917,14 +4917,24 @@ export function exonereParMotif(moteur, regle, periode, carriere, ageLiquidation
  * 8 décembre 1961, annexe A, article 19, 4, du 1er juillet 2011 ; accord du
  * 17 novembre 2017, article 85, 1). Les services sont les années des statuts
  * que le régime des services route ; le modèle ne sait pas qui a travaillé au
- * fond, et tient les quinze ans pour acquis de qui a les trente.
+ * fond, et tient les quinze ans pour acquis de qui a les trente. Seules
+ * comptent les années que le régime des mines route À LA DATE D'ENTRÉE : le
+ * recruté d'après le 1er septembre 2010 relève du régime général (décret
+ * n° 2010-975), et ses années au statut ne sont pas validées par la CANSSM.
  */
 export function mineurDeFond(moteur, regle, carriere, ageLiquidation) {
   if (regle == null || ageLiquidation + 1e-9 < regle.age) {
     return false;
   }
-  const { servies } = ouvrir.servicesDansLeRegime(
-    moteur, { regime: regle.regime_des_services }, carriere);
+  const regime = regle.regime_des_services;
+  const { statuts } = ouvrir.servicesDansLeRegime(moteur, { regime }, carriere);
+  const borne = coordonner.borneCarriere(carriere);
+  const servies = carriere._lignesDeService(statuts, borne)
+    .filter((ligne) => moteur.affiliations.regimes(
+      ligne.affiliation, ligne.annee,
+      moteur.affiliations.dateEntree(carriere, ligne.affiliation, ligne.annee),
+    ).includes(regime))
+    .reduce((total, ligne) => total + ligne.fraction_annee, 0);
   return servies + 1e-9 >= regle.services_annees;
 }
 

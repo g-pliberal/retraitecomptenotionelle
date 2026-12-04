@@ -1532,8 +1532,9 @@ code:
     avant l'âge légal, hors carrière longue et hors la pension provisoire de la
     retraite progressive (`provisoire`) ; tests/test_simulateur.py,
     tests/test_retraite_progressive.py. Depuis le 1er juillet 2011, le mineur de fond de
-    `mineurs_de_fond` (`mineurDeFond`), ses services miniers comptés dans les statuts
-    que le régime des mines route (`ouvrir.servicesDansLeRegime`) ; tests/test_carcom.py.
+    `mineurs_de_fond` (`mineurDeFond`), ses services miniers comptés dans les années
+    que le régime des mines route à la date d'entrée au statut, sans celles du recruté
+    d'après le 1er septembre 2010 (décret n° 2010-975) ; tests/test_carcom.py.
   javascript: >-
     moteur/js/droit/liquider.js : liquiderChaqueRegime, abattementPoints,
     coefficientPourAge, coefficientAnticipation, PALIERS_ANTICIPATION,

@@ -280,3 +280,25 @@ def test_le_salarie_agricole_devenu_salarie_se_calcule(s):
                  Metier(affiliation="salarie_prive_non_cadre", age_debut=40.0)],
         age_liquidation=60.0, demandes_de_pension={"regime_general": 61.0})
     assert s.scenario_actuel.calculer(carriere).pension_annuelle > 0
+
+
+def test_le_recrute_d_apres_septembre_2010_n_a_pas_de_services_miniers(s):
+    """Né le 15 janvier 1990, entré à la mine à vingt-cinq ans, en 2015, et
+    parti à soixante-quatre, en février 2054, avec cent cinquante-six
+    trimestres des cent soixante-douze de sa génération. Recruté après le
+    1er septembre 2010, il n'est pas affilié au régime des mines (décret
+    n° 2010-975) mais au régime général et à l'Agirc-Arrco, comme le salarié
+    non cadre : ses trente-neuf ans ne sont pas des « services miniers validés
+    par la CANSSM » (accord du 17 novembre 2017, article 85, 1), et son
+    Agirc-Arrco prend le coefficient de l'âge, trois ans avant soixante-sept,
+    0,88 (article 84, 2), comme celle du salarié, et non aucun."""
+    def agirc_arrco(statut):
+        carriere = s.carriere_simple(
+            annee_naissance=1990, sexe="H", affiliation=statut, mois_naissance=1,
+            jour_naissance=15, age_debut=25.0, age_liquidation=64.0,
+            niveau_salaire=1.0, profil_carriere="plat")
+        resultat = s.scenario_actuel.calculer(carriere)
+        [pension] = [p for p in resultat.pensions_par_regime if p.regime == "agirc_arrco"]
+        return pension.detail
+    assert "coefficient d'anticipation 0.8800" in agirc_arrco(STATUT)
+    assert agirc_arrco(STATUT) == agirc_arrco("salarie_prive_non_cadre")
