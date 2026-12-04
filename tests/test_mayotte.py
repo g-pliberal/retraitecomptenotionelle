@@ -1155,6 +1155,42 @@ def test_de_2004_a_2012_la_pension_servie_suit_les_arretes_de_mayotte(
     assert en_2012.aujourd_hui / en_2003.aujourd_hui == pytest.approx(produit, rel=1e-12)
 
 
+def _pension_de_l_an_2000_et_son_deces(simulateur, deces: str) -> Carriere:
+    """La pension de l'an 2000, son titulaire marié en 1965, mort le jour
+    ``deces``."""
+    import dataclasses
+    profil = Carriere.depuis_profil(
+        1940, "H", "salarie_prive_non_cadre", 21.0, 60.0, simulateur.macro,
+        conjoint={"naissance": "1945-03-01", "sexe": "F", "mariage": "1965-06",
+                  "ressources": 0.0, "invalidite": None},
+        deces=deces)
+    return dataclasses.replace(profil, lignes=_pension_de_l_an_2000().lignes)
+
+
+@pytest.mark.parametrize("deces, depuis_2003", [("2002-06-10", False), ("2008-10-10", True)])
+def test_la_reversion_lit_la_pension_liquidee_a_nouveau_en_2003(simulateur, deces,
+                                                                 depuis_2003):
+    """« 54 % de la pension principale dont bénéficiait ou eût bénéficié
+    l'assuré décédé » (décret n° 2003-589, article 17, LEGIARTI000006781037) :
+    la pension principale du défunt de 2008 est celle que l'article 21 de l'ordonnance a liquidée à
+    nouveau en 2003, revalorisée par les arrêtés de 2004 à 2008, non celle de
+    2000. Mort en 2002, il ne laisse que celle de 2000."""
+    import facade
+    carriere = _pension_de_l_an_2000_et_son_deces(simulateur, deces)
+    echeancier = facade.Echeancier(simulateur)
+    echeancier.parcourir(carriere, 2026)
+    ligne = _mayotte(echeancier.reversion.regimes)
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    servie = _mayotte(facade.faire_vivre(simulateur, carriere, resultat,
+                                         int(deces[:4])).regimes)
+    if depuis_2003:
+        attendue = (0.50 * 52 / 64 * _cinq_meilleures(simulateur.macro, 2003, 1)
+                    * 1.037 * 1.031 * 1.032 * 1.040 * 1.080)
+    else:
+        attendue = servie.au_depart * servie.coefficient
+    assert ligne.base == pytest.approx(attendue, rel=1e-9)
+
+
 def test_une_pension_de_fevrier_2009_recoit_l_arrete_d_avril_2009(simulateur):
     """Née le 15 janvier 1949, partie à soixante ans le 1er février 2009 :
     entrée en jouissance avant le 1er avril 2009, elle en reçoit l'arrêté,
