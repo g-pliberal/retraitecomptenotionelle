@@ -1,0 +1,14 @@
+date: "2026-12-04"
+session: "action 191 : la décote de la CNRACL de 2004 à juin 2011, sans taux plat"
+consulte: >-
+  Décret n° 2003-1306, article 65, III, version LEGIARTI000006400937 (du
+  1er janvier 2004 au 1er juillet 2011), lu par le relecteur sur Légifrance ;
+  scripts/veille_droit.py, rien de neuf pour la CNRACL.
+trouve: >-
+  Le taux de minoration est « Sans objet » jusqu'en 2005, puis 0,125 % à
+  0,75 % jusqu'en 2011 ; le 1,25 % plat des lignes de 2004 et de 2009 de la
+  fiche était faux mais inerte, le barème décidant seul. Mis à null. Détail :
+  docs/feuille_de_route/191/2026-12-04-cnracl-decote-sans-taux-plat.md.
+reste: >-
+  Le même champ inerte à l'État, au FSPOEIE et à la CANSSM, hors de ce
+  chantier.

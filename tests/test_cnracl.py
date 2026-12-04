@@ -372,3 +372,23 @@ def test_ni_la_carriere_complete_ni_la_banque_de_france_ne_bougent(simulateur):
         "fonction_publique_etat", ancienne, periode_2001, 2001, False
     ) == pytest.approx(liquider.assiette_de_reference(actuel, periode_2001, ligne_de(ancienne, ligne_1984))
                        * actuel.minimum_garanti.ratio_point_indice(1984, 2001))
+
+
+def test_de_2004_a_juin_2011_les_lignes_ne_portent_pas_de_taux_plat_de_decote():
+    """Décret n° 2003-1306, article 65, III (LEGIARTI000006400937, en vigueur
+    au 1er janvier 2004) : le taux du coefficient de minoration est « Sans
+    objet » jusqu'en 2005, puis 0,125 % en 2006, et monte par le tableau
+    jusqu'en 2019. Le barème `decote_fonction_publique` le porte ; les
+    lignes de 2004 et de 2009 n'ont pas de taux plat à écrire, et le 1,25 %
+    qu'elles gardaient était celui de 2015, non le droit de leur temps (relecture du lot 2 de l'étape
+    7 de l'action 191, 2 décembre 2026)."""
+    import yaml
+
+    fiche = yaml.safe_load(
+        (RACINE_PROJET / "data" / "reference" / "regimes" / "cnracl.yaml")
+        .read_text(encoding="utf-8"))
+    for du in ("2004-01-01", "2009-01-01"):
+        # De 2009 à juin 2011, le tableau donne 0,5 % puis 0,625 %, non 1,25 %.
+        ligne = next(p for p in fiche["liquidation"] if str(p["du"]) == du)
+        assert ligne["bareme_decote"] == "decote_fonction_publique", du
+        assert ligne["decote_par_trimestre"] is None, du
