@@ -37,3 +37,13 @@ la CNRACL et le FSPOEIE ne changent pas. Tests :
 **Laissé.** La sauvegarde à l'âge abaissé de l'ancien article 28 (carrière
 longue), approximation déclarée dans la fiche ; aucun exemple chiffré publié
 par la Banque de France n'a été trouvé.
+
+**Relecture sur Fable 5.2**, après l'envoi : le code conforme au texte sur
+la date, la sauvegarde, la minoration, le c et le d, et les autres régimes
+inchangés. Elle a relevé que le décret n° 2023-693 (article 2, 15°) fait du
+a de l'article 34, depuis le 1er septembre 2023, « le salaire minimum
+interprofessionnel de croissance net » : la fiche le disait à tort inchangé.
+Corrigé dans la fiche, qui déclare l'écart (`approchee`) ; le modèle garde
+la référence de la fonction publique tant que le propriétaire n'a pas
+tranché ce que le texte laisse ouvert (SMIC de quelle date, mensuel ou
+annuel, pensions déjà servies). L'invalidité n'est pas portée à la Banque.

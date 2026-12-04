@@ -96,7 +96,11 @@ def test_sous_quinze_ans_le_nouveau_droit_sert_le_d(simulateur):
     s'annule sa décote (67 ans moins un trimestre), avec moins de quinze ans
     de services. Le d lui sert la référence × services/168, 168 trimestres
     étant la durée de l'article 31 de sa génération (article 69, III) ; le c
-    lui aurait servi services/60 × 57,5 %, 1,6 fois plus."""
+    lui aurait servi services/60 × 57,5 %, 1,6 fois plus. La référence est
+    celle de la fonction publique : depuis le 1er septembre 2023, le a de
+    l'article 34 est le SMIC net (décret n° 2023-693), que le modèle ne porte
+    pas encore (approximation déclarée par la fiche) ; le test tient la
+    seule forme du d."""
     _, pension = _pension(simulateur, 1962, 3, 54.0, 66.75, salaire=0.2)
     reference = simulateur.scenario_actuel.minimum_garanti.reference(2029)[0]
     services = _services(pension)

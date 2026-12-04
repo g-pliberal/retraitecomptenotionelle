@@ -12,7 +12,7 @@ domaine: minima
 regimes: [banque_de_france]
 etape: liquider_chaque_regime
 face: droit
-etat: transcrite
+etat: approchee
 lit:
 - >-
   la date d'effet de la pension, qui choisit la rédaction de l'article 34
@@ -82,6 +82,8 @@ versions:
   - {id: JORFARTI000025824260, article: "décret n° 2012-701 du 7 mai 2012, article 38 (article 72, III, du règlement)", en_vigueur: 2012-05-09, publie_le: 2012-05-08, lu_le: 2026-12-04}
   - {id: JORFARTI000025824269, article: "décret n° 2012-701 du 7 mai 2012, article 41, IV", en_vigueur: 2012-05-09, publie_le: 2012-05-08, lu_le: 2026-12-04}
   - {id: LEGIARTI000026140060, article: "règlement annexé au décret n° 2007-262, articles 34 et 72, III, rédaction du 4 juillet 2012", en_vigueur: 2012-07-04, lu_le: 2026-12-04}
+  - {id: JORFARTI000047903369, article: "décret n° 2023-693 du 28 juillet 2023, article 2, 15° : le a de l'article 34 devient « un montant égal à celui du salaire minimum interprofessionnel de croissance net », au 1er septembre 2023 (article 3, I) ; la condition, le d et l'article 72, III, inchangés", en_vigueur: 2023-09-01, publie_le: 2023-07-30, lu_le: 2026-12-04}
+  - {id: LEGIARTI000047909413, article: "même règlement, articles 34 et 72, III, rédaction du 1er septembre 2023", en_vigueur: 2023-09-01, lu_le: 2026-12-04}
   - {id: LEGIARTI000047909725, article: "même règlement, articles 34 et 72, III, rédaction du 1er janvier 2025, celle du 1er septembre 2023 au mot près", en_vigueur: 2025-01-01, lu_le: 2026-12-04}
   nee_de: JORFARTI000025824226
   bornes:
@@ -127,12 +129,17 @@ versions:
     un cas chiffré du minimum garanti de la Banque de France, le 4 décembre 2026 : les
     textes du Journal officiel qui citent le règlement, dans l'index du dépôt, et la notice
     du décret n° 2012-701 n'en donnent pas
-textes_sans_effet:
-- id: LEGIARTI000047909413
-  reference: décret n° 2007-262, règlement annexé, rédaction du 1er septembre 2023
-  motif: >-
-    l'article 34 et le III de l'article 72 y sont ceux du 4 juillet 2012
 approximations:
+- version: [article_34_de_2012]
+  ecart: >-
+    depuis le 1er septembre 2023, le a de l'article 34, d'où se lisent le b et le d, est
+    le SMIC net (décret n° 2023-693, article 2, 15°) : le modèle garde la référence du
+    minimum garanti de la fonction publique (fiche `minimum_garanti`). Le texte ne dit
+    ni le SMIC de quelle date, ni s'il est mensuel, ni ce qu'il fait des pensions déjà
+    servies : question posée au propriétaire le 4 décembre 2026. La liquidation pour
+    invalidité (« motifs prévus aux b et c de l'article 26 ») n'est pas portée à la
+    Banque : son minimum ne s'ouvre pas par elle, ni ne sert le c
+  effet: non mesuré
 - version: [article_34_de_2012]
   ecart: >-
     l'agent qui avait atteint avant 2016 l'âge abaissé de l'ancien article 28 (carrière
@@ -163,12 +170,15 @@ sources:
       décret n° 2007-262 du 27 février 2007, règlement annexé, articles 34 et 72, dans
       l'index LEGI du dépôt : la rédaction d'origine (LEGIARTI000006778516), celle du 1er
       janvier 2009 (LEGIARTI000020085558), celle du 4 juillet 2012 (LEGIARTI000026140060),
-      reprise au mot près jusqu'en 2025 (LEGIARTI000047909413, LEGIARTI000047909725)
+      reprise au mot près jusqu'en 2025 (LEGIARTI000047909413, LEGIARTI000047909725),
+      hors le a, devenu le SMIC net le 1er septembre 2023
     date: 2026-12-04
   - type: jorf
     reference: >-
       décret n° 2012-701 du 7 mai 2012, articles 27, 38 et 41 (JORFARTI000025824226,
-      JORFARTI000025824260, JORFARTI000025824269), lus dans l'index JORF du dépôt
+      JORFARTI000025824260, JORFARTI000025824269), et décret n° 2023-693, articles 2,
+      15°, et 3 (JORFARTI000047903369, JORFARTI000047903427), lus dans l'index JORF du
+      dépôt ; ce dernier relevé à la relecture sur Fable
     date: 2026-12-04
 historique:
 - >-

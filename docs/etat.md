@@ -14,15 +14,15 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 | régime partiel | 4 354 564 | 11 % |
 | sections libérales, couverture mêlée | 424 386 | 1 % |
 
-*Modélisé ne veut pas dire exact* : les 229 règles approchées de la carte touchent aussi des régimes modélisés (section 2).
+*Modélisé ne veut pas dire exact* : les 230 règles approchées de la carte touchent aussi des régimes modélisés (section 2).
 
 **La carte des règles** (`data/reference/regles/`) : 341 fiches, dont 2 relations. La veille en est une vue (`python scripts/veille_droit.py`).
 
 | État | Fiches |
 |---|---|
 | conformes | 40 |
-| transcrites | 31 |
-| approchées | 229 |
+| transcrites | 30 |
+| approchées | 230 |
 | pas encore modélisées | 37 |
 | manquantes | 2 |
 | à vérifier | 2 |
@@ -36,7 +36,7 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 
 **La carte de justesse** (`src/retraite_notionnelle/noyau/justesse.py`, action 194). L'état de la carte des règles, ci-dessus, est un mot que la fiche déclare ; celui-ci se calcule depuis les preuves, et personne ne l'écrit. Une partie est une règle sur une période : une version de fiche, ou la fiche entière tant qu'elle n'est pas découpée. Elle est prouvée quand son texte est lu avec sa trace et qu'une grille indépendante — des valeurs attendues posées depuis le seul texte, sans lire le code, sur chaque seuil de la règle — est verte ; un exemple officiel, un autre moteur ou le simulateur d'une caisse en sont des témoins, qui ne prouvent pas seuls.
 
-**22 parties prouvées sur 1311**, dont 10 avec témoin et 12 au texte seul. 19 fausses (section 2), 827 approchées, 317 non vérifiées, 126 hors champ. Un cliquet tient les parties prouvées (`tests/cliquets_de_justesse/prouvees.yaml`) : aucune ne recule sans le dire.
+**22 parties prouvées sur 1311**, dont 10 avec témoin et 12 au texte seul. 19 fausses (section 2), 828 approchées, 316 non vérifiées, 126 hors champ. Un cliquet tient les parties prouvées (`tests/cliquets_de_justesse/prouvees.yaml`) : aucune ne recule sans le dire.
 
 | Famille de régimes | Parties | Prouvées | Fausses | Approchées | Non vérifiées | Hors champ | Texte tracé | Témoignées par un exemple officiel |
 |---|---|---|---|---|---|---|---|---|
@@ -46,10 +46,10 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 | artisans, commerçants et autres non-salariés | 249 | 20 | 4 | 154 | 56 | 15 | 97 | 46 |
 | régimes agricoles | 292 | 22 | 6 | 179 | 72 | 13 | 130 | 49 |
 | libéraux et avocats | 325 | 13 | 0 | 226 | 63 | 23 | 139 | 30 |
-| régimes spéciaux | 339 | 22 | 2 | 215 | 84 | 16 | 126 | 34 |
+| régimes spéciaux | 339 | 22 | 2 | 216 | 83 | 16 | 126 | 34 |
 | retraite additionnelle, en capitalisation | 40 | 5 | 3 | 11 | 10 | 11 | 9 | 13 |
 | sans famille | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
-| toute la carte | 1311 | 22 | 19 | 827 | 317 | 126 | 568 | 95 |
+| toute la carte | 1311 | 22 | 19 | 828 | 316 | 126 | 568 | 95 |
 
 Une partie compte dans chaque famille de ses régimes, et une fois dans le total. Parmi les 1311 parties, 209 sont des versions supposées, qu'aucune grille ne peut prouver tant que leur texte n'est pas retrouvé ; 56 ont un exemple officiel que leur fiche cite sans dire pour quelle version, et qui ne témoigne donc pour aucune. Les confrontations aux autres moteurs que 43 fiches racontent en prose ne valent pas témoin : rien n'y dit, cas par cas, ce qui concorde. La carte ne connaît encore que les règles : les barèmes, les régimes de bout en bout, les cas types et les totaux n'y ont pas leurs preuves (section 4).
 
@@ -133,9 +133,9 @@ Non gardées : `complement_differentiel_rco / avant_le_complement`, `complement_
 
 | Statut | Rédactions |
 |---|---|
-| rattachées à une version | 2 513 |
+| rattachées à une version | 2 514 |
 | sans effet | 176 |
-| à rattacher | 622 |
+| à rattacher | 621 |
 | à examiner | 6 173 |
 | sans statut | 9 045 |
 
@@ -423,6 +423,7 @@ Et 42 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
 | `micro_social_abattement` | approchee | Le micro-entrepreneur saisit son chiffre d'affaires mensuel et son activité (champ « micro »), que la saisie abat avant de le donner au mod… |
 | `minimum_contributif` | approchee | Petites pensions au taux plein. |
 | `minimum_contributif_international` | approchee | Les petites pensions françaises des carrières internationales, au taux plein par la totalisation : le minimum de la pension proratisée se r… |
+| `minimum_garanti_banque_de_france` | approchee | Jusqu'au 4 décembre 2026, le dépôt appliquait à la Banque de France la date de la fonction publique, 2011, sans la minoration ni le d. |
 | `minimum_pension_sncf` | approchee | Les petites pensions d'ancienneté de la SNCF — l'agent à 30 % du salaire moyen parti à cinquante-cinq ans en 2010 passe de 6 461 € à 13 653… |
 | `minimum_vieillesse` | approchee | Les plus petites pensions. |
 | `minoration_ircec` | approchee | Tout départ anticipé d'un artiste-auteur, d'un auteur dramatique ou d'un compositeur qui n'a pas sa durée : à soixante-deux ans, 20 % de mi… |
@@ -505,9 +506,9 @@ Et 42 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
 | `versement_unique_rci` | approchee | L'artisane de 2020 qui a déclaré 4 000 € : 15,83 points, servis 19,33 € par an |
 | `wallis_et_futuna_pension_des_salaries` | approchee | Les salariés de Wallis-et-Futuna : leur pension est simulée à 60 ans au barème jusqu'à trente ans, et leur cotisation au taux de la retraite |
 
-**Un état peut-être périmé.** Pour 38 des 229 règles approchées, l'effet raconte à l'imparfait l'erreur qui a été corrigée, sans dire ce qui reste. Le tableau ne peut pas savoir si elles sont encore approchées : leur fiche le dira quand elle mûrira, l'écart actuel dans ses approximations, le récit dans son historique.
+**Un état peut-être périmé.** Pour 39 des 230 règles approchées, l'effet raconte à l'imparfait l'erreur qui a été corrigée, sans dire ce qui reste. Le tableau ne peut pas savoir si elles sont encore approchées : leur fiche le dira quand elle mûrira, l'écart actuel dans ses approximations, le récit dans son historique.
 
-**Des approximations non déclarées.** 15 des 229 fiches approchées ne déclarent encore ses approximations, chacune avec son effet ou « non mesuré » : l'effet n'en est dit qu'en mots.
+**Des approximations non déclarées.** 15 des 230 fiches approchées ne déclarent encore ses approximations, chacune avec son effet ou « non mesuré » : l'effet n'en est dit qu'en mots.
 
 **Les exemples officiels que le modèle ne reproduit pas**, entrés en écart connu, avec la règle qui le déclare :
 
@@ -589,7 +590,7 @@ Et 42 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
   | `code` | 10 |
   | `regimes` | 1 |
 
-- **Les textes** : 622 rédactions à rattacher à une version de la fiche qui les cite, 6 173 à examiner, et 9 045 sans statut, que le cliquet tient à 9 045 au plus. Les textes qui en ont le plus : `css` 4 630, `decret_46_2769` 938, `rural` 834, `cpcmr` 544, `decret_90_1215` 313 (`python scripts/textes.py`).
+- **Les textes** : 621 rédactions à rattacher à une version de la fiche qui les cite, 6 173 à examiner, et 9 045 sans statut, que le cliquet tient à 9 045 au plus. Les textes qui en ont le plus : `css` 4 630, `decret_46_2769` 938, `rural` 834, `cpcmr` 544, `decret_90_1215` 313 (`python scripts/textes.py`).
 - **La loi modifiée** (note de décision 0009, sixième cliquet) : 2 rédactions inscrites depuis la pose attendent la réponse d'une fiche, la suite échoue après le 2026-12-16 ; et, d'avant la pose, 0 dont la fiche ne dit rien et 424 qu'elle cite sans y répondre, que le cliquet tient à 0 et 424 au plus (`python scripts/textes.py --sans-reponse`).
 - **Les relectures prévues les plus proches** : 2026-11-30 (`majoration_dix_pour_cent`) ; 2026-12-31 (`age_legal_par_generation`) ; 2026-12-31 (`agirc_arrco_valeur_achat`) ; 2026-12-31 (`carriere_longue`) ; 2026-12-31 (`certification_legi_perimee`).
 - **Les régimes hors champ** : 22, chacun avec sa raison dans l'inventaire.
