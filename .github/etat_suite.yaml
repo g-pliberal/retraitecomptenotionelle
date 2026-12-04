@@ -1,20 +1,20 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: vert
-sources: f899e046aa1571fdd323d8d58cc566ca9a11e657
-date: 2026-12-04T21:54:57Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47429189970
+sources: 7b3a05253d34f558c2f4d840ad62bb20e7440454
+date: 2026-12-04T22:26:33Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47434585533
 presomptions: rouge
 presomptions_echecs:
   - "FAILED tests/test_minimum_garanti_banque_de_france.py::test_sous_quinze_ans_le_nouveau_droit_sert_le_d - assert 5254.190804319941 == 5346.13914339554 ± 0.00534614"
+  - "FAILED tests/test_independants.py::test_le_salarie_invalide_qui_tient_un_commerce_cotise_au_rci - assert 844.2571737062359 == 768.2740280726747 ± 7.7e-04"
 durees:
-  fabrique: 477
-  suite: 544
-  tranche_1: 493
-  tranche_2: 544
-  tranche_3: 489
-  tranche_4: 394
-  garde: 184
+  fabrique: 705
+  suite: 531
+  tranche_1: 319
+  tranche_2: 465
+  tranche_3: 327
+  tranche_4: 531
+  garde: 227
 bouge:
-  temoins: 32 sur 988
-  plus_grand_ecart: "statut_medecin_liberal_secteur_2_1925, scénario 1 : 24 529 € → 24 248 € par an (−1,15 %)"
+  temoins: 0 sur 988
