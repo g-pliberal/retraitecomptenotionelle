@@ -2038,6 +2038,53 @@ def test_le_point_de_la_carpv_s_achete_au_prix_de_l_annee():
     assert not any(cle[1] == "salaire_reference" and cle[0] < 2001 for cle in table)
 
 
+#: La valeur de service que seules des pages de tiers donnent, au niveau
+#: ``estimee`` : 2014, « La CARPV fixe le point retraite pour 2014 à 34,62 € »
+#: (gestiondepatrimoine.com) ; 2018, 34,76 €, cité avec le point de base de
+#: 0,5672 € (mon-assurance-madelin.fr) ; 2020, « 35,78 € en 2020 », avec les
+#: cotisations de 2020 (la-retraite-en-clair.fr) ; 2021, 35,78 €, avec les
+#: cotisations de 2021 (strategies-sociales.com, novembre 2021) ; 2022,
+#: « Vétérinaire, Retraite complémentaire (CARPV), Valeur du point 36,16 € »
+#: (Lefebvre Dalloz, EDIXIT, juillet 2022), que recoupe le rendement de 7,18 %
+#: que la caisse publie pour 2022 (lettre des administrateurs, novembre 2025) :
+#: 36,16 / 503,74 = 7,178 %. 2017 et 2019 restent introuvables ; les 36,42 € que
+#: PagesJaunes donne pour 2016 ne sont pas repris.
+VALEUR_DE_SERVICE_DE_TIERS_DE_LA_CARPV = {
+    2014: 34.62, 2018: 34.76, 2020: 35.78, 2021: 35.78, 2022: 36.16,
+}
+
+
+def test_la_valeur_de_service_de_tiers_de_la_carpv_reste_estimee():
+    """Une valeur de service lue chez un tiers entre dans la table au niveau
+    ``estimee`` ; une année que personne ne publie n'y est pas."""
+    import csv
+    from pathlib import Path
+
+    chemin = Path(__file__).resolve().parent.parent / "data/reference/regimes/valeurs_point.csv"
+    with chemin.open(encoding="utf-8") as fichier:
+        lignes = csv.DictReader(ligne for ligne in fichier if not ligne.startswith("#"))
+        table = {int(ligne["annee"]): (float(ligne["valeur"]), ligne["fiabilite"])
+                 for ligne in lignes if ligne["regime"] == "carpv_complementaire"
+                 and ligne["mesure"] == "valeur_service"}
+    for annee, service in VALEUR_DE_SERVICE_DE_TIERS_DE_LA_CARPV.items():
+        assert table[annee] == (pytest.approx(service), "estimee"), annee
+    # Le rendement que la caisse publie pour 2022 : 7,18 %.
+    assert round(100 * table[2022][0] / PRIX_D_ACHAT_DE_LA_CARPV[2022], 2) == 7.18
+    for annee in (2016, 2017, 2019):
+        assert annee not in table
+
+
+def test_un_veterinaire_parti_en_2022_est_servi_a_36_euros_16(simulateur):
+    """Né le 10 janvier 1957, vétérinaire de janvier 2015 à janvier 2022, en
+    classe B, parti à 65 ans le 1er février 2022 : sept années à 16 points et
+    un mois de 2022, 113,33 points, servis 36,16 € l'un (EDIXIT, juillet
+    2022) : 4 098,13 € par an, au lieu de 4 055,07 € à la valeur de 2021,
+    35,78 €, que le modèle gardait faute de mieux."""
+    _, pensions = _calculer(simulateur, "veterinaire", 1957, 65.0, debut=58.0, jour=10)
+    pension = pensions["carpv_complementaire"]
+    assert pension.montant == pytest.approx((7 * 16 + 16 / 12) * 36.16, abs=0.05)
+
+
 def test_sept_annees_en_classe_b_valent_cent_douze_points_a_la_carpv(simulateur):
     """Né le 10 janvier 1961, vétérinaire de janvier 2019 à janvier 2026, en
     classe B, parti à 65 ans le 1er février 2026, sans minoration : sept années

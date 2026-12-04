@@ -829,6 +829,7 @@ carpv_complementaire,2013,taux_appel,1.000000,moyenne
 carpv_complementaire,2013,valeur_service,34.400000,moyenne
 carpv_complementaire,2014,salaire_reference,428.740000,moyenne
 carpv_complementaire,2014,taux_appel,1.000000,moyenne
+carpv_complementaire,2014,valeur_service,34.620000,estimee
 carpv_complementaire,2015,salaire_reference,441.170000,moyenne
 carpv_complementaire,2015,taux_appel,1.000000,moyenne
 carpv_complementaire,2015,valeur_service,34.620000,moyenne
@@ -843,11 +844,13 @@ carpv_complementaire,2019,salaire_reference,469.200000,moyenne
 carpv_complementaire,2019,taux_appel,1.000000,moyenne
 carpv_complementaire,2020,salaire_reference,473.440000,moyenne
 carpv_complementaire,2020,taux_appel,1.000000,moyenne
+carpv_complementaire,2020,valeur_service,35.780000,estimee
 carpv_complementaire,2021,salaire_reference,487.640000,moyenne
 carpv_complementaire,2021,taux_appel,1.000000,moyenne
 carpv_complementaire,2021,valeur_service,35.780000,estimee
 carpv_complementaire,2022,salaire_reference,503.740000,moyenne
 carpv_complementaire,2022,taux_appel,1.000000,moyenne
+carpv_complementaire,2022,valeur_service,36.160000,estimee
 carpv_complementaire,2023,salaire_reference,539.000000,moyenne
 carpv_complementaire,2023,taux_appel,1.000000,moyenne
 carpv_complementaire,2023,valeur_service,37.790000,moyenne

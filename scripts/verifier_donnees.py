@@ -4065,8 +4065,8 @@ def source_valeurs_point_carpv_saisies() -> dict[tuple, float]:
 
 
 def source_valeurs_point_carpv_estimees() -> dict[tuple, float]:
-    """La valeur de service de 2018 et de 2021, que seules des pages de tiers
-    donnent."""
+    """La valeur de service de 2014, 2018, 2020, 2021 et 2022, que seules des
+    pages de tiers donnent."""
     charge = _lire_json("carpv_points.json", "scripts/fetch/carpv_points.py")
     return {tuple(cle.split("|")): valeur
             for cle, valeur in sorted(charge["estimees"].items())}
@@ -10638,8 +10638,8 @@ CERTIFICATIONS = (
         cles=("regime", "annee", "mesure"),
         colonne="valeur",
         source=source_valeurs_point_carpv_estimees,
-        origine="Valeur de service de 2018 et de 2021, lue sur des pages de "
-                "tiers",
+        origine="Valeur de service de 2014, 2018, 2020, 2021 et 2022, lue "
+                "sur des pages de tiers",
         decimales=6,
         tolerance=5e-7,
         niveau="estimee",

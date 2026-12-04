@@ -29,12 +29,18 @@ LA VALEUR DE SERVICE, fixée chaque 1er janvier par le conseil
 d'administration : table « Point de retraite / Variation » de la caisse de
 1997 à 2013 (rc-prestations, captures de 2010 à 2013), et 1996 tirée de 30,70 €
 et de sa variation de -4,00 % ; 34,62 € en 2015 (lexique de la caisse) ;
-livrets et rapport annuel de 2023 à 2026. 2018 (34,76 €) et 2021 (35,78 €) ne
-viennent que de pages de tiers : ``estimee``. Une année sans valeur (2014,
-2016, 2017, 2019, 2020, 2022) garde la dernière connue.
+livrets et rapport annuel de 2023 à 2026. Cinq années ne viennent que de
+pages de tiers, au niveau ``estimee`` : 2014 (34,62 €, gestiondepatrimoine.com),
+2018 (34,76 €, mon-assurance-madelin.fr, avec le point de base de 0,5672 €),
+2020 (35,78 €, la-retraite-en-clair.fr, avec les cotisations de 2020), 2021
+(35,78 €, strategies-sociales.com, novembre 2021) et 2022 (36,16 €, Lefebvre
+Dalloz, EDIXIT de juillet 2022, que recoupe le rendement de 7,18 % que la
+caisse publie pour 2022). Une année sans valeur (2016, 2017, 2019) garde la
+dernière connue : les 36,42 € que PagesJaunes donne pour 2016 ne sont pas
+repris, entre les 34,62 € de 2015 et les 34,76 € de 2018 lus ailleurs.
 
 Préparé le 24 novembre 2026 (dossier du projet, carpv-complementaire), saisi
-le 4 décembre 2026.
+le 4 décembre 2026 ; 2014, 2020 et 2022 ajoutées le même jour.
 """
 
 from __future__ import annotations
@@ -65,7 +71,9 @@ SERVICE_DE_LA_CAISSE = {
     2024: 39.42, 2025: 39.50, 2026: 39.54,
 }
 #: Valeur de service lue sur des pages de tiers seulement.
-SERVICE_DE_TIERS = {2018: 34.76, 2021: 35.78}
+SERVICE_DE_TIERS = {
+    2014: 34.62, 2018: 34.76, 2020: 35.78, 2021: 35.78, 2022: 36.16,
+}
 
 
 def series() -> tuple[dict[str, float], dict[str, float]]:
