@@ -1,18 +1,20 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: vert
-sources: 7c20cfb2139b733ae8288d92e98878a79d003a4d
-date: 2026-12-04T21:13:32Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47423142760
-presomptions: vert
+sources: 10172e230b32dcee2b7614fed6cf27e9daab8c0c
+date: 2026-12-04T21:35:45Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47426226598
+presomptions: rouge
+presomptions_echecs:
+  - "FAILED tests/test_minimum_garanti_banque_de_france.py::test_sous_quinze_ans_le_nouveau_droit_sert_le_d - assert 5254.190804319941 == 5346.13914339554 ± 0.00534614"
 durees:
-  fabrique: 457
-  suite: 587
-  tranche_1: 286
-  tranche_2: 587
-  tranche_3: 292
-  tranche_4: 345
-  garde: 232
+  fabrique: 650
+  suite: 555
+  tranche_1: 497
+  tranche_2: 414
+  tranche_3: 321
+  tranche_4: 555
+  garde: 231
 bouge:
   temoins: 9 sur 988
   plus_grand_ecart: "statut_collaborateur_agricole_1965, scénario 3 : 12 107 € → 12 023 € par an (−0,69 %)"
