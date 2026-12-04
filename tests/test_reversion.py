@@ -2007,6 +2007,164 @@ def test_la_majoration_pour_trois_enfants_suit_la_reversion_de_la_carmf(simulate
     assert round(ligne.montant, 2) == round(taux * base * 1.10, 2)
 
 
+# -- la caisse de retraites des membres du CESE ---------------------------------------
+#
+# Règlement de la caisse au 1er janvier 2025 (site du Conseil, empreinte
+# sha256:348a9bc8…), articles 11, 12, 15, 18 et 19 ; celui du 16 novembre 2015,
+# articles 10, 11, 14, 17 et 18, dit de même, sauf le plafond « après application
+# des majorations pour enfants ».
+
+def _reversion_du_cese(simulateur, carriere, base=12000.0, annee=2026, **options):
+    ligne, = reversion(simulateur.scenario_actuel, [("cese_membres", base, HAUTE)],
+                       carriere, annee, **options).regimes
+    return ligne
+
+
+def test_le_cese_reverse_la_moitie_de_la_pension_hors_majoration(simulateur):
+    """Article 19 : la pension du conjoint survivant d'un ancien membre « est
+    égale à 50 % soit de la pension, ou de l'allocation, hors majoration dont
+    jouissait celui-ci » ; article 11 : à cinquante-cinq ans au moins. La veuve
+    de 66 ans d'un ancien membre mort le 15 novembre 2026, 12 000 euros de
+    pension : 6 000 euros au 1er décembre. Jusqu'au 4 décembre 2026, le modèle
+    n'en servait rien, motif « non_portee »."""
+    carriere = _carriere(simulateur, 1955, 67.0, "1960-03-15", "2026-11-15",
+                         mariage="1985-06")
+    ligne = _reversion_du_cese(simulateur, carriere, majorations={"cese_membres": 1200.0})
+    assert (ligne.taux, round(ligne.montant, 2), ligne.motif, ligne.date_effet) == (
+        0.50, 6000.0, "servie", "2026-12-01")
+
+
+def test_la_reversion_du_cese_attend_les_cinquante_cinq_ans_du_survivant(simulateur):
+    """Article 11 : « que l'intéressé justifie d'être âgé d'au-moins
+    cinquante-cinq ans ». La veuve née le 20 janvier 1976 a 50 ans au décès :
+    servie au 1er février 2031, le mois qui suit ses 55 ans."""
+    carriere = _carriere(simulateur, 1960, 64.0, "1976-01-20", "2026-11-15",
+                         mariage="1995-06")
+    assert _reversion_du_cese(simulateur, carriere).date_effet == "2031-02-01"
+
+
+@pytest.mark.parametrize("mariage, deces, enfants, servie", [
+    # Parti en 2022 ; marié un an et demi avant : servie, malgré trois ans et
+    # demi de mariage au décès.
+    ("2020-06", "2023-11-15", 0, True),
+    # Marié après le départ, trois ans et demi au décès : rien.
+    ("2023-05", "2026-11-15", 0, False),
+    # Le même, un enfant issu du mariage : servie.
+    ("2023-05", "2026-11-15", 1, True),
+    # Marié après le départ, quatre ans au décès : servie.
+    ("2022-10", "2026-11-15", 0, True),
+    # Marié six mois avant le départ, trois ans et demi au décès : rien.
+    ("2021-08", "2025-02-15", 0, False),
+])
+def test_la_condition_de_mariage_du_cese(simulateur, mariage, deces, enfants, servie):
+    """Article 11 : « que le mariage soit antérieur d'un an à la date de
+    liquidation de la pension du conseiller ou à défaut, soit antérieur d'au
+    moins quatre ans au décès de celui-ci » ; un enfant issu du mariage lève
+    la condition. Ancien membre né en janvier 1955, parti à 67 ans."""
+    carriere = _carriere(simulateur, 1955, 67.0, "1958-03-15", deces, mariage=mariage,
+                         enfants=enfants)
+    ligne = _reversion_du_cese(simulateur, carriere)
+    assert (round(ligne.montant, 2), ligne.motif) == (
+        (6000.0, "servie") if servie else (0.0, "mariage"))
+
+
+def test_la_reversion_du_cese_est_majoree_de_dix_pour_cent_pour_trois_enfants(simulateur):
+    """Article 18 : « Les pensions normales et les pensions de réversion sont
+    majorées de 10 % pour trois enfants, au moins, élevés jusqu'à l'âge de
+    16 ans ». La moitié de 12 000 euros, hors la majoration du défunt, puis
+    10 % : 6 600 euros."""
+    carriere = _carriere(simulateur, 1955, 67.0, "1960-03-15", "2026-11-15",
+                         mariage="1985-06", enfants=3)
+    ligne = _reversion_du_cese(simulateur, carriere, majorations={"cese_membres": 1200.0})
+    assert round(ligne.montant, 2) == 6600.0
+    assert round(ligne.majoration, 2) == 600.0
+
+
+def _demi_smic(simulateur, annee):
+    """La moitié du SMIC mensuel brut (35 × 52 / 12 heures), par an : 910 heures."""
+    return 12 * (35 * 52 / 12) / 2 * simulateur.macro.smic_horaire(annee)
+
+
+@pytest.mark.parametrize("naissance, deces, plafonnee", [
+    # Droits ouverts au décès, en 2026 : plafonnés.
+    ("1960-03-15", "2026-11-15", True),
+    # Droits ouverts au décès, le 1er février 2015 : non plafonnés.
+    ("1950-03-15", "2015-01-15", False),
+    # Décès de 2014, droits ouverts aux 55 ans du survivant, en 2016 : plafonnés.
+    ("1961-01-20", "2014-12-15", True),
+])
+def test_la_reversion_du_cese_est_plafonnee_au_demi_smic_depuis_2015(simulateur, naissance,
+                                                                      deces, plafonnee):
+    """Article 19 : « Le montant mensuel brut de la pension dont les droits sont
+    ouverts aux conjoints survivants des anciens membres du Conseil à compter du
+    16 novembre 2015 ne peut excéder la moitié du salaire minimum de croissance
+    mensuel brut en vigueur, après application des majorations pour enfants. »
+    Une pension de 40 000 euros : 20 000 euros, ou le demi-SMIC."""
+    carriere = _carriere(simulateur, 1945, 65.0, naissance, deces, mariage="1980-06")
+    ligne = _reversion_du_cese(simulateur, carriere, base=40000.0)
+    attendu = _demi_smic(simulateur, 2026) if plafonnee else 20000.0
+    assert ligne.montant == pytest.approx(attendu, rel=1e-9)
+
+
+def test_le_plafond_du_cese_compte_la_majoration_pour_enfants(simulateur):
+    """Article 19 du règlement de 2025 : le demi-SMIC borne la pension « après
+    application des majorations pour enfants ». Trois enfants, 40 000 euros de
+    pension : 22 000 euros avant le plafond, le demi-SMIC après."""
+    carriere = _carriere(simulateur, 1955, 67.0, "1960-03-15", "2026-11-15",
+                         mariage="1985-06", enfants=3)
+    ligne = _reversion_du_cese(simulateur, carriere, base=40000.0)
+    assert ligne.montant == pytest.approx(_demi_smic(simulateur, 2026), rel=1e-9)
+
+
+def test_l_ancien_membre_mort_avant_de_liquider_demande_quatre_ans_de_mariage(simulateur):
+    """Article 11 : l'année de mariage compte avant « la date de liquidation de
+    la pension du conseiller », et « à défaut » quatre ans au décès. L'ancien
+    membre, sorti du Conseil, mort en 2026 avant son départ, marié depuis deux
+    ans : rien."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1965, sexe="H", mois_naissance=1, age_liquidation=64.0,
+        macro=simulateur.macro,
+        metiers=[Metier("salarie_prive_cadre", 23.0, 2.0), Metier("membre_cese", 50.0, 1.0),
+                 Metier("salarie_prive_cadre", 55.0, 2.0)],
+        conjoint={"naissance": "1966-03-15", "sexe": "F", "mariage": "2024-06"},
+        deces="2026-11-15")
+    ligne = _reversion_du_cese(simulateur, carriere, base=3000.0, annee=2026,
+                               avant_le_depart=True)
+    assert (ligne.montant, ligne.motif) == (0.0, "mariage")
+
+
+def test_la_reversion_du_cese_se_partage_avec_l_ex_conjoint(simulateur):
+    """Article 15 : plusieurs conjoints, « survivants ou divorcés », se
+    répartissent la pension « au prorata de la durée respective de chaque
+    mariage » ; le divorcé remarié perd la sienne. 240 mois avec la
+    survivante, 120 avec la précédente : les deux tiers."""
+    carriere = _carriere(simulateur, 1955, 67.0, "1960-03-15", "2026-11-10",
+                         mariage="2006-11",
+                         ex_conjoints=({"naissance": "1956", "mariage": "1980-06",
+                                        "divorce": "1990-06", "remariage": None},))
+    ligne = _reversion_du_cese(simulateur, carriere)
+    assert ligne.part == pytest.approx(240 / 360)
+    assert ligne.montant == pytest.approx(6000.0 * 240 / 360)
+
+
+def test_le_deces_en_exercice_au_cese_n_est_pas_porte(simulateur):
+    """Article 12 : le conjoint d'un membre « décédé en exercice » a droit à
+    « l'attribution immédiate » de 50 % de la pension « sans que ce montant
+    puisse être inférieur au droit à pension normale pour cinq années de
+    mandat » : le texte ne dit pas si le plancher vaut pour la pension du
+    membre ou pour sa moitié. En attendant la décision du propriétaire, la
+    ligne le dit, sans montant, plutôt que de servir la règle de l'article 11."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1965, sexe="H", mois_naissance=1, age_liquidation=64.0,
+        macro=simulateur.macro,
+        metiers=[Metier("salarie_prive_cadre", 23.0, 2.0), Metier("membre_cese", 56.0, 1.0)],
+        conjoint={"naissance": "1966-03-15", "sexe": "F", "mariage": "1990-06"},
+        deces="2023-06-15")
+    ligne = _reversion_du_cese(simulateur, carriere, base=3000.0, annee=2023,
+                               avant_le_depart=True)
+    assert (ligne.montant, ligne.motif) == (0.0, "non_portee")
+
+
 #: Un médecin né le 1er juin 1950, installé à trente ans, parti à soixante-sept
 #: ans, mort en août 2026 ; son épouse, née en 1952, mariée en 1975.
 MEDECIN = {"statut": "medecin_liberal", "naissance": "1950-06-01", "debut": "30",

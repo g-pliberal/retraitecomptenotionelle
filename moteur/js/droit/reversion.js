@@ -550,6 +550,59 @@ function mariageSuffit(parametres, conjoint, deces, depart, enfants) {
 }
 
 /**
+ * La réversion de la caisse des membres du CESE (règlement de la caisse,
+ * articles 11, 12, 15, 18 et 19) : la moitié de la pension hors majoration (`base`
+ * ne la porte pas), au mois qui suit les cinquante-cinq ans du survivant, sous
+ * la condition de mariage d'un an avant la liquidation ou de quatre ans au
+ * décès ; majorée de 10 % pour trois enfants ; bornée, pour les droits ouverts
+ * depuis le 16 novembre 2015, au demi-SMIC mensuel brut, majoration comprise.
+ * La version se lit à la date d'effet, qui dit l'ouverture du droit. Le membre
+ * mort en exercice (article 12), que le modèle reconnaît à sa cotisation au
+ * CESE l'année de son décès survenu avant son départ, n'est pas servi : le
+ * plancher de cinq années que le texte lui donne est ambigu.
+ */
+function reversionDuCese(moteur, table, fiche, carriere, conjoint, regime, base, part, deces,
+  lendemain, depart, enfants, annee, avantLeDepart, fiabilite, ligne) {
+  const anneeDuDeces = Number(deces.slice(0, 4));
+  if (avantLeDepart
+      && dernieresAffiliations(moteur, carriere, anneeDuDeces).get(regime) === anneeDuDeces) {
+    return new ReversionRegime({ regime, base, montant: 0.0, motif: "non_portee" });
+  }
+  const auDeces = table.version(fiche, lendemain, deces);
+  const dateEffet = aLAge(conjoint.naissance, lendemain,
+    Number(auDeces.parametres.age_minimum));
+  const version = table.version(fiche, dateEffet, deces);
+  const parametres = version.parametres;
+  const taux = Number(parametres.taux);
+  // L'année de mariage avant la liquidation ne vaut que pour l'ancien membre
+  // qui a liquidé sa pension ; « à défaut », les quatre ans au décès.
+  const liquidee = depart < deces;
+  const servie = enfants > 0
+    || chrono.anneesRevolues(conjoint.mariage, deces) >= parametres.mariage_minimum_annees
+    || (liquidee && chrono.anneesRevolues(conjoint.mariage, depart)
+      >= parametres.mariage_services_minimum_annees);
+  if (!servie) {
+    return ligne(regime, base, 0.0, "mariage", fiche, version, taux, dateEffet, fiabilite)
+      .avec({ part });
+  }
+  const entiere = taux * base;
+  let majoration = enfants >= 3 ? Number(parametres.majoration_enfants_taux) * entiere : 0.0;
+  let montant = entiere + majoration;
+  let motif = "servie";
+  const heures = parametres.plafond_smic_heures;
+  if (heures !== null && heures !== undefined) {
+    const plafond = Number(heures) * moteur.macro.smic_horaire.valeur(annee);
+    if (montant > plafond) {
+      majoration = Math.max(0.0, plafond - entiere);
+      montant = plafond;
+      motif = "maximum";
+    }
+  }
+  return ligne(regime, base, montant * part, motif, fiche, version, taux, dateEffet,
+    fiabilite, majoration * part).avec({ part });
+}
+
+/**
  * La condition de l'article 24 de l'annexe 3 au statut national des IEG : voir
  * `_mariage_ieg` du Python.
  */
@@ -1866,6 +1919,12 @@ export function reversion(moteur, pensions, carriere, annee, decesSuppose = null
       lignes.set(regime, jusquAuRemariage(ligne(regime, base, montant,
         servie ? "servie" : "mariage", fiche, version, taux, lendemain, fiabilite)
         .avec({ part }), parametres, conjoint));
+      autresBases += lignes.get(regime).montant;
+      continue;
+    }
+    if (fiche.id === "reversion_cese") {
+      lignes.set(regime, reversionDuCese(moteur, table, fiche, carriere, conjoint, regime,
+        base, part, deces, lendemain, depart, enfants, annee, avantLeDepart, fiabilite, ligne));
       autresBases += lignes.get(regime).montant;
       continue;
     }

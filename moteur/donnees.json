@@ -207676,6 +207676,27 @@ null
 {"bornes":{"conjoint.deces":["2026-07-18",null]},"exception_de":null,"id":"reglement_de_2026","parametres":{"age_minimum":65,"ex_conjoints":"tous","fiabilite":"haute","majoration_reversible":0.6,"mariage_minimum_annees":2,"taux":0.6},"texte":"JORFARTI000054436046"}
 ]
 },
+"reversion_cese":{
+"dates_qui_decident":["liquidation.date_effet"],
+"id":"reversion_cese",
+"regimes":["cese_membres"],
+"versions":[
+{
+"bornes":{"liquidation.date_effet":[null,"2015-11-16"]},
+"exception_de":null,
+"id":"reglement_de_1958",
+"parametres":{"age_minimum":55,"ex_conjoints":"non_remaries","fiabilite":"moyenne","majoration_enfants_taux":0.1,"mariage_minimum_annees":4,"mariage_services_minimum_annees":1,"plafond_smic_heures":null,"taux":0.5},
+"texte":null
+},
+{
+"bornes":{"liquidation.date_effet":["2015-11-16",null]},
+"exception_de":null,
+"id":"plafond_de_2015",
+"parametres":{"age_minimum":55,"ex_conjoints":"non_remaries","fiabilite":"haute","majoration_enfants_taux":0.1,"mariage_minimum_annees":4,"mariage_services_minimum_annees":1,"plafond_smic_heures":910.0,"taux":0.5},
+"texte":"règlement de la caisse de retraites des membres du CESE du 16 novembre 2015, arrêté du 8 juin 2015, articles 10, 11, 14, 17 et 18 (site du Conseil, hors Journal officiel)"
+}
+]
+},
 "reversion_cnavpl":{
 "dates_qui_decident":["liquidation.date_effet"],
 "id":"reversion_cnavpl",

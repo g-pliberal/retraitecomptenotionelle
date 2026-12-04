@@ -1061,7 +1061,7 @@ class Reversions:
               "reversion_carcdsf", "reversion_cavamac",
               "reversion_fspoeie", "reversion_cnavpl",
               "reversion_carmf", "reversion_asv_medecins",
-              "majoration_forfaitaire_reversion")
+              "reversion_cese", "majoration_forfaitaire_reversion")
 
     def __init__(self, racine: Path) -> None:
         self._fiches: dict[str, dict] = {}

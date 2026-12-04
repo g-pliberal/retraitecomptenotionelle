@@ -315,15 +315,12 @@ approximations:
     2001 à 2003, parti en 2008 : 197 € par an sur 1 971 €)
 - version: [deux_onze_pour_cent, allocation_viagere_reduite_de_moitie]
   ecart: >-
-    La réversion des articles 11, 12 et 19 — la moitié de la pension ou de
-    l'allocation hors majoration, à cinquante-cinq ans et sous condition de mariage
-    après le décès d'un ancien membre (article 11), immédiate après le décès d'un
-    membre en exercice (article 12), majorée de 10 % pour trois enfants (article 18) et bornée, pour les droits
-    ouverts depuis le 16 novembre 2015, à la moitié du SMIC mensuel brut — n'a pas
-    de fiche de réversion : le moteur écrit la ligne du régime « non portée », sans
-    montant.
+    La réversion des articles 11, 15, 18 et 19 est portée par sa fiche
+    (`reversion_cese`) depuis le 4 décembre 2026 ; celle de l'article 12, au conjoint
+    d'un membre mort en exercice, ne l'est pas : le plancher de cinq années de mandat
+    est ambigu, et la ligne du régime le dit, « non portée », sans montant.
   effet: >-
-    le conjoint survivant d'un ancien membre ne reçoit rien de la caisse du Conseil
+    le conjoint d'un membre mort pendant son mandat ne reçoit rien de la caisse du Conseil
 - version: deux_onze_pour_cent
   ecart: >-
     Le revenu saisi tient lieu d'assiette de référence — 2,06 fois la rémunération —, et
@@ -381,7 +378,8 @@ code:
   javascript: >-
     moteur/js/regimes.js : CatalogueRegimes ; moteur/js/droit/liquider.js :
     liquiderChaqueRegime, annuitesAuTauxDeLeurAnnee, enAllocationViagere ;
-    moteur/js/droit/completer.js : la majoration pour enfants, qui passe l'allocation
+    moteur/js/droit/completer.js : completer ; moteur/js/droit/reversion.js :
+    reversionDuCese
   parametres: >-
     regimes/cese_membres.yaml : taux_plein, duree_requise_trimestres,
     duree_requise_des_annuites, allocation_viagere, taux_cotisation_retraite ; legislation/affiliations.yaml : affiliations.membre_cese

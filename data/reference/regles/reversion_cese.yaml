@@ -1,0 +1,215 @@
+schema_version: 1
+id: reversion_cese
+intitule: >-
+  Pension de réversion de la caisse de retraites des membres du CESE (règlement de la
+  caisse, articles 11, 12, 15, 18 et 19) : 50 % de la pension ou de l'allocation viagère
+  hors majoration de l'ancien membre, au conjoint survivant de cinquante-cinq ans, si le
+  mariage précède d'un an la liquidation ou de quatre ans le décès, sauf enfant issu du
+  mariage ; majorée de 10 % pour trois enfants ; partagée au prorata des mariages avec
+  les conjoints divorcés ; bornée à la moitié du SMIC mensuel brut pour les droits
+  ouverts depuis le 16 novembre 2015. Sans condition de ressources.
+domaine: reversion
+regimes:
+- cese_membres
+etape: liquider_chaque_regime
+face: droit
+etat: approchee
+lit:
+- conjoint.deces
+- union.debut, d'un mariage, et la liquidation de la pension de l'ancien membre, pour la
+  condition d'antériorité
+- les enfants de l'ancien membre, que le modèle tient pour issus du mariage et élevés
+  jusqu'à seize ans
+- les précédents conjoints de l'ancien membre, leur mariage, leur divorce et leur
+  remariage, que le partage au prorata des mariages lit
+- la naissance du survivant, qui dit son âge
+- la pension du défunt au CESE, hors majoration pour enfants, servie ou qu'il eût
+  obtenue à son décès ; sa dernière année au CESE, qui dit s'il est mort en exercice
+ecrit:
+- la pension de réversion du survivant, à la caisse du CESE
+# Les versions forment un partage de la date d'effet de la réversion : le
+# plafond de l'article 19 suit « les droits […] ouverts aux conjoints
+# survivants », non la date du décès.
+dates_qui_decident:
+- liquidation.date_effet
+versions:
+- id: reglement_de_1958
+  statut: supposee
+  hypothese: >-
+    le règlement du 21 janvier 1958, abrogé le 16 novembre 2015, n'est plus publié par
+    le Conseil et n'a pas été lu : on lui prête les règles de celui de 2015 (articles
+    10, 14, 17 et 18), sans le plafond, que ce dernier ne pose que pour les droits ouverts
+    depuis le 16 novembre 2015
+  fiabilite: moyenne
+  bornes:
+    liquidation.date_effet: [null, 2015-11-16]
+  contenu:
+    droit: la moitié de la pension ou de l'allocation hors majoration, à 55 ans
+    parametres:
+      taux: 0.50
+      age_minimum: 55
+      mariage_services_minimum_annees: 1
+      mariage_minimum_annees: 4
+      ex_conjoints: non_remaries
+      majoration_enfants_taux: 0.10
+      plafond_smic_heures: null
+      fiabilite: moyenne
+  exemples: aucun trouvé
+- id: plafond_de_2015
+  statut: lue
+  textes:
+  - reference: >-
+      règlement de la caisse de retraites des membres du CESE du 16 novembre 2015,
+      arrêté du 8 juin 2015, articles 10, 11, 14, 17 et 18 (site du Conseil, hors
+      Journal officiel)
+    en_vigueur: 2015-11-16
+    lu_le: 2026-12-04
+  - reference: >-
+      règlement de la caisse de retraites des membres du CESE au 1er janvier 2025,
+      arrêté n° 24/DECQ/05 du 8 novembre 2024, articles 11, 12, 15, 18 et 19 (site du
+      Conseil, hors Journal officiel)
+    en_vigueur: 2025-01-01
+    lu_le: 2026-12-04
+    empreinte: sha256:348a9bc8a02677bd6329328e111da01b3a841faa53b0a357f883defd84c91c1f
+  bornes:
+    liquidation.date_effet: [2015-11-16, null]
+  contenu:
+    droit: >-
+      « Le montant mensuel brut de la pension allouée au conjoint survivant d'un ancien
+      membre du Conseil est égal à 50 % soit de la pension, ou de l'allocation, hors
+      majoration dont jouissait celui-ci, soit de celle à laquelle il eût pu prétendre à
+      l'âge où il aurait pu en jouir, d'après le nombre d'annuités de versements acquises
+      au moment du décès » (article 19)
+    conditions: >-
+      « que l'intéressé justifie d'être âgé d'au-moins cinquante-cinq ans ; que le
+      mariage soit antérieur d'un an à la date de liquidation de la pension du conseiller
+      ou à défaut, soit antérieur d'au moins quatre ans au décès de celui-ci », levée par
+      « un ou plusieurs enfants issus du mariage » (article 11)
+    majoration: >-
+      « Les pensions normales et les pensions de réversion sont majorées de 10 % pour
+      trois enfants, au moins, élevés jusqu'à l'âge de 16 ans » (article 18)
+    plafond: >-
+      la pension « dont les droits sont ouverts aux conjoints survivants des anciens
+      membres du Conseil à compter du 16 novembre 2015 ne peut excéder la moitié du
+      salaire minimum de croissance mensuel brut en vigueur, après application des
+      majorations pour enfants » (article 19 ; le règlement de 2015, article 18, ne dit
+      pas « après application des majorations »)
+    partage: >-
+      plusieurs conjoints, « survivants ou divorcés », se répartissent la pension « au
+      prorata de la durée respective de chaque mariage » ; le divorcé qui se remarie,
+      se pacse ou vit en concubinage perd son droit (article 15)
+    parametres:
+      taux: 0.50
+      age_minimum: 55
+      mariage_services_minimum_annees: 1
+      mariage_minimum_annees: 4
+      ex_conjoints: non_remaries
+      majoration_enfants_taux: 0.10
+      # La moitié du SMIC mensuel brut, 35 × 52 / 12 heures, sur douze mois.
+      plafond_smic_heures: 910.0
+      fiabilite: haute
+  exemples: aucun trouvé
+approximations:
+- ecart: >-
+    le conjoint d'un membre mort en exercice a droit, par l'article 12, à « l'attribution
+    immédiate » de 50 % de la pension « sans que ce montant puisse être inférieur au
+    droit à pension normale pour cinq années de mandat, ni supérieur à la moitié du SMIC
+    brut en vigueur » : le texte ne dit pas si le plancher vaut pour la pension du membre
+    ou pour sa moitié ; la ligne le dit (`non_portee`), sans montant, en attendant la
+    décision du propriétaire. Le modèle tient pour mort en exercice l'assuré mort avant
+    son départ qui cotise au CESE l'année de son décès
+  effet: >-
+    toute la réversion du conjoint d'un membre mort pendant son mandat
+- ecart: >-
+    le départ du modèle tient lieu de liquidation de la pension du CESE, pour l'année de
+    mariage qui doit la précéder ; l'ancien membre mort avant son départ n'a pas
+    liquidé : seuls les quatre ans de mariage au décès, ou l'enfant, ouvrent le droit.
+    Le membre en exercice que le modèle fait déjà partir tombe sous l'article 11
+  effet: non mesuré
+- ecart: >-
+    les droits « ouverts » à compter du 16 novembre 2015 se lisent à la date d'effet de
+    la réversion, aux 55 ans du survivant ou au mois qui suit le décès, non au décès :
+    le survivant d'un décès de 2014 qui a 55 ans en 2016 est plafonné
+  effet: non mesuré
+- ecart: >-
+    la réversion du CESE compte, comme celle des autres régimes de base, aux ressources
+    que le plafond du régime général examine
+  effet: non mesuré
+- ecart: >-
+    le plafond se calcule sur le SMIC horaire de l'année des montants, non sur le SMIC
+    « en vigueur » mois par mois, et s'applique à la pension entière avant son partage
+    entre conjoints ; de 2015 à 2025, le règlement de 2015 ne dit pas si la majoration
+    pour enfants compte sous le plafond : le modèle suit celui de 2025, qui l'y compte
+  effet: non mesuré
+- ecart: >-
+    tout enfant déclaré de l'ancien membre lève la condition de mariage et compte pour
+    la majoration, quand le texte demande un enfant « issu du mariage » et trois enfants
+    « élevés jusqu'à l'âge de 16 ans » au sens de L. 18 du code des pensions ; la
+    majoration n'est pas bornée à l'assiette de référence, que la réversion n'atteint pas,
+    et le non-cumul des majorations « du chef d'un même enfant » n'est pas lu
+  effet: non mesuré
+- ecart: >-
+    le partage lit les précédents conjoints non remariés au décès que la saisie déclare,
+    sans vérifier qu'ils ont eux-mêmes droit à pension (âge, antériorité du mariage) ;
+    la perte au pacte civil ou au concubinage du divorcé, le droit qu'il recouvre, le
+    divorce d'avant le 27 mars 1954 (article 15), les pensions d'orphelin (articles 13,
+    14 et 16) ne sont pas portés ; le conjoint survivant qui se remarie garde sa pension,
+    que le règlement ne lui retire pas
+  effet: non mesuré
+- ecart: >-
+    la pension de l'ancien membre mort avant de la liquider est celle qu'il eût obtenue
+    à son décès, liquidée par le modèle sans décote ; l'article 19 la dit « à l'âge où il
+    aurait pu en jouir, d'après le nombre d'annuités de versements acquises au moment du
+    décès »
+  effet: non mesuré
+presomptions:
+  reversion_demandee_dans_l_annee: >-
+    la date d'effet, au premier jour du mois qui suit le décès, ou qui suit les
+    cinquante-cinq ans du survivant : le règlement ouvre le droit « sur la demande de
+    l'intéressé » (article 11) sans dire le jour où la pension part
+  deces_apres_le_depart: >-
+    la réversion que la page montre sans décès déclaré, pour un décès supposé juste
+    après le départ, ou cette année pour qui est déjà parti
+sources:
+  lu_le: 2026-12-04
+  prochaine_relecture: 2027-12-04
+  a_relire:
+  - >-
+    Ouverte le 4 décembre 2026 : jusque-là, le modèle ne servait aucune réversion de la
+    caisse du CESE (`non_portee`).
+  - >-
+    Le règlement du 21 janvier 1958, pour les droits ouverts avant le 16 novembre 2015 ;
+    et le plancher de l'article 12, pour le membre mort en exercice.
+  lectures:
+  - type: autre
+    reference: >-
+      règlement de la caisse de retraites des membres du CESE au 1er janvier 2025,
+      articles 11 à 19
+    date: 2026-12-04
+    url: https://www.lecese.fr/sites/default/files/documents/REGLEMENT-Caisse-de-retraites-1erjanvier2025.pdf
+  - type: autre
+    reference: >-
+      règlement de la caisse du 16 novembre 2015, après le Bureau du 26 mai 2015, arrêté
+      du 8 juin 2015, articles 10 à 18
+    date: 2026-12-04
+    url: https://lecese.fr/documents/arretes/0%2020150602%20REGLEMENT%20APRES%20BUREAU%20du%2026%20mai%202015%20signe%20par%20arrete%20du%208%206%202015%20(3).pdf
+code:
+  javascript: >-
+    moteur/js/droit/reversion.js : reversion, reversionDuCese, mariageSuffit,
+    partDuSurvivant, admisAilleurs, dernieresAffiliations ; moteur/js/regimes.js :
+    Reversions
+  parametres: >-
+    contenu.parametres de chaque version : fiabilite, taux, age_minimum,
+    mariage_services_minimum_annees, mariage_minimum_annees, ex_conjoints,
+    majoration_enfants_taux, plafond_smic_heures
+  tests: tests/test_reversion.py
+historique:
+- >-
+  2026-12-04 — née de la relecture de la caisse du CESE : le modèle ne servait aucune
+  réversion au conjoint d'un ancien membre, motif `non_portee` ; il sert depuis la
+  moitié de la pension hors majoration, à 55 ans.
+effet: >-
+  Tout conjoint, ou conjoint divorcé non remarié, d'un ancien membre du CESE. Veuve de
+  66 ans d'un ancien membre mort le 15 novembre 2026 avec 12 000 € par an : 6 000 € par
+  an au lieu de rien ; 6 600 € avec trois enfants ; une pension de 40 000 € est bornée
+  au demi-SMIC.
