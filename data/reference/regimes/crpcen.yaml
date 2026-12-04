@@ -69,7 +69,7 @@ structure:
   type_calcul: annuites
 liquidation:
   - du: 1937-01-01
-    au: 2008-07-01
+    au: 1970-08-01
     age_ouverture: 55
     age_taux_plein: 60
     duree_requise_trimestres: 150
@@ -78,9 +78,6 @@ liquidation:
     ecretement_salaire_reference: [3, 0.5, 7]
     decote_par_trimestre: null
     surcote_par_trimestre: null
-    majoration_apres_age: majoration_apres_age_crpcen
-    textes:
-      majoration_apres_age: {id: JORFTEXT000000673915, depuis: "1970-08-01"}
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
     avantages_non_contributifs: [enfants_crpcen, majoration_enfants, reversion]
     notes: >-
@@ -102,6 +99,26 @@ liquidation:
       dans le notariat — l'essentiel des affiliés —, soixante ans celui
       des hommes et des carrières courtes ; la fiche garde le premier, et
       l'inventaire porte le second comme manque.
+  - du: 1970-08-01
+    au: 2008-07-01
+    age_ouverture: 55
+    age_taux_plein: 60
+    duree_requise_trimestres: 150
+    taux_plein: 0.75
+    salaire_reference: 10_meilleures_annees
+    ecretement_salaire_reference: [3, 0.5, 7]
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    majoration_apres_age: majoration_apres_age_crpcen
+    textes:
+      majoration_apres_age: {id: JORFTEXT000000673915, depuis: "1970-08-01"}
+    taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
+    avantages_non_contributifs: [enfants_crpcen, majoration_enfants, reversion]
+    notes: >-
+      LA LIGNE S'OUVRE AU 1ER AOÛT 1970, jour où le décret n° 70-654 (article 2,
+      JO du 22 juillet 1970) majore de 5 % par année entière d'assurance après
+      soixante-cinq ans, au plus 25 %, la pension de qui a le maximum (fiche
+      `majoration_apres_age_crpcen`). Le reste est la ligne de 1937, et ses notes.
   - du: 2008-07-01
     au: 2009-01-01
     age_ouverture: 55
