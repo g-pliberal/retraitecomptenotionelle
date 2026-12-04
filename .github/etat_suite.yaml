@@ -1,26 +1,18 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
-etat: rouge
-sources: 078b417d02498b5a9d71e304d2e8a88deb7ba242
-date: 2026-12-04T14:06:40Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47346318652
-echecs:
-  - "FAILED tests/test_avantages.py::test_toute_ligne_sans_montant_dit_pourquoi - AssertionError: dispositifs sans montant ET sans raison écrite : pension_majoree_reference, majoration_retraite_proportionnelle"
-presomptions: rouge
-presomptions_echecs:
-  - "FAILED tests/test_mayotte.py::test_un_salaire_de_1995_au_dessus_du_plafond_compte_pour_le_plafond - AssertionError: assert '2012-05-01' == '2012-06-01'"
-  - "FAILED tests/test_mayotte.py::test_un_salaire_de_2003_compte_1_440_fois_dans_une_pension_de_juin_2012 - AssertionError: assert '2012-05-01' == '2012-06-01'"
-  - "FAILED tests/test_mayotte.py::test_le_coefficient_d_avril_2012_ne_vaut_pas_pour_une_pension_de_mars - AssertionError: assert '2012-02-01' == '2012-03-01'"
-  - "FAILED tests/test_mayotte.py::test_apres_2012_les_coefficients_du_regime_general_suivent_ceux_de_mayotte[12-60-2013-01-01-1.0] - AssertionError: assert '2012-12-01' == '2013-01-01'"
-  - "FAILED tests/test_mayotte.py::test_apres_2012_les_coefficients_du_regime_general_suivent_ceux_de_mayotte[5-62-2015-06-01-1.013] - AssertionError: assert '2015-05-01' == '2015-06-01'"
+etat: vert
+sources: 66858af0bdec8beb10e9cb05dc1b3aa95383e09a
+date: 2026-12-04T14:26:30Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47349987824
+presomptions: vert
 durees:
-  fabrique: 699
-  suite: 484
-  tranche_1: 476
-  tranche_2: 484
-  tranche_3: 390
-  tranche_4: 328
-  garde: 325
+  fabrique: 527
+  suite: 527
+  tranche_1: 322
+  tranche_2: 343
+  tranche_3: 527
+  tranche_4: 445
+  garde: 193
 bouge:
   temoins: 74 sur 988
   plus_grand_ecart: "statut_salarie_mayotte_1935, scénario 2 : 843 € → 151 € par an (−82,07 %)"
