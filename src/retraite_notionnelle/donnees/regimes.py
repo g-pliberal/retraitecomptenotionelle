@@ -984,6 +984,15 @@ class PeriodeRegime:
     #: ce jour-là (avenant du 14 juin 1955, article 1er). ``None`` : l'âge de
     #: la liquidation.
     surcote_a_l_age_atteint_le: str | None = None
+    #: Le nombre des meilleures années du salaire annuel moyen, quand il n'est
+    #: ni dix ni vingt-cinq : les cinq de Mayotte, de 1987 à 2005 (décret
+    #: n° 87-175, article 9 ; décret n° 2003-589, article 7, II). ``None`` :
+    #: celui que dit ``salaire_reference``.
+    nombre_de_meilleures_annees: int | None = None
+    #: Le jour où la pension servie est liquidée à nouveau aux règles de ce
+    #: jour, si c'est plus favorable : les pensions de Mayotte au 1er janvier
+    #: 2003 (ordonnance n° 2002-411, article 21, I). ``None`` : jamais.
+    liquidee_a_nouveau_le: str | None = None
     #: LES TAUX PROPRES DES NON-SALARIÉS : ce que paie au régime général un
     #: assuré SANS EMPLOYEUR — l'artisan, le commerçant depuis 2018, le libéral
     #: non réglementé depuis 2019 —, à qui le droit fixe son barème (D. 633-3) :
@@ -2728,6 +2737,11 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
         lieu),
     "surcote_a_l_age_atteint_le": lambda p, lieu: _jour_du_champ(
         p.get("surcote_a_l_age_atteint_le"), "surcote_a_l_age_atteint_le", lieu),
+    "nombre_de_meilleures_annees": lambda p, lieu: (
+        None if p.get("nombre_de_meilleures_annees") is None
+        else int(p["nombre_de_meilleures_annees"])),
+    "liquidee_a_nouveau_le": lambda p, lieu: _jour_du_champ(
+        p.get("liquidee_a_nouveau_le"), "liquidee_a_nouveau_le", lieu),
 }
 
 

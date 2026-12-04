@@ -338,6 +338,27 @@ champs_periode:
     valeurs: [true, independants]
     defaut: false
 
+  nombre_de_meilleures_annees:
+    description: >-
+      Le nombre des meilleures années que retient le salaire annuel moyen,
+      quand il n'est ni dix ni vingt-cinq : à Mayotte, les « cinq meilleures
+      années civiles d'assurance » du décret n° 87-175 (article 9), et les cinq
+      années des pensions prenant effet de 2003 à 2005 (décret n° 2003-589,
+      article 7, II). Il prime le nombre que `salaire_reference` dit, qui doit
+      être en meilleures années ; absent, ce nombre-là.
+    unite: années
+    defaut: null
+
+  liquidee_a_nouveau_le:
+    description: >-
+      Le jour (AAAA-MM-JJ) où la pension que la période liquide, servie à ce
+      jour, est liquidée à nouveau aux règles de la version de liquidation en
+      vigueur ce jour-là, « dans le cas où ce calcul est plus favorable à
+      l'assuré », puis revalorisée comme les pensions : les pensions de
+      Mayotte servies au 1er janvier 2003 (ordonnance n° 2002-411, article
+      21, I ; décret n° 2003-589, article 16). Absent : aucune.
+    defaut: null
+
   regles_du_salaire_annuel_moyen:
     description: >-
       La fiche datée dont le moteur lit, à la date d'effet de la pension,

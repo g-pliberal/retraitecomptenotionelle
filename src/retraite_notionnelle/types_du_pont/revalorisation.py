@@ -58,6 +58,11 @@ class RegimeServi:
     #: (:func:`reviser_les_exploitants`).
     plans: float = 0.0
     pmr: float = 0.0
+    #: Ce que la liquidation à nouveau ajoute à la pension servie depuis son
+    #: jour, en euros de l'échéance : les pensions de Mayotte servies au
+    #: 1er janvier 2003 (ordonnance n° 2002-411, article 21, I). La réversion
+    #: ne la lit pas.
+    a_nouveau: float = 0.0
     #: La majoration pour conjoint à charge (L. 351-13) : sa part de
     #: ``au_depart``, que le coefficient ne mène pas, et celle de l'échéance,
     #: nominale — elle ne se revalorise pas, et commence parfois après le
@@ -69,7 +74,8 @@ class RegimeServi:
     def aujourd_hui(self) -> float:
         return ((self.au_depart - self.conjoint_au_depart) * self.coefficient
                 - self.revision - self.plancher_non_majore + self.maximum_du_jour
-                + self.majoration + self.relevement + self.plans + self.pmr + self.conjoint)
+                + self.majoration + self.relevement + self.plans + self.pmr
+                + self.a_nouveau + self.conjoint)
 
 
 @dataclass(frozen=True)
@@ -199,6 +205,7 @@ class Revalorisee:
                            if r.conjoint or r.conjoint_au_depart else {})
                         | ({"plans_de_revalorisation": r.plans} if r.plans else {})
                         | ({"pension_majoree_de_2009": r.pmr} if r.pmr else {})
+                        | ({"liquidee_a_nouveau": r.a_nouveau} if r.a_nouveau else {})
                         for r in self.regimes],
             "majoration": self.coefficient_majoration,
             "mensuel_decembre_2019": self.mensuel_decembre_2019,

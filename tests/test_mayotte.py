@@ -904,3 +904,196 @@ def test_le_calendrier_de_la_suspension_vaut_a_mayotte_des_septembre_2026(
     periode = commun.periode_de_liquidation(regime, effet)
     ages = simulateur.scenario_actuel.ages_regimes
     assert ages.ages(periode.age_table, 1964 + 1 / 12)[0] == pytest.approx(ouverture_1964)
+
+
+# ---------------------------------------------------------------------------
+# LA PENSION DU DÉCRET DE 1987, LIQUIDÉE À NOUVEAU AU 1er JANVIER 2003
+# ---------------------------------------------------------------------------
+#
+# « La pension d'ancienneté et la pension proportionnelle sont calculées sur la
+# base du salaire annuel moyen des cinq meilleures années civiles d'assurance »
+# (décret n° 87-175, article 9, LEGIARTI000006770158), à « 1,5 p. 100 du
+# salaire annuel moyen visé à l'article 9 par année civile liquidable »
+# (article 11, LEGIARTI000006770160), « la durée maximum d'assurance
+# susceptible d'être prise en compte » étant, « à titre transitoire », de 120
+# trimestres (articles 8 et 27, LEGIARTI000006770157, LEGIARTI000006770180) ;
+# aucune minoration n'est écrite. Puis « les pensions servies à la date
+# d'entrée en vigueur de la présente ordonnance [...] sont liquidées à nouveau
+# en application des règles établies par le présent titre, dans le cas où ce
+# calcul est plus favorable à l'assuré » (ordonnance n° 2002-411, article 21,
+# I, LEGIARTI000006698332), « en appliquant les règles des sections 2, 3 et 4
+# du présent décret prévues pour les pensions prenant effet en 2003 » (décret
+# n° 2003-589, article 16, LEGIARTI000006781035) : 50 % au taux plein, à
+# soixante ans pour une pension de 2003 (article 10, II), proratisé sur 64
+# trimestres (article 9), sur le salaire annuel moyen des cinq meilleures
+# années (article 7, II, LEGIARTI000006781026). « L'année civile liquidable »
+# se compte en trimestres ÷ 4 : le texte ne dit pas autrement.
+
+SALAIRES_DE_1987_A_1999 = {annee: 6_000.0 for annee in range(1987, 2000)}
+
+
+def _pension_de_l_an_2000() -> Carriere:
+    """Né en janvier 1940, 6 000 € par an de 1987 à 1999 (13 années, 52
+    trimestres), parti à soixante ans le 1er février 2000 : la pension
+    proportionnelle (articles 2 et 27 : soixante ans, vingt trimestres)."""
+    return Carriere.depuis_lignes(
+        1940, "H", [AnneeCarriere(annee=annee, revenu=revenu, affiliation=STATUT,
+                                  trimestres_valides=4)
+                    for annee, revenu in SALAIRES_DE_1987_A_1999.items()],
+        age_liquidation=60, mois_naissance=1)
+
+
+def _cinq_meilleures(macro, annee_effet: int, mois_effet: int) -> float:
+    """Le salaire annuel moyen des cinq meilleures années, chacune sous le
+    plafond que le modèle oppose à Mayotte avant 2005, revalorisée à la date
+    d'effet par les coefficients des salaires portés au compte."""
+    revalorises = sorted(
+        (min(revenu, macro.plafond_de_cotisations(annee, mayotte=True))
+         * macro.coefficient_revalorisation_portee_au_compte(annee, annee_effet, mois_effet)
+         for annee, revenu in SALAIRES_DE_1987_A_1999.items()), reverse=True)
+    return sum(revalorises[:5]) / 5
+
+
+def _mayotte(regimes):
+    return next(r for r in regimes if r.regime == "cssm_mayotte")
+
+
+def test_une_pension_de_2000_vaut_1_5_pour_cent_par_annee_du_salaire_moyen(simulateur):
+    """13 années × 1,5 % = 19,5 % du salaire moyen des cinq meilleures années,
+    sans taux plein ni minoration. Le modèle prêtait la formule du régime
+    général : 50 % décoté de 2,5 % par trimestre manquant avant soixante-cinq
+    ans, soit 25 %, × 52/120, sur les dix meilleures années."""
+    carriere = _pension_de_l_an_2000()
+    assert date_d_effet(carriere) == "2000-02-01"
+    moyen = _cinq_meilleures(simulateur.macro, 2000, 2)
+    periode = simulateur.catalogue["cssm_mayotte"].a_la_date(date_d_effet(carriere))
+    assert liquider.salaire_de_reference(
+        simulateur.scenario_actuel, "cssm_mayotte", carriere, periode, 2000,
+        True, 1940) == pytest.approx(moyen, rel=1e-12)
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    assert _mayotte(resultat.pensions_par_regime).montant == pytest.approx(
+        0.015 * 52 / 4 * moyen, rel=1e-9)
+
+
+def test_une_pension_de_2003_prend_les_cinq_meilleures_annees(simulateur):
+    """« Pour les pensions prenant effet en 2003, 2004 et 2005, le nombre
+    d'années [...] est de cinq années » (article 7, II) : le modèle en prenait
+    vingt-cinq, toutes les treize ici."""
+    carriere = _pension_de_l_an_2000()
+    periode = simulateur.catalogue["cssm_mayotte"].a_la_date("2003-01-01")
+    for annee in (2003, 2004, 2005):
+        assert liquider.nombre_d_annees_retenues(
+            simulateur.scenario_actuel,
+            simulateur.catalogue["cssm_mayotte"].a_la_date(f"{annee}-06-01"),
+            carriere, 1940) == 5
+    assert liquider.salaire_de_reference(
+        simulateur.scenario_actuel, "cssm_mayotte", carriere, periode, 2003,
+        True, 1940) == pytest.approx(_cinq_meilleures(simulateur.macro, 2003, 1), rel=1e-12)
+
+
+@pytest.fixture(scope="module")
+def pension_de_l_an_2000(simulateur):
+    carriere = _pension_de_l_an_2000()
+    return carriere, simulateur.scenario_actuel.calculer(carriere)
+
+
+def test_jusqu_en_2002_la_pension_de_2000_est_servie_aux_regles_de_1987(
+        simulateur, pension_de_l_an_2000):
+    import facade
+    carriere, resultat = pension_de_l_an_2000
+    servie = _mayotte(facade.faire_vivre(simulateur, carriere, resultat, 2002).regimes)
+    assert servie.aujourd_hui == pytest.approx(servie.au_depart * servie.coefficient, rel=1e-12)
+
+
+def test_au_1er_janvier_2003_la_pension_de_2000_est_liquidee_a_nouveau(
+        simulateur, pension_de_l_an_2000):
+    """Liquidée à nouveau aux règles de 2003 : 50 % × 52/64 = 40,625 % du
+    salaire moyen des cinq meilleures années, revalorisées jusqu'en 2003,
+    contre 19,5 % de celui de 2000 revalorisé comme une pension. Servie en
+    2003 à ce montant, que rien ne revalorise avant le 1er janvier 2004."""
+    import facade
+    carriere, resultat = pension_de_l_an_2000
+    servie = _mayotte(facade.faire_vivre(simulateur, carriere, resultat, 2003).regimes)
+    attendue = 0.50 * 52 / 64 * _cinq_meilleures(simulateur.macro, 2003, 1)
+    assert attendue > servie.au_depart * servie.coefficient * 2
+    assert servie.aujourd_hui == pytest.approx(attendue, rel=1e-9)
+
+
+def test_la_pension_liquidee_a_nouveau_se_revalorise_comme_les_pensions(
+        simulateur, pension_de_l_an_2000):
+    """De 2003 à 2010, le montant de 2003 suit le coefficient des pensions
+    (ordonnance, article 13)."""
+    import facade
+    carriere, resultat = pension_de_l_an_2000
+    en_2003 = _mayotte(facade.faire_vivre(simulateur, carriere, resultat, 2003).regimes)
+    en_2010 = _mayotte(facade.faire_vivre(simulateur, carriere, resultat, 2010).regimes)
+    assert en_2010.aujourd_hui / en_2003.aujourd_hui == pytest.approx(
+        en_2010.coefficient / en_2003.coefficient, rel=1e-12)
+
+
+def test_la_liquidation_a_nouveau_ne_lit_que_les_salaires_de_la_premiere(simulateur):
+    """Une ligne de l'année du départ, 2000, n'entrait pas au salaire moyen de
+    la pension de 2000 : elle n'entre pas davantage à celui de sa liquidation
+    à nouveau, qui ne revalorise que jusqu'en 2003 les mêmes salaires."""
+    import facade
+    lignes = [AnneeCarriere(annee=annee, revenu=revenu, affiliation=STATUT,
+                            trimestres_valides=4)
+              for annee, revenu in SALAIRES_DE_1987_A_1999.items()]
+    lignes.append(AnneeCarriere(annee=2000, revenu=500.0, affiliation=STATUT,
+                                trimestres_valides=0))
+    carriere = Carriere.depuis_lignes(1940, "H", lignes, age_liquidation=60, mois_naissance=1)
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    servie = _mayotte(facade.faire_vivre(simulateur, carriere, resultat, 2003).regimes)
+    assert servie.aujourd_hui == pytest.approx(
+        0.50 * 52 / 64 * _cinq_meilleures(simulateur.macro, 2003, 1), rel=1e-9)
+
+
+def test_sans_le_taux_plein_de_2003_la_pension_n_est_pas_liquidee_a_nouveau(simulateur):
+    """Parti à cinquante-six ans en février 1996 avec 36 trimestres : ni les
+    soixante ans ni les 64 trimestres du taux plein de 2003 (décret
+    n° 2003-589, articles 9 et 10, II). Le décret de 1987 ne lui ouvrait
+    d'ailleurs aucune pension (articles 2 et 27) ; le modèle, qui l'ouvre, ne
+    la liquide pas à nouveau, la minoration de 2003 attendant sa lecture."""
+    import facade
+    carriere = Carriere.depuis_lignes(
+        1940, "H", [AnneeCarriere(annee=annee, revenu=6_000.0, affiliation=STATUT,
+                                  trimestres_valides=4) for annee in range(1987, 1996)],
+        age_liquidation=56, mois_naissance=1)
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    servie = _mayotte(facade.faire_vivre(simulateur, carriere, resultat, 2003).regimes)
+    assert servie.a_nouveau == 0.0
+    assert servie.aujourd_hui == pytest.approx(servie.au_depart * servie.coefficient, rel=1e-12)
+
+
+def test_une_pension_de_2003_n_est_pas_liquidee_a_nouveau(simulateur):
+    """Seules les pensions « servies à la date d'entrée en vigueur » de
+    l'ordonnance, le 1er janvier 2003, le sont."""
+    import facade
+    carriere = Carriere.depuis_lignes(
+        1943, "H", [AnneeCarriere(annee=annee, revenu=6_000.0, affiliation=STATUT,
+                                  trimestres_valides=4) for annee in range(1987, 2003)],
+        age_liquidation=60, mois_naissance=1)
+    assert date_d_effet(carriere) == "2003-02-01"
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    assert all(getattr(p, "liquidee_a_nouveau", None) is None
+               for p in resultat.pensions_par_regime)
+    servie = _mayotte(facade.faire_vivre(simulateur, carriere, resultat, 2010).regimes)
+    assert servie.a_nouveau == 0.0
+
+
+def test_seul_le_regime_de_mayotte_porte_les_deux_champs():
+    donnees = json.loads((RACINE / "moteur" / "donnees.json").read_text(encoding="utf-8"))
+    porteurs = set()
+
+    def parcourir(noeud, code=None):
+        if isinstance(noeud, dict):
+            code = noeud.get("code", code) if isinstance(noeud.get("code"), str) else code
+            if "nombre_de_meilleures_annees" in noeud or "liquidee_a_nouveau_le" in noeud:
+                porteurs.add(noeud.get("regime", code))
+            for valeur in noeud.values():
+                parcourir(valeur, code)
+        elif isinstance(noeud, list):
+            for valeur in noeud:
+                parcourir(valeur, code)
+    parcourir(donnees)
+    assert porteurs == {"cssm_mayotte"}

@@ -75,6 +75,12 @@ class PensionRegime:
     #: 136 en 1973, 144 en 1974 — ? Les majorations forfaitaires de 1972 à 1982
     #: le lisent (fiche ``majorations_forfaitaires_1972_1982``).
     sur_la_duree_maximum: bool = False
+    #: La pension liquidée à nouveau à un jour, aux règles de ce jour, que la
+    #: revalorisation sert depuis ce jour si elle passe la pension servie :
+    #: ``(jour, montant en euros de ce jour)``. Les pensions de Mayotte servies
+    #: au 1er janvier 2003 (ordonnance n° 2002-411, article 21, I ;
+    #: ``liquider.liquidee_a_nouveau``). ``None`` : aucune.
+    liquidee_a_nouveau: tuple[str, float] | None = None
     #: Les planchers auxquels l'étape « compléter » a comparé la pension,
     #: chacun ``(nature, montant)`` — ``minimum``, la pension minimum d'avant
     #: le 1er avril 1983 (L. 345) ; ``avts`` et ``pension_d_invalidite``, le

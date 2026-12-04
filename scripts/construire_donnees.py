@@ -977,6 +977,7 @@ def _champs_du_paquet(p) -> dict:
                 **_points_au_prorata(p),
                 **_bareme_anticipation(p),
                 **_ajournement_fige(p),
+                **_liquidation_de_mayotte(p),
                 **_non_salaries_2026(p),
                 **_fractions_des_cultes(p),
                 **_regles_des_marins(p),
@@ -1160,6 +1161,18 @@ def _ajournement_fige(p) -> dict:
     """
     return ({"surcote_a_l_age_atteint_le": p.surcote_a_l_age_atteint_le}
             if p.surcote_a_l_age_atteint_le else {})
+
+
+def _liquidation_de_mayotte(p) -> dict:
+    """Le nombre des meilleures années du salaire annuel moyen qui n'est ni
+    dix ni vingt-cinq, et le jour d'une liquidation à nouveau, seulement là :
+    les périodes de Mayotte de 1987 à 2005 (décret n° 87-175, article 9 ;
+    ordonnance n° 2002-411, article 21, I).
+    """
+    return ({"nombre_de_meilleures_annees": p.nombre_de_meilleures_annees}
+            if p.nombre_de_meilleures_annees is not None else {}) | (
+        {"liquidee_a_nouveau_le": p.liquidee_a_nouveau_le}
+        if p.liquidee_a_nouveau_le else {})
 
 
 def _fractions_des_cultes(p) -> dict:

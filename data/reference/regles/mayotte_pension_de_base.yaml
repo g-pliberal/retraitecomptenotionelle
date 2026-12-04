@@ -44,6 +44,11 @@ versions:
   - {id: LEGIARTI000006770161, article: "décret n° 87-175 du 16 mars 1987, article 12", en_vigueur: 1987-01-01}
   - {id: LEGIARTI000006770162, article: "décret n° 87-175 du 16 mars 1987, article 13", en_vigueur: 1987-01-01}
   - {id: LEGIARTI000006770172, article: "décret n° 87-175 du 16 mars 1987, article 21", en_vigueur: 1987-01-01}
+  - {id: LEGIARTI000006770180, article: "décret n° 87-175 du 16 mars 1987, article 27", en_vigueur: 1987-01-01}
+  - {id: LEGIARTI000006698332, article: "ordonnance n° 2002-411 du 27 mars 2002, article 21", en_vigueur: 2003-01-01}
+  - {id: LEGIARTI000006781035, article: "décret n° 2003-589 du 1er juillet 2003, article 16", en_vigueur: 2003-07-02}
+  - {id: LEGIARTI000006781029, article: "décret n° 2003-589 du 1er juillet 2003, article 10", en_vigueur: 2003-07-02}
+  - {id: LEGIARTI000006781032, article: "décret n° 2003-589 du 1er juillet 2003, article 13", en_vigueur: 2003-07-02}
   nee_de: LEGIARTI000006770149
   bornes:
     liquidation.date_effet: [null, 2003-01-01]
@@ -71,10 +76,23 @@ versions:
       par arrêté préfectoral » pour les cotisations (article 21), au taux de « 1,5 p. 100 du
       salaire annuel moyen [...] par année civile liquidable » (article 11), « La durée
       maximum d'assurance susceptible d'être prise en compte [...] est de 150
-      trimestres » (article 8) : 56,25 % au plus ; aucune minoration n'est écrite
+      trimestres » (article 8), que « à titre transitoire » l'article 27 ramène à 120 :
+      45 % au plus ; aucune minoration n'est écrite. L'année civile liquidable se compte
+      en trimestres ÷ 4, le texte ne disant pas autrement
     minimum: >-
       avec soixante trimestres au moins, pas moins de « 22,5 p. 100 de la valeur annuelle
       du salaire minimum interprofessionnel garanti » de Mayotte (article 12)
+    liquidation_a_nouveau: >-
+      « Les pensions servies à la date d'entrée en vigueur de la présente ordonnance [...]
+      sont liquidées à nouveau en application des règles établies par le présent titre,
+      dans le cas où ce calcul est plus favorable à l'assuré. Dans le cas contraire, ces
+      pensions restent servies selon les règles applicables antérieurement »
+      (ordonnance n° 2002-411, article 21, I, en vigueur le 1er janvier 2003), « en
+      appliquant les règles des sections 2, 3 et 4 du présent décret prévues pour les
+      pensions prenant effet en 2003 » (décret n° 2003-589, article 16) : depuis le
+      1er janvier 2003, le plus fort de la pension servie et de 50 % × durée ÷ 64 du
+      salaire moyen des cinq meilleures années revalorisé jusqu'en 2003, puis
+      revalorisé comme les pensions
     reversion: >-
       la veuve de cinquante-cinq ans (cinquante à titre transitoire), mariée deux ans
       avant le décès, reçoit 50 % de la pension du mari (article 13), partagée par
@@ -117,7 +135,9 @@ versions:
       chaque année jusqu'à soixante ans en 2010 (décret, article 2)
     calcul: >-
       « le salaire annuel moyen déterminé à partir des vingt-cinq meilleurs salaires
-      annuels », ou de toute la carrière sous vingt-cinq années (décret, article 7) ; le
+      annuels », ou de toute la carrière sous vingt-cinq années (décret, article 7, I),
+      « pour les pensions prenant effet en 2003, 2004 et 2005 [...] de cinq années », un
+      an de plus tous les deux ans jusqu'en 2009, puis chaque année (article 7, II) ; le
       taux plein de 50 % demande 160 trimestres, « pour les pensions prenant effet en
       2003, [...] 64 trimestres, puis, chaque année, cette durée est augmentée de quatre
       trimestres » (article 9) ; sinon, « un coefficient de minoration » de 2,5 % par
@@ -259,19 +279,36 @@ versions:
 approximations:
 - version: decret_de_1987
   ecart: >-
-    La fiche de régime dit que « La formule de la pension n'est pas dans l'index » et lui
-    prête celle du régime général : 50 % pour 120 trimestres, dix meilleures années,
-    2,5 % de décote. Le décret n° 87-175 l'écrit : 1,5 % par année, 150 trimestres au
-    plus, sur les cinq meilleures années, sans minoration, et un minimum de 22,5 % du
-    SMIG annuel avec soixante trimestres.
+    La formule du décret est portée depuis le 4 décembre 2026, et la liquidation à
+    nouveau de 2003, au taux plein seul. Ne le sont pas : les conditions d'ouverture
+    (cinquante-cinq ans avec 120 trimestres, soixante avec 20, rien en deçà, le modèle
+    ouvrant à cinquante-cinq ans sans condition), le minimum de 22,5 % du SMIG annuel
+    avec soixante trimestres, le système provisoire des cinq premières années ; et la
+    pension qu'il ouvre hors des conditions du décret, à cinquante-cinq ans sans 120
+    trimestres, n'est pas liquidée à nouveau, la minoration de 2003 attendant sa
+    lecture. La réversion lit la pension liquidée en 1987, non celle de 2003. La
+    liquidation à nouveau se fait au taux plein : le minimum de l'ordonnance (article
+    14 ; décret n° 2003-589, article 15, 50 % du SMIG mensuel), que le modèle ne porte
+    pour aucune pension de Mayotte, s'y appliquerait toujours. Les coefficients de
+    revalorisation sont ceux du régime général, aux salaires comme aux pensions, quand
+    des arrêtés préfectoraux les fixaient (décret n° 87-175, article 10) puis un arrêté
+    qui ajoute le différentiel des SMIG (ordonnance, article 13). La majoration pour
+    enfants de la fiche de régime (`majoration_enfants`) n'a pas de texte à Mayotte, où
+    le décret de 1987 ne donne qu'une bonification de durée (article 5) ; elle suit la
+    pension de 1987, non celle de 2003.
   effet: >-
     non mesuré ; les pensions de Mayotte liquidées de 1987 à 2002, sur quinze ans au
-    plus de carrière dans le régime : le droit sert 1,5 % par année quand la fiche sert
-    1,67 % par année au taux plein et décote au-dessous
+    plus de carrière dans le régime : le minimum, avant 2003 avec soixante trimestres et
+    toujours depuis 2003, de l'ordre de 3 000 € par an en 2003 (50 % de 169 heures du
+    SMIG de 3,02 €, par mois), qui passe la pension liquidée à nouveau des petits
+    salaires ; avant soixante ans sans 120 trimestres, le modèle sert une pension que le
+    droit ne sert pas encore
 - version: duree_a_la_generation
   ecart: >-
     Le salaire annuel moyen se calcule sur seize à vingt-quatre années pour les
-    générations 1956 à 1964, quand la fiche de régime en prend vingt-cinq depuis 2003.
+    générations 1956 à 1964, quand la fiche de régime en prend vingt-cinq ; de même sur
+    six à quinze années de 2006 à 2017 (décret n° 2003-589, article 7, II), la fiche de
+    régime n'en portant cinq que de 2003 à 2005.
   effet: >-
     non mesuré ; les assurés nés avant 1965 liquidant de 2018 à 2027, dont le salaire
     moyen simulé compte jusqu'à neuf années faibles de trop
@@ -497,11 +534,20 @@ historique:
   plein est à soixante-sept ans pour tous les nés depuis 1961, non à l'âge d'ouverture
   augmenté de cinq ans (67 ans et 3 mois pour 1962 … 68 ans et 9 mois pour 1968) ; la
   table `mayotte_2023` de `ages_regimes.csv` le porte.
+- >-
+  2026-12-04 — action 191 : les pensions de 1987 à 2002 à la formule du décret
+  n° 87-175, 1,5 % par année du salaire moyen des cinq meilleures années, 120 trimestres
+  au plus, sans minoration (articles 8, 9, 11 et 27), liquidées à nouveau au 1er janvier
+  2003 aux règles de 2003 quand c'est plus favorable (ordonnance n° 2002-411, article
+  21, I ; décret n° 2003-589, article 16) ; cinq meilleures années de 2003 à 2005
+  (article 7, II). 6 000 € par an de 1987 à 1999, parti en février 2000 : 1 390,90 €
+  au départ, non 735,80 € ; 3 068,33 € servis en 2003, non 1 474,56 €.
 effet: >-
   Les salariés de Mayotte : leur pension est simulée au droit depuis 2003, à leur
   salaire moyen près pour les nés avant 1965, et à leurs trimestres d'avant 2002 et à
   leur plafond d'avant 2005 près ; celles de 1987 à 2002 le sont à la formule du
-  régime général et non à celle du décret. Les non-salariés de Mayotte, depuis 2012 :
+  décret n° 87-175, liquidées à nouveau au 1er janvier 2003, sans leur minimum ni
+  leurs conditions d'ouverture. Les non-salariés de Mayotte, depuis 2012 :
   leur pension est simulée à la caisse de Mayotte, leurs trimestres au revenu cotisé et,
   depuis 2019, à l'assiette minimale, trois trimestres pour l'artisan qui déclare
   1 000 € ; leur cotisation, au taux de leur caisse.
@@ -515,3 +561,24 @@ textes_sans_effet:
     sociale » ; le plafond de cotisations de sécurité sociale à Mayotte, que la fiche
     lit, n'y change pas ; la fiche cotisation_vieillesse_independants_mayotte la
     rattache
+- id: LEGIARTI000025022508
+  article: ordonnance n° 2002-411 du 27 mars 2002, article 21
+  en_vigueur: 2012-01-01
+  motif: >-
+    texte inchangé : la liquidation à nouveau des pensions servies au 1er janvier 2003,
+    que la version decret_de_1987 lit dans la rédaction de 2003
+- id: LEGIARTI000053354943
+  article: décret n° 2003-589 du 1er juillet 2003, article 16
+  en_vigueur: 2026-01-01
+  motif: >-
+    l'article ne porte plus, depuis sa rédaction du 21 octobre 2012, la liquidation à
+    nouveau de 2003, mais « Les modalités de service des pensions de vieillesse, y
+    compris en cas de reprise d'une activité » : le cumul emploi-retraite, que le modèle
+    ne calcule pas à Mayotte ; la rédaction de 2026 ne change que des renvois (R.
+    161-19-9, décret n° 2025-1410)
+- id: LEGIARTI000026514439
+  article: décret n° 2003-589 du 1er juillet 2003, article 13
+  en_vigueur: 2012-10-21
+  motif: >-
+    texte inchangé : le prorata de la durée sur celle de l'article 9, que la version
+    decret_de_1987 lit pour la liquidation à nouveau de 2003

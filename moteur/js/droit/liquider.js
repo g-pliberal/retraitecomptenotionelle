@@ -1330,11 +1330,18 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
     if (allocationViagere) {
       allocationsViageres.push(indicePension);
     }
+    // LA LIQUIDATION À NOUVEAU d'une pension servie au jour que la période
+    // nomme : voir `liquideeANouveau`.
+    const aNouveau = periode.liquidee_a_nouveau_le
+      ? liquideeANouveau(moteur, code, carriere, periode.liquidee_a_nouveau_le,
+        trimestres, trimestresRegime, ageLiquidation, avpf, membres)
+      : null;
     pensions.push({
       regime: code,
       montant,
       type_calcul: "annuites",
       detail,
+      ...(aNouveau === null ? {} : { liquidee_a_nouveau: aNouveau }),
       fiabilite: Math.min(...membres.map((m) => moteur.catalogue.obtenir(m).fiabilite)),
       // Ce que la réversion du régime général lit du maximum des pensions, aux
       // euros de `montant`. Voir `PensionRegime` du Python.
@@ -2513,7 +2520,11 @@ function eteintsAReprendre(catalogue) {
 export function salaireDeReference(moteur, code, carriere, periode, anneeLiquidation, plafonner,
   generation = null, avpf = true, membres = null, enfantsMajores = 0,
   depuis = null, anneesRetenues = null, plancher = false, affilieAvant2016 = false,
-  auCompteDeLaMaternite = null, eteintsRepris = null) {
+  auCompteDeLaMaternite = null, eteintsRepris = null, anneeDesLignes = null) {
+  // Les lignes s'arrêtent à l'année de la liquidation, ou à celle que l'appel
+  // nomme : la liquidation à nouveau de 2003 revalorise jusqu'en 2003 les
+  // salaires de la liquidation d'avant (`liquideeANouveau`).
+  const borneDesLignes = anneeDesLignes ?? anneeLiquidation;
   const codesAdmis = new Set(membres && membres.length > 0 ? membres : [code]);
   // LES ANNÉES DES ASSURANCES SOCIALES, de 1930 à 1944 : leur salaire entre
   // au salaire annuel moyen du régime qui reprend leur durée (`regimesRepris`),
@@ -2596,7 +2607,7 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
     moisLiquidation);
   const anneesCotisees = new Set();
   for (const ligne of carriere.lignes) {
-    if (maternite !== null && ligne.cotise && ligne.annee < anneeLiquidation
+    if (maternite !== null && ligne.cotise && ligne.annee < borneDesLignes
         && coordonner.regimesDe(moteur, ligne, ligne.annee,
           moteur.affiliations.dateEntree(carriere, ligne.affiliation, ligne.annee),
           ligne.revenu, moteur.macro.plafond_securite_sociale.valeur(ligne.annee),
@@ -2612,7 +2623,7 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
     // entre, comme toute année où il cesse, pour douze mois, dans le statut du
     // 1er janvier (`partCotiseeLigne`) : son revenu, son plancher, son plafond.
     const entiere = carriere.anneeEntiereAgricole(ligne);
-    if (ligne.annee >= anneeLiquidation && !entiere) {
+    if (ligne.annee >= borneDesLignes && !entiere) {
       continue;
     }
     // Le statut qu'il prend après le 1er janvier ne cotise rien de l'année
@@ -3082,6 +3093,48 @@ export function moyenneSelonLaRegle(regle, valeurs, trimestres, validantes, nomb
 }
 
 /**
+ * La pension que la version de liquidation du jour `le` sert sur la même
+ * carrière, en euros de ce jour, ou null : `[le, montant]`. « Les pensions
+ * servies à la date d'entrée en vigueur de la présente ordonnance [...] sont
+ * liquidées à nouveau en application des règles établies par le présent
+ * titre, dans le cas où ce calcul est plus favorable à l'assuré » (ordonnance
+ * n° 2002-411, article 21, I), « en appliquant les règles [...] prévues pour
+ * les pensions prenant effet en 2003 » (décret n° 2003-589, article 16) : le
+ * salaire annuel moyen de cette version, ses salaires revalorisés jusqu'à son
+ * année, au taux plein sur sa durée de proratisation. La revalorisation
+ * (`faireVivre`) compare ce montant à la pension servie ce jour-là, et sert
+ * le plus fort.
+ *
+ * Le taux plein seul : la pension d'avant 2003 s'ouvrait à cinquante-cinq ans
+ * avec 120 trimestres, à soixante sinon (décret n° 87-175, articles 2 et 27),
+ * ce qui la met au taux plein de 2003, soixante ans ou 64 trimestres. Celle
+ * que le modèle ouvre hors de ces conditions, à cinquante-cinq ans sans 120
+ * trimestres, n'est pas liquidée à nouveau : la minoration de 2003 attend sa
+ * lecture.
+ */
+export function liquideeANouveau(moteur, code, carriere, le, trimestres, trimestresRegime,
+  ageLiquidation, avpf, membres) {
+  const nouvelle = moteur.catalogue.obtenir(code).aLaDate(le);
+  if (nouvelle === null) {
+    return null;
+  }
+  const [requis] = ouvrir.dureeRequise(moteur, nouvelle, carriere);
+  if (trimestres < requis && ageLiquidation < ouvrir.ageTauxPlein(moteur, nouvelle, carriere)) {
+    return null;
+  }
+  const [proratisation] = dureeProratisation(moteur, nouvelle, carriere, requis);
+  const annee = Number(le.slice(0, 4));
+  // Les salaires de la liquidation d'avant, non ceux de son année ni d'après,
+  // revalorisés jusqu'à l'année du jour.
+  const salaire = salaireDeReference(moteur, code, carriere, nouvelle, annee,
+    ["plafonnee", "tranche_1", "tranche_a"].includes(nouvelle.assiette),
+    carriere.annee_naissance, avpf, membres, 0, null, null, false, false, null, null,
+    carriere.anneeLiquidation);
+  return [le, salaire * (nouvelle.taux_plein || 0.5)
+    * Math.min(trimestresRegime / proratisation, 1.0)];
+}
+
+/**
  * Le nombre des meilleures années que retient le salaire annuel moyen :
  * vingt-cinq, ou dix, selon la période, lu à la génération quand la période
  * le dit — dans la table des artisans et des commerçants tant que la version
@@ -3089,6 +3142,12 @@ export function moyenneSelonLaRegle(regle, valeurs, trimestres, validantes, nomb
  */
 export function nombreDAnneesRetenues(moteur, periode, carriere, generation,
   enfantsMajores = 0) {
+  // LES CINQ MEILLEURES ANNÉES DE MAYOTTE, de 1987 à 2005 (décret n° 87-175,
+  // article 9 ; décret n° 2003-589, article 7, II) : le nombre que la période
+  // écrit prime celui de `salaire_reference`.
+  if (periode.nombre_de_meilleures_annees != null) {
+    return periode.nombre_de_meilleures_annees;
+  }
   let annees = periode.salaire_reference === "10_meilleures_annees" ? 10 : 25;
   if (periode.salaire_reference_par_generation && generation !== null) {
     let table = moteur.anneesSalaireReference;

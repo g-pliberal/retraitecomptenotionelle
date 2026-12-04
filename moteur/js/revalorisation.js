@@ -432,13 +432,20 @@ export function menerAuMois(moteur, pensions, depart, jusqua) {
   if (debut <= "2020-01-01" && "2020-01-01" <= fin) {
     let somme = 0;
     for (const p of pensions) {
-      somme += p.montant * (debut <= MOIS_DES_TRANCHES
-        ? servie.coefficient(p, depart.annee, debut, MOIS_DES_TRANCHES, null)[0] : 0.0);
+      if (debut <= MOIS_DES_TRANCHES) {
+        const jusqu2019 = servie.coefficient(p, depart.annee, debut, MOIS_DES_TRANCHES, null)[0];
+        somme += p.montant * jusqu2019 + liquideeANouveauALEcheance(
+          servie, p, depart.annee, debut, p.montant, jusqu2019, MOIS_DES_TRANCHES, null);
+      }
     }
     mensuel2019 = somme / 12.0;
   }
-  return pensions.map((p) => p.montant
-    * servie.coefficient(p, depart.annee, debut, fin, mensuel2019)[0]);
+  // La liquidation à nouveau (`liquideeANouveauALEcheance`) s'ajoute.
+  return pensions.map((p) => {
+    const coefficient = servie.coefficient(p, depart.annee, debut, fin, mensuel2019)[0];
+    return p.montant * coefficient + liquideeANouveauALEcheance(
+      servie, p, depart.annee, debut, p.montant, coefficient, fin, mensuel2019);
+  });
 }
 
 /**
@@ -450,7 +457,33 @@ export function servieALEcheance(r) {
   return (r.au_depart - (r.conjoint_au_depart ?? 0.0)) * r.coefficient - (r.revision ?? 0.0)
     - (r.plancher_non_majore ?? 0.0) + (r.maximum_du_jour ?? 0.0)
     + (r.majoration ?? 0.0) + (r.relevement ?? 0.0) + (r.plans ?? 0.0) + (r.pmr ?? 0.0)
-    + (r.conjoint ?? 0.0);
+    + (r.a_nouveau ?? 0.0) + (r.conjoint ?? 0.0);
+}
+
+/**
+ * Ce que la liquidation à nouveau d'une pension ajoute à l'échéance `fin`, en
+ * euros de l'échéance : le montant de son jour, mené de ce jour à `fin` par le
+ * coefficient de la pension, moins la pension servie menée de même, quand il
+ * la passe ce jour-là ; rien avant ce jour, ni pour une pension qui prend
+ * effet ce jour-là ou après. Le montant de ce jour est en euros de son année,
+ * les salaires revalorisés jusqu'à elle : la revalorisation de ce jour ne s'y
+ * ajoute pas.
+ */
+export function liquideeANouveauALEcheance(servie, pension, anneeLiquidation, debut, montant,
+  coefficient, fin, mensuel2019) {
+  if (!pension.liquidee_a_nouveau) {
+    return 0.0;
+  }
+  const [le, nouveau] = pension.liquidee_a_nouveau;
+  if (debut >= le || le > fin || montant <= 0) {
+    return 0.0;
+  }
+  const [auJour] = servie.coefficient(pension, anneeLiquidation, debut, le, mensuel2019);
+  const servieCeJour = montant * auJour;
+  if (nouveau <= servieCeJour) {
+    return 0.0;
+  }
+  return (nouveau - servieCeJour) * coefficient / auJour;
 }
 
 /** Le système 1 aujourd'hui : ce que le droit sert, régime par régime. */
@@ -504,6 +537,7 @@ export class Revalorisee {
           ? { majoration_conjoint_a_charge: r.conjoint } : {}),
         ...(r.plans ? { plans_de_revalorisation: r.plans } : {}),
         ...(r.pmr ? { pension_majoree_de_2009: r.pmr } : {}),
+        ...(r.a_nouveau ? { liquidee_a_nouveau: r.a_nouveau } : {}),
       })),
       majoration: this.coefficient_majoration,
       mensuel_decembre_2019: this.mensuel_decembre_2019,
@@ -629,9 +663,11 @@ export function faireVivre(simulateur, carriere, resultat, annee = null) {
     const planchers2019 = datees.map(([p, a, debut, montant], rang) => auPlancher(
       p, a, debut, montant, jusqu2019[rang], MOIS_DES_TRANCHES));
     let somme = 0;
-    datees.forEach(([p, , debut, montant], rang) => {
+    datees.forEach(([p, a, debut, montant], rang) => {
       somme += avecLeConjoint(p, debut, montant, jusqu2019[rang], MOIS_DES_TRANCHES)
-        - planchers2019[rang][0] + planchers2019[rang][1];
+        - planchers2019[rang][0] + planchers2019[rang][1]
+        + (debut <= MOIS_DES_TRANCHES ? liquideeANouveauALEcheance(servie, p, a, debut, montant,
+          jusqu2019[rang], MOIS_DES_TRANCHES, null) : 0.0);
     });
     mensuel2019 = (somme + majoration * coefficientDeLaMajoration(
       planchers2019.map(([, , servi]) => servi), MOIS_DES_TRANCHES)) / 12.0;
@@ -668,10 +704,16 @@ export function faireVivre(simulateur, carriere, resultat, annee = null) {
       relevement: 0.0,
       plans: 0.0,
       pmr: 0.0,
+      a_nouveau: 0.0,
       conjoint_au_depart: conjointAuDepart,
       conjoint,
     };
-    if (nonMajore || auMaximum) {
+    // LA LIQUIDATION À NOUVEAU (`liquider.liquideeANouveau`) : servie depuis
+    // son jour si elle passe la pension servie ce jour-là, revalorisée comme
+    // elle ensuite.
+    regime.a_nouveau = liquideeANouveauALEcheance(servie, pension, a, debut, montant,
+      coefficient, fin, mensuel2019);
+    if (nonMajore || auMaximum || regime.a_nouveau) {
       regime.aujourd_hui = servieALEcheance(regime);
     }
     regimes.push(regime);
@@ -813,7 +855,10 @@ export function majorerLesPetitesPensions(moteur, resultat, datees, regimes, ser
         ? (montant - surcote + enfant) * coefficient / 12.0
         : (avecLeConjoint(pension, debut, montant, coefficient, quand)
           + (enfant - surcote) * coefficient) / 12.0;
-      servies.set(pension.regime, [auCentime(mensuelle), coefficient]);
+      // La liquidation à nouveau (`liquideeANouveauALEcheance`) s'y ajoute.
+      const aNouveau = liquideeANouveauALEcheance(servie, pension, a, debut, montant,
+        coefficient, quand, mensuel2019) / 12.0;
+      servies.set(pension.regime, [auCentime(mensuelle + aNouveau), coefficient]);
     }
     return servies;
   };
