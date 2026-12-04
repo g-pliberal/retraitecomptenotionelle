@@ -1,8 +1,8 @@
 # Régime général : trois écarts du relevé du 4 décembre (A8, A9, A10)
 
 **La demande.** Traiter, l'un après l'autre, les écarts A8, A9 et A10 du
-relevé du 4 décembre 2026 (`ecarts/2026-12-04-ecarts-ouverts-par-regime.md`,
-dans les fichiers du projet), sur Opus 5.5, A8 relu sur Fable 5.2.
+relevé des écarts ouverts du 4 décembre 2026, sur Opus 5.5, A8 relu sur
+Fable 5.2.
 
 **A8, corrigé : 150 trimestres aux nés avant 1900, de 1993 à 2002.**
 R. 351-45, II (rédaction du 28 août 1993, LEGIARTI000006749449) : « 150
