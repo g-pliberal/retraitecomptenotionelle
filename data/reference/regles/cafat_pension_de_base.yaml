@@ -100,7 +100,7 @@ versions:
       trimestre, comme un trimestre entier d'anticipation » (article 3 nouveau) ; aucune
       durée ne l'annule ; la majoration de report, 1 % du salaire moyen utile par
       trimestre, « En aucun cas [...] vingt pour cent de la pension liquidée sur la base
-      des points acquis à l'âge de 60 ans » (article 5 nouveau), non portée ; l'entrée en
+      des points acquis à l'âge de 60 ans » (article 5 nouveau), portée depuis 1963 ; l'entrée en
       jouissance « au premier jour du mois suivant la cessation de paiement des
       salaires » (article 12 nouveau), d'où la borne au 1er avril 1963 du texte publié le
       18 mars, muet sur sa date d'effet
@@ -110,6 +110,7 @@ versions:
       abattement_par_trimestre: 0.0125
       trimestres_d_anticipation:
       - {depuis: "1963-04-01", trimestres: 20}
+      majoration_du_report: {par_trimestre: 0.01, plafond_de_la_pension_a_l_age: 0.20}
   exemples: aucun trouvé
   exemples_cherches: >-
     recherche de la préparation du 24 novembre 2026 : les sommaires du JONC de 1963 à
@@ -131,13 +132,14 @@ versions:
       la liquidation de leur retraite sans abattement » (article 3 nouveau) ; « La
       présente délibération prendra effet pour compter du 1er janvier 1976 et sera
       applicable à compter de la même date aux retraites liquidées antérieurement »
-      (article 7) ; la majoration de report de 1963 demeure, non portée
+      (article 7) ; la majoration de report de 1963 demeure, portée
     parametres:
       age_de_liquidation:
       - {depuis: "1976-01-01", age: 60.0}
       abattement_par_trimestre: 0.0125
       trimestres_d_anticipation:
       - {depuis: "1976-01-01", trimestres: 20}
+      majoration_du_report: {par_trimestre: 0.01, plafond_de_la_pension_a_l_age: 0.20}
       duree_sans_abattement_mois: 300
   exemples: aucun trouvé
   exemples_cherches: >-
@@ -474,10 +476,24 @@ approximations:
     points du seul régime, validation gratuite comprise. De septembre 1961 à mars 1963,
     la fraction d'année d'anticipation n'est pas réglée : la fiche compte 1,25 % par
     trimestre, comme le texte de 1963 ; compter l'année entamée pour une année
-    abattrait jusqu'à 3,75 points de plus. La majoration du report au-delà de 60 ans,
-    jusqu'en mai 1985 (article 5 : 4 % du salaire moyen utile par année, 1 % par
-    trimestre depuis 1963, 20 % de la pension acquise à 60 ans au plus), n'est pas
-    portée ; ni la reprise de l'abattement de qui reprend une activité (article 13), ni
+    abattrait jusqu'à 3,75 points de plus. La majoration du report au-delà de 60 ans
+    est portée d'avril 1963 à mai 1985 (article 5 nouveau : 1 % du salaire moyen utile
+    par trimestre, 20 % de la pension acquise à 60 ans au plus), avec ces lectures du
+    dépôt : le trimestre révolu après 60 ans ; « la dernière année de salariat », les
+    douze derniers mois de salaire au régime, sous le plafond ; la pension à 60 ans,
+    celle des cotisations d'avant l'anniversaire, au rendement de la liquidation ; et
+    les âges de 55 et 50 ans des activités pénibles, non portés. D'avril à décembre
+    1963, le salaire est encore celui des douze derniers mois, quand le texte prend
+    « le salaire annuel moyen des trois années de référence » (1961 à 1963). La
+    majoration s'ajoute à une pension qui compte les points d'après 60 ans : le
+    texte ne dit pas si ces points comptaient, et celui de 1985, qui les ajoute « au
+    nombre de points acquis », laisse penser qu'ils ne comptaient pas (au lot du
+    propriétaire) ; elle est servie à qui a cessé avant 60 ans et demande après,
+    comme la lettre de 1963 le permet ; et le moteur la garde après le 1er juin 1985,
+    quand l'article 25 de la délibération n° 74 rend celle-ci applicable aux pensions
+    déjà liquidées. Elle ne l'est pas de
+    septembre 1961 à mars 1963 : 4 % par année, mais « vingt pour cent » de quoi, le
+    texte de 1961 ne le dit pas, ni quel salaire moyen ; ni la reprise de l'abattement de qui reprend une activité (article 13), ni
     la levée de l'abattement des pensions déjà liquidées en 1976 (n° 262, article 7),
     le moteur liquidant une fois ; ni les âges abaissés (activités pénibles,
     dangereuses, inaptitude, article 4) ; ni la durée minimale de cinq années. La
@@ -491,9 +507,8 @@ approximations:
     « l'article 2 » (au 1er octobre, par la même convention) ; et les 31 ans de
     juillet et août 1998, que la caisse a pu ne pas appliquer.
   effet: >-
-    le report : 30 ans de points à 60 ans, parti à 62 ans et 1 mois avant juin 1985,
-    serait servi 56 % du salaire moyen au lieu de 48 % (+16,7 %, préparation du 24
-    novembre 2026) ; le reste non mesuré
+    le report avant avril 1963 : non mesuré, le régime ne comptant alors que deux ans
+    de points ; le reste non mesuré
 - version: [regime_de_1961, deliberation_300_de_1961, deliberation_51_de_1963, deliberation_262_de_1976, deliberation_74_de_1985, deliberation_264_cp_de_1998, suspension_de_1998]
   ecart: >-
     Le taux de cotisation
@@ -544,7 +559,7 @@ code:
     l'annule
   javascript: >-
     moteur/js/regimes.js : CatalogueRegimes ; moteur/js/droit/liquider.js :
-    liquiderChaqueRegime, trimestresDeDecote ; moteur/js/droit/ouvrir.js :
+    liquiderChaqueRegime, trimestresDeDecote, majorationDuReport ; moteur/js/droit/ouvrir.js :
     anticipationDeLaFiche
   parametres: >-
     regimes/cafat_nouvelle_caledonie.yaml : age_ouverture, duree_requise_trimestres,
@@ -552,6 +567,7 @@ code:
     contenu.parametres de chaque version : abattement_par_trimestre,
     age_de_liquidation, anticipation_derogatoire, droit_garde,
     duree_sans_abattement_mois, duree_sans_abattement_selon_la_duree_au,
+    majoration_du_report,
     sans_abattement_transitoire, trimestres_d_anticipation,
     trimestres_d_anticipation_avec_la_duree ;
     regimes/rendements_points.csv :
@@ -560,6 +576,8 @@ code:
     tests/test_cafat_anticipation.py, le barème d'abattement de la CAFAT et les cas posés
     à la main sur les articles 2 à 4 de la délibération n° 458, et sur l'article 3 de la
     délibération n° 300 de 1961 à 2008 ;
+    tests/test_cafat_majoration_du_report.py, la majoration du report posée à la main
+    sur l'article 5 nouveau de la délibération n° 51 de 1963 ;
     tests/test_caisses_du_pacifique.py, le rendement recoupé à l'annexe de la chambre,
     aux fiches des paramètres et à l'avis du conseil économique et social ;
     tests/temoins/simulations.json, les carrières du statut salarie_nouvelle_caledonie,
@@ -592,8 +610,14 @@ historique:
   date d'effet ; le barème d'abattement de la CAFAT rejoué ligne à ligne. Né en
   janvier 1967, 36 ans, parti à 59 ans et 6 mois en juillet 2026 : 15 436 € dès le
   départ, au lieu de 18 160 € différés à 62 ans.
+- >-
+  2026-12-04 — la majoration du report au-delà de 60 ans (action 191) : d'avril 1963 à
+  mai 1985, 1 % du salaire de la dernière année par trimestre révolu après 60 ans,
+  20 % de la pension acquise à 60 ans au plus (délibération n° 51 du 20 février 1963,
+  article 5 nouveau). Né en janvier 1922, au salaire moyen, à la CAFAT depuis 1958,
+  parti à 61 ans en janvier 1983 : 4 665 € au lieu de 4 165 € (+12 %).
 effet: >-
   Les salariés de Nouvelle-Calédonie : leur pension est simulée en points au bon âge de
   liquidation et au rendement de l'année de leur départ, avec l'anticipation depuis 2009,
-  et dès 55 ans de 1961 à 2008, mais sans la majoration du report d'avant 1985 ni le minimum de pension, et sur le plafond national au
+  et dès 55 ans de 1961 à 2008, majorée du report au-delà de 60 ans d'avril 1963 à mai 1985, mais sans le minimum de pension, et sur le plafond national au
   lieu de celui du territoire.
