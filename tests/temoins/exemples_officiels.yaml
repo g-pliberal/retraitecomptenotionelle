@@ -3641,3 +3641,94 @@ exemples:
       soixante ans en mars 2025.
     carriere: {naissance: "1965-01", sexe: H, affiliation: personnel_navigant, liquidation: "2025-03", trimestres_valides: 100, niveau_salaire: 0.5}
     attendu: {liquidation_ouverte: true, pensions_annuelles_des_regimes: {crpnpac: 22878.72, crpnpac_tranche_2: 0.0}}
+
+  # Les grandeurs de la section B des notaires — `cotisation_section_b` (la
+  # cotisation et les points d'une classe, l'année dite), `classes_section_b`
+  # (les montants et les points des huit classes), `point_section_b` (la
+  # valeur de service et le coût d'acquisition du point) — ne se mesurent que
+  # le jour où le moteur crédite des points de section B : d'ici là, les
+  # quatre exemples entrent en écart connu (fiche `cprn_section_b_classes`).
+  # ---- Caisse de prévoyance et de retraite des notaires ---------------------
+  # La plaquette « Votre parcours affilié » du congrès 2026 (page 4) et la page
+  # « Mes cotisations » (tableau des huit classes, en image), relues le 24
+  # novembre 2026 : le notaire qui débute cotise en classe 1 les six premières
+  # années, au coefficient de 1,15 des assermentés depuis 2014.
+  - id: cprn_plaquette_2026_classe_1
+    source: {editeur: "CPRN", reference: "plaquette « Votre parcours affilié », congrès 2026, page 4", verifie_le: "2026-11-24"}
+    enonce: >-
+      « Pour le régime complémentaire, vous bénéficiez d'une dérogation vous
+      permettant de cotiser en classe 1 durant les 6 premières années d'activité
+      (en 2026, le montant de la cotisation pour la Section B en classe 1 est de
+      3 209,88 € par an, avec un coefficient d'âge de 1,15). »
+    carriere: {naissance: "1996-01", sexe: H, affiliation: notaire, liquidation: "2063-01", age_debut: 30}
+    attendu: {cotisation_section_b: {annee: 2026, classe: 1, montant: 3209.88, points: 10}}
+    ecart_connu:
+      modele: {cotisation_section_b: "section B non portée par le moteur"}
+      explication: >-
+        Le moteur ne sert pas la section B des notaires : le fichier du régime
+        l'écarte comme un supplément facultatif, quand le texte rend
+        l'inscription dans une classe obligatoire. La
+        fiche la transcrit ; le moteur la portera à l'étape qui suit.
+      fiche: cprn_section_b_classes
+      depuis: "2026-12-04"
+
+  - id: cprn_classes_2026
+    source: {editeur: "CPRN", reference: "cprn.fr, « Mes cotisations », tableau des classes 2026 ; plaquette du congrès 2026, page 5", verifie_le: "2026-11-24"}
+    enonce: >-
+      « Classe de cotisation / Cotisation annuelle / Nombre de points annuels » :
+      « 1 2 791,20 € 10 », « 2 5 582,40 € 20 », « 3 8 373,60 € 30 », « 4
+      11 164,80 € 40 », « 5 13 956,00 € 50 », « 6 16 747,20 € 60 », « 7
+      19 538,40 € 70 », « 8 22 329,60 € 80 » ; « * Cotisation hors coefficient
+      d'âge ».
+    carriere: {naissance: "1996-01", sexe: H, affiliation: notaire, liquidation: "2063-01", age_debut: 30}
+    attendu: {classes_section_b: {annee: 2026, montants: [2791.20, 5582.40, 8373.60, 11164.80, 13956.00, 16747.20, 19538.40, 22329.60], points: [10, 20, 30, 40, 50, 60, 70, 80]}}
+
+    ecart_connu:
+      modele: {classes_section_b: "section B non portée par le moteur"}
+      explication: >-
+        Le moteur ne sert pas la section B des notaires : le fichier du régime
+        l'écarte comme un supplément facultatif, quand le texte rend
+        l'inscription dans une classe obligatoire. La
+        fiche la transcrit ; le moteur la portera à l'étape qui suit.
+      fiche: cprn_section_b_classes
+      depuis: "2026-12-04"
+
+  # Les rapports d'activité 2024 et 2025, « La revalorisation des régimes »
+  # (page 13 de chaque fichier), relus le 24 novembre 2026.
+  - id: cprn_rapport_2024_point_b_2025
+    source: {editeur: "CPRN", reference: "rapport d'activité 2024, « La revalorisation des régimes », page 13", verifie_le: "2026-11-24"}
+    enonce: >-
+      « Section B Revalorisation du point de service : 1,2 % (17,5950 €)
+      Revalorisation du coût d'achat du point : 2% (275,81 €) (varie en fonction
+      de la classe de cotisation et du coefficient d'âge — 1 point = 317,18 €
+      pour un notaire dont le coefficient d'âge est de 1,15). »
+    carriere: {naissance: "1994-01", sexe: H, affiliation: notaire, liquidation: "2061-01", age_debut: 30}
+    attendu: {point_section_b: {annee: 2025, valeur_service: 17.5950, cout_acquisition: 275.81, cout_a_115: 317.18}}
+    ecart_connu:
+      modele: {point_section_b: "section B non portée par le moteur"}
+      explication: >-
+        Le moteur ne sert pas la section B des notaires : le fichier du régime
+        l'écarte comme un supplément facultatif, quand le texte rend
+        l'inscription dans une classe obligatoire. La
+        fiche la transcrit ; le moteur la portera à l'étape qui suit.
+      fiche: cprn_section_b_classes
+      depuis: "2026-12-04"
+
+  - id: cprn_rapport_2025_point_b_2026
+    source: {editeur: "CPRN", reference: "rapport d'activité 2025, « La revalorisation des régimes pour 2026 », page 13", verifie_le: "2026-11-24"}
+    enonce: >-
+      « Section B : Revalorisation du point de service : 1,0% (17,7710 €)
+      Revalorisation du coût d'achat du point : 1,2% (279,12 €) (varie en
+      fonction de la classe de cotisation et du coefficient d'âge — 1 point =
+      320,99 € pour un notaire dont le coefficient d'âge est de 1,15). »
+    carriere: {naissance: "1996-01", sexe: H, affiliation: notaire, liquidation: "2063-01", age_debut: 30}
+    attendu: {point_section_b: {annee: 2026, valeur_service: 17.7710, cout_acquisition: 279.12, cout_a_115: 320.99}}
+    ecart_connu:
+      modele: {point_section_b: "section B non portée par le moteur"}
+      explication: >-
+        Le moteur ne sert pas la section B des notaires : le fichier du régime
+        l'écarte comme un supplément facultatif, quand le texte rend
+        l'inscription dans une classe obligatoire. La
+        fiche la transcrit ; le moteur la portera à l'étape qui suit.
+      fiche: cprn_section_b_classes
+      depuis: "2026-12-04"

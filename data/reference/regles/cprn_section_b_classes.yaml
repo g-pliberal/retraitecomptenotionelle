@@ -1,0 +1,630 @@
+schema_version: 1
+id: cprn_section_b_classes
+intitule: >-
+  Section B du régime complémentaire des notaires : chaque notaire en exercice cotise dans
+  une classe qui lui ouvre chaque année un nombre fixe de points, de 5 à 40 en 1962, 60 en
+  1971 et 80 depuis 1977, puis
+  de 10 à 80 depuis 2014, pour un montant que le décret fixe à la classe 1, multiplié par le
+  rang de la classe et majoré d'un coefficient d'âge ; jusqu'en 2013 le notaire choisit sa
+  classe, la classe de base d'office faute de choix jusqu'en juin 1983, la classe 1 ensuite ;
+  depuis 2014 la classe suit les produits de l'office.
+regimes: [cprn_complementaire]
+etat: manquante
+etape: acquerir_les_droits
+domaine: cotisations
+lit:
+- >-
+  la date de la première prestation de serment, qui ouvre la dérogation des six premières
+  années et sépare les notaires assermentés avant le 1er janvier 2014 des autres
+- >-
+  depuis 2014, la moyenne des produits de base de l'office des exercices N-4 à N-2 — pour un
+  associé, sa quote-part —, rapportée à la moyenne des produits de base du notariat sur les
+  mêmes exercices, que les bornes des classes découpent en huit
+- >-
+  jusqu'en 2028, pour le notaire assermenté avant 2014, sa classe de l'exercice précédent :
+  il ne monte que d'une classe par an vers celle de ses produits, et peut garder la sienne
+  si ses produits baissent
+- >-
+  l'âge du notaire à chaque changement de classe, qui fixe le coefficient de majoration de
+  l'annexe 1 ; 115 % pour le notaire assermenté depuis 2014
+- >-
+  le montant de la cotisation de la classe 1 de l'exercice, que fixe le décret annuel ; son
+  dixième est le coût d'acquisition du point B
+ecrit:
+- >-
+  les points de section B de l'exercice : dix par rang de classe depuis 2014, de 10 à 80 ;
+  avant, cinq à la classe 0 et dix par rang, jusqu'à 40 (1962), 60 (1971) puis 80 (1977)
+- >-
+  la cotisation de section B de l'exercice : le montant de la classe, multiple de celui de
+  la classe 1, majoré du coefficient d'âge
+dates_qui_decident:
+# `revenu.annee` est l'exercice au titre duquel la classe est affectée, au 1er janvier de
+# l'exercice (article 2-3, I, du décret n° 49-578). Comme dans
+# `cotisation_par_classes_liberales`, une rédaction en vigueur en cours d'année est dite à
+# sa date, dans la version de l'exercice qu'elle touche le premier : 26 juin 1983,
+# 24 février 2001, 1er juillet 2026.
+- revenu.annee
+versions:
+- id: sans_section_b
+  statut: lue
+  textes:
+  - id: JORFTEXT000000672641
+    article: décret n° 49-578 du 22 avril 1949, article 2
+    publie_le: 1949-04-24
+    lu_le: 2026-11-29
+    citation: >-
+      « La cotisation est assise sur le produit des études au cours des derniers exercices
+      écoulés dans les conditions fixées par un arrêté du ministre du travail et de la
+      sécurité sociale et du ministre des finances et des affaires économiques. »
+      (fac-similé, JORF_19490424_98.pdf, vue 37)
+  - id: JORFTEXT000000504081
+    article: décret n° 55-382 du 2 avril 1955, article 1er
+    publie_le: 1955-04-06
+    lu_le: 2026-11-29
+    citation: >-
+      « Art. 2. — La cotisation est assise sur le produit des études au cours des derniers
+      exercices écoulés dans les conditions fixées par décret […] » (fac-similé,
+      JORF_19550406_84.pdf, vue 56)
+  bornes:
+    revenu.annee: [null, 1962-01-01]
+  contenu:
+    droit: ni classe, ni point, ni cotisation de section B
+    parametres:
+      points_par_classe: []
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le rapport de l'IGAS n° 2012-110P (juin 2013) et les rapports d'activité de la caisse de 2016
+    à 2025, lus le 24 novembre 2026 : aucun exemple d'avant 1962
+- id: decret_de_1962
+  statut: lue
+  textes:
+  - id: JORFTEXT000000670049
+    article: décret n° 62-502 du 13 avril 1962, article 1er (article 2 du décret n° 49-578)
+    publie_le: 1962-04-19
+    lu_le: 2026-11-29
+    citation: >-
+      « Chaque notaire en exercice opte, en outre, pour une des cinq classes de cotisations
+      ci-après, dont le montant est établi en considération du salaire minimum perçu
+      mensuellement par un clerc de notaire de troisième catégorie dans une zone ne
+      comportant pas d'abattement : Classe de base égale à la moitié dudit salaire et
+      ouvrant droit à cinq points de retraite ; Classe n° 1 égale audit salaire et ouvrant
+      droit à dix points de retraite ; Classe n° 2 […] vingt points […] ; Classe n° 3 […]
+      trente points […] ; Classe n° 4 égale à quatre fois ledit salaire et ouvrant droit à
+      quarante points de retraite. L'assujetti qui, dans les six mois de la mise en
+      application des présentes dispositions ou dans les six mois suivant la date de sa
+      prestation de serment, n'a pas expressément opté pour une des classes prévues
+      ci-dessus est rangé d'office dans la classe de base. » (fac-similé,
+      JORF_19620419_95.pdf, vue 43 ; sans date d'effet écrite : en vigueur le lendemain de la
+      publication, dite à l'exercice 1962, qu'elle touche le premier, comme le veut la convention
+      de dates_qui_decident)
+  bornes:
+    revenu.annee: [1962-01-01, 1971-01-01]
+  contenu:
+    droit: >-
+      cinq classes : de base (cinq points), 1 (dix points), 2, 3 et 4 ; la classe de base
+      d'office faute d'option
+    parametres:
+      classes: [0, 1, 2, 3, 4]
+      points_par_classe: [5, 10, 20, 30, 40]
+      multiples_de_la_classe_1: [0.5, 1, 2, 3, 4]
+      classe_d_office: 0
+  exemples: aucun trouvé
+- id: decret_de_1971
+  statut: lue
+  textes:
+  - id: JORFTEXT000000695949
+    article: décret n° 71-467 du 15 juin 1971, articles 1er et 2
+    publie_le: 1971-06-20
+    lu_le: 2026-11-29
+    citation: >-
+      « Chaque notaire en exercice opte en outre pour une des six classes de cotisation
+      ci-après […] Classe n° 6 : cotisation annuelle égale à six fois ledit salaire et
+      ouvrant droit à soixante points de retraite. » ; le décret « prendra effet au
+      1er janvier 1971 » (fac-similé, JORF_19710620_142.pdf, vue 16). Le troisième alinéa,
+      la classe de base d'office, n'est pas touché
+  bornes:
+    revenu.annee: [1971-01-01, 1977-01-01]
+  contenu:
+    droit: six classes, la classe 6 (soixante points) en plus ; la classe de base d'office
+    parametres:
+      classes: [0, 1, 2, 3, 4, 6]
+      points_par_classe: [5, 10, 20, 30, 40, 60]
+      multiples_de_la_classe_1: [0.5, 1, 2, 3, 4, 6]
+      classe_d_office: 0
+  exemples: aucun trouvé
+- id: decret_de_1977
+  statut: lue
+  textes:
+  - id: JORFTEXT000000515330
+    article: décret n° 77-377 du 28 mars 1977, articles 1er et 2
+    publie_le: 1977-04-05
+    lu_le: 2026-11-29
+    citation: >-
+      « Chaque notaire en exercice opte, en outre, pour une des sept classes de cotisation
+      […] Classe n° 8 : cotisation annuelle égale à huit fois ledit salaire et ouvrant droit
+      à quatre-vingts points de retraite. » ; le décret « prendra effet au 1er janvier
+      1977 » (fac-similé, JORF_19770405_80.pdf, vue 16). Le troisième alinéa n'est pas
+      touché
+  bornes:
+    revenu.annee: [1977-01-01, 1983-01-01]
+  contenu:
+    droit: sept classes, la classe 8 (quatre-vingts points) en plus ; la classe de base d'office
+    parametres:
+      classes: [0, 1, 2, 3, 4, 6, 8]
+      points_par_classe: [5, 10, 20, 30, 40, 60, 80]
+      multiples_de_la_classe_1: [0.5, 1, 2, 3, 4, 6, 8]
+      classe_d_office: 0
+    conditions: >-
+      QUESTION OUVERTE : le notaire rangé d'office en classe de base avant le 26 juin 1983
+      passe-t-il en classe 1 à l'exercice 1983 ? Le décret n° 83-519 ne vise que les six
+      mois qui suivent le serment ; lecture proposée, il garde la classe de base jusqu'à un
+      changement de classe
+  exemples: aucun trouvé
+- id: decret_de_1983
+  statut: lue
+  textes:
+  - id: LEGIARTI000006763853
+    article: >-
+      décret n° 49-578, article 2, rédaction du décret n° 83-519 du 24 juin 1983
+      (JORFTEXT000000503742), du 26 juin 1983 au 24 février 2001
+    en_vigueur: 1983-06-26
+    lu_le: 2026-11-24
+    citation: >-
+      « Chaque notaire en exercice opte, en outre, pour une des sept classes de cotisation
+      ci-après dont le montant est établi en considération du salaire minimum perçu
+      mensuellement par un clerc de notaire de 3ème catégorie ; Classe de base : cotisation
+      annuelle égale à la moitié dudit salaire et ouvrant droit à cinq points de retraite ;
+      Classe n° 1 : cotisation annuelle égale audit salaire et ouvrant droit à dix points de
+      retraite ; Classe n° 2 : cotisation annuelle égale à deux fois ledit salaire et
+      ouvrant droit à vingt points de retraite ; […] Classe n° 8 : cotisation annuelle égale
+      à huit fois ledit salaire et ouvrant droit à quatre-vingts points de retraite. » ;
+      « L'assujetti qui, dans les six mois suivant la date de sa prestation de serment, n'a
+      pas expressément opté pour une des classes prévues ci-dessus est rangé d'office dans
+      la classe n° 1. »
+  nee_de: LEGIARTI000006763853
+  bornes:
+    revenu.annee: [1983-01-01, 2001-01-01]
+  contenu:
+    droit: >-
+      sept classes : de base (cinq points), 1 (dix points), 2, 3, 4, 6 et 8 (dix points par
+      rang) ; la cotisation de la classe 1 vaut un mois du salaire minimum du clerc de
+      notaire de troisième catégorie, celle de la classe de base sa moitié, celle de la
+      classe n, n fois ; le notaire choisit sa classe, la classe 1 d'office faute d'option
+      dans les six mois de son serment
+    parametres:
+      classes: [0, 1, 2, 3, 4, 6, 8]
+      points_par_classe: [5, 10, 20, 30, 40, 60, 80]
+      multiples_de_la_classe_1: [0.5, 1, 2, 3, 4, 6, 8]
+      classe_d_office: 1
+    conditions: >-
+      le salaire minimum du clerc de troisième catégorie, que fixe la convention collective
+      du notariat, n'est pas lu (l'index KALI du dépôt n'est pas construit) : le montant de
+      la classe 1 de ces exercices est inconnu ; les points, eux, sont écrits
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le rapport de l'IGAS n° 2012-110P et les rapports d'activité de la caisse de 2016 à
+    2025, lus le 24 novembre 2026 : aucun exemple d'avant 2001
+- id: decret_de_2001
+  statut: lue
+  textes:
+  - id: LEGIARTI000006763854
+    article: >-
+      décret n° 49-578, article 2, rédaction du décret n° 2001-179 du 21 février 2001,
+      article 1er (JORFARTI000001592783), du 24 février 2001 au 1er janvier 2005
+    en_vigueur: 2001-02-24
+    lu_le: 2026-11-24
+    citation: >-
+      « Chaque notaire en exercice opte, en outre, pour une des sept classes de cotisations
+      ci-après : 0, 1, 2, 3, 4, 6, 8. Leur montant est déterminé chaque année, par décret,
+      sur proposition du conseil d'administration. La classe 0 ouvre droit annuellement à
+      5 points de retraite. La classe 1 ouvre droit annuellement à 10 points de retraite. La
+      classe 2 ouvre droit annuellement à 20 points de retraite. […] » ; « L'assujetti qui,
+      dans les six mois suivant la date de sa prestation de serment, n'a pas expressément
+      opté pour une des classes prévues ci-dessus est rangé d'office dans la classe n° 1. »
+  - id: LEGIARTI000006763855
+    article: décret n° 49-578, article 2, du 1er janvier 2005 au 1er janvier 2014
+    en_vigueur: 2005-01-01
+    lu_le: 2026-11-24
+    citation: >-
+      « Chaque notaire en exercice opte, en outre, au titre de la section B, pour une des
+      sept classes de cotisations ci-après : 0, 1, 2, 3, 4, 6, 8. Leur montant est déterminé
+      chaque année, par décret, sur proposition du conseil d'administration. La classe 0
+      ouvre droit annuellement à 5 points de retraite. La classe 1 ouvre droit annuellement
+      à 10 points de retraite. […] »
+  nee_de: LEGIARTI000006763854
+  bornes:
+    revenu.annee: [2001-01-01, 2014-01-01]
+  contenu:
+    droit: >-
+      les mêmes sept classes, 5 points à la classe 0 et 10 points par rang ; le montant de
+      chaque classe est fixé chaque année par décret : celui-ci ne nomme que la classe 1, et
+      « la cotisation annuelle est égale au nombre de points multiplié par le coût
+      d'acquisition du point B et est affectée d'un coefficient d'âge, fixé lors de
+      l'inscription dans une classe, selon le barème figurant aux statuts » (IGAS, § 88) ; le
+      notaire choisit sa classe, la classe 1 d'office faute d'option ; la section prend le
+      nom de B au 1er janvier 2005
+    parametres:
+      classes: [0, 1, 2, 3, 4, 6, 8]
+      points_par_classe: [5, 10, 20, 30, 40, 60, 80]
+      multiples_de_la_classe_1: [0.5, 1, 2, 3, 4, 6, 8]
+      classe_d_office: 1
+    conditions: >-
+      les montants de la classe 1 sont lus de 2002 à 2013 (`cprn_section_b_parametres.csv`
+      de la préparation) ; aucun décret n'en fixe un pour 2001 (n° 2001-1182 ne nomme pas
+      les notaires) ; le barème des coefficients d'âge des statuts d'avant 2014 n'est pas
+      lu
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le rapport de l'IGAS n° 2012-110P (tableaux 4 et 5 : coût d'acquisition, valeur de
+    service, effectifs par classe, sans exemple individuel) et les rapports d'activité de la
+    caisse de 2016 à 2025, lus le 24 novembre 2026
+- id: decret_de_2013
+  statut: lue
+  textes:
+  - id: LEGIARTI000028325795
+    article: >-
+      décret n° 49-578, article 2, rédaction du décret n° 2013-1157 du 13 décembre 2013,
+      article 1er (JORFARTI000028323767), du 1er janvier 2014 au 1er juillet 2026
+    en_vigueur: 2014-01-01
+    lu_le: 2026-11-24
+    citation: >-
+      « La section B comporte huit classes de cotisation : La classe 1 ouvre droit
+      annuellement à 10 points de retraite. […] La classe 8 ouvre droit annuellement à 80
+      points de retraite. Les montants des cotisations des classes 2,3,4,5,6,7 et 8 sont
+      respectivement égaux à 2,3,4,5,6,7 et 8 fois le montant de la cotisation de la classe
+      1. Le montant de la cotisation de la classe 1 de la section B, le taux de cotisation
+      de la section C ainsi que la valeur d'achat du point de la section C sont fixés par
+      décret pour trois ans […]. Les bornes de chaque classe de cotisation de la section B
+      sont déterminées par le conseil d'administration de la Caisse de retraite des notaires
+      pour une période de trois ans par référence à la moyenne des produits de base du
+      notariat au titre des trois années précédentes. Chaque notaire est affecté chaque
+      année dans la classe de cotisation à laquelle correspondent les produits de base de
+      l'office […]. »
+  - id: JORFARTI000028323769
+    article: décret n° 2013-1157 du 13 décembre 2013, article 2
+    en_vigueur: 2014-01-01
+    publie_le: 2013-12-15
+    lu_le: 2026-11-24
+    citation: >-
+      « I. ― Pour les notaires dont la date de prestation de serment est antérieure au 1er
+      janvier 2014, les statuts […] peuvent prévoir une période transitoire, d'une durée
+      maximale de quinze ans […]. II. - Pendant les six premières années après la première
+      prestation de serment […], les notaires sont inscrits en classe 1 sauf choix de leur
+      part d'être affectés dans la classe correspondant aux produits de base de l'office. »
+  - id: JORFARTI000028387445
+    article: >-
+      statuts approuvés par l'arrêté du 16 décembre 2013, article 22 et annexe 1, du 1er
+      janvier 2014 au 22 juin 2017
+    en_vigueur: 2014-01-01
+    lu_le: 2026-11-24
+    citation: >-
+      « En ce qui concerne la section B, les tranches de cotisations sont déterminées en
+      fonction d'un pourcentage de la moyenne des produits de base du notariat. Ces
+      pourcentages sont fixés par le conseil d'administration afin que chaque tranche
+      regroupe environ 1/8 de la population en activité. » ; « L'allocation servie à chaque
+      retraité au titre de la section B est égale à la valeur de service du point de la
+      section par le nombre total des points acquis. » ; annexe 1 : « Première prestation
+      de serment avant 2014 : En cas de montée de classe, la cotisation globale de la
+      nouvelle classe s'obtient en ajoutant à la cotisation de la classe initiale, la
+      cotisation de base complémentaire correspondant à l'augmentation de la classe
+      sollicitée, multipliée par le coefficient de majoration donné dans le tableau
+      ci-dessous. En cas de baisse de classe, la cotisation globale de la nouvelle classe
+      s'obtient en multipliant la cotisation de la classe initiale par le rapport de la
+      nouvelle classe sur celle initiale. A partir de 2029, les coefficients d'âge seront
+      définitivement gelés à la valeur appliquée en 2028. […] Première prestation de serment
+      à partir de 2014 : La cotisation est égale au nombre de points de la classe, multiplié
+      par 115 % du coût d'acquisition du point B. »
+  - id: JORFARTI000034975971
+    article: statuts approuvés par l'arrêté du 31 mai 2017, article 9 et annexe 1
+    en_vigueur: 2017-06-22
+    publie_le: 2017-06-21
+    lu_le: 2026-11-24
+    citation: >-
+      « Les cotisations sont assises sur la moyenne des produits de base de l'office des
+      exercices (n-4 à n-2), dans la limite de trois fois la moyenne des produits de base du
+      notariat sur la même période. » ; « Les notaires ont la possibilité de cotiser en
+      classe 1 pendant les six premières années suivant la date de la première prestation
+      de serment. » ; « A partir de 2029, le notaire sera systématiquement inscrit pour
+      l'exercice (n) dans la classe d'affectation correspondant aux produits de son
+      étude. » ; « La cotisation est égale au nombre de points de la classe, multiplié par
+      115 % du coût d'acquisition du point B »
+  nee_de: LEGIARTI000028325795
+  bornes:
+    revenu.annee: [2014-01-01, 2026-01-01]
+  contenu:
+    droit: >-
+      huit classes, de 10 à 80 points, aux montants de une à huit fois la classe 1 ; chaque
+      notaire est affecté chaque année dans la classe de ses produits : la moyenne des
+      produits de base de l'office des exercices N-4 à N-2, dans la limite de trois fois
+      celle du notariat, que des bornes en pourcentage de la moyenne du notariat rangent de
+      sorte que chaque classe réunisse environ le huitième des notaires en activité ; les six
+      premières années après le premier serment, la classe 1 sauf choix ; le notaire
+      assermenté avant 2014 ne monte que d'une classe par an vers sa classe d'affectation et
+      peut garder la sienne quand elle baisse, jusqu'en 2028 ; il paie la cotisation de sa
+      classe initiale, plus, à chaque montée, la cotisation de base des points ajoutés
+      multipliée par le coefficient de son âge à la date du changement, ou, à la baisse, la
+      cotisation initiale au prorata des classes ; le notaire assermenté depuis 2014 paie
+      les points de sa classe à 115 % du coût d'acquisition du point B
+    parametres:
+      classes: [1, 2, 3, 4, 5, 6, 7, 8]
+      points_par_classe: [10, 20, 30, 40, 50, 60, 70, 80]
+      multiples_de_la_classe_1: [1, 2, 3, 4, 5, 6, 7, 8]
+      classe_des_premieres_annees: 1
+      annees_apres_le_premier_serment: 6
+      produits_des_exercices: [-4, -2]
+      plafond_en_moyennes_du_notariat: 3
+      part_des_notaires_par_classe: 0.125
+      montee_par_an_des_assermentes_avant_2014: 1
+      affectation_systematique_des: 2029
+      coefficient_des_assermentes_depuis_2014: 1.15
+      coefficients_geles_a_leur_valeur_de: 2028
+    table:
+      fichier: legislation/cprn_coefficients_d_age_par_version.csv
+      lignes:
+        version: [decret_de_2013]
+      cle: age
+      valeur: coefficient
+    conditions: >-
+      les bornes des classes, que le conseil d'administration fixe, ne sont publiées
+      nulle part ; la correspondance des sept classes d'avant 2014 avec les huit de 2014
+      n'est écrite dans aucun texte lu
+  exemples:
+  - cprn_rapport_2024_point_b_2025
+- id: decret_de_2026
+  statut: lue
+  textes:
+  - id: LEGIARTI000054168089
+    article: >-
+      décret n° 49-578, article 2, rédaction du décret n° 2026-418 du 29 mai 2026,
+      article 2 (JORFARTI000054153399), depuis le 1er juillet 2026
+    en_vigueur: 2026-07-01
+    lu_le: 2026-11-24
+    citation: >-
+      « Le montant de la cotisation de la classe 1 de la section B, le taux de cotisation de
+      la section C ainsi que la valeur d'achat du point de la section C sont fixés
+      annuellement par décret sur proposition du conseil d'administration de la section
+      professionnelle des notaires. Les bornes de chaque classe de cotisation de la section
+      B sont déterminées par le conseil d'administration de la caisse de retraite des
+      notaires annuellement par référence à la moyenne des produits de base du notariat au
+      titre des trois années précédentes. Ces pourcentages sont fixés par le conseil
+      d'administration afin que chaque tranche regroupe environ 1/8e de la population en
+      activité. »
+  - id: LEGIARTI000054168078
+    article: décret n° 49-578, article 2-2, depuis le 1er juillet 2026
+    en_vigueur: 2026-07-01
+    lu_le: 2026-11-24
+    citation: >-
+      « I. - Les cotisations sont assises sur la moyenne des produits de base de l'office
+      des exercices (N - 4 à N - 2), dans la limite de trois fois la moyenne des produits de
+      base du notariat sur la même période. » ; « III. - Si une modification de la quote-part
+      dans les bénéfices […] modifie la classe d'affectation de la section B, en cours
+      d'année, le notaire peut demander par écrit […] à y être inscrit. La modification du
+      montant des cotisations ne sera effectuée qu'à partir du trimestre civil suivant »
+  - id: LEGIARTI000054168076
+    article: décret n° 49-578, article 2-3, depuis le 1er juillet 2026
+    en_vigueur: 2026-07-01
+    lu_le: 2026-11-24
+    citation: >-
+      « I. - Chaque notaire est affecté, au 1 er janvier de chaque année (n), dans la classe
+      de cotisation correspondant à la moyenne de ses produits de base pour les années N - 4
+      à N - 2 […]. Les notaires ont la possibilité de cotiser en classe 1 pendant les six
+      premières années suivant la date de leur première prestation de serment. II. - Par
+      dérogation au I, pour les notaires dont la première prestation de serment est
+      antérieure au 1 er janvier 2014 : 1° Le notaire dont la classe d'affectation de
+      l'exercice (N) est : a) Supérieure à celle de l'exercice précédent (N - 1), cotise dans
+      la classe immédiatement supérieure pour l'exercice (N) ; b) Inférieure à celle de
+      l'exercice précédent (N - 1), pourra conserver sa classe de l'exercice (N - 1) […]. A
+      partir de 2029, le notaire est systématiquement inscrit pour l'exercice (N) dans la
+      classe d'affectation correspondant aux produits de son étude. Le montant de la
+      cotisation de chaque notaire est déterminé en fonction de sa classe, de son âge à la
+      date de changement de classe et de sa date de prestation de serment, selon les
+      modalités définies à l'annexe 1 du présent décret. »
+  - id: LEGIARTI000054168098
+    article: décret n° 49-578, annexe 1, depuis le 1er juillet 2026
+    en_vigueur: 2026-07-01
+    lu_le: 2026-11-24
+    citation: >-
+      « ÂGE à la date de classement — COEFFICIENT de majoration à appliquer à la cotisation
+      de base de classement » : « 25 ans 1,000 » […] « 34 ans 1,013 » […] « 65 ans 1,681 »
+      […] « 95 ans et au-delà 0,519 »
+  - id: JORFARTI000054435995
+    article: >-
+      règlement d'assurance vieillesse complémentaire approuvé par l'arrêté du 10 juillet
+      2026, article 3
+    en_vigueur: 2026-07-18
+    publie_le: 2026-07-17
+    lu_le: 2026-11-24
+    citation: >-
+      « Au titre de la section B, il est attribué à chaque cotisant un nombre forfaitaire
+      annuel de points entre 10 et 80 en fonction de la classe de cotisation, dans les
+      conditions prévues à l'article 2 du décret n° 49-578 du 22 avril 1949 dans sa version
+      en vigueur à la date du calcul. »
+  nee_de: LEGIARTI000054168089
+  bornes:
+    revenu.annee: [2026-01-01, null]
+  contenu:
+    droit: >-
+      les règles de 2014, que le décret écrit désormais lui-même : huit classes de 10 à 80
+      points, la classe affectée au 1er janvier sur les produits des exercices N-4 à N-2,
+      dans la limite de trois fois la moyenne du notariat ; les bornes, fixées chaque année
+      par le conseil d'administration, réunissent chacune environ le huitième des notaires
+      en activité ; les dérogations des six premières années et des assermentés d'avant 2014
+      jusqu'en 2028 ; le montant de la classe 1 fixé chaque année par décret ; la cotisation
+      selon la classe, l'âge au changement de classe et la date du serment (annexe 1)
+    parametres:
+      classes: [1, 2, 3, 4, 5, 6, 7, 8]
+      points_par_classe: [10, 20, 30, 40, 50, 60, 70, 80]
+      multiples_de_la_classe_1: [1, 2, 3, 4, 5, 6, 7, 8]
+      classe_des_premieres_annees: 1
+      annees_apres_le_premier_serment: 6
+      produits_des_exercices: [-4, -2]
+      plafond_en_moyennes_du_notariat: 3
+      part_des_notaires_par_classe: 0.125
+      montee_par_an_des_assermentes_avant_2014: 1
+      affectation_systematique_des: 2029
+      coefficient_des_assermentes_depuis_2014: 1.15
+    table:
+      fichier: legislation/cprn_coefficients_d_age_par_version.csv
+      lignes:
+        version: [decret_de_2026]
+      cle: age
+      valeur: coefficient
+    conditions: >-
+      depuis le 1er juillet 2026, l'annexe 1 du décret ne porte que le tableau des
+      coefficients par âge : les 115 % du notaire assermenté depuis 2014 ne sont plus écrits
+      dans aucun texte lu, et la caisse les applique (plaquette 2026, rapport d'activité
+      2025) ; la classe de l'exercice 2026, affectée au 1er janvier, l'a été sous l'article 9
+      des statuts de 2017, de même règle ; aucun décret ne fixe dans l'index JORF le montant
+      de 2026, 2 791,20 €, que la caisse appelle
+  exemples:
+  - cprn_plaquette_2026_classe_1
+  - cprn_rapport_2025_point_b_2026
+  - cprn_classes_2026
+approximations:
+- version: [decret_de_1962, decret_de_1971, decret_de_1977, decret_de_1983, decret_de_2001, decret_de_2013, decret_de_2026]
+  regime: cprn_complementaire
+  ecart: >-
+    la section B n'est pas servie : le modèle ne porte au compte du régime ni ses points ni
+    sa cotisation, et ne sert que la section C ; le fichier du régime l'écrit (« LA SECTION B
+    N'EST PAS PORTÉE »), au motif que le choix de classe d'avant 2014 ne se devine pas et que
+    les bornes d'après 2014 ne sont pas publiées. Le texte oblige pourtant tout notaire en
+    exercice à une classe, la classe de base d'office faute de choix de 1962 à juin 1983,
+    la classe 1 ensuite, et range depuis 2014 les six
+    premières années en classe 1 : ces points-là ne dépendent d'aucun choix ni d'aucune
+    borne
+  effet: >-
+    exemple 1 de la préparation : un notaire assermenté en 2014, en classe 1 de 2014 à 2025,
+    a 120 points B, soit 2 132,52 € de pension annuelle au point de 2026 (17,7710 €), et a
+    payé 32 272,80 € de cotisations B ; le modèle ne lui en compte aucun. Non mesuré sur les
+    cas types
+effet: >-
+  tous les notaires libéraux : la section B fait 34,74 % de la cotisation moyenne de
+  30 469 € en 2023 (rapport d'activité 2023), soit 10 585 €, à côté des 46,06 % de la
+  section C ; en 2026, une année en classe 1 ouvre 10 points, 177,71 € de pension annuelle,
+  une année en classe 8, 80 points, 1 421,68 €
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-01-31
+  lectures:
+  - type: legifrance
+    reference: >-
+      décret n° 49-578, article 2 dans ses rédactions du 26 juin 1983, du 24 février 2001,
+      du 1er janvier 2005, du 1er janvier 2014 et du 1er juillet 2026 ; articles 2-1, 2-2,
+      2-3, 3-1, 3-2, 3-3 et annexes 1 et 2 du 1er juillet 2026, index LEGI au 23 novembre 2026
+    date: 2026-07-01
+  - type: jorf
+    reference: >-
+      décrets annuels des paramètres des complémentaires libérales, de n° 2002-1525 à
+      n° 2025-1076 (classe 1 de la section B, 2002 à 2025) ; décrets n° 2001-179, 2004-1142,
+      2013-1157 et 2026-418 ; arrêtés du 16 décembre 2013, du 31 mai 2017, du 29 novembre
+      2023 et du 10 juillet 2026, index JORF au 23 novembre 2026
+    date: 2026-07-17
+  - type: autre
+    reference: >-
+      IGAS, rapport n° 2012-110P sur la caisse de retraite des notaires, § 86 à 88 et
+      tableaux 4 et 5 (coût d'acquisition et valeur de service du point B de 2004 à 2012,
+      effectifs par classe de 2006 à 2011)
+    date: 2013-06-01
+  - type: autre
+    reference: >-
+      CPRN, rapports d'activité 2016 à 2025 (coût d'acquisition et valeur de service du
+      point B de 2015 à 2026 ; hausses de 2021, 2024 et 2025) ; le dernier, celui de 2025,
+      daté du 7 septembre 2026 par son fichier
+    date: 2026-09-07
+    url: https://cprn.fr/ma-caisse/les-publications-2/rapports-dactivite/
+  - type: autre
+    reference: >-
+      CPRN, page « Mes cotisations » (tableau des huit classes de 2026, image) et plaquette
+      « Votre parcours affilié » du congrès 2026, pages 4 et 5, datée du 5 juin 2026 par son
+      fichier
+    date: 2026-06-05
+    url: https://cprn.fr/je-suis-affilie/je-suis-actif/mes-cotisations/
+  lectures_divergentes:
+  - >-
+    la-retraite-en-clair.fr écrit « En 2024, le point B vaut 16,88 € » : c'est la valeur de
+    2023 ; la caisse l'a revalorisée de 3 % au 1er janvier 2024 (rapport d'activité 2023),
+    soit 17,3864 €, que 2025 recoupe (17,5950 € pour + 1,2 %)
+  a_relire:
+  - >-
+    le décret qui fixe le montant de la classe 1 de 2026 : l'article 2 l'exige chaque année
+    depuis le 1er juillet 2026, le décret n° 2025-1076 ne fixe que 2025 pour les notaires, et
+    l'index JORF au 23 novembre 2026 n'en porte aucun ; la caisse appelle 2 791,20 €
+  - >-
+    les 115 % des notaires assermentés depuis 2014 : écrits par l'annexe 1 des statuts de
+    2013 et de 2017, ils ne le sont plus dans le décret depuis le 1er juillet 2026, dont
+    l'annexe 1 ne porte que les coefficients par âge ; la caisse les applique en 2026
+  - >-
+    les bornes des classes depuis 2014 : le conseil d'administration les fixe en pourcentage
+    des produits moyens du notariat, sans les publier ; la règle du huitième, écrite dès
+    2013, permet de les estimer sur la loi des revenus des notaires (LISEZ-MOI de la
+    préparation)
+  - >-
+    les valeurs de service du point B de 2013, 2014 et 2020, et toutes celles d'avant 2004 ;
+    les montants de la classe 1 d'avant 2002 (le salaire minimum du clerc de troisième
+    catégorie, convention collective du notariat, index KALI non construit) ; le barème des
+    coefficients d'âge des statuts d'avant 2014
+textes_sans_effet:
+- id: JORFARTI000001097379
+  article: décret n° 2004-1142 du 20 octobre 2004, article 2
+  en_vigueur: 2005-01-01
+  motif: >-
+    il nomme « section B » la section des classes et réécrit la cotisation proportionnelle
+    en section C ; les sept classes et leurs points restent ceux de 2001
+- id: JORFARTI000048679350
+  article: statuts approuvés par l'arrêté du 29 novembre 2023
+  en_vigueur: 2024-01-01
+  motif: >-
+    il touche les âges, la minoration, la surcote et la majoration pour enfants
+    (`cprn_ages_decote_enfants`), ni la section B ni ses classes, qu'il ne nomme pas
+textes_a_rattacher:
+- id: LEGIARTI000054168091
+  article: décret n° 49-578, article 2-1, depuis le 1er juillet 2026
+  en_vigueur: 2026-07-01
+  change: >-
+    le conjoint collaborateur cotise le quart, ou sur option la moitié, de la cotisation du
+    notaire
+- id: LEGIARTI000054168087
+  article: décret n° 49-578, article 3-1, depuis le 1er juillet 2026
+  en_vigueur: 2026-07-01
+  change: >-
+    le notaire empêché d'exercer pour raison disciplinaire ou judiciaire peut être exonéré
+    de cotisation, et n'acquiert alors aucun point
+- id: LEGIARTI000054168085
+  article: décret n° 49-578, article 3-2 et annexe 2, depuis le 1er juillet 2026
+  en_vigueur: 2026-07-01
+  change: >-
+    le rachat des points rachetables au 31 décembre 2013, au dixième de la cotisation de base
+    de la classe 1 multiplié par le coefficient de rachat de l'annexe 2
+- id: LEGIARTI000054168081
+  article: décret n° 49-578, article 3-3, depuis le 1er juillet 2026
+  en_vigueur: 2026-07-01
+  change: >-
+    le notaire qui cotise volontairement après avoir cessé d'exercer le fait, en section B,
+    en classe 1
+code:
+  moteur: >-
+    la règle manque : le moteur ne porte au compte du régime cprn_complementaire que la
+    section C, 4,1 % des produits ramenés au revenu (`assiette_facteur_revenu`), convertie à
+    la liquidation par le rendement de `rendements_points.csv` ; aucune classe, aucun point
+    de section B. Elle entrera par le mécanisme des classes de la Cipav
+    (`cotisation_par_classes`), sur une seconde tranche du régime qui ait son propre prix du
+    point (LISEZ-MOI de la préparation)
+  javascript: >-
+    moteur/js/regimes.js : ClassesCotisation ; moteur/js/compte.js :
+    ConstructeurCompte._cotisationParClasses ; moteur/js/droit/acquerir.js : acquerir
+  parametres: >-
+    contenu.parametres de chaque version : classes, points_par_classe,
+    multiples_de_la_classe_1, classe_d_office, classe_des_premieres_annees,
+    annees_apres_le_premier_serment, produits_des_exercices,
+    plafond_en_moyennes_du_notariat, part_des_notaires_par_classe,
+    montee_par_an_des_assermentes_avant_2014, affectation_systematique_des,
+    coefficient_des_assermentes_depuis_2014, coefficients_geles_a_leur_valeur_de ;
+    legislation/cprn_coefficients_d_age_par_version.csv : version, age, coefficient
+  tests: [tests/test_sections_juridiques.py]
+historique:
+- >-
+  2026-11-24 — la fiche naît hors du dépôt, préparée dans les fichiers du projet pendant que
+  l'étape 7 de la note 0009 occupe les fichiers communs : les six rédactions de l'article 2
+  du décret n° 49-578, les décrets annuels de 2002 à 2025, les statuts de 2013 et de 2017,
+  le règlement de 2026 et les rapports de la caisse lus le même jour ; la règle reste à
+  porter.

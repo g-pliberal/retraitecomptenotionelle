@@ -1,0 +1,26 @@
+date: "2026-11-24"
+session: "action 191, régimes au format de la note 0009 : la section B de la complémentaire des notaires, préparée hors du dépôt"
+consulte: >-
+  L'index LEGI du dépôt, à jour au 23 novembre 2026 : décret n° 49-578, article
+  2 dans ses rédactions du 26 juin 1983 (LEGIARTI000006763853), du 24 février
+  2001 (…854), du 1er janvier 2005 (…855), du 1er janvier 2014
+  (LEGIARTI000028325795) et du 1er juillet 2026 (LEGIARTI000054168089), ses
+  articles 2-1 à 3-3 et annexes 1 et 2 de 2026. L'index JORF : les décrets
+  annuels de n° 2002-1525 à n° 2025-1076 (classe 1 de la section B), les
+  décrets n° 2001-179, 2004-1142, 2013-1157 et 2026-418, les statuts de 2013 et
+  de 2017, le règlement de 2026. Le rapport de l'IGAS n° 2012-110P (juin 2013),
+  les rapports d'activité de la CPRN de 2016 à 2025, sa plaquette et sa page
+  des cotisations de 2026. scripts/veille_droit.py.
+trouve: >-
+  Tout notaire en exercice cotise à une classe de la section B, la classe 1
+  d'office faute de choix jusqu'en 2013, la classe de ses produits depuis 2014,
+  la classe 1 les six premières années : 10 points par an en classe 1, 17,7710 €
+  le point en 2026. Le modèle n'en sert aucun. Le prix du point B est partout le
+  dixième de la classe 1 (2004 à 2026). Fiche, données et tests préparés dans
+  les fichiers du projet, architecture/cprn-complementaire/.
+reste: >-
+  Le décret du montant de 2026 (2 791,20 € appelés) ; les 115 % des assermentés
+  depuis 2014, que le décret n'écrit plus depuis le 1er juillet 2026 ; les
+  bornes des classes ; les valeurs du point B de 2013, 2014, 2020 et d'avant
+  2004 ; les montants d'avant 2002 ; les décrets de 1949 à 1983, au seul
+  fac-similé du Journal officiel.

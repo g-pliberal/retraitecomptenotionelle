@@ -1,0 +1,208 @@
+"""La section B de la complémentaire des notaires, recoupée à ses sources.
+
+Préparé le 24 novembre 2026 hors du dépôt (fichiers du projet,
+``architecture/cprn-complementaire/``). À l'intégration, ce fichier va dans
+``tests/`` et ses données sous ``data/reference/`` : lancé avant qu'elles y
+soient, il échoue faute d'elles, ce qui est son rouge ; il passe quand elles y
+sont. Chaque valeur attendue vient d'un texte ou d'une publication de la
+caisse, jamais de ce que rend le moteur :
+
+- le décret n° 49-578, article 2 (classes, points et multiples), et son
+  annexe 1 depuis le 1er juillet 2026 (coefficients d'âge) ;
+- les décrets annuels (montant de la classe 1) ;
+- l'IGAS, rapport n° 2012-110P, tableau 4 (coût d'acquisition du point B de
+  2004 à 2012) ;
+- les rapports d'activité de la caisse (coût d'acquisition et valeur de
+  service du point B depuis 2015), sa plaquette et sa page des cotisations
+  de 2026.
+"""
+
+from __future__ import annotations
+
+import csv
+import os
+from pathlib import Path
+
+import pytest
+import yaml
+
+ICI = Path(__file__).resolve().parent
+DEPOT = Path(os.environ.get("DEPOT_RETRAITE", ICI.parent))
+
+
+def _chemin(dans_le_depot: str, prepare: str) -> Path:
+    """Le fichier dans le dépôt une fois intégré, sinon celui de la
+    préparation, à côté de ce test."""
+    for chemin in (DEPOT / dans_le_depot, ICI / prepare):
+        if chemin.exists():
+            return chemin
+    pytest.fail(f"{dans_le_depot} manque : la section B n'est pas encore dans le dépôt")
+
+
+def _csv(chemin: Path) -> list[dict]:
+    lignes = [l for l in chemin.read_text(encoding="utf-8").splitlines() if not l.startswith("#")]
+    return list(csv.DictReader(lignes))
+
+
+@pytest.fixture(scope="module")
+def fiche() -> dict:
+    chemin = _chemin("data/reference/regles/cprn_section_b_classes.yaml", "cprn_section_b_classes.yaml")
+    return yaml.safe_load(chemin.read_text(encoding="utf-8"))
+
+
+@pytest.fixture(scope="module")
+def parametres() -> dict[int, dict]:
+    chemin = _chemin("data/reference/regimes/cprn_section_b_parametres.csv", "cprn_section_b_parametres.csv")
+    return {int(l["annee"]): l for l in _csv(chemin)}
+
+
+@pytest.fixture(scope="module")
+def coefficients() -> dict[str, dict[int, float]]:
+    chemin = _chemin("data/reference/legislation/cprn_coefficients_d_age_par_version.csv",
+                     "cprn_coefficients_d_age_par_version.csv")
+    tables: dict[str, dict[int, float]] = {}
+    for l in _csv(chemin):
+        tables.setdefault(l["version"], {})[int(l["age"])] = float(l["coefficient"])
+    return tables
+
+
+def _version(fiche: dict, nom: str) -> dict:
+    (version,) = [v for v in fiche["versions"] if v["id"] == nom]
+    return version
+
+
+# --- Les classes, au texte -------------------------------------------------
+
+@pytest.mark.parametrize("version, points", [
+    # Fac-similés du Journal officiel, lus le 29 novembre 2026 : « une des cinq classes […]
+    # Classe de base […] cinq points […] Classe n° 4 […] quarante points » (19 avril 1962) ;
+    # « une des six classes […] Classe n° 6 […] soixante points » (20 juin 1971) ; « une des
+    # sept classes […] Classe n° 8 […] quatre-vingts points » (5 avril 1977).
+    ("decret_de_1962", [5, 10, 20, 30, 40]),
+    ("decret_de_1971", [5, 10, 20, 30, 40, 60]),
+    ("decret_de_1977", [5, 10, 20, 30, 40, 60, 80]),
+    # « Classe de base : […] cinq points » ; « Classe n° 1 : […] dix points » (1983) ;
+    # « La classe 0 ouvre droit annuellement à 5 points » (2001, 2005).
+    ("decret_de_1983", [5, 10, 20, 30, 40, 60, 80]),
+    ("decret_de_2001", [5, 10, 20, 30, 40, 60, 80]),
+    # « La classe 1 ouvre droit annuellement à 10 points de retraite. […] La
+    # classe 8 ouvre droit annuellement à 80 points de retraite. » (2014, 2026)
+    ("decret_de_2013", [10, 20, 30, 40, 50, 60, 70, 80]),
+    ("decret_de_2026", [10, 20, 30, 40, 50, 60, 70, 80]),
+])
+def test_chaque_classe_ouvre_les_points_que_le_texte_lui_donne(fiche, version, points):
+    contenu = _version(fiche, version)["contenu"]["parametres"]
+    assert contenu["points_par_classe"] == points
+    # Le montant de chaque classe est celui de la classe 1 au prorata des points :
+    # « respectivement égaux à 2,3,4,5,6,7 et 8 fois » (2014), « la moitié dudit
+    # salaire » pour la classe de base (1983).
+    assert [10 * m for m in contenu["multiples_de_la_classe_1"]] == points
+
+
+def test_faute_de_choix_le_notaire_est_en_classe_de_base_jusqu_en_1983(fiche):
+    """« rangé d'office dans la classe de base » (décret n° 62-502, JO du 19 avril
+    1962, que les décrets de 1971 et de 1977 ne touchent pas) ; le décret n° 83-519
+    (JO du 26 juin 1983) en fait la classe n° 1."""
+    for nom in ("decret_de_1962", "decret_de_1971", "decret_de_1977"):
+        assert _version(fiche, nom)["contenu"]["parametres"]["classe_d_office"] == 0
+
+
+def test_faute_de_choix_le_notaire_est_en_classe_1(fiche):
+    """« rangé d'office dans la classe n° 1 » (1983 à 2013) ; « inscrits en
+    classe 1 sauf choix » les six premières années depuis 2014."""
+    for nom in ("decret_de_1983", "decret_de_2001"):
+        assert _version(fiche, nom)["contenu"]["parametres"]["classe_d_office"] == 1
+    for nom in ("decret_de_2013", "decret_de_2026"):
+        parametres = _version(fiche, nom)["contenu"]["parametres"]
+        assert (parametres["classe_des_premieres_annees"],
+                parametres["annees_apres_le_premier_serment"]) == (1, 6)
+
+
+def test_avant_1962_il_n_y_a_pas_de_section_b(fiche):
+    assert _version(fiche, "sans_section_b")["contenu"]["parametres"]["points_par_classe"] == []
+
+
+# --- Les montants et le prix du point --------------------------------------
+
+def test_le_prix_du_point_b_est_le_dixieme_de_la_classe_1(parametres):
+    """La classe 1 ouvre dix points : son montant est dix fois le coût
+    d'acquisition du point B, partout où l'un et l'autre sont publiés —
+    l'IGAS de 2004 à 2012 (142,72 € à 194,44 €), la caisse depuis 2015."""
+    publies = {a: l for a, l in parametres.items() if not l["source_cout"].startswith("dixième")}
+    assert set(publies) == {2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012,
+                            2015, 2016, 2017, 2018, 2019, 2022, 2023, 2025, 2026}
+    for annee, ligne in publies.items():
+        assert float(ligne["cout_acquisition_b"]) == pytest.approx(
+            float(ligne["montant_classe_1"]) / 10, abs=0.005), annee
+
+
+@pytest.mark.parametrize("annee, montant", [
+    (2002, 1298.90), (2012, 1944.40), (2014, 2060.40), (2018, 2190.00),
+    (2019, 2270.00), (2025, 2758.10), (2026, 2791.20)])
+def test_le_montant_de_la_classe_1_est_celui_du_decret(parametres, annee, montant):
+    """Décrets n° 2002-1525 (« Section B classe 1 : 1 298,90 EUR »), 2012-478,
+    2014-1639, 2018-1033 et 2019-1484 (qui remplacent les montants de 2018 et
+    2019 du n° 2017-730 et du n° 2018-1033), 2025-1076 ; 2026, la caisse."""
+    assert float(parametres[annee]["montant_classe_1"]) == montant
+
+
+def test_les_huit_classes_de_2026_sont_celles_que_la_caisse_appelle(fiche, parametres):
+    """La page « Mes cotisations » de la caisse, 2026 : « 1 2 791,20 € 10 » …
+    « 8 22 329,60 € 80 », hors coefficient d'âge."""
+    publiees = [2791.20, 5582.40, 8373.60, 11164.80, 13956.00, 16747.20, 19538.40, 22329.60]
+    classe_1 = float(parametres[2026]["montant_classe_1"])
+    multiples = _version(fiche, "decret_de_2026")["contenu"]["parametres"]["multiples_de_la_classe_1"]
+    assert [round(m * classe_1, 2) for m in multiples] == publiees
+
+
+@pytest.mark.parametrize("annee, un_point", [(2025, 317.18), (2026, 320.99)])
+def test_le_point_du_notaire_assermente_depuis_2014_coute_115_pour_cent(fiche, parametres,
+                                                                        annee, un_point):
+    """Rapports d'activité 2024 et 2025 : « 1 point = 317,18 € » et « 1 point
+    = 320,99 € pour un notaire dont le coefficient d'âge est de 1,15 » ;
+    plaquette 2026 : « en classe 1 […] 3 209,88 € par an, avec un coefficient
+    d'âge de 1,15 »."""
+    coefficient = _version(fiche, "decret_de_2026")["contenu"]["parametres"][
+        "coefficient_des_assermentes_depuis_2014"]
+    cout = float(parametres[annee]["cout_acquisition_b"])
+    assert round(cout * coefficient, 2) == un_point
+    if annee == 2026:
+        assert round(10 * cout * coefficient, 2) == 3209.88
+
+
+# --- La valeur de service ----------------------------------------------------
+
+def test_la_valeur_de_service_suit_les_hausses_que_la_caisse_publie(parametres):
+    """2024 : + 3 % sur 16,88 € (rapport 2023) ; 2025 : + 1,2 %, « 17,5950 € »
+    (rapport 2024) ; 2026 : + 1,0 %, « 17,7710 € » (rapport 2025)."""
+    from decimal import ROUND_HALF_UP, Decimal
+
+    def au_dix_millieme(x: Decimal) -> Decimal:
+        # La caisse publie la valeur à quatre décimales.
+        return x.quantize(Decimal("0.0001"), rounding=ROUND_HALF_UP)
+
+    valeur = {a: Decimal(l["valeur_service_b"]) for a, l in parametres.items() if l["valeur_service_b"]}
+    assert valeur[2024] == au_dix_millieme(Decimal("16.88") * Decimal("1.03"))
+    assert valeur[2024] == au_dix_millieme(Decimal("17.5950") / Decimal("1.012"))
+    assert valeur[2026] == au_dix_millieme(valeur[2025] * Decimal("1.010"))
+    # Les années introuvables restent vides : rien n'y est deviné.
+    assert {2013, 2014, 2020} & set(valeur) == set()
+
+
+def test_une_annee_en_classe_1_vaut_dix_points_de_pension(parametres):
+    """L'exemple 1 de la préparation : six premières années en classe 1,
+    60 points, servis au point de 2026."""
+    assert round(60 * float(parametres[2026]["valeur_service_b"]), 2) == 1066.26
+
+
+# --- Les coefficients d'âge --------------------------------------------------
+
+def test_les_coefficients_d_age_de_2026_sont_ceux_de_2013(coefficients):
+    """L'annexe 1 du décret (2026) reprend le tableau des statuts de 2013 :
+    « 25 ans 1,000 », « 34 ans 1,013 », « 65 ans 1,681 », « 95 ans et au-delà
+    0,519 »."""
+    assert coefficients["decret_de_2026"] == coefficients["decret_de_2013"]
+    table = coefficients["decret_de_2026"]
+    assert sorted(table) == list(range(25, 96))
+    assert (table[25], table[33], table[34], table[65], table[95]) == (1.0, 1.0, 1.013, 1.681, 0.519)
+    assert max(table, key=table.get) == 65

@@ -1897,6 +1897,11 @@ def _rendu(droit, *appel, parametres=None):
 
 
 # Les grandeurs qu'un relevé entier mesure sur le résultat de la liquidation.
+#: Les grandeurs de la section B des notaires, que le moteur ne porte pas
+#: encore : sa mesure dit alors ce qui suit, et l'exemple entre en écart connu.
+GRANDEURS_DE_LA_SECTION_B = {"cotisation_section_b", "classes_section_b", "point_section_b"}
+SECTION_B_NON_PORTEE = "section B non portée par le moteur"
+
 GRANDEURS_DU_RESULTAT = {"trimestres_valides", "trimestres_requis", "taux_liquidation",
                          "pension_base_sur_sam"}
 
@@ -2298,6 +2303,22 @@ def _mesurer(exemple: dict, carriere, resultat, cle: str, droit=droit_et_fige):
         return {regime: _rendu(droit, "liquider.valeur_du_point", pont.MOTEUR, regime,
                                carriere.date_liquidation)[0]
                 for regime in exemple["attendu"][cle]}
+    if cle in GRANDEURS_DE_LA_SECTION_B:
+        # La section B des notaires (fiche `cprn_section_b_classes`) : les
+        # points que le moteur crédite au notaire sous un code de la CPRN,
+        # l'année de l'exemple — il n'en crédite aujourd'hui aucun, ni de
+        # section B ni de section C. Tant qu'il n'en crédite aucun, la grandeur
+        # ne se mesure pas, et l'exemple entre en écart connu ; le jour où il
+        # en crédite, sous quelque nom que ce soit, l'oracle le dit et
+        # réclame la mesure de la grandeur.
+        annee = int(exemple["attendu"][cle]["annee"])
+        portes = {code for code, a, points, _ in _rendu(
+            droit, "releve.construire.droits.points", pont.MOTEUR, carriere)
+            if a == annee and points > 0 and code.startswith("cprn")}
+        if not portes:
+            return SECTION_B_NON_PORTEE
+        raise AssertionError(f"le moteur crédite des points de la CPRN ({sorted(portes)}) : "
+                             f"apprendre à l'oracle à mesurer {cle}")
     if cle == "points_de_l_annee":
         # Les points qu'un salaire de l'année acquiert, tels que la fédération
         # les calcule dans ses guides : l'exemple donne le salaire de l'année
@@ -2849,7 +2870,7 @@ def test_le_temoin_des_exemples_officiels_est_source():
             "CAVAMAC", "Cour des comptes", "SRE", "COR", "CNRACL", "CNIEG",
             "Agirc-Arrco", "CRPCEN", "CLEISS", "Direction de la sécurité sociale",
             "Union Retraite", "Audiens", "Ircantec", "ERAFP", "Cipav", "RSI", "CAVP",
-            "CRPN",
+            "CRPN", "CPRN",
         ), exemple["id"]
         assert len(source["reference"].split()) >= 4, exemple["id"]
         assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", source["verifie_le"]), exemple["id"]

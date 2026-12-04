@@ -1,0 +1,53 @@
+# Section B des notaires : montant de la classe 1, coût d'acquisition et
+# valeur de service du point B, exercice par exercice
+# ---------------------------------------------------------------------
+# Préparé le 24 novembre 2026 hors du dépôt (fiche `cprn_section_b_classes`).
+#
+# montant_classe_1 : la cotisation annuelle de la classe 1 (10 points), hors
+#   coefficient d'âge, que fixe le décret annuel des paramètres des
+#   complémentaires libérales (`texte_montant`, lu dans l'index JORF le 24
+#   novembre 2026). 2018 et 2019 : le décret n° 2017-730 avait fixé 2 161,40 €
+#   (JORFARTI000034579627) et le n° 2018-1033 2 240 € (JORFARTI000037646713) ;
+#   les décrets suivants les remplacent, et la caisse a appelé 219 € et 227 €
+#   le point (rapports d'activité 2017 et 2018). 2026 : aucun décret dans
+#   l'index JORF au 23 novembre 2026 ; 2 791,20 € est le montant que la
+#   caisse appelle (page « mes cotisations », plaquette 2026, rapport
+#   d'activité 2025 : 279,12 € le point).
+# cout_acquisition_b : le prix d'un point B hors coefficient d'âge. Il vaut
+#   partout le dixième du montant de la classe 1, à l'euro près : publié par
+#   l'IGAS de 2004 à 2012 et par la caisse de 2015 à 2026 (la colonne
+#   `source_cout`), le dixième du décret ailleurs.
+# valeur_service_b : la pension annuelle d'un point B, au 1er janvier.
+#   2021 se déduit de 2022 et de sa hausse publiée (16,38 € ; + 0,61 %) ;
+#   2024, de 2023 et de sa hausse (16,88 € ; + 3 %), que 2025 recoupe
+#   (17,5950 € ; + 1,2 %). Vide : introuvable (2013, 2014, 2020, avant 2004).
+# fiabilite : certifiee, lu chez la caisse qui le décide ; haute, la caisse
+#   citée par l'IGAS, ou déduit de deux chiffres publiés qui concordent ;
+#   estimee, déduit d'un seul. Les pages sont celles du fichier PDF de la
+#   caisse (cprn.fr, rubrique « Rapports d'activité »), lu le 24 novembre 2026.
+annee,montant_classe_1,texte_montant,decret,cout_acquisition_b,source_cout,valeur_service_b,fiabilite_valeur,source_valeur
+2002,1298.90,JORFARTI000001081999,n° 2002-1525,129.89,dixième du décret,,,
+2003,1370.40,JORFARTI000002053724,n° 2003-1214,137.04,dixième du décret,,,
+2004,1427.20,JORFARTI000001864894,n° 2004-1095,142.72,IGAS RM2012-110P tableau 4,13.56,haute,IGAS RM2012-110P tableau 4 (source CRN)
+2005,1487.60,JORFARTI000001297264,n° 2005-1683,148.76,IGAS RM2012-110P tableau 4,13.78,haute,IGAS RM2012-110P tableau 4 (source CRN)
+2006,1550.80,JORFARTI000001858386,n° 2006-1579,155.08,IGAS RM2012-110P tableau 4,14.02,haute,IGAS RM2012-110P tableau 4 (source CRN)
+2007,1614.40,JORFARTI000001859261,n° 2007-1437,161.44,IGAS RM2012-110P tableau 4,14.24,haute,IGAS RM2012-110P tableau 4 (source CRN)
+2008,1675.60,JORFARTI000019907079,n° 2008-1303,167.56,IGAS RM2012-110P tableau 4,14.48,haute,IGAS RM2012-110P tableau 4 (source CRN)
+2009,1737.60,JORFARTI000021527908,n° 2009-1635,173.76,IGAS RM2012-110P tableau 4,14.68,haute,IGAS RM2012-110P tableau 4 (source CRN)
+2010,1782.80,JORFARTI000022941456,n° 2010-1253,178.28,IGAS RM2012-110P tableau 4,14.72,haute,IGAS RM2012-110P tableau 4 (source CRN)
+2011,1854.00,JORFARTI000024192274,n° 2011-674,185.40,IGAS RM2012-110P tableau 4,14.92,haute,IGAS RM2012-110P tableau 4 (source CRN)
+2012,1944.40,JORFARTI000025687504,"n° 2012-478, art. 1",194.44,IGAS RM2012-110P tableau 4,15.14,haute,IGAS RM2012-110P tableau 4 (source CRN)
+2013,2020.00,JORFARTI000028253988,"n° 2013-1081, art. 1",202.00,dixième du décret,,,
+2014,2060.40,JORFARTI000029965978,"n° 2014-1639, art. 1",206.04,dixième du décret,,,
+2015,2100.00,JORFARTI000031733605,"n° 2015-1802, art. 1",210.00,CPRN rapport d'activité 2016 p. 18,15.60,certifiee,CPRN rapport d'activité 2016 p. 18
+2016,2115.80,JORFARTI000031733606,"n° 2015-1802, art. 2",211.58,CPRN rapport d'activité 2016 p. 18,15.60,certifiee,CPRN rapport d'activité 2016 p. 18
+2017,2140.00,JORFARTI000034579624,"n° 2017-730, art. 1",214.00,CPRN rapport d'activité 2017 p. 16,15.60,certifiee,CPRN rapports d'activité 2016 et 2017
+2018,2190.00,JORFARTI000037646709,"n° 2018-1033, art. 1",219.00,CPRN rapport d'activité 2017 p. 16,15.72,certifiee,CPRN rapports d'activité 2017 et 2018
+2019,2270.00,JORFARTI000039684598,"n° 2019-1484, art. 1",227.00,CPRN rapport d'activité 2018 p. 25,16.00,certifiee,CPRN rapport d'activité 2018 p. 25
+2020,2335.00,JORFARTI000042760102,"n° 2020-1738, art. 4",233.50,"dixième du décret (rapport 2020 : + 2,86 %)",,,
+2021,2370.00,JORFARTI000043798498,"n° 2021-945, art. 4",237.00,"dixième du décret (rapport 2021 : 242 € = + 2,11 %)",16.28,estimee,16.38 / 1.0061 (CPRN rapport d'activité 2021 p. 29)
+2022,2420.00,JORFARTI000046792893,"n° 2022-1633, art. 7",242.00,CPRN rapport d'activité 2021 p. 29,16.38,certifiee,CPRN rapport d'activité 2021 p. 29
+2023,2600.00,JORFARTI000048729109,"n° 2023-1351, art. 6",260.00,CPRN rapport d'activité 2022 p. 25,16.88,certifiee,CPRN rapport d'activité 2022 p. 25
+2024,2704.00,JORFARTI000050854377,"n° 2024-1214, art. 6",270.40,"dixième du décret (rapport 2024 : 275,81 € = + 2 %)",17.3864,haute,16.88 × 1.03 (rapport d'activité 2023 p. 17) = 17.5950 / 1.012 (rapport d'activité 2024 p. 13)
+2025,2758.10,JORFARTI000052565553,"n° 2025-1076, art. 12",275.81,CPRN rapport d'activité 2024 p. 13,17.5950,certifiee,CPRN rapport d'activité 2024 p. 13
+2026,2791.20,,aucun décret trouvé ; montant appelé par la caisse,279.12,CPRN rapport d'activité 2025 p. 13,17.7710,certifiee,CPRN rapport d'activité 2025 p. 13

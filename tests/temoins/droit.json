@@ -623,6 +623,12 @@
   ],
   "rendu": "38e0f4b2087b3db7"
  },
+ "08d161ee0a913390": {
+  "fonctions": [
+   "calendrier.origine_des_ages"
+  ],
+  "rendu": "b100282c44966e4a"
+ },
  "08d93f77285fb8d5": {
   "fonctions": [
    "scenario_actuel.calculer"
@@ -696,6 +702,13 @@
    "liquider.salaire_de_reference"
   ],
   "rendu": "8c30eec5efd80e8d"
+ },
+ "09950cda54e84c43": {
+  "fonctions": [
+   "scenario_actuel.calculer",
+   "simulateur.carriere_simple"
+  ],
+  "rendu": "2c45ad2eec253124"
  },
  "09c5e35de4bc243c": {
   "fonctions": [
@@ -2753,6 +2766,12 @@
    "scenario_actuel.calculer"
   ],
   "rendu": "b1a6d262ea419a47"
+ },
+ "25e261bb1c87908c": {
+  "fonctions": [
+   "calendrier.origine_des_ages"
+  ],
+  "rendu": "ffa31c6ab793b021"
  },
  "25eaa338f505b021": {
   "fonctions": [
@@ -12978,6 +12997,13 @@
   ],
   "rendu": "65605a8acd809f85"
  },
+ "a4903072838de89a": {
+  "fonctions": [
+   "scenario_actuel.calculer",
+   "simulateur.carriere_simple"
+  ],
+  "rendu": "499dd4080e5b52ee"
+ },
  "a496093a52bbc65a": {
   "fonctions": [
    "calendrier.en_mois"
@@ -15928,6 +15954,12 @@
   ],
   "rendu": "a8617442ffc040b4"
  },
+ "c92fea5f9058c46e": {
+  "fonctions": [
+   "releve.construire.droits.points"
+  ],
+  "rendu": "45ef15c6902bd88b"
+ },
  "c93a6ac08f05f624": {
   "fonctions": [
    "scenario_actuel.calculer"
@@ -18539,6 +18571,12 @@
    "simulateur.carriere_releve"
   ],
   "rendu": "db357e63d2740bcc"
+ },
+ "eb29c84cf97490bb": {
+  "fonctions": [
+   "releve.construire.droits.points"
+  ],
+  "rendu": "0bef83eb48a1fbe5"
  },
  "eb4dba4a1d3093fd": {
   "fonctions": [
