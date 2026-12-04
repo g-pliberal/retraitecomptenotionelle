@@ -1115,3 +1115,31 @@ def test_avant_le_1er_juillet_1984_l_inapte_recoit_ses_droits_d_avant_1973_a_soi
     assert inapte.montant > 0 and "coefficient" not in inapte.detail, inapte.detail
     autre = _pension(_actuel(saisies, **champs), regime)
     assert autre.date_effet == "1983-04-01"
+
+
+@pytest.mark.parametrize("statut, regime", [("artisan", "cancava_avant_1973"),
+                                            ("commercant", "organic_avant_1973")])
+def test_l_ancien_prisonnier_recoit_ses_droits_d_avant_1973_a_l_age_de_sa_captivite(
+        saisies, statut, regime):
+    """Décret n° 74-434 du 15 mai 1974 (JO du 16 mai, p. 5257), article 2 :
+    les avantages des décrets n° 74-432 et 74-433 (article 2-1 des décrets
+    n° 64-993 et 66-247) sont alloués « à partir de : […] Soixante-deux ans
+    pour ceux dont la durée de captivité et des services militaires en temps de
+    guerre a été de trente à quarante et un mois » ; en 1974, 1975 et 1976,
+    pas avant « Soixante-trois ans […] en 1974 ; Soixante deux ans […] en
+    1975 ; Soixante et un ans […] en 1976 » (II). Né en mars 1915, parti à
+    soixante-deux ans en avril 1977 après trente mois de captivité : ses droits
+    d'avant 1973 dès son départ, et non à soixante-cinq ans. Né en mars 1912,
+    parti à soixante-deux ans en avril 1974 après cinquante-quatre mois : en
+    1974, il lui fallait soixante-trois ans ; en 1975, soixante-deux, qu'il a :
+    ses droits entrent en jouissance le 1er janvier 1975, l'année d'entrée en
+    jouissance décidant du plancher."""
+    def pension(naissance, liquidation, mois):
+        champs = {"naissance": naissance, "statut": statut, "debut": "1950-03",
+                  "liquidation": liquidation, **({"guerre": str(mois)} if mois else {})}
+        return _pension(_actuel(saisies, **champs), regime)
+    prisonnier = pension("1915-03-15", "1977-04", 30)
+    assert prisonnier.date_effet is None
+    assert prisonnier.montant > 0 and "coefficient" not in prisonnier.detail
+    assert pension("1915-03-15", "1977-04", 0).date_effet == "1980-04-01"
+    assert pension("1912-03-15", "1974-04", 54).date_effet == "1975-01-01"

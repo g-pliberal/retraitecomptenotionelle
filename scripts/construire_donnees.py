@@ -1094,6 +1094,10 @@ def _regles_des_sections(p) -> dict:
             p.carriere_longue_minoree_depuis_l_age,
         # L'inapte de la CAVOM depuis 2025, ouvert à 62 ans.
         "age_ouverture_de_l_inapte": p.age_ouverture_de_l_inapte,
+        "age_ouverture_des_anciens_combattants": (
+            None if p.age_ouverture_des_anciens_combattants is None
+            else {str(annee): age for annee, age
+                  in sorted(p.age_ouverture_des_anciens_combattants.items())}),
         # La pension servie au premier jour du trimestre civil qui suit : la
         # CAVOM, la CARPIMKO, la CAVP, la CARMF depuis le 18 juillet 2026.
         "effet_au_trimestre_civil": (list(p.effet_au_trimestre_civil)

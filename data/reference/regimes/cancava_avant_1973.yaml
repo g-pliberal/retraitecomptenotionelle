@@ -82,6 +82,9 @@ liquidation:
     au: 1984-07-01
     age_ouverture: 65
     age_ouverture_de_l_inapte: 60
+    # Décret n° 74-434, article 2 : l'âge du palier de la captivité, pas avant
+    # 63 ans en 1974, 62 en 1975, 61 en 1976.
+    age_ouverture_des_anciens_combattants: {1974: 63, 1975: 62, 1976: 61, 1977: 60}
     age_taux_plein: 65
     duree_requise_trimestres: null
     taux_plein: 1.0
@@ -100,7 +103,11 @@ liquidation:
       être antérieure au soixante-cinquième anniversaire »), hors les anciens
       combattants et prisonniers de guerre, servis sans abattement entre
       soixante et soixante-cinq ans depuis 1974 (article 2-1 des décrets n°
-      64-993 et n° 66-247, décret n° 74-434), que la ligne ne sait pas. Qui
+      64-993 et n° 66-247, décret n° 74-434), à l'âge du palier de leur
+      captivité, pas avant 63 ans en 1974, 62 en 1975, 61 en 1976
+      (`age_ouverture_des_anciens_combattants`, JO du 16 mai 1974, p.
+      5257 ; l'évadé et le rapatrié pour maladie, à soixante ans, non
+      distingués). Qui
       part plus tôt les reçoit à soixante-cinq ans, ou le 1er juillet 1984 si
       la ligne suivante les lui ouvre d'abord. L'inapte les reçoit à soixante
       ans (`age_ouverture_de_l_inapte`). Ce que la ligne ne sait pas : le

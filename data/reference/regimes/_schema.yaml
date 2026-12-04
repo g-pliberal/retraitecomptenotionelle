@@ -799,6 +799,21 @@ champs_periode:
       article 20). `null` : aucune.
     defaut: null
 
+  age_ouverture_des_anciens_combattants:
+    description: >-
+      Table de l'année de la date d'effet à un âge : la section ouvre ses
+      droits à l'ancien combattant titulaire de la carte ou à l'ancien
+      prisonnier de guerre à l'âge du palier de ses mois de captivité et de
+      services militaires en temps de guerre (fiche
+      `taux_plein_anciens_combattants_prisonniers`, à la date d'effet), au
+      plus tôt à l'âge de la dernière année de la table qui ne suit pas
+      celle de la date d'effet — droits d'avant 1973 des artisans et des
+      commerçants : « Soixante-trois ans, si l'entrée en jouissance de la
+      prestation se situe en 1974 ; Soixante deux ans […] en 1975 ; Soixante
+      et un ans […] en 1976 » (décret n° 74-434, article 2). `null` : rien de
+      propre à ces assurés.
+    defaut: null
+
   age_ouverture_de_l_inapte:
     description: >-
       Âge auquel la section ouvre ses droits à l'affilié reconnu inapte au

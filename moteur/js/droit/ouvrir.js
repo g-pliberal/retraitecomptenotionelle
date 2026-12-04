@@ -1052,7 +1052,53 @@ export function ageOuverture(moteur, periode, carriere, invaliditeComprise = tru
   if (ageDeLInapte !== null && carriere.inaptitude) {
     age = Math.min(age, ageDeLInapte);
   }
+  const prisonnier = ageDeLAncienCombattant(moteur, periode, carriere);
+  if (prisonnier !== null) {
+    age = Math.min(age, prisonnier);
+  }
   return age;
+}
+
+/**
+ * L'âge où la section ouvre ses droits à l'ancien prisonnier ou combattant
+ * (`age_ouverture_des_anciens_combattants`), ou `null` : celui du premier mois
+ * où il a l'âge du palier de ses mois de guerre et celui que la table donne à
+ * l'année de ce mois, l'année d'« entrée en jouissance » (décret n° 74-434,
+ * article 2). L'artisan né en mars 1915, trente mois de captivité, reçoit ses
+ * droits d'avant 1973 à soixante-deux ans en 1977 ; né en mars 1912, avec
+ * cinquante-quatre mois, il lui faut soixante-trois ans en 1974, soixante-deux
+ * en 1975 : le 1er janvier 1975.
+ */
+export function ageDeLAncienCombattant(moteur, periode, carriere) {
+  const table = periode.age_ouverture_des_anciens_combattants ?? null;
+  const date = dateDEffet(carriere);
+  if (table === null || date === null || !(carriere.moisDeGuerre > 0)) {
+    return null;
+  }
+  const regle = moteur.fichesDatees.regle(categories.FICHE_DES_ANCIENS_COMBATTANTS, date);
+  if (!regle || !regle.existe) {
+    return null;
+  }
+  // Les paliers seuls : le plancher de l'année est celui de la table, non
+  // celui que la version de 1974 écrit pour le régime général.
+  const palier = categories.ageDesAnciensCombattants(moteur,
+    { ...regle, age_minimum: undefined }, carriere, carriere.moisDeGuerre);
+  if (palier === null) {
+    return null;
+  }
+  const annees = Object.keys(table).map(Number).sort((x, y) => x - y);
+  const origine = carriere.origineDesAges.rang;
+  for (const [k, debut] of annees.entries()) {
+    const fin = k + 1 < annees.length ? annees[k + 1] : null;
+    const age = Math.max(palier, Number(table[debut]));
+    // Le premier mois de l'année où cet âge est atteint, s'il tombe avant
+    // l'année suivante de la table.
+    const rang = Math.max(new DateMois(debut, 1).rang, origine + Math.ceil(age * MOIS_PAR_AN - 1e-9));
+    if (fin === null || rang < new DateMois(fin, 1).rang) {
+      return (rang - origine) / MOIS_PAR_AN;
+    }
+  }
+  return null;
 }
 
 /** La fiche de l'âge des emplois classés de la Banque de France (articles 26 et 72). */

@@ -998,6 +998,12 @@ class PeriodeRegime:
     #: L. 643-4 », écrivent les statuts de la CAVOM depuis le 1er janvier 2025
     #: (article 14, 1°). ``None`` : l'inapte attend l'âge de sa génération.
     age_ouverture_de_l_inapte: float | None = None
+    #: L'ÂGE DE L'ANCIEN PRISONNIER OU COMBATTANT : la section ouvre ses droits
+    #: à l'âge du palier de sa captivité (fiche
+    #: ``taux_plein_anciens_combattants_prisonniers``), au plus tôt à l'âge que
+    #: la table donne pour l'année de la date d'effet, la dernière année écrite
+    #: qui la précède (décret n° 74-434, article 2). ``None`` : rien de propre.
+    age_ouverture_des_anciens_combattants: dict[int, float] | None = None
     #: BORNES EN EUROS, ANNÉE PAR ANNÉE : celle que le régime fixe lui-même
     #: chaque année, et qui ne suit ni le plafond de la Sécurité sociale ni un
     #: montant figé. C'est le plafond propre de la première tranche du RCI de
@@ -2755,6 +2761,11 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
     "age_ouverture_de_l_inapte": lambda p, lieu: (
         None if p.get("age_ouverture_de_l_inapte") is None
         else float(p["age_ouverture_de_l_inapte"])
+    ),
+    "age_ouverture_des_anciens_combattants": lambda p, lieu: (
+        None if p.get("age_ouverture_des_anciens_combattants") is None
+        else {int(annee): float(age)
+              for annee, age in p["age_ouverture_des_anciens_combattants"].items()}
     ),
     "points_de": lambda p, lieu: p.get("points_de"),
     "valeur_point_euros": lambda p, lieu: (
