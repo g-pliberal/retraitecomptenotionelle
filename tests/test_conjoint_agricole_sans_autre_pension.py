@@ -61,20 +61,22 @@ def test_avant_1986_la_conjointe_pensionnee_ailleurs_n_a_pas_le_forfait(simulate
 
 
 def test_avant_1986_la_conjointe_sans_autre_pension_garde_le_forfait(simulateur):
-    """La même, sans années de salariée : le forfait de ses 124 trimestres."""
+    """La même, sans années de salariée : ses 124 trimestres passent les
+    vingt-cinq années de l'article 1121 (1980), le forfait est entier."""
     pension = _agricole(simulateur, _carriere(1918, 65.0, conjointe=range(1952, 1983)))
-    assert "forfait 1,300.29 € (124/150)" in pension.detail, pension.detail
+    assert "forfait 1,572.93 € (100/100)" in pension.detail, pension.detail
     assert "art. 1122" not in pension.detail, pension.detail
 
 
 def test_avant_1986_les_annees_de_cheffe_gardent_le_forfait(simulateur):
     """Salariée de 1936 à 1949, conjointe de 1952 à 1969, cheffe de 1970 à
-    1982 : le forfait compte ses 52 trimestres de cheffe, et eux seuls —
-    1 300,29 € × 52 / 124 = 545,28 €."""
+    1982 : le forfait compte ses 52 trimestres de cheffe, et eux seuls, sur
+    les cent de l'article 1121 (1980) : 52 centièmes du forfait entier,
+    1 572,933 € (non arrondi), 817,93 €."""
     pension = _agricole(simulateur, _carriere(1918, 65.0, salariee=range(1936, 1950),
                                               conjointe=range(1952, 1970),
                                               cheffe=range(1970, 1983)))
-    assert "forfait 545.28 € (52/150)" in pension.detail, pension.detail
+    assert "forfait 817.93 € (52/100)" in pension.detail, pension.detail
     assert "72 trimestres de conjoint" in pension.detail, pension.detail
 
 
@@ -93,7 +95,7 @@ def test_des_trimestres_sans_pension_ailleurs_gardent_le_forfait(simulateur):
     autres = [p for p in simulateur.scenario_actuel.calculer(carriere).pensions_par_regime
               if p.regime != "msa_non_salaries" and p.montant > 0]
     assert autres == []
-    assert "forfait 1,300.29 € (124/150)" in _agricole(simulateur, carriere).detail
+    assert "forfait 1,572.93 € (100/100)" in _agricole(simulateur, carriere).detail
 
 
 def test_une_pension_de_janvier_1986_suit_la_loi_nouvelle(simulateur):

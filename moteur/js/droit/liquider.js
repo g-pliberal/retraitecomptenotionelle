@@ -3524,7 +3524,7 @@ export function sousLeSeuilDuForfait(moteur, periode, carriere, trimestres) {
 
 export function dureeProratisation(moteur, periode, carriere, requis) {
   // La durée que la période écrit : la retraite forfaitaire des exploitants
-  // agricoles de 1986 à 1989. Voir le Python.
+  // agricoles de 1981 à 1989 (vingt-cinq ans, puis la transition de 1986).
   const ecrite = periode.duree_proratisation_trimestres ?? null;
   if (ecrite !== null) {
     return [Math.min(ecrite, requis), null];

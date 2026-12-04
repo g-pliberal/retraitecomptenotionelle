@@ -74,7 +74,7 @@ liquidation:
       Pour le reste, la période suivante, dont celle-ci ne diffère que par
       ce taux.
   - du: 1974-01-01
-    au: 1986-01-01
+    au: 1981-01-01
     age_ouverture: 65
     age_taux_plein: 65
     duree_requise_trimestres: 150
@@ -120,6 +120,44 @@ liquidation:
       l'ancien code rural (LEGIARTI000006581025, version en vigueur du
       5 juillet 1980 au 8 janvier 1986) donne « droit à la retraite à
       l'âge de soixante-cinq ans ou de soixante ans en cas d'inaptitude ».
+  - du: 1981-01-01
+    au: 1986-01-01
+    age_ouverture: 65
+    age_taux_plein: 65
+    duree_requise_trimestres: 150
+    duree_proratisation_trimestres: 100
+    taux_plein: 1.0
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [majoration_enfants, minimum_vieillesse, reversion]
+    notes: >-
+      LA RETRAITE FORFAITAIRE EST ENTIÈRE À VINGT-CINQ ANS D'ACTIVITÉ :
+      l'article 1121 de l'ancien code rural, dans sa rédaction du 5 juillet
+      1980 au 8 janvier 1986 (LEGIARTI000006581008), donne « 1° Une retraite
+      forfaitaire dont le montant maximal, attribué pour vingt-cinq années
+      d'activité au moins, est égal à celui que fixe l'article 1116 du
+      présent code pour l'allocation de vieillesse. Lorsque la durée
+      d'activité a été inférieure à vingt-cinq ans, le montant de la
+      retraite est calculé proportionnellement à cette durée » ; les membres
+      de la famille l'ont « dans les mêmes conditions » (article 1122-1,
+      LEGIARTI000006581028). La loi n° 80-502 qui l'écrit dit que « La
+      proratisation de la retraite forfaitaire prévue au III s'applique aux
+      personnes visées à l'article 1121-1 du code rural ayant cotisé pour
+      cette prestation avant l'entrée en vigueur de la présente loi »
+      (article 18, VII, LEGIARTI000006600751). La fiche proratisait sur cent
+      cinquante trimestres. LA PÉRIODE S'OUVRE LE 1ER JANVIER 1981, ET
+      C'EST UNE CONVENTION : l'article est en vigueur depuis le 5 juillet
+      1980, mais ses « conditions d'application » sont « fixées par décret
+      en Conseil d'Etat », et le décret n° 80-808 « s'appliquent à compter
+      du 1er janvier 1981 » (article 18, LEGIARTI000006769233), sans que
+      l'index ait ses articles 1er à 3 de 1981 ; les pensions du second
+      semestre de 1980 gardent la règle d'avant, question au propriétaire.
+      Avant, la règle est celle de l'article 18 de la loi du 10 juillet 1952
+      modifiée par la loi du 5 janvier 1955 (décret n° 55-753, article 34),
+      qu'aucun texte lu ne donne : la période précédente garde cent
+      cinquante trimestres, par convention. Le reste reprend la période
+      précédente.
   - du: 1986-01-01
     au: 1987-01-01
     age_ouverture: 64
