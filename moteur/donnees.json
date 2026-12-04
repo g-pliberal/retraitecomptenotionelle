@@ -15541,6 +15541,21 @@ null
 "servi_en_partie":""
 },
 {
+"base_legale":["R. 426-16-3 du code de l'aviation civile","R. 6527-47 du code des transports"],
+"code":"talon_des_navigants",
+"creation":2012,
+"etat_modele":"integre",
+"famille":"minima_de_pension",
+"fin":null,
+"libelle":"Talon de la caisse des navigants (CRPN)",
+"ligne_cascade":null,
+"mesurable_par":"aucune",
+"quoi":"Le minimum de la pension des navigants de l'aviation civile qui comptent vingt-cinq annuités cotisées ou rachetées : 2 % du plafond annuel par annuité de 2012 à 2018, puis 795 € par annuité revalorisés depuis 2020 (0,21364 € par mois et par jour cotisé en 2026), avant la décote. La caisse le sert sans cotisation de plus.",
+"regimes":"CRPNPAC",
+"sans_chiffre":"aucune ligne de la cascade ne l'isole encore ; la grille du coût ne compte que quelques carrières de navigants",
+"servi_en_partie":""
+},
+{
 "base_legale":["L. 815-1 CSS et suivants","L. 816-2 CSS","L. 161-25 CSS"],
 "code":"minimum_vieillesse",
 "creation":1956,
@@ -27629,6 +27644,21 @@ null
 "versions":[
 {"bornes":{"revenu.annee":[null,"2026-01-01"]},"exception_de":null,"id":"une_part_jusqu_en_2025","parametres":{"existe":false},"texte":"LEGIARTI000034578860"},
 {"bornes":{"revenu.annee":["2026-01-01",null]},"exception_de":null,"id":"deux_parts_2026","parametres":{"existe":true,"seuils_en_plafonds":[0.4,0.6,1.0,2.0],"taux_aux_seuils":[0.01,0.013,0.018,0.03]},"texte":"JORFARTI000049888585"}
+]
+},
+"crpn_talon":{
+"dates_qui_decident":["liquidation.date_effet"],
+"id":"crpn_talon",
+"versions":[
+{"bornes":{"liquidation.date_effet":[null,"2012-01-01"]},"exception_de":null,"id":"sans_minimum","parametres":{},"texte":"CRPN, page « Le talon », mise à jour du 6 octobre 2026"},
+{"bornes":{"liquidation.date_effet":["2012-01-01","2019-01-01"]},"exception_de":null,"id":"deux_pour_cent_du_plafond","parametres":{"annuites_minimum":25,"taux_du_plafond_annuel_par_annuite":0.02},"texte":"LEGIARTI000024780844"},
+{
+"bornes":{"liquidation.date_effet":["2019-01-01",null]},
+"exception_de":null,
+"id":"sept_cent_quatre_vingt_quinze_euros",
+"parametres":{"annee_du_montant":2019,"annees_estimees":[2020,2022,2023],"annuites_minimum":25,"montant_annuel_par_annuite":795,"valeur_mensuelle_par_jour_cotise":[[2020,0.1854],[2021,0.1854],[2022,0.1931],[2023,0.20111],[2024,0.20946],[2025,0.21184],[2026,0.21364]]},
+"texte":"LEGIARTI000036880143"
+}
 ]
 },
 "decompte_des_services_fonction_publique":{
