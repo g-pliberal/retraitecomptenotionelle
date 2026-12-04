@@ -140,6 +140,7 @@ STATUTS = (
     "agent_cci_roubaix",
     "agent_compagnie_generale_eaux",
     "salarie_prive_non_cadre_entreprise_recente", "salarie_prive_cadre_entreprise_recente",
+    "salarie_prive_non_cadre_generalise_en_1973",
 )
 
 
