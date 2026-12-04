@@ -101,7 +101,8 @@ inventaire:
     gestionnaire: caisses_assurances_sociales
     couverture: modelise
     statuts: [salarie_prive_non_cadre, salarie_prive_cadre, salarie_agricole, salarie_prive_cadre_entreprise_recente,
-      salarie_prive_non_cadre_entreprise_recente, salarie_regime_professionnel_integre]
+      salarie_prive_non_cadre_entreprise_recente, salarie_prive_non_cadre_generalise_en_1973,
+      salarie_regime_professionnel_integre]
     textes:
     - {reference: loi du 5 avril 1928 sur les assurances sociales, id: null}
     - {reference: loi du 30 avril 1930 modifiant la loi du 5 avril 1928, id: null}
@@ -161,9 +162,9 @@ inventaire:
       artiste_auteur, personnel_navigant, agent_sncf, agent_ratp, agent_ieg, mineur,
       clerc_de_notaire, agent_banque_de_france, agent_seita, agent_statutaire_canssm,
       agent_chemins_fer_secondaires, salarie_prive_cadre_entreprise_recente, salarie_prive_non_cadre_entreprise_recente,
-      maitre_enseignement_prive, maitre_enseignement_prive_instituteur, elu_local, auteur_dramatique,
-      auteur_lyrique, gerant_debit_tabac, micro_entrepreneur, membre_cese, salarie_regime_professionnel_integre,
-      liberal_non_reglemente]
+      salarie_prive_non_cadre_generalise_en_1973, maitre_enseignement_prive, maitre_enseignement_prive_instituteur,
+      elu_local, auteur_dramatique, auteur_lyrique, gerant_debit_tabac, micro_entrepreneur,
+      membre_cese, salarie_regime_professionnel_integre, liberal_non_reglemente]
     textes:
     - {reference: "ordonnance n° 45-2250 du 4 octobre 1945 portant organisation de la\
         \ sécurité sociale", id: null}
@@ -488,8 +489,9 @@ inventaire:
     integre_dans: arrco
     gestionnaire: unirs
     couverture: partiel
-    statuts: [salarie_prive_non_cadre, salarie_prive_non_cadre_entreprise_recente, maitre_enseignement_prive,
-      maitre_enseignement_prive_instituteur, agent_chemins_fer_secondaires, salarie_nouvelle_caledonie]
+    statuts: [salarie_prive_non_cadre, salarie_prive_non_cadre_entreprise_recente, salarie_prive_non_cadre_generalise_en_1973,
+      maitre_enseignement_prive, maitre_enseignement_prive_instituteur, agent_chemins_fer_secondaires,
+      salarie_nouvelle_caledonie]
     textes:
     - {reference: "accord du 15 mai 1957 créant l'UNIRS, dont le régime prend effet\
         \ le 1er janvier 1958 (hors JORF, non lu)", id: null}
@@ -543,8 +545,8 @@ inventaire:
     statuts: [salarie_prive_non_cadre, agent_cci_roubaix, agent_compagnie_generale_eaux,
       salarie_prive_cadre, salarie_agricole, personnel_navigant, mineur, agent_seita,
       agent_chemins_fer_secondaires, salarie_prive_cadre_entreprise_recente, salarie_prive_non_cadre_entreprise_recente,
-      maitre_enseignement_prive, maitre_enseignement_prive_instituteur, salarie_saint_pierre_et_miquelon,
-      salarie_nouvelle_caledonie, salarie_regime_professionnel_integre]
+      salarie_prive_non_cadre_generalise_en_1973, maitre_enseignement_prive, maitre_enseignement_prive_instituteur,
+      salarie_saint_pierre_et_miquelon, salarie_nouvelle_caledonie, salarie_regime_professionnel_integre]
     textes:
     - {reference: "accord national interprofessionnel du 8 décembre 1961, agréé par\
         \ arrêté du 27 mars 1962 (Journal officiel du 31 mars 1962)", id: null}
@@ -552,9 +554,14 @@ inventaire:
         \ complémentaire", id: null}
     - {reference: 'code de la sécurité sociale, L. 921-1', id: LEGIARTI000006745499}
     manque: >-
-      Routée à tous les salariés dès 1961, alors que l'affiliation n'est obligatoire
-      pour tous que depuis la loi du 29 décembre 1972 : entre 1961 et 1972 le modèle
-      prête une complémentaire à qui n'en avait pas.
+      L'affiliation n'est obligatoire pour tous que depuis la loi du 29 décembre 1972.
+      La pension prise depuis 1973 n'en change pas, la loi validant les services antérieurs
+      (art. 5) ; le statut « salarié non cadre » est celui de l'entreprise couverte,
+      et le non-cadre d'un secteur non couvert choisit le statut salarie_prive_non_cadre_generalise_en_1973,
+      dont le compte notionnel ne porte rien avant 1973 (fiche services_passes_generalisation_1973).
+      Restent les cadres, affiliés à l'Arrco seulement en 1974, 1975 ou 1976 (protocole
+      du 6 juin 1973), et les années d'avant 21 ans de 1962 à 1973, que le modèle compte
+      cotisées.
 
   - code: arrco_tranche_2
     nom: Arrco, tranche 2 des non-cadres
@@ -567,10 +574,10 @@ inventaire:
     integre_dans: agirc_arrco
     gestionnaire: arrco
     couverture: modelise
-    statuts: [salarie_prive_non_cadre, agent_cci_roubaix, agent_compagnie_generale_eaux,
-      salarie_agricole, mineur, agent_seita, agent_chemins_fer_secondaires, maitre_enseignement_prive,
-      maitre_enseignement_prive_instituteur, salarie_saint_pierre_et_miquelon, salarie_nouvelle_caledonie,
-      salarie_regime_professionnel_integre]
+    statuts: [salarie_prive_non_cadre, salarie_prive_non_cadre_generalise_en_1973, agent_cci_roubaix,
+      agent_compagnie_generale_eaux, salarie_agricole, mineur, agent_seita, agent_chemins_fer_secondaires,
+      maitre_enseignement_prive, maitre_enseignement_prive_instituteur, salarie_saint_pierre_et_miquelon,
+      salarie_nouvelle_caledonie, salarie_regime_professionnel_integre]
     textes:
     - {reference: "accord national interprofessionnel du 8 décembre 1961, agréé par\
         \ arrêté du 27 mars 1962 (Journal officiel du 31 mars 1962)", id: null}
@@ -692,8 +699,8 @@ inventaire:
       salarie_prive_cadre, salarie_agricole, personnel_navigant, agent_sncf, agent_ratp,
       agent_ieg, mineur, clerc_de_notaire, agent_banque_de_france, agent_seita, agent_chemins_fer_secondaires,
       salarie_prive_cadre_entreprise_recente, salarie_prive_non_cadre_entreprise_recente,
-      maitre_enseignement_prive, maitre_enseignement_prive_instituteur, salarie_saint_pierre_et_miquelon,
-      salarie_nouvelle_caledonie, salarie_regime_professionnel_integre]
+      salarie_prive_non_cadre_generalise_en_1973, maitre_enseignement_prive, maitre_enseignement_prive_instituteur,
+      salarie_saint_pierre_et_miquelon, salarie_nouvelle_caledonie, salarie_regime_professionnel_integre]
     textes:
     - {reference: "accord national interprofessionnel du 17 novembre 2017 (hors JORF)",
       id: null}
