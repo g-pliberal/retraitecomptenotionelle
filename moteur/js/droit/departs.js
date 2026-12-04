@@ -641,6 +641,36 @@ export function departsEtDemandes(moteur, carriereSaisie) {
     return voulue !== null && voulue.rang > presumee[0].rang
       ? [voulue, MOTIF_DEMANDE] : presumee;
   });
+  // LE TAUX PLEIN ANTICIPÉ DU RÉGIME GÉNÉRAL OU AGRICOLE avance la
+  // complémentaire de l'Agirc-Arrco qui se demande à son âge, la CARCOM :
+  // « avant l'âge visé au paragraphe 1. et sans application des coefficients
+  // [...] à l'âge auquel il a obtenu la pension d'assurance vieillesse du
+  // régime général ou du régime des assurances sociales agricoles à taux
+  // plein » (accord du 17 novembre 2017, article 84, 3 ; annexe E de 2011,
+  // article 2 bis ; accord du 13 novembre 2003, article 1er, pour la
+  // carrière longue). Servi avant l'âge légal, ce régime l'est par la
+  // carrière longue ou le handicap ; `ouvrir` vérifie le motif et l'y
+  // exonère. Une demande plus tardive garde sa date.
+  const legalDeLAssure = carriere.dateDeLAge(ageLegal(moteur, carriere));
+  unites.forEach((unite, i) => {
+    const [code] = unite;
+    if (unite.size !== 1 || !SANS_LEUR_BASE.has(code) || dates[i][1] !== MOTIF_OUVERTURE) {
+      return;
+    }
+    unites.forEach((autre, j) => {
+      const [quand] = dates[j];
+      if (![...autre].some((c) => ouvrirLeDroit.REGIMES_DE_L_ARTICLE_84.has(c))
+          || quand.rang >= dates[i][0].rang || quand.rang >= legalDeLAssure.rang
+          || ouvrirLeDroit.tauxPleinAnticipeDuRegimeGeneral(moteur, premierJour(quand)).size === 0
+          || liquidationDe(moteur, code, carriere.liquideeAu(quand))?.abattement_points
+            !== "agirc_arrco") {
+        return;
+      }
+      const demandee = demandees.get(code);
+      dates[i] = demandee !== undefined && demandee.rang > quand.rang
+        ? [demandee, MOTIF_DEMANDE] : [quand, MOTIF_OUVERTURE];
+    });
+  });
   // L'Ircantec, et les points de l'IPACTE et de l'IGRANTE qu'elle liquide,
   // suivent la base, mais la devancent au départ déclaré quand elle n'ouvre
   // pas encore et qu'elles s'ouvrent déjà : « au plus tôt dix ans avant »

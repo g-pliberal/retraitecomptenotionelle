@@ -95,11 +95,16 @@ export const SANS_DATE_D_EFFET = "9999-12-01";
 /** Ce que l'étape « ouvrir le droit » dit d'une demande. */
 export class Ouverture {
   constructor({ carriere, requis, age, motif, trimestresCotises, fiabilite,
-    sansLaBase = new Set() }) {
+    sansLaBase = new Set(), parLArticle84 = new Set(), sansLaTable = new Set() }) {
     this.carriere = carriere;
     // Les complémentaires que la demande liquide avant leur base, que leur
     // texte n'ouvre alors qu'au coefficient de l'âge (`ageAuPlusTotSansLaBase`).
     this.sansLaBase = sansLaBase;
+    // Celles qu'un régime de base de l'article 84, 3 sert au taux plein avant
+    // l'âge légal : sans coefficient. Celles du mineur sans pension de ces
+    // régimes depuis juillet 2011 : sans la table des trimestres manquants.
+    this.parLArticle84 = parLArticle84;
+    this.sansLaTable = sansLaTable;
     this.requis = requis;
     this.age = age;
     this.motif = motif;
@@ -265,18 +270,56 @@ export function ouvrir(moteur, releve, regimes = null) {
   // est « subordonnée à la liquidation de la pension d'assurance vieillesse
   // par les régimes de base visés au paragraphe 3 de l'article 84 »
   // (article 85, 3) : tant que ces régimes ne s'ouvrent pas, l'âge seul.
+  // Ouverts avant l'âge légal par la carrière longue ou le handicap, ils
+  // servent le taux plein, et la complémentaire avec eux, sans coefficient
+  // (article 84, 3 ; annexe E de 2011, article 2 bis) : la CARCOM du mineur
+  // devenu salarié (`departs.js`).
+  const parLArticle84 = new Set();
+  const sansLaTable = new Set();
   if (regimes !== null) {
     const attendent = droits.codes.filter(
       (code) => REGIMES_DE_L_ARTICLE_84.has(code) && !regimes.has(code));
     const salaries = attendent.length > 0 ? references(moteur, releve, attendent) : null;
     if (salaries !== null && salaries.age !== null
         && enMois(ageLiquidation) < enMois(salaries.age)) {
+      // Une seule fois : la demande qui tient l'un de ces régimes n'interroge
+      // pas l'autre (le salarié agricole devenu salarié du régime général).
+      const effetDuDepart = dateDEffet(carriere);
+      const motifs = effetDuDepart === null || codes.some((code) => REGIMES_DE_L_ARTICLE_84.has(code))
+        ? new Set() : tauxPleinAnticipeDuRegimeGeneral(moteur, effetDuDepart);
+      const anticipee = motifs.size > 0
+        && motifs.has(ouvrir(moteur, releve, new Set(attendent)).motif);
       for (const code of codes) {
         const periode = periodeDeLiquidation(moteur.catalogue.obtenir(code),
           carriere.dateLiquidation);
-        if (periode !== null && ageAuPlusTotSansLaBase(moteur, periode, carriere) !== null) {
+        if (periode === null) {
+          continue;
+        }
+        if (anticipee && periode.abattement_points === "agirc_arrco") {
+          parLArticle84.add(code);
+        } else if (ageAuPlusTotSansLaBase(moteur, periode, carriere) !== null) {
           sansLaBase.add(code);
         }
+      }
+    }
+  }
+  // LE MINEUR SANS PENSION DU RÉGIME GÉNÉRAL NI DU RÉGIME AGRICOLE : la table
+  // des trimestres manquants lui reste fermée, « subordonnée à la liquidation
+  // de la pension d'assurance vieillesse par les régimes de base visés »
+  // (annexe E de 2011, article 4, pour toute liquidation prenant effet à
+  // compter du 1er juillet 2011 ; accord du 17 novembre 2017, article 85, 3) ;
+  // la durée du taux plein l'exonère encore, ses services miniers compris
+  // (annexe E, article 5). Les autres régimes spéciaux ne sont pas lus.
+  const effet = dateDEffet(carriere);
+  if (effet !== null && moteur.fichesDatees.regle(FICHE_DES_COEFFICIENTS_AGIRC_ARRCO, effet)
+        ?.table_subordonnee_a_la_pension === true
+      && droits.codes.includes("mines")
+      && !droits.codes.some((code) => REGIMES_DE_L_ARTICLE_84.has(code))) {
+    for (const code of codes) {
+      const periode = periodeDeLiquidation(moteur.catalogue.obtenir(code),
+        carriere.dateLiquidation);
+      if (periode !== null && periode.abattement_points === "agirc_arrco") {
+        sansLaTable.add(code);
       }
     }
   }
@@ -366,6 +409,8 @@ export function ouvrir(moteur, releve, regimes = null) {
     trimestresCotises,
     fiabilite,
     sansLaBase,
+    parLArticle84,
+    sansLaTable,
   });
 }
 
@@ -1425,7 +1470,20 @@ export function sansAgesPropres(moteur, periodes) {
 
 /** Le régime général et celui des salariés agricoles, dont l'Agirc-Arrco
  * suit la pension (accord du 17 novembre 2017, article 84, 3). */
-const REGIMES_DE_L_ARTICLE_84 = new Set(["msa_salaries", "regime_general"]);
+export const REGIMES_DE_L_ARTICLE_84 = new Set(["msa_salaries", "regime_general"]);
+
+/**
+ * Les motifs qui, servant la pension du régime général ou agricole au taux
+ * plein avant l'âge légal, y servent sans coefficient la complémentaire de
+ * l'Agirc-Arrco qui se demande à son âge, à cette date d'effet : la carrière
+ * longue depuis 2004 (accord du 13 novembre 2003, article 1er), le handicap
+ * avec elle depuis le 1er juillet 2011 (annexe E de 2011, article 2 bis ;
+ * accord du 17 novembre 2017, article 84, 3), que la fiche date.
+ */
+export function tauxPleinAnticipeDuRegimeGeneral(moteur, date) {
+  return new Set(moteur.fichesDatees.regle(FICHE_DES_COEFFICIENTS_AGIRC_ARRCO, date)
+    ?.taux_plein_anticipe_du_regime_general ?? []);
+}
 
 /** Les étages des régimes qui servent la pension de base. */
 const ETAGES_DE_BASE = new Set(["base", "integre"]);

@@ -525,7 +525,8 @@ def test_la_coupe_ne_change_pas_ce_que_le_moteur_lit():
         {"motifs": ["mineur_de_fond"],
          "regimes": ["agirc_arrco", "arrco", "arrco_tranche_2",
                      "arrco_tranche_2_entreprises_nouvelles", "carcom", "unirs"]}],
-        "mineurs_de_fond": {"age": 60, "services_annees": 30, "regime_des_services": "mines"}}
+        "mineurs_de_fond": {"age": 60, "services_annees": 30, "regime_des_services": "mines"},
+        "table_subordonnee_a_la_pension": True}
     # Depuis 2019, l'article 85, 1 vise la retraite complémentaire entière, les
     # points de l'Agirc d'avant 2019 compris ; de 2011 à 2018, l'annexe A de
     # l'accord de 1961 n'exonère que les régimes de l'Arrco.
@@ -556,6 +557,11 @@ def test_la_coupe_ne_change_pas_ce_que_le_moteur_lit():
         # Dès le 1er juillet 2011, la liquidation « au plus tôt, 10 ans avant »
         # l'âge du 1° de L. 351-8 (accord du 18 mars 2011, article 3 ; accord
         # de 2017, article 84, 2), que le RCI, qui emprunte le barème, n'a pas.
+        # La carrière longue du régime général dès 2004, le handicap avec elle
+        # dès juillet 2011, que la CARCOM suit (tests/test_carcom.py).
+        assert parametres.pop("taux_plein_anticipe_du_regime_general", None) == (
+            ["carriere_longue", "handicap"] if debut >= date(2011, 7, 1)
+            else ["carriere_longue"] if debut >= date(2004, 1, 1) else None), v["id"]
         anticipes = (10, parents["exonerations"][1]["regimes"])
         assert (parametres.pop("anticipation_maximale_annees", None),
                 parametres.pop("regimes_anticipes", None)) == (

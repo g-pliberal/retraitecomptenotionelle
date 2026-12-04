@@ -85,7 +85,11 @@ def test_les_versions_datent_le_protocole_et_la_structure_financiere(simulateur)
     # article 85, 3, et article 84, 3, qui suit la pension de base obtenue au
     # taux plein), jusqu'à l'avenant n° 15 du 16 mars 2023.
     assert asf["trimestres_manquants_des_l_age_legal"] is True
-    assert regle(FICHE, "2011-06-01") == asf
+    assert regle(FICHE, "2003-12-01") == asf
+    # Dès 2004, l'Arrco du mineur de la CARCOM suit la carrière longue du
+    # régime général (accord du 13 novembre 2003, article 1er ; test_carcom.py).
+    assert regle(FICHE, "2011-06-01") == {
+        **asf, "taux_plein_anticipe_du_regime_general": ["carriere_longue"]}
     # Dès le 1er juillet 2011, le parent de trois enfants au taux plein du
     # régime général à soixante-cinq ans (accord du 18 mars 2011, article 1er ;
     # accord du 17 novembre 2017, article 84, 3), hors l'Arrco des cultes, dont
@@ -104,7 +108,9 @@ def test_les_versions_datent_le_protocole_et_la_structure_financiere(simulateur)
         {"motifs": ["mineur_de_fond"],
          "regimes": ["agirc_arrco", "arrco", "arrco_tranche_2",
                      "arrco_tranche_2_entreprises_nouvelles", "carcom", "unirs"]}],
-        "mineurs_de_fond": {"age": 60, "services_annees": 30, "regime_des_services": "mines"}}
+        "mineurs_de_fond": {"age": 60, "services_annees": 30, "regime_des_services": "mines"},
+        "taux_plein_anticipe_du_regime_general": ["carriere_longue", "handicap"],
+        "table_subordonnee_a_la_pension": True}
     assert regle(FICHE, "2016-01-01") == parents
     # Depuis 2019, la retraite complémentaire entière du mineur de fond,
     # points de l'Agirc compris (accord de 2017, article 85, 1).

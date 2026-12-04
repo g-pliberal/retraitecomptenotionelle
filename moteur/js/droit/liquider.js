@@ -547,9 +547,11 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
       if (!ignorerPenaliteAge) {
         abattement = abattementPoints(
           moteur, periode, carriere, trimestres, requisReference, ageLiquidation,
-          anneeLiquidation, trimestresParRegime.get(code) ?? 0, parLeHandicap,
+          anneeLiquidation, trimestresParRegime.get(code) ?? 0,
+          parLeHandicap || (ouverture.parLArticle84?.has(code) ?? false),
           parCategorie, durees, parLaCarriereLongue, code, provisoire,
           ouverture.sansLaBase?.has(code) ?? false,
+          ouverture.sansLaTable?.has(code) ?? false,
         );
         // LA TRANCHE C D'AVANT 2016 GARDE LE COEFFICIENT POUR ÂGE, même au
         // taux plein : voir le Python. Le coefficient affiché est celui de la
@@ -4081,7 +4083,8 @@ export function coefficientConvention1947(ageLiquidation) {
 
 export function abattementPoints(moteur, periode, carriere, trimestres, requis, ageLiquidation,
   anneeLiquidation, trimestresRegime = 0, handicap = false, categorie = null, durees = null,
-  carriereLongue = false, code = null, provisoire = false, sansLaBase = false) {
+  carriereLongue = false, code = null, provisoire = false, sansLaBase = false,
+  sansLaTable = false) {
   // L'Ircantec a le même barème que l'Agirc-Arrco, et son texte l'écrit :
   // article 16 de l'arrêté du 30 décembre 1970, mêmes marches et mêmes deux
   // lectures. Voir le docstring du modèle Python. `trimestresRegime` est la
@@ -4195,7 +4198,9 @@ export function abattementPoints(moteur, periode, carriere, trimestres, requis, 
       // ans : celui de l'agent, moins les trimestres qui lui manquent.
       const table = bareme !== null && bareme.coefficients_par_annee_d_age;
       const manquants = requis - trimestres;
-      const parDuree = parAgeSeul ? null
+      // `sansLaTable` : le mineur sans pension du régime général ni agricole,
+      // depuis juillet 2011 (`ouvrir`, annexe E, article 4 ; article 85, 3).
+      const parDuree = parAgeSeul || sansLaTable ? null
         : table ? (manquants > 20 ? null
           : coefficientParAnneeDAge(bareme, bareme.age_taux_plein - manquants / 4))
           : coefficientAnticipation(manquants, 20);

@@ -1,0 +1,26 @@
+date: "2026-12-04"
+session: "action 191 : la CARCOM suit la pension du régime général depuis 2004 et 2011"
+consulte: >-
+  python scripts/veille_droit.py (rien de neuf pour l'Agirc-Arrco) ; l'index
+  KALI de la DILA, à jour au 27 novembre 2026 : accord du 17 novembre 2017,
+  articles 6 (KALIARTI000036731772), 84 (KALIARTI000036731926) et 85, ses
+  trois rédactions ; l'accord du 8 décembre 1961, textes mis à jour au
+  1er janvier 2018, copie de la caisse, annexe E de 2011, articles 1er à 7 ;
+  l'accord du 13 novembre 2003, article 1er, cité par la fiche.
+trouve: >-
+  Article 84, 3 : sans coefficient « à l'âge auquel il a obtenu la pension
+  d'assurance vieillesse du régime général ou du régime des assurances
+  sociales agricoles à taux plein » ; article 85, 3, et annexe E de 2011,
+  article 4 : la table des trimestres manquants « subordonnée à la
+  liquidation » de cette pension ; annexe E, article 5 : le participant de
+  l'Arrco de la profession minière qui a la durée, services de la CANSSM
+  compris, bénéficie de l'annexe ; accord de 2003 : de même avant soixante
+  ans pour la carrière longue. Posé : taux_plein_anticipe_du_regime_general
+  et table_subordonnee_a_la_pension dans la fiche
+  coefficients_anticipation_agirc_arrco. Détail :
+  docs/feuille_de_route/191/2026-12-04-carcom-suit-le-regime-general.md.
+reste: >-
+  L'article 6 de l'accord de 2017 (« dans les conditions déterminées avec les
+  représentants des organismes en cause ») : ce que la CARCOM fait depuis 2019
+  du mineur qui a la durée sans pension du régime général, non lu. L'annexe E
+  d'avant 2011. Le recruté d'après septembre 2010 et ses années au statut.

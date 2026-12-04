@@ -118,7 +118,16 @@ dates_qui_decident:
 # table des trimestres manquants et l'exonération par la durée fermées avant
 # l'âge légal, soixante ans jusqu'en juin 2011, où l'âge seul fixe le
 # coefficient, hors la pension provisoire de la retraite progressive, qui a sa
-# règle (accord de 2017, articles 85, 2, et 88). Les tables sont celles des
+# règle (accord de 2017, articles 85, 2, et 88) ; `taux_plein_anticipe_du_regime_general`,
+# les motifs — la carrière longue depuis 2004 (accord du 13 novembre 2003, article
+# 1er), le handicap avec elle depuis le 1er juillet 2011 (annexe E de 2011, article
+# 2 bis ; accord de 2017, article 84, 3) — qui, servant la pension du régime général
+# ou agricole au taux plein avant l'âge légal, y servent sans coefficient la
+# complémentaire qui se demande à son âge, la CARCOM ; `table_subordonnee_a_la_pension`,
+# depuis le 1er juillet 2011, la table des trimestres manquants fermée au mineur sans
+# pension de ces régimes (annexe E de 2011, articles 4 et 5 ; accord de 2017, article
+# 85, 3) ; ces deux-là lus par `ouvrir.js` et `departs.js`,
+# les autres par `liquider.js`. Les tables sont celles des
 # périodes (`bareme_anticipation`). Elles se coupent aux jours où un texte
 # change la règle (tests/test_agirc_arrco_au_droit.py) ; ce que le droit fait
 # autrement, les approximations le disent.
@@ -421,6 +430,7 @@ versions:
       conditions jusqu'au 30 juin 2011
     parametres:
       trimestres_manquants_des_l_age_legal: true
+      taux_plein_anticipe_du_regime_general: [carriere_longue]
       exoneration_au_taux_plein: true
       exonerations:
       - motifs: [inaptitude, taux_plein_anciens_deportes_internes,
@@ -542,8 +552,8 @@ versions:
       bis de L. 351-8 et le parent de trois enfants des III et IV de l'article 20 de la
       loi n° 2010-1330 ; et les catégories : à l'Arrco, l'inapte, l'ancien déporté,
       l'ancien combattant, la mère de famille ouvrière, le mineur de fond ; à l'Agirc,
-      l'inapte, l'ancien déporté, l'ancien combattant, et le mineur qui a la durée. De
-      l'âge légal à cet âge, à qui manquent vingt trimestres au plus, le coefficient de
+      l'inapte, l'ancien déporté, l'ancien combattant ; aux deux, le mineur qui a la
+      durée. De l'âge légal à cet âge, à qui manquent vingt trimestres au plus, le coefficient de
       ses trimestres manquants quand il vaut mieux que celui de l'âge. Les points de la
       tranche C prennent le coefficient de l'âge, même au taux plein
     parametres:
@@ -564,6 +574,8 @@ versions:
         regimes: [agirc_arrco, arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles,
           carcom, unirs]
       mineurs_de_fond: {age: 60, services_annees: 30, regime_des_services: mines}
+      taux_plein_anticipe_du_regime_general: [carriere_longue, handicap]
+      table_subordonnee_a_la_pension: true
   exemples: aucun trouvé
 - id: accord_du_30_octobre_2015
   statut: lue
@@ -620,6 +632,8 @@ versions:
         regimes: [agirc_arrco, arrco, arrco_tranche_2, arrco_tranche_2_entreprises_nouvelles,
           carcom, unirs]
       mineurs_de_fond: {age: 60, services_annees: 30, regime_des_services: mines}
+      taux_plein_anticipe_du_regime_general: [carriere_longue, handicap]
+      table_subordonnee_a_la_pension: true
   exemples: aucun trouvé
 - id: regime_unifie
   statut: lue
@@ -714,6 +728,8 @@ versions:
         regimes: [agirc, agirc_arrco, agirc_entreprises_nouvelles, arrco, arrco_tranche_2,
           arrco_tranche_2_entreprises_nouvelles, carcom, unirs]
       mineurs_de_fond: {age: 60, services_annees: 30, regime_des_services: mines}
+      taux_plein_anticipe_du_regime_general: [carriere_longue, handicap]
+      table_subordonnee_a_la_pension: true
   exemples: aucun trouvé
 - id: avenant_15
   statut: lue
@@ -777,6 +793,8 @@ versions:
         regimes: [agirc, agirc_arrco, agirc_entreprises_nouvelles, arrco, arrco_tranche_2,
           arrco_tranche_2_entreprises_nouvelles, carcom, unirs]
       mineurs_de_fond: {age: 60, services_annees: 30, regime_des_services: mines}
+      taux_plein_anticipe_du_regime_general: [carriere_longue, handicap]
+      table_subordonnee_a_la_pension: true
   exemples:
   - agirc_arrco_tranche_c_63_ans_11_mois
   - aa_livret4_minoration_64_ans_6_mois
@@ -865,6 +883,25 @@ approximations:
     non mesuré : le salarié parti de 1999 à juin 2011 avant l'âge de sa base n'a, dans
     le modèle, aucune pension avant elle, là où il pouvait demander son Arrco au
     coefficient de son âge, 0,43 à 55 ans
+- version: [accord_du_13_novembre_2003, accord_du_18_mars_2011, accord_du_30_octobre_2015,
+    regime_unifie, avenant_15]
+  textes: >-
+    annexe E de 2011 à l'accord du 8 décembre 1961, articles 2, 2 bis, 4 et 5 ; accord du
+    17 novembre 2017, articles 6, 84, 3, et 85, 3
+  ecart: >-
+    Le mineur sans pension du régime général ni du régime agricole : le modèle lui ferme,
+    depuis le 1er juillet 2011, la table des trimestres manquants, et lui garde
+    l'exonération par la durée du taux plein, ses services miniers comptés, que l'article
+    5 de l'annexe E de 2011 lui donne. L'accord de 2017 n'a plus cet article : depuis
+    2019, sa lettre ne l'exonère qu'au taux plein du régime général ou agricole (article
+    84, 3), mais il s'applique aux organismes miniers « dans les conditions déterminées
+    avec les représentants des organismes en cause » (article 6), non lues ; le modèle
+    garde la règle de 2011. Avant juillet 2011, l'annexe E d'alors n'étant pas lue, la
+    table lui reste ouverte. Le handicap n'avance la CARCOM, avec le régime général, que
+    depuis juillet 2011, l'accord de 2003 ne nommant que la carrière longue.
+  effet: >-
+    nul sur les témoins : le mineur qui a la durée a presque toujours trente ans de
+    services, que l'article 85, 1 exonère dès soixante ans
 sources:
   lu_le: 2026-11-03
   prochaine_relecture: 2026-12-31
@@ -1509,7 +1546,8 @@ code:
   parametres: >-
     contenu.parametres de chaque version : exoneration_au_taux_plein, exonerations,
     trimestres_manquants_des_l_age_legal, anticipation_maximale_annees,
-    regimes_anticipes, mineurs_de_fond ;
+    regimes_anticipes, mineurs_de_fond, taux_plein_anticipe_du_regime_general,
+    table_subordonnee_a_la_pension ;
     regimes/agirc.yaml, regimes/agirc_arrco.yaml,
     regimes/agirc_entreprises_nouvelles.yaml, regimes/arrco.yaml,
     regimes/arrco_cultes.yaml, regimes/arrco_tranche_2.yaml,

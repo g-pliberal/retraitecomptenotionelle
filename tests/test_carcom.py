@@ -187,3 +187,96 @@ def test_les_regles_de_l_arrco_nomment_la_carcom():
                              / "versement_unique_agirc_arrco.yaml").read_text(encoding="utf-8"))
     assert all(any(REGIME in a["regimes"] for a in v["contenu"]["parametres"]["allocations"])
                for v in unique["versions"] if v["contenu"]["parametres"].get("allocations"))
+
+
+# -- la pension du régime général, que l'Agirc-Arrco suit depuis 2011 --------------
+
+def _mineur_puis(s, naissance: int, fin_mine: float, metier: str, depart: float,
+                 debut: float = 16.0):
+    from retraite_notionnelle.types_du_pont.carriere import Metier
+    return s.carriere_parcours(
+        annee_naissance=naissance, sexe="H", mois_naissance=1, jour_naissance=15,
+        metiers=[Metier(affiliation=STATUT, age_debut=debut),
+                 Metier(affiliation=metier, age_debut=fin_mine)],
+        age_liquidation=depart)
+
+
+def test_la_carriere_longue_du_regime_general_avance_la_carcom(s):
+    """Né le 15 janvier 1960, à la mine de seize à quarante ans, vingt-quatre
+    ans de services, puis salarié jusqu'à soixante ans : le régime général le
+    sert au 1er février 2020 par la carrière longue, à taux plein. La CARCOM,
+    et la tranche 2 qui partage ses années, se liquident alors avec lui, sans
+    coefficient : « Le participant bénéficie de sa pension au titre du présent
+    régime avant l'âge visé au paragraphe 1. et sans application des
+    coefficients viagers [...] à l'âge auquel il a obtenu la pension
+    d'assurance vieillesse du régime général [...] à taux plein » (accord du
+    17 novembre 2017, article 84, 3 ; annexe E de 2011, article 2 bis), et non
+    à soixante-deux ans, l'âge légal de sa génération."""
+    carriere = _mineur_puis(s, 1960, 40.0, "salarie_prive_non_cadre", 60.0)
+    assert _date_de(s, carriere, "regime_general") == DateMois(2020, 2)
+    assert _date_de(s, carriere, REGIME) == DateMois(2020, 2)
+    assert _date_de(s, carriere, "arrco_tranche_2") == DateMois(2020, 2)
+    resultat = s.scenario_actuel.calculer(carriere)
+    [carcom] = [p for p in resultat.pensions_par_regime if p.regime == REGIME]
+    assert "anticipation" not in carcom.detail
+
+
+@pytest.mark.parametrize("naissance", [1955, 1960])
+def test_sans_pension_du_regime_general_pas_de_table_des_trimestres(s, naissance):
+    """À la mine de vingt-deux à cinquante ans, vingt-huit ans de services,
+    puis fonctionnaire de l'État jusqu'à soixante-deux ans : cent soixante
+    trimestres, six ou sept de moins que sa génération n'en demande, et aucune
+    pension du régime général ni du régime agricole. La table des trimestres
+    manquants est « subordonnée à la liquidation de la pension d'assurance
+    vieillesse par les régimes de base visés » : le régime général et le
+    régime agricole (annexe E de 2011, articles 2 et 4, en 2017 ; accord du
+    17 novembre 2017, articles 84, 3, et 85, 3, en 2022). Reste le coefficient
+    de l'âge, cinq ans avant soixante-sept : 0,78 (article 84, 2), et non 0,94
+    ou 0,93."""
+    carriere = _mineur_puis(s, naissance, 50.0, "fonctionnaire_etat", 62.0, debut=22.0)
+    resultat = s.scenario_actuel.calculer(carriere)
+    [carcom] = [p for p in resultat.pensions_par_regime if p.regime == REGIME]
+    assert "coefficient d'anticipation 0.7800" in carcom.detail
+
+
+def test_une_demande_plus_tardive_garde_sa_date_sans_coefficient(s):
+    """Le même mineur demande sa CARCOM à soixante et un ans : elle part en
+    février 2021, à sa demande, et toujours sans coefficient, le régime
+    général l'ayant servi au taux plein un an plus tôt (article 84, 3)."""
+    from retraite_notionnelle.types_du_pont.carriere import Metier
+    carriere = s.carriere_parcours(
+        annee_naissance=1960, sexe="H", mois_naissance=1, jour_naissance=15,
+        metiers=[Metier(affiliation=STATUT, age_debut=16.0),
+                 Metier(affiliation="salarie_prive_non_cadre", age_debut=40.0)],
+        age_liquidation=60.0, demandes_de_pension={REGIME: 61.0})
+    assert _date_de(s, carriere, REGIME) == DateMois(2021, 2)
+    resultat = s.scenario_actuel.calculer(carriere)
+    [carcom] = [p for p in resultat.pensions_par_regime if p.regime == REGIME]
+    assert "anticipation" not in carcom.detail
+
+
+def test_de_2004_a_2011_la_carriere_longue_avance_deja_la_carcom(s):
+    """Né le 15 janvier 1950, à la mine de quinze à quarante ans, puis
+    salarié : le régime général le sert en février 2008, à cinquante-huit ans,
+    par la carrière longue. L'accord du 13 novembre 2003, article 1er, sert
+    alors sans abattement l'Arrco de qui a liquidé sa pension à taux plein
+    « en application de l'article 23 de la loi n° 2003-775 du 21 août 2003 » :
+    la CARCOM part avec lui, et non à soixante ans, en février 2010."""
+    carriere = _mineur_puis(s, 1950, 40.0, "salarie_prive_non_cadre", 58.0, debut=15.0)
+    assert _date_de(s, carriere, "regime_general") == DateMois(2008, 2)
+    assert _date_de(s, carriere, REGIME) == DateMois(2008, 2)
+    resultat = s.scenario_actuel.calculer(carriere)
+    [carcom] = [p for p in resultat.pensions_par_regime if p.regime == REGIME]
+    assert "anticipation" not in carcom.detail
+
+
+def test_le_salarie_agricole_devenu_salarie_se_calcule(s):
+    """Une carrière au régime général et au régime agricole, qui demande l'un
+    après l'autre : chacun s'ouvre une fois, sans s'interroger sans fin."""
+    from retraite_notionnelle.types_du_pont.carriere import Metier
+    carriere = s.carriere_parcours(
+        annee_naissance=1955, sexe="H", mois_naissance=1, jour_naissance=15,
+        metiers=[Metier(affiliation="salarie_agricole", age_debut=16.0),
+                 Metier(affiliation="salarie_prive_non_cadre", age_debut=40.0)],
+        age_liquidation=60.0, demandes_de_pension={"regime_general": 61.0})
+    assert s.scenario_actuel.calculer(carriere).pension_annuelle > 0
