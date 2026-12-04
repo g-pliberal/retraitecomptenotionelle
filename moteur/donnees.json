@@ -29854,6 +29854,7 @@ null
 "parametres":{
 "age_ouverture":[{"autres":60,"depuis":"2005-01-01","echelle_des_instituteurs":55}],
 "dispenses_d_age":{"cas":["incapacite_permanente","trois_enfants","conjoint_infirme_de_la_femme"],"incapacite_sans_duree_de_services":true},
+"majoration_pour_tierce_personne":{"depuis":"2005-09-01","indice":227},
 "minimum_de_l_invalide":{"depuis":"2005-09-01","part_du_traitement":0.5,"taux_d_invalidite":60},
 "pension_d_invalidite_deduite":true,
 "rente_viagere_d_invalidite":{"depuis":"2005-09-01","indice_du_seuil":681},
@@ -29870,6 +29871,7 @@ null
 "parametres":{
 "age_ouverture":[{"autres":60,"depuis":"2006-07-29","echelle_des_instituteurs":55}],
 "dispenses_d_age":{"cas":["incapacite_permanente","trois_enfants","conjoint_infirme"],"incapacite_sans_duree_de_services":true},
+"majoration_pour_tierce_personne":{"depuis":"2005-09-01","indice":227},
 "minimum_de_l_invalide":{"depuis":"2005-09-01","part_du_traitement":0.5,"taux_d_invalidite":60},
 "minoration":"enseignant_titulaire_du_public",
 "rente_viagere_d_invalidite":{"depuis":"2005-09-01","indice_du_seuil":681},
@@ -29902,6 +29904,7 @@ null
 {"ans":62,"mois":0,"nes_depuis":"1956-01-01"}
 ],
 "dispenses_d_age":{"cas":["incapacite_permanente","trois_enfants","conjoint_infirme"],"incapacite_sans_duree_de_services":true},
+"majoration_pour_tierce_personne":{"depuis":"2005-09-01","indice":227},
 "minimum_de_l_invalide":{"depuis":"2005-09-01","part_du_traitement":0.5,"taux_d_invalidite":60},
 "minoration":"enseignant_titulaire_du_public",
 "rente_viagere_d_invalidite":{"depuis":"2005-09-01","indice_du_seuil":681},
@@ -29924,6 +29927,7 @@ null
 "id":"decret_de_2012",
 "parametres":{
 "dispenses_d_age":{"cas":["incapacite_permanente","trois_enfants","conjoint_infirme"],"incapacite_sans_duree_de_services":true},
+"majoration_pour_tierce_personne":{"depuis":"2005-09-01","indice":227},
 "minimum_de_l_invalide":{"depuis":"2005-09-01","part_du_traitement":0.5,"taux_d_invalidite":60},
 "minoration":"enseignant_titulaire_du_public",
 "rente_viagere_d_invalidite":{"depuis":"2005-09-01","indice_du_seuil":681},
@@ -29938,6 +29942,7 @@ null
 "id":"decret_de_2023",
 "parametres":{
 "dispenses_d_age":{"cas":["incapacite_permanente","trois_enfants","conjoint_infirme"],"incapacite_sans_duree_de_services":true},
+"majoration_pour_tierce_personne":{"depuis":"2005-09-01","indice":227},
 "minimum_de_l_invalide":{"depuis":"2005-09-01","part_du_traitement":0.5,"taux_d_invalidite":60},
 "minoration":"enseignant_titulaire_du_public",
 "rente_viagere_d_invalidite":{"depuis":"2005-09-01","indice_du_seuil":681},

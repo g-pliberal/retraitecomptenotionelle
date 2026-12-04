@@ -51,14 +51,17 @@
  * ce traitement (article 4-4, puis R. 914-136). Celui dont l'invalidité est
  * imputable au service a une rente viagère d'invalidité, servie pendant
  * l'avantage, qui ne porte pas le total au-delà du traitement (article 4-1,
- * puis R. 914-133 et R. 914-134 ; `prestationDeLaRente`).
+ * puis R. 914-133 et R. 914-134 ; `prestationDeLaRente`). Le maître invalide
+ * qui a besoin d'une tierce personne a une majoration spéciale, servie pendant
+ * l'avantage hors de ce plafond (article 4-4, puis R. 914-136 ;
+ * `prestationDeLaMajoration`).
  *
  * Ce que ce module ne lit pas encore : les services d'instituteur titulaire du
  * public et ceux du premier degré hors échelle qui complètent les quinze ans
  * jusqu'en 2006, la limite d'âge minorée de R. 914-128, la condition des six
- * mois sur l'indice du traitement de l'invalide, sa rente viagère au-delà de
- * l'avantage, celle du maître qui n'en a pas, et la majoration pour tierce
- * personne (R. 914-133, R. 914-134 et R. 914-136), les
+ * mois sur l'indice du traitement de l'invalide, sa rente viagère et sa
+ * majoration pour tierce personne au-delà de l'avantage, celles du maître qui
+ * n'en a pas (R. 914-133, R. 914-134 et R. 914-136), les
  * trimestres à échoir dans les complémentaires, l'inaptitude de
  * plein droit du titulaire d'un avantage servi pour invalidité (lettre
  * ministérielle du 29 avril 2013), la majoration de D. 351-1-4,
@@ -103,6 +106,9 @@ export const CODE_DE_L_AVANTAGE = "retrep_avantage_temporaire";
 
 /** Le code de la rente viagère d'invalidité, servie pendant l'avantage. */
 export const CODE_DE_LA_RENTE = "retrep_rente_d_invalidite";
+
+/** Le code de la majoration pour tierce personne, servie pendant l'avantage. */
+export const CODE_DE_LA_MAJORATION = "retrep_majoration_tierce_personne";
 
 /**
  * Les régimes dont l'avantage reprend la liquidation : le régime général et
@@ -779,4 +785,40 @@ export function prestationDeLaRente(moteur, carriere, _sortie = null) {
       + `${servi.toFixed(2)} € laisse sous le traitement` : "")
     + `, servie avec l'avantage du ${avantage.debut} au ${avantage.fin}`;
   return pendantLAvantage(CODE_DE_LA_RENTE, avantage, montant, 1.0, montant, detail);
+}
+
+/**
+ * La majoration spéciale du maître invalide « dans l'obligation d'avoir
+ * recours d'une manière constante à l'assistance d'une tierce personne pour
+ * accomplir les actes ordinaires de la vie » (décret n° 78-252, article 4-4,
+ * puis R. 914-136), depuis les faits générateurs du 1er septembre 2005
+ * (`majoration_pour_tierce_personne`) : invalidité imputable au service ou
+ * non, à tout taux (Conseil d'État, 6 décembre 2006, n° 258659, sur L. 30).
+ * Son montant, celui de L. 30 puis L. 30 bis du code des pensions : la valeur
+ * de l'indice majoré 227 au 1er janvier 2004, revalorisée comme les pensions,
+ * à l'année du départ. Elle est « perçue en toutes circonstances
+ * indépendamment » du plafond du traitement. Servie ici pendant l'avantage,
+ * en prestation temporaire ; au-delà, pas encore. null sans elle.
+ */
+export function prestationDeLaMajoration(moteur, carriere, _sortie = null) {
+  const avantage = examiner(moteur, carriere);
+  if (avantage === null) {
+    return null;
+  }
+  const regle = version(moteur, carriere)?.parametres?.majoration_pour_tierce_personne;
+  const radiation = carriere.radiationPourInvalidite;
+  if (regle === undefined || radiation === null || radiation === undefined
+      || !radiation.tiercePersonne || premierJour(radiation.date) < String(regle.depuis)) {
+    return null;
+  }
+  const valeur = moteur.minimumGaranti.valeurDUnIndice(Number(regle.indice),
+    carriere.anneeLiquidation);
+  if (valeur === null || !(valeur[0] > 0)) {
+    return null;
+  }
+  const montant = valeur[0];
+  const detail = `majoration pour tierce personne (${avantage.version}) : l'indice majoré `
+    + `${Number(regle.indice)} de 2004 revalorisé, ${montant.toFixed(2)} € par an, hors du `
+    + `plafond du traitement, servie avec l'avantage du ${avantage.debut} au ${avantage.fin}`;
+  return pendantLAvantage(CODE_DE_LA_MAJORATION, avantage, montant, 1.0, montant, detail);
 }

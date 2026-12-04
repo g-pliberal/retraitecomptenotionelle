@@ -108,11 +108,30 @@ def test_la_saisie_lit_la_categorie_de_la_pension_d_invalidite():
     assert "categorie_invalidite" not in sans.requete()
 
 
+def test_la_saisie_lit_l_assistance_d_une_tierce_personne():
+    """Le maître radié pour invalidité « dans l'obligation d'avoir recours
+    d'une manière constante à l'assistance d'une tierce personne » a une
+    majoration spéciale (R. 914-136) : la saisie le dit avec la radiation
+    (``invalidite_tierce_personne``), que la chronologie reçoit, et l'adresse
+    le rend. Non dit, la radiation n'en porte rien."""
+    saisie = _saisie(radiation_invalidite="2018-11", invalidite_tierce_personne="oui")
+    assert saisie.invalidite_declaree()["radiation"] == {
+        "age": saisie.radiation_invalidite, "imputable": False, "taux": None,
+        "tierce_personne": True}
+    requete = dict(pair.split("=", 1) for pair in saisie.requete().split("&"))
+    assert requete["invalidite_tierce_personne"] == "oui"
+    assert saisie_du_portage(requete).invalidite_declaree() == saisie.invalidite_declaree()
+    assert "tierce_personne" not in _saisie(
+        radiation_invalidite="2018-11").invalidite_declaree()["radiation"]
+
+
 @pytest.mark.parametrize("champs, refus", [
     ({"taux_invalidite": "50"},
      "« taux_invalidite » ne sert qu'à la retraite pour invalidité d'un fonctionnaire"),
     ({"invalidite_imputable": "oui"},
      "« invalidite_imputable » ne sert qu'à la retraite pour invalidité"),
+    ({"invalidite_tierce_personne": "oui"},
+     "« invalidite_tierce_personne » ne sert qu'à la retraite pour invalidité"),
     ({"inaptitude": "peut-être"}, "n'est pas une réponse possible"),
     ({"radiation_invalidite": "2010-01", "taux_invalidite": "0"},
      "Taux d'invalidité : en pour cent, entre 1 et 100."),

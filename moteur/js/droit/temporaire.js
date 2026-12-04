@@ -6,8 +6,8 @@
  * sont pas : l'allocation temporaire complémentaire des ingénieurs du contrôle
  * de la navigation aérienne (loi n° 89-1007, article 6-1), huit puis treize
  * ans après la radiation ; l'avantage temporaire de retraite des maîtres du
- * privé (RETREP), jusqu'au taux plein, et la rente d'invalidité qui l'accompagne,
- * pendant lui. Chacune se calcule dans sa fonction, et
+ * privé (RETREP), jusqu'au taux plein, et la rente d'invalidité et la majoration
+ * pour tierce personne qui l'accompagnent, pendant lui. Chacune se calcule dans sa fonction, et
  * `servir` les rassemble dans `prestations_temporaires`, une entrée par
  * prestation :
  *
@@ -336,7 +336,7 @@ export function majorationNavigants(moteur, carriere, sortie) {
 
 /** Les prestations temporaires que le scénario 1 sait servir. */
 export const PRESTATIONS = [allocationIcna, retrep.prestation, retrep.prestationDeLaRente,
-  majorationNavigants];
+  retrep.prestationDeLaMajoration, majorationNavigants];
 
 /** Les prestations temporaires de cette carrière, dans l'ordre de `PRESTATIONS`. */
 export function servir(moteur, carriere, sortie) {

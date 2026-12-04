@@ -836,3 +836,74 @@ def test_avant_septembre_2005_aucune_rente(s):
     # en novembre 2005, la rente est due.
     assert _rente(s.scenario_actuel.calculer(_imputable(s, 1950, 55.5))) is None
     assert _rente(s.scenario_actuel.calculer(_imputable(s, 1950, 55.75))) is not None
+
+
+# « En outre, si le maître est dans l'obligation d'avoir recours d'une manière
+# constante à l'assistance d'une tierce personne pour accomplir les actes
+# ordinaires de la vie, il a droit à une majoration spéciale dont le montant
+# est égal au traitement brut mentionné » à l'article L. 30, puis L. 30 bis,
+# du code des pensions civiles ; « exception est faite pour la majoration
+# spéciale […] qui est perçue en toutes circonstances indépendamment de ce
+# plafond » (décret n° 78-252, article 4-4, puis R. 914-136 du code de
+# l'éducation), depuis les faits générateurs du 1er septembre 2005. Aucun taux
+# d'invalidité ne la conditionne (Conseil d'État, 6 décembre 2006, n° 258659,
+# sur L. 30), et l'invalidité peut ne pas être imputable au service. Son
+# montant : la valeur de l'indice majoré 227 au 1er janvier 2004, revalorisée
+# comme les pensions (L. 30 bis) ; L. 30 le disait « traitement brut afférent
+# à l'indice brut 100 », que la Caisse des dépôts publiait 0,44 % plus haut
+# (1 071,20 € par mois en 2008, 1 100,38 € en 2011), écart déclaré. Le modèle
+# la sert, pour cette étape, pendant l'avantage temporaire.
+
+TIERCE_PERSONNE = "retrep_majoration_tierce_personne"
+
+
+def _majoration(resultat):
+    servies = [p for p in resultat.prestations_temporaires if p.code == TIERCE_PERSONNE]
+    return servies[0] if servies else None
+
+
+def _aidee(s, naissance: int, age: float, imputable: bool = False, aidee: bool = True):
+    radiation = {"age": age, "imputable": imputable, "taux": 70}
+    if aidee:
+        radiation["tierce_personne"] = True
+    return Carriere.depuis_parcours(
+        annee_naissance=naissance, sexe="F", metiers=[Metier(MAITRE, 25.0, 1.0)],
+        age_liquidation=age, macro=s.macro, mois_naissance=1, jour_naissance=15,
+        invalidite={"pension": None, "inaptitude": False, "radiation": radiation})
+
+
+#: L'indice majoré 227 au 1er janvier 2004, 227 × 52,7558 = 11 975,57 € par an,
+#: revalorisé de 2 % en 2005, 1,8 % en 2006 et en 2007, 1,1 % en janvier 2008,
+#: 0,8 % en septembre 2008 et 1 % en avril 2009 : 13 029,41 € en janvier 2010.
+MAJORATION_DE_2010 = 13029.41
+
+
+def test_la_majoration_pour_tierce_personne_s_ajoute_a_l_avantage(s):
+    # Née en janvier 1960, radiée à 50 ans en février 2010, invalide à 70 %
+    # hors service, aidée d'une tierce personne : son avantage, porté à la
+    # moitié du traitement, 17 189,94 €, reçoit 13 029,41 € par an, du début à
+    # la fin de l'avantage.
+    resultat = s.scenario_actuel.calculer(_aidee(s, 1960, 50.0))
+    avantage, majoration = _avantage(resultat), _majoration(resultat)
+    assert majoration is not None, resultat.prestations_temporaires
+    assert (majoration.debut, majoration.fin) == (avantage.debut, avantage.fin)
+    assert _annuel(avantage) == pytest.approx(34379.88 / 2, abs=0.05)
+    assert _annuel(majoration) == pytest.approx(MAJORATION_DE_2010, abs=0.05)
+
+
+def test_la_majoration_passe_le_plafond_du_traitement(s):
+    # La même, invalide de service : l'avantage et la rente atteignent son
+    # traitement, 34 379,88 € ; la majoration s'y ajoute entière.
+    resultat = s.scenario_actuel.calculer(_aidee(s, 1960, 50.0, imputable=True))
+    assert _annuel(_avantage(resultat)) + _annuel(_rente(resultat)) == pytest.approx(
+        34379.88, abs=0.05)
+    assert _annuel(_majoration(resultat)) == pytest.approx(MAJORATION_DE_2010, abs=0.05)
+
+
+def test_sans_tierce_personne_aucune_majoration(s):
+    assert _majoration(s.scenario_actuel.calculer(_aidee(s, 1960, 50.0, aidee=False))) is None
+
+
+def test_avant_septembre_2005_aucune_majoration(s):
+    assert _majoration(s.scenario_actuel.calculer(_aidee(s, 1950, 55.5))) is None
+    assert _majoration(s.scenario_actuel.calculer(_aidee(s, 1950, 55.75))) is not None

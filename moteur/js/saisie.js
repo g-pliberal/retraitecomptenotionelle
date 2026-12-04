@@ -862,6 +862,9 @@ export const DEFAUTS = Object.freeze({
   radiation_invalidite: null,
   invalidite_imputable: false,
   taux_invalidite: null,
+  //: Le maître radié qui a « recours d'une manière constante à l'assistance
+  //: d'une tierce personne » (R. 914-136) : sa majoration spéciale.
+  invalidite_tierce_personne: false,
   handicap: null,
   //: Les autres titres au taux plein de L. 351-8 (fiches `taux_plein_*` ;
   //: `droit/categories.js`) : la carte de déporté ou interné (3°), les mois de
@@ -1139,6 +1142,7 @@ export class Saisie {
       radiation_invalidite: [undefined, null, ""].includes(parametres.radiation_invalidite)
         ? null : ageSaisi(parametres, "radiation_invalidite", 0.0, moisDeNaissance),
       invalidite_imputable: oui(parametres, "invalidite_imputable"),
+      invalidite_tierce_personne: oui(parametres, "invalidite_tierce_personne"),
       taux_invalidite: [undefined, null, ""].includes(parametres.taux_invalidite)
         ? null : entier(parametres, "taux_invalidite", 0),
       handicap: [undefined, null, ""].includes(parametres.handicap) ? null
@@ -2873,6 +2877,8 @@ export class Saisie {
       age: this.radiation_invalidite,
       imputable: this.invalidite_imputable,
       taux: this.taux_invalidite,
+      // L'assistance d'une tierce personne, seulement quand elle est dite.
+      ...(this.invalidite_tierce_personne ? { tierce_personne: true } : {}),
     };
     const declaree = {
       pension: this.invalidite, inaptitude: this.inaptitude, radiation,
@@ -2909,6 +2915,7 @@ export class Saisie {
   verifierInvalidite() {
     const precisions = [
       ["invalidite_imputable", this.invalidite_imputable || null],
+      ["invalidite_tierce_personne", this.invalidite_tierce_personne || null],
       ["taux_invalidite", this.taux_invalidite],
     ].filter(([, valeur]) => valeur !== null).map(([nom]) => nom);
     if (this.radiation_invalidite === null && precisions.length > 0) {
@@ -3712,6 +3719,7 @@ export class Saisie {
         ["radiation_invalidite", this.radiation_invalidite === null
           ? null : this.moisDe(this.radiation_invalidite)],
         ["invalidite_imputable", this.invalidite_imputable ? OUI : null],
+        ["invalidite_tierce_personne", this.invalidite_tierce_personne ? OUI : null],
         ["taux_invalidite", this.taux_invalidite],
         ["handicap", this.handicap === null ? null : this.moisDe(this.handicap)],
         ["deporte", this.deporte ? OUI : null],

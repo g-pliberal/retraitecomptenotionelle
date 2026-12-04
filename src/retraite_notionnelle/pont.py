@@ -2043,6 +2043,7 @@ CLASSES_EN_CHAMEAU = frozenset({
 #: de la casse de chameau : ``{type: {champ: nom du portage}}``.
 NOMS_DU_PORTAGE = {
     "ExploitantAgricole": {"chef_reconstitue": "chefReconstitue"},
+    "RadiationPourInvalidite": {"tierce_personne": "tiercePersonne"},
     "AnneeComparee": {"_smic": "smic"},
 }
 

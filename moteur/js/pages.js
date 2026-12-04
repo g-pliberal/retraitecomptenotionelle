@@ -1480,6 +1480,10 @@ function invaliditeFormulaire(saisie) {
       saisie.taux_invalidite === null ? "" : String(saisie.taux_invalidite),
       "en %", "number", { min: "1", max: "100", step: "1" },
       "À 60 % au moins, la pension ne descend pas sous la moitié du traitement."),
+    g.liste("invalidite_tierce_personne", "Aidé d'une tierce personne", ouiNon,
+      saisie.invalidite_tierce_personne ? OUI : "", "maître du privé", {},
+      "Pour les actes ordinaires de la vie : une majoration s'ajoute à l'avantage "
+      + "temporaire, au-delà du traitement."),
     g.champDate("handicap", "Incapacité d'au moins 50 %, depuis", date(saisie.handicap),
       "facultatif : le mois où elle est reconnue", "", bornesDuHandicap,
       "Avec assez de trimestres cotisés depuis, votre durée requise moins 60 à 100 "

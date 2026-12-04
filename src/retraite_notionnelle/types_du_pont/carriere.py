@@ -55,6 +55,9 @@ class RadiationPourInvalidite:
     imputable: bool = False
     #: Le taux d'invalidité reconnu, en pour cent, s'il est dit.
     taux: float | None = None
+    #: A-t-il « recours d'une manière constante à l'assistance d'une tierce
+    #: personne » (R. 914-136 du code de l'éducation) ?
+    tierce_personne: bool = False
 
 
 @dataclass(frozen=True)

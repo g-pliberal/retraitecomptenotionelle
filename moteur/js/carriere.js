@@ -1359,6 +1359,7 @@ export class Carriere {
           affiliations: this._affiliationsAutour(date),
           imputable: Boolean(fait.attributs.imputable),
           taux: fait.attributs.taux ?? null,
+          tiercePersonne: Boolean(fait.attributs.tierce_personne),
         });
       }
     }

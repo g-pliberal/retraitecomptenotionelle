@@ -640,7 +640,9 @@ function invaliditeDeclaree(assure, ageLiquidation, invalidite) {
       throw new Error(`le taux d'invalidité : entre 0 et 100 %, reçu ${taux}`);
     }
     faits.push(fait(`radiation_pour_invalidite_${ASSURE}`, ASSURE, "radiation", jour(debut),
-      null, { motif: "invalidite", age, imputable: Boolean(radiation.imputable), taux }));
+      null, { motif: "invalidite", age, imputable: Boolean(radiation.imputable), taux,
+        // L'assistance d'une tierce personne (R. 914-136), seulement dite.
+        ...(radiation.tierce_personne ? { tierce_personne: true } : {}) }));
   }
   if (invalidite.handicap !== null && invalidite.handicap !== undefined) {
     // L'incapacité permanente d'au moins 50 % : depuis le mois que la saisie

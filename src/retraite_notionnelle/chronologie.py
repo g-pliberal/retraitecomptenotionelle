@@ -676,11 +676,13 @@ def _invalidite(assure: dict, age_liquidation: float | None, invalidite: dict) -
                              "plus tard au départ")
         if taux is not None and not 0 < taux <= 100:
             raise ValueError(f"le taux d'invalidité : entre 0 et 100 %, reçu {taux}")
+        attributs = {"motif": "invalidite", "age": age,
+                     "imputable": bool(radiation.get("imputable")), "taux": taux}
+        # L'assistance d'une tierce personne (R. 914-136), seulement dite.
+        if radiation.get("tierce_personne"):
+            attributs["tierce_personne"] = True
         faits.append(fait(f"radiation_pour_invalidite_{ASSURE}", ASSURE, "radiation",
-                          _jour(debut),
-                          attributs={"motif": "invalidite", "age": age,
-                                     "imputable": bool(radiation.get("imputable")),
-                                     "taux": taux}))
+                          _jour(debut), attributs=attributs))
     if invalidite.get("handicap") is not None:
         # L'incapacité permanente d'au moins 50 % (fiche
         # ``retraite_anticipee_handicap``) : depuis le mois que la saisie dit,
