@@ -18,9 +18,16 @@ prestation temporaire `retrep_majoration_tierce_personne`, servie pendant
 l'avantage. Saisie : `invalidite_tierce_personne`, porté par la radiation
 (chronologie, `tiercePersonne` de la carrière) ; champ au formulaire.
 
-**Écart déclaré.** De 2005 à 2011, L. 30 disait « l'indice brut 100 » : la
-Caisse des dépôts publiait 1 071,20 € par mois en 2008, 1 100,38 € en 2011,
-0,44 % au-dessus de la chaîne de l'indice 227 (circulaires mg2008, mg2011).
+**Écart déclaré.** L. 30 disait « l'indice brut 100 » : la Caisse des dépôts
+publiait 1 071,20 € par mois en 2008, 1 100,38 € en 2011, 1 123,49 € en
+2012, 0,44 % au-dessus de la chaîne de l'indice 227 (circulaires mg2008 à
+mg2012), soit 57 € par an en 2010 ; l'écart d'après 2012 n'est pas mesuré.
+
+**La relecture**, sur Fable 5.2, faite après l'envoi : aucun contre-sens.
+L'article 4-4 naît du décret n° 2005-1404 (une seule rédaction avant le
+code) : la borne de 2005 tient. Restent à lire : le calendrier de L. 341-6
+depuis 2014 (le 1er avril), et le cumul avec la majoration de la pension
+d'invalidité de troisième catégorie du régime général, s'il en reste une.
 
 **Ce qui bouge.** Née en 1960, radiée à 50 ans en février 2010, invalide à
 70 %, aidée : 13 029,41 € par an (227 × 52,7558, revalorisés jusqu'à janvier
