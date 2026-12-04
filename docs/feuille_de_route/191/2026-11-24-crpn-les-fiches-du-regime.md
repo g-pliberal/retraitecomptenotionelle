@@ -1,15 +1,15 @@
 # Les navigants de l'aviation civile : la caisse en sept fiches, au format de la note 0009
 
-**Reprise, au 24 novembre 2026.** La caisse de retraite des navigants de
-l'aviation civile a sept fiches au format de la note 0009 : la pension, la
-décote, l'ouverture du droit, la cotisation, la majoration temporaire, la
-bonification pour enfants et le talon. Une table datée, lue dans l'index
-LEGI, porte leurs coefficients. Rien n'est publié : le correctif attend,
-dans les fichiers du projet, que l'étape 7 de la note libère les fichiers
-communs. Reste l'intégration au modèle, une règle à la fois, en commençant
-par le talon et la majoration temporaire, les plus gros écarts. À
-l'intégration, abaisser de quatre le compteur des rédactions citées sans
-réponse. Relire sur Fable 5.2 avant l'envoi. Le détail est ci-dessous.
+**Reprise, au 4 décembre 2026.** Les sept fiches de la caisse des
+navigants, au format de la note 0009, sont sur `main` depuis le 4 décembre,
+avec leur table datée et leurs tests ; le moteur n'en lit encore aucune, et
+aucun résultat ne bouge. La lecture du « 1 p. 100 du plafond » de 1984,
+annuel ou mensuel, attend le propriétaire : la fiche cite le texte sans
+trancher. Restent, dans l'ordre : les exemples de la caisse à l'oracle
+(`exemples_officiels-a-ajouter.yaml`, dans les fichiers du projet), les
+réformes à déclarer dans `reformes.yaml`, puis le modèle, une règle à la
+fois, en commençant par le talon et la majoration temporaire depuis 1995.
+Le détail est ci-dessous, et l'intégration à la fin.
 
 Le 24 novembre 2026, sur Opus 5.5, à la demande du propriétaire : une
 session par régime, chaque fiche remplie en entier au format de la note
@@ -91,3 +91,25 @@ d'avant 1984 ; le talon de 2020 à 2025.
 - les exemples de la caisse à porter à `tests/temoins/exemples_officiels.yaml`
   et les réformes à déclarer sont dans le dépôt du correctif, avec ces
   écarts.
+
+## L'intégration, le 4 décembre 2026
+
+Sur Opus 5.5, relue sur Fable 5.2. Le correctif s'est appliqué sans
+conflit sur `main` (`4a360ac`). Le compteur `citees_sans_reponse` passe de
+428 à 424 ; le fichier de régime `crpnpac.yaml` renvoie ses limites aux
+fiches `crpn_majoration_temporaire`, `crpn_bonification_enfants` et
+`crpn_talon`. La version de 1984 de la majoration temporaire garde ses
+citations, mais la fiche ne lit plus le plafond annuel : le choix entre
+plafond annuel et mensuel est soumis au propriétaire, et la version ne
+s'exécutera pas avant sa réponse. Aucun résultat ne bouge : les témoins,
+refaits, sont identiques.
+
+La relecture sur Fable 5.2 a trouvé un défaut, corrigé avant l'envoi : de 2012
+à 2023, la majoration temporaire commence aux annuités de l'ouverture de
+l'année d'effet (seize en 2012 à dix-neuf et demie en 2019, décret
+n° 2011-1500, art. 26, I), que la fiche lit maintenant dans la table, et non
+aux vingt annuités. Restent, non bloquants : `decote_crpn` date du
+1er janvier 2022 deux rédactions que `redactions.csv` date du 16 décembre
+2021 ; l'âge sans décote de soixante ans, tenu de la page de la caisse
+(L. 6521-4 absent de l'index) ; quelques paramètres et faits que les
+citations, abrégées par « [...] », ne portent pas.

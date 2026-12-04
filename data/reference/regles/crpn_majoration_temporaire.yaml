@@ -78,8 +78,9 @@ sources:
   a_relire:
   - >-
     « 1 p. 100 du plafond de la sécurité sociale » (rédactions de 1984 et de 1990) : le
-    texte ne dit pas si le plafond est annuel ou mensuel ; la fiche lit le plafond annuel,
-    la pension étant alors annuelle. Un exemple de la caisse d'avant 1995 le dirait.
+    texte ne dit pas si le plafond est annuel ou mensuel. La lecture revient au
+    propriétaire (décision en attente au 4 décembre 2026) : la fiche cite le texte et ne
+    tranche pas. Un exemple de la caisse d'avant 1995 le dirait.
   - >-
     La majoration du conseil d'administration de 1984 à 2004 et le fonds qui la finance
     (« Fonds spécial », R. 426-27, b, puis fonds de majoration) : les cotisations de ce
@@ -277,12 +278,12 @@ versions:
   contenu:
     droit: >-
       la pension sans décote est majorée de 0,8 % du plafond mensuel par annuité validée,
-      vingt-cinq au plus, de l'âge où l'affilié a les vingt annuités de l'ouverture du
-      droit, au plus tôt l'âge du taux plein de l'année d'effet (cinquante ans et six mois
+      vingt-cinq au plus, de l'âge où l'affilié a les annuités de l'ouverture du droit
+      (seize en 2012 à dix-neuf et demie en 2019, article 26, I, vingt ensuite), au plus tôt l'âge du taux plein de l'année d'effet (cinquante ans et six mois
       en 2012 à cinquante-quatre ans et six mois en 2020, cinquante-cinq ans en 2021), à
       l'âge légal de L. 161-17-2 du code de la sécurité sociale ; la couverture maladie
       universelle et l'absence d'assurance maladie gardent leurs taux de 2005 ; pas de
-      majoration à qui part à soixante ans sans vingt annuités
+      majoration à qui part à soixante ans sans les annuités de l'ouverture
     conditions: >-
       sans décote : le taux plein de R. 426-11, ou l'inaptitude (R. 426-15-2), le
       licenciement économique (R. 426-15-3), l'invalidité (R. 426-17) ; l'âge légal est
@@ -299,8 +300,8 @@ versions:
       fichier: legislation/crpn_par_version.csv
       lignes:
         entree_en_vigueur: ['2012-01-01']
-        article: [D2011-1500-26-II]
-        parametre: [age_taux_plein]
+        article: [D2011-1500-26-I, D2011-1500-26-II]
+        parametre: [annuites_ouverture, age_taux_plein]
       cle: cle
       valeur: valeur
   exemples: aucun trouvé
@@ -379,8 +380,8 @@ versions:
       fichier: legislation/crpn_par_version.csv
       lignes:
         entree_en_vigueur: ['2012-01-01', '2022-01-01']
-        article: [D2011-1500-26-II]
-        parametre: [age_taux_plein]
+        article: [D2011-1500-26-I, D2011-1500-26-II]
+        parametre: [annuites_ouverture, age_taux_plein]
       cle: cle
       valeur: valeur
   exemples: aucun trouvé

@@ -80,6 +80,20 @@ def test_les_annuites_d_ouverture_montent_de_seize_a_dix_neuf_et_demie():
     assert _table("2022-01-01", "D2011-1500-26-I", "annuites_ouverture") == attendu
 
 
+def test_la_majoration_commence_aux_annuites_d_ouverture_de_l_annee_d_effet():
+    """R. 426-16-1 (2012) ouvre la majoration à « l'âge auquel l'affilié aura atteint
+    le nombre d'annuités nécessaires pour l'ouverture du droit », que l'article 26, I,
+    du décret n° 2011-1500 fixe à seize en 2012, puis dix-neuf et demie en 2019 :
+    de 2012 à 2023, la fiche lit ce nombre dans la table, comme celle de l'ouverture."""
+    for version in charger_yaml(REGLES / "crpn_majoration_temporaire.yaml")["versions"]:
+        if version["id"] not in ("age_du_taux_plein_de_2012", "taux_unique_de_2018"):
+            continue
+        lignes = version["contenu"]["table"]["lignes"]
+        assert "D2011-1500-26-I" in lignes["article"], version["id"]
+        assert "annuites_ouverture" in lignes["parametre"], version["id"]
+    assert _table("2012-01-01", "D2011-1500-26-I", "annuites_ouverture")[(2012, 2013)] == 16
+
+
 def test_les_conditions_du_taux_plein_montent_de_2012_a_2020():
     """Article 26, II : « à cinquante ans et 6 mois et 26 annuités » en 2012,
     « à cinquante-quatre ans et 6 mois et 30 annuités » en 2020 ; la somme de
