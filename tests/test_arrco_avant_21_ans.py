@@ -110,3 +110,62 @@ def test_le_caledonien_et_le_cadre_ne_bougent_pas(simulateur, statut):
     carriere = _carriere(simulateur, statut, 1945, 7)
     points = _points(simulateur, carriere)
     assert points.get(("arrco", 1963), 0.0) > 0.0
+
+
+# LA BORNE DE 65 ANS. L'annexe I, art. 4, vise le personnel « âgé d'au moins
+# vingt et un ans et d'au plus soixante-cinq ans », texte que l'avenant n° 3
+# du 25 mai 1967 reprend (effet au 1er janvier 1967 ; JO du 26 mars 1968,
+# p. 3129, lu au fac-similé). L'âge se comptant en continu, « d'au plus
+# 65 ans » s'arrête au 65e anniversaire, l'âge normal de la liquidation ; la
+# lecture de la veille du 66e, possible, est soumise au propriétaire. Depuis
+# le 1er janvier 1974, l'arrêté d'extension de l'avenant n° 7 en exclut « et
+# jusqu'à soixante-cinq ans au plus » (JO du 29 décembre 1974, p. 13222) : la
+# borne n'est plus obligatoire.
+
+def _salarie_tardif(simulateur, naissance, mois, affiliation="salarie_prive_non_cadre"):
+    return simulateur.carriere_simple(
+        annee_naissance=naissance, sexe="H", affiliation=affiliation,
+        mois_naissance=mois, age_debut=20, age_liquidation=70, niveau_salaire=2.0,
+        profil_carriere="plat")
+
+
+def test_passe_65_ans_ni_cotisation_ni_points_jusqu_en_1973(simulateur):
+    """Né en juillet 1906 : 65 ans en juillet 1971. L'année 1971 compte les
+    six mois d'avant l'anniversaire, rien en 1972 et 1973, pour les deux
+    tranches ; né en juillet 1907, il a 64 ans en 1971 et l'année entière."""
+    tardif = _salarie_tardif(simulateur, 1906, 7)
+    cadet = _salarie_tardif(simulateur, 1907, 7)
+    points, points_cadet = _points(simulateur, tardif), _points(simulateur, cadet)
+    for code in ("arrco", "arrco_tranche_2"):
+        assert points_cadet[(code, 1971)] > 0.0
+        assert points[(code, 1970)] == pytest.approx(points_cadet[(code, 1970)], rel=1e-6)
+        assert points[(code, 1971)] == pytest.approx(
+            6 / 12 * points_cadet[(code, 1971)], rel=1e-6)
+        assert _cotisations(simulateur, tardif, 1971)[code] == pytest.approx(
+            6 / 12 * _cotisations(simulateur, cadet, 1971)[code], rel=1e-6)
+        for annee in (1972, 1973):
+            assert points.get((code, annee), 0.0) == 0.0, (code, annee)
+            assert _cotisations(simulateur, tardif, annee).get(code, 0.0) == 0.0, (code, annee)
+
+
+def test_ne_en_janvier_rien_l_annee_des_65_ans(simulateur):
+    """Né en janvier 1906 : 65 ans au 1er janvier 1971, rien cette année-là."""
+    points = _points(simulateur, _salarie_tardif(simulateur, 1906, 1))
+    assert points[("arrco", 1970)] > 0.0
+    assert points.get(("arrco", 1971), 0.0) == 0.0
+
+
+def test_le_secteur_generalise_en_1973_garde_la_borne(simulateur):
+    """Ses années de 1962 à 1972 valent des années cotisées, âge compris."""
+    points = _points(simulateur, _salarie_tardif(
+        simulateur, 1906, 7, "salarie_prive_non_cadre_generalise_en_1973"))
+    assert points[("arrco", 1970)] > 0.0
+    assert points.get(("arrco", 1972), 0.0) == 0.0
+
+
+def test_depuis_1974_plus_de_borne_haute(simulateur):
+    """Le même, encore salarié à 67 ans en 1974 : l'année entière."""
+    tardif = _points(simulateur, _salarie_tardif(simulateur, 1906, 7))
+    cadet = _points(simulateur, _salarie_tardif(simulateur, 1907, 7))
+    assert tardif[("arrco", 1974)] > 0.0
+    assert tardif[("arrco", 1974)] == pytest.approx(cadet[("arrco", 1974)], rel=1e-6)

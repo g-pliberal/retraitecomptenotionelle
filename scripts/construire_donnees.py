@@ -972,6 +972,8 @@ def _champs_du_paquet(p) -> dict:
                 # le premier jour.
                 **({"affiliation_des_l_age": p.affiliation_des_l_age}
                    if p.affiliation_des_l_age is not None else {}),
+                **({"affiliation_age_au_plus": p.affiliation_age_au_plus}
+                   if p.affiliation_age_au_plus is not None else {}),
                 # La fiche datée du salaire annuel moyen, aux seules
                 # périodes qui y renvoient : absente, la moyenne annuelle.
                 **({"regles_du_salaire_annuel_moyen": p.regles_du_salaire_annuel_moyen}

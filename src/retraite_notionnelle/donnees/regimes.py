@@ -1128,6 +1128,10 @@ class PeriodeRegime:
     #: tôt à partir du 21e anniversaire » (CEE 1967, p. 50), ``21.0``. ``None`` :
     #: dès le premier jour. Voir ``partAffiliee``, moteur/js/droit/acquerir.js.
     affiliation_des_l_age: float | None = None
+    #: L'AFFILIATION JUSQU'À UN ÂGE : l'âge que l'affilié a « au plus » —
+    #: 65, l'Arrco de 1962 à 1973 (annexe I, art. 4) : rien depuis le 65e
+    #: anniversaire. Voir ``partAffiliee``, moteur/js/droit/acquerir.js.
+    affiliation_age_au_plus: float | None = None
 
     def prise_en_charge(self, forfait: float, proportionnelle: float) -> float:
         """Ce que l'assurance maladie verse en plus de ce que paie le
@@ -2668,6 +2672,10 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
     "affiliation_des_l_age": lambda p, lieu: (
         None if p.get("affiliation_des_l_age") is None
         else float(p["affiliation_des_l_age"])
+    ),
+    "affiliation_age_au_plus": lambda p, lieu: (
+        None if p.get("affiliation_age_au_plus") is None
+        else float(p["affiliation_age_au_plus"])
     ),
     "points_par_trimestre_valide": lambda p, lieu: (
         None if p.get("points_par_trimestre_valide") is None

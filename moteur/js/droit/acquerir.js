@@ -331,8 +331,37 @@ export function exemptionPasseLAge(periode, carriere, ligne) {
  * les services passés qu'une période sert de barème (le Calédonien, que
  * l'Arrco valide depuis 1995) : l'appelant l'écarte. Le Python ne fait que
  * porter le champ au paquet.
+ *
+ * LA BORNE HAUTE (`affiliation_age_au_plus`) : l'affilié « âgé d'au plus
+ * soixante-cinq ans » (Arrco, accord de 1961, annexe I, art. 4, jusqu'à
+ * l'avenant n° 7 de 1973) l'est jusqu'à son 65e anniversaire, l'âge se
+ * comptant en continu : l'année entière avant celle de l'anniversaire, les
+ * mois d'avant lui dans son année, rien ensuite. Les mois de la ligne y sont
+ * présumés les premiers de l'année, à l'inverse de la borne basse : ceux
+ * d'un salarié qui travaille jusqu'à l'âge.
  */
 export function partAffiliee(periode, carriere, ligne) {
+  return partDepuisLAge(periode, carriere, ligne)
+    * partJusquALAge(periode, carriere, ligne);
+}
+
+function partJusquALAge(periode, carriere, ligne) {
+  const age = periode.affiliation_age_au_plus;
+  if (age === null || age === undefined) {
+    return 1.0;
+  }
+  const fin = carriere.moisDeLAnniversaire(Number(age));
+  if (ligne.annee < fin.annee) {
+    return 1.0;
+  }
+  if (ligne.annee > fin.annee) {
+    return 0.0;
+  }
+  const moisDeLaLigne = 12 * (ligne.fraction_annee > 0 ? ligne.fraction_annee : 1.0);
+  return Math.min(1.0, (fin.mois - 1) / moisDeLaLigne);
+}
+
+function partDepuisLAge(periode, carriere, ligne) {
   const age = periode.affiliation_des_l_age;
   if (age === null || age === undefined) {
     return 1.0;

@@ -152532,6 +152532,7 @@ null
 "code":"arrco",
 "cotisation":[
 {
+"affiliation_age_au_plus":65.0,
 "affiliation_des_l_age":21.0,
 "assiette":"tranche_1",
 "assiette_facteur_revenu":null,
@@ -152562,6 +152563,7 @@ null
 "taux_cotisation_retraite":0.025
 },
 {
+"affiliation_age_au_plus":65.0,
 "affiliation_des_l_age":21.0,
 "assiette":"tranche_1",
 "assiette_facteur_revenu":null,
@@ -152592,6 +152594,7 @@ null
 "taux_cotisation_retraite":0.04
 },
 {
+"affiliation_age_au_plus":65.0,
 "affiliation_des_l_age":21.0,
 "assiette":"tranche_1",
 "assiette_facteur_revenu":null,
@@ -152622,6 +152625,7 @@ null
 "taux_cotisation_retraite":0.041
 },
 {
+"affiliation_age_au_plus":65.0,
 "affiliation_des_l_age":21.0,
 "assiette":"tranche_1",
 "assiette_facteur_revenu":null,
@@ -152652,6 +152656,7 @@ null
 "taux_cotisation_retraite":0.042
 },
 {
+"affiliation_age_au_plus":65.0,
 "affiliation_des_l_age":21.0,
 "assiette":"tranche_1",
 "assiette_facteur_revenu":null,
@@ -153240,6 +153245,7 @@ null
 "code":"arrco_tranche_2",
 "cotisation":[
 {
+"affiliation_age_au_plus":65.0,
 "affiliation_des_l_age":21.0,
 "assiette":"tranche_2_arrco",
 "assiette_facteur_revenu":null,
@@ -153270,6 +153276,7 @@ null
 "taux_cotisation_retraite":0.025
 },
 {
+"affiliation_age_au_plus":65.0,
 "affiliation_des_l_age":21.0,
 "assiette":"tranche_2_arrco",
 "assiette_facteur_revenu":null,
@@ -153300,6 +153307,7 @@ null
 "taux_cotisation_retraite":0.04
 },
 {
+"affiliation_age_au_plus":65.0,
 "affiliation_des_l_age":21.0,
 "assiette":"tranche_2_arrco",
 "assiette_facteur_revenu":null,
@@ -153330,6 +153338,7 @@ null
 "taux_cotisation_retraite":0.041
 },
 {
+"affiliation_age_au_plus":65.0,
 "affiliation_des_l_age":21.0,
 "assiette":"tranche_2_arrco",
 "assiette_facteur_revenu":null,
@@ -153360,6 +153369,7 @@ null
 "taux_cotisation_retraite":0.042
 },
 {
+"affiliation_age_au_plus":65.0,
 "affiliation_des_l_age":21.0,
 "assiette":"tranche_2_arrco",
 "assiette_facteur_revenu":null,

@@ -148,6 +148,7 @@ cotisation:
     taux_cotisation_retraite: 0.025
     part_salariale: 0.4   # OpenFisca, barème salarié / employeur
     affiliation_des_l_age: 21   # accord de 1961, annexe I, art. 4 ; jusqu'à l'avenant n° 7
+    affiliation_age_au_plus: 65   # même article : rien depuis le 65e anniversaire
     notes: >-
       L'ÂGE : l'accord du 8 décembre 1961 vise « le personnel ouvrier et
       mensuel, âgé de vingt et un ans et d'au plus de soixante-cinq ans »
@@ -162,13 +163,18 @@ cotisation:
       JO du 26 mars 1968, lu au fac-similé) ; les avenants n° 1 (1963, art. 8),
       n° 2 (1965, art. 1er), n° 4 (1970, art. 7) et n° 5 (1970, taux d'appel)
       n'y touchent pas (JO de 1964 à 1973, lus au fac-similé). La borne de
-      65 ans n'est pas portée.
+      65 ans (« au plus ») : rien depuis le 65e anniversaire, l'âge se
+      comptant en continu (`affiliation_age_au_plus` ; lecture de la veille
+      du 66e soumise au propriétaire). Au 1er janvier 1974, l'arrêté
+      d'extension de l'avenant n° 7 exclut « et jusqu'à soixante-cinq ans au
+      plus » : la borne n'est plus obligatoire.
   - du: 1967-01-01
     au: 1971-01-01
     assiette: tranche_2_arrco
     taux_cotisation_retraite: 0.04
     part_salariale: 0.4   # OpenFisca, barème salarié / employeur
     affiliation_des_l_age: 21   # accord de 1961, annexe I, art. 4 ; jusqu'à l'avenant n° 7
+    affiliation_age_au_plus: 65   # même article : rien depuis le 65e anniversaire
     notes: >-
       Taux contractuel 4 % appelé à 100 % : 4 % prélevés sur l'assiette,
       dont 40 % à la charge du salarié (OpenFisca-France, valeurs au 1er
@@ -181,6 +187,7 @@ cotisation:
     taux_cotisation_retraite: 0.041
     part_salariale: 0.4   # OpenFisca, barème salarié / employeur
     affiliation_des_l_age: 21   # accord de 1961, annexe I, art. 4 ; jusqu'à l'avenant n° 7
+    affiliation_age_au_plus: 65   # même article : rien depuis le 65e anniversaire
     notes: >-
       Taux contractuel 4 % appelé à 102,5 % : 4,1 % prélevés sur
       l'assiette, dont 40 % à la charge du salarié (OpenFisca-France,
@@ -194,6 +201,7 @@ cotisation:
     taux_cotisation_retraite: 0.042
     part_salariale: 0.4   # OpenFisca, barème salarié / employeur
     affiliation_des_l_age: 21   # accord de 1961, annexe I, art. 4 ; jusqu'à l'avenant n° 7
+    affiliation_age_au_plus: 65   # même article : rien depuis le 65e anniversaire
     notes: >-
       Taux contractuel 4 % appelé à 105 % : 4,2 % prélevés sur l'assiette,
       dont 40 % à la charge du salarié (OpenFisca-France, valeurs au 1er
@@ -204,6 +212,7 @@ cotisation:
     taux_cotisation_retraite: 0.043
     part_salariale: 0.4   # OpenFisca, barème salarié / employeur
     affiliation_des_l_age: 21   # accord de 1961, annexe I, art. 4 ; jusqu'à l'avenant n° 7
+    affiliation_age_au_plus: 65   # même article : rien depuis le 65e anniversaire
     notes: >-
       Taux contractuel 4 % appelé à 107,5 % : 4,3 % prélevés sur
       l'assiette, dont 40 % à la charge du salarié (OpenFisca-France,

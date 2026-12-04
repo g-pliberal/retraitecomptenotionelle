@@ -1590,6 +1590,17 @@ champs_periode:
       aucune exemption.
     defaut: null
 
+  affiliation_age_au_plus:
+    description: >-
+      Régimes en points : l'âge que le salarié a « au plus » pour être
+      affilié — l'année entière avant celle de l'anniversaire, les mois
+      d'avant lui dans son année, rien ensuite, ni cotisation ni points.
+      L'Arrco de 1962 à 1973 : le personnel « âgé d'au moins vingt et un ans
+      et d'au plus soixante-cinq ans » (accord du 8 décembre 1961, annexe I,
+      art. 4, repris par l'avenant n° 3 du 25 mai 1967), l'âge compté en
+      continu. `null` : aucune borne.
+    defaut: null
+
   affiliation_des_l_age:
     description: >-
       Régimes en points : l'âge à partir duquel le salarié est affilié — rien
