@@ -24,7 +24,7 @@ import { Fiabilite } from "./serie.js";
 import { REGIME_DE_MAYOTTE } from "./macro.js";
 import { primesSoumises } from "./primes.js";
 import {
-  assietteDeLExercice, assietteDuCollaborateur, dispenseDeDebut, forfaitDeLExercice, exemptionPasseLAge, partAffiliee, secondePartDeRco,
+  assietteDeLExercice, assietteDuCollaborateur, dispenseDeDebut, forfaitDeLExercice, exemptionPasseLAge, partAffiliee, partDeLExercice, secondePartDeRco,
 } from "./droit/acquerir.js";
 
 /** Le seul régime dont la contribution employeur est un taux d'équilibre. */
@@ -577,8 +577,8 @@ export class ConstructeurCompte {
     // y compris quand la ligne, elle, déclare douze mois. Sauf ce que
     // l'exploitant agricole verse aux régimes, pour l'année civile, dans sa
     // situation du 1er janvier (L. 731-10-1 du code rural) : voir compte.py.
-    const part = unifie ? carriere.partRetenueLigne(ligne) : carriere.partCotiseeLigne(ligne);
-    if (part <= 0) {
+    const partDeLaLigne = unifie ? carriere.partRetenueLigne(ligne) : carriere.partCotiseeLigne(ligne);
+    if (partDeLaLigne <= 0) {
       return {
         annee, revenu: 0.0, assiette_retenue: 0.0, cotisation: 0.0,
         regimes: [], taux_effectif: 0.0, hors_repartition: 0.0,
@@ -590,15 +590,15 @@ export class ConstructeurCompte {
     // Pendant une période indemnisée, l'assiette est le salaire d'AVANT
     // l'interruption : c'est sur lui que l'Unédic verse ses cotisations.
     let baseLigne = ligne.cotise ? ligne.revenu : ligne.revenu_reference;
-    if (part !== ligne.fraction_annee && ligne.fraction_annee > 0) {
+    if (partDeLaLigne !== ligne.fraction_annee && ligne.fraction_annee > 0) {
       // La ligne déclare plus de mois que le départ n'en laisse : on ne porte
       // au compte que ceux qui l'ont précédé. L'année entière de l'exploitant
       // porte le revenu de ses mois à douze.
-      baseLigne *= part / ligne.fraction_annee;
+      baseLigne *= partDeLaLigne / ligne.fraction_annee;
     }
 
     if (unifie) {
-      const assiette = this._assiette(baseLigne, annee, 0.0, null, part);
+      const assiette = this._assiette(baseLigne, annee, 0.0, null, partDeLaLigne);
       const [taux, tauxEmployeur, origine, fiabiliteTaux] = this.tauxUnifie(
         ligne, annee, regimeFusionne,
       );
@@ -659,7 +659,7 @@ export class ConstructeurCompte {
     const nature = ligne.cotise ? null : chomage.nature(ligne.type_periode, annee, debut);
     const plafondFne = nature === "fne" ? chomage.plafondPreretraite(debut) : null;
     if (plafondFne !== null) {
-      baseLigne = Math.min(baseLigne, plafondFne * part
+      baseLigne = Math.min(baseLigne, plafondFne * partDeLaLigne
         * this.macro.plafond_securite_sociale.valeur(annee));
     }
     const acquisitionCommune = this.parametres.source_cotisations
@@ -680,7 +680,7 @@ export class ConstructeurCompte {
       }
       let validee = 1.0;
       if (nature !== null) {
-        validee = chomage.assezLong(annee, part)
+        validee = chomage.assezLong(annee, partDeLaLigne)
           ? chomage.partValidee(code, annee, ligne.affiliation) : 0.0;
         if (validee <= 0) {
           continue;
@@ -691,6 +691,8 @@ export class ConstructeurCompte {
         regime.hors_repartition && this.parametres.isoler_capitalisation
       );
       for (const periode of regime.deLAnnee(annee)) {
+        // L'ANNÉE DE CESSATION DUE ENTIÈRE : voir `partDeLExercice`.
+        const part = partDeLExercice(periode, carriere, ligne, partDeLaLigne);
         // LA DISPENSE DE DÉBUT D'EXERCICE : le compte porte ce qui a été
         // versé, et la cotisation dispensée ne l'est pas. Sous le taux
         // commun, le régime ne fait que délimiter l'assiette, et reste.
@@ -1005,7 +1007,7 @@ export class ConstructeurCompte {
       for (const [groupe, bornes] of intervalles) {
         const base = this._baseSelonAssiette(groupe, baseLigne, ligne.part_primes);
         for (const [borneBasse, borneHaute] of ConstructeurCompte.fusionner(bornes)) {
-          const assiette = this._assiette(base, annee, borneBasse, borneHaute, part);
+          const assiette = this._assiette(base, annee, borneBasse, borneHaute, partDeLaLigne);
           if (assiette <= 0) {
             continue;
           }

@@ -1060,6 +1060,12 @@ class PeriodeRegime:
     #: non au prorata des mois : la CNBF avant 2023, que R. 652-19 proratise
     #: depuis. Faux : au prorata, comme le revenu.
     forfait_entier_l_annee_partielle: bool = False
+    #: L'ANNÉE DE CESSATION DUE ENTIÈRE, statut par statut : le premier jour
+    #: d'une cessation que la règle couvre, ``(("agent_general_assurance",
+    #: "2011-07-01"),)`` — la CAVAMAC, « due intégralement jusqu'au
+    #: 31 décembre de l'année de cessation » (statuts de 2011, article 6).
+    #: Vide : au prorata des mois. Voir ``acquerir``.
+    cotisation_entiere_l_annee_de_cessation: tuple[tuple[str, str], ...] = ()
     #: LA DISPENSE DE DROIT DU DÉBUT D'EXERCICE, sans points : le nombre
     #: d'années dispensées, l'âge que l'affilié ne doit pas avoir atteint
     #: quand l'exercice débute, la première année de cotisation que la fiche
@@ -2591,6 +2597,9 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
         float(v) for v in p.get("cotisation_forfaitaire_par_annee_d_exercice") or ()),
     "forfait_entier_l_annee_partielle": lambda p, lieu: bool(
         p.get("forfait_entier_l_annee_partielle") or False),
+    "cotisation_entiere_l_annee_de_cessation": lambda p, lieu: tuple(sorted(
+        (str(statut), str(depuis)) for statut, depuis
+        in (p.get("cotisation_entiere_l_annee_de_cessation") or {}).items())),
     "reduction_du_forfait_a_l_accouchement": lambda p, lieu: float(
         p.get("reduction_du_forfait_a_l_accouchement") or 0.0),
     "assiette_de_debut_en_bases_mensuelles": lambda p, lieu: tuple(sorted(

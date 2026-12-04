@@ -195,29 +195,29 @@ CAVAMAC_SANS_MINORATION = {
     # 2° et 3° de l'article L. 643-4 », dont l'inapte, à 62 ans (D. 643-14,
     # D. 351-1-14). Né le 1er août 1961, âge légal 62 ans, pension au
     # 1er novembre 2023, à 62 ans et 3 mois, 57 mois avant 67 ans : 25 % au
-    # valide, 20 062,5076 × 0,75 = 15 046,88 € ; 20 062,51 € à l'inapte.
-    ("1961-08-01", "62.25", ""): (15_046.88, 0.75),
-    ("1961-08-01", "62.25", "inaptitude"): (20_062.51, 1.0),
+    # valide, 20 152,7779 × 0,75 = 15 114,58 € ; 20 152,78 € à l'inapte.
+    ("1961-08-01", "62.25", ""): (15_114.58, 0.75),
+    ("1961-08-01", "62.25", "inaptitude"): (20_152.78, 1.0),
     # Statuts de 2024 : « 1,25 % par trimestre manquant pour atteindre » 67 ans.
     # Né le 1er janvier 1962, pension au 1er juillet 2024, à 62 ans et 6 mois,
-    # dix-huit trimestres : 20 698,2035 × 0,775 = 16 041,11 € au valide ;
-    # 20 698,20 € à l'inapte et au déporté (L. 643-4, 2°, a et c).
-    ("1962-01-01", "62.5", ""): (16_041.11, 0.775),
-    ("1962-01-01", "62.5", "inaptitude"): (20_698.20, 1.0),
-    ("1962-01-01", "62.5", "deporte"): (20_698.20, 1.0),
+    # dix-huit trimestres : 20 981,6396 × 0,775 = 16 260,77 € au valide ;
+    # 20 981,64 € à l'inapte et au déporté (L. 643-4, 2°, a et c).
+    ("1962-01-01", "62.5", ""): (16_260.77, 0.775),
+    ("1962-01-01", "62.5", "inaptitude"): (20_981.64, 1.0),
+    ("1962-01-01", "62.5", "deporte"): (20_981.64, 1.0),
     # Règlement de 2026, article 4, mot pour mot. Né le 1er janvier 1965,
     # pension au 1er octobre 2027, à 62 ans et 9 mois, l'âge de L. 161-17-2,
-    # dix-sept trimestres : 23 931,1028 × 0,7875 = 18 845,74 € au valide ;
-    # 23 931,10 € à l'inapte, au déporté, et à l'ancien combattant de soixante
+    # dix-sept trimestres : 24 092,5090 × 0,7875 = 18 972,85 € au valide ;
+    # 24 092,51 € à l'inapte, au déporté, et à l'ancien combattant de soixante
     # mois (L. 643-4, 2°, d, « personnes mentionnées au 5° de l'article
     # L. 351-8 »), que D. 351-2 sert dès « l'âge prévu à l'article L. 161-17-2 » ;
     # celui de douze mois attend « l'âge prévu au 1° de l'article L. 351-8
     # minoré d'un an », 66 ans.
-    ("1965-01-01", "62.75", ""): (18_845.74, 0.7875),
-    ("1965-01-01", "62.75", "inaptitude"): (23_931.10, 1.0),
-    ("1965-01-01", "62.75", "deporte"): (23_931.10, 1.0),
-    ("1965-01-01", "62.75", "guerre=60"): (23_931.10, 1.0),
-    ("1965-01-01", "62.75", "guerre=12"): (18_845.74, 0.7875),
+    ("1965-01-01", "62.75", ""): (18_972.85, 0.7875),
+    ("1965-01-01", "62.75", "inaptitude"): (24_092.51, 1.0),
+    ("1965-01-01", "62.75", "deporte"): (24_092.51, 1.0),
+    ("1965-01-01", "62.75", "guerre=60"): (24_092.51, 1.0),
+    ("1965-01-01", "62.75", "guerre=12"): (18_972.85, 0.7875),
 }
 
 
@@ -282,34 +282,34 @@ CAVAMAC_DE_SEPTEMBRE_2023 = {
     # de cinq années ». Né le 1er décembre 1953, âge légal 61 ans et 2 mois,
     # taux plein à 66 ans et 2 mois. Pension au 1er août 2023, dernier mois de
     # cette rédaction, à 69 ans et 8 mois : 3 ans et 6 mois au-delà, trois
-    # années pleines, 22 348,9251 × 1,15 = 25 701,26 €.
-    ("1953-12-01", str(69 + 8 / 12), ""): (25_701.26, 1.15),
+    # années pleines, 22 574,6009 × 1,15 = 25 960,79 €.
+    ("1953-12-01", str(69 + 8 / 12), ""): (25_960.79, 1.15),
     # Arrêté du 4 août 2023, annexe, 6°, a, en vigueur le 1er septembre 2023
     # (article 2, 1°) : les mots « prévu à l'article L. 161-17-2 du code de la
     # sécurité sociale augmenté de cinq années » « sont remplacés par les mots :
     # « de 67 ans » ». Le même, pension au 1er septembre 2023, à 69 ans et
     # 9 mois : 2 ans et 9 mois au-delà de 67 ans, deux années pleines,
-    # 22 394,0603 × 1,10 = 24 633,47 €.
-    ("1953-12-01", "69.75", ""): (24_633.47, 1.10),
+    # 22 574,6009 × 1,10 = 24 832,06 €.
+    ("1953-12-01", "69.75", ""): (24_832.06, 1.10),
     # Le cas de la note du 5 novembre 2026 : né le 1er février 1954 (âge légal
     # 61 ans et 7 mois), pension au 1er novembre 2023, à 69 ans et 9 mois, deux
-    # années pleines au-delà de 67 ans : 22 434,4278 × 1,10 = 24 677,87 €.
-    ("1954-02-01", "69.75", ""): (24_677.87, 1.10),
+    # années pleines au-delà de 67 ans : 22 524,6981 × 1,10 = 24 777,17 €.
+    ("1954-02-01", "69.75", ""): (24_777.17, 1.10),
     # Né le 1er décembre 1952, âge légal 60 ans et 9 mois, pension au
     # 1er septembre 2023, à 70 ans et 9 mois : 3 ans et 9 mois au-delà de
-    # 67 ans, trois années pleines, 22 685,5849 × 1,15 = 26 088,42 € — cinq
+    # 67 ans, trois années pleines, 22 866,1255 × 1,15 = 26 296,04 € — cinq
     # années depuis 65 ans et 9 mois, que le texte ne nomme plus.
-    ("1952-12-01", "70.75", ""): (26_088.42, 1.15),
+    ("1952-12-01", "70.75", ""): (26_296.04, 1.15),
     # Même arrêté, 6°, b : « sans application d'un coefficient de minoration
     # les pensions […] des assurés mentionnés aux 2° et 3° de l'article
     # L. 643-4 », dont, au d du 2°, les « personnes mentionnées au 5° de
     # l'article L. 351-8 ». Né le 1er août 1961, âge légal 62 ans, pension au
     # 1er novembre 2023, à 62 ans et 3 mois, 57 mois avant 67 ans : l'ancien
     # combattant de soixante mois, que D. 351-2 sert au plus tôt, reçoit
-    # 20 062,51 € ; celui de douze mois attend, 20 062,5076 × 0,75 =
-    # 15 046,88 €.
-    ("1961-08-01", "62.25", "guerre=60"): (20_062.51, 1.0),
-    ("1961-08-01", "62.25", "guerre=12"): (15_046.88, 0.75),
+    # 20 152,78 € ; celui de douze mois attend, 20 152,7779 × 0,75 =
+    # 15 114,58 €.
+    ("1961-08-01", "62.25", "guerre=60"): (20_152.78, 1.0),
+    ("1961-08-01", "62.25", "guerre=12"): (15_114.58, 0.75),
 }
 
 
@@ -345,10 +345,10 @@ CAVAMAC_LONGUE_CARRIERE = {
     # Né le 1er janvier 1964, au travail depuis ses 18 ans, le cas de la note
     # du 5 novembre 2026 : pension au 1er janvier 2026, à 62 ans,
     # 24 301,0434 × 0,85 = 20 655,89 € ; au 1er juillet 2026, à 62 ans et
-    # 6 mois, trois mois avant l'âge de sa génération, 24 616,1359 × 0,85 =
-    # 20 923,72 €, et non 0,775.
+    # 6 mois, trois mois avant l'âge de sa génération, 24 931,2285 × 0,85 =
+    # 21 191,54 €, et non 0,775.
     ("1964-01-01", "62", "debut=18"): (20_655.89, 0.85),
-    ("1964-01-01", "62.5", "debut=18"): (20_923.72, 0.85),
+    ("1964-01-01", "62.5", "debut=18"): (21_191.54, 0.85),
     # Règlement de 2026, article 5 (JORFARTI000054436046), les mêmes mots. Né
     # le 1er janvier 1965, au travail depuis ses 18 ans, pension au 1er janvier
     # 2027, à 62 ans : 24 995,8669 × 0,85 = 21 246,49 €.
@@ -357,9 +357,9 @@ CAVAMAC_LONGUE_CARRIERE = {
     # 21 ans ». Né le 1er janvier 1968, au travail depuis ses 20 ans, pension
     # au 1er janvier 2031, à 63 ans, un an avant l'âge de sa génération :
     # 27 501,4098 × 0,85 = 23 376,20 €, et non 0,80. Entré à 18 ans et parti à
-    # 63 ans et 6 mois : 28 710,3983 × 0,85 = 24 403,84 €, et non 0,825.
+    # 63 ans et 6 mois : 29 066,0280 × 0,85 = 24 706,12 €, et non 0,825.
     ("1968-01-01", "63", "debut=20"): (23_376.20, 0.85),
-    ("1968-01-01", "63.5", "debut=18"): (24_403.84, 0.85),
+    ("1968-01-01", "63.5", "debut=18"): (24_706.12, 0.85),
     # Sans longue carrière, le deuxième alinéa : « 1,25 % par trimestre
     # manquant pour atteindre » 67 ans. Né le 1er janvier 1964, entré à 22 ans,
     # pension au 1er janvier 2027, à 63 ans, seize trimestres :
@@ -370,10 +370,10 @@ CAVAMAC_LONGUE_CARRIERE = {
     # Avant 62 ans (né le 1er janvier 1968, entré à 16 ans, parti à 60 ans le
     # 1er janvier 2028), et avant le 1er janvier 2024 (né le 1er décembre 1961,
     # entré à 18 ans, parti à 62 ans le 1er décembre 2023, sous le barème de
-    # 2011, 21 286,1582 × 0,75 = 15 964,62 €), la minoration reste celle de
+    # 2011, 21 331,2933 × 0,75 = 15 998,47 €), la minoration reste celle de
     # tous, 25 %.
     ("1968-01-01", "60", "debut=16"): (19_279.89, 0.75),
-    ("1961-12-01", "62", "debut=18"): (15_964.62, 0.75),
+    ("1961-12-01", "62", "debut=18"): (15_998.47, 0.75),
 }
 
 

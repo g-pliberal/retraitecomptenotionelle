@@ -939,6 +939,11 @@ def _champs_du_paquet(p) -> dict:
                    if p.cotisation_forfaitaire_par_annee_d_exercice else {}),
                 **({"forfait_entier_l_annee_partielle": True}
                    if p.forfait_entier_l_annee_partielle else {}),
+                # Celles de la CAVAMAC depuis 2011 : absent, l'année de
+                # cessation au prorata de ses mois.
+                **({"cotisation_entiere_l_annee_de_cessation": dict(
+                       p.cotisation_entiere_l_annee_de_cessation)}
+                   if p.cotisation_entiere_l_annee_de_cessation else {}),
                 **({"reduction_du_forfait_a_l_accouchement":
                        p.reduction_du_forfait_a_l_accouchement}
                    if p.reduction_du_forfait_a_l_accouchement else {}),

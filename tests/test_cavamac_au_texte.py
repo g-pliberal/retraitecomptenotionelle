@@ -133,3 +133,137 @@ def test_la_premiere_annee_cotise_sur_le_plafond_et_la_suivante_sur_ses_commissi
     assert _verse(compte, revenus, 2015) == pytest.approx(PLAFOND[2015] * taux * part, rel=1e-6)
     assert _verse(compte, revenus, 2016) == pytest.approx(
         20_000.0 * 2.387 * taux * part, rel=1e-6)
+
+
+# -- l'année de cessation est due entière ---------------------------------------
+#
+# « En cas de cessation de l'activité d'agent général d'assurance, la cotisation
+# de l'exercice civile de cessation est due intégralement jusqu'au 31 décembre de
+# l'année de cessation » (statuts de 2011, article 6, JORFARTI000024270173, en
+# vigueur le 1er juillet 2011, JORFARTI000024270156 ; repris mot pour mot par les
+# statuts généraux, titre III, article 3, dans les textes que la caisse publie à
+# effet du 1er juillet 2026). Les statuts d'avant ne sont pas lus : avant le
+# 1er juillet 2011, l'année de cessation garde le prorata de ses mois. L'année où
+# l'agent commence, elle, reste au prorata (décret n° 67-1169, article 2).
+
+
+def _carriere_d_agent(naissance: int, age: float, fin: int, fraction_finale: float = 1.0,
+                      suite: str | None = None):
+    from facade import Carriere
+    from retraite_notionnelle.types_du_pont.carriere import AnneeCarriere
+
+    lignes = [AnneeCarriere(annee=a, affiliation="agent_general_assurance",
+                            revenu=40_000.0 * (fraction_finale if a == fin else 1.0),
+                            fraction_annee=fraction_finale if a == fin else 1.0)
+              for a in range(1990, fin + 1)]
+    if suite is not None:
+        lignes.append(AnneeCarriere(annee=fin + 1, affiliation=suite, revenu=30_000.0))
+    return Carriere(annee_naissance=naissance, mois_naissance=1, jour_naissance=15,
+                    sexe="H", lignes=lignes, age_liquidation=age)
+
+
+def _versees(carriere) -> dict[int, float]:
+    """Les cotisations que le scénario 1 porte au droit de la CAVAMAC, année par
+    année, aux prix de l'année de liquidation."""
+    from facade import Simulateur, releve
+
+    droits = releve.construire(Simulateur().scenario_actuel, carriere).droits
+    return {annee: montant for code, annee, montant in droits.cotisations
+            if code == "cavamac_complementaire"}
+
+
+def _rapport(carriere, annee: int) -> float:
+    """La cotisation de l'année sur celle d'avant : mêmes commissions de 40 000 €
+    l'année précédente, même période de la fiche, le rapport ne garde que celui
+    des prix et la part de l'année cotisée."""
+    versees = _versees(carriere)
+    return versees[annee] / versees[annee - 1]
+
+
+@pytest.mark.parametrize("naissance,annee", [(1950, 2016), (1960, 2026)])
+def test_l_annee_ou_l_agent_cesse_au_1er_juillet_est_cotisee_entiere(naissance, annee):
+    """Parti en juillet, il doit l'année entière, et ses commissions de l'année
+    d'avant lui ouvrent le droit d'une année pleine, comme s'il avait exercé
+    jusqu'au 31 décembre."""
+    age_de_juillet = annee - naissance + 5 / 12
+    partiel = _carriere_d_agent(naissance, age_de_juillet, annee)
+    assert str(partiel.date_liquidation) == f"juillet {annee}"
+    entier = _carriere_d_agent(naissance, age_de_juillet + 0.5, annee)
+    assert str(entier.date_liquidation) == f"janvier {annee + 1}"
+    assert _rapport(partiel, annee) == pytest.approx(_rapport(entier, annee), rel=1e-9)
+
+
+@pytest.mark.parametrize("naissance,age,mois,entiere", [
+    (1944, 66 + 5 / 12, "juillet 2010", False),  # statuts d'avant 2011 : prorata
+    (1945, 66 + 5 / 12, "juillet 2011", False),  # cessé le 30 juin 2011
+    (1945, 66 + 6 / 12, "août 2011", True),      # cessé le 31 juillet 2011
+    (1945, 66 + 8 / 12, "octobre 2011", True),   # cessé le 30 septembre 2011
+])
+def test_l_annee_entiere_ne_vaut_que_pour_une_cessation_depuis_le_1er_juillet_2011(
+        naissance, age, mois, entiere):
+    annee = int(mois.split()[1])
+    partiel = _carriere_d_agent(naissance, age, annee)
+    assert str(partiel.date_liquidation) == mois
+    entier = _carriere_d_agent(naissance, annee - naissance + 11 / 12, annee)
+    mois_exerces = {"juillet": 6, "août": 7, "octobre": 9}[mois.split()[0]]
+    attendu = _rapport(entier, annee) * (1.0 if entiere else mois_exerces / 12)
+    assert _rapport(partiel, annee) == pytest.approx(attendu, rel=1e-9)
+
+
+def test_le_compte_porte_la_cotisation_entiere_de_l_annee_de_cessation(compte):
+    """Agent jusqu'au 30 juin 2016, salarié en 2017 : il verse en 2016 la
+    cotisation entière sur ses commissions de 2015, 40 000 × 2,387 € au taux
+    de 2016, sa part seule."""
+    ligne = _cotisation_au(2016)
+    carriere = _carriere_d_agent(1960, 67.0, 2016, fraction_finale=0.5,
+                                 suite="salarie_prive")
+    verse = dict(compte.cotisation_annuelle(carriere, 2016).par_regime)[
+        "cavamac_complementaire"]
+    assert verse == pytest.approx(
+        40_000.0 * 2.387 * ligne["taux_cotisation_retraite"] * ligne["part_salariale"],
+        rel=1e-6)
+
+
+def test_l_annee_ou_l_agent_commence_reste_au_prorata_de_ses_mois(compte):
+    """Nommé le 1er juillet 2016 : la moitié du plafond de 2016 (décret
+    n° 67-1169, article 2, dernier alinéa), l'année de cessation n'y change
+    rien."""
+    from facade import Carriere
+    from retraite_notionnelle.types_du_pont.carriere import AnneeCarriere
+
+    ligne = _cotisation_au(2016)
+    carriere = Carriere(
+        annee_naissance=1970, mois_naissance=6, jour_naissance=15, sexe="H",
+        age_liquidation=67,
+        lignes=[AnneeCarriere(annee=2016, affiliation="agent_general_assurance",
+                              revenu=20_000.0, fraction_annee=0.5),
+                AnneeCarriere(annee=2017, affiliation="agent_general_assurance",
+                              revenu=40_000.0)])
+    verse = dict(compte.cotisation_annuelle(carriere, 2016).par_regime)[
+        "cavamac_complementaire"]
+    assert verse == pytest.approx(
+        PLAFOND[2016] * 0.5 * ligne["taux_cotisation_retraite"] * ligne["part_salariale"],
+        rel=1e-6)
+
+
+def test_une_demi_annee_entre_deux_annees_d_agent_n_est_pas_une_cessation(compte):
+    """Agent en 2015, six mois en 2016, agent encore en 2017 : rien ne dit que
+    l'activité a cessé en 2016, l'année garde le prorata de ses mois."""
+    from facade import Carriere
+    from retraite_notionnelle.types_du_pont.carriere import AnneeCarriere
+
+    ligne = _cotisation_au(2016)
+    carriere = Carriere(
+        annee_naissance=1960, mois_naissance=1, jour_naissance=15, sexe="H",
+        age_liquidation=67,
+        lignes=[AnneeCarriere(annee=2015, affiliation="agent_general_assurance",
+                              revenu=40_000.0),
+                AnneeCarriere(annee=2016, affiliation="agent_general_assurance",
+                              revenu=20_000.0, fraction_annee=0.5),
+                AnneeCarriere(annee=2017, affiliation="agent_general_assurance",
+                              revenu=40_000.0)])
+    verse = dict(compte.cotisation_annuelle(carriere, 2016).par_regime)[
+        "cavamac_complementaire"]
+    assert verse == pytest.approx(
+        40_000.0 * 0.5 * 2.387 * ligne["taux_cotisation_retraite"] * ligne["part_salariale"],
+        rel=1e-6)

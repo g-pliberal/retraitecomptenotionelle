@@ -1691,6 +1691,21 @@ champs_periode:
       janvier 2023 ». `null` : au prorata.
     defaut: null
 
+  cotisation_entiere_l_annee_de_cessation:
+    description: >-
+      Une table, du statut au premier jour d'une cessation que la règle
+      couvre : l'année où l'assuré cesse l'activité de ce statut, la
+      cotisation est due pour l'année civile entière, et non au prorata de ses
+      mois — assiette, bornes et droits d'une année pleine. La CAVAMAC : « la
+      cotisation de l'exercice civile de cessation est due intégralement
+      jusqu'au 31 décembre de l'année de cessation » (statuts de 2011,
+      article 6, en vigueur le 1er juillet 2011). L'année de cessation est
+      celle d'une ligne cotisée incomplète que précède, l'année d'avant, une
+      ligne cotisée du même statut, et que ne suit aucune l'année d'après ;
+      elle cesse à la fin du mois que ses mois
+      comptés depuis janvier atteignent. `null` : au prorata.
+    defaut: null
+
   reduction_du_forfait_a_l_accouchement:
     description: >-
       La part du forfait remise à l'assurée l'année où elle accouche : « Sont

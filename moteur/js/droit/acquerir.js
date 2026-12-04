@@ -183,6 +183,39 @@ export function assietteDeLExercice(macro, periode, carriere, ligne, base, part,
 }
 
 /**
+ * La part de l'année que cotise l'exercice d'un régime : celle de la ligne,
+ * sauf L'ANNÉE DE CESSATION DUE ENTIÈRE (`cotisation_entiere_l_annee_de_cessation`)
+ * — la CAVAMAC, dont la cotisation « de l'exercice civile de cessation est due
+ * intégralement jusqu'au 31 décembre de l'année de cessation » (statuts de
+ * 2011, article 6, en vigueur le 1er juillet 2011) : l'assiette, les bornes et
+ * les droits d'une année pleine. L'année de cessation est celle d'une ligne
+ * cotisée incomplète que précède, l'année d'avant, une ligne cotisée du même
+ * statut, et que ne suit aucune l'année d'après (une demi-année entre deux
+ * années d'exercice ne dit pas que l'activité a cessé) ; l'activité, tenue depuis janvier, cesse le mois que ses mois
+ * atteignent, et la règle couvre la cessation de ce mois s'il n'est pas
+ * antérieur à celui de la date de la table. L'année où l'activité commence
+ * garde ses mois. Les points (`acquerirLesDroits`) et le compte
+ * (`ConstructeurCompte`) la lisent tous deux.
+ *
+ * @returns {number}
+ */
+export function partDeLExercice(periode, carriere, ligne, part) {
+  const depuis = periode.cotisation_entiere_l_annee_de_cessation?.[ligne.affiliation];
+  if (!depuis || !ligne.cotise || part <= 0.0 || part >= 1.0) {
+    return part;
+  }
+  const exerce = (annee) => carriere.lignesDe(annee).some(
+    (autre) => autre.affiliation === ligne.affiliation && autre.cotise
+      && carriere.partRetenueLigne(autre) > 0.0);
+  if (!exerce(ligne.annee - 1) || exerce(ligne.annee + 1)) {
+    return part;
+  }
+  const [an, mois] = String(depuis).split("-").map(Number);
+  const dernierMois = Math.round(part * 12);
+  return ligne.annee * 12 + dernierMois >= an * 12 + mois ? 1.0 : part;
+}
+
+/**
  * Le forfait de l'année en euros de `cotisation_forfaitaire_annee`, avant les
  * prix et la part de l'année : `cotisation_forfaitaire_euros`, ou, GRADUÉ
  * selon l'ancienneté (`cotisation_forfaitaire_par_annee_d_exercice`), la
@@ -889,8 +922,8 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
     // l'exploitant agricole cesse, qu'il cotise entière (L. 731-10-1 du code
     // rural), dont il a les points (R. 732-70, D. 732-155), et dont l'assiette
     // est le revenu de ses mois porté à douze (L. 731-15) : voir le Python.
-    const part = carriere.partCotiseeLigne(ligne);
-    if (part <= 0) {
+    const partDeLaLigne = carriere.partCotiseeLigne(ligne);
+    if (partDeLaLigne <= 0) {
       return;
     }
     if (!ligne.cotise && ligne.familles_cotisantes.length === 0) {
@@ -899,22 +932,22 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
     // Pendant une période indemnisée, seuls les régimes complémentaires
     // encaissent, et sur le salaire d'avant l'interruption.
     let baseLigne = ligne.cotise ? ligne.revenu : ligne.revenu_reference;
-    if (part !== ligne.fraction_annee && ligne.fraction_annee > 0) {
-      baseLigne *= part / ligne.fraction_annee;
+    if (partDeLaLigne !== ligne.fraction_annee && ligne.fraction_annee > 0) {
+      baseLigne *= partDeLaLigne / ligne.fraction_annee;
     }
     const famillesAdmises = ligne.cotise ? null : new Set(ligne.familles_cotisantes);
     // Assurance (l'Unédic), solidarité ou préretraite du FNE (l'État) ;
     // `null` pour le reste. Trente jours au moins jusqu'en 1973.
     const debut = debuts.get(`${ligne.annee}|${ligne.type_periode}`) ?? null;
     const nature = ligne.cotise ? null : chomage.nature(ligne.type_periode, ligne.annee, debut);
-    if (nature !== null && !chomage.assezLong(ligne.annee, part)) {
+    if (nature !== null && !chomage.assezLong(ligne.annee, partDeLaLigne)) {
       return;
     }
     // Deux plafonds pour la préretraite d'une convention conclue depuis le
     // 5 mai 1997.
     const plafondFne = nature === "fne" ? chomage.plafondPreretraite(debut) : null;
     if (plafondFne !== null) {
-      baseLigne = Math.min(baseLigne, plafondFne * part
+      baseLigne = Math.min(baseLigne, plafondFne * partDeLaLigne
         * moteur.macro.plafond_securite_sociale.valeur(ligne.annee));
     }
     // Les services passés : les points d'une année cotisée, à une pension
@@ -971,6 +1004,8 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
         continue;
       }
       for (const [tranche, periode] of regime.deLAnnee(ligne.annee).entries()) {
+        // L'ANNÉE DE CESSATION DUE ENTIÈRE : voir `partDeLExercice`.
+        const part = partDeLExercice(periode, carriere, ligne, partDeLaLigne);
         // LA DISPENSE DE DÉBUT D'EXERCICE : ni cotisation ni points, ou la
         // seule part proportionnelle, plus bas. Voir `dispenseDeDebut`.
         const dispensee = dispenseDeDebut(
