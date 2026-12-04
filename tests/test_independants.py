@@ -631,6 +631,53 @@ def test_les_points_d_invalidite_relevent_la_pension_du_rci(simulateur):
     assert 0.6 < invalide / actif < 1.0
 
 
+def test_l_invalide_qui_travaille_ne_cotise_pas_au_rci_depuis_2013(simulateur):
+    """« l'assuré titulaire d'une pension d'invalidité dans les régimes
+    institués par l'article L. 635-5 est exonéré du paiement de toute cotisation
+    d'assurance vieillesse complémentaire » (D. 635-2, LEGIARTI000025263548,
+    depuis 2013 ; « L. 632-1 » depuis le 25 mai 2020, LEGIARTI000041966510) ;
+    son compte « est crédité d'un nombre de points dits "cotisés" déterminé
+    selon […] l'article 9 », ses seuls points d'invalidité (règlement du RCI,
+    article 2, LEGIARTI000054891719).
+    L'artisan invalide de 2016 à 2023 qui exerce un commerce, à la moitié du
+    salaire moyen, n'achète aucun point du RCI ces années-là : sa
+    pension du RCI est celle de l'invalide qui ne travaille pas, ses points
+    d'invalidité compris (le modèle lui en donnait 2 413,11 € au lieu de
+    1 644,84 €)."""
+    def pensions(cumul):
+        metiers = [Metier(affiliation="artisan", age_debut=22.0, niveau_salaire=1.0)]
+        if cumul:
+            metiers.append(Metier(affiliation="commercant", age_debut=54.0, age_fin=62.0,
+                                  niveau_salaire=0.5, cumul=True))
+        carriere = Carriere.depuis_parcours(
+            annee_naissance=1962, sexe="H", metiers=metiers, age_liquidation=62.0,
+            macro=simulateur.macro,
+            interruptions={annee: "invalidite" for annee in range(2016, 2024)})
+        resultat = simulateur.scenario_actuel.calculer(carriere)
+        return {p.regime: p.montant for p in resultat.pensions_par_regime}
+    seul, actif = pensions(False), pensions(True)
+    assert actif["rci"] == pytest.approx(seul["rci"])
+
+
+def test_le_salarie_invalide_qui_tient_un_commerce_cotise_au_rci(simulateur):
+    """L'exonération de D. 635-2 ne vaut qu'à la pension d'invalidité du régime
+    des indépendants : le salarié invalide de 2016 à 2023, servi par le régime
+    général, qui tient un commerce, en achète les points du RCI comme s'il
+    n'était pas invalide."""
+    def rci(interruptions):
+        carriere = Carriere.depuis_parcours(
+            annee_naissance=1962, sexe="H", macro=simulateur.macro, age_liquidation=62.0,
+            metiers=[Metier(affiliation="salarie_prive_non_cadre", age_debut=22.0,
+                            niveau_salaire=1.0),
+                     Metier(affiliation="commercant", age_debut=54.0, age_fin=62.0,
+                            niveau_salaire=0.5, cumul=True)],
+            interruptions=interruptions)
+        resultat = simulateur.scenario_actuel.calculer(carriere)
+        return {p.regime: p.montant for p in resultat.pensions_par_regime}["rci"]
+    assert rci({annee: "invalidite" for annee in range(2016, 2024)}) == pytest.approx(
+        rci(None))
+
+
 CAS_INVALIDITE = [
     {"statut": "artisan", "naissance": "1962-03-15", "debut": "22",
      "liquidation": "2024-04", "interruptions": "2016:2023:invalidite"},

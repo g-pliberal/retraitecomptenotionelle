@@ -7915,8 +7915,8 @@ forfaitaire de sa catégorie (`177/2026-11-21-etape-10-assurance-volontaire-des-
 Par quoi commencer : la relecture des étapes 9 et 10. Au propriétaire, avant
 d'y toucher : le salarié de Mayotte (plafond de la caisse depuis 2012) ; la
 cessation de 2012 (décret n° 2012-443, article 10, II). Le minimum au revenu
-nul est opposé depuis le 4 décembre (`177/2026-12-04-minimum-au-revenu-nul.md`) ;
-reste l'invalide exonéré de complémentaire (D. 635-2, 2013). L'assurance
+nul et l'invalide exonéré de complémentaire (D. 635-2) sont portés depuis le
+4 décembre (`177/2026-12-04-invalide-exonere.md`). L'assurance
 volontaire des non-salariés (L. 742-6) est servie depuis le 24 novembre. Opus.
 
 **D'où elle vient.** Le 31 octobre 2026, l'étape 2 de l'action 175 — les

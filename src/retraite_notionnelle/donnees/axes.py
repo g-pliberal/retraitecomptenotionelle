@@ -41,7 +41,7 @@ SERVI = frozenset({
 COTISATION = frozenset({
     "assiette", "assiette_annee_de_revenu", "assiette_de_debut",
     "assiette_de_debut_en_bases_mensuelles", "assiette_facteur_revenu",
-    "assiette_forfaitaire", "assiette_grille", "assiette_minimale_pass",
+    "assiette_forfaitaire", "invalide_exonere", "assiette_grille", "assiette_minimale_pass",
     "assiette_plancher", "assiette_repere_smic", "smic_du_mois",
     "borne_basse_euros", "borne_basse_par_annee", "borne_haute_euros",
     "borne_haute_par_annee", "plafond_primes_traitement",

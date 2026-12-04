@@ -936,6 +936,9 @@ class PeriodeRegime:
     #: invalidité : voir :class:`PointsInvalidite`. ``None`` partout ailleurs
     #: qu'aux complémentaires des artisans et des commerçants.
     points_invalidite: PointsInvalidite | None = None
+    #: L'invalide du régime ne cotise pas sur l'activité qu'il cumule avec sa
+    #: pension (D. 635-2 depuis 2013, au RCI) : ``invalide_exonere``.
+    invalide_exonere: bool = False
     #: L'ÂGE DEPUIS LEQUEL L'INAPTE EST SERVI SANS COEFFICIENT, dans un régime
     #: en points, pour une pension que la période liquide : « À partir de 62
     #: ans » « En cas d'inaptitude au travail », écrivent les statuts de la
@@ -2185,6 +2188,7 @@ INTERRUPTEURS: dict[str, object] = {
     "surcote_du_trimestre_civil_suivant": False,
     "assiette_plancher": False,
     "assiette_forfaitaire": False,
+    "invalide_exonere": False,
     "points_au_prorata_des_cotisations": False,
     "cotisation_par_classes": False,
     "bareme_decote": "regime_aligne",
@@ -2761,6 +2765,7 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
     ),
     "assiette_plancher": lambda p, lieu: bool(p.get("assiette_plancher", False)),
     "assiette_forfaitaire": lambda p, lieu: bool(p.get("assiette_forfaitaire", False)),
+    "invalide_exonere": lambda p, lieu: bool(p.get("invalide_exonere", False)),
     "smic_du_mois": lambda p, lieu: bool(p.get("smic_du_mois", False)),
     "assiette_minimale_pass": lambda p, lieu: (
         None if p.get("assiette_minimale_pass") is None

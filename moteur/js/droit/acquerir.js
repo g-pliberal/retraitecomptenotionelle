@@ -943,6 +943,21 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
   const chomage = chomageComplementaires(moteur.macro.paquet);
   // La date que les lignes ne disent pas : convention ou rupture.
   const debuts = chomage.debuts(carriere.lignes);
+  // LES ANNÉES D'INVALIDITÉ que chaque régime sert, par leur ligne : l'activité
+  // cumulée avec elles n'y cotise pas où la période le dit (`invalide_exonere`,
+  // D. 635-2).
+  const invalidites = new Map();
+  carriere.lignes.forEach((ligne, i) => {
+    if (ligne.type_periode !== "invalidite") {
+      return;
+    }
+    for (const code of coordination.regimes[i]) {
+      if (!invalidites.has(code)) {
+        invalidites.set(code, new Set());
+      }
+      invalidites.get(code).add(ligne.annee);
+    }
+  });
   carriere.lignes.forEach((ligne, i) => {
     // Une ligne postérieure à la liquidation décrit une activité exercée
     // APRÈS le départ : elle n'ouvre pas de droits dans la pension qu'on
@@ -1041,6 +1056,13 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
           moteur.affiliations, periode, carriere, code, ligne);
         // L'EXEMPTION PASSÉ UN ÂGE, de même. Voir `exemptionPasseLAge`.
         if (dispensee === "entiere" || exemptionPasseLAge(periode, carriere, ligne)) {
+          continue;
+        }
+        // L'INVALIDE QUI TRAVAILLE : l'artisan invalide qui exerce un
+        // commerce en 2016 n'achète aucun point du RCI ; ses points
+        // d'invalidité le couvrent (D. 635-2, depuis 2013).
+        if (periode.invalide_exonere && ligne.cotise
+            && (invalidites.get(code)?.has(ligne.annee) ?? false)) {
           continue;
         }
         // L'AFFILIATION À PARTIR D'UN ÂGE. Voir `partAffiliee`.

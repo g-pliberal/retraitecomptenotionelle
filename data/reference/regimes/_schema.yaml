@@ -1770,6 +1770,18 @@ champs_periode:
       aucune remise.
     defaut: null
 
+  invalide_exonere:
+    description: >-
+      L'assuré titulaire d'une pension d'invalidité du régime d'invalidité que
+      sa ligne d'invalidité désigne ne cotise pas, et n'acquiert aucun point,
+      sur l'activité qu'il cumule avec elle : « l'assuré titulaire d'une
+      pension d'invalidité dans les régimes institués par l'article L. 635-5
+      est exonéré du paiement de toute cotisation d'assurance vieillesse
+      complémentaire » (RCI, D. 635-2 depuis 2013).
+    renvoi: true
+    valeurs: [true]
+    defaut: false
+
   assiette_forfaitaire:
     description: >-
       L'assiette EST le repère, quel que soit le revenu — et non un plancher.

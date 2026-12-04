@@ -863,6 +863,21 @@ versions:
     conditions: aucune
   exemples: aucun trouvé
 approximations:
+- version: [rci_2013, rci_2015, rci_2016]
+  ecart: >-
+    l'invalide exonéré (D. 635-2 ; règlement du RCI, article 2, LEGIARTI000054891719, qui
+    ne lui crédite que ses points d'invalidité) l'est sur toute activité de l'année
+    d'invalidité que le RCI sert (`invalide_exonere`) : la ligne d'invalidité de l'artisan
+    ou du commerçant vaut pension du régime des indépendants, comme pour ses points
+    d'invalidité (fiche `points_invalidite_independants`), et l'année où la pension
+    commence ou finit, l'activité est exonérée entière, faute de mois datés ; le forfait du
+    micro-entrepreneur invalide perd ses points du RCI sans que sa part complémentaire
+    soit retirée de ce qu'il verse ; le compte notionnel (`compte.js`) cotise encore au
+    RCI sur cette activité
+  effet: >-
+    non mesuré ; au plus onze mois de points du RCI de trop retirés, l'année du début ou
+    de la fin ; au compte notionnel, la cotisation complémentaire de l'invalide qui
+    travaille, que le droit ne prélève pas
 - version: [avant_derniere_annee_des_deux_regimes_2004]
   ecart: >-
     le modèle n'oppose pas le minimum de la cotisation au forfait de celui qui
@@ -964,20 +979,6 @@ approximations:
     non mesuré ; l'indépendant qui cesse en 2012 sous 1 909,53 € : 65,53 € d'assiette de
     trop au RCO ou au NRCO, ou, affilié moins de quatre-vingt-dix jours, une assiette
     minimale de 1 844 € qui lui manque
-- version: [rci_2013, rci_2015, rci_2016]
-  ecart: >-
-    le modèle n'exonère pas l'invalide : depuis 2013, D. 635-2 dit que « l'assuré
-    titulaire d'une pension d'invalidité dans les régimes institués par l'article
-    L. 635-5 est exonéré du paiement de toute cotisation d'assurance vieillesse
-    complémentaire » (LEGIARTI000025263548, LEGIARTI000030034575, LEGIARTI000031799392,
-    LEGIARTI000034721550), « dans le régime institués par l'article L. 632-1 » depuis le
-    25 mai 2020 (LEGIARTI000041966510) ; aucune dispense du modèle ne le porte pour
-    l'artisan ou le commerçant (`dispenses_assiette_minimale.yaml` : `pensionne` ne vise
-    que le libéral). Relevé par la relecture R-D2, déclaré, non corrigé (candidat)
-  effet: >-
-    non mesuré ; l'artisan ou le commerçant invalide qui garde une activité depuis
-    2013 : le modèle lui donne les points du RCI de son revenu, et le minimum jusqu'en
-    2015, que sa cotisation exonérée ne lui achète pas
 - version: [avant_derniere_annee_1979, cotisation_additionnelle_1985, quatre_plafonds_1997,
     avant_derniere_annee_des_deux_regimes_2004, regularisation_2009]
   ecart: >-
@@ -1303,7 +1304,11 @@ textes_sans_effet:
     compter du 1er janvier 2025 ; la fiche n'en lit que les rédactions d'avant 2013, le
     forfait de l'artisan qui commence ; la fiche rci_seuil_premiere_tranche la rattache
 code:
+  interrupteurs:
+    invalide_exonere: true
   moteur: >-
+    L'activité d'une année d'invalidité que le RCI sert n'achète aucun point du RCI
+    depuis 2013 (D. 635-2 ; `invalide_exonere`, `acquerir`).
     `assiette_annee_de_revenu`, une table du statut au décalage, et `assiette_de_debut`,
     du statut aux diviseurs du plafond : l'exercice ouvert depuis deux ans cotise sur le
     revenu des lignes de la même affiliation deux ans plus tôt (`revenu_de_l_annee`), à
@@ -1396,3 +1401,11 @@ historique:
   plafond à la base, deux trimestres, et 5,25 % au RCI : 7 376,87 € de pension par an
   devenus 7 472,83 €, dont 88,49 € à la base et 7,47 € au RCI
   (`177/2026-12-04-minimum-au-revenu-nul.md`).
+- >-
+  2026-12-04 — l'invalide exonéré de la complémentaire (action 177) : depuis 2013, D. 635-2
+  exonère « de toute cotisation d'assurance vieillesse complémentaire » le titulaire d'une
+  pension d'invalidité du régime des indépendants ; l'activité qu'il exerce avec elle
+  n'achète aucun point du RCI (`invalide_exonere`). L'artisan né en 1962, invalide de 2016
+  à 2023, qui tient un commerce à la moitié du salaire moyen : 2 413,11 € de pension du
+  RCI par an devenus 1 644,84 €, ceux de l'invalide qui ne travaille pas
+  (`177/2026-12-04-invalide-exonere.md`).
