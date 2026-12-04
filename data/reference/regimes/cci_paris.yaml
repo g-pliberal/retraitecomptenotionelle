@@ -54,13 +54,16 @@ inventaire:
     spécial pour une date d'effet d'avant 2006 : 2 % par annuité d'avant
     1998, 1,8 % depuis, sur l'indice des 1,5 à 5 meilleures années, au titre
     A à soixante ans après la durée de service de sa génération, au titre B
-    à soixante-cinq ans ; depuis 2006, ses années sont rétablies au régime
+    à soixante-cinq ans, à soixante avec quinze ans et 150 trimestres
+    jusqu'en 2002 ou sans le taux plein du régime général avec un abattement ;
+    dès cinquante-sept ans depuis le 1er juillet 1998, et la mère de trois
+    enfants à tout âge depuis 1998 ; depuis 2006, ses années sont rétablies au régime
     général et aux complémentaires. Manquent : le plancher de l'indice 373
     et le plafond de l'indice 1 098, faute de la série du point parisien ; le
-    plafond de 80 % de la dernière rémunération ; le titre B à soixante ans
-    et son abattement ; la majoration pour enfants, servie à tort au titre B
+    plafond de 80 % de la dernière rémunération ; la majoration pour enfants, servie à tort au titre B
     (« Aucune bonification ni majoration », titre B, art. 3) ; les départs
-    anticipés ; les bonifications pour enfants ; depuis 2006, les années de
+    anticipés de l'inapte et de l'invalide, et ceux d'avant le 1er juillet
+    1998 ; les bonifications pour enfants ; depuis 2006, les années de
     la chambre sans salaire (invalidité, service national), qui restent au
     régime spécial au lieu d'être rétablies (décret n° 2006-1748, art. 4) ; la revalorisation par le point des actifs ; la rente de 2006
     des pensionnés et la part de la chambre ; le règlement d'avant 1998 et
@@ -109,6 +112,9 @@ liquidation:
     surcote_par_trimestre: null
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.095, 0.1425, 0.19, 0.2375, 0.285, 0.3325, 0.38, 0.4275, 0.475, 0.5225]
     avantages_non_contributifs: [majoration_enfants, reversion]
+    regles_de_l_anticipation: cci_paris_departs_anticipes
+    textes:
+      regles_de_l_anticipation: {id: JORFTEXT000000752576, depuis: "1998-01-01"}
     notes: >-
       [LU] Règlement de 1997 (décret n° 97-1325, BO n° 98/01, p. 28), effet au
       1er janvier 1998 : l'indice moyen des 1,5 meilleures années (titre A, art.
@@ -119,9 +125,9 @@ liquidation:
       B, art. 1er) ; la majoration pour enfants × 0,95. [APPROCHÉ] La durée du
       titre A est celle de la génération qui a soixante ans l'année de la ligne
       ; le plancher de l'indice 373 (2 %) et le plafond de l'indice 1 098 (1,65
-      %), le plafond de 80 % de la dernière rémunération indiciaire, le titre B
-      à soixante ans jusqu'en 2002, les départs anticipés et les bonifications
-      pour enfants ne sont pas portés (fiche cci_paris_calcul_de_la_pension).
+      %), le plafond de 80 % de la dernière rémunération indiciaire et les
+      bonifications pour enfants ne sont pas portés ; la mère de trois enfants
+      et le titre B à soixante ans, par la fiche cci_paris_departs_anticipes (fiche cci_paris_calcul_de_la_pension).
   - du: 1998-07-01
     au: 1999-01-01
     age_ouverture: 65
@@ -136,11 +142,11 @@ liquidation:
     surcote_par_trimestre: null
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.095, 0.1425, 0.19, 0.2375, 0.285, 0.3325, 0.38, 0.4275, 0.475, 0.5225]
     avantages_non_contributifs: [majoration_enfants, reversion]
+    regles_de_l_anticipation: cci_paris_departs_anticipes
     notes: >-
       [LU] « Au 1er juillet 1998 l'âge minimum des départs anticipés est porté à
-      cinquante-sept ans » : la ligne est coupée pour eux, qui ne sont pas
-      portés (une fiche des départs anticipés reste à écrire, au dossier du
-      projet architecture/cci-paris/).
+      cinquante-sept ans » : la ligne est coupée pour eux, que la fiche
+      cci_paris_departs_anticipes porte.
   - du: 1999-01-01
     au: 1999-11-01
     age_ouverture: 65
@@ -155,6 +161,7 @@ liquidation:
     surcote_par_trimestre: null
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.09, 0.135, 0.18, 0.225, 0.27, 0.315, 0.36, 0.405, 0.45, 0.495]
     avantages_non_contributifs: [majoration_enfants, reversion]
+    regles_de_l_anticipation: cci_paris_departs_anticipes
     notes: >-
       [LU] L'indice moyen des 2 meilleures années ; dix-sept ans de service pour
       les nés en 1939 ; majoration × 0,90.
@@ -172,6 +179,7 @@ liquidation:
     surcote_par_trimestre: null
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.09, 0.135, 0.18, 0.225, 0.27, 0.315, 0.36, 0.405, 0.45, 0.495]
     avantages_non_contributifs: [majoration_enfants, reversion]
+    regles_de_l_anticipation: cci_paris_departs_anticipes
     notes: >-
       [LU] Décret n° 99-888 (JO du 22 octobre 1999, BO n° 99/42, p. 2865) : le
       titre B dès soixante ans sans le taux plein du régime général, avec un
@@ -191,6 +199,7 @@ liquidation:
     surcote_par_trimestre: null
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.086, 0.129, 0.172, 0.215, 0.258, 0.301, 0.344, 0.387, 0.43, 0.473]
     avantages_non_contributifs: [majoration_enfants, reversion]
+    regles_de_l_anticipation: cci_paris_departs_anticipes
     notes: >-
       [LU] L'indice moyen des 3 meilleures années ; dix-huit ans de service pour
       les nés en 1940 ; majoration × 0,86.
@@ -208,6 +217,7 @@ liquidation:
     surcote_par_trimestre: null
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.081, 0.1215, 0.162, 0.2025, 0.243, 0.2835, 0.324, 0.3645, 0.405, 0.4455]
     avantages_non_contributifs: [majoration_enfants, reversion]
+    regles_de_l_anticipation: cci_paris_departs_anticipes
     notes: >-
       [LU] L'indice moyen des 4 meilleures années ; dix-neuf ans pour les nés en
       1941 ; majoration × 0,81.
@@ -225,6 +235,7 @@ liquidation:
     surcote_par_trimestre: null
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.077, 0.1155, 0.154, 0.1925, 0.231, 0.2695, 0.308, 0.3465, 0.385, 0.4235]
     avantages_non_contributifs: [majoration_enfants, reversion]
+    regles_de_l_anticipation: cci_paris_departs_anticipes
     notes: >-
       [LU] L'indice moyen des 5 meilleures années ; vingt ans pour les nés en
       1942 et après ; majoration × 0,77.
@@ -242,6 +253,7 @@ liquidation:
     surcote_par_trimestre: null
     taux_majoration_enfants: [0.0, 0.0, 0.0, 0.075, 0.1125, 0.15, 0.1875, 0.225, 0.2625, 0.3, 0.3375, 0.375, 0.4125]
     avantages_non_contributifs: [majoration_enfants, reversion]
+    regles_de_l_anticipation: cci_paris_departs_anticipes
     notes: >-
       [LU] La majoration × 0,75 ; le règlement modifié en 2001 vaut jusqu'à la
       fin du régime, au 1er janvier 2006.

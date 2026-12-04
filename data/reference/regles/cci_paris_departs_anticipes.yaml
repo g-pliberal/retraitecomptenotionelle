@@ -1,0 +1,264 @@
+schema_version: 1
+id: cci_paris_departs_anticipes
+intitule: >-
+  Depuis le 1er juillet 1998, l'agent de la CCI de Paris peut partir dès
+  cinquante-sept ans, sans abattement avec trente à trente-trois ans de
+  service, avec un abattement de 10 %, 6,5 % ou 3 % avec 150 trimestres dont
+  vingt à vingt-cinq ans de service ; la mère de trois enfants, à tout âge ;
+  l'inapte, à cinquante-cinq ans ; l'invalide de deuxième ou troisième
+  catégorie, aussitôt.
+domaine: depart_anticipe
+regimes: [cci_paris]
+etape: ouvrir_le_droit
+face: droit
+etat: approchee
+lit:
+- la génération, l'âge, l'ancienneté à la CCIP en équivalent temps plein, la durée tous régimes
+- le nombre d'enfants (et, depuis novembre 1999, l'enfant handicapé)
+- l'inaptitude constatée par le médecin-chef, l'invalidité et sa catégorie
+ecrit:
+- le droit à pension avant soixante ans, l'abattement, l'interdiction de cumul
+dates_qui_decident: [liquidation.date_effet]
+versions:
+- id: avant_1998
+  statut: supposee
+  bornes: {liquidation.date_effet: [null, 1998-01-01]}
+  hypothese: >-
+    Le règlement d'avant 1998 n'est pas lu : ni le JORF ni le Bulletin officiel
+    ne le portent. Le texte de 1997 « porte » l'âge minimum à cinquante-sept ans
+    au 1er juillet 1998 : il était plus bas, à une valeur et à des conditions
+    inconnues. Aucun départ avant soixante ans n'est porté.
+  contenu:
+    droit: aucun départ avant soixante ans n'est porté
+    parametres: {}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    recherche de la préparation du 24 novembre 2026 : le Bulletin officiel (n° 98/01,
+    99/42, 2001-21), les réponses aux questions écrites n° 68289, 73172, 73184, 71859,
+    99079, 106077, 32739 et 121189, l'arrêt du Conseil d'État n° 289896 et le
+    dispositif d'accompagnement de la chambre : aucun calcul de pension
+- id: reglement_de_1997_avant_juillet
+  statut: lue
+  bornes: {liquidation.date_effet: [1998-01-01, 1998-07-01]}
+  textes:
+  - id: JORFTEXT000000752576
+    article: "règlement annexé, titre A, article 3, cas particuliers (BO n° 98/01, p. 28)"
+    en_vigueur: 1998-01-01
+    citation: >-
+      « Les mères de trois enfants ou plus et les femmes ayant procédé à la
+      légitimation adoptive de trois enfants ou plus, qui quittent la chambre
+      de commerce et d'industrie de Paris, peuvent demander leur mise à la
+      retraite, quel que soit leur âge, et obtenir la jouissance immédiate de
+      leur pension, sous réserve de remplir les conditions du titre A qui leur
+      sont spécifiques. »
+  - id: JORFTEXT000000752576
+    article: "règlement annexé, titre A, article 1er A, cas des mères"
+    citation: >-
+      « Cas particulier des mères de 3 enfants et plus : 15 ans en 1998 ;
+      15,5 ans en 1999 ; 16 ans en 2000 ; 17 ans en 2001 ; 18 ans en 2002 ;
+      19 ans en 2003 ; 20 ans en 2004. »
+  contenu:
+    droit: >-
+      La mère de trois enfants part à tout âge avec la durée du titre A de
+      l'année de son départ, sans abattement. Les départs à partir de
+      cinquante-sept ans ne valent qu'au 1er juillet 1998, l'âge d'avant n'étant
+      pas lu.
+    parametres:
+      meres_de_trois_enfants:
+        enfants: 3
+        duree_par_annee_de_depart: {"1998": 15, "1999": 15.5, "2000": 16, "2001": 17, "2002": 18, "2003": 19, depuis_2004: 20}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    recherche de la préparation du 24 novembre 2026 : le Bulletin officiel (n° 98/01,
+    99/42, 2001-21), les réponses aux questions écrites n° 68289, 73172, 73184, 71859,
+    99079, 106077, 32739 et 121189, l'arrêt du Conseil d'État n° 289896 et le
+    dispositif d'accompagnement de la chambre : aucun calcul de pension
+- id: reglement_de_1997
+  statut: lue
+  bornes: {liquidation.date_effet: [1998-07-01, 1999-11-01]}
+  textes:
+  - id: JORFTEXT000000752576
+    article: "règlement annexé, titre A, article 3 (BO n° 98/01, p. 28)"
+    en_vigueur: 1998-07-01
+    citation: >-
+      « Au 1er juillet 1998 l'âge minimum des départs anticipés est porté à
+      cinquante-sept ans. »
+  - id: JORFTEXT000000752576
+    article: "règlement annexé, titre A, article 3, tableaux"
+    citation: >-
+      « Pension sans abattement : ANNÉE DE NAISSANCE ANCIENNETÉ CCIP REQUISE
+      (*) Avant le 1er janvier 1991 30 ans 1941 31 ans 1942 32 ans 1943 et
+      après 33 ans » ; « Pension avec abattement : […] Avant le 1er janvier
+      1939 150 trimestres 20 ans 1939 150 trimestres 21 ans 1940 150
+      trimestres 22 ans 1941 150 trimestres 23 ans 1942 150 trimestres 24 ans
+      1943 et après 150 trimestres 25 ans » ; « Le taux d'abattement appliqué
+      est : pour un départ à 57 ans : 10 % ; pour un départ à 58 ans : 6,5 % ;
+      pour un départ à 59 ans : 3 %. »
+  - id: JORFTEXT000000752576
+    article: "règlement annexé, titre A, article 3, cas particuliers"
+    citation: >-
+      « Les mères de trois enfants ou plus […] peuvent demander leur mise à la
+      retraite, quel que soit leur âge » ; « Tout agent qui s'estime
+      physiquement inapte à l'emploi qu'il occupe et qui satisfait aux
+      conditions du titre A peut demander, s'il est âgé d'au moins cinquante-cinq
+      ans, à partir à la retraite à taux plein. »
+  - id: JORFTEXT000000752576
+    article: "règlement annexé, titre A, article 4"
+    citation: >-
+      « Dans le cas d'une invalidité n° 2 ou n° 3, une pension de retraite à
+      jouissance immédiate s'ajoute à la pension d'invalidité sans que
+      l'intéressé ait à justifier d'un minimum d'années de service. »
+  contenu:
+    droit: >-
+      Dès cinquante-sept ans : sans abattement avec l'ancienneté de la
+      génération à la chambre ; avec 150 trimestres tous régimes et l'ancienneté
+      de la génération, l'abattement de l'âge du départ, en années révolues. La
+      mère de trois enfants, comme au premier semestre. Coquille du Bulletin
+      officiel : la première ligne du premier tableau porte « Avant le 1er
+      janvier 1991 » ; la suite (1941, 1942, 1943 et après) et le second tableau
+      (« Avant le 1er janvier 1939 ») veulent « 1941 ». Le cumul avec toute
+      activité est interdit pendant la retraite anticipée, sous peine de
+      suspension. L'inapte à l'emploi part à cinquante-cinq ans au taux plein ;
+      l'invalide de deuxième ou troisième catégorie a une pension immédiate
+      sans durée minimale, avec la pension d'invalidité, bornées ensemble à sa
+      rémunération nette.
+    parametres:
+      depart_avant_soixante_ans:
+        age_minimum: 57
+        sans_abattement_anciennete_par_generation: {avant_1941: 30, "1941": 31, "1942": 32, depuis_1943: 33}
+        avec_abattement:
+          trimestres_tous_regimes: 150
+          anciennete_par_generation: {avant_1939: 20, "1939": 21, "1940": 22, "1941": 23, "1942": 24, depuis_1943: 25}
+          abattement_par_age: {"57": 0.10, "58": 0.065, "59": 0.03}
+      meres_de_trois_enfants:
+        enfants: 3
+        duree_par_annee_de_depart: {"1998": 15, "1999": 15.5, "2000": 16, "2001": 17, "2002": 18, "2003": 19, depuis_2004: 20}
+      inaptitude: {age_minimum: 55, abattement: 0}
+      invalidite_categories_2_et_3: {pension_immediate: true, duree_minimale: 0}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    recherche de la préparation du 24 novembre 2026 : le Bulletin officiel (n° 98/01,
+    99/42, 2001-21), les réponses aux questions écrites n° 68289, 73172, 73184, 71859,
+    99079, 106077, 32739 et 121189, l'arrêt du Conseil d'État n° 289896 et le
+    dispositif d'accompagnement de la chambre : aucun calcul de pension
+- id: modification_de_1999
+  statut: lue
+  bornes: {liquidation.date_effet: [1999-11-01, 2006-01-01]}
+  nee_de: JORFTEXT000000398294
+  textes:
+  - id: JORFTEXT000000398294
+    article: "modifications du 21 juin 1999, titre A, article 3 (BO n° 99/42, p. 2865)"
+    publie_le: 1999-10-22
+    citation: >-
+      « Les dispositions spécifiques aux mères de trois enfants ou plus sont
+      étendues aux mères ayant un enfant handicapé aux conditions suivantes :
+      une commission départementale d'éducation spéciale (CDES) a reconnu à
+      l'enfant un taux d'incapacité qui justifie l'attribution de
+      l'allocation d'éducation spéciale. […] l'enfant quel que soit son âge, à
+      la date de la demande de départ en retraite, ne vit pas en internat dans
+      un établissement spécialisé. »
+  contenu:
+    droit: la version de 1997, étendue à la mère d'un enfant handicapé
+    parametres:
+      depart_avant_soixante_ans:
+        age_minimum: 57
+        sans_abattement_anciennete_par_generation: {avant_1941: 30, "1941": 31, "1942": 32, depuis_1943: 33}
+        avec_abattement:
+          trimestres_tous_regimes: 150
+          anciennete_par_generation: {avant_1939: 20, "1939": 21, "1940": 22, "1941": 23, "1942": 24, depuis_1943: 25}
+          abattement_par_age: {"57": 0.10, "58": 0.065, "59": 0.03}
+      meres_de_trois_enfants:
+        enfants: 3
+        duree_par_annee_de_depart: {"1998": 15, "1999": 15.5, "2000": 16, "2001": 17, "2002": 18, "2003": 19, depuis_2004: 20}
+      meres_d_un_enfant_handicape: {comme: meres_de_trois_enfants}
+      inaptitude: {age_minimum: 55, abattement: 0}
+      invalidite_categories_2_et_3: {pension_immediate: true, duree_minimale: 0}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    recherche de la préparation du 24 novembre 2026 : le Bulletin officiel (n° 98/01,
+    99/42, 2001-21), les réponses aux questions écrites n° 68289, 73172, 73184, 71859,
+    99079, 106077, 32739 et 121189, l'arrêt du Conseil d'État n° 289896 et le
+    dispositif d'accompagnement de la chambre : aucun calcul de pension
+- id: regime_ferme
+  statut: lue
+  bornes: {liquidation.date_effet: [2006-01-01, null]}
+  textes:
+  - id: JORFARTI000001680091
+    article: "loi n° 2005-882 du 2 août 2005, article 70, I"
+    en_vigueur: 2006-01-01
+    citation: « Il est mis fin à ce régime spécial »
+  contenu:
+    droit: >-
+      le régime spécial ne sert plus de pension nouvelle (fiche
+      cci_paris_transfert_2006)
+    parametres: {}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    recherche de la préparation du 24 novembre 2026 : le Bulletin officiel (n° 98/01,
+    99/42, 2001-21), les réponses aux questions écrites n° 68289, 73172, 73184, 71859,
+    99079, 106077, 32739 et 121189, l'arrêt du Conseil d'État n° 289896 et le
+    dispositif d'accompagnement de la chambre : aucun calcul de pension
+approximations:
+- version: [avant_1998, reglement_de_1997_avant_juillet]
+  ecart: >-
+    Aucun départ avant soixante ans n'est porté avant le 1er juillet 1998, hors la
+    mère de trois enfants depuis le 1er janvier 1998 : l'âge et les conditions
+    d'avant ne sont pas lus.
+  effet: >-
+    l'agent parti avant soixante ans avant le 1er juillet 1998, et la mère de trois
+    enfants avant 1998, voient leur droit ouvert à soixante ans
+- version: [reglement_de_1997, modification_de_1999]
+  ecart: >-
+    L'inapte à l'emploi à cinquante-cinq ans, l'invalide de deuxième ou troisième
+    catégorie, la mère d'un enfant handicapé et la cessation progressive
+    d'activité ne sont pas portés : le modèle ne sait ni l'inaptitude constatée par
+    le médecin-chef de la chambre, ni l'invalidité qu'elle reconnaît, ni le
+    handicap d'un enfant. L'interdiction de cumul n'est pas portée. L'ancienneté
+    est la durée de service au régime, la durée tous régimes celle de la carrière
+    jusqu'à l'année du départ.
+  effet: >-
+    ces départs restent ouverts à soixante ans, au titre A, ou à soixante-cinq, au
+    titre B
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-11-24
+  a_relire:
+  - Les départs anticipés d'avant le 1er juillet 1998 (règlement d'avant 1998, demande à la chambre, demande-a-la-cci.md).
+  lectures:
+  - type: autre
+    reference: >-
+      règlement du régime spécial d'assurance vieillesse et d'assurance maladie du
+      personnel de la CCI de Paris, au Bulletin officiel du ministère de l'emploi et de
+      la solidarité n° 98/01, p. 28, et ses modifications, n° 99/42, p. 2865
+      (copies du dossier du projet architecture/cci-paris/textes/)
+    date: 2026-11-24
+  - type: legifrance
+    reference: décrets n° 97-1325 et 99-888, index JORF et LEGI du dépôt
+    date: 2026-11-24
+code:
+  interrupteurs:
+    regles_de_l_anticipation: cci_paris_departs_anticipes
+  moteur: >-
+    l'âge que les voies du règlement ouvrent avant soixante ans, et l'abattement de
+    la plus douce de celles que l'âge du départ ouvre, que liquider_chaque_regime
+    applique au taux ; les périodes du régime y renvoient par
+    regles_de_l_anticipation.
+  javascript: >-
+    moteur/js/droit/ouvrir.js : departsDuReglementCciParis, valeurParAnnee ;
+    moteur/js/droit/liquider.js : liquiderChaqueRegime
+  parametres: >-
+    regimes/cci_paris.yaml : regles_de_l_anticipation ; contenu.parametres de chaque
+    version : depart_avant_soixante_ans, meres_de_trois_enfants,
+    meres_d_un_enfant_handicape, inaptitude, invalidite_categories_2_et_3
+  tests: tests/test_cci_paris.py
+historique:
+- >-
+  2026-12-04 — préparée le 24 novembre 2026 hors du dépôt (dossier du projet
+  architecture/cci-paris/), intégrée à la deuxième étape de la CCI de Paris : les
+  départs à partir de cinquante-sept ans et de la mère de trois enfants.
+effet: >-
+  Depuis le 4 décembre 2026, l'agent de la chambre part dès cinquante-sept ans
+  depuis le 1er juillet 1998, et la mère de trois enfants à tout âge depuis 1998.
+  Né en janvier 1942, salarié de 1960 à 1974 puis à la chambre de 1975 à 1998,
+  parti à cinquante-sept ans en février 1999 : le modèle ne lui ouvrait rien avant
+  soixante ans ; il sert la pension du régime spécial abattue de 10 %.

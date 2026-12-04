@@ -36,6 +36,11 @@ versions:
     titre_a: {duree_service_annees: 15, age: 60}
     titre_b: {age: 65}
   exemples: aucun trouvé
+  exemples_cherches: >-
+    recherche de la préparation du 24 novembre 2026 : le Bulletin officiel (n° 98/01,
+    99/42, 2001-21), les réponses aux questions écrites n° 68289, 73172, 73184, 71859,
+    99079, 106077, 32739 et 121189, l'arrêt du Conseil d'État n° 289896 et le
+    dispositif d'accompagnement de la chambre : aucun calcul de pension
 - id: reglement_de_1997
   statut: lue
   bornes: {liquidation.date_effet: [1998-01-01, 1999-11-01]}
@@ -84,13 +89,18 @@ versions:
       cinq ans ; soixante ans, jusqu'au 31 décembre 2002, avec quinze ans
       d'ancienneté et 150 trimestres tous régimes.
     parametres:
-      duree_titre_a_par_generation: {avant_1938: 15, 1938: 16, 1939: 17, 1940: 18, 1941: 19, depuis_1942: 20}
-      duree_titre_a_meres_par_annee: {1998: 15, 1999: 15.5, 2000: 16, 2001: 17, 2002: 18, 2003: 19, depuis_2004: 20}
+      duree_titre_a_par_generation: {avant_1938: 15, "1938": 16, "1939": 17, "1940": 18, "1941": 19, depuis_1942: 20}
+      duree_titre_a_meres_par_annee: {"1998": 15, "1999": 15.5, "2000": 16, "2001": 17, "2002": 18, "2003": 19, depuis_2004: 20}
       age_titre_a: 60
       effet: premier_du_mois_suivant_l_anniversaire
       age_titre_b: 65
-      titre_b_a_60_ans: {jusqu_au: 2002-12-31, anciennete_minimale_annees: 15, trimestres_tous_regimes: 150}
+      titre_b_a_60_ans: {jusqu_au: "2002-12-31", anciennete_minimale_annees: 15, trimestres_tous_regimes: 150}
   exemples: aucun trouvé
+  exemples_cherches: >-
+    recherche de la préparation du 24 novembre 2026 : le Bulletin officiel (n° 98/01,
+    99/42, 2001-21), les réponses aux questions écrites n° 68289, 73172, 73184, 71859,
+    99079, 106077, 32739 et 121189, l'arrêt du Conseil d'État n° 289896 et le
+    dispositif d'accompagnement de la chambre : aucun calcul de pension
 - id: modification_de_1999
   statut: lue
   bornes: {liquidation.date_effet: [1999-11-01, 2006-01-01]}
@@ -112,8 +122,24 @@ versions:
       Le texte ne dit rien de l'agent du titre B qui a le taux plein mais pas
       quinze ans d'ancienneté : il attend soixante-cinq ans.
     parametres:
-      titre_b_a_60_ans_sans_taux_plein: {abattement: cci_paris_calcul_de_la_pension}
+      duree_titre_a_par_generation: {avant_1938: 15, "1938": 16, "1939": 17, "1940": 18, "1941": 19, depuis_1942: 20}
+      duree_titre_a_meres_par_annee: {"1998": 15, "1999": 15.5, "2000": 16, "2001": 17, "2002": 18, "2003": 19, depuis_2004: 20}
+      age_titre_a: 60
+      effet: premier_du_mois_suivant_l_anniversaire
+      age_titre_b: 65
+      titre_b_a_60_ans: {jusqu_au: "2002-12-31", anciennete_minimale_annees: 15, trimestres_tous_regimes: 150}
+      # « Moins d'un an 2,00 % De 1 an à moins de 2 ans 4,00 % […] De 4 ans à
+      # moins de 5 ans 11,00 % Par année supplémentaire Majoration de 0,25 % »
+      # (titre B, article 2, tableau) : lecture, 0,25 point par année au-delà.
+      titre_b_a_60_ans_sans_taux_plein:
+        abattement_par_annee_manquante: [0.02, 0.04, 0.06, 0.085, 0.11]
+        au_dela_par_annee: 0.0025
   exemples: aucun trouvé
+  exemples_cherches: >-
+    recherche de la préparation du 24 novembre 2026 : le Bulletin officiel (n° 98/01,
+    99/42, 2001-21), les réponses aux questions écrites n° 68289, 73172, 73184, 71859,
+    99079, 106077, 32739 et 121189, l'arrêt du Conseil d'État n° 289896 et le
+    dispositif d'accompagnement de la chambre : aucun calcul de pension
 - id: regime_ferme
   statut: lue
   bornes: {liquidation.date_effet: [2006-01-01, null]}
@@ -128,21 +154,26 @@ versions:
       le rétablissement des années de la chambre et la part de la chambre relèvent de
       la fiche cci_paris_transfert_2006
   exemples: aucun trouvé
+  exemples_cherches: >-
+    recherche de la préparation du 24 novembre 2026 : le Bulletin officiel (n° 98/01,
+    99/42, 2001-21), les réponses aux questions écrites n° 68289, 73172, 73184, 71859,
+    99079, 106077, 32739 et 121189, l'arrêt du Conseil d'État n° 289896 et le
+    dispositif d'accompagnement de la chambre : aucun calcul de pension
 approximations:
 - version: [reglement_de_1997, modification_de_1999]
   ecart: >-
-    La durée du titre A est celle de la génération qui a soixante ans l'année de la
-    ligne (seize ans en 1998, dix-sept en 1999, dix-huit en 2000, dix-neuf en 2001,
-    vingt depuis 2002) ; celle des mères de trois enfants n'est pas portée. Le titre
-    B à soixante ans (jusqu'en 2002 avec quinze ans d'ancienneté et 150 trimestres ;
-    depuis novembre 1999 avec un abattement) n'est pas porté : le titre B attend
-    soixante-cinq ans.
+    La ligne du régime porte la durée du titre A de la génération qui a soixante ans
+    l'année de la ligne ; depuis le 4 décembre 2026, la fiche des départs
+    (cci_paris_departs_anticipes, ouvrir.departsDuReglementCciParis) ouvre aussi le
+    titre A à la durée de la génération de l'agent, la durée des mères de trois
+    enfants (de l'année du départ) et le titre B à soixante ans, avec ou sans
+    abattement. L'agent du titre B qui a le taux plein du régime général sans
+    quinze ans d'ancienneté, ou après 2002, attend soixante-cinq ans (lecture
+    littérale, à confirmer par la caisse). Le titre B ne se juge que sur la durée
+    du régime général, sans son taux plein par l'âge ou l'inaptitude.
   effet: >-
-    l'agent parti après soixante ans avec la durée d'une génération voisine, celui né
-    en fin d'année dont la pension prend effet l'année suivante (né en décembre 1940,
-    dix-huit ans de service, effet au 1er janvier 2001 : la ligne demande dix-neuf
-    ans), la mère de trois enfants et le titre B à soixante ans voient leur droit
-    ouvert trop tard
+    l'agent du titre B qui a le taux plein du régime général part à soixante-cinq
+    ans quand la lecture contraire le ferait partir à soixante sans abattement
 sources:
   lu_le: 2026-11-24
   prochaine_relecture: 2027-11-24

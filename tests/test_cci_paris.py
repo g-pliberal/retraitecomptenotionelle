@@ -154,9 +154,14 @@ def test_en_1998_une_annee_et_demie(s, plafonds):
 
 
 def test_dix_sept_ans_ne_font_pas_le_titre_a_du_ne_en_1940(s, plafonds):
-    """Né en 1940 : dix-huit ans pour le titre A. Avec dix-sept, le droit
-    s'ouvre au titre B, à soixante-cinq ans."""
-    assert _ouverture(s, 1940, _annees(STATUT, 1983, 1999, plafonds)) == 65.0
+    """Né en 1940 : dix-huit ans pour le titre A. Avec dix-sept, et sans les
+    157 trimestres du taux plein du régime général, le titre B dès soixante ans
+    (effet au 1er février 2000, depuis la modification de 1999), abattu de 4 %
+    pour l'année qui manque au titre A ; 15 annuités à 2 %, 2 à 1,8 %."""
+    assert _ouverture(s, 1940, _annees(STATUT, 1983, 1999, plafonds)) == 60.0
+    pension = _pensions(s, 1940, _annees(STATUT, 1983, 1999, plafonds))[REGIME]
+    assert pension.montant == pytest.approx(
+        _salaire_de_reference(pension) * (15 * 0.02 + 2 * 0.018) * 0.96, rel=1e-4)
 
 
 def test_dix_huit_ans_font_le_titre_a_du_ne_en_1940(s, plafonds):
@@ -190,3 +195,217 @@ def test_la_retenue_de_1995_est_de_8_35_sur_27_93(s):
     # Le compte, sous les réglages par défaut, ne porte que la part de l'agent.
     assert dict(detail.par_regime)[REGIME] == pytest.approx(
         detail.assiette_retenue * 0.0835, rel=1e-3)
+
+
+# -- les départs avant soixante ans, le titre B à soixante ans (étape 2) ----------
+#
+# Règlement de 1997, titre A, article 3 : « Au 1er juillet 1998 l'âge minimum
+# des départs anticipés est porté à cinquante-sept ans. » Sans abattement,
+# l'ancienneté à la chambre de la génération : « 1941 31 ans 1942 32 ans 1943 et
+# après 33 ans » ; avec abattement, « 150 trimestres » tous régimes, « Dont
+# CCIP » « 1942 […] 24 ans », « pour un départ à 57 ans : 10 % ; pour un départ
+# à 58 ans : 6,5 % ; pour un départ à 59 ans : 3 % ». Les mères de trois
+# enfants, « quel que soit leur âge », avec la durée du titre A « qui leur [est]
+# spécifique » : « 17 ans en 2001 » (article 1er A). Titre B, article 2 :
+# « Jusqu'au 31 décembre 2002 », « dès soixante ans » avec quinze ans
+# d'ancienneté et « 150 trimestres de cotisations, tous régimes confondus » ;
+# et, depuis la modification du 21 juin 1999 (pensions prenant effet à compter
+# du 1er novembre 1999), sans le taux plein du régime général, « dès 60 ans »
+# avec un abattement selon les années « manquantes pour atteindre le titre A » :
+# « De 4 ans à moins de 5 ans 11,00 % Par année supplémentaire Majoration de
+# 0,25 % ».
+
+def _carriere_de(s, naissance, lignes, age, **options):
+    releve = [LigneRelevee(annee, statut, revenu, 4) for annee, statut, revenu in lignes]
+    options.setdefault("sexe", "H")
+    return Carriere.depuis_releve(
+        annee_naissance=naissance, releve=releve, age_liquidation=age,
+        macro=s.macro, mois_naissance=1, jour_naissance=15, **options)
+
+
+def _ouverture_de(s, carriere) -> float:
+    periode = s.catalogue[REGIME].a_la_date(date_d_effet(carriere))
+    return ouvrir.age_ouverture(s.scenario_actuel, periode, carriere)
+
+
+def _pension_de(s, carriere):
+    return {p.regime: p for p in s.scenario_actuel.calculer(carriere).pensions_par_regime}[REGIME]
+
+
+def test_a_57_ans_sans_abattement_avec_33_ans_de_chambre(s, plafonds):
+    """Né en janvier 1943, à la chambre de 1966 à 1999 (34 ans) : parti à
+    cinquante-sept ans, effet au 1er février 2000, sans abattement : 32 annuités
+    d'avant 1998 à 2 %, 2 depuis à 1,8 %."""
+    carriere = _carriere_de(s, 1943, _annees(STATUT, 1966, 1999, plafonds), 57.0)
+    assert _ouverture_de(s, carriere) == 57.0
+    pension = _pension_de(s, carriere)
+    assert pension.montant == pytest.approx(
+        _salaire_de_reference(pension) * (32 * 0.02 + 2 * 0.018), rel=1e-4)
+
+
+def test_a_57_ans_trente_deux_ans_de_chambre_ne_suffisent_pas_sans_les_150_trimestres(s, plafonds):
+    """Né en 1943, 32 ans de chambre et rien d'autre : ni les 33 ans sans
+    abattement, ni les 150 trimestres tous régimes de la voie avec abattement
+    (128) ; le titre A, à soixante ans."""
+    carriere = _carriere_de(s, 1943, _annees(STATUT, 1968, 1999, plafonds), 57.0)
+    assert _ouverture_de(s, carriere) == 60.0
+
+
+def _cadre_puis_chambre(plafonds, prive, chambre):
+    return _annees(PRIVE, prive[0], prive[1], plafonds) + _annees(STATUT, chambre[0], chambre[1], plafonds)
+
+
+def test_a_57_ans_abattement_de_10_pour_cent(s, plafonds):
+    """Né en janvier 1942, salarié de 1960 à 1974, à la chambre de 1975 à 1998
+    (24 ans, 156 trimestres en tout) : parti à cinquante-sept ans, effet au
+    1er février 1999, abattement de 10 % ; 23 annuités à 2 %, une à 1,8 %."""
+    carriere = _carriere_de(s, 1942, _cadre_puis_chambre(plafonds, (1960, 1974), (1975, 1998)), 57.0)
+    assert _ouverture_de(s, carriere) == 57.0
+    pension = _pension_de(s, carriere)
+    assert pension.montant == pytest.approx(
+        _salaire_de_reference(pension) * (23 * 0.02 + 1 * 0.018) * 0.90, rel=1e-4)
+
+
+def test_a_58_ans_abattement_de_6_5_pour_cent(s, plafonds):
+    """Le même, à la chambre jusqu'en 1999, parti à cinquante-huit ans (effet au
+    1er février 2000) : 6,5 % ; 23 annuités à 2 %, deux à 1,8 %."""
+    carriere = _carriere_de(s, 1942, _cadre_puis_chambre(plafonds, (1960, 1974), (1975, 1999)), 58.0)
+    pension = _pension_de(s, carriere)
+    assert pension.montant == pytest.approx(
+        _salaire_de_reference(pension) * (23 * 0.02 + 2 * 0.018) * 0.935, rel=1e-4)
+
+
+def test_a_57_ans_vingt_trois_ans_de_chambre_ne_suffisent_pas_au_ne_en_1942(s, plafonds):
+    carriere = _carriere_de(s, 1942, _cadre_puis_chambre(plafonds, (1959, 1975), (1976, 1998)), 57.0)
+    assert _ouverture_de(s, carriere) == 60.0
+
+
+def test_la_mere_de_trois_enfants_part_a_tout_age(s, plafonds):
+    """Née en janvier 1956, mère de trois enfants, à la chambre de 1983 à 2000
+    (18 ans, la durée de 2001 en demande 17) : partie à quarante-cinq ans, effet
+    au 1er février 2001, jouissance immédiate, sans abattement."""
+    carriere = _carriere_de(s, 1956, _annees(STATUT, 1983, 2000, plafonds), 45.0,
+                            sexe="F", nombre_enfants=3)
+    assert _ouverture_de(s, carriere) <= 45.0
+    assert _pension_de(s, carriere).montant > 0
+
+
+def test_la_mere_de_deux_enfants_releve_du_titre_b(s, plafonds):
+    """La même, mère de deux enfants : la durée de sa génération, vingt ans, lui
+    manque ; titre B, à soixante ans au plus tôt."""
+    carriere = _carriere_de(s, 1956, _annees(STATUT, 1983, 2000, plafonds), 45.0,
+                            sexe="F", nombre_enfants=2)
+    assert _ouverture_de(s, carriere) == 60.0
+
+
+def test_titre_b_a_60_ans_avec_quinze_ans_et_150_trimestres_jusqu_en_2002(s, plafonds):
+    """Né en janvier 1941 (dix-neuf ans pour le titre A), salarié de 1961 à
+    1983, à la chambre de 1984 à 2000 (17 ans, 160 trimestres en tout) : titre B
+    dès soixante ans, effet au 1er février 2001, sans abattement ; 14 annuités
+    à 2 %, 3 à 1,8 %."""
+    carriere = _carriere_de(s, 1941, _cadre_puis_chambre(plafonds, (1961, 1983), (1984, 2000)), 60.0)
+    assert _ouverture_de(s, carriere) == 60.0
+    pension = _pension_de(s, carriere)
+    assert pension.montant == pytest.approx(
+        _salaire_de_reference(pension) * (14 * 0.02 + 3 * 0.018), rel=1e-4)
+
+
+def test_titre_b_a_60_ans_sans_le_taux_plein_abattement_de_12_pour_cent(s, plafonds):
+    """Né en janvier 1943 (vingt ans pour le titre A), salarié de 1965 à 1990,
+    à la chambre de 1991 à 2002 (12 ans ; 152 trimestres, sous les 160 du taux
+    plein du régime général) : titre B dès soixante ans, effet au 1er février
+    2003 ; huit années manquantes, 11 % et quatre fois 0,25 point : 12 %."""
+    carriere = _carriere_de(s, 1943, _cadre_puis_chambre(plafonds, (1965, 1990), (1991, 2002)), 60.0)
+    assert _ouverture_de(s, carriere) == 60.0
+    pension = _pension_de(s, carriere)
+    assert pension.montant == pytest.approx(
+        _salaire_de_reference(pension) * (7 * 0.02 + 5 * 0.018) * 0.88, rel=1e-4)
+
+
+def test_titre_b_avec_le_taux_plein_et_sans_quinze_ans_attend_65_ans_depuis_2003(s, plafonds):
+    """Le même, salarié depuis 1963 (160 trimestres) : ni la voie de 2002, close,
+    ni celle de 1999, qui suppose le taux plein manquant ; soixante-cinq ans."""
+    carriere = _carriere_de(s, 1943, _cadre_puis_chambre(plafonds, (1963, 1990), (1991, 2002)), 60.0)
+    assert _ouverture_de(s, carriere) == 65.0
+
+
+def test_la_duree_du_titre_a_est_celle_de_la_generation(s, plafonds):
+    """Né en janvier 1938 : seize ans (article 1er A). À la chambre de 1984 à
+    1999 (seize ans), parti à soixante-deux ans, effet au 1er février 2000 : titre A, sans
+    abattement, quand l'année 2000 demande dix-huit ans à ceux qui ont alors
+    soixante ans ; 14 annuités à 2 %, 2 à 1,8 %."""
+    carriere = _carriere_de(s, 1938, _annees(STATUT, 1984, 1999, plafonds), 62.0)
+    # Les seize ans sont réunis fin 1999, à près de soixante-deux ans.
+    assert _ouverture_de(s, carriere) < 62.0
+    pension = _pension_de(s, carriere)
+    assert pension.montant == pytest.approx(
+        _salaire_de_reference(pension) * (14 * 0.02 + 2 * 0.018), rel=1e-4)
+
+
+def test_a_59_ans_abattement_de_3_pour_cent(s, plafonds):
+    """Né en janvier 1942, salarié de 1960 à 1974, à la chambre de 1975 à 2000,
+    parti à cinquante-neuf ans, effet au 1er février 2001 : 3 % ; 23 annuités
+    à 2 %, 3 à 1,8 %."""
+    carriere = _carriere_de(s, 1942, _cadre_puis_chambre(plafonds, (1960, 1974), (1975, 2000)), 59.0)
+    pension = _pension_de(s, carriere)
+    assert pension.montant == pytest.approx(
+        _salaire_de_reference(pension) * (23 * 0.02 + 3 * 0.018) * 0.97, rel=1e-4)
+
+
+def test_l_ancien_agent_attend_soixante_ans(s, plafonds):
+    """Né en 1942, à la chambre de 1958 à 1990 (33 ans), salarié ensuite :
+    « Les affiliés cessant leurs fonctions à la CCIP avant l'âge de soixante
+    ans sans demander la liquidation de leur retraite ont droit à une pension
+    dont le versement est différé jusqu'à […] soixante ans » (titre A, art. 2) ;
+    pas de départ à cinquante-sept ans en 1999."""
+    lignes = _annees(STATUT, 1958, 1990, plafonds) + _annees(PRIVE, 1991, 1998, plafonds)
+    carriere = _carriere_de(s, 1942, lignes, 57.0)
+    assert _ouverture_de(s, carriere) == 60.0
+
+
+def test_les_deux_voies_du_titre_b_la_plus_douce_l_emporte(s, plafonds):
+    """Né en janvier 1941 (dix-neuf ans), salarié de 1963 à 1983, à la chambre
+    de 1984 à 2000 (17 ans, 152 trimestres, sous les 158 de sa génération au
+    régime général) : en 2001, la voie de 2002 (quinze ans, 150 trimestres)
+    sert sans abattement, quand celle de 1999 en ôterait 6 % ; 14 annuités à 2 %,
+    3 à 1,8 %."""
+    carriere = _carriere_de(s, 1941, _cadre_puis_chambre(plafonds, (1963, 1983), (1984, 2000)), 60.0)
+    pension = _pension_de(s, carriere)
+    assert pension.montant == pytest.approx(
+        _salaire_de_reference(pension) * (14 * 0.02 + 3 * 0.018), rel=1e-4)
+
+
+def test_le_titre_b_a_65_ans_sans_abattement(s, plafonds):
+    """Né en janvier 1937 (quinze ans pour le titre A), à la chambre de 1990 à
+    2001 (12 ans, trois manquants), parti à soixante-cinq ans, effet au
+    1er février 2002 : « Le droit à la retraite des agents relevant du titre B
+    est acquis à soixante-cinq ans révolus », sans l'abattement de 8,5 % du
+    départ à soixante ans ; 8 annuités à 2 %, 4 à 1,8 %."""
+    carriere = _carriere_de(s, 1937, _annees(STATUT, 1990, 2001, plafonds), 65.0)
+    pension = _pension_de(s, carriere)
+    assert pension.montant == pytest.approx(
+        _salaire_de_reference(pension) * (8 * 0.02 + 4 * 0.018), rel=1e-4)
+
+
+def test_le_titre_b_a_60_ans_trois_annees_manquantes_8_5_pour_cent(s, plafonds):
+    """Le même, parti à soixante ans, né en janvier 1942 (vingt ans), à la
+    chambre de 1985 à 2001 (17 ans), effet au 1er février 2002 : 8,5 % ;
+    13 annuités à 2 %, 4 à 1,8 %."""
+    carriere = _carriere_de(s, 1942, _annees(STATUT, 1985, 2001, plafonds), 60.0)
+    pension = _pension_de(s, carriere)
+    assert pension.montant == pytest.approx(
+        _salaire_de_reference(pension) * (13 * 0.02 + 4 * 0.018) * 0.915, rel=1e-4)
+
+
+def test_la_mere_sous_la_duree_de_l_annee_attend(s, plafonds):
+    """Née en janvier 1956, mère de trois enfants, à la chambre de 1986 à 2000
+    (15 ans ; 2001 en demande 17) : pas de départ immédiat à quarante-cinq ans."""
+    carriere = _carriere_de(s, 1956, _annees(STATUT, 1986, 2000, plafonds), 45.0,
+                            sexe="F", nombre_enfants=3)
+    assert _ouverture_de(s, carriere) >= 60.0
+
+
+def test_le_pere_de_trois_enfants_n_a_pas_la_voie_des_meres(s, plafonds):
+    carriere = _carriere_de(s, 1956, _annees(STATUT, 1983, 2000, plafonds), 45.0,
+                            sexe="H", nombre_enfants=3)
+    assert _ouverture_de(s, carriere) >= 60.0

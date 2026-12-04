@@ -1,0 +1,22 @@
+date: "2026-12-04"
+session: "action 191 : la CCI de Paris, deuxième étape, les départs avant l'âge du titre"
+consulte: >-
+  Le règlement de 1997 au Bulletin officiel n° 98/01, p. 28 (titre A, articles
+  1er A, 2, 3 et 4 ; titre B, articles 1er à 3) et ses modifications du 21 juin
+  1999, n° 99/42, p. 2865, copiés au dossier du projet
+  architecture/cci-paris/textes/. `scripts/veille_droit.py` : rien de neuf sur
+  ces textes, le régime étant fermé depuis 2006.
+trouve: >-
+  Le départ dès cinquante-sept ans depuis le 1er juillet 1998 (trente à
+  trente-trois ans de chambre sans abattement ; 150 trimestres et vingt à
+  vingt-cinq ans avec 10 %, 6,5 % ou 3 %) ; la mère de trois enfants à tout âge ;
+  le titre B à soixante ans jusqu'en 2002 et, depuis novembre 1999, sans le taux
+  plein du régime général avec un abattement de 2 % à 11 %, puis 0,25 point par
+  année. Posés : fiche cci_paris_departs_anticipes, paramètres du titre B dans
+  cci_paris_droit_a_pension. Détail :
+  docs/feuille_de_route/191/2026-12-04-cci-paris-departs-anticipes.md.
+reste: >-
+  L'inapte, l'invalide, la mère d'un enfant handicapé, la cessation progressive ;
+  les départs d'avant le 1er juillet 1998 ; le titre B avec le taux plein du
+  régime général, à confirmer par la caisse ; les enfants et la réversion ; la
+  rente de 2006.

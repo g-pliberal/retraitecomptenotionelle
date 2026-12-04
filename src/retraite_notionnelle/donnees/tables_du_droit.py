@@ -811,6 +811,9 @@ class FichesDatees:
     lit à la date de radiation et au mois de perception,
     et l'anticipation de la CAFAT, que ``ouvrir.anticipationDeLaFiche`` du
     portage lit à la date d'effet de la pension (``cafat_pension_de_base``),
+    et les départs de la CCI de Paris avant l'âge de son titre, que
+    ``ouvrir.departsDuReglementCciParis`` lit à la date d'effet de la pension
+    (``cci_paris_departs_anticipes``, ``cci_paris_droit_a_pension``),
     et l'avantage temporaire des maîtres du privé, que ``retrep.examiner`` du
     portage lit à la date d'effet de la pension, et le talon des navigants, que
     ``talonDesNavigants`` du portage lit à la date d'effet de la pension.
@@ -865,7 +868,8 @@ class FichesDatees:
             "asv_chirurgiens_dentistes_valeur_de_service",
             "asv_directeurs_laboratoire_valeur_de_service",
             "services_passes_unirs", "retrep_avantages_temporaires",
-            "cafat_pension_de_base", "retraite_proportionnelle_msa", "crpn_talon")
+            "cafat_pension_de_base", "retraite_proportionnelle_msa", "crpn_talon",
+            "cci_paris_departs_anticipes", "cci_paris_droit_a_pension")
 
     def __init__(self, racine: Path) -> None:
         self._fiches: dict[str, dict] = {}

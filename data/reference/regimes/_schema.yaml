@@ -897,9 +897,13 @@ champs_periode:
       liquidation (CAFAT, délibération n° 458 du 8 janvier 2009, articles 1er
       à 4). La version de la date d'effet dit l'âge de liquidation, le nombre
       maximum de trimestres d'anticipation, l'abattement par trimestre, compté
-      sur l'âge seul, et la durée qui l'annule. `null` : aucune.
+      sur l'âge seul, et la durée qui l'annule. `cci_paris_departs_anticipes` :
+      les voies que le règlement de la CCI de Paris ouvre avant l'âge de son
+      titre — dès cinquante-sept ans, la mère de trois enfants à tout âge, le
+      titre B à soixante ans (fiche `cci_paris_droit_a_pension`) — et leur
+      abattement en pourcentage. `null` : aucune.
     renvoi: true
-    valeurs: ["cafat_pension_de_base"]
+    valeurs: ["cafat_pension_de_base", "cci_paris_departs_anticipes"]
     defaut: null
 
   surcote_bareme:

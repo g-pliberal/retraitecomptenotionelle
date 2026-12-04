@@ -122,6 +122,12 @@ A_L_ANNEE_D_EFFET = {
         "soixante-quatre ans à compter du 1er janvier 1986 », un an de moins chaque "
         "1er janvier jusqu'à soixante ans le 1er janvier 1990 (action 175, écart "
         "lourd n° 3 des circulaires, lu le 16 novembre 2026)")),
+    ("cci_paris", "age"): (1999, 1999, (
+        "modifications du 21 juin 1999 au règlement (JORFTEXT000000398294), titre B, "
+        "article 2 : pour une pension prenant effet depuis le 1er novembre 1999, « le "
+        "départ dès 60 ans est possible » à qui n'a pas le taux plein du régime "
+        "général, avec un abattement ; l'agent du titre B parti avant attendait "
+        "soixante-cinq ans (action 191, lu le 4 décembre 2026)")),
     ("cci_paris", "duree"): (1998, 1998, (
         "règlement annexé à l'arrêté de 1997 (JORFTEXT000000752576), titre A, "
         "article 5 : « A compter du 1er janvier 1998 » la pension est le produit "

@@ -971,6 +971,14 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         facteurDecote = Math.max(0.0, 1.0 - decote * trimestresDecote);
         taux *= facteurDecote;
       }
+      // L'abattement d'un départ de la CCI de Paris avant l'âge de son titre
+      // (`ouvrir.departsDuReglementCciParis`).
+      const abattementCci = ouvrir.departsDuReglementCciParis(moteur, periode, carriere)
+        ?.abattement(ageLiquidation) ?? 0.0;
+      if (abattementCci > 0) {
+        facteurDecote *= 1.0 - abattementCci;
+        taux *= 1.0 - abattementCci;
+      }
       if (periode.majoration_d_ajournement && decote) {
         // Avant le 1er avril 1983, le taux croît avec l'âge seul, au-delà de
         // soixante-cinq ans comme en deçà.

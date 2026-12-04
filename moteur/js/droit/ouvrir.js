@@ -1170,6 +1170,160 @@ export function anticipationDeLaFiche(moteur, periode, carriere) {
   return { ageDeLiquidation, ageOuverture, sansAbattement };
 }
 
+/** Les départs de la CCI de Paris avant l'âge du titre (articles 3 des titres A et 2 du titre B). */
+export const FICHE_DES_DEPARTS_CCI_PARIS = "cci_paris_departs_anticipes";
+/** Le droit à pension de la CCI de Paris : la durée du titre A, le titre B à soixante ans. */
+export const FICHE_DU_DROIT_CCI_PARIS = "cci_paris_droit_a_pension";
+
+/**
+ * La valeur d'une table par génération ou par année que la fiche écrit en clés
+ * `avant_AAAA`, `AAAA` et `depuis_AAAA` ; `null` si aucune clé ne vaut.
+ */
+export function valeurParAnnee(table, annee) {
+  for (const [cle, valeur] of Object.entries(table ?? {})) {
+    const [, borne, an] = /^(?:(avant|depuis)_)?(\d{4})$/.exec(cle) ?? [];
+    if (an === undefined) {
+      continue;
+    }
+    const n = Number(an);
+    if ((borne === "avant" && annee < n) || (borne === "depuis" && annee >= n)
+        || (borne === undefined && annee === n)) {
+      return Number(valeur);
+    }
+  }
+  return null;
+}
+
+/**
+ * Les voies que le règlement de la CCI de Paris ouvre avant l'âge de son titre,
+ * à la date d'effet de la pension, et l'abattement de chacune ; `null` hors de
+ * lui (`regles_de_l_anticipation` : `cci_paris_departs_anticipes`).
+ *
+ * Titre A, article 3 (fiche `cci_paris_departs_anticipes`) : depuis le
+ * 1er juillet 1998, dès cinquante-sept ans, sans abattement avec l'ancienneté
+ * de la génération à la chambre (trente à trente-trois ans), ou avec 150
+ * trimestres tous régimes, dont vingt à vingt-cinq ans à la chambre, et
+ * l'abattement de l'âge du départ (10 % à 57 ans, 6,5 % à 58, 3 % à 59) ; la
+ * mère de trois enfants, quel que soit son âge, avec la durée du titre A de
+ * l'année de son départ, sans abattement. Titre B, article 2 (fiche
+ * `cci_paris_droit_a_pension`) : l'agent qui n'a pas la durée du titre A de sa
+ * génération part à soixante ans, jusqu'au 31 décembre 2002, avec quinze ans
+ * d'ancienneté et 150 trimestres tous régimes ; et, pour une pension prenant
+ * effet depuis le 1er novembre 1999, sans la durée du taux plein du régime
+ * général, avec l'abattement des années qui lui manquent pour le titre A
+ * (2 % sous un an, 4, 6, 8,5, 11 % de quatre à moins de cinq ans, puis
+ * 0,25 point par année entière de plus : 11,25 % de cinq à moins de six ans,
+ * 12 % de huit à moins de neuf), jusqu'à soixante-cinq ans. Le titre A s'y
+ * juge à la durée de la génération (article 1er A). Les départs anticipés et
+ * celui des mères ne s'ouvrent qu'à qui quitte la chambre en partant. Les trimestres tous régimes sont ceux de
+ * la carrière jusqu'à l'année du départ ; l'ancienneté, les années de services
+ * au régime (`servicesDansLeRegime`).
+ *
+ * @returns {{ageOuverture: number, abattement: function(number): number}|null}
+ */
+export function departsDuReglementCciParis(moteur, periode, carriere) {
+  if ((periode.regles_de_l_anticipation ?? null) !== FICHE_DES_DEPARTS_CCI_PARIS) {
+    return null;
+  }
+  const effet = dateDEffet(carriere);
+  if (effet === null) {
+    return null;
+  }
+  const dates = { "liquidation.date_effet": effet };
+  const departs = moteur.fichesDatees.versionAuxDates(FICHE_DES_DEPARTS_CCI_PARIS, dates)
+    ?.parametres ?? {};
+  const droit = moteur.fichesDatees.versionAuxDates(FICHE_DU_DROIT_CCI_PARIS, dates)
+    ?.parametres ?? {};
+  const generation = carriere.annee_naissance;
+  const anneeDEffet = Number(effet.slice(0, 4));
+  const { statuts, servies } = servicesDansLeRegime(moteur, periode, carriere);
+  const tousRegimes = carriere.trimestresActuels;
+  const atteint = (annees) => (annees !== null && servies + 1e-9 >= annees
+    ? carriere.ageDeService(statuts, annees) : null);
+  const voies = [];
+  // Le titre A de la génération (article 1er A), à soixante ans : la ligne du
+  // régime ne porte que la durée de qui a soixante ans l'année de la ligne.
+  const dureeTitreA = valeurParAnnee(droit.duree_titre_a_par_generation, generation);
+  const ageTitreA = atteint(dureeTitreA);
+  if (ageTitreA !== null && droit.age_titre_a != null) {
+    voies.push({ age: Math.max(droit.age_titre_a, ageTitreA), abattement: () => 0.0 });
+  }
+  // Les départs anticipés et celui des mères supposent de quitter la chambre
+  // pour partir : l'affilié parti avant n'a qu'une pension « différée jusqu'à
+  // ce qu'[il] atteigne l'âge de soixante ans » (titre A, article 2). La
+  // dernière année de la carrière, celle du départ ou la précédente, est donc
+  // une année à la chambre.
+  const jusquAuDepart = carriere.lignes.filter((ligne) => ligne.annee <= carriere.anneeLiquidation);
+  const derniere = jusquAuDepart.length === 0 ? null
+    : Math.max(...jusquAuDepart.map((ligne) => ligne.annee));
+  const enActivite = derniere !== null && derniere >= anneeDEffet - 1
+    && jusquAuDepart.some((ligne) => ligne.annee === derniere
+      && statuts.includes(ligne.affiliation));
+  const meres = enActivite ? departs.meres_de_trois_enfants ?? null : null;
+  if (meres !== null && carriere.sexe === "F" && carriere.nombre_enfants >= meres.enfants) {
+    const age = atteint(valeurParAnnee(meres.duree_par_annee_de_depart, anneeDEffet));
+    if (age !== null) {
+      voies.push({ age, abattement: () => 0.0 });
+    }
+  }
+  const anticipe = enActivite ? departs.depart_avant_soixante_ans ?? null : null;
+  if (anticipe !== null) {
+    const sans = atteint(valeurParAnnee(anticipe.sans_abattement_anciennete_par_generation,
+      generation));
+    if (sans !== null) {
+      voies.push({ age: Math.max(anticipe.age_minimum, sans), abattement: () => 0.0 });
+    }
+    const avec = anticipe.avec_abattement;
+    const ageAvec = tousRegimes + 1e-9 >= avec.trimestres_tous_regimes
+      ? atteint(valeurParAnnee(avec.anciennete_par_generation, generation)) : null;
+    if (ageAvec !== null) {
+      voies.push({
+        age: Math.max(anticipe.age_minimum, ageAvec),
+        abattement: (age) => Number(avec.abattement_par_age[Math.floor(age + 1e-9)] ?? 0.0),
+      });
+    }
+  }
+  if (dureeTitreA !== null && servies + 1e-9 < dureeTitreA) {
+    const titreB = droit.titre_b_a_60_ans ?? null;
+    if (titreB !== null && effet <= titreB.jusqu_au
+        && servies + 1e-9 >= titreB.anciennete_minimale_annees
+        && tousRegimes + 1e-9 >= titreB.trimestres_tous_regimes) {
+      voies.push({ age: droit.age_titre_a, abattement: () => 0.0 });
+    }
+    const sansTauxPlein = droit.titre_b_a_60_ans_sans_taux_plein ?? null;
+    const general = sansTauxPlein === null ? null
+      : moteur.catalogue.obtenir("regime_general").aLaDate(effet);
+    if (general !== null && tousRegimes + 1e-9 < dureeRequise(moteur, general, carriere)[0]) {
+      const manquantes = Math.floor(dureeTitreA - servies + 1e-9);
+      const bareme = sansTauxPlein.abattement_par_annee_manquante;
+      const taux = manquantes < bareme.length ? bareme[manquantes]
+        : bareme[bareme.length - 1]
+          + sansTauxPlein.au_dela_par_annee * (manquantes - bareme.length + 1);
+      voies.push({
+        age: droit.age_titre_a,
+        abattement: (age) => (age + 1e-9 >= droit.age_titre_b ? 0.0 : taux),
+      });
+    }
+  }
+  if (voies.length === 0) {
+    return null;
+  }
+  const titreA = dureeTitreA !== null && servies + 1e-9 >= dureeTitreA;
+  return {
+    ageOuverture: Math.min(...voies.map((voie) => voie.age)),
+    // La voie la plus douce parmi celles que l'âge ouvre ; aucune au titre A
+    // depuis soixante ans.
+    abattement: (age) => {
+      if (titreA && age + 1e-9 >= droit.age_titre_a) {
+        return 0.0;
+      }
+      const ouvertes = voies.filter((voie) => voie.age <= age + 1e-9);
+      return ouvertes.length === 0 ? 0.0
+        : Math.min(...ouvertes.map((voie) => voie.abattement(age)));
+    },
+  };
+}
+
 /** `ageOuverture`, sans l'invalidité ni l'inaptitude. */
 function ageOuvertureDeDroitCommun(moteur, periode, carriere) {
   const militaire = droitMilitaire(moteur, periode, carriere);
@@ -1194,10 +1348,10 @@ function ageOuvertureDeDroitCommun(moteur, periode, carriere) {
     return speciale;
   }
   const parServices = ouvertureParServices(moteur, periode, carriere);
-  if (parServices !== null && parServices < commun) {
-    return parServices;
-  }
-  return commun;
+  const age = parServices !== null && parServices < commun ? parServices : commun;
+  // La CCI de Paris, avant l'âge de son titre.
+  const reglement = departsDuReglementCciParis(moteur, periode, carriere);
+  return reglement !== null && reglement.ageOuverture < age ? reglement.ageOuverture : age;
 }
 
 /** Les statuts que le régime route, et les années servies dans ceux-ci. */

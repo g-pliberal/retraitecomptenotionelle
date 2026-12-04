@@ -4,10 +4,11 @@
 d'industrie de Paris a son statut. Le modèle lui sert la pension de son
 régime spécial quand elle prend effet avant 2006 : 2 % par année d'avant
 1998, 1,8 % depuis, sur la moyenne de ses meilleures années. Depuis 2006, ses
-années vont au régime général et aux complémentaires du salarié. Restent
+années vont au régime général et aux complémentaires du salarié. Restaient
 trois étapes, une session chacune, sur le dossier du projet
-`architecture/cci-paris/`. D'abord les départs avant soixante ans et le titre
-B à soixante ans avec son abattement. Ensuite les enfants (majoration déjà
+`architecture/cci-paris/`. Les départs avant soixante ans et le titre B à
+soixante ans sont faits (note `2026-12-04-cci-paris-departs-anticipes.md`).
+Ensuite les enfants (majoration déjà
 portée, bonifications non) et la réversion. Enfin, depuis 2006, la rente des
 pensionnés de 2005 et la part que sert la chambre. Détail : cette note.
 

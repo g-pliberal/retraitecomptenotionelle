@@ -1974,6 +1974,12 @@ avantages:
 # `bonification_*`, `majoration_enfants_*` — renvoie à une ligne ou figure
 # ici, avec sa raison (lecture du 21 novembre 2026).
 hors_inventaire:
+  cci_paris_departs_anticipes: >-
+    Les départs avant soixante ans du personnel de la CCI de Paris, la mère de
+    trois enfants à tout âge comprise, ne valent que pour une pension prise
+    avant le 1er janvier 2006, où le régime spécial a pris fin (loi n° 2005-882,
+    article 70) : le coût des avantages, qui chiffre les pensions des années
+    récentes, n'en voit aucune (action 191, note du 4 décembre 2026).
   atc_icna_allocation: >-
     L'allocation temporaire complémentaire des ICNA se finance par un
     prélèvement sur l'indemnité spéciale de qualification des ingénieurs en
