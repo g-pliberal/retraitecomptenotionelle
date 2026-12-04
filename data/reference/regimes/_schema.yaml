@@ -1526,6 +1526,19 @@ champs_periode:
       date d'effet. `null` : aucune condition.
     defaut: null
 
+  exercice_compte_depuis:
+    description: >-
+      Le premier jour d'exercice que compte `exercice_minimum_annees`, les
+      années d'avant le régime comprises, quand le métier y cotise plus
+      tard : les dispositions transitoires de l'ASV (décret n° 71-544,
+      articles 6 et 7 ; n° 75-891, article 9 ; n° 84-254, article 7…)
+      comptent au délai l'exercice sous convention depuis le 1er juillet
+      1946, sous des conditions d'âge et de cotisation que le modèle ne
+      sait pas : il compte tout depuis ce jour, et ne refuse qu'à bon
+      droit (présomption). `null` : les seules années où le métier cotise
+      au régime.
+    defaut: null
+
   points_gratuits:
     description: >-
       Points attribués À LA LIQUIDATION, sans cotisation, pour les années

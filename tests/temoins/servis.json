@@ -3012,6 +3012,88 @@
    "reversion": null
   }
  },
+ "18da0a9823066bc4": {
+  "cas": {
+   "requete": {
+    "debut": "22",
+    "liquidation": "65",
+    "metier2_debut": "60",
+    "metier2_statut": "medecin_liberal",
+    "naissance": "1920-02-01",
+    "salaire": "1",
+    "sexe": "F",
+    "statut": "salarie_prive_non_cadre"
+   }
+  },
+  "cle": "1920-02-01|medecin_liberal|60",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 12004.596286868493,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "3,960.91 points × valeur de service 0.279287 €",
+      "montant": 1106.231425340616,
+      "regime": "arrco",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "263.25 points × valeur de service 0.279287 €",
+      "montant": 73.52314170621536,
+      "regime": "arrco_tranche_2",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "cotisations revalorisées 760 € × rendement 0.00%",
+      "montant": 0.0,
+      "regime": "assurances_sociales",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "prestation non attribuée : moins de 10 ans d'exercice sous convention (L. 645-1 ; décret n° 71-542, article 7)",
+      "montant": 0.0,
+      "regime": "asv_conventionnes",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "24.1453 points × valeur de service 66.77 €",
+      "montant": 1612.1836833391792,
+      "regime": "carmf_complementaire",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "2,000.00 points × valeur de service 0.324587 €",
+      "montant": 649.173476454903,
+      "regime": "cnavpl",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "SR 15,576.13 € × taux 50.000% × 150/150",
+      "montant": 7788.063156935825,
+      "regime": "regime_general",
+      "type_calcul": "annuites"
+     },
+     {
+      "detail": "2,776.43 points × valeur de service 0.279287 €",
+      "montant": 775.4214030917553,
+      "regime": "unirs",
+      "type_calcul": "points"
+     }
+    ],
+    "taux_liquidation": 0.5,
+    "trimestres_requis": 150,
+    "trimestres_valides": 171
+   },
+   "annee_liquidation": 1985,
+   "coefficient_euros_constants": 2.126415625211265,
+   "mois_liquidation": 2,
+   "reversion": null
+  }
+ },
  "18fa9880b697bf68": {
   "cas": {
    "requete": {
@@ -5450,6 +5532,88 @@
    "reversion": null
   }
  },
+ "2e488200d910e58b": {
+  "cas": {
+   "requete": {
+    "debut": "22",
+    "liquidation": "65",
+    "metier2_debut": "55",
+    "metier2_statut": "medecin_liberal",
+    "naissance": "1919-01-01",
+    "salaire": "1",
+    "sexe": "F",
+    "statut": "salarie_prive_non_cadre"
+   }
+  },
+  "cle": "1919-01-01|medecin_liberal|55",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 14934.051711045895,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "2,447.08 points × valeur de service 0.262212 €",
+      "montant": 641.652794685052,
+      "regime": "arrco",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "83.76 points × valeur de service 0.262212 €",
+      "montant": 21.963477882666826,
+      "regime": "arrco_tranche_2",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "cotisations revalorisées 990 € × rendement 0.00%",
+      "montant": 0.0,
+      "regime": "assurances_sociales",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "301.60 points × valeur de service 10.514434 €",
+      "montant": 3171.1532896135122,
+      "regime": "asv_conventionnes",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "40.0749 points × valeur de service 64.64 €",
+      "montant": 2590.4432833147903,
+      "regime": "carmf_complementaire",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "4,000.00 points × valeur de service 0.306714 €",
+      "montant": 1226.8579407049306,
+      "regime": "cnavpl",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "SR 14,883.67 € × taux 50.000% × 132/150",
+      "montant": 6548.813275203709,
+      "regime": "regime_general",
+      "type_calcul": "annuites"
+     },
+     {
+      "detail": "2,796.09 points × valeur de service 0.262212 €",
+      "montant": 733.1676496412352,
+      "regime": "unirs",
+      "type_calcul": "points"
+     }
+    ],
+    "taux_liquidation": 0.5,
+    "trimestres_requis": 150,
+    "trimestres_valides": 172
+   },
+   "annee_liquidation": 1984,
+   "coefficient_euros_constants": 2.2503218636923252,
+   "mois_liquidation": 1,
+   "reversion": null
+  }
+ },
  "2ee4cdc4e574d657": {
   "cas": {
    "requete": {
@@ -6884,6 +7048,88 @@
    "annee_liquidation": 2025,
    "coefficient_euros_constants": 1.0175,
    "mois_liquidation": 4,
+   "reversion": null
+  }
+ },
+ "402ad9359260b1ee": {
+  "cas": {
+   "requete": {
+    "debut": "22",
+    "liquidation": "65",
+    "metier2_debut": "60",
+    "metier2_statut": "medecin_liberal",
+    "naissance": "1919-01-01",
+    "salaire": "1",
+    "sexe": "F",
+    "statut": "salarie_prive_non_cadre"
+   }
+  },
+  "cle": "1919-01-01|medecin_liberal|60",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 11119.821894978444,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "3,706.89 points × valeur de service 0.262212 €",
+      "montant": 971.9905686757779,
+      "regime": "arrco",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "235.53 points × valeur de service 0.262212 €",
+      "montant": 61.75815571723419,
+      "regime": "arrco_tranche_2",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "cotisations revalorisées 990 € × rendement 0.00%",
+      "montant": 0.0,
+      "regime": "assurances_sociales",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "prestation non attribuée : moins de 10 ans d'exercice sous convention (L. 645-1 ; décret n° 71-542, article 7)",
+      "montant": 0.0,
+      "regime": "asv_conventionnes",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "20.0749 points × valeur de service 64.64 €",
+      "montant": 1297.6432833147903,
+      "regime": "carmf_complementaire",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "2,000.00 points × valeur de service 0.306714 €",
+      "montant": 613.4289703524653,
+      "regime": "cnavpl",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "SR 14,883.67 € × taux 50.000% × 150/150",
+      "montant": 7441.833267276942,
+      "regime": "regime_general",
+      "type_calcul": "annuites"
+     },
+     {
+      "detail": "2,796.09 points × valeur de service 0.262212 €",
+      "montant": 733.1676496412352,
+      "regime": "unirs",
+      "type_calcul": "points"
+     }
+    ],
+    "taux_liquidation": 0.5,
+    "trimestres_requis": 150,
+    "trimestres_valides": 172
+   },
+   "annee_liquidation": 1984,
+   "coefficient_euros_constants": 2.2503218636923252,
+   "mois_liquidation": 1,
    "reversion": null
   }
  },
@@ -10906,6 +11152,88 @@
    "reversion": null
   }
  },
+ "60d2bd4080977448": {
+  "cas": {
+   "requete": {
+    "debut": "22",
+    "liquidation": "65",
+    "metier2_debut": "50",
+    "metier2_statut": "medecin_liberal",
+    "naissance": "1919-01-01",
+    "salaire": "1",
+    "sexe": "F",
+    "statut": "salarie_prive_non_cadre"
+   }
+  },
+  "cle": "1919-01-01|medecin_liberal|50",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 16143.213488986325,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "1,223.59 points × valeur de service 0.262212 €",
+      "montant": 320.8395604044911,
+      "regime": "arrco",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "14.20 points × valeur de service 0.262212 €",
+      "montant": 3.7232974654137685,
+      "regime": "arrco_tranche_2",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "cotisations revalorisées 990 € × rendement 0.00%",
+      "montant": 0.0,
+      "regime": "assurances_sociales",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "361.92 points × valeur de service 10.514434 €",
+      "montant": 3805.383947536215,
+      "regime": "asv_conventionnes",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "60.0749 points × valeur de service 64.64 €",
+      "montant": 3883.24328331479,
+      "regime": "carmf_complementaire",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "6,000.00 points × valeur de service 0.306714 €",
+      "montant": 1840.2869110573956,
+      "regime": "cnavpl",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "SR 14,883.67 € × taux 50.000% × 112/150",
+      "montant": 5556.568839566784,
+      "regime": "regime_general",
+      "type_calcul": "annuites"
+     },
+     {
+      "detail": "2,796.09 points × valeur de service 0.262212 €",
+      "montant": 733.1676496412352,
+      "regime": "unirs",
+      "type_calcul": "points"
+     }
+    ],
+    "taux_liquidation": 0.5,
+    "trimestres_requis": 150,
+    "trimestres_valides": 172
+   },
+   "annee_liquidation": 1984,
+   "coefficient_euros_constants": 2.2503218636923252,
+   "mois_liquidation": 1,
+   "reversion": null
+  }
+ },
  "60d8e6e0c34f1edf": {
   "cas": {
    "requete": {
@@ -12869,6 +13197,88 @@
    "reversion": null
   }
  },
+ "78315aae0e2e66d3": {
+  "cas": {
+   "requete": {
+    "debut": "22",
+    "liquidation": "65",
+    "metier2_debut": "57",
+    "metier2_statut": "medecin_liberal",
+    "naissance": "1919-01-01",
+    "salaire": "1",
+    "sexe": "F",
+    "statut": "salarie_prive_non_cadre"
+   }
+  },
+  "cle": "1919-01-01|medecin_liberal|57",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 11542.14607302987,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "2,938.44 points × valeur de service 0.262212 €",
+      "montant": 770.493086661502,
+      "regime": "arrco",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "144.79 points × valeur de service 0.262212 €",
+      "montant": 37.96465138991834,
+      "regime": "arrco_tranche_2",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "cotisations revalorisées 990 € × rendement 0.00%",
+      "montant": 0.0,
+      "regime": "assurances_sociales",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "prestation non attribuée : moins de 10 ans d'exercice sous convention (L. 645-1 ; décret n° 71-542, article 7)",
+      "montant": 0.0,
+      "regime": "asv_conventionnes",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "32.0749 points × valeur de service 64.64 €",
+      "montant": 2073.32328331479,
+      "regime": "carmf_complementaire",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "3,200.00 points × valeur de service 0.306714 €",
+      "montant": 981.4863525639444,
+      "regime": "cnavpl",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "SR 14,883.67 € × taux 50.000% × 140/150",
+      "montant": 6945.7110494584795,
+      "regime": "regime_general",
+      "type_calcul": "annuites"
+     },
+     {
+      "detail": "2,796.09 points × valeur de service 0.262212 €",
+      "montant": 733.1676496412352,
+      "regime": "unirs",
+      "type_calcul": "points"
+     }
+    ],
+    "taux_liquidation": 0.5,
+    "trimestres_requis": 150,
+    "trimestres_valides": 172
+   },
+   "annee_liquidation": 1984,
+   "coefficient_euros_constants": 2.2503218636923252,
+   "mois_liquidation": 1,
+   "reversion": null
+  }
+ },
  "78c36040e4591027": {
   "cas": {
    "requete": {
@@ -13503,6 +13913,58 @@
    },
    "annee_liquidation": 2020,
    "coefficient_euros_constants": 1.175089405598697,
+   "mois_liquidation": 1,
+   "reversion": null
+  }
+ },
+ "7ede98d0a0f7a54c": {
+  "cas": {
+   "requete": {
+    "debut": "22",
+    "liquidation": "65",
+    "metier2_debut": "25",
+    "metier2_statut": "auxiliaire_medical",
+    "naissance": "1915-01-01",
+    "salaire": "1",
+    "sexe": "F",
+    "statut": "salarie_prive_non_cadre"
+   }
+  },
+  "cle": "1915-01-01|auxiliaire_medical|25",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 2749.7052281100237,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "cotisations revalorisées 528 € × rendement 0.00%",
+      "montant": 0.0,
+      "regime": "assurances_sociales",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "198.00 points × valeur de service 1.02176 €",
+      "montant": 202.3083913676566,
+      "regime": "asv_auxiliaires_medicaux",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "12,400.00 points × valeur de service 0.205435 €",
+      "montant": 2547.396836742367,
+      "regime": "cnavpl",
+      "type_calcul": "points"
+     }
+    ],
+    "taux_liquidation": 0.0,
+    "trimestres_requis": 0,
+    "trimestres_valides": 172
+   },
+   "annee_liquidation": 1980,
+   "coefficient_euros_constants": 3.359727131695972,
    "mois_liquidation": 1,
    "reversion": null
   }
@@ -16377,6 +16839,88 @@
    "reversion": null
   }
  },
+ "9918cb2c94783191": {
+  "cas": {
+   "requete": {
+    "debut": "22",
+    "liquidation": "65",
+    "metier2_debut": "60",
+    "metier2_statut": "chirurgien_dentiste_ou_sage_femme",
+    "naissance": "1917-01-01",
+    "salaire": "1",
+    "sexe": "F",
+    "statut": "salarie_prive_non_cadre"
+   }
+  },
+  "cle": "1917-01-01|chirurgien_dentiste_ou_sage_femme|60",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 8516.809448722617,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "3,192.14 points × valeur de service 0.223795 €",
+      "montant": 714.3852180689877,
+      "regime": "arrco",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "185.51 points × valeur de service 0.223795 €",
+      "montant": 41.51728404056267,
+      "regime": "arrco_tranche_2",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "cotisations revalorisées 1,289 € × rendement 0.00%",
+      "montant": 0.0,
+      "regime": "assurances_sociales",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "prestation non attribuée : moins de 10 ans d'exercice sous convention (L. 645-1 ; décret n° 71-542, article 7)",
+      "montant": 0.0,
+      "regime": "asv_chirurgiens_dentistes",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "cotisations revalorisées 5,966 € × rendement 5.95%",
+      "montant": 354.96997443913756,
+      "regime": "carcdsf_complementaire",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "2,000.00 points × valeur de service 0.260493 €",
+      "montant": 520.9857041203552,
+      "regime": "cnavpl",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "SR 12,772.01 € × taux 50.000% × 150/150, ramenée au maximum des pensions, 6,252.00 €",
+      "montant": 6252.0,
+      "regime": "regime_general",
+      "type_calcul": "annuites"
+     },
+     {
+      "detail": "2,828.26 points × valeur de service 0.223795 €",
+      "montant": 632.951268053574,
+      "regime": "unirs",
+      "type_calcul": "points"
+     }
+    ],
+    "taux_liquidation": 0.5,
+    "trimestres_requis": 150,
+    "trimestres_valides": 172
+   },
+   "annee_liquidation": 1982,
+   "coefficient_euros_constants": 2.6496170871658475,
+   "mois_liquidation": 1,
+   "reversion": null
+  }
+ },
  "9a3562588c6619be": {
   "cas": {
    "requete": {
@@ -18336,6 +18880,88 @@
    "reversion": null
   }
  },
+ "af3588e69acc8158": {
+  "cas": {
+   "requete": {
+    "debut": "22",
+    "liquidation": "65",
+    "metier2_debut": "58",
+    "metier2_statut": "sage_femme",
+    "naissance": "1920-01-01",
+    "salaire": "1",
+    "sexe": "F",
+    "statut": "salarie_prive_non_cadre"
+   }
+  },
+  "cle": "1920-01-01|sage_femme|58",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 10798.362591627169,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "3,449.10 points × valeur de service 0.279287 €",
+      "montant": 963.2885403052977,
+      "regime": "arrco",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "197.06 points × valeur de service 0.279287 €",
+      "montant": 55.035404330682155,
+      "regime": "arrco_tranche_2",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "cotisations revalorisées 782 € × rendement 0.00%",
+      "montant": 0.0,
+      "regime": "assurances_sociales",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "prestation non attribuée : moins de 10 ans d'exercice sous convention (L. 645-1 ; décret n° 71-542, article 7)",
+      "montant": 0.0,
+      "regime": "asv_sages_femmes",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "cotisations revalorisées 10,407 € × rendement 5.95%",
+      "montant": 619.2337462041769,
+      "regime": "carcdsf_complementaire",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "2,800.00 points × valeur de service 0.324587 €",
+      "montant": 908.8428670368643,
+      "regime": "cnavpl",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "SR 15,576.13 € × taux 50.000% × 144/150",
+      "montant": 7476.540630658392,
+      "regime": "regime_general",
+      "type_calcul": "annuites"
+     },
+     {
+      "detail": "2,776.43 points × valeur de service 0.279287 €",
+      "montant": 775.4214030917553,
+      "regime": "unirs",
+      "type_calcul": "points"
+     }
+    ],
+    "taux_liquidation": 0.5,
+    "trimestres_requis": 150,
+    "trimestres_valides": 172
+   },
+   "annee_liquidation": 1985,
+   "coefficient_euros_constants": 2.126415625211265,
+   "mois_liquidation": 1,
+   "reversion": null
+  }
+ },
  "b03d15d8615716d9": {
   "cas": {
    "requete": {
@@ -19570,6 +20196,82 @@
    "reversion": null
   }
  },
+ "ba426a494a78a497": {
+  "cas": {
+   "requete": {
+    "debut": "22",
+    "liquidation": "65",
+    "metier2_debut": "58",
+    "metier2_statut": "auxiliaire_medical",
+    "naissance": "1915-01-01",
+    "salaire": "1",
+    "sexe": "F",
+    "statut": "salarie_prive_non_cadre"
+   }
+  },
+  "cle": "1915-01-01|auxiliaire_medical|58",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 6024.473080959091,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "2,209.11 points × valeur de service 0.168914 €",
+      "montant": 373.15003001268275,
+      "regime": "arrco",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "71.72 points × valeur de service 0.168914 €",
+      "montant": 12.113841783549155,
+      "regime": "arrco_tranche_2",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "cotisations revalorisées 1,379 € × rendement 0.00%",
+      "montant": 0.0,
+      "regime": "assurances_sociales",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "prestation non attribuée : moins de 10 ans d'exercice sous convention (L. 645-1 ; décret n° 71-542, article 7)",
+      "montant": 0.0,
+      "regime": "asv_auxiliaires_medicaux",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "2,800.00 points × valeur de service 0.205435 €",
+      "montant": 575.2186405547282,
+      "regime": "cnavpl",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "SR 10,016.65 € × taux 50.000% × 144/150, ramenée au maximum des pensions, 4,582.50 €",
+      "montant": 4582.5,
+      "regime": "regime_general",
+      "type_calcul": "annuites"
+     },
+     {
+      "detail": "2,850.51 points × valeur de service 0.168914 €",
+      "montant": 481.4905686081312,
+      "regime": "unirs",
+      "type_calcul": "points"
+     }
+    ],
+    "taux_liquidation": 0.5,
+    "trimestres_requis": 150,
+    "trimestres_valides": 172
+   },
+   "annee_liquidation": 1980,
+   "coefficient_euros_constants": 3.359727131695972,
+   "mois_liquidation": 1,
+   "reversion": null
+  }
+ },
  "bb07fa91f326fa93": {
   "cas": {
    "requete": {
@@ -19677,7 +20379,7 @@
       "type_calcul": "points"
      },
      {
-      "detail": "prestation non attribuée : moins d'un an d'exercice dans le régime (décret n° 72-968, article 7)",
+      "detail": "prestation non attribuée : moins d'un an d'exercice sous convention (L. 645-1 ; article R. 645-1 ; médecins : décret n° 72-968, article 7)",
       "montant": 0.0,
       "regime": "asv_conventionnes",
       "type_calcul": "points"
@@ -19826,6 +20528,88 @@
    "annee_liquidation": 2022,
    "coefficient_euros_constants": 1.0987199972772002,
    "mois_liquidation": 2,
+   "reversion": null
+  }
+ },
+ "bc2c225cca87d238": {
+  "cas": {
+   "requete": {
+    "debut": "22",
+    "liquidation": "65",
+    "metier2_debut": "62",
+    "metier2_statut": "biologiste_liberal",
+    "naissance": "1919-01-01",
+    "salaire": "1",
+    "sexe": "F",
+    "statut": "salarie_prive_non_cadre"
+   }
+  },
+  "cle": "1919-01-01|biologiste_liberal|62",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 10094.279350781364,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "4,211.97 points × valeur de service 0.262212 €",
+      "montant": 1104.4302384115929,
+      "regime": "arrco",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "314.38 points × valeur de service 0.262212 €",
+      "montant": 82.43447765369764,
+      "regime": "arrco_tranche_2",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "cotisations revalorisées 990 € × rendement 0.00%",
+      "montant": 0.0,
+      "regime": "assurances_sociales",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "prestation non attribuée : moins de 10 ans d'exercice sous convention (L. 645-1 ; décret n° 71-542, article 7)",
+      "montant": 0.0,
+      "regime": "asv_directeurs_laboratoire",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "12.00 points × valeur de service 30.363028 € (31.628154 € × 0.96 pour la génération)",
+      "montant": 364.35633558641706,
+      "regime": "cavp_complementaire",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "1,200.00 points × valeur de service 0.306714 €",
+      "montant": 368.05738221147914,
+      "regime": "cnavpl",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "SR 14,883.67 € × taux 50.000% × 150/150",
+      "montant": 7441.833267276942,
+      "regime": "regime_general",
+      "type_calcul": "annuites"
+     },
+     {
+      "detail": "2,796.09 points × valeur de service 0.262212 €",
+      "montant": 733.1676496412352,
+      "regime": "unirs",
+      "type_calcul": "points"
+     }
+    ],
+    "taux_liquidation": 0.5,
+    "trimestres_requis": 150,
+    "trimestres_valides": 172
+   },
+   "annee_liquidation": 1984,
+   "coefficient_euros_constants": 2.2503218636923252,
+   "mois_liquidation": 1,
    "reversion": null
   }
  },
@@ -22684,6 +23468,88 @@
    "reversion": null
   }
  },
+ "dc764b17d25667e4": {
+  "cas": {
+   "requete": {
+    "debut": "22",
+    "liquidation": "65",
+    "metier2_debut": "55.25",
+    "metier2_statut": "medecin_liberal",
+    "naissance": "1919-01-01",
+    "salaire": "1",
+    "sexe": "F",
+    "statut": "salarie_prive_non_cadre"
+   }
+  },
+  "cle": "1919-01-01|medecin_liberal|55.25",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 11762.898421432383,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "2,447.08 points × valeur de service 0.262212 €",
+      "montant": 641.652794685052,
+      "regime": "arrco",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "83.76 points × valeur de service 0.262212 €",
+      "montant": 21.963477882666826,
+      "regime": "arrco_tranche_2",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "cotisations revalorisées 990 € × rendement 0.00%",
+      "montant": 0.0,
+      "regime": "assurances_sociales",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "prestation non attribuée : moins de 10 ans d'exercice sous convention (L. 645-1 ; décret n° 71-542, article 7)",
+      "montant": 0.0,
+      "regime": "asv_conventionnes",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "40.0749 points × valeur de service 64.64 €",
+      "montant": 2590.4432833147903,
+      "regime": "carmf_complementaire",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "4,000.00 points × valeur de service 0.306714 €",
+      "montant": 1226.8579407049306,
+      "regime": "cnavpl",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "SR 14,883.67 € × taux 50.000% × 132/150",
+      "montant": 6548.813275203709,
+      "regime": "regime_general",
+      "type_calcul": "annuites"
+     },
+     {
+      "detail": "2,796.09 points × valeur de service 0.262212 €",
+      "montant": 733.1676496412352,
+      "regime": "unirs",
+      "type_calcul": "points"
+     }
+    ],
+    "taux_liquidation": 0.5,
+    "trimestres_requis": 150,
+    "trimestres_valides": 172
+   },
+   "annee_liquidation": 1984,
+   "coefficient_euros_constants": 2.2503218636923252,
+   "mois_liquidation": 1,
+   "reversion": null
+  }
+ },
  "dd811e4d57309c87": {
   "cas": {
    "requete": {
@@ -24774,6 +25640,88 @@
    "annee_liquidation": 2020,
    "coefficient_euros_constants": 1.175089405598697,
    "mois_liquidation": 4,
+   "reversion": null
+  }
+ },
+ "eee3efb62d7c8d5c": {
+  "cas": {
+   "requete": {
+    "debut": "22",
+    "liquidation": "65",
+    "metier2_debut": "60",
+    "metier2_statut": "medecin_liberal",
+    "naissance": "1920-02-15",
+    "salaire": "1",
+    "sexe": "F",
+    "statut": "salarie_prive_non_cadre"
+   }
+  },
+  "cle": "1920-02-15|medecin_liberal|60",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 13682.96727669377,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "3,960.91 points × valeur de service 0.279287 €",
+      "montant": 1106.231425340616,
+      "regime": "arrco",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "263.25 points × valeur de service 0.279287 €",
+      "montant": 73.52314170621536,
+      "regime": "arrco_tranche_2",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "cotisations revalorisées 760 € × rendement 0.00%",
+      "montant": 0.0,
+      "regime": "assurances_sociales",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "150.80 points × valeur de service 11.12711 €",
+      "montant": 1677.968195899645,
+      "regime": "asv_conventionnes",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "24.1514 points × valeur de service 66.77 €",
+      "montant": 1612.58647726481,
+      "regime": "carmf_complementaire",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "2,000.00 points × valeur de service 0.324587 €",
+      "montant": 649.173476454903,
+      "regime": "cnavpl",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "SR 15,576.13 € × taux 50.000% × 150/150",
+      "montant": 7788.063156935825,
+      "regime": "regime_general",
+      "type_calcul": "annuites"
+     },
+     {
+      "detail": "2,776.43 points × valeur de service 0.279287 €",
+      "montant": 775.4214030917553,
+      "regime": "unirs",
+      "type_calcul": "points"
+     }
+    ],
+    "taux_liquidation": 0.5,
+    "trimestres_requis": 150,
+    "trimestres_valides": 171
+   },
+   "annee_liquidation": 1985,
+   "coefficient_euros_constants": 2.126415625211265,
+   "mois_liquidation": 3,
    "reversion": null
   }
  },

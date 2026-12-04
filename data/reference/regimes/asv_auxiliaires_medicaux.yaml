@@ -56,6 +56,45 @@ structure:
   type_calcul: points
 liquidation:
   - du: 1975-01-01
+    au: 1985-02-15
+    age_ouverture: 60
+    age_taux_plein: 65
+    age_table: pcv_auxiliaires_medicaux
+    duree_requise_trimestres: null
+    taux_plein: 1.0
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: 0.0125
+    abattement_points: asv_auxiliaires_medicaux_coefficients_d_age
+    decote_annulee_par_la_duree: asv_auxiliaires_medicaux_coefficients_d_age
+    age_sans_coefficient_de_l_inapte: 60
+    categories_sans_coefficient: [taux_plein_anciens_combattants_prisonniers]
+    surcote_par_trimestre: null
+    exercice_minimum_annees: 10
+    exercice_compte_depuis: "1946-07-01"
+    avantages_non_contributifs: [reversion]
+    textes:
+      abattement_points: {id: JORFARTI000054435915, depuis: "2026-07-18"}
+      decote_annulee_par_la_duree: {id: JORFARTI000054435915, depuis: "2026-07-18"}
+    notes: >-
+      Comme la ligne suivante, sans la valeur de service par tranche, dont le
+      texte (L. 645-5 CSS) vaut depuis le 1er janvier 2006.
+      DURÉE D'EXERCICE, AVANT LE 15 FÉVRIER 1985 : dix ans. « La durée
+      minimum d'exercice d'activité professionnelle mentionnée à l'article
+      L. 682 du Code de la sécurité sociale est fixée à dix ans » (décret
+      n° 71-542 du 2 juillet 1971, relatif aux praticiens et auxiliaires
+      médicaux conventionnés, article 7, LEGIARTI000006766682 ;
+      `exercice_minimum_annees`). PRÉSOMPTION sur le décompte : les
+      dispositions transitoires (décret n° 71-544, articles 6 et 7 ;
+      n° 72-968, articles 7 et 8 ; n° 75-891, article 9 ; n° 78-283,
+      article 7 ; n° 84-254, article 7) ne comptent les années d'avant le
+      régime obligatoire que sous des conditions d'âge et de cotisation
+      que le modèle ne sait pas ; il compte tout l'exercice du métier
+      depuis le 1er juillet 1946 (`exercice_compte_depuis`), le plus que
+      ces textes puissent compter. Qui n'a pas dix ans d'exercice depuis
+      n'a donc pas la prestation, au texte comme au modèle ; qui les a
+      peut être servi à tort. La ligne est coupée au 15 février 1985 ;
+      jusqu'au 3 décembre 2026, aucune durée n'était posée.
+  - du: 1985-02-15
     au: 2006-01-01
     age_ouverture: 60
     age_taux_plein: 65
@@ -69,6 +108,8 @@ liquidation:
     age_sans_coefficient_de_l_inapte: 60
     categories_sans_coefficient: [taux_plein_anciens_combattants_prisonniers]
     surcote_par_trimestre: null
+    exercice_minimum_annees: 1
+    exercice_compte_depuis: "1946-07-01"
     avantages_non_contributifs: [reversion]
     textes:
       abattement_points: {id: JORFARTI000054435915, depuis: "2026-07-18"}
@@ -76,6 +117,10 @@ liquidation:
     notes: >-
       Comme la ligne suivante, sans la valeur de service par tranche, dont le
       texte (L. 645-5 CSS) vaut depuis le 1er janvier 2006.
+      DURÉE D'EXERCICE, DEPUIS LE 15 FÉVRIER 1985 : un an (décret
+      n° 71-542, article 7, LEGIARTI000006766683, puis R. 645-1,
+      LEGIARTI000006751850 : « La durée minimum d'exercice d'activité
+      professionnelle mentionnée à l'article L. 645-1 est fixée à un an »).
   - du: 2006-01-01
     au: 2008-01-01
     age_ouverture: 60
@@ -83,6 +128,8 @@ liquidation:
     age_table: pcv_auxiliaires_medicaux
     duree_requise_trimestres: null
     taux_plein: 1.0
+    exercice_minimum_annees: 1
+    exercice_compte_depuis: "1946-07-01"
     salaire_reference: carriere_entiere
     decote_par_trimestre: 0.0125
     abattement_points: asv_auxiliaires_medicaux_coefficients_d_age
@@ -113,6 +160,8 @@ liquidation:
     age_table: pcv_auxiliaires_medicaux
     duree_requise_trimestres: null
     taux_plein: 1.0
+    exercice_minimum_annees: 1
+    exercice_compte_depuis: "1946-07-01"
     salaire_reference: carriere_entiere
     decote_par_trimestre: 0.0125
     abattement_points: asv_auxiliaires_medicaux_coefficients_d_age

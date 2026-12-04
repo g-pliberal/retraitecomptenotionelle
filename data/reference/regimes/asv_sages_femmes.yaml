@@ -52,6 +52,7 @@ structure:
   type_calcul: points
 liquidation:
   - du: 1984-01-01
+    au: 1985-02-15
     age_ouverture: 62
     age_ouverture_par_generation: age_legal_par_generation
     age_taux_plein: 67
@@ -62,6 +63,8 @@ liquidation:
     decote_par_trimestre: 0.0125
     decote_trimestres_maximum: 12
     surcote_par_trimestre: null
+    exercice_minimum_annees: 10
+    exercice_compte_depuis: "1946-07-01"
     avantages_non_contributifs: [reversion, majoration_enfants]
     notes: >-
       PRÉSOMPTION, AVANT 2008. Le régime, facultatif depuis le décret
@@ -74,6 +77,53 @@ liquidation:
       fois en 1985), que le dépôt ne chiffre pas : la fiche présume les
       229 € de 2008, projetés en arrière sur les prix. Les caisses en
       paient le double (D. 645-3 de 1985 à 2004). Niveau `estimee`.
+      DURÉE D'EXERCICE, AVANT LE 15 FÉVRIER 1985 : dix ans. « La durée
+      minimum d'exercice d'activité professionnelle mentionnée à l'article
+      L. 682 du Code de la sécurité sociale est fixée à dix ans » (décret
+      n° 71-542 du 2 juillet 1971, relatif aux praticiens et auxiliaires
+      médicaux conventionnés, article 7, LEGIARTI000006766682 ;
+      `exercice_minimum_annees`). PRÉSOMPTION sur le décompte : les
+      dispositions transitoires (décret n° 71-544, articles 6 et 7 ;
+      n° 72-968, articles 7 et 8 ; n° 75-891, article 9 ; n° 78-283,
+      article 7 ; n° 84-254, article 7) ne comptent les années d'avant le
+      régime obligatoire que sous des conditions d'âge et de cotisation
+      que le modèle ne sait pas ; il compte tout l'exercice du métier
+      depuis le 1er juillet 1946 (`exercice_compte_depuis`), le plus que
+      ces textes puissent compter. Qui n'a pas dix ans d'exercice depuis
+      n'a donc pas la prestation, au texte comme au modèle ; qui les a
+      peut être servi à tort. La ligne est coupée au 15 février 1985 ;
+      jusqu'au 3 décembre 2026, aucune durée n'était posée ; la coupure
+      redit les deux valeurs de repli de l'âge d'ouverture et du taux plein
+      par génération : le cliquet des valeurs de repli passe de 2 à 4.
+  - du: 1985-02-15
+    age_ouverture: 62
+    age_ouverture_par_generation: age_legal_par_generation
+    age_taux_plein: 67
+    age_taux_plein_par_generation: age_annulation_decote
+    duree_requise_trimestres: null
+    taux_plein: 1.0
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: 0.0125
+    decote_trimestres_maximum: 12
+    surcote_par_trimestre: null
+    exercice_minimum_annees: 1
+    exercice_compte_depuis: "1946-07-01"
+    avantages_non_contributifs: [reversion, majoration_enfants]
+    notes: >-
+      PRÉSOMPTION, AVANT 2008. Le régime, facultatif depuis le décret
+      n° 62-793, est rendu obligatoire au 1er janvier 1984 : « une
+      prestation égale à 18 points de retraite par année de cotisations »
+      (décret n° 84-254, article 3, LEGIARTI000006767269), 4,5 par trimestre
+      validé. La cotisation de la sage-femme vaut « 1,5 fois la valeur au
+      1er janvier de l'année en cause du tarif conventionnel du forfait
+      d'accouchement simple » (D. 645-2, 3°, LEGIARTI000006738372, 1,08
+      fois en 1985), que le dépôt ne chiffre pas : la fiche présume les
+      229 € de 2008, projetés en arrière sur les prix. Les caisses en
+      paient le double (D. 645-3 de 1985 à 2004). Niveau `estimee`.
+      DURÉE D'EXERCICE, DEPUIS LE 15 FÉVRIER 1985 : un an (décret
+      n° 71-542, article 7, LEGIARTI000006766683, puis R. 645-1,
+      LEGIARTI000006751850 : « La durée minimum d'exercice d'activité
+      professionnelle mentionnée à l'article L. 645-1 est fixée à un an »).
 cotisation:
   - du: 1984-01-01
     au: 2008-01-01

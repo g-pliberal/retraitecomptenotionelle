@@ -201,6 +201,11 @@ def test_les_regimes_qu_un_texte_coupe_au_jour():
                        # décret n° 2008-232, en vigueur le 9 mars 2008 : le
                        # point à 6,10 € en euros courants
                        "asv_sages_femmes",
+                       # décret n° 85-207, en vigueur le 15 février 1985 :
+                       # un an d'exercice, et non plus dix (décret n° 71-542,
+                       # article 7)
+                       "asv_auxiliaires_medicaux", "asv_chirurgiens_dentistes",
+                       "asv_directeurs_laboratoire",
                        # règlement de 2007, « à compter du 1er avril 2007 »
                        "banque_de_france",
                        # décret n° 2012-1129, en vigueur le 7 octobre 2012

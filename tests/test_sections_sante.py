@@ -1707,13 +1707,114 @@ def test_l_asv_n_est_pas_attribuee_au_medecin_qui_a_exerce_moins_d_un_an(
     assert exercices_courts_a_l_asv["40.75"]["carmf_complementaire"]["montant"] > 0
 
 
-def test_la_fiche_de_l_asv_porte_la_duree_d_exercice_de_l_article_7(simulateur):
-    """Un an depuis le décret n° 85-205 du 12 février 1985 (JORFTEXT000000520378,
-    en vigueur le 15 février 1985) ; la règle d'avant, non lue, n'est pas
-    portée."""
-    lignes = simulateur.catalogue["asv_conventionnes"].liquidation
-    assert {l["exercice_minimum_annees"] for l in lignes if l["du"] >= "1985"} == {1}
-    assert {l["exercice_minimum_annees"] for l in lignes if l["du"] < "1985"} == {None}
+ASV_DES_PROFESSIONS = ("asv_conventionnes", "asv_auxiliaires_medicaux",
+                       "asv_chirurgiens_dentistes", "asv_sages_femmes",
+                       "asv_directeurs_laboratoire")
+
+
+@pytest.mark.parametrize("regime", ASV_DES_PROFESSIONS)
+def test_la_fiche_de_l_asv_porte_la_duree_d_exercice_de_l_article_7(simulateur, regime):
+    """Dix ans jusqu'au 14 février 1985 (décret n° 71-542, article 7,
+    LEGIARTI000006766682 : « La durée minimum d'exercice d'activité
+    professionnelle mentionnée à l'article L. 682 du Code de la sécurité
+    sociale est fixée à dix ans ») ; un an depuis le 15 février 1985 (même
+    article, LEGIARTI000006766683, puis R. 645-1, LEGIARTI000006751850 ;
+    pour les médecins, décret n° 72-968, article 7). Le décret vise les
+    « praticiens et auxiliaires médicaux conventionnés » ; les décrets de
+    chaque profession y renvoient (n° 75-891, article 9 ; n° 84-254,
+    article 7), celui des directeurs de laboratoire aussi (n° 81-1046,
+    article 2, LEGIARTI000006768391), puis pose son an (article 12,
+    LEGIARTI000006768405)."""
+    lignes = simulateur.catalogue[regime].liquidation
+    assert {l["exercice_minimum_annees"] for l in lignes if l["du"] >= "1985-02-15"} == {1}
+    assert {l["exercice_minimum_annees"] for l in lignes if l["du"] < "1985-02-15"} == {10}
+    assert all(l["au"] is None or l["au"] <= "1985-02-15" or l["du"] >= "1985-02-15"
+               for l in lignes), "une ligne enjambe le 15 février 1985"
+    # Le décompte : tout l'exercice du métier depuis le 1er juillet 1946, le
+    # plus que les dispositions transitoires puissent compter (décret
+    # n° 71-544, article 6, LEGIARTI000006765935 ; n° 75-891, article 9,
+    # LEGIARTI000006765975 ; n° 84-254, article 7, LEGIARTI000006767273).
+    assert {l["exercice_compte_depuis"] for l in lignes} == {"1946-07-01"}
+
+
+#: Ce que le texte dit de carrières courtes ou longues d'avant 1986 : salarié
+#: du privé depuis ses 22 ans, puis praticien conventionné jusqu'à 65 ans.
+#: (naissance, statut, âge du début d'exercice) : l'ASV servie (True) ou non
+#: (False). Une durée d'exercice inférieure à dix ans depuis le 1er juillet
+#: 1946 est refusée par tout décompte du texte ; au-delà, les dispositions
+#: transitoires comptent les années d'avant le régime sous condition, que le
+#: modèle présume remplie.
+EXERCICES_D_AVANT_1985 = {
+    # Médecin de 60 à 65 ans, pension au 1er janvier 1984 : cinq ans
+    # d'exercice, moins des dix de l'article 7 ; le modèle servait 1 585,58 €.
+    ("1919-01-01", "medecin_liberal", "60"): False,
+    # De 57 à 65 ans : huit ans, rien ; le modèle servait 2 536,92 €.
+    ("1919-01-01", "medecin_liberal", "57"): False,
+    # De 50 à 65 ans : quinze ans, servie.
+    ("1919-01-01", "medecin_liberal", "50"): True,
+    # De 55 ans à 65 ans : dix ans pile, servie.
+    ("1919-01-01", "medecin_liberal", "55"): True,
+    # De 55 ans et 3 mois : neuf ans et trois trimestres, rien.
+    ("1919-01-01", "medecin_liberal", "55.25"): False,
+    # Né le 1er février 1920, de 60 à 65 ans, pension au 1er février 1985 :
+    # cinq ans, rien ; né le 15 février 1920, pension au 1er mars 1985,
+    # après le 15 février : cinq ans, plus d'un an, servie.
+    ("1920-02-01", "medecin_liberal", "60"): False,
+    ("1920-02-15", "medecin_liberal", "60"): True,
+    # Auxiliaire médical de 25 à 65 ans, pension au 1er janvier 1980 : l'ASV
+    # n'est obligatoire que depuis le 1er juillet 1975, mais il a 60 ans à
+    # cette date, et le décret n° 75-891, article 9, compte au délai son
+    # exercice sous convention depuis le 1er juillet 1946 : servie.
+    ("1915-01-01", "auxiliaire_medical", "25"): True,
+    # De 58 à 65 ans : sept ans, rien ; le modèle servait 202,31 €.
+    ("1915-01-01", "auxiliaire_medical", "58"): False,
+    # Chirurgien-dentiste de 60 à 65 ans, pension au 1er janvier 1982 :
+    # cinq ans, rien ; le modèle servait 842,56 €.
+    ("1917-01-01", "chirurgien_dentiste_ou_sage_femme", "60"): False,
+    # Sage-femme de 58 à 65 ans, pension au 1er janvier 1985 : sept ans, rien.
+    ("1920-01-01", "sage_femme", "58"): False,
+    # Biologiste de 62 à 65 ans, pension au 1er janvier 1984 : trois ans,
+    # moins des dix que le décret n° 81-1046, article 2, reprend, rien.
+    ("1919-01-01", "biologiste_liberal", "62"): False,
+}
+
+
+def test_l_asv_d_avant_le_15_fevrier_1985_demande_dix_ans_d_exercice():
+    """Décret n° 71-542, article 7, jusqu'au 14 février 1985 : dix ans
+    d'exercice sous convention ; un an ensuite. Servi par le portage,
+    confronté au témoin des servis."""
+    from outils_pont import servi_et_fige
+
+    requete = {"sexe": "F", "debut": "22", "salaire": "1",
+               "statut": "salarie_prive_non_cadre", "liquidation": "65"}
+    cas = [{"cle": "|".join(cle),
+            "requete": {**requete, "naissance": cle[0], "metier2_statut": cle[1],
+                        "metier2_debut": cle[2]}}
+           for cle in EXERCICES_D_AVANT_1985]
+    servis, refus = servi_et_fige(cas)
+    assert refus == {}, refus
+    ecarts = {}
+    for cle, servie in EXERCICES_D_AVANT_1985.items():
+        [asv] = [p for p in servis["|".join(cle)]["actuel"]["pensions_par_regime"]
+                 if p["regime"].startswith("asv_")]
+        if (asv["montant"] > 0) != servie or (
+                not servie and "moins de 10 ans d'exercice" not in asv["detail"]):
+            ecarts[cle] = (round(asv["montant"], 2), asv["detail"][:100])
+    assert ecarts == {}, ecarts
+
+
+def test_l_asv_d_une_carriere_posee_ligne_a_ligne_compte_aussi_l_avant_regime(simulateur):
+    """La même règle sur une carrière posée ligne à ligne, sans période
+    déclarée (`anneesDExercice`, sa seconde branche). Auxiliaire médical né en
+    1915, d'exercice depuis ses 50 ans, en 1965, parti à 65 ans en 1980 :
+    quinze ans depuis 1965, dont dix avant le régime de 1975, que le décret
+    n° 75-891, article 9, compte au délai : servie. Le même depuis ses 58 ans :
+    sept ans, rien."""
+    _, long = _calculer(simulateur, "auxiliaire_medical", 1915, 65.0, debut=50.0)
+    _, court = _calculer(simulateur, "auxiliaire_medical", 1915, 65.0, debut=58.0)
+    assert long["asv_auxiliaires_medicaux"].montant > 0
+    assert court["asv_auxiliaires_medicaux"].montant == 0.0
+    assert "moins de 10 ans d'exercice" in court["asv_auxiliaires_medicaux"].detail
 
 
 # -- la CAVP : la carrière longue depuis le 10 janvier 2024 (action 130, la file) --

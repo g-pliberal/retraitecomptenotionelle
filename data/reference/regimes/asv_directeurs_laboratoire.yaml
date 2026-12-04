@@ -97,11 +97,13 @@ structure:
   type_calcul: points
 liquidation:
   - du: 1981-01-01
-    au: 2006-01-01
+    au: 1985-02-15
     age_ouverture: 60
     age_taux_plein: 65
     duree_requise_trimestres: null
     taux_plein: 1.0
+    exercice_minimum_annees: 10
+    exercice_compte_depuis: "1946-07-01"
     salaire_reference: carriere_entiere
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: null
@@ -109,12 +111,45 @@ liquidation:
     notes: >-
       Comme la ligne suivante, sans la valeur de service par tranche, dont le
       texte (L. 645-5 CSS) vaut depuis le 1er janvier 2006.
+      DURÉE D'EXERCICE, AVANT LE 15 FÉVRIER 1985 : dix ans. Le décret
+      n° 81-1046, article 2 (LEGIARTI000006768391), attribue la prestation
+      « sous réserve que soit remplie la condition de durée minimum
+      d'exercice fixée par l'article 7 du décret n° 71-542 », dix ans
+      (LEGIARTI000006766682 ; `exercice_minimum_annees`). PRÉSOMPTION sur le
+      décompte : les dispositions transitoires du décret n° 81-1046 ne sont
+      pas lues ; le modèle compte tout l'exercice du métier depuis le
+      1er juillet 1946 (`exercice_compte_depuis`) : qui n'a pas dix ans
+      d'exercice depuis n'a pas la prestation, qui les a peut être servi à
+      tort. Jusqu'au 3 décembre 2026, aucune durée n'était posée.
+  - du: 1985-02-15
+    au: 2006-01-01
+    age_ouverture: 60
+    age_taux_plein: 65
+    duree_requise_trimestres: null
+    taux_plein: 1.0
+    exercice_minimum_annees: 1
+    exercice_compte_depuis: "1946-07-01"
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: 0.0125
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [reversion]
+    notes: >-
+      Comme la ligne suivante, sans la valeur de service par tranche, dont le
+      texte (L. 645-5 CSS) vaut depuis le 1er janvier 2006.
+      DURÉE D'EXERCICE, DEPUIS LE 15 FÉVRIER 1985 : un an (décret
+      n° 81-1046, article 12, LEGIARTI000006768405 : « La prestation
+      supplémentaire de vieillesse est attribuée aux directeurs de
+      laboratoires ayant exercé, pendant au moins un an, leur activité
+      professionnelle non-salariée » ; R. 645-1 depuis 2006, quand L. 645-1
+      les nomme).
   - du: 2006-01-01
     au: 2011-06-30
     age_ouverture: 60
     age_taux_plein: 65
     duree_requise_trimestres: null
     taux_plein: 1.0
+    exercice_minimum_annees: 1
+    exercice_compte_depuis: "1946-07-01"
     salaire_reference: carriere_entiere
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: null
@@ -144,6 +179,8 @@ liquidation:
     age_taux_plein_par_generation: age_annulation_decote
     duree_requise_trimestres: null
     taux_plein: 1.0
+    exercice_minimum_annees: 1
+    exercice_compte_depuis: "1946-07-01"
     salaire_reference: carriere_entiere
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: null

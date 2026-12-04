@@ -349,7 +349,8 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
       }
       const minimumDExercice = periode.exercice_minimum_annees;
       if (minimumDExercice !== null && minimumDExercice !== undefined
-          && anneesDExercice(moteur, carriere, code) < minimumDExercice - 1e-9) {
+          && anneesDExercice(moteur, carriere, code, periode.exercice_compte_depuis)
+            < minimumDExercice - 1e-9) {
         // LA PRESTATION N'EST PAS ATTRIBUÉE à qui a exercé moins longtemps :
         // l'ASV, « aux médecins ayant exercé, pendant au moins un an, leur
         // activité professionnelle non-salariée dans le cadre des
@@ -360,7 +361,9 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
           type_calcul: periode.type_calcul,
           detail: "prestation non attribuée : moins "
             + (minimumDExercice === 1 ? "d'un an" : `de ${minimumDExercice} ans`)
-            + " d'exercice dans le régime (décret n° 72-968, article 7)",
+            + " d'exercice sous convention (L. 645-1 ; "
+            + (minimumDExercice === 1 ? "article R. 645-1 ; médecins : décret n° 72-968, article 7"
+              : "décret n° 71-542, article 7") + ")",
           fiabilite: regime.fiabilite,
         });
         continue;
@@ -4578,8 +4581,40 @@ export function trimestresCivilsDExercice(moteur, carriere, code, debut, fin) {
  * changement de métier va entière à celui qui en occupe le plus de mois, et
  * neuf mois d'exercice y font une année. Une carrière posée ligne à ligne,
  * sans période déclarée, n'a qu'elles : la somme de leurs fractions d'année.
+ *
+ * Avec `depuis` (`exercice_compte_depuis`), une année d'avant la première où
+ * le métier cotise au régime compte aussi, depuis ce jour : l'ASV, dont les
+ * dispositions transitoires (décret n° 71-544, articles 6 et 7 ; n° 75-891,
+ * article 9 ; n° 84-254, article 7…) comptent au délai l'exercice sous
+ * convention depuis le 1er juillet 1946, sous des conditions d'âge et de
+ * cotisation que le modèle ne sait pas : il compte tout, le plus que ces
+ * textes puissent compter, et ne refuse donc qu'à bon droit. Sans `depuis`,
+ * les seules années où le métier cotise au régime.
  */
-export function anneesDExercice(moteur, carriere, code) {
+export function anneesDExercice(moteur, carriere, code, depuis = null) {
+  const debut = depuis ? chrono.moisDe(depuis) : null;
+  const premieres = new Map();
+  const finDuDecompte = carriere.dateLiquidation.annee;
+  const rattachee = (affiliation, annee) => {
+    if (moteur.affiliations.regimes(affiliation, annee).includes(code)) {
+      return true;
+    }
+    if (debut === null || annee < debut.annee) {
+      return false;
+    }
+    if (!premieres.has(affiliation)) {
+      let premiere = null;
+      for (let suivante = annee + 1; suivante <= finDuDecompte; suivante += 1) {
+        if (moteur.affiliations.regimes(affiliation, suivante).includes(code)) {
+          premiere = suivante;
+          break;
+        }
+      }
+      premieres.set(affiliation, premiere);
+    }
+    const premiere = premieres.get(affiliation);
+    return premiere !== null && annee < premiere;
+  };
   const emplois = carriere.chronologie
     ? chrono.periodes(carriere.chronologie, carriere.personne)
       .filter((periode) => periode.sorte === chrono.EMPLOI)
@@ -4593,6 +4628,12 @@ export function anneesDExercice(moteur, carriere, code) {
         ligne.revenu, moteur.macro.plafond_securite_sociale.valeur(ligne.annee),
       ).includes(code)) {
         annees += ligne.fraction_annee;
+      } else if (ligne.cotise
+          && !moteur.affiliations.regimes(ligne.affiliation, ligne.annee).includes(code)
+          && rattachee(ligne.affiliation, ligne.annee)) {
+        annees += ligne.annee === debut.annee
+          ? Math.min(ligne.fraction_annee, (MOIS_PAR_AN + 1 - debut.mois) / MOIS_PAR_AN)
+          : ligne.fraction_annee;
       }
     }
     return annees;
@@ -4600,13 +4641,19 @@ export function anneesDExercice(moteur, carriere, code) {
   const effet = carriere.dateLiquidation;
   let mois = 0;
   for (const periode of emplois) {
-    const ouverture = chrono.moisDe(periode.debut);
+    let ouverture = chrono.moisDe(periode.debut);
+    if (debut !== null && ouverture.rang < debut.rang) {
+      ouverture = debut;
+    }
     let cloture = periode.fin ? chrono.moisDe(periode.fin) : effet;
     if (cloture.rang > effet.rang) {
       cloture = effet;
     }
+    if (cloture.rang < ouverture.rang) {
+      continue;
+    }
     for (let annee = ouverture.annee; annee <= cloture.annee; annee += 1) {
-      if (moteur.affiliations.regimes(periode.attributs.affiliation, annee).includes(code)) {
+      if (rattachee(periode.attributs.affiliation, annee)) {
         mois += moisTravailles(annee, ouverture, cloture);
       }
     }

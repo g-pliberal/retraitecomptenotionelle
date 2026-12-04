@@ -575,6 +575,12 @@ class PeriodeRegime:
     #: la prestation n'est pas attribuée : l'ASV des médecins, « pendant au
     #: moins un an » (décret n° 72-968, article 7). ``None`` : sans condition.
     exercice_minimum_annees: int | None
+    #: Le premier jour d'exercice que la durée minimale compte, les années
+    #: d'avant le régime comprises : l'ASV, dont les dispositions transitoires
+    #: comptent l'exercice sous convention depuis le 1er juillet 1946, sous
+    #: des conditions que le modèle présume remplies. ``None`` : les seules
+    #: années où le métier cotise au régime.
+    exercice_compte_depuis: str | None
     #: ``par_age_seul`` ne compte que les trimestres COTISÉS depuis l'âge de
     #: départ du décompte, et non le temps écoulé : la CAVAMAC majore depuis
     #: 2024 « pour chaque année pleine cotisée dans le présent régime ».
@@ -2450,6 +2456,10 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
     "exercice_minimum_annees": lambda p, lieu: (
         None if p.get("exercice_minimum_annees") is None
         else int(p["exercice_minimum_annees"])
+    ),
+    "exercice_compte_depuis": lambda p, lieu: (
+        None if p.get("exercice_compte_depuis") is None
+        else str(p["exercice_compte_depuis"])
     ),
     "surcote_trimestres_cotises": lambda p, lieu: bool(p.get("surcote_trimestres_cotises", False)),
     "surcote_depuis_la_duree": lambda p, lieu: bool(p.get("surcote_depuis_la_duree", False)),
