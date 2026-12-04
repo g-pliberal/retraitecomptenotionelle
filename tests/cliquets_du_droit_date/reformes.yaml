@@ -21,6 +21,7 @@
 cliquet_a_faire: 86
 
 couples:
+  "crpn_talon / navigants_2018": {classe: portee, version: sept_cent_quatre_vingt_quinze_euros, texte: "décret n° 2018-337, article 2, II, cité sous R. 426-16-3 (LEGIARTI000036880143) : « ces dispositions entrent en vigueur le 1er janvier 2019 »"}
   "age_ouverture_ieg_actifs / lfss_2026_suspension": {classe: a_faire, commentaire: "réforme du 2026-09-01 ; aucune version ne commence cette année-là"}
   "age_ouverture_ieg_actifs / reforme_2023": {classe: a_faire, commentaire: "réforme du 2023-09-01 ; aucune version ne commence cette année-là"}
   "age_ouverture_ieg_actifs / speciaux_bornes_2017": {classe: a_faire, commentaire: "réforme du 2017-01-01 ; aucune version ne commence cette année-là"}

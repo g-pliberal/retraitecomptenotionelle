@@ -2272,6 +2272,17 @@ def _mesurer(exemple: dict, carriere, resultat, cle: str, droit=droit_et_fige):
                            p["detail"])
             coefficients[p["regime"]] = float(lu.group(1)) if lu else 1.0
         return coefficients
+    if cle == "taux_des_regimes":
+        # Le taux qu'écrit la formule affichée d'un régime en annuités
+        # (« SR … × taux 44.400 % × … »), décote faite : ce que la caisse des
+        # navigants publie de sa décote. Au millième de point, comme la
+        # formule l'écrit.
+        taux = {}
+        for p in resultat["pensions_par_regime"]:
+            lu = re.search(r"× taux ([0-9.]+)%", p["detail"])
+            if lu:
+                taux[p["regime"]] = float(lu.group(1)) / 100
+        return taux
     if cle == "pension_regime_general_mensuelle":
         base = next(p["montant"] for p in resultat["pensions_par_regime"]
                     if p["regime"] == "regime_general")
@@ -2590,6 +2601,8 @@ TOLERANCES = {
     "pension_base_sur_sam": {"abs": 1e-9},
     "pension_base_sur_plafond": {"abs": 1e-9},
     "coefficients_des_regimes": {"abs": 1e-9},
+    # La formule écrit le taux au millième de point.
+    "taux_des_regimes": {"abs": 5e-6},
     "pension_regime_general_mensuelle": {"abs": 0.05},
     # Tronquée au centime, comme la caisse la calcule.
     "majoration_exceptionnelle_mensuelle": {"abs": 1e-9},
@@ -2633,6 +2646,10 @@ def _concorde(cle: str, mesure, valeur) -> bool:
         # Un régime nommé que le modèle ne sert pas n'a pas de coefficient.
         return all(regime in mesure and mesure[regime] == pytest.approx(c, abs=1e-9)
                    for regime, c in valeur.items())
+    if cle == "taux_des_regimes":
+        # Un régime nommé que le modèle ne liquide pas en annuités n'a pas de taux.
+        return all(regime in mesure and mesure[regime] == pytest.approx(t, abs=5e-6)
+                   for regime, t in valeur.items())
     if cle == "pensions_annuelles_des_regimes":
         # Un régime nommé que le modèle ne sert pas lui verse zéro.
         return all(mesure.get(regime, 0.0) == pytest.approx(montant, abs=0.5)
@@ -2832,6 +2849,7 @@ def test_le_temoin_des_exemples_officiels_est_source():
             "CAVAMAC", "Cour des comptes", "SRE", "COR", "CNRACL", "CNIEG",
             "Agirc-Arrco", "CRPCEN", "CLEISS", "Direction de la sécurité sociale",
             "Union Retraite", "Audiens", "Ircantec", "ERAFP", "Cipav", "RSI", "CAVP",
+            "CRPN",
         ), exemple["id"]
         assert len(source["reference"].split()) >= 4, exemple["id"]
         assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", source["verifie_le"]), exemple["id"]

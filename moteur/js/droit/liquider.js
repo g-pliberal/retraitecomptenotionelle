@@ -305,6 +305,9 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
   // La pension des non-salariés agricoles, que la pension majorée de
   // référence relève.
   let agricole = null;
+  // Les pensions de la caisse des navigants, ses deux tranches, que le talon
+  // relève ensemble (`releverAuTalon`).
+  const navigants = [];
 
   // Ce que les étapes de l'acquisition ont écrit, sous les noms que la
   // liquidation lit.
@@ -1352,6 +1355,19 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
       sur_la_duree_maximum: trimestresRegime >= (periode.trimestres_retenus_maximum != null
         ? periode.trimestres_retenus_maximum : proratisation),
     });
+    if (REGIMES_DU_TALON.includes(code)) {
+      // Les annuités cotisées ou rachetées, avant la limite de la pension
+      // (R. 426-16-1) : le talon n'en écrit aucune.
+      navigants.push({ indice: pensions.length - 1, facteurDecote, trimestres: numerateur });
+    }
+  }
+
+  // Le talon est un avantage non contributif : la cascade qui les mesure le
+  // retire avec eux.
+  const avecLeTalon = contexte === null || !contexte.neutralise("avantages_non_contributifs");
+  if (avecLeTalon && navigants.length) {
+    fiabiliteGlobale = Math.min(fiabiliteGlobale, releverAuTalon(
+      moteur, carriere, anneeLiquidation, pensions, navigants) ?? fiabiliteGlobale);
   }
 
   return new Pensions({
@@ -1370,6 +1386,84 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
     supplements: eligiblesSupplement,
     minimaDePension: eligiblesMinimumDePension,
   });
+}
+
+/**
+ * Le talon des navigants (fiche `crpn_talon`), que `FichesDatees` lit à la
+ * date d'effet : il relève la pension de la caisse, ses deux tranches réunies.
+ */
+const FICHE_DU_TALON = "crpn_talon";
+const REGIMES_DU_TALON = ["crpnpac", "crpnpac_tranche_2"];
+
+/**
+ * Le talon annuel d'une pension des navigants prenant effet en `annee`, pour
+ * `trimestres` cotisés ou rachetés à la caisse ; `null` quand la version n'en
+ * sert aucun ou que les annuités n'atteignent pas son minimum. De 2012 à 2018,
+ * une part du plafond annuel `plafondAnnuel` par annuité (R. 426-16-3) ;
+ * depuis 2019, 795 € par annuité, revalorisés depuis 2020, que la caisse
+ * publie par mois et par jour cotisé : une annuité vaut 360 jours, l'année
+ * douze mois (R. 6527-47). Sans borne d'annuités : le texte n'en écrit pas.
+ */
+export function talonDesNavigants(regle, annee, trimestres, plafondAnnuel) {
+  if (regle === null || regle.annuites_minimum === undefined
+      || regle.annuites_minimum === null) {
+    return null;
+  }
+  const annuites = trimestres / 4;
+  if (annuites + 1e-9 < Number(regle.annuites_minimum)) {
+    return null;
+  }
+  if (regle.taux_du_plafond_annuel_par_annuite != null) {
+    return annuites * Number(regle.taux_du_plafond_annuel_par_annuite) * plafondAnnuel;
+  }
+  let parAnnuite = Number(regle.montant_annuel_par_annuite);
+  for (const [depuis, valeur] of regle.valeur_mensuelle_par_jour_cotise ?? []) {
+    if (Number(depuis) <= annee && Number(depuis) > Number(regle.annee_du_montant)) {
+      parAnnuite = Number(valeur) * MOIS_PAR_AN * 360;
+    }
+  }
+  return annuites * parAnnuite;
+}
+
+/**
+ * Relève au talon la pension de la caisse des navigants : la somme de ses
+ * tranches, avant décote (« la pension résultant de la liquidation de la
+ * totalité des droits calculée à la date d'effet du droit et avant
+ * application d'une décote », R. 6527-47), ne peut être inférieure au talon ;
+ * ce qui manque s'ajoute à la première tranche, et la décote s'applique à la
+ * pension ainsi relevée, que le texte prend « avant application d'une décote ». Rend la fiabilité de la fiche quand le
+ * talon relève la pension, `null` sinon.
+ */
+function releverAuTalon(moteur, carriere, anneeLiquidation, pensions, navigants) {
+  const version = moteur.fichesDatees.version(FICHE_DU_TALON, dateDEffet(carriere));
+  if (version === null) {
+    return null;
+  }
+  const premiere = navigants.find((n) => pensions[n.indice].regime === REGIMES_DU_TALON[0]);
+  if (premiere === undefined || premiere.facteurDecote <= 0) {
+    return null;
+  }
+  const talon = talonDesNavigants({ ...version.parametres }, anneeLiquidation,
+    premiere.trimestres, moteur.macro.plafond_securite_sociale.valeur(anneeLiquidation));
+  const avantDecote = navigants.reduce(
+    (somme, n) => somme + (n.facteurDecote > 0 ? pensions[n.indice].montant / n.facteurDecote : 0),
+    0.0);
+  if (talon === null || avantDecote >= talon) {
+    return null;
+  }
+  const pension = pensions[premiere.indice];
+  const complement = (talon - avantDecote) * premiere.facteurDecote;
+  pension.montant += complement;
+  pension.detail += `, relevée au talon de ${formatFixe(talon, 2, true)} € avant décote `
+    + `(${premiere.trimestres / 4} annuités, R. 6527-47) : + ${formatFixe(complement, 2, true)} €`;
+  // Une valeur de l'année estimée, faute de source, ou une année au-delà de
+  // la dernière publiée, qui en garde la valeur (`approximations` de la
+  // fiche) : la pension relevée l'est aussi.
+  const publiees = (version.parametres.valeur_mensuelle_par_jour_cotise ?? [])
+    .map(([annee]) => Number(annee));
+  const estimee = (version.parametres.annees_estimees ?? []).map(Number).includes(anneeLiquidation)
+    || (publiees.length > 0 && anneeLiquidation > Math.max(...publiees));
+  return estimee ? Fiabilite.ESTIMEE : null;
 }
 
 /**

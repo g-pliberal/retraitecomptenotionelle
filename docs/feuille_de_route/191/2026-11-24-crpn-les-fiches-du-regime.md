@@ -1,15 +1,17 @@
 # Les navigants de l'aviation civile : la caisse en sept fiches, au format de la note 0009
 
-**Reprise, au 4 décembre 2026.** Les sept fiches de la caisse des
-navigants, au format de la note 0009, sont sur `main` depuis le 4 décembre,
-avec leur table datée et leurs tests ; le moteur n'en lit encore aucune, et
-aucun résultat ne bouge. La lecture du « 1 p. 100 du plafond » de 1984,
-annuel ou mensuel, attend le propriétaire : la fiche cite le texte sans
-trancher. Restent, dans l'ordre : les exemples de la caisse à l'oracle
-(`exemples_officiels-a-ajouter.yaml`, dans les fichiers du projet), les
-réformes à déclarer dans `reformes.yaml`, puis le modèle, une règle à la
-fois, en commençant par le talon et la majoration temporaire depuis 1995.
-Le détail est ci-dessous, et l'intégration à la fin.
+**Reprise, au 4 décembre 2026.** Les sept fiches de la
+caisse des navigants sont sur `main`. Le moteur en lit une : le talon, la
+pension minimum de vingt-cinq annuités, depuis le 4 décembre. Les exemples
+de la caisse sont à l'oracle, et les réformes du régime, de 1984 à 2027,
+sont déclarées. Reste le modèle, une règle à la fois, dans cet ordre : la
+majoration temporaire depuis 1995, la borne des trente annuités, la décote
+de 2012 à 2021, les vingt annuités de l'ouverture, le taux d'appel, la
+bonification pour enfants, la limite de la première tranche, les vingt-cinq
+meilleures années. La majoration de 1984, plafond annuel ou mensuel, attend
+le propriétaire : ne pas la trancher. Commencer par la note du talon,
+`191/2026-12-04-crpn-le-talon-branche.md`, puis la fiche
+`crpn_majoration_temporaire`.
 
 Le 24 novembre 2026, sur Opus 5.5, à la demande du propriétaire : une
 session par régime, chaque fiche remplie en entier au format de la note

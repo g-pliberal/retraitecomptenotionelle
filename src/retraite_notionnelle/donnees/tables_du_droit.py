@@ -812,7 +812,8 @@ class FichesDatees:
     et l'anticipation de la CAFAT, que ``ouvrir.anticipationDeLaFiche`` du
     portage lit à la date d'effet de la pension (``cafat_pension_de_base``),
     et l'avantage temporaire des maîtres du privé, que ``retrep.examiner`` du
-    portage lit à la date d'effet de la pension.
+    portage lit à la date d'effet de la pension, et le talon des navigants, que
+    ``talonDesNavigants`` du portage lit à la date d'effet de la pension.
     """
 
     NOMS = ("salaire_annuel_moyen", "sam_indemnites_de_maternite", "sam_annees_d_avant_1947",
@@ -864,7 +865,7 @@ class FichesDatees:
             "asv_chirurgiens_dentistes_valeur_de_service",
             "asv_directeurs_laboratoire_valeur_de_service",
             "services_passes_unirs", "retrep_avantages_temporaires",
-            "cafat_pension_de_base", "retraite_proportionnelle_msa")
+            "cafat_pension_de_base", "retraite_proportionnelle_msa", "crpn_talon")
 
     def __init__(self, racine: Path) -> None:
         self._fiches: dict[str, dict] = {}

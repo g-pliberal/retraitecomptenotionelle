@@ -221,6 +221,9 @@ versions:
     les paramètres de la version (4 005 € × 0,12 % × 25) ; l'exemple entrera dans
     tests/temoins/exemples_officiels.yaml, que l'étape 7 de la note 0009 occupe, avec
     l'intégration du régime
+reformes:
+- navigants_1984
+- navigants_2005
 code:
   moteur: >-
     la règle manque : la pension de la caisse est liquidée sans bonification, dans les

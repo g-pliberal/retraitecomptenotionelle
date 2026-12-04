@@ -9,7 +9,7 @@ domaine: minima
 regimes: [crpnpac, crpnpac_tranche_2]
 etape: liquider_chaque_regime
 face: droit
-etat: manquante
+etat: approchee
 lit:
 - les annuités cotisées ou rachetées (R. 426-14, puis R. 6527-29 à R. 6527-33) à la date
   d'effet, vingt-cinq au moins
@@ -22,12 +22,28 @@ ecrit:
 dates_qui_decident:
 - liquidation.date_effet
 effet: >-
-  Les navigants de vingt-cinq annuités et plus aux salaires modestes, que le modèle sert
-  sous le minimum : né le 10 février 1971, entré à vingt-cinq ans, parti le 1er mars 2026
-  avec trente annuités au salaire de 0,8 fois le salaire moyen, il reçoit du modèle 16
-  911,54 € par an de la caisse, quand le minimum de 2026, 0,21364 € par mois et par jour
-  de carrière, lui garantit 27 687,74 € (+64 %) ; au salaire moyen, 21 139,42 € au lieu
-  du même minimum (+31 %).
+  Les navigants de vingt-cinq annuités et plus aux salaires modestes, que le modèle servait
+  sous le minimum jusqu'au 4 décembre 2026 : né le 10 février 1971, parti le 1er mars
+  2026 avec trente annuités au salaire de 0,8 fois le salaire moyen, il recevait 17
+  499,84 € par an de la caisse ; le talon de 2026, 0,21364 € par mois et par jour
+  cotisé, lui en garantit 27 687,74 € (+58 %).
+approximations:
+- version: [sept_cent_quatre_vingt_quinze_euros]
+  ecart: >-
+    la valeur de 2020 est celle de 2021 (0,1854 €, fiche du SNPNC du 27 mai 2021, qui la
+    cite de la caisse) : aucune valeur de 2020 n'a été trouvée ; celles de 2022 et 2023
+    sont estimées, faute de source, par la progression géométrique de 0,1854 € (2021) à
+    0,20946 € (2024), +4,15 % par an ; au-delà de 2026, la valeur de 2026, sans
+    revalorisation projetée
+  effet: >-
+    non mesuré ; borné, en 2022 et 2023, par l'écart des valeurs voisines : moins de 4 %
+    du talon, moins de 900 € par an pour vingt-cinq annuités
+- version: [deux_pour_cent_du_plafond, sept_cent_quatre_vingt_quinze_euros]
+  ecart: >-
+    les annuités sont celles que le modèle compte à la caisse, au trimestre ; la caisse
+    compte les jours cotisés ou rachetés, et en écarte les jours validés à titre gratuit,
+    que la saisie ne distingue pas
+  effet: non mesuré ; ne joue qu'autour du seuil des vingt-cinq annuités
 sources:
   lu_le: 2026-11-24
   prochaine_relecture: 2027-06-30
@@ -46,11 +62,26 @@ sources:
       1 jour de carrière (minimum 9 000) 0,21364 € », lues le 24 novembre 2026
     url: https://www.crpn.fr/je-suis-actif/les-composantes-de-la-retraite/le-talon/
     date: 2026-10-28
+  - type: autre
+    reference: >-
+      CRPN, support du webinaire « La retraite des navigants » du 21 mars 2025, page 42
+      (empreinte SHA-256 6a19e83079a4d222…) : « Talon 2025 = (0,21184 X nombre de jours
+      cotisés) », lu le 4 décembre 2026
+    url: https://stsiteinternetprdfrct01.blob.core.windows.net/assets/Support-webinaire-diffusion-site-CRPN-1.pdf
+    date: 2025-03-21
+  - type: autre
+    reference: >-
+      SNPNC-FO, « Info 2025 CRPN » (« Son indice augmente et passe à 0,21184 iso 0,20946
+      en 2024 ») et « Le talon, pension minimum de solidarité » du 27 mai 2021 (« En 2021
+      le calcul est le suivant : Nombre de jours onéreux X 0,1854 »), lus le 4 décembre
+      2026 : des syndicats, qui citent la caisse
+    url: https://snpnc.org/info-2025-crpn/
+    date: 2025-01-07
   a_relire:
   - >-
-    La valeur du talon de chaque année de 2020 à 2025, et l'indice corrigé de variation
-    des salaires qui la revalorise (R. 426-5, b, puis R. 6527-35, que l'index ne porte
-    pas) : seule celle de 2026 a été lue.
+    La valeur du talon de 2020, 2022 et 2023, et l'indice corrigé de variation des
+    salaires qui la revalorise (R. 426-5, b, puis R. 6527-35, que l'index ne porte pas) :
+    celles de 2021, 2024, 2025 et 2026 sont lues, les autres approchées.
 versions:
 - id: sans_minimum
   statut: lue
@@ -154,28 +185,50 @@ versions:
       annuites_minimum: 25
       montant_annuel_par_annuite: 795
       annee_du_montant: 2019
-  exemples: aucun trouvé
+      # La valeur que la caisse publie, par mois et par jour cotisé, de
+      # l'année d'effet : 360 jours font une annuité, et l'annuité de l'année
+      # vaut douze fois 360 fois cette valeur. Une année que la table ne nomme
+      # pas prend la dernière valeur qui la précède.
+      valeur_mensuelle_par_jour_cotise:
+      - [2020, 0.1854]
+      - [2021, 0.1854]
+      - [2022, 0.19310]
+      - [2023, 0.20111]
+      - [2024, 0.20946]
+      - [2025, 0.21184]
+      - [2026, 0.21364]
+      annees_estimees: [2020, 2022, 2023]
+  exemples: [crpn_talon_2026_neuf_mille_jours, crpn_talon_2025_neuf_mille_jours]
   exemples_cherches: >-
-    le 24 novembre 2026 : les barèmes 2026 de la caisse donnent « Talon : valeur
+    le 4 décembre 2026 : 0,21184 € pour 2025 (CRPN, webinaire du 21 mars 2025,
+    page 42), 0,20946 € pour 2024 (SNPNC et UNSA, « Info 2025 CRPN »), 0,1854 €
+    pour 2021 (SNPNC, 27 mai 2021) ; aucune valeur de 2020, 2022 ni 2023. Le 24
+    novembre 2026 : les barèmes 2026 de la caisse donnent « Talon : valeur
     mensuelle pour 1 jour de carrière (minimum 9 000) 0,21364 € », que l'indice corrigé de
-    2019 à 2026, non lu, relie aux 795 € du texte ; l'exemple entrera dans
-    tests/temoins/exemples_officiels.yaml, que l'étape 7 de la note 0009 occupe, avec
-    l'intégration du régime
+    2019 à 2026, non lu, relie aux 795 € du texte ; les exemples de 2025 et 2026
+    sont dans tests/temoins/exemples_officiels.yaml
 reformes:
 - navigants_2012
+- navigants_2018
 code:
   moteur: >-
-    la règle manque : la pension de la caisse est liquidée sans minimum, dans les deux
-    moteurs ; elle entrera dans la liquidation de chaque régime, avant la décote, une fois
-    lu l'indice corrigé de variation des salaires de chaque année.
+    depuis le 4 décembre 2026, la liquidation de chaque régime relève la pension de la
+    caisse, ses deux tranches réunies et avant la décote, au talon de la version de la
+    date d'effet ; ce qui manque s'ajoute à la première tranche, la décote faite.
   javascript: >-
-    moteur/js/droit/liquider.js : liquiderChaqueRegime
+    moteur/js/droit/liquider.js : talonDesNavigants, releverAuTalon
   parametres: >-
     contenu.parametres de chaque version : annuites_minimum,
-    taux_du_plafond_annuel_par_annuite, montant_annuel_par_annuite, annee_du_montant
-  tests: [tests/test_crpn_par_version.py]
+    taux_du_plafond_annuel_par_annuite, montant_annuel_par_annuite, annee_du_montant,
+    valeur_mensuelle_par_jour_cotise, annees_estimees
+  tests: [tests/test_crpn_par_version.py, tests/js/crpn-talon.test.js, tests/test_crpn_talon.py,
+    tests/test_oracle.py]
 historique:
 - >-
   2026-11-24 — la fiche naît (note de décision 0009) : le minimum de la caisse, que la
   fiche crpn_pension_des_navigants disait en prose, se découpe en versions, des 2 % du
   plafond de 2012 aux 795 € de 2019 ; il reste manquant.
+- >-
+  2026-12-04 — le moteur lit la fiche (action 191) : les valeurs publiées de 2021, 2024,
+  2025 et 2026, celles de 2020, 2022 et 2023 approchées ; deux exemples de la caisse à
+  l'oracle.

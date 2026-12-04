@@ -478,7 +478,12 @@ textes_sans_effet:
     corrige le renvoi à « R. 6517-46 » en R. 6527-46 et celui à D. 6527-19 en R. 6527-29 ;
     le non-cumul avec la majoration reste le même
 reformes:
+- navigants_1984
+- navigants_1995
+- navigants_2005
 - navigants_2012
+- navigants_2018
+- navigants_2023
 code:
   moteur: >-
     la règle manque : la pension de la caisse est liquidée sans majoration, dans les

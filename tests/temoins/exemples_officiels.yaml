@@ -80,6 +80,9 @@
 #     coefficient d'anticipation ou de majoration que le scénario 1 applique
 #     à sa pension, 1 s'il n'en applique aucun. C'est ce que les sections
 #     libérales publient : leur règle d'âge, et le coefficient qu'elle rend ;
+#   taux_des_regimes — pour chaque régime en annuités nommé, le taux qu'écrit
+#     sa formule affichée (« SR … × taux 44.400% × … »), décote faite : ce que
+#     la caisse des navigants publie de sa décote ;
 #   pensions_annuelles_des_regimes — pour chaque régime nommé, la pension
 #     annuelle brute que le scénario 1 lui fait servir, à cinquante centimes
 #     près. C'est ce que publie un régime dont la pension ne tient ni à un
@@ -3586,3 +3589,55 @@ exemples:
       soixante-deux ans.
     carriere: {naissance: "1960-12-01", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2022-10", trimestres_valides: 160, handicap: "1989-01"}
     attendu: {trimestres_requis: 167, coefficient_majoration_handicap: 0.28, majoration_handicap_ecretee: true}
+
+  # ---- CRPN (navigants de l'aviation civile) ----------------------------------
+  # La page « La décote » de la caisse, mise à jour du 23 octobre 2026, lue le
+  # 24 novembre 2026 : deux départs au 1er avril 2027. Puis le talon, la
+  # pension minimum de vingt-cinq annuités (fiche crpn_talon), que la caisse
+  # publie par jour cotisé et par mois : 9 000 jours font cent trimestres.
+  - id: crpn_decote_ne_en_1967_vingt_deux_annuites
+    source: {editeur: "CRPN", reference: "crpn.fr, Je suis actif, « La décote », mise à jour du 23 octobre 2026, Exemples, premier cas", verifie_le: "2026-11-24"}
+    enonce: >-
+      « Un affilié est né en 1967 et fait liquider sa pension au 1er avril
+      2027. Sa durée CRPN est de 22 annuités. Calcul de la décote : [ 26 – 22 ]
+      x 5% = 20% » : né avant 1971 et parti à cinquante-cinq ans ou plus, il
+      lui faut les vingt-six annuités de sa génération (décret n° 2011-1500,
+      article 26, III, 6°, rédaction du décret n° 2021-1637). La naissance
+      s'écrit en juillet : né avant avril 1967, l'affilié aurait soixante ans
+      à la date d'effet, et R. 6527-23 n'appliquerait aucune décote. Taux :
+      55,5 % × (1 − 0,20) = 44,4 %.
+    carriere: {naissance: "1967-07", sexe: H, affiliation: personnel_navigant, liquidation: "2027-04", trimestres_valides: 88}
+    attendu: {liquidation_ouverte: true, taux_des_regimes: {crpnpac: 0.444}}
+
+  - id: crpn_decote_ne_en_1972_vingt_et_une_annuites
+    source: {editeur: "CRPN", reference: "crpn.fr, Je suis actif, « La décote », mise à jour du 23 octobre 2026, Exemples, second cas", verifie_le: "2026-11-24"}
+    enonce: >-
+      « Un affilié est né en 1972 et fait liquider sa pension au 1er avril
+      2027. Sa durée CRPN est de 21 annuités. Calcul de la décote : [ 30 – 21 ]
+      x 5% = 45% » : né après 1970, il lui faut trente annuités (R. 6527-22).
+      Taux : 55,5 % × (1 − 0,45) = 30,525 %.
+    carriere: {naissance: "1972-07", sexe: H, affiliation: personnel_navigant, liquidation: "2027-04", trimestres_valides: 84}
+    attendu: {liquidation_ouverte: true, taux_des_regimes: {crpnpac: 0.30525}}
+
+  - id: crpn_talon_2026_neuf_mille_jours
+    source: {editeur: "CRPN", reference: "crpn.fr, « Les barèmes 2026 », mise à jour du 28 octobre 2026 : « Talon : valeur mensuelle pour 1 jour de carrière (minimum 9 000) 0,21364 € »", verifie_le: "2026-12-04"}
+    enonce: >-
+      Le talon de 2026 : 0,21364 € par mois et par jour cotisé, 9 000 jours
+      au moins (R. 6527-47 du code des transports). Pour 9 000 jours, 1 922,76 €
+      par mois, 23 073,12 € par an. La carrière d'exemple : un navigant né en
+      janvier 1966, vingt-cinq annuités à la moitié du salaire moyen, parti à
+      soixante ans en mars 2026, sans décote (R. 6527-23) ; sa pension
+      calculée, 9 532,25 € par an, est sous le talon, et sa seconde tranche
+      est nulle.
+    carriere: {naissance: "1966-01", sexe: H, affiliation: personnel_navigant, liquidation: "2026-03", trimestres_valides: 100, niveau_salaire: 0.5}
+    attendu: {liquidation_ouverte: true, pensions_annuelles_des_regimes: {crpnpac: 23073.12, crpnpac_tranche_2: 0.0}}
+
+  - id: crpn_talon_2025_neuf_mille_jours
+    source: {editeur: "CRPN", reference: "CRPN, webinaire « La retraite des navigants » du 21 mars 2025, support diffusé sur crpn.fr, page 42 : « Talon 2025 = (0,21184 X nombre de jours cotisés) », empreinte SHA-256 6a19e83079a4d222…", verifie_le: "2026-12-04"}
+    enonce: >-
+      « Talon 2025 pour 9 000 jours = 0,21184 X 9 000 : 1 906,56 euros brut
+      mensuel », 22 878,72 € par an. La carrière d'exemple : un navigant né en
+      janvier 1965, vingt-cinq annuités à la moitié du salaire moyen, parti à
+      soixante ans en mars 2025.
+    carriere: {naissance: "1965-01", sexe: H, affiliation: personnel_navigant, liquidation: "2025-03", trimestres_valides: 100, niveau_salaire: 0.5}
+    attendu: {liquidation_ouverte: true, pensions_annuelles_des_regimes: {crpnpac: 22878.72, crpnpac_tranche_2: 0.0}}

@@ -655,7 +655,12 @@ approximations:
     le modèle 4 × 1,85 % = 7,4 % (+3,1 %) ; en 2005, 6,77 % contre 7,4 % (+9,3 %) ; les
     salaires sous la limite du texte ne changent pas
 reformes:
+- navigants_1984
+- navigants_1995
+- navigants_2005
 - navigants_2012
+- navigants_2021
+- navigants_2027
 code:
   moteur: >-
     les deux tranches sont deux fiches de régime, parce que la liquidation ne retient

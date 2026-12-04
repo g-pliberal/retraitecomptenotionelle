@@ -587,7 +587,11 @@ approximations:
     2025, quand le modèle porte 22,365 % : 4,1 %, 4,5 % et 5,4 % de cotisation en moins,
     sur le compte notionnel qu'elle alimente ; en 2026, 23,643 % contre 23,64 %
 reformes:
+- navigants_1984
+- navigants_1995
+- navigants_2005
 - navigants_2012
+- navigants_2024
 code:
   moteur: >-
     la fiche de régime porte, période par période, un taux unique

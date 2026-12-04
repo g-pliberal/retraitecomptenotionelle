@@ -194,6 +194,18 @@ reformes:
     absorbee_par: []
     non_appliquee: {}
 
+  - code: navigants_1984
+    date: 1984-07-01
+    texte: {reference: "code de l'aviation civile, articles R. 426-1 et suivants, rédaction du 1er juillet 1984 : pension de 1,85 % par annuité dans la limite de vingt-cinq (R. 426-16-1), minoration, majoration temporaire et bonification pour enfants", id: LEGIARTI000006845228}
+    parametres: [taux_plein, decote_par_trimestre, age_ouverture, taux_cotisation_retraite]
+    regimes: [crpnpac, crpnpac_tranche_2]
+    absorbee_par: []
+    non_appliquee:
+      crpnpac: >-
+        Le fichier de régime ne coupe pas à cette date : la fiche crpn_pension_des_navigants porte la version, que le moteur ne lit pas encore ; l'action 191 la branche, une règle à la fois, et la coupure viendra avec elle.
+      crpnpac_tranche_2: >-
+        Le fichier de régime ne coupe pas à cette date : la fiche crpn_pension_des_navigants porte la version, que le moteur ne lit pas encore ; l'action 191 la branche, une règle à la fois, et la coupure viendra avec elle.
+
   - code: age_60_agricole_1986
     date: 1986-01-01
     texte: {reference: "loi n° 86-19 du 6 janvier 1986 relative à l'abaissement à soixante ans de l'âge de la retraite des non-salariés agricoles", id: LEGITEXT000006068962}
@@ -244,6 +256,14 @@ reformes:
     parametres: [salaire_reference]
     regimes: [regime_general, msa_salaries, cavimac]
     absorbee_par: [regles_du_salaire_annuel_moyen]
+    non_appliquee: {}
+
+  - code: navigants_1995
+    date: 1995-07-01
+    texte: {reference: "décret n° 95-825 du 30 juin 1995 modifiant le code de l'aviation civile (R. 426-16-1, rédaction du 1er juillet 1995) : valeur N du fonds de retraite, anticipation de quarante-cinq à cinquante ans", id: LEGIARTI000006845230}
+    parametres: [taux_cotisation_retraite, age_ouverture, decote_par_trimestre]
+    regimes: [crpnpac, crpnpac_tranche_2]
+    absorbee_par: []
     non_appliquee: {}
 
   - code: taux_arrco_1996
@@ -318,6 +338,18 @@ reformes:
     regimes: [rafp]
     absorbee_par: []
     non_appliquee: {}
+
+  - code: navigants_2005
+    date: 2005-01-01
+    texte: {reference: "code de l'aviation civile, R. 426-5 et R. 426-16-1, rédaction du 1er janvier 2005 : les tranches de salaire comptées en plafonds de la sécurité sociale", id: LEGIARTI000006845193}
+    parametres: [assiette, taux_plein]
+    regimes: [crpnpac, crpnpac_tranche_2]
+    absorbee_par: []
+    non_appliquee:
+      crpnpac: >-
+        Le fichier de régime ne coupe pas à cette date : la fiche crpn_pension_des_navigants porte la version, que le moteur ne lit pas encore ; l'action 191 la branche, une règle à la fois, et la coupure viendra avec elle.
+      crpnpac_tranche_2: >-
+        Le fichier de régime ne coupe pas à cette date : la fiche crpn_pension_des_navigants porte la version, que le moteur ne lit pas encore ; l'action 191 la branche, une règle à la fois, et la coupure viendra avec elle.
 
   - code: accord_2003_complementaires
     date: 2006-01-01
@@ -451,10 +483,34 @@ reformes:
   - code: navigants_2012
     date: 2012-01-01
     texte: {reference: "décret n° 2011-1500 du 10 novembre 2011 relatif au régime complémentaire de retraite du personnel navigant", id: LEGITEXT000024779211}
-    parametres: [duree_requise_trimestres, taux_plein, decote_par_trimestre, age_taux_plein]
+    parametres: [duree_requise_trimestres, taux_plein, decote_par_trimestre, age_taux_plein, avantages_non_contributifs]
     regimes: [crpnpac, crpnpac_tranche_2]
     absorbee_par: []
     non_appliquee: {}
+
+  - code: navigants_2018
+    date: 2018-05-07
+    texte: {reference: "décret n° 2018-337 du 4 mai 2018 relatif au régime complémentaire de retraite du personnel navigant professionnel de l'aviation civile : majoration temporaire à taux unique (R. 426-16-1), et talon de 795 € par annuité au 1er janvier 2019 (R. 426-16-3)", id: LEGIARTI000036880164}
+    parametres: [avantages_non_contributifs]
+    regimes: [crpnpac, crpnpac_tranche_2]
+    absorbee_par: []
+    non_appliquee:
+      crpnpac: >-
+        Le fichier de régime ne coupe pas à cette date : la fiche crpn_majoration_temporaire porte la version, que le moteur ne lit pas encore ; l'action 191 la branche, une règle à la fois, et la coupure viendra avec elle.
+      crpnpac_tranche_2: >-
+        Le fichier de régime ne coupe pas à cette date : la fiche crpn_majoration_temporaire porte la version, que le moteur ne lit pas encore ; l'action 191 la branche, une règle à la fois, et la coupure viendra avec elle.
+
+  - code: navigants_2021
+    date: 2021-01-01
+    texte: {reference: "décret n° 2021-570 du 10 mai 2021 relatif à la prise en compte des périodes d'activité partielle pour les droits à retraite et modifiant diverses dispositions applicables au régime de retraite complémentaire du personnel navigant professionnel de l'aéronautique civile (LEGITEXT000043494121), applicable à compter du 1er janvier 2021 : le salaire brut reconstitué (R. 426-5, e)", id: LEGIARTI000043495485}
+    parametres: [salaire_reference]
+    regimes: [crpnpac, crpnpac_tranche_2]
+    absorbee_par: []
+    non_appliquee:
+      crpnpac: >-
+        Le fichier de régime ne coupe pas à cette date : la fiche crpn_pension_des_navigants porte la version, que le moteur ne lit pas encore ; l'action 191 la branche, une règle à la fois, et la coupure viendra avec elle.
+      crpnpac_tranche_2: >-
+        Le fichier de régime ne coupe pas à cette date : la fiche crpn_pension_des_navigants porte la version, que le moteur ne lit pas encore ; l'action 191 la branche, une règle à la fois, et la coupure viendra avec elle.
 
   - code: navigants_2022
     date: 2022-01-01
@@ -524,6 +580,18 @@ reformes:
     absorbee_par: [surcote_bareme]
     non_appliquee: {}
 
+  - code: navigants_2023
+    date: 2023-11-22
+    texte: {reference: "code des transports, R. 6527-46 et R. 6527-46-1, rédaction du 22 novembre 2023 : la majoration temporaire doublée de soixante-deux ans à l'âge légal", id: LEGIARTI000048441026}
+    parametres: [avantages_non_contributifs]
+    regimes: [crpnpac, crpnpac_tranche_2]
+    absorbee_par: []
+    non_appliquee:
+      crpnpac: >-
+        Le fichier de régime ne coupe pas à cette date : la fiche crpn_majoration_temporaire porte la version, que le moteur ne lit pas encore ; l'action 191 la branche, une règle à la fois, et la coupure viendra avec elle.
+      crpnpac_tranche_2: >-
+        Le fichier de régime ne coupe pas à cette date : la fiche crpn_majoration_temporaire porte la version, que le moteur ne lit pas encore ; l'action 191 la branche, une règle à la fois, et la coupure viendra avec elle.
+
   - code: cavamac_2024
     date: 2024-01-01
     texte: {reference: "arrêté du 4 août 2023 portant approbation des modifications apportées aux statuts du régime d'assurance vieillesse complémentaire de la section professionnelle des agents généraux d'assurance (CAVAMAC), annexe (articles 15 et 16 : taux plein à 67 ans, minoration de 1,25 % par trimestre manquant, majoration de 5 % par année pleine cotisée) et article 2 (effet au 1er janvier 2024)", id: JORFARTI000047977908}
@@ -536,6 +604,18 @@ reformes:
         1er janvier 2024 ; la cotisation ne change pas ce jour-là : le taux
         d'appel de 121,6 % vaut « au titre des périodes courant à compter du
         1er janvier 2022 » (décret n° 2022-1633), et sa ligne court depuis.
+
+  - code: navigants_2024
+    date: 2024-01-01
+    texte: {reference: "code des transports, D. 6527-11 à D. 6527-15, et R. 426-8 du code de l'aviation civile dans sa rédaction du décret n° 2021-570 : la cotisation appelée à 111 % depuis 2024", id: LEGIARTI000048438507}
+    parametres: [taux_cotisation_retraite]
+    regimes: [crpnpac, crpnpac_tranche_2]
+    absorbee_par: []
+    non_appliquee:
+      crpnpac: >-
+        Le fichier de régime ne coupe pas à cette date : la fiche crpn_cotisation porte la version, que le moteur ne lit pas encore ; l'action 191 la branche, une règle à la fois, et la coupure viendra avec elle.
+      crpnpac_tranche_2: >-
+        Le fichier de régime ne coupe pas à cette date : la fiche crpn_cotisation porte la version, que le moteur ne lit pas encore ; l'action 191 la branche, une règle à la fois, et la coupure viendra avec elle.
 
   - code: cavom_ages_2025
     date: 2025-01-01
@@ -1265,3 +1345,15 @@ reformes:
     regimes: [carpimko_complementaire]
     absorbee_par: [age_table]
     non_appliquee: {}
+  - code: navigants_2027
+    date: 2027-01-01
+    texte: {reference: "code des transports, R. 6527-40 et R. 6527-43, rédaction du 1er novembre 2023 : la pension comptée en jours cotisés à compter du 1er janvier 2027", id: LEGIARTI000048325140}
+    parametres: [salaire_reference]
+    regimes: [crpnpac, crpnpac_tranche_2]
+    absorbee_par: []
+    non_appliquee:
+      crpnpac: >-
+        Le fichier de régime ne coupe pas à cette date : la fiche crpn_pension_des_navigants porte la version, que le moteur ne lit pas encore ; l'action 191 la branche, une règle à la fois, et la coupure viendra avec elle.
+      crpnpac_tranche_2: >-
+        Le fichier de régime ne coupe pas à cette date : la fiche crpn_pension_des_navigants porte la version, que le moteur ne lit pas encore ; l'action 191 la branche, une règle à la fois, et la coupure viendra avec elle.
+

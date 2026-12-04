@@ -481,6 +481,36 @@ avantages:
         Un plancher, comme le minimum garanti : il ne coûte que ce qui manque à
         la pension pour l'atteindre, et rien aux pensions au-dessus.
 
+  - code: talon_des_navigants
+    libelle: Talon de la caisse des navigants (CRPN)
+    famille: minima_de_pension
+    quoi: >-
+      Le minimum de la pension des navigants de l'aviation civile qui comptent
+      vingt-cinq annuités cotisées ou rachetées : 2 % du plafond annuel par
+      annuité de 2012 à 2018, puis 795 € par annuité revalorisés depuis 2020
+      (0,21364 € par mois et par jour cotisé en 2026), avant la décote. La
+      caisse le sert sans cotisation de plus.
+    base_legale: [R. 426-16-3 du code de l'aviation civile, R. 6527-47 du code des transports]
+    fiches: [crpn_talon]
+    creation: 2012
+    fin: null
+    regimes: CRPNPAC
+    etat_modele: integre
+    ligne_cascade: null
+    pourquoi_pas_chiffre: >-
+      Le moteur le sert depuis le 4 décembre 2026, mais la cascade des avantages
+      n'a pas encore de ligne qui le retire : il est mesuré avec les autres
+      avantages non contributifs, que la cascade neutralise ensemble.
+    sans_chiffre: >-
+      aucune ligne de la cascade ne l'isole encore ; la grille du coût ne compte
+      que quelques carrières de navigants
+    cout:
+      mesurable_par: aucune
+      note: >-
+        PAS ENCORE MESURÉ : aucun retrait de la cascade ne l'isole. Un plancher,
+        comme le minimum de pension de la SNCF : il ne coûte que ce qui manque à
+        la pension pour l'atteindre.
+
   - code: minimum_vieillesse
     libelle: Minimum vieillesse (ASPA)
     famille: minima_de_pension

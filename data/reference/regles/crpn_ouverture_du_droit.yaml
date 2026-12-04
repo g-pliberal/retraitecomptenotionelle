@@ -438,6 +438,8 @@ approximations:
     demande 19,5 annuités à une pension de 2019 et n'ouvre la caisse sans condition de
     durée qu'à soixante ans, le 1er mars 2024
 reformes:
+- navigants_1984
+- navigants_1995
 - navigants_2012
 code:
   moteur: >-
