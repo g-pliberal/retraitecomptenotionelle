@@ -93,7 +93,7 @@ liquidation:
     salaire_reference: sans_objet
     decote_par_trimestre: null
     surcote_par_trimestre: null
-    avantages_non_contributifs: [reversion]
+    avantages_non_contributifs: [reversion, majoration_enfants, mda]
     notes: >-
       [HYPOTHÈSE] LA PENSION DU RÈGLEMENT DES RETRAITES N'EST PAS LUE : les
       quatre arrêtés de 1984 à 1988, lus au fac-similé du Journal officiel,
@@ -105,7 +105,19 @@ liquidation:
       années de service que laisse lire la circulaire Cnav n° 49/91 (§ 112),
       et la coordination du partant (D. 173-1 à D. 173-4), ne sont pas
       posées. Version `regime_special` de la fiche
-      `compagnie_generale_eaux_transfert_1991`, supposée.
+      `compagnie_generale_eaux_transfert_1991`, supposée. [LU] La rente qui
+      la remplace, celle des titulaires d'une pension au 31 décembre 1990,
+      porte la majoration de 10 % de L. 351-12 (décret n° 91-408, art. 10,
+      septième alinéa) et la majoration de durée pour enfants, que la Cnav
+      « impute sur la rente garantie [...] lorsqu'il s'agit d'un agent
+      féminin déjà retraitée au titre du régime spécial de la CGE avant le
+      1er janvier 1991 » (circulaire Cnav n° 49/91, § 21, 1) : d'où
+      `majoration_enfants` et `mda`. Reste un écart : le moteur donne la seconde au
+      régime général d'abord, comme depuis 1991, alors que la Cnav
+      l'impute à la rente de la retraitée d'avant 1991 déjà pensionnée du
+      régime général (§ 21, 1, R. 173-15) ; et il lit la version de la date
+      d'effet, qui n'en donne aucune avant 1972, quand la rente compte
+      « 8 trimestres par enfant élevé pendant 9 ans avant l'âge de 16 ans ».
   - du: 1991-01-01
     au: 2011-07-01
     age_ouverture: 60

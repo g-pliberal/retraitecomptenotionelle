@@ -234,3 +234,44 @@ def test_un_autre_regime_aligne_porte_la_majoration_avant_la_rente(s, plafonds):
     avec = _rente_d_une_mere(s, plafonds, lignes, 2)
     assert avec[REGIME] == pytest.approx(sans[REGIME], rel=1e-12)
     assert avec["msa_salaries"] > sans["msa_salaries"]
+
+
+# -- la pension d'avant 1991 : la rente qui la remplace, avec ses enfants --------
+
+def _pensions_d_avant_1991(s, plafonds, sexe, enfants) -> dict:
+    """Née ou né en mars 1925, à la compagnie de 1955 à 1984 (120 trimestres),
+    rien ensuite, parti à 60 ans en avril 1985 : la ligne d'avant 1991."""
+    lignes = _annees(STATUT, 1955, 1984, plafonds)
+    releve = [LigneRelevee(annee, statut, revenu, 4) for annee, statut, revenu in lignes]
+    naissances = ["1950-01", "1952-01", "1954-01"][:enfants]
+    carriere = Carriere.depuis_releve(
+        annee_naissance=1925, sexe=sexe, releve=releve, age_liquidation=60.0,
+        macro=s.macro, mois_naissance=3, jour_naissance=15, nombre_enfants=enfants,
+        naissances_enfants=naissances)
+    return s.scenario_actuel.calculer(carriere)
+
+
+def test_avant_1991_la_pension_d_une_mere_compte_la_majoration_de_duree(s, plafonds):
+    """La ligne d'avant 1991 suppose à la pension la valeur de la rente qui la
+    remplace (version `regime_special`, supposée). Cette rente, la Cnav y
+    « impute [...] la majoration de durée d'assurance (8 trimestres par enfant
+    élevé pendant 9 ans avant l'âge de 16 ans) [...] lorsqu'il s'agit d'un
+    agent féminin déjà retraitée au titre du régime spécial de la CGE avant le
+    1er janvier 1991 » (49/91, § 21, 1). Mère de deux enfants, sans régime
+    général : 120 + 16 = 136 trimestres, au lieu de 120, sur 150."""
+    def rente(enfants):
+        resultat = _pensions_d_avant_1991(s, plafonds, "F", enfants)
+        return next(p.montant for p in resultat.pensions_par_regime if p.regime == REGIME)
+    assert rente(2) / rente(0) == pytest.approx(136 / 120, rel=1e-9)
+
+
+def test_avant_1991_la_majoration_de_dix_pour_cent_pour_trois_enfants(s, plafonds):
+    """La rente des titulaires d'une pension au 31 décembre 1990 « est
+    assortie, le cas échéant, des majorations visées aux articles L. 351-10
+    (premier alinéa), L. 351-12 » (décret n° 91-408, art. 10, septième
+    alinéa) : la pension qu'elle remplace aussi. Père de trois enfants : 10 %
+    de sa pension, servis à côté."""
+    resultat = _pensions_d_avant_1991(s, plafonds, "H", 3)
+    pension = next(p.montant for p in resultat.pensions_par_regime if p.regime == REGIME)
+    majoration = next(a for a in resultat.avantages_appliques if a.code == "majoration_enfants")
+    assert dict(majoration.par_regime)[REGIME] == pytest.approx(0.10 * pension, rel=1e-9)

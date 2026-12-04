@@ -148,3 +148,64 @@ def test_la_retenue_de_1995_est_de_7_35_sur_25_75(s):
     # Le compte, sous les réglages par défaut, ne porte que la part de l'agent.
     assert dict(detail.par_regime)[REGIME] == pytest.approx(
         detail.assiette_retenue * 0.0735, rel=1e-5)
+
+
+# -- les enfants (décret n° 98-183, art. 5, 4° et septième alinéa) ---------------
+
+def _d_un_parent(s, plafonds, naissance, lignes, sexe, enfants, age=60.0):
+    releve = [LigneRelevee(annee, statut, revenu, 4) for annee, statut, revenu in lignes]
+    naissances = [f"{naissance + 22 + 2 * k}-01" for k in range(enfants)]
+    carriere = Carriere.depuis_releve(
+        annee_naissance=naissance, sexe=sexe, releve=releve, age_liquidation=age,
+        macro=s.macro, mois_naissance=3, jour_naissance=15, nombre_enfants=enfants,
+        naissances_enfants=naissances)
+    return s.scenario_actuel.calculer(carriere)
+
+
+def _montants(resultat) -> dict:
+    return {p.regime: p.montant for p in resultat.pensions_par_regime if p.montant}
+
+
+@pytest.mark.parametrize("naissance, age", [(1940, 60.0), (1925, 60.0), (1950, 62.0)])
+def test_la_rente_d_une_mere_sans_regime_general_compte_la_majoration_de_duree(
+        s, plafonds, naissance, age):
+    """La durée de la rente compte les « majorations de durée d'assurance
+    prévues aux articles L. 351-4 et L. 351-5 [...] telles qu'elles seraient
+    accordées par l'assurance vieillesse du régime général » (décret
+    n° 98-183, art. 5, 4°, que l'article 7 étend à la rente différée), que la
+    Cnav « impute sur la rente garantie » de l'agent féminin « déjà
+    retraitée au titre du régime spécial » (34/98, § 2121), ou « si
+    l'intéressée n'a jamais cotisé au régime général » (§ 2122) : 8 trimestres
+    par enfant. Mère de deux enfants, trente ans à la chambre (120
+    trimestres), rien ensuite, partie à 60 ans en 2000, ou en 1985 sous la
+    pension supposée égale à la rente, ou à 62 ans en 2012, sous l'âge légal
+    de la loi n° 2010-1330 : 120 + 16 = 136 trimestres sur 150."""
+    debut = min(naissance + 20, 1966)
+    lignes = _annees(STATUT, debut, debut + 29, plafonds)
+    sans = _montants(_d_un_parent(s, plafonds, naissance, lignes, "F", 0, age))[REGIME]
+    avec = _montants(_d_un_parent(s, plafonds, naissance, lignes, "F", 2, age))[REGIME]
+    assert avec / sans == pytest.approx(136 / 120, rel=1e-9)
+
+
+def test_la_majoration_de_duree_d_une_mere_passee_au_regime_general_va_a_sa_pension(s, plafonds):
+    """« [S]oit sur la pension du régime général si l'intéressée a cotisé à ce
+    régime avant ou après le 1er janvier 1998 » (34/98, § 2122) : la rente ne
+    bouge pas, la pension du régime général prend les seize trimestres."""
+    lignes = _annees(STATUT, 1965, 1997, plafonds) + _annees(PRIVE, 1998, 2004, plafonds)
+    sans = _montants(_d_un_parent(s, plafonds, 1945, lignes, "F", 0))
+    avec = _montants(_d_un_parent(s, plafonds, 1945, lignes, "F", 2))
+    assert avec[REGIME] == pytest.approx(sans[REGIME], rel=1e-12)
+    assert avec["regime_general"] > sans["regime_general"]
+
+
+def test_la_majoration_de_dix_pour_cent_pour_trois_enfants(s, plafonds):
+    """« La rente [...] peut être majorée en application [...] des articles
+    L. 351-12 » (décret n° 98-183, art. 5, septième alinéa ; art. 7) ; « La
+    majoration de 10 % pour enfants peut être attribuée dans les conditions du
+    régime général » (34/98). Père de trois enfants, trente ans à la chambre :
+    10 % de sa rente, servis à côté."""
+    lignes = _annees(STATUT, 1960, 1989, plafonds)
+    resultat = _d_un_parent(s, plafonds, 1940, lignes, "H", 3)
+    rente = _montants(resultat)[REGIME]
+    majoration = next(a for a in resultat.avantages_appliques if a.code == "majoration_enfants")
+    assert dict(majoration.par_regime)[REGIME] == pytest.approx(0.10 * rente, rel=1e-9)
