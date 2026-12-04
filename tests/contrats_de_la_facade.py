@@ -698,6 +698,7 @@ class _Table_majorations_enfants:
             naissance,
             date_effet,
             naissances,
+            age_au=None,
     ) -> TrimestresAccordes | None: ...
 
 

@@ -58,6 +58,12 @@ versions:
 - id: ordonnance_de_2002
   statut: lue
   textes:
+  - id: LEGIARTI000006781035
+    article: décret n° 2003-589, article 16
+    en_vigueur: 2003-07-02
+    citation: >-
+      les pensions sont liquidées à nouveau en appliquant les règles des sections 2, 3
+      et 4 du présent décret prévues pour les pensions prenant effet en 2003
   - id: LEGIARTI000006698332
     article: ordonnance n° 2002-411, article 21
     en_vigueur: 2003-01-01
@@ -103,6 +109,15 @@ versions:
       `trimestres_d_education_par_beneficiaire: 7`, que le moteur lit déjà (les aînés
       épuisent les sept trimestres les premiers ; des jumeaux prendraient alors chacun
       le reliquat entier)
+    liquidee_a_nouveau: >-
+      la version se lit aussi au 1er janvier 2003 pour la pension de 1987 à 2002
+      liquidée à nouveau, « en appliquant les règles des sections 2, 3 et 4 du présent
+      décret prévues pour les pensions prenant effet en 2003 » (décret n° 2003-589,
+      article 16, LEGIARTI000006781035 ; l'article 4 est de la section 2). LECTURE
+      RETENUE : l'éducation comptée jusqu'à la date d'effet de la pension, comme la
+      carrière que la liquidation à nouveau relit, et non jusqu'au 1er janvier 2003 ;
+      l'autre lecture donnerait deux trimestres au plus de plus par enfant de moins de
+      quatorze ans à la date d'effet (question au lot de décisions de Gilles)
     parametres:
       trimestres_par_enfant: 8
       services_par_enfant: 8
@@ -168,17 +183,10 @@ approximations:
     (régime général, MSA, indépendants) : celle du régime général passe la première,
     comme entre régimes alignés (R. 173-15), aucun texte de coordination entre les deux
     caisses n'ayant été lu ; et l'enfant au-delà du troisième, que Mayotte refuse, peut
-    recevoir la majoration d'un autre régime aligné de la carrière
+    recevoir la majoration d'un autre régime aligné de la carrière ; à la liquidation
+    à nouveau de 2003, l'enfant que le régime général ne portait pas, faute d'avoir
+    neuf ans, passe à Mayotte
   effet: non mesuré
-- version: [decret_de_1987]
-  ecart: >-
-    la pension de 1987 à 2002 liquidée à nouveau au 1er janvier 2003 (ordonnance,
-    article 21, I) garde la majoration de sa date d'effet, un an par enfant élevé neuf
-    ans, quand les règles de 2003 donneraient un trimestre et un par deux ans
-    d'éducation, sans condition de neuf ans
-  effet: >-
-    non mesuré ; les mères parties de 1987 à 2002, dont la pension de 2003 est sous-
-    estimée de quelques trimestres par enfant au plus
 presomptions:
   enfant_eleve_neuf_ans: >-
     jusqu'en 2002, l'enfant qui a neuf ans à la date d'effet est présumé élevé par sa
@@ -198,6 +206,10 @@ sources:
     La lecture de la limite de sept trimestres de 2003 à 2011 (version
     ordonnance_de_2002, lecture_retenue), au lot de décisions de Gilles.
   - >-
+    La liquidation à nouveau de 2003 : l'éducation comptée jusqu'à la date d'effet ou
+    jusqu'au 1er janvier 2003 (version ordonnance_de_2002, liquidee_a_nouveau), au lot
+    de décisions de Gilles.
+  - >-
     L'article 9 (LEGIARTI000025022551) porte dans l'index une fin au 1er janvier 2028,
     quand le code de la sécurité sociale s'étend à Mayotte : la version
     l351_4_depuis_2012 reste ouverte, à couper à cette date avec la fiche de régime.
@@ -213,11 +225,13 @@ sources:
       architecture/191-mayotte-majoration-enfants/LISEZ-MOI.md des fichiers du projet
     date: 2026-12-04
 textes_sans_effet:
+- {id: LEGIARTI000053354943, en_vigueur: 2026-01-01, motif: "décret n° 2003-589, article 16 récrit : le service des pensions, sans plus rien de la liquidation à nouveau"}
 - {id: LEGIARTI000025022508, en_vigueur: 2012-01-01, motif: "ordonnance n° 2002-411, article 21 : texte inchangé"}
 code:
   javascript: >-
     moteur/js/regimes.js : MajorationsPourEnfants ; moteur/js/droit/compter.js :
-    majorationPourEnfants, MAJORATIONS_DE_DUREE
+    majorationPourEnfants, MAJORATIONS_DE_DUREE ; moteur/js/droit/liquider.js :
+    enfantsLiquidesANouveau
   parametres: >-
     contenu.parametres de chaque version : trimestres_par_enfant, services_par_enfant,
     beneficiaire, fiabilite, age_minimum, enfants_maximum, par_annee_d_education,
@@ -231,6 +245,12 @@ historique:
   2026-12-04 — la majoration de durée pour enfants est servie à Mayotte : le modèle
   n'en accordait aucune, et la mère de trois enfants qui n'avait travaillé que là
   partait sans un trimestre pour eux (action 191, série Mayotte).
+- >-
+  2026-12-04 — la pension de 1987 à 2002 liquidée à nouveau au 1er janvier 2003
+  (ordonnance, article 21, I) prend les trimestres des enfants aux règles de 2003,
+  comme le veut l'article 16 du décret n° 2003-589, qui renvoie à sa section 2, où
+  est l'article 4, l'éducation comptée jusqu'à la date d'effet : elle gardait ceux
+  de sa date d'effet.
 effet: >-
   Toute mère dont la caisse de Mayotte porte les enfants : la règle commande la durée
   d'assurance, donc le taux plein et le prorata de sa pension.

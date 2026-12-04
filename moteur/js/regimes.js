@@ -1841,10 +1841,13 @@ export class MajorationsPourEnfants {
    * qui n'en est pas le bénéficiaire, enfant qui n'a pas l'âge que la version
    * exige, nombre d'enfants qu'elle exige non atteint, enfant au-delà du
    * nombre qu'elle retient au plus. `naissances` sont
-   * celles de tous les enfants nés avant la date d'effet. Voir `par_enfant`
-   * du Python.
+   * celles de tous les enfants nés avant la date d'effet. L'âge des enfants
+   * se lit au jour `ageAu`, la date d'effet sauf pour la pension liquidée à
+   * nouveau, dont la version est celle du jour de la liquidation à nouveau et
+   * l'éducation celle de la date d'effet. Voir `par_enfant` du Python.
    */
-  parEnfant(dispositif, sexe, naissance, dateEffet, naissances) {
+  parEnfant(dispositif, sexe, naissance, dateEffet, naissances, ageAu = null) {
+    ageAu ??= dateEffet;
     const fiche = this._fiches.get(dispositif);
     if (fiche === undefined) {
       return null;
@@ -1861,7 +1864,7 @@ export class MajorationsPourEnfants {
     const parametres = version.parametres;
     const ageMinimum = parametres.age_minimum ?? null;
     const eleve = (jour) => ageMinimum === null
-      || anneesRevolues(jour, dateEffet) >= Number(ageMinimum);
+      || anneesRevolues(jour, ageAu) >= Number(ageMinimum);
     let trimestres = Number(parametres.trimestres_par_enfant);
     let services = Number(parametres.services_par_enfant);
     if ((parametres.trimestres_premier_enfant ?? null) !== null
@@ -1880,7 +1883,7 @@ export class MajorationsPourEnfants {
       services = Number(parametres.services_second_de_deux);
     }
     const neufAns = parametres.eleve_neuf_ans ?? null;
-    if (neufAns !== null && anneesRevolues(naissance, dateEffet) >= Number(neufAns.age)) {
+    if (neufAns !== null && anneesRevolues(naissance, ageAu) >= Number(neufAns.age)) {
       // L'ENFANT ÉLEVÉ NEUF ANS avant seize ans a sa bonification doublée à la
       // CCI de Paris (règlement de 1997, titre A, article 6) : celui qui a neuf
       // ans à la date d'effet. Voir `par_enfant` du Python.
@@ -1892,7 +1895,7 @@ export class MajorationsPourEnfants {
     // 2011, un par période de deux ans (décret n° 2003-589, article 4).
     const pas = Number(parametres.annees_par_trimestre_d_education ?? 1);
     const education = (jour) => Math.min(Number(parametres.trimestres_par_enfant),
-      1 + Math.floor(anneesRevolues(jour, dateEffet) / pas)) - 1;
+      1 + Math.floor(anneesRevolues(jour, ageAu) / pas)) - 1;
     if (parametres.par_annee_d_education) {
       trimestres = Math.min(trimestres, 1 + education(naissance));
       services = Math.min(services, trimestres);

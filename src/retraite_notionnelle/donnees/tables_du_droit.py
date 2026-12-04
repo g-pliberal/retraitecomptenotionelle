@@ -992,7 +992,8 @@ class MajorationsPourEnfants:
         return {fiche["id"]: fiche for fiche in self._fiches.values()}
 
     def par_enfant(self, dispositif: str, sexe: str, naissance: str, date_effet: str,
-                   naissances: list[str] | tuple[str, ...]) -> TrimestresAccordes | None:
+                   naissances: list[str] | tuple[str, ...],
+                   age_au: str | None = None) -> TrimestresAccordes | None:
         """Ce que le dispositif accorde pour un enfant né ce jour (AAAA-MM-JJ),
         à une pension qui prend effet à ``date_effet``.
 
@@ -1014,6 +1015,9 @@ class MajorationsPourEnfants:
         fiche = self._fiches.get(dispositif)
         if fiche is None:
             return None
+        # L'âge des enfants se lit au jour ``age_au``, la date d'effet sauf
+        # pour la pension liquidée à nouveau (voir ``parEnfant``).
+        age_au = date_effet if age_au is None else age_au
         situation = {"enfant.naissance": naissance, "liquidation.date_effet": date_effet}
         version = versions.applicable(
             fiche, {nom: situation[nom] for nom in fiche["dates_qui_decident"]})
@@ -1024,7 +1028,7 @@ class MajorationsPourEnfants:
 
         def eleve(jour: str) -> bool:
             return (age_minimum is None
-                    or chronologie.annees_revolues(jour, date_effet) >= int(age_minimum))
+                    or chronologie.annees_revolues(jour, age_au) >= int(age_minimum))
 
         trimestres = int(parametres["trimestres_par_enfant"])
         services = int(parametres["services_par_enfant"])
@@ -1047,7 +1051,7 @@ class MajorationsPourEnfants:
             services = int(parametres["services_second_de_deux"])
         neuf_ans = parametres.get("eleve_neuf_ans")
         if (neuf_ans is not None
-                and chronologie.annees_revolues(naissance, date_effet) >= int(neuf_ans["age"])):
+                and chronologie.annees_revolues(naissance, age_au) >= int(neuf_ans["age"])):
             # L'ENFANT ÉLEVÉ NEUF ANS avant seize ans a sa bonification doublée
             # à la CCI de Paris (règlement de 1997, titre A, article 6) :
             # celui qui a neuf ans à la date d'effet.
@@ -1061,7 +1065,7 @@ class MajorationsPourEnfants:
 
         def education(jour: str) -> int:
             return min(int(parametres["trimestres_par_enfant"]),
-                       1 + chronologie.annees_revolues(jour, date_effet) // pas) - 1
+                       1 + chronologie.annees_revolues(jour, age_au) // pas) - 1
 
         if parametres.get("par_annee_d_education"):
             trimestres = min(trimestres, 1 + education(naissance))

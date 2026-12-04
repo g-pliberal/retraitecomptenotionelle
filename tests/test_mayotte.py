@@ -1814,3 +1814,46 @@ def test_le_jumeau_python_lit_l_autre_lecture_de_la_limite_de_sept():
     assert [trimestres(jour, nes) for jour in nes] == [8, 1, 1]
     nes = ["1998-01-01", "2000-01-01"]
     assert [trimestres(jour, nes) for jour in nes] == [7, 2]
+
+
+def _a_nouveau(simulateur, naissances, avant=()):
+    """La pension de Mayotte liquidée à nouveau au 1er janvier 2003 : née en
+    janvier 1938, ``avant`` des années de salariée en métropole, 28 trimestres
+    à Mayotte de 1987 à 1993, partie à soixante ans le 1er février 1998."""
+    lignes = [AnneeCarriere(annee=annee, revenu=20_000.0, affiliation="salarie_prive_non_cadre",
+                            trimestres_valides=4) for annee in avant]
+    lignes += [AnneeCarriere(annee=annee, revenu=6_000.0, affiliation=STATUT,
+                             trimestres_valides=4) for annee in range(1987, 1994)]
+    carriere = Carriere.depuis_lignes(
+        1938, "F", lignes, age_liquidation=60, mois_naissance=1, jour_naissance=15,
+        nombre_enfants=len(naissances), naissances_enfants=naissances)
+    assert date_d_effet(carriere) == "1998-02-01"
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    return _mayotte(resultat.pensions_par_regime).liquidee_a_nouveau
+
+
+def test_liquidee_a_nouveau_en_2003_la_pension_prend_les_enfants_aux_regles_de_2003(simulateur):
+    """Mère d'enfants nés en 1975, 1980 et 1990. En 1998, un an pour chacun
+    des deux aînés (décret n° 87-175, article 5), le cadet n'ayant pas neuf
+    ans : 36 trimestres. Liquidée à nouveau au 1er janvier 2003 « en
+    appliquant les règles des sections 2, 3 et 4 du présent décret prévues
+    pour les pensions prenant effet en 2003 » (décret n° 2003-589, article 16,
+    l'article 4 étant de la section 2) : 1 + 7, 1 + 7 et, pour le cadet de
+    huit ans à la date d'effet, 1 + 4, l'éducation comptée jusqu'à la date
+    d'effet (lecture retenue de la fiche) ; 28 + 21 = 49 trimestres sur 64.
+    Le modèle gardait les 36 de 1998."""
+    sans = _a_nouveau(simulateur, ())
+    avec = _a_nouveau(simulateur, ("1975-01-01", "1980-01-01", "1990-01-01"))
+    assert avec[0] == sans[0] == "2003-01-01"
+    assert avec[1] == pytest.approx(sans[1] * 49 / 28, rel=1e-9)
+
+
+def test_liquidee_a_nouveau_les_enfants_du_regime_general_y_restent(simulateur):
+    """Salariée en métropole de 1960 à 1986 : le régime général porte les
+    deux aînés en 1998 (L. 351-4, l'enfant élevé neuf ans), et les garde ;
+    le cadet de huit ans, que personne ne portait, reçoit à Mayotte en 2003
+    ses 1 + 4 trimestres : 33 sur 64."""
+    metropole = range(1960, 1987)
+    sans = _a_nouveau(simulateur, (), avant=metropole)
+    avec = _a_nouveau(simulateur, ("1975-01-01", "1980-01-01", "1990-01-01"), avant=metropole)
+    assert avec[1] == pytest.approx(sans[1] * 33 / 28, rel=1e-9)

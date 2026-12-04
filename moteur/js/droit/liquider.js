@@ -1462,7 +1462,8 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
     const aNouveau = periode.liquidee_a_nouveau_le
       ? liquideeANouveau(moteur, code, carriere, periode.liquidee_a_nouveau_le,
         trimestres, trimestresRegime, ageLiquidation, avpf, membres,
-        contexte === null || !contexte.neutralise("avantages_non_contributifs"))
+        contexte === null || !contexte.neutralise("avantages_non_contributifs"),
+        durees.enfants)
       : null;
     pensions.push({
       regime: code,
@@ -3517,6 +3518,9 @@ export function moyenneSelonLaRegle(regle, valeurs, trimestres, validantes, nomb
  * (`faireVivre`) compare ce montant à la pension servie ce jour-là, et sert
  * le plus fort.
  *
+ * Les trimestres des enfants sont ceux de 2003, l'article 4 du décret étant de
+ * sa section 2 : voir `enfantsLiquidesANouveau`.
+ *
  * Le taux plein seul : la pension d'avant 2003 s'ouvrait à cinquante-cinq ans
  * avec 120 trimestres, à soixante sinon (décret n° 87-175, articles 2 et 27),
  * ce qui la met au taux plein de 2003, soixante ans ou 64 trimestres. Le
@@ -3524,10 +3528,18 @@ export function moyenneSelonLaRegle(regle, valeurs, trimestres, validantes, nomb
  * (`liquidation_ouverte`), n'est pas liquidé à nouveau.
  */
 export function liquideeANouveau(moteur, code, carriere, le, trimestres, trimestresRegime,
-  ageLiquidation, avpf, membres, avecMinimum = true) {
+  ageLiquidation, avpf, membres, avantagesNonContributifs = true, enfants = null) {
   const nouvelle = moteur.catalogue.obtenir(code).aLaDate(le);
   if (nouvelle === null) {
     return null;
+  }
+  if (avantagesNonContributifs) {
+    // Ajouté à une durée déjà bornée à la date d'effet : sans effet, la
+    // proratisation de 2003 (64) étant sous la borne de 1987 (120), et
+    // l'écart jamais négatif dans la lecture par enfant.
+    const ecart = enfantsLiquidesANouveau(moteur, code, carriere, nouvelle, le, enfants);
+    trimestres += ecart;
+    trimestresRegime += ecart;
   }
   const [requis] = ouvrir.dureeRequise(moteur, nouvelle, carriere);
   if (trimestres < requis && ageLiquidation < ouvrir.ageTauxPlein(moteur, nouvelle, carriere)) {
@@ -3546,7 +3558,7 @@ export function liquideeANouveau(moteur, code, carriere, le, trimestres, trimest
   // Le minimum de Mayotte compte parmi « les règles établies par le présent
   // titre » (article 14) : la pension liquidée à nouveau y est portée.
   const regle = regleDuMinimumDeMayotte(nouvelle);
-  if (avecMinimum && regle !== null) {
+  if (avantagesNonContributifs && regle !== null) {
     const minimum = minimumDeMayotte(moteur, regle, annee, Number(le.slice(5, 7)),
       trimestresRegime, proratisation);
     if (minimum !== null) {
@@ -3554,6 +3566,37 @@ export function liquideeANouveau(moteur, code, carriere, le, trimestres, trimest
     }
   }
   return [le, montant];
+}
+
+/**
+ * Ce que les règles du jour `le` changent aux trimestres des enfants que le
+ * régime `code` accordait à sa date d'effet : la pension de Mayotte de 1987 à
+ * 2002, liquidée à nouveau au 1er janvier 2003 « en appliquant les règles des
+ * sections 2, 3 et 4 du présent décret prévues pour les pensions prenant
+ * effet en 2003 » (décret n° 2003-589, article 16), prend ceux de l'article 4,
+ * de sa section 2 : un trimestre à la naissance, un par deux ans d'éducation,
+ * sans condition de neuf ans. L'éducation est celle qui est accomplie à la
+ * date d'effet, comme la carrière que la liquidation à nouveau relit (lecture
+ * retenue de la fiche `enfants_mayotte`). Chaque enfant né avant la date
+ * d'effet compte, hors ceux qu'un autre régime portait ; `enfants` est la
+ * majoration de la date d'effet (`majorationPourEnfants`).
+ */
+function enfantsLiquidesANouveau(moteur, code, carriere, nouvelle, le, enfants) {
+  const dispositif = "enfants_mayotte";
+  if (!(nouvelle.avantages_non_contributifs ?? []).includes(dispositif)) {
+    return 0;
+  }
+  const effet = dateDEffet(carriere);
+  const nes = carriere.naissancesDesEnfants.filter(([, naissance]) => naissance < effet);
+  const ouverts = enfants === null ? [] : enfants.enfants;
+  const ailleurs = new Set(ouverts.filter((o) => o.regime !== code).map((o) => o.enfant));
+  const avant = ouverts.filter((o) => o.regime === code)
+    .reduce((somme, o) => somme + o.trimestres, 0);
+  const jours = nes.map(([, naissance]) => naissance);
+  const apres = nes.filter(([enfant]) => !ailleurs.has(enfant))
+    .reduce((somme, [, naissance]) => somme + (moteur.majorationsEnfants.parEnfant(
+      dispositif, carriere.sexe, naissance, le, jours, effet)?.trimestres ?? 0), 0);
+  return apres - avant;
 }
 
 /**
