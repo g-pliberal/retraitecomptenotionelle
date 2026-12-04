@@ -768,3 +768,71 @@ def test_l_avantage_ne_depasse_pas_le_traitement(s):
     avantage = _avantage(s.scenario_actuel.calculer(carriere))
     assert _annuel(avantage) == pytest.approx(16918.11, abs=0.05)
     assert "ramené au traitement" in avantage.detail
+
+
+# Le maître dont le contrat est résilié pour une invalidité « résultant de
+# l'exercice de ses fonctions » (décret n° 78-252, articles 4 et 4-1, puis
+# R. 914-114 et R. 914-133 du code de l'éducation), depuis les faits
+# générateurs du 1er septembre 2005, « a également droit à une rente viagère
+# d'invalidité cumulable avec les avantages de retraite ». Son montant est
+# « une fraction du traitement afférent au dernier indice détenu », « égale au
+# pourcentage d'invalidité », la part du traitement au-delà de l'indice
+# majoré 681 revalorisé ne comptant que pour le tiers ; « ajoutée aux
+# avantages temporaires de retraite », elle ne peut porter le revenu total
+# au-delà de ce traitement (article 4-1, puis R. 914-134). Les 60 %
+# « rémunérables » de la phrase qui suit celle de l'attentat ne visent que son
+# relèvement, comme dans L. 28 du code des pensions, que l'article recopie et
+# qui sert la rente à tout taux. Le modèle la sert, pour cette étape, pendant
+# l'avantage temporaire.
+
+RENTE = "retrep_rente_d_invalidite"
+
+
+def _rente(resultat):
+    servies = [p for p in resultat.prestations_temporaires if p.code == RENTE]
+    return servies[0] if servies else None
+
+
+def _imputable(s, naissance: int, age: float, taux: float = 70):
+    return Carriere.depuis_parcours(
+        annee_naissance=naissance, sexe="F", metiers=[Metier(MAITRE, 25.0, 1.0)],
+        age_liquidation=age, macro=s.macro, mois_naissance=1, jour_naissance=15,
+        invalidite={"pension": None, "inaptitude": False,
+                    "radiation": {"age": age, "imputable": True, "taux": taux}})
+
+
+def test_la_rente_comble_l_avantage_jusqu_au_traitement(s):
+    # Née en janvier 1960, radiée à 50 ans en février 2010 pour une invalidité
+    # de service de 70 % : son traitement, 2 864,99 € × 12 = 34 379,88 €, sous
+    # l'indice 681 revalorisé, compte entier ; la rente, 70 % de lui, soit
+    # 24 065,92 €, ne peut porter l'avantage, 17 189,94 € (la moitié du
+    # traitement), au-delà du traitement : 17 189,94 € pendant l'avantage.
+    resultat = s.scenario_actuel.calculer(_imputable(s, 1960, 50.0))
+    avantage, rente = _avantage(resultat), _rente(resultat)
+    assert rente is not None, resultat.prestations_temporaires
+    assert (rente.debut, rente.fin) == (avantage.debut, avantage.fin)
+    assert _annuel(rente) == pytest.approx(34379.88 / 2, abs=0.05)
+    assert "24 065,92" in rente.detail or "24065.92" in rente.detail, rente.detail
+    assert _annuel(avantage) + _annuel(rente) == pytest.approx(34379.88, abs=0.05)
+
+
+def test_sans_imputabilite_au_service_aucune_rente(s):
+    assert _rente(s.scenario_actuel.calculer(_radiee(s, 1960, 50.0))) is None
+
+
+def test_a_50_pour_cent_la_rente_entiere_sous_le_traitement(s):
+    # Relecture sur Fable 5.2. La même, invalide de service à 50 % : son
+    # avantage n'est pas relevé, 16 085,40 € ; sa rente, 50 % de 34 379,88 €,
+    # soit 17 189,94 €, laisse le total, 33 275,34 €, sous le traitement :
+    # servie entière.
+    resultat = s.scenario_actuel.calculer(_imputable(s, 1960, 50.0, taux=50))
+    assert _annuel(_avantage(resultat)) == pytest.approx(16085.40, abs=0.05)
+    assert _annuel(_rente(resultat)) == pytest.approx(34379.88 / 2, abs=0.05)
+    assert "ramenée" not in _rente(resultat).detail
+
+
+def test_avant_septembre_2005_aucune_rente(s):
+    # Radiée en août 2005 : le fait générateur précède le décret n° 2005-1404 ;
+    # en novembre 2005, la rente est due.
+    assert _rente(s.scenario_actuel.calculer(_imputable(s, 1950, 55.5))) is None
+    assert _rente(s.scenario_actuel.calculer(_imputable(s, 1950, 55.75))) is not None

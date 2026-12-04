@@ -48,13 +48,17 @@
  * trimestres à échoir » jusqu'au taux plein (décret n° 78-252, article 4-3,
  * puis R. 914-135) : ceux de sa durée au régime général. Son avantage vaut au
  * moins la moitié de son traitement dès 60 % d'invalidité, et jamais plus que
- * ce traitement (article 4-4, puis R. 914-136).
+ * ce traitement (article 4-4, puis R. 914-136). Celui dont l'invalidité est
+ * imputable au service a une rente viagère d'invalidité, servie pendant
+ * l'avantage, qui ne porte pas le total au-delà du traitement (article 4-1,
+ * puis R. 914-133 et R. 914-134 ; `prestationDeLaRente`).
  *
  * Ce que ce module ne lit pas encore : les services d'instituteur titulaire du
  * public et ceux du premier degré hors échelle qui complètent les quinze ans
  * jusqu'en 2006, la limite d'âge minorée de R. 914-128, la condition des six
- * mois sur l'indice du traitement de l'invalide, sa rente viagère et la
- * majoration pour tierce personne (R. 914-133, R. 914-134 et R. 914-136), les
+ * mois sur l'indice du traitement de l'invalide, sa rente viagère au-delà de
+ * l'avantage, celle du maître qui n'en a pas, et la majoration pour tierce
+ * personne (R. 914-133, R. 914-134 et R. 914-136), les
  * trimestres à échoir dans les complémentaires, l'inaptitude de
  * plein droit du titulaire d'un avantage servi pour invalidité (lettre
  * ministérielle du 29 avril 2013), la majoration de D. 351-1-4,
@@ -96,6 +100,9 @@ const ENSEIGNANT_DU_PUBLIC = "fonctionnaire_etat";
 
 /** Le code de la prestation temporaire que le résultat porte. */
 export const CODE_DE_L_AVANTAGE = "retrep_avantage_temporaire";
+
+/** Le code de la rente viagère d'invalidité, servie pendant l'avantage. */
+export const CODE_DE_LA_RENTE = "retrep_rente_d_invalidite";
 
 /**
  * Les régimes dont l'avantage reprend la liquidation : le régime général et
@@ -700,6 +707,15 @@ export function prestation(moteur, carriere, _sortie = null) {
     return null;
   }
   const { brut, montant, borne, detail } = chiffrer(moteur, carriere, avantage);
+  return pendantLAvantage(CODE_DE_L_AVANTAGE, avantage, montant,
+    borne ? 1.0 : 1.0 - avantage.minoration, borne ? montant : brut, detail);
+}
+
+/**
+ * Une prestation servie chaque mois de l'avantage, à la mensualité de
+ * `montant` par an, en euros du départ.
+ */
+function pendantLAvantage(code, avantage, montant, taux, base, detail) {
   const mois = avantage.fin.rang - avantage.debut.rang;
   const mensualite = montant / 12;
   const parAnnee = new Map();
@@ -709,12 +725,58 @@ export function prestation(moteur, carriere, _sortie = null) {
   }
   const annuites = [...parAnnee.entries()].sort((a, b) => a[0] - b[0]);
   return {
-    code: CODE_DE_L_AVANTAGE, regime: "retrep", version: avantage.version,
+    code, regime: "retrep", version: avantage.version,
     debut: avantage.debut, fin: avantage.fin, mois,
-    paliers: [{
-      du: avantage.debut, au: avantage.fin.plusMois(-1),
-      taux: borne ? 1.0 : 1.0 - avantage.minoration, base: borne ? montant : brut, mensualite,
-    }],
+    paliers: [{ du: avantage.debut, au: avantage.fin.plusMois(-1), taux, base, mensualite }],
     annuites, total: mensualite * mois, detail,
   };
+}
+
+/**
+ * La rente viagère d'invalidité du maître dont le contrat est résilié pour une
+ * invalidité imputable au service (décret n° 78-252, articles 4 et 4-1, puis
+ * R. 914-114, R. 914-133 et R. 914-134), depuis les faits générateurs du
+ * 1er septembre 2005 (`rente_viagere_d_invalidite`) : le taux d'invalidité, à
+ * tout taux, du traitement de l'invalide (les 60 % « rémunérables » du texte
+ * ne visent que le relèvement de l'attentat, comme dans L. 28 du code des
+ * pensions qu'il recopie), la part au-delà de l'indice majoré
+ * 681 revalorisé comptant pour le tiers et rien au-delà de dix fois cet
+ * indice (`invalidite.renteViagereDInvalidite`). « Ajoutée aux avantages
+ * temporaires de retraite », elle ne porte pas le revenu au-delà du
+ * traitement. Servie ici pendant l'avantage, en prestation temporaire ; la
+ * rente servie à vie après lui n'est pas encore comptée. null sans elle.
+ */
+export function prestationDeLaRente(moteur, carriere, _sortie = null) {
+  const avantage = examiner(moteur, carriere);
+  if (avantage === null) {
+    return null;
+  }
+  const regle = version(moteur, carriere)?.parametres?.rente_viagere_d_invalidite;
+  const radiation = carriere.radiationPourInvalidite;
+  if (regle === undefined || radiation === null || radiation === undefined
+      || !radiation.imputable || radiation.taux === null
+      || premierJour(radiation.date) < String(regle.depuis)) {
+    return null;
+  }
+  const traitement = traitementDeLInvalide(moteur, carriere);
+  if (traitement === null) {
+    return null;
+  }
+  const valeur = moteur.minimumGaranti.valeurDUnIndice(Number(regle.indice_du_seuil),
+    carriere.anneeLiquidation);
+  const seuil = valeur !== null ? valeur[0] : traitement;
+  const taux = Number(radiation.taux) / 100;
+  const rente = invalidite.renteViagereDInvalidite(traitement, taux, seuil);
+  const { montant: servi } = chiffrer(moteur, carriere, avantage);
+  const montant = Math.min(rente, Math.max(0.0, traitement - servi));
+  if (montant <= 0) {
+    return null;
+  }
+  const detail = `rente viagère d'invalidité (${avantage.version}) : ${Number(radiation.taux)} % `
+    + `du traitement de ${traitement.toFixed(2)} € (seuil de l'indice `
+    + `${Number(regle.indice_du_seuil)} : ${seuil.toFixed(2)} €), ${rente.toFixed(2)} €`
+    + (montant < rente ? `, ramenée à ${montant.toFixed(2)} €, ce que l'avantage de `
+      + `${servi.toFixed(2)} € laisse sous le traitement` : "")
+    + `, servie avec l'avantage du ${avantage.debut} au ${avantage.fin}`;
+  return pendantLAvantage(CODE_DE_LA_RENTE, avantage, montant, 1.0, montant, detail);
 }

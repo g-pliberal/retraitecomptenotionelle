@@ -29800,6 +29800,7 @@ null
 "dispenses_d_age":{"cas":["incapacite_permanente","trois_enfants","conjoint_infirme_de_la_femme"],"incapacite_sans_duree_de_services":true},
 "minimum_de_l_invalide":{"depuis":"2005-09-01","part_du_traitement":0.5,"taux_d_invalidite":60},
 "pension_d_invalidite_deduite":true,
+"rente_viagere_d_invalidite":{"depuis":"2005-09-01","indice_du_seuil":681},
 "services_requis_ans":15,
 "trimestres_a_echoir_de_l_invalide":{"depuis":"2005-09-01"},
 "trimestres_de_proratisation":160
@@ -29815,6 +29816,7 @@ null
 "dispenses_d_age":{"cas":["incapacite_permanente","trois_enfants","conjoint_infirme"],"incapacite_sans_duree_de_services":true},
 "minimum_de_l_invalide":{"depuis":"2005-09-01","part_du_traitement":0.5,"taux_d_invalidite":60},
 "minoration":"enseignant_titulaire_du_public",
+"rente_viagere_d_invalidite":{"depuis":"2005-09-01","indice_du_seuil":681},
 "services_requis_ans":15,
 "trimestres_a_echoir_de_l_invalide":{"depuis":"2005-09-01"}
 },
@@ -29846,6 +29848,7 @@ null
 "dispenses_d_age":{"cas":["incapacite_permanente","trois_enfants","conjoint_infirme"],"incapacite_sans_duree_de_services":true},
 "minimum_de_l_invalide":{"depuis":"2005-09-01","part_du_traitement":0.5,"taux_d_invalidite":60},
 "minoration":"enseignant_titulaire_du_public",
+"rente_viagere_d_invalidite":{"depuis":"2005-09-01","indice_du_seuil":681},
 "services_instituteurs_par_liquidation":[
 {"ans":15,"liquidations_depuis":"2011-07-01","mois":4},
 {"ans":15,"liquidations_depuis":"2012-01-01","mois":8},
@@ -29867,6 +29870,7 @@ null
 "dispenses_d_age":{"cas":["incapacite_permanente","trois_enfants","conjoint_infirme"],"incapacite_sans_duree_de_services":true},
 "minimum_de_l_invalide":{"depuis":"2005-09-01","part_du_traitement":0.5,"taux_d_invalidite":60},
 "minoration":"enseignant_titulaire_du_public",
+"rente_viagere_d_invalidite":{"depuis":"2005-09-01","indice_du_seuil":681},
 "services_requis_ans":15,
 "trimestres_a_echoir_de_l_invalide":{"depuis":"2005-09-01"}
 },
@@ -29880,6 +29884,7 @@ null
 "dispenses_d_age":{"cas":["incapacite_permanente","trois_enfants","conjoint_infirme"],"incapacite_sans_duree_de_services":true},
 "minimum_de_l_invalide":{"depuis":"2005-09-01","part_du_traitement":0.5,"taux_d_invalidite":60},
 "minoration":"enseignant_titulaire_du_public",
+"rente_viagere_d_invalidite":{"depuis":"2005-09-01","indice_du_seuil":681},
 "services_requis_ans":15,
 "trimestres_a_echoir_de_l_invalide":{"depuis":"2005-09-01"}
 },

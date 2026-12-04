@@ -619,6 +619,21 @@ versions:
     en_vigueur: 2005-11-16
     citation: "Lorsque le maître ou documentaliste est atteint d'une invalidité d'un taux au moins égal à 60 %, le montant des avantages temporaires de retraite rémunérant les services prévus aux articles 4-1 et 4-2 ne peut être inférieur à 50 % du traitement afférent à l'indice détenu dans l'échelle de rémunération depuis six mois au moins avant la mise en congé ou la cessation d'activité. […] En aucun cas, le montant total des prestations accordées au maître ou documentaliste invalide ne peut excéder le montant du traitement afférent à l'indice détenu dans l'échelle de rémunération depuis six mois au moins avant la mise en congé ou la cessation d'activité."
     lu_le: 2026-12-04
+  - id: LEGIARTI000006441864
+    article: décret n° 78-252, article 4-1, rédaction du décret n° 2005-1404
+    en_vigueur: 2005-11-16
+    citation: "Le maître ou documentaliste a également droit à une rente viagère d'invalidité cumulable avec les avantages de retraite rémunérant les services ou avec la pension de vieillesse."
+    lu_le: 2026-12-04
+  - id: LEGIARTI000006441864
+    article: décret n° 78-252, article 4-1, rédaction du décret n° 2005-1404
+    en_vigueur: 2005-11-16
+    citation: "Le montant de la rente d'invalidité est fixé à une fraction du traitement afférent au dernier indice détenu dans l'échelle de rémunération avant la mise en congé ou la cessation d'activité. Cette fraction est égale au pourcentage d'invalidité."
+    lu_le: 2026-12-04
+  - id: LEGIARTI000006441864
+    article: décret n° 78-252, article 4-1, rédaction du décret n° 2005-1404
+    en_vigueur: 2005-11-16
+    citation: "La rente d'invalidité ajoutée aux avantages temporaires de retraite ne peut faire bénéficier le titulaire d'un revenu total supérieur à celui qu'il aurait perçu sur la base du traitement afférent à l'indice détenu dans l'échelle de rémunération avant la mise en congé ou la cessation d'activité."
+    lu_le: 2026-12-04
   bornes:
     liquidation.date_effet: [2005-01-01, 2006-07-29]
   contenu:
@@ -635,6 +650,9 @@ versions:
         depuis: '2005-09-01'
         taux_d_invalidite: 60
         part_du_traitement: 0.5
+      rente_viagere_d_invalidite:
+        depuis: '2005-09-01'
+        indice_du_seuil: 681
       pension_d_invalidite_deduite: true
       trimestres_de_proratisation: 160
     borne: >-
@@ -662,6 +680,17 @@ versions:
       4-4, puis R. 914-136 ; `minimum_de_l_invalide`) : le moteur lit le traitement de la
       dernière année de service, ramené à l'année et au temps complet, sans la condition
       des six mois sur l'indice
+      ; depuis les mêmes faits générateurs, le maître dont le contrat est résilié pour
+      une invalidité imputable au service « a également droit à une rente viagère
+      d'invalidité » : « une fraction du traitement afférent au dernier indice détenu »,
+      égale au taux d'invalidité, la part au-delà de l'indice majoré 681 revalorisé
+      comptant pour le tiers, qui « ajoutée aux avantages temporaires de retraite » ne
+      porte pas le revenu au-delà de ce traitement, à tout taux d'invalidité : les 60 %
+      « rémunérables » ne conditionnent que le relèvement de l'attentat qui les précède,
+      comme dans L. 28 du code des pensions qu'il recopie (article 4-1, puis R. 914-133
+      et R. 914-134 ; `rente_viagere_d_invalidite`) : le moteur la sert pendant
+      l'avantage, sous ce plafond ; la rente servie à vie après lui n'est pas encore
+      comptée
     fin_du_service: le taux plein du régime général (articles 5 et 8)
     reversion: celle des articles 8-1 à 8-3, inchangés
   exemples: aucun trouvé
@@ -825,6 +854,16 @@ versions:
     en_vigueur: 2008-12-29
     citation: "Lorsque le maître est atteint d'une invalidité d'un taux au moins égal à 60 %, le montant des avantages temporaires de retraite versés au titre des droits ouverts en application des articles R. 914-115 et R. 914-133 ne peut être inférieur à 50 % du traitement afférent à l'indice détenu dans l'échelle de rémunération depuis six mois au moins avant la mise en congé ou la cessation d'activité. […] En aucun cas le montant total des prestations accordées au maître invalide ne peut excéder le montant du traitement afférent à l'indice détenu dans l'échelle de rémunération depuis six mois au moins avant la mise en congé ou la cessation d'activité."
     lu_le: 2026-12-04
+  - id: LEGIARTI000020055796
+    article: R. 914-133 du code de l'éducation
+    en_vigueur: 2008-12-29
+    citation: "Le maître a également droit à une rente viagère d'invalidité cumulable avec les avantages de retraite rémunérant les services ou avec la pension de vieillesse."
+    lu_le: 2026-12-04
+  - id: LEGIARTI000020055792
+    article: R. 914-134 du code de l'éducation
+    en_vigueur: 2008-12-29
+    citation: "Le montant de la rente d'invalidité est fixé à une fraction du traitement afférent au dernier indice détenu dans l'échelle de rémunération avant la mise en congé ou la cessation d'activité. Cette fraction est égale au pourcentage d'invalidité."
+    lu_le: 2026-12-04
   bornes:
     liquidation.date_effet: [2006-07-29, 2011-07-01]
   contenu:
@@ -841,6 +880,9 @@ versions:
         depuis: '2005-09-01'
         taux_d_invalidite: 60
         part_du_traitement: 0.5
+      rente_viagere_d_invalidite:
+        depuis: '2005-09-01'
+        indice_du_seuil: 681
       minoration: enseignant_titulaire_du_public
     borne: >-
       le décret n° 2006-933, publié au Journal officiel du 29 juillet 2006 et en vigueur ce
@@ -875,6 +917,17 @@ versions:
       4-4, puis R. 914-136 ; `minimum_de_l_invalide`) : le moteur lit le traitement de la
       dernière année de service, ramené à l'année et au temps complet, sans la condition
       des six mois sur l'indice
+      ; depuis les mêmes faits générateurs, le maître dont le contrat est résilié pour
+      une invalidité imputable au service « a également droit à une rente viagère
+      d'invalidité » : « une fraction du traitement afférent au dernier indice détenu »,
+      égale au taux d'invalidité, la part au-delà de l'indice majoré 681 revalorisé
+      comptant pour le tiers, qui « ajoutée aux avantages temporaires de retraite » ne
+      porte pas le revenu au-delà de ce traitement, à tout taux d'invalidité : les 60 %
+      « rémunérables » ne conditionnent que le relèvement de l'attentat qui les précède,
+      comme dans L. 28 du code des pensions qu'il recopie (article 4-1, puis R. 914-133
+      et R. 914-134 ; `rente_viagere_d_invalidite`) : le moteur la sert pendant
+      l'avantage, sous ce plafond ; la rente servie à vie après lui n'est pas encore
+      comptée
     minoration: >-
       quand la durée d'assurance tous régimes est inférieure à celle qu'il faudrait à « un
       enseignant titulaire du public né la même année » pour le pourcentage maximum (L. 13
@@ -1009,6 +1062,9 @@ versions:
         depuis: '2005-09-01'
         taux_d_invalidite: 60
         part_du_traitement: 0.5
+      rente_viagere_d_invalidite:
+        depuis: '2005-09-01'
+        indice_du_seuil: 681
       minoration: enseignant_titulaire_du_public
       age_ouverture_par_naissance:
       - {nes_depuis: null, ans: 60, mois: 0}
@@ -1067,6 +1123,17 @@ versions:
       4-4, puis R. 914-136 ; `minimum_de_l_invalide`) : le moteur lit le traitement de la
       dernière année de service, ramené à l'année et au temps complet, sans la condition
       des six mois sur l'indice
+      ; depuis les mêmes faits générateurs, le maître dont le contrat est résilié pour
+      une invalidité imputable au service « a également droit à une rente viagère
+      d'invalidité » : « une fraction du traitement afférent au dernier indice détenu »,
+      égale au taux d'invalidité, la part au-delà de l'indice majoré 681 revalorisé
+      comptant pour le tiers, qui « ajoutée aux avantages temporaires de retraite » ne
+      porte pas le revenu au-delà de ce traitement, à tout taux d'invalidité : les 60 %
+      « rémunérables » ne conditionnent que le relèvement de l'attentat qui les précède,
+      comme dans L. 28 du code des pensions qu'il recopie (article 4-1, puis R. 914-133
+      et R. 914-134 ; `rente_viagere_d_invalidite`) : le moteur la sert pendant
+      l'avantage, sous ce plafond ; la rente servie à vie après lui n'est pas encore
+      comptée
     minoration: >-
       celle de la version decret_de_2006 (R. 914-125, rédaction de 2008), que L. 914-1-1
       étend à la majoration « dans les mêmes conditions que pour les maîtres titulaires » ;
@@ -1178,6 +1245,9 @@ versions:
         depuis: '2005-09-01'
         taux_d_invalidite: 60
         part_du_traitement: 0.5
+      rente_viagere_d_invalidite:
+        depuis: '2005-09-01'
+        indice_du_seuil: 681
       minoration: enseignant_titulaire_du_public
     borne: >-
       le décret n° 2012-1023, publié au Journal officiel du 6 septembre 2012, « entre en
@@ -1289,6 +1359,9 @@ versions:
         depuis: '2005-09-01'
         taux_d_invalidite: 60
         part_du_traitement: 0.5
+      rente_viagere_d_invalidite:
+        depuis: '2005-09-01'
+        indice_du_seuil: 681
       minoration: enseignant_titulaire_du_public
     borne: >-
       les pensions « prenant effet à compter du 1er septembre 2023 » (décret n° 2023-435,
@@ -1313,6 +1386,17 @@ versions:
       4-4, puis R. 914-136 ; `minimum_de_l_invalide`) : le moteur lit le traitement de la
       dernière année de service, ramené à l'année et au temps complet, sans la condition
       des six mois sur l'indice
+      ; depuis les mêmes faits générateurs, le maître dont le contrat est résilié pour
+      une invalidité imputable au service « a également droit à une rente viagère
+      d'invalidité » : « une fraction du traitement afférent au dernier indice détenu »,
+      égale au taux d'invalidité, la part au-delà de l'indice majoré 681 revalorisé
+      comptant pour le tiers, qui « ajoutée aux avantages temporaires de retraite » ne
+      porte pas le revenu au-delà de ce traitement, à tout taux d'invalidité : les 60 %
+      « rémunérables » ne conditionnent que le relèvement de l'attentat qui les précède,
+      comme dans L. 28 du code des pensions qu'il recopie (article 4-1, puis R. 914-133
+      et R. 914-134 ; `rente_viagere_d_invalidite`) : le moteur la sert pendant
+      l'avantage, sous ce plafond ; la rente servie à vie après lui n'est pas encore
+      comptée
     minoration: >-
       celle des versions précédentes, avec l'âge d'annulation de la décote de L. 14 bis du
       code des pensions (R. 914-125)
@@ -1551,9 +1635,10 @@ textes_a_rattacher:
 - reference: >-
     R. 914-133, R. 914-134 et R. 914-136 du code de l'éducation (décret n° 78-252,
     articles 4-1 et 4-4, pour les faits générateurs du 1er septembre 2005) : la rente
-    viagère d'invalidité imputable au service et la majoration pour tierce personne ;
-    les trimestres à échoir de R. 914-135 sont lus depuis le 4 décembre 2026, l'avantage
-    d'au moins 50 % du traitement à 60 % d'invalidité et le plafond du traitement aussi
+    viagère d'invalidité imputable au service, servie à vie après l'avantage ou sans
+    lui, et la majoration pour tierce personne ; les trimestres à échoir de R. 914-135,
+    l'avantage d'au moins 50 % du traitement, le plafond du traitement et la rente
+    servie pendant l'avantage sont lus depuis le 4 décembre 2026
   change: le montant servi au maître invalide, que les versions ne décrivent pas encore
 - reference: >-
     R. 914-138 à R. 914-140 : le régime additionnel se liquide aussi à la date d'un
