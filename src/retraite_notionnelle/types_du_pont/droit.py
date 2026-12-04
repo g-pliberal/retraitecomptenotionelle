@@ -1057,7 +1057,8 @@ class TrimestresEnfant:
     regime: str
     #: Dispositif qui les accorde : ``mda``, ``bonifications``, ou celui d'un
     #: régime spécial qui a sa fiche (``enfants_sncf``, ``enfants_ratp``,
-    #: ``enfants_ieg``, ``enfants_crpcen``).
+    #: ``enfants_ieg``, ``enfants_crpcen``), ou celui de Mayotte
+    #: (``enfants_mayotte``).
     dispositif: str
     #: La fiche et la version appliquées, et le texte qui fait naître celle-ci.
     fiche: str

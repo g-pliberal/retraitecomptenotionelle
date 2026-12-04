@@ -44,7 +44,7 @@ from retraite_notionnelle.types_du_pont.carriere import AnneeCarriere, LigneRele
 
 from retraite_notionnelle.calendrier import DateMois, date_d_effet
 
-from facade import Carriere, commun, liquider, Simulateur
+from facade import Carriere, commun, compter, liquider, Simulateur
 
 RACINE = Path(__file__).resolve().parents[1]
 STATUT = "salarie_mayotte"
@@ -1662,3 +1662,155 @@ def test_un_salaire_de_1995_recoit_le_regime_general_jusqu_en_2003_puis_mayotte(
     assert sam == pytest.approx(
         5_000.0 * macro.coefficient_revalorisation_portee_au_compte(1995, 2003, 12) * neuf,
         rel=1e-9)
+
+
+# LA MAJORATION DE DURÉE POUR ENFANTS (fiche `enfants_mayotte`). Le modèle n'en
+# accordait aucune à Mayotte : la mère de trois enfants qui n'a travaillé que
+# là partait sans un trimestre pour eux. Les textes, lus dans l'index LEGI :
+# - décret n° 87-175, article 5 (LEGIARTI000006770153), jusqu'en 2002 : « une
+#   bonification de durée d'assurance d'un an par enfant dans la limite de
+#   trois » aux femmes qui ont élevé l'enfant neuf ans avant ses seize ans ;
+# - ordonnance n° 2002-411, article 9 initial, et décret n° 2003-589,
+#   article 4 (LEGIARTI000006781023), de 2003 à 2011 : un trimestre à la
+#   naissance, puis « dans la limite de sept trimestres pour chaque
+#   bénéficiaire [...] un trimestre d'assurance supplémentaire par période de
+#   deux ans d'éducation », trois enfants au plus, aux femmes ;
+# - ordonnance, article 9 récrit (LEGIARTI000025022551), depuis 2012 : L. 351-4,
+#   I à VIII, « dans la limite de trois enfants par assuré ».
+
+
+def _enfant_de_mayotte(simulateur, naissance: str, effet: str, naissances, sexe: str = "F"):
+    """Les trimestres de l'enfant né ``naissance``, ou 0 s'il n'en ouvre aucun."""
+    accorde = simulateur.scenario_actuel.majorations_enfants.par_enfant(
+        "enfants_mayotte", sexe, naissance, effet, list(naissances))
+    return 0 if accorde is None else accorde.trimestres
+
+
+def test_jusqu_en_2002_un_an_par_enfant_eleve_neuf_ans(simulateur):
+    """Pension de 1995 : l'enfant de quinze ans vaut quatre trimestres, celui
+    de cinq ans, qui n'a pas pu être élevé neuf ans, aucun ; le père, rien."""
+    nes = ["1980-03-01", "1990-03-01"]
+    assert _enfant_de_mayotte(simulateur, "1980-03-01", "1995-02-01", nes) == 4
+    assert _enfant_de_mayotte(simulateur, "1990-03-01", "1995-02-01", nes) == 0
+    assert _enfant_de_mayotte(simulateur, "1980-03-01", "1995-02-01", nes, sexe="H") == 0
+
+
+def test_jusqu_en_2002_trois_enfants_au_plus(simulateur):
+    nes = ["1970-01-01", "1972-01-01", "1974-01-01", "1976-01-01"]
+    assert [_enfant_de_mayotte(simulateur, jour, "1995-02-01", nes)
+            for jour in nes] == [4, 4, 4, 0]
+
+
+def test_de_2003_a_2011_un_trimestre_par_periode_de_deux_ans_d_education(simulateur):
+    """Pension du 1er février 2010 : l'enfant de 24 ans, 1 + 7 ; celui de dix
+    ans, 1 + 5 ; celui de huit mois, 1. Le régime général en donnait un par
+    année d'éducation, que le modèle ne prête pas à Mayotte."""
+    nes = ["1985-06-01", "2000-01-01", "2009-06-01"]
+    assert [_enfant_de_mayotte(simulateur, jour, "2010-02-01", nes)
+            for jour in nes] == [8, 6, 1]
+
+
+def test_de_2003_a_2011_la_limite_de_sept_trimestres_se_lit_par_enfant(simulateur):
+    """Lecture retenue (question à Gilles) : la limite de sept trimestres
+    d'éducation vaut pour chaque enfant, comme la majoration « par enfant
+    élevé » de l'ordonnance ; trois enfants majeurs valent 24 trimestres, et
+    non 1 + 1 + 1 + 7 = 10."""
+    nes = ["1975-01-01", "1978-01-01", "1985-01-01"]
+    assert sum(_enfant_de_mayotte(simulateur, jour, "2010-02-01", nes)
+               for jour in nes) == 24
+
+
+def test_de_2003_a_2011_trois_enfants_au_plus(simulateur):
+    nes = ["1975-01-01", "1978-01-01", "1980-01-01", "1985-01-01"]
+    assert [_enfant_de_mayotte(simulateur, jour, "2010-02-01", nes)
+            for jour in nes] == [8, 8, 8, 0]
+
+
+def test_depuis_2012_huit_trimestres_par_enfant_dans_la_limite_de_trois(simulateur):
+    """Pension de 2015 : la majoration de L. 351-4, quatre trimestres de
+    maternité et quatre d'éducation, à la mère faute d'option, pour trois
+    enfants au plus. L'enfant né en 2014 en vaut huit : la majoration
+    d'éducation d'un enfant de moins de quatre ans servie entière, comme au
+    régime général, est un écart déclaré de la fiche, non le texte."""
+    nes = ["1975-01-01", "1978-01-01", "1980-01-01", "2014-06-01"]
+    assert [_enfant_de_mayotte(simulateur, jour, "2015-02-01", nes)
+            for jour in nes] == [8, 8, 8, 0]
+    assert _enfant_de_mayotte(simulateur, "2014-06-01", "2015-02-01", ["2014-06-01"]) == 8
+    assert _enfant_de_mayotte(simulateur, "1975-01-01", "2015-02-01", nes, sexe="H") == 0
+
+
+def test_la_mere_de_trois_enfants_partie_en_2010_a_vingt_quatre_trimestres(simulateur):
+    """Née en janvier 1950, salariée à Mayotte de 1987 à 2009, mère de trois
+    enfants nés en 1975, 1978 et 1985, partie à soixante ans le 1er février
+    2010 : 3 × 8 trimestres, portés par la caisse de Mayotte. Le modèle n'en
+    comptait aucun."""
+    carriere = Carriere.depuis_lignes(
+        1950, "F", [AnneeCarriere(annee=annee, revenu=6_000.0, affiliation=STATUT,
+                                  trimestres_valides=4) for annee in range(1987, 2010)],
+        age_liquidation=60, mois_naissance=1, jour_naissance=15, nombre_enfants=3,
+        naissances_enfants=("1975-01-01", "1978-01-01", "1985-01-01"))
+    assert date_d_effet(carriere) == "2010-02-01"
+    majoration = compter.majoration_pour_enfants(
+        simulateur.scenario_actuel, carriere, {"cssm_mayotte": 92}, 2010)
+    assert majoration is not None
+    assert (majoration.regimes, majoration.dispositifs) == (["cssm_mayotte"], ["enfants_mayotte"])
+    assert majoration.trimestres == 24
+
+
+def _mere_de_mayotte(simulateur, debut: int, naissances, autres=()) -> Carriere:
+    """Née en janvier 1950, 6 000 € par an à Mayotte de ``debut`` à 2009,
+    partie à soixante ans le 1er février 2010 ; ``autres`` : des années
+    ailleurs, (année, statut)."""
+    lignes = [AnneeCarriere(annee=annee, revenu=6_000.0, affiliation=STATUT,
+                            trimestres_valides=4) for annee in range(debut, 2010)]
+    lignes += [AnneeCarriere(annee=annee, revenu=20_000.0, affiliation=statut,
+                             trimestres_valides=4) for annee, statut in autres]
+    return Carriere.depuis_lignes(
+        1950, "F", sorted(lignes, key=lambda ligne: ligne.annee), age_liquidation=60,
+        mois_naissance=1, jour_naissance=15, nombre_enfants=len(naissances),
+        naissances_enfants=tuple(naissances))
+
+
+def test_les_trimestres_des_enfants_entrent_au_prorata_de_la_pension(simulateur):
+    """La même mère, à Mayotte de 1998 à 2009 seulement : 48 trimestres, et
+    72 avec ses enfants, sur les 92 que la durée requise de 2010 retient."""
+    resultat = simulateur.scenario_actuel.calculer(
+        _mere_de_mayotte(simulateur, 1998, ("1975-01-01", "1978-01-01", "1985-01-01")))
+    assert _mayotte(resultat.pensions_par_regime).detail.endswith("× 72/92")
+
+
+def test_avec_le_regime_general_la_majoration_du_regime_general_passe_la_premiere(simulateur):
+    """Salariée en métropole de 1970 à 1986, puis à Mayotte : le régime
+    général accorde la majoration de L. 351-4, huit trimestres pour chacun de
+    ses quatre enfants, R. 173-15 le faisant passer avant les autres régimes
+    de base ; Mayotte, qui n'en compte que trois, n'accorde rien."""
+    carriere = _mere_de_mayotte(
+        simulateur, 1987, ("1975-01-01", "1978-01-01", "1980-01-01", "1985-01-01"),
+        autres=[(annee, "salarie_prive_non_cadre") for annee in range(1970, 1987)])
+    majoration = compter.majoration_pour_enfants(
+        simulateur.scenario_actuel, carriere,
+        {"cssm_mayotte": 92, "regime_general": 68}, 2010)
+    assert (majoration.regimes, majoration.dispositifs) == (["regime_general"], ["mda"])
+    assert majoration.trimestres == 32
+
+
+def test_le_jumeau_python_lit_l_autre_lecture_de_la_limite_de_sept():
+    """Le jumeau Python de ``parEnfant``, la version de 2003 lue tous enfants
+    confondus : 1 + 7, puis 1, puis 1 ; l'aîné de douze ans ne laisse qu'un
+    trimestre d'éducation au cadet de dix ans (voir
+    tests/js/mayotte-enfants.test.js)."""
+    from retraite_notionnelle.donnees.tables_du_droit import MajorationsPourEnfants
+    majorations = MajorationsPourEnfants(RACINE / "data")
+    for version in majorations._fiches["enfants_mayotte"]["versions"]:
+        if version["id"] == "ordonnance_de_2002":
+            version["parametres"]["trimestres_d_education_par_beneficiaire"] = 7
+
+    def trimestres(naissance, naissances):
+        accorde = majorations.par_enfant("enfants_mayotte", "F", naissance, "2010-02-01",
+                                         naissances)
+        return 0 if accorde is None else accorde.trimestres
+
+    nes = ["1975-01-01", "1978-01-01", "1985-01-01"]
+    assert [trimestres(jour, nes) for jour in nes] == [8, 1, 1]
+    nes = ["1998-01-01", "2000-01-01"]
+    assert [trimestres(jour, nes) for jour in nes] == [7, 2]

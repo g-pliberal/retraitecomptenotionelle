@@ -65,6 +65,13 @@ export const COMPTES = ["assurance", "services", "cotises"];
  * une bonification entre aux services, qu'il n'a pas.
  */
 const MAJORATION_DE_DUREE = "mda";
+/**
+ * Les majorations de DURÉE d'assurance, qui se rangent avec celle du régime
+ * général et derrière elle (R. 173-15), et non parmi les bonifications des
+ * régimes spéciaux : celle du régime général et celle de Mayotte (ordonnance
+ * n° 2002-411, article 9 ; décret n° 87-175, article 5, avant elle).
+ */
+const MAJORATIONS_DE_DUREE = new Set([MAJORATION_DE_DUREE, "enfants_mayotte"]);
 
 /** Le régime à qui R. 173-15 donne la priorité parmi les régimes alignés. */
 const REGIME_GENERAL = "regime_general";
@@ -1617,7 +1624,7 @@ export function majorationPourEnfants(moteur, carriere, trimestresParRegime, ann
       // Un régime EN POINTS ne porte que la majoration de DURÉE, qui ne joue
       // que sur la durée d'assurance : la CNAVPL depuis 2010 (L. 643-1-1).
       // Une bonification entre aux services, qu'il n'a pas.
-      if (periode.type_calcul !== "annuites" && dispositif !== MAJORATION_DE_DUREE) {
+      if (periode.type_calcul !== "annuites" && !MAJORATIONS_DE_DUREE.has(dispositif)) {
         continue;
       }
       // Le titre B de la CCI de Paris n'a « ni bonification ni majoration »
@@ -1671,7 +1678,7 @@ export function majorationPourEnfants(moteur, carriere, trimestresParRegime, ann
         trimestres: accorde.trimestres, services: accorde.services,
         fiabilite: accorde.fiabilite,
       };
-      if (dispositif === MAJORATION_DE_DUREE) {
+      if (MAJORATIONS_DE_DUREE.has(dispositif)) {
         alignes.set(code, [valides, ouvre]);
         continue;
       }

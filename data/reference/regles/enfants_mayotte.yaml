@@ -1,0 +1,236 @@
+schema_version: 1
+id: enfants_mayotte
+intitule: >-
+  Majoration de durée d'assurance pour enfants de la caisse de sécurité sociale de
+  Mayotte : un an par enfant élevé neuf ans avant ses seize ans, aux femmes, jusqu'en
+  2002 ; un trimestre à la naissance et un par période de deux ans d'éducation, huit
+  au plus, aux femmes, de 2003 à 2011 ; depuis 2012, la majoration de L. 351-4 du code
+  de la sécurité sociale ; toujours dans la limite de trois enfants.
+domaine: enfants
+regimes: [cssm_mayotte]
+etape: compter_les_durees
+face: droit
+etat: approchee
+lit:
+- enfant.naissance
+- le rang de l'enfant dans la fratrie
+- le sexe de l'assurée
+- liquidation.date_effet
+ecrit:
+- les trimestres de chaque enfant, en durée d'assurance, dans le régime que la priorité
+  entre régimes désigne (priorite_majorations_enfants), derrière la majoration du
+  régime général
+dates_qui_decident:
+- liquidation.date_effet
+# Les versions forment un partage de la date d'effet (§ 4.1), aux trois rédactions
+# de la règle : l'article 5 du décret n° 87-175, l'article 9 de l'ordonnance
+# n° 2002-411 et l'article 4 du décret n° 2003-589 dans leur rédaction initiale,
+# puis l'article 9 récrit par l'ordonnance n° 2011-1923. `contenu.parametres` est ce
+# que le moteur lit (MajorationsPourEnfants, dans les deux moteurs).
+versions:
+- id: decret_de_1987
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006770153, article: "décret n° 87-175 du 16 mars 1987, article 5", en_vigueur: 1987-01-01}
+  nee_de: LEGIARTI000006770153
+  bornes:
+    liquidation.date_effet: [null, 2003-01-01]
+  contenu:
+    creation: >-
+      le régime naît le 1er janvier 1987 : la borne basse ouverte ne sert qu'à couvrir
+      toutes les dates
+    droit: >-
+      « Les femmes salariées ayant élevé un ou plusieurs enfants avant leur seizième
+      anniversaire au moins pendant neuf ans obtiennent une bonification de durée
+      d'assurance d'un an par enfant dans la limite de trois. »
+    beneficiaire: la mère
+    conditions: >-
+      l'enfant élevé neuf ans avant ses seize ans, lu sur son âge à la date d'effet ;
+      trois enfants au plus, les aînés de ceux qui remplissent la condition
+    parametres:
+      trimestres_par_enfant: 4
+      services_par_enfant: 4
+      beneficiaire: mere
+      age_minimum: 9
+      enfants_maximum: 3
+      fiabilite: haute
+  exemples: aucun trouvé
+- id: ordonnance_de_2002
+  statut: lue
+  textes:
+  - id: LEGIARTI000006698332
+    article: ordonnance n° 2002-411, article 21
+    en_vigueur: 2003-01-01
+    citation: >-
+      II. - L'article 98 de la loi du 3 janvier 1985 susvisée est abrogé. Les droits et
+      obligations du régime prévu à cet article sont transférés au régime instauré par
+      le présent titre.
+  - id: LEGIARTI000006781023
+    article: décret n° 2003-589 du 1er juillet 2003, article 4
+    en_vigueur: 2003-07-02
+    citation: >-
+      il est attribué un trimestre d'assurance à compter soit de la naissance de
+      l'enfant, soit de son adoption [...]. Il est en outre attribué, dans la limite de
+      sept trimestres pour chaque bénéficiaire de la majoration de durée d'assurance et
+      jusqu'au dix-huitième anniversaire de l'enfant, un trimestre d'assurance
+      supplémentaire par période de deux ans d'éducation.
+  nee_de: LEGIARTI000006781023
+  bornes:
+    liquidation.date_effet: [2003-01-01, 2012-01-01]
+  contenu:
+    texte_de_l_ordonnance: >-
+      ordonnance n° 2002-411, article 9, rédaction du 1er janvier 2003 au 1er janvier
+      2012, lue sur Légifrance (l'index LEGI ne la porte pas) : « Les femmes assurées
+      ayant élevé un ou plusieurs enfants pendant une durée et avant un âge fixés par
+      décret bénéficient d'une majoration de leur durée d'assurance par enfant élevé,
+      dans la limite de trois. »
+    droit: >-
+      un trimestre à la naissance, puis un par période de deux ans d'éducation
+      accomplie avant la date d'effet, sept au plus, soit huit par enfant
+    beneficiaire: la femme qui a élevé l'enfant, présumé élevé s'il est à sa charge
+    conditions: trois enfants au plus, les aînés
+    borne: >-
+      le régime du décret de 1987 est abrogé au 1er janvier 2003 (ordonnance, article
+      21, II), date de la fiche mayotte_pension_de_base : les pensions de janvier à juin
+      2003 reçoivent ainsi l'article 4 du décret du 1er juillet 2003, qui ne dit pas
+      s'il rétroagit
+    lecture_retenue: >-
+      la limite de « sept trimestres pour chaque bénéficiaire » se lit PAR ENFANT,
+      comme la majoration « par enfant élevé » de l'ordonnance et les huit trimestres
+      par enfant que L. 351-4 servait alors en métropole. Le texte peut se lire aussi
+      tous enfants confondus (question au lot de décisions de Gilles, 4 décembre
+      2026) : cette lecture s'écrit en ajoutant aux paramètres
+      `trimestres_d_education_par_beneficiaire: 7`, que le moteur lit déjà (les aînés
+      épuisent les sept trimestres les premiers ; des jumeaux prendraient alors chacun
+      le reliquat entier)
+    parametres:
+      trimestres_par_enfant: 8
+      services_par_enfant: 8
+      par_annee_d_education: true
+      annees_par_trimestre_d_education: 2
+      beneficiaire: mere
+      enfants_maximum: 3
+      fiabilite: moyenne
+  unites:
+    ancrage: >-
+      l'anniversaire qui tombe le jour de la date d'effet compte, comme au régime
+      général ; le dix-huitième anniversaire ne borne rien, sept périodes de deux ans
+      étant accomplies à quatorze ans
+  exemples: aucun trouvé
+- id: l351_4_depuis_2012
+  statut: lue
+  textes:
+  - {id: LEGIARTI000025022551, article: "ordonnance n° 2002-411, article 9", en_vigueur: 2012-01-01}
+  - id: LEGIARTI000025016992
+    article: ordonnance n° 2011-1923 du 22 décembre 2011, article 26
+    en_vigueur: 2012-01-01
+    citation: >-
+      Sauf lorsqu'elle en dispose autrement, les dispositions de la présente ordonnance
+      entrent en vigueur le 1er janvier 2012.
+  - {id: LEGIARTI000026514425, article: "décret n° 2003-589, article 4", en_vigueur: 2012-10-21}
+  nee_de: LEGIARTI000025022551
+  bornes:
+    liquidation.date_effet: [2012-01-01, null]
+  contenu:
+    droit: >-
+      « Une majoration de durée d'assurance pour enfants est attribuée aux assurés
+      sociaux dans les conditions prévues par les dispositions des I à VIII de l'article
+      L. 351-4 du code de la sécurité sociale » : quatre trimestres de maternité et
+      quatre d'éducation par enfant ; « dans la limite de trois enfants par assuré et
+      de trois enfants par couple de parents »
+    beneficiaire: >-
+      la mère pour la maternité ; l'éducation au choix des parents, à la mère pour les
+      enfants nés avant 2013 sauf preuve du père ; le décret n'écrit que les formes de
+      l'option
+    defauts_legaux: {education: la mère}
+    parametres:
+      trimestres_par_enfant: 8
+      services_par_enfant: 8
+      beneficiaire: mere
+      enfants_maximum: 3
+      fiabilite: haute
+  exemples: aucun trouvé
+approximations:
+- version: [decret_de_1987, ordonnance_de_2002, l351_4_depuis_2012]
+  ecart: >-
+    des jumeaux au rang de la limite de trois enfants reçoivent tous deux la
+    majoration : le moteur ne connaît de chaque enfant que sa date de naissance
+  effet: non mesuré ; la mère de jumeaux troisième et quatrième seulement
+- version: [l351_4_depuis_2012]
+  ecart: >-
+    la majoration d'éducation d'un enfant de moins de quatre ans est servie entière,
+    comme au régime général (majoration_duree_assurance_enfants), et la limite de trois
+    enfants « par couple de parents » n'est pas lue, le modèle servant tout à la mère
+  effet: non mesuré
+- version: [decret_de_1987, ordonnance_de_2002, l351_4_depuis_2012]
+  ecart: >-
+    la carrière partagée entre Mayotte et un régime qui sert la majoration de L. 351-4
+    (régime général, MSA, indépendants) : celle du régime général passe la première,
+    comme entre régimes alignés (R. 173-15), aucun texte de coordination entre les deux
+    caisses n'ayant été lu ; et l'enfant au-delà du troisième, que Mayotte refuse, peut
+    recevoir la majoration d'un autre régime aligné de la carrière
+  effet: non mesuré
+- version: [decret_de_1987]
+  ecart: >-
+    la pension de 1987 à 2002 liquidée à nouveau au 1er janvier 2003 (ordonnance,
+    article 21, I) garde la majoration de sa date d'effet, un an par enfant élevé neuf
+    ans, quand les règles de 2003 donneraient un trimestre et un par deux ans
+    d'éducation, sans condition de neuf ans
+  effet: >-
+    non mesuré ; les mères parties de 1987 à 2002, dont la pension de 2003 est sous-
+    estimée de quelques trimestres par enfant au plus
+presomptions:
+  enfant_eleve_neuf_ans: >-
+    jusqu'en 2002, l'enfant qui a neuf ans à la date d'effet est présumé élevé par sa
+    mère neuf ans avant ses seize ans
+  pas_d_accord_des_parents: >-
+    depuis 2012, le bénéficiaire des trimestres d'éducation, la mère à défaut d'option
+sources:
+  lu_le: 2026-12-04
+  prochaine_relecture: 2027-12-31
+  a_relire:
+  - >-
+    La majoration de MONTANT pour trois enfants que la fiche de régime sert à Mayotte
+    (`majoration_enfants`) n'a pas de texte : ni l'ordonnance ni le décret n° 2003-589
+    ne majorent la pension de l'assuré parent ; question au lot de décisions de Gilles,
+    hors de cette fiche.
+  - >-
+    La lecture de la limite de sept trimestres de 2003 à 2011 (version
+    ordonnance_de_2002, lecture_retenue), au lot de décisions de Gilles.
+  - >-
+    L'article 9 (LEGIARTI000025022551) porte dans l'index une fin au 1er janvier 2028,
+    quand le code de la sécurité sociale s'étend à Mayotte : la version
+    l351_4_depuis_2012 reste ouverte, à couper à cette date avec la fiche de régime.
+  - >-
+    Depuis 2016, l'article 9-1 étend L. 351-4-2 (congé parental) et, pour les pensions
+    de 2027, l'article 9-1-1 L. 173-1-5 : hors de la majoration pour enfants, non portés.
+  lectures:
+  - type: autre
+    reference: >-
+      index LEGI de la DILA, à jour au 30 novembre 2026 : LEGIARTI000006770153,
+      LEGIARTI000006781023, LEGIARTI000025022551, LEGIARTI000026514425,
+      LEGIARTI000025016992, relus le 4 décembre 2026 ; dossier du fil du même jour,
+      architecture/191-mayotte-majoration-enfants/LISEZ-MOI.md des fichiers du projet
+    date: 2026-12-04
+textes_sans_effet:
+- {id: LEGIARTI000025022508, en_vigueur: 2012-01-01, motif: "ordonnance n° 2002-411, article 21 : texte inchangé"}
+code:
+  javascript: >-
+    moteur/js/regimes.js : MajorationsPourEnfants ; moteur/js/droit/compter.js :
+    majorationPourEnfants, MAJORATIONS_DE_DUREE
+  parametres: >-
+    contenu.parametres de chaque version : trimestres_par_enfant, services_par_enfant,
+    beneficiaire, fiabilite, age_minimum, enfants_maximum, par_annee_d_education,
+    annees_par_trimestre_d_education, trimestres_d_education_par_beneficiaire
+  tests: [tests/test_mayotte.py, tests/js/mayotte-enfants.test.js]
+  moteur: >-
+    MajorationsPourEnfants lit les versions de cette fiche. Le paquet du site porte ses
+    versions.
+historique:
+- >-
+  2026-12-04 — la majoration de durée pour enfants est servie à Mayotte : le modèle
+  n'en accordait aucune, et la mère de trois enfants qui n'avait travaillé que là
+  partait sans un trimestre pour eux (action 191, série Mayotte).
+effet: >-
+  Toute mère dont la caisse de Mayotte porte les enfants : la règle commande la durée
+  d'assurance, donc le taux plein et le prorata de sa pension.

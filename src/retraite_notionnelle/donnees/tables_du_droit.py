@@ -975,6 +975,7 @@ class MajorationsPourEnfants:
         "enfants_ieg": "enfants_ieg",
         "enfants_crpcen": "enfants_crpcen",
         "enfants_cci_paris": "cci_paris_enfants",
+        "enfants_mayotte": "enfants_mayotte",
     }
     #: Les bénéficiaires qu'une version peut désigner.
     BENEFICIAIRES = ("mere",)
@@ -1004,10 +1005,11 @@ class MajorationsPourEnfants:
         neuf ans avant ses seize ans, et celui qui n'a pas neuf ans à la date
         d'effet ne peut pas l'avoir été.
 
-        ``None`` couvre les cinq cas où le droit ne donne rien : le dispositif
+        ``None`` couvre les six cas où le droit ne donne rien : le dispositif
         n'existe pas encore à ces dates, il n'a jamais existé dans ce régime,
         l'assurée n'en est pas la bénéficiaire, l'enfant n'a pas l'âge que la
-        version exige, ou elle n'a pas le nombre d'enfants qu'elle exige.
+        version exige, elle n'a pas le nombre d'enfants qu'elle exige, ou
+        l'enfant passe le nombre d'enfants que la version retient au plus.
         """
         fiche = self._fiches.get(dispositif)
         if fiche is None:
@@ -1051,13 +1053,35 @@ class MajorationsPourEnfants:
             # celui qui a neuf ans à la date d'effet.
             trimestres = int(neuf_ans["trimestres"])
             services = int(neuf_ans["services"])
+        # D. 351-1-7 : un trimestre à la naissance, puis un au terme de
+        # chaque année d'éducation, dans la limite de la version ; à Mayotte,
+        # de 2003 à 2011, un par période de deux ans (décret n° 2003-589,
+        # article 4).
+        pas = int(parametres.get("annees_par_trimestre_d_education", 1))
+
+        def education(jour: str) -> int:
+            return min(int(parametres["trimestres_par_enfant"]),
+                       1 + chronologie.annees_revolues(jour, date_effet) // pas) - 1
+
         if parametres.get("par_annee_d_education"):
-            # D. 351-1-7 : un trimestre à la naissance, puis un au terme de
-            # chaque année d'éducation, dans la limite de la version.
-            trimestres = min(trimestres, 1 + chronologie.annees_revolues(naissance, date_effet))
+            trimestres = min(trimestres, 1 + education(naissance))
             services = min(services, trimestres)
         if trimestres <= 0 or not eleve(naissance):
             return None
+        # TROIS ENFANTS AU PLUS à Mayotte : les aînés de ceux que la version
+        # retient. Des jumeaux au rang de la limite l'ont tous deux.
+        aines = [jour for jour in naissances if jour < naissance and eleve(jour)]
+        maximum = parametres.get("enfants_maximum")
+        if maximum is not None and len(aines) >= int(maximum):
+            return None
+        plafond = parametres.get("trimestres_d_education_par_beneficiaire")
+        if plafond is not None and parametres.get("par_annee_d_education"):
+            # Une limite des trimestres d'éducation pour tous les enfants de
+            # la mère, que les aînés épuisent les premiers : l'autre lecture
+            # de l'article 4 du décret n° 2003-589, que la fiche peut choisir.
+            deja = somme_ordonnee(education(jour) for jour in aines)
+            trimestres = 1 + min(trimestres - 1, max(0, int(plafond) - deja))
+            services = min(services, trimestres)
         beneficiaire = parametres["beneficiaire"]
         if beneficiaire not in self.BENEFICIAIRES:
             raise ValueError(f"{fiche['id']}.{version['id']} : bénéficiaire inconnu, "

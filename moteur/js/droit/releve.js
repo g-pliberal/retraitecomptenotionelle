@@ -35,6 +35,7 @@ export const PRESOMPTIONS_ENFANTS = {
   enfants_ieg: ["interruption_d_activite_par_la_mere"],
   enfants_crpcen: ["interruption_d_activite_par_la_mere"],
   enfants_cci_paris: ["enfant_eleve_neuf_ans"],
+  enfants_mayotte: ["pas_d_accord_des_parents", "enfant_eleve_neuf_ans"],
 };
 
 /**

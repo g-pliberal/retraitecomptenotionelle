@@ -1839,7 +1839,8 @@ export class MajorationsPourEnfants {
    * trimestres, services, condition, fiabilite}`, ou `null` quand le droit ne
    * donne rien — dispositif pas encore né ou jamais né dans ce régime, assuré
    * qui n'en est pas le bénéficiaire, enfant qui n'a pas l'âge que la version
-   * exige, nombre d'enfants qu'elle exige non atteint. `naissances` sont
+   * exige, nombre d'enfants qu'elle exige non atteint, enfant au-delà du
+   * nombre qu'elle retient au plus. `naissances` sont
    * celles de tous les enfants nés avant la date d'effet. Voir `par_enfant`
    * du Python.
    */
@@ -1886,14 +1887,34 @@ export class MajorationsPourEnfants {
       trimestres = Number(neufAns.trimestres);
       services = Number(neufAns.services);
     }
+    // D. 351-1-7 : un trimestre à la naissance, puis un au terme de chaque
+    // année d'éducation, dans la limite de la version ; à Mayotte, de 2003 à
+    // 2011, un par période de deux ans (décret n° 2003-589, article 4).
+    const pas = Number(parametres.annees_par_trimestre_d_education ?? 1);
+    const education = (jour) => Math.min(Number(parametres.trimestres_par_enfant),
+      1 + Math.floor(anneesRevolues(jour, dateEffet) / pas)) - 1;
     if (parametres.par_annee_d_education) {
-      // D. 351-1-7 : un trimestre à la naissance, puis un au terme de chaque
-      // année d'éducation, dans la limite de la version.
-      trimestres = Math.min(trimestres, 1 + anneesRevolues(naissance, dateEffet));
+      trimestres = Math.min(trimestres, 1 + education(naissance));
       services = Math.min(services, trimestres);
     }
     if (trimestres <= 0 || !eleve(naissance)) {
       return null;
+    }
+    // TROIS ENFANTS AU PLUS à Mayotte : les aînés de ceux que la version
+    // retient. Des jumeaux au rang de la limite l'ont tous deux.
+    const aines = naissances.filter((jour) => jour < naissance && eleve(jour));
+    const maximum = parametres.enfants_maximum ?? null;
+    if (maximum !== null && aines.length >= Number(maximum)) {
+      return null;
+    }
+    const plafond = parametres.trimestres_d_education_par_beneficiaire ?? null;
+    if (plafond !== null && parametres.par_annee_d_education) {
+      // Une limite des trimestres d'éducation pour tous les enfants de la
+      // mère, que les aînés épuisent les premiers : l'autre lecture de
+      // l'article 4 du décret n° 2003-589, que la fiche peut choisir.
+      const deja = aines.reduce((somme, jour) => somme + education(jour), 0);
+      trimestres = 1 + Math.min(trimestres - 1, Math.max(0, Number(plafond) - deja));
+      services = Math.min(services, trimestres);
     }
     const beneficiaire = parametres.beneficiaire;
     if (!MajorationsPourEnfants.BENEFICIAIRES.includes(beneficiaire)) {
@@ -1926,6 +1947,7 @@ MajorationsPourEnfants.FICHES = Object.freeze({
   enfants_ieg: "enfants_ieg",
   enfants_crpcen: "enfants_crpcen",
   enfants_cci_paris: "cci_paris_enfants",
+  enfants_mayotte: "enfants_mayotte",
 });
 /** Les bénéficiaires qu'une version peut désigner. */
 MajorationsPourEnfants.BENEFICIAIRES = Object.freeze(["mere"]);
