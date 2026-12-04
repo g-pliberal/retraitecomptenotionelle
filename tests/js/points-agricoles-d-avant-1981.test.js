@@ -2,7 +2,7 @@
  * Les annuités du chef d'exploitation agricole d'avant 1981 (action 131) :
  * quinze points au moins par annuité, chaque barème de ces années commençant
  * à quinze (décret n° 67-570, articles 3 et 4 ; décret n° 74-443, article
- * 1er), seize pour une pension de 1994 à 2025 (R. 732-73), et une annuité de
+ * 1er), seize pour une pension prise depuis 1994 (R. 732-73), et une annuité de
  * plus en 1968, 1969 et 1970, égale à celle du barème (décret n° 68-571,
  * article 1er). Posé à la main, à 6 % de rendement et 3 € de valeur de
  * service : 100 € de cotisation valent 6 € (2 points), 1 000 € valent 60 €

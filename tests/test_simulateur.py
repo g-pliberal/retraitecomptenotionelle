@@ -3807,7 +3807,7 @@ def test_la_base_agricole_ouvre_seize_points_au_minimum_avant_2004(simulateur):
     assert all(base[annee] == pytest.approx(16.0) for annee in range(1990, 2004))
     assert all(base[annee] == pytest.approx(23.0) for annee in range(2004, 2010))
     assert acquerir.points_msa_retenus(15.0, 1993) == 15.0
-    assert acquerir.points_msa_retenus(15.0, 2026) == 15.0
+    assert acquerir.points_msa_retenus(15.0, 2026) == 16.0
 
 def _rco(resultat):
     """La pension de RCO et la ligne de cascade de ses points gratuits."""

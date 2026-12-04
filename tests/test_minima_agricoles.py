@@ -72,7 +72,7 @@ def _aide_familial(carriere: Carriere, avant: int) -> Carriere:
     l'aide familial n'a que la retraite forfaitaire : code rural ancien,
     art. 1122-1). Depuis
     le 4 décembre 2026, chaque annuité de chef d'avant 1981 vaut au moins
-    quinze points, seize pour une pension de 1994 à 2025 (R. 732-69,
+    quinze points, seize pour une pension prise depuis 1994 (R. 732-69,
     R. 732-73), et 1968, 1969 et 1970 en valent une de plus (décret
     n° 68-571) : un chef de toute sa carrière ne reconstitue plus moins
     d'années de chef qu'il n'en a fait. Ces tests, qui veulent une durée
@@ -94,8 +94,8 @@ REVENU_D_UNE_PETITE_EXPLOITATION = 6_000.0 / 6.55957
 def _petite_exploitation(carriere: Carriere, jusqu: int = 1989) -> Carriere:
     """La même carrière, sur une petite exploitation de 1981 à 1989 : quinze
     points par an au barème au revenu cadastral (décret n° 80-808, annexe ;
-    fiche ``points_agricoles_au_revenu_cadastral``), seize pour une pension de
-    1994 à 2025 (R. 732-73). Ces tests veulent des chefs sous le minimum.
+    fiche ``points_agricoles_au_revenu_cadastral``), seize pour une pension
+    prise depuis 1994 (R. 732-73). Ces tests veulent des chefs sous le minimum.
     ``jusqu`` prolonge ce revenu au-delà de 1989 : sous 400 SMIC horaires,
     quinze points encore (R. 732-71). Le revenu d'une année incomplète est
     celui de ses mois."""

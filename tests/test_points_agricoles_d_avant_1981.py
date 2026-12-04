@@ -12,7 +12,7 @@ rural (LEGIARTI000006597478) les garde : « Pour les années antérieures à
 simulateur n'a pas le revenu cadastral qui range l'année dans son barème, et
 la convention qui le déduirait du revenu attend une décision du
 propriétaire : les années restent au rendement de leurs cotisations, mais
-jamais sous quinze points. Pour une pension de 1994 à 2025, R. 732-73
+jamais sous quinze points. Pour une pension prise depuis 1994, R. 732-73
 (LEGIARTI000006597482) porte à seize les points « en application des
 articles R. 732-69 à R. 732-72 », « l'année 1952 comptant pour une
 demi-année ». L'exercice 1952 ne cotise que pour moitié (décret
@@ -131,15 +131,15 @@ def test_le_conjoint_collaborateur_n_a_pas_les_annuites_du_chef(simulateur):
     assert "annuités de chef d'avant 1981" not in _detail(simulateur, carriere)
 
 
-def test_la_pension_de_2026_compte_ces_annuites_dans_ses_points_d_avant_2016(simulateur):
+def test_la_pension_de_2028_compte_ces_annuites_dans_ses_points_d_avant_2016(simulateur):
     """Né le 15 janvier 1950, chef de 1968 à 1980, salarié ensuite jusqu'en
     2012, parti en février 2028 à soixante-dix-huit ans : R. 732-66 lit les
     points d'avant 2016 « en application des articles R. 732-69 à R. 732-77
-    [...] dans leur rédaction antérieure au décret n° 2025-1409 ». Le modèle ne
-    sert le plancher de seize que de 1994 à 2025 (une lecture à vérifier,
-    notée à la fiche) : 15 + 15 en 1968, 1969 et 1970, 15 en 1971
-    et 1972 ; la majoration de R. 732-67 lit P = (3 × 30 + 2 × 15) / 5 = 24
-    points par an."""
+    [...] dans leur rédaction antérieure au décret n° 2025-1409 », R. 732-73
+    compris : le plancher de seize vaut encore, par ce seul renvoi (le modèle
+    servait quinze jusqu'au 4 décembre 2026). 16 + 15 en 1968, 1969 et 1970, l'annuité supplémentaire
+    étant celle du barème, 16 en 1971 et 1972 ; la majoration de R. 732-67 lit
+    P = (3 × 31 + 2 × 16) / 5 = 25 points par an."""
     carriere = Carriere(
         annee_naissance=1950, mois_naissance=1, jour_naissance=15, sexe="H",
         age_liquidation=78.0,
@@ -150,4 +150,4 @@ def test_la_pension_de_2026_compte_ces_annuites_dans_ses_points_d_avant_2016(sim
     detail = _detail(simulateur, carriere)
     trouve = re.search(r"majorés de [\d.]+%, pour une moyenne de ([\d.]+) points par an", detail)
     assert trouve is not None, detail
-    assert float(trouve.group(1)) == 24.0
+    assert float(trouve.group(1)) == 25.0

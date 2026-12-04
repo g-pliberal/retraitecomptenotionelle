@@ -5375,16 +5375,15 @@ R. 111-2 ; la condition de L. 816-1 ; le tableau de 2008 des régimes
 
 ### 131. Les dix fiches nées à la phase 6, relues à la source : les écarts qu'elles montrent, à corriger — `en cours`
 
-**Reprise, au 4 décembre 2026.** Les années 1981 à 1989 du chef ont les points du barème au
-revenu cadastral (note `points-agricoles-de-1981-a-1989`) ; celles d'avant 1981, quinze points au
-moins et 1968 à 1970 doublées (note `annuites-agricoles-d-avant-1981`) ; le conjoint et l'aide
-familial d'avant 1994, la forfaitaire seule (note `conjoint-agricole-d-avant-1994`). Restent : les
-barèmes d'avant 1981, après la décision sur la convention et 1952 ; le plan de 1994 ; le champ
-des points du relevé. Au propriétaire : le taux du compte d'avant 2003, et le
-17,37 % de 2003 à 2025 ; 1952 dans la moyenne P ; des classes, l'acte vétérinaire, dix décrets et la
-loi n° 52-799 au fac-similé, la grille de 2008 ; l'ASF de 1983 à 2003 ; l'ajournement
-(`decote_avant_1983`) ; la durée du minimum de D. 634-14 ; les 17 % de D. 732-76 ; les années au
-prorata de l'exploitant ; l'AVI du collaborateur. Détail : les notes.
+**Reprise, au 4 décembre 2026.** Faits : les points de 1981 à 1989 au revenu cadastral ; quinze
+points au moins avant 1981 ; le conjoint d'avant 1994 à la forfaitaire seule ; le plancher de
+seize aux pensions de 2026 (notes du 20 novembre et du 4 décembre). Restent : les barèmes
+d'avant 1981, après la décision sur la convention et 1952 ; le plan de 1994 ; le champ des
+points du relevé ; la revalorisation du point de R. 732-66. Au propriétaire : le taux du compte
+d'avant 2003, et le 17,37 % de 2003 à 2025 ; 1952 dans la moyenne P ; des classes, l'acte
+vétérinaire, dix décrets et la loi n° 52-799 au fac-similé, la grille de 2008 ; l'ASF de 1983 à
+2003 ; l'ajournement (`decote_avant_1983`) ; la durée du minimum de D. 634-14 ; les 17 % de D.
+732-76 ; les années au prorata de l'exploitant ; l'AVI du collaborateur. Détail : les notes.
 
 **La relecture, le 27 septembre 2026**, menée pendant la phase 7 par une autre
 session, à la demande du propriétaire, après avoir vérifié qu'elle ne lui

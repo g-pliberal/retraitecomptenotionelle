@@ -10,7 +10,7 @@ est déterminé suivant le barème annexé au présent décret ». Annexe
 points ; « de 1 180 F à 5 571 F », 30 ; « de 5 571 F à 9 830 F », 45 ;
 « supérieur à 9 830 F », 60. R. 732-69 du code rural (LEGIARTI000006597478)
 le reprend « pour les années 1981 et suivantes », et R. 732-73 porte à seize,
-pour les pensions de 1994 à 2025, les points acquis « en application des
+pour les pensions prises depuis 1994, les points acquis « en application des
 articles R. 732-69 à R. 732-72 ».
 
 LE REVENU CADASTRAL, que le simulateur n'a pas, se déduit du revenu à « 5,54 F
@@ -83,12 +83,57 @@ def test_les_annees_1981_a_1989_ont_les_points_du_bareme_au_revenu_cadastral(sim
 
 
 def test_le_plancher_de_seize_points_vaut_pour_les_points_de_r_732_69(simulateur):
-    """R. 732-73 : seize points au moins pour une pension de 1994 à 2025."""
+    """R. 732-73 : seize points au moins pour une pension prise depuis 1994."""
     droits = _droits(simulateur, _chef(1930))
     points = {annee: valeur for regime, annee, valeur, _ in droits.points
               if regime == "msa_non_salaries"}
     assert points[1981] == points[1987] == 16.0
     assert points[1982] == 30.0 and points[1984] == 60.0
+
+
+def test_le_plancher_de_seize_points_vaut_aussi_pour_une_pension_de_2026(simulateur):
+    """R. 732-66 de 2026 (LEGIARTI000054059787) : la part du b du 2° de
+    L. 732-24 lit les points « attribués [...] en application des articles
+    R. 732-69 à R. 732-77 [...] dans leur rédaction antérieure au décret
+    n° 2025-1409 », R. 732-73 compris : seize points au moins pour une
+    retraite proportionnelle prenant effet après 1993. Le chef de 1981 à 1989
+    à 6 000 F par an, quinze points au barème, né en 1962 et parti à 64 ans le
+    1er février 2026 : 9 × 16 = 144 points, et non 135."""
+    carriere = Carriere(
+        annee_naissance=1962, mois_naissance=1, jour_naissance=15, sexe="H",
+        age_liquidation=64.0,
+        lignes=[AnneeCarriere(annee=annee, revenu=6_000.0 / FRANC,
+                              affiliation="exploitant_agricole")
+                for annee in range(1981, 1990)])
+    points = {annee: valeur for regime, annee, valeur, _ in _droits(simulateur, carriere).points
+              if regime == "msa_non_salaries"}
+    assert points == {annee: 16.0 for annee in range(1981, 1990)}
+    pension = next(p for p in simulateur.scenario_actuel.calculer(carriere).pensions_par_regime
+                   if p.regime == "msa_non_salaries")
+    assert "144.00 points × valeur de service" in pension.detail, pension.detail
+    assert "16 points par an" in pension.detail, pension.detail
+    # Forfait 846,47 € sur 36/169, point à 4,669308 € au rapport 150/169,
+    # coefficient d'anticipation 0,85 : (846,47 + 144 × 4,669308 × 150/169)
+    # × 0,85, quand 135 points donnaient 1 195,07 €.
+    attendu = (846.47 + 144 * 4.669308 * 150 / 169) * 0.85
+    assert pension.montant == pytest.approx(attendu, abs=0.01)
+
+
+def test_le_plancher_vaut_aux_points_de_2016_a_2025_d_une_pension_de_2026(simulateur):
+    """L'article 6 du décret n° 2025-1409 (JORFARTI000053227599) garde la
+    section 3, R. 732-73 compris, « dans [sa] rédaction antérieure » aux
+    pensions de 2026 et 2027, dont le calcul provisoire lit les points de 2016
+    à 2025. Le collaborateur, à 400 SMIC horaires (D. 731-123), a quinze
+    points au barème : seize, parti à 64 ans le 1er février 2026."""
+    carriere = Carriere(
+        annee_naissance=1962, mois_naissance=1, jour_naissance=15, sexe="F",
+        age_liquidation=64.0,
+        lignes=[AnneeCarriere(annee=annee, revenu=5_000.0,
+                              affiliation="collaborateur_agricole")
+                for annee in range(2016, 2026)])
+    points = {annee: valeur for regime, annee, valeur, _ in _droits(simulateur, carriere).points
+              if regime == "msa_non_salaries"}
+    assert points == {annee: 16.0 for annee in range(2016, 2026)}
 
 
 def test_la_pension_sert_ces_points_a_la_valeur_du_point(simulateur):

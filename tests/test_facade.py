@@ -2318,11 +2318,13 @@ def test_le_coefficient_d_anticipation_agirc_arrco_se_demande_au_portage():
 def test_les_points_msa_retenus_se_demandent_au_portage():
     """« Pour le calcul des retraites proportionnelles prenant effet
     postérieurement au 31 décembre 1993, le nombre de points acquis chaque
-    année [...] ne peut être inférieur à seize » (R. 732-73), jusqu'en 2025."""
+    année [...] ne peut être inférieur à seize » (R. 732-73), et depuis 2026,
+    R. 732-66 lisant les points de R. 732-69 à R. 732-77 dans leur rédaction
+    antérieure."""
     assert acquerir.points_msa_retenus(15.0, 1993) == 15.0
     assert acquerir.points_msa_retenus(15.0, 1994) == 16.0
     assert acquerir.points_msa_retenus(15.0, 2025) == 16.0
-    assert acquerir.points_msa_retenus(15.0, 2026) == 15.0
+    assert acquerir.points_msa_retenus(15.0, 2026) == 16.0
     assert acquerir.points_msa_retenus(23.0, 2000) == 23.0
 
 

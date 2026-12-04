@@ -115,8 +115,11 @@ effet: >-
   points au lieu des 633 de la somme —, ceux de 2016 à 2027 dans le seul calcul
   provisoire des pensions de 2026 et 2027 ; le moteur le fait depuis le 28 septembre
   2026, voir la fiche pension_non_salaries_agricoles_2026. Depuis le 16 octobre 2026
-  (étape 138.8) : le plancher de seize points de R. 732-73, pour les pensions de 1994 à
-  2025 ; le collaborateur et l'aide familial cotisent sur 400 SMIC horaires depuis 2004
+  (étape 138.8) : le plancher de seize points de R. 732-73, pour les pensions depuis 1994,
+  celles de 2026 comprises depuis le 4 décembre 2026 (R. 732-66 lit les points «
+  en application des articles R. 732-69 à R. 732-77 » dans leur rédaction antérieure, R.
+  732-73 compris : le chef à 6 000 F de 1981 à 1989, né en 1962 et parti en février 2026,
+  a 144 points au lieu de 135, et 1 226,77 € au lieu de 1 195,07 €) ; le collaborateur et l'aide familial cotisent sur 400 SMIC horaires depuis 2004
   (D. 731-123), 600 depuis 2026, et non sur leur revenu — seize points par an, quel que
   soit le revenu saisi —, et le revenu de leurs années depuis 2016, au 1° de L. 732-24, est
   ce forfait ; le chef à titre secondaire n'a, pour une pension d'avant 2026, que la
@@ -446,7 +449,12 @@ sources:
       par les intéressés en application des articles R. 732-69 à R. 732-72 ne peut être
       inférieur à seize » ; abrogé, avec R. 732-69 à D. 732-77 et R. 732-65, pour les
       pensions prenant effet depuis le 1er janvier 2026 (décret n° 2025-1409, article 1, I,
-      6° b et II, JORFARTI000053227477). Lu dans les index LEGI et JORF du dépôt
+      6° b et II, JORFARTI000053227477) ; il vaut encore pour elles : aux pensions de 2026
+      et 2027, par l'article 6 du décret n° 2025-1409 (JORFARTI000053227599 ; la section 3
+      continue de s'appliquer « dans [sa] rédaction antérieure »), et à la part d'avant
+      2016 de toutes, par R. 732-66 (LEGIARTI000054059787), qui lit les points « en
+      application des articles R. 732-69 à R. 732-77 [...] dans leur rédaction antérieure »
+      (relu le 4 décembre 2026). Lu dans les index LEGI et JORF du dépôt
     date: 2026-10-16
   - type: legifrance
     reference: >-
@@ -626,8 +634,9 @@ sources:
     date: 2026-11-03
 textes_a_rattacher:
 - reference: >-
-    code rural et de la pêche maritime, R. 732-73, D. 731-123, L. 732-28 et R. 732-65,
-    jusqu'aux pensions prenant effet en 2025, et D. 731-123 dans sa rédaction de 2026
+    code rural et de la pêche maritime, D. 731-123, L. 732-28 et R. 732-65, jusqu'aux
+    pensions prenant effet en 2025, R. 732-73, que R. 732-66 et l'article 6 du décret
+    n° 2025-1409 gardent depuis, et D. 731-123 dans sa rédaction de 2026
 - reference: >-
     décret n° 80-808 du 14 octobre 1980, article 8-1 (LEGIARTI000006769212,
     LEGIARTI000006769213, LEGIARTI000006769214), de 1990 à 2005

@@ -83,8 +83,9 @@ versions:
       le revenu cadastral qui range l'année dans son barème se déduirait du revenu par
       une convention que le propriétaire n'a pas encore retenue pour ces années : elles
       restent au rendement de leurs cotisations, porté au moins à quinze points par
-      annuité, et doublé en 1968, 1969 et 1970 ; pour une pension de 1994 à 2025, au
-      moins à seize, 1952 comptant pour une demi-année (R. 732-73). Les points de 1952
+      annuité, et doublé en 1968, 1969 et 1970 ; pour une pension prise depuis 1994, au
+      moins à seize, 1952 comptant pour une demi-année (R. 732-73, que R. 732-66 garde
+      aux pensions de 2026). Les points de 1952
       au barème, dont l'exercice ne cotise que pour moitié (décret n° 52-1166, article
       45), attendent aussi une décision du propriétaire : 1952 n'a que le plancher de
       R. 732-73
@@ -193,11 +194,13 @@ effet: >-
   CONVENTION, que le propriétaire a retenue le 20 novembre 2026 — le texte qui porte ce
   rapport l'écrit pour une autre cotisation, et pour 1992. En euros, les seuils de revenu
   sont 997 €, 4 705 € et 8 302 € par an. Les points sont portés à seize pour une pension
-  de 1994 à 2025 (R. 732-73, qui vise R. 732-69). Les années d'avant 1981 restent au
+  prise depuis 1994 (R. 732-73, qui vise R. 732-69), celles de 2026 comprises depuis le
+  4 décembre 2026 (R. 732-66 lit les points de R. 732-69 à R. 732-77 dans leur rédaction
+  antérieure). Les années d'avant 1981 restent au
   rendement de leurs cotisations, la convention qui rangerait leur revenu cadastral dans
   leurs barèmes attendant une décision du propriétaire ; depuis le 4 décembre 2026, ce
   rendement est porté, pour le chef, à quinze points au moins par annuité (seize pour une
-  pension de 1994 à 2025, la moitié en 1952), et 1968, 1969 et 1970 valent une annuité de
+  pension prise depuis 1994, la moitié en 1952), et 1968, 1969 et 1970 valent une annuité de
   plus (décret n° 68-571), que la majoration des points de 1952 à 1972 écarte pour une
   pension prise avant le 22 avril 2005 (décret n° 86-1084, article 2). Tenu par
   tests/test_points_agricoles_de_1981.py, tests/js/points-agricoles-de-1981.test.js,
@@ -236,11 +239,6 @@ sources:
     entière, quand la période commence le 1er juillet 1952 et que ses points sont de
     moitié : au plancher, la moyenne baisse d'un demi-point environ. Antérieur au
     plancher ; à corriger avec la décision sur les points de 1952.
-  - >-
-    Le plancher de seize de R. 732-73 n'est servi qu'aux pensions de 1994 à 2025
-    (pointsMsaRetenus) ; R. 732-66 de 2026 lit les points « en application des articles
-    R. 732-69 à R. 732-77 [...] dans leur rédaction antérieure », ce qui pourrait le
-    garder aux pensions de 2026 : à vérifier, pour toutes les années.
   - >-
     Le barème vise les cotisations « du 1°, b, de l'article 1123 », celles du chef
     d'exploitation : le moteur ne le sert qu'à la ligne d'exploitant. Le conjoint et
@@ -299,7 +297,7 @@ code:
     `bareme_points: msa_revenu_cadastral` : de 1981 à 1989, 15, 30, 45 ou 60 points par
     an selon le revenu cadastral (décret n° 80-808, annexe), que le moteur déduit du
     revenu de l'année à 5,54 F de revenu pour 1 F cadastral ; seize points au moins pour
-    une pension de 1994 à 2025 (R. 732-73).
+    une pension prise depuis 1994 (R. 732-73 ; R. 732-66 depuis 2026).
   javascript: >-
     moteur/js/droit/acquerir.js : acquerir, pointsAuRevenuCadastral,
     revenuCadastralDeduit, FICHE_DES_POINTS_AU_REVENU_CADASTRAL, pointsMsaRetenus,

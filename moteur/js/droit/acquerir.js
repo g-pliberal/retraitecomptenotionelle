@@ -470,12 +470,18 @@ export function pointsAuRevenuCadastral(parametres, revenuCadastral) {
 }
 
 /** Le plancher de R. 732-73, seize points par an, pour les retraites
- * proportionnelles qui prennent effet de 1994 à 2025. Voir acquerir.py. */
+ * proportionnelles qui prennent effet après 1993. Abrogé le 1er janvier 2026,
+ * il vaut encore pour les pensions qui prennent effet depuis : R. 732-66 lit
+ * les points de la part du b du 2° de L. 732-24 « en application des articles
+ * R. 732-69 à R. 732-77 [...] dans leur rédaction antérieure au décret
+ * n° 2025-1409 », R. 732-73 compris ; et l'article 6 de ce décret garde la
+ * section entière aux pensions de 2026 et 2027, points de 2016 à 2025 compris
+ * dans leur calcul provisoire. */
 export const POINTS_MSA_MINIMUM = 16.0;
 
-/** Les points de R. 732-71 portés au plancher de R. 732-73. */
+/** Les points de R. 732-69 à R. 732-72 portés au plancher de R. 732-73. */
 export function pointsMsaRetenus(points, anneeLiquidation) {
-  if (anneeLiquidation >= 1994 && anneeLiquidation < 2026) {
+  if (anneeLiquidation >= 1994) {
     return Math.max(points, POINTS_MSA_MINIMUM);
   }
   return points;
@@ -491,7 +497,7 @@ export function pointsMsaRetenus(points, anneeLiquidation) {
  * `points_au_moins`, `annuite_supplementaire`, `sans_plancher_du_bareme` et
  * `part_de_l_annee`. Rend, par
  * année de chef, [plancher du barème, plancher retenu — seize pour une
- * pension de 1994 à 2025 (R. 732-73) —, annuité supplémentaire], en points.
+ * pension prise depuis 1994 (R. 732-73 ; R. 732-66 depuis 2026) —, annuité supplémentaire], en points.
  */
 export function annuitesDuChefDAvant1981(moteur, carriere) {
   const parts = new Map();
