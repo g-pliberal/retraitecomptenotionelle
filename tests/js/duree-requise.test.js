@@ -66,6 +66,11 @@ const CAS = [
   [[1965, 6], "2026-09-01", 171, "L. 161-17-3, suspension"],
   [[1965, 2], "2026-09-01", 170, "L. 161-17-3, suspension : premier trimestre 1965"],
   [[1930, 3], "1990-04-01", 150, "R. 351-27 de 1985 : 150 trimestres"],
+  // « 150 trimestres pour l'assuré né avant le 1er janvier 1934 » : la table
+  // s'ouvre en 1900, et le texte ne connaît pas de borne basse (écart A8).
+  [[1899, 6], "1995-01-01", 150, "R. 351-45, II : né avant 1934, fût-ce avant 1900"],
+  [[1899, 6], "2003-02-01", 160, "R. 351-45, I : 160 quelle que soit la génération"],
+  [[1899, 6], "2010-04-01", 160, "R. 351-27 de 2009 : nés avant 1949"],
 ];
 
 for (const [[annee, m], effet, attendu, pourquoi] of CAS) {

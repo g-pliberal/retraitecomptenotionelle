@@ -19,9 +19,11 @@ FICHE = "data/reference/regles/duree_requise_par_generation.yaml"
 TABLE = "data/reference/legislation/duree_requise_par_version.csv"
 AUCUNE = 0          # « la version ne dit rien » (aucune durée ne vaut 0)
 # Sans version qui parle de la génération, le moteur oppose
-# `periode.duree_requise_trimestres || 160` (`ouvrir.js`) : c'est ce que reçoivent
-# les nés avant 1900, que la table ne couvre pas (l'écart connu des cas attendus).
+# `periode.duree_requise_trimestres || 160` (`ouvrir.js`).
 DEFAUT = 160
+# La table s'ouvre en 1900, la règle générale ; le né avant 1900 se lit comme
+# celui de 1900, les textes n'ayant pas de borne basse (`DureesRequisesDUneVersion`).
+PREMIERE_GENERATION = 1900 * 12
 
 
 def _jour(d):
@@ -74,6 +76,7 @@ def regle(versions, B, pratique=()):
         return _dans_la_version(i, g, profondeur)
 
     def _dans_la_version(i, g, profondeur):
+        g = B.If(g < PREMIERE_GENERATION, PREMIERE_GENERATION, g)
         v = versions[i]
         valeur = AUCUNE if v["pour_tous"] is None else v["pour_tous"]
         for (a, b, t) in reversed(v["table"]):

@@ -56,6 +56,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+import yaml
 
 from retraite_notionnelle.donnees.regimes import CatalogueRegimes
 from retraite_notionnelle.types_du_pont.carriere import Metier
@@ -248,3 +249,26 @@ def test_avant_le_1er_juillet_1984_les_droits_d_avant_1973_attendent_soixante_ci
     assert effet == "1980-04-01"
     assert pension.date_effet is None
     assert pension.montant > 0 and "coefficient" not in pension.detail, pension.detail
+
+
+#: Le calendrier des réformes (`reformes.yaml`) porte la date d'effet, non
+#: celle du texte ou de sa publication : la loi n° 64-1339 vaut au 1er décembre
+#: 1964 (article 1er) ; les arrêtés du 23 juin 2011 et du 27 décembre 2023,
+#: publiés le 29 juin 2011 et le 9 janvier 2024 sans date propre, le lendemain.
+CALENDRIER_AU_JOUR = [
+    ("code_pensions_1964", "1964-12-01"),
+    ("cavp_report_2011", "2011-06-30"),
+    ("carcdsf_2024", "2024-01-10"),
+    ("carpimko_2024", "2024-01-10"),
+]
+
+
+@pytest.mark.parametrize("code,jour", CALENDRIER_AU_JOUR)
+def test_le_calendrier_des_reformes_porte_le_jour_d_effet(catalogue, code, jour):
+    reformes = yaml.safe_load(
+        (RACINE_DONNEES / "reference" / "legislation" / "reformes.yaml").read_text(encoding="utf-8"))
+    reforme = next(r for r in reformes["reformes"] if r["code"] == code)
+    assert str(reforme["date"]) == jour
+    # Et une fiche au moins de ses régimes coupe ce jour-là.
+    assert any(jour in [str(l["du"]) for l in catalogue[r].liquidation]
+               for r in reforme["regimes"]), code

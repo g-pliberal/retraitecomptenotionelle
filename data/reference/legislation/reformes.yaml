@@ -116,7 +116,7 @@ reformes:
     non_appliquee: {}
 
   - code: code_pensions_1964
-    date: 1964-12-26
+    date: 1964-12-01
     texte: {reference: "loi n° 64-1339 du 26 décembre 1964 portant réforme du code des pensions civiles et militaires de retraite", id: LEGITEXT000006068242}
     parametres: [taux_cotisation_retraite, duree_requise_trimestres]
     regimes: [fonction_publique_etat, fspoeie, canssm_personnel]
@@ -1113,7 +1113,7 @@ reformes:
     non_appliquee: {}
 
   - code: cavp_report_2011
-    date: 2011-06-29
+    date: 2011-06-30
     texte: {reference: "arrêté du 23 juin 2011 portant approbation des modifications apportées aux statuts du régime d'assurance vieillesse complémentaire de la section professionnelle des pharmaciens (CAVP), articles 12 et 15 (majoration de report, taux plein à l'âge du 1° de L. 351-8, minoration à deux pentes)", id: JORFARTI000024270214}
     parametres: [surcote_par_trimestre, surcote_points, age_taux_plein, decote_par_trimestre]
     regimes: [cavp_complementaire]
@@ -1331,7 +1331,7 @@ reformes:
     non_appliquee: {}
 
   - code: carcdsf_2024
-    date: 2024-01-09
+    date: 2024-01-10
     texte: {reference: "arrêté du 27 décembre 2023 portant approbation des modifications apportées aux statuts des régimes d'assurance vieillesse complémentaire, d'invalidité-décès et de prestations complémentaires de vieillesse de la section professionnelle des chirurgiens-dentistes et des sages-femmes, annexe I, 4° (article 35 : taux plein à l'âge du 1° de L. 351-8, minoration de 1,25 % par trimestre dans la limite de 15 %, majoration de 1,25 % par trimestre accompli depuis 2024)", id: JORFTEXT000048880697}
     parametres: [age_taux_plein, decote_par_trimestre, surcote_par_trimestre]
     regimes: [carcdsf_complementaire]
@@ -1339,7 +1339,7 @@ reformes:
     non_appliquee: {}
 
   - code: carpimko_2024
-    date: 2024-01-09
+    date: 2024-01-10
     texte: {reference: "arrêté du 27 décembre 2023 portant approbation des modifications apportées aux statuts du régime d'assurance vieillesse complémentaire de la section professionnelle des auxiliaires médicaux (CARPIMKO), articles 11, 12, 12 ter et 12 quater (taux plein à l'âge du 1° de L. 351-8, âges des nés avant septembre 1961, majoration de 10 % pour trois enfants)", id: JORFTEXT000048880637}
     parametres: [age_taux_plein, avantages_non_contributifs]
     regimes: [carpimko_complementaire]

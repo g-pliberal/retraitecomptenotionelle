@@ -1,0 +1,17 @@
+date: "2026-12-04"
+session: "action 191 : écarts A8, A9 et A10 du régime général, relu sur Fable 5.2"
+consulte: >-
+  R. 351-45, rédaction du 28 août 1993 (LEGIARTI000006749449), et R. 351-27 de
+  2009, cités dans la fiche duree_requise_par_generation ; loi n° 64-1339,
+  article 1er ; arrêtés du 23 juin 2011 et du 27 décembre 2023, cités dans
+  tests/test_frontieres_au_jour.py ; décret n° 45-0179, article 70, rédaction
+  de 1973, et circulaire Cnav n° 2/72, cités dans la fiche decote_avant_1983.
+  L'index JORF n'était pas dans le conteneur : rien de neuf n'y a été lu.
+trouve: >-
+  Le né avant 1900 doit 150 trimestres de 1993 à 2002 (corrigé) ; quatre
+  dates du calendrier des réformes alignées sur le jour d'effet ; la
+  majoration « par année » d'avant 1983 s'appliquait au trimestre par la
+  caisse (rien à changer). Détail :
+  docs/feuille_de_route/191/2026-12-04-regime-general-ecarts-a8-a9-a10.md.
+reste: >-
+  Rien sur ces trois écarts.

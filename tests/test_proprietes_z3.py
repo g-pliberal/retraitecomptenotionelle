@@ -56,9 +56,9 @@ def test_chaque_cas_attendu_dit_sa_propriete_sa_nature_et_sa_source():
     legaux = " ".join(a["titre"] for a in attendus if a["nature"] == "legal")
     for mot in ("suspension", "décembre 1942", "160 trimestres", "juillet 2011"):
         assert mot in legaux, mot
-    # Le 160 opposé aux nés avant 1900 n'est pas le droit : un écart connu, à part.
-    connus = [a for a in attendus if a["nature"] == "ecart_connu"]
-    assert any("avant 1900" in a["titre"] for a in connus)
+    # Le 160 opposé aux nés avant 1900 du 28 août 1993 à 2003 est corrigé (150,
+    # R. 351-45, II, écart A8 du 4 décembre 2026) : plus rien à excuser.
+    assert not any("avant 1900" in a["titre"] for a in attendus)
 
 
 def test_le_controle_tourne_a_part_apres_la_suite_et_n_echoue_pas_sur_une_surprise():

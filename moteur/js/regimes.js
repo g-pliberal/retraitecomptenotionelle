@@ -453,6 +453,8 @@ export class AgesOuverture {
 
 /** La fiche de la durée requise pour le taux plein (L. 161-17-3, R. 351-27). */
 export const FICHE_DE_LA_DUREE_REQUISE = "duree_requise_par_generation";
+/** La première génération des tables de la durée requise : la règle générale. */
+const PREMIERE_GENERATION_DES_DUREES = 1900;
 
 /**
  * La durée requise sous une version de sa fiche : la ligne de sa table pour la
@@ -467,10 +469,17 @@ export class DureesRequisesDUneVersion {
     this.version = version === null ? null : version.id;
   }
 
-  /** @returns {[number, number] | null} trimestres et fiabilité. */
+  /**
+   * Trimestres et fiabilité. La table s'ouvre en 1900, la règle générale : les
+   * textes ne connaissent pas de borne basse (« 150 trimestres pour l'assuré né
+   * avant le 1er janvier 1934 », R. 351-45, II ; « nés avant le 1er janvier
+   * 1949 », R. 351-27 de 2009), et le né avant 1900 se lit comme celui de 1900.
+   * @returns {[number, number] | null}
+   */
   trimestres(generation) {
     return this._version === null ? null
-      : ageDansLaVersion(this._fiche, this._version, generation, [], "trimestres");
+      : ageDansLaVersion(this._fiche, this._version,
+        Math.max(generation, PREMIERE_GENERATION_DES_DUREES), [], "trimestres");
   }
 
   valeur(generation) {

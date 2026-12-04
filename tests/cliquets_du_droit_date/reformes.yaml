@@ -18,7 +18,7 @@
 # guider la lecture, ce que la fiche a : aucune version (la migration de la
 # note 0009 la découpera), ou les débuts de ses versions la même année.
 
-cliquet_a_faire: 86
+cliquet_a_faire: 83
 
 couples:
   "crpn_talon / navigants_2018": {classe: portee, version: sept_cent_quatre_vingt_quinze_euros, texte: "décret n° 2018-337, article 2, II, cité sous R. 426-16-3 (LEGIARTI000036880143) : « ces dispositions entrent en vigueur le 1er janvier 2019 »"}
@@ -36,13 +36,11 @@ couples:
   "asv_medecins_points / asv_part_caisses_1993": {classe: a_faire, commentaire: "réforme du 1993-03-30 ; aucune version ne commence cette année-là"}
   "asv_medecins_points / asv_trois_enfants_1981": {classe: a_faire, commentaire: "réforme du 1981-01-01 ; aucune version ne commence cette année-là"}
   "asv_medecins_points / carmf_temps_choisi_2017": {classe: a_faire, commentaire: "réforme du 2017-01-01 ; aucune version ne commence cette année-là"}
-  "carcdsf_minoration_age_seul / carcdsf_2024": {classe: a_faire, commentaire: "réforme du 2024-01-09 ; une version commence le 2024-01-10"}
   "carcdsf_minoration_age_seul / carcdsf_bornes_2012": {classe: a_faire, commentaire: "réforme du 2012-07-21 ; une version commence le 2012-07-22"}
   "carcdsf_minoration_age_seul / carcdsf_statuts_2007": {classe: a_faire, commentaire: "réforme du 2007-10-10 ; une version commence le 2007-10-11"}
   "carcdsf_minoration_age_seul / carcdsf_statuts_2011": {classe: a_faire, commentaire: "réforme du 2011-04-27 ; une version commence le 2011-07-01"}
   "carmf_asv_minoration_enfants / asv_trois_enfants_1981": {classe: a_faire, commentaire: "réforme du 1981-01-01 ; aucune version ne commence cette année-là"}
   "carmf_asv_minoration_enfants / carmf_trois_enfants_1964": {classe: a_faire, commentaire: "réforme du 1964-02-02 ; aucune version ne commence cette année-là"}
-  "carpimko_ages_2015 / carpimko_2024": {classe: a_faire, commentaire: "réforme du 2024-01-09 ; une version commence le 2024-01-10"}
   "carpimko_ages_2015 / carpimko_report_2015": {classe: a_faire, commentaire: "réforme du 2015-10-02 ; une version commence le 2015-10-03"}
   "carpv_minoration_age_seul / carpv_statuts_2021": {classe: a_faire, commentaire: "réforme du 2021-10-19 ; aucune version ne commence cette année-là"}
   "carriere_longue_enfants_reputes_cotises / lfss_2026_suspension": {classe: a_faire, commentaire: "fiche sans version"}
@@ -53,7 +51,6 @@ couples:
   "cavec_minoration_age_seul / cavec_report_2026": {classe: a_faire, commentaire: "réforme du 2026-07-17 ; une version commence le 2026-07-18"}
   "cavec_minoration_age_seul / reforme_2023": {classe: a_faire, commentaire: "réforme du 2023-09-01 ; aucune version ne commence cette année-là"}
   "cavec_minoration_age_seul / woerth_2010": {classe: a_faire, commentaire: "réforme du 2011-07-01 ; aucune version ne commence cette année-là"}
-  "cavp_minoration_deux_pentes / cavp_report_2011": {classe: a_faire, commentaire: "réforme du 2011-06-29 ; une version commence le 2011-06-30"}
   "cavp_minoration_deux_pentes / cavp_statuts_2009": {classe: a_faire, commentaire: "réforme du 2009-06-06 ; une version commence le 2009-06-07"}
   "cese_affiliation_2023 / cese_2023": {classe: a_faire, commentaire: "fiche sans version"}
   "cultes_retraite_complementaire / cultes_arrco_2006": {classe: a_faire, commentaire: "réforme du 2006-01-01 ; aucune version ne commence cette année-là"}

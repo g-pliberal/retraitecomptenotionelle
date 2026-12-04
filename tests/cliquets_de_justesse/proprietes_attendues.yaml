@@ -100,19 +100,6 @@ attendus:
     Décret n° 2010-1734 du 30 décembre 2010, article 11 (D. 351-1-1,
     LEGIARTI000023397567) ; circulaire Cnav n° 2011-16 du 7 février 2011, §§ 13 et 24.
 
-# --- Un écart connu, non corrigé : ce n'est pas le droit --------------------------
-- propriete: duree.naitre_plus_tard
-  nature: ecart_connu
-  titre: >-
-    Les nés avant 1900 : le moteur leur oppose 160 trimestres du 28 août 1993 au
-    1er janvier 2003, le texte dit 150 (sans effet réel : ils ont plus de 93 ans)
-  cas: {ne_avant: [null, 1899-12], date_effet: [1993-08-28, 2003-01-01]}
-  source: >-
-    Écart relevé par l'essai Lean puis l'essai Z3 du 21 novembre 2026 : la table de la
-    fiche duree_requise_par_generation commence en 1900, et le moteur oppose au-delà sa
-    valeur par défaut (`ouvrir.js`) ; R. 351-45, II, donne 150 trimestres aux nés avant
-    1934. Non corrigé.
-
 # --- Une présomption déclarée : le renvoi vaut avant le texte qu'il cite -----------
 - propriete: renvoi.asv_auxiliaires_medicaux.abattement_points
   nature: ecart_connu
