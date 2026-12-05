@@ -997,6 +997,13 @@ class PeriodeRegime:
     #: ``age_legal_par_generation`` : l'âge de L. 161-17-2 de sa génération
     #: (CARCDSF, statuts de 2011, article 19, I, a).
     age_sans_coefficient_de_l_inapte: float | str | None = None
+    #: L'ASSURÉ HANDICAPÉ SERVI SANS COEFFICIENT, dans un régime en points,
+    #: quand le départ anticipé des assurés handicapés (L. 351-1-3) ouvre la
+    #: liquidation : « à partir de l'âge prévu à l'article L. 351-1-3 […],
+    #: pour les assurés handicapés, dès lors que la pension du régime de base
+    #: des travailleurs salariés est liquidée » (règlements de l'IRCEC depuis
+    #: l'arrêté du 17 avril 2024).
+    sans_coefficient_du_handicape: bool = False
     #: LES CATÉGORIES SERVIES SANS COEFFICIENT, dans un régime en points, pour
     #: une pension que la période liquide, chacune aux conditions que sa fiche
     #: écrit à la date d'effet : l'ancien déporté ou interné, l'ancien
@@ -2893,6 +2900,9 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
         if p.get("age_sans_coefficient_de_l_inapte") in (
             None, "age_legal_par_generation")
         else float(p["age_sans_coefficient_de_l_inapte"])
+    ),
+    "sans_coefficient_du_handicape": lambda p, lieu: bool(
+        p.get("sans_coefficient_du_handicape", False)
     ),
     "categories_sans_coefficient": lambda p, lieu: (
         None if p.get("categories_sans_coefficient") is None

@@ -183,6 +183,9 @@ def test_les_regimes_qu_un_texte_coupe_au_jour():
                if jour is not None and not jour.endswith("-01-01")}
     assert coupees == {"regime_general", "msa_salaries", "cavec_complementaire",
                        "ircec_racl", "cps_saint_pierre_et_miquelon", "cssm_mayotte",
+                       # arrêté du 17 avril 2024, JO du 2 mai : l'assuré
+                       # handicapé sans coefficient au 3 mai 2024
+                       "ircec_raap", "ircec_raap_taux_amenage", "ircec_racd",
                        # avenant du 14 juin 1955 à la convention du 14 mars
                        # 1947 : sa table au 1er juillet 1955, la fin de
                        # l'ajournement au 1er juillet 1956

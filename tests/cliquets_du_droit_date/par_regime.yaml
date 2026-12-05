@@ -46,10 +46,10 @@ valeurs_de_repli:
   fspoeie: 12
   ieg: 3
   ircantec: 3
-  ircec_raap: 5
-  ircec_raap_taux_amenage: 3
-  ircec_racd: 8
-  ircec_racl: 8
+  ircec_raap: 7
+  ircec_raap_taux_amenage: 6
+  ircec_racd: 10
+  ircec_racl: 10
   msa_non_salaries: 11
   msa_rco: 6
   msa_salaries: 16

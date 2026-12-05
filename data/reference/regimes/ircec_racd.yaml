@@ -115,6 +115,7 @@ liquidation:
       Taux, assiette et points : ceux de la première période. AUCUNE
       MAJORATION POUR ENFANTS avant 2024 : voir la période suivante.
   - du: 2024-01-01
+    au: 2024-05-03
     age_ouverture: 62
     age_ouverture_par_generation: age_legal_par_generation
     age_taux_plein: 67
@@ -136,6 +137,31 @@ liquidation:
       et sa foire aux questions l'écrivent désormais, au RACD comme au
       RAAP. Minoration, taux, assiette et points : ceux de la période
       précédente.
+  - du: 2024-05-03
+    age_ouverture: 62
+    age_ouverture_par_generation: age_legal_par_generation
+    age_taux_plein: 67
+    age_taux_plein_par_generation: age_annulation_decote
+    duree_requise_trimestres: 172
+    duree_requise_par_generation: duree_requise_par_generation
+    taux_plein: 1.0
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: 0.0125
+    surcote_par_trimestre: null
+    abattement_points: minoration_ircec
+    avantages_non_contributifs: [reversion, majoration_enfants]
+    sans_coefficient_du_handicape: true
+    notes: >-
+      L'ASSURÉ HANDICAPÉ, SANS COEFFICIENT : arrêté du 17 avril 2024
+      (JORFARTI000049490796, JO du 2 mai, en vigueur le 3), article 21, II :
+      « à taux plein sans application de coefficient[s] de minoration »
+      « à partir de l'âge prévu à l'article L. 351-1-3 [du code de la
+      sécurité sociale], pour les assurés handicapés, dès lors que la
+      pension du régime de base des travailleurs salariés est liquidée » ;
+      le départ anticipé des assurés handicapés au régime général
+      (`sans_coefficient_du_handicape`).
+      Le reste : celui de la période précédente, dont les notes le justifient ;
+      ses valeurs de repli, recopiées, relèvent d'autant le cliquet du droit daté.
 cotisation:
   - du: 1964-01-01
     au: 2014-01-01

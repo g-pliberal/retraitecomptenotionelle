@@ -5959,6 +5959,13 @@ export function abattementPoints(moteur, periode, carriere, trimestres, requis, 
   if (abattement < 1.0 && inapteSansCoefficient(moteur, periode, carriere, ageLiquidation)) {
     abattement = 1.0;
   }
+  // L'assuré handicapé parti au titre de L. 351-1-3, que la période sert sans
+  // coefficient (`sans_coefficient_du_handicape`) : l'IRCEC depuis l'arrêté du
+  // 17 avril 2024, « dès lors que la pension du régime de base des
+  // travailleurs salariés est liquidée ».
+  if (abattement < 1.0 && handicap && periode.sans_coefficient_du_handicape === true) {
+    abattement = 1.0;
+  }
   if (abattement < 1.0 && categorieSansCoefficient(
     moteur, periode, carriere, durees, ageLiquidation)) {
     abattement = 1.0;

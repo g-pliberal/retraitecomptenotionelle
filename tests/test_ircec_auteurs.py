@@ -591,3 +591,45 @@ def test_un_raap_servi_en_partie_au_rendement_n_est_pas_compte_a_ses_seuls_point
     raap, = [p for p in resultat.pensions_par_regime if p.regime == "ircec_raap"]
     assert "rendement" in raap.detail
     assert raap.capital is None
+
+
+# --- L'assuré handicapé, sans coefficient depuis le 3 mai 2024 ----------------
+#
+# Arrêté du 17 avril 2024 (JORFARTI000049490796, JO du 2 mai) : les trois
+# règlements servent « à taux plein sans application de coefficients de
+# minoration » « à partir de l'âge prévu à l'article L. 351-1-3 du code de la
+# sécurité sociale, pour les assurés handicapés, dès lors que la pension du
+# régime de base des travailleurs salariés est liquidée » (RAAP, article 27, a ;
+# RACD, article 21, II ; RACL, article 21, a). Né le 1er juin 1966, handicapé
+# depuis ses vingt-quatre ans, parti au titre du handicap au régime général.
+
+def _handicape(simulateur, statut: str, naissance: int, age: float):
+    carriere = Carriere.depuis_parcours(
+        naissance, "H", [Metier(statut, 22.0, 1.0)], age, simulateur.macro,
+        mois_naissance=6, jour_naissance=1,
+        invalidite={"pension": None, "inaptitude": False, "radiation": None,
+                    "handicap": 24.0})
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    assert resultat.motif_ouverture == "handicap"
+    return {p.regime: p for p in resultat.pensions_par_regime}
+
+
+@pytest.mark.parametrize("statut,regimes", [
+    ("auteur_lyrique", ("ircec_racl", "ircec_raap", "ircec_raap_taux_amenage")),
+    ("auteur_dramatique", ("ircec_racd", "ircec_raap", "ircec_raap_taux_amenage")),
+    ("artiste_auteur", ("ircec_raap",)),
+])
+def test_depuis_mai_2024_l_assure_handicape_part_sans_coefficient(simulateur, statut, regimes):
+    """Parti en juillet 2024, à 58 ans et un mois : le RACL le minorait de
+    45 %, le RAAP et le RACD de 25 %."""
+    pensions = _handicape(simulateur, statut, 1966, 58.0 + 1 / 12)
+    for regime in regimes:
+        assert _coefficient(pensions[regime]) == 1.0, regime
+
+
+def test_avant_mai_2024_l_assure_handicape_garde_le_coefficient(simulateur):
+    """Le même parti en avril 2024, à 57 ans et 10 mois, avant l'arrêté : le
+    RACL à 5 % par année manquante jusqu'à 67 ans, dix années entamées, 0,50."""
+    pensions = _handicape(simulateur, "auteur_lyrique", 1966, 57.0 + 10 / 12)
+    assert _coefficient(pensions["ircec_racl"]) == pytest.approx(0.50)
+    assert _coefficient(pensions["ircec_raap"]) == pytest.approx(0.75)

@@ -790,6 +790,16 @@ champs_periode:
       l'inapte reçoit le coefficient de son âge.
     defaut: null
 
+  sans_coefficient_du_handicape:
+    description: >-
+      Régimes en points : `true` quand la période sert sans coefficient
+      d'anticipation la liquidation que le départ anticipé des assurés
+      handicapés (L. 351-1-3) ouvre — « à partir de l'âge prévu à l'article
+      L. 351-1-3 du code de la sécurité sociale, pour les assurés handicapés,
+      dès lors que la pension du régime de base des travailleurs salariés est
+      liquidée » (règlements de l'IRCEC, arrêté du 17 avril 2024).
+    defaut: false
+
   categories_sans_coefficient:
     description: >-
       Régimes en points : les catégories que la section sert sans coefficient
