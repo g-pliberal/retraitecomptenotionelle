@@ -1,0 +1,32 @@
+# Calendriers que les textes écrivent par date d'effet [du, au) ; lu le 2026-11-24.
+version,parametre,du,au,valeur,texte
+code_de_2013,duree_services_ans,2013-07-01,2023-01-01,30,"Lp. 221-1, LP 2013-1 : « soixante ans d'âge et de trente ans de services effectifs »"
+reforme_de_2022,duree_services_ans,2023-01-01,2024-01-01,30.5,"Lp. 221-1, LP 2022-5, art. 1er, I : 2023"
+reforme_de_2022,duree_services_ans,2024-01-01,2025-01-01,31,"Lp. 221-1, LP 2022-5 (2024) ; même valeur dans LP 2024-10"
+loi_du_pays_de_2024,duree_services_ans,2025-01-01,2026-01-01,31.5,"Lp. 221-1, 2°, LP 2024-10, art. 1er, 1°"
+loi_du_pays_de_2024,duree_services_ans,2026-01-01,2027-01-01,32,idem
+loi_du_pays_de_2024,duree_services_ans,2027-01-01,2028-01-01,32.5,idem
+loi_du_pays_de_2024,duree_services_ans,2028-01-01,2029-01-01,33,idem
+loi_du_pays_de_2024,duree_services_ans,2029-01-01,2030-01-01,33.5,idem
+loi_du_pays_de_2024,duree_services_ans,2030-01-01,2031-01-01,34,idem
+loi_du_pays_de_2024,duree_services_ans,2031-01-01,2032-01-01,34.5,idem
+loi_du_pays_de_2024,duree_services_ans,2032-01-01,,35,"Lp. 221-1, 1er alinéa : « 35 ans de services effectifs »"
+code_de_2013,age_ans,2013-07-01,2025-01-01,60,Lp. 221-1 et Lp. 240-2
+loi_du_pays_de_2024,age_ans,2025-01-01,2026-01-01,60.5,"Lp. 221-1, 1°, et Lp. 240-2, LP 2024-10, art. 1er, 1° et 8°"
+loi_du_pays_de_2024,age_ans,2026-01-01,2027-01-01,61,idem
+loi_du_pays_de_2024,age_ans,2027-01-01,2028-01-01,61.5,idem
+loi_du_pays_de_2024,age_ans,2028-01-01,,62,"Lp. 221-1, 1er alinéa : « 62 ans d'âge »"
+code_de_2013,echelon_tenu_mois,2013-07-01,2023-01-01,6,"Lp. 232-2, LP 2013-1 (et LP 2014-6, art. 3) : « depuis six mois au moins »"
+reforme_de_2022,echelon_tenu_mois,2023-01-01,2024-01-01,8,"Lp. 232-2, LP 2022-5 : « huit mois pour 2023 »"
+reforme_de_2022,echelon_tenu_mois,2024-01-01,2025-01-01,10,"Lp. 232-2, LP 2022-5 : « dix mois pour 2024 »"
+loi_du_pays_de_2024,echelon_tenu_mois,2025-01-01,2026-01-01,12,"Lp. 232-2, LP 2024-10, art. 1er, 5° : « douze mois pour 2025 »"
+loi_du_pays_de_2024,echelon_tenu_mois,2026-01-01,2027-01-01,14,idem : « quatorze mois pour 2026 »
+loi_du_pays_de_2024,echelon_tenu_mois,2027-01-01,,16,Lp. 232-2 : « depuis seize mois au moins »
+reforme_de_2014,majoration_par_annee,2014-03-01,2025-01-01,1,"R. 232-7-1, délibération n° 116, art. 27 : « 1 % par année d'âge révolue supérieure à 60 ans [...] dans la limite de 5 % », à qui a l'âge et 40 annuités (Lp. 232-5-1)"
+reforme_de_2014,majoration_plafond,2014-03-01,2025-01-01,5,idem
+loi_du_pays_de_2024,majoration_par_annee,2025-01-01,2027-01-01,1,"Lp. 232-5-1, II, LP 2024-10 : par année révolue au-delà de 40 années de services effectifs, ou 45 avec les bonifications"
+loi_du_pays_de_2024,majoration_plafond,2025-01-01,2027-01-01,5,idem
+loi_du_pays_de_2024,majoration_par_annee,2027-01-01,2030-01-01,1.5,idem
+loi_du_pays_de_2024,majoration_plafond,2027-01-01,2030-01-01,7.5,idem
+loi_du_pays_de_2024,majoration_par_annee,2030-01-01,,2,"Lp. 232-5-1, I"
+loi_du_pays_de_2024,majoration_plafond,2030-01-01,,10,"Lp. 232-5-1, I"

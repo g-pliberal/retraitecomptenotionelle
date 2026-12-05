@@ -2870,7 +2870,7 @@ def test_le_temoin_des_exemples_officiels_est_source():
             "CAVAMAC", "Cour des comptes", "SRE", "COR", "CNRACL", "CNIEG",
             "Agirc-Arrco", "CRPCEN", "CLEISS", "Direction de la sécurité sociale",
             "Union Retraite", "Audiens", "Ircantec", "ERAFP", "Cipav", "RSI", "CAVP",
-            "CRPN", "CPRN",
+            "CRPN", "CPRN", "Gouvernement de la Nouvelle-Calédonie",
         ), exemple["id"]
         assert len(source["reference"].split()) >= 4, exemple["id"]
         assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", source["verifie_le"]), exemple["id"]

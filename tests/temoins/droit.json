@@ -1468,7 +1468,7 @@
   "fonctions": [
    "fusion.fusionner"
   ],
-  "rendu": "38eab400a6bde76f"
+  "rendu": "c36d895a0a0a2de1"
  },
  "13cdebdf63d7573c": {
   "fonctions": [
@@ -5708,6 +5708,18 @@
   ],
   "rendu": "5b6c595b08cc2d5e"
  },
+ "4b7666fcd06b1d2d": {
+  "fonctions": [
+   "simulateur.carriere_simple"
+  ],
+  "rendu": "fbdff446f4a2d5d1"
+ },
+ "4b7aaa2d4cb7946b": {
+  "fonctions": [
+   "calendrier.origine_des_ages"
+  ],
+  "rendu": "178cc6108cf68ec6"
+ },
  "4b7fafe61a35b0dc": {
   "fonctions": [
    "simulateur.carriere_releve"
@@ -8081,6 +8093,12 @@
   ],
   "rendu": "dbc390f926b919c2"
  },
+ "68c0b4c6a74c2280": {
+  "fonctions": [
+   "scenario_actuel.calculer"
+  ],
+  "rendu": "d2661022c25de7a1"
+ },
  "68ffdd93cc44bb8a": {
   "fonctions": [
    "scenario_actuel.calculer"
@@ -9385,6 +9403,12 @@
    "simulateur.carriere_simple"
   ],
   "rendu": "15f4ee67f71df3ec"
+ },
+ "79b5dc75429cd7f7": {
+  "fonctions": [
+   "scenario_actuel.calculer"
+  ],
+  "rendu": "25ae3277a5e77376"
  },
  "79d436f2d3f7bd19": {
   "fonctions": [
@@ -10835,6 +10859,12 @@
   ],
   "rendu": "223b478e1307a22c"
  },
+ "8b934daef2b794d4": {
+  "fonctions": [
+   "calendrier.origine_des_ages"
+  ],
+  "rendu": "734ff930a18c39d3"
+ },
  "8ba600a423de3b3b": {
   "fonctions": [
    "simulateur.carriere_releve"
@@ -12065,6 +12095,12 @@
    "ouvrir.age_ouverture_droit"
   ],
   "rendu": "223b478e1307a22c"
+ },
+ "9a1aa62c55edbeb9": {
+  "fonctions": [
+   "scenario_actuel.calculer"
+  ],
+  "rendu": "a96b408a5bd33cb1"
  },
  "9a1d2f06cbd6ea9c": {
   "fonctions": [
@@ -14002,6 +14038,12 @@
    "simulateur.carriere_simple"
   ],
   "rendu": "b0b0556f8b2e69b7"
+ },
+ "b2d6f8b1ec4ea3b8": {
+  "fonctions": [
+   "simulateur.carriere_simple"
+  ],
+  "rendu": "fe4a31b41e13058d"
  },
  "b2d98422ee8d28d6": {
   "fonctions": [
@@ -19725,6 +19767,12 @@
    "liquider.salaire_de_reference"
   ],
   "rendu": "4ee62dd9caebd217"
+ },
+ "f9c5264e5db6211b": {
+  "fonctions": [
+   "scenario_actuel.calculer"
+  ],
+  "rendu": "c677953a0e9d3250"
  },
  "f9cdd5cae546b3ff": {
   "fonctions": [

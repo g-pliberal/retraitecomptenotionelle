@@ -2,168 +2,722 @@ schema_version: 1
 id: clr_nouvelle_caledonie_pension_des_fonctionnaires
 intitule: >-
   Le fonctionnaire des fonctions publiques de Nouvelle-Calédonie reçoit de la caisse
-  locale de retraites une pension de 2 % de son dernier traitement par annuité, quarante
-  au plus, à la double condition d'âge et de services, 61 ans et 32 ans en 2026, minorée
-  d'un abattement viager par tranche d'âge avant cet âge, puis d'une minoration de tous
-  les pensionnés, 8 % en 2026 et 2027 ; sa retenue, 13,1 %, et la contribution de
-  l'employeur, 27,9 % en 2026, portent sur le traitement de base majoré de 73 %.
+  locale de retraites, à la double condition d'âge et de services, une pension de 2 % de
+  ses émoluments de base par annuité, quarante au plus, minorée selon l'âge de départ
+  depuis 2003 et majorée au-delà de quarante ans de services depuis 2014, plus une
+  indemnité de résidence de 73 % s'il réside en Nouvelle-Calédonie ; l'âge, 60 ans
+  jusqu'en 2024, monte à 62 ans en 2028, et la durée, 30 ans jusqu'en 2022, à 35 ans en
+  2032.
 domaine: salaire_de_reference
 regimes: [fonctionnaires_pacifique]
 etape: liquider_chaque_regime
 face: droit
 etat: approchee
 lit:
-- le traitement de base de l'échelon tenu depuis seize mois, ou moins en 2023 à 2026, et la majoration indiciaire
-- les services effectifs, les bonifications pour services accomplis en Nouvelle-Calédonie, pénibles ou à risques, et pour enfants
-- la date de naissance et la date d'admission à la retraite
-- les enfants, pour la majoration, et le conjoint, pour la réversion
+- le traitement de base de l'échelon tenu depuis six mois, puis jusqu'à seize, et la majoration indiciaire
+- les services effectifs, et les services civils accomplis en Nouvelle-Calédonie, pénibles ou à risques, qui réduisent l'âge ou bonifient la durée
+- la date de naissance et la date d'effet de la pension, qui tient lieu de sa date de concession
+- la date où la double condition d'âge et de services est remplie, pour le barème de 2003 et pour qui la remplissait avant le 1er mars 2014
+- la résidence en Nouvelle-Calédonie, pour l'indemnité de résidence
 ecrit:
-- la pension d'ancienneté ou proportionnelle de la caisse locale de retraites, son abattement, sa minoration et sa majoration
-- la retenue pour pension du fonctionnaire et la contribution de l'employeur
+- la pension d'ancienneté ou proportionnelle de la caisse, sa minoration par l'âge de départ et sa majoration au-delà de quarante ans de services
+- l'indemnité de résidence de 73 % du principal
 dates_qui_decident:
 - liquidation.date_effet
-# Les textes sont des lois du pays et des délibérations du congrès de la
-# Nouvelle-Calédonie, hors de l'index de la DILA : le code des pensions de retraites des
-# fonctionnaires relevant des fonctions publiques de Nouvelle-Calédonie, lu sur Juridoc
-# dans sa version consolidée, partie législative au 1er janvier 2025 et partie
-# réglementaire au 23 décembre 2025. Ces versions ne donnent que la rédaction en
-# vigueur : les règles d'avant 2025 ne sont lues que là où le texte les garde. Les
-# fonctionnaires de Polynésie relèvent de la CPS (fiche
-# `cps_polynesie_pension_des_salaries`).
+# Lue le 24 novembre 2026, intégrée le 5 décembre 2026, elle remplace la fiche du 16
+# octobre 2026 et ses deux versions, avant_2025 et loi_du_pays_de_2024 : celle-ci garde
+# le même identifiant à la seconde. Les textes sont des lois du pays et des
+# délibérations du congrès de la Nouvelle-Calédonie, lus au Journal officiel de la
+# Nouvelle-Calédonie (JONC) et sur Juridoc, hors de l'index de la DILA ; ils portent «
+# droits réservés de reproduction » : la fiche les cite, ne les recopie pas. Les barèmes
+# de minoration par l'âge sont dans legislation/abattements_clr_par_version.csv, les
+# calendriers année par année dans legislation/calendriers_clr_par_version.csv : chaque
+# version y désigne ses lignes. La minoration de toutes les pensions servies (Lp. 232-5)
+# est dans la fiche clr_nouvelle_caledonie_minoration_des_pensions ; les cotisations, au
+# bloc de cotisation de la fiche de régime et dans cotisations_au_jour.csv.
 versions:
-- id: avant_2025
+- id: avant_2003
   statut: supposee
   hypothese: >-
-    les rédactions du code d'avant la loi du pays n° 2024-10, non lues : 60 ans, la
-    pension de 2 % par annuité et les coefficients de minoration que la direction des
-    ressources humaines et de la fonction publique publie pour les pensions concédées
-    depuis le 1er janvier 2024, 35 % avant 57 ans à 10 % entre 59 et 60 ans, que la
-    fiche de régime porte ; le code de 2013 succède au régime de la caisse créée en
-    1959, non lu
+    le décret n° 54-48 du 4 janvier 1954, lu en entier au fac-similé du Journal officiel
+    (JORF du 16 janvier 1954, p. 639 à 646), dans sa rédaction de 1954, que le décret du 30
+    mars 1955 ne change que pour la validation des services auxiliaires (art. 6, 3°) :
+    pension d'ancienneté à soixante ans et trente ans de services effectifs, 2 % des
+    émoluments de base par annuité liquidable, les services civils comptés pour les cinq
+    sixièmes de leur durée, trente-sept annuités et demie au plus, quarante avec les
+    bonifications de zone ou les campagnes doubles, aucune minoration par l'âge, aucune
+    indemnité de résidence sur la pension. Supposé : que ces règles restent celles des
+    pensions concédées jusqu'au 30 juin 2003. Le décret a été modifié ensuite par des
+    délibérations du territoire, non lues, ni la délibération n° 365/CP du 17 novembre 1994
+    relative à la caisse : le tribunal administratif cite en 2007 un article 13-VII, que le
+    texte de 1954 n'a pas (l'indemnité temporaire de résidence), et le code de 2013 compte
+    en entier, à 2 % et quarante annuités au plus, les services d'avant le 1er juillet
+    2003, bonifiés du tiers en Nouvelle-Calédonie : la règle des cinq sixièmes a pris fin
+    entre 1955 et 2013, à une date non lue
   fiabilite: >-
-    moyenne de 2014 à 2024, où la version consolidée garde les minorations des pensions
-    concédées de juillet 2003 à février 2014 et les minima d'avant et d'après mars 2014 ;
-    faible avant 2003
+    haute en 1954 pour l'âge, la durée, le taux, le plafond et l'échelon, lus au texte ;
+    faible dans les décennies suivantes, où des rédactions non lues ont ajouté
+    l'indemnité de résidence, « majorées de 75 % » dans les premières décennies, 73 % en
+    2006, et ont fini par compter les services civils en entier
+  textes:
+  - id: JORFTEXT000000486473
+    reference: >-
+      décret n° 54-48 du 4 janvier 1954 portant création et organisation de la caisse
+      locale de retraites de la Nouvelle-Calédonie et dépendances (JORF du 16 janvier
+      1954, p. 639 à 646), lu en entier au fac-similé du Journal officiel
+    article: articles 1er, 4, 11, 12 et 13
+    en_vigueur: 1954-01-01
+    publie_le: 1954-01-16
+    citation: >-
+      « Il est créé en Nouvelle-Calédonie et dépendances, à compter du 1er janvier 1954,
+      une caisse locale de retraites » ; « Le droit à pension pour ancienneté de service
+      est acquis lorsque se trouve remplie, à la cessation de l'activité, la double
+      condition de soixante ans d'âge et de trente ans de services effectifs » ; « Dans la
+      liquidation d'une pension d'ancienneté ou proportionnelle sont comptés : [...] 2°
+      Pour les cinq sixièmes seulement de leur durée effective : A) Les services civils
+      [...] » ; « Le maximum des annuités liquidables dans la pension d'ancienneté est fixé
+      à trente-sept annuités et demie » ; « La pension est basée sur les derniers
+      émoluments soumis à retenue afférents à l'emploi et classe ou grade et échelon
+      occupés effectivement depuis six mois au moins » ; « La pension d'ancienneté ou
+      proportionnelle est fixée à 2 p. 100 des émoluments de base par annuité liquidable »
+    lu_le: 2026-12-05
+  - id: JORFTEXT000000486473
+    reference: >-
+      même décret, modifié, cité par le tribunal administratif de Nouvelle-Calédonie,
+      jugement n° 06-368 du 20 mars 2007 (Juridoc)
+    article: article 13, VII
+    publie_le: 1954-01-16
+    citation: >-
+      « il est alloué aux pensionnés tributaires de la caisse locale de retraites résidant
+      de façon stable et habituelle en Nouvelle-Calédonie une indemnité temporaire de
+      résidence égale à 73 % du montant en principal de la pension » (le jugement résume
+      le paragraphe, ajouté au décret après 1955, à une date non lue)
+    lu_le: 2026-11-24
   bornes:
-    liquidation.date_effet: [null, 2025-01-01]
+    liquidation.date_effet: [null, 2003-07-01]
   contenu:
     droit: >-
-      la pension est « fixée à 2 % des émoluments de base par annuité liquidable », «
-      quarante annuités » au plus (Lp. 232-3 et Lp. 232-1) ; les pensions concédées du
-      1er juillet 2003 au 28 février 2014 sont minorées selon l'âge à l'ouverture des
-      droits et la date, de 20 % avant 50 ans à 1,5 % entre 59 et 60 ans depuis 2011,
-      de moitié pour 35 années de services (Lp. 232-4, I ; R. 232-6, I) ; la borne
-      basse ouverte ne sert qu'à couvrir toutes les dates
+      la pension d'ancienneté est acquise à soixante ans et trente ans de services
+      effectifs ; elle vaut 2 % des émoluments de l'échelon tenu depuis six mois par
+      annuité liquidable, les services civils comptés pour les cinq sixièmes de leur
+      durée, trente-sept annuités et demie au plus, soit 1/60 des émoluments par année de
+      services civils et 75 % après quarante-cinq ans ; aucune minoration par l'âge
+    parametres:
+      age_ans: 60
+      duree_services_ans: 30
+      echelon_tenu_mois: 6
+      taux_par_annuite: 0.02
+      services_civils_comptes: 5/6
+      annuites_max: 37.5
+      annuites_max_avec_bonifications: 40
+      bareme: aucun
+    conditions: >-
+      la borne basse ouverte ne sert qu'à couvrir toutes les dates : la caisse est créée
+      par le décret de 1954, au 1er janvier 1954
   exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : les jugements du tribunal administratif de Nouvelle-Calédonie
+    sur la caisse lus sur Juridoc (n° 05118 du 16 février 2006, n° 06216-06217 du 30
+    novembre 2006, n° 06-368 du 20 mars 2007, n° 09124 et n° 09205 du 17 novembre 2009),
+    qui citent le décret sans pension chiffrée ; les communiqués du gouvernement de 2021 et
+    2022, sans exemple ; le 5 décembre 2026, le décret lui-même, qui n'en donne pas
+- id: reforme_de_2003
+  statut: supposee
+  hypothese: >-
+    les pensions concédées du 1er juillet 2003 au 28 février 2014 sont minorées par le
+    barème I de R. 232-6, par l'âge et la date d'ouverture des droits, que la délibération
+    n° 101/CP écrit en 2013 en reprenant la réforme de 2003 (Lp. 232-4, I : les pensions «
+    concédées à compter du 1er juillet 2003 ») ; les services accomplis depuis le 1er
+    juillet 2003 ne réduisent plus l'âge que de jours par année et ne bonifient plus la
+    durée que du dixième (R. 222-1, 2° ; R. 222-7). Les délibérations du congrès de
+    2002-2003 qui ont fait la réforme ne sont pas lues ; les communiqués du gouvernement la
+    nomment (« trains de mesures [...] (2002- 2003, 2006 et 2014) », 9 mars 2022)
+  fiabilite: >-
+    haute pour le barème, que le code de 2013 date lui-même de 2003 ; moyenne pour le reste
+  bornes:
+    liquidation.date_effet: [2003-07-01, 2013-07-01]
+  contenu:
+    droit: >-
+      la version avant_2003, et la minoration par l'âge du barème I : de 6 % avant 50 ans
+      pour des droits ouverts de juillet 2003 à 2006, à 20 % pour des droits ouverts depuis
+      2011, 0 % dès 60 ans, réduite de moitié pour 35 années de services effectifs ; la
+      réduction d'âge des services d'après le 1er juillet 2003 : 52,2 jours par an jusqu'en
+      juin 2006, 50,3 jusqu'en juin 2009, 45,6 ensuite
+    parametres:
+      age_ans: 60
+      duree_services_ans: 30
+      echelon_tenu_mois: 6
+      taux_par_annuite: 0.02
+      annuites_max: 40
+      indemnite_de_residence: 0.73
+      reduction_du_bareme: moitie_35
+    table:
+      fichier: legislation/abattements_clr_par_version.csv
+      lignes:
+        version: [reforme_de_2003]
+      cle: age_min_mois
+      valeur: taux
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : les jugements du tribunal administratif de Nouvelle-Calédonie
+    n° 09124 et n° 09205 du 17 novembre 2009, deux pensions concédées en 2009, qui ne
+    disent ni leur âge ni leur minoration par l'âge ; aucun communiqué du gouvernement
+    d'avant 2018 sur Juridoc ni sur gouv.nc
+- id: code_de_2013
+  statut: lue
+  textes:
+  - reference: >-
+      loi du pays n° 2013-1 du 30 mai 2013 relative au code des pensions de retraites des
+      fonctionnaires relevant des fonctions publiques de Nouvelle-Calédonie (JONC n° 8913
+      du 31 mai 2013, p. 4362)
+    article: Lp. 221-1, Lp. 232-1, Lp. 232-2, Lp. 232-3 et Lp. 232-4
+    en_vigueur: 2013-07-01
+    publie_le: 2013-05-31
+    citation: >-
+      « Le droit à pension pour ancienneté de service est acquis lorsque se trouve remplie,
+      à la date de cessation d'activité, la double condition de soixante ans d'âge et de
+      trente ans de services effectifs. Sont pris en compte au titre des services
+      effectifs, les bonifications de service fixées à l'article Lp. 222-4. » ; « fixé à
+      quarante annuités » ; « La pension est basée sur les derniers traitements soumis à
+      retenue afférents à l'emploi et classe ou grade et échelon occupés effectivement
+      depuis six mois au moins » ; « est fixée à 2 % des émoluments de base par annuité
+      liquidable » ; « Le montant des pensions d'ancienneté ou proportionnelles concédées à
+      compter du 1er juillet 2003, augmenté éventuellement de la majoration de pension
+      pour enfants et de l'indemnité temporaire de résidence, est minoré d'un pourcentage
+      qui évolue en fonction de l'âge du pensionné et de la date d'ouverture de ses droits
+      à pension »
+    lu_le: 2026-11-24
+  - reference: >-
+      délibération n° 101/CP du 31 mai 2013 relative au code des pensions de retraites
+      (JONC n° 8917 du 13 juin 2013, p. 4637)
+    article: R. 232-4, R. 232-5, R. 232-6 et R. 232-8 ; article 5
+    en_vigueur: 2013-07-01
+    publie_le: 2013-06-13
+    citation: >-
+      « la date d'ouverture des droits à pension est définie comme la date à laquelle le
+      fonctionnaire remplit la double condition d'âge et d'ancienneté de service pour
+      pouvoir prétendre à une pension d'ancienneté à jouissance immédiate. Les minorations
+      prévues par les dispositions qui précèdent sont réduites de moitié pour les
+      fonctionnaires qui justifient d'au moins 35 années de services effectifs lors de
+      leur admission à la retraite. » ; « Lorsque les émoluments définis à l'article Lp.
+      232-2 excèdent six fois le minimum vital [...], la portion dépassant cette limite
+      n'est comptée que pour moitié. » ; « Si le montant définitif de la pension n'est pas
+      un multiple de quatre, il est porté à celui de ces multiples immédiatement supérieur.
+      »
+    lu_le: 2026-11-24
+  bornes:
+    liquidation.date_effet: [2013-07-01, 2014-03-01]
+  contenu:
+    droit: >-
+      la pension d'ancienneté est acquise à soixante ans et trente ans de services
+      effectifs, bonifications comprises, l'âge réduit par les services calédoniens (Lp.
+      222-1) ; la proportionnelle dès quinze ans, différée à soixante ans (R. 221-1, Lp.
+      240-2) ; 2 % des émoluments par annuité, quarante au plus, la part des émoluments
+      au-delà de six minimums vitaux comptée pour moitié ; la minoration par l'âge du
+      barème I, réduite de moitié pour 35 années de services effectifs ; un minimum : le
+      minimum vital dès vingt-cinq annuités, 4 % de ce minimum par annuité en deçà (Lp.
+      232-3) ; l'indemnité temporaire de résidence de 73 % du principal aux résidents (R.
+      232-8) ; la pension arrondie au multiple de quatre francs supérieur
+    parametres:
+      age_ans: 60
+      duree_services_ans: 30
+      echelon_tenu_mois: 6
+      taux_par_annuite: 0.02
+      annuites_max: 40
+      ecretement_au_dela_de_minimums_vitaux: 6
+      indemnite_de_residence: 0.73
+      reduction_du_bareme: moitie_35
+      minimum: {annuites_pour_le_minimum_vital: 25, part_du_minimum_vital_par_annuite: 0.04}
+    conditions: >-
+      en vigueur le 1er juillet 2013 : la loi du pays « en même temps que la partie
+      réglementaire » (article 5), la délibération « le premier jour du mois qui suit sa
+      publication » (article 5) ; les minorations ne touchent ni l'invalidité (Lp. 251-1)
+      ni qui part à 55 ans après vingt ans de services à risques (Lp. 232-4) ; le barème I
+      se lit à l'âge de départ, « l'âge du pensionné » (Lp. 232-4, I), la date
+      d'ouverture des droits n'en choisissant que la colonne
+    table:
+      fichier: legislation/abattements_clr_par_version.csv
+      lignes:
+        version: [code_de_2013]
+      cle: age_min_mois
+      valeur: taux
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : Juridoc (codes, jurisprudence) et les communiqués du gouvernement
+    (gouv.nc) de 2018 à 2024 ; aucun ne chiffre une pension concédée de juillet 2013 à
+    février 2014
+- id: reforme_de_2014
+  statut: lue
+  textes:
+  - reference: >-
+      loi du pays n° 2014-5 du 12 février 2014 portant modification du code des pensions de
+      retraite des fonctionnaires (JONC du 25 février 2014, p. 2002)
+    article: articles 14 (Lp. 232-3), 15 (Lp. 232-4) et 17 (Lp. 232-5-1)
+    en_vigueur: 2014-03-01
+    publie_le: 2014-02-25
+    citation: >-
+      « II- 1° Le montant des pensions d'ancienneté ou proportionnelles concédées à compter
+      du 1er mars 2014, augmenté éventuellement de la majoration de pension pour enfants et
+      de l'indemnité de résidence, est minoré d'un pourcentage viager évoluant en fonction
+      de l'âge du pensionné à la date de l'ouverture de ses droits à pension [...] 2° Ne
+      sont pas soumis aux dispositions du présent point les fonctionnaires admis à la
+      retraite : a- à compter du 1er mars 2014 et qui, antérieurement à cette date,
+      remplissaient les conditions d'âge et de durée de service fixées à l'article Lp
+      221-1 pour pouvoir prétendre à une pension d'ancienneté. La minoration applicable au
+      montant de leur pension est calculée conformément au I du présent article. » ; «
+      Les pensions concédées à partir du 1er mars 2014 [...] aux bénéficiaires justifiant
+      au moins des conditions cumulatives suivantes sont majorées »
+    lu_le: 2026-11-24
+  - reference: >-
+      délibération n° 116 du 18 février 2014 portant modification du code des pensions de
+      retraites (JONC n° 9007 du 27 février 2014, p. 2110)
+    article: articles 24 (R. 232-6, II), 25 (R. 232-6-1) et 27 (R. 232-7-1)
+    en_vigueur: 2014-03-01
+    publie_le: 2014-02-27
+    citation: >-
+      « 50 ans au plus 20 % [...] 59 ans au plus 2 % ; 60 ans au plus 0 % » ; « Les taux de
+      minoration prévus au point II de l'article R. 232-6 sont réduit de moitié lorsque le
+      fonctionnaire justifie d'au moins 40 années de services effectifs lors de son
+      admission à la retraite. »
+    lu_le: 2026-11-24
+  bornes:
+    liquidation.date_effet: [2014-03-01, 2016-05-01]
+  contenu:
+    droit: >-
+      la version code_de_2013, sauf : la minoration par l'âge suit le barème II, un
+      pourcentage viager de 2 % par année, de 20 % à 50 ans au plus à 0 % à 60 ans, réduit
+      de moitié pour 40 années de services effectifs ; qui remplissait avant le 1er mars
+      2014 les conditions d'âge et de durée garde le barème I ; une majoration de 1 % par
+      année d'âge révolue au-delà de 60 ans, 5 % au plus, à qui a l'âge et quarante
+      annuités (R. 232-7-1) ; le minimum : le minimum vital sous trente-trois annuités et
+      demie, 3 % de ce minimum par annuité au-delà (Lp. 232-3, II) ; les services accomplis
+      depuis le 1er mars 2014 ne réduisent plus l'âge (R. 222-1, 2°, c)
+    parametres:
+      age_ans: 60
+      duree_services_ans: 30
+      echelon_tenu_mois: 6
+      taux_par_annuite: 0.02
+      annuites_max: 40
+      ecretement_au_dela_de_minimums_vitaux: 6
+      indemnite_de_residence: 0.73
+      reduction_du_bareme: moitie_40
+      bareme_i_si_conditions_reunies_avant: 2014-03-01
+      majoration: {par_annee_d_age_revolue_au_dela_de_60_ans: 0.01, plafond: 0.05, annuites: 40}
+      minimum: {annuites_sous_lesquelles_le_minimum_vital: 33.5, part_du_minimum_vital_par_annuite_au_dela: 0.03}
+    conditions: >-
+      l'âge du barème est l'âge de départ : la loi dit « l'âge du pensionné à la date de
+      l'ouverture de ses droits à pension », et la délibération titre sa table « Age de
+      départ » ; « X ans au plus » se lit à l'âge révolu (lecture retenue, à confirmer)
+    table:
+      fichier: legislation/abattements_clr_par_version.csv
+      lignes:
+        version: [reforme_de_2014]
+      cle: age_min_mois
+      valeur: taux
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : le communiqué du gouvernement du 10 juillet 2018 (gouv.nc) décrit
+    ce barème (« 2 % par année d'anticipation sur l'âge de 60 ans ») sans exemple chiffré ;
+    Juridoc, jurisprudence, sans pension concédée de mars 2014 à avril 2016
+- id: bareme_de_2016
+  statut: lue
+  textes:
+  - reference: >-
+      arrêté n° 2016-859/GNC du 26 avril 2016 portant modification des taux de minoration
+      des pensions de retraites prévues à l'article R. 232-6-II (JONC n° 9269 du 28 avril
+      2016, p. 3483)
+    article: articles 1er et 2
+    en_vigueur: 2016-05-01
+    publie_le: 2016-04-28
+    citation: >-
+      « Age de départ Coefficient d'abattement viager 45 ans au plus 30% [...] 50 ans au
+      plus 20% [...] 59 ans au plus 2% 60 ans au plus 0% » ; « Ces taux s'appliquent aux
+      pensions concédées à compter du 1er mai 2016. »
+    lu_le: 2026-11-24
+  bornes:
+    liquidation.date_effet: [2016-05-01, 2018-10-01]
+  contenu:
+    droit: >-
+      la version reforme_de_2014, le barème allongé jusqu'à 45 ans : de 30 % à 45 ans au
+      plus à 2 % à 59 ans, 0 % à 60 ans, deux points par année
+    conditions: >-
+      arrêté pris sur la clause de revoyure de la délibération n° 116 (R. 232-6, II :
+      l'âge moyen de départ n'a pas atteint 58 ans)
+    table:
+      fichier: legislation/abattements_clr_par_version.csv
+      lignes:
+        version: [bareme_de_2016]
+      cle: age_min_mois
+      valeur: taux
+  exemples:
+  - gnc_2018_minoration_depart_a_50_ans_bareme_de_2016
+- id: bareme_de_2018
+  statut: lue
+  textes:
+  - reference: >-
+      arrêté n° 2018-1591/GNC du 10 juillet 2018 portant modification de l'article R. 232-6
+      (JONC n° 9579 du 12 juillet 2018, p. 8895)
+    article: articles 1er et 2
+    en_vigueur: 2018-10-01
+    publie_le: 2018-07-12
+    citation: >-
+      « Age de départ Coefficient d'abattement viager 45 ans au plus 37,0% [...] 50 ans au
+      plus 27,0% [...] 59 ans au plus 3,0% 60 ans au plus 0% » ; « Ces taux s'appliquent
+      aux pensions concédées à compter du 1eroctobre 2018. »
+    lu_le: 2026-11-24
+  bornes:
+    liquidation.date_effet: [2018-10-01, 2019-05-01]
+  contenu:
+    droit: >-
+      la version bareme_de_2016, le barème relevé : 2 % par année de 45 à 50 ans, 2,5 % de
+      50 à 55, 3 % de 56 à 59, soit 37 % à 45 ans au plus, 27 % à 50, 3 % à 59, 0 % à 60
+    table:
+      fichier: legislation/abattements_clr_par_version.csv
+      lignes:
+        version: [bareme_de_2018]
+      cle: age_min_mois
+      valeur: taux
+  exemples:
+  - gnc_2018_minoration_depart_a_50_ans
+- id: loi_du_pays_de_2019
+  statut: lue
+  textes:
+  - reference: >-
+      loi du pays n° 2019-11 du 10 avril 2019 portant diverses mesures en matière de
+      pensions de retraite des fonctionnaires de Nouvelle-Calédonie (JONC du 18 avril
+      2019, p. 6740)
+    article: article 1er, 1° (Lp. 221-1) ; article 4, II
+    en_vigueur: 2019-05-01
+    publie_le: 2019-04-18
+    citation: >-
+      « au 1er alinéa de l'article Lp. 221-1, les mots «, à la date de cessation d'activité,
+      » sont supprimés » ; « Les autres dispositions de la présente loi du pays entrent en
+      vigueur le premier jour du mois qui suit sa publication »
+    lu_le: 2026-11-24
+  bornes:
+    liquidation.date_effet: [2019-05-01, 2023-01-01]
+  contenu:
+    droit: >-
+      la version bareme_de_2018 : la double condition ne s'apprécie plus « à la date de
+      cessation d'activité » ; le barème de 2018 reste en vigueur
+    table:
+      fichier: legislation/abattements_clr_par_version.csv
+      lignes:
+        version: [bareme_de_2018]
+      cle: age_min_mois
+      valeur: taux
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : l'exemple du communiqué du 10 juillet 2018 (un départ à 50 ans,
+    27 %) vaut pour le barème que la version garde, mais il est donné pour les pensions
+    concédées à compter du 1er octobre 2018, et rattaché à la version bareme_de_2018 ;
+    rien de plus sur gouv.nc ni sur Juridoc
+- id: reforme_de_2022
+  statut: lue
+  textes:
+  - reference: >-
+      loi du pays n° 2022-5 du 27 avril 2022 portant réforme des retraites des
+      fonctionnaires (JONC du 5 mai 2022, p. 9835)
+    article: article 1er, I et II (Lp. 221-1, Lp. 222-4), Lp. 232-2 ; article 2
+    en_vigueur: 2023-01-01
+    publie_le: 2022-05-05
+    citation: >-
+      « Le droit à pension pour ancienneté de service est acquis lorsque, à la date
+      d'admission à la retraite, se trouve remplie la double condition de soixante ans d'âge
+      et de trente-cinq ans de services effectifs. [...] pour la période allant de 2023 à
+      2031, la durée de services effectifs mentionnée à l'alinéa précédent est fixée comme
+      suit : 2023 30.5 ans [...] » ; « le délai d'occupation de l'échelon mentionné par ces
+      alinéas est de huit mois pour 2023 et de dix mois pour 2024 » ; « entrent en vigueur
+      le 1er janvier 2023 et sont applicables aux pensions prenant effet à compter de cette
+      date »
+    lu_le: 2026-11-24
+  bornes:
+    liquidation.date_effet: [2023-01-01, 2024-01-01]
+  contenu:
+    droit: >-
+      la version loi_du_pays_de_2019, sauf : la durée de services, appréciée à la date
+      d'admission à la retraite, monte de six mois par an, 30,5 ans en 2023, vers 35 ans ;
+      l'échelon se tient huit mois en 2023, dix en 2024, douze ensuite ; les services
+      accomplis depuis le 1er janvier 2023 ne sont plus bonifiés du dixième
+    table:
+      fichier: legislation/abattements_clr_par_version.csv
+      lignes:
+        version: [bareme_de_2018]
+      cle: age_min_mois
+      valeur: taux
+    calendrier:
+      fichier: legislation/calendriers_clr_par_version.csv
+      lignes:
+        version: [reforme_de_2022]
+      cle: du
+      valeur: valeur
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : les communiqués du gouvernement du 29 décembre 2021 et du 9 mars
+    2022 (gouv.nc) donnent le calendrier de la durée, sans pension chiffrée
+- id: mesures_d_urgence_de_2023
+  statut: lue
+  textes:
+  - reference: >-
+      délibération n° 346 du 29 septembre 2023 portant mesures d'urgence en faveur de la
+      caisse locale de retraites (JONC n° 10636 du 29 septembre 2023, p. 20320)
+    article: article 1er, 4° (R. 232-6, II) ; article 3, II
+    en_vigueur: 2024-01-01
+    publie_le: 2023-09-29
+    citation: >-
+      « Age de départ Coefficient d'abattement viager Inférieur à 57 ans 35 % Supérieur ou
+      égal à 57 ans et inférieur à 58 ans 24 % Supérieur ou égal à 58 ans et inférieur à 59
+      ans 16 % Supérieur ou égal à 59 ans et inférieur à 60 ans 10 % Supérieur ou égal à 60
+      ans 0 % » ; « II- Par dérogation au I, les dispositions du 4° de l'article 1er
+      s'appliquent aux pensions concédées après le 1erjanvier 2024. »
+    lu_le: 2026-11-24
+  bornes:
+    liquidation.date_effet: [2024-01-01, 2025-01-01]
+  contenu:
+    droit: >-
+      la version reforme_de_2022, le barème par tranches d'âge de départ : 35 % avant 57
+      ans, 24 % de 57 à 58, 16 % de 58 à 59, 10 % de 59 à 60, 0 % dès 60 ans, réduit de
+      moitié pour 40 années de services effectifs ; 31 ans de services et l'échelon tenu
+      dix mois, que la loi du pays n° 2022-5 écrit pour 2024 (calendrier, version
+      reforme_de_2022)
+    conditions: >-
+      « aux pensions concédées après le 1er janvier 2024 » : le communiqué du 13 septembre
+      2023 dit vouloir épargner les fonctionnaires « dont la date d'admission à la retraite
+      est prévue avant le 31 décembre 2023 » ; la date d'effet en tient lieu, et la version
+      commence le 1er janvier 2024
+    table:
+      fichier: legislation/abattements_clr_par_version.csv
+      lignes:
+        version: [mesures_d_urgence_de_2023]
+      cle: age_min_mois
+      valeur: taux
+    calendrier:
+      fichier: legislation/calendriers_clr_par_version.csv
+      lignes:
+        version: [reforme_de_2022]
+      cle: du
+      valeur: valeur
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : le communiqué du gouvernement du 13 septembre 2023 (gouv.nc)
+    reproduit le barème, sans pension chiffrée
 - id: loi_du_pays_de_2024
   statut: lue
   textes:
-  - {reference: "code des pensions de retraites des fonctionnaires relevant des fonctions publiques de Nouvelle-Calédonie, partie législative, articles Lp. 212-1, Lp. 212-2, Lp. 221-1, Lp. 221-2, Lp. 222-1 à Lp. 222-6, Lp. 231-1, Lp. 232-1 à Lp. 232-14 et Lp. 240-2, dans la rédaction de la loi du pays n° 2024-10 du 12 septembre 2024 (JONC du 19 septembre 2024), version consolidée du 1er janvier 2025 sur Juridoc", en_vigueur: 2025-01-01}
-  - {reference: "même code, partie réglementaire, articles R. 212-1 à R. 212-3, R. 222-1, R. 232-4, R. 232-6, R. 232-6-1, R. 232-7 et R. 232-7-1, dans la rédaction des délibérations n° 422 du 8 août 2024, n° 153/CP du 20 septembre 2024 et n° 534 du 23 décembre 2025, version consolidée du 23 décembre 2025 sur Juridoc", en_vigueur: 2025-01-01}
+  - reference: >-
+      loi du pays n° 2024-10 du 12 septembre 2024 portant diverses mesures d'urgence en
+      faveur de la caisse locale de retraites (JONC du 19 septembre 2024, p. 16863)
+    article: article 1er, 1°, 2°, 5°, 7° et 8° (Lp. 221-1, Lp. 222-1, Lp. 232-2, Lp. 232-5-1, Lp. 240-2) ; article 7, II
+    en_vigueur: 2025-01-01
+    publie_le: 2024-09-19
+    citation: >-
+      « au premier alinéa, les mots « soixante » et « trente-cinq » sont respectivement
+      remplacés par les nombres « 62 » et « 35 » ; [...] 1° La condition d'âge est fixée
+      comme suit entre le 1er janvier 2025 et le 31 décembre 2027 : - à compter du 1er
+      janvier 2025 : 60 ans et 6 mois - à compter du 1er janvier 2026 : 61 ans - à compter
+      du 1er janvier 2027 et jusqu'au 31 décembre 2027: 61 ans et 6 mois. » ; « le
+      délai d'occupation de l'échelon [...] est de : [...] - douze mois pour 2025 ; -
+      quatorze mois pour 2026. » ; « II- Par dérogation au I, entrent en vigueur à compter
+      du 1er janvier 2025 les dispositions des 1°, 2°, 5°, 7° et 8° de l'article 1er »
+    lu_le: 2026-11-24
+  - reference: >-
+      délibération n° 153/CP du 20 septembre 2024 portant diverses mesures d'urgence en
+      faveur de la caisse locale de retraites (JONC n° 10810 du 3 octobre 2024, p. 17840)
+    article: article 1er, 4° (R. 232-6, II et III) et 5° (R. 232-6-1)
+    en_vigueur: 2025-01-01
+    publie_le: 2024-10-03
+    citation: >-
+      « Supérieur ou égal à 61 ans et 6 mois 0 % » ; « Les taux prévus aux points II et III
+      de l'article R. 232-6 sont réduits : 1° d'un quart lorsque le fonctionnaire justifie
+      d'au moins 35 années de services effectifs lors de son admission à la retraite ; 2°
+      de moitié lorsque le fonctionnaire justifie d'au moins 40 années de services
+      effectifs lors de son admission à la retraite. »
+    lu_le: 2026-11-24
   bornes:
     liquidation.date_effet: [2025-01-01, null]
   contenu:
-    ouverture: >-
-      « la double condition de 62 ans d'âge et de 35 ans de services effectifs », l'âge
-      fixé à 60 ans et 6 mois en 2025, 61 ans en 2026, 61 ans et 6 mois en 2027, à la
-      date d'admission, et la durée à 31,5 ans en 2025, 32 ans en 2026, six mois de
-      plus par an jusqu'à 34,5 ans en 2031 (Lp. 221-1) ; l'âge réduit, jusqu'à 55 ans,
-      du tiers des services civils accomplis en Nouvelle-Calédonie avant juillet 2003,
-      de 45,6 à 52,2 jours par an de juillet 2003 à février 2014, du cinquième des
-      services pénibles, et d'un an au plus par enfant né avant 2004 (Lp. 222-1 ;
-      R. 222-1) ; la pension proportionnelle, différée à l'âge légal (Lp. 240-2)
-    calcul: >-
-      2 % des émoluments de base par annuité, quarante au plus ; les émoluments, le
-      traitement de l'échelon tenu depuis seize mois, huit en 2023 à quatorze en 2026
-      (Lp. 232-2) ; « Lorsque les émoluments [...] excèdent six fois le minimum vital
-      [...], la portion dépassant cette limite n'est comptée que pour moitié » (R.
-      232-4) ; un minimum, le minimum vital, 80 % du traitement de l'indice minimum,
-      sous 33,5 annuités, et 3 % de ce minimum par annuité au-delà (Lp. 232-3, II ;
-      Lp. 232-7)
-    abattement: >-
-      un « coefficient d'abattement viager » par l'âge de départ : en 2026, 10 % entre
-      60 et 61 ans, 16 % entre 59 et 60, 24 % entre 58 et 59, 35 % entre 57 et 58, 40 %
-      avant 57 ans ; le barème glisse de six mois par an, et s'arrête à 62 ans en 2028
-      (R. 232-6, II et III) ; réduit d'un quart pour 35 années de services, de moitié
-      pour 40 (R. 232-6-1), de moitié pour l'inaptitude (Lp. 232-4)
-    minoration: >-
-      tout pensionné supporte une minoration de sa pension, 6 % depuis le 1er octobre
-      2023, 8 % du 1er janvier 2026 au 31 décembre 2027 (Lp. 232-5 ; R. 232-7 et
-      délibération n° 534, article 1er)
-    majorations: >-
-      au-delà de 40 années de services effectifs, 2 % par année révolue, dans la limite
-      de 10 %, 1 % en 2025 et 2026, 1,5 % de 2027 à 2029 (Lp. 232-5-1) ; 5 % par enfant
-      à charge pour les pensions concédées depuis 2004 (Lp. 232-8) ; une indemnité de
-      résidence (Lp. 232-12)
-    cotisations: >-
-      la retenue, « 13,1 % » depuis le 1er août 2024, et la contribution de
-      l'employeur, 26,70 % au 1er avril 2024, 27,30 % en 2025, 27,90 % en 2026, 28,50 %
-      en 2027, sur le traitement de base dont « Le taux de majoration [...] est fixé à
-      73 % » (Lp. 212-1 et Lp. 212-2 ; R. 212-1 à R. 212-3)
+    droit: >-
+      la pension d'ancienneté, à la date d'admission à la retraite, à 62 ans et 35 ans de
+      services effectifs : 60 ans et 6 mois en 2025, 61 ans en 2026, 61 ans et 6 mois en
+      2027 ; 31,5 ans de services en 2025, six mois de plus par an jusqu'à 34,5 ans en
+      2031 ; l'âge réduit par les services calédoniens ne descend pas sous 55 ans (Lp.
+      222-1) ; l'échelon tenu douze mois en 2025, quatorze en 2026, seize ensuite ; la
+      minoration par l'âge de départ, 40 % au plus, 10 % la dernière année avant l'âge, le
+      barème glissant de six mois par an jusqu'à 62 ans en 2028, réduite d'un quart pour 35
+      années de services effectifs et de moitié pour 40 ; la majoration au-delà, par année
+      révolue au-delà de 40 années de services effectifs ou de 45 avec les bonifications :
+      1 % (5 % au plus) en 2025 et 2026, 1,5 % (7,5 %) de 2027 à 2029, 2 % (10 %) ensuite
+      (Lp. 232-5-1), la majoration acquise gardée
+    conditions: >-
+      ce que la loi et la délibération écrivent année par année est dans le calendrier et
+      la table, version loi_du_pays_de_2024 et ses années 2025 à 2027 ; la tranche de 10 %
+      de 2027 s'imprime « Supérieur à 60 ans et 6 mois », lue « supérieur ou égal », comme
+      les autres
+    table:
+      fichier: legislation/abattements_clr_par_version.csv
+      lignes:
+        version: [loi_du_pays_de_2024_annee_2025, loi_du_pays_de_2024_annee_2026, loi_du_pays_de_2024_annee_2027, loi_du_pays_de_2024]
+      cle: age_min_mois
+      valeur: taux
+    calendrier:
+      fichier: legislation/calendriers_clr_par_version.csv
+      lignes:
+        version: [loi_du_pays_de_2024]
+      cle: du
+      valeur: valeur
   exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : le communiqué du gouvernement du 28 février 2024 (gouv.nc) décrit
+    l'avant-projet, dont la montée de l'âge diffère de la loi votée (quatre mois par an),
+    sans pension chiffrée ; aucune page de la caisse ni de la direction de la fonction
+    publique avec un exemple
 approximations:
-- version: loi_du_pays_de_2024
+- version: [avant_2003, reforme_de_2003, code_de_2013, reforme_de_2014, bareme_de_2016, bareme_de_2018, loi_du_pays_de_2019, reforme_de_2022, mesures_d_urgence_de_2023, loi_du_pays_de_2024]
   ecart: >-
-    La fiche de régime écrit l'abattement comme 2,5 % par trimestre manquant, quand le
-    droit l'écrit par tranches d'âge : 10 % la première année, puis 16, 24, 35 et 40 %,
-    réduit pour 35 et 40 années de services ; elle ne porte ni la condition de durée de
-    services, ni les réductions d'âge pour services calédoniens, pénibles ou pour
-    enfants, ni la minoration de 6 à 8 % de toutes les pensions, ni l'écrêtement
-    au-delà de six minima vitaux, ni le minimum vital, ni les majorations.
+    Le moteur ouvre le droit à l'âge de la fiche de régime, sans la durée de services qui
+    ouvre la pension d'ancienneté (30 ans, puis 30,5 à 35), sans les réductions d'âge pour
+    services calédoniens, pénibles ou pour enfants, ni les bonifications de durée : qui part
+    plus tôt grâce à elles ne part pas dans le modèle, et qui a moins de 30 ans de services
+    reçoit une pension d'ancienneté au lieu d'une proportionnelle différée.
   effet: >-
-    non mesuré ; les départs de plus d'un an avant l'âge, dont l'abattement simulé est
-    trop fort, et tous les pensionnés, dont la pension simulée est trop haute de la
-    minoration
-- version: [avant_2025, loi_du_pays_de_2024]
+    mesuré le 24 novembre 2026 (sonde du modèle et cas chiffrés du dépôt, au salaire de
+    référence de la sonde, avant l'indemnité de résidence) : sans les bonifications du
+    tiers et du dixième, le moteur liquide 132 à 140 trimestres où la loi compte 40
+    annuités, et la pension perd 12,5 à 17,5 % : partie à 55 ans en 2018 après 33 ans de
+    services, 23 802 € au lieu de 28 851 € ; à 58 ans en 2026 après 34 ans, 25 938 € au
+    lieu de 30 516 €
+- version: [avant_2003]
   ecart: >-
-    La retenue et la contribution portent sur le traitement de base majoré de 73 %, que
-    la fiche de régime ne porte pas ; ses taux de 2026, 12,7 % et 28,5 %, pris au
-    calendrier de la direction de la fonction publique, ne sont pas ceux du code, 13,1 %
-    depuis août 2024 et 27,9 % en 2026.
+    Le moteur ne sait pas compter les services civils pour les cinq sixièmes : la fiche
+    de régime rend le décret de 1954 par 75 % sur 180 trimestres, soit 1/60 des
+    émoluments par année de services ; elle compte de même les services militaires, que
+    le décret ne compte en entier qu'au-delà des trente premières années d'une pension
+    d'ancienneté, ou dans une proportionnelle (art. 11, I) ; elle ne porte pas l'arrondi
+    au semestre du décompte final (art. 11, II), ni l'arrêt des services à la limite
+    d'âge (art. 3, III et IV). À soixante ans, sans trente ans de services, le décret
+    sert une proportionnelle à jouissance immédiate (art. 4, IV, 2°, et 14, I), au même
+    taux : le moteur la rend, au minimum près (art. 13, II, b).
   effet: >-
-    la cotisation simulée est trop basse, d'environ 42 % ; la pension, en annuités, n'en
-    dépend pas, mais l'effort contributif comparé dans les scénarios, oui
+    exacte au regard de la rédaction de 1954, pour une carrière de services civils, à un
+    quart d'annuité près (l'arrondi au semestre, un demi-point d'émoluments) : trente ans
+    valent 50 % des émoluments, au lieu de 60 % avec les 2 % par année du code de 2013
+    que la fiche supposait (une pension de 15 000 au lieu de 18 000 pour 30 000
+    d'émoluments) ; les services militaires d'une proportionnelle y perdent un sixième,
+    non mesuré
+- version: [reforme_de_2003, code_de_2013, reforme_de_2014, bareme_de_2016, bareme_de_2018, loi_du_pays_de_2019, reforme_de_2022, mesures_d_urgence_de_2023, loi_du_pays_de_2024]
+  ecart: >-
+    Le moteur ne lit pas les barèmes de R. 232-6 (bareme_anticipation ne connaît que «
+    convention_1947 ») : la fiche de régime les approche par une décote au trimestre avant
+    l'âge d'ouverture, une pente et un plafond par version, sans les colonnes du barème I
+    (la date d'ouverture des droits), sans le barème I gardé à qui avait ouvert ses droits
+    avant le 1er mars 2014, ni les réductions d'un quart ou de moitié pour 35 ou 40 années
+    de services effectifs.
+  effet: >-
+    mesuré le 24 novembre 2026 de 45 à 62 ans, de six mois en six mois : exacte aux âges
+    entiers sous les barèmes de 2014 et de 2016, un point de trop peu entre deux ; de -1,5
+    à +5 points sous celui de 2018 ; jusqu'à 7 points de trop peu sous ceux de 2024 et
+    d'après, entre deux âges entiers ; de -4,25 à +13,9 points sous le barème I. Sur les
+    carrières : partie à 57 ans en 2019, droits ouverts en février 2014, 9 % au lieu de
+    2,25 % (pension -6,9 %) ; à 57 ans en 2013 après 35 ans de services, 4,5 % au lieu
+    de 1,5 % (-3,0 %) ; exacte à 55 ans en 2018 (10 %) et à 58 ans en 2026 (24 %)
+- version: [avant_2003, reforme_de_2003, code_de_2013, reforme_de_2014, bareme_de_2016, bareme_de_2018, loi_du_pays_de_2019, reforme_de_2022, mesures_d_urgence_de_2023, loi_du_pays_de_2024]
+  ecart: >-
+    Le moteur ne porte ni l'indemnité de résidence de 73 % du principal, ni l'écrêtement
+    des émoluments au-delà de six minimums vitaux, ni le minimum vital, ni la majoration
+    au-delà de quarante ans de services ; il calcule 2 % par annuité du traitement saisi.
+  effet: >-
+    l'indemnité de résidence est sans écart pour un résident si le traitement saisi est
+    le traitement perçu, majoré de 73 % (R. 212-1) : 2 % par annuité de ce traitement
+    valent le principal et l'indemnité ; un non-résident reçoit alors 1,73 fois sa
+    pension (lecture retenue, à confirmer). L'écrêtement, le minimum et la majoration ne
+    touchent aucune des carrières sondées : non mesurés
 sources:
-  lu_le: 2026-10-16
-  prochaine_relecture: 2027-04-16
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-01-15
+  lectures_divergentes:
+  - >-
+    Lp. 232-4, II, dit « l'âge du pensionné à la date de l'ouverture de ses droits à
+    pension », et les tables de R. 232-6, II, de 2016 à 2024, « Age de départ » : la fiche
+    suit la table, que les communiqués du gouvernement suivent aussi (« une personne qui
+    fait le choix de partir en retraite à 50 ans », 10 juillet 2018). Le barème I suit de
+    même l'âge de départ : Lp. 232-4, I, dit « l'âge du pensionné et [...] la date
+    d'ouverture de ses droits », et sa table n'a qu'une colonne par date d'ouverture.
+    Lu à l'âge d'ouverture, il donnerait, pour des droits ouverts à 51 ans début 2007 et
+    un départ à 57 ans, 7 % au lieu de 3 %.
   a_relire:
   - >-
-    Lire les rédactions successives du code depuis 2013 (lois du pays n° 2014-5,
-    n° 2016-4, n° 2019-11, n° 2022-5 ; délibérations n° 116 de 2014, n° 220 de 2022,
-    n° 346 de 2023), que Juridoc publie en versions datées, pour l'âge, la durée et les
-    abattements de 2014 à 2024 ; et le régime de la caisse d'avant 2013.
+    Les délibérations de la réforme de 2002-2003, le décret n° 54-48 dans ses rédactions
+    d'après 1955 (lu dans celle de 1954, au fac-similé du JORF du 16 janvier 1954) et la
+    délibération n° 365/CP du 17 novembre 1994 : non lus. Au Journal officiel de la
+    Nouvelle-Calédonie, d'où ces textes viennent, et non au JORF.
   - >-
-    Dire si les émoluments de base de la pension comprennent la majoration de 73 % du
-    traitement soumis à retenue (Lp. 212-1 et Lp. 232-2).
+    L'origine de la réduction de moitié du pourcentage de Lp. 232-4, II, pour inaptitude
+    (Lp. 253-1), que la version consolidée de Juridoc porte sous la seule mention de la loi
+    du pays n° 2014-5, article 15, qui ne l'écrit pas.
+  - >-
+    La limite d'âge d'avant la loi du pays n° 2019-11 (statut général des fonctionnaires),
+    qui borne le départ.
   lectures:
   - type: autre
     reference: >-
-      Juridoc (juridoc.gouv.nc) : code des pensions de retraites des fonctionnaires
-      relevant des fonctions publiques de Nouvelle-Calédonie, partie législative,
-      version du 1er janvier 2025, et partie réglementaire, version du 23 décembre 2025
-    date: 2026-10-16
+      JONC : n° 8913 du 31 mai 2013, n° 8917 du 13 juin 2013, du 25 février 2014, n° 9007 du
+      27 février 2014, n° 9017 du 3 avril 2014 (errata), du 18 février 2016, n° 9269 du 28
+      avril 2016, n° 9579 du 12 juillet 2018, du 18 avril 2019, du 5 mai 2022, du 19 avril
+      2022, n° 10636 du 29 septembre 2023, n° 10786 du 12 août 2024, du 19 septembre 2024,
+      n° 10810 du 3 octobre 2024, n° 11020 du 31 décembre 2025
+    date: 2026-11-24
+  - type: autre
+    reference: >-
+      Juridoc : code des pensions de retraites des fonctionnaires relevant des fonctions
+      publiques de Nouvelle-Calédonie, parties législative (version du 1er janvier 2025) et
+      réglementaire (version du 23 décembre 2025), article par article
+    date: 2026-11-24
+    url: https://juridoc.gouv.nc
+  - type: autre
+    reference: >-
+      Gouvernement de la Nouvelle-Calédonie, communiqué du 10 juillet 2018, « Modification
+      des taux de minoration des retraites des agents des fonctions publiques »
+    date: 2018-07-10
+    url: https://gouv.nc/sites/default/files/atoms/files/2018.07.10_cp_modification_des_taux_de_minoration_des_retraites_des_agents_des_fonctions_publiques.pdf
 reformes: []
 code:
   moteur: >-
-    une fiche de régime en annuités, une période par année de la montée de 2024 à 2028,
-    sur le dernier traitement indiciaire
+    une fiche de régime en annuités, une ligne de liquidation par version et par année de
+    la montée de 2025 à 2032, au dernier traitement ; PROPOSÉ, ligne par ligne, en
+    commentaire : la durée de services, les réductions d'âge, les bonifications, le barème
+    de minoration (bareme_anticipation, qui renvoie à cette fiche), l'échelon tenu,
+    l'écrêtement, l'indemnité de résidence, le minimum et la majoration
   javascript: >-
     moteur/js/regimes.js : CatalogueRegimes ; moteur/js/droit/liquider.js :
     liquiderChaqueRegime
   parametres: >-
-    regimes/fonctionnaires_pacifique.yaml : age_ouverture, taux_plein,
-    duree_requise_trimestres, decote_par_trimestre, taux_cotisation_retraite,
-    part_salariale
+    contenu.parametres de chaque version : age_ans, annuites_max,
+    annuites_max_avec_bonifications, bareme, bareme_i_si_conditions_reunies_avant,
+    duree_services_ans, echelon_tenu_mois, ecretement_au_dela_de_minimums_vitaux,
+    indemnite_de_residence, majoration, minimum, reduction_du_bareme,
+    services_civils_comptes, taux_par_annuite ; regimes/fonctionnaires_pacifique.yaml : du,
+    age_ouverture, age_taux_plein, taux_plein, duree_requise_trimestres,
+    decote_par_trimestre, decote_trimestres_maximum, taux_cotisation_retraite,
+    part_salariale ; legislation/abattements_clr_par_version.csv,
+    legislation/calendriers_clr_par_version.csv : age_min_mois, age_max_mois,
+    ouverture_du, taux, reduit, parametre, valeur
   tests: >-
-    tests/temoins/simulations.json, les carrières du statut fonctionnaire_pacifique, que
-    le portage rejoue
+    tests/temoins/simulations.json, les carrières du statut fonctionnaire_pacifique ;
+    tests/test_cas_chiffres_clr.py, les cas posés à la main sur les textes, que
+    tests/droit_clr.py rejoue sur cette fiche et ses tables
 historique:
 - >-
   2026-10-16 — écrite à l'étape 2 de l'action 145 : la caisse locale de retraites de
   Nouvelle-Calédonie n'avait que la fiche générique de liquidation. Le code des pensions,
   lu sur Juridoc, écrit l'abattement par tranches d'âge, la minoration de toutes les
   pensions et l'assiette majorée de 73 %. Aucun chiffre ne change.
+- >-
+  2026-11-24 — récrite au format de la note de décision 0009 : dix versions datées à la
+  date d'effet, de 1954 à 2025, au lieu de deux ; les rédactions de 2013 à 2025 lues au
+  JONC ; les barèmes et les calendriers en tables ; la minoration de toutes les pensions
+  passe à sa fiche ; un exemple officiel, le départ à 50 ans du communiqué du 10 juillet
+  2018.
 effet: >-
-  Les fonctionnaires de Nouvelle-Calédonie : leur pension est simulée au bon âge et au
-  bon taux par annuité, mais sans minoration ni réduction d'âge, avec un abattement trop
-  fort, et leur cotisation sur une assiette trop basse.
+  Les fonctionnaires de Nouvelle-Calédonie : leur pension est simulée à l'âge de la date
+  d'effet et à 2 % par annuité, sans condition de durée ni réduction d'âge, sans
+  minoration par l'âge de départ, sans indemnité de résidence ni minimum.

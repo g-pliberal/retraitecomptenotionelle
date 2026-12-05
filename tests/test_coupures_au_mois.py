@@ -198,6 +198,9 @@ def test_les_regimes_qu_un_texte_coupe_au_jour():
                        # présume l'incapacité du ministre du culte, à 65 puis
                        # 60 ans, au 6 mars 1978 et au 25 juin 2001
                        "cultes_alsace_moselle",
+                       # réforme de 2003 au 1er juillet 2003, code de 2013 au 1er
+                       # juillet 2013, barèmes et lois du pays de 2014 à 2019
+                       "fonctionnaires_pacifique",
                        # article 15 des statuts récrit, en vigueur le 10 janvier 2024
                        "cavp_complementaire",
                        # arrêté du 22 mars 2017, en vigueur le 30 mars 2017

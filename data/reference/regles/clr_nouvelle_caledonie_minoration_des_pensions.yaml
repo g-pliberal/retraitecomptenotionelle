@@ -1,0 +1,486 @@
+schema_version: 1
+id: clr_nouvelle_caledonie_minoration_des_pensions
+intitule: >-
+  Tout pensionné de la caisse locale de retraites de Nouvelle-Calédonie supporte une
+  minoration de sa pension, de la majoration pour enfants et de l'indemnité de résidence :
+  1 % en avril 2006, puis un point par an jusqu'à 5 % en 2010, 6 % depuis le 1er octobre
+  2023, 9 % d'août 2024 à décembre 2025, 8 % en 2026 et 2027 ; les pensions concédées avant
+  le 1er avril 2006 n'y sont soumises que depuis le 1er mars 2014, de 1,6 % à 5 %.
+domaine: revalorisation
+regimes: [fonctionnaires_pacifique]
+etape: faire_vivre
+face: droit
+etat: manquante
+lit:
+- la date d'effet de la pension, qui tient lieu de sa date de concession (lecture retenue)
+- l'échéance servie
+- la pension, la majoration pour enfants et l'indemnité de résidence de l'échéance
+ecrit:
+- la minoration de l'échéance, que la pension servie supporte
+dates_qui_decident:
+- pension.echeance
+- liquidation.date_effet
+# Lue le 24 novembre 2026, intégrée le 5 décembre 2026. Les textes sont une
+# délibération du congrès de 2006, lue citée par le tribunal administratif, le code
+# des pensions de retraites des fonctionnaires relevant des fonctions publiques de
+# Nouvelle-Calédonie (loi du pays n° 2013-1 et délibération n° 101/CP) et ses
+# modifications, lus au Journal officiel de la Nouvelle-Calédonie (JONC), hors de
+# l'index de la DILA. Les taux, échéance par échéance, sont dans
+# legislation/minorations_clr_par_version.csv, que la version désigne. Les
+# minorations de Lp. 232-4 (par l'âge, à la liquidation) et de Lp. 232-5 (toutes les
+# pensions, à l'échéance) « sont cumulables », sans porter la pension sous les
+# minima de Lp. 232-3 (Lp. 232-6) ; la première est dans la fiche
+# clr_nouvelle_caledonie_pension_des_fonctionnaires.
+versions:
+- id: sans_minoration
+  statut: supposee
+  vise: pensions_servies
+  hypothese: >-
+    aucune minoration de toutes les pensions avant le 1er avril 2006 : la délibération
+    n° 169 du 29 mars 2006 l'insère au décret n° 54-48 (article 13, IX), à 1 % « à
+    compter du 1er avril 2006 », et les communiqués du gouvernement datent sa création
+    de la réforme de 2006 ; le décret n'est pas lu avant cette date
+  fiabilite: haute
+  bornes:
+    pension.echeance: [null, 2006-04-01]
+  contenu:
+    droit: aucune minoration de la pension servie
+    table:
+      fichier: legislation/minorations_clr_par_version.csv
+      lignes:
+        version: [sans_minoration]
+      cle: echeance_du
+      valeur: taux
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : les communiqués du gouvernement de la Nouvelle-Calédonie du 10
+    juillet 2018, du 29 décembre 2021, du 9 mars 2022, du 13 septembre 2023 et du 28
+    février 2024 (gouv.nc), qui donnent les taux sans pension chiffrée ; les jugements du
+    tribunal administratif de Nouvelle-Calédonie n° 06216-06217 du 30 novembre 2006,
+    n° 06-368 du 20 mars 2007, n° 09124 et n° 09205 du 17 novembre 2009 (Juridoc), qui
+    citent les taux sans montant ; aucune page d'exemple de la caisse n'a été trouvée
+- id: deliberation_de_2006
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - reference: >-
+      délibération du congrès de la Nouvelle-Calédonie n° 169 du 29 mars 2006 relative au
+      régime général de retraites des agents relevant des fonctions publiques de
+      Nouvelle-Calédonie et à la caisse locale de retraites, citée par le tribunal
+      administratif de Nouvelle-Calédonie, jugement n° 06216-06217 du 30 novembre 2006
+      (Juridoc) ; publication au JONC non trouvée
+    article: article 12, qui insère un IX à l'article 13 du décret modifié n° 54-48 du 4 janvier 1954
+    en_vigueur: 2006-04-01
+    citation: >-
+      « IX - les pensionnés relevant du présent régime supportent sur le montant de leur
+      pension, augmenté éventuellement de la majoration de pension pour enfants et de
+      l'indemnité temporaire de résidence, une minoration dont le taux est fixé : - à 1 % à
+      compter du 1er avril 2006 ;- à 2% à compter du 1er avril 2007 ; - à 3% à compter du
+      1er avril 2008 ; - à 4% à compter du 1er avril 2009 ;- à 5% à compter du 1er avril
+      2010. »
+    lu_le: 2026-11-24
+  - reference: même délibération, même jugement
+    article: article 14, qui insère un III à l'article 23 du décret (pensions de réversion)
+    en_vigueur: 2006-04-01
+    citation: >-
+      « III- les bénéficiaires d'une pension de réversion, [...] supportent, lorsque le
+      montant de leur pension excède le minimum vital prévu à l'article 43 du présent
+      décret, une minoration dont le taux est fixé : - à 1% à compter du 1er avril 2006 [...]
+      En aucun cas, le montant de la pension peut être inférieur au minimum vital prévu à
+      l'article 43 du présent décret »
+    lu_le: 2026-11-24
+  bornes:
+    pension.echeance: [2006-04-01, 2013-07-01]
+    liquidation.date_effet: [2006-04-01, null]
+  contenu:
+    droit: >-
+      la pension, augmentée de la majoration pour enfants et de l'indemnité temporaire de
+      résidence, supporte une minoration de 1 % au 1er avril 2006, puis d'un point de plus
+      chaque 1er avril jusqu'à 5 % au 1er avril 2010 ; la réversion ne la supporte qu'au-delà
+      du minimum vital, et sans descendre sous lui
+    conditions: >-
+      les pensions concédées depuis le 1er avril 2006 ; celles d'avant relèvent de la version
+      pensions_concedees_avant_2006. Le tribunal administratif juge que la pension se calcule
+      « en fonction des circonstances de fait et des dispositions en vigueur à la date à
+      laquelle cette pension est concédée » (jugement n° 09205 du 17 novembre 2009) ; la
+      date d'effet en tient lieu
+    table:
+      fichier: legislation/minorations_clr_par_version.csv
+      lignes:
+        version: [deliberation_de_2006]
+      cle: echeance_du
+      valeur: taux
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : les communiqués du gouvernement de la Nouvelle-Calédonie du 10
+    juillet 2018, du 29 décembre 2021, du 9 mars 2022, du 13 septembre 2023 et du 28
+    février 2024 (gouv.nc), qui donnent les taux sans pension chiffrée ; les jugements du
+    tribunal administratif de Nouvelle-Calédonie n° 06216-06217 du 30 novembre 2006,
+    n° 06-368 du 20 mars 2007, n° 09124 et n° 09205 du 17 novembre 2009 (Juridoc), qui
+    citent les taux sans montant ; aucune page d'exemple de la caisse n'a été trouvée
+- id: pensions_concedees_avant_2006
+  statut: supposee
+  vise: pensions_servies
+  fermee_par:
+    pension.echeance: reforme_de_2014_pensions_d_avant_2006
+  hypothese: >-
+    aucune minoration jusqu'au 28 février 2014 pour les pensions concédées avant le 1er
+    avril 2006. La caisse la leur a d'abord appliquée, et le tribunal administratif l'a
+    validée (jugements n° 06216-06217 du 30 novembre 2006 et n° 06-368 du 20 mars 2007, une
+    pension liquidée en 1998) ; puis le gouvernement l'a remboursée, « un demi-milliard de
+    francs, perçu illégalement » (Les Nouvelles Calédoniennes, « Le syndicat des retraités
+    présente la facture », date non lue) ; en 2009 le tribunal oppose déjà les nouveaux
+    retraités à ceux « ayant acquis leur droit à pension avant l'entrée en vigueur » de la
+    délibération (jugement n° 09124) ; et la loi du pays n° 2014-5 ne les y soumet qu'« A
+    compter du 1er mars 2014 », ce que le communiqué du 9 mars 2022 appelle l'« extension de
+    la minoration de pension de 5 % aux agents partis à la retraite avant le 1er avril 2006 ».
+    La décision qui l'écarte de 2006 à 2014 n'est pas trouvée
+  fiabilite: >-
+    moyenne : la fin de la minoration de ces pensions est sûre en 2014, son début et sa fin
+    de 2006 à 2009 ne le sont pas
+  textes:
+  - reference: >-
+      délibération n° 169 du 29 mars 2006, citée par le tribunal administratif de
+      Nouvelle-Calédonie, jugement n° 06216-06217 du 30 novembre 2006
+    article: article 12
+    en_vigueur: 2006-04-01
+    lu_le: 2026-11-24
+  bornes:
+    pension.echeance: [2006-04-01, 2014-03-01]
+    liquidation.date_effet: [null, 2006-04-01]
+  contenu:
+    droit: aucune minoration de la pension servie
+    table:
+      fichier: legislation/minorations_clr_par_version.csv
+      lignes:
+        version: [pensions_concedees_avant_2006]
+      cle: echeance_du
+      valeur: taux
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : les communiqués du gouvernement de la Nouvelle-Calédonie du 10
+    juillet 2018, du 29 décembre 2021, du 9 mars 2022, du 13 septembre 2023 et du 28
+    février 2024 (gouv.nc), qui donnent les taux sans pension chiffrée ; les jugements du
+    tribunal administratif de Nouvelle-Calédonie n° 06216-06217 du 30 novembre 2006,
+    n° 06-368 du 20 mars 2007, n° 09124 et n° 09205 du 17 novembre 2009 (Juridoc), qui
+    citent les taux sans montant ; aucune page d'exemple de la caisse n'a été trouvée
+- id: code_de_2013
+  statut: lue
+  vise: pensions_servies
+  fermee_par:
+    pension.echeance: reforme_de_2014
+  textes:
+  - reference: >-
+      loi du pays n° 2013-1 du 30 mai 2013 relative au code des pensions de retraites des
+      fonctionnaires relevant des fonctions publiques de Nouvelle-Calédonie (JONC n° 8913
+      du 31 mai 2013, p. 4362)
+    article: Lp. 232-5 et Lp. 232-6
+    en_vigueur: 2013-07-01
+    publie_le: 2013-05-31
+    citation: >-
+      « Les pensionnés relevant du présent régime supportent sur le montant de leur pension,
+      augmenté éventuellement de la majoration de pension pour enfants et de l'indemnité
+      temporaire de résidence, une minoration dont le taux est fixé par voie de délibération.
+      » ; « Les minorations prévues aux articles Lp. 232-4 et Lp. 232-5 sont cumulables. En
+      aucun cas, le montant de la pension, minorée [...] ne peut être inférieur aux minima
+      prévus à l'article Lp. 232-3. »
+    lu_le: 2026-11-24
+  - reference: >-
+      délibération n° 101/CP du 31 mai 2013 relative au code des pensions de retraites
+      (JONC n° 8917 du 13 juin 2013, p. 4637)
+    article: R. 232-7
+    en_vigueur: 2013-07-01
+    publie_le: 2013-06-13
+    citation: >-
+      « Le taux de la minoration prévue à l'article Lp. 232-5 est fixé à 5 % à compter du 1er
+      avril 2010. »
+    lu_le: 2026-11-24
+  bornes:
+    pension.echeance: [2013-07-01, 2014-03-01]
+    liquidation.date_effet: [2006-04-01, null]
+  contenu:
+    droit: >-
+      5 % de la pension, de la majoration pour enfants et de l'indemnité temporaire de
+      résidence ; cumulable avec la minoration par l'âge, sans porter la pension sous les
+      minima
+    conditions: >-
+      le code reprend « les pensionnés relevant du présent régime » ; la loi du pays de 2014
+      montre que ceux dont la pension a été concédée avant le 1er avril 2006 n'y étaient pas
+      soumis : ils restent à la version pensions_concedees_avant_2006
+    table:
+      fichier: legislation/minorations_clr_par_version.csv
+      lignes:
+        version: [code_de_2013]
+      cle: echeance_du
+      valeur: taux
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : les communiqués du gouvernement de la Nouvelle-Calédonie du 10
+    juillet 2018, du 29 décembre 2021, du 9 mars 2022, du 13 septembre 2023 et du 28
+    février 2024 (gouv.nc), qui donnent les taux sans pension chiffrée ; les jugements du
+    tribunal administratif de Nouvelle-Calédonie n° 06216-06217 du 30 novembre 2006,
+    n° 06-368 du 20 mars 2007, n° 09124 et n° 09205 du 17 novembre 2009 (Juridoc), qui
+    citent les taux sans montant ; aucune page d'exemple de la caisse n'a été trouvée
+- id: reforme_de_2014
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - reference: >-
+      délibération n° 116 du 18 février 2014 portant modification du code des pensions de
+      retraites (JONC n° 9007 du 27 février 2014, p. 2110)
+    article: article 26 (R. 232-7, premier alinéa)
+    en_vigueur: 2014-03-01
+    publie_le: 2014-02-27
+    citation: >-
+      « Le taux de la minoration prévue au 1er alinéa de l'article Lp. 232-5 est fixé à 5 % à
+      compter du 1er avril 2010. »
+    lu_le: 2026-11-24
+  bornes:
+    pension.echeance: [2014-03-01, 2023-10-01]
+    liquidation.date_effet: [2006-04-01, null]
+  contenu:
+    droit: 5 %, comme avant ; « l'indemnité temporaire » devient l'indemnité de résidence
+    table:
+      fichier: legislation/minorations_clr_par_version.csv
+      lignes:
+        version: [reforme_de_2014]
+      cle: echeance_du
+      valeur: taux
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : les communiqués du gouvernement de la Nouvelle-Calédonie du 10
+    juillet 2018, du 29 décembre 2021, du 9 mars 2022, du 13 septembre 2023 et du 28
+    février 2024 (gouv.nc), qui donnent les taux sans pension chiffrée ; les jugements du
+    tribunal administratif de Nouvelle-Calédonie n° 06216-06217 du 30 novembre 2006,
+    n° 06-368 du 20 mars 2007, n° 09124 et n° 09205 du 17 novembre 2009 (Juridoc), qui
+    citent les taux sans montant ; aucune page d'exemple de la caisse n'a été trouvée
+- id: reforme_de_2014_pensions_d_avant_2006
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - reference: >-
+      loi du pays n° 2014-5 du 12 février 2014 portant modification du code des pensions de
+      retraite des fonctionnaires (JONC du 25 février 2014, p. 2002)
+    article: article 16, 1° (Lp. 232-5, deuxième alinéa)
+    en_vigueur: 2014-03-01
+    publie_le: 2014-02-25
+    citation: >-
+      « A compter du 1er mars 2014, les pensionnés relevant du présent régime, dont la
+      pension a été concédée avant le 1er avril 2006, supportent sur le montant de leur
+      pension, augmenté éventuellement de la majoration de pension pour enfants et de
+      l'indemnité de résidence, une minoration dont le taux est fixé par voie de
+      délibération. »
+    lu_le: 2026-11-24
+  - reference: délibération n° 116 du 18 février 2014 (JONC n° 9007 du 27 février 2014)
+    article: article 26 (R. 232-7, second alinéa)
+    en_vigueur: 2014-03-01
+    publie_le: 2014-02-27
+    citation: >-
+      « Le taux de la minoration prévue au deuxième alinéa de l'article Lp. 232-5 est fixé à
+      : 1° 1.6 % à compter du 1er mars 2014 ; 2° 3.3 % à compter du 1er mars 2015 ; 3° 5 % à
+      compter du 1er mars 2016. »
+    lu_le: 2026-11-24
+  bornes:
+    pension.echeance: [2014-03-01, 2023-10-01]
+    liquidation.date_effet: [null, 2006-04-01]
+  contenu:
+    droit: >-
+      les pensions concédées avant le 1er avril 2006 supportent 1,6 % au 1er mars 2014, 3,3 %
+      au 1er mars 2015, 5 % au 1er mars 2016
+    table:
+      fichier: legislation/minorations_clr_par_version.csv
+      lignes:
+        version: [reforme_de_2014_pensions_d_avant_2006]
+      cle: echeance_du
+      valeur: taux
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : les communiqués du gouvernement de la Nouvelle-Calédonie du 10
+    juillet 2018, du 29 décembre 2021, du 9 mars 2022, du 13 septembre 2023 et du 28
+    février 2024 (gouv.nc), qui donnent les taux sans pension chiffrée ; les jugements du
+    tribunal administratif de Nouvelle-Calédonie n° 06216-06217 du 30 novembre 2006,
+    n° 06-368 du 20 mars 2007, n° 09124 et n° 09205 du 17 novembre 2009 (Juridoc), qui
+    citent les taux sans montant ; aucune page d'exemple de la caisse n'a été trouvée
+- id: mesures_d_urgence_de_2023
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - reference: >-
+      délibération n° 346 du 29 septembre 2023 portant mesures d'urgence en faveur de la
+      caisse locale de retraites (JONC n° 10636 du 29 septembre 2023, p. 20320)
+    article: article 1er, 5° et 6° (R. 232-7 et R. 261-1 réécrits) ; article 3, I
+    en_vigueur: 2023-10-01
+    publie_le: 2023-09-29
+    citation: >-
+      « A compter du 1er octobre 2023, le taux de la minoration prévue à l'article Lp. 232-5
+      est fixé à 6 % » ; « A compter du 1er octobre 2023, le taux de la minoration prévue à
+      l'article Lp. 261-1 est fixé à 6 % » ; « I- La présente délibération entre en vigueur
+      le 1er octobre 2023. »
+    lu_le: 2026-11-24
+  bornes:
+    pension.echeance: [2023-10-01, null]
+  contenu:
+    droit: >-
+      6 % pour toutes les pensions, de droit propre et de réversion, quelle que soit leur
+      date de concession : R. 232-7 réécrit ne garde plus de taux à part pour les pensions
+      concédées avant le 1er avril 2006
+    table:
+      fichier: legislation/minorations_clr_par_version.csv
+      lignes:
+        version: [mesures_d_urgence_de_2023]
+      cle: echeance_du
+      valeur: taux
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : les communiqués du gouvernement de la Nouvelle-Calédonie du 10
+    juillet 2018, du 29 décembre 2021, du 9 mars 2022, du 13 septembre 2023 et du 28
+    février 2024 (gouv.nc), qui donnent les taux sans pension chiffrée ; les jugements du
+    tribunal administratif de Nouvelle-Calédonie n° 06216-06217 du 30 novembre 2006,
+    n° 06-368 du 20 mars 2007, n° 09124 et n° 09205 du 17 novembre 2009 (Juridoc), qui
+    citent les taux sans montant ; aucune page d'exemple de la caisse n'a été trouvée
+- id: mesures_exceptionnelles_de_2024
+  statut: lue
+  vise: pensions_servies
+  exception_de: mesures_d_urgence_de_2023
+  fermee_par:
+    pension.echeance: mesures_d_urgence_de_2023
+  textes:
+  - reference: >-
+      délibération n° 422 du 8 août 2024 portant mesures exceptionnelles en faveur de la
+      caisse locale de retraites (JONC n° 10786 du 12 août 2024, p. 15135)
+    article: articles 2 et 3
+    en_vigueur: 2024-08-01
+    publie_le: 2024-08-12
+    citation: >-
+      « Par dérogation aux articles R. 232-7 et R. 261-1 [...], le taux de la minoration
+      prévue aux articles Lp. 232-5 et Lp. 261-1 de ce code est fixé à 9 % pour la période
+      comprise entre 1er août 2024 et le 31 décembre 2025 » ; « Les dispositions de la
+      présente délibération s'appliquent aux traitements et pensions versées à compter du
+      mois d'août 2024. »
+    lu_le: 2026-11-24
+  bornes:
+    pension.echeance: [2024-08-01, 2026-01-01]
+  contenu:
+    droit: 9 % d'août 2024 à décembre 2025, par dérogation aux 6 % de R. 232-7
+    conditions: >-
+      publiée le 12 août, elle vise les pensions « versées à compter du mois d'août 2024 » :
+      l'échéance d'août en relève
+    table:
+      fichier: legislation/minorations_clr_par_version.csv
+      lignes:
+        version: [mesures_exceptionnelles_de_2024]
+      cle: echeance_du
+      valeur: taux
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : les communiqués du gouvernement de la Nouvelle-Calédonie du 10
+    juillet 2018, du 29 décembre 2021, du 9 mars 2022, du 13 septembre 2023 et du 28
+    février 2024 (gouv.nc), qui donnent les taux sans pension chiffrée ; les jugements du
+    tribunal administratif de Nouvelle-Calédonie n° 06216-06217 du 30 novembre 2006,
+    n° 06-368 du 20 mars 2007, n° 09124 et n° 09205 du 17 novembre 2009 (Juridoc), qui
+    citent les taux sans montant ; aucune page d'exemple de la caisse n'a été trouvée
+- id: minoration_de_2026_et_2027
+  statut: lue
+  vise: pensions_servies
+  exception_de: mesures_d_urgence_de_2023
+  fermee_par:
+    pension.echeance: mesures_d_urgence_de_2023
+  textes:
+  - reference: >-
+      délibération n° 534 du 23 décembre 2025 portant modification du taux de minoration des
+      pensions de retraites (JONC n° 11020 du 31 décembre 2025, p. 28819)
+    article: articles 1er et 2
+    en_vigueur: 2026-01-01
+    publie_le: 2025-12-31
+    citation: >-
+      « Par dérogation aux articles R. 232-7 et R. 261-1 [...], le taux de la minoration
+      prévue aux articles Lp. 232-5 et Lp. 261-1 du même code est fixé comme suit : - 8% pour
+      la période comprise entre le 1er janvier 2026 et le 31 décembre 2027. Le gouvernement
+      de la Nouvelle-Calédonie est habilité à réduire ce taux de minoration à 7% pour la
+      période comprise entre le 1er janvier 2027 et le 31 décembre 2027 après avoir constaté
+      le versement effectif du financement des établissements hospitaliers dû au titre du
+      RUAMM pour l'exercice 2026. » ; « La présente délibération entre en vigueur le premier
+      jour du mois qui suit sa publication »
+    lu_le: 2026-11-24
+  bornes:
+    pension.echeance: [2026-01-01, 2028-01-01]
+  contenu:
+    droit: >-
+      8 % en 2026 et 2027, par dérogation aux 6 % de R. 232-7, qui reprennent au 1er janvier
+      2028 ; 7 % en 2027 si le gouvernement le constate par arrêté, qui n'est pas encore pris
+      au 24 novembre 2026
+    table:
+      fichier: legislation/minorations_clr_par_version.csv
+      lignes:
+        version: [minoration_de_2026_et_2027]
+      cle: echeance_du
+      valeur: taux
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026 : les communiqués du gouvernement de la Nouvelle-Calédonie du 10
+    juillet 2018, du 29 décembre 2021, du 9 mars 2022, du 13 septembre 2023 et du 28
+    février 2024 (gouv.nc), qui donnent les taux sans pension chiffrée ; les jugements du
+    tribunal administratif de Nouvelle-Calédonie n° 06216-06217 du 30 novembre 2006,
+    n° 06-368 du 20 mars 2007, n° 09124 et n° 09205 du 17 novembre 2009 (Juridoc), qui
+    citent les taux sans montant ; aucune page d'exemple de la caisse n'a été trouvée
+approximations: []
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-01-15
+  a_relire:
+  - >-
+    Un arrêté du gouvernement ramène-t-il la minoration à 7 % pour 2027 (délibération n° 534,
+    article 1er) ? À relire au JONC dès janvier 2027.
+  - >-
+    La décision ou la délibération qui a mis fin, entre 2007 et 2009, à la minoration des
+    pensions concédées avant le 1er avril 2006, et la date du remboursement : non trouvées
+    (Juridoc, jurisprudence du tribunal administratif et de la cour administrative d'appel
+    de Paris ; Les Nouvelles Calédoniennes, article payant).
+  - >-
+    La publication au JONC de la délibération n° 169 du 29 mars 2006, lue citée par les
+    jugements du tribunal administratif seulement.
+  lectures:
+  - type: autre
+    reference: >-
+      JONC (juridoc.gouv.nc, « JONC ») : n° 8913 du 31 mai 2013, n° 8917 du 13 juin 2013,
+      du 25 février 2014, n° 9007 du 27 février 2014, n° 10636 du 29 septembre 2023,
+      n° 10786 du 12 août 2024, n° 11020 du 31 décembre 2025
+    date: 2026-11-24
+  - type: autre
+    reference: >-
+      Tribunal administratif de Nouvelle-Calédonie, jugements n° 06216-06217 du 30 novembre
+      2006, n° 06-368 du 20 mars 2007, n° 09124 et n° 09205 du 17 novembre 2009 (Juridoc,
+      jurisprudence)
+    date: 2009-11-17
+    url: https://juridoc.gouv.nc
+  - type: autre
+    reference: >-
+      Gouvernement de la Nouvelle-Calédonie, communiqués du 9 mars 2022 (« extension de la
+      minoration de pension de 5 % aux agents partis à la retraite avant le 1er avril 2006 »)
+      et du 13 septembre 2023 (« L'augmentation d'un point du taux de minoration appliqué aux
+      pensions, qui passerait de 5 à 6 % »)
+    date: 2023-09-13
+    url: https://gouv.nc/sites/default/files/atoms/files/2023.09.13_cp_mesures_durgence_clr.pdf
+code:
+  moteur: >-
+    aucun : le moteur ne minore aucune pension servie de la caisse. PROPOSÉ : une mesure sur
+    les pensions versées, à l'échéance, que l'étape faire_vivre applique comme les
+    prélèvements, au taux que la table donne à l'échéance et à la date d'effet
+  javascript: >-
+    moteur/js/revalorisation.js : faireVivre, PensionServie.coefficient ;
+    moteur/js/echeancier.js : Echeancier._echeance
+  parametres: >-
+    legislation/minorations_clr_par_version.csv : echeance_du, echeance_au, taux
+  tests: >-
+    tests/test_cas_chiffres_clr.py, les minorations d'une pension de mars 2009, d'avril
+    2006 et d'avant avril 2006, que tests/droit_clr.py lit dans cette fiche et sa table
+historique:
+- >-
+  2026-11-24 — écrite pour l'intégration du régime : la fiche
+  clr_nouvelle_caledonie_pension_des_fonctionnaires portait la minoration de toutes les
+  pensions dans son contenu, 6 % puis 8 %, sans la délibération de 2006, sans les pensions
+  concédées avant le 1er avril 2006, ni les 9 % d'août 2024 à décembre 2025 ; elle passe ici,
+  datée à l'échéance.
+effet: >-
+  Toutes les pensions de la caisse, servies : 5 % de 2010 à septembre 2023, 6 % ensuite, 9 %
+  d'août 2024 à décembre 2025, 8 % en 2026 et 2027, que le modèle ne retire pas.

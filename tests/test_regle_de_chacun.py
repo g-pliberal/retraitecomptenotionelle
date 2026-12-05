@@ -248,6 +248,13 @@ PRESUMES = {
         "la CARMF, dont la chronologie date de 1979 la retraite à soixante ans "
         "« avec un coefficient d'abattement », indice d'une minoration par "
         "l'âge dès cette date")),
+    ("fonctionnaires_pacifique", "duree"): (2003, 2004, (
+        "générations 1934 à 1936 : décret n° 54-48 du 4 janvier 1954, art. 11, lu, "
+        "les services civils aux cinq sixièmes, 37,5 annuités au plus, gardé "
+        "jusqu'au 30 juin 2003 ; le code de 2013, qui les compte en entier, "
+        "supposé dès le 1er juillet 2003. La fin des cinq sixièmes, entre 1955 et "
+        "2013, n'est pas datée : délibérations du territoire non lues, le JONC "
+        "d'avant 2003 injoignable le 5 décembre 2026")),
 }
 
 

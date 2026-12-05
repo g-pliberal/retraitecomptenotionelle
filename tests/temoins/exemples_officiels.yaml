@@ -3732,3 +3732,32 @@ exemples:
         fiche la transcrit ; le moteur la portera à l'étape qui suit.
       fiche: cprn_section_b_classes
       depuis: "2026-12-04"
+
+  - id: gnc_2018_minoration_depart_a_50_ans
+    source: {editeur: "Gouvernement de la Nouvelle-Calédonie", reference: "communiqué du gouvernement de la Nouvelle-Calédonie du 10 juillet 2018 sur l'arrêté n° 2018-1591/GNC (taux de minoration de R. 232-6, II)", verifie_le: "2026-11-24"}
+    enonce: >-
+      « une personne qui fait le choix de partir en retraite à 50 ans,
+      supportera un abattement sur le montant de sa pension de 27 %, contre
+      20 % actuellement » : barème de l'arrêté n° 2018-1591/GNC, pensions
+      concédées à compter du 1er octobre 2018, « 50 ans au plus 27,0% ».
+    carriere: {naissance: "1968-10-01", sexe: H, affiliation: fonctionnaire_pacifique, liquidation: "2018-10", trimestres_valides: 112}
+    attendu: {taux_liquidation: 0.584}
+    ecart_connu:
+      modele: {taux_liquidation: 0.56}
+      explication: >-
+        Le moteur ne lit pas les barèmes de R. 232-6 ; la fiche de régime les
+        approche par une décote au trimestre, 0,75 % sous le barème de 2018,
+        exacte de 56 à 60 ans, qui donne à 50 ans 40 trimestres et 30 % au lieu
+        de 27 %. Il faudrait au moteur un barème par âge de départ
+        (bareme_anticipation), lu dans legislation/abattements_clr_par_version.csv.
+      fiche: clr_nouvelle_caledonie_pension_des_fonctionnaires
+      depuis: "2026-11-24"
+
+  - id: gnc_2018_minoration_depart_a_50_ans_bareme_de_2016
+    source: {editeur: "Gouvernement de la Nouvelle-Calédonie", reference: "communiqué du gouvernement de la Nouvelle-Calédonie du 10 juillet 2018, le barème « actuel » de l'arrêté n° 2016-859/GNC", verifie_le: "2026-11-24"}
+    enonce: >-
+      Le même communiqué : « contre 20 % actuellement », le barème de
+      l'arrêté n° 2016-859/GNC, pensions concédées du 1er mai 2016 au 30
+      septembre 2018, « 50 ans au plus 20% ».
+    carriere: {naissance: "1968-07-01", sexe: H, affiliation: fonctionnaire_pacifique, liquidation: "2018-07", trimestres_valides: 112}
+    attendu: {taux_liquidation: 0.64}

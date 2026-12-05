@@ -1567,7 +1567,7 @@ inventaire:
       Caisses de retraite des fonctionnaires de Nouvelle-Calédonie et de Polynésie française
     famille: fonction_publique
     population: Fonctionnaires territoriaux et communaux du Pacifique
-    creation: 1959
+    creation: 1954
     fermeture: null
     extinction: null
     succede_a: []
@@ -1576,24 +1576,26 @@ inventaire:
     couverture: partiel
     statuts: [fonctionnaire_pacifique]
     textes:
-    - {reference: "Direction des ressources humaines et de la fonction publique de Nouvelle-Calédonie,\
-        \ « Mesures d'urgence en faveur de la CLR » (3 octobre 2023) et « Mesures favorisant\
-        \ la pérennité du régime de retraite des fonctionnaires » (16 septembre 2024)\
-        \ — lois du pays et délibérations du congrès, hors JORF", id: null}
     - {reference: "code des pensions de retraites des fonctionnaires relevant des fonctions\
-        \ publiques de Nouvelle-Calédonie, article Lp. 221-1 dans la rédaction de la\
-        \ loi du pays n° 2024-10 du 12 septembre 2024 (Juridoc, version du 1er janvier\
-        \ 2025)", id: null}
+        \ publiques de Nouvelle-Calédonie, partie législative (loi du pays n° 2013-1\
+        \ du 30 mai 2013, modifiée en 2014, 2016, 2019, 2022 et 2024) et réglementaire\
+        \ (délibération n° 101/CP du 31 mai 2013, modifiée de 2014 à 2025), lus sur\
+        \ Juridoc et au JONC le 24 novembre 2026", id: null}
+    - {reference: "décret n° 54-48 du 4 janvier 1954 portant création et organisation\
+        \ de la caisse locale de retraites de la Nouvelle-Calédonie et dépendances (JORF\
+        \ du 16 janvier 1954, p. 639 à 646), lu en entier au fac-similé du Journal officiel\
+        \ ; modifié par le décret du 30 mars 1955 (JORF du 6 avril 1955)", id: JORFTEXT000000486473}
     manque: >-
-      La fiche est celle de la Caisse locale de retraites de Nouvelle- Calédonie ; les
-      fonctionnaires de Polynésie relèvent de la CPS, portée par le statut salarié.
-      Les cotisations d'avant 2023 sont projetées ; la durée de services qui ouvre la
-      pension d'ancienneté (31 ans en 2024, six mois de plus par an jusqu'à 35 ans,
-      article Lp. 221-1) n'est pas portée, ni les réductions d'âge pour services calédoniens
-      (Lp. 222-1). L'abattement est écrit 2,5 % par trimestre, quand le code l'écrit
-      par tranches d'âge, 10, 16, 24, 35 et 40 % (R. 232-6) ; la minoration de toutes
-      les pensions, 8 % en 2026 et 2027 (R. 232-7), n'est pas portée, ni l'assiette
-      des cotisations, le traitement majoré de 73 % (R. 212-1).
+      Le décret n° 54-48 est lu dans sa rédaction de 1954 : 2 % par annuité, les services
+      civils aux cinq sixièmes, 37,5 annuités au plus ; ses rédactions suivantes, jusqu'en
+      2003, et les délibérations de la réforme de 2003 ne sont pas lues : supposées.
+      Le moteur ne porte pas encore la durée de services qui ouvre la pension d'ancienneté
+      (30 ans, puis 30,5 en 2023 et six mois de plus par an jusqu'à 35), les réductions
+      d'âge et les bonifications pour services calédoniens, le barème de minoration
+      par l'âge (R. 232-6), approché par une décote au trimestre, l'indemnité de résidence
+      de 73 %, le minimum vital, l'écrêtement au-delà de six minimums, la majoration
+      au-delà de 40 ans ni la minoration de toutes les pensions servies (5 % à 9 %)
+      : champs proposés en commentaire, ligne par ligne, et deux fiches de règles.
 
   - code: retrep
     nom: >-
