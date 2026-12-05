@@ -1,17 +1,5 @@
 # Le code des pensions de 1964 lu au Journal officiel : son régime transitoire
 
-**Reprise, au 5 décembre 2026.** La loi n° 64-1339 et le code annexé
-(L. 1 à L. 26) sont transcrits du fac-similé ; ses articles 7 (âge des mères
-réduit jusqu'en décembre 1967) et 9 (l'officier radié avant 1967 attend ses
-vingt-cinq ans) sont servis. Restent, une session chacune, dans cet ordre :
-l'article 5, la liquidation de 1964 accordée par quarts jusqu'en décembre
-1967 (le modèle surpaie ces pensions) ; l'article 6, la pension sans quinze
-ans de l'agent en fonctions au 1er décembre 1964 qui atteint soixante ans ;
-la pension militaire de la loi de 1948 (art. 9 et 24, II, à transcrire) ;
-l'article 8, faute de saisie, reste une limite. Les écarts sont aux
-approximations des fiches `decompte_des_services_fonction_publique` et
-`ouverture_pension_militaire`. Détail : cette note.
-
 **La demande.** L'audit des fac-similés du 4 décembre a trouvé, parmi les
 fac-similés du projet, le JO du 30 décembre 1964 (loi n° 64-1339 et le code
 qu'elle annexe) et celui du 3 janvier 1978 (loi n° 78-2), jamais transcrits.

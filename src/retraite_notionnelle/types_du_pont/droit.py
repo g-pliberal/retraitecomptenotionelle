@@ -81,6 +81,12 @@ class PensionRegime:
     #: au 1er janvier 2003 (ordonnance n° 2002-411, article 21, I ;
     #: ``liquider.liquidee_a_nouveau``). ``None`` : aucune.
     liquidee_a_nouveau: tuple[str, float] | None = None
+    #: Les paliers de la pension : ``((jour, montant), ...)``, le montant que
+    #: la pension vaut depuis chaque jour, aux euros de sa date d'effet, que la
+    #: revalorisation sert s'il passe la pension servie. L'accroissement du code
+    #: de 1964 accordé par quarts jusqu'au 1er décembre 1967 (loi n° 64-1339,
+    #: article 5 ; ``liquider.liquidationParQuarts``). Vide : aucun.
+    paliers: tuple[tuple[str, float], ...] = ()
     #: La pension de la caisse des navigants (première tranche) : les
     #: trimestres cotisés ou rachetés avant la limite de la pension, et le
     #: facteur de sa décote, que la majoration temporaire lit

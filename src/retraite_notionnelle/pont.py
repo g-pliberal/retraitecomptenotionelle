@@ -2028,7 +2028,7 @@ CHAMPS_SANS_OBJET = {
     "PensionRegime": frozenset({
         "date_effet", "montant_a_l_effet", "capital", "conjoint", "ecretement_du_maximum",
         "surcote", "coefficient_du_maximum", "sur_la_duree_maximum", "planchers",
-        "avant_les_planchers", "liquidee_a_nouveau", "navigants"}),
+        "avant_les_planchers", "liquidee_a_nouveau", "navigants", "paliers"}),
     "AvantageApplique": frozenset({"par_regime", "par_regime_sans_anticipation", "a_charge"}),
     "ResultatActuel": frozenset({"minimum_ecrete"}),
 }

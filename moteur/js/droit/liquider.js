@@ -26,7 +26,7 @@ import {
   FICHE_DES_COEFFICIENTS_AGIRC_ARRCO, FICHE_DES_COEFFICIENTS_IRCANTEC, ageLegalDeLAssure, dateDEffet, derniereAnnee,
   moisRevolusAu, periodeDeLiquidation,
 } from "./commun.js";
-import { servicesDuCodeDe1948, trimestresDeLaLigneEntre } from "./compter.js";
+import { FICHE_DU_DECOMPTE, servicesDuCodeDe1948, trimestresDeLaLigneEntre } from "./compter.js";
 import * as coordonner from "./coordonner.js";
 import { REGIMES_CODE_DES_PENSIONS } from "./coordonner.js";
 import * as cultes from "./cultes.js";
@@ -1284,6 +1284,22 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
       }
     }
 
+    // L'ACCROISSEMENT DU CODE DE 1964 ACCORDÉ PAR QUARTS (loi n° 64-1339,
+    // articles 4 et 5) : le pourcentage du code de 1948, plus la part du jour
+    // de ce que le code de 1964 y ajoute ; voir `liquidationParQuarts`.
+    const parQuarts = code1948 === null && auJour && dureesCultes === null
+      ? liquidationParQuarts(moteur, carriere, durees, membres,
+        () => ouvrir.derogationActive(moteur, periode, carriere) !== null,
+        () => ouvrir.servicesDuDroitDe1948(moteur, carriere))
+      : null;
+    let trimestresParQuarts = null;
+    if (parQuarts !== null) {
+      const nouveau = trimestresRegime;
+      const ancien = Math.min(parQuarts.ancien, nouveau);
+      const aLaPart = (part) => ancien + part * (nouveau - ancien);
+      trimestresRegime = aLaPart(parQuarts.part);
+      trimestresParQuarts = parQuarts.suivants.map(([jour, part]) => [jour, aLaPart(part)]);
+    }
     // LE BARÈME DE 1873 des ministres des cultes d'Alsace-Moselle : le taux
     // tient aux années entières de services, et la durée ne proratise pas.
     const anneesDe1873 = periode.bareme_de_1873 ? Math.floor(trimestresRegime / 4) : null;
@@ -1303,6 +1319,12 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
     if (auTexteDe1922 !== null) {
       montant = auTexteDe1922.montant;
     }
+    // Les paliers de l'article 5 : ce que chaque 1er décembre ajoute au
+    // pourcentage, aux euros de la date d'effet ; la pension de ce jour est la
+    // pension liquidée, rente d'invalidité comprise, plus cet accroissement.
+    const accroissements = trimestresParQuarts === null ? null
+      : trimestresParQuarts.map(([jour, t]) => [
+        jour, salaireReference * taux * (Math.min(t / proratisation, rapportMaximum) - prorata)]);
     // LE SEUIL DU FORFAIT : sous lui, rien, ou une fraction de l'AVTS. Voir
     // `sousLeSeuilDuForfait`.
     const sousLeSeuil = forfaitaire
@@ -1599,6 +1621,8 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
       type_calcul: "annuites",
       detail,
       ...(aNouveau === null ? {} : { liquidee_a_nouveau: aNouveau }),
+      ...(accroissements === null ? {}
+        : { paliers: accroissements.map(([jour, de]) => [jour, montant + de]) }),
       fiabilite: Math.min(...membres.map((m) => moteur.catalogue.obtenir(m).fiabilite)),
       // Ce que la réversion du régime général lit du maximum des pensions, aux
       // euros de `montant`. Voir `PensionRegime` du Python.
@@ -3805,6 +3829,50 @@ export function moyenneSelonLaRegle(regle, valeurs, trimestres, validantes, nomb
     .filter(([annee]) => annee <= derniere)
     .sort((a, b) => a[0] - b[0]).slice(-manquantes);
   return moyenne([...avant, ...[...apres].sort((a, b) => b[1] - a[1]).slice(0, nombre)]);
+}
+
+/**
+ * L'article 5 de la loi n° 64-1339 : pour les droits ouverts du 1er décembre
+ * 1964 au 30 novembre 1967, le titre III du livre Ier du code de 1964, la
+ * liquidation, ne s'applique qu'« aux dates et dans les conditions » de
+ * l'article 4, I, deuxième alinéa : « L'accroissement du pourcentage des
+ * émoluments de base qui résultera de cette nouvelle liquidation sera accordé
+ * aux intéressés à concurrence : D'un quart à compter du 1er décembre 1964 ;
+ * De la moitié à compter du 1er décembre 1965 ; Des trois quarts à compter du
+ * 1er décembre 1966 ; De la totalité à compter du 1er décembre 1967 ».
+ *
+ * Rend, quand la version du décompte de la date d'effet le dit
+ * (`liquidation_par_quarts`) : `ancien`, les trimestres de la pension au code
+ * de 1948 (`servicesDuCodeDe1948`, sous la version de `ancien_code_au`) ;
+ * `part`, celle du palier de la date d'effet ; `suivants`, les paliers
+ * d'après, `[jour, part]`. `null` sinon. Le jour où les droits s'ouvrent, la
+ * radiation des cadres, est lu à la date d'effet de la pension.
+ */
+export function liquidationParQuarts(moteur, carriere, durees, membres, categorieB,
+  servicesDuDroit) {
+  const decompte = durees.decompteDe(membres);
+  const regle = decompte === null ? null : (decompte.parametres.liquidation_par_quarts ?? null);
+  if (regle === null || !membres.some((m) => regle.regimes.includes(m))) {
+    return null;
+  }
+  const effet = dateDEffet(carriere);
+  const paliers = regle.paliers.map(([jour, [n, d]]) => [jour, n / d]);
+  if (effet >= regle.droits_ouverts_avant || effet < paliers[0][0]) {
+    return null;
+  }
+  const ancienCode = moteur.fichesDatees.version(FICHE_DU_DECOMPTE, regle.ancien_code_au);
+  const ancien = ancienCode === null ? null : servicesDuCodeDe1948(
+    moteur, durees, membres, categorieB, servicesDuDroit, ancienCode);
+  if (ancien === null) {
+    throw new Error(`${FICHE_DU_DECOMPTE} : le code de ${regle.ancien_code_au} `
+      + "ne réduit aucun service (liquidation_par_quarts)");
+  }
+  const atteints = paliers.filter(([jour]) => jour <= effet);
+  return {
+    ancien: ancien.trimestres,
+    part: atteints[atteints.length - 1][1],
+    suivants: paliers.filter(([jour]) => jour > effet),
+  };
 }
 
 /**

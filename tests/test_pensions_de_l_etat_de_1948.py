@@ -201,8 +201,10 @@ def test_les_services_des_collectivites_comptent_a_la_duree(saisies):
 @pytest.mark.parametrize(("liquidation", "trimestres", "proportionnelle"), [
     # Le code de 1964 ne vaut qu'au 1er décembre 1964 : en juin, vingt ans
     # sédentaires font 66 trimestres d'une pension proportionnelle ; en
-    # décembre, 80, sans les cinq sixièmes.
-    ("1964-06", 66, True), ("1964-12", 80, False),
+    # décembre, 80 sans les cinq sixièmes, dont l'accroissement n'est accordé
+    # que pour un quart jusqu'au 1er décembre 1965 (loi n° 64-1339, art. 4 et
+    # 5) : 66 + 14/4 = 69,5.
+    ("1964-06", 66, True), ("1964-12", 69.5, False),
 ])
 def test_le_code_de_1948_vaut_jusqu_au_code_de_1964(saisies, liquidation, trimestres,
                                                     proportionnelle):

@@ -505,6 +505,9 @@ export function servieALEcheance(r) {
  */
 export function liquideeANouveauALEcheance(servie, pension, anneeLiquidation, debut, montant,
   coefficient, fin, mensuel2019) {
+  if (pension.paliers && pension.paliers.length > 0) {
+    return paliersALEcheance(pension.paliers, debut, montant, coefficient, fin);
+  }
   if (!pension.liquidee_a_nouveau) {
     return 0.0;
   }
@@ -518,6 +521,24 @@ export function liquideeANouveauALEcheance(servie, pension, anneeLiquidation, de
     return 0.0;
   }
   return (nouveau - servieCeJour) * coefficient / auJour;
+}
+
+/**
+ * Ce que les paliers d'une pension ajoutent à l'échéance `fin` : le montant du
+ * dernier palier atteint, aux euros de la date d'effet, moins la pension servie
+ * au départ, quand il la passe — celle qu'un minimum a déjà relevée n'y gagne
+ * que ce qui le passe —, mené par le coefficient de la pension. L'accroissement
+ * du code de 1964 accordé par quarts (loi n° 64-1339, article 5 ;
+ * `liquider.liquidationParQuarts`).
+ */
+function paliersALEcheance(paliers, debut, montant, coefficient, fin) {
+  let atteint = null;
+  for (const [jour, aLEffet] of paliers) {
+    if (jour > debut && jour <= fin) {
+      atteint = aLEffet;
+    }
+  }
+  return atteint === null ? 0.0 : Math.max(0.0, atteint - montant) * coefficient;
 }
 
 /** Le système 1 aujourd'hui : ce que le droit sert, régime par régime. */

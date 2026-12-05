@@ -1290,11 +1290,12 @@ export function arrondirLesServices(jours, parametres) {
  * sixièmes sinon ; elles entrent à la durée de la pension d'ancienneté sans la
  * réduire de plus d'un cinquième (art. 8, III). Le droit se mesure aux
  * services de `servicesDuDroit`, collectivités comprises, quand ils passent ceux
- * que la pension liquide.
+ * que la pension liquide. `decompte`, la version du décompte qui compte : celle
+ * de la date d'effet par défaut, celle du code de 1948 pour la pension que
+ * l'article 5 de la loi n° 64-1339 liquide d'abord à ce code.
  */
 export function servicesDuCodeDe1948(moteur, durees, membres, categorieB,
-  servicesDuDroit = () => 0.0) {
-  const decompte = durees.decompteDe(membres);
+  servicesDuDroit = () => 0.0, decompte = durees.decompteDe(membres)) {
   const reduits = decompte === null ? null : (decompte.parametres.services_reduits ?? null);
   if (reduits === null) {
     return null;

@@ -47,7 +47,10 @@ dates_qui_decident:
 # `services_reduits`, la part des services comptés aux cinq sixièmes, les durées
 # de la pension d'ancienneté selon la catégorie, et la part de ces durées que
 # les bonifications peuvent remplacer, et `pension_proportionnelle`, son
-# maximum de trimestres. Une valeur que le moteur ne connaît pas l'arrête.
+# maximum de trimestres ; de 1964 à 1967, `age_reduit_des_meres` (loi
+# n° 64-1339, art. 7) et `liquidation_par_quarts` (art. 4 et 5), le jour de la
+# version du code de 1948, la date avant laquelle les droits s'ouvrent et la
+# part de l'accroissement de chaque palier. Une valeur que le moteur ne connaît pas l'arrête.
 versions:
 - id: avant_le_code_de_1948
   statut: supposee
@@ -138,6 +141,8 @@ versions:
      citation: "« Dans le décompte final des annuités liquidables, la fraction de semestre égale ou supérieure à trois mois est comptée pour six mois. La fraction de semestre inférieure à trois mois est négligée »"}
   - {id: JORFTEXT000000875638, article: "loi n° 64-1339 du 26 décembre 1964, article 7",
      en_vigueur: 1964-12-01, lu_le: 2026-12-05}
+  - {id: JORFTEXT000000875638, article: "loi n° 64-1339 du 26 décembre 1964, articles 4 et 5",
+     en_vigueur: 1964-12-01, lu_le: 2026-12-05}
   nee_de: JORFTEXT000000875638
   bornes:
     liquidation.date_effet: [1964-12-01, 1967-12-27]
@@ -153,7 +158,19 @@ versions:
       atteint l'âge réduit avant cette date. L'âge réduit est celui de L. 24, I, 1°, et
       de L. 25, 1°, soixante ans, cinquante-cinq après quinze ans de services actifs.
       La loi ne vise que le code de l'État : la caisse des collectivités et les
-      ouvriers de l'État ont leurs décrets de 1965, non relus pour cette mesure.
+      ouvriers de l'État ont leurs décrets de 1965, non relus pour cette mesure. Pour
+      les pensions « dont les droits résultant de la radiation des cadres ou du décès
+      s'ouvriront entre le 1er décembre 1964 et le 30 novembre 1967 », le titre III du
+      livre Ier, la liquidation, s'applique « aux dates et dans les conditions » de
+      l'article 4 (article 5) : « L'accroissement du pourcentage des émoluments de base
+      qui résultera de cette nouvelle liquidation sera accordé aux intéressés à
+      concurrence : D'un quart à compter du 1er décembre 1964 ; De la moitié à compter
+      du 1er décembre 1965 ; Des trois quarts à compter du 1er décembre 1966 ; De la
+      totalité à compter du 1er décembre 1967 » (article 4, I). Le pourcentage est donc
+      celui du code de 1948, ses services aux cinq sixièmes et sa pension
+      proportionnelle bornée à vingt-cinq annuités, plus la part du jour de
+      l'accroissement que le code de 1964 y ajoute ; la pension monte à chaque 1er
+      décembre jusqu'en 1967.
     parametres:
       existe: true
       regimes: [fonction_publique_etat, cnracl, fspoeie]
@@ -168,6 +185,19 @@ versions:
         regimes: [fonction_publique_etat]
         par_enfant_annees: 1
         atteint_avant: "1967-12-27"
+      # Art. 5 : le pourcentage du code de 1948 (la version que vaut
+      # `ancien_code_au`), plus l'accroissement que le code de 1964 y ajoute,
+      # accordé pour la part de chaque palier depuis son jour (art. 4, I,
+      # deuxième alinéa) ; pour les droits ouverts avant `droits_ouverts_avant`.
+      liquidation_par_quarts:
+        regimes: [fonction_publique_etat]
+        ancien_code_au: "1964-11-30"
+        droits_ouverts_avant: "1967-12-01"
+        paliers:
+        - ["1964-12-01", [1, 4]]
+        - ["1965-12-01", [1, 2]]
+        - ["1966-12-01", [3, 4]]
+        - ["1967-12-01", [1, 1]]
   exemples: aucun trouvé
   exemples_cherches: >-
     le 5 décembre 2026, dans la loi n° 64-1339 transcrite, qui ne chiffre aucun cas
@@ -278,26 +308,41 @@ approximations:
     sert le minimum entier à vingt-cinq années de services EFFECTIFS, est lu sur le même
     décompte.
   effet: non mesuré ; les seules pensions d'avant 2004 portées au minimum par des bonifications
+- version: [loi_du_20_septembre_1948]
+  ecart: >-
+    L'article 4, I, de la loi n° 64-1339 n'est pas écrit : les pensions dont les droits
+    se sont ouverts avant le 1er décembre 1964 font l'objet, « dans la mesure où leurs
+    titulaires y ont intérêt », d'une nouvelle liquidation qui applique L. 13 du code de
+    1964 à leurs services, l'accroissement accordé pour un quart au 1er décembre 1964,
+    la moitié en 1965, les trois quarts en 1966, en entier au 1er décembre 1967. Le
+    modèle sert jusqu'au bout la pension liquidée au code de 1948 ; les paliers de
+    l'article 5 (`liquidation_par_quarts`) en donnent le mécanisme.
+  effet: >-
+    non mesuré ; sous-paie, dès décembre 1964, toute pension de l'État liquidée au code
+    de 1948 dont les services sédentaires ont été comptés aux cinq sixièmes, jusqu'à un
+    sixième de la pension due en décembre 1967
 - version: [code_de_1964_regime_transitoire]
   ecart: >-
-    Trois mesures transitoires de la loi n° 64-1339 ne sont pas écrites. Art. 5 : pour
-    les droits ouverts du 1er décembre 1964 au 30 novembre 1967, le titre III du livre
-    Ier du code, la liquidation à 2 % par annuité, ne s'applique qu'« aux dates et dans
-    les conditions » de l'article 4, l'accroissement accordé pour un quart, la moitié,
-    les trois quarts, puis en entier au 1er décembre 1967 ; le modèle liquide au code
-    entier dès décembre 1964. Art. 6 : l'agent en activité au 1er décembre 1964 qui
-    atteint la limite d'âge ou soixante ans « sans avoir accompli quinze ans de services
-    effectifs » peut prétendre à pension ; le modèle le rétablit au régime général et à
-    l'Ircantec (legislation/services_ouvrant_pension.csv). Art. 8 : jusqu'au 1er
-    décembre 1967, l'âge de L. 24, I, 1°, réduit pour les services hors d'Europe,
-    aériens ou sous-marins, les campagnes doubles et les réformés de guerre, que la
-    saisie ne porte pas.
+    Deux mesures transitoires de la loi n° 64-1339 ne sont pas écrites. Art. 6 :
+    l'agent en activité au 1er décembre 1964 qui atteint la limite d'âge ou soixante
+    ans « sans avoir accompli quinze ans de services effectifs » peut prétendre à
+    pension ; le modèle le rétablit au régime général et à l'Ircantec
+    (legislation/services_ouvrant_pension.csv). Art. 8 : jusqu'au 1er décembre 1967,
+    l'âge de L. 24, I, 1°, réduit pour les services hors d'Europe, aériens ou
+    sous-marins, les campagnes doubles et les réformés de guerre, que la saisie ne
+    porte pas. L'article 5, écrit (`liquidation_par_quarts`), lit le jour où les
+    droits s'ouvrent, la radiation des cadres, à la date d'effet de la pension, et
+    n'échelonne que le pourcentage : le minimum garanti et la majoration pour enfants
+    sont ceux du code de 1964 dès la date d'effet, la majoration, servie à part, ne
+    suivant pas les paliers, et le palier ne sert que ce qui passe la pension relevée
+    au minimum. Le pourcentage du code de 1948 compte les bonifications que le moteur
+    ouvre à la date d'effet, et non celles de 1948 ; la réversion part de la pension
+    liquidée, sans ses paliers.
   effet: >-
-    non mesuré ; l'article 5 surpaie toute pension ouverte de décembre 1964 à novembre
-    1967 (au plus des trois quarts de l'écart entre le code de 1948 et celui de 1964) ;
-    l'article 6 prive de pension de l'État l'agent de moins de quinze ans resté en
-    fonctions jusqu'à soixante ans, à toute date après 1964 ; l'article 8 retarde l'âge.
-    Une étape chacun.
+    non mesuré ; l'article 6 prive de pension de l'État l'agent de moins de quinze ans
+    resté en fonctions jusqu'à soixante ans, à toute date après 1964 ; l'article 8
+    retarde l'âge ; la lecture de l'article 5 avance d'un palier la pension de l'agent
+    radié avant sa date d'effet. Une étape chacun.
 sources:
   lu_le: 2026-10-08
   prochaine_relecture: 2027-04-30
@@ -370,14 +415,15 @@ code:
   javascript: >-
     moteur/js/droit/compter.js : compter, joursDeLaLigne, arrondirLesServices, Durees,
     servicesDuCodeDe1948 ;
-    moteur/js/droit/liquider.js : liquiderChaqueRegime, trimestresDeDecote ;
+    moteur/js/droit/liquider.js : liquiderChaqueRegime, trimestresDeDecote,
+    liquidationParQuarts ; moteur/js/revalorisation.js : liquideeANouveauALEcheance ;
     moteur/js/carriere.js : AnneeCarriere ; moteur/js/saisie.js : releveAnalyse
   parametres: >-
     contenu.parametres de chaque version : existe, regimes, unite_jours, seuil_jours,
     duree_au_jour, minimum_garanti, fiabilite, services_reduits, pension_proportionnelle,
-    age_reduit_des_meres
+    age_reduit_des_meres, liquidation_par_quarts
   tests: [tests/test_decompte_des_services.py, tests/test_trajectoire.py,
-    tests/test_pensions_de_l_etat_de_1948.py]
+    tests/test_pensions_de_l_etat_de_1948.py, tests/test_code_des_pensions_de_1964.py]
   moteur: >-
     Durees en porte le décompte (jours, decompte, ecart_au_jour, services_liquidables,
     services_effectifs), AnneeCarriere les jours de services de chaque année

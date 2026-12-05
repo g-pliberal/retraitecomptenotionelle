@@ -99,3 +99,65 @@ def test_l_age_des_meres_reduit_jusqu_a_la_fin_de_1967(saisies, requete, age, ou
 ])
 def test_l_officier_radie_avant_1967_attend_ses_vingt_cinq_ans(saisies, requete, age, ouverte):
     assert _ouverture(saisies, requete) == (pytest.approx(age), ouverte)
+
+
+# L'ARTICLE 5 : « Pour les pensions des fonctionnaires et militaires [...] dont
+# les droits [...] s'ouvriront entre le 1er décembre 1964 et le 30 novembre
+# 1967, les dispositions du titre III du livre Ier du code annexé [...] seront
+# appliquées aux dates et dans les conditions prévues au deuxième alinéa du I de
+# l'article 4 » : « L'accroissement du pourcentage des émoluments de base qui
+# résultera de cette nouvelle liquidation sera accordé [...] à concurrence :
+# D'un quart à compter du 1er décembre 1964 ; De la moitié à compter du 1er
+# décembre 1965 ; Des trois quarts à compter du 1er décembre 1966 ; De la
+# totalité à compter du 1er décembre 1967. »
+#
+# Trente ans de services sédentaires, de 1935 à 1964 (ou décalés d'un an),
+# départ à soixante ans : le code de 1948 les compte aux cinq sixièmes
+# (art. 16, I), vingt-cinq annuités, 100 trimestres ; le code de 1964, entiers,
+# 120 trimestres, sur les 150 du pourcentage maximum (L. 13, 75 %). Partie en
+# janvier 1965, la pension compte 100 + 20/4 = 105 trimestres, puis 110 au 1er
+# décembre 1965, 115 au 1er décembre 1966, 120 au 1er décembre 1967.
+
+
+def _pension_de_l_etat(saisies: Saisies, requete: dict):
+    actuel = saisies.simuler(requete).actuel
+    (pension,) = [p for p in actuel.pensions_par_regime if p.regime == "fonction_publique_etat"]
+    return pension
+
+
+@pytest.mark.parametrize(("requete", "trimestres"), [
+    # Avant le code : celui de 1948, cinq sixièmes.
+    (_requete("1904-01-01", SEDENTAIRE, 1934, 1963, "1964-01"), "100/150"),
+    # Un quart de l'accroissement.
+    (_requete("1905-01-01", SEDENTAIRE, 1935, 1964, "1965-01"), "105/150"),
+    # Partie en janvier 1966 : la moitié, depuis le 1er décembre 1965.
+    (_requete("1906-01-01", SEDENTAIRE, 1936, 1965, "1966-01"), "110/150"),
+    # Partie en janvier 1967 : les trois quarts.
+    (_requete("1907-01-01", SEDENTAIRE, 1937, 1966, "1967-01"), "115/150"),
+    # Droits ouverts après novembre 1967 : le code entier.
+    (_requete("1908-01-01", SEDENTAIRE, 1938, 1967, "1968-01"), "120/150"),
+])
+def test_l_accroissement_du_code_de_1964_accorde_par_quarts(saisies, requete, trimestres):
+    assert f"× {trimestres}," in _pension_de_l_etat(saisies, requete).detail
+
+
+def test_la_pension_de_1965_monte_chaque_1er_decembre_jusqu_en_1967(saisies):
+    pension = _pension_de_l_etat(
+        saisies, _requete("1905-01-01", SEDENTAIRE, 1935, 1964, "1965-01"))
+    assert [jour for jour, _ in pension.paliers] == ["1965-12-01", "1966-12-01", "1967-12-01"]
+    assert [montant for _, montant in pension.paliers] == pytest.approx(
+        [pension.montant * t / 105 for t in (110, 115, 120)], rel=1e-12)
+
+
+@pytest.mark.parametrize(("annee", "trimestres"), [(1965, 110), (1966, 115), (1968, 120)])
+def test_la_pension_servie_suit_ses_quarts(saisies, annee, trimestres):
+    """Servie au 31 décembre de chaque année, revalorisée comme la pension."""
+    import facade
+    requete = _requete("1905-01-01", SEDENTAIRE, 1935, 1964, "1965-01")
+    parametres, carriere = saisies.lire(requete)
+    simulateur = saisies.simulateur(parametres)
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    (servie,) = [r for r in facade.faire_vivre(simulateur, carriere, resultat, annee).regimes
+                 if r.regime == "fonction_publique_etat"]
+    assert servie.aujourd_hui == pytest.approx(
+        servie.au_depart * servie.coefficient * trimestres / 105, rel=1e-9)
