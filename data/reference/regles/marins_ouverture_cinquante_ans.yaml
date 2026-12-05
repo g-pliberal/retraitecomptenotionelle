@@ -63,6 +63,7 @@ versions:
   statut: lue
   textes:
   - {id: JORFTEXT000000512335, article: "loi du 12 avril 1941 déterminant le régime des pensions de retraite des marins français de commerce, de pêche ou de plaisance et des agents du service général à bord des navires, articles 4 et 62 (JO de l'État français n° 125 du 6 mai 1941, p. 1911 ; transcription textes/apportes/loi_1941_04_12_pensions_des_marins.md)", en_vigueur: 1941-01-01, publie_le: 1941-05-06, lu_le: 2026-11-22}
+  - {id: JORFTEXT000000513977, article: "ordonnance n° 45-2050 du 8 septembre 1945, article 3 (deuxième alinéa de l'article 4 de la loi de 1941, la pension proportionnelle) (JO n° 212 du 9 septembre 1945, p. 5623-5625 ; transcription textes/apportes/ordonnance_1945_09_08_pensions_des_marins.md)", en_vigueur: 1945-09-09, publie_le: 1945-09-09, lu_le: 2026-12-05}
   nee_de: JORFTEXT000000512335
   bornes:
     liquidation.date_effet: [1941-01-01, 1948-01-01]
@@ -89,9 +90,16 @@ versions:
       acquise elle aussi « à partir de l'âge de cinquante ans », pour cent quatre-vingts mois
       de services dont dix-huit dans les trois années précédant la demande, à qui « n'[a] pas
       cessé de naviguer depuis plus de cinq ans » (deuxième alinéa) — `age_ouverture`, que
-      cette fiche ne porte pas. L'ordonnance n° 45-2050 du 8 septembre 1945 modifie
-      l'article 4 (la loi n° 48-1469 le dit, article 1er) ; elle n'est pas lue
-      (`textes_a_relire`)
+      cette fiche ne porte pas. L'ordonnance n° 45-2050 du 8 septembre 1945, lue, ne
+      change que ce deuxième alinéa (article 3) : la pension proportionnelle reste acquise
+      à cinquante ans pour cent quatre-vingts mois, à qui n'a pas cessé « de naviguer ou
+      d'accomplir des services entrant en compte pour la pension » depuis plus de cinq ans,
+      mais les dix-huit mois se comptent « au cours des dix années précédant la date de
+      dépôt de leur demande de pension », et non plus des trois. Elle ne dit pas de date
+      d'effet pour cet article (article 15) : il vaut depuis sa publication. Le premier
+      alinéa, cinquante ans et trois cents mois, est inchangé ; aucun paramètre de la
+      version ne bouge. Aucune carrière que le site saisit (naissance en 1900 au plus tôt)
+      n'atteint cinquante ans avant 1950
   exemples: aucun trouvé
   exemples_cherches: >-
     la loi n'écrit aucun exemple ; l'ENIM n'en publie pas pour les pensions d'avant 1968
@@ -101,6 +109,7 @@ versions:
   textes:
   - {id: JORFTEXT000000522971, article: "loi n° 48-1469 du 22 septembre 1948 portant réforme du régime des pensions des marins français du commerce et de la pêche, article 1er (nouvel article 4 de la loi du 12 avril 1941), article 4 (nouvel article 14) et article 29 (JO n° 226 du 23 septembre 1948, p. 9366-9369 ; transcription textes/apportes/loi_1948_09_22_pensions_des_marins.md)", en_vigueur: 1948-01-01, publie_le: 1948-09-23, lu_le: 2026-11-22}
   - {id: LEGITEXT000006068041, article: "la même loi dans l'index LEGI, sans le texte de ses articles qui modifient la loi de 1941"}
+  - {id: JORFTEXT000000878182, article: "loi n° 50-1028 du 22 août 1950 portant réforme du régime des pensions des marins français du commerce et de la pêche, articles 1er et 5 (troisième alinéa du I de l'article 4 de la loi de 1941 ; effet au 1er juillet 1950) (JO n° 200 du 24 août 1950, p. 9047-9048 ; transcription textes/apportes/loi_1950_08_22_pensions_des_marins.md)", en_vigueur: 1950-07-01, publie_le: 1950-08-24, lu_le: 2026-12-05}
   nee_de: JORFTEXT000000522971
   bornes:
     liquidation.date_effet: [1948-01-01, 1968-03-31]
@@ -133,9 +142,12 @@ versions:
       cinquante-cinq ans ou à la cessation de l'activité » (nouvel article 4, I, deuxième
       alinéa), sauf au marin qui, après cent quatre-vingts mois de navigation hauturière, ne
       navigue plus qu'à la pêche en première zone ou à la navigation côtière (troisième
-      alinéa, que la loi n° 50-1028 du 22 août 1950 modifie, non lue) : le modèle liquide au
-      départ que la carrière saisie arrête, il ne connaît pas le marin qui continue à
-      naviguer. La pension proportionnelle, quinze ans de services et cinquante ans, voit sa
+      alinéa). La loi n° 50-1028 du 22 août 1950, lue, étend cette exception, « pour compter
+      du 1er juillet 1950 » (article 5), au marin qui ne navigue plus qu'« à une pêche
+      saisonnière en deuxième zone » (article 1er) ; elle ne touche ni l'âge, ni la durée de
+      services, ni le plafond d'annuités. Le modèle liquide au départ que la carrière saisie
+      arrête, il ne connaît pas le marin qui continue à naviguer : l'exception, comme le
+      report, est sans effet sur ce qu'il calcule. La pension proportionnelle, quinze ans de services et cinquante ans, voit sa
       jouissance « différée jusqu'à ce que l'intéressé ait atteint l'âge de cinquante-cinq
       ans » (II) : `age_ouverture`, cinquante-cinq ans
   exemples: aucun trouvé
@@ -241,26 +253,6 @@ effet: >-
   salaire de référence de 13 063,94 €, au lieu de 75 %. Avant, le modèle lui servait
   10 226,08 €, 75 % d'un salaire de référence de 13 634,78 € que donnait la grille de
   2008 (exemples/sonde_du_modele.py du dossier de préparation, avant et après).
-textes_a_relire:
-- id: JORFTEXT000000513977
-  article: >-
-    ordonnance n° 45-2050 du 8 septembre 1945 validant les actes promulgués depuis le
-    16 juin 1940 en matière d'assurance des marins (analyse de l'index JORF), qui modifie
-    l'article 4 de la loi du 12 avril 1941 (loi n° 48-1469, article 1er)
-  publie_le: 1945-09-09
-  question: >-
-    ce qu'elle change aux conditions de la pension d'ancienneté et de la pension
-    proportionnelle, et de quel jour : la version loi_du_12_avril_1941 porte, jusqu'au
-    31 décembre 1947, la rédaction de 1941 (fac-similé JORF_19450909_212 demandé)
-- id: JORFTEXT000000878182
-  article: >-
-    loi n° 50-1028 du 22 août 1950 portant réforme du régime des pensions des marins
-    français du commerce et de la pêche, qui modifie le troisième alinéa du I de
-    l'article 4 de la loi de 1941
-  publie_le: 1950-08-24
-  question: >-
-    si elle touche autre chose que l'exception au report de jouissance (fac-similé
-    JORF_19500824_200 demandé)
 sources:
   lu_le: 2026-11-24
   prochaine_relecture: 2027-11-24
@@ -291,6 +283,15 @@ sources:
     L. 11-1° et R. 6 » (R. 13) : la fiche de régime le porte depuis le 31 mars 1968
     (`taux_maximum_bonifie`, 80 %), à lire avec les bonifications de R. 6, pour une fiche
     de la formule des marins, 2 % du salaire forfaitaire par annuité, qui n'en a pas.
+  - >-
+    Le temps de guerre compté double : le temps de service à la mer au service de l'État
+    et de navigation au commerce (article 8, 1°, de la loi de 1941, rédaction de
+    l'ordonnance n° 45-2050, article 5), puis, depuis le 1er juillet 1950, les services
+    à la mer de 1914 à 1918 et du 3 septembre 1939 au 1er juin 1946 selon la mer et le
+    navire (loi n° 50-1028, article 2, qui révise aussi les pensions déjà concédées).
+    Ils entrent dans les vingt-cinq années de services de cette fiche ; le modèle ne
+    les double pas, la saisie ne disant ni les dates ni les mers de la navigation de
+    guerre (docs/limites/ecarts-au-droit-positif.md, « Bonifications de service »).
   - >-
     L'ENIM : ses pages publiques (« Les conditions d'attribution », « Le mode de calcul »)
     renvoient le 2 novembre 2026 au portail des assurés ; la lecture du 22 septembre 2026

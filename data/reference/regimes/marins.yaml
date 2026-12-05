@@ -183,10 +183,12 @@ liquidation:
       ans de services, n'existe pas dans la loi de 1941 ; la ligne garde les
       valeurs d'aujourd'hui, faute de savoir ce que touchait alors le marin
       sans quinze ans. L'ordonnance n° 45-2050 du 8 septembre 1945
-      (JORFTEXT000000513977), qui modifie le deuxième alinéa de l'article 4
-      (pension proportionnelle) et les articles 12 à 15, n'est pas lue
-      (fac-similé JORF_19450909_212 demandé) : elle coupera peut-être la
-      ligne en 1945.
+      (JORFTEXT000000513977, lue le 5 décembre 2026) compte les dix-huit
+      mois de la pension proportionnelle sur les dix dernières années et non
+      plus les trois (article 3), et triple au 1er avril 1945 les montants
+      en francs des articles 13 à 15 et 55 (articles 7 à 9, 12 et 15) : ni
+      l'âge, ni la durée, ni aucun champ de la ligne ne change, qui n'est
+      donc pas coupée en 1945.
   - du: 1948-01-01
     au: 1968-03-31
     age_ouverture: 55
@@ -239,10 +241,13 @@ liquidation:
       de 1964) : à relire. La pension SPÉCIALE, à moins de quinze ans, n'est
       pas dans la loi de 1948 non plus ; la ligne garde les valeurs
       d'aujourd'hui. La loi n° 50-1028 du 22 août 1950 (JORFTEXT000000878182,
-      effet au 1er juillet 1950) modifie le troisième alinéa du I de
-      l'article 4, l'exception au report de jouissance des marins de la
-      pêche en première zone : elle ne touche aucun champ de la ligne
-      (fac-similé JORF_19500824_200 demandé).
+      effet au 1er juillet 1950, lue le 5 décembre 2026) étend l'exception
+      au report de jouissance à la pêche saisonnière en deuxième zone
+      (article 1er), compte double les services de guerre à la mer
+      (article 2), que le modèle ne double pas, et ouvre la pension de veuve
+      après six ans de mariage, trois avec un enfant (articles 3 et 4),
+      qu'aucune fiche de réversion du modèle ne porte pour les marins : elle ne touche aucun champ de la
+      ligne, ni la catégorie ni le plafond du salaire.
   - du: 1968-03-31
     au: 1985-11-07
     age_ouverture: 55

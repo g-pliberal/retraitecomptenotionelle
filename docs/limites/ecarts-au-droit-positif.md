@@ -135,7 +135,10 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   et la somme n'a jamais lieu.
 - **Bonifications de service.** Bonifications de dépaysement, de campagne
   militaire, pour services aériens ou sous-marins, des douaniers de la branche
-  surveillance et des contrôleurs aériens, de la moitié du temps des égoutiers.
+  surveillance et des contrôleurs aériens, de la moitié du temps des égoutiers,
+  et le temps de guerre à la mer que le régime des marins compte double (loi
+  n° 50-1028 du 22 août 1950, article 2 : de 1914 à 1918, et du 3 septembre
+  1939 au 1er juin 1946 selon la mer et le navire).
   La bonification POUR ENFANTS, elle, est servie : elle demande le nombre
   d'enfants et, à qui la connaît, la naissance de chacun. Celles des policiers,
   des surveillants pénitentiaires, des sapeurs-pompiers professionnels et le
