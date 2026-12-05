@@ -1087,6 +1087,69 @@ def test_la_majoration_de_10_pour_cent_du_regime_general_dans_la_base(s, naissan
     assert "majoration de 10 %" not in sans.detail
 
 
+def test_la_majoration_pour_enfant_a_charge_servie_jusqu_a_ses_dix_huit_ans(s):
+    # R. 914-124, c) : « les majorations pour enfants prévues par les régimes
+    # de retraite complémentaire », celle de l'enfant à charge comprise :
+    # l'Arrco majore de 5 % par enfant à charge, jusqu'à ses 18 ans (accord du
+    # 25 avril 1996 ; fiche majoration_enfants_a_charge_agirc_arrco). La mère
+    # née en 1949, partie à 60 ans en février 2009, d'un enfant né en juin
+    # 1992 : 5 % de ses points de l'Arrco et de sa tranche 2 (cas B, 3 621,52
+    # et 191,73) de février 2009 à juin 2010, minorés de 4,5 % et menés comme
+    # le point (1,1648 €, puis 1,1799 € en avril 2009 et 1,1884 € en avril
+    # 2010). Elle « est supprimée à compter du 1er jour du mois [...] qui suit
+    # le 18ème anniversaire » (circulaire 2020-02-DRJ, I.2.2) : rien de
+    # juillet 2010 à avril 2013.
+    # Le témoin : la même mère d'un enfant né en 1985, majeur au départ, qui a
+    # les mêmes trimestres de L. 351-4.
+    sans = _avantage(s.scenario_actuel.calculer(_mere(s, 1949, 28.0, 60.0, ["1985-06"])))
+    avec = _avantage(s.scenario_actuel.calculer(_mere(s, 1949, 28.0, 60.0, ["1992-06"])))
+    part = 0.05 * (3621.52 + 191.73) * 1.1648 * 0.955
+    mois = [(DateMois(2009, 2), 1.0), (DateMois(2009, 4), 1.1799 / 1.1648),
+            (DateMois(2010, 4), 1.1884 / 1.1648), (DateMois(2010, 6), 1.1884 / 1.1648),
+            (DateMois(2010, 7), 0.0), (DateMois(2013, 4), 0.0)]
+
+    def annuel(avantage, quand):
+        palier = next(p for p in avantage.paliers if p.du.rang <= quand.rang <= p.au.rang)
+        return palier.mensualite * 12
+
+    for quand, point in mois:
+        assert annuel(avec, quand) == pytest.approx(annuel(sans, quand) + part * point,
+                                                    abs=0.05), quand
+    assert DateMois(2010, 7) in [p.du for p in avec.paliers]
+    # Dix-sept mois servis avec elle : 2 × 212,09 + 12 × 214,84 + 3 × 216,38,
+    # par an, en douzièmes.
+    ajout = (2 * part + 12 * part * 1.1799 / 1.1648 + 3 * part * 1.1884 / 1.1648) / 12
+    assert avec.total - sans.total == pytest.approx(ajout, abs=0.05)
+    assert "enfants à charge" in avec.detail
+
+
+def test_la_rente_comble_ce_que_l_enfant_a_charge_cesse_d_apporter(s):
+    # Née en janvier 1955, radiée à 60 ans en février 2015 pour une invalidité
+    # de service de 70 %, mère d'un enfant né en juin 2000 : la rente, ramenée
+    # sous le traitement (R. 914-134), en comble l'avantage du départ. En
+    # juillet 2018, l'enfant n'est plus à charge : l'avantage perd la
+    # majoration de 5 % de l'Arrco, et passerait sous la moitié du traitement,
+    # où le plancher de l'invalide à 60 % le retient (R. 914-136) ; la rente
+    # regagne ce que l'avantage perd, jusqu'à cette moitié.
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1955, sexe="F", metiers=[Metier(MAITRE, 25.0, 1.0)],
+        age_liquidation=60.0, macro=s.macro, mois_naissance=1, jour_naissance=15,
+        nombre_enfants=1, naissances_enfants=["2000-06"],
+        invalidite={"pension": None, "inaptitude": False,
+                    "radiation": {"age": 60.0, "imputable": True, "taux": 70}})
+    resultat = s.scenario_actuel.calculer(carriere)
+    avantage, rente = _avantage(resultat), _rente(resultat)
+    termes = _termes(avantage)
+    part = (termes["arrco"] + termes["arrco_tranche_2"]) * 0.05 / 1.05 * avantage.paliers[0].taux
+    traitement = float(re.search(r"traitement de (\d+\.\d\d) €", rente.detail)[1])
+    assert rente.paliers[0].mensualite * 12 == pytest.approx(
+        traitement - _annuel(avantage), abs=0.05)
+    assert [p.du for p in rente.paliers] == [DateMois(2015, 2), DateMois(2018, 7)]
+    plancher = max(_annuel(avantage) - part, traitement / 2)
+    assert plancher == pytest.approx(traitement / 2)
+    assert rente.paliers[1].mensualite * 12 == pytest.approx(traitement - plancher, abs=0.05)
+
+
 # LE RÉGIME ADDITIONNEL PART AVEC L'AVANTAGE. Sa liquidation « prend effet à
 # la date à laquelle [le maître] est admis au bénéfice : 1° D'une pension de
 # vieillesse du régime général […] ; 3° Ou d'un avantage temporaire de

@@ -57,8 +57,8 @@
  * `prestationDeLaMajoration`). Depuis le 29 juillet 2006, l'avantage
  * complémentaire compte les majorations pour enfants des complémentaires
  * (décret n° 2006-933, article 5, c), puis R. 914-124, c)), celles des
- * enfants nés ou élevés ; celle de l'enfant à charge, qui cesse en cours
- * d'avantage, n'y est pas encore. Celle de 10 % du régime général
+ * enfants nés ou élevés, et celle de l'enfant à charge, servie jusqu'à la
+ * date où il cesse de l'être (`etapesDeLaCharge`). Celle de 10 % du régime général
  * (L. 351-12 depuis 1985) entre dans la base, depuis 1980 : les « règles suivies par le
  * régime général » la comprennent, le « toutefois » ne borne que la durée
  * (lecture déclarée, lot du 4 décembre, Q75 ; `majorationDuRegimeGeneral`).
@@ -81,6 +81,7 @@
 
 import {
   periodeDeLiquidation, ageLegalDeLAssure, dateDEffet, partsDeLaMajoration,
+  MAJORATION_ENFANTS,
 } from "./commun.js";
 import { AnneeCarriere } from "../carriere.js";
 import { DateMois } from "../calendrier.js";
@@ -718,7 +719,7 @@ function anticipe(carriere, parametres) {
  * (instruction du ministère), lue comme un plafond de la durée de la
  * génération (lot du 4 décembre, Q96).
  */
-export function chiffrer(moteur, carriere, avantage) {
+export function chiffrer(moteur, carriere, avantage, quand = null) {
   const contexte = new liquidation.Contexte(moteur, ["decote_surcote"]);
   const pleine = liquidation.liquider(liquidation.demandeDeDepart(carriere),
     new liquidation.Etat(carriere), contexte);
@@ -728,7 +729,9 @@ export function chiffrer(moteur, carriere, avantage) {
   const deduite = parametres?.pension_d_invalidite_deduite === true
     ? pensionDInvaliditeAuDepart(moteur, carriere) : null;
   const enfants = parametres?.majorations_pour_enfants_des_complementaires === true
-    ? majorationsDesComplementaires(pleine) : new Map();
+    ? majorationsDesComplementaires(pleine, quand) : new Map();
+  const etapes = parametres?.majorations_pour_enfants_des_complementaires === true
+    ? etapesDeLaCharge(pleine) : [];
   const generale = majorationDuRegimeGeneral(pleine);
   let brut = 0.0;
   const termes = [];
@@ -759,7 +762,8 @@ export function chiffrer(moteur, carriere, avantage) {
       montant += majoration;
       brut += montant;
       termes.push(`${pension.regime} ${montant.toFixed(2)} € (dont `
-        + `${majoration.toFixed(2)} € de majoration pour enfants)`);
+        + `${majoration.toFixed(2)} € de majoration pour enfants`
+        + `${etapes.length > 0 ? ", enfants à charge compris" : ""})`);
       noter();
       continue;
     }
@@ -855,22 +859,68 @@ export function chiffrer(moteur, carriere, avantage) {
     + (minoration > 0 ? ` × (1 − ${(100 * minoration).toFixed(3)} %)` : "")
     + borne
     + `, du ${avantage.debut} au ${avantage.fin}`;
-  return { brut, montant, borne: borne !== "", detail, parts };
+  return { brut, montant, borne: borne !== "", detail, parts, etapes };
 }
 
 /**
- * Les majorations pour enfants nés ou élevés que les complémentaires de
- * l'avantage servent à la date d'effet, régime par régime
- * (`partsDeLaMajoration`, sans les enfants à charge, dont la majoration
- * cesserait en cours d'avantage, que l'avantage sert d'un seul palier) :
+ * Les dates où la majoration pour enfants à charge des complémentaires change
+ * (`a_charge` des majorations pour enfants de la liquidation), la première,
+ * celle de la date d'effet, ôtée : celles où l'enfant cesse d'être à charge.
+ */
+function etapesDeLaCharge(pleine) {
+  const dates = new Set();
+  for (const avantage of pleine.avantages) {
+    if (avantage.code === MAJORATION_ENFANTS) {
+      for (const [depuis] of (avantage.a_charge ?? []).slice(1)) {
+        dates.add(String(depuis));
+      }
+    }
+  }
+  return [...dates].sort();
+}
+
+/**
+ * La date de fin de charge (`etapesDeLaCharge`) dont l'étape sert le mois
+ * `mois`, undefined avant la première : la majoration « est supprimée à
+ * compter du 1er jour du mois [...] qui suit le 18ème anniversaire »
+ * (circulaire Agirc-Arrco 2020-02-DRJ, I.2.2), servie donc le mois de
+ * l'anniversaire, celui né un 1er compris.
+ */
+function etapeDuMois(etapes, mois) {
+  const jour = premierJour(mois);
+  return etapes.filter((date) => (date.length === 7 ? `${date}-01` : date) < jour).at(-1);
+}
+
+/**
+ * Chaque étape de l'avantage après le départ, chiffrée une fois : son montant
+ * en euros du départ, et sa revalorisation (`revaloriser`), par date de fin
+ * de charge.
+ */
+function etapesChiffrees(moteur, carriere, avantage) {
+  const chiffrees = new Map();
+  return (quand) => {
+    if (!chiffrees.has(quand)) {
+      const suivant = chiffrer(moteur, carriere, avantage, quand);
+      chiffrees.set(quand, { montant: suivant.montant,
+        revalorise: revaloriser(moteur, avantage, suivant.parts) });
+    }
+    return chiffrees.get(quand);
+  };
+}
+
+/**
+ * Les majorations pour enfants que les complémentaires de l'avantage servent
+ * à la date d'effet, ou à `quand` (AAAA-MM-JJ), régime par régime
+ * (`partsDeLaMajoration`), celle des enfants à charge comprise, qui cesse
+ * quand l'enfant ne l'est plus (`etapesDeLaCharge`, un palier de plus) :
  * depuis le 29 juillet 2006, l'avantage complémentaire les compte (décret
  * n° 2006-933, article 5, c), puis R. 914-124, c) ;
  * `majorations_pour_enfants_des_complementaires`). Celle du régime général
  * entre dans l'avantage de base (`majorationDuRegimeGeneral`).
  */
-function majorationsDesComplementaires(pleine) {
+function majorationsDesComplementaires(pleine, quand = null) {
   const parts = new Map();
-  for (const [code, part] of partsDeLaMajoration(pleine.avantages, null, false)) {
+  for (const [code, part] of partsDeLaMajoration(pleine.avantages, quand)) {
     if (REGIMES_DE_L_AVANTAGE.has(code) && code !== REGIME_GENERAL) {
       parts.set(code, (parts.get(code) ?? 0.0) + part);
     }
@@ -975,11 +1025,25 @@ export function prestation(moteur, carriere, _sortie = null) {
   if (avantage === null) {
     return null;
   }
-  const { brut, montant, borne, detail, parts } = chiffrer(moteur, carriere, avantage);
-  const coefficient = revaloriser(moteur, avantage, parts);
+  const { brut, montant, borne, detail, parts, etapes } = chiffrer(moteur, carriere, avantage);
+  const revalorise = revaloriser(moteur, avantage, parts);
+  // La majoration de l'enfant à charge cesse à la date où il ne l'est plus :
+  // de là, l'avantage chiffré sans elle, mené de même (R. 914-124, c)).
+  const suivante = etapesChiffrees(moteur, carriere, avantage);
+  const coefficient = etapes.length === 0 || !(montant > 0) ? revalorise : (mois) => {
+    const quand = etapeDuMois(etapes, mois);
+    if (quand === undefined) {
+      return revalorise(mois);
+    }
+    const suivant = suivante(quand);
+    return suivant.montant * suivant.revalorise(mois) / montant;
+  };
+  const servies = etapes.filter((date) => etapeDuMois([date], avantage.fin) !== undefined);
+  const cesse = servies.length > 0 ? `, la majoration pour enfants à charge servie `
+    + `jusqu'au mois de la fin de charge, le ${servies.join(", le ")}` : "";
   return pendantLAvantage(CODE_DE_L_AVANTAGE, avantage, montant,
     borne ? 1.0 : 1.0 - avantage.minoration, borne ? montant : brut,
-    `${detail}, revalorisé comme les pensions du régime général et des `
+    `${detail}${cesse}, revalorisé comme les pensions du régime général et des `
       + "complémentaires qu'il remplace (lecture déclarée, lot du 4 décembre, Q76)",
     coefficient);
 }
@@ -1083,9 +1147,20 @@ export function prestationDeLaRente(moteur, carriere, _sortie = null) {
   const seuil = valeur !== null ? valeur[0] : traitement;
   const taux = Number(radiation.taux) / 100;
   const rente = invalidite.renteViagereDInvalidite(traitement, taux, seuil);
-  const { montant: servi } = chiffrer(moteur, carriere, avantage);
+  const { montant: servi, etapes } = chiffrer(moteur, carriere, avantage);
   const montant = Math.min(rente, Math.max(0.0, traitement - servi));
-  if (montant <= 0) {
+  // L'avantage qui perd la majoration de l'enfant à charge laisse plus de
+  // place sous le traitement : la rente le comble, à chaque étape.
+  const suivante = etapesChiffrees(moteur, carriere, avantage);
+  const parEtape = (mois) => {
+    const quand = etapeDuMois(etapes, mois);
+    return quand === undefined ? montant
+      : Math.min(rente, Math.max(0.0, traitement - suivante(quand).montant));
+  };
+  const plus = etapes.length === 0 ? montant
+    : Math.max(montant, ...etapes.map((date) => Math.min(rente,
+      Math.max(0.0, traitement - suivante(date).montant))));
+  if (plus <= 0) {
     return null;
   }
   const detail = `rente viagère d'invalidité (${avantage.version}) : ${Number(radiation.taux)} % `
@@ -1094,7 +1169,8 @@ export function prestationDeLaRente(moteur, carriere, _sortie = null) {
     + (montant < rente ? `, ramenée à ${montant.toFixed(2)} €, ce que l'avantage de `
       + `${servi.toFixed(2)} € laisse sous le traitement` : "")
     + `, servie avec l'avantage du ${avantage.debut} au ${avantage.fin}`;
-  return pendantLAvantage(CODE_DE_LA_RENTE, avantage, montant, 1.0, montant, detail);
+  return pendantLAvantage(CODE_DE_LA_RENTE, avantage, plus, 1.0, plus, detail,
+    etapes.length === 0 ? null : (mois) => parEtape(mois) / plus);
 }
 
 /**
