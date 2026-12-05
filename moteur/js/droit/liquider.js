@@ -4886,6 +4886,28 @@ const MINORATION_RACL_2014 = new Map([
 
 export function abattementIrcec(moteur, periode, carriere, trimestres, requis, ageLiquidation,
   anneeLiquidation) {
+  if (periode.abattement_points === "ircec_avant_2014") {
+    // Avant 2014, le « COEFFICIENT ACTUEL » des annexes de l'arrêté du
+    // 21 novembre 2013 : par bloc de un à quatre trimestres d'anticipation
+    // avant l'âge du taux plein de la période (soixante-cinq ans), le taux
+    // annuel du régime — `decote_par_trimestre` × 4, 5 % au RAAP, 6 % au
+    // RACD et au RACL —, cinq blocs au plus, sans que la durée y change rien.
+    // Au-delà de vingt trimestres, sous l'âge minimum de liquidation de
+    // l'annexe (soixante ans), aucun texte lu : la décote du régime de base,
+    // comme avant.
+    const ageNormal = ouvrir.ageTauxPlein(moteur, periode, carriere);
+    if (ageLiquidation >= ageNormal - 1e-9) {
+      return 1.0;
+    }
+    const anticipation = auTrimestreSuperieur((ageNormal - ageLiquidation) * 4);
+    if (anticipation > 20) {
+      return abattementRegimeDeBase(
+        moteur, periode, carriere, trimestres, requis, ageLiquidation, anneeLiquidation,
+      );
+    }
+    const blocs = Math.ceil(anticipation / 4);
+    return Math.max(0.0, 1.0 - 4 * periode.decote_par_trimestre * blocs);
+  }
   if (periode.abattement_points === "ircec_age_seul" && carriere.annee_naissance < 1955) {
     // Les générations d'avant 1955 ont leur annexe (arrêté du 21 novembre 2013).
     const [ageNormal, bareme] = MINORATION_RACL_2014.get(
@@ -5259,6 +5281,7 @@ export function abattementPoints(moteur, periode, carriere, trimestres, requis, 
       abattement = candidats.length ? Math.max(...candidats) : 1.0;
     }
   } else if (periode.abattement_points === "ircec"
+    || periode.abattement_points === "ircec_avant_2014"
     || periode.abattement_points === "ircec_age_seul"
     || periode.abattement_points === "cavom") {
     abattement = abattementIrcec(

@@ -1,0 +1,68 @@
+schema_version: 1
+id: minoration_ircec_avant_2014
+intitule: >-
+  Minoration des trois régimes de l'IRCEC (RAAP, RACD, RACL) pour une pension qui prend
+  effet avant le 1er janvier 2014 : le « coefficient actuel » des annexes de l'arrêté du
+  21 novembre 2013, par bloc de un à quatre trimestres d'anticipation avant soixante-cinq
+  ans, 5 % au RAAP (25 % au plus), 6 % au RACD et au RACL (30 % au plus), quelle que soit
+  la durée d'assurance.
+regimes: [ircec_raap, ircec_racd, ircec_racl]
+etat: approchee
+etape: liquider_chaque_regime
+effet: >-
+  Tout auteur parti avant soixante-cinq ans avant 2014, carrière complète ou non : à
+  soixante ans, 25 % de moins au RAAP et 30 % au RACD et au RACL. Le moteur servait la
+  décote du régime de base, que la durée annule : un auteur né en 1948, carrière complète,
+  parti à soixante ans en 2008, n'avait aucun abattement. La fiche est approchée sur deux
+  points : le coefficient est lu tel qu'il valait le 21 novembre 2013, et présumé depuis
+  l'origine de chaque régime ; la condition d'âge seul est présumée. Au RACD, l'arrêté
+  de 2013 cite de l'ancien article 20 « âgé d'au moins 65 ans ou d'au moins 60 ans en
+  cas d'inaptitude au travail », mais non son troisième alinéa (« Toutefois, […] la
+  retraite à partir de 60 ans »), dont le sujet n'est pas lu ; au RAAP et au RACL,
+  l'ancien article n'est pas lu. L'inapte est servi sans coefficient dès soixante ans
+  dans les trois régimes (lu au RACD, présumé ailleurs). Avant soixante ans, âge minimum
+  de liquidation de l'annexe, la carrière longue garde la décote du régime de base,
+  faute de texte.
+sources:
+  lu_le: 2026-12-04
+  prochaine_relecture: 2027-03-31
+  a_relire:
+  - >-
+    Les règlements d'avant 2014 : les statuts de l'IRCEC approuvés le 30 juin 2004
+    (Bulletin officiel santé n° 2004/37) pour le RAAP, les règlements du RACL (arrêté du
+    22 décembre 1978) et du RACD (arrêté du 4 juillet 1980), publiés au Bulletin officiel ;
+    ils diraient depuis quand le coefficient vaut, et la condition d'âge du RAAP et du RACL.
+  lectures:
+  - type: jorf
+    reference: >-
+      Arrêté du 21 novembre 2013 (JORFTEXT000028253994), annexe (JORFARTI000028254004), Journal
+      officiel du 1er décembre 2013, lu dans l'index JORF du dépôt : les annexes de
+      coefficients des trois règlements, colonne « COEFFICIENT ACTUEL » par « NOMBRE de
+      trimestres d'anticipation » : RAAP « 20 25 % […] 16 20 % […] 12 15 % […] 8 10 % […]
+      4 5 % […] 1 5 % » ; RACL et RACD « 20 30 % […] 16 24 % […] 12 18 % […] 8 12 % […] 4 6
+      % […] 1 6 % ». Au RACD (III), les mots « être âgé d'au moins 65 ans ou d'au moins 60
+      ans en cas d'inaptitude au travail reconnue dans les conditions fixées à l'article 19 »
+      sont remplacés : c'était la condition de la pension entière jusqu'en 2013.
+    date: 2026-11-24
+textes_a_rattacher:
+- id: JORFTEXT000028253994
+  reference: >-
+    arrêté du 21 novembre 2013, annexe (JORFARTI000028254004) : annexes de coefficients des
+    règlements du RAAP, du RACL et du RACD, colonne « COEFFICIENT ACTUEL »
+code:
+  interrupteurs:
+    abattement_points: ircec_avant_2014
+  moteur: >-
+    `abattement_points: ircec_avant_2014` : par bloc de un à quatre trimestres
+    d'anticipation avant l'âge du taux plein de la période (soixante-cinq ans), le taux
+    annuel du régime, quatre fois son `decote_par_trimestre` (5 % au RAAP, 6 % au RACD et
+    au RACL), cinq blocs au plus (vingt trimestres, l'annexe s'arrêtant à soixante ans) ; la durée d'assurance n'y change rien. Avant soixante ans,
+    la décote du régime de base. L'inapte est servi sans coefficient dès soixante ans
+    (`age_sans_coefficient_de_l_inapte`).
+  javascript: >-
+    moteur/js/droit/liquider.js : abattementPoints, abattementIrcec,
+    inapteSansCoefficient ; moteur/js/droit/ouvrir.js : ageTauxPlein
+  parametres: >-
+    regimes/ircec_raap.yaml, regimes/ircec_racd.yaml, regimes/ircec_racl.yaml : age_taux_plein,
+    decote_par_trimestre, age_sans_coefficient_de_l_inapte, du
+  tests: [tests/test_ircec_auteurs.py]

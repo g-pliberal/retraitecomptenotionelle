@@ -618,7 +618,10 @@ champs_periode:
     description: "âge de la pension spéciale de qui n'a pas d'autre pension de base"
     defaut: null
 
-  decote_par_trimestre: "abattement par trimestre manquant (fraction, null si aucun)"
+  decote_par_trimestre: >-
+    abattement par trimestre manquant (fraction, null si aucun) ; sous
+    `abattement_points: ircec_avant_2014`, le quart du taux annuel de
+    l'IRCEC, qui se compte par bloc de quatre trimestres
 
   bareme_decote:
     description: >-
@@ -962,7 +965,7 @@ champs_periode:
       les autres barèmes sont décrits dans la fiche à laquelle la période
       renvoie.
     renvoi: true
-    valeurs: ["decote_du_regime_de_base", "agirc_arrco", "ircantec", "ircec", "ircec_age_seul", "cavom"]
+    valeurs: ["decote_du_regime_de_base", "agirc_arrco", "ircantec", "ircec", "ircec_avant_2014", "ircec_age_seul", "cavom"]
     defaut: decote_du_regime_de_base
 
   bareme_anticipation:

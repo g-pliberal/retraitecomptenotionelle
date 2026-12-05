@@ -31,8 +31,9 @@ inventaire:
     Le barème du point est celui du seul mémo 2026 de l'IRCEC, appliqué en
     rendement à toute la carrière ; le plafond de 597 500 € est arrondi à
     treize plafonds de la Sécurité sociale.
-    La minoration de l'IRCEC est lue depuis 2014 ; avant, et pour les
-    générations nées avant 1955 jusqu'en 2024, elle est approchée (voir
+    La minoration de l'IRCEC est lue depuis 2014 ; avant, le coefficient
+    de 2013 est présumé depuis l'origine du régime, et les générations
+    nées avant 1955 jusqu'en 2024 restent approchées (voir
     `docs/limites.md`).
 structure:
   type_calcul: points
@@ -41,21 +42,31 @@ liquidation:
     au: 2014-01-01
     age_ouverture: 62
     age_ouverture_par_generation: age_legal_par_generation
-    age_taux_plein: 67
-    age_taux_plein_par_generation: age_annulation_decote
+    age_taux_plein: 65
     duree_requise_trimestres: 172
     duree_requise_par_generation: duree_requise_par_generation
     taux_plein: 1.0
     salaire_reference: carriere_entiere
-    decote_par_trimestre: 0.0125
+    decote_par_trimestre: 0.015
     surcote_par_trimestre: null
+    abattement_points: minoration_ircec_avant_2014
+    textes:
+      abattement_points: {id: JORFARTI000028254004, depuis: "2013-11-21"}
+    age_sans_coefficient_de_l_inapte: 60
     avantages_non_contributifs: [reversion]
     notes: >-
-      LIQUIDATIONS ANTÉRIEURES À 2014 : le règlement servait alors le
-      taux plein à soixante-cinq ans, et ses coefficients d'anticipation,
-      que l'arrêté du 21 novembre 2013 a remplacés, ne sont pas reproduits
-      au Journal officiel. La période garde la décote du régime de base,
-      faute d'eux.
+      LIQUIDATIONS ANTÉRIEURES À 2014 : le taux plein à soixante-cinq
+      ans, et le « COEFFICIENT ACTUEL » de l'annexe du règlement dans
+      l'arrêté du 21 novembre 2013 (JORFARTI000028254004) : 6 % par bloc
+      de un à quatre trimestres d'anticipation, 30 % à vingt trimestres,
+      la durée d'assurance n'y changeant rien (fiche
+      `minoration_ircec_avant_2014`, qui présume ce coefficient depuis
+      l'origine du régime, faute des règlements d'avant).
+      L'inapte au travail, sans coefficient dès soixante ans : l'ancien
+      article 20 du règlement, que l'arrêté de 2013 récrit, ouvrait la
+      pension entière à qui était « âgé d'au moins 65 ans ou d'au moins
+      60 ans en cas d'inaptitude au travail ». Avant soixante ans, âge
+      minimum de l'annexe, la décote du régime de base, comme avant.
       TAUX : « la cotisation complémentaire […] est fixée à 8 % de la
       totalité du montant des droits perçus pendant l'année dans la limite
       d'un maximum fixé par le règlement » (décret n° 64-226, art. 2,

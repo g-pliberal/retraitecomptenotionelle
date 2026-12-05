@@ -9537,8 +9537,8 @@ def test_le_racl_n_a_rejoint_les_deux_autres_qu_en_2025(simulateur):
     renvoi au régime de base, et seul l'âge ouvrait le taux plein : une
     compositrice partie à soixante-deux ans avec toute sa durée perdait le
     quart de sa pension. L'arrêté du 13 mai 2025 l'aligne sur le RAAP et le
-    RACD. Avant 2014, la fiche garde la décote du régime de base, faute des
-    coefficients du règlement de 1978.
+    RACD. Avant 2014, le coefficient actuel de l'annexe de 2013, par l'âge
+    seul (`tests/test_ircec_auteurs.py`).
     """
     scenario = simulateur.scenario_actuel
     carriere = simulateur.carriere_simple(
@@ -9559,7 +9559,7 @@ def test_le_racl_n_a_rejoint_les_deux_autres_qu_en_2025(simulateur):
         nouveau, carriere, 180, 172, 62.0, 2022) == pytest.approx(1.0)
 
     avant_2014 = _periode(simulateur, "ircec_racd", 2010)
-    assert avant_2014.abattement_points == "decote_du_regime_de_base"
+    assert avant_2014.abattement_points == "ircec_avant_2014"
     assert _periode(simulateur, "ircec_racd", 2014).abattement_points == "ircec"
 
 

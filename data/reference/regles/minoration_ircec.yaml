@@ -12,18 +12,17 @@ etat: approchee
 effet: >-
   Tout départ anticipé d'un artiste-auteur, d'un auteur dramatique ou d'un compositeur
   qui n'a pas sa durée : à soixante-deux ans, 20 % de minoration au lieu de 25.
-  La maille est l'année entamée, comme dans l'annexe de 2013. Restent approchés
-  : les liquidations d'avant 2014, sous la décote du régime de base faute du tableau
-  de l'ancien règlement, et les générations nées avant 1955 de 2014 à 2024, qui
-  avaient leurs propres coefficients (voir docs/limites.md).
+  La maille est l'année entamée, comme dans l'annexe de 2013. Reste approché : les
+  générations nées avant 1955 de 2014 à 2024, qui avaient leurs propres coefficients
+  (voir docs/limites.md). Avant 2014 : la fiche `minoration_ircec_avant_2014`.
 sources:
   lu_le: 2026-09-22
   prochaine_relecture: 2027-03-31
   a_relire:
   - >-
-    Le tableau d'anticipation des règlements d'avant 2014 n'est pas au Journal officiel
-    ; le chercher dans les archives de l'IRCEC ou dans les arrêtés de 1978 et de
-    1987.
+    Le tableau d'anticipation des règlements d'avant 2014 n'est au Journal officiel que
+    par la colonne « COEFFICIENT ACTUEL » de l'annexe de 2013 : fiche
+    `minoration_ircec_avant_2014`.
   lectures:
   - type: jorf
     reference: >-

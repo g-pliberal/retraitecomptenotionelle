@@ -166,3 +166,112 @@ def test_la_classe_speciale_coute_ce_que_le_decret_de_l_exercice_fixe(
         for revenu in (10_000.0, 90_000.0):
             montant, _ = classes.cotisation("ircec_raap", annee, revenu)
             assert montant == pytest.approx(attendu, abs=0.01), (annee, revenu)
+
+
+# --- Le RACL à 5 % jusqu'aux droits de 2010 --------------------------------
+#
+# Décret n° 61-1304, article 3 : « 5 p. 100 des droits perçus pendant l'année
+# précédente » de 1961 (fac-similé du JO du 6 décembre 1961) à la rédaction du
+# 29 mai 2004 (LEGIARTI000006781615) ; « 6,5 % » depuis le 1er janvier 2012
+# (décret n° 2011-2074, LEGIARTI000025102783). La cotisation de 2012 porte sur
+# les droits de 2011 : le modèle, qui date la cotisation par l'année des
+# droits, prend 5 % jusqu'aux droits de 2010 et 6,5 % depuis ceux de 2011.
+
+@pytest.fixture(scope="module")
+def compte(simulateur):
+    from facade import ConstructeurCompte
+    from retraite_notionnelle import Parametres
+
+    return ConstructeurCompte(
+        simulateur.macro, simulateur.catalogue, simulateur.affiliations,
+        simulateur.indexation, Parametres())
+
+
+def _racl_verse(compte, annee: int, droits: float) -> float:
+    from retraite_notionnelle.types_du_pont.carriere import AnneeCarriere
+
+    carriere = Carriere(
+        annee_naissance=1960, mois_naissance=6, jour_naissance=15, sexe="H",
+        age_liquidation=67,
+        lignes=[AnneeCarriere(annee=annee, affiliation="auteur_lyrique",
+                              trimestres_valides=4, revenu=droits)])
+    return dict(compte.cotisation_annuelle(carriere, annee).par_regime)["ircec_racl"]
+
+
+@pytest.mark.parametrize("annee,taux", [
+    (1975, 0.05), (1990, 0.05), (2003, 0.05), (2010, 0.05),
+    (2011, 0.065), (2013, 0.065), (2020, 0.065),
+])
+def test_le_racl_preleve_5_pour_cent_jusqu_aux_droits_de_2010(compte, annee, taux):
+    """20 000 € de droits, sous le plafond : 1 000 € en 2010, 1 300 € en 2011."""
+    assert _racl_verse(compte, annee, 20_000.0) == pytest.approx(20_000.0 * taux, rel=1e-9)
+
+
+# --- Le coefficient d'anticipation d'avant 2014 ------------------------------
+#
+# Arrêté du 21 novembre 2013 (JORFARTI000028254004), annexes des trois
+# règlements, colonne « COEFFICIENT ACTUEL », par trimestre d'anticipation
+# avant soixante-cinq ans : RAAP « 20 25 % […] 4 5 % […] 1 5 % » ; RACL et
+# RACD « 20 30 % […] 4 6 % […] 1 6 % ». Un à quatre trimestres font une année,
+# et la durée d'assurance n'y change rien : la colonne n'a qu'une entrée.
+
+def _coefficient(pension) -> float:
+    detail = pension.detail
+    if "coefficient d'anticipation" not in detail:
+        return 1.0
+    return float(detail.split("coefficient d'anticipation ")[1].split()[0])
+
+
+@pytest.mark.parametrize("statut,regime,attendu", [
+    ("artiste_auteur", "ircec_raap", 0.75),
+    ("auteur_dramatique", "ircec_racd", 0.70),
+    ("auteur_lyrique", "ircec_racl", 0.70),
+])
+def test_avant_2014_soixante_ans_et_carriere_complete_minorent_quand_meme(
+        simulateur, statut, regime, attendu):
+    """Né en 1948, de 20 à 60 ans, départ en 2008 : vingt trimestres
+    d'anticipation, 25 % au RAAP, 30 % au RACD et au RACL, malgré les
+    160 trimestres de la génération."""
+    _, pensions = _calculer(simulateur, statut, 1948, 20.0, 60.0)
+    assert _coefficient(pensions[regime]) == pytest.approx(attendu, abs=1e-9)
+
+
+@pytest.mark.parametrize("statut,regime,attendu", [
+    ("artiste_auteur", "ircec_raap", 0.90),
+    ("auteur_dramatique", "ircec_racd", 0.88),
+    ("auteur_lyrique", "ircec_racl", 0.88),
+])
+def test_avant_2014_une_annee_entamee_compte_entiere(simulateur, statut, regime, attendu):
+    """Né en 1949, départ à 63 ans et 9 mois en 2012 : cinq trimestres avant
+    65 ans, deux blocs, 10 % au RAAP, 12 % au RACD et au RACL."""
+    _, pensions = _calculer(simulateur, statut, 1949, 20.0, 63.75)
+    assert _coefficient(pensions[regime]) == pytest.approx(attendu, abs=1e-9)
+
+
+@pytest.mark.parametrize("statut,regime", [
+    ("artiste_auteur", "ircec_raap"),
+    ("auteur_dramatique", "ircec_racd"),
+    ("auteur_lyrique", "ircec_racl"),
+])
+def test_avant_2014_soixante_cinq_ans_ne_minore_rien(simulateur, statut, regime):
+    _, pensions = _calculer(simulateur, statut, 1946, 20.0, 65.0)
+    assert _coefficient(pensions[regime]) == 1.0
+
+
+@pytest.mark.parametrize("statut,regime", [
+    ("artiste_auteur", "ircec_raap"),
+    ("auteur_dramatique", "ircec_racd"),
+    ("auteur_lyrique", "ircec_racl"),
+])
+def test_avant_2014_l_inapte_part_sans_coefficient_a_soixante_ans(simulateur, statut, regime):
+    """« âgé d'au moins 65 ans ou d'au moins 60 ans en cas d'inaptitude au
+    travail » (ancien article 20 du RACD, cité par l'arrêté de 2013)."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1948, sexe="H",
+        metiers=[Metier(affiliation=statut, age_debut=30.0, niveau_salaire=1.0)],
+        age_liquidation=60.0, macro=simulateur.macro,
+        invalidite={"pension": None, "inaptitude": True, "radiation": None},
+    )
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    pensions = {p.regime: p for p in resultat.pensions_par_regime}
+    assert _coefficient(pensions[regime]) == 1.0
