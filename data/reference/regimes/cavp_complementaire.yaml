@@ -32,6 +32,7 @@ inventaire:
   statuts: [pharmacien, biologiste_liberal]
   textes:
     - {reference: "décret n° 49-580 du 22 avril 1949, article 2 (la part répartie, cinq fois la cotisation de référence)", id: LEGIARTI000054168167}
+    - {reference: "décret n° 49-580 du 22 avril 1949, rédaction originelle (cotisation assise sur le prix de vente des spécialités et le salaire du pharmacien assistant ; prestations aux statuts), transcrite dans textes/apportes", id: JORFTEXT000000483996}
     - {reference: "statuts du régime complémentaire, annexe de l'arrêté du 11 mai 2009", id: JORFARTI000020694605}
     - {reference: "statuts du régime complémentaire, annexe de l'arrêté du 23 juin 2011", id: JORFARTI000024270214}
     - {reference: "règlement du régime complémentaire, annexe I de l'arrêté du 10 juillet 2026", id: JORFARTI000054436087}
@@ -45,6 +46,8 @@ inventaire:
     avant 1978 ; la règle qui valide un trimestre dans l'année d'affiliation
     ou de cessation n'est pas lue ; le volet en capitalisation n'est pas
     chiffré (fiches `cavp_capitalisation` et `cavp_capitalisation_rente`).
+    L'assiette originelle de 1949, le prix de vente des spécialités, est lue
+    mais ne se chiffre pas : ni l'arrêté de taux ni le chiffre d'affaires.
 structure:
   type_calcul: points
 liquidation:
@@ -231,9 +234,15 @@ cotisation:
   - du: 1949-01-01
     au: 1978-01-01
     notes: >-
-      1949-1977 : aucune version de l'article 2 du décret n° 49-580 n'est
-      consolidée, et aucune cotisation n'est lue. Le forfait de 2008, 4 600 €,
-      est reconduit par les prix : estimé.
+      1949-1977 : l'article 2 originel du décret n° 49-580, lu sur le
+      fac-similé du JO du 24 avril 1949 (decret_1949_04_22_complementaire_des_pharmaciens,
+      dans textes/apportes), assoit la cotisation « sur la somme du prix de
+      vente au public de certains médicaments (spécialités et produits de
+      droguerie pharmaceutique) et au salaire du pharmacien assistant », aux
+      conditions d'un arrêté qui n'est pas lu ; le décret n° 64-108 modifie
+      l'article en 1964, non lu non plus. Le dépôt ne connaît ni ce chiffre
+      d'affaires ni le taux : le forfait de 2008, 4 600 €, reste reconduit
+      par les prix, estimé. La pension, en trimestres validés, n'en dépend pas.
     assiette: sans_objet
     taux_cotisation_retraite: 0.0
     cotisation_forfaitaire_euros: 4600.00
