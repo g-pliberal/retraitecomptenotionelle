@@ -489,11 +489,11 @@ def test_l_activite_cultuelle_compte_comme_l_emploi():
 #: ans (``test_l_agirc_arrco_sert_ces_parents_sans_abattement``) : l'âge d'où elle
 #: compte leur coefficient avant soixante-cinq ans, et celui des points de la
 #: tranche C d'avant 2016, les textes lus ne le tranchent pas, et le modèle garde
-#: celui de la génération (``NON_TRANCHE``). Le RCI (règlement, article 12 :
-#: 0,95 au lieu de 1) s'y tient, par l'âge, à l'abri du paquet : sa pension de
-#: bout en bout passe par le RCO des artisans, que le paquet de main peut servir
-#: en retard sur le jumeau. La CAVIMAC et les points d'avant 1973, écarts
-#: déclarés jusqu'au 3 novembre 2026, sont servis : ``ALIGNES``.
+#: celui de la génération (``NON_TRANCHE``). Le RCI de même, qui les sert sans
+#: abattement dès soixante-cinq ans
+#: (``test_le_rci_sert_ces_parents_sans_abattement``) : avant, son article 12
+#: renvoie au 1° de L. 351-8 sans nommer le IV. La CAVIMAC et les points d'avant
+#: 1973, écarts déclarés jusqu'au 3 novembre 2026, sont servis : ``ALIGNES``.
 ENCORE_A_L_AGE_DE_LA_GENERATION = ("arrco", "rci")
 
 #: Ce que la fiche doit dire de chaque écart, dans une approximation de la
@@ -510,7 +510,7 @@ DECLARATIONS = {
                        "L. 331-3", "L. 381-1", "plus de la moitié", "L. 18, III"),
     # Ce que les textes ne tranchent pas aux cultes.
     "CAVIMAC": ("L. 382-27", "L. 382-15", "activité professionnelle", "D. 721-11"),
-    "RCI": ("article 12", "sans aucun abattement", "0,95"),
+    "RCI": ("article 12", "sans aucun abattement", "avant soixante-cinq ans", "0,91"),
 }
 
 
@@ -668,6 +668,42 @@ def test_la_tranche_c_d_avant_2016_garde_son_coefficient():
                                       for rang in (1, 2, 3))
     assert 0 < tranche_c < points
     assert coefficient == pytest.approx(1 - 0.05 * tranche_c / points, abs=1e-4)
+
+
+#: LE RCI SERT CES PARENTS SANS ABATTEMENT dès que leur retraite de base est au
+#: taux plein : « La retraite est accordée sans aucun abattement : a) A partir de
+#: l'âge fixé à l'article L. 161-17-2 du code de la sécurité sociale et à partir
+#: de la première liquidation à taux plein de la retraite de base servie par le
+#: régime social des indépendants » (règlement du RCI, arrêté du 9 février 2012,
+#: article 12, LEGIARTI000054891893, du 1er janvier 2013 au 26 juin 2024). La
+#: base des artisans et des commerçants est servie à ces parents au taux plein
+#: dès soixante-cinq ans (fiche ``taux_plein_a_soixante_cinq_ans``, régime
+#: ``rsi``) ; le RCI liquide avec ses points ceux du RCO des artisans et du NRIC
+#: des commerçants (fiche ``abattement_rci``). Les mêmes assurées que
+#: ``SANS_ABATTEMENT``, artisane ou commerçante, parties à 65 ans ; la valeur
+#: attendue est le coefficient que la formule affiche, ``None`` sans coefficient.
+#: Calculs posés à la main : née le 15 mars 1953, effet le 1er avril 2018, 14
+#: mois jusqu'à 66 ans et 2 mois, 5 trimestres, 0,95 avant la correction ; née
+#: le 15 mars 1955, effet le 1er avril 2020, 24 mois jusqu'à 67 ans, 8
+#: trimestres, 0,92. Le parent de deux enfants, sans le taux plein de la base
+#: (« taux 46.875% »), garde son 0,95.
+RCI_SANS_ABATTEMENT = {
+    "artisane, 2018": ({"statut": "artisan"}, {"rci": None, "rco_artisans": None}),
+    "commerçante, 2018": ({"statut": "commercant"}, {"rci": None, "nric": None}),
+    "artisane, 2020": ({**NEE_EN_1955, "statut": "artisan"},
+                       {"rci": None, "rco_artisans": None}),
+    "artisane de deux enfants, 2018": (
+        {"statut": "artisan", "enfants": "2", "naissances": "1976-04, 1978-06"},
+        {"rci": 0.95, "rco_artisans": 0.95}),
+}
+
+
+def test_le_rci_sert_ces_parents_sans_abattement():
+    """À soixante-cinq ans, la base au taux plein : les points du RCI, du RCO
+    des artisans et du NRIC sans coefficient ; le parent de deux enfants garde
+    le sien."""
+    assert _coefficients_servis(RCI_SANS_ABATTEMENT) == {
+        cle: attendus for cle, (_, attendus) in RCI_SANS_ABATTEMENT.items()}
 
 
 #: LES FONCTIONNAIRES SÉDENTAIRES. « Pour les fonctionnaires nés entre le 1er

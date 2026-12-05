@@ -41,6 +41,7 @@ liquidation:
     decote_par_trimestre: 0.0125
     decote_par_generation: decote_regime_general
     abattement_points: abattement_rci
+    categories_sans_coefficient: [taux_plein_a_soixante_cinq_ans]
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion]
     notes: >-

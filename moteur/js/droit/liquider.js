@@ -5305,12 +5305,25 @@ export function inapteSansCoefficient(moteur, periode, carriere, ageLiquidation)
  * L'affilié d'une catégorie que la section sert sans coefficient, aux
  * conditions de la fiche de cette catégorie (`categories_sans_coefficient`) :
  * l'ancien déporté ou interné, l'ancien combattant ou prisonnier de guerre, à
- * la CARCDSF. Voir `liquider.categorie_sans_coefficient`.
+ * la CARCDSF ; le parent de trois enfants au taux plein de sa base dès
+ * soixante-cinq ans, au RCI et aux points du RCO des artisans et du NRIC qu'il
+ * liquide. Voir `liquider.categorie_sans_coefficient`.
  */
 export function categorieSansCoefficient(moteur, periode, carriere, durees, ageLiquidation) {
   const noms = periode.categories_sans_coefficient ?? null;
-  return noms !== null
-    && categories.remplitLUneDe(moteur, noms, carriere, durees, ageLiquidation);
+  if (noms === null) {
+    return false;
+  }
+  // Le parent de trois enfants au taux plein de sa base dès soixante-cinq ans
+  // (fiche `taux_plein_a_soixante_cinq_ans`, dont chaque version nomme
+  // ensemble le régime général et les régimes alignés) : le RCI le sert « sans
+  // aucun abattement » (règlement, article 12, a, de 2013).
+  const parent = categories.FICHE_DES_SOIXANTE_CINQ_ANS;
+  if (noms.includes(parent) && parentAuTauxPleinDuRegimeGeneral(moteur, carriere, ageLiquidation)) {
+    return true;
+  }
+  return categories.remplitLUneDe(
+    moteur, noms.filter((nom) => nom !== parent), carriere, durees, ageLiquidation);
 }
 
 /**

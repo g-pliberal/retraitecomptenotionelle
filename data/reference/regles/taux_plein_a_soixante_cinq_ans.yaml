@@ -1008,19 +1008,21 @@ approximations:
     obligatoire d'assurance vieillesse des professions artisanales, industrielles et
     commerciales, article 12 (LEGIARTI000054891893, du 1er janvier 2013 au 26 juin 2024)
   ecart: >-
-    Le modèle abat les points du RCI, et ceux du RCO des artisans et du NRIC des
-    commerçants qu'il liquide avec eux, jusqu'à l'âge de la génération (fiche
-    abattement_rci). Le règlement du RCI, article 12, les sert pourtant « sans aucun
-    abattement : a) A partir de l'âge fixé à l'article L. 161-17-2 du code de la sécurité
-    sociale et à partir de la première liquidation à taux plein de la retraite de base
-    servie par le régime social des indépendants » : la retraite de base de ces parents,
-    que le modèle sert à taux plein dès soixante-cinq ans, l'ouvre.
+    Le règlement du RCI, article 12, sert ces parents « sans aucun abattement : a) A
+    partir de l'âge fixé à l'article L. 161-17-2 du code de la sécurité sociale et à
+    partir de la première liquidation à taux plein de la retraite de base servie par le
+    régime social des indépendants » : depuis le 5 décembre 2026, le modèle sert sans
+    coefficient dès soixante-cinq ans les points du RCI, et ceux du RCO des artisans et
+    du NRIC des commerçants qu'il liquide avec eux (`categories_sans_coefficient` de
+    leurs périodes ; tests/test_taux_plein_a_soixante_cinq_ans.py,
+    test_le_rci_sert_ces_parents_sans_abattement), au lieu de 0,95 à 0,92. Reste ce que
+    le texte lu ne tranche pas : partis avant soixante-cinq ans, sans le taux plein de la
+    base, de quel âge le RCI compte leur abattement ; l'article 12 renvoie à l'âge du
+    1° de L. 351-8, sans nommer le IV de l'article 20, et le modèle garde celui de la
+    génération.
   effet: >-
-    le parent artisan ou commerçant parti de soixante-cinq ans à l'âge de sa génération.
-    L'artisane de l'approximation précédente, à 5 trimestres de 66 ans et 2 mois, reçoit
-    dans le modèle ses points du RCI et du RCO des artisans sous le coefficient 0,95, et
-    une commerçante ses points du RCI et du NRIC de même ; le droit les sert entiers :
-    5 % de sa complémentaire.
+    le seul parent artisan ou commerçant parti avant soixante-cinq ans : à 64 ans en
+    2017, 0,91 compté de 66 ans et 2 mois, 0,96 s'il se comptait de 65 ans.
 - version: [loi_du_9_novembre_2010, loi_du_28_fevrier_2025]
   ecart: >-
     Les autres taux pleins à soixante-cinq ans de la fiche ne sont pas servis : l'aidant
@@ -1040,9 +1042,10 @@ effet: >-
   Depuis le 3 novembre 2026, l'Agirc et l'Arrco, puis l'Agirc-Arrco, les servent sans
   coefficient dès soixante-cinq ans, sauf la tranche C d'avant 2016 : de 5,26 % à 8,70 %
   de plus à leur complémentaire, 175,30 € à 274,66 € par an dans les cas posés à la main
-  (note 2026-11-03-corrections-de-la-relecture-r-m3b.md, action 175). L'Ircantec et le
-  RCI, où vaut le même âge, les abattent encore jusqu'à l'âge de leur génération :
-  l'approximation du RCI le chiffre sur un exemple, 5 %. Depuis le 3 novembre 2026, la
+  (note 2026-11-03-corrections-de-la-relecture-r-m3b.md, action 175). Le RCI,
+  depuis le 5 décembre 2026, les sert sans coefficient dès soixante-cinq ans, de 5,26 % à
+  8,70 % de plus aux points du RCI, du RCO des artisans et du NRIC ; l'Ircantec les abat
+  encore jusqu'à l'âge de leur génération. Depuis le 3 novembre 2026, la
   CAVIMAC sert ses deux fractions au taux plein dès soixante-cinq ans, celle d'avant 1998
   majorée jusqu'au minimum de L. 351-10 au prorata de ses trimestres cotisés de 1979 à
   1997, et les points d'avant 1973 des artisans et des commerçants ne sont plus minorés
@@ -1068,9 +1071,9 @@ sources:
     mois d'aide à son enfant bénéficiaire de la prestation de compensation.
   - >-
     À la file des complémentaires : servir sans coefficient à ces parents l'Ircantec,
-    qui les nomme (arrêté du 30 décembre 1970, article 16, I, 3°, d), et le RCI
-    (règlement, article 12) ; dire de quel âge l'Agirc-Arrco compte leur coefficient
-    avant soixante-cinq ans, et celui des points de la tranche C d'avant 2016, et ce
+    qui les nomme (arrêté du 30 décembre 1970, article 16, I, 3°, d) ; dire de quel âge
+    le RCI compte leur abattement avant soixante-cinq ans (règlement, article 12) ; dire
+    de quel âge l'Agirc-Arrco compte leur coefficient avant soixante-cinq ans, et celui des points de la tranche C d'avant 2016, et ce
     qu'elle sert aux points de l'Arrco des cultes, que les textes lus ne tranchent pas,
     la circulaire 2020-02-DRJ non plus : une circulaire de la caisse qui nomme ces
     parents, ou sa réponse écrite.

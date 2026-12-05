@@ -67,6 +67,7 @@ liquidation:
     age_taux_plein_par_generation: age_annulation_decote
     decote_par_generation: decote_regime_general
     abattement_points: abattement_rci
+    categories_sans_coefficient: [taux_plein_a_soixante_cinq_ans]
     salaire_reference: carriere_entiere
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: null

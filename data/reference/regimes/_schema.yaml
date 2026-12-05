@@ -800,7 +800,11 @@ champs_periode:
       d'ancien déporté, ancien interné », « anciens prisonniers de guerre et
       anciens combattants qui remplissent les conditions d'âge et de durée de
       service prévues par la loi n° 73-1051 » (CARCDSF, statuts de 2007,
-      article 20). `null` : aucune.
+      article 20) ; `taux_plein_a_soixante_cinq_ans` : le parent de trois
+      enfants que sa retraite de base sert au taux plein dès soixante-cinq ans,
+      « sans aucun abattement » « à partir de la première liquidation à taux
+      plein de la retraite de base » (règlement du RCI, article 12, a). `null` :
+      aucune.
     defaut: null
 
   age_ouverture_des_anciens_combattants:

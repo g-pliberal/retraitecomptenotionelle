@@ -323,7 +323,7 @@
       "a_charge": [],
       "code": "majoration_duree_assurance",
       "detail": "24 trimestres pour 3 enfants, au titre du régime « regime_general »",
-      "montant": 2236.650523567723,
+      "montant": 2236.6505235677214,
       "par_regime": [],
       "par_regime_sans_anticipation": []
      },
@@ -349,7 +349,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 14248.82529418715,
+    "pension_annuelle": 14378.393999081585,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -359,14 +359,14 @@
       "type_calcul": "points"
      },
      {
-      "detail": "704.98 points × valeur de service 1.187 € × coefficient d'anticipation 0.9500",
-      "montant": 794.9655344117675,
+      "detail": "704.98 points × valeur de service 1.187 €",
+      "montant": 836.8058256965975,
       "regime": "rci",
       "type_calcul": "points"
      },
      {
-      "detail": "5,320.93 points × valeur de service 0.329749 € × coefficient d'anticipation 0.9500",
-      "montant": 1666.8398585825048,
+      "detail": "5,320.93 points × valeur de service 0.329749 €",
+      "montant": 1754.5682721921105,
       "regime": "rco_artisans",
       "type_calcul": "points"
      },
@@ -9129,6 +9129,97 @@
    "annee_liquidation": 2027,
    "coefficient_euros_constants": 0.9828009828009827,
    "mois_liquidation": 10,
+   "reversion": null
+  }
+ },
+ "4d637182984bd08c": {
+  "cas": {
+   "requete": {
+    "age_reference": "fixe_apres_bascule",
+    "bascule": "2026",
+    "conversion_acquis": "reference",
+    "debut": "18",
+    "emploi": "cor_2026",
+    "enfants": "3",
+    "euros": "2026",
+    "indexation": "triple_lock_inverse",
+    "interruptions": "1978:2002:sans_activite",
+    "liquidation": "65",
+    "naissance": "1955-03-15",
+    "naissances": "1978-04, 1980-06, 1982-06",
+    "primes": "0",
+    "profil": "plat",
+    "projection": "cor_reference",
+    "salaire": "1",
+    "sexe": "F",
+    "statut": "artisan",
+    "stock": "prix",
+    "table": "unisexe"
+   }
+  },
+  "cle": "artisane, 2020",
+  "servi": {
+   "actuel": {
+    "avantages_appliques": [
+     {
+      "a_charge": [],
+      "code": "majoration_duree_assurance",
+      "detail": "24 trimestres pour 3 enfants, au titre du régime « regime_general »",
+      "montant": 2252.939409407438,
+      "par_regime": [],
+      "par_regime_sans_anticipation": []
+     },
+     {
+      "a_charge": [],
+      "code": "majoration_enfants",
+      "detail": "jusqu'à 10% selon le régime",
+      "montant": 1060.7589719293353,
+      "par_regime": [
+       [
+        "regime_general",
+        1060.7589719293353
+       ]
+      ],
+      "par_regime_sans_anticipation": [
+       [
+        "regime_general",
+        1060.7589719293353
+       ]
+      ]
+     }
+    ],
+    "departs": [],
+    "liquidation_ouverte": true,
+    "motif_ouverture": "age_legal",
+    "pension_annuelle": 14226.572463133682,
+    "pension_hors_repartition": 0.0,
+    "pensions_par_regime": [
+     {
+      "detail": "985.64 points × valeur de service 1.203 €",
+      "montant": 1185.7237652882102,
+      "regime": "rci",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "4,106.90 points × valeur de service 0.334193 €",
+      "montant": 1372.5000066227835,
+      "regime": "rco_artisans",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "SR 31,165.66 € × taux 50.000% × 113/166, 3 caisses liquidées ensemble (cancava, rsi puis regime_general)",
+      "montant": 10607.589719293352,
+      "regime": "regime_general",
+      "type_calcul": "annuites"
+     }
+    ],
+    "taux_liquidation": 0.5,
+    "trimestres_requis": 166,
+    "trimestres_valides": 113
+   },
+   "annee_liquidation": 2020,
+   "coefficient_euros_constants": 1.175089405598697,
+   "mois_liquidation": 4,
    "reversion": null
   }
  },
@@ -27132,12 +27223,12 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 13676.678491806071,
+    "pension_annuelle": 13781.705168182334,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
-      "detail": "1,064.64 points × valeur de service 1.187 € × coefficient d'anticipation 0.9500",
-      "montant": 1200.541316737226,
+      "detail": "1,064.64 points × valeur de service 1.187 €",
+      "montant": 1263.727701828659,
       "regime": "nric",
       "type_calcul": "points"
      },
@@ -27154,8 +27245,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "704.98 points × valeur de service 1.187 € × coefficient d'anticipation 0.9500",
-      "montant": 794.9655344117675,
+      "detail": "704.98 points × valeur de service 1.187 €",
+      "montant": 836.8058256965975,
       "regime": "rci",
       "type_calcul": "points"
      },

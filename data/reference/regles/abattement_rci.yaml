@@ -183,7 +183,11 @@ code:
     de la table des trimestres manquants et celui de la table des âges, le plus
     avantageux retenu, ce qui revient à compter le plus petit des deux décomptes ; la
     table des âges ne descend pas sous 0,78, vingt trimestres séparant au plus l'âge
-    légal de l'âge d'annulation de la décote.
+    légal de l'âge d'annulation de la décote. Le parent de trois enfants né de
+    juillet 1951 à 1955, que sa base sert au taux plein dès soixante-cinq ans, a ses
+    points sans abattement dès cet âge (article 12, a, « à partir de la première
+    liquidation à taux plein de la retraite de base » ; `categories_sans_coefficient`,
+    fiche taux_plein_a_soixante_cinq_ans), depuis le 5 décembre 2026.
   javascript: >-
     moteur/js/droit/liquider.js : liquiderChaqueRegime, abattementPoints,
     coefficientPourAge, coefficientAnticipation, PALIERS_ANTICIPATION ;
