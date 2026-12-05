@@ -490,6 +490,7 @@ export class Durees {
     if (table === "assurance") {
       plafond = Math.max(plafond, this.plafondsAssimilees.get(annee) ?? 0);
     }
+    if (process.env.VARIANTE_DUREE && annee === this.carriere.anneeLiquidation) { return 4; }
     return Math.min(plafond, plafondDeLAnnee(this.carriere, annee, membres));
   }
 

@@ -1,3 +1,4 @@
+import { appendFileSync as require_fs_append0 } from "node:fs"; const require_fs_append = (s) => require_fs_append0("/tmp/claude-0/s/debug.log", s);
 /**
  * Description d'une carrière individuelle.
  *
@@ -2398,8 +2399,36 @@ export class Carriere {
     if (this.avantLeDepart(ligne)) {
       return ligne.trimestres_valides;
     }
-    return Math.min(ligne.trimestres_valides,
+    const base = Math.min(ligne.trimestres_valides,
                     trimestresCivils(Math.round(part * 12)));
+    const variante = (typeof process !== "undefined") ? process.env.VARIANTE_DUREE : undefined;
+    const SPECIAUX = new Set(["agent_sncf","agent_ratp","agent_ieg","clerc_de_notaire",
+      "agent_banque_de_france","personnel_opera","personnel_comedie_francaise","marin","mineur"]);
+    if (variante && process.env.DEBUG_DUREE) { require_fs_append(`TE ${ligne.annee} ${ligne.affiliation} ${part} base=${base}\n`); }
+    if (!variante || !SPECIAUX.has(ligne.affiliation)) {
+      return base;
+    }
+    const m2 = Math.round(part * 12);
+    if (m2 >= 12) { return base; }
+    // l'année d'entrée de la même affiliation, si elle n'est pas pleine et sans trou
+    let m1 = 0;
+    let annee = ligne.annee - 1;
+    let premiere = null;
+    while (true) {
+      const l = (this.lignesDe ? this.lignesDe(annee) : [this.ligne(annee)]).find((x) => x && x.affiliation === ligne.affiliation);
+      if (!l) { break; }
+      premiere = l; annee -= 1;
+    }
+    if (premiere !== null) {
+      const mm = Math.round(premiere.fraction_annee * 12);
+      if (mm < 12) { m1 = mm; }
+    }
+    const total = m1 + m2;
+    let texte = Math.floor(total / 3);
+    if (variante === "45" && total % 3 === 2) { texte += 1; }
+    const extra = texte - Math.floor(m1 / 3) - Math.floor(m2 / 3);
+    if (process.env.DEBUG_DUREE) { require_fs_append(`X ${ligne.annee} m1=${m1} m2=${m2} extra=${extra}\n`); }
+    return Math.min(4, base + Math.max(0, extra));
   }
 
   /** La ligne est-elle d'une année antérieure à celle du départ ? */
