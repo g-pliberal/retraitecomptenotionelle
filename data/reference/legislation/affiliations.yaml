@@ -247,25 +247,94 @@ affiliations:
       l'éducation ; `droit/retrep.js`).
 
   elu_local:
-    libelle: Élu local indemnisé (maire, adjoint, conseiller)
+    libelle: Maire ou adjoint indemnisé (et maire délégué, président ou vice-président de communauté urbaine)
     famille: elus
     periodes:
-      - {debut: 1973, fin: 2012, regimes: [ircantec]}
+      # version avant_1973 : aucun régime, l'indemnité ne valide rien
+      - {debut: 1900, fin: 1972, regimes: [], sans_regime_de_base: true}
+      # versions loi_1972 à loi_2002 de la fiche
+      - {debut: 1973, fin: 2012, regimes: [ircantec], sans_regime_de_base: true}
+      # versions lfss_2013 et les trois de 2023
       - {debut: 2013, fin: null, regimes: [regime_general, ircantec],
          seuil_pass: {regime_general: 0.5}}
     note: >-
-      L'indemnité de fonction ouvre des points Ircantec depuis la loi
-      n° 72-1201 du 23 décembre 1972 (art. 1, LEGIARTI000006338235 ;
-      L. 2123-28 du CGCT, LEGIARTI000006390053), sans régime de base.
-      Depuis 2013 elle est « assujettie aux cotisations de sécurité
-      sociale lorsque [son] montant total est supérieur à une fraction,
-      fixée par décret, de la valeur du plafond » (L. 382-31,
-      LEGIARTI000026790815) — la moitié, D. 382-34, hors index : c'est le
-      `seuil_pass` de la période, lu par le moteur année par année sur le
-      revenu saisi, qui est l'indemnité. L'élu qui a cessé toute activité
-      professionnelle est assujetti même sous le seuil : non porté. La
-      collectivité verse la part patronale, le statut n'est donc pas sans
-      employeur.
+      La loi n° 72-1201 du 23 décembre 1972 (art. 1, LEGIARTI000006338235)
+      affilie à l'Ircantec, à compter du 1er janvier 1973, les maires et les
+      adjoints indemnisés ; R. 123-4 du code des communes y ajoute les maires
+      délégués des communes associées et les présidents et vice-présidents des
+      communautés urbaines, que l'Ircantec affilie dès le 1er janvier 1973.
+      Depuis le 30 mars 1992, tout élu indemnisé (L. 2123-28 du CGCT,
+      LEGIARTI000006390053). Depuis 2013, l'indemnité est assujettie au régime
+      général « lorsque [son] montant total est supérieur à une fraction, fixée
+      par décret, de la valeur du plafond » (L. 382-31, LEGIARTI000026790815) :
+      « dépasse la moitié du plafond » (D. 382-34, LEGIARTI000027364746). C'est
+      le `seuil_pass` de la période, lu au sens strict, année par année sur le
+      revenu saisi, qui est l'indemnité. L'assujettissement sur demande (depuis
+      le 1er septembre 2023) n'est pas porté. La collectivité verse la part
+      patronale : le statut n'est pas sans employeur. Fiche :
+      elus_locaux_affiliation.
+
+  elu_local_affilie_en_1992:
+    libelle: Autre élu local indemnisé (conseiller municipal, départemental ou régional, élu d'intercommunalité)
+    famille: elus
+    periodes:
+      # versions avant_1973 et loi_1972 : aucun régime
+      - {debut: 1900, fin: 1991, regimes: [], sans_regime_de_base: true}
+      # versions loi_1992 à loi_2002 : « à compter du 30 mars 1992 » (L. 2123-30,
+      # article 32 de la loi n° 92-108, réponses n° 334 et 3906) ; 1992 entière
+      - {debut: 1992, fin: 2012, regimes: [ircantec], sans_regime_de_base: true}
+      - {debut: 2013, fin: null, regimes: [regime_general, ircantec],
+         seuil_pass: {regime_general: 0.5}}
+    note: >-
+      Avant le 30 mars 1992, la loi n'affilie que les mandats du statut
+      `elu_local` : l'indemnité d'un conseiller général, régional ou municipal,
+      ou d'un président de syndicat, n'ouvre aucun droit (version loi_1972 de
+      la fiche). Depuis, tout élu indemnisé (L. 123-12 du code des communes,
+      puis L. 2123-28 du CGCT ; pour le département, l'article 18 de la loi du
+      10 août 1871, puis L. 3123-23 ; pour la région, L. 4135-23). Un mandat
+      qui ne reçoit une indemnité que plus tard (conseillers municipaux des
+      communes de moins de 100 000 habitants, 1er mars 2002 selon l'Ircantec)
+      n'entre au régime qu'avec elle : le lecteur ne saisit l'indemnité que des
+      années où il l'a reçue. Au modèle, qui compte par année, 1992 compte en
+      entier : trois mois de trop, au plus.
+
+  elu_local_ayant_cesse_son_activite:
+    libelle: Élu local qui a cessé son activité professionnelle pour son mandat
+    famille: elus
+    periodes:
+      # versions loi_1972 : l'Ircantec seule, aucun texte lu n'affiliant au
+      # régime général avant la loi n° 92-108 ; avant 1973, aucun régime
+      - {debut: 1900, fin: 1972, regimes: [], sans_regime_de_base: true}
+      - {debut: 1973, fin: 1991, regimes: [ircantec], sans_regime_de_base: true}
+      # versions loi_1992 à loi_2002 (L. 381-32 du code de la sécurité sociale,
+      # L. 123-10 du code des communes, puis L. 2123-26, L. 3123-21, L. 4135-21 et
+      # L. 5211-14 du CGCT), puis lfss_2013 et suivantes (L. 382-31, troisième
+      # phrase : assujetti même sous le seuil)
+      - {debut: 1992, fin: null, regimes: [regime_general, ircantec]}
+    note: >-
+      L'élu qui, pour la durée de son mandat, a cessé son activité
+      professionnelle et n'acquiert aucun droit à pension d'un régime
+      obligatoire est affilié à l'assurance vieillesse du régime général depuis
+      la loi n° 92-108 (L. 381-32 du code de la sécurité sociale) ; depuis 2013,
+      L. 382-31 assujettit ses indemnités même sous la moitié du plafond. Les
+      mandats qui ouvrent ce droit changent avec les versions de la fiche : du
+      30 mars 1992 au 12 juillet 1999, le maire d'une ville de 10 000 habitants
+      au moins et l'adjoint d'une ville de 30 000 habitants au moins (L. 121-44
+      du code des communes), le président et les vice-présidents ayant
+      délégation de l'exécutif du département et, depuis 1996, de la région
+      (avant, la loi n° 72-619, non lue) ; depuis le 13 juillet 1999, les
+      membres d'établissement de coopération intercommunale que L. 5211-14
+      renvoie aux règles de la commune ; depuis le 6 avril 2000, le maire de
+      toute commune et l'adjoint d'une commune de 20 000 habitants au moins
+      (L. 2123-9, récrit par l'article 12 de la loi n° 2000-295), et, dans
+      l'établissement de coopération, son président et, s'il compte 20 000
+      habitants au moins, ses vice-présidents (réponse ministérielle n° 39235) ;
+      depuis le 1er mars 2002, les mêmes, qui ont cessé « toute » activité.
+      Le lecteur qui choisit ce statut dit relever de l'un d'eux. Avant
+      1992, le statut suit les mandats de `elu_local` (l'Ircantec dès 1973) ;
+      le président ou vice-président d'un conseil général ou régional, qu'aucun
+      régime ne couvre avant 1992, choisit pour ces années-là le statut
+      `elu_local_affilie_en_1992`.
 
   salarie_saint_pierre_et_miquelon:
     libelle: Salarié de Saint-Pierre-et-Miquelon

@@ -796,6 +796,42 @@ function valideAuSalaire(paquet, affiliation, annee) {
     (p) => (p.regimes ?? []).some((r) => auRevenu.has(r)));
 }
 
+/**
+ * L'année où le statut n'est affilié à AUCUN RÉGIME DE BASE : sa période le
+ * dit (`sans_regime_de_base: true`), ou son seuil retire, au revenu de
+ * l'année, tous les régimes de base qu'elle nomme. L'élu local que
+ * l'Ircantec seule couvre, qu'aucun régime ne couvre avant 1973, ou dont
+ * l'indemnité ne dépasse pas la moitié du plafond depuis 2013 (L. 382-31,
+ * D. 382-34) : la durée d'assurance ne se compte que « tant dans le régime
+ * général que dans un ou plusieurs autres régimes obligatoires » (L. 351-1),
+ * et la complémentaire n'en valide aucun trimestre. Fiche
+ * `elus_locaux_affiliation`.
+ */
+const etagesParPaquet = new WeakMap();
+
+export function sansRegimeDeBase(paquet, affiliation, annee, revenu = null, plafond = null) {
+  const profil = propre(paquet.affiliations ?? {}, affiliation);
+  const periode = (profil?.periodes ?? []).find(
+    (p) => p.debut <= annee && (p.fin === null || p.fin === undefined || annee <= p.fin));
+  if (periode === undefined) {
+    return false;
+  }
+  if (periode.sans_regime_de_base === true) {
+    return true;
+  }
+  const seuils = periode.seuil_pass ?? null;
+  if (seuils === null || revenu === null || plafond === null) {
+    return false;
+  }
+  if (!etagesParPaquet.has(paquet)) {
+    etagesParPaquet.set(paquet, new Map((paquet.regimes ?? []).map((r) => [r.code, r.etage])));
+  }
+  const etages = etagesParPaquet.get(paquet);
+  return !(periode.regimes ?? []).some(
+    (code) => etages.get(code) !== "complementaire"
+      && (!(code in seuils) || revenu > Number(seuils[code]) * plafond));
+}
+
 function ligneAnnuelle({
   annee,
   revenu,
@@ -901,8 +937,10 @@ function ligneAnnuelle({
   // L'année exonérée n'en valide aucun, même quand son revenu passe le seuil
   // d'un trimestre : 2 500 F en 1976, quand deux cents heures du SMIC de la
   // Martinique en valaient moins.
+  const sansBase = cotise && sansRegimeDeBase(macro.paquet, affiliation, annee, revenu,
+    macro.plafond_securite_sociale.valeur(annee));
   const trimestres = trimestresDeclares === null
-    ? (publies !== null ? publies : exoneree ? 0 : cotise ? macro.trimestresValides(
+    ? (publies !== null ? publies : exoneree || sansBase ? 0 : cotise ? macro.trimestresValides(
       Math.max(micro ? revenuCotise(macro, revenu, micro, annee, part)
         : revenu * (1 - abattement), minimale),
       annee, outreMer, part, macro.statutsAssuresSociaux.has(affiliation),

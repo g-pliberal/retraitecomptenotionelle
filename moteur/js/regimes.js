@@ -3696,7 +3696,8 @@ export class Affiliations {
     if (seuils && revenu !== null && revenu !== undefined
         && plafond !== null && plafond !== undefined) {
       regimes = regimes.filter(
-        (code) => revenu >= Number(seuils[code] ?? 0.0) * plafond,
+        // « dépasse la moitié du plafond » (D. 382-34) : au sens strict.
+        (code) => !(code in seuils) || revenu > Number(seuils[code]) * plafond,
       );
     }
     return regimes;

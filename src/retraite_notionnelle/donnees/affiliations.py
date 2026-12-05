@@ -334,8 +334,9 @@ class Affiliations:
         décret, de la valeur du plafond » (L. 382-31) — la moitié. Une
         période porte alors ``seuil_pass: {regime: fraction}`` ; quand
         ``revenu`` et ``plafond`` (de l'année) sont fournis, les régimes dont
-        le seuil n'est pas atteint sont retirés. Sans eux, la période est
-        rendue telle quelle : c'est la liste des régimes POSSIBLES, celle
+        le seuil n'est pas dépassé, au sens strict (« dépasse la moitié du
+        plafond », D. 382-34), sont retirés. Sans eux, la période est rendue
+        telle quelle : c'est la liste des régimes POSSIBLES, celle
         que l'inventaire et les tests de cohérence attendent.
         """
         periode = self._periode(affiliation, annee, annee_entree)
@@ -346,7 +347,7 @@ class Affiliations:
         if seuils and revenu is not None and plafond is not None:
             regimes = tuple(
                 code for code in regimes
-                if revenu >= float(seuils.get(code, 0.0)) * plafond
+                if code not in seuils or revenu > float(seuils[code]) * plafond
             )
         return regimes
 
