@@ -200,7 +200,7 @@ versions:
       remboursement des petits comptes disparaît. Le remboursement des points du gérant sans droit
       (article 23) reste celui de 1971
     parametres:
-      minimum_de_points: {1975-01-01: 150, 1977-01-01: 155}
+      minimum_de_points: {"1975-01-01": 150, "1977-01-01": 155}
       coefficients_du_remboursement: ceux de remboursement_a_coefficients
   exemples: aucun trouvé
   exemples_cherches: >-
@@ -675,15 +675,20 @@ textes_sans_effet:
 approximations:
 - version: rente_ou_capital_de_2006
   ecart: >-
-    Le modèle sert une rente à toute durée et à tout nombre de points : ni le prorata des
-    quinzièmes de sept à quinze ans, ni le minimum de 400 points, ni le capital unique ; ni
-    l'allocation complémentaire du second de deux époux gérants (article 23, III, b).
+    Le modèle ne sert pas l'allocation complémentaire du second de deux époux gérants (article
+    23, III, b). Les points d'avant l'exercice 2005, au rendement de la cotisation, entrent au
+    seuil et au minimum pour ce que vaut leur rente divisée par la valeur de service. La durée
+    de services est celle des années d'exercice que la carrière déclare ; à 300 points tout
+    juste, de sept à quinze ans, le texte ne donne ni la rente (« supérieur à 300 ») ni le
+    capital (« inférieur à 300 ») : le modèle verse le capital.
+    Le capital, dix annuités en une fois, garde au résultat le montant annuel de l'allocation
+    qu'il remplace, comme celui du RAFP : les totaux et le cycle de vie le comptent en rente
+    viagère, ce qui le surestime. La liquidation fictive des droits acquis à la bascule du
+    scénario notionnel lit la même règle, sur les années d'avant la bascule.
   effet: >-
-    mesuré le 24 novembre 2026 (sonde_du_modele.py) : 11 exercices de 2015 à 2025 à 40 000 € de
-    remises valent au texte 663,45 points × 11/15 × 2,42 € = 1 177,40 € par an, le modèle 4 928,08 €
-    (4,19 fois) ; 6 exercices de 2020 à 2025 à 20 000 € valent un capital unique de 1 992,23 €, le
-    modèle une rente de 1 278,34 € par an ; 16 exercices de 2005 à 2020 à 8 000 € valent la rente
-    de 400 points, 968,00 €, le modèle 1 590,57 €
+    non mesuré pour le second époux. Le prorata, le minimum et le capital sont servis depuis le
+    5 décembre 2026 (renteOuCapitalTabac) ; avant, mesuré le 24 novembre 2026 : 11 exercices de
+    2015 à 2025 à 40 000 € valaient au modèle 4 928,08 € pour 1 177,40 € au texte
 - version: [points_par_valeur_du_point_de_1963, remboursement_a_coefficients, minimum_de_150_points, remboursement_et_epoux_successifs_de_1978, minimum_de_300_points_et_quinziemes_de_1982, minimum_de_300_points_et_capital, prorata_des_quinziemes]
   ecart: >-
     Les valeurs du point servi de 1964 à 2005 ne sont pas lues ; le modèle sert toute pension au
@@ -789,18 +794,25 @@ sources:
     date: 2026-11-24
 reformes: [ravgdt_1963, ravgdt_1990]
 code:
+  interrupteurs:
+    rente_ou_capital: ravgdt
   javascript: >-
-    moteur/js/droit/liquider.js : liquiderChaqueRegime
+    moteur/js/droit/liquider.js : liquiderChaqueRegime, renteOuCapitalTabac,
+    FICHE_DE_LA_RENTE_TABAC
   parametres: >-
     regimes/gerants_debits_tabac.yaml : type_calcul, taux_plein ;
     contenu.parametres de chaque version : age_du_remboursement, allocation_complementaire_du_second_epoux, allocation_du_second_epoux, annuites_du_capital, coefficient_du_remboursement, coefficient_du_remboursement_des_petits_comptes, coefficients_du_remboursement, duree_comptee, duree_de_la_rente_entiere_annees, duree_du_capital_annees, duree_minimale_de_la_rente_annees, duree_minimale_du_remboursement_annees, minimum_de_points, minimum_de_points_avec_quinze_ans, quinziemes, reduction_sur_le_capital, reduction_sur_le_minimum_et_le_capital, remboursement_des_points, seuil_de_la_rente_points, seuil_du_capital_points, seuil_du_remboursement_des_petits_comptes_points
   tests: tests/temoins/simulations.json, les carrières du statut gerant_debit_tabac ; tests/test_ravgdt.py
   moteur: >-
-    Aujourd'hui : liquiderChaqueRegime sert la cotisation revalorisée multipliée par le rendement
-    de regimes/rendements_points.csv, en rente, sans seuil, minimum ni capital. À créer :
-    allocationTabac (moteur/js/droit/liquider.js), une branche par version ; le capital de 2006
-    par verserEnCapital (moteur/js/droit/completer.js) ; un bloc servi au fichier du régime, avec
-    la table ravgdt_valeur_de_service.csv (tables à verser sous data/reference/legislation/).
+    `rente_ou_capital: ravgdt`, sur la ligne de liquidation du fichier du régime depuis le
+    1er janvier 2005 : pour une date d'effet depuis 2006, renteOuCapitalTabac lit la version à
+    la date d'effet et compte les années de services complètes (anneesDExercice, une au moins) ;
+    quinze ans, la rente sur 400 points au moins ; de sept à quinze ans et plus de 300 points,
+    la rente multipliée par les quinzièmes ; sinon, le capital de dix annuités proratisées, que
+    la pension porte (capital), réduction comprise. Les points sont ceux que vaut le montant
+    avant réduction, divisé par la valeur de service. Pour une date d'effet d'avant 2006, la
+    rente reste sans seuil, minimum ni capital. Reste à écrire : l'allocation complémentaire du
+    second époux, la revalorisation par la valeur de service de chaque échéance.
 historique:
 - >-
   2026-11-24 — écrite au format de la note 0009, sur les articles 14, 16, 17, 22, 23 et 24 de
@@ -827,6 +839,12 @@ historique:
   2026-11-29 — l'arrêté du 21 décembre 2005 lu sur Légifrance au Journal officiel : son article 11
   garde l'allocation complémentaire du second époux (article 23, III, b), sur la valeur de service,
   ce que LEGI n'a pu reporter ; l'article 24 récrit ne la verse plus en une fois sous 150 points.
+- >-
+  2026-12-05 — le moteur lit la version de 2006 (rente_ou_capital: ravgdt) : minimum de 400
+  points avec quinze ans, quinzièmes de sept à quinze ans, capital de dix annuités en dessous.
+  Les clés datées du minimum de 1975 et de 1977 passent entre guillemets, pour que la fiche
+  entre au paquet.
 effet: >-
-  Les gérants de débits de tabac de moins de quinze ans de gestion ou de peu de remises : le modèle
-  leur sert une rente là où le droit proratise, relève à 400 points ou verse un capital.
+  Les gérants de débits de tabac de moins de quinze ans de gestion ou de peu de remises : depuis
+  2006, le modèle proratise, relève à 400 points ou verse un capital, comme le texte ; avant 2006,
+  il leur sert encore une rente de tous les points.

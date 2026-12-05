@@ -847,6 +847,24 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
           regimesDuHandicap.has(code) || categories.tauxPleinDeLaCarriereLongue(
             moteur, code, carriere, parLaCarriereLongue), conjointHorsForfait(code));
       }
+      if (periode.rente_ou_capital === "ravgdt" && montantBrut > 0) {
+        // LA RENTE OU LE CAPITAL DU GÉRANT DE DÉBIT DE TABAC : les points que
+        // vaut tout le montant, ceux d'avant 2005 au rendement compris.
+        // Sans point compté depuis 2005, la valeur de service de la fiche.
+        const service = serviceDesPoints
+          ?? valeurDuPoint(moteur, periode.points_de ?? code, carriere.dateLiquidation)?.[0]
+          ?? valeurPointFiche(moteur, periode, anneeLiquidation);
+        const servie = service > 0
+          ? renteOuCapitalTabac(moteur, carriere, code, montantBrut / service) : null;
+        if (servie !== null) {
+          montant *= servie.facteur;
+          detail += servie.texte;
+          if (servie.annuites !== null) {
+            capital = servie.annuites * montant;
+            detail += `, ${formatFixe(capital, 2, true)} €`;
+          }
+        }
+      }
       pensions.push({
         regime: code,
         montant,
@@ -5400,6 +5418,56 @@ export function reductionTabac(moteur, carriere, ageLiquidation) {
     }
   }
   return 1.0 - reduction;
+}
+
+export const FICHE_DE_LA_RENTE_TABAC = "ravgdt_rente_ou_capital";
+
+/**
+ * LA RENTE OU LE CAPITAL DU GÉRANT DE DÉBIT DE TABAC depuis 2006 (arrêté du 13
+ * novembre 1963, article 16, rédaction de l'arrêté du 21 décembre 2005) : avec
+ * quinze ans de services au moins, une rente de tous les points, « sur la base
+ * d'un minimum de 400 points » ; de sept à quinze ans et plus de 300 points, une
+ * rente des points « multiplié[s] par autant de quinzièmes d'années de service
+ * accomplies » ; sous sept ans, ou de sept à quinze ans sous 300 points, « une
+ * allocation en capital à versement unique », dix fois les points proratisés. Les
+ * années de services sont les années complètes d'exercice, moins d'un an comptant
+ * pour un an. Rend le facteur qui passe des points acquis à ceux que la rente
+ * sert, si l'allocation se verse en capital et pour combien d'annuités, et ce
+ * que la formule en dit ; `null` quand la version de la date d'effet n'a pas ces
+ * paramètres (avant 2006, hors du moteur).
+ */
+export function renteOuCapitalTabac(moteur, carriere, code, points) {
+  const regle = moteur.fichesDatees.regle(FICHE_DE_LA_RENTE_TABAC, dateDEffet(carriere));
+  // Les versions d'avant 2006 ont aussi un minimum de points, sans la durée de la
+  // rente entière : le moteur ne les lit pas encore.
+  if (regle === null || regle.duree_de_la_rente_entiere_annees === undefined
+      || regle.minimum_de_points_avec_quinze_ans === undefined || !(points > 0)) {
+    return null;
+  }
+  const entiere = regle.duree_de_la_rente_entiere_annees;
+  const minimum = regle.minimum_de_points_avec_quinze_ans;
+  const annees = Math.max(1, Math.floor(anneesDExercice(moteur, carriere, code) + 1e-9));
+  if (annees >= entiere) {
+    if (points >= minimum) {
+      return { facteur: 1.0, annuites: null, texte: "" };
+    }
+    return { facteur: minimum / points, annuites: null,
+      texte: ` ; ${annees} ans de services et moins de ${minimum} points : servie sur `
+        + `${minimum} points (arrêté du 13 novembre 1963, article 16)` };
+  }
+  const prorata = annees / entiere;
+  const quinziemes = `${annees}/${entiere} pour ${annees} an${annees > 1 ? "s" : ""} de services`;
+  if (annees >= regle.duree_minimale_de_la_rente_annees && points > regle.seuil_de_la_rente_points) {
+    return { facteur: prorata, annuites: null,
+      texte: ` ; × ${quinziemes} (arrêté du 13 novembre 1963, article 16)` };
+  }
+  return { facteur: prorata, annuites: regle.annuites_du_capital,
+    texte: ` ; × ${quinziemes}, `
+      + (annees < regle.duree_minimale_de_la_rente_annees
+        ? `moins de ${regle.duree_minimale_de_la_rente_annees} ans`
+        : `${formatFixe(points, 2, true)} points, ${regle.seuil_de_la_rente_points} au plus`)
+      + ` : versée en capital, ${regle.annuites_du_capital} annuités en une fois `
+      + "(arrêté du 13 novembre 1963, article 16)" };
 }
 
 export function abattementPoints(moteur, periode, carriere, trimestres, requis, ageLiquidation,

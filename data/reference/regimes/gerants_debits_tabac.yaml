@@ -75,8 +75,10 @@ liquidation:
     decote_par_trimestre: null
     surcote_par_trimestre: null
     abattement_points: ravgdt_age_et_reduction
+    rente_ou_capital: ravgdt_rente_ou_capital
     textes:
       abattement_points: {id: LEGIARTI000006787869, depuis: "2005-01-01"}
+      rente_ou_capital: {id: LEGIARTI000006787895, depuis: "2006-01-01"}
     avantages_non_contributifs: [reversion]
     notes: >-
       DÈS SOIXANTE ANS RÉVOLUS, AVEC UNE RÉDUCTION DÉFINITIVE (arrêté du 13 novembre 1963,
@@ -90,7 +92,12 @@ liquidation:
       D'OUVERTURE RESTE À 65 ANS dans la ligne, bien que le texte ouvre à 60 : le modèle sert
       déjà ce régime additionnel avant cet âge, et la fusion de la proposition prend le plus
       grand âge d'ouverture des régimes vivants, qui est celui-ci (65 ans) ; l'écrire à 60
-      ferait passer le régime unique à 64 ans, choix laissé au propriétaire.
+      ferait passer le régime unique à 64 ans, choix laissé au propriétaire. LA RENTE OU LE
+      CAPITAL, pour une date d'effet depuis 2006 (article 16, rédaction de l'arrêté du
+      21 décembre 2005 ; `rente_ou_capital`, fiche ravgdt_rente_ou_capital) : avec quinze ans
+      de services, la rente sur 400 points au moins ; de sept à quinze ans et plus de 300
+      points, la rente multipliée par autant de quinzièmes que d'années ; sinon un capital
+      unique de dix annuités proratisées.
 cotisation:
   - du: 1963-01-01
     au: 1990-01-01

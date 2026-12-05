@@ -794,6 +794,11 @@ class PeriodeRegime:
     #: de capital lorsque le nombre de points acquis est inférieur à 5 125 »
     #: (décret n° 2004-569, art. 9).
     capital_seuil_points: float | None
+    #: LA RENTE OU LE CAPITAL selon la durée de services et les points : le
+    #: RAVGDT depuis 2006 (``ravgdt``), quinze ans et 400 points au moins, des
+    #: quinzièmes de sept à quinze ans, un capital de dix annuités en dessous
+    #: (arrêté du 13 novembre 1963, article 16). ``None`` : une rente.
+    rente_ou_capital: str | None
     points_ajustement_maximum: float | None
     #: BARÈME DE POINTS NOMMÉ, dont la formule vit dans le moteur parce qu'elle
     #: ne se laisse pas écrire en colonnes. Une seule valeur pour l'instant :
@@ -2337,6 +2342,7 @@ INTERRUPTEURS: dict[str, object] = {
     "points_abattus_a_l_age": False,
     "surcote_points": "aucune",
     "bareme_points": None,
+    "rente_ou_capital": None,
     "meilleures_annees_non_salaries": False,
     "calcul_provisoire_non_salaries": False,
     "fractions_des_cultes": False,
@@ -2849,6 +2855,7 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
         else float(p["part_au_dela_du_plafond"])
     ),
     "bareme_points": lambda p, lieu: p.get("bareme_points"),
+    "rente_ou_capital": lambda p, lieu: p.get("rente_ou_capital"),
     "meilleures_annees_non_salaries": lambda p, lieu: bool(
         p.get("meilleures_annees_non_salaries", False)
     ),

@@ -882,6 +882,7 @@ def _champs_du_paquet(p) -> dict:
                 "part_au_dela_du_plafond": p.part_au_dela_du_plafond,
                 "capital_seuil_points": p.capital_seuil_points,
                 "bareme_points": p.bareme_points,
+                "rente_ou_capital": p.rente_ou_capital,
                 "points_de": p.points_de,
                 "valeur_point_euros": p.valeur_point_euros,
                 "valeur_point_annee": p.valeur_point_annee,

@@ -924,7 +924,7 @@ class FichesDatees:
             "crpn_bonification_enfants", "cnavpl_points_d_accouchement",
             "pension_chemins_fer_secondaires", "minimum_pension_chemins_fer_secondaires",
             "ravgdt_allocation_viagere", "ravgdt_age_et_reduction",
-            "carcdsf_minoration_age_seul")
+            "carcdsf_minoration_age_seul", "ravgdt_rente_ou_capital")
 
     def __init__(self, racine: Path) -> None:
         self._fiches: dict[str, dict] = {}

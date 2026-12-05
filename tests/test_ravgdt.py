@@ -181,3 +181,99 @@ def test_l_allocation_prise_avant_soixante_cinq_ans_est_reduite_selon_l_age(
     if age == 63:
         assert attendu == pytest.approx(1_792.26, abs=0.01)
     assert _pension_du_regime(simulateur, carriere) == pytest.approx(attendu, abs=0.01)
+
+
+# --- Le moteur : la rente ou le capital, depuis 2006 -------------------------------
+
+def _points_des_exercices(annees, remises: float) -> float:
+    return sum(_remises_corrigees(remises) / (100 * VALEUR_D_ACHAT[annee]) for annee in annees)
+
+
+def _pension_tabac(simulateur, carriere):
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    return next(p for p in resultat.pensions_par_regime if p.regime == "gerants_debits_tabac")
+
+
+@pytest.mark.rapide
+def test_de_sept_a_quinze_ans_la_rente_est_proratisee_en_quinziemes(simulateur):
+    """« les gérants dont le compte est crédité d'une durée de service comprise entre 7
+    et 15 ans et d'un nombre de points supérieur à 300 » : « le nombre de points
+    accumulés multiplié par autant de quinzièmes d'années de service accomplies et par
+    la valeur de service du point » (arrêté du 13 novembre 1963, article 16, rédaction de
+    l'arrêté du 21 décembre 2005, LEGIARTI000006787895). Le cas 3 du dossier : 11
+    exercices de 2015 à 2025 à 40 000 €, 663,45 points, née en janvier 1961, partie à
+    65 ans avant le 1er juillet 2026 : 663,45 × 11/15 × 2,42 € = 1 177,40 € par an."""
+    annees = range(2015, 2026)
+    points = _points_des_exercices(annees, 40_000.0)
+    assert points == pytest.approx(663.45, abs=0.005)
+    assert points * 11 / 15 * 2.42 == pytest.approx(1_177.40, abs=0.01)
+    pension = _pension_tabac(simulateur, _carriere(
+        simulateur, {annee: 40_000.0 for annee in annees}))
+    assert pension.montant == pytest.approx(points * 11 / 15 * 2.42, abs=0.01)
+    assert pension.capital is None
+
+
+@pytest.mark.rapide
+def test_avec_quinze_ans_la_rente_porte_sur_quatre_cents_points_au_moins(simulateur):
+    """« au moins 15 ans de service et de moins de 400 points » : « l'allocation annuelle
+    est calculée sur la base d'un minimum de 400 points multiplié par la valeur de
+    service du point » (article 16, rédaction de 2005). Le cas 5 du dossier : 16
+    exercices de 2005 à 2020 à 8 000 €, moins de 400 points : 400 × 2,42 € = 968,00 €."""
+    annees = range(2005, 2021)
+    assert _points_des_exercices(annees, 8_000.0) < 400
+    pension = _pension_tabac(simulateur, _carriere(
+        simulateur, {annee: 8_000.0 for annee in annees}))
+    assert pension.montant == pytest.approx(968.00, abs=0.01)
+    assert pension.capital is None
+
+
+@pytest.mark.rapide
+@pytest.mark.parametrize("annees, remises", [(range(2020, 2026), 20_000.0),
+                                             (range(2016, 2026), 8_000.0)])
+def test_sous_sept_ans_ou_sous_trois_cents_points_un_capital_de_dix_annuites(
+        simulateur, annees, remises):
+    """« Bénéficient d'une allocation en capital à versement unique, les gérants dont le
+    compte est crédité d'une durée de service inférieure à 7 ans, quel que soit le
+    nombre de points accumulés ou d'une durée de service comprise entre 7 et 15 ans et
+    d'un nombre de points inférieur à 300 » : « dix fois le nombre de points accumulés
+    multiplié par autant de quinzièmes d'années de service accomplies, par la valeur de
+    service du point » (article 16, rédaction de 2005). Le cas 4 du dossier : 6
+    exercices de 2020 à 2025 à 20 000 €, 205,81 points : 10 × 205,81 × 6/15 × 2,42 € =
+    1 992,23 €. Puis 10 exercices de 2016 à 2025 à 8 000 €, moins de 300 points."""
+    annees = list(annees)
+    points = _points_des_exercices(annees, remises)
+    assert points < 300
+    capital = 10 * points * len(annees) / 15 * 2.42
+    if len(annees) == 6:
+        assert capital == pytest.approx(1_992.23, abs=0.01)
+    pension = _pension_tabac(simulateur, _carriere(
+        simulateur, {annee: remises for annee in annees}))
+    assert pension.capital == pytest.approx(capital, abs=0.01)
+    assert pension.montant == pytest.approx(capital / 10, abs=0.01)
+
+
+@pytest.mark.rapide
+def test_les_points_d_avant_2005_entrent_au_prorata_des_quinziemes(simulateur):
+    """Les quinzièmes de l'article 16 (rédaction de 2005) valent pour tout le compte,
+    les points d'avant l'exercice 2005 compris, que le modèle sert encore au rendement
+    de la cotisation : 10 exercices de 1995 à 2004 à 20 000 €, née en janvier 1961,
+    partie à 65 ans en 2026. Leur rente entière, au rendement, était de 3 015,43 € par
+    an avant cette règle ; elle est servie aux 10/15 : 2 010,29 €."""
+    pension = _pension_tabac(simulateur, _carriere(
+        simulateur, {annee: 20_000.0 for annee in range(1995, 2005)}))
+    assert "10/15" in pension.detail
+    assert pension.montant == pytest.approx(3_015.43 * 10 / 15, abs=0.01)
+    assert pension.capital is None
+
+
+@pytest.mark.rapide
+def test_une_date_d_effet_de_2005_garde_la_rente_entiere(simulateur):
+    """Avant le 1er janvier 2006, l'article 16 n'a pas sa rédaction de 2005 : le
+    moteur ne la lit pas et sert la rente de tous les points, sans prorata ni capital
+    (née en janvier 1940, partie à 65 ans et neuf mois en 2005 après dix exercices de
+    1995 à 2004)."""
+    pension = _pension_tabac(simulateur, _carriere(
+        simulateur, {annee: 20_000.0 for annee in range(1995, 2005)}, naissance=1940,
+        age=65.75))
+    assert pension.montant > 0 and "/15" not in pension.detail
+    assert pension.capital is None

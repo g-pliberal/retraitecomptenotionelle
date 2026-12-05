@@ -1388,6 +1388,16 @@ champs_periode:
     valeurs: ["msa_proportionnelle", "msa_revenu_cadastral", "ravgdt_remises_corrigees"]
     defaut: null
 
+  rente_ou_capital:
+    description: >-
+      La forme de l'allocation d'un régime EN POINTS selon la durée de services et
+      le nombre de points : un minimum de points, un prorata de quinzièmes, un
+      capital unique sous un seuil. La fiche à laquelle la période renvoie la
+      décrit. `null` : une rente de tous les points, sans seuil ni prorata.
+    renvoi: true
+    valeurs: ["ravgdt"]
+    defaut: null
+
   meilleures_annees_non_salaries:
     description: >-
       La pension des non-salariés agricoles se calcule-t-elle par l'article
