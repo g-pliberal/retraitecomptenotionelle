@@ -660,6 +660,30 @@ def test_avant_le_decret_de_1954_le_mineur_n_a_pas_de_limite(simulateur):
         (limite_age.MAINTIEN_DANS_L_INTERET_DU_SERVICE, 56.0, 58.0, True)]
 
 
+def test_la_fiche_des_mines_cite_l_article_2_du_journal_officiel():
+    """L'article 2 du décret n° 54-51, au Journal officiel du 17 janvier 1954
+    (vue 6, transcrit dans ``decrets_1954_01_16_ieg_mines``), recule la limite
+    des « employés, techniciens, agents de maîtrise, ingénieurs et assimilés »
+    affiliés à une caisse complémentaire, et ne dit pas « soixante ans » : la
+    phrase de l'ingénieur à soixante ans n'est que dans le texte consolidé de
+    Légifrance, d'une modification non datée. La version de 1954 cite le texte
+    paru, mot pour mot, et ne dit pas l'ingénieur à soixante ans depuis 1954."""
+    import re
+    fiche = carte.charger_yaml(carte.REGLES / "limite_age_mines.yaml")
+    version = next(v for v in fiche["versions"] if v["id"] == "decret_de_1954")
+    texte = (carte.RACINE_DONNEES / "reference" / "textes" / "apportes"
+             / "decrets_1954_01_16_ieg_mines.md").read_text(encoding="utf-8")
+    paru = " ".join(texte.split("Décret n° 54-51", 1)[1].split())
+    droit = " ".join(version["contenu"]["droit"].split())
+    citations = [c for c in re.findall(r"« (.+?) »", droit)
+                 if c.startswith(("L'âge limite", "Tout agent"))]
+    assert len(citations) == 2
+    for citation in citations:
+        assert citation in paru, citation
+    assert "soixante ans" not in droit
+    assert "soixante" not in fiche["intitule"]
+
+
 # --- Action 130, la carte des fiches : les quinze fiches que ce module lit,
 # mûres (contrat C.2, ``data/reference/contrats/fiche.yaml``).
 

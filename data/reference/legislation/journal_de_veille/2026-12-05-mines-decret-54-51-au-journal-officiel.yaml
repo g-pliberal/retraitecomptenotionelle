@@ -1,0 +1,15 @@
+date: "2026-12-05"
+session: "action 191 : le décret n° 54-51 des mines relu au Journal officiel paru, relu sur Fable 5.2"
+consulte: >-
+  scripts/veille_droit.py (rien de neuf sur les mines) ; le fac-similé
+  JORF_19540117_13.pdf, vue 6, sur l'image ; les numéros des 19, 20 et
+  21 janvier 1954 ; l'index LEGI (LEGIARTI000020255045) et l'index JORF
+  (JORFTEXT000000486481).
+trouve: >-
+  L'article 2 paru recule la limite de l'ingénieur affilié à une caisse
+  complémentaire comme celle de l'employé ; le consolidé seul le met à
+  soixante ans. La fiche limite_age_mines cite désormais le texte paru,
+  sans effet chiffré. Détail :
+  docs/feuille_de_route/191/2026-12-05-mines-decret-54-51-au-journal-officiel.md.
+reste: >-
+  L'origine et la date de la phrase « soixante ans » du consolidé.

@@ -31,7 +31,7 @@ le citent. La vue est la page du PDF, trouvée dans sa couche de texte.
 | Notaires, médecins, pharmaciens | décrets n° 49-578, 49-579 et 49-580 du 22 avril 1949 | `JORF_19490424_98.pdf`, vues 37 et 38 | la CPRN : « rien avant 1983 » ; les décrets fixent l'assiette de 1949 et renvoient les prestations aux statuts |
 | Tierce personne | loi n° 78-2 du 2 janvier 1978, article 15 | `JORF_19780103_2.pdf`, vues 1, 5 et 6 | `assurance_volontaire_tierce_personne` (« notice seule au JORF ») |
 | Militaires | code de 1964 annexé à la loi n° 64-1339 | `JORF_19641230_304.pdf`, vues 1 et 3 | `ouverture_pension_militaire` (« ne sont pas lus ») |
-| Mines | décret n° 54-51 du 16 janvier 1954 | `JORF_19540117_13.pdf`, vues 1 et 6 | non transcrit ; le n° 54-50 l'est (`decrets_1954_01_16_ieg_mines`) |
+| Mines | décret n° 54-51 du 16 janvier 1954 | `JORF_19540117_13.pdf`, vues 1 et 6 | transcrit avec le n° 54-50 (`decrets_1954_01_16_ieg_mines`) ; la fiche `limite_age_mines` citait le consolidé, corrigée le 5 décembre (`2026-12-05-mines-decret-54-51-au-journal-officiel.md`) |
 
 **Reste.** Le crible continue sur les autres notes ; la liste des textes
 réellement absents se dresse une fois les fac-similés du projet complétés.
