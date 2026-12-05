@@ -104,9 +104,10 @@ versions:
       la limite de « sept trimestres pour chaque bénéficiaire » se lit PAR ENFANT,
       comme la majoration « par enfant élevé » de l'ordonnance et les huit trimestres
       par enfant que L. 351-4 servait alors en métropole. Le texte peut se lire aussi
-      tous enfants confondus (question au lot de décisions du propriétaire, 4 décembre
-      2026) : cette lecture s'écrit en ajoutant aux paramètres
-      `trimestres_d_education_par_beneficiaire: 7`, que le moteur lit déjà (les aînés
+      tous enfants confondus : le texte ne tranche pas, la lecture par enfant est retenue
+      le 5 décembre 2026 et la question posée à la caisse de Mayotte (lettre à la
+      CSSM, questions-aux-caisses.md des fichiers du projet) ; l'autre lecture
+      s'écrit en ajoutant aux paramètres `trimestres_d_education_par_beneficiaire: 7`, que le moteur lit déjà (les aînés
       épuisent les sept trimestres les premiers ; des jumeaux prendraient alors chacun
       le reliquat entier)
     liquidee_a_nouveau: >-
@@ -117,7 +118,8 @@ versions:
       RETENUE : l'éducation comptée jusqu'à la date d'effet de la pension, comme la
       carrière que la liquidation à nouveau relit, et non jusqu'au 1er janvier 2003 ;
       l'autre lecture donnerait deux trimestres au plus de plus par enfant de moins de
-      quatorze ans à la date d'effet (question au lot de décisions du propriétaire)
+      quatorze ans à la date d'effet. Le texte ne tranche pas : lecture retenue le 5
+      décembre 2026, question posée à la caisse de Mayotte (lettre à la CSSM)
     parametres:
       trimestres_par_enfant: 8
       services_par_enfant: 8
@@ -204,11 +206,9 @@ sources:
     hors de cette fiche.
   - >-
     La lecture de la limite de sept trimestres de 2003 à 2011 (version
-    ordonnance_de_2002, lecture_retenue), au lot de décisions du propriétaire.
-  - >-
-    La liquidation à nouveau de 2003 : l'éducation comptée jusqu'à la date d'effet ou
-    jusqu'au 1er janvier 2003 (version ordonnance_de_2002, liquidee_a_nouveau), au lot
-    de décisions du propriétaire.
+    ordonnance_de_2002, lecture_retenue) et l'éducation comptée jusqu'à la date d'effet
+    dans la liquidation à nouveau de 2003 (liquidee_a_nouveau) : lectures retenues, à
+    relire à la réponse de la caisse de Mayotte (lettre à la CSSM).
   - >-
     L'article 9 (LEGIARTI000025022551) porte dans l'index une fin au 1er janvier 2028,
     quand le code de la sécurité sociale s'étend à Mayotte : la version
