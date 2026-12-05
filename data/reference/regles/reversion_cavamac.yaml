@@ -186,7 +186,8 @@ approximations:
 - ecart: >-
     le seuil de 1 500 points n'est pas lu : le modèle sert une réversion au survivant
     de l'adhérent qui en a moins, quand le texte lui verse un capital (article 21 des
-    statuts de 2011, non porté au régime) ; le plafond de la pension perçue par
+    statuts de 2011, que la fiche `capital_unique_cavamac` porte à l'adhérent, sans
+    retirer la réversion qui le suit) ; le plafond de la pension perçue par
     l'adhérent à son décès (article 23) n'est pas appliqué, qu'une minoration de 25 %
     au plus ne fait pas atteindre à 60 %
   effet: non mesuré ; les carrières de moins de 1 500 points
@@ -227,7 +228,8 @@ sources:
   - >-
     Les statuts d'avant 2011, au Bulletin officiel, pour les décès d'avant le
     1er juillet 2011 ; la pension de l'adhérent sans sa minoration, que le moteur ne
-    sait pas rendre à la réversion ; le capital unique sous 1 500 points.
+    sait pas rendre à la réversion ; la réversion servie après le capital unique
+    de l'adhérent sous 1 500 points (fiche `capital_unique_cavamac`).
   lectures:
   - type: jorf
     reference: >-

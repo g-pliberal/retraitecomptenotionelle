@@ -1,0 +1,18 @@
+date: "2026-12-05"
+session: "action 191, CAVAMAC D3 : le capital unique sous 1 500 points, compté sans la majoration pour enfants"
+consulte: >-
+  scripts/veille_droit.py (rien de neuf sur la CAVAMAC) ; les textes du dossier du projet
+  `architecture/cavamac-complementaire/textes/` : statuts de 2011 (JORFARTI000024270173),
+  articles 16, 18, 21 et 22, et leur entrée en vigueur (JORFARTI000024270156) ; règlement de
+  2026 (JORFARTI000054436046), article 10 ; arrêtés du 4 mai 2016 et du 4 août 2023, qui ne
+  touchent pas l'article 21 ; questions écrites de 2001 (n° 56297, n° 67498).
+trouve: >-
+  Depuis le 1er juillet 2011, sous 1 500 points acquis, la caisse verse une fois dix-huit fois
+  la pension annuelle de ces points, au plus tôt à l'âge du taux plein ; le modèle servait la
+  rente. Fiche neuve capital_unique_cavamac, seuil et capital sans la majoration pour enfants
+  (Q19, D3), ni minoration ni prorogation. Né en 1959, agent de 40 à 42 ans, parti en 2026 :
+  143,30 € par an deviennent un capital de 2 579,48 €.
+reste: >-
+  Le capital daté de l'âge du taux plein et la pension refusée avant lui ; la réversion
+  après le capital (reversion_cavamac, rien_apres_un_capital) ; le capital au conjoint
+  survivant ; les statuts d'avant 2011 (remboursement de 2001) ; Q19 à la caisse ; D2, Q25.

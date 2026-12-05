@@ -1,0 +1,191 @@
+schema_version: 1
+id: capital_unique_cavamac
+intitule: >-
+  Depuis le 1er juillet 2011, l'agent général d'assurance qui cesse son activité avec moins
+  de 1 500 points de la complémentaire de la CAVAMAC n'en reçoit pas de pension : la caisse
+  lui verse une fois un capital de dix-huit fois la pension annuelle de ses points acquis,
+  au plus tôt à l'âge du taux plein du régime.
+domaine: points
+regimes: [cavamac_complementaire]
+etape: completer_tous_regimes
+face: droit
+etat: approchee
+lit:
+- la pension annuelle de la CAVAMAC, hors majoration pour enfants, et son coefficient de
+  minoration ou de prorogation
+- la valeur de service du point à la date d'effet
+- la nature de la demande
+- liquidation.date_effet
+ecrit:
+- le capital unique qui remplace la pension (PensionRegime.capital), et la formule qui le
+  dit ; le montant annuel reste celui de la pension remplacée
+dates_qui_decident: [liquidation.date_effet]
+# Les versions forment un partage de la date d'effet de la pension (§ 4.1). Le
+# moteur (moteur/js/droit/completer.js, `verserEnCapital`) lit : `existe`, les
+# `regimes`, le `seuil_points` sous lequel la pension n'est pas servie, les
+# `annuites` du capital et la `fiabilite` de la règle. Le modèle sert la CAVAMAC
+# au rendement de ses cotisations, sans compte de points : les points acquis sont
+# la pension divisée par son coefficient (article 16) et par la valeur de service
+# de la date d'effet ; la majoration pour enfants (article 18), un avantage à part,
+# n'y entre pas.
+versions:
+- id: avant_2011
+  statut: supposee
+  hypothese: >-
+    les statuts d'avant le 1er juillet 2011 ne sont qu'au Bulletin officiel ; une question
+    écrite de 2001 vise « les dispositions statutaires relatives au remboursement de la
+    contre-valeur des points acquis » pour un agent de 899 points, sans seuil ni formule
+    lus. Faute de les lire, la fiche sert la pension, comme le modèle le faisait
+  fiabilite: faible
+  textes:
+  - id: JORFARTI000024270173
+    article: >-
+      arrêté du 23 juin 2011, annexe, article 21 des statuts, en vigueur le 1er juillet
+      2011 (article 2, JORFARTI000024270156)
+    publie_le: 2011-06-29
+    citation: >-
+      « Lorsqu'à la cessation de son activité un adhérent est titulaire de moins de 1 500
+      points de retraite dans le présent régime, la caisse lui verse en une seule fois un
+      capital »
+  bornes:
+    liquidation.date_effet: [null, 2011-07-01]
+  contenu:
+    droit: aucun seuil lu ; la pension est servie
+    parametres:
+      existe: false
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    les fac-similés du Journal officiel de 1967 à 2007 (arrêtés qui approuvent les statuts
+    et leurs modifications, mention seule) et les questions écrites n° 56297 et n° 67498
+    de 2001, lus du 24 au 29 novembre 2026 : ni seuil ni exemple chiffré
+- id: statuts_de_2011
+  statut: lue
+  nee_de: JORFARTI000024270173
+  textes:
+  - id: JORFARTI000024270173
+    article: arrêté du 23 juin 2011, annexe, article 21 des statuts
+    en_vigueur: 2011-07-01
+    publie_le: 2011-06-29
+    citation: >-
+      « Lorsqu'à la cessation de son activité un adhérent est titulaire de moins de 1 500
+      points de retraite dans le présent régime, la caisse lui verse en une seule fois un
+      capital égal à dix-huit fois le montant annuel de la pension de retraite
+      complémentaire correspondant au nombre de points de retraite acquis dans le présent
+      régime. Ce versement unique et libératoire est effectué, sur demande expresse de
+      l'adhérent formulée par écrit, au plus tôt lorsqu'il atteint l'âge requis pour
+      l'obtention d'une pension de retraite complémentaire à taux plein dans le présent
+      régime » ; « La valeur de service du point de retraite retenue pour le calcul du
+      capital mentionné au présent article est celle en vigueur dans le présent régime à
+      la date de réception de la demande de versement. »
+  - id: JORFARTI000024270173
+    article: arrêté du 23 juin 2011, annexe, article 18 des statuts
+    en_vigueur: 2011-07-01
+    publie_le: 2011-06-29
+    citation: >-
+      « Le nombre des points de retraite acquis dans le présent régime est majoré de 10 % au
+      profit de l'adhérent ayant eu au moins trois enfants »
+  - id: JORFARTI000054436046
+    article: arrêté du 10 juillet 2026, annexe I, article 10 du règlement
+    en_vigueur: 2026-07-18
+    publie_le: 2026-07-17
+    citation: >-
+      « Lorsqu'à la cessation de son activité un adhérent est titulaire de moins de 1 500
+      points de retraite dans le présent régime, la caisse lui verse en une seule fois un
+      capital égal à dix-huit fois le montant annuel de la pension de retraite
+      complémentaire correspondant au nombre de points de retraite acquis dans le présent
+      régime. »
+  bornes:
+    liquidation.date_effet: [2011-07-01, null]
+  contenu:
+    droit: >-
+      sous 1 500 points acquis, comptés sans la majoration de 10 % pour trois enfants, un
+      capital unique de dix-huit fois la pension annuelle de ces points remplace la pension
+    conditions: >-
+      le seuil et le capital se comptent sans la majoration pour enfants (Q19, D3 :
+      recommandation du lot retenue le 5 décembre 2026, déclarée, question posée à la
+      caisse) : l'article 21 compte les points « acquis », l'article 18 majore ce nombre.
+      Ni minoration ni prorogation, lecture retenue sans décision : l'article 16 applique
+      ses coefficients « au nombre de points de retraite acquis au compte de l'adhérent »
+      pour liquider une pension, l'article 21 vise la pension « correspondant au nombre
+      de points de retraite acquis » et ne nomme aucun coefficient. Le règlement de 2026
+      reprend l'article 21 mot pour mot, aux renvois près (article 10), sans en changer
+      l'effet
+    parametres:
+      existe: true
+      regimes: [cavamac_complementaire]
+      seuil_points: 1500
+      annuites: 18
+      fiabilite: moyenne
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    les statuts de 2011, le règlement de 2026 et la compilation de la caisse au 1er juillet
+    2026, lus du 24 novembre au 5 décembre 2026 : aucun capital chiffré
+approximations:
+- version: [statuts_de_2011]
+  ecart: >-
+    Le capital est compté au départ, à la valeur de service de la date d'effet de la
+    pension, quand le texte le verse au plus tôt à l'âge du taux plein, à la valeur de la
+    date de la demande. Le montant annuel reste au total, celui de la pension remplacée :
+    minorée avant l'âge du taux plein (92,97 € par an pour le cas de la fiche parti à 62
+    ans), quand le texte ne verse rien jusque-là ; et la majoration pour enfants de la
+    CAVAMAC reste servie (14,33 € par an avec trois enfants), que le capital exclut. Les
+    points sont la pension divisée par la valeur de service, au rendement de 5,04 % que le
+    modèle prolonge avant 2023, sans l'arrondi à l'entier des points de chaque année
+    (article 10). Ni la cessation d'activité (articles 13 et 21) ni le cumul emploi-retraite
+    ne sont lus. La réversion qui suivrait le capital, refusée sous 1 500 points (article
+    22), n'est pas retirée ; le capital au conjoint survivant de l'adhérent mort avant
+    l'âge du taux plein (article 21, troisième alinéa) n'est pas servi.
+  effet: >-
+    l'agent parti avant l'âge du taux plein reçoit au modèle un capital de la date de son
+    départ, quand la caisse le verse à l'âge du taux plein, 65 à 67 ans selon la génération
+    jusqu'au 31 août 2023, 67 ans depuis, à la valeur de service d'alors
+effet: >-
+  Le modèle servait la pension de la CAVAMAC quel qu'en soit le nombre de points. Né en
+  1959, salarié, agent général de 40 à 42 ans au demi-salaire moyen, parti à 67 ans en
+  2026 : 347,57 points, 143,30 € par an, deviennent un capital unique de 2 579,48 €,
+  dix-huit annuités ; le montant annuel reste au total, comme pour les autres versements
+  uniques.
+sources:
+  lu_le: 2026-12-05
+  prochaine_relecture: 2027-03-31
+  a_relire:
+  - >-
+    Les statuts d'avant le 1er juillet 2011, au Bulletin officiel : le seuil et la formule
+    du « remboursement de la contre-valeur des points acquis ».
+  - >-
+    La pratique de la caisse sur la majoration pour enfants au regard du seuil (Q19).
+  lectures:
+  - type: jorf
+    reference: >-
+      Arrêté du 23 juin 2011 (JORFARTI000024270173), annexe : statuts, articles 16
+      (coefficients), 18 (majoration de 10 % pour trois enfants), 21 (capital unique sous
+      1 500 points) et 22 (réversion au-delà de 1 500 points) ; en vigueur le 1er juillet
+      2011 (article 2, JORFARTI000024270156).
+    date: 2026-11-24
+  - type: jorf
+    reference: >-
+      Arrêté du 10 juillet 2026 (JORFARTI000054436046), annexe I : règlement, article 10,
+      l'article 21 de 2011 mot pour mot.
+    date: 2026-11-24
+  - type: jorf
+    reference: >-
+      Arrêtés du 4 mai 2016 (JORFARTI000032511119) et du 4 août 2023 (JORFARTI000047977908),
+      annexes : aucun ne touche l'article 21 des statuts du régime (le 18° de 2016 modifie
+      l'article 21 des statuts généraux de la section, la commission d'action sociale).
+    date: 2026-12-05
+code:
+  javascript: >-
+    moteur/js/droit/completer.js : verserEnCapital, completer ; moteur/js/regimes.js :
+    FichesDatees
+  parametres: >-
+    contenu.parametres de chaque version : existe, regimes, seuil_points, annuites, fiabilite
+  tests: [tests/test_cavamac_au_texte.py]
+  moteur: >-
+    verser_en_capital compte les points acquis de la CAVAMAC, sa pension divisée par son
+    coefficient et par la valeur de service de la date d'effet, et sous le seuil la remplace
+    par les annuités de la pension sans coefficient ni majoration pour enfants. Le paquet du
+    site porte ses versions.
+historique:
+- >-
+  2026-12-05 — écrite à l'action 191 (D3 de la CAVAMAC) : le capital unique sous 1 500
+  points depuis juillet 2011, sans la majoration pour enfants.

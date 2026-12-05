@@ -42,8 +42,11 @@ inventaire:
     1er juillet 2011, publiée au Journal
     officiel en fac-similé et au Bulletin officiel, est supposée celle des
     statuts de 2011. Le capital unique versé sous 1 500 points (statuts de
-    2011, article 21 ; règlement de 2026, article 10) n'est pas porté : la
-    pension reste servie en rente. La longue carrière n'a ses 15 % que
+    2011, article 21 ; règlement de 2026, article 10 ; fiche
+    `capital_unique_cavamac`) est compté au départ, à la valeur de service
+    de la date d'effet, quand le texte le verse au plus tôt à l'âge du taux
+    plein, à la valeur de la date de la demande ; la réversion qu'il exclut
+    n'est pas retirée. La longue carrière n'a ses 15 % que
     quand la base ouvre le départ avant l'âge légal : ni l'assuré qui part
     après son âge légal et avant 64 ans, ni le refus de liquider avant 62
     ans (avant l'âge légal jusqu'au 31 décembre 2023) ne sont servis.
@@ -137,20 +140,21 @@ liquidation:
       (`age_sans_coefficient_de_l_inapte`) et l'ancien déporté ou interné
       (`categories_sans_coefficient`). RESTENT MINORÉS, faute de saisie :
       l'ancien combattant du décret n° 74-436 (article 15, c), le grand
-      invalide (d), l'invalide professionnel à 66 % (e). NON PORTÉS : la
-      majoration de 5 % par enfant handicapé à charge (article 19) ; le
-      CAPITAL UNIQUE (article 21) : « Lorsqu'à la cessation de son activité
-      un adhérent est titulaire de moins de 1 500 points […], la caisse lui
+      invalide (d), l'invalide professionnel à 66 % (e). NON PORTÉES : la
+      majoration de 5 % par enfant handicapé à charge (article 19) ; la
+      LONGUE CARRIÈRE de la base n'ouvre rien ici avant l'âge de
+      L. 161-17-2, quand le modèle sert la complémentaire dès que la base
+      ouvre le départ, à 25 % de minoration (né le 1er novembre 1961, entré à
+      18 ans, parti à 62 ans en décembre 2023 : 17 714,15 € par an au modèle,
+      rien au texte avant 62 ans et 3 mois). PORTÉ DEPUIS LE 5 DÉCEMBRE
+      2026, le CAPITAL UNIQUE (article 21) : « Lorsqu'à la cessation de son
+      activité un adhérent est titulaire de moins de 1 500 points […], la caisse lui
       verse en une seule fois un capital égal à dix-huit fois le montant
       annuel de la pension », « au plus tôt lorsqu'il atteint l'âge requis
       pour l'obtention d'une pension de retraite complémentaire à taux
       plein », à la valeur de service « en vigueur […] à la date de
-      réception de la demande » — fiche proposée `capital_unique_cavamac` ;
-      la LONGUE CARRIÈRE de la base n'ouvre rien ici avant l'âge de
-      L. 161-17-2, quand le modèle sert la complémentaire dès que la base
-      ouvre le départ, à 25 % de minoration (né le 1er novembre 1961, entré à
-      18 ans, parti à 62 ans en décembre 2023 : 17 714,15 € par an au modèle,
-      rien au texte avant 62 ans et 3 mois).
+      réception de la demande » — fiche `capital_unique_cavamac`, le seuil
+      et le capital comptés sans la majoration pour enfants (Q19, D3).
     age_ouverture: 62
     age_ouverture_par_generation: age_legal_par_generation
     age_taux_plein: 65
@@ -562,7 +566,7 @@ servi:
       prix aux années d'avant, comme le moteur le fait d'une première valeur
       connue : une approximation, que la valeur de 2020 lue chez un tiers,
       0,3601 €, dit grossière. Elle ne sert qu'à compter les points sous le
-      seuil du capital unique (fiche proposée `capital_unique_cavamac`) :
+      seuil du capital unique (fiche `capital_unique_cavamac`) :
       la pension reste calculée par le rendement.
     valeur_point_euros: 0.3829
     valeur_point_annee: 2023

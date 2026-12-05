@@ -77,13 +77,14 @@ export const SURCOTES_DE_L18 = ["dans_le_plafond", "hors_du_plafond"];
 /**
  * Les fiches des versements uniques, que `FichesDatees` lit à la date d'effet
  * (`verserEnCapital`) : le régime général, l'Agirc-Arrco et ses deux
- * devancières, l'Ircantec, le RCI.
+ * devancières, l'Ircantec, le RCI, l'IRCEC, la CAVAMAC.
  */
 export const FICHE_DU_VERSEMENT_FORFAITAIRE = "versement_forfaitaire_unique";
 export const FICHE_DU_VERSEMENT_AGIRC_ARRCO = "versement_unique_agirc_arrco";
 export const FICHE_DU_VERSEMENT_IRCANTEC = "versement_unique_ircantec";
 export const FICHE_DU_VERSEMENT_RCI = "versement_unique_rci";
 export const FICHE_DU_VERSEMENT_IRCEC = "versement_unique_ircec";
+export const FICHE_DU_CAPITAL_CAVAMAC = "capital_unique_cavamac";
 
 /**
  * La majoration pour conjoint à charge, que `FichesDatees` lit à la date d'effet
@@ -2544,7 +2545,8 @@ export function salaireDeReferencePoints(moteur, regime, annee) {
  * fiabilité des barèmes lus quand un versement remplace une pension, null
  * sinon. Le versement forfaitaire unique du régime général, celui de
  * l'Agirc-Arrco (ou de l'Arrco et de l'Agirc), celui de l'Ircantec, ceux du RAAP
- * et du RACL de l'IRCEC ; jamais la retraite progressive. Voir `verser_en_capital` du Python.
+ * et du RACL de l'IRCEC, le capital unique de la CAVAMAC ; jamais la retraite
+ * progressive. Voir `verser_en_capital` du Python.
  */
 /**
  * Les pensions de `retenues` (des indices de `pensions`) que le versement
@@ -2868,6 +2870,52 @@ export function verserEnCapital(moteur, carriere, pensions, avantages, pointsAcq
       }
       fiabilites.push(fiabiliteDepuisTexte(groupe.fiabilite));
     }
+  }
+
+  // LA CAVAMAC, depuis juillet 2011 : sous 1 500 points acquis, un capital
+  // unique de dix-huit fois la pension annuelle de ces points, versé au plus tôt
+  // à l'âge du taux plein (statuts de 2011, article 21 ; règlement de 2026,
+  // article 10). Servie au rendement, la pension n'a pas de compte de points :
+  // ils sont la pension sans le coefficient de l'article 16, par la valeur de
+  // service de la date d'effet ; la majoration pour enfants (article 18), un
+  // avantage à part, n'entre ni dans le seuil ni dans le capital (Q19, D3).
+  regle = moteur.fichesDatees.regle(FICHE_DU_CAPITAL_CAVAMAC, dateEffet);
+  if (regle !== null && regle.existe) {
+    const seuilPoints = Number(regle.seuil_points);
+    const annuites = Math.trunc(regle.annuites);
+    pensions.forEach((pension, indice) => {
+      if (!regle.regimes.includes(pension.regime) || pension.montant <= 0.0
+          || !sansCapital(pension)) {
+        return;
+      }
+      const periode = periodeDeLiquidation(moteur.catalogue.obtenir(pension.regime),
+        carriere.dateLiquidation);
+      let valeur = liquider.valeurDuPoint(moteur, periode?.points_de ?? pension.regime,
+        carriere.dateLiquidation);
+      if (valeur === null && periode?.valeur_point_euros !== null
+          && periode?.valeur_point_euros !== undefined) {
+        valeur = [liquider.valeurPointFiche(moteur, periode, carriere.anneeLiquidation),
+          Fiabilite.MOYENNE];
+      }
+      if (valeur === null || !(valeur[0] > 0.0)) {
+        return;
+      }
+      const coefficient = coefficients.get(pension.regime) ?? 1.0;
+      const nue = pension.montant / coefficient;
+      const points = nue / valeur[0];
+      if (!(points < seuilPoints - 1e-9)) {
+        return;
+      }
+      const sansCoefficient = coefficient !== 1.0
+        ? `, sans le coefficient ${formatFixe(coefficient, 4)}` : "";
+      remplacer(indice, annuites * nue,
+        ` ; ${formatFixe(points, 2, true)} points acquis (${formatFixe(nue, 2, true)} € par an`
+        + `${sansCoefficient}, à ${formatFixe(valeur[0], 4)} € le point), moins de `
+        + `${formatFixe(seuilPoints, 0, true)} : remplacée par un capital unique de `
+        + `${formatFixe(annuites * nue, 2, true)} €, ${annuites} fois la pension annuelle `
+        + "de ces points, versé au plus tôt à l'âge du taux plein");
+      fiabilites.push(valeur[1], fiabiliteDepuisTexte(regle.fiabilite));
+    });
   }
   return fiabilites.length > 0 ? Math.min(...fiabilites) : null;
 }

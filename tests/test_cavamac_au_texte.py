@@ -310,3 +310,134 @@ def test_le_rendement_technique_de_la_part_statutaire_est_de_5_04(annee):
     assert round(0.4123 / 8.1806, 4) == 0.0504
     rendement, _ = Rendements(RACINE_DONNEES).rendement("cavamac_complementaire", annee)
     assert rendement == pytest.approx(0.0504)
+
+
+# -- le capital unique sous 1 500 points (D3) ------------------------------------
+#
+# « Lorsqu'à la cessation de son activité un adhérent est titulaire de moins de
+# 1 500 points de retraite dans le présent régime, la caisse lui verse en une
+# seule fois un capital égal à dix-huit fois le montant annuel de la pension de
+# retraite complémentaire correspondant au nombre de points de retraite acquis
+# dans le présent régime. Ce versement unique et libératoire est effectué […] au
+# plus tôt lorsqu'il atteint l'âge requis pour l'obtention d'une pension de
+# retraite complémentaire à taux plein » (statuts de 2011, article 21,
+# JORFARTI000024270173, en vigueur le 1er juillet 2011 ; règlement de 2026,
+# article 10, JORFARTI000054436046, mot pour mot). Les points « acquis » sont
+# ceux du compte, avant le coefficient de minoration ou de prorogation de
+# l'article 16 et la majoration de 10 % pour trois enfants de l'article 18 : le
+# seuil se compte sans elle, et le capital aussi (Q19, D3 : recommandation du
+# lot retenue le 5 décembre 2026, déclarée, question posée à la caisse). Le
+# capital, versé à l'âge du taux plein, ne porte aucune minoration.
+# Avant le 1er juillet 2011, un remboursement existait (question écrite
+# n° 56297, 2001), dont ni le seuil ni la formule ne sont lus : la pension reste
+# servie.
+
+
+def _agent_quelques_annees(naissance: int, age: float, fin: float = 42.0,
+                           enfants: int = 0):
+    """Salarié dès 22 ans, agent général de 40 ans à `fin` au demi-salaire
+    moyen, salarié ensuite."""
+    from facade import Carriere, Simulateur
+    from retraite_notionnelle.types_du_pont.carriere import Metier
+
+    simulateur = Simulateur()
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=naissance, sexe="H", nombre_enfants=enfants,
+        metiers=[Metier(affiliation="salarie_prive_non_cadre", age_debut=22.0,
+                        niveau_salaire=1.0),
+                 Metier(affiliation="agent_general_assurance", age_debut=40.0,
+                        niveau_salaire=0.5),
+                 Metier(affiliation="salarie_prive_non_cadre", age_debut=fin,
+                        niveau_salaire=1.0)],
+        age_liquidation=age, macro=simulateur.macro)
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    (cavamac,) = [p for p in resultat.pensions_par_regime
+                  if p.regime == "cavamac_complementaire"]
+    return cavamac
+
+
+def test_deux_ans_d_agent_general_ne_laissent_qu_un_capital_de_dix_huit_annuites():
+    """Né en 1959, agent général de 40 à 42 ans, parti à 67 ans en 2026 :
+    quelques centaines de points, dix-huit fois la pension annuelle, une fois."""
+    cavamac = _agent_quelques_annees(1959, 67.0)
+    assert 0.0 < cavamac.montant < 1_500 * 0.4123
+    assert cavamac.capital == pytest.approx(18 * cavamac.montant, rel=1e-9)
+    assert "capital unique" in cavamac.detail
+
+
+def test_le_capital_ne_porte_pas_la_minoration_du_depart_a_62_ans():
+    """Parti à 62 ans, sa pension est minorée de 25 % ; le capital, versé à
+    l'âge du taux plein, est celui de ses points acquis : la pension divisée
+    par 0,75, dix-huit fois."""
+    cavamac = _agent_quelques_annees(1959, 62.0)
+    assert "0.7500" in cavamac.detail
+    assert cavamac.capital == pytest.approx(18 * cavamac.montant / 0.75, rel=1e-9)
+    assert "au plus tôt à l'âge du taux plein" in cavamac.detail
+
+
+def test_le_capital_ne_porte_pas_la_majoration_pour_trois_enfants():
+    """Trois enfants majorent les points de 10 % (article 18) : le capital ne
+    la compte pas, il est celui de l'agent sans enfant."""
+    sans = _agent_quelques_annees(1959, 67.0)
+    avec = _agent_quelques_annees(1959, 67.0, enfants=3)
+    assert avec.capital == pytest.approx(sans.capital, rel=1e-9)
+
+
+def test_le_seuil_se_compte_sans_la_majoration_pour_trois_enfants():
+    """Agent de 40 à 45 ans : entre 1 500 / 1,1 et 1 500 points acquis, plus de
+    1 500 avec la majoration de 10 % ; comptés sans elle, ils restent sous le
+    seuil (Q19, D3), et le capital vient."""
+    cavamac = _agent_quelques_annees(1959, 67.0, fin=45.0, enfants=3)
+    assert 1_500 / 1.1 * 0.4123 < cavamac.montant < 1_500 * 0.4123
+    assert cavamac.capital == pytest.approx(18 * cavamac.montant, rel=1e-9)
+
+
+def test_le_capital_ne_porte_pas_la_prorogation_du_depart_differe():
+    """Né en 1950, parti à 66 ans : une année pleine différée au-delà de 65 ans
+    majore la pension de 5 % (article 16) ; le capital est celui des points
+    acquis, la pension divisée par 1,05, dix-huit fois."""
+    cavamac = _agent_quelques_annees(1950, 66.0)
+    assert "1.0500" in cavamac.detail
+    assert cavamac.capital == pytest.approx(18 * cavamac.montant / 1.05, rel=1e-9)
+
+
+def test_dix_ans_d_agent_general_ouvrent_la_pension():
+    """Agent de 40 à 50 ans : plus de 1 500 points, la pension est servie."""
+    cavamac = _agent_quelques_annees(1959, 67.0, fin=50.0)
+    assert cavamac.montant > 1_500 * 0.4123
+    assert cavamac.capital is None
+
+
+def test_avant_juillet_2011_aucun_seuil_n_est_lu():
+    """Né en 1940, parti à 67 ans en 2007 : les statuts d'avant 2011 ne sont
+    pas lus, la pension reste servie."""
+    cavamac = _agent_quelques_annees(1940, 67.0)
+    assert cavamac.montant > 0.0
+    assert cavamac.capital is None
+
+
+def _verser(points: float):
+    from facade import Simulateur, completer
+    from retraite_notionnelle.donnees.chargement import Fiabilite
+    from retraite_notionnelle.types_du_pont.carriere import LigneRelevee
+    from retraite_notionnelle.types_du_pont.droit import PensionRegime
+
+    simulateur = Simulateur()
+    carriere = simulateur.carriere_releve(
+        annee_naissance=1959, sexe="H", age_liquidation=67.0, jour_naissance=15,
+        releve=[LigneRelevee(annee=2000, affiliation="agent_general_assurance",
+                             revenu=20_000.0)])
+    pensions = [PensionRegime("cavamac_complementaire", points * 0.4123, "points", "",
+                              Fiabilite.HAUTE)]
+    completer.verser_en_capital(simulateur.scenario_actuel, carriere, pensions, [], {})
+    return pensions[0]
+
+
+def test_1_499_points_sont_verses_en_capital():
+    """1 499 points à 0,4123 € en 2026 : 618,04 € par an, 11 124,68 € une fois."""
+    assert _verser(1_499).capital == pytest.approx(18 * 1_499 * 0.4123)
+
+
+def test_1_500_points_ouvrent_la_pension():
+    """« moins de 1 500 points » : 1 500 points servent la pension."""
+    assert _verser(1_500).capital is None
