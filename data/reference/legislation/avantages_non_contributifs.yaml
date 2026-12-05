@@ -257,7 +257,7 @@ avantages:
       - enfants_chemins_fer_secondaires
     creation: 1945
     fin: null
-    regimes: tous les régimes de base, Agirc-Arrco, Ircantec
+    regimes: tous les régimes de base sauf Mayotte (aucun texte), Agirc-Arrco, Ircantec
     etat_modele: chiffre
     ligne_cascade: majoration_enfants
     cout:
