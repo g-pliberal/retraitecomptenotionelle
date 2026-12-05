@@ -1,0 +1,280 @@
+schema_version: 1
+id: cnavpl_points_d_accouchement
+intitule: >-
+  La libérale qui accouche au cours d'une année civile d'affiliation reçoit cent
+  points au titre du trimestre civil de l'accouchement, depuis le 1er janvier 2004 ;
+  pour les pensions prenant effet depuis le 1er mars 2012 (lecture retenue : le décret
+  entre alors en vigueur, sa notice vise le 1er avril 2010), sans que les points de
+  l'année passent 550, ni 582 pour les années courant depuis le 1er janvier 2025.
+domaine: enfants
+regimes: [cnavpl]
+etape: acquerir_les_droits
+face: droit
+etat: approchee
+lit:
+- le sexe de l'assurée et la date de chaque accouchement, au trimestre civil (`naissances_enfants` ; la chronologie présume celles qui ne sont pas saisies)
+- l'affiliation au régime de base des libéraux l'année de l'accouchement
+- les points que la cotisation de cette année acquiert (fiche `points_au_prorata_des_cotisations`)
+- la date d'effet de la pension
+ecrit:
+- les points de l'accouchement, ajoutés au compte avec les points de l'année
+# La date d'effet choisit la version (le plafond n'existe que pour les pensions
+# prenant effet depuis le 1er mars 2012) ; l'année de l'accouchement choisit,
+# dans la version, ses paramètres (rien avant `premiere_annee` ; le plafond de
+# `plafonds_par_annee` dont l'année `depuis` est la dernière atteinte). Lecture
+# retenue, à confirmer (`a_relire`) : le plafond de 2012 suit la date d'effet de
+# la pension, et non la date de l'accouchement.
+# `contenu.parametres` est ce que le moteur lit (`pointsDAccouchement`).
+dates_qui_decident:
+- liquidation.date_effet
+versions:
+- id: avant_2004
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006743784, article: "code de la sécurité sociale, L. 643-1", en_vigueur: 1985-12-21, lu_le: 2026-11-24}
+  - id: LEGIARTI000006758646
+    article: "loi n° 2003-775 du 21 août 2003, article 96, I"
+    en_vigueur: 2003-12-19
+    citation: >-
+      « Les dispositions du présent chapitre entrent en vigueur le 1er janvier 2004, à
+      l'exception de l'article 91 qui prend effet le 1er juillet 2004. »
+  bornes:
+    liquidation.date_effet: [null, 2004-01-01]
+  contenu:
+    droit: >-
+      aucun point : le régime ne sert jusque-là qu'une allocation, calculée en
+      trimestres sur l'allocation aux vieux travailleurs salariés (L. 643-1 dans sa
+      rédaction de 1985 ; fiche `cnavpl_allocation_avant_2004`) ; l'accouchement n'y
+      vaut, en 2002 et 2003, qu'une exonération de cotisation
+    parametres:
+      points_par_accouchement: 0
+      premiere_annee: 2004
+      plafonds_par_annee: []
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    sans objet avant 2004 : aucun point n'existe ; voir la version points_de_2004
+- id: points_de_2004
+  statut: lue
+  textes:
+  - id: LEGIARTI000006743785
+    article: "code de la sécurité sociale, L. 643-1, troisième alinéa"
+    en_vigueur: 2004-01-01
+    citation: >-
+      « Les femmes ayant accouché au cours d'une année civile d'affiliation au régime
+      d'assurance vieillesse des professions libérales bénéficient de points
+      supplémentaires au titre du trimestre civil au cours duquel survient
+      l'accouchement, dans des conditions fixées par décret. »
+  - id: LEGIARTI000006738137
+    article: "code de la sécurité sociale, D. 643-1"
+    en_vigueur: 2004-01-01
+    citation: >-
+      « Le nombre de points supplémentaires attribué en application du troisième alinéa
+      de l'article L. 643-1 est égal à 100. »
+  - {id: LEGIARTI000006738138, article: "code de la sécurité sociale, D. 643-1", en_vigueur: 2005-08-24, lu_le: 2026-11-24}
+  - {id: LEGIARTI000023380432, article: "code de la sécurité sociale, D. 643-1", en_vigueur: 2010-12-31, lu_le: 2026-11-24}
+  - {id: LEGIARTI000019959482, article: "code de la sécurité sociale, L. 643-1", en_vigueur: 2008-12-19, lu_le: 2026-11-24}
+  - id: LEGIARTI000021537907
+    article: "code de la sécurité sociale, L. 643-1, troisième alinéa"
+    en_vigueur: 2009-12-28
+    citation: >-
+      « Les femmes ayant accouché au cours d'une année civile d'affiliation au régime
+      d'assurance vieillesse des professions libérales bénéficient de points au titre du
+      trimestre civil au cours duquel survient l'accouchement, dans des conditions et
+      limites fixées par décret. » — « LOI n° 2009-1646 du 24 décembre 2009 art 65 VIII :
+      les présentes dispositions sont applicables aux pensions de retraite prenant effet
+      à compter du 1er avril 2010. »
+  nee_de: LEGIARTI000006743785
+  bornes:
+    liquidation.date_effet: [2004-01-01, 2012-03-01]
+  contenu:
+    droit: cent points par trimestre civil où survient un accouchement, sans plafond
+    parametres:
+      points_par_accouchement: 100
+      plafonds_par_annee: []
+      # Ligne par l'année de l'accouchement : les points ne valent que pour les
+      # accouchements depuis le 1er janvier 2004 (voir `a_trouver`).
+      premiere_annee: 2004
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    guides de la CNAVPL et des sections relus dans le dépôt (fiches
+    `cnavpl_majoration_duree_assurance`, `cnavpl_valeur_service`) : aucun cas chiffré
+    d'un accouchement ; voir le cas posé à la main A du dossier de préparation (architecture/base-des-liberaux)
+- id: plafond_de_2012
+  statut: lue
+  textes:
+  - id: LEGIARTI000025263086
+    article: "code de la sécurité sociale, D. 643-1"
+    en_vigueur: 2012-03-01
+    citation: >-
+      « Le nombre de points supplémentaires attribué en application du troisième alinéa
+      de l'article L. 643-1 est égal à 100 sans que cette attribution puisse avoir pour
+      effet de porter le nombre de points acquis dans le présent régime pour l'année
+      considérée au-delà de 550. »
+  - id: JORFARTI000025241767
+    article: "décret n° 2012-138 du 30 janvier 2012, article 3"
+    publie_le: 2012-01-31
+    citation: >-
+      « Le cinquième alinéa de l'article D. 643-1 du code de la sécurité sociale est
+      complété par les mots : « sans que cette attribution puisse avoir pour effet de
+      porter le nombre de points acquis dans le présent régime pour l'année considérée
+      au-delà de 550. » »
+  - id: JORFARTI000025241811
+    article: "décret n° 2012-138 du 30 janvier 2012, article 9"
+    publie_le: 2012-01-31
+    citation: >-
+      « Le présent décret entre en vigueur le premier jour du deuxième mois qui suit
+      celui de sa publication. »
+  - id: JORFTEXT000025241729
+    article: "décret n° 2012-138 du 30 janvier 2012, notice"
+    publie_le: 2012-01-31
+    citation: >-
+      « Entrée en vigueur : le présent décret entre en vigueur le 1er mars 2012 pour les
+      pensions prenant effet, conformément à l'article 65 de la loi n° 2009-1646 du 24
+      décembre 2009 de financement de la sécurité sociale pour 2009, à compter du 1er
+      avril 2010. »
+  - {id: LEGIARTI000029825121, article: "code de la sécurité sociale, D. 643-1", en_vigueur: 2015-01-01, lu_le: 2026-11-24}
+  nee_de: JORFARTI000025241767
+  bornes:
+    liquidation.date_effet: [2012-03-01, 2024-07-07]
+  contenu:
+    droit: >-
+      cent points par trimestre civil où survient un accouchement, sans porter les
+      points de l'année au-delà de 550 : la libérale reçoit le moindre de cent points
+      et de 550 moins les points que sa cotisation de l'année lui acquiert
+    parametres:
+      points_par_accouchement: 100
+      plafonds_par_annee:
+      - {depuis: 2004, points: 550}
+      premiere_annee: 2004
+  exemples: aucun trouvé
+  exemples_cherches: voir la version points_de_2004 ; cas posés à la main B, C et D du dossier de préparation (architecture/base-des-liberaux)
+- id: plafond_de_2025
+  statut: lue
+  textes:
+  - id: LEGIARTI000049904642
+    article: "code de la sécurité sociale, D. 643-1"
+    en_vigueur: 2024-07-07
+    citation: >-
+      « Le nombre de points supplémentaires attribué en application du troisième alinéa
+      de l'article L. 643-1 est égal à 100 sans que cette attribution puisse avoir pour
+      effet de porter le nombre de points acquis dans le présent régime pour l'année
+      considérée au-delà de 582. » — « Conformément à l'article 6 du décret n° 2024-688
+      du 5 juillet 2024, ces dispositions s'appliquent au calcul des cotisations et des
+      contributions dues par les travailleurs indépendants non agricoles ainsi qu'à leurs
+      prestations dues en application de l'article D. 643-1 du code de la sécurité
+      sociale au titre des périodes courant à compter du 1er janvier 2025. »
+  nee_de: LEGIARTI000049904642
+  bornes:
+    liquidation.date_effet: [2024-07-07, null]
+  contenu:
+    droit: >-
+      cent points par trimestre civil où survient un accouchement, sans porter les
+      points de l'année au-delà de 582 pour les années courant depuis le 1er janvier
+      2025 ; pour les années d'avant, la rédaction antérieure (550)
+    parametres:
+      points_par_accouchement: 100
+      # Par l'année de l'accouchement : 550 jusqu'en 2024 (la rédaction
+      # antérieure), 582 depuis 2025.
+      plafonds_par_annee:
+      - {depuis: 2004, points: 550}
+      - {depuis: 2025, points: 582}
+      premiere_annee: 2004
+  exemples: aucun trouvé
+  exemples_cherches: voir la version points_de_2004 ; cas posé à la main E du dossier de préparation (architecture/base-des-liberaux)
+approximations:
+- version: [points_de_2004, plafond_de_2012, plafond_de_2025]
+  ecart: >-
+    la date d'un accouchement que la saisie ne donne pas est présumée par la
+    chronologie ; un accouchement de jumeaux compte un seul trimestre, que le modèle
+    ne distingue pas de deux naissances ; les naissances non datées, toutes
+    présumées aux trente ans de la mère, tombent dans un seul trimestre et ne
+    valent que cent points, quel que soit le nombre d'enfants ; les points de la
+    cotisation, que D. 643-1 arrondit à la décimale, ne le sont pas, et le
+    plafond se compare à eux non arrondis (477,71 au lieu de 477,7)
+  effet: non mesuré
+textes_sans_effet:
+- id: LEGIARTI000006738138
+  article: "code de la sécurité sociale, D. 643-1"
+  en_vigueur: 2005-08-24
+  motif: >-
+    D. 643-1 de 2005 : la valeur de service, les cent points inchangés
+- id: LEGIARTI000023380432
+  article: "code de la sécurité sociale, D. 643-1"
+  en_vigueur: 2010-12-31
+  motif: >-
+    D. 643-1 du 31 décembre 2010 : les cent points inchangés, sans plafond
+- id: LEGIARTI000019959482
+  article: "code de la sécurité sociale, L. 643-1"
+  en_vigueur: 2008-12-19
+  motif: >-
+    L. 643-1 de 2008 : la revalorisation de la valeur de service ; le troisième alinéa inchangé
+- id: LEGIARTI000021537907
+  article: "code de la sécurité sociale, L. 643-1, troisième alinéa"
+  en_vigueur: 2009-12-28
+  motif: >-
+    L. 643-1 de 2009 : « et limites », pour les pensions prenant effet depuis le 1er avril 2010 ; aucune limite n'est fixée avant le décret de 2012
+- id: LEGIARTI000029825121
+  article: "code de la sécurité sociale, D. 643-1"
+  en_vigueur: 2015-01-01
+  motif: >-
+    D. 643-1 de 2015 : 525 et 25 points par tranche ; les cent points et le plafond de 550 inchangés
+effet: >-
+  Le modèle ne servait aucun de ces points : une libérale avait les mêmes points avec
+  ou sans naissance. Depuis le 4 décembre 2026, `pointsDAccouchement` (acquerir.js)
+  les ajoute au compte de l'année de l'accouchement ; tenu par
+  tests/test_cnavpl_points_d_accouchement.py, sur les cas posés à la main depuis le
+  texte. Une libérale à un demi-plafond l'année de la naissance reçoit 100 points,
+  65,99 € par an à la valeur du point de 2026 ; au plafond depuis 2015, 20 points.
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-11-24
+  a_relire:
+  - >-
+    La date qui décide du plafond de 2012 : la date d'effet de la pension (retenue : la
+    loi qui permet la limite et la notice du décret visent les pensions prenant effet
+    depuis le 1er avril 2010, et le décret de 2012 ne nomme pas de période, quand celui
+    de 2024 le fait) ou la date de l'accouchement (le plafond porte sur « l'année
+    considérée »). L'écart ne touche que les mères au-delà de 85 % du plafond l'année
+    d'une naissance d'avant mars 2012 : à deux plafonds en 2010, 72,3 points ou 100.
+    Pratique de la caisse non trouvée.
+  lectures:
+  - type: legifrance
+    reference: >-
+      L. 643-1 et D. 643-1 dans toutes leurs rédactions depuis 2004, le décret
+      n° 2012-138 (articles 3 et 9, notice), le décret n° 2024-688 (article 6), la loi
+      n° 2003-775 (article 96), dans les index LEGI et JORF du dépôt
+    date: 2026-11-24
+  - type: autre
+    reference: >-
+      Depuis quand : le texte ne date pas l'accouchement ; trois documents disent que
+      les points valent depuis le 1er janvier 2004 et remplacent l'exonération d'un
+      quart de cotisation de 2002 et 2003. Réponse ministérielle à la question écrite
+      n° 20909 (JO du 3 novembre 2003, p. 8407) : « des points supplémentaires de
+      retraite seront accordés aux femmes grâce à la surprime du trimestre
+      d'accouchement (100 points gratuits), celui-ci ne donnant lieu jusqu'à présent
+      qu'à une exonération d'un quart de la cotisation » ; à la question n° 36631 (JO
+      du 25 janvier 2005, p. 850) : « Ces dernières bénéficieront de l'attribution de
+      100 points gratuits au titre de chaque trimestre civil au cours duquel est
+      survenu un accouchement » ; CNAVPL, note au COR du 20 décembre 2018, document
+      n° 7, p. 4 : « Depuis le 1er janvier 2004, des points supplémentaires peuvent
+      être attribués : ∙ 100 points supplémentaires au titre du trimestre civil au
+      cours duquel survient l'accouchement »
+    date: 2026-11-24
+historique:
+- >-
+  2026-12-04 — intégrée (préparation du 24 novembre 2026, dossier base-des-liberaux) :
+  quatre versions sur la date d'effet, servies par le moteur.
+reformes: []
+code:
+  moteur: >-
+    `pointsDAccouchement` lit la version de la date d'effet ; pour chaque trimestre
+    civil d'une année où la mère cotise à la CNAVPL et où elle accouche, depuis
+    `premiere_annee`, il crédite `points_par_accouchement`, sans porter les points de
+    l'année au-delà du plafond de `plafonds_par_annee` qui vaut cette année.
+  javascript: >-
+    moteur/js/droit/acquerir.js : pointsDAccouchement, acquerir ; moteur/js/regimes.js :
+    FichesDatees
+  parametres: >-
+    contenu.parametres de chaque version : points_par_accouchement, premiere_annee,
+    plafonds_par_annee
+  tests: [tests/test_cnavpl_points_d_accouchement.py]

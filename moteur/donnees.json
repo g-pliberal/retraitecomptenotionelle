@@ -27269,6 +27269,16 @@ null
 {"bornes":{"liquidation.date_effet":["2006-01-01",null]},"exception_de":null,"id":"regime_ferme","parametres":{"beneficiaire":"mere","condition":"tout_enfant","fiabilite":"certifiee","services_par_enfant":0,"trimestres_par_enfant":0},"texte":"JORFARTI000001680091"}
 ]
 },
+"cnavpl_points_d_accouchement":{
+"dates_qui_decident":["liquidation.date_effet"],
+"id":"cnavpl_points_d_accouchement",
+"versions":[
+{"bornes":{"liquidation.date_effet":[null,"2004-01-01"]},"exception_de":null,"id":"avant_2004","parametres":{"plafonds_par_annee":[],"points_par_accouchement":0,"premiere_annee":2004},"texte":"LEGIARTI000006743784"},
+{"bornes":{"liquidation.date_effet":["2004-01-01","2012-03-01"]},"exception_de":null,"id":"points_de_2004","parametres":{"plafonds_par_annee":[],"points_par_accouchement":100,"premiere_annee":2004},"texte":"LEGIARTI000006743785"},
+{"bornes":{"liquidation.date_effet":["2012-03-01","2024-07-07"]},"exception_de":null,"id":"plafond_de_2012","parametres":{"plafonds_par_annee":[{"depuis":2004,"points":550}],"points_par_accouchement":100,"premiere_annee":2004},"texte":"JORFARTI000025241767"},
+{"bornes":{"liquidation.date_effet":["2024-07-07",null]},"exception_de":null,"id":"plafond_de_2025","parametres":{"plafonds_par_annee":[{"depuis":2004,"points":550},{"depuis":2025,"points":582}],"points_par_accouchement":100,"premiere_annee":2004},"texte":"LEGIARTI000049904642"}
+]
+},
 "coefficient_anticipation_ircantec":{
 "dates_qui_decident":["liquidation.date_effet"],
 "id":"coefficient_anticipation_ircantec",

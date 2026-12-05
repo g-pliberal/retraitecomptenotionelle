@@ -875,7 +875,7 @@ class FichesDatees:
             "cci_paris_departs_anticipes", "cci_paris_droit_a_pension", "cci_paris_enfants",
             "retraite_forfaitaire_du_conjoint_agricole", "crpn_majoration_temporaire",
             "decote_crpn", "crpn_pension_des_navigants", "crpn_ouverture_du_droit",
-            "crpn_bonification_enfants")
+            "crpn_bonification_enfants", "cnavpl_points_d_accouchement")
 
     def __init__(self, racine: Path) -> None:
         self._fiches: dict[str, dict] = {}

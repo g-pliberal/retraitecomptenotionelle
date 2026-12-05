@@ -687,6 +687,70 @@ export function secondePartDeRco(fichesDatees, code, ligne, assiette, plafond) {
   return tauxBas * assiette;
 }
 
+/** La fiche des points du trimestre d'un accouchement, à la CNAVPL. */
+export const FICHE_DES_POINTS_D_ACCOUCHEMENT = "cnavpl_points_d_accouchement";
+
+/**
+ * LES POINTS DU TRIMESTRE D'UN ACCOUCHEMENT au régime de base des libéraux,
+ * `[régime, année, points]` : « Les femmes ayant accouché au cours d'une année
+ * civile d'affiliation [...] bénéficient de points supplémentaires au titre du
+ * trimestre civil au cours duquel survient l'accouchement » (L. 643-1,
+ * troisième alinéa), cent (D. 643-1), depuis 2004 ; depuis le décret
+ * n° 2012-138, en vigueur le 1er mars 2012 (sa notice vise les pensions prenant
+ * effet depuis le 1er avril 2010 ; le modèle le lit pour celles qui prennent
+ * effet depuis son entrée en vigueur), « sans que cette attribution puisse avoir
+ * pour effet de porter le nombre de points acquis dans le présent régime pour
+ * l'année considérée au-delà de 550 », 582 depuis 2025. Une année d'affiliation
+ * est une année où la CNAVPL crédite des points ; deux naissances du même
+ * trimestre civil n'en font qu'un. Les paramètres sont ceux de la version de
+ * la fiche que choisit la date d'effet, le plafond celui de l'année.
+ */
+export function pointsDAccouchement(fichesDatees, carriere, credits) {
+  if (carriere.sexe !== "F") {
+    return [];
+  }
+  const version = fichesDatees.versionAuxDates(FICHE_DES_POINTS_D_ACCOUCHEMENT,
+    { "liquidation.date_effet": dateDEffet(carriere) });
+  const parametres = version?.parametres ?? null;
+  if (parametres === null || !(parametres.points_par_accouchement > 0)) {
+    return [];
+  }
+  const pointsDeLAnnee = new Map();
+  for (const [code, annee, points] of credits) {
+    if (code === "cnavpl") {
+      pointsDeLAnnee.set(annee, (pointsDeLAnnee.get(annee) ?? 0.0) + points);
+    }
+  }
+  const trimestres = new Map();
+  for (const [, naissance] of carriere.naissancesDesEnfants) {
+    const annee = Number(String(naissance).slice(0, 4));
+    const trimestre = Math.floor((Number(String(naissance).slice(5, 7)) - 1) / 3);
+    if (annee >= parametres.premiere_annee && pointsDeLAnnee.has(annee)) {
+      if (!trimestres.has(annee)) {
+        trimestres.set(annee, new Set());
+      }
+      trimestres.get(annee).add(trimestre);
+    }
+  }
+  const attribues = [];
+  for (const [annee, ceux] of [...trimestres].sort(([a], [b]) => a - b)) {
+    let points = parametres.points_par_accouchement * ceux.size;
+    let plafond = null;
+    for (const ligne of parametres.plafonds_par_annee ?? []) {
+      if (annee >= ligne.depuis) {
+        plafond = ligne.points;
+      }
+    }
+    if (plafond !== null) {
+      points = Math.min(points, Math.max(0.0, plafond - pointsDeLAnnee.get(annee)));
+    }
+    if (points > 0) {
+      attribues.push(["cnavpl", annee, points]);
+    }
+  }
+  return attribues;
+}
+
 /**
  * Points que ce régime attribue sans cotisation à la liquidation, et la
  * fiabilité de la durée requise qui les conditionne : cent points par année
@@ -1447,6 +1511,13 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
       }
     }
   });
+
+  // LES POINTS DU TRIMESTRE D'UN ACCOUCHEMENT, à la CNAVPL : voir
+  // `pointsDAccouchement`.
+  for (const [code, annee, points] of pointsDAccouchement(
+    moteur.fichesDatees, carriere, credits)) {
+    crediter(code, annee, points);
+  }
 
   // LES POINTS D'INVALIDITÉ des complémentaires des artisans et des
   // commerçants : voir `pointsDInvalidite`.

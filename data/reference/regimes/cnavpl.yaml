@@ -38,9 +38,8 @@ inventaire:
     Le droit d'option de 2019 à 2023, par lequel un affilié d'avant pouvait
     rejoindre la sécurité sociale des indépendants, n'est pas porté ; ni la
     cotisation de la CNAVPL sur les revenus d'avant 1949, qui n'existait pas.
-    Les cent points que D. 643-1 attribue au trimestre d'un accouchement ne
-    le sont pas non plus : le modèle ne connaît pas la date de naissance des
-    enfants.
+    Les cent points que D. 643-1 attribue au trimestre d'un accouchement sont
+    servis depuis le 4 décembre 2026 (fiche `cnavpl_points_d_accouchement`).
 structure:
   type_calcul: points
 liquidation:
