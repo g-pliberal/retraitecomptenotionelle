@@ -1372,7 +1372,17 @@ sources:
       la règle, et le simulateur n'a pas été interrogé. Le cumul n'est pas
       modélisé (docs/limites.md, ligne
       `cumul_emploi_retraite_et_retraite_progressive`) ; reste à le balayer
-      pour lire le plafond de 2026 et le rapprocher de `ensap_pecari`.
+      pour lire le plafond de 2026 et le rapprocher de `ensap_pecari`. Deux
+      saisies le 21 novembre 2026, par Claude, sur la règle des cinq cents
+      saisies par mois : 1 500 € de pension donnent 14 124,92 € pour 2025 et
+      14 198,04 € pour 2026 ; 1 719 € avec tous les accessoires, rente
+      d'invalidité comprise, 15 074,04 € pour 2026. Le forfait de 2026 y vaut
+      8 198,04 €, la moitié de douze minimums garantis mensuels arrondis à
+      1 366,34 € ; le moteur, désormais, modélise le cumul, et retient
+      8 198,095 €, sans arrondi, la fiche F12402 8 198,10 € : moins de six
+      centimes par an, que le texte ne tranche pas. Hors des exemples.
+    budget: 2
+    saisies_hors_exemples: 2
 
   - id: cnracl_calcul_pension
     url: https://www.cnracl.retraites.fr/actif/ma-future-retraite/montant-de-ma-pension/le-calcul-de-la-pension
