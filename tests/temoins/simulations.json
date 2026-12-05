@@ -182712,31 +182712,31 @@
    },
    "aujourd_hui": {
     "actuel": {
-     "coefficient_majoration": 1.8173950144981887,
-     "fiabilite": "haute",
+     "coefficient_majoration": 1.8006591033663246,
+     "fiabilite": "estimee",
      "majoration_enfants": 0.0,
-     "mensuel_decembre_2019": 1025.2134615348648,
+     "mensuel_decembre_2019": 1015.7725412910203,
      "minimum_vieillesse": 0.0,
      "par_regime": [
       {
        "au_depart": 7899.812081599798,
-       "aujourd_hui": 14357.079092572032,
-       "coefficient": 1.8173950144981887,
-       "fiabilite": "haute",
+       "aujourd_hui": 14224.86853961595,
+       "coefficient": 1.8006591033663246,
+       "fiabilite": "estimee",
        "majoration_exceptionnelle": 0.0,
        "regime": "cci_roubaix",
        "regle": "regime_general",
        "relevement_des_exploitants": 0.0
       }
      ],
-     "pension_annuelle": 14357.079092572032,
+     "pension_annuelle": 14224.86853961595,
      "pension_hors_repartition": 0.0
     },
     "annee": 2026,
     "coefficients_notionnels": {
      "notionnel_liberal": 0.6780145346372519,
-     "notionnel_prospectif": 0.9628609685030644,
-     "notionnel_prospectif_employeur": 0.9628609685030644,
+     "notionnel_prospectif": 0.9539942359145757,
+     "notionnel_prospectif_employeur": 0.9539942359145757,
      "notionnel_retroactif": 0.6780145346372519,
      "notionnel_retroactif_employeur": 0.6780145346372519
     },
@@ -182744,8 +182744,8 @@
     "garantie_vieillesse": 8187.895836388263,
     "notionnels": {
      "notionnel_liberal": 12600.0,
-     "notionnel_prospectif": 14357.079092572032,
-     "notionnel_prospectif_employeur": 14357.079092572032,
+     "notionnel_prospectif": 14224.86853961595,
+     "notionnel_prospectif_employeur": 14224.86853961595,
      "notionnel_retroactif": 1259.3777761488436,
      "notionnel_retroactif_employeur": 4412.104163611737
     },
@@ -185983,31 +185983,31 @@
    },
    "aujourd_hui": {
     "actuel": {
-     "coefficient_majoration": 1.817395014498189,
-     "fiabilite": "haute",
+     "coefficient_majoration": 1.8215777460899556,
+     "fiabilite": "estimee",
      "majoration_enfants": 0.0,
-     "mensuel_decembre_2019": 1198.237982580965,
+     "mensuel_decembre_2019": 1200.9957252974439,
      "minimum_vieillesse": 0.0,
      "par_regime": [
       {
        "au_depart": 9233.057550037807,
-       "aujourd_hui": 16780.112760013573,
-       "coefficient": 1.8173950144981887,
-       "fiabilite": "haute",
+       "aujourd_hui": 16818.732161516717,
+       "coefficient": 1.8215777460899556,
+       "fiabilite": "estimee",
        "majoration_exceptionnelle": 0.0,
        "regime": "compagnie_generale_eaux",
        "regle": "regime_general",
        "relevement_des_exploitants": 0.0
       }
      ],
-     "pension_annuelle": 16780.112760013573,
+     "pension_annuelle": 16818.732161516717,
      "pension_hors_repartition": 0.0
     },
     "annee": 2026,
     "coefficients_notionnels": {
      "notionnel_liberal": 0.6780145346372519,
-     "notionnel_prospectif": 0.9628609685030645,
-     "notionnel_prospectif_employeur": 0.9628609685030645,
+     "notionnel_prospectif": 0.965076991414599,
+     "notionnel_prospectif_employeur": 0.965076991414599,
      "notionnel_retroactif": 0.6780145346372519,
      "notionnel_retroactif_employeur": 0.6780145346372519
     },
@@ -186015,8 +186015,8 @@
     "garantie_vieillesse": 9894.326274665123,
     "notionnels": {
      "notionnel_liberal": 12600.0,
-     "notionnel_prospectif": 16780.112760013573,
-     "notionnel_prospectif_employeur": 16780.112760013573,
+     "notionnel_prospectif": 16818.732161516717,
+     "notionnel_prospectif_employeur": 16818.732161516717,
      "notionnel_retroactif": 1212.2625536019734,
      "notionnel_retroactif_employeur": 2705.673725334877
     },
