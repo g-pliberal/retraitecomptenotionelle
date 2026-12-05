@@ -248,6 +248,12 @@ def test_les_regimes_qu_un_texte_coupe_au_jour():
                        # décrets de juin 2008, pour les pensions prenant effet
                        # à compter du 1er juillet 2008
                        "sncf", "ratp", "ieg", "opera_de_paris", "comedie_francaise",
+                       # délibération n° 96-11 AT, en vigueur le 1er février
+                       # 1996 ; arrêtés n° 1434 CM, le 1er octobre 2012, et
+                       # n° 558 CM, le 1er juin 2014 ; loi du pays n° 2012-22,
+                       # pensions entrées en jouissance après le 16 novembre
+                       # 2012 ; loi du pays n° 2019-6, le 1er juillet 2019
+                       "cps_polynesie", "cps_polynesie_tranche_b",
                        # décret n° 2008-147, en vigueur le 1er juillet 2008
                        # hors l'âge (article 2)
                        "crpcen",

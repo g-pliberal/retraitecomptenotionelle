@@ -56,6 +56,8 @@ export const DEPARTEMENTS_D_OUTRE_MER = Object.freeze({
  * art. 8). Voir le Python.
  */
 export const REGIME_DE_MAYOTTE = "cssm_mayotte";
+/** La tranche A des salariés de Polynésie française : voir `plafond_polynesie`. */
+export const REGIME_DE_POLYNESIE = "cps_polynesie";
 
 /**
  * Avant 1946, la retenue (R. 351-9, rédactions de 1985 à 2025) : les périodes
@@ -218,6 +220,15 @@ export class DonneesMacro {
      */
     this.plafond_mayotte = "plafond_mayotte" in paquet.series
       ? this._plafond(serie("plafond_mayotte"), hypotheses, "plafond_mayotte") : null;
+    /**
+     * Le plafond annuel de la tranche A des salariés de Polynésie française,
+     * depuis 1968 (`plafondDeCotisations`). Au-delà de la dernière valeur
+     * publiée, il reste gelé, comme les bornes des fichiers de régime des deux
+     * tranches : prolongé, il dépasserait le plancher gelé de la tranche B.
+     * Voir le Python.
+     */
+    this.plafond_polynesie = "plafond_polynesie" in paquet.series
+      ? serie("plafond_polynesie") : null;
     this.statutsDeMayotte = new Set(Object.entries(paquet.affiliations ?? {})
       .filter(([, profil]) => (profil.periodes ?? [])
         .some((periode) => (periode.regimes ?? []).includes(REGIME_DE_MAYOTTE)))
@@ -550,11 +561,17 @@ export class DonneesMacro {
   /**
    * Le plafond annuel des cotisations de l'année : celui de la Sécurité
    * sociale, ou, au régime des salariés de Mayotte (`mayotte`), celui de sa
-   * caisse depuis 1987. Voir `plafond_de_cotisations` du Python.
+   * caisse depuis 1987, ou, à la tranche A des salariés de Polynésie
+   * (`polynesie`), celui du territoire depuis 1968. Voir
+   * `plafond_de_cotisations` du Python.
    */
-  plafondDeCotisations(annee, mayotte = false) {
+  plafondDeCotisations(annee, mayotte = false, polynesie = false) {
     if (mayotte && this.plafond_mayotte !== null && annee >= this.plafond_mayotte.premiereAnnee) {
       return this.plafond_mayotte.valeur(annee);
+    }
+    if (polynesie && this.plafond_polynesie !== null
+      && annee >= this.plafond_polynesie.premiereAnnee) {
+      return this.plafond_polynesie.valeur(annee);
     }
     return this.plafond_securite_sociale.valeur(annee);
   }

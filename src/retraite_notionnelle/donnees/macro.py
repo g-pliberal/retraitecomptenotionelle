@@ -54,6 +54,9 @@ DEPARTEMENTS_D_OUTRE_MER = {"guadeloupe": "antilles_guyane", "guyane": "antilles
 #: statuts que le routage y porte (:attr:`DonneesMacro.statuts_de_mayotte`)
 #: valident au Smig mahorais.
 REGIME_DE_MAYOTTE = "cssm_mayotte"
+#: La tranche A des salariés de Polynésie française, dont le salaire de
+#: référence s'arrête au plafond du territoire (:attr:`DonneesMacro.plafond_polynesie`).
+REGIME_DE_POLYNESIE = "cps_polynesie"
 
 #: AVANT 1946, LA RETENUE (R. 351-9, rédactions de 1985 à 2025 ; décret
 #: n° 45-0179, article 71) : les périodes d'assurance comptent « du 1er juillet
@@ -131,6 +134,17 @@ def charger_plafond_de_mayotte(racine: Path) -> SerieAnnuelle:
                if annee < bareme.premiere_annee}
     valeurs.update({annee: bareme.brut(annee) for annee in bareme.annees()})
     return SerieAnnuelle(valeurs, "plafond_mayotte", "escalier")
+
+
+def charger_plafond_de_polynesie(racine: Path) -> SerieAnnuelle:
+    """Le plafond annuel de la tranche A de la Caisse de prévoyance sociale de
+    Polynésie française, en euros, depuis 1968 : la somme des plafonds mensuels
+    que fixent les arrêtés, à 8,38 euros les 1 000 F
+    (``legislation/cps_polynesie_plafonds.csv``, colonne ``plafond_a_annuel``).
+    Le paquet et :attr:`DonneesMacro.plafond_polynesie` la lisent tous deux d'ici."""
+    return charger_serie_annuelle(
+        racine / "reference" / "legislation" / "cps_polynesie_plafonds.csv",
+        colonne_valeur="plafond_a_annuel", nom="plafond_polynesie")
 
 
 @dataclass
@@ -855,12 +869,26 @@ class DonneesMacro:
         return self._prolonger_comme_le_plafond(
             charger_plafond_de_mayotte(self.racine), "plafond_mayotte")
 
-    def plafond_de_cotisations(self, annee: int, mayotte: bool = False) -> float:
+    @cached_property
+    def plafond_polynesie(self) -> SerieAnnuelle:
+        """Le plafond annuel de la tranche A des salariés de Polynésie française,
+        en euros, depuis 1968 (:func:`charger_plafond_de_polynesie`). Au-delà de
+        la dernière valeur publiée, il reste gelé, comme les bornes des fichiers
+        de régime des deux tranches : prolongé, il dépasserait le plancher gelé
+        de la tranche B, et la bande au-dessus compterait deux fois."""
+        return charger_plafond_de_polynesie(self.racine)
+
+    def plafond_de_cotisations(self, annee: int, mayotte: bool = False,
+                               polynesie: bool = False) -> float:
         """Le plafond annuel des cotisations de l'année, en euros : celui de la
         Sécurité sociale, ou, au régime des salariés de Mayotte (``mayotte``),
-        celui de sa caisse depuis 1987 (:attr:`plafond_mayotte`)."""
+        celui de sa caisse depuis 1987 (:attr:`plafond_mayotte`), ou, à la
+        tranche A des salariés de Polynésie (``polynesie``), celui du
+        territoire depuis 1968 (:attr:`plafond_polynesie`)."""
         if mayotte and annee >= self.plafond_mayotte.premiere_annee:
             return self.plafond_mayotte(annee)
+        if polynesie and annee >= self.plafond_polynesie.premiere_annee:
+            return self.plafond_polynesie(annee)
         return self.plafond_securite_sociale(annee)
 
     # -- grandeurs dérivées --------------------------------------------------

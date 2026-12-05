@@ -56,7 +56,8 @@ from retraite_notionnelle.donnees.chargement import (  # noqa: E402
 )
 from retraite_notionnelle.donnees.depenses import CATEGORIES_DROITS, SYSTEMES  # noqa: E402
 from retraite_notionnelle.donnees.macro import (  # noqa: E402
-    DEPARTEMENTS_D_OUTRE_MER, charger_plafond_de_mayotte, lire_smic_releve, lire_smic_releves)
+    DEPARTEMENTS_D_OUTRE_MER, charger_plafond_de_mayotte, charger_plafond_de_polynesie,
+    lire_smic_releve, lire_smic_releves)
 from retraite_notionnelle.donnees.equilibre import (  # noqa: E402
     POSTES,
     POSTES_TRANSFERTS,
@@ -231,6 +232,10 @@ def _series() -> dict:
         # qui borne le salaire annuel moyen de son régime (décret n° 87-175,
         # art. 9 ; décret n° 2003-589, art. 7).
         "plafond_mayotte": charger_plafond_de_mayotte(DONNEES),
+        # Le plafond de la tranche A de la Caisse de prévoyance sociale de
+        # Polynésie française, depuis 1968, qui borne le salaire de référence
+        # de sa pension (fiche cps_polynesie_pension_des_salaries).
+        "plafond_polynesie": charger_plafond_de_polynesie(DONNEES),
     }
     for sexe in ("H", "F"):
         for mesure in ("e60", "e65"):

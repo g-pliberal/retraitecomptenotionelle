@@ -326,27 +326,23 @@ inventaire:
     couverture: partiel
     statuts: [salarie_polynesie]
     textes:
+    - {reference: "délibération n° 67-110 du 24 août 1967 instituant un régime de retraite\
+        \ des travailleurs salariés (JOPF n° 26 N du 30 septembre 1967, p. 598) ; délibération\
+        \ n° 87-11 AT du 29 janvier 1987 portant institution d'un régime de retraite\
+        \ des travailleurs salariés de la Polynésie française, et ses rédactions jusqu'à\
+        \ la loi du pays n° 2019-6 du 1er février 2019 ; arrêté n° 993 CM du 20 juin\
+        \ 2019 — lus sur LexPol le 24 novembre 2026 (hors JORF)", id: null}
+    - {reference: "lois du pays n° 2012-22 du 16 novembre 2012 et n° 2013-26 du 9 décembre\
+        \ 2013 ; arrêtés n° 1434 CM du 24 septembre 2012, n° 558 CM et n° 559 CM du\
+        \ 2 avril 2014 ; arrêtés annuels des taux et plafonds de 1961 à 2025 (cps_polynesie_cotisations.csv)\
+        \ — lus sur LexPol le 24 novembre 2026", id: null}
     - {reference: "fiche du CLEISS « La sécurité sociale des salariés en Polynésie française\
-        \ » et fiche de cotisations 2026 (délibérations de l'assemblée de la Polynésie\
-        \ française, compétence locale, hors JORF)", id: null}
-    - {reference: "arrêté n° 1336 IT du 28 septembre 1956 portant organisation et fonctionnement\
-        \ de la caisse de prévoyance sociale ; délibération n° 67-110 AT du 24 août\
-        \ 1967 créant le régime de retraite polynésien ; délibération n° 87-11 AT du\
-        \ 29 janvier 1987 portant institution d'un régime de retraite des travailleurs\
-        \ salariés (tranche A) ; loi du pays n° 2019-6 du 1er février 2019 — cités par\
-        \ le rapport de l'assemblée de la Polynésie française du 14 août 2025 sur l'harmonisation\
-        \ des allocations familiales (hors JORF)", id: null}
-    - {reference: "rapport annuel 2020 du Conseil d'orientation et de suivi des retraites\
-        \ de la Polynésie française (service-public.pf, ARASS), tableaux « source CPS\
-        \ 2020 » des conditions d'âge et de durée par date, et tableaux 3 et 4 des paramètres\
-        \ et abattements de la réforme de 2019", id: null}
+        \ » et fiche de cotisations 2026, lues le 16 octobre 2026", id: null}
     manque: >-
-      Seuls les taux et plafonds de 2026 sont lus, projetés sur toute la période ; le
-      plafond de 269 000 FCFP par mois n'est pas une série du dépôt et le plafond national,
-      plus haut, tient lieu. La montée en charge de 2020 à 2023 n'est lue que dans le
-      rapport du Conseil d'orientation et de suivi des retraites, et les abattements
-      de la réforme de 2019 — 1,5 % par trimestre avant l'âge légal, 0,5 % par trimestre
-      manquant à la durée, jusqu'à 65 ans — ne sont pas portés.
+      Le salaire de référence du droit — cinq dernières années, puis 60, 120 et 180
+      meilleurs mois de fenêtres glissantes, en francs courants — n'a pas de valeur
+      au catalogue ; la bonification au-delà de la durée, le départ anticipé dès 57
+      ans (2019) et la majoration d'avant 1987 ne sont pas portés.
 
   - code: cps_polynesie_tranche_b
     nom: >-
@@ -355,7 +351,7 @@ inventaire:
     famille: base_prive
     population: >-
       Salariés de Polynésie française au-dessus du plafond de la tranche A
-    creation: 1995
+    creation: 1996
     fermeture: null
     extinction: null
     succede_a: []
@@ -364,17 +360,19 @@ inventaire:
     couverture: partiel
     statuts: [salarie_polynesie]
     textes:
+    - {reference: "délibération n° 95-180 AT du 26 octobre 1995 portant institution\
+        \ d'un régime de retraite tranche B (JOPF du 9 novembre 1995), et ses rédactions\
+        \ jusqu'à la loi du pays n° 2019-6 ; délibérations n° 96-37, 97-68 et 99-192\
+        \ ; arrêtés n° 2048 CM du 24 décembre 2014 et n° 993 CM du 20 juin 2019 — lus\
+        \ sur LexPol le 24 novembre 2026 (hors JORF)", id: null}
     - {reference: "fiche du CLEISS « La sécurité sociale des salariés en Polynésie française\
-        \ » (points de la tranche B : salaire minimum horaire de référence 1 024,74\
-        \ FCFP, point à 20,49 FCFP)", id: null}
-    - {reference: "délibération n° 95-180 AT du 26 octobre 1995 instituant un régime\
-        \ de retraite tranche B au profit des ressortissants du régime général des salariés,\
-        \ citée par le rapport de l'assemblée de la Polynésie française du 14 août 2025\
-        \ (hors JORF)", id: null}
+        \ » (salaire horaire de référence 1 024,74 F CFP depuis le 1er mai 2024, point\
+        \ à 20,49 F CFP)", id: null}
     manque: >-
-      La tranche 269 000-525 000 FCFP est écrite comme la tranche entre un et deux plafonds
-      nationaux, la borne la plus proche du catalogue ; le barème de 2026 est projeté
-      sur toute la période, depuis la délibération de 1995 qui institue la tranche.
+      Le salaire horaire de référence de 1996 à 2023, qui fait le prix et la valeur
+      du point, n'est publié nulle part ; le moteur convertit donc les cotisations au
+      rendement de 2026, à taux constant. Le départ anticipé d'avant 2019 et celui de
+      57 ans depuis ne sont pas portés.
 
   - code: cafat_nouvelle_caledonie
     nom: >-

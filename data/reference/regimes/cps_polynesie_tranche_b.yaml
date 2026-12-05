@@ -6,15 +6,16 @@ famille: base_prive
 etage: base
 source_id: sites_institutionnels
 fiabilite: estimee
-creation: 1995
+creation: 1996
 fermeture: null
 extinction: null
 succede_a: []
 integre_dans: null
 population: >-
   Salariés de Polynésie française dont le salaire dépasse le plafond de la
-  tranche A : des points sur la fraction comprise entre 269 000 et 525 000
-  FCFP par mois (2026).
+  tranche A : depuis le 1er janvier 1996, des points sur la fraction comprise
+  entre les plafonds des tranches A et B (269 000 et 525 000 F CFP par mois en
+  2026), deux pour cent du salaire de la tranche par année.
 hors_repartition: false
 inventaire:
   section: prive_base
@@ -24,189 +25,508 @@ inventaire:
   couverture: partiel
   statuts: [salarie_polynesie]
   textes:
-    - {reference: "fiche du CLEISS « La sécurité sociale des salariés en Polynésie française » (points de la tranche B : salaire minimum horaire de référence 1 024,74 FCFP, point à 20,49 FCFP)", id: null}
-    - {reference: "délibération n° 95-180 AT du 26 octobre 1995 instituant un régime de retraite tranche B au profit des ressortissants du régime général des salariés, citée par le rapport de l'assemblée de la Polynésie française du 14 août 2025 (hors JORF)", id: null}
+    - {reference: "délibération n° 95-180 AT du 26 octobre 1995 portant institution d'un régime de retraite tranche B (JOPF du 9 novembre 1995), et ses rédactions jusqu'à la loi du pays n° 2019-6 ; délibérations n° 96-37, 97-68 et 99-192 ; arrêtés n° 2048 CM du 24 décembre 2014 et n° 993 CM du 20 juin 2019 — lus sur LexPol le 24 novembre 2026 (hors JORF)", id: null}
+    - {reference: "fiche du CLEISS « La sécurité sociale des salariés en Polynésie française » (salaire horaire de référence 1 024,74 F CFP depuis le 1er mai 2024, point à 20,49 F CFP)", id: null}
   manque: >-
-    La tranche 269 000-525 000 FCFP est écrite comme la tranche entre un et
-    deux plafonds nationaux, la borne la plus proche du catalogue ; le
-    barème de 2026 est projeté sur toute la période, depuis la délibération
-    de 1995 qui institue la tranche.
+    Le salaire horaire de référence de 1996 à 2023, qui fait le prix et la
+    valeur du point, n'est publié nulle part ; le moteur convertit donc les
+    cotisations au rendement de 2026, à taux constant. Le départ anticipé
+    d'avant 2019 et celui de 57 ans depuis ne sont pas portés.
 structure:
   type_calcul: points
 liquidation:
-  - du: 1995-01-01
-    au: 2020-01-01
+  - du: 1996-01-01
+    au: 2012-11-17
     age_ouverture: 60
+    age_ouverture_services: 50
+    services_ouverture_annees: 5
     age_taux_plein: 60
-    duree_requise_trimestres: null
+    duree_requise_trimestres: 140
     taux_plein: 1.0
     salaire_reference: carriere_entiere
-    decote_par_trimestre: null
+    decote_par_trimestre: 0.0025
+    decote_trimestres_maximum: null
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion]
     notes: >-
-      SOURCE : fiches du CLEISS (voir `cps_polynesie`). COTISATION 2026
-      : « vieillesse tranche B : 11,62 % [employeur], 5,81 % [salarié],
-      entre 269 000 FCFP et 525 000 FCFP » par mois — 0,69 à 1,35
-      plafond national, la fiche prend la tranche entre un et deux
-      plafonds, la borne la plus proche du catalogue. POINTS : « le
-      total des points est obtenu en divisant le salaire annuel par le
-      salaire minimum horaire de référence (1 024,74 FCFP depuis le 1er
-      mai 2024) » et « la valeur du point s'obtient en multipliant 1
-      024,74 FCFP par 2 % soit 20,49 FCFP », pension « (total des points
-      × valeur du point) / 12 » : deux pour cent du salaire de la
-      tranche par année, soit 11,5 centimes de rente par euro cotisé à
-      17,43 %, dans `rendements_points.csv`. Année de création prise à
-      1995, date de la tranche B selon le rapport 2020 du Conseil
-      d'orientation et de suivi des retraites polynésien ; niveau
-      `estimee`. AVANT 2020, l'âge de la tranche B n'est pas lu : la
-      fiche lui prête celui de la tranche A, 60 ans, au lieu des 62 ans
-      qu'elle portait.
+      FICHE cps_polynesie_pension_de_tranche_b, versions tranche_b_de_1996,
+      salaires_de_la_tranche_de_1997, salaires_declares_de_1999 et
+      abattement_de_2_pour_cent_de_2015 : délibération n° 95-180 AT du 26 octobre
+      1995, art. 1er, 2, 5, 10 à 18, et ses rédactions de 1996, 1997 et 1999 ; arrêté
+      n° 2048 CM du 24 décembre 2014. Des points depuis le 1er janvier 1996 : le
+      salaire de la tranche divisé par le salaire horaire de référence ; le point vaut
+      2 % de ce salaire ; pension à 60 ans, ou avec 35 années, sans abattement ; par
+      anticipation, « avec la pension de base » et cinq années de cotisation, un
+      abattement de 0,25 % par trimestre manquant pour 60 ans (art. 2) : l'âge du
+      départ anticipé de la tranche A (50 ans), cinq années de tranche B, le plus
+      petit des trimestres manquant pour l'âge et pour les 35 années. NON PORTÉ : le
+      rachat des années 1968-1995, que le texte ouvre, et la validation des périodes
+      assimilées ; le taux de 0,25 % que l'arrêté n° 2048 CM garde à titre
+      transitoire. L'année de création est 1996, non 1995 : la délibération, publiée
+      le 9 novembre 1995, institue le régime « à compter du 1er janvier 1996 ».
+  - du: 2012-11-17
+    au: 2013-01-01
+    age_ouverture: 60
+    age_ouverture_services: 52
+    services_ouverture_annees: 5
+    age_taux_plein: 60
+    duree_requise_trimestres: 140
+    taux_plein: 1.0
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: 0.0025
+    decote_trimestres_maximum: null
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [reversion]
+    notes: >-
+      FICHE cps_polynesie_pension_de_tranche_b, versions tranche_b_de_1996,
+      salaires_de_la_tranche_de_1997, salaires_declares_de_1999 et
+      abattement_de_2_pour_cent_de_2015 : délibération n° 95-180 AT du 26 octobre
+      1995, art. 1er, 2, 5, 10 à 18, et ses rédactions de 1996, 1997 et 1999 ; arrêté
+      n° 2048 CM du 24 décembre 2014. Des points depuis le 1er janvier 1996 : le
+      salaire de la tranche divisé par le salaire horaire de référence ; le point vaut
+      2 % de ce salaire ; pension à 60 ans, ou avec 35 années, sans abattement ; par
+      anticipation, « avec la pension de base » et cinq années de cotisation, un
+      abattement de 0,25 % par trimestre manquant pour 60 ans (art. 2) : l'âge du
+      départ anticipé de la tranche A (52 ans), cinq années de tranche B, le plus
+      petit des trimestres manquant pour l'âge et pour les 35 années. NON PORTÉ : le
+      rachat des années 1968-1995, que le texte ouvre, et la validation des périodes
+      assimilées ; le taux de 0,25 % que l'arrêté n° 2048 CM garde à titre
+      transitoire. L'année de création est 1996, non 1995 : la délibération, publiée
+      le 9 novembre 1995, institue le régime « à compter du 1er janvier 1996 ».
+  - du: 2013-01-01
+    au: 2014-01-01
+    age_ouverture: 60
+    age_ouverture_services: 52.5
+    services_ouverture_annees: 5
+    age_taux_plein: 60
+    duree_requise_trimestres: 140
+    taux_plein: 1.0
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: 0.0025
+    decote_trimestres_maximum: null
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [reversion]
+    notes: >-
+      FICHE cps_polynesie_pension_de_tranche_b, versions tranche_b_de_1996,
+      salaires_de_la_tranche_de_1997, salaires_declares_de_1999 et
+      abattement_de_2_pour_cent_de_2015 : délibération n° 95-180 AT du 26 octobre
+      1995, art. 1er, 2, 5, 10 à 18, et ses rédactions de 1996, 1997 et 1999 ; arrêté
+      n° 2048 CM du 24 décembre 2014. Des points depuis le 1er janvier 1996 : le
+      salaire de la tranche divisé par le salaire horaire de référence ; le point vaut
+      2 % de ce salaire ; pension à 60 ans, ou avec 35 années, sans abattement ; par
+      anticipation, « avec la pension de base » et cinq années de cotisation, un
+      abattement de 0,25 % par trimestre manquant pour 60 ans (art. 2) : l'âge du
+      départ anticipé de la tranche A (52 ans et demi), cinq années de tranche B, le
+      plus petit des trimestres manquant pour l'âge et pour les 35 années. NON PORTÉ :
+      le rachat des années 1968-1995, que le texte ouvre, et la validation des
+      périodes assimilées ; le taux de 0,25 % que l'arrêté n° 2048 CM garde à titre
+      transitoire. L'année de création est 1996, non 1995 : la délibération, publiée
+      le 9 novembre 1995, institue le régime « à compter du 1er janvier 1996 ».
+  - du: 2014-01-01
+    au: 2015-01-01
+    age_ouverture: 60
+    age_ouverture_services: 53
+    services_ouverture_annees: 5
+    age_taux_plein: 60
+    duree_requise_trimestres: 140
+    taux_plein: 1.0
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: 0.0025
+    decote_trimestres_maximum: null
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [reversion]
+    notes: >-
+      FICHE cps_polynesie_pension_de_tranche_b, versions tranche_b_de_1996,
+      salaires_de_la_tranche_de_1997, salaires_declares_de_1999 et
+      abattement_de_2_pour_cent_de_2015 : délibération n° 95-180 AT du 26 octobre
+      1995, art. 1er, 2, 5, 10 à 18, et ses rédactions de 1996, 1997 et 1999 ; arrêté
+      n° 2048 CM du 24 décembre 2014. Des points depuis le 1er janvier 1996 : le
+      salaire de la tranche divisé par le salaire horaire de référence ; le point vaut
+      2 % de ce salaire ; pension à 60 ans, ou avec 35 années, sans abattement ; par
+      anticipation, « avec la pension de base » et cinq années de cotisation, un
+      abattement de 0,25 % par trimestre manquant pour 60 ans (art. 2) : l'âge du
+      départ anticipé de la tranche A (53 ans), cinq années de tranche B, le plus
+      petit des trimestres manquant pour l'âge et pour les 35 années. NON PORTÉ : le
+      rachat des années 1968-1995, que le texte ouvre, et la validation des périodes
+      assimilées ; le taux de 0,25 % que l'arrêté n° 2048 CM garde à titre
+      transitoire. L'année de création est 1996, non 1995 : la délibération, publiée
+      le 9 novembre 1995, institue le régime « à compter du 1er janvier 1996 ».
+  - du: 2015-01-01
+    au: 2016-01-01
+    age_ouverture: 60
+    age_ouverture_services: 53.5
+    services_ouverture_annees: 5
+    age_taux_plein: 60
+    duree_requise_trimestres: 140
+    taux_plein: 1.0
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: 0.02
+    decote_trimestres_maximum: null
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [reversion]
+    notes: >-
+      FICHE cps_polynesie_pension_de_tranche_b, versions tranche_b_de_1996,
+      salaires_de_la_tranche_de_1997, salaires_declares_de_1999 et
+      abattement_de_2_pour_cent_de_2015 : délibération n° 95-180 AT du 26 octobre
+      1995, art. 1er, 2, 5, 10 à 18, et ses rédactions de 1996, 1997 et 1999 ; arrêté
+      n° 2048 CM du 24 décembre 2014. Des points depuis le 1er janvier 1996 : le
+      salaire de la tranche divisé par le salaire horaire de référence ; le point vaut
+      2 % de ce salaire ; pension à 60 ans, ou avec 35 années, sans abattement ; par
+      anticipation, « avec la pension de base » et cinq années de cotisation, un
+      abattement de 2 % par trimestre manquant pour 60 ans (art. 2) : l'âge du départ
+      anticipé de la tranche A (53 ans et demi), cinq années de tranche B, le plus
+      petit des trimestres manquant pour l'âge et pour les 35 années. NON PORTÉ : le
+      rachat des années 1968-1995, que le texte ouvre, et la validation des périodes
+      assimilées ; le taux de 0,25 % que l'arrêté n° 2048 CM garde à titre
+      transitoire. L'année de création est 1996, non 1995 : la délibération, publiée
+      le 9 novembre 1995, institue le régime « à compter du 1er janvier 1996 ».
+  - du: 2016-01-01
+    au: 2017-01-01
+    age_ouverture: 60
+    age_ouverture_services: 54
+    services_ouverture_annees: 5
+    age_taux_plein: 60
+    duree_requise_trimestres: 140
+    taux_plein: 1.0
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: 0.02
+    decote_trimestres_maximum: null
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [reversion]
+    notes: >-
+      FICHE cps_polynesie_pension_de_tranche_b, versions tranche_b_de_1996,
+      salaires_de_la_tranche_de_1997, salaires_declares_de_1999 et
+      abattement_de_2_pour_cent_de_2015 : délibération n° 95-180 AT du 26 octobre
+      1995, art. 1er, 2, 5, 10 à 18, et ses rédactions de 1996, 1997 et 1999 ; arrêté
+      n° 2048 CM du 24 décembre 2014. Des points depuis le 1er janvier 1996 : le
+      salaire de la tranche divisé par le salaire horaire de référence ; le point vaut
+      2 % de ce salaire ; pension à 60 ans, ou avec 35 années, sans abattement ; par
+      anticipation, « avec la pension de base » et cinq années de cotisation, un
+      abattement de 2 % par trimestre manquant pour 60 ans (art. 2) : l'âge du départ
+      anticipé de la tranche A (54 ans), cinq années de tranche B, le plus petit des
+      trimestres manquant pour l'âge et pour les 35 années. NON PORTÉ : le rachat des
+      années 1968-1995, que le texte ouvre, et la validation des périodes assimilées ;
+      le taux de 0,25 % que l'arrêté n° 2048 CM garde à titre transitoire. L'année de
+      création est 1996, non 1995 : la délibération, publiée le 9 novembre 1995,
+      institue le régime « à compter du 1er janvier 1996 ».
+  - du: 2017-01-01
+    au: 2018-01-01
+    age_ouverture: 60
+    age_ouverture_services: 54.5
+    services_ouverture_annees: 5
+    age_taux_plein: 60
+    duree_requise_trimestres: 140
+    taux_plein: 1.0
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: 0.02
+    decote_trimestres_maximum: null
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [reversion]
+    notes: >-
+      FICHE cps_polynesie_pension_de_tranche_b, versions tranche_b_de_1996,
+      salaires_de_la_tranche_de_1997, salaires_declares_de_1999 et
+      abattement_de_2_pour_cent_de_2015 : délibération n° 95-180 AT du 26 octobre
+      1995, art. 1er, 2, 5, 10 à 18, et ses rédactions de 1996, 1997 et 1999 ; arrêté
+      n° 2048 CM du 24 décembre 2014. Des points depuis le 1er janvier 1996 : le
+      salaire de la tranche divisé par le salaire horaire de référence ; le point vaut
+      2 % de ce salaire ; pension à 60 ans, ou avec 35 années, sans abattement ; par
+      anticipation, « avec la pension de base » et cinq années de cotisation, un
+      abattement de 2 % par trimestre manquant pour 60 ans (art. 2) : l'âge du départ
+      anticipé de la tranche A (54 ans et demi), cinq années de tranche B, le plus
+      petit des trimestres manquant pour l'âge et pour les 35 années. NON PORTÉ : le
+      rachat des années 1968-1995, que le texte ouvre, et la validation des périodes
+      assimilées ; le taux de 0,25 % que l'arrêté n° 2048 CM garde à titre
+      transitoire. L'année de création est 1996, non 1995 : la délibération, publiée
+      le 9 novembre 1995, institue le régime « à compter du 1er janvier 1996 ».
+  - du: 2018-01-01
+    au: 2019-07-01
+    age_ouverture: 60
+    age_ouverture_services: 55
+    services_ouverture_annees: 5
+    age_taux_plein: 60
+    duree_requise_trimestres: 140
+    taux_plein: 1.0
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: 0.02
+    decote_trimestres_maximum: null
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [reversion]
+    notes: >-
+      FICHE cps_polynesie_pension_de_tranche_b, versions tranche_b_de_1996,
+      salaires_de_la_tranche_de_1997, salaires_declares_de_1999 et
+      abattement_de_2_pour_cent_de_2015 : délibération n° 95-180 AT du 26 octobre
+      1995, art. 1er, 2, 5, 10 à 18, et ses rédactions de 1996, 1997 et 1999 ; arrêté
+      n° 2048 CM du 24 décembre 2014. Des points depuis le 1er janvier 1996 : le
+      salaire de la tranche divisé par le salaire horaire de référence ; le point vaut
+      2 % de ce salaire ; pension à 60 ans, ou avec 35 années, sans abattement ; par
+      anticipation, « avec la pension de base » et cinq années de cotisation, un
+      abattement de 2 % par trimestre manquant pour 60 ans (art. 2) : l'âge du départ
+      anticipé de la tranche A (55 ans), cinq années de tranche B, le plus petit des
+      trimestres manquant pour l'âge et pour les 35 années. NON PORTÉ : le rachat des
+      années 1968-1995, que le texte ouvre, et la validation des périodes assimilées ;
+      le taux de 0,25 % que l'arrêté n° 2048 CM garde à titre transitoire. L'année de
+      création est 1996, non 1995 : la délibération, publiée le 9 novembre 1995,
+      institue le régime « à compter du 1er janvier 1996 ».
+  - du: 2019-07-01
+    au: 2020-01-01
+    age_ouverture: 60
+    age_taux_plein: 65
+    duree_requise_trimestres: 140
+    taux_plein: 1.0
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: 0.005
+    decote_par_la_duree_seule: cps_polynesie_pension_de_tranche_b
+    decote_trimestres_maximum: 60
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [reversion]
+    textes:
+      decote_par_la_duree_seule: {id: "https://lexpol.cloud.pf/LexpolAfficheTexte.php?texte=535958", depuis: "2019-07-01"}
+    notes: >-
+      FICHE cps_polynesie_pension_de_tranche_b, version loi_du_pays_de_2019 :
+      délibération n° 95-180 AT, art. 5, 18 et 20, rédaction de la loi du pays
+      n° 2019-6, art. LP 45 à LP 55, et arrêté n° 993 CM du 20 juin 2019, art. 18 à
+      21, 35 et 37. Les conditions de la tranche A : l'âge légal ouvre la pension ;
+      sans la durée suffisante, 0,5 % d'abattement par trimestre manquant, 30 % au
+      plus (art. 20), levé à 65 ans ; 60 ans et 140 trimestres en 2019. La durée ne
+      fait que l'abattement : la pension en points n'a pas de prorata. NON PORTÉ : le
+      départ anticipé dès 57 ans, abattu pour l'âge.
   - du: 2020-01-01
     au: 2021-01-01
     age_ouverture: 60.5
-    age_taux_plein: 60.5
-    duree_requise_trimestres: null
+    age_taux_plein: 65
+    duree_requise_trimestres: 143
     taux_plein: 1.0
     salaire_reference: carriere_entiere
-    decote_par_trimestre: null
+    decote_par_trimestre: 0.005
+    decote_par_la_duree_seule: cps_polynesie_pension_de_tranche_b
+    decote_trimestres_maximum: 60
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion]
     notes: >-
-      SOURCE : fiches du CLEISS (voir `cps_polynesie`). COTISATION 2026
-      : « vieillesse tranche B : 11,62 % [employeur], 5,81 % [salarié],
-      entre 269 000 FCFP et 525 000 FCFP » par mois — 0,69 à 1,35
-      plafond national, la fiche prend la tranche entre un et deux
-      plafonds, la borne la plus proche du catalogue. POINTS : « le
-      total des points est obtenu en divisant le salaire annuel par le
-      salaire minimum horaire de référence (1 024,74 FCFP depuis le 1er
-      mai 2024) » et « la valeur du point s'obtient en multipliant 1
-      024,74 FCFP par 2 % soit 20,49 FCFP », pension « (total des points
-      × valeur du point) / 12 » : deux pour cent du salaire de la
-      tranche par année, soit 11,5 centimes de rente par euro cotisé à
-      17,43 %, dans `rendements_points.csv`. Année de création prise à
-      1995, date de la tranche B selon le rapport 2020 du Conseil
-      d'orientation et de suivi des retraites polynésien ; niveau
-      `estimee`. ÂGE À L'ANNÉE DU DÉPART, comme la tranche A : « les
-      conditions du départ en retraite tranche B (âge, durée
-      d'assurance, etc…) sont identiques en tranche A et B depuis la
-      réforme adoptée par la LP n° 2019-6 » (même rapport, § 3.5.2) — 60
-      ans et 6 mois en 2020, 61 ans en 2021, 61 ans et 6 mois en 2022,
-      62 ans depuis 2023. La fiche portait 62 ans depuis 1995.
+      FICHE cps_polynesie_pension_de_tranche_b, version montee_de_la_loi_de_2019 :
+      délibération n° 95-180 AT, art. 5, 18 et 20, rédaction de la loi du pays
+      n° 2019-6, art. LP 45 à LP 55, et arrêté n° 993 CM du 20 juin 2019, art. 18 à
+      21, 35 et 37. Les conditions de la tranche A : l'âge légal ouvre la pension ;
+      sans la durée suffisante, 0,5 % d'abattement par trimestre manquant, 30 % au
+      plus (art. 20), levé à 65 ans ; 60 ans et demi et 143 trimestres en 2020. La
+      durée ne fait que l'abattement : la pension en points n'a pas de prorata. NON
+      PORTÉ : le départ anticipé dès 57 ans, abattu pour l'âge.
   - du: 2021-01-01
     au: 2022-01-01
     age_ouverture: 61
-    age_taux_plein: 61
-    duree_requise_trimestres: null
+    age_taux_plein: 65
+    duree_requise_trimestres: 146
     taux_plein: 1.0
     salaire_reference: carriere_entiere
-    decote_par_trimestre: null
+    decote_par_trimestre: 0.005
+    decote_par_la_duree_seule: cps_polynesie_pension_de_tranche_b
+    decote_trimestres_maximum: 60
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion]
     notes: >-
-      SOURCE : fiches du CLEISS (voir `cps_polynesie`). COTISATION 2026
-      : « vieillesse tranche B : 11,62 % [employeur], 5,81 % [salarié],
-      entre 269 000 FCFP et 525 000 FCFP » par mois — 0,69 à 1,35
-      plafond national, la fiche prend la tranche entre un et deux
-      plafonds, la borne la plus proche du catalogue. POINTS : « le
-      total des points est obtenu en divisant le salaire annuel par le
-      salaire minimum horaire de référence (1 024,74 FCFP depuis le 1er
-      mai 2024) » et « la valeur du point s'obtient en multipliant 1
-      024,74 FCFP par 2 % soit 20,49 FCFP », pension « (total des points
-      × valeur du point) / 12 » : deux pour cent du salaire de la
-      tranche par année, soit 11,5 centimes de rente par euro cotisé à
-      17,43 %, dans `rendements_points.csv`. Année de création prise à
-      1995, date de la tranche B selon le rapport 2020 du Conseil
-      d'orientation et de suivi des retraites polynésien ; niveau
-      `estimee`. ÂGE À L'ANNÉE DU DÉPART, comme la tranche A : « les
-      conditions du départ en retraite tranche B (âge, durée
-      d'assurance, etc…) sont identiques en tranche A et B depuis la
-      réforme adoptée par la LP n° 2019-6 » (même rapport, § 3.5.2) — 60
-      ans et 6 mois en 2020, 61 ans en 2021, 61 ans et 6 mois en 2022,
-      62 ans depuis 2023. La fiche portait 62 ans depuis 1995.
+      FICHE cps_polynesie_pension_de_tranche_b, version montee_de_la_loi_de_2019 :
+      délibération n° 95-180 AT, art. 5, 18 et 20, rédaction de la loi du pays
+      n° 2019-6, art. LP 45 à LP 55, et arrêté n° 993 CM du 20 juin 2019, art. 18 à
+      21, 35 et 37. Les conditions de la tranche A : l'âge légal ouvre la pension ;
+      sans la durée suffisante, 0,5 % d'abattement par trimestre manquant, 30 % au
+      plus (art. 20), levé à 65 ans ; 61 ans et 146 trimestres en 2021. La durée ne
+      fait que l'abattement : la pension en points n'a pas de prorata. NON PORTÉ : le
+      départ anticipé dès 57 ans, abattu pour l'âge.
   - du: 2022-01-01
     au: 2023-01-01
     age_ouverture: 61.5
-    age_taux_plein: 61.5
-    duree_requise_trimestres: null
+    age_taux_plein: 65
+    duree_requise_trimestres: 149
     taux_plein: 1.0
     salaire_reference: carriere_entiere
-    decote_par_trimestre: null
+    decote_par_trimestre: 0.005
+    decote_par_la_duree_seule: cps_polynesie_pension_de_tranche_b
+    decote_trimestres_maximum: 60
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion]
     notes: >-
-      SOURCE : fiches du CLEISS (voir `cps_polynesie`). COTISATION 2026
-      : « vieillesse tranche B : 11,62 % [employeur], 5,81 % [salarié],
-      entre 269 000 FCFP et 525 000 FCFP » par mois — 0,69 à 1,35
-      plafond national, la fiche prend la tranche entre un et deux
-      plafonds, la borne la plus proche du catalogue. POINTS : « le
-      total des points est obtenu en divisant le salaire annuel par le
-      salaire minimum horaire de référence (1 024,74 FCFP depuis le 1er
-      mai 2024) » et « la valeur du point s'obtient en multipliant 1
-      024,74 FCFP par 2 % soit 20,49 FCFP », pension « (total des points
-      × valeur du point) / 12 » : deux pour cent du salaire de la
-      tranche par année, soit 11,5 centimes de rente par euro cotisé à
-      17,43 %, dans `rendements_points.csv`. Année de création prise à
-      1995, date de la tranche B selon le rapport 2020 du Conseil
-      d'orientation et de suivi des retraites polynésien ; niveau
-      `estimee`. ÂGE À L'ANNÉE DU DÉPART, comme la tranche A : « les
-      conditions du départ en retraite tranche B (âge, durée
-      d'assurance, etc…) sont identiques en tranche A et B depuis la
-      réforme adoptée par la LP n° 2019-6 » (même rapport, § 3.5.2) — 60
-      ans et 6 mois en 2020, 61 ans en 2021, 61 ans et 6 mois en 2022,
-      62 ans depuis 2023. La fiche portait 62 ans depuis 1995.
+      FICHE cps_polynesie_pension_de_tranche_b, version montee_de_la_loi_de_2019 :
+      délibération n° 95-180 AT, art. 5, 18 et 20, rédaction de la loi du pays
+      n° 2019-6, art. LP 45 à LP 55, et arrêté n° 993 CM du 20 juin 2019, art. 18 à
+      21, 35 et 37. Les conditions de la tranche A : l'âge légal ouvre la pension ;
+      sans la durée suffisante, 0,5 % d'abattement par trimestre manquant, 30 % au
+      plus (art. 20), levé à 65 ans ; 61 ans et demi et 149 trimestres en 2022. La
+      durée ne fait que l'abattement : la pension en points n'a pas de prorata. NON
+      PORTÉ : le départ anticipé dès 57 ans, abattu pour l'âge.
   - du: 2023-01-01
     age_ouverture: 62
-    age_taux_plein: 62
-    duree_requise_trimestres: null
+    age_taux_plein: 65
+    duree_requise_trimestres: 152
     taux_plein: 1.0
     salaire_reference: carriere_entiere
-    decote_par_trimestre: null
+    decote_par_trimestre: 0.005
+    decote_par_la_duree_seule: cps_polynesie_pension_de_tranche_b
+    decote_trimestres_maximum: 60
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion]
     notes: >-
-      SOURCE : fiches du CLEISS (voir `cps_polynesie`). COTISATION 2026
-      : « vieillesse tranche B : 11,62 % [employeur], 5,81 % [salarié],
-      entre 269 000 FCFP et 525 000 FCFP » par mois — 0,69 à 1,35
-      plafond national, la fiche prend la tranche entre un et deux
-      plafonds, la borne la plus proche du catalogue. POINTS : « le
-      total des points est obtenu en divisant le salaire annuel par le
-      salaire minimum horaire de référence (1 024,74 FCFP depuis le 1er
-      mai 2024) » et « la valeur du point s'obtient en multipliant 1
-      024,74 FCFP par 2 % soit 20,49 FCFP », pension « (total des points
-      × valeur du point) / 12 » : deux pour cent du salaire de la
-      tranche par année, soit 11,5 centimes de rente par euro cotisé à
-      17,43 %, dans `rendements_points.csv`. Année de création prise à
-      1995, date de la tranche B selon le rapport 2020 du Conseil
-      d'orientation et de suivi des retraites polynésien ; niveau
-      `estimee`. ÂGE À L'ANNÉE DU DÉPART, comme la tranche A : « les
-      conditions du départ en retraite tranche B (âge, durée
-      d'assurance, etc…) sont identiques en tranche A et B depuis la
-      réforme adoptée par la LP n° 2019-6 » (même rapport, § 3.5.2) — 60
-      ans et 6 mois en 2020, 61 ans en 2021, 61 ans et 6 mois en 2022,
-      62 ans depuis 2023. La fiche portait 62 ans depuis 1995.
+      FICHE cps_polynesie_pension_de_tranche_b, version montee_de_la_loi_de_2019 :
+      délibération n° 95-180 AT, art. 5, 18 et 20, rédaction de la loi du pays
+      n° 2019-6, art. LP 45 à LP 55, et arrêté n° 993 CM du 20 juin 2019, art. 18 à
+      21, 35 et 37. Les conditions de la tranche A : l'âge légal ouvre la pension ;
+      sans la durée suffisante, 0,5 % d'abattement par trimestre manquant, 30 % au
+      plus (art. 20), levé à 65 ans ; 62 ans et 152 trimestres depuis 2023. La durée
+      ne fait que l'abattement : la pension en points n'a pas de prorata. NON PORTÉ :
+      le départ anticipé dès 57 ans, abattu pour l'âge.
 cotisation:
-  - du: 1995-01-01
+  - du: 1996-01-01
     au: 2020-01-01
     assiette: tranche_1_2_pass
     taux_cotisation_retraite: 0.1743
     part_salariale: 0.3333
+    borne_basse_par_annee:
+      1996: 21922.08
+      1997: 22123.20
+      1998: 22223.76
+      1999: 22626.00
+      2000: 22827.12
+      2001: 23028.24
+      2002: 23028.24
+      2003: 23430.48
+      2004: 23832.72
+      2005: 23832.72
+      2006: 24134.40
+      2007: 24134.40
+      2008: 24436.08
+      2009: 24737.76
+      2010: 24737.76
+      2011: 24737.76
+      2012: 24737.76
+      2013: 24737.76
+      2014: 25542.24
+      2015: 25642.80
+      2016: 25743.36
+      2017: 25843.92
+      2018: 25944.48
+      2019: 26045.04
+    borne_haute_par_annee:
+      1996: 43844.16
+      1997: 44246.40
+      1998: 44447.52
+      1999: 45252.00
+      2000: 45654.24
+      2001: 46056.48
+      2002: 46056.48
+      2003: 46860.96
+      2004: 47665.44
+      2005: 47665.44
+      2006: 48268.80
+      2007: 48268.80
+      2008: 48872.16
+      2009: 49475.52
+      2010: 49475.52
+      2011: 49475.52
+      2012: 49475.52
+      2013: 49475.52
+      2014: 51084.48
+      2015: 51285.60
+      2016: 51486.72
+      2017: 51687.84
+      2018: 51888.96
+      2019: 52090.08
+    notes: >-
+      FICHE cps_polynesie_cotisation_vieillesse : la tranche B court du plafond de la
+      tranche A à celui de la tranche B, fixés chaque année par arrêté en francs CFP
+      (cps_polynesie_cotisations.csv), écrits ici en euros à 8,38 euros les 1 000 F
+      CFP, par année pleine. LE TAUX reste celui de 2016 à 2026, 17,43 % : le moteur
+      convertit ces cotisations en rente au rendement de l'année de liquidation
+      (rendements_points.csv), et leurs taux historiques — 3,21 % en 1996 — n'y
+      entreront qu'avec la série du point, prix d'achat et valeur de service (fiche
+      cps_polynesie_pension_de_tranche_b, approximations).
   - du: 2020-01-01
     au: 2021-01-01
     assiette: tranche_1_2_pass
     taux_cotisation_retraite: 0.1743
     part_salariale: 0.3333
+    borne_basse_par_annee:
+      2020: 26547.84
+    borne_haute_par_annee:
+      2020: 52291.20
+    notes: >-
+      arrêté n° 2845 CM du 13 décembre 2019 : 17,43 %, de 264 000 à 520 000 F CFP par
+      mois
   - du: 2021-01-01
     au: 2022-01-01
     assiette: tranche_1_2_pass
     taux_cotisation_retraite: 0.1743
     part_salariale: 0.3333
+    borne_basse_par_annee:
+      2021: 26547.84
+    borne_haute_par_annee:
+      2021: 52291.20
+    notes: >-
+      arrêté n° 2218 CM du 4 décembre 2020 : 17,43 %, de 264 000 à 520 000 F CFP par
+      mois
   - du: 2022-01-01
     au: 2023-01-01
     assiette: tranche_1_2_pass
     taux_cotisation_retraite: 0.1743
     part_salariale: 0.3333
+    borne_basse_par_annee:
+      2022: 26547.84
+    borne_haute_par_annee:
+      2022: 52291.20
+    notes: >-
+      arrêté n° 2719 CM du 9 décembre 2021 : 17,43 %, de 264 000 à 520 000 F CFP par
+      mois
   - du: 2023-01-01
+    au: 2024-01-01
     assiette: tranche_1_2_pass
     taux_cotisation_retraite: 0.1743
     part_salariale: 0.3333
+    borne_basse_par_annee:
+      2023: 26547.84
+    borne_haute_par_annee:
+      2023: 52291.20
+    notes: >-
+      arrêté n° 2667 CM du 9 décembre 2022 : 17,43 %, de 264 000 à 520 000 F CFP par
+      mois
+  - du: 2024-01-01
+    au: 2025-01-01
+    assiette: tranche_1_2_pass
+    taux_cotisation_retraite: 0.1743
+    part_salariale: 0.3333
+    borne_basse_par_annee:
+      2024: 26547.84
+    borne_haute_par_annee:
+      2024: 52291.20
+    notes: >-
+      arrêté n° 2337 CM du 12 décembre 2023 : 17,43 %, de 264 000 à 520 000 F CFP par
+      mois
+  - du: 2025-01-01
+    au: 2026-01-01
+    assiette: tranche_1_2_pass
+    taux_cotisation_retraite: 0.1743
+    part_salariale: 0.3333
+    borne_basse_par_annee:
+      2025: 26547.84
+    borne_haute_par_annee:
+      2025: 52291.20
+    notes: >-
+      arrêté n° 2377 CM du 19 décembre 2024 : 17,43 %, de 264 000 à 520 000 F CFP par
+      mois
+  - du: 2026-01-01
+    au: 2027-01-01
+    assiette: tranche_1_2_pass
+    taux_cotisation_retraite: 0.1743
+    part_salariale: 0.3333
+    borne_basse_par_annee:
+      2026: 27050.64
+    borne_haute_par_annee:
+      2026: 52794.00
+    notes: >-
+      arrêté n° 2554 CM du 19 décembre 2025 : 17,43 %, de 269 000 à 525 000 F CFP par
+      mois
+  - du: 2027-01-01
+    assiette: tranche_1_2_pass
+    taux_cotisation_retraite: 0.1743
+    part_salariale: 0.3333
+    borne_basse_euros: 27050.64
+    borne_haute_euros: 52794.00
+    notes: >-
+      Au-delà de 2026, les bornes de 2026 gelées, faute de série (voir la tranche A).

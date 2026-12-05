@@ -1,0 +1,662 @@
+schema_version: 1
+id: cps_polynesie_pension_de_tranche_b
+intitule: >-
+  Le salarié de Polynésie française payé au-dessus du plafond de la tranche A reçoit
+  de la Caisse de prévoyance sociale, depuis le 1er janvier 1996, une pension de
+  tranche B en points : chaque année, le salaire de la tranche divisé par le salaire
+  horaire de référence ; le point vaut 2 % de ce salaire horaire au jour du paiement,
+  soit 2 % par année du salaire de la tranche, revalorisé comme le salaire horaire de
+  référence. Les activités d'avril 1968 à 1995 sont validées sans cotisation, 35
+  années de droits au plus. Jusqu'au 30 juin 2019, 60 ans ou 35 années à tout âge,
+  et un départ anticipé avec la pension de base, abattu de 0,25 % par trimestre
+  manquant pour 60 ans, de 2 % depuis le 1er janvier 2015 ; depuis le 1er juillet
+  2019, les âges et les durées de la tranche A, un abattement de 0,5 % par trimestre
+  manquant à la durée suffisante, 30 % au plus, levé à 65 ans, et de 1 % puis 1,5 %
+  par trimestre manquant à l'âge légal pour un départ anticipé dès 57 ans.
+domaine: points
+regimes: [cps_polynesie_tranche_b]
+etape: liquider_chaque_regime
+face: droit
+etat: approchee
+lit:
+- >-
+  la rémunération annuelle de la tranche B : au-dessus du plafond de la tranche A et
+  sous le double de ce plafond, puis, depuis le 1er juillet 2019, entre le plancher
+  et le plafond de la tranche B qu'un arrêté fixe
+- >-
+  le salaire horaire de référence de chaque année cotisée, et celui de l'année du
+  paiement
+- >-
+  les périodes d'activité salariée validées au régime de base depuis avril 1968, et
+  les années d'assurance
+- >-
+  la date de naissance, la date d'entrée en jouissance de la pension, et celle de la
+  pension de base
+- le conjoint et les enfants à charge, l'inaptitude au travail
+ecrit:
+- la pension de tranche B, ses abattements et ses bonifications familiales
+dates_qui_decident:
+- liquidation.date_effet
+# La date d'effet est l'entrée en jouissance : « La date de l'entrée en jouissance
+# des pensions de retraites accordées est fixée au premier jour du mois suivant la
+# cessation de paiement des salaires ; dans tous les cas, elle ne peut être
+# antérieure à la date d'entrée en jouissance de l'allocation de retraite de base »
+# (95-180, art. 8, 1995) ; « Les conditions de la liquidation s'apprécient en
+# fonction de la réglementation en vigueur à la date de l'entrée en jouissance de la
+# pension » (art. 8, rédaction de la loi du pays n° 2019-6) ; l'arrêté n° 993 CM
+# coupe de même (art. 35). Aucune pension de tranche B n'entre en jouissance avant
+# le 1er janvier 1996 : le salarié déjà retraité reçoit alors les points de ses
+# activités d'avril 1968 à sa cessation (art. 7, a). Textes publiés au Journal
+# officiel de la Polynésie française (JOPF), hors de l'index de la DILA, lus sur
+# LexPol (lexpol.cloud.pf) le 24 novembre 2026 : la délibération dans ses dix
+# versions consolidées, du 9 novembre 1995 au 1er novembre 2021, et les fac-similés
+# du JOPF ; l'empreinte est celle de la copie PDF de ce jour. Une version sans date
+# d'effet propre commence au jour de la publication, comme LexPol la date.
+versions:
+- id: tranche_b_de_1996
+  statut: lue
+  textes:
+  - reference: >-
+      délibération n° 95-180 AT du 26 octobre 1995 instituant un régime de retraite
+      tranche B au profit des ressortissants du régime général des salariés, JOPF n°
+      45 N du 9 novembre 1995, p. 2212 à 2218 (LexPol, texte 181133 ; fac-similé du
+      JOPF)
+    article: articles 1er, 2, 3, 4, 5, 7, 8, 14 et 18, annexe 1
+    en_vigueur: 1996-01-01
+    publie_le: 1995-11-09
+    citation: >-
+      « Un régime de retraite par répartition et par points dit de "tranche B" est
+      institué en Polynésie française à compter du 1er janvier 1996 au profit de tous
+      les travailleurs salariés et retraités relevant du régime obligatoire de
+      l'assurance vieillesse des travailleurs salariés […] et justifiant d'une
+      rémunération supérieure au plafond de cotisation du régime de retraite de base »
+      (art. 1er) ; « L'assurance vieillesse garantit une pension à l'assuré ayant
+      atteint l'âge de 60 ans ou ayant cotisé au moins 35 ans. Le droit à pension est
+      subordonné à la cessation d'activité salariée […]. L'élément annuel de la
+      pension de retraite garantie est égal à 2 % du salaire annuel pendant cette
+      période. Toutefois, les bénéficiaires qui ont cotisé au moins 5 ans, peuvent
+      demander l'anticipation de la liquidation de leurs droits en même temps que
+      celle de leur pension de retraite de base. En ce cas, l'allocation de retraite
+      est affectée d'un abattement de 0,25 % par trimestre en considérant les
+      fractions de trimestre comme un trimestre entier d'anticipation. Le droit des
+      assurés résultant de la double cotisation patronale et salariale n'est
+      définitivement établi qu'à l'expiration d'une période de 5 ans d'activité
+      salariée » (art. 2) ; « l'âge prévu à l'article 2 pourra être abaissé à 50 ans
+      pour les assurés qui seront reconnus inaptes au travail » (art. 3) ; « La part
+      du salaire prise en considération, appelée "tranche B", comprend la part de
+      rémunération supérieure au plafond mensuel servant au calcul des cotisations du
+      régime de retraite de base et 2 fois le montant dudit plafond. La pension de
+      retraite est calculée sur l'ensemble des salaires perçus durant l'activité
+      salariée de chaque intéressé, correspondant à la tranche B de sa rémunération.
+      Chaque année, un certain nombre de points de retraite est porté au compte de
+      l'assuré. Ce nombre est obtenu en divisant le montant du salaire annuel par le
+      salaire horaire de référence fixé par délibération du conseil d'administration
+      et révisé annuellement dans les mêmes formes. La valeur du point est égale au
+      salaire horaire de référence affecté de l'élément annuel de retraite prévu à
+      l'article 2 : - Valeur du point = Salaire horaire de référence x 2 % » (art. 5)
+      ; « a) Les activités de la période allant d'avril 1968 : à la cessation
+      d'activité, en ce qui concerne les adhérents déjà retraités du régime de base
+      avant la création du présent régime ; et, à la date de cessation d'activité ou
+      de démarrage du présent régime, en ce qui concerne les adhérents non encore
+      admis à pension au régime de base, sont validées sans contrepartie de
+      cotisation. […] 1) pour les périodes à valider postérieures à janvier 1987
+      seront pris en compte les salaires correspondant à la tranche B, effectivement
+      déclarés à la Caisse et rapportés aux salaires horaires de référence de chaque
+      année considérée ; 2) pour les périodes antérieures, le nombre de points sera
+      établi sur la base de salaires annuels théoriques, calculés par application
+      rétrospective de - 2 % par année à partir du dernier salaire connu ou justifié
+      précédant la période visée à l'alinéa 1) […]. En aucun cas, la validation ne
+      peut avoir pour effet d'accorder des droits cumulés, toutes périodes confondues,
+      excédant 35 années d'assurance » (art. 7) ; « La date de l'entrée en jouissance
+      des pensions de retraites accordées est fixée au premier jour du mois suivant
+      la cessation de paiement des salaires ; dans tous les cas, elle ne peut être
+      antérieure à la date d'entrée en jouissance de l'allocation de retraite de base
+      » (art. 8)
+    lu_le: 2026-11-24
+    empreinte: sha256:6b54207483257d133bf113a47f4b69052e7dc1230a398b40b3c6e4399cb59732
+  - reference: >-
+      délibération n° 95-180 AT, article 5, rédaction de la délibération n° 96-37 AT
+      du 29 février 1996, JOPF n° 12 N du 21 mars 1996, p. 463 (LexPol, texte 181133,
+      version en vigueur au 21 mars 1996)
+    article: article 5
+    en_vigueur: 1996-03-21
+    publie_le: 1996-03-21
+    citation: >-
+      « - Nombre de points annuels = Salaire annuel/S.H.R. - Nombre de points total =
+      Somme des points annuels validés […] La pension annuelle est le produit des
+      points cumulés par la valeur du point. - Pension de retraite annuelle = Total
+      des points x valeur du point - Pension mensuelle = Pension annuelle/12 »
+    lu_le: 2026-11-24
+    empreinte: sha256:323634868026c36cab36d92c6db8db7d443a221f74b03278e5346580dca8adb8
+  bornes:
+    liquidation.date_effet: [null, 1997-05-01]
+  contenu:
+    droit: >-
+      une pension en points : chaque année, le salaire annuel de la tranche B, entre
+      un et deux plafonds mensuels de la tranche A, divisé par le salaire horaire de
+      référence (SHR) de l'année ; le point vaut 2 % du SHR, celui du paiement ; soit,
+      par année, 2 % du salaire de la tranche, revalorisé comme le SHR jusqu'au
+      paiement, sans durée de référence ni prorata ; la délibération n° 96-37 AT écrit
+      la formule le 21 mars 1996 sans en changer le montant
+    creation: >-
+      le régime est institué au 1er janvier 1996 (art. 1er et 18) ; la pension n'entre
+      pas en jouissance avant celle de la pension de base (art. 8) ; le salarié déjà
+      retraité en 1995 reçoit les points de ses activités d'avril 1968 à sa
+      cessation, servis avec sa pension de base (art. 7, a ; art. 23)
+    ouverture: >-
+      à 60 ans, ou à tout âge avec 35 années de cotisation, et la cessation de
+      l'activité salariée (art. 2) ; par anticipation, avec la pension de base et
+      cinq années de cotisation, un abattement de 0,25 % par trimestre manquant pour
+      60 ans, les fractions comptées entières ; à 50 ans sans abattement pour
+      l'inapte qui reçoit à ce titre sa pension de base (art. 3)
+    duree_minimale: >-
+      le droit n'est établi qu'après cinq ans d'activité salariée (art. 2) ; en deçà,
+      à 60 ans, le remboursement des cotisations personnelles avant trois ans, des
+      deux parts de trois à cinq ans (art. 14)
+    validation: >-
+      les activités validées au régime de base d'avril 1968 à 1995 le sont sans
+      cotisation : de 1987 à 1995, les salaires de la tranche B « effectivement
+      déclarés à la Caisse », divisés par le SHR de chaque année ; avant 1987, des
+      salaires théoriques, le dernier salaire connu diminué de 2 % par année en
+      remontant, aux valeurs de l'annexe 1 de l'année de ce salaire ; à qui n'a pas
+      liquidé au 1er janvier 1996, sur sa demande et ses justificatifs, les salaires
+      réels de la tranche pour les années d'avant 1987 ; avant avril 1968, le rachat
+      au prix du point du jour ; jamais plus de 35 années de droits, toutes périodes
+      confondues (art. 7)
+    famille: >-
+      la pension mensuelle majorée de 25 % pour le conjoint à charge, au plus un
+      douzième de la tranche B ; 5 % par enfant à charge, au plus 25 %, non cumulable
+      avec les allocations familiales (art. 4) ; réversion des deux tiers au conjoint
+      marié depuis deux ans (art. 10)
+    parametres:
+      age_de_la_pension_sans_abattement: 60
+      duree_de_la_pension_sans_abattement_annees: 35
+      element_annuel: 0.02
+      abattement_anticipation_par_trimestre: 0.0025
+      duree_minimale_annees: 5
+      age_inaptitude: 50
+      droits_cumules_maximum_annees: 35
+  unites:
+    point: >-
+      le salaire annuel de la tranche B divisé par le SHR de l'année (art. 5) ; la
+      valeur du point, le SHR de l'année du paiement multiplié par 2 %
+    salaire_horaire_de_reference: >-
+      fixé et révisé chaque année par délibération du conseil d'administration de la
+      Caisse (art. 5) ; pour la validation des services passés, l'annexe 1 le donne
+      de 1961 à 1995, de 29,33 F à 505,62 F, avec le plancher (un plafond mensuel de
+      la tranche A) et le plafond (deux) de chaque année : le plancher y vaut 422,5
+      SHR, soit 2,5 fois 169 heures, comme le plafond de 87-11 (art. 21) vaut 2,5 fois
+      le SMIG mensuel
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, sur LexPol : la délibération, ses dix versions et ses
+    rédactions modificatives, qui ne chiffrent aucun cas ; aucune publication de la
+    Caisse de prévoyance sociale sur la tranche B n'a été trouvée ; la recherche sur
+    le Web du même jour ne rend ni exemple ni série du salaire horaire de référence
+- id: salaires_de_la_tranche_de_1997
+  statut: lue
+  textes:
+  - reference: >-
+      délibération n° 95-180 AT, article 7, rédaction de la délibération n° 97-68 APF
+      du 17 avril 1997 modifiant l'article 7 a), JOPF n° 18 N du 1er mai 1997, p. 857
+      (LexPol, texte 181133, version en vigueur au 1er mai 1997)
+    article: article 7, a
+    en_vigueur: 1997-05-01
+    publie_le: 1997-05-01
+    citation: >-
+      « 1) pour les périodes à valider postérieures à janvier 1987, seront pris en
+      compte les salaires correspondant à la tranche B, rapportés aux salaires
+      horaires de référence de chaque année considérée » ; « Toutefois, s'agissant des
+      adhérents non encore admis à pension au 1er janvier 1996, les validations des
+      périodes visées aux paragraphes 1 et 2 pourront, sur demande et production de
+      justificatifs par les intéressés, être calculées sur la base des salaires réels
+      entrant dans la tranche B »
+    lu_le: 2026-11-24
+    empreinte: sha256:1bd2919b0d340fa9238092959201209ce00e8dce8d2f0e7c7fd6f67835ed2a33
+  bornes:
+    liquidation.date_effet: [1997-05-01, 1999-11-04]
+  contenu:
+    validation: >-
+      de 1987 à 1995, les salaires de la tranche B, sans plus la condition qu'ils
+      aient été « effectivement déclarés à la Caisse » ; les salaires réels, sur
+      demande et justificatifs, pour toute année validée, de 1987 comme d'avant
+    reste: >-
+      comme la version tranche_b_de_1996 ; la délibération n° 97-69 APF, publiée le
+      même jour, ne touche que le champ de l'article 1er (les bénéficiaires du décret
+      n° 57-245), sans effet sur le montant
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, sur LexPol : la délibération et sa version consolidée, sans
+    cas chiffré
+- id: salaires_declares_de_1999
+  statut: lue
+  textes:
+  - reference: >-
+      délibération n° 95-180 AT, article 7, rédaction de la délibération n° 99-192 APF
+      du 28 octobre 1999 portant modification de l'article 7-1), JOPF n° 44 N du 4
+      novembre 1999, p. 2485 (LexPol, texte 181133, version en vigueur au 4 novembre
+      1999)
+    article: article 7, a, 1)
+    en_vigueur: 1999-11-04
+    publie_le: 1999-11-04
+    citation: >-
+      « 1) Pour les périodes à valider postérieures à janvier 1987 seront pris en
+      compte les salaires correspondant à la tranche B, effectivement déclarés à la
+      Caisse et rapportés aux salaires horaires de référence de chaque année
+      considérée. Lorsque les salaires déclarés sont égaux au plafond de rémunération
+      soumise à cotisations, le ressortissant pourra obtenir la prise en compte du
+      salaire correspondant à la tranche B sur présentation des justificatifs. »
+    lu_le: 2026-11-24
+    empreinte: sha256:16e73c723325ef4766e94ea4cfdf3ac7cbe40189ced939611dcdb33a77f07f25
+  bornes:
+    liquidation.date_effet: [1999-11-04, 2015-01-01]
+  contenu:
+    validation: >-
+      de 1987 à 1995, les salaires « effectivement déclarés » reviennent ; déclarés
+      au plafond, ce qui dit qu'avant 1996 la déclaration s'arrêtait au plafond de la
+      tranche A, ils comptent pour le salaire réel de la tranche sur justificatifs ;
+      le reste de l'article 7 comme en 1997
+    reste: >-
+      comme la version tranche_b_de_1996 ; la loi du pays n° 2013-23, publiée le 26
+      juillet 2013, ne récrit que la réversion, le capital décès et la cessibilité
+      (art. 10, 12 et 23), sans effet sur la pension de l'assuré
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, sur LexPol : la délibération et sa version consolidée, sans
+    cas chiffré
+- id: abattement_de_2_pour_cent_de_2015
+  statut: lue
+  textes:
+  - reference: >-
+      arrêté n° 2048 CM du 24 décembre 2014 fixant le taux d'abattement par trimestre
+      manquant sur le montant de la pension de retraite tranche B par anticipation,
+      JOPF n° 68 NS du 30 décembre 2014, p. 5461 (LexPol ; fac-similé du JOPF)
+    article: articles 1er à 4
+    en_vigueur: 2015-01-01
+    publie_le: 2014-12-30
+    citation: >-
+      « La pension de retraite prévue à l'alinéa 4 de l'article 2 de la délibération
+      n° 95-180 AT du 26 octobre 1995 susvisée, est affectée d'un abattement de 2 %
+      par trimestre manquant pour atteindre l'âge de 60 ans, en considérant les
+      fractions de trimestre comme un trimestre entier d'anticipation » (art. 1er) ; «
+      A titre transitoire, un taux d'abattement de 0,25 % par trimestre manquant
+      demeure applicable à la pension de retraite par anticipation de l'assuré dont
+      le préavis est en cours d'exécution à la date de publication du présent arrêté
+      ou qui justifie d'une cessation d'activité définitive avant l'entrée en vigueur
+      du présent arrêté » (art. 2) ; « la phrase commençant par : "en ce cas" et se
+      terminant par : "d'anticipation" est supprimée » (art. 3) ; « Le présent arrêté
+      entrera en vigueur à compter du 1er janvier 2015 » (art. 4)
+    lu_le: 2026-11-24
+    empreinte: sha256:c7bd57ebc23aa1986eeea275f6e6745aa139bd1649f699c1ab1142fdccc277ba
+  - reference: >-
+      délibération n° 95-180 AT, article 2, dans sa version en vigueur au 1er janvier
+      2015 (LexPol, texte 181133)
+    article: article 2
+    en_vigueur: 2015-01-01
+    citation: >-
+      « Toutefois, les bénéficiaires qui ont cotisé au moins 5 ans, peuvent demander
+      l'anticipation de la liquidation de leurs droits en même temps que celle de leur
+      pension de retraite de base. »
+    lu_le: 2026-11-24
+    empreinte: sha256:dc62eb32f606e6828515981d0393c3e536e861b6ad3421ec589a80a41648cbe5
+  bornes:
+    liquidation.date_effet: [2015-01-01, 2019-07-01]
+  contenu:
+    abattement: >-
+      2 % par trimestre manquant pour 60 ans, les fractions comptées entières : 40 %
+      à 55 ans, 24 % à 57 ans ; la pension sans abattement reste à 60 ans ou avec 35
+      années de cotisation
+    redaction_anterieure:
+      version: salaires_declares_de_1999
+      texte: arrêté n° 2048 CM, article 2
+    transition: >-
+      les 0,25 % de la version salaires_declares_de_1999 demeurent pour l'assuré dont
+      le préavis courait le 30 décembre 2014, ou qui a cessé toute activité avant le
+      1er janvier 2015 : la règle suit la cessation, non l'entrée en jouissance
+    parametres:
+      abattement_anticipation_par_trimestre: 0.02
+    reste: comme la version salaires_declares_de_1999
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, sur LexPol : l'arrêté et la décision n° 32-2014 AP de
+    l'administrateur provisoire de la Caisse qui le demande, sans cas chiffré
+- id: loi_du_pays_de_2019
+  statut: lue
+  textes:
+  - reference: >-
+      loi du pays n° 2019-6 du 1er février 2019 relative à la réforme des retraites
+      dans le régime général des salariés, JOPF n° 8 NS du 1er février 2019, p. 238
+      (LexPol, texte 530467 ; fac-similé du JOPF), titre II, régime de retraite
+      tranche B
+    article: articles LP 45 à LP 55, LP 105
+    en_vigueur: 2019-07-01
+    publie_le: 2019-02-01
+    citation: >-
+      « Art. LP. 2.- L'assurance vieillesse garantit une pension de retraite à
+      l'assuré qui en demande la liquidation à partir d'un âge déterminé dit « légal
+      », s'il justifie au présent régime d'une durée d'assurance supérieure ou égale
+      à la durée minimale et d'une cessation de son activité salariée. L'âge « légal
+      » est fixé à soixante ans au 1er juillet 2019. Il sera augmenté de six mois au
+      1er janvier de chaque année civile suivante pour atteindre soixante-deux ans. La
+      durée d'assurance minimale est fixée à cinq années pleines » (LP 46) ; « La
+      durée d'assurance suffisante est fixée à trente-cinq années pleines de
+      cotisation au 1er juillet 2019. Elle sera augmentée de neuf mois au 1er janvier
+      de chaque année civile suivante pour atteindre trente-huit années pleines » ; «
+      L'âge « suffisant » est fixé à soixante-cinq ans » (LP 48, art. LP 2-2 et LP
+      2-3) ; « L'âge à partir duquel le droit à pension de retraite par anticipation
+      est ouvert est fixé à cinquante-sept ans » ; « bénéficie d'une pension de
+      retraite affectée d'un abattement : – l'assuré qui satisfait à la condition
+      d'âge « légal » prévu à l'article LP. 2 mais ne justifie pas de la durée
+      d'assurance suffisante prévue à l'article LP. 2-2 ; – l'assuré ouvrant droit à
+      une pension de retraite par anticipation au titre de l'article LP. 2-4 ou de
+      l'article LP. 2-5 » (LP 49, art. LP 2-4 et LP 2-6) ; « La rémunération prise
+      en compte pour le calcul des cotisations de retraite au titre du présent régime
+      correspond à la part de rémunération supérieure au plancher de tranche B, dans
+      la limite d'un certain plafond » (LP 53) ; « La présente loi du pays entre en
+      vigueur selon des modalités fixées par arrêté et, au plus tard, le 1er juillet
+      2019 » (LP 105)
+    lu_le: 2026-11-24
+    empreinte: sha256:76abaaf8387fc2da9564da1ce09c4f69b69d05310b873cb2b7e73fb37d671612
+  - reference: >-
+      délibération n° 95-180 AT dans sa version en vigueur au 1er juillet 2019
+      (LexPol, texte 181133)
+    article: articles LP 2 à LP 2-6, LP 3, 5, 7 et 8
+    en_vigueur: 2019-07-01
+    citation: >-
+      « La valeur du point est égale au salaire horaire de référence affecté de
+      l'élément annuel de retraite prévu par arrêté pris en conseil des ministres : -
+      Valeur du point = Salaire horaire de référence x 2 % » (art. 5) ; « En aucun
+      cas, la validation ne peut avoir pour effet d'accorder des droits cumulés,
+      toutes périodes confondues prévues à l'article 6, excédant la durée d'assurance
+      suffisante prévue à l'article LP. 2-2 » (art. 7) ; « Les conditions de la
+      liquidation s'apprécient en fonction de la réglementation en vigueur à la date
+      de l'entrée en jouissance de la pension » (art. 8)
+    lu_le: 2026-11-24
+    empreinte: sha256:6ae04efde2602f2fec23a85c122f5a4074a5ad3ba0a0f235e11292adf96f8f46
+  - reference: >-
+      arrêté n° 993 CM du 20 juin 2019 portant diverses dispositions relatives à
+      l'assurance vieillesse et autres mesures d'ordre social, JOPF n° 51 N du 25 juin
+      2019, p. 11141 (LexPol, texte 535958, version en vigueur au 1er juillet 2019)
+    article: articles 18 à 21, 35 et 37
+    en_vigueur: 2019-07-01
+    publie_le: 2019-06-25
+    citation: >-
+      la durée du départ anticipé de LP 2-5 « est fixée à vingt-cinq années pleines
+      au 1er juillet 2019 et à trente années pleines au 1er janvier 2020. Elle sera
+      augmentée de douze mois au 1er janvier de chaque année civile suivante pour
+      atteindre trente-trois années pleines » (art. 18) ; pour l'inaptitude, « La
+      durée d'assurance minimum requise, à cet âge, […] est fixée à cinq ans » (art.
+      19) ; « Le montant de la pension de retraite du régime de retraite tranche B
+      prévue à l'article LP. 2-6 est affecté d'un abattement proportionnel au nombre
+      de trimestres manquants, apprécié à la date de l'entrée en jouissance de la
+      pension, pour atteindre l'âge "légal" et la durée d'assurance suffisante […] en
+      considérant les fractions de trimestre comme un trimestre entier manquant ;
+      Cet abattement correspond à la somme des taux suivants par trimestre manquant :
+      - 1 % par trimestre manquant pour atteindre l'âge "légal" ; - 0,5 % par
+      trimestre manquant pour atteindre la durée d'assurance suffisante.
+      L'abattement proportionnel au nombre de trimestres manquants pour atteindre la
+      durée d'assurance suffisante ne peut excéder 30 %. Ne sont affectés d'aucun
+      abattement : - le montant de la pension de retraite prévue à l'article LP. 2-2
+      ; - le montant de la pension de retraite prévue à l'article LP. 2-3 ; - le
+      montant de la pension de retraite anticipée pour inaptitude au travail prévue à
+      l'article LP. 3 » (art. 20) ; « l'élément annuel de la pension de retraite
+      garantie est égal à 2 % du salaire annuel pendant la durée d'assurance
+      suffisante » (art. 21) ; « Sont abrogés à compter du 1er juillet 2019 : […]
+      l'arrêté n° 2048 CM du 24 décembre 2014 » (art. 37)
+    lu_le: 2026-11-24
+    empreinte: sha256:e59c759c87fd989baac2f500b9feea2f2655eb950d8e6be088474a7ab6dd60ce
+  bornes:
+    liquidation.date_effet: [2019-07-01, 2020-01-01]
+  contenu:
+    droit: >-
+      les points et leur valeur comme avant, 2 % du salaire de la tranche par année
+      « pendant la durée d'assurance suffisante » ; l'assiette, entre le plancher de
+      la tranche B et un plafond que fixe un arrêté, se détache du double du plafond
+      de la tranche A
+    ouverture: >-
+      à l'âge légal de 60 ans, avec cinq années d'assurance au régime et la cessation
+      de l'activité salariée ; sans abattement avec la durée suffisante (LP 2-2) ou à
+      65 ans (LP 2-3) ; par anticipation dès 57 ans, avec la pension de base, si
+      l'assuré a la durée suffisante du régime de base (LP 2-4) ou 25 années au
+      régime de tranche B (LP 2-5, arrêté art. 18) ; à 50 ans pour l'inapte qui a
+      cinq ans d'assurance et sa pension de base pour inaptitude, sans abattement
+      (LP 3, arrêté art. 19 et 20) ; les 35 années à tout âge disparaissent
+    abattement: >-
+      la somme de 1 % par trimestre manquant pour l'âge légal et de 0,5 % par
+      trimestre manquant pour la durée suffisante, à l'entrée en jouissance, les
+      fractions comptées entières ; la part de la durée ne dépasse pas 30 % ; aucun
+      abattement à 65 ans ni pour inaptitude (arrêté, art. 20)
+    duree_minimale: >-
+      cinq années pleines ; en deçà, le remboursement des cotisations (LP 2-1)
+    validation: >-
+      jamais plus de droits que la durée suffisante, toutes périodes confondues
+      (art. 7)
+    parametres:
+      age_legal: 60
+      duree_suffisante_trimestres: 140
+      age_suffisant: 65
+      age_anticipe: 57
+      duree_anticipee_annees: 25
+      abattement_age_par_trimestre: 0.01
+      abattement_duree_par_trimestre: 0.005
+      abattement_duree_maximum: 0.30
+      element_annuel: 0.02
+      duree_minimale_annees: 5
+      age_inaptitude: 50
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, sur LexPol : la loi du pays, l'arrêté et les versions de la
+    délibération, sans cas chiffré ; la fiche du CLEISS lue le 16 octobre 2026 donne
+    le salaire horaire de référence de 2024 et la valeur du point, sans cas
+- id: montee_de_la_loi_de_2019
+  statut: lue
+  textes:
+  - reference: >-
+      arrêté n° 993 CM du 20 juin 2019, JOPF n° 51 N du 25 juin 2019, p. 11141 (LexPol,
+      texte 535958)
+    article: article 36
+    en_vigueur: 2020-01-01
+    publie_le: 2019-06-25
+    citation: >-
+      « A compter du 1er janvier 2020 : […] - le 2 de l'article 20 du présent arrêté
+      est abrogé et rédigé comme suit : "2. - Cet abattement correspond à la somme des
+      taux suivants par trimestre manquant : - 1.5 % par trimestre manquant pour
+      atteindre l'âge "légal" ; - 0,5 % par trimestre manquant pour atteindre la durée
+      d'assurance suffisante. L'abattement proportionnel au nombre de trimestres
+      manquants pour atteindre la durée d'assurance suffisante ne peut excéder 30 %." »
+    lu_le: 2026-11-24
+    empreinte: sha256:e59c759c87fd989baac2f500b9feea2f2655eb950d8e6be088474a7ab6dd60ce
+  - reference: >-
+      délibération n° 95-180 AT, articles LP 2 et LP 2-2, et arrêté n° 993 CM, article
+      18, ci-dessus : les marches de l'âge légal, de la durée suffisante et de la
+      durée du départ anticipé ; la délibération dans sa version en vigueur au 1er
+      novembre 2021 (loi du pays n° 2021-41, JOPF n° 88 NS du 7 septembre 2021, p.
+      5662), qui ne récrit que le champ de l'article 1er
+    en_vigueur: 2020-01-01
+    lu_le: 2026-11-24
+    empreinte: sha256:b1b9f49369ed7749f1e3171c54564261ded79549caf1d6a5a62ed4e2cddaa18b
+  bornes:
+    liquidation.date_effet: [2020-01-01, null]
+  contenu:
+    abattement: >-
+      la somme de 1,5 % par trimestre manquant pour l'âge légal et de 0,5 % par
+      trimestre manquant pour la durée suffisante, la part de la durée 30 % au plus ;
+      aucun plafond n'est écrit pour la part de l'âge, quand l'article 5 en écrit un
+      de 10 % pour la tranche A ; levé à 65 ans
+    parametres:
+      marches_par_annee_d_entree_en_jouissance:
+        2020: {age_legal: 60.5, duree_suffisante_trimestres: 143, duree_anticipee_annees: 30}
+        2021: {age_legal: 61, duree_suffisante_trimestres: 146, duree_anticipee_annees: 31}
+        2022: {age_legal: 61.5, duree_suffisante_trimestres: 149, duree_anticipee_annees: 32}
+        2023: {age_legal: 62, duree_suffisante_trimestres: 152, duree_anticipee_annees: 33}
+      age_suffisant: 65
+      age_anticipe: 57
+      abattement_age_par_trimestre: 0.015
+      abattement_duree_par_trimestre: 0.005
+      abattement_duree_maximum: 0.30
+      element_annuel: 0.02
+    reste: comme la version loi_du_pays_de_2019
+    salaire_horaire_de_reference: >-
+      1 024,74 F depuis le 1er mai 2024, le point à 20,49 F (CLEISS, lu le 16 octobre
+      2026) ; c'est le SMIG horaire que l'arrêté n° 580 CM du 30 avril 2024 fixe à «
+      1024,74 F CFP » au 1er mai 2024 (JOPF, lu sur LexPol, texte 1001820)
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, sur LexPol : aucun cas chiffré ; la fiche du CLEISS lue le 16
+    octobre 2026 écrit « (total des points × valeur du point) / 12 » sans cas
+approximations:
+- version: [tranche_b_de_1996, salaires_de_la_tranche_de_1997, salaires_declares_de_1999,
+    abattement_de_2_pour_cent_de_2015, loi_du_pays_de_2019, montee_de_la_loi_de_2019]
+  ecart: >-
+    La fiche de régime proposée porte les bornes de la tranche année par année, en euros
+    (`borne_basse_par_annee`, `borne_haute_par_annee`) : du plafond de la tranche A au
+    double de ce plafond, puis, depuis juillet 2019, du plancher au plafond de la
+    tranche B — 269 000 à 525 000 F en 2026, soit 2 254 à 4 400 euros par mois (1 000 F
+    = 8,38 euros) ; au-delà de 2026, celles de 2026, gelées. La fiche de régime du dépôt
+    prenait la tranche entre un et deux plafonds nationaux (`tranche_1_2_pass`), 4 005 à
+    8 010 euros par mois en 2026.
+  effet: >-
+    nul jusqu'en 2026 ; la fiche du dépôt ne donnait en 2026 aucun point au salarié payé
+    4 000 euros par mois, qui cotise en tranche B sur 1 746 euros, et en reçoit 419
+    euros de pension annuelle par année
+- version: [tranche_b_de_1996, salaires_de_la_tranche_de_1997, salaires_declares_de_1999]
+  ecart: >-
+    Les activités d'avril 1968 à 1995, validées sans cotisation (art. 7), ne
+    rapportent aucun point dans le moteur, qui ne compte que les années cotisées
+    depuis la création du régime ; la fiche de régime la date de 1995, quand le
+    régime cotise depuis le 1er janvier 1996.
+  effet: >-
+    non mesuré ; jusqu'à 2 % du salaire de la tranche par année validée, 56 % pour
+    les 28 années d'avril 1968 à 1995, moins pour les salaires théoriques d'avant
+    1987 ; les pensions liquidées de 1996 à la fin des années 2020 en perdent la
+    plus grande part
+- version: [tranche_b_de_1996, salaires_de_la_tranche_de_1997, salaires_declares_de_1999,
+    abattement_de_2_pour_cent_de_2015]
+  ecart: >-
+    Le départ anticipé avec la pension de base, abattu de 0,25 % puis de 2 % par
+    trimestre manquant pour 60 ans, s'ouvre dans la fiche de régime à l'âge du départ
+    anticipé de la tranche A avec cinq années de tranche B (`age_ouverture_services`),
+    et non à l'ouverture de la pension de base elle-même : qui n'a pas les quinze,
+    puis vingt années de la tranche A n'a pas de pension de base anticipée, mais le
+    moteur lui servirait celle de la tranche B. L'abattement compte le plus petit des
+    trimestres manquant pour 60 ans et pour 35 années, le texte ceux de l'âge, sauf
+    35 années. La pension à tout âge avec 35 années, avant l'âge du départ anticipé,
+    n'est pas portée.
+  effet: >-
+    non mesuré ; à 54 ans en 2016 avec 25 années, 48 % d'abattement, comme le texte ;
+    à 55 ans en 2016 avec 32 années, 24 % au lieu de 40 %
+- version: [loi_du_pays_de_2019, montee_de_la_loi_de_2019]
+  ecart: >-
+    Le départ anticipé de 57 ans à l'âge légal et sa part d'abattement par l'âge ne
+    sont pas portés : la fiche de régime ouvre le droit à l'âge légal. La part de
+    la durée, 0,5 % par trimestre et 30 % au plus, levée à 65 ans, l'est
+    exactement (`decote_par_la_duree_seule`, `decote_trimestres_maximum: 60`).
+  effet: >-
+    non mesuré ; nul pour qui part à l'âge légal ou après
+- version: [tranche_b_de_1996, salaires_de_la_tranche_de_1997, salaires_declares_de_1999,
+    abattement_de_2_pour_cent_de_2015, loi_du_pays_de_2019, montee_de_la_loi_de_2019]
+  ecart: >-
+    Le moteur convertit les cotisations de la tranche en rente au rendement de
+    l'année de liquidation (`rendements_points.csv`, 0,1150), et la fiche de régime
+    cotise à 17,43 % depuis 1996 : 2 % du salaire de la tranche par année, comme le
+    droit, mais des cotisations surestimées avant 2016, quand le taux montait de
+    3,21 % (1996) à 17,43 % (2016). Les droits de plus de 35 années, puis de la
+    durée suffisante, les bonifications familiales, la pension d'inaptitude et le
+    remboursement sous cinq ans ne sont pas portés.
+  effet: >-
+    non mesuré pour la pension ; les cotisations de la tranche B que lit le compte
+    notionnel sont 5,4 fois celles du droit en 1996 (17,43 % au lieu de 3,21 %), 1,1
+    fois en 2015 (17,43 % au lieu de 15,99 %)
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-05-24
+  a_relire:
+  - >-
+    Le salaire horaire de référence de 1996 à 2023 : fixé par délibérations du
+    conseil d'administration de la Caisse, non publiées ; le JOPF n'en donne que
+    l'approbation (arrêté n° 53 CM du 12 janvier 2001, qui approuve les
+    délibérations n° 52-2000 et 57-2000). Aux deux bouts connus, il est le SMIG
+    horaire : l'annexe 1 de 1995 le pose à 422,5 heures du plancher, soit 2,5 SMIG
+    mensuels de 169 heures, et l'arrêté n° 580 CM de 2024 fixe le SMIG à 1 024,74 F,
+    le salaire horaire de référence que donne le CLEISS. La série des arrêtés du
+    SMIG (quatorze trouvés sur LexPol, 1996 à 2024) le donnerait ; pratique de la
+    Caisse à confirmer.
+  - >-
+    La durée suffisante de la tranche B : celle des périodes du régime de tranche B
+    (art. 6 et 7) ou celle du régime de base ; le rapport 2020 du Conseil
+    d'orientation et de suivi des retraites écrit les conditions « identiques en
+    tranche A et B » depuis 2019. La pratique de la Caisse n'a pas été lue.
+  - >-
+    « 2 % du salaire annuel pendant la durée d'assurance suffisante » (arrêté n° 993
+    CM, art. 21) et le plafond des droits cumulés (art. 7) : les années au-delà de la
+    durée suffisante rapportent-elles des points ? Sans effet dans le moteur avant
+    2034, la tranche B cotisant depuis 1996.
+  - >-
+    La mesure transitoire de l'arrêté n° 2048 CM suit le préavis et la cessation
+    d'activité, non l'entrée en jouissance ; la version de 2015 la renvoie à sa
+    rédaction antérieure sans pouvoir dire à qui elle s'applique.
+  - >-
+    Les dates des délibérations de 1997 et 1999 : la fiche prend le jour de la
+    publication, comme LexPol ; le dépôt prend d'ordinaire le lendemain.
+  - >-
+    Les rédactions lues et sans effet sur la pension de l'assuré : 96-96 APF (art. 8
+    et 9 : la rupture avec le dernier employeur, le cumul avec une activité), 97-69
+    APF (art. 1er, le champ), loi du pays n° 2013-23 (art. 10, 12 et 23), loi du
+    pays n° 2021-41 (art. 1er).
+  lectures:
+  - type: autre
+    reference: >-
+      LexPol, base des textes de la Polynésie française (secrétariat général du
+      gouvernement) : délibération n° 95-180 AT dans ses dix versions, du 9 novembre
+      1995 au 1er novembre 2021, et son fac-similé du JOPF ; arrêté n° 2048 CM de
+      2014 ; loi du pays n° 2019-6 et arrêté n° 993 CM de 2019 ; arrêtés n° 53 CM
+      de 2001 et n° 580 CM de 2024 ; copies PDF datées du 24 novembre 2026,
+      empreintes dans les textes de chaque version
+    url: https://lexpol.cloud.pf/LexpolAfficheTexte.php?texte=181133
+    date: 2026-11-24
+  - type: autre
+    reference: >-
+      CLEISS, « Le régime polynésien de sécurité sociale des salariés », lu le 16
+      octobre 2026 : le salaire horaire de référence de 2024 et la valeur du point
+    url: https://www.cleiss.fr/docs/regimes/regime_pf_salaries.html
+    date: 2026-10-16
+reformes: []
+code:
+  interrupteurs:
+    decote_par_la_duree_seule: true
+  moteur: >-
+    `liquiderChaqueRegime` : la fiche de régime en points, une ligne de liquidation
+    par version au jour de l'entrée en jouissance ; les cotisations cumulées et
+    revalorisées, multipliées par le rendement de l'année de liquidation ; depuis
+    juillet 2019, l'abattement sur la seule durée manquante, levé à 65 ans, trente
+    pour cent au plus (`decote_par_la_duree_seule`, `decote_trimestres_maximum: 60`)
+  javascript: >-
+    moteur/js/regimes.js : PeriodeRegime, Rendements ; moteur/js/droit/liquider.js :
+    liquiderChaqueRegime, abattementPoints, decoteOpposable, trimestresDeDecote ;
+    moteur/js/droit/ouvrir.js : ouvertureParServices
+  parametres: >-
+    contenu.parametres de chaque version : abattement_age_par_trimestre,
+    abattement_anticipation_par_trimestre, abattement_duree_maximum,
+    abattement_duree_par_trimestre, age_anticipe, age_de_la_pension_sans_abattement,
+    age_inaptitude, age_legal, age_suffisant, droits_cumules_maximum_annees,
+    duree_anticipee_annees, duree_de_la_pension_sans_abattement_annees,
+    duree_minimale_annees, duree_suffisante_trimestres, element_annuel,
+    marches_par_annee_d_entree_en_jouissance ; regimes/cps_polynesie_tranche_b.yaml :
+    du, age_ouverture, age_ouverture_services, services_ouverture_annees,
+    age_taux_plein, duree_requise_trimestres, decote_par_trimestre,
+    decote_par_la_duree_seule, decote_trimestres_maximum, borne_basse_par_annee,
+    borne_haute_par_annee ; regimes/rendements_points.csv : cps_polynesie_tranche_b ;
+    legislation/affiliations.yaml : affiliations.salarie_polynesie
+  tests: [tests/test_cps_polynesie.py]
+historique:
+- >-
+  2026-11-24 — écrite sur les textes, lus sur LexPol : six versions datées à
+  l'entrée en jouissance, de la délibération de 1995 à l'arrêté de 2019 ; la tranche
+  B quitte la fiche cps_polynesie_pension_des_salaries, qui la décrivait d'après le
+  CLEISS.
+effet: >-
+  Les salariés de Polynésie française payés au-dessus du plafond de la tranche A :
+  depuis juillet 2019, un départ à l'âge légal sans la durée suffisante abat la
+  pension de tranche B de 0,5 % par trimestre manquant, 30 % au plus, jusqu'à 65 ans
+  (16 % pour 30 années à 62 ans en 2024), ce que la fiche de régime ne faisait pas ;
+  la tranche B est créée en 1996, non en 1995.

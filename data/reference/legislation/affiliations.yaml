@@ -511,8 +511,8 @@ affiliations:
     libelle: Salarié de Polynésie française
     famille: outre_mer
     periodes:
-      - {debut: 1968, fin: 1994, regimes: [cps_polynesie]}
-      - {debut: 1995, fin: null, regimes: [cps_polynesie, cps_polynesie_tranche_b]}
+      - {debut: 1968, fin: 1995, regimes: [cps_polynesie]}
+      - {debut: 1996, fin: null, regimes: [cps_polynesie, cps_polynesie_tranche_b]}
     note: >-
       Régime général des salariés de la Caisse de prévoyance sociale ; les
       fonctionnaires territoriaux de Polynésie y sont aussi. L'Agirc-Arrco y

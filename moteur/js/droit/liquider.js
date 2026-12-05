@@ -17,7 +17,7 @@ import { DateMois, MOIS_PAR_AN, moisTravailles } from "../calendrier.js";
 import { abattementOutreMer, revenuCotise, salaireMoyenAnnuel } from "../carriere.js";
 import * as chrono from "../chronologie.js";
 import { arrondi, formatFixe, formatPourcentage } from "../format.js";
-import { REGIME_DE_MAYOTTE } from "../macro.js";
+import { REGIME_DE_MAYOTTE, REGIME_DE_POLYNESIE } from "../macro.js";
 import { FIN_PEREQUATION, coefficientTraitementDiffere, dateIso } from "../revalorisation.js";
 import { Fiabilite, fiabiliteDepuisTexte, nomFiabilite } from "../serie.js";
 import * as acquerir from "./acquerir.js";
@@ -3259,13 +3259,17 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
   // Le plafond de Mayotte : celui de sa caisse (décret n° 2003-589, art. 7).
   // Voir le Python.
   const mahorais = code === REGIME_DE_MAYOTTE;
+  // Le plafond de la tranche A de Polynésie : celui du territoire, au-dessus
+  // duquel le salaire relève de la tranche B (fiche
+  // cps_polynesie_pension_des_salaries).
+  const polynesien = code === REGIME_DE_POLYNESIE;
   const borner = (revenuBrut, annee, fraction) => {
     let revenu = revenuBrut;
     if (plafonner) {
       // Le plafond se proratise sur les mois travaillés : l'année d'entrée
       // dans la vie active n'est pas pleine.
       revenu = Math.min(
-        revenu, moteur.macro.plafondDeCotisations(annee, mahorais) * fraction,
+        revenu, moteur.macro.plafondDeCotisations(annee, mahorais, polynesien) * fraction,
       );
     }
     const ecretement = periode.ecretement_salaire_reference ?? null;
@@ -3307,7 +3311,7 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
       const salaire = retenu;
       retenu = retenirAvecLesIndemnites(maternite.forfait, annee, salaire,
         indemnites.get(annee), plafonner
-          ? moteur.macro.plafondDeCotisations(annee, mahorais) : Infinity);
+          ? moteur.macro.plafondDeCotisations(annee, mahorais, polynesien) : Infinity);
       if (auCompteDeLaMaternite !== null) {
         auCompteDeLaMaternite.push([annee, indemnites.get(annee), retenu]);
       }

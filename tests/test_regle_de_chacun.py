@@ -57,17 +57,38 @@ A_L_ANNEE_D_EFFET = {
     ("cafat_nouvelle_caledonie", "duree"): (2023, 2026, (
         "même délibération : la durée qui évite l'abattement, 35 ans et 6 mois en "
         "2023, six mois de plus par an jusqu'à 37 ans")),
-    ("cps_polynesie", "age"): (2020, 2023, (
-        "loi du pays n° 2019-6 : l'âge légal suit l'année du départ, 60 ans et "
-        "6 mois en 2020 jusqu'à 62 ans en 2023 (rapport 2020 du Conseil "
-        "d'orientation et de suivi des retraites, source CPS, lu le 13 octobre "
-        "2026)")),
-    ("cps_polynesie", "duree"): (2020, 2023, (
-        "même loi : la durée d'assurance suffisante, 429 mois en 2020 jusqu'à "
-        "456 mois en 2023")),
-    ("cps_polynesie_tranche_b", "age"): (2020, 2023, (
-        "les conditions de la tranche B « sont identiques en tranche A et B "
-        "depuis la réforme » (même rapport)")),
+    ("cps_polynesie", "age"): (
+        (1987, 1987, "délibération n° 87-11 AT du 29 janvier 1987, art. 5 : la "
+         "pension s'ouvre à 60 ans, à 50 avec quinze ans, au lieu de 55 ans "
+         "(délibération n° 67-110, art. 2), pour les pensions qui entrent en "
+         "jouissance depuis le 1er janvier 1987 (LexPol, lu le 24 novembre 2026)"),
+        (2012, 2019, "loi du pays n° 2012-22, art. LP 1er à LP 3 et LP 6 : le "
+         "départ anticipé à 52 ans pour les pensions entrées en jouissance après "
+         "le 16 novembre 2012, un semestre de plus chaque année jusqu'à 55 ans ; "
+         "loi du pays n° 2019-6 : l'âge légal et l'âge suffisant de 65 ans le "
+         "1er juillet 2019 (LexPol, lu le 24 novembre 2026)"),
+        (2020, 2026, "loi du pays n° 2019-6 ; arrêté n° 993 CM, art. 36 : l'âge "
+         "légal suit l'année du départ, 60 ans et 6 mois en 2020 jusqu'à 62 ans "
+         "en 2023 ; qui pouvait partir par anticipation avant le 1er juillet "
+         "2019 et ne le peut plus après (nés de 1962 à 1964) n'atteint l'âge "
+         "légal qu'en 2024, 2025 ou 2026, où la bascule se lit (LexPol, lu le "
+         "24 novembre 2026)")),
+    ("cps_polynesie", "duree"): (
+        (1987, 1987, "délibération n° 87-11 AT : 70 % pour 35 années, au lieu "
+         "de 1,7 % par année de la délibération n° 67-110"),
+        (2020, 2026, "arrêté n° 993 CM, art. 36 : la durée d'assurance "
+         "suffisante, 429 mois en 2020 jusqu'à 456 mois en 2023 ; lue en 2024 "
+         "à 2026 au premier départ permis des nés de 1962 à 1964")),
+    ("cps_polynesie_tranche_b", "age"): (
+        (2012, 2019, "délibération n° 95-180 AT, art. 2 : la tranche B par "
+         "anticipation « avec la pension de base », dont l'âge monte de 52 à 55 "
+         "ans (loi du pays n° 2012-22) ; l'âge légal le 1er juillet 2019"),
+        (2020, 2026, "délibération n° 95-180 AT, rédaction de la loi du pays "
+         "n° 2019-6, art. LP 2 et LP 2-2, et arrêté n° 993 CM, art. 18 : les âges, "
+         "lus jusqu'en 2026 comme pour elle")),
+    ("cps_polynesie_tranche_b", "duree"): (2020, 2026, (
+        "délibération n° 95-180 AT, art. LP 2-2, et arrêté n° 993 CM, art. 18 : la durée suffisante, qui "
+        "fait l'abattement")),
     ("cultes_alsace_moselle", "age"): (2001, 2002, (
         "arrêté du 29 mai 2001, à l'article 7 du règlement du 19 mars 1910, « 65 » "
         "remplacé par « 60 » à compter du 25 juin 2001 (fiche "

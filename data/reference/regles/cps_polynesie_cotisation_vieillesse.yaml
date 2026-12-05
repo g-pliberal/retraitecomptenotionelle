@@ -1,0 +1,398 @@
+schema_version: 1
+id: cps_polynesie_cotisation_vieillesse
+intitule: >-
+  Le salarié de Polynésie française et son employeur cotisent à la retraite de la
+  Caisse de prévoyance sociale, deux tiers pour l'employeur, un tiers pour le
+  salarié : en tranche A, sous un plafond propre au territoire — 30 000 F par mois
+  en 1968, 2,5 SMIG mensuels de 1987 à 1995, 218 000 F au 1er janvier 1996
+  revalorisés chaque année par arrêté, 269 000 F en 2026 —, à 4,5 % de 1968 à 1985,
+  puis au taux qu'un arrêté fixe chaque année, 15 % au plus jusqu'en novembre 2012,
+  16,77 % au plus jusqu'en décembre 2013, sans maximum depuis, 23,53 % depuis 2023 ;
+  en tranche B, depuis 1996, entre un et deux plafonds de la tranche A, puis entre
+  un plancher et un plafond fixés par arrêté (269 000 et 525 000 F en 2026), de
+  3,21 % en 1996 à 17,43 % depuis 2016.
+domaine: cotisations
+regimes: [cps_polynesie, cps_polynesie_tranche_b]
+etape: foyer_et_net
+face: cotisation
+etat: approchee
+lit:
+- le salaire mensuel et le statut salarie_polynesie
+- >-
+  le plafond de la tranche A, le plancher et le plafond de la tranche B et les taux
+  de l'année, dans la table datée legislation/cps_polynesie_cotisations.csv (proposée),
+  une ligne par changement, chacune à son arrêté
+ecrit:
+- >-
+  la cotisation de retraite de tranche A et de tranche B que la fiche de paie du
+  droit en vigueur prélève, et celle que le compte notionnel porte
+dates_qui_decident:
+- revenu.annee
+# Le taux d'une année est celui en vigueur au 1er janvier, comme partout dans le
+# dépôt (taux_cotisation_annuels.csv) ; la table datée garde chaque changement au
+# jour, et sa moyenne annuelle est dans cps_polynesie_par_annee.csv. Textes publiés
+# au JOPF, lus sur LexPol le 24 novembre 2026 : les délibérations dans leurs
+# versions consolidées datées, les arrêtés de taux et de plafond dans leurs
+# fac-similés, dont l'empreinte est dans la colonne `empreinte` de la table.
+versions:
+- id: deliberation_de_1967
+  statut: lue
+  textes:
+  - reference: >-
+      délibération n° 67-110 du 24 août 1967 instituant un régime de retraite en
+      Polynésie française, JOPF n° 26 N du 30 septembre 1967, p. 598 (LexPol, texte
+      236740, version en vigueur au 30 septembre 1967)
+    article: articles 2, 28 et 37
+    en_vigueur: 1968-01-01
+    publie_le: 1967-09-30
+    citation: >-
+      « Le salaire pris en considération est plafonné à 30.000 frs par mois selon
+      l'arrêté n° 2849 du 30 novembre 1961 » (art. 2) ; « Le taux de la double
+      cotisation, patronale et ouvrière, prévue à l'article précédent, est fixé à
+      41/2 % réparti à raison des deux tiers (3 %) à la charge de l'employeur et d'un
+      tiers (1,5 %) à la charge du travailleur salarié » (art. 28) ; « Le
+      recouvrement des cotisations et le service effectif des prestations prévues par
+      la présente délibération s'effectueront à compter du premier jour du 7e mois
+      qui suivra sa publication » (art. 37)
+    lu_le: 2026-11-24
+    empreinte: sha256:d00c8849fd0531c6e968efb00ed2f49ac6cb894eac66beb4e5bf82abf7f782c7
+  - reference: >-
+      arrêté n° 2849 TLS du 30 novembre 1961, JOPF du 15 décembre 1961, p. 628
+    article: article 1er
+    en_vigueur: 1961-12-15
+    publie_le: 1961-12-15
+    citation: >-
+      « Le plafond des rémunérations à retenir pour le calcul des cotisations […] est
+      fixé à 30.000 francs CFP par mois ou 360.000 francs par an »
+    lu_le: 2026-11-24
+    empreinte: sha256:c4309d5c8c1f6cd6ee85474947ca445ce34ba9d74f00e09719ec8d4df3047569
+  bornes:
+    revenu.annee: [null, 1987-01-01]
+  contenu:
+    droit: >-
+      4,5 % du salaire plafonné, 3 % pour l'employeur et 1,5 % pour le salarié, du
+      1er avril 1968 au 31 janvier 1986, puis 5,25 % (3,50 et 1,75) par l'arrêté n°
+      54 CM du 17 janvier 1986 ; le plafond mensuel, 30 000 F, relevé par arrêtés et
+      décisions : 50 000 F en avril 1976, 65 000 F en octobre 1977, puis 70 000 à
+      85 000 F de 1978 à 1981 par échelons du 1er janvier, 130 000 F en 1983, 170 000
+      F en avril 1984, 187 500 F en mars 1985
+    table:
+      fichier: legislation/cps_polynesie_cotisations.csv
+      lignes:
+        date_effet: ['1968-04-01', '1976-04-01', '1977-10-01', '1978-01-01', '1979-01-01',
+          '1980-01-01', '1981-01-01', '1983-01-01', '1984-04-01', '1985-03-01', '1986-02-01']
+      cle: date_effet
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, sur LexPol : la délibération et les arrêtés, qui fixent des
+    taux et des plafonds sans cas chiffré
+- id: deliberation_de_1987
+  statut: lue
+  textes:
+  - reference: >-
+      délibération n° 87-11 AT du 29 janvier 1987 portant institution d'un régime de
+      retraite des travailleurs salariés de la Polynésie française, JOPF n° 7 N du 12
+      février 1987, p. 242 (LexPol, texte 179835, version en vigueur au 12 février
+      1987)
+    article: articles 21 et 22
+    en_vigueur: 1987-01-01
+    publie_le: 1987-02-12
+    citation: >-
+      « Le plafond des salaires retenus pour le calcul des cotisations est égal à 2,5
+      fois la valeur mensuelle du SMIG au 31 décembre de l'année précédente » (art.
+      21) ; « Le taux de la double cotisation, patronale et ouvrière, est réparti à
+      raison des deux tiers à la charge de l'employeur et d'un tiers à la charge du
+      travailleur salarié. Ce taux est fixé par arrêté en conseil des ministres, après
+      avis du conseil d'administration. Ce taux évoluera, dans le cadre de palliers
+      quinquennaux, pour atteindre à terme un maximum de 15 % » (art. 22)
+    lu_le: 2026-11-24
+    empreinte: sha256:6d62dd78320a770a8ead8a81fd72aae12ac0772ec6959f81b389f6ad581bbfca
+  bornes:
+    revenu.annee: [1987-01-01, 1996-01-01]
+  contenu:
+    droit: >-
+      le taux de l'arrêté de l'année, deux tiers et un tiers : 5,25 % en 1987, 6 %
+      en avril 1988, 6,75 % en février 1990, 7,20 % en 1991, 7,65 % de 1992 à 1994,
+      8,10 % en 1995 ; le plafond, 2,5 SMIG mensuels du 31 décembre précédent : 188
+      908 F en 1988, 196 567 F en février 1989, 200 583 F en février 1990, 204 730 F
+      en 1992, 209 275 F en 1993 et 1994, 213 622 F en 1995
+    table:
+      fichier: legislation/cps_polynesie_cotisations.csv
+      lignes:
+        date_effet: ['1987-02-01', '1988-01-01', '1988-04-01', '1989-02-01', '1990-02-01',
+          '1991-01-01', '1992-01-01', '1993-01-01', '1994-01-01', '1995-01-01']
+      cle: date_effet
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, sur LexPol : la délibération et les arrêtés de taux, sans
+    cas chiffré
+- id: plafond_et_tranche_b_de_1996
+  statut: lue
+  textes:
+  - reference: >-
+      délibération n° 87-11 AT, article 21, rédaction de la délibération n° 96-11 du
+      18 janvier 1996, JOPF n° 5 N du 1er février 1996, p. 168 (LexPol, texte 179835,
+      version en vigueur au 1er février 1996)
+    article: articles 21 et 22
+    en_vigueur: 1996-01-01
+    publie_le: 1996-02-01
+    citation: >-
+      « Le plafond mensuel des salaires retenus pour le calcul des cotisations est
+      fixé à 218.000 F CFP pour compter du 1er janvier 1996. Il sera revalorisé
+      annuellement par arrêté du conseil des ministres sur proposition du conseil
+      d'administration de l'organisme de gestion, en tenant compte de l'évolution du
+      salaire moyen déclaré d'une année à l'autre sur une période de référence du 1er
+      juillet au 30 juin de l'année précédente et dans la limite du plafond du régime
+      » (art. 21) ; l'article 22 garde le maximum de 15 %
+    lu_le: 2026-11-24
+    empreinte: sha256:fc04fcd810c3beb19a2e5c9ee36fae4c9a169eabb8b84eaefc29032831920fe8
+  - reference: >-
+      délibération n° 95-180 AT du 26 octobre 1995 instituant un régime de retraite
+      tranche B, JOPF n° 45 N du 9 novembre 1995, p. 2212 (LexPol, texte 181133)
+    article: articles 5, 18 et 20
+    en_vigueur: 1996-01-01
+    publie_le: 1995-11-09
+    citation: >-
+      « La part du salaire prise en considération, appelée "tranche B", comprend la
+      part de rémunération supérieure au plafond mensuel servant au calcul des
+      cotisations du régime de retraite de base et 2 fois le montant dudit plafond »
+      (art. 5) ; « Sont obligatoirement assujettis au présent régime à compter du 1er
+      janvier 1996 tout employeur et tout travailleur salarié relevant du régime de
+      base » (art. 18) ; « Le taux de la double cotisation, patronale et ouvrière, est
+      fixé par arrêté en conseil des ministres et réparti à raison de 2/3 à la charge
+      de l'entreprise et 1/3 à la charge du salarié » (art. 20)
+    lu_le: 2026-11-24
+    empreinte: sha256:6b54207483257d133bf113a47f4b69052e7dc1230a398b40b3c6e4399cb59732
+  bornes:
+    revenu.annee: [1996-01-01, 2013-01-01]
+  contenu:
+    droit: >-
+      en tranche A, le taux de l'arrêté de l'année, 8,10 % en 1996 à 15 % en 2011 et
+      2012, sous le plafond de 218 000 F revalorisé par arrêté, 246 000 F de 2009 à
+      2013 ; en tranche B, de un à deux plafonds, 3,21 % en 1996 et 1997, 4,50 % en
+      1998, puis chaque année plus, 14,43 % de 2011 à 2013 ; deux tiers et un tiers
+    table:
+      fichier: legislation/cps_polynesie_cotisations.csv
+      lignes:
+        date_effet: ['1996-01-01', '1997-01-01', '1998-01-01', '1999-01-01', '2000-01-01',
+          '2001-01-01', '2002-01-01', '2003-01-01', '2004-01-01', '2005-01-01', '2006-01-01',
+          '2007-01-01', '2008-01-01', '2009-01-01', '2010-01-01', '2011-01-01', '2012-01-01']
+      cle: date_effet
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, sur LexPol : les délibérations et les arrêtés de taux, sans
+    cas chiffré
+- id: maximum_de_16_77_de_2012
+  statut: lue
+  textes:
+  - reference: >-
+      loi du pays n° 2012-22 du 16 novembre 2012 portant diverses dispositions
+      relatives au régime de retraite des travailleurs salariés de la Polynésie
+      française, JOPF n° 51 NS du 16 novembre 2012, p. 3039 (LexPol ; fac-similé du
+      JOPF)
+    article: article LP 4
+    en_vigueur: 2012-11-16
+    publie_le: 2012-11-16
+    citation: >-
+      « L'alinéa 2 de l'article 22 de la délibération n° 87-11 AT du 29 janvier 1987
+      modifiée est abrogé et modifié comme suit : "Ce taux ne peut dépasser un maximum
+      de 16,77 %" »
+    lu_le: 2026-11-24
+    empreinte: sha256:8cb44b9f4522336319e9bb99e9174705fe1775271f351d5be62a432afe441684
+  bornes:
+    revenu.annee: [2013-01-01, 2014-01-01]
+  contenu:
+    droit: >-
+      en tranche A, 16,77 % (11,18 et 5,59), le maximum nouveau, que l'arrêté n° 1690
+      CM porte dès le 1er décembre 2012 ; en tranche B, 14,43 % ; plafond de 246 000 F
+    table:
+      fichier: legislation/cps_polynesie_cotisations.csv
+      lignes:
+        date_effet: ['2012-12-01', '2013-01-01']
+      cle: date_effet
+  exemples: aucun trouvé
+  exemples_cherches: le 24 novembre 2026, sur LexPol, sans cas chiffré
+- id: sans_maximum_de_2014
+  statut: lue
+  textes:
+  - reference: >-
+      loi du pays n° 2013-26 du 9 décembre 2013 abrogeant le second alinéa de
+      l'article 22 de la délibération n° 87-11 AT, JOPF n° 64 NS du 9 décembre 2013,
+      p. 2394 (LexPol ; fac-similé du JOPF)
+    article: article unique
+    en_vigueur: 2013-12-09
+    publie_le: 2013-12-09
+    citation: >-
+      « Le second alinéa de l'article 22 de la délibération n° 87-11 AT du 29 janvier
+      1987 portant institution d'un régime de retraite des travailleurs salariés de la
+      Polynésie française est abrogé. »
+    lu_le: 2026-11-24
+    empreinte: sha256:6c4a93cc52bd0d18edaae385fc54cffdb0df85c1a9c2b833e2ea64004d84219b
+  bornes:
+    revenu.annee: [2014-01-01, 2020-01-01]
+  contenu:
+    droit: >-
+      en tranche A, le taux de l'arrêté sans maximum : 18,15 % en 2014, 19,02 % en
+      2015, 19,83 % en 2016, 20,34 % en 2017, 20,85 % en 2018, 21,36 % en 2019 ; en
+      tranche B, 15,54 % en 2014, 15,99 % en 2015, 17,43 % depuis 2016 ; plafond de
+      254 000 F en 2014 à 259 000 F en 2019
+    table:
+      fichier: legislation/cps_polynesie_cotisations.csv
+      lignes:
+        date_effet: ['2014-01-01', '2015-01-01', '2016-01-01', '2017-01-01', '2018-01-01',
+          '2019-01-01']
+      cle: date_effet
+  exemples: aucun trouvé
+  exemples_cherches: le 24 novembre 2026, sur LexPol, sans cas chiffré
+- id: loi_du_pays_de_2019
+  statut: lue
+  textes:
+  - reference: >-
+      délibération n° 87-11 AT, articles 21, 22 et LP 28-5, et délibération n° 95-180
+      AT, articles 5, 20 et LP 22-5, dans leurs versions en vigueur au 1er juillet
+      2019, rédaction de la loi du pays n° 2019-6 du 1er février 2019, JOPF n° 8 NS du
+      1er février 2019, p. 238 (LexPol, textes 179835 et 181133)
+    article: 87-11, art. 22 et LP 28-5 ; 95-180, art. 5 et LP 22-5
+    en_vigueur: 2019-07-01
+    publie_le: 2019-02-01
+    citation: >-
+      « Ce taux est fixé par arrêté en conseil des ministres, après avis du conseil
+      d'administration » (87-11, art. 22) ; « Il est créé une cotisation d'équilibre
+      du régime de retraite des travailleurs salariés de la Polynésie française. […]
+      Elle est assise sur la part des rémunérations comprise entre un seuil et un
+      plafond définis par arrêté pris en conseil des ministres » (87-11, art. LP
+      28-5) ; « La rémunération prise en compte pour le calcul des cotisations de
+      retraite au titre du présent régime correspond à la part de rémunération
+      supérieure au plancher de tranche B, dans la limite d'un certain plafond »
+      (95-180, art. 5) ; « Il créé une cotisation d'équilibre du régime de retraite
+      tranche B » (95-180, art. LP 22-5)
+    lu_le: 2026-11-24
+    empreinte: sha256:63e647ef2962d85a66471f8c643d55baacfb42b1a6fee7d5cef86220c2cae407
+  bornes:
+    revenu.annee: [2020-01-01, null]
+  contenu:
+    droit: >-
+      en tranche A, 22 % de 2020 à 2022 (14,67 et 7,33), 22,99 % au 1er octobre 2022,
+      23,53 % (15,69 et 7,84) depuis 2023, sous un plafond de 264 000 F, 269 000 F en
+      2026 ; en tranche B, 17,43 % (11,62 et 5,81) entre le plancher, égal au plafond
+      de la tranche A, et un plafond de 520 000 F, 525 000 F en 2026 ; aucun arrêté
+      lu, de 2019 à 2026, ne fixe le taux des cotisations d'équilibre
+    table:
+      fichier: legislation/cps_polynesie_cotisations.csv
+      lignes:
+        date_effet: ['2020-01-01', '2021-01-01', '2022-01-01', '2022-10-01', '2023-01-01',
+          '2024-01-01', '2025-01-01', '2026-01-01']
+      cle: date_effet
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 24 novembre 2026, sur LexPol : les arrêtés de taux de 2019 à 2026, sans cas
+    chiffré ; la fiche du CLEISS lue le 16 octobre 2026 donne les taux et le plafond
+    de 2026, que la table retrouve
+approximations:
+- version: [deliberation_de_1967, deliberation_de_1987, plafond_et_tranche_b_de_1996,
+    maximum_de_16_77_de_2012, sans_maximum_de_2014, loi_du_pays_de_2019]
+  ecart: >-
+    La fiche de régime proposée porte le plafond propre du territoire année par année,
+    en euros (`borne_haute_par_annee`, et `borne_basse_par_annee` pour la tranche B),
+    jusqu'en 2026 ; au-delà, celui de 2026, gelé, quand les arrêtés le relèvent chaque
+    année. La fiche de régime du dépôt prenait le plafond de la Sécurité sociale
+    nationale (assiette `plafonnee`) sur toute la période : 4 005 euros par mois en
+    2026, contre 269 000 F, soit 2 254 euros (1 000 F = 8,38 euros).
+  effet: >-
+    nul jusqu'en 2026 ; au-delà, la cotisation d'un salaire au-dessus du plafond est
+    sous-estimée de la hausse du plafond (1,9 % en 2026 ; à ce rythme, 10 % en 2031). Le
+    dépôt surestimait de 77 % la cotisation de tranche A d'un salaire de 4 000 euros par
+    mois en 2026 : 941 euros au lieu de 530
+- version: [deliberation_de_1967, deliberation_de_1987, plafond_et_tranche_b_de_1996,
+    maximum_de_16_77_de_2012, sans_maximum_de_2014, loi_du_pays_de_2019]
+  ecart: >-
+    Le taux d'une année est celui du 1er janvier ; douze changements prennent effet
+    en cours d'année (avril 1968, avril 1976, octobre 1977, avril 1984, mars 1985,
+    février 1986, février 1987, avril 1988, février 1989, février 1990, décembre 2012,
+    octobre 2022), que la table garde au jour et dont la moyenne annuelle est dans
+    cps_polynesie_par_annee.csv.
+  effet: >-
+    au plus 0,69 point sur l'année du changement : 4,5 % au lieu de 5,19 % en
+    moyenne en 1986, 6 % au lieu de 6,69 % en 1990, 22 % au lieu de 22,25 % en 2022
+- version: [plafond_et_tranche_b_de_1996, maximum_de_16_77_de_2012, sans_maximum_de_2014,
+    loi_du_pays_de_2019]
+  ecart: >-
+    La tranche B garde dans la fiche de régime 17,43 % depuis 1996, sur la tranche
+    que bornent les plafonds du territoire : ses taux historiques n'y entrent qu'avec la
+    série du point (fiche cps_polynesie_pension_de_tranche_b, approximations).
+  effet: >-
+    les cotisations de tranche B que lit le compte notionnel sont 5,4 fois celles du
+    droit en 1996 et 1997 (17,43 % au lieu de 3,21 %)
+- version: [loi_du_pays_de_2019]
+  ecart: >-
+    Les cotisations d'équilibre de 2019 (87-11, art. LP 28-5 ; 95-180, art. LP 22-5)
+    n'ont de taux dans aucun arrêté lu ; la contribution au Fonds social retraite que
+    portent les arrêtés de taux (0 % en 2026) n'est pas relevée.
+  effet: nul tant qu'aucun arrêté ne les fixe
+sources:
+  lu_le: 2026-11-24
+  prochaine_relecture: 2027-05-24
+  a_relire:
+  - >-
+    Les plafonds de 1988, 1990 et 1991, que les arrêtés lus ne donnent pas : la table
+    les déduit de l'article 21 de 87-11 (2,5 SMIG mensuels du 31 décembre précédent)
+    et de l'annexe 1 de la délibération n° 95-180, qui donne le SMIG horaire de
+    chaque année ; à confirmer sur les arrêtés du SMIG.
+  - >-
+    Le plafond de 1987 : l'arrêté n° 11 CM du 9 janvier 1987, antérieur à la
+    publication de 87-11, garde 187 500 F ; l'article 21, s'il vaut dès le 1er
+    janvier 1987, donnerait 188 908 F (2,5 SMIG mensuels à 447,11 F l'heure), 0,75 %
+    de plus. La table suit l'arrêté.
+  - >-
+    Le plafond de la tranche B en 2002, 458 000 F, lu sur l'image du fac-similé, que
+    le texte reconnu donnait 456 000 F.
+  - >-
+    De 1968 à 1985, l'article 28 de 67-110 garde 4,5 % dans toutes ses versions ;
+    l'arrêté n° 54 CM du 17 janvier 1986 porte 5,25 % sans que la version de la
+    délibération du 10 juillet 1986 change cet article : le texte qui l'y autorise
+    n'a pas été lu.
+  lectures:
+  - type: autre
+    reference: >-
+      LexPol : délibérations n° 67-110, 87-11 AT et 95-180 AT dans leurs versions
+      datées ; lois du pays n° 2012-22, 2013-26 et 2019-6 ; arrêtés et décisions de
+      taux et de plafond de 1961 à 2025, cinquante-quatre changements, chacun avec son
+      empreinte dans la table datée ; copies PDF du 24 novembre 2026
+    url: https://lexpol.cloud.pf/LexpolAfficheTexte.php?texte=179835
+    date: 2026-11-24
+  - type: autre
+    reference: >-
+      CLEISS, « Le régime polynésien de sécurité sociale des salariés », lu le 16
+      octobre 2026 : les taux et le plafond de 2026
+    url: https://www.cleiss.fr/docs/regimes/regime_pf_salaries.html
+    date: 2026-10-16
+reformes: []
+code:
+  moteur: >-
+    les cotisations de la fiche de paie et du compte notionnel : la ligne de
+    cotisation de la fiche de régime de l'année, une par suite d'années au même taux
+    du 1er janvier, dont les bornes en euros de chaque année (`borne_haute_par_annee`,
+    `borne_basse_par_annee`, comme le plafond propre du RCI) remplacent le plafond
+    national ; au-delà de 2026, les bornes de 2026, gelées
+  javascript: >-
+    moteur/js/regimes.js : PeriodeRegime.bornesAssietteEnEuros,
+    PeriodeRegime.bornesDeLAnnee, PeriodeRegime.bornesEnEuros ;
+    moteur/js/droit/acquerir.js : acquerir
+  parametres: >-
+    regimes/cps_polynesie.yaml, regimes/cps_polynesie_tranche_b.yaml : assiette,
+    taux_cotisation_retraite, part_salariale, borne_basse_par_annee,
+    borne_haute_par_annee, borne_basse_euros, borne_haute_euros ;
+    legislation/cps_polynesie_cotisations.csv : date_effet, plafond_a_xpf_mois, taux_a,
+    employeur_a, salarie_a, plancher_b_xpf_mois, plafond_b_xpf_mois, taux_b,
+    employeur_b, salarie_b
+  tests: [tests/test_cps_polynesie.py]
+historique:
+- >-
+  2026-11-24 — écrite sur les textes, lus sur LexPol : six versions par année de
+  revenu, de la délibération de 1967 à la loi du pays de 2019, et la table de leurs
+  cinquante-quatre changements de taux et de plafond, chacun à son arrêté. La fiche
+  de régime portait 23,53 % sur toute la période.
+effet: >-
+  Les salariés de Polynésie française : leurs cotisations de tranche A au compte
+  notionnel, au taux de l'année au lieu de celui de 2023 sur toute la carrière —
+  6 % en 1990, 15 % en 2011, au lieu de 23,53 %.
