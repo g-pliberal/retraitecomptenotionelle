@@ -3245,8 +3245,12 @@ inventaire:
     couverture: partiel
     statuts: [chirurgien_dentiste_ou_sage_femme, sage_femme]
     textes:
-    - {reference: "décret n° 2008-1490 du 30 décembre 2008 (fusion de la CARCD et de\
-        \ la CARSAF)", id: null}
+    - {reference: "décret n° 55-16 du 3 janvier 1955 (cotisations : mise en route du\
+        \ régime au 1er janvier 1955)", id: JORFTEXT000000672941}
+    - {reference: "décret n° 2008-1421 du 19 décembre 2008 relatif à la fusion de deux\
+        \ sections professionnelles (CARCD et CARSAF)", id: JORFTEXT000019994840}
+    - {reference: "décret n° 2008-1423 du 19 décembre 2008 fixant les modalités d'intégration\
+        \ des sages-femmes (articles 1er à 3)", id: JORFTEXT000019994860}
     - {reference: "statuts du régime complémentaire approuvés par l'arrêté du 1er octobre\
         \ 2007", id: JORFTEXT000000252172}
     - {reference: "statuts du régime complémentaire approuvés par l'arrêté du 13 avril\
@@ -3254,12 +3258,13 @@ inventaire:
     - {reference: "règlement du régime complémentaire approuvé par l'arrêté du 10 juillet\
         \ 2026", id: JORFTEXT000054435736}
     manque: >-
-      La CARSAF des sages-femmes, fusionnée dans la CARCDSF en 2009, avait son propre
-      barème avant : les sages-femmes d'avant 2009 reçoivent celui des dentistes. Les
-      statuts d'avant 2007, publiés au Bulletin officiel, ne sont pas lus : avant le
-      11 octobre 2007 la fiche garde la règle d'âge du régime de base. Le tableau de
-      minoration des nés de juillet 1951 à 1954 (arrêté du 9 juillet 2012) n'est publié
-      qu'en image, et 1,25 % par trimestre en tient lieu.
+      Les statuts d'avant 2007, publiés au Bulletin officiel, ne sont pas lus : avant
+      le 11 octobre 2007 la fiche garde la règle d'âge du régime de base. Le tableau
+      de minoration des nés de juillet 1951 à 1954 (arrêté du 9 juillet 2012) n'est
+      publié qu'en image, et 1,25 % par trimestre en tient lieu. La pension se calcule
+      encore au rendement des cotisations ; seuls les points d'intégration des sages-femmes
+      (décret n° 2008-1423, article 3) se paient à la valeur de service (`servi`), que
+      la caisse publie chaque année, sauf en 2013, 2015, 2016, 2018 et 2019 (interpolées).
 
   - code: cavp_complementaire
     nom: Complémentaire des pharmaciens (CAVP)
