@@ -93,9 +93,10 @@ versions:
 approximations:
 - version: [formule_2016, majorations_exclues]
   ecart: >-
-    LA DMR est présumée : l'espérance de vie à soixante ans du sexe de l'agent, de l'année
-    qui précède sa radiation (data/reference/mortalite/esperances_vie.csv, e60,
-    certifiée) ; le décret dit « l'espérance de vie à soixante ans fournie par l'INSEE »
+    LA DMR est présumée (Q1 du lot du 4 décembre, question posée à la DGAC) : l'espérance
+    de vie à soixante ans de l'année de la radiation, sans distinction de sexe, prise à la
+    moyenne des deux sexes faute de la série d'ensemble au dépôt
+    (data/reference/mortalite/esperances_vie.csv, e60, certifiée) ; le décret dit « l'espérance de vie à soixante ans fournie par l'INSEE »
     sans l'année ni le sexe, et la pratique de la caisse n'est pas publiée. LA DAR : la
     durée requise de la pension civile, celle de L. 13, III pour qui peut liquider avant
     soixante ans (duree_requise_avant_soixante_ans.csv) ; ce III est abrogé au
@@ -105,7 +106,8 @@ approximations:
     complément, est lu dans le texte de 1997 (deux alinéas, le second celui des ayants
     droit) ; le découpage des rédactions depuis 2006 n'est pas vérifié au fac-similé
   effet: >-
-    au cas 6, 4 639,42 € par an avec l'espérance de vie des hommes, 5 384,71 € avec celle
+    au cas 6 (radié en 2025, e60 de 23,9 et 28,0 ans), 5 021,38 € par an sous la lecture
+    retenue ; 4 639,42 € avec l'espérance de vie des hommes de 2024, 5 384,71 € avec celle
     des femmes ; non servi par le moteur
 - version: [majorations_exclues]
   ecart: >-
@@ -139,6 +141,6 @@ historique:
   - 2026-11-24 — née de la version `complement_individuel` de atc_icna_allocation, qui mêlait deux prestations sous une borne qui n'était que de l'une.
 effet: >-
   pour le cas 6 (radié par limite d'âge en 2025 avec 156 trimestres sur 167),
-  4 639,42 € par an pendant treize ans, 60 312,44 € en tout, que le moteur ne sert pas.
+  5 021,38 € par an pendant treize ans, 65 277,92 € en tout, que le moteur ne sert pas.
 
 # ---------------------------------------------------------------------------

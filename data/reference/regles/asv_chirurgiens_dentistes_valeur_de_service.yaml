@@ -175,11 +175,14 @@ approximations:
     carrière ne l'atteint (29 années au plus, 315 points environ) ; de 2007 à 2021, une
     carrière commencée tôt le dépasse (17 × 11,2 + 23 × 10 = 420,4 points pour 1978-2017,
     plus l'ajustement), et le texte ne dit pas à quelle valeur se comptent les « 420
-    points » quand chaque tranche a la sienne
+    points » quand chaque tranche a la sienne. Lecture retenue (Q149 du lot du
+    4 décembre, question posée à la caisse) : le plafond ne vise que les points d'avant
+    1995, qui n'y atteignent jamais (17 × 11,2 = 190,4 points pour 1978-1994) ; le
+    modèle, qui ne l'applique pas, la suit donc déjà
   effet: >-
-    née en 1953, conventionnée de 25 à 67 ans, partie en 2020 : 444,01 points servis au
-    lieu de 420, environ 5 % de trop ; aucun effet pour une pension prenant effet depuis
-    2022
+    nul sous la lecture retenue ; sous la lecture qui plafonnerait tous les points, la
+    dentiste née en 1953, conventionnée de 25 à 67 ans, partie en 2020, aurait 420 points
+    au lieu de 444,01, environ 5 % de moins ; aucun effet depuis 2022
 textes_sans_effet:
 - id: LEGIARTI000054168487
   article: décret n° 78-283, article 3
