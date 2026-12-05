@@ -4557,7 +4557,11 @@ BUDGETS_DEPLIES: dict[str, int] = {
     # Puis à 7 770 le 4 décembre 2026 (action 191) : deux minima de pension
     # entrent à l'inventaire, le talon des navigants et le minimum de Mayotte,
     # chacun sa ligne dans les deux tableaux (7 766 mots).
-    "/avantages": 7770,
+    # Puis à 7 830 le 5 décembre 2026 (action 191) : le minimum de pension des
+    # chemins de fer secondaires entre à l'inventaire, sa ligne dans les deux
+    # tableaux et son nom dans la phrase des lignes pas encore mesurées
+    # (7 826 mots).
+    "/avantages": 7830,
     # Méthode et sources tout déplié, hors ses deux bases : 5 944 mots le
     # 24 octobre 2026 (action 173, étape 10). Ses dépliants redisaient trois
     # fois que le choix des maturités ne change rien sous les taux à terme,
