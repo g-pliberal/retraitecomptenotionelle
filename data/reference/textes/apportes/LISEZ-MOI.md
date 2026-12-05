@@ -136,7 +136,7 @@ fac-similés du projet.
 | `JORF_19630125_21.pdf` | arrêté du 21 janvier 1963 | `a227e3767fd65e51a4baa67cead1b36a370bd060d30dd39b815201acc7cccd37` |
 | `JORF_19681127_279.pdf` | décrets n° 68-1028 et 68-1029, arrêtés du 26 novembre 1968 | `198587beca5d1cc94add5841956faa550fcde66034a3c7e10bfaf40923015e13` |
 
-Téléchargés le 29 novembre 2026 depuis Légifrance, gardés parmi les
+Téléchargés les 29 et 30 novembre 2026 depuis Légifrance, gardés parmi les
 fac-similés du projet.
 
 | Fichier | Texte | sha256 |
@@ -154,6 +154,11 @@ fac-similés du projet.
 | `JORF_19690622_145.pdf` | décret n° 69-676 | `7ddb19568593d5fc12bb99746d9aa4f27f9cf83c52501ee90021cc33d0202bd5` |
 | `JORF_19700104_3.pdf` | décret n° 69-1267 | `fcf0dae5002579ca7853b6cc7fd778a9682807679dadc7c1d3211a1f76b16370` |
 | `JORF_19880902_205.pdf` | avis de l'arrêté du 16 août 1988 (règlement statutaire du bâtiment, publié au Bulletin officiel), non transcrit | `d4e77a29d54d637817178593591cfd56d6d2485a24aec4e83cc7a18175704285` |
+| `JORF_19670514_112.pdf` | avis de l'arrêté du 20 avril 1967 (règlement du bâtiment, au Bulletin officiel), non transcrit | `3cbe45209719afe0eb7b8c501bb8096c71a10272fb698eef49f62572863e1faf` |
+| `JORF_19680830_204.pdf` | avis de l'arrêté du 23 juillet 1968 (idem), non transcrit | `54ac37d67e6d5c012e295ff37ff4306910dfc002da7f650c98f7ccd09ff7ef39` |
+| `JORF_19690625_148.pdf` | avis des deux arrêtés du 10 juin 1969 (idem), non transcrit | `02a7048a0b0be15033fada59ffa7b6aeb0f596ea4a26c43c7b69dc7d52e1f3d2` |
+| `JORF_19710520_117.pdf` | avis de l'arrêté du 27 avril 1971 (idem), non transcrit | `493c2d9e2697b90d984812ec913fa91d2b1439fe435ec123f655e7a709f9b4b1` |
+| `JORF_19870905_205.pdf` | avis de l'arrêté du 24 août 1987 (idem), non transcrit | `fc9ec719d23c962898b0d5730994fd16e7ec6ac04a661ed3050993ee8d96aa43` |
 
 Le fac-similé d'un numéro se rouvre depuis la page du texte sur Légifrance
 (`adresse`), bouton « Télécharger le Journal officiel… (version papier

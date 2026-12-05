@@ -455,14 +455,10 @@ versions:
       décembre 2016, le RCI (L. 635-1)
   exemples: aucun trouvé
   exemples_cherches: >-
-    index JORF et LEGI du dépôt, à jour au 23 novembre 2026 ; aucune valeur du point
-    publiée au JO
+    index JORF et LEGI du dépôt, à jour au 23 novembre 2026 ; les avis des arrêtés de
+    1967, 1968, 1969, 1971 et 1987, lus au JO le 5 décembre 2026 : aucune valeur du
+    point publiée au JO
 textes_a_relire:
-- {id: JORFTEXT000000442421, article: "arrêté du 20 avril 1967, adjonctions au règlement de la caisse (JO du 14 mai 1967)", publie_le: 1967-05-14, question: "le fonds de valorisation, le taux de la cotisation de valorisation : le JO porte-t-il le règlement, ou un avis seul ?"}
-- {id: JORFTEXT000000828515, article: "arrêté du 23 juillet 1968, modifications du règlement (JO du 30 août 1968)", publie_le: 1968-08-30, question: "le prix du point (article 9), les classes"}
-- {id: JORFTEXT000000626101, article: "arrêté du 10 juin 1969, modifications du règlement (JO du 25 juin 1969)", publie_le: 1969-06-25, question: "ce qui accompagne le taux de 1,2 % au 1er juillet 1969"}
-- {id: JORFTEXT000000450602, article: "arrêté du 27 avril 1971, article 5 quater du règlement (JO du 20 mai 1971)", publie_le: 1971-05-20, question: "ce que règle l'article 5 quater"}
-- {id: JORFTEXT000000840835, article: "arrêté du 24 août 1987, articles 13, 15, 18 et 23 du règlement statutaire (JO du 5 septembre 1987)", publie_le: 1987-09-05, question: "l'âge, la réversion, la valeur du point en 1987"}
 - {id: JORFTEXT000000733546, article: "arrêté du 18 décembre 1996, statuts de la caisse, articles 1er, 3 et 4 (JO du 26 décembre 1996 ; l'index en porte le texte)", publie_le: 1996-12-26, question: "le rattachement des ressortissants du régime de base à l'Organic au 1er janvier 1997 : sans effet sur le régime complémentaire ?"}
 - {id: LEGIARTI000026885834, article: "décret n° 50-60, article 6 bis, rédaction de 2013", question: "le coefficient de 0,75 de 2013 réduit-il la valeur du point ou sa revalorisation ? Lu comme un prorata de neuf mois, du 1er juillet 2012 au 1er avril 2013, sans certitude"}
 sources:
@@ -474,9 +470,10 @@ sources:
     points d'une cotisation (le prix du point), le taux de la cotisation de
     valorisation, la valeur de service du point de chaque année, et le règlement de
     1999 au Bulletin officiel du ministère de l'emploi et de la solidarité. Les
-    arrêtés de 1967 à 1987 qui les approuvent sont au Journal officiel (textes_a_relire),
-    où ceux de 1968 et de 1988 n'ont qu'un avis ; sans le prix et la valeur du point,
-    le régime ne se chiffre pas.
+    arrêtés de 1967 à 1988 qui les approuvent n'ont au Journal officiel qu'un avis,
+    lu sur les fac-similés : le texte est au Bulletin officiel du ministère des
+    affaires sociales ; sans le prix et la valeur du point, le régime ne se chiffre
+    pas.
   - >-
     Décider si le régime reçoit son propre fichier (regimes/entrepreneurs_batiment
     proposé) ou reste sur la ligne des conjoints de commerçants.
@@ -488,6 +485,18 @@ sources:
       avril 1967 (p. 3637-3638), 28 décembre 1968, 22 juin 1969 (p. 6315), 4 janvier
       1970 (p. 163) et 2 septembre 1988, téléchargés de Légifrance et lus sur l'image
     date: 2026-11-29
+  - type: jorf
+    reference: >-
+      fac-similés du Journal officiel des 14 mai 1967 (arrêté du 20 avril 1967 :
+      paragraphe 3 de l'article 5 bis et articles 32 à 36 du règlement), 30 août 1968
+      (arrêté du 23 juillet 1968 : article 5 ter et articles 10, 12, 13, 17, 18 et
+      21 bis), 25 juin 1969 (deux arrêtés du 10 juin 1969, sans articles nommés), 20
+      mai 1971 (arrêté du 27 avril 1971 : article 5 quater) et 5 septembre 1987
+      (arrêté du 24 août 1987 : articles 13, 14, 18 et 23, p. 10284), lus sur l'image :
+      chacun un avis seul, le texte « inséré » ou « publié intégralement » au
+      Bulletin officiel du ministère des affaires sociales ; aucun prix ni aucune
+      valeur du point
+    date: 2026-12-05
   - type: jorf
     reference: >-
       décrets n° 50-60, 52-1026, 58-1046, 63-144, 67-337, 69-676, 69-1267, 97-1218 et
