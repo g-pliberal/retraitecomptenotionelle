@@ -83,6 +83,7 @@ export const FICHE_DU_VERSEMENT_FORFAITAIRE = "versement_forfaitaire_unique";
 export const FICHE_DU_VERSEMENT_AGIRC_ARRCO = "versement_unique_agirc_arrco";
 export const FICHE_DU_VERSEMENT_IRCANTEC = "versement_unique_ircantec";
 export const FICHE_DU_VERSEMENT_RCI = "versement_unique_rci";
+export const FICHE_DU_VERSEMENT_IRCEC = "versement_unique_ircec";
 
 /**
  * La majoration pour conjoint à charge, que `FichesDatees` lit à la date d'effet
@@ -2370,7 +2371,9 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
   // minimum, majorations et compléments compris.
   const fiabiliteVersee = verserEnCapital(moteur, carriere, pensions, avantages,
     pointsAcquis, nature, premiereRetraite,
-    new Map([...(liquidees.anticipations ?? []), ...(liquidees.surcotesDesPoints ?? [])]));
+    new Map([...(liquidees.anticipations ?? []), ...(liquidees.surcotesDesPoints ?? [])]),
+    new Set([...droits.cumulCotisations].filter(([, cumul]) => cumul > 0.0)
+      .map(([code]) => code)));
   if (fiabiliteVersee !== null) {
     fiabiliteGlobale = Math.min(fiabiliteGlobale, fiabiliteVersee);
   }
@@ -2447,8 +2450,8 @@ export function salaireDeReferencePoints(moteur, regime, annee) {
  * qui le dit ; son montant annuel reste celui de la pension remplacée. Rend la
  * fiabilité des barèmes lus quand un versement remplace une pension, null
  * sinon. Le versement forfaitaire unique du régime général, celui de
- * l'Agirc-Arrco (ou de l'Arrco et de l'Agirc), celui de l'Ircantec ; jamais la
- * retraite progressive. Voir `verser_en_capital` du Python.
+ * l'Agirc-Arrco (ou de l'Arrco et de l'Agirc), celui de l'Ircantec, ceux du RAAP
+ * et du RACL de l'IRCEC ; jamais la retraite progressive. Voir `verser_en_capital` du Python.
  */
 /**
  * Les pensions de `retenues` (des indices de `pensions`) que le versement
@@ -2477,7 +2480,8 @@ export function groupesDuVersement(pensions, retenues, totalises) {
 }
 
 export function verserEnCapital(moteur, carriere, pensions, avantages, pointsAcquis,
-  nature = "definitive", premiereRetraite = null, coefficients = new Map()) {
+  nature = "definitive", premiereRetraite = null, coefficients = new Map(),
+  auRendement = new Set()) {
   const dateEffet = dateDEffet(carriere);
   if (dateEffet === null || nature === "provisoire") {
     return null;
@@ -2706,6 +2710,70 @@ export function verserEnCapital(moteur, carriere, pensions, avantages, pointsAcq
           + `× salaire de référence de ${annee}, ${formatFixe(reference[0], 4)} €)`);
         fiabilites.push(reference[1], fiabiliteDepuisTexte(regle.fiabilite));
       }
+    }
+  }
+  // L'IRCEC, depuis 2014 : sous un minimum de points, le RAAP (ses deux taux
+  // ensemble) et le RACL ne servent pas de pension, mais un versement unique de
+  // quinze annuités (arrêté du 21 novembre 2013, règlements du RAAP, articles 27
+  // et 32, et du RACL, article 23). Le RACL sert la pension à qui la demande
+  // expressément : le modèle ne prête cette demande à personne.
+  regle = moteur.fichesDatees.regle(FICHE_DU_VERSEMENT_IRCEC, dateEffet);
+  if (regle !== null && regle.existe) {
+    for (const groupe of regle.groupes) {
+      const membres = [];
+      pensions.forEach((pension, indice) => {
+        if (groupe.regimes.includes(pension.regime) && pension.montant > 0.0
+            && sansCapital(pension)) {
+          membres.push(indice);
+        }
+      });
+      // Un régime que le modèle sert, en tout ou en partie, au rendement de
+      // cotisations sans prix d'achat lu — le RACL, dont la valeur de service
+      // n'est pas lue, les années du RAAP sans barème — ne se compare pas au
+      // seuil : son compte de points est inconnu, ou incomplet.
+      const comptes = membres.every((indice) => pointsAcquis.has(pensions[indice].regime)
+        && !auRendement.has(pensions[indice].regime));
+      const total = membres.reduce(
+        (somme, indice) => somme + (pointsAcquis.get(pensions[indice].regime) ?? 0.0), 0.0);
+      const seuilPoints = Number(groupe.seuil_points);
+      if (membres.length === 0 || !comptes || !(total < seuilPoints)) {
+        continue;
+      }
+      const annuites = Math.trunc(groupe.annuites);
+      const debut = ` ; ${formatFixe(total, 2, true)} points, moins de `
+        + `${formatFixe(seuilPoints, 0, true)} : remplacée par un versement forfaitaire unique de `;
+      for (const indice of membres) {
+        const pension = pensions[indice];
+        if (groupe.base === "points") {
+          // Les points par la valeur de service, sans la minoration de la
+          // pension ni sa majoration (« points × valeur du point × 15 »).
+          const periode = periodeDeLiquidation(moteur.catalogue.obtenir(pension.regime),
+            carriere.dateLiquidation);
+          let valeur = liquider.valeurDuPoint(moteur, periode?.points_de ?? pension.regime,
+            carriere.dateLiquidation);
+          if (valeur === null && periode?.valeur_point_euros !== null
+              && periode?.valeur_point_euros !== undefined) {
+            // La valeur de service de la fiche, comme la liquidation la lit.
+            valeur = [liquider.valeurPointFiche(moteur, periode, carriere.anneeLiquidation),
+              Fiabilite.MOYENNE];
+          }
+          if (valeur === null) {
+            continue;
+          }
+          const points = pointsAcquis.get(pension.regime);
+          remplacer(indice, annuites * points * valeur[0], debut
+            + `${formatFixe(annuites * points * valeur[0], 2, true)} €, `
+            + `${formatFixe(points, 2, true)} points × valeur de service `
+            + `${formatFixe(valeur[0], 4)} € × ${annuites}`);
+          fiabilites.push(valeur[1]);
+        } else {
+          const montant = annuelle(pension);
+          remplacer(indice, annuites * montant, debut
+            + `${formatFixe(annuites * montant, 2, true)} €, ${annuites} fois `
+            + `la pension annuelle de ${formatFixe(montant, 2, true)} €`);
+        }
+      }
+      fiabilites.push(fiabiliteDepuisTexte(groupe.fiabilite));
     }
   }
   return fiabilites.length > 0 ? Math.min(...fiabilites) : null;

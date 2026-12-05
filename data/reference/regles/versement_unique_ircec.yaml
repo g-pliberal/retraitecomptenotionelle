@@ -1,0 +1,179 @@
+schema_version: 1
+id: versement_unique_ircec
+intitule: >-
+  Depuis 2014, sous un minimum de points, l'IRCEC ne sert pas de pension : au RAAP, moins de
+  30 points, ceux du taux plein et du taux aménagé ensemble, donnent un versement
+  forfaitaire unique de quinze annuités, qui se substitue à la pension ; au RACL, moins de
+  850 points, le même versement, sauf si l'adhérent demande expressément la pension.
+domaine: points
+regimes: [ircec_raap, ircec_raap_taux_amenage, ircec_racl]
+etape: completer_tous_regimes
+face: droit
+etat: approchee
+lit:
+- les points acquis à la date d'effet (Droits.points_acquis), ceux du RAAP au taux plein et au
+  taux aménagé ensemble
+- la pension annuelle de chacun, minoration et majoration pour enfants comprises
+- la nature de la demande
+- liquidation.date_effet
+ecrit:
+- le versement unique qui remplace la pension (PensionRegime.capital), et la formule qui le
+  dit ; le montant annuel reste celui de la pension remplacée
+dates_qui_decident: [liquidation.date_effet]
+# Les versions forment un partage de la date d'effet de la pension (§ 4.1). Le
+# moteur (moteur/js/droit/completer.js, `verserEnCapital`) lit : `existe` ;
+# `groupes`, dont chacun nomme les `regimes` dont les points se comptent
+# ensemble, le `seuil_points` sous lequel la pension n'est pas servie, les
+# `annuites` du versement, sa `base` — `points`, les points par la valeur de
+# service ; `pension`, la pension annuelle remplacée — et la `fiabilite` de la règle. Le remboursement des cotisations
+# du RACD sous 900 points n'est servi que sur demande : le modèle ne le prête pas.
+# Le moteur ne compare au seuil que les régimes dont il compte les points : il sert
+# le RACL au rendement de ses cotisations, faute de la valeur de service d'avant
+# 2026, et son groupe, lu, reste sans effet tant que ces points ne sont pas comptés.
+versions:
+- id: avant_2014
+  statut: supposee
+  hypothese: >-
+    les règlements d'avant 2014 ne sont qu'au Bulletin officiel. Le Journal officiel en
+    laisse voir : au RAAP, un « versement forfaitaire unique au bénéfice de l'adhérent » qui
+    « lui est réglé », sans seuil lu ; au RACL, « le minimum de quinze années de cotisations
+    exigé à l'article 18 pour l'ouverture du droit à la retraite », sans ce qui en tenait
+    lieu en deçà. Faute de seuil lu, la fiche sert la pension, comme le modèle le faisait
+  fiabilite: faible
+  textes:
+  - id: JORFARTI000028254004
+    article: arrêté du 21 novembre 2013, annexe, I (RAAP, article 32), II (RACL, article 24)
+    publie_le: 2013-12-01
+    citation: >-
+      « A l'article 32 "Versement forfaitaire unique au bénéfice de l'adhérent”, les mots :
+      "lui est réglé” sont remplacés par les mots : ", se substitue à la pension”. » ; « au
+      premier alinéa, les mots : "totalisant le minimum de quinze années de cotisations exigé
+      à l'article 18 pour l'ouverture du droit à la retraite, ” sont supprimés »
+  bornes:
+    liquidation.date_effet: [null, 2014-01-01]
+  contenu:
+    droit: aucun minimum de points lu ; la pension est servie
+    parametres:
+      existe: false
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    les fac-similés du Journal officiel de 1962 à 2013 (décrets n° 61-1304 et n° 62-420,
+    arrêtés qui les modifient) et le guide 2026 de l'IRCEC, lus du 24 novembre au 5 décembre
+    2026 : aucun barème ni exemple chiffré du versement unique d'avant 2014
+- id: reglements_de_2014
+  statut: lue
+  nee_de: JORFARTI000028254004
+  textes:
+  - id: JORFARTI000028254004
+    article: arrêté du 21 novembre 2013, annexe, I, article 27 du règlement du RAAP
+    en_vigueur: 2014-01-01
+    publie_le: 2013-12-01
+    citation: >-
+      « L'adhérent qui a obtenu au moins 30 points peut demander, par lettre recommandée avec
+      avis de réception, la liquidation de sa pension dont le service n'est pas subordonné à
+      la cessation de l'activité. »
+  - id: JORFARTI000028254004
+    article: arrêté du 21 novembre 2013, annexe, I, article 32 du règlement du RAAP
+    en_vigueur: 2014-01-01
+    publie_le: 2013-12-01
+    citation: >-
+      « A l'article 32 "Versement forfaitaire unique au bénéfice de l'adhérent”, les mots :
+      "lui est réglé” sont remplacés par les mots : ", se substitue à la pension”. »
+  - id: JORFARTI000028254004
+    article: arrêté du 21 novembre 2013, annexe, II, article 23 du règlement du RACL
+    en_vigueur: 2014-01-01
+    publie_le: 2013-12-01
+    citation: >-
+      « Dans le cas où l'adhérent a obtenu, pour l'ensemble des années ayant donné lieu à
+      paiement de cotisation ou à validation gratuite, un total de points inférieur à 850, un
+      versement forfaitaire unique et définitif égal à quinze fois le montant annuel de la
+      prestation lui est versé sauf s'il demande expressément à bénéficier du versement de
+      la retraite dans les conditions prévues à l'alinéa précédent. »
+  bornes:
+    liquidation.date_effet: [2014-01-01, null]
+  contenu:
+    droit: >-
+      au RAAP, sous 30 points, le versement unique se substitue à la pension ; au RACL, sous
+      850 points, il est servi, sauf demande expresse de la pension, que le modèle ne prête
+      pas à l'adhérent
+    conditions: >-
+      le facteur de quinze du RAAP n'est pas dans les textes lus : il vient du guide 2026 de
+      la caisse, dont le modèle suit la formule (« points × valeur du point × 15 »), sans
+      minoration ni majoration ; au RACL, le règlement dit « quinze fois le montant annuel de
+      la prestation »
+    parametres:
+      existe: true
+      groupes:
+      - regimes: [ircec_raap, ircec_raap_taux_amenage]
+        seuil_points: 30
+        annuites: 15
+        base: points
+        fiabilite: moyenne
+      - regimes: [ircec_racl]
+        seuil_points: 850
+        annuites: 15
+        base: pension
+        fiabilite: haute
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le guide 2026 de l'IRCEC, lu le 24 novembre 2026, ne donne que la formule du RAAP
+    (« points × valeur du point × 15 ») et la pension de 850 points du RACL (525,30 €), sans
+    cas chiffré d'un versement unique ; aucun exemple officiel n'est au dépôt
+approximations:
+- version: [reglements_de_2014]
+  ecart: >-
+    Le montant annuel de la pension reste celui de la pension que le versement remplace,
+    comme pour l'Ircantec ; le versement est dit dans la formule et dans le champ capital.
+    Le seuil ne se compare qu'aux régimes dont le modèle compte tous les points : le RACL,
+    servi au rendement de ses cotisations, et le RAAP d'une carrière dont des années sont
+    servies au rendement faute de prix d'achat lu, gardent leur pension. La réversion qui
+    suivrait un versement unique n'est pas lue : le modèle ne la retire pas.
+  effet: >-
+    le RACL n'est jamais versé en capital ; un RAAP de moins de 30 points dont une part est
+    servie au rendement reste une rente
+effet: >-
+  Le modèle servait la pension du RAAP quel qu'en soit le nombre de points. Un artiste-auteur
+  né en 1960, artiste-auteur de 1982 à 1985 puis salarié, parti en 2024 avec 24 points,
+  touchait 227,83 € par an du RAAP ; il reçoit une fois 3 417,41 €, quinze annuités, et plus
+  aucune pension. Le RACL, servi au rendement de ses cotisations sans compte de points, n'est
+  pas encore comparé à son seuil de 850 points.
+sources:
+  lu_le: 2026-12-05
+  prochaine_relecture: 2027-03-31
+  a_relire:
+  - >-
+    Les règlements du RAAP et du RACL d'avant 2014, au Bulletin officiel : le seuil du
+    versement unique d'alors et ce que le RACL servait en deçà de quinze ans de cotisations.
+  - >-
+    Les valeurs de service du point du RACL avant 2026, sans lesquelles le modèle ne compte
+    pas les points du RACL et ne peut appliquer le seuil de 850 points.
+  lectures:
+  - type: jorf
+    reference: >-
+      Arrêté du 21 novembre 2013 (JORFARTI000028254004), annexe : règlement du RAAP,
+      articles 27 (« au moins 30 points ») et 32 (le versement unique « se substitue à la
+      pension ») ; règlement du RACL, article 23 (sous 850 points, « quinze fois le montant
+      annuel de la prestation », sauf demande expresse de la pension).
+    date: 2026-11-24
+  - type: autre
+    reference: >-
+      IRCEC, guide 2026 : RAAP, moins de 30 points, versement unique = points × valeur du
+      point × 15 ; RACL, 850 points servent 525,30 € par an (0,618 € le point).
+    date: 2026-11-24
+code:
+  javascript: >-
+    moteur/js/droit/completer.js : verserEnCapital, completer ; moteur/js/regimes.js :
+    FichesDatees
+  parametres: >-
+    contenu.parametres de chaque version : existe, groupes
+  tests: [tests/test_ircec_auteurs.py]
+  moteur: >-
+    verser_en_capital compte les points acquis du groupe, et saute un groupe dont un régime
+    n'a pas de points comptés ou a des cotisations servies au rendement ; il verse les
+    points par la valeur de service de la liquidation (base points) ou la pension annuelle,
+    majoration pour enfants comprise (base pension), par les annuités. Le paquet du site
+    porte ses versions.
+historique:
+- >-
+  2026-12-05 — écrite sur le dossier de l'IRCEC (cas 2 et 3), à l'action 191 : le RAAP
+  verse en capital sous 30 points depuis 2014 ; le RACL, lu, attend le compte de ses points.

@@ -383,3 +383,145 @@ def test_le_seuil_lit_tout_le_revenu_artistique_de_l_annee(compte):
 def test_le_seuil_est_atteint_a_l_egalite(compte):
     """« au moins égal à 900 fois » : 10 692 € en 2025 cotisent."""
     assert _raap_verse(compte, 2025, 10_692.0) == pytest.approx(10_692.0 * 0.08, rel=1e-9)
+
+
+# ---------------------------------------------------------------------------
+# Les minima de points (fiche ``versement_unique_ircec``), depuis 2014.
+#
+# Arrêté du 21 novembre 2013 (JORFARTI000028254004), annexe : au RAAP, la
+# liquidation demande « au moins 30 points » (article 27), et le « versement
+# forfaitaire unique au bénéfice de l'adhérent » « se substitue à la pension »
+# (article 32) ; quinze annuités, au guide de la caisse (« points × valeur du
+# point × 15 »). Au RACL, sous 850 points, « un versement forfaitaire unique et
+# définitif égal à quinze fois le montant annuel de la prestation lui est
+# versé sauf s'il demande expressément à bénéficier du versement de la
+# retraite » (article 23) : le modèle ne prête à l'adhérent aucune demande.
+# ---------------------------------------------------------------------------
+
+def _verser(simulateur, naissance: int, age: float, pensions, points: dict):
+    from retraite_notionnelle.types_du_pont.carriere import LigneRelevee
+
+    from facade import completer
+
+    carriere = simulateur.carriere_releve(
+        annee_naissance=naissance, sexe="H", age_liquidation=age, jour_naissance=15,
+        releve=[LigneRelevee(annee=naissance + 25, affiliation="artiste_auteur",
+                             revenu=20_000.0)])
+    completer.verser_en_capital(simulateur.scenario_actuel, carriere, pensions, [], points)
+    return pensions
+
+
+def _pension(regime: str, montant: float):
+    from retraite_notionnelle.donnees.chargement import Fiabilite
+    from retraite_notionnelle.types_du_pont.droit import PensionRegime
+
+    return PensionRegime(regime, montant, "points", "", Fiabilite.HAUTE)
+
+
+def test_sous_30_points_le_raap_est_verse_en_quinze_annuites(simulateur):
+    """24 points au départ de 2026, 9,75 € le point (guide 2026) : au texte,
+    24 × 9,75 × 15 = 3 510 € une fois, et aucune pension."""
+    raap, = _verser(simulateur, 1962, 64.0, [_pension("ircec_raap", 24 * 9.75)],
+                    {"ircec_raap": 24.0})
+    assert raap.capital == pytest.approx(3_510.0)
+    assert "versement forfaitaire unique" in raap.detail
+
+
+def test_le_capital_du_raap_suit_la_formule_du_guide_sans_minoration(simulateur):
+    """« points × valeur du point × 15 » : la minoration de la pension n'entre
+    pas dans le versement, 3 510 € pour 24 points, la pension fût-elle minorée
+    de 10 %."""
+    raap, = _verser(simulateur, 1962, 64.0, [_pension("ircec_raap", 24 * 9.75 * 0.9)],
+                    {"ircec_raap": 24.0})
+    assert raap.capital == pytest.approx(3_510.0)
+
+
+def test_les_points_du_raap_aux_deux_taux_se_comptent_ensemble(simulateur):
+    """Vingt points au taux plein et quinze au taux aménagé : trente-cinq
+    points du même régime, la pension est servie."""
+    pensions = _verser(simulateur, 1962, 64.0,
+                       [_pension("ircec_raap", 20 * 9.75),
+                        _pension("ircec_raap_taux_amenage", 15 * 9.75)],
+                       {"ircec_raap": 20.0, "ircec_raap_taux_amenage": 15.0})
+    assert [p.capital for p in pensions] == [None, None]
+
+
+def test_trente_points_liquident_le_raap(simulateur):
+    """« au moins 30 points » : trente points ouvrent la pension."""
+    raap, = _verser(simulateur, 1962, 64.0, [_pension("ircec_raap", 30 * 9.75)],
+                    {"ircec_raap": 30.0})
+    assert raap.capital is None
+
+
+def test_sous_850_points_le_racl_est_verse_en_quinze_annuites(simulateur):
+    """800 points du RACL, 494,40 € par an à 0,618 € : 7 416 € une fois."""
+    racl, = _verser(simulateur, 1962, 64.0, [_pension("ircec_racl", 800 * 0.618)],
+                    {"ircec_racl": 800.0})
+    assert racl.capital == pytest.approx(15 * 800 * 0.618)
+
+
+def test_850_points_liquident_le_racl(simulateur):
+    """« un total de points inférieur à 850 » : 850 points servent la pension."""
+    racl, = _verser(simulateur, 1962, 64.0, [_pension("ircec_racl", 850 * 0.618)],
+                    {"ircec_racl": 850.0})
+    assert racl.capital is None
+
+
+def test_avant_2014_aucun_minimum_de_points_n_est_lu(simulateur):
+    """Les règlements d'avant 2014 ne sont qu'au Bulletin officiel : le seuil
+    n'en est pas lu, et la pension de 2012 reste servie."""
+    raap, racl = _verser(simulateur, 1948, 64.0,
+                         [_pension("ircec_raap", 24 * 8.0), _pension("ircec_racl", 100.0)],
+                         {"ircec_raap": 24.0, "ircec_racl": 160.0})
+    assert (raap.capital, racl.capital) == (None, None)
+
+
+def test_quatre_ans_d_artiste_auteur_ne_laissent_qu_un_capital(simulateur):
+    """Le cas 2 de la sonde, de bout en bout : né en 1960, artiste-auteur de
+    1982 à 1985, salarié ensuite, parti en 2024."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1960, sexe="H",
+        metiers=[Metier(affiliation="artiste_auteur", age_debut=22.0, niveau_salaire=1.0),
+                 Metier(affiliation="salarie_prive_non_cadre", age_debut=26.0,
+                        niveau_salaire=1.0)],
+        age_liquidation=64.0, macro=simulateur.macro,
+    )
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    raap, = [p for p in resultat.pensions_par_regime if p.regime == "ircec_raap"]
+    assert raap.montant > 0.0
+    assert raap.capital == pytest.approx(15 * raap.montant)
+
+
+def test_le_racl_servi_au_rendement_n_est_jamais_compte_a_zero_point(simulateur):
+    """Le modèle sert le RACL au rendement de ses cotisations, sans compter de
+    points, faute de la valeur de service d'avant 2026 : ce compte inconnu
+    n'est pas zéro point, et la pension d'un auteur lyrique à trois salaires
+    moyens pendant quarante ans reste une rente."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1960, sexe="H",
+        metiers=[Metier(affiliation="auteur_lyrique", age_debut=25.0, niveau_salaire=3.0)],
+        age_liquidation=65.0, macro=simulateur.macro,
+    )
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    racl, = [p for p in resultat.pensions_par_regime if p.regime == "ircec_racl"]
+    assert racl.montant > 1_000.0
+    assert racl.capital is None
+
+
+def test_un_raap_servi_en_partie_au_rendement_n_est_pas_compte_a_ses_seuls_points(
+        simulateur):
+    """Né en 1962, artiste-auteur de 50 à 62 ans à la moitié du salaire moyen,
+    parti à 64 ans : 24 points comptés, mais les cotisations des années sans
+    prix d'achat lu sont servies au rendement, bien au-delà de six points. Le
+    compte de points est incomplet : la pension reste une rente."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1962, sexe="H",
+        metiers=[Metier(affiliation="artiste_auteur", age_debut=50.0, niveau_salaire=0.5),
+                 Metier(affiliation="salarie_prive_non_cadre", age_debut=62.0,
+                        niveau_salaire=0.5)],
+        age_liquidation=64.0, macro=simulateur.macro,
+    )
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    raap, = [p for p in resultat.pensions_par_regime if p.regime == "ircec_raap"]
+    assert "rendement" in raap.detail
+    assert raap.capital is None

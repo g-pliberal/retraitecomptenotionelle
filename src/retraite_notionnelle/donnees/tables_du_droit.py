@@ -878,7 +878,7 @@ class FichesDatees:
             "majoration_enfants_plafond_fonction_publique",
             "majoration_exceptionnelle_2023", "relevement_des_exploitants_2023",
             "versement_forfaitaire_unique", "versement_unique_agirc_arrco",
-            "versement_unique_ircantec", "versement_unique_rci",
+            "versement_unique_ircantec", "versement_unique_rci", "versement_unique_ircec",
             "decompte_des_services_fonction_publique",
             "decompte_des_services_regimes_speciaux",
             "pension_maximale_regime_general",
