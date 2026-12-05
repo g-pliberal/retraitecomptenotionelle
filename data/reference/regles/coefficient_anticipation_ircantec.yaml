@@ -97,22 +97,7 @@ versions:
     le Journal officiel du 18 décembre 1951, décret, arrêté et annexes, lu au fac-similé
     le 1er décembre 2026 : il ne chiffre aucune allocation
 - id: ipacte_et_igrante
-  statut: supposee
-  hypothese: >-
-    pour l'IPACTE, l'arrêté du 31 décembre 1959 récrit l'article 10 de l'arrêté du 12
-    décembre 1951 à compter du 1er janvier 1960 : la même anticipation, au plus tôt à
-    cinquante-cinq ans, plus d'ajournement, et la table que l'Ircantec reprend le 1er
-    janvier 1971 (articles 2, 4 et 7, lus au fac-similé). Pour l'IGRANTE (décret n°
-    59-1569 du 31 décembre 1959), l'arrêté du 17 février 1960, qui dirait ses âges et son
-    anticipation (décret n° 60-1019, « limite d'âge »), n'est ni dans l'index LEGI ni lu
-    au fac-similé : la fiche lui présume la même table, comme la fiche de régime de
-    l'IGRANTE lui présume ses âges. L'arrêté du 30 décembre 1970 annule et remplace ces
-    arrêtés (« les dispositions des arrêtés du 12-12-1951, du 31-12-1959, du 17-02-1960,
-    du 18-04-1961 sont annulées et remplacées par celles du présent arrêté », analyse du
-    Journal officiel, JORFTEXT000000833718)
-  fiabilite: >-
-    haute pour les points de l'IPACTE, dont la table est lue ; faible pour ceux de
-    l'IGRANTE, dont aucun texte sur l'anticipation n'a été lu
+  statut: lue
   textes:
   - id: JORFTEXT000000616709
     article: >-
@@ -127,6 +112,21 @@ versions:
       réduction ci-après » (article 2) ; « Les tableaux annexes IV et V à l'arrêté du 12
       décembre 1951 sont abrogés » (article 4) ; « présent arrêté, qui prendra effet à
       compter du 1er janvier 1960 » (article 7)
+  - id: JORFTEXT000000262782
+    article: >-
+      arrêté du 17 février 1960 relatif aux modalités de fonctionnement du régime institué
+      par le décret n° 59-1569 (IGRANTE), articles 9 et 10, au fac-similé du Journal
+      officiel du 1er mars 1960, p. 2061
+    en_vigueur: 1960-01-01
+    publie_le: 1960-03-01
+    lu_le: 2026-12-04
+    citation: >-
+      « L'allocation de retraite est liquidée à l'âge de soixante-cinq ans. Cependant, elle
+      peut faire l'objet d'une anticipation au plus tôt à cinquante-cinq ans. Dans ce cas,
+      le total des points de retraite est affecté des coefficients de réduction ci-après :
+      55 ans : 0,43 ; 56 ans : 0,50 ; 57 ans : 0,57 ; 58 ans : 0,64 ; 59 ans : 0,71 ; 60
+      ans : 0,78 ; 61 ans : 0,83 ; 62 ans : 0,88 ; 63 ans : 0,92 ; 64 ans : 0,96 »
+      (article 10)
   nee_de: JORFTEXT000000616709
   bornes:
     liquidation.date_effet: [1960-01-01, 1971-01-01]
@@ -146,7 +146,10 @@ versions:
       pour l'IPACTE, la table de l'article 10 récrit : 0,43 à cinquante-cinq ans, 0,50,
       0,57, 0,64, 0,71, 0,78 à soixante ans, 0,83, 0,88, 0,92, 0,96 à soixante-quatre ans,
       une ligne par année d'âge, que la fiche lit à l'âge révolu ; pour l'IGRANTE, la même,
-      présumée
+      lue à l'article 10 de l'arrêté du 17 février 1960. L'arrêté du 30 décembre 1970 les
+      annule et remplace (« les dispositions des arrêtés du 12-12-1951, du 31-12-1959, du
+      17-02-1960, du 18-04-1961 sont annulées et remplacées par celles du présent arrêté »,
+      analyse du Journal officiel, JORFTEXT000000833718)
     conditions: >-
       l'inaptitude reconnue entre soixante et soixante-cinq ans exonère, comme en 1951 ; « En
       outre, lorsqu'un agent temporaire de l'Etat, bénéficiaire du régime complémentaire,
@@ -156,8 +159,18 @@ versions:
       ans », les anciens déportés et internés titulaires de la carte (article 7). Le
       modèle ne sert ni l'un ni l'autre, ni l'article 4, qui laisse à l'allocataire de
       1959 son coefficient, et à l'agent de plus de soixante-cinq ans au 31 décembre 1959
-      qui n'a pas liquidé, le coefficient d'ajournement de son âge à cette date
+      qui n'a pas liquidé, le coefficient d'ajournement de son âge à cette date.
+      L'IGRANTE a les mêmes exceptions, l'inapte entre soixante et soixante-cinq ans et
+      l'agent temporaire licencié entre soixante-trois et soixante-cinq ans (arrêté du 17
+      février 1960, article 10) ; l'agent qui avait cessé son activité avant le régime
+      prend l'âge atteint à l'entrée en jouissance (même article), comme le modèle ;
+      l'alinéa que l'arrêté du 12 janvier 1967 ajoute à cet article 10 (l'exception des
+      déportés, Journal officiel du 20 janvier 1967) n'est pas transcrit
   exemples: aucun trouvé
+  exemples_cherches: >-
+    le Journal officiel du 6 janvier 1960 (arrêté du 31 décembre 1959) et celui du 1er
+    mars 1960 (arrêté du 17 février 1960, articles 9 à 25), lus au fac-similé les 1er et
+    4 décembre 2026 : ni l'un ni l'autre ne chiffre une allocation
 - id: arrete_de_1970
   statut: lue
   textes:
@@ -833,10 +846,15 @@ sources:
     professionnel de prévention ; le modèle en sert-il le taux plein au régime général, et
     l'Ircantec le suit-elle, par `taux_plein_de_l_inapte` ou autrement ?
   - >-
-    L'IGRANTE avant 1971 : l'arrêté du 17 février 1960, que l'index LEGI ne porte pas,
-    dirait ses âges et son anticipation ; la version ipacte_et_igrante lui présume la
-    table que l'arrêté du 31 décembre 1959 donne à l'IPACTE. Ce que le modèle ne sert pas
-    de l'IPACTE : l'ajournement d'avant 1960 (1,05 à soixante-six ans, jusqu'à 1,25 à
+    L'IGRANTE avant 1971 : sa table, lue à l'arrêté du 17 février 1960 (article 10, au
+    fac-similé du Journal officiel du 1er mars 1960), est celle que l'arrêté du 31
+    décembre 1959 donne à l'IPACTE ; le modèle ne sert pas ses dix années de services
+    (article 9), sans lesquelles l'agent n'a que le remboursement de ses cotisations
+    (article 23), ni l'entrée en jouissance au premier jour du trimestre civil qui suit
+    la demande (article 11). Restent à lire le rectificatif du Journal officiel du 3 août
+    1960 (p. 7182) et les arrêtés qui modifient ses articles 9 à 11 : du 7 janvier 1963
+    (JORFTEXT000000271485), du 11 décembre 1964 (JORFTEXT000000271827) et du 12 janvier
+    1967 (JORFTEXT000000847862). Ce que le modèle ne sert pas de l'IPACTE : l'ajournement d'avant 1960 (1,05 à soixante-six ans, jusqu'à 1,25 à
     soixante-dix, annexe IV de l'arrêté du 12 décembre 1951), et celui que l'article 4 de
     l'arrêté de 1959 garde à l'agent qui avait passé soixante-cinq ans sans liquider ;
     l'entrée en jouissance au premier jour du trimestre civil qui suit la demande
@@ -853,6 +871,11 @@ sources:
       fac-similé du Journal officiel du 6 janvier 1960, p. 204 et 205 ; arrêté du 12
       janvier 1967, article 7, au fac-similé du Journal officiel du 20 janvier 1967
     date: 2026-12-01
+  - type: jorf
+    reference: >-
+      arrêté du 17 février 1960 (IGRANTE), articles 9 à 25, au fac-similé du Journal
+      officiel du 1er mars 1960, p. 2061 à 2063
+    date: 2026-12-04
   - type: legifrance
     reference: >-
       arrêté du 30 décembre 1970, article 16, versions successives lues dans l'index

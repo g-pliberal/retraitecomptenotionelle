@@ -244,3 +244,35 @@ def test_la_pension_igrante_servie_recoit_les_3_5_pour_cent_de_1971(simulateur, 
     cette date, la pension IPACTE non, sur la même valeur du point."""
     coefficients, _ = _servie(simulateur, naissance)
     assert coefficients["igrante"] / coefficients["ipacte"] == pytest.approx(1.035, rel=1e-9)
+
+
+# -- La liquidation de l'IGRANTE avant 1971 : l'arrêté du 17 février 1960 ------------
+#
+# Arrêté du 17 février 1960 (JO du 1er mars 1960, p. 2061-2063, fac-similé lu le
+# 4 décembre 2026), article 10 : « L'allocation de retraite est liquidée à l'âge
+# de soixante-cinq ans. Cependant, elle peut faire l'objet d'une anticipation au
+# plus tôt à cinquante-cinq ans. Dans ce cas, le total des points de retraite est
+# affecté des coefficients de réduction ci-après : 55 ans 0,43 [...] 60 ans 0,78
+# [...] 63 ans 0,92 ; 64 ans 0,96 ».
+
+def _pensions_de(simulateur, carriere):
+    return {p.regime: p for p in simulateur.scenario_actuel.calculer(carriere).pensions_par_regime}
+
+
+def test_la_table_de_l_igrante_est_lue_a_l_arrete_du_17_fevrier_1960():
+    chemin = RACINE_DONNEES / "reference" / "regles" / "coefficient_anticipation_ircantec.yaml"
+    fiche = yaml.safe_load(chemin.read_text(encoding="utf-8"))
+    version = next(v for v in fiche["versions"] if v["id"] == "ipacte_et_igrante")
+    assert version["statut"] == "lue"
+    assert "JORFTEXT000000262782" in [t["id"] for t in version["textes"]]
+    assert version["contenu"]["parametres"]["coefficients_par_annee_d_age"] == [
+        0.43, 0.50, 0.57, 0.64, 0.71, 0.78, 0.83, 0.88, 0.92, 0.96]
+
+
+def test_l_igrante_prise_a_soixante_ans_en_1965_a_le_coefficient_0_78(simulateur):
+    """Dix ans à 0,8 plafond, de 1955 à 1964, l'IGRANTE de 1960 à 1964 ; pension
+    prise à soixante ans en février 1965 : 0,78 (article 10)."""
+    carriere = _carriere({a: 0.8 * simulateur.scenario_actuel.macro.plafond_securite_sociale(a)
+                          for a in range(1955, 1965)}, age=60.0, naissance=1905)
+    assert "coefficient d'anticipation 0.7800" in _pensions_de(simulateur, carriere)["igrante"].detail
+

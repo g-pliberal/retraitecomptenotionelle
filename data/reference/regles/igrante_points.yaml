@@ -144,8 +144,9 @@ versions:
       24), et « pas d'allocation versée en dessous de 500 points » (article 22) ; le
       décret n° 60-1019 ajoute la limite d'âge (article 5 bis) ; l'arrêté du 12 janvier
       1967 porte la veuve à cinquante ans au lieu de soixante, ouvre un droit à la veuve
-      remariée et un coefficient de réduction à la liquidation anticipée — analyses
-      seules, sans un âge ni un coefficient lus
+      remariée et exempte les déportés du coefficient de réduction — analyses ici ; les
+      articles 9 à 25 de l'arrêté du 17 février 1960 sont lus au fac-similé (le 4
+      décembre 2026), son âge et sa table dans coefficient_anticipation_ircantec
   exemples: aucun trouvé
 - id: reprise_majoree_par_l_ircantec
   statut: lue
@@ -210,11 +211,14 @@ sources:
   prochaine_relecture: 2027-10-13
   a_relire:
   - >-
-    Lire au fac-similé du Journal officiel du 6 janvier 1960 l'article 1er du décret n°
-    59-1569 et les articles 9 à 13 et 16 à 24 de l'arrêté du 17 février 1960 (Journal
-    officiel du 1er mars) : la condition d'ancienneté, l'âge et la liquidation, le
-    calcul de l'allocation, la réversion, le seuil de 500 points ; puis l'article 5 bis
-    (décret n° 60-1019) et les arrêtés du 12 janvier 1967 et du 26 novembre 1968.
+    Porter ce que l'arrêté du 17 février 1960, lu au fac-similé du Journal officiel du
+    1er mars 1960 le 4 décembre 2026, dit encore et que le modèle ne sert pas : les dix
+    années de services (article 9) et le remboursement des cotisations sans elles
+    (article 23), l'entrée en jouissance au trimestre civil (article 11), la valeur du
+    point de 0,175 NF du 1er janvier au 30 juin 1960 (article 24), la majoration pour
+    enfants (article 21) et le versement unique sous 500 points (article 22, que
+    versement_unique_ircantec dit non servi) ; son âge et sa table (article 10) sont
+    dans coefficient_anticipation_ircantec.
   - >-
     Corriger la reprise : porter la majoration de 3,5 % sur les points IGRANTE d'avant
     1971, dans la série igrante de valeurs_point.csv et dans conversions_points.csv, et
@@ -237,6 +241,11 @@ sources:
       arrêtés fixant la valeur du point de 1964 à 1970 : index JORF du dépôt, à jour au
       13 octobre 2026
     date: 2026-10-13
+  - type: jorf
+    reference: >-
+      arrêté du 17 février 1960, articles 9 à 25, au fac-similé du Journal officiel du
+      1er mars 1960, p. 2061 à 2063
+    date: 2026-12-04
 code:
   javascript: >-
     moteur/js/droit/acquerir.js : acquerir ; moteur/js/droit/liquider.js :

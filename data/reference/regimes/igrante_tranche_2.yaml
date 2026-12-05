@@ -31,8 +31,8 @@ inventaire:
     - {reference: "décret n° 51-1445 du 12 décembre 1951, article 2 (affiliés de l'IPACTE)", id: LEGIARTI000006368158}
   manque: >-
     Les limites de la fiche igrante, dont elle prend les taux, les points et
-    la liquidation : salaire de référence emprunté à l'IPACTE, âge pris au
-    barème du successeur.
+    la liquidation : salaire de référence emprunté à l'IPACTE ; âge et table
+    d'anticipation lus à l'arrêté du 17 février 1960.
 structure:
   type_calcul: points
   points_de: igrante
@@ -67,10 +67,14 @@ liquidation:
       (JORFTEXT000000869583), lu au fac-similé : 1 % et 1,5 % de 1960 à
       1967, appelés en entier ; 1,40 % et 2,10 % dès 1968, appelés à 2,5 %
       (lignes de cotisation ci-dessous). Âges
-      estimés, barème du successeur (65 ans, l'escalier de l'article 16 de
-      l'arrêté du 30 décembre 1970 : 0,88 à 62 ans, 0,78 à 60, 0,43 à 55) : l'article 5 bis ajouté par le
-      décret n° 60-1019 (JORFTEXT000000305990, « limite d'âge ») est
-      absent de LEGI. DÉCRET N° 59-1569 DU 31 DÉCEMBRE 1959
+      lus à l'article 10 de l'arrêté du 17 février 1960 (fac-similé du
+      Journal officiel du 1er mars 1960) : 65 ans, anticipation dès 55 ans,
+      0,43 à 55 ans, 0,78 à 60, 0,96 à 64, la table que l'Ircantec reprend
+      en 1971 (fiche coefficient_anticipation_ircantec) ; l'article 5 bis
+      du décret n° 60-1019 (« limite d'âge ») ne fixe pas, selon la lecture
+      de son fac-similé du 24 septembre 1960, d'âge de la
+      pension ; il réduit l'indemnité de licenciement de l'agent atteint par
+      la limite d'âge. DÉCRET N° 59-1569 DU 31 DÉCEMBRE 1959
       (LEGITEXT000006060876, JORFTEXT000000486546), en vigueur en 1960,
       abrogé et remplacé par l'Ircantec au 1er janvier 1971. L'ASSIETTE
       est lue dans l'article 2 (LEGIARTI000006368165) : « l'ensemble de la

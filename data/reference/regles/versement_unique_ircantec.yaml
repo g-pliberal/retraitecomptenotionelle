@@ -36,8 +36,17 @@ versions:
 - id: avant_l_arrete_de_1970
   statut: supposee
   hypothese: >-
-    l'Ircantec naît le 1er janvier 1971 de l'IGRANTE et de l'IPACTE, dont les règles des
-    petites allocations ne sont pas lues ; on ne leur prête aucun versement unique
+    l'Ircantec naît le 1er janvier 1971 de l'IGRANTE et de l'IPACTE ; on ne leur prête
+    aucun versement unique. Leurs règles sont pourtant lues : sous 500 points, « il n'est
+    pas versé d'allocation. L'intéressé reçoit, lors de la liquidation, un versement
+    unique égal au produit des points de retraite par le salaire de référence de l'année
+    précédant la date de liquidation » (IGRANTE, arrêté du 17 février 1960, article 22,
+    premier alinéa, au fac-similé du Journal officiel du 1er mars 1960 ; IPACTE, arrêté
+    du 12 décembre 1951, article 16, « au plus tôt à soixante-cinq ans »). Les servir
+    demande une retouche du moteur, qui compare le seuil pension par pension : le
+    texte compte « le nombre total des points » du participant, les deux tranches de
+    l'IGRANTE ensemble, et après 1971 les points repris avec ceux de l'Ircantec, faute
+    de quoi le versement de février 1971 deviendrait une rente en août
   fiabilite: faible
   bornes:
     liquidation.date_effet: [null, 1971-02-09]
@@ -137,8 +146,11 @@ sources:
   a_relire:
   - >-
     Lire la page de l'Ircantec sur le versement unique, et chercher une décision de son
-    conseil d'administration qui changerait le seuil de 300 points ; puis les règles de
-    l'IGRANTE et de l'IPACTE.
+    conseil d'administration qui changerait le seuil de 300 points. Servir le versement
+    unique de l'IGRANTE et de l'IPACTE (hypothèse de la version avant_l_arrete_de_1970),
+    après avoir lu ce qui modifie l'article 22 de 1960 : son dernier alinéa, abrogé et
+    remplacé par l'arrêté du 30 septembre 1960 (JORFTEXT000000287440), et le rectificatif
+    du Journal officiel du 3 août 1960, p. 7182.
   lectures:
   - type: legifrance
     reference: >-
