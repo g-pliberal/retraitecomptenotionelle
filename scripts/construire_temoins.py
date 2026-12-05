@@ -137,7 +137,9 @@ STATUTS = (
     "artiste_auteur", "ministre_du_culte", "membre_congregation",
     "personnel_navigant",
     "agent_general_assurance", "notaire",
-    "agent_seita", "agent_port_strasbourg", "agent_chemins_fer_secondaires", "agent_statutaire_canssm",
+    "agent_seita", "agent_port_strasbourg", "agent_chemins_fer_secondaires",
+    "agent_chemins_fer_secondaires_actif",
+    "agent_statutaire_canssm",
     "agent_cci_roubaix", "agent_cci_paris",
     "agent_compagnie_generale_eaux", "ministre_culte_concordataire",
     "salarie_prive_non_cadre_entreprise_recente", "salarie_prive_cadre_entreprise_recente",
@@ -162,7 +164,10 @@ def debut_admissible(statut: str, naissance: int,
     fermeture = affiliations.fermeture_entrants(statut)
     if fermeture is None:
         return debut
-    dernier = fermeture.annee - 1 - naissance
+    # La dernière année où l'on y entre encore : celle de la fermeture même,
+    # quand elle tombe en cours d'année (les chemins de fer secondaires, au
+    # 1er octobre 1954), la précédente quand elle tombe au 1er janvier.
+    dernier = fermeture.annee - (1 if fermeture.mois == 1 else 0) - naissance
     if dernier < module("saisie").AGE_DEBUT_MINIMAL:
         return None
     return min(debut, dernier)
