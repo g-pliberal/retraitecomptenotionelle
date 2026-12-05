@@ -154,3 +154,36 @@ attendus:
     Arrêté du 21 novembre 2013, annexe, « COEFFICIENT ACTUEL » (JORFARTI000028254004) ;
     présomption déclarée dans la fiche minoration_ircec_avant_2014 (version supposée) et
     docs/feuille_de_route/191/2026-12-05-ircec-racl-a-5-pour-cent-et-coefficient-d-avant-2014.md.
+- propriete: renvoi.ircec_raap.age_ouverture
+  nature: ecart_connu
+  titre: >-
+    Le RAAP de l'IRCEC : l'âge minimum de soixante ans d'avant 2014 (« Age minimum de
+    liquidation 60 »), lu dans l'arrêté du 21 novembre 2013, est présumé depuis l'origine
+    du régime, faute des règlements d'avant, qui ne sont qu'au Bulletin officiel
+  cas: {date_effet: [null, 2013-11-20]}
+  source: >-
+    Arrêté du 21 novembre 2013, annexe, « COEFFICIENT ACTUEL » (JORFARTI000028254004) ;
+    présomption déclarée dans ircec_raap.yaml (notes, « ÂGE MINIMUM ») et
+    docs/feuille_de_route/191/2026-12-05-ircec-age-minimum-avant-2014.md.
+- propriete: renvoi.ircec_racd.age_ouverture
+  nature: ecart_connu
+  titre: >-
+    Le RACD de l'IRCEC : l'âge minimum de soixante ans d'avant 2014 (« Age minimum de
+    liquidation 60 »), lu dans l'arrêté du 21 novembre 2013, est présumé depuis l'origine
+    du régime, faute des règlements d'avant, qui ne sont qu'au Bulletin officiel
+  cas: {date_effet: [null, 2013-11-20]}
+  source: >-
+    Arrêté du 21 novembre 2013, annexe, « COEFFICIENT ACTUEL » (JORFARTI000028254004) ;
+    présomption déclarée dans ircec_racd.yaml (notes, « ÂGE MINIMUM ») et
+    docs/feuille_de_route/191/2026-12-05-ircec-age-minimum-avant-2014.md.
+- propriete: renvoi.ircec_racl.age_ouverture
+  nature: ecart_connu
+  titre: >-
+    Le RACL de l'IRCEC : l'âge minimum de soixante ans d'avant 2014 (« Age minimum de
+    liquidation 60 »), lu dans l'arrêté du 21 novembre 2013, est présumé depuis l'origine
+    du régime, faute des règlements d'avant, qui ne sont qu'au Bulletin officiel
+  cas: {date_effet: [null, 2013-11-20]}
+  source: >-
+    Arrêté du 21 novembre 2013, annexe, « COEFFICIENT ACTUEL » (JORFARTI000028254004) ;
+    présomption déclarée dans ircec_racl.yaml (notes, « ÂGE MINIMUM ») et
+    docs/feuille_de_route/191/2026-12-05-ircec-age-minimum-avant-2014.md.
