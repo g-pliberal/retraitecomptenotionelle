@@ -500,6 +500,15 @@ class Poste:
     #: Sa part patronale entre-t-elle dans l'assiette de la CSG et de la CRDS,
     #: sans abattement (L. 136-1-1) ? La complémentaire santé, la prévoyance.
     dans_l_assiette_csg: bool = False
+    #: Les régimes dont la présence dans le bloc retraite le rend NON dû : la
+    #: CEG et la CET, contributions de l'Agirc-Arrco, que le salarié de
+    #: Mayotte, affilié à la seule caisse de Mayotte, ne doit pas.
+    non_due_avec: frozenset[str] = frozenset()
+
+    def ecarte_par(self, bloc) -> bool:
+        """Le bloc retraite porte-t-il un régime qui l'écarte ?"""
+        return bool(self.non_due_avec) and any(
+            composante.code in self.non_due_avec for composante in bloc.composantes)
 
     def du(self, brut: float, plafond_annuel: float, cadre: bool,
            famille: str | None = None, annee: int | None = None) -> bool:
@@ -1003,6 +1012,7 @@ def _poste(contenu) -> Poste:
         forfait_employeur=float(
             (contenu.get("forfait_en_plafonds") or {}).get("employeur", 0.0)),
         reglable_par_la_saisie=bool(contenu.get("reglable_par_la_saisie", False)),
+        non_due_avec=frozenset(contenu.get("non_due_avec") or ()),
         dans_l_assiette_csg=bool(contenu.get("dans_l_assiette_csg", False)),
     )
 
@@ -1272,7 +1282,8 @@ class BlocRetraite:
                     for c in self.composantes if c.dans_la_reduction_generale)
         if not self.remplace_les_contributions_d_equilibre:
             for poste in profil.postes:
-                if poste.retraite and poste.dans_la_reduction_generale:
+                if (poste.retraite and poste.dans_la_reduction_generale
+                        and not poste.ecarte_par(self)):
                     total += somme_ordonnee(segment.taux for segment in poste.employeur
                                  if segment.bas_en_plafonds < 1.0)
         return total
@@ -1437,6 +1448,8 @@ class ConstructeurFiche:
         for poste in self.profil.postes:
             if poste.retraite and bloc.remplace_les_contributions_d_equilibre:
                 continue
+            if poste.ecarte_par(bloc):
+                continue
             if not poste.du(brut, plafond, cadre, self.famille, annee):
                 continue
             employeur = self._employeur(poste, brut, plafond)
@@ -1484,6 +1497,8 @@ class ConstructeurFiche:
             if not poste.dans_la_reduction_generale:
                 continue
             if poste.retraite and bloc.remplace_les_contributions_d_equilibre:
+                continue
+            if poste.ecarte_par(bloc):
                 continue
             if not poste.du(brut, plafond, cadre, self.famille):
                 continue

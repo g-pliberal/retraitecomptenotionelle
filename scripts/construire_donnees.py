@@ -2499,6 +2499,8 @@ def _prelevements_remuneration() -> dict:
                     "forfait_employeur": poste.forfait_employeur,
                     "reglable_par_la_saisie": poste.reglable_par_la_saisie,
                     "dans_l_assiette_csg": poste.dans_l_assiette_csg,
+                    # Les régimes qui l'écartent : la CEG et la CET à Mayotte.
+                    "non_due_avec": sorted(poste.non_due_avec),
                 }
                 for poste in fiche.postes
             ],

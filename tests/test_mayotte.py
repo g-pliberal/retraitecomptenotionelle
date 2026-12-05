@@ -634,6 +634,114 @@ process.stdout.write(JSON.stringify(sortie));
                                             [["cssm_mayotte", 1132.55, 2297.59]]]
 
 
+def test_la_fiche_de_paie_du_salarie_de_mayotte_ne_preleve_ni_ceg_ni_cet(simulateur):
+    """L'Agirc-Arrco n'est pas en place à Mayotte : l'article 23-7 de
+    l'ordonnance n° 2002-411 la subordonne à un accord des partenaires sociaux,
+    que deux accords locaux de principe (2013, 22 juin 2017) n'ont pas suivi
+    d'un accord national : les salariés de Mayotte « ne cotisent pas à un
+    régime complémentaire de retraite » (réponse ministérielle à la question
+    écrite n° 1063, XVIe législature, JO du 27 décembre 2022). La CEG et la CET, contributions de l'Agirc-Arrco (accord
+    national interprofessionnel du 17 novembre 2017, articles 37 et 38 ;
+    L. 921-4), ne sont donc pas dues : la fiche ne porte, pour la retraite,
+    que la caisse de Mayotte, sous et au-dessus du plafond. Le salarié du
+    privé de métropole les garde. Dans les deux moteurs."""
+    from retraite_notionnelle.config import RACINE_DONNEES
+    from retraite_notionnelle.remuneration import (
+        ConstructeurFiche, bloc_droit_en_vigueur, charger_prelevements, smic_annuel)
+
+    macro = simulateur.macro
+    profil = charger_prelevements(RACINE_DONNEES).profil("salarie_prive")
+    cas = [(STATUT, 2020, 30_000.0), (STATUT, 2020, 60_000.0), (STATUT, 2026, 60_000.0),
+           ("salarie_prive_non_cadre", 2020, 60_000.0)]
+    attendus = [["cssm_mayotte"], ["cssm_mayotte"], ["cssm_mayotte"],
+                ["equilibre_general", "equilibre_technique"]]
+    obtenus = []
+    for statut, annee, salaire in cas:
+        bloc = bloc_droit_en_vigueur(simulateur.catalogue, simulateur.affiliations,
+                                     statut, annee, macro=macro)
+        fiche = ConstructeurFiche(profil).fiche(
+            annee, salaire, macro.plafond_securite_sociale(annee), smic_annuel(macro, annee),
+            bloc)
+        codes = sorted(ligne.code for ligne in fiche.lignes if ligne.retraite)
+        obtenus.append(codes if statut == STATUT
+                       else [c for c in codes if c.startswith("equilibre_")])
+    assert obtenus == attendus
+    if shutil.which("node") is None:
+        pytest.skip("node absent : le portage JavaScript n'est pas vérifiable ici")
+    script = """
+import { readFileSync } from "node:fs";
+import { Contexte } from "./moteur/js/contexte.js";
+import { ConstructeurFiche, blocDroitEnVigueur, smicAnnuel } from "./moteur/js/remuneration.js";
+const contexte = new Contexte(JSON.parse(readFileSync("moteur/donnees.json", "utf8")));
+const simulateur = contexte.simulateur();
+const macro = simulateur.macro;
+const profil = simulateur.baremePrelevements.profil("salarie_prive");
+const cas = JSON.parse(process.argv[1]);
+const sortie = cas.map(([statut, annee, salaire]) => {
+  const bloc = blocDroitEnVigueur(simulateur.catalogue, simulateur.affiliations,
+    statut, annee, 0.0, macro);
+  const fiche = new ConstructeurFiche(profil).fiche(
+    annee, salaire, macro.plafond_securite_sociale.valeur(annee), smicAnnuel(macro, annee), bloc);
+  const codes = fiche.lignes.filter((l) => l.retraite).map((l) => l.code).sort();
+  return statut === "salarie_mayotte" ? codes : codes.filter((c) => c.startsWith("equilibre_"));
+});
+process.stdout.write(JSON.stringify(sortie));
+"""
+    execution = subprocess.run(["node", "--input-type=module", "-e", script, json.dumps(cas)],
+                               cwd=RACINE, capture_output=True, text=True, encoding="utf-8",
+                               check=False)
+    assert execution.returncode == 0, execution.stderr[-2000:]
+    assert json.loads(execution.stdout) == attendus
+
+
+def test_la_reduction_generale_du_salarie_de_mayotte_ne_compte_pas_la_ceg(simulateur):
+    """La CEG qui n'est pas due n'entre ni dans le périmètre de la réduction
+    générale ni dans son coefficient maximal : la réduction du salarié de
+    Mayotte est celle d'un profil qui n'a ni CEG ni CET, comme le contractuel
+    public (`salarie_ircantec`). À 1,3 SMIC en 2026, où le périmètre ne la
+    borne plus. Dans les deux moteurs, au centime."""
+    import dataclasses
+    from retraite_notionnelle.config import RACINE_DONNEES
+    from retraite_notionnelle.remuneration import (
+        ConstructeurFiche, bloc_droit_en_vigueur, charger_prelevements, smic_annuel)
+
+    macro = simulateur.macro
+    annee = 2026
+    smic = smic_annuel(macro, annee)
+    brut = 1.3 * smic
+    profil = charger_prelevements(RACINE_DONNEES).profil("salarie_prive")
+    sans = dataclasses.replace(profil, postes=tuple(
+        p for p in profil.postes if p.code not in ("equilibre_general", "equilibre_technique")))
+    bloc = bloc_droit_en_vigueur(simulateur.catalogue, simulateur.affiliations,
+                                 STATUT, annee, macro=macro)
+    plafond = macro.plafond_securite_sociale(annee)
+    obtenue = ConstructeurFiche(profil).fiche(annee, brut, plafond, smic, bloc).reduction_generale
+    attendue = ConstructeurFiche(sans).fiche(annee, brut, plafond, smic, bloc).reduction_generale
+    assert attendue > 0
+    assert obtenue == pytest.approx(attendue, abs=0.005)
+    if shutil.which("node") is None:
+        pytest.skip("node absent : le portage JavaScript n'est pas vérifiable ici")
+    script = """
+import { readFileSync } from "node:fs";
+import { Contexte } from "./moteur/js/contexte.js";
+import { ConstructeurFiche, blocDroitEnVigueur, smicAnnuel } from "./moteur/js/remuneration.js";
+const contexte = new Contexte(JSON.parse(readFileSync("moteur/donnees.json", "utf8")));
+const simulateur = contexte.simulateur();
+const macro = simulateur.macro;
+const profil = simulateur.baremePrelevements.profil("salarie_prive");
+const smic = smicAnnuel(macro, 2026);
+const bloc = blocDroitEnVigueur(simulateur.catalogue, simulateur.affiliations,
+  "salarie_mayotte", 2026, 0.0, macro);
+const fiche = new ConstructeurFiche(profil).fiche(
+  2026, 1.3 * smic, macro.plafond_securite_sociale.valeur(2026), smic, bloc);
+process.stdout.write(JSON.stringify(fiche.reductionGenerale));
+"""
+    execution = subprocess.run(["node", "--input-type=module", "-e", script], cwd=RACINE,
+                               capture_output=True, text=True, encoding="utf-8", check=False)
+    assert execution.returncode == 0, execution.stderr[-2000:]
+    assert json.loads(execution.stdout) == pytest.approx(attendue, abs=0.005)
+
+
 def test_le_taux_du_salarie_de_mayotte_dit_sa_fiabilite():
     """La table dit d'où vient chaque taux du salarié : présumé de 1987 à 2001
     (`estimee`), les arrêtés préfectoraux n'étant pas lus ; lu dans la notice

@@ -424,6 +424,17 @@ export class ProfilRemuneration {
 }
 
 /**
+ * Le bloc retraite porte-t-il un régime qui écarte ce poste (`non_due_avec`) ?
+ * La CEG et la CET, contributions de l'Agirc-Arrco, que le salarié de
+ * Mayotte, affilié à la seule caisse de Mayotte, ne doit pas.
+ */
+function ecarteParLeBloc(poste, bloc) {
+  const regimes = poste.non_due_avec;
+  return Boolean(regimes?.length)
+    && bloc.composantes.some((composante) => regimes.includes(composante.code));
+}
+
+/**
  * Ce qu'on paie une fois retraité — et non plus en travaillant.
  *
  * Une pension n'est pas un salaire : aucune cotisation sociale, puisqu'on
@@ -723,7 +734,8 @@ export class BlocRetraite {
       .reduce((somme, c) => somme + c.tauxEmployeurPremiereTranche(), 0);
     if (!this.remplaceLesContributionsDEquilibre) {
       for (const poste of profil.postes) {
-        if (poste.retraite && poste.dans_la_reduction_generale) {
+        if (poste.retraite && poste.dans_la_reduction_generale
+            && !ecarteParLeBloc(poste, this)) {
           total += poste.employeur
             .filter((s) => s.bas < 1)
             .reduce((somme, s) => somme + s.taux, 0);
@@ -838,6 +850,9 @@ export class ConstructeurFiche {
       if (poste.retraite && bloc.remplaceLesContributionsDEquilibre) {
         continue;
       }
+      if (ecarteParLeBloc(poste, bloc)) {
+        continue;
+      }
       if (!ProfilRemuneration.du(poste, brut, plafond, cadre, this.famille, annee)) {
         continue;
       }
@@ -879,6 +894,9 @@ export class ConstructeurFiche {
         continue;
       }
       if (poste.retraite && bloc.remplaceLesContributionsDEquilibre) {
+        continue;
+      }
+      if (ecarteParLeBloc(poste, bloc)) {
         continue;
       }
       if (!ProfilRemuneration.du(poste, brut, plafond, cadre, this.famille)) {
