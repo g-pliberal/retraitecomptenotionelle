@@ -69,7 +69,11 @@ versions:
     age_atteint: [1954-01-11, null]
   contenu:
     parametres:
-      limites: {categorie_b: 60, categorie_a: 65}
+      limites: {active: 60, sedentaire: 65}
+      # Les années de service actif (catégorie B) qui ouvrent la pension à
+      # cinquante-cinq ans (loi de 1922, article 12, 1°), comptées à la limite
+      # active : la classe de l'agent, quel que soit son dernier emploi.
+      annees_actives: 15
       exceptions: []
     droit: >-
       l'admission à la retraite « obligatoirement d'office » à soixante ans pour l'agent
@@ -94,22 +98,20 @@ approximations:
   effet: non mesuré
 - version: [decret_de_1954]
   ecart: >-
-    le modèle n'oppose aucune limite d'âge à l'agent des chemins de fer secondaires :
-    la pension du régime part du départ saisi, à soixante-sept ans s'il le dit ; le
-    texte l'admet d'office à soixante-cinq ans (catégorie A) ou soixante ans
-    (catégorie B), et sa pension part du premier du mois qui suit. La mise à la
-    retraite d'office dès l'âge d'ouverture (article 2), une faculté de l'exploitant,
-    n'est pas portée
+    la mise à la retraite d'office dès l'âge d'ouverture (article 2), une faculté de
+    l'exploitant, n'est pas portée. L'agent qui avait déjà passé sa limite le
+    11 janvier 1954 est admis d'office ce jour-là ; mais le moteur compte la
+    radiation au mois de son anniversaire, et la pension de l'agent né du 11 au
+    31 janvier part du 1er janvier 1954, avant le décret, celle des autres du
+    1er février, comme à la SNCF et à la RATP (fiche limite_age_sncf_ratp)
   effet: >-
-    calculé à la main le 24 novembre 2026 : un sédentaire né en janvier 1925, agent
-    depuis 1945, qui saisit un départ à soixante-sept ans, part au texte le 1er février
-    1990, à soixante-cinq ans, avec quarante-cinq ans d'affiliation (le maximum des
-    trois quarts) sur le salaire moyen de 1987 à 1989 ; le modèle le fait partir en
-    février 1992, sur celui de 1989 à 1991 : deux années de pension de moins au modèle
+    un mois de pension de trop pour l'agent né du 11 au 31 janvier qui avait passé sa
+    limite en 1954 (relecture du 5 décembre 2026)
 presomptions:
   exceptions_a_la_limite_d_age: >-
     aucune : le décret n'en prévoit pas, et l'agent est admis d'office à la limite de
-    sa catégorie, celle de son statut (sédentaire ou actif)
+    sa catégorie : soixante ans s'il a réuni quinze ans de service actif (statut
+    actif) à soixante ans, quel que soit son dernier emploi, soixante-cinq sinon
 sources:
   lu_le: 2026-11-29
   prochaine_relecture: 2027-05-31
@@ -141,15 +143,15 @@ effet: >-
   limite, et sa pension du régime en part.
 code:
   moteur: >-
-    la règle n'est pas portée : limite_age.js nomme les fiches de la SNCF et de la RATP,
-    des IEG et de l'Opéra (FICHE_SNCF_RATP, FICHE_IEG, FICHE_OPERA), non celle-ci ; la
-    proposition du 24 novembre 2026 demande de l'y ajouter, avec la catégorie du statut
+    limite_age.js : FICHE_CHEMINS_FER_SECONDAIRES, que FICHE_DU_REGIME donne au régime
+    chemins_fer_secondaires ; la classe d'emploi (sedentaire, active) vient du
+    classement chemins_fer_secondaires_actif du statut actif (5 décembre 2026, lot 4)
   javascript: >-
     moteur/js/droit/limite_age.js : radiation, limiteDe, ageDeLaVersion ;
     moteur/js/droit/departs.js : departsEtDemandes
   parametres: >-
-    contenu.parametres de chaque version : limites, exceptions
-  tests: [tests/test_limite_age.py, tests/js/moteur.test.js]
+    contenu.parametres de chaque version : limites, annees_actives, exceptions
+  tests: [tests/test_chemins_fer_secondaires.py, tests/test_limite_age.py, tests/js/moteur.test.js]
 historique:
 - >-
   2026-11-24 — la fiche naît, proposée hors du dépôt : le décret n° 54-25, absent des
@@ -162,3 +164,7 @@ historique:
   2026-12-01 — deux statuts, sédentaire et actif, puisque le texte distingue les
   catégories A et B : la présomption d'un statut unique, tenu pour sédentaire, est
   retirée.
+- >-
+  2026-12-05 — la limite portée au moteur (lot 4) : les limites se nomment par les
+  classes d'emploi du moteur, active (catégorie B) et sedentaire (catégorie A) ; le
+  sédentaire né en janvier 1925 qui saisit soixante-sept ans part le 1er février 1990.

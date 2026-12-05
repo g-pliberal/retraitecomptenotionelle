@@ -899,7 +899,7 @@ class FichesDatees:
             "plafond_limite_age_fonction_publique", "limite_age_contractuels",
             "limite_age_ouvriers_etat", "limite_age_sncf_ratp", "limite_age_ieg",
             "limite_age_opera", "limite_age_seita", "limite_age_banque_de_france",
-            "limite_age_mines", "apprentissage", "stages_formation_professionnelle",
+            "limite_age_mines", "limite_age_chemins_fer_secondaires", "apprentissage", "stages_formation_professionnelle",
             "sportifs_haut_niveau", "conge_supplementaire_naissance",
             "minimum_pension_sncf", "retraite_progressive",
             "cotisation_rco_agricole_2026", "decote_banque_de_france",

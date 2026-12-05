@@ -22,7 +22,7 @@ from retraite_notionnelle.calendrier import DateMois
 from retraite_notionnelle.config import Parametres
 from retraite_notionnelle.types_du_pont.carriere import AnneeCarriere
 
-from facade import Carriere, Simulateur
+from facade import Carriere, Simulateur, departs, limite_age
 
 RACINE = Path(__file__).resolve().parents[1]
 LEGISLATION = RACINE / "data" / "reference" / "legislation"
@@ -401,3 +401,74 @@ def test_les_services_d_avant_1930_comptent_pour_l_anciennete(simulateur):
     assert pension.montant > 0.0
     resultat, majoration = _majoration(simulateur, carriere)
     assert majoration == pytest.approx(0.10 * pension.montant, abs=0.01)
+
+
+# --- Lot 4 : la limite d'âge (fiche ``limite_age_chemins_fer_secondaires``).
+
+def test_le_sedentaire_est_admis_d_office_a_soixante_cinq_ans(simulateur):
+    """Décret n° 54-25 du 9 janvier 1954, article 3 (JO du 10 janvier 1954,
+    p. 421) : l'admission à la retraite est « obligatoirement d'office » à
+    soixante-cinq ans pour l'agent dont la pension s'ouvre à soixante ans. Né le
+    15 janvier 1925, agent depuis 1945, il saisit un départ à soixante-sept ans :
+    il atteint soixante-cinq ans le 15 janvier 1990, et sa pension du régime part
+    du 1er février 1990. Rouge avant le lot 4 : aucune limite n'était opposée au
+    régime, et la pension partait du 1er février 1992."""
+    carriere = _carriere(SEDENTAIRE, 1925, 1945, 1991, {}, 67.0)
+    radiation = limite_age.radiation(simulateur.scenario_actuel, carriere)
+    assert (radiation.fiche, radiation.limite, radiation.version, radiation.date) == (
+        "limite_age_chemins_fer_secondaires", 65.0, "decret_de_1954", DateMois(1990, 2))
+    assert _pension(simulateur, carriere).date_effet == "1990-02-01"
+
+
+def test_l_actif_est_admis_d_office_a_soixante_ans(simulateur):
+    """Même article 3 : soixante ans pour l'agent dont la pension d'ancienneté
+    s'ouvre à cinquante-cinq ans (catégorie B, service actif). Né le 15 janvier
+    1925, agent actif depuis 1945, il saisit un départ à soixante-deux ans : admis
+    d'office le 15 janvier 1985, sa pension part du 1er février 1985."""
+    carriere = _carriere(ACTIF, 1925, 1945, 1987, {}, 62.0)
+    radiation = limite_age.radiation(simulateur.scenario_actuel, carriere)
+    assert (radiation.limite, radiation.date) == (60.0, DateMois(1985, 2))
+    assert _pension(simulateur, carriere).date_effet == "1985-02-01"
+
+
+def test_avant_1954_le_maintien_en_activite_n_a_pas_de_borne(simulateur):
+    """Loi du 22 juillet 1922, article 12, 2° (ordonnance du 2 décembre 1944) :
+    maintenu en activité au-delà de l'âge de la retraite, l'agent voit son entrée
+    en jouissance reculée « aussi longtemps que le titulaire restera en
+    activité » ; aucune admission d'office n'est écrite avant le décret de 1954.
+    Né le 15 janvier 1885, agent depuis 1930, il part à soixante-sept ans, en
+    janvier 1952 : sa pension part du 1er février 1952."""
+    carriere = _carriere(SEDENTAIRE, 1885, 1930, 1951, {}, 67.0)
+    moteur = simulateur.scenario_actuel
+    assert limite_age.radiation(moteur, carriere) is None
+    assert [(d.date, d.motif) for d in departs.departs(moteur, carriere)] == [
+        (DateMois(1952, 2), departs.MOTIF_DEPART)]
+
+
+def _mixte(naissance, periodes, age):
+    """Agent né le 15 janvier, `periodes` : (statut, première année, dernière)."""
+    return Carriere(
+        annee_naissance=naissance, mois_naissance=1, jour_naissance=15, sexe="H",
+        age_liquidation=age, identifiant=f"mixte {naissance}",
+        lignes=[AnneeCarriere(annee=an, revenu=1_000.0, trimestres_valides=4,
+                              affiliation=statut)
+                for statut, debut, fin in periodes for an in range(debut, fin + 1)])
+
+
+def test_la_limite_suit_les_quinze_ans_de_service_actif_et_non_le_dernier_emploi(simulateur):
+    """Décret n° 54-25, article 3 : la limite est de soixante ans pour l'agent
+    « dont l'âge d'ouverture du droit à pension d'ancienneté est fixé à
+    cinquante-cinq ans », celui qui a quinze ans de catégorie B (loi de 1922,
+    article 12, 1°), quel que soit son dernier emploi. Né le 15 janvier 1910,
+    actif de 1930 à 1949 (vingt ans), sédentaire ensuite : admis d'office à
+    soixante ans, pension au 1er février 1970. Né le 15 janvier 1900,
+    sédentaire de 1930 à 1951, actif depuis 1952 : huit ans de catégorie B à
+    soixante ans, sa pension s'ouvre à soixante ans, et sa limite est de
+    soixante-cinq : pension au 1er février 1965."""
+    moteur = simulateur.scenario_actuel
+    actif_puis_sedentaire = _mixte(1910, ((ACTIF, 1930, 1949), (SEDENTAIRE, 1950, 1977)), 67.0)
+    radiation = limite_age.radiation(moteur, actif_puis_sedentaire)
+    assert (radiation.limite, radiation.date) == (60.0, DateMois(1970, 2))
+    sedentaire_puis_actif = _mixte(1900, ((SEDENTAIRE, 1930, 1951), (ACTIF, 1952, 1966)), 66.0)
+    radiation = limite_age.radiation(moteur, sedentaire_puis_actif)
+    assert (radiation.limite, radiation.date) == (65.0, DateMois(1965, 2))

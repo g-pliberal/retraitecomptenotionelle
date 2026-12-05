@@ -2641,7 +2641,7 @@ def test_les_noms_du_droit_que_lisaient_les_tests_se_lisent_au_portage():
         "taux_plein_anciens_deportes_internes", "taux_plein_meres_de_famille_ouvrieres",
         "taux_plein_travailleurs_manuels", "taux_plein_anciens_combattants_prisonniers")
     fiches = pont.constante_du_droit("limite_age", "FICHES")
-    assert len(fiches) == 15 and fiches[:2] == ("limite_age_fonction_publique",
+    assert len(fiches) == 16 and fiches[:2] == ("limite_age_fonction_publique",
                                                 "limite_age_militaires")
     assert facade.cumul.LIBRE == "libre"
     assert facade.limite_age.FICHES == fiches
