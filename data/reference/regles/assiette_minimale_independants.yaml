@@ -160,14 +160,20 @@ textes_sans_effet:
     (LEGIARTI000038680034)
 approximations:
 - ecart: >-
-    le libéral et l'indépendant de Mayotte qui déclarent un revenu nul ne cotisent sur
-    rien : D. 642-4 et l'article 4-2 du décret n° 2011-2085 n'ont pas été relus sur
-    l'année au revenu nul, où le modèle fait cotiser l'artisan et le commerçant au
-    minimum (D. 633-2, D. 635-2 ; la colonne `revenu_nul`), que D. 642-4 dit dans les
-    mêmes termes
+    l'indépendant de Mayotte qui déclare un revenu nul ne cotise sur rien : l'article
+    4-2 du décret n° 2011-2085 n'a pas été relu sur l'année au revenu nul, où le
+    modèle fait cotiser l'artisan, le commerçant et, depuis le 5 décembre 2026, le
+    libéral au minimum (D. 633-2, D. 635-2, D. 642-4 ; la colonne `revenu_nul`)
   effet: >-
-    non mesuré ; le libéral qui déclare 0 € une année : le minimum de l'année et ses
-    trimestres, s'il était dû
+    non mesuré ; l'indépendant de Mayotte qui déclare 0 € une année : le minimum de
+    l'année et ses trimestres, s'il était dû
+- ecart: >-
+    le libéral à 0 €, sa ligne désormais cotisée, acquiert aussi les points de ses
+    complémentaires et de l'ASV au minimum de leur barème (relecture du 5 décembre 2026 :
+    36 points de la Cipav en 2020, 20,25 à l'ASV des médecins, 18,375 à celle des
+    auxiliaires médicaux) ; D. 642-4 ne régit que la base, et les statuts de ces
+    sections ne sont pas relus sur l'année au revenu nul
+  effet: non mesuré ; aucun cas témoin ne porte une année libérale à 0 €
 - ecart: >-
     Les dispenses (`legislation/dispenses_assiette_minimale.yaml`) se déclarent ligne
     par ligne sur le relevé (`dispense_assiette_minimale`), et, sur le site, par
@@ -196,8 +202,8 @@ approximations:
 code:
   moteur: >-
     `_ligne_annuelle` relève, pour l'artisan, le commerçant ou le libéral qui cotise sur
-    un revenu positif — ou nul, pour l'artisan et le commerçant, que D. 633-2 n'en
-    excepte pas (la colonne `revenu_nul` ; la ligne est alors cotisée, et reçoit au RCO
+    un revenu positif — ou nul, pour l'artisan, le commerçant et le libéral, que
+    D. 633-2 et D. 642-4 n'en exceptent pas (la colonne `revenu_nul` ; la ligne est alors cotisée, et reçoit au RCO
     le forfait de début ou l'assiette de l'avant-dernière année ; sauf sur le relevé qui
     ne lui porte aucun trimestre) —, hors du
     micro-entrepreneur, l'assiette de l'année au minimum que

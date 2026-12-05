@@ -769,10 +769,30 @@
 "elu_local":{
 "categorie_active":null,
 "famille":"elus",
-"libelle":"Élu local indemnisé (maire, adjoint, conseiller)",
+"libelle":"Maire ou adjoint indemnisé (et maire délégué, président ou vice-président de communauté urbaine)",
 "part_salariale_seule":false,
 "pension_militaire":null,
-"periodes":[{"debut":1973,"fin":2012,"regimes":["ircantec"]},{"debut":2013,"fin":null,"regimes":["regime_general","ircantec"],"seuil_pass":{"regime_general":0.5}}],
+"periodes":[{"debut":1900,"fin":1972,"regimes":[],"sans_regime_de_base":true},{"debut":1973,"fin":2012,"regimes":["ircantec"],"sans_regime_de_base":true},{"debut":2013,"fin":null,"regimes":["regime_general","ircantec"],"seuil_pass":{"regime_general":0.5}}],
+"releve_par":null,
+"sans_employeur":false
+},
+"elu_local_affilie_en_1992":{
+"categorie_active":null,
+"famille":"elus",
+"libelle":"Autre élu local indemnisé (conseiller municipal, départemental ou régional, élu d'intercommunalité)",
+"part_salariale_seule":false,
+"pension_militaire":null,
+"periodes":[{"debut":1900,"fin":1991,"regimes":[],"sans_regime_de_base":true},{"debut":1992,"fin":2012,"regimes":["ircantec"],"sans_regime_de_base":true},{"debut":2013,"fin":null,"regimes":["regime_general","ircantec"],"seuil_pass":{"regime_general":0.5}}],
+"releve_par":null,
+"sans_employeur":false
+},
+"elu_local_ayant_cesse_son_activite":{
+"categorie_active":null,
+"famille":"elus",
+"libelle":"Élu local qui a cessé son activité professionnelle pour son mandat",
+"part_salariale_seule":false,
+"pension_militaire":null,
+"periodes":[{"debut":1900,"fin":1972,"regimes":[],"sans_regime_de_base":true},{"debut":1973,"fin":1991,"regimes":["ircantec"],"sans_regime_de_base":true},{"debut":1992,"fin":null,"regimes":["regime_general","ircantec"]}],
 "releve_par":null,
 "sans_employeur":false
 },
@@ -15211,7 +15231,7 @@ null,
 true,
 0,
 null,
-false
+true
 ],
 [
 ["agent_general_assurance","auxiliaire_medical","biologiste_liberal","chirurgien_dentiste_ou_sage_femme","expert_comptable","liberal_non_reglemente","medecin_liberal","medecin_liberal_secteur_2","notaire","officier_ministeriel","pharmacien","profession_liberale","sage_femme","veterinaire"],
@@ -15223,7 +15243,7 @@ null,
 false,
 90,
 null,
-false
+true
 ],
 [
 ["agent_general_assurance","auxiliaire_medical","biologiste_liberal","chirurgien_dentiste_ou_sage_femme","expert_comptable","liberal_non_reglemente","medecin_liberal","medecin_liberal_secteur_2","notaire","officier_ministeriel","pharmacien","profession_liberale","sage_femme","veterinaire"],
@@ -15235,7 +15255,7 @@ null,
 false,
 90,
 null,
-false
+true
 ],
 [
 ["agent_general_assurance","auxiliaire_medical","biologiste_liberal","chirurgien_dentiste_ou_sage_femme","expert_comptable","liberal_non_reglemente","medecin_liberal","medecin_liberal_secteur_2","notaire","officier_ministeriel","pharmacien","profession_liberale","sage_femme","veterinaire"],
@@ -15247,7 +15267,7 @@ null,
 false,
 90,
 null,
-false
+true
 ],
 [
 ["agent_general_assurance","auxiliaire_medical","biologiste_liberal","chirurgien_dentiste_ou_sage_femme","expert_comptable","liberal_non_reglemente","medecin_liberal","medecin_liberal_secteur_2","notaire","officier_ministeriel","pharmacien","profession_liberale","sage_femme","veterinaire"],
@@ -15259,7 +15279,7 @@ null,
 false,
 90,
 4758.0,
-false
+true
 ],
 [
 ["agent_general_assurance","auxiliaire_medical","biologiste_liberal","chirurgien_dentiste_ou_sage_femme","expert_comptable","liberal_non_reglemente","medecin_liberal","medecin_liberal_secteur_2","notaire","officier_ministeriel","pharmacien","profession_liberale","sage_femme","veterinaire"],
@@ -15271,7 +15291,7 @@ null,
 false,
 90,
 null,
-false
+true
 ],
 [["independant_mayotte"],["cssm_mayotte"],2019,2025,450.0,null,false,0,null,false],
 [["independant_mayotte"],["cssm_mayotte"],2026,null,450.0,null,false,90,null,false],
@@ -33986,6 +34006,8 @@ null
 "maitre_enseignement_prive",
 "maitre_enseignement_prive_instituteur",
 "elu_local",
+"elu_local_affilie_en_1992",
+"elu_local_ayant_cesse_son_activite",
 "auteur_dramatique",
 "auteur_lyrique",
 "gerant_debit_tabac",
@@ -34481,7 +34503,7 @@ null
 "nom":"Institution de retraite complémentaire des agents non titulaires de l'État et des collectivités publiques",
 "population":"Agents non titulaires des trois fonctions publiques, élus locaux, membres du CESE entrés en fonction depuis le 1er septembre 2023, praticiens hospitaliers (le « régime des médecins » de l'échantillon interrégimes : une assiette aux deux tiers des émoluments, non un régime distinct)",
 "raison_hors_champ":"",
-"statuts":["contractuel_public","contractuel_public_non_cadre","elu_local","membre_cese","agent_statutaire_canssm"],
+"statuts":["contractuel_public","contractuel_public_non_cadre","elu_local","elu_local_affilie_en_1992","elu_local_ayant_cesse_son_activite","membre_cese","agent_statutaire_canssm"],
 "succede_a":["ipacte","igrante"],
 "textes":[
 {"id":null,"reference":"décret n° 70-1277 du 23 décembre 1970"},
@@ -34498,11 +34520,11 @@ null
 "fermeture":null,
 "gestionnaires":["ircantec"],
 "integre_dans":null,
-"manque":"Le statut `elu_local` route l'Ircantec depuis 1973 et, depuis 2013, le régime général au-dessus de la moitié du plafond, le seuil de L. 382-31 étant lu année par année sur l'indemnité. La fiche `elus_locaux_affiliation` dit le droit, version par version, et chiffre ce que le statut n'en porte pas : le mandat, que la loi n'affilie avant le 30 mars 1992 que pour les maires, adjoints, maires délégués et présidents et vice-présidents de communauté urbaine ; l'élu qui a cessé son activité professionnelle pour son mandat, affilié au régime général de 1992 à 2012 dans les mandats que nomment les lois de 1992, 1999, 2000 et 2002, et assujetti sous le seuil depuis 2013 ; l'année d'avant 1973, sans régime, et l'année d'Ircantec seule, que le modèle compte dans la durée d'assurance quand le droit n'y compte que les trimestres d'un régime de base ; l'assujettissement sur demande, depuis le 1er septembre 2023, pour une pension qui prend effet depuis. Hors du champ : les retraites par rente (FONPEL, CAREL), facultatives (CGCT, L. 2123-27), et le versement pour la retraite des périodes de mandat (CSS, L. 351-14-1), qui relève des rachats.",
+"manque":"Trois statuts suivent la fiche `elus_locaux_affiliation` : `elu_local`, les maires, adjoints et assimilés, à l'Ircantec depuis 1973 ; `elu_local_affilie_en_1992`, les autres élus indemnisés, depuis 1992 ; `elu_local_ayant_cesse_son_activite`, au régime général depuis 1992, et sous le seuil depuis 2013. Depuis 2013, le régime général au-dessus de la moitié du plafond, au sens strict (L. 382-31, D. 382-34). L'année sans régime de base, avant 1973 ou 1992, d'Ircantec seule ou sous le seuil, ne valide aucun trimestre. Ne sont pas portés : 1992, comptée entière quand l'affiliation part du 30 mars ; l'assujettissement sur demande, depuis le 1er septembre 2023, pour une pension qui prend effet depuis. Hors du champ : les retraites par rente (FONPEL, CAREL), facultatives (CGCT, L. 2123-27), et le versement pour la retraite des périodes de mandat (CSS, L. 351-14-1), qui relève des rachats.",
 "nom":"Affiliation des élus locaux à l'Ircantec",
 "population":"Maires, adjoints et élus indemnisés",
 "raison_hors_champ":"",
-"statuts":["elu_local"],
+"statuts":["elu_local","elu_local_affilie_en_1992","elu_local_ayant_cesse_son_activite"],
 "succede_a":[],
 "textes":[
 {"id":"LEGIARTI000006338235","reference":"loi n° 72-1201 du 23 décembre 1972 portant affiliation des maires et adjoints au régime de retraite complémentaire des agents non titulaires, article 1"},
@@ -35135,7 +35157,7 @@ null
 "manque":"",
 "nom":"Régimes de retraite par rente des élus locaux constitués avant 1992",
 "population":"Anciens conseillers généraux de cinq départements et autres élus locaux d'avant 1992",
-"raison_hors_champ":"Des régimes supplémentaires par rente, propres à chaque collectivité, fermés en 1992 et dont les droits sont figés au 30 mars 1992 : ils s'ajoutent à l'Ircantec, que le statut `elu_local` route depuis 1973, et à la retraite par rente que la loi de 1992 a ouverte (FONPEL, CAREL), facultative. Aucun règlement n'est publié.",
+"raison_hors_champ":"Des régimes supplémentaires par rente, propres à chaque collectivité, fermés en 1992 et dont les droits sont figés au 30 mars 1992 : ils s'ajoutent à l'Ircantec, que les statuts des élus locaux routent depuis 1973 ou 1992, et à la retraite par rente que la loi de 1992 a ouverte (FONPEL, CAREL), facultative. Aucun règlement n'est publié.",
 "statuts":[],
 "succede_a":[],
 "textes":[

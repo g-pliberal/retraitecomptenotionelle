@@ -112,9 +112,12 @@
 # n° 73-76, article 2, ni D. 633-2, ni le décret n° 78-351, article 3, I,
 # D. 635-4 ou D. 635-2 n'en exceptent cette année, et la cotisation « ne peut
 # être inférieure à » celle du minimum (LEGIARTI000006737879,
-# LEGIARTI000041966730). Non ailleurs, que D. 642-4 et le décret n° 2011-2085
-# n'ont pas encore été relus sur ce point : le libéral et l'indépendant de
-# Mayotte qui déclarent 0 € ne cotisent sur rien.
+# LEGIARTI000041966730). Oui pour le libéral depuis le 5 décembre 2026 : D. 642-4
+# (2004, 2007, 2012, 2015, 2016, 2020, 2023) n'en excepte pas davantage cette
+# année, la cotisation « ne peut être inférieur[e] » à celle du minimum, puis
+# « ne peut être calculée sur une assiette inférieure » à lui. Non à Mayotte,
+# que l'article 4-2 du décret n° 2011-2085 n'a pas encore été relu sur ce
+# point : l'indépendant de Mayotte qui déclare 0 € ne cotise sur rien.
 statuts,regimes,debut,fin,heures_smic,part_pass,euros,proratise,jours_minimum,fiabilite,revenu_nul
 artisan commercant gerant_debit_tabac,cancava organic rsi regime_general,1973,2011,200,,,non,0,haute,oui
 artisan commercant gerant_debit_tabac,cancava organic rsi regime_general,2012,2014,,0.0525,,non,90,haute,oui
@@ -122,12 +125,12 @@ artisan commercant gerant_debit_tabac,cancava organic rsi regime_general,2015,20
 artisan commercant gerant_debit_tabac,cancava organic rsi regime_general,2016,2021,,0.115,,non,90,haute,oui
 artisan commercant gerant_debit_tabac,cancava organic rsi regime_general,2022,2022,,,4758,non,90,haute,oui
 artisan commercant gerant_debit_tabac,cancava organic rsi regime_general,2023,,450,,,non,90,haute,oui
-profession_liberale liberal_non_reglemente auxiliaire_medical pharmacien expert_comptable agent_general_assurance notaire veterinaire officier_ministeriel chirurgien_dentiste_ou_sage_femme medecin_liberal medecin_liberal_secteur_2 sage_femme biologiste_liberal,cnavpl regime_general,2004,2011,200,,,oui,0,haute,non
-profession_liberale liberal_non_reglemente auxiliaire_medical pharmacien expert_comptable agent_general_assurance notaire veterinaire officier_ministeriel chirurgien_dentiste_ou_sage_femme medecin_liberal medecin_liberal_secteur_2 sage_femme biologiste_liberal,cnavpl regime_general,2012,2014,,0.0525,,non,90,haute,non
-profession_liberale liberal_non_reglemente auxiliaire_medical pharmacien expert_comptable agent_general_assurance notaire veterinaire officier_ministeriel chirurgien_dentiste_ou_sage_femme medecin_liberal medecin_liberal_secteur_2 sage_femme biologiste_liberal,cnavpl regime_general,2015,2015,,0.077,,non,90,haute,non
-profession_liberale liberal_non_reglemente auxiliaire_medical pharmacien expert_comptable agent_general_assurance notaire veterinaire officier_ministeriel chirurgien_dentiste_ou_sage_femme medecin_liberal medecin_liberal_secteur_2 sage_femme biologiste_liberal,cnavpl regime_general,2016,2021,,0.115,,non,90,haute,non
-profession_liberale liberal_non_reglemente auxiliaire_medical pharmacien expert_comptable agent_general_assurance notaire veterinaire officier_ministeriel chirurgien_dentiste_ou_sage_femme medecin_liberal medecin_liberal_secteur_2 sage_femme biologiste_liberal,cnavpl regime_general,2022,2022,,,4758,non,90,haute,non
-profession_liberale liberal_non_reglemente auxiliaire_medical pharmacien expert_comptable agent_general_assurance notaire veterinaire officier_ministeriel chirurgien_dentiste_ou_sage_femme medecin_liberal medecin_liberal_secteur_2 sage_femme biologiste_liberal,cnavpl regime_general,2023,,450,,,non,90,haute,non
+profession_liberale liberal_non_reglemente auxiliaire_medical pharmacien expert_comptable agent_general_assurance notaire veterinaire officier_ministeriel chirurgien_dentiste_ou_sage_femme medecin_liberal medecin_liberal_secteur_2 sage_femme biologiste_liberal,cnavpl regime_general,2004,2011,200,,,oui,0,haute,oui
+profession_liberale liberal_non_reglemente auxiliaire_medical pharmacien expert_comptable agent_general_assurance notaire veterinaire officier_ministeriel chirurgien_dentiste_ou_sage_femme medecin_liberal medecin_liberal_secteur_2 sage_femme biologiste_liberal,cnavpl regime_general,2012,2014,,0.0525,,non,90,haute,oui
+profession_liberale liberal_non_reglemente auxiliaire_medical pharmacien expert_comptable agent_general_assurance notaire veterinaire officier_ministeriel chirurgien_dentiste_ou_sage_femme medecin_liberal medecin_liberal_secteur_2 sage_femme biologiste_liberal,cnavpl regime_general,2015,2015,,0.077,,non,90,haute,oui
+profession_liberale liberal_non_reglemente auxiliaire_medical pharmacien expert_comptable agent_general_assurance notaire veterinaire officier_ministeriel chirurgien_dentiste_ou_sage_femme medecin_liberal medecin_liberal_secteur_2 sage_femme biologiste_liberal,cnavpl regime_general,2016,2021,,0.115,,non,90,haute,oui
+profession_liberale liberal_non_reglemente auxiliaire_medical pharmacien expert_comptable agent_general_assurance notaire veterinaire officier_ministeriel chirurgien_dentiste_ou_sage_femme medecin_liberal medecin_liberal_secteur_2 sage_femme biologiste_liberal,cnavpl regime_general,2022,2022,,,4758,non,90,haute,oui
+profession_liberale liberal_non_reglemente auxiliaire_medical pharmacien expert_comptable agent_general_assurance notaire veterinaire officier_ministeriel chirurgien_dentiste_ou_sage_femme medecin_liberal medecin_liberal_secteur_2 sage_femme biologiste_liberal,cnavpl regime_general,2023,,450,,,non,90,haute,oui
 independant_mayotte,cssm_mayotte,2019,2025,450,,,non,0,haute,non
 independant_mayotte,cssm_mayotte,2026,,450,,,non,90,haute,non
 artisan,rco_artisans,1979,2003,200,,,non,0,haute,oui
