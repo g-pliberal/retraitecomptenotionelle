@@ -121,3 +121,36 @@ attendus:
   source: >-
     Règlement de la section approuvé par l'arrêté du 10 juillet 2026, II, articles 3 et 4
     (JORFARTI000054435915) ; même présomption.
+- propriete: renvoi.ircec_raap.abattement_points
+  nature: ecart_connu
+  titre: >-
+    Le RAAP de l'IRCEC : le « coefficient actuel » d'avant 2014 (5 % par année entamée
+    avant 65 ans), lu dans l'arrêté du 21 novembre 2013, est présumé depuis l'origine du
+    régime, faute des règlements d'avant, qui ne sont qu'au Bulletin officiel
+  cas: {date_effet: [null, 2013-11-20]}
+  source: >-
+    Arrêté du 21 novembre 2013, annexe, « COEFFICIENT ACTUEL » (JORFARTI000028254004) ;
+    présomption déclarée dans la fiche minoration_ircec_avant_2014 (version supposée) et
+    docs/feuille_de_route/191/2026-12-05-ircec-racl-a-5-pour-cent-et-coefficient-d-avant-2014.md.
+- propriete: renvoi.ircec_racd.abattement_points
+  nature: ecart_connu
+  titre: >-
+    Le RACD de l'IRCEC : le « coefficient actuel » d'avant 2014 (6 % par année entamée
+    avant 65 ans), lu dans l'arrêté du 21 novembre 2013, est présumé depuis l'origine du
+    régime, faute des règlements d'avant, qui ne sont qu'au Bulletin officiel
+  cas: {date_effet: [null, 2013-11-20]}
+  source: >-
+    Arrêté du 21 novembre 2013, annexe, « COEFFICIENT ACTUEL » (JORFARTI000028254004) ;
+    présomption déclarée dans la fiche minoration_ircec_avant_2014 (version supposée) et
+    docs/feuille_de_route/191/2026-12-05-ircec-racl-a-5-pour-cent-et-coefficient-d-avant-2014.md.
+- propriete: renvoi.ircec_racl.abattement_points
+  nature: ecart_connu
+  titre: >-
+    Le RACL de l'IRCEC : le « coefficient actuel » d'avant 2014 (6 % par année entamée
+    avant 65 ans), lu dans l'arrêté du 21 novembre 2013, est présumé depuis l'origine du
+    régime, faute des règlements d'avant, qui ne sont qu'au Bulletin officiel
+  cas: {date_effet: [null, 2013-11-20]}
+  source: >-
+    Arrêté du 21 novembre 2013, annexe, « COEFFICIENT ACTUEL » (JORFARTI000028254004) ;
+    présomption déclarée dans la fiche minoration_ircec_avant_2014 (version supposée) et
+    docs/feuille_de_route/191/2026-12-05-ircec-racl-a-5-pour-cent-et-coefficient-d-avant-2014.md.
