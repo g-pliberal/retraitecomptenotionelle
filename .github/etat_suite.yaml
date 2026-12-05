@@ -1,20 +1,20 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: rouge
-sources: 98d8740d8c4acbec3065cbfc0bc24d78ffada6f3
-date: 2026-12-05T05:58:22Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47484217974
+sources: 1ab0506a74948e52744f955bf8d1443980f50a75
+date: 2026-12-05T06:19:13Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47485663850
 echecs:
   - "FAILED tests/test_liquidation.py::test_la_liquidation_et_le_journal_sont_ceux_du_temoin - AssertionError: 1 entrée(s) de comparer-liquidation.mjs absente(s) du témoin des sorties : les y ajouter par FIGER_SORTIES=1 python -m pytest <ce fichier>"
 presomptions: vert
 durees:
-  fabrique: 762
-  suite: 573
-  tranche_1: 475
-  tranche_2: 300
-  tranche_3: 573
-  tranche_4: 468
-  garde: 250
+  fabrique: 656
+  suite: 463
+  tranche_1: 463
+  tranche_2: 443
+  tranche_3: 419
+  tranche_4: 430
+  garde: 187
 bouge:
   temoins: 988 sur 1011
   plus_grand_ecart: "statut_salarie_polynesie_1925, scénario 4 : 2 429 € → 450 € par an (−81,48 %)"
