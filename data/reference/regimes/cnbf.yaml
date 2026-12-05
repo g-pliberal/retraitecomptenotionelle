@@ -32,7 +32,7 @@ structure:
   type_calcul: forfaitaire
 liquidation:
   - du: 1948-01-01
-    au: 1959-01-02
+    au: 1955-01-01
     age_ouverture: 65
     age_taux_plein: 65
     duree_requise_trimestres: 160
@@ -50,15 +50,11 @@ liquidation:
       cotisation exige, et ses renvois ne citent pas cette loi : le contrôle
       des renvois (`questions.des_renvois_des_regimes`) la lirait en défaut
       du 1er au 12 janvier.
-      AVANT 1959, LA PENSION ENTIÈRE SEULE : R. 723-35 n'ouvre la pension
-      proportionnelle qu'à une cessation « survenue postérieurement au
-      1er janvier 1959 » — la ligne suivante s'ouvre donc le 2 janvier, et la
-      pension qui prend effet le 1er janvier 1959 reste à celle-ci ; la pension entière demande quarante ans
-      d'exercice, stage compris (R. 723-30), l'exercice d'avant le 12 janvier
-      1948 compris (R. 723-36, R. 723-39). SUPPOSÉ : les décrets n° 55-413 et
-      n° 60-883 ne sont dans l'index que par leur sommaire ; la ligne reprend
-      la codification de 1985, faite à droit constant (fiche
-      `cnbf_pension_de_base`).
+      AVANT 1955, LA PENSION ENTIÈRE SEULE, supposé : la pension entière
+      demande quarante ans d'exercice, stage compris (R. 723-30), l'exercice
+      d'avant le 12 janvier 1948 compris (R. 723-36, R. 723-39) ; la
+      pension proportionnelle naît du décret n° 55-413 (ligne suivante). Les
+      décrets de 1948 ne sont pas lus (fiche `cnbf_pension_de_base`).
       LA PENSION PREND EFFET au premier jour du trimestre civil qui suit
       celui où les conditions sont remplies et la liquidation demandée
       (R. 723-43, 1985 ; supposé avant, la codification étant faite à droit
@@ -79,7 +75,38 @@ liquidation:
       aucune série historique n'en est publiée. Le report par les prix
       suppose que le forfait les a suivis, ce qui est vrai depuis les années
       2000 mais l'est moins avant.
-  - du: 1959-01-02
+  - du: 1955-01-01
+    au: 1969-11-28
+    age_ouverture: 65
+    age_taux_plein: 65
+    duree_requise_trimestres: 160
+    taux_plein: 1.0
+    salaire_reference: sans_objet
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    effet_au_trimestre_civil: [1948-01-01, null]
+    seuil_du_forfait: {trimestres: 120, sous_le_seuil: aucune}
+    exercice_valide_avant: {avocat: 1948-01-13}
+    avantages_non_contributifs: [reversion]
+    textes:
+      seuil_du_forfait: {id: JORFTEXT000000868690, depuis: "1955-01-01"}
+      exercice_valide_avant: {id: JORFTEXT000000695329, depuis: "1948-01-13"}
+      effet_au_trimestre_civil: {id: JORFTEXT000000695329, depuis: "1948-01-13"}
+    notes: >-
+      LA PENSION PROPORTIONNELLE après TRENTE ans d'exercice, au prorata des
+      années sur les quarante de la pension entière ; rien en deçà (l'allocation sous condition de ressources de l'article 40 n'est pas servie). Décret
+      n° 55-413, article 30, en vigueur le 1er janvier 1955 (article 52 ; JO
+      du 14 avril 1955, p. 3705) : « Le droit à une pension proportionnelle
+      est acquis aux avocats justifiant au moment où ils donnent leur
+      démission de la double condition d'avoir atteint l'âge de soixante-cinq
+      ans et d'avoir exercé, au moment de cette démission, leur profession
+      pendant trente ans » ; le décret n° 60-883 (JO du 23 août 1960,
+      p. 7831), qui récrit l'article, garde les trente ans et y ajoute, au c),
+      l'avocat démissionnaire avant 65 ans après le 1er janvier 1959 — d'où
+      la date de R. 723-35, que la ligne lisait à tort pour toute pension
+      proportionnelle, qu'elle n'ouvrait qu'en 1959, à vingt ans. Pour le
+      reste, la ligne précédente.
+  - du: 1969-11-28
     au: 1989-02-01
     age_ouverture: 65
     age_taux_plein: 65
@@ -93,13 +120,18 @@ liquidation:
     exercice_valide_avant: {avocat: 1948-01-13}
     avantages_non_contributifs: [reversion]
     textes:
-      seuil_du_forfait: {id: JORFTEXT000000522389, depuis: "1959-01-02"}
+      seuil_du_forfait: {id: JORFTEXT000000514863, depuis: "1969-11-28"}
       exercice_valide_avant: {id: JORFTEXT000000695329, depuis: "1948-01-13"}
       effet_au_trimestre_civil: {id: JORFTEXT000000695329, depuis: "1948-01-13"}
     notes: >-
-      LA PENSION PROPORTIONNELLE après vingt ans d'exercice, au prorata des
-      années sur les quarante de la pension entière ; rien en deçà (R. 723-35,
-      supposé avant le 21 décembre 1985). Pour le reste, la ligne précédente.
+      LA PENSION PROPORTIONNELLE après VINGT ans d'exercice : le décret
+      n° 69-1059 du 25 novembre 1969 (JO du 28 novembre), article 1er,
+      « remplace le délai de 30 ans prévu à l'art. 30 [du décret n° 55-413]
+      par un délai de 20 ans » (sommaire de l'index JORF ; la ligne s'ouvre
+      au jour de la publication : le jour franc du décret du 5 novembre 1870,
+      le 30, ne change aucune pension, qui prend effet au trimestre civil) ;
+      R. 723-35 le codifie en 1985. Rien en deçà. Pour le reste, la ligne
+      précédente.
   - du: 1989-02-01
     au: 1992-01-01
     age_ouverture: 65

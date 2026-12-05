@@ -14,7 +14,7 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 | régime partiel | 4 354 564 | 11 % |
 | sections libérales, couverture mêlée | 424 386 | 1 % |
 
-*Modélisé ne veut pas dire exact* : les 249 règles approchées de la carte touchent aussi des régimes modélisés (section 2).
+*Modélisé ne veut pas dire exact* : les 250 règles approchées de la carte touchent aussi des régimes modélisés (section 2).
 
 **La carte des règles** (`data/reference/regles/`) : 362 fiches, dont 2 relations. La veille en est une vue (`python scripts/veille_droit.py`).
 
@@ -22,21 +22,21 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 |---|---|
 | conformes | 40 |
 | transcrites | 30 |
-| approchées | 249 |
+| approchées | 250 |
 | pas encore modélisées | 35 |
-| manquantes | 6 |
+| manquantes | 5 |
 | à vérifier | 2 |
 
 - Confrontées à au moins un exemple officiel : **73 sur 362** (242 exemples : 233 reproduits, 9 en écart connu, section 2).
-- Citées dans le code par leur identifiant : **185 sur 362**. Le lien entre une règle et le code qui l'applique n'existe pas encore pour les autres.
+- Citées dans le code par leur identifiant : **188 sur 362**. Le lien entre une règle et le code qui l'applique n'existe pas encore pour les autres.
 - Désignées par les interrupteurs des fichiers de régime : **73 sur 362**, par 1 122 renvois ; chacune déclare la valeur que le moteur lit (`code.interrupteurs`) et dit ce qu'il en fait.
 - Mûres, sans rien qui manque à leur contrat : **270 sur 362**. Une fiche tirée d'un registre ne sait pas encore son domaine, ses régimes, son étape ni ses versions : ce qui lui manque est à faire (section 3).
-- Découpées en versions : **301 sur 362**, soit 1532 versions, dont 219 supposées ; le partage des versions se contrôle sur chacune.
+- Découpées en versions : **301 sur 362**, soit 1533 versions, dont 219 supposées ; le partage des versions se contrôle sur chacune.
 - Réformes du calendrier : 139, dont 18 déclarées non appliquées.
 
 **La carte de justesse** (`src/retraite_notionnelle/noyau/justesse.py`, action 194). L'état de la carte des règles, ci-dessus, est un mot que la fiche déclare ; celui-ci se calcule depuis les preuves, et personne ne l'écrit. Une partie est une règle sur une période : une version de fiche, ou la fiche entière tant qu'elle n'est pas découpée. Elle est prouvée quand son texte est lu avec sa trace et qu'une grille indépendante — des valeurs attendues posées depuis le seul texte, sans lire le code, sur chaque seuil de la règle — est verte ; un exemple officiel, un autre moteur ou le simulateur d'une caisse en sont des témoins, qui ne prouvent pas seuls.
 
-**22 parties prouvées sur 1593**, dont 10 avec témoin et 12 au texte seul. 49 fausses (section 2), 1037 approchées, 365 non vérifiées, 120 hors champ. Un cliquet tient les parties prouvées (`tests/cliquets_de_justesse/prouvees.yaml`) : aucune ne recule sans le dire.
+**22 parties prouvées sur 1594**, dont 10 avec témoin et 12 au texte seul. 40 fausses (section 2), 1047 approchées, 365 non vérifiées, 120 hors champ. Un cliquet tient les parties prouvées (`tests/cliquets_de_justesse/prouvees.yaml`) : aucune ne recule sans le dire.
 
 | Famille de régimes | Parties | Prouvées | Fausses | Approchées | Non vérifiées | Hors champ | Texte tracé | Témoignées par un exemple officiel |
 |---|---|---|---|---|---|---|---|---|
@@ -45,13 +45,13 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 | fonction publique | 324 | 13 | 17 | 183 | 93 | 18 | 142 | 37 |
 | artisans, commerçants et autres non-salariés | 262 | 20 | 9 | 155 | 58 | 20 | 103 | 46 |
 | régimes agricoles | 292 | 22 | 6 | 179 | 72 | 13 | 130 | 49 |
-| libéraux et avocats | 348 | 13 | 0 | 246 | 66 | 23 | 152 | 33 |
-| régimes spéciaux | 549 | 22 | 17 | 367 | 127 | 16 | 330 | 34 |
+| libéraux et avocats | 349 | 13 | 0 | 247 | 66 | 23 | 153 | 33 |
+| régimes spéciaux | 549 | 22 | 8 | 376 | 127 | 16 | 330 | 34 |
 | retraite additionnelle, en capitalisation | 40 | 5 | 3 | 11 | 10 | 11 | 9 | 13 |
 | sans famille | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
-| toute la carte | 1593 | 22 | 49 | 1037 | 365 | 120 | 834 | 98 |
+| toute la carte | 1594 | 22 | 40 | 1047 | 365 | 120 | 835 | 98 |
 
-Une partie compte dans chaque famille de ses régimes, et une fois dans le total. Parmi les 1593 parties, 219 sont des versions supposées, qu'aucune grille ne peut prouver tant que leur texte n'est pas retrouvé ; 56 ont un exemple officiel que leur fiche cite sans dire pour quelle version, et qui ne témoigne donc pour aucune. Les confrontations aux autres moteurs que 43 fiches racontent en prose ne valent pas témoin : rien n'y dit, cas par cas, ce qui concorde. La carte ne connaît encore que les règles : les barèmes, les régimes de bout en bout, les cas types et les totaux n'y ont pas leurs preuves (section 4).
+Une partie compte dans chaque famille de ses régimes, et une fois dans le total. Parmi les 1594 parties, 219 sont des versions supposées, qu'aucune grille ne peut prouver tant que leur texte n'est pas retrouvé ; 56 ont un exemple officiel que leur fiche cite sans dire pour quelle version, et qui ne témoigne donc pour aucune. Les confrontations aux autres moteurs que 43 fiches racontent en prose ne valent pas témoin : rien n'y dit, cas par cas, ce qui concorde. La carte ne connaît encore que les règles : les barèmes, les régimes de bout en bout, les cas types et les totaux n'y ont pas leurs preuves (section 4).
 
 **Un autre moteur, quantité par quantité.** TRAJECTOiRE (3.3.2) rejoue 85 carrières (`tests/temoins/trajectoire_3/ecarts.json`, `scripts/confronter_trajectoire.py`) : **529 quantités sur 818** concordent. Un écart n'est pas une erreur du dépôt, seul le texte tranche ; il dit où relire. Chaque cas est une carrière entière, que rien ne rattache encore à une règle : ce tableau ne change l'état d'aucune partie.
 
@@ -238,7 +238,6 @@ Et 44 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
 | `clr_nouvelle_caledonie_minoration_des_pensions` | manquante | Toutes les pensions de la caisse, servies : 5 % de 2010 à septembre 2023, 6 % ensuite, 9 % d'août 2024 à décembre 2025, 8 % en 2026 et 2027… |
 | `minimum_pension_ieg` | manquante | Les petites pensions des IEG — une courte carrière dans la branche, une réversion — sous le plafond de ressources : le modèle ne les relève… |
 | `organic_conjoints_prestations` | manquante | Les industriels et commerçants affiliés de 1973 à 2003, mariés, et leurs conjoints survivants : une majoration de 25 à 50 % de la pension d… |
-| `ravgdt_reversion` | manquante | Les conjoints et orphelins des gérants de débits de tabac : la réversion, ses seuils et son capital. |
 | `reversion_chemins_fer_secondaires` | manquante | Les veuves d'agents du régime : le modèle ne leur sert rien du régime. |
 | `assurance_volontaire_continuee` | pas_encore_modelisee | Non portée par le modèle : l'assuré qui quitte l'assurance obligatoire et continue à cotiser n'a rien à son compte. |
 | `assurance_volontaire_indemnite_de_soins_aux_tuberculeux` | pas_encore_modelisee | Non saisissable : la saisie n'a pas de période d'indemnité de soins aux tuberculeux, et « tubercul » n'a aucune occurrence dans src/ ni dan… |
@@ -388,7 +387,7 @@ Et 44 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
 | `duree_requise_ieg` | approchee | La fiche lisait la table commune, suspension de 2026 comprise. |
 | `duree_requise_sncf_ratp` | approchee | Les deux fiches lisaient la table commune, suspension de 2026 comprise. |
 | `elus_locaux_affiliation` | approchee | Tout élu local indemnisé : le conseiller général, régional ou municipal d'avant 1992 que le statut affilie à tort |
-| `enfants_chemins_fer_secondaires` | approchee | Les parents de trois enfants et plus : le père reçoit 10 % que le modèle ne lui donne pas, la mère 10 % au lieu d'une bonification de durée. |
+| `enfants_chemins_fer_secondaires` | approchee | Les agents, pères ou mères, de trois enfants et plus : 10 % de la pension, 5 % par enfant au-delà, dans la limite du dernier salaire d'acti… |
 | `enfants_crpcen` | approchee | Toute mère clerc ou employée de notaire : quatre trimestres au taux par enfant né avant le 1er juillet 2006 |
 | `enfants_fonction_publique` | approchee | Toute mère fonctionnaire ou agente d'un régime spécial : quatre trimestres par enfant né avant 2004, en services, donc au prorata de la pen… |
 | `enfants_ieg` | approchee | Toute mère agente des IEG : quatre trimestres de services par enfant né avant le 1er juillet 2008, et non avant 2004, huit pour le second d… |
@@ -465,6 +464,7 @@ Et 44 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
 | `ravgdt_allocation_viagere` | approchee | Les gérants de débits de tabac et leurs conjoints : leur allocation viagère, que le modèle sert à soixante-cinq ans, et sans doute à un ren… |
 | `ravgdt_cotisation` | approchee | Les gérants de débits de tabac : la cotisation que le modèle prélève, au taux du décret depuis 2006 (1,555 % en 2025), à 2 % avant, sans le… |
 | `ravgdt_rente_ou_capital` | approchee | Les gérants de débits de tabac de moins de quinze ans de gestion ou de peu de remises : depuis 2006, le modèle proratise, relève à 400 poin… |
+| `ravgdt_reversion` | approchee | Les conjoints et orphelins des gérants de débits de tabac : la réversion, ses seuils et son capital. |
 | `recul_limite_age_enfants` | approchee | Le fonctionnaire civil dont le départ saisi passe sa limite d'âge y gagne un an par enfant de moins de vingt ans quand il l'atteint, trois… |
 | `relevement_des_exploitants_2023` | approchee | Les chefs d'exploitation partis avant le 1er septembre 2023 au taux plein par l'âge ou l'inaptitude, sans la durée requise tous régimes : l… |
 | `residence_et_minimum_vieillesse` | approchee | Les retraités qui vivent hors de France : 1,28 million fin 2024 (DREES, enquête annuelle auprès des caisses). |
@@ -527,9 +527,9 @@ Et 44 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
 | `versement_unique_rci` | approchee | L'artisane de 2020 qui a déclaré 4 000 € : 15,83 points, servis 19,33 € par an |
 | `wallis_et_futuna_pension_des_salaries` | approchee | Les salariés de Wallis-et-Futuna : leur pension est simulée à 60 ans au barème jusqu'à trente ans, et leur cotisation au taux de la retraite |
 
-**Un état peut-être périmé.** Pour 43 des 249 règles approchées, l'effet raconte à l'imparfait l'erreur qui a été corrigée, sans dire ce qui reste. Le tableau ne peut pas savoir si elles sont encore approchées : leur fiche le dira quand elle mûrira, l'écart actuel dans ses approximations, le récit dans son historique.
+**Un état peut-être périmé.** Pour 43 des 250 règles approchées, l'effet raconte à l'imparfait l'erreur qui a été corrigée, sans dire ce qui reste. Le tableau ne peut pas savoir si elles sont encore approchées : leur fiche le dira quand elle mûrira, l'écart actuel dans ses approximations, le récit dans son historique.
 
-**Des approximations non déclarées.** 17 des 249 fiches approchées ne déclarent encore ses approximations, chacune avec son effet ou « non mesuré » : l'effet n'en est dit qu'en mots.
+**Des approximations non déclarées.** 17 des 250 fiches approchées ne déclarent encore ses approximations, chacune avec son effet ou « non mesuré » : l'effet n'en est dit qu'en mots.
 
 **Les exemples officiels que le modèle ne reproduit pas**, entrés en écart connu, avec la règle qui le déclare :
 
@@ -556,7 +556,6 @@ Et 44 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
 - `organic_conjoints_prestations / avant_le_regime_des_conjoints`, `organic_conjoints_prestations / majoration_de_moitie_et_reversion_a_trois_quarts`, `organic_conjoints_prestations / bareme_de_vingt_cinq_a_cinquante`, `organic_conjoints_prestations / points_du_nrco`, `organic_conjoints_prestations / points_du_rci` : règle connue, absente du modèle ; aucune action nommée par une preuve.
 - `pension_maximale_regime_general / cinquante_pour_cent_du_plafond` : en écart avec `cnav_22_83_taux_acquis_117_trimestres` ; aucune action nommée par une preuve.
 - `rafp_majoration_capital / deliberation_2005`, `rafp_majoration_capital / fractionnement_2024` : en écart avec `erafp_1958_effet_2026_11_8000_points`, `erafp_1963_effet_2026_11_5000_points`, `erafp_ra2012_jean_capital_62_ans` ; aucune action nommée par une preuve.
-- `ravgdt_reversion / veuve_de_1963`, `ravgdt_reversion / veuve_de_1971`, `ravgdt_reversion / conjoint_survivant_de_1978`, `ravgdt_reversion / conjoint_d_un_allocataire_de_1981`, `ravgdt_reversion / moitie_des_points_retenus_de_1981`, `ravgdt_reversion / moitie_des_points_retenus_de_1986`, `ravgdt_reversion / sans_duree_minimale_de_1991`, `ravgdt_reversion / reversion_de_2006`, `ravgdt_reversion / reversion_de_2018` : règle connue, absente du modèle ; aucune action nommée par une preuve.
 - `reversion / abattement_2005`, `reversion / age_52`, `reversion / minimum_2026` : en écart avec `cnav_2005_17_derniere_revision_sans_droit_propre`, `cnav_2006_37_revision_au_constat`, `ur_reversion_prive_ressources_plafond_2024` ; aucune action nommée par une preuve.
 - `reversion_agirc_arrco / accord_2017` : en écart avec `ur_reversion_prive_ressources_plafond_2024` ; aucune action nommée par une preuve.
 - `reversion_chemins_fer_secondaires / avant_le_regime`, `reversion_chemins_fer_secondaires / loi_de_1922`, `reversion_chemins_fer_secondaires / loi_de_1928`, `reversion_chemins_fer_secondaires / regime_de_1943`, `reversion_chemins_fer_secondaires / decret_de_1960`, `reversion_chemins_fer_secondaires / decret_de_1961` : règle connue, absente du modèle ; aucune action nommée par une preuve.

@@ -3,8 +3,9 @@ id: cnbf_pension_de_base
 intitule: >-
   Régime de base des avocats : un forfait fixé chaque année par l'assemblée générale
   de la caisse, servi entier ou au prorata de la durée. Avant 2004, à 65 ans, entier
-  après quarante ans d'exercice, stage compris, proportionnel aux années après vingt
-  ans, puis quinze ans depuis le 1er février 1989, et, de 1992 à 2003, une fraction de
+  après quarante ans d'exercice, stage compris, proportionnel aux années après trente
+  ans depuis 1955, vingt depuis le 28 novembre 1969, puis quinze ans depuis le 1er
+  février 1989, et, de 1992 à 2003, une fraction de
   l'allocation de L. 643-1 en deçà ; depuis 2004, au prorata des trimestres validés par
   la caisse sur cent soixante, puis sur la durée de L. 351-1 depuis le 2 juillet 2010,
   avec, sous soixante trimestres, une fraction de l'AVTS jusqu'aux pensions de 2016.
@@ -20,7 +21,11 @@ effet: >-
   de rien ; 1995, douze ans : 3 738,88 € au lieu de 2 015,62 €), proratisait sur 161 au
   lieu de 160 de 2004 à juillet 2010 (94,71 € par an de moins), et ne comptait pas
   l'exercice d'avant 1948 (né en 1915, inscrit en 1940 : 4 850,17 € au lieu de 6 062,72
-  €).
+  €). Corrigé le 5 décembre 2026 : la pension proportionnelle demandait trente ans de
+  1955 au 28 novembre 1969 (décret n° 55-413, article 30 ; décret n° 69-1059), le
+  modèle ne l'ouvrait qu'en 1959, à vingt ans (né en novembre 1893, trente ans
+  d'exercice, pension au 1er janvier 1959 : rien au lieu des 30/40 du forfait ; né en
+  juin 1904, vingt-cinq ans, pension au 1er juillet 1969 : 1 460,96 € au lieu de rien).
 lit:
 - la date d'effet de la pension (fiche `cnbf_date_d_effet`)
 - >-
@@ -52,35 +57,86 @@ versions:
   - {id: JORFTEXT000000695329, article: "loi n° 48-50 du 12 janvier 1948 relative aux droits de plaidoirie des avocats", en_vigueur: 1948-01-13, publie_le: 1948-01-13}
   nee_de: JORFTEXT000000695329
   bornes:
-    liquidation.date_effet: [1948-01-13, 1959-01-02]
+    liquidation.date_effet: [1948-01-13, 1955-01-01]
   contenu:
     droit: >-
       la pension entière à soixante-cinq ans après quarante ans d'exercice, stage
-      compris, la profession cessée ; aucune pension proportionnelle, que R. 723-35
-      n'ouvre, dans sa rédaction de 1985, qu'à une cessation « survenue
-      postérieurement au 1er janvier 1959 »
+      compris, la profession cessée ; aucune pension proportionnelle, que le décret
+      n° 55-413 crée en 1955 (version `decret_de_1955`)
     parametres: {age: 65, annees_pension_entiere: 40, pension_proportionnelle: false}
   hypothese: >-
-    les décrets d'avant la codification de 1985 (n° 55-413, JORFTEXT000000868690 ;
-    n° 60-883, JORFTEXT000000522389) ne sont dans l'index JORF que par leur sommaire ;
-    la version reprend ce que la codification de 1985, faite à droit constant, en a
-    gardé
+    les décrets de 1948 (n° 48-320 et n° 48-1179, dont le décret n° 55-413, article
+    51, abroge les dispositions) ne sont pas lus ; la version reprend la pension
+    entière de la codification de 1985
   exemples: aucun trouvé
   exemples_cherches: >-
     aucun trouvé (cherché aux barèmes et fiches pratiques de la caisse)
-- id: pension_proportionnelle_de_1959
-  statut: supposee
+- id: decret_de_1955
+  statut: lue
   textes:
-  - {id: JORFTEXT000000522389, article: "décret n° 60-883 (sommaire seul dans l'index JORF)"}
-  nee_de: JORFTEXT000000522389
+  - id: JORFTEXT000000868690
+    article: "décret n° 55-413 du 2 avril 1955, articles 30 et 52 (fac-similé du JO du 14 avril 1955, p. 3705 et 3706)"
+    en_vigueur: 1955-01-01
+    publie_le: 1955-04-14
+    citation: >-
+      « Art. 30. — Le droit à une pension proportionnelle est acquis aux avocats
+      justifiant au moment où ils donnent leur démission de la double condition
+      d'avoir atteint l'âge de soixante-cinq ans et d'avoir exercé, au moment de
+      cette démission, leur profession pendant trente ans. [...] Le montant de cette
+      retraite sera calculé sur celui de la retraite normale, proportionnellement au
+      nombre d'années pendant lesquelles le bénéficiaire aura exercé sa profession
+      jusqu'à la date de la liquidation de la pension. » ; article 52 : le décret
+      « entrera en vigueur le 1er janvier 1955 »
+  - id: JORFTEXT000000522389
+    article: "décret n° 60-883 du 12 août 1960, article 2 (fac-similé du JO du 23 août 1960, p. 7832)"
+    en_vigueur: 1960-08-25
+    publie_le: 1960-08-23
+    citation: >-
+      l'article 30 récrit garde « d'avoir exercé, au moment de cette démission, leur
+      profession pendant trente ans » et ajoute : « c) A partir du moment où il
+      atteint soixante-cinq ans, à l'avocat ayant démissionné après le 1er janvier
+      1959, avant cet âge, à la condition qu'il ait exercé lors de sa démission
+      pendant au moins trente années valables pour la retraite. »
+  nee_de: JORFTEXT000000868690
   bornes:
-    liquidation.date_effet: [1959-01-02, 1985-12-21]
+    liquidation.date_effet: [1955-01-01, 1969-11-28]
   contenu:
     droit: >-
-      comme la version `code_de_1985`, dont elle reprend le contenu : la pension
-      entière après quarante ans d'exercice, proportionnelle après vingt
+      à soixante-cinq ans, la pension entière après quarante ans d'exercice ; la
+      pension proportionnelle après trente, au prorata des années sur quarante ;
+      rien en deçà. La date du 1er janvier 1959, que R. 723-35 gardera, n'est que
+      celle du c) de 1960, l'avocat démissionnaire avant soixante-cinq ans
+    parametres: {age: 65, annees_pension_entiere: 40, annees_pension_proportionnelle: 30}
+  hypothese: >-
+    le décret n° 62-905 (JO du 7 août 1962), qui remplace l'alinéa 1 de l'article 30,
+    n'est lu que par son sommaire ; le décret n° 69-1059 remplace encore en 1969 « le
+    délai de 30 ans prévu à l'art. 30 » : le seuil de trente ans tient jusque-là. Le
+    rectificatif du JO du 4 mai 1955 n'est pas lu
+  exemples: aucun trouvé
+- id: vingt_ans_de_1969
+  statut: supposee
+  textes:
+  - id: JORFTEXT000000514863
+    article: "décret n° 69-1059 du 25 novembre 1969, article 1er (sommaire de l'index JORF)"
+    en_vigueur: 1969-11-28
+    publie_le: 1969-11-28
+    citation: >-
+      « ART. 1 : REMPLACE LE DELAI DE 30 ANS PREVU A L'ART. 30 DUDIT DECRET PAR UN
+      DELAI DE 20 ANS »
+  nee_de: JORFTEXT000000514863
+  bornes:
+    liquidation.date_effet: [1969-11-28, 1985-12-21]
+  contenu:
+    droit: >-
+      comme la version `decret_de_1955`, la pension proportionnelle dès vingt ans
+      d'exercice, ce que R. 723-35 codifie en 1985
     parametres: {age: 65, annees_pension_entiere: 40, annees_pension_proportionnelle: 20}
-  hypothese: même raison que `loi_de_1948`
+  hypothese: >-
+    le décret n° 76-1060 (JO du 25 novembre 1976), qui remplace les articles 30 à 35,
+    n'est lu que par son sommaire ; la codification de 1985, faite à droit constant,
+    dit vingt ans. La version s'ouvre au jour de la publication : le jour franc du
+    décret du 5 novembre 1870, le 30, ne change aucune pension, qui prend effet au
+    premier jour d'un trimestre civil
   exemples: aucun trouvé
 - id: code_de_1985
   statut: lue
@@ -289,7 +345,7 @@ versions:
     parametres: {denominateur: duree_requise_de_la_generation, seuil_trimestres: null}
   exemples: aucun trouvé
 approximations:
-- version: [loi_de_1948, pension_proportionnelle_de_1959, code_de_1985, quinze_ans, fraction_de_l_allocation]
+- version: [loi_de_1948, decret_de_1955, vingt_ans_de_1969, code_de_1985, quinze_ans, fraction_de_l_allocation]
   ecart: >-
     l'année d'exercice se compte au trimestre, non à l'année arrondie à six mois
     (R. 723-38) : au plus un an de durée d'écart
@@ -308,12 +364,32 @@ approximations:
   effet: >-
     né en octobre 1951, parti à 64 ans avec quarante trimestres : 1 971,64 € servis,
     1 873,06 € si la décote s'appliquait
-- version: [loi_de_1948, pension_proportionnelle_de_1959]
+- version: [decret_de_1955, vingt_ans_de_1969]
   ecart: >-
-    R. 723-35 date la pension proportionnelle par la cessation « survenue
-    postérieurement au 1er janvier 1959 », le modèle par la date d'effet, qui la suit :
-    l'avocat qui cesse avant 1959 et liquide après est servi au prorata
-  effet: cohortes nées avant 1894 seulement
+    le modèle date la démission par le départ : l'avocat qui a démissionné avant
+    soixante-cinq ans et avant le 1er janvier 1959 (que le c) de 1960 n'ouvre pas)
+    et liquide à soixante-cinq ans est servi au prorata ; la pension proportionnelle
+    « sans condition d'âge » de l'inapte après vingt ans (a) et de l'avocat que le
+    gouvernement de fait a radié de 1940 à 1944 après trente-cinq ans (b) n'est pas
+    servie ; la pension prend effet au trimestre civil (article 35), non « du jour de
+    la demande » (article 30)
+  effet: >-
+    cohortes nées de 1889 à 1918 environ pour la démission ; non mesuré pour (a) et (b)
+- version: [decret_de_1955, vingt_ans_de_1969]
+  ecart: >-
+    le modèle liquide une fois, à la date d'effet : l'avocat parti à soixante-cinq ans
+    de 1959 à novembre 1969 avec vingt à vingt-neuf ans d'exercice n'a rien, à vie,
+    quand le décret n° 69-1059 lui ouvre la pension proportionnelle, « du jour de la
+    demande » (article 30), dès le 28 novembre 1969 (R. 723-35 vise les « anciens
+    avocats » dont la cessation est « survenue postérieurement au 1er janvier
+    1959 ») ; l'allocation sous condition de ressources de l'article 40 (quinze ans
+    d'exercice), les périodes de mobilisation de 1914-1918 et 1939-1945 ajoutées à
+    l'âge et au temps d'inscription, et la pension complète à soixante ans et
+    trente-cinq ans du blessé de guerre à 85 % (article 29) ne sont pas servies
+  effet: >-
+    non mesuré ; cohortes nées de 1894 à 1904 pour la pension demandée après 1969
+    (né en juin 1904, vingt-cinq ans : 25/40 du forfait dès le 1er janvier 1970 au
+    texte, rien au modèle)
 textes_sans_effet:
 - id: LEGIARTI000021537907
   article: code de la sécurité sociale, L. 643-1

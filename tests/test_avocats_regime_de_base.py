@@ -318,14 +318,44 @@ def test_avant_2023_le_forfait_est_du_entier_l_annee_de_l_inscription(s):
     assert cotisation_cnbf(s, c, 2017) == pytest.approx(attendu, abs=1.0)
 
 
-def test_en_janvier_1959_la_pension_proportionnelle_n_est_pas_encore_ouverte(s):
-    """R. 723-35 ouvre la pension proportionnelle à une cessation « survenue
-    postérieurement au 1er janvier 1959 » : l'avocat né en novembre 1893,
-    inscrit à 35 ans, qui cesse à 65 ans en novembre 1958 et dont la pension
-    prend effet le 1er janvier 1959, n'a que trente ans d'exercice, sous les
-    quarante de la pension entière : rien."""
-    c = carriere(s, 1893, [("avocat", 35.0, 1.0)], 65.0, mois=11)
+def test_en_janvier_1959_trente_ans_donnent_la_pension_proportionnelle(s):
+    """Décret n° 55-413, article 30, en vigueur le 1er janvier 1955 (article 52 ;
+    JO du 14 avril 1955, p. 3705) : « Le droit à une pension proportionnelle est
+    acquis aux avocats justifiant au moment où ils donnent leur démission de la
+    double condition d'avoir atteint l'âge de soixante-cinq ans et d'avoir
+    exercé [...] leur profession pendant trente ans » ; « Le montant de cette
+    retraite sera calculé sur celui de la retraite normale, proportionnellement
+    au nombre d'années ». L'avocat né en novembre 1893, inscrit à 35 ans, qui
+    cesse à 65 ans en novembre 1958, pension au 1er janvier 1959 : trente ans,
+    30/40 de celle de son confrère inscrit à 25 ans, qui en a quarante. Le
+    modèle, qui lisait la condition de 1959 de R. 723-35 (le c) ajouté en 1960
+    pour la démission AVANT 65 ans), ne lui servait rien."""
+    trente = carriere(s, 1893, [("avocat", 35.0, 1.0)], 65.0, mois=11)
+    quarante = carriere(s, 1893, [("avocat", 25.0, 1.0)], 65.0, mois=11)
+    assert pension_cnbf(s, quarante) > 0
+    assert pension_cnbf(s, trente) / pension_cnbf(s, quarante) == pytest.approx(0.75, abs=1e-3)
+
+
+def test_en_1969_vingt_cinq_ans_ne_donnent_rien(s):
+    """Décret n° 55-413, article 30, rédaction du décret n° 60-883 (JO du
+    23 août 1960, p. 7831) : la pension proportionnelle demande encore
+    « trente ans » ; le décret n° 69-1059 (JO du 28 novembre 1969) « remplace le
+    délai de 30 ans prévu à l'art. 30 [...] par un délai de 20 ans ». Né en juin
+    1904, avocat de 40 à 65 ans : vingt-cinq ans, pension au 1er juillet 1969,
+    rien. Le modèle servait 25/40 dès 1959."""
+    c = carriere(s, 1904, [("salarie_prive_non_cadre", 20.0, 1.0), ("avocat", 40.0, 1.0)], 65.0, mois=6)
     assert pension_cnbf(s, c) == 0
+
+
+def test_en_1970_vingt_cinq_ans_donnent_la_pension_proportionnelle(s):
+    """Le décret n° 69-1059 (JO du 28 novembre 1969) ramène le délai à vingt
+    ans. Né en novembre 1904, avocat de 40 à 65 ans : vingt-cinq ans, pension au
+    1er janvier 1970, 25/40 de celle du confrère inscrit à 25 ans, à un
+    trimestre près : le modèle compte au trimestre, non à l'année arrondie à six
+    mois (approximation déclarée de la fiche `cnbf_pension_de_base`)."""
+    vingt_cinq = carriere(s, 1904, [("salarie_prive_non_cadre", 20.0, 1.0), ("avocat", 40.0, 1.0)], 65.0, mois=11)
+    quarante = carriere(s, 1904, [("avocat", 25.0, 1.0)], 65.0, mois=11)
+    assert pension_cnbf(s, vingt_cinq) / pension_cnbf(s, quarante) == pytest.approx(0.625, abs=1 / 160 + 1e-4)
 
 
 def test_le_compte_de_l_artisan_porte_l_assiette_que_le_rco_preleve(s):
