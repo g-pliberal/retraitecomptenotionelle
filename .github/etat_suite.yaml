@@ -1,28 +1,23 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: rouge
-sources: 2869c8513bfd8492516d6d873d51354ed6af6011
-date: 2026-12-05T03:27:46Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47471197730
+sources: 8b7cbf5aaadfc65c0a284c38e5a0e47ebc63babc
+date: 2026-12-05T03:51:48Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47473239143
 echecs:
-  - "FAILED tests/test_jumeaux_au_bit.py::test_la_fonction_gardee_rend_la_meme_valeur_des_deux_cotes[regimes.a_la_date] - ValueError: carcdsf_complementaire : aucune ligne de cotisation à assembler"
-  - "FAILED tests/test_axes_des_regimes.py::test_des_parametres_se_designent_par_les_rangs_de_leurs_quatre_lignes - ValueError: carcdsf_complementaire : aucune ligne de cotisation à assembler"
-  - "FAILED tests/test_pont.py::test_les_regles_de_l_histoire_du_droit_sont_celles_du_jumeau_au_bit - ValueError: carcdsf_complementaire : aucune ligne de cotisation à assembler"
+  - "FAILED tests/test_web.py::test_le_portage_javascript_retrouve_les_chiffres_du_modele - AssertionError: TAP version 13"
 presomptions: rouge
 presomptions_echecs:
-  - "FAILED tests/test_axes_des_regimes.py::test_des_parametres_se_designent_par_les_rangs_de_leurs_quatre_lignes - ValueError: carcdsf_complementaire : aucune ligne de cotisation à assembler"
   - "FAILED tests/test_carcdsf_complementaire.py::test_la_chirurgienne_dentiste_de_1955 - assert 18202.304014781366 == 18249.9465 ± 3.64999"
   - "FAILED tests/test_carcdsf_complementaire.py::test_la_sage_femme_de_1955 - assert 3140.7000000000003 == 3154.475 ± 0.630895"
-  - "FAILED tests/test_jumeaux_au_bit.py::test_la_fonction_gardee_rend_la_meme_valeur_des_deux_cotes[regimes.a_la_date] - ValueError: carcdsf_complementaire : aucune ligne de cotisation à assembler"
-  - "FAILED tests/test_pont.py::test_les_regles_de_l_histoire_du_droit_sont_celles_du_jumeau_au_bit - ValueError: carcdsf_complementaire : aucune ligne de cotisation à assembler"
 durees:
-  fabrique: 461
-  suite: 577
-  tranche_1: 440
-  tranche_2: 289
-  tranche_3: 577
-  tranche_4: 476
-  garde: 349
+  fabrique: 645
+  suite: 667
+  tranche_1: 355
+  tranche_2: 344
+  tranche_3: 258
+  tranche_4: 667
+  garde: 309
 bouge:
   temoins: 988 sur 1011
   plus_grand_ecart: "statut_salarie_polynesie_1925, scénario 4 : 2 429 € → 450 € par an (−81,48 %)"
