@@ -36,12 +36,16 @@ approximations:
   effet: non mesuré ; ne joue que sous vingt-cinq annuités
 - version: [plafond_mensuel_de_2005, enfants_eleves_de_2013]
   ecart: >-
-    le plafond est celui de l'année d'effet, puis la bonification suit la revalorisation
-    de la pension ; jusqu'au 31 octobre 2023, le texte prend le plafond « en vigueur »,
-    que la bonification servie peut suivre chaque année
+    liquidée avant le 1er novembre 2023, la bonification suit le plafond de chaque année
+    jusqu'en 2023, puis celle du 31 octobre 2023 la revalorisation de la pension :
+    R. 6527-45 fixe le plafond « à la date d'effet de la liquidation » sans dire ce
+    que deviennent les bonifications déjà servies, que le modèle ne ramène pas au
+    plafond de leur départ
   effet: >-
-    non mesuré ; nul à la liquidation, l'écart entre la hausse du plafond et la
-    revalorisation des pensions après
+    à partir de 2024, l'écart entre la revalorisation des pensions de la caisse et la
+    hausse du plafond, si la caisse fait suivre le plafond aux bonifications d'avant ;
+    pour un départ de 2016 à vingt-cinq annuités, 1 389,71 € par an en 2024 au lieu de
+    1 391,04 € au plafond (46 368 € × 3 %)
 - version: [part_de_la_premiere_tranche_de_1984, plafond_mensuel_de_2005]
   ecart: >-
     les enfants sont ceux que la carrière déclare, sans distinguer l'enfant élevé, qui ne
@@ -99,6 +103,11 @@ sources:
     novembre 2023 (R. 6527-45). La caisse applique aussi la décote à la bonification, que
     le texte, qui majore « la pension », permet de lire ainsi.
   a_relire:
+  - >-
+    Les bonifications liquidées avant le 1er novembre 2023 : R. 6527-45 (décret
+    n° 2023-1008, sans disposition transitoire lue) les fixe-t-il au plafond du
+    31 octobre 2023, revalorisées ensuite comme la pension, ce que le modèle fait, ou
+    la caisse leur fait-elle encore suivre le plafond de l'année ?
   - >-
     La réversion : R. 426-19 visait les trois premiers alinéas de R. 426-16-1 ;
     R. 6527-55, rédaction du 1er octobre 2024, vise R. 6527-34, R. 6527-43 et R. 6527-46,
@@ -194,6 +203,7 @@ versions:
       enfants_minimum: 3
       annuites_maximum: 25
       taux_du_plafond_mensuel_par_annuite: 0.0012
+      code_des_transports_depuis: 2023-11-01
   exemples: aucun trouvé
   exemples_cherches: >-
     le 24 novembre 2026, dans les exemples officiels du dépôt et dans la notice 3124 de la
@@ -270,10 +280,14 @@ code:
     la version de la date d'effet, pour le nombre d'enfants que la carrière déclare : de
     1984 à 2004, 2,5 % de la pension de la première tranche ; depuis 2005, 0,12 % du
     plafond de l'année d'effet par annuité cotisée ou rachetée, vingt-cinq au plus,
-    décote faite, comme la caisse. Approchée (voir approximations) ; retirée quand les
+    décote faite, comme la caisse ; liquidée avant le 1er novembre 2023, la
+    bonification servie suit, à chaque échéance, le plafond de l'année, jusqu'en 2023,
+    dans la pension menée par faireVivre, menerAuMois et la majoration des petites
+    pensions (revalorisation.js, bonificationAuPlafondALEcheance). Approchée (voir approximations) ; retirée quand les
     avantages non contributifs sont neutralisés.
   javascript: >-
-    moteur/js/droit/liquider.js : bonificationDesNavigants, bonifierPourEnfants
+    moteur/js/droit/liquider.js : bonificationDesNavigants, bonifierPourEnfants ;
+    moteur/js/revalorisation.js : bonificationAuPlafondALEcheance
   parametres: >-
     contenu.parametres de chaque version : enfants_minimum,
     majoration_de_la_premiere_tranche, annuites_maximum,
@@ -290,3 +304,8 @@ historique:
 - >-
   2026-12-04 — le moteur lit la fiche (action 191) : 2,5 % de la première tranche de 1984
   à 2004, 0,12 % du plafond par annuité depuis 2005, décote faite, comme la caisse.
+- >-
+  2026-12-05 — le plafond « en vigueur » (action 191, écart A23) : la bonification
+  servie d'une pension liquidée de 2005 au 31 octobre 2023 suit le plafond de chaque
+  année jusqu'en 2023, au lieu de la revalorisation de la pension ; départ de 2016 à
+  vingt-cinq annuités : 1 319,76 € en 2023 au lieu de 1 250,06 €.

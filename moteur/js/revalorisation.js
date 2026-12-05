@@ -469,16 +469,22 @@ export function menerAuMois(moteur, pensions, depart, jusqua) {
       if (debut <= MOIS_DES_TRANCHES) {
         const jusqu2019 = servie.coefficient(p, depart.annee, debut, MOIS_DES_TRANCHES, null)[0];
         somme += p.montant * jusqu2019 + liquideeANouveauALEcheance(
-          servie, p, depart.annee, debut, p.montant, jusqu2019, MOIS_DES_TRANCHES, null);
+          servie, p, depart.annee, debut, p.montant, jusqu2019, MOIS_DES_TRANCHES, null)
+          + bonificationAuPlafondALEcheance(moteur, servie, p, depart.annee, debut, jusqu2019,
+            MOIS_DES_TRANCHES, null);
       }
     }
     mensuel2019 = somme / 12.0;
   }
-  // La liquidation à nouveau (`liquideeANouveauALEcheance`) s'ajoute.
+  // La liquidation à nouveau (`liquideeANouveauALEcheance`) et la bonification
+  // des navigants au plafond du jour (`bonificationAuPlafondALEcheance`)
+  // s'ajoutent.
   return pensions.map((p) => {
     const coefficient = servie.coefficient(p, depart.annee, debut, fin, mensuel2019)[0];
     return p.montant * coefficient + liquideeANouveauALEcheance(
-      servie, p, depart.annee, debut, p.montant, coefficient, fin, mensuel2019);
+      servie, p, depart.annee, debut, p.montant, coefficient, fin, mensuel2019)
+      + bonificationAuPlafondALEcheance(moteur, servie, p, depart.annee, debut, coefficient,
+        fin, mensuel2019);
   });
 }
 
@@ -491,7 +497,7 @@ export function servieALEcheance(r) {
   return (r.au_depart - (r.conjoint_au_depart ?? 0.0)) * r.coefficient - (r.revision ?? 0.0)
     - (r.plancher_non_majore ?? 0.0) + (r.maximum_du_jour ?? 0.0)
     + (r.majoration ?? 0.0) + (r.relevement ?? 0.0) + (r.plans ?? 0.0) + (r.pmr ?? 0.0)
-    + (r.a_nouveau ?? 0.0) + (r.conjoint ?? 0.0);
+    + (r.a_nouveau ?? 0.0) + (r.bonification ?? 0.0) + (r.conjoint ?? 0.0);
 }
 
 /**
@@ -521,6 +527,42 @@ export function liquideeANouveauALEcheance(servie, pension, anneeLiquidation, de
     return 0.0;
   }
   return (nouveau - servieCeJour) * coefficient / auJour;
+}
+
+/**
+ * Ce que le plafond « en vigueur » change à la bonification pour enfants d'une
+ * pension des navigants liquidée de 2005 au 31 octobre 2023, à l'échéance
+ * `fin`, en euros de l'échéance (R. 426-16-1 du code de l'aviation civile,
+ * rédactions de 2005 à 2018 ; `liquider.bonifierPourEnfants`) : la
+ * bonification servie est la part `part` du plafond annuel de l'année de
+ * l'échéance, au lieu de celle du départ menée par le coefficient de la
+ * pension. Depuis `depuis`, le 1er novembre 2023, R. 6527-45 du code des
+ * transports la fixe au plafond de la date d'effet : celle qui était servie
+ * la veille suit ensuite la revalorisation de la pension. Rien pour une
+ * autre pension.
+ */
+export function bonificationAuPlafondALEcheance(moteur, servie, pension, anneeLiquidation,
+  debut, coefficient, fin, mensuel2019) {
+  if (!pension.bonification_au_plafond) {
+    return 0.0;
+  }
+  const [part, depuis] = pension.bonification_au_plafond;
+  const plafond = moteur.macro.plafond_securite_sociale;
+  const auDepart = part * plafond.valeur(anneeLiquidation);
+  if (fin < depuis) {
+    return part * plafond.valeur(Number(fin.slice(0, 4))) - auDepart * coefficient;
+  }
+  const derniere = Number(depuis.slice(0, 4)) - (depuis.slice(5) === "01-01" ? 1 : 0);
+  const [aLaVeille] = servie.coefficient(pension, anneeLiquidation, debut,
+    precedent(depuis), mensuel2019);
+  return (part * plafond.valeur(derniere) / aLaVeille - auDepart) * coefficient;
+}
+
+/** Le jour qui précède `jour` (AAAA-MM-JJ). */
+function precedent(jour) {
+  const date = new Date(`${jour}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() - 1);
+  return date.toISOString().slice(0, 10);
 }
 
 /**
@@ -593,6 +635,7 @@ export class Revalorisee {
         ...(r.plans ? { plans_de_revalorisation: r.plans } : {}),
         ...(r.pmr ? { pension_majoree_de_2009: r.pmr } : {}),
         ...(r.a_nouveau ? { liquidee_a_nouveau: r.a_nouveau } : {}),
+        ...(r.bonification ? { bonification_au_plafond: r.bonification } : {}),
       })),
       majoration: this.coefficient_majoration,
       mensuel_decembre_2019: this.mensuel_decembre_2019,
@@ -722,7 +765,9 @@ export function faireVivre(simulateur, carriere, resultat, annee = null) {
       somme += avecLeConjoint(p, debut, montant, jusqu2019[rang], MOIS_DES_TRANCHES)
         - planchers2019[rang][0] + planchers2019[rang][1]
         + (debut <= MOIS_DES_TRANCHES ? liquideeANouveauALEcheance(servie, p, a, debut, montant,
-          jusqu2019[rang], MOIS_DES_TRANCHES, null) : 0.0);
+          jusqu2019[rang], MOIS_DES_TRANCHES, null)
+          + bonificationAuPlafondALEcheance(simulateur, servie, p, a, debut, jusqu2019[rang],
+            MOIS_DES_TRANCHES, null) : 0.0);
     });
     mensuel2019 = (somme + majoration * coefficientDeLaMajoration(
       planchers2019.map(([, , servi]) => servi), MOIS_DES_TRANCHES)) / 12.0;
@@ -760,6 +805,7 @@ export function faireVivre(simulateur, carriere, resultat, annee = null) {
       plans: 0.0,
       pmr: 0.0,
       a_nouveau: 0.0,
+      bonification: 0.0,
       conjoint_au_depart: conjointAuDepart,
       conjoint,
     };
@@ -768,7 +814,9 @@ export function faireVivre(simulateur, carriere, resultat, annee = null) {
     // elle ensuite.
     regime.a_nouveau = liquideeANouveauALEcheance(servie, pension, a, debut, montant,
       coefficient, fin, mensuel2019);
-    if (nonMajore || auMaximum || regime.a_nouveau) {
+    regime.bonification = bonificationAuPlafondALEcheance(simulateur, servie, pension, a,
+      debut, coefficient, fin, mensuel2019);
+    if (nonMajore || auMaximum || regime.a_nouveau || regime.bonification) {
       regime.aujourd_hui = servieALEcheance(regime);
     }
     regimes.push(regime);
@@ -910,9 +958,11 @@ export function majorerLesPetitesPensions(moteur, resultat, datees, regimes, ser
         ? (montant - surcote + enfant) * coefficient / 12.0
         : (avecLeConjoint(pension, debut, montant, coefficient, quand)
           + (enfant - surcote) * coefficient) / 12.0;
-      // La liquidation à nouveau (`liquideeANouveauALEcheance`) s'y ajoute.
-      const aNouveau = liquideeANouveauALEcheance(servie, pension, a, debut, montant,
-        coefficient, quand, mensuel2019) / 12.0;
+      // La liquidation à nouveau (`liquideeANouveauALEcheance`) et la
+      // bonification des navigants au plafond du jour s'y ajoutent.
+      const aNouveau = (liquideeANouveauALEcheance(servie, pension, a, debut, montant,
+        coefficient, quand, mensuel2019) + bonificationAuPlafondALEcheance(moteur, servie,
+        pension, a, debut, coefficient, quand, mensuel2019)) / 12.0;
       servies.set(pension.regime, [auCentime(mensuelle + aNouveau), coefficient]);
     }
     return servies;

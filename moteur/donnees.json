@@ -27986,7 +27986,7 @@ null
 "versions":[
 {"bornes":{"liquidation.date_effet":[null,"1984-07-01"]},"exception_de":null,"id":"avant_le_code_de_1984","parametres":{},"texte":null},
 {"bornes":{"liquidation.date_effet":["1984-07-01","2005-01-01"]},"exception_de":null,"id":"part_de_la_premiere_tranche_de_1984","parametres":{"enfants_minimum":3,"majoration_de_la_premiere_tranche":0.025},"texte":"LEGIARTI000006845228"},
-{"bornes":{"liquidation.date_effet":["2005-01-01","2013-01-02"]},"exception_de":null,"id":"plafond_mensuel_de_2005","parametres":{"annuites_maximum":25,"enfants_minimum":3,"taux_du_plafond_mensuel_par_annuite":0.0012},"texte":"LEGIARTI000006845231"},
+{"bornes":{"liquidation.date_effet":["2005-01-01","2013-01-02"]},"exception_de":null,"id":"plafond_mensuel_de_2005","parametres":{"annuites_maximum":25,"code_des_transports_depuis":"2023-11-01","enfants_minimum":3,"taux_du_plafond_mensuel_par_annuite":0.0012},"texte":"LEGIARTI000006845231"},
 {
 "bornes":{"liquidation.date_effet":["2013-01-02",null]},
 "exception_de":null,
@@ -28590,6 +28590,34 @@ null
 "redaction_anterieure":{"generations":[null,1958.0],"version":"loi_de_2023"},
 "table":[[1958.0,1961.0,167.0,3],[1961.0,1961.667,168.0,3],[1961.667,1963.0,169.0,3],[1963.0,1965.25,170.0,3],[1965.25,1966.0,171.0,3],[1966.0,null,172.0,3]],
 "texte":"LEGIARTI000053280903"
+}
+]
+},
+"enfants_chemins_fer_secondaires":{
+"dates_qui_decident":["liquidation.date_effet","cessation_d_activite"],
+"id":"enfants_chemins_fer_secondaires",
+"versions":[
+{"bornes":{"cessation_d_activite":[null,null],"liquidation.date_effet":[null,"1943-01-01"]},"exception_de":null,"id":"aucune_majoration_avant_1943","parametres":{"taux_majoration_enfants":[0.0]},"texte":"LEGIARTI000006757571"},
+{
+"bornes":{"cessation_d_activite":[null,"1968-10-01"],"liquidation.date_effet":["1943-01-01","1957-03-24"]},
+"exception_de":null,
+"id":"majoration_de_1943",
+"parametres":{"beneficiaire":"tout_parent","fiabilite":"haute","pensions":"anciennete","plafond":"dernier_salaire_d_activite","services_d_anciennete_annees":{"categorie_a":30,"categorie_b":25},"taux_majoration_enfants":[0.0,0.0,0.0,0.1,0.15,0.2,0.25,0.3,0.35,0.4,0.45,0.5,0.55]},
+"texte":"JORFTEXT000000321427"
+},
+{
+"bornes":{"cessation_d_activite":[null,"1968-10-01"],"liquidation.date_effet":["1957-03-24",null]},
+"exception_de":null,
+"id":"majoration_de_1957",
+"parametres":{"beneficiaire":"tout_parent","fiabilite":"haute","pensions":"anciennete_et_reforme_apres_25_ou_30_ans","plafond":"dernier_salaire_d_activite","services_d_anciennete_annees":{"categorie_a":30,"categorie_b":25},"taux_majoration_enfants":[0.0,0.0,0.0,0.1,0.15,0.2,0.25,0.3,0.35,0.4,0.45,0.5,0.55]},
+"texte":"JORFTEXT000000692692"
+},
+{
+"bornes":{"cessation_d_activite":["1968-10-01",null],"liquidation.date_effet":["1943-01-01",null]},
+"exception_de":null,
+"id":"majoration_de_1970",
+"parametres":{"beneficiaire":"tout_parent","fiabilite":"haute","pensions":"toutes","plafond":"dernier_salaire_d_activite","taux_majoration_enfants":[0.0,0.0,0.0,0.1,0.15,0.2,0.25,0.3,0.35,0.4,0.45,0.5,0.55]},
+"texte":"JORFTEXT000000306981"
 }
 ]
 },
@@ -45593,6 +45621,7 @@ null
 "forfait_employeur":0.0,
 "forfait_salarie":0.0,
 "libelle":"Maladie et maternité",
+"non_due_avec":[],
 "progressif":{"jusqu_en_plafonds":3.0,"paliers":[{"en_plafonds":0.2,"taux":0.0},{"en_plafonds":0.4,"taux":0.015},{"en_plafonds":0.6,"taux":0.04},{"en_plafonds":1.1,"taux":0.065},{"en_plafonds":2.0,"taux":0.077},{"en_plafonds":3.0,"taux":0.085}]},
 "reglable_par_la_saisie":false,
 "retraite":false,
@@ -45611,6 +45640,7 @@ null
 "forfait_employeur":0.0,
 "forfait_salarie":0.0,
 "libelle":"Indemnités journalières",
+"non_due_avec":[],
 "progressif":null,
 "reglable_par_la_saisie":false,
 "retraite":false,
@@ -45629,6 +45659,7 @@ null
 "forfait_employeur":0.0,
 "forfait_salarie":0.0,
 "libelle":"Indemnités journalières",
+"non_due_avec":[],
 "progressif":null,
 "reglable_par_la_saisie":false,
 "retraite":false,
@@ -45647,6 +45678,7 @@ null
 "forfait_employeur":0.0,
 "forfait_salarie":0.0,
 "libelle":"Invalidité et décès",
+"non_due_avec":[],
 "progressif":null,
 "reglable_par_la_saisie":false,
 "retraite":false,
@@ -45665,6 +45697,7 @@ null
 "forfait_employeur":0.0,
 "forfait_salarie":0.0,
 "libelle":"Allocations familiales",
+"non_due_avec":[],
 "progressif":{"jusqu_en_plafonds":1.4,"paliers":[{"en_plafonds":1.1,"taux":0.0},{"en_plafonds":1.4,"taux":0.031}]},
 "reglable_par_la_saisie":false,
 "retraite":false,
@@ -45701,6 +45734,7 @@ null
 "forfait_employeur":0.0,
 "forfait_salarie":0.0,
 "libelle":"Maladie, maternité, invalidité, décès",
+"non_due_avec":[],
 "progressif":null,
 "reglable_par_la_saisie":false,
 "retraite":false,
@@ -45719,6 +45753,7 @@ null
 "forfait_employeur":0.0,
 "forfait_salarie":0.0,
 "libelle":"Allocations familiales",
+"non_due_avec":[],
 "progressif":null,
 "reglable_par_la_saisie":false,
 "retraite":false,
@@ -45737,6 +45772,7 @@ null
 "forfait_employeur":0.0,
 "forfait_salarie":0.0,
 "libelle":"Accidents du travail et maladies professionnelles",
+"non_due_avec":[],
 "progressif":null,
 "reglable_par_la_saisie":false,
 "retraite":false,
@@ -45755,6 +45791,7 @@ null
 "forfait_employeur":0.0,
 "forfait_salarie":0.0,
 "libelle":"Contribution de solidarité pour l'autonomie",
+"non_due_avec":[],
 "progressif":null,
 "reglable_par_la_saisie":false,
 "retraite":false,
@@ -45773,6 +45810,7 @@ null
 "forfait_employeur":0.0,
 "forfait_salarie":0.0,
 "libelle":"Assurance chômage",
+"non_due_avec":[],
 "progressif":null,
 "reglable_par_la_saisie":false,
 "retraite":false,
@@ -45791,6 +45829,7 @@ null
 "forfait_employeur":0.0,
 "forfait_salarie":0.0,
 "libelle":"Fonds national d'aide au logement (FNAL)",
+"non_due_avec":[],
 "progressif":null,
 "reglable_par_la_saisie":false,
 "retraite":false,
@@ -45848,6 +45887,7 @@ null
 "forfait_employeur":0.0,
 "forfait_salarie":0.0,
 "libelle":"Maladie, maternité, invalidité, décès",
+"non_due_avec":[],
 "progressif":null,
 "reglable_par_la_saisie":false,
 "retraite":false,
@@ -45866,6 +45906,7 @@ null
 "forfait_employeur":0.0,
 "forfait_salarie":0.0,
 "libelle":"Allocations familiales",
+"non_due_avec":[],
 "progressif":null,
 "reglable_par_la_saisie":false,
 "retraite":false,
@@ -45884,6 +45925,7 @@ null
 "forfait_employeur":0.0,
 "forfait_salarie":0.0,
 "libelle":"Accidents du travail et maladies professionnelles",
+"non_due_avec":[],
 "progressif":null,
 "reglable_par_la_saisie":false,
 "retraite":false,
@@ -45902,6 +45944,7 @@ null
 "forfait_employeur":0.0,
 "forfait_salarie":0.0,
 "libelle":"Contribution de solidarité pour l'autonomie",
+"non_due_avec":[],
 "progressif":null,
 "reglable_par_la_saisie":false,
 "retraite":false,
@@ -45920,6 +45963,7 @@ null
 "forfait_employeur":0.0,
 "forfait_salarie":0.0,
 "libelle":"Assurance chômage",
+"non_due_avec":[],
 "progressif":null,
 "reglable_par_la_saisie":false,
 "retraite":false,
@@ -45938,6 +45982,7 @@ null
 "forfait_employeur":0.0,
 "forfait_salarie":0.0,
 "libelle":"Garantie des salaires (AGS)",
+"non_due_avec":[],
 "progressif":null,
 "reglable_par_la_saisie":false,
 "retraite":false,
@@ -45956,6 +46001,7 @@ null
 "forfait_employeur":0.0,
 "forfait_salarie":0.0,
 "libelle":"Fonds national d'aide au logement (FNAL)",
+"non_due_avec":[],
 "progressif":null,
 "reglable_par_la_saisie":false,
 "retraite":false,
@@ -45974,6 +46020,7 @@ null
 "forfait_employeur":0.0,
 "forfait_salarie":0.0,
 "libelle":"Financement des organisations syndicales",
+"non_due_avec":[],
 "progressif":null,
 "reglable_par_la_saisie":false,
 "retraite":false,
@@ -45992,6 +46039,7 @@ null
 "forfait_employeur":0.0,
 "forfait_salarie":0.0,
 "libelle":"Contribution d'équilibre général (CEG)",
+"non_due_avec":["cssm_mayotte"],
 "progressif":null,
 "reglable_par_la_saisie":false,
 "retraite":true,
@@ -46010,6 +46058,7 @@ null
 "forfait_employeur":0.0,
 "forfait_salarie":0.0,
 "libelle":"Contribution d'équilibre technique (CET)",
+"non_due_avec":["cssm_mayotte"],
 "progressif":null,
 "reglable_par_la_saisie":false,
 "retraite":true,
@@ -46028,6 +46077,7 @@ null
 "forfait_employeur":0.0,
 "forfait_salarie":0.0,
 "libelle":"Association pour l'emploi des cadres (APEC)",
+"non_due_avec":[],
 "progressif":null,
 "reglable_par_la_saisie":false,
 "retraite":false,
@@ -46046,6 +46096,7 @@ null
 "forfait_employeur":0.004993757802746567,
 "forfait_salarie":0.004993757802746567,
 "libelle":"Complémentaire santé obligatoire",
+"non_due_avec":[],
 "progressif":null,
 "reglable_par_la_saisie":true,
 "retraite":false,
@@ -46064,6 +46115,7 @@ null
 "forfait_employeur":0.0,
 "forfait_salarie":0.0,
 "libelle":"Prévoyance des cadres (1,50 % de la tranche 1)",
+"non_due_avec":[],
 "progressif":null,
 "reglable_par_la_saisie":false,
 "retraite":false,
@@ -219091,6 +219143,171 @@ null
 "id":"salaire_moyen_lura_2022",
 "parametres":{"annees_du_salaire_annuel_moyen":"entieres_sous_la_liquidation_unique","fonctionnaires_depuis":"1998-10-25","prorata_reglements_europeens":"limite","regimes_en_points":"pension_nationale","reglements_europeens":"comparaison"},
 "texte":"LEGIARTI000034595887"
+}
+]
+},
+"ravgdt_reversion":{
+"dates_qui_decident":["conjoint.deces"],
+"id":"ravgdt_reversion",
+"regimes":["gerants_debits_tabac"],
+"versions":[
+{
+"bornes":{"conjoint.deces":[null,"1971-01-01"]},
+"exception_de":null,
+"id":"veuve_de_1963",
+"parametres":{
+"age_du_conjoint":60,
+"allocation_personnelle_de_la_veuve_qui_reprend_le_debit":"sans condition de durée",
+"duree_du_mariage_annees":2,
+"enfants_a_charge_pour_le_service_avant_60_ans":2,
+"part_des_points_de_l_orphelin":0.2,
+"part_des_points_du_conjoint":0.5,
+"remboursement_des_petits_comptes":{"coefficient_de_la_veuve":5,"seuil_points":50}
+},
+"texte":"LEGIARTI000006787909"
+},
+{
+"bornes":{"conjoint.deces":["1971-01-01","1978-01-01"]},
+"exception_de":null,
+"id":"veuve_de_1971",
+"parametres":{
+"age_du_conjoint":60,
+"allocation_complementaire_du_conjoint_qui_reprend_le_debit":"sans condition de durée",
+"duree_du_mariage_annees":2,
+"enfants_a_charge_pour_le_service_avant_60_ans":1,
+"minimum_du_gerant_pour_la_reversion_points":{"1975-01-01":150,"1977-01-01":155},
+"part_des_points_de_l_enfant_handicape":0.5,
+"part_des_points_de_l_orphelin":{"demande_apres":0.25,"demande_jusqu_au_1972_01_01":0.2},
+"part_des_points_du_conjoint":0.5,
+"remboursement_des_petits_comptes":{"coefficient_de_la_veuve":10,"liquidations_jusqu_au":"1974-12-31","seuil_points":50}
+},
+"texte":"LEGIARTI000006787910"
+},
+{
+"bornes":{"conjoint.deces":["1978-01-01","1981-01-01"]},
+"exception_de":null,
+"id":"conjoint_survivant_de_1978",
+"parametres":{
+"age_du_conjoint":{"veuf":65,"veuve":60},
+"allocation_complementaire_du_conjoint_qui_reprend_le_debit":"sans condition de durée",
+"duree_du_mariage_annees":2,
+"minimum_du_gerant_pour_la_reversion_points":155,
+"part_des_points_de_l_enfant_handicape":0.5,
+"part_des_points_de_l_orphelin":0.25,
+"part_des_points_du_conjoint":0.5,
+"remboursement_au_conjoint":{"age":65,"cotisation_minimale_du_defunt_annees":10,"demande_jusqu_au":"1981-12-31","part_du_remboursement":0.5}
+},
+"texte":"LEGIARTI000006787911"
+},
+{
+"bornes":{"conjoint.deces":["1981-01-01","1981-11-20"]},
+"exception_de":null,
+"id":"conjoint_d_un_allocataire_de_1981",
+"parametres":{
+"age_du_conjoint":{"veuf":65,"veuve":60},
+"allocation_complementaire_du_conjoint_qui_reprend_le_debit":"sans condition de durée",
+"duree_du_mariage_annees":2,
+"minimum_du_gerant_pour_la_reversion_points":155,
+"part_des_points_de_l_enfant_handicape":0.5,
+"part_des_points_de_l_orphelin":0.25,
+"part_des_points_du_conjoint":0.5,
+"remboursement_au_conjoint":"celui de conjoint_survivant_de_1978",
+"retroactivite_au_deces":"demande du conjoint d'un allocataire dans l'année du décès"
+},
+"texte":"arrete_1980_12_30_ravgdt"
+},
+{
+"bornes":{"conjoint.deces":["1981-11-20","1986-10-07"]},
+"exception_de":null,
+"id":"moitie_des_points_retenus_de_1981",
+"parametres":{
+"age_du_conjoint":{"veuf":65,"veuve":60},
+"allocation_complementaire_du_conjoint_qui_continue_le_debit":{"age_du_service":65,"deces_du_gerant":"en activité","services_du_defunt_annees":"15, ou 10 et 15 à eux deux","servie_avec_la_reversion":true,"seuil_du_versement_unique_points":150},
+"annuites_du_capital":10,
+"base":"les points que retient l'allocation du gérant (article 16), minimum et quinzièmes compris",
+"duree_du_mariage_annees":2,
+"minimum_du_gerant_pour_la_reversion_points":{"1981-11-20":155,"1982-01-01":300},
+"part_des_points_de_l_enfant_handicape":0.5,
+"part_des_points_de_l_orphelin":0.25,
+"part_des_points_du_conjoint":0.5,
+"remariage":"fin définitive du service",
+"remboursement_au_conjoint":"celui de conjoint_survivant_de_1978",
+"retroactivite_au_deces":"demande du conjoint d'un allocataire dans l'année du décès",
+"seuil_du_capital_de_reversion_points":150
+},
+"texte":"arrete_1981_11_10_ravgdt"
+},
+{
+"bornes":{"conjoint.deces":["1986-10-07","1991-12-18"]},
+"exception_de":null,
+"id":"moitie_des_points_retenus_de_1986",
+"parametres":{
+"age_du_conjoint":{"veuf":65,"veuve":60},
+"allocation_complementaire_du_conjoint_qui_continue_le_debit":"celle de moitie_des_points_retenus_de_1981",
+"annuites_du_capital":10,
+"base":"les points que retient l'allocation du gérant (article 16), minimum et quinzièmes compris",
+"duree_du_mariage_annees":2,
+"minimum_du_gerant_pour_la_reversion_points":300,
+"part_des_points_de_l_enfant_handicape":0.5,
+"part_des_points_de_l_orphelin":0.25,
+"part_des_points_du_conjoint":0.5,
+"remariage":"fin du service, sans perte définitive du droit",
+"retroactivite_au_deces":"demande du conjoint d'un allocataire dans l'année du décès",
+"seuil_du_capital_de_reversion_points":150
+},
+"texte":"LEGIARTI000006787912"
+},
+{
+"bornes":{"conjoint.deces":["1991-12-18","2006-01-01"]},
+"exception_de":null,
+"id":"sans_duree_minimale_de_1991",
+"parametres":{"age_du_conjoint":{"veuf":65,"veuve":60},"annuites_du_capital":10,"part_des_points_de_l_enfant_handicape":0.5,"part_des_points_de_l_orphelin":0.25,"part_des_points_du_conjoint":0.5,"seuil_du_capital_de_reversion_points":150},
+"texte":"LEGIARTI000006787913"
+},
+{
+"bornes":{"conjoint.deces":["2006-01-01","2018-09-28"]},
+"exception_de":null,
+"id":"reversion_de_2006",
+"parametres":{
+"age_du_conjoint":60,
+"allocation_complementaire_du_conjoint_qui_continue_le_debit":{"age_du_service":65,"deces_du_gerant":"en activité","services_du_defunt_annees":"15, ou 10 et 15 à eux deux","servie_avec_la_reversion":true,"seuil_du_versement_unique_points":"aucun","valeur_du_point":"de service"},
+"annuites_du_capital":10,
+"duree_du_capital_annees":7,
+"duree_du_mariage_annees":2,
+"ex_conjoints":"non_remaries",
+"fiabilite":"moyenne",
+"minimum_de_points_plus_de_quinze_ans":200,
+"montant_du_capital":"non écrit",
+"part_des_points_de_l_enfant_handicape":0.5,
+"part_des_points_de_l_orphelin":0.25,
+"part_des_points_du_conjoint":0.5,
+"perte_au_remariage":["mariage"],
+"remariage":"fin du service ; le droit revient à la dissolution de la nouvelle union, sauf s'il est déjà ouvert à un autre ayant cause",
+"retroactivite_au_deces":"demande du conjoint d'un allocataire dans l'année du décès",
+"seuil_de_la_rente_de_sept_a_quinze_ans_points":150
+},
+"texte":"LEGIARTI000006787914"
+},
+{
+"bornes":{"conjoint.deces":["2018-09-28",null]},
+"exception_de":null,
+"id":"reversion_de_2018",
+"parametres":{
+"age_du_conjoint":60,
+"allocation_complementaire_du_conjoint_qui_continue_le_debit":"celle de reversion_de_2006",
+"annuites_du_capital":10,
+"duree_du_capital_annees":7,
+"duree_du_mariage_annees":2,
+"ex_conjoints":"non_remaries",
+"fiabilite":"moyenne",
+"minimum_de_points_plus_de_quinze_ans":200,
+"montant_du_capital":"non écrit",
+"part_des_points_du_conjoint":0.5,
+"perte_au_remariage":["mariage"],
+"remariage":"fin du service ; le droit revient à la dissolution de la nouvelle union",
+"seuil_de_la_rente_de_sept_a_quinze_ans_points":150
+},
+"texte":"LEGIARTI000037438992"
 }
 ]
 },

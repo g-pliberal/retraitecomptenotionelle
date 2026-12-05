@@ -514,12 +514,14 @@ export class Echeancier {
     const vivante = faireVivre(this.simulateur, carriere, this.auDepart, annee);
     const servies = vivante.regimes.map(
       // La réversion lit la pension sans la majoration pour conjoint à charge,
-      // et celle que la liquidation à nouveau sert depuis son jour : à
+      // celle que la liquidation à nouveau sert depuis son jour — à
       // Mayotte, la pension principale de 2003 (décret n° 2003-589,
-      // article 17), non celle de 1987.
+      // article 17), non celle de 1987 —, et la bonification des navigants au
+      // plafond de l'échéance.
       (r) => [r.regime, (r.conjoint_au_depart
         ? (r.au_depart - r.conjoint_au_depart) * r.coefficient
-        : r.au_depart * r.coefficient) + (r.a_nouveau ?? 0.0), r.fiabilite]);
+        : r.au_depart * r.coefficient) + (r.a_nouveau ?? 0.0) + (r.bonification ?? 0.0),
+      r.fiabilite]);
     // Une pension qu'un régime ne sert pas encore au décès est celle que le
     // défunt « eût obtenue » : la réversion la lit, au montant du départ
     // déclaré (`droit/departs.js`). Celle qu'il sert déjà, quand elle a été

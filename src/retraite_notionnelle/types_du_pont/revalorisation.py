@@ -63,6 +63,12 @@ class RegimeServi:
     #: 1er janvier 2003 (ordonnance n° 2002-411, article 21, I). La réversion
     #: ne la lit pas.
     a_nouveau: float = 0.0
+    #: Ce que le plafond « en vigueur » change à la bonification pour enfants
+    #: d'une pension des navigants liquidée de 2005 au 31 octobre 2023, en
+    #: euros de l'échéance (``PensionRegime.bonification_au_plafond``) :
+    #: celle du plafond de l'année, puis celle du 31 octobre 2023 menée comme
+    #: la pension, moins celle du départ menée.
+    bonification: float = 0.0
     #: La majoration pour conjoint à charge (L. 351-13) : sa part de
     #: ``au_depart``, que le coefficient ne mène pas, et celle de l'échéance,
     #: nominale — elle ne se revalorise pas, et commence parfois après le
@@ -75,7 +81,7 @@ class RegimeServi:
         return ((self.au_depart - self.conjoint_au_depart) * self.coefficient
                 - self.revision - self.plancher_non_majore + self.maximum_du_jour
                 + self.majoration + self.relevement + self.plans + self.pmr
-                + self.a_nouveau + self.conjoint)
+                + self.a_nouveau + self.bonification + self.conjoint)
 
 
 @dataclass(frozen=True)
@@ -206,6 +212,8 @@ class Revalorisee:
                         | ({"plans_de_revalorisation": r.plans} if r.plans else {})
                         | ({"pension_majoree_de_2009": r.pmr} if r.pmr else {})
                         | ({"liquidee_a_nouveau": r.a_nouveau} if r.a_nouveau else {})
+                        | ({"bonification_au_plafond": r.bonification}
+                           if r.bonification else {})
                         for r in self.regimes],
             "majoration": self.coefficient_majoration,
             "mensuel_decembre_2019": self.mensuel_decembre_2019,

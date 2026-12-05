@@ -1871,6 +1871,14 @@ function bonifierPourEnfants(moteur, carriere, anneeLiquidation, pensions, navig
   const article = depuis !== null && dateDEffet(carriere) >= String(depuis)
     ? "R. 6527-45" : "R. 426-16-1";
   pension.montant += bonification;
+  // De 2005 au 31 octobre 2023, « le plafond [...] en vigueur » : la
+  // bonification servie suit le plafond de chaque année, jusqu'à ce que
+  // R. 6527-45 la fixe au plafond de la date d'effet (`revalorisation.js`,
+  // `bonificationAuPlafondALEcheance`).
+  if (!parTranche && depuis !== null && dateDEffet(carriere) < String(depuis)) {
+    pension.bonification_au_plafond = [bonification
+      / moteur.macro.plafond_securite_sociale.valeur(anneeLiquidation), String(depuis)];
+  }
   pension.detail += `, bonifiée pour ${carriere.nombre_enfants} enfants`
     + (parTranche ? " (2,5 % de la première tranche, R. 426-16-1)"
       : ` (0,12 % du plafond mensuel par annuité, ${Math.min(premiere.trimestres / 4,

@@ -92,6 +92,13 @@ class PensionRegime:
     #: facteur de sa décote, que la majoration temporaire lit
     #: (``temporaire.majorationDesNavigants``). ``None`` : une autre pension.
     navigants: tuple[float, float] | None = None
+    #: La bonification pour enfants de cette pension des navigants, liquidée
+    #: de 2005 au 31 octobre 2023 : sa part du plafond annuel de la sécurité
+    #: sociale, décote faite, et le jour depuis lequel elle ne suit plus le
+    #: plafond « en vigueur » (R. 6527-45 du code des transports), que la
+    #: revalorisation lit (``revalorisation.bonificationAuPlafondALEcheance``).
+    #: ``None`` : une autre pension.
+    bonification_au_plafond: tuple[float, str] | None = None
     #: Les planchers auxquels l'étape « compléter » a comparé la pension,
     #: chacun ``(nature, montant)`` — ``minimum``, la pension minimum d'avant
     #: le 1er avril 1983 (L. 345) ; ``avts`` et ``pension_d_invalidite``, le
