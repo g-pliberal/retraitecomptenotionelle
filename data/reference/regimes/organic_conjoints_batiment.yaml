@@ -106,6 +106,7 @@ cotisation:
     textes:
       cotisation_forfaitaire_euros:
         id: JORFTEXT000000513294
+        depuis: "1973-01-01"
         article: "décret n° 75-455 du 5 juin 1975, article 4, II, a (JO du 11 juin 1975, p. 5797)"
         publie_le: 1975-06-11
         lu_le: 2026-11-29
@@ -119,6 +120,7 @@ cotisation:
           cotisations soient dues »
       taux_cotisation_retraite:
         id: JORFTEXT000000513294
+        depuis: "1973-01-01"
         article: "même article, II, a : un forfait, aucun taux ; et article 8"
         citation: >-
           « Les dispositions du présent décret s'appliquent à compter du 1er
@@ -126,6 +128,7 @@ cotisation:
           l'article 4. »
       assiette:
         id: JORFTEXT000000513294
+        depuis: "1973-01-01"
         article: "décret n° 75-455, article 3 ; le plafond, borne de l'article 4, I"
         citation: >-
           « Cette cotisation est assise sur le revenu professionnel des intéressés,
@@ -157,6 +160,7 @@ cotisation:
     textes:
       taux_cotisation_retraite:
         id: JORFTEXT000000513294
+        depuis: "1975-01-01"
         article: "décret n° 75-455, article 4, II, b (JO du 11 juin 1975, p. 5797)"
         publie_le: 1975-06-11
         lu_le: 2026-11-29
@@ -167,6 +171,7 @@ cotisation:
           des revenus comprise entre le tiers et le montant dudit plafond. »
       assiette:
         id: JORFTEXT000000513294
+        depuis: "1975-01-01"
         article: "décret n° 75-455, article 3"
         citation: >-
           « Cette cotisation est assise sur le revenu professionnel des intéressés,
@@ -188,7 +193,7 @@ cotisation:
     assiette: tranche_033_1_pass
     taux_cotisation_retraite: 0.0182
     textes:
-      taux_cotisation_retraite: {id: JORFTEXT000000513294, article: "décret n° 75-455, article 4, II, b", citation: "« 1,82 p. 100 de la part des revenus comprise entre le tiers et le montant dudit plafond »"}
+      taux_cotisation_retraite: {id: JORFTEXT000000513294, depuis: "1975-01-01", article: "décret n° 75-455, article 4, II, b", citation: "« 1,82 p. 100 de la part des revenus comprise entre le tiers et le montant dudit plafond »"}
   # 1977 : la même, prolongée d'un an, et l'exonération du pensionné seul.
   - du: 1977-01-01
     au: 1978-01-01
@@ -196,7 +201,9 @@ cotisation:
     taux_cotisation_retraite: 0.0050
     textes:
       taux_cotisation_retraite:
-        reference: "décret n° 77-332 du 28 mars 1977, Journal officiel du 31 mars 1977, p. 1782-1783, article 1er (le texte n'est ni dans l'index JORF ni sur une page de Légifrance)"
+        id: JORFTEXT000000513294
+        depuis: "1977-01-01"
+        article: "décret n° 75-455, article 4, II, b, dans la rédaction du décret n° 77-332 du 28 mars 1977, article 1er (JO du 31 mars 1977, p. 1782-1783 ; le décret n'est ni dans l'index JORF ni sur une page de Légifrance)"
         publie_le: 1977-03-31
         lu_le: 2026-11-29
         citation: >-
@@ -229,7 +236,7 @@ cotisation:
     assiette: tranche_033_1_pass
     taux_cotisation_retraite: 0.0182
     textes:
-      taux_cotisation_retraite: {reference: "décret n° 77-332 du 28 mars 1977, JO du 31 mars 1977, article 1er, qui étend à 1977 l'article 4, II, b, du décret n° 75-455", publie_le: 1977-03-31}
+      taux_cotisation_retraite: {id: JORFTEXT000000513294, depuis: "1977-01-01", article: "décret n° 75-455, article 4, II, b, dans la rédaction du décret n° 77-332 du 28 mars 1977 (JO du 31 mars 1977), qui l'étend à 1977", publie_le: 1977-03-31}
   # 1978 à 1997 : le décret de 1978, codifié en 1985 sans changement de taux.
   - du: 1978-01-01
     au: 1998-01-01
@@ -237,19 +244,25 @@ cotisation:
     taux_cotisation_retraite: 0.0050
     textes:
       taux_cotisation_retraite:
-        - id: LEGIARTI000006766006
-          article: "décret n° 78-206 du 21 février 1978, article 4"
-          en_vigueur: 1978-01-01
-          citation: >-
-            « Le taux de la cotisation est fixé comme suit : 0,50 p. 100 des
-            revenus ou de la part des revenus qui n'excèdent pas le tiers du
-            plafond visé à l'article L. 663-9 du code de la sécurité sociale ;
-            1,82 p. 100 de la part des revenus comprise entre le tiers et le
-            montant dudit plafond. »
-        - {id: LEGIARTI000006738095, article: "D. 635-36 CSS", en_vigueur: 1985-12-21, citation: "« 1°) 0,50 p. 100 des revenus ou de la part des revenus qui n'excèdent pas le tiers du plafond »"}
+        id: LEGIARTI000006766006
+        depuis: "1978-01-01"
+        article: "décret n° 78-206 du 21 février 1978, article 4"
+        en_vigueur: 1978-01-01
+        citation: >-
+          « Le taux de la cotisation est fixé comme suit : 0,50 p. 100 des
+          revenus ou de la part des revenus qui n'excèdent pas le tiers du
+          plafond visé à l'article L. 663-9 du code de la sécurité sociale ;
+          1,82 p. 100 de la part des revenus comprise entre le tiers et le
+          montant dudit plafond. »
+        aussi:
+          - {id: LEGIARTI000006738095, article: "D. 635-36 CSS", en_vigueur: 1985-12-21, citation: "« 1°) 0,50 p. 100 des revenus ou de la part des revenus qui n'excèdent pas le tiers du plafond »"}
       assiette:
-        - {id: LEGIARTI000006766003, article: "décret n° 78-206, article 3", en_vigueur: 1978-01-01}
-        - {id: LEGIARTI000006738057, article: "D. 635-35 CSS", en_vigueur: 1985-12-21}
+        id: LEGIARTI000006766003
+        depuis: "1978-01-01"
+        article: décret n° 78-206, article 3
+        en_vigueur: 1978-01-01
+        aussi:
+          - {id: LEGIARTI000006738057, article: "D. 635-35 CSS", en_vigueur: 1985-12-21}
     notes: >-
       Les taux de 1985 valent dès le 1er janvier 1978 : l'article 4 du décret
       n° 78-206 les écrit mot pour mot ; ils ne sont plus projetés en arrière.
@@ -271,31 +284,46 @@ cotisation:
     taux_cotisation_retraite: 0.0182
     textes:
       taux_cotisation_retraite:
-        - {id: LEGIARTI000006766006, article: "décret n° 78-206, article 4", en_vigueur: 1978-01-01, citation: "« 1,82 p. 100 de la part des revenus comprise entre le tiers et le montant dudit plafond »"}
-        - {id: LEGIARTI000006738095, article: "D. 635-36 CSS", en_vigueur: 1985-12-21}
+        id: LEGIARTI000006766006
+        depuis: "1978-01-01"
+        article: décret n° 78-206, article 4
+        en_vigueur: 1978-01-01
+        citation: « 1,82 p. 100 de la part des revenus comprise entre le tiers et le montant dudit plafond »
+        aussi:
+          - {id: LEGIARTI000006738095, article: "D. 635-36 CSS", en_vigueur: 1985-12-21}
   - du: 1998-01-01
     au: 1999-01-01
     assiette: plafonnee_033_pass
     taux_cotisation_retraite: 0.015
     textes:
       taux_cotisation_retraite:
-        - {id: LEGIARTI000006738096, article: "D. 635-36 CSS", en_vigueur: 1998-01-01, citation: "« 1° 1,5 % des revenus ou de la part des revenus qui n'excèdent pas le tiers du plafond »"}
-        - {id: JORFARTI000001807581, article: "décret n° 97-1247 du 29 décembre 1997, article 2", citation: "« Les dispositions du présent décret prennent effet à compter du 1er janvier 1998. »"}
+        id: LEGIARTI000006738096
+        depuis: "1998-01-01"
+        article: D. 635-36 CSS
+        en_vigueur: 1998-01-01
+        citation: « 1° 1,5 % des revenus ou de la part des revenus qui n'excèdent pas le tiers du plafond »
+        aussi:
+          - {id: JORFARTI000001807581, article: "décret n° 97-1247 du 29 décembre 1997, article 2", citation: "« Les dispositions du présent décret prennent effet à compter du 1er janvier 1998. »"}
   - du: 1998-01-01
     au: 1999-01-01
     tranche: 2
     assiette: tranche_033_1_pass
     taux_cotisation_retraite: 0.035
     textes:
-      taux_cotisation_retraite: {id: LEGIARTI000006738096, article: "D. 635-36 CSS", en_vigueur: 1998-01-01, citation: "« 2° 3,5 % de la part des revenus comprise entre le tiers et le montant dudit plafond »"}
+      taux_cotisation_retraite: {id: LEGIARTI000006738096, depuis: "1998-01-01", article: "D. 635-36 CSS", en_vigueur: 1998-01-01, citation: "« 2° 3,5 % de la part des revenus comprise entre le tiers et le montant dudit plafond »"}
   - du: 1999-01-01
     au: 2004-01-01
     assiette: plafonnee_033_pass
     taux_cotisation_retraite: 0.025
     textes:
       taux_cotisation_retraite:
-        - {id: LEGIARTI000006738097, article: "D. 635-36 CSS", en_vigueur: 1999-01-01, citation: "« 1° 2,5 % des revenus ou de la part des revenus qui n'excèdent pas le tiers du plafond »"}
-        - {id: JORFARTI000001235708, article: "décret n° 98-1215 du 29 décembre 1998, article 2", citation: "« Les dispositions du présent décret prennent effet à compter du 1er janvier 1999. »"}
+        id: LEGIARTI000006738097
+        depuis: "1999-01-01"
+        article: D. 635-36 CSS
+        en_vigueur: 1999-01-01
+        citation: « 1° 2,5 % des revenus ou de la part des revenus qui n'excèdent pas le tiers du plafond »
+        aussi:
+          - {id: JORFARTI000001235708, article: "décret n° 98-1215 du 29 décembre 1998, article 2", citation: "« Les dispositions du présent décret prennent effet à compter du 1er janvier 1999. »"}
     notes: >-
       Dernière année cotisée : 2003. La loi n° 2003-775 (article 83) ferme le
       régime au 1er janvier 2004 et affecte au NRCO les cotisations exigibles
@@ -307,4 +335,4 @@ cotisation:
     assiette: tranche_033_1_pass
     taux_cotisation_retraite: 0.0395
     textes:
-      taux_cotisation_retraite: {id: LEGIARTI000006738097, article: "D. 635-36 CSS", en_vigueur: 1999-01-01, citation: "« 2° 3,95 % de la part des revenus comprise entre le tiers et le montant dudit plafond »"}
+      taux_cotisation_retraite: {id: LEGIARTI000006738097, depuis: "1999-01-01", article: "D. 635-36 CSS", en_vigueur: 1999-01-01, citation: "« 2° 3,95 % de la part des revenus comprise entre le tiers et le montant dudit plafond »"}
