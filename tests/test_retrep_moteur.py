@@ -1012,10 +1012,11 @@ def test_depuis_2006_les_majorations_pour_enfants_des_complementaires(s):
     assert t_avec["arrco_tranche_2"] == pytest.approx(1.05 * t_sans["arrco_tranche_2"],
                                                       abs=0.01)
     assert 1.05 * t_sans["arrco"] < t_avec["arrco"] < 1.10 * t_sans["arrco"]
-    # Celle du régime général (L. 351-12), non tranchée, n'y entre pas : sa base ne gagne que les trimestres de L. 351-4, 24 de plus
-    # sur ses 128 (152 pour 161 requis au lieu de 128).
+    # Celle du régime général (L. 351-12) y entre aussi (lot du 4 décembre,
+    # Q75) : sa base gagne les trimestres de L. 351-4, 24 de plus sur ses 128
+    # (152 pour 161 requis au lieu de 128), puis 10 % pour trois enfants.
     assert t_avec["regime_general"] == pytest.approx(
-        t_sans["regime_general"] * 152 / 128, abs=0.02)
+        t_sans["regime_general"] * 152 / 128 * 1.10, abs=0.02)
     # La base de l'avantage est la somme de ses termes : la majoration y entre.
     assert avec.paliers[0].base == pytest.approx(
         t_avec["arrco"] + t_avec["arrco_tranche_2"] + t_avec["regime_general"], abs=0.02)
@@ -1030,6 +1031,33 @@ def test_avant_2006_les_droits_des_seuls_services(s):
     sans = _avantage(s.scenario_actuel.calculer(_mere(s, 1935, 28.0, 60.0, [])))
     avec = _avantage(s.scenario_actuel.calculer(_mere(s, 1935, 28.0, 60.0, enfants)))
     assert _termes(avec)["arrco"] == pytest.approx(_termes(sans)["arrco"], abs=0.01)
+
+
+def _majoration_du_regime_general(avantage):
+    trouve = re.search(r"regime_general (\d+\.\d\d) € \(dont (\d+\.\d\d) € de "
+                       r"majoration de 10 % pour trois enfants", avantage.detail)
+    assert trouve, avantage.detail
+    return float(trouve[1]), float(trouve[2])
+
+
+@pytest.mark.parametrize("naissance, enfants", [
+    (1935, ["1960-03", "1962-06", "1965-09"]), (1949, ENFANTS_DE_1975)])
+def test_la_majoration_de_10_pour_cent_du_regime_general_dans_la_base(s, naissance, enfants):
+    # L'avantage de base est « liquidé selon les règles suivies par le régime
+    # général » (décret n° 80-7, article 5, puis R. 914-124) : la pension du
+    # régime général qu'il remplace comprend la majoration de 10 % du parent
+    # de trois enfants (L. 351-12). Lecture retenue, déclarée (lot du
+    # 4 décembre, Q75), en 1995 comme en 2009 : le « toutefois » ne borne que
+    # la durée. Sans enfant, pas de majoration.
+    avantage = _avantage(s.scenario_actuel.calculer(_mere(s, naissance, 28.0, 60.0, enfants)))
+    total, majoration = _majoration_du_regime_general(avantage)
+    assert majoration == pytest.approx(total / 11, abs=0.02)
+    # Elle est servie : la base de l'avantage est la somme de ses termes.
+    termes = _termes(avantage)
+    assert avantage.paliers[0].base == pytest.approx(
+        termes["arrco"] + termes["arrco_tranche_2"] + total, abs=0.02)
+    sans = _avantage(s.scenario_actuel.calculer(_mere(s, naissance, 28.0, 60.0, [])))
+    assert "majoration de 10 %" not in sans.detail
 
 
 # LE RÉGIME ADDITIONNEL PART AVEC L'AVANTAGE. Sa liquidation « prend effet à

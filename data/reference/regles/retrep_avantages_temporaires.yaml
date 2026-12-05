@@ -149,7 +149,8 @@ versions:
       temps partiel au prorata
     calcul: >-
       un avantage de base « liquidé selon les règles suivies par le régime général pour les
-      assurés âgés de soixante-cinq ans », sur la seule durée d'assurance des services de
+      assurés âgés de soixante-cinq ans », la majoration pour trois enfants comprise (lecture
+      déclarée, Q75), sur la seule durée d'assurance des services de
       l'article 4 (article 5) ; un avantage complémentaire selon les règles de l'institution
       pour un assuré de soixante-cinq ans, sur les seuls droits des rémunérations de ces
       services (article 8)
@@ -358,7 +359,8 @@ versions:
       1er janvier 1981, selon le décret n° 81-234 (article 9 de ce décret)
     calcul: >-
       un avantage de base « liquidé selon les règles suivies par le régime général pour les
-      assurés âgés de soixante-cinq ans », sur la seule durée d'assurance des services de
+      assurés âgés de soixante-cinq ans », la majoration pour trois enfants comprise (lecture
+      déclarée, Q75), sur la seule durée d'assurance des services de
       l'article 4, des années d'activité professionnelle qui ont ouvert le contrat, des
       bonifications de deux ans par enfant des femmes et des périodes de maladie,
       maternité ou invalidité comprises entre deux services (article 5) ; un avantage
@@ -955,7 +957,8 @@ versions:
       R. 914-122)
     calcul: >-
       un avantage de base liquidé selon les règles du régime général pour un assuré qui a
-      l'âge du 1° de L. 351-8 ; un avantage complémentaire pour un assuré de soixante-cinq
+      l'âge du 1° de L. 351-8, la majoration pour trois enfants de L. 351-12 comprise
+      (lecture déclarée, Q75) ; un avantage complémentaire pour un assuré de soixante-cinq
       ans ; sur la seule durée et les seuls droits des services de l'article 3, augmentés
       des majorations de durée de L. 351-4, L. 351-4-1 et L. 351-5 et des majorations pour
       enfants des complémentaires (article 5, puis R. 914-124)
@@ -1723,10 +1726,12 @@ sources:
     compter celles des complémentaires, que le moteur ajoute à l'avantage complémentaire
     (`majorations_pour_enfants_des_complementaires`), pour les enfants nés ou élevés ;
     celle de l'enfant à charge, qui cesse en cours d'avantage, n'y est pas encore. La
-    majoration de 10 % du régime général (L. 351-12) : le « toutefois » ne borne que la
-    durée d'assurance, et les « règles suivies par le régime général » la comprennent
-    peut-être ; le moteur la laisse hors de l'avantage de base. La pratique de la caisse
-    décide.
+    majoration de 10 % du parent de trois enfants du régime général (L. 351-12 depuis 1985,
+    l'ancien code avant) entre dans l'avantage de base, depuis 1980, et par lui dans les 7 %
+    du régime additionnel ; le plancher de 50 % de l'invalide peut l'absorber : le « toutefois » ne borne que la durée d'assurance, et l'avantage remplace
+    jusqu'au taux plein la pension du régime général, qui la comprend (lecture retenue,
+    lot du 4 décembre 2026, Q75). La pratique de la caisse décide ; la question lui est
+    posée.
   - >-
     La réversion de l'avantage après le 29 juillet 2006, que la circulaire Cnav 2025/9 nomme
     et qu'aucun texte lu ne prévoit.

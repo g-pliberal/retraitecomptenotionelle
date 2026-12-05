@@ -58,9 +58,10 @@
  * complémentaire compte les majorations pour enfants des complémentaires
  * (décret n° 2006-933, article 5, c), puis R. 914-124, c)), celles des
  * enfants nés ou élevés ; celle de l'enfant à charge, qui cesse en cours
- * d'avantage, n'y est pas encore. Celle du régime général (L. 351-12) n'entre
- * pas dans la base : le « toutefois » ne borne que sa durée, et les « règles
- * suivies par le régime général » la comprennent peut-être ; non tranché.
+ * d'avantage, n'y est pas encore. Celle de 10 % du régime général
+ * (L. 351-12 depuis 1985) entre dans la base, depuis 1980 : les « règles suivies par le
+ * régime général » la comprennent, le « toutefois » ne borne que la durée
+ * (lecture déclarée, lot du 4 décembre, Q75 ; `majorationDuRegimeGeneral`).
  *
  * Ce que ce module ne lit pas encore : les services d'instituteur titulaire du
  * public et ceux du premier degré hors échelle qui complètent les quinze ans
@@ -725,6 +726,7 @@ export function chiffrer(moteur, carriere, avantage) {
     ? pensionDInvaliditeAuDepart(moteur, carriere) : null;
   const enfants = parametres?.majorations_pour_enfants_des_complementaires === true
     ? majorationsDesComplementaires(pleine) : new Map();
+  const generale = majorationDuRegimeGeneral(pleine);
   let brut = 0.0;
   const termes = [];
   for (const pension of pleine.regimes) {
@@ -732,6 +734,12 @@ export function chiffrer(moteur, carriere, avantage) {
       continue;
     }
     let montant = pension.montant;
+    // La majoration de 10 % du parent de trois enfants (L. 351-12) suit la
+    // base du régime général, quelle que soit sa durée.
+    const taux = pension.regime === REGIME_GENERAL && montant > 0 ? generale / montant : 0.0;
+    const majorer = (base) => base * (1.0 + taux);
+    const dont = (base) => (taux > 0 ? ` (dont ${(base * taux).toFixed(2)} € de majoration `
+      + "de 10 % pour trois enfants)" : "");
     const majoration = enfants.get(pension.regime) ?? 0.0;
     if (majoration !== 0.0) {
       // R. 914-124, c) : les droits complémentaires comptent « les
@@ -755,9 +763,11 @@ export function chiffrer(moteur, carriere, avantage) {
       const propre = Math.min(general, prorata) / prorata;
       const acquis = montant;
       montant *= propre > 0 ? (Math.min(general + aEchoir, sur) / sur) / propre : 0.0;
+      const avant = montant;
+      montant = majorer(montant);
       const servi = deduite !== null ? Math.max(0.0, montant - deduite) : montant;
       termes.push(`${pension.regime} ${acquis.toFixed(2)} € (${general} trimestres et `
-        + `${aEchoir} à échoir, sur ${sur} : ${montant.toFixed(2)} €)`
+        + `${aEchoir} à échoir, sur ${sur} : ${avant.toFixed(2)} €)${dont(avant)}`
         + (deduite !== null ? ` sous déduction de la pension d'invalidité `
           + `${deduite.toFixed(2)} €` : ""));
       brut += servi;
@@ -777,8 +787,10 @@ export function chiffrer(moteur, carriere, avantage) {
         const instruite = Math.min(general, proratisation) / proratisation;
         const acquis = montant;
         montant *= propre > 0 ? instruite / propre : 0.0;
+        const avant = montant;
+        montant = majorer(montant);
         termes.push(`${pension.regime} ${acquis.toFixed(2)} € (${general} trimestres sur `
-          + `${proratisation} au lieu de ${prorata} : ${montant.toFixed(2)} €)`
+          + `${proratisation} au lieu de ${prorata} : ${avant.toFixed(2)} €)${dont(avant)}`
           + (deduite !== null ? ` sous déduction de la pension d'invalidité `
             + `${deduite.toFixed(2)} €` : ""));
         brut += deduite !== null ? Math.max(0.0, montant - deduite) : montant;
@@ -788,14 +800,18 @@ export function chiffrer(moteur, carriere, avantage) {
     if (pension.regime === REGIME_GENERAL && deduite !== null) {
       // « sous déduction du montant de cette pension » : l'avantage de base
       // seul (article 5), jamais au-dessous de zéro.
+      const avant = montant;
+      montant = majorer(montant);
       const servi = Math.max(0.0, montant - deduite);
-      termes.push(`${pension.regime} ${montant.toFixed(2)} € sous déduction de la pension `
-        + `d'invalidité ${deduite.toFixed(2)} €`);
+      termes.push(`${pension.regime} ${montant.toFixed(2)} €${dont(avant)} sous déduction de `
+        + `la pension d'invalidité ${deduite.toFixed(2)} €`);
       brut += servi;
       continue;
     }
+    const avant = montant;
+    montant = majorer(montant);
     brut += montant;
-    termes.push(`${pension.regime} ${montant.toFixed(2)} €`);
+    termes.push(`${pension.regime} ${montant.toFixed(2)} €${dont(avant)}`);
   }
   const minoration = avantage.minoration;
   let montant = brut * (1.0 - minoration);
@@ -833,7 +849,7 @@ export function chiffrer(moteur, carriere, avantage) {
  * depuis le 29 juillet 2006, l'avantage complémentaire les compte (décret
  * n° 2006-933, article 5, c), puis R. 914-124, c) ;
  * `majorations_pour_enfants_des_complementaires`). Celle du régime général
- * (L. 351-12) n'en est pas : non tranché (voir l'en-tête).
+ * entre dans l'avantage de base (`majorationDuRegimeGeneral`).
  */
 function majorationsDesComplementaires(pleine) {
   const parts = new Map();
@@ -843,6 +859,28 @@ function majorationsDesComplementaires(pleine) {
     }
   }
   return parts;
+}
+
+/**
+ * La majoration de 10 % du parent de trois enfants que le régime général
+ * sert à la date d'effet de la liquidation « pour les assurés âgés de
+ * soixante-cinq ans » (L. 351-12 depuis 1985, l'ancien code avant), sans
+ * celle des enfants à charge ; elle suit dans les 7 % du régime additionnel,
+ * assis sur l'avantage, et le plancher de l'invalide peut l'absorber : depuis
+ * 1980, l'avantage de base est « liquidé selon les règles suivies par le
+ * régime général » (décret n° 80-7, article 5, puis R. 914-124) ; il remplace
+ * jusqu'au taux plein la pension du régime général, qui la comprend. Lecture
+ * retenue et déclarée (lot du 4 décembre, Q75) : le « toutefois » ne borne
+ * que la durée ; la question va à la Caisse des dépôts.
+ */
+function majorationDuRegimeGeneral(pleine) {
+  let part = 0.0;
+  for (const [code, montant] of partsDeLaMajoration(pleine.avantages, null, false)) {
+    if (code === REGIME_GENERAL) {
+      part += montant;
+    }
+  }
+  return part;
 }
 
 /**
