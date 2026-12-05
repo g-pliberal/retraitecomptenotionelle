@@ -793,6 +793,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
           parCategorie, durees, parLaCarriereLongue, code, provisoire,
           ouverture.sansLaBase?.has(code) ?? false,
           ouverture.sansLaTable?.has(code) ?? false,
+          ouverture.sansLaDuree?.has(code) ?? false,
         );
         // LA TRANCHE C D'AVANT 2016 GARDE LE COEFFICIENT POUR ÂGE, même au
         // taux plein : voir le Python. Le coefficient affiché est celui de la
@@ -5800,7 +5801,7 @@ export function renteOuCapitalTabac(moteur, carriere, code, points) {
 export function abattementPoints(moteur, periode, carriere, trimestres, requis, ageLiquidation,
   anneeLiquidation, trimestresRegime = 0, handicap = false, categorie = null, durees = null,
   carriereLongue = false, code = null, provisoire = false, sansLaBase = false,
-  sansLaTable = false) {
+  sansLaTable = false, sansLaDuree = false) {
   // L'Ircantec a le même barème que l'Agirc-Arrco, et son texte l'écrit :
   // article 16 de l'arrêté du 30 décembre 1970, mêmes marches et mêmes deux
   // lectures. Voir le docstring du modèle Python. `trimestresRegime` est la
@@ -5906,7 +5907,10 @@ export function abattementPoints(moteur, periode, carriere, trimestres, requis, 
     // nomme (`exonereParLAgeEtLaDuree`).
     const exonere = bareme !== null && exonereParLAgeEtLaDuree(
       moteur, bareme, carriere, trimestres, ageLiquidation, anneeLiquidation, durees);
-    if (inapte || handicap || exonere || (!parAgeSeul && trimestres >= requis)) {
+    // `sansLaDuree` : le mineur sans pension du régime général ni agricole,
+    // depuis 2019, que la durée n'exonère plus (`ouvrir`, article 84, 3).
+    if (inapte || handicap || exonere
+        || (!parAgeSeul && !sansLaDuree && trimestres >= requis)) {
       abattement = 1.0;
     } else {
       // Jusqu'au 31 août 1983, l'Ircantec n'a qu'un coefficient par année

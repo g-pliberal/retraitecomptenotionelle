@@ -534,7 +534,10 @@ def test_la_coupe_ne_change_pas_ce_que_le_moteur_lit():
         *parents["exonerations"][:-1],
         {**parents["exonerations"][-1], "regimes": [
             "agirc", "agirc_arrco", "agirc_entreprises_nouvelles", "arrco", "arrco_tranche_2",
-            "arrco_tranche_2_entreprises_nouvelles", "carcom", "unirs"]}]}
+            "arrco_tranche_2_entreprises_nouvelles", "carcom", "unirs"]}],
+        # Depuis 2019, la lettre de l'article 84, 3 : la durée sans pension du
+        # régime général ni agricole n'exonère plus le mineur (Q55).
+        "duree_subordonnee_a_la_pension": True}
     # La version en vigueur nomme en outre le taux plein de la carrière longue
     # (L. 351-8, 4° ter, pensions prenant effet à compter du 1er septembre
     # 2023), que la complémentaire suit comme les autres (article 84, 3, de

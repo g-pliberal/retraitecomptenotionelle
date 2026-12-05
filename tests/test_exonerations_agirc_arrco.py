@@ -115,7 +115,11 @@ def test_les_versions_datent_le_protocole_et_la_structure_financiere(simulateur)
     # Depuis 2019, la retraite complémentaire entière du mineur de fond,
     # points de l'Agirc compris (accord de 2017, article 85, 1).
     unifie = {**parents, "exonerations": [*parents["exonerations"][:-1], {
-        "motifs": ["mineur_de_fond"], "regimes": [*complementaires[:-1], "carcom", "unirs"]}]}
+        "motifs": ["mineur_de_fond"], "regimes": [*complementaires[:-1], "carcom", "unirs"]}],
+        # Depuis 2019, la durée sans pension du régime général ni agricole
+        # n'exonère plus le mineur : la lettre de l'article 84, 3 (lot du
+        # 4 décembre 2026, Q55 ; tests/test_carcom.py).
+        "duree_subordonnee_a_la_pension": True}
     assert regle(FICHE, "2019-01-01") == regle(FICHE, "2023-03-01") == unifie
     parents = unifie
     # La version en vigueur nomme aussi le taux plein de la carrière longue

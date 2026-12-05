@@ -27939,6 +27939,7 @@ null
 "id":"regime_unifie",
 "parametres":{
 "anticipation_maximale_annees":10,
+"duree_subordonnee_a_la_pension":true,
 "exoneration_au_taux_plein":true,
 "exonerations":[
 {"motifs":["inaptitude","taux_plein_anciens_deportes_internes","taux_plein_meres_de_famille_ouvrieres","taux_plein_travailleurs_manuels","taux_plein_anciens_combattants_prisonniers"],"regimes":null},
@@ -27959,6 +27960,7 @@ null
 "id":"avenant_15",
 "parametres":{
 "anticipation_maximale_annees":10,
+"duree_subordonnee_a_la_pension":true,
 "exoneration_au_taux_plein":true,
 "exonerations":[
 {"motifs":["inaptitude","taux_plein_anciens_deportes_internes","taux_plein_meres_de_famille_ouvrieres","taux_plein_travailleurs_manuels","taux_plein_anciens_combattants_prisonniers","taux_plein_carriere_longue"],"regimes":null},
@@ -36650,7 +36652,7 @@ null
 "fermeture":2006,
 "gestionnaires":["cci_paris"],
 "integre_dans":"regime_general",
-"manque":"L'agent de la chambre (statut `agent_cci_paris`) a sa pension du régime spécial pour une date d'effet d'avant 2006 : 2 % par annuité d'avant 1998, 1,8 % depuis, sur l'indice des 1,5 à 5 meilleures années, au titre A à soixante ans après la durée de service de sa génération, au titre B à soixante-cinq ans, à soixante avec quinze ans et 150 trimestres jusqu'en 2002 ou sans le taux plein du régime général avec un abattement ; dès cinquante-sept ans depuis le 1er juillet 1998, et la mère de trois enfants à tout âge depuis 1998 ; depuis 2006, ses années sont rétablies au régime général et aux complémentaires. Manquent : le plancher de l'indice 373 et le plafond de l'indice 1 098, faute de la série du point parisien ; le plafond de 80 % de la dernière rémunération ; la majoration pour enfants, servie à tort au titre B (« Aucune bonification ni majoration », titre B, art. 3) ; les départs anticipés de l'inapte et de l'invalide, et ceux d'avant le 1er juillet 1998 ; les bonifications pour enfants ; depuis 2006, les années de la chambre sans salaire (invalidité, service national), qui restent au régime spécial au lieu d'être rétablies (décret n° 2006-1748, art. 4) ; la revalorisation par le point des actifs ; la rente de 2006 des pensionnés et la part de la chambre ; le règlement d'avant 1998 et les taux d'avant le 1er février 1991, supposés.",
+"manque":"L'agent de la chambre (statut `agent_cci_paris`) a sa pension du régime spécial pour une date d'effet d'avant 2006 : 2 % par annuité d'avant 1998, 1,8 % depuis, sur l'indice des 1,5 à 5 meilleures années, au titre A à soixante ans après la durée de service de sa génération, au titre B à soixante-cinq ans, à soixante avec quinze ans et 150 trimestres jusqu'en 2002 ou sans le taux plein du régime général avec un abattement, ou depuis novembre 1999 avec le taux plein sans abattement (lecture retenue) ; dès cinquante-sept ans depuis le 1er juillet 1998, et la mère de trois enfants à tout âge depuis 1998 ; depuis 2006, ses années sont rétablies au régime général et aux complémentaires. Manquent : le plancher de l'indice 373 et le plafond de l'indice 1 098, faute de la série du point parisien ; le plafond de 80 % de la dernière rémunération ; la majoration pour enfants, servie à tort au titre B (« Aucune bonification ni majoration », titre B, art. 3) ; les départs anticipés de l'inapte et de l'invalide, et ceux d'avant le 1er juillet 1998 ; les bonifications pour enfants ; depuis 2006, les années de la chambre sans salaire (invalidité, service national), qui restent au régime spécial au lieu d'être rétablies (décret n° 2006-1748, art. 4) ; la revalorisation par le point des actifs ; la rente de 2006 des pensionnés et la part de la chambre ; le règlement d'avant 1998 et les taux d'avant le 1er février 1991, supposés.",
 "nom":"Régime spécial d'assurance vieillesse du personnel de la chambre de commerce et d'industrie de Paris",
 "population":"Agents de la CCI de Paris, jusqu'au 31 décembre 2005",
 "raison_hors_champ":"",

@@ -302,3 +302,55 @@ def test_le_recrute_d_apres_septembre_2010_n_a_pas_de_services_miniers(s):
         return pension.detail
     assert "coefficient d'anticipation 0.8800" in agirc_arrco(STATUT)
     assert agirc_arrco(STATUT) == agirc_arrco("salarie_prive_non_cadre")
+
+
+def test_depuis_2019_la_duree_sans_pension_du_regime_general_n_exonere_plus(s):
+    """Né le 15 janvier 1958, à la mine de vingt à quarante-cinq ans,
+    vingt-cinq ans de services (pas les trente de l'article 85, 1), puis
+    fonctionnaire de l'État jusqu'à soixante-deux ans, en février 2020 :
+    cent soixante-huit trimestres, un de plus que sa génération n'en demande,
+    mais aucune pension du régime général ni du régime agricole. Depuis 2019, la lettre de
+    l'accord du 17 novembre 2017 ne sert sans coefficient avant soixante-sept
+    ans qu'« à l'âge auquel il a obtenu la pension d'assurance vieillesse du
+    régime général ou du régime des assurances sociales agricoles à taux
+    plein » (article 84, 3) ; l'article 5 de l'annexe E de 2011, qui comptait
+    ses services miniers dans la durée, n'y est plus (lot du 4 décembre 2026,
+    Q55). Reste le coefficient de l'âge, cinq ans avant soixante-sept : 0,78
+    (article 84, 2), et non aucun."""
+    carriere = _mineur_puis(s, 1958, 45.0, "fonctionnaire_etat", 62.0, debut=20.0)
+    resultat = s.scenario_actuel.calculer(carriere)
+    [carcom] = [p for p in resultat.pensions_par_regime if p.regime == REGIME]
+    assert "coefficient d'anticipation 0.7800" in carcom.detail
+
+
+def test_de_2011_a_2018_la_duree_l_exonere_encore(s):
+    """Le même, né en 1953, parti à soixante-deux ans en février 2015 : l'annexe
+    E de 2011, article 5, l'exonère encore par la durée, services miniers
+    compris ; sa CARCOM est servie sans coefficient."""
+    carriere = _mineur_puis(s, 1953, 45.0, "fonctionnaire_etat", 62.0, debut=20.0)
+    resultat = s.scenario_actuel.calculer(carriere)
+    [carcom] = [p for p in resultat.pensions_par_regime if p.regime == REGIME]
+    assert "anticipation" not in carcom.detail, carcom.detail
+
+
+@pytest.mark.parametrize("metier, regimes", [
+    ("artisan", ["rci", "rco_artisans"]), ("commercant", ["rci", "nric"])])
+def test_le_rci_du_mineur_devenu_independant_suit_son_reglement(s, metier, regimes):
+    """Né le 15 janvier 1958, à la mine de vingt à quarante-cinq ans, puis
+    artisan ou commerçant jusqu'à soixante, parti à soixante-deux ans en
+    février 2020 avec la durée de sa génération. Le RCI emprunte le barème de
+    l'Agirc-Arrco, mais non son accord : son règlement l'exonère au taux plein
+    du régime de base (fiche `abattement_rci`), et la lettre de l'article 84, 3
+    de l'accord de 2017, qui ne vise que les régimes de l'accord, ne le touche
+    pas. Ses points sont servis sans coefficient."""
+    from retraite_notionnelle.types_du_pont.carriere import Metier
+    carriere = s.carriere_parcours(
+        annee_naissance=1958, sexe="H", mois_naissance=1, jour_naissance=15,
+        metiers=[Metier(affiliation=STATUT, age_debut=20.0),
+                 Metier(affiliation=metier, age_debut=45.0),
+                 Metier(affiliation="sans_activite", age_debut=60.0)],
+        age_liquidation=62.0)
+    resultat = s.scenario_actuel.calculer(carriere)
+    for pension in resultat.pensions_par_regime:
+        if pension.regime in regimes:
+            assert "anticipation" not in pension.detail, (pension.regime, pension.detail)

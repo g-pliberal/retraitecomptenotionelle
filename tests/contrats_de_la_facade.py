@@ -275,6 +275,7 @@ class _Regles_liquider:
             provisoire=False,
             sans_la_base=False,
             sans_la_table=False,
+            sans_la_duree=False,
     ) -> float: ...
     @staticmethod
     def abattre_au_dela_du_plafond(salaire, plafond, part) -> float: ...

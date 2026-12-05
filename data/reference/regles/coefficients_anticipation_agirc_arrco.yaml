@@ -126,7 +126,9 @@ dates_qui_decident:
 # complémentaire qui se demande à son âge, la CARCOM ; `table_subordonnee_a_la_pension`,
 # depuis le 1er juillet 2011, la table des trimestres manquants fermée au mineur sans
 # pension de ces régimes (annexe E de 2011, articles 4 et 5 ; accord de 2017, article
-# 85, 3) ; ces deux-là lus par `ouvrir.js` et `departs.js`,
+# 85, 3) ; `duree_subordonnee_a_la_pension`, depuis 2019, l'exonération par la
+# durée fermée de même, l'article 5 de 2011 n'étant plus (accord de 2017, article
+# 84, 3) ; ces trois-là lus par `ouvrir.js`, le premier aussi par `departs.js`,
 # les autres par `liquider.js`. Les tables sont celles des
 # périodes (`bareme_anticipation`). Elles se coupent aux jours où un texte
 # change la règle (tests/test_agirc_arrco_au_droit.py) ; ce que le droit fait
@@ -730,6 +732,7 @@ versions:
       mineurs_de_fond: {age: 60, services_annees: 30, regime_des_services: mines}
       taux_plein_anticipe_du_regime_general: [carriere_longue, handicap]
       table_subordonnee_a_la_pension: true
+      duree_subordonnee_a_la_pension: true
   exemples: aucun trouvé
 - id: avenant_15
   statut: lue
@@ -795,6 +798,7 @@ versions:
       mineurs_de_fond: {age: 60, services_annees: 30, regime_des_services: mines}
       taux_plein_anticipe_du_regime_general: [carriere_longue, handicap]
       table_subordonnee_a_la_pension: true
+      duree_subordonnee_a_la_pension: true
   exemples:
   - agirc_arrco_tranche_c_63_ans_11_mois
   - aa_livret4_minoration_64_ans_6_mois
@@ -891,13 +895,19 @@ approximations:
   ecart: >-
     Le mineur sans pension du régime général ni du régime agricole : le modèle lui ferme,
     depuis le 1er juillet 2011, la table des trimestres manquants, et lui garde
-    l'exonération par la durée du taux plein, ses services miniers comptés, que l'article
-    5 de l'annexe E de 2011 lui donne. L'accord de 2017 n'a plus cet article : depuis
-    2019, sa lettre ne l'exonère qu'au taux plein du régime général ou agricole (article
-    84, 3), mais il s'applique aux organismes miniers « dans les conditions déterminées
-    avec les représentants des organismes en cause » (article 6), non lues ; le modèle
-    garde la règle de 2011. Avant juillet 2011, l'annexe E d'alors n'étant pas lue, la
-    table lui reste ouverte. Le handicap n'avance la CARCOM, avec le régime général, que
+    jusqu'en 2018 l'exonération par la durée du taux plein, ses services miniers
+    comptés, que l'article 5 de l'annexe E de 2011 lui donne. L'accord de 2017 n'a plus
+    cet article : depuis 2019, le modèle suit sa lettre, qui ne l'exonère qu'au taux
+    plein du régime général ou agricole (article 84, 3 ; `duree_subordonnee_a_la_pension`,
+    lot du 4 décembre 2026, Q55) ; mais l'accord s'applique aux organismes miniers « dans
+    les conditions déterminées avec les représentants des organismes en cause »
+    (article 6), non publiées, demandées à la caisse. Restent servis sans coefficient,
+    contre cette lettre, l'inapte, le handicapé et la catégorie de L. 351-8 que le
+    moteur lit au régime des salariés sans pension du régime général ; et l'ancien
+    artisan ou commerçant dont la pension garde le code `rsi`, que le modèle tient pour
+    sans pension du régime général, prend la règle du mineur, quand le régime général
+    sert les indépendants depuis 2020. Avant juillet 2011, l'annexe E
+    d'alors n'étant pas lue, la table lui reste ouverte. Le handicap n'avance la CARCOM, avec le régime général, que
     depuis juillet 2011, l'accord de 2003 ne nommant que la carrière longue.
   effet: >-
     nul sur les témoins : le mineur qui a la durée a presque toujours trente ans de
@@ -1548,7 +1558,7 @@ code:
     contenu.parametres de chaque version : exoneration_au_taux_plein, exonerations,
     trimestres_manquants_des_l_age_legal, anticipation_maximale_annees,
     regimes_anticipes, mineurs_de_fond, taux_plein_anticipe_du_regime_general,
-    table_subordonnee_a_la_pension ;
+    table_subordonnee_a_la_pension, duree_subordonnee_a_la_pension ;
     regimes/agirc.yaml, regimes/agirc_arrco.yaml,
     regimes/agirc_entreprises_nouvelles.yaml, regimes/arrco.yaml,
     regimes/arrco_cultes.yaml, regimes/arrco_tranche_2.yaml,

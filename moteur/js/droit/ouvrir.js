@@ -99,7 +99,8 @@ export const SANS_DATE_D_EFFET = "9999-12-01";
 /** Ce que l'étape « ouvrir le droit » dit d'une demande. */
 export class Ouverture {
   constructor({ carriere, requis, age, motif, trimestresCotises, fiabilite,
-    sansLaBase = new Set(), parLArticle84 = new Set(), sansLaTable = new Set() }) {
+    sansLaBase = new Set(), parLArticle84 = new Set(), sansLaTable = new Set(),
+    sansLaDuree = new Set() }) {
     this.carriere = carriere;
     // Les complémentaires que la demande liquide avant leur base, que leur
     // texte n'ouvre alors qu'au coefficient de l'âge (`ageAuPlusTotSansLaBase`).
@@ -109,6 +110,8 @@ export class Ouverture {
     // régimes depuis juillet 2011 : sans la table des trimestres manquants.
     this.parLArticle84 = parLArticle84;
     this.sansLaTable = sansLaTable;
+    // Depuis 2019, la durée du taux plein ne l'exonère plus (article 84, 3).
+    this.sansLaDuree = sansLaDuree;
     this.requis = requis;
     this.age = age;
     this.motif = motif;
@@ -313,17 +316,32 @@ export function ouvrir(moteur, releve, regimes = null) {
   // (annexe E de 2011, article 4, pour toute liquidation prenant effet à
   // compter du 1er juillet 2011 ; accord du 17 novembre 2017, article 85, 3) ;
   // la durée du taux plein l'exonère encore, ses services miniers compris
-  // (annexe E, article 5). Les autres régimes spéciaux ne sont pas lus.
+  // (annexe E, article 5), jusqu'en 2018. L'accord du 17 novembre 2017 n'a
+  // plus cet article : sa lettre ne sert sans coefficient, avant l'âge du 1°
+  // de L. 351-8, qu'« à l'âge auquel il a obtenu la pension d'assurance
+  // vieillesse du régime général ou du régime des assurances sociales
+  // agricoles à taux plein » (article 84, 3 ; `duree_subordonnee_a_la_pension`,
+  // lot du 4 décembre 2026, Q55). Les autres régimes spéciaux ne sont pas lus.
+  const sansLaDuree = new Set();
   const effet = dateDEffet(carriere);
-  if (effet !== null && moteur.fichesDatees.regle(FICHE_DES_COEFFICIENTS_AGIRC_ARRCO, effet)
-        ?.table_subordonnee_a_la_pension === true
+  const regleDesCoefficients = effet === null ? null
+    : moteur.fichesDatees.regle(FICHE_DES_COEFFICIENTS_AGIRC_ARRCO, effet);
+  if (regleDesCoefficients?.table_subordonnee_a_la_pension === true
       && droits.codes.includes("mines")
       && !droits.codes.some((code) => REGIMES_DE_L_ARTICLE_84.has(code))) {
     for (const code of codes) {
       const periode = periodeDeLiquidation(moteur.catalogue.obtenir(code),
         carriere.dateLiquidation);
-      if (periode !== null && periode.abattement_points === "agirc_arrco") {
+      // Les seuls régimes de l'accord (`regimes_anticipes`) et la CARCOM, qui
+      // en sert les points : le RCI, qui emprunte leur barème, suit son
+      // règlement (fiche `abattement_rci`).
+      const delAccord = code === "carcom"
+        || (regleDesCoefficients.regimes_anticipes ?? []).includes(code);
+      if (periode !== null && periode.abattement_points === "agirc_arrco" && delAccord) {
         sansLaTable.add(code);
+        if (regleDesCoefficients.duree_subordonnee_a_la_pension === true) {
+          sansLaDuree.add(code);
+        }
       }
     }
   }
@@ -415,6 +433,7 @@ export function ouvrir(moteur, releve, regimes = null) {
     sansLaBase,
     parLArticle84,
     sansLaTable,
+    sansLaDuree,
   });
 }
 
