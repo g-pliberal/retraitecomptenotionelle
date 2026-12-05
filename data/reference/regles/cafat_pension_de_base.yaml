@@ -71,13 +71,15 @@ versions:
       trimestre, 1,25 % chacun, comme le texte de 1963 qui « décompose » le même taux ;
       « la pension est majorée de 4 p.cent du salaire moyen utile par année postérieure
       à ces âges. En aucun cas cette majoration ne pourra dépasser vingt pour cent »
-      (article 5), non portée
+      (article 5) ; ni le plafond ni le salaire ne sont dits : la fiche y applique la
+      règle de 1963, au trimestre (lot du 4 décembre, question 27)
     parametres:
       age_de_liquidation:
       - {depuis: "1961-09-01", age: 60.0}
       abattement_par_trimestre: 0.0125
       trimestres_d_anticipation:
       - {depuis: "1961-09-01", trimestres: 20}
+      majoration_du_report: {par_trimestre: 0.01, plafond_de_la_pension_a_l_age: 0.20}
   exemples: aucun trouvé
   exemples_cherches: >-
     recherche de la préparation du 24 novembre 2026 : les sommaires du JONC de 1961 à
@@ -100,7 +102,8 @@ versions:
       trimestre, comme un trimestre entier d'anticipation » (article 3 nouveau) ; aucune
       durée ne l'annule ; la majoration de report, 1 % du salaire moyen utile par
       trimestre, « En aucun cas [...] vingt pour cent de la pension liquidée sur la base
-      des points acquis à l'âge de 60 ans » (article 5 nouveau), portée depuis 1963 ; l'entrée en
+      des points acquis à l'âge de 60 ans » (article 5 nouveau), qui remplace les points
+      d'après 60 ans ; l'entrée en
       jouissance « au premier jour du mois suivant la cessation de paiement des
       salaires » (article 12 nouveau), d'où la borne au 1er avril 1963 du texte publié le
       18 mars, muet sur sa date d'effet
@@ -477,23 +480,23 @@ approximations:
     la fraction d'année d'anticipation n'est pas réglée : la fiche compte 1,25 % par
     trimestre, comme le texte de 1963 ; compter l'année entamée pour une année
     abattrait jusqu'à 3,75 points de plus. La majoration du report au-delà de 60 ans
-    est portée d'avril 1963 à mai 1985 (article 5 nouveau : 1 % du salaire moyen utile
-    par trimestre, 20 % de la pension acquise à 60 ans au plus), avec ces lectures du
-    dépôt : le trimestre révolu après 60 ans ; « la dernière année de salariat », les
-    douze derniers mois de salaire au régime, sous le plafond ; la pension à 60 ans,
-    celle des cotisations d'avant l'anniversaire, au rendement de la liquidation ; et
-    les âges de 55 et 50 ans des activités pénibles, non portés. D'avril à décembre
-    1963, le salaire est encore celui des douze derniers mois, quand le texte prend
-    « le salaire annuel moyen des trois années de référence » (1961 à 1963). La
-    majoration s'ajoute à une pension qui compte les points d'après 60 ans : le
-    texte ne dit pas si ces points comptaient, et celui de 1985, qui les ajoute « au
-    nombre de points acquis », laisse penser qu'ils ne comptaient pas (au lot du
-    propriétaire) ; elle est servie à qui a cessé avant 60 ans et demande après,
-    comme la lettre de 1963 le permet ; et le moteur la garde après le 1er juin 1985,
-    quand l'article 25 de la délibération n° 74 rend celle-ci applicable aux pensions
-    déjà liquidées. Elle ne l'est pas de
-    septembre 1961 à mars 1963 : 4 % par année, mais « vingt pour cent » de quoi, le
-    texte de 1961 ne le dit pas, ni quel salaire moyen ; ni la reprise de l'abattement de qui reprend une activité (article 13), ni
+    est portée de septembre 1961 à mai 1985 (article 5 nouveau de 1963 : 1 % du salaire
+    moyen utile par trimestre, 20 % de la pension acquise à 60 ans au plus). Elle
+    remplace les points d'après 60 ans : le texte ne le dit pas, mais celui de 1985
+    les ajoute « au nombre de points acquis », ce qu'il n'aurait pas eu à faire s'ils
+    comptaient (lot du 4 décembre, question 26, tranchée par les sources et posée à la
+    caisse) ; qui entre au régime après 60 ans n'a donc rien. De septembre 1961 à mars
+    1963, le texte (4 % par année, « vingt pour cent » sans dire de quoi, aucun
+    salaire dit) est lu par la règle de 1963 (question 27). Lectures du dépôt : le
+    trimestre révolu après 60 ans ; « la dernière année de salariat », les douze
+    derniers mois de salaire au régime, sous le plafond, y compris d'avril à décembre
+    1963, quand le texte prend « le salaire annuel moyen des trois années de
+    référence » (1961 à 1963) ; la pension à 60 ans, celle des cotisations d'avant
+    l'anniversaire, au rendement de la liquidation ; la majoration servie à qui a
+    cessé avant 60 ans et demande après, comme la lettre de 1963 le permet ; gardée
+    après le 1er juin 1985, quand l'article 25 de la délibération n° 74 la rend
+    applicable aux pensions déjà liquidées ; et les âges de 55 et 50 ans des
+    activités pénibles, non portés ; ni la reprise de l'abattement de qui reprend une activité (article 13), ni
     la levée de l'abattement des pensions déjà liquidées en 1976 (n° 262, article 7),
     le moteur liquidant une fois ; ni les âges abaissés (activités pénibles,
     dangereuses, inaptitude, article 4) ; ni la durée minimale de cinq années. La
@@ -507,8 +510,9 @@ approximations:
     « l'article 2 » (au 1er octobre, par la même convention) ; et les 31 ans de
     juillet et août 1998, que la caisse a pu ne pas appliquer.
   effet: >-
-    le report avant avril 1963 : non mesuré, le régime ne comptant alors que deux ans
-    de points ; le reste non mesuré
+    le remplacement des points d'après 60 ans, s'il fallait les compter en plus : né
+    en janvier 1922, au salaire moyen, à la CAFAT depuis 1958, parti à 61 ans en
+    1983, 4 665 € au lieu de 4 426 € (+5,4 %) ; le reste non mesuré
 - version: [regime_de_1961, deliberation_300_de_1961, deliberation_51_de_1963, deliberation_262_de_1976, deliberation_74_de_1985, deliberation_264_cp_de_1998, suspension_de_1998]
   ecart: >-
     Le taux de cotisation
@@ -611,13 +615,16 @@ historique:
   janvier 1967, 36 ans, parti à 59 ans et 6 mois en juillet 2026 : 15 436 € dès le
   départ, au lieu de 18 160 € différés à 62 ans.
 - >-
-  2026-12-04 — la majoration du report au-delà de 60 ans (action 191) : d'avril 1963 à
-  mai 1985, 1 % du salaire de la dernière année par trimestre révolu après 60 ans,
-  20 % de la pension acquise à 60 ans au plus (délibération n° 51 du 20 février 1963,
-  article 5 nouveau). Né en janvier 1922, au salaire moyen, à la CAFAT depuis 1958,
-  parti à 61 ans en janvier 1983 : 4 665 € au lieu de 4 165 € (+12 %).
+  2026-12-05 — la majoration du report au-delà de 60 ans (action 191) : de septembre
+  1961 à mai 1985, la pension des points acquis à 60 ans, majorée de 1 % du salaire de
+  la dernière année par trimestre révolu après 60 ans, 20 % de cette pension au plus
+  (délibération n° 51 du 20 février 1963, article 5 nouveau), les points d'après
+  60 ans ne comptant plus. Né en janvier 1922, au salaire moyen, à la CAFAT depuis 1958,
+  parti à 61 ans en janvier 1983 : 4 426 € au lieu de 4 165 € (+6,3 %) ; né en janvier
+  1915, parti à 65 ans en 1980 : 2 079 € au lieu de 2 508 € (−17 %), la majoration
+  plafonnée ne valant pas ses cinq années de points.
 effet: >-
   Les salariés de Nouvelle-Calédonie : leur pension est simulée en points au bon âge de
   liquidation et au rendement de l'année de leur départ, avec l'anticipation depuis 2009,
-  et dès 55 ans de 1961 à 2008, majorée du report au-delà de 60 ans d'avril 1963 à mai 1985, mais sans le minimum de pension, et sur le plafond national au
+  et dès 55 ans de 1961 à 2008, majorée du report au-delà de 60 ans jusqu'en mai 1985, mais sans le minimum de pension, et sur le plafond national au
   lieu de celui du territoire.

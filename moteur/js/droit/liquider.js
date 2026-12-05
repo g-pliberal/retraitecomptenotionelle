@@ -824,11 +824,29 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         montant *= abattement;
       }
       let detail = formulePoints(details, abattement);
-      const report = ignorerPenaliteAge ? null : majorationDuReport(
+      const report = majorationDuReport(
         moteur, periode, carriere, droits, code, rendementDesCotisations, serviceDesPoints);
       if (report !== null) {
-        montant += report.montant;
-        detail += `, majoration du report de ${report.trimestres} trimestres`
+        // La majoration REMPLACE les points d'après l'âge : la pension est
+        // celle des points acquis à l'âge, majorée (`majorationDuReport`) ;
+        // sans la majoration quand le contexte neutralise décote et surcote.
+        if (ignorerPenaliteAge) {
+          report.montant = 0.0;
+          report.plafonnee = false;
+        }
+        montant = report.pensionALAge + report.montant;
+        const termes = [];
+        if (rendementDesCotisations !== null) {
+          termes.push(`cotisations revalorisées ${formatFixe(report.cotisationsALAge, 0, true)} € `
+            + `× rendement ${formatPourcentage(rendementDesCotisations, 2)} (acquises à 60 ans)`);
+        }
+        if (serviceDesPoints !== null && report.pointsALAge > 0) {
+          termes.push(`${formatFixe(report.pointsALAge, 2, true)} points × valeur de service `
+            + `${sansZerosInutiles(serviceDesPoints, 6)} € (acquis à 60 ans)`);
+        }
+        detail = termes.join(" + ")
+          + `, majoration du report de ${report.trimestres} `
+          + `trimestre${report.trimestres > 1 ? "s" : ""}`
           + (report.plafonnee
             ? `, plafonnée à 20 % de la pension à 60 ans ${formatFixe(report.pensionALAge, 2, true)} €`
             : ` × ${formatPourcentage(report.parTrimestre, 0)} du salaire de la dernière année `
@@ -6429,11 +6447,15 @@ export function anneesDExercice(moteur, carriere, code, depuis = null) {
  * salaire moyen utile est, « après 1963, celui de la dernière année de
  * salariat » (délibération n° 51 du 20 février 1963, article 5 nouveau),
  * jusqu'à la délibération n° 74 du 22 mai 1985, qui n'ajoute plus que les
- * points. Lectures du dépôt : le trimestre est révolu après l'âge de la
+ * points ; la majoration remplace donc les points d'après 60 ans, que le
+ * texte de 1985 n'aurait pas eu à ajouter s'ils comptaient (lot du
+ * 4 décembre, question 26), et la pension est celle des points acquis à
+ * l'âge, majorée. De septembre 1961 à mars 1963, la règle de 1963 (question
+ * 27). Lectures du dépôt : le trimestre est révolu après l'âge de la
  * version ; la dernière année, les douze derniers mois de salaire au régime,
  * sous le plafond ; la pension à 60 ans, celle des cotisations et des points
  * des années d'avant, celle de l'anniversaire au prorata de ses mois, au
- * rendement et à la valeur de la liquidation. Rend `null` sans majoration.
+ * rendement et à la valeur de la liquidation. Rend `null` sans report.
  */
 export function majorationDuReport(moteur, periode, carriere, droits, code,
   rendement, service) {
@@ -6450,10 +6472,10 @@ export function majorationDuReport(moteur, periode, carriere, droits, code,
   if (age === null) {
     return null;
   }
-  const trimestres = Math.floor((ageLiquidation - age) * 4 + 1e-9);
-  if (trimestres <= 0) {
+  if (ageLiquidation <= age + 1e-9) {
     return null;
   }
+  const trimestres = Math.floor((ageLiquidation - age) * 4 + 1e-9);
   const lignesDuRegime = (annee) => carriere.lignesDe(annee).filter((ligne) => ligne.cotise
     && coordonner.regimesDe(
       moteur, ligne, ligne.annee,
@@ -6500,24 +6522,24 @@ export function majorationDuReport(moteur, periode, carriere, droits, code,
     }
     return Math.min(1.0, avantTravailles / moisTravailles);
   };
-  let pensionALAge = 0.0;
+  let cotisationsALAge = 0.0;
   for (const [regime, annee, montant] of droits.cotisations) {
     if (regime === code) {
-      pensionALAge += montant * partDeLAnnee(annee) * (rendement ?? 0.0);
+      cotisationsALAge += montant * partDeLAnnee(annee);
     }
   }
+  let pointsALAge = 0.0;
   for (const [regime, annee, acquis] of droits.points ?? []) {
     if (regime === code) {
-      pensionALAge += acquis * partDeLAnnee(annee) * (service ?? 0.0);
+      pointsALAge += acquis * partDeLAnnee(annee);
     }
   }
+  const pensionALAge = cotisationsALAge * (rendement ?? 0.0) + pointsALAge * (service ?? 0.0);
   const parTaux = parametres.par_trimestre * trimestres * salaire;
   const plafond = parametres.plafond_de_la_pension_a_l_age * pensionALAge;
-  if (Math.min(parTaux, plafond) <= 0) {
-    return null;
-  }
   return {
-    trimestres, salaire, pensionALAge, parTrimestre: parametres.par_trimestre,
+    trimestres, salaire, cotisationsALAge, pointsALAge, pensionALAge,
+    parTrimestre: parametres.par_trimestre,
     montant: Math.min(parTaux, plafond), plafonnee: plafond < parTaux,
   };
 }

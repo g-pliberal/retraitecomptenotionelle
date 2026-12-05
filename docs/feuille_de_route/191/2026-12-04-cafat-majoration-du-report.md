@@ -1,10 +1,10 @@
-# La CAFAT de Nouvelle-Calédonie : la majoration du report au-delà de 60 ans, d'avril 1963 à mai 1985
+# La CAFAT de Nouvelle-Calédonie : la majoration du report au-delà de 60 ans, de 1961 à mai 1985
 
 **La demande.** Le 4 décembre, Gilles demande d'intégrer d'abord les régimes
 préparés dans les fichiers du projet ; la note du même jour
 (`2026-12-04-cafat-anticipation-de-1961-a-2008.md`) laissait la majoration du
 report à une étape. Sur Opus 5.5, relue sur Fable 5.2 ; règle 1 du
-propriétaire pour d'avril 1963 à mai 1985, où le texte est clair.
+propriétaire, et lot du 4 décembre (questions 26 et 27).
 
 **Relu au texte.** Délibération n° 300 du 17 juin 1961, article 5 (JONC
 n° 4986, p. 554) : « majorée de 4 p.cent du salaire moyen utile par année
@@ -31,10 +31,12 @@ pénibles non portés. Tests : six cas de
 `tests/test_cafat_majoration_du_report.py`, posés à la main.
 
 **Ce qui bouge.** Né en janvier 1922, au salaire moyen, à la CAFAT depuis 1958,
-parti à 61 ans en janvier 1983 : quatre trimestres, 1 % chacun de 12 504 €,
-+500 € ; 4 665 € au lieu de 4 165 € (+12 %). Parti à 62 ans et 1 mois : huit
-trimestres, mais le plafond de 20 % de sa pension à 60 ans (4 217 €) arrête la
-majoration à 843 €. Les témoins, nés après 1940, ne bougent pas.
+parti à 61 ans en janvier 1983 : sa pension à 60 ans (31 536 € de cotisations
+au rendement de 12,45 %, 3 926 €), plus quatre trimestres à 1 % de 12 504 €
+(500 €) : 4 426 € au lieu de 4 165 € (+6,3 %). Né en janvier 1915, parti à
+65 ans en 1980 : la majoration s'arrête à 20 % de sa pension à 60 ans
+(347 €), et ses cinq années d'après 60 ans ne comptent plus : 2 079 € au lieu
+de 2 508 € (−17 %). Les témoins, nés après 1940, ne bougent pas.
 
 **Relu sur Fable 5.2.** Bornes, taux et plafond tiennent au texte ; un
 bogue corrigé (l'année des 60 ans d'une entrée en cours d'année, comptée
@@ -49,8 +51,13 @@ sur les points acquis à 60 ans plaident pour le remplacement ; l'article 8 de
 1961 (« l'ensemble des salaires […] perçus durant la carrière ») et « la
 pension est majorée », pour le cumul. Le code ajoute.
 
-**Reste.** Au lot de Gilles : le cumul ou le remplacement, ci-dessus ; de septembre 1961 à mars 1963, « vingt pour
-cent » de quoi (du salaire, soit cinq années, ou de la pension) et quel
-salaire moyen, le texte de 1961 ne le dit pas : la majoration n'y est pas
-portée. Puis les services d'avant 1961 et la naissance du régime, après le
+**Tranché le 5 décembre** (lot du 4 décembre, par les sources, Gilles ne
+tranchant pas lui-même) : question 26, le remplacement — si les points
+d'après 60 ans comptaient, le texte de 1985 n'aurait pas eu à les ajouter ;
+la pension est celle des points acquis à 60 ans, majorée, et qui entre au
+régime après 60 ans n'a rien. Question 27 : de septembre 1961 à mars 1963,
+la règle de 1963, au trimestre. Les deux, déclarées à la fiche, partent à la
+CAFAT (`questions-aux-caisses.md`). Tests : neuf cas.
+
+**Reste.** Les services d'avant 1961 et la naissance du régime, après le
 chantier de la complémentaire ; le rendement, après les décisions 1 et 2.
