@@ -188,7 +188,9 @@ export class Releve {
         `gratuits_${code}`, carriere.personne, faits.depart(), date,
         { quantite: points, unite: "point", regime: code },
         {
-          fiche: FICHE_POINTS_GRATUITS, contributive: false,
+          // Les points d'intégration de la CARCDSF citent la fiche du régime.
+          fiche: code === "carcdsf_complementaire" ? code : FICHE_POINTS_GRATUITS,
+          contributive: false,
           fiabilite: nomFiabilite(droits.fiabilitePoints.get(code)),
         },
       ));

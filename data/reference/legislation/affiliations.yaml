@@ -1521,7 +1521,8 @@ affiliations:
     famille: independant
     sans_employeur: true
     periodes:
-      - {debut: 1949, fin: 1977, regimes: [cnavpl, carcdsf_complementaire]}
+      - {debut: 1949, fin: 1954, regimes: [cnavpl]}
+      - {debut: 1955, fin: 1977, regimes: [cnavpl, carcdsf_complementaire]}
       - {debut: 1978, fin: null, regimes: [cnavpl, carcdsf_complementaire, asv_chirurgiens_dentistes]}
     note: >-
       Le complémentaire porte l'essentiel de la pension : la caisse écrit qu'il
@@ -1535,20 +1536,26 @@ affiliations:
       (`asv_chirurgiens_dentistes`), et présume le chirurgien-dentiste
       conventionné. Le code garde son nom, que des adresses portent, mais
       ne vaut plus que pour le chirurgien-dentiste : la sage-femme a son
-      statut depuis le 14 octobre 2026.
+      statut depuis le 14 octobre 2026. Aucune cotisation complémentaire
+      avant 1955 : le décret n° 55-16 du 3 janvier 1955 fixe les premières,
+      et la caisse écrit le régime « mis en route le 1er janvier 1955 ».
 
   sage_femme:
     libelle: Sage-femme libérale
     famille: independant
     sans_employeur: true
     periodes:
-      - {debut: 1949, fin: 1983, regimes: [cnavpl, carcdsf_complementaire]}
-      - {debut: 1984, fin: null, regimes: [cnavpl, carcdsf_complementaire, asv_sages_femmes]}
+      - {debut: 1949, fin: 1983, regimes: [cnavpl]}
+      - {debut: 1984, fin: 2008, regimes: [cnavpl, asv_sages_femmes]}
+      - {debut: 2009, fin: null, regimes: [cnavpl, carcdsf_complementaire, asv_sages_femmes]}
     note: >-
       La complémentaire de la CARCDSF, commune aux chirurgiens-dentistes et
-      aux sages-femmes depuis que la CARSAF l'a rejointe en 2009 (décret
-      n° 2008-1423) ; avant, la CARSAF avait son propre barème, que le
-      modèle ne porte pas : la sage-femme y reçoit celui du dentiste. Depuis
+      aux sages-femmes depuis le 1er janvier 2009 (décret n° 2008-1423,
+      article 1er). La CARSAF n'avait pas de régime complémentaire : le
+      décret n'en reprend que la retraite de base, l'invalidité-décès et les
+      prestations complémentaires de vieillesse (article 2). Les années
+      libérales d'avant 2009 valent 1,5 point chacune, 45 au plus, attribués
+      à l'affiliation (article 3 : `points_gratuits` de la fiche). Depuis
       le 1er janvier 1984 (décret n° 84-254), la sage-femme conventionnée
       cotise aussi à ses prestations complémentaires de vieillesse, un
       forfait qui ouvre dix-huit points par an, dont l'assurance maladie

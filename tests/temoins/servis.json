@@ -18840,7 +18840,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 10798.362591627169,
+    "pension_annuelle": 10179.128845422993,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -18865,12 +18865,6 @@
       "detail": "prestation non attribuée : moins de 10 ans d'exercice sous convention (L. 645-1 ; décret n° 71-542, article 7)",
       "montant": 0.0,
       "regime": "asv_sages_femmes",
-      "type_calcul": "points"
-     },
-     {
-      "detail": "cotisations revalorisées 10,407 € × rendement 5.95%",
-      "montant": 619.2337462041769,
-      "regime": "carcdsf_complementaire",
       "type_calcul": "points"
      },
      {

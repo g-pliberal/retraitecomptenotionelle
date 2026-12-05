@@ -140,21 +140,37 @@ class PointsGratuits:
     #: d'avoir LIQUIDÉ au taux plein, par la durée ou par l'âge ; avant elle,
     #: il fallait réunir la durée requise pour ce taux (L. 732-56, II, 2°, dans
     #: sa version antérieure à la loi n° 2023-270 du 14 avril 2023).
-    taux_plein_depuis: tuple[int, int]
+    #: ``None`` : aucune condition de taux plein.
+    taux_plein_depuis: tuple[int, int] | None = None
+    #: Les statuts dont les années ouvrent les points : les points
+    #: D'INTÉGRATION d'une population qui rejoint le régime. Ce sont ceux de la
+    #: complémentaire de la CARCDSF, « 1,5 point par année civile complète
+    #: d'exercice de l'activité libérale antérieure au 1er janvier 2009 dans la
+    #: limite de 45 points » aux sages-femmes (décret n° 2008-1423, article 3) :
+    #: seules comptent les années civiles complètes sous l'un de ces statuts,
+    #: le plafond n'est pas diminué des années d'affiliation, et rien n'est
+    #: dû à qui n'a pas exercé sous l'un d'eux depuis ``avant``, jamais
+    #: affilié. ``None`` : les années de chef d'exploitation (la RCO).
+    statuts: tuple[str, ...] | None = None
 
 
 def _points_gratuits(fiche: dict | None) -> PointsGratuits | None:
     """La règle écrite dans une fiche, dates « AAAA-MM » comprises."""
     if not fiche:
         return None
-    annee, mois = str(fiche["taux_plein_depuis"]).split("-")
+    depuis = fiche.get("taux_plein_depuis")
+    if depuis is not None:
+        annee, mois = str(depuis).split("-")
+        depuis = (int(annee), int(mois))
+    statuts = fiche.get("statuts")
     return PointsGratuits(
         regime=str(fiche["regime"]),
         avant=int(fiche["avant"]),
         points_par_annee=float(fiche["points_par_annee"]),
-        annees_minimum=float(fiche["annees_minimum"]),
+        annees_minimum=float(fiche.get("annees_minimum", 0.0)),
         annees_maximum=float(fiche["annees_maximum"]),
-        taux_plein_depuis=(int(annee), int(mois)),
+        taux_plein_depuis=depuis,
+        statuts=None if statuts is None else tuple(str(s) for s in statuts),
     )
 
 

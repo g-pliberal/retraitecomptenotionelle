@@ -765,6 +765,9 @@ export function pointsDAccouchement(fichesDatees, carriere, credits) {
 export function pointsGratuits(moteur, periode, carriere, assurance, trimestres, ageLiquidation,
   auTauxPlein = false) {
   const regle = periode.points_gratuits;
+  if (regle.statuts !== null && regle.statuts !== undefined) {
+    return [pointsDIntegration(regle, carriere), null];
+  }
   const base = moteur.catalogue.obtenir(regle.regime);
   const periodeBase = periodeDeLiquidation(base, carriere.dateLiquidation);
   if (periodeBase === null) {
@@ -800,6 +803,42 @@ export function pointsGratuits(moteur, periode, carriere, assurance, trimestres,
     Math.max(0.0, regle.annees_maximum * 4 - valides(periode.regime)),
   );
   return [regle.points_par_annee * retenus / 4, fiabilite];
+}
+
+/**
+ * Les points d'INTÉGRATION d'une population qui rejoint le régime : à la
+ * complémentaire de la CARCDSF, « 1,5 point par année civile complète
+ * d'exercice de l'activité libérale antérieure au 1er janvier 2009 dans la
+ * limite de 45 points » aux sages-femmes (décret n° 2008-1423, article 3),
+ * attribués à leur affiliation, sans condition de taux plein ni de durée.
+ * Une année compte quand l'une de ses lignes, sous l'un des `statuts`, couvre
+ * l'année civile entière ; rien n'est dû à qui n'a exercé sous aucun d'eux
+ * depuis `avant`, jamais affilié, ni à qui avait liquidé avant `avant` sa
+ * pension du régime de base `regime` (article 3, seconde phrase). Voir
+ * `PointsGratuits.statuts` dans le Python.
+ */
+function pointsDIntegration(regle, carriere) {
+  // « Cette disposition n'est pas applicable aux sages-femmes qui, au
+  // 1er janvier 2009, ont liquidé leur pension au titre du régime de base. »
+  const demande = carriere.demandesDePension.get(regle.regime);
+  if (demande !== undefined && demande.rang < new DateMois(regle.avant, 1).rang) {
+    return 0.0;
+  }
+  const statuts = new Set(regle.statuts);
+  let affilie = false;
+  let completes = 0;
+  for (const ligne of carriere.lignes) {
+    if (!statuts.has(ligne.affiliation) || ligne.type_periode !== "emploi"
+        || carriere.partRetenueLigne(ligne) <= 0.0) {
+      continue;
+    }
+    if (ligne.annee >= regle.avant) {
+      affilie = true;
+    } else if (carriere.partRetenueLigne(ligne) >= 1.0 - 1e-9) {
+      completes += 1;
+    }
+  }
+  return affilie ? regle.points_par_annee * Math.min(completes, regle.annees_maximum) : 0.0;
 }
 
 /** « Établi à la seconde décimale » : au centième le plus proche. */

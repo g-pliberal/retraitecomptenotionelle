@@ -17,8 +17,10 @@ population: >-
   au-dessus du régime de base des professions libérales, et l'essentiel de
   la pension d'un dentiste — la caisse écrit qu'il en représente environ la
   moitié, et le quart de celle d'une sage-femme. Les sages-femmes n'y
-  entrent qu'en 2009, quand la CARSAF rejoint la CARCDSF ; avant cette
-  date, la fiche ne vaut que pour les chirurgiens-dentistes.
+  entrent qu'en 2009, quand la CARSAF, qui n'avait pas de régime
+  complémentaire, rejoint la CARCDSF ; elles reçoivent alors 1,5 point par
+  année civile complète d'exercice libéral antérieure, 45 au plus (décret
+  n° 2008-1423, article 3).
 hors_repartition: false
 inventaire:
   section: non_salaries
@@ -29,18 +31,22 @@ inventaire:
   couverture: partiel
   statuts: [chirurgien_dentiste_ou_sage_femme, sage_femme]
   textes:
-    - {reference: "décret n° 2008-1490 du 30 décembre 2008 (fusion de la CARCD et de la CARSAF)", id: null}
+    - {reference: "décret n° 55-16 du 3 janvier 1955 (cotisations : mise en route du régime au 1er janvier 1955)", id: JORFTEXT000000672941}
+    - {reference: "décret n° 2008-1421 du 19 décembre 2008 relatif à la fusion de deux sections professionnelles (CARCD et CARSAF)", id: JORFTEXT000019994840}
+    - {reference: "décret n° 2008-1423 du 19 décembre 2008 fixant les modalités d'intégration des sages-femmes (articles 1er à 3)", id: JORFTEXT000019994860}
     - {reference: "statuts du régime complémentaire approuvés par l'arrêté du 1er octobre 2007", id: JORFTEXT000000252172}
     - {reference: "statuts du régime complémentaire approuvés par l'arrêté du 13 avril 2011", id: JORFTEXT000023909782}
     - {reference: "règlement du régime complémentaire approuvé par l'arrêté du 10 juillet 2026", id: JORFTEXT000054435736}
   manque: >-
-    La CARSAF des sages-femmes, fusionnée dans la CARCDSF en 2009, avait son
-    propre barème avant : les sages-femmes d'avant 2009 reçoivent celui des
-    dentistes. Les statuts d'avant 2007, publiés au Bulletin officiel, ne
+    Les statuts d'avant 2007, publiés au Bulletin officiel, ne
     sont pas lus : avant le 11 octobre 2007 la fiche garde la règle d'âge
     du régime de base. Le tableau de minoration des nés de juillet 1951 à 1954 (arrêté du
     9 juillet 2012) n'est publié qu'en image, et 1,25 % par trimestre en
-    tient lieu.
+    tient lieu. La pension se calcule encore au rendement des cotisations ;
+    seuls les points d'intégration des sages-femmes (décret n° 2008-1423,
+    article 3) se paient à la valeur de service (`servi`), que la caisse
+    publie chaque année, sauf en 2013, 2015, 2016, 2018 et 2019
+    (interpolées).
 structure:
   type_calcul: points
 liquidation:
@@ -86,6 +92,7 @@ liquidation:
     age_sans_coefficient_de_l_inapte: 60
     categories_sans_coefficient: [taux_plein_anciens_deportes_internes, taux_plein_anciens_combattants_prisonniers]
     avantages_non_contributifs: [reversion, majoration_enfants]
+    points_gratuits: {regime: cnavpl, avant: 2009, points_par_annee: 1.5, annees_maximum: 30, statuts: [sage_femme]}
     notes: >-
       LES STATUTS DE 2007, PREMIERS LUS. L'arrêté du 1er octobre 2007
       (JORFTEXT000000252172) approuve les statuts du régime complémentaire
@@ -141,6 +148,7 @@ liquidation:
     age_sans_coefficient_de_l_inapte: age_legal_par_generation
     categories_sans_coefficient: [taux_plein_anciens_deportes_internes]
     avantages_non_contributifs: [reversion, majoration_enfants]
+    points_gratuits: {regime: cnavpl, avant: 2009, points_par_annee: 1.5, annees_maximum: 30, statuts: [sage_femme]}
     notes: >-
       LES STATUTS DU 13 AVRIL 2011 (JORFTEXT000023909782), en vigueur « à
       compter du 1er juillet 2011 » (article 3 de l'arrêté), sans
@@ -196,6 +204,7 @@ liquidation:
     age_sans_coefficient_de_l_inapte: 62
     categories_sans_coefficient: [taux_plein_anciens_deportes_internes, taux_plein_anciens_combattants_prisonniers]
     avantages_non_contributifs: [reversion, majoration_enfants]
+    points_gratuits: {regime: cnavpl, avant: 2009, points_par_annee: 1.5, annees_maximum: 30, statuts: [sage_femme]}
     notes: >-
       Forfait 3 108 € pour six points — 518 € le point, servi 30,81 € —,
       assiette 39 413 € – 231 840 €.
@@ -419,3 +428,28 @@ cotisation:
       — et porte le taux à 11,35 %. Le forfait passe à 3 210,60 €, toujours
       pour six points, d'où un prix du point de 535,10 € ; la valeur de
       service étant de 31,82 €, le rendement reste 5,95 %.
+servi:
+  # La valeur de service que la caisse fixe chaque année, en euros courants. Elle ne
+  # paie encore que les points d'intégration des sages-femmes (décret n° 2008-1423,
+  # article 3) : la pension des cotisations se calcule au rendement tant que le prix
+  # d'achat du point n'est pas dans valeurs_point.csv. Les années « interpolées » sont
+  # introuvables dans les publications de la caisse lues.
+  - {du: 1949-01-01, au: 2009-01-01, valeur_point_euros: null, valeur_point_annee: null}  # aucun point d'intégration avant 2009
+  - {du: 2009-01-01, au: 2010-01-01, valeur_point_euros: 23.05, valeur_point_annee: null}  # bulletin n° 74, avril 2009
+  - {du: 2010-01-01, au: 2011-01-01, valeur_point_euros: 23.10, valeur_point_annee: null}  # bulletin n° 76, novembre 2010
+  - {du: 2011-01-01, au: 2012-01-01, valeur_point_euros: 23.38, valeur_point_annee: null}  # bulletin n° 78, novembre 2011
+  - {du: 2012-01-01, au: 2013-01-01, valeur_point_euros: 23.73, valeur_point_annee: null}  # bulletin n° 78, novembre 2011
+  - {du: 2013-01-01, au: 2014-01-01, valeur_point_euros: 24.03, valeur_point_annee: null}  # introuvable : interpolée entre 2012 et 2014
+  - {du: 2014-01-01, au: 2015-01-01, valeur_point_euros: 24.34, valeur_point_annee: null}  # fiche Gereso RET-G090, mise à jour de mai 2014
+  - {du: 2015-01-01, au: 2016-01-01, valeur_point_euros: 24.46, valeur_point_annee: null}  # introuvable : interpolée entre 2014 et 2017
+  - {du: 2016-01-01, au: 2017-01-01, valeur_point_euros: 24.58, valeur_point_annee: null}  # introuvable : interpolée entre 2014 et 2017
+  - {du: 2017-01-01, au: 2018-01-01, valeur_point_euros: 24.71, valeur_point_annee: null}  # mémento 2017 de la caisse
+  - {du: 2018-01-01, au: 2019-01-01, valeur_point_euros: 25.29, valeur_point_annee: null}  # introuvable : interpolée entre 2017 et 2020
+  - {du: 2019-01-01, au: 2020-01-01, valeur_point_euros: 25.90, valeur_point_annee: null}  # introuvable : interpolée entre 2017 et 2020
+  - {du: 2020-01-01, au: 2021-01-01, valeur_point_euros: 26.53, valeur_point_annee: null}  # mémento 2020
+  - {du: 2021-01-01, au: 2022-01-01, valeur_point_euros: 26.88, valeur_point_annee: null}  # mémento 2021
+  - {du: 2022-01-01, au: 2023-01-01, valeur_point_euros: 27.55, valeur_point_annee: null}  # mémento 2022
+  - {du: 2023-01-01, au: 2024-01-01, valeur_point_euros: 29.34, valeur_point_annee: null}  # mémento 2023
+  - {du: 2024-01-01, au: 2025-01-01, valeur_point_euros: 30.81, valeur_point_annee: null}  # guide « Comprendre sa retraite », mise à jour 2024
+  - {du: 2025-01-01, au: 2026-01-01, valeur_point_euros: 31.50, valeur_point_annee: null}  # guide 2025 et mémento 2025
+  - {du: 2026-01-01, valeur_point_euros: 31.82, valeur_point_annee: 2026}  # page « Quels régimes composent ma retraite » de la caisse, lue le 24 novembre 2026

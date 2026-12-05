@@ -1726,8 +1726,14 @@ champs_periode:
       `taux_plein_depuis`, « AAAA-MM », la date d'effet à compter de laquelle
       la condition est d'avoir liquidé `regime` au taux plein, par la durée ou
       par l'âge — avant elle, il fallait en réunir la durée requise (L. 732-56,
-      II, 2°, modifié par la loi n° 2023-270 du 14 avril 2023). `null` : aucun
-      point gratuit.
+      II, 2°, modifié par la loi n° 2023-270 du 14 avril 2023), absente
+      quand aucun taux plein n'est requis ; `statuts`, les statuts dont les
+      années civiles COMPLÈTES ouvrent des points d'intégration, sans
+      condition de taux plein ni de durée, sous un plafond que les années
+      d'affiliation ne diminuent pas, à qui a exercé sous l'un d'eux depuis
+      `avant` (les sages-femmes à la CARCDSF, décret n° 2008-1423, article
+      3) ; absente, les années de chef d'exploitation. `null` : aucun point
+      gratuit.
     defaut: null
 
   points_invalidite:

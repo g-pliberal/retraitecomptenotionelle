@@ -1295,7 +1295,8 @@ def _points_invalidite(p) -> dict:
     }}
 
 def _points_gratuits(p) -> dict:
-    """Les points gratuits de la RCO agricole, et seulement là.
+    """Les points gratuits de la RCO agricole, et les points d'intégration des
+    sages-femmes à la complémentaire de la CARCDSF.
 
     Même raison que pour les marins. La date se transmet en (année, mois), la
     forme que le moteur compare au mois de liquidation.
@@ -1309,7 +1310,9 @@ def _points_gratuits(p) -> dict:
         "points_par_annee": regle.points_par_annee,
         "annees_minimum": regle.annees_minimum,
         "annees_maximum": regle.annees_maximum,
-        "taux_plein_depuis": list(regle.taux_plein_depuis),
+        "taux_plein_depuis": (None if regle.taux_plein_depuis is None
+                              else list(regle.taux_plein_depuis)),
+        "statuts": None if regle.statuts is None else list(regle.statuts),
     }}
 
 

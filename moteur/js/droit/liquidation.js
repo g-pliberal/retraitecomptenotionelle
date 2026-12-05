@@ -354,7 +354,8 @@ export function liquider(demande, etat, contexte) {
   }
 
   if (avantagesNonContributifs && avecPointsGratuits && gratuitsAttribues.size > 0) {
-    // Effet des POINTS GRATUITS de la RCO agricole, mesuré comme celui de
+    // Effet des POINTS GRATUITS de la RCO agricole, et des points
+    // d'intégration de la CARCDSF, mesuré comme celui de
     // l'AVPF : la même carrière sans eux, la MDA et l'AVPF déjà retirées. Si
     // retirer la MDA les a fait tomber, leur effet est dans celui de la MDA,
     // qui les a ouverts, et ce recalcul n'en trouve plus rien.
@@ -369,12 +370,21 @@ export function liquider(demande, etat, contexte) {
         pointsCites += points;
         avant = Math.min(avant, annee);
       }
+      // Les points d'INTÉGRATION des sages-femmes à la CARCDSF (décret
+      // n° 2008-1423, article 3) se mesurent de même, sous leur propre libellé.
+      const integration = [...gratuitsAttribues.keys()].every(
+        (code) => code === "carcdsf_complementaire");
       avantages.unshift({
         code: "points_gratuits_rco",
-        libelle: "Points gratuits de la complémentaire agricole",
+        libelle: integration
+          ? "Points d'intégration des sages-femmes à la complémentaire de la CARCDSF"
+          : "Points gratuits de la complémentaire agricole",
         montant: effetGratuits,
-        detail: `${formatFixe(pointsCites, 2, true)} points pour les années de chef `
-          + `d'exploitation d'avant ${avant}`,
+        detail: integration
+          ? `${formatFixe(pointsCites, 2, true)} points pour les années libérales des `
+            + `sages-femmes d'avant ${avant} (décret n° 2008-1423, article 3)`
+          : `${formatFixe(pointsCites, 2, true)} points pour les années de chef `
+            + `d'exploitation d'avant ${avant}`,
       });
     }
   }
