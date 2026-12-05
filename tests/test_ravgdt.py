@@ -443,3 +443,15 @@ def test_de_sept_a_quinze_ans_sous_cent_cinquante_points_la_reversion_est_un_cap
     ligne = _reversion_tabac(simulateur, remises, "2026-05-10")
     assert ligne.motif == "capital"
     assert ligne.montant == pytest.approx(points * 8 / 15 / 2 * 2.42, abs=0.01)
+
+
+@pytest.mark.rapide
+def test_l_allocation_s_ouvre_a_soixante_ans_depuis_2005():
+    """« dès soixante ans révolus » (arrêté du 13 novembre 1963, article 11, depuis
+    1987, rédactions de 1991 et de 2018) : la ligne de liquidation depuis 2005 ouvre à
+    60 ans, le taux plein à 65 (fiche ravgdt_age_et_reduction, age_d_ouverture_anticipee)."""
+    regime = yaml.safe_load((RACINE / "data" / "reference" / "regimes"
+                             / "gerants_debits_tabac.yaml").read_text(encoding="utf-8"))
+    depuis_2005 = [l for l in regime["liquidation"] if str(l["du"]) >= "2005-01-01"]
+    assert depuis_2005
+    assert {(l["age_ouverture"], l["age_taux_plein"]) for l in depuis_2005} == {(60, 65)}

@@ -58,6 +58,12 @@ export const REGLE_FUSION_DEFAUT = Object.freeze({
   //: bien avant la bascule : ses règles ne sont celles de personne qui
   //: cotise encore.
   regimes_exclus: ["chemins_fer_secondaires"],
+  //: L'âge d'ouverture du régime unique ne descend pas sous 65 ans. Il venait
+  //: du plus grand âge d'ouverture des régimes vivants, celui de l'allocation
+  //: des gérants de débits de tabac, écrit à 65 ans quand le texte l'ouvre à
+  //: 60 ; corrigé, il ferait ouvrir le régime unique à 64 ans. La proposition
+  //: l'écrit donc à part.
+  age_ouverture_au_moins: 65,
 });
 
 /** Premier maximum, comme ``max`` en Python : à égalité, le premier gagne. */
@@ -130,7 +136,11 @@ export function fusionner(catalogue, annee, regle = REGLE_FUSION_DEFAUT) {
     return [cle(retenu[1]), retenu[0].code];
   };
 
-  const [ageOuverture, origineOuverture] = extremum((p) => p.age_ouverture, plusGrand);
+  let [ageOuverture, origineOuverture] = extremum((p) => p.age_ouverture, plusGrand);
+  if ((regle.age_ouverture_au_moins ?? -Infinity) > ageOuverture) {
+    ageOuverture = regle.age_ouverture_au_moins;
+    origineOuverture = "regle_de_fusion";
+  }
   const [ageTauxPlein, origineTauxPlein] = extremum((p) => p.age_taux_plein, plusGrand);
 
   const avecDuree = candidats.filter((c) => c[1].duree_requise_trimestres !== null);

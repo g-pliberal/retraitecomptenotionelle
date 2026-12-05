@@ -68,7 +68,7 @@ liquidation:
       taux de 2 % de 1990 est projeté en arrière.
   - du: 2005-01-01
     au: 2006-01-01
-    age_ouverture: 65
+    age_ouverture: 60
     age_taux_plein: 65
     duree_requise_trimestres: null
     taux_plein: 1.0
@@ -83,7 +83,7 @@ liquidation:
       La réduction de soixante à soixante-cinq ans, comme la ligne suivante ; la rente ou
       le capital de l'article 16 n'a sa rédaction qu'au 1er janvier 2006.
   - du: 2006-01-01
-    age_ouverture: 65
+    age_ouverture: 60
     age_taux_plein: 65
     duree_requise_trimestres: null
     taux_plein: 1.0
@@ -105,10 +105,9 @@ liquidation:
       moteur ne touchant qu'à la période depuis 2005 ; la réduction vaut au texte depuis 1987.
       Restent hors du modèle : la cessation des fonctions, la durée minimale de services de
       l'inapte, l'inaptitude sans réduction, la date d'effet au trimestre civil. L'ÂGE
-      D'OUVERTURE RESTE À 65 ANS dans la ligne, bien que le texte ouvre à 60 : le modèle sert
-      déjà ce régime additionnel avant cet âge, et la fusion de la proposition prend le plus
-      grand âge d'ouverture des régimes vivants, qui est celui-ci (65 ans) ; l'écrire à 60
-      ferait passer le régime unique à 64 ans, choix laissé au propriétaire. LA RENTE OU LE
+      D'OUVERTURE EST DE 60 ANS, comme le texte le dit. La fusion de la proposition, qui
+      prenait ici son âge d'ouverture de 65 ans, l'écrit désormais à part (moteur/js/fusion.js,
+      REGLE_FUSION_DEFAUT, age_ouverture_au_moins). LA RENTE OU LE
       CAPITAL, pour une date d'effet depuis 2006 (article 16, rédaction de l'arrêté du
       21 décembre 2005 ; `rente_ou_capital`, fiche ravgdt_rente_ou_capital) : avec quinze ans
       de services, la rente sur 400 points au moins ; de sept à quinze ans et plus de 300
