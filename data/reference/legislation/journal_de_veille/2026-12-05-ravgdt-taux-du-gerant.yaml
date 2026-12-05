@@ -1,0 +1,13 @@
+date: "2026-12-05"
+session: "action 191 : les gérants de débits de tabac, le taux du décret au moteur"
+consulte: >-
+  La fiche ravgdt_cotisation et sa table proposée des taux (décret n° 63-1104,
+  article 2, rédactions de 2006 à 2025, lues le 4 décembre) ; la base de la
+  Cnav par scripts/veille_droit.py, sans rien de neuf pour ce régime.
+trouve: >-
+  Rien de neuf au texte : le moteur prenait 2 % depuis 2006, le décret descend
+  à 1,555 % en 2025. Détail :
+  docs/feuille_de_route/191/2026-12-05-ravgdt-taux-du-gerant.md.
+reste: >-
+  Le plafond des remises jusqu'en 2005 ; les points depuis 2005, la réduction
+  de 60 à 64 ans, la rente ou le capital, la réversion.

@@ -72,6 +72,7 @@ cotisation:
     taux_cotisation_retraite: 0.0200
     assiette_facteur_revenu: 1.0
   - du: 1990-01-01
+    au: 2006-01-01
     assiette: deplafonnee
     taux_cotisation_retraite: 0.0200
     assiette_facteur_revenu: 1.0
@@ -94,6 +95,40 @@ cotisation:
       niveau `estimee`. Allocation à taux plein à 65 ans, sans décote lue.
       TAUX : « 2 % du montant des remises brutes allouées à ces gérants
       pour la vente des tabacs », participation du fonds « égale au double
-      » (art. 5 bis, LEGIARTI000006787842, 24 octobre 1990 ; version en
-      vigueur jusqu'au 1er janvier 2006, le taux de 2 % étant encore celui
-      que publie la Caisse des dépôts).
+      » (art. 5 bis, LEGIARTI000006787842, 24 octobre 1990, jusqu'au
+      1er janvier 2006 ; depuis, le taux du décret, ligne suivante).
+  - {du: 2006-01-01, au: 2008-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.0200, assiette_facteur_revenu: 1.0}
+  - {du: 2008-01-01, au: 2009-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01984, assiette_facteur_revenu: 1.0}
+  - {du: 2009-01-01, au: 2010-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01958, assiette_facteur_revenu: 1.0}
+  - {du: 2010-01-01, au: 2011-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01930, assiette_facteur_revenu: 1.0}
+  - {du: 2011-01-01, au: 2012-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01900, assiette_facteur_revenu: 1.0}
+  - {du: 2012-01-01, au: 2013-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01876, assiette_facteur_revenu: 1.0}
+  - {du: 2013-01-01, au: 2014-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01852, assiette_facteur_revenu: 1.0}
+  - {du: 2014-01-01, au: 2015-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01831, assiette_facteur_revenu: 1.0}
+  - {du: 2015-01-01, au: 2016-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01820, assiette_facteur_revenu: 1.0}
+  - {du: 2016-01-01, au: 2017-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01809, assiette_facteur_revenu: 1.0}
+  - {du: 2017-01-01, au: 2018-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01695, assiette_facteur_revenu: 1.0}
+  - {du: 2018-01-01, au: 2019-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01660, assiette_facteur_revenu: 1.0}
+  - {du: 2019-01-01, au: 2022-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01610, assiette_facteur_revenu: 1.0}
+  - {du: 2022-01-01, au: 2023-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01594, assiette_facteur_revenu: 1.0}
+  - {du: 2023-01-01, au: 2024-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01586, assiette_facteur_revenu: 1.0}
+  - {du: 2024-01-01, au: 2025-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01570, assiette_facteur_revenu: 1.0}
+  - du: 2025-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.01555
+    assiette_facteur_revenu: 1.0
+    notes: >-
+      DEPUIS 2006, LE TAUX DU DÉCRET (décret n° 63-1104, article 2, rédactions de
+      LEGIARTI000006775419 à LEGIARTI000048725388 ; fiche ravgdt_cotisation) : « 2 % de la
+      remise visée au 3° du I de l'article 570 du code général des impôts », sans plafond,
+      en 2006 et 2007 ; de 2008 à 2016, le taux des « autres produits du tabac » (1,984 %,
+      1,958 %, 1,930 %, 1,90 %, 1,876 %, 1,852 %, 1,831 %, 1,820 %, 1,809 %), le modèle ne
+      sachant pas la part des cigares et cigarillos (1,778 %) ; 1,695 % en 2017, 1,660 % en
+      2018, 1,610 % de 2019 à 2021, 1,594 % en 2022 ; puis le taux de la France
+      continentale, le modèle ne sachant pas si le débit est en Corse : 1,586 % en 2023,
+      1,570 % en 2024, 1,555 % depuis le 1er janvier 2025, aucun taux n'étant fixé pour
+      2026. Chaque date du texte en cours d'année est rendue au 1er janvier le plus proche
+      (le 30 décembre 2007 à 2008, le 21 février 2009 à 2009, le 1er avril 2023 à 2023),
+      le chargeur bornant les lignes au 1er janvier. L'État verse le double, moins, depuis
+      le 13 mars 2016, la part du droit de consommation affectée au régime, que le compte
+      du gérant ne porte pas : le statut est sans employeur.

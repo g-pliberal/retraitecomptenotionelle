@@ -578,18 +578,18 @@ textes_a_relire:
 textes_sans_effet:
 - {id: decret_1990_05_16_ravgdt, article: "décret n° 90-424 du 16 mai 1990, lu en entier au Journal officiel du 24 mai 1990", motif: "son analyse à l'index JORF ajoute « LA PART DES DEBITANTS DES FIXEE A 40%,CELLE DE L'ETAT A 60% », qu'aucun de ses trois articles ne dit : il renvoie les deux taux à un arrêté, et l'arrêté du 10 octobre 1990 fixe la participation du fonds au double de la cotisation des gérants"}
 approximations:
-- version: [cotisation_de_1963, deux_pour_cent_de_1990, remise_de_l_article_570, taux_par_produit, taux_unique, continent_et_corse]
+- version: [cotisation_de_1963, deux_pour_cent_de_1990]
   ecart: >-
-    Le modèle prélève 2 % du revenu saisi, sans plafond, de 1963 à aujourd'hui (fichier du régime,
-    bloc cotisation, deux lignes à 0,0200, coupées au 1er janvier 1990). Le texte ne dit aucun
-    taux avant le 24 octobre 1990 ; il plafonne les remises cotisées jusqu'en 2005 ; il descend
-    sous 2 % depuis le 30 décembre 2007 (1,555 % sur le continent depuis 2025).
+    Le modèle prélève 2 % du revenu saisi, sans plafond, de 1963 à 2005 (fichier du régime, bloc
+    cotisation, deux lignes à 0,0200, coupées au 1er janvier 1990 ; le taux du décret depuis
+    2006). Le texte ne dit aucun taux avant le 24 octobre 1990 ; il plafonne les remises cotisées
+    jusqu'en 2005.
   effet: >-
-    calculé à la main le 24 novembre 2026 : à 40 000 € de remises en 2025, 800,00 € au lieu de
-    622,00 € (+178,00 €, +28,6 %) ; de 2005 à 2025 à 20 000 € par an, 8 400,00 € au lieu de
-    7 491,12 € (+908,88 €, +12,1 %) ; en 1995, à 800 000 F de remises, 2 439,18 € au lieu de
-    2 045,26 € (le plafond de 670 800 F). Les points ne bougent pas : ils se comptent sur les remises, non sur
-    la cotisation ; l'écart touche la remise nette et ce que le compte notionnel porte.
+    calculé à la main le 24 novembre 2026 : en 1995, à 800 000 F de remises, 2 439,18 € au lieu
+    de 2 045,26 € (le plafond de 670 800 F). Les points ne bougent pas : ils se comptent sur les
+    remises, non sur la cotisation ; l'écart touche la remise nette et ce que le compte notionnel
+    porte. Corrigé le 5 décembre 2026 depuis 2006 : à 40 000 € de remises en 2025, 622,00 € et non
+    800,00 €.
 - version: [cotisation_de_1963, deux_pour_cent_de_1990, taux_par_produit, continent_et_corse]
   ecart: >-
     Le texte prend le taux de chaque livraison ; le modèle n'a que le revenu de l'année, et le
@@ -698,10 +698,13 @@ code:
     contenu.parametres de chaque version : part_de_l_etat, part_du_fonds_des_redevances, plafond_des_remises_francs, taux_du_gerant, taux_du_gerant_pour_cent
   tests: tests/temoins/simulations.json, les carrières du statut gerant_debit_tabac ; tests/test_ravgdt.py
   moteur: >-
-    Aujourd'hui : deux lignes de cotisation à 2 %, assiette déplafonnée, sans plafond de remises ;
-    aucune fonction ne lit les versions de cette fiche. À créer : le plafond des remises
-    cotisées jusqu'en 2005 et les taux de 2006 à aujourd'hui, au bloc cotisation du fichier du
-    régime, avec les tables ravgdt_taux_de_cotisation.csv et ravgdt_plafond_des_remises.csv (tables à verser sous data/reference/legislation/).
+    Aujourd'hui : le taux du décret depuis 2006, une ligne de cotisation par taux au fichier du
+    régime, chaque date en cours d'année rendue au 1er janvier le plus proche, celui des autres
+    produits du tabac de 2008 à 2016 et celui du continent depuis 2023 (test
+    test_le_gerant_cotise_au_taux_du_decret_depuis_2006) ; avant 2006, 2 % sans plafond de
+    remises. Aucune fonction ne lit les versions de cette fiche. À créer : le plafond des remises
+    cotisées jusqu'en 2005, avec la table ravgdt_plafond_des_remises.csv (à verser sous
+    data/reference/legislation/).
 historique:
 - >-
   2026-11-24 — écrite au format de la note 0009, sur les dix-sept rédactions de l'article 2 du
@@ -731,6 +734,9 @@ historique:
   (« A compter du ») ; les dates de LEGI tiennent, remise_de_l_article_570 et taux_par_produit
   passent au statut lue. Restent supposées cotisation_de_1963 (le taux d'avant 1990) et
   taux_unique (janvier et février 2023).
+- >-
+  2026-12-05 — le moteur prend le taux du décret depuis 2006, au fichier du régime : à 40 000 € de
+  remises en 2025, 622,00 € et non 800,00 €. Le plafond d'avant 2006 reste à poser.
 effet: >-
-  Les gérants de débits de tabac : la cotisation que le modèle prélève, 2 % toute la carrière, quand
-  le droit plafonne les remises jusqu'en 2005 et descend à 1,555 % en 2025.
+  Les gérants de débits de tabac : la cotisation que le modèle prélève, au taux du décret depuis
+  2006 (1,555 % en 2025), à 2 % avant, sans le plafond des remises que le droit pose jusqu'en 2005.
