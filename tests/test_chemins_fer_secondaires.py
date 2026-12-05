@@ -2,8 +2,9 @@
 
 Proposés le 24 novembre 2026, posés le 5 décembre 2026 avec le premier lot de
 l'intégration : le routage, les deux catégories, le salaire moyen des trois dernières
-années et ses coefficients, l'année de stage. Le minimum de l'article 17 bis, la
-majoration pour enfants et la limite d'âge viennent avec leurs lots. Chaque valeur
+années et ses coefficients, l'année de stage ; le minimum de l'article 17 bis et
+l'écrêtement avec le deuxième lot, la majoration pour enfants avec le troisième. La
+limite d'âge vient avec son lot. Chaque valeur
 attendue est calculée à la main depuis le texte cité ; aucune ne vient du moteur.
 
 Les montants sont en euros courants de la date d'effet, par an ; les francs se
@@ -39,7 +40,8 @@ def _carriere(statut, naissance, debut, fin, salaires, age, **options):
     """Agent du 1er janvier de `debut` au 31 décembre de `fin`, né le 15 janvier ;
     `salaires` donne le salaire des dernières années, 1 000 € les autres."""
     return Carriere(
-        annee_naissance=naissance, mois_naissance=1, jour_naissance=15, sexe="H",
+        annee_naissance=naissance, mois_naissance=1, jour_naissance=15,
+        sexe=options.pop("sexe", "H"),
         age_liquidation=age, identifiant=f"{statut} {naissance}",
         lignes=[AnneeCarriere(annee=an, revenu=salaires.get(an, 1_000.0),
                               trimestres_valides=4, affiliation=statut)
@@ -277,3 +279,125 @@ def test_le_minimum_presume_du_second_semestre_1986_est_servi(simulateur, annee_
                               affiliation=SEDENTAIRE) for an in range(1950, 1986)])
     pension = _pension(simulateur, carriere)
     assert pension.montant == pytest.approx(francs / F, abs=0.01)
+
+
+# La majoration pour enfants (loi du 22 juillet 1922, article 12, 4°) : fiche
+# enfants_chemins_fer_secondaires, troisième lot.
+
+TROIS_ENFANTS = {"nombre_enfants": 3, "naissances_enfants": ("1940-03", "1943-03", "1946-03")}
+
+
+def _majoration(simulateur, carriere):
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    servie = dict(next((a.par_regime for a in resultat.avantages_appliques
+                        if a.code == "majoration_enfants"), ()))
+    return resultat, servie.get("chemins_fer_secondaires", 0.0)
+
+
+@pytest.mark.parametrize("sexe", ["H", "F"])
+def test_la_majoration_de_dix_pour_cent_va_au_pere_comme_a_la_mere(simulateur, sexe):
+    """Article 12, 4°, rédaction de l'ordonnance du 2 décembre 1944 (depuis 1943) :
+    « La pension d'ancienneté [...] est majorée de 10 p. 100 pour tout agent ayant
+    élevé trois enfants jusqu'à l'âge de 16 ans » ; aucune bonification de durée.
+    Le sédentaire du test du soixantième, père ou mère de trois enfants nés en
+    1940, 1943 et 1946 : 2 450,955 € de pension, 245,0955 € de majoration,
+    2 696,05 € en tout ; la mère n'a pas d'années de plus."""
+    carriere = _carriere(SEDENTAIRE, 1915, 1935, 1974,
+                         {1972: 3_000.0, 1973: 3_300.0, 1974: 3_600.0}, 60.0,
+                         sexe=sexe, **TROIS_ENFANTS)
+    resultat, majoration = _majoration(simulateur, carriere)
+    assert _pension(simulateur, carriere).montant == pytest.approx(2_450.955, abs=0.01)
+    assert majoration == pytest.approx(245.0955, abs=0.01)
+
+
+def test_avant_octobre_1968_la_retraite_proportionnelle_n_est_pas_majoree(simulateur):
+    """Article 12, 4°, de 1943 à 1970 : seule « la pension d'ancienneté » est
+    majorée, et depuis le 24 mars 1957 la pension de réforme après vingt-cinq ou
+    trente ans (loi n° 57-354) ; la retraite proportionnelle de l'article 14 ne
+    l'est pas. Le décret n° 70-126 (article 1er, II) ne vaut « qu'aux agents qui
+    quittent le service après le 30 septembre 1968 ». Né le 15 janvier 1905,
+    sédentaire de 1945 au 31 décembre 1964, parti à soixante ans : 19 années
+    d'affiliation, retraite proportionnelle, aucune majoration."""
+    carriere = _carriere(SEDENTAIRE, 1905, 1945, 1964, {}, 60.0, **TROIS_ENFANTS)
+    resultat, majoration = _majoration(simulateur, carriere)
+    assert _pension(simulateur, carriere).montant > 0.0
+    assert majoration == 0.0
+
+
+def test_apres_septembre_1968_toute_pension_est_majoree(simulateur):
+    """Décret n° 70-126, article 1er, I : « Quelle que soit la nature de la
+    pension », pour l'agent qui quitte le service après le 30 septembre 1968. Né
+    le 15 janvier 1911, sédentaire de 1951 au 31 décembre 1970, parti à soixante
+    ans en février 1971 : 19 années d'affiliation, salaire moyen 1 000 × (1,221 +
+    1,102 + 1) / 3 = 1 107,67 € (arrêté du 28 mai 1971, article 2), retraite
+    proportionnelle de 19/60 = 350,76 €, majorée de 10 %, 35,08 €."""
+    carriere = _carriere(SEDENTAIRE, 1911, 1951, 1970, {}, 60.0, **TROIS_ENFANTS)
+    pension = _pension(simulateur, carriere)
+    assert pension.montant == pytest.approx(19 / 60 * 1_000.0 * (1.221 + 1.102 + 1) / 3,
+                                            abs=0.01)
+    resultat, majoration = _majoration(simulateur, carriere)
+    assert majoration == pytest.approx(0.10 * 19 / 60 * 1_000.0 * (1.221 + 1.102 + 1) / 3,
+                                       abs=0.01)
+
+
+def test_la_pension_majoree_ne_passe_pas_le_dernier_salaire_d_activite(simulateur):
+    """Article 12, 4° : « Les majorations pour enfants [...] ne pourront pas, en
+    s'ajoutant à cette pension, la porter au delà du dernier salaire d'activité
+    soumis à retenue pour pension ». Le sédentaire de 1915, à 4 000 € en 1972 et
+    1973, 3 000 € en 1974 : salaire moyen (4 000 × 1,298 + 4 000 × 1,157 +
+    3 000) / 3 = 4 273,33 €, pension 39/60 = 2 777,67 € ; 10 % la porteraient à
+    3 055,43 €, au-delà des 3 000 € de 1974 : la majoration est de 222,33 €."""
+    carriere = _carriere(SEDENTAIRE, 1915, 1935, 1974,
+                         {1972: 4_000.0, 1973: 4_000.0, 1974: 3_000.0}, 60.0, **TROIS_ENFANTS)
+    pension = _pension(simulateur, carriere)
+    assert pension.montant == pytest.approx(
+        39 / 60 * (4_000.0 * 1.298 + 4_000.0 * 1.157 + 3_000.0) / 3, abs=0.01)
+    resultat, majoration = _majoration(simulateur, carriere)
+    assert majoration == pytest.approx(222.33, abs=0.01)
+
+
+def test_le_dernier_salaire_qui_borne_est_porte_comme_le_salaire_moyen(simulateur):
+    """Le dernier salaire d'activité se compare à la pension aux euros de son
+    entrée en jouissance : l'arrêté du 5 mai 1980 (article 2) affecte les salaires
+    de 1970, 1971 et 1972 de 3,359, 2,992 et 2,661. Né le 15 janvier 1920,
+    sédentaire de 1940 au 31 décembre 1972 à 1 000 € l'an, pension différée prise
+    à soixante ans en février 1980 : 32 années d'affiliation, salaire moyen
+    1 000 × (3,359 + 2,992 + 2,661) / 3 = 3 004 €, pension 32/60 = 1 602,13 €,
+    relevée au minimum de l'article 17 bis dans la limite des trois quarts,
+    2 253 € ; majorée de 10 % (décret n° 70-126, toute pension), 225,30 €, sous
+    le dernier salaire porté, 2 661 €."""
+    carriere = _carriere(SEDENTAIRE, 1920, 1940, 1972, {}, 60.0, **TROIS_ENFANTS)
+    assert _pension(simulateur, carriere).montant == pytest.approx(2_253.0, abs=0.01)
+    resultat, majoration = _majoration(simulateur, carriere)
+    assert majoration == pytest.approx(225.30, abs=0.01)
+
+
+def test_l_agent_parti_en_juin_1968_garde_la_regle_de_1957(simulateur):
+    """Décret n° 70-126, article 1er, II : la règle de 1970 ne vaut « qu'aux
+    agents qui quittent le service après le 30 septembre 1968 ». Né le 15 janvier
+    1915, sédentaire de 1941 au 30 juin 1968, pension prise à soixante ans en
+    1975 : 26 années et demie d'affiliation, retraite proportionnelle, que la
+    règle de 1957 ne majore pas."""
+    lignes = [AnneeCarriere(annee=an, revenu=1_000.0, trimestres_valides=4,
+                            affiliation=SEDENTAIRE) for an in range(1941, 1968)]
+    lignes.append(AnneeCarriere(annee=1968, revenu=500.0, trimestres_valides=2,
+                                affiliation=SEDENTAIRE, fraction_annee=0.5))
+    carriere = Carriere(annee_naissance=1915, mois_naissance=1, jour_naissance=15, sexe="H",
+                        age_liquidation=60.0, identifiant="juin 1968", lignes=lignes,
+                        **TROIS_ENFANTS)
+    assert _pension(simulateur, carriere).montant > 0.0
+    resultat, majoration = _majoration(simulateur, carriere)
+    assert majoration == 0.0
+
+
+def test_les_services_d_avant_1930_comptent_pour_l_anciennete(simulateur):
+    """Loi du 22 juillet 1922, article 12, 4° (1943) : la pension d'ancienneté,
+    trente ans de services, est majorée. Né le 15 janvier 1894, sédentaire de 1923
+    au 31 décembre 1953, parti à soixante ans en 1954 : trente années
+    d'affiliation, même si le modèle ne route au régime que les années depuis
+    1930 ; sa pension est majorée de 10 %."""
+    carriere = _carriere(SEDENTAIRE, 1894, 1923, 1953, {}, 60.0, **TROIS_ENFANTS)
+    pension = _pension(simulateur, carriere)
+    assert pension.montant > 0.0
+    resultat, majoration = _majoration(simulateur, carriere)
+    assert majoration == pytest.approx(0.10 * pension.montant, abs=0.01)

@@ -30,9 +30,10 @@ dates_qui_decident:
 # l'avant-1943, et le 24 mars 1957, lendemain de la publication de la loi n° 57-354,
 # l'extension aux pensions de réforme ; depuis 1943, la cessation de service sépare ces
 # deux règles de celle du décret n° 70-126, qui ne vaut « qu'aux agents qui quittent le
-# service après le 30 septembre 1968 ». Le moteur la lit par le barème `taux_majoration_enfants` des
-# lignes de liquidation (majoration_enfants_regimes_speciaux), que la proposition
-# ajoute aux lignes de 1943 et de 1970 du fichier du régime.
+# service après le 30 septembre 1968 ». Le moteur sert le barème `taux_majoration_enfants` des
+# lignes de 1943 et de 1970 du fichier du régime, et lit ici, aux deux dates, les
+# pensions majorées et le plafond (liquider.majorationDe1922). Le dernier jour de
+# service est la veille de la date d'effet quand l'agent part en service.
 versions:
 - id: aucune_majoration_avant_1943
   statut: lue
@@ -89,6 +90,7 @@ versions:
       taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
       beneficiaire: tout_parent
       pensions: anciennete
+      services_d_anciennete_annees: {categorie_a: 30, categorie_b: 25}
       plafond: dernier_salaire_d_activite
       fiabilite: haute
   exemples: aucun trouvé
@@ -132,6 +134,7 @@ versions:
       taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
       beneficiaire: tout_parent
       pensions: anciennete_et_reforme_apres_25_ou_30_ans
+      services_d_anciennete_annees: {categorie_a: 30, categorie_b: 25}
       plafond: dernier_salaire_d_activite
       fiabilite: haute
   exemples: aucun trouvé
@@ -190,18 +193,6 @@ approximations:
     calculé à la main : une pension d'ancienneté de 6 000 F liquidée en 1935, pour un
     agent qui a élevé trois enfants jusqu'à seize ans, reçoit au texte 600 F de plus par
     an depuis 1948
-- version: [majoration_de_1943, majoration_de_1957, majoration_de_1970]
-  ecart: >-
-    le modèle range le régime parmi ceux de la fonction publique pour les enfants
-    (enfants_fonction_publique, priorite_majorations_enfants) : il donne à la mère une
-    bonification de durée par enfant, et rien au père ; la loi de 1922 ne connaît
-    aucune bonification, mais majore de 10 % la pension de tout agent, père ou mère,
-    qui a élevé trois enfants
-  effet: >-
-    mesuré le 24 novembre 2026 (cas_chiffres.py) : pour une agente née en 1930, agent
-    de 1950 à 1990, mère de trois enfants nés en 1953, 1956 et 1959, le modèle ajoute
-    830 € par an ; le texte, 10 % de la pension, 1 275 € pour le cas A, au père comme à
-    la mère
 - version: [majoration_de_1970]
   ecart: >-
     pour l'agent parti du 1er octobre 1968 au 28 février 1970, la fiche applique la
@@ -215,9 +206,31 @@ approximations:
 - version: [majoration_de_1943, majoration_de_1957, majoration_de_1970]
   ecart: >-
     la majoration court, dans le texte, du jour où le troisième enfant a seize ans s'il
-    est encore mineur au départ ; le plafond au dernier salaire d'activité n'est pas
-    porté, comme dans les autres régimes spéciaux
+    est encore mineur au départ ; le modèle la sert dès la date d'effet
   effet: non mesuré
+- version: [majoration_de_1943, majoration_de_1957]
+  ecart: >-
+    la pension d'ancienneté se lit aux années de service dans les statuts du régime,
+    celles d'avant 1930 comprises, stage ôté : trente, ou vingt-cinq en catégorie B
+    (services_d_anciennete_annees), sans regarder l'âge de la cessation ; la pension
+    différée de l'agent parti avant l'âge avec trente ans (article 17) est donc
+    majorée, alors que l'article 12, 1°, lie l'ancienneté à l'âge ; la pension de
+    réforme après vingt-cinq ou trente ans (loi n° 57-354) n'est pas modélisée pour ce
+    régime, qui n'a pas de radiation pour invalidité
+  effet: >-
+    calculé à la main : un sédentaire parti à cinquante-cinq ans en 1960 avec trente
+    ans de services, père de trois enfants, pension différée prise en 1965, reçoit
+    10 % de sa pension que le texte ne lui donne pas
+- version: [majoration_de_1943, majoration_de_1957, majoration_de_1970]
+  ecart: >-
+    le dernier salaire d'activité soumis à retenue est celui de la dernière année de
+    service au régime, rendu à l'année entière et porté par le coefficient que
+    l'arrêté de l'entrée en jouissance donne à son année, comme les salaires du salaire
+    moyen ; le texte ne dit pas s'il se revalorise
+  effet: >-
+    nul quand la pension part dans l'année qui suit la cessation ; sans le
+    coefficient, une pension différée prise huit ans après la cessation perdrait toute
+    sa majoration (1 000 € de dernier salaire en 1972 contre 2 253 € de pension en 1980)
 presomptions:
   naissance_des_enfants: >-
     la naissance de chaque enfant dont la date n'est pas déclarée
@@ -227,11 +240,7 @@ presomptions:
 sources:
   lu_le: 2026-11-29
   prochaine_relecture: 2027-05-31
-  a_relire:
-  - >-
-    À retirer à l'intégration : chemins_fer_secondaires de enfants_fonction_publique et
-    de priorite_majorations_enfants, où il recevrait la bonification de la fonction
-    publique.
+  a_relire: []
   lectures:
   - type: jorf
     reference: >-
@@ -252,22 +261,23 @@ textes_sans_effet:
    citation: "A compter du 1er janvier 1949, le taux de l'indemnité accordée par l'article 1er du décret n° 48-1578 du 8 octobre 1948 aux agents retraités des réseaux secondaires d'intérêt général, des voies ferrées d'intérêt local et des tramways, tributaires de la loi du 22 juillet 1922, ainsi qu'à leurs ayants cause, est fixé uniformément à 750 p. 100 du montant principal de la pension, ainsi que des majorations accordées aux intéressés ayant élevé trois enfants ou plus jusqu'à l'âge de seize ans.",
    motif: "l'« augmentation des majorations pour enfants » du titre est l'indemnité de cherté de vie calculée sur elles comme sur la pension : leur taux de 10 % et 5 % ne change pas (fiche revalorisation_chemins_fer_secondaires)"}
 effet: >-
-  Les parents de trois enfants et plus : le père reçoit 10 % que le modèle ne lui donne
-  pas, la mère 10 % au lieu d'une bonification de durée.
+  Les agents, pères ou mères, de trois enfants et plus : 10 % de la pension, 5 % par
+  enfant au-delà, dans la limite du dernier salaire d'activité ; rien à la retraite
+  proportionnelle de l'agent parti avant le 1er octobre 1968.
 code:
   moteur: >-
-    approchée : le régime reçoit la bonification de la fonction publique
-    (enfants_fonction_publique) ; la proposition du 24 novembre 2026 inscrit
-    majoration_enfants et le barème taux_majoration_enfants aux lignes de 1943 et de
-    1970 du fichier du régime, et l'ôte des deux listes de la fonction publique
+    le barème taux_majoration_enfants des lignes de 1943 et de 1970 du fichier du
+    régime, servi par la majoration des pensions ; la version de la fiche, lue à la
+    date d'effet et au dernier jour de service (FichesDatees), dit les pensions
+    majorées et le plafond. Le régime n'est plus dans enfants_fonction_publique ni
+    dans priorite_majorations_enfants (troisième lot de l'intégration)
   javascript: >-
-    moteur/js/regimes.js : MajorationsPourEnfants ; moteur/js/droit/compter.js :
-    majorationPourEnfants
+    moteur/js/droit/liquider.js : pensionDe1922, majorationDe1922
   parametres: >-
     contenu.parametres de chaque version : taux_majoration_enfants, beneficiaire,
-    pensions, plafond, fiabilite ; regimes/chemins_fer_secondaires.yaml :
+    pensions, services_d_anciennete_annees, plafond, fiabilite ; regimes/chemins_fer_secondaires.yaml :
     taux_majoration_enfants, avantages_non_contributifs
-  tests: [tests/test_simulateur.py, tests/js/moteur.test.js]
+  tests: [tests/test_chemins_fer_secondaires.py]
 historique:
 - >-
   2026-11-24 — la fiche naît, proposée hors du dépôt avec le fichier du régime :
@@ -283,3 +293,8 @@ historique:
   majoration vaut depuis le 1er janvier 1948 pour les pensions liquidées avant 1943 (non
   portée, approximation), et la moitié qu'en reçoit la veuve de l'agent réformé depuis
   le 19 février 1960.
+- >-
+  2026-12-05 — servie au texte (troisième lot de l'intégration) : le régime quitte les
+  listes de la fonction publique ; la retraite proportionnelle de l'agent parti avant
+  le 1er octobre 1968 n'est plus majorée ; la pension majorée est bornée au dernier
+  salaire d'activité.

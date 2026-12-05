@@ -243,7 +243,7 @@ export const COTISATIONS_DE_BASE_DU_CHEF = [[800, 0.0332, 0.0332], [600, 0.1155,
 export class Pensions {
   constructor({ personne, regimes, minimum, garanti, requis, taux, fiabilite,
     agricole = null, plafonds = [], allocationsViageres = [], anticipations = [], surcotesDesPoints = [],
-    supplements = [], minimaDePension = [], minimaDeMayotte = [] }) {
+    supplements = [], minimaDePension = [], minimaDeMayotte = [], pensionsDe1922 = [] }) {
     this.personne = personne;
     this.regimes = regimes;
     this.minimum = minimum;
@@ -266,6 +266,11 @@ export class Pensions {
      * règlement ne majore pas pour enfants (article 18).
      */
     this.allocationsViageres = allocationsViageres;
+    /**
+     * Les pensions des chemins de fer secondaires, et ce que leur majoration
+     * pour enfants lit de chacune (`pensionDe1922`) : `[indice, lu]`.
+     */
+    this.pensionsDe1922 = pensionsDe1922;
     /**
      * Le coefficient d'anticipation de chaque régime en points qu'il réduit,
      * `[régime, coefficient]` : la majoration de l'Agirc-Arrco pour enfants à
@@ -422,6 +427,9 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
   // Les pensions qui sont l'allocation viagère du CESE (`enAllocationViagere`),
   // que la majoration pour enfants de l'article 18 de son règlement ne vise pas.
   const allocationsViageres = [];
+  // Les pensions des chemins de fer secondaires, que l'article 12, 4°, de la
+  // loi du 22 juillet 1922 majore pour enfants à ses conditions.
+  const pensionsDe1922 = [];
   // Les suppléments de pension des primes soumises à retenue.
   const eligiblesSupplement = [];
   // Le coefficient d'anticipation des régimes en points qu'il réduit.
@@ -1356,6 +1364,10 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
     if (auTexteDe1922 !== null) {
       montant = auTexteDe1922.montant;
     }
+    if (code === "chemins_fer_secondaires") {
+      pensionsDe1922.push([indicePension,
+        pensionDe1922(moteur, periode, carriere, membres, trimestresRegime)]);
+    }
     // Les paliers des articles 4 et 5 : ce que chaque 1er décembre ajoute au
     // pourcentage, aux euros de la date d'effet ; la pension de ce jour est la
     // pension liquidée plus ce que cet accroissement lui ajoute, plancher, rente
@@ -1718,6 +1730,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
     supplements: eligiblesSupplement,
     minimaDePension: eligiblesMinimumDePension,
     minimaDeMayotte: eligiblesMinimumDeMayotte,
+    pensionsDe1922,
   });
 }
 
@@ -3509,6 +3522,117 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
     retenus = revenus;
   }
   return retenus.reduce((total, valeur) => total + valeur, 0.0) / retenus.length;
+}
+
+/** La fiche de la majoration pour enfants de l'article 12, 4°, de la loi du 22 juillet 1922. */
+export const FICHE_ENFANTS_CHEMINS_FER_SECONDAIRES = "enfants_chemins_fer_secondaires";
+
+/**
+ * CE QUE LA MAJORATION POUR ENFANTS DES CHEMINS DE FER SECONDAIRES LIT DE LA
+ * PENSION (loi du 22 juillet 1922, article 12, 4°) : si c'est une pension
+ * d'ancienneté — les années que la pension liquide (stage ôté) atteignent la
+ * durée de la version, trente ans, ou vingt-cinq en catégorie B
+ * (`ouvrir.derogationActive`), comme le minimum de l'article 17 bis —, le
+ * dernier jour de service au régime, qui sépare la règle de 1943 de celle du
+ * décret n° 70-126 (« agents qui quittent le service après le 30 septembre
+ * 1968 »), et le dernier salaire d'activité soumis à retenue, l'année
+ * rendue entière, que la pension majorée ne passe pas.
+ */
+export function pensionDe1922(moteur, periode, carriere, membres, trimestresRegime) {
+  const admis = new Set(membres && membres.length > 0 ? membres : ["chemins_fer_secondaires"]);
+  let derniere = null;
+  for (const ligne of carriere.lignes) {
+    if (!ligne.cotise || ligne.annee > carriere.anneeLiquidation
+        || (derniere !== null && ligne.annee <= derniere.annee)) {
+      continue;
+    }
+    const routes = coordonner.regimesDe(moteur, ligne, ligne.annee,
+      moteur.affiliations.dateEntree(carriere, ligne.affiliation, ligne.annee),
+      ligne.revenu, moteur.macro.plafond_securite_sociale.valeur(ligne.annee));
+    if (routes.some((c) => admis.has(c))) {
+      derniere = ligne;
+    }
+  }
+  let cessation = null;
+  let dernierSalaire = null;
+  if (derniere !== null) {
+    const declare = carriere.dateLiquidation;
+    // Le dernier jour de service : la veille de la date d'effet quand la
+    // dernière année est celle du départ ; sinon la fin de la dernière année,
+    // ou du dernier mois qu'elle compte si elle est incomplète.
+    const mois = Math.min(12, Math.max(1, Math.round((derniere.fraction_annee ?? 1) * 12)));
+    cessation = derniere.annee >= declare.annee
+      ? new Date(Date.UTC(declare.annee, declare.mois - 1, 0)).toISOString().slice(0, 10)
+      : new Date(Date.UTC(derniere.annee, mois, 0)).toISOString().slice(0, 10);
+    if (derniere.fraction_annee > 0) {
+      // Le dernier salaire, porté comme ceux du salaire moyen
+      // (`moyenneDesDernieresAnnees`) aux euros de l'entrée en jouissance.
+      dernierSalaire = derniere.revenu / derniere.fraction_annee
+        * coefficientDuSalaireDe1922(moteur, carriere, derniere.annee);
+    }
+  }
+  // Les années de service dans les statuts du régime, stage ôté : celles
+  // d'avant 1930, que le routage ne porte pas au régime, comptent aussi.
+  const servies = carriere.dureeDeService(
+    ["agent_chemins_fer_secondaires", "agent_chemins_fer_secondaires_actif"],
+    carriere.anneeLiquidation);
+  return {
+    annees: Math.max(trimestresRegime / 4, servies - 1),
+    categorieB: ouvrir.derogationActive(moteur, periode, carriere) !== null,
+    cessation,
+    dernierSalaire,
+  };
+}
+
+/**
+ * Le coefficient dont la version de `pension_chemins_fer_secondaires` à la
+ * date d'effet affecte le salaire d'`annee` (1 sans coefficient), ou, depuis
+ * 1984, celui du régime général : ce que `moyenneDesDernieresAnnees` lit.
+ */
+function coefficientDuSalaireDe1922(moteur, carriere, annee) {
+  const date = dateDEffet(carriere);
+  const regle = date === null ? null
+    : moteur.fichesDatees.regle(FICHE_PENSION_CHEMINS_FER_SECONDAIRES, date);
+  if (regle?.coefficients_des_salaires) {
+    return regle.coefficients_des_salaires[String(annee)] ?? 1.0;
+  }
+  if (regle?.salaires_comme_le_regime_general) {
+    return moteur.macro.coefficientRevalorisationPorteeAuCompte(
+      annee, carriere.anneeLiquidation, carriere.moisLiquidation);
+  }
+  return 1.0;
+}
+
+/**
+ * LA MAJORATION POUR ENFANTS DES CHEMINS DE FER SECONDAIRES que la version de
+ * la fiche, lue à la date d'effet et au dernier jour de service, laisse
+ * servir : rien à la pension qui n'est pas d'ancienneté quand la version ne
+ * majore qu'elle (`pensions` : de 1943 à 1970, pour l'agent parti avant le
+ * 1er octobre 1968) ; sinon `part`, bornée pour que la pension majorée ne
+ * passe pas le dernier salaire d'activité (`plafond`). `part` telle quelle
+ * sans fiche ni version.
+ */
+export function majorationDe1922(moteur, carriere, montant, part, lu) {
+  const date = dateDEffet(carriere);
+  const version = date === null || lu.cessation === null ? null
+    : moteur.fichesDatees.versionAuxDates(FICHE_ENFANTS_CHEMINS_FER_SECONDAIRES,
+      { "liquidation.date_effet": date, cessation_d_activite: lu.cessation });
+  if (version === null) {
+    return part;
+  }
+  const parametres = version.parametres;
+  const services = parametres.services_d_anciennete_annees;
+  if (parametres.pensions !== "toutes" && services) {
+    const anciennete = lu.annees + 1e-9 >= Number(services.categorie_a)
+      || (lu.categorieB && lu.annees + 1e-9 >= Number(services.categorie_b));
+    if (!anciennete) {
+      return 0.0;
+    }
+  }
+  if (parametres.plafond === "dernier_salaire_d_activite" && lu.dernierSalaire !== null) {
+    return Math.min(part, Math.max(0.0, lu.dernierSalaire - montant));
+  }
+  return part;
 }
 
 /** La fiche du minimum de l'article 17 bis de la loi du 22 juillet 1922. */

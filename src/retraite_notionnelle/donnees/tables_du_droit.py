@@ -923,6 +923,7 @@ class FichesDatees:
             "decote_crpn", "crpn_pension_des_navigants", "crpn_ouverture_du_droit",
             "crpn_bonification_enfants", "cnavpl_points_d_accouchement",
             "pension_chemins_fer_secondaires", "minimum_pension_chemins_fer_secondaires",
+            "enfants_chemins_fer_secondaires",
             "ravgdt_allocation_viagere", "ravgdt_age_et_reduction",
             "carcdsf_minoration_age_seul", "ravgdt_rente_ou_capital")
 

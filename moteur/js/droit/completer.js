@@ -1990,6 +1990,7 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
     for (const indice of liquidees.allocationsViageres ?? []) {
       proportionnelles.add(indice);
     }
+    const de1922 = new Map(liquidees.pensionsDe1922 ?? []);
     let borneeAuTraitement = false;
     // SANS LE COEFFICIENT D'ANTICIPATION, là où la caisse la calcule ainsi :
     // la majoration se pose sur l'allocation que le coefficient n'a pas
@@ -2039,6 +2040,16 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
       const restant = sansAnticipation.has(pension.regime)
         ? 1.0 : (anticipations.get(pension.regime) ?? 1.0);
       let part = (pension.montant / coefficient) * taux;
+      // LES CHEMINS DE FER SECONDAIRES (loi du 22 juillet 1922, article 12,
+      // 4°) : la pension d'ancienneté seule pour l'agent parti avant le
+      // 1er octobre 1968, et jamais au-delà du dernier salaire d'activité.
+      if (de1922.has(indice)) {
+        part = liquider.majorationDe1922(moteur, carriere, pension.montant, part,
+          de1922.get(indice));
+        if (part <= 0.0) {
+          continue;
+        }
+      }
       if (plafondL18 !== null && traitements.has(indice)
           && plafondL18.parametres.regimes.includes(pension.regime)) {
         const sous = majorationSousLeTraitement(
