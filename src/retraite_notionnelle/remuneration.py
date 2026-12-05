@@ -1744,9 +1744,11 @@ def bloc_droit_en_vigueur(catalogue, affiliations, statut: str, annee: int,
     prélevait 59,4 % du revenu d'un avocat en 2026, la somme des taux de ses
     cinq tranches, et la Cipav n'y paraissait qu'en 2023 (action 138, étape 9).
     La classe se lit sur le revenu de la fiche, et non sur celui de l'année
-    que le texte désigne, la précédente ou l'avant-dernière ; la classe du
-    début d'activité n'y joue pas : la fiche n'a pas de carrière
-    (``ClassesCotisation.revenu_retenu``). Le médecin de secteur 2 paie seul
+    que le texte désigne, la précédente ou l'avant-dernière ; la classe des
+    premières années n'y joue pas : la fiche n'a pas de carrière
+    (``ClassesCotisation.revenu_retenu``). La classe d'office du notaire et
+    ses 115 % depuis 2014 s'y lisent sur l'entrée dans le statut, comme le
+    compte les lit sur le premier serment (``_classes_de_l_annee``). Le médecin de secteur 2 paie seul
     ses prestations complémentaires de vieillesse depuis 1980, la part de
     l'assurance maladie comprise, comme le compte la lui porte.
 
@@ -1759,6 +1761,11 @@ def bloc_droit_en_vigueur(catalogue, affiliations, statut: str, annee: int,
     # complémentaires de vieillesse, dont l'assurance maladie paie les deux
     # tiers en secteur 1 (``Affiliations.sans_prise_en_charge``).
     paie_seul = affiliations.sans_prise_en_charge(statut, annee)
+    # L'année d'entrée dans le statut, qui tient lieu de premier serment à la
+    # classe d'office et aux 115 % du notaire ; sans elle, l'année même.
+    premiere = (annee if annee_entree is None
+                else annee_entree.annee if isinstance(annee_entree, DateMois)
+                else int(annee_entree))
     composantes: list[ComposanteRetraite] = []
     for code in affiliations.regimes(statut, annee, annee_entree):
         if code not in catalogue:
@@ -1800,7 +1807,8 @@ def bloc_droit_en_vigueur(catalogue, affiliations, statut: str, annee: int,
             # forfait n'y ont alors de rôle, c'est la grille qui décide.
             if periode.cotisation_par_classes:
                 grille = _classes_de_l_annee(catalogue, code, annee,
-                                             _exige_la_macro(macro, code, periode), facteur)
+                                             _exige_la_macro(macro, code, periode), facteur,
+                                             premiere)
                 if grille:
                     if classes:
                         raise ValueError(f"{code} {annee} : deux grilles de classes la même "
@@ -1879,12 +1887,19 @@ def _exige_la_macro(macro, code: str, periode):
 
 
 def _classes_de_l_annee(catalogue, code: str, annee: int, macro,
-                        facteur: float) -> tuple[Classe, ...]:
+                        facteur: float, premiere: int | None = None
+                        ) -> tuple[Classe, ...]:
     """Les classes du régime l'année ``annee``, en euros de l'année et en
     revenu de la fiche : la grille de son millésime, bornes et montants ramenés
     ensemble par le rapport des plafonds, comme au compte
     (``ConstructeurCompte._cotisation_par_classes``), ses bornes divisées par le
-    facteur de l'assiette. Vide sans grille."""
+    facteur de l'assiette. Vide sans grille.
+
+    Pour l'assuré entré l'année ``premiere`` (l'année même sans elle), la
+    seule classe que la règle lui impose pour toute l'époque, la classe
+    d'office du notaire, et les montants majorés comme au compte : les 115 %
+    du notaire assermenté depuis 2014 (``ClassesCotisation.classe_d_office``,
+    ``ClassesCotisation.majoration_des_entres``)."""
     table = charger_classes_cotisation(catalogue.racine)
     millesime = table.annee_grille(code, annee)
     grille = table.grille(code, annee)
@@ -1894,10 +1909,15 @@ def _classes_de_l_annee(catalogue, code: str, annee: int, macro,
     if reference <= 0:
         return ()
     coefficient = macro.plafond_securite_sociale(annee) / reference
+    premiere = annee if premiere is None else premiere
+    rang = table.classe_d_office(code, annee, premiere)
+    if rang is not None:
+        grille = (grille[min(rang, len(grille) - 1)],)
+    majoration = table.majoration_des_entres(code, annee, premiere)
     return tuple(
-        Classe(revenu_maximum=(None if classe.revenu_maximum is None
+        Classe(revenu_maximum=(None if rang is not None or classe.revenu_maximum is None
                                else classe.revenu_maximum * coefficient / facteur),
-               montant=classe.cotisation * coefficient)
+               montant=classe.cotisation * coefficient * majoration)
         for classe in grille)
 
 

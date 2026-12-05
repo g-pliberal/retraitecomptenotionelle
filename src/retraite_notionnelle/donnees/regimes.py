@@ -1894,14 +1894,31 @@ class ClassesCotisation:
         """Le coefficient qui majore la cotisation de la classe, 1 sans règle :
         115 % pour le notaire assermenté depuis 2014 (annexe 1 des statuts de
         2013 et de 2017). Il ne touche pas aux points."""
-        regles = (self._regles.get(regime) or {}).get("majoration") or []
-        if not regles:
+        if not (self._regles.get(regime) or {}).get("majoration"):
             return 1.0
         premiere = min((l.annee for l in carriere.lignes
                         if l.affiliation == affiliation and l.cotise),
                        default=annee)
+        return self.majoration_des_entres(regime, annee, premiere)
+
+    def majoration_des_entres(self, regime: str, annee: int, premiere: int) -> float:
+        """:meth:`majoration` de l'assuré entré l'année ``premiere`` : la fiche
+        de paie, qui n'a pas de carrière, la lit sur l'entrée dans le statut."""
+        regles = (self._regles.get(regime) or {}).get("majoration") or []
         regle = self._regle(self._selon_le_debut(regles, premiere), annee)
         return 1.0 if regle is None else float(regle["coefficient"])
+
+    def classe_d_office(self, regime: str, annee: int, premiere: int) -> int | None:
+        """Le rang de la classe que la règle impose à l'assuré entré l'année
+        ``premiere`` pour toute l'époque (``annees`` nul : la classe d'office
+        du notaire qui n'opte pas), ``None`` sinon. La classe des seules
+        premières années (la Cipav, la CAVEC) n'en est pas une : la fiche de
+        paie, qui n'a pas de carrière, ne la prélève pas."""
+        regles = (self._regles.get(regime) or {}).get("classe_de_debut") or []
+        debut = self._regle(self._selon_le_debut(regles, premiere), annee)
+        if debut is None or debut.get("annees") is not None:
+            return None
+        return int(debut["rang"])
 
     def points(self, regime: str, annee: int, revenu: float,
                coefficient: float = 1.0, rang: int | None = None) -> float | None:

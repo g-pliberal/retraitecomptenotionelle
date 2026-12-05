@@ -3944,13 +3944,35 @@ export class ClassesCotisation {
    * jumeau de `ClassesCotisation.majoration`.
    */
   majoration(regime, annee, carriere, affiliation) {
-    const regles = this._regles[regime]?.majoration ?? [];
-    if (!regles.length) {
+    if (!(this._regles[regime]?.majoration ?? []).length) {
       return 1.0;
     }
+    return this.majorationDesEntres(
+      regime, annee, ClassesCotisation._premiere(carriere, affiliation, annee));
+  }
+
+  /**
+   * `majoration` de l'assuré entré l'année `premiere`, que la fiche de paie lit
+   * sur l'entrée dans le statut : jumeau de `ClassesCotisation.majoration_des_entres`.
+   */
+  majorationDesEntres(regime, annee, premiere) {
     const regle = ClassesCotisation._regle(ClassesCotisation._selonLeDebut(
-      regles, ClassesCotisation._premiere(carriere, affiliation, annee)), annee);
+      this._regles[regime]?.majoration ?? [], premiere), annee);
     return regle === null ? 1.0 : regle.coefficient;
+  }
+
+  /**
+   * Le rang de la classe que la règle impose pour toute l'époque à l'assuré
+   * entré l'année `premiere`, la classe d'office du notaire, `null` sinon :
+   * jumeau de `ClassesCotisation.classe_d_office`.
+   */
+  classeDOffice(regime, annee, premiere) {
+    const debut = ClassesCotisation._regle(ClassesCotisation._selonLeDebut(
+      this._regles[regime]?.classe_de_debut ?? [], premiere), annee);
+    if (debut === null || (debut.annees !== null && debut.annees !== undefined)) {
+      return null;
+    }
+    return debut.rang;
   }
 
   /**

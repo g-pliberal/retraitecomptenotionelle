@@ -253,3 +253,79 @@ def test_le_notaire_recoit_la_pension_de_ses_points_b(debut, points):
     assert pensions["cprn_section_b"].montant == pytest.approx(
         (points + 10 / 12) * 17.7710, abs=0.005)
 
+
+
+# --- La fiche de paie prélève la classe que le compte encaisse -----------------
+#
+# Jusqu'au 5 décembre 2026, la fiche prenait la première classe de la grille :
+# la classe de base au notaire entré depuis 1983, rangé d'office en classe 1
+# jusqu'en 2013, et la classe 1 sans ses 115 % à l'assermenté depuis 2014 (le
+# débutant de 2026 : 2 791,20 € au lieu de 3 209,88 €). La fiche n'a pas de
+# carrière : l'entrée dans le statut, ``annee_entree``, tient lieu du premier
+# serment, et, sans elle, l'assuré est un nouvel entrant de l'année.
+
+CAS_DE_LA_FICHE = [
+    # Plaquette 2026 : « en classe 1 […] 3 209,88 € par an, avec un coefficient
+    # d'âge de 1,15 » — le débutant de l'année, et l'assermenté de 2014.
+    (2026, None, 3209.88),
+    (2026, 2014, 3209.88),
+    # Assermenté en 2010 : la classe 1 du décret de 2026, 2 791,20 €, sans
+    # les 115 % des assermentés depuis 2014.
+    (2026, 2010, 2791.20),
+    # Assermenté en 1990, sans option : la classe 1 d'office (décret n° 83-519),
+    # 1 944,40 € en 2012 (décret n° 2012-478) ; entré en 1980, la classe de
+    # base, « la moitié dudit salaire » : 972,20 €.
+    (2012, 1990, 1944.40),
+    (2012, 1980, 972.20),
+]
+
+
+def _section_b_de_la_fiche(annee: int, entree: int | None) -> float:
+    from facade import Simulateur
+    from retraite_notionnelle import Parametres
+    from retraite_notionnelle.remuneration import fiche_depuis_brut
+
+    simulateur = Simulateur()
+    fiche = fiche_depuis_brut(Parametres().racine_donnees, simulateur.macro,
+                              simulateur.catalogue, simulateur.affiliations,
+                              "notaire", annee, 150_000.0, annee_entree=entree)
+    (ligne,) = [l for l in fiche.lignes if l.code == "cprn_section_b"]
+    return ligne.salarie
+
+
+@pytest.mark.parametrize("annee, entree, attendu", CAS_DE_LA_FICHE)
+def test_la_fiche_du_notaire_preleve_la_classe_du_compte(annee, entree, attendu):
+    assert _section_b_de_la_fiche(annee, entree) == pytest.approx(attendu, abs=0.01)
+
+
+_FICHE_JS = """
+import { readFileSync } from "node:fs";
+import { CatalogueRegimes, Affiliations } from "./moteur/js/regimes.js";
+import { DonneesMacro } from "./moteur/js/macro.js";
+import { BaremePrelevements, ficheDepuisBrut } from "./moteur/js/remuneration.js";
+const cas = JSON.parse(process.argv[1]);
+const paquet = JSON.parse(readFileSync("./moteur/donnees.json", "utf8"));
+const bareme = new BaremePrelevements(paquet.prelevements_remuneration);
+const macro = new DonneesMacro(paquet);
+const catalogue = new CatalogueRegimes(paquet);
+const affiliations = new Affiliations(paquet);
+process.stdout.write(JSON.stringify(cas.map(([annee, entree]) => ficheDepuisBrut(
+  bareme, macro, catalogue, affiliations, "notaire", annee, 150000, 0, null, entree)
+  .lignes.find((l) => l.code === "cprn_section_b").salarie)));
+"""
+
+
+def test_la_fiche_du_site_preleve_la_meme_classe():
+    import json
+    import shutil
+    import subprocess
+
+    if shutil.which("node") is None:
+        pytest.skip("node absent : le portage JavaScript n'est pas vérifiable ici")
+    execution = subprocess.run(
+        ["node", "--input-type=module", "-e", _FICHE_JS,
+         json.dumps([[a, e] for a, e, _ in CAS_DE_LA_FICHE])],
+        cwd=DEPOT, capture_output=True, text=True, encoding="utf-8", check=False)
+    assert execution.returncode == 0, execution.stderr
+    for (annee, entree, attendu), obtenu in zip(CAS_DE_LA_FICHE, json.loads(execution.stdout)):
+        assert obtenu == pytest.approx(attendu, abs=0.01), (annee, entree)

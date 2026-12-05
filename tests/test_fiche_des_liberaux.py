@@ -50,17 +50,19 @@ def simulateur() -> Simulateur:
     return Simulateur(PARAMETRES)
 
 
-def _fiche(simulateur: Simulateur, statut: str, annee: int, revenu: float):
+def _fiche(simulateur: Simulateur, statut: str, annee: int, revenu: float,
+           annee_entree: int | None = None):
     return fiche_depuis_brut(PARAMETRES.racine_donnees, simulateur.macro,
                              simulateur.catalogue, simulateur.affiliations,
-                             statut, annee, revenu)
+                             statut, annee, revenu, annee_entree=annee_entree)
 
 
-def _retraite(simulateur: Simulateur, statut: str, annee: int, revenu: float
-              ) -> dict[str, float]:
+def _retraite(simulateur: Simulateur, statut: str, annee: int, revenu: float,
+              annee_entree: int | None = None) -> dict[str, float]:
     """Les lignes de retraite de la fiche, part de l'assuré."""
     return {ligne.code: ligne.salarie
-            for ligne in _fiche(simulateur, statut, annee, revenu).lignes if ligne.retraite}
+            for ligne in _fiche(simulateur, statut, annee, revenu, annee_entree).lignes
+            if ligne.retraite}
 
 
 # -- la CNBF, au barème de 2026 ---------------------------------------------
@@ -127,7 +129,10 @@ def test_la_fiche_preleve_ce_que_le_compte_recoit(simulateur, statut):
     1975 à 2029, chaque ligne de retraite de la fiche vaut ce que le compte
     reçoit de l'assuré pour ce régime. Le revenu ne changeant pas, l'année de
     revenu que la classe regarde (N, N-1 ou N-2) n'y change rien, et la classe
-    du début d'activité est passée depuis longtemps. La fiche ne connaît pas
+    du début d'activité est passée depuis longtemps ; l'entrée dans le
+    statut, 1960, range le notaire dans sa classe d'office (la classe de
+    base, entré avant 1983) et le tient hors des 115 % de l'assermenté
+    depuis 2014, comme le compte. La fiche ne connaît pas
     l'âge : l'assuré, né en 1954, n'a 75 ans qu'en 2029, et la CARMF, qui
     exempte de cotisation les années civiles d'après (décret n° 49-579,
     article 4, II), ne l'exempte d'aucune de celles-ci."""
@@ -142,7 +147,7 @@ def test_la_fiche_preleve_ce_que_le_compte_recoit(simulateur, statut):
     ecarts = []
     for annee in range(1975, 2030):
         recu = dict(compte.cotisation_annuelle(carriere, annee).par_regime)
-        preleve = _retraite(simulateur, statut, annee, revenu)
+        preleve = _retraite(simulateur, statut, annee, revenu, annee_entree=1960)
         for code in sorted(set(recu) | set(preleve)):
             if abs(recu.get(code, 0.0) - preleve.get(code, 0.0)) > 0.01:
                 ecarts.append((annee, code, recu.get(code, 0.0), preleve.get(code, 0.0)))

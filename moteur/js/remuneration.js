@@ -1104,6 +1104,10 @@ export function blocDroitEnVigueur(catalogue, affiliations, statut, annee,
   // tiers en secteur 1.
   const paieSeul = affiliations.sansPriseEnCharge(statut, annee);
   const composantes = [];
+  // L'année d'entrée dans le statut, qui tient lieu de premier serment à la
+  // classe d'office et aux 115 % du notaire ; sans elle, l'année même.
+  const premiere = anneeEntree === null || anneeEntree === undefined ? annee
+    : typeof anneeEntree === "object" ? anneeEntree.annee : Number(anneeEntree);
   for (const code of affiliations.regimes(statut, annee, anneeEntree)) {
     if (!catalogue.contient(code)) {
       continue;
@@ -1149,7 +1153,7 @@ export function blocDroitEnVigueur(catalogue, affiliations, statut, annee,
       // n'y ont alors de rôle, c'est la grille qui décide.
       if (periode.cotisation_par_classes) {
         const grille = classesDeLAnnee(catalogue, code, annee,
-          exigeLaMacro(macro, code, annee), facteur);
+          exigeLaMacro(macro, code, annee), facteur, premiere);
         if (grille.length) {
           if (classes.length) {
             throw new Error(`${code} ${annee} : deux grilles de classes la même année, `
@@ -1248,10 +1252,11 @@ function exigeLaMacro(macro, code, annee) {
  * Les classes du régime l'année `annee`, en euros de l'année et en revenu de
  * la fiche : la grille de son millésime, bornes et montants ramenés ensemble
  * par le rapport des plafonds, comme au compte (`_cotisationParClasses`), ses
- * bornes divisées par le facteur de l'assiette. Vide sans grille. Jumeau de
- * `_classes_de_l_annee`.
+ * bornes divisées par le facteur de l'assiette. Vide sans grille. Pour l'assuré
+ * entré l'année `premiere`, la seule classe d'office du notaire et les 115 % de
+ * l'assermenté depuis 2014, comme au compte. Jumeau de `_classes_de_l_annee`.
  */
-function classesDeLAnnee(catalogue, code, annee, macro, facteur) {
+function classesDeLAnnee(catalogue, code, annee, macro, facteur, premiere = annee) {
   const table = classesCotisation(catalogue.paquet);
   const millesime = table.anneeGrille(code, annee);
   const grille = table.grille(code, annee);
@@ -1263,10 +1268,13 @@ function classesDeLAnnee(catalogue, code, annee, macro, facteur) {
     return [];
   }
   const coefficient = macro.plafond_securite_sociale.valeur(annee) / reference;
-  return grille.map(([borne, cotisation]) => ({
-    revenuMaximum: borne === null || borne === undefined
+  const rang = table.classeDOffice(code, annee, premiere);
+  const retenues = rang === null ? grille : [grille[Math.min(rang, grille.length - 1)]];
+  const majoration = table.majorationDesEntres(code, annee, premiere);
+  return retenues.map(([borne, cotisation]) => ({
+    revenuMaximum: rang !== null || borne === null || borne === undefined
       ? null : borne * coefficient / facteur,
-    montant: cotisation * coefficient,
+    montant: cotisation * coefficient * majoration,
   }));
 }
 
