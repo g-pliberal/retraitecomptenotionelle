@@ -1,18 +1,20 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: vert
-sources: 5b2cd44b44c8ec54e211da950815b11a1743a2d1
-date: 2026-12-05T04:38:38Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47477525074
-presomptions: vert
+sources: f926840227542952e0be9e852c125ef66ad95f78
+date: 2026-12-05T04:58:55Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47479340871
+presomptions: rouge
+presomptions_echecs:
+  - "FAILED tests/test_ravgdt.py::test_la_reversion_ne_porte_pas_la_reduction_du_gerant - assert 1808.3894390161117 == 1792.2591070526382 ± 0.01"
 durees:
-  fabrique: 731
-  suite: 602
-  tranche_1: 464
-  tranche_2: 294
-  tranche_3: 578
-  tranche_4: 602
-  garde: 348
+  fabrique: 563
+  suite: 543
+  tranche_1: 286
+  tranche_2: 510
+  tranche_3: 527
+  tranche_4: 543
+  garde: 251
 bouge:
   temoins: 988 sur 1011
   plus_grand_ecart: "statut_salarie_polynesie_1925, scénario 4 : 2 429 € → 450 € par an (−81,48 %)"
