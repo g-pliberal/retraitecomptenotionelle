@@ -248,10 +248,16 @@ def test_le_notaire_recoit_la_pension_de_ses_points_b(debut, points):
     """Né en janvier 1959, parti à 67 ans, l'âge du taux plein de la caisse
     depuis 2024, au 1er février 2026 : ses points B × 17,7710 €. Janvier 2026,
     exercé avant le départ, ouvre le douzième des dix points de la classe 1,
-    comme toute année incomplète."""
+    comme toute année incomplète. Né le 1er janvier — la présomption que la
+    garde décale (``tests/conftest.py``) —, il part au 1er janvier 2026, sans
+    ce douzième."""
+    from retraite_notionnelle.noyau import vocabulaire
+
+    le_premier = vocabulaire.presomptions()["jour_de_naissance"]["valeur"] == 1
+    mois_de_2026 = 0 if le_premier else 1
     pensions = _section_b(1959, debut, 67.0)
     assert pensions["cprn_section_b"].montant == pytest.approx(
-        (points + 10 / 12) * 17.7710, abs=0.005)
+        (points + 10 * mois_de_2026 / 12) * 17.7710, abs=0.005)
 
 
 

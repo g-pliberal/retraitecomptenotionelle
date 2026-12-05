@@ -303,6 +303,7 @@ src/retraite_notionnelle/donnees/regimes.py:
     taux_cotisation_salarie: {lecteur: scripts/solde_fusion.py, test: tests/test_jumeaux_au_bit.py::test_la_fonction_gardee_rend_la_meme_valeur_des_deux_cotes}
   au_moteur:
     - _regle
+    - _selon_le_debut
     - ajustement_total
     - annee_grille
     - annees
@@ -310,13 +311,17 @@ src/retraite_notionnelle/donnees/regimes.py:
     - bornes_assiette_en_euros
     - bornes_de_l_annee
     - bornes_en_euros
+    - classe_d_office
     - cotisation
     - couverture
     - forfait
     - grille
+    - majoration
+    - majoration_des_entres
     - montants
     - ouvert
     - part_du_revenu
+    - points
     - points_garantis
     - prise_en_charge
     - regimes
