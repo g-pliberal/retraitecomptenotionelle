@@ -3,30 +3,30 @@ id: cnavpl_points_d_accouchement
 intitule: >-
   La libérale qui accouche au cours d'une année civile d'affiliation reçoit cent
   points au titre du trimestre civil de l'accouchement, depuis le 1er janvier 2004 ;
-  pour les pensions prenant effet depuis le 1er mars 2012 (lecture retenue : le décret
-  entre alors en vigueur, sa notice vise le 1er avril 2010), sans que les points de
-  l'année passent 550, ni 582 pour les années courant depuis le 1er janvier 2025.
+  pour les accouchements depuis le 1er mars 2012 (lecture retenue, déclarée : le
+  décret entre alors en vigueur, et les points s'acquièrent l'année où ils sont
+  inscrits), sans que les points de l'année passent 550, ni 582 pour les années
+  courant depuis le 1er janvier 2025.
 domaine: enfants
 regimes: [cnavpl]
 etape: acquerir_les_droits
 face: droit
 etat: approchee
 lit:
-- le sexe de l'assurée et la date de chaque accouchement, au trimestre civil (`naissances_enfants` ; la chronologie présume celles qui ne sont pas saisies)
+- le sexe de l'assurée et la date de chaque accouchement, au mois (le trimestre civil compte les points, le mois situe l'accouchement par rapport au 1er mars 2012) (`naissances_enfants` ; la chronologie présume celles qui ne sont pas saisies)
 - l'affiliation au régime de base des libéraux l'année de l'accouchement
 - les points que la cotisation de cette année acquiert (fiche `points_au_prorata_des_cotisations`)
-- la date d'effet de la pension
 ecrit:
 - les points de l'accouchement, ajoutés au compte avec les points de l'année
-# La date d'effet choisit la version (le plafond n'existe que pour les pensions
-# prenant effet depuis le 1er mars 2012) ; l'année de l'accouchement choisit,
-# dans la version, ses paramètres (rien avant `premiere_annee` ; le plafond de
-# `plafonds_par_annee` dont l'année `depuis` est la dernière atteinte). Lecture
-# retenue, à confirmer (`a_relire`) : le plafond de 2012 suit la date d'effet de
-# la pension, et non la date de l'accouchement.
+# La date du premier accouchement d'un trimestre civil choisit la version (le
+# plafond n'existe que pour les accouchements depuis le 1er mars 2012) ; son
+# année choisit, dans la version, ses paramètres (rien avant `premiere_annee` ;
+# le plafond de `plafonds_par_annee` dont l'année `depuis` est la dernière
+# atteinte). Lecture retenue, déclarée aux approximations et posée à la CNAVPL :
+# le plafond de 2012 suit la date de l'accouchement, non la date d'effet.
 # `contenu.parametres` est ce que le moteur lit (`pointsDAccouchement`).
 dates_qui_decident:
-- liquidation.date_effet
+- enfant.naissance
 versions:
 - id: avant_2004
   statut: lue
@@ -39,7 +39,7 @@ versions:
       « Les dispositions du présent chapitre entrent en vigueur le 1er janvier 2004, à
       l'exception de l'article 91 qui prend effet le 1er juillet 2004. »
   bornes:
-    liquidation.date_effet: [null, 2004-01-01]
+    enfant.naissance: [null, 2004-01-01]
   contenu:
     droit: >-
       aucun point : le régime ne sert jusque-là qu'une allocation, calculée en
@@ -85,14 +85,14 @@ versions:
       à compter du 1er avril 2010. »
   nee_de: LEGIARTI000006743785
   bornes:
-    liquidation.date_effet: [2004-01-01, 2012-03-01]
+    enfant.naissance: [2004-01-01, 2012-03-01]
   contenu:
     droit: cent points par trimestre civil où survient un accouchement, sans plafond
     parametres:
       points_par_accouchement: 100
       plafonds_par_annee: []
       # Ligne par l'année de l'accouchement : les points ne valent que pour les
-      # accouchements depuis le 1er janvier 2004 (voir `a_trouver`).
+      # accouchements depuis le 1er janvier 2004 (voir `sources.lectures`, « Depuis quand »).
       premiere_annee: 2004
   exemples: aucun trouvé
   exemples_cherches: >-
@@ -135,7 +135,7 @@ versions:
   - {id: LEGIARTI000029825121, article: "code de la sécurité sociale, D. 643-1", en_vigueur: 2015-01-01, lu_le: 2026-11-24}
   nee_de: JORFARTI000025241767
   bornes:
-    liquidation.date_effet: [2012-03-01, 2024-07-07]
+    enfant.naissance: [2012-03-01, 2024-07-07]
   contenu:
     droit: >-
       cent points par trimestre civil où survient un accouchement, sans porter les
@@ -165,7 +165,7 @@ versions:
       sociale au titre des périodes courant à compter du 1er janvier 2025. »
   nee_de: LEGIARTI000049904642
   bornes:
-    liquidation.date_effet: [2024-07-07, null]
+    enfant.naissance: [2024-07-07, null]
   contenu:
     droit: >-
       cent points par trimestre civil où survient un accouchement, sans porter les
@@ -191,6 +191,18 @@ approximations:
     valent que cent points, quel que soit le nombre d'enfants ; les points de la
     cotisation, que D. 643-1 arrondit à la décimale, ne le sont pas, et le
     plafond se compare à eux non arrondis (477,71 au lieu de 477,7)
+  effet: non mesuré
+- version: [points_de_2004, plafond_de_2012]
+  ecart: >-
+    la date qui décide du plafond de 2012 est lue comme celle de l'accouchement :
+    le décret de 2012 ne nomme pas de période (celui de 2024 le fait), le plafond
+    porte sur « l'année considérée », et les points s'acquièrent l'année où ils sont
+    inscrits ; la loi qui permet la limite et la notice du décret visent pourtant
+    les pensions prenant effet depuis le 1er avril 2010, et la pratique de la caisse
+    n'est pas trouvée (question posée à la CNAVPL). L'écart ne touche que les mères
+    au-delà de 85 % du plafond l'année d'une naissance d'avant mars 2012 : à deux
+    plafonds en 2010, 100 points au lieu de 72,3 pour une pension prenant effet
+    depuis mars 2012
   effet: non mesuré
 textes_sans_effet:
 - id: LEGIARTI000006738138
@@ -228,15 +240,6 @@ effet: >-
 sources:
   lu_le: 2026-11-24
   prochaine_relecture: 2027-11-24
-  a_relire:
-  - >-
-    La date qui décide du plafond de 2012 : la date d'effet de la pension (retenue : la
-    loi qui permet la limite et la notice du décret visent les pensions prenant effet
-    depuis le 1er avril 2010, et le décret de 2012 ne nomme pas de période, quand celui
-    de 2024 le fait) ou la date de l'accouchement (le plafond porte sur « l'année
-    considérée »). L'écart ne touche que les mères au-delà de 85 % du plafond l'année
-    d'une naissance d'avant mars 2012 : à deux plafonds en 2010, 72,3 points ou 100.
-    Pratique de la caisse non trouvée.
   lectures:
   - type: legifrance
     reference: >-
@@ -264,13 +267,17 @@ historique:
 - >-
   2026-12-04 — intégrée (préparation du 24 novembre 2026, dossier base-des-liberaux) :
   quatre versions sur la date d'effet, servies par le moteur.
+- >-
+  2026-12-05 — les versions suivent la date de l'accouchement (lecture retenue,
+  déclarée aux approximations, question posée à la CNAVPL).
 reformes: []
 code:
   moteur: >-
-    `pointsDAccouchement` lit la version de la date d'effet ; pour chaque trimestre
-    civil d'une année où la mère cotise à la CNAVPL et où elle accouche, depuis
-    `premiere_annee`, il crédite `points_par_accouchement`, sans porter les points de
-    l'année au-delà du plafond de `plafonds_par_annee` qui vaut cette année.
+    `pointsDAccouchement` lit, pour chaque trimestre civil d'une année où la mère
+    cotise à la CNAVPL et où elle accouche, la version de la date de son premier
+    accouchement ; depuis `premiere_annee`, il crédite `points_par_accouchement`, sans
+    porter les points de l'année, ceux d'un accouchement antérieur de l'année compris,
+    au-delà du plafond de `plafonds_par_annee` qui vaut cette année.
   javascript: >-
     moteur/js/droit/acquerir.js : pointsDAccouchement, acquerir ; moteur/js/regimes.js :
     FichesDatees

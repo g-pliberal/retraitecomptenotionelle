@@ -768,22 +768,17 @@ export const FICHE_DES_POINTS_D_ACCOUCHEMENT = "cnavpl_points_d_accouchement";
  * trimestre civil au cours duquel survient l'accouchement » (L. 643-1,
  * troisième alinéa), cent (D. 643-1), depuis 2004 ; depuis le décret
  * n° 2012-138, en vigueur le 1er mars 2012 (sa notice vise les pensions prenant
- * effet depuis le 1er avril 2010 ; le modèle le lit pour celles qui prennent
- * effet depuis son entrée en vigueur), « sans que cette attribution puisse avoir
+ * effet depuis le 1er avril 2010 ; le modèle le lit, lecture retenue et
+ * déclarée, pour les accouchements depuis son entrée en vigueur), « sans que cette attribution puisse avoir
  * pour effet de porter le nombre de points acquis dans le présent régime pour
  * l'année considérée au-delà de 550 », 582 depuis 2025. Une année d'affiliation
  * est une année où la CNAVPL crédite des points ; deux naissances du même
  * trimestre civil n'en font qu'un. Les paramètres sont ceux de la version de
- * la fiche que choisit la date d'effet, le plafond celui de l'année.
+ * la fiche que choisit la date du premier accouchement du trimestre, le
+ * plafond celui de l'année.
  */
 export function pointsDAccouchement(fichesDatees, carriere, credits) {
   if (carriere.sexe !== "F") {
-    return [];
-  }
-  const version = fichesDatees.versionAuxDates(FICHE_DES_POINTS_D_ACCOUCHEMENT,
-    { "liquidation.date_effet": dateDEffet(carriere) });
-  const parametres = version?.parametres ?? null;
-  if (parametres === null || !(parametres.points_par_accouchement > 0)) {
     return [];
   }
   const pointsDeLAnnee = new Map();
@@ -792,29 +787,46 @@ export function pointsDAccouchement(fichesDatees, carriere, credits) {
       pointsDeLAnnee.set(annee, (pointsDeLAnnee.get(annee) ?? 0.0) + points);
     }
   }
-  const trimestres = new Map();
+  // Le premier accouchement de chaque trimestre civil, dont la date choisit
+  // la version (le plafond de 2012 suit la date de l'accouchement).
+  const premiers = new Map();
   for (const [, naissance] of carriere.naissancesDesEnfants) {
-    const annee = Number(String(naissance).slice(0, 4));
-    const trimestre = Math.floor((Number(String(naissance).slice(5, 7)) - 1) / 3);
-    if (annee >= parametres.premiere_annee && pointsDeLAnnee.has(annee)) {
-      if (!trimestres.has(annee)) {
-        trimestres.set(annee, new Set());
-      }
-      trimestres.get(annee).add(trimestre);
+    const texte = String(naissance);
+    const date = texte.length === 7 ? `${texte}-01` : texte;
+    const annee = Number(date.slice(0, 4));
+    const trimestre = Math.floor((Number(date.slice(5, 7)) - 1) / 3);
+    if (!pointsDeLAnnee.has(annee)) {
+      continue;
+    }
+    const cle = annee * 4 + trimestre;
+    if (!premiers.has(cle) || date < premiers.get(cle)) {
+      premiers.set(cle, date);
     }
   }
-  const attribues = [];
-  for (const [annee, ceux] of [...trimestres].sort(([a], [b]) => a - b)) {
-    let points = parametres.points_par_accouchement * ceux.size;
+  const accordes = new Map();
+  for (const [cle, date] of [...premiers].sort(([a], [b]) => a - b)) {
+    const annee = Math.floor(cle / 4);
+    const parametres = fichesDatees.versionAuxDates(FICHE_DES_POINTS_D_ACCOUCHEMENT,
+      { "enfant.naissance": date })?.parametres ?? null;
+    if (parametres === null || !(parametres.points_par_accouchement > 0)
+        || annee < parametres.premiere_annee) {
+      continue;
+    }
+    let points = parametres.points_par_accouchement;
     let plafond = null;
     for (const ligne of parametres.plafonds_par_annee ?? []) {
       if (annee >= ligne.depuis) {
         plafond = ligne.points;
       }
     }
+    const deja = accordes.get(annee) ?? 0.0;
     if (plafond !== null) {
-      points = Math.min(points, Math.max(0.0, plafond - pointsDeLAnnee.get(annee)));
+      points = Math.min(points, Math.max(0.0, plafond - pointsDeLAnnee.get(annee) - deja));
     }
+    accordes.set(annee, deja + points);
+  }
+  const attribues = [];
+  for (const [annee, points] of [...accordes].sort(([a], [b]) => a - b)) {
     if (points > 0) {
       attribues.push(["cnavpl", annee, points]);
     }

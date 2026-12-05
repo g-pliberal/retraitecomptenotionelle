@@ -7,8 +7,8 @@ l'accouchement » (L. 643-1, troisième alinéa, LEGIARTI000006743785, depuis le
 1er janvier 2004) ; « Le nombre de points supplémentaires [...] est égal à
 100 » (D. 643-1, LEGIARTI000006738137). Depuis le décret n° 2012-138, en
 vigueur le 1er mars 2012 (articles 3 et 9 ; sa notice vise les pensions
-prenant effet depuis le 1er avril 2010, et le modèle le lit pour celles qui
-prennent effet depuis le 1er mars 2012, lecture retenue), « sans
+prenant effet depuis le 1er avril 2010 ; le modèle le lit pour les
+accouchements depuis le 1er mars 2012, lecture retenue, déclarée), « sans
 que cette attribution puisse avoir pour effet de porter le nombre de points
 acquis dans le présent régime pour l'année considérée au-delà de 550 »
 (LEGIARTI000025263086), puis de 582 « au titre des périodes courant à compter
@@ -32,7 +32,7 @@ from retraite_notionnelle.types_du_pont.carriere import AnneeCarriere
 from facade import Carriere, Simulateur, acquerir, compter, coordonner
 
 # Plafond annuel de la sécurité sociale.
-PASS = {2005: 30_192.0, 2010: 34_620.0, 2013: 37_032.0, 2016: 38_616.0, 2025: 47_100.0}
+PASS = {2005: 30_192.0, 2010: 34_620.0, 2012: 36_372.0, 2013: 37_032.0, 2016: 38_616.0, 2025: 47_100.0}
 
 
 @pytest.fixture(scope="module")
@@ -100,16 +100,44 @@ def test_l_accouchement_d_une_autre_annee_ne_donne_rien_a_celle_ci(simulateur):
 
 def test_avant_le_1er_mars_2012_les_cent_points_ne_sont_pas_plafonnes(simulateur):
     """Une libérale née en 1945, à deux plafonds en 2005, l'année de son
-    accouchement, partie en 2010 : 450 + 100 × 1,15 / 4,15 = 477,7 points, et
-    les cent entiers, la pension prenant effet avant le décret de 2012."""
+    accouchement : 450 + 100 × 1,15 / 4,15 = 477,7 points, et les cent
+    entiers, l'accouchement précédant le 1er mars 2012."""
     attendu = 450 + 100 * 1.15 / 4.15 + 100
     assert _points(simulateur, 2005, 2.0, ["2005-05"], naissance=1945, liquidation=65) \
         == pytest.approx(attendu, abs=1e-6)
 
 
-def test_depuis_le_1er_mars_2012_le_plafond_de_550_vaut_aussi_pour_2010(simulateur):
-    """La même année 2010 à deux plafonds, pour une pension qui prend effet en
-    2027 : 450 + 100 × 1,15 / 4,15 = 477,7 points, portés à 550 et non à 577,7
-    (lecture du dossier : le plafond suit la date d'effet de la pension)."""
+def test_une_naissance_d_avant_mars_2012_garde_ses_cent_points_pour_une_pension_de_2027(
+        simulateur):
+    """L'année 2010 à deux plafonds, pour une pension qui prend effet en
+    2027 : 450 + 100 × 1,15 / 4,15 = 477,7 points, et les cent entiers, le
+    plafond de 2012 suivant la date de l'accouchement (lecture retenue,
+    déclarée : les points s'acquièrent l'année où ils sont inscrits)."""
+    attendu = 450 + 100 * 1.15 / 4.15 + 100
     assert _points(simulateur, 2010, 2.0, ["2010-05"], naissance=1960) \
+        == pytest.approx(attendu, abs=1e-6)
+
+
+def test_en_2012_le_plafond_vaut_pour_l_accouchement_du_1er_mars(simulateur):
+    """2012 à deux plafonds : 477,7 points de cotisation. Né en février, cent
+    points entiers ; né en mars ou en avril, depuis l'entrée en vigueur du
+    décret, portés à 550."""
+    cotisation = 450 + 100 * 1.15 / 4.15
+    assert _points(simulateur, 2012, 2.0, ["2012-02"], naissance=1960) \
+        == pytest.approx(cotisation + 100, abs=1e-6)
+    assert _points(simulateur, 2012, 2.0, ["2012-03"], naissance=1960) \
+        == pytest.approx(550.0, abs=1e-6)
+    assert _points(simulateur, 2012, 2.0, ["2012-04"], naissance=1960) \
+        == pytest.approx(550.0, abs=1e-6)
+
+
+def test_en_2012_le_second_trimestre_compte_les_points_du_premier(simulateur):
+    """Février et novembre 2012. À deux plafonds : 477,7 + 100 (février, sans
+    plafond) + 0 (novembre, 550 déjà dépassés). À 0,75 plafond :
+    450 × 0,75 / 0,85 = 397,06 ; + 100 ; novembre, le moindre de 100 et de
+    550 − 497,06 : 550."""
+    cotisation = 450 + 100 * 1.15 / 4.15
+    assert _points(simulateur, 2012, 2.0, ["2012-02", "2012-11"], naissance=1960) \
+        == pytest.approx(cotisation + 100, abs=1e-6)
+    assert _points(simulateur, 2012, 0.75, ["2012-02", "2012-11"], naissance=1960) \
         == pytest.approx(550.0, abs=1e-6)

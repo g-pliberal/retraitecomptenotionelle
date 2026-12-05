@@ -27585,13 +27585,13 @@ null
 ]
 },
 "cnavpl_points_d_accouchement":{
-"dates_qui_decident":["liquidation.date_effet"],
+"dates_qui_decident":["enfant.naissance"],
 "id":"cnavpl_points_d_accouchement",
 "versions":[
-{"bornes":{"liquidation.date_effet":[null,"2004-01-01"]},"exception_de":null,"id":"avant_2004","parametres":{"plafonds_par_annee":[],"points_par_accouchement":0,"premiere_annee":2004},"texte":"LEGIARTI000006743784"},
-{"bornes":{"liquidation.date_effet":["2004-01-01","2012-03-01"]},"exception_de":null,"id":"points_de_2004","parametres":{"plafonds_par_annee":[],"points_par_accouchement":100,"premiere_annee":2004},"texte":"LEGIARTI000006743785"},
-{"bornes":{"liquidation.date_effet":["2012-03-01","2024-07-07"]},"exception_de":null,"id":"plafond_de_2012","parametres":{"plafonds_par_annee":[{"depuis":2004,"points":550}],"points_par_accouchement":100,"premiere_annee":2004},"texte":"JORFARTI000025241767"},
-{"bornes":{"liquidation.date_effet":["2024-07-07",null]},"exception_de":null,"id":"plafond_de_2025","parametres":{"plafonds_par_annee":[{"depuis":2004,"points":550},{"depuis":2025,"points":582}],"points_par_accouchement":100,"premiere_annee":2004},"texte":"LEGIARTI000049904642"}
+{"bornes":{"enfant.naissance":[null,"2004-01-01"]},"exception_de":null,"id":"avant_2004","parametres":{"plafonds_par_annee":[],"points_par_accouchement":0,"premiere_annee":2004},"texte":"LEGIARTI000006743784"},
+{"bornes":{"enfant.naissance":["2004-01-01","2012-03-01"]},"exception_de":null,"id":"points_de_2004","parametres":{"plafonds_par_annee":[],"points_par_accouchement":100,"premiere_annee":2004},"texte":"LEGIARTI000006743785"},
+{"bornes":{"enfant.naissance":["2012-03-01","2024-07-07"]},"exception_de":null,"id":"plafond_de_2012","parametres":{"plafonds_par_annee":[{"depuis":2004,"points":550}],"points_par_accouchement":100,"premiere_annee":2004},"texte":"JORFARTI000025241767"},
+{"bornes":{"enfant.naissance":["2024-07-07",null]},"exception_de":null,"id":"plafond_de_2025","parametres":{"plafonds_par_annee":[{"depuis":2004,"points":550},{"depuis":2025,"points":582}],"points_par_accouchement":100,"premiere_annee":2004},"texte":"LEGIARTI000049904642"}
 ]
 },
 "coefficient_anticipation_ircantec":{
@@ -36706,7 +36706,7 @@ null
 "fermeture":1967,
 "gestionnaires":["caisse_cci_roubaix"],
 "integre_dans":"regime_general",
-"manque":"La rente garantie de l'affilié non liquidé en 1998 est servie : 62 150 F pour cent cinquante trimestres, en cent-cinquantièmes au-dessous, sans décote, revalorisée comme les pensions du régime général, à côté de la pension de droit commun. Manquent : le règlement du régime spécial, d'où se tirent la pension d'avant 1998 (supposée égale à la rente) et le complément de l'Arrco et de l'Agirc qui la refait depuis (non servi) ; le remplacement, à l'échéance du 1er janvier 1998, de la pension du pensionné de 1997 par la rente immédiate ; la durée de date à date de la rente (décret n° 98-183, art. 5, 1°), comptée ici par trimestres civils. La fiche `cci_roubaix_transfert_1998` décrit les rentes, version par version.",
+"manque":"La rente garantie de l'affilié non liquidé en 1998 est servie : 62 150 F pour cent cinquante trimestres, en cent-cinquantièmes au-dessous, sans décote, revalorisée comme les pensions du régime général, à côté de la pension de droit commun. Manquent : le règlement du régime spécial, d'où se tirent la pension d'avant 1998 (supposée égale à la rente) et le complément de l'Arrco et de l'Agirc qui la refait depuis (non servi) ; la durée de date à date de la rente (décret n° 98-183, art. 5, 1°), comptée ici par trimestres civils. La fiche `cci_roubaix_transfert_1998` décrit les rentes, version par version.",
 "nom":"Régime spécial de retraite de l'ancienne chambre de commerce et d'industrie de Roubaix",
 "population":"Employés de l'ancienne CCI de Roubaix recrutés avant 1967, jusqu'en 1997",
 "raison_hors_champ":"",
