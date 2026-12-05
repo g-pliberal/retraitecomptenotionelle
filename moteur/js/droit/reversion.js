@@ -362,15 +362,23 @@ export function moisDeMariage(debut, fin) {
 /**
  * La part du conjoint survivant dans la réversion d'un régime : la durée de son
  * mariage, jusqu'au décès, rapportée à celle de tous les mariages dont les
- * conjoints y ont droit — les précédents que `admis` retient. Voir
- * `_part_du_survivant` du Python.
+ * conjoints y ont droit — les précédents que `admis` retient. Quand la version
+ * le dit (`partage: parts_egales`), une part égale à chacun, quelle que soit la
+ * durée des mariages : aux ouvriers de l'État avant 1979, « la pension est
+ * divisée en parts égales entre la veuve et la femme divorcée » (décret
+ * n° 65-836, article 19, II, de 1965).
  */
-function partDuSurvivant(carriere, conjoint, deces, admis) {
+function partDuSurvivant(carriere, conjoint, deces, admis, partage) {
   let autres = 0;
+  let admises = 0;
   for (const ex of carriere.exConjoints) {
     if (admis(ex)) {
       autres += moisDeMariage(ex.mariage, ex.divorce);
+      admises += 1;
     }
+  }
+  if (partage === "parts_egales") {
+    return 1.0 / (1 + admises);
   }
   if (!autres) {
     return 1.0;
@@ -2217,7 +2225,8 @@ export function reversion(moteur, pensions, carriere, annee, decesSuppose = null
     // La part du survivant, partagée avec les précédents conjoints au prorata
     // des mariages, et la ligne arrêtée par son union nouvelle.
     const part = entiereAuConjoint(parametres, carriere, conjoint) ? 1.0
-      : partDuSurvivant(carriere, conjoint, deces, admisAilleurs(parametres, deces));
+      : partDuSurvivant(carriere, conjoint, deces, admisAilleurs(parametres, deces),
+        parametres.partage);
     if (MOITIE_SOUS_CONDITION_DE_MARIAGE.includes(fiche.id)) {
       const servie = mariageSuffit(parametres, conjoint, deces, depart, enfants);
       const montant = servie ? taux * base * part : 0.0;

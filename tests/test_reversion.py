@@ -839,6 +839,35 @@ def test_le_fspoeie_reverse_sous_la_condition_de_mariage_de_l_article_26(
     assert ligne[2:4] == ((10000.0, "servie") if servie else (0.0, "mariage"))
 
 
+@pytest.mark.parametrize("deces, remariage, part, version", [
+    # Sous le texte de 1965, la veuve et l'ex-épouse se partagent la pension
+    # par moitié, quelle que soit la durée des mariages (article 19, II).
+    ("1966-06-10", None, 0.5, "avant_1979"),
+    # L'ex-épouse remariée avant le décès n'a rien : tout à la veuve.
+    ("1966-06-10", "1960-01", 1.0, "avant_1979"),
+    # Depuis 1979, le prorata des mariages : 288 mois sur 288 + 300.
+    ("1980-06-10", None, 288 / 588, "veuves_1979"),
+])
+def test_le_fspoeie_partage_par_moitie_avec_l_ex_epouse_avant_1979(
+        simulateur, deces, remariage, part, version):
+    """Décret n° 65-836 dans sa rédaction de 1965 (Journal officiel du 2
+    octobre 1965, p. 8750), article 19, II : « Lorsque, au décès du mari, il
+    existe une veuve ayant droit à la pension [...] et une femme divorcée à son
+    profit exclusif, la pension est divisée en parts égales entre la veuve et
+    la femme divorcée, sauf renonciation volontaire de cette dernière ou
+    remariage de sa part avant le décès de son premier mari. » Une pension de
+    20 000 : 10 000 de réversion, 5 000 à la veuve. Ouvrier parti en 1960,
+    marié en 1956 ; l'ex-épouse, mariée de 1925 à 1950."""
+    carriere = _carriere(simulateur, 1900, 60.0, "1915", deces, mariage="1956-06",
+                         ex_conjoints=({"naissance": "1902", "mariage": "1925-06",
+                                        "divorce": "1950-06", "remariage": remariage},))
+    ligne, = reversion(simulateur.scenario_actuel, [("fspoeie", 20000.0, HAUTE)],
+                       carriere, int(deces[:4])).regimes
+    assert (ligne.version, ligne.motif) == (version, "servie")
+    assert ligne.part == pytest.approx(part)
+    assert ligne.montant == pytest.approx(0.50 * 20000.0 * part)
+
+
 @pytest.mark.parametrize("mariage, deces, servie", [
     # Marié avant le départ, en 2012 : aucune condition.
     ("2009-12", "2013-02-10", True),

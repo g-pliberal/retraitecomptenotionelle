@@ -31,27 +31,27 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o�
 - Citées dans le code par leur identifiant : **190 sur 362**. Le lien entre une règle et le code qui l'applique n'existe pas encore pour les autres.
 - Désignées par les interrupteurs des fichiers de régime : **73 sur 362**, par 1 123 renvois ; chacune déclare la valeur que le moteur lit (`code.interrupteurs`) et dit ce qu'il en fait.
 - Mûres, sans rien qui manque à leur contrat : **270 sur 362**. Une fiche tirée d'un registre ne sait pas encore son domaine, ses régimes, son étape ni ses versions : ce qui lui manque est à faire (section 3).
-- Découpées en versions : **301 sur 362**, soit 1533 versions, dont 218 supposées ; le partage des versions se contrôle sur chacune.
+- Découpées en versions : **301 sur 362**, soit 1534 versions, dont 218 supposées ; le partage des versions se contrôle sur chacune.
 - Réformes du calendrier : 139, dont 18 déclarées non appliquées.
 
 **La carte de justesse** (`src/retraite_notionnelle/noyau/justesse.py`, action 194). L'état de la carte des règles, ci-dessus, est un mot que la fiche déclare ; celui-ci se calcule depuis les preuves, et personne ne l'écrit. Une partie est une règle sur une période : une version de fiche, ou la fiche entière tant qu'elle n'est pas découpée. Elle est prouvée quand son texte est lu avec sa trace et qu'une grille indépendante — des valeurs attendues posées depuis le seul texte, sans lire le code, sur chaque seuil de la règle — est verte ; un exemple officiel, un autre moteur ou le simulateur d'une caisse en sont des témoins, qui ne prouvent pas seuls.
 
-**22 parties prouvées sur 1594**, dont 10 avec témoin et 12 au texte seul. 34 fausses (section 2), 1020 approchées, 398 non vérifiées, 120 hors champ. Un cliquet tient les parties prouvées (`tests/cliquets_de_justesse/prouvees.yaml`) : aucune ne recule sans le dire.
+**22 parties prouvées sur 1595**, dont 10 avec témoin et 12 au texte seul. 34 fausses (section 2), 1021 approchées, 398 non vérifiées, 120 hors champ. Un cliquet tient les parties prouvées (`tests/cliquets_de_justesse/prouvees.yaml`) : aucune ne recule sans le dire.
 
 | Famille de régimes | Parties | Prouvées | Fausses | Approchées | Non vérifiées | Hors champ | Texte tracé | Témoignées par un exemple officiel |
 |---|---|---|---|---|---|---|---|---|
 | salariés du privé, régimes de base | 441 | 22 | 6 | 240 | 94 | 79 | 216 | 49 |
 | salariés du privé, complémentaires | 206 | 13 | 1 | 134 | 53 | 5 | 81 | 24 |
-| fonction publique | 324 | 13 | 17 | 183 | 93 | 18 | 142 | 37 |
+| fonction publique | 325 | 13 | 17 | 184 | 93 | 18 | 143 | 37 |
 | artisans, commerçants et autres non-salariés | 262 | 20 | 9 | 155 | 58 | 20 | 103 | 46 |
 | régimes agricoles | 292 | 22 | 6 | 179 | 72 | 13 | 130 | 49 |
 | libéraux et avocats | 349 | 13 | 0 | 247 | 66 | 23 | 154 | 33 |
 | régimes spéciaux | 549 | 22 | 2 | 349 | 160 | 16 | 330 | 34 |
 | retraite additionnelle, en capitalisation | 40 | 5 | 3 | 11 | 10 | 11 | 9 | 13 |
 | sans famille | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
-| toute la carte | 1594 | 22 | 34 | 1020 | 398 | 120 | 836 | 98 |
+| toute la carte | 1595 | 22 | 34 | 1021 | 398 | 120 | 837 | 98 |
 
-Une partie compte dans chaque famille de ses régimes, et une fois dans le total. Parmi les 1594 parties, 218 sont des versions supposées, qu'aucune grille ne peut prouver tant que leur texte n'est pas retrouvé ; 56 ont un exemple officiel que leur fiche cite sans dire pour quelle version, et qui ne témoigne donc pour aucune. Les confrontations aux autres moteurs que 43 fiches racontent en prose ne valent pas témoin : rien n'y dit, cas par cas, ce qui concorde. La carte ne connaît encore que les règles : les barèmes, les régimes de bout en bout, les cas types et les totaux n'y ont pas leurs preuves (section 4).
+Une partie compte dans chaque famille de ses régimes, et une fois dans le total. Parmi les 1595 parties, 218 sont des versions supposées, qu'aucune grille ne peut prouver tant que leur texte n'est pas retrouvé ; 56 ont un exemple officiel que leur fiche cite sans dire pour quelle version, et qui ne témoigne donc pour aucune. Les confrontations aux autres moteurs que 43 fiches racontent en prose ne valent pas témoin : rien n'y dit, cas par cas, ce qui concorde. La carte ne connaît encore que les règles : les barèmes, les régimes de bout en bout, les cas types et les totaux n'y ont pas leurs preuves (section 4).
 
 **Un autre moteur, quantité par quantité.** TRAJECTOiRE (3.3.2) rejoue 85 carrières (`tests/temoins/trajectoire_3/ecarts.json`, `scripts/confronter_trajectoire.py`) : **529 quantités sur 818** concordent. Un écart n'est pas une erreur du dépôt, seul le texte tranche ; il dit où relire. Chaque cas est une carrière entière, que rien ne rattache encore à une règle : ce tableau ne change l'état d'aucune partie.
 
@@ -244,7 +244,7 @@ Et 44 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
 | `assurance_volontaire_parent_charge_de_famille` | pas_encore_modelisee | Non portée par le modèle : le parent au foyer qui adhère n'a rien à son compte. |
 | `assurance_volontaire_parent_charge_de_famille_assiette` | pas_encore_modelisee | Non portée par le modèle, faute de l'assurance du parent chargé de famille : l'assiette de son trimestre, 507 heures de SMIC, soit 6 094 €… |
 | `assurance_volontaire_tierce_personne` | pas_encore_modelisee | Non portée par le modèle : l'aidant bénévole d'un proche invalide n'a rien à son compte. |
-| `atc_icna_complement_individuel` | pas_encore_modelisee | pour le cas 6 (radié par limite d'âge en 2025 avec 156 trimestres sur 167), 4 639,42 € par an pendant treize ans, 60 312,44 € en tout, que… |
+| `atc_icna_complement_individuel` | pas_encore_modelisee | pour le cas 6 (radié par limite d'âge en 2025 avec 156 trimestres sur 167), 5 021,38 € par an pendant treize ans, 65 277,92 € en tout, que… |
 | `cavp_capitalisation` | pas_encore_modelisee | Le modèle ne porte pas ce volet : ni au scénario 1, ni au compte notionnel, qui ne reçoit que la part répartie (`hors_repartition`, comme l… |
 | `cavp_capitalisation_rente` | pas_encore_modelisee | Le modèle ne porte pas ce volet : la rente que la part capitalisée achète n'est ni au scénario 1, ni au compte notionnel. |
 | `credit_foncier_transfert_1989` | pas_encore_modelisee | Les anciens agents du Crédit foncier entrés avant 1989, nés avant 1929 pour les pensionnés et jusqu'aux générations des années 1960 pour le… |

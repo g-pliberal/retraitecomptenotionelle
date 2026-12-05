@@ -5,8 +5,8 @@ intitule: >-
   industriels de l'État (décret n° 2004-1056, articles 25 à 32 ; avant 2004, décret
   n° 65-836, articles 16 à 21) : 50 % de la pension obtenue par l'ouvrier ou qu'il
   aurait pu obtenir au jour de son décès, sans condition d'âge ni de ressources, sous
-  condition d'antériorité ou de durée du mariage ; partagée entre conjoints au prorata
-  des mariages ; perdue au remariage ou au concubinage notoire.
+  condition d'antériorité ou de durée du mariage ; partagée entre conjoints par moitié
+  avant 1979, au prorata des mariages depuis ; perdue au remariage ou au concubinage notoire.
 domaine: reversion
 regimes:
 - fspoeie
@@ -19,7 +19,7 @@ lit:
   condition d'antériorité de l'article 26
 - les enfants issus du mariage
 - les précédents conjoints de l'ouvrier, leur mariage, leur divorce et leur remariage,
-  que le partage au prorata des mariages lit ; une nouvelle union du survivant, qui
+  que le partage par moitié, puis au prorata des mariages, lit ; une nouvelle union du survivant, qui
   éteint le droit (article 32)
 - la pension du défunt, servie ou qu'il aurait pu obtenir au jour de son décès
 ecrit:
@@ -27,8 +27,8 @@ ecrit:
 dates_qui_decident:
 - liquidation.date_effet
 # Les versions forment un partage de la date d'effet de la réversion (§ 4.1) : la
-# veuve seule, puis, depuis le 5 janvier 1979, le veuf sous réserves (article 21 du
-# décret de 1965), et les conjoints depuis le 1er janvier 2004. Le moteur les lit
+# veuve, avec la femme divorcée par parts égales (partage: parts_egales), puis,
+# depuis le 5 janvier 1979, le veuf sous réserves (article 21 du décret de 1965), et les conjoints depuis le 1er janvier 2004. Le moteur les lit
 # par la branche de la fonction publique (MOITIE_SOUS_CONDITION_DE_MARIAGE, dans
 # droit/reversion.js) : le taux, et la condition de mariage. Le texte est le
 # jumeau de L. 38, L. 39 et L. 43 à L. 46 du code des pensions, mot pour mot sur ce
@@ -36,26 +36,69 @@ dates_qui_decident:
 # nomme pas les ouvriers de l'État, qui restaient sans réversion.
 versions:
 - id: avant_1979
-  statut: supposee
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000850216, reference: "décret n° 65-836 du 24 septembre 1965, Journal officiel n° 229 du 2 octobre 1965, p. 8749-8750, fac-similé JORF_19651002_229.pdf du dossier du projet", article: "articles 16, 19, 20 et 32", publie_le: 1965-10-02, lu_le: 2026-12-05}
   hypothese: >-
-    l'article 16 du décret n° 65-836 n'est dans l'index LEGI qu'à partir de sa
-    rédaction du 1er janvier 1982, l'article 19 de celle du 5 janvier 1979 ; on prête
-    aux réversions d'avant la règle de 1982, sans partage avec l'ex-épouse
-  fiabilite: moyenne
+    le texte de 1965 vaut aussi pour les réversions d'avant le 1er décembre 1964,
+    que l'article 32 laisse à la loi du 2 août 1949, non lue ; la femme divorcée que
+    la saisie déclare est présumée l'avoir été à son profit exclusif, seule à avoir
+    droit (article 19, I) ; le décret n° 67-726, publié le 30 août 1967, est présumé
+    en vigueur le surlendemain
   bornes:
-    liquidation.date_effet: [null, 1979-01-05]
+    liquidation.date_effet: [null, 1967-09-01]
   contenu:
-    droit: 50 % de la pension obtenue par le mari ou qu'il aurait pu obtenir
-    beneficiaire: la veuve
+    droit: >-
+      « Les veuves des tributaires de la présente loi ont droit à une pension égale à
+      50 p. 100 de la pension obtenue par le mari ou qu'il aurait pu obtenir au jour
+      de son décès » (article 16, I, p. 8749)
+    beneficiaire: la veuve ; la femme divorcée à son profit exclusif (article 19, I)
+    conditions: >-
+      deux ans de services depuis le mariage jusqu'à la radiation des contrôles, sauf
+      enfant issu du mariage (article 16, III) ; nonobstant, un enfant issu du mariage
+      ou quatre ans de mariage (article 16, IV) ; « Lorsque, au décès du mari, il
+      existe une veuve ayant droit à la pension définie au premier alinéa de l'article
+      16 et une femme divorcée à son profit exclusif, la pension est divisée en parts
+      égales entre la veuve et la femme divorcée, sauf renonciation volontaire de
+      cette dernière ou remariage de sa part avant le décès de son premier mari »
+      (article 19, II) ; la perte du droit au remariage ou au concubinage notoire
+      (article 20)
     parametres:
       taux: 0.50
-      ex_conjoints: aucun
+      ex_conjoints: non_remaries
+      partage: parts_egales
       beneficiaire: veuve
       mariage_services_minimum_annees: 2
       mariage_minimum_annees: 4
       age_minimum: null
       perte_au_remariage: [mariage, concubinage]
       fiabilite: moyenne
+  exemples: aucun trouvé
+- id: partage_1967
+  statut: supposee
+  hypothese: >-
+    le décret n° 67-726 du 23 août 1967 (JORFTEXT000000513906, « modification du
+    premier alinéa du paragraphe II de l'art. 19 », la répartition entre la veuve et
+    la femme divorcée) et le décret n° 76-96 du 28 janvier 1976 (JORFTEXT000000307096,
+    articles 19 et 21) ne sont lus nulle part : ni l'index JORF, qui n'en a que le
+    titre, ni les fac-similés du projet ; on garde le partage par moitié de 1965,
+    lecture retenue à la question 126 du lot du 4 décembre
+  fiabilite: faible
+  bornes:
+    liquidation.date_effet: [1967-09-01, 1979-01-05]
+  contenu:
+    droit: 50 % de la pension obtenue par le mari ou qu'il aurait pu obtenir
+    beneficiaire: la veuve ; la femme divorcée à son profit exclusif
+    parametres:
+      taux: 0.50
+      ex_conjoints: non_remaries
+      partage: parts_egales
+      beneficiaire: veuve
+      mariage_services_minimum_annees: 2
+      mariage_minimum_annees: 4
+      age_minimum: null
+      perte_au_remariage: [mariage, concubinage]
+      fiabilite: estimee
   exemples: aucun trouvé
 - id: veuves_1979
   statut: lue
@@ -136,11 +179,20 @@ versions:
       fiabilite: haute
   exemples: aucun trouvé
 approximations:
-- version: [avant_1979, veuves_1979]
+- version: [avant_1979, partage_1967]
+  ecart: >-
+    les parts égales de l'article 19, II, entre « la veuve et la femme divorcée »,
+    au singulier, se donnent aussi à plusieurs femmes divorcées, une part chacune, et
+    au veuf d'une ouvrière quand le défunt a un précédent conjoint, que le texte ne
+    nomme pas
+  effet: non mesuré
+- version: [avant_1979, partage_1967, veuves_1979]
   ecart: >-
     le veuf d'une ouvrière reçoit la moitié de sa pension comme la veuve : ni le
     report à l'âge minimal de jouissance ni le plafond de l'article 21 ne sont
-    appliqués, et, avant 1979, le texte ne lui donnait rien
+    appliqués ; dans la rédaction de 1965, le texte ne le servait que s'il était
+    atteint d'une infirmité ou d'une maladie incurable le rendant définitivement
+    incapable de travailler, sous un plafond et sans cumul (article 21)
   effet: non mesuré
 - ecart: >-
     le minimum qui porte la réversion à l'allocation aux vieux travailleurs salariés
@@ -158,7 +210,8 @@ approximations:
     (article 29) ne sont pas portés ; les montants sont ceux de l'année du décès
   effet: non mesuré
 - ecart: >-
-    le partage au prorata des mariages lit les précédents conjoints que la saisie
+    le partage, par moitié avant 1979, au prorata des mariages depuis, lit les
+    précédents conjoints que la saisie
     déclare, deux au plus, non remariés au décès, sans leur opposer la condition de
     l'article 26 ; le remariage ou le concubinage notoire du survivant éteint la
     réversion au mois qui le suit, et ce qu'il recouvre quand cette union cesse
@@ -174,8 +227,8 @@ presomptions:
     la condition d'antériorité du mariage de l'article 26, quand sa date n'est pas
     déclarée
   conjoint_de_l_autre_sexe: >-
-    la veuve, seule bénéficiaire avant 1979, puis sous réserves avant 2004, quand le
-    sexe du conjoint n'est pas dit
+    la veuve, quand le sexe du conjoint n'est pas dit : seule servie sans réserve
+    avant 2004, le veuf ne l'étant que sous celles de l'article 21
   deces_apres_le_depart: >-
     la réversion que la page montre sans décès déclaré, pour un décès supposé juste
     après le départ, ou cette année pour qui est déjà parti
@@ -184,15 +237,29 @@ sources:
   prochaine_relecture: 2027-03-31
   a_relire:
   - >-
-    Les rédactions de l'article 16 du décret n° 65-836 d'avant le 1er janvier 1982,
-    et de l'article 19 d'avant le 5 janvier 1979, que l'index LEGI ne porte pas : la
-    version avant_1979 leur prête la règle lue.
+    Le décret n° 67-726 du 23 août 1967 (JO du 30 août 1967), qui récrit le partage
+    entre la veuve et la femme divorcée (article 19, II, premier alinéa), et le décret
+    n° 76-96 du 28 janvier 1976 (JO du 31 janvier 1976), articles 19 et 21 : leurs
+    fac-similés manquent au projet, et la version partage_1967 leur prête le partage
+    par moitié de 1965.
+  - >-
+    La rédaction de l'article 16 du décret n° 65-836 entre 1979 et le 1er janvier
+    1982, que l'index LEGI ne porte pas : la version veuves_1979 lui prête celle de
+    1965, mot pour mot sur ce que le moteur en lit.
   - >-
     La loi de finances pour 2026 (article 205) porte au niveau de l'ASPA le minimum de
     la réversion du code des pensions (L. 38) ; le décret n° 2004-1056, article 25,
     III, n'a dans l'index aucune rédaction postérieure au 26 juin 2014. Relire s'il
     est modifié, et le guide de la Caisse des dépôts sur la réversion du FSPOEIE.
   lectures:
+  - type: jorf
+    reference: >-
+      décret n° 65-836 du 24 septembre 1965, Journal officiel n° 229 du 2 octobre
+      1965, p. 8749-8750 (fac-similé JORF_19651002_229.pdf du dossier du projet),
+      articles 16, 19, 20, 21 et 32 : « la pension est divisée en parts égales entre
+      la veuve et la femme divorcée » (article 19, II) ; applicable aux droits
+      ouverts à partir du 1er décembre 1964 (article 32)
+    date: 1965-10-02
   - type: legifrance
     reference: >-
       décret n° 2004-1056, articles 25 (LEGIARTI000006781501, 029134298), 26
@@ -225,13 +292,20 @@ code:
     MOITIE_SOUS_CONDITION_DE_MARIAGE, mariageSuffit, partDuSurvivant, admisAilleurs,
     jusquAuRemariage
   parametres: >-
-    contenu.parametres de chaque version : taux, ex_conjoints, beneficiaire,
+    contenu.parametres de chaque version : taux, ex_conjoints, partage, beneficiaire,
     mariage_services_minimum_annees, mariage_minimum_annees, age_minimum, fiabilite,
     perte_au_remariage
   tests: [tests/test_reversion.py]
   moteur: >-
     Reversions lit les versions de cette fiche. Le paquet du site porte ses versions.
 historique:
+- >-
+  2026-12-05 — la version avant_1979 est lue au Journal officiel du 2 octobre 1965
+  (décret n° 65-836, articles 16, 19 et 20) : la veuve et la femme divorcée à son
+  profit exclusif, non remariée, se partagent la pension en parts égales (article
+  19, II), là où le modèle donnait tout à la veuve. Le décret n° 67-726, qui récrit
+  ce partage, n'est pas lu : la version partage_1967 garde la moitié jusqu'en 1979,
+  supposée (question 126 du lot du 4 décembre).
 - >-
   2026-11-21 — la fiche naît : le moteur rangeait le FSPOEIE avec la fonction publique
   (REGIMES_CODE_DES_PENSIONS), mais aucune fiche de réversion ne le nommait, et sa
@@ -240,4 +314,5 @@ historique:
 effet: >-
   Tout conjoint, ou ex-conjoint, d'un ouvrier de l'État qui décède : la moitié de sa
   pension, sans âge ni ressources, dès que le mariage remplit la condition de
-  l'article 26, partagée avec les précédents conjoints non remariés.
+  l'article 26, partagée avec les précédents conjoints non remariés : par moitié
+  avant 1979, au prorata des mariages depuis.
