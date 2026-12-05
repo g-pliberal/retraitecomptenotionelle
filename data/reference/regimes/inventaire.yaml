@@ -3495,12 +3495,35 @@ inventaire:
     - {reference: "statuts du régime complémentaire de la CPRN (arrêtés d'approbation)",
       id: null}
     manque: >-
-      La section B, par classes, n'est pas modélisée : ses bornes ne sont publiées nulle
-      part, mais le décret n° 2026-418 en écrit la règle — huit classes d'environ un
-      huitième des notaires en activité chacune — et la caisse la grille des montants,
-      k fois la classe 1 pour 10 k points. Les versions de 1983, 2005 et 2014 de l'article
-      2 du décret n° 49-578 datent la section C à 4,5 % des produits de l'office, mais
-      rien n'est consolidé avant 1983 ; les statuts d'avant 2014 ne sont pas dans l'index.
+      La section B, par classes, est la fiche cprn_section_b, servie au plancher. La
+      section C est assise sur le revenu de l'année même, et non sur la moyenne des
+      produits des exercices N-4 à N-2 dans la limite de trois fois celle du notariat.
+      Les versions de 1983, 2005 et 2014 de l'article 2 du décret n° 49-578 datent la
+      section C à 4,5 % des produits de l'office, mais rien n'est consolidé avant 1983
+      ; les statuts d'avant 2014 ne sont pas dans l'index.
+
+  - code: cprn_section_b
+    nom: Complémentaire des notaires (CPRN), section B
+    famille: liberal
+    population: Notaires
+    creation: 1962
+    fermeture: null
+    extinction: null
+    succede_a: []
+    integre_dans: null
+    gestionnaire: cprn
+    couverture: partiel
+    statuts: [notaire]
+    textes:
+    - {reference: "décret n° 49-578 du 22 avril 1949, article 2 (classes de la section\
+        \ B)", id: LEGIARTI000054168089}
+    manque: >-
+      Depuis 2014, la classe suit les produits de l'office, rangés par des bornes que
+      le conseil d'administration fixe sans les publier : le modèle s'en tient à la
+      classe 1, sûre les six premières années, plancher au-delà. Avant 2014, la classe
+      est un choix, que le modèle ne prête pas : il sert la classe d'office. Les montants
+      d'avant 2002, les valeurs de service d'avant 2004 et les coefficients d'âge de
+      la cotisation du notaire assermenté avant 2014 ne sont pas lus.
 
   - code: crea
     nom: >-
