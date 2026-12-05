@@ -37,7 +37,10 @@ propriétaire, demandé avant (action 163). En avance sur `main`, il pousse
 tout ce qui est commité, à chaque fin de tour : ne commiter qu'au vert. Qui
 attend son tour retient d'abord (`pousser.sh --retenir "<raison>"`), commite,
 puis publie par `--lever` ; une retenue meurt avec le conteneur : finir sans
-lever, c'est déposer son patch dans les fichiers du projet. À la main, hors
+lever, c'est pousser son travail sur une branche `attente/<sujet>`, jamais
+déposer un patch dans les fichiers du projet, qui ne gardent que des sources
+et des notes courtes (où va chaque chose : `sources/LISEZ-MOI.md` du dossier
+du projet). À la main, hors
 retenue : `git fetch origin`, `git merge --ff-only origin/main`, `git push
 origin HEAD:main` ; avance rapide refusée : comprendre la divergence d'abord.
 
