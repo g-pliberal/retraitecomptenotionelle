@@ -1622,6 +1622,14 @@ class DecoteFonctionPublique:
         return self._table[applicable]
 
 
+class DecoteOuvriersEtat(DecoteFonctionPublique):
+    """Barème de décote des ouvriers de l'État : article 50, III du décret
+    n° 2004-1056, le tableau de la loi de 2003 à une ligne près — 0,325 % en
+    2008, là où la loi écrit 0,375 %."""
+
+    FICHIER = "decote_ouvriers_etat.csv"
+
+
 class DecoteRegimesSpeciaux(DecoteFonctionPublique):
     """Barème de décote des régimes spéciaux, réforme de 2008.
 

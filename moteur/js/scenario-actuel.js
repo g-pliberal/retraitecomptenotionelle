@@ -105,6 +105,9 @@ export class ScenarioActuel {
     this.minimumDeMayotte = new MinimumContributif(
       { minimum_contributif: paquet.minimum_de_mayotte ?? {} }, macro);
     this.decoteFonctionPublique = new DecoteFonctionPublique(paquet);
+    // Celle des ouvriers de l'État : le décret n° 2004-1056 écrit 0,325 % en
+    // 2008, là où la loi de 2003 écrit 0,375 % (`decote_ouvriers_etat.csv`).
+    this.decoteOuvriersEtat = new DecoteFonctionPublique(paquet, "decote_ouvriers_etat");
     this.decoteRegimesSpeciaux = new DecoteRegimesSpeciaux(paquet);
     // Sa référence suit les revalorisations des pensions civiles (L. 17, L. 16).
     this.minimumGaranti = new MinimumGaranti(paquet, macro, new RevalorisationsPensions(paquet));

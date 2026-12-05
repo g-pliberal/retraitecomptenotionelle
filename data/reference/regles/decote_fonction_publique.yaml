@@ -20,6 +20,13 @@ sources:
       d'État, 2 février 2010, n° 311495, qui écarte la décote de la pension que
       l'arrondi de R. 26 porte au pourcentage maximum
     date: 2026-08-01
+  - type: legifrance
+    reference: >-
+      Décret n° 2004-1056, article 50, III, versions du 5 octobre 2004 et du
+      1er juillet 2011, lues dans l'index LEGI : le tableau des ouvriers de l'État est celui de la loi, sauf 2008,
+      « 0,325 % » au lieu de 0,375 %, jamais rectifié ; appliqué tel qu'écrit, ce que
+      le fonds a servi étant demandé à la Caisse des dépôts
+    date: 2026-12-05
   - type: service_public
     reference: fiche F20349
     date: 2026-01-01
@@ -59,7 +66,8 @@ code:
     regimes/cnracl.yaml,
     regimes/fonction_publique_etat.yaml, regimes/fspoeie.yaml : age_taux_plein,
     age_ouverture, duree_requise_trimestres ; legislation/decote_fonction_publique.csv :
+    trimestres_avant_limite, coefficient ; legislation/decote_ouvriers_etat.csv :
     trimestres_avant_limite, coefficient
-  tests: [tests/test_simulateur.py, tests/test_oracle.py,
+  tests: [tests/test_simulateur.py, tests/test_fspoeie_decote_2008.py, tests/test_oracle.py,
     tests/test_oracle_categorie_active.py, tests/test_decompte_des_services.py,
     tests/js/moteur.test.js, tests/temoins/simulations.json]

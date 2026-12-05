@@ -1,0 +1,39 @@
+# Décote des ouvriers de l'État — décret n° 2004-1056, article 50, III
+# ---------------------------------------------------------------------
+# source_id: legifrance_textes
+#
+# Le fonds spécial des ouvriers des établissements industriels de l'État n'a
+# pas la loi du 21 août 2003 pour texte, mais le décret qui la transpose : le
+# décret n° 2004-1056 du 5 octobre 2004. Son article 50, III porte le même
+# tableau que l'article 66, III de la loi (`decote_fonction_publique.csv`),
+# lu de même à « l'année au cours de laquelle sont réunies les conditions
+# mentionnées à l'article 21-I », à UNE LIGNE PRÈS :
+#
+#   2008  0,325 %  Limite d'âge moins 12 trimestres
+#
+# là où la loi écrit 0,375 % pour les fonctionnaires. Lu dans l'index LEGI le
+# 5 décembre 2026 (`dila_cherche.py legi '"0,325"'`), dans la version du
+# 5 octobre 2004 (LEGIARTI000006781529) comme dans celle du 1er juillet 2011
+# (LEGIARTI000023414063) : jamais rectifié. Le texte publié est la seule
+# source officielle : le modèle l'applique (règle 1 du projet, lot du
+# 4 décembre, Q59), et la question de ce que le fonds a réellement servi est
+# posée à la Caisse des dépôts (questions aux caisses).
+#
+# Les autres lignes sont celles de la loi. Niveau `haute` : lues à la main
+# dans LEGI, sans confrontation automatique.
+annee,trimestres_avant_limite,coefficient,fiabilite
+2006,16,0.00125,haute
+2007,14,0.00250,haute
+2008,12,0.00325,haute
+2009,11,0.00500,haute
+2010,10,0.00625,haute
+2011,9,0.00750,haute
+2012,8,0.00875,haute
+2013,7,0.01000,haute
+2014,6,0.01125,haute
+2015,5,0.01250,haute
+2016,4,0.01250,haute
+2017,3,0.01250,haute
+2018,2,0.01250,haute
+2019,1,0.01250,haute
+2020,0,0.0125,haute

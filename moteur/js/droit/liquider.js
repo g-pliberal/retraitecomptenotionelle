@@ -4609,9 +4609,11 @@ export function decoteOpposable(moteur, periode, carriere, anneeLiquidation) {
   }
   const ageAnnulation = ouvrir.ageTauxPlein(moteur, periode, carriere);
   if (BAREMES_DECOTE_EN_TABLE.has(periode.bareme_decote)) {
-    const table = periode.bareme_decote === "fonction_publique"
-      ? moteur.decoteFonctionPublique
-      : moteur.decoteRegimesSpeciaux;
+    const table = periode.bareme_decote !== "fonction_publique"
+      ? moteur.decoteRegimesSpeciaux
+      : periode.regime === "fspoeie"
+        ? moteur.decoteOuvriersEtat
+        : moteur.decoteFonctionPublique;
     const parametres = table.parametres(
       millesimeDuBareme(moteur, periode, carriere, anneeLiquidation),
     );

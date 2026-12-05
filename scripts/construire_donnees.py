@@ -2107,6 +2107,17 @@ def _decote_fonction_publique() -> dict:
     }
 
 
+def _decote_ouvriers_etat() -> dict:
+    """Barème de décote des ouvriers de l'État, par année d'ouverture du droit."""
+    from retraite_notionnelle.donnees.tables_du_droit import DecoteOuvriersEtat
+
+    return {
+        str(annee): [trimestres, coefficient, int(fiabilite)]
+        for annee, (trimestres, coefficient, fiabilite)
+        in sorted(DecoteOuvriersEtat(DONNEES)._table.items())
+    }
+
+
 def _decote_regimes_speciaux() -> dict:
     """Barème de décote des régimes spéciaux, par année d'ouverture du droit."""
     from retraite_notionnelle.donnees.tables_du_droit import DecoteRegimesSpeciaux
@@ -3022,6 +3033,7 @@ def construire(bilan: bytes, agregats: bytes) -> bytes:
         "durees_requises_fonction_publique": _durees_requises_fonction_publique(),
         "durees_requises_avant_soixante_ans": _durees_requises_avant_soixante_ans(),
         "decote_fonction_publique": _decote_fonction_publique(),
+        "decote_ouvriers_etat": _decote_ouvriers_etat(),
         "decote_regimes_speciaux": _decote_regimes_speciaux(),
         "versions_des_fiches": _versions_des_fiches(),
         "presomptions": _presomptions(),
