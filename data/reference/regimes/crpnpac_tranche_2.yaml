@@ -33,7 +33,7 @@ inventaire:
   textes:
     - {reference: "code de l'aviation civile, R. 426-16-1-1", id: null}
   manque: >-
-    Mêmes limites que la tranche 1 : taux d'appel de 2017 à 2023 non publiés, 111 % de 2024 et 2025 non appliqué, conditions de 2012 à 2021, à l'année d'effet, non portées, salaire moyen sur la carrière entière et non les vingt-cinq meilleures annuités (fiche crpn_pension_des_navigants).
+    Mêmes limites que la tranche 1 : taux d'appel de 2017 à 2021 non publiés, portés à leur minimum, conditions de 2012 à 2021, à l'année d'effet, non portées, salaire moyen sur la carrière entière et non les vingt-cinq meilleures annuités (fiche crpn_pension_des_navigants).
 structure:
   type_calcul: annuites
 liquidation:
@@ -223,7 +223,7 @@ cotisation:
     taux_cotisation_retraite: 0.2215
     part_salariale: 0.359819
   - du: 2016-01-01
-    au: 2022-01-01
+    au: 2018-01-01
     assiette: tranche_c
     taux_cotisation_retraite: 0.2236
     part_salariale: 0.360018
@@ -267,6 +267,34 @@ cotisation:
       1er novembre 2023. Et le maximum de quarante trimestres n'est pas écrit : il se
       déduit de ce que la liquidation n'est pas ouverte avant vingt
       annuités et que le taux plein en demande trente.
+  - du: 2018-01-01
+    au: 2019-01-01
+    assiette: tranche_c
+    taux_cotisation_retraite: 0.2247
+    part_salariale: 0.360036
+    notes: >-
+      Taux d'appel de 2018 à 2021 : les minimums que R. 426-8 impose,
+      déclarés approchés. Le taux ne monte que d'un demi-point, plus un
+      demi-point au choix du conseil d'administration, d'une année sur
+      l'autre, et ne baisse pas : les 109,5 % de 2022 supposent au moins
+      105,5 % en 2018, 106,5 % en 2019, 107,5 % en 2020 et 108,5 % en 2021.
+      Les taux réels, que le conseil a fixés, sont à lire aux rapports de
+      gestion de 2016 à 2022 et demandés à la caisse.
+  - du: 2019-01-01
+    au: 2020-01-01
+    assiette: tranche_c
+    taux_cotisation_retraite: 0.2269
+    part_salariale: 0.360071
+  - du: 2020-01-01
+    au: 2021-01-01
+    assiette: tranche_c
+    taux_cotisation_retraite: 0.2289
+    part_salariale: 0.359983
+  - du: 2021-01-01
+    au: 2022-01-01
+    assiette: tranche_c
+    taux_cotisation_retraite: 0.2311
+    part_salariale: 0.360017
   - du: 2022-01-01
     au: 2023-01-01
     assiette: tranche_c
@@ -301,7 +329,8 @@ cotisation:
       encore (D. 6527-15 ne reprend pas l'arrondi de R. 426-8). Les taux
       d'appel de 2017 à 2021, fixés chaque année par le conseil
       d'administration, ne sont publiés nulle part où une session les
-      trouve, et gardent les 105 % de l'exercice 2016 ;
+      trouve, et portent les minimums que le texte impose (périodes de
+      2018 à 2021) ;
       ceux de 2022 à 2025 se lisent au rapport de gestion de 2023 et au
       texte (périodes ci-dessus).
       DEPUIS LE 1ER JANVIER 2022, LA DURÉE SEULE. « La pension est dite à

@@ -33,3 +33,12 @@ an au lieu de 24 550,73 €.
 point au plus par an et les 109,5 % de 2022 en demandent au moins 108,5 %
 en 2021, et 105,5 % dès 2018 : la fiche les garde à 105 %, en attendant
 les rapports de gestion de 2016 à 2022 ; l'appel d'avant 2012, qui suit la valeur N du fonds.
+
+**Le 5 décembre 2026, les minimums de 2018 à 2021** (lot du 4 décembre,
+question 46, tranchée par les sources). R. 426-8 ne relève le taux que d'un
+demi-point, plus un demi-point au choix du conseil, d'une année sur l'autre,
+et ne le baisse pas : les 109,5 % de 2022 supposent au moins 105,5 % en 2018,
+106,5 % en 2019, 107,5 % en 2020 et 108,5 % en 2021, soit 22,47 %, 22,69 %,
+22,89 % et 23,11 %, que les fiches de régime portent, déclarés approchés. À
+60 000 € en 2021 : 13 866 € de cotisation au lieu de 13 416 €. Les taux réels
+sont demandés à la caisse par lettre.

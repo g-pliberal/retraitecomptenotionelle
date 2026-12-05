@@ -1,11 +1,12 @@
 # Les navigants de l'aviation civile : la caisse en sept fiches, au format de la note 0009
 
-**Reprise, au 4 décembre 2026.** Les sept fiches de la
+**Reprise, au 5 décembre 2026.** Les sept fiches de la
 caisse des navigants sont sur `main`. Le moteur en lit six : le talon, la
 majoration temporaire, la décote de 2012 à 2021, la limite des annuités
 (« a »/360, sans descendre sous trente), les vingt annuités de l'ouverture
 depuis 2012 et la bonification pour trois enfants ; la cotisation suit le
-taux appelé de chaque exercice depuis 2012. Reste le modèle, une règle à la
+taux appelé de chaque exercice depuis 2012, au minimum du texte de 2017
+à 2021, en attendant la réponse de la caisse. Reste le modèle, une règle à la
 fois : la limite de la première tranche, les vingt-cinq meilleures années ;
 puis la majoration de 1995 et l'ouverture d'avant 2012. Attendent le
 propriétaire : la majoration de 1984, la rédaction de 2012 aux pensions
