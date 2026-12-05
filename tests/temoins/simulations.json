@@ -221142,20 +221142,20 @@
    },
    "aujourd_hui": {
     "actuel": {
-     "coefficient_majoration": 1.8071189946689858,
-     "fiabilite": "moyenne",
+     "coefficient_majoration": 1.734836605791844,
+     "fiabilite": "estimee",
      "majoration_enfants": 0.0,
-     "mensuel_decembre_2019": 896.3890187068522,
-     "minimum_vieillesse": 32.71953355355254,
+     "mensuel_decembre_2019": 876.9986189918544,
+     "minimum_vieillesse": 532.3175650693101,
      "par_regime": [
       {
        "au_depart": 1026.3063432199235,
-       "aujourd_hui": 1865.204031515756,
-       "coefficient": 1.8173950144981887,
-       "fiabilite": "moyenne",
+       "aujourd_hui": 1365.6059999999995,
+       "coefficient": 1.3306027084618426,
+       "fiabilite": "estimee",
        "majoration_exceptionnelle": 0.0,
        "regime": "asv_auxiliaires_medicaux",
-       "regle": "par_defaut",
+       "regle": "point",
        "relevement_des_exploitants": 0.0
       },
       {
@@ -221568,20 +221568,20 @@
    },
    "aujourd_hui": {
     "actuel": {
-     "coefficient_majoration": 1.4927346651023181,
-     "fiabilite": "moyenne",
+     "coefficient_majoration": 1.4151125015929258,
+     "fiabilite": "estimee",
      "majoration_enfants": 0.0,
-     "mensuel_decembre_2019": 1127.9814597916595,
+     "mensuel_decembre_2019": 1097.9245581663768,
      "minimum_vieillesse": 0.0,
      "par_regime": [
       {
        "au_depart": 2153.665182949944,
-       "aujourd_hui": 3195.0672973564015,
-       "coefficient": 1.483548753376797,
-       "fiabilite": "moyenne",
+       "aujourd_hui": 2377.1660000000006,
+       "coefficient": 1.1037769560558712,
+       "fiabilite": "estimee",
        "majoration_exceptionnelle": 0.0,
        "regime": "asv_auxiliaires_medicaux",
-       "regle": "par_defaut",
+       "regle": "point",
        "relevement_des_exploitants": 0.0
       },
       {
@@ -221605,14 +221605,14 @@
        "relevement_des_exploitants": 0.0
       }
      ],
-     "pension_annuelle": 15728.879021110133,
+     "pension_annuelle": 14910.977723753731,
      "pension_hors_repartition": 0.0
     },
     "annee": 2026,
     "coefficients_notionnels": {
      "notionnel_liberal": 0.7275596157881449,
-     "notionnel_prospectif": 0.953375414664508,
-     "notionnel_prospectif_employeur": 0.953375414664508,
+     "notionnel_prospectif": 0.9037999180588533,
+     "notionnel_prospectif_employeur": 0.9037999180588533,
      "notionnel_retroactif": 0.7275596157881449,
      "notionnel_retroactif_employeur": 0.7275596157881449
     },
@@ -221620,8 +221620,8 @@
     "garantie_vieillesse": 9655.522309288564,
     "notionnels": {
      "notionnel_liberal": 12600.0,
-     "notionnel_prospectif": 15728.879021110133,
-     "notionnel_prospectif_employeur": 15728.879021110133,
+     "notionnel_prospectif": 14910.977723753731,
+     "notionnel_prospectif_employeur": 14910.977723753731,
      "notionnel_retroactif": 2796.3948594000994,
      "notionnel_retroactif_employeur": 2944.4776907114365
     },
@@ -221994,20 +221994,20 @@
    },
    "aujourd_hui": {
     "actuel": {
-     "coefficient_majoration": 1.2589570906088134,
-     "fiabilite": "moyenne",
+     "coefficient_majoration": 1.151493030272763,
+     "fiabilite": "estimee",
      "majoration_enfants": 0.0,
-     "mensuel_decembre_2019": 1455.6141906500104,
+     "mensuel_decembre_2019": 1361.2694823221407,
      "minimum_vieillesse": 0.0,
      "par_regime": [
       {
        "au_depart": 3465.2200000000003,
-       "aujourd_hui": 4404.2338582389875,
-       "coefficient": 1.2709824652515531,
-       "fiabilite": "moyenne",
+       "aujourd_hui": 2670.945804999998,
+       "coefficient": 0.7707867913148365,
+       "fiabilite": "estimee",
        "majoration_exceptionnelle": 0.0,
        "regime": "asv_auxiliaires_medicaux",
-       "regle": "par_defaut",
+       "regle": "point",
        "relevement_des_exploitants": 0.0
       },
       {
@@ -222031,14 +222031,14 @@
        "relevement_des_exploitants": 0.0
       }
      ],
-     "pension_annuelle": 20305.72153954566,
+     "pension_annuelle": 18572.43348630667,
      "pension_hors_repartition": 0.0
     },
     "annee": 2026,
     "coefficients_notionnels": {
      "notionnel_liberal": 0.7979398213803465,
-     "notionnel_prospectif": 0.9543438864472467,
-     "notionnel_prospectif_employeur": 0.9543438864472467,
+     "notionnel_prospectif": 0.8728814841465357,
+     "notionnel_prospectif_employeur": 0.8728814841465357,
      "notionnel_retroactif": 0.7979398213803465,
      "notionnel_retroactif_employeur": 0.7979398213803465
     },
@@ -222046,8 +222046,8 @@
     "garantie_vieillesse": 8372.471037613872,
     "notionnels": {
      "notionnel_liberal": 12600.0,
-     "notionnel_prospectif": 20305.72153954566,
-     "notionnel_prospectif_employeur": 20305.72153954566,
+     "notionnel_prospectif": 18572.43348630667,
+     "notionnel_prospectif_employeur": 18572.43348630667,
      "notionnel_retroactif": 4004.0941702459495,
      "notionnel_retroactif_employeur": 4227.528962386129
     },
@@ -222420,20 +222420,20 @@
    },
    "aujourd_hui": {
     "actuel": {
-     "coefficient_majoration": 1.1626158683855332,
-     "fiabilite": "moyenne",
+     "coefficient_majoration": 1.1404987744502324,
+     "fiabilite": "estimee",
      "majoration_enfants": 0.0,
      "mensuel_decembre_2019": 1503.1579630436493,
      "minimum_vieillesse": 0.0,
      "par_regime": [
       {
        "au_depart": 2966.0967117100167,
-       "aujourd_hui": 3461.432397899894,
-       "coefficient": 1.1669991690541694,
-       "fiabilite": "moyenne",
+       "aujourd_hui": 3062.486567481114,
+       "coefficient": 1.0324972059712532,
+       "fiabilite": "estimee",
        "majoration_exceptionnelle": 0.0,
        "regime": "asv_auxiliaires_medicaux",
-       "regle": "par_defaut",
+       "regle": "point",
        "relevement_des_exploitants": 0.0
       },
       {
@@ -222457,14 +222457,14 @@
        "relevement_des_exploitants": 0.0
       }
      ],
-     "pension_annuelle": 20971.14360629546,
+     "pension_annuelle": 20572.197775876677,
      "pension_hors_repartition": 0.0
     },
     "annee": 2026,
     "coefficients_notionnels": {
      "notionnel_liberal": 0.8337087309995886,
-     "notionnel_prospectif": 0.9846586697252887,
-     "notionnel_prospectif_employeur": 0.9846586697252887,
+     "notionnel_prospectif": 0.9659269554207486,
+     "notionnel_prospectif_employeur": 0.9659269554207486,
      "notionnel_retroactif": 0.8337087309995886,
      "notionnel_retroactif_employeur": 0.8337087309995886
     },
@@ -222472,8 +222472,8 @@
     "garantie_vieillesse": 6367.164291003101,
     "notionnels": {
      "notionnel_liberal": 12600.0,
-     "notionnel_prospectif": 20971.14360629546,
-     "notionnel_prospectif_employeur": 20971.14360629546,
+     "notionnel_prospectif": 20572.197775876677,
+     "notionnel_prospectif_employeur": 20572.197775876677,
      "notionnel_retroactif": 5822.811328526714,
      "notionnel_retroactif_employeur": 6232.835708996899
     },
@@ -226852,20 +226852,20 @@
    },
    "aujourd_hui": {
     "actuel": {
-     "coefficient_majoration": 1.9750468713423166,
-     "fiabilite": "moyenne",
+     "coefficient_majoration": 1.848534115857645,
+     "fiabilite": "estimee",
      "majoration_enfants": 0.0,
-     "mensuel_decembre_2019": 1817.337696070176,
+     "mensuel_decembre_2019": 1701.8486645333332,
      "minimum_vieillesse": 0.0,
      "par_regime": [
       {
        "au_depart": 1517.7659999999998,
-       "aujourd_hui": 2758.3803615748575,
-       "coefficient": 1.8173950144981887,
-       "fiabilite": "moyenne",
+       "aujourd_hui": 1130.4220886679873,
+       "coefficient": 0.7447933928339332,
+       "fiabilite": "estimee",
        "majoration_exceptionnelle": 0.0,
        "regime": "asv_directeurs_laboratoire",
-       "regle": "par_defaut",
+       "regle": "point",
        "relevement_des_exploitants": 0.0
       },
       {
@@ -226889,14 +226889,14 @@
        "relevement_des_exploitants": 0.0
       }
      ],
-     "pension_annuelle": 25414.780361574856,
+     "pension_annuelle": 23786.822088667985,
      "pension_hors_repartition": 0.0
     },
     "annee": 2026,
     "coefficients_notionnels": {
      "notionnel_liberal": 0.6780145346372519,
-     "notionnel_prospectif": 1.046385363781081,
-     "notionnel_prospectif_employeur": 1.046385363781081,
+     "notionnel_prospectif": 0.9793585516119074,
+     "notionnel_prospectif_employeur": 0.9793585516119074,
      "notionnel_retroactif": 0.6780145346372519,
      "notionnel_retroactif_employeur": 0.6780145346372519
     },
@@ -226904,8 +226904,8 @@
     "garantie_vieillesse": 7303.480383485659,
     "notionnels": {
      "notionnel_liberal": 12600.0,
-     "notionnel_prospectif": 25414.780361574856,
-     "notionnel_prospectif_employeur": 25414.780361574856,
+     "notionnel_prospectif": 23786.822088667985,
+     "notionnel_prospectif_employeur": 23786.822088667985,
      "notionnel_retroactif": 5226.700415892764,
      "notionnel_retroactif_employeur": 5296.519616514341
     },
@@ -227278,20 +227278,20 @@
    },
    "aujourd_hui": {
     "actuel": {
-     "coefficient_majoration": 1.6168446221439259,
-     "fiabilite": "moyenne",
+     "coefficient_majoration": 1.4431142573709699,
+     "fiabilite": "estimee",
      "majoration_enfants": 0.0,
-     "mensuel_decembre_2019": 2165.226728717991,
+     "mensuel_decembre_2019": 1932.0188310400001,
      "minimum_vieillesse": 0.0,
      "par_regime": [
       {
        "au_depart": 3996.05675,
-       "aujourd_hui": 5887.257470212962,
-       "coefficient": 1.4732667323137896,
-       "fiabilite": "moyenne",
+       "aujourd_hui": 2637.6515402253044,
+       "coefficient": 0.6600635839882164,
+       "fiabilite": "estimee",
        "majoration_exceptionnelle": 0.0,
        "regime": "asv_directeurs_laboratoire",
-       "regle": "par_defaut",
+       "regle": "point",
        "relevement_des_exploitants": 0.0
       },
       {
@@ -227315,14 +227315,14 @@
        "relevement_des_exploitants": 0.0
       }
      ],
-     "pension_annuelle": 30242.887470212965,
+     "pension_annuelle": 26993.281540225304,
      "pension_hors_repartition": 0.0
     },
     "annee": 2026,
     "coefficients_notionnels": {
      "notionnel_liberal": 0.7275596157881449,
-     "notionnel_prospectif": 1.0326415994224178,
-     "notionnel_prospectif_employeur": 1.0326415994224178,
+     "notionnel_prospectif": 0.9216839976279422,
+     "notionnel_prospectif_employeur": 0.9216839976279422,
      "notionnel_retroactif": 0.7275596157881449,
      "notionnel_retroactif_employeur": 0.7275596157881449
     },
@@ -227330,8 +227330,8 @@
     "garantie_vieillesse": 5675.257931753218,
     "notionnels": {
      "notionnel_liberal": 13224.742068246782,
-     "notionnel_prospectif": 30242.887470212965,
-     "notionnel_prospectif_employeur": 30242.887470212965,
+     "notionnel_prospectif": 26993.281540225304,
+     "notionnel_prospectif_employeur": 26993.281540225304,
      "notionnel_retroactif": 7387.373164685485,
      "notionnel_retroactif_employeur": 7549.484136493563
     },
@@ -227704,20 +227704,20 @@
    },
    "aujourd_hui": {
     "actuel": {
-     "coefficient_majoration": 1.3362094864506713,
+     "coefficient_majoration": 1.3291731348755176,
      "fiabilite": "estimee",
      "majoration_enfants": 0.0,
-     "mensuel_decembre_2019": 2123.1002905404634,
+     "mensuel_decembre_2019": 2112.1246927380853,
      "minimum_vieillesse": 0.0,
      "par_regime": [
       {
        "au_depart": 2765.258738326231,
-       "aujourd_hui": 3490.2367865358037,
-       "coefficient": 1.2621736758884237,
-       "fiabilite": "moyenne",
+       "aujourd_hui": 3334.05871965493,
+       "coefficient": 1.205695030792303,
+       "fiabilite": "estimee",
        "majoration_exceptionnelle": 0.0,
        "regime": "asv_directeurs_laboratoire",
-       "regle": "par_defaut",
+       "regle": "point",
        "relevement_des_exploitants": 0.0
       },
       {
@@ -227741,14 +227741,14 @@
        "relevement_des_exploitants": 0.0
       }
      ],
-     "pension_annuelle": 29658.35523038013,
+     "pension_annuelle": 29502.17716349926,
      "pension_hors_repartition": 0.0
     },
     "annee": 2026,
     "coefficients_notionnels": {
      "notionnel_liberal": 0.7979398213803465,
-     "notionnel_prospectif": 1.0129045413218518,
-     "notionnel_prospectif_employeur": 1.0129045413218518,
+     "notionnel_prospectif": 1.0075706827187805,
+     "notionnel_prospectif_employeur": 1.0075706827187805,
      "notionnel_retroactif": 0.7979398213803465,
      "notionnel_retroactif_employeur": 0.7979398213803465
     },
@@ -227756,8 +227756,8 @@
     "garantie_vieillesse": 4600.783018684467,
     "notionnels": {
      "notionnel_liberal": 14299.216981315534,
-     "notionnel_prospectif": 29658.35523038013,
-     "notionnel_prospectif_employeur": 29658.35523038013,
+     "notionnel_prospectif": 29502.17716349926,
+     "notionnel_prospectif_employeur": 29502.17716349926,
      "notionnel_retroactif": 9416.326092383802,
      "notionnel_retroactif_employeur": 9698.433962631067
     },
@@ -228130,20 +228130,20 @@
    },
    "aujourd_hui": {
     "actuel": {
-     "coefficient_majoration": 1.163819106851985,
-     "fiabilite": "moyenne",
+     "coefficient_majoration": 1.1644621986692174,
+     "fiabilite": "estimee",
      "majoration_enfants": 0.0,
      "mensuel_decembre_2019": 2143.4940741227015,
      "minimum_vieillesse": 0.0,
      "par_regime": [
       {
        "au_depart": 3800.3780545204513,
-       "aujourd_hui": 4404.3001443685325,
-       "coefficient": 1.1589110560013185,
-       "fiabilite": "moyenne",
+       "aujourd_hui": 4420.8417063607885,
+       "coefficient": 1.163263665598298,
+       "fiabilite": "estimee",
        "majoration_exceptionnelle": 0.0,
        "regime": "asv_directeurs_laboratoire",
-       "regle": "par_defaut",
+       "regle": "point",
        "relevement_des_exploitants": 0.0
       },
       {
@@ -228167,14 +228167,14 @@
        "relevement_des_exploitants": 0.0
       }
      ],
-     "pension_annuelle": 29935.672306656055,
+     "pension_annuelle": 29952.213868648312,
      "pension_hors_repartition": 0.0
     },
     "annee": 2026,
     "coefficients_notionnels": {
      "notionnel_liberal": 0.8337087309995886,
-     "notionnel_prospectif": 0.9856777330461635,
-     "notionnel_prospectif_employeur": 0.9856777330461635,
+     "notionnel_prospectif": 0.9862223892395686,
+     "notionnel_prospectif_employeur": 0.9862223892395686,
      "notionnel_retroactif": 0.8337087309995886,
      "notionnel_retroactif_employeur": 0.8337087309995886
     },
@@ -228182,8 +228182,8 @@
     "garantie_vieillesse": 2994.793992999146,
     "notionnels": {
      "notionnel_liberal": 15905.206007000854,
-     "notionnel_prospectif": 29935.672306656055,
-     "notionnel_prospectif_employeur": 29935.672306656055,
+     "notionnel_prospectif": 29952.213868648312,
+     "notionnel_prospectif_employeur": 29952.213868648312,
      "notionnel_retroactif": 12195.999148700474,
      "notionnel_retroactif_employeur": 12910.412014001708
     },
@@ -229738,20 +229738,20 @@
    },
    "aujourd_hui": {
     "actuel": {
-     "coefficient_majoration": 1.821409062820169,
+     "coefficient_majoration": 1.6681661629411542,
      "fiabilite": "estimee",
      "majoration_enfants": 0.0,
-     "mensuel_decembre_2019": 2065.5378923859507,
+     "mensuel_decembre_2019": 1925.7589010761665,
      "minimum_vieillesse": 0.0,
      "par_regime": [
       {
        "au_depart": 3252.598768080532,
-       "aujourd_hui": 5870.287678839927,
-       "coefficient": 1.804799207467013,
-       "fiabilite": "moyenne",
+       "aujourd_hui": 3388.0000000000005,
+       "coefficient": 1.0416286303887932,
+       "fiabilite": "estimee",
        "majoration_exceptionnelle": 0.0,
        "regime": "asv_chirurgiens_dentistes",
-       "regle": "par_defaut",
+       "regle": "point",
        "relevement_des_exploitants": 0.0
       },
       {
@@ -229775,14 +229775,14 @@
        "relevement_des_exploitants": 0.0
       }
      ],
-     "pension_annuelle": 29503.887477562836,
+     "pension_annuelle": 27021.59979872291,
      "pension_hors_repartition": 0.0
     },
     "annee": 2026,
     "coefficients_notionnels": {
      "notionnel_liberal": 0.6780145346372519,
-     "notionnel_prospectif": 0.9649876225458494,
-     "notionnel_prospectif_employeur": 0.9649876225458494,
+     "notionnel_prospectif": 0.8837991050157363,
+     "notionnel_prospectif_employeur": 0.8837991050157363,
      "notionnel_retroactif": 0.6780145346372519,
      "notionnel_retroactif_employeur": 0.6780145346372519
     },
@@ -229790,8 +229790,8 @@
     "garantie_vieillesse": 8507.937629544029,
     "notionnels": {
      "notionnel_liberal": 12600.0,
-     "notionnel_prospectif": 29503.887477562836,
-     "notionnel_prospectif_employeur": 29503.887477562836,
+     "notionnel_prospectif": 27021.59979872291,
+     "notionnel_prospectif_employeur": 27021.59979872291,
      "notionnel_retroactif": 3257.2959927606726,
      "notionnel_retroactif_employeur": 4092.0623704559707
     },
@@ -230164,20 +230164,20 @@
    },
    "aujourd_hui": {
     "actuel": {
-     "coefficient_majoration": 1.507732802084652,
-     "fiabilite": "moyenne",
+     "coefficient_majoration": 1.3537005308471213,
+     "fiabilite": "estimee",
      "majoration_enfants": 0.0,
-     "mensuel_decembre_2019": 2750.3176682936723,
+     "mensuel_decembre_2019": 2534.122025081791,
      "minimum_vieillesse": 0.0,
      "par_regime": [
       {
        "au_depart": 7024.850611199998,
-       "aujourd_hui": 10349.478704955149,
-       "coefficient": 1.4732667323137896,
-       "fiabilite": "moyenne",
+       "aujourd_hui": 6336.0,
+       "coefficient": 0.9019408882372907,
+       "fiabilite": "estimee",
        "majoration_exceptionnelle": 0.0,
        "regime": "asv_chirurgiens_dentistes",
-       "regle": "par_defaut",
+       "regle": "point",
        "relevement_des_exploitants": 0.0
       },
       {
@@ -230201,14 +230201,14 @@
        "relevement_des_exploitants": 0.0
       }
      ],
-     "pension_annuelle": 39285.62141758955,
+     "pension_annuelle": 35272.142712634406,
      "pension_hors_repartition": 0.0
     },
     "annee": 2026,
     "coefficients_notionnels": {
      "notionnel_liberal": 0.7275596157881449,
-     "notionnel_prospectif": 0.9629543809731304,
-     "notionnel_prospectif_employeur": 0.9629543809731304,
+     "notionnel_prospectif": 0.8645775000069935,
+     "notionnel_prospectif_employeur": 0.8645775000069935,
      "notionnel_retroactif": 0.7275596157881449,
      "notionnel_retroactif_employeur": 0.7275596157881449
     },
@@ -230216,8 +230216,8 @@
     "garantie_vieillesse": 5764.255892308447,
     "notionnels": {
      "notionnel_liberal": 13135.744107691553,
-     "notionnel_prospectif": 39285.62141758955,
-     "notionnel_prospectif_employeur": 39285.62141758955,
+     "notionnel_prospectif": 35272.142712634406,
+     "notionnel_prospectif_employeur": 35272.142712634406,
      "notionnel_retroactif": 5709.338471780427,
      "notionnel_retroactif_employeur": 7371.488215383107
     },
@@ -230590,20 +230590,20 @@
    },
    "aujourd_hui": {
     "actuel": {
-     "coefficient_majoration": 1.3024941443649938,
-     "fiabilite": "moyenne",
+     "coefficient_majoration": 1.204588766062525,
+     "fiabilite": "estimee",
      "majoration_enfants": 0.0,
-     "mensuel_decembre_2019": 2763.6911810243496,
+     "mensuel_decembre_2019": 2635.1472930765995,
      "minimum_vieillesse": 0.0,
      "par_regime": [
       {
        "au_depart": 8946.010005951655,
-       "aujourd_hui": 11291.41833374662,
-       "coefficient": 1.2621736758884237,
-       "fiabilite": "moyenne",
+       "aujourd_hui": 8335.93165439862,
+       "coefficient": 0.9318044188250229,
+       "fiabilite": "estimee",
        "majoration_exceptionnelle": 0.0,
        "regime": "asv_chirurgiens_dentistes",
-       "regle": "par_defaut",
+       "regle": "point",
        "relevement_des_exploitants": 0.0
       },
       {
@@ -230627,14 +230627,14 @@
        "relevement_des_exploitants": 0.0
       }
      ],
-     "pension_annuelle": 39318.61722352836,
+     "pension_annuelle": 36363.130544180356,
      "pension_hors_repartition": 0.0
     },
     "annee": 2026,
     "coefficients_notionnels": {
      "notionnel_liberal": 0.7979398213803465,
-     "notionnel_prospectif": 0.9873468548534559,
-     "notionnel_prospectif_employeur": 0.9873468548534559,
+     "notionnel_prospectif": 0.9131303466577063,
+     "notionnel_prospectif_employeur": 0.9131303466577063,
      "notionnel_retroactif": 0.7979398213803465,
      "notionnel_retroactif_employeur": 0.7979398213803465
     },
@@ -230642,8 +230642,8 @@
     "garantie_vieillesse": 4450.519976778606,
     "notionnels": {
      "notionnel_liberal": 14449.480023221393,
-     "notionnel_prospectif": 39318.61722352836,
-     "notionnel_prospectif_employeur": 39318.61722352836,
+     "notionnel_prospectif": 36363.130544180356,
+     "notionnel_prospectif_employeur": 36363.130544180356,
      "notionnel_retroactif": 7467.401243695672,
      "notionnel_retroactif_employeur": 9998.960046442788
     },
@@ -231016,7 +231016,7 @@
    },
    "aujourd_hui": {
     "actuel": {
-     "coefficient_majoration": 1.1808368094897843,
+     "coefficient_majoration": 1.1453670110663647,
      "fiabilite": "estimee",
      "majoration_enfants": 0.0,
      "mensuel_decembre_2019": 2614.6234002222536,
@@ -231024,12 +231024,12 @@
      "par_regime": [
       {
        "au_depart": 10719.23437099728,
-       "aujourd_hui": 12422.639224418086,
-       "coefficient": 1.1589110560013185,
-       "fiabilite": "moyenne",
+       "aujourd_hui": 11309.757244909613,
+       "coefficient": 1.0550900235477727,
+       "fiabilite": "estimee",
        "majoration_exceptionnelle": 0.0,
        "regime": "asv_chirurgiens_dentistes",
-       "regle": "par_defaut",
+       "regle": "point",
        "relevement_des_exploitants": 0.0
       },
       {
@@ -231053,14 +231053,14 @@
        "relevement_des_exploitants": 0.0
       }
      ],
-     "pension_annuelle": 37049.32264722933,
+     "pension_annuelle": 35936.44066772086,
      "pension_hors_repartition": 0.0
     },
     "annee": 2026,
     "coefficients_notionnels": {
      "notionnel_liberal": 0.8337087309995886,
-     "notionnel_prospectif": 1.0000906005261034,
-     "notionnel_prospectif_employeur": 1.0000906005261034,
+     "notionnel_prospectif": 0.9700500295337876,
+     "notionnel_prospectif_employeur": 0.9700500295337876,
      "notionnel_retroactif": 0.8337087309995886,
      "notionnel_retroactif_employeur": 0.8337087309995886
     },
@@ -231068,8 +231068,8 @@
     "garantie_vieillesse": 2545.0895058289825,
     "notionnels": {
      "notionnel_liberal": 16354.910494171017,
-     "notionnel_prospectif": 37049.32264722933,
-     "notionnel_prospectif_employeur": 37049.32264722933,
+     "notionnel_prospectif": 35936.44066772086,
+     "notionnel_prospectif_employeur": 35936.44066772086,
      "notionnel_retroactif": 10051.029024587893,
      "notionnel_retroactif_employeur": 13809.820988342035
     },

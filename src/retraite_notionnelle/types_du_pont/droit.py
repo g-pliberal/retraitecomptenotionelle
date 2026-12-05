@@ -105,6 +105,12 @@ class PensionRegime:
     #: revalorisation lit (``revalorisation.bonificationAuPlafondALEcheance``).
     #: ``None`` : une autre pension.
     bonification_au_plafond: tuple[float, str] | None = None
+    #: Les points d'une pension de l'ASV dont la valeur de service suit une
+    #: grille par tranche d'acquisition (L. 645-5) : ``(points, ((année,
+    #: points acquis), ...))``, que la revalorisation lit pour servir chaque
+    #: exercice à sa valeur (``liquider.valeurDeLExercice``). ``None`` : une
+    #: autre pension.
+    points_de_la_grille: tuple[float, tuple[tuple[int, float], ...]] | None = None
     #: Les planchers auxquels l'étape « compléter » a comparé la pension,
     #: chacun ``(nature, montant)`` — ``minimum``, la pension minimum d'avant
     #: le 1er avril 1983 (L. 345) ; ``avts`` et ``pension_d_invalidite``, le

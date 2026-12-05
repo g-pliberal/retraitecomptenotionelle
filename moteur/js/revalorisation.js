@@ -328,6 +328,24 @@ export class PensionServie {
     const code = pension.regime;
     const regime = this.catalogue.obtenir(code);
     const debutAnnee = dateIso(anneeLiquidation, 1, 1);
+    if (pension.points_de_la_grille) {
+      // LA GRILLE DE L'EXERCICE (ASV, L. 645-5) : la pension servie vaut ses
+      // points à la valeur de chaque exercice, que la date de liquidation
+      // choisit, et non sa valeur de départ revalorisée (`valeurDeLExercice`).
+      // La classe de la pension est celle de sa date d'effet, non celle du
+      // jour d'où le coefficient part (`seconde.js` mène une pension datée
+      // depuis le départ déclaré).
+      const fiche = liquider.ficheDeLaGrille(regime);
+      const liquidee = pension.date_effet ?? depart;
+      const [points, parAnnee] = pension.points_de_la_grille;
+      const auDepart = fiche === null ? null : liquider.valeurDeLExercice(
+        this.actuel, regime, fiche, depart, liquidee, points, parAnnee);
+      const aLEcheance = fiche === null ? null : liquider.valeurDeLExercice(
+        this.actuel, regime, fiche, jusqua, liquidee, points, parAnnee);
+      if (auDepart !== null && auDepart > 0 && aLEcheance !== null) {
+        return [aLEcheance / auDepart, REGLE_POINT, regime.fiabilite];
+      }
+    }
     if (pension.type_calcul === "points" || pension.type_calcul === "mixte") {
       const periode = regime.aLaDate(
         premierJanvier(Math.min(anneeLiquidation, derniereAnnee(regime))));

@@ -930,12 +930,26 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
           }
         }
       }
+      // LA GRILLE DE L'EXERCICE : les points de la pension, et ceux de chaque
+      // année d'acquisition, que la pension servie suit (`valeurDeLExercice`).
+      const ficheGrille = ficheDeLaGrille(regime);
+      let pointsDeLaGrille = null;
+      if (ficheGrille !== null && points > 0) {
+        const parAnnee = new Map();
+        for (const [regimeDuPoint, annee, credites] of droits.points) {
+          if (regimeDuPoint === code) {
+            parAnnee.set(annee, (parAnnee.get(annee) ?? 0.0) + credites);
+          }
+        }
+        pointsDeLaGrille = [points, [...parAnnee.entries()].sort((a, b) => a[0] - b[0])];
+      }
       pensions.push({
         regime: code,
         montant,
         type_calcul: periode.type_calcul,
         detail,
         fiabilite: fiabiliteRegime,
+        ...(pointsDeLaGrille === null ? {} : { points_de_la_grille: pointsDeLaGrille }),
         // Le capital versé en une fois, que la réversion lit : il n'y en a
         // pas après lui (fiche `reversion_rafp`). Absent pour une rente.
         ...(capital === null ? {} : { capital }),
@@ -2959,6 +2973,73 @@ export function serviceParTranche(moteur, periode, carriere, credits, code, serv
     morceaux.push(`${formatFixe(hors, 2, true)} points × ${sansZerosInutiles(service, 6)} €`);
   }
   return { moyenne: montant / points, texte: morceaux.join(", ") };
+}
+
+/**
+ * La fiche de la valeur de service par tranche du régime (`valeur_par_tranche`
+ * de sa dernière période qui en nomme une), que la pension servie suit à
+ * chaque exercice ; `null` sans grille.
+ */
+export function ficheDeLaGrille(regime) {
+  for (let rang = regime.liquidation.length - 1; rang >= 0; rang -= 1) {
+    const fiche = regime.liquidation[rang].valeur_par_tranche;
+    if (fiche) {
+      return fiche;
+    }
+  }
+  return null;
+}
+
+/**
+ * La valeur moyenne d'un point de la pension servie au jour `jour`
+ * (AAAA-MM-JJ), liquidée le jour `liquidee` : celle de l'EXERCICE, non celle
+ * du départ revalorisée. L. 645-5 : la valeur des points d'avant 2006 « peut
+ * varier selon l'année durant laquelle les points ont été acquis et selon
+ * l'année de liquidation de la pension », et chaque décret la fixe « pour
+ * l'exercice » (n° 2008-1044, art. 5 ; n° 2007-458, art. 3 ; n° 2007-597,
+ * art. 3).
+ *
+ * La version de la fiche en vigueur au jour donne la grille de l'exercice :
+ * `tranches` pour les points liquidés depuis la réforme ;
+ * `tranches_des_liquidees_avant` pour une pension liquidée avant
+ * `liquidees_avant`, la valeur du I des décrets. Les points hors des tranches
+ * ont la valeur de service du régime au jour (`servi`). `points` : tous les
+ * points de la pension ; `parAnnee` : `[année, points]` acquis chaque année.
+ * Rend null quand le régime n'a pas de période au jour.
+ */
+export function valeurDeLExercice(moteur, regime, fiche, jour, liquidee, points, parAnnee) {
+  const periode = regime.aLaDate(jour);
+  if (periode === null || !(points > 0)) {
+    return null;
+  }
+  const annee = Number(jour.slice(0, 4));
+  const service = valeurPointFiche(moteur, periode, annee);
+  const regle = moteur.fichesDatees.regle(fiche, jour);
+  if (regle === null) {
+    throw new Error(`${fiche} : aucune version au ${jour}`);
+  }
+  const avant = regle.liquidees_avant ?? null;
+  const tranches = (avant !== null && liquidee < avant
+    ? regle.tranches_des_liquidees_avant : regle.tranches) ?? [];
+  let facteur = 1.0;
+  if (regle.revalorisation_des_tranches === "comme_le_point") {
+    facteur = service / valeurPointFiche(moteur, periode, regle.revalorisees_depuis);
+  } else if ((regle.revalorisation_des_tranches ?? "aucune") !== "aucune") {
+    throw new Error(`${fiche} : revalorisation des tranches `
+      + `${regle.revalorisation_des_tranches} inconnue`);
+  }
+  let montant = 0.0;
+  let rangees = 0.0;
+  for (const [acquis, credites] of parAnnee) {
+    const tranche = tranches.find((t) => (t.acquis_de ?? -Infinity) <= acquis
+      && acquis <= (t.acquis_jusqu_en ?? Infinity));
+    if (tranche !== undefined) {
+      montant += credites * tranche.valeur_euros * facteur;
+      rangees += credites;
+    }
+  }
+  montant += (points - rangees) * service;
+  return montant / points;
 }
 
 /**

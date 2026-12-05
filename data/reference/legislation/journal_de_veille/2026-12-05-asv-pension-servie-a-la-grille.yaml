@@ -1,0 +1,16 @@
+date: "2026-12-05"
+session: "action 191 : l'ASV, la pension en cours de service à la grille de l'exercice (Q150)"
+consulte: >-
+  Index LEGI de la DILA, à jour au 30 novembre 2026 : décret n° 2008-1044,
+  art. 5 (LEGIARTI000019600614) ; décret n° 2007-458, art. 3
+  (LEGIARTI000006261865) ; décret n° 2007-597, art. 3, cinq rédactions
+  (LEGIARTI000006263091 à LEGIARTI000046813849) ; décret n° 2011-2002,
+  art. 2, dix rédactions ; python scripts/veille_droit.py.
+trouve: >-
+  Aucun texte neuf. Les valeurs du I des trois décrets, pour les pensions
+  liquidées avant la réforme, portées aux fiches ; la pension servie suit la
+  grille de chaque exercice. La rédaction LEGIARTI000042907308 borne le gel
+  des laboratoires à 2020 : l'exercice 2021, présumé gelé, est déclaré.
+reste: >-
+  La sage-femme (décret n° 2011-2002 : gel depuis 2012, revalorisation
+  jusqu'au 31 décembre 2025) ; l'exercice 2021 des laboratoires.
