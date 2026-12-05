@@ -161,10 +161,11 @@ inventaire:
       artisan, commercant, conjoint_collaborateur_artisan, conjoint_collaborateur_commercant,
       artiste_auteur, personnel_navigant, agent_sncf, agent_ratp, agent_ieg, mineur,
       clerc_de_notaire, agent_banque_de_france, agent_seita, agent_statutaire_canssm,
-      agent_chemins_fer_secondaires, salarie_prive_cadre_entreprise_recente, salarie_prive_non_cadre_entreprise_recente,
-      salarie_prive_non_cadre_generalise_en_1973, maitre_enseignement_prive, maitre_enseignement_prive_instituteur,
-      elu_local, auteur_dramatique, auteur_lyrique, gerant_debit_tabac, micro_entrepreneur,
-      membre_cese, salarie_regime_professionnel_integre, liberal_non_reglemente]
+      agent_chemins_fer_secondaires, agent_chemins_fer_secondaires_actif, salarie_prive_cadre_entreprise_recente,
+      salarie_prive_non_cadre_entreprise_recente, salarie_prive_non_cadre_generalise_en_1973,
+      maitre_enseignement_prive, maitre_enseignement_prive_instituteur, elu_local, auteur_dramatique,
+      auteur_lyrique, gerant_debit_tabac, micro_entrepreneur, membre_cese, salarie_regime_professionnel_integre,
+      liberal_non_reglemente]
     textes:
     - {reference: "ordonnance n° 45-2250 du 4 octobre 1945 portant organisation de la\
         \ sécurité sociale", id: null}
@@ -505,7 +506,7 @@ inventaire:
     couverture: partiel
     statuts: [salarie_prive_non_cadre, salarie_prive_non_cadre_entreprise_recente, salarie_prive_non_cadre_generalise_en_1973,
       maitre_enseignement_prive, maitre_enseignement_prive_instituteur, agent_chemins_fer_secondaires,
-      salarie_nouvelle_caledonie]
+      agent_chemins_fer_secondaires_actif, salarie_nouvelle_caledonie]
     textes:
     - {reference: "accord du 15 mai 1957 créant l'UNIRS, dont le régime prend effet\
         \ le 1er janvier 1958 (hors JORF, non lu)", id: null}
@@ -558,9 +559,10 @@ inventaire:
     couverture: partiel
     statuts: [salarie_prive_non_cadre, agent_cci_roubaix, agent_cci_paris, agent_compagnie_generale_eaux,
       salarie_prive_cadre, salarie_agricole, personnel_navigant, mineur, agent_seita,
-      agent_chemins_fer_secondaires, salarie_prive_cadre_entreprise_recente, salarie_prive_non_cadre_entreprise_recente,
-      salarie_prive_non_cadre_generalise_en_1973, maitre_enseignement_prive, maitre_enseignement_prive_instituteur,
-      salarie_saint_pierre_et_miquelon, salarie_nouvelle_caledonie, salarie_regime_professionnel_integre]
+      agent_chemins_fer_secondaires, agent_chemins_fer_secondaires_actif, salarie_prive_cadre_entreprise_recente,
+      salarie_prive_non_cadre_entreprise_recente, salarie_prive_non_cadre_generalise_en_1973,
+      maitre_enseignement_prive, maitre_enseignement_prive_instituteur, salarie_saint_pierre_et_miquelon,
+      salarie_nouvelle_caledonie, salarie_regime_professionnel_integre]
     textes:
     - {reference: "accord national interprofessionnel du 8 décembre 1961, agréé par\
         \ arrêté du 27 mars 1962 (Journal officiel du 31 mars 1962)", id: null}
@@ -594,8 +596,9 @@ inventaire:
     couverture: modelise
     statuts: [salarie_prive_non_cadre, salarie_prive_non_cadre_generalise_en_1973, agent_cci_roubaix,
       agent_cci_paris, agent_compagnie_generale_eaux, salarie_agricole, mineur, agent_seita,
-      agent_chemins_fer_secondaires, maitre_enseignement_prive, maitre_enseignement_prive_instituteur,
-      salarie_saint_pierre_et_miquelon, salarie_nouvelle_caledonie, salarie_regime_professionnel_integre]
+      agent_chemins_fer_secondaires, agent_chemins_fer_secondaires_actif, maitre_enseignement_prive,
+      maitre_enseignement_prive_instituteur, salarie_saint_pierre_et_miquelon, salarie_nouvelle_caledonie,
+      salarie_regime_professionnel_integre]
     textes:
     - {reference: "accord national interprofessionnel du 8 décembre 1961, agréé par\
         \ arrêté du 27 mars 1962 (Journal officiel du 31 mars 1962)", id: null}
@@ -716,7 +719,7 @@ inventaire:
     statuts: [salarie_prive_non_cadre, agent_cci_roubaix, agent_cci_paris, agent_compagnie_generale_eaux,
       salarie_prive_cadre, salarie_agricole, personnel_navigant, agent_sncf, agent_ratp,
       agent_ieg, mineur, clerc_de_notaire, agent_banque_de_france, agent_seita, agent_chemins_fer_secondaires,
-      salarie_prive_cadre_entreprise_recente, salarie_prive_non_cadre_entreprise_recente,
+      agent_chemins_fer_secondaires_actif, salarie_prive_cadre_entreprise_recente, salarie_prive_non_cadre_entreprise_recente,
       salarie_prive_non_cadre_generalise_en_1973, maitre_enseignement_prive, maitre_enseignement_prive_instituteur,
       salarie_saint_pierre_et_miquelon, salarie_nouvelle_caledonie, salarie_regime_professionnel_integre]
     textes:
@@ -2214,11 +2217,13 @@ inventaire:
 
   - code: chemins_fer_secondaires
     nom: >-
-      Caisse autonome mutuelle de retraites des chemins de fer secondaires et tramways
-      (CAMR)
+      Caisse autonome mutuelle de retraites des agents des chemins de fer secondaires
+      d'intérêt général, des chemins de fer d'intérêt local et des tramways (CAMR),
+      puis la CNAV depuis le 1er octobre 1992
     famille: special
     population: >-
-      Agents des chemins de fer d'intérêt local et des tramways, recrutés avant 1954
+      Agents des chemins de fer secondaires, des chemins de fer d'intérêt local et des
+      tramways, embauchés avant le 1er octobre 1954
     creation: 1922
     fermeture: 1954
     extinction: null
@@ -2226,38 +2231,90 @@ inventaire:
     integre_dans: null
     gestionnaire: camr
     couverture: partiel
-    statuts: [agent_chemins_fer_secondaires]
+    statuts: [agent_chemins_fer_secondaires, agent_chemins_fer_secondaires_actif]
     textes:
     - {reference: "loi du 22 juillet 1922 relative aux retraites des agents des chemins\
-        \ de fer secondaires et des tramways", id: LEGITEXT000006073319}
-    - {reference: décret n° 54-953 du 14 septembre 1954, id: JORFTEXT000000673682}
-    - {reference: décret n° 55-1297 du 3 octobre 1955, id: LEGITEXT000006060717}
+        \ de fer secondaires d'intérêt général, des chemins de fer d'intérêt local et\
+        \ des tramways", id: LEGITEXT000006073319}
+    - {reference: "décret du 9 décembre 1933, extension aux entreprises de transports\
+        \ sur route (JO du 16 décembre 1933 ; l'index le date du 9 novembre), transcrit\
+        \ dans data/reference/textes/apportes/", id: JORFTEXT000000484880}
+    - {reference: "décret du 17 juin 1938 étendant la loi aux services publics automobiles\
+        \ de voyageurs et de marchandises (JO du 29 juin 1938), transcrit dans data/reference/textes/apportes/",
+      id: JORFTEXT000000844924}
+    - {reference: "ordonnance du 2 décembre 1944 (plafond de 24 000 F supprimé ; calcul\
+        \ en deux parts)", id: JORFTEXT000000321427}
+    - {reference: "loi n° 46-1073 du 17 mai 1946 (écrêtement de la pension ; JO du 18\
+        \ mai 1946)", id: JORFTEXT000000877850}
+    - {reference: "loi n° 46-2239 du 16 octobre 1946 (liquidation sur toute la carrière)",
+      id: JORFTEXT000000868430}
+    - {reference: "décrets n° 48-1578, 49-1387, 50-658, 51-427, 51-1406 et 52-1130,\
+        \ indemnités de cherté de vie (le n° 51-427, absent des index, au JO du 17 avril\
+        \ 1951, p. 3815)", id: JORFTEXT000000686708}
+    - {reference: "décret n° 54-25 du 9 janvier 1954, limite d'âge (JO du 10 janvier\
+        \ 1954, p. 421 ; absent des index de la DILA)"}
+    - {reference: "loi n° 50-1010 du 19 août 1950 étendant la loi aux agents des services\
+        \ publics réguliers de voyageurs et de marchandises (jamais appliquée ; abrogée\
+        \ par le décret n° 54-953, article 6)", id: JORFTEXT000000500839}
+    - {reference: 'décret n° 54-953 du 14 septembre 1954, articles 1er, 2, 4 et 6',
+      id: JORFTEXT000000673682}
+    - {reference: "loi n° 55-359 du 3 avril 1955, article 49, taux des cotisations (JO\
+        \ du 4 avril 1955, p. 3371 ; absente des index de la DILA), transcrit dans data/reference/textes/apportes/"}
+    - {reference: 'décret n° 55-1513 du 23 novembre 1955, article 5', id: JORFTEXT000000491792}
+    - {reference: 'arrêté du 11 avril 1957, révision des pensions', id: JORFTEXT000000841677}
+    - {reference: "loi n° 57-354 du 22 mars 1957 (majorations pour enfants des pensions\
+        \ de réforme)", id: JORFTEXT000000692692}
+    - {reference: "arrêtés annuels de révision des pensions de 1957 à 1987 et du 29\
+        \ décembre 1988, transcrits dans data/reference/textes/apportes/"}
+    - {reference: 'décret n° 61-1141 du 16 octobre 1961 (article 13, 2° à 5°)', id: JORFTEXT000000685300}
+    - {reference: "décret n° 70-126 du 6 février 1970 (article 12, 4°, article 17 bis)",
+      id: JORFTEXT000000306981}
+    - {reference: 'décret n° 74-171 du 26 février 1974, financement de la caisse', id: LEGITEXT000006062168}
+    - {reference: 'décret n° 77-171 du 21 février 1977, financement de la caisse', id: JORFTEXT000000703471}
+    - {reference: 'arrêté du 22 décembre 1983, révision des pensions', id: LEGIARTI000006782728}
+    - {reference: 'décret n° 91-613 du 28 juin 1991, article 12', id: LEGIARTI000006775977}
+    - {reference: 'loi n° 91-1406 du 31 décembre 1991, article 31', id: LEGIARTI000006757502}
+    - {reference: 'code de la sécurité sociale, L. 715-1', id: LEGIARTI000006744043}
+    - {reference: 'code de la sécurité sociale, D. 715-1 à D. 715-9', id: LEGIARTI000006738884}
+    - {reference: 'décret n° 55-1297 du 3 octobre 1955, article 14', id: LEGIARTI000006767331}
     - {reference: arrêté du 24 mai 1956 (JO du 8 juin 1956), id: JORFTEXT000000255189}
     - {reference: 'code de la sécurité sociale, R. 711-1 7°', id: LEGIARTI000048031379}
     manque: >-
-      Une seule période, au niveau `estimee`, que les versions de la loi du 22 juillet
-      1922 ne coupent pas : son article 13 calcule la pension sur le salaire moyen des
-      trois dernières années, que le modèle ne connaît pas (la fiche prend les six derniers
-      mois), et, depuis 1943, à un cinquantième par année au service actif, partant
-      à cinquante-cinq ans, à un soixantième au sédentaire, partant à soixante ans ;
-      la fiche ne porte que le premier. Le décret n° 54-953 du 14 septembre 1954 n'affilie
-      au régime général que les agents embauchés postérieurement au 1er octobre 1954
-      (article 4) ; les autres restent à la caisse autonome mutuelle et à la loi de
-      1922, et cotisent depuis cette date 7 % de leur salaire, l'exploitant 13 %, les
-      autorités concédantes et l'État 8 % chacun (article 2). Le routage les passe pourtant
-      tous au régime général en 1955, la fiche n'ayant aucune période après 1954. Les
-      embauchés d'après ont, depuis le 1er janvier 1955, la complémentaire de la caisse
-      autonome de retraites complémentaires et de prévoyance du transport (décrets n°
-      54-1061 et 55-1297) : 6 % de toute la rémunération, à parts égales, aucune cotisation
-      sur le premier semestre 1955 — les trois premiers trimestres depuis le décret
-      n° 62-1495 — ; chaque année de service vaut, en points, 0,67 % de la rémunération
-      divisée par un salaire horaire de référence, 0,80 % au service roulant. L'arrêté
-      du 24 mai 1956 fixe ce salaire à 179 F pour 1955 et le point à 170 F jusqu'au
-      1er juillet 1956 ; ensuite, le conseil d'administration de la caisse fixe l'un
-      et l'autre (articles 18 et 29), et l'index du Journal officiel n'en porte aucun.
-      La caisse est en 1988 soumise à la compensation de l'Arrco, à laquelle le décret
-      n° 70-945 lui permettait de s'affilier. Le routage lui substitue le droit commun
-      du non-cadre : rien en 1955 et 1956, l'UNIRS de 1957 à 1960, l'Arrco ensuite.
+      Ce qui reste à lire. La date d'effet des seuils du décret n° 55-1617, imprimée
+      « 1er janvier 1944 », lue 1954. Le minimum des pensions entrées en jouissance
+      au second semestre 1986, qu'aucun texte lu ne fixe : l'arrêté du 16 juin 1986
+      abroge la somme que celui du 20 février fixait, et celui du 3 octobre ne la récrit
+      pas. Les indemnités de cherté de vie de 1953, présumées celles de 1952 faute de
+      texte trouvé, et celles de 720 et 360 F, servies de juin 1938 au plus tôt à novembre
+      1941. L'arrêté qui classe les emplois en catégories A et B. L'arrêté du 14 janvier
+      1954, qui n'est pas aux numéros du 16 au 21 janvier 1954, n'est plus cherché :
+      ses majorations provisoires viennent en déduction du rappel d'arrérages de la
+      nouvelle liquidation (loi n° 53-1327, article 12, I). Tout le reste est lu, au
+      fac-similé du Journal officiel quand l'index n'en a que la notice ou ne le porte
+      pas : les seuils de l'écrêtement de 1949 à 1992 (ceux de 1952 et 1953 au décret
+      n° 52-821), les coefficients de majoration des salaires de 1954 à 1983, le minimum
+      de 1970 à 1992, les coefficients de revalorisation de 1956 à 1992, les indemnités
+      de cherté de vie de décembre 1941 à 1952 (dont les ordonnances du 29 novembre
+      1944 et du 21 septembre 1945, la loi n° 48-487 et le décret n° 51-427), les taux
+      de cotisation de 1932, 1933, 1942, 1943, 1955 (loi n° 55-359, article 49), 1970,
+      1974 et 1977, l'article 18 d'origine et sa rédaction du décret n° 60-142, sans
+      date d'effet, en vigueur le 19 février 1960, lendemain de sa publication, la loi
+      n° 51-1081, qui autorise la caisse à majorer les rentes viagères de l'article
+      17. Le moteur sert aux pensions du régime la revalorisation du régime général,
+      que la caisse dépasse de 8,75 % de 1981 à 1992, dont 3,5 points en 1984 et 2,8
+      en 1983 (fiche revalorisation_chemins_fer_secondaires). Le périmètre, enfin :
+      le décret du 9 décembre 1933 (l'index le date du 9 novembre) étend la loi aux
+      régies et entreprises de transports en commun automobiles sur route qui ont le
+      caractère d'un service public, et aux entreprises qui concourent directement à
+      l'exploitation, sans affiliation antérieure au 1er avril 1932 ; le décret-loi
+      du 17 juin 1938, aux services publics automobiles de voyageurs et de marchandises,
+      l'affiliation attendant un décret (article 2), qui n'a sans doute jamais paru
+      : la loi n° 50-1010 du 19 août 1950 étend de nouveau la loi aux agents des services
+      publics réguliers de voyageurs et de marchandises, par un règlement d'administration
+      publique qu'une question orale au Conseil de la République dit encore à paraître
+      en janvier 1954 (Journal officiel du 21 janvier 1954, p. 810, n° 445), et le décret
+      n° 54-953 l'abroge, « dont les dispositions ne recevront pas application » (article
+      6). Les statuts du site ne nomment que le rail et le tramway.
 
   - code: cavimac
     nom: Régime des cultes (CAVIMAC)

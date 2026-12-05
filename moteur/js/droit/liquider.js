@@ -990,6 +990,12 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
       : (code1948 !== null ? code1948.trimestres
         : (auJour ? durees.servicesLiquidables(membres)
           : cumulPlafonne(acquisParRegime, membresDeLaDuree)));
+    // LES ANNÉES DE STAGE ne comptent pas : l'agent des chemins de fer
+    // secondaires n'est affilié qu'après un an de service (loi du 22 juillet
+    // 1922, article 3 ; `annees_de_stage` du fichier du régime).
+    if (periode.annees_de_stage) {
+      numerateur = Math.max(0, numerateur - 4 * periode.annees_de_stage);
+    }
     // L'EXERCICE D'AVANT LE RÉGIME : celui de l'avocat avant la loi du
     // 12 janvier 1948, stage compris (R. 723-30, R. 723-36, R. 723-39). Voir
     // `trimestresDAvantLeRegime`.
@@ -3270,6 +3276,7 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
   }
   const revenus = [];
   const anneesDesRevenus = [];
+  const nominaux = [];
   for (const annee of [...parAnnee.keys()].sort((a, b) => a - b)) {
     const [revenu, fraction] = parAnnee.get(annee);
     let retenu = borner(revenu * exceptionnelle(annee), annee, fraction);
@@ -3284,6 +3291,7 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
     }
     revenus.push(retenu * revaloriser(annee, anneeLiquidation));
     anneesDesRevenus.push(annee);
+    nominaux.push(retenu);
   }
 
   if (revenus.length === 0) {
@@ -3321,6 +3329,12 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
       regle.apres_soixante_ans_a_defaut
         ? trimestresAvantSoixanteAns(moteur, carriere, codesAdmis) : null,
     );
+  }
+  const dernieres = dernieresAnnees(reference);
+  if (dernieres !== null && anneesRetenues === null) {
+    return moyenneDesDernieresAnnees(moteur, code, dernieres, anneesDesRevenus, nominaux,
+      revenus, anneesDesRevenus.map((annee) => parAnnee.get(annee)[1]),
+      anneeLiquidation, moisLiquidation);
   }
   let retenus;
   if (anneesRetenues !== null) {
@@ -3399,6 +3413,58 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
     retenus = revenus;
   }
   return retenus.reduce((total, valeur) => total + valeur, 0.0) / retenus.length;
+}
+
+/**
+ * Le nombre des dernières années d'un salaire de référence, lu dans son nom
+ * (`3_dernieres_annees`, `6_dernieres_annees`), ou null.
+ */
+export function dernieresAnnees(reference) {
+  const lu = /^(\d+)_dernieres_annees$/.exec(reference ?? "");
+  return lu === null ? null : Number(lu[1]);
+}
+
+/** La fiche du montant des chemins de fer secondaires, qui porte les coefficients. */
+export const FICHE_PENSION_CHEMINS_FER_SECONDAIRES = "pension_chemins_fer_secondaires";
+
+/**
+ * LE SALAIRE MOYEN DES DERNIÈRES ANNÉES de la loi du 22 juillet 1922 (article
+ * 13) : la moyenne des `nombre` dernières années de service au régime, lues
+ * comme les douze fois `nombre` mois qui précèdent la cessation. Une année
+ * incomplète n'y compte que pour ses mois, la plus ancienne retenue pour ceux
+ * qui manquent, au prorata de son salaire. Depuis 1954, chaque salaire est
+ * affecté du coefficient de majoration que l'arrêté de l'année d'entrée en
+ * jouissance fixe pour son année (arrêté du 11 avril 1957, article 3, et
+ * suivants), que la version de la fiche porte (`coefficients_des_salaires`) ;
+ * l'année qui précède l'entrée en jouissance, que les tableaux de 1969 à 1971
+ * ne nomment pas, garde son salaire. Avant 1954, aucun coefficient : les
+ * salaires nominaux. Depuis 1984, la version le dit
+ * (`salaires_comme_le_regime_general`) : sans table — les arrêtés de 1984 à
+ * 1992, que l'index LEGI porte et que le récupérateur n'a pas lus, puis la
+ * CNAV depuis octobre 1992 (L. 715-1) —, les salaires suivent les
+ * coefficients du régime général.
+ */
+function moyenneDesDernieresAnnees(moteur, code, nombre, annees, nominaux, revalorises,
+  fractions, anneeLiquidation, moisLiquidation) {
+  const date = `${String(anneeLiquidation).padStart(4, "0")}-${String(moisLiquidation).padStart(2, "0")}-01`;
+  const regle = code === "chemins_fer_secondaires"
+    ? moteur.fichesDatees.regle(FICHE_PENSION_CHEMINS_FER_SECONDAIRES, date) : null;
+  const coefficients = regle?.coefficients_des_salaires ?? null;
+  const salaire = (rang) => {
+    if (coefficients !== null) {
+      return nominaux[rang] * (coefficients[String(annees[rang])] ?? 1.0);
+    }
+    return regle?.salaires_comme_le_regime_general ? revalorises[rang] : nominaux[rang];
+  };
+  let reste = nombre;
+  let somme = 0.0;
+  for (let rang = annees.length - 1; rang >= 0 && reste > 1e-9; rang -= 1) {
+    const fraction = fractions[rang] > 0 ? fractions[rang] : 1.0;
+    const pris = Math.min(fraction, reste);
+    somme += salaire(rang) * pris / fraction;
+    reste -= pris;
+  }
+  return somme / (nombre - reste);
 }
 
 /**

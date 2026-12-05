@@ -114,6 +114,22 @@ const proche = (obtenu, attendu, quoi) => assert.ok(
 
 const sous = (critere, champs = {}) => ({ ...REGLE_FUSION_DEFAUT, critere_taux: critere, ...champs });
 
+test("le régime des chemins de fer secondaires, sans cotisant depuis la limite d'âge de son dernier agent, n'entre pas dans la fusion", () => {
+  // Fermé aux embauchés depuis le 1er octobre 1954 (décret n° 54-953, article
+  // 4), il garde ses lignes ouvertes pour ses agents : ses 180 trimestres et
+  // ses trois dernières années ne sont la règle de personne qui cotise.
+  const avec = new CatalogueRegimes({ regimes: [...REGIMES(TRANCHE_1),
+    regime("chemins_fer_secondaires", "special", { creation: 1922, fermeture: 1954 }, periode({
+      age_ouverture: 60.0, age_taux_plein: 60.0, duree_requise_trimestres: 180,
+      salaire_reference: "3_dernieres_annees", taux_cotisation_retraite: 0.0825,
+      assiette: "deplafonnee",
+    }))] });
+  const fusionne = fusionner(avec, 2030);
+  assert.equal(fusionne.duree_requise_trimestres, 176);
+  assert.equal(fusionne.salaire_reference, "25_meilleures_annees");
+  assert.ok(!fusionne.regimes_fusionnes.includes("chemins_fer_secondaires"));
+});
+
 test("le régime unique retient, par paramètre, le plus défavorable des régimes vivants en répartition", () => {
   const fusionne = fusionner(CATALOGUE, 2030);
   assert.equal(fusionne.annee_bascule, 2030);

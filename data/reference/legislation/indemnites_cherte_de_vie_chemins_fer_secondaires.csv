@@ -1,0 +1,91 @@
+# Indemnités de cherté de vie des pensions des chemins de fer secondaires, VERSION PAR VERSION
+# ---------------------------------------------------------------------------------------
+# PROPOSITION du 29 novembre 2026, hors du dépôt. Les barèmes de la fiche
+# `revalorisation_chemins_fer_secondaires` : ceux de la loi du 18 novembre 1942, servis
+# depuis le 1er décembre 1941, et de l'ordonnance du 29 novembre 1944, depuis le 1er
+# décembre 1943 (indemnité en francs par tranche du montant de la pension) ; ceux de
+# l'ordonnance n° 45-2144, depuis le 1er mars 1945 : le barème A de 1944 doublé, et pour
+# chaque tranche du barème B la moitié du nouveau taux de même rang du barème A, au plus
+# 300 % du principal ; celui de la loi n° 46-2238 du 16 octobre 1946, servi depuis le 1er
+# janvier 1946 (en part du montant en principal de la pension, avec un minimum, au plus
+# 300 %). Barème A : pensions d'ancienneté, proportionnelles d'au moins vingt-cinq ans
+# de services, de réforme pour invalidité de service ; barème B : les autres pensions
+# proportionnelles et de réforme, et les pensions de réversion. Lus au fac-similé du
+# Journal officiel ; la colonne `texte` nomme la transcription
+# (data/reference/textes/apportes/<texte>.md).
+#
+depuis,texte,article,bareme,pension_de,pension_jusqu_a,indemnite_francs,taux_du_principal,minimum_francs,note
+1941-12-01,loi_1942_11_18_indemnites_cherte_de_vie_reseaux_secondaires,article 3,A,0,7500,2000,,,inférieur à 7 500 F
+1941-12-01,loi_1942_11_18_indemnites_cherte_de_vie_reseaux_secondaires,article 3,A,7501,15000,2400,,,
+1941-12-01,loi_1942_11_18_indemnites_cherte_de_vie_reseaux_secondaires,article 3,A,15001,25000,3000,,,
+1941-12-01,loi_1942_11_18_indemnites_cherte_de_vie_reseaux_secondaires,article 3,A,25001,30000,3500,,,
+1941-12-01,loi_1942_11_18_indemnites_cherte_de_vie_reseaux_secondaires,article 3,A,30001,35000,4000,,,
+1941-12-01,loi_1942_11_18_indemnites_cherte_de_vie_reseaux_secondaires,article 3,A,35001,40000,4500,,,
+1941-12-01,loi_1942_11_18_indemnites_cherte_de_vie_reseaux_secondaires,article 3,A,40001,45000,5000,,,
+1941-12-01,loi_1942_11_18_indemnites_cherte_de_vie_reseaux_secondaires,article 3,A,45001,50000,5500,,,
+1941-12-01,loi_1942_11_18_indemnites_cherte_de_vie_reseaux_secondaires,article 3,A,50001,55000,6000,,,
+1941-12-01,loi_1942_11_18_indemnites_cherte_de_vie_reseaux_secondaires,article 3,A,55001,60000,6500,,,
+1941-12-01,loi_1942_11_18_indemnites_cherte_de_vie_reseaux_secondaires,article 5,B,0,3500,1000,,,inférieur à 3 500 F
+1941-12-01,loi_1942_11_18_indemnites_cherte_de_vie_reseaux_secondaires,article 5,B,3501,7500,1300,,,
+1941-12-01,loi_1942_11_18_indemnites_cherte_de_vie_reseaux_secondaires,article 5,B,7501,12500,1600,,,
+1941-12-01,loi_1942_11_18_indemnites_cherte_de_vie_reseaux_secondaires,article 5,B,12501,15000,1800,,,
+1941-12-01,loi_1942_11_18_indemnites_cherte_de_vie_reseaux_secondaires,article 5,B,15501,17500,2000,,,imprimé « De 15.501 » ; la tranche précédente s'arrête à 15 000 F
+1941-12-01,loi_1942_11_18_indemnites_cherte_de_vie_reseaux_secondaires,article 5,B,17501,20000,2200,,,
+1941-12-01,loi_1942_11_18_indemnites_cherte_de_vie_reseaux_secondaires,article 5,B,20001,22500,2500,,,
+1941-12-01,loi_1942_11_18_indemnites_cherte_de_vie_reseaux_secondaires,article 5,B,22501,25000,2700,,,
+1941-12-01,loi_1942_11_18_indemnites_cherte_de_vie_reseaux_secondaires,article 5,B,25001,27500,3000,,,
+1941-12-01,loi_1942_11_18_indemnites_cherte_de_vie_reseaux_secondaires,article 5,B,27501,,3300,,,« de 27.501 à 30.000 fr. et au delà »
+1943-12-01,ordonnance_1944_11_29_indemnites_cherte_de_vie_reseaux_secondaires,article 5,A,0,7000,3500,,,inférieure ou égale à 7 000 F
+1943-12-01,ordonnance_1944_11_29_indemnites_cherte_de_vie_reseaux_secondaires,article 5,A,7001,10000,4500,,,
+1943-12-01,ordonnance_1944_11_29_indemnites_cherte_de_vie_reseaux_secondaires,article 5,A,10001,15000,5000,,,
+1943-12-01,ordonnance_1944_11_29_indemnites_cherte_de_vie_reseaux_secondaires,article 5,A,15001,20000,5500,,,
+1943-12-01,ordonnance_1944_11_29_indemnites_cherte_de_vie_reseaux_secondaires,article 5,A,20001,25000,6000,,,
+1943-12-01,ordonnance_1944_11_29_indemnites_cherte_de_vie_reseaux_secondaires,article 5,A,25001,30000,6500,,,
+1943-12-01,ordonnance_1944_11_29_indemnites_cherte_de_vie_reseaux_secondaires,article 5,A,30001,35000,8000,,,
+1943-12-01,ordonnance_1944_11_29_indemnites_cherte_de_vie_reseaux_secondaires,article 5,A,35001,40000,9500,,,
+1943-12-01,ordonnance_1944_11_29_indemnites_cherte_de_vie_reseaux_secondaires,article 5,A,40001,45000,11000,,,
+1943-12-01,ordonnance_1944_11_29_indemnites_cherte_de_vie_reseaux_secondaires,article 5,A,45001,50000,12000,,,
+1943-12-01,ordonnance_1944_11_29_indemnites_cherte_de_vie_reseaux_secondaires,article 5,A,50001,55000,13000,,,
+1943-12-01,ordonnance_1944_11_29_indemnites_cherte_de_vie_reseaux_secondaires,article 5,A,55001,60000,14000,,,
+1943-12-01,ordonnance_1944_11_29_indemnites_cherte_de_vie_reseaux_secondaires,article 7,B,0,3500,1800,,,inférieure ou égale à 3 500 F
+1943-12-01,ordonnance_1944_11_29_indemnites_cherte_de_vie_reseaux_secondaires,article 7,B,3501,5000,2300,,,
+1943-12-01,ordonnance_1944_11_29_indemnites_cherte_de_vie_reseaux_secondaires,article 7,B,5001,7500,2500,,,
+1943-12-01,ordonnance_1944_11_29_indemnites_cherte_de_vie_reseaux_secondaires,article 7,B,7501,10000,2800,,,
+1943-12-01,ordonnance_1944_11_29_indemnites_cherte_de_vie_reseaux_secondaires,article 7,B,10001,12500,3000,,,
+1943-12-01,ordonnance_1944_11_29_indemnites_cherte_de_vie_reseaux_secondaires,article 7,B,12501,15000,3300,,,
+1943-12-01,ordonnance_1944_11_29_indemnites_cherte_de_vie_reseaux_secondaires,article 7,B,15001,17500,4000,,,
+1943-12-01,ordonnance_1944_11_29_indemnites_cherte_de_vie_reseaux_secondaires,article 7,B,17501,20000,4800,,,
+1943-12-01,ordonnance_1944_11_29_indemnites_cherte_de_vie_reseaux_secondaires,article 7,B,20001,22500,5500,,,
+1943-12-01,ordonnance_1944_11_29_indemnites_cherte_de_vie_reseaux_secondaires,article 7,B,22501,25000,6000,,,
+1943-12-01,ordonnance_1944_11_29_indemnites_cherte_de_vie_reseaux_secondaires,article 7,B,25001,27500,6500,,,
+1943-12-01,ordonnance_1944_11_29_indemnites_cherte_de_vie_reseaux_secondaires,article 7,B,27501,,7000,,,« Et au-delà »
+1945-03-01,ordonnance_1945_09_21_indemnites_cherte_de_vie_reseaux_secondaires,article 1er,A,0,7000,7000,,,le double du barème A de 1944 ; au plus 300 % du principal
+1945-03-01,ordonnance_1945_09_21_indemnites_cherte_de_vie_reseaux_secondaires,article 1er,A,7001,10000,9000,,,le double du barème A de 1944 ; au plus 300 % du principal
+1945-03-01,ordonnance_1945_09_21_indemnites_cherte_de_vie_reseaux_secondaires,article 1er,A,10001,15000,10000,,,le double du barème A de 1944 ; au plus 300 % du principal
+1945-03-01,ordonnance_1945_09_21_indemnites_cherte_de_vie_reseaux_secondaires,article 1er,A,15001,20000,11000,,,le double du barème A de 1944 ; au plus 300 % du principal
+1945-03-01,ordonnance_1945_09_21_indemnites_cherte_de_vie_reseaux_secondaires,article 1er,A,20001,25000,12000,,,le double du barème A de 1944 ; au plus 300 % du principal
+1945-03-01,ordonnance_1945_09_21_indemnites_cherte_de_vie_reseaux_secondaires,article 1er,A,25001,30000,13000,,,le double du barème A de 1944 ; au plus 300 % du principal
+1945-03-01,ordonnance_1945_09_21_indemnites_cherte_de_vie_reseaux_secondaires,article 1er,A,30001,35000,16000,,,le double du barème A de 1944 ; au plus 300 % du principal
+1945-03-01,ordonnance_1945_09_21_indemnites_cherte_de_vie_reseaux_secondaires,article 1er,A,35001,40000,19000,,,le double du barème A de 1944 ; au plus 300 % du principal
+1945-03-01,ordonnance_1945_09_21_indemnites_cherte_de_vie_reseaux_secondaires,article 1er,A,40001,45000,22000,,,le double du barème A de 1944 ; au plus 300 % du principal
+1945-03-01,ordonnance_1945_09_21_indemnites_cherte_de_vie_reseaux_secondaires,article 1er,A,45001,50000,24000,,,le double du barème A de 1944 ; au plus 300 % du principal
+1945-03-01,ordonnance_1945_09_21_indemnites_cherte_de_vie_reseaux_secondaires,article 1er,A,50001,55000,26000,,,le double du barème A de 1944 ; au plus 300 % du principal
+1945-03-01,ordonnance_1945_09_21_indemnites_cherte_de_vie_reseaux_secondaires,article 1er,A,55001,60000,28000,,,le double du barème A de 1944 ; au plus 300 % du principal
+1945-03-01,ordonnance_1945_09_21_indemnites_cherte_de_vie_reseaux_secondaires,article 1er,B,0,3500,3500,,,la moitié du nouveau taux de même rang du barème A ; au plus 300 % du principal
+1945-03-01,ordonnance_1945_09_21_indemnites_cherte_de_vie_reseaux_secondaires,article 1er,B,3501,5000,4500,,,la moitié du nouveau taux de même rang du barème A ; au plus 300 % du principal
+1945-03-01,ordonnance_1945_09_21_indemnites_cherte_de_vie_reseaux_secondaires,article 1er,B,5001,7500,5000,,,la moitié du nouveau taux de même rang du barème A ; au plus 300 % du principal
+1945-03-01,ordonnance_1945_09_21_indemnites_cherte_de_vie_reseaux_secondaires,article 1er,B,7501,10000,5500,,,la moitié du nouveau taux de même rang du barème A ; au plus 300 % du principal
+1945-03-01,ordonnance_1945_09_21_indemnites_cherte_de_vie_reseaux_secondaires,article 1er,B,10001,12500,6000,,,la moitié du nouveau taux de même rang du barème A ; au plus 300 % du principal
+1945-03-01,ordonnance_1945_09_21_indemnites_cherte_de_vie_reseaux_secondaires,article 1er,B,12501,15000,6500,,,la moitié du nouveau taux de même rang du barème A ; au plus 300 % du principal
+1945-03-01,ordonnance_1945_09_21_indemnites_cherte_de_vie_reseaux_secondaires,article 1er,B,15001,17500,8000,,,la moitié du nouveau taux de même rang du barème A ; au plus 300 % du principal
+1945-03-01,ordonnance_1945_09_21_indemnites_cherte_de_vie_reseaux_secondaires,article 1er,B,17501,20000,9500,,,la moitié du nouveau taux de même rang du barème A ; au plus 300 % du principal
+1945-03-01,ordonnance_1945_09_21_indemnites_cherte_de_vie_reseaux_secondaires,article 1er,B,20001,22500,11000,,,la moitié du nouveau taux de même rang du barème A ; au plus 300 % du principal
+1945-03-01,ordonnance_1945_09_21_indemnites_cherte_de_vie_reseaux_secondaires,article 1er,B,22501,25000,12000,,,la moitié du nouveau taux de même rang du barème A ; au plus 300 % du principal
+1945-03-01,ordonnance_1945_09_21_indemnites_cherte_de_vie_reseaux_secondaires,article 1er,B,25001,27500,13000,,,la moitié du nouveau taux de même rang du barème A ; au plus 300 % du principal
+1945-03-01,ordonnance_1945_09_21_indemnites_cherte_de_vie_reseaux_secondaires,article 1er,B,27501,,14000,,,la moitié du nouveau taux de même rang du barème A ; au plus 300 % du principal
+1946-01-01,loi_1946_10_16_indemnites_cherte_de_vie_reseaux_secondaires,article 1er,A,0,20000,,2.20,16000,
+1946-01-01,loi_1946_10_16_indemnites_cherte_de_vie_reseaux_secondaires,article 1er,A,20001,40000,,2.05,44000,
+1946-01-01,loi_1946_10_16_indemnites_cherte_de_vie_reseaux_secondaires,article 1er,A,40001,60000,,1.90,62000,
+1946-01-01,loi_1946_10_16_indemnites_cherte_de_vie_reseaux_secondaires,article 1er,B,0,10000,,2.20,8000,
+1946-01-01,loi_1946_10_16_indemnites_cherte_de_vie_reseaux_secondaires,article 1er,B,10001,20000,,2.05,22000,
+1946-01-01,loi_1946_10_16_indemnites_cherte_de_vie_reseaux_secondaires,article 1er,B,20001,,,1.90,41000,« de 20.001 à 30.000 F et au delà »

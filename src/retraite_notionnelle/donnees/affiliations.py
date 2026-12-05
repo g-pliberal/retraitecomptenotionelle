@@ -42,7 +42,8 @@ def rang_borne(borne: int | str) -> int:
 #: Les classements de l'emploi ; ``icna``, l'ingénieur du contrôle de la
 #: navigation aérienne, a les âges de la super-active et la durée de services
 #: de l'active. Voir ``CLASSEMENTS_ACTIFS`` de ``moteur/js/regimes.js``.
-CLASSEMENTS_ACTIFS: tuple[str, ...] = ("active", "super_active", "icna")
+CLASSEMENTS_ACTIFS: tuple[str, ...] = ("active", "super_active", "icna",
+                                       "chemins_fer_secondaires_actif")
 
 FAMILLES_STATUT: dict[str, str] = {
     "prive": "Salariés du privé",

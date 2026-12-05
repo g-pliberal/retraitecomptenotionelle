@@ -1,0 +1,285 @@
+schema_version: 1
+id: enfants_chemins_fer_secondaires
+intitule: >-
+  La majoration pour enfants des chemins de fer secondaires (loi du 22 juillet 1922,
+  article 12, 4°) : depuis 1943, la pension d'ancienneté de tout agent, père ou mère,
+  qui a élevé trois enfants jusqu'à seize ans est majorée de 10 %, et de 5 % par enfant
+  au-delà, sans que la pension majorée dépasse le dernier salaire d'activité ; depuis le
+  24 mars 1957, aussi la pension de réforme après vingt-cinq ou trente ans ; depuis le
+  décret n° 70-126, pour les agents qui quittent le service après le 30 septembre 1968,
+  toute pension, l'enfant devant avoir été élevé neuf ans avant seize ans, et la
+  majoration suit la réversion. Aucune bonification de durée pour enfants.
+domaine: enfants
+regimes:
+- chemins_fer_secondaires
+etape: liquider_chaque_regime
+face: droit
+etat: approchee
+lit:
+- enfant.naissance, et le nombre d'enfants élevés jusqu'à seize ans (neuf ans au moins
+  depuis 1970)
+- la nature de la pension (ancienneté, proportionnelle, réforme)
+- la cessation de service, pour la règle de 1970
+- la pension calculée et le dernier salaire d'activité, qui la plafonne majorée
+ecrit:
+- la majoration de la pension pour enfants, au régime, et sa part dans la réversion
+dates_qui_decident:
+- liquidation.date_effet
+- cessation_d_activite
+# Les versions forment un partage des deux dates (§ 4.1) : la date d'effet sépare
+# l'avant-1943, et le 24 mars 1957, lendemain de la publication de la loi n° 57-354,
+# l'extension aux pensions de réforme ; depuis 1943, la cessation de service sépare ces
+# deux règles de celle du décret n° 70-126, qui ne vaut « qu'aux agents qui quittent le
+# service après le 30 septembre 1968 ». Le moteur la lit par le barème `taux_majoration_enfants` des
+# lignes de liquidation (majoration_enfants_regimes_speciaux), que la proposition
+# ajoute aux lignes de 1943 et de 1970 du fichier du régime.
+versions:
+- id: aucune_majoration_avant_1943
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006757571, article: "article 12", en_vigueur: 1922-07-25, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006757572, article: "article 12", en_vigueur: 1925-01-17, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006757573, article: "article 12", en_vigueur: 1928-04-01, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006757574, article: "article 12", en_vigueur: 1932-04-02, lu_le: 2026-11-24}
+  - {reference: "loi n° 48-487 du 21 mars 1948, Journal officiel n° 74 du 25 mars 1948, p. 2939-2940, transcrit dans data/reference/textes/apportes/loi_1948_03_21_indemnite_petits_cheminots_reseaux_secondaires.md", article: "article 5", publie_le: 1948-03-25, lu_le: 2026-11-29,
+     citation: "Art. 5. — Pour compter du 1er janvier 1948, les dispositions de l'article 5 de l'ordonnance du 2 décembre 1944, modifiant le quatrième paragraphe de l'article 12 de la loi du 22 juillet 1922, et relatives aux majorations de pensions accordées aux agents retraités ayant élevé trois enfants ou plus jusqu'à l'âge de seize ans, sont applicables aux bénéficiaires de retraites liquidées antérieurement au 1er janvier 1943."}
+  nee_de: LEGIARTI000006757571
+  bornes:
+    liquidation.date_effet: [null, 1943-01-01]
+    cessation_d_activite: [null, null]
+  contenu:
+    droit: >-
+      aucune majoration ni bonification pour enfants : les rédactions de l'article 12
+      de 1922 à 1942 n'en portent pas
+    lecture: >-
+      depuis le 1er janvier 1948, la majoration de l'article 12, 4°, dans la rédaction
+      de l'ordonnance du 2 décembre 1944, vaut aussi pour les pensions liquidées avant
+      le 1er janvier 1943 (loi n° 48-487, article 5) : 10 % de la pension d'ancienneté
+      pour trois enfants élevés jusqu'à seize ans, 5 % par enfant au-delà, servis depuis
+      cette échéance ; la fiche, qui partage les pensions par leur date d'effet, ne
+      l'écrit qu'ici
+    parametres:
+      taux_majoration_enfants: [0.0]
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI, le 24 novembre 2026
+- id: majoration_de_1943
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000321427, reference: "ordonnance du 2 décembre 1944, Journal officiel n° 140 du 3 décembre 1944, p. 1644-1645, transcrit dans data/reference/textes/apportes/ordonnance_1944_12_02_retraites_reseaux_secondaires.md", article: "article 5 (article 12, 4°)", publie_le: 1944-12-03, lu_le: 2026-11-29,
+     citation: "4° La pension d'ancienneté, telle qu'elle est déterminée par l'application des dispositions ci-dessus, est majorée de 10 p. 100 pour tout agent ayant élevé trois enfants jusqu'à l'âge de 16 ans. Si le nombre des enfants élevés jusqu'à l'âge de 16 ans est supérieur à trois, des majorations supplémentaires de 5 p. 100 sont ajoutées pour chaque enfant au delà du troisième. « Les majorations pour enfants calculées compte tenu des divers maxima applicables à la pension ne pourront pas, en s'ajoutant à cette pension, la porter au delà du dernier salaire d'activité soumis à retenue pour pension »."}
+  - {id: JORFTEXT000000321427, reference: "ordonnance du 2 décembre 1944, Journal officiel n° 140 du 3 décembre 1944, p. 1644-1645, transcrit dans data/reference/textes/apportes/ordonnance_1944_12_02_retraites_reseaux_secondaires.md", article: "article 12", publie_le: 1944-12-03, lu_le: 2026-11-29,
+     citation: "Les dispositions de la présente ordonnance, sauf celles prévues aux articles 4 et 11, prendront effet du 1er janvier 1943."}
+  - {id: LEGIARTI000006757575, article: "article 12, 4°", en_vigueur: 1943-01-01, publie_le: 1944-12-03, lu_le: 2026-11-24}
+  nee_de: JORFTEXT000000321427
+  bornes:
+    liquidation.date_effet: [1943-01-01, 1957-03-24]
+    cessation_d_activite: [null, 1968-10-01]
+  contenu:
+    droit: >-
+      10 % de la pension d'ancienneté pour trois enfants élevés jusqu'à seize ans, 5 %
+      par enfant au-delà du troisième ; la pension majorée ne dépasse pas le dernier
+      salaire d'activité soumis à retenue
+    beneficiaire: tout agent, homme ou femme, qui a élevé les enfants
+    conditions: la pension d'ancienneté seule
+    lecture: >-
+      de 1949 à 1953, l'indemnité de cherté de vie se calcule aussi sur les majorations
+      pour enfants (décret n° 49-1387 ; fiche revalorisation_chemins_fer_secondaires),
+      sans en changer le taux
+    parametres:
+      taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
+      beneficiaire: tout_parent
+      pensions: anciennete
+      plafond: dernier_salaire_d_activite
+      fiabilite: haute
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    l'ordonnance, la loi de 1957 et le décret n° 70-126 au fac-similé du Journal
+    officiel, le 29 novembre 2026
+- id: majoration_de_1957
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000692692, reference: "loi n° 57-354 du 22 mars 1957, Journal officiel n° 70 du 23 mars 1957, p. 3076, transcrit dans data/reference/textes/apportes/loi_1957_03_22_majorations_enfants_reseaux_secondaires.md", article: "article unique", publie_le: 1957-03-23, lu_le: 2026-11-29,
+     citation: "L'article 5 de l'ordonnance du 2 décembre 1944, modifiant les lois des 22 juillet 1922, 31 mars 1928, 31 mars 1932 et 18 janvier 1936, relatives aux retraites des agents des chemins de fer secondaires d'intérêt général, des chemins de fer d'intérêt local et des tramways, est complété comme suit : « Le bénéfice de ces majorations est étendu, sans condition d'âge, aux titulaires de pensions de réforme qui remplissent la condition de durée de service, vingt-cinq ou trente ans, prévue pour leur catégorie d'emploi »."}
+  - {id: LEGIARTI000006757576, article: "article 12, 4°", en_vigueur: 1961-12-04, lu_le: 2026-11-24,
+     citation: "Le bénéfice de ces majorations est étendu, sans condition d'âge, aux titulaires de pensions de réforme qui remplissent la condition de durée de service, vingt-cinq ou trente ans, prévue pour leur catégorie d'emploi."}
+  - {id: JORFTEXT000000869477, reference: "décret n° 60-141 du 12 février 1960, Journal officiel n° 41 du 18 février 1960, p. 1592, transcrit dans data/reference/textes/apportes/decret_1960_02_12_majorations_enfants_veuves_reseaux_secondaires.md", article: "article 1er", publie_le: 1960-02-18, lu_le: 2026-11-29,
+     citation: "Art. 1er. — Les veuves des agents des réseaux secondaires des voies ferrées d'intérêt local et des tramways, tributaires de la loi du 22 juillet 1922, qui ont droit à une pension égale à 50 p. 100 de la pension de réforme obtenue par leur mari après vingt-cinq ou trente années de services bénéficient de 50 p. 100 des majorations pour enfants prévues par la loi n° 57-354 du 22 mars 1957."}
+  - {id: LEGIARTI000006777339, article: "décret n° 60-141 du 12 février 1960, article 1er", en_vigueur: 1960-02-18, lu_le: 2026-11-24}
+  nee_de: JORFTEXT000000692692
+  bornes:
+    liquidation.date_effet: [1957-03-24, null]
+    cessation_d_activite: [null, 1968-10-01]
+  contenu:
+    droit: >-
+      10 % de la pension pour trois enfants élevés jusqu'à seize ans, 5 % par enfant
+      au-delà du troisième, la pension majorée ne dépassant pas le dernier salaire
+      d'activité soumis à retenue ; pour la pension d'ancienneté et, sans condition
+      d'âge, pour la pension de réforme qui rémunère vingt-cinq ou trente années de
+      services, selon la catégorie
+    beneficiaire: tout agent, homme ou femme, qui a élevé les enfants
+    conditions: >-
+      la veuve d'un agent titulaire d'une telle pension de réforme, qui a droit à la
+      moitié de celle-ci, reçoit la moitié de la majoration (décret n° 60-141, article
+      1er, depuis le 19 février 1960, lendemain de sa publication) ; les enfants décédés
+      par faits de guerre comptent (rédaction de 1961)
+    lecture: >-
+      la loi n° 57-354 complète l'article 5 de l'ordonnance du 2 décembre 1944, qui
+      récrit l'article 12, 4° ; sans date d'effet propre, elle vaut depuis le lendemain
+      de sa publication au Journal officiel du 23 mars 1957. L'index LEGI n'a pas de
+      rédaction de l'article 12 du 23 mars 1957 au 4 décembre 1961 ; celle du 4 décembre
+      1961 reprend la phrase de la loi
+    parametres:
+      taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
+      beneficiaire: tout_parent
+      pensions: anciennete_et_reforme_apres_25_ou_30_ans
+      plafond: dernier_salaire_d_activite
+      fiabilite: haute
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    l'ordonnance, la loi de 1957 et le décret n° 70-126 au fac-similé du Journal
+    officiel, le 29 novembre 2026
+- id: majoration_de_1970
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006757577, article: "article 12, 4°, a à e", en_vigueur: 1970-02-14, lu_le: 2026-11-24,
+     citation: "4° Quelle que soit la nature de la pension, une majoration de pensions est accordée aux titulaires ayant élevé au moins trois enfants"}
+  - {id: JORFTEXT000000306981, reference: "décret n° 70-126 du 6 février 1970, Journal officiel n° 38 du 14 février 1970, p. 1659-1660, transcrit dans data/reference/textes/apportes/decret_1970_02_06_majorations_minimum_reseaux_secondaires.md", article: "article 1er, I (article 12-4°, premier alinéa)", publie_le: 1970-02-14, lu_le: 2026-11-29,
+     citation: "Quelle que soit la nature de la pension, une majoration de pensions est accordée aux titulaires ayant élevé au moins trois enfants :"}
+  - {id: JORFTEXT000000306981, reference: "décret n° 70-126 du 6 février 1970, Journal officiel n° 38 du 14 février 1970, p. 1659-1660, transcrit dans data/reference/textes/apportes/decret_1970_02_06_majorations_minimum_reseaux_secondaires.md", article: "article 1er, I (article 12-4°, d)", publie_le: 1970-02-14, lu_le: 2026-11-29,
+     citation: "d) Le taux de la majoration de la pension est fixé à 10 p. 100 de son montant pour les trois premiers enfants, à 5 p. 100 par enfant au-delà du troisième sans que le montant de la pension majorée puisse excéder le dernier salaire d'activité soumis à retenue pour pension."}
+  - {id: JORFTEXT000000306981, reference: "décret n° 70-126 du 6 février 1970, Journal officiel n° 38 du 14 février 1970, p. 1659-1660, transcrit dans data/reference/textes/apportes/decret_1970_02_06_majorations_minimum_reseaux_secondaires.md", article: "article 1er, II", publie_le: 1970-02-14, lu_le: 2026-11-29,
+     citation: "II. — Les dispositions du présent article ne sont applicables qu'aux agents qui quittent le service après le 30 septembre 1968 et à leurs ayants cause."}
+  - {id: JORFTEXT000000306981, reference: "décret n° 70-126 du 6 février 1970, Journal officiel n° 38 du 14 février 1970, p. 1659-1660, transcrit dans data/reference/textes/apportes/decret_1970_02_06_majorations_minimum_reseaux_secondaires.md", article: "article 11", publie_le: 1970-02-14, lu_le: 2026-11-29,
+     citation: "En aucun cas l'effet pécuniaire de l'ensemble des mesures ci-dessus ne peut être antérieur au premier jour du mois suivant la date de parution du présent décret."}
+  nee_de: JORFTEXT000000306981
+  bornes:
+    liquidation.date_effet: [1943-01-01, null]
+    cessation_d_activite: [1968-10-01, null]
+  contenu:
+    droit: >-
+      « Le taux de la majoration de la pension est fixé à 10 p. 100 de son montant pour
+      les trois premiers enfants, à 5 p. 100 par enfant au-delà du troisième sans que le
+      montant de la pension majorée puisse excéder le dernier salaire d'activité soumis
+      à retenue pour pension » ; elle s'ajoute à la réversion dans la même proportion
+    beneficiaire: >-
+      le titulaire de toute pension, père ou mère, pour ses enfants, ceux de son
+      conjoint et ceux dont il a eu la délégation judiciaire
+    conditions: >-
+      chaque enfant élevé neuf ans au moins avant ses seize ans, ou avant la fin de sa
+      charge au sens des prestations familiales ; la majoration court du jour où
+      l'enfant a seize ans, ou remplit cette condition ; la veuve la reçoit dans la
+      proportion de sa réversion si elle a élevé les enfants dans les mêmes conditions ;
+      aucun effet pécuniaire avant le 1er mars 1970 (article 11)
+    parametres:
+      taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
+      beneficiaire: tout_parent
+      pensions: toutes
+      plafond: dernier_salaire_d_activite
+      fiabilite: haute
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    l'ordonnance, la loi de 1957 et le décret n° 70-126 au fac-similé du Journal
+    officiel, le 29 novembre 2026
+approximations:
+- version: [aucune_majoration_avant_1943]
+  ecart: >-
+    la majoration que la pension liquidée avant 1943 reçoit depuis le 1er janvier 1948
+    (loi n° 48-487, article 5) n'est pas portée : le barème de la version, lu à la
+    liquidation, reste nul
+  effet: >-
+    calculé à la main : une pension d'ancienneté de 6 000 F liquidée en 1935, pour un
+    agent qui a élevé trois enfants jusqu'à seize ans, reçoit au texte 600 F de plus par
+    an depuis 1948
+- version: [majoration_de_1943, majoration_de_1957, majoration_de_1970]
+  ecart: >-
+    le modèle range le régime parmi ceux de la fonction publique pour les enfants
+    (enfants_fonction_publique, priorite_majorations_enfants) : il donne à la mère une
+    bonification de durée par enfant, et rien au père ; la loi de 1922 ne connaît
+    aucune bonification, mais majore de 10 % la pension de tout agent, père ou mère,
+    qui a élevé trois enfants
+  effet: >-
+    mesuré le 24 novembre 2026 (cas_chiffres.py) : pour une agente née en 1930, agent
+    de 1950 à 1990, mère de trois enfants nés en 1953, 1956 et 1959, le modèle ajoute
+    830 € par an ; le texte, 10 % de la pension, 1 275 € pour le cas A, au père comme à
+    la mère
+- version: [majoration_de_1970]
+  ecart: >-
+    pour l'agent parti du 1er octobre 1968 au 28 février 1970, la fiche applique la
+    règle de 1970 dès la date d'effet de sa pension ; le texte ne la paie qu'à compter
+    du 1er mars 1970 (article 11 du décret n° 70-126), la règle de 1943 valant jusque-là
+  effet: >-
+    calculé à la main : une pension proportionnelle de 10 000 F prenant effet le
+    1er janvier 1969, pour un agent qui a élevé trois enfants, reçoit au texte sa
+    majoration de 1 000 F par an depuis mars 1970 ; la fiche la sert quatorze mois plus
+    tôt, soit 1 167 F de plus
+- version: [majoration_de_1943, majoration_de_1957, majoration_de_1970]
+  ecart: >-
+    la majoration court, dans le texte, du jour où le troisième enfant a seize ans s'il
+    est encore mineur au départ ; le plafond au dernier salaire d'activité n'est pas
+    porté, comme dans les autres régimes spéciaux
+  effet: non mesuré
+presomptions:
+  naissance_des_enfants: >-
+    la naissance de chaque enfant dont la date n'est pas déclarée
+  enfant_eleve_neuf_ans: >-
+    chaque enfant déclaré a été élevé neuf ans avant ses seize ans par l'agent (règle
+    de 1970)
+sources:
+  lu_le: 2026-11-29
+  prochaine_relecture: 2027-05-31
+  a_relire:
+  - >-
+    À retirer à l'intégration : chemins_fer_secondaires de enfants_fonction_publique et
+    de priorite_majorations_enfants, où il recevrait la bonification de la fonction
+    publique.
+  lectures:
+  - type: jorf
+    reference: >-
+      fac-similés du Journal officiel : ordonnance du 2 décembre 1944, lois n° 48-487
+      et 57-354, décrets n° 49-1387, 60-141 et 70-126, transcrits dans
+      data/reference/textes/apportes/
+    date: 2026-11-29
+  - type: legifrance
+    reference: >-
+      loi du 22 juillet 1922, article 12, toutes ses rédactions dans l'index LEGI ;
+      décret n° 60-141 du 12 février 1960 (LEGIARTI000006777339)
+    date: 2026-11-24
+  - type: jorf
+    reference: décret n° 70-126 du 6 février 1970, notice (JORFTEXT000000306981)
+    date: 1970-02-14
+textes_sans_effet:
+- {id: JORFTEXT000000686708, reference: "décret n° 49-1387 du 5 octobre 1949, Journal officiel n° 238 du 8 octobre 1949, p. 10086-10087, transcrit dans data/reference/textes/apportes/decret_1949_10_05_indemnite_reseaux_secondaires.md", article: "article 1er", publie_le: 1949-10-08, lu_le: 2026-11-29,
+   citation: "A compter du 1er janvier 1949, le taux de l'indemnité accordée par l'article 1er du décret n° 48-1578 du 8 octobre 1948 aux agents retraités des réseaux secondaires d'intérêt général, des voies ferrées d'intérêt local et des tramways, tributaires de la loi du 22 juillet 1922, ainsi qu'à leurs ayants cause, est fixé uniformément à 750 p. 100 du montant principal de la pension, ainsi que des majorations accordées aux intéressés ayant élevé trois enfants ou plus jusqu'à l'âge de seize ans.",
+   motif: "l'« augmentation des majorations pour enfants » du titre est l'indemnité de cherté de vie calculée sur elles comme sur la pension : leur taux de 10 % et 5 % ne change pas (fiche revalorisation_chemins_fer_secondaires)"}
+effet: >-
+  Les parents de trois enfants et plus : le père reçoit 10 % que le modèle ne lui donne
+  pas, la mère 10 % au lieu d'une bonification de durée.
+code:
+  moteur: >-
+    approchée : le régime reçoit la bonification de la fonction publique
+    (enfants_fonction_publique) ; la proposition du 24 novembre 2026 inscrit
+    majoration_enfants et le barème taux_majoration_enfants aux lignes de 1943 et de
+    1970 du fichier du régime, et l'ôte des deux listes de la fonction publique
+  javascript: >-
+    moteur/js/regimes.js : MajorationsPourEnfants ; moteur/js/droit/compter.js :
+    majorationPourEnfants
+  parametres: >-
+    contenu.parametres de chaque version : taux_majoration_enfants, beneficiaire,
+    pensions, plafond, fiabilite ; regimes/chemins_fer_secondaires.yaml :
+    taux_majoration_enfants, avantages_non_contributifs
+  tests: [tests/test_simulateur.py, tests/js/moteur.test.js]
+historique:
+- >-
+  2026-11-24 — la fiche naît, proposée hors du dépôt avec le fichier du régime :
+  l'article 12 de la loi de 1922 dans toutes ses rédactions de l'index LEGI.
+- >-
+  2026-11-29 — les fac-similés du Journal officiel lus : l'ordonnance du 2 décembre
+  1944, la loi n° 57-354, qui étend la majoration aux pensions de réforme après vingt-cinq
+  ou trente ans depuis le 24 mars 1957 (version majoration_de_1957), et le décret
+  n° 70-126, dont la règle ne paie rien avant le 1er mars 1970 ; le décret n° 49-1387
+  ne change pas les taux.
+- >-
+  2026-11-29 — la loi n° 48-487 et le décret n° 60-141 lus au Journal officiel : la
+  majoration vaut depuis le 1er janvier 1948 pour les pensions liquidées avant 1943 (non
+  portée, approximation), et la moitié qu'en reçoit la veuve de l'agent réformé depuis
+  le 19 février 1960.

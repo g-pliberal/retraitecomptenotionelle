@@ -130,6 +130,17 @@
 # identificateurs de l'institut médico-légal : le modèle ne connaît pas leur
 # corps, et retient la durée de la population la plus nombreuse — police et
 # surveillance pénitentiaire. Voir `docs/limites.md`.
+#
+# LA CATÉGORIE B DES CHEMINS DE FER SECONDAIRES a son classement,
+# `chemins_fer_secondaires_actif`, depuis le 5 décembre 2026 (statut
+# `agent_chemins_fer_secondaires_actif`). Loi du 22 juillet 1922, article 12, 1°,
+# rédaction de 1943 (LEGIARTI000006757575) : « cinquante-cinq ans d'âge et
+# vingt-cinq ans de services […] pour les agents qui ont passé quinze ans au moins
+# dans la catégorie B (service actif) » ; un cinquantième du salaire moyen par
+# année (article 13, 1°), au plus les trois quarts : 150 trimestres. Ni décote ni
+# surcote : l'âge d'annulation prend la limite d'âge de la catégorie, soixante ans
+# (décret n° 54-25, article 3). Le régime étant fermé en 1954, aucune réforme ne
+# déplace ces âges : une seule ligne.
 classement,generation,age_ouverture,age_annulation,services_requis_annees,duree_requise_trimestres,fiabilite
 active,1900,55.00,60.00,15,,haute
 active,1956.5,55.33,60.33,15,,haute
@@ -179,3 +190,4 @@ icna,1976,53.25,59.00,15,172,moyenne
 icna,1977,53.50,59.00,15,172,moyenne
 icna,1978,53.75,59.00,15,172,moyenne
 icna,1979,54.00,59.00,15,172,moyenne
+chemins_fer_secondaires_actif,1900,55.00,60.00,15,150,haute

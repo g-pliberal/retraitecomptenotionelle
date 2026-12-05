@@ -41,7 +41,7 @@ CARRIERES = (
     ("agent_sncf", 1975, "H", 57.0, 0),
     ("commercant", 1936, "H", 65.0, 0),
     ("artisan", 1936, "F", 64.0, 0),
-    ("agent_chemins_fer_secondaires", 1930, "H", 55.0, 0),
+    ("agent_chemins_fer_secondaires_actif", 1930, "H", 55.0, 0),
 )
 
 #: La grille du module de l'impôt seul : des années de chaque règle — chaque

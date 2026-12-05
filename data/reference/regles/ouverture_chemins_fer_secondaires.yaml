@@ -1,0 +1,328 @@
+schema_version: 1
+id: ouverture_chemins_fer_secondaires
+intitule: >-
+  Le droit à pension des agents des chemins de fer secondaires, des chemins de fer
+  d'intérêt local et des tramways (loi du 22 juillet 1922, articles 12, 14 et 17) :
+  depuis 1943, la pension d'ancienneté à soixante ans après trente ans de services, à
+  cinquante-cinq ans après vingt-cinq ans pour l'agent qui a quinze ans dans la
+  catégorie B (service actif) ; la retraite proportionnelle à l'âge de la retraite
+  dès quinze ans d'affiliation ; la pension différée jusqu'à la limite d'âge de
+  l'emploi pour qui quitte le service avec quinze ans. De 1923 à 1942, trente ans de
+  service dans tous les cas, cinquante-cinq ans pour le personnel roulant.
+domaine: age
+regimes:
+- chemins_fer_secondaires
+etape: ouvrir_le_droit
+face: droit
+etat: approchee
+lit:
+- les années de services ou d'affiliation au régime, et celles passées en catégorie B
+  (service actif), jusqu'en 1942 dans le service roulant
+- l'âge de l'agent à la date d'effet
+- la cessation de service, pour la pension différée de l'article 17
+ecrit:
+- l'âge d'ouverture et la durée de services qui fondent la pension d'ancienneté, ou la
+  retraite proportionnelle, ou la pension différée, au régime
+dates_qui_decident:
+- liquidation.date_effet
+# Les versions forment un partage de la date d'effet de la pension (§ 4.1). La
+# PROPOSITION du 24 novembre 2026 (fichier du régime qui l'accompagne) les porte au
+# moteur : chaque ligne de liquidation dit l'âge de la catégorie A, et la catégorie
+# B passe par une catégorie active propre au régime, comme celle de la fonction
+# publique (legislation/categorie_active.csv, ouvrir.js : derogationActive).
+versions:
+- id: avant_le_regime
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006757611, article: "loi du 22 juillet 1922, article 21", en_vigueur: 1922-07-25,
+     citation: "Le régime qui vient d'être défini entrera en vigueur le 1er janvier 1923.", lu_le: 2026-11-24}
+  nee_de: LEGIARTI000006757611
+  bornes:
+    liquidation.date_effet: [null, 1923-01-01]
+  contenu:
+    droit: aucune pension du régime avant le 1er janvier 1923
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    l'index LEGI (83 rédactions de la loi) et le Journal officiel, le 24 novembre 2026 :
+    aucun exemple chiffré de pension du régime
+- id: loi_de_1922
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006757571, article: "article 12", en_vigueur: 1922-07-25, lu_le: 2026-11-24,
+     citation: "Après trente ans de service, les agents - employés ou ouvriers de l'un ou l'autre sexe - auront droit à la retraite s'ils ont atteint l'âge de cinquante-cinq ans, quand ils appartiennent au personnel roulant, ou soixante ans, dans toutes les autres catégories."}
+  - {id: LEGIARTI000006757572, article: "article 12", en_vigueur: 1925-01-17, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006757583, article: "article 14", en_vigueur: 1922-07-25, lu_le: 2026-11-24,
+     citation: "Tout agent qui, en période normale, sera atteint par la limite d'âge, de cinquante-cinq ou soixante ans, avant d'avoir la durée de service prévue par la loi, aura droit, s'il a au moins quinze ans de service, à une retraite proportionnelle"}
+  - {id: LEGIARTI000006757592, article: "article 17", en_vigueur: 1922-07-25, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006757593, article: "article 17", en_vigueur: 1925-01-17, lu_le: 2026-11-24}
+  nee_de: LEGIARTI000006757571
+  bornes:
+    liquidation.date_effet: [1923-01-01, 1928-04-01]
+  contenu:
+    droit: >-
+      la retraite après trente ans de service, à cinquante-cinq ans pour le personnel
+      roulant — « tout agent ayant fait au moins quinze ans dans ce service roulant » —,
+      à soixante ans dans toutes les autres catégories ; l'agent peut être maintenu en
+      activité au-delà, l'entrée en jouissance reculant d'autant ; elle part du premier
+      du mois qui suit la mise à la retraite. Atteint par la limite d'âge avant trente
+      ans de service, l'agent qui en a quinze a une retraite proportionnelle ; moins de
+      quinze, la remise de ses versements, majorés de 3 %. L'agent qui quitte le
+      service hors de ces causes n'a pas de pension du régime : ses versements sont
+      reportés à la caisse des retraites ouvrières et paysannes et à la caisse
+      nationale des retraites pour la vieillesse (article 17)
+    parametres:
+      age_ouverture: {sedentaire: 60, roulant: 55}
+      services_requis_annees: 30
+      services_classes_requis_annees: {roulant: 15}
+      retraite_proportionnelle_annees_minimum: 15
+      pension_differee: aucune
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    l'index LEGI et le Journal officiel, le 24 novembre 2026 : aucun exemple chiffré
+- id: loi_de_1928
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006757573, article: "article 12", en_vigueur: 1928-04-01, lu_le: 2026-11-24,
+     citation: "Après trente ans d'affiliation, les agents, employés ou ouvriers de l'un ou de l'autre sexe, auront droit à la retraite s'ils ont atteint l'âge de cinquante-cinq ans quand ils appartiennent au personnel roulant ou soixante ans dans toutes les autres catégories."}
+  - {id: LEGIARTI000006757574, article: "article 12", en_vigueur: 1932-04-02, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006757584, article: "article 14", en_vigueur: 1928-04-01, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006757594, article: "article 17", en_vigueur: 1928-04-01, lu_le: 2026-11-24,
+     citation: "A partir du 1er janvier 1927, lorsqu'un agent, employé ou ouvrier, quittera le service en dehors des causes spécifiées ci-dessus, ses droits seront ainsi liquidés : S'il a au moins quinze ans d'affiliation, il aura droit à une pension de retraite différée jusqu'à ce qu'il ait atteint la limite d'âge de son emploi."}
+  - {id: LEGIARTI000006757595, article: "article 17", en_vigueur: 1935-10-24, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006757548, article: "article 3 (affiliation après un an de service continu)", en_vigueur: 1928-04-01, lu_le: 2026-11-24}
+  nee_de: LEGIARTI000006757573
+  bornes:
+    liquidation.date_effet: [1928-04-01, 1943-01-01]
+  contenu:
+    droit: >-
+      la retraite après trente ans d'AFFILIATION, à cinquante-cinq ans pour le
+      personnel roulant — quinze ans d'affiliation dans ce service —, à soixante ans
+      sinon. À la limite d'âge avant trente ans, quinze ans d'affiliation donnent une
+      retraite proportionnelle ; moins, une rente viagère du compte, ou son
+      remboursement à 5 % sur demande. Depuis le 1er janvier 1927, l'agent qui quitte
+      le service avec quinze ans d'affiliation a une pension différée jusqu'à la
+      limite d'âge de son emploi ; avec moins, ses versements forment une rente à
+      soixante ans, ou lui sont remboursés
+    conditions: >-
+      l'affiliation part du premier du mois qui suit une année de service continu
+      (article 3) : la première année n'est pas comptée, ce que le fichier du régime
+      écrit `annees_de_stage: 1`
+    parametres:
+      age_ouverture: {sedentaire: 60, roulant: 55}
+      services_requis_annees: 30
+      services_classes_requis_annees: {roulant: 15}
+      retraite_proportionnelle_annees_minimum: 15
+      pension_differee: {annees_minimum: 15, jusqu_a: limite_d_age_de_l_emploi}
+      annees_de_stage: 1
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    l'index LEGI et le Journal officiel, le 24 novembre 2026 : aucun exemple chiffré
+- id: regime_de_1943
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006757575, article: "article 12, 1° et 2°", en_vigueur: 1943-01-01, publie_le: 1944-12-03, lu_le: 2026-11-24,
+     citation: "1° Le droit à pension d'ancienneté est acquis aux agents employés ou ouvriers de l'un ou de l'autre sexe, à soixante ans d'âge après trente ans accomplis de services effectifs valables pour la retraite. Toutefois, il suffit de cinquante-cinq ans d'âge et de vingt-cinq ans de services valables pour la retraite pour les agents qui ont passé quinze ans au moins dans la catégorie B (service actif)"}
+  - {id: LEGIARTI000006757576, article: "article 12, 1° et 2°", en_vigueur: 1961-12-04, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006757577, article: "article 12, 1° et 2°", en_vigueur: 1970-02-14, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006757585, article: "article 14", en_vigueur: 1943-01-01, publie_le: 1944-12-03, lu_le: 2026-11-24,
+     citation: "Tout agent qui, en période normale, aura atteint l'âge fixé pour la retraite avant d'avoir la durée d'affiliation prévue par la loi, aura droit, s'il a au moins quinze ans d'affiliation, à une retraite proportionnelle sur la base de \"un soixantième\" du salaire moyen des trois dernières années, et par année d'affiliation s'il n'a pas accompli quinze ans au moins dans la catégorie B et de \"un cinquantième\" dans le cas contraire"}
+  - {id: LEGIARTI000006757599, article: "article 17", en_vigueur: 1959-12-22, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006757551, article: "article 3", en_vigueur: 1943-01-01, publie_le: 1944-12-03, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006757552, article: "article 3", en_vigueur: 1946-05-18, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006738884, article: "code de la sécurité sociale, D. 715-1", en_vigueur: 1992-10-01, lu_le: 2026-11-24,
+     citation: "Les prestations servies en application des articles 12 à 17, 18 et 25 bis de la loi du 22 juillet 1922"}
+  - {id: JORFTEXT000000321427, reference: "ordonnance du 2 décembre 1944, Journal officiel n° 140 du 3 décembre 1944, p. 1644-1645, transcrit dans data/reference/textes/apportes/ordonnance_1944_12_02_retraites_reseaux_secondaires.md", article: "article 5 (article 12, 1°)", publie_le: 1944-12-03, lu_le: 2026-11-29,
+     citation: "1° Le droit à pension d'ancienneté est acquis aux agents employés ou ouvriers de l'un ou de l'autre sexe, à soixante ans d'âge après trente ans accomplis de services effectifs valables pour la retraite. Toutefois, il suffit de cinquante-cinq ans d'âge et de vingt-cinq ans de services valables pour la retraite pour les agents qui ont passé quinze ans au moins dans la catégorie B (service actif) ;"}
+  - {id: JORFTEXT000000321427, reference: "ordonnance du 2 décembre 1944, Journal officiel n° 140 du 3 décembre 1944, p. 1644-1645, transcrit dans data/reference/textes/apportes/ordonnance_1944_12_02_retraites_reseaux_secondaires.md", article: "article 5 (article 12, 2°)", publie_le: 1944-12-03, lu_le: 2026-11-29,
+     citation: "2° Les intéressés pourront, s'ils le demandent, et avec le consentement de l'exploitant, être maintenus en activité au delà des âges ci-dessus indiqués ; l'entrée en jouissance de la pension sera alors reculée aussi longtemps que le titulaire restera en activité."}
+  - {id: JORFTEXT000000321427, reference: "ordonnance du 2 décembre 1944, Journal officiel n° 140 du 3 décembre 1944, p. 1644-1645, transcrit dans data/reference/textes/apportes/ordonnance_1944_12_02_retraites_reseaux_secondaires.md", article: "article 7 (article 14)", publie_le: 1944-12-03, lu_le: 2026-11-29,
+     citation: "1° Tout agent qui, en période normale, aura atteint l'âge fixé pour la retraite avant d'avoir la durée d'affiliation prévue par la loi, aura droit, s'il a au moins quinze ans d'affiliation, à une retraite proportionnelle sur la base de « un soixantième » du salaire moyen des trois dernières années, et par année d'affiliation s'il n'a pas accompli quinze ans au moins dans la catégorie B et de « un cinquantième » dans le cas contraire ; « 2° S'il a moins de quinze ans d'affiliation, il aura droit à la remise de tous les versements effectués à son compte, majorés de leurs intérêts au taux moyen des placements de la caisse autonome mutuelle, défalcation faite, le cas échéant, des sommes forfaitaires à verser aux assurances sociales pour le droit à pension. »"}
+  - {id: JORFTEXT000000321427, reference: "ordonnance du 2 décembre 1944, Journal officiel n° 140 du 3 décembre 1944, p. 1644-1645, transcrit dans data/reference/textes/apportes/ordonnance_1944_12_02_retraites_reseaux_secondaires.md", article: "article 12", publie_le: 1944-12-03, lu_le: 2026-11-29,
+     citation: "Les dispositions de la présente ordonnance, sauf celles prévues aux articles 4 et 11, prendront effet du 1er janvier 1943."}
+  nee_de: LEGIARTI000006757575
+  bornes:
+    liquidation.date_effet: [1943-01-01, null]
+  contenu:
+    droit: >-
+      la pension d'ancienneté à soixante ans après trente ans de services effectifs
+      valables pour la retraite ; à cinquante-cinq ans après vingt-cinq ans pour
+      l'agent qui a passé quinze ans au moins dans la catégorie B (service actif). La
+      liste des emplois de chaque catégorie, A (services sédentaires) et B (services
+      actifs), est fixée par arrêté. Le maintien en activité au-delà de ces âges,
+      demandé et consenti, recule l'entrée en jouissance, qui part du premier du mois
+      qui suit la mise à la retraite. À l'âge de la retraite avant la durée requise,
+      quinze ans d'affiliation donnent une retraite proportionnelle (article 14) ;
+      moins, la remise des versements avec leurs intérêts, défalcation faite de ce qui
+      est dû aux assurances sociales. Qui quitte le service avec quinze ans
+      d'affiliation a une pension différée jusqu'à la limite d'âge de son emploi
+      (article 17) ; avec moins, ses versements personnels sont capitalisés en rente à
+      soixante ans, ou remboursés si la rente est trop petite. Depuis le 1er octobre
+      1992, la CNAV liquide ces pensions par les articles 12 à 17 (D. 715-1)
+    parametres:
+      age_ouverture: {categorie_a: 60, categorie_b: 55}
+      services_requis_annees: {categorie_a: 30, categorie_b: 25}
+      services_classes_requis_annees: {categorie_b: 15}
+      retraite_proportionnelle_annees_minimum: 15
+      pension_differee: {annees_minimum: 15, jusqu_a: limite_d_age_de_l_emploi}
+      annees_de_stage: 1
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    l'index LEGI, le Journal officiel et les pages de la CNAV sur les régimes qu'elle
+    gère pour le compte de l'État, le 24 novembre 2026 : aucun exemple chiffré
+approximations:
+- version: [loi_de_1922, loi_de_1928, regime_de_1943]
+  ecart: >-
+    la saisie ne dit pas la catégorie, et le statut la porte : le sédentaire
+    (agent_chemins_fer_secondaires) ouvre à soixante ans, l'actif
+    (agent_chemins_fer_secondaires_actif) à cinquante-cinq ans après quinze ans de
+    services actifs ; la condition de trente ans (vingt-cinq en catégorie B) de la
+    pension d'ancienneté n'est pas opposée, ni le service roulant d'avant 1943
+  effet: non mesuré
+- version: [loi_de_1922, loi_de_1928, regime_de_1943]
+  ecart: >-
+    la retraite proportionnelle et la pension différée ne sont pas portées autrement
+    que par la règle commune du modèle, qui liquide la pension du régime à l'âge
+    d'ouverture quelle que soit la durée ; moins de quinze ans d'affiliation donnent
+    pourtant une rente ou un remboursement, non une pension
+  effet: non mesuré
+- version: [loi_de_1922, loi_de_1928, regime_de_1943]
+  ecart: >-
+    le routage ne fait entrer au régime qu'en 1930, quand le régime commence le
+    1er janvier 1923 ; et il compte au mois la borne du décret n° 54-953 (article 4) :
+    l'embauché du 1er octobre 1954, que le texte garde au régime, passe au régime
+    général avec ceux d'après
+  effet: non mesuré
+presomptions:
+  agent_en_activite: >-
+    l'agent est en activité jusqu'au départ saisi ; le maintien au-delà de l'âge
+    d'ouverture, que le texte subordonne au consentement de l'exploitant, est tenu
+    pour accordé, jusqu'à l'admission d'office du décret n° 54-25 depuis 1954 (fiche
+    limite_age_chemins_fer_secondaires)
+sources:
+  lu_le: 2026-11-29
+  prochaine_relecture: 2027-05-31
+  a_relire:
+  - >-
+    L'arrêté qui classe les emplois en catégories A et B (article 12, 2°) n'est pas dans
+    l'index. La saisie ne dit pas la catégorie : la proposition en fait deux statuts,
+    sédentaire et actif, puisque le texte distingue les deux catégories, et le champ de
+    saisie qui les fait choisir revient au chantier des pages.
+  - >-
+    La limite d'âge de l'emploi, où la pension différée prend effet (article 17) : la loi
+    de 1922 appelle « limite d'âge » l'âge de la retraite, « de cinquante-cinq ou
+    soixante ans » (article 14), et la fiche la tient pour l'âge d'ouverture de la
+    catégorie ; depuis le décret n° 54-25 du 9 janvier 1954, l'admission d'office se
+    fait à soixante ou soixante-cinq ans (fiche limite_age_chemins_fer_secondaires),
+    que la pension différée pourrait suivre. Pratique de la caisse inconnue.
+  lectures:
+  - type: jorf
+    reference: >-
+      fac-similés du Journal officiel : ordonnance du 2 décembre 1944, lois n° 46-2239,
+      48-487 et 57-354, transcrites dans data/reference/textes/apportes/
+    date: 2026-11-29
+  - type: legifrance
+    reference: >-
+      loi du 22 juillet 1922 (LEGITEXT000006073319), articles 2 bis, 3, 12, 14 à 17,
+      21, 21 bis, 21 ter, 25 bis et 25 ter, toutes leurs rédactions dans l'index LEGI
+    date: 2026-11-24
+  - type: jorf
+    reference: >-
+      décret n° 54-953 du 14 septembre 1954 (JORFTEXT000000673682), notice : « ART. 3 :
+      AFFILIATION DES PERSONNELS POSTERIEUREMENT AU 01-10-1954 »
+    date: 1954-09-23
+textes_sans_effet:
+- {id: JORFTEXT000000692692, reference: "loi n° 57-354 du 22 mars 1957, Journal officiel n° 70 du 23 mars 1957, p. 3076, transcrit dans data/reference/textes/apportes/loi_1957_03_22_majorations_enfants_reseaux_secondaires.md", article: "article unique", publie_le: 1957-03-23, lu_le: 2026-11-29,
+   citation: "Le bénéfice de ces majorations est étendu, sans condition d'âge, aux titulaires de pensions de réforme qui remplissent la condition de durée de service, vingt-cinq ou trente ans, prévue pour leur catégorie d'emploi ».",
+   motif: "elle étend aux pensions de réforme la majoration pour enfants (fiche enfants_chemins_fer_secondaires) ; le droit à pension de l'article 12, 1°, est inchangé"}
+- {id: JORFTEXT000000868430, reference: "loi n° 46-2239 du 16 octobre 1946, Journal officiel n° 243 du 17 octobre 1946, p. 8799-8800, transcrit dans data/reference/textes/apportes/loi_1946_10_16_liquidation_reseaux_secondaires.md", article: "article 1er", publie_le: 1946-10-17, lu_le: 2026-11-29,
+   motif: "elle fait liquider la pension sur toute la carrière au lieu de deux parts (fiche pension_chemins_fer_secondaires, version liquidation_de_1946) ; l'ouverture du droit est inchangée"}
+- {id: JORFTEXT000000868430, reference: "loi n° 46-2239 du 16 octobre 1946, Journal officiel n° 243 du 17 octobre 1946, p. 8799-8800, transcrit dans data/reference/textes/apportes/loi_1946_10_16_liquidation_reseaux_secondaires.md", article: "article 2 (article 17, alinéa 3)", publie_le: 1946-10-17, lu_le: 2026-11-29,
+   citation: "Le troisième alinéa de l'article 17 de la loi du 22 juillet 1922, modifié par l'article 12 de la loi du 21 mars 1928 [sic ; le titre dit « 31 mars 1928 »], est complété ainsi qu'il suit : « Toutefois, si cette rente est inférieure au minimum des rentes susceptibles d'être inscrites au grand livre de la caisse nationale des retraites pour la vieillesse, les versements personnels de l'agent lui seront simplement remboursés sans intérêt lorsque l'intéressé demandera la liquidation de ses droits ».",
+   motif: "la rente trop petite remboursée sans intérêt ; la pension différée après quinze ans est inchangée"}
+- {id: LEGIARTI000006757596, article: "article 17", en_vigueur: 1946-10-17, lu_le: 2026-11-24,
+   motif: "la rente trop petite remboursée sans intérêt ; la pension différée après quinze ans est inchangée"}
+- {id: LEGIARTI000006757597, article: "article 17", en_vigueur: 1948-03-25, lu_le: 2026-11-24,
+   motif: "le taux d'intérêt du remboursement fixé chaque année par le conseil d'administration ; la pension différée est inchangée"}
+- {reference: "loi n° 48-487 du 21 mars 1948, Journal officiel n° 74 du 25 mars 1948, p. 2939-2940, transcrit dans data/reference/textes/apportes/loi_1948_03_21_indemnite_petits_cheminots_reseaux_secondaires.md", article: "article 4 (article 17, paragraphe 5, dernier alinéa)", publie_le: 1948-03-25, lu_le: 2026-11-29,
+   citation: "Art. 4. — Le dernier alinéa du paragraphe 5 de l'article 17 de la loi du 22 juillet 1922, modifiée par le deuxième alinéa de l'article 13 du décret du 23 octobre 1935, est remplacé par le suivant : « Les agents licenciés avant d'avoir atteint quinze ans de service peuvent demander le remboursement, avec les intérêts simples, des sommes versées par eux à la caisse autonome mutuelle. Ces intérêts seront calculés à un taux fixé chaque année par le conseil d'administration et déterminé d'après le taux moyen des placements effectués par ladite caisse au cours de l'année précédente. » Cette disposition aura effet du 1er janvier 1943 pour les comptes des agents non encore liquidés à la date de la promulgation de la présente loi.",
+   motif: "l'agent licencié avant quinze ans de service peut demander le remboursement de ses versements avec intérêts simples, au taux que le conseil d'administration fixe chaque année d'après le rendement des placements de la caisse, depuis le 1er janvier 1943 pour les comptes non liquidés : le modèle ne sert pas ces remboursements"}
+- {id: LEGIARTI000006757598, article: "article 17", en_vigueur: 1952-11-30, lu_le: 2026-11-24,
+   motif: "l'agent déclassé par une réorganisation a une pension différée liquidée au déclassement, puis un complément, si c'est plus avantageux : la saisie ne connaît pas le déclassement"}
+- {id: LEGIARTI000006757588, article: "article 15", en_vigueur: 1943-01-01, lu_le: 2026-11-24,
+   motif: "la retraite immédiate de l'agent réformé après quinze ans d'affiliation : le modèle ne porte pas l'invalidité"}
+- {id: LEGIARTI000006757591, article: "article 16", en_vigueur: 1943-01-01, lu_le: 2026-11-24,
+   motif: "la pension d'invalidité imputable au service, au moins huit soixantièmes ou huit cinquantièmes : le modèle ne porte pas l'invalidité"}
+- {id: LEGIARTI000006757546, article: "article 2 bis", en_vigueur: 1970-04-01, lu_le: 2026-11-24,
+   motif: "le personnel de la caisse elle-même"}
+- {id: LEGIARTI000006757612, article: "article 21 bis", en_vigueur: 1970-02-14, lu_le: 2026-11-24,
+   motif: "les arrérages d'une demande tardive limités à quatre années : le modèle tient la demande pour faite à temps"}
+- {id: LEGIARTI000006757613, article: "article 21 ter", en_vigueur: 1970-02-14, lu_le: 2026-11-24,
+   motif: "la révision de la pension pour erreur, que le modèle ne connaît pas"}
+- {id: LEGIARTI000006757624, article: "article 25 bis", en_vigueur: 1964-08-05, lu_le: 2026-11-24,
+   motif: "les accords de coordination avec les autres régimes, sans règle de liquidation propre"}
+- {id: LEGIARTI000006757625, article: "article 25 ter", en_vigueur: 1964-08-05, lu_le: 2026-11-24,
+   motif: "le reversement des remboursements reçus par l'agent qu'un accord de coordination rend pensionnable"}
+- {id: LEGIARTI000006757541, article: "article 1er", en_vigueur: 1923-08-28, lu_le: 2026-11-24,
+   motif: "le périmètre : les agents en service permanent des voies ferrées d'intérêt local et des chemins de fer d'intérêt général hors loi de 1909, que le routage porte par le statut"}
+- {id: LEGIARTI000006757542, article: "article 1er", en_vigueur: 1932-04-02, lu_le: 2026-11-24,
+   motif: "le même périmètre ; la note du décret n° 54-953 (article 3) met fin au 1er octobre 1954 aux opérations des alinéas 3 et 4 de son paragraphe 4 (les compagnies à régime propre)"}
+- {id: LEGIARTI000006757543, article: "article 2", en_vigueur: 1922-07-25, lu_le: 2026-11-24,
+   motif: "le périmètre : les agents attachés de manière régulière et permanente à un réseau"}
+- {id: LEGIARTI000006757544, article: "article 2", en_vigueur: 1928-04-01, lu_le: 2026-11-24,
+   motif: "le même périmètre"}
+- {id: LEGIARTI000006757545, article: "article 2", en_vigueur: 1932-04-02, lu_le: 2026-11-24,
+   motif: "le périmètre s'étend aux agents d'une exploitation mixte de voies ferrées et de transports en commun sur route, et garde leurs droits à ceux dont la ligne est remplacée par un car : les libellés des statuts ne les nomment pas (LISEZ-MOI)"}
+- {id: LEGIARTI000006757549, article: "article 3", en_vigueur: 1932-04-02, lu_le: 2026-11-24,
+   motif: "l'affiliation après un an de service continu, accompli après le service militaire, comme en 1928"}
+- {id: LEGIARTI000006757550, article: "article 3", en_vigueur: 1932-04-02, lu_le: 2026-11-24,
+   motif: "la même règle, dans la rédaction que l'index fait courir jusqu'en 1943"}
+- {id: LEGIARTI000006757586, article: "article 15", en_vigueur: 1922-07-25, lu_le: 2026-11-24,
+   motif: "la retraite immédiate de l'agent réformé après quinze ans : le modèle ne porte pas l'invalidité"}
+- {id: LEGIARTI000006757587, article: "article 15", en_vigueur: 1928-04-01, lu_le: 2026-11-24,
+   motif: "la même, au cinquantième : le modèle ne porte pas l'invalidité"}
+- {id: LEGIARTI000006757589, article: "article 16", en_vigueur: 1922-07-25, lu_le: 2026-11-24,
+   motif: "la pension d'invalidité imputable au service : le modèle ne porte pas l'invalidité"}
+- {id: LEGIARTI000006757590, article: "article 16", en_vigueur: 1928-04-01, lu_le: 2026-11-24,
+   motif: "la même, au cinquantième : le modèle ne porte pas l'invalidité"}
+- {id: LEGIARTI000024060704, article: "article 26", en_vigueur: 2007-02-22, lu_le: 2026-11-24,
+   motif: "la loi s'applique au Bas-Rhin, au Haut-Rhin et à la Moselle (ainsi depuis 1922) : le modèle n'y distingue rien"}
+effet: >-
+  Tout agent du régime : le sédentaire part à soixante ans et non cinquante-cinq, et
+  l'agent embauché avant octobre 1954 reste au régime jusqu'à son départ.
+code:
+  moteur: >-
+    depuis le 5 décembre 2026, le fichier du régime porte quatre lignes datées au jour
+    (age_ouverture, duree_requise_trimestres, annees_de_stage) ; la catégorie B a son
+    classement, chemins_fer_secondaires_actif (legislation/categorie_active.csv et
+    duree_services_actifs.csv), que porte le statut agent_chemins_fer_secondaires_actif,
+    à côté d'agent_chemins_fer_secondaires (legislation/affiliations.yaml), qui garde au
+    régime les embauchés d'avant le 1er octobre 1954
+  javascript: >-
+    moteur/js/droit/ouvrir.js : ageOuverture, derogationActive, servicesDansLeRegime ;
+    moteur/js/regimes.js : Regime
+  parametres: >-
+    contenu.parametres de chaque version : age_ouverture, services_requis_annees,
+    services_classes_requis_annees, retraite_proportionnelle_annees_minimum,
+    pension_differee, annees_de_stage ; regimes/chemins_fer_secondaires.yaml :
+    age_ouverture, duree_requise_trimestres, annees_de_stage, du
+  tests: [tests/test_cycle_de_vie_portage.py, tests/js/cycle-de-vie.test.js]
+historique:
+- >-
+  2026-11-24 — la fiche naît, proposée hors du dépôt avec le fichier du régime qu'elle
+  accompagne (note de décision 0009, régime à remplir complètement) : les articles 3,
+  12, 14, 17 et 21 de la loi de 1922, dans toutes leurs rédactions de l'index LEGI.
+- >-
+  2026-11-29 — les fac-similés du Journal officiel lus : l'ordonnance du 2 décembre 1944
+  cite son texte au lieu de sa notice ; les lois n° 46-2239 et 57-354, à relire, ne
+  changent pas l'ouverture du droit.
+- >-
+  2026-11-29 — la loi n° 48-487 lue au Journal officiel du 25 mars 1948 : son article 4
+  récrit le remboursement de l'agent licencié avant quinze ans de service, que le modèle
+  ne sert pas.
+- >-
+  2026-12-01 — la catégorie n'est plus une question posée au propriétaire : le texte
+  distingue les catégories A et B, et un statut unique servirait à l'une les droits de
+  l'autre ; la proposition garde deux statuts, sédentaire et actif, et le champ de
+  saisie revient au chantier des pages. Un sédentaire né en 1925, agent de 1950 à 1985,
+  part au texte à soixante ans en 1985, au soixantième ; un statut actif unique le
+  ferait partir à cinquante-cinq ans en 1980, au cinquantième.

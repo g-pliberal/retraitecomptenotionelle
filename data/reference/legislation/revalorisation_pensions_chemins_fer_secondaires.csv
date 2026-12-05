@@ -1,0 +1,54 @@
+# La revalorisation des pensions servies par la caisse autonome mutuelle, de 1956 au
+# 1er octobre 1992, au format de revalorisation_pensions.csv : le rapport annuel des
+# arrêtés de révision, au 1er janvier, de 1956 à 1983 ; deux fractions par an de 1984
+# à 1992. PROPOSITION du 29 novembre 2026, tirée de la fiche
+# revalorisation_chemins_fer_secondaires. Avant 1956, les indemnités de cherté de vie
+# et la nouvelle liquidation de 1954, que la table ne dit pas (voir la fiche) ; depuis
+# le 1er octobre 1992 (L. 715-1), la série du régime général.
+date_effet,coefficient,mensuel_superieur_a,mensuel_au_plus,reference,fiabilite
+1956-01-01,1.1,,,article 4 (JORFTEXT000000841677),haute
+1957-01-01,1.11,,,article 2 (JORFTEXT000000837860),haute
+1958-01-01,1.1,,,article 1er (rapport) (JORFTEXT000000619763),haute
+1959-01-01,1.135,,,article 1er (rapport) (JORFTEXT000000472100),haute
+1960-01-01,1.09,,,article 1er (rapport) (JORFTEXT000000659580),haute
+1961-01-01,1.056,,,article 1er (rapport) (JORFTEXT000000839082),haute
+1962-01-01,1.082,,,article 1er (rapport) (JORFTEXT000000619831),haute
+1963-01-01,1.096,,,article 1er (rapport) (JORFTEXT000000625452),haute
+1964-01-01,1.126,,,article 1er (rapport) (JORFTEXT000000621070),haute
+1965-01-01,1.068,,,article 1er (rapport) (JORFTEXT000000819890),haute
+1966-01-01,1.066,,,article 1er (rapport) (JORFTEXT000000664146),haute
+1967-01-01,1.052,,,article 1er (rapport) (JORFTEXT000000443122),haute
+1968-01-01,1.064,,,article 1er (rapport) (JORFTEXT000000662952),haute
+1969-01-01,1.096,,,article 1er (rapport) (JORFTEXT000000482893),haute
+1970-01-01,1.108,,,article 1er (rapport) (JORFTEXT000000632871),haute
+1971-01-01,1.102,,,article 1er (rapport) (JORFTEXT000000284069),haute
+1972-01-01,1.123,,,article 1er (rapport) (JORFTEXT000000832820),haute
+1973-01-01,1.125,,,article 1er (rapport) (JORFTEXT000000452695),haute
+1974-01-01,1.122,,,article 1er (rapport) (JORFTEXT000000833941),haute
+1975-01-01,1.157,,,article 1er (rapport) (JORFTEXT000000643633),haute
+1976-01-01,1.197,,,article 1er (rapport) (JORFTEXT000000293256),haute
+1977-01-01,1.158,,,article 1er (rapport) (JORFTEXT000000312497),haute
+1978-01-01,1.136,,,article 1er (rapport) (JORFTEXT000000327405),haute
+1979-01-01,1.152,,,article 1er (rapport) (JORFTEXT000000860498),haute
+1980-01-01,1.13,,,article 1er (rapport) (JORFTEXT000000311349),haute
+1981-01-01,1.148,,,article 1er (rapport) (JORFTEXT000000677003),haute
+1982-01-01,1.153,,,article 1er (rapport) (JORFTEXT000000859733),haute
+1983-01-01,1.112,,,article 1er (rapport) (JORFTEXT000000472905),haute
+1984-01-01,1.0375,,,"arrêté du 30 décembre 1983, article 1er (LEGIARTI000006782742)",haute
+1984-07-01,1.0375,,,"arrêté du 30 décembre 1983, article 1er (LEGIARTI000006782742)",haute
+1985-01-01,1.036,,,article 1er (JORFTEXT000000316766),haute
+1985-07-01,1.022,,,article 1er (JORFTEXT000000316766),haute
+1986-01-01,1.02,,,article 1er (JORFTEXT000000297650),haute
+1986-10-01,1.005,,,article 1er (JORFTEXT000000297650),haute
+1987-01-01,1.017,,,article 1er (JORFTEXT000000494701),haute
+1987-07-01,1.011,,,article 1er (JORFTEXT000000494701),haute
+1988-01-01,1.026,,,"arrêté du 1er février 1988, article 1er (LEGIARTI000006785277)",haute
+1988-07-01,1.013,,,"arrêté du 1er février 1988, article 1er (LEGIARTI000006785277)",haute
+1989-01-01,1.013,,,article 1er (JORFTEXT000000506869),haute
+1989-07-01,1.012,,,article 1er (JORFTEXT000000506869),haute
+1990-01-01,1.0215,,,"arrêté du 26 décembre 1989, article 1er (LEGIARTI000006786762)",haute
+1990-07-01,1.013,,,"arrêté du 26 décembre 1989, article 1er (LEGIARTI000006786762)",haute
+1991-01-01,1.017,,,"arrêté du 22 janvier 1991, article 1er (LEGIARTI000006787526)",haute
+1991-07-01,1.008,,,"arrêté du 1er juillet 1991, article 1er (LEGIARTI000006788132)",haute
+1992-01-01,1.01,,,"arrêté du 23 mars 1992, article 1er (LEGIARTI000006788472)",haute
+1992-07-01,1.018,,,"arrêté du 23 mars 1992, article 1er (LEGIARTI000006788472)",haute

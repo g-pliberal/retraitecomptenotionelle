@@ -1,0 +1,42 @@
+# Le minimum de la pension des chemins de fer secondaires (loi du 22 juillet 1922,
+# article 17 bis, depuis le décret n° 70-126), par date d'entrée en jouissance, en
+# francs par an, hors majorations pour enfants, dans la limite des trois quarts du
+# salaire moyen ; trente ans de services, ou vingt-cinq dont quinze en catégorie B.
+# PROPOSITION du 29 novembre 2026, tirée de la fiche minimum_pension_chemins_fer_secondaires.
+# Montants lus au Journal officiel ou dans l'index LEGI, sauf le second semestre 1986,
+# qu'aucun texte lu ne fixe (moyenne) : de juillet à septembre, la somme de janvier ;
+# depuis le 1er octobre, celle-ci revalorisée de 0,5 % comme les pensions.
+date_effet_depuis,montant_francs,fiabilite,reference
+1970-03-01,5737.89,haute,article 2 (article 17 bis : 4 725 F) (JORFTEXT000000306981)
+1971-01-01,6323.15,haute,article 5 (JORFTEXT000000284069)
+1972-01-01,7101,haute,article 5 (JORFTEXT000000832820)
+1973-01-01,7989,haute,article 5 (JORFTEXT000000452695)
+1974-01-01,8964,haute,article 5 (JORFTEXT000000833941)
+1975-01-01,10371,haute,article 5 (JORFTEXT000000643633)
+1976-01-01,12414,haute,article 5 (JORFTEXT000000293256)
+1977-01-01,14375,haute,article 5 (JORFTEXT000000312497)
+1978-01-01,16330,haute,article 5 (JORFTEXT000000327405)
+1979-01-01,18812,haute,article 5 (JORFTEXT000000860498)
+1980-01-01,21258,haute,article 5 (JORFTEXT000000311349)
+1981-01-01,24404,haute,article 5 (JORFTEXT000000677003)
+1982-01-01,28138,haute,article 5 (JORFTEXT000000859733)
+1983-01-01,31290,haute,article 5 (JORFTEXT000000472905)
+1984-01-01,32463,haute,"arrêté du 30 décembre 1983, article 4 (LEGIARTI000006782745)"
+1984-07-01,33680,haute,"arrêté du 30 décembre 1983, article 4 (LEGIARTI000006782745)"
+1985-01-01,34892,haute,article 4 (JORFTEXT000000316766)
+1985-07-01,35660,haute,article 4 (JORFTEXT000000316766)
+1986-01-01,36373,haute,article 4 (JORFTEXT000000297650)
+1986-07-01,36373,moyenne,article 4 (JORFTEXT000000297650)
+1986-10-01,36555,moyenne,article 4 (JORFTEXT000000297650)
+1987-01-01,37176,haute,article 4 (JORFTEXT000000494701)
+1987-07-01,37585,haute,article 4 (JORFTEXT000000494701)
+1988-01-01,38562,haute,"arrêté du 1er février 1988, article 4 (LEGIARTI000006785280)"
+1988-07-01,39064,haute,"arrêté du 1er février 1988, article 4 (LEGIARTI000006785280)"
+1989-01-01,39572,haute,article 4 (JORFTEXT000000506869)
+1989-07-01,40047,haute,article 4 (JORFTEXT000000506869)
+1990-01-01,40908,haute,"arrêté du 26 décembre 1989, article 4 (LEGIARTI000006786765)"
+1990-07-01,41440,haute,"arrêté du 26 décembre 1989, article 4 (LEGIARTI000006786765)"
+1991-01-01,42144,haute,"arrêté du 22 janvier 1991, article 4 (LEGIARTI000006787529)"
+1991-07-01,42481,haute,"arrêté du 1er juillet 1991, article 4 (LEGIARTI000006788136)"
+1992-01-01,42906,haute,article 17 bis (LEGIARTI000006757601)
+1992-07-01,43678,haute,article 17 bis (LEGIARTI000006757601)

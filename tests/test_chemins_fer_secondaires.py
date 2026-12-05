@@ -1,0 +1,164 @@
+"""Les chemins de fer secondaires au texte : les tests qui ouvriront l'intégration.
+
+Proposés le 24 novembre 2026, posés le 5 décembre 2026 avec le premier lot de
+l'intégration : le routage, les deux catégories, le salaire moyen des trois dernières
+années et ses coefficients, l'année de stage. Le minimum de l'article 17 bis, la
+majoration pour enfants et la limite d'âge viennent avec leurs lots. Chaque valeur
+attendue est calculée à la main depuis le texte cité ; aucune ne vient du moteur.
+
+Les montants sont en euros courants de la date d'effet, par an ; les francs se
+convertissent à 6,55957 F pour un euro. Les carrières sont écrites ligne à ligne,
+salaires nominaux, pour que le salaire moyen se calcule sans série macro.
+"""
+from __future__ import annotations
+
+import csv
+from pathlib import Path
+
+import pytest
+
+from retraite_notionnelle.calendrier import DateMois
+from retraite_notionnelle.config import Parametres
+from retraite_notionnelle.types_du_pont.carriere import AnneeCarriere
+
+from facade import Carriere, Simulateur
+
+RACINE = Path(__file__).resolve().parents[1]
+LEGISLATION = RACINE / "data" / "reference" / "legislation"
+F = 6.55957
+SEDENTAIRE = "agent_chemins_fer_secondaires"
+ACTIF = "agent_chemins_fer_secondaires_actif"
+
+
+@pytest.fixture(scope="module")
+def simulateur():
+    return Simulateur(Parametres())
+
+
+def _carriere(statut, naissance, debut, fin, salaires, age, **options):
+    """Agent du 1er janvier de `debut` au 31 décembre de `fin`, né le 15 janvier ;
+    `salaires` donne le salaire des dernières années, 1 000 € les autres."""
+    return Carriere(
+        annee_naissance=naissance, mois_naissance=1, jour_naissance=15, sexe="H",
+        age_liquidation=age, identifiant=f"{statut} {naissance}",
+        lignes=[AnneeCarriere(annee=an, revenu=salaires.get(an, 1_000.0),
+                              trimestres_valides=4, affiliation=statut)
+                for an in range(debut, fin + 1)],
+        **options)
+
+
+def _pension(simulateur, carriere):
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    pensions = {p.regime: p for p in resultat.pensions_par_regime}
+    return pensions["chemins_fer_secondaires"]
+
+
+def test_l_agent_embauche_avant_octobre_1954_reste_a_la_caisse_jusqu_a_son_depart(simulateur):
+    """Décret n° 54-953 du 14 septembre 1954, article 4 (JO du 23 septembre 1954) :
+    seuls les agents « embauchés postérieurement au 1er octobre 1954 » vont au
+    régime général ; les autres restent à la caisse autonome mutuelle, et la loi
+    de 1922 les liquide encore (D. 715-1). Rouge aujourd'hui : le routage les passe
+    tous au régime général en 1955."""
+    affiliations = simulateur.affiliations
+    for statut in (SEDENTAIRE, ACTIF):
+        for annee in (1950, 1955, 1970, 1990):
+            assert affiliations.regimes(statut, annee, DateMois(1950, 1)) == (
+                "chemins_fer_secondaires",), (statut, annee)
+        # L'embauché de novembre 1954 relève du droit commun, année pour année.
+        for annee in (1955, 1960, 1975):
+            assert (affiliations.regimes(statut, annee, DateMois(1954, 11))
+                    == affiliations.regimes("salarie_prive_non_cadre", annee,
+                                            DateMois(1954, 11))), (statut, annee)
+
+
+def test_le_sedentaire_liquide_au_soixantieme_du_salaire_des_trois_dernieres_annees(simulateur):
+    """Loi du 22 juillet 1922, article 12, 1°, et article 13, 1° (rédactions de 1943) :
+    à soixante ans après trente ans de services, « un soixantième du salaire moyen
+    des trois dernières années et par année d'affiliation » ; l'affiliation part
+    après un an de service (article 3). Les salaires sont affectés des
+    coefficients de l'arrêté du 21 avril 1975 (article 2) pour les entrées en
+    jouissance de 1975 : 1,298 pour 1972, 1,157 pour 1973, 1 pour 1974. Agent du
+    1er janvier 1935 au 31 décembre 1974, né le 15 janvier 1915 : 39 années
+    d'affiliation, salaire moyen (3 000 × 1,298 + 3 300 × 1,157 + 3 600) / 3 =
+    3 770,70 €, pension 39/60 × 3 770,70 = 2 450,955 € par an dès le 1er février
+    1975. Rouge avant l'intégration : le modèle prenait 75 % des six derniers mois
+    sur 150 trimestres, et sortait l'agent du régime en 1955."""
+    carriere = _carriere(SEDENTAIRE, 1915, 1935, 1974,
+                         {1972: 3_000.0, 1973: 3_300.0, 1974: 3_600.0}, 60.0)
+    pension = _pension(simulateur, carriere)
+    assert pension.montant == pytest.approx(
+        39 / 60 * (3_000.0 * 1.298 + 3_300.0 * 1.157 + 3_600.0) / 3, abs=0.01)
+
+
+def test_le_salaire_moyen_est_celui_des_trente_six_derniers_mois(simulateur):
+    """Article 13, 1° : le salaire moyen « des trois dernières années », lu comme
+    les trente-six mois qui précèdent la cessation. Le sédentaire du test qui
+    précède cesse le 30 juin 1974, payé 1 800 € pour ces six mois ; ses trente-six
+    derniers mois sont la seconde moitié de 1971 (2 800 € l'an, coefficient
+    1,460), 1972 (3 000 €, 1,298), 1973 (3 300 €, 1,157) et la première moitié de
+    1974 (1 800 €, 1) : (1 400 × 1,460 + 3 000 × 1,298 + 3 300 × 1,157 + 1 800) / 3
+    = 3 852,03 €. Trente-neuf ans et demi de services, l'année de stage ôtée :
+    154 trimestres, 154/180 × 0,75 = 38,5/60 ; pension dès le 1er février 1975,
+    38,5/60 × 3 852,03 = 2 471,72 €. Une année incomplète comptée pour une année
+    entière donnerait (3 000 × 1,298 + 3 300 × 1,157 + 1 800) / 3 = 3 170,70 €."""
+    lignes = [AnneeCarriere(annee=an, revenu={1971: 2_800.0, 1972: 3_000.0,
+                                              1973: 3_300.0}.get(an, 1_000.0),
+                            trimestres_valides=4, affiliation=SEDENTAIRE)
+              for an in range(1935, 1974)]
+    lignes.append(AnneeCarriere(annee=1974, revenu=1_800.0, trimestres_valides=2,
+                                fraction_annee=0.5, affiliation=SEDENTAIRE))
+    carriere = Carriere(annee_naissance=1915, mois_naissance=1, jour_naissance=15,
+                        sexe="H", age_liquidation=60.0, identifiant="trente-six mois",
+                        lignes=lignes)
+    attendu = 38.5 / 60 * (1_400.0 * 1.460 + 3_000.0 * 1.298 + 3_300.0 * 1.157
+                           + 1_800.0) / 3
+    assert _pension(simulateur, carriere).montant == pytest.approx(attendu, abs=0.01)
+
+
+def test_l_actif_liquide_a_cinquante_cinq_ans_au_cinquantieme(simulateur):
+    """Article 12, 1°, et article 13, 1° (1943) : à cinquante-cinq ans après
+    vingt-cinq ans de services dont quinze en catégorie B, un cinquantième par
+    année. Coefficients de l'arrêté du 5 mai 1980 (article 2) : 1,302 pour 1977,
+    1,130 pour 1978, 1 pour 1979. Agent actif du 1er janvier 1945 au 31 décembre
+    1979, né le 15 janvier 1925 : 34 années d'affiliation, salaire moyen
+    (6 000 × 1,302 + 6 600 × 1,130 + 7 200) / 3 = 7 490 €, pension 34/50 × 7 490
+    = 5 093,20 € dès le 1er février 1980. Rouge avant l'intégration : le statut
+    actif n'existait pas."""
+    carriere = _carriere(ACTIF, 1925, 1945, 1979,
+                         {1977: 6_000.0, 1978: 6_600.0, 1979: 7_200.0}, 55.0)
+    pension = _pension(simulateur, carriere)
+    assert pension.montant == pytest.approx(
+        34 / 50 * (6_000.0 * 1.302 + 6_600.0 * 1.130 + 7_200.0) / 3, abs=0.01)
+
+
+def _table(nom):
+    with open(LEGISLATION / nom, encoding="utf-8") as f:
+        return list(csv.DictReader(ligne for ligne in f if not ligne.startswith("#")))
+
+
+def test_les_seuils_lus_de_l_ecretement_sont_ceux_des_arretes():
+    """Article 13, 5°, et arrêtés de révision : premier semestre 1984, 159 231,
+    212 313, 291 320 et 398 731 F (arrêté du 30 décembre 1983, article 3) ;
+    premier semestre 1990, 200 652, 267 546, 367 107 et 502 463 F (arrêté du
+    26 décembre 1989, article 3) ; depuis le 1er juillet 1992, 214 241, 285 665,
+    391 970 et 536 493 F (article 13 de 1992). Et la part au-delà de 225 000 F
+    en 1946 ne compte pas (loi n° 46-1073, JO du 18 mai 1946). Rouge aujourd'hui :
+    la table n'existe pas."""
+    lignes = {l["date_effet_depuis"]: l for l in _table("ecretement_pension_chemins_fer_secondaires.csv")}
+    seuils = lambda d: tuple(int(lignes[d][f"seuil_{i}"]) for i in range(1, 5))  # noqa: E731
+    assert seuils("1984-01-01") == (159231, 212313, 291320, 398731)
+    assert seuils("1990-01-01") == (200652, 267546, 367107, 502463)
+    assert seuils("1992-07-01") == (214241, 285665, 391970, 536493)
+    assert float(lignes["1945-02-01"]["part_au_dela"]) == 0.0
+
+
+def test_un_semestre_d_ecretement_suit_le_precedent_par_le_coefficient_des_pensions():
+    """Les seuils lus d'un semestre au suivant suivent, au franc près, le
+    coefficient de revalorisation des pensions du même arrêté : 1,013 au
+    1er juillet 1990 (200 652 × 1,013 = 203 260 F), 1,018 au 1er juillet 1992
+    (210 453 × 1,018 = 214 241 F). C'est la règle qui reconstitue les semestres
+    non lus (1989)."""
+    lignes = {l["date_effet_depuis"]: int(l["seuil_1"])
+              for l in _table("ecretement_pension_chemins_fer_secondaires.csv") if l["seuil_1"]}
+    assert round(lignes["1990-01-01"] * 1.013) == lignes["1990-07-01"]
+    assert round(lignes["1992-01-01"] * 1.018) == lignes["1992-07-01"]

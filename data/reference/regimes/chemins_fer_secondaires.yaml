@@ -1,90 +1,420 @@
 code: chemins_fer_secondaires
 rang: 710
-nom: Régimes des chemins de fer secondaires d'intérêt général
+nom: >-
+  Régime de la loi du 22 juillet 1922 (chemins de fer secondaires d'intérêt général,
+  chemins de fer d'intérêt local et tramways)
 famille: special
-# Intégré, lu les 27 et 28 septembre 2026 : aucun texte lu ne donne de
-# complémentaire à ses affiliés. Celle que crée, à compter du 1er janvier
-# 1955, le décret n° 54-1061 du 30 octobre 1954, en complétant l'article 4 du
-# décret n° 54-953 du 14 septembre 1954, vise les agents que cet article
-# affilie au régime général — les embauchés d'après le 1er octobre 1954 — ;
-# le décret n° 55-1297 (article 5, dans sa rédaction de 1962,
-# LEGIARTI000006767289) les affilie à la caisse autonome de retraites
-# complémentaires et de prévoyance du transport. Relu le 13 octobre 2026 au
-# Journal officiel numérisé : l'article 4 du décret n° 54-953 dit
-# « embauchés postérieurement au 1er octobre 1954 » ; les agents d'avant
-# restent à la caisse autonome mutuelle, sans complémentaire, et le décret
-# n° 55-1513 (article 5) y fait liquider selon la loi de 1922 jusqu'aux
-# services d'après cette date des agents des caisses particulières qu'il
-# dissout.
+# PROPOSITION DU 24 NOVEMBRE 2026, REVUE LE 29 NOVEMBRE 2026 SUR LES FAC-SIMILÉS DU
+# JOURNAL OFFICIEL, À INTÉGRER APRÈS LE GEL DE 0009 : rien de ce fichier n'est
+# encore dans le dépôt. Il remplace data/reference/regimes/
+# chemins_fer_secondaires.yaml tout entier. Ce qu'il demande au moteur est dit
+# dans le LISEZ-MOI qui l'accompagne : deux valeurs de `salaire_reference`, le
+# renvoi `ecretement_pension`, le minimum de l'article 17 bis, le champ
+# `annees_de_stage`, une catégorie active propre au régime et la limite d'âge
+# du décret n° 54-25 (fiche limite_age_chemins_fer_secondaires). Ouvertes
+# jusqu'à aujourd'hui, ses lignes font entrer le régime dans le régime fusionné de
+# toute bascule postérieure à 1954 : en 2026, sa catégorie A y porterait la durée
+# requise de 172 à 180 trimestres. Le LISEZ-MOI le chiffre ; le moteur en décide.
+#
+# Intégré, lu les 27 et 28 septembre, le 13 octobre et le 24 novembre 2026 ; le
+# 29 novembre 2026, les fac-similés du Journal officiel que l'index ne porte pas
+# (transcrits dans data/reference/textes/apportes/). La loi est dans l'index LEGI,
+# article par article (LEGITEXT000006073319, 83 rédactions).
+# Aucun texte lu ne donne de complémentaire aux agents de la caisse
+# autonome mutuelle : celle que crée, à compter du 1er janvier 1955, le décret
+# n° 54-1061 en complétant l'article 4 du décret n° 54-953 vise les embauchés
+# d'après le 1er octobre 1954, que cet article affilie au régime général. Le
+# décret n° 55-1297 lève sa cotisation sur toutes les rémunérations des
+# entreprises, et en reverse une part à la caisse autonome mutuelle au prorata
+# des années de services de ses pensionnés (article 14, LEGIARTI000006767331) :
+# un financement, non un droit des anciens agents.
 etage: integre
-source_id: cor_panorama_regimes
-fiabilite: estimee
+source_id: legifrance_textes
+fiabilite: moyenne
 creation: 1922
 fermeture: 1954
 extinction: null
 succede_a: []
 integre_dans: null
-population: Agents des réseaux ferroviaires secondaires, régime en extinction.
+population: >-
+  Agents du cadre permanent des chemins de fer secondaires d'intérêt général, des
+  chemins de fer d'intérêt local et des tramways embauchés avant le 1er octobre 1954 ;
+  régime géré par la CNAV depuis le 1er octobre 1992, en comptes distincts.
 hors_repartition: false
 inventaire:
   section: speciaux
   rang: 120
   gestionnaire: camr
-  nom: Caisse autonome mutuelle de retraites des chemins de fer secondaires et tramways (CAMR)
-  population: Agents des chemins de fer d'intérêt local et des tramways, recrutés avant 1954
+  nom: >-
+    Caisse autonome mutuelle de retraites des agents des chemins de fer secondaires
+    d'intérêt général, des chemins de fer d'intérêt local et des tramways (CAMR), puis
+    la CNAV depuis le 1er octobre 1992
+  population: >-
+    Agents des chemins de fer secondaires, des chemins de fer d'intérêt local et des
+    tramways, embauchés avant le 1er octobre 1954
   couverture: partiel
-  statuts: [agent_chemins_fer_secondaires]
+  statuts: [agent_chemins_fer_secondaires, agent_chemins_fer_secondaires_actif]
   textes:
-    - {reference: "loi du 22 juillet 1922 relative aux retraites des agents des chemins de fer secondaires et des tramways", id: LEGITEXT000006073319}
-    - {reference: "décret n° 54-953 du 14 septembre 1954", id: JORFTEXT000000673682}
-    - {reference: "décret n° 55-1297 du 3 octobre 1955", id: LEGITEXT000006060717}
+    - {reference: "loi du 22 juillet 1922 relative aux retraites des agents des chemins de fer secondaires d'intérêt général, des chemins de fer d'intérêt local et des tramways", id: LEGITEXT000006073319}
+    - {reference: "décret du 9 décembre 1933, extension aux entreprises de transports sur route (JO du 16 décembre 1933 ; l'index le date du 9 novembre), transcrit dans data/reference/textes/apportes/", id: JORFTEXT000000484880}
+    - {reference: "décret du 17 juin 1938 étendant la loi aux services publics automobiles de voyageurs et de marchandises (JO du 29 juin 1938), transcrit dans data/reference/textes/apportes/", id: JORFTEXT000000844924}
+    - {reference: "ordonnance du 2 décembre 1944 (plafond de 24 000 F supprimé ; calcul en deux parts)", id: JORFTEXT000000321427}
+    - {reference: "loi n° 46-1073 du 17 mai 1946 (écrêtement de la pension ; JO du 18 mai 1946)", id: JORFTEXT000000877850}
+    - {reference: "loi n° 46-2239 du 16 octobre 1946 (liquidation sur toute la carrière)", id: JORFTEXT000000868430}
+    - {reference: "décrets n° 48-1578, 49-1387, 50-658, 51-427, 51-1406 et 52-1130, indemnités de cherté de vie (le n° 51-427, absent des index, au JO du 17 avril 1951, p. 3815)", id: JORFTEXT000000686708}
+    - {reference: "décret n° 54-25 du 9 janvier 1954, limite d'âge (JO du 10 janvier 1954, p. 421 ; absent des index de la DILA)"}
+    - {reference: "loi n° 50-1010 du 19 août 1950 étendant la loi aux agents des services publics réguliers de voyageurs et de marchandises (jamais appliquée ; abrogée par le décret n° 54-953, article 6)", id: JORFTEXT000000500839}
+    - {reference: "décret n° 54-953 du 14 septembre 1954, articles 1er, 2, 4 et 6", id: JORFTEXT000000673682}
+    - {reference: "loi n° 55-359 du 3 avril 1955, article 49, taux des cotisations (JO du 4 avril 1955, p. 3371 ; absente des index de la DILA), transcrit dans data/reference/textes/apportes/"}
+    - {reference: "décret n° 55-1513 du 23 novembre 1955, article 5", id: JORFTEXT000000491792}
+    - {reference: "arrêté du 11 avril 1957, révision des pensions", id: JORFTEXT000000841677}
+    - {reference: "loi n° 57-354 du 22 mars 1957 (majorations pour enfants des pensions de réforme)", id: JORFTEXT000000692692}
+    - {reference: "arrêtés annuels de révision des pensions de 1957 à 1987 et du 29 décembre 1988, transcrits dans data/reference/textes/apportes/"}
+    - {reference: "décret n° 61-1141 du 16 octobre 1961 (article 13, 2° à 5°)", id: JORFTEXT000000685300}
+    - {reference: "décret n° 70-126 du 6 février 1970 (article 12, 4°, article 17 bis)", id: JORFTEXT000000306981}
+    - {reference: "décret n° 74-171 du 26 février 1974, financement de la caisse", id: LEGITEXT000006062168}
+    - {reference: "décret n° 77-171 du 21 février 1977, financement de la caisse", id: JORFTEXT000000703471}
+    - {reference: "arrêté du 22 décembre 1983, révision des pensions", id: LEGIARTI000006782728}
+    - {reference: "décret n° 91-613 du 28 juin 1991, article 12", id: LEGIARTI000006775977}
+    - {reference: "loi n° 91-1406 du 31 décembre 1991, article 31", id: LEGIARTI000006757502}
+    - {reference: "code de la sécurité sociale, L. 715-1", id: LEGIARTI000006744043}
+    - {reference: "code de la sécurité sociale, D. 715-1 à D. 715-9", id: LEGIARTI000006738884}
+    - {reference: "décret n° 55-1297 du 3 octobre 1955, article 14", id: LEGIARTI000006767331}
     - {reference: "arrêté du 24 mai 1956 (JO du 8 juin 1956)", id: JORFTEXT000000255189}
     - {reference: "code de la sécurité sociale, R. 711-1 7°", id: LEGIARTI000048031379}
   manque: >-
-    Une seule période, au niveau `estimee`, que les versions de la loi du 22
-    juillet 1922 ne coupent pas : son article 13 calcule la pension sur le
-    salaire moyen des trois dernières années, que le modèle ne connaît pas
-    (la fiche prend les six derniers mois), et, depuis 1943, à un
-    cinquantième par année au service actif, partant à cinquante-cinq ans,
-    à un soixantième au sédentaire, partant à soixante ans ; la fiche ne
-    porte que le premier. Le décret n° 54-953 du 14 septembre 1954
-    n'affilie au régime général que les agents embauchés postérieurement au
-    1er octobre 1954 (article 4) ; les autres restent à la caisse autonome
-    mutuelle et à la loi de 1922, et cotisent depuis cette date 7 % de leur
-    salaire, l'exploitant 13 %, les autorités concédantes et l'État 8 %
-    chacun (article 2). Le routage les passe pourtant tous au régime
-    général en 1955, la fiche n'ayant aucune période après 1954. Les
-    embauchés d'après ont, depuis le 1er janvier 1955, la complémentaire de
-    la caisse autonome de retraites complémentaires et de prévoyance du
-    transport (décrets n° 54-1061 et 55-1297) : 6 % de toute la
-    rémunération, à parts égales, aucune cotisation sur le premier semestre
-    1955 — les trois premiers trimestres depuis le décret n° 62-1495 — ;
-    chaque année de service vaut, en points, 0,67 % de la rémunération
-    divisée par un salaire horaire de référence, 0,80 % au service roulant.
-    L'arrêté du 24 mai 1956 fixe ce salaire à 179 F pour 1955 et le point à
-    170 F jusqu'au 1er juillet 1956 ; ensuite, le conseil d'administration
-    de la caisse fixe l'un et l'autre (articles 18 et 29), et l'index du
-    Journal officiel n'en porte aucun. La caisse est en 1988 soumise à la
-    compensation de l'Arrco, à laquelle le décret n° 70-945 lui permettait
-    de s'affilier. Le routage lui substitue le droit commun du non-cadre :
-    rien en 1955 et 1956, l'UNIRS de 1957 à 1960, l'Arrco ensuite.
+    Ce qui reste à lire. La date d'effet des seuils du décret n° 55-1617, imprimée « 1er
+    janvier 1944 », lue 1954. Le minimum des pensions entrées en jouissance au second
+    semestre 1986, qu'aucun texte lu ne fixe : l'arrêté du 16 juin 1986 abroge la somme
+    que celui du 20 février fixait, et celui du 3 octobre ne la récrit pas. Les
+    indemnités de cherté de vie de 1953, présumées celles de 1952 faute de texte trouvé,
+    et celles de 720 et 360 F, servies de juin 1938 au plus tôt à novembre 1941.
+    L'arrêté qui classe les emplois en catégories A et B. L'arrêté du 14 janvier 1954,
+    qui n'est pas aux numéros du 16 au 21 janvier 1954, n'est plus cherché : ses
+    majorations provisoires viennent en déduction du rappel d'arrérages de la nouvelle
+    liquidation (loi n° 53-1327, article 12, I). Tout le reste est lu, au fac-similé du
+    Journal officiel quand l'index n'en a que la notice ou ne le porte pas : les seuils
+    de l'écrêtement de 1949 à 1992 (ceux de 1952 et 1953 au décret n° 52-821), les
+    coefficients de majoration des salaires de 1954 à 1983, le minimum de 1970 à 1992,
+    les coefficients de revalorisation de 1956 à 1992, les indemnités de cherté de vie
+    de décembre 1941 à 1952 (dont les ordonnances du 29 novembre 1944 et du 21 septembre
+    1945, la loi n° 48-487 et le décret n° 51-427), les taux de cotisation de 1932,
+    1933, 1942, 1943, 1955 (loi n° 55-359, article 49), 1970, 1974 et 1977, l'article 18
+    d'origine et sa rédaction du décret n° 60-142, sans date d'effet, en vigueur le 19
+    février 1960, lendemain de sa publication, la loi n° 51-1081, qui autorise la caisse
+    à majorer les rentes viagères de l'article 17. Le moteur sert aux pensions du régime
+    la revalorisation du régime général, que la caisse dépasse de 8,75 % de 1981 à 1992,
+    dont 3,5 points en 1984 et 2,8 en 1983 (fiche
+    revalorisation_chemins_fer_secondaires). Le périmètre, enfin : le décret du 9
+    décembre 1933 (l'index le date du 9 novembre) étend la loi aux régies et entreprises
+    de transports en commun automobiles sur route qui ont le caractère d'un service
+    public, et aux entreprises qui concourent directement à l'exploitation, sans
+    affiliation antérieure au 1er avril 1932 ; le décret-loi du 17 juin 1938, aux
+    services publics automobiles de voyageurs et de marchandises, l'affiliation
+    attendant un décret (article 2), qui n'a sans doute jamais paru : la loi n° 50-1010
+    du 19 août 1950 étend de nouveau la loi aux agents des services publics réguliers de
+    voyageurs et de marchandises, par un règlement d'administration publique qu'une
+    question orale au Conseil de la République dit encore à paraître en janvier 1954
+    (Journal officiel du 21 janvier 1954, p. 810, n° 445), et le décret n° 54-953
+    l'abroge, « dont les dispositions ne recevront pas application » (article 6). Les
+    statuts du site ne nomment que le rail et le tramway.
 structure:
   type_calcul: annuites
 liquidation:
-  - du: 1930-01-01
-    au: 1955-01-01
-    age_ouverture: 55
-    age_taux_plein: 55
-    duree_requise_trimestres: 150
-    taux_plein: 0.75
-    salaire_reference: derniers_6_mois
+  - du: 1923-01-01
+    au: 1928-04-01
+    textes:
+      salaire_reference: {id: LEGIARTI000006757578, depuis: "1923-01-01"}
+      annees_de_stage: {id: LEGIARTI000006757553, depuis: "1923-01-01"}
+    age_ouverture: 60
+    age_taux_plein: 60
+    duree_requise_trimestres: 240
+    taux_plein: 1.0
+    salaire_reference: 6_dernieres_annees
+    annees_de_stage: 1
     decote_par_trimestre: null
     surcote_par_trimestre: null
-    avantages_non_contributifs: [bonifications, reversion]
-    notes: Paramètres à certifier ; régime résiduel.
+    avantages_non_contributifs: [categorie_active, reversion]
+    notes: >-
+      LA LOI DE 1922, EN VIGUEUR LE 1ER JANVIER 1923 (article 21,
+      LEGIARTI000006757611). « Après trente ans de service, les agents […] auront
+      droit à la retraite s'ils ont atteint l'âge de cinquante-cinq ans, quand ils
+      appartiennent au personnel roulant, ou soixante ans, dans toutes les autres
+      catégories » (article 12, LEGIARTI000006757571 et 572) ; la pension « ne pourra
+      être inférieure à un soixantième, par année de versement, du montant du salaire
+      moyen des six dernières années » (article 13, LEGIARTI000006757578), sans
+      maximum : la ligne l'écrit `taux_plein: 1.0` sur 240 trimestres, un soixantième
+      par année que rien ne borne en pratique. Le personnel roulant, quinze ans dans ce
+      service, part à cinquante-cinq ans par la catégorie active du régime. Aucune
+      carrière que le site simule (naissance en 1900 au plus tôt) ne liquide sur
+      cette ligne.
+  - du: 1928-04-01
+    au: 1943-01-01
+    textes:
+      salaire_reference: {id: LEGIARTI000006757579, depuis: "1928-04-01"}
+      annees_de_stage: {id: LEGIARTI000006757548, depuis: "1928-04-01"}
+    age_ouverture: 60
+    age_taux_plein: 60
+    duree_requise_trimestres: 200
+    taux_plein: 1.0
+    salaire_reference: 3_dernieres_annees
+    annees_de_stage: 1
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [categorie_active, reversion]
+    notes: >-
+      LA LOI DU 31 MARS 1928, EN VIGUEUR LE 1ER AVRIL 1928. « Après trente ans
+      d'affiliation » (article 12, LEGIARTI000006757573, et 574 depuis le 2 avril
+      1932, qui ne change pas le droit à pension) ; « un cinquantième, par année
+      d'affiliation, du montant du salaire moyen des trois dernières années »
+      (article 13, LEGIARTI000006757579), toujours sans maximum : 200 trimestres à
+      `taux_plein: 1.0`. L'affiliation part du premier du mois qui suit un an de
+      service continu (article 3, LEGIARTI000006757548). Le roulant, quinze ans
+      d'affiliation dans ce service, part à cinquante-cinq ans.
+  - du: 1943-01-01
+    au: 1970-03-01
+    textes:
+      salaire_reference: {id: LEGIARTI000006757580, depuis: "1943-01-01"}
+      ecretement_pension: {id: LEGIARTI000006757580, depuis: "1943-01-01"}
+      annees_de_stage: {id: LEGIARTI000006757551, depuis: "1943-01-01"}
+    age_ouverture: 60
+    age_taux_plein: 60
+    duree_requise_trimestres: 180
+    taux_plein: 0.75
+    salaire_reference: 3_dernieres_annees
+    ecretement_pension: pension_chemins_fer_secondaires
+    annees_de_stage: 1
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
+    avantages_non_contributifs: [categorie_active, majoration_enfants, reversion]
+    notes: >-
+      LE RÉGIME DE 1943, que l'ordonnance du 2 décembre 1944 (JORFTEXT000000321427,
+      publiée le 3 décembre 1944) écrit à compter du 1er janvier 1943. « Le droit à
+      pension d'ancienneté est acquis […] à soixante
+      ans d'âge après trente ans accomplis de services effectifs valables pour la
+      retraite. Toutefois, il suffit de cinquante-cinq ans d'âge et de vingt-cinq ans
+      de services valables pour la retraite pour les agents qui ont passé quinze ans
+      au moins dans la catégorie B (service actif) » (article 12, 1°,
+      LEGIARTI000006757575). La pension vaut « un soixantième du salaire moyen des
+      trois dernières années et par année d'affiliation » à soixante ans, « un
+      cinquantième » à cinquante-cinq ans, et « ne peut dépasser les trois quarts du
+      salaire moyen » (article 13, 1° et 4°, LEGIARTI000006757580) : 0,75 sur 180
+      trimestres en catégorie A, 0,75 sur 150 en catégorie B, que la catégorie
+      active du régime porte (55 ans, quinze ans de services classés, 150
+      trimestres). Ni décote ni surcote : l'agent maintenu en activité au-delà
+      continue d'acquérir ses soixantièmes jusqu'au maximum (article 12, 2°). Avant
+      trente ans (vingt-cinq en catégorie B), la retraite proportionnelle à l'âge de
+      la retraite, dès quinze ans d'affiliation, au même soixantième ou cinquantième
+      (article 14, LEGIARTI000006757585), et la pension différée jusqu'à la limite
+      d'âge de l'emploi pour qui quitte le service avec quinze ans (article 17) :
+      fiche ouverture_chemins_fer_secondaires. L'écrêtement de la pension en francs
+      (article 13, 4°) se lit dans la fiche pension_chemins_fer_secondaires, à la
+      date d'effet. La majoration de 10 % pour trois enfants élevés jusqu'à seize ans,
+      5 % par enfant au-delà, à tout agent, père ou mère (article 12, 4°) : fiche
+      enfants_chemins_fer_secondaires ; depuis le 24 mars 1957, aussi aux pensions de
+      réforme après vingt-cinq ou trente ans (loi n° 57-354, lue au Journal officiel).
+      De 1943 au 17 octobre 1946, l'agent en service au 1er janvier 1943 a ses années
+      d'avant 1943 comptées à part, sur son salaire de 1940 à 1942 retenu jusqu'à
+      24 000 F (ordonnance, article 3, 2°) ; la loi n° 46-2239 fait compter toute la
+      carrière sur le salaire des trois dernières années : le moteur, qui ne coupe pas
+      la pension en deux, suit la loi de 1946 (fiche pension_chemins_fer_secondaires,
+      approximation). De 1961 à 1992, l'index n'a pas de rédaction de l'article 13 ;
+      les arrêtés de révision, lus au Journal officiel, en donnent les seuils.
+  - du: 1970-03-01
+    textes:
+      salaire_reference: {id: LEGIARTI000006757582, depuis: "1992-04-02"}
+      ecretement_pension: {id: LEGIARTI000006757582, depuis: "1992-04-02"}
+      minimum_pension_chemins_fer_secondaires: {id: JORFTEXT000000306981, depuis: "1970-03-01"}
+      annees_de_stage: {id: LEGIARTI000006757552, depuis: "1946-05-18"}
+    age_ouverture: 60
+    age_taux_plein: 60
+    duree_requise_trimestres: 180
+    taux_plein: 0.75
+    salaire_reference: 3_dernieres_annees
+    ecretement_pension: pension_chemins_fer_secondaires
+    annees_de_stage: 1
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    taux_majoration_enfants: [0.0, 0.0, 0.0, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55]
+    avantages_non_contributifs:
+      [categorie_active, majoration_enfants, reversion, minimum_pension_chemins_fer_secondaires]
+    notes: >-
+      LE MINIMUM DE L'ARTICLE 17 BIS, inséré par le décret n° 70-126 du 6 février
+      1970 (JORFTEXT000000306981, lu au fac-similé du Journal officiel du 14 février
+      1970), dont « en aucun cas l'effet pécuniaire […] ne peut être antérieur au
+      premier jour du mois suivant la date de parution » (article 11) : la ligne part
+      du 1er mars 1970. L'index n'a de l'article que la rédaction du 2 avril 1992
+      (LEGIARTI000006757601) : « Lorsque la pension rémunère au moins trente années de
+      services effectifs […] ou vingt-cinq années au moins si le titulaire a accompli
+      au moins quinze années de services dans un emploi de la catégorie B, son montant
+      annuel, non compris les majorations pour enfants […], ne peut être inférieur à »
+      la somme que fixe chaque arrêté de révision (fiche
+      minimum_pension_chemins_fer_secondaires). Le même décret étend la majoration
+      pour enfants à toute pension des agents qui quittent le service après le
+      30 septembre 1968. Le reste comme en 1943 : l'article 13 de 1992
+      (LEGIARTI000006757582) récrit mot pour mot le 1° et le 4°. Depuis le 1er octobre
+      1992, la CNAV gère le régime, « supprimé » en tant que caisse (loi n° 91-1406,
+      article 31, LEGIARTI000006757502 ; décret n° 92-1066, article 3,
+      LEGIARTI000006776657) ; la loi de 1922 continue de liquider les pensions
+      (D. 715-1, 1°, LEGIARTI000006738884 : « Les prestations servies en application
+      des articles 12 à 17, 18 et 25 bis de la loi du 22 juillet 1922 »), et « les
+      prestations et les salaires servant de base à leur calcul sont revalorisés dans
+      les mêmes conditions que les avantages de vieillesse du régime général »
+      (L. 715-1, LEGIARTI000006744043).
 cotisation:
+  # Au 1er janvier, comme le chargeur l'exige jusqu'au passage au jour (action 182,
+  # lot 1) : le taux d'une année est celui en vigueur au 1er janvier
+  # (taux_cotisation_annuels.csv). Les dates au jour sont dans la fiche
+  # cotisation_chemins_fer_secondaires, version par version. Le taux est la seule
+  # retenue de l'agent ; l'exploitant, les collectivités concédantes et l'État sont
+  # proposés pour legislation/contribution_employeur_public.csv (LISEZ-MOI).
+  - du: 1923-01-01
+    au: 1929-01-01
+    assiette: deplafonnee
+    borne_haute_euros: 18.29
+    taux_cotisation_retraite: 0.05
+    perimetre_taux: agent_seul
+    notes: >-
+      « Chaque agent subira une retenue de 5 p. 100 sur son salaire » (article 6,
+      LEGIARTI000006757557) ; « les salaires supérieurs à 12.000 F ne seront comptés
+      que pour ce chiffre », primes et avantages accessoires compris (article 5,
+      LEGIARTI000006757554) : 12 000 F de 1923, 120 nouveaux francs, 18,29 euros. Le
+      plafond de 18 000 F vaut depuis le 1er avril 1928, donc depuis 1929 au 1er
+      janvier.
+  - du: 1929-01-01
+    au: 1930-01-01
+    assiette: deplafonnee
+    borne_haute_euros: 27.44
+    taux_cotisation_retraite: 0.05
+    perimetre_taux: agent_seul
+    notes: >-
+      Plafond de 18 000 F (article 5, LEGIARTI000006757555, depuis le 1er avril
+      1928) : 27,44 euros.
   - du: 1930-01-01
+    au: 1933-01-01
+    assiette: deplafonnee
+    borne_haute_euros: 27.44
+    taux_cotisation_retraite: 0.055
+    perimetre_taux: agent_seul
+    notes: >-
+      « ce prélèvement sera porté à 5 1/2 p. 100 au 1er janvier 1930 et à 6 p. 100 au
+      1er janvier 1933 » (article 6, LEGIARTI000006757558). Le plafond de 24 000 F
+      (article 5, LEGIARTI000006757556) vaut depuis le 2 avril 1932, donc depuis 1933
+      au 1er janvier.
+  - du: 1933-01-01
+    au: 1943-01-01
+    assiette: deplafonnee
+    borne_haute_euros: 36.59
+    taux_cotisation_retraite: 0.06
+    perimetre_taux: agent_seul
+    notes: >-
+      6 % depuis le 1er janvier 1933 (article 6, LEGIARTI000006757558), sur 24 000 F
+      au plus (article 5, LEGIARTI000006757556) : 36,59 euros. L'ordonnance du
+      2 décembre 1944 supprime le plafond avec effet du 1er janvier 1943 (articles 3
+      et 12, lus au fac-similé du Journal officiel).
+  - du: 1943-01-01
     au: 1955-01-01
-    assiette: hors_primes
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.06
+    perimetre_taux: agent_seul
+    notes: >-
+      « Le maximum de 24.000 fr. assigné aux traitements et salaires soumis à retenues
+      ou versements pour la retraite […] est supprimé. Les retenues et versements seront
+      effectués sur la totalité des traitements ou salaires » (ordonnance du 2 décembre
+      1944, article 3, 1°, JORFTEXT000000321427), avec effet du 1er janvier 1943
+      (article 12) ; le taux de 1933 demeure. 7 % depuis le 1er octobre 1954 (décret
+      n° 54-953, article 2), donc depuis 1955 au 1er janvier.
+  - du: 1955-01-01
+    au: 1956-01-01
+    assiette: deplafonnee
     taux_cotisation_retraite: 0.07
     perimetre_taux: agent_seul
+    notes: >-
+      « Agents affiliés : 7 p. 100 des salaires effectivement payés » depuis le 1er
+      octobre 1954 (décret n° 54-953, article 2, JORFTEXT000000673682). 6 % depuis le 5
+      avril 1955 (loi n° 55-359, article 49), donc depuis 1956 au 1er janvier.
+  - du: 1956-01-01
+    au: 1974-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.06
+    perimetre_taux: agent_seul
+    notes: >-
+      « Exploitant 11 p. 100. Salariés 6 », collectivités concédantes 2, État 8 (loi
+      n° 55-359 du 3 avril 1955, article 49, alinéa 2, lue au fac-similé du Journal
+      officiel du 4 avril 1955, p. 3371 ; absente des index de la DILA), sans date
+      d'effet : le 5 avril 1955, lendemain de sa publication. Le décret n° 70-685 du 30
+      juillet 1970 majore de 0,20 point les versements de l'exploitant depuis le 1er
+      août 1970, sans toucher la retenue de l'agent ; le décret n° 74-171 abroge
+      l'alinéa « en tant qu'il modifie le taux des cotisations ».
+  - du: 1974-01-01
+    au: 1978-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.06
+    perimetre_taux: agent_seul
+    notes: >-
+      « Exploitant 12,60 p. 100, Salariés 6 », collectivités concédantes 2, État 8, sur
+      les rémunérations versées depuis le 1er janvier 1974 (décret n° 74-171, articles 2
+      et 3, JORFTEXT000000331086, rédaction d'origine lue au fac-similé du Journal
+      officiel). 6,40 % depuis le 1er mars 1977 (décret n° 77-171, article 2), donc
+      depuis 1978 au 1er janvier.
+  - du: 1978-01-01
+    au: 1984-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.064
+    perimetre_taux: agent_seul
+    notes: >-
+      « Le taux de la cotisation à la charge des salariés […] est porté à 6,40 p. 100 »,
+      sur les rémunérations versées depuis le 1er mars 1977 (décret n° 77-171, articles
+      2 et 3, JORFTEXT000000703471) ; l'exploitant 13 % (article 1er). 7,40 % au 1er
+      janvier 1984.
+  - du: 1984-01-01
+    au: 1987-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.074
+    perimetre_taux: agent_seul
+    notes: >-
+      7,40 % sur les rémunérations versées depuis le 1er janvier 1984 (décret
+      n° 83-1200, JORFTEXT000000309743 ; décret n° 74-171, article 2,
+      LEGIARTI000006766151). 8,10 % depuis le 1er août 1986 (décret n° 86-873,
+      JORFTEXT000000332014), donc depuis 1987 au 1er janvier.
+  - du: 1987-01-01
+    au: 1988-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.081
+    perimetre_taux: agent_seul
+    notes: >-
+      8,10 % (décret n° 86-873) ; 8,30 % du 1er juillet 1987 au 30 juin 1988 (décret
+      n° 87-462, article 1er, LEGIARTI000006770380), donc 1988 au 1er janvier.
+  - du: 1988-01-01
+    au: 1989-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.083
+    perimetre_taux: agent_seul
+    notes: >-
+      8,30 % (décret n° 87-462 jusqu'au 30 juin, puis décret n° 88-797, article 1er,
+      LEGIARTI000006772894, sur les rémunérations versées depuis le 1er juillet 1988).
+  - du: 1989-01-01
+    au: 1992-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.093
+    perimetre_taux: agent_seul
+    notes: >-
+      9,30 % sur les rémunérations versées depuis le 1er janvier 1989 (décret
+      n° 88-1224, articles 1er et 2, LEGIARTI000006773691 et 692). 8,25 % depuis le
+      1er février 1991 (décret n° 91-227, article 1er, LEGIARTI000006775751), avec
+      une remise forfaitaire de 42 F par mois au temps plein (article 2), donc depuis
+      1992 au 1er janvier.
+  - du: 1992-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.0825
+    perimetre_taux: agent_seul
+    notes: >-
+      « 32,85 %, soit 14,60 % à la charge des exploitants, 8,25 % à la charge des
+      salariés, 2 % à la charge des collectivités concédantes et 8 % à la charge de
+      l'Etat » (décret n° 91-613, article 12, LEGIARTI000006775977, en vigueur depuis
+      le 1er juillet 1991 et toujours dans l'index). Depuis le 1er octobre 1992, les
+      cotisations des articles 4 à 7 de la loi demeurent (L. 715-1, 1°). Depuis le
+      19 décembre 2012, L. 715-1 ne compte plus de cotisations parmi les ressources du
+      régime (LEGIARTI000026801979) ; la ligne reste ouverte, aucun agent embauché
+      avant le 1er octobre 1954 n'étant plus en service.

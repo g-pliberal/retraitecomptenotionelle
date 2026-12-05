@@ -1,0 +1,164 @@
+schema_version: 1
+id: limite_age_chemins_fer_secondaires
+intitule: >-
+  L'agent des chemins de fer secondaires, des chemins de fer d'intérêt local et des
+  tramways est admis d'office à la retraite à soixante ans quand sa pension
+  d'ancienneté s'ouvre à cinquante-cinq ans (catégorie B, service actif), à soixante-cinq
+  ans quand elle s'ouvre à soixante (catégorie A), depuis le décret n° 54-25 du
+  9 janvier 1954 ; avant, la loi du 22 juillet 1922 permet le maintien en activité
+  au-delà de l'âge de la retraite, sans borne écrite.
+domaine: age
+regimes: [chemins_fer_secondaires]
+etape: preparer_la_chronologie
+face: droit
+etat: approchee
+lit:
+- le statut d'agent des chemins de fer secondaires, quand il route le régime, et sa
+  catégorie (sédentaire ou actif, statuts proposés le 24 novembre 2026)
+- l'âge atteint
+ecrit:
+- la date de l'admission d'office à la retraite, d'où part la pension du régime
+  (`droit/limite_age.js`)
+dates_qui_decident:
+- age_atteint
+# Les versions forment un partage de la date où l'âge est atteint (§ 4.1), comme la
+# fiche limite_age_sncf_ratp, dont le décret n° 54-25 est le jumeau : les décrets
+# n° 54-23 (RATP), 54-24 (SNCF) et 54-25 (chemins de fer secondaires), du même jour,
+# appliquent aux trois régimes l'article 5 du décret n° 53-711 du 9 août 1953.
+versions:
+- id: maintien_sans_borne_avant_1954
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006757575, article: "article 12, 2°", en_vigueur: 1943-01-01, publie_le: 1944-12-03, lu_le: 2026-11-24}
+  - {id: JORFTEXT000000321427, reference: "ordonnance du 2 décembre 1944, Journal officiel n° 140 du 3 décembre 1944, p. 1644-1645, transcrit dans data/reference/textes/apportes/ordonnance_1944_12_02_retraites_reseaux_secondaires.md", article: "article 5 (article 12, 2°)", publie_le: 1944-12-03, lu_le: 2026-11-29,
+     citation: "2° Les intéressés pourront, s'ils le demandent, et avec le consentement de l'exploitant, être maintenus en activité au delà des âges ci-dessus indiqués ; l'entrée en jouissance de la pension sera alors reculée aussi longtemps que le titulaire restera en activité."}
+  - {id: LEGIARTI000006757571, article: "article 12", en_vigueur: 1922-07-25, lu_le: 2026-11-24,
+     citation: "Après trente ans de service, les agents - employés ou ouvriers de l'un ou l'autre sexe - auront droit à la retraite s'ils ont atteint l'âge de cinquante-cinq ans, quand ils appartiennent au personnel roulant, ou soixante ans, dans toutes les autres catégories."}
+  - {id: LEGIARTI000006757583, article: "article 14", en_vigueur: 1922-07-25, lu_le: 2026-11-24,
+     citation: "Tout agent qui, en période normale, sera atteint par la limite d'âge, de cinquante-cinq ou soixante ans, avant d'avoir la durée de service prévue par la loi, aura droit, s'il a au moins quinze ans de service, à une retraite proportionnelle"}
+  nee_de: LEGIARTI000006757571
+  bornes:
+    age_atteint: [null, 1954-01-11]
+  contenu:
+    parametres:
+      limites: null
+      exceptions: []
+    droit: >-
+      la loi appelle « limite d'âge » l'âge de la retraite, cinquante-cinq ou soixante
+      ans (article 14), mais n'y oblige personne : le maintien en activité au-delà,
+      demandé et consenti, recule l'entrée en jouissance (article 12) ; aucune admission
+      d'office n'est écrite dans un texte lu
+    conditions: >-
+      les règlements des réseaux, qui pouvaient fixer leur propre limite, ne sont pas
+      lus ; la version n'en oppose aucune
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI, le 24 novembre 2026
+- id: decret_de_1954
+  statut: lue
+  textes:
+  # Le décret n° 54-25 n'est pas dans l'index du Journal officiel de la DILA, qui
+  # porte ses deux voisins (JORFTEXT000000325380 et 381) : il est lu au fac-similé
+  # du JO du 10 janvier 1954 (n° 7, p. 421, vue 53 du PDF de Légifrance, parmi
+  # les fac-similés du projet, JORF_19540110_7.pdf).
+  - {reference: "décret n° 54-25 du 9 janvier 1954 portant règlement d'administration publique pour l'application aux agents des chemins de fer secondaires d'intérêt général, des chemins de fer d'intérêt local et des tramways du décret du 9 août 1953, article 3 (JO du 10 janvier 1954, p. 421)",
+     en_vigueur: 1954-01-11, publie_le: 1954-01-10, lu_le: 2026-11-24,
+     citation: "Art. 3. — L'admission à la retraite pour ancienneté est prononcée obligatoirement d'office quand l'intéressé atteint l'âge de soixante ans en ce qui concerne les agents dont l'âge d'ouverture du droit à pension d'ancienneté est fixé à cinquante-cinq ans, et quand l'intéressé atteint l'âge de soixante-cinq ans en ce qui concerne les agents dont l'âge d'ouverture du droit à pension d'ancienneté est fixé à soixante ans."}
+  - {reference: "décret n° 54-25 du 9 janvier 1954, articles 1er et 2 (même page)", en_vigueur: 1954-01-11, publie_le: 1954-01-10, lu_le: 2026-11-24,
+     citation: "Art. 1er. — Les bénéficiaires du régime des retraites institué par la loi du 22 juillet 1922 restent soumis aux dispositions de cette loi en ce qui concerne l'âge d'ouverture du droit à pension d'ancienneté. Art. 2. — L'admission à la retraite peut être prononcée d'office, dans les conditions prévues par la loi du 22 juillet 1922, lorsque se trouve remplie la double condition d'âge et d'ancienneté de services requise par cette loi pour l'ouverture du droit à pension d'ancienneté."}
+  bornes:
+    age_atteint: [1954-01-11, null]
+  contenu:
+    parametres:
+      limites: {categorie_b: 60, categorie_a: 65}
+      exceptions: []
+    droit: >-
+      l'admission à la retraite « obligatoirement d'office » à soixante ans pour l'agent
+      dont la pension s'ouvre à cinquante-cinq ans (catégorie B, quinze ans de service
+      actif), à soixante-cinq ans pour les autres ; l'exploitant peut aussi mettre
+      d'office à la retraite l'agent qui réunit l'âge et la durée de services de la
+      pension d'ancienneté (article 2)
+    conditions: >-
+      aucun texte lu ne change la limite après 1954 : le décret n° 2010-105, qui abroge
+      les décrets n° 54-23 et 54-24, ne nomme pas le n° 54-25 ; le dernier agent du
+      régime, embauché au plus tard le 1er octobre 1954, a passé soixante-cinq ans
+      avant 2010
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    au fac-similé du Journal officiel du 10 janvier 1954, le 24 novembre 2026 : le
+    décret n'a pas d'exemple
+approximations:
+- version: [maintien_sans_borne_avant_1954]
+  ecart: >-
+    aucune limite n'est opposée avant 1954 : les règlements des réseaux d'avant ne sont
+    pas lus
+  effet: non mesuré
+- version: [decret_de_1954]
+  ecart: >-
+    le modèle n'oppose aucune limite d'âge à l'agent des chemins de fer secondaires :
+    la pension du régime part du départ saisi, à soixante-sept ans s'il le dit ; le
+    texte l'admet d'office à soixante-cinq ans (catégorie A) ou soixante ans
+    (catégorie B), et sa pension part du premier du mois qui suit. La mise à la
+    retraite d'office dès l'âge d'ouverture (article 2), une faculté de l'exploitant,
+    n'est pas portée
+  effet: >-
+    calculé à la main le 24 novembre 2026 : un sédentaire né en janvier 1925, agent
+    depuis 1945, qui saisit un départ à soixante-sept ans, part au texte le 1er février
+    1990, à soixante-cinq ans, avec quarante-cinq ans d'affiliation (le maximum des
+    trois quarts) sur le salaire moyen de 1987 à 1989 ; le modèle le fait partir en
+    février 1992, sur celui de 1989 à 1991 : deux années de pension de moins au modèle
+presomptions:
+  exceptions_a_la_limite_d_age: >-
+    aucune : le décret n'en prévoit pas, et l'agent est admis d'office à la limite de
+    sa catégorie, celle de son statut (sédentaire ou actif)
+sources:
+  lu_le: 2026-11-29
+  prochaine_relecture: 2027-05-31
+  a_relire:
+  - >-
+    Le décret n° 54-25 n'est ni dans l'index LEGI ni dans l'index du Journal officiel :
+    l'absence est à signaler à la DILA, avec la phrase que l'index LEGI omet à
+    l'article 13 de la loi de 1922 en 1946 (fiche pension_chemins_fer_secondaires).
+  - >-
+    Une abrogation ou une modification du décret n° 54-25 après 1954 : aucune n'est à
+    l'index, qui ne porte pas le décret.
+  lectures:
+  - type: jorf
+    reference: >-
+      fac-similé du Journal officiel du 3 décembre 1944 : ordonnance du 2 décembre 1944,
+      transcrite dans data/reference/textes/apportes/
+    date: 2026-11-29
+  - type: jorf
+    reference: >-
+      fac-similé du Journal officiel du 10 janvier 1954 (n° 7), p. 421 : décrets
+      n° 54-23, 54-24 et 54-25 du 9 janvier 1954
+    date: 2026-11-24
+  - type: legifrance
+    reference: loi du 22 juillet 1922, articles 12 et 14, toutes leurs rédactions dans l'index LEGI
+    date: 2026-11-24
+effet: >-
+  Tout agent du régime dont le départ saisi passe soixante-cinq ans (soixante pour
+  l'agent du service actif) depuis 1954 : il est admis d'office à la retraite à cette
+  limite, et sa pension du régime en part.
+code:
+  moteur: >-
+    la règle n'est pas portée : limite_age.js nomme les fiches de la SNCF et de la RATP,
+    des IEG et de l'Opéra (FICHE_SNCF_RATP, FICHE_IEG, FICHE_OPERA), non celle-ci ; la
+    proposition du 24 novembre 2026 demande de l'y ajouter, avec la catégorie du statut
+  javascript: >-
+    moteur/js/droit/limite_age.js : radiation, limiteDe, ageDeLaVersion ;
+    moteur/js/droit/departs.js : departsEtDemandes
+  parametres: >-
+    contenu.parametres de chaque version : limites, exceptions
+  tests: [tests/test_limite_age.py, tests/js/moteur.test.js]
+historique:
+- >-
+  2026-11-24 — la fiche naît, proposée hors du dépôt : le décret n° 54-25, absent des
+  deux index, lu au fac-similé du Journal officiel du 10 janvier 1954, parmi les
+  fac-similés du projet.
+- >-
+  2026-11-29 — l'ordonnance du 2 décembre 1944 lue au Journal officiel : le maintien en
+  activité de 1943 cite son texte.
+- >-
+  2026-12-01 — deux statuts, sédentaire et actif, puisque le texte distingue les
+  catégories A et B : la présomption d'un statut unique, tenu pour sédentaire, est
+  retirée.

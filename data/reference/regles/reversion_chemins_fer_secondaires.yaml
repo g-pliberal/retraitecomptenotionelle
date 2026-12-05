@@ -1,0 +1,305 @@
+schema_version: 1
+id: reversion_chemins_fer_secondaires
+intitule: >-
+  La réversion des chemins de fer secondaires (loi du 22 juillet 1922, article 18) : la
+  moitié de la pension de l'agent à sa veuve, si le mariage précède de trois ans (deux
+  depuis 1960) la cessation de ses fonctions ou si un enfant en est né avant ; depuis
+  1960 aussi après six ans de mariage, servie à cinquante-cinq ans ; à chaque orphelin
+  10 % jusqu'à vingt et un ans depuis 1943 ; depuis octobre 1961, une allocation de 33
+  NF par année de service aux veuves d'avant 1960. Ni veuf, ni condition de ressources.
+domaine: reversion
+regimes:
+- chemins_fer_secondaires
+etape: liquider_chaque_regime
+face: droit
+etat: manquante
+lit:
+- assure.deces, et la cessation des fonctions de l'agent
+- union.debut, d'un mariage, et les enfants issus du mariage
+- le sexe du conjoint survivant, que le texte veut veuve
+- la pension de l'agent, servie ou qu'il aurait obtenue à son décès
+ecrit:
+- la pension de réversion de la veuve et les pensions temporaires des orphelins, au
+  régime
+dates_qui_decident:
+- liquidation.date_effet
+# Les versions forment un partage de la date d'effet de la réversion (§ 4.1). Le
+# moteur les lirait par la branche de la fonction publique
+# (MOITIE_SOUS_CONDITION_DE_MARIAGE, dans moteur/js/droit/reversion.js) : la moitié,
+# la condition de mariage. Elle n'y est pas encore : la ligne du régime le dit, sans
+# montant.
+versions:
+- id: avant_le_regime
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006757611, article: "loi du 22 juillet 1922, article 21", en_vigueur: 1922-07-25,
+     citation: "Le régime qui vient d'être défini entrera en vigueur le 1er janvier 1923.", lu_le: 2026-11-24}
+  nee_de: LEGIARTI000006757611
+  bornes:
+    liquidation.date_effet: [null, 1923-01-01]
+  contenu:
+    droit: aucune réversion au régime avant le 1er janvier 1923
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI, le 24 novembre 2026
+- id: loi_de_1922
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000509717, reference: "loi du 22 juillet 1922, Journal officiel n° 199 du 25 juillet 1922, p. 7746-7749, transcrit dans data/reference/textes/apportes/loi_1922_07_22_article_18_reseaux_secondaires.md", article: "article 18, alinéas 1er et 2", publie_le: 1922-07-25, lu_le: 2026-11-29,
+     citation: "Les pensions de retraite sont réversibles pour moitié au profit des veuves, sauf en cas de divorce et de séparation de corps prononcée aux torts exclusifs de la femme. La réversibilité n'aura lieu que si le mariage est de trois ans au moins antérieur à l'époque à laquelle le mari aura cessé ses fonctions. Aucune condition de durée de mariage ne sera exigée pour la réversibilité s'il existe un enfant né des conjoints au moment où le mari cesse ses fonctions."}
+  - {id: JORFTEXT000000509717, reference: "loi du 22 juillet 1922, Journal officiel n° 199 du 25 juillet 1922, p. 7746-7749, transcrit dans data/reference/textes/apportes/loi_1922_07_22_article_18_reseaux_secondaires.md", article: "article 18, alinéas 4 à 6", publie_le: 1922-07-25, lu_le: 2026-11-29,
+     citation: "A défaut de veuve habile à recevoir la pension, les orphelins âgés de moins de dix-huit ans auront droit à la réversibilité de la demi-pension. En cas de décès d'un agent en service, les veuves et orphelins ont droit, dans les conditions indiquées par les deux premiers alinéas du présent article, à la réversibilité de la moitié de la pension à laquelle aurait droit le mari en raison de son âge ou de sa durée d'affiliation. Toutefois, si le mari a moins de quinze ans de service, les ayants droit recevront simplement les versements effectués au compte du mari, majorés des intérêts simples à 3 p. 100."}
+  nee_de: JORFTEXT000000509717
+  bornes:
+    liquidation.date_effet: [1923-01-01, 1928-04-01]
+  contenu:
+    droit: >-
+      la moitié de la pension du mari à la veuve ; à défaut de veuve habile, la
+      demi-pension aux orphelins de moins de dix-huit ans ; au décès en service, la
+      moitié de la pension que l'âge ou la durée d'affiliation du mari lui ouvrait ;
+      avant quinze ans de service, les versements du compte, avec 3 % d'intérêts simples
+    beneficiaire: la veuve, sauf divorce ou séparation de corps à ses torts exclusifs
+    conditions: >-
+      un mariage de trois ans au moins avant la cessation des fonctions du mari, ou un
+      enfant né des conjoints à cette date ; après un accident de service, un mariage
+      antérieur à l'accident
+    lecture: >-
+      l'article 18 d'origine, que l'index LEGI ne porte pas, lu au fac-similé du Journal
+      officiel du 25 juillet 1922 ; la rédaction du 1er avril 1928 ne change que les
+      orphelins, en y ajoutant ceux d'un précédent mariage et les enfants reconnus
+    parametres:
+      taux: 0.50
+      beneficiaire: veuve
+      ex_conjoints: aucun
+      mariage_services_minimum_annees: 3
+      mariage_minimum_annees: null
+      age_minimum: null
+      fiabilite: haute
+  exemples: aucun trouvé
+  exemples_cherches: l'article 18 et ses modifications au fac-similé du Journal officiel, le 29 novembre 2026
+- id: loi_de_1928
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006757602, article: "article 18", en_vigueur: 1928-04-01, lu_le: 2026-11-24,
+     citation: "Les pensions de retraite sont réversibles pour moitié au profit des veuves, sauf en cas de divorce et de séparation de corps prononcée aux torts exclusifs de la femme. La réversibilité n'aura lieu que si le mariage est de trois ans au moins antérieur à l'époque à laquelle le mari aura cessé ses fonctions. Aucune condition de durée de mariage ne sera exigée pour la réversibilité s'il existe un enfant né des conjoints au moment où le mari cesse ses fonctions."}
+  nee_de: LEGIARTI000006757602
+  bornes:
+    liquidation.date_effet: [1928-04-01, 1943-01-01]
+  contenu:
+    droit: >-
+      la moitié de la pension du mari à la veuve ; à défaut de veuve, aux orphelins de
+      moins de dix-huit ans ; au décès en service, la moitié de la pension que l'âge ou
+      la durée d'affiliation du mari lui ouvrait ; avant quinze ans de service, les
+      versements du compte, avec 3 % d'intérêts simples
+    beneficiaire: la veuve, sauf divorce ou séparation de corps à ses torts exclusifs
+    conditions: >-
+      un mariage de trois ans au moins avant la cessation des fonctions du mari, ou un
+      enfant né des conjoints à cette date ; après un accident de service, un mariage
+      antérieur à l'accident
+    parametres:
+      taux: 0.50
+      beneficiaire: veuve
+      ex_conjoints: aucun
+      mariage_services_minimum_annees: 3
+      mariage_minimum_annees: null
+      age_minimum: null
+      fiabilite: haute
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI et le Journal officiel, le 24 novembre 2026
+- id: regime_de_1943
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006757603, article: "article 18", en_vigueur: 1943-01-01, publie_le: 1944-12-03, lu_le: 2026-11-24,
+     citation: "Chaque orphelin a droit, en outre, jusqu'à l'âge de 21 ans, à une pension temporaire égale à 10 p. 100 de la retraite d'ancienneté, proportionnelle ou d'invalidité, sans toutefois que le cumul de la pension de la mère et de celle des orphelins puisse excéder le montant de la pension attribuée ou qui aurait été attribuée au père."}
+  - {id: JORFTEXT000000321427, reference: "ordonnance du 2 décembre 1944, Journal officiel n° 140 du 3 décembre 1944, p. 1644-1645, transcrit dans data/reference/textes/apportes/ordonnance_1944_12_02_retraites_reseaux_secondaires.md", article: "article 10 (article 18, 4°)", publie_le: 1944-12-03, lu_le: 2026-11-29,
+     citation: "4° Chaque orphelin a droit, en outre, jusqu'à l'âge de 21 ans, à une pension temporaire égale à 10 p. 100 de la retraite d'ancienneté, proportionnelle ou d'invalidité, sans toutefois que le cumul de la pension de la mère et de celle des orphelins puisse excéder le montant de la pension attribuée ou qui aurait été attribuée au père. S'il y a excédent, il est procédé à la réduction temporaire des pensions d'orphelins."}
+  - {id: JORFTEXT000000321427, reference: "ordonnance du 2 décembre 1944, Journal officiel n° 140 du 3 décembre 1944, p. 1644-1645, transcrit dans data/reference/textes/apportes/ordonnance_1944_12_02_retraites_reseaux_secondaires.md", article: "article 10 (article 18, 6°)", publie_le: 1944-12-03, lu_le: 2026-11-29,
+     citation: "6° Toutefois, si le mari a moins de 15 ans d'affiliation, les ayants droit recevront simplement les versements effectués à son compte, majorés de leurs intérêts au taux moyen des placements de la caisse autonome »."}
+  - {id: JORFTEXT000000321427, reference: "ordonnance du 2 décembre 1944, Journal officiel n° 140 du 3 décembre 1944, p. 1644-1645, transcrit dans data/reference/textes/apportes/ordonnance_1944_12_02_retraites_reseaux_secondaires.md", article: "article 12", publie_le: 1944-12-03, lu_le: 2026-11-29,
+     citation: "Les dispositions de la présente ordonnance, sauf celles prévues aux articles 4 et 11, prendront effet du 1er janvier 1943."}
+  nee_de: LEGIARTI000006757603
+  bornes:
+    liquidation.date_effet: [1943-01-01, 1960-02-19]
+  contenu:
+    droit: >-
+      la moitié à la veuve, aux conditions de 1928 ; à chaque orphelin, jusqu'à vingt
+      et un ans, 10 % de la pension, la mère et les orphelins ne recevant pas plus que
+      la pension du père ; sans mère habile, ses droits passent aux orphelins de moins
+      de vingt et un ans ; avant quinze ans d'affiliation, les versements du compte avec
+      leurs intérêts au taux moyen des placements de la caisse
+    beneficiaire: la veuve ; les orphelins, les enfants naturels et adoptifs
+    conditions: celles de 1928, et pour l'adopté une adoption aussi ancienne que le mariage exigé
+    parametres:
+      taux: 0.50
+      beneficiaire: veuve
+      ex_conjoints: aucun
+      mariage_services_minimum_annees: 3
+      mariage_minimum_annees: null
+      age_minimum: null
+      orphelins: {taux_chacun: 0.10, jusqu_a: 21}
+      fiabilite: haute
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI et le Journal officiel, le 24 novembre 2026
+- id: decret_de_1960
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000507330, reference: "décret n° 60-142 du 12 février 1960, Journal officiel n° 41 du 18 février 1960, p. 1592, transcrit dans data/reference/textes/apportes/decret_1960_02_12_reversibilite_reseaux_secondaires.md", article: "article 1er (article 18, alinéas 1er à 3)", publie_le: 1960-02-18, lu_le: 2026-11-29,
+     citation: "Art. 1er. — Les dispositions des alinéas 1er, 2 et 3 de l'article 18 de la loi du 22 juillet 1922 modifiée sont remplacées par les dispositions suivantes : « La pension de retraite est réversible pour moitié au profit de la veuve, sauf en cas de divorce ou de séparation de corps prononcé aux torts exclusifs de la femme, à la condition : « a) Si le mari a obtenu ou pouvait obtenir soit une pension d'ancienneté, soit une pension proportionnelle, accordée dans les cas prévus aux articles 12, 13 et 14 ci-dessus, que le mariage ait été contracté deux ans au moins avant la cessation de l'activité du mari, sauf si un ou plusieurs enfants sont issus du mariage antérieurement à ladite cessation ; « b) Si le mari a obtenu ou pouvait obtenir une pension de réforme accordée dans les cas prévus aux articles 15 et 16 ci-dessus, que le mariage soit antérieur à l'événement qui a amené la mise à la retraite par réforme ou la mort du mari. « Nonobstant la condition d'antériorité prévue ci-dessus en a et b et si le mariage antérieur ou postérieur à la cessation de l'activité a duré au moins six années, le droit à pension de veuve est acquis si le mari a obtenu ou pouvait obtenir au moment de son décès une pension d'ancienneté. « L'entrée en jouissance de la pension est éventuellement différée jusqu'à la date à laquelle la veuve atteindra son cinquante-cinquième anniversaire. « Au cas d'existence, au moment du décès du mari, d'un ou plusieurs enfants issus du mariage, le droit à pension de veuve est acquis si le mariage a été contracté trois ans au moins avant ledit décès, et la jouissance de pension est immédiate »."}
+  - {id: LEGIARTI000006757604, article: "article 18", en_vigueur: 1960-02-18, lu_le: 2026-11-24,
+     citation: "Nonobstant la condition d'antériorité prévue ci-dessus en a et b si le mariage antérieur ou postérieur à la cessation de l'activité a duré au moins six années, le droit à pension de veuve est acquis si le mari a obtenu ou pouvait obtenir au moment de son décès une pension d'ancienneté. L'entrée en jouissance de la pension est éventuellement différée jusqu'à la date à laquelle la veuve atteindra son cinquante-cinquième anniversaire."}
+  nee_de: JORFTEXT000000507330
+  bornes:
+    liquidation.date_effet: [1960-02-19, 1961-10-22]
+  contenu:
+    droit: >-
+      la moitié de la pension à la veuve ; à chaque orphelin 10 % jusqu'à vingt et un
+      ans, comme en 1943
+    beneficiaire: la veuve, sauf divorce ou séparation de corps à ses torts exclusifs
+    conditions: >-
+      pour une pension d'ancienneté ou proportionnelle, un mariage contracté deux ans au
+      moins avant la cessation d'activité du mari, sauf enfant issu du mariage avant
+      elle ; pour une pension de réforme, un mariage antérieur à l'événement ; à défaut,
+      six ans de mariage, avant ou après la cessation, si le mari avait droit à une
+      pension d'ancienneté, la réversion n'étant alors servie qu'aux cinquante-cinq ans
+      de la veuve ; avec un enfant issu du mariage au décès, trois ans de mariage avant
+      le décès, et la jouissance immédiate
+    lecture: >-
+      le décret, publié au Journal officiel du 18 février 1960, n'a pas de date d'effet
+      propre : il vaut depuis le lendemain de sa publication, comme le décret
+      n° 61-1141 ; l'index LEGI date sa rédaction de l'article 18 du 18 février. Le
+      décret n° 61-1141 réserve son allocation aux veuves dont le mari est mort
+      « antérieurement au 14 février 1960 », date qu'aucun texte lu n'explique
+    parametres:
+      taux: 0.50
+      beneficiaire: veuve
+      ex_conjoints: aucun
+      mariage_services_minimum_annees: 2
+      mariage_minimum_annees: 6
+      age_minimum: null
+      age_minimum_si_seule_la_duree_du_mariage: 55
+      orphelins: {taux_chacun: 0.10, jusqu_a: 21}
+      fiabilite: haute
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI et le Journal officiel, le 24 novembre 2026
+- id: decret_de_1961
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006757605, article: "article 18", en_vigueur: 1961-10-21, lu_le: 2026-11-24,
+     citation: "Les veuves, non remariées qui, lors du décès de leur mari survenu antérieurement au 14 février 1960, remplissaient les conditions exigées par le présent article bénéficieront d'une allocation annuelle calculée à raison de 1,50 p. 100 d'une somme forfaitaire de 2.200 NF par année de service effectif accompli par le mari, à l'exception de l'année de stage."}
+  - {id: JORFTEXT000000685300, reference: "décret n° 61-1141 du 16 octobre 1961, Journal officiel n° 248 du 21 octobre 1961, p. 9587, transcrit dans data/reference/textes/apportes/decret_1961_10_16_plafond_allocation_veuves_reseaux_secondaires.md", article: "article 2 (article 18, alinéas insérés)", publie_le: 1961-10-21, lu_le: 2026-11-29,
+     citation: "Les veuves non remariées qui, lors du décès de leur mari survenu antérieurement au 14 février 1960, remplissaient les conditions exigées par le présent article bénéficieront d'une allocation annuelle calculée à raison de 1,50 p. 100 d'une somme forfaitaire de 2.200 NF par année de service effectif accompli par le mari, à l'exception de l'année de stage. « Les veuves désignées à l'alinéa précédent, remariées et redevenues veuves, bénéficieront de l'allocation si elles remplissent les conditions prévues ci-dessus. « Le droit à l'allocation est subordonné à la condition qu'il n'existe ni femme divorcée, ni orphelin légitime, naturel, reconnu ou adoptif ayant droit à pension."}
+  - {id: JORFTEXT000000306981, reference: "décret n° 70-126 du 6 février 1970, Journal officiel n° 38 du 14 février 1970, p. 1659-1660, transcrit dans data/reference/textes/apportes/decret_1970_02_06_majorations_minimum_reseaux_secondaires.md", article: "article 1er, I (article 12-4°, e) : la majoration pour enfants suit la réversion", publie_le: 1970-02-14, lu_le: 2026-11-29,
+     citation: "e) Les majorations s'ajoutent, le cas échéant, à la pension de réversion dans les mêmes proportions que la pension de réversion elle-même, sous réserve que les bénéficiaires aient élevé les enfants dans les conditions susexposées pour l'ouverture du droit aux majorations."}
+  - {id: LEGIARTI000006757577, article: "article 12, 4°, e (la majoration pour enfants suit la réversion)", en_vigueur: 1970-02-14, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006738884, article: "code de la sécurité sociale, D. 715-1", en_vigueur: 1992-10-01, lu_le: 2026-11-24}
+  nee_de: JORFTEXT000000685300
+  bornes:
+    liquidation.date_effet: [1961-10-22, null]
+  contenu:
+    droit: >-
+      la règle de 1960 ; une allocation aux veuves non remariées, ou remariées et
+      redevenues veuves, dont le mari est mort avant le 14 février 1960 et qui
+      remplissaient les conditions nouvelles : 1,5 % de 2 200 NF, soit 33 NF, par année
+      de service effectif du mari, l'année de stage exclue ; depuis le 1er mars 1970, la
+      majoration pour enfants de l'agent parti après le 30 septembre 1968 passe à la
+      veuve dans la proportion de la réversion, si elle a élevé les enfants (décret
+      n° 70-126) ; depuis le 1er octobre 1992, servie par la CNAV (D. 715-1)
+    beneficiaire: la veuve, sauf divorce ou séparation de corps à ses torts exclusifs
+    conditions: >-
+      celles de 1960 ; l'allocation, s'il n'existe ni femme divorcée, ni orphelin ayant
+      droit à pension, sur demande faite, à peine de déchéance, dans l'année qui suit la
+      publication du décret, ou le jour où ses conditions sont remplies s'il vient après
+    parametres:
+      taux: 0.50
+      beneficiaire: veuve
+      ex_conjoints: aucun
+      mariage_services_minimum_annees: 2
+      mariage_minimum_annees: 6
+      age_minimum: null
+      age_minimum_si_seule_la_duree_du_mariage: 55
+      orphelins: {taux_chacun: 0.10, jusqu_a: 21}
+      allocation_des_veuves_d_avant_1960: {taux_par_annee_de_service: 0.015, somme_forfaitaire_nouveaux_francs: 2200}
+      fiabilite: haute
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    l'index LEGI, le Journal officiel et les pages de la CNAV, le 24 novembre 2026
+approximations:
+- version: [loi_de_1922, loi_de_1928, regime_de_1943, decret_de_1960, decret_de_1961]
+  ecart: le modèle ne liquide pas de réversion au régime ; sa ligne le dit, sans montant
+  effet: >-
+    calcul posé à la main : la veuve de l'agent du cas A (12 755 € en 1990) a 6 378 €
+    par an, et 7 015 € si les trois enfants ouvrent la majoration (la moitié de
+    14 030 €)
+- version: [decret_de_1961]
+  ecart: >-
+    l'allocation des veuves dont le mari est mort avant le 14 février 1960 n'est pas
+    portée : le modèle ne connaît que les réversions liquidées au décès
+  effet: >-
+    calculé à la main : la veuve d'un agent mort en 1958 après trente années de service,
+    l'année de stage comprise, reçoit depuis octobre 1961 957 NF par an (29 fois 33 NF)
+- version: [loi_de_1922, loi_de_1928, regime_de_1943, decret_de_1960, decret_de_1961]
+  ecart: >-
+    le texte ne connaît que la veuve : le veuf d'une agente n'a rien, que le moteur doit
+    lui refuser ; la femme divorcée sans tort exclusif semble garder un droit (« ni
+    femme divorcée […] ayant droit à pension », 1961), que la fiche ne sait pas chiffrer
+  effet: non mesuré
+presomptions:
+  mariage_des_conjoints: >-
+    le conjoint déclaré est marié à l'agent, depuis la date déclarée
+  conjoint_de_l_autre_sexe: >-
+    le conjoint survivant est de l'autre sexe que l'agent ; seule la veuve a droit
+sources:
+  lu_le: 2026-11-29
+  prochaine_relecture: 2027-05-31
+  a_relire:
+  - >-
+    Le veuf : l'article 18 ne le nomme dans aucune rédaction de l'index ; depuis 1992 la
+    CNAV l'a-t-elle admis, comme le régime général ? Pratique inconnue : à demander au
+    propriétaire avant d'écrire la règle.
+  - >-
+    La femme divorcée : le texte l'exclut à ses torts exclusifs, et la nomme parmi les
+    ayants droit en 1961 ; le partage entre elle et la veuve n'est écrit nulle part.
+  lectures:
+  - type: jorf
+    reference: >-
+      fac-similés du Journal officiel : loi du 22 juillet 1922 (article 18), ordonnance
+      du 2 décembre 1944, décrets n° 60-142, 61-1141 et 70-126, transcrits dans
+      data/reference/textes/apportes/
+    date: 2026-11-29
+  - type: legifrance
+    reference: >-
+      loi du 22 juillet 1922, article 18, ses quatre rédactions dans l'index LEGI ;
+      décret n° 60-141 du 12 février 1960
+    date: 2026-11-24
+effet: >-
+  Les veuves d'agents du régime : le modèle ne leur sert rien du régime.
+code:
+  moteur: >-
+    la règle manque : la réversion du régime n'est pas liquidée ; à l'intégration, la
+    fiche s'ajoute à MOITIE_SOUS_CONDITION_DE_MARIAGE, qui doit lire
+    mariage_minimum_annees nul comme « sans condition de rechange » (le moteur compare
+    aujourd'hui une durée à ce nombre), refuser le veuf, et différer à cinquante-cinq
+    ans la réversion ouverte par la seule durée du mariage
+  javascript: >-
+    moteur/js/droit/reversion.js : reversion, MOITIE_SOUS_CONDITION_DE_MARIAGE,
+    mariageSuffit
+  parametres: >-
+    contenu.parametres de chaque version : taux, beneficiaire, ex_conjoints,
+    mariage_services_minimum_annees, mariage_minimum_annees, age_minimum, fiabilite,
+    orphelins, age_minimum_si_seule_la_duree_du_mariage,
+    allocation_des_veuves_d_avant_1960
+  tests: [tests/test_reversion.py, tests/js/moteur.test.js]
+historique:
+- >-
+  2026-11-24 — la fiche naît, proposée hors du dépôt avec le fichier du régime :
+  l'article 18 de la loi de 1922, ses quatre rédactions de l'index LEGI.
+- >-
+  2026-11-29 — les fac-similés du Journal officiel lus : l'article 18 d'origine remplace
+  la version supposée d'avant 1928 ; l'ordonnance du 2 décembre 1944 et le décret
+  n° 61-1141 citent leur texte ; l'allocation des veuves d'avant 1960 est chiffrée, et la
+  règle de 1961 part du lendemain de la publication du décret, le 22 octobre 1961.
+- >-
+  2026-11-29 — le décret n° 60-142 lu au Journal officiel du 18 février 1960 : il
+  confirme la règle que la fiche lisait dans l'index, qui le recopie à trois mots près
+  (« divorce ou de séparation de corps » y devient « divorce et ») ; sans date d'effet
+  propre, il vaut depuis le lendemain de sa publication, le 19 février 1960, comme le
+  décret n° 61-1141 depuis le 22 octobre 1961.

@@ -1110,6 +1110,9 @@ def _regles_des_sections(p) -> dict:
                              if p.seuil_du_forfait else None),
         "exercice_valide_avant": (dict(p.exercice_valide_avant)
                                   if p.exercice_valide_avant else None),
+        # Les années de stage, hors de la durée liquidée (loi du 22 juillet
+        # 1922, article 3).
+        "annees_de_stage": p.annees_de_stage or None,
     }
     return {cle: valeur for cle, valeur in champs.items() if valeur is not None}
 

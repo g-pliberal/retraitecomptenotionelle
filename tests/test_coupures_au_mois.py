@@ -215,6 +215,9 @@ def test_les_regimes_qu_un_texte_coupe_au_jour():
                        # article 7)
                        "asv_auxiliaires_medicaux", "asv_chirurgiens_dentistes",
                        "asv_directeurs_laboratoire",
+                       # loi du 31 mars 1928, en vigueur le 1er avril 1928 ;
+                       # décret n° 70-126, le minimum au 1er mars 1970
+                       "chemins_fer_secondaires",
                        # règlement de 2007, « à compter du 1er avril 2007 »
                        "banque_de_france",
                        # décret n° 2012-1129, en vigueur le 7 octobre 2012

@@ -1490,12 +1490,12 @@ const CARRIERES_DE_LA_CONCORDANCE = [
   ["agent_sncf", 1975, "H", 57.0],
   ["commercant", 1936, "H", 65.0],
   ["artisan", 1936, "F", 64.0],
-  ["agent_chemins_fer_secondaires", 1930, "H", 55.0],
+  ["agent_chemins_fer_secondaires_actif", 1930, "H", 55.0],
 ];
 
 /**
  * Chaque carrière a une fiche de paie, et l'histoire déplace le net — la CSG
- * n'existait pas en 1970. L'agent des chemins de fer secondaires, qui a 60 ans
+ * n'existait pas en 1970. L'agent des chemins de fer secondaires au service actif, qui a 60 ans
  * au 1er février 1990, paie sur sa part du régime 2,9 % en 1989, et 1,9 % dès
  * février 1990.
  */

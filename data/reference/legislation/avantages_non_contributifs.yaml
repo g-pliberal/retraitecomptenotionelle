@@ -254,6 +254,7 @@ avantages:
       - sections_liberales_majoration_enfants
       - marins_bonification_enfants
       - crpn_bonification_enfants
+      - enfants_chemins_fer_secondaires
     creation: 1945
     fin: null
     regimes: tous les régimes de base, Agirc-Arrco, Ircantec
@@ -487,6 +488,33 @@ avantages:
       note: >-
         Un plancher, comme le minimum garanti : il ne coûte que ce qui manque à
         la pension pour l'atteindre, et rien aux pensions au-dessus.
+
+  - code: minimum_pension_chemins_fer_secondaires
+    libelle: Minimum de pension des chemins de fer secondaires
+    famille: minima_de_pension
+    quoi: >-
+      Le plancher de la pension qui rémunère trente années de services (vingt-cinq
+      au service actif) de la caisse des chemins de fer secondaires et des
+      tramways, une somme que les arrêtés de révision fixent chaque année depuis
+      le 1er mars 1970, dans la limite des trois quarts du salaire moyen ; 43 678 F
+      depuis juillet 1992.
+    base_legale: [loi du 22 juillet 1922 article 17 bis, décret n° 70-126]
+    creation: 1970
+    fin: null
+    regimes: chemins de fer secondaires
+    etat_modele: absent
+    ligne_cascade: null
+    pourquoi_pas_chiffre: >-
+      La fiche `minimum_pension_chemins_fer_secondaires` et sa table sont au dépôt
+      depuis le 5 décembre 2026 ; le moteur ne les lit pas encore : le minimum
+      vient avec l'écrêtement, au lot suivant de l'intégration du régime.
+    sans_chiffre: >-
+      le moteur ne sert pas encore ce minimum, que la fiche porte
+    cout:
+      mesurable_par: aucune
+      note: >-
+        Un régime fermé depuis 1954 : aucune carrière de la grille du coût n'y
+        prend sa pension après la bascule.
 
   - code: talon_des_navigants
     libelle: Talon de la caisse des navigants (CRPN)

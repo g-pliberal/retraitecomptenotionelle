@@ -733,6 +733,24 @@ class AnneesRevenuAnnuelMoyenIndependants(AnneesSalaireReference):
             self, racine, "annees_revenu_annuel_moyen_independants.csv", "annees")
 
 
+def _coefficients_des_salaires(fiche: dict, identifiant: str,
+                               racine: Path) -> dict[str, float] | None:
+    """Les coefficients de majoration des salaires que la table d'une version
+    désigne, ``{année du salaire: coefficient}`` ; ``None`` sans table."""
+    version = next(v for v in fiche["versions"] if v["id"] == identifiant)
+    table = (version.get("contenu") or {}).get("table")
+    if not table:
+        return None
+    voulues = {cle: {str(v) for v in valeurs} for cle, valeurs in table["lignes"].items()}
+    with open(racine / "reference" / table["fichier"], encoding="utf-8") as f:
+        lignes = list(csv.DictReader(l for l in f if not l.startswith("#")))
+    coefficients = {str(int(l[table["cle"]])): float(l[table["valeur"]]) for l in lignes
+                    if all(l[cle] in valeurs for cle, valeurs in voulues.items())}
+    if not coefficients:
+        raise ValueError(f"{fiche['id']}.{identifiant} : aucune ligne de {table['fichier']}")
+    return coefficients
+
+
 class FichesDatees:
     """Les fiches de ``data/reference/regles/`` dont le moteur lit, à la date
     d'effet d'une pension, les paramètres de la version qui vaut.
@@ -875,7 +893,8 @@ class FichesDatees:
             "cci_paris_departs_anticipes", "cci_paris_droit_a_pension", "cci_paris_enfants",
             "retraite_forfaitaire_du_conjoint_agricole", "crpn_majoration_temporaire",
             "decote_crpn", "crpn_pension_des_navigants", "crpn_ouverture_du_droit",
-            "crpn_bonification_enfants", "cnavpl_points_d_accouchement")
+            "crpn_bonification_enfants", "cnavpl_points_d_accouchement",
+            "pension_chemins_fer_secondaires")
 
     def __init__(self, racine: Path) -> None:
         self._fiches: dict[str, dict] = {}
@@ -895,6 +914,15 @@ class FichesDatees:
                     for version in self._fiches[nom]["versions"]:
                         version.update(tables_de_version.pour_le_moteur(
                             fiche, version["id"], racine))
+                if nom == "pension_chemins_fer_secondaires":
+                    # Les coefficients de majoration des salaires que l'arrêté
+                    # de la version fixe, par année de salaire (arrêté du
+                    # 11 avril 1957 et suivants), que
+                    # ``liquider.salaireDeReference`` lit.
+                    for version in self._fiches[nom]["versions"]:
+                        coefficients = _coefficients_des_salaires(fiche, version["id"], racine)
+                        if coefficients is not None:
+                            version["parametres"]["coefficients_des_salaires"] = coefficients
                 if nom in ("crpn_majoration_temporaire", "decote_crpn",
                            "crpn_pension_des_navigants", "crpn_ouverture_du_droit"):
                     # Les annuités de l'ouverture, l'âge, les annuités et la

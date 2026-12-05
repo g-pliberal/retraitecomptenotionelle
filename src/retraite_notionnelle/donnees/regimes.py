@@ -1039,6 +1039,10 @@ class PeriodeRegime:
     #: cotisation — l'exercice de la profession d'avocat avant la loi du
     #: 12 janvier 1948 (R. 723-36, R. 723-39). Vide : rien.
     exercice_valide_avant: tuple[tuple[str, str], ...] = ()
+    #: LES ANNÉES DE STAGE, qui ne comptent pas à la durée liquidée : la loi du
+    #: 22 juillet 1922 n'affilie l'agent des chemins de fer secondaires qu'après
+    #: un an de service (article 3). Zéro : toutes comptent.
+    annees_de_stage: int = 0
     #: L'AJOURNEMENT FIGÉ À UN JOUR : ``par_age_seul`` ne compte pas au-delà de
     #: l'âge que l'assuré avait atteint ce jour (AAAA-MM-JJ), quand il liquide
     #: après. L'Agirc cesse d'appliquer ses coefficients d'ajournement « à
@@ -2840,6 +2844,7 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
     "exercice_valide_avant": lambda p, lieu: tuple(sorted(
         (str(statut), _jour_iso(jour))
         for statut, jour in (p.get("exercice_valide_avant") or {}).items())),
+    "annees_de_stage": lambda p, lieu: int(p.get("annees_de_stage") or 0),
     "effet_au_trimestre_civil": lambda p, lieu: _effet_au_trimestre_civil(
         p.get("effet_au_trimestre_civil"),
         lieu),

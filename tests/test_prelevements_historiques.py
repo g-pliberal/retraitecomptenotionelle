@@ -341,7 +341,7 @@ def test_la_pension_d_un_agent_sncf_paie_encore_sa_maladie(portage, simulateur_d
 
 def test_la_pension_des_chemins_de_fer_secondaires_paie_jusqu_a_60_ans(
         portage, simulateur_du_portage):
-    """Un agent des chemins de fer secondaires né le 15 janvier 1910, parti à
+    """Un agent des chemins de fer secondaires au service actif, né le 15 janvier 1910, parti à
     55 ans en 1965 : la part de sa pension que sert le régime paie 2,5 %
     jusqu'à ses 60 ans, janvier 1970 compris, au premier jour duquel il ne les
     a pas ; puis rien jusqu'au 31 juillet 1980, quand naît la cotisation des
@@ -350,12 +350,14 @@ def test_la_pension_des_chemins_de_fer_secondaires_paie_jusqu_a_60_ans(
     depuis lui (feuille de route, action 135, levier 2)."""
     comparaison = simulateur_du_portage.simuler(_au_portage(
         simulateur_du_portage, annee_naissance=1910, sexe="H",
-        affiliation="agent_chemins_fer_secondaires", mois_naissance=1, jour_naissance=15,
+        affiliation="agent_chemins_fer_secondaires_actif", mois_naissance=1, jour_naissance=15,
         age_debut=20, age_liquidation=55, niveau_salaire=1.0))
     taux = portage.prelevements_par_annee(simulateur_du_portage, comparaison)
     part = portage.parts_assujetties(simulateur_du_portage, comparaison.actuel)[
         "maladie_regimes_speciaux"]
-    assert 0.5 < part < 1.0
+    # Embauché avant le 1er octobre 1954, il reste au régime jusqu'à son
+    # départ (décret n° 54-953, article 4) : toute sa pension en vient.
+    assert part == pytest.approx(1.0)
     assert taux[1965] == pytest.approx(0.025 * part)
     assert taux[1969] == pytest.approx(0.025 * part)
     assert taux[1970] == pytest.approx(0.025 * part / 12)
@@ -364,7 +366,7 @@ def test_la_pension_des_chemins_de_fer_secondaires_paie_jusqu_a_60_ans(
 
 def test_a_60_ans_la_pension_des_chemins_de_fer_secondaires_change_de_cotisation(
         portage, simulateur_du_portage):
-    """Un agent des chemins de fer secondaires né le 15 janvier 1930, parti à
+    """Un agent des chemins de fer secondaires au service actif, né le 15 janvier 1930, parti à
     55 ans en 1985 : la part de sa pension que sert le régime paie 2,7 % en
     1987, la moyenne des 2,5 % et des 2,9 % du décret n° 87-463, et 2,9 % en
     1989 ; au 1er février 1990, il a 60 ans, et elle paie la cotisation des
@@ -375,16 +377,19 @@ def test_a_60_ans_la_pension_des_chemins_de_fer_secondaires_change_de_cotisation
     Le jour se déclare, comme celui du test qui précède."""
     comparaison = simulateur_du_portage.simuler(_au_portage(
         simulateur_du_portage, annee_naissance=1930, sexe="H",
-        affiliation="agent_chemins_fer_secondaires", mois_naissance=1, jour_naissance=15,
+        affiliation="agent_chemins_fer_secondaires_actif", mois_naissance=1, jour_naissance=15,
         age_debut=20, age_liquidation=55, niveau_salaire=1.0))
     taux = portage.prelevements_par_annee(simulateur_du_portage, comparaison)
     imposables = portage.parts_imposables_par_annee(simulateur_du_portage, comparaison)
     apres = portage.parts_assujetties(simulateur_du_portage, comparaison.actuel, 1985)
     avant = portage.parts_assujetties(simulateur_du_portage, comparaison.actuel, 1985,
                                       avant_l_age=60)
-    general, complementaires = apres["maladie_regime_general"], apres["maladie_complementaires"]
+    general = apres.get("maladie_regime_general", 0.0)
+    complementaires = apres.get("maladie_complementaires", 0.0)
     secondaires = apres["maladie_regimes_speciaux"]
-    assert 0.1 < secondaires < 0.5
+    # Embauché en 1950, il reste au régime jusqu'à son départ (décret
+    # n° 54-953, article 4) : toute sa pension en vient.
+    assert secondaires == pytest.approx(1.0)
     assert avant["maladie_chemins_fer_secondaires_avant_60_ans"] == pytest.approx(secondaires)
     assert avant["maladie_regimes_speciaux"] == 0.0
     assert "maladie_chemins_fer_secondaires_avant_60_ans" not in apres

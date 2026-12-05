@@ -1386,22 +1386,50 @@ affiliations:
       Comédie-Française : l'article 1er de la loi n° 2023-270 ne le nomme pas.
 
   agent_chemins_fer_secondaires:
-    libelle: Agent des chemins de fer secondaires d'intérêt général
+    libelle: Agent sédentaire des chemins de fer secondaires et des tramways (catégorie A)
     famille: special
     releve_par: salarie_prive_non_cadre
     periodes:
-      - {debut: 1930, fin: 1954, regimes: [chemins_fer_secondaires], entres_avant: 1955}
-      - {debut: 1955, fin: 1957, regimes: [regime_general, unirs], services_passes: {regimes: [unirs], pension_depuis: 1958}}
-      - {debut: 1958, fin: 1961, regimes: [regime_general, unirs]}
-      - {debut: 1962, fin: 2018, regimes: [regime_general, arrco, arrco_tranche_2]}
-      - {debut: 2019, fin: null, regimes: [regime_general, agirc_arrco]}
+      - {debut: 1930, fin: null, regimes: [chemins_fer_secondaires], entres_avant: 1954-10}
+      - {debut: 1954, fin: 1957, regimes: [regime_general, unirs],
+         services_passes: {regimes: [unirs], pension_depuis: 1958}, entres_depuis: 1954-10}
+      - {debut: 1958, fin: 1961, regimes: [regime_general, unirs], entres_depuis: 1954-10}
+      - {debut: 1962, fin: 2018, regimes: [regime_general, arrco, arrco_tranche_2],
+         entres_depuis: 1954-10}
+      - {debut: 2019, fin: null, regimes: [regime_general, agirc_arrco], entres_depuis: 1954-10}
     note: >-
-      Régime fermé en 1954. Ensuite, le droit commun du salarié du privé non
-      cadre, année pour année : le régime général et les services passés de
-      l'UNIRS jusqu'en 1957, l'UNIRS de 1958 à 1961, puis l'Arrco. Le statut
-      laissait ces agents sans l'UNIRS que le statut de droit commun porte :
-      un test exige désormais qu'un statut fermé route, après sa fermeture,
-      exactement ce que route le statut qui le relève.
+      Régime fermé aux agents embauchés depuis le 1er octobre 1954 (décret
+      n° 54-953, article 4) : ceux d'avant y restent jusqu'à leur départ, et la
+      loi du 22 juillet 1922 les liquide, depuis 1992 par la CNAV (D. 715-1). Le
+      sédentaire de la catégorie A part à soixante ans après trente ans de
+      services, au soixantième du salaire moyen des trois dernières années. Les
+      embauchés d'après relèvent du droit commun du non-cadre, année pour année ;
+      leur complémentaire réelle, celle de la caisse autonome de retraites
+      complémentaires et de prévoyance du transport (décrets n° 54-1061 et
+      55-1297), est approchée par l'UNIRS puis l'Arrco.
+
+  agent_chemins_fer_secondaires_actif:
+    libelle: Agent des chemins de fer secondaires et des tramways au service actif (catégorie B)
+    famille: special
+    releve_par: salarie_prive_non_cadre
+    categorie_active: chemins_fer_secondaires_actif
+    periodes:
+      - {debut: 1930, fin: null, regimes: [chemins_fer_secondaires], entres_avant: 1954-10}
+      - {debut: 1954, fin: 1957, regimes: [regime_general, unirs],
+         services_passes: {regimes: [unirs], pension_depuis: 1958}, entres_depuis: 1954-10}
+      - {debut: 1958, fin: 1961, regimes: [regime_general, unirs], entres_depuis: 1954-10}
+      - {debut: 1962, fin: 2018, regimes: [regime_general, arrco, arrco_tranche_2],
+         entres_depuis: 1954-10}
+      - {debut: 2019, fin: null, regimes: [regime_general, agirc_arrco], entres_depuis: 1954-10}
+    note: >-
+      L'agent de la catégorie B, au service actif (le personnel roulant jusqu'en
+      1942) : la pension s'ouvre à cinquante-cinq ans après vingt-cinq ans de
+      services dont quinze dans la catégorie, au cinquantième du salaire moyen
+      des trois dernières années (loi du 22 juillet 1922, articles 12 et 13,
+      rédactions de 1943), et l'admission d'office se fait à soixante ans
+      (décret n° 54-25). Le classement `chemins_fer_secondaires_actif` de
+      categorie_active.csv porte l'âge et la durée ; le reste comme le statut
+      sédentaire.
 
   artiste_auteur:
     libelle: Artiste-auteur (écrivain, illustrateur, photographe…)

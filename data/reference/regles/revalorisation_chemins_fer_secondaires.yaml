@@ -1,0 +1,1487 @@
+schema_version: 1
+id: revalorisation_chemins_fer_secondaires
+intitule: >-
+  La revalorisation des pensions servies des chemins de fer secondaires : de 1941 à
+  1953, des indemnités de cherté de vie, par barème puis en part du principal de la
+  pension (650 % en 1948, 800 % en 1950) ; au 1er janvier 1954, la nouvelle liquidation
+  des pensions concédées avant cette date, sur des salaires majorés de coefficients
+  (décret n° 55-1513) ; de 1956 à 1983, chaque année au 1er janvier, le « rapport » du
+  salaire moyen des personnels des réseaux que fixe l'arrêté de l'année (1,10 en 1956,
+  1,197 en 1976, 1,112 en 1983) ; depuis 1984, deux fractions par an
+  au 1er janvier et au 1er juillet, sur la hausse prévue du salaire moyen, ajustées
+  l'année suivante (arrêté du 22 décembre 1983) — 3,75 % et 3,75 % en 1984, 2 % en
+  janvier et 0,5 % en octobre 1986, puis les coefficients du régime général de 1988 à
+  1992 ; depuis le 1er octobre 1992, comme le régime général (L. 715-1).
+domaine: revalorisation
+regimes:
+- chemins_fer_secondaires
+etape: faire_vivre
+face: droit
+etat: approchee
+lit:
+- la pension servie, et la date de son entrée en jouissance
+- l'échéance de la pension
+ecrit:
+- la pension servie à l'échéance, revalorisée depuis son entrée en jouissance
+dates_qui_decident:
+- pension.echeance
+versions:
+- id: sans_allocation_avant_juin_1938
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: LEGIARTI000006757611, article: "loi du 22 juillet 1922, article 21", en_vigueur: 1922-07-25, lu_le: 2026-11-24,
+     citation: "Le régime qui vient d'être défini entrera en vigueur le 1er janvier 1923."}
+  - {reference: "décret du 17 juin 1938, Journal officiel n° 151 du 29 juin 1938, p. 7527, transcrit dans data/reference/textes/apportes/decret_1938_06_17_prelevement_reseaux_secondaires.md", article: "rapport au Président de la République", publie_le: 1938-06-29, lu_le: 2026-11-29,
+     citation: "La caisse autonome mutuelle des retraites des agents des réseaux secondaires n'a pu jusqu'à présent, en raison de sa situation financière, faire bénéficier les retraités tributaires de cet organisme d'allocations de cherté de vie analogues à celles qui ont été accordées aux pensionnés de l'Etat et des chemins de fer d'intérêt général. Or, la suppression du prélèvement de 10 p. 100 effectué sur les revenus de ses titres par le décret du 16 juillet 1935 lui permettrait, en allégeant ses charges, d'attribuer aux retraités des allocations de cette nature."}
+  - {reference: "décret du 17 juin 1938, Journal officiel n° 151 du 29 juin 1938, p. 7527, transcrit dans data/reference/textes/apportes/decret_1938_06_17_prelevement_reseaux_secondaires.md", article: "article 1er", publie_le: 1938-06-29, lu_le: 2026-11-29,
+     citation: "Art. 1er. — Le prélèvement de 10 p. 100 institué par le décret du 16 juillet 1935 est supprimé, en ce qui concerne les échéances postérieures au 31 mai 1938, pour les revenus des titres appartenant à la caisse autonome mutuelle de retraites des agents des réseaux secondaires, dans les conditions applicables aux titres appartenant aux personnes physiques conformément aux décrets des 25 et 31 août 1937."}
+  nee_de: LEGIARTI000006757611
+  bornes:
+    pension.echeance: [null, 1938-06-01]
+  contenu:
+    droit: >-
+      la pension n'est pas revalorisée, et la caisse ne sert aucune allocation de cherté
+      de vie : en juin 1938, elle n'a « pu jusqu'à présent, en raison de sa situation
+      financière, faire bénéficier les retraités tributaires de cet organisme
+      d'allocations de cherté de vie » (rapport au Président de la République du décret
+      du 17 juin 1938) ; le décret supprime, pour les échéances postérieures au 31 mai
+      1938, le prélèvement de 10 % sur les revenus de ses titres, pour qu'elle puisse en
+      servir
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: indemnites_d_avant_decembre_1941
+  statut: supposee
+  vise: pensions_servies
+  hypothese: >-
+    la loi du 18 novembre 1942 remplace, depuis le 1er décembre 1941, « les indemnités
+    de vie chère de 720 et 360 fr. actuellement servies » ; en juin 1938, la caisse n'en
+    servait aucune (décret du 17 juin 1938, rapport) : le texte ou la décision de la
+    caisse qui les crée, la date d'où elles courent, entre juin 1938 et décembre 1941,
+    et la pension qui reçoit l'une ou l'autre ne sont pas lus. La fiche les fait courir
+    dès juin 1938, la première échéance où la caisse a pu les servir
+  fiabilite: >-
+    basse : ni le texte qui crée ces indemnités ni leur date ne sont lus ; elles courent
+    au plus tôt de juin 1938
+  textes:
+  - {id: LEGIARTI000006757611, article: "loi du 22 juillet 1922, article 21", en_vigueur: 1922-07-25, lu_le: 2026-11-24,
+     citation: "Le régime qui vient d'être défini entrera en vigueur le 1er janvier 1923."}
+  - {id: JORFTEXT000000705322, reference: "loi n° 1025 du 18 novembre 1942, Journal officiel de l'État français n° 310 du 27 décembre 1942, p. 4213-4214, transcrit dans data/reference/textes/apportes/loi_1942_11_18_indemnites_cherte_de_vie_reseaux_secondaires.md", article: "article 1er", publie_le: 1942-12-27, lu_le: 2026-11-29,
+     citation: "Art. 1er. — A compter du 1er décembre 1941, les titulaires de pensions concédées par application de la loi du 22 juillet 1922, modifiée par les lois des 31 mars 1928, 31 mars 1932 et 18 février 1936, sur le régime des retraites des agents des chemins de fer secondaires d'intérêt général, des chemins de fer d'intérêt local et des tramways recevront, à l'exclusion des indemnités de vie chère de 720 et 360 fr. actuellement servies, une indemnité de vie chère déterminée conformément à deux barèmes A et B."}
+  nee_de: LEGIARTI000006757611
+  bornes:
+    pension.echeance: [1938-06-01, 1941-12-01]
+  contenu:
+    droit: >-
+      la pension n'est pas revalorisée ; une « indemnité de vie chère » de 720 F ou de
+      360 F s'y ajoute, servie avant le 1er décembre 1941 (loi du 18 novembre 1942,
+      article 1er), depuis une date que la fiche ne connaît pas, en juin 1938 au plus
+      tôt
+    conditions: >-
+      ces indemnités vont aux pensions liquidées selon la loi de 1922, avant le régime
+      de 1943
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: indemnite_de_vie_chere_de_1941
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000705322, reference: "loi n° 1025 du 18 novembre 1942, Journal officiel de l'État français n° 310 du 27 décembre 1942, p. 4213-4214, transcrit dans data/reference/textes/apportes/loi_1942_11_18_indemnites_cherte_de_vie_reseaux_secondaires.md", article: "articles 1er à 5", publie_le: 1942-12-27, lu_le: 2026-11-29,
+     citation: "Art. 1er. — A compter du 1er décembre 1941, les titulaires de pensions concédées par application de la loi du 22 juillet 1922, modifiée par les lois des 31 mars 1928, 31 mars 1932 et 18 février 1936, sur le régime des retraites des agents des chemins de fer secondaires d'intérêt général, des chemins de fer d'intérêt local et des tramways recevront, à l'exclusion des indemnités de vie chère de 720 et 360 fr. actuellement servies, une indemnité de vie chère déterminée conformément à deux barèmes A et B."}
+  - {id: JORFTEXT000000874494, reference: "ordonnance du 29 novembre 1944, Journal officiel n° 137 du 30 novembre 1944, p. 1557, transcrit dans data/reference/textes/apportes/ordonnance_1944_11_29_indemnites_cherte_de_vie_reseaux_secondaires.md", article: "articles 1er et 3", publie_le: 1944-11-30, lu_le: 2026-11-29,
+     citation: "Art. 1er. — Est expressément constatée la nullité de l'acte de l'autorité de fait se disant « Gouvernement de l'Etat français » dit loi n° 1025 du 18 novembre 1942 portant majoration des indemnités de cherté de vie allouées aux bénéficiaires des pensions de la loi du 22 juillet 1922, modifiée par les lois des 31 mars 1928, 31 mars 1932 et 18 janvier 1936. Toutefois, échappent à la nullité les effets résultant de l'application dudit acte antérieurement à la mise en vigueur de la présente ordonnance. Art. 3. — A compter du 1er décembre 1943, les titulaires des pensions concédées par application de la loi du 22 juillet 1922, modifiée par les lois des 31 mars 1928, 31 mars 1932 et 18 janvier 1936, sur le régime des retraites des agents des chemins de fer d'intérêt local et des tramways recevront, à l'exclusion des indemnités de vie chère actuellement servies, une indemnité de vie chère déterminée conformément aux deux barèmes A et B ci-après :"}
+  nee_de: JORFTEXT000000705322
+  bornes:
+    pension.echeance: [1941-12-01, 1943-12-01]
+  contenu:
+    droit: >-
+      la pension n'est pas revalorisée ; une indemnité de vie chère s'y ajoute, en
+      francs par tranche du montant de la pension, selon le barème A (pensions
+      d'ancienneté, proportionnelles d'au moins vingt-cinq ans de services, de réforme
+      pour invalidité de service : de 2 000 F sous 7 500 F de pension à 6 500 F de
+      55 001 à 60 000 F) ou le barème B (autres pensions proportionnelles et de réforme,
+      pensions de réversion : de 1 000 F sous 3 500 F à 3 300 F au-delà de 27 500 F)
+    conditions: >-
+      ces indemnités vont aux pensions liquidées selon la loi de 1922 avant le régime de
+      1943 ; la pension liquidée selon l'ordonnance du 2 décembre 1944 n'en reçoit pas,
+      sauf, pour l'agent affilié au 1er janvier 1943, ce qui la porte à ce que
+      l'ancienne règle et ses indemnités lui auraient donné (article 14)
+    lecture: >-
+      l'ordonnance du 29 novembre 1944 constate la nullité de la loi, dont elle garde
+      les effets passés (article 1er), et remplace ses indemnités depuis le 1er décembre
+      1943 (article 3). L'ordonnance d'Alger du 2 décembre 1943, qu'elle abroge aussi
+      (article 2), ne visait que les retraités des voies ferrées d'intérêt local et des
+      tramways d'Algérie
+    table:
+      fichier: legislation/indemnites_cherte_de_vie_chemins_fer_secondaires.csv
+      lignes:
+        depuis: ['1941-12-01']
+      cle: pension_de
+      valeur: indemnite_francs
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: indemnite_de_vie_chere_de_1943
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000874494, reference: "ordonnance du 29 novembre 1944, Journal officiel n° 137 du 30 novembre 1944, p. 1557, transcrit dans data/reference/textes/apportes/ordonnance_1944_11_29_indemnites_cherte_de_vie_reseaux_secondaires.md", article: "articles 1er et 3 à 7", publie_le: 1944-11-30, lu_le: 2026-11-29,
+     citation: "Art. 1er. — Est expressément constatée la nullité de l'acte de l'autorité de fait se disant « Gouvernement de l'Etat français » dit loi n° 1025 du 18 novembre 1942 portant majoration des indemnités de cherté de vie allouées aux bénéficiaires des pensions de la loi du 22 juillet 1922, modifiée par les lois des 31 mars 1928, 31 mars 1932 et 18 janvier 1936. Toutefois, échappent à la nullité les effets résultant de l'application dudit acte antérieurement à la mise en vigueur de la présente ordonnance. Art. 3. — A compter du 1er décembre 1943, les titulaires des pensions concédées par application de la loi du 22 juillet 1922, modifiée par les lois des 31 mars 1928, 31 mars 1932 et 18 janvier 1936, sur le régime des retraites des agents des chemins de fer d'intérêt local et des tramways recevront, à l'exclusion des indemnités de vie chère actuellement servies, une indemnité de vie chère déterminée conformément aux deux barèmes A et B ci-après :"}
+  nee_de: JORFTEXT000000874494
+  bornes:
+    pension.echeance: [1943-12-01, 1945-03-01]
+  contenu:
+    droit: >-
+      la pension n'est pas revalorisée ; une indemnité de vie chère s'y ajoute, « à
+      l'exclusion des indemnités de vie chère actuellement servies », en francs par
+      tranche du montant de la pension, selon le barème A (pensions d'ancienneté,
+      proportionnelles d'au moins vingt-cinq ans de services, de réforme pour invalidité
+      de service : de 3 500 F jusqu'à 7 000 F de pension à 14 000 F de 55 001 à 60 000
+      F) ou le barème B (autres pensions proportionnelles et de réforme, pensions de
+      réversion : de 1 800 F jusqu'à 3 500 F à 7 000 F au-delà de 27 500 F)
+    conditions: >-
+      ces indemnités vont aux pensions liquidées selon la loi de 1922 avant le régime de
+      1943 ; la pension liquidée selon l'ordonnance du 2 décembre 1944 n'en reçoit pas,
+      sauf, pour l'agent affilié au 1er janvier 1943, ce qui la porte à ce que
+      l'ancienne règle et ses indemnités lui auraient donné (article 14)
+    lecture: >-
+      l'ordonnance, publiée au Journal officiel du 30 novembre 1944, vaut depuis le 1er
+      décembre 1943 (article 3) ; son article 4, b, renvoie aux articles 14 et « 1° » de
+      la loi, coquille pour 19, comme le dit l'article 6, a
+    table:
+      fichier: legislation/indemnites_cherte_de_vie_chemins_fer_secondaires.csv
+      lignes:
+        depuis: ['1943-12-01']
+      cle: pension_de
+      valeur: indemnite_francs
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: indemnites_de_mars_1945
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000698853, reference: "ordonnance n° 45-2144 du 21 septembre 1945, Journal officiel n° 224 du 23 septembre 1945, p. 6088, transcrit dans data/reference/textes/apportes/ordonnance_1945_09_21_indemnites_cherte_de_vie_reseaux_secondaires.md", article: "articles 1er et 2", publie_le: 1945-09-23, lu_le: 2026-11-29,
+     citation: "Art. 1er. — A compter du 1er mars 1945, les taux des indemnités de cherté de vie fixés au barème A figurant à l'ordonnance du 29 novembre 1944 sont doublés. Les taux fixés au barème B figurant à la même ordonnance sont portés, pour chaque catégorie, respectivement à la moitié des nouveaux taux du barème A. Toutefois, l'indemnité nouvelle ne peut excéder 300 p. 100 du montant principal de la pension, sans cependant que la situation actuelle des intéressés s'en trouve diminuée. Art. 2. — Les bénéficiaires à la date du 1er août 1944 des retraites prévues par la loi du 22 juillet 1922 et les textes qui l'ont modifiée reçoivent une allocation exceptionnelle, une fois donnée, égale au douzième de la pension proprement dite et de l'indemnité de cherté de vie qu'ils touchaient à cette date."}
+  nee_de: JORFTEXT000000698853
+  bornes:
+    pension.echeance: [1945-03-01, 1946-01-01]
+  contenu:
+    droit: >-
+      depuis le 1er mars 1945, les taux du barème A de l'ordonnance du 29 novembre 1944
+      sont doublés : de 7 000 F jusqu'à 7 000 F de pension à 28 000 F de 55 001 à 60 000
+      F ; chaque tranche du barème B reçoit la moitié du nouveau taux de même rang du
+      barème A : de 3 500 F jusqu'à 3 500 F de pension à 14 000 F au-delà de 27 500 F ;
+      l'indemnité nouvelle ne peut excéder 300 % du montant principal de la pension,
+      sans que celle que l'intéressé touchait diminue. Une allocation exceptionnelle,
+      une fois donnée, égale au douzième de la pension et de l'indemnité servies au 1er
+      août 1944, va aux pensionnés de cette date
+    conditions: >-
+      ces indemnités vont aux pensions liquidées selon la loi de 1922 avant le régime de
+      1943 ; la pension liquidée selon l'ordonnance du 2 décembre 1944 n'en reçoit pas,
+      sauf, pour l'agent affilié au 1er janvier 1943, ce qui la porte à ce que
+      l'ancienne règle et ses indemnités lui auraient donné (article 14)
+    lecture: >-
+      « pour chaque catégorie, respectivement » (article 1er) : les deux barèmes de 1944
+      ont douze tranches chacun ; la tranche de rang n du barème B reçoit la moitié du
+      nouveau taux de la tranche de rang n du barème A, soit son taux de 1944
+    parametres:
+      indemnite: {au_plus_du_principal: 3.00, au_moins: indemnite_servie_le_1945_02_28}
+      allocation_exceptionnelle: {part: 1/12, assiette: pension_et_indemnite_au_1944_08_01, une_fois: true}
+    table:
+      fichier: legislation/indemnites_cherte_de_vie_chemins_fer_secondaires.csv
+      lignes:
+        depuis: ['1945-03-01']
+      cle: pension_de
+      valeur: indemnite_francs
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: indemnite_de_1946
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000874256, reference: "loi n° 46-2238 du 16 octobre 1946, Journal officiel n° 243 du 17 octobre 1946, p. 8799, transcrit dans data/reference/textes/apportes/loi_1946_10_16_indemnites_cherte_de_vie_reseaux_secondaires.md", article: "articles 1er, 2 et 6", publie_le: 1946-10-17, lu_le: 2026-11-29,
+     citation: "Art. 1er. — L'article 1er de l'ordonnance du 21 septembre 1945, majorant les indemnités de cherté de vie allouées aux titulaires des pensions de la loi du 22 juillet 1922 modifiée sur le régime des retraites des agents des chemins de fer secondaires d'intérêt général, des chemins de fer d'intérêt local et des tramways, est modifié comme suit : Art. 2. — A titre transitoire, il est attribué aux titulaires de pensions ou allocations concédées par application de la loi du 22 juillet 1922 modifiée une indemnité exceptionnelle fixée uniformément aux taux annuels de : Art. 6. — Les dispositions qui précèdent prennent effet à compter du 1er janvier 1946."}
+  - {reference: "loi n° 48-487 du 21 mars 1948, Journal officiel n° 74 du 25 mars 1948, p. 2939-2940, transcrit dans data/reference/textes/apportes/loi_1948_03_21_indemnite_petits_cheminots_reseaux_secondaires.md", article: "article 1er, alinéa 3", publie_le: 1948-03-25, lu_le: 2026-11-29,
+     citation: "Les sommes versées au titre des diverses indemnités prévues par les lois n° 46-2238 du 16 octobre 1946 et n° 47-652 du 9 avril 1947 seront imputées sur l'indemnité précitée."}
+  nee_de: JORFTEXT000000874256
+  bornes:
+    pension.echeance: [1946-01-01, 1947-01-01]
+  contenu:
+    droit: >-
+      depuis le 1er janvier 1946, l'indemnité de cherté de vie est une part du montant
+      en principal de la pension, par tranche : barème A, 220 % jusqu'à 20 000 F (au
+      moins 16 000 F), 205 % de 20 001 à 40 000 F (au moins 44 000 F), 190 % de 40 001 à
+      60 000 F (au moins 62 000 F) ; barème B, 220 % jusqu'à 10 000 F (au moins 8 000
+      F), 205 % de 10 001 à 20 000 F (au moins 22 000 F), 190 % au-delà (au moins 41 000
+      F) ; au plus 300 % du principal. S'y ajoute une indemnité exceptionnelle de 3 800
+      F (barème A, pension et indemnité d'au plus 60 000 F) ou de 1 900 F (barème B, au
+      plus 30 000 F), au plus le principal, payée par quart à chaque échéance
+      trimestrielle
+    conditions: >-
+      ces indemnités vont aux pensions liquidées selon la loi de 1922 avant le régime de
+      1943 ; la pension liquidée selon l'ordonnance du 2 décembre 1944 n'en reçoit pas,
+      sauf, pour l'agent affilié au 1er janvier 1943, ce qui la porte à ce que
+      l'ancienne règle et ses indemnités lui auraient donné (article 14)
+    lecture: >-
+      la loi n° 48-487 remplace cette indemnité, depuis le 1er janvier 1947, par celle
+      de son article 1er, sur laquelle s'imputent les sommes versées en vertu de la loi
+      n° 46-2238 et de la loi n° 47-652 du 9 avril 1947, non lue, qu'elle remplace ainsi
+      pour 1947
+    parametres:
+      au_plus_du_principal: 3.00
+      indemnite_exceptionnelle_francs: {bareme_a: 3800, bareme_b: 1900}
+      indemnite_exceptionnelle_si_total_au_plus: {bareme_a: 60000, bareme_b: 30000}
+    table:
+      fichier: legislation/indemnites_cherte_de_vie_chemins_fer_secondaires.csv
+      lignes:
+        depuis: ['1946-01-01']
+      cle: pension_de
+      valeur: taux_du_principal
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: indemnite_de_1947
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {reference: "loi n° 48-487 du 21 mars 1948, Journal officiel n° 74 du 25 mars 1948, p. 2939-2940, transcrit dans data/reference/textes/apportes/loi_1948_03_21_indemnite_petits_cheminots_reseaux_secondaires.md", article: "articles 1er et 2", publie_le: 1948-03-25, lu_le: 2026-11-29,
+     citation: "Art. 1er. — Il est accordé, à compter du 1er janvier 1947, aux agents retraités des réseaux secondaires d'intérêt général, de voies ferrées d'intérêt local et de tramways, tributaires de la loi du 22 juillet 1922, ainsi qu'à leurs ayants cause, qui bénéficient de l'indemnité de cherté de vie instituée par l'article 1er de la loi n° 46-2238 du 16 octobre 1946, une indemnité dont le taux est fixé uniformément à 530 p. 100 du montant principal de la pension sans pouvoir dépasser les 480 p. 100 dudit montant augmentés de 26.000 F. Le montant de cette indemnité ne pourra être inférieur à 49.000 F pour les bénéficiaires du barème A et à 32.000 F pour ceux du barème B, sans pouvoir toutefois excéder 650 p. 100 du montant en principal de la pension ou de l'allocation. Les sommes versées au titre des diverses indemnités prévues par les lois n° 46-2238 du 16 octobre 1946 et n° 47-652 du 9 avril 1947 seront imputées sur l'indemnité précitée. Art. 2. — Il est garanti aux autres retraités tributaires de la loi du 22 juillet 1922 des émoluments au moins égaux à ceux dont ils bénéficieraient s'ils réunissaient les conditions exigées au premier alinéa du précédent article. Un complément leur sera éventuellement servi, à cet effet, sous forme d'indemnité différentielle. L'indemnité totale visée à l'article 1er, ainsi que l'indemnité différentielle, seront soustraites aux règles de cumul d'une rémunération d'activité pour le cinquième de leur montant."}
+  - {reference: "loi n° 48-487 du 21 mars 1948, Journal officiel n° 74 du 25 mars 1948, p. 2939-2940, transcrit dans data/reference/textes/apportes/loi_1948_03_21_indemnite_petits_cheminots_reseaux_secondaires.md", article: "article 3", publie_le: 1948-03-25, lu_le: 2026-11-29,
+     citation: "Art. 3. — Pour l'application des deux articles précédents, les pensions des agents ayant bénéficié des dispositions de l'ordonnance du 2 décembre 1944 seront calculées sur la moyenne des salaires réels des trois dernières années de services antérieures au 1er janvier 1943, même si cette moyenne est supérieure à 24.000 F, mais avec les réductions prévues par le paragraphe 4 de l'article 6 de ladite ordonnance et à la condition que tous les versements rétroactifs stipulés par l'article 2 de la loi n° 47-651 du 9 avril 1947 aient été effectués dans les délais prescrits."}
+  bornes:
+    pension.echeance: [1947-01-01, 1948-01-01]
+  contenu:
+    droit: >-
+      depuis le 1er janvier 1947, l'indemnité vaut 530 % du montant principal de la
+      pension, au plus 480 % de ce montant augmentés de 26 000 F ; au moins 49 000 F
+      (barème A) ou 32 000 F (barème B), sans que ce minimum la porte au-delà de 650 %
+      du principal. Les indemnités des lois n° 46-2238 et 47-652 s'imputent sur elle
+    conditions: >-
+      elle va aux pensionnés de la loi de 1922 qui reçoivent l'indemnité de la loi
+      n° 46-2238, et à leurs ayants cause ; les autres retraités tributaires de la loi
+      ont des émoluments au moins égaux à ceux qu'ils auraient dans ces conditions, le
+      complément étant servi en indemnité différentielle (article 2). Pour cette
+      comparaison, la pension de l'agent qui a bénéficié de l'ordonnance du 2 décembre
+      1944 se calcule sur la moyenne des salaires réels de ses trois dernières années de
+      services d'avant le 1er janvier 1943, même au-delà de 24 000 F, avec les
+      réductions de l'article 6, § 4, de l'ordonnance, s'il a fait les versements
+      rétroactifs de la loi n° 47-651 (article 3)
+    lecture: >-
+      la loi manque aux index de la DILA : lue au Journal officiel du 25 mars 1948, que
+      la loi n° 48-486 du même jour fait trouver. L'indemnité et l'indemnité
+      différentielle ne sont soumises aux règles de cumul avec une rémunération
+      d'activité que pour le cinquième de leur montant (article 2)
+    parametres:
+      indemnite: {part_du_principal: 5.30, au_plus: {part_du_principal: 4.80, plus_francs: 26000}, au_moins_francs: {bareme_a: 49000, bareme_b: 32000}, au_plus_du_principal: 6.50}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: indemnite_de_1948
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000847945, reference: "décret n° 48-1578 du 8 octobre 1948, Journal officiel n° 241 du 10 octobre 1948, p. 9878, transcrit dans data/reference/textes/apportes/decret_1948_10_08_indemnite_reseaux_secondaires.md", article: "article 1er", publie_le: 1948-10-10, lu_le: 2026-11-29,
+     citation: "Art. 1er. — A compter du 1er janvier 1948, le taux de l'indemnité accordée par l'article 1er de la loi n° 48-487 du 21 mars 1948, aux agents retraités des réseaux secondaires d'intérêt général, de voies ferrées d'intérêt local et de tramways tributaires de la loi du 22 juillet 1922, ainsi qu'à leurs ayants cause, est fixé à 650 p. 100 du montant principal de la pension."}
+  nee_de: JORFTEXT000000847945
+  bornes:
+    pension.echeance: [1948-01-01, 1948-09-01]
+  contenu:
+    droit: >-
+      depuis le 1er janvier 1948, l'indemnité de la loi n° 48-487 vaut 650 % du montant
+      principal de la pension, au moins 58 000 F (barème A) ou 38 000 F (barème B), au
+      plus 800 % du principal
+    conditions: >-
+      ces indemnités vont aux pensions liquidées selon la loi de 1922 avant le régime de
+      1943 ; la pension liquidée selon l'ordonnance du 2 décembre 1944 n'en reçoit pas,
+      sauf, pour l'agent affilié au 1er janvier 1943, ce qui la porte à ce que
+      l'ancienne règle et ses indemnités lui auraient donné (article 14)
+    parametres:
+      indemnite: {part_du_principal: 6.50, au_moins_francs: {bareme_a: 58000, bareme_b: 38000}, au_plus_du_principal: 8.00}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: indemnite_temporaire_de_septembre_1948
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000686919, reference: "décret n° 48-2026 du 30 décembre 1948, Journal officiel n° 3 du 4 janvier 1949, p. 211-212, transcrit dans data/reference/textes/apportes/decret_1948_12_30_indemnite_temporaire_reseaux_secondaires.md", article: "article 1er", publie_le: 1949-01-04, lu_le: 2026-11-29,
+     citation: "Art. 1er. — Le montant en principal des pensions servies par la caisse autonome mutuelle de retraites des agents des réseaux secondaires d'intérêt général, de voies ferrées d'intérêt local et de tramways est majoré, à compter du 1er septembre 1948 d'une indemnité temporaire de cherté de vie fixée à 6.000 F pour les bénéficiaires du barème A et à 4.000 F pour ceux du barème B."}
+  - {id: JORFTEXT000000847945, reference: "décret n° 48-1578 du 8 octobre 1948, Journal officiel n° 241 du 10 octobre 1948, p. 9878, transcrit dans data/reference/textes/apportes/decret_1948_10_08_indemnite_reseaux_secondaires.md", article: "article 1er", publie_le: 1948-10-10, lu_le: 2026-11-29}
+  nee_de: JORFTEXT000000686919
+  bornes:
+    pension.echeance: [1948-09-01, 1949-01-01]
+  contenu:
+    droit: >-
+      l'indemnité de 1948, et, depuis le 1er septembre 1948, une indemnité temporaire de
+      cherté de vie de 6 000 F (barème A) ou de 4 000 F (barème B), au plus la pension
+      calculée sur les traitements d'avant le 1er janvier 1943
+    conditions: >-
+      ces indemnités vont aux pensions liquidées selon la loi de 1922 avant le régime de
+      1943 ; la pension liquidée selon l'ordonnance du 2 décembre 1944 n'en reçoit pas,
+      sauf, pour l'agent affilié au 1er janvier 1943, ce qui la porte à ce que
+      l'ancienne règle et ses indemnités lui auraient donné (article 14)
+    parametres:
+      indemnite: {part_du_principal: 6.50, au_moins_francs: {bareme_a: 58000, bareme_b: 38000}, au_plus_du_principal: 8.00}
+      indemnite_temporaire_francs: {bareme_a: 6000, bareme_b: 4000}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: indemnite_de_1949
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000686708, reference: "décret n° 49-1387 du 5 octobre 1949, Journal officiel n° 238 du 8 octobre 1949, p. 10086-10087, transcrit dans data/reference/textes/apportes/decret_1949_10_05_indemnite_reseaux_secondaires.md", article: "articles 1er et 2", publie_le: 1949-10-08, lu_le: 2026-11-29,
+     citation: "Art. 1er. — A compter du 1er janvier 1949, le taux de l'indemnité accordée par l'article 1er du décret n° 48-1578 du 8 octobre 1948 aux agents retraités des réseaux secondaires d'intérêt général, des voies ferrées d'intérêt local et des tramways, tributaires de la loi du 22 juillet 1922, ainsi qu'à leurs ayants cause, est fixé uniformément à 750 p. 100 du montant principal de la pension, ainsi que des majorations accordées aux intéressés ayant élevé trois enfants ou plus jusqu'à l'âge de seize ans. Art. 2. — Au montant de cette indemnité s'ajoute l'indemnité temporaire de cherté de vie accordée dans les conditions prévues par le décret n° 48-2026 du 30 décembre 1948."}
+  nee_de: JORFTEXT000000686708
+  bornes:
+    pension.echeance: [1949-01-01, 1950-01-01]
+  contenu:
+    droit: >-
+      depuis le 1er janvier 1949, l'indemnité vaut 750 % du montant principal de la
+      pension et des majorations pour enfants, au moins ces émoluments augmentés de
+      58 000 F (barème A) ou de 30 000 F (barème B), au plus 900 % de ces émoluments ;
+      l'indemnité temporaire de 1948 s'y ajoute
+    conditions: >-
+      ces indemnités vont aux pensions liquidées selon la loi de 1922 avant le régime de
+      1943 ; la pension liquidée selon l'ordonnance du 2 décembre 1944 n'en reçoit pas,
+      sauf, pour l'agent affilié au 1er janvier 1943, ce qui la porte à ce que
+      l'ancienne règle et ses indemnités lui auraient donné (article 14)
+    parametres:
+      indemnite: {part_des_emoluments: 7.50, au_moins_emoluments_plus_francs: {bareme_a: 58000, bareme_b: 30000}, au_plus_des_emoluments: 9.00}
+      indemnite_temporaire_francs: {bareme_a: 6000, bareme_b: 4000}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: indemnite_de_1950
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000669646, reference: "décret n° 50-658 du 12 juin 1950, Journal officiel n° 140 du 14 juin 1950, p. 6288, transcrit dans data/reference/textes/apportes/decret_1950_06_12_indemnite_reseaux_secondaires.md", article: "articles 1er et 2", publie_le: 1950-06-14, lu_le: 2026-11-29,
+     citation: "Art. 1er. — A compter du 1er janvier 1950, le taux de l'indemnité accordée par l'article 1er du décret n° 49-1387 du 5 octobre 1949 aux agents retraités des réseaux secondaires d'intérêt général, des voies ferrées d'intérêt local et des tramways, tributaires de la loi du 22 juillet 1922, ainsi qu'à leurs ayants cause, est fixé uniformément à 800 p. 100 du montant principal de la pension et des majorations accordées aux intéressés ayant élevé trois enfants ou plus jusqu'à l'âge de seize ans. Art. 2. — Au montant de cette indemnité, s'ajoute l'indemnité temporaire de cherté de vie accordée dans les conditions prévues par le décret n° 48-2026 du 30 décembre 1948."}
+  nee_de: JORFTEXT000000669646
+  bornes:
+    pension.echeance: [1950-01-01, 1951-01-01]
+  contenu:
+    droit: >-
+      depuis le 1er janvier 1950, l'indemnité vaut 800 % du montant principal de la
+      pension et des majorations pour enfants ; l'indemnité et ces émoluments font
+      ensemble au moins 80 000 F (barème A) ou 50 000 F (barème B), au plus 1 100 % des
+      émoluments ; l'indemnité temporaire de 1948 s'y ajoute
+    conditions: >-
+      ces indemnités vont aux pensions liquidées selon la loi de 1922 avant le régime de
+      1943 ; la pension liquidée selon l'ordonnance du 2 décembre 1944 n'en reçoit pas,
+      sauf, pour l'agent affilié au 1er janvier 1943, ce qui la porte à ce que
+      l'ancienne règle et ses indemnités lui auraient donné (article 14)
+    parametres:
+      indemnite: {part_des_emoluments: 8.00, total_au_moins_francs: {bareme_a: 80000, bareme_b: 50000}, au_plus_des_emoluments: 11.00}
+      indemnite_temporaire_francs: {bareme_a: 6000, bareme_b: 4000}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: indemnites_de_1951
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {reference: "décret n° 51-427 du 16 avril 1951, Journal officiel n° 92 du 17 avril 1951, p. 3815-3816, transcrit dans data/reference/textes/apportes/decret_1951_04_16_indemnites_reseaux_secondaires.md", article: "article 1er", publie_le: 1951-04-17, lu_le: 2026-11-30,
+     citation: "Art. 1er. — Les avantages accordés par le décret n° 50-658 du 12 juin 1950 aux agents retraités des réseaux secondaires d'intérêt général, des chemins de fer d'intérêt local et des tramways, tributaires de la loi du 22 juillet 1922, ainsi qu'à leurs ayants cause, sont augmentés uniformément d'une somme égale au montant en principal de la pension. Pour les pensionnés âgés de moins de soixante-cinq ans, le total des prestations ainsi définies, ne pourra être inférieur à : 1° 45.000 F pour les bénéficiaires des pensions visées à l'article 4 de l'ordonnance du 29 novembre 1944 (barème A) ; 2° 22.500 F pour les bénéficiaires des pensions visées à l'article 6 de ladite ordonnance (barème B)."}
+  - {reference: "décret n° 51-427 du 16 avril 1951, Journal officiel n° 92 du 17 avril 1951, p. 3815-3816, transcrit dans data/reference/textes/apportes/decret_1951_04_16_indemnites_reseaux_secondaires.md", article: "articles 2 et 3", publie_le: 1951-04-17, lu_le: 2026-11-30,
+     citation: "Art 2. — Les relèvements prévus par l'article 1er du décret n° 50-658 du 12 juin 1950 et par l'article 1er, premier alinéa, du présent décret, sont applicables aux pensions d'orphelins instituées par l'article 18 de la loi du 22 juillet 1922 modifié par l'ordonnance du 2 décembre 1944. Art. 3. — Les présentes dispositions prendront effet pour compter du 1er janvier 1951."}
+  - {id: JORFTEXT000000326599, reference: "décret n° 51-1406 du 6 décembre 1951, Journal officiel n° 289 du 7 décembre 1951, p. 12077, transcrit dans data/reference/textes/apportes/decret_1951_12_06_indemnites_reseaux_secondaires.md", article: "articles 1er et 2", publie_le: 1951-12-07, lu_le: 2026-11-29,
+     citation: "Art. 1er. — A compter du 1er janvier 1951, les indemnités de cherté de vie ou différentielles accordées par le décret n° 51-427 du 16 avril 1951 aux agents retraités des réseaux secondaires d'intérêt général, des chemins de fer d'intérêt local et des tramways, ainsi qu'à leurs ayants cause, qui sont bénéficiaires desdites indemnités par l'effet des dispositions de l'article 15 [sic : c'est l'article 14 de l'ordonnance qui institue l'indemnité différentielle, l'article 15 traitant de l'Algérie] de l'ordonnance du 2 décembre 1944, sont augmentées uniformément d'une somme égale au montant en principal de la pension de base. Art. 2. — A compter du 1er octobre 1951, les minima ci-dessus seront élevés à 59.800 F et 29.900 F."}
+  nee_de: JORFTEXT000000326599
+  bornes:
+    pension.echeance: [1951-01-01, 1952-01-01]
+  contenu:
+    droit: >-
+      depuis le 1er janvier 1951, les avantages du décret n° 50-658 sont augmentés d'une
+      somme égale au montant en principal de la pension (décret n° 51-427, article 1er),
+      puis d'une seconde, du même jour (décret n° 51-1406, article 1er) ; avant
+      soixante-cinq ans, pension et indemnités font ensemble au moins 52 000 F (barème
+      A) ou 26 000 F (barème B), puis, depuis le 1er octobre 1951, 59 800 F ou 29 900 F
+    conditions: >-
+      ces indemnités vont aux pensions liquidées selon la loi de 1922 avant le régime de
+      1943 ; la pension liquidée selon l'ordonnance du 2 décembre 1944 n'en reçoit pas,
+      sauf, pour l'agent affilié au 1er janvier 1943, ce qui la porte à ce que
+      l'ancienne règle et ses indemnités lui auraient donné (article 14). Depuis le 1er
+      janvier 1951, les relèvements de 1950 et la première somme de 1951 vont aussi aux
+      pensions d'orphelins de l'article 18 (décret n° 51-427, article 2)
+    lecture: >-
+      le décret n° 51-427 manque aux index de la DILA ; lu au fac-similé du Journal
+      officiel du 17 avril 1951, p. 3815-3816. Ses minimums, 45 000 F (barème A) et
+      22 500 F (barème B), cèdent dès le 1er janvier 1951 à ceux du décret n° 51-1406,
+      qui augmente « à compter du 1er janvier 1951 » les indemnités qu'il accorde
+    parametres:
+      supplement_du_principal: 2.00
+      total_au_moins_avant_65_ans_francs: {"1951-01-01": {bareme_a: 52000, bareme_b: 26000}, "1951-10-01": {bareme_a: 59800, bareme_b: 29900}}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 30 novembre 2026
+- id: indemnites_de_1952
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000868812, reference: "décret n° 52-1130 du 7 octobre 1952, Journal officiel n° 242 du 9 octobre 1952, p. 9638, transcrit dans data/reference/textes/apportes/decret_1952_10_07_indemnites_reseaux_secondaires.md", article: "article 1er", publie_le: 1952-10-09, lu_le: 2026-11-29,
+     citation: "Art. 1er. — A compter du 1er janvier 1952, les indemnités de cherté de vie ou différentielles accordées par le décret n° 51-1406 du 6 décembre 1951 aux agents retraités des réseaux secondaires d'intérêt général, des chemins de fer d'intérêt local et des tramways, ainsi qu'à leurs ayants cause, qui sont bénéficiaires desdites indemnités par l'effet des dispositions de l'article 14 de l'ordonnance du 2 décembre 1944, sont augmentées uniformément d'une somme égale au montant en principal de la pension de base."}
+  nee_de: JORFTEXT000000868812
+  bornes:
+    pension.echeance: [1952-01-01, 1953-01-01]
+  contenu:
+    droit: >-
+      les indemnités de 1951, augmentées depuis le 1er janvier 1952 d'une nouvelle somme
+      égale au montant en principal de la pension de base : trois sommes en tout depuis
+      1950 ; avant soixante-cinq ans, le minimum reste celui du 1er octobre 1951,
+      59 800 F (barème A) ou 29 900 F (barème B), que le décret ne change pas
+    conditions: >-
+      ces indemnités vont aux pensions liquidées selon la loi de 1922 avant le régime de
+      1943 ; la pension liquidée selon l'ordonnance du 2 décembre 1944 n'en reçoit pas,
+      sauf, pour l'agent affilié au 1er janvier 1943, ce qui la porte à ce que
+      l'ancienne règle et ses indemnités lui auraient donné (article 14)
+    parametres:
+      supplement_du_principal: 3.00
+      total_au_moins_avant_65_ans_francs: {"1951-10-01": {bareme_a: 59800, bareme_b: 29900}}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 30 novembre 2026
+- id: indemnites_presumees_de_1953
+  statut: supposee
+  vise: pensions_servies
+  hypothese: >-
+    aucun texte de 1953 n'est trouvé : la fiche garde les indemnités de 1952 jusqu'à la
+    nouvelle liquidation du 1er janvier 1954
+  fiabilite: >-
+    moyenne : le décret n° 52-1130 n'a pas de terme ; un texte de 1953 absent des index,
+    comme les décrets n° 51-427 et 52-821, relèverait les indemnités de cette année
+  textes:
+  - {id: JORFTEXT000000868812, reference: "décret n° 52-1130 du 7 octobre 1952, Journal officiel n° 242 du 9 octobre 1952, p. 9638, transcrit dans data/reference/textes/apportes/decret_1952_10_07_indemnites_reseaux_secondaires.md", article: "article 1er", publie_le: 1952-10-09, lu_le: 2026-11-29,
+     citation: "Art. 1er. — A compter du 1er janvier 1952, les indemnités de cherté de vie ou différentielles accordées par le décret n° 51-1406 du 6 décembre 1951 aux agents retraités des réseaux secondaires d'intérêt général, des chemins de fer d'intérêt local et des tramways, ainsi qu'à leurs ayants cause, qui sont bénéficiaires desdites indemnités par l'effet des dispositions de l'article 14 de l'ordonnance du 2 décembre 1944, sont augmentées uniformément d'une somme égale au montant en principal de la pension de base."}
+  nee_de: JORFTEXT000000868812
+  bornes:
+    pension.echeance: [1953-01-01, 1954-01-01]
+  contenu:
+    droit: >-
+      les indemnités de 1952, présumées inchangées en 1953
+    conditions: >-
+      ces indemnités vont aux pensions liquidées selon la loi de 1922 avant le régime de
+      1943 ; la pension liquidée selon l'ordonnance du 2 décembre 1944 n'en reçoit pas,
+      sauf, pour l'agent affilié au 1er janvier 1943, ce qui la porte à ce que
+      l'ancienne règle et ses indemnités lui auraient donné (article 14)
+    parametres:
+      supplement_du_principal: 3.00
+      total_au_moins_avant_65_ans_francs: {"1951-10-01": {bareme_a: 59800, bareme_b: 29900}}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 30 novembre 2026
+- id: nouvelle_liquidation_de_1954
+  statut: lue
+  vise: pensions_servies
+  hypothese: >-
+    les indemnités de cherté de vie cessent, présume-t-on, avec la nouvelle liquidation,
+    qu'aucun texte lu ne dit les maintenir. L'arrêté du 14 janvier 1954, qui fixe les
+    majorations provisoires, n'est pas lu : il n'est pas aux numéros du Journal officiel
+    du 16 au 21 janvier 1954 ; ses majorations, des avances, viennent en déduction du
+    rappel d'arrérages de la nouvelle liquidation (loi n° 53-1327, article 12, I) et
+    s'imputent sur la pension révisée (décret n° 55-1513, article 2) : la pension due
+    n'en dépend pas
+  textes:
+  - {reference: "loi n° 53-1327 du 31 décembre 1953, Journal officiel n° 3 du 5 janvier 1954, p. 212-213, transcrit dans data/reference/textes/apportes/loi_1953_12_31_nouvelle_liquidation_reseaux_secondaires.md", article: "article 12, I", publie_le: 1954-01-05, lu_le: 2026-11-29,
+     citation: "Art. 12. — I. — Les pensions concédées avant le 1er janvier 1954, en application de la loi du 22 juillet 1922, relative aux retraites des agents des chemins de fer secondaires d'intérêt général, des chemins de fer d'intérêt local et des tramways, feront l'objet, à compter de cette date, d'une nouvelle liquidation effectuée sur la base des salaires afférents aux emplois occupés par les pensionnés, compte tenu des modifications opérées dans la structure ou les appellations desdits emplois. Un règlement d'administration publique déterminera les conditions dans lesquelles cette revision sera réalisée. A titre provisoire, et en attendant la promulgation de la loi prévue au présent article, il sera fait application aux pensions actuellement servies de coefficients de majoration fixés par un arrêté du ministre des travaux publics, des transports et du tourisme et du ministre des finances ; cet arrêté devra intervenir avant le 15 janvier 1954. La majoration provisoire résultant de l'alinéa qui précède viendra en déduction du rappel d'arrérages découlant de la nouvelle liquidation."}
+  - {id: JORFTEXT000000673682, reference: "décret n° 54-953 du 14 septembre 1954, Journal officiel n° 222 du 23 septembre 1954, p. 9057, transcrit dans data/reference/textes/apportes/decret_1954_09_14_fonctionnement_caisse_reseaux_secondaires.md", article: "article 1er", publie_le: 1954-09-23, lu_le: 2026-11-29,
+     citation: "Art. 1er. — Les dispositions de l'article 12 (§ 1er) de la loi n° 53-1327 du 31 décembre 1953 sont abrogées et remplacées par les dispositions suivantes : « Les pensions concédées avant le 1er janvier 1954 en application de la loi du 22 juillet 1922 aux agents des réseaux de voies ferrées d'intérêt local, des réseaux de chemins de fer secondaires d'intérêt général et des tramways feront l'objet, à compter de cette date, d'une nouvelle liquidation. « Les salaires devant servir de base à la nouvelle liquidation seront déterminés en affectant les salaires annuels ayant servi de base à la liquidation initiale du coefficient moyen de majoration des salaires intervenue entre les années considérées et le 31 décembre 1953. Ces coefficients seront fixés par un règlement d'administration publique pris sur le rapport du ministre des travaux publics, du logement et de la reconstruction, du ministre des finances, des affaires économiques et du plan, du ministre du travail et de la sécurité sociale »."}
+  - {id: JORFTEXT000000491792, reference: "décret n° 55-1513 du 23 novembre 1955, Journal officiel n° 276 du 24 novembre 1955, p. 11403-11404, transcrit dans data/reference/textes/apportes/decret_1955_11_23_nouvelle_liquidation_reseaux_secondaires.md", article: "articles 1er et 2", publie_le: 1955-11-24, lu_le: 2026-11-29,
+     citation: "Art. 1er. — Les pensions concédées avant le 1er janvier 1954 en application de la loi du 22 juillet 1922 aux agents des réseaux secondaires d'intérêt général, de voies ferrées d'intérêt local et de tramways, feront l'objet, à compter de cette date, d'une nouvelle liquidation. Les salaires devant servir de base à cette nouvelle liquidation seront déterminés en affectant des coefficients moyens de majoration ci-après les salaires annuels ayant servi de base à la liquidation initiale : […] Pour les pensions liquidées sur la base du salaire maximum annuel de 24.000 F institué par l'article 4 de la loi du 31 mars 1932, et resté en vigueur conformément à l'ordonnance du 2 décembre 1944 en ce qui concerne les agents tributaires de la caisse autonome mutuelle admis à la retraite avant le 1er janvier 1943, la nouvelle liquidation sera opérée en affectant ledit salaire du coefficient de majoration applicable à l'année au cours de laquelle la rémunération de l'intéressé a atteint définitivement le salaire maximum. Art. 2. — Les majorations provisoires de pension accordées en application de l'arrêté du 14 janvier 1954 seront imputées sur les pensions revisées. En aucun cas la revision opérée en application de l'article 1er ne pourra avoir pour effet de réduire le montant des arrérages de pension dont l'intéressé bénéficie."}
+  - {id: JORFTEXT000000329590, reference: "décret n° 55-648 du 20 mai 1955, Journal officiel n° 122 du 22 mai 1955, p. 5169-5170, transcrit dans data/reference/textes/apportes/decret_1955_05_20_coefficients_revalorisation_reseaux_secondaires.md", article: "article 1er", publie_le: 1955-05-22, lu_le: 2026-11-29,
+     citation: "Art. 1er. — L'article 1er du décret n° 54-953 du 14 septembre 1954 est complété par la disposition suivante :"}
+  - {id: JORFTEXT000000841677, reference: "arrêté du 11 avril 1957, Journal officiel n° 93 du 19 avril 1957, p. 4146-4147, transcrit dans data/reference/textes/apportes/arrete_1957_04_11_pensions_reseaux_secondaires.md", article: "articles 2 et 4", publie_le: 1957-04-19, lu_le: 2026-11-29,
+     citation: "Art. 2. — Le rapport visé à l'article 1er ci-dessus est fixé à 1,05 lorsque l'année écoulée est l'année 1954 et l'année considérée l'année 1953 et à 1,10 lorsque l'année écoulée est l'année 1955 et l'année considérée l'année 1954. […] Art. 4. — Les pensions revisées conformément aux dispositions de l'article 1er du décret du 23 novembre 1955 ou liquidées avec entrée en jouissance antérieure au 1er janvier 1956 sont revisées à partir de cette date en multipliant leur montant par le coefficient 1,10."}
+  nee_de: JORFTEXT000000673682
+  bornes:
+    pension.echeance: [1954-01-01, 1956-01-01]
+  contenu:
+    droit: >-
+      la pension concédée avant le 1er janvier 1954 est liquidée de nouveau à compter de
+      cette date, sur les salaires de sa liquidation initiale majorés des coefficients
+      moyens du décret n° 55-1513 (65 pour 1920, 31 de 1931 à 1935, 1,05 pour 1953) ;
+      celle liquidée sur le salaire maximum de 24 000 F, par le coefficient de l'année
+      où le salaire l'a atteint. Les majorations provisoires de l'arrêté du 14 janvier
+      1954 s'imputent sur la pension révisée, qui ne peut réduire les arrérages. Aucune
+      revalorisation au 1er janvier 1955 : le rapport de 1954 sur 1953 (1,05) est dans
+      les coefficients, et la première révision suivante est du 1er janvier 1956
+    parametres:
+      nouvelle_liquidation: {au: 1954-01-01, pensions_concedees_avant: 1954-01-01}
+      coefficients: {}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        texte: ['decret_1955_11_23_nouvelle_liquidation_reseaux_secondaires']
+      cle: annee_salaire
+      valeur: coefficient
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: revision_de_1956
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000841677, reference: "arrêté du 11 avril 1957, Journal officiel n° 93 du 19 avril 1957, p. 4146-4147, transcrit dans data/reference/textes/apportes/arrete_1957_04_11_pensions_reseaux_secondaires.md", article: "article 4", publie_le: 1957-04-19, lu_le: 2026-11-29,
+     citation: "Les pensions revisées conformément aux dispositions de l'article 1er du décret du 23 novembre 1955 ou liquidées avec entrée en jouissance antérieure au 1er janvier 1956 sont revisées à partir de cette date en multipliant leur montant par le coefficient 1,10."}
+  nee_de: JORFTEXT000000841677
+  bornes:
+    pension.echeance: [1956-01-01, 1957-01-01]
+  contenu:
+    droit: >-
+      la pension entrée en jouissance avant le 1er janvier 1956 est multipliée par 1,10
+      à cette date (article 4 de l'arrêté du 11 avril 1957, « avant le 1er avril et avec
+      effet du 1er janvier », sur le rapport du salaire moyen des personnels des
+      réseaux)
+    conditions: >-
+      la pension révisée par la nouvelle liquidation de 1954 est revalorisée comme celle
+      liquidée avant le 1er janvier 1956
+    parametres:
+      coefficients: {"1956-01-01": 1.10}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: revision_de_1957
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000837860, reference: "arrêté du 22 octobre 1957, Journal officiel n° 248 du 24 octobre 1957, p. 10171-10172, transcrit dans data/reference/textes/apportes/arrete_1957_10_22_pensions_reseaux_secondaires.md", article: "article 2", publie_le: 1957-10-24, lu_le: 2026-11-29,
+     citation: "Les pensions liquidées avec entrée en jouissance antérieure au 1er janvier 1957 sont revisées à partir de cette date en multipliant leur montant par le coefficient 1,11."}
+  nee_de: JORFTEXT000000837860
+  bornes:
+    pension.echeance: [1957-01-01, 1958-01-01]
+  contenu:
+    droit: >-
+      la pension entrée en jouissance avant le 1er janvier 1957 est multipliée par 1,11
+      à cette date (article 2 de l'arrêté du 22 octobre 1957, « avant le 1er avril et
+      avec effet du 1er janvier », sur le rapport du salaire moyen des personnels des
+      réseaux)
+    parametres:
+      coefficients: {"1957-01-01": 1.11}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: revision_de_1958
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000619763, reference: "arrêté du 12 mai 1958, Journal officiel n° 115 du 18 mai 1958, p. 4755-4756, transcrit dans data/reference/textes/apportes/arrete_1958_05_12_pensions_reseaux_secondaires.md", article: "article 1er (rapport)", publie_le: 1958-05-18, lu_le: 2026-11-29,
+     citation: "Le rapport visé à l'article 1er de l'arrêté du 11 avril 1957 est fixé à 1,10 lorsque l'année écoulée est l'année 1957 et l'année considérée l'année 1956."}
+  - {id: JORFTEXT000000619763, reference: "arrêté du 12 mai 1958, Journal officiel n° 115 du 18 mai 1958, p. 4755-4756, transcrit dans data/reference/textes/apportes/arrete_1958_05_12_pensions_reseaux_secondaires.md", article: "article 3", publie_le: 1958-05-18, lu_le: 2026-11-29,
+     citation: "les pensions liquidées avec entrée en jouissance antérieure au 1er janvier 1958 sont revisées à partir de cette date en multipliant leur montant par le coefficient 1,10."}
+  nee_de: JORFTEXT000000619763
+  bornes:
+    pension.echeance: [1958-01-01, 1959-01-01]
+  contenu:
+    droit: >-
+      la pension entrée en jouissance avant le 1er janvier 1958 est multipliée par 1,10
+      à cette date (article 3 de l'arrêté du 12 mai 1958, « avant le 1er avril et avec
+      effet du 1er janvier », sur le rapport du salaire moyen des personnels des
+      réseaux)
+    parametres:
+      coefficients: {"1958-01-01": 1.10}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: revision_de_1959
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000472100, reference: "arrêté du 17 avril 1959, Journal officiel n° 95 du 23 avril 1959, p. 4451, transcrit dans data/reference/textes/apportes/arrete_1959_04_17_pensions_reseaux_secondaires.md", article: "article 1er (rapport)", publie_le: 1959-04-23, lu_le: 2026-11-29,
+     citation: "Le rapport visé à l'article 1er de l'arrêté du 11 avril 1957 est fixé à 1,135 lorsque l'année écoulée est l'année 1958 et l'année considérée l'année 1957."}
+  - {id: JORFTEXT000000472100, reference: "arrêté du 17 avril 1959, Journal officiel n° 95 du 23 avril 1959, p. 4451, transcrit dans data/reference/textes/apportes/arrete_1959_04_17_pensions_reseaux_secondaires.md", article: "article 3", publie_le: 1959-04-23, lu_le: 2026-11-29,
+     citation: "les pensions liquidées avec entrée en jouissance antérieure au 1er janvier 1959 sont revisées à partir de cette date en multipliant leur montant par le coefficient 1,135."}
+  nee_de: JORFTEXT000000472100
+  bornes:
+    pension.echeance: [1959-01-01, 1960-01-01]
+  contenu:
+    droit: >-
+      la pension entrée en jouissance avant le 1er janvier 1959 est multipliée par 1,135
+      à cette date (article 3 de l'arrêté du 17 avril 1959, « avant le 1er avril et avec
+      effet du 1er janvier », sur le rapport du salaire moyen des personnels des
+      réseaux)
+    parametres:
+      coefficients: {"1959-01-01": 1.135}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: revision_de_1960
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000659580, reference: "arrêté du 1er avril 1960, Journal officiel n° 85 du 9 avril 1960, p. 3303-3304, transcrit dans data/reference/textes/apportes/arrete_1960_04_01_pensions_reseaux_secondaires.md", article: "article 1er (rapport)", publie_le: 1960-04-09, lu_le: 2026-11-29,
+     citation: "Le rapport visé à l'article 1er de l'arrêté du 11 avril 1957 est fixé à 1,090 lorsque l'année écoulée est l'année 1959 et l'année considérée l'année 1958."}
+  - {id: JORFTEXT000000659580, reference: "arrêté du 1er avril 1960, Journal officiel n° 85 du 9 avril 1960, p. 3303-3304, transcrit dans data/reference/textes/apportes/arrete_1960_04_01_pensions_reseaux_secondaires.md", article: "article 3", publie_le: 1960-04-09, lu_le: 2026-11-29,
+     citation: "les pensions liquidées avec entrée en jouissance antérieure au 1er janvier 1960 sont revisées à partir de cette date en multipliant leur montant par le coefficient 1,090."}
+  nee_de: JORFTEXT000000659580
+  bornes:
+    pension.echeance: [1960-01-01, 1961-01-01]
+  contenu:
+    droit: >-
+      la pension entrée en jouissance avant le 1er janvier 1960 est multipliée par 1,090
+      à cette date (article 3 de l'arrêté du 1er avril 1960, « avant le 1er avril et
+      avec effet du 1er janvier », sur le rapport du salaire moyen des personnels des
+      réseaux)
+    parametres:
+      coefficients: {"1960-01-01": 1.090}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: revision_de_1961
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000839082, reference: "arrêté du 1er avril 1961, Journal officiel n° 85 du 11 avril 1961, p. 3515-3516, transcrit dans data/reference/textes/apportes/arrete_1961_04_01_pensions_reseaux_secondaires.md", article: "article 1er (rapport)", publie_le: 1961-04-11, lu_le: 2026-11-29,
+     citation: "Le rapport visé à l'article 1er de l'arrêté du 11 avril 1957 est fixé à 1,056 lorsque l'année écoulée est l'année 1960 et l'année considérée l'année 1959."}
+  - {id: JORFTEXT000000839082, reference: "arrêté du 1er avril 1961, Journal officiel n° 85 du 11 avril 1961, p. 3515-3516, transcrit dans data/reference/textes/apportes/arrete_1961_04_01_pensions_reseaux_secondaires.md", article: "article 3", publie_le: 1961-04-11, lu_le: 2026-11-29,
+     citation: "les pensions liquidées avec entrée en jouissance antérieure au 1er janvier 1960 [sic ; le titre dit 1961] sont revisées à partir de cette date en multipliant leur montant par le coefficient 1,056."}
+  nee_de: JORFTEXT000000839082
+  bornes:
+    pension.echeance: [1961-01-01, 1962-01-01]
+  contenu:
+    droit: >-
+      la pension entrée en jouissance avant le 1er janvier 1961 est multipliée par 1,056
+      à cette date (article 3 de l'arrêté du 1er avril 1961, « avant le 1er avril et
+      avec effet du 1er janvier », sur le rapport du salaire moyen des personnels des
+      réseaux)
+    conditions: >-
+      l'arrêté imprime « antérieure au 1er janvier 1960 », pour 1961, que son titre et
+      ceux des années voisines confirment
+    parametres:
+      coefficients: {"1961-01-01": 1.056}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: revision_de_1962
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000619831, reference: "arrêté du 14 mai 1962, Journal officiel n° 122 du 23 mai 1962, p. 5031, transcrit dans data/reference/textes/apportes/arrete_1962_05_14_pensions_reseaux_secondaires.md", article: "article 1er (rapport)", publie_le: 1962-05-23, lu_le: 2026-11-29,
+     citation: "Le rapport visé à l'article 1er de l'arrêté du 11 avril 1957 est fixé à 1,082 lorsque l'année écoulée est l'année 1961 et l'année considérée l'année 1960."}
+  - {id: JORFTEXT000000619831, reference: "arrêté du 14 mai 1962, Journal officiel n° 122 du 23 mai 1962, p. 5031, transcrit dans data/reference/textes/apportes/arrete_1962_05_14_pensions_reseaux_secondaires.md", article: "article 3", publie_le: 1962-05-23, lu_le: 2026-11-29,
+     citation: "les pensions liquidées avec entrée en jouissance antérieure au 1er janvier 1962 sont revisées à partir de cette date en multipliant leur montant par le coefficient 1,082."}
+  nee_de: JORFTEXT000000619831
+  bornes:
+    pension.echeance: [1962-01-01, 1963-01-01]
+  contenu:
+    droit: >-
+      la pension entrée en jouissance avant le 1er janvier 1962 est multipliée par 1,082
+      à cette date (article 3 de l'arrêté du 14 mai 1962, « avant le 1er avril et avec
+      effet du 1er janvier », sur le rapport du salaire moyen des personnels des
+      réseaux)
+    parametres:
+      coefficients: {"1962-01-01": 1.082}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: revision_de_1963
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000625452, reference: "arrêté du 10 mai 1963, Journal officiel n° 116 du 17 mai 1963, p. 4521, transcrit dans data/reference/textes/apportes/arrete_1963_05_10_pensions_reseaux_secondaires.md", article: "article 1er (rapport)", publie_le: 1963-05-17, lu_le: 2026-11-29,
+     citation: "Le rapport visé à l'article 1er de l'arrêté du 11 avril 1957 est fixé à 1,096 lorsque l'année écoulée est l'année 1962 et l'année considérée l'année 1961."}
+  - {id: JORFTEXT000000625452, reference: "arrêté du 10 mai 1963, Journal officiel n° 116 du 17 mai 1963, p. 4521, transcrit dans data/reference/textes/apportes/arrete_1963_05_10_pensions_reseaux_secondaires.md", article: "article 3", publie_le: 1963-05-17, lu_le: 2026-11-29,
+     citation: "les pensions liquidées avec entrée en jouissance antérieure au 1er janvier 1963 sont revisées à partir de cette date en multipliant leur montant par le coefficient 1,096."}
+  nee_de: JORFTEXT000000625452
+  bornes:
+    pension.echeance: [1963-01-01, 1964-01-01]
+  contenu:
+    droit: >-
+      la pension entrée en jouissance avant le 1er janvier 1963 est multipliée par 1,096
+      à cette date (article 3 de l'arrêté du 10 mai 1963, « avant le 1er avril et avec
+      effet du 1er janvier », sur le rapport du salaire moyen des personnels des
+      réseaux)
+    parametres:
+      coefficients: {"1963-01-01": 1.096}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: revision_de_1964
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000621070, reference: "arrêté du 28 mai 1964, Journal officiel n° 129 du 4 juin 1964, p. 4779, transcrit dans data/reference/textes/apportes/arrete_1964_05_28_pensions_reseaux_secondaires.md", article: "article 1er (rapport)", publie_le: 1964-06-04, lu_le: 2026-11-29,
+     citation: "Le rapport visé à l'article 1er de l'arrêté du 11 avril 1957 est fixé à 1,126 lorsque l'année écoulée est l'année 1963 et l'année considérée l'année 1962."}
+  - {id: JORFTEXT000000621070, reference: "arrêté du 28 mai 1964, Journal officiel n° 129 du 4 juin 1964, p. 4779, transcrit dans data/reference/textes/apportes/arrete_1964_05_28_pensions_reseaux_secondaires.md", article: "article 3", publie_le: 1964-06-04, lu_le: 2026-11-29,
+     citation: "les pensions liquidées avec entrée en jouissance antérieure au 1er janvier 1964 sont revisées à partir de cette date en multipliant leur montant par le coefficient 1,126."}
+  nee_de: JORFTEXT000000621070
+  bornes:
+    pension.echeance: [1964-01-01, 1965-01-01]
+  contenu:
+    droit: >-
+      la pension entrée en jouissance avant le 1er janvier 1964 est multipliée par 1,126
+      à cette date (article 3 de l'arrêté du 28 mai 1964, « avant le 1er avril et avec
+      effet du 1er janvier », sur le rapport du salaire moyen des personnels des
+      réseaux)
+    parametres:
+      coefficients: {"1964-01-01": 1.126}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: revision_de_1965
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000819890, reference: "arrêté du 16 avril 1965, Journal officiel n° 103 du 4 mai 1965, p. 3462-3463, transcrit dans data/reference/textes/apportes/arrete_1965_04_16_pensions_reseaux_secondaires.md", article: "article 1er (rapport)", publie_le: 1965-05-04, lu_le: 2026-11-29,
+     citation: "Le rapport visé à l'article 1er de l'arrêté du 11 avril 1957 est fixé à 1,068 lorsque l'année écoulée est l'année 1964 et l'année considérée l'année 1963."}
+  - {id: JORFTEXT000000819890, reference: "arrêté du 16 avril 1965, Journal officiel n° 103 du 4 mai 1965, p. 3462-3463, transcrit dans data/reference/textes/apportes/arrete_1965_04_16_pensions_reseaux_secondaires.md", article: "article 3", publie_le: 1965-05-04, lu_le: 2026-11-29,
+     citation: "les pensions liquidées avec entrée en jouissance antérieure au 1er janvier 1965 sont revisées à partir de cette date en multipliant leur montant par le coefficient 1,068."}
+  nee_de: JORFTEXT000000819890
+  bornes:
+    pension.echeance: [1965-01-01, 1966-01-01]
+  contenu:
+    droit: >-
+      la pension entrée en jouissance avant le 1er janvier 1965 est multipliée par 1,068
+      à cette date (article 3 de l'arrêté du 16 avril 1965, « avant le 1er avril et avec
+      effet du 1er janvier », sur le rapport du salaire moyen des personnels des
+      réseaux)
+    parametres:
+      coefficients: {"1965-01-01": 1.068}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: revision_de_1966
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000664146, reference: "arrêté du 20 avril 1966, Journal officiel n° 104 du 5 mai 1966, p. 3611-3612, transcrit dans data/reference/textes/apportes/arrete_1966_04_20_pensions_reseaux_secondaires.md", article: "article 1er (rapport)", publie_le: 1966-05-05, lu_le: 2026-11-29,
+     citation: "Le rapport visé à l'article 1er de l'arrêté du 11 avril 1957 est fixé à 1,066 lorsque l'année écoulée est l'année 1965 et l'année considérée l'année 1964."}
+  - {id: JORFTEXT000000664146, reference: "arrêté du 20 avril 1966, Journal officiel n° 104 du 5 mai 1966, p. 3611-3612, transcrit dans data/reference/textes/apportes/arrete_1966_04_20_pensions_reseaux_secondaires.md", article: "article 3", publie_le: 1966-05-05, lu_le: 2026-11-29,
+     citation: "les pensions liquidées avec entrée en jouissance antérieure au 1er janvier 1966 sont revisées à partir de cette date en multipliant leur montant par le coefficient 1,066."}
+  nee_de: JORFTEXT000000664146
+  bornes:
+    pension.echeance: [1966-01-01, 1967-01-01]
+  contenu:
+    droit: >-
+      la pension entrée en jouissance avant le 1er janvier 1966 est multipliée par 1,066
+      à cette date (article 3 de l'arrêté du 20 avril 1966, « avant le 1er avril et avec
+      effet du 1er janvier », sur le rapport du salaire moyen des personnels des
+      réseaux)
+    parametres:
+      coefficients: {"1966-01-01": 1.066}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: revision_de_1967
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000443122, reference: "arrêté du 25 mai 1967, Journal officiel n° 132 du 8 juin 1967, p. 5684-5685, transcrit dans data/reference/textes/apportes/arrete_1967_05_25_pensions_reseaux_secondaires.md", article: "article 1er (rapport)", publie_le: 1967-06-08, lu_le: 2026-11-29,
+     citation: "Le rapport visé à l'article 1er de l'arrêté du 11 avril 1957 est fixé à 1,052 lorsque l'année écoulée est l'année 1966 et l'année considérée l'année 1965."}
+  - {id: JORFTEXT000000443122, reference: "arrêté du 25 mai 1967, Journal officiel n° 132 du 8 juin 1967, p. 5684-5685, transcrit dans data/reference/textes/apportes/arrete_1967_05_25_pensions_reseaux_secondaires.md", article: "article 3", publie_le: 1967-06-08, lu_le: 2026-11-29,
+     citation: "les pensions liquidées avec entrée en jouissance antérieure au 1er janvier 1967 sont revisées à partir de cette date en multipliant leur montant par le coefficient 1,052."}
+  nee_de: JORFTEXT000000443122
+  bornes:
+    pension.echeance: [1967-01-01, 1968-01-01]
+  contenu:
+    droit: >-
+      la pension entrée en jouissance avant le 1er janvier 1967 est multipliée par 1,052
+      à cette date (article 3 de l'arrêté du 25 mai 1967, « avant le 1er avril et avec
+      effet du 1er janvier », sur le rapport du salaire moyen des personnels des
+      réseaux)
+    parametres:
+      coefficients: {"1967-01-01": 1.052}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: revision_de_1968
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000662952, reference: "arrêté du 2 mai 1968, Journal officiel n° 116 du 18 mai 1968, p. 4961, transcrit dans data/reference/textes/apportes/arrete_1968_05_02_pensions_reseaux_secondaires.md", article: "article 1er (rapport)", publie_le: 1968-05-18, lu_le: 2026-11-29,
+     citation: "Le rapport visé à l'article 1er de l'arrêté du 11 avril 1957 est fixé à 1,064 lorsque l'année écoulée est l'année 1967 et l'année considérée l'année 1966."}
+  - {id: JORFTEXT000000662952, reference: "arrêté du 2 mai 1968, Journal officiel n° 116 du 18 mai 1968, p. 4961, transcrit dans data/reference/textes/apportes/arrete_1968_05_02_pensions_reseaux_secondaires.md", article: "article 3", publie_le: 1968-05-18, lu_le: 2026-11-29,
+     citation: "les pensions liquidées avec entrée en jouissance antérieure au 1er janvier 1968 sont revisées à partir de cette date en multipliant leur montant par le coefficient 1,064."}
+  nee_de: JORFTEXT000000662952
+  bornes:
+    pension.echeance: [1968-01-01, 1969-01-01]
+  contenu:
+    droit: >-
+      la pension entrée en jouissance avant le 1er janvier 1968 est multipliée par 1,064
+      à cette date (article 3 de l'arrêté du 2 mai 1968, « avant le 1er avril et avec
+      effet du 1er janvier », sur le rapport du salaire moyen des personnels des
+      réseaux)
+    parametres:
+      coefficients: {"1968-01-01": 1.064}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: revision_de_1969
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000482893, reference: "arrêté du 25 avril 1969, Journal officiel n° 118 du 21 mai 1969, p. 5061, transcrit dans data/reference/textes/apportes/arrete_1969_04_25_pensions_reseaux_secondaires.md", article: "article 1er (rapport)", publie_le: 1969-05-21, lu_le: 2026-11-29,
+     citation: "Le rapport visé à l'article 1er de l'arrêté du 11 avril 1957 est fixé à 1,096 lorsque l'année écoulée est l'année 1968 et l'année considérée l'année 1967."}
+  - {id: JORFTEXT000000482893, reference: "arrêté du 25 avril 1969, Journal officiel n° 118 du 21 mai 1969, p. 5061, transcrit dans data/reference/textes/apportes/arrete_1969_04_25_pensions_reseaux_secondaires.md", article: "article 3", publie_le: 1969-05-21, lu_le: 2026-11-29,
+     citation: "les pensions liquidées avec entrée en jouissance antérieure au 1er janvier 1969 sont revisées à partir de cette date en multipliant leur montant par le coefficient 1,096."}
+  - {id: JORFTEXT000000295946, reference: "arrêté du 24 janvier 1969, Journal officiel n° 41 du 18 février 1969, p. 1852, transcrit dans data/reference/textes/apportes/arrete_1969_01_24_pensions_reseaux_secondaires.md", article: "article 1er (avance)", publie_le: 1969-02-18, lu_le: 2026-11-29,
+     citation: "Art. 1er. — Une avance égale à 5 p. 100 du montant trimestriel de la pension à valoir sur la majoration des pensions devant intervenir en 1969 dans le cadre des textes visés ci-dessus est accordée à l'échéance du 1er mars 1969 aux agents retraités des réseaux de chemins de fer secondaires d'intérêt général, de voies ferrées d'intérêt local et de tramways tributaires de la C. A. M. R."}
+  nee_de: JORFTEXT000000482893
+  bornes:
+    pension.echeance: [1969-01-01, 1970-01-01]
+  contenu:
+    droit: >-
+      la pension entrée en jouissance avant le 1er janvier 1969 est multipliée par 1,096
+      à cette date (article 3 de l'arrêté du 25 avril 1969, « avant le 1er avril et avec
+      effet du 1er janvier », sur le rapport du salaire moyen des personnels des
+      réseaux)
+    conditions: >-
+      une avance de 5 % du montant trimestriel de la pension, à valoir sur la majoration
+      de l'année, est servie à l'échéance du 1er mars
+    parametres:
+      coefficients: {"1969-01-01": 1.096}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: revision_de_1970
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000632871, reference: "arrêté du 20 mai 1970, Journal officiel n° 130 du 6 juin 1970, p. 5269, transcrit dans data/reference/textes/apportes/arrete_1970_05_20_pensions_reseaux_secondaires.md", article: "article 1er (rapport)", publie_le: 1970-06-06, lu_le: 2026-11-29,
+     citation: "Le rapport visé à l'article 1er de l'arrêté du 11 avril 1957 est fixé à 1,108 lorsque l'année écoulée est l'année 1969 et l'année considérée 1968."}
+  - {id: JORFTEXT000000632871, reference: "arrêté du 20 mai 1970, Journal officiel n° 130 du 6 juin 1970, p. 5269, transcrit dans data/reference/textes/apportes/arrete_1970_05_20_pensions_reseaux_secondaires.md", article: "article 3", publie_le: 1970-06-06, lu_le: 2026-11-29,
+     citation: "les pensions liquidées avec entrée en jouissance antérieure au 1er janvier 1970 sont revisées à partir de cette date en multipliant leur montant par le coefficient 1,108."}
+  - {id: JORFTEXT000000829757, reference: "arrêté du 5 février 1970, Journal officiel n° 37 du 13 février 1970, p. 1616, transcrit dans data/reference/textes/apportes/arrete_1970_02_05_pensions_reseaux_secondaires.md", article: "article 1er (avance)", publie_le: 1970-02-13, lu_le: 2026-11-29,
+     citation: "Art. 1er. — Une avance égale à 5 p. 100 du montant trimestriel de la pension, à valoir sur la majoration des pensions devant intervenir en 1970 dans le cadre des textes visés ci-dessus, est accordée à l'échéance du 1er mars 1970 aux agents retraités des réseaux de chemins de fer secondaires d'intérêt général, de voies ferrées d'intérêt local et de tramways tributaires de la C. A. M. R."}
+  nee_de: JORFTEXT000000632871
+  bornes:
+    pension.echeance: [1970-01-01, 1971-01-01]
+  contenu:
+    droit: >-
+      la pension entrée en jouissance avant le 1er janvier 1970 est multipliée par 1,108
+      à cette date (article 3 de l'arrêté du 20 mai 1970, « avant le 1er avril et avec
+      effet du 1er janvier », sur le rapport du salaire moyen des personnels des
+      réseaux)
+    conditions: >-
+      une avance de 5 % du montant trimestriel de la pension, à valoir sur la majoration
+      de l'année, est servie à l'échéance du 1er mars
+    parametres:
+      coefficients: {"1970-01-01": 1.108}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: revision_de_1971
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000284069, reference: "arrêté du 28 mai 1971, Journal officiel n° 151 du 1er juillet 1971, p. 6382-6383, transcrit dans data/reference/textes/apportes/arrete_1971_05_28_pensions_reseaux_secondaires.md", article: "article 1er (rapport)", publie_le: 1971-07-01, lu_le: 2026-11-29,
+     citation: "Le rapport visé à l'article 1er de l'arrêté du 11 avril 1957 est fixé à 1,102 lorsque l'année écoulée est l'année 1970 et l'année considérée 1969."}
+  - {id: JORFTEXT000000284069, reference: "arrêté du 28 mai 1971, Journal officiel n° 151 du 1er juillet 1971, p. 6382-6383, transcrit dans data/reference/textes/apportes/arrete_1971_05_28_pensions_reseaux_secondaires.md", article: "article 3", publie_le: 1971-07-01, lu_le: 2026-11-29,
+     citation: "les pensions liquidées avec entrée en jouissance antérieure au 1er janvier 1971 sont revisées à partir de cette date en multipliant leur montant par le coefficient 1,102."}
+  nee_de: JORFTEXT000000284069
+  bornes:
+    pension.echeance: [1971-01-01, 1972-01-01]
+  contenu:
+    droit: >-
+      la pension entrée en jouissance avant le 1er janvier 1971 est multipliée par 1,102
+      à cette date (article 3 de l'arrêté du 28 mai 1971, « avant le 1er avril et avec
+      effet du 1er janvier », sur le rapport du salaire moyen des personnels des
+      réseaux)
+    parametres:
+      coefficients: {"1971-01-01": 1.102}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: revision_de_1972
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000832820, reference: "arrêté du 2 mai 1972, Journal officiel n° 121 du 25 mai 1972, p. 5265-5266, transcrit dans data/reference/textes/apportes/arrete_1972_05_02_pensions_reseaux_secondaires.md", article: "article 1er (rapport)", publie_le: 1972-05-25, lu_le: 2026-11-29,
+     citation: "Le rapport visé à l'article 1er de l'arrêté du 11 avril 1957 est fixé à 1,123 lorsque l'année écoulée est l'année 1971 et l'année considérée 1970."}
+  - {id: JORFTEXT000000832820, reference: "arrêté du 2 mai 1972, Journal officiel n° 121 du 25 mai 1972, p. 5265-5266, transcrit dans data/reference/textes/apportes/arrete_1972_05_02_pensions_reseaux_secondaires.md", article: "article 3", publie_le: 1972-05-25, lu_le: 2026-11-29,
+     citation: "les pensions liquidées avec entrée en jouissance antérieure au 1er janvier 1972 sont revisées à partir de cette date en multipliant leur montant par le coefficient 1,123."}
+  nee_de: JORFTEXT000000832820
+  bornes:
+    pension.echeance: [1972-01-01, 1973-01-01]
+  contenu:
+    droit: >-
+      la pension entrée en jouissance avant le 1er janvier 1972 est multipliée par 1,123
+      à cette date (article 3 de l'arrêté du 2 mai 1972, « avant le 1er avril et avec
+      effet du 1er janvier », sur le rapport du salaire moyen des personnels des
+      réseaux)
+    parametres:
+      coefficients: {"1972-01-01": 1.123}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: revision_de_1973
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000452695, reference: "arrêté du 27 mars 1973, Journal officiel n° 92 du 18 avril 1973, p. 4574, transcrit dans data/reference/textes/apportes/arrete_1973_03_27_pensions_reseaux_secondaires.md", article: "article 1er (rapport)", publie_le: 1973-04-18, lu_le: 2026-11-29,
+     citation: "Le rapport visé à l'article 1er de l'arrêté du 11 avril 1957 est fixé à 1,125 lorsque l'année écoulée est l'année 1972 et l'année considérée 1971."}
+  - {id: JORFTEXT000000452695, reference: "arrêté du 27 mars 1973, Journal officiel n° 92 du 18 avril 1973, p. 4574, transcrit dans data/reference/textes/apportes/arrete_1973_03_27_pensions_reseaux_secondaires.md", article: "article 3", publie_le: 1973-04-18, lu_le: 2026-11-29,
+     citation: "les pensions liquidées avec entrée en jouissance antérieure au 1er janvier 1973 sont revisées à partir de cette date en multipliant leur montant par le coefficient 1,125."}
+  nee_de: JORFTEXT000000452695
+  bornes:
+    pension.echeance: [1973-01-01, 1974-01-01]
+  contenu:
+    droit: >-
+      la pension entrée en jouissance avant le 1er janvier 1973 est multipliée par 1,125
+      à cette date (article 3 de l'arrêté du 27 mars 1973, « avant le 1er avril et avec
+      effet du 1er janvier », sur le rapport du salaire moyen des personnels des
+      réseaux)
+    parametres:
+      coefficients: {"1973-01-01": 1.125}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: revision_de_1974
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000833941, reference: "arrêté du 22 avril 1974, Journal officiel n° 107 du 5 mai 1974, p. 4803-4804, transcrit dans data/reference/textes/apportes/arrete_1974_04_22_pensions_reseaux_secondaires.md", article: "article 1er (rapport)", publie_le: 1974-05-05, lu_le: 2026-11-29,
+     citation: "Le rapport visé à l'article 1er de l'arrêté du 11 avril 1957 est fixé à 1,122 lorsque l'année écoulée est l'année 1973 et l'année considérée 1972."}
+  - {id: JORFTEXT000000833941, reference: "arrêté du 22 avril 1974, Journal officiel n° 107 du 5 mai 1974, p. 4803-4804, transcrit dans data/reference/textes/apportes/arrete_1974_04_22_pensions_reseaux_secondaires.md", article: "article 3", publie_le: 1974-05-05, lu_le: 2026-11-29,
+     citation: "les pensions liquidées avec entrée en jouissance antérieure au 1er janvier 1974 sont revisées à partir de cette date en multipliant leur montant par le coefficient 1,122."}
+  nee_de: JORFTEXT000000833941
+  bornes:
+    pension.echeance: [1974-01-01, 1975-01-01]
+  contenu:
+    droit: >-
+      la pension entrée en jouissance avant le 1er janvier 1974 est multipliée par 1,122
+      à cette date (article 3 de l'arrêté du 22 avril 1974, « avant le 1er avril et avec
+      effet du 1er janvier », sur le rapport du salaire moyen des personnels des
+      réseaux)
+    parametres:
+      coefficients: {"1974-01-01": 1.122}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: revision_de_1975
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000643633, reference: "arrêté du 21 avril 1975, Journal officiel n° 108 du 10 mai 1975, p. 4738, transcrit dans data/reference/textes/apportes/arrete_1975_04_21_pensions_reseaux_secondaires.md", article: "article 1er (rapport)", publie_le: 1975-05-10, lu_le: 2026-11-29,
+     citation: "Le rapport visé à l'article 1er de l'arrêté du 11 avril 1957 est fixé à 1,157 lorsque l'année écoulée est l'année 1974 et l'année considérée 1973."}
+  - {id: JORFTEXT000000643633, reference: "arrêté du 21 avril 1975, Journal officiel n° 108 du 10 mai 1975, p. 4738, transcrit dans data/reference/textes/apportes/arrete_1975_04_21_pensions_reseaux_secondaires.md", article: "article 3", publie_le: 1975-05-10, lu_le: 2026-11-29,
+     citation: "les pensions liquidées avec entrée en jouissance antérieure au 1er janvier 1975 sont revisées à partir de cette date en multipliant leur montant par le coefficient 1,157."}
+  - {id: JORFTEXT000000857898, reference: "arrêté du 25 novembre 1974, Journal officiel n° 294 du 17 décembre 1974, p. 12656, transcrit dans data/reference/textes/apportes/arrete_1974_11_25_pensions_reseaux_secondaires.md", article: "article 1er (avance)", publie_le: 1974-12-17, lu_le: 2026-11-29,
+     citation: "Art. 1er. — Une avance égale à 5 p. 100 du montant trimestriel de la pension, à valoir sur la majoration des pensions devant intervenir en 1975 dans le cadre des textes visés ci-dessus, est accordée à l'échéance du 1er mars 1975 aux agents retraités des réseaux de chemins de fer secondaires d'intérêt général, de voies ferrées d'intérêt local et de tramways tributaires de la C. A. M. R."}
+  nee_de: JORFTEXT000000643633
+  bornes:
+    pension.echeance: [1975-01-01, 1976-01-01]
+  contenu:
+    droit: >-
+      la pension entrée en jouissance avant le 1er janvier 1975 est multipliée par 1,157
+      à cette date (article 3 de l'arrêté du 21 avril 1975, « avant le 1er avril et avec
+      effet du 1er janvier », sur le rapport du salaire moyen des personnels des
+      réseaux)
+    conditions: >-
+      une avance de 5 % du montant trimestriel de la pension, à valoir sur la majoration
+      de l'année, est servie à l'échéance du 1er mars
+    parametres:
+      coefficients: {"1975-01-01": 1.157}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: revision_de_1976
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000293256, reference: "arrêté du 12 avril 1976, Journal officiel n° 119 du 21 mai 1976, p. 3032, transcrit dans data/reference/textes/apportes/arrete_1976_04_12_pensions_reseaux_secondaires.md", article: "article 1er (rapport)", publie_le: 1976-05-21, lu_le: 2026-11-29,
+     citation: "Le rapport visé à l'article 1er de l'arrêté du 11 avril 1957 modifié est fixé à 1,197 lorsque l'année précédente est l'année 1975 et l'année pénultième l'année 1974."}
+  - {id: JORFTEXT000000293256, reference: "arrêté du 12 avril 1976, Journal officiel n° 119 du 21 mai 1976, p. 3032, transcrit dans data/reference/textes/apportes/arrete_1976_04_12_pensions_reseaux_secondaires.md", article: "article 3", publie_le: 1976-05-21, lu_le: 2026-11-29,
+     citation: "les pensions liquidées avec entrée en jouissance antérieure au 1er janvier 1976 sont revisées à partir de cette date en multipliant leur montant par le coefficient 1,197."}
+  - {id: JORFTEXT000000453756, reference: "arrêté du 11 décembre 1975, Journal officiel n° 13 du 16 janvier 1976, p. 474, transcrit dans data/reference/textes/apportes/arrete_1975_12_11_revision_pensions_reseaux_secondaires.md", article: "articles 1er et 2", publie_le: 1976-01-16, lu_le: 2026-11-29,
+     citation: "Art. 1er. — L'article 1er de l'arrêté du 11 avril 1957 susvisé est remplacé par les dispositions suivantes : […] En attendant la publication de cet arrêté, un taux provisoire de revalorisation est appliqué, à l'échéance du 1er mars, aux pensions mentionnées au a de l'article 1er ci-dessus. Ce taux provisoire, prenant également effet du 1er janvier de l'année, est égal à la moitié du pourcentage de majoration des pensions de l'année précédente. L'acompte sur revaloriastion [sic] ainsi versé sera imputé sur le montant des arrérages de l'échéance suivante."}
+  nee_de: JORFTEXT000000293256
+  bornes:
+    pension.echeance: [1976-01-01, 1977-01-01]
+  contenu:
+    droit: >-
+      la pension entrée en jouissance avant le 1er janvier 1976 est multipliée par 1,197
+      à cette date (article 3 de l'arrêté du 12 avril 1976, « avant le 1er avril et avec
+      effet du 1er janvier », sur le rapport du salaire moyen des personnels des
+      réseaux)
+    conditions: >-
+      en attendant l'arrêté, un taux provisoire, moitié du pourcentage de majoration de
+      l'année précédente, est servi à l'échéance du 1er mars avec effet du 1er janvier,
+      et imputé sur l'échéance suivante (arrêté du 11 décembre 1975)
+    parametres:
+      coefficients: {"1976-01-01": 1.197}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: revision_de_1977
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000312497, reference: "arrêté du 28 mars 1977, Journal officiel n° 89 du 16 avril 1977, p. 2240, transcrit dans data/reference/textes/apportes/arrete_1977_03_28_pensions_reseaux_secondaires.md", article: "article 1er (rapport)", publie_le: 1977-04-16, lu_le: 2026-11-29,
+     citation: "Le rapport visé à l'article 1er de l'arrêté du 11 avril 1957 modifié est fixé à 1,158 lorsque l'année précédente est l'année 1976 et l'année pénultième l'année 1975."}
+  - {id: JORFTEXT000000312497, reference: "arrêté du 28 mars 1977, Journal officiel n° 89 du 16 avril 1977, p. 2240, transcrit dans data/reference/textes/apportes/arrete_1977_03_28_pensions_reseaux_secondaires.md", article: "article 3", publie_le: 1977-04-16, lu_le: 2026-11-29,
+     citation: "les pensions liquidées avec entrée en jouissance antérieure au 1er janvier 1977 sont revisées à partir de cette date en multipliant leur montant par le coefficient 1,158."}
+  nee_de: JORFTEXT000000312497
+  bornes:
+    pension.echeance: [1977-01-01, 1978-01-01]
+  contenu:
+    droit: >-
+      la pension entrée en jouissance avant le 1er janvier 1977 est multipliée par 1,158
+      à cette date (article 3 de l'arrêté du 28 mars 1977, « avant le 1er avril et avec
+      effet du 1er janvier », sur le rapport du salaire moyen des personnels des
+      réseaux)
+    conditions: >-
+      en attendant l'arrêté, un taux provisoire, moitié du pourcentage de majoration de
+      l'année précédente, est servi à l'échéance du 1er mars avec effet du 1er janvier,
+      et imputé sur l'échéance suivante (arrêté du 11 décembre 1975)
+    parametres:
+      coefficients: {"1977-01-01": 1.158}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: revision_de_1978
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000327405, reference: "arrêté du 14 mars 1978, Journal officiel n° 89 du 15 avril 1978, numéro complémentaire, p. 3231, transcrit dans data/reference/textes/apportes/arrete_1978_03_14_pensions_reseaux_secondaires.md", article: "article 1er (rapport)", publie_le: 1978-04-15, lu_le: 2026-11-29,
+     citation: "Le rapport visé à l'article 1er de l'arrêté du 11 avril 1957 modifié est fixé à 1,136 lorsque l'année précédente est l'année 1977 et l'année pénultième l'année 1976."}
+  - {id: JORFTEXT000000327405, reference: "arrêté du 14 mars 1978, Journal officiel n° 89 du 15 avril 1978, numéro complémentaire, p. 3231, transcrit dans data/reference/textes/apportes/arrete_1978_03_14_pensions_reseaux_secondaires.md", article: "article 3", publie_le: 1978-04-15, lu_le: 2026-11-29,
+     citation: "les pensions liquidées avec entrée en jouissance antérieure au 1er janvier 1978 sont revisées à partir de cette date en multipliant leur montant par le coefficient 1,136."}
+  nee_de: JORFTEXT000000327405
+  bornes:
+    pension.echeance: [1978-01-01, 1979-01-01]
+  contenu:
+    droit: >-
+      la pension entrée en jouissance avant le 1er janvier 1978 est multipliée par 1,136
+      à cette date (article 3 de l'arrêté du 14 mars 1978, « avant le 1er avril et avec
+      effet du 1er janvier », sur le rapport du salaire moyen des personnels des
+      réseaux)
+    conditions: >-
+      en attendant l'arrêté, un taux provisoire, moitié du pourcentage de majoration de
+      l'année précédente, est servi à l'échéance du 1er mars avec effet du 1er janvier,
+      et imputé sur l'échéance suivante (arrêté du 11 décembre 1975)
+    parametres:
+      coefficients: {"1978-01-01": 1.136}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: revision_de_1979
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000860498, reference: "arrêté du 3 avril 1979, Journal officiel n° 100 du 29 avril 1979, p. 999-1000, transcrit dans data/reference/textes/apportes/arrete_1979_04_03_pensions_reseaux_secondaires.md", article: "article 1er (rapport)", publie_le: 1979-04-29, lu_le: 2026-11-29,
+     citation: "Le rapport visé à l'article 1er de l'arrêté du 11 avril 1957 modifié est fixé à 1,152 lorsque l'année précédente est l'année 1978 et l'année pénultième l'année 1977."}
+  - {id: JORFTEXT000000860498, reference: "arrêté du 3 avril 1979, Journal officiel n° 100 du 29 avril 1979, p. 999-1000, transcrit dans data/reference/textes/apportes/arrete_1979_04_03_pensions_reseaux_secondaires.md", article: "article 3", publie_le: 1979-04-29, lu_le: 2026-11-29,
+     citation: "les pensions liquidées avec entrée en jouissance antérieure au 1er janvier 1979 sont revisées à partir de cette date en multipliant leur montant par le coefficient 1,152."}
+  nee_de: JORFTEXT000000860498
+  bornes:
+    pension.echeance: [1979-01-01, 1980-01-01]
+  contenu:
+    droit: >-
+      la pension entrée en jouissance avant le 1er janvier 1979 est multipliée par 1,152
+      à cette date (article 3 de l'arrêté du 3 avril 1979, « avant le 1er avril et avec
+      effet du 1er janvier », sur le rapport du salaire moyen des personnels des
+      réseaux)
+    conditions: >-
+      en attendant l'arrêté, un taux provisoire, moitié du pourcentage de majoration de
+      l'année précédente, est servi à l'échéance du 1er mars avec effet du 1er janvier,
+      et imputé sur l'échéance suivante (arrêté du 11 décembre 1975)
+    parametres:
+      coefficients: {"1979-01-01": 1.152}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: revision_de_1980
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000311349, reference: "arrêté du 5 mai 1980, Journal officiel n° 121 du 24 mai 1980, numéro complémentaire, p. 4606-4607, transcrit dans data/reference/textes/apportes/arrete_1980_05_05_pensions_reseaux_secondaires.md", article: "article 1er (rapport)", publie_le: 1980-05-24, lu_le: 2026-11-29,
+     citation: "Le rapport visé à l'article 1er de l'arrêté du 11 avril 1957 modifié est fixé à 1,130 lorsque l'année précédente est l'année 1979 et l'année pénultième l'année 1978."}
+  - {id: JORFTEXT000000311349, reference: "arrêté du 5 mai 1980, Journal officiel n° 121 du 24 mai 1980, numéro complémentaire, p. 4606-4607, transcrit dans data/reference/textes/apportes/arrete_1980_05_05_pensions_reseaux_secondaires.md", article: "article 3", publie_le: 1980-05-24, lu_le: 2026-11-29,
+     citation: "les pensions liquidées avec entrée en jouissance antérieure au 1er janvier 1980 sont révisées à partir de cette date en multipliant leur montant par le coefficient 1,130."}
+  nee_de: JORFTEXT000000311349
+  bornes:
+    pension.echeance: [1980-01-01, 1981-01-01]
+  contenu:
+    droit: >-
+      la pension entrée en jouissance avant le 1er janvier 1980 est multipliée par 1,130
+      à cette date (article 3 de l'arrêté du 5 mai 1980, « avant le 1er avril et avec
+      effet du 1er janvier », sur le rapport du salaire moyen des personnels des
+      réseaux)
+    conditions: >-
+      en attendant l'arrêté, un taux provisoire, moitié du pourcentage de majoration de
+      l'année précédente, est servi à l'échéance du 1er mars avec effet du 1er janvier,
+      et imputé sur l'échéance suivante (arrêté du 11 décembre 1975)
+    parametres:
+      coefficients: {"1980-01-01": 1.130}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: revision_de_1981
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000677003, reference: "arrêté du 22 avril 1981, Journal officiel n° 117 du 19 mai 1981, numéro complémentaire, p. 4808-4809, transcrit dans data/reference/textes/apportes/arrete_1981_04_22_pensions_reseaux_secondaires.md", article: "article 1er (rapport)", publie_le: 1981-05-19, lu_le: 2026-11-29,
+     citation: "Le rapport visé à l'article 1er de l'arrêté du 11 avril 1957 modifié est fixé à 1,148 lorsque l'année précédente est l'année 1980 et l'année pénultième l'année 1979."}
+  - {id: JORFTEXT000000677003, reference: "arrêté du 22 avril 1981, Journal officiel n° 117 du 19 mai 1981, numéro complémentaire, p. 4808-4809, transcrit dans data/reference/textes/apportes/arrete_1981_04_22_pensions_reseaux_secondaires.md", article: "article 3", publie_le: 1981-05-19, lu_le: 2026-11-29,
+     citation: "les pensions liquidées avec entrée en jouissance antérieure au 1er janvier 1981 sont revisées à partir de cette date en multipliant leur montant par le coefficient 1,148."}
+  nee_de: JORFTEXT000000677003
+  bornes:
+    pension.echeance: [1981-01-01, 1982-01-01]
+  contenu:
+    droit: >-
+      la pension entrée en jouissance avant le 1er janvier 1981 est multipliée par 1,148
+      à cette date (article 3 de l'arrêté du 22 avril 1981, « avant le 1er avril et avec
+      effet du 1er janvier », sur le rapport du salaire moyen des personnels des
+      réseaux)
+    conditions: >-
+      en attendant l'arrêté, un taux provisoire, moitié du pourcentage de majoration de
+      l'année précédente, est servi à l'échéance du 1er mars avec effet du 1er janvier,
+      et imputé sur l'échéance suivante (arrêté du 11 décembre 1975)
+    parametres:
+      coefficients: {"1981-01-01": 1.148}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: revision_de_1982
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000859733, reference: "arrêté du 19 mai 1982, Journal officiel n° 135 du 12 juin 1982, numéro complémentaire, p. 5521-5522, transcrit dans data/reference/textes/apportes/arrete_1982_05_19_pensions_reseaux_secondaires.md", article: "article 1er (rapport)", publie_le: 1982-06-12, lu_le: 2026-11-29,
+     citation: "Le rapport visé à l'article 1er de l'arrêté du 11 avril 1957 modifié est fixé à 1,153 lorsque l'année précédente est l'année 1981 et l'année pénultième l'année 1980."}
+  - {id: JORFTEXT000000859733, reference: "arrêté du 19 mai 1982, Journal officiel n° 135 du 12 juin 1982, numéro complémentaire, p. 5521-5522, transcrit dans data/reference/textes/apportes/arrete_1982_05_19_pensions_reseaux_secondaires.md", article: "article 3", publie_le: 1982-06-12, lu_le: 2026-11-29,
+     citation: "les pensions liquidées avec entrée en jouissance antérieure au 1er janvier 1982 sont révisées à partir de cette date en multipliant leur montant par le coefficient 1,153."}
+  nee_de: JORFTEXT000000859733
+  bornes:
+    pension.echeance: [1982-01-01, 1983-01-01]
+  contenu:
+    droit: >-
+      la pension entrée en jouissance avant le 1er janvier 1982 est multipliée par 1,153
+      à cette date (article 3 de l'arrêté du 19 mai 1982, « avant le 1er avril et avec
+      effet du 1er janvier », sur le rapport du salaire moyen des personnels des
+      réseaux)
+    conditions: >-
+      en attendant l'arrêté, un taux provisoire, moitié du pourcentage de majoration de
+      l'année précédente, est servi à l'échéance du 1er mars avec effet du 1er janvier,
+      et imputé sur l'échéance suivante (arrêté du 11 décembre 1975)
+    parametres:
+      coefficients: {"1982-01-01": 1.153}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: revision_de_1983
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000472905, reference: "arrêté du 13 septembre 1983, Journal officiel n° 221 du 23 septembre 1983, numéro complémentaire, p. 8721-8722, transcrit dans data/reference/textes/apportes/arrete_1983_09_13_pensions_reseaux_secondaires.md", article: "article 1er (rapport)", publie_le: 1983-09-23, lu_le: 2026-11-29,
+     citation: "Le rapport visé à l'article 1er de l'arrêté du 11 avril 1957 modifié est fixé à 1,112 lorsque l'année précédente est l'année 1982 et l'année pénultième l'année 1981."}
+  - {id: JORFTEXT000000472905, reference: "arrêté du 13 septembre 1983, Journal officiel n° 221 du 23 septembre 1983, numéro complémentaire, p. 8721-8722, transcrit dans data/reference/textes/apportes/arrete_1983_09_13_pensions_reseaux_secondaires.md", article: "article 3", publie_le: 1983-09-23, lu_le: 2026-11-29,
+     citation: "les pensions liquidées avec entrée en jouissance antérieure au 1er janvier 1983 sont révisées à partir de cette date en multipliant leur montant par le coefficient 1,112."}
+  nee_de: JORFTEXT000000472905
+  bornes:
+    pension.echeance: [1983-01-01, 1984-01-01]
+  contenu:
+    droit: >-
+      la pension entrée en jouissance avant le 1er janvier 1983 est multipliée par 1,112
+      à cette date (article 3 de l'arrêté du 13 septembre 1983, « avant le 1er avril et
+      avec effet du 1er janvier », sur le rapport du salaire moyen des personnels des
+      réseaux)
+    conditions: >-
+      en attendant l'arrêté, un taux provisoire, moitié du pourcentage de majoration de
+      l'année précédente, est servi à l'échéance du 1er mars avec effet du 1er janvier,
+      et imputé sur l'échéance suivante (arrêté du 11 décembre 1975)
+    parametres:
+      coefficients: {"1983-01-01": 1.112}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: revision_de_1984
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: LEGIARTI000006782742, article: "arrêté du 30 décembre 1983, article 1er", en_vigueur: 1984-01-11, lu_le: 2026-11-24,
+     citation: "Les coefficients de revalorisation des pensions déjà liquidées prévus par l'article 1er (par. 2) de l'arrêté du 22 décembre 1983 susvisé sont fixés à : 1,037.5 à compter du 1er janvier 1984 pour les pensions dont l'entrée en jouissance est antérieure à cette date ; 1,037.5 à compter du 1er juillet 1984 pour les pensions dont l'entrée en jouissance est antérieure à cette date."}
+  - {id: LEGIARTI000006782728, article: "arrêté du 22 décembre 1983, article 1er", en_vigueur: 1984-01-01, lu_le: 2026-11-24,
+     citation: "A titre provisionnel le taux annuel de majoration ou de revalorisation est égal au taux d'évolution du salaire brut moyen annuel par tête versé par les entreprises non financières non-agricoles qui est prévu, pour l'année considérée, par le rapport mentionné à l'article 32 de l'ordonnance susvisée du 2 janvier 1959 et annexé au projet de la loi de finances de cette année. Cette majoration ou revalorisation est effectuée en deux fractions égales prenant effet respectivement au 1er janvier et au 1er juillet."}
+  - {id: LEGIARTI000006782729, article: "arrêté du 22 décembre 1983, article 2", en_vigueur: 1984-01-01, lu_le: 2026-11-24,
+     citation: "Si le taux annuel de majoration ou de revalorisation visé à l'article 1er est inférieur ou supérieur au taux d'évolution du salaire moyen des personnels des réseaux secondaires d'intérêt général, des réseaux de voies ferrées d'intérêt local et des tramways tel qu'il résulte de la masse des salaires et de l'effectif desdits personnels, il est procédé à un ajustement au 1er janvier de l'année suivante."}
+  - {id: LEGIARTI000006782730, article: "arrêté du 22 décembre 1983, article 3", en_vigueur: 1984-01-01, lu_le: 2026-11-24,
+     citation: "Le présent arrêté est applicable à compter du 1er janvier 1984."}
+  nee_de: LEGIARTI000006782742
+  bornes:
+    pension.echeance: [1984-01-01, 1985-01-01]
+  contenu:
+    droit: >-
+      la pension entrée en jouissance avant chaque date est multipliée par 1,0375 au
+      1er janvier et au 1er juillet 1984
+    parametres:
+      coefficients: {"1984-01-01": 1.0375, "1984-07-01": 1.0375}
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI, le 24 novembre 2026
+- id: revision_de_1985
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000316766, reference: "arrêté du 5 avril 1985, Journal officiel n° 100 du 28 avril 1985, p. 4909, transcrit dans data/reference/textes/apportes/arrete_1985_04_05_pensions_reseaux_secondaires.md", article: "article 1er", publie_le: 1985-04-28, lu_le: 2026-11-29,
+     citation: "Art. 1er. – Les coefficients de revalorisation des pensions déjà liquidées prévus par l'article 1er (§ 2) et l'article 2 de l'arrêté du 22 décembre 1983 sont fixés à : – 1,036 à compter du 1er janvier 1985 pour les pensions dont l'entrée en jouissance est antérieure à cette date ; – 1,022 à compter du 1er juillet 1985 pour les pensions dont l'entrée en jouissance est antérieure à cette date."}
+  nee_de: JORFTEXT000000316766
+  bornes:
+    pension.echeance: [1985-01-01, 1986-01-01]
+  contenu:
+    droit: >-
+      la pension entrée en jouissance avant chaque date est multipliée par 1,036 au 1er
+      janvier et par 1,022 au 1er juillet 1985
+    parametres:
+      coefficients: {"1985-01-01": 1.036, "1985-07-01": 1.022}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: revision_de_1986
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000297650, reference: "arrêté du 20 février 1986, Journal officiel n° 55 du 6 mars 1986, p. 3482, transcrit dans data/reference/textes/apportes/arrete_1986_02_20_pensions_reseaux_secondaires.md", article: "article 1er", publie_le: 1986-03-06, lu_le: 2026-11-29,
+     citation: "Art. 1er. – Les coefficients de revalorisation des pensions déjà liquidées prévus par l'article 1er (§ 2) et l'article 2 de l'arrêté du 22 décembre 1983 sont fixés à : 1,020 à compter du 1er janvier 1986 pour les pensions dont l'entrée en jouissance est antérieure à cette date ; 1,015 à compter du 1er juillet 1986 pour les pensions dont l'entrée en jouissance est antérieure à cette date."}
+  - {id: JORFTEXT000000689293, reference: "arrêté du 3 octobre 1986, Journal officiel n° 248 du 24 octobre 1986, p. 12815, transcrit dans data/reference/textes/apportes/arrete_1986_10_03_pensions_reseaux_secondaires.md", article: "article 2, I", publie_le: 1986-10-24, lu_le: 2026-11-29,
+     citation: "I. – A l'article 1er, le membre de phrase : « 1,015 à compter du 1er juillet 1986 », est remplacé par : « 1,005 à compter du 1er octobre 1986 »."}
+  - {id: LEGIARTI000006784286, article: "arrêté du 20 février 1986, article 1er, première rédaction", en_vigueur: 1986-03-06, lu_le: 2026-11-24,
+     citation: "Les coefficients de revalorisation des pensions déjà liquidées prévus par l'article 1er (par. 2) et l'article 2 de l'arrêté du 22 décembre 1983 sont fixés à : 1,020 à compter du 1er janvier 1986 pour les pensions dont l'entrée en jouissance est antérieure à cette date ; 1,015 à compter du 1er juillet 1986 pour les pensions dont l'entrée en jouissance est antérieure à cette date."}
+  - {id: LEGIARTI000006784287, article: "arrêté du 20 février 1986, article 1er, rédaction du 24 octobre 1986", en_vigueur: 1986-10-24, lu_le: 2026-11-24,
+     citation: "1,020 à compter du 1er janvier 1986 pour les pensions dont l'entrée en jouissance est antérieure à cette date ; 1,005 à compter du 1er octobre 1986 pour les pensions dont l'entrée en jouissance est antérieure à cette date."}
+  - {id: LEGIARTI000006784471, article: "arrêté du 3 octobre 1986, article 1er", en_vigueur: 1986-10-24, lu_le: 2026-11-24,
+     citation: "L'arrêté du 16 juin 1986 relatif à la révision des pensions des agents retraités des chemins de fer secondaires d'intérêt général, des chemins de fer d'intérêt local et des tramways est abrogé à compter du 1er octobre 1986."}
+  - {id: LEGIARTI000006784473, article: "arrêté du 3 octobre 1986, article 3", en_vigueur: 1986-10-24, lu_le: 2026-11-24,
+     citation: "la majoration ou revalorisation de 1,5 p. 100 qui a pris effet au 1er janvier 1986 et de la majoration ou revalorisation de 0,5 p. 100 qui prendra effet au 1er octobre 1986"}
+  - {id: JORFTEXT000000689531, reference: "arrêté du 16 juin 1986, Journal officiel n° 149 du 28 juin 1986, p. 8039, transcrit dans data/reference/textes/apportes/arrete_1986_06_16_pensions_reseaux_secondaires.md", article: "article 1er", publie_le: 1986-06-28, lu_le: 2026-11-29,
+     citation: "Art. 1er. – Par dérogation aux dispositions de l'article 1er de l'arrêté du 22 décembre 1983 susvisé, sont abrogées les dispositions de l'arrêté du 20 février 1986 susvisé en tant qu'elles fixent postérieurement au 30 juin 1986, d'une part, les coefficients de revalorisation ou de majoration des pensions déjà liquidées et des salaires servant de base à la liquidation des droits à pension et, d'autre part, les chiffres relatifs à l'application des dispositions des articles 13 (5°) et 17 bis de la loi du 22 juillet 1922 modifiée susvisée."}
+  nee_de: LEGIARTI000006784286
+  bornes:
+    pension.echeance: [1986-01-01, 1987-01-01]
+  contenu:
+    droit: >-
+      la pension est multipliée par 1,020 au 1er janvier 1986 — 1,5 % pour l'année et,
+      présume-t-on, 0,5 % d'ajustement de 1985 — puis par 1,005 au 1er octobre 1986 ;
+      la fraction de 1,015 que la première rédaction mettait au 1er juillet est
+      abrogée par l'arrêté du 16 juin 1986, lui-même abrogé au 1er octobre par celui du
+      3 octobre, qui la remplace : rien n'est servi au 1er juillet 1986
+    parametres:
+      coefficients: {"1986-01-01": 1.020, "1986-10-01": 1.005}
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI, le 24 novembre 2026, et le fac-similé du Journal officiel, le 29 novembre 2026
+- id: revision_de_1987
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000494701, reference: "arrêté du 26 février 1987, Journal officiel n° 65 du 18 mars 1987, p. 3090, transcrit dans data/reference/textes/apportes/arrete_1987_02_26_pensions_reseaux_secondaires.md", article: "article 1er", publie_le: 1987-03-18, lu_le: 2026-11-29,
+     citation: "Art. 1er. – Par dérogation aux dispositions des deuxième et troisième alinéas de l'article 1er de l'arrêté du 22 décembre 1983 susvisé, les coefficients de revalorisation des pensions déjà liquidées sont fixés à : 1,017 à compter du 1er janvier 1987 pour les pensions dont l'entrée en jouissance est antérieure à cette date ; 1,011 à compter du 1er juillet 1987 pour les pensions dont l'entrée en jouissance est antérieure à cette date."}
+  - {id: LEGIARTI000006784798, article: "arrêté du 26 février 1987, article 1er", en_vigueur: 1987-03-18, lu_le: 2026-11-24,
+     citation: "les coefficients de revalorisation des pensions déjà liquidées sont fixées à : 1,017 à compter du 1er janvier 1987 pour les pensions dont l'entrée en jouissance est antérieure à cette date ; 1,011 à compter du 1er juillet 1987 pour les pensions dont l'entrée en jouissance est antérieure à cette date."}
+  nee_de: LEGIARTI000006784798
+  bornes:
+    pension.echeance: [1987-01-01, 1988-01-01]
+  contenu:
+    droit: la pension est multipliée par 1,017 au 1er janvier et 1,011 au 1er juillet 1987
+    parametres:
+      coefficients: {"1987-01-01": 1.017, "1987-07-01": 1.011}
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI, le 24 novembre 2026, et le fac-similé du Journal officiel, le 29 novembre 2026
+- id: revision_de_1988
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: LEGIARTI000006785277, article: "arrêté du 1er février 1988, article 1er", en_vigueur: 1988-02-05, lu_le: 2026-11-24,
+     citation: "les coefficients de revalorisation des pensions déjà liquidées sont fixés à : 1,026 à compter du 1er janvier 1988 pour les pensions dont l'entrée en jouissance est antérieure à cette date ; 1,013 à compter du 1er juillet 1988 pour les pensions dont l'entrée en jouissance est antérieure à cette date."}
+  nee_de: LEGIARTI000006785277
+  bornes:
+    pension.echeance: [1988-01-01, 1989-01-01]
+  contenu:
+    droit: la pension est multipliée par 1,026 au 1er janvier et 1,013 au 1er juillet 1988
+    parametres:
+      coefficients: {"1988-01-01": 1.026, "1988-07-01": 1.013}
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI, le 24 novembre 2026
+- id: revision_de_1989
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: JORFTEXT000000506869, reference: "arrêté du 29 décembre 1988, Journal officiel n° 305 du 31 décembre 1988, p. 16806, transcrit dans data/reference/textes/apportes/arrete_1988_12_29_pensions_reseaux_secondaires.md", article: "article 1er", publie_le: 1988-12-31, lu_le: 2026-11-29,
+     citation: "Art. 1er. – Par dérogation aux dispositions des articles 1er (2e et 3e alinéa) et 2 de l'arrêté du 22 décembre 1983 susvisé, les coefficients de revalorisation des pensions déjà liquidées sont fixés à : 1,013 à compter du 1er janvier 1989 pour les pensions dont l'entrée en jouissance est antérieure à cette date ; 1,012 à compter du 1er juillet 1989 pour les pensions dont l'entrée en jouissance est antérieure à cette date."}
+  - {id: LEGIARTI000006786088, article: "arrêté du 29 décembre 1988, article 1er", en_vigueur: 1988-12-31, lu_le: 2026-11-24,
+     citation: "les coefficients de revalorisation des pensions déjà liquidées sont fixés à : 1,013 à compter du 1er janvier 1989 pour les pensions dont l'entrée en jouissance est antérieure à cette date ; 1,012 à compter du 1er juillet 1989 pour les pensions dont l'entrée en jouissance est antérieure à cette date."}
+  nee_de: LEGIARTI000006786088
+  bornes:
+    pension.echeance: [1989-01-01, 1990-01-01]
+  contenu:
+    droit: la pension est multipliée par 1,013 au 1er janvier et 1,012 au 1er juillet 1989
+    parametres:
+      coefficients: {"1989-01-01": 1.013, "1989-07-01": 1.012}
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI, le 24 novembre 2026, et le fac-similé du Journal officiel, le 29 novembre 2026
+- id: revision_de_1990
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: LEGIARTI000006786762, article: "arrêté du 26 décembre 1989, article 1er", en_vigueur: 1989-12-29, lu_le: 2026-11-24,
+     citation: "les coefficients de revalorisation des pensions déjà liquidées sont fixés à : 1,021 5 à compter du 1er janvier 1990 pour les pensions dont l'entrée en jouissance est antérieure à cette date ; 1,013 0 à compter du 1er juillet 1990 pour les pensions dont l'entrée en jouissance est antérieure à cette date."}
+  nee_de: LEGIARTI000006786762
+  bornes:
+    pension.echeance: [1990-01-01, 1991-01-01]
+  contenu:
+    droit: la pension est multipliée par 1,0215 au 1er janvier et 1,013 au 1er juillet 1990
+    parametres:
+      coefficients: {"1990-01-01": 1.0215, "1990-07-01": 1.013}
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI, le 24 novembre 2026
+- id: revision_de_janvier_1991
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: LEGIARTI000006787526, article: "arrêté du 22 janvier 1991, article 1er", en_vigueur: 1991-02-05, lu_le: 2026-11-24,
+     citation: "le coefficient de revalorisation des pensions déjà liquidées est fixé à 1,017 à compter du 1er janvier 1991 pour les pensions dont l'entrée en jouissance est antérieure à cette date."}
+  nee_de: LEGIARTI000006787526
+  bornes:
+    pension.echeance: [1991-01-01, 1991-07-01]
+  contenu:
+    droit: la pension est multipliée par 1,017 au 1er janvier 1991
+    parametres:
+      coefficients: {"1991-01-01": 1.017}
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI, le 24 novembre 2026
+- id: revision_de_juillet_1991
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: LEGIARTI000006788132, article: "arrêté du 1er juillet 1991, article 1er", en_vigueur: 1991-09-17, lu_le: 2026-11-24,
+     citation: "le coefficient de revalorisation des pensions déjà liquidées est fixé à 1,008 à compter du 1er juillet 1991 pour les pensions dont l'entrée en jouissance est antérieure à cette date."}
+  nee_de: LEGIARTI000006788132
+  bornes:
+    pension.echeance: [1991-07-01, 1992-01-01]
+  contenu:
+    droit: la pension est multipliée par 1,008 au 1er juillet 1991
+    parametres:
+      coefficients: {"1991-07-01": 1.008}
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI, le 24 novembre 2026
+- id: revision_de_1992
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: LEGIARTI000006788472, article: "arrêté du 23 mars 1992, article 1er", en_vigueur: 1992-04-02, lu_le: 2026-11-24,
+     citation: "les coefficients de revalorisation des pensions déjà liquidées sont fixés à : 1,01 à compter du 1er janvier 1992 pour les pensions dont l'entrée en jouissance est antérieure à cette date ; 1,018 à compter du 1er juillet 1992 pour les pensions dont l'entrée en jouissance est antérieure à cette date."}
+  nee_de: LEGIARTI000006788472
+  bornes:
+    pension.echeance: [1992-01-01, 1992-10-01]
+  contenu:
+    droit: la pension est multipliée par 1,01 au 1er janvier et 1,018 au 1er juillet 1992
+    parametres:
+      coefficients: {"1992-01-01": 1.010, "1992-07-01": 1.018}
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI, le 24 novembre 2026
+- id: comme_le_regime_general
+  statut: lue
+  vise: pensions_servies
+  textes:
+  - {id: LEGIARTI000006738884, article: "code de la sécurité sociale, D. 715-1 (note de l'index)", en_vigueur: 1992-10-01, lu_le: 2026-11-24,
+     citation: "Décret 92-1066 du 30 septembre 1992 art. 3 : les dispositions du décret 92-1066 prennent effet au 1er octobre 1992"}
+  - {id: LEGIARTI000006744043, article: "code de la sécurité sociale, L. 715-1", en_vigueur: 1992-01-04, lu_le: 2026-11-24,
+     citation: "Les prestations et les salaires servant de base à leur calcul sont revalorisés dans les mêmes conditions que les avantages de vieillesse du régime général de sécurité sociale et les salaires servant de base à leur calcul."}
+  - {id: LEGIARTI000037064442, article: "code de la sécurité sociale, L. 715-1", en_vigueur: 2018-06-14, lu_le: 2026-11-24,
+     citation: "Les prestations et les salaires servant de base à leur calcul sont revalorisés dans les mêmes conditions que les avantages de vieillesse du régime général de sécurité sociale et les salaires servant de base à leur calcul."}
+  nee_de: LEGIARTI000006738884
+  bornes:
+    pension.echeance: [1992-10-01, null]
+  contenu:
+    droit: >-
+      la caisse nationale d'assurance vieillesse sert et revalorise la pension comme
+      celles du régime général (revalorisation_des_pensions)
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI, le 24 novembre 2026
+approximations:
+- version: [revision_de_1956, revision_de_1957, revision_de_1958, revision_de_1959, revision_de_1960,
+    revision_de_1961, revision_de_1962, revision_de_1963, revision_de_1964, revision_de_1965,
+    revision_de_1966, revision_de_1967, revision_de_1968, revision_de_1969, revision_de_1970,
+    revision_de_1971, revision_de_1972, revision_de_1973, revision_de_1974, revision_de_1975,
+    revision_de_1976, revision_de_1977, revision_de_1978, revision_de_1979, revision_de_1980,
+    revision_de_1981, revision_de_1982, revision_de_1983, revision_de_1984, revision_de_1985,
+    revision_de_1986, revision_de_1987]
+  ecart: >-
+    le modèle revalorise la pension du régime par la série du régime général
+    (revalorisation_pensions.csv) ; la caisse a ses propres rapports et coefficients
+  effet: >-
+    mesuré le 29 novembre 2026 (cas_chiffres.py, section 6), sur les coefficients lus :
+    la caisse revalorise de 0,76 % de plus que le régime général en 1968, 1,95 % de
+    moins en 1969, 1,31 % et 0,61 % de plus en 1981 et 1982, 2,81 % de plus en 1983,
+    3,46 % en 1984, 0,39 % de moins en 1985, 0,69 % de plus en 1986, autant que lui en
+    1987 ; de 1988 à 1992 les coefficients sont ceux du régime général. Le cas B,
+    5 546 € au 1er février 1980, touche au second semestre 1992 11 395 € par les arrêtés
+    de la caisse, 10 479 € par la série du régime général : 8,75 % de plus (6,3 % le 24
+    novembre, 1983 et 1985 présumés)
+- version: [indemnites_d_avant_decembre_1941, indemnite_de_vie_chere_de_1941,
+    indemnite_de_vie_chere_de_1943, indemnites_de_mars_1945, indemnite_de_1946,
+    indemnite_de_1947, indemnite_de_1948, indemnite_temporaire_de_septembre_1948,
+    indemnite_de_1949, indemnite_de_1950, indemnites_de_1951, indemnites_de_1952,
+    indemnites_presumees_de_1953, nouvelle_liquidation_de_1954]
+  ecart: >-
+    le modèle applique la série du régime général, qui commence en 1949 ; le texte
+    ajoute à la pension liquidée avant 1943 des indemnités de cherté de vie, par barème
+    ou en part de son principal, avec des minimums, puis la liquide de nouveau au 1er
+    janvier 1954 sur des salaires majorés : rien de cela ne s'écrit en coefficient
+  effet: non mesuré
+sources:
+  lu_le: 2026-11-30
+  prochaine_relecture: 2027-05-31
+  a_relire:
+  - >-
+    Reste à trouver le texte des indemnités de 720 et 360 F servies de juin 1938 à
+    1941.
+  lectures:
+  - type: jorf
+    reference: >-
+      fac-similé du Journal officiel n° 92 du 17 avril 1951 : décret n° 51-427 du 16
+      avril 1951, transcrit dans data/reference/textes/apportes/
+    date: 2026-11-30
+  - type: jorf
+    reference: >-
+      fac-similés des numéros 12 à 16 du Journal officiel, du 16 au 21 janvier 1954 :
+      l'arrêté du 14 janvier 1954 n'y est pas
+    date: 2026-11-30
+  - type: jorf
+    reference: >-
+      fac-similés du Journal officiel : loi du 18 novembre 1942, ordonnances du 29
+      novembre 1944 et n° 45-2144, lois n° 46-2238 et 48-487, décrets n° 48-1578,
+      48-2026, 49-1387, 50-658, 51-1406 et 52-1130 ; loi n° 53-1327, décrets n° 54-953,
+      55-648 et 55-1513 ; arrêtés de révision de 1957 à 1987 et du 29 décembre 1988 ;
+      décret du 17 juin 1938 sur le prélèvement, loi n° 51-1081 ; transcrits dans
+      data/reference/textes/apportes/
+    date: 2026-11-29
+  - type: legifrance
+    reference: >-
+      arrêtés du 22 et du 30 décembre 1983, du 20 février 1986, du 3 octobre 1986, du
+      26 février 1987, du 1er février 1988, du 29 décembre 1988, du 26 décembre 1989, du
+      22 janvier 1991, du 1er juillet 1991, du 23 mars 1992 ; code de la sécurité
+      sociale, L. 715-1 et D. 715-1
+    date: 2026-11-24
+  - type: jorf
+    reference: >-
+      notices des arrêtés de révision des pensions de 1957, 1968, 1969, 1975, 1981,
+      1982, 1983 et 1985, du décret n° 55-648 et des textes sur les indemnités de cherté
+      de vie
+    date: 2026-11-24
+textes_sans_effet:
+- {id: JORFTEXT000000335765, reference: "loi n° 51-1081 du 10 septembre 1951, Journal officiel n° 215 du 12 septembre 1951, p. 9500, transcrit dans data/reference/textes/apportes/loi_1951_09_10_rentes_viageres_reseaux_secondaires.md", article: "article unique", publie_le: 1951-09-12, lu_le: 2026-11-29,
+   citation: "Article unique. — A compter du premier du mois suivant la promulgation de la présente loi, la caisse autonome mutuelle de retraites des agents des chemins de fer secondaires d'intérêt général, des chemins de fer d'intérêt local et des tramways est autorisée à majorer de 300 p. 100 les rentes constituées avant le 1er septembre 1939 et de 100 p. 100 celles constituées entre le 1er septembre 1939 et le 1er janvier 1946.",
+   motif: "autorise la caisse à majorer, depuis le 1er octobre 1951, de 300 % les rentes constituées avant le 1er septembre 1939 et de 100 % celles constituées du 1er septembre 1939 au 1er janvier 1946 : ces rentes viagères, que la caisse sert à l'agent parti avant quinze ans d'affiliation (article 17), ne sont pas des pensions, et le modèle ne les sert pas"}
+effet: >-
+  Une pension du régime servie de 1980 à 1992 est, au texte, 8,75 % plus haute que
+  la série du régime général ne la fait : 3,5 points tiennent à 1984, 2,8 à 1983.
+code:
+  moteur: >-
+    approchée : la famille des régimes spéciaux suit la série du régime général
+    (moteur/js/revalorisation.js) ; la proposition du 24 novembre 2026 donne au régime
+    une série à lui jusqu'au 1er octobre 1992, refaite le 29 novembre 2026
+    (propositions/revalorisation_pensions_chemins_fer_secondaires.csv), avec les années
+    lues et, pour les autres, celles du régime général
+  javascript: >-
+    moteur/js/revalorisation.js : PensionServie, PensionServie.coefficient,
+    REGLE_REGIME_SPECIAL
+  parametres: >-
+    contenu.parametres de chaque version : indemnite, allocation_exceptionnelle,
+    au_plus_du_principal, indemnite_exceptionnelle_francs,
+    indemnite_exceptionnelle_si_total_au_plus, indemnite_temporaire_francs,
+    supplement_du_principal, total_au_moins_avant_65_ans_francs, nouvelle_liquidation,
+    coefficients ; legislation/revalorisation_pensions.csv : date_effet, coefficient ;
+    legislation/indemnites_cherte_de_vie_chemins_fer_secondaires.csv : depuis, bareme,
+    pension_de, pension_jusqu_a, indemnite_francs, taux_du_principal, minimum_francs ;
+    legislation/coefficients_salaires_chemins_fer_secondaires.csv :
+    entree_en_jouissance, annee_salaire, coefficient
+  tests: [tests/test_revalorisation.py]
+historique:
+- >-
+  2026-11-24 — la fiche naît, proposée hors du dépôt : les arrêtés de révision des
+  pensions de la caisse de 1983 à 1992 dans l'index LEGI, les notices de 1942 à 1985
+  dans celui du Journal officiel, dont celles des décrets de 1948 à 1952 sur les
+  « petits cheminots » retraités.
+- >-
+  2026-11-29 — les fac-similés du Journal officiel lus : les indemnités de cherté de vie
+  de 1941 à 1952, la nouvelle liquidation de 1954 et chaque coefficient de 1956 à 1985
+  remplacent les versions supposées de 1955 à 1985 ; restent supposés 1944, 1945, 1951
+  et 1953 (textes non lus). Aucune revalorisation au 1er janvier 1955 ; 1985 vaut 1,036
+  puis 1,022, et non deux fois 1,0315 comme présumé.
+- >-
+  2026-11-29 — les derniers numéros du Journal officiel lus : les arrêtés du 20 février
+  1986, du 3 octobre 1986 et du 26 février 1987 confirment les coefficients de 1986 et
+  1987 ; le rapport du décret du 17 juin 1938 dit qu'aucune allocation de cherté de vie
+  n'était servie avant juin 1938 ; la loi n° 51-1081 ne touche que les rentes viagères.
+- >-
+  2026-11-29 — l'arrêté du 29 décembre 1988 lu au Journal officiel du 31 décembre 1988 :
+  ses coefficients de 1989 sont ceux que l'index LEGI donnait.
+- >-
+  2026-11-29 — l'ordonnance du 29 novembre 1944 et la loi n° 48-487 lues au Journal
+  officiel du 30 novembre 1944 et du 25 mars 1948 : les barèmes de l'ordonnance valent
+  depuis le 1er décembre 1943, non le 1er décembre 1944, et le double de mars 1945 se
+  lit (version indemnite_de_vie_chere_de_1943, et indemnites_de_mars_1945, lue) ;
+  l'indemnité de 1946 cède le 1er janvier 1947 à celle de la loi n° 48-487, à 530 % du
+  principal (version indemnite_de_1947).
+- >-
+  2026-11-30 — l'arrêté du 14 janvier 1954 n'est pas aux numéros du Journal officiel du
+  16 au 21 janvier 1954 : il n'est plus cherché, ses majorations provisoires venant en
+  déduction du rappel d'arrérages de la nouvelle liquidation (version
+  nouvelle_liquidation_de_1954).
+- >-
+  2026-11-30 — le décret n° 51-427 du 16 avril 1951 lu au Journal officiel du 17 avril
+  1951 : depuis le 1er janvier 1951, il augmente les avantages de 1950 d'une somme égale
+  au principal de la pension, et le décret n° 51-1406 en ajoute une seconde du même
+  jour ; la fiche n'en comptait qu'une. Une pension d'un principal de 10 000 F reçoit en
+  1951 20 000 F de plus qu'en 1950, et non 10 000 F, et 30 000 F en 1952 (versions
+  indemnites_de_1951 et indemnites_de_1952, lues) ; 1953 reste présumé
+  (indemnites_presumees_de_1953).

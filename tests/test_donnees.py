@@ -3314,6 +3314,7 @@ def test_les_statuts_classes_et_militaires_sont_ceux_qu_on_attend():
         "fonctionnaire_territorial_hospitalier_super_actif": "super_active",
         "sapeur_pompier_professionnel": "active",
         "ouvrier_etat_actif": "active",
+        "agent_chemins_fer_secondaires_actif": "chemins_fer_secondaires_actif",
     }
     assert affiliations.categories_militaires == {
         "militaire": "non_officier",
@@ -3334,6 +3335,7 @@ def test_les_statuts_classes_et_militaires_sont_ceux_qu_on_attend():
          "fonctionnaire_territorial_hospitalier"),
         ("sapeur_pompier_professionnel", "fonctionnaire_territorial_hospitalier"),
         ("ouvrier_etat_actif", "ouvrier_etat"),
+        ("agent_chemins_fer_secondaires_actif", "agent_chemins_fer_secondaires"),
         ("militaire", "fonctionnaire_etat"),
         ("militaire_officier", "fonctionnaire_etat"),
     ):

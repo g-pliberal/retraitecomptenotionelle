@@ -245,7 +245,8 @@ export class DureesProratisation extends TableParGeneration {
  * l'ingénieur du contrôle de la navigation aérienne, qui a les âges de la
  * seconde et la durée de services de la première (loi n° 89-1007, article 4).
  */
-export const CLASSEMENTS_ACTIFS = Object.freeze(["active", "super_active", "icna"]);
+export const CLASSEMENTS_ACTIFS = Object.freeze(["active", "super_active", "icna",
+  "chemins_fer_secondaires_actif"]);
 
 export const FICHE_DE_L_AGE_LEGAL = "age_legal_par_generation";
 const DATE_D_EFFET = "liquidation.date_effet";

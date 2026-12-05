@@ -1,0 +1,1786 @@
+schema_version: 1
+id: pension_chemins_fer_secondaires
+intitule: >-
+  Le montant de la pension des chemins de fer secondaires (loi du 22 juillet 1922,
+  article 13) : depuis 1943, un soixantième du salaire moyen des trois dernières années
+  par année d'affiliation, un cinquantième pour l'agent de la catégorie B, au plus les
+  trois quarts de ce salaire ; la part de la pension qui dépasse un premier seuil
+  comptée pour moitié, puis pour un tiers, puis pour un quart, et rien au-delà d'un
+  quatrième seuil, les seuils étant relevés par décret de 1949 à 1961, puis révisés
+  chaque année par arrêté, avec effet du 1er janvier, et chaque semestre de 1984 à 1992
+  (en 1986, au 1er octobre) ; depuis 1954, les salaires sont majorés des coefficients
+  que fixent ces arrêtés. De 1943 au 17 octobre 1946, l'agent en service au 1er janvier
+  1943 a ses années d'avant 1943 comptées à part, sur son salaire d'avant 1943 retenu
+  jusqu'à 24 000 F. De 1923 à 1927, un soixantième du salaire moyen des six dernières
+  années ; de 1928 à 1942, un cinquantième de celui des trois dernières ; ni maximum ni
+  écrêtement avant 1943.
+domaine: salaire_de_reference
+regimes:
+- chemins_fer_secondaires
+etape: liquider_chaque_regime
+face: droit
+etat: approchee
+lit:
+- les salaires soumis à retenue des trois dernières années de service (six de 1923 à
+  1927), majorés depuis 1954 par les coefficients des arrêtés de révision, depuis le
+  1er octobre 1992 comme les salaires du régime général
+- les années d'affiliation, l'année de stage exclue, et la catégorie de la pension
+  (fiche ouverture_chemins_fer_secondaires)
+ecrit:
+- la pension d'ancienneté ou proportionnelle du régime, écrêtée, avant le minimum de
+  l'article 17 bis et les majorations pour enfants de l'article 12, 4°
+dates_qui_decident:
+- liquidation.date_effet
+# Les versions forment un partage de la date d'entrée en jouissance (§ 4.1), que les
+# arrêtés de révision visent : « pour les pensions dont l'entrée en jouissance est
+# postérieure au… ». Les décrets de 1949 à 1961 relèvent les seuils ; depuis 1962,
+# chaque arrêté annuel les révise « avec effet du 1er janvier » (arrêté du 11 avril
+# 1957, article 1er, que le décret n° 61-1141 rend applicable aux seuils), et depuis
+# 1984 chaque semestre a les siens. Les seuils suivent les pensions : ceux d'une année
+# sont ceux de la précédente multipliés par le coefficient de revalorisation des
+# pensions, au franc près de 1963 à 1992 (ceux de 1962, ceux de 1961 multipliés par
+# les coefficients de 1961 et de 1962). Depuis 1954, chaque année a aussi ses
+# coefficients de majoration des salaires, que la version désigne dans la table
+# legislation/coefficients_salaires_chemins_fer_secondaires.csv (proposée, lue au
+# Journal officiel jusqu'en 1983 ; de 1984 à 1992, les arrêtés sont dans l'index LEGI).
+# Seuils en francs courants : anciens francs avant 1960, nouveaux francs ensuite.
+# De 1943 au 17 octobre 1946, l'agent en service au 1er janvier 1943 a sa pension
+# calculée en deux parts (ordonnance du 2 décembre 1944, article 3, 2°) ; la loi
+# n° 46-2239 la fait calculer sur toute la carrière (versions de 1943, de 1946 et
+# liquidation_de_1946).
+versions:
+- id: avant_le_regime
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006757611, article: "article 21", en_vigueur: 1922-07-25, lu_le: 2026-11-24}
+  nee_de: LEGIARTI000006757611
+  bornes:
+    liquidation.date_effet: [null, 1923-01-01]
+  contenu:
+    droit: aucune pension du régime, qui entre en vigueur le 1er janvier 1923
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI et le Journal officiel, le 24 novembre 2026
+- id: loi_de_1922
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006757578, article: "article 13", en_vigueur: 1922-07-25, lu_le: 2026-11-24,
+     citation: "Le taux de la pension, pour tous agents réunissant les conditions d'âge et de durée de service indiquées au premier paragraphe de l'article 12, ne pourra être inférieur à un soixantième, par année de versement, du montant du salaire moyen des six dernières années."}
+  - {id: LEGIARTI000006757554, article: "article 5 (salaires comptés)", en_vigueur: 1922-07-25, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006757606, article: "article 19 (services d'avant la loi)", en_vigueur: 1922-07-25, lu_le: 2026-11-24}
+  nee_de: LEGIARTI000006757578
+  bornes:
+    liquidation.date_effet: [1923-01-01, 1928-04-01]
+  contenu:
+    droit: >-
+      un soixantième, par année de versement, du salaire moyen des six dernières
+      années, sans maximum ; l'agent du service roulant passé dans un autre service
+      dans ses cinq dernières années garde au moins la pension de ses six dernières
+      années roulantes. Les années de service d'avant la loi comptent pour 1 % du
+      salaire moyen chacune (article 19)
+    conditions: >-
+      les salaires supérieurs à 12 000 F ne sont comptés que pour ce chiffre (article
+      5), ce que la fiche lit aussi pour le salaire moyen
+    parametres:
+      fraction_par_annee: 1/60
+      maximum: null
+      salaire_de_reference: 6_dernieres_annees
+      ecretement: aucun
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI et le Journal officiel, le 24 novembre 2026
+- id: loi_de_1928
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006757579, article: "article 13", en_vigueur: 1928-04-01, lu_le: 2026-11-24,
+     citation: "Le taux de la pension pour tous les agents réunissant les conditions d'âge et de durée d'affiliation indiquées au premier paragraphe de l'article 12 ne pourra être inférieur à un cinquantième, par année d'affiliation, du montant du salaire moyen des trois dernières années."}
+  - {id: LEGIARTI000006757555, article: "article 5 (salaires comptés)", en_vigueur: 1928-04-01, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006757556, article: "article 5 (salaires comptés)", en_vigueur: 1932-04-02, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006757608, article: "article 19 (services d'avant la loi)", en_vigueur: 1928-04-01, lu_le: 2026-11-24}
+  nee_de: LEGIARTI000006757579
+  bornes:
+    liquidation.date_effet: [1928-04-01, 1943-01-01]
+  contenu:
+    droit: >-
+      un cinquantième, par année d'affiliation, du salaire moyen des trois dernières
+      années, pour tous les agents, sans maximum ; la même garantie pour l'ancien
+      roulant. Les pensions liquidées par l'ancien article 19 sont portées, depuis le
+      1er janvier 1927, à un soixante-quinzième par année de service, la première
+      déduite
+    conditions: >-
+      salaires comptés jusqu'à 18 000 F depuis le 1er avril 1928, 24 000 F depuis le
+      2 avril 1932 (article 5)
+    parametres:
+      fraction_par_annee: 1/50
+      maximum: null
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: aucun
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI et le Journal officiel, le 24 novembre 2026
+- id: regime_de_1943
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006757580, article: "article 13, 1° et 4°", en_vigueur: 1943-01-01, publie_le: 1944-12-03, lu_le: 2026-11-24,
+     citation: "4° Le montant de la pension ne peut dépasser les trois quarts du salaire moyen. Lorsque la pension calculée d'après les règles ci-dessus et compte tenu du maximum prévu à l'alinéa précédent est supérieur à 30.000 fr., la part comprise entre : 30.000 et 40.000 fr. sera réduite de moitié. 40.000 et 55.000 fr. sera réduite des deux tiers. 55.000 et 75.000 fr. sera réduite des trois quarts. Il ne sera pas tenu compte de la part excédant 75.000 fr.."}
+  - {id: JORFTEXT000000321427, reference: "ordonnance du 2 décembre 1944, Journal officiel n° 140 du 3 décembre 1944, p. 1644-1645, transcrit dans data/reference/textes/apportes/ordonnance_1944_12_02_retraites_reseaux_secondaires.md", article: "article 6 (article 13, 1°)", publie_le: 1944-12-03, lu_le: 2026-11-29,
+     citation: "1° La pension d'ancienneté attribuée dans les conditions prévues au premier paragraphe de l'article 12 sera calculée : « a) A raison d'un soixantième du salaire moyen des trois dernières années et par année d'affiliation lorsque le droit à pension s'ouvre à soixante ans d'âge et trente ans de service ; « b) A raison d'un cinquantième dudit salaire par année d'affiliation lorsque le droit à pension s'ouvre à cinquante-cinq ans d'âge et vingt-cinq ans de service »."}
+  - {id: JORFTEXT000000321427, reference: "ordonnance du 2 décembre 1944, Journal officiel n° 140 du 3 décembre 1944, p. 1644-1645, transcrit dans data/reference/textes/apportes/ordonnance_1944_12_02_retraites_reseaux_secondaires.md", article: "article 3, 2°", publie_le: 1944-12-03, lu_le: 2026-11-29,
+     citation: "2° A titre transitoire, pour les agents en service au 1er janvier 1943 et affiliés à la caisse autonome mutuelle de retraites, le calcul des pensions à servir par cette caisse, en exécution de la loi du 22 juillet 1922 modifiée, sera effectué séparément pour chacune des périodes suivantes : a) Les années de service antérieures au 1er janvier 1943, déduction faite de la première, ne donneront lieu à l'attribution de cinquantièmes (ou de soixantièmes pour les années de service antérieures au 1er janvier 1923) que sur la base du salaire moyen des trois années précédentes et dans la limite de 24.000 fr ; b) Pour chacune des années de service postérieures au 1er janvier 1943, il sera attribué, suivant la catégorie à laquelle appartient l'agent, des cinquantièmes ou des soixantièmes du salaire moyen effectivement soumis à retenue pour la retraite en cours des trois dernières années d'activité ;"}
+  - {id: JORFTEXT000000321427, reference: "ordonnance du 2 décembre 1944, Journal officiel n° 140 du 3 décembre 1944, p. 1644-1645, transcrit dans data/reference/textes/apportes/ordonnance_1944_12_02_retraites_reseaux_secondaires.md", article: "article 3, 3°", publie_le: 1944-12-03, lu_le: 2026-11-29,
+     citation: "3° Toutefois, les mêmes agents dont le salaire entrant en ligne de compte pour la retraite a dépassé le taux de 24.000 fr. au cours de l'une quelconque des années ayant précédé cette date, auront la faculté de verser rétroactivement à la caisse autonome mutuelle la totalité des diverses contributions correspondant au montant de ce dépassement, y compris la part de l'Etat et des pouvoirs concédants. Leur pension sera alors liquidée conformément aux dispositions du paragraphe 2, a et b du présent article, la date d'effet desdits versements se substituant à celle du 1er janvier 1943 pour la détermination des deux périodes."}
+  - {id: JORFTEXT000000321427, reference: "ordonnance du 2 décembre 1944, Journal officiel n° 140 du 3 décembre 1944, p. 1644-1645, transcrit dans data/reference/textes/apportes/ordonnance_1944_12_02_retraites_reseaux_secondaires.md", article: "article 12", publie_le: 1944-12-03, lu_le: 2026-11-29,
+     citation: "Les dispositions de la présente ordonnance, sauf celles prévues aux articles 4 et 11, prendront effet du 1er janvier 1943."}
+  nee_de: LEGIARTI000006757580
+  bornes:
+    liquidation.date_effet: [1943-01-01, 1945-02-01]
+  contenu:
+    droit: >-
+      « à raison d'un soixantième du salaire moyen des trois dernières années et par
+      année d'affiliation lorsque le droit à pension s'ouvre à soixante ans d'âge et
+      trente ans de service », d'un cinquantième à cinquante-cinq ans et vingt-cinq ans
+      de service ; au plus les trois quarts du salaire moyen ; puis l'écrêtement
+    conditions: >-
+      l'agent en service au 1er janvier 1943 a sa pension calculée en deux parts
+      (article 3, 2°) : ses années d'avant 1943, la première exclue, à un cinquantième
+      chacune, un soixantième avant 1923, du salaire moyen des trois années qui
+      précèdent 1943, compté jusqu'à 24 000 F ; ses années depuis 1943, à un
+      cinquantième ou un soixantième selon sa catégorie, du salaire moyen des trois
+      dernières années. Celui dont le salaire a dépassé 24 000 F avant 1943 peut verser
+      les contributions du dépassement : la date de ses versements remplace alors le 1er
+      janvier 1943 (article 3, 3°). La pension ne dépasse pas les maxima de l'article 13
+      (article 3, 4°)
+    parametres:
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      calcul_en_deux_parts: {agents: en_service_au_1er_janvier_1943, annees_avant_1943: {fraction_par_annee: 1/50, fraction_avant_1923: 1/60, salaire: moyenne_des_trois_annees_avant_1943, plafond_annuel_francs: 24000}}
+      ecretement: {seuils_francs: [30000, 40000, 55000, 75000], parts: [1/2, 1/3, 1/4, 0]}
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI et le Journal officiel, le 24 novembre 2026
+- id: ecretement_de_1946
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006757581, article: "article 13, 4°", en_vigueur: 1946-05-18, lu_le: 2026-11-24,
+     citation: "Lorsque la pension calculée d'après les règles ci-dessus et compte tenu du maximum prévu à l'alinéa précédent est supérieur à 90.000 F, la part comprise : Entre 90.000 et 120.000 F ne sera comptée que pour moitié ; Entre 120.000 et 165.000 F ne sera comptée que pour un tiers ; Entre 165.000 et 225.000 F ne sera comptée que pour un quart. Ces dispositions ne s'appliqueront qu'aux pensions concédées après le 31 janvier 1945 et dans la liquidation desquelles il sera fait état en totalité ou en partie d'augmentations de salaires prenant effet postérieurement à cette date."}
+  # La rédaction de l'index omet une phrase que porte le Journal officiel : le
+  # fac-similé du 18 mai 1946 (n° 116, vue 12, sha256 dabbe6cf…), lu le
+  # 24 novembre 2026, donne la loi n° 46-1073 entière.
+  - {id: JORFTEXT000000877850, article: "loi n° 46-1073 du 17 mai 1946, article 1er (nouveau 4° de l'article 6 de l'ordonnance du 2 décembre 1944), au fac-similé du JO du 18 mai 1946, vue 12", publie_le: 1946-05-18, lu_le: 2026-11-24,
+     citation: "« Entre 165.000 et 225.000 F ne sera comptée que pour un quart. « Il ne sera pas tenu compte de la part excédant 225.000 F. « Ces dispositions ne s'appliqueront qu'aux pensions concédées après le 31 janvier 1945 [...] »"}
+  nee_de: LEGIARTI000006757581
+  bornes:
+    liquidation.date_effet: [1945-02-01, 1946-10-18]
+  contenu:
+    droit: >-
+      le calcul de 1943, en deux parts pour l'agent en service au 1er janvier 1943 ;
+      l'écrêtement à 90 000, 120 000, 165 000 et 225 000 F, et
+      rien au-delà de 225 000 F, pour les pensions concédées après le 31 janvier 1945
+      dont la liquidation compte une augmentation de salaire postérieure à cette date
+    conditions: >-
+      une pension concédée depuis le 1er février 1945 sans augmentation de salaire
+      postérieure garde, à la lettre, l'écrêtement de 1943 ; la fiche tient que toute
+      pension de cette période en compte une
+    parametres:
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      calcul_en_deux_parts: {agents: en_service_au_1er_janvier_1943, annees_avant_1943: {fraction_par_annee: 1/50, fraction_avant_1923: 1/60, salaire: moyenne_des_trois_annees_avant_1943, plafond_annuel_francs: 24000}}
+      ecretement: {seuils_francs: [90000, 120000, 165000, 225000], parts: [1/2, 1/3, 1/4, 0]}
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI et le Journal officiel, le 24 novembre 2026
+- id: liquidation_de_1946
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006757581, article: "article 13, 4°", en_vigueur: 1946-05-18, lu_le: 2026-11-24,
+     citation: "Lorsque la pension calculée d'après les règles ci-dessus et compte tenu du maximum prévu à l'alinéa précédent est supérieur à 90.000 F, la part comprise : Entre 90.000 et 120.000 F ne sera comptée que pour moitié ; Entre 120.000 et 165.000 F ne sera comptée que pour un tiers ; Entre 165.000 et 225.000 F ne sera comptée que pour un quart. Ces dispositions ne s'appliqueront qu'aux pensions concédées après le 31 janvier 1945 et dans la liquidation desquelles il sera fait état en totalité ou en partie d'augmentations de salaires prenant effet postérieurement à cette date."}
+  # La rédaction de l'index omet une phrase que porte le Journal officiel : le
+  # fac-similé du 18 mai 1946 (n° 116, vue 12, sha256 dabbe6cf…), lu le
+  # 24 novembre 2026, donne la loi n° 46-1073 entière.
+  - {id: JORFTEXT000000877850, article: "loi n° 46-1073 du 17 mai 1946, article 1er (nouveau 4° de l'article 6 de l'ordonnance du 2 décembre 1944), au fac-similé du JO du 18 mai 1946, vue 12", publie_le: 1946-05-18, lu_le: 2026-11-24,
+     citation: "« Entre 165.000 et 225.000 F ne sera comptée que pour un quart. « Il ne sera pas tenu compte de la part excédant 225.000 F. « Ces dispositions ne s'appliqueront qu'aux pensions concédées après le 31 janvier 1945 [...] »"}
+  - {id: JORFTEXT000000868430, reference: "loi n° 46-2239 du 16 octobre 1946, Journal officiel n° 243 du 17 octobre 1946, p. 8799-8800, transcrit dans data/reference/textes/apportes/loi_1946_10_16_liquidation_reseaux_secondaires.md", article: "article 1er (article 3, 2° et 3°, de l'ordonnance)", publie_le: 1946-10-17, lu_le: 2026-11-29,
+     citation: "Les deuxième, troisième et quatrième alinéas de l'article 3 de l'ordonnance du 2 décembre 1944 sont abrogés et remplacés par les dispositions suivantes : « 2° La pension des intéressés sera liquidée, compte tenu de la totalité des services valables pour la retraite au titre de la loi du 22 juillet 1922 modifiée, sur la base du salaire moyen des trois dernières années d'activité ; « 3° A titre transitoire, les agents en service au 1er janvier 1943, dont le salaire entrant en ligne de compte pour la retraite a dépassé le taux de 24.000 F au cours de l'une quelconque des années antérieures à cette date, devront verser rétroactivement à la caisse autonome mutuelle les retenues pour pension correspondant au montant de ce dépassement."}
+  nee_de: JORFTEXT000000868430
+  bornes:
+    liquidation.date_effet: [1946-10-18, 1949-01-01]
+  contenu:
+    droit: >-
+      toute la carrière sur le salaire moyen des trois dernières années (loi n° 46-2239,
+      article 1er), à un soixantième ou un cinquantième par année ; l'écrêtement à
+      90 000, 120 000, 165 000 et 225 000 F, et rien au-delà de 225 000 F, pour les
+      pensions concédées après le 31 janvier 1945 dont la liquidation compte une
+      augmentation de salaire postérieure à cette date
+    conditions: >-
+      une pension concédée depuis le 1er février 1945 sans augmentation de salaire
+      postérieure garde, à la lettre, l'écrêtement de 1943 ; la fiche tient que toute
+      pension de cette période en compte une
+    lecture: >-
+      la loi n° 46-2239 récrit l'article 3 de l'ordonnance du 2 décembre 1944 sans dire
+      sa date d'effet : la fiche l'applique aux pensions qui prennent effet depuis le
+      lendemain de sa publication, le 18 octobre 1946. L'agent dont le salaire a dépassé
+      24 000 F avant 1943 « devra » désormais verser les retenues du dépassement, en
+      cinq ans au plus
+    parametres:
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [90000, 120000, 165000, 225000], parts: [1/2, 1/3, 1/4, 0]}
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI et le Journal officiel, le 24 novembre 2026
+- id: plafond_de_1949
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000505130, reference: "décret n° 49-1584 du 13 décembre 1949, Journal officiel n° 294 du 14 décembre 1949, p. 12016, transcrit dans data/reference/textes/apportes/decret_1949_12_13_plafond_pensions_reseaux_secondaires.md", article: "article 1er", publie_le: 1949-12-14, lu_le: 2026-11-29,
+     citation: "Lorsque la pension calculée d'après les règles en vigueur et compte tenu du maximum prévu à l'alinéa précédent sera supérieure à 300.000 F, la part comprise : Entre 300.000 et 400.000 F ne sera comptée que pour moitié ; Entre 400.000 et 550.000 F ne sera comptée que pour un tiers ; Entre 550.000 et 750.000 F ne sera comptée que pour un quart. Il ne sera pas tenu compte de la part excédant 750.000 F. Ces dispositions s'appliqueront, en ce qui concerne la liquidation des droits, aux pensions concédées après le 31 janvier 1945 et ne prendront effet qu'à partir du 1er janvier 1949."}
+  nee_de: JORFTEXT000000505130
+  bornes:
+    liquidation.date_effet: [1949-01-01, 1952-01-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 ; l'écrêtement à 300 000, 400 000, 550 000 et 750 000 F, et rien
+      au-delà de 750 000 F, pour les pensions concédées après le 31 janvier 1945, « qui
+      ne prendront effet qu'à partir du 1er janvier 1949 »
+    conditions: >-
+      le décret, du 13 décembre 1949, vaut depuis le 1er janvier 1949 pour toute pension
+      concédée depuis le 1er février 1945 : celle qui a pris effet de 1945 à 1948 est
+      écrêtée à ces seuils pour ses arrérages de 1949, ce que la fiche, qui écrête à la
+      liquidation, ne porte pas
+    parametres:
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [300000, 400000, 550000, 750000], parts: [1/2, 1/3, 1/4, 0]}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: plafond_de_1952
+  statut: lue
+  textes:
+  - {reference: "décret n° 52-821 du 8 juillet 1952, Journal officiel n° 169 du 15 juillet 1952, p. 7094-7095, transcrit dans data/reference/textes/apportes/decret_1952_07_08_plafond_pensions_reseaux_secondaires.md", article: "article 1er", publie_le: 1952-07-15, lu_le: 2026-11-30,
+     citation: "Lorsque la pension calculée d'après les règles en vigueur et compte tenu du maximum prévu à l'alinéa précédent sera supérieure à 480.000 F, la part comprise : Entre 480.000 et 640.000 F ne sera comptée que pour moitié. Entre 640.000 et 880.000 F ne sera comptée que pour un tiers, Entre 880.000 et 1.200.000 F ne sera comptée que pour un quart. Il ne sera pas tenu compte de la part excédant 1.200.000 F. Ces dispositions s'appliqueront, en ce qui concerne la liquidation des droits, aux pensions concédées après le 31 janvier 1945, mais ne prendront effet qu'à partir du 1er janvier 1952."}
+  bornes:
+    liquidation.date_effet: [1952-01-01, 1954-01-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 ; l'écrêtement à 480 000, 640 000, 880 000 et 1 200 000 F, et
+      rien au-delà de 1 200 000 F, pour les pensions concédées après le 31 janvier 1945,
+      dispositions qui « ne prendront effet qu'à partir du 1er janvier 1952 »
+    conditions: >-
+      le décret, du 8 juillet 1952, vaut depuis le 1er janvier 1952 pour toute pension
+      concédée depuis le 1er février 1945 : celle qui a pris effet de 1945 à 1951 est
+      écrêtée à ces seuils pour ses arrérages de 1952, ce que la fiche, qui écrête à la
+      liquidation, ne porte pas
+    lecture: >-
+      le décret manque aux index de la DILA : lu au Journal officiel du 15 juillet 1952,
+      que l'ordre des numéros d'enregistrement fait trouver. Il abroge le décret
+      n° 49-1584 (article 2) ; ses seuils valent jusqu'à ceux du décret n° 55-1617, que
+      la fiche fait partir du 1er janvier 1954 (version ecretement_presume_de_1954)
+    parametres:
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [480000, 640000, 880000, 1200000], parts: [1/2, 1/3, 1/4, 0]}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 30 novembre 2026
+- id: ecretement_presume_de_1954
+  statut: supposee
+  hypothese: >-
+    le décret n° 55-1617 du 7 décembre 1955 imprime que ses seuils sont « applicables
+    pour compter du 1er janvier 1944 [sic] et quelle que soit la date de la concession
+    de la pension » : date impossible, puisque le décret relève des seuils fixés en 1949
+    puis en 1952. La fiche lit 1er janvier 1954, à un chiffre de l'imprimé, date de la
+    nouvelle liquidation des pensions concédées avant 1954 (loi n° 53-1327, article 12,
+    et décret n° 55-1513), que le relèvement accompagne
+  fiabilite: >-
+    moyenne : si la date voulue était le 1er janvier 1955, la pension de 1954 serait
+    écrêtée aux seuils du décret n° 52-821 (480 000 F et au-delà), plus bas que ceux du
+    décret n° 55-1617 (600 000 F et au-delà) ; les coefficients des salaires sont lus
+  textes:
+  - {id: JORFTEXT000000302931, reference: "décret n° 55-1617 du 7 décembre 1955, Journal officiel n° 292 du 11 décembre 1955, p. 12086, transcrit dans data/reference/textes/apportes/decret_1955_12_07_plafond_pensions_reseaux_secondaires.md", article: "article 1er (écrêtement)", publie_le: 1955-12-11, lu_le: 2026-11-29,
+     citation: "Lorsque la pension calculée d'après les règles fixées par la loi du 22 juillet 1922 modifiée, et compte tenu du maximum prévu à l'alinéa précédent, sera supérieure à 600.000 F, la part comprise : Entre 600.000 et 800.000 F ne sera comptée que pour moitié ; Entre 800.000 et 1.100.000 F ne sera comptée que pour un tiers ; Entre 1.100.000 et 1.500.000 F ne sera comptée que pour un quart. Il ne sera pas tenu compte de la part excédant 1.500.000 F. Les dispositions du présent article sont applicables pour compter du 1er janvier 1944 [sic : imprimé ainsi, vu à 500 points par pouce ; date probablement erronée, le décret relevant un plafond fixé en 1949 et 1952] et quelle que soit la date de la concession de la pension."}
+  - {id: JORFTEXT000000841677, reference: "arrêté du 11 avril 1957, Journal officiel n° 93 du 19 avril 1957, p. 4146-4147, transcrit dans data/reference/textes/apportes/arrete_1957_04_11_pensions_reseaux_secondaires.md", article: "article 3 (coefficients de majoration des salaires), colonne « Entrée en jouissance 1954 »", publie_le: 1957-04-19, lu_le: 2026-11-29,
+     citation: "Les salaires servant de base à la liquidation des pensions dont l'entrée en jouissance est postérieure au 31 décembre 1953 sont affectés des coefficients de majoration ci-après:"}
+  bornes:
+    liquidation.date_effet: [1954-01-01, 1955-01-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 sur les salaires majorés des coefficients de l'arrêté du 11
+      avril 1957 pour les entrées en jouissance de 1954 ; l'écrêtement à 600 000,
+      800 000, 1 100 000 et 1 500 000 F, et rien au-delà de 1 500 000 F (décret
+      n° 55-1617)
+    parametres:
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [600000, 800000, 1100000, 1500000], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1954-01-01']
+      cle: annee_salaire
+      valeur: coefficient
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: ecretement_de_1955
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000302931, reference: "décret n° 55-1617 du 7 décembre 1955, Journal officiel n° 292 du 11 décembre 1955, p. 12086, transcrit dans data/reference/textes/apportes/decret_1955_12_07_plafond_pensions_reseaux_secondaires.md", article: "article 1er (écrêtement)", publie_le: 1955-12-11, lu_le: 2026-11-29,
+     citation: "Lorsque la pension calculée d'après les règles fixées par la loi du 22 juillet 1922 modifiée, et compte tenu du maximum prévu à l'alinéa précédent, sera supérieure à 600.000 F, la part comprise : Entre 600.000 et 800.000 F ne sera comptée que pour moitié ; Entre 800.000 et 1.100.000 F ne sera comptée que pour un tiers ; Entre 1.100.000 et 1.500.000 F ne sera comptée que pour un quart. Il ne sera pas tenu compte de la part excédant 1.500.000 F. Les dispositions du présent article sont applicables pour compter du 1er janvier 1944 [sic : imprimé ainsi, vu à 500 points par pouce ; date probablement erronée, le décret relevant un plafond fixé en 1949 et 1952] et quelle que soit la date de la concession de la pension."}
+  - {id: JORFTEXT000000841677, reference: "arrêté du 11 avril 1957, Journal officiel n° 93 du 19 avril 1957, p. 4146-4147, transcrit dans data/reference/textes/apportes/arrete_1957_04_11_pensions_reseaux_secondaires.md", article: "article 3 (coefficients de majoration des salaires), colonne « Entrée en jouissance 1955 »", publie_le: 1957-04-19, lu_le: 2026-11-29,
+     citation: "Les salaires servant de base à la liquidation des pensions dont l'entrée en jouissance est postérieure au 31 décembre 1953 sont affectés des coefficients de majoration ci-après:"}
+  nee_de: JORFTEXT000000841677
+  bornes:
+    liquidation.date_effet: [1955-01-01, 1956-01-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 sur les salaires majorés des coefficients de l'arrêté du 11
+      avril 1957 pour les entrées en jouissance de 1955 ; l'écrêtement à 600 000,
+      800 000, 1 100 000 et 1 500 000 F, et rien au-delà de 1 500 000 F (décret
+      n° 55-1617)
+    conditions: >-
+      le décret n° 55-1617 du 7 décembre 1955 imprime que ses seuils sont « applicables
+      pour compter du 1er janvier 1944 [sic] et quelle que soit la date de la concession
+      de la pension » ; que la date voulue soit le 1er janvier 1954 ou le 1er janvier
+      1955, ces seuils valent pour les entrées en jouissance de 1955
+    parametres:
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [600000, 800000, 1100000, 1500000], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1955-01-01']
+      cle: annee_salaire
+      valeur: coefficient
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: ecretement_de_1956
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000302931, reference: "décret n° 55-1617 du 7 décembre 1955, Journal officiel n° 292 du 11 décembre 1955, p. 12086, transcrit dans data/reference/textes/apportes/decret_1955_12_07_plafond_pensions_reseaux_secondaires.md", article: "article 1er (écrêtement)", publie_le: 1955-12-11, lu_le: 2026-11-29,
+     citation: "Lorsque la pension calculée d'après les règles fixées par la loi du 22 juillet 1922 modifiée, et compte tenu du maximum prévu à l'alinéa précédent, sera supérieure à 600.000 F, la part comprise : Entre 600.000 et 800.000 F ne sera comptée que pour moitié ; Entre 800.000 et 1.100.000 F ne sera comptée que pour un tiers ; Entre 1.100.000 et 1.500.000 F ne sera comptée que pour un quart. Il ne sera pas tenu compte de la part excédant 1.500.000 F. Les dispositions du présent article sont applicables pour compter du 1er janvier 1944 [sic : imprimé ainsi, vu à 500 points par pouce ; date probablement erronée, le décret relevant un plafond fixé en 1949 et 1952] et quelle que soit la date de la concession de la pension."}
+  - {id: JORFTEXT000000841677, reference: "arrêté du 11 avril 1957, Journal officiel n° 93 du 19 avril 1957, p. 4146-4147, transcrit dans data/reference/textes/apportes/arrete_1957_04_11_pensions_reseaux_secondaires.md", article: "article 3 (coefficients de majoration des salaires), colonne « Entrée en jouissance 1956 »", publie_le: 1957-04-19, lu_le: 2026-11-29,
+     citation: "Les salaires servant de base à la liquidation des pensions dont l'entrée en jouissance est postérieure au 31 décembre 1953 sont affectés des coefficients de majoration ci-après:"}
+  nee_de: JORFTEXT000000841677
+  bornes:
+    liquidation.date_effet: [1956-01-01, 1957-01-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 sur les salaires majorés des coefficients de l'arrêté du 11
+      avril 1957 pour les entrées en jouissance de 1956 ; l'écrêtement à 600 000,
+      800 000, 1 100 000 et 1 500 000 F, et rien au-delà de 1 500 000 F (décret
+      n° 55-1617)
+    conditions: >-
+      le décret n° 55-1617 du 7 décembre 1955 imprime que ses seuils sont « applicables
+      pour compter du 1er janvier 1944 [sic] et quelle que soit la date de la concession
+      de la pension » ; que la date voulue soit le 1er janvier 1954 ou le 1er janvier
+      1955, ces seuils valent pour les entrées en jouissance de 1956
+    parametres:
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [600000, 800000, 1100000, 1500000], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1956-01-01']
+      cle: annee_salaire
+      valeur: coefficient
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: ecretement_de_1957
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000486514, reference: "décret n° 57-1174 du 22 octobre 1957, Journal officiel n° 247 du 23 octobre 1957, p. 10143, transcrit dans data/reference/textes/apportes/decret_1957_10_22_plafond_pensions_reseaux_secondaires.md", article: "article 1er (écrêtement)", publie_le: 1957-10-23, lu_le: 2026-11-29,
+     citation: "Lorsque la pension, calculée d'après les règles fixées par la loi du 22 juillet 1922 modifiée et compte tenu du maximum prévu à l'alinéa précédent, sera supérieure à 900.000 F, la part comprise : Entre 900.000 F et 1.200.000 F ne sera comptée que pour moitié ; Entre 1.200.000 F et 1.650.000 F ne sera comptée que pour un tiers ; Entre 1.650.000 F et 2.250.000 F ne sera comptée que pour un quart. Il ne sera pas tenu compte de la part excédant 2.250.000 F. Les dispositions du présent article sont applicables pour compter du 1er janvier 1957 et quelle que soit la date de la concession de la pension."}
+  - {id: JORFTEXT000000837860, reference: "arrêté du 22 octobre 1957, Journal officiel n° 248 du 24 octobre 1957, p. 10171-10172, transcrit dans data/reference/textes/apportes/arrete_1957_10_22_pensions_reseaux_secondaires.md", article: "article 1er (coefficients de majoration des salaires)", publie_le: 1957-10-24, lu_le: 2026-11-29,
+     citation: "Les salaires servant de base à la liquidation des pensions dont l'entrée en jouissance est postérieure au 31 décembre 1956 sont affectés des coefficients de majoration ci-après:"}
+  nee_de: JORFTEXT000000837860
+  bornes:
+    liquidation.date_effet: [1957-01-01, 1958-01-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 sur les salaires majorés des coefficients de l'arrêté du 22
+      octobre 1957 pour les entrées en jouissance de 1957 ; l'écrêtement à 900 000,
+      1 200 000, 1 650 000 et 2 250 000 F, et rien au-delà, que le décret n° 57-1174
+      rend « applicables pour compter du 1er janvier 1957 et quelle que soit la date de
+      la concession de la pension »
+    parametres:
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [900000, 1200000, 1650000, 2250000], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1957-01-01']
+      cle: annee_salaire
+      valeur: coefficient
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: ecretement_de_1958
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000486514, reference: "décret n° 57-1174 du 22 octobre 1957, Journal officiel n° 247 du 23 octobre 1957, p. 10143, transcrit dans data/reference/textes/apportes/decret_1957_10_22_plafond_pensions_reseaux_secondaires.md", article: "article 1er (écrêtement)", publie_le: 1957-10-23, lu_le: 2026-11-29,
+     citation: "Lorsque la pension, calculée d'après les règles fixées par la loi du 22 juillet 1922 modifiée et compte tenu du maximum prévu à l'alinéa précédent, sera supérieure à 900.000 F, la part comprise : Entre 900.000 F et 1.200.000 F ne sera comptée que pour moitié ; Entre 1.200.000 F et 1.650.000 F ne sera comptée que pour un tiers ; Entre 1.650.000 F et 2.250.000 F ne sera comptée que pour un quart. Il ne sera pas tenu compte de la part excédant 2.250.000 F. Les dispositions du présent article sont applicables pour compter du 1er janvier 1957 et quelle que soit la date de la concession de la pension."}
+  - {id: JORFTEXT000000619763, reference: "arrêté du 12 mai 1958, Journal officiel n° 115 du 18 mai 1958, p. 4755-4756, transcrit dans data/reference/textes/apportes/arrete_1958_05_12_pensions_reseaux_secondaires.md", article: "article 2 (coefficients de majoration des salaires)", publie_le: 1958-05-18, lu_le: 2026-11-29,
+     citation: "Compte tenu des dispositions de l'article 1er du présent arrêté, les salaires servant de base à la liquidation des pensions, dont l'entrée en jouissance est postérieure au 31 décembre 1957, sont affectés des coefficients de majorations ci-après:"}
+  nee_de: JORFTEXT000000619763
+  bornes:
+    liquidation.date_effet: [1958-01-01, 1959-01-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 sur les salaires majorés des coefficients de l'arrêté du 12 mai
+      1958 pour les entrées en jouissance de 1958 ; l'écrêtement à 900 000, 1 200 000,
+      1 650 000 et 2 250 000 F, et rien au-delà, que le décret n° 57-1174 rend
+      « applicables pour compter du 1er janvier 1957 et quelle que soit la date de la
+      concession de la pension »
+    parametres:
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [900000, 1200000, 1650000, 2250000], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1958-01-01']
+      cle: annee_salaire
+      valeur: coefficient
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: ecretement_de_1959
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000486514, reference: "décret n° 57-1174 du 22 octobre 1957, Journal officiel n° 247 du 23 octobre 1957, p. 10143, transcrit dans data/reference/textes/apportes/decret_1957_10_22_plafond_pensions_reseaux_secondaires.md", article: "article 1er (écrêtement)", publie_le: 1957-10-23, lu_le: 2026-11-29,
+     citation: "Lorsque la pension, calculée d'après les règles fixées par la loi du 22 juillet 1922 modifiée et compte tenu du maximum prévu à l'alinéa précédent, sera supérieure à 900.000 F, la part comprise : Entre 900.000 F et 1.200.000 F ne sera comptée que pour moitié ; Entre 1.200.000 F et 1.650.000 F ne sera comptée que pour un tiers ; Entre 1.650.000 F et 2.250.000 F ne sera comptée que pour un quart. Il ne sera pas tenu compte de la part excédant 2.250.000 F. Les dispositions du présent article sont applicables pour compter du 1er janvier 1957 et quelle que soit la date de la concession de la pension."}
+  - {id: JORFTEXT000000472100, reference: "arrêté du 17 avril 1959, Journal officiel n° 95 du 23 avril 1959, p. 4451, transcrit dans data/reference/textes/apportes/arrete_1959_04_17_pensions_reseaux_secondaires.md", article: "article 2 (coefficients de majoration des salaires)", publie_le: 1959-04-23, lu_le: 2026-11-29,
+     citation: "Compte tenu des dispositions de l'article 1er du présent arrêté, les salaires servant de base à la liquidation des pensions dont l'entrée en jouissance est postérieure au 31 décembre 1958 sont affectés des coefficients de majoration ci-après:"}
+  nee_de: JORFTEXT000000472100
+  bornes:
+    liquidation.date_effet: [1959-01-01, 1960-01-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 sur les salaires majorés des coefficients de l'arrêté du 17
+      avril 1959 pour les entrées en jouissance de 1959 ; l'écrêtement à 900 000,
+      1 200 000, 1 650 000 et 2 250 000 F, et rien au-delà, que le décret n° 57-1174
+      rend « applicables pour compter du 1er janvier 1957 et quelle que soit la date de
+      la concession de la pension »
+    parametres:
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [900000, 1200000, 1650000, 2250000], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1959-01-01']
+      cle: annee_salaire
+      valeur: coefficient
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: ecretement_de_1960
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000486514, reference: "décret n° 57-1174 du 22 octobre 1957, Journal officiel n° 247 du 23 octobre 1957, p. 10143, transcrit dans data/reference/textes/apportes/decret_1957_10_22_plafond_pensions_reseaux_secondaires.md", article: "article 1er (écrêtement)", publie_le: 1957-10-23, lu_le: 2026-11-29,
+     citation: "Lorsque la pension, calculée d'après les règles fixées par la loi du 22 juillet 1922 modifiée et compte tenu du maximum prévu à l'alinéa précédent, sera supérieure à 900.000 F, la part comprise : Entre 900.000 F et 1.200.000 F ne sera comptée que pour moitié ; Entre 1.200.000 F et 1.650.000 F ne sera comptée que pour un tiers ; Entre 1.650.000 F et 2.250.000 F ne sera comptée que pour un quart. Il ne sera pas tenu compte de la part excédant 2.250.000 F. Les dispositions du présent article sont applicables pour compter du 1er janvier 1957 et quelle que soit la date de la concession de la pension."}
+  - {id: JORFTEXT000000659580, reference: "arrêté du 1er avril 1960, Journal officiel n° 85 du 9 avril 1960, p. 3303-3304, transcrit dans data/reference/textes/apportes/arrete_1960_04_01_pensions_reseaux_secondaires.md", article: "article 2 (coefficients de majoration des salaires)", publie_le: 1960-04-09, lu_le: 2026-11-29,
+     citation: "Compte tenu des dispositions de l'article 1er du présent arrêté les salaires servant de base à la liquidation des pensions dont l'entrée en jouissance est postérieure au 31 décembre 1959 sont affectés des coefficients de majoration ci-après :"}
+  nee_de: JORFTEXT000000659580
+  bornes:
+    liquidation.date_effet: [1960-01-01, 1961-01-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 sur les salaires majorés des coefficients de l'arrêté du 1er
+      avril 1960 pour les entrées en jouissance de 1960 ; l'écrêtement à 9 000, 12 000,
+      16 500 et 22 500 NF (900 000 à 2 250 000 F), et rien au-delà, que le décret
+      n° 57-1174 rend « applicables pour compter du 1er janvier 1957 et quelle que soit
+      la date de la concession de la pension »
+    parametres:
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [9000, 12000, 16500, 22500], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1960-01-01']
+      cle: annee_salaire
+      valeur: coefficient
+  unites:
+    seuils: "en nouveaux francs depuis le 1er janvier 1960 : 900 000 F font 9 000 NF (ordonnance n° 58-1341 du 27 décembre 1958, cent francs pour un nouveau franc)"
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: ecretement_de_janvier_1961
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000486514, reference: "décret n° 57-1174 du 22 octobre 1957, Journal officiel n° 247 du 23 octobre 1957, p. 10143, transcrit dans data/reference/textes/apportes/decret_1957_10_22_plafond_pensions_reseaux_secondaires.md", article: "article 1er (écrêtement)", publie_le: 1957-10-23, lu_le: 2026-11-29,
+     citation: "Lorsque la pension, calculée d'après les règles fixées par la loi du 22 juillet 1922 modifiée et compte tenu du maximum prévu à l'alinéa précédent, sera supérieure à 900.000 F, la part comprise : Entre 900.000 F et 1.200.000 F ne sera comptée que pour moitié ; Entre 1.200.000 F et 1.650.000 F ne sera comptée que pour un tiers ; Entre 1.650.000 F et 2.250.000 F ne sera comptée que pour un quart. Il ne sera pas tenu compte de la part excédant 2.250.000 F. Les dispositions du présent article sont applicables pour compter du 1er janvier 1957 et quelle que soit la date de la concession de la pension."}
+  - {id: JORFTEXT000000839082, reference: "arrêté du 1er avril 1961, Journal officiel n° 85 du 11 avril 1961, p. 3515-3516, transcrit dans data/reference/textes/apportes/arrete_1961_04_01_pensions_reseaux_secondaires.md", article: "article 2 (coefficients de majoration des salaires)", publie_le: 1961-04-11, lu_le: 2026-11-29,
+     citation: "Compte tenu des dispositions de l'article 1er du présent arrêté, les salaires servant de base à la liquidation des pensions dont l'entrée en jouissance est postérieure au 31 décembre 1960 sont affectés des coefficients de majoration ci-après :"}
+  nee_de: JORFTEXT000000839082
+  bornes:
+    liquidation.date_effet: [1961-01-01, 1961-10-22]
+  contenu:
+    droit: >-
+      le calcul de 1943 sur les salaires majorés des coefficients de l'arrêté du 1er
+      avril 1961 pour les entrées en jouissance de 1961 ; l'écrêtement à 9 000, 12 000,
+      16 500 et 22 500 NF (900 000 à 2 250 000 F), et rien au-delà, que le décret
+      n° 57-1174 rend « applicables pour compter du 1er janvier 1957 et quelle que soit
+      la date de la concession de la pension »
+    parametres:
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [9000, 12000, 16500, 22500], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1961-01-01']
+      cle: annee_salaire
+      valeur: coefficient
+  unites:
+    seuils: "en nouveaux francs depuis le 1er janvier 1960 : 900 000 F font 9 000 NF (ordonnance n° 58-1341 du 27 décembre 1958, cent francs pour un nouveau franc)"
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: ecretement_d_octobre_1961
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000839082, reference: "arrêté du 1er avril 1961, Journal officiel n° 85 du 11 avril 1961, p. 3515-3516, transcrit dans data/reference/textes/apportes/arrete_1961_04_01_pensions_reseaux_secondaires.md", article: "article 2 (coefficients de majoration des salaires)", publie_le: 1961-04-11, lu_le: 2026-11-29,
+     citation: "Compte tenu des dispositions de l'article 1er du présent arrêté, les salaires servant de base à la liquidation des pensions dont l'entrée en jouissance est postérieure au 31 décembre 1960 sont affectés des coefficients de majoration ci-après :"}
+  - {id: JORFTEXT000000685300, reference: "décret n° 61-1141 du 16 octobre 1961, Journal officiel n° 248 du 21 octobre 1961, p. 9587, transcrit dans data/reference/textes/apportes/decret_1961_10_16_plafond_allocation_veuves_reseaux_secondaires.md", article: "article 1er (5° de l'article 13)", publie_le: 1961-10-21, lu_le: 2026-11-29,
+     citation: "« 5° Lorsque la pension calculée d'après les règles ci-dessus et compte tenu du maximum prévu au 4° du présent article est supérieure à 12.900 NF, la part comprise : « Entre 12.900 NF et 17.200 NF n'est comptée que pour moitié ; « Entre 17.200 NF et 23.600 NF n'est comptée que pour un tiers ; « Entre 23.600 NF et 32.300 NF n'est comptée que pour un quart. « Il n'est pas tenu compte de la part excédant 32.300 NF. « Les chiffres ainsi fixés peuvent être modifiés par les arrêtés prévus à l'article 1er du décret susvisé du 14 septembre 1954 complété par l'article 1er du décret n° 55-648 du 20 mai 1955 »."}
+  nee_de: JORFTEXT000000685300
+  bornes:
+    liquidation.date_effet: [1961-10-22, 1962-01-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 sur les salaires majorés des coefficients de l'arrêté du 1er
+      avril 1961 ; l'écrêtement à 12 900, 17 200, 23 600 et 32 300 NF, et rien au-delà
+      (décret n° 61-1141, qui récrit l'article 13, 5°, de la loi, et dont les chiffres
+      « peuvent être modifiés par les arrêtés » de révision), depuis le lendemain de sa
+      publication, faute de date d'effet
+    parametres:
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [12900, 17200, 23600, 32300], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1961-01-01']
+      cle: annee_salaire
+      valeur: coefficient
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: ecretement_de_1962
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000477097, reference: "arrêté du 27 novembre 1962, Journal officiel n° 291 du 11 décembre 1962, p. 12106, transcrit dans data/reference/textes/apportes/arrete_1962_11_27_ecretement_reseaux_secondaires.md", article: "articles 1er et 2 (écrêtement)", publie_le: 1962-12-11, lu_le: 2026-11-29,
+     citation: "« 5° Lorsque la pension, calculée d'après les règles ci-dessus et compte tenu du maximum prévu au 4° du présent article, est supérieure à 14.739 NF, la part comprise : « Entre 14.739 NF et 19.652 NF n'est comptée que pour moitié ; « Entre 19.652 NF et 26.965 NF n'est comptée que pour un tiers ; « Entre 26.965 NF et 36.805 NF [sic ; 36.905 NF à l'alinéa suivant] n'est comptée que pour un quart. « Il n'est pas tenu compte de la part excédant 36.905 NF ». Art. 2. — Le présent arrêté prendra effet du 1er janvier 1962."}
+  - {id: JORFTEXT000000619831, reference: "arrêté du 14 mai 1962, Journal officiel n° 122 du 23 mai 1962, p. 5031, transcrit dans data/reference/textes/apportes/arrete_1962_05_14_pensions_reseaux_secondaires.md", article: "article 2 (coefficients de majoration des salaires)", publie_le: 1962-05-23, lu_le: 2026-11-29,
+     citation: "Compte tenu des dispositions de l'article 1er du présent arrêté, les salaires servant de base à la liquidation des pensions dont l'entrée en jouissance est postérieure au 31 décembre 1961 sont affectés des coefficients de majorations ci-après :"}
+  nee_de: JORFTEXT000000477097
+  bornes:
+    liquidation.date_effet: [1962-01-01, 1963-01-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 sur les salaires majorés des coefficients de l'arrêté du 14 mai
+      1962 pour les entrées en jouissance de 1962 (article 2) ; l'écrêtement à 14 739,
+      19 652, 26 965 et 36 905 NF, et rien au-delà (arrêté du 27 novembre 1962, qui
+      prend effet du 1er janvier 1962 ; il imprime « 36.805 NF » pour la borne de la
+      tranche comptée pour un quart, « 36.905 NF » pour la part dont il n'est pas tenu
+      compte, que les seuils de 1961 et de 1963 confirment)
+    parametres:
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [14739, 19652, 26965, 36905], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1962-01-01']
+      cle: annee_salaire
+      valeur: coefficient
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: ecretement_de_1963
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000625452, reference: "arrêté du 10 mai 1963, Journal officiel n° 116 du 17 mai 1963, p. 4521, transcrit dans data/reference/textes/apportes/arrete_1963_05_10_pensions_reseaux_secondaires.md", article: "article 4 (écrêtement)", publie_le: 1963-05-17, lu_le: 2026-11-29,
+     citation: "« 5° Lorsque la pension calculée d'après les règles ci-dessus et compte tenu du maximum prévu au 4° du présent article est supérieure à 16.153 F, la part comprise : « Entre 16.153 F et 21.538 F n'est comptée que pour moitié ; « Entre 21.538 F et 29.553 F n'est comptée que pour un tiers ; « Entre 29.553 F et 40.447 F n'est comptée que pour un quart. « Il n'est pas tenu compte de la part excédant 40.447 F »."}
+  - {id: JORFTEXT000000625452, reference: "arrêté du 10 mai 1963, Journal officiel n° 116 du 17 mai 1963, p. 4521, transcrit dans data/reference/textes/apportes/arrete_1963_05_10_pensions_reseaux_secondaires.md", article: "article 2 (coefficients de majoration des salaires)", publie_le: 1963-05-17, lu_le: 2026-11-29,
+     citation: "Compte tenu des dispositions de l'article 1er du présent arrêté, les salaires servant de base à la liquidation des pensions dont l'entrée en jouissance est postérieure au 31 décembre 1962 sont affectés des coefficients de majorations ci-après :"}
+  nee_de: JORFTEXT000000625452
+  bornes:
+    liquidation.date_effet: [1963-01-01, 1964-01-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 sur les salaires majorés des coefficients de l'arrêté du 10 mai
+      1963 pour les entrées en jouissance de 1963 (article 2) ; l'écrêtement à 16 153,
+      21 538, 29 553 et 40 447 F, et rien au-delà (article 4)
+    parametres:
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [16153, 21538, 29553, 40447], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1963-01-01']
+      cle: annee_salaire
+      valeur: coefficient
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: ecretement_de_1964
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000621070, reference: "arrêté du 28 mai 1964, Journal officiel n° 129 du 4 juin 1964, p. 4779, transcrit dans data/reference/textes/apportes/arrete_1964_05_28_pensions_reseaux_secondaires.md", article: "article 4 (écrêtement)", publie_le: 1964-06-04, lu_le: 2026-11-29,
+     citation: "« 5° Lorsque la pension calculée d'après les règles ci-dessus, et compte tenu du maximum prévu au 4° du présent article, est supérieure à 18.188 F, la part comprise : « Entre 18.188 F et 24.251 F n'est comptée que pour moitié ; « Entre 24.251 F et 33.276 F n'est comptée que pour un tiers ; « Entre 33.276 F et 45.543 F n'est comptée que pour un quart. « Il n'est pas tenu compte de la part excédant 45.543 F. »"}
+  - {id: JORFTEXT000000621070, reference: "arrêté du 28 mai 1964, Journal officiel n° 129 du 4 juin 1964, p. 4779, transcrit dans data/reference/textes/apportes/arrete_1964_05_28_pensions_reseaux_secondaires.md", article: "article 2 (coefficients de majoration des salaires)", publie_le: 1964-06-04, lu_le: 2026-11-29,
+     citation: "Compte tenu des dispositions de l'article 1er du présent arrêté, les salaires servant de base à la liquidation des pensions dont l'entrée en jouissance est postérieure au 31 décembre 1963 sont affectés des coefficients de majoration ci-après :"}
+  nee_de: JORFTEXT000000621070
+  bornes:
+    liquidation.date_effet: [1964-01-01, 1965-01-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 sur les salaires majorés des coefficients de l'arrêté du 28 mai
+      1964 pour les entrées en jouissance de 1964 (article 2) ; l'écrêtement à 18 188,
+      24 251, 33 276 et 45 543 F, et rien au-delà (article 4)
+    parametres:
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [18188, 24251, 33276, 45543], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1964-01-01']
+      cle: annee_salaire
+      valeur: coefficient
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: ecretement_de_1965
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000819890, reference: "arrêté du 16 avril 1965, Journal officiel n° 103 du 4 mai 1965, p. 3462-3463, transcrit dans data/reference/textes/apportes/arrete_1965_04_16_pensions_reseaux_secondaires.md", article: "article 4 (écrêtement)", publie_le: 1965-05-04, lu_le: 2026-11-29,
+     citation: "« 5° Lorsque la pension calculée d'après les règles ci-dessus et compte tenu du maximum prévu au 4° du présent article est supérieure à 19.425 F la part comprise : « Entre 19.425 F et 25.900 F n'est comptée que pour moitié. « Entre 25.900 F et 35.539 F n'est comptée que pour un tiers. « Entre 35.539 F et 48.640 F n'est comptée que pour un quart. « Il n'est pas tenu compte de la part excédant 48.640 F. »"}
+  - {id: JORFTEXT000000819890, reference: "arrêté du 16 avril 1965, Journal officiel n° 103 du 4 mai 1965, p. 3462-3463, transcrit dans data/reference/textes/apportes/arrete_1965_04_16_pensions_reseaux_secondaires.md", article: "article 2 (coefficients de majoration des salaires)", publie_le: 1965-05-04, lu_le: 2026-11-29,
+     citation: "Compte tenu des dispositions de l'article 1er du présent arrêté, les salaires servant de base à la liquidation des pensions dont l'entrée en jouissance est postérieure au 31 décembre 1964 sont affectés des coefficients de majoration ci-après :"}
+  nee_de: JORFTEXT000000819890
+  bornes:
+    liquidation.date_effet: [1965-01-01, 1966-01-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 sur les salaires majorés des coefficients de l'arrêté du 16
+      avril 1965 pour les entrées en jouissance de 1965 (article 2) ; l'écrêtement à
+      19 425, 25 900, 35 539 et 48 640 F, et rien au-delà (article 4)
+    parametres:
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [19425, 25900, 35539, 48640], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1965-01-01']
+      cle: annee_salaire
+      valeur: coefficient
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: ecretement_de_1966
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000664146, reference: "arrêté du 20 avril 1966, Journal officiel n° 104 du 5 mai 1966, p. 3611-3612, transcrit dans data/reference/textes/apportes/arrete_1966_04_20_pensions_reseaux_secondaires.md", article: "article 4 (écrêtement)", publie_le: 1966-05-05, lu_le: 2026-11-29,
+     citation: "« 5° Lorsque la pension calculée d'après les règles ci-dessus et compte tenu du maximum prévu au 4° du présent article est supérieure à 20.707 F, la part comprise : « Entre 20.707 et 27.609 F n'est comptée que pour moitié ; « Entre 27.609 et 37.884 F n'est comptée que pour un tiers ; « Entre 37.884 et 51.850 F n'est comptée que pour un quart. « Il n'est pas tenu compte de la part excédant 51.850 F. »"}
+  - {id: JORFTEXT000000664146, reference: "arrêté du 20 avril 1966, Journal officiel n° 104 du 5 mai 1966, p. 3611-3612, transcrit dans data/reference/textes/apportes/arrete_1966_04_20_pensions_reseaux_secondaires.md", article: "article 2 (coefficients de majoration des salaires)", publie_le: 1966-05-05, lu_le: 2026-11-29,
+     citation: "Compte tenu des dispositions de l'article 1er du présent arrêté, les salaires servant de base à la liquidation des pensions dont l'entrée en jouissance est postérieure au 31 décembre 1965 sont affectés des coefficients de majorations ci-après :"}
+  nee_de: JORFTEXT000000664146
+  bornes:
+    liquidation.date_effet: [1966-01-01, 1967-01-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 sur les salaires majorés des coefficients de l'arrêté du 20
+      avril 1966 pour les entrées en jouissance de 1966 (article 2) ; l'écrêtement à
+      20 707, 27 609, 37 884 et 51 850 F, et rien au-delà (article 4)
+    parametres:
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [20707, 27609, 37884, 51850], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1966-01-01']
+      cle: annee_salaire
+      valeur: coefficient
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: ecretement_de_1967
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000443122, reference: "arrêté du 25 mai 1967, Journal officiel n° 132 du 8 juin 1967, p. 5684-5685, transcrit dans data/reference/textes/apportes/arrete_1967_05_25_pensions_reseaux_secondaires.md", article: "article 4 (écrêtement)", publie_le: 1967-06-08, lu_le: 2026-11-29,
+     citation: "« 5° Lorsque la pension calculée d'après les règles ci-dessus et compte tenu du maximum prévu au 4° du présent article est supérieure à 21.783 F, la part comprise : « Entre 21.783 F et 29.044 F n'est comptée que pour moitié ; « Entre 29.044 F et 39.853 F n'est comptée que pour un tiers ; « Entre 39.853 F et 54.546 F n'est comptée que pour un quart. « Il n'est pas tenu compte de la part excédant 54.546 F »."}
+  - {id: JORFTEXT000000443122, reference: "arrêté du 25 mai 1967, Journal officiel n° 132 du 8 juin 1967, p. 5684-5685, transcrit dans data/reference/textes/apportes/arrete_1967_05_25_pensions_reseaux_secondaires.md", article: "article 2 (coefficients de majoration des salaires)", publie_le: 1967-06-08, lu_le: 2026-11-29,
+     citation: "Compte tenu des dispositions de l'article 1er du présent arrêté, les salaires servant de base à la liquidation des pensions dont l'entrée en jouissance est postérieure au 31 décembre 1966 sont affectés des coefficients de majoration ci-après :"}
+  nee_de: JORFTEXT000000443122
+  bornes:
+    liquidation.date_effet: [1967-01-01, 1968-01-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 sur les salaires majorés des coefficients de l'arrêté du 25 mai
+      1967 pour les entrées en jouissance de 1967 (article 2) ; l'écrêtement à 21 783,
+      29 044, 39 853 et 54 546 F, et rien au-delà (article 4)
+    parametres:
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [21783, 29044, 39853, 54546], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1967-01-01']
+      cle: annee_salaire
+      valeur: coefficient
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: ecretement_de_1968
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000662952, reference: "arrêté du 2 mai 1968, Journal officiel n° 116 du 18 mai 1968, p. 4961, transcrit dans data/reference/textes/apportes/arrete_1968_05_02_pensions_reseaux_secondaires.md", article: "article 4 (écrêtement)", publie_le: 1968-05-18, lu_le: 2026-11-29,
+     citation: "« 5° Lorsque la pension calculée d'après les règles ci-dessus et compte tenu du maximum prévu au 4° du présent article est supérieure à 23.177 F la part comprise : « Entre 23.177 et 30.903 n'est comptée que pour moitié ; « Entre 30.903 et 42.404 n'est comptée que pour un tiers ; « Entre 42.404 et 58.037 n'est comptée que pour un quart. « Il n'est pas tenu compte de la part excédant 58.037 F. »"}
+  - {id: JORFTEXT000000662952, reference: "arrêté du 2 mai 1968, Journal officiel n° 116 du 18 mai 1968, p. 4961, transcrit dans data/reference/textes/apportes/arrete_1968_05_02_pensions_reseaux_secondaires.md", article: "article 2 (coefficients de majoration des salaires)", publie_le: 1968-05-18, lu_le: 2026-11-29,
+     citation: "Compte tenu des dispositions de l'article 1er du présent arrêté, les salaires servant de base à la liquidation des pensions dont l'entrée en jouissance est postérieure au 31 décembre 1967 sont affectés des coefficients de majoration ci-après :"}
+  nee_de: JORFTEXT000000662952
+  bornes:
+    liquidation.date_effet: [1968-01-01, 1969-01-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 sur les salaires majorés des coefficients de l'arrêté du 2 mai
+      1968 pour les entrées en jouissance de 1968 (article 2) ; l'écrêtement à 23 177,
+      30 903, 42 404 et 58 037 F, et rien au-delà (article 4)
+    parametres:
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [23177, 30903, 42404, 58037], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1968-01-01']
+      cle: annee_salaire
+      valeur: coefficient
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: ecretement_de_1969
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000482893, reference: "arrêté du 25 avril 1969, Journal officiel n° 118 du 21 mai 1969, p. 5061, transcrit dans data/reference/textes/apportes/arrete_1969_04_25_pensions_reseaux_secondaires.md", article: "article 4 (écrêtement)", publie_le: 1969-05-21, lu_le: 2026-11-29,
+     citation: "« 5° Lorsque la pension calculée d'après les règles ci-dessus et compte tenu du maximum prévu au 4° du présent article est supérieure à 25.402 F, la part comprise : « Entre 25.402 et 33.870 n'est comptée que pour moitié ; « Entre 33.870 et 46.475 n'est comptée que pour un tiers ; « Entre 46.475 et 63.609 n'est comptée que pour un quart. « Il n'est pas tenu compte de la part excédant 63.609 F. »"}
+  - {id: JORFTEXT000000482893, reference: "arrêté du 25 avril 1969, Journal officiel n° 118 du 21 mai 1969, p. 5061, transcrit dans data/reference/textes/apportes/arrete_1969_04_25_pensions_reseaux_secondaires.md", article: "article 2 (coefficients de majoration des salaires)", publie_le: 1969-05-21, lu_le: 2026-11-29,
+     citation: "Compte tenu des dispositions de l'article 1er du présent arrêté, les salaires servant de base à la liquidation des pensions dont l'entrée en jouissance est postérieure au 31 décembre 1968 sont affectés des coefficients de majoration ci-après :"}
+  nee_de: JORFTEXT000000482893
+  bornes:
+    liquidation.date_effet: [1969-01-01, 1970-01-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 sur les salaires majorés des coefficients de l'arrêté du 25
+      avril 1969 pour les entrées en jouissance de 1969 (article 2) ; le tableau n'a pas
+      de ligne pour les salaires de 1968, que la fiche compte pour 1, comme les tableaux
+      des autres années les portent ; l'écrêtement à 25 402, 33 870, 46 475 et 63 609 F,
+      et rien au-delà (article 4)
+    parametres:
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [25402, 33870, 46475, 63609], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1969-01-01']
+      cle: annee_salaire
+      valeur: coefficient
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: ecretement_de_1970
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000632871, reference: "arrêté du 20 mai 1970, Journal officiel n° 130 du 6 juin 1970, p. 5269, transcrit dans data/reference/textes/apportes/arrete_1970_05_20_pensions_reseaux_secondaires.md", article: "article 4 (écrêtement)", publie_le: 1970-06-06, lu_le: 2026-11-29,
+     citation: "« 5° Lorsque la pension, calculée d'après les règles ci-dessus et compte tenu du maximum prévu au 4° du présent article, est supérieure à 28.145 F, la part comprise : « Entre 28.145 F et 37.528 F n'est comptée que pour moitié ; « Entre 37.528 F et 51.494 F n'est comptée que pour un tiers ; « Entre 51.494 F et 70.479 F n'est comptée que pour un quart. « Il n'est pas tenu compte de la part excédant 70.479 F. »"}
+  - {id: JORFTEXT000000632871, reference: "arrêté du 20 mai 1970, Journal officiel n° 130 du 6 juin 1970, p. 5269, transcrit dans data/reference/textes/apportes/arrete_1970_05_20_pensions_reseaux_secondaires.md", article: "article 2 (coefficients de majoration des salaires)", publie_le: 1970-06-06, lu_le: 2026-11-29,
+     citation: "Compte tenu des dispositions de l'article 1er du présent arrêté, les salaires servant de base à la liquidation des pensions dont l'entrée en jouissance est postérieure au 31 décembre 1969 sont affectés des coefficients de majoration ci-après :"}
+  nee_de: JORFTEXT000000632871
+  bornes:
+    liquidation.date_effet: [1970-01-01, 1971-01-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 sur les salaires majorés des coefficients de l'arrêté du 20 mai
+      1970 pour les entrées en jouissance de 1970 (article 2) ; le tableau n'a pas de
+      ligne pour les salaires de 1969, que la fiche compte pour 1, comme les tableaux
+      des autres années les portent ; l'écrêtement à 28 145, 37 528, 51 494 et 70 479 F,
+      et rien au-delà (article 4)
+    parametres:
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [28145, 37528, 51494, 70479], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1970-01-01']
+      cle: annee_salaire
+      valeur: coefficient
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: ecretement_de_1971
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000284069, reference: "arrêté du 28 mai 1971, Journal officiel n° 151 du 1er juillet 1971, p. 6382-6383, transcrit dans data/reference/textes/apportes/arrete_1971_05_28_pensions_reseaux_secondaires.md", article: "article 4 (écrêtement)", publie_le: 1971-07-01, lu_le: 2026-11-29,
+     citation: "« 5° Lorsque la pension, calculée d'après les règles ci-dessus et compte tenu du maximum prévu au 4° du présent article, est supérieure à 31.016 F, la part comprise : « Entre 31.016 F et 41.356 F n'est comptée que pour moitié ; « Entre 41.356 F et 56.746 F n'est comptée que pour un tiers ; « Entre 56.746 F et 77.668 F n'est comptée que pour un quart ; « Il n'est pas tenu compte de la part excédant 77.668 F. »"}
+  - {id: JORFTEXT000000284069, reference: "arrêté du 28 mai 1971, Journal officiel n° 151 du 1er juillet 1971, p. 6382-6383, transcrit dans data/reference/textes/apportes/arrete_1971_05_28_pensions_reseaux_secondaires.md", article: "article 2 (coefficients de majoration des salaires)", publie_le: 1971-07-01, lu_le: 2026-11-29,
+     citation: "Compte tenu des dispositions de l'article 1er du présent arrêté, les salaires servant de base à la liquidation des pensions dont l'entrée en jouissance est postérieure au 31 décembre 1970 sont affectés des coefficients de majoration ci-après :"}
+  nee_de: JORFTEXT000000284069
+  bornes:
+    liquidation.date_effet: [1971-01-01, 1972-01-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 sur les salaires majorés des coefficients de l'arrêté du 28 mai
+      1971 pour les entrées en jouissance de 1971 (article 2) ; le tableau n'a pas de
+      ligne pour les salaires de 1970, que la fiche compte pour 1, comme les tableaux
+      des autres années les portent ; l'écrêtement à 31 016, 41 356, 56 746 et 77 668 F,
+      et rien au-delà (article 4)
+    parametres:
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [31016, 41356, 56746, 77668], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1971-01-01']
+      cle: annee_salaire
+      valeur: coefficient
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: ecretement_de_1972
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000832820, reference: "arrêté du 2 mai 1972, Journal officiel n° 121 du 25 mai 1972, p. 5265-5266, transcrit dans data/reference/textes/apportes/arrete_1972_05_02_pensions_reseaux_secondaires.md", article: "article 4 (écrêtement)", publie_le: 1972-05-25, lu_le: 2026-11-29,
+     citation: "« 5° Lorsque la pension, calculée d'après les règles ci-dessus et compte tenu du maximum prévu au 4° du présent article, est supérieure à 34.831, la part comprise : « Entre 34.831 F et 46.443 F n'est comptée que pour moitié ; « Entre 46.443 F et 63.726 F n'est comptée que pour un tiers ; « Entre 63.726 F et 87.221 F n'est comptée que pour un quart. « Il n'est pas tenu compte de la part excédant 87.221 F. »"}
+  - {id: JORFTEXT000000832820, reference: "arrêté du 2 mai 1972, Journal officiel n° 121 du 25 mai 1972, p. 5265-5266, transcrit dans data/reference/textes/apportes/arrete_1972_05_02_pensions_reseaux_secondaires.md", article: "article 2 (coefficients de majoration des salaires)", publie_le: 1972-05-25, lu_le: 2026-11-29,
+     citation: "Compte tenu des dispositions de l'article 1er du présent arrêté, les salaires servant de base à la liquidation des pensions dont l'entrée en jouissance est postérieure au 31 décembre 1971 sont affectés des coefficients de majoration ci-après :"}
+  nee_de: JORFTEXT000000832820
+  bornes:
+    liquidation.date_effet: [1972-01-01, 1973-01-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 sur les salaires majorés des coefficients de l'arrêté du 2 mai
+      1972 pour les entrées en jouissance de 1972 (article 2) ; l'écrêtement à 34 831,
+      46 443, 63 726 et 87 221 F, et rien au-delà (article 4)
+    parametres:
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [34831, 46443, 63726, 87221], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1972-01-01']
+      cle: annee_salaire
+      valeur: coefficient
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: ecretement_de_1973
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000452695, reference: "arrêté du 27 mars 1973, Journal officiel n° 92 du 18 avril 1973, p. 4574, transcrit dans data/reference/textes/apportes/arrete_1973_03_27_pensions_reseaux_secondaires.md", article: "article 4 (écrêtement)", publie_le: 1973-04-18, lu_le: 2026-11-29,
+     citation: "« 5° Lorsque la pension, calculée d'après les règles ci-dessus et compte tenu du maximum prévu au 4° du présent article, est supérieure à 39.185 F, la part comprise : « Entre 39.185 F et 52.248 F n'est comptée que pour moitié ; « Entre 52.248 F et 71.692 F n'est comptée que pour un tiers ; « Entre 71.692 F et 98.124 F n'est comptée que pour un quart. « Il n'est pas tenu compte de la part excédant 98.124 F. »"}
+  - {id: JORFTEXT000000452695, reference: "arrêté du 27 mars 1973, Journal officiel n° 92 du 18 avril 1973, p. 4574, transcrit dans data/reference/textes/apportes/arrete_1973_03_27_pensions_reseaux_secondaires.md", article: "article 2 (coefficients de majoration des salaires)", publie_le: 1973-04-18, lu_le: 2026-11-29,
+     citation: "Compte tenu des dispositions de l'article 1er du présent arrêté, les salaires servant de base à la liquidation des pensions dont l'entrée en jouissance est postérieure au 31 décembre 1972 sont affectés des coefficients de majoration ci-après :"}
+  nee_de: JORFTEXT000000452695
+  bornes:
+    liquidation.date_effet: [1973-01-01, 1974-01-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 sur les salaires majorés des coefficients de l'arrêté du 27 mars
+      1973 pour les entrées en jouissance de 1973 (article 2) ; l'écrêtement à 39 185,
+      52 248, 71 692 et 98 124 F, et rien au-delà (article 4)
+    parametres:
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [39185, 52248, 71692, 98124], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1973-01-01']
+      cle: annee_salaire
+      valeur: coefficient
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: ecretement_de_1974
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000833941, reference: "arrêté du 22 avril 1974, Journal officiel n° 107 du 5 mai 1974, p. 4803-4804, transcrit dans data/reference/textes/apportes/arrete_1974_04_22_pensions_reseaux_secondaires.md", article: "article 4 (écrêtement)", publie_le: 1974-05-05, lu_le: 2026-11-29,
+     citation: "« 5° Lorsque la pension, calculée d'après les règles ci-dessus et compte tenu du maximum prévu au 4° du présent article, est supérieure à 43 966 F, la part comprise : « Entre 43 966 F et 58 622 F n'est comptée que pour moitié ; « Entre 58 622 F et 80 438 F n'est comptée que pour un tiers ; « Entre 80 438 F et 110 095 F n'est comptée que pour un quart. « Il n'est pas tenu compte de la part excédant 110 095 F. »"}
+  - {id: JORFTEXT000000833941, reference: "arrêté du 22 avril 1974, Journal officiel n° 107 du 5 mai 1974, p. 4803-4804, transcrit dans data/reference/textes/apportes/arrete_1974_04_22_pensions_reseaux_secondaires.md", article: "article 2 (coefficients de majoration des salaires)", publie_le: 1974-05-05, lu_le: 2026-11-29,
+     citation: "Compte tenu des dispositions de l'article 1er du présent arrêté, les salaires servant de base à la liquidation des pensions dont l'entrée en jouissance est postérieure au 31 décembre 1973 sont affectés des coefficients de majoration ci-après :"}
+  nee_de: JORFTEXT000000833941
+  bornes:
+    liquidation.date_effet: [1974-01-01, 1975-01-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 sur les salaires majorés des coefficients de l'arrêté du 22
+      avril 1974 pour les entrées en jouissance de 1974 (article 2) ; l'écrêtement à
+      43 966, 58 622, 80 438 et 110 095 F, et rien au-delà (article 4)
+    parametres:
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [43966, 58622, 80438, 110095], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1974-01-01']
+      cle: annee_salaire
+      valeur: coefficient
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: ecretement_de_1975
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000643633, reference: "arrêté du 21 avril 1975, Journal officiel n° 108 du 10 mai 1975, p. 4738, transcrit dans data/reference/textes/apportes/arrete_1975_04_21_pensions_reseaux_secondaires.md", article: "article 4 (écrêtement)", publie_le: 1975-05-10, lu_le: 2026-11-29,
+     citation: "« 5° Lorsque la pension, calculée d'après les règles ci-dessus et compte tenu du maximum prévu au 4° du présent article, est supérieure à 50 869 F, la part comprise entre : « 50 869 F et 67 826 F n'est comptée que pour moitié ; « 67 826 F et 93 067 F n'est comptée que pour un tiers ; « 93 067 F et 127 380 F n'est comptée que pour un quart. « Il n'est pas tenu compte de la part excédant 127 380 F. »"}
+  - {id: JORFTEXT000000643633, reference: "arrêté du 21 avril 1975, Journal officiel n° 108 du 10 mai 1975, p. 4738, transcrit dans data/reference/textes/apportes/arrete_1975_04_21_pensions_reseaux_secondaires.md", article: "article 2 (coefficients de majoration des salaires)", publie_le: 1975-05-10, lu_le: 2026-11-29,
+     citation: "Compte tenu des dispositions de l'article 1er du présent arrêté, les salaires servant de base à la liquidation des pensions dont l'entrée en jouissance est postérieure au 31 décembre 1974 sont affectés des coefficients de majoration ci-après :"}
+  nee_de: JORFTEXT000000643633
+  bornes:
+    liquidation.date_effet: [1975-01-01, 1976-01-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 sur les salaires majorés des coefficients de l'arrêté du 21
+      avril 1975 pour les entrées en jouissance de 1975 (article 2) ; l'écrêtement à
+      50 869, 67 826, 93 067 et 127 380 F, et rien au-delà (article 4)
+    parametres:
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [50869, 67826, 93067, 127380], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1975-01-01']
+      cle: annee_salaire
+      valeur: coefficient
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: ecretement_de_1976
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000293256, reference: "arrêté du 12 avril 1976, Journal officiel n° 119 du 21 mai 1976, p. 3032, transcrit dans data/reference/textes/apportes/arrete_1976_04_12_pensions_reseaux_secondaires.md", article: "article 4 (écrêtement)", publie_le: 1976-05-21, lu_le: 2026-11-29,
+     citation: "« 5° Lorsque la pension, calculée d'après les règles ci-dessus et compte tenu du maximum prévu au 4° du présent article, est supérieure à 60 890 F, la part comprise : « Entre 60 890 F et 81 188 F n'est comptée que pour moitié ; « Entre 81 188 F et 111 401 F n'est comptée que pour un tiers ; « Entre 111 401 F et 152 474 F n'est comptée que pour un quart. « Il n'est pas tenu compte de la part excédant 152 474 F. »"}
+  - {id: JORFTEXT000000293256, reference: "arrêté du 12 avril 1976, Journal officiel n° 119 du 21 mai 1976, p. 3032, transcrit dans data/reference/textes/apportes/arrete_1976_04_12_pensions_reseaux_secondaires.md", article: "article 2 (coefficients de majoration des salaires)", publie_le: 1976-05-21, lu_le: 2026-11-29,
+     citation: "Compte tenu des dispositions de l'article 1er du présent arrêté, les salaires servant de base à la liquidation des pensions dont l'entrée en jouissance est postérieure au 31 décembre 1975 sont affectés des coefficients de majoration ci-après :"}
+  nee_de: JORFTEXT000000293256
+  bornes:
+    liquidation.date_effet: [1976-01-01, 1977-01-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 sur les salaires majorés des coefficients de l'arrêté du 12
+      avril 1976 pour les entrées en jouissance de 1976 (article 2) ; l'écrêtement à
+      60 890, 81 188, 111 401 et 152 474 F, et rien au-delà (article 4)
+    parametres:
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [60890, 81188, 111401, 152474], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1976-01-01']
+      cle: annee_salaire
+      valeur: coefficient
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: ecretement_de_1977
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000312497, reference: "arrêté du 28 mars 1977, Journal officiel n° 89 du 16 avril 1977, p. 2240, transcrit dans data/reference/textes/apportes/arrete_1977_03_28_pensions_reseaux_secondaires.md", article: "article 4 (écrêtement)", publie_le: 1977-04-16, lu_le: 2026-11-29,
+     citation: "« 5° Lorsque la pension, calculée d'après les règles ci-dessus et compte tenu du maximum prévu au 4° du présent article, est supérieure à 70 511 F, la part comprise : « Entre 70 511 F et 94 016 F n'est comptée que pour moitié ; « Entre 94 016 F et 129 002 F n'est comptée que pour un tiers ; « Entre 129 002 F et 176 565 F n'est comptée que pour un quart. « Il n'est pas tenu compte de la part excédant 176 565 F. »"}
+  - {id: JORFTEXT000000312497, reference: "arrêté du 28 mars 1977, Journal officiel n° 89 du 16 avril 1977, p. 2240, transcrit dans data/reference/textes/apportes/arrete_1977_03_28_pensions_reseaux_secondaires.md", article: "article 2 (coefficients de majoration des salaires)", publie_le: 1977-04-16, lu_le: 2026-11-29,
+     citation: "Compte tenu des dispositions de l'article 1er du présent arrêté, les salaires servant de base à la liquidation des pensions dont l'entrée en jouissance est postérieure au 31 décembre 1976 sont affectés des coefficients de majoration ci-après :"}
+  nee_de: JORFTEXT000000312497
+  bornes:
+    liquidation.date_effet: [1977-01-01, 1978-01-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 sur les salaires majorés des coefficients de l'arrêté du 28 mars
+      1977 pour les entrées en jouissance de 1977 (article 2) ; l'écrêtement à 70 511,
+      94 016, 129 002 et 176 565 F, et rien au-delà (article 4)
+    parametres:
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [70511, 94016, 129002, 176565], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1977-01-01']
+      cle: annee_salaire
+      valeur: coefficient
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: ecretement_de_1978
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000327405, reference: "arrêté du 14 mars 1978, Journal officiel n° 89 du 15 avril 1978, numéro complémentaire, p. 3231, transcrit dans data/reference/textes/apportes/arrete_1978_03_14_pensions_reseaux_secondaires.md", article: "article 4 (écrêtement)", publie_le: 1978-04-15, lu_le: 2026-11-29,
+     citation: "« 5° Lorsque la pension, calculée d'après les règles ci-dessus et compte tenu du maximum prévu au 4° du présent article, est supérieure à 80 100 F, la part comprise entre : « 80 100 F et 106 802 F n'est comptée que pour moitié ; « 106 802 F et 146 546 F n'est comptée que pour un tiers ; « 146 546 F et 200 578 F n'est comptée que pour un quart ; « Il n'est pas tenu compte de la part excédant 200 578 F. »"}
+  - {id: JORFTEXT000000327405, reference: "arrêté du 14 mars 1978, Journal officiel n° 89 du 15 avril 1978, numéro complémentaire, p. 3231, transcrit dans data/reference/textes/apportes/arrete_1978_03_14_pensions_reseaux_secondaires.md", article: "article 2 (coefficients de majoration des salaires)", publie_le: 1978-04-15, lu_le: 2026-11-29,
+     citation: "Compte tenu des dispositions de l'article 1er du présent arrêté, les salaires servant de base à la liquidation des pensions dont l'entrée en jouissance est postérieure au 31 décembre 1977 sont affectés des coefficients de majoration ci-après :"}
+  nee_de: JORFTEXT000000327405
+  bornes:
+    liquidation.date_effet: [1978-01-01, 1979-01-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 sur les salaires majorés des coefficients de l'arrêté du 14 mars
+      1978 pour les entrées en jouissance de 1978 (article 2) ; l'écrêtement à 80 100,
+      106 802, 146 546 et 200 578 F, et rien au-delà (article 4)
+    parametres:
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [80100, 106802, 146546, 200578], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1978-01-01']
+      cle: annee_salaire
+      valeur: coefficient
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: ecretement_de_1979
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000860498, reference: "arrêté du 3 avril 1979, Journal officiel n° 100 du 29 avril 1979, p. 999-1000, transcrit dans data/reference/textes/apportes/arrete_1979_04_03_pensions_reseaux_secondaires.md", article: "article 4 (écrêtement)", publie_le: 1979-04-29, lu_le: 2026-11-29,
+     citation: "« 5° Lorsque la pension, calculée d'après les règles ci-dessus et compte tenu du maximum prévu au 4° du présent article, est supérieure à 92 275 F, la part comprise : « De 92 275 F à 123 036 F n'est comptée que pour moitié ; « De 123 036 F à 168 821 F n'est comptée que pour un tiers ; « De 168 821 F à 231 066 F n'est comptée que pour un quart. « Il n'est pas tenu compte de la part excédant 231 066 F. »"}
+  - {id: JORFTEXT000000860498, reference: "arrêté du 3 avril 1979, Journal officiel n° 100 du 29 avril 1979, p. 999-1000, transcrit dans data/reference/textes/apportes/arrete_1979_04_03_pensions_reseaux_secondaires.md", article: "article 2 (coefficients de majoration des salaires)", publie_le: 1979-04-29, lu_le: 2026-11-29,
+     citation: "Compte tenu des dispositions de l'article 1er du présent arrêté, les salaires servant de base à la liquidation des pensions dont l'entrée en jouissance est postérieure au 31 décembre 1978 sont affectés des coefficients de majoration ci-après :"}
+  nee_de: JORFTEXT000000860498
+  bornes:
+    liquidation.date_effet: [1979-01-01, 1980-01-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 sur les salaires majorés des coefficients de l'arrêté du 3 avril
+      1979 pour les entrées en jouissance de 1979 (article 2) ; l'écrêtement à 92 275,
+      123 036, 168 821 et 231 066 F, et rien au-delà (article 4)
+    parametres:
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [92275, 123036, 168821, 231066], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1979-01-01']
+      cle: annee_salaire
+      valeur: coefficient
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: ecretement_de_1980
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000311349, reference: "arrêté du 5 mai 1980, Journal officiel n° 121 du 24 mai 1980, numéro complémentaire, p. 4606-4607, transcrit dans data/reference/textes/apportes/arrete_1980_05_05_pensions_reseaux_secondaires.md", article: "article 4 (écrêtement)", publie_le: 1980-05-24, lu_le: 2026-11-29,
+     citation: "« 5° Lorsque la pension, calculée d'après les règles ci-dessus et compte tenu du maximum prévu au 4° du présent article, est supérieure à 104 271 F, la part comprise : « De 104 271 F à 139 031 F n'est comptée que pour moitié ; « De 139 031 F à 190 768 F n'est comptée que pour un tiers ; « De 190 768 F à 261 105 F n'est comptée que pour un quart. « Il n'est pas tenu compte de la part excédant 261 105 F. »"}
+  - {id: JORFTEXT000000311349, reference: "arrêté du 5 mai 1980, Journal officiel n° 121 du 24 mai 1980, numéro complémentaire, p. 4606-4607, transcrit dans data/reference/textes/apportes/arrete_1980_05_05_pensions_reseaux_secondaires.md", article: "article 2 (coefficients de majoration des salaires)", publie_le: 1980-05-24, lu_le: 2026-11-29,
+     citation: "Compte tenu des dispositions de l'article 1er du présent arrêté, les salaires servant de base à la liquidation des pensions dont l'entrée en jouissance est postérieure au 31 décembre 1979 sont affectés des coefficients de majoration ci-après :"}
+  nee_de: JORFTEXT000000311349
+  bornes:
+    liquidation.date_effet: [1980-01-01, 1981-01-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 sur les salaires majorés des coefficients de l'arrêté du 5 mai
+      1980 pour les entrées en jouissance de 1980 (article 2) ; l'écrêtement à 104 271,
+      139 031, 190 768 et 261 105 F, et rien au-delà (article 4)
+    parametres:
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [104271, 139031, 190768, 261105], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1980-01-01']
+      cle: annee_salaire
+      valeur: coefficient
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: ecretement_de_1981
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000677003, reference: "arrêté du 22 avril 1981, Journal officiel n° 117 du 19 mai 1981, numéro complémentaire, p. 4808-4809, transcrit dans data/reference/textes/apportes/arrete_1981_04_22_pensions_reseaux_secondaires.md", article: "article 4 (écrêtement)", publie_le: 1981-05-19, lu_le: 2026-11-29,
+     citation: "« 5° Lorsque la pension, calculée d'après les règles ci-dessus et compte tenu du maximum prévu au 4° du présent article, est supérieure à 119 703 F, la part comprise : « De 119 703 F à 159 608 F n'est comptée que pour moitié ; « De 159 608 F à 219 002 F n'est comptée que pour un tiers ; « De 219 002 F à 299 749 F n'est comptée que pour un quart. « Il n'est pas tenu compte de la part excédant 299 749 F. »"}
+  - {id: JORFTEXT000000677003, reference: "arrêté du 22 avril 1981, Journal officiel n° 117 du 19 mai 1981, numéro complémentaire, p. 4808-4809, transcrit dans data/reference/textes/apportes/arrete_1981_04_22_pensions_reseaux_secondaires.md", article: "article 2 (coefficients de majoration des salaires)", publie_le: 1981-05-19, lu_le: 2026-11-29,
+     citation: "Compte tenu des dispositions de l'article 1er du précédent [sic] arrêté, les salaires servant de base à la liquidation des pensions dont l'entrée en jouissance est postérieure au 31 décembre 1980 sont affectés des coefficients de majoration ci-après :"}
+  nee_de: JORFTEXT000000677003
+  bornes:
+    liquidation.date_effet: [1981-01-01, 1982-01-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 sur les salaires majorés des coefficients de l'arrêté du 22
+      avril 1981 pour les entrées en jouissance de 1981 (article 2) ; l'écrêtement à
+      119 703, 159 608, 219 002 et 299 749 F, et rien au-delà (article 4)
+    parametres:
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [119703, 159608, 219002, 299749], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1981-01-01']
+      cle: annee_salaire
+      valeur: coefficient
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: ecretement_de_1982
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000859733, reference: "arrêté du 19 mai 1982, Journal officiel n° 135 du 12 juin 1982, numéro complémentaire, p. 5521-5522, transcrit dans data/reference/textes/apportes/arrete_1982_05_19_pensions_reseaux_secondaires.md", article: "article 4 (écrêtement)", publie_le: 1982-06-12, lu_le: 2026-11-29,
+     citation: "« 5° Lorsque la pension, calculée d'après les règles ci-dessus et compte tenu du maximum prévu au 4° du présent article, est supérieure à 138 018 F, la part comprise : De 138 018 F à 184 028 F n'est comptée que pour moitié ; De 184 028 F à 252 509 F n'est comptée que pour un tiers ; De 252 509 F à 345 611 F n'est comptée que pour un quart. Il n'est pas tenu compte de la part excédant 345 611 F."}
+  - {id: JORFTEXT000000859733, reference: "arrêté du 19 mai 1982, Journal officiel n° 135 du 12 juin 1982, numéro complémentaire, p. 5521-5522, transcrit dans data/reference/textes/apportes/arrete_1982_05_19_pensions_reseaux_secondaires.md", article: "article 2 (coefficients de majoration des salaires)", publie_le: 1982-06-12, lu_le: 2026-11-29,
+     citation: "Compte tenu des dispositions de l'article 1er du précédent [sic] arrêté, les salaires servant de base à la liquidation des pensions dont l'entrée en jouissance est postérieure au 31 décembre 1981 sont affectés des coefficients de majoration ci-après :"}
+  nee_de: JORFTEXT000000859733
+  bornes:
+    liquidation.date_effet: [1982-01-01, 1983-01-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 sur les salaires majorés des coefficients de l'arrêté du 19 mai
+      1982 pour les entrées en jouissance de 1982 (article 2) ; l'écrêtement à 138 018,
+      184 028, 252 509 et 345 611 F, et rien au-delà (article 4)
+    parametres:
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [138018, 184028, 252509, 345611], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1982-01-01']
+      cle: annee_salaire
+      valeur: coefficient
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: ecretement_de_1983
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000472905, reference: "arrêté du 13 septembre 1983, Journal officiel n° 221 du 23 septembre 1983, numéro complémentaire, p. 8721-8722, transcrit dans data/reference/textes/apportes/arrete_1983_09_13_pensions_reseaux_secondaires.md", article: "article 4 (écrêtement)", publie_le: 1983-09-23, lu_le: 2026-11-29,
+     citation: "« 5° Lorsque la pension, calculée d'après les règles ci-dessus et compte tenu du maximum prévu au 4° du présent article, est supérieure à 153 476 F, la part comprise : « De 153 476 F à 204 639 F n'est comptée que pour moitié ; « De 204 639 F à 280 790 F n'est comptée que pour un tiers ; « De 280 790 F à 384 319 F n'est comptée que pour un quart. « Il n'est pas tenu compte de la part excédant 384 319 F. »"}
+  - {id: JORFTEXT000000472905, reference: "arrêté du 13 septembre 1983, Journal officiel n° 221 du 23 septembre 1983, numéro complémentaire, p. 8721-8722, transcrit dans data/reference/textes/apportes/arrete_1983_09_13_pensions_reseaux_secondaires.md", article: "article 2 (coefficients de majoration des salaires)", publie_le: 1983-09-23, lu_le: 2026-11-29,
+     citation: "Compte tenu des dispositions de l'article 1er du précédent [sic] arrêté, les salaires servant de base à la liquidation des pensions dont l'entrée en jouissance est postérieure au 31 décembre 1982 sont affectés des coefficients de majoration ci-après :"}
+  nee_de: JORFTEXT000000472905
+  bornes:
+    liquidation.date_effet: [1983-01-01, 1984-01-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 sur les salaires majorés des coefficients de l'arrêté du 13
+      septembre 1983 pour les entrées en jouissance de 1983 (article 2) ; l'écrêtement à
+      153 476, 204 639, 280 790 et 384 319 F, et rien au-delà (article 4)
+    parametres:
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [153476, 204639, 280790, 384319], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1983-01-01']
+      cle: annee_salaire
+      valeur: coefficient
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: ecretement_de_janvier_1984
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006782744, article: "arrêté du 30 décembre 1983, article 3, a", en_vigueur: 1984-01-11, lu_le: 2026-11-24,
+     citation: "Pour les pensions dont l'entrée en jouissance est postérieure au 31 décembre 1983 et antérieure au 1er juillet 1984 : \"5° Lorsque la pension, calculée d'après les règles ci-dessus et compte tenu du maximum prévu au 4° du présent article, est supérieure à 159.231 F, la part comprise : \"De 159.231 F à 212.313 F n'est comptée que pour moitié ; \"De 212.313 F à 291.320 F n'est comptée que pour un tiers ; \"De 291.320 F à 398.731 F n'est comptée que pour un quart. \"Il n'est pas tenu compte de la part excédant 398.731 F\"."}
+  - {id: LEGIARTI000006782728, article: "arrêté du 22 décembre 1983, article 1er (coefficients de majoration des salaires)", en_vigueur: 1984-01-01, lu_le: 2026-11-24}
+  nee_de: LEGIARTI000006782744
+  bornes:
+    liquidation.date_effet: [1984-01-01, 1984-07-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 sur des salaires que majorent les coefficients fixés chaque
+      année (arrêté du 22 décembre 1983, article 1er, 1°) ; l'écrêtement à 159 231,
+      212 313, 291 320 et 398 731 F
+    parametres:
+      salaires_comme_le_regime_general: true
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [159231, 212313, 291320, 398731], parts: [1/2, 1/3, 1/4, 0]}
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI et le Journal officiel, le 24 novembre 2026
+- id: ecretement_de_juillet_1984
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006782744, article: "arrêté du 30 décembre 1983, article 3, b", en_vigueur: 1984-01-11, lu_le: 2026-11-24}
+  nee_de: LEGIARTI000006782744
+  bornes:
+    liquidation.date_effet: [1984-07-01, 1985-01-01]
+  contenu:
+    droit: l'écrêtement à 165 202, 220 275, 302 244 et 413 683 F
+    parametres:
+      salaires_comme_le_regime_general: true
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [165202, 220275, 302244, 413683], parts: [1/2, 1/3, 1/4, 0]}
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI et le Journal officiel, le 24 novembre 2026
+- id: ecretement_de_janvier_1985
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000316766, reference: "arrêté du 5 avril 1985, Journal officiel n° 100 du 28 avril 1985, p. 4909, transcrit dans data/reference/textes/apportes/arrete_1985_04_05_pensions_reseaux_secondaires.md", article: "article 3, a (écrêtement)", publie_le: 1985-04-28, lu_le: 2026-11-29,
+     citation: "a) Pour les pensions dont l'entrée en jouissance est postérieure au 31 décembre 1984 et antérieure au 1er juillet 1985 : « 5° Lorsque la pension, calculée d'après les règles ci-dessus et compte tenu du maximum prévu au 4° du présent article, est supérieure à 171 149 F, la part comprise : « De 171 149 F à 228 205 F n'est comptée que pour moitié ; « De 228 205 F à 313 125 F n'est comptée que pour un tiers ; « De 313 125 F à 428 576 F n'est comptée que pour un quart. « Il n'est pas tenu compte de la part excédant 428 516 F [sic ; 428 576 F à l'alinéa précédent]. »"}
+  - {id: JORFTEXT000000316766, reference: "arrêté du 5 avril 1985, Journal officiel n° 100 du 28 avril 1985, p. 4909, transcrit dans data/reference/textes/apportes/arrete_1985_04_05_pensions_reseaux_secondaires.md", article: "article 2 (coefficients des salaires)", publie_le: 1985-04-28, lu_le: 2026-11-29,
+     citation: "Art. 2. – Les revalorisations des coefficients de majoration des salaires servant de base à la liquidation des droits à pensions prévus par l'article 1er (§ 1) de l'arrêté du 22 décembre 1983, qui s'appliquent aux coefficients résultant de l'arrêté du 30 décembre 1983, sont fixées dans les conditions suivantes : […] Pour les pensions dont l'entrée en jouissance est postérieure au 31 décembre 1984 et antérieure au 1er juillet 1985, la revalorisation est de 3,6 p. 100 ; le coefficient applicable aux salaires de l'année 1984 est fixé à 1."}
+  nee_de: JORFTEXT000000316766
+  bornes:
+    liquidation.date_effet: [1985-01-01, 1985-07-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 sur les salaires majorés des coefficients de l'arrêté du 30
+      décembre 1983 revalorisés de 3,6 %, ceux de 1984 comptés pour 1 (article 2) ;
+      l'écrêtement à 171 149, 228 205, 313 125 et 428 576 F, et rien au-delà (article 3,
+      a) ; l'arrêté imprime « 428 516 F » pour la part dont il n'est pas tenu compte, et
+      428 576 F pour la borne de la tranche comptée pour un quart, que les seuils de
+      juillet 1984 revalorisés de 3,6 % confirment
+    parametres:
+      salaires_comme_le_regime_general: true
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [171149, 228205, 313125, 428576], parts: [1/2, 1/3, 1/4, 0]}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: ecretement_de_juillet_1985
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000316766, reference: "arrêté du 5 avril 1985, Journal officiel n° 100 du 28 avril 1985, p. 4909, transcrit dans data/reference/textes/apportes/arrete_1985_04_05_pensions_reseaux_secondaires.md", article: "article 3, b (écrêtement)", publie_le: 1985-04-28, lu_le: 2026-11-29,
+     citation: "b) Pour les pensions dont l'entrée en jouissance est postérieure au 30 juin 1985 : « 5° Lorsque la pension, calculée d'après les règles ci-dessus et compte tenu du maximum prévu au 4° du présent article, est supérieure à 174 914 F, la part comprise : « De 174 914 F à 233 226 F n'est comptée que pour moitié ; « De 233 226 F à 320 014 F n'est comptée que pour un tiers ; « De 320 014 F à 438 005 F n'est comptée que pour un quart. « Il n'est pas tenu compte de la part excédant 438 005 F. »"}
+  - {id: JORFTEXT000000316766, reference: "arrêté du 5 avril 1985, Journal officiel n° 100 du 28 avril 1985, p. 4909, transcrit dans data/reference/textes/apportes/arrete_1985_04_05_pensions_reseaux_secondaires.md", article: "article 2 (coefficients des salaires)", publie_le: 1985-04-28, lu_le: 2026-11-29,
+     citation: "Art. 2. – Les revalorisations des coefficients de majoration des salaires servant de base à la liquidation des droits à pensions prévus par l'article 1er (§ 1) de l'arrêté du 22 décembre 1983, qui s'appliquent aux coefficients résultant de l'arrêté du 30 décembre 1983, sont fixées dans les conditions suivantes : […] Pour les pensions dont l'entrée en jouissance est postérieure au 30 juin 1985, une revalorisation de 2,2 p. 100 est appliquée ; le coefficient applicable aux salaires de l'année 1984 est fixé à 1,022."}
+  nee_de: JORFTEXT000000316766
+  bornes:
+    liquidation.date_effet: [1985-07-01, 1986-01-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 sur les salaires majorés des coefficients de l'arrêté du 30
+      décembre 1983 revalorisés de 2,2 %, ceux de 1984 comptés pour 1,022 (article 2) ;
+      l'écrêtement à 174 914, 233 226, 320 014 et 438 005 F, et rien au-delà (article 3,
+      b)
+    parametres:
+      salaires_comme_le_regime_general: true
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [174914, 233226, 320014, 438005], parts: [1/2, 1/3, 1/4, 0]}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: ecretement_de_janvier_1986
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000297650, reference: "arrêté du 20 février 1986, Journal officiel n° 55 du 6 mars 1986, p. 3482, transcrit dans data/reference/textes/apportes/arrete_1986_02_20_pensions_reseaux_secondaires.md", article: "article 3, a (écrêtement)", publie_le: 1986-03-06, lu_le: 2026-11-29,
+     citation: "a) Pour les pensions dont l'entrée en jouissance est postérieure au 31 décembre 1985 et antérieure au 1er juillet 1986 : « 5° Lorsque la pension, calculée d'après les règles ci-dessus et compte tenu du maximum prévu au 4° du présent article, est supérieure à 178 412 F, la part comprise : « – de 178 412 F à 237 891 F n'est comptée que pour moitié ; « – de 237 891 F à 326 414 F n'est comptée que pour un tiers ; « – de 326 414 F à 446 765 F n'est comptée que pour un quart. « Il n'est pas tenu compte de la part excédant 446 765 F. » ;"}
+  - {id: JORFTEXT000000297650, reference: "arrêté du 20 février 1986, Journal officiel n° 55 du 6 mars 1986, p. 3482, transcrit dans data/reference/textes/apportes/arrete_1986_02_20_pensions_reseaux_secondaires.md", article: "article 2 (coefficients des salaires)", publie_le: 1986-03-06, lu_le: 2026-11-29,
+     citation: "Art. 2. – Les revalorisations des coefficients de majoration des salaires servant de base à la liquidation des droits à pension prévus par l'article 1er (§ 1) de l'arrêté du 22 décembre 1983 qui s'appliquent aux coefficients résultant de l'arrêté du 5 avril 1985 sont fixées dans les conditions suivantes : Pour les pensions dont l'entrée en jouissance est postérieure au 31 décembre 1985 et antérieure au 1er juillet 1986, la revalorisation est de 2 p. 100 ; le coefficient applicable aux salaires de l'année 1985 est fixé à 1 ;"}
+  - {id: JORFTEXT000000689531, reference: "arrêté du 16 juin 1986, Journal officiel n° 149 du 28 juin 1986, p. 8039, transcrit dans data/reference/textes/apportes/arrete_1986_06_16_pensions_reseaux_secondaires.md", article: "article 1er", publie_le: 1986-06-28, lu_le: 2026-11-29,
+     citation: "Art. 1er. – Par dérogation aux dispositions de l'article 1er de l'arrêté du 22 décembre 1983 susvisé, sont abrogées les dispositions de l'arrêté du 20 février 1986 susvisé en tant qu'elles fixent postérieurement au 30 juin 1986, d'une part, les coefficients de revalorisation ou de majoration des pensions déjà liquidées et des salaires servant de base à la liquidation des droits à pension et, d'autre part, les chiffres relatifs à l'application des dispositions des articles 13 (5°) et 17 bis de la loi du 22 juillet 1922 modifiée susvisée."}
+  - {id: JORFTEXT000000689293, reference: "arrêté du 3 octobre 1986, Journal officiel n° 248 du 24 octobre 1986, p. 12815, transcrit dans data/reference/textes/apportes/arrete_1986_10_03_pensions_reseaux_secondaires.md", article: "article 2, II et III (dates)", publie_le: 1986-10-24, lu_le: 2026-11-29,
+     citation: "II. – A l'article 2, les dates et chiffres : « 1er juillet 1986 », « 30 juin 1986 », « 1,5 p. 100 », et « 1,015 », sont remplacés respectivement par : « 1er octobre 1986 », « 30 septembre 1986 », « 0,5 p. 100 » et « 1,005 ». III. – Au a de l'article 3, la date : « 1er juillet 1986 » est remplacée par : « 1er octobre 1986 »."}
+  nee_de: JORFTEXT000000297650
+  bornes:
+    liquidation.date_effet: [1986-01-01, 1986-10-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 sur les salaires majorés des coefficients de l'arrêté du 5 avril
+      1985 revalorisés de 2 %, ceux de 1985 comptés pour 1 (article 2) ; l'écrêtement à
+      178 412, 237 891, 326 414 et 446 765 F, et rien au-delà (article 3, a). L'arrêté
+      du 20 février 1986 bornait ces chiffres aux entrées en jouissance d'avant le 1er
+      juillet 1986 ; celui du 16 juin 1986 abroge ceux qu'il fixait au-delà, et celui du
+      3 octobre 1986 reporte la borne au 1er octobre (article 2, II et III) : les
+      entrées de juillet à septembre ont les seuils de janvier
+    parametres:
+      salaires_comme_le_regime_general: true
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [178412, 237891, 326414, 446765], parts: [1/2, 1/3, 1/4, 0]}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: ecretement_d_octobre_1986
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000689293, reference: "arrêté du 3 octobre 1986, Journal officiel n° 248 du 24 octobre 1986, p. 12815, transcrit dans data/reference/textes/apportes/arrete_1986_10_03_pensions_reseaux_secondaires.md", article: "article 2, IV (écrêtement)", publie_le: 1986-10-24, lu_le: 2026-11-29,
+     citation: "IV. – Le b de l'article 3 est remplacé par les dispositions suivantes : « b) Pour les pensions dont l'entrée en jouissance est postérieure au 30 septembre 1986 : « 5° Lorsque la pension, calculée d'après les règles ci-dessus et compte tenu du maximum prévu au 4° du présent article, est supérieure à 179 304 F, la part comprise : « – de 179 304 F à 239 080 F n'est comptée que pour moitié ; « – de 239 080 F à 328 046 F n'est comptée que pour un tiers ; « – de 328 046 F à 448 999 F n'est comptée que pour un quart. « Il n'est pas tenu compte de la part excédant 448 999 F. »"}
+  - {id: JORFTEXT000000689293, reference: "arrêté du 3 octobre 1986, Journal officiel n° 248 du 24 octobre 1986, p. 12815, transcrit dans data/reference/textes/apportes/arrete_1986_10_03_pensions_reseaux_secondaires.md", article: "article 2, II (coefficients des salaires)", publie_le: 1986-10-24, lu_le: 2026-11-29,
+     citation: "II. – A l'article 2, les dates et chiffres : « 1er juillet 1986 », « 30 juin 1986 », « 1,5 p. 100 », et « 1,015 », sont remplacés respectivement par : « 1er octobre 1986 », « 30 septembre 1986 », « 0,5 p. 100 » et « 1,005 »."}
+  - {id: JORFTEXT000000297650, reference: "arrêté du 20 février 1986, Journal officiel n° 55 du 6 mars 1986, p. 3482, transcrit dans data/reference/textes/apportes/arrete_1986_02_20_pensions_reseaux_secondaires.md", article: "article 2 (coefficients des salaires)", publie_le: 1986-03-06, lu_le: 2026-11-29,
+     citation: "Art. 2. – Les revalorisations des coefficients de majoration des salaires servant de base à la liquidation des droits à pension prévus par l'article 1er (§ 1) de l'arrêté du 22 décembre 1983 qui s'appliquent aux coefficients résultant de l'arrêté du 5 avril 1985 sont fixées dans les conditions suivantes : Pour les pensions dont l'entrée en jouissance est postérieure au 31 décembre 1985 et antérieure au 1er juillet 1986, la revalorisation est de 2 p. 100 ; le coefficient applicable aux salaires de l'année 1985 est fixé à 1 ;"}
+  nee_de: JORFTEXT000000689293
+  bornes:
+    liquidation.date_effet: [1986-10-01, 1987-01-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 sur les salaires majorés des coefficients de l'arrêté du 5 avril
+      1985 revalorisés de 0,5 %, ceux de 1985 comptés pour 1,005 (arrêté du 20 février
+      1986, article 2, dans la rédaction de l'arrêté du 3 octobre 1986) ; l'écrêtement à
+      179 304, 239 080, 328 046 et 448 999 F, et rien au-delà (article 3, b, dans la
+      même rédaction)
+    parametres:
+      salaires_comme_le_regime_general: true
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [179304, 239080, 328046, 448999], parts: [1/2, 1/3, 1/4, 0]}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: ecretement_de_janvier_1987
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000494701, reference: "arrêté du 26 février 1987, Journal officiel n° 65 du 18 mars 1987, p. 3090, transcrit dans data/reference/textes/apportes/arrete_1987_02_26_pensions_reseaux_secondaires.md", article: "article 3, a (écrêtement)", publie_le: 1987-03-18, lu_le: 2026-11-29,
+     citation: "a) Pour les pensions dont l'entrée ne jouissance est postérieure au 31 décembre 1986 et antérieure au 1er juillet 1987 : « 5° Lorsque la pension, calculée d'après les règles ci-dessus et compte tenu du maximum prévu au 4° du présent article, est supérieure à 182 352 F, la part comprise : « De 182 352 F à 243 144 F n'est comptée que pour moitié ; « De 243 144 F à 333 623 F n'est comptée que pour un tiers ; « De 333 623 F à 456 632 F n'est comptée que pour un quart ; « Il n'est pas tenu compte de la part excédant 456 632 F. »"}
+  - {id: JORFTEXT000000494701, reference: "arrêté du 26 février 1987, Journal officiel n° 65 du 18 mars 1987, p. 3090, transcrit dans data/reference/textes/apportes/arrete_1987_02_26_pensions_reseaux_secondaires.md", article: "article 2 (coefficients des salaires)", publie_le: 1987-03-18, lu_le: 2026-11-29,
+     citation: "Art. 2. – Par dérogation aux dispositions des deuxième et troisième alinéas de l'article 1er de l'arrêté du 22 décembre 1983 susvisé, les revalorisations des coefficients de majoration des salaires servant de base à la liquidation des droits à pension qui s'appliquent aux coefficients résultant de l'arrêté du 3 octobre 1986 susvisé sont fixées dans les conditions suivantes : – pour les pensions dont l'entrée en jouissance est postérieure au 31 décembre 1986 et antérieure au 1er juillet 1987, la revalorisation est de 1,7 p. 100 ; le coefficient applicable aux salaires de l'année 1986 est fixé à 1 ;"}
+  nee_de: JORFTEXT000000494701
+  bornes:
+    liquidation.date_effet: [1987-01-01, 1987-07-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 sur les salaires majorés des coefficients de l'arrêté du 3
+      octobre 1986 revalorisés de 1,7 %, ceux de 1986 comptés pour 1 (article 2) ;
+      l'écrêtement à 182 352, 243 144, 333 623 et 456 632 F, et rien au-delà (article 3,
+      a)
+    parametres:
+      salaires_comme_le_regime_general: true
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [182352, 243144, 333623, 456632], parts: [1/2, 1/3, 1/4, 0]}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: ecretement_de_juillet_1987
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000494701, reference: "arrêté du 26 février 1987, Journal officiel n° 65 du 18 mars 1987, p. 3090, transcrit dans data/reference/textes/apportes/arrete_1987_02_26_pensions_reseaux_secondaires.md", article: "article 3, b (écrêtement)", publie_le: 1987-03-18, lu_le: 2026-11-29,
+     citation: "b) Pour les pensions dont l'entrée en jouissance est postérieure au 30 juin 1987 : « 5° Lorsque la pension, calculée d'après les règles ci-dessus et compte tenu du maximum prévu au 4° du présent article, est supérieure à 184 358 F, la part comprise : « De 184 358 F à 245 818 F n'est comptée que pour moitié ; « De 245 818 F à 337 293 F n'est comptée que pour un tiers ; « De 337 293 F à 461 655 F n'est comptée que pour un quart. « Il n'est pas tenu compte de la somme excédant 461 655 F. »"}
+  - {id: JORFTEXT000000494701, reference: "arrêté du 26 février 1987, Journal officiel n° 65 du 18 mars 1987, p. 3090, transcrit dans data/reference/textes/apportes/arrete_1987_02_26_pensions_reseaux_secondaires.md", article: "article 2 (coefficients des salaires)", publie_le: 1987-03-18, lu_le: 2026-11-29,
+     citation: "– pour les pensions dont l'entrée en jouissance est postérieure au 30 juin 1987, une revalorisation de 1,1 p. 100 est appliquée ; le coefficient applicable aux salaires de l'année 1986 est fixé à 1,011."}
+  nee_de: JORFTEXT000000494701
+  bornes:
+    liquidation.date_effet: [1987-07-01, 1988-01-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 sur les salaires majorés des coefficients de l'arrêté du 3
+      octobre 1986 revalorisés de 1,1 %, ceux de 1986 comptés pour 1,011 (article 2) ;
+      l'écrêtement à 184 358, 245 818, 337 293 et 461 655 F, et rien au-delà (article 3,
+      b)
+    parametres:
+      salaires_comme_le_regime_general: true
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [184358, 245818, 337293, 461655], parts: [1/2, 1/3, 1/4, 0]}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: ecretement_de_janvier_1988
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006785279, article: "arrêté du 1er février 1988, article 3, a", en_vigueur: 1988-02-05, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006785278, article: "arrêté du 1er février 1988, article 2 (coefficients des salaires)", en_vigueur: 1988-02-05, lu_le: 2026-11-24}
+  nee_de: LEGIARTI000006785279
+  bornes:
+    liquidation.date_effet: [1988-01-01, 1988-07-01]
+  contenu:
+    droit: >-
+      l'écrêtement à 189 151, 252 209, 346 063 et 473 658 F ; les coefficients des
+      salaires résultant de l'arrêté du 26 février 1987 revalorisés de 2,6 %, celui des
+      salaires de 1987 fixé à 1
+    parametres:
+      salaires_comme_le_regime_general: true
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [189151, 252209, 346063, 473658], parts: [1/2, 1/3, 1/4, 0]}
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI et le Journal officiel, le 24 novembre 2026
+- id: ecretement_de_juillet_1988
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006785279, article: "arrêté du 1er février 1988, article 3, b", en_vigueur: 1988-02-05, lu_le: 2026-11-24}
+  nee_de: LEGIARTI000006785279
+  bornes:
+    liquidation.date_effet: [1988-07-01, 1989-01-01]
+  contenu:
+    droit: >-
+      l'écrêtement à 191 609, 255 488, 350 562 et 479 816 F ; coefficient des salaires
+      de 1987 : 1,013
+    parametres:
+      salaires_comme_le_regime_general: true
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [191609, 255488, 350562, 479816], parts: [1/2, 1/3, 1/4, 0]}
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI et le Journal officiel, le 24 novembre 2026
+- id: ecretement_de_janvier_1989
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000506869, reference: "arrêté du 29 décembre 1988, Journal officiel n° 305 du 31 décembre 1988, p. 16806, transcrit dans data/reference/textes/apportes/arrete_1988_12_29_pensions_reseaux_secondaires.md", article: "article 3, a (écrêtement)", publie_le: 1988-12-31, lu_le: 2026-11-29,
+     citation: "a) Pour les pensions dont l'entrée en jouissance est postérieure au 31 décembre 1988 et antérieure au 1er juillet 1989 : « 5° Lorsque la pension, calculée d'après les règles ci-dessus et compte tenu du maximum prévu au 4° du présent article, est supérieure à 194 100 F, la part comprise : « De 194 100 F à 258 809 F n'est comptée que pour moitié ; « De 258 809 F à 355 119 F n'est comptée que pour un tiers ; « De 355 119 F à 486 054 F n'est comptée que pour un quart ; « Il n'est pas tenu compte de la part excédant 486 054 F. »"}
+  - {id: JORFTEXT000000506869, reference: "arrêté du 29 décembre 1988, Journal officiel n° 305 du 31 décembre 1988, p. 16806, transcrit dans data/reference/textes/apportes/arrete_1988_12_29_pensions_reseaux_secondaires.md", article: "article 2 (coefficients des salaires)", publie_le: 1988-12-31, lu_le: 2026-11-29,
+     citation: "Art. 2. – Par dérogation aux dispositions des articles 1er (2e et 3e alinéa) et 2 de l'arrêté du 22 décembre 1983 susvisé, les revalorisations des coefficients de majoration des salaires servant de base à la liquidation des droits à pension qui s'appliquent aux coefficients résultant de l'arrêté du 1er février 1988 susvisé sont fixées dans les conditions suivantes : Pour les pensions dont l'entrée en jouissance est postérieure au 31 décembre 1988 et antérieure au 1er juillet 1989, la revalorisation est de 1,3 p. 100 ; le coefficient applicable aux salaires de l'année 1988 est fixé à 1 ;"}
+  nee_de: JORFTEXT000000506869
+  bornes:
+    liquidation.date_effet: [1989-01-01, 1989-07-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 sur les salaires majorés des coefficients de l'arrêté du 1er
+      février 1988 revalorisés de 1,3 %, ceux de 1988 comptés pour 1 (article 2) ;
+      l'écrêtement à 194 100, 258 809, 355 119 et 486 054 F, et rien au-delà (article 3,
+      a)
+    parametres:
+      salaires_comme_le_regime_general: true
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [194100, 258809, 355119, 486054], parts: [1/2, 1/3, 1/4, 0]}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: ecretement_de_juillet_1989
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000506869, reference: "arrêté du 29 décembre 1988, Journal officiel n° 305 du 31 décembre 1988, p. 16806, transcrit dans data/reference/textes/apportes/arrete_1988_12_29_pensions_reseaux_secondaires.md", article: "article 3, b (écrêtement)", publie_le: 1988-12-31, lu_le: 2026-11-29,
+     citation: "b) Pour les pensions dont l'entrée en jouissance est postérieure au 30 juin 1989 : « 5° Lorsque la pension, calculée d'après les règles ci-dessus et compte tenu du maximum prévu au 4° du présent article, est supérieure à 196 429 F, la part comprise : « De 196 429 F à 261 915 F n'est comptée que pour moitié ; « De 261 915 F à 359 380 F n'est comptée que pour un tiers ; « De 359 380 F à 491 887 F n'est comptée que pour un quart ; « Il n'est pas tenu compte de la part excédant 491 887 F. »"}
+  - {id: JORFTEXT000000506869, reference: "arrêté du 29 décembre 1988, Journal officiel n° 305 du 31 décembre 1988, p. 16806, transcrit dans data/reference/textes/apportes/arrete_1988_12_29_pensions_reseaux_secondaires.md", article: "article 2 (coefficients des salaires)", publie_le: 1988-12-31, lu_le: 2026-11-29,
+     citation: "Pour les pensions dont l'entrée en jouissance est postérieure au 30 juin 1989, une revalorisation de 1,2 p. 100 est appliquée ; le coefficient applicable aux salaires de l'année 1988 est fixé à 1,012."}
+  nee_de: JORFTEXT000000506869
+  bornes:
+    liquidation.date_effet: [1989-07-01, 1990-01-01]
+  contenu:
+    droit: >-
+      le calcul de 1943 sur les salaires majorés des coefficients de l'arrêté du 1er
+      février 1988 revalorisés de 1,2 %, ceux de 1988 comptés pour 1,012 (article 2) ;
+      l'écrêtement à 196 429, 261 915, 359 380 et 491 887 F, et rien au-delà (article 3,
+      b)
+    parametres:
+      salaires_comme_le_regime_general: true
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [196429, 261915, 359380, 491887], parts: [1/2, 1/3, 1/4, 0]}
+  exemples: aucun trouvé
+  exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
+- id: ecretement_de_janvier_1990
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006786764, article: "arrêté du 26 décembre 1989, article 3, a", en_vigueur: 1989-12-29, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006786763, article: "arrêté du 26 décembre 1989, article 2 (coefficients des salaires)", en_vigueur: 1989-12-29, lu_le: 2026-11-24}
+  nee_de: LEGIARTI000006786764
+  bornes:
+    liquidation.date_effet: [1990-01-01, 1990-07-01]
+  contenu:
+    droit: >-
+      l'écrêtement à 200 652, 267 546, 367 107 et 502 463 F ; les coefficients des
+      salaires revalorisés de 2,15 %, celui de 1989 fixé à 1
+    parametres:
+      salaires_comme_le_regime_general: true
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [200652, 267546, 367107, 502463], parts: [1/2, 1/3, 1/4, 0]}
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI et le Journal officiel, le 24 novembre 2026
+- id: ecretement_de_juillet_1990
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006786764, article: "arrêté du 26 décembre 1989, article 3, b", en_vigueur: 1989-12-29, lu_le: 2026-11-24}
+  nee_de: LEGIARTI000006786764
+  bornes:
+    liquidation.date_effet: [1990-07-01, 1991-01-01]
+  contenu:
+    droit: >-
+      l'écrêtement à 203 260, 271 024, 371 879 et 508 995 F ; coefficient des salaires
+      de 1989, 1,013
+    parametres:
+      salaires_comme_le_regime_general: true
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [203260, 271024, 371879, 508995], parts: [1/2, 1/3, 1/4, 0]}
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI et le Journal officiel, le 24 novembre 2026
+- id: ecretement_de_janvier_1991
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006787528, article: "arrêté du 22 janvier 1991, article 3", en_vigueur: 1991-02-05, lu_le: 2026-11-24,
+     citation: "a) Pour les pensions dont l'entrée en jouissance est postérieure au 31 décembre 1989 : 5° Lorsque la pension, calculée d'après les règles ci-dessus et compte tenu du maximum prévu au 4° du présent article, est supérieure à 206 715 F"}
+  nee_de: LEGIARTI000006787528
+  bornes:
+    liquidation.date_effet: [1991-01-01, 1991-07-01]
+  contenu:
+    droit: >-
+      l'écrêtement à 206 715, 275 631, 378 201 et 517 648 F ; l'arrêté écrit
+      « postérieure au 31 décembre 1989 », que la fiche lit 1990 : les seuils de juillet
+      1990 x 1,017 donnent 206 715 F au franc près, et l'arrêté revalorise les pensions
+      au 1er janvier 1991
+    parametres:
+      salaires_comme_le_regime_general: true
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [206715, 275631, 378201, 517648], parts: [1/2, 1/3, 1/4, 0]}
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI et le Journal officiel, le 24 novembre 2026
+- id: ecretement_de_juillet_1991
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006788135, article: "arrêté du 1er juillet 1991, article 3", en_vigueur: 1991-09-17, lu_le: 2026-11-24}
+  nee_de: LEGIARTI000006788135
+  bornes:
+    liquidation.date_effet: [1991-07-01, 1992-01-01]
+  contenu:
+    droit: l'écrêtement à 208 369, 277 836, 381 227 et 521 789 F
+    parametres:
+      salaires_comme_le_regime_general: true
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [208369, 277836, 381227, 521789], parts: [1/2, 1/3, 1/4, 0]}
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI et le Journal officiel, le 24 novembre 2026
+- id: ecretement_de_janvier_1992
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006757582, article: "article 13, 4° et 5°, a", en_vigueur: 1992-04-02, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006788473, article: "arrêté du 23 mars 1992, article 2 (coefficients des salaires)", en_vigueur: 1992-04-02, lu_le: 2026-11-24}
+  nee_de: LEGIARTI000006757582
+  bornes:
+    liquidation.date_effet: [1992-01-01, 1992-07-01]
+  contenu:
+    droit: l'écrêtement à 210 453, 280 614, 385 039 et 527 007 F
+    parametres:
+      salaires_comme_le_regime_general: true
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [210453, 280614, 385039, 527007], parts: [1/2, 1/3, 1/4, 0]}
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI et le Journal officiel, le 24 novembre 2026
+- id: depuis_juillet_1992
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006757582, article: "article 13, 1°, 4° et 5°, b", en_vigueur: 1992-04-02, lu_le: 2026-11-24,
+     citation: "b) Pour les pensions dont l'entrée en jouissance est postérieure au 30 juin 1992 : 5° Lorsque la pension, calculée d'après les règles ci-dessus et compte tenu du maximum prévu au 4° du présent article, est supérieure à 214.241 F, la part comprise : De 214.241 F à 285.665 F n'est comptée que pour moitié ; De 285.665 F à 391.970 F n'est comptée que pour un tiers ; De 391.970 F à 536.493 F n'est comptée que pour un quart ; Il n'est pas tenu compte de la part excédant 536.493 F."}
+  - {id: LEGIARTI000006744043, article: "code de la sécurité sociale, L. 715-1", en_vigueur: 1992-01-04, lu_le: 2026-11-24,
+     citation: "les prestations et les salaires servant de base à leur calcul sont revalorisés dans les mêmes conditions que les avantages de vieillesse du régime général"}
+  - {id: LEGIARTI000006738884, article: "code de la sécurité sociale, D. 715-1", en_vigueur: 1992-10-01, lu_le: 2026-11-24}
+  nee_de: LEGIARTI000006757582
+  bornes:
+    liquidation.date_effet: [1992-07-01, null]
+  contenu:
+    droit: >-
+      l'écrêtement à 214 241, 285 665, 391 970 et 536 493 F, les derniers seuils
+      écrits ; depuis le 1er octobre 1992, la CNAV liquide la pension par les articles
+      12 à 17 de la loi, sur des salaires revalorisés comme ceux du régime général
+    parametres:
+      salaires_comme_le_regime_general: true
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [214241, 285665, 391970, 536493], parts: [1/2, 1/3, 1/4, 0]}
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    l'index LEGI, le Journal officiel et les pages de la CNAV sur les régimes qu'elle
+    gère, le 24 novembre 2026
+approximations:
+- version: [regime_de_1943, ecretement_de_1946, liquidation_de_1946, plafond_de_1949, plafond_de_1952,
+    ecretement_presume_de_1954, ecretement_de_1955, ecretement_de_1956, ecretement_de_1957,
+    ecretement_de_1958, ecretement_de_1959, ecretement_de_1960, ecretement_de_janvier_1961,
+    ecretement_d_octobre_1961, ecretement_de_1962, ecretement_de_1963, ecretement_de_1964,
+    ecretement_de_1965, ecretement_de_1966, ecretement_de_1967, ecretement_de_1968,
+    ecretement_de_1969, ecretement_de_1970, ecretement_de_1971, ecretement_de_1972,
+    ecretement_de_1973, ecretement_de_1974, ecretement_de_1975, ecretement_de_1976,
+    ecretement_de_1977, ecretement_de_1978, ecretement_de_1979, ecretement_de_1980,
+    ecretement_de_1981, ecretement_de_1982, ecretement_de_1983, ecretement_de_janvier_1984,
+    ecretement_de_juillet_1984, ecretement_de_janvier_1985, ecretement_de_juillet_1985,
+    ecretement_de_janvier_1986, ecretement_d_octobre_1986, ecretement_de_janvier_1987,
+    ecretement_de_juillet_1987, ecretement_de_janvier_1988,
+    ecretement_de_juillet_1988, ecretement_de_janvier_1989, ecretement_de_juillet_1989,
+    ecretement_de_janvier_1990,
+    ecretement_de_juillet_1990, ecretement_de_janvier_1991, ecretement_de_juillet_1991,
+    ecretement_de_janvier_1992, depuis_juillet_1992]
+  ecart: >-
+    depuis le 5 décembre 2026, le modèle liquide au soixantième (cinquantième en
+    catégorie B) la moyenne des trente-six derniers mois de service, majorée des
+    coefficients des arrêtés de 1954 à 1983 ; il n'écrête pas encore (lot suivant de
+    l'intégration) ; les coefficients de 1984 à 1992, dans l'index LEGI, ne sont pas
+    lus : le modèle prend ceux du régime général ; le mois de l'année de la date
+    d'effet qui précède le départ n'entre pas dans la moyenne
+  effet: >-
+    mesuré le 24 novembre 2026 (cas_chiffres.py, cas A) : un sédentaire né en janvier
+    1930, agent de 1950 à 1990, a par le texte 12 755 € par an dès février 1990 (39
+    années d'affiliation x 1/60 x 19 623 €) ; le modèle lui donne 12 229 € de cinq
+    régimes, dont 1 383 € du régime pour ses vingt premières années. L'écrêtement de
+    janvier 1990 sert 37 092 € d'une pension calculée de 45 000 €
+- version: [ecretement_de_1946, liquidation_de_1946, plafond_de_1949, plafond_de_1952,
+    ecretement_presume_de_1954, ecretement_de_1955, ecretement_de_1956]
+  ecart: >-
+    les décrets de 1949, de 1952, de 1955 et de 1957 appliquent leurs seuils aux
+    pensions déjà servies : en 1949 et en 1952, à celles concédées depuis le 1er février
+    1945 ; en 1954 (date présumée) et en 1957, à toutes, « quelle que soit la date de la
+    concession ». La fiche écrête à la liquidation, aux seuils de la date d'effet de la
+    pension, et ne récrit pas la pension servie ; depuis 1962, les seuils suivent les
+    pensions, et les deux lectures se rejoignent
+  effet: non mesuré
+- version: [regime_de_1943, ecretement_de_1946]
+  ecart: >-
+    le modèle ne coupe pas la pension de l'agent en service au 1er janvier 1943 en deux
+    parts : il compte toute la carrière sur le salaire de fin de carrière, alors que le
+    texte compte les années d'avant 1943 sur le salaire de 1940 à 1942, retenu jusqu'à
+    24 000 F
+  effet: >-
+    calculé à la main : un sédentaire parti le 1er juillet 1946 après trente ans de
+    service, payé 22 000 F en moyenne de 1940 à 1942 et 60 000 F sur ses trois dernières
+    années, a 14 317 F par an au texte (10 817 F pour ses vingt-cinq ans et demi d'avant
+    1943, l'année de stage exclue, 3 500 F pour les trois ans et demi suivants) ; compté
+    sur toute la carrière, comme le fait la loi n° 46-2239 depuis le 18 octobre 1946,
+    29 000 F (vingt-neuf soixantièmes de 60 000 F). Aucune carrière que le site simule
+    (naissance en 1900 au plus tôt, pension à 55 ans au plus tôt) n'ouvre sa pension
+    avant 1955 : l'écart ne touche que les pensions réelles
+- version: [loi_de_1922, loi_de_1928]
+  ecart: >-
+    les services d'avant le 1er janvier 1923, comptés pour 1 % du salaire moyen chacun
+    (article 19), et la super-retraite des versements supplémentaires du livret
+    individuel (article 13) ne sont pas portés
+  effet: non mesuré
+sources:
+  lu_le: 2026-11-30
+  prochaine_relecture: 2027-05-31
+  a_relire:
+  - >-
+    Le décret n° 55-1617 imprime « 1er janvier 1944 » pour la date d'effet de ses
+    seuils, vu à 500 points par pouce : la fiche lit 1954 ; un rectificatif, au Journal
+    officiel de décembre 1955 ou de janvier 1956, le dirait peut-être.
+  - >-
+    La rédaction de 1946 de l'article 13, 4°, dans l'index LEGI (LEGIARTI000006757581),
+    omet la phrase « Il ne sera pas tenu compte de la part excédant 225.000 F. », que
+    le Journal officiel du 18 mai 1946 porte (loi n° 46-1073, article 1er) : la fiche
+    suit le Journal officiel ; l'erreur de l'index est à signaler à la DILA.
+  - >-
+    La notice du décret n° 70-126 dit « L'ART. 13 EST SUPPRIME » ; la rédaction de 1992
+    de l'article 13 porte pourtant les 1° à 5° : la notice vise sans doute un alinéa.
+  - >-
+    La loi n° 46-2239 (Journal officiel du 17 octobre 1946) récrit l'article 3 de
+    l'ordonnance du 2 décembre 1944, qui vaut depuis le 1er janvier 1943, sans dire sa
+    date d'effet : la fiche l'applique depuis le 18 octobre 1946 ; les pensions liquidées
+    en deux parts de 1943 à 1946 ont-elles été reliquidées ? Pratique inconnue.
+  - >-
+    Le salaire moyen des trois dernières années se lit ici comme celui des trente-six
+    mois qui précèdent la cessation ; la pratique de la caisse (trois années civiles ?)
+    n'est pas connue.
+  - >-
+    Les seuils écrits en 1992 n'ont plus été révisés : la CNAV a-t-elle revalorisé
+    l'écrêtement des pensions prenant effet après 1992 ? Pratique inconnue.
+  lectures:
+  - type: jorf
+    reference: >-
+      fac-similé du Journal officiel n° 169 du 15 juillet 1952 : décret n° 52-821 du
+      8 juillet 1952, transcrit dans data/reference/textes/apportes/
+    date: 2026-11-30
+  - type: jorf
+    reference: >-
+      fac-similés du Journal officiel : décrets n° 49-1584, 55-1617, 57-1174 et 61-1141,
+      ordonnance du 2 décembre 1944, loi n° 46-2239, arrêtés de révision et de
+      revalorisation de 1957 à 1987 et du 29 décembre 1988, transcrits dans
+      data/reference/textes/apportes/
+    date: 2026-11-29
+  - type: legifrance
+    reference: >-
+      loi du 22 juillet 1922, articles 5, 13 et 19, toutes leurs rédactions dans l'index
+      LEGI ; arrêtés de révision du 30 décembre 1983, du 1er février 1988, du 29
+      décembre 1988, du 26 décembre 1989, du 22 janvier 1991, du 1er juillet 1991 et du
+      23 mars 1992 ; code de la sécurité sociale, L. 715-1 et D. 715-1
+    date: 2026-11-24
+  - type: jorf
+    reference: >-
+      notices des arrêtés de révision et de revalorisation de 1955 à 1987, et des
+      décrets de 1949 à 1957 qui relèvent le plafond des pensions (index du Journal
+      officiel de la DILA)
+    date: 2026-11-24
+textes_sans_effet:
+- {id: LEGIARTI000006757607, article: "article 19 (l'index la date du 17 janvier 1922, pour le 17 janvier 1925)", en_vigueur: 1925-01-17, lu_le: 2026-11-24,
+   motif: "précise que, hors les centièmes des services d'avant la loi, la pension suit les titres V et VI : la règle de 1922 est inchangée"}
+- {id: LEGIARTI000006757582, article: "article 13, 2° et 3° (rachat des super-retraites, 1961)", en_vigueur: 1992-04-02,
+   motif: "la super-retraite, facultative, n'est pas portée par le modèle"}
+effet: >-
+  Toute pension du régime : la catégorie A perd un sixième de son taux par rapport au
+  modèle, le salaire de référence est plus large et revalorisé, et les plus hautes
+  pensions sont écrêtées.
+code:
+  moteur: >-
+    depuis le 5 décembre 2026, la ligne de liquidation du fichier du régime prend
+    `3_dernieres_annees` (`6_dernieres_annees` de 1923 à 1928), 0,75 sur 180 trimestres
+    (150 en catégorie B, par le classement), un an de stage ; liquider.js lit les
+    coefficients de la version (`coefficients_des_salaires`, que tables_du_droit.py
+    tire de legislation/coefficients_salaires_chemins_fer_secondaires.csv). Restent à
+    lire : l'écrêtement (`ecretement_pension`, table
+    legislation/ecretement_pension_chemins_fer_secondaires.csv) et les coefficients de
+    1984 à 1992. Le régime est hors du régime fusionné (`regimes_exclus` de
+    moteur/js/fusion.js) : fermé en 1954, il n'a plus de cotisant
+  javascript: >-
+    moteur/js/droit/liquider.js : liquiderChaqueRegime, salaireDeReference ;
+    moteur/js/droit/liquidation.js : liquider ; moteur/js/fusion.js : fusionner,
+    ORDRE_SALAIRE_REFERENCE
+  parametres: >-
+    contenu.parametres de chaque version : fraction_par_annee, maximum,
+    salaires_comme_le_regime_general,
+    salaire_de_reference, ecretement, calcul_en_deux_parts ;
+    regimes/chemins_fer_secondaires.yaml : salaire_reference, taux_plein,
+    duree_requise_trimestres, ecretement_pension, du ;
+    legislation/coefficients_salaires_chemins_fer_secondaires.csv :
+    entree_en_jouissance, annee_salaire, coefficient
+  tests: [tests/test_simulateur.py, tests/js/moteur.test.js, tests/temoins/simulations.json]
+historique:
+- >-
+  2026-11-24 — la fiche naît, proposée hors du dépôt avec le fichier du régime : les
+  articles 5, 13 et 19 de la loi de 1922 et les arrêtés de révision de 1983 à 1992 lus
+  dans l'index LEGI, les notices de 1955 à 1987 dans celui du Journal officiel, et
+  les titres des décrets de 1949 à 1957 qui relèvent le plafond des pensions.
+- >-
+  2026-11-29 — les fac-similés du Journal officiel lus : les seuils des décrets de 1949,
+  1955, 1957 et 1961, ceux de chaque arrêté de 1962 à 1985, et les coefficients de
+  majoration des salaires de 1954 à 1983 remplacent les versions supposées de 1949 à
+  1983 et de 1985 ; restent supposées 1952 et 1953 (décret n° 52-821 introuvable), 1954
+  (date d'effet imprimée « 1944 ») et 1986-1987 (arrêtés non lus). Les seuils de 1985
+  présumés s'écartaient des seuils lus de 0,4 % en janvier et de 0,5 % en juillet ; la
+  fin de la version de 1946 passe du 14 décembre au 1er janvier 1949.
+- >-
+  2026-11-29 — l'ordonnance du 2 décembre 1944 lue au Journal officiel : l'agent en
+  service au 1er janvier 1943 a sa pension calculée en deux parts jusqu'à la loi
+  n° 46-2239, que la version liquidation_de_1946 applique depuis le 18 octobre 1946.
+- >-
+  2026-11-29 — les arrêtés du 20 février 1986, du 3 octobre 1986 et du 26 février 1987
+  lus au Journal officiel : leurs seuils remplacent ceux que la fiche reconstituait de
+  juillet 1985 à janvier 1988, qui s'en écartaient de deux francs au plus ; les entrées
+  en jouissance de juillet à septembre 1986 gardent, au texte, les seuils de janvier.
+- >-
+  2026-11-29 — l'arrêté du 29 décembre 1988 lu au Journal officiel du 31 décembre 1988,
+  numéro du décret n° 88-1224, parmi les fac-similés du projet : ses seuils remplacent
+  ceux que la fiche reconstituait pour 1989 ; ceux de janvier sont les mêmes, ceux de
+  juillet s'en écartaient d'un franc (359 381 et 491 886 F reconstitués, 359 380 et
+  491 887 F au texte).
+- >-
+  2026-11-30 — le décret n° 52-821 du 8 juillet 1952 lu au Journal officiel du 15
+  juillet 1952, parmi les fac-similés du projet : ses seuils, 480 000, 640 000, 880 000
+  et 1 200 000 F, valent depuis le 1er janvier 1952, au lieu de ceux de 1949 que la
+  fiche gardait faute de texte ; la version plafond_presume_de_1952 devient
+  plafond_de_1952, lue. Une pension calculée de 600 000 F en 1952 est servie 540 000 F
+  au texte ; la fiche l'écrêtait à 412 500 F.

@@ -27,7 +27,9 @@
 # `categorie_active.csv` porte (`services_requis_annees`). L'ingénieur du
 # contrôle de la navigation aérienne (`icna`) suit la marche de l'active : ses
 # quinze ans de services actifs (loi n° 89-1007, article 4) sont « les quinze
-# ans » que l'article 35 relève.
+# ans » que l'article 35 relève. La catégorie B des chemins de fer secondaires
+# (`chemins_fer_secondaires_actif`) garde ses quinze ans (loi du 22 juillet 1922,
+# article 12, 1°) : la loi de 2010 ne vise que la fonction publique.
 classement,annee_atteinte,annees_requises,fiabilite
 active,1900,15.00,haute
 active,2011.5,15.33,haute
@@ -47,3 +49,4 @@ icna,2012,15.75,haute
 icna,2013,16.17,haute
 icna,2014,16.58,haute
 icna,2015,17.00,haute
+chemins_fer_secondaires_actif,1900,15.00,haute

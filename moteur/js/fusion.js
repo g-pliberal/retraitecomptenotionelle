@@ -51,6 +51,13 @@ export const REGLE_FUSION_DEFAUT = Object.freeze({
   regimes_pivot: ["regime_general", "agirc_arrco"],
   //: Familles exclues de la fusion. La capitalisation reste à part.
   familles_exclues: ["additionnel_capitalise"],
+  //: Régimes exclus de la fusion : ceux dont aucun affilié ne cotise plus.
+  //: Le régime des chemins de fer secondaires est fermé aux embauchés depuis
+  //: le 1er octobre 1954 (décret n° 54-953, article 4), et son dernier agent
+  //: a atteint la limite d'âge, soixante-cinq ans au plus (décret n° 54-25),
+  //: bien avant la bascule : ses règles ne sont celles de personne qui
+  //: cotise encore.
+  regimes_exclus: ["chemins_fer_secondaires"],
 });
 
 /** Premier maximum, comme ``max`` en Python : à égalité, le premier gagne. */
@@ -102,7 +109,8 @@ function partSalarialeMoyenne(candidats) {
 export function fusionner(catalogue, annee, regle = REGLE_FUSION_DEFAUT) {
   const candidats = [];
   for (const regime of catalogue) {
-    if (regle.familles_exclues.includes(regime.famille) || regime.hors_repartition) {
+    if (regle.familles_exclues.includes(regime.famille) || regime.hors_repartition
+        || (regle.regimes_exclus ?? []).includes(regime.code)) {
       continue;
     }
     if (!regime.vivant(annee)) {

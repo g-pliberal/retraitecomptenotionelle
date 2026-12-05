@@ -1,0 +1,779 @@
+schema_version: 1
+id: cotisation_chemins_fer_secondaires
+intitule: >-
+  La retenue pour pension des agents des chemins de fer secondaires et des tramways (loi
+  du 22 juillet 1922, articles 5 à 8, puis décrets de financement de la caisse autonome
+  mutuelle) : 5 % du salaire, primes comprises, depuis 1923, sur 12 000 F au plus, puis
+  18 000 F en 1928 ; 5,5 % en 1930, sur 24 000 F au plus en 1932 ; 6 % en 1933 ; le
+  plafond tombe au 1er janvier 1943 (ordonnance du 2 décembre 1944) ; 7 % depuis le 1er
+  octobre 1954 ; 6 % depuis le 5 avril 1955 ; 6,40 % en mars 1977, 7,40 % en 1984,
+  8,10 % en août 1986, 8,30 % en juillet 1987, 9,30 % en 1989, 8,25 % depuis le 1er
+  février 1991. L'exploitant, les collectivités concédantes et l'État versent le reste ;
+  depuis le 19 décembre 2012, la caisse de retraite complémentaire du transport seule.
+domaine: cotisations
+regimes:
+- chemins_fer_secondaires
+etape: acquerir_les_droits
+face: cotisation
+etat: approchee
+lit:
+- l'année du salaire et, depuis 1954, la date de son versement
+- >-
+  le salaire de l'agent, primes et avantages accessoires assimilés à une augmentation de
+  salaire compris, remboursements de frais, secours et gratifications exclus
+ecrit:
+- la retenue de l'agent pour sa pension, que le compte des scénarios 2 à 6 reçoit
+- >-
+  les versements de l'exploitant, des collectivités concédantes et de l'État, qui
+  financent la caisse sans entrer dans la retenue de l'agent
+dates_qui_decident:
+- revenu.annee
+# Les bornes sont au jour du versement du salaire, comme les décrets de financement le
+# disent depuis 1974 (« rémunérations versées à compter du ») ; le fichier du régime,
+# que le chargeur lit au 1er janvier (action 182), garde pour chaque année le taux en
+# vigueur au 1er janvier.
+versions:
+- id: avant_le_regime
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006757611, article: "loi du 22 juillet 1922, article 21", en_vigueur: 1922-07-25,
+     citation: "Le régime qui vient d'être défini entrera en vigueur le 1er janvier 1923.", lu_le: 2026-11-24}
+  nee_de: LEGIARTI000006757611
+  bornes:
+    revenu.annee: [null, 1923-01-01]
+  contenu:
+    droit: aucune retenue au régime avant le 1er janvier 1923
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI (83 rédactions de la loi), le 24 novembre 2026
+- id: retenue_de_1923
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006757557, article: "article 6", en_vigueur: 1922-07-25, lu_le: 2026-11-24,
+     citation: "Chaque agent subira une retenue de 5 p. 100 sur son salaire, et au maximum sur 12.000 F par an, pour être versée à la caisse autonome mutuelle."}
+  - {id: LEGIARTI000006757554, article: "article 5", en_vigueur: 1922-07-25, lu_le: 2026-11-24,
+     citation: "Tous les salariés seront soumis aux charges et bénéficieront des avantages des retraites, mais les salaires supérieurs à 12.000 F ne seront comptés que pour ce chiffre. Dans les traitements ou salaires, on comprendra les primes et tous les avantages accessoires assimilés à une augmentation de salaire qui ne constituent pas un remboursement de frais, un secours ou une gratification."}
+  - {id: LEGIARTI000006757559, article: "article 7", en_vigueur: 1922-07-25, lu_le: 2026-11-24,
+     citation: "Les versements de l'exploitant seront de 6 p. 100 des salaires jusqu'au maximum fixé de 12.000 F par agent et par an."}
+  - {id: LEGIARTI000006757562, article: "article 8", en_vigueur: 1922-07-25, lu_le: 2026-11-24,
+     citation: "L'Etat versera annuellement à la caisse autonome mutuelle une somme équivalente à celle qu'exigeraient de lui les charges qui résulteraient de l'affiliation des agents aux retraites ouvrières et paysannes, étant entendu que ce versement ne sera pas inférieur à 1 p. 100 du montant des salaires des agents en activité."}
+  nee_de: LEGIARTI000006757557
+  bornes:
+    revenu.annee: [1923-01-01, 1928-04-01]
+  contenu:
+    droit: >-
+      l'agent verse 5 % de son salaire, primes et avantages accessoires compris, sur
+      12 000 F par an au plus ; l'exploitant 6 % des mêmes salaires ; l'État au moins
+      1 % des salaires des agents en activité
+    parametres:
+      taux_agent: 0.05
+      plafond_annuel_francs: 12000
+      plafond_annuel_euros: 18.29
+      assiette: salaire_primes_comprises
+      taux_exploitant: 0.06
+      taux_etat_au_moins: 0.01
+  unites:
+    monnaie: >-
+      francs d'avant 1960 : 12 000 F font 120 nouveaux francs, soit 18,29 euros à
+      6,55957 F pour un euro
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    l'index LEGI et celui du Journal officiel, le 24 novembre 2026 : aucun exemple
+    chiffré de retenue
+- id: plafond_de_1928
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006757555, article: "article 5", en_vigueur: 1928-04-01, lu_le: 2026-11-24,
+     citation: "Tous les salariés seront soumis aux charges et bénéficieront des avantages des retraites, mais les salaires supérieurs à 18.000 F ne seront comptés que pour ce chiffre. Pour bénéficier de cette disposition, les agents qui avaient déjà dépassé le taux de 12.000 F au 1er janvier 1923, ou qui l'ont dépassé depuis cette date, devront, ainsi que leurs employeurs, verser rétroactivement à la caisse autonome mutuelle les retenues correspondantes."}
+  - {id: LEGIARTI000006757558, article: "article 6", en_vigueur: 1928-04-01, lu_le: 2026-11-24,
+     citation: "Chaque agent subira une retenue de 5 p. 100 sur son salaire, et au maximum sur 12.000 F par an, pour être versée à la caisse autonome mutuelle ; ce prélèvement sera porté à 5 1/2 p. 100 au 1er janvier 1930 et à 6 p. 100 au 1er janvier 1933."}
+  - {id: LEGIARTI000006757560, article: "article 7", en_vigueur: 1928-04-01, lu_le: 2026-11-24,
+     citation: "Les versements de l'exploitant seront de 6 p. 100 des salaires jusqu'au maximum fixé de 18.000 F par agent et par an. Ils seront portés à 6,5 % au 1er janvier 1930 et à 7 % au 1er janvier 1933."}
+  nee_de: LEGIARTI000006757555
+  bornes:
+    revenu.annee: [1928-04-01, 1930-01-01]
+  contenu:
+    droit: >-
+      5 % du salaire, primes comprises, sur 18 000 F au plus ; l'exploitant 6 % sur le
+      même plafond ; l'agent qui a dépassé 12 000 F depuis 1923 verse, avec son
+      employeur, les retenues de la part entre 12 000 et 18 000 F, pour que cette part
+      lui compte
+    lecture: >-
+      l'article 6 garde, dans la rédaction de 1928, « au maximum sur 12.000 F » ;
+      l'article 5, qui porte le plafond à 18 000 F et fait verser rétroactivement les
+      retenues au-delà de 12 000 F, et l'article 7, qui fixe celui de l'exploitant à
+      18 000 F, disent que la retenue porte jusqu'à 18 000 F
+    parametres:
+      taux_agent: 0.05
+      plafond_annuel_francs: 18000
+      plafond_annuel_euros: 27.44
+      assiette: salaire_primes_comprises
+      taux_exploitant: 0.06
+      taux_etat_au_moins: 0.01
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI et celui du Journal officiel, le 24 novembre 2026
+- id: retenue_de_1930
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006757558, article: "article 6", en_vigueur: 1928-04-01, lu_le: 2026-11-24,
+     citation: "ce prélèvement sera porté à 5 1/2 p. 100 au 1er janvier 1930 et à 6 p. 100 au 1er janvier 1933."}
+  - {id: LEGIARTI000006757555, article: "article 5", en_vigueur: 1928-04-01, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006757560, article: "article 7", en_vigueur: 1928-04-01, lu_le: 2026-11-24,
+     citation: "Ils seront portés à 6,5 % au 1er janvier 1930 et à 7 % au 1er janvier 1933."}
+  nee_de: LEGIARTI000006757558
+  bornes:
+    revenu.annee: [1930-01-01, 1932-04-02]
+  contenu:
+    droit: 5,5 % du salaire, primes comprises, sur 18 000 F au plus ; l'exploitant 6,5 %
+    parametres:
+      taux_agent: 0.055
+      plafond_annuel_francs: 18000
+      plafond_annuel_euros: 27.44
+      assiette: salaire_primes_comprises
+      taux_exploitant: 0.065
+      taux_etat_au_moins: 0.01
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI et celui du Journal officiel, le 24 novembre 2026
+- id: plafond_de_1932
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006757556, article: "article 5", en_vigueur: 1932-04-02, lu_le: 2026-11-24,
+     citation: "Tous les salariés seront soumis aux charges et bénéficieront des avantages des retraites, mais les salaires supérieurs à 24.000 F ne seront comptés que pour ce chiffre."}
+  - {id: LEGIARTI000006757558, article: "article 6", en_vigueur: 1928-04-01, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006757561, article: "article 7", en_vigueur: 1932-04-02, lu_le: 2026-11-24,
+     citation: "Les versements de l'exploitant seront effectués jusqu'au maximum fixé de 24.000 F par agent et par an."}
+  - {id: JORFTEXT000000484880, reference: "décret du 9 décembre 1933, Journal officiel n° 294 du 16 décembre 1933, p. 12482-12483, transcrit dans data/reference/textes/apportes/decret_1933_12_09_transports_sur_route_reseaux_secondaires.md", article: "article 3", publie_le: 1933-12-16, lu_le: 2026-11-29,
+     citation: "Art. 3. — Les versements incombant aux agents et aux exploitants en vertu de la loi du 31 mars 1932 sont calculés sur la fraction du salaire annuel n'excédant pas 24.000 fr. et d'après les taux fixés par les articles 4 et 5 de la loi du 31 mars 1928 modifiant et complétant la loi du 22 juillet 1922."}
+  nee_de: LEGIARTI000006757556
+  bornes:
+    revenu.annee: [1932-04-02, 1933-01-01]
+  contenu:
+    droit: >-
+      5,5 % du salaire, primes comprises, sur 24 000 F au plus ; l'exploitant 6,5 %
+      sur le même plafond
+    lecture: >-
+      la rédaction de 1932 de l'article 7 ne dit plus le taux de l'exploitant ; le
+      décret du 9 décembre 1933 (article 3) calcule les versements « incombant aux
+      agents et aux exploitants en vertu de la loi du 31 mars 1932 » d'après les taux de
+      la loi du 31 mars 1928 : ceux de l'article 7 dans sa rédaction de 1928, 6,5 %
+      depuis 1930 et 7 % au 1er janvier 1933
+    parametres:
+      taux_agent: 0.055
+      plafond_annuel_francs: 24000
+      plafond_annuel_euros: 36.59
+      assiette: salaire_primes_comprises
+      taux_exploitant: 0.065
+      taux_etat_au_moins: 0.01
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI et celui du Journal officiel, le 24 novembre 2026
+- id: retenue_de_1933
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006757556, article: "article 5", en_vigueur: 1932-04-02, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006757558, article: "article 6", en_vigueur: 1928-04-01, lu_le: 2026-11-24,
+     citation: "ce prélèvement sera porté à 5 1/2 p. 100 au 1er janvier 1930 et à 6 p. 100 au 1er janvier 1933."}
+  - {id: LEGIARTI000006757561, article: "article 7", en_vigueur: 1932-04-02, lu_le: 2026-11-24}
+  - {id: JORFTEXT000000484880, reference: "décret du 9 décembre 1933, Journal officiel n° 294 du 16 décembre 1933, p. 12482-12483, transcrit dans data/reference/textes/apportes/decret_1933_12_09_transports_sur_route_reseaux_secondaires.md", article: "article 3", publie_le: 1933-12-16, lu_le: 2026-11-29,
+     citation: "Art. 3. — Les versements incombant aux agents et aux exploitants en vertu de la loi du 31 mars 1932 sont calculés sur la fraction du salaire annuel n'excédant pas 24.000 fr. et d'après les taux fixés par les articles 4 et 5 de la loi du 31 mars 1928 modifiant et complétant la loi du 22 juillet 1922."}
+  nee_de: LEGIARTI000006757556
+  bornes:
+    revenu.annee: [1933-01-01, 1942-12-28]
+  contenu:
+    droit: >-
+      6 % du salaire, primes comprises, sur 24 000 F au plus ; l'exploitant 7 % sur le
+      même plafond
+    lecture: >-
+      la rédaction de 1932 de l'article 7 ne dit plus le taux de l'exploitant ; le
+      décret du 9 décembre 1933 (article 3) calcule les versements « incombant aux
+      agents et aux exploitants en vertu de la loi du 31 mars 1932 » d'après les taux de
+      la loi du 31 mars 1928 : ceux de l'article 7 dans sa rédaction de 1928, 6,5 %
+      depuis 1930 et 7 % au 1er janvier 1933
+    parametres:
+      taux_agent: 0.06
+      plafond_annuel_francs: 24000
+      plafond_annuel_euros: 36.59
+      assiette: salaire_primes_comprises
+      taux_exploitant: 0.07
+      taux_etat_au_moins: 0.01
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI et celui du Journal officiel, le 24 novembre 2026
+- id: majoration_de_1942
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006757556, article: "article 5", en_vigueur: 1932-04-02, lu_le: 2026-11-24}
+  - {id: LEGIARTI000006757558, article: "article 6", en_vigueur: 1928-04-01, lu_le: 2026-11-24,
+     citation: "ce prélèvement sera porté à 5 1/2 p. 100 au 1er janvier 1930 et à 6 p. 100 au 1er janvier 1933."}
+  - {id: LEGIARTI000006757561, article: "article 7", en_vigueur: 1932-04-02, lu_le: 2026-11-24}
+  - {id: JORFTEXT000000484880, reference: "décret du 9 décembre 1933, Journal officiel n° 294 du 16 décembre 1933, p. 12482-12483, transcrit dans data/reference/textes/apportes/decret_1933_12_09_transports_sur_route_reseaux_secondaires.md", article: "article 3", publie_le: 1933-12-16, lu_le: 2026-11-29,
+     citation: "Art. 3. — Les versements incombant aux agents et aux exploitants en vertu de la loi du 31 mars 1932 sont calculés sur la fraction du salaire annuel n'excédant pas 24.000 fr. et d'après les taux fixés par les articles 4 et 5 de la loi du 31 mars 1928 modifiant et complétant la loi du 22 juillet 1922."}
+  - {id: JORFTEXT000000705322, reference: "loi n° 1025 du 18 novembre 1942, Journal officiel de l'État français n° 310 du 27 décembre 1942, p. 4213-4214, transcrit dans data/reference/textes/apportes/loi_1942_11_18_indemnites_cherte_de_vie_reseaux_secondaires.md", article: "article 6", publie_le: 1942-12-27, lu_le: 2026-11-29,
+     citation: "Art. 6. — Afin de permettre à la caisse autonome de retraites des petits cheminots de faire face aux charges nouvelles qui résultent de l'application des dispositions de la présente loi, les versements des exploitants prévus à l'article 7 de la loi du 22 juillet 1922, modifiée et complétée par les lois des 31 mars 1928, 31 mars 1932 et 18 janvier 1936, seront majorés de 3 p. 100 des salaires et traitements."}
+  nee_de: JORFTEXT000000705322
+  bornes:
+    revenu.annee: [1942-12-28, 1943-01-01]
+  contenu:
+    droit: >-
+      6 % du salaire, primes comprises, sur 24 000 F au plus ; l'exploitant 10 % sur le
+      même plafond : ses 7 % de 1933, « majorés de 3 p. 100 des salaires et
+      traitements » pour que la caisse serve les indemnités de cherté de vie de la loi
+      du 18 novembre 1942 (article 6)
+    lecture: >-
+      l'article 6 n'a pas de date d'effet propre : il vaut depuis le lendemain de la
+      publication de la loi au Journal officiel du 27 décembre 1942. Il majore « les
+      versements des exploitants prévus à l'article 7 » de la loi de 1922 : la fiche
+      tient la majoration pour assise, comme eux, sur 24 000 F au plus
+    parametres:
+      taux_agent: 0.06
+      plafond_annuel_francs: 24000
+      plafond_annuel_euros: 36.59
+      assiette: salaire_primes_comprises
+      taux_exploitant: 0.10
+      taux_etat_au_moins: 0.01
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    la loi au fac-similé du Journal officiel, le 29 novembre 2026 : aucun exemple
+    chiffré de versement
+- id: sans_plafond_depuis_1943
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000321427, reference: "ordonnance du 2 décembre 1944, Journal officiel n° 140 du 3 décembre 1944, p. 1644-1645, transcrit dans data/reference/textes/apportes/ordonnance_1944_12_02_retraites_reseaux_secondaires.md", article: "article 3, 1°", publie_le: 1944-12-03, lu_le: 2026-11-29,
+     citation: "1° Le maximum de 24.000 fr. assigné aux traitements et salaires soumis à retenues ou versements pour la retraite par les articles 5, 6 et 7 de la loi du 22 juillet 1922 modifiée est supprimé. Les retenues et versements seront effectués sur la totalité des traitements ou salaires prévus au paragraphe 5 de l'article 5 ;"}
+  - {id: JORFTEXT000000321427, reference: "ordonnance du 2 décembre 1944, Journal officiel n° 140 du 3 décembre 1944, p. 1644-1645, transcrit dans data/reference/textes/apportes/ordonnance_1944_12_02_retraites_reseaux_secondaires.md", article: "article 12", publie_le: 1944-12-03, lu_le: 2026-11-29,
+     citation: "Les dispositions de la présente ordonnance, sauf celles prévues aux articles 4 et 11, prendront effet du 1er janvier 1943."}
+  - {id: JORFTEXT000000321427, reference: "ordonnance du 2 décembre 1944, Journal officiel n° 140 du 3 décembre 1944, p. 1644-1645, transcrit dans data/reference/textes/apportes/ordonnance_1944_12_02_retraites_reseaux_secondaires.md", article: "article 3, 3°", publie_le: 1944-12-03, lu_le: 2026-11-29,
+     citation: "3° Toutefois, les mêmes agents dont le salaire entrant en ligne de compte pour la retraite a dépassé le taux de 24.000 fr. au cours de l'une quelconque des années ayant précédé cette date, auront la faculté de verser rétroactivement à la caisse autonome mutuelle la totalité des diverses contributions correspondant au montant de ce dépassement, y compris la part de l'Etat et des pouvoirs concédants."}
+  - {id: LEGIARTI000006757558, article: "article 6", en_vigueur: 1928-04-01, lu_le: 2026-11-24,
+     citation: "ce prélèvement sera porté à 5 1/2 p. 100 au 1er janvier 1930 et à 6 p. 100 au 1er janvier 1933."}
+  - {id: LEGIARTI000006757560, article: "article 7", en_vigueur: 1928-04-01, lu_le: 2026-11-24,
+     citation: "Ils seront portés à 6,5 % au 1er janvier 1930 et à 7 % au 1er janvier 1933."}
+  - {id: JORFTEXT000000705322, reference: "loi n° 1025 du 18 novembre 1942, Journal officiel de l'État français n° 310 du 27 décembre 1942, p. 4213-4214, transcrit dans data/reference/textes/apportes/loi_1942_11_18_indemnites_cherte_de_vie_reseaux_secondaires.md", article: "article 6", publie_le: 1942-12-27, lu_le: 2026-11-29,
+     citation: "Art. 6. — Afin de permettre à la caisse autonome de retraites des petits cheminots de faire face aux charges nouvelles qui résultent de l'application des dispositions de la présente loi, les versements des exploitants prévus à l'article 7 de la loi du 22 juillet 1922, modifiée et complétée par les lois des 31 mars 1928, 31 mars 1932 et 18 janvier 1936, seront majorés de 3 p. 100 des salaires et traitements."}
+  - {id: JORFTEXT000000874494, reference: "ordonnance du 29 novembre 1944, Journal officiel n° 137 du 30 novembre 1944, p. 1557, transcrit dans data/reference/textes/apportes/ordonnance_1944_11_29_indemnites_cherte_de_vie_reseaux_secondaires.md", article: "articles 1er et 8", publie_le: 1944-11-30, lu_le: 2026-11-29,
+     citation: "Art. 1er. — Est expressément constatée la nullité de l'acte de l'autorité de fait se disant « Gouvernement de l'Etat français » dit loi n° 1025 du 18 novembre 1942 portant majoration des indemnités de cherté de vie allouées aux bénéficiaires des pensions de la loi du 22 juillet 1922, modifiée par les lois des 31 mars 1928, 31 mars 1932 et 18 janvier 1936. Toutefois, échappent à la nullité les effets résultant de l'application dudit acte antérieurement à la mise en vigueur de la présente ordonnance. Art. 8. — Afin de permettre à la caisse autonome mutuelle de retraites des petits cheminots de faire face aux charges nouvelles qui résultent de l'application des dispositions de la présente ordonnance, les versements des exploitants prévus à l'article 7 de la loi du 22 juillet 1922 modifiée seront majorés de 3 p. 100 des salaires et traitements."}
+  nee_de: JORFTEXT000000321427
+  bornes:
+    revenu.annee: [1943-01-01, 1954-10-01]
+  contenu:
+    droit: >-
+      6 % de tout le salaire, primes comprises, sans plafond : l'ordonnance du 2
+      décembre 1944 supprime le maximum de 24 000 F et fait effectuer retenues et
+      versements « sur la totalité des traitements ou salaires » (article 3, 1°), avec
+      effet du 1er janvier 1943 (article 12) ; elle ne touche pas au taux, celui de
+      l'article 6 depuis 1933. L'exploitant verse 10 % du salaire
+    conditions: >-
+      l'agent dont le salaire a dépassé 24 000 F avant 1943 peut verser rétroactivement
+      toutes les contributions de ce dépassement, parts de l'État et des pouvoirs
+      concédants comprises, pour que sa pension le compte (article 3, 3°) ; la demande
+      se fait dans l'année qui suit la publication de l'ordonnance, les versements
+      s'échelonnent sur cinq ans au plus
+    lecture: >-
+      le « mode de calcul des charges » que l'index LEGI dit modifié est l'assiette : la
+      totalité du salaire au lieu de 24 000 F au plus. Le taux de l'agent ne change pas
+      avant le décret n° 54-953, qui « porte » les versements à 7 % pour l'agent et 13 %
+      pour l'exploitant au 1er octobre 1954. L'exploitant verse les 7 % de l'article 7
+      (rédaction de 1928), « majorés de 3 p. 100 des salaires et traitements » par la
+      loi du 18 novembre 1942 (article 6), puis, la loi déclarée nulle mais ses effets
+      passés gardés, par l'ordonnance du 29 novembre 1944 (articles 1er et 8) : 10 %.
+      L'État verse au moins 1 % (article 8 de la loi de 1922)
+    parametres:
+      taux_agent: 0.06
+      plafond_annuel_francs: null
+      assiette: salaire_primes_comprises
+      taux_exploitant: 0.10
+      taux_etat_au_moins: 0.01
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    l'ordonnance et les décrets de financement au fac-similé du Journal officiel, le 29
+    novembre 2026 : aucun exemple chiffré de retenue
+- id: decret_de_1954
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000673682, reference: "décret n° 54-953 du 14 septembre 1954, Journal officiel n° 222 du 23 septembre 1954, p. 9057, transcrit dans data/reference/textes/apportes/decret_1954_09_14_fonctionnement_caisse_reseaux_secondaires.md", article: "article 2", publie_le: 1954-09-23, lu_le: 2026-11-29,
+     citation: "A compter du 1er octobre 1954 les versements effectués à la caisse autonome mutuelle des retraites des agents des chemins de fer secondaires d'intérêt général, des chemins de fer d'intérêt local et des tramways sont portés aux taux suivants : Exploitants : 13 p. 100 des salaires effectivement payés. Agents affiliés : 7 p. 100 des salaires effectivement payés. Autorités concédantes : 8 p. 100 des salaires effectivement payés. Etat : 8 p. 100 des salaires effectivement payés."}
+  - {id: JORFTEXT000000673682, reference: "décret n° 54-953 du 14 septembre 1954, Journal officiel n° 222 du 23 septembre 1954, p. 9057, transcrit dans data/reference/textes/apportes/decret_1954_09_14_fonctionnement_caisse_reseaux_secondaires.md", article: "article 4", publie_le: 1954-09-23, lu_le: 2026-11-29,
+     citation: "Les personnels qui seront embauchés postérieurement au 1er octobre 1954 dans une des entreprises visées par la loi du 22 juillet 1922 et les textes subséquents y compris celles visées aux alinéas 3 et 4 du paragraphe 4 de l'article 1er de ladite loi, seront affiliés pour les risques vieillesse et invalidité au régime général de la sécurité sociale."}
+  nee_de: JORFTEXT000000673682
+  bornes:
+    revenu.annee: [1954-10-01, 1955-04-05]
+  contenu:
+    droit: >-
+      dès le 1er octobre 1954, l'agent verse 7 % des salaires effectivement payés,
+      l'exploitant 13 %, les autorités concédantes 8 %, l'État 8 % : 36 % en tout
+    lecture: >-
+      lu au fac-similé du Journal officiel du 23 septembre 1954, p. 9057 ; l'index n'en
+      a que la notice (« ART. 2 : VERSEMENT DES COTISATIONS »). Seuls les agents
+      embauchés au plus tard le 1er octobre 1954 restent à la caisse ; les suivants vont
+      au régime général (article 4)
+    parametres:
+      taux_agent: 0.07
+      plafond_annuel_francs: null
+      assiette: salaire_effectivement_paye
+      taux_exploitant: 0.13
+      taux_autorites_concedantes: 0.08
+      taux_etat: 0.08
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    l'ordonnance et les décrets de financement au fac-similé du Journal officiel, le 29
+    novembre 2026 : aucun exemple chiffré de retenue
+- id: loi_de_1955
+  statut: lue
+  textes:
+  - {reference: "loi n° 55-359 du 3 avril 1955, Journal officiel n° 82 du 4 avril 1955, p. 3371, transcrit dans data/reference/textes/apportes/loi_1955_04_03_comptes_speciaux_taux_reseaux_secondaires.md", article: "article 49, alinéa 2", publie_le: 1955-04-04, lu_le: 2026-11-30,
+     citation: "Le taux des cotisations, fixé par le décret n° 54-953 du 14 septembre 1954, est modifié comme suit : « Exploitant 11 p. 100. « Salariés 6 — « Collectivités concédantes 2 — « Etat 8 —"}
+  bornes:
+    revenu.annee: [1955-04-05, 1970-08-01]
+  contenu:
+    droit: >-
+      dès le 5 avril 1955, l'agent verse 6 % des salaires effectivement payés,
+      l'exploitant 11 %, les collectivités concédantes 2 %, l'État 8 % : 27 % en tout.
+      La même loi ouvre, pour 1955, un crédit d'un milliard de francs versé à la caisse
+      (article 49, alinéa 1er)
+    lecture: >-
+      la loi manque aux index de la DILA ; lue au fac-similé du Journal officiel du 4
+      avril 1955, p. 3371. Elle ne date pas ces taux : ils valent le 5 avril 1955,
+      lendemain de sa publication. Le décret n° 74-171 abroge l'alinéa « en tant qu'il
+      modifie le taux des cotisations » (article 1er), pour les rémunérations versées
+      depuis le 1er janvier 1974 (version decret_de_1974)
+    parametres:
+      taux_agent: 0.06
+      plafond_annuel_francs: null
+      assiette: salaire_effectivement_paye
+      taux_exploitant: 0.11
+      taux_collectivites_concedantes: 0.02
+      taux_etat: 0.08
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    la loi n° 55-359 et les décrets de financement au fac-similé du Journal officiel, le
+    30 novembre 2026 : aucun exemple chiffré de retenue
+- id: majoration_de_1970
+  statut: lue
+  textes:
+  - {reference: "décret n° 70-685 du 30 juillet 1970, Journal officiel n° 176 du 31 juillet 1970, p. 7164, transcrit dans data/reference/textes/apportes/decret_1970_07_30_financement_reseaux_secondaires.md", article: "article 1er", publie_le: 1970-07-31, lu_le: 2026-11-29,
+     citation: "Art. 1er. — A compter du 1er août 1970, les versements effectués à la caisse autonome mutuelle de retraites par les exploitants sont affectés d'une majoration égale à 0,20 p. 100 des salaires effectivement payés."}
+  - {id: JORFTEXT000000331086, reference: "décret n° 74-171 du 26 février 1974, Journal officiel n° 52 du 28 février 1974, p. 2337-2338, transcrit dans data/reference/textes/apportes/decret_1974_02_26_financement_reseaux_secondaires.md", article: "article 3, alinéa 2", publie_le: 1974-02-28, lu_le: 2026-11-29,
+     citation: "Est abrogé le décret n° 70-689 du 30 juillet 1970 relatif au financement de la caisse autonome mutuelle de retraites des agents des chemins de fer secondaires d'intérêt général, des chemins de fer d'intérêt local et des tramways."}
+  bornes:
+    revenu.annee: [1970-08-01, 1974-01-01]
+  contenu:
+    droit: >-
+      l'agent 6 %, l'exploitant 11 %, les collectivités concédantes 2 %, l'État 8 %,
+      taux de la loi n° 55-359 (article 49), cités à la version loi_de_1955 ; depuis le
+      1er août 1970, les versements de l'exploitant « sont affectés d'une majoration
+      égale à 0,20 p. 100 des salaires effectivement payés » (décret n° 70-685, article
+      1er) : 11,20 %, et 27,20 % en tout, jusqu'aux taux du décret n° 74-171, qui
+      l'abroge
+    lecture: >-
+      le décret manque aux index de la DILA ; il paraît au Journal officiel du 31
+      juillet 1970, p. 7164, sous le n° 70-685, que la rédaction de l'index LEGI du
+      décret n° 74-171 lui donne aussi : le « n° 70-689 » de l'article 3 de ce décret,
+      au Journal officiel, est une coquille
+    parametres:
+      taux_agent: 0.06
+      plafond_annuel_francs: null
+      assiette: salaire_effectivement_paye
+      taux_exploitant: 0.11
+      majoration_exploitant: 0.002
+      taux_collectivites_concedantes: 0.02
+      taux_etat: 0.08
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    l'ordonnance et les décrets de financement au fac-similé du Journal officiel, le 29
+    novembre 2026 : aucun exemple chiffré de retenue
+- id: decret_de_1974
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000331086, reference: "décret n° 74-171 du 26 février 1974, Journal officiel n° 52 du 28 février 1974, p. 2337-2338, transcrit dans data/reference/textes/apportes/decret_1974_02_26_financement_reseaux_secondaires.md", article: "article 2", publie_le: 1974-02-28, lu_le: 2026-11-29,
+     citation: "Le taux des cotisations à la caisse autonome mutuelle de retraites des agents des chemins de fer secondaires d'intérêt local et des tramways est fixé ainsi qu'il suit : Exploitant 12,60 p. 100 Salariés 6 — Collectivités concédantes 2 — Etat 8 —"}
+  - {id: JORFTEXT000000331086, reference: "décret n° 74-171 du 26 février 1974, Journal officiel n° 52 du 28 février 1974, p. 2337-2338, transcrit dans data/reference/textes/apportes/decret_1974_02_26_financement_reseaux_secondaires.md", article: "article 3, alinéa 1er", publie_le: 1974-02-28, lu_le: 2026-11-29,
+     citation: "Les dispositions du présent décret sont applicables aux cotisations assises sur les rémunérations versées à compter du 1er janvier 1974."}
+  - {id: LEGIARTI000006271729, article: "décret n° 74-171, article 3", en_vigueur: 1974-02-28, lu_le: 2026-11-24,
+     citation: "Les dispositions du présent décret sont applicables aux cotisations assises sur les rémunérations versées à compter du 1er janvier 1974."}
+  nee_de: JORFTEXT000000331086
+  bornes:
+    revenu.annee: [1974-01-01, 1977-03-01]
+  contenu:
+    droit: >-
+      sur les rémunérations versées depuis le 1er janvier 1974 : l'agent 6 %,
+      l'exploitant 12,60 %, les collectivités concédantes 2 %, l'État 8 % : 28,60 % en
+      tout
+    lecture: >-
+      la rédaction première de l'article 2, que l'index LEGI ne porte pas, lue au
+      fac-similé du Journal officiel du 28 février 1974 ; le texte imprimé omet
+      « d'intérêt général, des chemins de fer » dans le nom de la caisse
+    parametres:
+      taux_agent: 0.06
+      plafond_annuel_francs: null
+      assiette: salaire_effectivement_paye
+      taux_exploitant: 0.126
+      taux_collectivites_concedantes: 0.02
+      taux_etat: 0.08
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    l'ordonnance et les décrets de financement au fac-similé du Journal officiel, le 29
+    novembre 2026 : aucun exemple chiffré de retenue
+- id: decret_de_1977
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000703471, reference: "décret n° 77-171 du 21 février 1977, Journal officiel n° 49 du 27 février 1977, p. 1106, transcrit dans data/reference/textes/apportes/decret_1977_02_21_financement_reseaux_secondaires.md", article: "article 2", publie_le: 1977-02-27, lu_le: 2026-11-29,
+     citation: "Le taux de la cotisation à la charge des salariés fixé par l'article 2 du décret susvisé du 26 février 1974 est porté à 6,40 p. 100."}
+  - {id: JORFTEXT000000703471, reference: "décret n° 77-171 du 21 février 1977, Journal officiel n° 49 du 27 février 1977, p. 1106, transcrit dans data/reference/textes/apportes/decret_1977_02_21_financement_reseaux_secondaires.md", article: "article 1er", publie_le: 1977-02-27, lu_le: 2026-11-29,
+     citation: "Le taux de la cotisation à la charge des exploitants fixé par l'article 2 du décret susvisé du 26 février 1974 est porté à 13 p. 100."}
+  - {id: JORFTEXT000000703471, reference: "décret n° 77-171 du 21 février 1977, Journal officiel n° 49 du 27 février 1977, p. 1106, transcrit dans data/reference/textes/apportes/decret_1977_02_21_financement_reseaux_secondaires.md", article: "article 3", publie_le: 1977-02-27, lu_le: 2026-11-29,
+     citation: "Les dispositions des articles 1er et 2 sont applicables aux cotisations assises sur les rémunérations versées à compter du 1er mars 1977."}
+  nee_de: JORFTEXT000000703471
+  bornes:
+    revenu.annee: [1977-03-01, 1984-01-01]
+  contenu:
+    droit: >-
+      sur les rémunérations versées depuis le 1er mars 1977 : l'agent 6,40 %,
+      l'exploitant 13 % ; les collectivités concédantes 2 % et l'État 8 %, comme en
+      1974 : 29,40 % en tout
+    lecture: >-
+      la rédaction première de l'article 2, que l'index LEGI ne porte pas, lue au
+      fac-similé du Journal officiel du 27 février 1977
+    parametres:
+      taux_agent: 0.064
+      plafond_annuel_francs: null
+      assiette: salaire_effectivement_paye
+      taux_exploitant: 0.13
+      taux_collectivites_concedantes: 0.02
+      taux_etat: 0.08
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    l'ordonnance et les décrets de financement au fac-similé du Journal officiel, le 29
+    novembre 2026 : aucun exemple chiffré de retenue
+- id: decret_de_1983
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000309743, article: "décret n° 83-1200 du 30 décembre 1983 (notice)", publie_le: 1983-12-31, lu_le: 2026-11-24,
+     citation: "LE TAUX DE LA COTISATION A LA CHARGE DES SALARIES FIXE PAR L'ART. 2 DU DECRET 77171 DU 21-02-1977 EST PORTE A 7,40%. APPLICATION AUX COTISATIONS ASSISES SUR LES REMUNERATIONS VERSEES A COMPTER DU 01-01-1984."}
+  - {id: LEGIARTI000006766151, article: "décret n° 74-171, article 2", en_vigueur: 1983-12-31, lu_le: 2026-11-24,
+     citation: "Le taux des cotisations à la caisse autonome mutuelle de retraites des agents des chemins de fer secondaires d'intérêt local et des tramways est fixé ainsi qu'il suit : Exploitant ... 13 % Salariés ... 7,40 % Collectivités concédantes ... 2 % Etat ... 8 %"}
+  - {id: LEGIARTI000006766156, article: "décret n° 77-171, article 2", en_vigueur: 1983-12-31, lu_le: 2026-11-24,
+     citation: "Le taux de la cotisation à la charge des salariés fixé par l'article 2 du décret susvisé du 26 février 1974 est porté à 7,40 %."}
+  nee_de: JORFTEXT000000309743
+  bornes:
+    revenu.annee: [1984-01-01, 1986-08-01]
+  contenu:
+    droit: >-
+      sur les rémunérations versées depuis le 1er janvier 1984 : l'agent 7,40 %,
+      l'exploitant 13 %, les collectivités concédantes 2 %, l'État 8 %
+    parametres:
+      taux_agent: 0.074
+      plafond_annuel_francs: null
+      assiette: salaire_effectivement_paye
+      taux_exploitant: 0.13
+      taux_collectivites_concedantes: 0.02
+      taux_etat: 0.08
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI et celui du Journal officiel, le 24 novembre 2026
+- id: decret_de_1986
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000332014, article: "décret n° 86-873 du 29 juillet 1986 (notice)", publie_le: 1986-07-30, lu_le: 2026-11-24,
+     citation: "LE TAUX PREVU A L'ART. 2 DU DECRET 74171 DU 26-02-1974 EST PORTE A 8,10%. ABROGATION DU DECRET 831200 DU 30-12-1983. ENTREE EN VIGUEUR: 01-08-1986."}
+  - {id: LEGIARTI000006770380, article: "décret n° 87-462 du 30 juin 1987, article 1er", en_vigueur: 1987-07-01, lu_le: 2026-11-24,
+     citation: "le taux des cotisations à la caisse autonome mutuelle de retraites des agents des chemins de fer secondaires d'intérêt général, des chemins de fer d'intérêt local et des tramways, à la charge des salariés, est porté de 8,10 p. 100 à 8,30 p. 100 du 1er juillet 1987 au 30 juin 1988."}
+  nee_de: JORFTEXT000000332014
+  bornes:
+    revenu.annee: [1986-08-01, 1987-07-01]
+  contenu:
+    droit: >-
+      l'agent 8,10 % depuis le 1er août 1986 ; le taux que la notice dit « porté à
+      8,10 % » est le sien, comme le décret n° 87-462 le dit en le portant « de 8,10 p.
+      100 à 8,30 p. 100 »
+    parametres:
+      taux_agent: 0.081
+      plafond_annuel_francs: null
+      assiette: salaire_effectivement_paye
+      taux_exploitant: 0.13
+      taux_collectivites_concedantes: 0.02
+      taux_etat: 0.08
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI et celui du Journal officiel, le 24 novembre 2026
+- id: relevement_de_1987
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006770380, article: "décret n° 87-462 du 30 juin 1987, article 1er", en_vigueur: 1987-07-01, lu_le: 2026-11-24,
+     citation: "A titre exceptionnel et par dérogation aux dispositions de l'article 2 du décret n° 74-171 du 26 février 1974 susvisé, le taux des cotisations à la caisse autonome mutuelle de retraites des agents des chemins de fer secondaires d'intérêt général, des chemins de fer d'intérêt local et des tramways, à la charge des salariés, est porté de 8,10 p. 100 à 8,30 p. 100 du 1er juillet 1987 au 30 juin 1988."}
+  - {id: JORFTEXT000000517046, reference: "décret n° 87-462 du 30 juin 1987, Journal officiel n° 150 du 1er juillet 1987, p. 7148, transcrit dans data/reference/textes/apportes/decret_1987_06_30_cotisation_salaries_reseaux_secondaires.md", article: "article 1er", publie_le: 1987-07-01, lu_le: 2026-11-29,
+     citation: "A titre exceptionnel et par dérogation aux dispositions de l'article 2 du décret n° 74-171 du 26 février 1974 susvisé, le taux des cotisations à la caisse autonome mutuelle de retraites des agents des chemins de fer secondaires d'intérêt général, des chemins de fer d'intérêt local et des tramways, à la charge des salariés, est porté de 8,10 p. 100 à 8,30 p. 100 du 1er juillet 1987 au 30 juin 1988."}
+  nee_de: LEGIARTI000006770380
+  bornes:
+    revenu.annee: [1987-07-01, 1988-07-01]
+  contenu:
+    droit: >-
+      l'agent 8,30 %, à titre exceptionnel, du 1er juillet 1987 au 30 juin 1988 ; les
+      employeurs comme en 1986, le décret ne dérogeant à l'article 2 du décret
+      n° 74-171 que pour l'agent
+    parametres:
+      taux_agent: 0.083
+      plafond_annuel_francs: null
+      assiette: salaire_effectivement_paye
+      taux_exploitant: 0.13
+      taux_collectivites_concedantes: 0.02
+      taux_etat: 0.08
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI, le 24 novembre 2026
+- id: decret_de_juin_1988
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006772894, article: "décret n° 88-797 du 22 juin 1988, article 1er", en_vigueur: 1988-07-02, lu_le: 2026-11-24,
+     citation: "Le taux de la cotisation à la charge des salariés fixé par l'article 2 du décret du 26 février 1974 modifié susvisé est porté à 8,3 p. 100."}
+  - {id: LEGIARTI000006772895, article: "décret n° 88-797, article 2", en_vigueur: 1988-07-02, lu_le: 2026-11-24,
+     citation: "Les dispositions de l'article 1er du présent décret sont applicables aux cotisations assises sur les rémunérations versées à compter du 1er juillet 1988."}
+  - {id: LEGIARTI000006766152, article: "décret n° 74-171, article 2", en_vigueur: 1988-07-02, lu_le: 2026-11-24,
+     citation: "Exploitant : 13 % Salariés : 8,30 % Collectivités concédantes : 2 % Etat : 8 %"}
+  nee_de: LEGIARTI000006772894
+  bornes:
+    revenu.annee: [1988-07-01, 1989-01-01]
+  contenu:
+    droit: >-
+      sur les rémunérations versées depuis le 1er juillet 1988 : l'agent 8,30 %,
+      l'exploitant 13 %, les collectivités concédantes 2 %, l'État 8 %
+    parametres:
+      taux_agent: 0.083
+      plafond_annuel_francs: null
+      assiette: salaire_effectivement_paye
+      taux_exploitant: 0.13
+      taux_collectivites_concedantes: 0.02
+      taux_etat: 0.08
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI, le 24 novembre 2026
+- id: decret_de_decembre_1988
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006773691, article: "décret n° 88-1224 du 30 décembre 1988, article 1er", en_vigueur: 1988-12-31, lu_le: 2026-11-24,
+     citation: "Le taux de la cotisation à la charge des salariés fixé par l'article 2 du décret du 26 février 1974 modifié susvisé est porté à 9,3 p. 100."}
+  - {id: LEGIARTI000006773692, article: "décret n° 88-1224, article 2", en_vigueur: 1988-12-31, lu_le: 2026-11-24,
+     citation: "Les dispositions de l'article 1er du présent décret sont applicables aux cotisations assises sur les rémunérations versées à compter du 1er janvier 1989."}
+  - {id: LEGIARTI000006766153, article: "décret n° 74-171, article 2", en_vigueur: 1988-12-31, lu_le: 2026-11-24,
+     citation: "Exploitant : 13 % Salariés : 9,30 % Collectivités concédantes : 2 % Etat : 8 %"}
+  - {id: JORFTEXT000000867894, reference: "décret n° 88-1224 du 30 décembre 1988, Journal officiel n° 305 du 31 décembre 1988, p. 16803-16804, transcrit dans data/reference/textes/apportes/decret_1988_12_30_cotisation_salaries_reseaux_secondaires.md", article: "article 1er", publie_le: 1988-12-31, lu_le: 2026-11-29,
+     citation: "Le taux de la cotisation à la charge des salariés fixé par l'article 2 du décret du 26 février 1974 modifié susvisé est porté à 9,3 p. 100."}
+  - {id: JORFTEXT000000867894, reference: "décret n° 88-1224 du 30 décembre 1988, Journal officiel n° 305 du 31 décembre 1988, p. 16803-16804, transcrit dans data/reference/textes/apportes/decret_1988_12_30_cotisation_salaries_reseaux_secondaires.md", article: "article 2", publie_le: 1988-12-31, lu_le: 2026-11-29,
+     citation: "Les dispositions de l'article 1er du présent décret sont applicables aux cotisations assises sur les rémunérations versées à compter du 1er janvier 1989."}
+  - {id: JORFTEXT000000867894, reference: "décret n° 88-1224 du 30 décembre 1988, Journal officiel n° 305 du 31 décembre 1988, p. 16803-16804, transcrit dans data/reference/textes/apportes/decret_1988_12_30_cotisation_salaries_reseaux_secondaires.md", article: "article 3", publie_le: 1988-12-31, lu_le: 2026-11-29,
+     citation: "Est abrogé à compter du 1er janvier 1989 le décret n° 88-797 du 22 juin 1988 relatif au financement de la caisse autonome mutuelle de retraites des chemins de fer secondaires d'intérêt général, des chemins de fer d'intérêt local et des tramways."}
+  nee_de: LEGIARTI000006773691
+  bornes:
+    revenu.annee: [1989-01-01, 1991-02-01]
+  contenu:
+    droit: >-
+      sur les rémunérations versées depuis le 1er janvier 1989 : l'agent 9,30 %,
+      l'exploitant 13 %, les collectivités concédantes 2 %, l'État 8 %
+    parametres:
+      taux_agent: 0.093
+      plafond_annuel_francs: null
+      assiette: salaire_effectivement_paye
+      taux_exploitant: 0.13
+      taux_collectivites_concedantes: 0.02
+      taux_etat: 0.08
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI, le 24 novembre 2026
+- id: decret_de_fevrier_1991
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006775751, article: "décret n° 91-227 du 27 février 1991, article 1er", en_vigueur: 1991-02-28, lu_le: 2026-11-24,
+     citation: "Le taux de la cotisation à la charge des salariés fixé par l'article 2 du décret du 26 février 1974 modifié susvisé est fixé à 8,25 p. 100."}
+  - {id: LEGIARTI000006775753, article: "décret n° 91-227, article 3", en_vigueur: 1991-02-28, lu_le: 2026-11-24,
+     citation: "Le taux de la cotisation à la charge des exploitants fixé à l'article 2 du décret du 26 février 1974 modifié susvisé est fixé à 14,6 p. 100."}
+  - {id: LEGIARTI000006775754, article: "décret n° 91-227, article 4", en_vigueur: 1991-02-28, lu_le: 2026-11-24,
+     citation: "Les dispositions du présent décret sont applicables aux cotisations dues sur les rémunérations versées à compter du 1er février 1991."}
+  - {id: LEGIARTI000006775752, article: "décret n° 91-227, article 2", en_vigueur: 1991-02-28, lu_le: 2026-11-24,
+     citation: "Sont bénéficiaires de la remise forfaitaire prévue à l'article 28 de la loi n° 91-73 du 18 janvier 1991 susvisée les salariés redevables, à titre obligatoire, de cotisations d'assurance vieillesse au régime spécial institué par la loi du 22 juillet 1922. Le montant de la remise forfaitaire est égal à 42 F par mois et par salarié lorsque celui-ci travaille à temps plein."}
+  nee_de: LEGIARTI000006775751
+  bornes:
+    revenu.annee: [1991-02-01, 1991-07-01]
+  contenu:
+    droit: >-
+      sur les rémunérations versées depuis le 1er février 1991 : l'agent 8,25 %, moins
+      une remise forfaitaire de 42 F par mois au temps plein, réduite à proportion du
+      traitement ; l'exploitant 14,6 %
+    parametres:
+      taux_agent: 0.0825
+      remise_forfaitaire_francs_par_mois: 42
+      plafond_annuel_francs: null
+      assiette: salaire_effectivement_paye
+      taux_exploitant: 0.146
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI, le 24 novembre 2026
+- id: taux_des_regimes_speciaux_de_1991
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006775977, article: "décret n° 91-613 du 28 juin 1991, article 12", en_vigueur: 1991-07-01, lu_le: 2026-11-24,
+     citation: "Le taux des cotisations à la Caisse autonome mutuelle de retraites des agents des chemins de fer secondaires d'intérêt général, des chemins de fer d'intérêt local et des tramways est fixé à 32,85%, soit 14,60% à la charge des exploitants, 8,25% à la charge des salariés, 2% à la charge des collectivités concédantes et 8% à la charge de l'Etat."}
+  - {id: LEGIARTI000006744043, article: "code de la sécurité sociale, L. 715-1", en_vigueur: 1992-01-04, lu_le: 2026-11-24,
+     citation: "La couverture des charges de prestations et de gestion supportées par la Caisse nationale d'assurance vieillesse des travailleurs salariés, en application du premier alinéa est assurée par : 1° Les cotisations à la charge des salariés et des employeurs mentionnés aux articles 4 à 7 de la loi du 22 juillet 1922 précitée"}
+  nee_de: LEGIARTI000006775977
+  bornes:
+    revenu.annee: [1991-07-01, 2012-12-19]
+  contenu:
+    droit: >-
+      32,85 % en tout : l'agent 8,25 %, l'exploitant 14,60 %, les collectivités
+      concédantes 2 %, l'État 8 % ; les cotisations demeurent quand la caisse nationale
+      d'assurance vieillesse reprend le régime, le 1er octobre 1992
+    parametres:
+      taux_agent: 0.0825
+      plafond_annuel_francs: null
+      assiette: salaire_effectivement_paye
+      taux_exploitant: 0.146
+      taux_collectivites_concedantes: 0.02
+      taux_etat: 0.08
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI, le 24 novembre 2026
+- id: sans_cotisation_depuis_2012
+  statut: lue
+  textes:
+  - {id: LEGIARTI000026801979, article: "code de la sécurité sociale, L. 715-1", en_vigueur: 2012-12-19, lu_le: 2026-11-24,
+     citation: "Les ressources du régime spécial sont constituées d'une contribution de la caisse autonome de retraites complémentaires et de prévoyance du transport déterminée dans des conditions fixées par décret."}
+  nee_de: LEGIARTI000026801979
+  bornes:
+    revenu.annee: [2012-12-19, null]
+  contenu:
+    droit: >-
+      aucune cotisation : la caisse de retraite complémentaire du transport finance
+      seule le régime ; aucun agent, embauché au plus tard le 1er octobre 1954, n'est
+      plus en service
+    parametres:
+      taux_agent: 0.0
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI, le 24 novembre 2026
+approximations:
+- version: [retenue_de_1923, plafond_de_1928]
+  ecart: >-
+    le modèle ne cotise au régime qu'à partir de 1930 : l'agent de 1923 à 1929 ne verse
+    rien, et ces années ne lui comptent pas (le routage du statut part de 1930)
+  effet: >-
+    calculé à la main le 24 novembre 2026 : un agent payé 8 000 F en 1925 verse au
+    texte 400 F de retenue (5 %), le modèle rien
+- version: [retenue_de_1930, plafond_de_1932, retenue_de_1933, majoration_de_1942,
+    sans_plafond_depuis_1943]
+  ecart: >-
+    le modèle retient 7 % du salaire hors primes, sans plafond, de 1930 à 1954 ; le
+    texte 5,5 % puis 6 % de tout le salaire, primes comprises, sur 18 000 puis 24 000 F
+    au plus jusqu'en 1942, puis sans plafond jusqu'au 30 septembre 1954
+  effet: >-
+    calculé à la main, à 15 % de primes : un salaire de 15 000 F en 1931, 825 F au texte
+    (5,5 %), 892,50 F au modèle (+8 %) ; 20 000 F en 1935, 1 200 F au texte, 1 190 F au
+    modèle ; 30 000 F en 1938, 1 440 F au texte (plafond), 1 785 F au modèle (+24 %) ;
+    200 000 F en 1950, 12 000 F au texte (6 %), 11 900 F au modèle (−1 %)
+- version: [decret_de_1954, loi_de_1955, majoration_de_1970, decret_de_1974,
+    decret_de_1977, decret_de_1983, decret_de_1986, relevement_de_1987, decret_de_juin_1988, decret_de_decembre_1988,
+    decret_de_fevrier_1991, taux_des_regimes_speciaux_de_1991]
+  ecart: >-
+    le modèle sort les agents du régime en 1955 et les verse au régime général et à
+    l'Arrco ; le texte les garde à la caisse jusqu'à leur départ s'ils sont entrés avant
+    le 1er octobre 1954, à 7 %, puis 6 % depuis avril 1955, 6,40 % en 1977 et 7,40 % à
+    9,30 % de 1984 à 1990, de tout le salaire
+  effet: >-
+    calculé à la main le 24 novembre 2026 : un agent payé 100 000 F en 1990 verse au
+    texte 9 300 F à la caisse ; le modèle le fait cotiser au régime général et à
+    l'Arrco, sur d'autres assiettes et d'autres taux
+- version: [sans_plafond_depuis_1943]
+  ecart: >-
+    le rachat de l'article 3, 3°, de l'ordonnance du 2 décembre 1944 n'est pas porté :
+    l'agent qui verse les contributions de la part de ses salaires d'avant 1943 au-delà
+    de 24 000 F voit sa pension la compter
+  effet: >-
+    calculé à la main : un salaire de 30 000 F en 1938 dépasse de 6 000 F le plafond ;
+    le rachat de cette année coûte à l'agent au moins 840 F (6 % de sa part, 7 % de
+    l'exploitant, 1 % de l'État, la part des pouvoirs concédants n'étant pas lue)
+- version: [decret_de_fevrier_1991, taux_des_regimes_speciaux_de_1991]
+  ecart: >-
+    la remise forfaitaire de 42 F par mois n'est pas portée ; l'index ne dit pas jusqu'à
+    quand elle a duré, l'article 2 du décret n° 91-227 n'y ayant de rédaction que
+    jusqu'au 1er juillet 1991
+  effet: >-
+    504 F par an au temps plein, soit 6 % de la retenue d'un agent payé 100 000 F
+    (8 250 F)
+sources:
+  lu_le: 2026-11-30
+  prochaine_relecture: 2027-05-31
+  a_relire:
+  - >-
+    La remise forfaitaire de 42 F par mois (loi n° 91-73, article 28) : sa durée après
+    le 1er juillet 1991.
+  lectures:
+  - type: jorf
+    reference: >-
+      fac-similé du Journal officiel n° 82 du 4 avril 1955 : loi n° 55-359 du 3 avril
+      1955, article 49, transcrit dans data/reference/textes/apportes/
+    date: 2026-11-30
+  - type: jorf
+    reference: >-
+      fac-similés du Journal officiel : décret du 9 décembre 1933, loi du 18 novembre
+      1942, ordonnances du 29 novembre et du 2 décembre 1944, décrets n° 54-953, 70-685,
+      74-171, 77-171, 87-462 et 88-1224, transcrits dans data/reference/textes/apportes/
+    date: 2026-11-29
+  - type: legifrance
+    reference: >-
+      loi du 22 juillet 1922, articles 5 à 8 et 21, toutes leurs rédactions dans l'index
+      LEGI ; décrets n° 74-171, 77-171, 87-462, 88-797, 88-1224, 91-227 et 91-613 ;
+      code de la sécurité sociale, L. 715-1
+    date: 2026-11-24
+  - type: jorf
+    reference: >-
+      notices de l'ordonnance du 2 décembre 1944 et des décrets n° 54-953, 77-171,
+      83-1200 et 86-873 dans l'index du Journal officiel
+    date: 2026-11-24
+  - type: jorf
+    reference: décret n° 54-953 du 14 septembre 1954, Journal officiel du 23 septembre 1954, p. 9056-9057
+    date: 2026-10-13
+textes_sans_effet:
+- {id: LEGIARTI000006757563, article: "article 9", en_vigueur: 1922-07-25, lu_le: 2026-11-24,
+   motif: "les versements à capital aliéné, chaque trimestre, ceux de l'agent par l'exploitant : le taux n'en dépend pas"}
+- {id: LEGIARTI000006757565, article: "article 10", en_vigueur: 1928-04-01, lu_le: 2026-11-24,
+   motif: "la répartition et le fonds de réserve de la caisse"}
+- {id: LEGIARTI000006757619, article: "article 24", en_vigueur: 1944-12-03, lu_le: 2026-11-24,
+   motif: "les intérêts de retard dus par l'exploitant"}
+effet: >-
+  Le compte des scénarios 2 à 6 reçoit 7 % du salaire hors primes de 1930 à 1954, rien
+  avant ni après ; le texte fait verser 5 % dès 1923, 5,5 % puis 6 % jusqu'en septembre
+  1954, 7 % ensuite, puis 6 % depuis avril 1955, 6,40 % en 1977 et 7,40 % à 9,30 % de
+  1984 à 1990, tant que l'agent entré avant le 1er octobre 1954 est en service.
+code:
+  moteur: >-
+    approchée : le fichier du régime n'a qu'une ligne de cotisation, de 1930 à 1955,
+    hors primes, à 7 % ; la proposition, refaite le 30 novembre 2026, en écrit quatorze,
+    de 1923 à 1992, au 1er janvier, avec le plafond de 1923 à 1942 (borne_haute_euros),
+    et la table des parts de l'exploitant, de l'État et des collectivités,
+    propositions/contribution_employeur_chemins_fer_secondaires.csv, que le moteur ne
+    lit pas : il ne compte que le taux total (taux_cotisation_retraite)
+  javascript: >-
+    moteur/js/compte.js : ConstructeurCompte.cotisationAnnuelle
+  parametres: >-
+    contenu.parametres de chaque version : taux_agent, plafond_annuel_francs,
+    plafond_annuel_euros, assiette, taux_exploitant, taux_etat_au_moins,
+    taux_autorites_concedantes, taux_etat, taux_collectivites_concedantes,
+    majoration_exploitant, remise_forfaitaire_francs_par_mois ;
+    regimes/chemins_fer_secondaires.yaml : assiette, taux_cotisation_retraite,
+    perimetre_taux, borne_haute_euros
+  tests: [tests/test_donnees.py, tests/test_simulateur.py]
+historique:
+- >-
+  2026-11-24 — la fiche naît, proposée hors du dépôt avec le fichier du régime : les
+  articles 5 à 8 de la loi de 1922 et les décrets de financement de la caisse de 1954 à
+  1991.
+- >-
+  2026-11-29 — les fac-similés du Journal officiel lus : la suppression du plafond au
+  1er janvier 1943 (ordonnance du 2 décembre 1944, articles 3 et 12) et son rachat ; les
+  taux de 1974 (l'agent 6 %, l'exploitant 12,60 %) et de 1977 (6,40 % et 13 %), au lieu
+  des 7 % présumés ; la retenue de 1955 à 1973, toujours non lue, présumée désormais de
+  6 %.
+- >-
+  2026-11-29 — le décret du 9 décembre 1933 lu au Journal officiel (l'index le date du 9
+  novembre) : il calcule encore les versements d'après les taux de 1928, ce qui fait
+  lire, et non plus présumer, la part de l'exploitant de 1932 à 1942, 6,5 % puis 7 %.
+- >-
+  2026-11-29 — la loi du 18 novembre 1942, l'ordonnance du 29 novembre 1944 et le décret
+  n° 70-685 lus au Journal officiel : l'exploitant verse 10 %, et non 7 %, du 28
+  décembre 1942 au 30 septembre 1954 (versions majoration_de_1942 et
+  sans_plafond_depuis_1943), et 0,20 point de plus depuis le 1er août 1970 (version
+  majoration_de_1970) ; le décret de 1970 que le décret n° 74-171 nomme « n° 70-689 »
+  est le n° 70-685.
+- >-
+  2026-11-30 — la loi n° 55-359 du 3 avril 1955 lue au Journal officiel du 4 avril
+  1955 : depuis le 5 avril 1955, lendemain de sa publication, l'agent verse 6 %, comme
+  la fiche le présumait, l'exploitant 11 %, les collectivités concédantes 2 % et l'État
+  8 % (version loi_de_1955, qui remplace taux_de_1955_non_lus) ; la version
+  majoration_de_1970 est lue, l'exploitant à 11,20 %.
