@@ -42,11 +42,11 @@ inventaire:
     sont pas lus : avant le 11 octobre 2007 la fiche garde la règle d'âge
     du régime de base. Le tableau de minoration des nés de juillet 1951 à 1954 (arrêté du
     9 juillet 2012) n'est publié qu'en image, et 1,25 % par trimestre en
-    tient lieu. La pension se calcule encore au rendement des cotisations ;
-    seuls les points d'intégration des sages-femmes (décret n° 2008-1423,
-    article 3) se paient à la valeur de service (`servi`), que la caisse
-    publie chaque année, sauf en 2013, 2015, 2016, 2018 et 2019
-    (interpolées).
+    tient lieu. Les cotisations achètent des points au prix de l'année
+    (valeurs_point.csv), servis à la valeur que la caisse publie ; le
+    nombre de points d'avant 1981 (douze présumés), le prix des années
+    1983, 1986 à 1988 et 1991 et la valeur de service d'avant 1999 et de
+    2006, 2013 à 2016, 2018 et 2019 sont présumés ou interpolés.
 structure:
   type_calcul: points
 liquidation:
@@ -227,213 +227,654 @@ liquidation:
       ans ».
 cotisation:
   - du: 1949-01-01
+    au: 1955-01-01
+    assiette: tranche_085_5_pass
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 0.0
+    cotisation_forfaitaire_annee: 1955
+    notes: >-
+      AUCUNE COTISATION APPELÉE. Le décret n° 50-28 du 6 janvier 1950
+      institue la cotisation (article 1er, LEGIARTI000006760428) ;
+      l'arrêté du 10 janvier 1950 qui en fixait le taux est abrogé par
+      celui du 6 février 1950 (JORFTEXT000000833749,
+      JORFTEXT000000474133) ; le décret n° 55-16 du 3 janvier 1955 fixe
+      les cotisations (JORFTEXT000000672941), et la caisse écrit le
+      régime « mis en route le 1er janvier 1955 » (brochure de la
+      complémentaire, 2006). Le dépôt le faisait cotiser dès 1949.
+
+  - du: 1955-01-01
+    au: 1981-01-01
+    assiette: tranche_085_5_pass
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 670.78
+    cotisation_forfaitaire_annee: 1980
+    notes: >-
+      CLASSE A, PUIS I : DOUZE POINTS PRÉSUMÉS. Le nombre de points des
+      classes d'avant 1981 n'est pas lu (les versions de l'article 2 du
+      décret n° 50-28 antérieures au 24 septembre 1981 ne sont pas dans
+      LEGI). Montants de la classe A ou I aux titres du JORF : 462 F en
+      1964, 540 F en 1965, 1 260 F en 1969, 1 380 F en 1970, 3 840 F en
+      1979 (décret n° 79-283), 4 400 F en 1980 (décret n° 80-371,
+      JORFTEXT000000703235). La classe I de 1981 vaut douze points à 415
+      F ; 4 400 F en 1980 en font douze à 366,67 F. Le forfait de 1980
+      est ramené sur les prix pour les années d'avant, comme le prix du
+      point de valeurs_point.csv, d'où douze points par an,
+      niveau estimee ; il surestime la cotisation des années 1960 (1 294
+      F en 1964 sur les prix, 462 F au décret), non les points.
+
+  - du: 1981-01-01
+    au: 1982-01-01
+    assiette: tranche_085_5_pass
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 759.2
+    cotisation_forfaitaire_annee: 1981
+    notes: >-
+      décret n° 81-870 du 22 septembre 1981 ; décret n° 50-28, art. 2
+      (LEGI écrit « Pour l'année 1982 » dans cette version)
+      (LEGIARTI000006760429) : 4 980 F pour 12 points, 415 F le point.
+      Classe I obligatoire, douze points (classe II facultative,
+      dix-huit) : décret n° 50-28, article 2, LEGIARTI000006760429 à 31
+      : « Classe I (classe inférieure obligatoire) : 12 points par an ;
+      Classe II (classe supérieure facultative) : 18 points par an ».
+
+  - du: 1982-01-01
+    au: 1983-01-01
+    assiette: tranche_085_5_pass
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 850.67
+    cotisation_forfaitaire_annee: 1982
+    notes: >-
+      décret n° 82-680 du 2 août 1982 ; décret n° 50-28, art. 2
+      (LEGIARTI000006760430) : 5 580 F pour 12 points, 465 F le point.
+
+  - du: 1983-01-01
+    au: 1984-01-01
+    assiette: tranche_085_5_pass
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 920.91
+    cotisation_forfaitaire_annee: 1983
+    notes: >-
+      décret n° 83-772 du 25 août 1983 : montant absent de l'index ;
+      prix interpolé entre 1982 et 1984 (JORFTEXT000000507900) : 6 041 F
+      estimés pour 12 points, 503,40 F le point (interpolé).
+
+  - du: 1984-01-01
+    au: 1985-01-01
+    assiette: tranche_085_5_pass
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 997.02
+    cotisation_forfaitaire_annee: 1984
+    notes: >-
+      décret n° 84-570 du 4 juillet 1984 ; décret n° 50-28, art. 2
+      (LEGIARTI000006760431) : 6 540 F pour 12 points, 545 F le point.
+
+  - du: 1985-01-01
+    au: 1986-01-01
+    assiette: tranche_085_5_pass
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 1061.05
+    cotisation_forfaitaire_annee: 1985
+    notes: >-
+      décret n° 85-1088 du 10 octobre 1985 ; décret n° 50-28, art. 2 («
+      classe 1 […] 6.960 F ») (LEGIARTI000006760433) : 6 960 F pour 12
+      points, 580 F le point.
+
+  - du: 1986-01-01
+    au: 1987-01-01
+    assiette: tranche_085_5_pass
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 1677.73
+    cotisation_forfaitaire_annee: 1986
+    notes: >-
+      décret n° 86-1022 du 8 septembre 1986 : montant absent de l'index
+      ; prix interpolé entre 1985 et 1989 (JORFTEXT000000509573) : 11
+      005 F estimés pour 18 points, 611,40 F le point (interpolé). Appel
+      général de dix-huit points (majoré à vingt-quatre, minoré à douze
+      sur demande) : décret n° 50-28, article 2, LEGIARTI000006760434 :
+      « L'appel général de la cotisation s'effectue sur une base
+      correspondant à l'acquisition de dix-huit points de retraite ».
+
+  - du: 1987-01-01
+    au: 1988-01-01
+    assiette: tranche_085_5_pass
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 1768.56
+    cotisation_forfaitaire_annee: 1987
+    notes: >-
+      décret annuel de 1987 non retrouvé ; prix interpolé entre 1985 et
+      1989 : 11 601 F estimés pour 18 points, 644,50 F le point
+      (interpolé).
+
+  - du: 1988-01-01
+    au: 1989-01-01
+    assiette: tranche_085_5_pass
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 1864.06
+    cotisation_forfaitaire_annee: 1988
+    notes: >-
+      décret annuel de 1988 non retrouvé ; prix interpolé entre 1985 et
+      1989 : 12 227 F estimés pour 18 points, 679,30 F le point
+      (interpolé).
+
+  - du: 1989-01-01
+    au: 1990-01-01
+    assiette: tranche_085_5_pass
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 1964.76
+    cotisation_forfaitaire_annee: 1989
+    notes: >-
+      décret n° 89-313 du 11 mai 1989 (JO du 17 mai 1989, p. 6207) : «
+      classe 1 (classe de référence) : 8 592 F », douze points : 12 888
+      F pour 18 points, 716 F le point.
+
+  - du: 1990-01-01
+    au: 1991-01-01
+    assiette: tranche_085_5_pass
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 2085.5
+    cotisation_forfaitaire_annee: 1990
+    notes: >-
+      décret n° 90-311 du 30 mars 1990 : « Classe 1 (classe de
+      référence) : 9120 F », douze points (JORFARTI000001947459) : 13
+      680 F pour 18 points, 760 F le point.
+
+  - du: 1991-01-01
+    au: 1992-01-01
+    assiette: tranche_085_5_pass
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 2374.18
+    cotisation_forfaitaire_annee: 1991
+    notes: >-
+      décret annuel de 1991 non retrouvé ; prix interpolé entre 1990 et
+      1992 : 15 574 F estimés pour 18 points, 865,20 F le point
+      (interpolé).
+
+  - du: 1992-01-01
+    au: 1993-01-01
+    assiette: tranche_085_5_pass
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 2702.92
+    cotisation_forfaitaire_annee: 1992
+    notes: >-
+      décret n° 92-326 du 27 mars 1992 : « pour 12 points : 11820 F »
+      (JORFARTI000001185669) : 17 730 F pour 18 points, 985 F le point.
+
+  - du: 1993-01-01
+    au: 1994-01-01
+    assiette: tranche_085_5_pass
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 2840.13
+    cotisation_forfaitaire_annee: 1993
+    notes: >-
+      décret n° 93-646 du 26 mars 1993 : « (Pour 12 points) : 12 420 F »
+      (JORFARTI000002360592) : 18 630 F pour 18 points, 1 035 F le
+      point.
+
+  - du: 1994-01-01
+    au: 1995-01-01
+    assiette: tranche_085_5_pass
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 3128.25
+    cotisation_forfaitaire_annee: 1994
+    notes: >-
+      décret du 6 juillet 1994 : « pour 12 points : 13 680 F »
+      (JORFARTI000001938482) : 20 520 F pour 18 points, 1 140 F le
+      point.
+
+  - du: 1995-01-01
+    au: 1996-01-01
+    assiette: tranche_085_5_pass
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 3567.31
+    cotisation_forfaitaire_annee: 1995
+    notes: >-
+      décret n° 95-517 du 2 mai 1995 : « (pour 18 points) 23 400 F »
+      (JORFARTI000001589943) : 23 400 F pour 18 points, 1 300 F le
+      point. Appel général de dix-huit points (majoré à vingt-quatre,
+      minoré à douze sur demande) : décret n° 50-28, article 2,
+      LEGIARTI000006760435 : « La cotisation de référence assure
+      l'acquisition de 18 points de retraite annuels ».
+
+  - du: 1996-01-01
     au: 1997-01-01
     assiette: tranche_085_5_pass
     taux_cotisation_retraite: 0.0
-    cotisation_forfaitaire_euros: 2690.4
-    cotisation_forfaitaire_annee: 2020
-  - du: 1997-01-01
-    au: 2001-01-01
-    assiette: tranche_085_5_pass
-    taux_cotisation_retraite: 0.08
-    cotisation_forfaitaire_euros: 2690.4
-    cotisation_forfaitaire_annee: 2020
+    cotisation_forfaitaire_euros: 3677.07
+    cotisation_forfaitaire_annee: 1996
     notes: >-
-      LA COTISATION PROPORTIONNELLE EST INSTITUÉE EN 1997, sur la tranche
-      0,85 – 5 plafonds. Son taux vient du barème IPP « Cotisation de
-      sécurité sociale pour la retraite complémentaire des professions
-      libérales », colonne des chirurgiens-dentistes, qui le tient des
-      décrets annuels : 8 % en 1997 (décret 97-830 du 4 septembre 1997),
-      puis un relèvement presque chaque année jusqu'à 10,65 % en 2018.
-      Là où le barème IPP et les mémentos de la caisse se recouvrent —
-      2020, 2021 et 2022 —, ils donnent le même taux ; à partir de 2023
-      le barème IPP n'est plus tenu à jour et c'est la caisse qui fait
-      foi. Le forfait, lui, reste extrapolé depuis 2020.
+      décret n° 96-1003 du 21 novembre 1996 : « Pour 18 points : 24 120
+      F » (JORFARTI000002114978) : 24 120 F pour 18 points, 1 340 F le
+      point.
+
+  - du: 1997-01-01
+    au: 1998-01-01
+    assiette: tranche_1_5_pass
+    taux_cotisation_retraite: 0.08
+    cotisation_forfaitaire_euros: 1234.84
+    cotisation_forfaitaire_annee: 1997
+    assiette_annee_de_revenu: {chirurgien_dentiste_ou_sage_femme: 2, sage_femme: 2}
+    textes:
+      assiette_annee_de_revenu: {id: LEGIARTI000006760436, depuis: "1997-01-01"}
+    notes: >-
+      décret n° 97-830 du 4 septembre 1997 (JORFARTI000002135795) :
+      forfait 8 100 F, six points à 1 350 F ; taux 8 % ; seuil 164 640
+      F, plafond 823 200 F (1 à 5 PASS) ; revenu de 1995. RÉFORME DE
+      1997 : « a) Une cotisation forfaitaire portant attribution de six
+      points de retraite ; b) Une cotisation proportionnelle […] Le
+      versement de la cotisation proportionnelle porte attribution,
+      annuellement, d'un nombre de points supplémentaires variable,
+      obtenu en divisant le montant de cette cotisation par le coût
+      d'acquisition d'un point de retraite, attribué au titre de la
+      cotisation forfaitaire » (décret n° 50-28, article 2,
+      LEGIARTI000006760436). L'assiette, de 1 à 5 plafonds jusqu'en
+      2011, appelle la valeur `tranche_1_5_pass` ; la fiche
+      portait 0,85 à 5 dès 1997. REVENU DE L'AVANT-DERNIÈRE ANNÉE
+      jusqu'aux cotisations de 2017 : « les adhérents sont tenus de
+      déclarer avant le 31 décembre de chaque année […] les revenus
+      professionnels non salariés de l'année civile précédente »
+      (statuts de 2011, article 6), comme le disait le bulletin n° 65 de
+      novembre 2000. La première et la deuxième année d'exercice, sans
+      revenu deux ans avant, ne portent que le forfait, par la
+      seule règle du revenu de N-2. La brochure de 2006 écrit aussi une
+      dispense des six points du forfait les deux premières années, que
+      les statuts de 2007, lus par une session d'avant, n'accordaient
+      que sur demande : non appliquée.
+
+  - du: 1998-01-01
+    au: 1999-01-01
+    assiette: tranche_1_5_pass
+    taux_cotisation_retraite: 0.08
+    cotisation_forfaitaire_euros: 1344.6
+    cotisation_forfaitaire_annee: 1998
+    assiette_annee_de_revenu: {chirurgien_dentiste_ou_sage_femme: 2, sage_femme: 2}
+    notes: >-
+      décret n° 98-599 du 13 juillet 1998 (JORFARTI000001618041) :
+      forfait 8 820 F, six points à 1 470 F ; taux 8 % ; seuil 169 080
+      F, plafond 845 400 F (1 à 5 PASS) ; revenu de 1996.
+
+  - du: 1999-01-01
+    au: 2000-01-01
+    assiette: tranche_1_5_pass
+    taux_cotisation_retraite: 0.08
+    cotisation_forfaitaire_euros: 1463.51
+    cotisation_forfaitaire_annee: 1999
+    assiette_annee_de_revenu: {chirurgien_dentiste_ou_sage_femme: 2, sage_femme: 2}
+    notes: >-
+      décret n° 99-959 du 22 novembre 1999 (JORFARTI000002412249) :
+      forfait 9 600 F, six points à 1 600 F ; taux 8 % ; seuil 173 640
+      F, plafond 868 200 F (1 à 5 PASS) ; revenu de 1997.
+
+  - du: 2000-01-01
+    au: 2001-01-01
+    assiette: tranche_1_5_pass
+    taux_cotisation_retraite: 0.08
+    cotisation_forfaitaire_euros: 1554.98
+    cotisation_forfaitaire_annee: 2000
+    assiette_annee_de_revenu: {chirurgien_dentiste_ou_sage_femme: 2, sage_femme: 2}
+    notes: >-
+      décret n° 2000-1082 (JORFARTI000002222082) : forfait 10 200 F, six
+      points à 1 700 F ; taux 8 % (1 à 5 PASS) ; revenu de 1998.
+
   - du: 2001-01-01
     au: 2002-01-01
-    assiette: tranche_085_5_pass
+    assiette: tranche_1_5_pass
     taux_cotisation_retraite: 0.083
-    cotisation_forfaitaire_euros: 2690.4
-    cotisation_forfaitaire_annee: 2020
+    cotisation_forfaitaire_euros: 1554.98
+    cotisation_forfaitaire_annee: 2001
+    assiette_annee_de_revenu: {chirurgien_dentiste_ou_sage_femme: 2, sage_femme: 2}
+    notes: >-
+      décret n° 2001-1182 du 11 décembre 2001 (JORFARTI000001145221) :
+      forfait 10 200 F, six points à 1 700 F ; taux 8,30 % ; seuil 179
+      400 F, plafond 897 000 F (1 à 5 PASS) ; revenu de 1999.
+
   - du: 2002-01-01
-    au: 2004-01-01
-    assiette: tranche_085_5_pass
+    au: 2003-01-01
+    assiette: tranche_1_5_pass
     taux_cotisation_retraite: 0.09
-    cotisation_forfaitaire_euros: 2690.4
-    cotisation_forfaitaire_annee: 2020
+    cotisation_forfaitaire_euros: 1662
+    cotisation_forfaitaire_annee: 2002
+    assiette_annee_de_revenu: {chirurgien_dentiste_ou_sage_femme: 2, sage_femme: 2}
+    notes: >-
+      décret n° 2002-1525 du 23 décembre 2002 (JORFARTI000001081999) :
+      forfait 1 662 €, six points à 277 € ; taux 9 % ; seuil 28 224 €,
+      plafond 141 120 € (1 à 5 PASS) ; revenu de 2000.
+
+  - du: 2003-01-01
+    au: 2004-01-01
+    assiette: tranche_1_5_pass
+    taux_cotisation_retraite: 0.09
+    cotisation_forfaitaire_euros: 1770
+    cotisation_forfaitaire_annee: 2003
+    assiette_annee_de_revenu: {chirurgien_dentiste_ou_sage_femme: 2, sage_femme: 2}
+    notes: >-
+      décret n° 2003-1214 du 17 décembre 2003 (JORFARTI000002053724) :
+      forfait 1 770 €, six points à 295 € ; taux 9 % ; seuil 29 184 €,
+      plafond 145 920 € (1 à 5 PASS) ; revenu de 2001.
+
   - du: 2004-01-01
-    au: 2008-01-01
-    assiette: tranche_085_5_pass
+    au: 2005-01-01
+    assiette: tranche_1_5_pass
     taux_cotisation_retraite: 0.095
-    cotisation_forfaitaire_euros: 2690.4
-    cotisation_forfaitaire_annee: 2020
+    cotisation_forfaitaire_euros: 1854
+    cotisation_forfaitaire_annee: 2004
+    assiette_annee_de_revenu: {chirurgien_dentiste_ou_sage_femme: 2, sage_femme: 2}
+    notes: >-
+      décret n° 2004-1095 du 15 octobre 2004 (JORFARTI000001864894) :
+      forfait 1 854 €, six points à 309 € ; taux 9,50 % ; seuil 29 712
+      €, plafond 148 560 € (1 à 5 PASS) ; revenu de 2002.
+
+  - du: 2005-01-01
+    au: 2006-01-01
+    assiette: tranche_1_5_pass
+    taux_cotisation_retraite: 0.096
+    cotisation_forfaitaire_euros: 1944
+    cotisation_forfaitaire_annee: 2005
+    assiette_annee_de_revenu: {chirurgien_dentiste_ou_sage_femme: 2, sage_femme: 2}
+    notes: >-
+      décret n° 2005-1683 du 28 décembre 2005 (JORFARTI000001297264) :
+      forfait 1 944 €, six points à 324 € ; taux 9,60 % ; seuil 30 192
+      €, plafond 150 960 € (1 à 5 PASS) ; revenu de 2003.
+
+  - du: 2006-01-01
+    au: 2007-01-01
+    assiette: tranche_1_5_pass
+    taux_cotisation_retraite: 0.097
+    cotisation_forfaitaire_euros: 2040
+    cotisation_forfaitaire_annee: 2006
+    assiette_annee_de_revenu: {chirurgien_dentiste_ou_sage_femme: 2, sage_femme: 2}
+    notes: >-
+      décret n° 2006-1579 du 11 décembre 2006 (JORFARTI000001858386) :
+      forfait 2 040 €, six points à 340 € ; taux 9,70 % ; seuil 31 068
+      €, plafond 155 340 € (1 à 5 PASS) ; revenu de 2004.
+
+  - du: 2007-01-01
+    au: 2008-01-01
+    assiette: tranche_1_5_pass
+    taux_cotisation_retraite: 0.098
+    cotisation_forfaitaire_euros: 2112
+    cotisation_forfaitaire_annee: 2007
+    assiette_annee_de_revenu: {chirurgien_dentiste_ou_sage_femme: 2, sage_femme: 2}
+    notes: >-
+      décret n° 2007-1437 du 4 octobre 2007 (JORFARTI000001859261) :
+      forfait 2 112 €, six points à 352 € ; taux 9,80 % ; seuil 32 184
+      €, plafond 160 920 € (1 à 5 PASS) ; revenu de 2005.
+
   - du: 2008-01-01
     au: 2009-01-01
-    assiette: tranche_085_5_pass
-    taux_cotisation_retraite: 0.095
-    cotisation_forfaitaire_euros: 2690.4
-    cotisation_forfaitaire_annee: 2020
+    assiette: tranche_1_5_pass
+    taux_cotisation_retraite: 0.0985
+    cotisation_forfaitaire_euros: 2160
+    cotisation_forfaitaire_annee: 2008
+    assiette_annee_de_revenu: {chirurgien_dentiste_ou_sage_femme: 2, sage_femme: 2}
+    notes: >-
+      décret n° 2008-1303 du 10 décembre 2008 (JORFARTI000019907079) :
+      forfait 2 160 €, six points à 360 € ; taux 9,85 % ; seuil 33 276
+      €, plafond 166 380 € (1 à 5 PASS) ; revenu de 2006. La fiche
+      portait 9,50 % de 2004 à 2008 : 9,60, 9,70, 9,80 et 9,85 % au
+      texte.
+
   - du: 2009-01-01
     au: 2010-01-01
-    assiette: tranche_085_5_pass
+    assiette: tranche_1_5_pass
     taux_cotisation_retraite: 0.099
-    cotisation_forfaitaire_euros: 2690.4
-    cotisation_forfaitaire_annee: 2020
+    cotisation_forfaitaire_euros: 2208
+    cotisation_forfaitaire_annee: 2009
+    assiette_annee_de_revenu: {chirurgien_dentiste_ou_sage_femme: 2, sage_femme: 2}
+    notes: >-
+      décret n° 2009-1635 du 23 décembre 2009 (JORFARTI000021527908) :
+      forfait 2 208 €, six points à 368 € ; taux 9,90 % ; seuil 34 308
+      €, plafond 171 540 € (1 à 5 PASS) ; revenu de 2007.
+
   - du: 2010-01-01
     au: 2011-01-01
-    assiette: tranche_085_5_pass
+    assiette: tranche_1_5_pass
     taux_cotisation_retraite: 0.0995
-    cotisation_forfaitaire_euros: 2690.4
-    cotisation_forfaitaire_annee: 2020
+    cotisation_forfaitaire_euros: 2232
+    cotisation_forfaitaire_annee: 2010
+    assiette_annee_de_revenu: {chirurgien_dentiste_ou_sage_femme: 2, sage_femme: 2}
+    notes: >-
+      décret n° 2010-1253 du 21 octobre 2010 (JORFARTI000022941456) :
+      forfait 2 232 €, six points à 372 € ; taux 9,95 % ; seuil 34 620
+      €, plafond 173 100 € (1 à 5 PASS) ; revenu de 2008.
+
   - du: 2011-01-01
     au: 2012-01-01
-    assiette: tranche_085_5_pass
+    assiette: tranche_1_5_pass
     taux_cotisation_retraite: 0.1
-    cotisation_forfaitaire_euros: 2690.4
-    cotisation_forfaitaire_annee: 2020
+    cotisation_forfaitaire_euros: 2268
+    cotisation_forfaitaire_annee: 2011
+    assiette_annee_de_revenu: {chirurgien_dentiste_ou_sage_femme: 2, sage_femme: 2}
+    textes:
+      assiette_annee_de_revenu: {id: LEGIARTI000023910336, depuis: "2011-07-01"}
+    notes: >-
+      décret n° 2011-674 (JORFARTI000024192274) : forfait 2 268 €, six
+      points à 378 € ; taux 10 % (1 à 5 PASS) ; revenu de 2009.
+
   - du: 2012-01-01
     au: 2013-01-01
     assiette: tranche_085_5_pass
     taux_cotisation_retraite: 0.1005
-    cotisation_forfaitaire_euros: 2690.4
-    cotisation_forfaitaire_annee: 2020
+    cotisation_forfaitaire_euros: 2328
+    cotisation_forfaitaire_annee: 2012
+    assiette_annee_de_revenu: {chirurgien_dentiste_ou_sage_femme: 2, sage_femme: 2}
     dispense_de_debut: {annees: 2, depuis: 2012, part: proportionnelle}
+    textes:
+      assiette_annee_de_revenu: {id: LEGIARTI000023910336, depuis: "2011-07-01"}
+      dispense_de_debut: {id: LEGIARTI000023910336, depuis: "2011-07-01"}
+    notes: >-
+      décret n° 2012-478 du 12 avril 2012 (JORFARTI000025687504) :
+      forfait 2 328 €, six points à 388 € ; taux 10,05 % ; seuil 30 916
+      €, plafond 181 860 € (0,85 à 5 PASS) ; revenu de 2010. Le seuil
+      passe à 85 % du plafond. Dispense statutaire de la proportionnelle
+      des deux premières années civiles (statuts de 2011, article 11,
+      LEGIARTI000023910336 ; article 13 depuis le 25 décembre 2017).
+
   - du: 2013-01-01
     au: 2014-01-01
     assiette: tranche_085_5_pass
     taux_cotisation_retraite: 0.102
-    cotisation_forfaitaire_euros: 2690.4
-    cotisation_forfaitaire_annee: 2020
+    cotisation_forfaitaire_euros: 2394
+    cotisation_forfaitaire_annee: 2013
+    assiette_annee_de_revenu: {chirurgien_dentiste_ou_sage_femme: 2, sage_femme: 2}
     dispense_de_debut: {annees: 2, depuis: 2012, part: proportionnelle}
+    notes: >-
+      décret n° 2013-1081 du 29 novembre 2013 (JORFARTI000028253988) :
+      forfait 2 394 €, six points à 399 € ; taux 10,20 % (0,85 à 5 PASS)
+      ; revenu de 2011.
+
   - du: 2014-01-01
     au: 2015-01-01
     assiette: tranche_085_5_pass
     taux_cotisation_retraite: 0.103
-    cotisation_forfaitaire_euros: 2690.4
-    cotisation_forfaitaire_annee: 2020
+    cotisation_forfaitaire_euros: 2442
+    cotisation_forfaitaire_annee: 2014
+    assiette_annee_de_revenu: {chirurgien_dentiste_ou_sage_femme: 2, sage_femme: 2}
     dispense_de_debut: {annees: 2, depuis: 2012, part: proportionnelle}
+    notes: >-
+      décret n° 2014-1639 du 26 décembre 2014 (JORFARTI000029965978) :
+      forfait 2 442 €, six points à 407 € ; taux 10,30 % ; seuil 31 916
+      €, plafond 187 740 € (0,85 à 5 PASS) ; revenu de 2012.
+
   - du: 2015-01-01
     au: 2016-01-01
     assiette: tranche_085_5_pass
     taux_cotisation_retraite: 0.104
-    cotisation_forfaitaire_euros: 2690.4
-    cotisation_forfaitaire_annee: 2020
+    cotisation_forfaitaire_euros: 2496
+    cotisation_forfaitaire_annee: 2015
+    assiette_annee_de_revenu: {chirurgien_dentiste_ou_sage_femme: 2, sage_femme: 2}
     dispense_de_debut: {annees: 2, depuis: 2012, part: proportionnelle}
+    notes: >-
+      décret n° 2015-1802 du 29 décembre 2015, art. 1er
+      (JORFARTI000031733605) : forfait 2 496 €, six points à 416 € ;
+      taux 10,40 % ; seuil 32 334 €, plafond 190 200 € (0,85 à 5 PASS) ;
+      revenu de 2013.
+
   - du: 2016-01-01
     au: 2017-01-01
     assiette: tranche_085_5_pass
     taux_cotisation_retraite: 0.105
-    cotisation_forfaitaire_euros: 2690.4
-    cotisation_forfaitaire_annee: 2020
+    cotisation_forfaitaire_euros: 2514
+    cotisation_forfaitaire_annee: 2016
+    assiette_annee_de_revenu: {chirurgien_dentiste_ou_sage_femme: 2, sage_femme: 2}
     dispense_de_debut: {annees: 2, depuis: 2012, part: proportionnelle}
+    notes: >-
+      décret n° 2015-1802 du 29 décembre 2015, art. 2
+      (JORFARTI000031733606) : forfait 2 514 €, six points à 419 € ;
+      taux 10,50 % ; seuil 85 % du PASS, plafond 5 PASS (0,85 à 5 PASS)
+      ; revenu de 2014.
+
   - du: 2017-01-01
     au: 2018-01-01
     assiette: tranche_085_5_pass
     taux_cotisation_retraite: 0.106
-    cotisation_forfaitaire_euros: 2690.4
-    cotisation_forfaitaire_annee: 2020
+    cotisation_forfaitaire_euros: 2556
+    cotisation_forfaitaire_annee: 2017
+    assiette_annee_de_revenu: {chirurgien_dentiste_ou_sage_femme: 2, sage_femme: 2}
     dispense_de_debut: {annees: 2, depuis: 2012, part: proportionnelle}
+    notes: >-
+      décret n° 2017-730 du 3 mai 2017, art. 1er (JORFARTI000034579624)
+      : forfait 2 556 €, six points à 426 € ; taux 10,60 % ; seuil 85 %
+      du PASS, plafond 5 PASS (0,85 à 5 PASS) ; revenu de 2015.
+
   - du: 2018-01-01
+    au: 2019-01-01
+    assiette: tranche_085_5_pass
+    taux_cotisation_retraite: 0.1065
+    cotisation_forfaitaire_euros: 2598
+    cotisation_forfaitaire_annee: 2018
+    assiette_annee_de_revenu: {chirurgien_dentiste_ou_sage_femme: 1, sage_femme: 1}
+    dispense_de_debut: {annees: 2, depuis: 2012, part: proportionnelle}
+    textes:
+      assiette_annee_de_revenu: {id: LEGIARTI000036540562, depuis: "2017-12-25"}
+      dispense_de_debut: {id: LEGIARTI000023910336, depuis: "2011-07-01"}
+    notes: >-
+      décret n° 2018-1033 du 26 novembre 2018, art. 1er (remplace les 2
+      604 € du décret n° 2017-730) (JORFARTI000037646709) : forfait 2
+      598 €, six points à 433 € ; taux 10,65 % ; seuil 85 % du PASS,
+      plafond 5 PASS (0,85 à 5 PASS) ; revenu de 2017. REVENU DE LA
+      DERNIÈRE ANNÉE depuis les cotisations de 2018 : « cotisation
+      proportionnelle calculée en pourcentage du revenu d'activité non
+      salarié de la dernière année » (statuts, version du 25 décembre
+      2017, LEGIARTI000036540562) ; le mémento 2020 le confirme («
+      revenus professionnels non-salariés 2019 »). Le revenu de 2016
+      n'est ainsi jamais appelé.
+
+  - du: 2019-01-01
     au: 2020-01-01
     assiette: tranche_085_5_pass
     taux_cotisation_retraite: 0.1065
-    cotisation_forfaitaire_euros: 2690.4
-    cotisation_forfaitaire_annee: 2020
+    cotisation_forfaitaire_euros: 2664
+    cotisation_forfaitaire_annee: 2019
+    assiette_annee_de_revenu: {chirurgien_dentiste_ou_sage_femme: 1, sage_femme: 1}
     dispense_de_debut: {annees: 2, depuis: 2012, part: proportionnelle}
     notes: >-
-      Dernier palier avant les mémentos : le taux est celui du barème IPP,
-      que les mémentos de 2020 à 2022 confirmeront à l'identique.
+      décret n° 2019-1484 du 27 décembre 2019, art. 1er (remplace les 2
+      652 € du décret n° 2018-1033) (JORFARTI000039684598) : forfait 2
+      664 €, six points à 444 € ; taux 10,65 % ; seuil 85 % du PASS,
+      plafond 5 PASS (0,85 à 5 PASS) ; revenu de 2018.
+
   - du: 2020-01-01
     au: 2021-01-01
     assiette: tranche_085_5_pass
     taux_cotisation_retraite: 0.1065
     cotisation_forfaitaire_euros: 2690.4
     cotisation_forfaitaire_annee: 2020
+    assiette_annee_de_revenu: {chirurgien_dentiste_ou_sage_femme: 1, sage_femme: 1}
     dispense_de_debut: {annees: 2, depuis: 2012, part: proportionnelle}
     notes: >-
-      PREMIER EXERCICE LU DANS UN MÉMENTO. « Cotisation forfaitaire :
-      2 690,40 €. Cotisation proportionnelle : 10,65 % des revenus
-      professionnels non-salariés 2019 compris entre 0,85 % et 5 fois la
-      valeur du PASS 2020, soit entre 34 966 € et 205 680 €. »
-      Le même mémento donne les six points du forfait et la valeur de
-      service en regard — 26,53 € —, d'où un prix du point de 448,40 € et
-      un rendement de 5,92 %. Sa note 5 tranche enfin la question que
-      cette fiche posait en hypothèse : « 18 181 € / 448,40 € = 40,54
-      points », c'est-à-dire que la part PROPORTIONNELLE achète au prix du
-      forfait. Ce n'est plus une supposition, c'est l'arithmétique de la
-      caisse.
+      décret n° 2020-1738 du 28 décembre 2020, art. 4
+      (JORFARTI000042760102) : forfait 2 690,40 €, six points à 448,40 €
+      ; taux 10,65 % ; seuil 85 % du PASS, plafond 5 PASS (0,85 à 5
+      PASS) ; revenu de 2019.
+
   - du: 2021-01-01
     au: 2022-01-01
     assiette: tranche_085_5_pass
     taux_cotisation_retraite: 0.1065
     cotisation_forfaitaire_euros: 2690.4
     cotisation_forfaitaire_annee: 2021
+    assiette_annee_de_revenu: {chirurgien_dentiste_ou_sage_femme: 1, sage_femme: 1}
     dispense_de_debut: {annees: 2, depuis: 2012, part: proportionnelle}
+    notes: >-
+      décret n° 2021-945 du 16 juillet 2021, art. 4
+      (JORFARTI000043798498) : forfait 2 690,40 €, six points à 448,40 €
+      ; taux 10,65 % ; seuil 85 % du PASS, plafond 5 PASS (0,85 à 5
+      PASS) ; revenu de 2020.
+
   - du: 2022-01-01
     au: 2023-01-01
     assiette: tranche_085_5_pass
     taux_cotisation_retraite: 0.1065
-    cotisation_forfaitaire_euros: 2769.0
+    cotisation_forfaitaire_euros: 2769
     cotisation_forfaitaire_annee: 2022
+    assiette_annee_de_revenu: {chirurgien_dentiste_ou_sage_femme: 1, sage_femme: 1}
     dispense_de_debut: {annees: 2, depuis: 2012, part: proportionnelle}
     notes: >-
-      Forfait 2 769 € pour six points, soit 461,50 € le point, servi
-      27,55 € : rendement 5,97 %, le haut de la bande.
+      décret n° 2022-1633 du 23 décembre 2022 (JORFARTI000046792893) :
+      forfait 2 769 €, six points à 461,50 € ; taux 10,65 % ; seuil 85 %
+      du PASS, plafond 5 PASS (0,85 à 5 PASS) ; revenu de 2021.
+
   - du: 2023-01-01
     au: 2024-01-01
     assiette: tranche_085_5_pass
     taux_cotisation_retraite: 0.108
     cotisation_forfaitaire_euros: 2959.8
     cotisation_forfaitaire_annee: 2023
+    assiette_annee_de_revenu: {chirurgien_dentiste_ou_sage_femme: 1, sage_femme: 1}
     dispense_de_debut: {annees: 2, depuis: 2012, part: proportionnelle}
     notes: >-
-      Le taux passe à 10,80 % et l'assiette suit le plafond : 37 393 € –
-      219 960 €. Forfait 2 959,80 € pour six points, soit 493,30 € le
-      point, servi 29,34 €.
-      C'est ici que le barème IPP décroche : il porte encore 10,65 % pour
-      2023, 2024, 2025 et 2026, quand les mémentos de la caisse écrivent
-      10,80 % puis 11,35 %. La colonne des chirurgiens-dentistes n'y est
-      plus tenue à jour ; en cas de désaccord, le mémento gagne.
+      décret n° 2023-1351 du 28 décembre 2023 (JORFARTI000048729109) :
+      forfait 2 959,80 €, six points à 493,30 € ; taux 10,80 % ; seuil
+      85 % du PASS, plafond 5 PASS (0,85 à 5 PASS) ; revenu de 2022.
+
   - du: 2024-01-01
     au: 2025-01-01
     assiette: tranche_085_5_pass
     taux_cotisation_retraite: 0.108
-    cotisation_forfaitaire_euros: 3108.0
+    cotisation_forfaitaire_euros: 3108
     cotisation_forfaitaire_annee: 2024
+    assiette_annee_de_revenu: {chirurgien_dentiste_ou_sage_femme: 1, sage_femme: 1}
     dispense_de_debut: {annees: 2, depuis: 2012, part: proportionnelle}
+    notes: >-
+      décret n° 2024-1214 du 28 décembre 2024 (JORFARTI000050854377) :
+      forfait 3 108 €, six points à 518 € ; taux 10,80 % ; seuil 85 % du
+      PASS, plafond 5 PASS (0,85 à 5 PASS) ; revenu de 2023.
+
   - du: 2025-01-01
     au: 2026-01-01
     assiette: tranche_085_5_pass
     taux_cotisation_retraite: 0.108
     cotisation_forfaitaire_euros: 3178.8
     cotisation_forfaitaire_annee: 2025
+    assiette_annee_de_revenu: {chirurgien_dentiste_ou_sage_femme: 1, sage_femme: 1}
     dispense_de_debut: {annees: 2, depuis: 2012, part: proportionnelle}
     notes: >-
-      Forfait 3 178,80 € pour six points — 529,80 € le point, servi
-      31,50 €. La valeur de service ne se lit pas directement : le mémento
-      2025 la compose dans une police sans table de correspondance, et il a
-      fallu reconstruire l'alphabet sur les nombres que le même document
-      écrit deux fois. L'exemple de la caisse vérifie le tout : pour
-      100 000 € de revenus, « cotisation proportionnelle de 6 476 € →
-      12,22 points », et 6 476 / 529,80 = 12,22.
+      décret n° 2025-1076 du 10 novembre 2025 (JORFARTI000052565553) :
+      forfait 3 178,80 €, six points à 529,80 € ; taux 10,80 % ; seuil
+      85 % du PASS, plafond 5 PASS (0,85 à 5 PASS) ; revenu de 2024.
+
   - du: 2026-01-01
     assiette: tranche_065_5_pass
     taux_cotisation_retraite: 0.1135
     cotisation_forfaitaire_euros: 3210.6
     cotisation_forfaitaire_annee: 2026
+    assiette_annee_de_revenu: {chirurgien_dentiste_ou_sage_femme: 1, sage_femme: 1}
     dispense_de_debut: {annees: 2, depuis: 2012, part: proportionnelle}
     notes: >-
-      La réforme de l'assiette sociale des indépendants élargit la tranche
-      — de 0,65 à 5 plafonds au lieu de 0,85 à 5, soit 31 239 € – 240 300 €
-      — et porte le taux à 11,35 %. Le forfait passe à 3 210,60 €, toujours
-      pour six points, d'où un prix du point de 535,10 € ; la valeur de
-      service étant de 31,82 €, le rendement reste 5,95 %.
+      page « Montant des cotisations » de la caisse, lue le 24 novembre
+      2026 : le décret n° 2025-1076 ne fixe pour 2026 que le taux
+      (JORFARTI000052565558) : forfait 3 210,60 €, six points à 535,10 €
+      ; taux 11,35 % ; seuil 65 % du PASS, plafond 5 PASS (0,65 à 5
+      PASS) ; revenu de 2025. Le taux et l'assiette de 0,65 à 5 plafonds
+      : décret n° 2025-1076 et décret n° 50-28, article 2
+      (LEGIARTI000052567910) ; le forfait de 3 210,60 € (535,10 € le
+      point) est celui de la page de la caisse.
 servi:
-  # La valeur de service que la caisse fixe chaque année, en euros courants. Elle ne
-  # paie encore que les points d'intégration des sages-femmes (décret n° 2008-1423,
-  # article 3) : la pension des cotisations se calcule au rendement tant que le prix
-  # d'achat du point n'est pas dans valeurs_point.csv. Les années « interpolées » sont
-  # introuvables dans les publications de la caisse lues.
+  # La valeur de service que la caisse fixe chaque année, en euros courants, qui paie
+  # les points d'intégration des sages-femmes (décret n° 2008-1423, article 3). Les
+  # points des cotisations se paient à la même valeur, lue dans valeurs_point.csv,
+  # qui la porte depuis 1955. Les années « interpolées » sont introuvables dans les
+  # publications de la caisse lues.
   - {du: 1949-01-01, au: 2009-01-01, valeur_point_euros: null, valeur_point_annee: null}  # aucun point d'intégration avant 2009
   - {du: 2009-01-01, au: 2010-01-01, valeur_point_euros: 23.05, valeur_point_annee: null}  # bulletin n° 74, avril 2009
   - {du: 2010-01-01, au: 2011-01-01, valeur_point_euros: 23.10, valeur_point_annee: null}  # bulletin n° 76, novembre 2010

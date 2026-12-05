@@ -4072,6 +4072,25 @@ def source_valeurs_point_carpv_estimees() -> dict[tuple, float]:
             for cle, valeur in sorted(charge["estimees"].items())}
 
 
+def source_valeurs_point_carcdsf_saisies() -> dict[tuple, float]:
+    """Prix d'achat et valeur de service du point de la complémentaire de la
+    CARCDSF : le prix, forfait du décret annuel divisé par ses points (décret
+    n° 50-28, article 2), de 1981 à 2025 hors cinq années, et celui de 2026
+    que publie la caisse ; la valeur de
+    service publiée par la caisse de 1999 à 2026 hors sept années."""
+    charge = _lire_json("carcdsf_points.json", "scripts/fetch/carcdsf_points.py")
+    return {tuple(cle.split("|")): valeur
+            for cle, valeur in sorted(charge["saisies"].items())}
+
+
+def source_valeurs_point_carcdsf_estimees() -> dict[tuple, float]:
+    """Le prix présumé d'avant 1981 et interpolé de 1983, 1986 à 1988 et 1991 ;
+    la valeur de service d'avant 1999 et des années introuvables."""
+    charge = _lire_json("carcdsf_points.json", "scripts/fetch/carcdsf_points.py")
+    return {tuple(cle.split("|")): valeur
+            for cle, valeur in sorted(charge["estimees"].items())}
+
+
 def source_valeurs_point_cnavpl() -> dict[tuple, float]:
     """Taux des deux tranches des professions libérales, dans les recueils CNAVPL.
 
@@ -10640,6 +10659,33 @@ CERTIFICATIONS = (
         source=source_valeurs_point_carpv_estimees,
         origine="Valeur de service de 2014, 2018, 2020, 2021 et 2022, lue "
                 "sur des pages de tiers",
+        decimales=6,
+        tolerance=5e-7,
+        niveau="estimee",
+    ),
+    Certification(
+        nom="valeurs_point_carcdsf_saisies",
+        chemin=REFERENCE / "regimes" / "valeurs_point.csv",
+        cles=("regime", "annee", "mesure"),
+        colonne="valeur",
+        source=source_valeurs_point_carcdsf_saisies,
+        origine="Décret n° 50-28, article 2 (points du forfait), décrets "
+                "annuels des cotisations de 1981 à 2025, bulletins, mémentos "
+                "et guides de la CARCDSF de 1999 à 2026",
+        decimales=6,
+        tolerance=5e-7,
+        niveau="moyenne",
+    ),
+    Certification(
+        nom="valeurs_point_carcdsf_estimees",
+        chemin=REFERENCE / "regimes" / "valeurs_point.csv",
+        cles=("regime", "annee", "mesure"),
+        colonne="valeur",
+        source=source_valeurs_point_carcdsf_estimees,
+        origine="Prix du point présumé avant 1981, interpolé en 1983, de 1986 "
+                "à 1988 et en 1991 ; valeur de service ramenée sur les prix "
+                "avant 1991, lue sur un graphique de 1991 à 1998, interpolée "
+                "ou tenue d'un tiers ensuite",
         decimales=6,
         tolerance=5e-7,
         niveau="estimee",

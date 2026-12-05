@@ -96,9 +96,10 @@ BORNES_ASSIETTE: dict[str, tuple[float, float | None]] = {
     # Complémentaires des sections libérales : la CARMF prélève jusqu'à
     # trois plafonds et demi, le RAAP des artistes-auteurs jusqu'à trois.
     "plafonnee_3_5_pass": (0.0, 3.5),
-    # Complémentaire des chirurgiens-dentistes : sa tranche part de
-    # 0,85 plafond jusqu'en 2025, de 0,65 depuis la réforme de
-    # l'assiette sociale de 2026.
+    # Complémentaire des chirurgiens-dentistes : sa tranche part d'un
+    # plafond de 1997 à 2011 (décrets annuels), de 0,85 plafond jusqu'en
+    # 2025, de 0,65 depuis la réforme de l'assiette sociale de 2026.
+    "tranche_1_5_pass": (1.0, 5.0),
     "tranche_065_5_pass": (0.65, 5.0),
     "hors_primes": (0.0, None),
     "primes_uniquement": (0.0, None),

@@ -425,7 +425,8 @@ champs_periode:
               "plafonnee_6_pass", "plafonnee_7_pass", "plafonnee_8_pass",
               "plafonnee_13_pass",
               "tranche_1_2_pass", "plafonnee_033_pass", "tranche_033_1_pass",
-              "plafonnee_3_5_pass", "tranche_065_5_pass", "sans_objet"]
+              "plafonnee_3_5_pass", "tranche_065_5_pass", "tranche_1_5_pass",
+              "sans_objet"]
 
   taux_cotisation_retraite:
     description: >-

@@ -1,5 +1,5 @@
 {
- "dernier_passage_le": "2026-12-04",
+ "dernier_passage_le": "2026-12-05",
  "series": {
   "age_annulation_decote": {
    "ajoutees": 0,
@@ -10,7 +10,7 @@
    "niveau": "haute",
    "source": "DILA, base LEGI, code de la sécurité sociale L. 351-8, 1°, et R. 351-27, par les versions de la fiche age_annulation_decote",
    "valeurs": 77,
-   "verifiee_le": "2026-12-04"
+   "verifiee_le": "2026-12-05"
   },
   "age_conjoncturel_depart": {
    "ajoutees": 0,
@@ -65,7 +65,7 @@
    "niveau": "certifiee",
    "source": "DILA, base LEGI, code de la sécurité sociale L. 161-17-2 et D. 161-2-1-9, par les versions de la fiche age_legal_par_generation",
    "valeurs": 79,
-   "verifiee_le": "2026-12-04"
+   "verifiee_le": "2026-12-05"
   },
   "allocation_supplementaire_cnav": {
    "ajoutees": 0,
@@ -945,7 +945,7 @@
    "niveau": "haute",
    "source": "dérivée des quotients INED de Vallin et Meslé",
    "valeurs": 28,
-   "verifiee_le": "2026-12-04"
+   "verifiee_le": "2026-12-05"
   },
   "esperances_projetees": {
    "ajoutees": 0,
@@ -2276,7 +2276,7 @@
    "niveau": "haute",
    "source": "la série du régime général du dépôt, que les cultes portent faute d'un barème propre",
    "valeurs": 192,
-   "verifiee_le": "2026-12-04"
+   "verifiee_le": "2026-12-05"
   },
   "taux_cotisation_annuels": {
    "ajoutees": 0,
@@ -2331,7 +2331,7 @@
    "niveau": "certifiee",
    "source": "DILA, base LEGI, décret n° 2003-589 du 1er juillet 2003, article 21",
    "valeurs": 36,
-   "verifiee_le": "2026-12-04"
+   "verifiee_le": "2026-12-05"
   },
   "taux_cotisation_mayotte_montee": {
    "ajoutees": 0,
@@ -2342,7 +2342,7 @@
    "niveau": "estimee",
    "source": "présomption : le taux de 2002, de 1987 à 2001 (arrêtés préfectoraux non lus)",
    "valeurs": 60,
-   "verifiee_le": "2026-12-04"
+   "verifiee_le": "2026-12-05"
   },
   "taux_cotisation_mayotte_notice": {
    "ajoutees": 0,
@@ -2353,7 +2353,7 @@
    "niveau": "moyenne",
    "source": "DILA, base JORF, notice du décret n° 2003-589 (JORFTEXT000000240389)",
    "valeurs": 4,
-   "verifiee_le": "2026-12-04"
+   "verifiee_le": "2026-12-05"
   },
   "taux_cotisation_mayotte_presume": {
    "ajoutees": 0,
@@ -2397,7 +2397,7 @@
    "niveau": "certifiee",
    "source": "DILA, bases JORF et LEGI, arrêté du 12 septembre 1983 art. 6 (rédaction de 1984), arrêté du 29 janvier 1996, décret n° 89-110 art. 38-3, décret n° 2017-1000 art. 6-2, loi n° 87-563 art. 4",
    "valeurs": 132,
-   "verifiee_le": "2026-12-04"
+   "verifiee_le": "2026-12-05"
   },
   "taux_cotisation_saint_pierre_et_miquelon_analyse": {
    "ajoutees": 0,
@@ -2408,7 +2408,7 @@
    "niveau": "haute",
    "source": "DILA, base JORF, analyse de l'arrêté du 11 juillet 1989 (Saint-Pierre-et-Miquelon)",
    "valeurs": 28,
-   "verifiee_le": "2026-12-04"
+   "verifiee_le": "2026-12-05"
   },
   "taux_moyens_agirc_arrco": {
    "ajoutees": 90,
@@ -2497,6 +2497,28 @@
    "source": "Cnav, base de législation : barème de la valeur du point des droits d'avant 1973 (circulaires 2020/5 à 2025/29) et fiches RVB du RSI de 1988 à 2019 ; IPP avant 1988",
    "valeurs": 121,
    "verifiee_le": "2026-10-14"
+  },
+  "valeurs_point_carcdsf_estimees": {
+   "ajoutees": 82,
+   "colonne": "valeur",
+   "corrigees": 0,
+   "empreinte": "7dfc52a59ad99c46",
+   "identiques": 0,
+   "niveau": "estimee",
+   "source": "Prix du point présumé avant 1981, interpolé en 1983, de 1986 à 1988 et en 1991 ; valeur de service ramenée sur les prix avant 1991, lue sur un graphique de 1991 à 1998, interpolée ou tenue d'un tiers ensuite",
+   "valeurs": 82,
+   "verifiee_le": "2026-12-05"
+  },
+  "valeurs_point_carcdsf_saisies": {
+   "ajoutees": 134,
+   "colonne": "valeur",
+   "corrigees": 0,
+   "empreinte": "2051c80a185d69f0",
+   "identiques": 0,
+   "niveau": "moyenne",
+   "source": "Décret n° 50-28, article 2 (points du forfait), décrets annuels des cotisations de 1981 à 2025, bulletins, mémentos et guides de la CARCDSF de 1999 à 2026",
+   "valeurs": 134,
+   "verifiee_le": "2026-12-05"
   },
   "valeurs_point_carmf": {
    "ajoutees": 0,
@@ -2683,7 +2705,7 @@
    "niveau": "haute",
    "source": "OpenFisca-France, barème IPP de la cotisation forfaitaire annuelle de la garantie minimale de points (gmp_cot_f_a), transcrit le 2 octobre 2026",
    "valeurs": 29,
-   "verifiee_le": "2026-12-04"
+   "verifiee_le": "2026-12-05"
   },
   "valeurs_point_independants": {
    "ajoutees": 0,
@@ -2716,7 +2738,7 @@
    "niveau": "haute",
    "source": "Ircantec, page « Valeur du point » et paramètres annuels, 2022-2026, lus le 23 septembre 2026",
    "valeurs": 23,
-   "verifiee_le": "2026-12-04"
+   "verifiee_le": "2026-12-05"
   },
   "valeurs_point_msa": {
    "ajoutees": 1,

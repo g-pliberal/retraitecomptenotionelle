@@ -114,3 +114,122 @@ def test_rien_a_qui_a_liquide_sa_base_avant_2009(simulateur):
     gratuits = _gratuits(simulateur, [Metier("sage_femme", 25.0, 0.7)], naissance=1943,
                          liquidation=68.0, demandes_de_pension={"cnavpl": 64.0})
     assert gratuits == 0.0
+
+
+# Les points achetés au prix de l'année (dossier du 24 novembre 2026, intégré le
+# 5 décembre). Décret n° 50-28 du 6 janvier 1950, article 2 : la classe I obligatoire
+# ouvre douze points de 1981 à 1985, l'appel général dix-huit de 1986 à 1996, le forfait
+# six depuis 1997 ; la proportionnelle se convertit « en divisant le montant de cette
+# cotisation par le coût d'acquisition d'un point de retraite, attribué au titre de la
+# cotisation forfaitaire » (LEGIARTI000006760436). Le point se sert à la valeur que la
+# caisse fixe chaque année.
+
+import csv  # noqa: E402
+
+import yaml  # noqa: E402
+
+FRANC = 6.55957
+
+
+def _valeurs(mesure: str) -> dict[int, float]:
+    with open(RACINE_DONNEES / "reference" / "regimes" / "valeurs_point.csv", encoding="utf-8") as f:
+        lignes = csv.reader(ligne for ligne in f if not ligne.startswith("#"))
+        return {int(a): float(v) for (r, a, m, v, _) in lignes if r == REGIME and m == mesure}
+
+
+def _cotisation(annee: int) -> dict:
+    chemin = RACINE_DONNEES / "reference" / "regimes" / f"{REGIME}.yaml"
+    for ligne in yaml.safe_load(chemin.read_text(encoding="utf-8"))["cotisation"]:
+        if ligne["du"].year <= annee and (ligne.get("au") is None or annee < ligne["au"].year):
+            return ligne
+    raise KeyError(annee)
+
+
+@pytest.mark.parametrize("annee, points", [(1981, 12), (1985, 12), (1986, 18), (1996, 18),
+                                           (1997, 6), (2002, 6), (2026, 6)])
+def test_le_forfait_achete_ses_points_au_prix_de_l_annee(annee, points):
+    ligne = _cotisation(annee)
+    assert ligne["cotisation_forfaitaire_annee"] == annee
+    prix = _valeurs("salaire_reference")[annee]
+    assert ligne["cotisation_forfaitaire_euros"] / prix == pytest.approx(points, abs=1e-3)
+
+
+@pytest.mark.parametrize("annee, prix", [(1990, 760 / FRANC), (1996, 1340 / FRANC),
+                                         (2001, 1700 / FRANC), (2020, 448.40), (2024, 518.0),
+                                         (2025, 529.80)])
+def test_le_prix_du_point_est_celui_que_la_caisse_ecrit(annee, prix):
+    # 760 F : décret n° 90-311 (9 120 F pour douze points) ; 1 340 F : décret
+    # n° 96-1003 ; « point de cotisation à 1700 francs » (bulletin n° 66, 2001) ;
+    # 448,40, 518 et 529,80 € : mémentos 2020, 2024 et 2025.
+    assert _valeurs("salaire_reference")[annee] == pytest.approx(prix, abs=1e-4)
+
+
+@pytest.mark.parametrize("annee, service", [(2000, 136 / FRANC), (2009, 23.05), (2022, 27.55),
+                                            (2026, 31.82)])
+def test_la_valeur_de_service_est_celle_que_la_caisse_ecrit(annee, service):
+    # 136 F : Lettre de la CARCD n° 8 (décembre 1999) ; 23,05 € : bulletin n° 74 ;
+    # 27,55 € : mémento 2022 ; 31,82 € : page de la caisse, novembre 2026.
+    assert _valeurs("valeur_service")[annee] == pytest.approx(service, abs=1e-4)
+
+
+@pytest.mark.parametrize("annee, revenu, pass_, points", [
+    (2020, None, 41136, 40.54),    # mémento 2020 : « 18 181 € / 448,40 € = 40,54 points »
+    (2024, None, 46368, 40.12),    # mémento 2024 : « 20 782 € / 518 € = 40,12 points »
+    (2025, 100000, 47100, 12.22),  # mémento 2025 : 100 000 € → « 6 476 € → 12,22 points »
+])
+def test_la_proportionnelle_des_exemples_de_la_caisse(annee, revenu, pass_, points):
+    ligne = _cotisation(annee)
+    assert ligne["assiette"] == "tranche_085_5_pass"
+    r = 5 * pass_ if revenu is None else revenu
+    cotisation = ligne["taux_cotisation_retraite"] * (min(r, 5 * pass_) - 0.85 * pass_)
+    # La caisse tronque en 2020 (40,546 → 40,54) et arrondit en 2024 (40,120 → 40,12).
+    assert cotisation / _valeurs("salaire_reference")[annee] == pytest.approx(points, abs=0.01)
+
+
+@pytest.mark.parametrize("annee, assiette, decalage", [
+    (1997, "tranche_1_5_pass", 2), (2011, "tranche_1_5_pass", 2),
+    (2012, "tranche_085_5_pass", 2), (2017, "tranche_085_5_pass", 2),
+    (2018, "tranche_085_5_pass", 1), (2026, "tranche_065_5_pass", 1)])
+def test_l_assiette_et_l_annee_du_revenu(annee, assiette, decalage):
+    # Seuils des décrets annuels : un plafond jusqu'en 2011, 85 % ensuite, 65 % en 2026 ;
+    # revenu de l'avant-dernière année (statuts de 2011, article 6), de la dernière
+    # depuis les cotisations de 2018 (version du 25 décembre 2017).
+    ligne = _cotisation(annee)
+    assert ligne["assiette"] == assiette
+    assert ligne["assiette_annee_de_revenu"] == {
+        "chirurgien_dentiste_ou_sage_femme": decalage, "sage_femme": decalage}
+
+
+@pytest.mark.parametrize("annee, taux", [(2004, 0.095), (2005, 0.096), (2006, 0.097),
+                                         (2007, 0.098), (2008, 0.0985)])
+def test_les_taux_de_2004_a_2008(annee, taux):
+    # Décrets n° 2004-1095, 2005-1683, 2006-1579, 2007-1437 et 2008-1303.
+    assert _cotisation(annee)["taux_cotisation_retraite"] == taux
+
+
+def _pension(simulateur, statut, entree, niveau, naissance=1955, liquidation=67.0):
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=naissance, sexe="F", metiers=[Metier(statut, float(entree), niveau)],
+        age_liquidation=liquidation, macro=simulateur.macro, mois_naissance=1)
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    (pension,) = [p for p in resultat.pensions_par_regime if p.regime == REGIME]
+    return pension.montant
+
+
+def test_la_chirurgienne_dentiste_de_1955(simulateur):
+    # Posé à la main (cas_chiffres.py du dossier), sur les revenus que le moteur
+    # construit : 60 points de 1981 à 1985, 198 de 1986 à 1996, 150 de forfait de 1997
+    # à 2021 et 252,70 de proportionnelle, 660,70 points. Janvier 2022, que la carrière
+    # porte, se compte au prorata (statuts, article 10) : un douzième du forfait,
+    # 2 769 / 12 / 461,50 = 0,50 point, et de la proportionnelle sur le revenu de 2021,
+    # 0,1065 × (99 041 − 0,85 × 41 136) / 461,50 / 12 = 1,23 point. 662,43 points à
+    # 27,55 € (mémento 2022) : 18 250,0 €. Le moteur servait 14 860,51 € au rendement.
+    assert _pension(simulateur, "chirurgien_dentiste_ou_sage_femme", 26, 2.0) == pytest.approx(
+        662.43 * 27.55, rel=2e-4)
+
+
+def test_la_sage_femme_de_1955(simulateur):
+    # 36 points d'intégration, 6 de forfait par an de 2009 à 2021, la proportionnelle
+    # nulle sous le seuil, et le douzième du forfait de janvier 2022 (0,5 point) :
+    # 114,5 points à 27,55 €, 3 154,48 €. Le moteur servait 3 235,95 €.
+    assert _pension(simulateur, "sage_femme", 30, 0.7) == pytest.approx(114.5 * 27.55, rel=2e-4)
