@@ -439,7 +439,7 @@ function retablirSeul(moteur, carriere) {
     }
     for (const ligne of carriere.lignes) {
       if (ligne.cotise && ligne.annee <= anneeLiquidation && !retablies.has(ligne)
-        && moteur.affiliations.regimes(
+        && !ligne.au_regime_ferme && moteur.affiliations.regimes(
           ligne.affiliation, ligne.annee,
           moteur.affiliations.dateEntree(carriere, ligne.affiliation, ligne.annee),
         ).includes(code)) {

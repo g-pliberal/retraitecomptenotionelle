@@ -277,10 +277,11 @@ liquidation:
       régime général et des complémentaires, qui reprennent les années de la
       chambre (décret n° 2006-1748 ;
       `coordonner.REGIMES_FERMES_AU_DROIT_COMMUN`) ; la ligne ne liquide plus
-      rien et reste ouverte, comme celle de tout régime fermé. La part de la
-      chambre n'est pas servie (loi n° 2005-882, art. 70, IV ; dossier du
-      projet architecture/cci-paris/, à poser dans la fiche
-      cci_paris_transfert_2006).
+      rien et reste ouverte, comme celle de tout régime fermé. Elle chiffre
+      encore la pension au 31 décembre 2005 que la part de la chambre
+      complète (loi n° 2005-882, art. 70, IV ; dispositif de la chambre,
+      art. 9 ; fiche cci_paris_transfert_2006, version
+      adossement).
 # Une ligne par année d'acquisition. Assiette : « rémunération mensuelle brute
 # indiciaire et, le cas échéant, […] indemnités permanentes » (titre A, art.
 # 1er B). 160 trimestres pèsent une annuité à 2 % (80 % en quarante ans),

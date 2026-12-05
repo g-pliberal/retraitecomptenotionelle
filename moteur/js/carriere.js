@@ -259,6 +259,11 @@ export class AnneeCarriere {
     //: 21 décembre 1985). Seul le scénario 1 la marque, sur sa propre copie de
     //: la carrière (`coordonner.retablir`). Voir carriere.py.
     accessoire_d_un_regime_special = false,
+    //: L'ANNÉE MAINTENUE À SON RÉGIME FERMÉ : la liquidation fictive qui chiffre
+    //: les droits acquis au régime avant sa fin la garde à lui, au lieu de la
+    //: rétablir au droit commun (`liquidation.prestationDuRegimeFerme`). Seul le
+    //: scénario 1 la marque, sur sa propre copie de la carrière.
+    au_regime_ferme = false,
   }) {
     Object.assign(this, {
       annee, revenu, affiliation, type_periode, quotite,
@@ -269,7 +274,7 @@ export class AnneeCarriere {
       reputes_cotises_nature,
       assiette_minimale_base, dispense_assiette_minimale, lodeom, outre_mer,
       revenu_retabli, jours_de_services, micro, forfait_conjoint,
-      cumulee, accessoire_d_un_regime_special,
+      cumulee, accessoire_d_un_regime_special, au_regime_ferme,
     });
   }
 

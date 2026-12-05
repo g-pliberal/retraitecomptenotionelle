@@ -1,0 +1,18 @@
+date: "2026-12-05"
+session: "action 191 : la CCI de Paris, la part de la chambre depuis 2006 (Q36)"
+consulte: >-
+  Le dispositif d'accompagnement à l'intégration du RSAV au régime général,
+  rédaction du 30 janvier 2017, articles 6, 9 et 10, copie publiée par une
+  association de retraités (lien dans la fiche cci_paris_transfert_2006) ;
+  loi n° 2005-882, article 70, IV ; CE, 3 octobre 2008, n° 289896.
+  `scripts/veille_droit.py` : rien de neuf sur ce régime, fermé depuis 2006.
+trouve: >-
+  La prestation complémentaire de l'article 9 : la pension du régime spécial
+  au 31 décembre 2005, moins le régime général et l'Agirc-Arrco reconstitués
+  à taux plein, sans majoration ni abattement, servie dès soixante ans sans
+  abattement. Posé : `liquidation.prestationDuRegimeFerme`. Détail :
+  docs/feuille_de_route/191/2026-12-05-cci-paris-part-de-la-chambre.md.
+reste: >-
+  La prestation transitoire (article 10), la revalorisation au départ (9, B),
+  la garantie de l'annexe II (9, D), les départs anticipés (article 11), la
+  réversion ; la version officielle du dispositif, à demander à la chambre.

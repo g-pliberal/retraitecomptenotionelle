@@ -313,6 +313,10 @@ class AnneeCarriere:
     #: sur sa propre copie de la carrière
     #: (``ecarterLesAccessoires`` de ``moteur/js/droit/coordonner.js``).
     accessoire_d_un_regime_special: bool = False
+    #: L'année maintenue à son régime fermé, que la liquidation fictive des
+    #: droits acquis avant sa fin garde à lui (``prestationDuRegimeFerme`` de
+    #: ``moteur/js/droit/liquidation.js``). Seul le scénario 1 la marque.
+    au_regime_ferme: bool = False
 
     @property
     def cotise(self) -> bool:

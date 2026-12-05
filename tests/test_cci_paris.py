@@ -174,14 +174,15 @@ def test_depuis_2006_les_annees_de_la_chambre_sont_retablies_au_droit_commun(s, 
     """Né en janvier 1946, à la chambre de 1970 à 2005, salarié en 2006,
     pension au 1er février 2006 : le régime spécial a pris fin, ses années sont
     rétablies au régime général et aux complémentaires, comme celles d'un
-    salarié du privé (décret n° 2006-1748)."""
+    salarié du privé (décret n° 2006-1748) ; la chambre n'y ajoute que sa
+    prestation complémentaire (dispositif, article 9)."""
     agent = _annees(STATUT, 1970, 2006, plafonds)
     salarie = _annees(PRIVE, 1970, 2006, plafonds)
     pensions = _pensions(s, 1946, agent)
-    assert REGIME not in pensions
     attendu = _pensions(s, 1946, salarie)
-    assert {c: round(p.montant, 2) for c, p in pensions.items()} == {
+    assert {c: round(p.montant, 2) for c, p in pensions.items() if c != REGIME} == {
         c: round(p.montant, 2) for c, p in attendu.items()}
+    assert "prestation complémentaire" in pensions[REGIME].detail
 
 
 def test_en_2005_le_regime_special_liquide_seul_ses_annees(s, plafonds):
@@ -824,3 +825,151 @@ def test_la_mere_de_trois_enfants_sans_la_duree_effective_n_avance_pas(s, plafon
                             sexe="F", nombre_enfants=3,
                             naissances_enfants=("1970", "1972", "1974"))
     assert _ouverture_de(s, carriere) == 60.0
+
+
+# -- la part de la chambre depuis 2006 (dispositif, article 9) --------------------
+#
+# Loi n° 2005-882, article 70, IV : la chambre « pourvoit […] aux couvertures
+# complémentaires nécessaires » ; Conseil d'État, 3 octobre 2008, n° 289896 :
+# « une obligation de compensation intégrale des droits antérieurement
+# détenus ». Le dispositif d'accompagnement de la chambre (rédaction du
+# 30 janvier 2017, copie non officielle), article 9 : « La CCIP garantit à
+# chaque agent en activité le 01/01/2006 le montant de la retraite acquis au
+# titre du RSAV pour la carrière qu'il a effectuée à la CCIP jusqu'au
+# 31/12/2005 » ; A, le « maintien de droits de référence » est « la
+# différence entre » la prestation du RSAV — « L'ancienneté de cotisation
+# retenue est celle acquise au 31/12/2005 », « Le salaire moyen des 5
+# meilleures années est celui connu au 31/12/2005 » — et « les prestations
+# reconstituées par les régimes de droit commun CNAV, AGIRC et ARRCO »,
+# « celles que les agents ayant liquidé leur pension de retraite à taux plein
+# auraient dû percevoir […], sans tenir compte des majorations et abattements
+# décidés par ces régimes » ; C, « si l'agent d'au moins 60 ans ne bénéficie
+# pas du taux plein au régime général au moment de son départ à la retraite,
+# la prestation complémentaire lui est versée sans abattement dès qu'il cesse
+# son activité ».
+
+def _nombre(motif, detail) -> float:
+    trouve = re.search(motif, detail)
+    assert trouve, detail
+    return float(trouve.group(1).replace(",", ""))
+
+
+def _au_31_decembre_2005(s) -> float:
+    """« La valeur du point de retraite est celle du point CCIP connu au
+    31/12/2005 » : le salaire de référence d'une liquidation au 1er janvier
+    2006, ramené aux euros de 2005 par la revalorisation des salaires de ce
+    jour-là."""
+    return 1.0 / s.macro.coefficient_revalorisation_salaires(2005, 2006)
+
+
+def _reconstituees_a_taux_plein(s, pensions) -> float:
+    """Le régime général au taux plein de 50 %, l'Arrco sans son coefficient
+    d'anticipation : les prestations reconstituées « sans tenir compte des
+    majorations et abattements », « sur la base de la valeur et du nombre de
+    points acquis au 31 décembre 2005 » — le régime général aux salaires de
+    2005, les points à leur valeur du 1er janvier 2006, encore celle de 2005."""
+    general = pensions["regime_general"]
+    taux = _nombre(r"taux ([\d.]+)%", general.detail) / 100
+    arrco = pensions["arrco"]
+    coefficient = (_nombre(r"coefficient d'anticipation ([\d.]+)", arrco.detail)
+                   if "anticipation" in arrco.detail else 1.0)
+    return (general.montant * 0.50 / taux * _au_31_decembre_2005(s)
+            + arrco.montant / coefficient)
+
+
+def _meilleures(s, salaires: dict[int, float], nombre: int, plafonds=None) -> float:
+    """La moyenne des `nombre` meilleurs salaires, revalorisés aux salaires de
+    2005, bornés au plafond quand on le donne : posée à la main."""
+    valeurs = sorted((min(v, plafonds[a]) if plafonds else v)
+                     * s.macro.coefficient_revalorisation_salaires(a, 2005)
+                     for a, v in salaires.items())
+    return sum(valeurs[-nombre:]) / nombre
+
+
+def test_l_agent_de_2006_sans_le_taux_plein_recoit_la_prestation_complementaire(s, plafonds):
+    """Né en janvier 1946, à la chambre de 1971 à 2005, parti à soixante ans
+    (effet au 1er février 2006) avec 140 trimestres des 156 de sa génération :
+    le régime général décoté et l'Arrco anticipé, comme le modèle les servait
+    seuls (8 411,54 € par an), et la prestation complémentaire, sans
+    abattement : la pension du RSAV au 31 décembre 2005, 27 annuités d'avant
+    1998 à 2 % et 8 depuis à 1,8 %, soit 68,4 % du salaire de référence, moins
+    les prestations reconstituées à taux plein."""
+    pensions = _pensions(s, 1946, _annees(STATUT, 1971, 2005, plafonds))
+    assert round(pensions["regime_general"].montant + pensions["arrco"].montant, 2) == 8411.54
+    chambre = pensions[REGIME]
+    attendu = (_salaire_de_reference(chambre) * _au_31_decembre_2005(s) * (27 * 0.02 + 8 * 0.018)
+               - _reconstituees_a_taux_plein(s, pensions))
+    assert chambre.montant == pytest.approx(attendu, rel=1e-6)
+
+
+def test_le_salaire_du_maintien_est_celui_connu_au_31_decembre_2005(s, plafonds):
+    """« Le salaire moyen des 5 meilleures années est celui connu au
+    31/12/2005 » : posé à la main sur les salaires du même agent (80 % du
+    plafond de 1971 à 2005), la moyenne des cinq meilleures, revalorisées aux
+    salaires de 2005 ; le salaire de référence que la prestation cite, ramené
+    à 2005, la rejoint (à 0,3 % près : le modèle revalorise au mois)."""
+    lignes = _annees(STATUT, 1971, 2005, plafonds)
+    chambre = _pensions(s, 1946, lignes)[REGIME]
+    salaires = {a: v for a, _, v in lignes}
+    assert _salaire_de_reference(chambre) * _au_31_decembre_2005(s) == pytest.approx(
+        _meilleures(s, salaires, 5), rel=3e-3)
+    assert "aux salaires de 2005" in chambre.detail
+
+
+def test_la_cascade_des_enfants_ne_compte_pas_la_prestation_deux_fois(s, plafonds):
+    """Avec deux enfants, la majoration de durée se mesure comme ailleurs : le
+    total contributif reste la somme des pensions, prestation comprise."""
+    carriere = _carriere_de(s, 1946, _annees(STATUT, 1971, 2005, plafonds), 60.0,
+                            sexe="F", nombre_enfants=2, naissances_enfants=("1972", "1975"))
+    resultat = s.scenario_actuel.calculer(carriere)
+    prestation = {p.regime: p.montant for p in resultat.pensions_par_regime}[REGIME]
+    mda = sum(a.montant for a in resultat.avantages_appliques
+              if a.code == "majoration_duree_assurance")
+    assert mda > 0
+    assert resultat.total_contributif == pytest.approx(
+        sum(p.montant for p in resultat.pensions_par_regime) - mda, rel=1e-9)
+    prive = _carriere_de(s, 1946, _annees(PRIVE, 1971, 2005, plafonds), 60.0,
+                         sexe="F", nombre_enfants=2, naissances_enfants=("1972", "1975"))
+    assert resultat.total_contributif == pytest.approx(
+        s.scenario_actuel.calculer(prive).total_contributif + prestation, rel=1e-9)
+
+
+def test_l_ancien_agent_parti_avant_2006_n_a_pas_la_prestation(s, plafonds):
+    """L'article 9 vise « chaque agent en activité le 01/01/2006 » : cinq ans à
+    la chambre de 1985 à 1989, puis salarié jusqu'en 2005, rien de la chambre."""
+    lignes = (_annees(PRIVE, 1966, 1984, plafonds) + _annees(STATUT, 1985, 1989, plafonds)
+              + _annees(PRIVE, 1990, 2005, plafonds))
+    assert REGIME not in _pensions(s, 1946, lignes)
+
+
+def test_l_agent_qui_quitte_la_chambre_en_2006_n_a_pas_la_prestation(s, plafonds):
+    """Le même agent, à la chambre jusqu'en 2005, salarié du privé en 2006 et
+    2007, parti à soixante-deux ans : le recalcul de l'agent qui « quitte la
+    CCIP avant sa date de départ » n'est pas porté, et rien n'est servi."""
+    lignes = _annees(STATUT, 1971, 2005, plafonds) + _annees(PRIVE, 2006, 2007, plafonds)
+    assert REGIME not in _pensions(s, 1946, lignes, 62.0)
+
+
+def test_l_agent_de_2006_au_taux_plein_recoit_la_difference(s, plafonds):
+    """Né en janvier 1946, à la chambre de 1966 à 2005, quarante ans et 160
+    trimestres, parti à soixante ans au taux plein : 32 annuités d'avant 1998
+    à 2 % et 8 à 1,8 %, 78,4 %, moins le régime général et l'Arrco servis."""
+    pensions = _pensions(s, 1946, _annees(STATUT, 1966, 2005, plafonds))
+    assert "50.000%" in pensions["regime_general"].detail
+    chambre = pensions[REGIME]
+    attendu = (_salaire_de_reference(chambre) * _au_31_decembre_2005(s) * (32 * 0.02 + 8 * 0.018)
+               - _reconstituees_a_taux_plein(s, pensions))
+    assert chambre.montant == pytest.approx(attendu, rel=1e-6)
+
+
+def test_le_salarie_sans_annee_a_la_chambre_n_a_pas_de_prestation(s, plafonds):
+    assert REGIME not in _pensions(s, 1946, _annees(PRIVE, 1971, 2005, plafonds))
+
+
+def test_les_annees_d_apres_2005_n_entrent_pas_au_maintien_de_droits(s, plafonds):
+    """« L'ancienneté de cotisation retenue est celle acquise au 31/12/2005 » :
+    le même agent, resté à la chambre jusqu'en 2007 et parti à soixante-deux
+    ans, garde 35 annuités au calcul de la chambre."""
+    pensions = _pensions(s, 1946, _annees(STATUT, 1971, 2007, plafonds), 62.0)
+    chambre = pensions[REGIME]
+    assert "136.8/160" in chambre.detail

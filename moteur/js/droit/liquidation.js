@@ -20,6 +20,13 @@ import { GENERALE } from "./etranger.js";
 import { liquiderChaqueRegime } from "./liquider.js";
 import { ouvrir } from "./ouvrir.js";
 import { construire } from "./releve.js";
+import { REGIMES_FERMES_AU_DROIT_COMMUN } from "./coordonner.js";
+
+import { DateMois } from "../calendrier.js";
+import { AnneeCarriere } from "../carriere.js";
+
+/** Le régime de base que les reconstituées ramènent aux salaires de la fin du régime. */
+const REGIME_GENERAL = "regime_general";
 
 /** La version du contrat C.6. */
 export const SCHEMA_VERSION = 1;
@@ -278,6 +285,12 @@ export function liquider(demande, etat, contexte) {
   const pensions = liquidees.regimes;
 
   const total = pensions.reduce((somme, p) => somme + p.montant, 0.0);
+  // LA PART DU RÉGIME FERMÉ : ce que la chambre de Paris garantit, au-delà
+  // du droit commun rétabli, sur les années de son régime spécial. Elle est
+  // contributive : la cascade des avantages la compte des deux côtés.
+  const ferme = prestationDuRegimeFerme(moteur, demande, etat.carriere, carriere, ouverture,
+    cible, contexte);
+  const partDuFerme = ferme === null ? 0.0 : ferme.montant;
 
   // CE QUI N'EST PAS DE LA RÉPARTITION EST SERVI À PART. Le RAFP et les
   // anciennes assurances sociales sont des régimes PROVISIONNÉS : leur rente
@@ -296,7 +309,7 @@ export function liquider(demande, etat, contexte) {
         ? p.montant : 0.0), 0.0)
     : 0.0;
 
-  let totalContributif = total - horsRepartition;
+  let totalContributif = total + partDuFerme - horsRepartition;
   const avantages = [];
 
   // Avantages non contributifs du droit positif, DANS L'ORDRE OÙ LE DROIT
@@ -315,7 +328,7 @@ export function liquider(demande, etat, contexte) {
       contexte.neutralisant("avantages_non_contributifs"));
     // Les deux termes doivent porter sur le même périmètre : celui d'en
     // face est déjà net de la capitalisation.
-    const effet = (total - horsRepartition) - sansMda.totalContributif;
+    const effet = (total + partDuFerme - horsRepartition) - sansMda.totalContributif;
     // Ces trimestres sont déjà incorporés aux pensions de régime : la base
     // contributive de la cascade est celle d'AVANT.
     totalContributif = sansMda.totalContributif;
@@ -402,6 +415,10 @@ export function liquider(demande, etat, contexte) {
   // La pension provisoire que la pension complète garde est un droit acquis
   // par cotisation : elle entre au total contributif, comme la pension.
   totalContributif += complements.plancher;
+  if (ferme !== null) {
+    complements.regimes.push(ferme);
+    complements.total += ferme.montant;
+  }
   const mesures = [];
   for (const code of Object.keys(NEUTRALISATION_MESUREE)) {
     for (const avantage of avantages) {
@@ -420,4 +437,93 @@ export function liquider(demande, etat, contexte) {
     fiabilite: Math.min(fiabilite, ouverture.fiabilite, liquidees.fiabilite,
       complements.fiabilite),
   });
+}
+
+/**
+ * LA PRESTATION COMPLÉMENTAIRE D'UN RÉGIME FERMÉ AU DROIT COMMUN, servie à
+ * l'agent qui n'avait pas liquidé quand le régime a pris fin : la chambre de
+ * commerce et d'industrie de Paris « pourvoit […] aux couvertures
+ * complémentaires nécessaires » (loi n° 2005-882, article 70, IV), « une
+ * obligation de compensation intégrale des droits antérieurement détenus »
+ * (Conseil d'État, 3 octobre 2008, n° 289896). Son dispositif
+ * d'accompagnement (rédaction du 30 janvier 2017, copie non officielle),
+ * article 9, A : le « maintien de droits de référence » est la pension du
+ * RSAV au 31 décembre 2005 — l'ancienneté, le salaire des cinq meilleures
+ * années et le point connus ce jour-là — moins les prestations reconstituées
+ * au régime général et à l'Arrco pour les mêmes années, « à taux plein »,
+ * « sans tenir compte des majorations et abattements » ; C, versée au départ
+ * à taux plein, ou, à l'agent d'au moins soixante ans qui ne l'a pas, « sans
+ * abattement dès qu'il cesse son activité ». Les deux termes sont deux
+ * liquidations fictives au 1er janvier de la fin du régime, des seules années
+ * du régime, l'une les gardant à lui (`au_regime_ferme`), l'autre les
+ * rétablissant ; la première, ramenée aux salaires de la dernière année du
+ * régime, où la valeur du point est « celle […] connu[e] au 31/12/2005 ». Approché (fiche `cci_paris_transfert_2006`) : la prestation
+ * n'est pas revalorisée du 31 décembre 2005 au départ comme le salaire moyen
+ * (article 9, B), la garantie de l'annexe II (D), la prestation transitoire
+ * (article 10) et les départs anticipés (article 11) ne sont pas servis, ni
+ * la bonification pour enfants. Nulle quand il n'y a rien à servir.
+ */
+export function prestationDuRegimeFerme(moteur, demande, saisie, carriere, ouverture, cible,
+  contexte) {
+  if (demande.nature === "fictive" || !ouverture.ouverte
+      || (cible !== null && !cible.has("regime_general"))) {
+    return null;
+  }
+  for (const code of REGIMES_FERMES_AU_DROIT_COMMUN.keys()) {
+    const extinction = moteur.catalogue.obtenir(code).extinction;
+    if (extinction === null || carriere.anneeLiquidation < extinction) {
+      continue;
+    }
+    const lignes = saisie.lignes.filter((ligne) => ligne.cotise && ligne.annee < extinction
+      && moteur.affiliations.regimes(ligne.affiliation, ligne.annee,
+        moteur.affiliations.dateEntree(saisie, ligne.affiliation, ligne.annee)).includes(code));
+    // « chaque agent en activité le 01/01/2006 » (article 9) : à la chambre la
+    // dernière année du régime, et nulle part ailleurs depuis, avant le départ.
+    const derniere = lignes.find((ligne) => ligne.annee === extinction - 1);
+    if (derniere === undefined || saisie.lignes.some((ligne) => ligne.cotise
+        && ligne.annee >= extinction && ligne.annee <= carriere.anneeLiquidation
+        && ligne.affiliation !== derniere.affiliation)) {
+      continue;
+    }
+    const fin = new DateMois(extinction, 1);
+    const maintenue = saisie.avecLignes(lignes.map((ligne) => new AnneeCarriere({
+      ...ligne, revenu_retabli: 0.0, au_regime_ferme: true,
+    }))).liquideeAu(fin);
+    const regime = liquider(demandeDeDepart(maintenue, "fictive"), new Etat(maintenue),
+      contexte.neutralisant("decote_surcote"));
+    const reconstituee = saisie.avecLignes(lignes.map((ligne) => new AnneeCarriere({
+      ...ligne, revenu_retabli: 0.0,
+    }))).liquideeAu(fin);
+    const droitCommun = liquider(demandeDeDepart(reconstituee, "fictive"),
+      new Etat(reconstituee), contexte.neutralisant("decote_surcote", "avantages_non_contributifs"));
+    const pension = regime.regimes.find((p) => p.regime === code);
+    if (pension === undefined) {
+      continue;
+    }
+    // « La valeur du point de retraite est celle du point CCIP connu au
+    // 31/12/2005 » : la pension liquidée au 1er janvier revalorise les
+    // salaires de l'année qui commence ; ramenée aux euros de la fin du régime.
+    const auDernierJour = moteur.macro.coefficientRevalorisationSalaires(
+      extinction - 1, extinction);
+    const auRegime = regime.total / auDernierJour;
+    // Les reconstituées, « sur la base de la valeur et du nombre de points
+    // acquis au 31 décembre 2005 » : le régime général ramené de même ; les
+    // points, à la valeur du 1er janvier, qui est encore celle de 2005.
+    const reconstituees = droitCommun.regimes.reduce((somme, p) => somme
+      + (p.regime === REGIME_GENERAL ? p.montant / auDernierJour : p.montant), 0.0);
+    const maintien = auRegime - reconstituees;
+    if (!(maintien > 0.0)) {
+      continue;
+    }
+    return {
+      regime: code, montant: maintien, type_calcul: pension.type_calcul,
+      fiabilite: Fiabilite.ESTIMEE,
+      detail: `prestation complémentaire de la chambre (dispositif, article 9) : `
+        + `pension du régime au 31 décembre ${extinction - 1}, ${pension.detail}, `
+        + `÷ ${formatFixe(auDernierJour, 5, true)} aux salaires de ${extinction - 1}, `
+        + `${formatFixe(auRegime, 2, true)} €, moins les prestations reconstituées `
+        + `à taux plein, aux salaires de ${extinction - 1}, ${formatFixe(reconstituees, 2, true)} €`,
+    };
+  }
+  return null;
 }
