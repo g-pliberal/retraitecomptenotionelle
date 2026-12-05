@@ -696,6 +696,38 @@ def test_la_comparaison_au_1er_septembre_2005(s):
     assert anticipee == pytest.approx(acquise * 160 / 124, abs=0.01)
 
 
+# De 2005 à juillet 2006, le ministère « a demandé au RETREP de liquider les
+# avantages de retraite des maîtres concernés sur la base de 160 trimestres »
+# (réponse ministérielle n° 55983, JO AN du 5 juillet 2005), contre les
+# durées « exigées [...] à compter de 2008 et au-delà » (n° 65521) ; la
+# diffusion Cnav 2005/8 ne la lie qu'aux « enseignants nés à compter de
+# 1949 ». Lecture retenue (lot du 4 décembre, Q96) : un plafond, 160 au plus,
+# sur la durée de la génération (R. 351-6) ; le numérateur reste la durée au
+# régime général.
+
+def test_en_2005_la_maitresse_nee_en_1945_garde_sa_duree_de_154(s):
+    # Née en janvier 1945, maîtresse de 30 à 60 ans, partie en février 2005 :
+    # 120 trimestres sur les 154 de sa génération, sous le plafond de 160 :
+    # la base du régime général n'est pas réduite à 120/160.
+    avantage = _avantage(s.scenario_actuel.calculer(_maitresse(s, 1945, 30.0, 60.0)))
+    assert "au lieu de" not in avantage.detail
+    base = float(re.search(r"regime_general ([0-9.]+) €", avantage.detail).group(1))
+    complementaires = sum(float(x) for x in re.findall(
+        r"arrco(?:_tranche_2)? ([0-9.]+) €", avantage.detail))
+    assert _annuel(avantage) == pytest.approx(complementaires + base, abs=0.05)
+
+
+def test_en_2005_le_maitre_passe_par_un_autre_regime_garde_sa_base(s):
+    # Née en janvier 1945, artisane de 25 à 35 ans, maîtresse ensuite, partie
+    # à 60 ans en février 2005 : 140 trimestres tous régimes, 100 au régime
+    # général, sur 154 : rien à plafonner.
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1945, sexe="F",
+        metiers=[Metier("artisan", 25.0, 1.0), Metier(MAITRE, 35.0, 1.0)],
+        age_liquidation=60.0, macro=s.macro, mois_naissance=1, jour_naissance=15)
+    assert "au lieu de" not in _avantage(s.scenario_actuel.calculer(carriere)).detail
+
+
 # Depuis les mêmes faits générateurs (décret n° 2005-1404, article 5), « le
 # montant des avantages temporaires de retraite » du maître atteint d'une
 # invalidité d'au moins 60 % « ne peut être inférieur à 50 % du traitement
