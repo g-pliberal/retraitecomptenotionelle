@@ -56,7 +56,7 @@ import { Fiabilite } from "./serie.js";
 import { REGIME_DE_MAYOTTE } from "./macro.js";
 import { FAMILLE_PAR_DEFAUT, familleDeLaFiche } from "./prelevements-historiques.js";
 import { pow } from "./libm.js";
-import { partAffiliee } from "./droit/acquerir.js";
+import { forfaitDeLExercice, partAffiliee } from "./droit/acquerir.js";
 
 /** Heures d'un temps plein sur une année : 35 heures sur 52 semaines. */
 export const HEURES_ANNUELLES_TEMPS_PLEIN = 1820.0;
@@ -1116,6 +1116,10 @@ export function blocDroitEnVigueur(catalogue, affiliations, statut, annee,
   // ne prélèvent rien hors de là ; les services passés, rien. Elle proratise
   // les taux et les forfaits, non les classes, les taux supplémentaires hors
   // primes ni l'étage hors répartition, qu'aucune borne d'âge ne touche.
+  // Elle porte aussi le forfait de la ligne (`partAffiliee.forfait`,
+  // `partDuSalarie`) : gradué selon l'ancienneté et remis l'année d'un
+  // accouchement (la CNBF, L. 652-7 et L. 652-8), comme le compte le lit ;
+  // sans elle, le forfait de croisière.
   const sansEmployeur = affiliations.sansEmployeur(statut);
   // Le médecin de secteur 2 paie seul, depuis 1980, ses prestations
   // complémentaires de vieillesse, dont l'assurance maladie paie les deux
@@ -1182,11 +1186,12 @@ export function blocDroitEnVigueur(catalogue, affiliations, statut, annee,
           continue;
         }
       }
-      // LE FORFAIT, dû quel que soit le revenu : la cotisation de croisière de
-      // la CNBF, celles de la CARMF, de la CAVP, de la CARCDSF, de la CARPIMKO
-      // et des PCV, ramenées par les prix.
+      // LE FORFAIT, dû quel que soit le revenu : la cotisation de la CNBF,
+      // graduée sur la ligne d'une carrière, celles de la CARMF, de la CAVP,
+      // de la CARCDSF, de la CARPIMKO et des PCV, ramenées par les prix.
       if (periode.cotisation_forfaitaire_euros) {
-        let forfait = periode.cotisation_forfaitaire_euros
+        const deLaLigne = partAffiliee?.forfait?.(periode) ?? null;
+        let forfait = (deLaLigne ?? periode.cotisation_forfaitaire_euros)
           * exigeLaMacro(macro, code, annee).coefficientPrix(
             periode.cotisation_forfaitaire_annee || annee, annee);
         if (paieSeul) {
@@ -1747,11 +1752,17 @@ export function ficheDepuisBrut(bareme, macro, catalogue, affiliations, statut, 
  * pour un régime dont l'année n'est que services passés, validés sans
  * cotisation (`Affiliations.servicesPasses`, comme le compte), sinon la part
  * affiliée à son âge (`partAffiliee`, `droit/acquerir.js`). Ce que
- * `blocDroitEnVigueur` attend.
+ * `blocDroitEnVigueur` attend. Elle porte, en `forfait`, le forfait de
+ * l'année que la ligne doit à une période, en euros de
+ * `cotisation_forfaitaire_annee` : `forfaitDeLExercice`, que le compte et les
+ * droits lisent, gradué selon l'ancienneté et remis l'année d'un accouchement.
  */
 export function partDuSalarie(affiliations, carriere, ligne, entree) {
   const [services] = affiliations.servicesPasses(ligne.affiliation, ligne.annee, entree);
-  return (code, periode) => (services.has(code) ? 0 : partAffiliee(periode, carriere, ligne));
+  const part = (code, periode) => (
+    services.has(code) ? 0 : partAffiliee(periode, carriere, ligne));
+  part.forfait = (periode) => forfaitDeLExercice(periode, carriere, ligne);
+  return part;
 }
 
 export function smicAnnuel(macro, annee) {
