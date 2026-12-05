@@ -288,9 +288,12 @@ approximations:
     minimum de 22,5 % du SMIG annuel avec soixante trimestres ; le système provisoire
     des cinq premières années (article 26), dont l'arrêté préfectoral n'est pas lu, et
     que le modèle sert jusqu'en 1991 au plafond que l'article lui fixe, la pension du
-    décret, sans condition de durée, et sans l'âge de l'inapte. L'inapte part
-    depuis le 4 décembre 2026 à cinquante-cinq ans avec 20 trimestres, de 1992 à
-    2002 (articles 6 et 27) ; à cinquante avec 120, hors de portée avant 2003.
+    décret, sans condition de durée. L'inapte part depuis le 4 décembre 2026 à
+    cinquante-cinq ans avec 20 trimestres, de 1992 à 2002 (articles 6 et 27), et
+    depuis le 5 décembre 2026 de 1987 à 1991 aussi, l'article 6 étant en vigueur
+    dès 1987 (article 28) et l'article 26 ne palliant que la durée : l'arrêté
+    du système provisoire, ni au JORF ni en ligne, reste à demander à la CSSM ;
+    à cinquante avec 120, hors de portée avant 2003.
     Sa pension partie avant soixante ans n'est pas liquidée à nouveau en 2003 :
     l'âge du taux plein de l'inapte (décret n° 2003-589, article 5) se lit à la
     date d'effet de 1987 ou en 2003, question du lot. La réversion n'est pas portée : sa ligne, sans montant, lit depuis le
@@ -311,7 +314,8 @@ approximations:
     non mesuré ; les pensions de Mayotte liquidées de 1987 à 2002, sur quinze ans au
     plus de carrière dans le régime : leur minimum de 1987 à 2002, avec soixante
     trimestres, faute du SMIG de ces années ; de 1987 à 1991, sous 20 trimestres, le
-    modèle sert le plafond du système provisoire, non ce que l'arrêté servait
+    modèle sert le plafond du système provisoire, non ce que l'arrêté servait,
+    et à l'inapte dès cinquante-cinq ans
 - version: [decret_de_1987, ordonnance_de_2002, duree_a_la_generation]
   ecart: >-
     Le SMIG de Mayotte n'est une série du dépôt que depuis 2002, aux barèmes de la

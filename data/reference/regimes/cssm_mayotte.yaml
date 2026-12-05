@@ -102,6 +102,7 @@ liquidation:
     salaire_reference: 10_meilleures_annees
     nombre_de_meilleures_annees: 5
     decote_par_trimestre: null
+    age_ouverture_de_l_inapte: 55
     liquidee_a_nouveau_le: 2003-01-01
     surcote_par_trimestre: null
     avantages_non_contributifs: [minimum_vieillesse, majoration_enfants, enfants_mayotte, reversion]
@@ -128,15 +129,20 @@ liquidation:
       N° 87-175 : « une pension d'ancienneté aux assurés réunissant 150
       trimestres d'assurance à compter de l'âge de soixante ans », pension
       proportionnelle à 65 ans avec 40 trimestres (art. 2,
-      LEGIARTI000006770150) ; « à titre transitoire, l'âge […] est abaissé
-      de cinq ans » et « la durée d'assurance […] est de 120 trimestres »
+      LEGIARTI000006770150) ; « à titre transitoire […] les âges […] sont
+      abaissés de cinq ans » et « la durée d'assurance […] est de 120 trimestres »
       (art. 27, reproduit en tête de l'article 2) : le régime né en 1987
       ne donnant pas 120 trimestres avant 2003, la pension s'ouvre à
       soixante ans, avec 20 trimestres. SOUS 20 TRIMESTRES, « un système
       provisoire » sert les assurés des cinq premières années, à des
       règles d'arrêté préfectoral non lues, sans dépasser la pension du
       décret (art. 26, LEGIARTI000006770178) : la période sert ce
-      plafond. LA PENSION : « 1,5 p.
+      plafond. L'INAPTE : lecture retenue, il part à cinquante-cinq ans, l'âge
+      de l'article 6 abaissé par l'article 27 étant en vigueur dès le
+      1er janvier 1987 (art. 28), et l'article 26 ne palliant que la durée ;
+      sous 20 trimestres, seul le système provisoire le sert, dont l'arrêté,
+      ni au JORF ni en ligne, reste à demander à la caisse
+      (`age_ouverture_de_l_inapte`). LA PENSION : « 1,5 p.
       100 du salaire annuel moyen visé à l'article 9 par année civile
       liquidable » (art. 11, LEGIARTI000006770160), sur « le salaire
       annuel moyen des cinq meilleures années civiles d'assurance » (art.
@@ -186,8 +192,8 @@ liquidation:
       N° 87-175 : « une pension d'ancienneté aux assurés réunissant 150
       trimestres d'assurance à compter de l'âge de soixante ans », pension
       proportionnelle à 65 ans avec 40 trimestres (art. 2,
-      LEGIARTI000006770150) ; « à titre transitoire, l'âge […] est abaissé
-      de cinq ans » et « la durée d'assurance […] est de 120 trimestres »
+      LEGIARTI000006770150) ; « à titre transitoire […] les âges […] sont
+      abaissés de cinq ans » et « la durée d'assurance […] est de 120 trimestres »
       (art. 27, reproduit en tête de l'article 2) : le régime né en 1987
       ne donnant pas 120 trimestres avant 2003, la pension s'ouvre à
       soixante ans, avec 20 trimestres. SOUS 20 TRIMESTRES, « à l'issue de
@@ -199,9 +205,9 @@ liquidation:
       à 55 ans avec 150 trimestres, proportionnelle à 60 avec 40 (art. 6,
       LEGIARTI000006770154), que l'article 27 (LEGIARTI000006770180)
       abaisse à 50 avec 120 et à 55 avec 20 : il part à cinquante-cinq ans
-      (`age_ouverture_de_l_inapte`), avec 20 trimestres. De 1987 à 1991,
-      le système provisoire de l'article 26, dont l'arrêté n'est pas lu,
-      n'a ni durée minimale ni âge de l'inapte au modèle. LA PENSION : « 1,5 p.
+      (`age_ouverture_de_l_inapte`), avec 20 trimestres, comme de 1987 à
+      1991, où le système provisoire de l'article 26 n'a pas de durée
+      minimale au modèle. LA PENSION : « 1,5 p.
       100 du salaire annuel moyen visé à l'article 9 par année civile
       liquidable » (art. 11, LEGIARTI000006770160), sur « le salaire
       annuel moyen des cinq meilleures années civiles d'assurance » (art.

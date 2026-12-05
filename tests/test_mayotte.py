@@ -1338,6 +1338,24 @@ def test_de_1992_a_2002_l_inapte_part_a_cinquante_cinq_ans_avec_vingt_trimestres
         0.015 * 32 / 4 * moyen, rel=1e-9)
 
 
+def test_de_1987_a_1991_l_inapte_part_aussi_a_cinquante_cinq_ans(simulateur):
+    """Née en janvier 1935, reconnue inapte, 12 trimestres de 1987 à 1989,
+    partie à cinquante-cinq ans en 1990 : l'article 6 est en vigueur dès le
+    1er janvier 1987 (article 28) ; le système provisoire de l'article 26, dont
+    l'arrêté préfectoral n'est ni au JORF ni en ligne, ne pallie que la durée
+    d'assurance, au plafond de la pension du décret : 3 × 1,5 % du salaire
+    moyen de ses trois années d'assurance. Le modèle l'ouvrait à soixante ans."""
+    salaires = {annee: 6_000.0 for annee in range(1987, 1990)}
+    carriere = _inapte(_carriere_de_mayotte(1935, salaires, 55))
+    assert date_d_effet(carriere).startswith("1990-")
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    assert resultat.age_ouverture_opposable == 55.0
+    assert resultat.liquidation_ouverte
+    moyen = _meilleures(simulateur.macro, salaires, 1990, carriere.mois_liquidation, 3)
+    assert _mayotte(resultat.pensions_par_regime).montant == pytest.approx(
+        0.015 * 12 / 4 * moyen, rel=1e-9)
+
+
 def test_l_inapte_sous_vingt_trimestres_n_a_pas_de_pension(simulateur):
     """Née en janvier 1941, reconnue inapte, 16 trimestres de 1987 à 1990,
     partie à cinquante-cinq ans en 1996 : sous 20 trimestres, rien."""
