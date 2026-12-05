@@ -27,9 +27,9 @@ inventaire:
     - {reference: "décret n° 62-420 du 11 avril 1962, article 2 II (« le taux de la cotisation […] est égal à la moitié de celui prévu au I »), rédaction du décret n° 2015-1877", id: LEGIARTI000041766050}
   manque: >-
     Un barème du RAAP, non un régime : la moitié du taux pour qui cotise au
-    RACD ou au RACL, dont les points sont ceux du RAAP. Il en partage les
-    manques — seuil d'affiliation de 900 SMIC horaires et minimum de trente
-    points non appliqués.
+    RACD ou au RACL, dont les points sont ceux du RAAP. Il en partage le
+    seuil d'affiliation de 900 SMIC horaires, qui tient à la personne, et
+    le manque : le minimum de trente points n'est pas appliqué.
 structure:
   type_calcul: points
   points_de: ircec_raap
@@ -75,21 +75,25 @@ cotisation:
     au: 2017-01-01
     assiette: plafonnee_3_pass
     taux_cotisation_retraite: 0.025
+    seuil_d_affiliation_smic: 900
   - du: 2017-01-01
     au: 2018-01-01
     assiette: plafonnee_3_pass
     taux_cotisation_retraite: 0.03
+    seuil_d_affiliation_smic: 900
     notes: >-
       Moitié des 6 % de 2017.
   - du: 2018-01-01
     au: 2019-01-01
     assiette: plafonnee_3_pass
     taux_cotisation_retraite: 0.035
+    seuil_d_affiliation_smic: 900
     notes: >-
       Moitié des 7 % de 2018.
   - du: 2019-01-01
     assiette: plafonnee_3_pass
     taux_cotisation_retraite: 0.04
+    seuil_d_affiliation_smic: 900
     notes: >-
       Moitié des 8 % du RAAP : 4 %, le « taux aménagé » que le guide, le
       mémo et la page de calcul de l'IRCEC publient pour 2026. Assiette,

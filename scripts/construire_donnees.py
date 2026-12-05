@@ -975,6 +975,9 @@ def _champs_du_paquet(p) -> dict:
                 **({"exemption_passe_l_age": dict(zip(
                        ("age", "depuis"), p.exemption_passe_l_age))}
                    if p.exemption_passe_l_age else {}),
+                # Le RAAP depuis 2016 : absente, aucun seuil d'affiliation.
+                **({"seuil_d_affiliation_smic": p.seuil_d_affiliation_smic}
+                   if p.seuil_d_affiliation_smic is not None else {}),
                 # La période de l'UNIRS de 1958 : absente, l'affiliation dès
                 # le premier jour.
                 **({"affiliation_des_l_age": p.affiliation_des_l_age}

@@ -1,0 +1,175 @@
+schema_version: 1
+id: raap_seuil_d_affiliation
+intitule: >-
+  Depuis les revenus de 2016, seuls cotisent au RAAP, et n'y acquièrent des points, les
+  artistes-auteurs dont le revenu artistique de l'année atteint 900 fois le SMIC horaire
+  brut du 1er janvier de cette année (10 692 € pour les revenus de 2025) ; au-dessus, la
+  cotisation porte sur tout le revenu. Le seuil tient à la personne, et vaut aussi pour le
+  taux aménagé des auteurs du RACD et du RACL.
+domaine: cotisations
+regimes: [ircec_raap, ircec_raap_taux_amenage]
+etape: acquerir_les_droits
+face: droit
+etat: approchee
+lit:
+- le revenu artistique de l'année (L. 382-3), que la cotisation appelée l'année suivante prend pour assiette
+- le SMIC horaire brut au 1er janvier de l'année des revenus
+ecrit:
+- la cotisation de l'année, nulle sous le seuil, et donc ses points
+dates_qui_decident: [revenu.annee]
+versions:
+- id: avant_le_seuil
+  statut: supposee
+  hypothese: >-
+    jusqu'aux revenus de 2015, le décret ne fixe aucun seuil : il inscrit d'office en classe
+    spéciale (six points par an) qui n'opte pas. Pour les assujettis du b de l'article 1er,
+    de 1981 à 2004, la classe spéciale est elle-même « une classe d'exonération […] aux
+    assujettis justifiant de revenus professionnels réduits ». Le règlement porte un article
+    « Exonération de la cotisation pour insuffisance de revenus » (article 25 depuis 2014),
+    dont le Journal officiel ne publie que la renumérotation : son seuil n'est pas lu. La
+    fiche présume que tout assujetti cotise au moins en classe spéciale, comme le modèle
+  fiabilite: >-
+    moyenne : l'exonération existait, son seuil et ses bénéficiaires ne sont pas lus
+  textes:
+  - id: LEGIARTI000006781619
+    article: décret n° 62-420, article 2
+    en_vigueur: 1981-07-25
+    citation: >-
+      « A défaut d'option, les artistes auteurs mentionnés au a de l'article 1er ci-dessus
+      sont inscrits d'office en classe spéciale et les assujettis mentionnés au b dudit
+      article en classe A. Pour ces derniers, la classe spéciale est une classe
+      d'exonération, ouverte dans les conditions fixées par le règlement susmentionné aux
+      assujettis justifiant de revenus professionnels réduits. »
+  - id: JORFARTI000028254004
+    article: arrêté du 21 novembre 2013, annexe, I, 2° et 4° (règlement du RAAP)
+    en_vigueur: 2014-01-01
+    publie_le: 2013-12-01
+    citation: >-
+      « 25 "Exonération de la cotisation pour insuffisance de revenus” » ; « L'article 25
+      "Exonération de la cotisation pour insuffisance de revenus” est ainsi modifié : ― au
+      premier alinéa, les mots : "l'article 2” sont remplacés par les mots : "l'article 20” »
+  bornes:
+    revenu.annee: [null, 2016-01-01]
+  contenu:
+    parametres: {seuil: null}
+    droit: tout assujetti cotise, au moins la classe spéciale (fiche raap_cotisation)
+  exemples: aucun trouvé
+- id: decret_2015_1877
+  statut: lue
+  nee_de: LEGIARTI000031832007
+  textes:
+  - id: LEGIARTI000031832007
+    article: décret n° 62-420, article 2, I (rédaction du décret n° 2015-1877, article 1er)
+    en_vigueur: 2016-01-01
+    publie_le: 2015-12-31
+  - id: LEGIARTI000041766050
+    article: décret n° 62-420, article 2, I
+    en_vigueur: 2020-04-01
+    citation: >-
+      « Seules sont tenues de cotiser les personnes mentionnées à l'article 1er du présent
+      décret qui, au cours de la dernière année civile, ont tiré de leur activité un revenu,
+      évalué conformément aux dispositions de l'article L. 382-3 du code de la sécurité
+      sociale, d'un montant au moins égal à 900 fois la valeur horaire brute du salaire
+      minimum de croissance en vigueur le 1er janvier de l'année civile considérée. »
+  - id: JORFARTI000031740743
+    article: décret n° 2015-1877, article 3, II
+    citation: >-
+      « le taux de cotisation mentionné à cet article est fixé, pour les revenus perçus au
+      titre des exercices 2016 à 2019, à : 5 % sur les revenus perçus au titre de l'exercice
+      2016 […] »
+  - id: JORFARTI000035259078
+    article: arrêté du 13 juillet 2017, annexe, règlement du RAAP, articles 20 et 22
+    en_vigueur: 2017-07-23
+    publie_le: 2017-07-22
+    citation: >-
+      « Les personnes dont les revenus ne dépassent pas ce seuil sont exonérées du paiement
+      de la cotisation due au RAAP. » ; article 22 : « L'adhérent qui n'atteint pas le seuil
+      d'affiliation déterminé à l'article 2 (I) du décret n° 62-420 du 11 avril 1962 au
+      titre d'une année donnée peut demander à cotiser volontairement au RAAP. »
+  bornes:
+    revenu.annee: [2016-01-01, null]
+  contenu:
+    parametres:
+      seuil_smic_horaires: 900
+      smic: horaire brut au 1er janvier de l'année des revenus
+      # 900 × SMIC horaire du 1er janvier de l'année des revenus
+      seuils_euros: {2016: 8703, 2017: 8784, 2018: 8892, 2019: 9027, 2020: 9135,
+                     2021: 9225, 2022: 9513, 2023: 10143, 2024: 10485, 2025: 10692}
+    droit: >-
+      sous le seuil, aucune cotisation ni aucun point ; au-dessus, la cotisation porte sur
+      tout le revenu, jusqu'au plafond (fiche raap_cotisation). La cotisation volontaire
+      (article 22 du règlement depuis 2017), sur demande, n'est pas présumée
+    conditions: >-
+      le seuil vaut aussi pour le taux aménagé de qui cotise au RACD ou au RACL : il tient à
+      la personne, et le II de l'article 2 ne fait que diviser le taux
+  exemples: aucun trouvé
+effet: >-
+  Le modèle prélevait le RAAP sur tout revenu, si petit soit-il, et en servait les points :
+  un artiste-auteur né en 1994, au cinquième du salaire moyen de 22 à 64 ans, toujours sous
+  le seuil, touchait 5 407 € par an du RAAP ; il n'en touche plus rien. Une seule année à
+  10 600 € en 2025 ne cotise plus ; à 10 800 €, elle cotise 8 % de tout le revenu, 864 €.
+  La cotisation volontaire de qui reste sous le seuil (règlement, article 22, depuis 2017)
+  est sur demande : le modèle ne la présume pas. Le revenu comparé est celui de toute
+  l'année artistique de la personne (arts graphiques au RAAP et droits de la SACD ou de la
+  SACEM au taux aménagé s'additionnent), sans prorata des mois, le seuil étant annuel.
+  Approché sur un point : la dernière année d'une carrière arrêtée en cours d'année
+  compare au seuil le revenu des seuls mois que la carrière porte, quand elle est saisie
+  tronquée, et celui de l'année entière, quand le départ coupe une ligne de douze mois. Avant 2016, aucun seuil au décret : la
+  classe spéciale d'office reste due (fiche raap_classe_speciale), l'exonération pour
+  insuffisance de revenus du règlement d'alors n'étant pas lue.
+sources:
+  lu_le: 2026-12-05
+  prochaine_relecture: 2027-03-31
+  a_relire:
+  - >-
+    Le règlement du RAAP d'avant 2016, article 25 « Exonération de la cotisation pour
+    insuffisance de revenus », dont le Journal officiel ne publie que la renumérotation
+    (arrêté du 21 novembre 2013) : son seuil n'est pas lu.
+  lectures:
+  - type: legifrance
+    reference: >-
+      Décret n° 62-420, article 2, I, rédaction du décret n° 2015-1877 (LEGIARTI000031832007,
+      en vigueur le 1er janvier 2016 ; LEGIARTI000041766050 depuis le 1er avril 2020) :
+      « Seules sont tenues de cotiser les personnes mentionnées à l'article 1er du présent
+      décret qui, au cours de la dernière année civile, ont tiré de leur activité un
+      revenu, évalué conformément aux dispositions de l'article L. 382-3 du code de la
+      sécurité sociale, d'un montant au moins égal à 900 fois la valeur horaire brute du
+      salaire minimum de croissance en vigueur le 1er janvier de l'année civile
+      considérée. »
+    date: 2026-11-24
+  - type: jorf
+    reference: >-
+      Arrêté du 13 juillet 2017 (JORFARTI000035259078), règlement du RAAP, article 20 :
+      « Les personnes dont les revenus ne dépassent pas ce seuil sont exonérées du
+      paiement de la cotisation due au RAAP » ; article 22 : « L'adhérent qui n'atteint
+      pas le seuil d'affiliation […] peut demander à cotiser volontairement au RAAP. »
+    date: 2026-11-24
+  - type: autre
+    reference: >-
+      IRCEC, guides 2021, 2023, 2025 et 2026 : 9 135 € sur les revenus de 2020 (900 ×
+      10,15 €), 9 513 € sur ceux de 2022, 10 485 € sur ceux de 2024, 10 692 € sur ceux
+      de 2025 (900 × 11,88 €)
+    date: 2026-11-24
+textes_a_rattacher:
+- reference: >-
+    décret n° 62-420 du 11 avril 1962, article 2, I, rédaction du décret n° 2015-1877
+    (LEGIARTI000031832007 du 1er janvier 2016, LEGIARTI000041766050 depuis le 1er avril
+    2020)
+- id: JORFARTI000035259078
+  reference: >-
+    arrêté du 13 juillet 2017, annexe, règlement du RAAP, articles 20 et 22
+reformes:
+- ircec_2016
+code:
+  moteur: >-
+    `seuil_d_affiliation_smic: 900` sur les périodes de cotisation depuis 2016 des fiches
+    `ircec_raap` et `ircec_raap_taux_amenage` : une ligne cotisée dont le revenu est
+    inférieur à 900 fois le SMIC horaire du 1er janvier de son année n'est ni cotisée ni
+    créditée de points, au droit comme au compte notionnel.
+  javascript: >-
+    moteur/js/droit/acquerir.js : sousLeSeuilDAffiliation, acquerir
+  parametres: >-
+    contenu.parametres de chaque version : seuil, seuil_smic_horaires, seuils_euros, smic ;
+    regimes/ircec_raap.yaml, regimes/ircec_raap_taux_amenage.yaml : seuil_d_affiliation_smic ;
+    macro/smic_horaire.csv
+  tests: [tests/test_ircec_auteurs.py]

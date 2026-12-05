@@ -1642,6 +1642,24 @@ champs_periode:
       aucune exemption.
     defaut: null
 
+  seuil_d_affiliation_smic:
+    description: >-
+      Le seuil de revenu en deçà duquel l'année n'est pas cotisée à ce régime,
+      ni cotisation ni points, en heures de SMIC horaire brut au 1er janvier
+      de l'année du revenu. Au-dessus, la cotisation porte sur tout le revenu.
+      Le RAAP depuis les revenus de 2016 : « Seules sont tenues de cotiser
+      les personnes […] qui, au cours de la dernière année civile, ont tiré
+      de leur activité un revenu […] d'un montant au moins égal à 900 fois la
+      valeur horaire brute du salaire minimum de croissance en vigueur le 1er
+      janvier de l'année civile considérée » (décret n° 62-420, article 2, I,
+      depuis le décret n° 2015-1877). Le revenu comparé est celui de toutes les
+      lignes cotisées de l'année dont un régime a le même barème de points
+      (`points_de`), tel quel : le seuil est annuel, et ne se proratise pas
+      sur les mois. Le
+      compte notionnel ne porte pas davantage la cotisation. `null` : aucun
+      seuil.
+    defaut: null
+
   affiliation_age_au_plus:
     description: >-
       Régimes en points : l'âge que le salarié a « au plus » pour être

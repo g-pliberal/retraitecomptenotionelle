@@ -275,3 +275,111 @@ def test_avant_2014_l_inapte_part_sans_coefficient_a_soixante_ans(simulateur, st
     resultat = simulateur.scenario_actuel.calculer(carriere)
     pensions = {p.regime: p for p in resultat.pensions_par_regime}
     assert _coefficient(pensions[regime]) == 1.0
+
+
+# --- Le seuil d'affiliation du RAAP, depuis les revenus de 2016 --------------
+#
+# Décret n° 62-420, article 2, I (décret n° 2015-1877, en vigueur au 1er janvier
+# 2016) : « Seules sont tenues de cotiser les personnes […] qui, au cours de la
+# dernière année civile, ont tiré de leur activité un revenu […] d'un montant au
+# moins égal à 900 fois la valeur horaire brute du salaire minimum de croissance
+# en vigueur le 1er janvier de l'année civile considérée. » Le règlement
+# (arrêté du 13 juillet 2017, article 20) : « Les personnes dont les revenus ne
+# dépassent pas ce seuil sont exonérées du paiement de la cotisation ». Les
+# guides de la caisse le chiffrent : 10 692 € sur les revenus de 2025
+# (900 × 11,88 €), 9 135 € sur ceux de 2020 ; 8 703 € en 2016 (900 × 9,67 €).
+
+def _raap_verse(compte, annee: int, revenu: float, statut: str = "artiste_auteur",
+                regime: str = "ircec_raap") -> float:
+    from retraite_notionnelle.types_du_pont.carriere import AnneeCarriere
+
+    carriere = Carriere(
+        annee_naissance=1980, mois_naissance=6, jour_naissance=15, sexe="H",
+        age_liquidation=67,
+        lignes=[AnneeCarriere(annee=annee, affiliation=statut,
+                              trimestres_valides=4, revenu=revenu)])
+    return dict(compte.cotisation_annuelle(carriere, annee).par_regime).get(regime, 0.0)
+
+
+@pytest.mark.parametrize("annee,seuil,taux", [
+    (2016, 8_703.0, 0.05), (2020, 9_135.0, 0.08), (2025, 10_692.0, 0.08),
+])
+def test_sous_le_seuil_d_affiliation_le_raap_ne_preleve_rien(compte, annee, seuil, taux):
+    """Juste sous le seuil, rien ; juste au-dessus, le taux sur TOUT le revenu,
+    et non sur ce qui dépasse le seuil."""
+    assert _raap_verse(compte, annee, seuil - 10.0) == 0.0
+    assert _raap_verse(compte, annee, seuil + 10.0) == pytest.approx(
+        (seuil + 10.0) * taux, rel=1e-9)
+
+
+def test_le_seuil_vaut_aussi_pour_le_taux_amenage(compte):
+    """Le seuil tient à la personne : l'auteur lyrique sous 10 692 € en 2025 ne
+    cotise pas davantage au RAAP à 4 %."""
+    regime = "ircec_raap_taux_amenage"
+    assert _raap_verse(compte, 2025, 10_600.0, "auteur_lyrique", regime) == 0.0
+    assert _raap_verse(compte, 2025, 10_800.0, "auteur_lyrique", regime) == pytest.approx(
+        10_800.0 * 0.04, rel=1e-9)
+
+
+def test_avant_2016_la_classe_speciale_reste_due_sans_seuil(compte):
+    """Aucun seuil au décret avant 2016 : la classe spéciale de 448 € en 2015,
+    même sur 5 000 € de revenu."""
+    assert _raap_verse(compte, 2015, 5_000.0) == pytest.approx(448.0, abs=0.01)
+
+
+def _pensions_d_une_annee(simulateur, annee: int, revenu: float) -> dict:
+    from retraite_notionnelle.types_du_pont.carriere import AnneeCarriere
+
+    carriere = Carriere(
+        annee_naissance=1960, mois_naissance=6, jour_naissance=15, sexe="H",
+        age_liquidation=67,
+        lignes=[AnneeCarriere(annee=annee, affiliation="artiste_auteur",
+                              trimestres_valides=4, revenu=revenu)])
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    return {p.regime: p for p in resultat.pensions_par_regime}
+
+
+def test_sous_le_seuil_d_affiliation_le_raap_n_ouvre_aucun_point(simulateur):
+    """Une seule année, 2025 : 10 600 € n'ouvrent aucun point au RAAP,
+    10 800 € en ouvrent."""
+    sous = _pensions_d_une_annee(simulateur, 2025, 10_600.0)
+    dessus = _pensions_d_une_annee(simulateur, 2025, 10_800.0)
+    assert sous.get("ircec_raap") is None or sous["ircec_raap"].montant == 0.0
+    assert dessus["ircec_raap"].montant > 0.0
+
+
+def test_un_artiste_auteur_a_un_cinquieme_du_salaire_moyen_n_a_aucun_raap(simulateur):
+    """Le cas 1 de la sonde : né en 1994, artiste-auteur de 22 à 64 ans au
+    cinquième du salaire moyen, sous le seuil chaque année depuis 2016."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1994, sexe="H",
+        metiers=[Metier(affiliation="artiste_auteur", age_debut=22.0,
+                        niveau_salaire=0.20)],
+        age_liquidation=64.0, macro=simulateur.macro,
+    )
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    raap = [p for p in resultat.pensions_par_regime if p.regime == "ircec_raap"]
+    assert not raap or raap[0].montant == 0.0
+
+
+def test_le_seuil_lit_tout_le_revenu_artistique_de_l_annee(compte):
+    """Le seuil tient à la personne : 6 000 € d'arts graphiques et 6 000 € de
+    droits de la SACEM en 2025 font 12 000 €, au-dessus des 10 692 € ; chaque
+    part cotise à son taux, 8 % et 4 %."""
+    from retraite_notionnelle.types_du_pont.carriere import AnneeCarriere
+
+    carriere = Carriere(
+        annee_naissance=1980, mois_naissance=6, jour_naissance=15, sexe="H",
+        age_liquidation=67,
+        lignes=[AnneeCarriere(annee=2025, affiliation="artiste_auteur",
+                              trimestres_valides=4, revenu=6_000.0),
+                AnneeCarriere(annee=2025, affiliation="auteur_lyrique",
+                              trimestres_valides=0, revenu=6_000.0)])
+    verse = dict(compte.cotisation_annuelle(carriere, 2025).par_regime)
+    assert verse.get("ircec_raap", 0.0) == pytest.approx(6_000.0 * 0.08, rel=1e-9)
+    assert verse.get("ircec_raap_taux_amenage", 0.0) == pytest.approx(6_000.0 * 0.04, rel=1e-9)
+
+
+def test_le_seuil_est_atteint_a_l_egalite(compte):
+    """« au moins égal à 900 fois » : 10 692 € en 2025 cotisent."""
+    assert _raap_verse(compte, 2025, 10_692.0) == pytest.approx(10_692.0 * 0.08, rel=1e-9)

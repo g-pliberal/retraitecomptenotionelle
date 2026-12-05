@@ -52,6 +52,7 @@ COTISATION = frozenset({
     "forfait_entier_l_annee_partielle", "cotisation_entiere_l_annee_de_cessation",
     "cotisation_par_classes", "part_assurance_maladie_forfait",
     "part_assurance_maladie_taux", "dispense_de_debut", "exemption_passe_l_age",
+    "seuil_d_affiliation_smic",
     "affiliation_des_l_age", "affiliation_age_au_plus",
     "taux_calcul_points", "points_maximum", "points_au_prorata_des_cotisations",
     "points_minimum_annuels", "points_par_trimestre_valide",

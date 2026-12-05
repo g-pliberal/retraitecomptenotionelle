@@ -34,8 +34,7 @@ inventaire:
     De 1981 à 2015 la cotisation est la classe spéciale d'office, six points
     par an au montant du décret de l'exercice ; les musiciens étaient en
     classe A d'office jusqu'en 2004, et la forme d'avant 1981 n'est pas
-    connue (8 %). Le seuil d'affiliation de 900 SMIC horaires n'est pas
-    appliqué, ni le minimum de trente points.
+    connue (8 %). Le minimum de trente points n'est pas appliqué.
     La minoration de l'IRCEC est lue depuis 2014 ; avant, le coefficient
     de 2013 est présumé depuis l'origine du régime, et les générations
     nées avant 1955 jusqu'en 2024 restent approchées (voir
@@ -178,7 +177,23 @@ cotisation:
     au: 2017-01-01
     assiette: plafonnee_3_pass
     taux_cotisation_retraite: 0.05
+    seuil_d_affiliation_smic: 900
+    textes:
+      seuil_d_affiliation_smic: {id: LEGIARTI000031832007, depuis: "2016-01-01"}
     notes: >-
+      SEUIL D'AFFILIATION, depuis les revenus de 2016 : « Seules sont tenues
+      de cotiser les personnes […] qui, au cours de la dernière année
+      civile, ont tiré de leur activité un revenu […] d'un montant au moins
+      égal à 900 fois la valeur horaire brute du salaire minimum de
+      croissance en vigueur le 1er janvier de l'année civile considérée »
+      (décret n° 62-420, article 2, I, rédaction du décret n° 2015-1877).
+      Sous lui, ni cotisation ni points ; au-dessus, la cotisation porte sur
+      tout le revenu. 9 135 € en 2020 et 10 692 € en 2025 (guides de
+      l'IRCEC), 8 703 € en 2016 par le même calcul (900 × 9,67 €). Le revenu
+      comparé est celui de toute l'année artistique de la personne, toutes
+      les lignes dont le régime a le barème du RAAP. La cotisation volontaire, sur demande (règlement,
+      article 22, depuis 2017), n'est pas présumée. Le seuil vaut pour toutes
+      les périodes qui suivent.
       MONTÉE EN CHARGE DU DÉCRET DU 30 DÉCEMBRE 2015, que la fiche ignorait
       en appliquant 8 % dès l'origine de la réforme. Le communiqué de
       l'IRCEC du 27 janvier 2016 la donne en toutes lettres : « le taux
@@ -192,6 +207,7 @@ cotisation:
     au: 2018-01-01
     assiette: plafonnee_3_pass
     taux_cotisation_retraite: 0.06
+    seuil_d_affiliation_smic: 900
     notes: >-
       Deuxième palier de la montée en charge : 6 % des revenus de 2017,
       appelés en 2018.
@@ -199,11 +215,13 @@ cotisation:
     au: 2019-01-01
     assiette: plafonnee_3_pass
     taux_cotisation_retraite: 0.07
+    seuil_d_affiliation_smic: 900
     notes: >-
       Troisième palier : 7 % des revenus de 2018, appelés en 2019.
   - du: 2019-01-01
     assiette: plafonnee_3_pass
     taux_cotisation_retraite: 0.08
+    seuil_d_affiliation_smic: 900
     notes: >-
       TAUX PLEIN DE LA RÉFORME, atteint sur les revenus de 2019 au terme
       d'une montée en charge de quatre ans — voir les trois périodes qui
@@ -219,11 +237,9 @@ cotisation:
       ouvert sur demande aux revenus inférieurs à 2 700 SMIC horaires, et
       divise les droits par deux ; il n'est pas modélisé, le modèle ne
       sachant pas si un assuré l'a demandé. En dessous du seuil
-      d'affiliation — 900 SMIC horaires, 10 692 € en 2026 — la cotisation
-      n'est pas due du tout : le modèle la prélève quand même, faute d'un
-      mécanisme de SEUIL D'EXONÉRATION (le drapeau `assiette_plancher`
-      relève une assiette trop basse, il ne l'annule pas). Surestime donc
-      les droits des toutes petites carrières artistiques.
+      d'affiliation — 900 SMIC horaires, 10 692 € sur les revenus de 2025 —
+      la cotisation n'est pas due du tout, et n'ouvre aucun point
+      (`seuil_d_affiliation_smic`, voir la période de 2016).
 servi:
   - du: 1962-01-01
     valeur_point_euros: 9.75

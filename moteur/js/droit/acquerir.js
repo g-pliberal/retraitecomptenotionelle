@@ -321,6 +321,42 @@ export function exemptionPasseLAge(periode, carriere, ligne) {
 }
 
 /**
+ * LE SEUIL D'AFFILIATION (`seuil_d_affiliation_smic`) : sous lui, la ligne
+ * n'est pas cotisée à ce régime, ni cotisation ni points. Au RAAP depuis les
+ * revenus de 2016, « Seules sont tenues de cotiser les personnes […] qui, au
+ * cours de la dernière année civile, ont tiré de leur activité un revenu […]
+ * d'un montant au moins égal à 900 fois la valeur horaire brute du salaire
+ * minimum de croissance en vigueur le 1er janvier de l'année civile
+ * considérée » (décret n° 62-420, article 2, I) ; « Les personnes dont les
+ * revenus ne dépassent pas ce seuil sont exonérées du paiement de la
+ * cotisation » (règlement, article 20, arrêté du 13 juillet 2017). Le seuil
+ * est annuel : le revenu s'y compare tel quel, sans prorata des mois. Il tient
+ * à la personne : le revenu comparé est celui de toutes ses lignes cotisées
+ * de l'année dont un régime a le même barème de points (`points_de`) — les
+ * arts graphiques au RAAP et les droits de la SACEM au taux aménagé
+ * s'additionnent. Au-dessus, la cotisation porte sur tout le revenu. La
+ * cotisation volontaire, sur demande, n'est pas présumée.
+ */
+export function sousLeSeuilDAffiliation(macro, catalogue, affiliations, carriere,
+  code, periode, ligne) {
+  const heures = periode.seuil_d_affiliation_smic;
+  if (heures === null || heures === undefined || !ligne.cotise) {
+    return false;
+  }
+  const annee = ligne.annee;
+  const bareme = periode.points_de ?? code;
+  const memeBareme = (c) => catalogue.contient(c)
+    && catalogue.obtenir(c).deLAnnee(annee).some((p) => (p.points_de ?? c) === bareme);
+  let revenu = 0.0;
+  for (const l of carriere.lignesDe(annee)) {
+    if (l.cotise && affiliations.regimes(l.affiliation, annee).some(memeBareme)) {
+      revenu += l.revenu;
+    }
+  }
+  return revenu < heures * macro.smic_horaire.valeur(annee);
+}
+
+/**
  * L'AFFILIATION À PARTIR D'UN ÂGE (`affiliation_des_l_age`) : la part de
  * l'année que la ligne cotise à ce régime, et qui lui donne des points. À
  * l'UNIRS, « L'adhésion prenait effet au premier jour du contrat de travail
@@ -1194,6 +1230,11 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
           moteur.affiliations, periode, carriere, code, ligne);
         // L'EXEMPTION PASSÉ UN ÂGE, de même. Voir `exemptionPasseLAge`.
         if (dispensee === "entiere" || exemptionPasseLAge(periode, carriere, ligne)) {
+          continue;
+        }
+        // LE SEUIL D'AFFILIATION, de même. Voir `sousLeSeuilDAffiliation`.
+        if (sousLeSeuilDAffiliation(moteur.macro, moteur.catalogue,
+          moteur.affiliations, carriere, code, periode, ligne)) {
           continue;
         }
         // L'INVALIDE QUI TRAVAILLE : l'artisan invalide qui exerce un

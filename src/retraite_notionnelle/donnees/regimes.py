@@ -1170,6 +1170,12 @@ class PeriodeRegime:
     #: II) : les années civiles d'après celle de l'anniversaire. ``None`` :
     #: aucune exemption. Voir ``acquerir.exemption_passe_l_age``.
     exemption_passe_l_age: tuple[int, int] | None = None
+    #: LE SEUIL D'AFFILIATION, en heures de SMIC horaire du 1er janvier de
+    #: l'année du revenu : sous lui, ni cotisation ni points — le RAAP depuis
+    #: les revenus de 2016, ``900.0`` (décret n° 62-420, article 2, I).
+    #: ``None`` : aucun seuil. Voir ``sousLeSeuilDAffiliation``,
+    #: moteur/js/droit/acquerir.js.
+    seuil_d_affiliation_smic: float | None = None
     #: L'AFFILIATION À PARTIR D'UN ÂGE : rien avant l'année de cet
     #: anniversaire, les mois depuis le sien dans son année — l'UNIRS, « au plus
     #: tôt à partir du 21e anniversaire » (CEE 1967, p. 50), ``21.0``. ``None`` :
@@ -2808,6 +2814,10 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
         None if p.get("exemption_passe_l_age") is None
         else (int(p["exemption_passe_l_age"]["age"]),
               int(p["exemption_passe_l_age"]["depuis"]))
+    ),
+    "seuil_d_affiliation_smic": lambda p, lieu: (
+        None if p.get("seuil_d_affiliation_smic") is None
+        else float(p["seuil_d_affiliation_smic"])
     ),
     "affiliation_des_l_age": lambda p, lieu: (
         None if p.get("affiliation_des_l_age") is None

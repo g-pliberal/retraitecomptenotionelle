@@ -24,7 +24,7 @@ import { Fiabilite } from "./serie.js";
 import { REGIME_DE_MAYOTTE } from "./macro.js";
 import { primesSoumises } from "./primes.js";
 import {
-  assietteDeLExercice, assietteDuCollaborateur, dispenseDeDebut, forfaitDeLExercice, exemptionPasseLAge, partAffiliee, partDeLExercice, secondePartDeRco,
+  assietteDeLExercice, assietteDuCollaborateur, dispenseDeDebut, forfaitDeLExercice, exemptionPasseLAge, partAffiliee, sousLeSeuilDAffiliation, partDeLExercice, secondePartDeRco,
 } from "./droit/acquerir.js";
 
 /** Le seul régime dont la contribution employeur est un taux d'équilibre. */
@@ -707,6 +707,11 @@ export class ConstructeurCompte {
         // L'EXEMPTION PASSÉ UN ÂGE, de même. Voir `exemptionPasseLAge`.
         if (dispensee === "entiere" || (!acquisitionCommune
             && exemptionPasseLAge(periode, carriere, ligne))) {
+          continue;
+        }
+        // LE SEUIL D'AFFILIATION, de même. Voir `sousLeSeuilDAffiliation`.
+        if (!acquisitionCommune && sousLeSeuilDAffiliation(this.macro, this.catalogue,
+          this.affiliations, carriere, code, periode, ligne)) {
           continue;
         }
         // L'AFFILIATION À PARTIR D'UN ÂGE : le compte ne porte que les mois
