@@ -161,3 +161,53 @@ def test_la_pension_servie_suit_ses_quarts(saisies, annee, trimestres):
                  if r.regime == "fonction_publique_etat"]
     assert servie.aujourd_hui == pytest.approx(
         servie.au_depart * servie.coefficient * trimestres / 105, rel=1e-9)
+
+
+# -- art. 6 : la pension sans quinze ans de l'agent en fonctions en 1964 ------
+#
+# « A titre transitoire, pourront prétendre à pension les fonctionnaires civils
+# et les militaires en activité ou placés dans une position statutaire
+# régulière à la date d'effet de la présente loi qui, se trouvant dans une
+# position valable pour la retraite, atteindront la limite d'âge de leur emploi
+# ou l'âge de soixante ans sans avoir accompli quinze ans de services
+# effectifs » (loi n° 64-1339, art. 6). Le droit qu'il garde est celui de la
+# loi de 1948 : la pension proportionnelle est acquise « sans condition de
+# durée de services, aux fonctionnaires qui, se trouvant dans une position
+# valable pour la retraite, atteignent la limite d'âge de leur emploi ou l'âge
+# de soixante ans » (loi n° 48-1450, art. 6, III, 3°). Sans eux, L. 4 exige
+# quinze ans, et l'agent est rétabli au régime général et à l'Ircantec (L. 65).
+#
+# Les pourcentages, posés à la main : dix ans sédentaires en 1970, quarante
+# trimestres sur les cent cinquante du maximum (L. 13) ; dix ans sédentaires en
+# 1960, au code de 1948, les cinq sixièmes, huit ans et quatre mois, que la
+# fraction de semestre d'au moins trois mois porte à huit ans et demi, trente-
+# quatre trimestres.
+
+
+def _regimes_servis(saisies: Saisies, requete: dict) -> set[str]:
+    actuel = saisies.simuler(requete).actuel
+    return {p.regime for p in actuel.pensions_par_regime if p.montant > 0}
+
+
+@pytest.mark.parametrize(("requete", "trimestres"), [
+    # Dix ans, de 1960 à 1969, en fonctions au 1er décembre 1964, parti en
+    # janvier 1970 à soixante ans.
+    (_requete("1910-01-01", SEDENTAIRE, 1960, 1969, "1970-01"), "40/150"),
+    # La loi de 1948 : dix ans, de 1950 à 1959, parti en janvier 1960 à
+    # soixante ans.
+    (_requete("1900-01-01", SEDENTAIRE, 1950, 1959, "1960-01"), "34/150"),
+])
+def test_la_pension_sans_quinze_ans_de_l_agent_parti_a_soixante_ans(saisies, requete,
+                                                                     trimestres):
+    detail = _pension_de_l_etat(saisies, requete).detail
+    assert f"× {trimestres}," in detail or detail.endswith(f"× {trimestres}")
+
+
+@pytest.mark.parametrize("requete", [
+    # Recruté en 1965, après la date d'effet du code : L. 4, quinze ans.
+    _requete("1910-01-01", SEDENTAIRE, 1965, 1969, "1970-01"),
+    # En fonctions en 1964, mais parti à cinquante-six ans, avant soixante ans.
+    _requete("1910-01-01", SEDENTAIRE, 1957, 1965, "1970-01"),
+])
+def test_sans_quinze_ans_hors_de_l_article_6_l_agent_est_retabli(saisies, requete):
+    assert "fonction_publique_etat" not in _regimes_servis(saisies, requete)

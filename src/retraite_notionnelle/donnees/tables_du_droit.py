@@ -1402,7 +1402,8 @@ class ServicesOuvrantPension:
     """
 
     def __init__(self, racine: Path) -> None:
-        self._table: dict[str, list[tuple[str, float, float | None, Fiabilite]]] = {}
+        self._table: dict[str, list[tuple[str, float, float | None, Fiabilite,
+                                          float | None, str | None]]] = {}
         chemin = racine / "reference" / "legislation" / "services_ouvrant_pension.csv"
         if not chemin.exists():
             return
@@ -1410,11 +1411,15 @@ class ServicesOuvrantPension:
             lignes = (l for l in flux if not l.lstrip().startswith("#"))
             for ligne in csv.DictReader(lignes):
                 en_fonctions = (ligne["annees_en_fonctions"] or "").strip()
+                age = (ligne.get("age_en_fonctions") or "").strip()
+                en_service_au = (ligne.get("en_service_au") or "").strip()
                 self._table.setdefault(ligne["regime"], []).append((
                     ligne["radiation_depuis"],
                     float(ligne["annees"]),
                     float(en_fonctions) if en_fonctions else None,
                     Fiabilite.depuis_texte(ligne["fiabilite"]),
+                    float(age) if age else None,
+                    en_service_au or None,
                 ))
         for regles in self._table.values():
             regles.sort(key=lambda regle: regle[0])
@@ -1429,13 +1434,21 @@ class ServicesOuvrantPension:
         ``en_fonctions`` dit que l'agent part en fonctions, sa radiation ne
         précédant pas son départ : la SEITA n'exige alors plus rien
         (article 110 du décret n° 62-766).
+
+        Les lignes qui disent ``age_en_fonctions`` ou ``en_service_au`` (l'État,
+        loi n° 48-1450, art. 6, III, 3°, et loi n° 64-1339, art. 6) ne valent
+        qu'au moteur, qui connaît l'âge et les années de l'agent : ici,
+        l'agent qui part en fonctions n'y remplit pas leurs conditions.
         """
         retenue = None
-        for depuis, annees, annees_en_fonctions, fiabilite in self._table.get(regime, ()):
+        for (depuis, annees, annees_en_fonctions, fiabilite,
+             age, en_service_au) in self._table.get(regime, ()):
             if depuis > radiation:
                 break
+            sans_condition = age is None and en_service_au is None
             exigees = (annees_en_fonctions
-                       if en_fonctions and annees_en_fonctions is not None else annees)
+                       if en_fonctions and annees_en_fonctions is not None and sans_condition
+                       else annees)
             retenue = (exigees, fiabilite)
         return retenue
 

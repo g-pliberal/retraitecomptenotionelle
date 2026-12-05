@@ -265,6 +265,18 @@ export function droitAPension(moteur, code, carriere, anneeLiquidation) {
     return null;
   }
   const lignes = [...parAnnee.keys()].sort((a, b) => a - b).map((a) => parAnnee.get(a));
+  if (cle !== "militaires") {
+    // Les régimes interpénétrés comptent leurs années ensemble, mais la durée
+    // exigée est celle du régime que l'agent quitte : la loi n° 64-1339
+    // (art. 6) ne la remet qu'aux fonctionnaires de l'État.
+    const derniere = lignes[lignes.length - 1];
+    const quitte = moteur.affiliations.regimes(
+      derniere.affiliation, derniere.annee,
+      moteur.affiliations.dateEntree(carriere, derniere.affiliation, derniere.annee),
+    ).map((c) => (c === "pensions_civiles_1853" ? "fonction_publique_etat" : c))
+      .find((c) => regimes.has(c));
+    cle = quitte ?? cle;
+  }
   const mois = carriere.age_liquidation !== null && carriere.age_liquidation !== undefined
     ? carriere.dateLiquidation.mois : 1;
   const depart = `${String(anneeLiquidation).padStart(4, "0")}-${String(mois).padStart(2, "0")}-01`;
@@ -275,7 +287,20 @@ export function droitAPension(moteur, code, carriere, anneeLiquidation) {
   }
   const lueLe = cle === "militaires"
     ? `${String(lignes[0].annee).padStart(4, "0")}-01-01` : radiation;
-  const regle = moteur.servicesOuvrantPension.annees(cle, lueLe, enFonctions);
+  // L'âge au départ, et les années servies, pour les conditions de l'État
+  // (loi n° 48-1450, art. 6, III, 3° ; loi n° 64-1339, art. 6) : l'agent
+  // servait à une date s'il a servi cette année-là et la suivante, ou s'il est
+  // parti en fonctions cette année-là.
+  const naissance = carriere.dateNaissance;
+  const agent = {
+    age: anneeLiquidation + (mois - 1) / 12 - (naissance.annee + (naissance.mois - 1) / 12),
+    servaitLe: (date) => {
+      const annee = Number(date.slice(0, 4));
+      return parAnnee.has(annee)
+        && (parAnnee.has(annee + 1) || annee === lignes[lignes.length - 1].annee);
+    },
+  };
+  const regle = moteur.servicesOuvrantPension.annees(cle, lueLe, enFonctions, agent);
   let [exigees, fiabilite] = regle ?? [0, Fiabilite.ESTIMEE];
   if (cle !== "militaires" && carriere.radiationPourInvalidite !== null
       && [...regimes].some((code) => moteur.invalidites.regimes("fonction_publique").has(code))) {

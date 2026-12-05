@@ -2274,8 +2274,8 @@ def _services_ouvrant_pension() -> dict:
     """Durée de services qui ouvre une pension, par régime spécial et par date
     de radiation : la condition de priorité de R. 173-15."""
     return {
-        regime: [[depuis, annees, en_fonctions, int(fiabilite)]
-                 for depuis, annees, en_fonctions, fiabilite in regles]
+        regime: [[depuis, annees, en_fonctions, int(fiabilite), age, en_service_au]
+                 for depuis, annees, en_fonctions, fiabilite, age, en_service_au in regles]
         for regime, regles in sorted(ServicesOuvrantPension(DONNEES)._table.items())
     }
 

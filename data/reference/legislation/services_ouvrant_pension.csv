@@ -124,40 +124,58 @@
 #       dernier traitement comme le rétablissement (D. 173-16).
 #
 # `annees_en_fonctions` est la durée exigée de l'agent qui sert encore l'année
-# où il liquide ; vide, elle est celle de `annees`.
+# où il liquide ; vide, elle est celle de `annees`. `age_en_fonctions`, s'il
+# est dit, est l'âge que l'agent doit avoir atteint en fonctions pour qu'elle
+# vaille ; `en_service_au`, la date à laquelle il doit déjà avoir été en
+# fonctions.
+#
+#   fonction_publique_etat, de 1948 et de 1964  La pension proportionnelle est
+#       acquise « sans condition de durée de services, aux fonctionnaires qui,
+#       se trouvant dans une position valable pour la retraite, atteignent la
+#       limite d'âge de leur emploi ou l'âge de soixante ans » (loi
+#       n° 48-1450, art. 6, III, 3°, transcrite du JO dans
+#       textes/apportes/). Le code de 1964 exige quinze ans (L. 4), mais
+#       garde ce droit, sans terme, aux agents « en activité ou placés dans
+#       une position statutaire régulière à la date d'effet de la présente
+#       loi », le 1er décembre 1964 (loi n° 64-1339, art. 6, même dossier).
+#       Le modèle lit la limite d'âge à soixante ans : celle, plus basse, de
+#       certains emplois actifs n'y est pas. Avant le 21 septembre 1948, la
+#       loi de 1924 n'est pas lue : quinze ans, prolongés.
 #
 # CE QUE LA TABLE NE PORTE PAS, ET CE QUE LE MODÈLE EN FAIT. Un régime spécial
 # absent — le port autonome de Strasbourg, la caisse locale de Nouvelle-
 # Calédonie, les chemins de fer secondaires, les pensions civiles d'avant
 # 1948 — est présumé pouvoir servir une pension dès qu'on y a servi, au niveau
 # `estimee` : aucun de leurs textes n'est dans l'index. Les lignes de 1900
-# prolongent en arrière la plus ancienne version lue (1964 pour l'État, 1946
+# prolongent en arrière la plus ancienne version lue (1948 pour l'État, 1946
 # pour les IEG, 1962 pour la SEITA, 1990 pour la CRPCEN). Les mines, en points,
 # n'entrent pas dans la question.
-regime,radiation_depuis,annees,annees_en_fonctions,texte,identifiant,fiabilite
-fonction_publique_etat,1900-01-01,15,,"code des pensions civiles et militaires, L. 4 (1°)",LEGIARTI000006362667,haute
-fonction_publique_etat,2011-01-01,2,,"code des pensions civiles et militaires, L. 4 et R. 4-1",LEGIARTI000023388607,haute
-militaires,1900-01-01,15,,"code des pensions civiles et militaires, L. 6 (1°)",LEGIARTI000006362671,haute
-militaires,2014-01-01,2,,"code des pensions civiles et militaires, L. 6 et R. 4-1 ; loi n° 2014-40, art. 42, II",LEGIARTI000028498970,haute
-cnracl,1900-01-01,15,,"décret n° 65-773, art. 6 ; décret n° 2003-1306, art. 7",LEGIARTI000006400865,haute
-cnracl,2011-01-01,2,,"décret n° 2003-1306, art. 7",LEGIARTI000023414028,haute
-fspoeie,1900-01-01,15,,"décret n° 65-836, art. 3 ; décret n° 2004-1056, art. 3",LEGIARTI000006781471,haute
-fspoeie,2011-01-01,2,,"décret n° 2004-1056, art. 3",LEGIARTI000023414025,haute
-sncf,1900-01-01,15,,"fiche CPRPF du COR (juillet 2024), note 3",,moyenne
-sncf,2008-07-01,1,,"décret n° 2008-639, art. 3",LEGIARTI000019108259,haute
-ratp,1900-01-01,15,,"fiche CRP RATP du COR (juillet 2024), note 1",,moyenne
-ratp,2008-07-01,1,,"décret n° 2008-637, art. 6",LEGIARTI000019104813,haute
-ieg,1900-01-01,15,,"décret n° 46-1541, annexe 3, art. 3",LEGIARTI000006632496,haute
-ieg,2008-07-01,1,,"décret n° 46-1541, annexe 3, art. 1er",LEGIARTI000019226006,haute
-banque_de_france,1900-01-01,15,,"décret n° 2007-262, annexe, art. 7",LEGIARTI000006778516,moyenne
-banque_de_france,2012-05-09,0,,"décret n° 2007-262, annexe, art. 7",LEGIARTI000025882187,haute
-opera_de_paris,1900-01-01,15,,"décret n° 68-382, art. 6",LEGIARTI000006765537,haute
-opera_de_paris,2008-07-01,1,,"décret n° 68-382, art. 6, II",LEGIARTI000018253874,haute
-comedie_francaise,1900-01-01,15,,"décret n° 68-960, art. 6",LEGIARTI000006765429,haute
-comedie_francaise,2008-07-01,0,,"décret n° 68-960, art. 6",LEGIARTI000018253642,haute
-seita,1900-01-01,15,0,"décret n° 62-766, art. 110 et 112",LEGIARTI000006324587,haute
-crpcen,1900-01-01,15,,"décret n° 90-1215, art. 84, 1°",LEGIARTI000006775247,haute
-crpcen,2008-07-01,0,,"décret n° 90-1215, art. 84, I",LEGIARTI000018129122,haute
-marins,1900-01-01,0,,"code des transports, L. 5552-11",LEGIARTI000023079245,haute
-canssm_personnel,1900-01-01,15,,"statut du personnel de la CANSSM d'avant 1993, supposé comme celui de 1993",,moyenne
-canssm_personnel,1993-09-21,15,,"statut du personnel de la CANSSM, titre II, article 40 (annexe de l'arrêté du 13 novembre 2009)",JORFARTI000021334678,haute
+regime,radiation_depuis,annees,annees_en_fonctions,texte,identifiant,fiabilite,age_en_fonctions,en_service_au
+fonction_publique_etat,1900-01-01,15,,"code des pensions civiles et militaires, L. 4 (1°)",LEGIARTI000006362667,haute,,
+fonction_publique_etat,1948-09-21,15,0,"loi n° 48-1450, art. 6, I et III (3°)",JORFTEXT000000684723,haute,60,
+fonction_publique_etat,1964-12-01,15,0,"code des pensions civiles et militaires, L. 4 (1°) ; loi n° 64-1339, art. 6",JORFTEXT000000875638,haute,60,1964-12-01
+fonction_publique_etat,2011-01-01,2,0,"code des pensions civiles et militaires, L. 4 et R. 4-1 ; loi n° 64-1339, art. 6",LEGIARTI000023388607,haute,60,1964-12-01
+militaires,1900-01-01,15,,"code des pensions civiles et militaires, L. 6 (1°)",LEGIARTI000006362671,haute,,
+militaires,2014-01-01,2,,"code des pensions civiles et militaires, L. 6 et R. 4-1 ; loi n° 2014-40, art. 42, II",LEGIARTI000028498970,haute,,
+cnracl,1900-01-01,15,,"décret n° 65-773, art. 6 ; décret n° 2003-1306, art. 7",LEGIARTI000006400865,haute,,
+cnracl,2011-01-01,2,,"décret n° 2003-1306, art. 7",LEGIARTI000023414028,haute,,
+fspoeie,1900-01-01,15,,"décret n° 65-836, art. 3 ; décret n° 2004-1056, art. 3",LEGIARTI000006781471,haute,,
+fspoeie,2011-01-01,2,,"décret n° 2004-1056, art. 3",LEGIARTI000023414025,haute,,
+sncf,1900-01-01,15,,"fiche CPRPF du COR (juillet 2024), note 3",,moyenne,,
+sncf,2008-07-01,1,,"décret n° 2008-639, art. 3",LEGIARTI000019108259,haute,,
+ratp,1900-01-01,15,,"fiche CRP RATP du COR (juillet 2024), note 1",,moyenne,,
+ratp,2008-07-01,1,,"décret n° 2008-637, art. 6",LEGIARTI000019104813,haute,,
+ieg,1900-01-01,15,,"décret n° 46-1541, annexe 3, art. 3",LEGIARTI000006632496,haute,,
+ieg,2008-07-01,1,,"décret n° 46-1541, annexe 3, art. 1er",LEGIARTI000019226006,haute,,
+banque_de_france,1900-01-01,15,,"décret n° 2007-262, annexe, art. 7",LEGIARTI000006778516,moyenne,,
+banque_de_france,2012-05-09,0,,"décret n° 2007-262, annexe, art. 7",LEGIARTI000025882187,haute,,
+opera_de_paris,1900-01-01,15,,"décret n° 68-382, art. 6",LEGIARTI000006765537,haute,,
+opera_de_paris,2008-07-01,1,,"décret n° 68-382, art. 6, II",LEGIARTI000018253874,haute,,
+comedie_francaise,1900-01-01,15,,"décret n° 68-960, art. 6",LEGIARTI000006765429,haute,,
+comedie_francaise,2008-07-01,0,,"décret n° 68-960, art. 6",LEGIARTI000018253642,haute,,
+seita,1900-01-01,15,0,"décret n° 62-766, art. 110 et 112",LEGIARTI000006324587,haute,,
+crpcen,1900-01-01,15,,"décret n° 90-1215, art. 84, 1°",LEGIARTI000006775247,haute,,
+crpcen,2008-07-01,0,,"décret n° 90-1215, art. 84, I",LEGIARTI000018129122,haute,,
+marins,1900-01-01,0,,"code des transports, L. 5552-11",LEGIARTI000023079245,haute,,
+canssm_personnel,1900-01-01,15,,"statut du personnel de la CANSSM d'avant 1993, supposé comme celui de 1993",,moyenne,,
+canssm_personnel,1993-09-21,15,,"statut du personnel de la CANSSM, titre II, article 40 (annexe de l'arrêté du 13 novembre 2009)",JORFARTI000021334678,haute,,

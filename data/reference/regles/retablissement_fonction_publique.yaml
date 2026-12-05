@@ -6,7 +6,10 @@ intitule: >-
   au régime général et à l'Ircantec pour toute la période où ils ont relevé de leur
   régime. Sans droit : moins de quinze ans de services pour qui est radié avant
   2011, moins de deux depuis, les trois régimes interpénétrés comptés ensemble ;
-  moins de quinze pour le militaire engagé avant le 1er janvier 2014. Le régime
+  moins de quinze pour le militaire engagé avant le 1er janvier 2014. Le fonctionnaire
+  de l'État qui atteint soixante ans en fonctions n'est jamais sans droit s'il est
+  parti depuis le 21 septembre 1948 (loi n° 48-1450, art. 6, III, 3°) et, depuis le
+  1er décembre 1964, s'il était en fonctions ce jour-là (loi n° 64-1339, art. 6). Le régime
   général porte au compte, chaque année, le dernier traitement soumis à retenue,
   dans la limite du plafond ; l'Ircantec valide les services suivant sa propre réglementation
   ; les primes restent au RAFP. Pour qui a quitté son régime après le 28 janvier
@@ -47,7 +50,15 @@ sources:
     pas été lu. Hors du modèle : les pensions de coordination des autres régimes
     spéciaux (SNCF, RATP, IEG), et la Banque de France, que l'article 9 du décret
     n° 70-1277 nomme ; l'Imprimerie nationale, que D. 173-15 nomme aussi, est un
-    régime éteint que le modèle ne calcule pas.
+    régime éteint que le modèle ne calcule pas. La pension sans durée de qui atteint
+    en fonctions « la limite d'âge de son emploi ou l'âge de soixante ans » (lois
+    n° 48-1450, art. 6, III, 3°, et n° 64-1339, art. 6) est lue à soixante ans
+    seulement, sans la limite d'âge plus basse de certains emplois actifs, et pour
+    les seuls fonctionnaires civils de l'État : l'article 6 de 1964 nomme aussi les
+    militaires, dont la limite d'âge n'est pas lue ; l'agent est présumé en
+    fonctions le 1er décembre 1964 s'il a servi en 1964 et en 1965, ou s'il est
+    parti en fonctions en 1964 ; la durée exigée est celle du régime que l'agent
+    quitte, les trois régimes interpénétrés comptant leurs années ensemble.
   lectures:
   - type: legifrance
     reference: >-
@@ -60,6 +71,15 @@ sources:
       » pour les radiés depuis le 1er janvier 1990, faite « sur demande » avant
       (article 9, II)
     date: 2026-09-24
+  - type: jorf
+    reference: >-
+      loi n° 48-1450, article 6, III, 3°, et loi n° 64-1339, article 6, transcrites
+      des fac-similés du Journal officiel (data/reference/textes/apportes/) : la
+      pension « sans condition de durée de services » de qui atteint en fonctions
+      la limite d'âge ou soixante ans, gardée par le code de 1964 aux agents « en
+      activité ou placés dans une position statutaire régulière à la date d'effet
+      de la présente loi »
+    date: 2026-12-05
   - type: jorf
     reference: >-
       loi n° 2014-40, article 42, II, lu dans l'index JORF : les deux ans ne valent
@@ -125,11 +145,13 @@ code:
     acquerir
   parametres: >-
     legislation/services_ouvrant_pension.csv : fonction_publique_etat, militaires,
-    cnracl, fspoeie, seita, radiation_depuis, annees, annees_en_fonctions ;
+    cnracl, fspoeie, seita, radiation_depuis, annees, annees_en_fonctions,
+    age_en_fonctions, en_service_au ;
     legislation/affiliations.yaml : affiliations.contractuel_public.periodes,
     affiliations.salarie_prive_non_cadre.periodes
   tests:
   - tests/test_retablissement.py
+  - tests/test_code_des_pensions_de_1964.py
   - tests/test_droit.py
   - >-
     tests/test_cumul_activites.py, tests/test_liquidation.py et tests/test_web.py,

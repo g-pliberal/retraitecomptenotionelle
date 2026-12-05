@@ -1,16 +1,5 @@
 # Le code des pensions de 1964 : sa hausse accordée par quarts (article 5)
 
-**Reprise, au 5 décembre 2026.** Les articles 5, 7 et 9 de la loi
-n° 64-1339 sont servis. Restent, une session chacune, dans cet ordre :
-l'article 6, la pension sans quinze ans de services de l'agent en fonctions
-au 1er décembre 1964 qui atteint soixante ans ; l'article 4, la hausse par
-quarts des pensions liquidées avant le code, que le modèle ne sert pas (il
-sous-paie ces pensions) ; la pension militaire de la loi de 1948 (art. 9 et
-24, II, à transcrire). L'article 8, faute de saisie, reste une limite. Les
-écarts sont aux approximations de la fiche
-`decompte_des_services_fonction_publique`. Détail : cette note, et celle du
-même jour sur le code de 1964.
-
 **La demande.** Suite de `2026-12-05-code-des-pensions-de-1964.md` : l'article
 5, signalé comme surpayant toute pension de l'État ouverte de décembre 1964 à
 novembre 1967. Aucun chantier en cours ne touchait la fonction publique de

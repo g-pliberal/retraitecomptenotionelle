@@ -2259,15 +2259,28 @@ export class ServicesOuvrantPension {
    * pas son départ : la SEITA n'exige alors plus rien (article 110 du décret
    * n° 62-766).
    *
+   * Une ligne peut mettre deux conditions de plus à la durée de qui part en
+   * fonctions : l'âge qu'il a atteint en fonctions (`age_en_fonctions`) et la
+   * date à laquelle il servait déjà (`en_service_au`). `agent` les dit :
+   * `{ age, servaitLe(date ISO) }` ; sans lui, elles ne sont pas remplies.
+   * C'est l'État : la pension sans durée de services de qui atteint soixante
+   * ans en fonctions (loi n° 48-1450, art. 6, III, 3°), gardée par le code de
+   * 1964 aux agents en fonctions le 1er décembre 1964 (loi n° 64-1339,
+   * art. 6).
+   *
    * @returns {[number, number]|null} années exigées, fiabilité.
    */
-  annees(regime, radiation, enFonctions) {
+  annees(regime, radiation, enFonctions, agent = null) {
     let retenue = null;
-    for (const [depuis, annees, anneesEnFonctions, fiabilite] of this._table[regime] ?? []) {
+    for (const [depuis, annees, anneesEnFonctions, fiabilite, age = null, enServiceAu = null]
+      of this._table[regime] ?? []) {
       if (depuis > radiation) {
         break;
       }
-      const exigees = enFonctions && anneesEnFonctions !== null ? anneesEnFonctions : annees;
+      const conditions = (age === null || (agent !== null && agent.age + 1e-9 >= age))
+        && (enServiceAu === null || (agent !== null && agent.servaitLe(enServiceAu)));
+      const exigees = enFonctions && anneesEnFonctions !== null && conditions
+        ? anneesEnFonctions : annees;
       retenue = [exigees, fiabilite];
     }
     return retenue;

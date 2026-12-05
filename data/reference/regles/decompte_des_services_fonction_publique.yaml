@@ -323,11 +323,9 @@ approximations:
     sixième de la pension due en décembre 1967
 - version: [code_de_1964_regime_transitoire]
   ecart: >-
-    Deux mesures transitoires de la loi n° 64-1339 ne sont pas écrites. Art. 6 :
-    l'agent en activité au 1er décembre 1964 qui atteint la limite d'âge ou soixante
-    ans « sans avoir accompli quinze ans de services effectifs » peut prétendre à
-    pension ; le modèle le rétablit au régime général et à l'Ircantec
-    (legislation/services_ouvrant_pension.csv). Art. 8 : jusqu'au 1er décembre 1967,
+    Une mesure transitoire de la loi n° 64-1339 n'est pas écrite (l'article 6, la
+    pension sans quinze ans de l'agent en fonctions au 1er décembre 1964, l'est
+    dans legislation/services_ouvrant_pension.csv). Art. 8 : jusqu'au 1er décembre 1967,
     l'âge de L. 24, I, 1°, réduit pour les services hors d'Europe, aériens ou
     sous-marins, les campagnes doubles et les réformés de guerre, que la saisie ne
     porte pas. L'article 5, écrit (`liquidation_par_quarts`), lit le jour où les
@@ -339,9 +337,7 @@ approximations:
     ouvre à la date d'effet, et non celles de 1948 ; la réversion part de la pension
     liquidée, sans ses paliers.
   effet: >-
-    non mesuré ; l'article 6 prive de pension de l'État l'agent de moins de quinze ans
-    resté en fonctions jusqu'à soixante ans, à toute date après 1964 ; l'article 8
-    retarde l'âge ; la lecture de l'article 5 avance d'un palier la pension de l'agent
+    non mesuré ; l'article 8 retarde l'âge ; la lecture de l'article 5 avance d'un palier la pension de l'agent
     radié avant sa date d'effet. Une étape chacun.
 sources:
   lu_le: 2026-10-08
