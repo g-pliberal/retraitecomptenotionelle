@@ -1284,7 +1284,10 @@ export const valeurParAnnee = compter.valeurParAnnee;
  * mère de trois enfants, quel que soit son âge, avec la durée du titre A de
  * l'année de son départ, sans abattement ; depuis la modification de 1999,
  * aux mêmes conditions, la mère d'un enfant handicapé (l'enfant invalide à
- * 80 % de la saisie, `compter.mereDUnEnfantHandicapeCciParis`). Titre B, article 2 (fiche
+ * 80 % de la saisie, `compter.mereDUnEnfantHandicapeCciParis`) ; l'inapte qui
+ * a la durée du titre A, à taux plein dès cinquante-cinq ans ; l'invalide de
+ * deuxième ou troisième catégorie, aussitôt, sans durée minimale (article 4,
+ * `invaliditeDeLaChambre`). Titre B, article 2 (fiche
  * `cci_paris_droit_a_pension`) : l'agent qui n'a pas la durée du titre A de sa
  * génération part à soixante ans, jusqu'au 31 décembre 2002, avec quinze ans
  * d'ancienneté et 150 trimestres tous régimes ; et, pour une pension prenant
@@ -1370,6 +1373,23 @@ export function departsDuReglementCciParis(moteur, periode, carriere) {
       });
     }
   }
+  // L'agent « physiquement inapte à l'emploi qu'il occupe et qui satisfait aux
+  // conditions du titre A » part « à taux plein » dès cinquante-cinq ans
+  // (article 3) : l'inaptitude de la saisie tient lieu de la constatation du
+  // médecin-chef.
+  const inaptitude = enActivite ? departs.inaptitude ?? null : null;
+  if (inaptitude !== null && carriere.inaptitude && ageTitreA !== null) {
+    voies.push({ age: Math.max(inaptitude.age_minimum, ageTitreA), abattement: () => 0.0 });
+  }
+  // L'invalide de deuxième ou troisième catégorie a une pension « à jouissance
+  // immédiate » sans « minimum d'années de service » (article 4) : celle de la
+  // saisie, commencée à la chambre, tient lieu de celle du régime maladie de
+  // la chambre.
+  const invalide = invaliditeDeLaChambre(carriere, statuts,
+    departs.invalidite_categories_2_et_3 ?? null);
+  if (invalide !== null) {
+    voies.push({ age: invalide, abattement: () => 0.0 });
+  }
   if (dureeTitreA !== null && servies + bonification + 1e-9 < dureeTitreA) {
     const titreB = droit.titre_b_a_60_ans ?? null;
     if (titreB !== null && effet <= titreB.jusqu_au
@@ -1409,6 +1429,26 @@ export function departsDuReglementCciParis(moteur, periode, carriere) {
         : Math.min(...ouvertes.map((voie) => voie.abattement(age)));
     },
   };
+}
+
+/**
+ * L'âge où commence la pension d'invalidité de deuxième ou troisième catégorie
+ * que la saisie déclare, quand elle commence à la chambre (l'activité
+ * principale de son année, ou de l'année d'avant quand son année n'en a pas,
+ * est l'un des `statuts` du régime) et que la version
+ * (`invalidite_categories_2_et_3`) ouvre la pension immédiate ; `null` sinon.
+ * La catégorie est celle que la saisie dit : la présomption
+ * `categorie_de_la_pension_d_invalidite` juge le travail à l'âge de la
+ * substitution, que la pension immédiate devance.
+ */
+function invaliditeDeLaChambre(carriere, statuts, parametres) {
+  const pension = carriere.pensionDInvalidite;
+  if (parametres === null || !parametres.pension_immediate || pension === null
+      || !statuts.includes(pension.affiliations[0])) {
+    return null;
+  }
+  return pension.categorie === 2 || pension.categorie === 3
+    ? carriere.ageAu(pension.debut) : null;
 }
 
 /** `ageOuverture`, sans l'invalidité ni l'inaptitude. */

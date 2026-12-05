@@ -57,16 +57,33 @@ versions:
       « Cas particulier des mères de 3 enfants et plus : 15 ans en 1998 ;
       15,5 ans en 1999 ; 16 ans en 2000 ; 17 ans en 2001 ; 18 ans en 2002 ;
       19 ans en 2003 ; 20 ans en 2004. »
+  - id: JORFTEXT000000752576
+    article: "règlement annexé, titre A, article 3, inaptitude physique ou maladie"
+    citation: >-
+      « Tout agent qui s'estime physiquement inapte à l'emploi qu'il occupe et
+      qui satisfait aux conditions du titre A peut demander, s'il est âgé d'au
+      moins cinquante-cinq ans, à partir à la retraite à taux plein. »
+  - id: JORFTEXT000000752576
+    article: "règlement annexé, titre A, article 4"
+    citation: >-
+      « Dans le cas d'une invalidité n° 2 ou n° 3, une pension de retraite à
+      jouissance immédiate s'ajoute à la pension d'invalidité sans que
+      l'intéressé ait à justifier d'un minimum d'années de service. »
   contenu:
     droit: >-
       La mère de trois enfants part à tout âge avec la durée du titre A de
       l'année de son départ, sans abattement. Les départs à partir de
       cinquante-sept ans ne valent qu'au 1er juillet 1998, l'âge d'avant n'étant
-      pas lu.
+      pas lu. L'inapte à l'emploi part à cinquante-cinq ans au taux plein, et
+      l'invalide de deuxième ou troisième catégorie a une pension immédiate,
+      dès le 1er janvier 1998 : le report au 1er juillet ne vise que l'âge des
+      départs anticipés.
     parametres:
       meres_de_trois_enfants:
         enfants: 3
         duree_par_annee_de_depart: {"1998": 15, "1999": 15.5, "2000": 16, "2001": 17, "2002": 18, "2003": 19, depuis_2004: 20}
+      inaptitude: {age_minimum: 55, abattement: 0}
+      invalidite_categories_2_et_3: {pension_immediate: true, duree_minimale: 0}
   exemples: aucun trouvé
   exemples_cherches: >-
     recherche de la préparation du 24 novembre 2026 : le Bulletin officiel (n° 98/01,
@@ -201,18 +218,28 @@ versions:
 approximations:
 - version: [avant_1998, reglement_de_1997_avant_juillet]
   ecart: >-
-    Aucun départ avant soixante ans n'est porté avant le 1er juillet 1998, hors la
-    mère de trois enfants depuis le 1er janvier 1998 : l'âge et les conditions
-    d'avant ne sont pas lus.
+    Aucun départ avant soixante ans n'est porté avant le 1er juillet 1998, hors,
+    depuis le 1er janvier 1998, la mère de trois enfants, l'inapte et
+    l'invalide : l'âge et les conditions d'avant ne sont pas lus.
   effet: >-
     l'agent parti avant soixante ans avant le 1er juillet 1998, et la mère de trois
-    enfants avant 1998, voient leur droit ouvert à soixante ans
-- version: [reglement_de_1997, modification_de_1999]
+    enfants, l'inapte et l'invalide avant 1998, voient leur droit ouvert à soixante ans
+- version: [reglement_de_1997_avant_juillet, reglement_de_1997, modification_de_1999]
   ecart: >-
-    L'inapte à l'emploi à cinquante-cinq ans, l'invalide de deuxième ou troisième
-    catégorie et la cessation progressive d'activité ne sont pas portés : le
-    modèle ne sait ni l'inaptitude constatée par le médecin-chef de la chambre,
-    ni l'invalidité qu'elle reconnaît. L'interdiction de cumul n'est pas portée.
+    L'inaptitude au travail de la saisie tient lieu de l'inaptitude à l'emploi
+    que constate le médecin-chef de la chambre ; la pension d'invalidité de la
+    saisie, de deuxième ou troisième catégorie, commencée l'année d'une ligne
+    principale de la chambre (ou l'année d'après quand la sienne n'en a pas),
+    de celle que reconnaît le médecin-conseil de son régime maladie ; la
+    catégorie n'est que celle que la saisie dit, la présomption de la
+    substitution jugeant le travail à un âge que la pension immédiate devance.
+    La pension immédiate de l'invalide n'est pas bornée, avec la pension
+    d'invalidité, à la rémunération nette d'avant l'invalidité, ni refaite à
+    soixante ans avec les années d'invalidité ; l'invalide sans le titre A
+    parti à soixante ans n'a pas l'abattement du titre B. La pension immédiate
+    qui complète la rente d'accident du travail (article 4, dernier alinéa) et
+    la cessation progressive d'activité ne sont pas portées, ni l'interdiction
+    de cumul.
     La mère d'un enfant handicapé, depuis la modification de 1999, l'est par
     l'enfant invalide à 80 % que la saisie déclare, reconnu au plus tard à la
     date d'effet, dès sa naissance : ce taux justifie à lui seul l'allocation
@@ -223,8 +250,12 @@ approximations:
     est la durée de service au régime, la durée tous régimes celle de la carrière
     jusqu'à l'année du départ.
   effet: >-
-    ces départs restent ouverts à soixante ans, au titre A, ou à soixante-cinq, au
-    titre B; la mère d'un enfant handicapé de 50 à 80 % attend
+    l'agent inapte à l'emploi sans l'être au travail attend soixante ans, comme
+    l'invalide dont la catégorie n'est pas dite et la victime d'un accident du
+    travail ; la pension de l'invalide est trop forte avant soixante ans quand
+    la borne de la rémunération nette mord, ce qui arrive, à la main et en
+    ordre de grandeur, dès quinze ans de service environ, et trop faible
+    ensuite, sans les années d'invalidité ; la cessation progressive n'est pas servie ; la mère d'un enfant handicapé de 50 à 80 % attend
     soixante ans ; celle dont l'enfant vit en internat, ou dont l'enfant de plus
     de vingt ans n'a ni la COTOREP ni la charge fiscale, part à tort
 sources:
@@ -247,7 +278,8 @@ code:
   interrupteurs:
     regles_de_l_anticipation: cci_paris_departs_anticipes
   moteur: >-
-    l'âge que les voies du règlement ouvrent avant soixante ans, et l'abattement de
+    l'âge que les voies du règlement ouvrent avant soixante ans (l'inapte et
+    l'invalide compris, invaliditeDeLaChambre), et l'abattement de
     la plus douce de celles que l'âge du départ ouvre, que liquider_chaque_regime
     applique au taux ; les périodes du régime y renvoient par
     regles_de_l_anticipation.
@@ -267,6 +299,10 @@ historique:
 - >-
   2026-12-04 — la mère d'un enfant handicapé, depuis la modification de 1999, par
   l'enfant invalide à 80 % de la saisie (écart A16, règle 1 du projet).
+- >-
+  2026-12-05 — l'inapte à cinquante-cinq ans et l'invalide de deuxième ou
+  troisième catégorie, depuis le 1er janvier 1998 (fin de l'écart A16, règle 1
+  du projet).
 effet: >-
   Depuis le 4 décembre 2026, l'agent de la chambre part dès cinquante-sept ans
   depuis le 1er juillet 1998, et la mère de trois enfants à tout âge depuis 1998.
@@ -278,3 +314,10 @@ effet: >-
   chambre de 1984 à 2000, un enfant né en 1985 invalide à 80 %, partie à
   quarante-cinq ans, elle attendait soixante ans (7 201,34 €) ; elle touche dès
   février 2001 8 063,78 €.
+  Depuis le 5 décembre 2026, l'inapte part à cinquante-cinq ans au taux plein,
+  et l'invalide de deuxième ou troisième catégorie aussitôt : né en janvier
+  1944, à la chambre de 1977 à 1998, inapte, parti à cinquante-cinq ans, le
+  modèle refusait la liquidation (ouverte à soixante ans, 9 655,95 €) ; il
+  sert 9 068,63 € dès février 1999. Né en janvier 1950, quinze ans à la
+  chambre, invalide de deuxième catégorie en janvier 2000 : 6 205,68 € dès
+  février 2000, au lieu d'attendre soixante ans.

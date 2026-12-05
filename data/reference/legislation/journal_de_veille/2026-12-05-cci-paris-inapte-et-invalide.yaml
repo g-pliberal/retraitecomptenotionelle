@@ -1,0 +1,17 @@
+date: "2026-12-05"
+session: "action 191 : la CCI de Paris, l'inapte et l'invalide"
+consulte: >-
+  Le règlement de la CCI de Paris, BO n° 98/01, p. 28 (titre A, articles 3 et
+  4), copié au dossier du projet architecture/cci-paris/textes/.
+  `scripts/veille_droit.py` : rien de neuf sur ce texte, le régime étant fermé
+  depuis 2006.
+trouve: >-
+  L'inapte à l'emploi qui a la durée du titre A part à cinquante-cinq ans au
+  taux plein ; l'invalide de deuxième ou troisième catégorie a une pension
+  immédiate sans durée minimale. Posé : `ouvrir.departsDuReglementCciParis`,
+  fiche cci_paris_departs_anticipes. Détail :
+  docs/feuille_de_route/191/2026-12-05-cci-paris-inapte-et-invalide.md.
+reste: >-
+  La borne de la rémunération nette et la pension refaite à soixante ans de
+  l'invalide, la rente d'accident du travail, la cessation progressive,
+  l'interdiction de cumul.

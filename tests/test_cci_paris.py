@@ -622,3 +622,137 @@ def test_l_enfant_handicape_de_moins_d_un_an_ouvre_le_depart(s, plafonds):
 def test_le_pere_d_un_enfant_handicape_n_a_pas_la_voie_des_meres(s, plafonds):
     carriere = _mere_d_un_enfant(s, plafonds, 1956, (1983, 2000), 45.0, None, sexe="H")
     assert _ouverture_de(s, carriere) >= 60.0
+
+
+# -- l'inapte à cinquante-cinq ans et l'invalide (titre A, articles 3 et 4) --------
+#
+# Titre A, article 3 (BO n° 98/01, p. 28) : « Tout agent qui s'estime
+# physiquement inapte à l'emploi qu'il occupe et qui satisfait aux conditions du
+# titre A peut demander, s'il est âgé d'au moins cinquante-cinq ans, à partir à
+# la retraite à taux plein. » L'inaptitude que la saisie déclare tient lieu de
+# la constatation du médecin-chef.
+#
+# Article 4 : « Dans le cas d'une invalidité n° 2 ou n° 3, une pension de
+# retraite à jouissance immédiate s'ajoute à la pension d'invalidité sans que
+# l'intéressé ait à justifier d'un minimum d'années de service. » La pension
+# d'invalidité que la saisie déclare, commencée à la chambre, tient lieu de
+# celle que le médecin-conseil du régime maladie de la chambre reconnaît.
+
+def _inapte(s, plafonds, naissance, chambre, age, prive=None, inapte=True):
+    lignes = _annees(STATUT, *chambre, plafonds)
+    if prive is not None:
+        lignes = _annees(PRIVE, *prive, plafonds) + lignes
+    invalidite = {"pension": None, "inaptitude": inapte, "radiation": None}
+    return _carriere_de(s, naissance, lignes, age, invalidite=invalidite)
+
+
+def test_l_inapte_part_a_cinquante_cinq_ans_au_taux_plein(s, plafonds):
+    """Né en janvier 1944, à la chambre de 1977 à 1998 (22 ans ; le titre A de
+    sa génération en demande 20), inapte : parti à cinquante-cinq ans, effet au
+    1er février 1999, sans abattement ; 21 annuités à 2 %, une à 1,8 %."""
+    carriere = _inapte(s, plafonds, 1944, (1977, 1998), 55.0)
+    assert _ouverture_de(s, carriere) == 55.0
+    pension = _pension_de(s, carriere)
+    assert pension.montant == pytest.approx(
+        _salaire_de_reference(pension) * (21 * 0.02 + 1 * 0.018), rel=1e-4)
+
+
+def test_l_agent_qui_n_est_pas_inapte_attend_soixante_ans(s, plafonds):
+    carriere = _inapte(s, plafonds, 1944, (1977, 1998), 55.0, inapte=False)
+    assert _ouverture_de(s, carriere) == 60.0
+
+
+def test_l_inapte_sans_la_duree_du_titre_a_attend(s, plafonds):
+    """Né en janvier 1944, quatorze ans à la chambre (1985 à 1998) : il ne
+    « satisfait [pas] aux conditions du titre A »."""
+    carriere = _inapte(s, plafonds, 1944, (1985, 1998), 55.0)
+    assert _ouverture_de(s, carriere) >= 60.0
+
+
+def test_l_inapte_part_a_cinquante_cinq_ans_des_janvier_1998(s, plafonds):
+    """Le règlement vaut depuis le 1er janvier 1998 ; seul l'âge des départs
+    anticipés attend le 1er juillet : né en janvier 1943, à la chambre de 1976
+    à 1997, inapte, effet au 1er février 1998."""
+    carriere = _inapte(s, plafonds, 1943, (1976, 1997), 55.0)
+    assert _ouverture_de(s, carriere) == 55.0
+
+
+def test_l_ancien_agent_inapte_attend_soixante_ans(s, plafonds):
+    """Né en janvier 1944, à la chambre de 1970 à 1991 puis salarié du privé
+    jusqu'en 1998 : il n'occupe plus d'emploi à la chambre, sa pension est
+    « différée » jusqu'à soixante ans (article 2)."""
+    lignes = _annees(STATUT, 1970, 1991, plafonds) + _annees(PRIVE, 1992, 1998, plafonds)
+    invalidite = {"pension": None, "inaptitude": True, "radiation": None}
+    carriere = _carriere_de(s, 1944, lignes, 55.0, invalidite=invalidite)
+    assert _ouverture_de(s, carriere) >= 60.0
+
+
+def _invalide(s, plafonds, naissance, chambre, age, invalide_a, categorie, prive_apres=None):
+    lignes = _annees(STATUT, *chambre, plafonds)
+    if prive_apres is not None:
+        lignes = lignes + _annees(PRIVE, *prive_apres, plafonds)
+    invalidite = {"pension": invalide_a, "inaptitude": False, "radiation": None}
+    if categorie is not None:
+        invalidite["categorie"] = categorie
+    return _carriere_de(s, naissance, lignes, age, invalidite=invalidite)
+
+
+def test_l_invalide_de_deuxieme_categorie_a_une_pension_immediate(s, plafonds):
+    """Né en janvier 1950, à la chambre de 1985 à 1999 (15 ans, le titre A de
+    sa génération en demande 20), invalide de deuxième catégorie depuis
+    janvier 2000 : pension de retraite à jouissance immédiate, effet au
+    1er février 2000, sans abattement ; 13 annuités à 2 %, deux à 1,8 %."""
+    carriere = _invalide(s, plafonds, 1950, (1985, 1999), 50.0, 50.0, 2)
+    assert _ouverture_de(s, carriere) == pytest.approx(50.0 - 1 / 12)
+    pension = _pension_de(s, carriere)
+    assert pension.montant == pytest.approx(
+        _salaire_de_reference(pension) * (13 * 0.02 + 2 * 0.018), rel=1e-4)
+
+
+def test_l_invalide_n_a_pas_a_justifier_d_un_minimum_d_annees(s, plafonds):
+    """Né en janvier 1950, cinq ans à la chambre (1995 à 1999), invalide de
+    troisième catégorie depuis janvier 2000 : 3 annuités à 2 %, deux à 1,8 %."""
+    carriere = _invalide(s, plafonds, 1950, (1995, 1999), 50.0, 50.0, 3)
+    assert _ouverture_de(s, carriere) == pytest.approx(50.0 - 1 / 12)
+    pension = _pension_de(s, carriere)
+    assert pension.montant == pytest.approx(
+        _salaire_de_reference(pension) * (3 * 0.02 + 2 * 0.018), rel=1e-4)
+
+
+def test_l_invalide_de_premiere_categorie_attend(s, plafonds):
+    carriere = _invalide(s, plafonds, 1950, (1985, 1999), 50.0, 50.0, 1)
+    assert _ouverture_de(s, carriere) >= 60.0
+
+
+def test_l_invalidite_survenue_hors_de_la_chambre_n_ouvre_rien(s, plafonds):
+    """À la chambre de 1980 à 1994, salarié du privé de 1995 à 1999, invalide
+    de deuxième catégorie en 2000 : le régime maladie de la chambre ne le
+    connaît plus."""
+    carriere = _invalide(s, plafonds, 1950, (1980, 1994), 50.0, 50.0, 2, prive_apres=(1995, 1999))
+    assert _ouverture_de(s, carriere) >= 60.0
+
+
+def test_l_invalide_dont_la_categorie_n_est_pas_dite_attend(s, plafonds):
+    """Seules les catégories 2 et 3 ouvrent la pension immédiate : une
+    invalidité dont la saisie ne dit pas la catégorie n'ouvre rien."""
+    carriere = _invalide(s, plafonds, 1950, (1985, 1999), 50.0, 50.0, None)
+    assert _ouverture_de(s, carriere) >= 60.0
+
+
+def test_l_invalidite_survenue_l_annee_d_apres_la_chambre_n_ouvre_rien(s, plafonds):
+    """À la chambre jusqu'en 1999, salarié du privé en 2000, invalide en
+    décembre 2000 : l'invalidité survient hors de la chambre."""
+    carriere = _invalide(s, plafonds, 1950, (1980, 1999), 51.0, 50.0 + 11 / 12, 2,
+                         prive_apres=(2000, 2000))
+    assert _ouverture_de(s, carriere) >= 60.0
+
+
+def test_l_inapte_a_cinquante_sept_ans_n_a_pas_l_abattement(s, plafonds):
+    """Né en janvier 1942, salarié de 1960 à 1974, à la chambre de 1975 à 1998,
+    inapte : parti à cinquante-sept ans, effet au 1er février 1999, « à taux
+    plein », sans les 10 % de la voie avec abattement ; 23 annuités à 2 %, une
+    à 1,8 %."""
+    carriere = _inapte(s, plafonds, 1942, (1975, 1998), 57.0, prive=(1960, 1974))
+    pension = _pension_de(s, carriere)
+    assert pension.montant == pytest.approx(
+        _salaire_de_reference(pension) * (23 * 0.02 + 1 * 0.018), rel=1e-4)
