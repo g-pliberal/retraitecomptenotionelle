@@ -214172,6 +214172,80 @@ null
 {"bornes":{"liquidation.date_effet":["2006-01-01",null]},"exception_de":null,"id":"regime_ferme","parametres":{"beneficiaire":"mere","condition":"tout_enfant","fiabilite":"certifiee","services_par_enfant":0,"trimestres_par_enfant":0},"texte":"JORFARTI000001680091"}
 ]
 },
+"cultes_alsace_moselle_reversion":{
+"dates_qui_decident":["conjoint.deces"],
+"id":"cultes_alsace_moselle_reversion",
+"regimes":["cultes_alsace_moselle"],
+"versions":[
+{
+"bornes":{"conjoint.deces":[null,"1923-04-13"]},
+"exception_de":null,
+"id":"loi_locale_1909",
+"parametres":{
+"arrondi":"au multiple de 3 marks supérieur (articles 8 et 9)",
+"ecart_d_age_sans_effet":"quand le mariage et la nomination du défunt sont antérieurs à l'entrée en vigueur de la loi (article 19, 4°)",
+"ecart_d_age_seuil_ans":15,
+"orphelin_jusqu_a_ans":"18, et 21 pour l'orphelin qui n'a pas dix-huit ans au 1er janvier 1928 (décret du 1er juillet 1930, article 2, e ; version decret_1930_veuves)",
+"orphelin_mere_ayant_droit":"1/5 de la pension de veuve",
+"orphelin_sans_mere_ayant_droit":"1/3 de la pension de veuve",
+"plafond":"la pension du défunt, réduction proportionnelle (article 10)",
+"portee":false,
+"reduction_par_annee_d_ecart":"1/20, de la seizième à la vingt-cinquième année d'écart, toute année commencée comptant comme entière",
+"relevement_par_annee_de_mariage_au_dela_de_cinq":"1/10 de la pension entière, par année commencée",
+"taux_veuve":0.4,
+"veuve_maximum_marks":5000,
+"veuve_minimum_marks":300
+},
+"texte":"loi locale du 15 novembre 1909 relative aux traitements et pensions des ministres des cultes rétribués par l'État et de leurs veuves et orphelins, traduction officielle publiée au recueil des actes administratifs de la préfecture du Bas-Rhin, numéro spécial du 15 mai 2013, page 87 (décret n° 2013-395)"
+},
+{
+"bornes":{"conjoint.deces":["1923-04-13","1928-01-01"]},
+"exception_de":null,
+"id":"decrets_de_1923_et_1926",
+"parametres":{
+"orphelin_jusqu_a_ans":"18, et 21 pour l'orphelin qui n'a pas dix-huit ans au 1er janvier 1928 (décret du 1er juillet 1930, article 2, e)",
+"orphelin_mere_ayant_droit":"1/5 de la pension de veuve",
+"orphelin_sans_mere_ayant_droit":"1/3 de la pension de veuve",
+"portee":false,
+"taux_veuve":0.4,
+"veuve_maximum_francs":6250
+},
+"texte":"JORFTEXT000000315082"
+},
+{
+"bornes":{"conjoint.deces":["1928-01-01","1930-01-01"]},
+"exception_de":null,
+"id":"decret_1930_veuves",
+"parametres":{"ecart_d_age_seuil_ans":15,"orphelin_jusqu_a_ans":21,"orphelin_mere_ayant_droit":"1/5 de la pension de veuve","orphelin_sans_mere_ayant_droit":"1/3 de la pension de veuve","portee":false,"taux_veuve":0.5,"veuve_maximum_francs":15000},
+"texte":"JORFTEXT000000667165"
+},
+{
+"bornes":{"conjoint.deces":["1930-01-01","1955-12-01"]},
+"exception_de":null,
+"id":"decret_1930_orphelins",
+"parametres":{
+"ecart_d_age_sans_effet":"quand le mariage et la nomination du défunt sont antérieurs à l'entrée en vigueur de la loi de 1909 (article 19, 4°)",
+"ecart_d_age_seuil_ans":15,
+"orphelin_jusqu_a_ans":21,
+"portee":false,
+"reduction_par_annee_d_ecart":"1/20, de la seizième à la vingt-cinquième année d'écart, toute année commencée comptant comme entière",
+"relevement_par_annee_de_mariage_au_dela_de_cinq":"1/10 de la pension entière, par année commencée",
+"taux_orphelin":0.1,
+"taux_veuve":0.5,
+"veuve_maximum_francs":"15000, puis 22500 à compter du 1er octobre 1931 ; non lu après 1933"
+},
+"texte":"JORFTEXT000000667165"
+},
+{"bornes":{"conjoint.deces":["1955-12-01","1964-12-01"]},"exception_de":null,"id":"decret_1955","parametres":{"orphelin_jusqu_a_ans":21,"portee":false,"taux_orphelin":0.1,"taux_veuve":0.5},"texte":"JORFTEXT000000676287"},
+{
+"bornes":{"conjoint.deces":["1964-12-01",null]},
+"exception_de":null,
+"id":"decret_1966",
+"parametres":{"beneficiaire":"veuve","ex_conjoints":"aucun","fiabilite":"moyenne","mariage_minimum_annees":4,"orphelin_jusqu_a_ans":21,"perte_au_remariage":["mariage","concubinage"],"taux":0.5,"taux_orphelin":0.1,"taux_veuve":0.5},
+"texte":"LEGIARTI000006457148"
+}
+]
+},
 "enfants_crpcen":{
 "dates_qui_decident":["enfant.naissance","liquidation.date_effet"],
 "id":"enfants_crpcen",
