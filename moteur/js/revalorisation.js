@@ -54,6 +54,11 @@ export const REGLE_FONCTION_PUBLIQUE = "fonction_publique";
 export const REGLE_REGIME_SPECIAL = "regime_special";
 export const REGLE_PAR_DEFAUT = "par_defaut";
 
+/** La caisse des chemins de fer secondaires, qui revalorise ses pensions par ses arrêtés. */
+export const REGIME_CHEMINS_FER_SECONDAIRES = "chemins_fer_secondaires";
+export const FICHE_REVALORISATION_CHEMINS_FER_SECONDAIRES =
+  "revalorisation_chemins_fer_secondaires";
+
 export const REGIMES_FONCTION_PUBLIQUE = new Set([
   "fonction_publique_etat", "pensions_civiles_1853", "cnracl", "fspoeie",
 ]);
@@ -371,6 +376,12 @@ export class PensionServie {
       );
       return [coefficient, REGLE_GENERALE, fiabilite];
     }
+    const propre = code === REGIME_CHEMINS_FER_SECONDAIRES
+      ? this._cheminsDeFerSecondaires(depart, jusqua, mensuel2019)
+      : null;
+    if (propre !== null) {
+      return propre;
+    }
     if (regime.famille === "special") {
       const [coefficient, fiabiliteSerie] = this.revalorisations.generale(
         depart, jusqua, true, mensuel2019,
@@ -425,6 +436,52 @@ export class PensionServie {
       }
     }
     return [coefficient, fiabilite];
+  }
+
+  /**
+   * La caisse des chemins de fer secondaires, par les versions de la fiche
+   * revalorisation_chemins_fer_secondaires : depuis la nouvelle liquidation du
+   * 1er janvier 1954, les coefficients des arrêtés de révision — « les pensions
+   * liquidées avec entrée en jouissance antérieure au 1er janvier » de l'année
+   * sont multipliées par celui de l'année, deux fractions par an depuis 1984 —,
+   * la date d'effet exclue, et aucun en 1954 ni en 1955 ; depuis la reprise par
+   * la Cnav (version ouverte, sans coefficient : 1er octobre 1992, L. 715-1), la
+   * série du régime général, date d'effet exclue comme au régime général. Avant 1954, la série du régime général, au lieu
+   * des indemnités de cherté de vie et de la nouvelle liquidation, qui ne
+   * s'écrivent pas en coefficient. `null` sans la fiche.
+   */
+  _cheminsDeFerSecondaires(depart, jusqua, mensuel2019) {
+    const fiche = this.actuel.fichesDatees.fiches()[FICHE_REVALORISATION_CHEMINS_FER_SECONDAIRES];
+    const versions = fiche?.versions ?? [];
+    const debut = (version) => version.bornes["pension.echeance"][0];
+    const nouvelleLiquidation = versions.find((v) => v.parametres.nouvelle_liquidation);
+    const cnav = versions.find((v) => v.bornes["pension.echeance"][1] === null
+      && v.parametres.coefficients === undefined);
+    if (!nouvelleLiquidation || !cnav) {
+      return null;
+    }
+    const propreDepuis = debut(nouvelleLiquidation);
+    const propreJusqua = debut(cnav);
+    const generales = RevalorisationsPensions.retenues(
+      this.revalorisations.generales, depart, jusqua, true, mensuel2019,
+    ).filter((ligne) => ligne.date_effet < propreDepuis
+      // Reprise par la Cnav « dans les mêmes conditions » que le régime
+      // général : la revalorisation du jour d'effet n'est pas servie.
+      || (ligne.date_effet >= propreJusqua && ligne.date_effet > depart));
+    let [coefficient, fiabilite] = produit(generales);
+    fiabilite = Math.min(fiabilite, Fiabilite.HAUTE);
+    for (const version of versions) {
+      for (const [jour, valeur] of Object.entries(version.parametres.coefficients ?? {})) {
+        if (jour > depart && jour <= jusqua && jour >= propreDepuis && jour < propreJusqua) {
+          coefficient *= valeur;
+          fiabilite = Math.min(fiabilite, Fiabilite.HAUTE);
+        }
+      }
+    }
+    if (depart < propreDepuis) {
+      fiabilite = Fiabilite.ESTIMEE;
+    }
+    return [coefficient, REGLE_REGIME_SPECIAL, fiabilite];
   }
 
   _fonctionPublique(anneeLiquidation, depart, jusqua, mensuel2019) {

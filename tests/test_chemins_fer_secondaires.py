@@ -4,7 +4,8 @@ Proposés le 24 novembre 2026, posés le 5 décembre 2026 avec le premier lot de
 l'intégration : le routage, les deux catégories, le salaire moyen des trois dernières
 années et ses coefficients, l'année de stage ; le minimum de l'article 17 bis et
 l'écrêtement avec le deuxième lot, la majoration pour enfants avec le troisième. La
-limite d'âge vient avec son lot. Chaque valeur
+limite d'âge vient avec son lot, la revalorisation propre de la caisse avec le sien.
+Chaque valeur
 attendue est calculée à la main depuis le texte cité ; aucune ne vient du moteur.
 
 Les montants sont en euros courants de la date d'effet, par an ; les francs se
@@ -14,7 +15,9 @@ salaires nominaux, pour que le salaire moyen se calcule sans série macro.
 from __future__ import annotations
 
 import csv
+import datetime
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -22,7 +25,7 @@ from retraite_notionnelle.calendrier import DateMois
 from retraite_notionnelle.config import Parametres
 from retraite_notionnelle.types_du_pont.carriere import AnneeCarriere
 
-from facade import Carriere, Simulateur, departs, limite_age
+from facade import Carriere, PensionServie, Simulateur, departs, limite_age
 
 RACINE = Path(__file__).resolve().parents[1]
 LEGISLATION = RACINE / "data" / "reference" / "legislation"
@@ -472,3 +475,103 @@ def test_la_limite_suit_les_quinze_ans_de_service_actif_et_non_le_dernier_emploi
     sedentaire_puis_actif = _mixte(1900, ((SEDENTAIRE, 1930, 1951), (ACTIF, 1952, 1966)), 66.0)
     radiation = limite_age.radiation(moteur, sedentaire_puis_actif)
     assert (radiation.limite, radiation.date) == (65.0, DateMois(1965, 2))
+
+
+# -- la revalorisation propre de la caisse, de 1956 au 1er octobre 1992 ------------
+
+def _servie(simulateur, depart, jusqu_a):
+    """Le coefficient qui porte une pension du régime de `depart` à `jusqu_a`."""
+    pension = SimpleNamespace(regime="chemins_fer_secondaires", type_calcul="annuites")
+    coefficient, _, _ = PensionServie(simulateur).coefficient(
+        pension, depart.year, depart, jusqu_a, None)
+    return coefficient
+
+
+#: Les coefficients des arrêtés de révision, de 1981 au 1er juillet 1992 (arrêtés
+#: du 22 avril 1981 au 23 mars 1992, fiche revalorisation_chemins_fer_secondaires).
+DE_1981_A_1992 = (1.148, 1.153, 1.112, 1.0375, 1.0375, 1.036, 1.022, 1.020, 1.005,
+                  1.017, 1.011, 1.026, 1.013, 1.013, 1.012, 1.0215, 1.013, 1.017,
+                  1.008, 1.010, 1.018)
+
+
+def test_la_pension_de_1980_suit_les_arretes_de_la_caisse_jusqu_en_1992(simulateur):
+    """Les arrêtés de révision : « les pensions liquidées avec entrée en
+    jouissance antérieure au 1er janvier [de l'année] sont revisées à partir de
+    cette date en multipliant leur montant par le coefficient » de l'année, 1,148
+    en 1981, 1,153 en 1982, 1,112 en 1983 ; depuis 1984, deux fractions par an
+    (arrêté du 30 décembre 1983 et suivants). Une pension entrée en jouissance le
+    1er février 1980 les reçoit toutes jusqu'au 1er juillet 1992 : 2,0547 fois
+    son montant, et non les 2,0103 que la série du régime général lui donnait
+    (le 1,064 du 1er juillet 1980 compris)."""
+    attendu = 1.0
+    for coefficient in DE_1981_A_1992:
+        attendu *= coefficient
+    assert _servie(simulateur, datetime.date(1980, 2, 1), datetime.date(1992, 9, 30)) \
+        == pytest.approx(attendu, rel=1e-12)
+
+
+def test_la_pension_entree_en_jouissance_le_1er_janvier_ne_recoit_pas_le_rapport_du_jour(
+        simulateur):
+    """Arrêté du 12 avril 1976, article 3 : seules les pensions « avec
+    entrée en jouissance antérieure au 1er janvier 1976 » sont revisées à cette
+    date. Celle du 1er décembre 1975 reçoit 1,197 ; celle du 1er janvier 1976,
+    rien en 1976."""
+    fin = datetime.date(1976, 12, 31)
+    assert _servie(simulateur, datetime.date(1975, 12, 1), fin) == pytest.approx(1.197)
+    assert _servie(simulateur, datetime.date(1976, 1, 1), fin) == pytest.approx(1.0)
+
+
+def test_aucune_revalorisation_avant_la_revision_de_1956(simulateur):
+    """Arrêté du 11 avril 1957, articles 2 et 4 : le rapport de 1954 sur 1953
+    (1,05) est dans les coefficients de la nouvelle liquidation, et la première
+    révision est celle du 1er janvier 1956, par le rapport de 1955 sur 1954 (1,10). La pension entrée en jouissance en juin 1954 ne
+    reçoit pas le 1,09 du régime général du 1er avril 1955."""
+    depart = datetime.date(1954, 6, 1)
+    assert _servie(simulateur, depart, datetime.date(1955, 12, 31)) == pytest.approx(1.0)
+    assert _servie(simulateur, depart, datetime.date(1956, 12, 31)) == pytest.approx(1.10)
+
+
+def test_depuis_octobre_1992_la_pension_suit_le_regime_general(simulateur):
+    """Code de la sécurité sociale, L. 715-1 et D. 715-1 : la Cnav gère la caisse
+    depuis le 1er octobre 1992, et revalorise ses pensions comme celles du régime
+    général. De la fin de septembre 1992 à la fin de 1993, la pension de 1980
+    reçoit les seuls coefficients du régime général de 1993."""
+    with open(LEGISLATION / "revalorisation_pensions.csv", encoding="utf-8") as flux:
+        lignes = csv.DictReader(l for l in flux if not l.startswith("#"))
+        de_1993 = [float(l["coefficient"]) for l in lignes
+                   if l["date_effet"].startswith("1993-")]
+    attendu = 1.0
+    for coefficient in de_1993:
+        attendu *= coefficient
+    depart = datetime.date(1980, 2, 1)
+    assert _servie(simulateur, depart, datetime.date(1993, 12, 31)) \
+        / _servie(simulateur, depart, datetime.date(1992, 9, 30)) \
+        == pytest.approx(attendu, rel=1e-12)
+
+
+def test_l_entree_en_cours_d_annee_ne_recoit_que_les_fractions_qui_la_suivent(simulateur):
+    """Arrêtés du 20 février et du 3 octobre 1986 : 1,020 au 1er janvier, 1,005 au
+    1er octobre, pour les pensions entrées en jouissance avant chaque date. Entrée
+    le 1er avril 1986 : 1,005 seul en 1986 ; le 1er octobre 1986 : rien."""
+    fin = datetime.date(1986, 12, 31)
+    assert _servie(simulateur, datetime.date(1986, 4, 1), fin) == pytest.approx(1.005)
+    assert _servie(simulateur, datetime.date(1986, 10, 1), fin) == pytest.approx(1.0)
+
+
+def test_la_pension_prise_avant_1954_ne_recoit_rien_en_1955(simulateur):
+    """La pension concédée avant 1954 est liquidée de nouveau au 1er janvier 1954
+    (décret n° 55-1513), puis revisée au 1er janvier 1956 par 1,10 (arrêté du
+    11 avril 1957, article 4) : entrée le 1er décembre 1953, elle vaut 1,10 fois
+    son montant fin 1956, et ne reçoit ni le 1,09 d'avril 1955 ni le 1,085
+    d'avril 1956 du régime général."""
+    assert _servie(simulateur, datetime.date(1953, 12, 1), datetime.date(1956, 12, 31)) \
+        == pytest.approx(1.10)
+
+
+def test_depuis_octobre_1992_la_revalorisation_du_jour_d_effet_n_est_pas_servie(simulateur):
+    """L. 715-1 : la Cnav sert les pensions de la caisse « dans les mêmes
+    conditions » que celles du régime général, dont la revalorisation ne vaut
+    que pour les pensions ayant pris effet avant sa date. Entrée le 1er janvier
+    1993 : rien du 1,013 de ce jour."""
+    assert _servie(simulateur, datetime.date(1993, 1, 1), datetime.date(1993, 6, 30)) \
+        == pytest.approx(1.0)

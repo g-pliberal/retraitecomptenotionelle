@@ -1347,35 +1347,18 @@ versions:
   exemples: aucun trouvé
   exemples_cherches: l'index LEGI, le 24 novembre 2026
 approximations:
-- version: [revision_de_1956, revision_de_1957, revision_de_1958, revision_de_1959, revision_de_1960,
-    revision_de_1961, revision_de_1962, revision_de_1963, revision_de_1964, revision_de_1965,
-    revision_de_1966, revision_de_1967, revision_de_1968, revision_de_1969, revision_de_1970,
-    revision_de_1971, revision_de_1972, revision_de_1973, revision_de_1974, revision_de_1975,
-    revision_de_1976, revision_de_1977, revision_de_1978, revision_de_1979, revision_de_1980,
-    revision_de_1981, revision_de_1982, revision_de_1983, revision_de_1984, revision_de_1985,
-    revision_de_1986, revision_de_1987]
-  ecart: >-
-    le modèle revalorise la pension du régime par la série du régime général
-    (revalorisation_pensions.csv) ; la caisse a ses propres rapports et coefficients
-  effet: >-
-    mesuré le 29 novembre 2026 (cas_chiffres.py, section 6), sur les coefficients lus :
-    la caisse revalorise de 0,76 % de plus que le régime général en 1968, 1,95 % de
-    moins en 1969, 1,31 % et 0,61 % de plus en 1981 et 1982, 2,81 % de plus en 1983,
-    3,46 % en 1984, 0,39 % de moins en 1985, 0,69 % de plus en 1986, autant que lui en
-    1987 ; de 1988 à 1992 les coefficients sont ceux du régime général. Le cas B,
-    5 546 € au 1er février 1980, touche au second semestre 1992 11 395 € par les arrêtés
-    de la caisse, 10 479 € par la série du régime général : 8,75 % de plus (6,3 % le 24
-    novembre, 1983 et 1985 présumés)
 - version: [indemnites_d_avant_decembre_1941, indemnite_de_vie_chere_de_1941,
     indemnite_de_vie_chere_de_1943, indemnites_de_mars_1945, indemnite_de_1946,
     indemnite_de_1947, indemnite_de_1948, indemnite_temporaire_de_septembre_1948,
     indemnite_de_1949, indemnite_de_1950, indemnites_de_1951, indemnites_de_1952,
     indemnites_presumees_de_1953, nouvelle_liquidation_de_1954]
   ecart: >-
-    le modèle applique la série du régime général, qui commence en 1949 ; le texte
-    ajoute à la pension liquidée avant 1943 des indemnités de cherté de vie, par barème
-    ou en part de son principal, avec des minimums, puis la liquide de nouveau au 1er
-    janvier 1954 sur des salaires majorés : rien de cela ne s'écrit en coefficient
+    à la pension entrée en jouissance avant 1954, le modèle applique, jusqu'au 31
+    décembre 1953, la série du régime général, qui commence en 1949 ; le texte lui
+    ajoute des indemnités de cherté de vie, par barème ou en part de son principal,
+    avec des minimums, puis la liquide de nouveau au 1er janvier 1954 sur des salaires
+    majorés : rien de cela ne s'écrit en coefficient. Depuis 1956, elle suit les
+    arrêtés de la caisse comme les autres
   effet: non mesuré
 sources:
   lu_le: 2026-11-30
@@ -1424,16 +1407,20 @@ textes_sans_effet:
 effet: >-
   Une pension du régime servie de 1980 à 1992 est, au texte, 8,75 % plus haute que
   la série du régime général ne la fait : 3,5 points tiennent à 1984, 2,8 à 1983.
+  Servie par le moteur depuis le 5 décembre 2026 : une pension entrée en jouissance le
+  1er février 1980 est multipliée par 2,0547 jusqu'au 1er juillet 1992, et non par
+  les 2,0103 de la série du régime général depuis sa date d'effet (2,2 % de plus).
 code:
   moteur: >-
-    approchée : la famille des régimes spéciaux suit la série du régime général
-    (moteur/js/revalorisation.js) ; la proposition du 24 novembre 2026 donne au régime
-    une série à lui jusqu'au 1er octobre 1992, refaite le 29 novembre 2026
-    (propositions/revalorisation_pensions_chemins_fer_secondaires.csv), avec les années
-    lues et, pour les autres, celles du régime général
+    `PensionServie._cheminsDeFerSecondaires` (moteur/js/revalorisation.js) lit les
+    versions de la fiche, que `FichesDatees` charge : depuis le 1er janvier 1954 (la
+    version qui porte `nouvelle_liquidation`), les `coefficients` de chaque version, la
+    date d'entrée en jouissance exclue, et aucun de la série du régime général ;
+    depuis la version ouverte sans coefficient (1er octobre 1992), la série du régime
+    général, la date d'effet exclue comme au régime général. Approchée avant 1954 (approximations)
   javascript: >-
     moteur/js/revalorisation.js : PensionServie, PensionServie.coefficient,
-    REGLE_REGIME_SPECIAL
+    PensionServie._cheminsDeFerSecondaires, REGLE_REGIME_SPECIAL
   parametres: >-
     contenu.parametres de chaque version : indemnite, allocation_exceptionnelle,
     au_plus_du_principal, indemnite_exceptionnelle_francs,
@@ -1444,7 +1431,7 @@ code:
     pension_de, pension_jusqu_a, indemnite_francs, taux_du_principal, minimum_francs ;
     legislation/coefficients_salaires_chemins_fer_secondaires.csv :
     entree_en_jouissance, annee_salaire, coefficient
-  tests: [tests/test_revalorisation.py]
+  tests: [tests/test_chemins_fer_secondaires.py]
 historique:
 - >-
   2026-11-24 — la fiche naît, proposée hors du dépôt : les arrêtés de révision des
@@ -1485,3 +1472,9 @@ historique:
   1951 20 000 F de plus qu'en 1950, et non 10 000 F, et 30 000 F en 1952 (versions
   indemnites_de_1951 et indemnites_de_1952, lues) ; 1953 reste présumé
   (indemnites_presumees_de_1953).
+- >-
+  2026-12-05 — le moteur sert les arrêtés de la caisse de 1956 au 1er octobre 1992,
+  lus dans les versions (`PensionServie._cheminsDeFerSecondaires`), et aucune
+  revalorisation en 1954 ni en 1955 ; l'approximation des versions de 1956 à 1987 est
+  levée. Tests dans
+  tests/test_chemins_fer_secondaires.py.

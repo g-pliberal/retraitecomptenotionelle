@@ -923,7 +923,7 @@ class FichesDatees:
             "decote_crpn", "crpn_pension_des_navigants", "crpn_ouverture_du_droit",
             "crpn_bonification_enfants", "cnavpl_points_d_accouchement",
             "pension_chemins_fer_secondaires", "minimum_pension_chemins_fer_secondaires",
-            "enfants_chemins_fer_secondaires",
+            "enfants_chemins_fer_secondaires", "revalorisation_chemins_fer_secondaires",
             "ravgdt_allocation_viagere", "ravgdt_age_et_reduction",
             "carcdsf_minoration_age_seul", "ravgdt_rente_ou_capital")
 
@@ -956,6 +956,14 @@ class FichesDatees:
                             version["parametres"]["coefficients_des_salaires"] = coefficients
                 if nom == "minimum_pension_chemins_fer_secondaires":
                     _conditions_du_minimum_reconduites(self._fiches[nom])
+                if nom == "revalorisation_chemins_fer_secondaires":
+                    # La nouvelle liquidation de 1954 date ses deux bornes,
+                    # que le paquet porte en texte.
+                    for version in self._fiches[nom]["versions"]:
+                        liquidation = version["parametres"].get("nouvelle_liquidation")
+                        if liquidation:
+                            version["parametres"]["nouvelle_liquidation"] = {
+                                cle: str(jour) for cle, jour in liquidation.items()}
                 if nom in ("crpn_majoration_temporaire", "decote_crpn",
                            "crpn_pension_des_navigants", "crpn_ouverture_du_droit"):
                     # Les annuités de l'ouverture, l'âge, les annuités et la
