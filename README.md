@@ -183,8 +183,8 @@ de référence s'exécutent **dans votre navigateur**. Aucune donnée saisie ne
 quitte votre machine, puisqu'il n'y a pas de serveur de calcul. Lire une page transfère son
 texte et de quoi l'animer : <!--chiffre:poids_comprime(moteur/style.css + moteur/js/routeur.js + moteur/js/adresses.js + moteur/js/cles.js + moteur/js/gabarit.js + moteur/js/format.js + moteur/js/calendrier.js + index.html)-->169<!--/--> Ko compressés
 (<!--chiffre:poids(moteur/style.css + moteur/js/routeur.js + moteur/js/adresses.js + moteur/js/cles.js + moteur/js/gabarit.js + moteur/js/format.js + moteur/js/calendrier.js + index.html)-->549<!--/--> Ko bruts) pour l'accueil. Le premier calcul y ajoute
-le moteur, <!--chiffre:poids_comprime(moteur/js/*.js + moteur/js/droit/*.js - moteur/js/routeur.js - moteur/js/adresses.js - moteur/js/cles.js - moteur/js/gabarit.js - moteur/js/format.js - moteur/js/calendrier.js - moteur/js/lecture-pdf.js - moteur/js/releve-lu.js)-->1087<!--/--> Ko compressés, et le paquet
-de données, <!--chiffre:poids_comprime(moteur/donnees.json)-->751<!--/--> Ko compressés (<!--chiffre:poids(moteur/donnees.json)-->4 912<!--/--> Ko bruts) ; le tout prend quelques dixièmes
+le moteur, <!--chiffre:poids_comprime(moteur/js/*.js + moteur/js/droit/*.js - moteur/js/routeur.js - moteur/js/adresses.js - moteur/js/cles.js - moteur/js/gabarit.js - moteur/js/format.js - moteur/js/calendrier.js - moteur/js/lecture-pdf.js - moteur/js/releve-lu.js)-->1107<!--/--> Ko compressés, et le paquet
+de données, <!--chiffre:poids_comprime(moteur/donnees.json)-->762<!--/--> Ko compressés (<!--chiffre:poids(moteur/donnees.json)-->4 992<!--/--> Ko bruts) ; le tout prend quelques dixièmes
 de seconde, et les chargements suivants sont immédiats.
 
 Neuf pages, en deux voix. Celles de l'électeur d'abord : **Programme**,
@@ -229,7 +229,7 @@ Chaque page est écrite toute faite, et ne charge qu'au premier calcul
 `moteur/js/`, le moteur qui calcule, en JavaScript et sans aucune bibliothèque,
 ce qui dépend de ce que le lecteur saisit — sa carrière, ses droits et sa
 pension —, et `moteur/donnees.json`
-(<!--chiffre:poids(moteur/donnees.json)-->4 912<!--/--> Ko — les séries, les
+(<!--chiffre:poids(moteur/donnees.json)-->4 992<!--/--> Ko — les séries, les
 tables de mortalité observées de 1899 à 2024, la pyramide des âges de 1962 à
 2070, les <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=modelise|partiel)-->88<!--/--> fiches de régime, et ce que le Python a calculé une fois pour toutes
 sous les réglages de référence : le coût et les carrières types, que les pages
@@ -254,7 +254,7 @@ Il est traité de front : **le JavaScript de `moteur/js/` fait foi**, et
 Le moteur Python, qui garde ses jumeaux jusqu'à leur retrait, refait chaque
 simulation et doit la retrouver au bit près (`tests/test_pont.py`) ;
 `node --test` rejoue les simulations côté JavaScript et les compare valeur par valeur —
-<!--chiffre:portage(valeurs)-->190 607<!--/--> nombres,
+<!--chiffre:portage(valeurs)-->190 622<!--/--> nombres,
 dont <!--chiffre:portage(identiques)-->100,0<!--/--> % identiques
 au bit près, l'écart relatif maximal étant de <!--chiffre:portage(pire)-->0,0<!--/--> · 10⁻¹⁵ (un *ulp*, la précision d'un flottant, vaut 2 · 10⁻¹⁶). Les
 deux moteurs ne diffèrent plus d'un *ulp* : le JavaScript calcule
@@ -397,7 +397,7 @@ print(simulateur.simuler(carriere).tableau())
 | Droits acquis respectés à la bascule | Conversion à l'âge de référence par défaut — le seul endroit où l'âge de départ pèse sur les droits d'avant la bascule, donc ce qui empêche de gagner à partir tôt. La référence étant désormais <!--chiffre:mesure(parametre?nom=age_reference_fixe)-->65<!--/--> ans, un départ à cet âge ne perd plus rien et seul un départ plus précoce paie ; l'âge de départ effectif reste offert en variante, et la cascade de calcul est affichée |
 | Statuts comparables au même étalon | Les fiches publiques ne portent que la retenue de l'agent ; elle est alignée sur l'effort contributif total du privé, sans quoi on compare un demi-effort à un effort entier |
 | Part salariale et part patronale distinguées, pour tous | `part_salariale` dans chaque fiche de salariés — <!--chiffre:valeur(data/reference/regimes/regime_general.yaml:cotisation.du=2023-01-01.part_salariale*100)-->44,66<!--/--> % au régime général depuis 2023, <!--chiffre:valeur(data/reference/regimes/agirc_arrco.yaml:cotisation.du=2024-01-01;assiette=tranche_1.part_salariale*100)-->40<!--/--> % à l'Agirc-Arrco, au centième de point près —, et `sans_employeur` sur les statuts qui cotisent seuls |
-| Part employeur du public, quand elle est publiée | <!--chiffre:distinctes(data/reference/legislation/contribution_employeur_public.csv:regime)-->10<!--/--> régimes : taux implicite de l'État 1995-2005, taux appelé par le CAS « Pensions » 2006-2026, CNRACL depuis 1948, SNCF 1992-2018, RATP 2007-2025, IEG 2005-2020, mines depuis 1984, Opéra de Paris et Comédie-Française depuis 1992, FSPOEIE depuis 1983 — portés au compte par les scénarios 4 et 5, celui de l'État pour la seule part que la Cour des comptes rattache à la retraite, et le modèle dit sur combien d'années il a dû s'en passer |
+| Part employeur du public, quand elle est publiée | <!--chiffre:distinctes(data/reference/legislation/contribution_employeur_public.csv:regime)-->11<!--/--> régimes : taux implicite de l'État 1995-2005, taux appelé par le CAS « Pensions » 2006-2026, CNRACL depuis 1948, SNCF 1992-2018, RATP 2007-2025, IEG 2005-2020, mines depuis 1984, Opéra de Paris et Comédie-Française depuis 1992, FSPOEIE depuis 1983 — portés au compte par les scénarios 4 et 5, celui de l'État pour la seule part que la Cour des comptes rattache à la retraite, et le modèle dit sur combien d'années il a dû s'en passer |
 | Capitalisation hors comparaison | Le RAFP et les assurances sociales de 1930 sont PROVISIONNÉS : leur rente sort d'un placement, non de la cotisation des actifs. Une réforme de la répartition ne les atteint pas — ils sont donc retirés des **six** totaux et servis à l'identique, à leur propre barème, affichés à côté |
 | Le mois, là où le droit le date | Date de liquidation, année d'entrée et année de départ portées au compte au prorata de leurs mois, trimestres bornés aux trimestres civils écoulés, diviseur lu à l'âge exact, circulaire de revalorisation en vigueur à la date, générations que la loi coupe au 1<sup>er</sup> juillet 1951 et au 1<sup>er</sup> septembre 1961. Le pas du moteur reste l'année, parce que les séries le sont — voir [« Le mois, là où le droit le date »](docs/archives/limites.md#le-mois-là-où-le-droit-le-date) |
 | Trimestres acquis par le revenu, pas par le temps | <!--chiffre:cellule(data/reference/legislation/validation_trimestres.csv:heures?annee=2014)-->150<!--/--> SMIC horaires depuis 2014, <!--chiffre:cellule(data/reference/legislation/validation_trimestres.csv:heures?annee=1972)-->200<!--/--> avant : un temps très partiel valide moins de quatre trimestres |
@@ -705,7 +705,7 @@ de cette fonctionnaire au système actuel serait de <!--chiffre:mesure(ecart?exe
 scénario 4, et non de <!--chiffre:mesure(ecart?exemple=fonctionnaire&scenario=4)-->−3,4<!--/--> %. `docs/limites.md` dit le reste, sous « La part
 patronale du public, et ce qu'on n'en sait pas ».
 
-Quatre limites à connaître. Pour le public, la série couvre <!--chiffre:distinctes(data/reference/legislation/contribution_employeur_public.csv:regime)-->10<!--/--> régimes :
+Quatre limites à connaître. Pour le public, la série couvre <!--chiffre:distinctes(data/reference/legislation/contribution_employeur_public.csv:regime)-->11<!--/--> régimes :
 six autres — marins, CRPCEN, Banque de France, port de Strasbourg, SEITA,
 chemins de fer secondaires —, et le FSPOEIE avant 1983, voient leur part
 patronale **estimée** par l'effort d'un salarié du privé, et le modèle affiche
