@@ -492,13 +492,18 @@ export function prestationDuRegimeFerme(moteur, demande, saisie, carriere, ouver
     const maintenue = saisie.avecLignes(lignes.map((ligne) => new AnneeCarriere({
       ...ligne, revenu_retabli: 0.0, au_regime_ferme: true,
     }))).liquideeAu(fin);
-    const regime = liquider(demandeDeDepart(maintenue, "fictive"), new Etat(maintenue),
-      contexte.neutralisant("decote_surcote"));
-    const reconstituee = saisie.avecLignes(lignes.map((ligne) => new AnneeCarriere({
-      ...ligne, revenu_retabli: 0.0,
-    }))).liquideeAu(fin);
-    const droitCommun = liquider(demandeDeDepart(reconstituee, "fictive"),
-      new Etat(reconstituee), contexte.neutralisant("decote_surcote", "avantages_non_contributifs"));
+    const { regime, droitCommun } = lesDeuxLiquidationsDuRegimeFerme(moteur, contexte,
+      maintenue, () => ({
+        regime: liquider(demandeDeDepart(maintenue, "fictive"), new Etat(maintenue),
+          contexte.neutralisant("decote_surcote")),
+        droitCommun: (() => {
+          const reconstituee = saisie.avecLignes(lignes.map((ligne) => new AnneeCarriere({
+            ...ligne, revenu_retabli: 0.0,
+          }))).liquideeAu(fin);
+          return liquider(demandeDeDepart(reconstituee, "fictive"), new Etat(reconstituee),
+            contexte.neutralisant("decote_surcote", "avantages_non_contributifs"));
+        })(),
+      }));
     const pension = regime.regimes.find((p) => p.regime === code);
     if (pension === undefined) {
       continue;
@@ -529,6 +534,30 @@ export function prestationDuRegimeFerme(moteur, demande, saisie, carriere, ouver
     };
   }
   return null;
+}
+
+/** Les deux liquidations fictives du régime fermé, déjà faites, par moteur. */
+const LIQUIDATIONS_DU_REGIME_FERME = new WeakMap();
+
+/**
+ * Les deux liquidations fictives de `prestationDuRegimeFerme` ne dépendent
+ * que des années du régime fermé, de la personne et des neutralisations : la
+ * liquidation du départ et celles que la cascade refait pour mesurer ses
+ * avantages les retrouvent ici au lieu de les recalculer, et le budget de
+ * calcul (docs/architecture.md, § 7.8) n'en paie qu'une fois chacune.
+ */
+function lesDeuxLiquidationsDuRegimeFerme(moteur, contexte, maintenue, calculer) {
+  let deja = LIQUIDATIONS_DU_REGIME_FERME.get(moteur);
+  if (deja === undefined || deja.size > 64) {
+    deja = new Map();
+    LIQUIDATIONS_DU_REGIME_FERME.set(moteur, deja);
+  }
+  const cle = JSON.stringify([[...contexte.neutralisations].sort(), contexte.observation,
+    contexte.hypothese, maintenue]);
+  if (!deja.has(cle)) {
+    deja.set(cle, calculer());
+  }
+  return deja.get(cle);
 }
 
 /**

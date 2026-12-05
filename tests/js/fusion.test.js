@@ -114,6 +114,16 @@ const proche = (obtenu, attendu, quoi) => assert.ok(
 
 const sous = (critere, champs = {}) => ({ ...REGLE_FUSION_DEFAUT, critere_taux: critere, ...champs });
 
+/** La règle par défaut, sans l'âge d'ouverture plancher de la proposition. */
+const SANS_PLANCHER = { ...REGLE_FUSION_DEFAUT, age_ouverture_au_moins: null };
+
+test("l'âge d'ouverture du régime unique ne descend pas sous le plancher de la proposition, 65 ans", () => {
+  // c4a5b78 : la règle de fusion l'écrit à part (age_ouverture_au_moins).
+  const fusionne = fusionner(CATALOGUE, 2030);
+  assert.equal(fusionne.age_ouverture, 65.0);
+  assert.equal(fusionne.origines.age_ouverture, "regle_de_fusion");
+});
+
 test("le régime des chemins de fer secondaires, sans cotisant depuis la limite d'âge de son dernier agent, n'entre pas dans la fusion", () => {
   // Fermé aux embauchés depuis le 1er octobre 1954 (décret n° 54-953, article
   // 4), il garde ses lignes ouvertes pour ses agents : ses 180 trimestres et
@@ -131,7 +141,8 @@ test("le régime des chemins de fer secondaires, sans cotisant depuis la limite 
 });
 
 test("le régime unique retient, par paramètre, le plus défavorable des régimes vivants en répartition", () => {
-  const fusionne = fusionner(CATALOGUE, 2030);
+  // Sans le plancher de la proposition (65 ans), que le test suivant vérifie.
+  const fusionne = fusionner(CATALOGUE, 2030, SANS_PLANCHER);
   assert.equal(fusionne.annee_bascule, 2030);
   assert.equal(fusionne.age_ouverture, 64.0);
   assert.equal(fusionne.origines.age_ouverture, "independants");
@@ -158,7 +169,8 @@ test("le taux par défaut somme ceux du statut pivot, la complémentaire à sa t
 });
 
 test("« le plus élevé » retient le taux de la caisse la plus chère, à la répartition moyenne", () => {
-  const fusionne = fusionner(CATALOGUE, 2030, sous(CritereTaux.LE_PLUS_ELEVE));
+  const fusionne = fusionner(CATALOGUE, 2030, sous(CritereTaux.LE_PLUS_ELEVE,
+    { age_ouverture_au_moins: null }));
   assert.equal(fusionne.taux_cotisation_retraite, 0.80);
   assert.equal(fusionne.origines.taux_cotisation_retraite, "fonction_publique");
   // Cinq périodes fusionnées : (0,4 + 0,4 + 0,4 + 0,1 + 1) / 5 = 0,46 au salarié.
