@@ -95,8 +95,13 @@ liquidation:
     decote_par_trimestre: 0.0125
     surcote_par_trimestre: null
     abattement_points: minoration_racl_2014_2024
+    age_sans_coefficient_de_l_inapte: age_legal_par_generation
     avantages_non_contributifs: [reversion]
     notes: >-
+      L'INAPTE : article 21, a), même rédaction : taux plein « à partir de
+      l'âge prévu à l'article L. 161-17-2 du code de la sécurité sociale,
+      lorsque l'adhérent a été reconnu inapte au travail par le régime
+      général des travailleurs salariés » ; l'âge légal de la génération.
       MINORATION DE L'IRCEC, et non celle du régime de base : règlement
       du RACL, art. 21, dans la rédaction de l'arrêté du 21 novembre
       2013 : « 5 % par année manquante entre la date d'effet de la

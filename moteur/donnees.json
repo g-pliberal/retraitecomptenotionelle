@@ -194068,6 +194068,7 @@ null
 "abattement_points":"ircec_age_seul",
 "age_ouverture":62.0,
 "age_ouverture_par_generation":true,
+"age_sans_coefficient_de_l_inapte":"age_legal_par_generation",
 "age_surcote_regimes_speciaux":false,
 "age_surcote_table":null,
 "age_table":null,
@@ -219533,6 +219534,7 @@ null
 "perte_au_remariage":["mariage"],
 "remariage":"fin du service ; le droit revient à la dissolution de la nouvelle union, sauf s'il est déjà ouvert à un autre ayant cause",
 "retroactivite_au_deces":"demande du conjoint d'un allocataire dans l'année du décès",
+"rien_apres_un_capital":true,
 "seuil_de_la_rente_de_sept_a_quinze_ans_points":150
 },
 "texte":"LEGIARTI000006787914"
@@ -219554,6 +219556,7 @@ null
 "part_des_points_du_conjoint":0.5,
 "perte_au_remariage":["mariage"],
 "remariage":"fin du service ; le droit revient à la dissolution de la nouvelle union",
+"rien_apres_un_capital":true,
 "seuil_de_la_rente_de_sept_a_quinze_ans_points":150
 },
 "texte":"LEGIARTI000037438992"

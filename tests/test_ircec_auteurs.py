@@ -277,6 +277,36 @@ def test_avant_2014_l_inapte_part_sans_coefficient_a_soixante_ans(simulateur, st
     assert _coefficient(pensions[regime]) == 1.0
 
 
+# --- L'inapte du RACL, de 2014 à mai 2025 -------------------------------------
+#
+# Règlement du RACL, article 21, a), rédaction de l'arrêté du 21 novembre 2013
+# (JORFARTI000028254004) : « A taux plein sans application de coefficient de
+# minoration : […] à partir de l'âge prévu à l'article L. 161-17-2 du code de la
+# sécurité sociale, lorsque l'adhérent a été reconnu inapte au travail par le
+# régime général des travailleurs salariés. » L'âge légal de la génération :
+# 62 ans pour 1955, 61 ans et 2 mois pour 1953.
+
+@pytest.mark.parametrize("naissance,age", [(1955, 62.0), (1953, 61.5)])
+def test_de_2014_a_2025_l_inapte_du_racl_part_sans_coefficient_a_l_age_legal(
+        simulateur, naissance, age):
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=naissance, sexe="H",
+        metiers=[Metier(affiliation="auteur_lyrique", age_debut=25.0, niveau_salaire=1.0)],
+        age_liquidation=age, macro=simulateur.macro,
+        invalidite={"pension": None, "inaptitude": True, "radiation": None},
+    )
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    pensions = {p.regime: p for p in resultat.pensions_par_regime}
+    assert _coefficient(pensions["ircec_racl"]) == 1.0
+
+
+def test_de_2014_a_2025_le_racl_minore_qui_n_est_pas_inapte(simulateur):
+    """Le même départ à 62 ans sans inaptitude : 5 % par année manquante
+    jusqu'à soixante-sept ans, 25 %."""
+    _, pensions = _calculer(simulateur, "auteur_lyrique", 1955, 25.0, 62.0)
+    assert _coefficient(pensions["ircec_racl"]) == pytest.approx(0.75)
+
+
 # --- Le seuil d'affiliation du RAAP, depuis les revenus de 2016 --------------
 #
 # Décret n° 62-420, article 2, I (décret n° 2015-1877, en vigueur au 1er janvier

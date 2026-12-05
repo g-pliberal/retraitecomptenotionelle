@@ -127,11 +127,13 @@ code:
     `abattement_points: ircec_age_seul` est le RACL de 2014 à 2024 : 5 % par année manquante,
     et seul l'âge ouvre le taux plein ; les générations d'avant 1955 ont l'annexe de
     l'arrêté du 21 novembre 2013, 6 % par année avant soixante-cinq ans jusqu'en 1952 et
-    son tableau pour 1953 et 1954 (`liquider._MINORATION_RACL_2014`).
+    son tableau pour 1953 et 1954 (`liquider._MINORATION_RACL_2014`). L'inapte reconnu
+    par le régime général part sans coefficient dès l'âge légal de sa génération
+    (`age_sans_coefficient_de_l_inapte: age_legal_par_generation`, article 21, a).
   javascript: >-
     moteur/js/droit/liquider.js : abattementPoints, abattementIrcec,
-    MINORATION_RACL_2014 ; moteur/js/droit/ouvrir.js : ageTauxPlein ;
+    MINORATION_RACL_2014, inapteSansCoefficient ; moteur/js/droit/ouvrir.js : ageTauxPlein ;
     moteur/js/droit/commun.js : periodeDeLiquidation
   parametres: >-
-    regimes/ircec_racl.yaml : age_taux_plein, du
-  tests: [tests/test_simulateur.py, tests/test_coupures_au_mois.py]
+    regimes/ircec_racl.yaml : age_taux_plein, age_sans_coefficient_de_l_inapte, du
+  tests: [tests/test_simulateur.py, tests/test_coupures_au_mois.py, tests/test_ircec_auteurs.py]
