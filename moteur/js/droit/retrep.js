@@ -63,7 +63,13 @@
  * régime général » la comprennent, le « toutefois » ne borne que la durée
  * (lecture déclarée, lot du 4 décembre, Q75 ; `majorationDuRegimeGeneral`).
  * Servi, l'avantage est revalorisé comme les pensions qu'il remplace, chacune
- * selon son régime (lecture déclarée, Q76 ; `revaloriser`).
+ * selon son régime (lecture déclarée, Q76 ; `revaloriser`). Le maître dont
+ * le contrat est résilié pour invalidité depuis le 1er septembre 2005 est
+ * présumé inapte pour la pension du régime général qui prend effet après la
+ * lettre ministérielle du 29 avril 2013 (circulaire Cnav n° 2025-9, point
+ * 3.2 ; lecture déclarée, Q23 ; `invalidite.inaptePresume`) : son avantage
+ * cesse à l'âge de l'inapte, et ses trimestres à échoir, comptés au jour où
+ * il se liquide, s'arrêtent à cet âge quand ce jour suit la lettre.
  *
  * Ce que ce module ne lit pas encore : les services d'instituteur titulaire du
  * public et ceux du premier degré hors échelle qui complètent les quinze ans
@@ -71,9 +77,7 @@
  * mois sur l'indice du traitement de l'invalide, sa rente viagère et sa
  * majoration pour tierce personne au-delà de l'avantage, celles du maître qui
  * n'en a pas (R. 914-133, R. 914-134 et R. 914-136), les
- * trimestres à échoir dans les complémentaires, l'inaptitude de
- * plein droit du titulaire d'un avantage servi pour invalidité (lettre
- * ministérielle du 29 avril 2013), la majoration de D. 351-1-4,
+ * trimestres à échoir dans les complémentaires, la majoration de D. 351-1-4,
  * la réversion de 1981 à 2006, la durée limitée aux seuls services quand la
  * carrière en compte d'autres, et les lettres ministérielles qui neutralisent
  * la pension du régime général servie ensuite.
@@ -84,7 +88,7 @@ import {
   MAJORATION_ENFANTS,
 } from "./commun.js";
 import { AnneeCarriere } from "../carriere.js";
-import { DateMois } from "../calendrier.js";
+import { DateMois, premierMoisDepuis } from "../calendrier.js";
 import * as liquidation from "./liquidation.js";
 import * as compter from "./compter.js";
 import * as liquider from "./liquider.js";
@@ -543,8 +547,12 @@ function premierJour(date) {
  * L'âge où le régime général sert le taux plein à l'inapte et à l'ex-invalide
  * (L. 351-8, 2° ; fiche `inaptitude_au_travail`), lu dans la version de la
  * date où il le servirait ; null quand le maître n'est ni l'un ni l'autre.
+ * Le maître dont le contrat est résilié pour invalidité est présumé inapte
+ * pour les pensions qui prennent effet après la lettre du 29 avril 2013
+ * (`invalidite.inaptePresume`, lot du 4 décembre, Q23) ; `juge`, quand il est
+ * dit, est le jour où la présomption s'apprécie, sinon celui de la pension.
  */
-function ageDeLInapte(moteur, carriere) {
+function ageDeLInapte(moteur, carriere, juge = null) {
   if (!moteur.invalidites.regimes("inaptitude").has(REGIME_GENERAL)) {
     return null;
   }
@@ -560,15 +568,27 @@ function ageDeLInapte(moteur, carriere) {
     if (lue === null) {
       return null;
     }
-    const suivant = Math.max(carriere.age_liquidation,
+    let suivant = Math.max(carriere.age_liquidation,
       invalidite.ageDeLaFiche(moteur, carriere, lue.parametres.age));
+    // Présumé, au plus tôt au premier mois qui suit la lettre ; le test
+    // final tranche, dans la version où l'âge se fixe.
+    const depuis = lue.parametres.inapte_presume?.[REGIME_GENERAL]?.depuis;
+    if (!invalidite.reconnuInapte(carriere, lue) && depuis !== undefined
+        && carriere.radiationPourInvalidite !== null
+        && carriere.radiationPourInvalidite !== undefined) {
+      suivant = Math.max(suivant, carriere.ageAu(premierMoisDepuis(String(depuis))));
+    }
     if (age !== null && Math.abs(suivant - age) <= EPSILON) {
       break;
     }
     age = suivant;
     jour = premierJour(carriere.dateDeLAge(age));
   }
-  return lue !== null && invalidite.reconnuInapte(carriere, lue) ? age : null;
+  if (lue === null) {
+    return null;
+  }
+  return invalidite.reconnuInapte(carriere, lue)
+    || invalidite.inaptePresume(carriere, lue, REGIME_GENERAL, juge ?? jour) ? age : null;
 }
 
 /**
@@ -578,16 +598,21 @@ function ageDeLInapte(moteur, carriere) {
  * l'ex-invalide en est un, « à quelque titre que ce soit » (circulaire Cnav
  * 36/87) : la décote y est nulle.
  */
-function ageDeLaFin(moteur, carriere, trimestres, requis, minoration) {
+function ageDeLaFin(moteur, carriere, trimestres, requis, minoration, juge = null) {
   const periode = periodeDeLiquidation(moteur.catalogue.obtenir(REGIME_GENERAL),
     carriere.dateLiquidation);
   const [coefficient, ageAnnulation] = liquider.decoteOpposable(
     moteur, periode, carriere, carriere.anneeLiquidation);
-  const inapte = ageDeLInapte(moteur, carriere);
+  const inapte = ageDeLInapte(moteur, carriere, juge);
   // La décote « applicable à leur pension de vieillesse du régime général »
   // (R. 914-127) ne se lit qu'à l'âge où ce régime liquide : le maître de
   // l'échelle qui part avant ne cesse pas d'être servi plus tôt.
-  const debut = Math.max(carriere.age_liquidation, ouvrir.ageOuverture(moteur, periode, carriere));
+  let debut = Math.max(carriere.age_liquidation, ouvrir.ageOuverture(moteur, periode, carriere));
+  // L'inapte part à son âge, que l'âge d'ouverture lu au départ ne dit pas :
+  // soixante-deux ans depuis le 1er septembre 2023 (L. 351-1-5).
+  if (inapte !== null) {
+    debut = Math.min(debut, Math.max(carriere.age_liquidation, inapte));
+  }
   if (!coefficient || ageAnnulation === null || ageAnnulation === undefined) {
     return debut;
   }
@@ -687,11 +712,18 @@ function examinerSansMemoire(moteur, carriere) {
   if (fin.rang <= carriere.dateLiquidation.rang) {
     return null;
   }
+  // Les trimestres à échoir se comptent au jour où l'avantage se liquide :
+  // avant la lettre du 29 avril 2013, sans la présomption d'inaptitude, que
+  // la fin, appréciée au jour de la pension du régime général, lit.
+  const echeance = anticipe(carriere, parametres)
+    ? carriere.dateDeLAge(ageDeLaFin(moteur, carriere, trimestres, requis, minoration,
+      premierJour(carriere.dateLiquidation)))
+    : null;
   return new Avantage({
     version: lue.id, debut: carriere.dateLiquidation, fin, ageFin, minoration,
     proratisation: parametres.trimestres_de_proratisation ?? null, echelle,
-    aEchoir: anticipe(carriere, parametres)
-      ? Math.floor((fin.rang - carriere.dateLiquidation.rang) / 3) : 0,
+    aEchoir: echeance !== null
+      ? Math.floor((echeance.rang - carriere.dateLiquidation.rang) / 3) : 0,
     invalide: bornePourLInvalide(carriere, parametres),
   });
 }

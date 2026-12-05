@@ -642,15 +642,17 @@ def _regime_general(avantage):
 def test_depuis_septembre_2005_l_invalide_compte_les_trimestres_a_echoir(s):
     # Née le 15 janvier 1953, maîtresse depuis ses 25 ans, son contrat
     # résilié pour invalidité à 55 ans : l'avantage part en février 2008 et
-    # court jusqu'à l'âge d'annulation de la décote de sa génération, 66 ans
-    # et 2 mois (L. 351-8, 1° ; mars 2019), soit jusqu'en avril 2019. Ses
+    # se liquide jusqu'à l'âge d'annulation de la décote de sa génération,
+    # 66 ans et 2 mois (L. 351-8, 1° ; mars 2019), soit jusqu'en avril 2019 ;
+    # présumée inapte depuis la lettre du 29 avril 2013, elle a le taux plein
+    # à son âge légal, 61 ans et 2 mois : l'avantage cesse en avril 2014. Ses
     # 120 trimestres (de 25 à 55 ans) gagnent les 44 trimestres entiers des
     # 134 mois à échoir. La liquidation de février 2008 demande 160
     # trimestres (R. 351-6, rédaction de 2003, que la liquidation du dépôt
     # lit à cette date) : 164 en dépassent la durée, et la base du régime
     # général, 50 % du salaire de référence × 120/160, devient × 160/160.
     avantage = _avantage(s.scenario_actuel.calculer(_radiee(s, 1953, 55.0)))
-    assert (avantage.debut, avantage.fin) == (DateMois(2008, 2), DateMois(2019, 4))
+    assert (avantage.debut, avantage.fin) == (DateMois(2008, 2), DateMois(2014, 4))
     acquise, trimestres, echoir, sur, anticipee = _regime_general(avantage)
     assert (trimestres, echoir, sur) == (120, 44, 160)
     assert anticipee == pytest.approx(acquise * 160 / 120, abs=0.01)
@@ -682,9 +684,12 @@ def test_radiee_a_quarante_ans_la_base_presque_triplee(s):
     # Née en janvier 1970, maîtresse depuis ses 25 ans, radiée à 40 ans en
     # février 2010 : 60 trimestres, et 108 à échoir jusqu'à 67 ans (février
     # 2037) ; 168 restent sous la durée de la génération : la base se prend
-    # sur 168 trimestres, 168/60 de celle des trimestres acquis.
+    # sur 168 trimestres, 168/60 de celle des trimestres acquis. Présumée
+    # inapte (lettre du 29 avril 2013), elle a le taux plein à l'âge de
+    # l'inapte, soixante-deux ans depuis le 1er septembre 2023 (L. 351-1-5),
+    # et non à son âge légal de 64 ans : l'avantage cesse en février 2032.
     avantage = _avantage(s.scenario_actuel.calculer(_radiee(s, 1970, 40.0)))
-    assert (avantage.debut, avantage.fin) == (DateMois(2010, 2), DateMois(2037, 2))
+    assert (avantage.debut, avantage.fin) == (DateMois(2010, 2), DateMois(2032, 2))
     acquise, trimestres, echoir, sur, anticipee = _regime_general(avantage)
     assert (trimestres, echoir) == (60, 108)
     assert anticipee == pytest.approx(acquise * 168 / 60, abs=0.01)
@@ -915,13 +920,14 @@ def test_avant_septembre_2005_aucune_rente(s):
 def test_l_attentat_ne_releve_rien_que_la_rente_ne_comble_deja(s):
     # Née en janvier 1955, cadre de 40 à 50 ans à huit fois le salaire de
     # référence, puis maîtresse à 1,3 fois jusqu'à sa radiation à 60 ans, en
-    # février 2015, pour une invalidité de service de 60 % : ses 80 trimestres
-    # et 28 à échoir, sur 166, laissent sa base à 11 278,36 € ; sur la durée
-    # complète, 8 354,34 € × 166 / 80 = 17 335,26 €, et l'avantage d'une durée
-    # complète, avec l'Agirc et l'Arrco, 29 999,41 + 3 510,98 + 1 743,96
-    # + 17 335,26 = 52 589,61 €. L'avantage, 46 532,71 €, et la rente ramenée
-    # sous le traitement, 8 866,24 €, font déjà ce traitement, 55 398,95 € :
-    # rien à relever.
+    # février 2015, pour une invalidité de service de 60 % : présumée inapte
+    # (lettre du 29 avril 2013), elle a le taux plein à 62 ans ; ses 80
+    # trimestres et 8 à échoir, sur 166, laissent sa base à 8 354,34 € × 88
+    # / 80 ; sur la durée complète, 8 354,34 € × 166 / 80 = 17 335,26 €, et
+    # l'avantage d'une durée complète, avec l'Agirc et l'Arrco, 29 999,41
+    # + 3 510,98 + 1 743,96 + 17 335,26 = 52 589,61 €. L'avantage et la rente
+    # ramenée sous le traitement font déjà ce traitement, 55 398,95 € : rien
+    # à relever.
     carriere = Carriere.depuis_parcours(
         annee_naissance=1955, sexe="F",
         metiers=[Metier("salarie_prive_cadre", 40.0, 8.0), Metier(MAITRE, 50.0, 1.3)],
@@ -931,7 +937,7 @@ def test_l_attentat_ne_releve_rien_que_la_rente_ne_comble_deja(s):
     resultat = s.scenario_actuel.calculer(carriere)
     avantage, rente = _avantage(resultat), _rente(resultat)
     acquise, trimestres, echoir, sur, _ = _regime_general(avantage)
-    assert (trimestres, echoir, sur) == (80, 28, 166)
+    assert (trimestres, echoir, sur) == (80, 8, 166)
     complementaires = sum(float(m) for m in re.findall(
         r"(?:agirc|arrco|arrco_tranche_2) ([0-9.]+) €", avantage.detail))
     complete = complementaires + acquise * sur / trimestres
@@ -1124,19 +1130,20 @@ def test_la_majoration_pour_enfant_a_charge_servie_jusqu_a_ses_dix_huit_ans(s):
 
 
 def test_la_rente_comble_ce_que_l_enfant_a_charge_cesse_d_apporter(s):
-    # Née en janvier 1955, radiée à 60 ans en février 2015 pour une invalidité
-    # de service de 70 %, mère d'un enfant né en juin 2000 : la rente, ramenée
-    # sous le traitement (R. 914-134), en comble l'avantage du départ. En
-    # juillet 2018, l'enfant n'est plus à charge : l'avantage perd la
+    # Née en janvier 1960, maîtresse depuis ses 23 ans et demi, radiée à
+    # 55 ans en février 2015 pour une invalidité de service de 70 %, mère d'un
+    # enfant né en juin 2000 : la rente, ramenée sous le traitement
+    # (R. 914-134), en comble l'avantage du départ, servi jusqu'à ses 62 ans,
+    # en février 2022 (présumée inapte). En juillet 2018, l'enfant n'est plus à charge : l'avantage perd la
     # majoration de 5 % de l'Arrco, et passerait sous la moitié du traitement,
     # où le plancher de l'invalide à 60 % le retient (R. 914-136) ; la rente
     # regagne ce que l'avantage perd, jusqu'à cette moitié.
     carriere = Carriere.depuis_parcours(
-        annee_naissance=1955, sexe="F", metiers=[Metier(MAITRE, 25.0, 1.0)],
-        age_liquidation=60.0, macro=s.macro, mois_naissance=1, jour_naissance=15,
+        annee_naissance=1960, sexe="F", metiers=[Metier(MAITRE, 23.5, 1.0)],
+        age_liquidation=55.0, macro=s.macro, mois_naissance=1, jour_naissance=15,
         nombre_enfants=1, naissances_enfants=["2000-06"],
         invalidite={"pension": None, "inaptitude": False,
-                    "radiation": {"age": 60.0, "imputable": True, "taux": 70}})
+                    "radiation": {"age": 55.0, "imputable": True, "taux": 70}})
     resultat = s.scenario_actuel.calculer(carriere)
     avantage, rente = _avantage(resultat), _rente(resultat)
     termes = _termes(avantage)
@@ -1265,3 +1272,93 @@ def test_qui_remplissait_les_conditions_avant_le_21_fevrier_2013_garde_8_pour_ce
     assert avantage.debut == DateMois(2013, 5)
     assert _additionnel(resultat).montant == pytest.approx(
         0.08 * avantage.paliers[0].mensualite * 12, rel=1e-6)
+
+
+# « Lorsqu'un assuré est titulaire d'un avantage temporaire versé pour cause
+# d'invalidité, il y a lieu de considérer les conditions d'inaptitude
+# remplies de plein droit sans nouvel examen médical » (lettre ministérielle
+# du 29 avril 2013, diffusion n° 2013-5 ; circulaire Cnav n° 2025-9, point
+# 3.2). Lecture retenue (lot du 4 décembre, Q23), déclarée : une présomption,
+# pour la pension du régime général qui prend effet après la lettre, du maître
+# dont le contrat est résilié pour invalidité depuis le 1er septembre 2005
+# (R. 914-133). Inapte, il a le taux plein à l'âge légal (L. 351-8, 2°), et
+# son avantage cesse à cet âge, « aussi longtemps » qu'il n'a pas ce taux.
+
+def test_presumee_inapte_l_avantage_cesse_a_l_age_legal(s):
+    # Née le 15 janvier 1960, radiée à 50 ans en février 2010 : l'âge légal
+    # de sa génération, 62 ans (L. 161-17-2), en janvier 2022 ; le régime
+    # général part en février 2022 au taux plein, 50 %, quand l'avantage
+    # courait sans la lettre jusqu'à 67 ans, février 2027. Liquidé en 2010,
+    # avant la lettre, l'avantage garde ses 68 trimestres à échoir.
+    carriere = _radiee(s, 1960, 50.0)
+    resultat = s.scenario_actuel.calculer(carriere)
+    avantage = _avantage(resultat)
+    assert (avantage.debut, avantage.fin) == (DateMois(2010, 2), DateMois(2022, 2))
+    assert _regime_general(avantage)[1:3] == (100, 68)
+    assert _depart_de(s, carriere, "regime_general") == (DateMois(2022, 2), MOTIF)
+    assert resultat.taux_liquidation == pytest.approx(0.5)
+
+
+def test_radiee_apres_la_lettre_les_trimestres_a_echoir_jusqu_a_l_age_legal(s):
+    # Née le 15 janvier 1955, maîtresse depuis ses 25 ans, radiée à 59 ans en
+    # février 2014 : 136 trimestres ; inapte présumée, elle a le taux plein à
+    # 62 ans, en février 2017 : 36 mois, 12 trimestres à échoir (et non 32
+    # jusqu'à 67 ans). 148 restent sous la durée de sa génération : la base
+    # vaut 148/136 de celle des trimestres acquis.
+    carriere = _radiee(s, 1955, 59.0)
+    avantage = _avantage(s.scenario_actuel.calculer(carriere))
+    assert (avantage.debut, avantage.fin) == (DateMois(2014, 2), DateMois(2017, 2))
+    acquise, trimestres, echoir, sur, anticipee = _regime_general(avantage)
+    assert (trimestres, echoir) == (136, 12)
+    assert sur >= 148
+    assert anticipee == pytest.approx(acquise * 148 / 136, abs=0.01)
+    assert _depart_de(s, carriere, "regime_general") == (DateMois(2017, 2), MOTIF)
+
+
+def test_l_age_legal_passe_avant_la_lettre_l_avantage_cesse_en_mai_2013(s):
+    # Née le 15 janvier 1950, radiée à 56 ans en février 2006 : son âge
+    # légal, 60 ans, tombe en 2010, avant la lettre ; présumée inapte pour
+    # les pensions qui prennent effet après le 29 avril 2013, son avantage
+    # cesse en mai 2013, et non à 65 ans, en février 2015.
+    carriere = _radiee(s, 1950, 56.0)
+    avantage = _avantage(s.scenario_actuel.calculer(carriere))
+    assert (avantage.debut, avantage.fin) == (DateMois(2006, 2), DateMois(2013, 5))
+    assert _regime_general(avantage)[1:3] == (124, 36)
+    assert _depart_de(s, carriere, "regime_general") == (DateMois(2013, 5), MOTIF)
+
+
+def test_radiee_avant_septembre_2005_rien_n_est_presume(s):
+    # Née le 15 janvier 1950, radiée en août 2005 : son avantage n'est pas
+    # celui de l'invalide de R. 914-133 ; il court jusqu'à 65 ans.
+    avantage = _avantage(s.scenario_actuel.calculer(_radiee(s, 1950, 55.5)))
+    assert avantage.fin == DateMois(2015, 2)
+
+
+def test_l_incapacite_reconnue_en_2015_garde_son_age(s):
+    # Relecture sur Fable 5.2. Institutrice née le 15 janvier 1955, d'une
+    # incapacité permanente de 50 % depuis ses 54 ans, partie à 55 ans en
+    # février 2010 sans radiation : la version de 2015 de l'inaptitude la
+    # reconnaît (L. 351-8, 2°) ; le taux plein à 62 ans, février 2017.
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1955, sexe="F",
+        metiers=[Metier("maitre_enseignement_prive_instituteur", 25.0, 1.0)],
+        age_liquidation=55.0, macro=s.macro, mois_naissance=1, jour_naissance=15,
+        invalidite={"pension": None, "inaptitude": False, "radiation": None,
+                    "handicap": 54.0})
+    assert _avantage(s.scenario_actuel.calculer(carriere)).fin == DateMois(2017, 2)
+
+
+def test_le_maitre_devenu_fonctionnaire_n_est_pas_presume(s):
+    # Relecture sur Fable 5.2. Née en janvier 1960, maîtresse de 25 à 49 ans
+    # et demi, puis fonctionnaire de l'État, radiée des cadres à 50 ans : la
+    # radiation clôt l'emploi du fonctionnaire, non le contrat du maître ;
+    # sans avantage pour invalidité, rien n'est présumé, et son régime
+    # général garde sa décote.
+    invalidite = {"pension": None, "inaptitude": False,
+                  "radiation": {"age": 50.0, "imputable": False, "taux": 70}}
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1960, sexe="F",
+        metiers=[Metier(MAITRE, 25.0, 1.0), Metier("fonctionnaire_etat", 49.5, 1.0)],
+        age_liquidation=50.0, macro=s.macro, mois_naissance=1, jour_naissance=15,
+        invalidite=invalidite)
+    assert s.scenario_actuel.calculer(carriere).taux_liquidation < 0.5

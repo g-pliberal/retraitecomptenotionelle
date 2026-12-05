@@ -17,7 +17,7 @@
  */
 
 import { premierJanvier } from "../axes.js";
-import { DateMois, enMois } from "../calendrier.js";
+import { DateMois, enMois, premierMoisDepuis } from "../calendrier.js";
 import { formatFixe } from "../format.js";
 import { Fiabilite } from "../serie.js";
 import {
@@ -109,9 +109,51 @@ export function ageDInaptitude(moteur, regime, carriere) {
       return null;
     }
   } else if (!reconnuInapte(carriere, version)) {
-    return null;
+    return ageDuPresume(moteur, carriere, version, regime, date);
   }
   return ageDeLaFiche(moteur, carriere, version.parametres.age);
+}
+
+/**
+ * Le maître de l'enseignement privé dont le contrat est résilié pour
+ * invalidité est-il présumé inapte par ce régime, pour une pension qui prend
+ * effet le jour `date` (AAAA-MM-JJ) ? « Lorsqu'un assuré est titulaire d'un
+ * avantage temporaire versé pour cause d'invalidité, il y a lieu de
+ * considérer les conditions d'inaptitude remplies de plein droit sans nouvel
+ * examen médical » (lettre ministérielle du 29 avril 2013 ; circulaire Cnav
+ * n° 2025-9, point 3.2). Lecture déclarée (lot du 4 décembre, Q23) : la
+ * pension qui prend effet après la lettre (`inapte_presume.depuis`), du maître
+ * radié depuis les faits générateurs de l'avantage pour invalidité,
+ * le 1er septembre 2005 (R. 914-133 ; `radie_depuis`).
+ */
+export function inaptePresume(carriere, version, regime, date) {
+  const presomption = (version?.parametres?.inapte_presume ?? {})[regime];
+  const radiation = carriere.radiationPourInvalidite;
+  if (presomption === undefined || date === null || date < String(presomption.depuis)
+      || radiation === null || radiation === undefined) {
+    return false;
+  }
+  const statuts = new Set(presomption.statuts);
+  const radiee = `${String(radiation.date.annee).padStart(4, "0")}-`
+    + `${String(radiation.date.mois).padStart(2, "0")}-01`;
+  // L'emploi que la radiation clôt, l'activité principale de son année, est
+  // celui du maître : le maître devenu fonctionnaire n'est pas présumé.
+  return radiee >= String(presomption.radie_depuis)
+    && statuts.has(radiation.affiliations[0]);
+}
+
+/**
+ * L'âge où ce régime sert le taux plein à l'inapte présumé (`inaptePresume`),
+ * ou null : celui de la fiche, au plus tôt au premier mois de la présomption,
+ * quand l'âge légal est passé avant la lettre.
+ */
+export function ageDuPresume(moteur, carriere, version, regime, date) {
+  if (!inaptePresume(carriere, version, regime, date)) {
+    return null;
+  }
+  const premier = premierMoisDepuis(String(version.parametres.inapte_presume[regime].depuis));
+  return Math.max(ageDeLaFiche(moteur, carriere, version.parametres.age),
+    carriere.ageAu(premier));
 }
 
 /** Le taux plein que ce régime sert à l'inapte, quelle que soit sa durée. */

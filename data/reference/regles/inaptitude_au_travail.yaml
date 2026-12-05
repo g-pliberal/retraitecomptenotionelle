@@ -53,6 +53,9 @@ versions:
       age: 60
       taux: taux_de_soixante_cinq_ans
       inapte_declare_seul_depuis: {cnavpl: "2004-01-01", cipav_complementaire: "2022-01-01"}
+      inapte_presume:
+        regime_general: {depuis: "2013-04-29", radie_depuis: "2005-09-01",
+          statuts: [maitre_enseignement_prive, maitre_enseignement_prive_instituteur]}
   exemples: aucun trouvé
 - id: loi_boulin_1972
   statut: lue
@@ -78,6 +81,9 @@ versions:
       age: 60
       taux: taux_de_soixante_cinq_ans
       inapte_declare_seul_depuis: {cnavpl: "2004-01-01", cipav_complementaire: "2022-01-01"}
+      inapte_presume:
+        regime_general: {depuis: "2013-04-29", radie_depuis: "2005-09-01",
+          statuts: [maitre_enseignement_prive, maitre_enseignement_prive_instituteur]}
   exemples: aucun trouvé
 - id: taux_plein_1983
   statut: lue
@@ -118,6 +124,9 @@ versions:
       taux: taux_plein
       age_aspa: 60
       inapte_declare_seul_depuis: {cnavpl: "2004-01-01", cipav_complementaire: "2022-01-01"}
+      inapte_presume:
+        regime_general: {depuis: "2013-04-29", radie_depuis: "2005-09-01",
+          statuts: [maitre_enseignement_prive, maitre_enseignement_prive_instituteur]}
   exemples: aucun trouvé
 - id: age_legal_2011
   statut: lue
@@ -147,6 +156,9 @@ versions:
       taux: taux_plein
       age_aspa: age_legal_par_generation
       inapte_declare_seul_depuis: {cnavpl: "2004-01-01", cipav_complementaire: "2022-01-01"}
+      inapte_presume:
+        regime_general: {depuis: "2013-04-29", radie_depuis: "2005-09-01",
+          statuts: [maitre_enseignement_prive, maitre_enseignement_prive_instituteur]}
   exemples: [cnav_2012_27_inapte]
 - id: incapacite_permanente_2015
   statut: lue
@@ -176,6 +188,9 @@ versions:
       age_aspa: age_legal_par_generation
       incapacite_permanente: 50
       inapte_declare_seul_depuis: {cnavpl: "2004-01-01", cipav_complementaire: "2022-01-01"}
+      inapte_presume:
+        regime_general: {depuis: "2013-04-29", radie_depuis: "2005-09-01",
+          statuts: [maitre_enseignement_prive, maitre_enseignement_prive_instituteur]}
   exemples: aucun trouvé
 - id: soixante_deux_ans_2023
   statut: lue
@@ -218,6 +233,9 @@ versions:
       age_aspa: 62
       incapacite_permanente: 50
       inapte_declare_seul_depuis: {cnavpl: "2004-01-01", cipav_complementaire: "2022-01-01"}
+      inapte_presume:
+        regime_general: {depuis: "2013-04-29", radie_depuis: "2005-09-01",
+          statuts: [maitre_enseignement_prive, maitre_enseignement_prive_instituteur]}
   exemples: aucun trouvé
 approximations:
 - version: [taux_plein_1983]
@@ -260,7 +278,8 @@ approximations:
 code:
   javascript: >-
     moteur/js/droit/invalidite.js : reconnuInapte, ageDInaptitude, tauxPleinDeLInapte,
-    ageDeLAspa ; moteur/js/scenario-actuel.js : resultatDesDeparts,
+    ageDeLAspa, inaptePresume, ageDuPresume ; moteur/js/droit/retrep.js : ageDeLInapte,
+    ageDeLaFin ; moteur/js/scenario-actuel.js : resultatDesDeparts,
     ScenarioActuel._sousLeDroit ; moteur/js/echeancier.js : Echeancier._traiter,
     Echeancier._partir ; moteur/js/revalorisation.js : foyerALEcheance ;
     moteur/js/droit/ouvrir.js : ageOuverture, ouvrir, ageTauxPleinDroit ;
@@ -269,7 +288,7 @@ code:
     Invalidites
   parametres: >-
     contenu.parametres de chaque version : age, taux, age_aspa, incapacite_permanente,
-    inapte_declare_seul_depuis
+    inapte_declare_seul_depuis, inapte_presume
   tests: >-
     tests/test_invalidite.py ; tests/test_cnavpl_inaptitude.py ; les témoins
     inaptitude_* et invalidite_* des simulations, dans les deux moteurs
@@ -436,6 +455,11 @@ historique:
   l'ex-invalide ni l'incapacité permanente ; elle minorait jusqu'à 25 % l'inapte
   libéral à qui la loi donne le taux plein. La Cipav nommée depuis le 1er janvier
   2022, qui sert au taux plein l'assuré dont la base l'est.
+  2026-12-05 — le maître de l'enseignement privé dont le contrat est résilié pour
+  invalidité depuis le 1er septembre 2005 (R. 914-133), présumé inapte par le régime
+  général pour les pensions qui prennent effet après la lettre ministérielle du 29 avril
+  2013 (`inapte_presume` ; circulaire Cnav n° 2025-9, point 3.2 ; lot du 4 décembre,
+  Q23, lecture déclarée) : l'emploi que la radiation clôt est celui du maître.
 effet: >-
   Les retraités partis au taux plein pour inaptitude : 1,36 million fin 2016 (DREES,
   EIR), et avec les ex-invalides 19 % des nouveaux retraités du régime général en 2024
