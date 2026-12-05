@@ -457,7 +457,7 @@ def ouvertures_de_l_inapte_de_la_cavom():
            for cle in OUVERTURE_DE_L_INAPTE_DE_LA_CAVOM]
     servis, refus = servi_et_fige(cas)
     assert refus == {}, refus
-    return {cle: servi["actuel"] for cle, servi in servis.items()}
+    return dict(servis)
 
 
 @pytest.mark.parametrize("cle", OUVERTURE_DE_L_INAPTE_DE_LA_CAVOM,
@@ -478,21 +478,24 @@ def test_la_cavom_ouvre_l_inapte_a_62_ans_depuis_2025(
     L. 643-5 ». L'inapte n'est pas servi sans coefficient : « 5 % par année
     manquante » jusqu'à 67 ans, cinq années, 0,75. Jusqu'au 13 novembre 2026,
     le modèle lui opposait l'âge de sa génération."""
-    actuel = ouvertures_de_l_inapte_de_la_cavom["|".join(cle)]
+    servi = ouvertures_de_l_inapte_de_la_cavom["|".join(cle)]
+    actuel = servi["actuel"]
     attendue = OUVERTURE_DE_L_INAPTE_DE_LA_CAVOM[cle]
     if attendue is None:
         assert not actuel["liquidation_ouverte"]
         return
     assert actuel["liquidation_ouverte"], actuel["motif_ouverture"]
-    # La complémentaire au départ demandé ; la base, que l'inaptitude n'ouvre
-    # pas ici à 62 ans (écart déclaré ailleurs), à l'âge de sa génération.
-    assert dates_et_motifs(actuel["departs"])[0] == {"date_effet": attendue, "motif": "depart"}
-    assert [d["motif"] for d in actuel["departs"][1:]] == ["ouverture"]
+    # La complémentaire et la base au même départ : depuis le 5 décembre 2026,
+    # la base des libéraux sert aussi l'inapte à soixante-deux ans, au taux
+    # plein (L. 643-4, 2°, a ; D. 643-14 ; tests/test_cnavpl_inaptitude.py).
+    assert actuel["departs"] == []
+    assert f"{servi['annee_liquidation']}-{servi['mois_liquidation']:02d}-01" == attendue
+    assert actuel["motif_ouverture"] == "inaptitude"
     pensions = {p["regime"]: p for p in actuel["pensions_par_regime"]}
     cavom = pensions["cavom_complementaire"]
     assert cavom["montant"] > 0
     assert "servie à partir" not in cavom["detail"]
-    assert "servie à partir" in pensions["cnavpl"]["detail"]
+    assert "servie à partir" not in pensions["cnavpl"]["detail"]
     assert _coefficient(cavom["detail"]) == pytest.approx(0.75)
 
 
@@ -501,7 +504,7 @@ def test_l_inapte_de_la_cavom_ne_en_1965_gagne_six_mois_de_pension(
     """Né le 10 mars 1965, inapte : servi le 1er avril 2027 et non le
     1er octobre, six mois de sa pension de 19 534,57 € par an, 9 767,29 €
     (euros de 2026)."""
-    actuel = ouvertures_de_l_inapte_de_la_cavom["1965-03-10|62|oui"]
+    actuel = ouvertures_de_l_inapte_de_la_cavom["1965-03-10|62|oui"]["actuel"]
     assert actuel["liquidation_ouverte"]
     (cavom,) = [p for p in actuel["pensions_par_regime"]
                 if p["regime"] == "cavom_complementaire"]

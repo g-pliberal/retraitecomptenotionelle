@@ -1804,7 +1804,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 31646.829715997043,
+    "pension_annuelle": 32669.51917821877,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -1814,8 +1814,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "18,265.17 points × valeur de service 0.6399 € × coefficient d'anticipation 0.9125",
-      "montant": 10665.190106026577,
+      "detail": "18,265.17 points × valeur de service 0.6399 €",
+      "montant": 11687.879568248305,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -1915,25 +1915,10 @@
   "servi": {
    "actuel": {
     "avantages_appliques": [],
-    "departs": [
-     {
-      "date_effet": "2025-04-01",
-      "motif": "depart",
-      "regimes": [
-       "cavom_complementaire"
-      ]
-     },
-     {
-      "date_effet": "2026-01-01",
-      "motif": "ouverture",
-      "regimes": [
-       "cnavpl"
-      ]
-     }
-    ],
+    "departs": [],
     "liquidation_ouverte": true,
-    "motif_ouverture": "age_legal",
-    "pension_annuelle": 27066.896312454788,
+    "motif_ouverture": "inaptitude",
+    "pension_annuelle": 29498.63670035742,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -1943,8 +1928,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "16,973.53 points × valeur de service 0.6599 € × coefficient d'anticipation 0.7875 ; servie à partir du 1er janvier 2026, 8,820.66 € de 2026, soit 8,668.95 € de 2025",
-      "montant": 8668.951488569406,
+      "detail": "16,973.53 points × valeur de service 0.654 €",
+      "montant": 11100.691876472038,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -3781,25 +3766,10 @@
   "servi": {
    "actuel": {
     "avantages_appliques": [],
-    "departs": [
-     {
-      "date_effet": "2028-04-01",
-      "motif": "depart",
-      "regimes": [
-       "cavom_complementaire"
-      ]
-     },
-     {
-      "date_effet": "2029-07-01",
-      "motif": "ouverture",
-      "regimes": [
-       "cnavpl"
-      ]
-     }
-    ],
+    "departs": [],
     "liquidation_ouverte": true,
-    "motif_ouverture": "age_legal",
-    "pension_annuelle": 29351.894720604672,
+    "motif_ouverture": "inaptitude",
+    "pension_annuelle": 31589.94127075008,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -3809,8 +3779,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "17,471.13 points × valeur de service 0.695155 € × coefficient d'anticipation 0.8125 ; servie à partir du 1er juillet 2029, 9,867.92 € de 2029, soit 9,698.20 € de 2028",
-      "montant": 9698.201717296773,
+      "detail": "17,471.13 points × valeur de service 0.683199 €",
+      "montant": 11936.248267442184,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -4285,7 +4255,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 35144.52568121397,
+    "pension_annuelle": 36606.37208321296,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -4295,8 +4265,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "17,497.71 points × valeur de service 0.6076 € × coefficient d'anticipation 0.8625",
-      "montant": 9169.763794357274,
+      "detail": "17,497.71 points × valeur de service 0.6076 €",
+      "montant": 10631.61019635626,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -5127,35 +5097,35 @@
     "avantages_appliques": [],
     "departs": [
      {
+      "date_effet": "2024-12-01",
+      "motif": "depart",
+      "regimes": [
+       "cnavpl"
+      ]
+     },
+     {
       "date_effet": "2025-01-01",
       "motif": "trimestre_civil",
       "regimes": [
        "cavom_complementaire"
       ]
-     },
-     {
-      "date_effet": "2025-06-01",
-      "motif": "ouverture",
-      "regimes": [
-       "cnavpl"
-      ]
      }
     ],
     "liquidation_ouverte": true,
-    "motif_ouverture": "age_legal",
-    "pension_annuelle": 26934.092790640745,
+    "motif_ouverture": "inaptitude",
+    "pension_annuelle": 29260.94855907583,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
+     {
+      "detail": "16,887.59 points × valeur de service 0.6399 €",
+      "montant": 10806.36935012913,
+      "regime": "cnavpl",
+      "type_calcul": "points"
+     },
      {
       "detail": "(6,183.33 points × valeur de service 3.1163 € + cotisations revalorisées 90,997 € × rendement 6.12%) × coefficient d'anticipation 0.7500 ; servie à partir du 1er janvier 2025, 18,628.61 € de 2025, soit 18,454.58 € de 2024",
       "montant": 18454.5792089467,
       "regime": "cavom_complementaire",
-      "type_calcul": "points"
-     },
-     {
-      "detail": "16,887.59 points × valeur de service 0.654 € × coefficient d'anticipation 0.7750 ; servie à partir du 1er juin 2025, 8,559.48 € de 2025, soit 8,479.51 € de 2024",
-      "montant": 8479.513581694044,
-      "regime": "cnavpl",
       "type_calcul": "points"
      }
     ],
@@ -5200,7 +5170,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 35665.23687581094,
+    "pension_annuelle": 36774.950511299794,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -5210,8 +5180,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "18,888.19 points × valeur de service 0.671448 € × coefficient d'anticipation 0.9125",
-      "montant": 11572.72791295527,
+      "detail": "18,888.19 points × valeur de service 0.671448 €",
+      "montant": 12682.441548444132,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -5257,7 +5227,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 19286.772219724033,
+    "pension_annuelle": 20455.894713366142,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -5267,8 +5237,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "15,942.87 points × valeur de service 0.5432 € × coefficient d'anticipation 0.8650",
-      "montant": 7491.044125929076,
+      "detail": "15,942.87 points × valeur de service 0.5432 €",
+      "montant": 8660.166619571186,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -5825,7 +5795,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 30000.954060622942,
+    "pension_annuelle": 31095.195856025275,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -5835,8 +5805,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "18,009.25 points × valeur de service 0.6076 € × coefficient d'anticipation 0.9000",
-      "montant": 9848.176158621005,
+      "detail": "18,009.25 points × valeur de service 0.6076 €",
+      "montant": 10942.417954023338,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -9356,7 +9326,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 29529.25954850082,
+    "pension_annuelle": 31598.465964004452,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -9366,8 +9336,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "16,162.52 points × valeur de service 0.569 € × coefficient d'anticipation 0.7750",
-      "montant": 7127.266542290292,
+      "detail": "16,162.52 points × valeur de service 0.569 €",
+      "montant": 9196.472957793925,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -10654,25 +10624,10 @@
   "servi": {
    "actuel": {
     "avantages_appliques": [],
-    "departs": [
-     {
-      "date_effet": "2030-04-01",
-      "motif": "depart",
-      "regimes": [
-       "cavom_complementaire"
-      ]
-     },
-     {
-      "date_effet": "2032-01-01",
-      "motif": "ouverture",
-      "regimes": [
-       "cnavpl"
-      ]
-     }
-    ],
+    "departs": [],
     "liquidation_ouverte": true,
-    "motif_ouverture": "age_legal",
-    "pension_annuelle": 30660.439214909675,
+    "motif_ouverture": "inaptitude",
+    "pension_annuelle": 32706.691546601047,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -10682,8 +10637,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "17,802.87 points × valeur de service 0.732293 € × coefficient d'anticipation 0.8375 ; servie à partir du 1er janvier 2032, 10,918.41 € de 2032, soit 10,546.07 € de 2030",
-      "montant": 10546.069709486324,
+      "detail": "17,802.87 points × valeur de service 0.70732 €",
+      "montant": 12592.322041177698,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -11658,7 +11613,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 10790.719493636616,
+    "pension_annuelle": 13277.9656897288,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -11674,8 +11629,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "14,385.46 points × valeur de service 0.532 € × coefficient d'anticipation 0.6750",
-      "montant": 5165.8190226530005,
+      "detail": "14,385.46 points × valeur de service 0.532 €",
+      "montant": 7653.065218745185,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -12799,7 +12754,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 26078.40689305852,
+    "pension_annuelle": 26950.58893425566,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -12809,8 +12764,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "17,462.85 points × valeur de service 0.5708 € × coefficient d'anticipation 0.9125",
-      "montant": 9095.612715341587,
+      "detail": "17,462.85 points × valeur de service 0.5708 €",
+      "montant": 9967.794756538726,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -15098,7 +15053,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 30208.146467339324,
+    "pension_annuelle": 32444.4025055118,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -15108,8 +15063,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "16,429.62 points × valeur de service 0.5731 € × coefficient d'anticipation 0.7625",
-      "montant": 7179.558859395845,
+      "detail": "16,429.62 points × valeur de service 0.5731 €",
+      "montant": 9415.814897568322,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -17789,25 +17744,10 @@
   "servi": {
    "actuel": {
     "avantages_appliques": [],
-    "departs": [
-     {
-      "date_effet": "2029-04-01",
-      "motif": "depart",
-      "regimes": [
-       "cavom_complementaire"
-      ]
-     },
-     {
-      "date_effet": "2030-10-01",
-      "motif": "ouverture",
-      "regimes": [
-       "cnavpl"
-      ]
-     }
-    ],
+    "departs": [],
     "liquidation_ouverte": true,
-    "motif_ouverture": "age_legal",
-    "pension_annuelle": 29889.444099643966,
+    "motif_ouverture": "inaptitude",
+    "pension_annuelle": 32035.021020013573,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -17817,8 +17757,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "17,637.00 points × valeur de service 0.70732 € × coefficient d'anticipation 0.8250 ; servie à partir du 1er octobre 2030, 10,291.87 € de 2030, soit 10,114.86 € de 2029",
-      "montant": 10114.862624599566,
+      "detail": "17,637.00 points × valeur de service 0.695155 €",
+      "montant": 12260.439544969173,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -18659,7 +18599,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 25940.722277668698,
+    "pension_annuelle": 26077.143176962265,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -18675,8 +18615,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "16,742.87 points × valeur de service 0.5432 € × coefficient d'anticipation 0.9850",
-      "montant": 8958.305720277618,
+      "detail": "16,742.87 points × valeur de service 0.5432 €",
+      "montant": 9094.726619571185,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -20441,25 +20381,10 @@
   "servi": {
    "actuel": {
     "avantages_appliques": [],
-    "departs": [
-     {
-      "date_effet": "2025-01-01",
-      "motif": "depart",
-      "regimes": [
-       "cavom_complementaire"
-      ]
-     },
-     {
-      "date_effet": "2025-07-01",
-      "motif": "ouverture",
-      "regimes": [
-       "cnavpl"
-      ]
-     }
-    ],
+    "departs": [],
     "liquidation_ouverte": true,
-    "motif_ouverture": "age_legal",
-    "pension_annuelle": 27246.209679160216,
+    "motif_ouverture": "inaptitude",
+    "pension_annuelle": 29737.764633609746,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -20469,8 +20394,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "16,932.08 points × valeur de service 0.654 € × coefficient d'anticipation 0.7750 ; servie à partir du 1er juillet 2025, 8,582.02 € de 2025, soit 8,582.02 € de 2025",
-      "montant": 8582.022620881713,
+      "detail": "16,932.08 points × valeur de service 0.654 €",
+      "montant": 11073.577575331243,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -22536,7 +22461,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 23144.950246198663,
+    "pension_annuelle": 23870.750280727912,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -22546,8 +22471,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "17,061.59 points × valeur de service 0.5672 € × coefficient d'anticipation 0.9250",
-      "montant": 8951.53375919409,
+      "detail": "17,061.59 points × valeur de service 0.5672 €",
+      "montant": 9677.33379372334,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -23229,25 +23154,10 @@
   "servi": {
    "actuel": {
     "avantages_appliques": [],
-    "departs": [
-     {
-      "date_effet": "2027-04-01",
-      "motif": "depart",
-      "regimes": [
-       "cavom_complementaire"
-      ]
-     },
-     {
-      "date_effet": "2028-01-01",
-      "motif": "ouverture",
-      "regimes": [
-       "cnavpl"
-      ]
-     }
-    ],
+    "departs": [],
     "liquidation_ouverte": true,
-    "motif_ouverture": "age_legal",
-    "pension_annuelle": 28684.992123248165,
+    "motif_ouverture": "inaptitude",
+    "pension_annuelle": 31154.1532597197,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -23257,8 +23167,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "17,305.25 points × valeur de service 0.683199 € × coefficient d'anticipation 0.7875 ; servie à partir du 1er janvier 2028, 9,310.55 € de 2028, soit 9,150.42 € de 2027",
-      "montant": 9150.420682218031,
+      "detail": "17,305.25 points × valeur de service 0.671448 €",
+      "montant": 11619.581818689565,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -26057,25 +25967,10 @@
   "servi": {
    "actuel": {
     "avantages_appliques": [],
-    "departs": [
-     {
-      "date_effet": "2024-10-01",
-      "motif": "depart",
-      "regimes": [
-       "cavom_complementaire"
-      ]
-     },
-     {
-      "date_effet": "2025-04-01",
-      "motif": "ouverture",
-      "regimes": [
-       "cnavpl"
-      ]
-     }
-    ],
+    "departs": [],
     "liquidation_ouverte": true,
-    "motif_ouverture": "age_legal",
-    "pension_annuelle": 33177.26814600175,
+    "motif_ouverture": "inaptitude",
+    "pension_annuelle": 35505.64368027994,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -26085,8 +25980,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "16,898.62 points × valeur de service 0.654 € × coefficient d'anticipation 0.7750 ; servie à partir du 1er avril 2025, 8,565.07 € de 2025, soit 8,485.05 € de 2024",
-      "montant": 8485.051903098603,
+      "detail": "16,898.62 points × valeur de service 0.6399 €",
+      "montant": 10813.427437376802,
       "regime": "cnavpl",
       "type_calcul": "points"
      }
@@ -27111,7 +27006,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 29411.003214502452,
+    "pension_annuelle": 31439.52587817928,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -27121,8 +27016,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "15,895.02 points × valeur de service 0.5672 € × coefficient d'anticipation 0.7750",
-      "montant": 6987.133619331291,
+      "detail": "15,895.02 points × valeur de service 0.5672 €",
+      "montant": 9015.656283008117,
       "regime": "cnavpl",
       "type_calcul": "points"
      }

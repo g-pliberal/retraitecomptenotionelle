@@ -9,9 +9,12 @@ intitule: >-
   1er septembre 2023 quand l'âge légal monte ; l'allocation de solidarité aux personnes
   âgées, au même âge au lieu de soixante-cinq ans. Les bénéficiaires de l'allocation
   aux adultes handicapés, les ex-invalides et d'autres encore sont réputés inaptes ;
-  depuis 2015, l'assuré dont l'incapacité permanente atteint 50 % a le même droit.
+  depuis 2015, l'assuré dont l'incapacité permanente atteint 50 % a le même droit. Au
+  régime de base des libéraux, depuis le 1er janvier 2004, l'inapte reconnu seul a le
+  même taux plein, à l'âge légal, puis à soixante-deux ans depuis le 1er septembre
+  2023 (L. 643-4, 2°, a ; D. 643-14).
 domaine: age
-regimes: [regime_general, msa_salaries, cancava, organic, rsi, assurances_sociales]
+regimes: [regime_general, msa_salaries, cancava, organic, rsi, assurances_sociales, cnavpl]
 etape: ouvrir_le_droit
 face: droit
 etat: approchee
@@ -47,6 +50,7 @@ versions:
     parametres:
       age: 60
       taux: taux_de_soixante_cinq_ans
+      inapte_declare_seul_depuis: {cnavpl: "2004-01-01"}
   exemples: aucun trouvé
 - id: loi_boulin_1972
   statut: lue
@@ -71,6 +75,7 @@ versions:
     parametres:
       age: 60
       taux: taux_de_soixante_cinq_ans
+      inapte_declare_seul_depuis: {cnavpl: "2004-01-01"}
   exemples: aucun trouvé
 - id: taux_plein_1983
   statut: lue
@@ -81,6 +86,11 @@ versions:
   - {id: LEGIARTI000006749360, article: "R. 351-21 CSS", en_vigueur: 1985-12-21}
   - {id: LEGIARTI000006753508, article: "R. 815-1 CSS", en_vigueur: 2007-01-13}
   - {id: JORFTEXT000000888522, article: "ordonnance n° 82-270 du 26 mars 1982", publie_le: 1982-03-28}
+  - {id: LEGIARTI000006743792, article: "L. 643-4 CSS (base des libéraux)", en_vigueur: 2004-01-01, lu_le: 2026-12-05}
+  - {id: LEGIARTI000006743794, article: "L. 643-5 CSS (base des libéraux)", en_vigueur: 2004-01-01, lu_le: 2026-12-05}
+  - {id: LEGIARTI000006743789, article: "L. 643-3 CSS (base des libéraux, l'âge du I)", en_vigueur: 2004-01-01, lu_le: 2026-12-05}
+  - {id: LEGIARTI000019959512, article: "L. 643-4 CSS (base des libéraux)", en_vigueur: 2008-12-19, lu_le: 2026-12-05}
+  - {id: LEGIARTI000006743795, article: "L. 643-5 CSS (base des libéraux)", en_vigueur: 2005-08-03, lu_le: 2026-12-05}
   nee_de: JORFTEXT000000888522
   bornes:
     liquidation.date_effet: [1983-04-01, 2011-07-01]
@@ -105,6 +115,7 @@ versions:
       age: 60
       taux: taux_plein
       age_aspa: 60
+      inapte_declare_seul_depuis: {cnavpl: "2004-01-01"}
   exemples: aucun trouvé
 - id: age_legal_2011
   statut: lue
@@ -113,6 +124,10 @@ versions:
   - {id: LEGIARTI000028498855, article: "L. 351-8 CSS", en_vigueur: 2014-01-22}
   - {id: LEGIARTI000024113113, article: "R. 815-1 CSS", en_vigueur: 2011-06-03}
   - {id: LEGIARTI000024111743, article: "R. 351-24-3 CSS", en_vigueur: 2011-06-03}
+  - {id: LEGIARTI000006743792, article: "L. 643-4 CSS (base des libéraux)", en_vigueur: 2004-01-01, lu_le: 2026-12-05}
+  - {id: LEGIARTI000023035054, article: "L. 643-3 CSS (base des libéraux, l'âge du I)", en_vigueur: 2010-11-11, lu_le: 2026-12-05}
+  - {id: LEGIARTI000019959512, article: "L. 643-4 CSS (base des libéraux)", en_vigueur: 2008-12-19, lu_le: 2026-12-05}
+  - {id: LEGIARTI000006743795, article: "L. 643-5 CSS (base des libéraux)", en_vigueur: 2005-08-03, lu_le: 2026-12-05}
   nee_de: LEGIARTI000023030950
   bornes:
     liquidation.date_effet: [2011-07-01, 2015-01-01]
@@ -129,6 +144,7 @@ versions:
       age: age_legal_par_generation
       taux: taux_plein
       age_aspa: age_legal_par_generation
+      inapte_declare_seul_depuis: {cnavpl: "2004-01-01"}
   exemples: [cnav_2012_27_inapte]
 - id: incapacite_permanente_2015
   statut: lue
@@ -136,6 +152,10 @@ versions:
   - {id: LEGIARTI000028498855, article: "L. 351-8 CSS", en_vigueur: 2014-01-22}
   - {id: LEGIARTI000030058882, article: "R. 351-24-3 CSS", en_vigueur: 2015-01-01}
   - {id: LEGIARTI000030058891, article: "R. 815-1 CSS", en_vigueur: 2015-01-01}
+  - {id: LEGIARTI000006743792, article: "L. 643-4 CSS (base des libéraux)", en_vigueur: 2004-01-01, lu_le: 2026-12-05}
+  - {id: LEGIARTI000023035054, article: "L. 643-3 CSS (base des libéraux, l'âge du I)", en_vigueur: 2010-11-11, lu_le: 2026-12-05}
+  - {id: LEGIARTI000019959512, article: "L. 643-4 CSS (base des libéraux)", en_vigueur: 2008-12-19, lu_le: 2026-12-05}
+  - {id: LEGIARTI000006743795, article: "L. 643-5 CSS (base des libéraux)", en_vigueur: 2005-08-03, lu_le: 2026-12-05}
   nee_de: LEGIARTI000030058882
   bornes:
     liquidation.date_effet: [2015-01-01, 2023-09-01]
@@ -153,6 +173,7 @@ versions:
       taux: taux_plein
       age_aspa: age_legal_par_generation
       incapacite_permanente: 50
+      inapte_declare_seul_depuis: {cnavpl: "2004-01-01"}
   exemples: aucun trouvé
 - id: soixante_deux_ans_2023
   statut: lue
@@ -165,6 +186,10 @@ versions:
   - {id: LEGIARTI000047633276, article: "R. 815-1 CSS", en_vigueur: 2023-09-01}
   - {id: LEGIARTI000047453128, article: "L. 351-7-1 A CSS", en_vigueur: 2023-09-01}
   - {id: LEGIARTI000047633303, article: "R. 351-24-3 CSS", en_vigueur: 2023-09-01}
+  - {id: LEGIARTI000047453026, article: "L. 643-4 CSS (base des libéraux)", en_vigueur: 2023-09-01, lu_le: 2026-12-05}
+  - {id: LEGIARTI000047453031, article: "L. 643-3 CSS (base des libéraux, IV)", en_vigueur: 2023-09-01, lu_le: 2026-12-05}
+  - {id: LEGIARTI000047634694, article: "D. 643-14 CSS (base des libéraux)", en_vigueur: 2023-09-01, lu_le: 2026-12-05}
+  - {id: LEGIARTI000006743795, article: "L. 643-5 CSS (base des libéraux)", en_vigueur: 2005-08-03, lu_le: 2026-12-05}
   nee_de: LEGIARTI000047449233
   bornes:
     liquidation.date_effet: [2023-09-01, null]
@@ -190,6 +215,7 @@ versions:
       taux: taux_plein
       age_aspa: 62
       incapacite_permanente: 50
+      inapte_declare_seul_depuis: {cnavpl: "2004-01-01"}
   exemples: aucun trouvé
 approximations:
 - version: [taux_plein_1983]
@@ -201,8 +227,8 @@ approximations:
   effet: non mesuré
 - ecart: >-
     les régimes que la fiche ne nomme pas gardent leur décote ou leur coefficient pour
-    l'inapte : les exploitants agricoles, les professions libérales, les avocats, les
-    régimes spéciaux, et les complémentaires des indépendants, dont les textes ne sont
+    l'inapte : les exploitants agricoles, la base des libéraux avant 2004 (son
+    allocation, fiche cnavpl_allocation_avant_2004), les avocats, les régimes spéciaux, et les complémentaires des indépendants, dont les textes ne sont
     pas lus ; l'Agirc et l'Arrco d'avant 1983 aussi, dont les règlements d'alors ne le
     sont pas
   effet: >-
@@ -215,6 +241,14 @@ approximations:
     d'assurance d'avant 1983 n'est pas contrôlée : la pension s'y proratise à la
     durée, comme le texte le dit en deçà
   effet: non mesuré
+- ecart: >-
+    depuis que la base des libéraux sert l'inapte à son âge (5 décembre 2026), la
+    complémentaire libérale qui n'a pas d'âge propre (la Cipav, par exemple) s'ouvre
+    avec sa base, au coefficient de son âge : le modèle date une complémentaire sans
+    table d'âges sur sa base (`sansAgesPropres`, `basesDAbord`) ; les statuts de ces
+    sections sur l'inapte ne sont pas lus, et la caisse peut ne l'ouvrir qu'à l'âge
+    légal de la génération
+  effet: non mesuré
 code:
   javascript: >-
     moteur/js/droit/invalidite.js : reconnuInapte, ageDInaptitude, tauxPleinDeLInapte,
@@ -226,14 +260,17 @@ code:
     eligibleAgricole, abattementPoints, abattementRegimeDeBase ; moteur/js/regimes.js :
     Invalidites
   parametres: >-
-    contenu.parametres de chaque version : age, taux, age_aspa, incapacite_permanente
+    contenu.parametres de chaque version : age, taux, age_aspa, incapacite_permanente,
+    inapte_declare_seul_depuis
   tests: >-
-    tests/test_invalidite.py ; les témoins inaptitude_* et invalidite_* des
-    simulations, dans les deux moteurs
+    tests/test_invalidite.py ; tests/test_cnavpl_inaptitude.py ; les témoins
+    inaptitude_* et invalidite_* des simulations, dans les deux moteurs
   moteur: >-
     L'ASPA de l'inapte s'ouvre à l'âge que dit age_de_l_aspa, partout où le foyer se
     calcule : au départ, à chaque échéance, pour la pension d'aujourd'hui. La décote et
-    le minimum contributif de l'inapte se jouent dans liquider_chaque_regime.
+    le minimum contributif de l'inapte se jouent dans liquider_chaque_regime. Un régime
+    que `inapte_declare_seul_depuis` nomme (la CNAVPL) ne sert que l'inapte déclaré, et
+    depuis la date qu'il porte (`ageDInaptitude`).
 sources:
   lu_le: 2026-10-05
   prochaine_relecture: 2027-03-31
@@ -253,8 +290,9 @@ sources:
     rédaction de l'article 70-1 du décret de 1945 applicable en 1972, que l'index ne
     porte qu'à compter du 1er janvier 1973 ; l'article de la loi n° 2010-1330 qui fait
     suivre l'âge légal aux inaptes ; les règles propres aux exploitants agricoles
-    (L. 732-23 du code rural), aux professions libérales, aux avocats et aux régimes
-    spéciaux, que la fiche ne couvre pas ; l'inaptitude des régimes des assurances
+    (L. 732-23 du code rural), à l'allocation des libéraux d'avant 2004 (L. 643-2 de
+    1985, l'âge de l'inapte fixé par décret), aux avocats et aux régimes spéciaux, que
+    la fiche ne couvre pas ; l'inaptitude des régimes des assurances
     sociales d'avant 1945.
   - >-
     Un contrôle négatif du 20 septembre 2026 (journal de veille) disait qu'« L. 351-7
@@ -285,6 +323,21 @@ sources:
       décret n° 45-0179, article 70-1 (1973), dans l'index LEGI du dépôt mis à jour au
       30 septembre 2026
     date: 2026-09-30
+  - type: legifrance
+    reference: >-
+      Base des libéraux : L. 643-4 dans ses rédactions de 2004 (LEGIARTI000006743792),
+      2008 (LEGIARTI000019959512) et 2023 (LEGIARTI000047453026), « Sont liquidées sans
+      coefficient de réduction, même s'ils ne justifient pas de la durée d'assurance
+      prévue à l'article L. 643-3, les pensions de retraite : [...] 2° Des assurés
+      ayant atteint l'âge prévu au premier alinéa du I de l'article L. 643-3 [au IV,
+      depuis 2023] et relevant de l'une des catégories suivantes : a) Reconnus inaptes
+      au travail dans les conditions prévues à l'article L. 643-5 » ; L. 643-5
+      (LEGIARTI000006743795) ; D. 643-14 (LEGIARTI000047634694), « L'âge prévu au IV de
+      l'article L. 643-3 est celui prévu à l'article D. 351-1-14 », pour les pensions
+      prenant effet depuis le 1er septembre 2023 (décret n° 2023-436, article 9) ;
+      L. 643-2 de 1985 (LEGIARTI000006743786), l'âge de l'allocation de l'inapte fixé
+      par décret, non lu ; index LEGI du dépôt à jour au 30 novembre 2026
+    date: 2026-12-05
   - type: autre
     reference: >-
       ordonnance n° 45-2454 du 19 octobre 1945, articles 63 à 65, lue dans la base
@@ -329,6 +382,10 @@ sources:
     url: https://legislation.lassuranceretraite.fr/#/references-reglementaires?file_leaf_ref=circulaire_cnav_2012_27_16032012.aspx
     date: 2026-10-01
 textes_sans_effet:
+- {id: LEGIARTI000053280388, article: "L. 643-3 CSS", en_vigueur: 2025-12-31,
+   motif: "loi n° 2025-1403, pour les pensions depuis le 1er septembre 2026 : la carrière longue du II récrite ; le IV, « abaissée, dans des conditions fixées par décret, pour les assurés relevant des 2° et 3° de l'article L. 643-4 », inchangé"}
+- {id: LEGIARTI000036687904, article: "L. 643-2 CSS", en_vigueur: 2018-09-01,
+   motif: "les périodes d'études et assimilées de la base des libéraux ; rien de l'inaptitude"}
 - {id: LEGIARTI000006749361, article: "R. 351-22 CSS", en_vigueur: 1985-12-21,
    motif: "la procédure de la reconnaissance : rapport médical, fiche du médecin du travail"}
 - {id: LEGIARTI000006749362, article: "R. 351-22 CSS", en_vigueur: 2001-06-22,
@@ -355,6 +412,11 @@ historique:
   1er septembre 2023), et l'allocation au même âge (R. 815-1) ; la saisie date cette
   incapacité, avec le départ anticipé des assurés handicapés (action 142, fiche
   retraite_anticipee_handicap).
+- >-
+  2026-12-05 — la base des libéraux (CNAVPL) nommée, depuis le 1er janvier 2004, pour
+  l'inapte reconnu seul (`inapte_declare_seul_depuis`) : L. 643-4 ne nomme ni
+  l'ex-invalide ni l'incapacité permanente ; elle minorait jusqu'à 25 % l'inapte
+  libéral à qui la loi donne le taux plein.
 effet: >-
   Les retraités partis au taux plein pour inaptitude : 1,36 million fin 2016 (DREES,
   EIR), et avec les ex-invalides 19 % des nouveaux retraités du régime général en 2024

@@ -95,7 +95,20 @@ export function ageDInaptitude(moteur, regime, carriere) {
   }
   const date = dateDEffet(carriere);
   const version = date === null ? null : moteur.invalidites.version("inaptitude", date);
-  if (version === null || !reconnuInapte(carriere, version)) {
+  if (version === null) {
+    return null;
+  }
+  // Le régime que `inapte_declare_seul_depuis` nomme ne sert que l'inapte
+  // reconnu, et depuis sa date : la CNAVPL, « Reconnus inaptes au travail dans
+  // les conditions prévues à l'article L. 643-5 » (L. 643-4, 2°, a), depuis le
+  // 1er janvier 2004 ; ni l'ex-invalide ni l'incapacité permanente, que
+  // L. 643-4 ne nomme pas.
+  const depuis = (version.parametres.inapte_declare_seul_depuis ?? {})[regime];
+  if (depuis !== undefined) {
+    if (date < String(depuis) || !carriere.inaptitude) {
+      return null;
+    }
+  } else if (!reconnuInapte(carriere, version)) {
     return null;
   }
   return ageDeLaFiche(moteur, carriere, version.parametres.age);
