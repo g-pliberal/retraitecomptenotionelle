@@ -7081,6 +7081,7 @@ const MOTIFS_DE_REVERSION = Object.freeze({
   remariage: "rien : son union nouvelle la lui retire",
   non_portee: "non calculée : ce régime n'est pas encore porté",
   veuve_seule: "rien : ce régime ne la sert qu'à la veuve",
+  capital: "versée en capital, dix fois ce montant annuel en une fois",
 });
 
 /**

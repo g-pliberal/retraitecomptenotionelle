@@ -14,7 +14,7 @@ domaine: reversion
 regimes: [gerants_debits_tabac]
 etape: liquider_chaque_regime
 face: droit
-etat: manquante
+etat: approchee
 lit:
 - conjoint.deces, la durée de gestion du défunt, ses points et ceux que retient son allocation
   (ravgdt_rente_ou_capital)
@@ -214,8 +214,8 @@ versions:
       duree_du_mariage_annees: 2
       part_des_points_de_l_orphelin: {demande_jusqu_au_1972_01_01: 0.2, demande_apres: 0.25}
       part_des_points_de_l_enfant_handicape: 0.5
-      remboursement_des_petits_comptes: {seuil_points: 50, coefficient_de_la_veuve: 10, liquidations_jusqu_au: 1974-12-31}
-      minimum_du_gerant_pour_la_reversion_points: {1975-01-01: 150, 1977-01-01: 155}
+      remboursement_des_petits_comptes: {seuil_points: 50, coefficient_de_la_veuve: 10, liquidations_jusqu_au: "1974-12-31"}
+      minimum_du_gerant_pour_la_reversion_points: {"1975-01-01": 150, "1977-01-01": 155}
       allocation_complementaire_du_conjoint_qui_reprend_le_debit: sans condition de durée
   exemples: aucun trouvé
   exemples_cherches: >-
@@ -295,7 +295,7 @@ versions:
       duree_du_mariage_annees: 2
       part_des_points_de_l_orphelin: 0.25
       part_des_points_de_l_enfant_handicape: 0.5
-      remboursement_au_conjoint: {cotisation_minimale_du_defunt_annees: 10, age: 65, part_du_remboursement: 0.5, demande_jusqu_au: 1981-12-31}
+      remboursement_au_conjoint: {cotisation_minimale_du_defunt_annees: 10, age: 65, part_du_remboursement: 0.5, demande_jusqu_au: "1981-12-31"}
       minimum_du_gerant_pour_la_reversion_points: 155
       allocation_complementaire_du_conjoint_qui_reprend_le_debit: sans condition de durée
   exemples: aucun trouvé
@@ -463,7 +463,7 @@ versions:
       part_des_points_de_l_enfant_handicape: 0.5
       remariage: fin définitive du service
       retroactivite_au_deces: demande du conjoint d'un allocataire dans l'année du décès
-      minimum_du_gerant_pour_la_reversion_points: {1981-11-20: 155, 1982-01-01: 300}
+      minimum_du_gerant_pour_la_reversion_points: {"1981-11-20": 155, "1982-01-01": 300}
       seuil_du_capital_de_reversion_points: 150
       annuites_du_capital: 10
       remboursement_au_conjoint: celui de conjoint_survivant_de_1978
@@ -717,6 +717,13 @@ versions:
       seuil_de_la_rente_de_sept_a_quinze_ans_points: 150
       duree_du_capital_annees: 7
       montant_du_capital: non écrit
+      # Lecture choisie : dix annuités de la base, comme le capital du gérant (article 16) et
+      # comme l'article 24 le disait de 1987 à 2005.
+      annuites_du_capital: 10
+      retroactivite_au_deces: demande du conjoint d'un allocataire dans l'année du décès
+      ex_conjoints: non_remaries
+      perte_au_remariage: [mariage]
+      fiabilite: moyenne
       part_des_points_de_l_orphelin: 0.25
       part_des_points_de_l_enfant_handicape: 0.5
       remariage: >-
@@ -788,10 +795,15 @@ versions:
     parametres:
       part_des_points_du_conjoint: 0.5
       age_du_conjoint: 60
+      duree_du_mariage_annees: 2
       minimum_de_points_plus_de_quinze_ans: 200
       seuil_de_la_rente_de_sept_a_quinze_ans_points: 150
       duree_du_capital_annees: 7
       montant_du_capital: non écrit
+      annuites_du_capital: 10
+      ex_conjoints: non_remaries
+      perte_au_remariage: [mariage]
+      fiabilite: moyenne
       remariage: fin du service ; le droit revient à la dissolution de la nouvelle union
       allocation_complementaire_du_conjoint_qui_continue_le_debit: celle de reversion_de_2006
   exemples: aucun trouvé
@@ -802,10 +814,31 @@ versions:
 approximations:
 - version: [reversion_de_2006, reversion_de_2018]
   ecart: >-
-    Le modèle ne sert aucune réversion du régime : aucune fiche de réversion ne le porte, et la
-    ligne du régime vaut 0 (motif non_portee) ; ni la moitié des points, ni les seuils de 200 et de 150
-    points, ni le capital sous sept ans, ni le partage au prorata des mariages, ni l'allocation
-    complémentaire du conjoint qui continue le débit (article 23, III, a) ne sont modélisés.
+    Le capital de réversion n'a plus de montant écrit depuis 2006 (article 24) : le modèle le
+    prend à dix annuités de la base, comme le capital du gérant (article 16) et comme l'article 24
+    le disait de 1987 à 2005, et le compte en rente aux totaux (motif capital), sans borne de
+    durée. Le capital est aussi dû quand le gérant a lui-même reçu le sien : l'article 24 ne
+    distingue pas (question au propriétaire).
+  effet: >-
+    non mesuré ; le cas 4 du dossier, 6 exercices à 20 000 € : un capital de 996,11 €, compté
+    99,61 € par an
+- version: [reversion_de_2006, reversion_de_2018]
+  ecart: >-
+    Lecture choisie : les points « à retenir pour déterminer, conformément aux articles 11, 14 et
+    16 ci-dessus, l'allocation » sont ceux de l'allocation avant la réduction de l'article 11,
+    faite « sur l'allocation viagère », non sur les points ; l'autre lecture reverse la moitié de
+    l'allocation réduite.
+  effet: >-
+    la réversion du cas 2 du dossier, partie à 63 ans : 1 006,89 € par an, 896,13 € dans l'autre
+    lecture
+- version: [reversion_de_2006, reversion_de_2018]
+  ecart: >-
+    Le service avant soixante ans avec un enfant à charge, et sa suspension quand l'enfant cesse
+    de l'être, ne sont pas modélisés : la réversion part au trimestre qui suit les soixante ans.
+    La demande est supposée faite dès que les conditions sont remplies ; la rétroactivité au décès
+    (2006 à 2018) n'est prise que lorsqu'elles le sont au décès. Le droit recouvré à la
+    dissolution d'une nouvelle union, l'allocation complémentaire du conjoint qui continue le
+    débit (article 23, III, a) ne sont pas modélisés.
   effet: non mesuré
 - version: [veuve_de_1963, veuve_de_1971, conjoint_survivant_de_1978, conjoint_d_un_allocataire_de_1981, moitie_des_points_retenus_de_1981, moitie_des_points_retenus_de_1986, sans_duree_minimale_de_1991, reversion_de_2006, reversion_de_2018]
   ecart: les allocations d'orphelin et d'enfant majeur handicapé ne sont pas modélisées
@@ -910,17 +943,23 @@ sources:
 reformes: [ravgdt_1963, ravgdt_1990]
 code:
   javascript: >-
-    moteur/js/droit/reversion.js : reversion
+    moteur/js/droit/reversion.js : reversion, reversionTabac, trimestreSuivant
   parametres: >-
     regimes/gerants_debits_tabac.yaml : avantages_non_contributifs ;
-    contenu.parametres de chaque version : age_du_conjoint, allocation_complementaire_du_conjoint_qui_continue_le_debit, allocation_complementaire_du_conjoint_qui_reprend_le_debit, allocation_personnelle_de_la_veuve_qui_reprend_le_debit, annuites_du_capital, base, duree_du_capital_annees, duree_du_mariage_annees, enfants_a_charge_pour_le_service_avant_60_ans, minimum_de_points_plus_de_quinze_ans, minimum_du_gerant_pour_la_reversion_points, montant_du_capital, part_des_points_de_l_enfant_handicape, part_des_points_de_l_orphelin, part_des_points_du_conjoint, remariage, remboursement_au_conjoint, remboursement_des_petits_comptes, retroactivite_au_deces, seuil_de_la_rente_de_sept_a_quinze_ans_points, seuil_du_capital_de_reversion_points
+    contenu.parametres de chaque version : age_du_conjoint, allocation_complementaire_du_conjoint_qui_continue_le_debit, allocation_complementaire_du_conjoint_qui_reprend_le_debit, allocation_personnelle_de_la_veuve_qui_reprend_le_debit, annuites_du_capital, base, duree_du_capital_annees, duree_du_mariage_annees, enfants_a_charge_pour_le_service_avant_60_ans, ex_conjoints, fiabilite, minimum_de_points_plus_de_quinze_ans, minimum_du_gerant_pour_la_reversion_points, montant_du_capital, part_des_points_de_l_enfant_handicape, part_des_points_de_l_orphelin, part_des_points_du_conjoint, perte_au_remariage, remariage, remboursement_au_conjoint, remboursement_des_petits_comptes, retroactivite_au_deces, seuil_de_la_rente_de_sept_a_quinze_ans_points, seuil_du_capital_de_reversion_points
   tests: tests/temoins/simulations.json, les carrières du statut gerant_debit_tabac ; tests/test_ravgdt.py
   moteur: >-
-    Aujourd'hui : aucune réversion servie ; le fichier de régime l'ouvre
-    (avantages_non_contributifs, reversion), mais aucune fiche de Reversions.FICHES ne porte le
-    régime, et reversion pose sa ligne à 0 (motif non_portee). À créer : reversionTabac (moteur/js/droit/reversion.js), appelée par la réversion
-    pour le régime gerants_debits_tabac ; le cas 6 du dossier attend une entrée de la façade
-    testée.
+    reversionTabac, appelée par reversion pour la fiche ravgdt_reversion, que Reversions.FICHES
+    porte : pour un décès depuis 2006, la moitié des points que retient l'allocation du défunt
+    (sa pension au départ, sans la réduction de l'article 11, sur la valeur de service de sa
+    date d'effet ; mort avant son départ, celle qu'il eût obtenue au décès, ses années comptées
+    jusqu'au décès), servie à la valeur de service du décès, au survivant
+    marié depuis deux ans sauf enfant, au trimestre civil qui suit ses soixante ans ou le décès ;
+    de 2006 à 2018, au mois qui suit le décès pour le conjoint d'un allocataire qui a déjà
+    soixante ans. Plus de quinze ans, une rente sur 200 points au moins ; de sept à quinze ans,
+    une rente à 150 points, un capital en deçà ; sous sept ans, un capital de dix annuités, compté
+    en rente (motif capital). Avant 2006 : non_portee. Le régime est complémentaire : sa
+    réversion ne compte pas aux ressources du régime général.
 historique:
 - >-
   2026-11-24 — écrite au format de la note 0009, sur les articles 20, 21 et 24 de l'arrêté et
@@ -953,6 +992,10 @@ historique:
   valeur de service, ce que LEGI n'a pu reporter, et l'article 24 récrit ne la verse plus en une
   fois. L'arrêté du 10 septembre 2018, lu en entier, vaut le 28 septembre 2018 : les versions
   reversion_de_2006 et reversion_de_2018 passent au statut lue.
+- >-
+  2026-12-05 — portée au moteur pour les décès depuis 2006 (reversionTabac) ; versions de 2006 et de
+  2018 : annuites_du_capital, ex_conjoints, perte_au_remariage, fiabilite, et la durée de mariage
+  de 2018, que l'arrêté du 10 septembre 2018 garde ; état approchee.
 effet: >-
   Les conjoints et orphelins des gérants de débits de tabac : la réversion, ses seuils et son
   capital.

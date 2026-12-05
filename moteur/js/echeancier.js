@@ -358,7 +358,8 @@ export class Echeancier {
       durees = this.dureesAuDepart;
     }
     this.reversion = reversion(this.moteur, pensions, carriere, annee, null, enCapital,
-      majorations, durees, minima, maxima, avantLeDepart, apres, sansAnticipation);
+      majorations, durees, minima, maxima, avantLeDepart, apres, sansAnticipation,
+      avantLeDepart ? null : this._pensionsDuDepart());
     const survivant = carriere.conjoint.personne;
     const evenement = new Evenement({
       id: `reversion_${survivant}`, date: moisSuivant(carriere.deces),
@@ -384,7 +385,14 @@ export class Echeancier {
     const [annee, pensions, enCapital, majorations, minima, maxima, apres, sansAnticipation] = (
       this._pensionsAuDeces(carriere, deces));
     this.reversion = reversion(this.moteur, pensions, carriere, annee, deces, enCapital,
-      majorations, this.dureesAuDepart, minima, maxima, false, apres, sansAnticipation);
+      majorations, this.dureesAuDepart, minima, maxima, false, apres, sansAnticipation,
+      this._pensionsDuDepart());
+  }
+
+  /** La pension de chaque régime au départ, en euros de sa date d'effet. */
+  _pensionsDuDepart() {
+    return Object.fromEntries(this.auDepart.pensions_par_regime
+      .map((p) => [p.regime, p.montant]));
   }
 
   /**

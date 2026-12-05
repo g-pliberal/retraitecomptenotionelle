@@ -1179,7 +1179,7 @@ class Reversions:
               "reversion_carcdsf", "reversion_cavamac",
               "reversion_fspoeie", "reversion_cnavpl",
               "reversion_carmf", "reversion_asv_medecins",
-              "reversion_cese", "reversion_cci_paris",
+              "reversion_cese", "reversion_cci_paris", "ravgdt_reversion",
               "cultes_alsace_moselle_reversion",
               "majoration_forfaitaire_reversion")
 

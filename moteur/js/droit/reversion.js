@@ -36,13 +36,16 @@
  * survivant quand sa fiche le dit (`jusquAuRemariage`).
  */
 
+import { DateMois } from "../calendrier.js";
 import * as chrono from "../chronologie.js";
 import { Fiabilite, fiabiliteDepuisTexte, nomFiabilite } from "../serie.js";
 import {
   REGIMES_ALIGNES, REGIMES_ALIGNES_TETE, luraApplicable, regimesDe, teteDeSuccession,
 } from "./coordonner.js";
-import { ageLegalDuConjointSurvivant } from "./commun.js";
-import { maximumDesPensions, valeurDuPoint } from "./liquider.js";
+import { ageLegalDuConjointSurvivant, periodeDeLiquidation } from "./commun.js";
+import {
+  anneesDExercice, maximumDesPensions, reductionTabac, valeurDuPoint, valeurPointFiche,
+} from "./liquider.js";
 
 /** La version du schéma que `Reversion.donnees` suit. */
 export const SCHEMA_VERSION = 1;
@@ -59,6 +62,7 @@ export const MOTIFS = Object.freeze({
   remariage: "perdue par l'union qu'il a formée avant sa date d'effet",
   non_portee: "la réversion de ce régime n'est pas encore portée",
   veuve_seule: "le texte ne la donne qu'à la veuve",
+  capital: "versée en capital, dix annuités en une fois ; comptée ici en rente",
 });
 
 /**
@@ -655,6 +659,97 @@ function reversionDeLaCciParis(parametres, carriere, conjoint, regime, base, par
   return jusquAuRemariage(ligne(regime, base, taux * base * part + majoration, "servie",
     fiche, version, taux, dateEffet, fiabilite, majoration).avec({ part }),
   parametres, conjoint);
+}
+
+/**
+ * Le premier jour du trimestre civil qui suit celui du jour `jour`.
+ */
+function trimestreSuivant(jour) {
+  const annee = Number(jour.slice(0, 4));
+  const trimestre = Math.floor((Number(jour.slice(5, 7)) - 1) / 3);
+  return trimestre === 3 ? `${annee + 1}-01-01`
+    : `${annee}-${String(3 * trimestre + 4).padStart(2, "0")}-01`;
+}
+
+/**
+ * La réversion des gérants de débits de tabac depuis 2006 (fiche
+ * `ravgdt_reversion` ; arrêté du 13 novembre 1963, articles 20 et 24,
+ * rédactions du 21 décembre 2005 et du 10 septembre 2018) : « la moitié du
+ * nombre de " points tabac " à retenir pour déterminer, conformément aux
+ * articles 11, 14 et 16 ci-dessus, l'allocation acquise par le gérant
+ * décédé » — quinzièmes et minimum de 400 points compris, sans la réduction
+ * de l'article 11, faite « sur l'allocation viagère » (lecture choisie) ; au
+ * survivant marié depuis deux ans au décès, sauf enfant du mariage, à
+ * soixante ans, au premier jour du trimestre civil qui suit la demande, faite
+ * dès que les conditions sont remplies ; de 2006 à 2018, la demande du
+ * conjoint d'un allocataire rétroagit au décès. Plus de quinze ans de
+ * gestion : une rente, sur 200 points au moins ; de sept à quinze ans, une
+ * rente à 150 points de base, un capital en deçà ; sous sept ans, un capital,
+ * que le texte ne chiffre plus : dix annuités de la base (lecture choisie),
+ * que la ligne compte en rente. Les points de la base, qui ne décident que
+ * des seuils, sont son montant sur la valeur de service de l'année des
+ * montants. Les versions d'avant 2006 ne sont pas portées.
+ */
+function reversionTabac(moteur, table, fiche, carriere, conjoint, regime, base, part, deces,
+  lendemain, enfants, annee, avantLeDepart, pensionsAuDepart, fiabilite, ligne) {
+  const version = table.version(fiche, lendemain, deces);
+  const parametres = version.parametres;
+  if (parametres.minimum_de_points_plus_de_quinze_ans === undefined) {
+    return new ReversionRegime({ regime, base, montant: 0.0, motif: "non_portee" });
+  }
+  const taux = Number(parametres.part_des_points_du_conjoint);
+  const soixante = chrono.plusAns(conjoint.naissance,
+    Math.trunc(Number(parametres.age_du_conjoint)));
+  const remplies = soixante > deces ? soixante : deces;
+  const dateEffet = parametres.retroactivite_au_deces && !avantLeDepart && remplies === deces
+    ? lendemain : trimestreSuivant(remplies);
+  if (!mariageDure(conjoint, deces, enfants, Number(parametres.duree_du_mariage_annees))) {
+    return ligne(regime, base, 0.0, "mariage", fiche, version, taux, dateEffet, fiabilite)
+      .avec({ part });
+  }
+  // La valeur de service à un mois : la série du régime, sinon le bloc
+  // `servi` de son fichier, comme la liquidation la lit.
+  const serviceAu = (quand) => valeurDuPoint(moteur, regime, quand)?.[0]
+    ?? valeurPointFiche(moteur, periodeDeLiquidation(moteur.catalogue.obtenir(regime), quand),
+      quand.annee);
+  const anneeDuDeces = Number(deces.slice(0, 4));
+  const trimestreDuDeces = new DateMois(anneeDuDeces,
+    3 * Math.floor((Number(deces.slice(5, 7)) - 1) / 3) + 1);
+  // Les points que retient l'allocation : la pension du départ, sans la
+  // réduction que la liquidation y a faite quand sa ligne du fichier du
+  // régime la porte (`abattement_points`), sur la valeur de service de sa
+  // date d'effet ; mort avant son départ, celle qu'il eût obtenue au premier
+  // jour du trimestre de son décès, sans réduction, sur la carrière arrêtée.
+  const liquidation = periodeDeLiquidation(moteur.catalogue.obtenir(regime),
+    carriere.dateLiquidation);
+  const reduction = avantLeDepart || liquidation?.abattement_points !== "ravgdt" ? 1.0
+    : reductionTabac(moteur, carriere, carriere.age_liquidation || 0.0);
+  const auDepart = avantLeDepart ? base : ((pensionsAuDepart ?? {})[regime] ?? base);
+  const serviceAuDepart = serviceAu(avantLeDepart ? trimestreDuDeces : carriere.dateLiquidation);
+  // Servie à la valeur de service du décès, ou de la fin de l'année des
+  // montants quand il est plus tardif.
+  const service = serviceAu(annee === anneeDuDeces
+    ? { annee, mois: Number(deces.slice(5, 7)) } : { annee, mois: 12 });
+  let montant = taux * base / reduction;
+  let motif = "servie";
+  let fiabiliteLigne = fiabilite;
+  if (serviceAuDepart > 0 && service > 0) {
+    const points = taux * auDepart / reduction / serviceAuDepart;
+    const exerces = avantLeDepart ? carriere.arreteeAuDeces(trimestreDuDeces) : carriere;
+    const annees = Math.max(1, Math.floor(anneesDExercice(moteur, exerces, regime) + 1e-9));
+    const minimum = Number(parametres.minimum_de_points_plus_de_quinze_ans);
+    montant = (annees > 15 ? Math.max(points, minimum) : points) * service;
+    if (annees <= 15 && (annees < Number(parametres.duree_du_capital_annees)
+        || points < Number(parametres.seuil_de_la_rente_de_sept_a_quinze_ans_points))) {
+      motif = "capital";
+    }
+  } else {
+    // Sans valeur de service, ni les points ni les seuils : la moitié de la
+    // pension, estimée.
+    fiabiliteLigne = Math.min(fiabilite, Fiabilite.ESTIMEE);
+  }
+  return jusquAuRemariage(ligne(regime, base, montant * part, motif, fiche, version, taux,
+    dateEffet, fiabiliteLigne).avec({ part }), parametres, conjoint);
 }
 
 /**
@@ -1894,12 +1989,15 @@ function periodeSuivante(moteur, periodicite, carriere, deces, annee, montant) {
  * `majorationsSansAnticipation` donne, régime par régime, sa majoration pour
  * enfants sans le coefficient d'anticipation de sa pension, sous le même
  * plafond : la version qui le dit (`majoration_sans_anticipation`) la reverse
- * au lieu de `majorations`. Voir `reversion` du Python.
+ * au lieu de `majorations`. `pensionsAuDepart` donne, régime par régime, la
+ * pension du défunt à son départ, en euros de sa date d'effet : la réversion
+ * des gérants de débits de tabac en relit les points. Voir `reversion` du
+ * Python.
  */
 export function reversion(moteur, pensions, carriere, annee, decesSuppose = null,
   enCapital = new Set(), majorations = null, durees = null, minima = null,
   maxima = null, avantLeDepart = false, majorationsDesPensions = null,
-  majorationsSansAnticipation = null) {
+  majorationsSansAnticipation = null, pensionsAuDepart = null) {
   const conjoint = carriere.conjoint;
   const deces = decesSuppose === null ? carriere.deces : decesSuppose;
   if (deces === null || conjoint === null) {
@@ -1987,6 +2085,12 @@ export function reversion(moteur, pensions, carriere, annee, decesSuppose = null
       lignes.set(regime, reversionDuCese(moteur, table, fiche, carriere, conjoint, regime,
         base, part, deces, lendemain, depart, enfants, annee, avantLeDepart, fiabilite, ligne));
       autresBases += lignes.get(regime).montant;
+      continue;
+    }
+    if (fiche.id === "ravgdt_reversion") {
+      lignes.set(regime, reversionTabac(moteur, table, fiche, carriere, conjoint, regime, base,
+        part, deces, lendemain, enfants, annee, avantLeDepart, pensionsAuDepart, fiabilite,
+        ligne));
       continue;
     }
     if (fiche.id === "reversion_cci_paris") {

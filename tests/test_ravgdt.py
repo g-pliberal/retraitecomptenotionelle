@@ -277,3 +277,168 @@ def test_une_date_d_effet_de_2005_garde_la_rente_entiere(simulateur):
         age=65.75))
     assert pension.montant > 0 and "/15" not in pension.detail
     assert pension.capital is None
+
+
+# --- Le moteur : la réversion, depuis 2006 -------------------------------------------
+
+#: Le veuf de la gérante, né en mars 1958, marié en juin 1985 : soixante ans passés.
+VEUF = {"naissance": "1958-03-01", "sexe": "H", "mariage": "1985-06", "ressources": 0.0}
+
+
+def _reversion_tabac(simulateur, remises: dict[int, float], deces: str, conjoint=None,
+                     naissance=1961, age=65.0):
+    """La ligne de réversion du régime que laisse la gérante née en janvier
+    ``naissance``, partie à ``age`` ans, morte le jour ``deces``."""
+    import facade
+    from retraite_notionnelle.types_du_pont.carriere import LigneRelevee
+    carriere = simulateur.carriere_releve(
+        naissance, "F", [LigneRelevee(annee, "gerant_debit_tabac", montant)
+                         for annee, montant in sorted(remises.items())], age,
+        conjoint=VEUF if conjoint is None else conjoint, deces=deces)
+    echeancier = facade.Echeancier(simulateur)
+    echeancier.parcourir(carriere, 2026)
+    return next(ligne for ligne in echeancier.reversion.regimes
+                if ligne.regime == "gerants_debits_tabac")
+
+
+@pytest.mark.rapide
+def test_la_reversion_porte_sur_la_moitie_des_points_retenus(simulateur):
+    """« La liquidation de l'allocation de réversion est effectuée sur la base de la
+    moitié du nombre de " points tabac " à retenir pour déterminer [...] l'allocation
+    acquise par le gérant décédé » (arrêté du 13 novembre 1963, article 20, rédaction de
+    2018, LEGIARTI000037438992) ; plus de quinze ans : « une rente annuelle égale au
+    produit du nombre de points multiplié par la valeur de service du point » (article 24,
+    LEGIARTI000037438986). Le cas 6 du dossier : la gérante du cas 1, 832,14 points, morte
+    le 10 mai 2026 ; son veuf de 68 ans : 416,07 × 2,42 € = 1 006,89 € par an, au
+    premier jour du trimestre civil qui suit sa demande, le 1er juillet 2026."""
+    points = _points_des_exercices(range(2005, 2026), 20_000.0)
+    assert points / 2 * 2.42 == pytest.approx(1_006.89, abs=0.01)
+    ligne = _reversion_tabac(simulateur, {annee: 20_000.0 for annee in range(2005, 2026)},
+                             "2026-05-10")
+    assert (ligne.motif, ligne.version, ligne.date_effet, ligne.taux) == (
+        "servie", "reversion_de_2018", "2026-07-01", 0.5)
+    assert ligne.montant == pytest.approx(points / 2 * 2.42, abs=0.01)
+
+
+@pytest.mark.rapide
+def test_la_reversion_d_onze_ans_porte_sur_les_points_proratises(simulateur):
+    """Les points « à retenir pour déterminer, conformément aux articles 11, 14 et 16
+    ci-dessus, l'allocation » : sous quinze ans, les quinzièmes de l'article 16 ; de sept
+    à quinze ans, plus de 150 points de base, une rente (article 24). Le cas 3 du
+    dossier : 663,45 × 11/15 / 2 = 243,27 points, 588,70 € par an."""
+    points = _points_des_exercices(range(2015, 2026), 40_000.0)
+    assert points * 11 / 15 / 2 * 2.42 == pytest.approx(588.70, abs=0.01)
+    ligne = _reversion_tabac(simulateur, {annee: 40_000.0 for annee in range(2015, 2026)},
+                             "2026-05-10")
+    assert ligne.motif == "servie"
+    assert ligne.montant == pytest.approx(points * 11 / 15 / 2 * 2.42, abs=0.01)
+
+
+@pytest.mark.rapide
+def test_la_reversion_ne_porte_pas_la_reduction_du_gerant(simulateur):
+    """La réduction de l'article 11 se fait « sur l'allocation viagère », non sur les
+    points : la réversion de la gérante du cas 2, partie à 63 ans et servie 11 % de
+    moins, porte sur la moitié de ses 832,14 points, 1 006,89 €, non 896,13 € (lecture
+    choisie, fiche ravgdt_reversion)."""
+    points = _points_des_exercices(range(2005, 2026), 20_000.0)
+    ligne = _reversion_tabac(simulateur, {annee: 20_000.0 for annee in range(2005, 2026)},
+                             "2026-05-10", naissance=1963, age=63.0)
+    assert ligne.base == pytest.approx(points * 2.42 * 0.89, abs=0.01)
+    assert ligne.montant == pytest.approx(points / 2 * 2.42, abs=0.01)
+
+
+@pytest.mark.rapide
+def test_sous_sept_ans_la_reversion_est_un_capital(simulateur):
+    """« Une durée d'exercice inférieure à 7 ans : l'allocation est un capital sous
+    forme de versement unique, quel que soit le nombre de points » (article 24). Son
+    montant n'est plus écrit depuis 2006 : dix fois la rente de la base, comme le
+    capital du gérant (lecture choisie). Le cas 4 du dossier : 205,81 × 6/15 / 2 = 41,16
+    points, un capital de 996,11 €, compté en rente aux totaux, 99,61 € par an."""
+    points = _points_des_exercices(range(2020, 2026), 20_000.0)
+    assert 10 * points * 6 / 15 / 2 * 2.42 == pytest.approx(996.11, abs=0.01)
+    ligne = _reversion_tabac(simulateur, {annee: 20_000.0 for annee in range(2020, 2026)},
+                             "2026-05-10")
+    assert ligne.motif == "capital"
+    assert ligne.montant == pytest.approx(points * 6 / 15 / 2 * 2.42, abs=0.01)
+
+
+@pytest.mark.rapide
+def test_le_veuf_de_moins_de_soixante_ans_attend_ses_soixante_ans(simulateur):
+    """« d'être âgé d'au moins soixante ans ou d'avoir un enfant à charge » (article
+    20) : le veuf né le 15 août 1971 demande à ses soixante ans, le 15 août 2031, et
+    reçoit au 1er octobre 2031, premier jour du trimestre civil qui suit."""
+    veuf = VEUF | {"naissance": "1971-08-15"}
+    ligne = _reversion_tabac(simulateur, {annee: 20_000.0 for annee in range(2005, 2026)},
+                             "2026-05-10", conjoint=veuf)
+    assert (ligne.motif, ligne.date_effet) == ("servie", "2031-10-01")
+
+
+@pytest.mark.rapide
+def test_sans_deux_ans_de_mariage_ni_enfant_point_de_reversion(simulateur):
+    """« que son mariage avec le défunt a été contracté au moins deux ans avant le
+    décès [...] Cette condition d'antériorité des deux ans de mariage n'est pas exigée
+    lorsqu'un enfant est issu de ce mariage » (article 20)."""
+    veuf = VEUF | {"mariage": "2025-06"}
+    ligne = _reversion_tabac(simulateur, {annee: 20_000.0 for annee in range(2005, 2026)},
+                             "2026-05-10", conjoint=veuf)
+    assert (ligne.montant, ligne.motif) == (0.0, "mariage")
+
+
+@pytest.mark.rapide
+def test_de_2006_a_2018_la_demande_du_conjoint_d_un_allocataire_retroagit_au_deces(
+        simulateur):
+    """« la demande formulée par le conjoint d'un allocataire dans le délai d'un an
+    après le décès du bénéficiaire du droit en principal rétroagit à la date du décès »
+    (article 20, rédaction de 2005, LEGIARTI000006787914) : la gérante née en janvier
+    1945, partie en 2010 après quinze exercices à 3 000 €, servie sur le minimum de 400
+    points (article 16), morte le 10 mai 2015, laisse une réversion au 1er juin 2015, non
+    au 1er juillet ; sur la moitié de ses 400 points, à la valeur de service de mai 2015,
+    2,11 € (fichier du régime, bloc servi) : 422,00 € par an, quelle que soit la
+    revalorisation de sa pension depuis 2010."""
+    veuf = VEUF | {"naissance": "1940-03-01", "mariage": "1965-06"}
+    ligne = _reversion_tabac(simulateur, {annee: 3_000.0 for annee in range(1995, 2010)},
+                             "2015-05-10", conjoint=veuf, naissance=1945)
+    assert (ligne.motif, ligne.version, ligne.date_effet) == (
+        "servie", "reversion_de_2006", "2015-06-01")
+    assert ligne.montant == pytest.approx(200 * 2.11, abs=0.01)
+
+
+@pytest.mark.rapide
+def test_morte_avant_son_depart_la_gerante_compte_ses_annees_jusqu_au_deces(simulateur):
+    """L'article 24 lit la durée d'exercice du gérant décédé : la gérante qui déclare 21
+    exercices de 2005 à 2025, morte le 10 mai 2012, n'en a accompli que sept (2005 à
+    2011) ; sa pension eue au décès, en quinzièmes, fait moins de 150 points de base :
+    un capital, non la rente de plus de quinze ans."""
+    ligne = _reversion_tabac(simulateur, {annee: 20_000.0 for annee in range(2005, 2026)},
+                             "2012-05-10")
+    assert ligne.motif == "capital"
+    points = _points_des_exercices(range(2005, 2012), 20_000.0)
+    assert points * 7 / 15 / 2 < 150
+
+
+@pytest.mark.rapide
+def test_avant_2006_la_reversion_n_est_pas_portee(simulateur):
+    """Les rédactions d'avant 2006 de l'article 24 ne sont pas au moteur : la ligne le
+    dit, sans montant."""
+    veuf = VEUF | {"naissance": "1935-03-01", "mariage": "1960-06"}
+    ligne = _reversion_tabac(simulateur, {annee: 20_000.0 for annee in range(1990, 2003)},
+                             "2005-05-10", conjoint=veuf, naissance=1938)
+    assert (ligne.montant, ligne.motif) == (0.0, "non_portee")
+
+
+@pytest.mark.rapide
+def test_de_sept_a_quinze_ans_sous_cent_cinquante_points_la_reversion_est_un_capital(
+        simulateur):
+    """« Une durée d'exercice comprise entre 7 et 15 ans : - si la base de calcul de cette
+    allocation est de moins de 150 points, l'allocation de réversion est un capital »
+    (article 24) : 8 exercices de 2018 à 2025 à 40 000 €, plus de 300 points, servis
+    en rente à la gérante ; leur moitié aux 8/15, moins de 150 points, en capital au
+    veuf."""
+    annees = range(2018, 2026)
+    points = _points_des_exercices(annees, 40_000.0)
+    assert points > 300 and points * 8 / 15 / 2 < 150
+    remises = {annee: 40_000.0 for annee in annees}
+    assert _pension_tabac(simulateur, _carriere(simulateur, remises)).capital is None
+    ligne = _reversion_tabac(simulateur, remises, "2026-05-10")
+    assert ligne.motif == "capital"
+    assert ligne.montant == pytest.approx(points * 8 / 15 / 2 * 2.42, abs=0.01)
