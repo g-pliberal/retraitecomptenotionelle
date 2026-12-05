@@ -1,7 +1,7 @@
 # La Compagnie générale des eaux entre au modèle : la rente du régime général
 
 **La demande.** Le 3 décembre, neuvième des fiches préparées hors du dépôt que
-Gilles fait intégrer une à une, après la CARCOM : le régime spécial de la
+le propriétaire fait intégrer une à une, après la CARCOM : le régime spécial de la
 Compagnie générale des eaux (dossier du projet
 `architecture/compagnie-generale-des-eaux/`, préparé le 24 novembre, complété
 le 29 par les fac-similés du JO). Sur Opus 5.5, relu sur Fable 5.2 ; aucun

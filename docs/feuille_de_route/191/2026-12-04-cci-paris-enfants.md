@@ -33,7 +33,7 @@ Corrigés : la mère de trois enfants au titre A par sa durée propre (née en
 1953, quinze ans, partie en 1998 : elle perdait bonification et majoration) ;
 les lectures déclarées dans la fiche ; l'avantage du registre.
 
-**Lectures, pour la caisse et pour Gilles.** L'annuité de bonification à 2 % ;
+**Lectures, pour la caisse et pour le propriétaire.** L'annuité de bonification à 2 % ;
 les années qui manquent à la mère du titre B comptées sans ses bonifications
 (11,25 % pour quinze ans sur vingt, et non 4 %), le titre B n'en ayant
 « aucune » ; la bonification entière aux annuités, le cinquième ne bornant

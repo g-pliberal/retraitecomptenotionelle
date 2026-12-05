@@ -1,6 +1,6 @@
 # Action 194 : le taux et la proratisation, trois parties prouvées
 
-Le 21 novembre 2026. Session sur Opus 5.5, comme Gilles l'a choisi pour ces
+Le 21 novembre 2026. Session sur Opus 5.5, comme le propriétaire l'a choisi pour ces
 briefs (le dépôt voudrait Fable 5.2) ; un point consulté auprès d'une session
 Fable 5.2. Posée sur la décote prouvée, non publiée à son début : à publier
 après elle.

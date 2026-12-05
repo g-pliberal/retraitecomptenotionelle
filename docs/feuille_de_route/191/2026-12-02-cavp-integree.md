@@ -1,7 +1,7 @@
 # La complémentaire de la CAVP entre au modèle : la pension en trimestres, la valeur selon la génération
 
 **La demande.** Le 2 décembre, cinquième des fiches préparées hors du dépôt
-que Gilles fait intégrer une à une, après la CNBF : la complémentaire en
+que le propriétaire fait intégrer une à une, après la CNBF : la complémentaire en
 répartition des pharmaciens (dossier du projet `architecture/cavp-complementaire/`,
 préparé le 24 novembre ; note `191/2026-11-24-cavp-complementaire-en-trimestres.md`).
 Sur Opus 5.5 ; aucun autre chantier ne touchait les fichiers communs.

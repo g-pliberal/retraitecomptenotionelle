@@ -1,7 +1,7 @@
 # Le personnel statutaire de la CANSSM entre au modèle : la pension du code à quinze ans, la coordination en deçà
 
 **La demande.** Le 2 décembre, sixième des fiches préparées hors du dépôt que
-Gilles fait intégrer une à une, après la CAVP et les militaires : le régime du
+le propriétaire fait intégrer une à une, après la CAVP et les militaires : le régime du
 personnel statutaire de la Caisse autonome nationale de la sécurité sociale
 dans les mines (dossier du projet `architecture/canssm-personnel/`, préparé le
 24 novembre). Sur Opus 5.5 ; aucun autre chantier ne touchait les fichiers

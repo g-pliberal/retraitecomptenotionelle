@@ -1,6 +1,6 @@
 # Mayotte : le salarié cotise aux taux de sa caisse, sous son plafond
 
-**La demande.** Le 4 décembre, Gilles demande d'intégrer en priorité les régimes
+**La demande.** Le 4 décembre, le propriétaire demande d'intégrer en priorité les régimes
 du dossier du projet absents de `main`. Pour Mayotte
 (`architecture/salaries-de-mayotte/` des fichiers du projet, préparé le
 24 novembre), la partie qui n'attend aucune décision : les cotisations (étape 4
@@ -46,6 +46,6 @@ lecteur du tableau tourné qui pouvait lire de travers sans erreur.
 Sécurité sociale. La formule du décret de 1987 et la liquidation à nouveau de
 2003 (étape 5), le minimum, les années du salaire moyen, les coefficients de
 2004 à 2012 : étapes suivantes, sans décision. La minoration et le Smig
-d'avant 2002 attendent Gilles. Hors du diff : la fiche de paie du profil
+d'avant 2002 attendent le propriétaire. Hors du diff : la fiche de paie du profil
 `salarie_prive` prélève au salarié de Mayotte la contribution d'équilibre
 général de l'Agirc-Arrco, qui ne s'y applique pas.

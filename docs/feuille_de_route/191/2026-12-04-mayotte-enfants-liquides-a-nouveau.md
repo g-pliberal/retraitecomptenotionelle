@@ -24,4 +24,4 @@ non 36, 2 837,62 € par an en 2003 au lieu de 2 084,78 €. Aucun témoin.
 l'éducation est ambiguë, tranchée au plus sûr et mise au lot ; ajouté le test
 de l'enfant porté par le régime général.
 
-**Reste.** Au lot de Gilles : l'éducation jusqu'au 1er janvier 2003 ?
+**Reste.** Au lot du propriétaire : l'éducation jusqu'au 1er janvier 2003 ?

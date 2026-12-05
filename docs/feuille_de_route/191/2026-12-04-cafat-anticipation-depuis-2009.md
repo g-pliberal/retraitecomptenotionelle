@@ -1,9 +1,9 @@
 # La CAFAT de Nouvelle-Calédonie : l'anticipation depuis 2009, au barème de la caisse
 
-**La demande.** Le 4 décembre, Gilles demande d'intégrer d'abord les régimes
+**La demande.** Le 4 décembre, le propriétaire demande d'intégrer d'abord les régimes
 préparés dans les fichiers du projet et absents de GitHub ; le dossier
 `architecture/cafat-nouvelle-caledonie/` (préparation du 24 novembre) en est
-un. Deux décisions y attendent Gilles (le rendement de 1975 à 2000, celui de
+un. Deux décisions y attendent le propriétaire (le rendement de 1975 à 2000, celui de
 2008 à 2014) ; l'inventaire du matin dit ce qui entre sans elles : les cas C,
 D, F et H, dont le rendement (2020, 2026) est lu. Sur Opus 5.5, relu sur
 Fable 5.2 ; règle 1 du propriétaire, le texte étant clair. Aucun autre
@@ -54,4 +54,4 @@ l'ordre de la préparation : (1) les versions de 1961 à 2008 (dès 55 ans,
 d'aucune décision pour la règle mais attendent une seconde lecture ; (2) les
 services d'avant 1961 et le routage de 1961, après le chantier de la
 complémentaire de 1961 à 1972 ; (3) le rendement, après les décisions 1 et 2
-de Gilles.
+du propriétaire.

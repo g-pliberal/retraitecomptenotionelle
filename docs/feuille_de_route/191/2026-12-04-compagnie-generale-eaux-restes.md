@@ -1,6 +1,6 @@
 # La Compagnie générale des eaux : la majoration de durée pour enfants à la rente, la retenue de 1987 relue
 
-**La demande.** Dans la nuit du 3 au 4 décembre, Gilles fait reprendre deux
+**La demande.** Dans la nuit du 3 au 4 décembre, le propriétaire fait reprendre deux
 restes de la note de l'intégration
 (`2026-12-03-compagnie-generale-eaux-integree.md`) : la retenue de 1987 et la
 majoration de durée pour enfants de l'article 10, 4°, du décret n° 91-408.

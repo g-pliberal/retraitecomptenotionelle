@@ -11,7 +11,7 @@ liste ; sa durée moyenne de retraite reste une présomption à déclarer.
 Ensuite la place de ces prestations dans les montants perçus sur la vie, que
 la page ne compte pas encore. Détail : cette note.
 
-**La demande.** Le 3 décembre au soir, le chantier lourd que Gilles a
+**La demande.** Le 3 décembre au soir, le chantier lourd que le propriétaire a
 accepté pour la nuit : servir l'allocation et le complément des ICNA. Sur
 Opus 5.5, relu sur Fable 5.2. Le RETREP des maîtres du privé, mené de front,
 se branche sur le même mécanisme, que ce chantier écrit seul.

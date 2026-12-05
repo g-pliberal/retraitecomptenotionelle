@@ -1,6 +1,6 @@
 # La Compagnie des eaux et la CCI de Roubaix : les enfants à la rente et à la pension qu'elle remplace
 
-**La demande.** Le 4 décembre au soir, Gilles fait continuer d'alimenter
+**La demande.** Le 4 décembre au soir, le propriétaire fait continuer d'alimenter
 `main` avec les écarts connus ; le relevé du jour
 (`ecarts/2026-12-04-ecarts-ouverts-par-regime.md`, dossier du projet) range
 en (a) les écarts A14 et A15 de ces deux régimes. Sur Opus 5.5, relu sur

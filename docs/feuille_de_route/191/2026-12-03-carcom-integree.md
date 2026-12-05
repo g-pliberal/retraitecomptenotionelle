@@ -1,7 +1,7 @@
 # La complémentaire des ouvriers mineurs (CARCOM) entre au modèle, servie à son âge
 
 **La demande.** Le 3 décembre, huitième des fiches préparées hors du dépôt que
-Gilles fait intégrer une à une, après l'ancienne CCI de Roubaix : la
+le propriétaire fait intégrer une à une, après l'ancienne CCI de Roubaix : la
 complémentaire des mines (dossier du projet
 `architecture/complementaires-des-mines/`, préparé le 24 novembre, relu le 29).
 Décision A prise par le propriétaire le 29 novembre ; B et C appliquées telles

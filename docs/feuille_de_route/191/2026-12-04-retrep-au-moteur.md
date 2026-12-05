@@ -1,6 +1,6 @@
 # Le RETREP au moteur : l'avantage temporaire des maîtres du privé, servi
 
-**La demande.** Le 3 décembre au soir, Gilles accepte le chantier lourd :
+**La demande.** Le 3 décembre au soir, le propriétaire accepte le chantier lourd :
 faire lire au moteur la fiche `retrep_avantages_temporaires`, intégrée le
 matin (`191/2026-12-03-retrep-integre.md`), qui ne changeait aucun calcul.
 Sur Opus 5.5, relu sur Fable 5.2. Seul chantier sur le régime ; la

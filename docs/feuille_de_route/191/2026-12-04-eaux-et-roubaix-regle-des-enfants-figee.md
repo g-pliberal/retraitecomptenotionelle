@@ -1,6 +1,6 @@
 # La Compagnie des eaux et la CCI de Roubaix : la règle des enfants figée au transfert
 
-**La demande.** Le 4 décembre au soir, Gilles fait continuer d'alimenter
+**La demande.** Le 4 décembre au soir, le propriétaire fait continuer d'alimenter
 `main` avec les écarts connus : les deux restes de
 `2026-12-04-eaux-et-roubaix-les-enfants.md` (A15 du relevé du jour). Sur
 Opus 5.5, relu sur Fable 5.2 ; aucun autre chantier sur ces régimes.
@@ -30,6 +30,6 @@ tests des données, des jumeaux, du site et des enfants.
 
 **Reste** (relevé par la relecture). L'âge des enfants de la retraitée
 d'avant le transfert se lit à sa date d'effet, non au 1er janvier 1991 ou
-1998 où sa rente se calcule : ambiguïté laissée à Gilles. L'assurée qui a
+1998 où sa rente se calcule : ambiguïté laissée au propriétaire. L'assurée qui a
 cotisé au régime général sans demander sa pension (49/91, § 21, 2) n'est pas
 représentable, le simulateur liquidant une fois. Le congé parental (L. 351-5).

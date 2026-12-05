@@ -1,7 +1,7 @@
 # L'ancienne CCI de Roubaix entre au modèle : la rente garantie du régime général
 
 **La demande.** Le 3 décembre, septième des fiches préparées hors du dépôt que
-Gilles fait intégrer une à une, après le personnel de la CANSSM : le régime
+le propriétaire fait intégrer une à une, après le personnel de la CANSSM : le régime
 spécial de l'ancienne chambre de commerce et d'industrie de Roubaix (dossier
 du projet `architecture/cci-roubaix/`, préparé le 24 novembre). Sur Opus 5.5 ;
 aucun autre chantier ne touchait les fichiers communs, `main` vert sur

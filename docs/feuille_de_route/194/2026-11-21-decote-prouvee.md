@@ -1,6 +1,6 @@
 # Action 194 : la décote du régime général, quatre parties prouvées
 
-Le 21 novembre 2026. Session sur Opus 5.5, comme Gilles l'a choisi pour ces
+Le 21 novembre 2026. Session sur Opus 5.5, comme le propriétaire l'a choisi pour ces
 briefs (le dépôt veut Fable 5.2 pour une règle du scénario 1 : aucune règle
 n'a changé ici, aucun point n'a demandé Fable). Posée sur `main` 50929356.
 

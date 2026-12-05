@@ -1,6 +1,6 @@
 # Le tri des tests : huit confrontations du moteur à lui-même retirées
 
-Le 21 novembre 2026, à la demande de Gilles (tri des tests anciens), après un
+Le 21 novembre 2026, à la demande du propriétaire (tri des tests anciens), après un
 audit en lecture seule de la suite (rapport dans le dossier du projet,
 `architecture/tri-des-tests/`).
 

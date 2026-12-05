@@ -1768,7 +1768,7 @@ def test_de_2003_a_2011_un_trimestre_par_periode_de_deux_ans_d_education(simulat
 
 
 def test_de_2003_a_2011_la_limite_de_sept_trimestres_se_lit_par_enfant(simulateur):
-    """Lecture retenue (question à Gilles) : la limite de sept trimestres
+    """Lecture retenue (question au propriétaire) : la limite de sept trimestres
     d'éducation vaut pour chaque enfant, comme la majoration « par enfant
     élevé » de l'ordonnance ; trois enfants majeurs valent 24 trimestres, et
     non 1 + 1 + 1 + 7 = 10."""

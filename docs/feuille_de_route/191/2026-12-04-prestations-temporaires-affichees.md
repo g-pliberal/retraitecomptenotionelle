@@ -1,7 +1,7 @@
 # Les prestations temporaires dites au simulateur : l'allocation des contrôleurs aériens et l'avantage des maîtres du privé
 
 **La demande.** Le 4 décembre, dans la nuit des chantiers lourds acceptés
-par Gilles : le moteur servait l'allocation temporaire complémentaire des
+par le propriétaire : le moteur servait l'allocation temporaire complémentaire des
 ICNA (`2026-12-04-icna-allocation-servie.md`) et l'avantage temporaire du
 RETREP (`2026-12-04-retrep-au-moteur.md`), mais la page n'en disait rien.
 Aucune autre session ne touchait les pages ; les deux chantiers du moteur

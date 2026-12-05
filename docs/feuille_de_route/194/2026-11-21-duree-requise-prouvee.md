@@ -1,6 +1,6 @@
 # Action 194 : la durée requise, huit parties prouvées
 
-Le 21 novembre 2026. Session sur Opus 5.5, comme Gilles l'a choisi pour ces
+Le 21 novembre 2026. Session sur Opus 5.5, comme le propriétaire l'a choisi pour ces
 briefs ; un point tranché par une session Fable 5.2. Posée sur la mise en
 versions de la fiche (action 191, étape 3, deuxième session), non publiée à
 son début : à publier après elle.
@@ -49,7 +49,7 @@ aucune lecture des deux copies du dépôt. Accord sur 133 des 144 cas.
   grille retient la caisse et chiffre le texte.
 - Nés à compter de 1958, effet avant le 22 janvier 2014 (trois cas) : aucun
   texte ne fixe leur durée ; elle retient la dernière fixée (166), le moteur
-  celle de la loi de 2014 (167). Hors grille, question à Gilles.
+  celle de la loi de 2014 (167). Hors grille, question au propriétaire.
 
 ## Coût
 

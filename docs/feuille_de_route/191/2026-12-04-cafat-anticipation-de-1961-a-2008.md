@@ -1,6 +1,6 @@
 # La CAFAT de Nouvelle-Calédonie : l'anticipation de 1961 à 2008, dès 55 ans
 
-**La demande.** Le 4 décembre, Gilles demande d'intégrer d'abord les régimes
+**La demande.** Le 4 décembre, le propriétaire demande d'intégrer d'abord les régimes
 préparés dans les fichiers du projet. La note du matin
 (`2026-12-04-cafat-anticipation-depuis-2009.md`) laissait les versions de 1961
 à 2008 à une seconde lecture. Sur Opus 5.5, relu sur Fable 5.2 ; règle 1 du
@@ -47,4 +47,4 @@ abattement. Aucune pension des 973 témoins ne bouge au scénario 1.
 au plus) : une étape, qui demande la pension à 60 ans et le salaire moyen
 utile. (2) Les services d'avant 1961 et la naissance du régime, après le
 chantier de la complémentaire. (3) Le rendement, après les décisions 1 et 2.
-Au lot de Gilles : la fraction d'année de 1961 à 1963 (comptée au trimestre).
+Au lot du propriétaire : la fraction d'année de 1961 à 1963 (comptée au trimestre).

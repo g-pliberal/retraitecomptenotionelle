@@ -77,8 +77,8 @@ librement.
 
 ## Les fac-similés lus
 
-Téléchargés le 22 novembre 2026 depuis Légifrance, gardés sur le poste du
-propriétaire (dossier Téléchargements).
+Téléchargés le 22 novembre 2026 depuis Légifrance, gardés parmi les
+fac-similés du projet.
 
 | Fichier | Texte | sha256 |
 |---|---|---|

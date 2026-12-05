@@ -11,7 +11,7 @@ mandats de moins de cinq ans, réduite de moitié depuis le 16 novembre 2015
 puis la vérification de la réversion et de la majoration du CESE. Détail :
 cette note.
 
-**La demande.** Le 4 décembre, Gilles demande d'intégrer en priorité les
+**La demande.** Le 4 décembre, le propriétaire demande d'intégrer en priorité les
 régimes préparés dans les fichiers du projet. Les corrections des élus que
 la règle 1 tranche s'adoptent une à une ; les sénateurs, les fonctionnaires
 parlementaires, les élus locaux et les députés européens depuis 2009

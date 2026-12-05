@@ -1,7 +1,7 @@
 # La Caisse des Français de l'étranger entre au dépôt : quatorze fiches posées, les catégories d'avant 1969 au modèle
 
 **La demande.** Le 2 décembre, troisième des fiches préparées hors du dépôt
-que Gilles fait intégrer une à une, après les marins et la CAVOM : le dossier
+que le propriétaire fait intégrer une à une, après les marins et la CAVOM : le dossier
 du projet `architecture/caisse-francais-etranger/` (préparé le 24 novembre).
 Sur Opus 5.5 ; aucun autre chantier ne touchait les fichiers communs (la
 CAVOM venait d'être publiée, suite verte).

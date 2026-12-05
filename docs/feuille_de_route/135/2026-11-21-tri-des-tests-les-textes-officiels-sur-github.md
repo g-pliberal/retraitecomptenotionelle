@@ -1,6 +1,6 @@
 # Le tri des tests : les textes officiels et les fichiers de la DREES, sur GitHub
 
-Le 21 novembre 2026, à la suite de l'audit de la suite demandé par Gilles
+Le 21 novembre 2026, à la suite de l'audit de la suite demandé par le propriétaire
 (rapport et patchs dans le dossier du projet, `architecture/tri-des-tests/`),
 et avec son accord (« Tout : patchs et tests sur GitHub »).
 

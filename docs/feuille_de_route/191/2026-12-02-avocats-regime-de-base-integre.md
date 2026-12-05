@@ -1,7 +1,7 @@
 # Le régime de base des avocats (CNBF) entre au modèle : huit fiches, ses cotisations et sa pension au texte
 
 **La demande.** Le 2 décembre, quatrième des fiches préparées hors du dépôt
-que Gilles fait intégrer une à une, après les marins, la CAVOM et la Caisse
+que le propriétaire fait intégrer une à une, après les marins, la CAVOM et la Caisse
 des Français de l'étranger : le dossier du projet
 `architecture/avocats-regime-de-base/` (préparé le 24 novembre), huit fiches
 et vingt-deux cas chiffrés. Sur Opus 5.5 ; aucun autre chantier ne touchait
@@ -53,7 +53,7 @@ l'assiette de l'exercice appliquée sous le taux uniforme — et trois déclaré
 en approximations : la fraction de l'AVTS sans décote, le tarif de
 soixante-cinq ans dès l'année des soixante-cinq ans, l'adoption comptée comme
 un accouchement. Le cliquet des valeurs de repli relevé de 370 à 373 (la
-ligne de 2004 coupée au 1er avril et au 2 juillet 2010), soumis à Gilles ;
+ligne de 2004 coupée au 1er avril et au 2 juillet 2010), soumis au propriétaire ;
 ceux des textes abaissés (9 074, 428).
 
 **Reste.** La décote de la fraction de l'AVTS, que le texte ne tranche pas ;

@@ -7,7 +7,7 @@ référence du COR et sous deux chocs : la dépense, le solde, les pensions du
 stock et des nouvelles année par année, la dette ou la réserve, et ce que
 chaque voie laisse aux cotisants, avec la règle d'avant pour comparer. Ce
 qui suit est le calcul du modèle, non plus un calcul à côté. La page « Le
-plancher et sa dette » (https://claude.ai/artifact/7R8FRCKLEQoqK1jKCnfa2c)
+plancher et sa dette », publiée en privé,
 reste un outil pour comprendre.*
 
 ## Ce qui est chiffré, et comment

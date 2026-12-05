@@ -29,6 +29,6 @@ moteur ne sert pas.
 **Reste.** Le statut `icna` à la saisie (âges propres, 15 puis 17 ans de
 services, bonification du cinquième, limite d'âge) : droit clair, étape
 suivante. La prestation temporaire (allocation, complément, RETREP) : chantier
-lourd, soumis à Gilles. L'année et le sexe de l'espérance de vie du
+lourd, soumis au propriétaire. L'année et le sexe de l'espérance de vie du
 complément, et le recalcul des radiés d'avant le 22 août 2025 : pratique
 de la caisse inconnue.

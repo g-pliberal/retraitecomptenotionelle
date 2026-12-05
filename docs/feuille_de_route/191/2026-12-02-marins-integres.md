@@ -1,6 +1,6 @@
 # Les marins (ENIM) entrent au modèle : la grille lue texte par texte depuis 1948
 
-**La demande.** Le 2 décembre, Gilles décide d'intégrer une à une les fiches
+**La demande.** Le 2 décembre, le propriétaire décide d'intégrer une à une les fiches
 des régimes préparées hors du dépôt, en commençant par celles qui n'attendent
 aucune décision de sa part. Les marins viennent en premier : le dossier du
 projet `architecture/marins/` (préparé du 24 au 30 novembre) n'a aucune
@@ -29,7 +29,7 @@ quatre témoins, avec cinq fautes volontaires toutes détectées ; Z3 prouve
 que les versions des trois fiches couvrent chaque date depuis 1930 une fois
 et une seule (`architecture/integration-des-fiches/marins/` du dossier du
 projet). Relecture à l'aveugle sur Opus 5.5, Fable 5.2 étant à sa limite
-d'usage (consigne de Gilles du 1er décembre) : aucun constat faux ; une
+d'usage (consigne du propriétaire du 1er décembre) : aucun constat faux ; une
 incohérence interne corrigée (l'indice majoré de 1985 à 2008 : 150 à 199, et
 non 158 à 199).
 

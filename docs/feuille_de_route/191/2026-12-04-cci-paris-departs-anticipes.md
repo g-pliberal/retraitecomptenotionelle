@@ -39,7 +39,7 @@ avant, privé du départ anticipé ; les approximations devenues fausses ; les
 cas de test faibles (59 ans, les deux voies du titre B, 65 ans, le palier de
 8,5 %, la mère sous la durée, le père).
 
-**Lectures, pour la caisse et pour Gilles.** L'agent du titre B qui a le taux
+**Lectures, pour la caisse et pour le propriétaire.** L'agent du titre B qui a le taux
 plein du régime général sans quinze ans, ou après 2002, attend soixante-cinq
 ans, quand celui qui ne l'a pas part à soixante : lecture littérale, la plus
 lourde. La voie de 1999 sans plancher de quinze ans ni fin en 2002 ; la

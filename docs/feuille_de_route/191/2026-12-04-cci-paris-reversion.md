@@ -28,7 +28,7 @@ et du tableau de bord que GitHub refait. Relu sur Fable 5.2 : « publiable
 après corrections », toutes faites (le pacs arrête la réversion à la date de
 l'union, les approximations déclarées).
 
-**Pour Gilles, au lot.** Depuis 2006, la ligne sert le règlement entier,
+**Pour le propriétaire, au lot.** Depuis 2006, la ligne sert le règlement entier,
 au nom de la compensation intégrale (CE 2008), sans savoir ce que la chambre
 sert en pratique ; « majoré de 1 % par enfant » lu en points (52 % pour deux
 enfants) plutôt qu'en relatif (51 %).

@@ -1,6 +1,6 @@
 # La complémentaire des agents généraux d'assurance (CAVAMAC) : le fichier de régime entre au modèle
 
-**La demande.** Le 4 décembre, Gilles fait intégrer les fiches préparées hors
+**La demande.** Le 4 décembre, le propriétaire fait intégrer les fiches préparées hors
 du dépôt ; pour la CAVAMAC (dossier du projet
 `architecture/cavamac-complementaire/`, préparé le 24 novembre), le fichier de
 régime seul, sans attendre le choix du propriétaire sur D1 à D4. Sur Opus 5.5,

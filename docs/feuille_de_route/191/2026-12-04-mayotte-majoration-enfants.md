@@ -27,6 +27,6 @@ an, non 1 037,55 €. Aucun des 988 témoins.
 du prorata, de la priorité du régime général et du jumeau Python ; à la
 fiche, la borne de 2003 (article 21, II) et trois écarts déclarés.
 
-**Reste.** Au lot de Gilles : la lecture de la limite de sept, et la
+**Reste.** Au lot du propriétaire : la lecture de la limite de sept, et la
 majoration de montant pour trois enfants, sans texte. Ensuite : la pension
 de 1987 liquidée à nouveau en 2003, qui garde la majoration de 1987.

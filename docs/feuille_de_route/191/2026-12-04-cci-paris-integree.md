@@ -12,7 +12,7 @@ Ensuite les enfants (majoration déjà
 portée, bonifications non) et la réversion. Enfin, depuis 2006, la rente des
 pensionnés de 2005 et la part que sert la chambre. Détail : cette note.
 
-**La demande.** Le 4 décembre, Gilles demande d'intégrer en priorité les
+**La demande.** Le 4 décembre, le propriétaire demande d'intégrer en priorité les
 régimes préparés dans les fichiers du projet et absents de `main`. Le
 recensement du matin
 (`architecture/integration-des-fiches/hors-de-main-2026-12-04.md`) range la

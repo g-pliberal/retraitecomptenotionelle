@@ -1,6 +1,6 @@
 # Les cinq gestes de la suite, décidés le 3 décembre
 
-Le 3 décembre 2026, Gilles a accordé les gestes 4 à 8 du diagnostic de la
+Le 3 décembre 2026, le propriétaire a accordé les gestes 4 à 8 du diagnostic de la
 suite du 2 décembre (note `2026-12-02-les-rouges-du-jour-dans-la-suite-rapide.md`).
 
 - **Geste 5, les témoins en parallèle.** `construire_temoins.py` lance les

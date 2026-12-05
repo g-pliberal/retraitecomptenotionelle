@@ -1,7 +1,7 @@
 # L'UNIRS des non-cadres entre au modèle : 1958 à 1961, trois plafonds, points à 4 %, services passés
 
 **La demande.** Le 3 décembre, dixième des fiches préparées hors du dépôt que
-Gilles fait intégrer une à une, après la Compagnie générale des eaux : la
+le propriétaire fait intégrer une à une, après la Compagnie générale des eaux : la
 complémentaire des non-cadres avant la généralisation (dossier du projet
 `architecture/unirs-non-cadres-avant-1962/`, préparé le 24 novembre). Sur
 Opus 5.5, relu sur Fable 5.2 ; aucun autre chantier ne touchait les fichiers
@@ -31,8 +31,8 @@ Arrco 4 457,73 € → 4 383,12 € (1961 passe à l'UNIRS), 21 884,27 € →
 rejoués exacts ; pas de double compte avec l'Arrco ; les statuts fermés
 routent comme leur relais. Laissés, non corrigés : (1) le début en 1958, que
 la CEE donne, quand le COR (colonne « 1957-1965 ») et la valeur du point de
-l'IPP au 1er janvier 1957 le mettent en 1957, texte ambigu, au lot de
-Gilles ; (2) l'adhésion « au plus tôt à partir du 21e anniversaire » (CEE,
+l'IPP au 1er janvier 1957 le mettent en 1957, texte ambigu, au lot du
+propriétaire ; (2) l'adhésion « au plus tôt à partir du 21e anniversaire » (CEE,
 p. 50), que le modèle ne lit pas : cotisations et points dès 16 ans de 1958
 à 1961, CODE ; (3) le retraité d'avant 1958, sans services passés (aucun
 assuré du simulateur) ; (4) le forfait de 65 points, dont la condition se lit

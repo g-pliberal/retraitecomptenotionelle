@@ -11,8 +11,7 @@ relue dans ce fichier, qui porte sa propre lecture datée du texte officiel.
 Aucune n'a été relue sur Légifrance pour ce catalogue : la page relira le
 droit en vigueur au moment de s'écrire. C'est un récit, et ses chiffres sont
 ceux de ce jour. Le propriétaire trie les pièces dans une copie de travail,
-un document Claude privé, colonne « Verdict » :
-<https://claude.ai/code/artifact/33a7da7f-fed5-4c98-be38-0e07d7b47973>.
+un document Claude privé, colonne « Verdict ».
 
 L'effet attendu de chaque pièce est noté *rire*, *larmes* ou *rire jaune*.
 
