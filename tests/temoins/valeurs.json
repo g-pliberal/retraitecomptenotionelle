@@ -105,7 +105,7 @@
   "valeur": "68a21b78ebb3c611"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/31": {
-  "valeur": "ae9ebf5022d66145"
+  "valeur": "4e5a2c5baf9c97db"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/32": {
   "valeur": "a4187f704eba644e"
@@ -126,7 +126,7 @@
   "valeur": "92c53b7688f7bac0"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/38": {
-  "valeur": "324aea3d914b6e1f"
+  "valeur": "f32d687d90e6698d"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/39": {
   "valeur": "d7d33c4e1b5dddfb"
@@ -240,7 +240,7 @@
   "valeur": "83a1f65b94f4d72b"
  },
  "test_pcv_sante.py::pcv des professions de santé": {
-  "valeur": "d06dd623013601a0"
+  "valeur": "c7fd64cf5aea97e7"
  },
  "test_pont.py::carrières de la grille": {
   "valeur": "5c6079634a23369f"
