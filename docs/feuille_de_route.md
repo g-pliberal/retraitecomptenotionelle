@@ -5379,8 +5379,9 @@ R. 111-2 ; la condition de L. 816-1 ; le tableau de 2008 des régimes
 points au moins avant 1981 ; le conjoint d'avant 1994 ; le plancher de seize en 2026 ; le
 forfait entier, à 25 ans de 1981 à 1985, à l'AVTS jusqu'en 2025 ; le forfait
 et la valeur du point de 2026 revalorisés comme les pensions. Restent : les
-barèmes d'avant 1981 ; le champ des points du relevé. Au propriétaire : le
-plan de 1994, qui attend « conjoint ou aide familial » ; le
+barèmes d'avant 1981, sans la convention du revenu cadastral (Q139) ; le
+champ des points du relevé ; le plan de 1994, après le statut d'aide
+familial (Q104). Au propriétaire : le
 taux du compte d'avant 2003, et 17,37 % de 2003 à 2025 ; 1952 dans la moyenne P ; des
 textes au fac-similé ; l'ASF de 1983 à 2003 ; l'ajournement ; la durée du minimum de
 D. 634-14 ; les 17 % de D. 732-76 ; les années au prorata ; l'AVI du collaborateur ; le
