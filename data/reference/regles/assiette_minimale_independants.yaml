@@ -169,10 +169,18 @@ approximations:
     l'année et ses trimestres, s'il était dû
 - ecart: >-
     le libéral à 0 €, sa ligne désormais cotisée, acquiert aussi les points de ses
-    complémentaires et de l'ASV au minimum de leur barème (relecture du 5 décembre 2026 :
-    36 points de la Cipav en 2020, 20,25 à l'ASV des médecins, 18,375 à celle des
-    auxiliaires médicaux) ; D. 642-4 ne régit que la base, et les statuts de ces
-    sections ne sont pas relus sur l'année au revenu nul
+    complémentaires et de l'ASV, lus le 5 décembre 2026 : l'ASV, « une cotisation
+    forfaitaire annuelle obligatoire » (L. 645-2, LEGIARTI000029109127), due quel que
+    soit le revenu (20,25 points aux médecins, 18,375 aux auxiliaires médicaux), la
+    dispense d'affiliation sous un seuil de revenu restant une demande (décret
+    n° 72-968, article 4 ; décret n° 75-891, article 6) ; la Cipav, jusqu'en 2022, la
+    classe de son revenu, la classe A au revenu nul (décret n° 79-262, article 2,
+    LEGIARTI000026892951 ; statuts, article 3.4), 36 points en 2020, la dispense sous
+    15 % du plafond, puis la réduction de 100 %, restant « à sa demande expresse »
+    (article 3.12 ; arrêtés du 18 décembre 2015, JORFARTI000031680320, et du 16 mars
+    2021) ; depuis 2023, une cotisation proportionnelle sans minimum (décret n° 79-262,
+    article 2, I, LEGIARTI000046875038, puis LEGIARTI000054168526), aucun point. Les autres sections suivent leurs fiches, au
+    forfait que chacune porte
   effet: non mesuré ; aucun cas témoin ne porte une année libérale à 0 €
 - ecart: >-
     Les dispenses (`legislation/dispenses_assiette_minimale.yaml`) se déclarent ligne

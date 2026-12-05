@@ -71,3 +71,46 @@ def test_avant_2004_l_allocation_des_liberaux_ne_change_pas(simulateur):
     valide = _cnavpl(simulateur, 1943, 47.0, 60.0, inapte=False)
     inapte = _cnavpl(simulateur, 1943, 47.0, 60.0, inapte=True)
     assert inapte == pytest.approx(valide, rel=1e-12)
+
+
+# -- la Cipav suit la base de l'inapte -------------------------------------------
+
+def _deux(simulateur, naissance, debut, liquidation, inapte):
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=naissance, sexe="H", mois_naissance=1, jour_naissance=15,
+        metiers=[Metier("profession_liberale", debut, 1.0)],
+        age_liquidation=liquidation, macro=simulateur.macro,
+        invalidite={"inaptitude": True} if inapte else None)
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    return {p.regime: p for p in resultat.pensions_par_regime}
+
+
+def test_depuis_2022_la_cipav_sert_l_inapte_au_taux_plein_a_l_age_legal(simulateur):
+    """Statuts de la Cipav, article 3.13, rédaction de l'arrêté du 16 décembre
+    2021 (JORFARTI000044554134) : « 1° A taux plein : [...] - à partir de
+    l'âge légal [...] si la pension du régime de base est liquidée à taux
+    plein » ; « 2° A taux minoré : - [...] avec application des mêmes
+    coefficients de réduction que le régime de base si la pension au régime
+    de base a été liquidée avec des coefficients de réduction ». Né en janvier
+    1960, parti à 62 ans en février 2022 : valide, la Cipav a le coefficient
+    de la base ; inapte, le taux plein des deux."""
+    valide = _deux(simulateur, 1960, 48.0, 62.0 + 1 / 12, inapte=False)
+    inapte = _deux(simulateur, 1960, 48.0, 62.0 + 1 / 12, inapte=True)
+    base = valide["cnavpl"].montant / inapte["cnavpl"].montant
+    assert base < 0.8
+    assert valide["cipav_complementaire"].montant / inapte["cipav_complementaire"].montant \
+        == pytest.approx(base, rel=1e-9)
+
+
+def test_depuis_2024_la_cipav_ouvre_l_inapte_avec_sa_base(simulateur):
+    """Statuts de la Cipav, article 3.13, depuis l'arrêté du 27 décembre 2023
+    (JO du 9 janvier 2024), puis décret n° 79-262, article 5-1, 1°, c, créé par
+    le décret n° 2026-418 (en vigueur le 1er juillet 2026) : à taux plein
+    « Avant l'âge légal [...] si la retraite de base est liquidée dans le
+    cadre du II, du III ou du IV de l'article L. 643-3 ». Né en janvier 1965,
+    parti à 62 ans en février 2027 : les deux au taux plein, ensemble."""
+    valide = _deux(simulateur, 1965, 48.0, 64.0 + 1 / 12, inapte=False)
+    inapte = _deux(simulateur, 1965, 48.0, 62.0 + 1 / 12, inapte=True)
+    assert "servie à partir" not in inapte["cipav_complementaire"].detail
+    assert "coefficient" not in inapte["cipav_complementaire"].detail
+    assert valide["cipav_complementaire"].montant > 0
