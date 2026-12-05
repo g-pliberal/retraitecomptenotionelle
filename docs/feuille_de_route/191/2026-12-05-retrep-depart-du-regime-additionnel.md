@@ -31,3 +31,9 @@ la fraction des avantages perçus (article 7), qui reste à écrire.
 
 **Reste.** Le montant de l'article 7, assis sur l'avantage ; puis les
 autres pièces d'A21 de la note des majorations pour enfants.
+
+**Le 5 décembre au soir.** Un test fixe le maître de l'échelle des
+instituteurs : née en janvier 1952, partie à 55 ans en février 2007, son
+additionnel part en février 2007 avec l'avantage, et non en août 2017 avec
+le régime général ; l'ouverture à 62 ans de la fiche ne la retient pas
+(R. 914-138, 2°). Le moteur le faisait déjà ; rien ne bouge.

@@ -1052,6 +1052,16 @@ def test_le_regime_additionnel_part_avec_l_avantage(s):
     assert _depart_de(s, carriere, "regime_general") == (DateMois(2013, 5), MOTIF)
 
 
+def test_l_institutrice_a_55_ans_a_l_additionnel_avec_l_avantage(s):
+    # Née en janvier 1952, sur l'échelle des instituteurs depuis 25 ans,
+    # partie à 55 ans en février 2007. R. 914-138, 2° n'exige d'elle aucun
+    # âge : l'ouverture à 62 ans de la fiche ne la retient pas, l'additionnel
+    # part avec l'avantage, dix ans et demi avant le régime général.
+    carriere = _institutrice(s, 1952, 25.0, 55.0)
+    assert _depart_de(s, carriere, ADDITIONNEL) == (DateMois(2007, 2), "depart")
+    assert _depart_de(s, carriere, "regime_general") == (DateMois(2017, 8), MOTIF)
+
+
 def test_sans_quinze_ans_de_services_l_additionnel_attend_le_regime_general(s):
     # L'incapable de dix ans de services a l'avantage sans durée
     # (R. 914-121, 2°), pas l'ancienneté de R. 914-138 : son capital vient
