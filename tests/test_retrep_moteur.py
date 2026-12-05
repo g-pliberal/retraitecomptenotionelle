@@ -696,6 +696,73 @@ def test_la_comparaison_au_1er_septembre_2005(s):
     assert anticipee == pytest.approx(acquise * 160 / 124, abs=0.01)
 
 
+# De 2005 à juillet 2006, le ministère « a demandé au RETREP de liquider les
+# avantages de retraite des maîtres concernés sur la base de 160 trimestres »
+# (réponse ministérielle n° 55983, JO AN du 5 juillet 2005) : la base du
+# régime général se proratise sur 160 trimestres, et non sur la durée de la
+# génération (R. 351-6, rédaction de 2003 : 154 pour 1945). Le numérateur
+# reste la durée au régime général, celle qui proratise la base.
+
+def _instruite(avantage):
+    """La base du régime général, acquise puis proratisée sur 160."""
+    trouve = re.search(r"regime_general ([0-9.]+) € \(([0-9]+) trimestres sur ([0-9]+) "
+                       r"au lieu de ([0-9]+) : ([0-9.]+) €\)", avantage.detail)
+    assert trouve, avantage.detail
+    acquise, trimestres, sur, generation, instruite = trouve.groups()
+    return float(acquise), int(trimestres), int(sur), int(generation), float(instruite)
+
+
+def test_en_2005_la_maitresse_nee_en_1945_proratisee_sur_160(s):
+    # Née en janvier 1945, maîtresse de 30 à 60 ans, partie en février 2005 :
+    # 120 trimestres. Sa génération proratise sur 154 ; l'instruction, sur
+    # 160 : la base, 50 % du salaire de référence × 120/154, devient
+    # × 120/160, plus basse de 3,75 %.
+    avantage = _avantage(s.scenario_actuel.calculer(_maitresse(s, 1945, 30.0, 60.0)))
+    acquise, trimestres, sur, generation, instruite = _instruite(avantage)
+    assert (trimestres, sur, generation) == (120, 160, 154)
+    assert instruite == pytest.approx(acquise * 154 / 160, abs=0.01)
+    # Le montant servi la porte : les points de l'Arrco, plus la base réduite.
+    complementaires = sum(float(x) for x in re.findall(
+        r"arrco(?:_tranche_2)? ([0-9.]+) €", avantage.detail))
+    assert _annuel(avantage) == pytest.approx(complementaires + instruite, abs=0.05)
+
+
+def test_en_2005_le_maitre_passe_par_un_autre_regime_proratise_sur_160(s):
+    # Née en janvier 1945, artisane de 25 à 35 ans, maîtresse ensuite, partie
+    # à 60 ans en février 2005 : 140 trimestres tous régimes, dont 100 au
+    # régime général. Les 40 d'artisane n'entrent pas dans la base du
+    # régime général : 100/160, et non 100/154.
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1945, sexe="F",
+        metiers=[Metier("artisan", 25.0, 1.0), Metier(MAITRE, 35.0, 1.0)],
+        age_liquidation=60.0, macro=s.macro, mois_naissance=1, jour_naissance=15)
+    acquise, trimestres, sur, generation, instruite = _instruite(
+        _avantage(s.scenario_actuel.calculer(carriere)))
+    assert (trimestres, sur, generation) == (100, 160, 154)
+    assert instruite == pytest.approx(acquise * 154 / 160, abs=0.01)
+
+
+def test_en_2005_la_maitresse_au_dela_de_154_trimestres_perd_aussi(s):
+    # Née en janvier 1945, maîtresse depuis ses 21 ans, partie à 60 ans en
+    # février 2005 : 156 trimestres, plus que les 154 de sa génération
+    # (base entière), moins que les 160 de l'instruction : × 156/160.
+    avantage = _avantage(s.scenario_actuel.calculer(_maitresse(s, 1945, 21.0, 60.0)))
+    acquise, trimestres, sur, generation, instruite = _instruite(avantage)
+    assert (trimestres, sur, generation) == (156, 160, 154)
+    assert instruite == pytest.approx(acquise * 156 / 160, abs=0.01)
+
+
+def test_l_instruction_ne_change_rien_a_qui_proratise_deja_sur_160(s):
+    # Née en janvier 1950, institutrice depuis 25 ans, parti à 55 ans en
+    # février 2005 : sa génération proratise déjà sur 160 ; la base reste
+    # celle du régime général, sans fraction ajoutée.
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1950, sexe="F", metiers=[Metier(INSTITUTEUR, 25.0, 1.0)],
+        age_liquidation=55.0, macro=s.macro, mois_naissance=1, jour_naissance=15)
+    avantage = _avantage(s.scenario_actuel.calculer(carriere))
+    assert "au lieu de" not in avantage.detail
+
+
 # Depuis les mêmes faits générateurs (décret n° 2005-1404, article 5), « le
 # montant des avantages temporaires de retraite » du maître atteint d'une
 # invalidité d'au moins 60 % « ne peut être inférieur à 50 % du traitement

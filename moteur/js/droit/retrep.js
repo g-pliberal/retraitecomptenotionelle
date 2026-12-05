@@ -717,7 +717,6 @@ export function chiffrer(moteur, carriere, avantage) {
   const contexte = new liquidation.Contexte(moteur, ["decote_surcote"]);
   const pleine = liquidation.liquider(liquidation.demandeDeDepart(carriere),
     new liquidation.Etat(carriere), contexte);
-  const trimestres = pleine.releve.durees.trimestresAnnonces;
   const requis = pleine.pensions.requis;
   const proratisation = avantage.proratisation;
   const parametres = version(moteur, carriere)?.parametres;
@@ -764,9 +763,26 @@ export function chiffrer(moteur, carriere, avantage) {
       continue;
     }
     if (pension.regime === REGIME_GENERAL && proratisation !== null && requis > 0) {
-      const propre = Math.min(trimestres, requis) / requis;
-      const instruite = Math.min(trimestres, proratisation) / proratisation;
-      montant *= propre > 0 ? instruite / propre : 0.0;
+      // L'instruction de 2005 : la base du régime général, proratisée sur sa
+      // durée au régime général et le dénominateur de la génération
+      // (R. 351-6), l'est sur 160 trimestres ; les trimestres des autres
+      // régimes n'y entrent pas.
+      const general = pleine.releve.durees.trimestresParRegime.get(REGIME_GENERAL) ?? 0;
+      const periode = periodeDeLiquidation(moteur.catalogue.obtenir(REGIME_GENERAL),
+        carriere.dateLiquidation);
+      const [prorata] = liquider.dureeProratisation(moteur, periode, carriere, requis);
+      if (prorata !== proratisation) {
+        const propre = Math.min(general, prorata) / prorata;
+        const instruite = Math.min(general, proratisation) / proratisation;
+        const acquis = montant;
+        montant *= propre > 0 ? instruite / propre : 0.0;
+        termes.push(`${pension.regime} ${acquis.toFixed(2)} € (${general} trimestres sur `
+          + `${proratisation} au lieu de ${prorata} : ${montant.toFixed(2)} €)`
+          + (deduite !== null ? ` sous déduction de la pension d'invalidité `
+            + `${deduite.toFixed(2)} €` : ""));
+        brut += deduite !== null ? Math.max(0.0, montant - deduite) : montant;
+        continue;
+      }
     }
     if (pension.regime === REGIME_GENERAL && deduite !== null) {
       // « sous déduction du montant de cette pension » : l'avantage de base
