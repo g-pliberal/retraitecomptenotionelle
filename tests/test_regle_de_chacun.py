@@ -57,6 +57,11 @@ A_L_ANNEE_D_EFFET = {
     ("cafat_nouvelle_caledonie", "duree"): (2023, 2026, (
         "même délibération : la durée qui évite l'abattement, 35 ans et 6 mois en "
         "2023, six mois de plus par an jusqu'à 37 ans")),
+    ("gerants_debits_tabac", "age"): (2005, 2005, (
+        "arrêté du 13 novembre 1963, article 11, rédaction de 1987, « dès soixante "
+        "ans révolus » ; le modèle ne l'écrit qu'aux dates d'effet depuis le 1er "
+        "janvier 2005, l'étape du moteur ne touchant qu'à la période depuis 2005 "
+        "(fiche ravgdt_age_et_reduction)")),
     ("cps_polynesie", "age"): (
         (1987, 1987, "délibération n° 87-11 AT du 29 janvier 1987, art. 5 : la "
          "pension s'ouvre à 60 ans, à 50 avec quinze ans, au lieu de 55 ans "
