@@ -35,9 +35,10 @@ dates_qui_decident:
 # par année où l'ancienne durée est atteinte (`legislation/duree_services_militaires.csv`),
 # l'âge de L. 25 par génération (`legislation/age_jouissance_militaire.csv`), et le droit
 # à pension de L. 6 par la date du premier engagement (`droit/coordonner.js`,
-# `droitAPension`, `legislation/services_ouvrant_pension.csv`). Ce que la fiche lui
-# demandera, à l'intégration : la liquidation dès la radiation à la limite d'âge du grade
-# (renvoi à la fiche limite_age_militaires), et les âges de L. 25 que ses versions écrivent.
+# `droitAPension`, `legislation/services_ouvrant_pension.csv`), et la liquidation dès la
+# radiation à la limite d'âge du grade (`radieParLimiteDAge`, fiche limite_age_militaires,
+# grade présumé). Ce que la fiche lui demandera encore : les âges de L. 25 que ses
+# versions écrivent.
 versions:
 - id: avant_le_code_de_1964
   statut: supposee
@@ -763,14 +764,17 @@ approximations:
     statut_general_de_2005, loi_de_2010, decret_de_decembre_2011, loi_de_2014, reforme_2023,
     suspension_de_2026]
   ecart: >-
-    la cause de la radiation n'est pas saisie : le moteur ne liquide dès la radiation que
-    le militaire qui a la durée de L. 24, II ; celui qui est radié à la limite d'âge de son
-    grade sans l'avoir attend l'âge de L. 25 (cas C, préparation du 24 novembre 2026)
+    la cause de la radiation n'est pas saisie, ni le grade : le moteur tient pour radié par
+    limite d'âge le militaire dont les services s'achèvent à la limite présumée de son
+    grade (fiche limite_age_militaires, cinquante-huit et cinquante-neuf ans aujourd'hui) ;
+    celui dont le grade a une limite plus basse, et la radiation par limite de durée de
+    services, ne sont pas reconnus (cas C, préparation du 24 novembre 2026)
   effet: >-
     le sergent né en janvier 1979, engagé à trente et un ans et radié à sa limite de
     quarante-sept ans avec seize ans de services, liquide au moteur à cinquante-quatre
     ans, en février 2033 (8 816 € par an) ; au texte, dès février 2026 (8 920 € par an,
-    pour 170 trimestres requis au lieu de 172) : sept ans de pension de plus
+    pour 170 trimestres requis au lieu de 172) : sept ans de pension de plus, jusqu'à ce
+    que la saisie porte le grade
 - version: [loi_de_2010, decret_de_decembre_2011, loi_de_2014]
   ecart: >-
     le moteur relève l'âge de la pension différée de cinquante à cinquante-deux ans au
@@ -805,6 +809,14 @@ sources:
     génération, et la loi n° 2025-1403 a récrit le G par génération. La fiche suit la
     caisse.
   a_relire:
+  - >-
+    Le militaire radié par limite d'âge après l'âge de la pension différée (L. 25) : le
+    moteur garde l'année où il atteint cet âge pour la durée requise (l'officier des armes
+    né en janvier 1966, entré à trente-quatre ans et radié à cinquante-neuf : 167
+    trimestres, 22 746 € par an), quand L. 25 ne vise que les militaires « autres que ceux
+    mentionnés à l'article L. 24 » et qu'une jouissance différée suppose la radiation :
+    l'année de la radiation donnerait 170 trimestres (22 345 €, −1,8 %). La pratique du
+    service des retraites de l'État n'est pas connue ; au lot du 6 décembre 2026.
   - >-
     Pour les pensions qui prennent effet du 1er juillet 2011 à 2015, la loi porte l'âge de
     la pension différée à cinquante-deux ans sans transition : aucune pratique publiée du
@@ -864,10 +876,11 @@ code:
     droitMilitaire lit la durée de L. 24, II, par année où l'ancienne est atteinte, et
     l'âge de L. 25 par génération ; sous quinze ans de services, pas de pension
     militaire, d'où l'âge légal du 5° de L. 25 ; droitAPension lit L. 6 par la date du
-    premier engagement. Il lit aujourd'hui duree_services_militaires.csv,
-    age_jouissance_militaire.csv et services_ouvrant_pension.csv ; à l'intégration, les
-    tables des versions (contenu.table), et la liquidation dès la radiation à la limite
-    d'âge du grade (fiche limite_age_militaires)
+    premier engagement ; radieParLimiteDAge liquide dès la radiation à la limite d'âge du
+    grade (fiche limite_age_militaires), sans la durée. Il lit aujourd'hui
+    duree_services_militaires.csv, age_jouissance_militaire.csv et
+    services_ouvrant_pension.csv ; à l'intégration, les tables des versions
+    (contenu.table)
   javascript: >-
     moteur/js/droit/ouvrir.js : droitMilitaire ; moteur/js/droit/coordonner.js :
     droitAPension
@@ -880,14 +893,22 @@ code:
     age ; legislation/duree_services_militaires.csv : categorie, annee_atteinte,
     annees_requises ; legislation/age_jouissance_militaire.csv : generation, age ;
     legislation/services_ouvrant_pension.csv : regime, radiation_depuis, annees
-  tests: [tests/test_donnees.py, tests/test_pont.py, tests/temoins/simulations.json]
+  tests: [tests/test_donnees.py, tests/test_pont.py, tests/test_simulateur.py,
+    tests/temoins/simulations.json]
 historique:
 - >-
   2026-11-24 — née hors de main (pensions des militaires, préparation du 23 novembre et
   fiches au format de la note de décision 0009) ; à intégrer après l'étape 7 de la note.
+- >-
+  2026-12-05 — le moteur liquide dès la radiation à la limite d'âge du grade présumé (L. 24,
+  II, règle 1) : sans la durée, il attendait l'âge de L. 25, ou l'âge légal.
 effet: >-
-  À l'intégration, au scénario 1 : le militaire radié à la limite d'âge de son grade sans
-  la durée de L. 24, II, liquide dès sa radiation (cas C, sept ans de pension de plus) ;
+  Au scénario 1, le militaire radié à la limite d'âge de son grade sans la durée de L. 24,
+  II, liquide dès sa radiation : le non-officier né le 15 janvier 1968, engagé en 2014 à
+  quarante-six ans et radié à cinquante-huit avec douze ans de services, touche dès février
+  2026 9 034 € par an (75 % × 48/170), au lieu d'attendre l'âge légal, en novembre 2031.
+  Aucun des 1 011 témoins de simulation ne bouge. Reste, au grade saisi, le cas C (sept
+  ans de pension de plus). À l'intégration des tables :
   la pension différée des générations 1961 à 1964 attend cinquante-deux ans (jusqu'à
   vingt mois de moins), et celle des générations 1974 à 1978 l'âge que la caisse et la loi
   de 2025 donnent (trois à neuf mois de plus).

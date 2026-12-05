@@ -8525,6 +8525,64 @@ def test_le_militaire_se_classe_a_l_age_de_sa_radiation(simulateur):
     assert "taux 65.625%" in etat.detail, etat.detail
 
 
+def test_le_militaire_radie_par_limite_d_age_liquide_des_sa_radiation(simulateur):
+    """L. 24, II : « La liquidation de la pension militaire intervient : [...]
+    2° Lorsqu'un militaire non officier est radié des cadres par limite d'âge
+    ou par limite de durée de services, ou par suite d'infirmités, ou encore
+    s'il réunit, à la date de son admission à la retraite, dix-sept ans de
+    services effectifs » (1° pour l'officier) : la radiation par limite d'âge
+    ouvre la pension sans la durée. Le non-officier né en janvier 1968, engagé
+    en janvier 2014 à 46 ans (deux ans suffisent au droit à pension, loi
+    n° 2014-40, art. 42), radié à sa limite présumée de 58 ans avec douze ans
+    de services, liquide dès sa radiation, sans décote (L. 14, II : limite
+    d'au moins 57 ans, radié à 52 ou plus, la décote des civils s'annule à la
+    limite), sur la durée requise de l'année de sa radiation, 170 trimestres
+    en 2026, et non 172 (fiche ``ouverture_pension_militaire``, cas C) ; parti
+    à 57 ans, avant sa limite, il attend l'âge légal (L. 25, 5°)."""
+    def calculer(depart):
+        carriere = Carriere.depuis_parcours(
+            annee_naissance=1968, sexe="H", mois_naissance=1, jour_naissance=15,
+            part_primes=0.15, metiers=[Metier("militaire", 46.0, 1.0)], age_liquidation=depart,
+            macro=simulateur.macro)
+        return simulateur.scenario_actuel.calculer(carriere)
+
+    radie = calculer(58.0)
+    assert radie.liquidation_ouverte, radie.motif_ouverture
+    assert radie.age_ouverture_opposable == pytest.approx(58.0, abs=1 / 12)
+    etat = next(p for p in radie.pensions_par_regime if p.regime == "fonction_publique_etat")
+    assert "taux 75.000% × 48/170" in etat.detail, etat.detail
+    avant = calculer(57.0)
+    assert not avant.liquidation_ouverte
+    assert avant.age_ouverture_opposable > 63.0
+
+
+def test_le_militaire_radie_par_limite_d_age_puis_salarie_liquide_des_sa_radiation(simulateur):
+    """L. 24, II : la radiation par limite d'âge ouvre la pension, même quand
+    un autre métier suit, et même quand le militaire a changé de catégorie.
+    Le non-officier né le 15 juin 1968, engagé à 46 ans, radié à sa limite
+    présumée de 58 ans, puis salarié : ouvert à 58 ans, 75 % sur la durée
+    requise de 2026, 170 trimestres, servie dès juillet 2026, et non à l'âge
+    légal. Le sous-officier
+    devenu officier à 52 ans, radié à 59 ans, sa limite d'officier : de
+    même, dès sa radiation."""
+    def ouverture(metiers, depart):
+        carriere = Carriere.depuis_parcours(
+            annee_naissance=1968, sexe="H", mois_naissance=6, jour_naissance=15,
+            part_primes=0.15, metiers=metiers, age_liquidation=depart,
+            macro=simulateur.macro)
+        return simulateur.scenario_actuel.calculer(carriere)
+
+    salarie = ouverture([Metier("militaire", 46.0, 1.0),
+                         Metier("salarie_prive_non_cadre", 58.0, 1.0)], 60.0)
+    etat = next(p for p in salarie.pensions_par_regime if p.regime == "fonction_publique_etat")
+    assert "taux 75.000%" in etat.detail and "/170" in etat.detail, etat.detail
+    assert "servie depuis le 1er juillet 2026" in etat.detail, etat.detail
+    promu = ouverture([Metier("militaire", 46.0, 1.0),
+                       Metier("militaire_officier", 52.0, 1.0)], 59.0)
+    assert promu.liquidation_ouverte, promu.motif_ouverture
+    assert promu.age_ouverture_opposable < 59.5, promu.age_ouverture_opposable
+
+
 def test_le_militaire_n_a_pas_de_surcote(simulateur):
     """Le III de l'article L. 14 ne la donne qu'au « fonctionnaire civil ». Sans
     cette réserve, l'âge d'ouverture très bas d'un militaire aurait fait

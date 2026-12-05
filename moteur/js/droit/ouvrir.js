@@ -788,9 +788,11 @@ function icnaALaRadiation(moteur, periode, carriere, statuts, borne) {
  *
  * Elle ne s'ouvre pas à un âge mais à une DURÉE — dix-sept ans de services
  * effectifs pour un non-officier, vingt-sept pour un officier (L. 24, II).
- * Qui la réunit liquide aussitôt ; qui ne la réunit pas mais a quinze ans de
- * services attend l'âge de jouissance différée de l'article L. 25 ; qui a
- * moins de quinze ans n'a pas de pension militaire.
+ * Qui la réunit liquide aussitôt, comme qui est radié par la limite d'âge de
+ * son grade (`radieParLimiteDAge`) ; qui ne la réunit pas mais a quinze ans
+ * de services attend l'âge de jouissance différée de l'article L. 25 ; qui a
+ * moins de quinze ans et n'est pas radié à sa limite n'a pas de pension
+ * militaire.
  */
 export function droitMilitaire(moteur, periode, carriere) {
   if (!periode.avantages_non_contributifs.includes("categorie_active")) {
@@ -824,6 +826,13 @@ export function droitMilitaire(moteur, periode, carriere) {
   const ageRequis = carriere.ageDeService(statuts, anneesRequises);
   let ageOuverture;
   let differee;
+  // La radiation des cadres, le mois qui suit le dernier mois servi : la
+  // décote se choisit à l'âge où le militaire est « mis à la retraite » (L. 14,
+  // II), non à celui où sa pension différée entre en jouissance.
+  const dernier = carriere.dateDeService(statuts, servies);
+  const radiation = dernier === null ? null : dernier.plusMois(1);
+  const parLimite = servies + 1e-9 >= anneesRequises && ageRequis !== null
+    ? null : radieParLimiteDAge(moteur, carriere);
   if (servies + 1e-9 >= anneesRequises && ageRequis !== null) {
     ageOuverture = ageRequis;
     differee = false;
@@ -836,14 +845,18 @@ export function droitMilitaire(moteur, periode, carriere) {
       ?? parGeneration[0];
     differee = true;
     fiabilite = Math.min(fiabilite, parGeneration[1]);
-  } else {
+  } else if (parLimite === null) {
     return null;
   }
-  // La radiation des cadres, le mois qui suit le dernier mois servi : la
-  // décote se choisit à l'âge où le militaire est « mis à la retraite » (L. 14,
-  // II), non à celui où sa pension différée entre en jouissance.
-  const dernier = carriere.dateDeService(statuts, servies);
-  const radiation = dernier === null ? null : dernier.plusMois(1);
+  // La radiation par limite d'âge ne prend la place de l'âge de L. 25 que
+  // quand elle vient avant lui. Venue après, la pension s'ouvre à l'une comme
+  // à l'autre, et seule l'année des conditions, donc la durée requise, en
+  // dépend : le modèle garde l'âge de L. 25, comme avant ce changement (fiche
+  // `ouverture_pension_militaire`, `a_relire`, lot du 6 décembre 2026).
+  if (parLimite !== null && (ageOuverture === undefined || parLimite < ageOuverture - 1e-9)) {
+    ageOuverture = parLimite;
+    differee = false;
+  }
   return {
     categorie,
     radiation,
@@ -853,6 +866,50 @@ export function droitMilitaire(moteur, periode, carriere) {
     jouissanceDifferee: differee,
     fiabilite,
   };
+}
+
+/**
+ * L'âge où le militaire est radié des cadres par la limite d'âge de son grade,
+ * ou null : sa pension se liquide dès cette radiation, sans la durée de
+ * services (L. 24, II, 1° et 2°, et, avant 1982, la « jouissance immédiate »
+ * de l'officier radié par limite d'âge). La limite est celle de la fiche
+ * `limite_age_militaires` au dernier emploi militaire, officier ou non, au
+ * grade présumé quand la saisie ne le porte pas. Trois cas : la radiation que
+ * `limite_age.radiation` impose, quand le départ déclaré la dépasse ; les
+ * services militaires qui s'achèvent à la limite ou après (la radiation, le
+ * mois qui suit le dernier mois servi) ; ceux qu'un autre métier suit la
+ * même année que la limite, l'année du changement allant entière au métier
+ * suivant : la radiation est alors présumée à la limite. Le droit à pension
+ * (L. 6) reste à part : sans lui, la carrière n'est pas routée à l'État
+ * (`coordonner.droitAPension`).
+ */
+function radieParLimiteDAge(moteur, carriere) {
+  const militaires = new Set(Object.keys(moteur.affiliations.categoriesMilitaires));
+  const imposee = limiteAge.radiation(moteur, carriere);
+  if (imposee !== null && imposee.fiche === limiteAge.FICHE_DES_MILITAIRES
+      && militaires.has(imposee.affiliation)) {
+    return imposee.age;
+  }
+  const statuts = [...militaires];
+  const servies = carriere.dureeDeService(statuts, borneCarriere(carriere));
+  const dernier = carriere.dateDeService(statuts, servies);
+  const lignes = carriere.lignes.filter((ligne) => militaires.has(ligne.affiliation));
+  if (dernier === null || lignes.length === 0) {
+    return null;
+  }
+  const limite = limiteAge.limiteDeLaLigne(moteur, carriere, lignes[lignes.length - 1]);
+  if (limite === null) {
+    return null;
+  }
+  const radiation = dernier.plusMois(1);
+  const age = carriere.ageAu(radiation);
+  if (Math.round(age * 12) >= Math.round(limite * 12)) {
+    return age;
+  }
+  const atteinte = carriere.dateDeLAge(limite);
+  const suivie = carriere.lignes.some((ligne) => ligne.cotise
+    && ligne.annee === radiation.annee && !militaires.has(ligne.affiliation));
+  return suivie && radiation.mois === 1 && atteinte.annee === radiation.annee ? limite : null;
 }
 
 /** La fiche de l'ouverture de la pension militaire, lue à la date d'effet. */

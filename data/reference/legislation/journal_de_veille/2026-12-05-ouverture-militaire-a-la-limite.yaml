@@ -1,0 +1,15 @@
+date: "2026-12-05"
+session: "action 191 : la pension militaire liquidée dès la radiation par limite d'âge (L. 24, II)"
+consulte: >-
+  La fiche ouverture_pension_militaire et ses citations de L. 24, II (code de
+  1964, rédactions de 1982 à 2023) et de L. 25, lues le 24 novembre et le
+  5 décembre 2026 ; la fiche limite_age_militaires ; scripts/veille_droit.py.
+trouve: >-
+  Le moteur n'ouvrait la pension militaire dès la radiation qu'avec la durée
+  de services ; il l'ouvre désormais aussi au militaire radié à la limite
+  d'âge de son grade présumé. Détail :
+  docs/feuille_de_route/191/2026-12-05-ouverture-militaire-a-la-limite.md.
+reste: >-
+  La saisie du grade (cas C) et de la radiation par limite de durée ; l'année
+  de la durée requise du militaire radié à sa limite après l'âge de L. 25, au
+  propriétaire ; les bonifications de campagne et aériennes.
