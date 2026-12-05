@@ -8466,7 +8466,7 @@ def _pension_militaire(simulateur, statut, generation, entree, depart):
     carriere = Carriere.depuis_parcours(
         annee_naissance=generation, sexe="H", metiers=[Metier(statut, entree, 1.0)],
         age_liquidation=depart, macro=simulateur.macro, mois_naissance=1,
-        part_primes=0.15)
+        jour_naissance=15, part_primes=0.15)
     resultat = simulateur.scenario_actuel.calculer(carriere)
     return next(p for p in resultat.pensions_par_regime
                 if p.regime == "fonction_publique_etat")
