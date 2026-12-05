@@ -226,22 +226,6 @@ liquidation:
       enfants, vous pouvez bénéficier du taux plein pour ce régime dès 65
       ans ».
 cotisation:
-  - du: 1949-01-01
-    au: 1955-01-01
-    assiette: tranche_085_5_pass
-    taux_cotisation_retraite: 0.0
-    cotisation_forfaitaire_euros: 0.0
-    cotisation_forfaitaire_annee: 1955
-    notes: >-
-      AUCUNE COTISATION APPELÉE. Le décret n° 50-28 du 6 janvier 1950
-      institue la cotisation (article 1er, LEGIARTI000006760428) ;
-      l'arrêté du 10 janvier 1950 qui en fixait le taux est abrogé par
-      celui du 6 février 1950 (JORFTEXT000000833749,
-      JORFTEXT000000474133) ; le décret n° 55-16 du 3 janvier 1955 fixe
-      les cotisations (JORFTEXT000000672941), et la caisse écrit le
-      régime « mis en route le 1er janvier 1955 » (brochure de la
-      complémentaire, 2006). Le dépôt le faisait cotiser dès 1949.
-
   - du: 1955-01-01
     au: 1981-01-01
     assiette: tranche_085_5_pass
@@ -249,7 +233,10 @@ cotisation:
     cotisation_forfaitaire_euros: 670.78
     cotisation_forfaitaire_annee: 1980
     notes: >-
-      CLASSE A, PUIS I : DOUZE POINTS PRÉSUMÉS. Le nombre de points des
+      RIEN N'EST APPELÉ AVANT 1955 : le décret n° 50-28 institue la
+      cotisation, le décret n° 55-16 du 3 janvier 1955 la fixe
+      (JORFTEXT000000672941), et la caisse écrit le régime « mis en
+      route le 1er janvier 1955 ». CLASSE A, PUIS I : DOUZE POINTS PRÉSUMÉS. Le nombre de points des
       classes d'avant 1981 n'est pas lu (les versions de l'article 2 du
       décret n° 50-28 antérieures au 24 septembre 1981 ne sont pas dans
       LEGI). Montants de la classe A ou I aux titres du JORF : 462 F en
