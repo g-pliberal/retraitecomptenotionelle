@@ -44,7 +44,7 @@ import {
 } from "./coordonner.js";
 import { ageLegalDuConjointSurvivant, periodeDeLiquidation } from "./commun.js";
 import {
-  anneesDExercice, maximumDesPensions, reductionTabac, valeurDuPoint, valeurPointFiche,
+  anneesDExercice, maximumDesPensions, valeurDuPoint, valeurPointFiche,
 } from "./liquider.js";
 
 /** La version du schéma que `Reversion.donnees` suit. */
@@ -776,8 +776,9 @@ function trimestreSuivant(jour) {
  * rédactions du 21 décembre 2005 et du 10 septembre 2018) : « la moitié du
  * nombre de " points tabac " à retenir pour déterminer, conformément aux
  * articles 11, 14 et 16 ci-dessus, l'allocation acquise par le gérant
- * décédé » — quinzièmes et minimum de 400 points compris, sans la réduction
- * de l'article 11, faite « sur l'allocation viagère » (lecture choisie) ; au
+ * décédé » — quinzièmes, minimum de 400 points et réduction définitive de
+ * l'article 11 compris (lecture retenue) ; rien après le capital du gérant
+ * (`rien_apres_un_capital`, lecture retenue) ; au
  * survivant marié depuis deux ans au décès, sauf enfant du mariage, à
  * soixante ans, au premier jour du trimestre civil qui suit la demande, faite
  * dès que les conditions sont remplies ; de 2006 à 2018, la demande du
@@ -814,26 +815,22 @@ function reversionTabac(moteur, table, fiche, carriere, conjoint, regime, base, 
   const anneeDuDeces = Number(deces.slice(0, 4));
   const trimestreDuDeces = new DateMois(anneeDuDeces,
     3 * Math.floor((Number(deces.slice(5, 7)) - 1) / 3) + 1);
-  // Les points que retient l'allocation : la pension du départ, sans la
-  // réduction que la liquidation y a faite quand sa ligne du fichier du
-  // régime la porte (`abattement_points`), sur la valeur de service de sa
-  // date d'effet ; mort avant son départ, celle qu'il eût obtenue au premier
-  // jour du trimestre de son décès, sans réduction, sur la carrière arrêtée.
-  const liquidation = periodeDeLiquidation(moteur.catalogue.obtenir(regime),
-    carriere.dateLiquidation);
-  const reduction = avantLeDepart || liquidation?.abattement_points !== "ravgdt" ? 1.0
-    : reductionTabac(moteur, carriere, carriere.age_liquidation || 0.0);
+  // Les points que retient l'allocation : la pension du départ, réduction
+  // définitive de l'article 11 comprise (lecture retenue, lot du 4 décembre,
+  // Q95), sur la valeur de service de sa date d'effet ; mort avant son départ,
+  // celle qu'il eût obtenue au premier jour du trimestre de son décès, sur la
+  // carrière arrêtée.
   const auDepart = avantLeDepart ? base : ((pensionsAuDepart ?? {})[regime] ?? base);
   const serviceAuDepart = serviceAu(avantLeDepart ? trimestreDuDeces : carriere.dateLiquidation);
   // Servie à la valeur de service du décès, ou de la fin de l'année des
   // montants quand il est plus tardif.
   const service = serviceAu(annee === anneeDuDeces
     ? { annee, mois: Number(deces.slice(5, 7)) } : { annee, mois: 12 });
-  let montant = taux * base / reduction;
+  let montant = taux * base;
   let motif = "servie";
   let fiabiliteLigne = fiabilite;
   if (serviceAuDepart > 0 && service > 0) {
-    const points = taux * auDepart / reduction / serviceAuDepart;
+    const points = taux * auDepart / serviceAuDepart;
     const exerces = avantLeDepart ? carriere.arreteeAuDeces(trimestreDuDeces) : carriere;
     const annees = Math.max(1, Math.floor(anneesDExercice(moteur, exerces, regime) + 1e-9));
     const minimum = Number(parametres.minimum_de_points_plus_de_quinze_ans);

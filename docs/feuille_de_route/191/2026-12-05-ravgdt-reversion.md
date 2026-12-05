@@ -36,3 +36,9 @@ cité depuis 2006, sur une ligne de liquidation partie de 2005 : la ligne est
 coupée au 1er janvier 2006, sans effet sur un calcul. La garde des
 présomptions rejetait une égalité de la pension du défunt dans un test de la
 réversion, qui n'en vérifie plus que le montant.
+
+**Lot du 4 décembre (Q94, Q95).** Lectures retenues par les sources, déclarées
+à la fiche et posées à la Caisse des dépôts : la réversion garde la réduction
+définitive de l'article 11 (cas 2 : 896,13 € par an, non 1 006,89 €) ; le
+gérant payé en capital ne laisse rien à reverser (`rien_apres_un_capital` ;
+cas 4 : rien, non 996,11 €). Tests d'abord.

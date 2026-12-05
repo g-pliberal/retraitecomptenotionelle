@@ -724,6 +724,9 @@ versions:
       ex_conjoints: non_remaries
       perte_au_remariage: [mariage]
       fiabilite: moyenne
+      # Lecture retenue (lot du 4 décembre, Q94) : le capital solde les droits du gérant ;
+      # il ne reste rien à reverser.
+      rien_apres_un_capital: true
       part_des_points_de_l_orphelin: 0.25
       part_des_points_de_l_enfant_handicape: 0.5
       remariage: >-
@@ -804,6 +807,9 @@ versions:
       ex_conjoints: non_remaries
       perte_au_remariage: [mariage]
       fiabilite: moyenne
+      # Lecture retenue (lot du 4 décembre, Q94) : le capital solde les droits du gérant ;
+      # il ne reste rien à reverser.
+      rien_apres_un_capital: true
       remariage: fin du service ; le droit revient à la dissolution de la nouvelle union
       allocation_complementaire_du_conjoint_qui_continue_le_debit: celle de reversion_de_2006
   exemples: aucun trouvé
@@ -817,20 +823,20 @@ approximations:
     Le capital de réversion n'a plus de montant écrit depuis 2006 (article 24) : le modèle le
     prend à dix annuités de la base, comme le capital du gérant (article 16) et comme l'article 24
     le disait de 1987 à 2005, et le compte en rente aux totaux (motif capital), sans borne de
-    durée. Le capital est aussi dû quand le gérant a lui-même reçu le sien : l'article 24 ne
-    distingue pas (question au propriétaire).
+    durée.
   effet: >-
     non mesuré ; le cas 4 du dossier, 6 exercices à 20 000 € : un capital de 996,11 €, compté
     99,61 € par an
 - version: [reversion_de_2006, reversion_de_2018]
   ecart: >-
-    Lecture choisie : les points « à retenir pour déterminer, conformément aux articles 11, 14 et
-    16 ci-dessus, l'allocation » sont ceux de l'allocation avant la réduction de l'article 11,
-    faite « sur l'allocation viagère », non sur les points ; l'autre lecture reverse la moitié de
-    l'allocation réduite.
+    Lectures retenues (lot du 4 décembre, Q94 et Q95, questions à la Caisse des dépôts) : la
+    réversion porte sur la moitié des points de l'allocation réduite (article 11), réduction
+    définitive comprise ; le gérant qui a reçu son capital ne laisse rien à reverser
+    (rien_apres_un_capital). L'autre lecture reverse la moitié des points avant réduction, et un
+    capital au conjoint du gérant payé en capital.
   effet: >-
-    la réversion du cas 2 du dossier, partie à 63 ans : 1 006,89 € par an, 896,13 € dans l'autre
-    lecture
+    la réversion du cas 2 du dossier, partie à 63 ans : 896,13 € par an, 1 006,89 € dans l'autre
+    lecture ; la réversion du cas 4 : rien, 996,11 € de capital dans l'autre lecture
 - version: [reversion_de_2006, reversion_de_2018]
   ecart: >-
     Le service avant soixante ans avec un enfant à charge, et sa suspension quand l'enfant cesse
@@ -946,12 +952,12 @@ code:
     moteur/js/droit/reversion.js : reversion, reversionTabac, trimestreSuivant
   parametres: >-
     regimes/gerants_debits_tabac.yaml : avantages_non_contributifs ;
-    contenu.parametres de chaque version : age_du_conjoint, allocation_complementaire_du_conjoint_qui_continue_le_debit, allocation_complementaire_du_conjoint_qui_reprend_le_debit, allocation_personnelle_de_la_veuve_qui_reprend_le_debit, annuites_du_capital, base, duree_du_capital_annees, duree_du_mariage_annees, enfants_a_charge_pour_le_service_avant_60_ans, ex_conjoints, fiabilite, minimum_de_points_plus_de_quinze_ans, minimum_du_gerant_pour_la_reversion_points, montant_du_capital, part_des_points_de_l_enfant_handicape, part_des_points_de_l_orphelin, part_des_points_du_conjoint, perte_au_remariage, remariage, remboursement_au_conjoint, remboursement_des_petits_comptes, retroactivite_au_deces, seuil_de_la_rente_de_sept_a_quinze_ans_points, seuil_du_capital_de_reversion_points
+    contenu.parametres de chaque version : age_du_conjoint, allocation_complementaire_du_conjoint_qui_continue_le_debit, allocation_complementaire_du_conjoint_qui_reprend_le_debit, allocation_personnelle_de_la_veuve_qui_reprend_le_debit, annuites_du_capital, base, duree_du_capital_annees, duree_du_mariage_annees, enfants_a_charge_pour_le_service_avant_60_ans, ex_conjoints, fiabilite, minimum_de_points_plus_de_quinze_ans, minimum_du_gerant_pour_la_reversion_points, montant_du_capital, part_des_points_de_l_enfant_handicape, part_des_points_de_l_orphelin, part_des_points_du_conjoint, perte_au_remariage, remariage, remboursement_au_conjoint, remboursement_des_petits_comptes, retroactivite_au_deces, rien_apres_un_capital, seuil_de_la_rente_de_sept_a_quinze_ans_points, seuil_du_capital_de_reversion_points
   tests: tests/temoins/simulations.json, les carrières du statut gerant_debit_tabac ; tests/test_ravgdt.py
   moteur: >-
     reversionTabac, appelée par reversion pour la fiche ravgdt_reversion, que Reversions.FICHES
     porte : pour un décès depuis 2006, la moitié des points que retient l'allocation du défunt
-    (sa pension au départ, sans la réduction de l'article 11, sur la valeur de service de sa
+    (sa pension au départ, réduction de l'article 11 comprise, sur la valeur de service de sa
     date d'effet ; mort avant son départ, celle qu'il eût obtenue au décès, ses années comptées
     jusqu'au décès), servie à la valeur de service du décès, au survivant
     marié depuis deux ans sauf enfant, au trimestre civil qui suit ses soixante ans ou le décès ;
@@ -996,6 +1002,9 @@ historique:
   2026-12-05 — portée au moteur pour les décès depuis 2006 (reversionTabac) ; versions de 2006 et de
   2018 : annuites_du_capital, ex_conjoints, perte_au_remariage, fiabilite, et la durée de mariage
   de 2018, que l'arrêté du 10 septembre 2018 garde ; état approchee.
+- >-
+  2026-12-05 — lot du 4 décembre (Q94, Q95) : la réduction de l'article 11 entre dans la
+  réversion ; rien après le capital du gérant (rien_apres_un_capital).
 effet: >-
   Les conjoints et orphelins des gérants de débits de tabac : la réversion, ses seuils et son
   capital.

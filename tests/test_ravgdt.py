@@ -335,30 +335,32 @@ def test_la_reversion_d_onze_ans_porte_sur_les_points_proratises(simulateur):
 
 
 @pytest.mark.rapide
-def test_la_reversion_ne_porte_pas_la_reduction_du_gerant(simulateur):
-    """La réduction de l'article 11 se fait « sur l'allocation viagère », non sur les
-    points : la réversion de la gérante du cas 2, partie à 63 ans et servie 11 % de
-    moins, porte sur la moitié de ses 832,14 points, 1 006,89 €, non 896,13 € (lecture
-    choisie, fiche ravgdt_reversion)."""
+def test_la_reversion_porte_la_reduction_du_gerant(simulateur):
+    """La réduction de l'article 11 est faite « à titre définitif » : la réversion, part
+    de l'allocation que touchait la gérante, la garde (lecture retenue, lot du 4
+    décembre, Q95). La gérante du cas 2, partie à 63 ans et servie 11 % de moins :
+    832,14 × 0,89 / 2 × 2,42 € = 896,13 € par an, non 1 006,89 €."""
     points = _points_des_exercices(range(2005, 2026), 20_000.0)
+    assert points * 0.89 / 2 * 2.42 == pytest.approx(896.13, abs=0.01)
     ligne = _reversion_tabac(simulateur, {annee: 20_000.0 for annee in range(2005, 2026)},
                              "2026-05-10", naissance=1963, age=63.0)
-    assert ligne.montant == pytest.approx(points / 2 * 2.42, abs=0.01)
+    assert ligne.montant == pytest.approx(points * 0.89 / 2 * 2.42, abs=0.01)
 
 
 @pytest.mark.rapide
-def test_sous_sept_ans_la_reversion_est_un_capital(simulateur):
-    """« Une durée d'exercice inférieure à 7 ans : l'allocation est un capital sous
-    forme de versement unique, quel que soit le nombre de points » (article 24). Son
-    montant n'est plus écrit depuis 2006 : dix fois la rente de la base, comme le
-    capital du gérant (lecture choisie). Le cas 4 du dossier : 205,81 × 6/15 / 2 = 41,16
-    points, un capital de 996,11 €, compté en rente aux totaux, 99,61 € par an."""
-    points = _points_des_exercices(range(2020, 2026), 20_000.0)
-    assert 10 * points * 6 / 15 / 2 * 2.42 == pytest.approx(996.11, abs=0.01)
-    ligne = _reversion_tabac(simulateur, {annee: 20_000.0 for annee in range(2020, 2026)},
-                             "2026-05-10")
-    assert ligne.motif == "capital"
-    assert ligne.montant == pytest.approx(points * 6 / 15 / 2 * 2.42, abs=0.01)
+def test_le_gerant_paye_en_capital_ne_laisse_rien_a_reverser(simulateur):
+    """Le capital « demeure acquis » et solde les droits du gérant (article 11, rédaction
+    de 2018) : la gérante du cas 4, payée 1 992,23 € en une fois, ne laisse pas de
+    réversion (lecture retenue, lot du 4 décembre, Q94)."""
+    import facade
+    from retraite_notionnelle.types_du_pont.carriere import LigneRelevee
+    carriere = simulateur.carriere_releve(
+        1961, "F", [LigneRelevee(annee, "gerant_debit_tabac", 20_000.0)
+                    for annee in range(2020, 2026)], 65.0, conjoint=VEUF, deces="2026-05-10")
+    echeancier = facade.Echeancier(simulateur)
+    echeancier.parcourir(carriere, 2026)
+    assert not [ligne for ligne in echeancier.reversion.regimes
+                if ligne.regime == "gerants_debits_tabac"]
 
 
 @pytest.mark.rapide
