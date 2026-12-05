@@ -648,7 +648,7 @@ cotisation:
     dispense_de_debut: {annees: 2, depuis: 2012, part: proportionnelle}
     textes:
       assiette_annee_de_revenu: {id: LEGIARTI000023910336, depuis: "2011-07-01"}
-      dispense_de_debut: {id: LEGIARTI000023910336, depuis: "2011-07-01"}
+      dispense_de_debut: {id: LEGIARTI000023910336, depuis: "2012-01-01", en_vigueur: 2011-07-01, article: "statuts de 2011, article 11 ; l'année 2011, appelée sous les statuts de 2007, n'est pas dispensée"}
     notes: >-
       décret n° 2012-478 du 12 avril 2012 (JORFARTI000025687504) :
       forfait 2 328 €, six points à 388 € ; taux 10,05 % ; seuil 30 916
@@ -733,8 +733,8 @@ cotisation:
     assiette_annee_de_revenu: {chirurgien_dentiste_ou_sage_femme: 1, sage_femme: 1}
     dispense_de_debut: {annees: 2, depuis: 2012, part: proportionnelle}
     textes:
-      assiette_annee_de_revenu: {id: LEGIARTI000036540562, depuis: "2017-12-25"}
-      dispense_de_debut: {id: LEGIARTI000023910336, depuis: "2011-07-01"}
+      assiette_annee_de_revenu: {id: LEGIARTI000036540562, depuis: "2018-01-01", en_vigueur: 2017-12-25, article: "statuts de 2011 dans la rédaction du 25 décembre 2017 : le revenu de la dernière année, dès les cotisations de 2018"}
+      dispense_de_debut: {id: LEGIARTI000023910336, depuis: "2012-01-01", en_vigueur: 2011-07-01, article: "statuts de 2011, article 11 ; l'année 2011, appelée sous les statuts de 2007, n'est pas dispensée"}
     notes: >-
       décret n° 2018-1033 du 26 novembre 2018, art. 1er (remplace les 2
       604 € du décret n° 2017-730) (JORFARTI000037646709) : forfait 2
