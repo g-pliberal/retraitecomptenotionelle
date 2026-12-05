@@ -793,10 +793,10 @@ inventaire:
       id: JORFTEXT000000869583}
     manque: >-
       Les taux et leur appel sont lus aux fac-similés de 1960 et de 1968 ; le salaire
-      de référence, fixé hors du Journal officiel, est celui de l'IPACTE ; l'âge prend
-      le barème du successeur (article 5 bis absent de LEGI). La fiche porte la tranche
-      sous le plafond ; celle d'un à trois plafonds du non-titulaire hors IPACTE est
-      la fiche igrante_tranche_2.
+      de référence, fixé hors du Journal officiel, est celui de l'IPACTE ; l'âge et
+      la table d'anticipation sont lus à l'article 10 de l'arrêté du 17 février 1960.
+      La fiche porte la tranche sous le plafond ; celle d'un à trois plafonds du non-titulaire
+      hors IPACTE est la fiche igrante_tranche_2.
 
   - code: igrante_tranche_2
     nom: IGRANTE, tranche 2 des non-titulaires hors IPACTE
@@ -818,7 +818,8 @@ inventaire:
       id: LEGIARTI000006368158}
     manque: >-
       Les limites de la fiche igrante, dont elle prend les taux, les points et la liquidation
-      : salaire de référence emprunté à l'IPACTE, âge pris au barème du successeur.
+      : salaire de référence emprunté à l'IPACTE ; âge et table d'anticipation lus à
+      l'arrêté du 17 février 1960.
 
   - code: ircantec
     nom: >-
