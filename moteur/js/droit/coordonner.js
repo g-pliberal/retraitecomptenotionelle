@@ -287,17 +287,23 @@ export function droitAPension(moteur, code, carriere, anneeLiquidation) {
   }
   const lueLe = cle === "militaires"
     ? `${String(lignes[0].annee).padStart(4, "0")}-01-01` : radiation;
-  // L'âge au départ, et les années servies, pour les conditions de l'État
-  // (loi n° 48-1450, art. 6, III, 3° ; loi n° 64-1339, art. 6) : l'agent
-  // servait à une date s'il a servi cette année-là et la suivante, ou s'il est
-  // parti en fonctions cette année-là.
+  // L'âge à la radiation, et les années servies à l'État, pour les conditions
+  // de l'État (loi n° 48-1450, art. 6, III, 3° ; loi n° 64-1339, art. 6) :
+  // l'agent servait à une date s'il a servi à l'État cette année-là et la
+  // suivante, ou s'il en est parti cette année-là, en fonctions.
   const naissance = carriere.dateNaissance;
+  const etat = new Set(lignes.filter((ligne) => moteur.affiliations.regimes(
+    ligne.affiliation, ligne.annee,
+    moteur.affiliations.dateEntree(carriere, ligne.affiliation, ligne.annee),
+  ).some((c) => c === "fonction_publique_etat" || c === "pensions_civiles_1853"))
+    .map((ligne) => ligne.annee));
   const agent = {
-    age: anneeLiquidation + (mois - 1) / 12 - (naissance.annee + (naissance.mois - 1) / 12),
+    age: Number(radiation.slice(0, 4)) + (Number(radiation.slice(5, 7)) - 1) / 12
+      - (naissance.annee + (naissance.mois - 1) / 12),
     servaitLe: (date) => {
       const annee = Number(date.slice(0, 4));
-      return parAnnee.has(annee)
-        && (parAnnee.has(annee + 1) || annee === lignes[lignes.length - 1].annee);
+      return etat.has(annee)
+        && (etat.has(annee + 1) || annee === lignes[lignes.length - 1].annee);
     },
   };
   const regle = moteur.servicesOuvrantPension.annees(cle, lueLe, enFonctions, agent);

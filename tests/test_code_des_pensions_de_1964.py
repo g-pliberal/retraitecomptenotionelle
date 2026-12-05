@@ -174,7 +174,7 @@ def test_la_pension_servie_suit_ses_quarts(saisies, annee, trimestres):
 # loi de 1948 : la pension proportionnelle est acquise « sans condition de
 # durée de services, aux fonctionnaires qui, se trouvant dans une position
 # valable pour la retraite, atteignent la limite d'âge de leur emploi ou l'âge
-# de soixante ans » (loi n° 48-1450, art. 6, III, 3°). Sans eux, L. 4 exige
+# de soixante ans [...] » (loi n° 48-1450, art. 6, III, 3°). Sans eux, L. 4 exige
 # quinze ans, et l'agent est rétabli au régime général et à l'Ircantec (L. 65).
 #
 # Les pourcentages, posés à la main : dix ans sédentaires en 1970, quarante
@@ -208,6 +208,23 @@ def test_la_pension_sans_quinze_ans_de_l_agent_parti_a_soixante_ans(saisies, req
     _requete("1910-01-01", SEDENTAIRE, 1965, 1969, "1970-01"),
     # En fonctions en 1964, mais parti à cinquante-six ans, avant soixante ans.
     _requete("1910-01-01", SEDENTAIRE, 1957, 1965, "1970-01"),
+    # Parti en fonctions, mais à cinquante-six ans.
+    _requete("1914-01-01", SEDENTAIRE, 1960, 1969, "1970-01"),
+    # À la CNRACL le 1er décembre 1964, à l'État ensuite : l'article 6 ne vise
+    # que les fonctionnaires de l'État en activité ce jour-là.
+    {"naissance": "1910-01-01", "sexe": "H", "liquidation": "1970-01",
+     "releve": ",".join([f"{a}:fonctionnaire_territorial_hospitalier:20000:4"
+                         for a in range(1960, 1965)]
+                        + [f"{a}:{SEDENTAIRE}:20000:4" for a in range(1965, 1970)])},
 ])
 def test_sans_quinze_ans_hors_de_l_article_6_l_agent_est_retabli(saisies, requete):
     assert "fonction_publique_etat" not in _regimes_servis(saisies, requete)
+
+
+def test_l_agent_qui_a_eu_soixante_ans_en_fonctions_liquide_plus_tard(saisies):
+    """De 1958 à 1971, radié à soixante-deux ans, il liquide à soixante-cinq :
+    il a « atteint l'âge de soixante ans » en position valable ; quatorze ans,
+    cinquante-six trimestres."""
+    detail = _pension_de_l_etat(
+        saisies, _requete("1910-01-01", SEDENTAIRE, 1958, 1971, "1975-01")).detail
+    assert "× 56/150" in detail
