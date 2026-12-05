@@ -27556,7 +27556,7 @@ null
 "duree_titre_a_par_generation":{"1938":16,"1939":17,"1940":18,"1941":19,"avant_1938":15,"depuis_1942":20},
 "effet":"premier_du_mois_suivant_l_anniversaire",
 "titre_b_a_60_ans":{"anciennete_minimale_annees":15,"jusqu_au":"2002-12-31","trimestres_tous_regimes":150},
-"titre_b_a_60_ans_sans_taux_plein":{"abattement_par_annee_manquante":[0.02,0.04,0.06,0.085,0.11],"au_dela_par_annee":0.0025}
+"titre_b_a_60_ans_sans_taux_plein":{"abattement_par_annee_manquante":[0.02,0.04,0.06,0.085,0.11],"au_dela_par_annee":0.0025,"avec_le_taux_plein_sans_abattement":true}
 },
 "texte":"JORFTEXT000000398294"
 },
@@ -35558,7 +35558,7 @@ null
 "fermeture":null,
 "gestionnaires":["crpn"],
 "integre_dans":null,
-"manque":"Le taux d'appel de 1995 à 2011 n'est pas appliqué ; ceux de 2017 à 2023, de 105 % à 110 % selon la réserve et le conseil, ne sont pas publiés, et les périodes gardent 105 % jusqu'en 2025, quand R. 426-8 puis D. 6527-15 écrivent 111 % dès 2024 ; les conditions de 2012 à 2021, qui montent à l'année d'effet (âge, annuités et leur somme, décret n° 2011-1500, article 26, I et II), ne sont pas portées, les vingt-cinq meilleures annuités non plus. Le minimum par annuité, le talon, est lu dans la fiche crpn_talon depuis le 4 décembre 2026 ; la majoration temporaire, servie à part depuis 2005, dans la fiche crpn_majoration_temporaire, et la bonification pour trois enfants, dans la fiche crpn_bonification_enfants, depuis la même date.",
+"manque":"Le taux d'appel de 1995 à 2011 n'est pas appliqué ; ceux de 2017 à 2021, que le conseil a fixés, ne sont pas publiés, et les périodes portent les minimums que R. 426-8 impose avant les 109,5 % de 2022 ; les conditions de 2012 à 2021, qui montent à l'année d'effet (âge, annuités et leur somme, décret n° 2011-1500, article 26, I et II), ne sont pas portées, les vingt-cinq meilleures annuités non plus. Le minimum par annuité, le talon, est lu dans la fiche crpn_talon depuis le 4 décembre 2026 ; la majoration temporaire, servie à part depuis 2005, dans la fiche crpn_majoration_temporaire, et la bonification pour trois enfants, dans la fiche crpn_bonification_enfants, depuis la même date.",
 "nom":"Caisse de retraite du personnel navigant professionnel de l'aéronautique civile, tranche 1",
 "population":"Personnel navigant technique et commercial",
 "raison_hors_champ":"",
@@ -35579,7 +35579,7 @@ null
 "fermeture":null,
 "gestionnaires":["crpn"],
 "integre_dans":null,
-"manque":"Mêmes limites que la tranche 1 : taux d'appel de 2017 à 2023 non publiés, 111 % de 2024 et 2025 non appliqué, conditions de 2012 à 2021, à l'année d'effet, non portées, salaire moyen sur la carrière entière et non les vingt-cinq meilleures annuités (fiche crpn_pension_des_navigants).",
+"manque":"Mêmes limites que la tranche 1 : taux d'appel de 2017 à 2021 non publiés, portés à leur minimum, conditions de 2012 à 2021, à l'année d'effet, non portées, salaire moyen sur la carrière entière et non les vingt-cinq meilleures annuités (fiche crpn_pension_des_navigants).",
 "nom":"Caisse de retraite du personnel navigant, tranche 2",
 "population":"Personnel navigant, entre quatre et huit plafonds",
 "raison_hors_champ":"",
