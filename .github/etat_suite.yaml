@@ -1,22 +1,24 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: rouge
-sources: cf5b7e49614b563d685d8bb7a97414e03b7fce0a
-date: 2026-12-05T01:19:45Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47457807192
+sources: 42e90c50be2ea0fc0e67bb4f80d218cb80c3a971
+date: 2026-12-05T01:39:22Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47460405041
 echecs:
   - "FAILED tests/test_web.py::test_le_balayage_des_temoins_couvre_tous_les_statuts - AssertionError: statuts sans témoin, donc sans comparaison Python/JavaScript : agent_chemins_fer_secondaires_actif, ministre_culte_concordataire"
-  - "FAILED tests/test_web.py::test_une_page_depliee_tient_son_budget[/avantages] - AssertionError: /avantages : 7815 mots tout déplié, 7770 au plus"
   - "FAILED tests/test_web.py::test_le_balayage_des_temoins_visite_six_generations - AssertionError: assert 18 == 19"
-presomptions: vert
+  - "FAILED tests/test_web.py::test_une_page_depliee_tient_son_budget[/avantages] - AssertionError: /avantages : 7815 mots tout déplié, 7770 au plus"
+presomptions: rouge
+presomptions_echecs:
+  - "FAILED tests/test_elus_locaux.py::test_l_annee_sous_la_moitie_du_plafond_ne_valide_aucun_trimestre - ValueError: le dernier métier commence après la liquidation"
 durees:
-  fabrique: 722
-  suite: 520
-  tranche_1: 515
-  tranche_2: 520
-  tranche_3: 342
-  tranche_4: 407
-  garde: 312
+  fabrique: 544
+  suite: 487
+  tranche_1: 487
+  tranche_2: 406
+  tranche_3: 445
+  tranche_4: 340
+  garde: 339
 bouge:
-  temoins: 988 sur 988
-  plus_grand_ecart: "statut_agent_chemins_fer_secondaires_1935, scénario 1 : 16 673 € → 19 740 € par an (+18,39 %)"
+  temoins: 988 sur 1002
+  plus_grand_ecart: "statut_fonctionnaire_pacifique_1945, scénario 2 : 3 837 € → 2 132 € par an (−44,44 %)"
