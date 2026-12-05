@@ -508,3 +508,34 @@ def test_les_periodes_des_regimes_speciaux_comptent_des_1967(simulateur, naissan
                  for a in range(naissance + 58, naissance + 60)])
     igrante = _igrante_de(simulateur, naissance, lignes, age=60.0)
     assert (igrante.montant > 0.0) is servie
+
+
+def test_l_annee_des_soixante_cinq_ans_n_est_pas_tronquee_deux_fois(simulateur):
+    """Né le 15 juillet 1905, non-titulaire de juillet 1960 à son départ à
+    soixante-cinq ans, le 1er août 1970 : un demi-an, neuf ans, sept mois de
+    1970 ; dix ans et un mois de services, l'allocation."""
+    plafond = simulateur.scenario_actuel.macro.plafond_securite_sociale
+    lignes = [AnneeCarriere(annee=a, revenu=0.8 * plafond(a), affiliation="contractuel_public",
+                            fraction_annee=f)
+              for a, f in [(1960, 0.5), *((a, 1.0) for a in range(1961, 1970)), (1970, 7 / 12)]]
+    carriere = Carriere(annee_naissance=1905, mois_naissance=7, jour_naissance=15, sexe="H",
+                        age_liquidation=65.0, lignes=lignes)
+    assert _pensions_de(simulateur, carriere)["igrante"].montant > 0.0
+
+
+def test_l_annee_du_depart_ne_compte_que_jusqu_a_la_liquidation(simulateur):
+    """Lignes pleines de 1956 à 1965, parti à soixante ans le 1er février 1965 :
+    neuf ans et un mois de services « lors de la liquidation », pas d'allocation."""
+    igrante = _igrante_de(simulateur, 1905, [(a, 0.8 * simulateur.scenario_actuel.macro
+                                              .plafond_securite_sociale(a), "contractuel_public")
+                                             for a in range(1956, 1966)], age=60.0)
+    assert igrante.montant == 0.0
+
+
+def test_la_tranche_2_sans_droit_ne_porte_pas_de_remboursement(simulateur):
+    """Le non-titulaire hors IPACTE payé sous le plafond n'a rien à la tranche 2 :
+    ni allocation ni remboursement."""
+    pensions = _pensions_lignes(simulateur, 1905, 65.0, [1966], 0.8,
+                                "contractuel_public_non_cadre")
+    tranche_2 = pensions.get("igrante_tranche_2")
+    assert tranche_2 is None or tranche_2.capital is None

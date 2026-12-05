@@ -33,3 +33,9 @@ soixante-cinq ans ; la veuve et les orphelins de l'article 23, alinéa 2, et la
 cessation de tout emploi de l'article 9, alinéa 1, ne sont pas portés.
 L'IPACTE (arrêté du 12 décembre 1951, articles 5 et 17) a la même condition,
 non servie : les champs la porteraient.
+
+**La relecture.** Sur Fable 5.2. Corrigés avant l'envoi, chacun par son test :
+l'année des 65 ans, tronquée deux fois quand la ligne l'était déjà (dix ans
+comptés 9,79, refus à tort) ; l'année du départ, comptée en entier au lieu de
+s'arrêter à la date d'effet (« lors de la liquidation »), au décompte comme au
+remboursement ; la tranche 2 sans point, qui portait un remboursement nul.

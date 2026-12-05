@@ -78,7 +78,9 @@ export function anneesDeServices(moteur, carriere, droits, membres, autres = [])
       ligne.revenu, moteur.macro.plafond_securite_sociale.valeur(ligne.annee),
     ).some(compte);
   const soixanteCinq = carriere.annee_naissance + 65;
-  const partAvant65 = ((carriere.mois_naissance ?? 1) - 1) / 12;
+  // La part de l'année des soixante-cinq ans qui les précède, au jour près.
+  const partAvant65 = ((carriere.mois_naissance ?? 1) - 1
+    + ((carriere.jour_naissance ?? 1) - 1) / 31) / 12;
   const parAnnee = new Map();
   for (const ligne of carriere.lignes) {
     if (ligne.annee > soixanteCinq) {
@@ -89,7 +91,11 @@ export function anneesDeServices(moteur, carriere, droits, membres, autres = [])
     if (!servie) {
       continue;
     }
-    const part = ligne.fraction_annee * (ligne.annee === soixanteCinq ? partAvant65 : 1.0);
+    // « Lors de la liquidation » : l'année du départ jusqu'à la date d'effet
+    // (`partRetenueLigne`) ; « au plus tard à soixante-cinq ans » : celle de
+    // l'anniversaire jusqu'à lui.
+    const retenue = carriere.partRetenueLigne(ligne);
+    const part = ligne.annee === soixanteCinq ? Math.min(retenue, partAvant65) : retenue;
     parAnnee.set(ligne.annee, Math.min(1.0, (parAnnee.get(ligne.annee) ?? 0.0) + part));
   }
   let total = 0.0;
@@ -113,12 +119,17 @@ export function cotisationsDeLAgent(moteur, carriere, code) {
     if (periode === undefined || !periode.taux_cotisation_retraite) {
       continue;
     }
-    const part = ligne.fraction_annee;
+    const part = carriere.partRetenueLigne(ligne);
+    if (part <= 0.0) {
+      continue;
+    }
     const pass = moteur.macro.plafond_securite_sociale.valeur(ligne.annee);
     let [basse, haute] = periode.bornesAssietteEnEuros(pass, ligne.annee);
     basse *= part;
     haute = haute === null ? null : haute * part;
-    const base = periode.partDuRevenu(ligne.revenu, ligne.part_primes);
+    // Le revenu de la ligne, au prorata de sa part retenue avant le départ.
+    const base = periode.partDuRevenu(ligne.revenu, ligne.part_primes)
+      * (ligne.fraction_annee > 0.0 ? part / ligne.fraction_annee : 0.0);
     const assiette = Math.max(0.0, Math.min(base, haute ?? base) - basse);
     total += assiette * periode.taux_cotisation_retraite * periode.part_salariale;
   }
@@ -132,7 +143,8 @@ export function cotisationsDeLAgent(moteur, carriere, code) {
  */
 export function refusFauteDeServices(moteur, carriere, droits, periode, code, membres, regime) {
   const minimum = periode.services_minimum_annees;
-  if (minimum === null || minimum === undefined) {
+  if (minimum === null || minimum === undefined
+      || (droits.pointsAcquis.get(code) ?? 0.0) <= 0.0) {
     return null;
   }
   // UNE FICHE FERMÉE se liquide encore sous sa dernière période : la
