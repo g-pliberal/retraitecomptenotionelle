@@ -1,22 +1,20 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: rouge
-sources: ca68a0cd34262e08b98e4f4a613b7dc5aa4a8e09
-date: 2026-12-05T05:34:04Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47482814979
+sources: 98d8740d8c4acbec3065cbfc0bc24d78ffada6f3
+date: 2026-12-05T05:58:22Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47484217974
 echecs:
   - "FAILED tests/test_liquidation.py::test_la_liquidation_et_le_journal_sont_ceux_du_temoin - AssertionError: 1 entrée(s) de comparer-liquidation.mjs absente(s) du témoin des sorties : les y ajouter par FIGER_SORTIES=1 python -m pytest <ce fichier>"
-presomptions: rouge
-presomptions_echecs:
-  - "FAILED tests/test_ravgdt.py::test_la_reversion_ne_porte_pas_la_reduction_du_gerant - assert 1808.3894390161117 == 1792.2591070526382 ± 0.01"
+presomptions: vert
 durees:
-  fabrique: 441
-  suite: 508
-  tranche_1: 508
-  tranche_2: 416
-  tranche_3: 397
-  tranche_4: 385
-  garde: 304
+  fabrique: 762
+  suite: 573
+  tranche_1: 475
+  tranche_2: 300
+  tranche_3: 573
+  tranche_4: 468
+  garde: 250
 bouge:
   temoins: 988 sur 1011
   plus_grand_ecart: "statut_salarie_polynesie_1925, scénario 4 : 2 429 € → 450 € par an (−81,48 %)"
