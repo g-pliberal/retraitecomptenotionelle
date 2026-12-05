@@ -50,7 +50,9 @@ dates_qui_decident:
 # maximum de trimestres ; de 1964 à 1967, `age_reduit_des_meres` (loi
 # n° 64-1339, art. 7) et `liquidation_par_quarts` (art. 4 et 5), le jour de la
 # version du code de 1948, la date avant laquelle les droits s'ouvrent et la
-# part de l'accroissement de chaque palier. Une valeur que le moteur ne connaît pas l'arrête.
+# part de l'accroissement de chaque palier ; sous le code de 1948,
+# `nouvelle_liquidation_par_quarts` (art. 4), le jour de la version du code de
+# 1964 et les mêmes paliers. Une valeur que le moteur ne connaît pas l'arrête.
 versions:
 - id: avant_le_code_de_1948
   statut: supposee
@@ -75,6 +77,8 @@ versions:
   - {id: JORFTEXT000000684723, article: 8, en_vigueur: 1948-09-21, lu_le: 2026-11-22}
   - {id: JORFTEXT000000684723, article: 16, en_vigueur: 1948-09-21, lu_le: 2026-11-22}
   - {id: JORFTEXT000000684723, article: 64, en_vigueur: 1948-09-21, lu_le: 2026-11-22}
+  - {id: JORFTEXT000000875638, article: "loi n° 64-1339 du 26 décembre 1964, article 4",
+     en_vigueur: 1964-12-01, lu_le: 2026-12-05}
   nee_de: JORFTEXT000000684723
   bornes:
     liquidation.date_effet: [1948-09-21, 1964-12-01]
@@ -128,6 +132,19 @@ versions:
         par_enfant_des_femmes_annees: 1
       pension_proportionnelle:
         maximum_trimestres: 100
+      # Loi n° 64-1339, art. 4, I : la pension dont les droits se sont ouverts
+      # avant le 1er décembre 1964 est liquidée à nouveau, « dans la mesure où
+      # [son titulaire y a] intérêt », L. 13 du code de 1964 (la version que
+      # vaut `nouveau_code_au`) appliqué à ses services et bonifications ;
+      # l'accroissement du pourcentage accordé pour la part de chaque palier.
+      nouvelle_liquidation_par_quarts:
+        regimes: [fonction_publique_etat]
+        nouveau_code_au: "1964-12-01"
+        paliers:
+        - ["1964-12-01", [1, 4]]
+        - ["1965-12-01", [1, 2]]
+        - ["1966-12-01", [3, 4]]
+        - ["1967-12-01", [1, 1]]
   exemples: aucun trouvé
   exemples_cherches: >-
     le 22 novembre 2026, dans la loi n° 48-1450 transcrite du fac-similé du Journal
@@ -310,17 +327,23 @@ approximations:
   effet: non mesuré ; les seules pensions d'avant 2004 portées au minimum par des bonifications
 - version: [loi_du_20_septembre_1948]
   ecart: >-
-    L'article 4, I, de la loi n° 64-1339 n'est pas écrit : les pensions dont les droits
-    se sont ouverts avant le 1er décembre 1964 font l'objet, « dans la mesure où leurs
-    titulaires y ont intérêt », d'une nouvelle liquidation qui applique L. 13 du code de
-    1964 à leurs services, l'accroissement accordé pour un quart au 1er décembre 1964,
-    la moitié en 1965, les trois quarts en 1966, en entier au 1er décembre 1967. Le
-    modèle sert jusqu'au bout la pension liquidée au code de 1948 ; les paliers de
-    l'article 5 (`liquidation_par_quarts`) en donnent le mécanisme.
+    L'article 4, I, de la loi n° 64-1339 est écrit (`nouvelle_liquidation_par_quarts`) :
+    la pension liquidée au code de 1948 porte, quand L. 13 lui donne davantage, les
+    paliers du 1er décembre 1964 à 1967. Lectures du modèle : les « années de services
+    et bonifications rémunérées » sont tous les services et bonifications de la pension,
+    comptés entiers, sous le maximum de la période et, pour la pension proportionnelle,
+    sous ses vingt-cinq annuités (art. 16, IV, de 1948 ; l'article 4 ne rend applicable
+    que L. 13, non L. 14) ; le plancher, la rente et le plafond d'invalidité sont
+    rejoués sur chaque palier. Seul le pourcentage est liquidé à nouveau : la majoration
+    pour enfants, dix pour cent du montant de la pension (loi n° 48-1450, art. 18), ne
+    suit pas les paliers, et la réversion part de la pension liquidée, sans eux. Les
+    allocations complémentaires que l'article 4, II, révise ne sont pas servies ; les
+    pensions d'avant le 21 septembre 1948 (version avant_le_code_de_1948), visées
+    aussi, n'en reçoivent rien.
   effet: >-
-    non mesuré ; sous-paie, dès décembre 1964, toute pension de l'État liquidée au code
-    de 1948 dont les services sédentaires ont été comptés aux cinq sixièmes, jusqu'à un
-    sixième de la pension due en décembre 1967
+    non mesuré ; sous-paie la mère de trois enfants et plus de dix pour cent de
+    l'accroissement (30 ans, trois enfants : 237 € par an en décembre 1967), la
+    réversion d'avant 1968 et les pensions d'avant 1948
 - version: [code_de_1964_regime_transitoire]
   ecart: >-
     Une mesure transitoire de la loi n° 64-1339 n'est pas écrite (l'article 6, la
@@ -417,7 +440,7 @@ code:
   parametres: >-
     contenu.parametres de chaque version : existe, regimes, unite_jours, seuil_jours,
     duree_au_jour, minimum_garanti, fiabilite, services_reduits, pension_proportionnelle,
-    age_reduit_des_meres, liquidation_par_quarts
+    age_reduit_des_meres, liquidation_par_quarts, nouvelle_liquidation_par_quarts
   tests: [tests/test_decompte_des_services.py, tests/test_trajectoire.py,
     tests/test_pensions_de_l_etat_de_1948.py, tests/test_code_des_pensions_de_1964.py]
   moteur: >-

@@ -228,3 +228,79 @@ def test_l_agent_qui_a_eu_soixante_ans_en_fonctions_liquide_plus_tard(saisies):
     detail = _pension_de_l_etat(
         saisies, _requete("1910-01-01", SEDENTAIRE, 1958, 1971, "1975-01")).detail
     assert "× 56/150" in detail
+
+
+# -- art. 4 : les pensions d'avant le code, liquidées à nouveau par quarts ----
+#
+# « les pensions concédées aux fonctionnaires et militaires et à leurs ayants
+# cause dont les droits résultant de la radiation des cadres ou du décès se
+# sont ouverts avant la date d'effet de la présente loi feront l'objet, dans la
+# mesure où leurs titulaires y ont intérêt, avec effet du 1er décembre 1964,
+# d'une nouvelle liquidation qui appliquera aux années de services et
+# bonifications rémunérées par lesdites pensions l'article L. 13 du code
+# annexé » ; l'accroissement du pourcentage, « D'un quart à compter du 1er
+# décembre 1964 ; De la moitié à compter du 1er décembre 1965 ; Des trois
+# quarts à compter du 1er décembre 1966 ; De la totalité à compter du 1er
+# décembre 1967 » (loi n° 64-1339, art. 4, I).
+#
+# Posés à la main : trente ans sédentaires, liquidés en 1964 ou en 1960 au code
+# de 1948, cent trimestres (les cinq sixièmes) ; L. 13 en compte cent vingt :
+# 105, 110, 115 puis 120. Vingt ans sédentaires, la pension proportionnelle de
+# 1948 : seize ans et huit mois, seize ans et demi, 66 trimestres ; L. 13 en
+# compte 80 : 69,5, 73, 76,5 puis 80. Vingt-huit ans sédentaires, la pension
+# proportionnelle : vingt-trois ans et quatre mois, 94 trimestres ; L. 13 seul
+# est rendu applicable, non L. 14, et la pension proportionnelle garde ses
+# vingt-cinq annuités au plus (loi n° 48-1450, art. 16, IV) : 100, et non 112.
+# Trente ans actifs de la catégorie B, comptés entiers dès 1948, 120 : aucun
+# intérêt, aucun palier. Quinze ans, radié pour invalidité à 65 % : 50
+# trimestres portés à la moitié du traitement (L. 30) ; L. 13 en compte 60,
+# 30 % du traitement, sous ce plancher : la pension ne monte pas.
+
+PALIERS_DE_L_ARTICLE_4 = ["1964-12-01", "1965-12-01", "1966-12-01", "1967-12-01"]
+
+
+@pytest.mark.parametrize(("requete", "ancien", "nouveau"), [
+    (_requete("1904-01-01", SEDENTAIRE, 1934, 1963, "1964-01"), 100, 120),
+    (_requete("1900-01-01", SEDENTAIRE, 1930, 1959, "1960-01"), 100, 120),
+    (_requete("1904-01-01", SEDENTAIRE, 1944, 1963, "1964-01"), 66, 80),
+    (_requete("1904-01-01", SEDENTAIRE, 1936, 1963, "1964-01"), 94, 100),
+])
+def test_la_pension_d_avant_le_code_monte_par_quarts_des_1964(saisies, requete, ancien,
+                                                              nouveau):
+    pension = _pension_de_l_etat(saisies, requete)
+    assert f"× {ancien}/150" in pension.detail
+    assert [jour for jour, _ in pension.paliers] == PALIERS_DE_L_ARTICLE_4
+    attendus = [ancien + part * (nouveau - ancien) / 4 for part in (1, 2, 3, 4)]
+    assert [montant for _, montant in pension.paliers] == pytest.approx(
+        [pension.montant * t / ancien for t in attendus], rel=1e-12)
+
+
+def test_sans_interet_a_la_nouvelle_liquidation_aucun_palier(saisies):
+    pension = _pension_de_l_etat(
+        saisies, _requete("1909-01-01", ACTIF, 1934, 1963, "1964-01"))
+    assert "× 120/150" in pension.detail
+    assert not pension.paliers
+
+
+@pytest.mark.parametrize(("annee", "trimestres"),
+                         [(1964, 105), (1965, 110), (1966, 115), (1968, 120)])
+def test_la_pension_de_1964_servie_suit_ses_quarts(saisies, annee, trimestres):
+    """Servie au 31 décembre de chaque année, revalorisée comme la pension."""
+    import facade
+    requete = _requete("1904-01-01", SEDENTAIRE, 1934, 1963, "1964-01")
+    parametres, carriere = saisies.lire(requete)
+    simulateur = saisies.simulateur(parametres)
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    (servie,) = [r for r in facade.faire_vivre(simulateur, carriere, resultat, annee).regimes
+                 if r.regime == "fonction_publique_etat"]
+    assert servie.aujourd_hui == pytest.approx(
+        servie.au_depart * servie.coefficient * trimestres / 100, rel=1e-9)
+
+
+def test_la_pension_d_invalidite_au_plancher_ne_monte_pas(saisies):
+    requete = _requete("1915-01-01", SEDENTAIRE, 1949, 1963, "1964-01")
+    requete |= {"radiation_invalidite": "1964-01", "taux_invalidite": "65"}
+    pension = _pension_de_l_etat(saisies, requete)
+    assert "× 50/150" in pension.detail and "(L. 30)" in pension.detail
+    assert [montant for _, montant in pension.paliers] == pytest.approx(
+        [pension.montant] * 4, rel=1e-12)

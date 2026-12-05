@@ -26,7 +26,9 @@ import {
   FICHE_DES_COEFFICIENTS_AGIRC_ARRCO, FICHE_DES_COEFFICIENTS_IRCANTEC, ageLegalDeLAssure, dateDEffet, derniereAnnee,
   moisRevolusAu, periodeDeLiquidation,
 } from "./commun.js";
-import { FICHE_DU_DECOMPTE, servicesDuCodeDe1948, trimestresDeLaLigneEntre } from "./compter.js";
+import {
+  FICHE_DU_DECOMPTE, arrondirLesServices, servicesDuCodeDe1948, trimestresDeLaLigneEntre,
+} from "./compter.js";
 import * as coordonner from "./coordonner.js";
 import { REGIMES_CODE_DES_PENSIONS } from "./coordonner.js";
 import * as cultes from "./cultes.js";
@@ -1318,6 +1320,23 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
       trimestresRegime = aLaPart(parQuarts.part);
       trimestresParQuarts = parQuarts.suivants.map(([jour, part]) => [jour, aLaPart(part)]);
     }
+    // LA PENSION D'AVANT LE CODE DE 1964, liquidée à nouveau à L. 13 dès le
+    // 1er décembre 1964 quand son titulaire y a intérêt, par quarts (loi
+    // n° 64-1339, article 4, I) : voir `nouvelleLiquidationParQuarts`.
+    const aNouveau1964 = code1948 !== null && dureesCultes === null
+      ? nouvelleLiquidationParQuarts(moteur, durees, membres) : null;
+    if (aNouveau1964 !== null) {
+      const ancien = trimestresRegime;
+      // L. 14 n'est pas rendu applicable : la pension proportionnelle garde
+      // ses vingt-cinq annuités au plus (loi n° 48-1450, art. 16, IV).
+      const nouveau = Math.min(aNouveau1964.trimestres + durees.servicesDesEmplois(membres),
+        proratisation + bonifications,
+        code1948.proportionnelle ? aNouveau1964.maximumProportionnelle : Infinity);
+      if (nouveau > ancien) {
+        trimestresParQuarts = aNouveau1964.paliers.map(
+          ([jour, part]) => [jour, ancien + part * (nouveau - ancien)]);
+      }
+    }
     // LE BARÈME DE 1873 des ministres des cultes d'Alsace-Moselle : le taux
     // tient aux années entières de services, et la durée ne proratise pas.
     const anneesDe1873 = periode.bareme_de_1873 ? Math.floor(trimestresRegime / 4) : null;
@@ -1337,9 +1356,10 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
     if (auTexteDe1922 !== null) {
       montant = auTexteDe1922.montant;
     }
-    // Les paliers de l'article 5 : ce que chaque 1er décembre ajoute au
+    // Les paliers des articles 4 et 5 : ce que chaque 1er décembre ajoute au
     // pourcentage, aux euros de la date d'effet ; la pension de ce jour est la
-    // pension liquidée, rente d'invalidité comprise, plus cet accroissement.
+    // pension liquidée plus ce que cet accroissement lui ajoute, plancher, rente
+    // et plafond d'invalidité rejoués (`rejouerLInvalidite`).
     const accroissements = trimestresParQuarts === null ? null
       : trimestresParQuarts.map(([jour, t]) => [
         jour, salaireReference * taux * (Math.min(t / proratisation, rapportMaximum) - prorata)]);
@@ -1405,6 +1425,12 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
     // Ce que la retraite pour invalidité ajoute à la pension : le plancher de
     // L. 30, la rente viagère de L. 28, le plafond de L. 30 ter.
     let detailInvalidite = "";
+    // Le plancher, la rente et le plafond rejoués sur une pension : ce que les
+    // paliers des articles 4 et 5 ajoutent ne passe que ce plancher.
+    const avantInvalidite = montant;
+    const rejouerLInvalidite = (pension) => (pourInvalidite === null ? pension
+      : invalidite.pensionDuFonctionnaireInvalide(
+        moteur, carriere, pourInvalidite, pension, salaireReference, anneeLiquidation)[0]);
     if (pourInvalidite !== null) {
       [montant, detailInvalidite] = invalidite.pensionDuFonctionnaireInvalide(
         moteur, carriere, pourInvalidite, montant, salaireReference, anneeLiquidation);
@@ -1640,7 +1666,8 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
       detail,
       ...(aNouveau === null ? {} : { liquidee_a_nouveau: aNouveau }),
       ...(accroissements === null ? {}
-        : { paliers: accroissements.map(([jour, de]) => [jour, montant + de]) }),
+        : { paliers: accroissements.map(([jour, de]) => [jour, montant
+          + rejouerLInvalidite(avantInvalidite + de) - rejouerLInvalidite(avantInvalidite)]) }),
       fiabilite: Math.min(...membres.map((m) => moteur.catalogue.obtenir(m).fiabilite)),
       // Ce que la réversion du régime général lit du maximum des pensions, aux
       // euros de `montant`. Voir `PensionRegime` du Python.
@@ -3890,6 +3917,47 @@ export function liquidationParQuarts(moteur, carriere, durees, membres, categori
     ancien: ancien.trimestres,
     part: atteints[atteints.length - 1][1],
     suivants: paliers.filter(([jour]) => jour > effet),
+  };
+}
+
+/**
+ * L'article 4, I, de la loi n° 64-1339 : « les pensions concédées aux
+ * fonctionnaires et militaires et à leurs ayants cause dont les droits [...]
+ * se sont ouverts avant la date d'effet de la présente loi feront l'objet,
+ * dans la mesure où leurs titulaires y ont intérêt, avec effet du 1er décembre
+ * 1964, d'une nouvelle liquidation qui appliquera aux années de services et
+ * bonifications rémunérées par lesdites pensions l'article L. 13 du code
+ * annexé », l'accroissement du pourcentage accordé par quarts, du 1er décembre
+ * 1964 au 1er décembre 1967.
+ *
+ * Rend, quand la version du décompte de la date d'effet le dit
+ * (`nouvelle_liquidation_par_quarts`) : `trimestres`, les services et
+ * bonifications de la pension comptés entiers et arrondis au décompte final
+ * de la version de `nouveau_code_au` ; `paliers`, `[jour, part]` ;
+ * `maximumProportionnelle`, la borne de la pension proportionnelle de la
+ * version de la date d'effet, que L. 13 seul ne lève pas. `null` sinon.
+ */
+export function nouvelleLiquidationParQuarts(moteur, durees, membres) {
+  const decompte = durees.decompteDe(membres);
+  const regle = decompte === null ? null
+    : (decompte.parametres.nouvelle_liquidation_par_quarts ?? null);
+  if (regle === null || !membres.some((m) => regle.regimes.includes(m))) {
+    return null;
+  }
+  const nouveauCode = moteur.fichesDatees.version(FICHE_DU_DECOMPTE, regle.nouveau_code_au);
+  if (nouveauCode === null || !nouveauCode.parametres.existe) {
+    throw new Error(`${FICHE_DU_DECOMPTE} : aucun décompte au ${regle.nouveau_code_au} `
+      + "(nouvelle_liquidation_par_quarts)");
+  }
+  let bonifications = 0;
+  for (const membre of membres) {
+    bonifications += durees.horsAnnee.services.get(membre) ?? 0;
+  }
+  return {
+    trimestres: arrondirLesServices(durees.joursDeServices(membres), nouveauCode.parametres)
+      + bonifications,
+    paliers: regle.paliers.map(([jour, [n, d]]) => [jour, n / d]),
+    maximumProportionnelle: decompte.parametres.pension_proportionnelle.maximum_trimestres,
   };
 }
 

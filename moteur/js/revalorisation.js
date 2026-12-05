@@ -528,7 +528,7 @@ export function liquideeANouveauALEcheance(servie, pension, anneeLiquidation, de
  * dernier palier atteint, aux euros de la date d'effet, moins la pension servie
  * au départ, quand il la passe — celle qu'un minimum a déjà relevée n'y gagne
  * que ce qui le passe —, mené par le coefficient de la pension. L'accroissement
- * du code de 1964 accordé par quarts (loi n° 64-1339, article 5 ;
+ * du code de 1964 accordé par quarts (loi n° 64-1339, articles 4 et 5 ;
  * `liquider.liquidationParQuarts`).
  */
 function paliersALEcheance(paliers, debut, montant, coefficient, fin) {
