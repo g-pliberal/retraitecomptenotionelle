@@ -1,26 +1,32 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: rouge
-sources: f83d609a5ffd20b3814c2f1688db50ab55e9fc6d
-date: 2026-12-05T02:46:23Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47467328409
+sources: 423b9440e1b0dd4c31eb2818acd73a61fe228d1a
+date: 2026-12-05T03:08:30Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47468676341
 echecs:
-  - "FAILED tests/test_verification.py::test_journal_de_certification_est_lisible - AssertionError: valeurs_point_cprn_section_b_certifiee"
+  - "FAILED tests/test_pont.py::test_les_regles_de_l_histoire_du_droit_sont_celles_du_jumeau_au_bit - ValueError: carcdsf_complementaire : aucune ligne de cotisation à assembler"
+  - "FAILED tests/test_axes_des_regimes.py::test_des_parametres_se_designent_par_les_rangs_de_leurs_quatre_lignes - ValueError: carcdsf_complementaire : aucune ligne de cotisation à assembler"
   - "FAILED tests/test_jumeaux.py::test_les_fonctions_gardees_des_deux_cotes_sont_declarees_et_tenues - AssertionError: src/retraite_notionnelle/donnees/regimes.py : _selon_le_debut est écrite des deux côtés, et la liste ne la déclare pas"
-  - "FAILED tests/test_web_revues.py::test_droits_non_cotises_disent_ce_que_le_moteur_sert - assert 6 == 5"
+  - "FAILED tests/test_jumeaux_au_bit.py::test_la_fonction_gardee_rend_la_meme_valeur_des_deux_cotes[regimes.a_la_date] - ValueError: carcdsf_complementaire : aucune ligne de cotisation à assembler"
 presomptions: rouge
 presomptions_echecs:
+  - "FAILED tests/test_axes_des_regimes.py::test_des_parametres_se_designent_par_les_rangs_de_leurs_quatre_lignes - ValueError: carcdsf_complementaire : aucune ligne de cotisation à assembler"
+  - "FAILED tests/test_carcdsf_complementaire.py::test_la_chirurgienne_dentiste_de_1955 - assert 18202.304014781366 == 18249.9465 ± 3.64999"
+  - "FAILED tests/test_carcdsf_complementaire.py::test_la_sage_femme_de_1955 - assert 3140.7000000000003 == 3154.475 ± 0.630895"
+  - "FAILED tests/test_jumeaux_au_bit.py::test_la_fonction_gardee_rend_la_meme_valeur_des_deux_cotes[regimes.a_la_date] - ValueError: carcdsf_complementaire : aucune ligne de cotisation à assembler"
+  - "FAILED tests/test_pont.py::test_les_regles_de_l_histoire_du_droit_sont_celles_du_jumeau_au_bit - ValueError: carcdsf_complementaire : aucune ligne de cotisation à assembler"
   - "FAILED tests/test_cprn_section_b.py::test_le_notaire_recoit_la_pension_de_ses_points_b[55.0-120] - assert 2132.52 == 2147.329166666667 ± 0.005"
   - "FAILED tests/test_cprn_section_b.py::test_le_notaire_recoit_la_pension_de_ses_points_b[24.0-430] - assert 7641.530000000001 == 7656.339166666667 ± 0.005"
   - "FAILED tests/test_cprn_section_b.py::test_le_notaire_recoit_la_pension_de_ses_points_b[22.0-285] - assert 5064.735000000001 == 5079.544166666667 ± 0.005"
 durees:
-  fabrique: 570
-  suite: 538
-  tranche_1: 531
-  tranche_2: 538
-  tranche_3: 520
-  tranche_4: 462
-  garde: 351
+  fabrique: 564
+  suite: 641
+  tranche_1: 471
+  tranche_2: 548
+  tranche_3: 289
+  tranche_4: 641
+  garde: 337
 bouge:
   temoins: 988 sur 1011
   plus_grand_ecart: "statut_salarie_polynesie_1925, scénario 4 : 2 429 € → 450 € par an (−81,48 %)"
