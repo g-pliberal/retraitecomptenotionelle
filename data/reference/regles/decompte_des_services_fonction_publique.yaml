@@ -131,6 +131,46 @@ versions:
     officiel (data/reference/textes/apportes/), qui ne chiffre aucun cas ; les circulaires
     d'application de 1948 et 1949 et les barèmes du Service des pensions ne sont pas dans
     le dépôt
+- id: code_de_1964_regime_transitoire
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006362923, article: R. 26, en_vigueur: 1964-12-01,
+     citation: "« Dans le décompte final des annuités liquidables, la fraction de semestre égale ou supérieure à trois mois est comptée pour six mois. La fraction de semestre inférieure à trois mois est négligée »"}
+  - {id: JORFTEXT000000875638, article: "loi n° 64-1339 du 26 décembre 1964, article 7",
+     en_vigueur: 1964-12-01, lu_le: 2026-12-05}
+  nee_de: JORFTEXT000000875638
+  bornes:
+    liquidation.date_effet: [1964-12-01, 1967-12-27]
+  contenu:
+    droit: >-
+      la version code_de_1964, et, « à titre transitoire et jusqu'à la date
+      d'expiration de la troisième année à compter de la date de la promulgation de la
+      présente loi, l'âge exigé pour l'entrée en jouissance d'une pension civile est
+      réduit pour les femmes fonctionnaires d'un an pour chacun des enfants qu'elles
+      ont eus » (loi n° 64-1339, article 7, transcrite du fac-similé du JO dans
+      data/reference/textes/apportes/) : promulguée le 26 décembre 1964, la troisième
+      année expire le 26 décembre 1967 ; la réduction ne sert donc qu'à la mère qui
+      atteint l'âge réduit avant cette date. L'âge réduit est celui de L. 24, I, 1°, et
+      de L. 25, 1°, soixante ans, cinquante-cinq après quinze ans de services actifs.
+      La loi ne vise que le code de l'État : la caisse des collectivités et les
+      ouvriers de l'État ont leurs décrets de 1965, non relus pour cette mesure.
+    parametres:
+      existe: true
+      regimes: [fonction_publique_etat, cnracl, fspoeie]
+      unite_jours: 180
+      seuil_jours: 90
+      duree_au_jour: false
+      minimum_garanti: liquidation
+      fiabilite: haute
+      # Lecture : la date qui compte est celle de l'entrée en jouissance, la date
+      # d'effet de la pension.
+      age_reduit_des_meres:
+        regimes: [fonction_publique_etat]
+        par_enfant_annees: 1
+        atteint_avant: "1967-12-27"
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 5 décembre 2026, dans la loi n° 64-1339 transcrite, qui ne chiffre aucun cas
 - id: code_de_1964
   statut: lue
   textes:
@@ -139,7 +179,7 @@ versions:
   - {id: LEGIARTI000006368207, article: 14, en_vigueur: 1985-11-19}
   nee_de: LEGIARTI000006362923
   bornes:
-    liquidation.date_effet: [1964-12-01, 2004-01-01]
+    liquidation.date_effet: [1967-12-27, 2004-01-01]
   contenu:
     droit: >-
       « Dans le décompte final des annuités liquidables, la fraction de semestre égale
@@ -205,7 +245,7 @@ versions:
       fiabilite: haute
   exemples: aucun trouvé
 approximations:
-- version: [code_de_1964, loi_du_21_aout_2003]
+- version: [code_de_1964_regime_transitoire, code_de_1964, loi_du_21_aout_2003]
   ecart: >-
     Le modèle connaît la carrière au mois, et compte le mois pour trente jours : la
     fraction d'un mois se néglige, celle de deux mois fait le trimestre, alors que le
@@ -216,7 +256,7 @@ approximations:
   effet: >-
     au plus un trimestre liquidable et un trimestre de décote, quand la fraction de
     l'année d'entrée et celle du départ tombent de part et d'autre du seuil ; non mesuré
-- version: [code_de_1964, loi_du_21_aout_2003]
+- version: [code_de_1964_regime_transitoire, code_de_1964, loi_du_21_aout_2003]
   ecart: >-
     Les bonifications des emplois classés — le cinquième des policiers et des
     surveillants, des sapeurs-pompiers — se comptent en trimestres, arrondies à part
@@ -231,13 +271,33 @@ approximations:
     écoulés. Seule la décote des trois régimes du code des pensions lit ces services au
     jour.
   effet: non mesuré ; au plus un trimestre de la durée tous régimes du régime général
-- version: [code_de_1964]
+- version: [code_de_1964_regime_transitoire, code_de_1964]
   ecart: >-
     Le minimum garanti d'avant 2004 compte le décompte de la pension, bonifications
     comprises, comme son b le dit des pensions de moins de vingt-cinq ans ; son a, qui
     sert le minimum entier à vingt-cinq années de services EFFECTIFS, est lu sur le même
     décompte.
   effet: non mesuré ; les seules pensions d'avant 2004 portées au minimum par des bonifications
+- version: [code_de_1964_regime_transitoire]
+  ecart: >-
+    Trois mesures transitoires de la loi n° 64-1339 ne sont pas écrites. Art. 5 : pour
+    les droits ouverts du 1er décembre 1964 au 30 novembre 1967, le titre III du livre
+    Ier du code, la liquidation à 2 % par annuité, ne s'applique qu'« aux dates et dans
+    les conditions » de l'article 4, l'accroissement accordé pour un quart, la moitié,
+    les trois quarts, puis en entier au 1er décembre 1967 ; le modèle liquide au code
+    entier dès décembre 1964. Art. 6 : l'agent en activité au 1er décembre 1964 qui
+    atteint la limite d'âge ou soixante ans « sans avoir accompli quinze ans de services
+    effectifs » peut prétendre à pension ; le modèle le rétablit au régime général et à
+    l'Ircantec (legislation/services_ouvrant_pension.csv). Art. 8 : jusqu'au 1er
+    décembre 1967, l'âge de L. 24, I, 1°, réduit pour les services hors d'Europe,
+    aériens ou sous-marins, les campagnes doubles et les réformés de guerre, que la
+    saisie ne porte pas.
+  effet: >-
+    non mesuré ; l'article 5 surpaie toute pension ouverte de décembre 1964 à novembre
+    1967 (au plus des trois quarts de l'écart entre le code de 1948 et celui de 1964) ;
+    l'article 6 prive de pension de l'État l'agent de moins de quinze ans resté en
+    fonctions jusqu'à soixante ans, à toute date après 1964 ; l'article 8 retarde l'âge.
+    Une étape chacun.
 sources:
   lu_le: 2026-10-08
   prochaine_relecture: 2027-04-30
@@ -314,7 +374,8 @@ code:
     moteur/js/carriere.js : AnneeCarriere ; moteur/js/saisie.js : releveAnalyse
   parametres: >-
     contenu.parametres de chaque version : existe, regimes, unite_jours, seuil_jours,
-    duree_au_jour, minimum_garanti, fiabilite, services_reduits, pension_proportionnelle
+    duree_au_jour, minimum_garanti, fiabilite, services_reduits, pension_proportionnelle,
+    age_reduit_des_meres
   tests: [tests/test_decompte_des_services.py, tests/test_trajectoire.py,
     tests/test_pensions_de_l_etat_de_1948.py]
   moteur: >-

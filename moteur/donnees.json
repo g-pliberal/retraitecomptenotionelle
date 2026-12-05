@@ -28028,7 +28028,14 @@ null
 "texte":"JORFTEXT000000684723"
 },
 {
-"bornes":{"liquidation.date_effet":["1964-12-01","2004-01-01"]},
+"bornes":{"liquidation.date_effet":["1964-12-01","1967-12-27"]},
+"exception_de":null,
+"id":"code_de_1964_regime_transitoire",
+"parametres":{"age_reduit_des_meres":{"atteint_avant":"1967-12-27","par_enfant_annees":1,"regimes":["fonction_publique_etat"]},"duree_au_jour":false,"existe":true,"fiabilite":"haute","minimum_garanti":"liquidation","regimes":["fonction_publique_etat","cnracl","fspoeie"],"seuil_jours":90,"unite_jours":180},
+"texte":"JORFTEXT000000875638"
+},
+{
+"bornes":{"liquidation.date_effet":["1967-12-27","2004-01-01"]},
 "exception_de":null,
 "id":"code_de_1964",
 "parametres":{"duree_au_jour":false,"existe":true,"fiabilite":"haute","minimum_garanti":"liquidation","regimes":["fonction_publique_etat","cnracl","fspoeie"],"seuil_jours":90,"unite_jours":180},
@@ -29694,6 +29701,46 @@ null
 "id":"taux_plein_2017",
 "parametres":{"age_du_droit_ancien":50,"droit_ancien_avant":"2017-01-01","existe":true,"fiabilite":"haute","services_abaisses_mois":[[2016,300],[2017,304],[2018,308],[2019,312],[2020,316],[2021,320]],"services_requis_mois":324,"seuil_des_services_abaisses_mois":300,"taux_plein":true},
 "texte":"LEGIARTI000023733127"
+}
+]
+},
+"ouverture_pension_militaire":{
+"dates_qui_decident":["liquidation.date_effet"],
+"id":"ouverture_pension_militaire",
+"versions":[
+{"bornes":{"liquidation.date_effet":[null,"1964-12-01"]},"exception_de":null,"id":"avant_le_code_de_1964","parametres":{"age":50,"services_du_droit_a_pension":15,"services_exiges":{"non_officier":15,"officier":25}},"texte":"JORFTEXT000000684723"},
+{
+"bornes":{"liquidation.date_effet":["1964-12-01","1982-04-02"]},
+"exception_de":null,
+"id":"code_de_1964",
+"parametres":{"age":50,"officiers_radies_avant_1967":{"radiation_avant":"1967-01-01","radiation_depuis":"1964-12-01","services_annees":25},"services_du_droit_a_pension":15,"services_exiges":{"non_officier":15,"officier":25}},
+"texte":"JORFTEXT000000875638"
+},
+{"bornes":{"liquidation.date_effet":["1982-04-02","2004-01-01"]},"exception_de":null,"id":"redaction_de_1982","parametres":{"age":50,"services_du_droit_a_pension":15,"services_exiges":{"non_officier":15,"officier":25}},"texte":"LEGIARTI000006362725"},
+{"bornes":{"liquidation.date_effet":["2004-01-01","2005-07-01"]},"exception_de":null,"id":"loi_de_2003","parametres":{"age":50,"services_du_droit_a_pension":15,"services_exiges":{"non_officier":15,"officier":25}},"texte":"LEGIARTI000006362726"},
+{"bornes":{"liquidation.date_effet":["2005-07-01","2011-07-01"]},"exception_de":null,"id":"statut_general_de_2005","parametres":{"age":50,"services_du_droit_a_pension":15,"services_exiges":{"non_officier":15,"officier":25}},"texte":"LEGIARTI000006362729"},
+{"bornes":{"liquidation.date_effet":["2011-07-01","2012-01-01"]},"exception_de":null,"id":"loi_de_2010","parametres":{"age":52,"age_des_officiers_generaux_en_deuxieme_section":67,"services_du_droit_a_pension":15},"texte":"LEGIARTI000023033603"},
+{"bornes":{"liquidation.date_effet":["2012-01-01","2014-01-22"]},"exception_de":null,"id":"decret_de_decembre_2011","parametres":{"age":52,"age_des_officiers_generaux_en_deuxieme_section":67,"services_du_droit_a_pension":15},"texte":"JORFARTI000025061576"},
+{
+"bornes":{"liquidation.date_effet":["2014-01-22","2023-09-01"]},
+"exception_de":null,
+"id":"loi_de_2014",
+"parametres":{"age":52,"age_des_officiers_generaux_en_deuxieme_section":67,"services_de_la_pension_differee":15,"services_du_droit_a_pension":{"depuis_2014":2,"premier_engagement_avant_2014":15}},
+"texte":"JORFARTI000028493863"
+},
+{
+"bornes":{"liquidation.date_effet":["2023-09-01","2026-09-01"]},
+"exception_de":null,
+"id":"reforme_2023",
+"parametres":{"age_des_officiers_generaux_en_deuxieme_section":67,"services_de_la_pension_differee":15,"services_du_droit_a_pension":{"depuis_2014":2,"premier_engagement_avant_2014":15}},
+"texte":"LEGIARTI000047447812"
+},
+{
+"bornes":{"liquidation.date_effet":["2026-09-01",null]},
+"exception_de":null,
+"id":"suspension_de_2026",
+"parametres":{"age_des_officiers_generaux_en_deuxieme_section":67,"services_de_la_pension_differee":15,"services_du_droit_a_pension":{"depuis_2014":2,"premier_engagement_avant_2014":15}},
+"texte":"JORFARTI000053227007"
 }
 ]
 },
@@ -34582,7 +34629,7 @@ null
 "fermeture":null,
 "gestionnaires":["ircec"],
 "integre_dans":null,
-"manque":"De 1981 à 2015 la cotisation est la classe spéciale d'office, six points par an au montant du décret de l'exercice ; les musiciens étaient en classe A d'office jusqu'en 2004, et la forme d'avant 1981 n'est pas connue (8 %). Le seuil d'affiliation de 900 SMIC horaires n'est pas appliqué, ni le minimum de trente points. La minoration de l'IRCEC est lue depuis 2014 ; avant, et pour les générations nées avant 1955 jusqu'en 2024, elle est approchée (voir `docs/limites.md`).",
+"manque":"De 1981 à 2015 la cotisation est la classe spéciale d'office, six points par an au montant du décret de l'exercice ; les musiciens étaient en classe A d'office jusqu'en 2004, et la forme d'avant 1981 n'est pas connue (8 %). Le seuil d'affiliation de 900 SMIC horaires n'est pas appliqué, ni le minimum de trente points. La minoration de l'IRCEC est lue depuis 2014 ; avant, le coefficient de 2013 est présumé depuis l'origine du régime, et les générations nées avant 1955 jusqu'en 2024 restent approchées (voir `docs/limites.md`).",
 "nom":"Régime des artistes-auteurs professionnels (IRCEC)",
 "population":"Artistes-auteurs",
 "raison_hors_champ":"",
@@ -34620,7 +34667,7 @@ null
 "fermeture":null,
 "gestionnaires":["ircec"],
 "integre_dans":null,
-"manque":"Le barème du point est celui du seul mémo 2026 de l'IRCEC, appliqué en rendement à toute la carrière ; le plafond de 597 500 € est arrondi à treize plafonds de la Sécurité sociale. La minoration de l'IRCEC est lue depuis 2014 ; avant, et pour les générations nées avant 1955 jusqu'en 2024, elle est approchée (voir `docs/limites.md`).",
+"manque":"Le barème du point est celui du seul mémo 2026 de l'IRCEC, appliqué en rendement à toute la carrière ; le plafond de 597 500 € est arrondi à treize plafonds de la Sécurité sociale. La minoration de l'IRCEC est lue depuis 2014 ; avant, le coefficient de 2013 est présumé depuis l'origine du régime, et les générations nées avant 1955 jusqu'en 2024 restent approchées (voir `docs/limites.md`).",
 "nom":"Régime des auteurs et compositeurs dramatiques (IRCEC)",
 "population":"Auteurs et compositeurs dramatiques, auteurs de l'audiovisuel",
 "raison_hors_champ":"",
@@ -34640,7 +34687,7 @@ null
 "fermeture":null,
 "gestionnaires":["ircec"],
 "integre_dans":null,
-"manque":"Le taux de 6,5 % et le barème du point viennent du seul mémo 2026 de l'IRCEC, appliqués à toute la carrière ; le seuil d'affiliation (3 170 €) est ignoré et le plafond de 435 938 € arrondi à huit plafonds de la Sécurité sociale. La minoration de l'IRCEC est lue depuis 2014 ; avant, et pour les générations nées avant 1955 jusqu'en 2024, elle est approchée (voir `docs/limites.md`).",
+"manque":"Le barème du point vient du seul mémo 2026 de l'IRCEC, appliqué à toute la carrière ; le seuil d'affiliation (3 170 €) est ignoré et le plafond de 435 938 € arrondi à huit plafonds de la Sécurité sociale. La minoration de l'IRCEC est lue depuis 2014 ; avant, le coefficient de 2013 est présumé depuis l'origine du régime, et les générations nées avant 1955 jusqu'en 2024 restent approchées (voir `docs/limites.md`).",
 "nom":"Régime des auteurs et compositeurs lyriques (IRCEC)",
 "population":"Auteurs et compositeurs lyriques",
 "raison_hors_champ":"",
@@ -34648,6 +34695,7 @@ null
 "succede_a":[],
 "textes":[
 {"id":"LEGIARTI000006781613","reference":"décret n° 61-1304 du 4 décembre 1961 relatif au régime d'assurance vieillesse complémentaire des auteurs et compositeurs de musique, article 1"},
+{"id":"LEGIARTI000025102783","reference":"décret n° 61-1304, article 3 : 5 % des droits de l'année précédente, 6,5 % depuis le 1er janvier 2012"},
 {"id":"LEGIARTI000006784842","reference":"arrêté du 9 mars 1987 portant approbation des modifications apportées aux régimes complémentaires de retraite"},
 {"id":null,"reference":"mémo des valeurs 2026 de l'IRCEC (6,5 % des droits, prix d'achat 10,304 €, valeur de service 0,618 €)"}
 ]

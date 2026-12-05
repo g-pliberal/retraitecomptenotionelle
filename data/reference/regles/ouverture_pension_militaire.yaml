@@ -39,46 +39,34 @@ dates_qui_decident:
 # demandera, à l'intégration : la liquidation dès la radiation à la limite d'âge du grade
 # (renvoi à la fiche limite_age_militaires), et les âges de L. 25 que ses versions écrivent.
 versions:
-- id: avant_1982
+- id: avant_le_code_de_1964
   statut: supposee
   hypothese: >-
-    les plus anciennes rédactions que l'index LEGI porte — L. 6 et L. 25 du 14 juillet
-    1972, L. 24 du 2 avril 1982 — valent pour toute pension militaire qui prend effet
-    avant le 2 avril 1982 ; le code annexé à la loi n° 64-1339 du 26 décembre 1964 et la
-    loi n° 48-1450 du 20 septembre 1948, qui les précèdent, ne sont pas lus
+    le code de 1964 (version code_de_1964) vaut pour toute pension militaire qui prend
+    effet avant lui ; la loi n° 48-1450 du 20 septembre 1948, transcrite du fac-similé
+    du JO dans data/reference/textes/apportes/ pour ses articles civils, dit autre chose
+    aux militaires (art. 9 et 24, II, lus sur le fac-similé le 5 décembre 2026, non
+    transcrits) : la pension d'ancienneté après trente ans de services pour l'officier,
+    vingt-cinq pour le non-officier ; la proportionnelle après quinze ans et trente-trois
+    ans d'âge, sur demande, différée pour l'officier jusqu'au jour de son droit à
+    l'ancienneté ou de sa limite d'âge
   fiabilite: >-
-    moyenne : la forme du II de L. 24 de 1982 (« La jouissance de la pension militaire
-    est immédiate ») est celle d'avant la loi de 2003, mais le texte de 1964 n'est pas lu
+    faible : la loi de 1948 est lue et s'écarte de ce que la version prête ; l'écrire
+    est une étape à part
   textes:
-  - id: LEGIARTI000006362731
-    article: L. 25 du code des pensions civiles et militaires, rédaction du 14 juillet 1972
-    en_vigueur: 1972-07-14
+  - id: JORFTEXT000000684723
+    article: loi n° 48-1450 du 20 septembre 1948, articles 9 et 24, II
+    en_vigueur: 1948-09-21
     citation: >-
-      « La jouissance de la pension est différée : [...] 2° Pour les officiers ne
-      réunissant pas vingt-cinq ans de services effectifs autres que ceux visés à
-      l'article L. 24, jusqu'à l'âge de cinquante ans ; 3° Pour les officiers radiés des
-      cadres par mesure disciplinaire avant d'avoir accompli vingt-cinq ans de services
-      effectifs, jusqu'à la date à laquelle ils auraient atteint la limite d'âge en
-      vigueur à la date de cette radiation, et sans que cette jouissance puisse être
-      antérieure au cinquantième anniversaire. »
-    lu_le: 2026-11-24
-  - id: LEGIARTI000006362671
-    article: L. 6 du code des pensions civiles et militaires, rédaction du 14 juillet 1972
-    en_vigueur: 1972-07-14
-    citation: >-
-      « Le droit à pension est acquis : 1° Aux officiers et aux militaires non officiers
-      qui ont accompli quinze ans de services civils et militaires effectifs ; 2° Sans
-      condition de durée de services, aux officiers et sous-officiers de carrière radiés
-      des cadres par suite d'infirmités. »
-    lu_le: 2026-11-24
+      « Pour les officiers visés à l'article 9, paragraphe III (1°), la jouissance de la
+      pension militaire proportionnelle est différée jusqu'au jour où les intéressés
+      auraient eu droit à une pension d'ancienneté ou auraient été atteints par la limite
+      d'âge s'ils étaient restés en service. »
+    lu_le: 2026-12-05
   bornes:
-    liquidation.date_effet: [null, 1982-04-02]
+    liquidation.date_effet: [null, 1964-12-01]
   contenu:
-    droit: >-
-      comme la version redaction_de_1982 : jouissance immédiate pour l'officier radié à
-      la limite d'âge, ou par suite d'infirmités, ou qui réunit vingt-cinq ans de services
-      effectifs, et pour tout militaire non officier qui a droit à pension ; jouissance
-      différée jusqu'à cinquante ans pour l'autre officier
+    droit: la version code_de_1964, sans son régime transitoire
     parametres:
       services_exiges: {officier: 25, non_officier: 15}
       services_du_droit_a_pension: 15
@@ -87,6 +75,68 @@ versions:
   exemples_cherches: >-
     le 24 novembre 2026, dans les exemples officiels du dépôt
     (tests/temoins/exemples_officiels.yaml) : aucun ne porte sur un militaire
+- id: code_de_1964
+  statut: lue
+  textes:
+  - id: JORFTEXT000000875638
+    article: >-
+      code des pensions civiles et militaires annexé à la loi n° 64-1339 du 26 décembre
+      1964, L. 6, L. 24, II, et L. 25, et la loi elle-même, article 9 (fac-similé du JO
+      du 30 décembre 1964, transcrit dans data/reference/textes/apportes/)
+    en_vigueur: 1964-12-01
+    citation: >-
+      « II. — La jouissance de la pension militaire est immédiate : 1° Pour les officiers
+      radiés des cadres par limite d'âge ainsi que pour ceux réunissant, à la date de leur
+      radiation des cadres, vingt-cinq ans de services effectifs ou qui ont été radiés des
+      cadres par suite d'infirmités ou qui ont été placés en position de réforme pour un
+      motif autre que par mesure disciplinaire ; 2° Pour les militaires non officiers »
+      (L. 24) ; « La jouissance de la pension est différée : [...] 2° Pour les officiers
+      ne réunissant pas vingt-cinq ans de services effectifs autres que ceux visés à
+      l'article L. 24, jusqu'à l'âge de cinquante ans » (L. 25) ; « A titre transitoire,
+      les officiers comptant moins de vingt-cinq ans de services effectifs, qui seront
+      radiés des cadres avant le 1er janvier 1967, entreront en jouissance de leur pension
+      au jour où ils auraient atteint vingt-cinq ans de services ou la limite d'âge en
+      vigueur à la date de leur radiation des cadres » (loi, art. 9).
+    lu_le: 2026-12-05
+  - id: LEGIARTI000006362731
+    article: L. 25 du code des pensions civiles et militaires, rédaction du 14 juillet 1972
+    en_vigueur: 1972-07-14
+    citation: >-
+      « 2° Pour les officiers ne réunissant pas vingt-cinq ans de services effectifs autres
+      que ceux visés à l'article L. 24, jusqu'à l'âge de cinquante ans »
+    lu_le: 2026-11-24
+  nee_de: JORFTEXT000000875638
+  bornes:
+    liquidation.date_effet: [1964-12-01, 1982-04-02]
+  contenu:
+    droit: >-
+      jouissance immédiate pour l'officier radié à la limite d'âge, ou par suite
+      d'infirmités, ou placé en réforme hors mesure disciplinaire, ou qui réunit
+      vingt-cinq ans de services effectifs, et pour tout militaire non officier qui a
+      droit à pension, quinze ans de services (L. 6, 1°) ; jouissance différée jusqu'à
+      cinquante ans pour l'autre officier (L. 25, 2°) ; mais l'officier radié avant le
+      1er janvier 1967 sans ses vingt-cinq ans attend le jour où il les aurait atteints,
+      ou sa limite d'âge si elle vient avant (loi, art. 9) : le texte dit « au jour où »,
+      sans le plancher de cinquante ans de L. 25, 2°, et le modèle le suit à la lettre ;
+      l'officier radié avant le 1er décembre 1964 reste sous la loi de 1948 (art. 2 et
+      64), que la version avant_le_code_de_1964 ne suit pas encore. La rédaction de 1964 de L. 24
+      et de L. 25 est celle que l'index LEGI date de 1972 et de 1982, aux mots près ; L. 6
+      de 1964 ajoute le contingent annuel de l'officier sans vingt-cinq ans, que le modèle
+      ne lit pas.
+    parametres:
+      services_exiges: {officier: 25, non_officier: 15}
+      services_du_droit_a_pension: 15
+      age: 50
+      # Loi n° 64-1339, art. 9 : lu par `droitMilitaire` ; la limite d'âge est celle
+      # de la fiche limite_age_militaires, au dernier emploi d'officier.
+      officiers_radies_avant_1967:
+        radiation_depuis: "1964-12-01"
+        radiation_avant: "1967-01-01"
+        services_annees: 25
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 5 décembre 2026, dans la loi n° 64-1339 transcrite, qui ne chiffre aucun cas, et
+    dans les exemples officiels du dépôt : aucun ne porte sur un militaire
 - id: redaction_de_1982
   statut: lue
   textes:
@@ -709,8 +759,9 @@ versions:
     chiffré
 presomptions: {}
 approximations:
-- version: [avant_1982, redaction_de_1982, loi_de_2003, statut_general_de_2005, loi_de_2010,
-    decret_de_decembre_2011, loi_de_2014, reforme_2023, suspension_de_2026]
+- version: [avant_le_code_de_1964, code_de_1964, redaction_de_1982, loi_de_2003,
+    statut_general_de_2005, loi_de_2010, decret_de_decembre_2011, loi_de_2014, reforme_2023,
+    suspension_de_2026]
   ecart: >-
     la cause de la radiation n'est pas saisie : le moteur ne liquide dès la radiation que
     le militaire qui a la durée de L. 24, II ; celui qui est radié à la limite d'âge de son
@@ -761,8 +812,9 @@ sources:
     l'atteignent pendant la montée des autres bornes. À relire si la caisse a appliqué
     une marche par analogie.
   - >-
-    Avant le 2 avril 1982 pour L. 24, et le 14 juillet 1972 pour L. 6 et L. 25, l'index
-    LEGI ne porte pas de rédaction : le code de 1964 reste à lire (version avant_1982).
+    Avant le code de 1964, la loi n° 48-1450 (art. 9 et 24, II), lue sur le fac-similé le
+    5 décembre 2026, ouvre la pension militaire autrement que la version qui lui est
+    prêtée (avant_le_code_de_1964) : à écrire, dans une étape à part.
   lectures:
   - type: legifrance
     reference: >-
@@ -822,7 +874,7 @@ code:
   parametres: >-
     contenu.parametres de chaque version : age,
     age_des_officiers_generaux_en_deuxieme_section, services_de_la_pension_differee,
-    services_du_droit_a_pension, services_exiges ;
+    services_du_droit_a_pension, services_exiges, officiers_radies_avant_1967 ;
     legislation/services_exiges_militaires_par_version.csv : categorie, annee_atteinte,
     annees ; legislation/age_jouissance_differee_militaires_par_version.csv : generation,
     age ; legislation/duree_services_militaires.csv : categorie, annee_atteinte,

@@ -89,6 +89,8 @@ fac-similés du projet.
 | `JORF_19480923_226.pdf` | loi n° 48-1469 | `3155df3d506654a348004c2a27d7a06b2b840954f4360b9827e08ba442d216ce` |
 | `JORF_19450909_212.pdf` | ordonnance n° 45-2050 | `c230c7417ec8afb45fcb502f76a981da9f61edd25c8df790ddf77e5d5e4af6c8` |
 | `JORF_19500824_200.pdf` | loi n° 50-1028 | `76e419002842c33460d76b45286b932a8d6848ea76ecdf3fdd37e77eff3db07b` |
+| `JORF_19641230_304.pdf` | loi n° 64-1339 et le code des pensions annexé | `899881e1d5c9ac7649fa03ec3e7c8e590f5b9dcb6f65bd3f17b5528b36de9f9a` |
+| `JORF_19780103_2.pdf` | loi n° 78-2 | `c515fd520a40894a6e7f39f8c9068c808672e34ba61767d89c2a5d110ae6f10a` |
 | `JORF_19540117_13.pdf` | décrets n° 54-50 et 54-51 | `5b782849e4b163a65171d7e2ec046b6ec2ecc692ac2086e20b8473784b3f863e` |
 | `JORF_19451230_309.pdf` | décret n° 45-0179 | `d67ed7aa33c0e490cd748d7a487320e4caf8a43d547db77e6d402f0c008e250f` |
 | `JORF_19620331_78.pdf` | arrêté du 27 mars 1962, accord Arrco du 8 décembre 1961 | `22dd8648f9947558f9b908be28160c2a5d787d63af868994c6243cc84bc0ea73` |

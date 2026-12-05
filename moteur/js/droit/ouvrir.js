@@ -813,7 +813,8 @@ export function droitMilitaire(moteur, periode, carriere) {
     if (parGeneration === null) {
       return null;
     }
-    ageOuverture = parGeneration[0];
+    ageOuverture = officierRadieAvant1967(moteur, carriere, categorie, statuts, servies)
+      ?? parGeneration[0];
     differee = true;
     fiabilite = Math.min(fiabilite, parGeneration[1]);
   } else {
@@ -826,6 +827,51 @@ export function droitMilitaire(moteur, periode, carriere) {
     jouissanceDifferee: differee,
     fiabilite,
   };
+}
+
+/** La fiche de l'ouverture de la pension militaire, lue à la date d'effet. */
+export const FICHE_DE_L_OUVERTURE_MILITAIRE = "ouverture_pension_militaire";
+
+/**
+ * L'âge où entre en jouissance l'officier radié avant le 1er janvier 1967 sans
+ * ses vingt-cinq ans de services, ou null hors de ce cas : « au jour où ils
+ * auraient atteint vingt-cinq ans de services ou la limite d'âge en vigueur à
+ * la date de leur radiation des cadres » (loi n° 64-1339, art. 9), et non à
+ * cinquante ans (L. 25, 2°). La version de la fiche à la date d'effet le dit
+ * (`officiers_radies_avant_1967`), radiation comprise entre la date d'effet
+ * du code et le 1er janvier 1967 (art. 2 : les droits ouverts depuis) ; la
+ * radiation est le mois qui suit le dernier mois servi, la limite d'âge celle
+ * du dernier emploi d'officier.
+ */
+function officierRadieAvant1967(moteur, carriere, categorie, statuts, servies) {
+  if (categorie !== "officier") {
+    return null;
+  }
+  const version = moteur.fichesDatees.version(
+    FICHE_DE_L_OUVERTURE_MILITAIRE, dateDEffet(carriere) ?? SANS_DATE_D_EFFET);
+  const regle = version === null ? null : (version.parametres.officiers_radies_avant_1967 ?? null);
+  if (regle === null || servies + 1e-9 >= regle.services_annees) {
+    return null;
+  }
+  const dernier = carriere.dateDeService(statuts, servies);
+  if (dernier === null) {
+    return null;
+  }
+  const radiation = dernier.plusMois(1);
+  const rang = (jour) => {
+    const [annee, mois] = jour.split("-").map(Number);
+    return annee * 12 + mois;
+  };
+  const radiee = radiation.annee * 12 + radiation.mois;
+  if (radiee < rang(regle.radiation_depuis) || radiee >= rang(regle.radiation_avant)) {
+    return null;
+  }
+  const vingtCinqAns = carriere.ageAu(radiation) + regle.services_annees - servies;
+  const statutsSet = new Set(statuts);
+  const lignes = carriere.lignes.filter((ligne) => statutsSet.has(ligne.affiliation));
+  const limite = lignes.length === 0 ? null
+    : limiteAge.limiteDeLaLigne(moteur, carriere, lignes[lignes.length - 1]);
+  return limite === null ? vingtCinqAns : Math.min(vingtCinqAns, limite);
 }
 
 /**
@@ -1376,6 +1422,10 @@ function ageOuvertureDeDroitCommun(moteur, periode, carriere) {
   if (code1948 !== null) {
     return code1948;
   }
+  const meres1964 = ageDesMeresDe1964(moteur, periode, carriere, derogation);
+  if (meres1964 !== null) {
+    return meres1964;
+  }
   if (derogation !== null) {
     return derogation.ageOuverture;
   }
@@ -1435,6 +1485,33 @@ function ageDuCodeDe1948(moteur, periode, carriere, derogation) {
     return periode.age_ouverture;
   }
   return (derogation !== null ? derogation.ageOuverture : periode.age_ouverture) - parEnfant;
+}
+
+/**
+ * L'âge du régime transitoire du code de 1964, ou null hors de lui : « jusqu'à
+ * la date d'expiration de la troisième année à compter de la date de la
+ * promulgation », l'âge de l'entrée en jouissance d'une pension civile « est
+ * réduit pour les femmes fonctionnaires d'un an pour chacun des enfants
+ * qu'elles ont eus » (loi n° 64-1339, art. 7) ; la version du décompte à la
+ * date d'effet le dit (`age_reduit_des_meres`).
+ */
+function ageDesMeresDe1964(moteur, periode, carriere, derogation) {
+  if (carriere.sexe !== "F" || carriere.naissancesDesEnfants.length === 0) {
+    return null;
+  }
+  const version = moteur.fichesDatees.version(
+    compter.FICHE_DU_DECOMPTE, dateDEffet(carriere) ?? SANS_DATE_D_EFFET);
+  const reduit = version === null ? null : (version.parametres.age_reduit_des_meres ?? null);
+  if (reduit === null || !reduit.regimes.includes(periode.regime)) {
+    return null;
+  }
+  const age = derogation !== null ? derogation.ageOuverture : periode.age_ouverture;
+  const reduitA = age - carriere.naissancesDesEnfants.length * reduit.par_enfant_annees;
+  // La réduction ne vaut que jusqu'à l'expiration de la troisième année :
+  // l'âge réduit doit être atteint avant.
+  const [annee, mois] = reduit.atteint_avant.split("-").map(Number);
+  const atteint = carriere.dateNaissance.plusMois(Math.round(reduitA * 12));
+  return atteint.annee * 12 + atteint.mois < annee * 12 + mois ? reduitA : null;
 }
 
 /**
