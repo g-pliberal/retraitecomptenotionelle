@@ -26,6 +26,7 @@ vient d'un texte ou des calculs posés à la main de la fiche (`calculs.py`,
 from __future__ import annotations
 
 import csv
+import datetime
 
 import pytest
 
@@ -261,3 +262,57 @@ def test_avant_1998_la_rente_prend_la_majoration_avant_le_regime_general(s, plaf
     avec = _une_mere(s, 1930, lignes, ["1955-01", "1957-01"])
     assert avec[REGIME] / sans[REGIME] == pytest.approx(136 / 120, rel=1e-9)
     assert avec["regime_general"] == pytest.approx(sans["regime_general"], rel=1e-12)
+
+
+# -- la pension d'avant 1998 convertie en rente au 1er janvier 1998 ----------------
+
+def _pension_d_avant_1998(s, plafonds, sexe, naissances):
+    """Née ou né en mars 1930, à la chambre de 1960 à 1989 (120 trimestres),
+    rien ensuite, parti à 60 ans en avril 1990 : la ligne d'avant 1998."""
+    lignes = _annees(STATUT, 1960, 1989, plafonds)
+    releve = [LigneRelevee(annee, statut, revenu, 4) for annee, statut, revenu in lignes]
+    carriere = Carriere.depuis_releve(
+        annee_naissance=1930, sexe=sexe, releve=releve, age_liquidation=60.0,
+        macro=s.macro, mois_naissance=3, jour_naissance=15,
+        nombre_enfants=len(naissances), naissances_enfants=naissances)
+    resultat = s.scenario_actuel.calculer(carriere)
+    return next(p for p in resultat.pensions_par_regime if p.regime == REGIME)
+
+
+def _servie(s, pension, jusqu_a):
+    """Le montant servi à ``jusqu_a`` d'une pension prenant effet en avril 1990."""
+    from facade import PensionServie
+    coefficient, _, _ = PensionServie(s).coefficient(
+        pension, 1990, datetime.date(1990, 4, 1), jusqu_a, None)
+    return pension.montant * coefficient
+
+
+@pytest.mark.parametrize("sexe, naissances, trimestres", [
+    ("H", [], 120), ("F", ["1955-01", "1957-01"], 136)])
+def test_la_pension_d_avant_1998_est_servie_en_rente_au_1er_janvier_1998(
+        s, plafonds, sexe, naissances, trimestres):
+    """Les titulaires au 31 décembre 1997 d'une pension de retraite du régime
+    spécial « ont droit, au 1er janvier 1998, à une rente à jouissance
+    immédiate [...] s'ils sont âgés d'au moins soixante ans à cette dernière
+    date », de « 62 150 F » pour cent cinquante trimestres, en
+    cent-cinquantièmes au-dessous (décret n° 98-183, art. 5), soit 9 474,71 €,
+    revalorisée « par les coefficients applicables aux pensions du régime
+    général parus postérieurement au 1er janvier 1998 » (circulaire Cnav
+    n° 34/98, § 325) : non le 1,011 du 1er janvier 1998, mais le 1,012 du
+    1er janvier 1999 (arrêté du 29 décembre 1998). Parti en avril 1990 après
+    120 trimestres ; la mère de deux enfants en compte 136 (§ 2121)."""
+    pension = _pension_d_avant_1998(s, plafonds, sexe, naissances)
+    rente = 9474.71 * trimestres / 150
+    assert _servie(s, pension, datetime.date(1998, 1, 1)) == pytest.approx(rente, rel=1e-9)
+    assert _servie(s, pension, datetime.date(1998, 12, 31)) == pytest.approx(rente, rel=1e-9)
+    assert _servie(s, pension, datetime.date(1999, 1, 1)) == pytest.approx(
+        rente * 1.012, rel=1e-9)
+
+
+def test_avant_1998_la_pension_du_regime_special_suit_les_prix(s, plafonds):
+    """[HYPOTHÈSE] Le règlement de 1911 n'est pas lu : la pension, supposée
+    égale à la rente ramenée par les prix à sa date d'effet, suit les prix
+    jusqu'au transfert, où elle devient la rente."""
+    pension = _pension_d_avant_1998(s, plafonds, "H", [])
+    assert _servie(s, pension, datetime.date(1995, 12, 31)) == pytest.approx(
+        pension.montant * s.macro.coefficient_prix(1990, 1995), rel=1e-9)

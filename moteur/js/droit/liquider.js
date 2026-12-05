@@ -62,10 +62,14 @@ export const FORFAITS_REVALORISES_COMME_LES_PENSIONS = new Set([
  * la rente du régime général : « les agents de la CGE, titulaires au
  * 31 décembre 1990 d'une pension de retraite servie par le régime spécial
  * [...] ont droit à une rente garantie », point de départ « 1er janvier 1991 »
- * (circulaire Cnav n° 83/91, § 111 ; décret n° 91-408, art. 10 et 14). Celles
- * de la CCI de Roubaix attendent leur propre chantier.
+ * (circulaire Cnav n° 83/91, § 111 ; décret n° 91-408, art. 10 et 14) ; à la
+ * CCI de Roubaix, les titulaires au 31 décembre 1997 d'une pension « ont droit,
+ * au 1er janvier 1998, à une rente à jouissance immédiate » (décret n° 98-183,
+ * art. 5 ; circulaire Cnav n° 34/98, § 325).
  */
-export const PENSIONS_CONVERTIES_EN_RENTE = new Set(["compagnie_generale_eaux"]);
+export const PENSIONS_CONVERTIES_EN_RENTE = new Set([
+  "cci_roubaix", "compagnie_generale_eaux",
+]);
 
 /**
  * Le forfait d'un régime forfaitaire à l'année de liquidation : par les prix,

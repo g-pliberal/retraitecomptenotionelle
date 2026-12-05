@@ -383,8 +383,10 @@ approximations:
   ecart: >-
     le modèle sert à la pension prenant effet avant 1998 la rente garantie qui la
     remplace au 1er janvier 1998, ramenée par les prix, à soixante ans, faute du
-    règlement du régime spécial ; il ne remplace pas non plus, à l'échéance du
-    1er janvier 1998, la pension servie par la rente immédiate
+    règlement du régime spécial, et la fait suivre les prix jusqu'au 31 décembre
+    1997 ; au 1er janvier 1998, il la remplace par la rente immédiate, revalorisée
+    ensuite comme les pensions du régime général (`PENSIONS_CONVERTIES_EN_RENTE`,
+    `liquider.js`)
   effet: non mesuré, le règlement n'étant pas lu ; un plancher de la pension réelle
 textes_sans_effet:
 - id: LEGIARTI000006772196

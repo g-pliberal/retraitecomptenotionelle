@@ -2659,10 +2659,9 @@ inventaire:
       comme les pensions du régime général, à côté de la pension de droit commun. Manquent
       : le règlement du régime spécial, d'où se tirent la pension d'avant 1998 (supposée
       égale à la rente) et le complément de l'Arrco et de l'Agirc qui la refait depuis
-      (non servi) ; le remplacement, à l'échéance du 1er janvier 1998, de la pension
-      du pensionné de 1997 par la rente immédiate ; la durée de date à date de la rente
-      (décret n° 98-183, art. 5, 1°), comptée ici par trimestres civils. La fiche `cci_roubaix_transfert_1998`
-      décrit les rentes, version par version.
+      (non servi) ; la durée de date à date de la rente (décret n° 98-183, art. 5, 1°),
+      comptée ici par trimestres civils. La fiche `cci_roubaix_transfert_1998` décrit
+      les rentes, version par version.
 
   - code: canssm_personnel
     nom: >-

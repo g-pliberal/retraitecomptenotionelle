@@ -139,14 +139,18 @@ def test_la_retenue_de_l_agent(s, annee, retenue):
 
 # -- la rente servie -------------------------------------------------------------
 
-@pytest.mark.parametrize("regime", [REGIME, "cci_roubaix"])
-@pytest.mark.parametrize("depart, fin, attendu", [
+@pytest.mark.parametrize("regime, depart, fin, attendu", [
     # Effet au 1er janvier 1991 : la rente « liquidée au 1er janvier 1991 »
     # (art. 12) ne prend que le 1,008 du 1er juillet (loi n° 91-738).
-    (datetime.date(1991, 1, 1), datetime.date(1991, 12, 31), 1.008),
+    (REGIME, datetime.date(1991, 1, 1), datetime.date(1991, 12, 31), 1.008),
     # Effet au 1er juillet 1995 : le 1,005 de ce jour est déjà au forfait,
     # porté « jusqu'à la date d'entrée en jouissance » (83/91, § 125).
-    (datetime.date(1995, 7, 1), datetime.date(1995, 12, 31), 1.0),
+    (REGIME, datetime.date(1995, 7, 1), datetime.date(1995, 12, 31), 1.0),
+    # À Roubaix, la rente « au 1er janvier 1998 » (décret n° 98-183, art. 5)
+    # ne prend pas le 1,011 de ce jour, mais le 1,012 du 1er janvier 1999.
+    ("cci_roubaix", datetime.date(1998, 1, 1), datetime.date(1999, 12, 31), 1.012),
+    # Effet au 1er janvier 1999 : le 1,012 de ce jour est déjà au forfait.
+    ("cci_roubaix", datetime.date(1999, 1, 1), datetime.date(1999, 12, 31), 1.0),
 ])
 def test_le_coefficient_du_jour_d_effet_n_est_pas_servi_deux_fois(
         s, regime, depart, fin, attendu):

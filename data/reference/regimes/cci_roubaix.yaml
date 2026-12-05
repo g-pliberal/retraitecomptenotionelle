@@ -65,8 +65,7 @@ inventaire:
     pension de droit commun. Manquent : le règlement du régime spécial, d'où
     se tirent la pension d'avant 1998 (supposée égale à la rente) et le
     complément de l'Arrco et de l'Agirc qui la refait depuis (non servi) ;
-    le remplacement, à l'échéance du 1er janvier 1998, de la pension du
-    pensionné de 1997 par la rente immédiate ; la durée de date à date de
+    la durée de date à date de
     la rente (décret n° 98-183, art. 5, 1°), comptée ici par trimestres
     civils. La fiche `cci_roubaix_transfert_1998` décrit les rentes, version
     par version.
@@ -216,4 +215,8 @@ servi:
       revalorisés « par les coefficients applicables aux pensions du régime
       général parus postérieurement au 1er janvier 1998 » (circulaire,
       § 325) : 14 224,86 € par an au 31 décembre 2026 pour cent cinquante
-      trimestres. Avant 1998, ramenés par les prix (ligne supposée).
+      trimestres. Avant 1998, ramenés par les prix (ligne supposée). La
+      pension liquidée avant 1998 devient au 1er janvier 1998 la rente
+      immédiate, servie dès lors comme elle (décret n° 98-183, art. 5 ;
+      `PENSIONS_CONVERTIES_EN_RENTE`, `liquider.js`) ; [HYPOTHÈSE] jusque-là,
+      elle suit les prix, à l'année près.
