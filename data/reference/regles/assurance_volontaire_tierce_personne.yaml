@@ -90,6 +90,8 @@ versions:
      citation: "« Les pensions d'invalidité et les pensions de vieillesse sont calculées par référence au salaire annuel correspondant aux cotisations de l'assurance volontaire effectivement versées au cours de la période de référence. »",
      lu_le: 2026-11-24}
   - {id: LEGIARTI000006760693, article: "décret n° 45-0179, article 104", en_vigueur: 1962-10-26, lu_le: 2026-11-24}
+  - {id: JORFTEXT000000522722, article: "loi n° 78-2 du 2 janvier 1978, article 15, I (Journal officiel n° 2 des 2 et 3 janvier 1978, p. 146, transcrit dans data/reference/textes/apportes/loi_1978_01_02_tierce_personne.md)", publie_le: 1978-01-03, lu_le: 2026-12-05,
+     citation: "« Le deuxième alinéa de l'article L. 244 du code de la sécurité sociale est abrogé et remplacé »"}
   - reference: "Cnav, barème des taux de l'assurance volontaire (assurance_volontaire_cotisation_volontaire_taux_bar), lignes du 1er octobre 1966 au 1er août 1979"
     citation: "01/10/1966 : 9,00 % (vieillesse) et 1,00 % (invalidité) ; 01/10/1967 : 8,50 % et 0,90 % ; 01/01/1974 : 10,25 % et 0,90 % ; 01/01/1976 : 10,75 % ; 01/10/1976 : 11,15 % ; 01/01/1979 : 12,90 % et 0,90 %"
     lu_le: 2026-11-24
@@ -115,8 +117,14 @@ versions:
       par arrêté, est due du trimestre qui suit la demande, ou de celui de la demande
       s'il le demande ; la pension se calcule sur le salaire qui correspond aux
       cotisations versées. La loi n° 78-2 du 2 janvier 1978 récrit L. 244, second alinéa
-      (article 15, I, absent de l'index) ; le décret qui l'applique n'arrive que le 17
-      juillet 1980, et celui de 1966 reste en vigueur jusque-là
+      (article 15, I, lu au fac-similé du Journal officiel) : la faculté vaut pour le
+      conjoint ou le membre de la famille d'un infirme ou invalide « médicalement reconnu,
+      dans des conditions fixées par décret », avoir besoin de l'assistance constante
+      d'une tierce personne, sans plus d'allocation ; son II étend au nouveau public les
+      articles 2 et 3 de la loi n° 65-883. Les conditions de cette reconnaissance
+      médicale sont renvoyées au décret, qui n'arrive que le 17 juillet 1980 ; celui de
+      1966, avec sa condition d'allocation (article 4, D), n'est abrogé qu'alors, et la
+      fiche le tient pour appliqué jusque-là
     parametres:
       categories: 2
       salaire_fictif_en_part_du_plafond_annuel: {premiere: 0.25, seconde: 0.50}
@@ -139,6 +147,8 @@ versions:
   textes:
   - {id: JORFTEXT000000516129, article: "décret n° 80-541 du 4 juillet 1980 relatif à l'admission à l'assurance volontaire, pour les risques invalidité et vieillesse, des membres de la famille d'un infirme ou d'un invalide (notice de l'index JORF : « TEXTE PARTIELLEMENT ABROGE ET INCORPORE DANS LE CODE DE LA SECURITE SOCIALE A L'EXCEPTION DE L'ART. 15 APPLICATION DE L'ART. L244 (2EME ALINEA) DU CODE DE LA SECURITE SOCIALE (CET ALINEA EST ISSU DE L'ART. 15 DE LA LOI 782 DU 02-01-1978) »)",
      publie_le: 1980-07-17, lu_le: 2026-11-24}
+  - {id: JORFTEXT000000522722, article: "loi n° 78-2 du 2 janvier 1978, article 15, I (Journal officiel n° 2 des 2 et 3 janvier 1978, p. 146, transcrit dans data/reference/textes/apportes/loi_1978_01_02_tierce_personne.md)", publie_le: 1978-01-03, lu_le: 2026-12-05,
+     citation: "« infirme ou invalide médicalement reconnu, dans des conditions fixées par décret, être dans l'obligation d'avoir recours, pour accomplir les actes ordinaires de la vie, à l'assistance constante d'une tierce personne »"}
   - {id: LEGIARTI000006760861, article: "décret n° 80-541, article 1er", en_vigueur: 1980-07-17,
      citation: "« Les personnes qui, sans recevoir de rémunération remplissent effectivement les fonctions et obligations de la tierce personne auprès de leur conjoint ou d'un membre de leur famille infirme ou invalide sont, sur leur demande, affiliées à l'assurance volontaire pour les risques invalidité et vieillesse ou, si elles relèvent de l'assurance vieillesse du régime général de la sécurité sociale par application de l'article L. 242-2 (3e alinéa) du code de la sécurité sociale, pour le risque invalidité seul. »",
      lu_le: 2026-11-24}
@@ -580,11 +590,15 @@ sources:
     vieillesse que l'assuré choisit, hors celle du salarié expatrié — la tierce personne
     d'un proche invalide […] »).
   - >-
-    L'ancien article L. 244, second alinéa, dans les rédactions de la loi n° 65-883
-    (article 1er) et de la loi n° 78-2 du 2 janvier 1978 (article 15, I) : absent de
-    l'index LEGI, notice seule au JORF. Ce que la loi de 1978 a changé — la condition
-    d'allocation de l'infirme, que l'exposé de la Cnav date de cette loi — n'est lu que
-    dans le décret n° 80-541.
+    L'ancien article L. 244, second alinéa, dans la rédaction de la loi n° 65-883
+    (article 1er) : absent de l'index LEGI, dont le JORF n'a que la notice. Celle de la
+    loi n° 78-2 du 2 janvier 1978 (article 15) est lue au fac-similé du Journal officiel
+    et transcrite (data/reference/textes/apportes/loi_1978_01_02_tierce_personne.md) :
+    elle ôte la condition d'allocation de l'infirme, que l'exposé de la Cnav date de cette
+    loi, et en renvoie les conditions au décret. Reste incertain si la caisse a admis, de
+    janvier 1978 au 17 juillet 1980, l'aidant d'un infirme sans allocation, que le
+    décret de 1966 écartait encore : aucune circulaire de ces années n'est lue ; la
+    fiche suit le décret, et le rachat de 1980 les ouvre, sur demande.
   - >-
     Les articles 3 et 8 du décret n° 66-1058, absents de l'index ; le montant de la
     majoration de l'article 4 du décret n° 61-272, qui sépare les deux catégories de 1966,
@@ -603,3 +617,9 @@ historique:
   assurance volontaire vieillesse ».
 - >-
   2026-12-02 — posée au dépôt, sans code : le modèle ne porte pas encore cette règle.
+- >-
+  2026-12-05 — la loi n° 78-2 du 2 janvier 1978, article 15, lue au fac-similé du Journal
+  officiel et transcrite : elle ôte la condition d'allocation et renvoie la
+  reconnaissance médicale au décret ; le décret de 1966, abrogé le 17 juillet 1980
+  seulement, reste tenu pour appliqué jusque-là, faute de circulaire lue. Rien ne change
+  au modèle, qui ne porte pas encore cette règle.

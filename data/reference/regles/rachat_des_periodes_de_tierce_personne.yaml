@@ -133,6 +133,8 @@ versions:
   statut: lue
   textes:
   - {id: JORFTEXT000000516129, article: "décret n° 80-541 du 4 juillet 1980 relatif à l'admission à l'assurance volontaire, pour les risques invalidité et vieillesse, des membres de la famille d'un infirme ou invalide qui remplissent ou ont rempli bénévolement auprès de ce dernier le rôle de tierce personne", publie_le: 1980-07-17, lu_le: 2026-11-24}
+  - {id: JORFTEXT000000522722, article: "loi n° 78-2 du 2 janvier 1978, article 15, II (Journal officiel n° 2 des 2 et 3 janvier 1978, p. 146, transcrit dans data/reference/textes/apportes/loi_1978_01_02_tierce_personne.md)", publie_le: 1978-01-03, lu_le: 2026-12-05,
+     citation: "« Les articles 2 et 3 de la loi n° 65-883 du 20 octobre 1965 sont applicables aux personnes visées à l'article L. 244 second alinéa »"}
   - {id: LEGIARTI000006760869, article: "décret n° 80-541, article 9", en_vigueur: 1980-07-17,
      citation: "« Les personnes qui justifient avoir rempli entre le 1er juillet 1930 et la date de publication du présent décret les fonctions et obligations de la tierce personne dans les conditions fixées à l'article 1er peuvent acquérir, pour la ou les périodes durant lesquelles elles ont exercé cette activité, des droits à l'assurance volontaire pour la couverture du risque vieillesse moyennant le versement des cotisations afférentes à ces périodes. »",
      lu_le: 2026-11-24}
@@ -796,8 +798,9 @@ sources:
     ni les périodes de tierce personne : docs/limites/3-systeme-actuel.md compte parmi les
     rachats absents celui des périodes « d'assistance bénévole à un proche invalide ».
   - >-
-    L'ancien article L. 244, second alinéa, dans les rédactions de la loi n° 65-883 et de
-    la loi n° 78-2 du 2 janvier 1978, absent de l'index ; les articles 3 et 8 du décret n°
+    L'ancien article L. 244, second alinéa, dans la rédaction de la loi n° 65-883, absent
+    de l'index (celle de la loi n° 78-2 du 2 janvier 1978, article 15, est lue au
+    fac-similé et transcrite : data/reference/textes/apportes/loi_1978_01_02_tierce_personne.md) ; les articles 3 et 8 du décret n°
     66-1058, absents (le délai de la demande de rachat de 1966 à 1980 n'est pas lu) ;
     l'arrêté du 16 janvier 1967, qui fixe les sommes forfaitaires du rachat de 1966,
     titre seul au JORF.
@@ -821,3 +824,7 @@ historique:
   assurance volontaire vieillesse ».
 - >-
   2026-12-02 — posée au dépôt, sans code : le modèle ne porte pas encore cette règle.
+- >-
+  2026-12-05 — la loi n° 78-2 du 2 janvier 1978, article 15, lue au fac-similé du Journal
+  officiel : son II étend au nouveau public de L. 244 les articles 2 et 3 de la loi n°
+  65-883, ce que le décret n° 80-541 applique ; rien ne change au modèle.
