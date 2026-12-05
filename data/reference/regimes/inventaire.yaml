@@ -2956,12 +2956,11 @@ inventaire:
 
   - code: organic_conjoints_batiment
     nom: >-
-      Régimes complémentaires des conjoints de commerçants et des entrepreneurs du bâtiment
-      (Organic)
+      Régime complémentaire des conjoints des industriels et commerçants (Organic, 1973-2003)
     famille: non_salarie
     population: >-
-      Conjoints des industriels et commerçants ; entrepreneurs du bâtiment et des travaux
-      publics
+      Industriels et commerçants affiliés de 1973 à 2003, et leurs conjoints coexistants
+      ou survivants
     creation: 1973
     fermeture: 2003
     extinction: 2004
@@ -2971,23 +2970,88 @@ inventaire:
     couverture: partiel
     statuts: [commercant, gerant_debit_tabac, micro_entrepreneur]
     textes:
-    - {reference: "code de la sécurité sociale, D. 635-32 (institution du régime en\
-        \ faveur des conjoints) et D. 635-34 (objet : maintenir au conjoint les avantages\
-        \ d'avant 1973)", id: LEGIARTI000006738054}
-    - {reference: "code de la sécurité sociale, D. 635-35 (cotisation additionnelle\
-        \ à la charge de tous les assujettis du régime de base)", id: LEGIARTI000006738057}
-    - {reference: "code de la sécurité sociale, D. 635-36 : 0,50 % et 1,82 % (1985-1997),\
-        \ 1,5 % et 3,5 % (1998), 2,5 % et 3,95 % (1999-2003)", id: LEGIARTI000006738097}
-    - {reference: "décret n° 50-60 du 11 janvier 1950 (régime complémentaire des entrepreneurs\
-        \ du bâtiment), fermé et sans cotisation depuis le 25 mars 1998", id: LEGIARTI000006781229}
-    - {reference: "arrêté du 9 février 2012 portant approbation du règlement du RCI,\
-        \ reprise des points de l'ancien régime des conjoints", id: LEGIARTI000025397326}
+    - {reference: "décret n° 75-455 du 5 juin 1975 (régime transitoire, à compter du\
+        \ 1er janvier 1973 ; forfait de 50 F en 1973 et 1974, 0,50 % et 1,82 % ensuite),\
+        \ annulé par le Conseil d'État le 22 juillet 1977", id: JORFTEXT000000513294}
+    - {reference: "arrêté du 12 janvier 1976 approuvant le règlement du régime (majoration\
+        \ de 50 %, réversion à 75 %)", id: JORFTEXT000000835726}
+    - {reference: "décret n° 76-1230 du 21 décembre 1976 (exonération du pensionné seul\
+        \ au 1er janvier 1977)", id: JORFTEXT000000307558}
+    - {reference: "décret n° 77-332 du 28 mars 1977, JO du 31 mars 1977, p. 1782-1783\
+        \ (régime transitoire prolongé à 1977)"}
+    - {reference: "décret n° 78-206 du 21 février 1978, art. 1er à 8 (régime définitif\
+        \ au 1er janvier 1978 ; 0,50 % et 1,82 %)", id: LEGIARTI000006766006}
+    - {reference: "code de la sécurité sociale, D. 635-32 à D. 635-38 (codification\
+        \ de 1985) ; D. 635-36 : 0,50 % et 1,82 % (1985-1997), 1,5 % et 3,5 % (1998),\
+        \ 2,5 % et 3,95 % (1999-2003)", id: LEGIARTI000006738054}
+    - {reference: "arrêté du 29 décembre 1998 portant approbation du règlement du régime\
+        \ (majoration de 25 à 50 %, réversion à 75 %)", id: LEGIARTI000006791563}
+    - {reference: "loi n° 2003-775 du 21 août 2003, art. 83 (fermeture au 1er janvier\
+        \ 2004, conversion en points du NRCO)", id: LEGIARTI000006758631}
+    - {reference: "arrêté du 9 février 2012, règlement du RCI, art. 7, IV, 6, art. 14\
+        \ et annexe 1, 5 (les points des conjoints)", id: LEGIARTI000054907653}
     manque: >-
-      La fiche porte la cotisation du commerçant, qui entre au compte notionnel, et
-      rien dans le scénario actuel : la pension va au conjoint, droit dérivé que la
-      carrière individuelle ne porte pas. Le volet bâtiment n'a aucun chiffre dans LEGI
-      (articles 2 à 5 du décret n° 50-60 abrogés, point fixé par la caisse) et n'est
-      pas porté ; les taux d'avant 1985 sont projetés.
+      La cotisation est portée, lue de 1973 à 2003 : le forfait de 50 F de 1973 et 1974
+      (décret n° 75-455), sans l'exonération de l'assuré dont le revenu n'excède pas
+      le tiers du plafond, puis 0,50 % et 1,82 %, sans l'exonération du pensionné seul
+      (depuis 1977). Rien de ce qu'elle achète n'est servi : ni la majoration de la
+      pension de base de l'assuré dont le conjoint a 65 ans (50 % jusqu'en 1998, 25
+      à 50 % de 1999 à 2003), ni le complément qui porte la réversion à 75 %, ni, depuis
+      2004, les points du NRCO puis du RCI que la loi de 2003 en a tirés au compte de
+      l'assuré.
+
+  - code: entrepreneurs_batiment
+    nom: >-
+      Régime complémentaire des entrepreneurs du bâtiment et des travaux publics (1950-1998)
+    famille: non_salarie
+    population: >-
+      Entrepreneurs du bâtiment et des travaux publics employeurs de personnel, affiliés
+      avant 1998
+    creation: 1950
+    fermeture: 1998
+    extinction: null
+    succede_a: []
+    integre_dans: null
+    gestionnaire: cpsti
+    couverture: a_modeliser
+    statuts: [commercant]
+    textes:
+    - {reference: "loi n° 48-101 du 17 janvier 1948, article 14, et décret n° 50-60\
+        \ du 11 janvier 1950 (JO du 15 janvier 1950)", id: JORFTEXT000000669397}
+    - {reference: "décret n° 52-1026 du 1er septembre 1952 (JO du 6 septembre 1952)\
+        \ : la cotisation minimum, les assujettis réunis, la caisse des travaux publics",
+      id: JORFTEXT000000686702}
+    - {reference: "décret n° 58-1046 du 30 octobre 1958 (JO du 5 novembre 1958) : 1\
+        \ % de cotisation complémentaire, de 135 à 1 800 points par an", id: JORFTEXT000000669731}
+    - {reference: "décret n° 63-144 du 18 février 1963 (JO du 22 février 1963) : six\
+        \ classes, la cotisation de base", id: JORFTEXT000000704377}
+    - {reference: "décret n° 67-337 du 31 mars 1967 (JO du 9 avril 1967) : la cotisation\
+        \ de valorisation", id: JORFTEXT000000511634}
+    - {reference: "décrets n° 69-676 du 18 juin 1969 et n° 69-1267 du 24 décembre 1969\
+        \ (JO des 22 juin 1969 et 4 janvier 1970) : 1,2 % au 1er juillet 1969", id: JORFTEXT000000335396}
+    - {reference: "décret n° 98-208 du 18 mars 1998 : fermeture, articles 2 à 5 abrogés,\
+        \ valeur du point (article 6 bis)", id: LEGIARTI000006781229}
+    - {reference: "décret n° 2012-1520 du 28 décembre 2012, article 3 : valeur du point\
+        \ au 1er avril, coefficient de 0,75 en 2013", id: LEGIARTI000026885834}
+    - {reference: "décret n° 98-208, analyse du JORF : cotisation de base de 1,2 % des\
+        \ salaires versés au personnel, cinq classes facultatives, pension à 65 ans,\
+        \ réversible à 60 ans au taux de 60 %, déficit couvert par la contribution sociale\
+        \ de solidarité", id: JORFTEXT000000388116}
+    - {reference: "règlement de la caisse approuvé par l'arrêté du 15 janvier 1999 (Bulletin\
+        \ officiel), modifié en 2001, 2006 et 2013 (article 15 : valeur du point)",
+      id: JORFTEXT000000561630}
+    - {reference: "code de la sécurité sociale, L. 635-1 (loi n° 2016-1827, article\
+        \ 34) : le RCI finance les pensions depuis le 25 décembre 2016", id: LEGIARTI000033728448}
+    manque: >-
+      Rien n'est porté. La cotisation est assise sur les salaires que l'entrepreneur
+      déclarait aux caisses de congés payés pour son personnel : 1 % en 1950, cotisation
+      générale comprise ; 1 % de cotisation complémentaire en 1958, de 135 à 1 800 points
+      par an ; six classes en 1963 ; une cotisation de valorisation en 1967 ; 1,2 %
+      au 1er juillet 1969 (décrets lus au fac-similé du JO). La carrière individuelle
+      du modèle ne connaît pas ces salaires, et le prix du point (article 9 du règlement
+      statutaire), le taux de la cotisation de valorisation et la valeur de service
+      du point ne sont pas au JO : règlements statutaires de la caisse, celui de 1999
+      au Bulletin officiel.
 
   - code: rci
     nom: Régime complémentaire des indépendants
