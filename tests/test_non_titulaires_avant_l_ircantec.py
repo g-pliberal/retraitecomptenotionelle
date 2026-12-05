@@ -276,3 +276,140 @@ def test_l_igrante_prise_a_soixante_ans_en_1965_a_le_coefficient_0_78(simulateur
                           for a in range(1955, 1965)}, age=60.0, naissance=1905)
     assert "coefficient d'anticipation 0.7800" in _pensions_de(simulateur, carriere)["igrante"].detail
 
+
+
+# -- Article 11 : l'entrée en jouissance au premier jour du trimestre civil -----------
+#
+# « Les droits sont liquidés au premier jour du trimestre civil suivant celui au
+# cours duquel la demande a été formulée avec entrée en jouissance de l'allocation
+# à la même date » (arrêté du 17 février 1960, article 11, fac-similé du JO du
+# 1er mars 1960, p. 2061-2062). Le modèle présume la demande faite à temps : le
+# premier trimestre civil qui commence le jour présumé ou après, comme pour la
+# CAVOM ou la CARPIMKO (`effet_au_trimestre_civil`). L'Ircantec, dès 1971, sert
+# ces points sous l'arrêté du 30 décembre 1970, qui ne reporte pas la pension.
+
+def _depart_de_l_igrante(simulateur, carriere):
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    reportes = [(d.date_effet, d.motif, tuple(d.regimes)) for d in resultat.departs
+                if "igrante" in d.regimes]
+    return reportes, {p.regime: p for p in resultat.pensions_par_regime}
+
+
+def test_l_igrante_de_fevrier_1965_est_servie_au_1er_avril(simulateur):
+    """Né le 15 janvier 1905, l'agent a soixante ans le 15 janvier 1965 ; la
+    base le sert le 1er février, l'IGRANTE le 1er avril, premier jour du
+    trimestre civil qui suit la demande de janvier ou de février."""
+    carriere = _carriere({a: 0.8 * simulateur.scenario_actuel.macro.plafond_securite_sociale(a)
+                          for a in range(1955, 1965)}, age=60.0, naissance=1905)
+    reportes, pensions = _depart_de_l_igrante(simulateur, carriere)
+    assert [(str(d), m) for d, m, _ in reportes] == [("1965-04-01", "trimestre_civil")]
+    assert "servie à partir du 1er avril 1965" in pensions["igrante"].detail
+
+
+def test_l_igrante_reprise_par_l_ircantec_n_est_pas_reportee(simulateur):
+    carriere = _carriere({1965: 9_792 / FRANC})
+    reportes, _ = _depart_de_l_igrante(simulateur, carriere)
+    assert reportes == []
+
+
+# -- Article 22 : sous 500 points, un versement unique au lieu de l'allocation ---------
+#
+# « Dans le cas où le nombre total des points de retraite attribués à un
+# participant, à sa veuve ou à un orphelin est inférieur à 500, il n'est pas versé
+# d'allocation. L'intéressé reçoit, lors de la liquidation, un versement unique
+# égal au produit des points de retraite par le salaire de référence de l'année
+# précédant la date de liquidation » (arrêté du 17 février 1960, article 22,
+# fac-similé du JO du 1er mars 1960, p. 2062). Le total est celui du participant :
+# les deux tranches de l'IGRANTE ensemble, et, dès 1971, les points que
+# l'Ircantec a repris de l'IGRANTE et de l'IPACTE avec les siens (arrêté du 30
+# décembre 1970, article 25, mêmes mots). Les points sont ceux que l'article 10
+# affecte du coefficient d'anticipation.
+
+def _pensions_lignes(simulateur, naissance, age, annees, niveau, statut="contractuel_public"):
+    plafond = simulateur.scenario_actuel.macro.plafond_securite_sociale
+    carriere = Carriere(annee_naissance=naissance, mois_naissance=1, jour_naissance=15,
+                        sexe="H", age_liquidation=age,
+                        lignes=[AnneeCarriere(annee=a, revenu=niveau * plafond(a), affiliation=statut)
+                                for a in annees])
+    return _pensions_de(simulateur, carriere)
+
+
+def test_l_igrante_de_moins_de_500_points_est_versee_en_une_fois(simulateur):
+    """Une année 1965 à 9 792 F, pension prise à soixante-trois ans : 2,5 % ×
+    9 792 / 1,82 = 134,51 points, × 0,92 = 123,75 points, moins de 500. Liquidée
+    le 1er avril 1966 (article 11), elle est versée au salaire de référence de
+    1965, 1,82 F : 225,22 F, soit 34,33 €."""
+    carriere = _carriere({1965: 9_792 / FRANC}, age=63.0, naissance=1903)
+    igrante = _pensions_de(simulateur, carriere)["igrante"]
+    assert igrante.capital == pytest.approx(0.025 * 9_792 * 0.92 / FRANC, rel=2e-3)
+    assert "salaire de référence de 1965" in igrante.detail
+
+
+def test_les_deux_tranches_de_l_igrante_se_comptent_ensemble(simulateur):
+    """Le non-titulaire hors IPACTE payé deux plafonds en 1966 et 1967 a moins
+    de 500 points sur chaque tranche, plus de 500 en tout : l'allocation est
+    servie."""
+    pensions = _pensions_lignes(simulateur, 1905, 65.0, [1966, 1967], 2.0,
+                                "contractuel_public_non_cadre")
+    assert pensions["igrante"].capital is None
+    assert pensions["igrante_tranche_2"].capital is None
+
+
+def test_les_deux_tranches_sous_500_points_en_tout_sont_versees_en_une_fois(simulateur):
+    pensions = _pensions_lignes(simulateur, 1905, 65.0, [1966], 1.5,
+                                "contractuel_public_non_cadre")
+    assert pensions["igrante"].capital is not None
+    assert pensions["igrante_tranche_2"].capital is not None
+
+
+def test_apres_1971_les_points_repris_de_l_igrante_se_comptent_avec_ceux_de_l_ircantec(
+        simulateur):
+    """Une année 1966 à l'IGRANTE, une année 1971 à l'Ircantec : moins de 500
+    points en tout, les deux pensions sont versées en une fois, et non l'une
+    en capital et l'autre en rente."""
+    pensions = _pensions_lignes(simulateur, 1907, 65.0, [1966, 1971], 0.8)
+    assert pensions["ircantec"].capital is not None
+    assert pensions["igrante"].capital is not None
+
+
+def test_apres_1971_plus_de_500_points_en_tout_sont_servis(simulateur):
+    pensions = _pensions_lignes(simulateur, 1907, 65.0, [1962, 1963, 1964, 1965, 1966, 1971], 0.8)
+    assert pensions["ircantec"].capital is None
+    assert pensions["igrante"].capital is None
+
+
+# -- Article 21 : la majoration pour trois enfants et plus ------------------------------
+#
+# « Pour le calcul de leur allocation, les participants ayant eu au moins trois
+# enfants bénéficient d'une majoration de points. Cette majoration est égale à
+# 10 p. 100 pour trois enfants, 15 p. 100 pour quatre enfants, 20 p. 100 pour
+# cinq enfants, 25 p. 100 pour six enfants et 30 p. 100 pour sept enfants et
+# au-delà » (arrêté du 17 février 1960, article 21) ; « Si l'agent a eu au moins
+# trois enfants, le total des points de retraite est majoré de » ce même barème
+# (arrêté du 30 septembre 1960, article 4, JO du 4 octobre 1960, p. 8999), que
+# l'Ircantec reprend en 1971 sur le total des points, ceux de l'IGRANTE compris
+# (arrêté du 30 décembre 1970, article 15).
+
+def _majoration_de_l_igrante(simulateur, naissance, enfants):
+    plafond = simulateur.scenario_actuel.macro.plafond_securite_sociale
+    carriere = Carriere(
+        annee_naissance=naissance, mois_naissance=3, jour_naissance=15, sexe="F",
+        age_liquidation=65.0, nombre_enfants=enfants,
+        naissances_enfants=[f"{naissance + 25 + 2 * i}-01-01" for i in range(enfants)],
+        lignes=[AnneeCarriere(annee=a, revenu=0.8 * plafond(a), affiliation="contractuel_public")
+                for a in range(1960, 1970)])
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    pension = {p.regime: p for p in resultat.pensions_par_regime}["igrante"].montant
+    majorations = [dict(a.par_regime).get("igrante", 0.0) for a in resultat.avantages_appliques
+                   if a.code == "majoration_enfants"]
+    return sum(majorations) / pension
+
+
+@pytest.mark.parametrize("naissance", [1905, 1920])
+@pytest.mark.parametrize(("enfants", "taux"), [(3, 0.10), (4, 0.15), (7, 0.30)])
+def test_l_igrante_majore_les_points_de_qui_a_eu_trois_enfants(
+        simulateur, naissance, enfants, taux):
+    """Pension prise le 1er avril 1970 par la mère née en 1905, en 1985 par
+    celle née en 1920 : la même majoration, avant comme après 1971."""
+    assert _majoration_de_l_igrante(simulateur, naissance, enfants) == pytest.approx(
+        taux, rel=1e-9)

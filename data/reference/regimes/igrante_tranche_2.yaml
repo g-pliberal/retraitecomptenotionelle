@@ -46,9 +46,21 @@ liquidation:
     taux_plein: 1.0
     salaire_reference: carriere_entiere
     abattement_points: coefficient_anticipation_ircantec
+    # Arrêté du 17 février 1960, article 11 : « Les droits sont liquidés au
+    # premier jour du trimestre civil suivant celui au cours duquel la demande
+    # a été formulée » (fac-similé du JO du 1er mars 1960, p. 2061) ; « au
+    # premier jour du mois suivant » pour les demandes faites après la
+    # publication de l'arrêté du 12 janvier 1967, article 2 (JO du 20 janvier
+    # 1967, p. 796) : la pension présumée au 1er février 1967, demandée en
+    # janvier, l'est sous la règle nouvelle.
+    effet_au_trimestre_civil: [1960-01-01, 1967-02-01]
     decote_par_trimestre: 0.01
     surcote_par_trimestre: null
-    avantages_non_contributifs: [reversion]
+    # Arrêté du 17 février 1960, article 21, que l'arrêté du 30 septembre 1960
+    # récrit (« le total des points de retraite est majoré de ») ; l'Ircantec
+    # garde le barème en 1971 (arrêté du 30 décembre 1970, article 15).
+    avantages_non_contributifs: [majoration_enfants, reversion]
+    taux_majoration_enfants: [0.0, 0.0, 0.0, 0.10, 0.15, 0.20, 0.25, 0.30]
     notes: >-
       LES LIGNES DE LA FICHE igrante, dont cette tranche sert les points.
       UNE FICHE FERMÉE SE LIQUIDE SOUS LE DROIT DE LA DATE D'EFFET.

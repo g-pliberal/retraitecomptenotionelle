@@ -30,7 +30,10 @@ inventaire:
     Les taux et leur appel sont lus aux fac-similés de 1960 et de 1968 ; le
     salaire de référence, fixé hors du Journal officiel, est celui de
     l'IPACTE ; l'âge et la table d'anticipation sont lus à l'article 10 de
-    l'arrêté du 17 février 1960. La fiche porte la tranche sous le plafond ; celle d'un à trois
+    l'arrêté du 17 février 1960, le trimestre civil de l'entrée en jouissance,
+    la majoration pour enfants et le versement unique sous 500 points à ses
+    articles 11, 21 et 22 ; les dix années de services de son article 9, et
+    le remboursement des cotisations sans elles, ne sont pas servis. La fiche porte la tranche sous le plafond ; celle d'un à trois
     plafonds du non-titulaire hors IPACTE est la fiche igrante_tranche_2.
 structure:
   type_calcul: points
@@ -44,9 +47,21 @@ liquidation:
     taux_plein: 1.0
     salaire_reference: carriere_entiere
     abattement_points: coefficient_anticipation_ircantec
+    # Arrêté du 17 février 1960, article 11 : « Les droits sont liquidés au
+    # premier jour du trimestre civil suivant celui au cours duquel la demande
+    # a été formulée » (fac-similé du JO du 1er mars 1960, p. 2061) ; « au
+    # premier jour du mois suivant » pour les demandes faites après la
+    # publication de l'arrêté du 12 janvier 1967, article 2 (JO du 20 janvier
+    # 1967, p. 796) : la pension présumée au 1er février 1967, demandée en
+    # janvier, l'est sous la règle nouvelle.
+    effet_au_trimestre_civil: [1960-01-01, 1967-02-01]
     decote_par_trimestre: 0.01
     surcote_par_trimestre: null
-    avantages_non_contributifs: [reversion]
+    # Arrêté du 17 février 1960, article 21, que l'arrêté du 30 septembre 1960
+    # récrit (« le total des points de retraite est majoré de ») ; l'Ircantec
+    # garde le barème en 1971 (arrêté du 30 décembre 1970, article 15).
+    avantages_non_contributifs: [majoration_enfants, reversion]
+    taux_majoration_enfants: [0.0, 0.0, 0.0, 0.10, 0.15, 0.20, 0.25, 0.30]
     notes: >-
       UNE FICHE FERMÉE SE LIQUIDE SOUS LE DROIT DE LA DATE D'EFFET.
       Jusqu'au 1er avril 1983, la durée du taux plein, seule, n'exonère pas de l'abattement d'anticipation : l'article 16 de l'arrêté du 30 décembre 1970 n'exonère avant cette date, à l'âge et à la durée, que la femme de la loi du 12 juillet 1977, dès le 30 septembre 1978 (5°), l'agent de soixante-trois ans et de cent cinquante trimestres, dès le 1er juillet 1982 (6° a, que l'article garde jusqu'au 31 décembre 2003), et l'ancien agent de soixante ans et de quarante trimestres, inscrit comme demandeur d'emploi au 1er février 1982 et au chômage à l'entrée en jouissance de sa pension, du 1er juillet 1982 au 31 mars 1983 (6° b), que le moteur ne sert pas ; le 5° et le 6° a), le moteur les lit dans la version de la date d'effet de la fiche coefficient_anticipation_ircantec (5 novembre 2026) ; à compter de cette date, il exonère qui a le taux plein au régime général (6° c) et II). Les points de ce régime, que l'Ircantec reprend en 1971, se liquident avant comme après.

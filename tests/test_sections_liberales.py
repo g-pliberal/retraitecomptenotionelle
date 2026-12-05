@@ -1644,6 +1644,12 @@ TRIMESTRE_CIVIL = {
     # La CNBF : « au premier jour du trimestre civil qui suit » (R. 723-43 en
     # 1985, supposé avant ; R. 723-44 depuis 2004 ; R. 653-8 depuis 2019).
     "cnbf": [("1948-01-01", None)],
+    # L'IGRANTE : « Les droits sont liquidés au premier jour du trimestre civil
+    # suivant celui au cours duquel la demande a été formulée » (arrêté du 17
+    # février 1960, article 11), jusqu'à l'arrêté du 12 janvier 1967, qui les
+    # liquide au premier du mois suivant (article 2).
+    "igrante": [("1960-01-01", "1967-02-01")],
+    "igrante_tranche_2": [("1960-01-01", "1967-02-01")],
 }
 
 

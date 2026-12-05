@@ -2652,14 +2652,22 @@ export function verserEnCapital(moteur, carriere, pensions, avantages, pointsAcq
     }
   }
 
-  // L'IRCANTEC : les points, par le salaire de référence de l'année d'avant.
-  // « Le total des points de retraite » que l'article 25 compte et paie est
-  // celui que l'article 16 affecte du coefficient d'anticipation ou de
-  // surcote, et que l'article 15 majore pour enfants : la caisse compare au
-  // seuil, et paie, les points ainsi affectés (M@rel, 22 novembre 2026).
+  // L'IRCANTEC, et l'IGRANTE avant elle : les points, par le salaire de
+  // référence de l'année d'avant. « Le total des points de retraite » que
+  // l'article 25 compte et paie est celui que l'article 16 affecte du
+  // coefficient d'anticipation ou de surcote, et que l'article 15 majore pour
+  // enfants : la caisse compare au seuil, et paie, les points ainsi affectés
+  // (M@rel, 22 novembre 2026). Ce total est celui du participant (arrêté du
+  // 17 février 1960, article 22 ; du 30 décembre 1970, article 25) : les
+  // pensions des régimes de la version se comptent ensemble — les deux
+  // tranches de l'IGRANTE, et, dès 1971, les points repris de l'IGRANTE et de
+  // l'IPACTE avec ceux de l'Ircantec —, au salaire de référence du régime
+  // `point` de la version, celui de chaque pension à défaut.
   regle = moteur.fichesDatees.regle(FICHE_DU_VERSEMENT_IRCANTEC, dateEffet);
   if (regle !== null && regle.existe) {
     const annee = carriere.anneeLiquidation - 1;
+    const seuilPoints = Number(regle.seuil_points);
+    const membres = [];
     pensions.forEach((pension, indice) => {
       if (!regle.regimes.includes(pension.regime) || pension.montant <= 0.0
           || !sansCapital(pension)) {
@@ -2668,28 +2676,37 @@ export function verserEnCapital(moteur, carriere, pensions, avantages, pointsAcq
       const acquis = pointsAcquis.get(pension.regime) ?? 0.0;
       const coefficient = coefficients.get(pension.regime) ?? 1.0;
       const majoration = annuelle(pension) / pension.montant;
-      const points = acquis * coefficient * majoration;
-      if (!(points > 0.0 && points < Number(regle.seuil_points))) {
-        return;
-      }
-      const reference = salaireDeReferencePoints(moteur, pension.regime, annee);
-      if (reference === null) {
-        return;
-      }
-      let affectes = "";
-      if (coefficient !== 1.0 || majoration !== 1.0) {
-        affectes = ` (${formatFixe(acquis, 2, true)} acquis`
-          + (coefficient !== 1.0 ? ` × coefficient ${formatFixe(coefficient, 4)}` : "")
-          + (majoration !== 1.0 ? ` × majoration pour enfants ${formatFixe(majoration, 2)}` : "")
-          + ")";
-      }
-      remplacer(indice, points * reference[0],
-        ` ; ${formatFixe(points, 2, true)} points${affectes}, moins de `
-        + `${formatFixe(Number(regle.seuil_points), 0, true)} : versée en capital, `
-        + `${formatFixe(points * reference[0], 2, true)} € (${formatFixe(points, 2, true)} points `
-        + `× salaire de référence de ${annee}, ${formatFixe(reference[0], 4)} €)`);
-      fiabilites.push(reference[1], fiabiliteDepuisTexte(regle.fiabilite));
+      membres.push({ indice, acquis, coefficient, majoration,
+        points: acquis * coefficient * majoration });
     });
+    const total = membres.reduce((somme, membre) => somme + membre.points, 0.0);
+    if (total > 0.0 && total < seuilPoints) {
+      for (const { indice, acquis, coefficient, majoration, points } of membres) {
+        if (!(points > 0.0)) {
+          continue;
+        }
+        const reference = salaireDeReferencePoints(moteur,
+          regle.point ?? pensions[indice].regime, annee);
+        if (reference === null) {
+          continue;
+        }
+        let affectes = "";
+        if (coefficient !== 1.0 || majoration !== 1.0) {
+          affectes = ` (${formatFixe(acquis, 2, true)} acquis`
+            + (coefficient !== 1.0 ? ` × coefficient ${formatFixe(coefficient, 4)}` : "")
+            + (majoration !== 1.0 ? ` × majoration pour enfants ${formatFixe(majoration, 2)}` : "")
+            + ")";
+        }
+        const ensemble = membres.length > 1
+          ? `, ${formatFixe(total, 2, true)} points en tout` : "";
+        remplacer(indice, points * reference[0],
+          ` ; ${formatFixe(points, 2, true)} points${affectes}${ensemble}, moins de `
+          + `${formatFixe(seuilPoints, 0, true)} : versée en capital, `
+          + `${formatFixe(points * reference[0], 2, true)} € (${formatFixe(points, 2, true)} points `
+          + `× salaire de référence de ${annee}, ${formatFixe(reference[0], 4)} €)`);
+        fiabilites.push(reference[1], fiabiliteDepuisTexte(regle.fiabilite));
+      }
+    }
   }
   return fiabilites.length > 0 ? Math.min(...fiabilites) : null;
 }

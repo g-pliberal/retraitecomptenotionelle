@@ -1,7 +1,10 @@
 schema_version: 1
 id: versement_unique_ircantec
 intitule: >-
-  L'Ircantec ne sert pas d'allocation à qui a moins de 300 points — moins de 500 de 1971 à
+  De 1960 à 1970, l'IGRANTE ne sert pas d'allocation à qui a moins de 500 points sur ses
+  deux tranches (arrêté du 17 février 1960, article 22). L'Ircantec ne sert pas
+  d'allocation à qui a moins de 300 points, ceux qu'elle a repris de l'IGRANTE et de
+  l'IPACTE compris — moins de 500 de 1971 à
   1975, moins de 100 de 1976 à septembre 2008 — : l'intéressé reçoit à la liquidation un
   versement unique égal à ses points, affectés du coefficient d'anticipation ou de surcote
   et de la majoration pour enfants, multipliés par le salaire de référence de l'année qui
@@ -10,6 +13,9 @@ intitule: >-
 domaine: points
 regimes:
 - ircantec
+- igrante
+- igrante_tranche_2
+- ipacte
 etape: completer_tous_regimes
 face: droit
 etat: approchee
@@ -26,34 +32,54 @@ ecrit:
 dates_qui_decident:
 - liquidation.date_effet
 # Les versions forment un partage de la date d'effet de la pension (§ 4.1). Le
-# moteur (droit/completer.py, `verser_en_capital`, et son jumeau) lit : `existe` ;
-# `regimes` ; `seuil_points`, sous lequel l'allocation n'est pas servie ;
-# `fiabilite`. Le versement vaut les points, affectés du coefficient de la
+# moteur (moteur/js/droit/completer.js, `verserEnCapital`) lit : `existe` ;
+# `regimes`, dont les pensions se comptent ensemble ; `point`, le régime dont le
+# salaire de référence paie le versement ; `seuil_points`, sous lequel aucune
+# allocation n'est servie ; `fiabilite`. Le versement vaut les points, affectés du coefficient de la
 # liquidation (anticipation ou surcote) et de la majoration pour enfants, par le
 # salaire de référence de l'année qui précède la date d'effet ; le seuil se
 # compare aux mêmes points.
 versions:
-- id: avant_l_arrete_de_1970
+- id: avant_l_igrante
   statut: supposee
   hypothese: >-
-    l'Ircantec naît le 1er janvier 1971 de l'IGRANTE et de l'IPACTE ; on ne leur prête
-    aucun versement unique. Leurs règles sont pourtant lues : sous 500 points, « il n'est
-    pas versé d'allocation. L'intéressé reçoit, lors de la liquidation, un versement
-    unique égal au produit des points de retraite par le salaire de référence de l'année
-    précédant la date de liquidation » (IGRANTE, arrêté du 17 février 1960, article 22,
-    premier alinéa, au fac-similé du Journal officiel du 1er mars 1960 ; IPACTE, arrêté
-    du 12 décembre 1951, article 16, « au plus tôt à soixante-cinq ans »). Les servir
-    demande une retouche du moteur, qui compare le seuil pension par pension : le
-    texte compte « le nombre total des points » du participant, les deux tranches de
-    l'IGRANTE ensemble, et après 1971 les points repris avec ceux de l'Ircantec, faute
-    de quoi le versement de février 1971 deviendrait une rente en août
+    avant 1960, seule l'IPACTE sert des non-titulaires ; on ne lui prête aucun versement
+    unique, faute d'avoir lu ce que l'arrêté du 12 décembre 1951 en dit (article 16, « au
+    plus tôt à soixante-cinq ans »)
   fiabilite: faible
   bornes:
-    liquidation.date_effet: [null, 1971-02-09]
+    liquidation.date_effet: [null, 1960-01-01]
   contenu:
     droit: aucun versement unique lu
     parametres:
       existe: false
+  exemples: aucun trouvé
+- id: arrete_du_17_fevrier_1960
+  statut: lue
+  textes:
+  - {id: JORFTEXT000000262782, reference: "arrêté du 17 février 1960, article 22, au fac-similé du Journal officiel du 1er mars 1960, p. 2062", publie_le: 1960-03-01, lu_le: 2026-12-05}
+  nee_de: JORFTEXT000000262782
+  bornes:
+    liquidation.date_effet: [1960-01-01, 1971-02-09]
+  contenu:
+    droit: >-
+      « Dans le cas où le nombre total des points de retraite attribués à un participant,
+      à sa veuve ou à un orphelin est inférieur à 500, il n'est pas versé d'allocation.
+      L'intéressé reçoit, lors de la liquidation, un versement unique égal au produit des
+      points de retraite par le salaire de référence de l'année précédant la date de
+      liquidation. Toutefois, le versement ne peut dépasser, pour un orphelin, le produit
+      de l'allocation annuelle, calculée au moment de la liquidation, par le nombre
+      d'années restant à courir jusqu'à vingt et un ans. Le versement prévu au présent
+      article supprime tout droit à allocation tant pour la veuve que pour les
+      orphelins » (article 22). Le total est celui du participant : les deux tranches de
+      l'IGRANTE se comptent ensemble. L'IPACTE, autre régime, garde ses règles.
+    beneficiaire: le participant de l'IGRANTE qui a moins de 500 points
+    parametres:
+      existe: true
+      regimes: [igrante, igrante_tranche_2]
+      point: igrante
+      seuil_points: 500
+      fiabilite: haute
   exemples: aucun trouvé
 - id: arrete_du_30_decembre_1970
   statut: lue
@@ -73,7 +99,8 @@ versions:
     beneficiaire: le participant qui a moins de 500 points
     parametres:
       existe: true
-      regimes: [ircantec]
+      regimes: [ircantec, igrante, igrante_tranche_2, ipacte]
+      point: ircantec
       seuil_points: 500
       fiabilite: haute
   exemples: aucun trouvé
@@ -97,7 +124,8 @@ versions:
     beneficiaire: le participant qui a moins de 100 points
     parametres:
       existe: true
-      regimes: [ircantec]
+      regimes: [ircantec, igrante, igrante_tranche_2, ipacte]
+      point: ircantec
       seuil_points: 100
       fiabilite: haute
   exemples: aucun trouvé
@@ -119,7 +147,8 @@ versions:
     beneficiaire: le participant qui a moins de 300 points
     parametres:
       existe: true
-      regimes: [ircantec]
+      regimes: [ircantec, igrante, igrante_tranche_2, ipacte]
+      point: ircantec
       seuil_points: 300
       fiabilite: haute
   exemples: aucun trouvé
@@ -146,11 +175,12 @@ sources:
   a_relire:
   - >-
     Lire la page de l'Ircantec sur le versement unique, et chercher une décision de son
-    conseil d'administration qui changerait le seuil de 300 points. Servir le versement
-    unique de l'IGRANTE et de l'IPACTE (hypothèse de la version avant_l_arrete_de_1970),
-    après avoir lu ce qui modifie l'article 22 de 1960 : son dernier alinéa, abrogé et
-    remplacé par l'arrêté du 30 septembre 1960 (JORFTEXT000000287440), et le rectificatif
-    du Journal officiel du 3 août 1960, p. 7182.
+    conseil d'administration qui changerait le seuil de 300 points. Lire le versement
+    unique de l'IPACTE avant 1971 (arrêté du 12 décembre 1951, article 16), que la version
+    avant_l_igrante ne sert pas, et le rectificatif du Journal officiel du 3 août 1960,
+    p. 7182 ; le dernier alinéa de l'article 22 de 1960, que l'arrêté du 30 septembre
+    1960 remplace (JO du 4 octobre 1960, p. 9000), ne touche que la veuve et les
+    orphelins.
   lectures:
   - type: legifrance
     reference: >-
@@ -182,7 +212,7 @@ code:
     moteur/js/droit/completer.js : verserEnCapital, salaireDeReferencePoints,
     completer ; moteur/js/regimes.js : FichesDatees
   parametres: >-
-    contenu.parametres de chaque version : existe, regimes, seuil_points, fiabilite
+    contenu.parametres de chaque version : existe, regimes, point, seuil_points, fiabilite
   tests: [tests/test_versements_uniques.py]
   moteur: >-
     verser_en_capital prend le salaire de référence de l'année, prix d'achat du point
@@ -203,6 +233,12 @@ historique:
   2026-11-22 — le seuil et le capital lisent les points affectés du coefficient et de
   la majoration pour enfants, et non plus les points bruts : écart relevé au simulateur
   M@rel, tranché par les articles 16 et 25.
+- >-
+  2026-12-05 — l'IGRANTE verse en capital sous 500 points de 1960 à 1970 (article 22 de
+  l'arrêté du 17 février 1960, lu au fac-similé) ; le seuil se compare au total du
+  participant, les deux tranches de l'IGRANTE ensemble, puis, dès 1971, les points
+  repris de l'IGRANTE et de l'IPACTE avec ceux de l'Ircantec, au salaire de référence
+  de l'Ircantec (`point`).
 effet: >-
   Le contractuel de la fonction publique qui a moins de 300 points de l'Ircantec reçoit
   ses points au salaire de référence de l'année précédente, 5,735 € en 2026 : dix fois

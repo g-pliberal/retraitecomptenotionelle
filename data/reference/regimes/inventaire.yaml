@@ -797,9 +797,12 @@ inventaire:
     manque: >-
       Les taux et leur appel sont lus aux fac-similés de 1960 et de 1968 ; le salaire
       de référence, fixé hors du Journal officiel, est celui de l'IPACTE ; l'âge et
-      la table d'anticipation sont lus à l'article 10 de l'arrêté du 17 février 1960.
-      La fiche porte la tranche sous le plafond ; celle d'un à trois plafonds du non-titulaire
-      hors IPACTE est la fiche igrante_tranche_2.
+      la table d'anticipation sont lus à l'article 10 de l'arrêté du 17 février 1960,
+      le trimestre civil de l'entrée en jouissance, la majoration pour enfants et le
+      versement unique sous 500 points à ses articles 11, 21 et 22 ; les dix années
+      de services de son article 9, et le remboursement des cotisations sans elles,
+      ne sont pas servis. La fiche porte la tranche sous le plafond ; celle d'un à trois
+      plafonds du non-titulaire hors IPACTE est la fiche igrante_tranche_2.
 
   - code: igrante_tranche_2
     nom: IGRANTE, tranche 2 des non-titulaires hors IPACTE

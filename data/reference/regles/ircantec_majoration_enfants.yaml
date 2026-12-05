@@ -33,7 +33,9 @@ versions:
     droit: aucun
     raison: >-
       l'Ircantec n'existe pas encore ; les pensions de l'IPACTE et de l'IGRANTE suivent
-      leurs règlements, que le dépôt n'a pas lus
+      leurs règlements, qui majorent leurs points au même barème (IGRANTE : arrêté du 17
+      février 1960, article 21, récrit le 30 septembre 1960, au fac-similé), que leurs
+      fiches de régime portent (`taux_majoration_enfants`)
   exemples: aucun trouvé
 - id: depuis_1971
   statut: lue
@@ -92,10 +94,6 @@ sources:
     dans la limite d'une année, à qui a un an de services (aux femmes affiliées de 1976
     à 1992, à qui a interrompu son activité depuis). Le modèle ne connaît pas les
     interruptions pour élever un enfant ; elle n'est pas servie.
-  - >-
-    Les points de l'IGRANTE et de l'IPACTE, que l'Ircantec reprend en 1971 et majore avec
-    les siens ; une pension prise avant 1971 suit les règlements de ces deux institutions,
-    non lus, et le modèle ne la majore pas.
 code:
   javascript: >-
     moteur/js/droit/completer.js : tauxMajorationEnfants
