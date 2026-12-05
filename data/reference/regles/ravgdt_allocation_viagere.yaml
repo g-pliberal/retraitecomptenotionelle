@@ -43,6 +43,9 @@ versions:
       détermination de leurs droits à allocation […] seront fixées par le règlement
       intérieur » (article 4), que l'index ne porte pas
   exemples: aucun trouvé
+  exemples_cherches: >-
+    la page du RAVGDT sur douane.gouv.fr (mise à jour le 31 juillet 2026), lue le 24
+    novembre 2026 : rien sur les services d'avant 1963 ; aucun autre exemple publié
 - id: taux_ministeriel_et_plafond_de_remises
   statut: lue
   textes:
@@ -79,6 +82,10 @@ versions:
       les limites des tranches se relèvent quand la valeur du point a varié de 10 % au
       moins depuis le dernier changement, de 5 % depuis 1988 (article 18)
   exemples: aucun trouvé
+  exemples_cherches: >-
+    Légifrance (rédactions de 1964), les arrêtés de 1968 à 1990 lus au Journal officiel, la
+    page du RAVGDT sur douane.gouv.fr, lue le 24 novembre 2026 : aucun exemple chiffré
+    d'avant 2005, ni la valeur d'un coefficient de référence
 - id: deux_pour_cent_des_remises_brutes
   statut: lue
   textes:
@@ -89,7 +96,7 @@ versions:
   - {id: LEGIARTI000006787894, article: "arrêté du 13 novembre 1963, article 16", en_vigueur: 1991-12-18}
   nee_de: LEGIARTI000006787842
   bornes:
-    revenu.annee: [1990-10-24, 2006-01-01]
+    revenu.annee: [1990-10-24, 2005-01-01]
   contenu:
     taux: >-
       « Le taux des cotisations à la charge des débitants est fixé à 2 % du montant des
@@ -103,6 +110,10 @@ versions:
       d'autant de quinzièmes des "points tabac" acquis qu'ont été effectuées d'années de
       service » (article 16)
   exemples: aucun trouvé
+  exemples_cherches: >-
+    les arrêtés de 1990 à 1996 lus au Journal officiel ; Légifrance (rédactions consolidées
+    au 1er juin 1992, 1993, 1996, 1997 et 2005) ; la page du RAVGDT sur douane.gouv.fr, lue
+    le 24 novembre 2026 : aucun exemple chiffré, ni la valeur d'un coefficient de référence
 - id: points_tabac_a_valeur_d_achat
   statut: lue
   textes:
@@ -118,8 +129,22 @@ versions:
   - {id: LEGIARTI000006787920, article: "arrêté du 13 novembre 1963, article 22", en_vigueur: 2006-01-01}
   nee_de: LEGIARTI000006775419
   bornes:
-    revenu.annee: [2006-01-01, 2007-12-30]
+    revenu.annee: [2005-01-01, 2007-12-30]
   contenu:
+    parametres:
+      # Article 15, « A compter de l'exercice 2005 » (LEGIARTI000006787889) : la
+      # fraction des remises entre deux bornes compte pour son coefficient.
+      tranches_des_remises_euros:
+        - [0, 8100, 1]
+        - [8100, 16100, 0.6666666666666666]
+        - [16100, 38800, 0.5]
+        - [38800, null, 0.3333333333333333]
+      # Article 14 : l'exercice N prend la valeur d'achat fixée au 1er janvier N + 1
+      # (2020 : 4,14 €, « A compter du 1er juin 2021 », lecture choisie).
+      valeur_d_achat_par_exercice:
+        2005: 3.59
+        2006: 3.59
+        2007: 3.59
     taux: >-
       « Une cotisation de 2 % de la remise visée au 3° du I de l'article 570 du code
       général des impôts » à la charge du débitant, et « une cotisation de l'Etat égale
@@ -160,6 +185,12 @@ versions:
       orphelin mineur, sur le quart des points, et l'enfant majeur handicapé à charge,
       sur la moitié (article 21)
   exemples: aucun trouvé
+  exemples_cherches: >-
+    page du RAVGDT sur douane.gouv.fr, mise à jour le 31 juillet 2026, lue le 24 novembre
+    2026 : elle donne la formule et les tranches, sans exemple chiffré ; Légifrance et
+    l'index LEGI du dépôt. Les cas posés à la main sur les textes ne sont pas des exemples
+    officiels : 20 000 € de remises deviennent 15 383,33 € de remises corrigées, soit
+    42,8505 points à 3,59 €
 - id: taux_par_produit
   statut: lue
   textes:
@@ -179,6 +210,26 @@ versions:
   bornes:
     revenu.annee: [2007-12-30, 2017-01-01]
   contenu:
+    parametres:
+      # Article 15, « A compter de l'exercice 2005 » (LEGIARTI000006787889) : la
+      # fraction des remises entre deux bornes compte pour son coefficient.
+      tranches_des_remises_euros:
+        - [0, 8100, 1]
+        - [8100, 16100, 0.6666666666666666]
+        - [16100, 38800, 0.5]
+        - [38800, null, 0.3333333333333333]
+      # Article 14 : l'exercice N prend la valeur d'achat fixée au 1er janvier N + 1
+      # (2020 : 4,14 €, « A compter du 1er juin 2021 », lecture choisie).
+      valeur_d_achat_par_exercice:
+        2008: 3.59
+        2009: 3.59
+        2010: 3.59
+        2011: 3.59
+        2012: 3.59
+        2013: 3.65
+        2014: 3.67
+        2015: 3.71
+        2016: 3.80
     taux: >-
       le débitant cotise 1,778 % de la remise sur les cigares et cigarillos, et sur les
       autres produits 1,984 % (30 décembre 2007), 1,958 % (21 février 2009), 1,930 %
@@ -190,6 +241,12 @@ versions:
       2,05 € (2009), 2,06 € (2011), 2,09 € (2012) et 2,11 € (2013), qu'elle garde
       jusqu'au 30 juin 2019 (arrêté, article 14, ses rédactions annuelles)
   exemples: aucun trouvé
+  exemples_cherches: >-
+    page du RAVGDT sur douane.gouv.fr, mise à jour le 31 juillet 2026, lue le 24 novembre
+    2026 : elle donne la formule et les tranches, sans exemple chiffré ; Légifrance et
+    l'index LEGI du dépôt. Les cas posés à la main sur les textes ne sont pas des exemples
+    officiels : 20 000 € de remises deviennent 15 383,33 € de remises corrigées, soit
+    42,8505 points à 3,59 €
 - id: taux_unique_decroissant
   statut: lue
   textes:
@@ -214,6 +271,26 @@ versions:
   bornes:
     revenu.annee: [2017-01-01, null]
   contenu:
+    parametres:
+      # Article 15, « A compter de l'exercice 2005 » (LEGIARTI000006787889) : la
+      # fraction des remises entre deux bornes compte pour son coefficient.
+      tranches_des_remises_euros:
+        - [0, 8100, 1]
+        - [8100, 16100, 0.6666666666666666]
+        - [16100, 38800, 0.5]
+        - [38800, null, 0.3333333333333333]
+      # Article 14 : l'exercice N prend la valeur d'achat fixée au 1er janvier N + 1
+      # (2020 : 4,14 €, « A compter du 1er juin 2021 », lecture choisie).
+      valeur_d_achat_par_exercice:
+        2017: 3.80
+        2018: 3.93
+        2019: 4.06
+        2020: 4.14
+        2021: 4.24
+        2022: 4.31
+        2023: 4.54
+        2024: 4.86
+        2025: 4.94
     taux: >-
       un taux unique sur tous les produits du tabac : 1,695 % (2017), 1,660 % (2018),
       1,610 % de 2019 à 2021 — la rédaction de 2017 prévoyait 1,643 % puis 1,626 % —,
@@ -241,28 +318,34 @@ versions:
       quinze ans, une rente au-delà de 150 points, un capital en deçà ; sous sept ans,
       un capital (article 24)
   exemples: aucun trouvé
+  exemples_cherches: >-
+    page du RAVGDT sur douane.gouv.fr, mise à jour le 31 juillet 2026, lue le 24 novembre
+    2026 : elle donne la formule et les tranches, sans exemple chiffré ; Légifrance et
+    l'index LEGI du dépôt. Les cas posés à la main sur les textes ne sont pas des exemples
+    officiels : 20 000 € de remises deviennent 15 383,33 € de remises corrigées, soit
+    42,8505 points à 3,59 €
 approximations:
-- version: [points_tabac_a_valeur_d_achat, taux_par_produit, taux_unique_decroissant]
+- version: [taux_ministeriel_et_plafond_de_remises, deux_pour_cent_des_remises_brutes]
   ecart: >-
-    Le modèle convertit la seule cotisation du gérant, 2 % du revenu saisi, à 49 centimes
-    de rente par euro (rendements_points.csv, ligne gerants_debits_tabac, 1963-2100,
-    niveau `estimee`) : c'est le rapport de la valeur de service à la valeur d'achat,
-    2,42 / 4,94, comme si un point coûtait 4,94 € de cotisation. L'article 14 fait
-    coûter un point cent fois la valeur d'achat en remises corrigées, 494 € en 2026,
-    soit 9,88 € de cotisation du gérant à 2 % et 7,68 € à 1,555 %. Si les remises
-    corrigées valent les remises brutes, le modèle sert 0,98 % des remises par année
-    de gestion quand le barème en sert 0,49 %.
+    Avant l'exercice 2005, en attente d'un choix du propriétaire, le modèle convertit la seule
+    cotisation du gérant à 49 centimes de rente par euro revalorisé (rendements_points.csv,
+    ligne gerants_debits_tabac, niveau `estimee`), le rapport de la valeur de service à la
+    valeur d'achat de 2026, 2,42 / 4,94, comme si un point coûtait 4,94 € de cotisation ;
+    l'article 14 le fait coûter cent fois la valeur d'achat en remises corrigées. Depuis
+    l'exercice 2005, les points se comptent au texte (pointsTabac).
   effet: >-
-    non mesuré par une simulation ; calculé sur le barème de 2026, l'allocation du
-    modèle est le double de celle du droit, à remises corrigées égales aux remises
-    brutes, que l'index ne permet pas de vérifier
+    pour une gérante née en 1961, de 1995 à 2025 à 20 000 € de remises, partie à 65 ans :
+    5 029,21 € par an, dont 3 015,44 € pour les dix exercices de 1995 à 2004 et 2 013,77 €
+    pour les 832,14 points de 2005 à 2025
 - version: [taux_ministeriel_et_plafond_de_remises, deux_pour_cent_des_remises_brutes,
     points_tabac_a_valeur_d_achat, taux_par_produit, taux_unique_decroissant]
   ecart: >-
     Le taux de 2 % est appliqué de 1963 à aujourd'hui, et le revenu saisi tient lieu de
     remises sans le plafond de 1963 à 2006 (30 000 F en 1963, 290 000 F depuis 1981) ;
     le droit donne un taux fixé par le ministre avant 1990, puis 1,98 % à 1,555 % depuis
-    2008 ; et, depuis 2006, les points suivent les remises, non la cotisation.
+    2008 ; et, depuis 2006, les points suivent les remises, non la cotisation. Depuis
+    l'exercice 2005, le modèle compte les points sur les remises (pointsTabac) ; le taux du
+    décret est au fichier du régime depuis 2006 (fiche ravgdt_cotisation).
   effet: non mesuré
 - version: taux_unique_decroissant
   ecart: >-
@@ -296,19 +379,37 @@ sources:
     date: 2026-10-13
 reformes: [ravgdt_1963, ravgdt_1990]
 code:
+  interrupteurs:
+    bareme_points: ravgdt_remises_corrigees
   javascript: >-
-    moteur/js/droit/acquerir.js : acquerir ; moteur/js/droit/liquider.js :
-    liquiderChaqueRegime
+    moteur/js/droit/acquerir.js : acquerir, pointsTabac, FICHE_DES_POINTS_TABAC ;
+    moteur/js/droit/liquider.js : liquiderChaqueRegime
   parametres: >-
-    regimes/gerants_debits_tabac.yaml : assiette, taux_cotisation_retraite, type_calcul
-    ; regimes/rendements_points.csv : gerants_debits_tabac
-  tests: tests/temoins/simulations.json, les carrières du statut gerant_debit_tabac
+    regimes/gerants_debits_tabac.yaml : assiette, taux_cotisation_retraite, type_calcul,
+    bareme_points, valeur_point_euros ; contenu.parametres de chaque version :
+    tranches_des_remises_euros, valeur_d_achat_par_exercice ;
+    regimes/rendements_points.csv : gerants_debits_tabac
+  tests: >-
+    tests/test_ravgdt.py ; tests/temoins/simulations.json, les carrières du statut
+    gerant_debit_tabac
   moteur: >-
-    Ses données : regimes/gerants_debits_tabac.yaml, deux périodes en points (1963-1989,
-    1990 et après), 2 % du revenu saisi, déplafonné, statut gerant_debit_tabac ;
-    acquerir convertit la cotisation par le rendement (regimes/rendements_points.csv, de
-    1963 à 2100, 0,49), faute de barème du point dans valeurs_point.csv.
+    `bareme_points: ravgdt_remises_corrigees`, sur les lignes de cotisation du fichier du
+    régime depuis 2005 : les points d'un exercice valent ses remises corrigées aux tranches
+    de l'article 15, divisées par cent fois la valeur d'achat de l'exercice (pointsTabac) ;
+    au-delà de la dernière valeur d'achat lue, celle-ci suit les prix. Ils sont servis à la
+    valeur de service du bloc servi du fichier du régime, au jour de la date d'effet. Avant
+    l'exercice 2005, en attente d'un choix du propriétaire, acquerir convertit encore la
+    cotisation par le rendement (rendements_points.csv, 0,49).
 historique:
+- >-
+  2026-12-05 — le moteur lit la fiche (bareme_points: ravgdt_remises_corrigees) : les points
+  depuis l'exercice 2005 se comptent sur les remises corrigées, la version
+  points_tabac_a_valeur_d_achat part de l'exercice 2005 (« A compter de l'exercice 2005 »,
+  article 15), et les versions depuis 2005 portent les tranches et la valeur d'achat. Ses
+  six versions, d'ancien format, entrent ainsi au paquet sans trace de lecture de leurs
+  textes : le cliquet des versions lues sans trace monte de 148 à 154, hausse voulue ; la
+  proposition du dossier, qui porte ces traces, attend le choix du propriétaire sur les points
+  d'avant 2005. Chaque version dit ce qui a été cherché comme exemple.
 - >-
   2026-10-13 — écrite à l'étape 2 de l'action 145 : le régime n'avait que la fiche
   générique de liquidation, et sa fiche de régime tenait le barème du point pour « hors

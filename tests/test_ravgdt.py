@@ -113,3 +113,46 @@ def test_le_gerant_cotise_au_taux_du_decret_depuis_2006(simulateur):
     assert cotise[2025] == pytest.approx(622.00)
     assert cotise == {annee: pytest.approx(400.0 * taux)
                       for annee, taux in TAUX_DU_GERANT.items()}
+
+
+# --- Le moteur : les points depuis l'exercice 2005 ---------------------------------
+
+#: La valeur d'achat du point de chaque exercice (arrêté du 13 novembre 1963, article
+#: 14, rédactions de LEGIARTI000006787881 à LEGIARTI000053322968) : l'exercice N prend
+#: la valeur fixée au 1er janvier N + 1 ; l'exercice 2020, 4,14 €, fixée « A compter du
+#: 1er juin 2021 » (fiche ravgdt_allocation_viagere, lecture choisie).
+VALEUR_D_ACHAT = {2005: 3.59, 2006: 3.59, 2007: 3.59, 2008: 3.59, 2009: 3.59, 2010: 3.59,
+                  2011: 3.59, 2012: 3.59, 2013: 3.65, 2014: 3.67, 2015: 3.71, 2016: 3.80,
+                  2017: 3.80, 2018: 3.93, 2019: 4.06, 2020: 4.14, 2021: 4.24, 2022: 4.31,
+                  2023: 4.54, 2024: 4.86, 2025: 4.94}
+
+
+def _remises_corrigees(remises: float) -> float:
+    """« A compter de l'exercice 2005, la fraction des remises jusqu'à 8 100 Euros est
+    comptée en totalité », de 8 101 à 16 100 € pour les deux tiers, de 16 101 à
+    38 800 € pour la moitié, au-delà pour le tiers (article 15, LEGIARTI000006787889)."""
+    tranches = [(0.0, 8100.0, 1.0), (8100.0, 16100.0, 2 / 3), (16100.0, 38800.0, 0.5),
+                (38800.0, float("inf"), 1 / 3)]
+    return sum(max(0.0, min(remises, haut) - bas) * part for bas, haut, part in tranches)
+
+
+def _pension_du_regime(simulateur, carriere) -> float:
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    return sum(p.montant for p in resultat.pensions_par_regime
+               if p.regime == "gerants_debits_tabac")
+
+
+@pytest.mark.rapide
+def test_les_points_d_un_exercice_sont_ses_remises_corrigees_sur_cent_valeurs_d_achat(
+        simulateur):
+    """« Remises corrigées/100 x valeur d'achat du point » (article 14) : 20 000 € de
+    remises font 15 383,33 € de remises corrigées, 31,14 points en 2025 à 4,94 €. Le
+    cas 1 du dossier : 21 exercices de 2005 à 2025 à 20 000 €, 832,14 points ; née en
+    janvier 1961, partie à 65 ans en 2026 avant le 1er juillet, servie 2,42 € le point
+    (article 14, III, LEGIARTI000051926359) : 2 013,77 € par an, non 5 024,46 €."""
+    assert _remises_corrigees(20_000.0) == pytest.approx(15_383.33, abs=0.005)
+    points = sum(_remises_corrigees(20_000.0) / (100 * achat)
+                 for achat in VALEUR_D_ACHAT.values())
+    assert points == pytest.approx(832.14, abs=0.005)
+    carriere = _carriere(simulateur, {annee: 20_000.0 for annee in VALEUR_D_ACHAT})
+    assert _pension_du_regime(simulateur, carriere) == pytest.approx(points * 2.42, abs=0.01)

@@ -40,8 +40,10 @@ COPIES_D_AVANT_REFORME = ()
 VERSIONS_SANS_PREUVES = 229
 #: Parmi les versions ``lue`` que le moteur lit, celles dont un texte au
 #: moins n'a ni date de lecture ni citation : la première preuve y est une
-#: déclaration que rien ne trace.
-VERSIONS_LUES_SANS_TRACE = 148
+#: déclaration que rien ne trace. Hausse voulue de 148 à 154, le 5 décembre 2026 :
+#: la fiche ravgdt_allocation_viagere entre au paquet pour les points depuis 2005,
+#: ses six versions d'ancien format sans trace de lecture (sa note, historique).
+VERSIONS_LUES_SANS_TRACE = 154
 #: Les constantes du moteur qui sont du droit à migrer, datées ou non, et
 #: celles d'entre elles dont la fiche reste à désigner.
 CONSTANTES_A_MIGRER = 166

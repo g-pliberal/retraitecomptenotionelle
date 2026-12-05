@@ -29,10 +29,10 @@ inventaire:
     - {reference: "arrêté du 13 novembre 1963 pris pour l'application du décret du 30 octobre 1963, articles 5, 5 bis, 6 et 17", id: LEGIARTI000006787842}
   manque: >-
     Le revenu saisi tient lieu de remises sur les tabacs, sans le plafond
-    de remises de l'article 6 ; le barème du point (4,94 € d'achat en
-    2026, 2,42 € de service en 2025) est celui de la Caisse des dépôts,
-    hors index, appliqué en rendement à toute la carrière ; le taux
-    d'avant 1990 est projeté.
+    de remises de l'article 6 jusqu'en 2005 ; les points d'avant
+    l'exercice 2005 restent au rendement de la cotisation, faute du
+    coefficient de référence ; le taux d'avant 1990 est projeté. Depuis
+    l'exercice 2005, les points se comptent sur les remises corrigées.
 structure:
   type_calcul: points
 liquidation:
@@ -72,7 +72,7 @@ cotisation:
     taux_cotisation_retraite: 0.0200
     assiette_facteur_revenu: 1.0
   - du: 1990-01-01
-    au: 2006-01-01
+    au: 2005-01-01
     assiette: deplafonnee
     taux_cotisation_retraite: 0.0200
     assiette_facteur_revenu: 1.0
@@ -97,26 +97,35 @@ cotisation:
       pour la vente des tabacs », participation du fonds « égale au double
       » (art. 5 bis, LEGIARTI000006787842, 24 octobre 1990, jusqu'au
       1er janvier 2006 ; depuis, le taux du décret, ligne suivante).
-  - {du: 2006-01-01, au: 2008-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.0200, assiette_facteur_revenu: 1.0}
-  - {du: 2008-01-01, au: 2009-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01984, assiette_facteur_revenu: 1.0}
-  - {du: 2009-01-01, au: 2010-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01958, assiette_facteur_revenu: 1.0}
-  - {du: 2010-01-01, au: 2011-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01930, assiette_facteur_revenu: 1.0}
-  - {du: 2011-01-01, au: 2012-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01900, assiette_facteur_revenu: 1.0}
-  - {du: 2012-01-01, au: 2013-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01876, assiette_facteur_revenu: 1.0}
-  - {du: 2013-01-01, au: 2014-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01852, assiette_facteur_revenu: 1.0}
-  - {du: 2014-01-01, au: 2015-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01831, assiette_facteur_revenu: 1.0}
-  - {du: 2015-01-01, au: 2016-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01820, assiette_facteur_revenu: 1.0}
-  - {du: 2016-01-01, au: 2017-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01809, assiette_facteur_revenu: 1.0}
-  - {du: 2017-01-01, au: 2018-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01695, assiette_facteur_revenu: 1.0}
-  - {du: 2018-01-01, au: 2019-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01660, assiette_facteur_revenu: 1.0}
-  - {du: 2019-01-01, au: 2022-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01610, assiette_facteur_revenu: 1.0}
-  - {du: 2022-01-01, au: 2023-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01594, assiette_facteur_revenu: 1.0}
-  - {du: 2023-01-01, au: 2024-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01586, assiette_facteur_revenu: 1.0}
-  - {du: 2024-01-01, au: 2025-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01570, assiette_facteur_revenu: 1.0}
+  - du: 2005-01-01
+    au: 2006-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.0200
+    assiette_facteur_revenu: 1.0
+    bareme_points: ravgdt_allocation_viagere
+    textes:
+      bareme_points: {id: LEGIARTI000006787881, depuis: "2005-01-01"}
+  - {du: 2006-01-01, au: 2008-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.0200, assiette_facteur_revenu: 1.0, bareme_points: ravgdt_allocation_viagere}
+  - {du: 2008-01-01, au: 2009-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01984, assiette_facteur_revenu: 1.0, bareme_points: ravgdt_allocation_viagere}
+  - {du: 2009-01-01, au: 2010-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01958, assiette_facteur_revenu: 1.0, bareme_points: ravgdt_allocation_viagere}
+  - {du: 2010-01-01, au: 2011-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01930, assiette_facteur_revenu: 1.0, bareme_points: ravgdt_allocation_viagere}
+  - {du: 2011-01-01, au: 2012-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01900, assiette_facteur_revenu: 1.0, bareme_points: ravgdt_allocation_viagere}
+  - {du: 2012-01-01, au: 2013-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01876, assiette_facteur_revenu: 1.0, bareme_points: ravgdt_allocation_viagere}
+  - {du: 2013-01-01, au: 2014-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01852, assiette_facteur_revenu: 1.0, bareme_points: ravgdt_allocation_viagere}
+  - {du: 2014-01-01, au: 2015-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01831, assiette_facteur_revenu: 1.0, bareme_points: ravgdt_allocation_viagere}
+  - {du: 2015-01-01, au: 2016-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01820, assiette_facteur_revenu: 1.0, bareme_points: ravgdt_allocation_viagere}
+  - {du: 2016-01-01, au: 2017-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01809, assiette_facteur_revenu: 1.0, bareme_points: ravgdt_allocation_viagere}
+  - {du: 2017-01-01, au: 2018-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01695, assiette_facteur_revenu: 1.0, bareme_points: ravgdt_allocation_viagere}
+  - {du: 2018-01-01, au: 2019-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01660, assiette_facteur_revenu: 1.0, bareme_points: ravgdt_allocation_viagere}
+  - {du: 2019-01-01, au: 2022-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01610, assiette_facteur_revenu: 1.0, bareme_points: ravgdt_allocation_viagere}
+  - {du: 2022-01-01, au: 2023-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01594, assiette_facteur_revenu: 1.0, bareme_points: ravgdt_allocation_viagere}
+  - {du: 2023-01-01, au: 2024-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01586, assiette_facteur_revenu: 1.0, bareme_points: ravgdt_allocation_viagere}
+  - {du: 2024-01-01, au: 2025-01-01, assiette: deplafonnee, taux_cotisation_retraite: 0.01570, assiette_facteur_revenu: 1.0, bareme_points: ravgdt_allocation_viagere}
   - du: 2025-01-01
     assiette: deplafonnee
     taux_cotisation_retraite: 0.01555
     assiette_facteur_revenu: 1.0
+    bareme_points: ravgdt_allocation_viagere
     notes: >-
       DEPUIS 2006, LE TAUX DU DÉCRET (décret n° 63-1104, article 2, rédactions de
       LEGIARTI000006775419 à LEGIARTI000048725388 ; fiche ravgdt_cotisation) : « 2 % de la
@@ -132,3 +141,38 @@ cotisation:
       le chargeur bornant les lignes au 1er janvier. L'État verse le double, moins, depuis
       le 13 mars 2016, la part du droit de consommation affectée au régime, que le compte
       du gérant ne porte pas : le statut est sans employeur.
+servi:
+  - du: 1963-01-01
+    au: 2006-01-01
+    valeur_point_euros: 1.99
+    valeur_point_annee: 2006
+    notes: >-
+      HYPOTHÈSE, sans effet tant qu'aucun point d'avant l'exercice 2005 n'est compté : les
+      valeurs de 1964 à 2005 sont introuvables (1 F en 1963, arrêté du 13 novembre 1963,
+      article 17). La ligne prend 1,99 €, la valeur « Au 1er janvier 2006 » (article 14, III,
+      LEGIARTI000006787881), ramenée par les prix à l'année de la date d'effet.
+  - {du: 2006-01-01, au: 2006-07-01, valeur_point_euros: 1.99, valeur_point_annee: null}
+  - {du: 2006-07-01, au: 2008-07-01, valeur_point_euros: 2.00, valeur_point_annee: null}
+  - {du: 2008-07-01, au: 2009-07-01, valeur_point_euros: 2.02, valeur_point_annee: null}
+  - {du: 2009-07-01, au: 2011-07-01, valeur_point_euros: 2.05, valeur_point_annee: null}
+  - {du: 2011-07-01, au: 2012-07-01, valeur_point_euros: 2.06, valeur_point_annee: null}
+  - {du: 2012-07-01, au: 2013-07-01, valeur_point_euros: 2.09, valeur_point_annee: null}
+  - {du: 2013-07-01, au: 2019-07-01, valeur_point_euros: 2.11, valeur_point_annee: null}
+  - {du: 2019-07-01, au: 2020-07-01, valeur_point_euros: 2.12, valeur_point_annee: null}
+  - {du: 2020-07-01, au: 2022-07-01, valeur_point_euros: 2.13, valeur_point_annee: null}
+  - {du: 2022-07-01, au: 2023-07-01, valeur_point_euros: 2.16, valeur_point_annee: null}
+  - {du: 2023-07-01, au: 2024-07-01, valeur_point_euros: 2.27, valeur_point_annee: null}
+  - {du: 2024-07-01, au: 2025-07-01, valeur_point_euros: 2.38, valeur_point_annee: null}
+  - {du: 2025-07-01, au: 2026-07-01, valeur_point_euros: 2.42, valeur_point_annee: null}
+  - du: 2026-07-01
+    valeur_point_euros: 2.44
+    valeur_point_annee: 2026
+    notes: >-
+      LA VALEUR DE SERVICE DU POINT, révisée chaque 1er juillet (arrêté du 13 novembre 1963,
+      article 14, III, 2, rédactions de LEGIARTI000006787881 à LEGIARTI000054271296) : 1,99 €
+      au 1er janvier 2006, puis 2,00 € (2006), 2,02 € (2008), 2,05 € (2009), 2,06 € (2011),
+      2,09 € (2012), 2,11 € (2013), 2,12 € (2019), 2,13 € (2020), 2,16 € (2022), 2,27 €
+      (2023), 2,38 € (2024), 2,42 € (2025) et 2,44 € depuis le 1er juillet 2026, en euros
+      courants. La révision du 1er juillet 2027 n'est pas publiée : la dernière valeur suit
+      les prix au-delà de 2026 (hypothèse). Elle sert les points comptés depuis l'exercice
+      2005 (fiche ravgdt_allocation_viagere) ; ceux d'avant restent au rendement.

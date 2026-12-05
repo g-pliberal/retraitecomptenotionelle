@@ -497,6 +497,41 @@ export function pointsMsa(moteur, periode, annee, revenu) {
  * et annexe, repris par R. 732-69 du code rural « pour les années 1981 et
  * suivantes ») et le rapport qui déduit le revenu cadastral du revenu.
  */
+export const FICHE_DES_POINTS_TABAC = "ravgdt_allocation_viagere";
+
+/**
+ * LES POINTS TABAC d'un exercice, depuis 2005 : « Remises corrigées/100 x valeur
+ * d'achat du point » (arrêté du 13 novembre 1963, article 14) ; les remises
+ * corrigées comptent chaque fraction des remises de l'exercice pour le
+ * coefficient de sa tranche (article 15, « A compter de l'exercice 2005 »).
+ * La version de la fiche à l'exercice donne les tranches et la valeur d'achat
+ * de l'exercice, fixée au 1er janvier suivant ; au-delà de la dernière lue, elle
+ * suit les prix (hypothèse, fiabilité moyenne). Rend [points, fiabilité], ou
+ * null si la fiche ne compte pas cet exercice.
+ */
+export function pointsTabac(moteur, annee, remises) {
+  const version = moteur.fichesDatees.versionAuxDates(FICHE_DES_POINTS_TABAC,
+    { "revenu.annee": `${annee}-01-01` });
+  const parametres = version?.parametres ?? {};
+  const tranches = parametres.tranches_des_remises_euros;
+  if (!tranches) {
+    return null;
+  }
+  let corrigees = 0.0;
+  for (const [bas, haut, coefficient] of tranches) {
+    corrigees += Math.max(0.0, Math.min(remises, haut ?? Infinity) - bas) * coefficient;
+  }
+  const lues = parametres.valeur_d_achat_par_exercice ?? {};
+  let achat = lues[annee] ?? lues[String(annee)];
+  let fiabilite = Fiabilite.CERTIFIEE;
+  if (achat === undefined) {
+    const derniere = Math.max(...Object.keys(lues).map(Number));
+    achat = lues[derniere] * moteur.macro.coefficientPrix(derniere, annee);
+    fiabilite = Fiabilite.MOYENNE;
+  }
+  return [corrigees / (100 * achat), fiabilite];
+}
+
 export const FICHE_DES_POINTS_AU_REVENU_CADASTRAL = "points_agricoles_au_revenu_cadastral";
 
 /** Les francs d'un euro : le barème de 1981 est écrit en francs. */
@@ -1327,6 +1362,17 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
           cotisation = tranche < parts.length ? parts[tranche] : 0.0;
           assiette = periode.taux_cotisation_retraite > 0
             ? cotisation / periode.taux_cotisation_retraite : 0.0;
+        }
+        if (periode.bareme_points === "ravgdt_remises_corrigees") {
+          // LES POINTS TABAC, sur les remises et non sur la cotisation :
+          // `pointsTabac`. Le revenu saisi tient lieu de remises.
+          const tabac = pointsTabac(moteur, ligne.annee, assiette);
+          if (tabac !== null) {
+            crediter(code, ligne.annee, tabac[0], Boolean(periode.points_abattus_a_l_age));
+            fiabilitePoints.set(code, Math.min(
+              fiabilitePoints.get(code) ?? Fiabilite.CERTIFIEE, regime.fiabilite, tabac[1]));
+            continue;
+          }
         }
         if (periode.bareme_points === "msa_proportionnelle") {
           // BARÈME NOMMÉ : R. 732-71 écrit l'escalier, `pointsMsa` le sert.

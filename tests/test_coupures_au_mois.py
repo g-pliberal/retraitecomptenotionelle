@@ -213,6 +213,9 @@ def test_les_regimes_qu_un_texte_coupe_au_jour():
                        # décret n° 2008-232, en vigueur le 9 mars 2008 : le
                        # point à 6,10 € en euros courants
                        "asv_sages_femmes",
+                       # arrêté du 13 novembre 1963, article 14, III, 2 : la
+                       # valeur de service révisée chaque 1er juillet depuis 2006
+                       "gerants_debits_tabac",
                        # décret n° 85-207, en vigueur le 15 février 1985 :
                        # un an d'exercice, et non plus dix (décret n° 71-542,
                        # article 7)
