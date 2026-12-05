@@ -200,10 +200,11 @@ sources:
   prochaine_relecture: 2027-12-31
   a_relire:
   - >-
-    La majoration de MONTANT pour trois enfants que la fiche de régime sert à Mayotte
-    (`majoration_enfants`) n'a pas de texte : ni l'ordonnance ni le décret n° 2003-589
-    ne majorent la pension de l'assuré parent ; question au lot de décisions du propriétaire,
-    hors de cette fiche.
+    La majoration de MONTANT pour trois enfants (`majoration_enfants`) n'a pas de
+    texte à Mayotte : ni l'ordonnance ni le décret n° 2003-589 ne majorent la pension
+    de l'assuré parent ; la fiche de régime ne la sert pas. À remettre si la caisse
+    de Mayotte répond qu'elle la sert (question posée à la caisse, au dossier du
+    projet : questions-aux-caisses.md).
   - >-
     La lecture de la limite de sept trimestres de 2003 à 2011 (version
     ordonnance_de_2002, lecture_retenue) et l'éducation comptée jusqu'à la date d'effet

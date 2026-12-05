@@ -306,10 +306,10 @@ approximations:
     revalorisation des salaires sont ceux du régime général jusqu'en 2003, quand des
     arrêtés préfectoraux les fixaient (décret n° 87-175, article 10) ; ceux des
     pensions servies, jusqu'en 2003, et en 2003 aucun arrêté ne les revalorise. La
-    majoration pour
-    enfants de la fiche de régime (`majoration_enfants`) n'a pas de texte à Mayotte, où
-    le décret de 1987 ne donne qu'une bonification de durée (article 5) ; elle suit la
-    pension de 1987, non celle de 2003.
+    majoration de montant pour trois enfants (`majoration_enfants`), sans texte à
+    Mayotte, n'est pas servie : seule la réversion y est
+    majorée pour enfants (ordonnance n° 2002-411, article 16 ; décret n° 2003-589,
+    article 19) ; question à la caisse, qui la remettrait si elle la sert.
   effet: >-
     non mesuré ; les pensions de Mayotte liquidées de 1987 à 2002, sur quinze ans au
     plus de carrière dans le régime : leur minimum de 1987 à 2002, avec soixante

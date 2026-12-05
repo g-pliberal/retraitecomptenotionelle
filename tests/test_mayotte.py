@@ -2040,3 +2040,26 @@ def test_liquidee_a_nouveau_les_enfants_du_regime_general_y_restent(simulateur):
     sans = _a_nouveau(simulateur, (), avant=metropole)
     avec = _a_nouveau(simulateur, ("1975-01-01", "1980-01-01", "1990-01-01"), avant=metropole)
     assert avec[1] == pytest.approx(sans[1] * 33 / 28, rel=1e-9)
+
+
+# LA MAJORATION DE MONTANT POUR TROIS ENFANTS. Le modèle majorait la pension de
+# Mayotte de la mère de trois enfants (`majoration_enfants`), sans texte : ni le
+# décret n° 87-175, ni l'ordonnance n° 2002-411, ni le décret n° 2003-589 ne
+# majorent la pension de l'assuré parent ; seule la réversion l'est, par enfant
+# de moins de seize ans (ordonnance, article 16 ; décret, article 19).
+# Retirée (lot du 4 décembre, Q48) ; question à la CSSM.
+
+
+def test_la_mere_de_trois_enfants_n_a_pas_de_majoration_de_montant(simulateur):
+    resultat = simulateur.scenario_actuel.calculer(
+        _mere_de_mayotte(simulateur, 1987, ("1975-01-01", "1978-01-01", "1985-01-01")))
+    assert _mayotte(resultat.pensions_par_regime).montant > 0
+    assert not [a for a in resultat.avantages_appliques if a.code == "majoration_enfants"]
+
+
+def test_aucune_periode_de_mayotte_ne_porte_la_majoration_de_montant():
+    import yaml
+    fiche = yaml.safe_load(
+        (RACINE / "data" / "reference" / "regimes" / "cssm_mayotte.yaml").read_text(encoding="utf-8"))
+    assert [periode["du"] for periode in fiche["liquidation"]
+            if "majoration_enfants" in periode["avantages_non_contributifs"]] == []
