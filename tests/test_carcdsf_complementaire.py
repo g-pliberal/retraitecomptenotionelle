@@ -210,14 +210,16 @@ def test_les_taux_de_2004_a_2008(annee, taux):
 def _pension(simulateur, statut, entree, niveau, naissance=1955, liquidation=67.0):
     carriere = Carriere.depuis_parcours(
         annee_naissance=naissance, sexe="F", metiers=[Metier(statut, float(entree), niveau)],
-        age_liquidation=liquidation, macro=simulateur.macro, mois_naissance=1)
+        age_liquidation=liquidation, macro=simulateur.macro, mois_naissance=1,
+        jour_naissance=15)
     resultat = simulateur.scenario_actuel.calculer(carriere)
     (pension,) = [p for p in resultat.pensions_par_regime if p.regime == REGIME]
     return pension.montant
 
 
 def test_la_chirurgienne_dentiste_de_1955(simulateur):
-    # Posé à la main (cas_chiffres.py du dossier), sur les revenus que le moteur
+    # Née le 15 janvier 1955, jour déclaré : partie à 67 ans, sa pension prend effet en
+    # février 2022, et sa carrière porte janvier 2022. Posé à la main (cas_chiffres.py du dossier), sur les revenus que le moteur
     # construit : 60 points de 1981 à 1985, 198 de 1986 à 1996, 150 de forfait de 1997
     # à 2021 et 252,70 de proportionnelle, 660,70 points. Janvier 2022, que la carrière
     # porte, se compte au prorata (statuts, article 10) : un douzième du forfait,
@@ -229,7 +231,7 @@ def test_la_chirurgienne_dentiste_de_1955(simulateur):
 
 
 def test_la_sage_femme_de_1955(simulateur):
-    # 36 points d'intégration, 6 de forfait par an de 2009 à 2021, la proportionnelle
+    # Née le 15 janvier 1955, comme la dentiste. 36 points d'intégration, 6 de forfait par an de 2009 à 2021, la proportionnelle
     # nulle sous le seuil, et le douzième du forfait de janvier 2022 (0,5 point) :
     # 114,5 points à 27,55 €, 3 154,48 €. Le moteur servait 3 235,95 €.
     assert _pension(simulateur, "sage_femme", 30, 0.7) == pytest.approx(114.5 * 27.55, rel=2e-4)

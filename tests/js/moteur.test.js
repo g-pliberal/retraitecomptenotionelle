@@ -459,7 +459,9 @@ test("les sections de santé minorent comme leurs règlements", () => {
   const dentiste = "chirurgien_dentiste_ou_sage_femme";
   proche(coefficient(calculer(dentiste, 1945, 63.25), "carcdsf_complementaire"), 0.90);
   proche(coefficient(calculer(dentiste, 1955, 64), "carcdsf_complementaire"), 0.82);
-  proche(coefficient(calculer(dentiste, 1953, 63), "carcdsf_complementaire"), 0.8375);
+  // Le tableau de l'arrêté du 9 juillet 2012 : né en 1953, treize trimestres
+  // avant 66 ans et 2 mois, 18,20 %.
+  proche(coefficient(calculer(dentiste, 1953, 63), "carcdsf_complementaire"), 0.818);
   proche(coefficient(calculer(dentiste, 1965, 63), "carcdsf_complementaire"), 0.85);
   proche(coefficient(calculer(dentiste, 1960, 65, "F", 2), "carcdsf_complementaire"), 1);
   proche(coefficient(calculer(dentiste, 1960, 64.75, "F", 2), "carcdsf_complementaire"), 0.8875);
