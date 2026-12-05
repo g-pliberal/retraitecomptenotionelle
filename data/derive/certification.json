@@ -760,6 +760,28 @@
    "valeurs": 334,
    "verifiee_le": "2026-09-20"
   },
+  "employeur_public_chemins_fer_secondaires": {
+   "ajoutees": 0,
+   "colonne": "taux",
+   "corrigees": 0,
+   "empreinte": "6a994befd09f957f",
+   "identiques": 38,
+   "niveau": "certifiee",
+   "source": "fiche cotisation_chemins_fer_secondaires : décret n° 54-953, loi n° 55-359, article 49, décrets n° 70-685, n° 74-171, n° 77-171 et n° 91-227, n° 91-613, article 12",
+   "valeurs": 38,
+   "verifiee_le": "2026-12-05"
+  },
+  "employeur_public_chemins_fer_secondaires_avant_1955": {
+   "ajoutees": 0,
+   "colonne": "taux",
+   "corrigees": 0,
+   "empreinte": "bda3a3d19a68d3db",
+   "identiques": 32,
+   "niveau": "haute",
+   "source": "fiche cotisation_chemins_fer_secondaires : loi du 22 juillet 1922, article 7, loi du 18 novembre 1942, article 6, ordonnance du 29 novembre 1944, article 8 (l'État « au moins » 1 %)",
+   "valeurs": 32,
+   "verifiee_le": "2026-12-05"
+  },
   "employeur_public_cnracl_gestionnaire": {
    "ajoutees": 0,
    "colonne": "taux",

@@ -42,7 +42,9 @@ dates_qui_decident:
 # les coefficients de 1961 et de 1962). Depuis 1954, chaque année a aussi ses
 # coefficients de majoration des salaires, que la version désigne dans la table
 # legislation/coefficients_salaires_chemins_fer_secondaires.csv (proposée, lue au
-# Journal officiel jusqu'en 1983 ; de 1984 à 1992, les arrêtés sont dans l'index LEGI).
+# Journal officiel jusqu'en 1983 ; de 1984 au 1er juillet 1992, chaque semestre revalorise
+# les coefficients du précédent du pourcentage que fixe son arrêté, lu au Journal
+# officiel ou dans l'index LEGI ; depuis le 1er octobre 1992, ceux du régime général).
 # Seuils en francs courants : anciens francs avant 1960, nouveaux francs ensuite.
 # De 1943 au 17 octobre 1946, l'agent en service au 1er janvier 1943 a sa pension
 # calculée en deux parts (ordonnance du 2 décembre 1944, article 3, 2°) ; la loi
@@ -1210,11 +1212,16 @@ versions:
       année (arrêté du 22 décembre 1983, article 1er, 1°) ; l'écrêtement à 159 231,
       212 313, 291 320 et 398 731 F
     parametres:
-      salaires_comme_le_regime_general: true
       fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
       maximum: 0.75
       salaire_de_reference: 3_dernieres_annees
       ecretement: {seuils_francs: [159231, 212313, 291320, 398731], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1984-01-01']
+      cle: annee_salaire
+      valeur: coefficient
   exemples: aucun trouvé
   exemples_cherches: l'index LEGI et le Journal officiel, le 24 novembre 2026
 - id: ecretement_de_juillet_1984
@@ -1227,11 +1234,16 @@ versions:
   contenu:
     droit: l'écrêtement à 165 202, 220 275, 302 244 et 413 683 F
     parametres:
-      salaires_comme_le_regime_general: true
       fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
       maximum: 0.75
       salaire_de_reference: 3_dernieres_annees
       ecretement: {seuils_francs: [165202, 220275, 302244, 413683], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1984-07-01']
+      cle: annee_salaire
+      valeur: coefficient
   exemples: aucun trouvé
   exemples_cherches: l'index LEGI et le Journal officiel, le 24 novembre 2026
 - id: ecretement_de_janvier_1985
@@ -1253,11 +1265,16 @@ versions:
       428 576 F pour la borne de la tranche comptée pour un quart, que les seuils de
       juillet 1984 revalorisés de 3,6 % confirment
     parametres:
-      salaires_comme_le_regime_general: true
       fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
       maximum: 0.75
       salaire_de_reference: 3_dernieres_annees
       ecretement: {seuils_francs: [171149, 228205, 313125, 428576], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1985-01-01']
+      cle: annee_salaire
+      valeur: coefficient
   exemples: aucun trouvé
   exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
 - id: ecretement_de_juillet_1985
@@ -1277,11 +1294,16 @@ versions:
       l'écrêtement à 174 914, 233 226, 320 014 et 438 005 F, et rien au-delà (article 3,
       b)
     parametres:
-      salaires_comme_le_regime_general: true
       fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
       maximum: 0.75
       salaire_de_reference: 3_dernieres_annees
       ecretement: {seuils_francs: [174914, 233226, 320014, 438005], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1985-07-01']
+      cle: annee_salaire
+      valeur: coefficient
   exemples: aucun trouvé
   exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
 - id: ecretement_de_janvier_1986
@@ -1308,11 +1330,16 @@ versions:
       3 octobre 1986 reporte la borne au 1er octobre (article 2, II et III) : les
       entrées de juillet à septembre ont les seuils de janvier
     parametres:
-      salaires_comme_le_regime_general: true
       fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
       maximum: 0.75
       salaire_de_reference: 3_dernieres_annees
       ecretement: {seuils_francs: [178412, 237891, 326414, 446765], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1986-01-01']
+      cle: annee_salaire
+      valeur: coefficient
   exemples: aucun trouvé
   exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
 - id: ecretement_d_octobre_1986
@@ -1335,11 +1362,16 @@ versions:
       179 304, 239 080, 328 046 et 448 999 F, et rien au-delà (article 3, b, dans la
       même rédaction)
     parametres:
-      salaires_comme_le_regime_general: true
       fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
       maximum: 0.75
       salaire_de_reference: 3_dernieres_annees
       ecretement: {seuils_francs: [179304, 239080, 328046, 448999], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1986-10-01']
+      cle: annee_salaire
+      valeur: coefficient
   exemples: aucun trouvé
   exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
 - id: ecretement_de_janvier_1987
@@ -1359,11 +1391,16 @@ versions:
       l'écrêtement à 182 352, 243 144, 333 623 et 456 632 F, et rien au-delà (article 3,
       a)
     parametres:
-      salaires_comme_le_regime_general: true
       fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
       maximum: 0.75
       salaire_de_reference: 3_dernieres_annees
       ecretement: {seuils_francs: [182352, 243144, 333623, 456632], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1987-01-01']
+      cle: annee_salaire
+      valeur: coefficient
   exemples: aucun trouvé
   exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
 - id: ecretement_de_juillet_1987
@@ -1383,11 +1420,16 @@ versions:
       l'écrêtement à 184 358, 245 818, 337 293 et 461 655 F, et rien au-delà (article 3,
       b)
     parametres:
-      salaires_comme_le_regime_general: true
       fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
       maximum: 0.75
       salaire_de_reference: 3_dernieres_annees
       ecretement: {seuils_francs: [184358, 245818, 337293, 461655], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1987-07-01']
+      cle: annee_salaire
+      valeur: coefficient
   exemples: aucun trouvé
   exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
 - id: ecretement_de_janvier_1988
@@ -1404,11 +1446,16 @@ versions:
       salaires résultant de l'arrêté du 26 février 1987 revalorisés de 2,6 %, celui des
       salaires de 1987 fixé à 1
     parametres:
-      salaires_comme_le_regime_general: true
       fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
       maximum: 0.75
       salaire_de_reference: 3_dernieres_annees
       ecretement: {seuils_francs: [189151, 252209, 346063, 473658], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1988-01-01']
+      cle: annee_salaire
+      valeur: coefficient
   exemples: aucun trouvé
   exemples_cherches: l'index LEGI et le Journal officiel, le 24 novembre 2026
 - id: ecretement_de_juillet_1988
@@ -1423,11 +1470,16 @@ versions:
       l'écrêtement à 191 609, 255 488, 350 562 et 479 816 F ; coefficient des salaires
       de 1987 : 1,013
     parametres:
-      salaires_comme_le_regime_general: true
       fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
       maximum: 0.75
       salaire_de_reference: 3_dernieres_annees
       ecretement: {seuils_francs: [191609, 255488, 350562, 479816], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1988-07-01']
+      cle: annee_salaire
+      valeur: coefficient
   exemples: aucun trouvé
   exemples_cherches: l'index LEGI et le Journal officiel, le 24 novembre 2026
 - id: ecretement_de_janvier_1989
@@ -1447,11 +1499,16 @@ versions:
       l'écrêtement à 194 100, 258 809, 355 119 et 486 054 F, et rien au-delà (article 3,
       a)
     parametres:
-      salaires_comme_le_regime_general: true
       fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
       maximum: 0.75
       salaire_de_reference: 3_dernieres_annees
       ecretement: {seuils_francs: [194100, 258809, 355119, 486054], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1989-01-01']
+      cle: annee_salaire
+      valeur: coefficient
   exemples: aucun trouvé
   exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
 - id: ecretement_de_juillet_1989
@@ -1471,11 +1528,16 @@ versions:
       l'écrêtement à 196 429, 261 915, 359 380 et 491 887 F, et rien au-delà (article 3,
       b)
     parametres:
-      salaires_comme_le_regime_general: true
       fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
       maximum: 0.75
       salaire_de_reference: 3_dernieres_annees
       ecretement: {seuils_francs: [196429, 261915, 359380, 491887], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1989-07-01']
+      cle: annee_salaire
+      valeur: coefficient
   exemples: aucun trouvé
   exemples_cherches: les arrêtés de révision et les décrets au fac-similé du Journal officiel, le 29 novembre 2026
 - id: ecretement_de_janvier_1990
@@ -1491,11 +1553,16 @@ versions:
       l'écrêtement à 200 652, 267 546, 367 107 et 502 463 F ; les coefficients des
       salaires revalorisés de 2,15 %, celui de 1989 fixé à 1
     parametres:
-      salaires_comme_le_regime_general: true
       fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
       maximum: 0.75
       salaire_de_reference: 3_dernieres_annees
       ecretement: {seuils_francs: [200652, 267546, 367107, 502463], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1990-01-01']
+      cle: annee_salaire
+      valeur: coefficient
   exemples: aucun trouvé
   exemples_cherches: l'index LEGI et le Journal officiel, le 24 novembre 2026
 - id: ecretement_de_juillet_1990
@@ -1510,11 +1577,16 @@ versions:
       l'écrêtement à 203 260, 271 024, 371 879 et 508 995 F ; coefficient des salaires
       de 1989, 1,013
     parametres:
-      salaires_comme_le_regime_general: true
       fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
       maximum: 0.75
       salaire_de_reference: 3_dernieres_annees
       ecretement: {seuils_francs: [203260, 271024, 371879, 508995], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1990-07-01']
+      cle: annee_salaire
+      valeur: coefficient
   exemples: aucun trouvé
   exemples_cherches: l'index LEGI et le Journal officiel, le 24 novembre 2026
 - id: ecretement_de_janvier_1991
@@ -1532,11 +1604,16 @@ versions:
       1990 x 1,017 donnent 206 715 F au franc près, et l'arrêté revalorise les pensions
       au 1er janvier 1991
     parametres:
-      salaires_comme_le_regime_general: true
       fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
       maximum: 0.75
       salaire_de_reference: 3_dernieres_annees
       ecretement: {seuils_francs: [206715, 275631, 378201, 517648], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1991-01-01']
+      cle: annee_salaire
+      valeur: coefficient
   exemples: aucun trouvé
   exemples_cherches: l'index LEGI et le Journal officiel, le 24 novembre 2026
 - id: ecretement_de_juillet_1991
@@ -1549,11 +1626,16 @@ versions:
   contenu:
     droit: l'écrêtement à 208 369, 277 836, 381 227 et 521 789 F
     parametres:
-      salaires_comme_le_regime_general: true
       fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
       maximum: 0.75
       salaire_de_reference: 3_dernieres_annees
       ecretement: {seuils_francs: [208369, 277836, 381227, 521789], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1991-07-01']
+      cle: annee_salaire
+      valeur: coefficient
   exemples: aucun trouvé
   exemples_cherches: l'index LEGI et le Journal officiel, le 24 novembre 2026
 - id: ecretement_de_janvier_1992
@@ -1567,14 +1649,47 @@ versions:
   contenu:
     droit: l'écrêtement à 210 453, 280 614, 385 039 et 527 007 F
     parametres:
-      salaires_comme_le_regime_general: true
       fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
       maximum: 0.75
       salaire_de_reference: 3_dernieres_annees
       ecretement: {seuils_francs: [210453, 280614, 385039, 527007], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1992-01-01']
+      cle: annee_salaire
+      valeur: coefficient
   exemples: aucun trouvé
   exemples_cherches: l'index LEGI et le Journal officiel, le 24 novembre 2026
-- id: depuis_juillet_1992
+- id: ecretement_de_juillet_1992
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006757582, article: "article 13, 1°, 4° et 5°, b", en_vigueur: 1992-04-02, lu_le: 2026-11-24,
+     citation: "b) Pour les pensions dont l'entrée en jouissance est postérieure au 30 juin 1992 : 5° Lorsque la pension, calculée d'après les règles ci-dessus et compte tenu du maximum prévu au 4° du présent article, est supérieure à 214.241 F, la part comprise : De 214.241 F à 285.665 F n'est comptée que pour moitié ; De 285.665 F à 391.970 F n'est comptée que pour un tiers ; De 391.970 F à 536.493 F n'est comptée que pour un quart ; Il n'est pas tenu compte de la part excédant 536.493 F."}
+  - {id: LEGIARTI000006788473, article: "arrêté du 23 mars 1992, article 2 (coefficients des salaires)", en_vigueur: 1992-04-02, lu_le: 2026-11-24,
+     citation: "Pour les pensions dont l'entrée en jouissance est postérieure au 30 juin 1992, une revalorisation de 1,8 p. 100 est appliquée ; le coefficient applicable aux salaires de l'année 1991 est fixé à 1,018."}
+  nee_de: LEGIARTI000006757582
+  bornes:
+    liquidation.date_effet: [1992-07-01, 1992-10-01]
+  contenu:
+    droit: >-
+      l'écrêtement à 214 241, 285 665, 391 970 et 536 493 F, les derniers seuils
+      écrits ; les coefficients des salaires revalorisés de 1,8 %, celui de 1991 fixé
+      à 1,018, jusqu'à ce que la CNAV reprenne la caisse, le 1er octobre 1992
+    parametres:
+      fraction_par_annee: {categorie_a: 1/60, categorie_b: 1/50}
+      maximum: 0.75
+      salaire_de_reference: 3_dernieres_annees
+      ecretement: {seuils_francs: [214241, 285665, 391970, 536493], parts: [1/2, 1/3, 1/4, 0]}
+    table:
+      fichier: legislation/coefficients_salaires_chemins_fer_secondaires.csv
+      lignes:
+        entree_en_jouissance: ['1992-07-01']
+      cle: annee_salaire
+      valeur: coefficient
+  exemples: aucun trouvé
+  exemples_cherches: l'index LEGI et le Journal officiel, le 5 décembre 2026
+- id: depuis_octobre_1992
   statut: lue
   textes:
   - {id: LEGIARTI000006757582, article: "article 13, 1°, 4° et 5°, b", en_vigueur: 1992-04-02, lu_le: 2026-11-24,
@@ -1582,9 +1697,9 @@ versions:
   - {id: LEGIARTI000006744043, article: "code de la sécurité sociale, L. 715-1", en_vigueur: 1992-01-04, lu_le: 2026-11-24,
      citation: "les prestations et les salaires servant de base à leur calcul sont revalorisés dans les mêmes conditions que les avantages de vieillesse du régime général"}
   - {id: LEGIARTI000006738884, article: "code de la sécurité sociale, D. 715-1", en_vigueur: 1992-10-01, lu_le: 2026-11-24}
-  nee_de: LEGIARTI000006757582
+  nee_de: LEGIARTI000006738884
   bornes:
-    liquidation.date_effet: [1992-07-01, null]
+    liquidation.date_effet: [1992-10-01, null]
   contenu:
     droit: >-
       l'écrêtement à 214 241, 285 665, 391 970 et 536 493 F, les derniers seuils
@@ -1616,13 +1731,14 @@ approximations:
     ecretement_de_juillet_1988, ecretement_de_janvier_1989, ecretement_de_juillet_1989,
     ecretement_de_janvier_1990,
     ecretement_de_juillet_1990, ecretement_de_janvier_1991, ecretement_de_juillet_1991,
-    ecretement_de_janvier_1992, depuis_juillet_1992]
+    ecretement_de_janvier_1992, ecretement_de_juillet_1992, depuis_octobre_1992]
   ecart: >-
     depuis le 5 décembre 2026, le modèle liquide au soixantième (cinquantième en
     catégorie B) la moyenne des trente-six derniers mois de service, majorée des
     coefficients des arrêtés de 1954 à 1983, et l'écrête depuis le 5 décembre 2026
-    (deuxième lot) ; les coefficients de 1984 à 1992, dans l'index LEGI, ne sont pas
-    lus : le modèle prend ceux du régime général ; le mois de l'année de la date
+    (deuxième lot) ; ceux de 1984 au 1er juillet 1992, que les arrêtés donnent par un
+    pourcentage appliqué au tableau précédent, sont calculés à six décimales, la
+    pratique d'arrondi de la caisse n'étant pas connue (5 décembre 2026) ; le mois de l'année de la date
     d'effet qui précède le départ n'entre pas dans la moyenne
   effet: >-
     mesuré le 24 novembre 2026 (cas_chiffres.py, cas A) : un sédentaire né en janvier
@@ -1662,7 +1778,7 @@ approximations:
     individuel (article 13) ne sont pas portés
   effet: non mesuré
 sources:
-  lu_le: 2026-11-30
+  lu_le: 2026-12-05
   prochaine_relecture: 2027-05-31
   a_relire:
   - >-
@@ -1686,6 +1802,11 @@ sources:
     Le salaire moyen des trois dernières années se lit ici comme celui des trente-six
     mois qui précèdent la cessation ; la pratique de la caisse (trois années civiles ?)
     n'est pas connue.
+  - >-
+    De 1984 à 1992, les arrêtés ne donnent qu'un pourcentage à appliquer aux
+    coefficients de l'arrêté précédent : la table les calcule à six décimales ; la
+    caisse les arrondissait peut-être, au millième comme ceux qu'elle imprimait jusqu'en
+    1983. Pratique inconnue, sans effet au-delà de quelques centimes.
   - >-
     Les seuils écrits en 1992 n'ont plus été révisés : la CNAV a-t-elle revalorisé
     l'écrêtement des pensions prenant effet après 1992 ? Pratique inconnue.
@@ -1730,8 +1851,9 @@ code:
     `3_dernieres_annees` (`6_dernieres_annees` de 1923 à 1928), 0,75 sur 180 trimestres
     (150 en catégorie B, par le classement), un an de stage ; liquider.js lit les
     coefficients de la version (`coefficients_des_salaires`, que tables_du_droit.py
-    tire de legislation/coefficients_salaires_chemins_fer_secondaires.csv). Restent à
-    lire : les coefficients de 1984 à 1992. Depuis le 5 décembre 2026, liquider.js
+    tire de legislation/coefficients_salaires_chemins_fer_secondaires.csv), de 1954 au
+    1er juillet 1992, ceux du régime général depuis le 1er octobre 1992
+    (`salaires_comme_le_regime_general`). Depuis le 5 décembre 2026, liquider.js
     écrête la pension aux seuils de la version (`ecretement`, en anciens francs avant
     1960 ; `ecreteeEtRelevee`), avant le minimum de l'article 17 bis. Le régime est hors du régime fusionné (`regimes_exclus` de
     moteur/js/fusion.js) : fermé en 1954, il n'a plus de cotisant
@@ -1786,3 +1908,14 @@ historique:
   fiche gardait faute de texte ; la version plafond_presume_de_1952 devient
   plafond_de_1952, lue. Une pension calculée de 600 000 F en 1952 est servie 540 000 F
   au texte ; la fiche l'écrêtait à 412 500 F.
+- >-
+  2026-12-05 — les coefficients de majoration des salaires de 1984 au 1er juillet 1992
+  portés au modèle : les dix-huit tableaux semestriels que les articles 2 des arrêtés
+  du 30 décembre 1983 au 23 mars 1992 font naître du tableau de l'arrêté du 13
+  septembre 1983, lus dans l'index LEGI et au Journal officiel, remplacent les
+  coefficients du régime général ; la version depuis_juillet_1992 se coupe au 1er
+  octobre 1992, quand la CNAV reprend la caisse (ecretement_de_juillet_1992,
+  depuis_octobre_1992). Le sédentaire né en janvier 1930, agent de 1950 à 1989,
+  payé 15 000, 16 000 et 17 000 € ses trois dernières années, a 10 714,66 € au lieu
+  de 10 712,87 € ; celui qui entre en jouissance en août 1986, 7 512,16 € au lieu de
+  7 466,55 €.

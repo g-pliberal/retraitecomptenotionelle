@@ -816,3 +816,73 @@ def test_trois_orphelins_recoivent_trente_pour_cent_juste(simulateur):
     ligne = _reversion(simulateur, "1995-06-10", "1950-06",
                        naissances=("1976-03", "1978-03", "1980-09"))
     assert ligne.orphelins[0] == ("1995-07-01", 3_000.0)
+
+
+# -- les coefficients des salaires de 1984 à 1992 ------------------------------
+def test_les_salaires_de_1990_sont_majores_des_coefficients_des_arretes(simulateur):
+    """Arrêté du 26 décembre 1989, article 2 : pour l'entrée en jouissance du
+    premier semestre 1990, les coefficients de l'arrêté du 29 décembre 1988
+    revalorisés de 2,15 %, ceux de 1989 comptés pour 1 ; celui de 1988 est 1,012
+    × 1,0215 = 1,033758, celui de 1987, 1 × 1,013 × 1,013 × 1,012 × 1,0215 =
+    1,060810. Agent du 1er janvier 1950 au 31 décembre 1989, né le 15 janvier
+    1930 : 39 années d'affiliation, pension dès le 1er février 1990 de 39/60 ×
+    (15 000 × 1,060810 + 16 000 × 1,033758 + 17 000) / 3 = 10 714,66 €. Le
+    modèle prenait les coefficients du régime général : 10 712,87 €."""
+    carriere = _carriere(SEDENTAIRE, 1930, 1950, 1989,
+                         {1987: 15_000.0, 1988: 16_000.0, 1989: 17_000.0}, 60.0)
+    attendu = 39 / 60 * (15_000.0 * 1.013 * 1.013 * 1.012 * 1.0215
+                         + 16_000.0 * 1.012 * 1.0215 + 17_000.0) / 3
+    assert _pension(simulateur, carriere).montant == pytest.approx(attendu, abs=0.01)
+
+
+def test_de_juillet_a_septembre_1986_les_coefficients_de_janvier_restent(simulateur):
+    """Arrêté du 16 juin 1986 : la seconde revalorisation de 1986 n'a pas lieu au
+    1er juillet ; celui du 3 octobre 1986 la fixe à 0,5 % au 1er octobre. Entrée en
+    jouissance le 1er août 1986 : les coefficients de l'arrêté du 5 avril 1985
+    revalorisés de 2 %, ceux de 1985 comptés pour 1 ; 1984 : 1,022 × 1,02, 1983 :
+    1,0375 × 1,036 × 1,022 × 1,02. Agent né le 15 juillet 1926, du 1er janvier 1946
+    au 31 décembre 1985, payé 10 000, 11 000 et 12 000 € de 1983 à 1985 : 39/60 ×
+    (10 000 × 1,120467 + 11 000 × 1,04244 + 12 000) / 3 = 7 512,16 €, et non les
+    7 466,55 € des coefficients du régime général."""
+    lignes = [AnneeCarriere(annee=an, revenu={1983: 10_000.0, 1984: 11_000.0,
+                                              1985: 12_000.0}.get(an, 1_000.0),
+                            trimestres_valides=4, affiliation=SEDENTAIRE)
+              for an in range(1946, 1986)]
+    carriere = Carriere(annee_naissance=1926, mois_naissance=7, jour_naissance=15,
+                        sexe="H", age_liquidation=60.0, identifiant="août 1986",
+                        lignes=lignes)
+    salaire = (10_000.0 * 1.0375 * 1.036 * 1.022 * 1.02 + 11_000.0 * 1.022 * 1.02
+               + 12_000.0) / 3
+    assert _pension(simulateur, carriere).montant == pytest.approx(39 / 60 * salaire,
+                                                                   abs=0.01)
+
+
+def test_la_part_des_employeurs_est_celle_des_textes_de_financement():
+    """L'exploitant, les collectivités concédantes et l'État (fiche
+    cotisation_chemins_fer_secondaires) : 7 % et au moins 1 % de 1933 à 1942,
+    10 % et 1 % de 1943 à 1954 (loi du 18 novembre 1942, article 6 ; ordonnance du
+    29 novembre 1944, article 8) ; au 1er janvier 1955, le décret n° 54-953, 13 %,
+    8 % et 8 % ; 11 %, 2 % et 8 % depuis la loi n° 55-359 (article 49) ; 0,20 point
+    de plus pour l'exploitant depuis le 1er août 1970 (décret n° 70-685) ; 12,60 %
+    depuis 1974 (décret n° 74-171), 13 % depuis 1977 (décret n° 77-171) ; 14,60 %
+    depuis le 1er février 1991 (décret n° 91-227), jusqu'en 1992. La série faisait défaut : la
+    part était estimée par l'effort d'un salarié du privé."""
+    from retraite_notionnelle.donnees.regimes import ContributionsEmployeurPubliques
+    from retraite_notionnelle.donnees.chargement import Fiabilite
+
+    employeurs = ContributionsEmployeurPubliques(RACINE / "data")
+    reperes = ((1935, 0.08, Fiabilite.HAUTE), (1950, 0.11, Fiabilite.HAUTE),
+               (1955, 0.29, Fiabilite.CERTIFIEE), (1960, 0.21, Fiabilite.CERTIFIEE),
+               (1971, 0.212, Fiabilite.CERTIFIEE), (1975, 0.226, Fiabilite.CERTIFIEE),
+               (1980, 0.23, Fiabilite.CERTIFIEE), (1991, 0.23, Fiabilite.CERTIFIEE),
+               (1992, 0.246, Fiabilite.CERTIFIEE))
+    for annee, taux, fiabilite in reperes:
+        contribution = employeurs.taux("chemins_fer_secondaires", annee)
+        assert contribution is not None, annee
+        assert contribution.taux == pytest.approx(taux), annee
+        assert contribution.nature == "appelee", annee
+        assert contribution.fiabilite is fiabilite, annee
+    # Depuis le 1er octobre 1992, l'État paie l'équilibre de la caisse (D. 715-4) :
+    # aucun taux lu, le dernier est prolongé et le dit.
+    assert employeurs.couverture("chemins_fer_secondaires") == (1923, 1992)
+    assert employeurs.taux("chemins_fer_secondaires", 2000).projetee

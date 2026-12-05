@@ -3650,7 +3650,7 @@ export function pensionDe1922(moteur, periode, carriere, membres, trimestresRegi
 /**
  * Le coefficient dont la version de `pension_chemins_fer_secondaires` à la
  * date d'effet affecte le salaire d'`annee` (1 sans coefficient), ou, depuis
- * 1984, celui du régime général : ce que `moyenneDesDernieresAnnees` lit.
+ * octobre 1992, celui du régime général : ce que `moyenneDesDernieresAnnees` lit.
  */
 function coefficientDuSalaireDe1922(moteur, carriere, annee) {
   const date = dateDEffet(carriere);
@@ -3826,11 +3826,11 @@ export const FICHE_PENSION_CHEMINS_FER_SECONDAIRES = "pension_chemins_fer_second
  * suivants), que la version de la fiche porte (`coefficients_des_salaires`) ;
  * l'année qui précède l'entrée en jouissance, que les tableaux de 1969 à 1971
  * ne nomment pas, garde son salaire. Avant 1954, aucun coefficient : les
- * salaires nominaux. Depuis 1984, la version le dit
- * (`salaires_comme_le_regime_general`) : sans table — les arrêtés de 1984 à
- * 1992, que l'index LEGI porte et que le récupérateur n'a pas lus, puis la
- * CNAV depuis octobre 1992 (L. 715-1) —, les salaires suivent les
- * coefficients du régime général.
+ * salaires nominaux. De 1984 au 1er juillet 1992, les tableaux semestriels
+ * que les arrêtés font naître du précédent. Depuis le 1er octobre 1992, la
+ * version le dit (`salaires_comme_le_regime_general`) : la CNAV reprend la
+ * caisse (L. 715-1), et les salaires suivent les coefficients du régime
+ * général.
  */
 function moyenneDesDernieresAnnees(moteur, code, nombre, annees, nominaux, revalorises,
   fractions, anneeLiquidation, moisLiquidation) {

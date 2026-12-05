@@ -242,13 +242,15 @@
 # depuis 2006), cnracl (depuis 1948), sncf (28,44 % de 1992 à 2006, puis
 # T1 + T2 de 2007 à 2018), ratp (2007-2025), ieg (2005-2020), mines
 # (1984-2026), opera_de_paris et comedie_francaise (1992-2026), fspoeie
-# (1983-2026). La ligne de l'État est celle de ses CIVILS : le 1° de l'article
+# (1983-2026), chemins_fer_secondaires (1923-1992, lu dans la fiche de sa
+# cotisation, au niveau haute avant 1955, l'État versant « au moins » 1 %).
+# La ligne de l'État est celle de ses CIVILS : le 1° de l'article
 # L. 61 du code des pensions fixe un second taux pour ses militaires — 126,07 %
 # depuis 2013 —, qui est dans contribution_employeur_militaires.csv.
 #
 # Les régimes à `perimetre_taux: agent_seul` qui restent sans série — marins,
-# CRPCEN, Banque de France, port de Strasbourg, SEITA, chemins de fer
-# secondaires, et le FSPOEIE avant 1983 — gardent la convention d'avant : la
+# CRPCEN, Banque de France, port de Strasbourg, SEITA, et le FSPOEIE avant
+# 1983 — gardent la convention d'avant : la
 # part patronale y est ESTIMÉE par l'effort d'un salarié du privé de la même
 # année, la fiabilité retombe à `estimee`, et le nombre d'années concernées est
 # affiché sous la simulation.
@@ -257,67 +259,137 @@
 # Fichier écrit par scripts/verifier_donnees.py --appliquer : ne pas
 # modifier à la main.
 annee,regime,taux,nature,fiabilite
+1923,chemins_fer_secondaires,0.070000,appelee,haute
+1924,chemins_fer_secondaires,0.070000,appelee,haute
+1925,chemins_fer_secondaires,0.070000,appelee,haute
+1926,chemins_fer_secondaires,0.070000,appelee,haute
+1927,chemins_fer_secondaires,0.070000,appelee,haute
+1928,chemins_fer_secondaires,0.070000,appelee,haute
+1929,chemins_fer_secondaires,0.070000,appelee,haute
+1930,chemins_fer_secondaires,0.075000,appelee,haute
+1931,chemins_fer_secondaires,0.075000,appelee,haute
+1932,chemins_fer_secondaires,0.075000,appelee,haute
+1933,chemins_fer_secondaires,0.080000,appelee,haute
+1934,chemins_fer_secondaires,0.080000,appelee,haute
+1935,chemins_fer_secondaires,0.080000,appelee,haute
+1936,chemins_fer_secondaires,0.080000,appelee,haute
+1937,chemins_fer_secondaires,0.080000,appelee,haute
+1938,chemins_fer_secondaires,0.080000,appelee,haute
+1939,chemins_fer_secondaires,0.080000,appelee,haute
+1940,chemins_fer_secondaires,0.080000,appelee,haute
+1941,chemins_fer_secondaires,0.080000,appelee,haute
+1942,chemins_fer_secondaires,0.080000,appelee,haute
+1943,chemins_fer_secondaires,0.110000,appelee,haute
+1944,chemins_fer_secondaires,0.110000,appelee,haute
+1945,chemins_fer_secondaires,0.110000,appelee,haute
+1946,chemins_fer_secondaires,0.110000,appelee,haute
+1947,chemins_fer_secondaires,0.110000,appelee,haute
+1948,chemins_fer_secondaires,0.110000,appelee,haute
 1948,cnracl,0.120000,appelee,certifiee
+1949,chemins_fer_secondaires,0.110000,appelee,haute
 1949,cnracl,0.120000,appelee,certifiee
+1950,chemins_fer_secondaires,0.110000,appelee,haute
 1950,cnracl,0.120000,appelee,certifiee
+1951,chemins_fer_secondaires,0.110000,appelee,haute
 1951,cnracl,0.180000,appelee,certifiee
+1952,chemins_fer_secondaires,0.110000,appelee,haute
 1952,cnracl,0.180000,appelee,certifiee
+1953,chemins_fer_secondaires,0.110000,appelee,haute
 1953,cnracl,0.180000,appelee,certifiee
+1954,chemins_fer_secondaires,0.110000,appelee,haute
 1954,cnracl,0.180000,appelee,certifiee
+1955,chemins_fer_secondaires,0.290000,appelee,certifiee
 1955,cnracl,0.210000,appelee,certifiee
+1956,chemins_fer_secondaires,0.210000,appelee,certifiee
 1956,cnracl,0.180000,appelee,certifiee
+1957,chemins_fer_secondaires,0.210000,appelee,certifiee
 1957,cnracl,0.180000,appelee,certifiee
+1958,chemins_fer_secondaires,0.210000,appelee,certifiee
 1958,cnracl,0.180000,appelee,certifiee
+1959,chemins_fer_secondaires,0.210000,appelee,certifiee
 1959,cnracl,0.180000,appelee,certifiee
+1960,chemins_fer_secondaires,0.210000,appelee,certifiee
 1960,cnracl,0.180000,appelee,certifiee
+1961,chemins_fer_secondaires,0.210000,appelee,certifiee
 1961,cnracl,0.200000,appelee,certifiee
+1962,chemins_fer_secondaires,0.210000,appelee,certifiee
 1962,cnracl,0.180000,appelee,certifiee
+1963,chemins_fer_secondaires,0.210000,appelee,certifiee
 1963,cnracl,0.180000,appelee,certifiee
+1964,chemins_fer_secondaires,0.210000,appelee,certifiee
 1964,cnracl,0.180000,appelee,certifiee
+1965,chemins_fer_secondaires,0.210000,appelee,certifiee
 1965,cnracl,0.180000,appelee,certifiee
+1966,chemins_fer_secondaires,0.210000,appelee,certifiee
 1966,cnracl,0.180000,appelee,certifiee
+1967,chemins_fer_secondaires,0.210000,appelee,certifiee
 1967,cnracl,0.180000,appelee,certifiee
+1968,chemins_fer_secondaires,0.210000,appelee,certifiee
 1968,cnracl,0.180000,appelee,certifiee
+1969,chemins_fer_secondaires,0.210000,appelee,certifiee
 1969,cnracl,0.180000,appelee,certifiee
+1970,chemins_fer_secondaires,0.210000,appelee,certifiee
 1970,cnracl,0.180000,appelee,certifiee
+1971,chemins_fer_secondaires,0.212000,appelee,certifiee
 1971,cnracl,0.182000,appelee,certifiee
+1972,chemins_fer_secondaires,0.212000,appelee,certifiee
 1972,cnracl,0.182000,appelee,certifiee
+1973,chemins_fer_secondaires,0.212000,appelee,certifiee
 1973,cnracl,0.182000,appelee,certifiee
+1974,chemins_fer_secondaires,0.226000,appelee,certifiee
 1974,cnracl,0.196000,appelee,certifiee
+1975,chemins_fer_secondaires,0.226000,appelee,certifiee
 1975,cnracl,0.196000,appelee,certifiee
+1976,chemins_fer_secondaires,0.226000,appelee,certifiee
 1976,cnracl,0.196000,appelee,certifiee
+1977,chemins_fer_secondaires,0.226000,appelee,certifiee
 1977,cnracl,0.180000,appelee,certifiee
+1978,chemins_fer_secondaires,0.230000,appelee,certifiee
 1978,cnracl,0.180000,appelee,certifiee
+1979,chemins_fer_secondaires,0.230000,appelee,certifiee
 1979,cnracl,0.180000,appelee,certifiee
+1980,chemins_fer_secondaires,0.230000,appelee,certifiee
 1980,cnracl,0.180000,appelee,certifiee
+1981,chemins_fer_secondaires,0.230000,appelee,certifiee
 1981,cnracl,0.130000,appelee,certifiee
+1982,chemins_fer_secondaires,0.230000,appelee,certifiee
 1982,cnracl,0.130000,appelee,certifiee
+1983,chemins_fer_secondaires,0.230000,appelee,certifiee
 1983,cnracl,0.125000,appelee,certifiee
 1983,fspoeie,0.090000,appelee,certifiee
+1984,chemins_fer_secondaires,0.230000,appelee,certifiee
 1984,cnracl,0.102000,appelee,certifiee
 1984,fspoeie,0.090000,appelee,certifiee
 1984,mines,0.077500,appelee,certifiee
+1985,chemins_fer_secondaires,0.230000,appelee,certifiee
 1985,cnracl,0.102000,appelee,certifiee
 1985,fspoeie,0.090000,appelee,certifiee
 1985,mines,0.077500,appelee,certifiee
+1986,chemins_fer_secondaires,0.230000,appelee,certifiee
 1986,cnracl,0.102000,appelee,certifiee
 1986,fspoeie,0.090000,appelee,certifiee
 1986,mines,0.077500,appelee,certifiee
+1987,chemins_fer_secondaires,0.230000,appelee,certifiee
 1987,cnracl,0.152000,appelee,certifiee
 1987,fspoeie,0.090000,appelee,certifiee
 1987,mines,0.077500,appelee,certifiee
+1988,chemins_fer_secondaires,0.230000,appelee,certifiee
 1988,cnracl,0.182000,appelee,certifiee
 1988,fspoeie,0.090000,appelee,certifiee
 1988,mines,0.077500,appelee,certifiee
+1989,chemins_fer_secondaires,0.230000,appelee,certifiee
 1989,cnracl,0.197000,appelee,certifiee
 1989,fspoeie,0.090000,appelee,certifiee
 1989,mines,0.077500,appelee,certifiee
+1990,chemins_fer_secondaires,0.230000,appelee,certifiee
 1990,cnracl,0.197000,appelee,certifiee
 1990,fspoeie,0.090000,appelee,certifiee
 1990,mines,0.077500,appelee,certifiee
+1991,chemins_fer_secondaires,0.230000,appelee,certifiee
 1991,cnracl,0.197000,appelee,certifiee
 1991,fspoeie,0.090000,appelee,certifiee
 1991,mines,0.077500,appelee,certifiee
+1992,chemins_fer_secondaires,0.246000,appelee,certifiee
 1992,cnracl,0.213000,appelee,certifiee
 1992,comedie_francaise,0.088000,appelee,certifiee
 1992,fspoeie,0.103400,appelee,certifiee
@@ -422,6 +494,7 @@ annee,regime,taux,nature,fiabilite
 2006,mines,0.077500,appelee,certifiee
 2006,opera_de_paris,0.088000,appelee,certifiee
 2006,sncf,0.284400,appelee,certifiee
+2007,canssm_personnel,0.330000,appelee,moyenne
 2007,cnracl,0.273000,appelee,certifiee
 2007,comedie_francaise,0.088000,appelee,certifiee
 2007,fonction_publique_etat,0.507400,appelee,certifiee
@@ -431,6 +504,7 @@ annee,regime,taux,nature,fiabilite
 2007,opera_de_paris,0.088000,appelee,certifiee
 2007,ratp,0.179400,appelee,certifiee
 2007,sncf,0.344800,appelee,certifiee
+2008,canssm_personnel,0.500000,appelee,moyenne
 2008,cnracl,0.273000,appelee,certifiee
 2008,comedie_francaise,0.088000,appelee,certifiee
 2008,fonction_publique_etat,0.557100,appelee,certifiee
@@ -440,6 +514,7 @@ annee,regime,taux,nature,fiabilite
 2008,opera_de_paris,0.088000,appelee,certifiee
 2008,ratp,0.180200,appelee,certifiee
 2008,sncf,0.348300,appelee,certifiee
+2009,canssm_personnel,0.601400,appelee,moyenne
 2009,cnracl,0.273000,appelee,certifiee
 2009,comedie_francaise,0.088000,appelee,certifiee
 2009,fonction_publique_etat,0.601400,appelee,certifiee
@@ -449,6 +524,7 @@ annee,regime,taux,nature,fiabilite
 2009,opera_de_paris,0.088000,appelee,certifiee
 2009,ratp,0.181000,appelee,certifiee
 2009,sncf,0.350600,appelee,certifiee
+2010,canssm_personnel,0.500000,appelee,moyenne
 2010,cnracl,0.273000,appelee,certifiee
 2010,comedie_francaise,0.088000,appelee,certifiee
 2010,fonction_publique_etat,0.621400,appelee,certifiee
@@ -458,6 +534,7 @@ annee,regime,taux,nature,fiabilite
 2010,opera_de_paris,0.088000,appelee,certifiee
 2010,ratp,0.179500,appelee,certifiee
 2010,sncf,0.348900,appelee,certifiee
+2011,canssm_personnel,0.500000,appelee,moyenne
 2011,cnracl,0.273000,appelee,certifiee
 2011,comedie_francaise,0.088000,appelee,certifiee
 2011,fonction_publique_etat,0.653900,appelee,certifiee
@@ -467,6 +544,7 @@ annee,regime,taux,nature,fiabilite
 2011,opera_de_paris,0.088000,appelee,certifiee
 2011,ratp,0.180300,appelee,certifiee
 2011,sncf,0.337200,appelee,certifiee
+2012,canssm_personnel,0.500000,appelee,moyenne
 2012,cnracl,0.273000,appelee,certifiee
 2012,comedie_francaise,0.088000,appelee,certifiee
 2012,fonction_publique_etat,0.685900,appelee,certifiee
@@ -476,6 +554,7 @@ annee,regime,taux,nature,fiabilite
 2012,opera_de_paris,0.088000,appelee,certifiee
 2012,ratp,0.180100,appelee,certifiee
 2012,sncf,0.341700,appelee,haute
+2013,canssm_personnel,0.500000,appelee,moyenne
 2013,cnracl,0.288500,appelee,certifiee
 2013,comedie_francaise,0.088000,appelee,certifiee
 2013,fonction_publique_etat,0.742800,appelee,certifiee
@@ -485,6 +564,7 @@ annee,regime,taux,nature,fiabilite
 2013,opera_de_paris,0.088000,appelee,certifiee
 2013,ratp,0.180600,appelee,certifiee
 2013,sncf,0.345400,appelee,haute
+2014,canssm_personnel,0.500000,appelee,moyenne
 2014,cnracl,0.304000,appelee,certifiee
 2014,comedie_francaise,0.089500,appelee,certifiee
 2014,fonction_publique_etat,0.742800,appelee,certifiee
@@ -494,6 +574,7 @@ annee,regime,taux,nature,fiabilite
 2014,opera_de_paris,0.089500,appelee,certifiee
 2014,ratp,0.183900,appelee,certifiee
 2014,sncf,0.351800,appelee,haute
+2015,canssm_personnel,0.500000,appelee,moyenne
 2015,cnracl,0.305000,appelee,certifiee
 2015,comedie_francaise,0.090000,appelee,certifiee
 2015,fonction_publique_etat,0.742800,appelee,certifiee
@@ -503,6 +584,7 @@ annee,regime,taux,nature,fiabilite
 2015,opera_de_paris,0.090000,appelee,certifiee
 2015,ratp,0.185600,appelee,certifiee
 2015,sncf,0.351400,appelee,haute
+2016,canssm_personnel,0.500000,appelee,moyenne
 2016,cnracl,0.306000,appelee,certifiee
 2016,comedie_francaise,0.090500,appelee,certifiee
 2016,fonction_publique_etat,0.742800,appelee,certifiee
@@ -512,6 +594,7 @@ annee,regime,taux,nature,fiabilite
 2016,opera_de_paris,0.090500,appelee,certifiee
 2016,ratp,0.190000,appelee,certifiee
 2016,sncf,0.355400,appelee,haute
+2017,canssm_personnel,0.500000,appelee,moyenne
 2017,cnracl,0.306500,appelee,certifiee
 2017,comedie_francaise,0.092000,appelee,certifiee
 2017,fonction_publique_etat,0.742800,appelee,certifiee
@@ -521,6 +604,7 @@ annee,regime,taux,nature,fiabilite
 2017,opera_de_paris,0.092000,appelee,certifiee
 2017,ratp,0.190600,appelee,certifiee
 2017,sncf,0.353700,appelee,haute
+2018,canssm_personnel,0.500000,appelee,moyenne
 2018,cnracl,0.306500,appelee,certifiee
 2018,comedie_francaise,0.092500,appelee,certifiee
 2018,fonction_publique_etat,0.742800,appelee,certifiee
@@ -530,6 +614,7 @@ annee,regime,taux,nature,fiabilite
 2018,opera_de_paris,0.092500,appelee,certifiee
 2018,ratp,0.192900,appelee,certifiee
 2018,sncf,0.371000,appelee,haute
+2019,canssm_personnel,0.500000,appelee,moyenne
 2019,cnracl,0.306500,appelee,certifiee
 2019,comedie_francaise,0.093000,appelee,certifiee
 2019,fonction_publique_etat,0.742800,appelee,certifiee
@@ -538,6 +623,7 @@ annee,regime,taux,nature,fiabilite
 2019,mines,0.077500,appelee,certifiee
 2019,opera_de_paris,0.093000,appelee,certifiee
 2019,ratp,0.191800,appelee,certifiee
+2020,canssm_personnel,0.500000,appelee,moyenne
 2020,cnracl,0.306500,appelee,certifiee
 2020,comedie_francaise,0.093500,appelee,certifiee
 2020,fonction_publique_etat,0.742800,appelee,certifiee
@@ -546,6 +632,7 @@ annee,regime,taux,nature,fiabilite
 2020,mines,0.077500,appelee,certifiee
 2020,opera_de_paris,0.093500,appelee,certifiee
 2020,ratp,0.188400,appelee,certifiee
+2021,canssm_personnel,0.500000,appelee,moyenne
 2021,cnracl,0.306500,appelee,certifiee
 2021,comedie_francaise,0.093500,appelee,certifiee
 2021,fonction_publique_etat,0.742800,appelee,certifiee
@@ -553,6 +640,7 @@ annee,regime,taux,nature,fiabilite
 2021,mines,0.077500,appelee,certifiee
 2021,opera_de_paris,0.093500,appelee,certifiee
 2021,ratp,0.191300,appelee,certifiee
+2022,canssm_personnel,0.500000,appelee,moyenne
 2022,cnracl,0.306500,appelee,certifiee
 2022,comedie_francaise,0.093500,appelee,certifiee
 2022,fonction_publique_etat,0.742800,appelee,certifiee
@@ -560,6 +648,7 @@ annee,regime,taux,nature,fiabilite
 2022,mines,0.077500,appelee,certifiee
 2022,opera_de_paris,0.093500,appelee,certifiee
 2022,ratp,0.191900,appelee,certifiee
+2023,canssm_personnel,0.500000,appelee,moyenne
 2023,cnracl,0.306500,appelee,certifiee
 2023,comedie_francaise,0.093500,appelee,certifiee
 2023,fonction_publique_etat,0.742800,appelee,certifiee
@@ -567,6 +656,7 @@ annee,regime,taux,nature,fiabilite
 2023,mines,0.077500,appelee,certifiee
 2023,opera_de_paris,0.093500,appelee,certifiee
 2023,ratp,0.190200,appelee,certifiee
+2024,canssm_personnel,0.500000,appelee,moyenne
 2024,cnracl,0.316500,appelee,certifiee
 2024,comedie_francaise,0.094700,appelee,certifiee
 2024,fonction_publique_etat,0.742800,appelee,certifiee
@@ -574,6 +664,7 @@ annee,regime,taux,nature,fiabilite
 2024,mines,0.077500,appelee,certifiee
 2024,opera_de_paris,0.094700,appelee,certifiee
 2024,ratp,0.194300,appelee,certifiee
+2025,canssm_personnel,0.500000,appelee,moyenne
 2025,cnracl,0.346500,appelee,certifiee
 2025,comedie_francaise,0.094700,appelee,certifiee
 2025,fonction_publique_etat,0.782800,appelee,certifiee
@@ -581,6 +672,7 @@ annee,regime,taux,nature,fiabilite
 2025,mines,0.077500,appelee,certifiee
 2025,opera_de_paris,0.094700,appelee,certifiee
 2025,ratp,0.191300,appelee,certifiee
+2026,canssm_personnel,0.500000,appelee,moyenne
 2026,cnracl,0.376500,appelee,certifiee
 2026,comedie_francaise,0.095600,appelee,certifiee
 2026,fonction_publique_etat,0.822800,appelee,certifiee
@@ -589,23 +681,3 @@ annee,regime,taux,nature,fiabilite
 2026,opera_de_paris,0.095600,appelee,certifiee
 2027,cnracl,0.406500,appelee,certifiee
 2028,cnracl,0.436500,appelee,certifiee
-2007,canssm_personnel,0.330000,appelee,moyenne
-2008,canssm_personnel,0.500000,appelee,moyenne
-2009,canssm_personnel,0.601400,appelee,moyenne
-2010,canssm_personnel,0.500000,appelee,moyenne
-2011,canssm_personnel,0.500000,appelee,moyenne
-2012,canssm_personnel,0.500000,appelee,moyenne
-2013,canssm_personnel,0.500000,appelee,moyenne
-2014,canssm_personnel,0.500000,appelee,moyenne
-2015,canssm_personnel,0.500000,appelee,moyenne
-2016,canssm_personnel,0.500000,appelee,moyenne
-2017,canssm_personnel,0.500000,appelee,moyenne
-2018,canssm_personnel,0.500000,appelee,moyenne
-2019,canssm_personnel,0.500000,appelee,moyenne
-2020,canssm_personnel,0.500000,appelee,moyenne
-2021,canssm_personnel,0.500000,appelee,moyenne
-2022,canssm_personnel,0.500000,appelee,moyenne
-2023,canssm_personnel,0.500000,appelee,moyenne
-2024,canssm_personnel,0.500000,appelee,moyenne
-2025,canssm_personnel,0.500000,appelee,moyenne
-2026,canssm_personnel,0.500000,appelee,moyenne

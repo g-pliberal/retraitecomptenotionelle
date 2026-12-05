@@ -766,6 +766,12 @@ def test_journal_de_certification_decrit_les_series_certifiees():
             "legislation/contribution_employeur_public.csv",
         "employeur_public_fspoeie_avant_2000":
             "legislation/contribution_employeur_public.csv",
+        # Les chemins de fer secondaires, tirés de la fiche de leur cotisation
+        # (action 191) : l'État « au moins » 1 % avant 1955, au niveau haute.
+        "employeur_public_chemins_fer_secondaires":
+            "legislation/contribution_employeur_public.csv",
+        "employeur_public_chemins_fer_secondaires_avant_1955":
+            "legislation/contribution_employeur_public.csv",
         # Le second taux de l'État, celui de ses militaires : un fichier à part,
         # lu dans les décrets qui le fixent.
         "employeur_public_etat_militaires":
@@ -2950,12 +2956,13 @@ def employeurs() -> ContributionsEmployeurPubliques:
 
 
 def test_les_regimes_publies_sont_charges(employeurs):
-    """Trois régimes hier, dix aujourd'hui : cinq sont venus du Journal
+    """Trois régimes hier, onze aujourd'hui : cinq sont venus du Journal
     officiel, le FSPOEIE du jaune pensions, le personnel de la CANSSM des
-    articles 99 et 104 du décret n° 46-2769 (le 2 décembre 2026)."""
+    articles 99 et 104 du décret n° 46-2769 (le 2 décembre 2026), les chemins
+    de fer secondaires de la fiche de leur cotisation (le 5 décembre 2026)."""
     assert employeurs.regimes == (
-        "canssm_personnel", "cnracl", "comedie_francaise", "fonction_publique_etat", "fspoeie", "ieg",
-        "mines", "opera_de_paris", "ratp", "sncf",
+        "canssm_personnel", "chemins_fer_secondaires", "cnracl", "comedie_francaise",
+        "fonction_publique_etat", "fspoeie", "ieg", "mines", "opera_de_paris", "ratp", "sncf",
     )
 
 

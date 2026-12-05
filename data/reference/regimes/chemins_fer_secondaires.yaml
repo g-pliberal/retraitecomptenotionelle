@@ -270,7 +270,8 @@ cotisation:
   # (taux_cotisation_annuels.csv). Les dates au jour sont dans la fiche
   # cotisation_chemins_fer_secondaires, version par version. Le taux est la seule
   # retenue de l'agent ; l'exploitant, les collectivités concédantes et l'État sont
-  # proposés pour legislation/contribution_employeur_public.csv (LISEZ-MOI).
+  # dans legislation/contribution_employeur_public.csv, que scripts/verifier_donnees.py
+  # tire de la fiche.
   - du: 1923-01-01
     au: 1929-01-01
     assiette: deplafonnee

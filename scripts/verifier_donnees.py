@@ -5765,6 +5765,63 @@ def source_employeur_fspoeie_avant_2000() -> dict[tuple, float]:
     return _employeur_du_journal_officiel("fspoeie")
 
 
+def _employeurs_des_chemins_de_fer_secondaires(depuis: int, jusqu: int) -> dict[tuple, float]:
+    """La part des employeurs de la caisse autonome mutuelle des chemins de fer
+    secondaires au 1er janvier de chaque année : la somme de ce que versent
+    l'exploitant (majoration de 1970 comprise), les collectivités concédantes et
+    l'État, lue dans la version de la fiche `cotisation_chemins_fer_secondaires`
+    en vigueur ce jour-là (ses bornes sont au jour du versement du salaire). La
+    même assiette que la retenue de l'agent, plafonnée jusqu'en 1942."""
+    import yaml
+
+    fiche = yaml.safe_load((REFERENCE / "regles" / "cotisation_chemins_fer_secondaires.yaml")
+                           .read_text(encoding="utf-8"))
+    serie = {}
+    for annee in range(depuis, jusqu + 1):
+        jour = date(annee, 1, 1)
+        for version in fiche["versions"]:
+            debut, fin = version["bornes"]["revenu.annee"]
+            if (debut is None or debut <= jour) and (fin is None or jour < fin):
+                break
+        else:
+            continue
+        parametres = version["contenu"].get("parametres") or {}
+        if "taux_exploitant" not in parametres:
+            continue
+        taux = somme_ordonnee([
+            parametres["taux_exploitant"], parametres.get("majoration_exploitant", 0.0),
+            parametres.get("taux_collectivites_concedantes",
+                           parametres.get("taux_autorites_concedantes", 0.0)),
+            parametres.get("taux_etat", parametres.get("taux_etat_au_moins", 0.0))])
+        serie[(str(annee), "chemins_fer_secondaires")] = round(taux, 6)
+    return serie
+
+
+def source_employeur_chemins_fer_secondaires_avant_1955() -> dict[tuple, float]:
+    """L'exploitant et l'État, 1923-1954 : les taux de l'article 7 de la loi du
+    22 juillet 1922 (6 %, 6,5 % en 1930, 7 % en 1933), majorés de 3 points depuis
+    le 28 décembre 1942 (loi du 18 novembre 1942, article 6, puis ordonnance du
+    29 novembre 1944, article 8) ; l'État verse « au moins » 1 % (article 8), que
+    la série prend pour ce qu'il est, un plancher : d'où son niveau `haute`, et
+    non `certifiee`."""
+    return _employeurs_des_chemins_de_fer_secondaires(1923, 1954)
+
+
+def source_employeur_chemins_fer_secondaires() -> dict[tuple, float]:
+    """L'exploitant, les collectivités concédantes et l'État, 1955-2012 : au
+    1er janvier 1955, le décret n° 54-953 (13 %, 8 % et 8 %) ; depuis le 5 avril
+    1955, la loi n° 55-359, article 49 (11 %, 2 % et 8 %) ; 0,20 point de plus
+    pour l'exploitant depuis le 1er août 1970 (décret n° 70-685) ; 12,60 % en 1974
+    (décret n° 74-171), 13 % en 1977 (décret n° 77-171), 14,60 % depuis le
+    1er février 1991 (décret n° 91-227), 2 % et 8 % des collectivités et de
+    l'État au décret n° 91-613 (article 12). Jusqu'en 1992 : depuis le 1er
+    octobre 1992, l'État verse la différence entre les dépenses et les recettes
+    de la caisse (D. 715-4), non plus 8 % des salaires, et L. 715-1 ne nomme
+    plus les collectivités ; la série s'arrête là, et le modèle prolonge le
+    dernier taux au niveau `estimee`."""
+    return _employeurs_des_chemins_de_fer_secondaires(1955, 1992)
+
+
 def source_employeur_sncf() -> dict[tuple, float]:
     """Contribution employeur de la SNCF, T1 + T2, 2007-2018.
 
@@ -11685,6 +11742,36 @@ CERTIFICATIONS = (
         colonne="taux",
         source=source_employeur_comedie_francaise,
         origine="DILA, base LEGI, décret n° 91-613 du 28 juin 1991, article 7 II",
+        decimales=6,
+        tolerance=5e-7,
+        gabarit={"nature": "appelee"},
+    ),
+    # -- les chemins de fer secondaires, tirés de la fiche de leur cotisation --
+    # Les textes de financement de la caisse autonome mutuelle, lus au Journal
+    # officiel et dans LEGI version par version (action 191).
+    Certification(
+        nom="employeur_public_chemins_fer_secondaires_avant_1955",
+        chemin=REFERENCE / "legislation" / "contribution_employeur_public.csv",
+        cles=("annee", "regime"),
+        colonne="taux",
+        source=source_employeur_chemins_fer_secondaires_avant_1955,
+        origine="fiche cotisation_chemins_fer_secondaires : loi du 22 juillet 1922, "
+                "article 7, loi du 18 novembre 1942, article 6, ordonnance du "
+                "29 novembre 1944, article 8 (l'État « au moins » 1 %)",
+        decimales=6,
+        tolerance=5e-7,
+        gabarit={"nature": "appelee"},
+        niveau="haute",
+    ),
+    Certification(
+        nom="employeur_public_chemins_fer_secondaires",
+        chemin=REFERENCE / "legislation" / "contribution_employeur_public.csv",
+        cles=("annee", "regime"),
+        colonne="taux",
+        source=source_employeur_chemins_fer_secondaires,
+        origine="fiche cotisation_chemins_fer_secondaires : décret n° 54-953, loi "
+                "n° 55-359, article 49, décrets n° 70-685, n° 74-171, n° 77-171 et "
+                "n° 91-227, n° 91-613, article 12",
         decimales=6,
         tolerance=5e-7,
         gabarit={"nature": "appelee"},
