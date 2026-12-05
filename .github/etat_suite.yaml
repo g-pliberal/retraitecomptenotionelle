@@ -1,12 +1,12 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: rouge
-sources: 16cf5531fae3acb2009fe60ef05b8573345d63b2
-date: 2026-12-05T02:25:33Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47465425635
+sources: f83d609a5ffd20b3814c2f1688db50ab55e9fc6d
+date: 2026-12-05T02:46:23Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47467328409
 echecs:
-  - "FAILED tests/test_jumeaux.py::test_les_fonctions_gardees_des_deux_cotes_sont_declarees_et_tenues - AssertionError: src/retraite_notionnelle/donnees/regimes.py : _selon_le_debut est écrite des deux côtés, et la liste ne la déclare pas"
   - "FAILED tests/test_verification.py::test_journal_de_certification_est_lisible - AssertionError: valeurs_point_cprn_section_b_certifiee"
+  - "FAILED tests/test_jumeaux.py::test_les_fonctions_gardees_des_deux_cotes_sont_declarees_et_tenues - AssertionError: src/retraite_notionnelle/donnees/regimes.py : _selon_le_debut est écrite des deux côtés, et la liste ne la déclare pas"
   - "FAILED tests/test_web_revues.py::test_droits_non_cotises_disent_ce_que_le_moteur_sert - assert 6 == 5"
 presomptions: rouge
 presomptions_echecs:
@@ -14,13 +14,13 @@ presomptions_echecs:
   - "FAILED tests/test_cprn_section_b.py::test_le_notaire_recoit_la_pension_de_ses_points_b[24.0-430] - assert 7641.530000000001 == 7656.339166666667 ± 0.005"
   - "FAILED tests/test_cprn_section_b.py::test_le_notaire_recoit_la_pension_de_ses_points_b[22.0-285] - assert 5064.735000000001 == 5079.544166666667 ± 0.005"
 durees:
-  fabrique: 480
-  suite: 561
-  tranche_1: 561
-  tranche_2: 319
-  tranche_3: 526
-  tranche_4: 466
-  garde: 257
+  fabrique: 570
+  suite: 538
+  tranche_1: 531
+  tranche_2: 538
+  tranche_3: 520
+  tranche_4: 462
+  garde: 351
 bouge:
   temoins: 988 sur 1011
-  plus_grand_ecart: "statut_sage_femme_1925, scénario 2 : 2 691 € → 1 167 € par an (−56,63 %)"
+  plus_grand_ecart: "statut_salarie_polynesie_1925, scénario 4 : 2 429 € → 450 € par an (−81,48 %)"
