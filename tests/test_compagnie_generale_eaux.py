@@ -331,3 +331,34 @@ def test_avant_1991_la_rente_prend_la_majoration_avant_le_regime_general(s, plaf
     avec = _une_mere(s, 1925, lignes, ["1950-01", "1952-01"])
     assert avec[REGIME] / sans[REGIME] == pytest.approx(136 / 120, rel=1e-9)
     assert avec["regime_general"] == pytest.approx(sans["regime_general"], rel=1e-12)
+
+
+
+def _rente_a_64_ans(s, plafonds, annee_naissance):
+    """La rente d'un agent de 1988 à 1990, puis salarié du privé, parti à
+    64 ans en avril de l'année de ses 64 ans."""
+    lignes = _annees(STATUT, 1988, 1990, plafonds) + [
+        (a, PRIVE, 30000.0) for a in range(1991, annee_naissance + 64)]
+    return _pensions(s, annee_naissance, lignes, age=64.0)[REGIME].montant
+
+
+@pytest.mark.parametrize("naissance", [1963, 1970])
+def test_au_dela_de_la_derniere_revalorisation_parue_la_rente_suit_les_prix(
+        s, plafonds, naissance):
+    """Au-delà de la dernière revalorisation parue (1er janvier 2026), le
+    modèle projette les pensions par les prix (`commeLesPensions`) : la rente
+    d'un agent parti à 64 ans en avril vaut celle d'un agent né un an plus
+    tôt, portée par les prix de l'année. Avril 2027 contre avril 2026 tient
+    l'ancre de la prolongation ; avant la correction, la rente restait figée
+    à son niveau de 2026."""
+    plus_tot = _rente_a_64_ans(s, plafonds, naissance - 1)
+    prix = s.macro.coefficient_prix(naissance + 63, naissance + 64)
+    assert prix > 1.0
+    assert _rente_a_64_ans(s, plafonds, naissance) == pytest.approx(plus_tot * prix, rel=1e-9)
+
+
+def test_la_rente_liquidee_en_2020_prend_la_tranche_basse_de_2020(s, plafonds):
+    """La rente, moins de 2 000 € par mois, prend 1 % au 1er janvier 2020, non
+    0,3 % (loi n° 2019-1446, art. 81) : avril 2020 contre avril 2019."""
+    assert _rente_a_64_ans(s, plafonds, 1956) == pytest.approx(
+        _rente_a_64_ans(s, plafonds, 1955) * 1.01, rel=1e-9)

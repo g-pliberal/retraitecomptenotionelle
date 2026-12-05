@@ -56,8 +56,9 @@ export const FORFAITS_REVALORISES_COMME_LES_PENSIONS = new Set([
  * Le forfait d'un régime forfaitaire à l'année de liquidation : par les prix,
  * sauf `FORFAITS_REVALORISES_COMME_LES_PENSIONS`, que les coefficients de
  * L. 161-23-1 portent de leur millésime au mois de la date d'effet, celui-ci
- * compris ; avant leur millésime, par les prix encore. La revalorisation de 2020 par tranche lit la rente seule : le
- * complément de l'Arrco et de l'Agirc n'est pas modélisé.
+ * compris, et les prix au-delà de la dernière revalorisation parue
+ * (`commeLesPensions`) ; avant leur millésime, par les prix encore. La
+ * revalorisation de 2020 par tranche lit la rente seule : le complément de l'Arrco et de l'Agirc n'est pas modélisé.
  */
 export function forfaitALaLiquidation(moteur, code, periode, carriere, anneeLiquidation,
   noterFiabilite) {
@@ -65,9 +66,8 @@ export function forfaitALaLiquidation(moteur, code, periode, carriere, anneeLiqu
   const effet = carriere.dateLiquidation;
   if (FORFAITS_REVALORISES_COMME_LES_PENSIONS.has(code) && effet.annee >= millesime
       && effet.annee === anneeLiquidation) {
-    const [coefficient, fiabilite] = moteur.revalorisationsPensions.generale(
-      dateIso(millesime, 1, 1), dateIso(effet.annee, effet.mois, 1), false,
-      periode.pension_forfaitaire_annuelle / MOIS_PAR_AN);
+    const [coefficient, fiabilite] = commeLesPensions(moteur, millesime, effet.annee,
+      effet.mois, periode.pension_forfaitaire_annuelle / MOIS_PAR_AN);
     noterFiabilite(fiabilite);
     return periode.pension_forfaitaire_annuelle * coefficient;
   }
@@ -80,10 +80,12 @@ export function forfaitALaLiquidation(moteur, code, periode, carriere, anneeLiqu
  * 1er janvier de `millesime`, jusqu'au mois `mois` de `annee`, et sa
  * fiabilité ; au-delà de la dernière revalorisation parue, les prix, comme
  * le modèle projette les pensions (voir aussi `MinimumGaranti`, `regimes.js`).
+ * `mensuel2019`, la pension mensuelle que lit la revalorisation de 2020 par
+ * tranche ; infinie par défaut, la tranche haute.
  */
-export function commeLesPensions(moteur, millesime, annee, mois = 1) {
+export function commeLesPensions(moteur, millesime, annee, mois = 1, mensuel2019 = Infinity) {
   let [coefficient, fiabilite] = moteur.revalorisationsPensions.generale(
-    dateIso(millesime, 1, 1), dateIso(annee, mois, 1), false, Infinity);
+    dateIso(millesime, 1, 1), dateIso(annee, mois, 1), false, mensuel2019);
   const generales = moteur.revalorisationsPensions.generales;
   const derniere = generales.length
     ? Number(generales[generales.length - 1].date_effet.slice(0, 4)) : millesime;
