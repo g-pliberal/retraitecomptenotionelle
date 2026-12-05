@@ -649,6 +649,11 @@ versions:
       regime_additionnel:
         depuis: '2005-09-01'
         anciennete_ans: 15
+        fraction:
+        - {admis_depuis: '2005-09-01', taux: 0.05}
+        - {admis_depuis: '2006-01-01', taux: 0.07}
+        - {admis_depuis: '2010-09-01', taux: 0.08}
+        - {admis_depuis: '2013-02-21', services_depuis: '2005-09-01', services_recents: 0.08, services_d_avant: 0.02, ouverts_avant: 0.08}
       dispenses_d_age:
         cas: [incapacite_permanente, trois_enfants, conjoint_infirme_de_la_femme]
         incapacite_sans_duree_de_services: true
@@ -909,6 +914,11 @@ versions:
       regime_additionnel:
         depuis: '2005-09-01'
         anciennete_ans: 15
+        fraction:
+        - {admis_depuis: '2005-09-01', taux: 0.05}
+        - {admis_depuis: '2006-01-01', taux: 0.07}
+        - {admis_depuis: '2010-09-01', taux: 0.08}
+        - {admis_depuis: '2013-02-21', services_depuis: '2005-09-01', services_recents: 0.08, services_d_avant: 0.02, ouverts_avant: 0.08}
       dispenses_d_age:
         cas: [incapacite_permanente, trois_enfants, conjoint_infirme]
         incapacite_sans_duree_de_services: true
@@ -1117,6 +1127,11 @@ versions:
       regime_additionnel:
         depuis: '2005-09-01'
         anciennete_ans: 15
+        fraction:
+        - {admis_depuis: '2005-09-01', taux: 0.05}
+        - {admis_depuis: '2006-01-01', taux: 0.07}
+        - {admis_depuis: '2010-09-01', taux: 0.08}
+        - {admis_depuis: '2013-02-21', services_depuis: '2005-09-01', services_recents: 0.08, services_d_avant: 0.02, ouverts_avant: 0.08}
       dispenses_d_age:
         cas: [incapacite_permanente, trois_enfants, conjoint_infirme]
         incapacite_sans_duree_de_services: true
@@ -1326,6 +1341,11 @@ versions:
       regime_additionnel:
         depuis: '2005-09-01'
         anciennete_ans: 15
+        fraction:
+        - {admis_depuis: '2005-09-01', taux: 0.05}
+        - {admis_depuis: '2006-01-01', taux: 0.07}
+        - {admis_depuis: '2010-09-01', taux: 0.08}
+        - {admis_depuis: '2013-02-21', services_depuis: '2005-09-01', services_recents: 0.08, services_d_avant: 0.02, ouverts_avant: 0.08}
       dispenses_d_age:
         cas: [incapacite_permanente, trois_enfants, conjoint_infirme]
         incapacite_sans_duree_de_services: true
@@ -1447,6 +1467,11 @@ versions:
       regime_additionnel:
         depuis: '2005-09-01'
         anciennete_ans: 15
+        fraction:
+        - {admis_depuis: '2005-09-01', taux: 0.05}
+        - {admis_depuis: '2006-01-01', taux: 0.07}
+        - {admis_depuis: '2010-09-01', taux: 0.08}
+        - {admis_depuis: '2013-02-21', services_depuis: '2005-09-01', services_recents: 0.08, services_d_avant: 0.02, ouverts_avant: 0.08}
       dispenses_d_age:
         cas: [incapacite_permanente, trois_enfants, conjoint_infirme]
         incapacite_sans_duree_de_services: true
@@ -1777,8 +1802,10 @@ textes_a_rattacher:
     (décret n° 2005-1233, article 6, puis R. 914-139) est lue depuis le 4 décembre 2026 :
     la pension part avec l'avantage du maître de quinze ans de services
   change: >-
-    le montant de la pension du régime additionnel, une fraction des avantages perçus,
-    que le dépôt approche par des points
+    lu le 5 décembre 2026 (décret n° 2005-1233, article 7, et arrêté du 28 juillet 2006,
+    article 2) : la pension additionnelle est la fraction (`regime_additionnel.fraction`)
+    de l'avantage servi, ou des pensions proratisées par les services ; restent le
+    capital sous 300 euros (arrêté, article 3) et le capital des cotisations
 - reference: >-
     lettre ministérielle du 12 juillet 1994 (diffusion d'instructions ministérielles
     n° 8/94 du 8 août 1994), citée par la diffusion n° 2005/8 du 23 mai 2005

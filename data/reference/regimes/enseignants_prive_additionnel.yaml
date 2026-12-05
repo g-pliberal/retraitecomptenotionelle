@@ -55,13 +55,14 @@ liquidation:
       depuis le décret n° 2013-145 « 8 % pondéré […] du rapport entre la
       durée des services effectués après le 31 août 2005 et la durée
       totale des services » plus « 2 % pondéré » de la part antérieure
-      (LEGIARTI000027090124). Le moteur ne sait pas asseoir un régime sur
-      les pensions des autres : la fiche convertit les cotisations par le
-      rendement de `rendements_points.csv` — 8 % de 70 % de remplacement
-      font 5,6 % du salaire pour 3 % cotisés sur toute une carrière, 4,5
-      centimes de rente par euro ; pour les départs d'ici 2035, où la
-      fraction porte sur une carrière entière quand les cotisations n'ont
-      couru que depuis 2005, le rendement est près du double. Niveau
+      (LEGIARTI000027090124, puis R. 914-140). Depuis le 5 décembre 2026, le
+      moteur la calcule ainsi (`retrep.pensionAdditionnelle`) : la fraction
+      de l'avantage temporaire servi au maître qui y est admis, celle de ses
+      pensions de base et complémentaires proratisées par ses services s'il
+      part directement (arrêté du 28 juillet 2006, article 2), la fraction
+      lue dans la fiche `retrep_avantages_temporaires`. Les points de
+      `rendements_points.csv` ne servent plus qu'au maître sans l'ancienneté,
+      dont le capital égal aux cotisations reste approché. Niveau
       `estimee`. ASSIETTE : « les éléments de rémunération perçus de
       l'État » (art. 2, LEGIARTI000006436188), sans plafond. Les droits
       sont liquidés avec la pension de base, sans décote propre : la

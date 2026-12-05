@@ -80,6 +80,7 @@ import {
   periodeDeLiquidation, ageLegalDeLAssure, dateDEffet, partsDeLaMajoration,
 } from "./commun.js";
 import { AnneeCarriere } from "../carriere.js";
+import { DateMois } from "../calendrier.js";
 import * as liquidation from "./liquidation.js";
 import * as compter from "./compter.js";
 import * as liquider from "./liquider.js";
@@ -149,6 +150,130 @@ export function departDeLAdditionnel(moteur, carriere, avantage) {
   }
   const age = carriere.ageDeService([...STATUTS_DU_MAITRE], Number(regle.anciennete_ans));
   return age !== null && age <= carriere.age_liquidation + EPSILON ? avantage.debut : null;
+}
+
+/**
+ * Les pensions dont le maître parti sans avantage reçoit la fraction : celles
+ * « du régime général de la sécurité sociale, du régime des assurances
+ * sociales agricoles ainsi que des régimes de retraite complémentaire
+ * obligatoires » (R. 914-140) ; les complémentaires que le modèle sert au
+ * salarié.
+ */
+const REGIMES_DE_LA_FRACTION = new Set([...REGIMES_DE_L_AVANTAGE, "msa_salaries"]);
+
+/** Vrai pendant le chiffrage de l'additionnel : ses liquidations d'essai le
+ * calculent par ses points, sans boucler. */
+let enCalculDeLAdditionnel = false;
+
+/**
+ * La pension du régime additionnel, en euros par an à sa date d'effet : « une
+ * fraction des sommes perçues au titre des pensions de vieillesse […] ou des
+ * avantages temporaires de retraite servis par l'Etat » (décret
+ * n° 2005-1233, article 7, puis R. 914-140). Au maître admis à l'avantage,
+ * la fraction « du montant des avantages temporaires de retraite servis par
+ * l'Etat » ; à celui qui part directement au régime général, celle de ses
+ * pensions « proratisées à raison des périodes de services » de maître
+ * (arrêté du 28 juillet 2006, article 2), sur sa durée d'assurance. La
+ * fraction suit la date d'admission (`fraction` de `regime_additionnel`).
+ * null quand la version ne la dit pas, avant le 1er septembre 2005, sans
+ * l'ancienneté de R. 914-138 (le capital des cotisations, que les points
+ * approchent) ou dans la liquidation qui chiffre l'avantage lui-même.
+ */
+export function pensionAdditionnelle(moteur, carriere) {
+  if (enCalculDeLAdditionnel || carriere.age_liquidation === null
+      || carriere.age_liquidation === undefined) {
+    return null;
+  }
+  const regle = version(moteur, carriere)?.parametres?.regime_additionnel;
+  const jour = dateDEffet(carriere);
+  if (regle?.fraction === undefined || jour === null || jour < String(regle.depuis)) {
+    return null;
+  }
+  const age = carriere.ageDeService([...STATUTS_DU_MAITRE], Number(regle.anciennete_ans));
+  if (age === null || age > carriere.age_liquidation + EPSILON) {
+    return null;
+  }
+  enCalculDeLAdditionnel = true;
+  try {
+    const [taux, libelle] = fractionDeLAdditionnel(moteur, carriere, regle, jour);
+    const avantage = examiner(moteur, carriere);
+    if (avantage !== null) {
+      const { montant } = chiffrer(moteur, carriere, avantage);
+      return {
+        montant: taux * montant,
+        detail: `${libelle} de l'avantage temporaire servi ${montant.toFixed(2)} € `
+          + "(R. 914-140 ; arrêté du 28 juillet 2006, article 2)",
+      };
+    }
+    const contexte = new liquidation.Contexte(moteur, []);
+    const liquidee = liquidation.liquider(liquidation.demandeDeDepart(carriere),
+      new liquidation.Etat(carriere), contexte);
+    let pensions = 0.0;
+    for (const pension of liquidee.regimes) {
+      if (REGIMES_DE_LA_FRACTION.has(pension.regime)) {
+        pensions += pension.montant;
+      }
+    }
+    // Quatre trimestres par année de services.
+    const services = 4 * carriere.dureeDeService([...STATUTS_DU_MAITRE], carriere.anneeLiquidation);
+    const trimestres = carriere.trimestresActuels;
+    const prorata = trimestres > 0 ? Math.min(1.0, services / trimestres) : 0.0;
+    return {
+      montant: taux * pensions * prorata,
+      detail: `${libelle} des pensions ${pensions.toFixed(2)} €`
+        + (prorata < 1.0 - EPSILON
+          ? ` × ${services.toFixed(2)} trimestres de services sur ${trimestres}` : "")
+        + " (R. 914-140 ; arrêté du 28 juillet 2006, article 2)",
+    };
+  } finally {
+    enCalculDeLAdditionnel = false;
+  }
+}
+
+/**
+ * La fraction de l'admission et son libellé : la dernière ligne de `fraction`
+ * dont la date `admis_depuis` est passée ; pondérée, depuis le décret
+ * n° 2013-145, par la part des services effectués depuis le 1er septembre
+ * 2005 et celle d'avant, « déterminées dans les mêmes conditions que
+ * l'ancienneté », sauf pour qui remplissait avant cette date les conditions
+ * d'ouverture des droits de la loi n° 2005-5, article 3, II : l'ancienneté et
+ * l'âge de l'article L. 161-17-2, lus sans l'admission, que la dérogation
+ * suppose encore à venir.
+ */
+function fractionDeLAdditionnel(moteur, carriere, regle, jour) {
+  let ligne = null;
+  for (const candidate of regle.fraction) {
+    if (String(candidate.admis_depuis) <= jour) {
+      ligne = candidate;
+    }
+  }
+  if (ligne.taux !== undefined) {
+    return [Number(ligne.taux), `${(100 * Number(ligne.taux)).toFixed(0)} %`];
+  }
+  const statuts = [...STATUTS_DU_MAITRE];
+  const bascule = String(ligne.admis_depuis);
+  const legal = ageLegalDeLAssure(moteur, carriere);
+  const desServices = carriere.dateDeService(statuts, Number(regle.anciennete_ans));
+  if (legal !== null && desServices !== null) {
+    const ouverture = carriere.dateDeLAge(legal[0]);
+    const remplies = desServices.plusMois(1).rang > ouverture.rang
+      ? desServices.plusMois(1) : ouverture;
+    if (premierJour(remplies) < bascule) {
+      const taux = Number(ligne.ouverts_avant);
+      return [taux, `${(100 * taux).toFixed(0)} % (conditions remplies avant le ${bascule})`];
+    }
+  }
+  const total = carriere.dureeDeService(statuts, carriere.anneeLiquidation);
+  const [an, mois] = String(ligne.services_depuis).split("-").map(Number);
+  const avant = carriere.dureeDeServiceAvant(statuts, new DateMois(an, mois),
+    carriere.anneeLiquidation);
+  const apres = Math.max(0.0, total - avant);
+  const taux = total > 0
+    ? (Number(ligne.services_recents) * apres
+      + Number(ligne.services_d_avant) * avant) / total
+    : 0.0;
+  return [taux, `${(100 * taux).toFixed(3)} % (${apres.toFixed(2)} ans de services depuis le `
+    + `${ligne.services_depuis}, ${avant.toFixed(2)} avant)`];
 }
 
 const REGIME_GENERAL = "regime_general";

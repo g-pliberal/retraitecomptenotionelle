@@ -1033,3 +1033,75 @@ def test_sans_quinze_ans_de_services_l_additionnel_attend_le_regime_general(s):
     general = _depart_de(s, carriere, "regime_general")
     assert general[0] != DateMois(2008, 2)
     assert _depart_de(s, carriere, ADDITIONNEL) == general
+
+
+# LE MONTANT DU RÉGIME ADDITIONNEL. « Le montant de celle-ci est égal à une
+# fraction des sommes perçues au titre des pensions de vieillesse du régime
+# général […] ainsi que des régimes de retraite complémentaire obligatoires ou
+# des avantages temporaires de retraite servis par l'Etat » (décret
+# n° 2005-1233, article 7, puis R. 914-140) : 5 % pour les maîtres admis
+# jusqu'au 31 décembre 2005, 7 % jusqu'au 31 août 2010, 8 % jusqu'au
+# 20 février 2013 ; ensuite « 8 % pondéré » de la part des services
+# effectués depuis le 1er septembre 2005 et « 2 % pondéré » de celle d'avant,
+# sauf, à 8 %, pour qui remplissait avant le 21 février 2013 les conditions
+# d'ouverture des droits (article 7 dans la rédaction du décret n° 2013-145,
+# puis décret n° 2025-246, article 4, II). Le maître admis à l'avantage
+# temporaire reçoit « la fraction […] du montant des avantages temporaires
+# de retraite servis par l'Etat » ; celui qui part directement au régime
+# général, la fraction de ses pensions « proratisées à raison des périodes
+# de services » (arrêté du 28 juillet 2006, article 2).
+
+
+def _additionnel(resultat):
+    for pension in resultat.pensions_par_regime:
+        if pension.regime == ADDITIONNEL:
+            return pension
+    raise AssertionError("le régime additionnel n'est pas servi")
+
+
+def test_cas_b_l_additionnel_vaut_7_pour_cent_de_l_avantage(s):
+    # Admise à l'avantage en février 2009 : 7 % de l'avantage servi, le
+    # brut du cas B minoré de 4,5 % (14 892 €), soit 1 042 € par an, au
+    # lieu des 188 € que les points de ses trois ans et demi de cotisations
+    # donnaient.
+    resultat = s.scenario_actuel.calculer(_maitresse(s, 1949, 28.0, 60.0))
+    brut = 28054.06 * 0.5 * 128 / 161 + (3621.52 + 191.73) * 1.1648
+    assert _additionnel(resultat).montant == pytest.approx(0.07 * brut * 0.955, rel=1e-4)
+
+
+def test_sans_avantage_7_pour_cent_des_pensions_de_la_carriere_de_maitre(s):
+    # Née en janvier 1950, maîtresse dès 19 ans : 164 trimestres à 60 ans,
+    # le taux plein, aucun avantage ; admise à la retraite en février 2010,
+    # 7 % de ses pensions du régime général et de l'Arrco, toutes dues à
+    # ses services de maître.
+    resultat = s.scenario_actuel.calculer(_maitresse(s, 1950, 19.0, 60.0))
+    assert not [
+        p for p in resultat.prestations_temporaires if p.code == "retrep_avantage_temporaire"]
+    autres = sum(p.montant for p in resultat.pensions_par_regime
+                 if p.regime in ("regime_general", "arrco", "arrco_tranche_2"))
+    assert _additionnel(resultat).montant == pytest.approx(0.07 * autres, rel=1e-6)
+
+
+def test_cas_d_depuis_2013_la_fraction_ponderee_par_les_services(s):
+    # Cas D : maîtresse de janvier 1990 (l'année de ses 27 ans, que la
+    # carrière compte entière) à octobre 2025, admise en novembre 2025 sans
+    # avantage. Services avant le 1er septembre 2005 : 15 ans et 8 mois ;
+    # depuis : 20 ans et 2 mois ; en tout 35 ans et 10 mois. Fraction :
+    # (8 % × 20,1667 + 2 % × 15,6667) / 35,8333 = 5,377 %.
+    resultat = s.scenario_actuel.calculer(_maitresse(s, 1963, 27.0, 62.75))
+    fraction = (0.08 * (20 + 2 / 12) + 0.02 * (15 + 8 / 12)) / (35 + 10 / 12)
+    autres = sum(p.montant for p in resultat.pensions_par_regime
+                 if p.regime in ("regime_general", "arrco", "arrco_tranche_2", "agirc_arrco"))
+    assert _additionnel(resultat).montant == pytest.approx(fraction * autres, rel=1e-6)
+
+
+def test_qui_remplissait_les_conditions_avant_le_21_fevrier_2013_garde_8_pour_cent(s):
+    # Née en janvier 1952, maîtresse dès 28 ans : quinze ans de services en
+    # 1995, l'âge légal de sa génération, 60 ans et 9 mois, en octobre 2012.
+    # Admise à l'avantage en mai 2013, après le décret n° 2013-145, elle
+    # garde 8 % de l'avantage servi.
+    resultat = s.scenario_actuel.calculer(_maitresse(s, 1952, 28.0, 61.25))
+    avantage = _avantage(resultat)
+    assert avantage.debut == DateMois(2013, 5)
+    assert _additionnel(resultat).montant == pytest.approx(
+        0.08 * avantage.paliers[0].mensualite * 12, rel=1e-6)

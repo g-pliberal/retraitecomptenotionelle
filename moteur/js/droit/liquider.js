@@ -33,6 +33,7 @@ import * as cultes from "./cultes.js";
 import { familleDuRegime } from "./etranger.js";
 import * as invalidite from "./invalidite.js";
 import * as primes from "./primes.js";
+import * as retrep from "./retrep.js";
 import { primesSoumises } from "../primes.js";
 import * as ouvrir from "./ouvrir.js";
 import { TRIMESTRES_DECOTE_MILITAIRE } from "./ouvrir.js";
@@ -494,6 +495,18 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
               moteur, code, carriere, parLaCarriereLongue), conjointHorsForfait(code));
         }
         pensions.push(pension);
+        continue;
+      }
+      const fraction = code === retrep.REGIME_ADDITIONNEL
+        ? retrep.pensionAdditionnelle(moteur, carriere) : null;
+      if (fraction !== null) {
+        // LE RÉGIME ADDITIONNEL DES MAÎTRES n'est pas une somme de points :
+        // une fraction de l'avantage temporaire ou des pensions (R. 914-140,
+        // `retrep.pensionAdditionnelle`).
+        pensions.push({
+          regime: code, montant: fraction.montant, type_calcul: periode.type_calcul,
+          detail: fraction.detail, fiabilite: regime.fiabilite,
+        });
         continue;
       }
       const minimumDExercice = periode.exercice_minimum_annees;
