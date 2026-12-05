@@ -18757,17 +18757,13 @@
    "scenario_actuel.calculer",
    "simulateur.carriere_simple"
   ],
-<<<<<<< HEAD
-  "rendu": "e5220bb3726bb9ae"
+  "rendu": "0ce63692e8683d07"
  },
  "ec2cec6110a07c33": {
   "fonctions": [
    "releve.construire.durees.services_liquidables"
   ],
   "rendu": "8c632ce1d1c14403"
-=======
-  "rendu": "d9ae898a33d9fe1a"
->>>>>>> 43479da32 (191 : CAVAMAC, seule la part statutaire ouvre des droits (D1), cessation entière avant 2011)
  },
  "ec32b361594c7b89": {
   "fonctions": [
