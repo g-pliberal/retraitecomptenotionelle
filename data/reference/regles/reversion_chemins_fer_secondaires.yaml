@@ -80,6 +80,7 @@ versions:
       mariage_services_minimum_annees: 3
       mariage_minimum_annees: null
       age_minimum: null
+      orphelins: {taux_sans_veuve: 0.50, jusqu_a: 18}
       fiabilite: haute
   exemples: aucun trouvé
   exemples_cherches: l'article 18 et ses modifications au fac-similé du Journal officiel, le 29 novembre 2026
@@ -110,6 +111,7 @@ versions:
       mariage_services_minimum_annees: 3
       mariage_minimum_annees: null
       age_minimum: null
+      orphelins: {taux_sans_veuve: 0.50, jusqu_a: 18}
       fiabilite: haute
   exemples: aucun trouvé
   exemples_cherches: l'index LEGI et le Journal officiel, le 24 novembre 2026
@@ -144,7 +146,7 @@ versions:
       mariage_services_minimum_annees: 3
       mariage_minimum_annees: null
       age_minimum: null
-      orphelins: {taux_chacun: 0.10, jusqu_a: 21}
+      orphelins: {taux_chacun: 0.10, taux_sans_veuve: 0.50, jusqu_a: 21}
       fiabilite: haute
   exemples: aucun trouvé
   exemples_cherches: l'index LEGI et le Journal officiel, le 24 novembre 2026
@@ -189,7 +191,7 @@ versions:
       mariage_avant_le_deces_avec_enfant_annees: 3
       services_d_anciennete_annees: {categorie_a: 30, categorie_b: 25}
       services_actifs_categorie_b_annees: 15
-      orphelins: {taux_chacun: 0.10, jusqu_a: 21}
+      orphelins: {taux_chacun: 0.10, taux_sans_veuve: 0.50, jusqu_a: 21}
       fiabilite: haute
   exemples: aucun trouvé
   exemples_cherches: l'index LEGI et le Journal officiel, le 24 novembre 2026
@@ -236,7 +238,7 @@ versions:
       majoration_reversible: 0.50
       majoration_reversible_cessation_depuis: "1968-10-01"
       majoration_reversible_effet_depuis: "1970-03-01"
-      orphelins: {taux_chacun: 0.10, jusqu_a: 21}
+      orphelins: {taux_chacun: 0.10, taux_sans_veuve: 0.50, jusqu_a: 21}
       allocation_des_veuves_d_avant_1960: {taux_par_annee_de_service: 0.015, somme_forfaitaire_nouveaux_francs: 2200}
       fiabilite: haute
   exemples: aucun trouvé
@@ -245,9 +247,18 @@ versions:
 approximations:
 - version: [loi_de_1922, loi_de_1928, regime_de_1943, decret_de_1960, decret_de_1961]
   ecart: >-
-    les orphelins (10 % chacun jusqu'à vingt et un ans depuis 1943, la demi-pension
-    sans veuve habile) ne sont pas servis, ni les versements du compte rendus aux
-    ayants droit de l'agent mort avant quinze ans de service ; la pension de réforme
+    les orphelins ne sont servis que nés au décès et enfants de l'agent père (le texte
+    dit « la pension […] attribuée au père ») ; les enfants adoptifs et naturels, la
+    condition d'antériorité de l'adoption, l'orphelin dont la mère est morte avant
+    l'agent, celui de l'agent sans conjoint déclaré, et le délai de cinq ans pour se
+    pourvoir ne sont pas portés ; les naissances non déclarées sont présumées (aux
+    trente ans de l'agent), et l'enfant posthume n'est pas compté ; le plafond du cumul
+    compare la seule moitié de la pension de la veuve, sans la majoration pour enfants
+    qu'elle reçoit ; sans mère habile, les 10 % du deuxième orphelin et des suivants
+    vont jusqu'à vingt et un ans, la lecture de 1944 de « mineur », même après la
+    majorité à dix-huit ans (1974) ; la version se lit à la date d'effet, si bien que
+    l'agent mort en décembre 1942 relève du régime de 1943. Ne sont pas servis non plus
+    les versements du compte rendus aux ayants droit de l'agent mort avant quinze ans de service ; la pension de réforme
     (b du décret n° 60-142 et décret n° 60-141) n'est pas modélisée ; le modèle tient
     tout enfant déclaré pour issu du mariage et élevé par la veuve ; l'ancienneté que
     veut le mariage de six ans se lit aux seules années de service (trente, vingt-cinq
@@ -258,7 +269,7 @@ approximations:
     l'effet pécuniaire : la veuve d'un agent parti d'octobre 1968 à février 1970 et mort
     avant le 1er mars 1970 n'en reçoit rien
   effet: >-
-    non mesuré pour les orphelins et la réforme ; la majoration de la veuve dont la
+    non mesuré pour les orphelins de l'agente et la réforme ; la majoration de la veuve dont la
     réversion prend effet avant le 1er mars 1970 : la moitié de celle de l'agent, perdue
 - version: [decret_de_1961]
   ecart: >-
@@ -284,8 +295,9 @@ sources:
   a_relire:
   - >-
     Le veuf : l'article 18 ne le nomme dans aucune rédaction de l'index ; depuis 1992 la
-    CNAV l'a-t-elle admis, comme le régime général ? Pratique inconnue : à demander au
-    propriétaire avant d'écrire la règle.
+    CNAV l'a-t-elle admis, comme le régime général ? Pratique inconnue : la fiche suit
+    le texte, rien au veuf, et la question est posée à la CNAV (lot du 4 décembre 2026,
+    Q164).
   - >-
     La femme divorcée : le texte l'exclut à ses torts exclusifs, et la nomme parmi les
     ayants droit en 1961 ; le partage entre elle et la veuve n'est écrit nulle part.
@@ -304,16 +316,22 @@ sources:
 effet: >-
   Les veuves d'agents du régime : le modèle leur sert la moitié de la pension de
   l'agent, sous la condition de mariage de la version, et la moitié de sa majoration
-  pour enfants depuis 1970 ; rien au veuf ni aux orphelins.
+  pour enfants depuis 1970 ; rien au veuf. Aux orphelins de l'agent : 10 % de la pension chacun
+  jusqu'à vingt et un ans depuis 1943, sous la pension avec la veuve, sa moitié et les
+  10 % du deuxième sans elle ; avant, la demi-pension jusqu'à dix-huit ans, sans veuve
+  habile seulement.
 code:
   moteur: >-
     la réversion du régime, liquidée au décès par sa branche propre : la moitié de la
     pension à la veuve, rien au veuf (motif veuve_seule), la condition de mariage de
     la version de la date d'effet et du décès, la jouissance différée aux cinquante-cinq ans de la
     veuve quand seuls les six ans de mariage l'ouvrent, et, depuis le 1er mars 1970,
-    la moitié de la majoration pour enfants de l'agent parti après le 30 septembre 1968
+    la moitié de la majoration pour enfants de l'agent parti après le 30 septembre 1968 ;
+    hors du montant de la veuve, ce que ses orphelins reçoivent ensemble, étape par
+    étape jusqu'à l'âge de la version (champ orphelins de la ligne)
   javascript: >-
-    moteur/js/droit/reversion.js : reversion, reversionDe1922, ancienneteDe1922
+    moteur/js/droit/reversion.js : reversion, reversionDe1922, ancienneteDe1922,
+    orphelinsDe1922
   parametres: >-
     contenu.parametres de chaque version : taux, beneficiaire, ex_conjoints,
     mariage_services_minimum_annees, mariage_minimum_annees, age_minimum, fiabilite,
@@ -343,3 +361,10 @@ historique:
   sous la condition de mariage de chaque version, le veuf refusé, la jouissance
   différée à cinquante-cinq ans, la majoration pour enfants reversée pour moitié
   depuis le 1er mars 1970 (décret n° 70-126, article 1er, I, e, II et article 11).
+- >-
+  2026-12-05 — les orphelins servis (septième lot) : 10 % chacun jusqu'à vingt et un
+  ans depuis 1943, la veuve et eux sous la pension du père, sa moitié et les 10 % du
+  deuxième quand elle n'est pas habile (ordonnance du 2 décembre 1944, article 10) ;
+  avant 1943, la demi-pension jusqu'à dix-huit ans à défaut de veuve habile ; les
+  enfants de l'agente n'ont rien, comme son veuf. Le veuf : la fiche suit le texte, la
+  question posée à la CNAV (Q164).

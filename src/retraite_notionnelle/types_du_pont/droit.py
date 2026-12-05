@@ -775,6 +775,12 @@ class ReversionRegime:
     #: ``None`` quand il travaille sans retraite datée, et pour la réversion
     #: d'avant juillet 2004 qu'aucune retraite n'a recalculée.
     derniere_revision: str | None = None
+    #: Ce que les orphelins du défunt reçoivent ensemble, par an, hors du
+    #: montant du survivant, depuis chaque jour où il change, ``(jour,
+    #: montant)``, la dernière étape nulle : servi aux chemins de fer
+    #: secondaires seuls (fiche ``reversion_chemins_fer_secondaires``) ; vide
+    #: ailleurs, et sans orphelin.
+    orphelins: tuple[tuple[str, float], ...] = ()
 
     def donnees(self) -> dict:
         return {"regime": self.regime, "base": self.base, "taux": self.taux,
@@ -810,7 +816,12 @@ class ReversionRegime:
                 "revisions": [{"date": jour, "reduction": reduction,
                                "ressources": dict(self.ressources_des_revisions).get(jour)}
                               for jour, reduction in self.revisions],
-                "derniere_revision": self.derniere_revision}
+                "derniere_revision": self.derniere_revision,
+                # Les orphelins ne s'écrivent que servis : les témoins des
+                # autres régimes ne changent pas.
+                **({"orphelins": [{"date": jour, "montant": montant}
+                                  for jour, montant in self.orphelins]}
+                   if self.orphelins else {})}
 
 
 @dataclass(frozen=True)

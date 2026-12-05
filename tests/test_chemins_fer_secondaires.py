@@ -743,3 +743,76 @@ def test_l_agent_mort_en_service(simulateur):
     for mariage, montant in (("1982-06", 0.0), ("1979-06", 5_000.0)):
         ligne = _reversion(simulateur, "1983-06-10", mariage, avant_le_depart=True)
         assert ligne.montant == montant
+
+
+# LES ORPHELINS (même fiche) : depuis le 1er janvier 1943 (ordonnance du
+# 2 décembre 1944, article 10), chaque orphelin a, jusqu'à vingt et un ans,
+# 10 % de la pension du père, la mère et les orphelins ne recevant pas plus que
+# cette pension ; sans mère habile, ses droits passent aux orphelins, et les
+# 10 % sont maintenus à partir du deuxième. Avant 1943 (loi du 22 juillet 1922,
+# article 18), la demi-pension aux orphelins de moins de dix-huit ans, à défaut
+# seulement de veuve habile. La ligne porte, hors du montant de la veuve, ce
+# que les orphelins reçoivent ensemble depuis chaque jour où il change.
+
+
+def test_chaque_orphelin_recoit_dix_pour_cent_jusqu_a_vingt_et_un_ans(simulateur):
+    """Mort le 10 juin 1995, deux enfants nés le 1er mars 1976 et le 1er
+    septembre 1980 : 2 000 € aux deux dès le 1er juillet 1995, 1 000 € depuis
+    les vingt et un ans du premier, rien depuis ceux du second. La veuve garde
+    sa moitié."""
+    ligne = _reversion(simulateur, "1995-06-10", "1950-06", naissances=("1976-03", "1980-09"))
+    assert ligne.montant == 5_000.0
+    assert ligne.orphelins == (("1995-07-01", 2_000.0), ("1997-03-01", 1_000.0),
+                               ("2001-09-01", 0.0))
+
+
+def test_la_mere_et_les_orphelins_ne_recoivent_pas_plus_que_le_pere(simulateur):
+    """Six orphelins : 6 000 € dépasseraient, avec les 5 000 € de la veuve, la
+    pension du père ; ils sont réduits à 5 000 €, qu'ils gardent quand le
+    premier atteint vingt et un ans, le 1er mars 1997, puis 4 000 € depuis les
+    vingt et un ans du deuxième."""
+    naissances = ("1976-03", "1977-03", "1978-03", "1979-03", "1980-03", "1981-03")
+    ligne = _reversion(simulateur, "1995-06-10", "1950-06", naissances=naissances)
+    assert ligne.orphelins[:2] == (("1995-07-01", 5_000.0), ("1998-03-01", 4_000.0))
+
+
+def test_sans_mere_habile_ses_droits_passent_aux_orphelins(simulateur):
+    """Mariée en septembre 1985, la veuve n'a pas trois ans de mariage au
+    décès du 10 juin 1988 : rien pour elle. Ses droits, la moitié, passent aux
+    orphelins, et les 10 % sont maintenus au second : 6 000 €, puis 5 000 €
+    au seul plus jeune, puis rien."""
+    ligne = _reversion(simulateur, "1988-06-10", "1985-09", naissances=("1986-10", "1987-11"),
+                       conjoint_ne="1950")
+    assert (ligne.montant, ligne.motif) == (0.0, "mariage")
+    assert ligne.orphelins == (("1988-07-01", 6_000.0), ("2007-10-01", 5_000.0),
+                               ("2008-11-01", 0.0))
+
+
+@pytest.mark.parametrize(("mariage", "orphelins"), [
+    # Marié moins de trois ans avant la cessation (31 décembre 1939), sans enfant né
+    # avant elle : la veuve n'est pas habile ; l'orphelin né en mars 1940 a
+    # la demi-pension jusqu'à dix-huit ans.
+    ("1938-01", (("1941-07-01", 5_000.0), ("1958-03-01", 0.0))),
+    # Marié six ans avant : la veuve a la moitié, l'orphelin rien.
+    ("1933-01", ()),
+])
+def test_avant_1943_la_demi_pension_ne_va_aux_orphelins_qu_a_defaut_de_veuve(
+        simulateur, mariage, orphelins):
+    ligne = _reversion(simulateur, "1941-06-10", mariage, naissance=1880, debut=1930, fin=1939,
+                       conjoint_ne="1890", naissances=("1940-03",))
+    assert (ligne.version, ligne.orphelins) == ("loi_de_1928", orphelins)
+
+
+def test_le_texte_ne_sert_que_les_orphelins_du_pere(simulateur):
+    """« la pension attribuée ou qui aurait été attribuée au père » : les
+    enfants de l'agente n'ont rien, comme son veuf."""
+    ligne = _reversion(simulateur, "1995-06-10", "1950-06", sexe="F", naissances=("1980-09",))
+    assert ligne.orphelins == ()
+
+
+def test_trois_orphelins_recoivent_trente_pour_cent_juste(simulateur):
+    """Trois orphelins à côté de la veuve : 3 × 10 % de 10 000 €, 3 000 €
+    exactement (relecture : le produit des flottants donnait 3 000,0000000000005)."""
+    ligne = _reversion(simulateur, "1995-06-10", "1950-06",
+                       naissances=("1976-03", "1978-03", "1980-09"))
+    assert ligne.orphelins[0] == ("1995-07-01", 3_000.0)

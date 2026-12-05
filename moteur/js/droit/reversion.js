@@ -148,7 +148,7 @@ export class ReversionRegime {
     majoration_forfaitaire_enfants = 0.0, majoration_forfaitaire_enfants_etapes = [],
     majorations_forfaitaires = [], cumul_effet = null, reduction_du_cumul = 0.0,
     revision_effet = null, reduction_de_la_revision = 0.0, revisions = [],
-    ressources_des_revisions = [], derniere_revision = null }) {
+    ressources_des_revisions = [], derniere_revision = null, orphelins = [] }) {
     this.regime = regime;
     this.base = base;
     this.montant = montant;
@@ -240,6 +240,10 @@ export class ReversionRegime {
     // an, `[jour, ressources]` dans l'ordre de `revisions` : voir le Python.
     this.ressources_des_revisions = Object.freeze([...ressources_des_revisions]);
     this.derniere_revision = derniere_revision;
+    // Ce que les orphelins du défunt reçoivent ensemble, par an, hors du
+    // montant du survivant, depuis chaque jour où il change, `[jour, montant]`,
+    // la dernière étape nulle : aux chemins de fer secondaires seuls.
+    this.orphelins = Object.freeze([...orphelins]);
     Object.freeze(this);
   }
 
@@ -279,6 +283,9 @@ export class ReversionRegime {
         date, reduction, ressources: new Map(this.ressources_des_revisions).get(date) ?? null,
       })),
       derniere_revision: this.derniere_revision,
+      // Les orphelins ne s'écrivent que servis : voir le Python.
+      ...(this.orphelins.length > 0
+        ? { orphelins: this.orphelins.map(([date, montant]) => ({ date, montant })) } : {}),
     };
   }
 }
@@ -622,9 +629,11 @@ function reversionDe1922(parametres, carriere, conjoint, deces, lendemain, regim
     dateEffet = aLAge(conjoint.naissance, lendemain,
       parametres.age_minimum_si_seule_la_duree_du_mariage);
   }
+  const orphelins = orphelinsDe1922(parametres, carriere, deces, lendemain, base,
+    dateEffet !== null);
   if (dateEffet === null) {
     return ligne(regime, base, 0.0, "mariage", fiche, version, taux, lendemain, fiabilite)
-      .avec({ part });
+      .avec({ part, orphelins });
   }
   const majoree = parametres.majoration_reversible
     && cessation >= parametres.majoration_reversible_cessation_depuis
@@ -633,7 +642,54 @@ function reversionDe1922(parametres, carriere, conjoint, deces, lendemain, regim
     ? Number(parametres.majoration_reversible) * ((majorations ?? {})[regime] ?? 0.0) * part
     : 0.0;
   return ligne(regime, base, taux * base * part + majoration, "servie", fiche, version, taux,
-    dateEffet, fiabilite, majoration).avec({ part });
+    dateEffet, fiabilite, majoration).avec({ part, orphelins });
+}
+
+/**
+ * Ce que les orphelins de l'agent reçoivent ensemble, par an, depuis chaque
+ * jour où il change, `[jour, montant]`, la dernière étape nulle (article 18,
+ * paramètres `orphelins` de la version) : les enfants nés au décès, jusqu'à
+ * l'âge `jusqu_a`. Avec une veuve habile, `taux_chacun` de la pension à
+ * chacun, la veuve et eux ne recevant pas plus que la pension ; sans elle,
+ * `taux_sans_veuve` à eux tous, et `taux_chacun` à partir du deuxième, sous
+ * la pension (ordonnance du 2 décembre 1944, article 10 ; avant 1943, la
+ * demi-pension, sans les 10 %). La majoration pour enfants n'y entre pas.
+ */
+function orphelinsDe1922(parametres, carriere, deces, lendemain, base, veuveHabile) {
+  const regle = parametres.orphelins;
+  if (!regle) {
+    return [];
+  }
+  const fins = carriere.naissancesDesEnfants
+    .filter(([, naissance]) => naissance <= deces)
+    .map(([, naissance]) => chrono.plusAns(naissance, Number(regle.jusqu_a)))
+    .filter((fin) => fin > lendemain)
+    .sort();
+  const chacun = Number(regle.taux_chacun ?? 0);
+  const montant = (nombre) => {
+    if (nombre === 0) {
+      return 0.0;
+    }
+    const taux = veuveHabile
+      ? Math.min(chacun * nombre, 1 - Number(parametres.taux))
+      : Math.min(Number(regle.taux_sans_veuve) + chacun * (nombre - 1), 1);
+    // Le taux en pour cent entiers : 3 × 0,1 ne vaut pas 0,3 en flottants.
+    return base * (Math.round(taux * 1e9) / 1e9);
+  };
+  if (montant(fins.length) === 0) {
+    // Sans orphelin en âge, ou sans rien pour eux à côté de la veuve (avant 1943).
+    return [];
+  }
+  const etapes = [[lendemain, montant(fins.length)]];
+  fins.forEach((fin, rang) => {
+    const suivant = montant(fins.length - rang - 1);
+    if (etapes[etapes.length - 1][0] === fin) {
+      etapes[etapes.length - 1] = [fin, suivant];
+    } else if (etapes[etapes.length - 1][1] !== suivant) {
+      etapes.push([fin, suivant]);
+    }
+  });
+  return etapes;
 }
 
 /**
