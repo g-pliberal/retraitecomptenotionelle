@@ -40,9 +40,8 @@ inventaire:
   manque: >-
     Les statuts d'avant 2007, publiés au Bulletin officiel, ne
     sont pas lus : avant le 11 octobre 2007 la fiche garde la règle d'âge
-    du régime de base. Le tableau de minoration des nés de juillet 1951 à 1954 (arrêté du
-    9 juillet 2012) n'est publié qu'en image, et 1,25 % par trimestre en
-    tient lieu. Les cotisations achètent des points au prix de l'année
+    du régime de base. Le tableau de minoration de 2011 et de 2012, publié en
+    image, est transcrit dans la fiche `carcdsf_minoration_age_seul`. Les cotisations achètent des points au prix de l'année
     (valeurs_point.csv), servis à la valeur que la caisse publie ; le
     nombre de points d'avant 1981 (douze présumés), le prix des années
     1983, 1986 à 1988 et 1991 et la valeur de service d'avant 1999 et de
@@ -50,7 +49,7 @@ inventaire:
 structure:
   type_calcul: points
 liquidation:
-  - du: 1949-01-01
+  - du: 1955-01-01
     au: 2007-10-11
     age_ouverture: 62
     age_ouverture_par_generation: age_legal_par_generation
@@ -164,9 +163,11 @@ liquidation:
       pour les nés avant le 1er juillet 1951, 1,50 % par trimestre
       manquant pour les nés à compter du 1er janvier 1955 depuis l'arrêté
       du 9 juillet 2012 (JORFTEXT000026208359), et entre les deux un
-      tableau que le Journal officiel ne publie qu'en image, où 1,25 %
-      tient lieu. Les taux sont lus à la génération dans la table
-      `carcdsf_2011` de `legislation/ages_regimes.csv`. « A taux majoré »
+      tableau que le Journal officiel ne publie qu'en image. Le tableau
+      annexé, qui couvre toutes les générations, est transcrit dans les
+      versions de la fiche `carcdsf_minoration_age_seul`
+      (`minoration_par_trimestres_d_anticipation`) depuis le 5 décembre
+      2026 ; les taux de la table `carcdsf_2011` n'y servent plus. « A taux majoré »
       : 1 % par trimestre civil entier d'exercice libéral au-delà de l'âge
       du taux plein, dans la limite de 20 %. L'anticipation des mères
       devient d'« une année d'anticipation par enfant mis au monde, dans
@@ -862,7 +863,7 @@ servi:
   # points des cotisations se paient à la même valeur, lue dans valeurs_point.csv,
   # qui la porte depuis 1955. Les années « interpolées » sont introuvables dans les
   # publications de la caisse lues.
-  - {du: 1949-01-01, au: 2009-01-01, valeur_point_euros: null, valeur_point_annee: null}  # aucun point d'intégration avant 2009
+  - {du: 1955-01-01, au: 2009-01-01, valeur_point_euros: null, valeur_point_annee: null}  # aucun point d'intégration avant 2009
   - {du: 2009-01-01, au: 2010-01-01, valeur_point_euros: 23.05, valeur_point_annee: null}  # bulletin n° 74, avril 2009
   - {du: 2010-01-01, au: 2011-01-01, valeur_point_euros: 23.10, valeur_point_annee: null}  # bulletin n° 76, novembre 2010
   - {du: 2011-01-01, au: 2012-01-01, valeur_point_euros: 23.38, valeur_point_annee: null}  # bulletin n° 78, novembre 2011

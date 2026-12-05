@@ -4995,6 +4995,12 @@ export function abattementRegimeDeBase(moteur, periode, carriere, trimestres, re
   const trimestresDecote = trimestresDeDecote(
     moteur, periode, carriere, trimestres, requis, ageLiquidation, ageAnnulation,
   );
+  const tableau = tableauDeMinoration(moteur, periode, carriere);
+  if (tableau !== null) {
+    return trimestresDecote <= 0
+      ? 1.0
+      : 1.0 - tableau[Math.min(trimestresDecote, tableau.length - 1)];
+  }
   const tauxApres = periode.decote_par_trimestre_apres_palier ?? null;
   if (palier !== null && tauxApres !== null && trimestresDecote > 0) {
     const avant = Math.min(
@@ -5004,6 +5010,40 @@ export function abattementRegimeDeBase(moteur, periode, carriere, trimestres, re
     return Math.max(0.0, 1.0 - decote * avant - tauxApres * apres);
   }
   return Math.max(0.0, 1.0 - decote * trimestresDecote);
+}
+
+/** La fiche dont les versions portent le tableau de minoration de la CARCDSF. */
+export const FICHE_DU_TABLEAU_CARCDSF = "carcdsf_minoration_age_seul";
+
+/**
+ * LE TABLEAU DE MINORATION DE LA CARCDSF, du 1er juillet 2011 au 9 janvier
+ * 2024 : « le coefficient de minoration est fonction de la génération à
+ * laquelle appartient l'assuré et du nombre de trimestres qui sépare la date
+ * d'effet de la liquidation pour un départ à l'âge du taux plein, de la date
+ * de prise d'effet de la pension » (statuts de 2011, article 19, I, b), au
+ * tableau annexé, que l'arrêté du 9 juillet 2012 remplace. La version de la
+ * fiche à la date d'effet donne le tableau, la génération sa colonne : le
+ * pourcentage de chaque nombre de trimestres d'anticipation, de 0 à 20.
+ * `null` pour un autre régime ou une autre date.
+ */
+function tableauDeMinoration(moteur, periode, carriere) {
+  if (periode.regime !== "carcdsf_complementaire") {
+    return null;
+  }
+  const date = dateDEffet(carriere);
+  const colonnes = date === null ? null
+    : moteur.fichesDatees.regle(FICHE_DU_TABLEAU_CARCDSF, date)
+      ?.minoration_par_trimestres_d_anticipation ?? null;
+  if (colonnes === null) {
+    return null;
+  }
+  let taux = null;
+  for (const colonne of colonnes) {
+    if (carriere.generation + 1e-9 >= colonne.nes_depuis) {
+      taux = colonne.taux;
+    }
+  }
+  return taux;
 }
 
 /**

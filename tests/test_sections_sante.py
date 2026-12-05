@@ -84,9 +84,6 @@ def _coefficient(detail: str) -> float:
     (1945, 63.25, 0.90),
     # 2011-2023 : 1,50 % par trimestre pour les nés depuis 1955, jusqu'à 67 ans.
     (1955, 64.0, 0.82),
-    # Entre les deux, le tableau publié en image : 1,25 % en tient lieu,
-    # jusqu'à l'âge légal majoré de cinq ans (66 ans et 2 mois en 1953).
-    (1953, 63.0, 0.8375),
     # Depuis 2024 : 1,25 % par trimestre, dans la limite de 15 %.
     (1975, 64.0, 0.85),
     (1965, 63.0, 0.85),
@@ -101,6 +98,48 @@ def test_la_carcdsf_minore_par_l_age_seul(simulateur, naissance, liquidation,
     assert resultat.liquidation_ouverte
     assert _coefficient(pensions["carcdsf_complementaire"].detail) == pytest.approx(
         coefficient)
+
+
+@pytest.mark.parametrize("naissance,mois,liquidation,coefficient", [
+    # Le tableau de l'arrêté du 9 juillet 2012 (JO n° 168 du 21 juillet 2012,
+    # texte 3), lu sur l'image du Journal officiel : un pourcentage par
+    # trimestre d'anticipation et par génération, depuis l'âge légal majoré de
+    # cinq ans, le trimestre entamé comptant entier. Née en janvier 1953, taux
+    # plein à 66 ans et 2 mois : à 63 ans, treize trimestres, 18,20 % (1,25 %
+    # par trimestre en tenait lieu : 0,8375) ; à 62 ans, dix-sept, 23,50 %.
+    (1953, 1, 63.0, 0.818),
+    (1953, 1, 62.0, 0.765),
+    # Née en 1952, taux plein à 65 ans et 9 mois : onze trimestres, 15,00 %.
+    (1952, 1, 63.0, 0.85),
+    # Née en 1954, taux plein à 66 ans et 7 mois : onze trimestres, 16,05 %.
+    (1954, 1, 64.0, 0.8395),
+    # Née en septembre 1951, taux plein à 65 ans et 4 mois : six trimestres,
+    # 10,00 %.
+    (1951, 9, 64.0, 0.90),
+    # Née avant juillet 1951 : « 5 % par année d'anticipation », que le
+    # tableau compte entière dès le premier trimestre — un trimestre, 5,00 %
+    # (1,25 % au modèle jusqu'ici).
+    (1950, 1, 64.75, 0.95),
+    # Le tableau des statuts de 2011 (JO n° 98 du 27 avril 2011), pour les
+    # pensions du 1er juillet 2011 au 21 juillet 2012 : née en janvier 1947,
+    # partie à 64 ans et 6 mois, deux trimestres, 5,00 % ; née en juillet
+    # 1951, partie le 1er juillet 2012 à 61 ans, dix-huit trimestres, 25,00 %.
+    (1947, 1, 64.5, 0.95),
+    (1951, 7, 61.0, 0.75),
+])
+def test_la_carcdsf_minore_au_tableau_de_2011_et_2012(simulateur, naissance, mois,
+                                                      liquidation, coefficient):
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=naissance, sexe="H",
+        metiers=[Metier(affiliation="chirurgien_dentiste_ou_sage_femme",
+                        age_debut=21.0, niveau_salaire=1.0)],
+        age_liquidation=liquidation, macro=simulateur.macro, mois_naissance=mois,
+    )
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    assert resultat.liquidation_ouverte
+    [pension] = [p for p in resultat.pensions_par_regime
+                 if p.regime == "carcdsf_complementaire"]
+    assert _coefficient(pension.detail) == pytest.approx(coefficient)
 
 
 @pytest.mark.parametrize("naissance,liquidation,enfants,coefficient", [
@@ -236,9 +275,9 @@ CARCDSF_EN_2011 = {
     ("1944-01-01", "67.25", "H", "0"): (14_803.99, 1.0),
     # Né le 1er janvier 1951, pension au 1er juillet 2011, à 60 ans et 6 mois,
     # le jour où les statuts de 2011 entrent en vigueur : leur article 19, « 5 %
-    # par année d'anticipation », que le modèle compte au trimestre, dix-huit à
-    # 1,25 %, ce que la fiche déclare ; inchangé. 12 912,9377 × 0,775 = 10 007,53 €.
-    ("1951-01-01", "60.5", "H", "0"): (10_007.53, 0.775),
+    # par année d'anticipation », dix-huit trimestres, que leur tableau compte
+    # 25 %, l'année entamée entière. 12 912,9377 × 0,75 = 9 684,70 €.
+    ("1951-01-01", "60.5", "H", "0"): (9_684.70, 0.75),
 }
 
 

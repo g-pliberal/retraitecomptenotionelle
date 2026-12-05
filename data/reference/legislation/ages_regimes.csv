@@ -71,8 +71,9 @@
 #   juillet 1951, 1,50 % par trimestre manquant pour les nés à compter du 1er
 #   janvier 1955. Entre les deux, « le tableau joint en annexe », que le
 #   Journal officiel ne publie qu'en image (JO n° 168 du 21 juillet 2012,
-#   texte 3) et que l'index ne porte donc pas : 1,25 % en tient lieu, le taux
-#   des générations précédentes, et ces lignes sont au niveau `estimee`.
+#   texte 3). Depuis le 5 décembre 2026, ce tableau, transcrit, est dans les
+#   versions de la fiche `carcdsf_minoration_age_seul` et prime : la colonne
+#   de minoration de ces lignes ne sert plus.
 #
 # `carpimko_2016` — complémentaire des auxiliaires médicaux, depuis 2016.
 #   Article 12 quater de ses statuts dans la rédaction de l'arrêté du 31

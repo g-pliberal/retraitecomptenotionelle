@@ -88,6 +88,11 @@ versions:
       la décote du régime de base, présumée : 1,25 % par trimestre manquant pour l'âge du
       taux plein ou pour la durée requise, le moins des deux
   exemples: aucun trouvé
+  exemples_cherches: >-
+    le 5 décembre 2026, dans le dossier de la CARCDSF du 24 novembre 2026 (statuts et
+    arrêtés au Journal officiel, bulletins, mémentos de 2020, 2024 et 2025 et guides de la
+    caisse) : aucun exemple chiffré de la minoration ou de la majoration de cette
+    rédaction n'y est relevé
 - id: statuts_de_2007
   statut: lue
   textes:
@@ -181,6 +186,11 @@ versions:
       nomment que les chirurgiens-dentistes : les sages-femmes, entrées en 2009, n'y sont
       pas nommées, et l'arrêté du 28 décembre 2010 n'en change que le titre
   exemples: aucun trouvé
+  exemples_cherches: >-
+    le 5 décembre 2026, dans le dossier de la CARCDSF du 24 novembre 2026 (statuts et
+    arrêtés au Journal officiel, bulletins, mémentos de 2020, 2024 et 2025 et guides de la
+    caisse) : aucun exemple chiffré de la minoration ou de la majoration de cette
+    rédaction n'y est relevé
 - id: statuts_de_2011
   statut: lue
   textes:
@@ -267,6 +277,18 @@ versions:
       taux_plein_anticipe_maximum_annees: 5
       age_sans_coefficient_de_l_inapte: age_legal_par_generation
       categories_sans_coefficient: [taux_plein_anciens_deportes_internes]
+      # Le tableau annexé aux statuts (JO n° 98 du 27 avril 2011, texte 14), lu sur l'image du JO
+      # le 24 novembre 2026 et transcrit dans le dossier de la CARCDSF du 24 novembre 2026.
+      # Un pourcentage par trimestre d'anticipation, de 0 à 20 (`taux`), par
+      # génération, la colonne des nés depuis `nes_depuis` (1951.5 : le 1er juillet 1951).
+      minoration_par_trimestres_d_anticipation:
+        - {nes_depuis: 1900, taux: [0, 0.05, 0.05, 0.05, 0.05, 0.1, 0.1, 0.1, 0.1, 0.15, 0.15, 0.15, 0.15, 0.2, 0.2, 0.2, 0.2, 0.25, 0.25, 0.25, 0.25]}
+        - {nes_depuis: 1951.5, taux: [0, 0.015, 0.05, 0.05, 0.05, 0.06, 0.1, 0.1, 0.1, 0.125, 0.15, 0.15, 0.15, 0.175, 0.2, 0.2, 0.2, 0.215, 0.25, 0.25, 0.25]}
+        - {nes_depuis: 1952, taux: [0, 0.015, 0.03, 0.05, 0.0625, 0.075, 0.0875, 0.1, 0.1125, 0.125, 0.1375, 0.15, 0.1625, 0.175, 0.1875, 0.2, 0.2125, 0.225, 0.2375, 0.25, 0.26]}
+        - {nes_depuis: 1953, taux: [0, 0.015, 0.03, 0.045, 0.06, 0.075, 0.088, 0.101, 0.114, 0.127, 0.14, 0.153, 0.166, 0.179, 0.192, 0.205, 0.218, 0.231, 0.244, 0.257, 0.27]}
+        - {nes_depuis: 1954, taux: [0, 0.015, 0.03, 0.045, 0.06, 0.075, 0.088, 0.102, 0.1155, 0.1295, 0.143, 0.1565, 0.1705, 0.184, 0.198, 0.2115, 0.225, 0.239, 0.2525, 0.2665, 0.28]}
+        - {nes_depuis: 1955, taux: [0, 0.015, 0.03, 0.045, 0.06, 0.075, 0.09, 0.104, 0.1185, 0.1325, 0.147, 0.1615, 0.1755, 0.19, 0.204, 0.2185, 0.233, 0.247, 0.2615, 0.2755, 0.29]}
+        - {nes_depuis: 1956, taux: [0, 0.015, 0.03, 0.045, 0.06, 0.075, 0.09, 0.105, 0.12, 0.135, 0.15, 0.165, 0.18, 0.195, 0.21, 0.225, 0.24, 0.255, 0.27, 0.285, 0.3]}
     droit: >-
       liquidation dès l'âge de L. 161-17-2 ; taux plein à cet âge majoré de cinq ans ;
       avant, 5 % par année d'anticipation pour les nés avant le 1er juillet 1951, depuis la
@@ -280,6 +302,11 @@ versions:
       l'ancien déporté ou interné (19, I, a) ; l'affiliée, une année plus tôt que le taux
       plein par enfant mis au monde, cinq au plus (19, II)
   exemples: aucun trouvé
+  exemples_cherches: >-
+    le 5 décembre 2026, dans le dossier de la CARCDSF du 24 novembre 2026 (statuts et
+    arrêtés au Journal officiel, bulletins, mémentos de 2020, 2024 et 2025 et guides de la
+    caisse) : aucun exemple chiffré de la minoration ou de la majoration de cette
+    rédaction n'y est relevé
 - id: statuts_de_2011_modifies_en_2012
   statut: lue
   textes:
@@ -332,6 +359,18 @@ versions:
       taux_plein_anticipe_maximum_annees: 5
       age_sans_coefficient_de_l_inapte: age_legal_par_generation
       categories_sans_coefficient: [taux_plein_anciens_deportes_internes]
+      # Le tableau de l'arrêté du 9 juillet 2012 (JO n° 168 du 21 juillet 2012, texte 3), lu sur
+      # l'image du JO le 24 novembre 2026 et transcrit dans le dossier de la CARCDSF du 24 novembre 2026.
+      # Un pourcentage par trimestre d'anticipation, de 0 à 20 (`taux`), par
+      # génération, la colonne des nés depuis `nes_depuis` (1951.5 : le 1er juillet 1951).
+      minoration_par_trimestres_d_anticipation:
+        - {nes_depuis: 1900, taux: [0, 0.05, 0.05, 0.05, 0.05, 0.1, 0.1, 0.1, 0.1, 0.15, 0.15, 0.15, 0.15, 0.2, 0.2, 0.2, 0.2, 0.25, 0.25, 0.25, 0.25]}
+        - {nes_depuis: 1951.5, taux: [0, 0.015, 0.05, 0.05, 0.05, 0.06, 0.1, 0.1, 0.1, 0.125, 0.15, 0.15, 0.15, 0.175, 0.2, 0.2, 0.2, 0.215, 0.25, 0.25, 0.25]}
+        - {nes_depuis: 1952, taux: [0, 0.015, 0.03, 0.045, 0.06, 0.075, 0.0875, 0.1, 0.1125, 0.125, 0.1375, 0.15, 0.1625, 0.175, 0.1875, 0.2, 0.2125, 0.225, 0.2375, 0.25, 0.2625]}
+        - {nes_depuis: 1953, taux: [0, 0.015, 0.03, 0.045, 0.06, 0.075, 0.089, 0.102, 0.1155, 0.1285, 0.142, 0.1555, 0.1685, 0.182, 0.195, 0.2085, 0.222, 0.235, 0.2485, 0.2615, 0.275]}
+        - {nes_depuis: 1954, taux: [0, 0.015, 0.03, 0.045, 0.06, 0.075, 0.09, 0.104, 0.1185, 0.1325, 0.1465, 0.1605, 0.1745, 0.189, 0.203, 0.217, 0.231, 0.245, 0.2595, 0.2735, 0.2875]}
+        - {nes_depuis: 1955, taux: [0, 0.015, 0.03, 0.045, 0.06, 0.075, 0.09, 0.105, 0.12, 0.135, 0.15, 0.165, 0.18, 0.195, 0.21, 0.225, 0.24, 0.255, 0.27, 0.285, 0.3]}
+        - {nes_depuis: 1956, taux: [0, 0.015, 0.03, 0.045, 0.06, 0.075, 0.09, 0.105, 0.12, 0.135, 0.15, 0.165, 0.18, 0.195, 0.21, 0.225, 0.24, 0.255, 0.27, 0.285, 0.3]}
     droit: >-
       celui des statuts de 2011, le tableau ne couvrant plus que les nés du 1er juillet 1951
       au 31 décembre 1954, et 1,50 % par trimestre manquant valant dès les nés de 1955 :
@@ -339,6 +378,11 @@ versions:
       avant le changement
     conditions: celles des statuts de 2011
   exemples: aucun trouvé
+  exemples_cherches: >-
+    le 5 décembre 2026, dans le dossier de la CARCDSF du 24 novembre 2026 (statuts et
+    arrêtés au Journal officiel, bulletins, mémentos de 2020, 2024 et 2025 et guides de la
+    caisse) : aucun exemple chiffré de la minoration ou de la majoration de cette
+    rédaction n'y est relevé
 - id: statuts_de_2017
   statut: lue
   textes:
@@ -412,6 +456,18 @@ versions:
       taux_plein_anticipe_maximum_annees: 5
       age_sans_coefficient_de_l_inapte: age_legal_par_generation
       categories_sans_coefficient: [taux_plein_anciens_deportes_internes]
+      # Celui de la version de 2012, que l'arrêté du 22 décembre 2017 garde : le tableau de
+      # l'arrêté du 9 juillet 2012 (JO n° 168 du 21 juillet 2012, texte 3).
+      # Un pourcentage par trimestre d'anticipation, de 0 à 20 (`taux`), par
+      # génération, la colonne des nés depuis `nes_depuis` (1951.5 : le 1er juillet 1951).
+      minoration_par_trimestres_d_anticipation:
+        - {nes_depuis: 1900, taux: [0, 0.05, 0.05, 0.05, 0.05, 0.1, 0.1, 0.1, 0.1, 0.15, 0.15, 0.15, 0.15, 0.2, 0.2, 0.2, 0.2, 0.25, 0.25, 0.25, 0.25]}
+        - {nes_depuis: 1951.5, taux: [0, 0.015, 0.05, 0.05, 0.05, 0.06, 0.1, 0.1, 0.1, 0.125, 0.15, 0.15, 0.15, 0.175, 0.2, 0.2, 0.2, 0.215, 0.25, 0.25, 0.25]}
+        - {nes_depuis: 1952, taux: [0, 0.015, 0.03, 0.045, 0.06, 0.075, 0.0875, 0.1, 0.1125, 0.125, 0.1375, 0.15, 0.1625, 0.175, 0.1875, 0.2, 0.2125, 0.225, 0.2375, 0.25, 0.2625]}
+        - {nes_depuis: 1953, taux: [0, 0.015, 0.03, 0.045, 0.06, 0.075, 0.089, 0.102, 0.1155, 0.1285, 0.142, 0.1555, 0.1685, 0.182, 0.195, 0.2085, 0.222, 0.235, 0.2485, 0.2615, 0.275]}
+        - {nes_depuis: 1954, taux: [0, 0.015, 0.03, 0.045, 0.06, 0.075, 0.09, 0.104, 0.1185, 0.1325, 0.1465, 0.1605, 0.1745, 0.189, 0.203, 0.217, 0.231, 0.245, 0.2595, 0.2735, 0.2875]}
+        - {nes_depuis: 1955, taux: [0, 0.015, 0.03, 0.045, 0.06, 0.075, 0.09, 0.105, 0.12, 0.135, 0.15, 0.165, 0.18, 0.195, 0.21, 0.225, 0.24, 0.255, 0.27, 0.285, 0.3]}
+        - {nes_depuis: 1956, taux: [0, 0.015, 0.03, 0.045, 0.06, 0.075, 0.09, 0.105, 0.12, 0.135, 0.15, 0.165, 0.18, 0.195, 0.21, 0.225, 0.24, 0.255, 0.27, 0.285, 0.3]}
     droit: >-
       celui de 2012, l'article 19 devenu 35, l'âge du taux plein écrit génération par
       génération : 65 ans avant juillet 1951, 65 ans et 4 mois au second semestre 1951,
@@ -424,6 +480,11 @@ versions:
       handicapé qui ouvre ou a ouvert droit à l'allocation d'éducation de l'enfant
       handicapé et à son complément ou à la prestation de compensation du handicap
   exemples: aucun trouvé
+  exemples_cherches: >-
+    le 5 décembre 2026, dans le dossier de la CARCDSF du 24 novembre 2026 (statuts et
+    arrêtés au Journal officiel, bulletins, mémentos de 2020, 2024 et 2025 et guides de la
+    caisse) : aucun exemple chiffré de la minoration ou de la majoration de cette
+    rédaction n'y est relevé
 - id: statuts_de_2024
   statut: lue
   textes:
@@ -694,6 +755,11 @@ versions:
       cotisations
     conditions: celles des statuts de 2024 (article 3, II)
   exemples: aucun trouvé
+  exemples_cherches: >-
+    le 5 décembre 2026, dans le dossier de la CARCDSF du 24 novembre 2026 (statuts et
+    arrêtés au Journal officiel, bulletins, mémentos de 2020, 2024 et 2025 et guides de la
+    caisse) : aucun exemple chiffré de la minoration ou de la majoration de cette
+    rédaction n'y est relevé
 approximations:
 - version: [statuts_d_avant_octobre_2007]
   textes: >-
@@ -782,19 +848,17 @@ approximations:
 - version: [statuts_de_2011, statuts_de_2011_modifies_en_2012, statuts_de_2017]
   textes: statuts de 2011, article 19, I, b, et son tableau ; arrêté du 9 juillet 2012, annexe
   ecart: >-
-    Le tableau des nés du 1er juillet 1951 à 1954 n'est publié qu'en image (JO n° 98 du 27
-    avril 2011, texte 14 ; JO n° 168 du 21 juillet 2012, texte 3), que l'index ne porte
-    pas : le modèle sert 1,25 % par trimestre manquant (`ages_regimes.csv`,
-    `carcdsf_2011`, lignes au niveau `estimee`). Pour les nés avant juillet 1951, « 5 % par
-    année d'anticipation », le modèle compte 1,25 % par trimestre : le texte ne dit pas ce
-    que vaut l'année entamée.
+    Le tableau compte des trimestres entiers d'anticipation (de 0 à 20), « le nombre de
+    trimestres qui sépare » la date d'effet d'un départ à l'âge du taux plein de celle de la
+    pension : le texte ne dit pas ce que vaut le trimestre entamé, que le modèle compte
+    entier. Le tableau est transcrit de l'image du Journal officiel (JO n° 98 du 27 avril
+    2011, texte 14 ; JO n° 168 du 21 juillet 2012, texte 3), lue à l'écran, que l'index
+    ne porte pas.
   effet: >-
-    non mesuré pour le tableau ; pour les nés avant juillet 1951, nul à l'année ronde (né
-    le 1er janvier 1951, liquidé le 1er janvier 2014 : 0,90, le texte et le modèle) ;
-    au-delà, 3,75 points au plus (né le 1er janvier 1947, liquidé le 1er juillet 2011 : le
-    modèle, 0,975 ; le texte, 0,975 ou 0,95 si l'année entamée compte, 2,5 points ; liquidé
-    le 1er décembre 2011, un mois avant 65 ans : le modèle, 0,9875, un trimestre entamé ;
-    le texte, 0,95 si l'année entamée compte, 0,9958 au prorata, 3,75 points)
+    nul quand la pension prend effet un nombre entier de trimestres avant l'âge du taux
+    plein ; sinon, l'écart d'une ligne du tableau au plus (née le 1er septembre 1951,
+    pension au 1er septembre 2015 à 64 ans, cinq trimestres et un mois : le modèle, six
+    trimestres, 10 % ; 6 % si seuls les cinq entiers comptent)
 - version: [statuts_de_2011_modifies_en_2012, statuts_de_2017]
   textes: arrêté du 9 juillet 2012, annexe ; statuts de 2017, article 35, I, b
   ecart: >-
@@ -1074,6 +1138,18 @@ historique:
   du trimestre entamé (né le 1er septembre 1961, à 62 ans et 4 mois : le modèle, 0,715,
   dix-neuf trimestres ; 0,73 si seuls les trimestres entiers comptent) reste aux
   approximations, et ce que la caisse a servi à ces pensions reste à lire (a_relire).
+- >-
+  2026-12-05 — corrigée (action 191, règle 1 du propriétaire) : du 1er juillet 2011 au
+  9 janvier 2024, le modèle minorait de 1,25 % par trimestre les nés avant 1955 (table
+  `carcdsf_2011` de `ages_regimes.csv`, au niveau `estimee`), là où les statuts renvoient
+  au tableau annexé, par génération et par trimestre d'anticipation, que le dossier de la
+  CARCDSF du 24 novembre 2026 a transcrit de l'image du Journal officiel. Le tableau entre
+  dans les versions de 2011, de 2012 et de 2017 (`minoration_par_trimestres_d_anticipation`),
+  que lit `tableauDeMinoration` ; il dit aussi que l'année entamée compte entière pour les
+  nés avant juillet 1951 (un trimestre : 5 %). Chirurgien-dentiste né en janvier 1953,
+  pension au 1er janvier 2015 à 62 ans : dix-sept trimestres, 0,765 au lieu de 0,7875 ; à
+  63 ans, 0,818 au lieu de 0,8375 ; né en janvier 1950, à 64 ans et 9 mois : 0,95 au lieu
+  de 0,9875 ; né en janvier 1954, à 64 ans : 0,8395 au lieu de 0,8625.
 code:
   interrupteurs:
     abattement_points: cavom
@@ -1092,7 +1168,7 @@ code:
     écoulé suffit, comme dans les autres sections.
   javascript: >-
     moteur/js/droit/liquider.js : abattementPoints, abattementIrcec,
-    abattementRegimeDeBase, decoteOpposable, trimestresDeDecote, tauxPleinAnticipe,
+    abattementRegimeDeBase, tableauDeMinoration, FICHE_DU_TABLEAU_CARCDSF, decoteOpposable, trimestresDeDecote, tauxPleinAnticipe,
     inapteSansCoefficient, categorieSansCoefficient, surcotePoints,
     trimestresCivilsDExercice ;
     moteur/js/droit/categories.js : remplitLUneDe ; moteur/js/droit/ouvrir.js : ageTauxPlein ; moteur/js/regimes.js :
@@ -1104,7 +1180,8 @@ code:
     decote_par_trimestre, decote_trimestres_maximum, surcote_par_trimestre,
     surcote_par_trimestre_depuis, surcote_par_trimestre_d_avant,
     surcote_trimestres_maximum, taux_plein_anticipe_par_enfant_annees,
-    taux_plein_anticipe_maximum_annees ; regimes/carcdsf_complementaire.yaml :
+    taux_plein_anticipe_maximum_annees, minoration_par_trimestres_d_anticipation ;
+    regimes/carcdsf_complementaire.yaml :
     age_taux_plein, age_table, decote_par_trimestre, decote_trimestres_maximum,
     surcote_par_trimestre, surcote_par_trimestre_depuis, surcote_par_trimestre_d_avant,
     surcote_trimestres_maximum, surcote_trimestres_civils_d_exercice,

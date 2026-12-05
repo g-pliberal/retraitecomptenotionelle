@@ -7237,7 +7237,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 27597.311847348672,
+    "pension_annuelle": 27274.48840473777,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -7247,8 +7247,8 @@
       "type_calcul": "points"
      },
      {
-      "detail": "552.31 points × valeur de service 23.38 € × coefficient d'anticipation 0.7750",
-      "montant": 10007.526720937989,
+      "detail": "552.31 points × valeur de service 23.38 € × coefficient d'anticipation 0.7500",
+      "montant": 9684.703278327086,
       "regime": "carcdsf_complementaire",
       "type_calcul": "points"
      },

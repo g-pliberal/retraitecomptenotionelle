@@ -3262,12 +3262,12 @@ inventaire:
     manque: >-
       Les statuts d'avant 2007, publiés au Bulletin officiel, ne sont pas lus : avant
       le 11 octobre 2007 la fiche garde la règle d'âge du régime de base. Le tableau
-      de minoration des nés de juillet 1951 à 1954 (arrêté du 9 juillet 2012) n'est
-      publié qu'en image, et 1,25 % par trimestre en tient lieu. Les cotisations achètent
-      des points au prix de l'année (valeurs_point.csv), servis à la valeur que la caisse
-      publie ; le nombre de points d'avant 1981 (douze présumés), le prix des années
-      1983, 1986 à 1988 et 1991 et la valeur de service d'avant 1999 et de 2006, 2013
-      à 2016, 2018 et 2019 sont présumés ou interpolés.
+      de minoration de 2011 et de 2012, publié en image, est transcrit dans la fiche
+      `carcdsf_minoration_age_seul`. Les cotisations achètent des points au prix de
+      l'année (valeurs_point.csv), servis à la valeur que la caisse publie ; le nombre
+      de points d'avant 1981 (douze présumés), le prix des années 1983, 1986 à 1988
+      et 1991 et la valeur de service d'avant 1999 et de 2006, 2013 à 2016, 2018 et
+      2019 sont présumés ou interpolés.
 
   - code: cavp_complementaire
     nom: Complémentaire des pharmaciens (CAVP)
