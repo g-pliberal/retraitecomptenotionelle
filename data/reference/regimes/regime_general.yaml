@@ -33,7 +33,8 @@ inventaire:
             agent_chemins_fer_secondaires, agent_chemins_fer_secondaires_actif, salarie_prive_cadre_entreprise_recente,
             salarie_prive_non_cadre_entreprise_recente, salarie_prive_non_cadre_generalise_en_1973,
             maitre_enseignement_prive, maitre_enseignement_prive_instituteur,
-            elu_local, auteur_dramatique, auteur_lyrique, gerant_debit_tabac, micro_entrepreneur,
+            elu_local, elu_local_affilie_en_1992, elu_local_ayant_cesse_son_activite,
+            auteur_dramatique, auteur_lyrique, gerant_debit_tabac, micro_entrepreneur,
             membre_cese,
             salarie_regime_professionnel_integre,
             liberal_non_reglemente]

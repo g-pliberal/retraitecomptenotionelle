@@ -27,7 +27,8 @@ inventaire:
     régime distinct)
   couverture: modelise
   statuts: [contractuel_public, contractuel_public_non_cadre,
-            elu_local, membre_cese, agent_statutaire_canssm]
+            elu_local, elu_local_affilie_en_1992, elu_local_ayant_cesse_son_activite,
+            membre_cese, agent_statutaire_canssm]
   textes:
     - {reference: "décret n° 70-1277 du 23 décembre 1970", id: null}
     - {reference: "arrêté du 30 décembre 1970 relatif aux modalités de fonctionnement du régime", id: LEGITEXT000024251295}

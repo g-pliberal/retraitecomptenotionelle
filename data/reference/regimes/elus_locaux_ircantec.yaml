@@ -12,7 +12,7 @@ inventaire:
   rang: 120
   gestionnaire: ircantec
   couverture: routage
-  statuts: [elu_local]
+  statuts: [elu_local, elu_local_affilie_en_1992, elu_local_ayant_cesse_son_activite]
   textes:
     - {reference: "loi n° 72-1201 du 23 décembre 1972 portant affiliation des maires et adjoints au régime de retraite complémentaire des agents non titulaires, article 1", id: LEGIARTI000006338235}
     - {reference: "code général des collectivités territoriales, L. 2123-28 (affiliation des élus indemnisés à l'Ircantec)", id: LEGIARTI000006390053}
@@ -20,21 +20,16 @@ inventaire:
     - {reference: "code de la sécurité sociale, L. 382-31 (affiliation des élus au régime général, au-dessus de la moitié du plafond ou sur demande)", id: LEGIARTI000048697317}
     - {reference: "code de la sécurité sociale, D. 382-34 (la moitié du plafond)", id: LEGIARTI000027364746}
   manque: >-
-    Le statut `elu_local` route l'Ircantec depuis 1973 et, depuis 2013, le
-    régime général au-dessus de la moitié du plafond, le seuil de L.
-    382-31 étant lu année par année sur l'indemnité. La fiche
-    `elus_locaux_affiliation` dit le droit, version par version, et
-    chiffre ce que le statut n'en porte pas : le mandat, que la loi
-    n'affilie avant le 30 mars 1992 que pour les maires, adjoints, maires
-    délégués et présidents et vice-présidents de communauté urbaine ;
-    l'élu qui a cessé son activité professionnelle pour son mandat,
-    affilié au régime général de 1992 à 2012 dans les mandats que
-    nomment les lois de 1992, 1999, 2000 et 2002, et assujetti sous le
-    seuil depuis 2013 ; l'année d'avant 1973, sans régime, et l'année
-    d'Ircantec seule, que le modèle compte dans la durée d'assurance quand
-    le droit n'y compte que les trimestres d'un régime de base ;
-    l'assujettissement sur demande, depuis le 1er septembre 2023, pour une
-    pension qui prend effet depuis. Hors du champ : les retraites par
-    rente (FONPEL, CAREL), facultatives (CGCT, L. 2123-27), et le
-    versement pour la retraite des périodes de mandat (CSS, L.
-    351-14-1), qui relève des rachats.
+    Trois statuts suivent la fiche `elus_locaux_affiliation` : `elu_local`,
+    les maires, adjoints et assimilés, à l'Ircantec depuis 1973 ;
+    `elu_local_affilie_en_1992`, les autres élus indemnisés, depuis 1992 ;
+    `elu_local_ayant_cesse_son_activite`, au régime général depuis 1992, et
+    sous le seuil depuis 2013. Depuis 2013, le régime général au-dessus de
+    la moitié du plafond, au sens strict (L. 382-31, D. 382-34). L'année
+    sans régime de base, avant 1973 ou 1992, d'Ircantec seule ou sous le
+    seuil, ne valide aucun trimestre. Ne sont pas portés : 1992, comptée
+    entière quand l'affiliation part du 30 mars ; l'assujettissement sur
+    demande, depuis le 1er septembre 2023, pour une pension qui prend
+    effet depuis. Hors du champ : les retraites par rente (FONPEL, CAREL),
+    facultatives (CGCT, L. 2123-27), et le versement pour la retraite des
+    périodes de mandat (CSS, L. 351-14-1), qui relève des rachats.
