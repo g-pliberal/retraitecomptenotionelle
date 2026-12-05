@@ -353,6 +353,21 @@ def test_taux_de_cotisation_au_jour(jour, retenue, contribution):
     assert (F(ligne["retenue_pct"]), F(ligne["contribution_pct"])) == (F(retenue), F(contribution))
 
 
+def test_chaque_citation_de_la_fiche_de_regime_porte_id_et_depuis():
+    """Le contrôle Z3 des renvois (scripts/regles_z3/questions.py) lit `id` et
+    `depuis` de chaque citation d'une ligne : l'index JORF du décret de 1954,
+    null pour un texte du JONC, que la DILA n'indexe pas."""
+    regime = yaml.safe_load(d.chemin("fonctionnaires_pacifique.yaml", "regimes")
+                            .read_text(encoding="utf-8"))
+    vues = 0
+    for bloc in ("liquidation", "cotisation"):
+        for ligne in regime[bloc]:
+            for champ, cite in ligne["textes"].items():
+                assert {"id", "depuis"} <= set(cite), (bloc, ligne["du"], champ)
+                vues += 1
+    assert vues > 100
+
+
 def test_la_fiche_de_regime_cotise_en_1954_aux_taux_du_decret():
     """Décret n° 54-48, art. 2 : « une retenue de 6 p. 100 » ; art. 50, 2° : « La
     contribution de 20 p. 100 » : 26 % en tout, dont 6/26 pour l'agent, tant que

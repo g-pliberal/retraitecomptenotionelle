@@ -72,13 +72,13 @@ liquidation:
     surcote_par_trimestre: null
     avantages_non_contributifs: [bonifications, reversion]
     textes:
-      age_ouverture: {reference: "art. 4, I : « la double condition de soixante ans d'âge et de trente ans de services effectifs » ; IV, 2° : la proportionnelle « sans condition de durée de services » à soixante ans — décret n° 54-48 du 4 janvier 1954, JORF du 16 janvier 1954, p. 639 ; rédaction de 1954 gardée faute de mieux jusqu'au 30 juin 2003, les suivantes non lues", depuis: "1954-01-01"}
-      age_taux_plein: {reference: "aucune minoration par l'âge (art. 13, I à VI) ; la pension d'ancienneté s'ouvre à soixante ans (art. 4, I) — décret n° 54-48 du 4 janvier 1954, JORF du 16 janvier 1954, p. 639 ; rédaction de 1954 gardée faute de mieux jusqu'au 30 juin 2003, les suivantes non lues", depuis: "1954-01-01"}
-      duree_requise_trimestres: {reference: "art. 11, I, 2°, A : les services civils comptés « pour les cinq sixièmes seulement de leur durée effective » ; III : « trente-sept annuités et demie » au plus ; art. 13, I : « 2 p. 100 des émoluments de base par annuité liquidable » : 37,5 annuités font 45 ans de services civils, 75 % sur 180 trimestres — décret n° 54-48 du 4 janvier 1954, JORF du 16 janvier 1954, p. 639 ; rédaction de 1954 gardée faute de mieux jusqu'au 30 juin 2003, les suivantes non lues", depuis: "1954-01-01"}
-      taux_plein: {reference: "art. 13, I, et art. 11, III : 2 % × 37,5 annuités = 75 % — décret n° 54-48 du 4 janvier 1954, JORF du 16 janvier 1954, p. 639 ; rédaction de 1954 gardée faute de mieux jusqu'au 30 juin 2003, les suivantes non lues", depuis: "1954-01-01"}
-      salaire_reference: {reference: "art. 12, I : « les derniers émoluments soumis à retenue afférents à l'emploi et classe ou grade et échelon occupés effectivement depuis six mois au moins » — décret n° 54-48 du 4 janvier 1954, JORF du 16 janvier 1954, p. 639 ; rédaction de 1954 gardée faute de mieux jusqu'au 30 juin 2003, les suivantes non lues", depuis: "1954-01-01"}
-      decote_par_trimestre: {reference: "aucune minoration par l'âge (art. 13) — décret n° 54-48 du 4 janvier 1954, JORF du 16 janvier 1954, p. 639 ; rédaction de 1954 gardée faute de mieux jusqu'au 30 juin 2003, les suivantes non lues", depuis: "1954-01-01"}
-      avantages_non_contributifs: {reference: "art. 7 (bonifications), art. 23 (réversion) ; la majoration pour enfants de la pension d'ancienneté (art. 13, IV), non portée — décret n° 54-48 du 4 janvier 1954, JORF du 16 janvier 1954, p. 639 ; rédaction de 1954 gardée faute de mieux jusqu'au 30 juin 2003, les suivantes non lues", depuis: "1954-01-01"}
+      age_ouverture: {id: JORFTEXT000000486473, reference: "art. 4, I : « la double condition de soixante ans d'âge et de trente ans de services effectifs » ; IV, 2° : la proportionnelle « sans condition de durée de services » à soixante ans — décret n° 54-48 du 4 janvier 1954, JORF du 16 janvier 1954, p. 639 ; rédaction de 1954 gardée faute de mieux jusqu'au 30 juin 2003, les suivantes non lues", depuis: "1954-01-01"}
+      age_taux_plein: {id: JORFTEXT000000486473, reference: "aucune minoration par l'âge (art. 13, I à VI) ; la pension d'ancienneté s'ouvre à soixante ans (art. 4, I) — décret n° 54-48 du 4 janvier 1954, JORF du 16 janvier 1954, p. 639 ; rédaction de 1954 gardée faute de mieux jusqu'au 30 juin 2003, les suivantes non lues", depuis: "1954-01-01"}
+      duree_requise_trimestres: {id: JORFTEXT000000486473, reference: "art. 11, I, 2°, A : les services civils comptés « pour les cinq sixièmes seulement de leur durée effective » ; III : « trente-sept annuités et demie » au plus ; art. 13, I : « 2 p. 100 des émoluments de base par annuité liquidable » : 37,5 annuités font 45 ans de services civils, 75 % sur 180 trimestres — décret n° 54-48 du 4 janvier 1954, JORF du 16 janvier 1954, p. 639 ; rédaction de 1954 gardée faute de mieux jusqu'au 30 juin 2003, les suivantes non lues", depuis: "1954-01-01"}
+      taux_plein: {id: JORFTEXT000000486473, reference: "art. 13, I, et art. 11, III : 2 % × 37,5 annuités = 75 % — décret n° 54-48 du 4 janvier 1954, JORF du 16 janvier 1954, p. 639 ; rédaction de 1954 gardée faute de mieux jusqu'au 30 juin 2003, les suivantes non lues", depuis: "1954-01-01"}
+      salaire_reference: {id: JORFTEXT000000486473, reference: "art. 12, I : « les derniers émoluments soumis à retenue afférents à l'emploi et classe ou grade et échelon occupés effectivement depuis six mois au moins » — décret n° 54-48 du 4 janvier 1954, JORF du 16 janvier 1954, p. 639 ; rédaction de 1954 gardée faute de mieux jusqu'au 30 juin 2003, les suivantes non lues", depuis: "1954-01-01"}
+      decote_par_trimestre: {id: JORFTEXT000000486473, reference: "aucune minoration par l'âge (art. 13) — décret n° 54-48 du 4 janvier 1954, JORF du 16 janvier 1954, p. 639 ; rédaction de 1954 gardée faute de mieux jusqu'au 30 juin 2003, les suivantes non lues", depuis: "1954-01-01"}
+      avantages_non_contributifs: {id: JORFTEXT000000486473, reference: "art. 7 (bonifications), art. 23 (réversion) ; la majoration pour enfants de la pension d'ancienneté (art. 13, IV), non portée — décret n° 54-48 du 4 janvier 1954, JORF du 16 janvier 1954, p. 639 ; rédaction de 1954 gardée faute de mieux jusqu'au 30 juin 2003, les suivantes non lues", depuis: "1954-01-01"}
     # PROPOSÉ, à créer : `services_ouverture_annees` de la pension d'ancienneté, 30 ans
     #   de services effectifs (art. 4, I), réduits d'un cinquième au plus par les
     #   bonifications (art. 8, II), et de la moitié des campagnes doubles, la pension
@@ -167,14 +167,14 @@ liquidation:
     surcote_par_trimestre: null
     avantages_non_contributifs: [bonifications, reversion]
     textes:
-      age_ouverture: {reference: "supposé : Lp. 221-1 et Lp. 240-2, code de 2013 ; délibérations de la réforme de 2003 non lues", depuis: "2003-07-01"}
-      age_taux_plein: {reference: "supposé : R. 232-6 : aucune minoration dès 60 ans, code de 2013 ; délibérations de la réforme de 2003 non lues", depuis: "2003-07-01"}
-      duree_requise_trimestres: {reference: "supposé : Lp. 232-1 et Lp. 232-3 : 40 annuités à 2 %, 80 % sur 160 trimestres, code de 2013 ; délibérations de la réforme de 2003 non lues", depuis: "2003-07-01"}
-      taux_plein: {reference: "supposé : Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus, code de 2013 ; délibérations de la réforme de 2003 non lues", depuis: "2003-07-01"}
-      salaire_reference: {reference: "supposé : Lp. 232-2 : le traitement de l’échelon tenu depuis 6 mois au moins, code de 2013 ; délibérations de la réforme de 2003 non lues", depuis: "2003-07-01"}
-      decote_par_trimestre: {reference: "supposé : R. 232-6, approché au trimestre : 1,5 % par année avant 60 ans, le barème I des droits ouverts depuis 2011 de 55 à 60 ans, 20 % au plus ; le barème exact est PROPOSÉ (bareme_anticipation), code de 2013 ; délibérations de la réforme de 2003 non lues", depuis: "2003-07-01"}
-      avantages_non_contributifs: {reference: "supposé : Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion), code de 2013 ; délibérations de la réforme de 2003 non lues", depuis: "2003-07-01"}
-      decote_trimestres_maximum: {reference: "supposé : R. 232-6 : le plafond du barème, 1,5 % par année avant 60 ans, le barème I des droits ouverts depuis 2011 de 55 à 60 ans, 20 % au plus, code de 2013 ; délibérations de la réforme de 2003 non lues", depuis: "2003-07-01"}
+      age_ouverture: {id: null, reference: "supposé : Lp. 221-1 et Lp. 240-2, code de 2013 ; délibérations de la réforme de 2003 non lues", depuis: "2003-07-01"}
+      age_taux_plein: {id: null, reference: "supposé : R. 232-6 : aucune minoration dès 60 ans, code de 2013 ; délibérations de la réforme de 2003 non lues", depuis: "2003-07-01"}
+      duree_requise_trimestres: {id: null, reference: "supposé : Lp. 232-1 et Lp. 232-3 : 40 annuités à 2 %, 80 % sur 160 trimestres, code de 2013 ; délibérations de la réforme de 2003 non lues", depuis: "2003-07-01"}
+      taux_plein: {id: null, reference: "supposé : Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus, code de 2013 ; délibérations de la réforme de 2003 non lues", depuis: "2003-07-01"}
+      salaire_reference: {id: null, reference: "supposé : Lp. 232-2 : le traitement de l’échelon tenu depuis 6 mois au moins, code de 2013 ; délibérations de la réforme de 2003 non lues", depuis: "2003-07-01"}
+      decote_par_trimestre: {id: null, reference: "supposé : R. 232-6, approché au trimestre : 1,5 % par année avant 60 ans, le barème I des droits ouverts depuis 2011 de 55 à 60 ans, 20 % au plus ; le barème exact est PROPOSÉ (bareme_anticipation), code de 2013 ; délibérations de la réforme de 2003 non lues", depuis: "2003-07-01"}
+      avantages_non_contributifs: {id: null, reference: "supposé : Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion), code de 2013 ; délibérations de la réforme de 2003 non lues", depuis: "2003-07-01"}
+      decote_trimestres_maximum: {id: null, reference: "supposé : R. 232-6 : le plafond du barème, 1,5 % par année avant 60 ans, le barème I des droits ouverts depuis 2011 de 55 à 60 ans, 20 % au plus, code de 2013 ; délibérations de la réforme de 2003 non lues", depuis: "2003-07-01"}
     # PROPOSÉ, à créer : `services_ouverture_annees` de la pension d'ancienneté, 30 ans
     #   (supposé), bonifications comprises, réduites d'un cinquième au plus (Lp. 221-1,
     #   Lp. 222-6) ; quinze ans pour la proportionnelle, en deçà rien que le remboursement
@@ -221,14 +221,14 @@ liquidation:
     surcote_par_trimestre: null
     avantages_non_contributifs: [bonifications, reversion]
     textes:
-      age_ouverture: {reference: "Lp. 221-1 : « à la date de cessation d'activité, la double condition de soixante ans d'âge et de trente ans de services effectifs » — loi du pays n° 2013-1, JONC du 31 mai 2013", depuis: "2013-07-01"}
-      age_taux_plein: {reference: "R. 232-6 : aucune minoration dès 60 ans — délibération n° 101/CP, JONC du 13 juin 2013", depuis: "2013-07-01"}
-      duree_requise_trimestres: {reference: "Lp. 232-1 (« quarante annuités ») et Lp. 232-3 (« 2 % des émoluments de base par annuité liquidable ») : 40 annuités à 2 %, 80 % sur 160 trimestres — loi du pays n° 2013-1, JONC du 31 mai 2013", depuis: "2013-07-01"}
-      taux_plein: {reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2013-1, JONC du 31 mai 2013", depuis: "2013-07-01"}
-      salaire_reference: {reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 6 mois au moins — loi du pays n° 2013-1, JONC du 31 mai 2013", depuis: "2013-07-01"}
-      decote_par_trimestre: {reference: "R. 232-6, approché au trimestre : 1,5 % par année avant 60 ans, le barème I des droits ouverts depuis 2011 de 55 à 60 ans, 20 % au plus ; le barème exact est PROPOSÉ (bareme_anticipation) — délibération n° 101/CP, JONC du 13 juin 2013", depuis: "2013-07-01"}
-      avantages_non_contributifs: {reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2013-1, JONC du 31 mai 2013", depuis: "2013-07-01"}
-      decote_trimestres_maximum: {reference: "R. 232-6 : le plafond du barème, 1,5 % par année avant 60 ans, le barème I des droits ouverts depuis 2011 de 55 à 60 ans, 20 % au plus — délibération n° 101/CP, JONC du 13 juin 2013", depuis: "2013-07-01"}
+      age_ouverture: {id: null, reference: "Lp. 221-1 : « à la date de cessation d'activité, la double condition de soixante ans d'âge et de trente ans de services effectifs » — loi du pays n° 2013-1, JONC du 31 mai 2013", depuis: "2013-07-01"}
+      age_taux_plein: {id: null, reference: "R. 232-6 : aucune minoration dès 60 ans — délibération n° 101/CP, JONC du 13 juin 2013", depuis: "2013-07-01"}
+      duree_requise_trimestres: {id: null, reference: "Lp. 232-1 (« quarante annuités ») et Lp. 232-3 (« 2 % des émoluments de base par annuité liquidable ») : 40 annuités à 2 %, 80 % sur 160 trimestres — loi du pays n° 2013-1, JONC du 31 mai 2013", depuis: "2013-07-01"}
+      taux_plein: {id: null, reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2013-1, JONC du 31 mai 2013", depuis: "2013-07-01"}
+      salaire_reference: {id: null, reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 6 mois au moins — loi du pays n° 2013-1, JONC du 31 mai 2013", depuis: "2013-07-01"}
+      decote_par_trimestre: {id: null, reference: "R. 232-6, approché au trimestre : 1,5 % par année avant 60 ans, le barème I des droits ouverts depuis 2011 de 55 à 60 ans, 20 % au plus ; le barème exact est PROPOSÉ (bareme_anticipation) — délibération n° 101/CP, JONC du 13 juin 2013", depuis: "2013-07-01"}
+      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2013-1, JONC du 31 mai 2013", depuis: "2013-07-01"}
+      decote_trimestres_maximum: {id: null, reference: "R. 232-6 : le plafond du barème, 1,5 % par année avant 60 ans, le barème I des droits ouverts depuis 2011 de 55 à 60 ans, 20 % au plus — délibération n° 101/CP, JONC du 13 juin 2013", depuis: "2013-07-01"}
     # PROPOSÉ, à créer : `services_ouverture_annees` de la pension d'ancienneté, 30 ans,
     #   bonifications comprises, réduites d'un cinquième au plus (Lp. 221-1, Lp. 222-6) ;
     #   quinze ans pour la proportionnelle, en deçà rien que le remboursement des retenues
@@ -278,14 +278,14 @@ liquidation:
     surcote_par_trimestre: null
     avantages_non_contributifs: [bonifications, reversion]
     textes:
-      age_ouverture: {reference: "Lp. 221-1 (inchangé) et Lp. 240-2 : soixante ans — loi du pays n° 2013-1, JONC du 31 mai 2013", depuis: "2014-03-01"}
-      age_taux_plein: {reference: "R. 232-6 : aucune minoration dès 60 ans — délibération n° 116, JONC du 27 février 2014", depuis: "2014-03-01"}
-      duree_requise_trimestres: {reference: "Lp. 232-1 ; Lp. 232-3 (minimum, art. 14) et Lp. 232-4, II (art. 15) : 40 annuités à 2 %, 80 % sur 160 trimestres — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2014-03-01"}
-      taux_plein: {reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2014-03-01"}
-      salaire_reference: {reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 6 mois au moins — loi du pays n° 2013-1, JONC du 31 mai 2013", depuis: "2014-03-01"}
-      decote_par_trimestre: {reference: "R. 232-6, approché au trimestre : 2 % par année d'âge de départ avant 60 ans, 20 % au plus (barème II) ; le barème exact est PROPOSÉ (bareme_anticipation) — délibération n° 116, JONC du 27 février 2014", depuis: "2014-03-01"}
-      avantages_non_contributifs: {reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2014-03-01"}
-      decote_trimestres_maximum: {reference: "R. 232-6 : le plafond du barème, 2 % par année d'âge de départ avant 60 ans, 20 % au plus (barème II) — délibération n° 116, JONC du 27 février 2014", depuis: "2014-03-01"}
+      age_ouverture: {id: null, reference: "Lp. 221-1 (inchangé) et Lp. 240-2 : soixante ans — loi du pays n° 2013-1, JONC du 31 mai 2013", depuis: "2014-03-01"}
+      age_taux_plein: {id: null, reference: "R. 232-6 : aucune minoration dès 60 ans — délibération n° 116, JONC du 27 février 2014", depuis: "2014-03-01"}
+      duree_requise_trimestres: {id: null, reference: "Lp. 232-1 ; Lp. 232-3 (minimum, art. 14) et Lp. 232-4, II (art. 15) : 40 annuités à 2 %, 80 % sur 160 trimestres — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2014-03-01"}
+      taux_plein: {id: null, reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2014-03-01"}
+      salaire_reference: {id: null, reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 6 mois au moins — loi du pays n° 2013-1, JONC du 31 mai 2013", depuis: "2014-03-01"}
+      decote_par_trimestre: {id: null, reference: "R. 232-6, approché au trimestre : 2 % par année d'âge de départ avant 60 ans, 20 % au plus (barème II) ; le barème exact est PROPOSÉ (bareme_anticipation) — délibération n° 116, JONC du 27 février 2014", depuis: "2014-03-01"}
+      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2014-03-01"}
+      decote_trimestres_maximum: {id: null, reference: "R. 232-6 : le plafond du barème, 2 % par année d'âge de départ avant 60 ans, 20 % au plus (barème II) — délibération n° 116, JONC du 27 février 2014", depuis: "2014-03-01"}
     # PROPOSÉ, à créer : `services_ouverture_annees` de la pension d'ancienneté, 30 ans,
     #   bonifications comprises, réduites d'un cinquième au plus (Lp. 221-1, Lp. 222-6) ;
     #   quinze ans pour la proportionnelle, en deçà rien que le remboursement des retenues
@@ -334,14 +334,14 @@ liquidation:
     surcote_par_trimestre: null
     avantages_non_contributifs: [bonifications, reversion]
     textes:
-      age_ouverture: {reference: "Lp. 221-1 (inchangé) et Lp. 240-2 : soixante ans — loi du pays n° 2013-1, JONC du 31 mai 2013", depuis: "2016-05-01"}
-      age_taux_plein: {reference: "R. 232-6 : aucune minoration dès 60 ans — arrêté n° 2016-859/GNC, JONC du 28 avril 2016", depuis: "2016-05-01"}
-      duree_requise_trimestres: {reference: "Lp. 232-3 et Lp. 232-4, II (inchangés) : 40 annuités à 2 %, 80 % sur 160 trimestres — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2016-05-01"}
-      taux_plein: {reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2016-05-01"}
-      salaire_reference: {reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 6 mois au moins — loi du pays n° 2016-4, JONC du 18 février 2016", depuis: "2016-05-01"}
-      decote_par_trimestre: {reference: "R. 232-6, approché au trimestre : 2 % par année avant 60 ans, 30 % au plus ; le barème exact est PROPOSÉ (bareme_anticipation) — arrêté n° 2016-859/GNC, JONC du 28 avril 2016", depuis: "2016-05-01"}
-      avantages_non_contributifs: {reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2016-05-01"}
-      decote_trimestres_maximum: {reference: "R. 232-6 : le plafond du barème, 2 % par année avant 60 ans, 30 % au plus — arrêté n° 2016-859/GNC, JONC du 28 avril 2016", depuis: "2016-05-01"}
+      age_ouverture: {id: null, reference: "Lp. 221-1 (inchangé) et Lp. 240-2 : soixante ans — loi du pays n° 2013-1, JONC du 31 mai 2013", depuis: "2016-05-01"}
+      age_taux_plein: {id: null, reference: "R. 232-6 : aucune minoration dès 60 ans — arrêté n° 2016-859/GNC, JONC du 28 avril 2016", depuis: "2016-05-01"}
+      duree_requise_trimestres: {id: null, reference: "Lp. 232-3 et Lp. 232-4, II (inchangés) : 40 annuités à 2 %, 80 % sur 160 trimestres — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2016-05-01"}
+      taux_plein: {id: null, reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2016-05-01"}
+      salaire_reference: {id: null, reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 6 mois au moins — loi du pays n° 2016-4, JONC du 18 février 2016", depuis: "2016-05-01"}
+      decote_par_trimestre: {id: null, reference: "R. 232-6, approché au trimestre : 2 % par année avant 60 ans, 30 % au plus ; le barème exact est PROPOSÉ (bareme_anticipation) — arrêté n° 2016-859/GNC, JONC du 28 avril 2016", depuis: "2016-05-01"}
+      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2016-05-01"}
+      decote_trimestres_maximum: {id: null, reference: "R. 232-6 : le plafond du barème, 2 % par année avant 60 ans, 30 % au plus — arrêté n° 2016-859/GNC, JONC du 28 avril 2016", depuis: "2016-05-01"}
     # PROPOSÉ, à créer : `services_ouverture_annees` de la pension d'ancienneté, 30 ans,
     #   bonifications comprises, réduites d'un cinquième au plus (Lp. 221-1, Lp. 222-6) ;
     #   quinze ans pour la proportionnelle, en deçà rien que le remboursement des retenues
@@ -381,14 +381,14 @@ liquidation:
     surcote_par_trimestre: null
     avantages_non_contributifs: [bonifications, reversion]
     textes:
-      age_ouverture: {reference: "Lp. 221-1 (inchangé) et Lp. 240-2 : soixante ans — loi du pays n° 2013-1, JONC du 31 mai 2013", depuis: "2018-10-01"}
-      age_taux_plein: {reference: "R. 232-6 : aucune minoration dès 60 ans — arrêté n° 2018-1591/GNC, JONC du 12 juillet 2018", depuis: "2018-10-01"}
-      duree_requise_trimestres: {reference: "Lp. 232-3 et Lp. 232-4, II (inchangés) : 40 annuités à 2 %, 80 % sur 160 trimestres — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2018-10-01"}
-      taux_plein: {reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2018-10-01"}
-      salaire_reference: {reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 6 mois au moins — loi du pays n° 2016-4, JONC du 18 février 2016", depuis: "2018-10-01"}
-      decote_par_trimestre: {reference: "R. 232-6, approché au trimestre : 3 % par année de 56 à 60 ans, 37 % au plus (2,5 % par année de 50 à 55 ans, 2 % avant : approché) ; le barème exact est PROPOSÉ (bareme_anticipation) — arrêté n° 2018-1591/GNC, JONC du 12 juillet 2018", depuis: "2018-10-01"}
-      avantages_non_contributifs: {reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2018-10-01"}
-      decote_trimestres_maximum: {reference: "R. 232-6 : le plafond du barème, 3 % par année de 56 à 60 ans, 37 % au plus (2,5 % par année de 50 à 55 ans, 2 % avant : approché) — arrêté n° 2018-1591/GNC, JONC du 12 juillet 2018", depuis: "2018-10-01"}
+      age_ouverture: {id: null, reference: "Lp. 221-1 (inchangé) et Lp. 240-2 : soixante ans — loi du pays n° 2013-1, JONC du 31 mai 2013", depuis: "2018-10-01"}
+      age_taux_plein: {id: null, reference: "R. 232-6 : aucune minoration dès 60 ans — arrêté n° 2018-1591/GNC, JONC du 12 juillet 2018", depuis: "2018-10-01"}
+      duree_requise_trimestres: {id: null, reference: "Lp. 232-3 et Lp. 232-4, II (inchangés) : 40 annuités à 2 %, 80 % sur 160 trimestres — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2018-10-01"}
+      taux_plein: {id: null, reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2018-10-01"}
+      salaire_reference: {id: null, reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 6 mois au moins — loi du pays n° 2016-4, JONC du 18 février 2016", depuis: "2018-10-01"}
+      decote_par_trimestre: {id: null, reference: "R. 232-6, approché au trimestre : 3 % par année de 56 à 60 ans, 37 % au plus (2,5 % par année de 50 à 55 ans, 2 % avant : approché) ; le barème exact est PROPOSÉ (bareme_anticipation) — arrêté n° 2018-1591/GNC, JONC du 12 juillet 2018", depuis: "2018-10-01"}
+      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2018-10-01"}
+      decote_trimestres_maximum: {id: null, reference: "R. 232-6 : le plafond du barème, 3 % par année de 56 à 60 ans, 37 % au plus (2,5 % par année de 50 à 55 ans, 2 % avant : approché) — arrêté n° 2018-1591/GNC, JONC du 12 juillet 2018", depuis: "2018-10-01"}
     # PROPOSÉ, à créer : `services_ouverture_annees` de la pension d'ancienneté, 30 ans,
     #   bonifications comprises, réduites d'un cinquième au plus (Lp. 221-1, Lp. 222-6) ;
     #   quinze ans pour la proportionnelle, en deçà rien que le remboursement des retenues
@@ -426,14 +426,14 @@ liquidation:
     surcote_par_trimestre: null
     avantages_non_contributifs: [bonifications, reversion]
     textes:
-      age_ouverture: {reference: "Lp. 221-1 : les mots « , à la date de cessation d'activité, » supprimés (art. 1er, 1°) — loi du pays n° 2019-11, JONC du 18 avril 2019", depuis: "2019-05-01"}
-      age_taux_plein: {reference: "R. 232-6 : aucune minoration dès 60 ans — arrêté n° 2018-1591/GNC, JONC du 12 juillet 2018", depuis: "2019-05-01"}
-      duree_requise_trimestres: {reference: "Lp. 232-1 et Lp. 232-3 (inchangés) : 40 annuités à 2 %, 80 % sur 160 trimestres — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2019-05-01"}
-      taux_plein: {reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2019-05-01"}
-      salaire_reference: {reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 6 mois au moins — loi du pays n° 2016-4, JONC du 18 février 2016", depuis: "2019-05-01"}
-      decote_par_trimestre: {reference: "R. 232-6, approché au trimestre : le barème de 2018 : 3 % par année de 56 à 60 ans, 37 % au plus ; le barème exact est PROPOSÉ (bareme_anticipation) — arrêté n° 2018-1591/GNC, JONC du 12 juillet 2018", depuis: "2019-05-01"}
-      avantages_non_contributifs: {reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2019-05-01"}
-      decote_trimestres_maximum: {reference: "R. 232-6 : le plafond du barème, le barème de 2018 : 3 % par année de 56 à 60 ans, 37 % au plus — arrêté n° 2018-1591/GNC, JONC du 12 juillet 2018", depuis: "2019-05-01"}
+      age_ouverture: {id: null, reference: "Lp. 221-1 : les mots « , à la date de cessation d'activité, » supprimés (art. 1er, 1°) — loi du pays n° 2019-11, JONC du 18 avril 2019", depuis: "2019-05-01"}
+      age_taux_plein: {id: null, reference: "R. 232-6 : aucune minoration dès 60 ans — arrêté n° 2018-1591/GNC, JONC du 12 juillet 2018", depuis: "2019-05-01"}
+      duree_requise_trimestres: {id: null, reference: "Lp. 232-1 et Lp. 232-3 (inchangés) : 40 annuités à 2 %, 80 % sur 160 trimestres — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2019-05-01"}
+      taux_plein: {id: null, reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2019-05-01"}
+      salaire_reference: {id: null, reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 6 mois au moins — loi du pays n° 2016-4, JONC du 18 février 2016", depuis: "2019-05-01"}
+      decote_par_trimestre: {id: null, reference: "R. 232-6, approché au trimestre : le barème de 2018 : 3 % par année de 56 à 60 ans, 37 % au plus ; le barème exact est PROPOSÉ (bareme_anticipation) — arrêté n° 2018-1591/GNC, JONC du 12 juillet 2018", depuis: "2019-05-01"}
+      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2019-05-01"}
+      decote_trimestres_maximum: {id: null, reference: "R. 232-6 : le plafond du barème, le barème de 2018 : 3 % par année de 56 à 60 ans, 37 % au plus — arrêté n° 2018-1591/GNC, JONC du 12 juillet 2018", depuis: "2019-05-01"}
     # PROPOSÉ, à créer : `services_ouverture_annees` de la pension d'ancienneté, 30 ans,
     #   bonifications comprises, réduites d'un cinquième au plus (Lp. 221-1, Lp. 222-6) ;
     #   quinze ans pour la proportionnelle, en deçà rien que le remboursement des retenues
@@ -473,14 +473,14 @@ liquidation:
     surcote_par_trimestre: null
     avantages_non_contributifs: [bonifications, reversion]
     textes:
-      age_ouverture: {reference: "Lp. 221-1 : « à la date d'admission à la retraite, [...] soixante ans d'âge et de trente-cinq ans de services effectifs », 30,5 ans en 2023 — loi du pays n° 2022-5, JONC du 5 mai 2022", depuis: "2023-01-01"}
-      age_taux_plein: {reference: "R. 232-6 : aucune minoration dès 60 ans — arrêté n° 2018-1591/GNC, JONC du 12 juillet 2018", depuis: "2023-01-01"}
-      duree_requise_trimestres: {reference: "Lp. 232-1 et Lp. 232-3 (inchangés) : 40 annuités à 2 %, 80 % sur 160 trimestres — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2023-01-01"}
-      taux_plein: {reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2023-01-01"}
-      salaire_reference: {reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 8 mois au moins — loi du pays n° 2022-5, JONC du 5 mai 2022", depuis: "2023-01-01"}
-      decote_par_trimestre: {reference: "R. 232-6, approché au trimestre : le barème de 2018 : 3 % par année de 56 à 60 ans, 37 % au plus ; le barème exact est PROPOSÉ (bareme_anticipation) — arrêté n° 2018-1591/GNC, JONC du 12 juillet 2018", depuis: "2023-01-01"}
-      avantages_non_contributifs: {reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2023-01-01"}
-      decote_trimestres_maximum: {reference: "R. 232-6 : le plafond du barème, le barème de 2018 : 3 % par année de 56 à 60 ans, 37 % au plus — arrêté n° 2018-1591/GNC, JONC du 12 juillet 2018", depuis: "2023-01-01"}
+      age_ouverture: {id: null, reference: "Lp. 221-1 : « à la date d'admission à la retraite, [...] soixante ans d'âge et de trente-cinq ans de services effectifs », 30,5 ans en 2023 — loi du pays n° 2022-5, JONC du 5 mai 2022", depuis: "2023-01-01"}
+      age_taux_plein: {id: null, reference: "R. 232-6 : aucune minoration dès 60 ans — arrêté n° 2018-1591/GNC, JONC du 12 juillet 2018", depuis: "2023-01-01"}
+      duree_requise_trimestres: {id: null, reference: "Lp. 232-1 et Lp. 232-3 (inchangés) : 40 annuités à 2 %, 80 % sur 160 trimestres — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2023-01-01"}
+      taux_plein: {id: null, reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2023-01-01"}
+      salaire_reference: {id: null, reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 8 mois au moins — loi du pays n° 2022-5, JONC du 5 mai 2022", depuis: "2023-01-01"}
+      decote_par_trimestre: {id: null, reference: "R. 232-6, approché au trimestre : le barème de 2018 : 3 % par année de 56 à 60 ans, 37 % au plus ; le barème exact est PROPOSÉ (bareme_anticipation) — arrêté n° 2018-1591/GNC, JONC du 12 juillet 2018", depuis: "2023-01-01"}
+      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2023-01-01"}
+      decote_trimestres_maximum: {id: null, reference: "R. 232-6 : le plafond du barème, le barème de 2018 : 3 % par année de 56 à 60 ans, 37 % au plus — arrêté n° 2018-1591/GNC, JONC du 12 juillet 2018", depuis: "2023-01-01"}
     # PROPOSÉ, à créer : `services_ouverture_annees` de la pension d'ancienneté, 30,5
     #   ans, bonifications comprises, réduites d'un cinquième au plus (Lp. 221-1, Lp.
     #   222-6) ; quinze ans pour la proportionnelle, en deçà rien que le remboursement des
@@ -521,14 +521,14 @@ liquidation:
     surcote_par_trimestre: null
     avantages_non_contributifs: [bonifications, reversion]
     textes:
-      age_ouverture: {reference: "Lp. 221-1 : « soixante ans d'âge » ; 31 ans de services en 2024 — loi du pays n° 2022-5, JONC du 5 mai 2022", depuis: "2024-01-01"}
-      age_taux_plein: {reference: "R. 232-6 : aucune minoration dès 60 ans — délibération n° 346, JONC du 29 septembre 2023", depuis: "2024-01-01"}
-      duree_requise_trimestres: {reference: "Lp. 232-1 et Lp. 232-3 (inchangés) : 40 annuités à 2 %, 80 % sur 160 trimestres — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2024-01-01"}
-      taux_plein: {reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2024-01-01"}
-      salaire_reference: {reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 10 mois au moins — loi du pays n° 2022-5, JONC du 5 mai 2022", depuis: "2024-01-01"}
-      decote_par_trimestre: {reference: "R. 232-6, approché au trimestre : 16 % deux ans avant 60 ans, 24 % trois ans avant, 34 % au plus pour 35 % (10 % la dernière année : approché) ; le barème exact est PROPOSÉ (bareme_anticipation) — délibération n° 346, JONC du 29 septembre 2023", depuis: "2024-01-01"}
-      avantages_non_contributifs: {reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2024-01-01"}
-      decote_trimestres_maximum: {reference: "R. 232-6 : le plafond du barème, 16 % deux ans avant 60 ans, 24 % trois ans avant, 34 % au plus pour 35 % (10 % la dernière année : approché) — délibération n° 346, JONC du 29 septembre 2023", depuis: "2024-01-01"}
+      age_ouverture: {id: null, reference: "Lp. 221-1 : « soixante ans d'âge » ; 31 ans de services en 2024 — loi du pays n° 2022-5, JONC du 5 mai 2022", depuis: "2024-01-01"}
+      age_taux_plein: {id: null, reference: "R. 232-6 : aucune minoration dès 60 ans — délibération n° 346, JONC du 29 septembre 2023", depuis: "2024-01-01"}
+      duree_requise_trimestres: {id: null, reference: "Lp. 232-1 et Lp. 232-3 (inchangés) : 40 annuités à 2 %, 80 % sur 160 trimestres — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2024-01-01"}
+      taux_plein: {id: null, reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2024-01-01"}
+      salaire_reference: {id: null, reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 10 mois au moins — loi du pays n° 2022-5, JONC du 5 mai 2022", depuis: "2024-01-01"}
+      decote_par_trimestre: {id: null, reference: "R. 232-6, approché au trimestre : 16 % deux ans avant 60 ans, 24 % trois ans avant, 34 % au plus pour 35 % (10 % la dernière année : approché) ; le barème exact est PROPOSÉ (bareme_anticipation) — délibération n° 346, JONC du 29 septembre 2023", depuis: "2024-01-01"}
+      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2024-01-01"}
+      decote_trimestres_maximum: {id: null, reference: "R. 232-6 : le plafond du barème, 16 % deux ans avant 60 ans, 24 % trois ans avant, 34 % au plus pour 35 % (10 % la dernière année : approché) — délibération n° 346, JONC du 29 septembre 2023", depuis: "2024-01-01"}
     # PROPOSÉ, à créer : `services_ouverture_annees` de la pension d'ancienneté, 31 ans,
     #   bonifications comprises, réduites d'un cinquième au plus (Lp. 221-1, Lp. 222-6) ;
     #   quinze ans pour la proportionnelle, en deçà rien que le remboursement des retenues
@@ -570,14 +570,14 @@ liquidation:
     surcote_par_trimestre: null
     avantages_non_contributifs: [bonifications, reversion]
     textes:
-      age_ouverture: {reference: "Lp. 221-1 : « à compter du 1er janvier 2025 : 60 ans et 6 mois » ; Lp. 240-2 : jouissance de la proportionnelle à 60 ans et 6 mois — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2025-01-01"}
-      age_taux_plein: {reference: "R. 232-6 : aucune minoration dès 60 ans et 6 mois — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2025-01-01"}
-      duree_requise_trimestres: {reference: "Lp. 232-1 et Lp. 232-3 (inchangés) : 40 annuités à 2 %, 80 % sur 160 trimestres — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2025-01-01"}
-      taux_plein: {reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2025-01-01"}
-      salaire_reference: {reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 12 mois au moins — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2025-01-01"}
-      decote_par_trimestre: {reference: "R. 232-6, approché au trimestre : 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) ; le barème exact est PROPOSÉ (bareme_anticipation) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2025-01-01"}
-      avantages_non_contributifs: {reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2025-01-01"}
-      decote_trimestres_maximum: {reference: "R. 232-6 : le plafond du barème, 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2025-01-01"}
+      age_ouverture: {id: null, reference: "Lp. 221-1 : « à compter du 1er janvier 2025 : 60 ans et 6 mois » ; Lp. 240-2 : jouissance de la proportionnelle à 60 ans et 6 mois — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2025-01-01"}
+      age_taux_plein: {id: null, reference: "R. 232-6 : aucune minoration dès 60 ans et 6 mois — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2025-01-01"}
+      duree_requise_trimestres: {id: null, reference: "Lp. 232-1 et Lp. 232-3 (inchangés) : 40 annuités à 2 %, 80 % sur 160 trimestres — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2025-01-01"}
+      taux_plein: {id: null, reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2025-01-01"}
+      salaire_reference: {id: null, reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 12 mois au moins — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2025-01-01"}
+      decote_par_trimestre: {id: null, reference: "R. 232-6, approché au trimestre : 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) ; le barème exact est PROPOSÉ (bareme_anticipation) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2025-01-01"}
+      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2025-01-01"}
+      decote_trimestres_maximum: {id: null, reference: "R. 232-6 : le plafond du barème, 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2025-01-01"}
     # PROPOSÉ, à créer : `services_ouverture_annees` de la pension d'ancienneté, 31,5
     #   ans, bonifications comprises, réduites d'un cinquième au plus (Lp. 221-1, Lp.
     #   222-6) ; quinze ans pour la proportionnelle, en deçà rien que le remboursement des
@@ -621,14 +621,14 @@ liquidation:
     surcote_par_trimestre: null
     avantages_non_contributifs: [bonifications, reversion]
     textes:
-      age_ouverture: {reference: "Lp. 221-1 et Lp. 240-2 : « 61 ans » — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2026-01-01"}
-      age_taux_plein: {reference: "R. 232-6 : aucune minoration dès 61 ans — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2026-01-01"}
-      duree_requise_trimestres: {reference: "Lp. 232-1 et Lp. 232-3 (inchangés) : 40 annuités à 2 %, 80 % sur 160 trimestres — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2026-01-01"}
-      taux_plein: {reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2026-01-01"}
-      salaire_reference: {reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 14 mois au moins — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2026-01-01"}
-      decote_par_trimestre: {reference: "R. 232-6, approché au trimestre : 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) ; le barème exact est PROPOSÉ (bareme_anticipation) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2026-01-01"}
-      avantages_non_contributifs: {reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2026-01-01"}
-      decote_trimestres_maximum: {reference: "R. 232-6 : le plafond du barème, 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2026-01-01"}
+      age_ouverture: {id: null, reference: "Lp. 221-1 et Lp. 240-2 : « 61 ans » — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2026-01-01"}
+      age_taux_plein: {id: null, reference: "R. 232-6 : aucune minoration dès 61 ans — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2026-01-01"}
+      duree_requise_trimestres: {id: null, reference: "Lp. 232-1 et Lp. 232-3 (inchangés) : 40 annuités à 2 %, 80 % sur 160 trimestres — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2026-01-01"}
+      taux_plein: {id: null, reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2026-01-01"}
+      salaire_reference: {id: null, reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 14 mois au moins — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2026-01-01"}
+      decote_par_trimestre: {id: null, reference: "R. 232-6, approché au trimestre : 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) ; le barème exact est PROPOSÉ (bareme_anticipation) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2026-01-01"}
+      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2026-01-01"}
+      decote_trimestres_maximum: {id: null, reference: "R. 232-6 : le plafond du barème, 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2026-01-01"}
     # PROPOSÉ, à créer : `services_ouverture_annees` de la pension d'ancienneté, 32 ans,
     #   bonifications comprises, réduites d'un cinquième au plus (Lp. 221-1, Lp. 222-6) ;
     #   quinze ans pour la proportionnelle, en deçà rien que le remboursement des retenues
@@ -664,14 +664,14 @@ liquidation:
     surcote_par_trimestre: null
     avantages_non_contributifs: [bonifications, reversion]
     textes:
-      age_ouverture: {reference: "Lp. 221-1 et Lp. 240-2 : « 61 ans et 6 mois » — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2027-01-01"}
-      age_taux_plein: {reference: "R. 232-6 : aucune minoration dès 61 ans et 6 mois — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2027-01-01"}
-      duree_requise_trimestres: {reference: "Lp. 232-1 et Lp. 232-3 (inchangés) : 40 annuités à 2 %, 80 % sur 160 trimestres — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2027-01-01"}
-      taux_plein: {reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2027-01-01"}
-      salaire_reference: {reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 16 mois au moins — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2027-01-01"}
-      decote_par_trimestre: {reference: "R. 232-6, approché au trimestre : 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) ; le barème exact est PROPOSÉ (bareme_anticipation) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2027-01-01"}
-      avantages_non_contributifs: {reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2027-01-01"}
-      decote_trimestres_maximum: {reference: "R. 232-6 : le plafond du barème, 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2027-01-01"}
+      age_ouverture: {id: null, reference: "Lp. 221-1 et Lp. 240-2 : « 61 ans et 6 mois » — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2027-01-01"}
+      age_taux_plein: {id: null, reference: "R. 232-6 : aucune minoration dès 61 ans et 6 mois — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2027-01-01"}
+      duree_requise_trimestres: {id: null, reference: "Lp. 232-1 et Lp. 232-3 (inchangés) : 40 annuités à 2 %, 80 % sur 160 trimestres — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2027-01-01"}
+      taux_plein: {id: null, reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2027-01-01"}
+      salaire_reference: {id: null, reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 16 mois au moins — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2027-01-01"}
+      decote_par_trimestre: {id: null, reference: "R. 232-6, approché au trimestre : 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) ; le barème exact est PROPOSÉ (bareme_anticipation) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2027-01-01"}
+      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2027-01-01"}
+      decote_trimestres_maximum: {id: null, reference: "R. 232-6 : le plafond du barème, 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2027-01-01"}
     # PROPOSÉ, à créer : `services_ouverture_annees` de la pension d'ancienneté, 32,5
     #   ans, bonifications comprises, réduites d'un cinquième au plus (Lp. 221-1, Lp.
     #   222-6) ; quinze ans pour la proportionnelle, en deçà rien que le remboursement des
@@ -707,14 +707,14 @@ liquidation:
     surcote_par_trimestre: null
     avantages_non_contributifs: [bonifications, reversion]
     textes:
-      age_ouverture: {reference: "Lp. 221-1, 1er alinéa, et Lp. 240-2 : « 62 ans » — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2028-01-01"}
-      age_taux_plein: {reference: "R. 232-6 : aucune minoration dès 62 ans — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2028-01-01"}
-      duree_requise_trimestres: {reference: "Lp. 232-1 et Lp. 232-3 (inchangés) : 40 annuités à 2 %, 80 % sur 160 trimestres — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2028-01-01"}
-      taux_plein: {reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2028-01-01"}
-      salaire_reference: {reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 16 mois au moins — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2028-01-01"}
-      decote_par_trimestre: {reference: "R. 232-6, approché au trimestre : 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) ; le barème exact est PROPOSÉ (bareme_anticipation) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2028-01-01"}
-      avantages_non_contributifs: {reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2028-01-01"}
-      decote_trimestres_maximum: {reference: "R. 232-6 : le plafond du barème, 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2028-01-01"}
+      age_ouverture: {id: null, reference: "Lp. 221-1, 1er alinéa, et Lp. 240-2 : « 62 ans » — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2028-01-01"}
+      age_taux_plein: {id: null, reference: "R. 232-6 : aucune minoration dès 62 ans — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2028-01-01"}
+      duree_requise_trimestres: {id: null, reference: "Lp. 232-1 et Lp. 232-3 (inchangés) : 40 annuités à 2 %, 80 % sur 160 trimestres — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2028-01-01"}
+      taux_plein: {id: null, reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2028-01-01"}
+      salaire_reference: {id: null, reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 16 mois au moins — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2028-01-01"}
+      decote_par_trimestre: {id: null, reference: "R. 232-6, approché au trimestre : 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) ; le barème exact est PROPOSÉ (bareme_anticipation) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2028-01-01"}
+      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2028-01-01"}
+      decote_trimestres_maximum: {id: null, reference: "R. 232-6 : le plafond du barème, 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2028-01-01"}
     # PROPOSÉ, à créer : `services_ouverture_annees` de la pension d'ancienneté, 33 ans,
     #   bonifications comprises, réduites d'un cinquième au plus (Lp. 221-1, Lp. 222-6) ;
     #   quinze ans pour la proportionnelle, en deçà rien que le remboursement des retenues
@@ -750,14 +750,14 @@ liquidation:
     surcote_par_trimestre: null
     avantages_non_contributifs: [bonifications, reversion]
     textes:
-      age_ouverture: {reference: "Lp. 221-1, 1er alinéa, et Lp. 240-2 : « 62 ans » — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2029-01-01"}
-      age_taux_plein: {reference: "R. 232-6 : aucune minoration dès 62 ans — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2029-01-01"}
-      duree_requise_trimestres: {reference: "Lp. 232-1 et Lp. 232-3 (inchangés) : 40 annuités à 2 %, 80 % sur 160 trimestres — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2029-01-01"}
-      taux_plein: {reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2029-01-01"}
-      salaire_reference: {reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 16 mois au moins — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2029-01-01"}
-      decote_par_trimestre: {reference: "R. 232-6, approché au trimestre : 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) ; le barème exact est PROPOSÉ (bareme_anticipation) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2029-01-01"}
-      avantages_non_contributifs: {reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2029-01-01"}
-      decote_trimestres_maximum: {reference: "R. 232-6 : le plafond du barème, 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2029-01-01"}
+      age_ouverture: {id: null, reference: "Lp. 221-1, 1er alinéa, et Lp. 240-2 : « 62 ans » — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2029-01-01"}
+      age_taux_plein: {id: null, reference: "R. 232-6 : aucune minoration dès 62 ans — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2029-01-01"}
+      duree_requise_trimestres: {id: null, reference: "Lp. 232-1 et Lp. 232-3 (inchangés) : 40 annuités à 2 %, 80 % sur 160 trimestres — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2029-01-01"}
+      taux_plein: {id: null, reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2029-01-01"}
+      salaire_reference: {id: null, reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 16 mois au moins — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2029-01-01"}
+      decote_par_trimestre: {id: null, reference: "R. 232-6, approché au trimestre : 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) ; le barème exact est PROPOSÉ (bareme_anticipation) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2029-01-01"}
+      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2029-01-01"}
+      decote_trimestres_maximum: {id: null, reference: "R. 232-6 : le plafond du barème, 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2029-01-01"}
     # PROPOSÉ, à créer : `services_ouverture_annees` de la pension d'ancienneté, 33,5
     #   ans, bonifications comprises, réduites d'un cinquième au plus (Lp. 221-1, Lp.
     #   222-6) ; quinze ans pour la proportionnelle, en deçà rien que le remboursement des
@@ -793,14 +793,14 @@ liquidation:
     surcote_par_trimestre: null
     avantages_non_contributifs: [bonifications, reversion]
     textes:
-      age_ouverture: {reference: "Lp. 221-1, 1er alinéa, et Lp. 240-2 : « 62 ans » — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2030-01-01"}
-      age_taux_plein: {reference: "R. 232-6 : aucune minoration dès 62 ans — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2030-01-01"}
-      duree_requise_trimestres: {reference: "Lp. 232-1 et Lp. 232-3 (inchangés) : 40 annuités à 2 %, 80 % sur 160 trimestres — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2030-01-01"}
-      taux_plein: {reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2030-01-01"}
-      salaire_reference: {reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 16 mois au moins — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2030-01-01"}
-      decote_par_trimestre: {reference: "R. 232-6, approché au trimestre : 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) ; le barème exact est PROPOSÉ (bareme_anticipation) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2030-01-01"}
-      avantages_non_contributifs: {reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2030-01-01"}
-      decote_trimestres_maximum: {reference: "R. 232-6 : le plafond du barème, 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2030-01-01"}
+      age_ouverture: {id: null, reference: "Lp. 221-1, 1er alinéa, et Lp. 240-2 : « 62 ans » — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2030-01-01"}
+      age_taux_plein: {id: null, reference: "R. 232-6 : aucune minoration dès 62 ans — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2030-01-01"}
+      duree_requise_trimestres: {id: null, reference: "Lp. 232-1 et Lp. 232-3 (inchangés) : 40 annuités à 2 %, 80 % sur 160 trimestres — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2030-01-01"}
+      taux_plein: {id: null, reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2030-01-01"}
+      salaire_reference: {id: null, reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 16 mois au moins — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2030-01-01"}
+      decote_par_trimestre: {id: null, reference: "R. 232-6, approché au trimestre : 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) ; le barème exact est PROPOSÉ (bareme_anticipation) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2030-01-01"}
+      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2030-01-01"}
+      decote_trimestres_maximum: {id: null, reference: "R. 232-6 : le plafond du barème, 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2030-01-01"}
     # PROPOSÉ, à créer : `services_ouverture_annees` de la pension d'ancienneté, 34 ans,
     #   bonifications comprises, réduites d'un cinquième au plus (Lp. 221-1, Lp. 222-6) ;
     #   quinze ans pour la proportionnelle, en deçà rien que le remboursement des retenues
@@ -837,14 +837,14 @@ liquidation:
     surcote_par_trimestre: null
     avantages_non_contributifs: [bonifications, reversion]
     textes:
-      age_ouverture: {reference: "Lp. 221-1, 1er alinéa, et Lp. 240-2 : « 62 ans » — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2031-01-01"}
-      age_taux_plein: {reference: "R. 232-6 : aucune minoration dès 62 ans — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2031-01-01"}
-      duree_requise_trimestres: {reference: "Lp. 232-1 et Lp. 232-3 (inchangés) : 40 annuités à 2 %, 80 % sur 160 trimestres — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2031-01-01"}
-      taux_plein: {reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2031-01-01"}
-      salaire_reference: {reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 16 mois au moins — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2031-01-01"}
-      decote_par_trimestre: {reference: "R. 232-6, approché au trimestre : 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) ; le barème exact est PROPOSÉ (bareme_anticipation) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2031-01-01"}
-      avantages_non_contributifs: {reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2031-01-01"}
-      decote_trimestres_maximum: {reference: "R. 232-6 : le plafond du barème, 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2031-01-01"}
+      age_ouverture: {id: null, reference: "Lp. 221-1, 1er alinéa, et Lp. 240-2 : « 62 ans » — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2031-01-01"}
+      age_taux_plein: {id: null, reference: "R. 232-6 : aucune minoration dès 62 ans — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2031-01-01"}
+      duree_requise_trimestres: {id: null, reference: "Lp. 232-1 et Lp. 232-3 (inchangés) : 40 annuités à 2 %, 80 % sur 160 trimestres — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2031-01-01"}
+      taux_plein: {id: null, reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2031-01-01"}
+      salaire_reference: {id: null, reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 16 mois au moins — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2031-01-01"}
+      decote_par_trimestre: {id: null, reference: "R. 232-6, approché au trimestre : 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) ; le barème exact est PROPOSÉ (bareme_anticipation) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2031-01-01"}
+      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2031-01-01"}
+      decote_trimestres_maximum: {id: null, reference: "R. 232-6 : le plafond du barème, 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2031-01-01"}
     # PROPOSÉ, à créer : `services_ouverture_annees` de la pension d'ancienneté, 34,5
     #   ans, bonifications comprises, réduites d'un cinquième au plus (Lp. 221-1, Lp.
     #   222-6) ; quinze ans pour la proportionnelle, en deçà rien que le remboursement des
@@ -880,14 +880,14 @@ liquidation:
     surcote_par_trimestre: null
     avantages_non_contributifs: [bonifications, reversion]
     textes:
-      age_ouverture: {reference: "Lp. 221-1, 1er alinéa, et Lp. 240-2 : « 62 ans » — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2032-01-01"}
-      age_taux_plein: {reference: "R. 232-6 : aucune minoration dès 62 ans — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2032-01-01"}
-      duree_requise_trimestres: {reference: "Lp. 232-1 et Lp. 232-3 (inchangés) : 40 annuités à 2 %, 80 % sur 160 trimestres — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2032-01-01"}
-      taux_plein: {reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2032-01-01"}
-      salaire_reference: {reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 16 mois au moins — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2032-01-01"}
-      decote_par_trimestre: {reference: "R. 232-6, approché au trimestre : 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) ; le barème exact est PROPOSÉ (bareme_anticipation) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2032-01-01"}
-      avantages_non_contributifs: {reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2032-01-01"}
-      decote_trimestres_maximum: {reference: "R. 232-6 : le plafond du barème, 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2032-01-01"}
+      age_ouverture: {id: null, reference: "Lp. 221-1, 1er alinéa, et Lp. 240-2 : « 62 ans » — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2032-01-01"}
+      age_taux_plein: {id: null, reference: "R. 232-6 : aucune minoration dès 62 ans — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2032-01-01"}
+      duree_requise_trimestres: {id: null, reference: "Lp. 232-1 et Lp. 232-3 (inchangés) : 40 annuités à 2 %, 80 % sur 160 trimestres — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2032-01-01"}
+      taux_plein: {id: null, reference: "Lp. 232-3 : « 2 % des émoluments de base par annuité liquidable » ; Lp. 232-1 : « quarante annuités » au plus — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2032-01-01"}
+      salaire_reference: {id: null, reference: "Lp. 232-2 : le traitement de l’échelon tenu depuis 16 mois au moins — loi du pays n° 2024-10, JONC du 19 septembre 2024", depuis: "2032-01-01"}
+      decote_par_trimestre: {id: null, reference: "R. 232-6, approché au trimestre : 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) ; le barème exact est PROPOSÉ (bareme_anticipation) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2032-01-01"}
+      avantages_non_contributifs: {id: null, reference: "Lp. 222-4 (bonifications), Lp. 232-8 (enfants), Lp. 261-1 (réversion) — loi du pays n° 2014-5, JONC du 25 février 2014", depuis: "2032-01-01"}
+      decote_trimestres_maximum: {id: null, reference: "R. 232-6 : le plafond du barème, 16 % deux ans avant l'âge, 24 % trois ans avant, 40 % au plus (10 % la dernière année, 35 % la quatrième : approchés) — délibération n° 153/CP, JONC du 3 octobre 2024", depuis: "2032-01-01"}
     # PROPOSÉ, à créer : `services_ouverture_annees` de la pension d'ancienneté, 35 ans,
     #   bonifications comprises, réduites d'un cinquième au plus (Lp. 221-1, Lp. 222-6) ;
     #   quinze ans pour la proportionnelle, en deçà rien que le remboursement des retenues
@@ -918,16 +918,16 @@ cotisation:
     taux_cotisation_retraite: 0.260000
     part_salariale: 0.230769
     textes:
-      taux_cotisation_retraite: {reference: "décret n° 54-48, art. 2 (retenue) et art. 50 (contribution) — au 1954-01-01 : retenue 6 %, contribution 20 % — décret n° 54-48, art. 2 : « une retenue de 6 p. 100 » sur le traitement, et art. 50, 2° : « La contribution de 20 p. 100 supportée par le budget qui a la charge du traitement » ; les délibérations qui les ont changés jusqu'au code de 2013 ne sont pas lues : les taux de 1954 restent supposés jusqu'au 1er juillet 2013", depuis: "1954-01-01"}
-      assiette: {reference: "décret n° 54-48, art. 2 : la retenue porte sur le « traitement fixe » ; « Ne sont pas soumises à retenues [...] les indemnités de résidence » ; la majoration de 73 % du code de 2013 n'est pas lue avant lui", depuis: "1954-01-01"}
+      taux_cotisation_retraite: {id: JORFTEXT000000486473, reference: "décret n° 54-48, art. 2 (retenue) et art. 50 (contribution) — au 1954-01-01 : retenue 6 %, contribution 20 % — décret n° 54-48, art. 2 : « une retenue de 6 p. 100 » sur le traitement, et art. 50, 2° : « La contribution de 20 p. 100 supportée par le budget qui a la charge du traitement » ; les délibérations qui les ont changés jusqu'au code de 2013 ne sont pas lues : les taux de 1954 restent supposés jusqu'au 1er juillet 2013", depuis: "1954-01-01"}
+      assiette: {id: JORFTEXT000000486473, reference: "décret n° 54-48, art. 2 : la retenue porte sur le « traitement fixe » ; « Ne sont pas soumises à retenues [...] les indemnités de résidence » ; la majoration de 73 % du code de 2013 n'est pas lue avant lui", depuis: "1954-01-01"}
   - du: 2013-01-01
     au: 2014-01-01
     assiette: hors_primes
     taux_cotisation_retraite: 0.280000
     part_salariale: 0.276786
     textes:
-      taux_cotisation_retraite: {reference: "R. 212-2 (retenue) et R. 212-3 (contribution) — au 1954-01-01 : retenue 6 %, contribution 20 % — décret n° 54-48, art. 2 : « une retenue de 6 p. 100 » sur le traitement, et art. 50, 2° : « La contribution de 20 p. 100 supportée par le budget qui a la charge du traitement » ; les délibérations qui les ont changés jusqu'au code de 2013 ne sont pas lues : les taux de 1954 restent supposés jusqu'au 1er juillet 2013 ; au 2013-07-01 : retenue 9,5 %, contribution 20,5 % — R. 212-2 « fixé à 9,50 % » et R. 212-3 « fixé à 20,5 % », délibération n° 101/CP", depuis: "2013-01-01"}
-      assiette: {reference: "Lp. 212-1 et R. 212-1 : « le traitement de base [...] majoré » de « 73 % » ; le revenu saisi est le traitement perçu, indexé à 1,73 (lecture retenue, à confirmer)", depuis: "2013-01-01"}
+      taux_cotisation_retraite: {id: null, reference: "R. 212-2 (retenue) et R. 212-3 (contribution) — au 1954-01-01 : retenue 6 %, contribution 20 % — décret n° 54-48, art. 2 : « une retenue de 6 p. 100 » sur le traitement, et art. 50, 2° : « La contribution de 20 p. 100 supportée par le budget qui a la charge du traitement » ; les délibérations qui les ont changés jusqu'au code de 2013 ne sont pas lues : les taux de 1954 restent supposés jusqu'au 1er juillet 2013 ; au 2013-07-01 : retenue 9,5 %, contribution 20,5 % — R. 212-2 « fixé à 9,50 % » et R. 212-3 « fixé à 20,5 % », délibération n° 101/CP", depuis: "2013-01-01"}
+      assiette: {id: null, reference: "Lp. 212-1 et R. 212-1 : « le traitement de base [...] majoré » de « 73 % » ; le revenu saisi est le traitement perçu, indexé à 1,73 (lecture retenue, à confirmer)", depuis: "2013-01-01"}
     # Moyenne de l'année 2013, au mois près : retenue 7,75 %, contribution 20,25 % ; les
     #   taux au jour sont dans cotisations_au_jour.csv (action 182).
   - du: 2014-01-01
@@ -936,8 +936,8 @@ cotisation:
     taux_cotisation_retraite: 0.316667
     part_salariale: 0.300000
     textes:
-      taux_cotisation_retraite: {reference: "R. 212-2 (retenue) et R. 212-3 (contribution) — au 2013-07-01 : retenue 9,5 %, contribution 20,5 % — R. 212-2 « fixé à 9,50 % » et R. 212-3 « fixé à 20,5 % », délibération n° 101/CP ; au 2014-03-01 : retenue 9,5 %, contribution 22,5 % — R. 212-3 « fixé à 22,5 % à compter du 1er mars 2014 », délibération n° 116, art. 6", depuis: "2014-01-01"}
-      assiette: {reference: "Lp. 212-1 et R. 212-1 : « le traitement de base [...] majoré » de « 73 % » ; le revenu saisi est le traitement perçu, indexé à 1,73 (lecture retenue, à confirmer)", depuis: "2014-01-01"}
+      taux_cotisation_retraite: {id: null, reference: "R. 212-2 (retenue) et R. 212-3 (contribution) — au 2013-07-01 : retenue 9,5 %, contribution 20,5 % — R. 212-2 « fixé à 9,50 % » et R. 212-3 « fixé à 20,5 % », délibération n° 101/CP ; au 2014-03-01 : retenue 9,5 %, contribution 22,5 % — R. 212-3 « fixé à 22,5 % à compter du 1er mars 2014 », délibération n° 116, art. 6", depuis: "2014-01-01"}
+      assiette: {id: null, reference: "Lp. 212-1 et R. 212-1 : « le traitement de base [...] majoré » de « 73 % » ; le revenu saisi est le traitement perçu, indexé à 1,73 (lecture retenue, à confirmer)", depuis: "2014-01-01"}
     # Moyenne de l'année 2014, au mois près : retenue 9,5 %, contribution 22,1667 % ;
     #   les taux au jour sont dans cotisations_au_jour.csv (action 182).
   - du: 2015-01-01
@@ -946,16 +946,16 @@ cotisation:
     taux_cotisation_retraite: 0.320000
     part_salariale: 0.296875
     textes:
-      taux_cotisation_retraite: {reference: "R. 212-2 (retenue) et R. 212-3 (contribution) — au 2014-03-01 : retenue 9,5 %, contribution 22,5 % — R. 212-3 « fixé à 22,5 % à compter du 1er mars 2014 », délibération n° 116, art. 6", depuis: "2015-01-01"}
-      assiette: {reference: "Lp. 212-1 et R. 212-1 : « le traitement de base [...] majoré » de « 73 % » ; le revenu saisi est le traitement perçu, indexé à 1,73 (lecture retenue, à confirmer)", depuis: "2015-01-01"}
+      taux_cotisation_retraite: {id: null, reference: "R. 212-2 (retenue) et R. 212-3 (contribution) — au 2014-03-01 : retenue 9,5 %, contribution 22,5 % — R. 212-3 « fixé à 22,5 % à compter du 1er mars 2014 », délibération n° 116, art. 6", depuis: "2015-01-01"}
+      assiette: {id: null, reference: "Lp. 212-1 et R. 212-1 : « le traitement de base [...] majoré » de « 73 % » ; le revenu saisi est le traitement perçu, indexé à 1,73 (lecture retenue, à confirmer)", depuis: "2015-01-01"}
   - du: 2021-01-01
     au: 2022-01-01
     assiette: hors_primes
     taux_cotisation_retraite: 0.337500
     part_salariale: 0.298765
     textes:
-      taux_cotisation_retraite: {reference: "R. 212-2 (retenue) et R. 212-3 (contribution) — au 2014-03-01 : retenue 9,5 %, contribution 22,5 % — R. 212-3 « fixé à 22,5 % à compter du 1er mars 2014 », délibération n° 116, art. 6 ; au 2021-06-01 : retenue 10,5 %, contribution 24,5 % — R. 212-2 et R. 212-3, délibération n° 151, art. 1er ; en vigueur « le premier jour du mois qui suit sa publication » (art. 2 ; JONC du 27 mai 2021)", depuis: "2021-01-01"}
-      assiette: {reference: "Lp. 212-1 et R. 212-1 : « le traitement de base [...] majoré » de « 73 % » ; le revenu saisi est le traitement perçu, indexé à 1,73 (lecture retenue, à confirmer)", depuis: "2021-01-01"}
+      taux_cotisation_retraite: {id: null, reference: "R. 212-2 (retenue) et R. 212-3 (contribution) — au 2014-03-01 : retenue 9,5 %, contribution 22,5 % — R. 212-3 « fixé à 22,5 % à compter du 1er mars 2014 », délibération n° 116, art. 6 ; au 2021-06-01 : retenue 10,5 %, contribution 24,5 % — R. 212-2 et R. 212-3, délibération n° 151, art. 1er ; en vigueur « le premier jour du mois qui suit sa publication » (art. 2 ; JONC du 27 mai 2021)", depuis: "2021-01-01"}
+      assiette: {id: null, reference: "Lp. 212-1 et R. 212-1 : « le traitement de base [...] majoré » de « 73 % » ; le revenu saisi est le traitement perçu, indexé à 1,73 (lecture retenue, à confirmer)", depuis: "2021-01-01"}
     # Moyenne de l'année 2021, au mois près : retenue 10,0833 %, contribution 23,6667 %
     #   ; les taux au jour sont dans cotisations_au_jour.csv (action 182).
   - du: 2022-01-01
@@ -964,16 +964,16 @@ cotisation:
     taux_cotisation_retraite: 0.350000
     part_salariale: 0.300000
     textes:
-      taux_cotisation_retraite: {reference: "R. 212-2 (retenue) et R. 212-3 (contribution) — au 2021-06-01 : retenue 10,5 %, contribution 24,5 % — R. 212-2 et R. 212-3, délibération n° 151, art. 1er ; en vigueur « le premier jour du mois qui suit sa publication » (art. 2 ; JONC du 27 mai 2021)", depuis: "2022-01-01"}
-      assiette: {reference: "Lp. 212-1 et R. 212-1 : « le traitement de base [...] majoré » de « 73 % » ; le revenu saisi est le traitement perçu, indexé à 1,73 (lecture retenue, à confirmer)", depuis: "2022-01-01"}
+      taux_cotisation_retraite: {id: null, reference: "R. 212-2 (retenue) et R. 212-3 (contribution) — au 2021-06-01 : retenue 10,5 %, contribution 24,5 % — R. 212-2 et R. 212-3, délibération n° 151, art. 1er ; en vigueur « le premier jour du mois qui suit sa publication » (art. 2 ; JONC du 27 mai 2021)", depuis: "2022-01-01"}
+      assiette: {id: null, reference: "Lp. 212-1 et R. 212-1 : « le traitement de base [...] majoré » de « 73 % » ; le revenu saisi est le traitement perçu, indexé à 1,73 (lecture retenue, à confirmer)", depuis: "2022-01-01"}
   - du: 2023-01-01
     au: 2024-01-01
     assiette: hors_primes
     taux_cotisation_retraite: 0.364000
     part_salariale: 0.303571
     textes:
-      taux_cotisation_retraite: {reference: "R. 212-2 (retenue) et R. 212-3 (contribution) — au 2023-01-01 : retenue 10,8 %, contribution 25,1 % — R. 212-2 et R. 212-3 réécrits par la délibération n° 220, art. 1er, II et III : colonne 2023 ; en vigueur le 1er janvier 2023 (art. 2) ; au 2023-10-01 : retenue 11,8 %, contribution 26,1 % — R. 212-2 et R. 212-3 réécrits par la délibération n° 346, art. 1er, 1° et 2° : « I- A compter du 1er octobre 2023 »", depuis: "2023-01-01"}
-      assiette: {reference: "Lp. 212-1 et R. 212-1 : « le traitement de base [...] majoré » de « 73 % » ; le revenu saisi est le traitement perçu, indexé à 1,73 (lecture retenue, à confirmer)", depuis: "2023-01-01"}
+      taux_cotisation_retraite: {id: null, reference: "R. 212-2 (retenue) et R. 212-3 (contribution) — au 2023-01-01 : retenue 10,8 %, contribution 25,1 % — R. 212-2 et R. 212-3 réécrits par la délibération n° 220, art. 1er, II et III : colonne 2023 ; en vigueur le 1er janvier 2023 (art. 2) ; au 2023-10-01 : retenue 11,8 %, contribution 26,1 % — R. 212-2 et R. 212-3 réécrits par la délibération n° 346, art. 1er, 1° et 2° : « I- A compter du 1er octobre 2023 »", depuis: "2023-01-01"}
+      assiette: {id: null, reference: "Lp. 212-1 et R. 212-1 : « le traitement de base [...] majoré » de « 73 % » ; le revenu saisi est le traitement perçu, indexé à 1,73 (lecture retenue, à confirmer)", depuis: "2023-01-01"}
     # Moyenne de l'année 2023, au mois près : retenue 11,05 %, contribution 25,35 % ;
     #   les taux au jour sont dans cotisations_au_jour.csv (action 182).
   - du: 2024-01-01
@@ -982,8 +982,8 @@ cotisation:
     taux_cotisation_retraite: 0.389917
     part_salariale: 0.319085
     textes:
-      taux_cotisation_retraite: {reference: "R. 212-2 (retenue) et R. 212-3 (contribution) — au 2023-10-01 : retenue 11,8 %, contribution 26,1 % — R. 212-2 et R. 212-3 réécrits par la délibération n° 346, art. 1er, 1° et 2° : « I- A compter du 1er octobre 2023 » ; au 2024-04-01 : retenue 12,1 %, contribution 26,7 % — délibération n° 346 : « A partir du 1er avril 2024 » ; au 2024-08-01 : retenue 13,1 %, contribution 26,7 % — R. 212-2 réécrit par la délibération n° 422, art. 1er : « À compter du 1er août 2024, le taux de la retenue [...] est fixé à 13,1 % » (traitements versés à compter du mois d'août 2024, art. 3) ; la contribution reste celle de la délibération n° 346", depuis: "2024-01-01"}
-      assiette: {reference: "Lp. 212-1 et R. 212-1 : « le traitement de base [...] majoré » de « 73 % » ; le revenu saisi est le traitement perçu, indexé à 1,73 (lecture retenue, à confirmer)", depuis: "2024-01-01"}
+      taux_cotisation_retraite: {id: null, reference: "R. 212-2 (retenue) et R. 212-3 (contribution) — au 2023-10-01 : retenue 11,8 %, contribution 26,1 % — R. 212-2 et R. 212-3 réécrits par la délibération n° 346, art. 1er, 1° et 2° : « I- A compter du 1er octobre 2023 » ; au 2024-04-01 : retenue 12,1 %, contribution 26,7 % — délibération n° 346 : « A partir du 1er avril 2024 » ; au 2024-08-01 : retenue 13,1 %, contribution 26,7 % — R. 212-2 réécrit par la délibération n° 422, art. 1er : « À compter du 1er août 2024, le taux de la retenue [...] est fixé à 13,1 % » (traitements versés à compter du mois d'août 2024, art. 3) ; la contribution reste celle de la délibération n° 346", depuis: "2024-01-01"}
+      assiette: {id: null, reference: "Lp. 212-1 et R. 212-1 : « le traitement de base [...] majoré » de « 73 % » ; le revenu saisi est le traitement perçu, indexé à 1,73 (lecture retenue, à confirmer)", depuis: "2024-01-01"}
     # Moyenne de l'année 2024, au mois près : retenue 12,4417 %, contribution 26,55 % ;
     #   les taux au jour sont dans cotisations_au_jour.csv (action 182).
   - du: 2025-01-01
@@ -992,21 +992,21 @@ cotisation:
     taux_cotisation_retraite: 0.404000
     part_salariale: 0.324257
     textes:
-      taux_cotisation_retraite: {reference: "R. 212-2 (retenue) et R. 212-3 (contribution) — au 2025-01-01 : retenue 13,1 %, contribution 27,3 % — délibération n° 346 : contribution « A partir du 1er janvier 2025 » ; retenue de la délibération n° 422", depuis: "2025-01-01"}
-      assiette: {reference: "Lp. 212-1 et R. 212-1 : « le traitement de base [...] majoré » de « 73 % » ; le revenu saisi est le traitement perçu, indexé à 1,73 (lecture retenue, à confirmer)", depuis: "2025-01-01"}
+      taux_cotisation_retraite: {id: null, reference: "R. 212-2 (retenue) et R. 212-3 (contribution) — au 2025-01-01 : retenue 13,1 %, contribution 27,3 % — délibération n° 346 : contribution « A partir du 1er janvier 2025 » ; retenue de la délibération n° 422", depuis: "2025-01-01"}
+      assiette: {id: null, reference: "Lp. 212-1 et R. 212-1 : « le traitement de base [...] majoré » de « 73 % » ; le revenu saisi est le traitement perçu, indexé à 1,73 (lecture retenue, à confirmer)", depuis: "2025-01-01"}
   - du: 2026-01-01
     au: 2027-01-01
     assiette: hors_primes
     taux_cotisation_retraite: 0.410000
     part_salariale: 0.319512
     textes:
-      taux_cotisation_retraite: {reference: "R. 212-2 (retenue) et R. 212-3 (contribution) — au 2026-01-01 : retenue 13,1 %, contribution 27,9 % — délibération n° 346 : contribution « A partir du 1er janvier 2026 »", depuis: "2026-01-01"}
-      assiette: {reference: "Lp. 212-1 et R. 212-1 : « le traitement de base [...] majoré » de « 73 % » ; le revenu saisi est le traitement perçu, indexé à 1,73 (lecture retenue, à confirmer)", depuis: "2026-01-01"}
+      taux_cotisation_retraite: {id: null, reference: "R. 212-2 (retenue) et R. 212-3 (contribution) — au 2026-01-01 : retenue 13,1 %, contribution 27,9 % — délibération n° 346 : contribution « A partir du 1er janvier 2026 »", depuis: "2026-01-01"}
+      assiette: {id: null, reference: "Lp. 212-1 et R. 212-1 : « le traitement de base [...] majoré » de « 73 % » ; le revenu saisi est le traitement perçu, indexé à 1,73 (lecture retenue, à confirmer)", depuis: "2026-01-01"}
   - du: 2027-01-01
     au: null
     assiette: hors_primes
     taux_cotisation_retraite: 0.416000
     part_salariale: 0.314904
     textes:
-      taux_cotisation_retraite: {reference: "R. 212-2 (retenue) et R. 212-3 (contribution) — au 2027-01-01 : retenue 13,1 %, contribution 28,5 % — délibération n° 346 : contribution « A partir du 1er janvier 2027 », sans terme", depuis: "2027-01-01"}
-      assiette: {reference: "Lp. 212-1 et R. 212-1 : « le traitement de base [...] majoré » de « 73 % » ; le revenu saisi est le traitement perçu, indexé à 1,73 (lecture retenue, à confirmer)", depuis: "2027-01-01"}
+      taux_cotisation_retraite: {id: null, reference: "R. 212-2 (retenue) et R. 212-3 (contribution) — au 2027-01-01 : retenue 13,1 %, contribution 28,5 % — délibération n° 346 : contribution « A partir du 1er janvier 2027 », sans terme", depuis: "2027-01-01"}
+      assiette: {id: null, reference: "Lp. 212-1 et R. 212-1 : « le traitement de base [...] majoré » de « 73 % » ; le revenu saisi est le traitement perçu, indexé à 1,73 (lecture retenue, à confirmer)", depuis: "2027-01-01"}
