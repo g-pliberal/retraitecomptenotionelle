@@ -366,6 +366,12 @@ export class PensionServie {
     if (REGIMES_FONCTION_PUBLIQUE.has(code)) {
       return this._fonctionPublique(anneeLiquidation, depart, jusqua, mensuel2019);
     }
+    const conversion = liquider.PENSIONS_CONVERTIES_EN_RENTE.has(code)
+      ? dateIso(regime.aLaDate(premierJanvier(anneeLiquidation)).pension_forfaitaire_annee, 1, 1)
+      : null;
+    if (conversion !== null && depart < conversion) {
+      return this._convertieEnRente(anneeLiquidation, conversion, jusqua, mensuel2019);
+    }
     if (liquider.FORFAITS_REVALORISES_COMME_LES_PENSIONS.has(code)) {
       // Le forfait est déjà porté jusqu'au mois d'effet compris
       // (`forfaitALaLiquidation`) : servi, il suit les coefficients des
@@ -403,6 +409,28 @@ export class PensionServie {
       return [coefficient, REGLE_GENERALE, fiabilite];
     }
     return [coefficient, REGLE_PAR_DEFAUT, Math.min(fiabilite, Fiabilite.MOYENNE)];
+  }
+
+  /**
+   * La pension d'un régime spécial liquidée avant son transfert, convertie en
+   * rente du régime général au jour du transfert (`PENSIONS_CONVERTIES_EN_RENTE`,
+   * `liquider.js`). [HYPOTHÈSE] Jusque-là, elle suit les prix, comme la
+   * pension supposée égale à la rente ramenée par les prix à sa date d'effet
+   * (`forfaitALaLiquidation`), à l'année près : au transfert, elle vaut la rente.
+   * Ensuite, les coefficients des pensions du régime général « parus
+   * postérieurement » au transfert (circulaire Cnav n° 83/91, § 125).
+   */
+  _convertieEnRente(anneeLiquidation, conversion, jusqua, mensuel2019) {
+    const anneeConversion = Number(conversion.slice(0, 4));
+    const anneeFin = Number(jusqua.slice(0, 4));
+    if (jusqua < conversion) {
+      return [this.actuel.macro.coefficientPrix(anneeLiquidation, anneeFin),
+        REGLE_REGIME_SPECIAL, Fiabilite.ESTIMEE];
+    }
+    const prix = this.actuel.macro.coefficientPrix(anneeLiquidation, anneeConversion);
+    const [suite, fiabilite] = this.revalorisations.generale(
+      conversion, jusqua, false, mensuel2019);
+    return [prix * suite, REGLE_GENERALE, Math.min(fiabilite, Fiabilite.ESTIMEE)];
   }
 
   /**

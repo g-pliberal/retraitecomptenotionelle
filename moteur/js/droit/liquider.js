@@ -56,6 +56,17 @@ export const FORFAITS_REVALORISES_COMME_LES_PENSIONS = new Set([
 ]);
 
 /**
+ * Les régimes spéciaux dont la pension, liquidée avant leur transfert, devient
+ * au 1er janvier du millésime de leur forfait (`pension_forfaitaire_annee`)
+ * la rente du régime général : « les agents de la CGE, titulaires au
+ * 31 décembre 1990 d'une pension de retraite servie par le régime spécial
+ * [...] ont droit à une rente garantie », point de départ « 1er janvier 1991 »
+ * (circulaire Cnav n° 83/91, § 111 ; décret n° 91-408, art. 10 et 14). Celles
+ * de la CCI de Roubaix attendent leur propre chantier.
+ */
+export const PENSIONS_CONVERTIES_EN_RENTE = new Set(["compagnie_generale_eaux"]);
+
+/**
  * Le forfait d'un régime forfaitaire à l'année de liquidation : par les prix,
  * sauf `FORFAITS_REVALORISES_COMME_LES_PENSIONS`, que les coefficients de
  * L. 161-23-1 portent de leur millésime au mois de la date d'effet, celui-ci

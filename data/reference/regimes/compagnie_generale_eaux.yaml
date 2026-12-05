@@ -253,4 +253,7 @@ servi:
       alinéa), « aux mêmes dates et selon les mêmes taux » (49/91, § 28),
       par les coefficients « parus postérieurement au 1er janvier 1991 »
       (83/91, § 125), non par les prix. Avant 1991, ramenés par les prix
-      (ligne supposée).
+      (ligne supposée). La pension liquidée avant 1991 devient au
+      1er janvier 1991 la rente, servie dès lors comme elle (83/91, § 111 ;
+      `PENSIONS_CONVERTIES_EN_RENTE`, `liquider.js`) ; [HYPOTHÈSE] jusque-là, elle
+      suit les prix, à l'année près.

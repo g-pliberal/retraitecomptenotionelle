@@ -362,3 +362,43 @@ def test_la_rente_liquidee_en_2020_prend_la_tranche_basse_de_2020(s, plafonds):
     0,3 % (loi n° 2019-1446, art. 81) : avril 2020 contre avril 2019."""
     assert _rente_a_64_ans(s, plafonds, 1956) == pytest.approx(
         _rente_a_64_ans(s, plafonds, 1955) * 1.01, rel=1e-9)
+
+
+# -- la pension d'avant 1991 convertie en rente au 1er janvier 1991 ----------------
+
+def _servie(s, pension, jusqu_a):
+    """Le montant servi à ``jusqu_a`` d'une pension prenant effet en avril 1985."""
+    from facade import PensionServie
+    coefficient, _, _ = PensionServie(s).coefficient(
+        pension, 1985, datetime.date(1985, 4, 1), jusqu_a, None)
+    return pension.montant * coefficient
+
+
+@pytest.mark.parametrize("sexe, enfants, trimestres", [("H", 0, 120), ("F", 2, 136)])
+def test_la_pension_d_avant_1991_est_servie_en_rente_au_1er_janvier_1991(
+        s, plafonds, sexe, enfants, trimestres):
+    """« Les agents de la CGE, titulaires au 31 décembre 1990 d'une pension de
+    retraite servie par le régime spécial qui sont âgés de 60 ans au moins au
+    1er janvier 1991 ont droit à une rente garantie », point de départ « 1er
+    janvier 1991 », d'un montant « 129 300 F x 50 x n / 100 X 150 » (83/91,
+    § 111 ; 49/91, § 21), 9 855,83 € pour cent cinquante trimestres,
+    revalorisé par les coefficients « parus postérieurement au 1er janvier
+    1991 » (83/91, § 125) : le 1,008 du 1er juillet 1991 (loi n° 91-738).
+    Parti en avril 1985 après 120 trimestres ; la mère de deux enfants en
+    compte 136 (49/91, § 21, 1)."""
+    resultat = _pensions_d_avant_1991(s, plafonds, sexe, enfants)
+    pension = next(p for p in resultat.pensions_par_regime if p.regime == REGIME)
+    rente = 9855.83 * trimestres / 150
+    assert _servie(s, pension, datetime.date(1991, 1, 1)) == pytest.approx(rente, rel=1e-9)
+    assert _servie(s, pension, datetime.date(1991, 12, 31)) == pytest.approx(
+        rente * 1.008, rel=1e-9)
+
+
+def test_avant_1991_la_pension_du_regime_special_suit_les_prix(s, plafonds):
+    """[HYPOTHÈSE] Le règlement des retraites n'est pas lu : la pension,
+    supposée égale à la rente ramenée par les prix à sa date d'effet, suit
+    les prix jusqu'au transfert, où elle devient la rente."""
+    resultat = _pensions_d_avant_1991(s, plafonds, "H", 0)
+    pension = next(p for p in resultat.pensions_par_regime if p.regime == REGIME)
+    assert _servie(s, pension, datetime.date(1988, 12, 31)) == pytest.approx(
+        pension.montant * s.macro.coefficient_prix(1985, 1988), rel=1e-9)
