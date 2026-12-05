@@ -1,20 +1,21 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
-etat: vert
-sources: ed932849c1bded3604059ee68f3a7cdccbc92e5c
-date: 2026-12-05T19:03:43Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47555012506
-presomptions: rouge
-presomptions_echecs:
-  - "FAILED tests/test_simulateur.py::test_le_militaire_a_limite_haute_parti_a_52_ans_a_la_decote_des_civils - assert 21923.47691577249 == 22576.421105421687 ± 2.25764"
+etat: rouge
+sources: 1c06e3ceda8ab414ea931b0295d1d850bca18e22
+date: 2026-12-05T19:25:34Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47557347333
+echecs:
+  - "FAILED tests/test_liquidation.py::test_chaque_temoin_declare_ses_appels_de_liquider_sous_le_nombre_declare - AssertionError: au-delà de 6 appels par départ : {'statut_agent_cci_paris_1945': 9, 'statut_agent_cci_paris_1955': 9}"
+  - "FAILED tests/test_web.py::test_le_portage_javascript_retrouve_les_chiffres_du_modele - AssertionError: TAP version 13"
+presomptions: vert
 durees:
-  fabrique: 742
-  suite: 463
-  tranche_1: 373
-  tranche_2: 309
-  tranche_3: 429
-  tranche_4: 463
-  garde: 202
+  fabrique: 726
+  suite: 452
+  tranche_1: 372
+  tranche_2: 441
+  tranche_3: 452
+  tranche_4: 431
+  garde: 358
 bouge:
-  temoins: 9 sur 1011
-  plus_grand_ecart: "statut_veterinaire_1955, scénario 2 : 12 628 € → 12 681 € par an (+0,42 %)"
+  temoins: 1009 sur 1011
+  plus_grand_ecart: "statut_agent_cci_paris_1945, scénario 1 : 22 044 € → 27 511 € par an (+24,80 %)"
