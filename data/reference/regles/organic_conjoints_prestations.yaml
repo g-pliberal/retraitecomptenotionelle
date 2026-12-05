@@ -1,0 +1,523 @@
+schema_version: 1
+id: organic_conjoints_prestations
+intitule: >-
+  Le régime des conjoints de l'Organic majore la pension de base alignée de
+  l'industriel ou du commerçant, pour ses périodes postérieures au 31 décembre 1972,
+  quand son conjoint a soixante-cinq ans (soixante s'il est inapte) : de moitié
+  jusqu'en 1998, de 25 % à 50 % selon la durée de 1999 à 2003 ; il porte la réversion
+  du conjoint survivant à 75 % de ces droits, sous déduction de celle du régime de
+  base. Au 1er janvier 2004, les prestations liquidées passent au NRCO, et les droits
+  des autres assurés deviennent des points à leur propre compte, repris par le RCI en
+  2013, servis sous conditions de durée ou de mariage.
+domaine: minima
+regimes: [organic_conjoints_batiment, nric, rci]
+etape: completer_tous_regimes
+face: droit
+etat: manquante
+lit:
+- la pension de base alignée de l'assuré au titre de ses périodes postérieures au 31
+  décembre 1972, et ses trimestres d'activité industrielle ou commerciale non
+  salariée
+- son conjoint, sa naissance, son inaptitude, la date et la durée du mariage, son
+  remariage, et ses avantages personnels de sécurité sociale
+- les années de cotisation additionnelle effective, ses points (un par vingtième du
+  plafond cotisé après 1972), les exonérations de plus de quatre ans
+- la majoration pour conjoint à charge et la réversion du régime de base, qu'elle
+  déduit
+- en 2004, la pension de base de l'assuré calculée sur ses éléments figés au 31
+  décembre 2003
+ecrit:
+- la majoration de la pension de l'assuré, à la date où le conjoint a l'âge
+- le complément qui porte la réversion du conjoint survivant à 75 %
+- depuis 2004, les points du NRCO puis du RCI tirés des droits de l'ancien régime
+dates_qui_decident:
+- liquidation.date_effet
+# La date d'effet de la majoration (le premier jour du mois qui suit l'âge du
+# conjoint, l'assuré étant pensionné) ou de la réversion, ou, depuis 2004, celle de
+# la pension complémentaire de l'assuré. Toute date d'effet tombe un premier du
+# mois : la borne du 1er janvier 1999 et le jour de vigueur de l'arrêté (30 décembre
+# 1998) font le même partage.
+versions:
+- id: avant_le_regime_des_conjoints
+  statut: lue
+  textes:
+  - {id: LEGIARTI000006766002, article: "décret n° 78-206, article 2", en_vigueur: 1978-01-01}
+  - {id: LEGIARTI000006763983, article: "décret n° 66-248, article 21", en_vigueur: 1966-04-22}
+  - id: LEGIARTI000006765830
+    article: "décret n° 73-937 du 2 octobre 1973, article 7-1"
+    en_vigueur: 1976-03-05
+    citation: >-
+      « le montant de l'avantage de vieillesse auquel il pourrait prétendre au titre
+      des périodes d'assurance et d'activité non-salariée antérieures au 1er janvier
+      1973 et, le cas échéant, le montant de l'avantage de conjoint dû au titre de ces
+      dernières périodes sont totalisés »
+  nee_de: LEGIARTI000006763983
+  bornes:
+    liquidation.date_effet: [null, 1973-01-01]
+  contenu:
+    droit: >-
+      aucune prestation de ce régime, qui ne finance que les périodes postérieures au
+      31 décembre 1972 ; l'allocation du conjoint du régime de base en points (la
+      moitié de celle du titulaire à soixante-cinq ans, une réversion sur la moitié
+      des points : décret n° 66-248, article 21) reste attachée aux périodes d'avant
+      1973, et relève du régime organic_avant_1973
+  exemples: aucun trouvé
+  exemples_cherches: sans objet, aucune prestation
+- id: majoration_de_moitie_et_reversion_a_trois_quarts
+  statut: lue
+  textes:
+  - id: JORFTEXT000000835726
+    article: "règlement approuvé par l'arrêté du 12 janvier 1976 (JO du 28 janvier 1976, p. 714), annexe, article 2"
+    publie_le: 1976-01-28
+    lu_le: 2026-11-29
+    citation: >-
+      « Le conjoint coexistant ouvre droit à une majoration de 50 p. 100 des droits
+      acquis par l'assuré, dans les conditions prévues aux articles L. 331 à L. 335 du
+      code de la sécurité sociale, au titre des périodes d'assurance ou périodes
+      assimilées postérieures au 31 décembre 1972, sous déduction, le cas échéant, de
+      la majoration attribuée en application de l'article L. 339 dudit code. »
+  - id: JORFTEXT000000835726
+    article: "même règlement, article 3"
+    publie_le: 1976-01-28
+    lu_le: 2026-11-29
+    citation: >-
+      « Le conjoint survivant a droit à une pension de réversion égale à 75 p. 100 des
+      droits dont bénéficiait ou eût bénéficié l'assuré décédé, dans les conditions
+      prévues aux articles L. 331 à L. 335 du code de la sécurité sociale, au titre
+      des périodes visées à l'article 2 ci-dessus, sous déduction, le cas échéant, de
+      la pension attribuée en application de l'article L. 351 dudit code. »
+  - id: JORFTEXT000000835726
+    article: "même règlement, article 4"
+    publie_le: 1976-01-28
+    lu_le: 2026-11-29
+    citation: >-
+      « Les conditions d'ouverture du droit et de service de la majoration et de la
+      pension de réversion visées aux articles 2 et 3 ci-dessus sont celles définies
+      par les dispositions des articles 21 et 22 du décret n° 66-248 du 31 mars 1966
+      en vigueur au 31 décembre 1972, sous réserve de l'application des articles 12 et
+      13 du décret n° 73-937 du 2 octobre 1973 modifié. »
+  - id: JORFTEXT000000835726
+    article: "même règlement, article 5"
+    publie_le: 1976-01-28
+    lu_le: 2026-11-29
+    citation: >-
+      « L'attribution des prestations définies par le présent règlement est
+      subordonnée au paiement de toutes les cotisations dues par l'assuré au titre du
+      régime complémentaire institué par le décret n° 75-455 du 5 juin 1975. »
+  - id: JORFTEXT000000513294
+    article: "décret n° 75-455 du 5 juin 1975, articles 2 et 8 (JO du 11 juin 1975, p. 5797)"
+    publie_le: 1975-06-11
+    lu_le: 2026-11-29
+    citation: >-
+      « Les prestations de ce régime sont définies par un règlement de la caisse de
+      compensation de l'organisation autonome nationale de l'industrie et du commerce,
+      approuvé par arrêté […]. Elles ont pour objet de maintenir en faveur du conjoint
+      coexistant ou survivant de l'assuré, au titre des périodes d'assurance ou
+      périodes assimilées postérieures au 31 décembre 1972, les avantages qui
+      résultaient des dispositions législatives et réglementaires en vigueur à cette
+      date, sous déduction, le cas échéant, des prestations du régime de base » ; « Les
+      dispositions du présent décret s'appliquent à compter du 1er janvier 1973 »
+  - id: JORFTEXT000000307558
+    article: "décret n° 76-1230 du 21 décembre 1976, article 1er (JO du 29 décembre 1976, p. 7579)"
+    publie_le: 1976-12-29
+    lu_le: 2026-11-29
+    citation: >-
+      « Les assurés ayant bénéficié de l'exonération pendant plus de quatre ans ne
+      peuvent ouvrir droit ultérieurement aux prestations du régime complémentaire
+      institué par le présent décret, sous réserve des dispositions de l'article
+      22-III du décret susvisé du 31 mars 1966. »
+  - id: LEGIARTI000006766002
+    article: "décret n° 78-206, article 2"
+    en_vigueur: 1978-01-01
+    citation: >-
+      « Les prestations de ce régime sont définies par un règlement de la caisse
+      nationale […]. Elles ont pour objet de maintenir en faveur du conjoint coexistant
+      ou survivant de l'assuré, au titre des périodes d'assurance ou périodes
+      assimilées postérieures au 31 décembre 1972, les avantages qui résultaient des
+      dispositions législatives et réglementaires en vigueur à cette date, sous
+      déduction, le cas échéant, des prestations du régime de base »
+  - {id: LEGIARTI000006738056, article: "D. 635-34 CSS", en_vigueur: 1985-12-21}
+  - id: LEGIARTI000006763983
+    article: "décret n° 66-248, article 21, I, II, IV et V"
+    citation: >-
+      « le conjoint du titulaire reçoit une allocation égale à la moitié de celle du
+      titulaire » ; « Les allocations visées au présent article sont diminuées du
+      montant des avantages auxquels l'intéressé peut prétendre par application d'une
+      législation de sécurité sociale » ; « qu'aux conjoints dont le mariage a duré
+      deux ans au moins »
+  - id: LEGIARTI000006763984
+    article: "décret n° 66-248, article 22, I et II"
+    citation: >-
+      « Les restrictions apportées aux droits du conjoint par l'article 21-IV sont
+      supprimées lorsque le nombre des années de cotisations effectives est égal ou
+      supérieur à quinze ou lorsque l'assuré s'est acquis 90 points de retraite »
+  - {id: LEGIARTI000006765812, article: "décret n° 73-937, article 1er, II (même phrase, renumérotée)", en_vigueur: 1990-01-01}
+  - id: LEGIARTI000006765850
+    article: "décret n° 73-937, article 12, II (article 1er, II, depuis 1990)"
+    en_vigueur: 1976-03-05
+    citation: >-
+      « il est retenu, au titre des cotisations versées postérieurement au 31
+      décembre 1972, autant de points de retraite que le revenu professionnel ayant
+      donné lieu au versement d'une cotisation annuelle comprend de fois le vingtième
+      du plafond »
+  - {id: LEGIARTI000006766003, article: "décret n° 78-206, article 3 (D. 635-35 depuis 1985)", en_vigueur: 1978-01-01}
+  - reference: >-
+      réponses aux questions écrites n° 15047 et n° 17489, JO de l'Assemblée
+      nationale du 17 août 1998, p. 4632 et 4638, et n° 12089, JO AN du 23 novembre
+      1998, p. 6409
+    citation: >-
+      « le chef d'entreprise bénéficie d'une majoration de 50 % de sa pension de
+      retraite dès que son conjoint atteint soixante-cinq ans (soixante ans en cas
+      d'inaptitude au travail), de même, au même âge, le conjoint survivant d'un
+      commerçant perçoit une pension de reversion au taux de 75 % au lieu de 54 % »
+  nee_de: JORFTEXT000000513294
+  bornes:
+    liquidation.date_effet: [1973-01-01, 1999-01-01]
+  contenu:
+    majoration:
+      beneficiaire: >-
+        l'assuré, tant que le couple vit : elle s'ajoute aux « droits acquis par
+        l'assuré » (règlement de 1976, article 2), et les réponses ministérielles de
+        1998 la disent versée au « chef d'entreprise »
+      taux: 0.50
+      assiette: >-
+        les droits acquis par l'assuré au régime de base aligné (« dans les
+        conditions prévues aux articles L. 331 à L. 335 », la pension de vieillesse du
+        régime général), au titre de ses périodes postérieures au 31 décembre 1972
+      age_du_conjoint: 65
+      age_du_conjoint_inapte: 60
+      duree_de_mariage_minimale_annees: 2
+      deduit: >-
+        la majoration attribuée en application de l'article L. 339 de l'ancien code,
+        la majoration pour conjoint à charge (L. 351-13 depuis 1985) ; et, quand
+        l'assuré n'a ni quinze ans de cotisations effectives ni 90 points, les
+        avantages personnels de sécurité sociale du conjoint (décret n° 66-248, article
+        21, IV, et 22, I, que l'article 4 du règlement rend applicables)
+    reversion:
+      beneficiaire: le conjoint survivant
+      taux_global: 0.75
+      assiette: les mêmes droits de l'assuré
+      deduit: >-
+        la pension attribuée en application de l'article L. 351 de l'ancien code, la
+        réversion du régime de base (L. 353-1 depuis 1985 : 54 % depuis 1995, 52 %
+        depuis 1982, 50 % avant)
+      age: 65
+      age_inapte: 60
+      maintenue_au_remariage: si les quinze ans ou les 90 points sont atteints (article 22, II)
+    condition: toutes les cotisations dues au régime payées (règlement de 1976, article 5)
+    reduction: >-
+      au prorata des années cotisées si l'assuré a été exonéré plus de quatre ans
+      (décret n° 78-206, article 3 ; D. 635-35) ; le décret n° 76-1230 lui refusait
+      alors tout droit, ce qui ne pouvait arriver avant 1979, les exonérations de la
+      commission ne comptant que depuis 1975 (décret n° 78-206, article 8)
+    revalorisation: >-
+      celle des droits de l'assuré au régime de base, dont la majoration et la
+      réversion sont des fractions : le règlement de 1976 n'a pas de clause propre
+    premier_versement: >-
+      le décret, publié le 11 juin 1975, vaut « à compter du 1er janvier 1973 », et le
+      règlement, approuvé le 12 janvier 1976, ne dit rien de la date du premier
+      versement d'une majoration ouverte de 1973 à 1975
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    fac-similé du JO du 28 janvier 1976, lu le 29 novembre 2026 (le règlement, sans
+    cas chiffré) ; réponses ministérielles de 1996 et 1998 (JO AN) et avis n° 383 du
+    Sénat : le taux, sans cas chiffré ; index JORF et LEGI du dépôt, à jour au 23
+    novembre 2026
+- id: bareme_de_vingt_cinq_a_cinquante
+  statut: lue
+  textes:
+  - id: LEGIARTI000006791561
+    article: "arrêté du 29 décembre 1998, article 1er (approbation du règlement)"
+    en_vigueur: 1998-12-30
+  - id: LEGIARTI000006791563
+    article: "règlement annexé, article 2"
+    en_vigueur: 1998-12-30
+    citation: >-
+      « Le conjoint coexistant ouvre droit, pour une durée de cotisation comprise
+      entre un trimestre et soixante trimestres d'activité, à une majoration de 25 %
+      des droits acquis par l'assuré, dans les conditions prévues aux articles
+      L. 351-1 et L. 351-8 du code de la sécurité sociale, au titre des périodes
+      d'assurance ou périodes assimilées postérieures au 31 décembre 1972, sous
+      déduction, le cas échéant, de la majoration attribuée en application de
+      l'article L. 351-13 dudit code. La majoration de 25 % augmente de 0,25 % par
+      trimestre de cotisation supplémentaire jusqu'à 160 trimestres d'activité
+      professionnelle non salariée industrielle ou commerciale. Le taux maximum de
+      cette majoration est alors de 50 %. »
+  - id: LEGIARTI000006791564
+    article: "règlement annexé, article 3"
+    en_vigueur: 1998-12-30
+    citation: >-
+      « Le conjoint survivant a droit à une pension de réversion égale à 75 % des
+      droits dont bénéficiait ou eut bénéficié l'assuré décédé […] sous déduction, le
+      cas échéant, de la pension attribuée en application de l'article L. 353-1 dudit
+      code. »
+  - id: LEGIARTI000006791565
+    article: "règlement annexé, article 4"
+    en_vigueur: 1998-12-30
+    citation: >-
+      « Les conditions d'ouverture du droit à la majoration et à la pension de
+      réversion […] sont celles définies par les dispositions des articles 21 et 22 du
+      décret n° 66-248 du 31 mars 1966 en vigueur au 31 décembre 1972, sous réserve de
+      l'application des articles 1er et 4 du décret du 2 octobre 1973 modifié. »
+  - id: LEGIARTI000006765812
+    article: "décret n° 73-937, article 1er, II"
+    en_vigueur: 1990-01-01
+    citation: >-
+      « Pour l'application de l'article 22-I du décret du 31 mars 1966 susvisé, il est
+      retenu, au titre des cotisations versées postérieurement au 31 décembre 1972,
+      autant de points de retraite que le revenu professionnel ayant donné lieu au
+      versement d'une cotisation annuelle comprend de fois le vingtième du plafond
+      visé à l'article L. 633-10 du code de la sécurité sociale »
+  - id: LEGIARTI000006791566
+    article: "règlement annexé, article 5"
+    en_vigueur: 1998-12-30
+    citation: >-
+      « L'attribution des prestations définies par le présent règlement est
+      subordonnée au paiement de toutes les cotisations dues par l'assuré »
+  nee_de: LEGIARTI000006791563
+  bornes:
+    liquidation.date_effet: [1999-01-01, 2004-01-01]
+  contenu:
+    majoration:
+      beneficiaire: l'assuré, tant que le couple vit
+      taux_par_duree:
+        jusqu_a_trimestres: 60
+        taux_minimum: 0.25
+        par_trimestre_au_dela: 0.0025
+        a_trimestres: 160
+        taux_maximum: 0.50
+      trimestres_comptes: de cotisation, d'activité non salariée industrielle ou commerciale
+      assiette: >-
+        les droits de l'assuré calculés selon L. 351-1 et L. 351-8, au titre des
+        périodes postérieures au 31 décembre 1972
+      deduit: la majoration pour conjoint à charge (L. 351-13)
+      conditions: celles du droit de 1966 au 31 décembre 1972 (version précédente)
+    reversion:
+      taux_global: 0.75
+      deduit: la réversion du régime de base (L. 353-1)
+    cotisations_toutes_payees: true
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    avis n° 383 du Sénat (2002-2003), qui décrit le barème (« 25 % des droits de base
+    […] pour atteindre le taux plein de 50 % lorsque l'assuré justifie de 40 années de
+    cotisation ») sans cas chiffré ; index JORF du dépôt
+- id: points_du_nrco
+  statut: supposee
+  hypothese: >-
+    la loi convertit en points du NRCO, au 1er janvier 2004, les droits des assurés
+    qui n'ont pas liquidé, et lui confie les prestations liquidées ; le règlement du
+    NRCO (arrêté du 17 décembre 2004, article 16) qui fait la conversion et en fixe
+    les conditions de service n'est pas publié au JO. La version suppose la
+    conversion et les conditions que le règlement du RCI décrit en 2013 (version
+    suivante), et la valeur de service du point du NRCO
+  fiabilite: moyenne
+  textes:
+  - id: LEGIARTI000006758631
+    article: "loi n° 2003-775 du 21 août 2003, article 83"
+    en_vigueur: 2004-01-01
+    publie_le: 2003-08-22
+    citation: >-
+      « Les prestations liquidées antérieurement dans le régime complémentaire
+      obligatoire d'assurance vieillesse en faveur des conjoints […] sont à compter de
+      cette date mises à la charge du régime complémentaire obligatoire d'assurance
+      vieillesse institué pour ces professions » ; « Pour les assurés qui n'ont pas
+      fait liquider leur pension de retraite avant cette date, sont converties en
+      points dans le même régime […] : 1° Les prestations auxquelles les assurés
+      auraient pu prétendre dans le régime en faveur des conjoints, au regard des
+      dispositions régissant ce régime au 31 décembre 2003 ; 2° Les cotisations
+      versées audit régime […] par les assurés qui ne pouvaient prétendre à des
+      prestations dans ce régime […] mais justifient d'une durée d'assurance d'au
+      moins quinze ans dans ce régime à la même date. »
+  - {id: JORFTEXT000000810229, article: "arrêté du 17 décembre 2004 portant approbation du règlement du NRCO (règlement hors du JO)", publie_le: 2005-01-05}
+  nee_de: LEGIARTI000006758631
+  bornes:
+    liquidation.date_effet: [2004-01-01, 2013-01-01]
+  contenu:
+    droit: >-
+      les majorations et réversions liquidées avant 2004 sont servies par le NRCO ;
+      les droits des autres assurés sont des points du NRCO à leur compte, servis
+      avec leur pension complémentaire, par la valeur de service du point
+    conversion: la même qu'à la version points_du_rci
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    index JORF et LEGI du dépôt, à jour au 23 novembre 2026 : « nouveau régime
+    complémentaire », « conjoints », 2004 à 2012
+- id: points_du_rci
+  statut: lue
+  textes:
+  - id: LEGIARTI000054892580
+    article: "règlement du RCI (arrêté du 9 février 2012), annexe 1, 5"
+    en_vigueur: 2013-01-01
+  - id: LEGIARTI000054907653
+    article: "règlement du RCI, annexe 1, 5"
+    en_vigueur: 2024-06-26
+    citation: >-
+      « 1° Le montant de la pension du régime de base de l'assuré est déterminé
+      compte tenu d'un taux de liquidation fixé à 50 %, d'éléments de calcul servant à
+      la détermination du revenu annuel moyen et de la durée d'assurance figés au 31
+      décembre 2003 et d'une durée de référence fixée à 150 trimestres. 2° Il est
+      appliqué sur le montant de la pension ainsi déterminé un taux de service égal à
+      25 % […]. Ce taux minimal de 25 % augmente de 0,25 points par trimestre
+      supplémentaire […] jusqu'à un maximum de 160 trimestres. […] 3° Le résultat
+      obtenu est arrondi à l'entier le plus proche »
+  - {id: LEGIARTI000054891919, article: "règlement du RCI, article 14", en_vigueur: 2013-01-01}
+  - {id: LEGIARTI000054896439, article: "règlement du RCI, article 14", en_vigueur: 2024-06-26}
+  - {id: LEGIARTI000054896469, article: "règlement du RCI, article 15", en_vigueur: 2024-06-26}
+  - {id: LEGIARTI000054907278, article: "règlement du RCI, article 33", en_vigueur: 2024-06-26}
+  - {id: LEGIARTI000054907677, article: "règlement du RCI, annexe 3", en_vigueur: 2024-06-26}
+  - {id: LEGIARTI000054907403, article: "règlement du RCI, article 41", en_vigueur: 2024-06-26}
+  nee_de: LEGIARTI000054892580
+  bornes:
+    liquidation.date_effet: [2013-01-01, null]
+  contenu:
+    conversion:
+      pension_de_base: >-
+        taux de 50 %, revenu annuel moyen et durée d'assurance figés au 31 décembre
+        2003, durée de référence de 150 trimestres
+      taux_de_service:
+        jusqu_a_trimestres: 60
+        taux_minimum: 0.25
+        par_trimestre_au_dela: 0.0025
+        a_trimestres: 160
+        taux_maximum: 0.50
+      trimestres_comptes: >-
+        d'activité non salariée industrielle ou commerciale, avant 1973 compris,
+        jusqu'au 31 décembre 2003
+      arrondi: à l'entier le plus proche
+      points: >-
+        « Points cotisés = montants fixés en application du 2° du présent 5/1 » : le
+        montant arrondi, divisé par 1 ; lu comme la valeur de service du point du
+        NRCO au 1er janvier 2004, 1,000 € (valeurs_point.csv, nric), une lecture et
+        non une citation
+    conditions: >-
+      les conditions générales de liquidation, et, pour l'assuré non marié ou marié
+      depuis moins de deux ans, quinze ans d'assurance cotisée au régime de base des
+      commerçants avant le 31 décembre 2003 ; pour l'assuré marié depuis deux ans,
+      ces quinze ans ou 90 points cotisés ; à défaut, que son conjoint ait fait valoir
+      tous ses droits personnels (article 14)
+    service: la valeur de service du point du RCI (article 15)
+    cumul: >-
+      une réduction égale aux avantages personnels ou de réversion du conjoint
+      retenus, proratisée par les trimestres d'assurance commerciale de 1973 à 2012
+      sur le total (article 33 et annexe 3) ; les points de réversion comptent dans
+      le versement forfaitaire unique (article 41)
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    index LEGI du dépôt (règlement du RCI, rédactions de 2013 à 2027) ; aucun
+    exemple chiffré publié
+textes_sans_effet:
+- id: LEGIARTI000026474752
+  article: décret n° 73-937, article 1er
+  en_vigueur: 2012-10-07
+  motif: >-
+    ne touche que le I, « les majorations de durée d'assurance prévues aux articles
+    L. 351-4 et L. 351-4-1 », et la typographie ; le II, que la fiche lit (« autant de
+    points de retraite que le revenu professionnel ayant donné lieu au versement d'une
+    cotisation annuelle comprend de fois le vingtième du plafond »), est mot pour mot
+    celui de 1990 ; et le régime est fermé depuis 2004
+- id: LEGIARTI000006765851
+  article: décret n° 73-937, article 12
+  en_vigueur: 1990-01-01
+  motif: >-
+    depuis le 1er janvier 1990, l'article 12 porte un autre sujet, les majorations pour
+    ajournement (« cessent d'être applicables aux avantages de vieillesse […] prenant
+    effet postérieurement au 30 juin 1984 ») : la règle des points que la fiche lisait
+    à l'article 12, II passe à l'article 1er, II (LEGIARTI000006765812)
+- id: LEGIARTI000054908448
+  article: règlement du RCI, annexe 3
+  en_vigueur: 2027-01-01
+  motif: >-
+    seule s'ajoute la note d'entrée en vigueur de l'arrêté du 6 octobre 2025 (NOR
+    TSSS2527351A) ; la « définition de la règle de cumul » que l'index porte est
+    inchangée, mot pour mot (repris de la fiche organic_conjoints_de_commercants,
+    action 184, étape 6)
+- id: LEGIARTI000054908882
+  article: règlement du RCI, article 41
+  en_vigueur: 2027-01-01
+  motif: >-
+    la rédaction touche le seul I, le versement unique de la réversion de moins de
+    quarante points : « conjoint survivant ou divorcé », le revenu de référence « visé
+    à l'article D. 635-9 » seul, et sa valeur « au jour de la date d'effet de la
+    pension du conjoint survivant ou divorcé », non plus « de l'assuré » ; le II et le
+    III, mot pour mot ; « Les points de réversion de l'ancien régime des conjoints de
+    commerçants sont pris en compte pour la détermination du versement forfaitaire
+    unique », que la fiche lit, y reste ; le modèle ne verse pas la réversion en une
+    fois (fiche versement_unique_rci, qui la rattache) (repris de la fiche
+    organic_conjoints_de_commercants)
+sources:
+  lu_le: 2026-11-29
+  prochaine_relecture: 2027-10-13
+  a_relire:
+  - >-
+    Chercher si un règlement a remplacé celui de 1976 de 1978 à 1998 (le décret
+    n° 78-206 renvoie à « un règlement de la caisse nationale ») ; et la date du
+    premier versement d'une majoration ouverte de 1973 à 1975, que le règlement de
+    1976, lu, ne dit pas (une question à la caisse).
+  - >-
+    Le barème de 1999 vaut-il pour les majorations servies au 31 décembre 1998, ou
+    pour celles qui prennent effet ensuite ? Le règlement ne le dit pas ; la fiche le
+    lit pour les secondes (question à la caisse, ou à la circulaire de l'Organic de
+    1999).
+  - >-
+    Lire l'article 16 du règlement du NRCO (arrêté du 17 décembre 2004, Bulletin
+    officiel), qui fait la conversion de 2004 et en fixe les conditions de service
+    jusqu'en 2012.
+  lectures:
+  - type: jorf
+    reference: >-
+      fac-similés du Journal officiel des 11 juin 1975 (décret n° 75-455), 28 janvier
+      1976 (règlement approuvé par l'arrêté du 12 janvier 1976, articles 1er à 5) et 29
+      décembre 1976 (décret n° 76-1230), transcrits sous data/reference/textes/apportes/
+    date: 2026-11-29
+  - type: legifrance
+    reference: >-
+      arrêté du 29 décembre 1998 et son règlement annexé, articles 1er à 5 ; décret
+      n° 78-206, articles 1er à 8 ; décret n° 66-248, articles 21 et 22 ; décret
+      n° 73-937, articles 1er, 7-1 et 12 ; loi n° 2003-775, article 83 ; règlement du
+      RCI, articles 14, 15, 33, 41, annexes 1 et 3 : index LEGI du dépôt, à jour au 23
+      novembre 2026
+    date: 2026-11-24
+  - type: autre
+    reference: >-
+      réponses aux questions écrites n° 15047, n° 17489 (JO AN du 17 août 1998) et
+      n° 12089 (JO AN du 23 novembre 1998) ; avis n° 383 du Sénat (2002-2003), sur le
+      projet de loi portant réforme des retraites
+    date: 2026-11-24
+reformes: [conjoints_commercants_1973, conjoints_commercants_prestations_1999, conjoints_commercants_2004]
+code:
+  moteur: >-
+    la règle manque : la cotisation additionnelle est acquise au rendement nul
+    (regimes/rendements_points.csv, organic_conjoints_batiment, 0), et ni la
+    majoration, ni le complément de réversion, ni les points du NRCO et du RCI ne
+    sont servis ; la majoration entrera dans completer, à côté de la majoration
+    pour conjoint à charge, le complément dans reversion, les points dans
+    liquiderChaqueRegime. Un commerçant né en 1930, marié, parti à 65 ans en 1995,
+    perd 3 204 € par an (+33 %) ; un commerçant né en 1942, parti à 65 ans en 2007,
+    5 492 € par an (+36 %) : LISEZ-MOI.md, « Les cas chiffrés »
+  javascript: >-
+    moteur/js/droit/completer.js : completer, majorationPourConjointACharge ;
+    moteur/js/droit/reversion.js : reversion ; moteur/js/droit/liquider.js :
+    liquiderChaqueRegime
+  parametres: >-
+    aucun : ni le taux de la majoration, ni son barème, ni la conversion de 2004 ne
+    sont encore des données du dépôt
+  tests: [tests/test_simulateur.py, tests/test_reversion.py, tests/temoins/simulations.json]
+historique:
+- >-
+  2026-11-24 — écrite pour la fiche du régime au format de la note 0009 : la fiche
+  disait que « la pension va au conjoint », et le modèle n'en servait rien à ce
+  motif ; le décret de 1978 et le règlement de 1998 la versent à l'assuré, en
+  majoration de sa pension de base, puis en points à son compte depuis 2004.
+- >-
+  2026-11-29 — le règlement approuvé le 12 janvier 1976, lu au fac-similé du JO du
+  28 janvier 1976, confirme la version de 1973 à 1998, qui passe de supposée à lue :
+  50 % des droits acquis par l'assuré au régime de base pour ses périodes d'après
+  1972, moins la majoration pour conjoint à charge (article 2) ; réversion de 75 %,
+  moins celle du régime de base (article 3) ; conditions des articles 21 et 22 du
+  décret n° 66-248 (article 4) ; toutes les cotisations payées (article 5). Aucun
+  chiffre ne bouge : la règle manque toujours au moteur.
+effet: >-
+  Les industriels et commerçants affiliés de 1973 à 2003, mariés, et leurs conjoints
+  survivants : une majoration de 25 à 50 % de la pension de base pour les périodes
+  postérieures à 1972, ou depuis 2004 les points qui la remplacent, que le modèle ne
+  sert pas.

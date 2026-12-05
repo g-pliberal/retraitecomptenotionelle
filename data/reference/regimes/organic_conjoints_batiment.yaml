@@ -1,7 +1,9 @@
 code: organic_conjoints_batiment
 rang: 560
 nom: >-
-  Régime complémentaire obligatoire des conjoints des industriels et commerçants (Organic)
+  Régime complémentaire obligatoire d'assurance vieillesse en faveur des
+  conjoints des travailleurs non salariés des professions industrielles et
+  commerciales (Organic)
 famille: non_salarie
 etage: complementaire
 source_id: legifrance_textes
@@ -12,32 +14,43 @@ extinction: 2004
 succede_a: []
 integre_dans: nric
 population: >-
-  Industriels et commerçants affiliés à l'Organic, de 1973 à 2003 : une
-  cotisation additionnelle, sur deux tranches jusqu'au plafond, qui
-  finance une pension servie à leur conjoint coexistant ou survivant.
-  Reprise par le NRIC en 2004, puis par le RCI.
+  Les industriels et commerçants affiliés à l'Organic de 1973 à 2003, mariés
+  ou non : une cotisation additionnelle à leur cotisation de base, sur deux
+  tranches jusqu'au plafond, finance une majoration de LEUR pension de base
+  quand leur conjoint atteint soixante-cinq ans, et un complément de réversion
+  au conjoint survivant. Au 1er janvier 2004, le régime ferme : les
+  prestations liquidées passent au NRCO, et les droits des autres assurés y
+  deviennent des points à leur propre compte, repris par le RCI en 2013.
 hors_repartition: false
 inventaire:
   section: non_salaries
   rang: 60
   gestionnaire: organic
-  nom: Régimes complémentaires des conjoints de commerçants et des entrepreneurs du bâtiment (Organic)
-  population: Conjoints des industriels et commerçants ; entrepreneurs du bâtiment et des travaux publics
+  nom: Régime complémentaire des conjoints des industriels et commerçants (Organic, 1973-2003)
+  population: >-
+    Industriels et commerçants affiliés de 1973 à 2003, et leurs conjoints
+    coexistants ou survivants
   couverture: partiel
   statuts: [commercant, gerant_debit_tabac, micro_entrepreneur]
   textes:
-    - {reference: "code de la sécurité sociale, D. 635-32 (institution du régime en faveur des conjoints) et D. 635-34 (objet : maintenir au conjoint les avantages d'avant 1973)", id: LEGIARTI000006738054}
-    - {reference: "code de la sécurité sociale, D. 635-35 (cotisation additionnelle à la charge de tous les assujettis du régime de base)", id: LEGIARTI000006738057}
-    - {reference: "code de la sécurité sociale, D. 635-36 : 0,50 % et 1,82 % (1985-1997), 1,5 % et 3,5 % (1998), 2,5 % et 3,95 % (1999-2003)", id: LEGIARTI000006738097}
-    - {reference: "décret n° 50-60 du 11 janvier 1950 (régime complémentaire des entrepreneurs du bâtiment), fermé et sans cotisation depuis le 25 mars 1998", id: LEGIARTI000006781229}
-    - {reference: "arrêté du 9 février 2012 portant approbation du règlement du RCI, reprise des points de l'ancien régime des conjoints", id: LEGIARTI000025397326}
+    - {reference: "décret n° 75-455 du 5 juin 1975 (régime transitoire, à compter du 1er janvier 1973 ; forfait de 50 F en 1973 et 1974, 0,50 % et 1,82 % ensuite), annulé par le Conseil d'État le 22 juillet 1977", id: JORFTEXT000000513294}
+    - {reference: "arrêté du 12 janvier 1976 approuvant le règlement du régime (majoration de 50 %, réversion à 75 %)", id: JORFTEXT000000835726}
+    - {reference: "décret n° 76-1230 du 21 décembre 1976 (exonération du pensionné seul au 1er janvier 1977)", id: JORFTEXT000000307558}
+    - {reference: "décret n° 77-332 du 28 mars 1977, JO du 31 mars 1977, p. 1782-1783 (régime transitoire prolongé à 1977)"}
+    - {reference: "décret n° 78-206 du 21 février 1978, art. 1er à 8 (régime définitif au 1er janvier 1978 ; 0,50 % et 1,82 %)", id: LEGIARTI000006766006}
+    - {reference: "code de la sécurité sociale, D. 635-32 à D. 635-38 (codification de 1985) ; D. 635-36 : 0,50 % et 1,82 % (1985-1997), 1,5 % et 3,5 % (1998), 2,5 % et 3,95 % (1999-2003)", id: LEGIARTI000006738054}
+    - {reference: "arrêté du 29 décembre 1998 portant approbation du règlement du régime (majoration de 25 à 50 %, réversion à 75 %)", id: LEGIARTI000006791563}
+    - {reference: "loi n° 2003-775 du 21 août 2003, art. 83 (fermeture au 1er janvier 2004, conversion en points du NRCO)", id: LEGIARTI000006758631}
+    - {reference: "arrêté du 9 février 2012, règlement du RCI, art. 7, IV, 6, art. 14 et annexe 1, 5 (les points des conjoints)", id: LEGIARTI000054907653}
   manque: >-
-    La fiche porte la cotisation du commerçant, qui entre au compte
-    notionnel, et rien dans le scénario actuel : la pension va au
-    conjoint, droit dérivé que la carrière individuelle ne porte pas. Le
-    volet bâtiment n'a aucun chiffre dans LEGI (articles 2 à 5 du décret
-    n° 50-60 abrogés, point fixé par la caisse) et n'est pas porté ; les
-    taux d'avant 1985 sont projetés.
+    La cotisation est portée, lue de 1973 à 2003 : le forfait de 50 F de 1973 et
+    1974 (décret n° 75-455), sans l'exonération de l'assuré dont le revenu
+    n'excède pas le tiers du plafond, puis 0,50 % et 1,82 %, sans l'exonération
+    du pensionné seul (depuis 1977). Rien de ce qu'elle achète n'est servi : ni
+    la majoration de la pension de base de l'assuré dont le conjoint a 65 ans
+    (50 % jusqu'en 1998, 25 à 50 % de 1999 à 2003), ni le complément qui porte
+    la réversion à 75 %, ni, depuis 2004, les points du NRCO puis du RCI que la
+    loi de 2003 en a tirés au compte de l'assuré.
 structure:
   type_calcul: points
 liquidation:
@@ -55,224 +68,243 @@ liquidation:
     surcote_par_trimestre: null
     avantages_non_contributifs: [reversion]
     notes: >-
-      UNE COTISATION SANS DROIT PROPRE. Le régime complémentaire
-      obligatoire « en faveur des conjoints coexistants et survivants des
-      travailleurs non salariés des professions industrielles et
-      commerciales » (D. 635-32, LEGIARTI000006738054) est « financé par
-      une cotisation additionnelle à la cotisation du régime de base, à la
-      charge des assujettis dudit régime de base » (D. 635-35,
-      LEGIARTI000006738057) — tous les commerçants, les célibataires,
-      veufs et divorcés pouvant en être exonérés sur demande —, et ses
-      prestations ont « pour objet de maintenir en faveur du conjoint […]
-      les avantages qui résultaient des dispositions […] en vigueur »
-      avant 1973 (D. 635-34, LEGIARTI000006738056) : un droit DU CONJOINT,
-      que la carrière individuelle du modèle ne porte pas. Comme la
-      cotisation déplafonnée du régime général, elle entre au compte
-      notionnel — l'assuré l'a versée — et n'ouvre rien dans le scénario 1
-      : `rendements_points.csv` porte un rendement nul, le moteur sert
-      zéro. Le régime des entrepreneurs du bâtiment (décret n° 50-60),
-      fermé le 25 mars 1998 (LEGIARTI000006781229), n'a que des articles
-      vides dans LEGI : non porté. TRANCHE JUSQU'AU TIERS DU PLAFOND.
-      AVANT 1985 : la codification de 1985 reprend un régime né avec la
-      loi du 3 janvier 1970 pour les « périodes d'assurance […]
-      postérieures au 31 décembre 1972 » (D. 635-34) ; le taux de 1985 est
-      projeté en arrière, niveau `estimee`.
+      UNE COTISATION QUI ACHÈTE UNE MAJORATION, QUE LE MODÈLE NE SERT PAS. Le
+      régime « en faveur des conjoints coexistants et survivants » des
+      commerçants (décret n° 78-206, article 1er ; D. 635-32,
+      LEGIARTI000006738054) est « financé par une cotisation additionnelle à la
+      cotisation du régime de base, à la charge des assujettis dudit régime de
+      base » (D. 635-35, LEGIARTI000006738057), mariés ou non ; ses prestations
+      maintiennent, au titre des périodes « postérieures au 31 décembre 1972 »,
+      « les avantages qui résultaient des dispositions législatives et
+      réglementaires en vigueur à cette date, sous déduction, le cas échéant,
+      des prestations du régime de base » (D. 635-34, LEGIARTI000006738056).
+      Ces avantages sont une MAJORATION DE LA PENSION DE L'ASSURÉ, à laquelle
+      « le conjoint coexistant ouvre droit » (règlement de 1976, article 2), versée
+      à l'assuré selon les réponses ministérielles de 1998, quand son conjoint atteint soixante-cinq ans (soixante s'il est
+      inapte) : 50 % de sa pension de base alignée jusqu'en 1998 (règlement
+      approuvé par l'arrêté du 12 janvier 1976, article 2, JORFTEXT000000835726,
+      lu au fac-similé du JO du 28 janvier 1976 ; réponses aux questions écrites
+      n° 15047, 17489 et 12089, JO AN 1998), de 25 à 50 % selon la durée
+      d'activité de 1999 à 2003 (règlement approuvé le 29 décembre 1998, article
+      2, LEGIARTI000006791563) ; et, au conjoint survivant, un complément qui
+      porte la réversion à 75 % de la pension alignée (article 3 de l'un et de
+      l'autre). Au 1er janvier 2004, la loi n° 2003-775 (article 83,
+      LEGIARTI000006758631) ferme le régime et convertit les droits non
+      liquidés en points du NRCO, au compte de l'assuré, que le RCI reprend en
+      2013. Le modèle ne sert rien de tout cela : `rendements_points.csv` porte
+      un rendement nul, le moteur sert zéro (fiche de règle
+      organic_conjoints_prestations, état `manquante`) ; la cotisation entre
+      au compte notionnel, l'assuré l'a versée. Les entrepreneurs du bâtiment
+      ont leur fichier (entrepreneurs_batiment).
 cotisation:
+  # 1973 et 1974 : un forfait de 50 F par an, rétroactif (décret de 1975).
   - du: 1973-01-01
-    au: 1985-01-01
+    au: 1975-01-01
+    assiette: plafonnee
+    taux_cotisation_retraite: 0.0
+    cotisation_forfaitaire_euros: 7.62                # 50 F / 6,55957 ; sans année de référence : 50 F chaque année
+    textes:
+      cotisation_forfaitaire_euros:
+        id: JORFTEXT000000513294
+        article: "décret n° 75-455 du 5 juin 1975, article 4, II, a (JO du 11 juin 1975, p. 5797)"
+        publie_le: 1975-06-11
+        lu_le: 2026-11-29
+        citation: >-
+          « Pour chacune des années 1973 et 1974, la cotisation est fixée
+          forfaitairement à 50 F, les assurés dont les revenus n'excèdent pas le
+          tiers du plafond visé à l'article L. 663-9 du code de la sécurité sociale
+          étant exonérés du versement desdites cotisations. Ces cotisations seront
+          appelées respectivement en 1975 et 1976 en même temps que les cotisations
+          se rapportant à ces deux années et pour autant que ces dernières
+          cotisations soient dues »
+      taux_cotisation_retraite:
+        id: JORFTEXT000000513294
+        article: "même article, II, a : un forfait, aucun taux ; et article 8"
+        citation: >-
+          « Les dispositions du présent décret s'appliquent à compter du 1er
+          janvier 1973 sous réserve des dispositions transitoires figurant à
+          l'article 4. »
+      assiette:
+        id: JORFTEXT000000513294
+        article: "décret n° 75-455, article 3 ; le plafond, borne de l'article 4, I"
+        citation: >-
+          « Cette cotisation est assise sur le revenu professionnel des intéressés,
+          tel qu'il est pris en considération pour le calcul de la cotisation du
+          régime de base »
+    notes: >-
+      LE RÉGIME TRANSITOIRE. Le décret n° 75-455 du 5 juin 1975, lu au
+      fac-similé du JO du 11 juin 1975, s'applique « à compter du 1er janvier
+      1973 » (article 8) ; le Conseil d'État l'annule le 22 juillet 1977
+      (JORFTEXT000000702152), et le décret n° 78-206 le remplace au 1er janvier
+      1978, en reprenant « les droits et obligations du régime transitoire » et
+      le recouvrement des cotisations d'avant 1978 (article 8,
+      LEGIARTI000006766010). Pour 1973 et 1974, pas de taux : un forfait de 50 F
+      par an, 7,62 €, que la ligne porte au champ du forfait, sans année de
+      référence pour qu'il reste de 50 F chaque année ; l'assiette, le plafond
+      du régime de base (article 3), celle de la table de la caisse, sans effet
+      sous un taux nul. Deux conditions du texte
+      n'ont pas de champ : l'assuré dont le revenu n'excède pas le tiers du
+      plafond ne doit rien (la ligne lui compte 7,62 €, le modèle d'avant 6,22 €
+      en 1973 au tiers du plafond, 7,07 € en 1974) ; et le forfait de 1973 n'est
+      appelé qu'avec la cotisation de 1975, celui de 1974 qu'avec celle de 1976,
+      « pour autant que ces dernières cotisations soient dues » : l'assuré qui ne
+      cotise plus en 1975 ne paie pas celui de 1973.
+  # 1975 et 1976 : une cotisation annuelle sur le revenu (décret de 1975).
+  - du: 1975-01-01
+    au: 1977-01-01
     assiette: plafonnee_033_pass
     taux_cotisation_retraite: 0.0050
-  - du: 1973-01-01
-    au: 1985-01-01
+    textes:
+      taux_cotisation_retraite:
+        id: JORFTEXT000000513294
+        article: "décret n° 75-455, article 4, II, b (JO du 11 juin 1975, p. 5797)"
+        publie_le: 1975-06-11
+        lu_le: 2026-11-29
+        citation: >-
+          « Pour chacune des années 1975 et 1976, le taux de la cotisation est fixé
+          comme suit : 0,50 p. 100 des revenus ou de la part des revenus qui
+          n'excèdent pas le tiers du plafond susmentionné ; 1,82 p. 100 de la part
+          des revenus comprise entre le tiers et le montant dudit plafond. »
+      assiette:
+        id: JORFTEXT000000513294
+        article: "décret n° 75-455, article 3"
+        citation: >-
+          « Cette cotisation est assise sur le revenu professionnel des intéressés,
+          tel qu'il est pris en considération pour le calcul de la cotisation du
+          régime de base, conformément aux dispositions du décret susvisé du 22
+          janvier 1973. »
+    notes: >-
+      Les taux de 1975 et 1976 sont ceux que le décret de 1978 reprendra, lus au
+      fac-similé ; l'article 4, I, du décret de 1975 fixait 2,25 % au lieu de
+      1,82 % sur la seconde tranche après la période transitoire, que le décret
+      n° 77-332 prolonge à 1977 et que l'annulation de 1977 clôt : 2,25 % n'a
+      jamais eu d'année à lui. L'assuré volontaire doit aussi la cotisation, sur
+      le revenu de sa cotisation volontaire (article 6). Les appels du premier
+      semestre 1975 pouvaient être différés au second (article 4, II, b) : une
+      date de paiement, pas un montant.
+  - du: 1975-01-01
+    au: 1977-01-01
     tranche: 2
     assiette: tranche_033_1_pass
     taux_cotisation_retraite: 0.0182
+    textes:
+      taux_cotisation_retraite: {id: JORFTEXT000000513294, article: "décret n° 75-455, article 4, II, b", citation: "« 1,82 p. 100 de la part des revenus comprise entre le tiers et le montant dudit plafond »"}
+  # 1977 : la même, prolongée d'un an, et l'exonération du pensionné seul.
+  - du: 1977-01-01
+    au: 1978-01-01
+    assiette: plafonnee_033_pass
+    taux_cotisation_retraite: 0.0050
+    textes:
+      taux_cotisation_retraite:
+        reference: "décret n° 77-332 du 28 mars 1977, Journal officiel du 31 mars 1977, p. 1782-1783, article 1er (le texte n'est ni dans l'index JORF ni sur une page de Légifrance)"
+        publie_le: 1977-03-31
+        lu_le: 2026-11-29
+        citation: >-
+          « A l'article 4-II du décret du 5 juin 1975 susvisé, les mots « pour les
+          quatre premières années » sont remplacés par les mots « pour les cinq
+          premières années » et, au b du même article, les mots « pour chacune des
+          années 1975 et 1976 » sont remplacés par les mots « pour chacune des
+          années 1975, 1976 et 1977 ». »
     notes: >-
-      UNE COTISATION SANS DROIT PROPRE. Le régime complémentaire
-      obligatoire « en faveur des conjoints coexistants et survivants des
-      travailleurs non salariés des professions industrielles et
-      commerciales » (D. 635-32, LEGIARTI000006738054) est « financé par
-      une cotisation additionnelle à la cotisation du régime de base, à la
-      charge des assujettis dudit régime de base » (D. 635-35,
-      LEGIARTI000006738057) — tous les commerçants, les célibataires,
-      veufs et divorcés pouvant en être exonérés sur demande —, et ses
-      prestations ont « pour objet de maintenir en faveur du conjoint […]
-      les avantages qui résultaient des dispositions […] en vigueur »
-      avant 1973 (D. 635-34, LEGIARTI000006738056) : un droit DU CONJOINT,
-      que la carrière individuelle du modèle ne porte pas. Comme la
-      cotisation déplafonnée du régime général, elle entre au compte
-      notionnel — l'assuré l'a versée — et n'ouvre rien dans le scénario 1
-      : `rendements_points.csv` porte un rendement nul, le moteur sert
-      zéro. Le régime des entrepreneurs du bâtiment (décret n° 50-60),
-      fermé le 25 mars 1998 (LEGIARTI000006781229), n'a que des articles
-      vides dans LEGI : non porté. TRANCHE DU TIERS AU PLAFOND. AVANT 1985
-      : la codification de 1985 reprend un régime né avec la loi du 3
-      janvier 1970 pour les « périodes d'assurance […] postérieures au 31
-      décembre 1972 » (D. 635-34) ; le taux de 1985 est projeté en
-      arrière, niveau `estimee`.
-  - du: 1985-01-01
+      Les taux de 1975 et 1976 valent aussi pour 1977 : le décret n° 77-332 du 28
+      mars 1977, que vise le décret de 1978, lu au fac-similé du JO du 31 mars
+      1977, prolonge d'un an la période transitoire. Le décret n° 76-1230, lu au
+      fac-similé du JO du 29 décembre 1976, ajoute à l'article 3 du décret de
+      1975 l'exonération du pensionné célibataire, veuf ou divorcé qui exerce
+      encore, au 1er janvier 1977 (article 2), et une commission nationale qui
+      peut exonérer, sur demande, l'assuré seul ou séparé, selon son âge et ses
+      revenus : un geste de la caisse, que la ligne ne porte pas, et dont les
+      exonérations comptent dès 1975 pour le délai de quatre ans (décret
+      n° 78-206, article 8). Le Conseil d'État annule le décret n° 76-1230 le 3
+      novembre 1978 « en tant qu'il modifie les dispositions du décret du
+      05-06-1975 » (JORFTEXT000000513078) ; le décret de 1978 reprend les deux
+      alinéas au 1er janvier 1978 (article 3). L'exonération de plein droit du
+      pensionné seul n'a pas de champ au schéma : la ligne ne la porte pas. Le même numéro 77-332 désigne, au
+      décret n° 95-888 (article 6), un décret sur les attachés d'administration
+      de la ville de Paris : le Journal officiel imprime sous ce numéro celui
+      des conjoints.
+  - du: 1977-01-01
+    au: 1978-01-01
+    tranche: 2
+    assiette: tranche_033_1_pass
+    taux_cotisation_retraite: 0.0182
+    textes:
+      taux_cotisation_retraite: {reference: "décret n° 77-332 du 28 mars 1977, JO du 31 mars 1977, article 1er, qui étend à 1977 l'article 4, II, b, du décret n° 75-455", publie_le: 1977-03-31}
+  # 1978 à 1997 : le décret de 1978, codifié en 1985 sans changement de taux.
+  - du: 1978-01-01
     au: 1998-01-01
     assiette: plafonnee_033_pass
     taux_cotisation_retraite: 0.0050
+    textes:
+      taux_cotisation_retraite:
+        - id: LEGIARTI000006766006
+          article: "décret n° 78-206 du 21 février 1978, article 4"
+          en_vigueur: 1978-01-01
+          citation: >-
+            « Le taux de la cotisation est fixé comme suit : 0,50 p. 100 des
+            revenus ou de la part des revenus qui n'excèdent pas le tiers du
+            plafond visé à l'article L. 663-9 du code de la sécurité sociale ;
+            1,82 p. 100 de la part des revenus comprise entre le tiers et le
+            montant dudit plafond. »
+        - {id: LEGIARTI000006738095, article: "D. 635-36 CSS", en_vigueur: 1985-12-21, citation: "« 1°) 0,50 p. 100 des revenus ou de la part des revenus qui n'excèdent pas le tiers du plafond »"}
+      assiette:
+        - {id: LEGIARTI000006766003, article: "décret n° 78-206, article 3", en_vigueur: 1978-01-01}
+        - {id: LEGIARTI000006738057, article: "D. 635-35 CSS", en_vigueur: 1985-12-21}
     notes: >-
-      UNE COTISATION SANS DROIT PROPRE. Le régime complémentaire
-      obligatoire « en faveur des conjoints coexistants et survivants des
-      travailleurs non salariés des professions industrielles et
-      commerciales » (D. 635-32, LEGIARTI000006738054) est « financé par
-      une cotisation additionnelle à la cotisation du régime de base, à la
-      charge des assujettis dudit régime de base » (D. 635-35,
-      LEGIARTI000006738057) — tous les commerçants, les célibataires,
-      veufs et divorcés pouvant en être exonérés sur demande —, et ses
-      prestations ont « pour objet de maintenir en faveur du conjoint […]
-      les avantages qui résultaient des dispositions […] en vigueur »
-      avant 1973 (D. 635-34, LEGIARTI000006738056) : un droit DU CONJOINT,
-      que la carrière individuelle du modèle ne porte pas. Comme la
-      cotisation déplafonnée du régime général, elle entre au compte
-      notionnel — l'assuré l'a versée — et n'ouvre rien dans le scénario 1
-      : `rendements_points.csv` porte un rendement nul, le moteur sert
-      zéro. Le régime des entrepreneurs du bâtiment (décret n° 50-60),
-      fermé le 25 mars 1998 (LEGIARTI000006781229), n'a que des articles
-      vides dans LEGI : non porté. TRANCHE JUSQU'AU TIERS DU PLAFOND. «
-      0,50 p. 100 des revenus ou de la part des revenus qui n'excèdent pas
-      le tiers du plafond ; 1,82 p. 100 de la part des revenus comprise
-      entre le tiers et le montant dudit plafond » (D. 635-36,
-      LEGIARTI000006738095, du 21 décembre 1985 au 1er janvier 1998).
-  - du: 1985-01-01
+      Les taux de 1985 valent dès le 1er janvier 1978 : l'article 4 du décret
+      n° 78-206 les écrit mot pour mot ; ils ne sont plus projetés en arrière.
+      La réponse à la question écrite n° 40291 (JO AN du 23 septembre 1996,
+      p. 5085) les confirme pour 1996. Le revenu est celui de la cotisation de
+      base (décret n° 73-76 du 22 janvier 1973, puis section 2 du chapitre 3).
+      L'assuré volontaire doit aussi la cotisation, sur le revenu de sa
+      cotisation volontaire (article 6, LEGIARTI000006766008 ; D. 635-38). Une
+      commission nationale peut exonérer, sur demande, l'assuré célibataire,
+      veuf, divorcé ou séparé (même article 3) : un geste de la caisse, que la
+      ligne ne porte pas. L'assuré pensionné célibataire, veuf ou divorcé qui
+      exerce encore est, lui, exonéré de plein droit (même article,
+      LEGIARTI000006766003, puis D. 635-35) : le schéma n'a pas de champ pour
+      le dire, la ligne ne le porte pas.
+  - du: 1978-01-01
     au: 1998-01-01
     tranche: 2
     assiette: tranche_033_1_pass
     taux_cotisation_retraite: 0.0182
-    notes: >-
-      UNE COTISATION SANS DROIT PROPRE. Le régime complémentaire
-      obligatoire « en faveur des conjoints coexistants et survivants des
-      travailleurs non salariés des professions industrielles et
-      commerciales » (D. 635-32, LEGIARTI000006738054) est « financé par
-      une cotisation additionnelle à la cotisation du régime de base, à la
-      charge des assujettis dudit régime de base » (D. 635-35,
-      LEGIARTI000006738057) — tous les commerçants, les célibataires,
-      veufs et divorcés pouvant en être exonérés sur demande —, et ses
-      prestations ont « pour objet de maintenir en faveur du conjoint […]
-      les avantages qui résultaient des dispositions […] en vigueur »
-      avant 1973 (D. 635-34, LEGIARTI000006738056) : un droit DU CONJOINT,
-      que la carrière individuelle du modèle ne porte pas. Comme la
-      cotisation déplafonnée du régime général, elle entre au compte
-      notionnel — l'assuré l'a versée — et n'ouvre rien dans le scénario 1
-      : `rendements_points.csv` porte un rendement nul, le moteur sert
-      zéro. Le régime des entrepreneurs du bâtiment (décret n° 50-60),
-      fermé le 25 mars 1998 (LEGIARTI000006781229), n'a que des articles
-      vides dans LEGI : non porté. TRANCHE DU TIERS AU PLAFOND. « 0,50 p.
-      100 des revenus ou de la part des revenus qui n'excèdent pas le
-      tiers du plafond ; 1,82 p. 100 de la part des revenus comprise entre
-      le tiers et le montant dudit plafond » (D. 635-36,
-      LEGIARTI000006738095, du 21 décembre 1985 au 1er janvier 1998).
+    textes:
+      taux_cotisation_retraite:
+        - {id: LEGIARTI000006766006, article: "décret n° 78-206, article 4", en_vigueur: 1978-01-01, citation: "« 1,82 p. 100 de la part des revenus comprise entre le tiers et le montant dudit plafond »"}
+        - {id: LEGIARTI000006738095, article: "D. 635-36 CSS", en_vigueur: 1985-12-21}
   - du: 1998-01-01
     au: 1999-01-01
     assiette: plafonnee_033_pass
-    taux_cotisation_retraite: 0.0150
-    notes: >-
-      UNE COTISATION SANS DROIT PROPRE. Le régime complémentaire
-      obligatoire « en faveur des conjoints coexistants et survivants des
-      travailleurs non salariés des professions industrielles et
-      commerciales » (D. 635-32, LEGIARTI000006738054) est « financé par
-      une cotisation additionnelle à la cotisation du régime de base, à la
-      charge des assujettis dudit régime de base » (D. 635-35,
-      LEGIARTI000006738057) — tous les commerçants, les célibataires,
-      veufs et divorcés pouvant en être exonérés sur demande —, et ses
-      prestations ont « pour objet de maintenir en faveur du conjoint […]
-      les avantages qui résultaient des dispositions […] en vigueur »
-      avant 1973 (D. 635-34, LEGIARTI000006738056) : un droit DU CONJOINT,
-      que la carrière individuelle du modèle ne porte pas. Comme la
-      cotisation déplafonnée du régime général, elle entre au compte
-      notionnel — l'assuré l'a versée — et n'ouvre rien dans le scénario 1
-      : `rendements_points.csv` porte un rendement nul, le moteur sert
-      zéro. Le régime des entrepreneurs du bâtiment (décret n° 50-60),
-      fermé le 25 mars 1998 (LEGIARTI000006781229), n'a que des articles
-      vides dans LEGI : non porté. TRANCHE JUSQU'AU TIERS DU PLAFOND. «
-      1,5 % des revenus ou de la part des revenus qui n'excèdent pas le
-      tiers du plafond ; 3,5 % de la part […] comprise entre le tiers et
-      le montant dudit plafond » (D. 635-36, LEGIARTI000006738096, année
-      1998).
+    taux_cotisation_retraite: 0.015
+    textes:
+      taux_cotisation_retraite:
+        - {id: LEGIARTI000006738096, article: "D. 635-36 CSS", en_vigueur: 1998-01-01, citation: "« 1° 1,5 % des revenus ou de la part des revenus qui n'excèdent pas le tiers du plafond »"}
+        - {id: JORFARTI000001807581, article: "décret n° 97-1247 du 29 décembre 1997, article 2", citation: "« Les dispositions du présent décret prennent effet à compter du 1er janvier 1998. »"}
   - du: 1998-01-01
     au: 1999-01-01
     tranche: 2
     assiette: tranche_033_1_pass
-    taux_cotisation_retraite: 0.0350
-    notes: >-
-      UNE COTISATION SANS DROIT PROPRE. Le régime complémentaire
-      obligatoire « en faveur des conjoints coexistants et survivants des
-      travailleurs non salariés des professions industrielles et
-      commerciales » (D. 635-32, LEGIARTI000006738054) est « financé par
-      une cotisation additionnelle à la cotisation du régime de base, à la
-      charge des assujettis dudit régime de base » (D. 635-35,
-      LEGIARTI000006738057) — tous les commerçants, les célibataires,
-      veufs et divorcés pouvant en être exonérés sur demande —, et ses
-      prestations ont « pour objet de maintenir en faveur du conjoint […]
-      les avantages qui résultaient des dispositions […] en vigueur »
-      avant 1973 (D. 635-34, LEGIARTI000006738056) : un droit DU CONJOINT,
-      que la carrière individuelle du modèle ne porte pas. Comme la
-      cotisation déplafonnée du régime général, elle entre au compte
-      notionnel — l'assuré l'a versée — et n'ouvre rien dans le scénario 1
-      : `rendements_points.csv` porte un rendement nul, le moteur sert
-      zéro. Le régime des entrepreneurs du bâtiment (décret n° 50-60),
-      fermé le 25 mars 1998 (LEGIARTI000006781229), n'a que des articles
-      vides dans LEGI : non porté. TRANCHE DU TIERS AU PLAFOND. « 1,5 %
-      des revenus ou de la part des revenus qui n'excèdent pas le tiers du
-      plafond ; 3,5 % de la part […] comprise entre le tiers et le montant
-      dudit plafond » (D. 635-36, LEGIARTI000006738096, année 1998).
+    taux_cotisation_retraite: 0.035
+    textes:
+      taux_cotisation_retraite: {id: LEGIARTI000006738096, article: "D. 635-36 CSS", en_vigueur: 1998-01-01, citation: "« 2° 3,5 % de la part des revenus comprise entre le tiers et le montant dudit plafond »"}
   - du: 1999-01-01
     au: 2004-01-01
     assiette: plafonnee_033_pass
-    taux_cotisation_retraite: 0.0250
+    taux_cotisation_retraite: 0.025
+    textes:
+      taux_cotisation_retraite:
+        - {id: LEGIARTI000006738097, article: "D. 635-36 CSS", en_vigueur: 1999-01-01, citation: "« 1° 2,5 % des revenus ou de la part des revenus qui n'excèdent pas le tiers du plafond »"}
+        - {id: JORFARTI000001235708, article: "décret n° 98-1215 du 29 décembre 1998, article 2", citation: "« Les dispositions du présent décret prennent effet à compter du 1er janvier 1999. »"}
     notes: >-
-      UNE COTISATION SANS DROIT PROPRE. Le régime complémentaire
-      obligatoire « en faveur des conjoints coexistants et survivants des
-      travailleurs non salariés des professions industrielles et
-      commerciales » (D. 635-32, LEGIARTI000006738054) est « financé par
-      une cotisation additionnelle à la cotisation du régime de base, à la
-      charge des assujettis dudit régime de base » (D. 635-35,
-      LEGIARTI000006738057) — tous les commerçants, les célibataires,
-      veufs et divorcés pouvant en être exonérés sur demande —, et ses
-      prestations ont « pour objet de maintenir en faveur du conjoint […]
-      les avantages qui résultaient des dispositions […] en vigueur »
-      avant 1973 (D. 635-34, LEGIARTI000006738056) : un droit DU CONJOINT,
-      que la carrière individuelle du modèle ne porte pas. Comme la
-      cotisation déplafonnée du régime général, elle entre au compte
-      notionnel — l'assuré l'a versée — et n'ouvre rien dans le scénario 1
-      : `rendements_points.csv` porte un rendement nul, le moteur sert
-      zéro. Le régime des entrepreneurs du bâtiment (décret n° 50-60),
-      fermé le 25 mars 1998 (LEGIARTI000006781229), n'a que des articles
-      vides dans LEGI : non porté. TRANCHE JUSQU'AU TIERS DU PLAFOND. «
-      2,5 % […] jusqu'au tiers du plafond ; 3,95 % de la part […] comprise
-      entre le tiers et le montant dudit plafond » (D. 635-36,
-      LEGIARTI000006738097, de 1999 au 24 août 2004) ; le NRIC reprend les
-      points au 1er janvier 2004 (arrêté du 9 février 2012,
-      LEGIARTI000025397326).
+      Dernière année cotisée : 2003. La loi n° 2003-775 (article 83) ferme le
+      régime au 1er janvier 2004 et affecte au NRCO les cotisations exigibles
+      après cette date ; D. 635-36 sort de LEGI le 24 août 2004 (décret
+      n° 2004-848).
   - du: 1999-01-01
     au: 2004-01-01
     tranche: 2
     assiette: tranche_033_1_pass
     taux_cotisation_retraite: 0.0395
-    notes: >-
-      UNE COTISATION SANS DROIT PROPRE. Le régime complémentaire
-      obligatoire « en faveur des conjoints coexistants et survivants des
-      travailleurs non salariés des professions industrielles et
-      commerciales » (D. 635-32, LEGIARTI000006738054) est « financé par
-      une cotisation additionnelle à la cotisation du régime de base, à la
-      charge des assujettis dudit régime de base » (D. 635-35,
-      LEGIARTI000006738057) — tous les commerçants, les célibataires,
-      veufs et divorcés pouvant en être exonérés sur demande —, et ses
-      prestations ont « pour objet de maintenir en faveur du conjoint […]
-      les avantages qui résultaient des dispositions […] en vigueur »
-      avant 1973 (D. 635-34, LEGIARTI000006738056) : un droit DU CONJOINT,
-      que la carrière individuelle du modèle ne porte pas. Comme la
-      cotisation déplafonnée du régime général, elle entre au compte
-      notionnel — l'assuré l'a versée — et n'ouvre rien dans le scénario 1
-      : `rendements_points.csv` porte un rendement nul, le moteur sert
-      zéro. Le régime des entrepreneurs du bâtiment (décret n° 50-60),
-      fermé le 25 mars 1998 (LEGIARTI000006781229), n'a que des articles
-      vides dans LEGI : non porté. TRANCHE DU TIERS AU PLAFOND. « 2,5 %
-      […] jusqu'au tiers du plafond ; 3,95 % de la part […] comprise entre
-      le tiers et le montant dudit plafond » (D. 635-36,
-      LEGIARTI000006738097, de 1999 au 24 août 2004) ; le NRIC reprend les
-      points au 1er janvier 2004 (arrêté du 9 février 2012,
-      LEGIARTI000025397326).
+    textes:
+      taux_cotisation_retraite: {id: LEGIARTI000006738097, article: "D. 635-36 CSS", en_vigueur: 1999-01-01, citation: "« 2° 3,95 % de la part des revenus comprise entre le tiers et le montant dudit plafond »"}

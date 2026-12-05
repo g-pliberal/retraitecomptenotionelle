@@ -136,6 +136,25 @@ fac-similés du projet.
 | `JORF_19630125_21.pdf` | arrêté du 21 janvier 1963 | `a227e3767fd65e51a4baa67cead1b36a370bd060d30dd39b815201acc7cccd37` |
 | `JORF_19681127_279.pdf` | décrets n° 68-1028 et 68-1029, arrêtés du 26 novembre 1968 | `198587beca5d1cc94add5841956faa550fcde66034a3c7e10bfaf40923015e13` |
 
+Téléchargés le 29 novembre 2026 depuis Légifrance, gardés parmi les
+fac-similés du projet.
+
+| Fichier | Texte | sha256 |
+|---|---|---|
+| `JORF_19750611_134.pdf` | décret n° 75-455 (conjoints des commerçants) | `6b48f3bb6bffd5ec9de087072668a1cb2bbfdac2531aa72865357c6816f29c08` |
+| `JORF_19760128_23.pdf` | arrêté du 12 janvier 1976 et règlement des conjoints | `41194317e4126ef4e749bff4efbd33742a3e3b211d24dcd8495361cb5fba67a3` |
+| `JORF_19761229_303.pdf` | décret n° 76-1230 | `f0d080c333d2b008e27d8ff495c722f2754643461cde272eb37953e3804bd578` |
+| `JORF_19770331_76.pdf` | décret n° 77-332 | `a71f007e64e8dcdf009c763a7c3150ba7fb05a5f3c7f47bf095040e486337c82` |
+| `JORF_19500115_13.pdf` | décret n° 50-60 (entrepreneurs du bâtiment) | `5db5825010009a34485be5c858f9b3b38d3f30c1196185a2db206b32692515f7` |
+| `JORF_19520906_214.pdf` | décret n° 52-1026 | `13c759eb2445408cfc8806bd2c43bbe6e32ea910ebf8705c35cd6a30ea551ba7` |
+| `JORF_19581105_259.pdf` | décret n° 58-1046 | `71e8945c7f36653585512250b9a4fd47d270ddf234389fa1957942466a8091ff` |
+| `JORF_19630222_45.pdf` | décret n° 63-144 | `b5e758c7c6b5b1c1d5a7447dd84cbb55496092b477ee0b14eeca4a4b527f1eaf` |
+| `JORF_19670409_84.pdf` | décret n° 67-337 | `323ae5e59aa415106ae287ab1273d10f5da2259033fdbcd7819559f9961eaa88` |
+| `JORF_19681228_305.pdf` | avis de l'arrêté du 15 novembre 1968 (valorisation), non transcrit | `707d4618d9ce0290e87bcf53451681c804c8dbd4a9b809c8c7c6fd7db805092b` |
+| `JORF_19690622_145.pdf` | décret n° 69-676 | `7ddb19568593d5fc12bb99746d9aa4f27f9cf83c52501ee90021cc33d0202bd5` |
+| `JORF_19700104_3.pdf` | décret n° 69-1267 | `fcf0dae5002579ca7853b6cc7fd778a9682807679dadc7c1d3211a1f76b16370` |
+| `JORF_19880902_205.pdf` | avis de l'arrêté du 16 août 1988 (règlement statutaire du bâtiment, publié au Bulletin officiel), non transcrit | `d4e77a29d54d637817178593591cfd56d6d2485a24aec4e83cc7a18175704285` |
+
 Le fac-similé d'un numéro se rouvre depuis la page du texte sur Légifrance
 (`adresse`), bouton « Télécharger le Journal officiel… (version papier
 numérisée) », après le captcha.
@@ -156,6 +175,10 @@ numérisée) », après le captcha.
   maladie (n° 68-579, 77-677, 81-1015), des majorations des salariés agricoles
   (n° 76-727, 77-966) et des tableaux de reclassement de la fonction publique
   (n° 96-101, 98-809, 98-896).
+- Des numéros du 29 novembre 2026, tout ce qui touche aux conjoints des
+  commerçants et aux entrepreneurs du bâtiment est transcrit (onze textes).
+  Les numéros du 28 décembre 1968 et du 2 septembre 1988 n'ont que l'avis d'un
+  arrêté, sans le texte qu'il approuve : rien à transcrire.
 - Du décret n° 96-101, les visas et les articles 1er, 2 et 4 à 36.
 - De la loi n° 52-799, le titre Ier (allocation des non-salariés non
   agricoles) et les articles 23 à 48 ; des décrets n° 64-994 et 66-248, les

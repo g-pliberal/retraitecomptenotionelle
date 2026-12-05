@@ -1,50 +1,434 @@
 schema_version: 1
 id: entrepreneurs_du_batiment_complementaire
 intitule: >-
-  Le régime d'assurance vieillesse complémentaire des entrepreneurs du bâtiment, créé
-  par le décret n° 50-60 du 11 janvier 1950 et géré par la caisse des industriels et
-  commerçants, n'admet plus d'adhérent ni ne perçoit de cotisation depuis le 25 mars
-  1998 : il sert ses pensions en points, à une valeur fixée chaque année par le conseil
-  d'administration de la caisse dans la limite des prix.
+  Le régime d'assurance vieillesse complémentaire obligatoire des entrepreneurs du
+  bâtiment et des travaux publics, créé par le décret n° 50-60 du 11 janvier 1950 et
+  géré par la CNRE-BTP, puis par l'Organic : une cotisation sur les salaires que
+  l'entrepreneur déclare aux caisses de congés payés pour son personnel (1 % en 1950,
+  cotisation générale comprise ; 1 % de cotisation complémentaire seule en 1958 ;
+  1,2 % au 1er juillet 1969), comptée en points depuis 1958, six classes depuis 1963,
+  une cotisation de valorisation depuis 1967 ; une pension en points à soixante-cinq
+  ans, réversible à 60 % à soixante ans. Fermé le 25 mars 1998, il sert ses pensions
+  à une valeur du point fixée chaque année dans la limite des prix ; le RCI les
+  finance depuis le 25 décembre 2016.
 domaine: points
-regimes: [organic_conjoints_batiment]
+regimes: [entrepreneurs_batiment]   # le régime proposé ; organic_conjoints_batiment si l'inventaire garde une seule ligne
 etape: liquider_chaque_regime
 face: droit
 etat: pas_encore_modelisee
 lit:
-- les années d'affiliation de l'entrepreneur du bâtiment avant le 25 mars 1998, et les
-  points qu'elles lui ont donnés
-- la valeur du point de l'année
+- les années d'affiliation de l'entrepreneur du bâtiment avant 1998, les salaires
+  qu'il déclarait aux caisses de congés payés pour son personnel et la classe qu'il
+  avait choisie
+- les points acquis, et la valeur du point de l'année
 ecrit:
-- la pension complémentaire de l'entrepreneur du bâtiment, ses points par la valeur du
-  point
+- la pension complémentaire de l'entrepreneur du bâtiment, ses points par la valeur
+  du point, et la réversion de son conjoint survivant
 dates_qui_decident:
 - revenu.annee
-# `revenu.annee` est l'année des cotisations, qui s'arrêtent en 1998. Aucune version n'est
-# calculée : l'inventaire range ce régime avec celui des conjoints de commerçants, et la
-# fiche de régime ne le porte pas.
+# `revenu.annee` est l'année des cotisations, qui s'arrêtent en 1998. Aucune
+# version n'est calculée : la cotisation est assise sur des salaires que la
+# carrière individuelle du modèle ne porte pas, et le prix du point (article 9
+# du règlement statutaire) n'est pas au Journal officiel. Les décrets de 1950 à
+# 1969 sont lus au fac-similé du JO le 29 novembre 2026 ; leurs transcriptions
+# sont sous data/reference/textes/apportes/ (decret_AAAA_MM_JJ_entrepreneurs_du_batiment).
+# Un décret sans date d'effet vaut du jour de sa publication, comme LEGI le date.
 versions:
+- id: cotisation_de_1950
+  statut: lue
+  textes:
+  - id: JORFTEXT000000669397
+    article: "décret n° 50-60 du 11 janvier 1950, articles 1er et 2 (JO du 15 janvier 1950, p. 577)"
+    publie_le: 1950-01-15
+    lu_le: 2026-11-29
+    citation: >-
+      « La cotisation annuelle totale, comprenant la cotisation générale du régime
+      d'allocation vieillesse des professions industrielles et commerciales prévu au
+      décret n° 49-545 du 21 avril 1949 et la cotisation du régime complémentaire, est
+      égale à 1 p. 100 du montant des salaires et appointements déclarés par
+      l'entreprise ou les entreprises que dirige l'assujetti aux caisses de congés
+      payés institués par le décret du 18 janvier 1937. La cotisation ainsi calculée ne
+      peut être, au minimum, inférieure à une fois et demie, et, au maximum, supérieure
+      à trente fois la cotisation de la classe I prévue au décret du 21 avril 1949
+      susvisé. »
+  - id: JORFTEXT000000669397
+    article: "même décret, articles 3 et 4"
+    publie_le: 1950-01-15
+    lu_le: 2026-11-29
+    citation: >-
+      « le taux de la cotisation prévu à l'article 1er peut être élevé jusqu'à 2 p. 100
+      des salaires par le conseil d'administration de la caisse » ; « A titre
+      facultatif, l'assujetti peut majorer sa cotisation sous réserve que le total des
+      cotisations annuelles obligatoires et facultatives ne dépasse pas cinquante fois
+      la cotisation de la classe I »
+  - id: JORFTEXT000000669397
+    article: "même décret, article 6 (JO du 15 janvier 1950, p. 578)"
+    publie_le: 1950-01-15
+    lu_le: 2026-11-29
+    citation: >-
+      « Les avantages prévus par ce régime d'assurance vieillesse ne pourront être
+      garantis que dans la limite des ressources qui y seront affectées en exécution du
+      présent décret. »
+  nee_de: JORFTEXT000000669397
+  bornes:
+    revenu.annee: [null, 1952-09-06]
+  contenu:
+    droit: >-
+      une cotisation complémentaire, « en sus de la cotisation générale » des
+      entrepreneurs du bâtiment (article 1er), pour un régime obligatoire que fixent
+      les statuts de la caisse nationale de retraite et de prévoyance des entrepreneurs
+      du bâtiment et des activités annexes (article 6), dont les avantages ne sont
+      garantis que « dans la limite des ressources »
+    cotisation: >-
+      la cotisation TOTALE, générale et complémentaire ensemble, vaut 1 % des salaires
+      déclarés aux caisses de congés payés, entre une fois et demie et trente fois la
+      cotisation de la classe I du régime d'allocation vieillesse de l'industrie et du
+      commerce (décret n° 49-545) ; jusqu'à 2 % pour les corps d'état où la
+      main-d'œuvre salariée est de minime importance ; plusieurs assujettis d'une même
+      raison sociale se la répartissent, chacun au moins au minimum
+    facultatif: "une majoration, le total ne dépassant pas cinquante fois la cotisation de la classe I"
+    parametres:
+      taux_total_sur_les_salaires: 0.01
+      taux_maximal_des_corps_d_etat: 0.02
+      minimum_en_cotisations_de_la_classe_I: 1.5
+      maximum_en_cotisations_de_la_classe_I: 30
+      plafond_avec_le_facultatif_en_cotisations_de_la_classe_I: 50
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    fac-similé du JO du 15 janvier 1950, lu le 29 novembre 2026 (le texte, sans cas
+    chiffré) ; index JORF du dépôt, à jour au 23 novembre 2026 : « entrepreneurs du
+    bâtiment », de 1950 à 1952
+- id: cotisation_de_1952
+  statut: lue
+  textes:
+  - id: JORFTEXT000000686702
+    article: "décret n° 52-1026 du 1er septembre 1952, article 2 : articles 2, 4 et 6 du décret de 1950 (JO du 6 septembre 1952, p. 8831)"
+    publie_le: 1952-09-06
+    lu_le: 2026-11-29
+    citation: >-
+      « 2e alinéa : les mots « cotisation de la classe I » sont remplacés par «
+      cotisation minimum ». […] « Lorsque plusieurs assujettis sont réunis pour exercer
+      leur activité sous une même raison sociale leur cotisation globale est égale à 1
+      p. 100 du montant des salaires et appointements déclarés par l'entreprise, sans
+      cependant pouvoir dépasser, pour une année entière, une somme égale à autant de
+      fois le maximum défini au deuxième alinéa du présent article qu'il y a
+      d'assujettis. »
+  - id: JORFTEXT000000686702
+    article: "même article : article 4 du décret de 1950, deuxième alinéa ajouté"
+    publie_le: 1952-09-06
+    lu_le: 2026-11-29
+    citation: >-
+      « Toute personne bénéficiant ou pouvant bénéficier d'une allocation servie par la
+      caisse peut être autorisée à effectuer des versements de cotisations »
+  - {id: LEGITEXT000006060585, reference: "décret n° 50-60 du 11 janvier 1950, version de LEGI", en_vigueur: 1952-09-06}
+  - {id: JORFTEXT000000669397, article: "décret n° 50-60, article 2, premier alinéa, inchangé : 1 % des salaires, cotisation générale comprise", publie_le: 1950-01-15, lu_le: 2026-11-29}
+  nee_de: JORFTEXT000000686702
+  bornes:
+    revenu.annee: [1952-09-06, 1958-11-05]
+  contenu:
+    droit: >-
+      le régime de 1950, que le décret étend aux « entrepreneurs du bâtiment et des
+      travaux publics » et dont la caisse devient la « Caisse nationale de retraite des
+      entrepreneurs du bâtiment et des travaux publics »
+    cotisation: >-
+      toujours 1 % des salaires, cotisation générale comprise, entre une fois et demie
+      et trente fois la « cotisation minimum » du régime d'allocation vieillesse de
+      l'industrie et du commerce ; plusieurs assujettis d'une même raison sociale
+      paient ensemble 1 % des salaires de l'entreprise, au plus autant de fois le
+      maximum qu'ils sont, chacun entre le minimum et le maximum
+    facultatif: >-
+      une majoration jusqu'à cinquante fois la cotisation minimum ; la caisse peut
+      autoriser celui qui touche ou peut toucher une allocation à verser des
+      cotisations
+    parametres:
+      taux_total_sur_les_salaires: 0.01
+      taux_maximal_des_corps_d_etat: 0.02
+      minimum_en_cotisations_minimum: 1.5
+      maximum_en_cotisations_minimum: 30
+      plafond_avec_le_facultatif_en_cotisations_minimum: 50
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    fac-similé du JO du 6 septembre 1952, lu le 29 novembre 2026 ; index JORF du
+    dépôt, à jour au 23 novembre 2026 : « entrepreneurs du bâtiment », de 1952 à 1958
+- id: cotisation_de_1958
+  statut: lue
+  textes:
+  - id: JORFTEXT000000669731
+    article: "décret n° 58-1046 du 30 octobre 1958, article 1er : article 2 du décret de 1950 (JO du 5 novembre 1958, p. 10040)"
+    publie_le: 1958-11-05
+    lu_le: 2026-11-29
+    citation: >-
+      « § 1er. — La cotisation complémentaire est égale à 1 p. 100 du montant des
+      salaires et appointements déclarés par l'entreprise ou les entreprises que dirige
+      l'assujetti aux caisses de congés payés instituées par le décret du 18 janvier
+      1937. « § 2. — Toutefois, la cotisation complémentaire annuelle ne peut être
+      inférieure à la cotisation donnant droit à 135 points ni supérieure à la
+      cotisation donnant droit à 1.800 points, le nombre de points correspondant à une
+      cotisation déterminée étant calculé comme il est dit à l'article 9 du règlement
+      statutaire »
+  - id: JORFTEXT000000669731
+    article: "même décret, articles 2 et 3 : articles 3 et 4 du décret de 1950"
+    publie_le: 1958-11-05
+    lu_le: 2026-11-29
+    citation: >-
+      « le taux de la cotisation complémentaire prévu à l'article 2 peut être élevé
+      jusqu'à 2 p. 100 des salaires » ; « A titre facultatif, l'assujetti peut majorer
+      sa cotisation complémentaire sous réserve que le nombre de points correspondant au
+      total de ses cotisations complémentaires obligatoire et facultative ne dépasse pas
+      3.000 points par an. »
+  nee_de: JORFTEXT000000669731
+  bornes:
+    revenu.annee: [1958-11-05, 1963-02-22]
+  contenu:
+    cotisation: >-
+      la cotisation COMPLÉMENTAIRE seule vaut 1 % des salaires déclarés aux caisses de
+      congés payés (en 1950, ce 1 % comprenait la cotisation générale) ; par an, au
+      moins ce qui donne 135 points, au plus ce qui donne 1 800 points ; jusqu'à 2 %
+      pour les corps d'état où la main-d'œuvre salariée est de minime importance
+    facultatif: "une majoration, le total ne dépassant pas 3 000 points par an"
+    points: >-
+      le nombre de points d'une cotisation se calcule par l'article 9 du règlement
+      statutaire de la caisse, qui n'est pas au Journal officiel : le prix du point
+      n'est pas lu
+    parametres:
+      taux_complementaire_sur_les_salaires: 0.01
+      taux_maximal_des_corps_d_etat: 0.02
+      points_minimum_par_an: 135
+      points_maximum_par_an: 1800
+      points_maximum_avec_le_facultatif: 3000
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    fac-similé du JO du 5 novembre 1958, lu le 29 novembre 2026 ; index JORF du
+    dépôt, à jour au 23 novembre 2026 : « entrepreneurs du bâtiment », de 1958 à 1963
+- id: cotisation_de_1963
+  statut: lue
+  textes:
+  - id: JORFTEXT000000704377
+    article: "décret n° 63-144 du 18 février 1963, article 1er : article 2 du décret de 1950 (JO du 22 février 1963, p. 1766)"
+    publie_le: 1963-02-22
+    lu_le: 2026-11-29
+    citation: >-
+      « Chaque assujetti opte pour l'une des six classes correspondant à une cotisation
+      complémentaire fixée comme suit : « Classe 1. — Cotisation, dite cotisation de
+      base, calculée comme il est précisé à l'article 3 ci-après. « Classe 2. —
+      Cotisation égale à deux fois la cotisation de base. […] « Classe 6. — Cotisation
+      égale à six fois la cotisation de base. « L'assujetti qui n'a pas expressément
+      opté pour l'une des classes ci-dessus est classé d'office dans la classe 1. »
+  - id: JORFTEXT000000704377
+    article: "même article : article 3 du décret de 1950, I"
+    publie_le: 1963-02-22
+    lu_le: 2026-11-29
+    citation: >-
+      « La cotisation de base est égale à 1 p. 100 du montant des salaires et
+      appointements déclarés par l'entreprise ou les entreprises que dirige l'assujetti
+      aux caisses de congés payés visées au décret du 30 avril 1949. « Toutefois, la
+      cotisation de base ne peut être, pour une année entière, inférieure à la
+      cotisation donnant droit à 135 points ni supérieure à la cotisation donnant droit
+      à 1.800 points »
+  - id: JORFTEXT000000704377
+    article: "même article : article 3, II et III, et article 4 du décret de 1950 (p. 1767)"
+    publie_le: 1963-02-22
+    lu_le: 2026-11-29
+    citation: >-
+      « le taux de la cotisation de base prévu au I du présent article peut être élevé
+      jusqu'à 2 p. 100 des salaires » ; « Les cotisations des classes 2 à 6 ne peuvent
+      être, pour une année entière, supérieures à la cotisation donnant droit à 3.000
+      points »
+  nee_de: JORFTEXT000000704377
+  bornes:
+    revenu.annee: [1963-02-22, 1967-04-09]
+  contenu:
+    cotisation: >-
+      six classes : la classe 1, d'office, paie la cotisation de base, 1 % des salaires
+      déclarés aux caisses de congés payés, entre ce qui donne 135 points et ce qui
+      donne 1 800 points pour une année entière ; les classes 2 à 6, deux à six fois la
+      cotisation de base, au plus ce qui donne 3 000 points ; plusieurs assujettis
+      d'une même raison sociale paient ensemble 1 % des salaires de l'entreprise, au
+      plus autant de fois le maximum qu'ils sont ; jusqu'à 2 % pour les corps d'état où
+      la main-d'œuvre salariée est de minime importance
+    parametres:
+      taux_de_la_cotisation_de_base: 0.01
+      taux_global_des_assujettis_reunis: 0.01
+      taux_maximal_des_corps_d_etat: 0.02
+      multiples_de_la_cotisation_de_base_par_classe: [1, 2, 3, 4, 5, 6]
+      points_minimum_par_an: 135
+      points_maximum_de_la_classe_1: 1800
+      points_maximum_des_classes_2_a_6: 3000
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    fac-similé du JO du 22 février 1963, lu le 29 novembre 2026 ; index JORF du
+    dépôt, à jour au 23 novembre 2026 : « entrepreneurs du bâtiment », de 1963 à 1967
+- id: cotisation_de_1967
+  statut: lue
+  textes:
+  - id: JORFTEXT000000511634
+    article: "décret n° 67-337 du 31 mars 1967, article 1er : article 4 bis du décret de 1950 (JO du 9 avril 1967, p. 3637)"
+    publie_le: 1967-04-09
+    lu_le: 2026-11-29
+    citation: >-
+      « 1° A la « cotisation complémentaire » calculée suivant les règles fixées par les
+      articles 2, 3 et 4 ci-dessus s'ajoute, pour les cotisants non retraités, une «
+      cotisation de valorisation » obligatoire ayant pour assiette la cotisation
+      complémentaire. […] 3° Les règles de fonctionnement du « fonds de valorisation »
+      sont fixées par le règlement statutaire »
+  - id: JORFTEXT000000511634
+    article: "même article, 2°"
+    publie_le: 1967-04-09
+    lu_le: 2026-11-29
+    citation: >-
+      « La « cotisation de valorisation, facultative », a pour assiette une «
+      cotisation complémentaire théorique » correspondant à la valeur du nombre annuel
+      moyen de points de retraite que l'intéressé a acquis par cotisations au titre des
+      dix années civiles antérieures à sa sortie du régime. »
+  - {id: JORFTEXT000000704377, article: "décret n° 63-144, article 1er : les classes, la cotisation de base de 1 %, ses bornes en points", publie_le: 1963-02-22, lu_le: 2026-11-29}
+  - {id: JORFTEXT000000827330, article: "arrêté du 15 novembre 1968 : approbation du tableau et du pourcentage de valorisation des entrepreneurs déjà retraités ; au JO du 28 décembre 1968, un avis seul, sans le tableau", publie_le: 1968-12-28, lu_le: 2026-11-29}
+  nee_de: JORFTEXT000000511634
+  bornes:
+    revenu.annee: [1967-04-09, 1969-07-01]
+  contenu:
+    cotisation: >-
+      celle de 1963, et une cotisation de valorisation obligatoire pour le cotisant non
+      retraité, assise sur sa cotisation complémentaire, qui alimente un fonds de
+      valorisation des points ; celui qui cesse de cotiser peut la verser, sur une
+      cotisation théorique (la valeur de sa moyenne annuelle de points des dix années
+      civiles avant sa sortie), et garde alors la valorisation de ses points
+    valorisation: >-
+      le fonds corrige, « le cas échéant, en faveur de certaines catégories de
+      retraités », l'effet sur la valeur du point des variations des ressources et des
+      charges ; le taux de la cotisation et le pourcentage de valorisation sont au
+      règlement statutaire et au tableau de 1968, qui ne sont pas au Journal officiel
+    parametres:
+      taux_de_la_cotisation_de_base: 0.01
+      taux_global_des_assujettis_reunis: 0.01
+      taux_maximal_des_corps_d_etat: 0.02
+      points_minimum_par_an: 135
+      points_maximum_de_la_classe_1: 1800
+      points_maximum_des_classes_2_a_6: 3000
+      taux_de_la_cotisation_de_valorisation: null   # au règlement statutaire, non lu
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    fac-similés des JO du 9 avril 1967 et du 28 décembre 1968, lus le 29 novembre
+    2026 ; index JORF du dépôt, à jour au 23 novembre 2026 : « entrepreneurs du
+    bâtiment », « valorisation », de 1967 à 1969
 - id: regime_cotise
   statut: lue
   textes:
+  - id: JORFTEXT000000335396
+    article: "décret n° 69-676 du 18 juin 1969, articles 1er et 2 (JO du 22 juin 1969, p. 6315)"
+    publie_le: 1969-06-22
+    lu_le: 2026-11-29
+    citation: >-
+      « La cotisation de base est égale à 1,2 p. 100 du montant des salaires et
+      appointements déclarés par l'entreprise ou les entreprises que dirige l'assujetti
+      aux caisses de congés payés visées au décret du 30 avril 1949. » ; le décret «
+      prendra effet du premier jour du trimestre suivant la date de cette publication »
+  - id: JORFTEXT000000499853
+    article: "décret n° 69-1267 du 24 décembre 1969, articles 1er et 2 (JO du 4 janvier 1970, p. 163)"
+    publie_le: 1970-01-04
+    lu_le: 2026-11-29
+    citation: >-
+      « Le taux de 1 p. 100 figurant au premier alinéa du 2° de l'article 3 du décret
+      susvisé du 11 janvier 1950 et le taux de 2 p. 100 figurant au 3° du même article
+      sont remplacés respectivement par les taux de 1,2 p. 100 et 2,4 p. 100. » ; le
+      décret « prendra effet au 1er juillet 1969 »
+  - {id: JORFTEXT000000704377, article: "décret n° 63-144, article 1er : les six classes et le plafond de 3 000 points (articles 2 et 4 du décret de 1950)", publie_le: 1963-02-22, lu_le: 2026-11-29}
+  - {id: JORFTEXT000000511634, article: "décret n° 67-337, article 1er : la cotisation de valorisation (article 4 bis)", publie_le: 1967-04-09, lu_le: 2026-11-29}
   - {id: LEGITEXT000006060585, reference: "décret n° 50-60 du 11 janvier 1950 relatif au régime d'assurance vieillesse complémentaire des entrepreneurs du bâtiment", en_vigueur: 1952-09-06}
-  nee_de: LEGITEXT000006060585
+  - id: JORFTEXT000000388116
+    article: "décret n° 98-208 du 18 mars 1998, analyse du JORF"
+    publie_le: 1998-03-25
+    citation: >-
+      « IL EST ALIMENTE PAR UNE COTISATION DE BASE EGALE A 1,2% DES SALAIRES ET
+      APPOINTEMENTS VERSES PAR L'ENTREPRENEUR A SON PERSONNEL AVEC POSSIBILITE
+      D'ACHETER VOLONTAIREMENT DES POINTS SUPPLEMENTAIRES EN COTISANT DANS L'UNE DES 5
+      CLASSES FACULTATIVES,OUVRANT DROIT A 65 ANS A UNE PENSION COMPLEMENTAIRE
+      CALCULEE EN FONCTION DU NOMBRE DE POINTS ACQUIS AU COURS DE LA
+      CARRIERE.CETTEPENSION EST REVERSIBLE A 60 ANS AU TAUX DE 60%. »
+  - {id: JORFTEXT000000682220, article: "arrêté du 16 août 1988, approbation du règlement statutaire du régime ; au JO du 2 septembre 1988, un avis seul : « L'arrêté du 16 août 1988 sera publié intégralement au Bulletin officiel du ministère de la solidarité, de la santé et de la protection sociale »", publie_le: 1988-09-02, lu_le: 2026-11-29}
+  nee_de: JORFTEXT000000335396
   bornes:
-    revenu.annee: [null, 1998-03-25]
+    revenu.annee: [1969-07-01, 1998-03-25]
   contenu:
     droit: >-
-      un régime complémentaire obligatoire, au visa de la loi n° 48-101 du 17 janvier
-      1948, dont les articles 2 à 5 — l'affiliation, la cotisation, les points,
-      la liquidation — sont abrogés en 1998 et vides dans l'index, qui ne garde que leur
-      date (1963, 1967, 1969)
+      le régime tel que l'analyse du JORF de 1998 le décrit à sa fermeture : une
+      cotisation de base de 1,2 % des salaires versés au personnel, cinq classes
+      facultatives (les classes 2 à 6 de 1963), une pension en points à 65 ans,
+      réversible à 60 ans au taux de 60 %, des cotisations qui couvrent un dixième des
+      prestations, le reste prélevé sur la contribution sociale de solidarité, « UN
+      TAUX DE RENDEMENT TRES FAIBLE (6%) » ; les articles 2 à 5 du décret de 1950 sont
+      abrogés en 1998 et vides dans l'index LEGI, mais lus au Journal officiel dans
+      leurs rédactions de 1963 à 1969
+    cotisation: >-
+      au 1er juillet 1969, la cotisation de base passe à 1,2 % des salaires déclarés
+      aux caisses de congés payés (décret n° 69-676, publié le 22 juin 1969, effet au
+      premier jour du trimestre suivant) ; la cotisation globale des assujettis réunis
+      sous une même raison sociale, à 1,2 %, et le taux maximal des corps d'état où la
+      main-d'œuvre salariée est de minime importance, à 2,4 % (décret n° 69-1267, avec
+      effet rétroactif au 1er juillet 1969) ; les bornes en points de 1963 et la
+      cotisation de valorisation de 1967 demeurent
+    parametres:
+      taux_de_la_cotisation_de_base: 0.012
+      taux_global_des_assujettis_reunis: 0.012
+      taux_maximal_des_corps_d_etat: 0.024
+      points_minimum_par_an: 135
+      points_maximum_de_la_classe_1: 1800
+      points_maximum_des_classes_2_a_6: 3000
+      taux_de_la_cotisation_de_valorisation: null   # au règlement statutaire, non lu
+    parametres_lus_en_1998:
+      cotisation_de_base: "1,2 % des salaires et appointements versés au personnel"
+      classes_facultatives: 5
+      age: 65
+      reversion: {taux: 0.60, age: 60}
   exemples: aucun trouvé
+  exemples_cherches: >-
+    fac-similés des JO du 22 juin 1969, du 4 janvier 1970 et du 2 septembre 1988, lus
+    le 29 novembre 2026 ; index JORF du dépôt, à jour au 23 novembre 2026 : «
+    entrepreneurs du bâtiment », 124 documents de 1950 à 2013 ; les règlements
+    statutaires et leurs modifications n'y ont que leur titre
 - id: regime_ferme
   statut: lue
   textes:
   - {id: LEGIARTI000006781229, article: "décret n° 50-60, article 1er", en_vigueur: 1998-03-25}
   - {id: LEGIARTI000006781236, article: "décret n° 50-60, article 6", en_vigueur: 1998-03-25}
   - {id: LEGIARTI000006781237, article: "décret n° 50-60, article 6 bis", en_vigueur: 1998-03-25}
-  - {id: LEGIARTI000026885834, article: "décret n° 50-60, article 6 bis", en_vigueur: 2013-01-01}
+  - id: LEGIARTI000026885834
+    article: "décret n° 50-60, article 6 bis (décret n° 2012-1520, article 3)"
+    en_vigueur: 2013-01-01
+    citation: >-
+      « Au titre de l'année 2013, la valeur du point définie en application de
+      l'article 6 bis dans sa rédaction résultant du présent décret est assortie d'un
+      coefficient égal à 0,75. La valeur du point de retraite est fixée chaque année à
+      effet du 1er avril par le conseil d'administration de la caisse nationale du
+      régime mentionné à l'article L. 611-1 du code de la sécurité sociale en fonction
+      de l'équilibre général du régime et dans la limite du coefficient fixé à
+      l'article L. 161-23-1 du même code. »
+  - {id: JORFARTI000001613833, article: "décret n° 97-1218 du 26 décembre 1997, R. 635-2 : gestion par l'Organic", publie_le: 1997-12-28}
+  - {id: JORFTEXT000000561630, article: "arrêté du 15 janvier 1999, approbation du règlement du régime (publié au Bulletin officiel)", publie_le: 1999-02-09}
+  - {id: JORFTEXT000000391338, article: "arrêté du 6 avril 2001, modifications du règlement (articles 16 et 17, Bulletin officiel)", publie_le: 2001-04-28}
+  - id: JORFARTI000001878905
+    article: "arrêté du 3 février 2006, annexe : règlement, articles 3, 4, 5, 7 et 11"
+    publie_le: 2006-02-18
+    citation: >-
+      « Il est mis fin au recouvrement : - des cotisations restant dues pour les
+      périodes antérieures au 1er janvier 1998 […] ; - des cotisations subséquentes »
+      ; « Ne sont pas prises en compte les périodes de cotisation pour lesquelles une
+      exonération a été accordée par le directeur de la caisse ou la commission de
+      recours amiable. »
+  - id: JORFARTI000027293619
+    article: "arrêté du 18 février 2013, annexe : règlement, article 15"
+    publie_le: 2013-04-11
+    citation: >-
+      « La valeur du point de retraite est fixée chaque année à effet du 1er avril par
+      le conseil d'administration de la caisse nationale du régime mentionné à
+      l'article L. 611-1 »
+  - {id: LEGIARTI000037062054, article: "L. 635-1 CSS, rédaction en vigueur (la même phrase)", en_vigueur: 2018-06-14}
+  - id: LEGIARTI000033728448
+    article: "L. 635-1 CSS (loi n° 2016-1827, article 34)"
+    en_vigueur: 2016-12-25
+    citation: >-
+      « Le régime complémentaire obligatoire d'assurance vieillesse du régime social
+      des indépendants assure le financement des pensions versées aux bénéficiaires du
+      régime d'assurance vieillesse complémentaire des entrepreneurs du bâtiment. »
   nee_de: LEGIARTI000006781229
   bornes:
     revenu.annee: [1998-03-25, null]
@@ -52,36 +436,93 @@ versions:
     droit: >-
       « Le régime d'assurance vieillesse complémentaire des entrepreneurs du bâtiment
       n'admet plus d'adhérent et ne perçoit plus de cotisation des affiliés » (article
-      1er) ; un règlement de la caisse nationale de l'industrie et du commerce, approuvé
-      par les ministres, fixe « notamment celles [les conditions] dans lesquelles les
-      prestations continuent à être liquidées et versées » (article 6)
+      1er) ; un règlement de la caisse, approuvé par les ministres, fixe « notamment
+      celles [les conditions] dans lesquelles les prestations continuent à être
+      liquidées et versées » (article 6) : celui de 1999, au Bulletin officiel ; le
+      recouvrement des cotisations dues pour les périodes d'avant 1998 prend fin, et
+      une période exonérée ne compte pas (règlement, articles 4 et 11, rédaction de
+      2006)
     valeur_du_point: >-
-      « fixée chaque année, à effet du 1er juillet, par le conseil d'administration » de
-      la caisse, « en fonction de l'équilibre général du régime et dans la limite de
-      l'évolution de l'indice des prix hors tabac » (article 6 bis, 1998) ; depuis 2013,
-      au 1er avril, par le conseil de la caisse nationale du régime des indépendants, et
-      « au titre de l'année 2013, la valeur du point […] est assortie d'un coefficient
-      égal à 0,75 » (article 6 bis, rédaction du décret n° 2012-1520)
+      « fixée chaque année, à effet du 1er juillet, par le conseil d'administration »
+      de l'Organic, « en fonction de l'équilibre général du régime et dans la limite
+      de l'évolution de l'indice des prix hors tabac » (article 6 bis, 1998) ; depuis
+      2013, au 1er avril, par le conseil du RSI, puis de la caisse nationale du régime
+      des indépendants, dans la limite du coefficient de L. 161-23-1, et, « au titre
+      de l'année 2013 », « assortie d'un coefficient égal à 0,75 »
+    financement: >-
+      des cotisations, un dixième des prestations en 1998, et la contribution sociale
+      de solidarité pour le reste (prélèvements de 1972 à 2005) ; depuis le 25
+      décembre 2016, le RCI (L. 635-1)
   exemples: aucun trouvé
+  exemples_cherches: >-
+    index JORF et LEGI du dépôt, à jour au 23 novembre 2026 ; aucune valeur du point
+    publiée au JO
+textes_a_relire:
+- {id: JORFTEXT000000442421, article: "arrêté du 20 avril 1967, adjonctions au règlement de la caisse (JO du 14 mai 1967)", publie_le: 1967-05-14, question: "le fonds de valorisation, le taux de la cotisation de valorisation : le JO porte-t-il le règlement, ou un avis seul ?"}
+- {id: JORFTEXT000000828515, article: "arrêté du 23 juillet 1968, modifications du règlement (JO du 30 août 1968)", publie_le: 1968-08-30, question: "le prix du point (article 9), les classes"}
+- {id: JORFTEXT000000626101, article: "arrêté du 10 juin 1969, modifications du règlement (JO du 25 juin 1969)", publie_le: 1969-06-25, question: "ce qui accompagne le taux de 1,2 % au 1er juillet 1969"}
+- {id: JORFTEXT000000450602, article: "arrêté du 27 avril 1971, article 5 quater du règlement (JO du 20 mai 1971)", publie_le: 1971-05-20, question: "ce que règle l'article 5 quater"}
+- {id: JORFTEXT000000840835, article: "arrêté du 24 août 1987, articles 13, 15, 18 et 23 du règlement statutaire (JO du 5 septembre 1987)", publie_le: 1987-09-05, question: "l'âge, la réversion, la valeur du point en 1987"}
+- {id: JORFTEXT000000733546, article: "arrêté du 18 décembre 1996, statuts de la caisse, articles 1er, 3 et 4 (JO du 26 décembre 1996 ; l'index en porte le texte)", publie_le: 1996-12-26, question: "le rattachement des ressortissants du régime de base à l'Organic au 1er janvier 1997 : sans effet sur le régime complémentaire ?"}
+- {id: LEGIARTI000026885834, article: "décret n° 50-60, article 6 bis, rédaction de 2013", question: "le coefficient de 0,75 de 2013 réduit-il la valeur du point ou sa revalorisation ? Lu comme un prorata de neuf mois, du 1er juillet 2012 au 1er avril 2013, sans certitude"}
 sources:
-  lu_le: 2026-10-13
+  lu_le: 2026-11-29
   prochaine_relecture: 2027-10-13
   a_relire:
   - >-
-    Lire au fac-similé du Journal officiel les articles 2 à 5 du décret n° 50-60 et le
-    règlement de la caisse qui sert les pensions depuis 1998, et la valeur du point de
-    chaque année : sans eux, le régime ne se chiffre pas.
+    Lire les règlements statutaires de la caisse : l'article 9, qui donne le nombre de
+    points d'une cotisation (le prix du point), le taux de la cotisation de
+    valorisation, la valeur de service du point de chaque année, et le règlement de
+    1999 au Bulletin officiel du ministère de l'emploi et de la solidarité. Les
+    arrêtés de 1967 à 1987 qui les approuvent sont au Journal officiel (textes_a_relire),
+    où ceux de 1968 et de 1988 n'ont qu'un avis ; sans le prix et la valeur du point,
+    le régime ne se chiffre pas.
+  - >-
+    Décider si le régime reçoit son propre fichier (regimes/entrepreneurs_batiment
+    proposé) ou reste sur la ligne des conjoints de commerçants.
   lectures:
+  - type: jorf
+    reference: >-
+      fac-similés du Journal officiel des 15 janvier 1950 (p. 577-578), 6 septembre
+      1952 (p. 8831), 5 novembre 1958 (p. 10040), 22 février 1963 (p. 1766-1767), 9
+      avril 1967 (p. 3637-3638), 28 décembre 1968, 22 juin 1969 (p. 6315), 4 janvier
+      1970 (p. 163) et 2 septembre 1988, téléchargés de Légifrance et lus sur l'image
+    date: 2026-11-29
+  - type: jorf
+    reference: >-
+      décrets n° 50-60, 52-1026, 58-1046, 63-144, 67-337, 69-676, 69-1267, 97-1218 et
+      98-208 ; arrêtés des 20 avril 1967, 23 juillet et 15 novembre 1968, 10 juin 1969,
+      27 avril 1971, 24 août 1987, 16 août 1988, 18 décembre 1996, 15 janvier 1999, 6
+      avril 2001, 3 février 2006 et 18 février 2013 : index JORF du dépôt, à jour au 23
+      novembre 2026
+    date: 2026-11-29
   - type: legifrance
     reference: >-
-      décret n° 50-60 du 11 janvier 1950, articles 1er à 7, dans leurs rédactions de 1952
-      à 2013 : index LEGI du dépôt, à jour au 12 octobre 2026
-    date: 2026-10-13
+      décret n° 50-60 du 11 janvier 1950, articles 1er à 7, dans leurs rédactions de
+      1952 à 2013 ; L. 635-1 CSS, rédactions de 2015 à 2018 : index LEGI du dépôt, à
+      jour au 23 novembre 2026
+    date: 2026-11-24
+reformes: []
+# Les dates de 1952 à 1998 et de 2013 n'entrent pas à reformes.yaml : une
+# réforme n'y touche qu'un régime du catalogue, que le modèle liquide
+# (tests/test_donnees.py, test_le_calendrier_des_reformes_est_coherent).
 historique:
 - >-
   2026-10-13 — écrite à l'étape 2 de l'action 145 : le volet bâtiment de la ligne
   d'inventaire des conjoints de commerçants n'avait aucune fiche ; il est lu, non
   calculé.
+- >-
+  2026-11-24 — complétée par l'analyse du JORF de 1998 (cotisation, classes, âge,
+  réversion), les règlements de 1999 à 2013 et le financement par le RCI depuis
+  2016 ; le régime ne se calcule pas sur une carrière individuelle.
+- >-
+  2026-11-29 — les décrets de 1950 à 1969 lus au fac-similé du Journal officiel :
+  la version `regime_cotise`, qui couvrait 1950 à 1998, est découpée en six, de
+  1950, 1952, 1958, 1963, 1967 et du 1er juillet 1969 (qui garde l'identifiant) ;
+  le 1 % de 1950 comprenait la cotisation générale, celui de 1958 est la seule
+  cotisation complémentaire, comptée en points ; le prix du point reste au
+  règlement statutaire, non lu.
 effet: >-
-  Les entrepreneurs du bâtiment affiliés avant 1998 et leurs ayants droit : une pension
-  complémentaire en points, que le modèle ne sert pas, faute de barème lu.
+  Les entrepreneurs du bâtiment affiliés avant 1998 et leurs conjoints survivants :
+  une pension complémentaire en points, que le modèle ne sert pas, faute du prix et
+  de la valeur du point et de la masse salariale qui assied la cotisation.

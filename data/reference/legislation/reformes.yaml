@@ -1072,8 +1072,8 @@ reformes:
 
   - code: conjoints_commercants_1973
     date: 1973-01-01
-    texte: {reference: "loi n° 70-13 du 3 janvier 1970 et décret n° 70-368 du 29 avril 1970 (régime complémentaire obligatoire des conjoints des industriels et commerçants), codifiés en 1985 aux articles D. 635-32 à D. 635-36", id: LEGIARTI000006738054}
-    parametres: [creation, assiette, taux_cotisation_retraite]
+    texte: {reference: "décret n° 75-455 du 5 juin 1975 (JO du 11 juin 1975), régime transitoire à compter du 1er janvier 1973 : forfait de 50 F en 1973 et 1974, dont est exonéré l'assuré dont le revenu n'excède pas le tiers du plafond, 0,50 % et 1,82 % de 1975 à 1977 (décret n° 77-332 du 28 mars 1977) ; règlement approuvé par l'arrêté du 12 janvier 1976 : majoration de 50 %, réversion à 75 % ; annulé par le Conseil d'État le 22 juillet 1977, repris par le décret n° 78-206", id: JORFTEXT000000513294}
+    parametres: [creation, assiette, taux_cotisation_retraite, cotisation_forfaitaire_euros, avantages_non_contributifs]
     regimes: [organic_conjoints_batiment]
     absorbee_par: []
     non_appliquee: {}
@@ -1091,6 +1091,38 @@ reformes:
     texte: {reference: "code de la sécurité sociale, D. 635-36 (cotisation portée à 2,5 % et 3,95 %)", id: LEGIARTI000006738097}
     parametres: [taux_cotisation_retraite]
     regimes: [organic_conjoints_batiment]
+    absorbee_par: []
+    non_appliquee: {}
+
+  - code: conjoints_commercants_1977
+    date: 1977-01-01
+    texte: {reference: "décret n° 76-1230 du 21 décembre 1976 (JO du 29 décembre 1976), article 3 du décret de 1975 complété : exonération du pensionné célibataire, veuf ou divorcé, effet au 1er janvier 1977 ; le décret n° 77-332 du 28 mars 1977 (JO du 31 mars 1977) garde en 1977 les taux de 1975 et 1976", id: JORFTEXT000000307558}
+    parametres: [exoneration_celibataires_pensionnes]
+    regimes: [organic_conjoints_batiment]
+    absorbee_par: []
+    non_appliquee: {}
+
+  - code: conjoints_commercants_1978
+    date: 1978-01-01
+    texte: {reference: "décret n° 78-206 du 21 février 1978, articles 1er à 8 : régime définitif, 0,50 % et 1,82 % sur deux tranches jusqu'au plafond", id: LEGIARTI000006766006}
+    parametres: [assiette, taux_cotisation_retraite]
+    regimes: [organic_conjoints_batiment]
+    absorbee_par: []
+    non_appliquee: {}
+
+  - code: conjoints_commercants_prestations_1999
+    date: 1999-01-01
+    texte: {reference: "arrêté du 29 décembre 1998 portant approbation du règlement du régime : majoration de 25 à 50 % selon la durée, réversion à 75 %, coefficient d'ajustement de 0,95 en 1999", id: LEGIARTI000006791563}
+    parametres: [avantages_non_contributifs, revalorisation]
+    regimes: [organic_conjoints_batiment]
+    absorbee_par: []
+    non_appliquee: {}
+
+  - code: conjoints_commercants_2004
+    date: 2004-01-01
+    texte: {reference: "loi n° 2003-775 du 21 août 2003, article 83 : fermeture, prestations liquidées au NRCO, droits convertis en points du NRCO", id: LEGIARTI000006758631}
+    parametres: [fermeture, type_calcul]
+    regimes: [organic_conjoints_batiment, nric]
     absorbee_par: []
     non_appliquee: {}
 
