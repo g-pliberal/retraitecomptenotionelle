@@ -30,3 +30,9 @@ hors des points).
 **Ce qui bouge.** Cas 6 du dossier : 1 006,89 € par an au veuf, au lieu de
 rien. Cas 4 : un capital de 996,11 €. Aucun témoin ne porte de réversion de
 buraliste.
+
+**Réparé après l'envoi.** Le contrôle Z3 trouvait le renvoi `rente_ou_capital`,
+cité depuis 2006, sur une ligne de liquidation partie de 2005 : la ligne est
+coupée au 1er janvier 2006, sans effet sur un calcul. La garde des
+présomptions rejetait une égalité de la pension du défunt dans un test de la
+réversion, qui n'en vérifie plus que le montant.

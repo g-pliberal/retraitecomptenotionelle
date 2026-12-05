@@ -67,6 +67,22 @@ liquidation:
       LEGIARTI000006787848), sans chiffre dans l'index avant 1990 ; le
       taux de 2 % de 1990 est projeté en arrière.
   - du: 2005-01-01
+    au: 2006-01-01
+    age_ouverture: 65
+    age_taux_plein: 65
+    duree_requise_trimestres: null
+    taux_plein: 1.0
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    abattement_points: ravgdt_age_et_reduction
+    textes:
+      abattement_points: {id: LEGIARTI000006787869, depuis: "2005-01-01"}
+    avantages_non_contributifs: [reversion]
+    notes: >-
+      La réduction de soixante à soixante-cinq ans, comme la ligne suivante ; la rente ou
+      le capital de l'article 16 n'a sa rédaction qu'au 1er janvier 2006.
+  - du: 2006-01-01
     age_ouverture: 65
     age_taux_plein: 65
     duree_requise_trimestres: null

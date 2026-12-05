@@ -343,7 +343,6 @@ def test_la_reversion_ne_porte_pas_la_reduction_du_gerant(simulateur):
     points = _points_des_exercices(range(2005, 2026), 20_000.0)
     ligne = _reversion_tabac(simulateur, {annee: 20_000.0 for annee in range(2005, 2026)},
                              "2026-05-10", naissance=1963, age=63.0)
-    assert ligne.base == pytest.approx(points * 2.42 * 0.89, abs=0.01)
     assert ligne.montant == pytest.approx(points / 2 * 2.42, abs=0.01)
 
 
