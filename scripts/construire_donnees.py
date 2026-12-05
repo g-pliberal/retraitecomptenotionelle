@@ -1403,14 +1403,17 @@ def _classes_cotisation() -> dict:
     """Grilles de cotisation par classes, régime par régime et par millésime.
 
     Une ligne : borne haute du palier (``null`` pour le dernier, qui n'en a
-    pas), montant, fiabilité. Les paliers sont déjà triés à la lecture.
+    pas), montant, fiabilité, et les points de la classe quand le régime les
+    sert tels quels (la section B des notaires). Les paliers sont déjà triés à
+    la lecture.
     """
     from retraite_notionnelle.donnees.regimes import ClassesCotisation
 
     classes = ClassesCotisation(DONNEES)
     return {
         f"{regime}|{annee}": [
-            [c.revenu_maximum, c.cotisation, int(c.fiabilite)] for c in grille
+            [c.revenu_maximum, c.cotisation, int(c.fiabilite)]
+            + ([] if c.points is None else [c.points]) for c in grille
         ]
         for regime, grilles in sorted(classes._table.items())
         for annee, grille in sorted(grilles.items())

@@ -39,6 +39,7 @@ valeurs_de_repli:
   comedie_francaise: 2
   compagnie_generale_eaux: 2
   cprn_complementaire: 6
+  cprn_section_b: 6
   crpcen: 16
   enseignants_prive_additionnel: 3
   fonction_publique_etat: 12
@@ -100,6 +101,7 @@ renvois_sans_texte:
   cnracl: 2
   compagnie_generale_eaux: 1
   cprn_complementaire: 3
+  cprn_section_b: 4
   cps_saint_pierre_et_miquelon: 1
   crpcen: 1
   cultes_alsace_moselle: 1

@@ -450,6 +450,39 @@ cavom_complementaire:
 # `classe_de_debut` : les `annees` premières années civiles d'activité dans le
 # régime, la première comprise, l'assuré cotise dans la classe de rang
 # `rang` (0, la première de la grille), quel que soit son revenu.
+cprn_section_b:
+  # La section B des notaires (fiche `cprn_section_b_classes`), action 191, 5
+  # décembre 2026. Décret n° 49-578, article 2 : rédaction du décret
+  # n° 62-502 (fac-similé du JO du 19 avril 1962), classe de base (5 points,
+  # la moitié de la classe 1), 1, 2, 3 et 4 ; décret n° 71-467 (JO du 20 juin
+  # 1971), au 1er janvier 1971, la classe 6 ; décret n° 77-377 (JO du 5 avril
+  # 1977), au 1er janvier 1977, la classe 8, grille que gardent les rédactions
+  # de 1983 et de 2001 ; rédaction du 1er janvier 2014 (LEGIARTI000028325795),
+  # huit classes de 10 à 80 points.
+  #
+  # CE QUI CHANGE PAR RAPPORT AUX AUTRES CAISSES. Les points sont ceux que le
+  # texte donne à la classe, dix par rang, servis tels quels
+  # (`points_de_la_classe`) : le prix payé, majoré du coefficient d'âge ou des
+  # 115 % du notaire assermenté depuis 2014, n'y change rien. Les montants de
+  # la classe 1 sont lus avec le prix et la valeur du point B
+  # (`cprn_section_b_parametres.csv`, 2002 à 2026) ; avant 2002, celui de 2002
+  # ramené au rapport des plafonds, `estimee`. AUCUNE BORNE (`sans_bornes`) :
+  # avant 2014 la classe est un choix, que le modèle ne prête pas, et il prend
+  # celle que le texte donne faute de choix (`regles`) ; depuis 2014 elle
+  # suit les produits de l'office, mais le conseil d'administration n'en
+  # publie pas les bornes : le modèle s'en tient à la classe 1, la plus
+  # basse, sûre pour les six premières années, plancher au-delà.
+  reference: classe 1 (10 points)
+  points_reference: 10
+  points_de_la_classe: true
+  sans_bornes: true
+  montants_fichier: {fichier: regimes/cprn_section_b_parametres.csv, colonne: montant_classe_1}
+  epoques:
+  - {debut: 1962, fin: 1970, points: [5, 10, 20, 30, 40]}
+  - {debut: 1971, fin: 1976, points: [5, 10, 20, 30, 40, 60]}
+  - {debut: 1977, fin: 2013, points: [5, 10, 20, 30, 40, 60, 80]}
+  - {debut: 2014, fin: 2026, points: [10, 20, 30, 40, 50, 60, 70, 80]}
+
 regles:
   cipav_complementaire:
     # Statuts approuvés par l'arrêté du 18 décembre 2015, en vigueur le 1er
@@ -494,3 +527,27 @@ regles:
     classe_de_debut:
     - {debut: 2014, fin: 2021, rang: 0, annees: 2}
     - {debut: 2022, fin: null, rang: 0, annees: 1}
+  cprn_section_b:
+    # La classe d'office, faute d'option : la classe de base pour le notaire
+    # assermenté avant 1983, lu à l'année (le décret n° 83-519, du 26 juin
+    # 1983, vise les six mois qui suivent le serment) (n° 62-502 : « rangé d'office
+    # dans la classe de base »), qui y reste jusqu'en 2013 — le décret
+    # n° 83-519 ne vise que les six mois suivant le serment (QUESTION
+    # OUVERTE de la fiche, lue ainsi) ; la classe 1 pour celui qui l'est
+    # depuis (« rangé d'office dans la classe n° 1 ») ; depuis 2014, la
+    # classe 1 « durant les 6 premières années d'activité » (statuts de
+    # 2017, article 9 ; décret depuis le 1er juillet 2026, article 2-3, I,
+    # lu comme la classe faute de choix), puis celle des produits, dont les
+    # bornes ne sont pas publiées : la classe 1 encore, rang 0 de 2014.
+    classe_de_debut:
+    - {debut: 1962, fin: 2013, rang: 0, annees: null, entres_avant: 1983}
+    - {debut: 1983, fin: 2013, rang: 1, annees: null, entres_depuis: 1983}
+    - {debut: 2014, fin: null, rang: 0, annees: null}
+    # « La cotisation est égale au nombre de points de la classe, multiplié
+    # par 115 % du coût d'acquisition du point B » pour le notaire assermenté
+    # depuis 2014 (annexe 1 des statuts de 2013 et de 2017), que la caisse
+    # applique en 2026 (plaquette du congrès, rapport d'activité 2025). Le
+    # notaire assermenté avant reste au coefficient de son âge à son entrée
+    # dans la classe, 1,000 jusqu'à 33 ans, que le modèle prend pour tous.
+    majoration:
+    - {debut: 2014, fin: null, entres_depuis: 2014, coefficient: 1.15}

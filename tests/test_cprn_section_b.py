@@ -206,3 +206,50 @@ def test_les_coefficients_d_age_de_2026_sont_ceux_de_2013(coefficients):
     assert sorted(table) == list(range(25, 96))
     assert (table[25], table[33], table[34], table[65], table[95]) == (1.0, 1.0, 1.013, 1.681, 0.519)
     assert max(table, key=table.get) == 65
+
+
+# --- Le moteur sert la section B (action 191, 5 décembre 2026) ---------------
+#
+# Le régime `cprn_section_b` porte la section B à côté de la section C
+# (`cprn_complementaire`) : la classe que le texte donne faute de choix — la
+# classe de base (5 points) pour le notaire entré avant le 26 juin 1983, qui y
+# reste jusqu'en 2013 (lecture de la fiche, question ouverte), la classe 1
+# (10 points) pour les autres, et, depuis 2014, la classe 1, la plus basse des
+# huit, que la classe des produits ne remplace pas faute de bornes publiées.
+# Chaque montant attendu est posé à la main : les points × la valeur de
+# service du point B au 1er janvier 2026, 17,7710 € (rapport d'activité 2025).
+
+def _section_b(naissance: int, debut: float, liquidation: float):
+    from facade import Carriere, Simulateur
+    from retraite_notionnelle.types_du_pont.carriere import Metier
+
+    simulateur = Simulateur()
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=naissance, sexe="H",
+        metiers=[Metier(affiliation="notaire", age_debut=debut, niveau_salaire=1.5)],
+        age_liquidation=liquidation, macro=simulateur.macro)
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    assert resultat.liquidation_ouverte
+    return {p.regime: p for p in resultat.pensions_par_regime}
+
+
+@pytest.mark.parametrize("debut, points", [
+    # Assermenté le 1er janvier 2014, à 55 ans : 2014 à 2025, douze ans en
+    # classe 1 (exemple 1 de la fiche) ; ses six premières années, 60 points.
+    (55.0, 12 * 10),
+    # Assermenté en 1983, à 24 ans, sans option : la classe 1 d'office
+    # (décret n° 83-519), de 1983 à 2025, 43 ans.
+    (24.0, 43 * 10),
+    # Assermenté en 1981, à 22 ans, sans option : la classe de base d'office
+    # (décret n° 62-502), 5 points, jusqu'en 2013, puis la classe 1.
+    (22.0, 33 * 5 + 12 * 10),
+])
+def test_le_notaire_recoit_la_pension_de_ses_points_b(debut, points):
+    """Né en janvier 1959, parti à 67 ans, l'âge du taux plein de la caisse
+    depuis 2024, au 1er février 2026 : ses points B × 17,7710 €. Janvier 2026,
+    exercé avant le départ, ouvre le douzième des dix points de la classe 1,
+    comme toute année incomplète."""
+    pensions = _section_b(1959, debut, 67.0)
+    assert pensions["cprn_section_b"].montant == pytest.approx(
+        (points + 10 / 12) * 17.7710, abs=0.005)
+

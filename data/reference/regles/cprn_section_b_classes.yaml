@@ -8,8 +8,8 @@ intitule: >-
   rang de la classe et majoré d'un coefficient d'âge ; jusqu'en 2013 le notaire choisit sa
   classe, la classe de base d'office faute de choix jusqu'en juin 1983, la classe 1 ensuite ;
   depuis 2014 la classe suit les produits de l'office.
-regimes: [cprn_complementaire]
-etat: manquante
+regimes: [cprn_section_b]
+etat: approchee
 etape: acquerir_les_droits
 domaine: cotisations
 lit:
@@ -109,6 +109,10 @@ versions:
       multiples_de_la_classe_1: [0.5, 1, 2, 3, 4]
       classe_d_office: 0
   exemples: aucun trouvé
+  exemples_cherches: >-
+    le rapport de l'IGAS n° 2012-110P (juin 2013) et les rapports d'activité de la caisse de
+    2016 à 2025, lus le 24 novembre 2026, et les fac-similés du Journal officiel du décret,
+    lus le 29 novembre 2026 : aucun exemple chiffré d'avant 1983
 - id: decret_de_1971
   statut: lue
   textes:
@@ -132,6 +136,10 @@ versions:
       multiples_de_la_classe_1: [0.5, 1, 2, 3, 4, 6]
       classe_d_office: 0
   exemples: aucun trouvé
+  exemples_cherches: >-
+    le rapport de l'IGAS n° 2012-110P (juin 2013) et les rapports d'activité de la caisse de
+    2016 à 2025, lus le 24 novembre 2026, et les fac-similés du Journal officiel du décret,
+    lus le 29 novembre 2026 : aucun exemple chiffré d'avant 1983
 - id: decret_de_1977
   statut: lue
   textes:
@@ -160,6 +168,10 @@ versions:
       mois qui suivent le serment ; lecture proposée, il garde la classe de base jusqu'à un
       changement de classe
   exemples: aucun trouvé
+  exemples_cherches: >-
+    le rapport de l'IGAS n° 2012-110P (juin 2013) et les rapports d'activité de la caisse de
+    2016 à 2025, lus le 24 novembre 2026, et les fac-similés du Journal officiel du décret,
+    lus le 29 novembre 2026 : aucun exemple chiffré d'avant 1983
 - id: decret_de_1983
   statut: lue
   textes:
@@ -481,22 +493,69 @@ versions:
   - cprn_rapport_2025_point_b_2026
   - cprn_classes_2026
 approximations:
-- version: [decret_de_1962, decret_de_1971, decret_de_1977, decret_de_1983, decret_de_2001, decret_de_2013, decret_de_2026]
-  regime: cprn_complementaire
+- version: [decret_de_2013, decret_de_2026]
+  regime: cprn_section_b
   ecart: >-
-    la section B n'est pas servie : le modèle ne porte au compte du régime ni ses points ni
-    sa cotisation, et ne sert que la section C ; le fichier du régime l'écrit (« LA SECTION B
-    N'EST PAS PORTÉE »), au motif que le choix de classe d'avant 2014 ne se devine pas et que
-    les bornes d'après 2014 ne sont pas publiées. Le texte oblige pourtant tout notaire en
-    exercice à une classe, la classe de base d'office faute de choix de 1962 à juin 1983,
-    la classe 1 ensuite, et range depuis 2014 les six
-    premières années en classe 1 : ces points-là ne dépendent d'aucun choix ni d'aucune
-    borne
+    passé les six premières années, la classe suit les produits de l'office, rangés par des
+    bornes que le conseil d'administration fixe sans les publier : le modèle s'en tient à la
+    classe 1, la plus basse des huit, plancher sûr ; il ne sert ni la classe des produits ni
+    la montée d'une classe par an du notaire assermenté avant 2014, qu'il garde dans sa
+    classe d'office
   effet: >-
-    exemple 1 de la préparation : un notaire assermenté en 2014, en classe 1 de 2014 à 2025,
-    a 120 points B, soit 2 132,52 € de pension annuelle au point de 2026 (17,7710 €), et a
-    payé 32 272,80 € de cotisations B ; le modèle ne lui en compte aucun. Non mesuré sur les
-    cas types
+    le notaire moyen se range, par la règle du huitième, vers la classe 4 ou 5 : il lui
+    manque environ 35 points B par année d'exercice au-delà des six premières, 622 € de
+    pension annuelle au point de 2026 par année ; le notaire à la classe 8 en perd 70
+- version: [decret_de_1962, decret_de_1971, decret_de_1977, decret_de_1983, decret_de_2001]
+  regime: cprn_section_b
+  ecart: >-
+    avant 2014 la classe est un choix, que le modèle ne prête à personne : il sert la classe
+    d'office, la classe de base (5 points) au notaire assermenté avant le 26 juin 1983, la
+    classe 1 (10 points) à celui qui l'est depuis. QUESTION OUVERTE, lue ainsi : le décret
+    n° 83-519 ne vise que les six mois suivant le serment, et le notaire rangé avant en
+    classe de base y reste jusqu'en 2013, puis passe en classe 1, la plus basse de 2014
+  effet: >-
+    un notaire assermenté en 1981 sans option a 165 points B de 1981 à 2013 ; si la caisse
+    l'a monté en classe 1 en 1983, il en a 320, soit 155 points et 2 754,51 € de pension
+    annuelle de plus au point de 2026 ; celui qui avait opté pour une classe plus haute est
+    sous-estimé de la différence, celui qui avait opté pour la classe 0 après 1983 surestimé
+    de 5 points par an (1 587 notaires sur 8 356 en classe 0 en 2011, IGAS)
+- version: [decret_de_2013, decret_de_2026]
+  regime: cprn_section_b
+  ecart: >-
+    la cotisation du notaire assermenté avant 2014 reste celle de sa classe au coefficient
+    1,000, que l'annexe 1 donne jusqu'à 33 ans : le coefficient de son âge à son entrée dans
+    la classe, du barème des statuts d'avant 2014, n'est pas lu ; les points n'en dépendent
+    pas
+  effet: >-
+    la cotisation seule, que le compte notionnel reçoit : au barème de l'annexe 1 de 2013,
+    une classe prise à 40 ans coûte 1,125 fois son montant, 12,5 % de plus que le modèle ne
+    compte ; la pension n'en change pas
+- version: [decret_de_2026]
+  regime: cprn_section_b
+  ecart: >-
+    depuis le 1er juillet 2026, le décret écrit que le notaire « peut » cotiser en classe 1
+    les six premières années : le modèle lit la classe 1 comme celle du débutant qui ne dit
+    rien, faute de connaître la pratique de la caisse et la classe de ses produits ; les 115 %
+    du notaire assermenté depuis 2014, que le décret n'écrit plus, restent appliqués comme
+    la caisse le fait en 2026
+  effet: >-
+    aucun sur les exemples de la caisse, qui appellent la classe 1 au débutant de 2026 :
+    3 209,88 € pour 10 points
+- version: [decret_de_1962, decret_de_1971, decret_de_1977, decret_de_1983, decret_de_2001, decret_de_2013, decret_de_2026]
+  regime: cprn_section_b
+  ecart: >-
+    les montants de la classe 1 d'avant 2002 ne sont pas lus : celui de 2002 ramené au
+    rapport des plafonds ; les valeurs de service du point B de 2013, 2014 et 2020 ne sont
+    pas lues, la précédente reste en vigueur, et celles d'avant 2004 sont la première ramenée
+    par les prix ; une année d'exercice incomplète ouvre les points de sa classe au prorata
+    de ses mois, et 1962 compte entière, quand le décret n° 62-502 ne vaut que du 20 avril ;
+    les 115 % se lisent sur la première année cotisée du statut, qui pour le notaire est celle
+    de son premier serment ; la fiche de paie du site prend la première classe de la grille,
+    sans la classe d'office ni la majoration du compte
+  effet: >-
+    les points n'en dépendent pas : la pension d'un départ depuis 2021 est exacte au point
+    de la caisse, sauf 2021 (valeur estimée) ; une cotisation de 1990 en classe 1 vaut 919,36 € au lieu du mois de
+    salaire minimum d'un clerc de troisième catégorie, non lu
 effet: >-
   tous les notaires libéraux : la section B fait 34,74 % de la cotisation moyenne de
   30 469 € en 2023 (rapport d'activité 2023), soit 10 585 €, à côté des 46,06 % de la
@@ -602,13 +661,17 @@ textes_a_rattacher:
     le notaire qui cotise volontairement après avoir cessé d'exercer le fait, en section B,
     en classe 1
 code:
+  interrupteurs:
+    cotisation_par_classes: true
   moteur: >-
-    la règle manque : le moteur ne porte au compte du régime cprn_complementaire que la
-    section C, 4,1 % des produits ramenés au revenu (`assiette_facteur_revenu`), convertie à
-    la liquidation par le rendement de `rendements_points.csv` ; aucune classe, aucun point
-    de section B. Elle entrera par le mécanisme des classes de la Cipav
-    (`cotisation_par_classes`), sur une seconde tranche du régime qui ait son propre prix du
-    point (LISEZ-MOI de la préparation)
+    le régime cprn_section_b, à côté de cprn_complementaire (la section C) : ses périodes de
+    cotisation renvoient à la fiche (`cotisation_par_classes`) ; `classes_cotisation_epoques.yaml`
+    (bloc cprn_section_b) déplie la grille de chaque exercice, les points de chaque classe
+    servis tels quels (`points_de_la_classe`), le montant de la classe 1 lu dans
+    `cprn_section_b_parametres.csv` ; ses règles donnent la classe d'office selon l'année du
+    premier serment (`classe_de_debut`, `entres_avant`, `entres_depuis`) et les 115 % du
+    notaire assermenté depuis 2014 (`majoration`) ; la valeur de service du point B est dans
+    `valeurs_point.csv`
   javascript: >-
     moteur/js/regimes.js : ClassesCotisation ; moteur/js/compte.js :
     ConstructeurCompte._cotisationParClasses ; moteur/js/droit/acquerir.js : acquerir
@@ -619,8 +682,9 @@ code:
     plafond_en_moyennes_du_notariat, part_des_notaires_par_classe,
     montee_par_an_des_assermentes_avant_2014, affectation_systematique_des,
     coefficient_des_assermentes_depuis_2014, coefficients_geles_a_leur_valeur_de ;
-    legislation/cprn_coefficients_d_age_par_version.csv : version, age, coefficient
-  tests: [tests/test_sections_juridiques.py]
+    legislation/cprn_coefficients_d_age_par_version.csv : version, age, coefficient ;
+    regimes/cprn_section_b_parametres.csv : montant_classe_1, valeur_service_b
+  tests: [tests/test_cprn_section_b.py, tests/test_sections_juridiques.py]
 historique:
 - >-
   2026-11-24 — la fiche naît hors du dépôt, préparée dans les fichiers du projet pendant que
@@ -628,3 +692,8 @@ historique:
   du décret n° 49-578, les décrets annuels de 2002 à 2025, les statuts de 2013 et de 2017,
   le règlement de 2026 et les rapports de la caisse lus le même jour ; la règle reste à
   porter.
+- >-
+  2026-12-05 — le moteur sert la section B, par le régime cprn_section_b : la classe d'office
+  avant 2014, la classe 1 depuis, ses points servis tels quels à la valeur du point B, la
+  cotisation majorée de 115 % pour le notaire assermenté depuis 2014 ; les quatre exemples
+  de la caisse sont reproduits ; la fiche passe de manquante à approchée.

@@ -248,10 +248,15 @@ export class ConstructeurCompte {
     // d'activité : `ClassesCotisation.revenuRetenu`.
     const [revenuClasse, rang] = this.classes.revenuRetenu(
       code, annee, revenu, carriere, affiliation);
-    return this.classes.cotisation(
+    const parClasse = this.classes.cotisation(
       code, annee, revenuClasse,
       this.macro.plafond_securite_sociale.valeur(annee) / reference, rang,
     );
+    // Les 115 % du notaire assermenté depuis 2014 : `ClassesCotisation.majoration`.
+    return parClasse === null ? null : [
+      parClasse[0] * this.classes.majoration(code, annee, carriere, affiliation),
+      parClasse[1],
+    ];
   }
 
   /**

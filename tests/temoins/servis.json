@@ -5353,13 +5353,14 @@
       "date_effet": "2017-11-01",
       "motif": "ouverture",
       "regimes": [
-       "cprn_complementaire"
+       "cprn_complementaire",
+       "cprn_section_b"
       ]
      }
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 17102.984756589118,
+    "pension_annuelle": 19554.04277436461,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -5372,6 +5373,12 @@
       "detail": "cotisations revalorisées 266,719 € × rendement 4.12% × coefficient d'anticipation 0.7500 ; servie à partir du 1er novembre 2017, 8,241.61 € de 2017, soit 8,156.94 € de 2016",
       "montant": 8156.944187737383,
       "regime": "cprn_complementaire",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "211.67 points × valeur de service 15.6 € × coefficient d'anticipation 0.7500 ; servie à partir du 1er novembre 2017, 2,476.50 € de 2017, soit 2,451.06 € de 2016",
+      "montant": 2451.0580177754905,
+      "regime": "cprn_section_b",
       "type_calcul": "points"
      }
     ],
@@ -6995,7 +7002,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 36149.07337036963,
+    "pension_annuelle": 41394.729370369634,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -7008,6 +7015,12 @@
       "detail": "cotisations revalorisées 374,980 € × rendement 5.25% × coefficient de majoration 1.0400",
       "montant": 20473.891334279706,
       "regime": "cprn_complementaire",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "286.67 points × valeur de service 17.595 € × coefficient de majoration 1.0400",
+      "montant": 5245.656,
+      "regime": "cprn_section_b",
       "type_calcul": "points"
      }
     ],
@@ -8180,7 +8193,8 @@
       "date_effet": "2014-10-01",
       "motif": "depart",
       "regimes": [
-       "cprn_complementaire"
+       "cprn_complementaire",
+       "cprn_section_b"
       ]
      },
      {
@@ -8193,13 +8207,19 @@
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 14233.027143535479,
+    "pension_annuelle": 16463.653810202144,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
       "detail": "cotisations revalorisées 237,749 € × rendement 4.12% × coefficient d'anticipation 0.8000",
       "montant": 7836.202956500434,
       "regime": "cprn_complementaire",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "184.17 points × valeur de service 15.14 € × coefficient d'anticipation 0.8000",
+      "montant": 2230.6266666666666,
+      "regime": "cprn_section_b",
       "type_calcul": "points"
      },
      {
@@ -10564,13 +10584,14 @@
       "date_effet": "2020-04-01",
       "motif": "ouverture",
       "regimes": [
-       "cprn_complementaire"
+       "cprn_complementaire",
+       "cprn_section_b"
       ]
      }
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 14982.79212679776,
+    "pension_annuelle": 17423.945833048663,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -10583,6 +10604,12 @@
       "detail": "cotisations revalorisées 260,944 € × rendement 4.12% × coefficient d'anticipation 0.7500 ; servie à partir du 1er avril 2020, 8,063.17 € de 2020, soit 7,936.87 € de 2018",
       "montant": 7936.871427302895,
       "regime": "cprn_complementaire",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "206.67 points × valeur de service 16 € × coefficient d'anticipation 0.7500 ; servie à partir du 1er avril 2020, 2,480.00 € de 2020, soit 2,441.15 € de 2018",
+      "montant": 2441.1537062509033,
+      "regime": "cprn_section_b",
       "type_calcul": "points"
      }
     ],
@@ -18380,13 +18407,14 @@
       "date_effet": "2024-01-01",
       "motif": "ouverture",
       "regimes": [
-       "cprn_complementaire"
+       "cprn_complementaire",
+       "cprn_section_b"
       ]
      }
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 22803.592864897506,
+    "pension_annuelle": 26093.130285863608,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -18399,6 +18427,12 @@
       "detail": "cotisations revalorisées 324,535 € × rendement 5.13% × coefficient d'anticipation 0.8375 ; servie à partir du 1er janvier 2024, 13,943.26 € de 2024, soit 13,034.31 € de 2022",
       "montant": 13034.307854029787,
       "regime": "cprn_complementaire",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "241.67 points × valeur de service 17.3864 € × coefficient d'anticipation 0.8375 ; servie à partir du 1er janvier 2024, 3,518.93 € de 2024, soit 3,289.54 € de 2022",
+      "montant": 3289.5374209661018,
+      "regime": "cprn_section_b",
       "type_calcul": "points"
      }
     ],
@@ -21812,13 +21846,14 @@
       "date_effet": "2024-01-01",
       "motif": "ouverture",
       "regimes": [
-       "cprn_complementaire"
+       "cprn_complementaire",
+       "cprn_section_b"
       ]
      }
     ],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 22693.667800315816,
+    "pension_annuelle": 28074.130565386746,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -21831,6 +21866,12 @@
       "detail": "cotisations revalorisées 325,870 € × rendement 5.13% × coefficient d'anticipation 0.7875 ; servie à partir du 1er janvier 2024, 13,164.74 € de 2024, soit 12,906.48 € de 2023",
       "montant": 12906.48262359518,
       "regime": "cprn_complementaire",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "400.83 points × valeur de service 17.3864 € × coefficient d'anticipation 0.7875 ; servie à partir du 1er janvier 2024, 5,488.13 € de 2024, soit 5,380.46 € de 2023",
+      "montant": 5380.46276507093,
+      "regime": "cprn_section_b",
       "type_calcul": "points"
      }
     ],
@@ -22343,7 +22384,7 @@
     "departs": [],
     "liquidation_ouverte": true,
     "motif_ouverture": "age_legal",
-    "pension_annuelle": 24931.861122246588,
+    "pension_annuelle": 28852.661122246587,
     "pension_hors_repartition": 0.0,
     "pensions_par_regime": [
      {
@@ -22356,6 +22397,12 @@
       "detail": "cotisations revalorisées 294,973 € × rendement 4.12% × coefficient de majoration 1.0400",
       "montant": 12639.020841032374,
       "regime": "cprn_complementaire",
+      "type_calcul": "points"
+     },
+     {
+      "detail": "241.67 points × valeur de service 15.6 € × coefficient de majoration 1.0400",
+      "montant": 3920.8,
+      "regime": "cprn_section_b",
       "type_calcul": "points"
      }
     ],

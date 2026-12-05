@@ -197,6 +197,10 @@ A_L_ANNEE_D_EFFET = {
         "compter de 1954 ; rédaction de l'arrêté du 29 novembre 2023 "
         "(JORFARTI000048679350), en vigueur le 1er janvier 2024 : l'âge légal "
         "(table `cprn_2014`, relu le 14 octobre 2026)")),
+    # La section B se liquide aux âges de la section C (cprn_section_b.yaml).
+    ("cprn_section_b", "age"): (2014, 2024, (
+        "article 18 des statuts, rédactions de l'arrêté du 16 décembre 2013 et "
+        "de celui du 29 novembre 2023, comme la section C (table `cprn_2014`)")),
     ("comedie_francaise", "age"): (1993, 1997, (
         "décret n° 93-430 du 22 mars 1993 (JORFTEXT000000345623), article 6 du "
         "décret n° 68-960 (LEGIARTI000006765430) : soixante ans pour les "

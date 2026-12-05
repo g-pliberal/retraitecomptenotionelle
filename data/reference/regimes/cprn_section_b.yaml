@@ -1,0 +1,105 @@
+code: cprn_section_b
+rang: 471
+nom: >-
+  Régime complémentaire des notaires (CPRN) — section B, par classes
+famille: liberal
+etage: complementaire
+source_id: cprn_guide
+fiabilite: estimee
+creation: 1962
+fermeture: null
+extinction: null
+succede_a: []
+integre_dans: null
+population: >-
+  Notaires libéraux, titulaires d'office ou associés. La section B du
+  complémentaire, à côté de la section C proportionnelle (fiche
+  cprn_complementaire) : chaque notaire en exercice cotise dans une classe
+  qui lui ouvre chaque année un nombre fixe de points, quel que soit son
+  revenu (fiche de règle `cprn_section_b_classes`).
+hors_repartition: false
+inventaire:
+  section: non_salaries
+  rang: 195
+  gestionnaire: cprn
+  nom: Complémentaire des notaires (CPRN), section B
+  population: Notaires
+  couverture: partiel
+  statuts: [notaire]
+  textes:
+    - {reference: "décret n° 49-578 du 22 avril 1949, article 2 (classes de la section B)", id: LEGIARTI000054168089}
+  manque: >-
+    Depuis 2014, la classe suit les produits de l'office, rangés par des bornes
+    que le conseil d'administration fixe sans les publier : le modèle s'en
+    tient à la classe 1, sûre les six premières années, plancher au-delà. Avant
+    2014, la classe est un choix, que le modèle ne prête pas : il sert la
+    classe d'office. Les montants d'avant 2002, les valeurs de service d'avant
+    2004 et les coefficients d'âge de la cotisation du notaire assermenté avant
+    2014 ne sont pas lus.
+structure:
+  type_calcul: points
+liquidation:
+  # La section B se liquide avec la section C, aux mêmes âges et coefficients :
+  # les statuts (articles 18 et 23) et le règlement de 2026 parlent de « la
+  # pension » du régime complémentaire, sans distinguer les sections. Les
+  # périodes sont celles de cprn_complementaire, dont les notes disent les
+  # textes.
+  - du: 1962-01-01
+    au: 2014-01-01
+    age_ouverture: 62
+    age_ouverture_par_generation: age_legal_par_generation
+    age_taux_plein: 67
+    age_taux_plein_par_generation: age_annulation_decote
+    duree_requise_trimestres: null
+    taux_plein: 1.0
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: 0.0125
+    surcote_par_trimestre: null
+    avantages_non_contributifs: [reversion]
+  - du: 2014-01-01
+    au: 2024-01-01
+    age_ouverture: 62
+    age_ouverture_par_generation: age_legal_par_generation
+    age_taux_plein: 67
+    age_taux_plein_par_generation: age_annulation_decote
+    age_table: cprn_2014
+    duree_requise_trimestres: null
+    taux_plein: 1.0
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: 0.0125
+    decote_annulee_par_la_duree: cprn_ages_decote_enfants
+    surcote_par_trimestre: 0.005
+    surcote_points: surcote_par_age_seul
+    surcote_trimestres_cotises: surcote_par_age_seul
+    surcote_age_maximum: 70
+    avantages_non_contributifs: [reversion]
+    textes:
+      surcote_points: {id: JORFARTI000028387445, depuis: "2014-01-01"}
+      surcote_trimestres_cotises: {id: JORFARTI000028387445, depuis: "2014-01-01"}
+  - du: 2024-01-01
+    age_ouverture: 62
+    age_ouverture_par_generation: age_legal_par_generation
+    age_taux_plein: 67
+    age_taux_plein_par_generation: age_annulation_decote
+    duree_requise_trimestres: null
+    taux_plein: 1.0
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: 0.0125
+    decote_annulee_par_la_duree: cprn_ages_decote_enfants
+    surcote_par_trimestre: 0.01
+    surcote_points: surcote_par_age_seul
+    surcote_trimestres_cotises: surcote_par_age_seul
+    avantages_non_contributifs: [reversion, majoration_enfants]
+cotisation:
+  # Ni taux ni assiette : le montant de la classe, que
+  # `classes_cotisation_epoques.yaml` déplie exercice par exercice (bloc
+  # cprn_section_b), et les points que la classe ouvre, servis tels quels.
+  - du: 1962-01-01
+    assiette: deplafonnee
+    taux_cotisation_retraite: 0.0
+    cotisation_par_classes: cprn_section_b_classes
+    notes: >-
+      Décret n° 62-502 du 13 avril 1962 (fac-similé du JO du 19 avril 1962) :
+      la section B naît, cinq classes, la classe de base d'office faute
+      d'option. Les classes, leurs points et la classe d'office de chaque
+      rédaction, jusqu'au décret n° 2026-418 : fiche `cprn_section_b_classes`.

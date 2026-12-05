@@ -24,9 +24,9 @@ avec la raison, et l'action elle-même dans l'archive. Une découverte faite en 
 ici, pas dans un commentaire de code.
 
 **Le constat de septembre 2026, qui fonde ce classement.** La couverture des
-régimes est finie : <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire)-->117<!--/--> lignes d'inventaire,
-<!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=partiel)-->50<!--/--> fiches partielles dont chaque mur est documenté dans `regimes.md` et
-`limites.md` §4, et <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=a_modeliser)-->6<!--/--> lignes « à modéliser » — aucune en
+régimes est finie : <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire)-->118<!--/--> lignes d'inventaire,
+<!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=partiel)-->52<!--/--> fiches partielles dont chaque mur est documenté dans `regimes.md` et
+`limites.md` §4, et <!--chiffre:entrees(data/reference/regimes/inventaire.yaml:inventaire?couverture=a_modeliser)-->5<!--/--> lignes « à modéliser » — aucune en
 septembre, celles-ci rouvertes le 4 octobre par l'action 145 pour des régimes
 que l'inventaire ne nommait pas, documentés et non calculés. Continuer sur cet axe rapporte peu : les manques restants
 portent sur des populations minuscules ou des barèmes que personne ne publie.

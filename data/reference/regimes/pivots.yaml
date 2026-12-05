@@ -229,6 +229,8 @@ pivots:
     - {texte: "Décret n°79-316", num: "1", parametres: [creation, taux_cotisation_retraite]}
   cprn_complementaire:
     - {texte: "Décret n°49-578", num: "2", parametres: [taux_cotisation_retraite, assiette_facteur_revenu]}
+  cprn_section_b:
+    - {texte: "Décret n°49-578", num: "2", parametres: [cotisation_par_classes]}
   ircec_raap:
     - {texte: "Décret n°62-420", num: "1", parametres: [creation]}
     # L'article 2 porte les classes de 1981 à 2015, puis le taux proportionnel.

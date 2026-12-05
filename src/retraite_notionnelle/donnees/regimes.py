@@ -1647,6 +1647,20 @@ class PartRetraiteSeuleEtat:
 FRANCS_PAR_EURO = 6.55957
 
 
+def _montants_du_fichier(racine: Path, renvoi: dict | None) -> dict[int, float]:
+    """Les montants de la classe de référence lus dans un CSV du dépôt,
+    exercice par exercice (``montants_fichier`` : ``fichier``, ``colonne``),
+    vide sans renvoi : la section B des notaires les tient avec le prix et la
+    valeur de son point (`regimes/cprn_section_b_parametres.csv`)."""
+    if not renvoi:
+        return {}
+    chemin = racine / "reference" / renvoi["fichier"]
+    with chemin.open(encoding="utf-8") as flux:
+        lignes = (l for l in flux if not l.lstrip().startswith("#"))
+        return {int(l["annee"]): float(l[renvoi["colonne"]])
+                for l in csv.DictReader(lignes) if l[renvoi["colonne"]].strip()}
+
+
 def _au_plus_proche(valeurs: dict, annee: int, plafond):
     """La valeur lue de cet exercice, ``haute`` ; sinon la plus proche qui le
     précède, ou la première, ramenée au rapport des plafonds, ``estimee``.
@@ -1676,6 +1690,10 @@ class ClasseCotisation:
     #: Montant dû, en euros de l'année de la grille.
     cotisation: float
     fiabilite: Fiabilite
+    #: Les points que la classe ouvre, quand le texte les écrit et que le
+    #: régime les sert tels quels, sans les acheter au prix du point : la
+    #: section B des notaires (``points_de_la_classe``). ``None`` ailleurs.
+    points: float | None = None
 
 
 class ClassesCotisation:
@@ -1751,7 +1769,7 @@ class ClassesCotisation:
         contenu = charger_yaml(chemin)
         self._regles = {
             regime: {cle: [dict(r) for r in (regles.get(cle) or [])]
-                     for cle in ("annee_de_revenu", "classe_de_debut")}
+                     for cle in ("annee_de_revenu", "classe_de_debut", "majoration")}
             for regime, regles in (contenu.pop("regles", None) or {}).items()
         }
         for regime, spec in contenu.items():
@@ -1759,8 +1777,12 @@ class ClassesCotisation:
             bornes = {int(a): [float(b) for b in v]
                       for a, v in (spec.get("bornes") or {}).items()}
             reference_points = float(spec.get("points_reference") or 1.0)
+            # Les points de chaque classe, servis tels quels (la section B des
+            # notaires), et les montants lus dans un fichier à part.
+            avec_points = bool(spec.get("points_de_la_classe"))
+            montants_lus = _montants_du_fichier(racine, spec.get("montants_fichier"))
             for epoque in spec["epoques"]:
-                montants = {
+                montants = montants_lus or {
                     int(a): float(m["montant"]) / (
                         FRANCS_PAR_EURO if m.get("monnaie") == "FRF" else 1.0
                     ) / float(m.get("taux_appel", 1.0))
@@ -1781,6 +1803,10 @@ class ClassesCotisation:
                     if taux_appel:
                         unite *= taux_appel[annee]
                     seuils, fiab_bornes = _au_plus_proche(bornes, annee, plafond)
+                    if not bornes and spec.get("sans_bornes"):
+                        # Une classe qui ne suit pas le revenu n'a pas de
+                        # borne à estimer : seul le montant fait la fiabilité.
+                        fiab_bornes = Fiabilite.HAUTE
                     fiabilite = min(fiab_unite, fiab_bornes)
                     seuils = list(seuils or [])[: len(multiples) - 1]
                     publiees[annee] = [
@@ -1789,6 +1815,7 @@ class ClassesCotisation:
                                             else None),
                             cotisation=round(unite * multiple, 2),
                             fiabilite=fiabilite,
+                            points=(multiple * reference_points if avec_points else None),
                         )
                         for rang, multiple in enumerate(multiples)
                     ]
@@ -1837,12 +1864,15 @@ class ClassesCotisation:
         regles = self._regles.get(regime)
         if not regles:
             return revenu, None
-        debut = self._regle(regles.get("classe_de_debut") or [], annee)
+        premiere = min((l.annee for l in carriere.lignes
+                        if l.affiliation == affiliation and l.cotise),
+                       default=annee)
+        debut = self._regle(self._selon_le_debut(
+            regles.get("classe_de_debut") or [], premiere), annee)
         if debut is not None:
-            premiere = min((l.annee for l in carriere.lignes
-                            if l.affiliation == affiliation and l.cotise),
-                           default=annee)
-            if annee < premiere + int(debut["annees"]):
+            # ``annees`` nul : la classe vaut toute l'époque, la classe
+            # d'office du notaire qui n'opte pas.
+            if debut.get("annees") is None or annee < premiere + int(debut["annees"]):
                 return revenu, int(debut["rang"])
         decalage = self._regle(regles.get("annee_de_revenu") or [], annee)
         if decalage is None:
@@ -1850,6 +1880,43 @@ class ClassesCotisation:
         return somme_ordonnee(l.revenu for l in carriere.lignes_de(
             annee - int(decalage["decalage"]))
             if l.affiliation == affiliation and l.cotise), None
+
+    @staticmethod
+    def _selon_le_debut(regles: list[dict], premiere: int) -> list[dict]:
+        """Les règles qui valent pour l'assuré entré cette année-là :
+        ``entres_depuis`` et ``entres_avant`` bornent l'année de sa première
+        ligne cotisée (le premier serment du notaire)."""
+        return [r for r in regles
+                if (r.get("entres_depuis") is None or premiere >= int(r["entres_depuis"]))
+                and (r.get("entres_avant") is None or premiere < int(r["entres_avant"]))]
+
+    def majoration(self, regime: str, annee: int, carriere, affiliation: str) -> float:
+        """Le coefficient qui majore la cotisation de la classe, 1 sans règle :
+        115 % pour le notaire assermenté depuis 2014 (annexe 1 des statuts de
+        2013 et de 2017). Il ne touche pas aux points."""
+        regles = (self._regles.get(regime) or {}).get("majoration") or []
+        if not regles:
+            return 1.0
+        premiere = min((l.annee for l in carriere.lignes
+                        if l.affiliation == affiliation and l.cotise),
+                       default=annee)
+        regle = self._regle(self._selon_le_debut(regles, premiere), annee)
+        return 1.0 if regle is None else float(regle["coefficient"])
+
+    def points(self, regime: str, annee: int, revenu: float,
+               coefficient: float = 1.0, rang: int | None = None) -> float | None:
+        """Les points que la classe de :meth:`cotisation` ouvre, ``None`` si
+        la grille n'en écrit pas."""
+        classes = self.grille(regime, annee)
+        if not classes:
+            return None
+        if rang is not None:
+            return classes[min(rang, len(classes) - 1)].points
+        for classe in classes:
+            borne = classe.revenu_maximum
+            if borne is None or revenu <= borne * coefficient:
+                return classe.points
+        return classes[-1].points
 
     def cotisation(self, regime: str, annee: int, revenu: float,
                    coefficient: float = 1.0, rang: int | None = None,
@@ -1886,6 +1953,7 @@ def charger_classes_cotisation(racine: Path) -> ClassesCotisation:
     signature: list = [str(racine)]
     for chemin in (racine / "reference" / "regimes" / "classes_cotisation.csv",
                    racine / "reference" / "regimes" / "classes_cotisation_epoques.yaml",
+                   racine / "reference" / "regimes" / "cprn_section_b_parametres.csv",
                    racine / "reference" / "macro" / "plafond_securite_sociale.csv"):
         if chemin.exists():
             etat = chemin.stat()

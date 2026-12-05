@@ -3891,16 +3891,14 @@ export class ClassesCotisation {
     if (!regles) {
       return [revenu, null];
     }
-    const debut = ClassesCotisation._regle(regles.classe_de_debut, annee);
+    const premiere = ClassesCotisation._premiere(carriere, affiliation, annee);
+    const debut = ClassesCotisation._regle(
+      ClassesCotisation._selonLeDebut(regles.classe_de_debut, premiere), annee);
     if (debut !== null) {
-      let premiere = null;
-      for (const l of carriere.lignes) {
-        if (l.affiliation === affiliation && l.cotise
-            && (premiere === null || l.annee < premiere)) {
-          premiere = l.annee;
-        }
-      }
-      if (annee < (premiere ?? annee) + debut.annees) {
+      // `annees` nul : la classe vaut toute l'époque, la classe d'office du
+      // notaire qui n'opte pas.
+      if (debut.annees === null || debut.annees === undefined
+          || annee < premiere + debut.annees) {
         return [revenu, debut.rang];
       }
     }
@@ -3915,6 +3913,68 @@ export class ClassesCotisation {
       }
     }
     return [total, null];
+  }
+
+  /** L'année de la première ligne cotisée de l'affiliation, ou `annee`. */
+  static _premiere(carriere, affiliation, annee) {
+    let premiere = null;
+    for (const l of carriere.lignes) {
+      if (l.affiliation === affiliation && l.cotise
+          && (premiere === null || l.annee < premiere)) {
+        premiere = l.annee;
+      }
+    }
+    return premiere ?? annee;
+  }
+
+  /**
+   * Les règles qui valent pour l'assuré entré cette année-là : jumeau de
+   * `ClassesCotisation._selon_le_debut`.
+   */
+  static _selonLeDebut(regles, premiere) {
+    return (regles ?? []).filter((r) =>
+      (r.entres_depuis === null || r.entres_depuis === undefined
+        || premiere >= r.entres_depuis)
+      && (r.entres_avant === null || r.entres_avant === undefined
+        || premiere < r.entres_avant));
+  }
+
+  /**
+   * Le coefficient qui majore la cotisation de la classe, 1 sans règle :
+   * jumeau de `ClassesCotisation.majoration`.
+   */
+  majoration(regime, annee, carriere, affiliation) {
+    const regles = this._regles[regime]?.majoration ?? [];
+    if (!regles.length) {
+      return 1.0;
+    }
+    const regle = ClassesCotisation._regle(ClassesCotisation._selonLeDebut(
+      regles, ClassesCotisation._premiere(carriere, affiliation, annee)), annee);
+    return regle === null ? 1.0 : regle.coefficient;
+  }
+
+  /**
+   * Les points que la classe de `cotisation` ouvre, `null` si la grille n'en
+   * écrit pas : jumeau de `ClassesCotisation.points`.
+   */
+  points(regime, annee, revenu, coefficient = 1.0, rang = null) {
+    const grille = this.grille(regime, annee);
+    if (!grille || !grille.length) {
+      return null;
+    }
+    let classe = grille[grille.length - 1];
+    if (rang !== null) {
+      classe = grille[Math.min(rang, grille.length - 1)];
+    } else {
+      for (const ligne of grille) {
+        const borne = ligne[0];
+        if (borne === null || borne === undefined || revenu <= borne * coefficient) {
+          classe = ligne;
+          break;
+        }
+      }
+    }
+    return classe[3] ?? null;
   }
 
   /** @returns {number|null} millésime de la grille applicable à cet exercice. */

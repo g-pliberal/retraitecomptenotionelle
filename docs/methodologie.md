@@ -548,7 +548,7 @@ Les tables elles-mêmes sont décrites au §9.
 ## 6. Les neutralisations
 
 > **L'inventaire complet de ce que le scénario 1 sert au-delà de la cotisation
-> — <!--chiffre:entrees(data/reference/legislation/avantages_non_contributifs.yaml:avantages)-->55<!--/--> dispositifs, avec leur base légale et le moyen d'en chiffrer le
+> — <!--chiffre:entrees(data/reference/legislation/avantages_non_contributifs.yaml:avantages)-->56<!--/--> dispositifs, avec leur base légale et le moyen d'en chiffrer le
 > coût — est dans `data/reference/legislation/avantages_non_contributifs.yaml`,
 > et `docs/avantages_non_contributifs.md` le commente.** Le tableau ci-dessous
 > ne porte que les quatorze champs de `Neutralisations`, qui sont une déclaration
@@ -728,7 +728,7 @@ profit d'un régime unique construit **au cas le plus défavorable** :
 défavorable » n'aurait pas de sens : un taux plus faible réduit les droits, mais
 réduit tout autant les prélèvements. Retenir le maximum n'est pas meilleur : ce
 maximum est aujourd'hui le taux d'équilibre d'une caisse publique
-(<!--chiffre:mesure(fusion?champ=taux_cotisation_retraite&critere=le_plus_eleve)-->41,2<!--/--> %), fixé pour combler un déficit et non pour ouvrir des droits. Le
+(<!--chiffre:mesure(fusion?champ=taux_cotisation_retraite&critere=le_plus_eleve)-->41,0<!--/--> %), fixé pour combler un déficit et non pour ouvrir des droits. Le
 régime fusionné retient donc la **somme des taux d'un statut pivot** — régime
 général <!--chiffre:mesure(fusion?pivot=regime_general)-->17,96<!--/--> % + Agirc-Arrco <!--chiffre:mesure(fusion?pivot=agirc_arrco)-->7,87<!--/--> % =
 **<!--chiffre:mesure(fusion?champ=taux_cotisation_retraite)-->25,83<!--/--> %** — c'est-à-dire l'effort contributif réel d'un salarié pour une

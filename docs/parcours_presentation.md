@@ -242,7 +242,7 @@ facture en <!--chiffre:mesure(coefficient?scenario=1&quoi=annee)-->2070<!--/--> 
 Si quelqu'un veut sa propre carrière : le plus exact est son relevé de
 carrière, le PDF d'info-retraite.fr, à déposer en tête du formulaire — le
 simulateur l'écrit année par année. Sans relevé : la naissance et le départ,
-le statut dans la liste (<!--chiffre:entrees(moteur/donnees.json:affiliations)-->quatre-vingt-trois<!--/-->, du salarié du privé au député), le
+le statut dans la liste (<!--chiffre:entrees(moteur/donnees.json:affiliations)-->quatre-vingt-sept<!--/-->, du salarié du privé au député), le
 revenu net mensuel. « Ajouter une période » permet un deuxième métier ou une
 interruption, « Retirer cette période » l'enlève, et « Réinitialiser » ramène
 l'exemple. Ne pas ouvrir « Options de modélisation » en salle.
@@ -353,7 +353,7 @@ Si le temps manque, garder cette page pour les questions : elle répond seule
 Onglet **Droits non cotisés**. La page qui explique les écarts du
 simulateur : ce que le système actuel verse sans que personne l'ait cotisé.
 Trois chiffres :
-<!--chiffre:entrees(moteur/donnees.json:avantages.avantages?famille!=ecarts_structurels&fin=None)-->48<!--/--> dispositifs en vigueur, du minimum vieillesse à la bonification du
+<!--chiffre:entrees(moteur/donnees.json:avantages.avantages?famille!=ecarts_structurels&fin=None)-->49<!--/--> dispositifs en vigueur, du minimum vieillesse à la bonification du
 cinquième ; <!--chiffre:valeur(moteur/donnees.json:agregats.avantages.annees.-1.gratuit/1000)-->100,1<!--/--> Md € en <!--chiffre:valeur(moteur/donnees.json:agregats.avantages.annees.-1.annee)-->2024<!--/--> pour les 23 que le modèle sait chiffrer, dont
 <!--chiffre:valeur(moteur/donnees.json:agregats.avantages.annees.-1.lignes.reversion/1000)-->38,3<!--/--> Md € de réversion, qui est lue et non calculée ; <!--chiffre:valeur(moteur/donnees.json:agregats.avantages.annees.-1.anticipee/1000)-->8,5<!--/--> Md € de pensions
 servies avant l'âge légal. La page dit que ces deux montants sont des
@@ -361,9 +361,9 @@ planchers. Le graphique du haut compte les dispositifs année par année depuis
 1831, où il n'y en avait qu'un.
 
 Deux comptes se croisent sur cette page, et il vaut mieux le savoir avant
-qu'on le demande : **<!--chiffre:entrees(moteur/donnees.json:avantages.avantages?famille!=ecarts_structurels&fin=None)-->48<!--/--> dispositifs sont en vigueur aujourd'hui**, et le
-tableau du bas en recense **<!--chiffre:entrees(moteur/donnees.json:avantages.avantages)-->55<!--/--> dispositifs** depuis 1831, ceux d'hier
-compris. Les 23 que le modèle chiffre se comptent sur les <!--chiffre:entrees(moteur/donnees.json:avantages.avantages)-->55<!--/-->.
+qu'on le demande : **<!--chiffre:entrees(moteur/donnees.json:avantages.avantages?famille!=ecarts_structurels&fin=None)-->49<!--/--> dispositifs sont en vigueur aujourd'hui**, et le
+tableau du bas en recense **<!--chiffre:entrees(moteur/donnees.json:avantages.avantages)-->56<!--/--> dispositifs** depuis 1831, ceux d'hier
+compris. Les 23 que le modèle chiffre se comptent sur les <!--chiffre:entrees(moteur/donnees.json:avantages.avantages)-->56<!--/-->.
 
 ### 6. Méthode et sources — deux minutes, pour finir
 
@@ -373,8 +373,8 @@ puis « Qu'est-ce qui décide du résultat ? ». On peut s'arrêter au titre.
 Puis descendre, par-dessus « Pour aller plus loin », jusqu'à « D'où viennent
 les chiffres », le bon endroit pour conclure : « Rien ici n'est à
 croire sur parole. » <!--chiffre:somme(moteur/donnees.json:certification.series.*.valeurs)-->445 296<!--/--> valeurs recontrôlées automatiquement contre le
-fichier de l'institution qui les produit, sur <!--chiffre:entrees(moteur/donnees.json:certification.series)-->252<!--/--> séries ; <!--chiffre:entrees(moteur/donnees.json:inventaire)-->117<!--/--> régimes
-recensés dont <!--chiffre:entrees(moteur/donnees.json:regimes)-->86<!--/--> calculés ; <!--chiffre:valeur(moteur/donnees.json:institutions_citees)-->45<!--/--> institutions citées. Ce compte mesure la
+fichier de l'institution qui les produit, sur <!--chiffre:entrees(moteur/donnees.json:certification.series)-->252<!--/--> séries ; <!--chiffre:entrees(moteur/donnees.json:inventaire)-->118<!--/--> régimes
+recensés dont <!--chiffre:entrees(moteur/donnees.json:regimes)-->88<!--/--> calculés ; <!--chiffre:valeur(moteur/donnees.json:institutions_citees)-->45<!--/--> institutions citées. Ce compte mesure la
 fidélité de la recopie, non la justesse des pensions : si on vous le demande,
 la réponse est que les pensions se contrôlent ailleurs, sur les exemples
 publiés par les caisses, et que `docs/limites.md` dit lesquels. Le code et

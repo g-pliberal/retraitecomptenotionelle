@@ -8118,7 +8118,7 @@ def test_toute_surcote_ecrite_par_une_fiche_en_points_est_servie(simulateur):
     assert servies == {
         "cnavpl", "msa_non_salaries", "carmf_complementaire", "asv_conventionnes",
         "cavec_complementaire", "cipav_complementaire", "carpimko_complementaire",
-        "cavp_complementaire", "cprn_complementaire", "carcdsf_complementaire",
+        "cavp_complementaire", "cprn_complementaire", "cprn_section_b", "carcdsf_complementaire",
         "cavamac_complementaire", "agirc",
     }, servies
 

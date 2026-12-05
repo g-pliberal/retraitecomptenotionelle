@@ -72,6 +72,13 @@
 #   2024 et après, sur un rendement de 6,74 % quand celui de 2026 vaut 6,20 % :
 #   les points RCI acquis en 2026 ressortaient 9 % trop nombreux, écart mis au
 #   jour par le simulateur Mon-entreprise de l'Urssaf, qui porte ces valeurs.
+# CPRN, section B des notaires (cprn_section_b), depuis 2004 : la valeur de
+# service du point B au 1er janvier, lue dans `cprn_section_b_parametres.csv`
+# (IGAS, rapport n° 2012-110P, tableau 4, de 2004 à 2012 ; rapports
+# d'activité de la caisse depuis 2015). 2013, 2014 et 2020 sont introuvables :
+# la valeur précédente reste en vigueur. Avant 2004, la première est ramenée
+# par les prix. Pas de prix d'achat : la classe ouvre ses points tels quels
+# (action 191, 5 décembre 2026).
 # CARMF, régime complémentaire des médecins, depuis 1996 (carmf_chronologie,
 # carmf_chiffres_cles). « La chronologie des chiffres de la CARMF 2025 »,
 # table « Cotisations proportionnelles » : la cotisation maximale de chaque
@@ -1048,6 +1055,26 @@ cnbf_complementaire,2025,salaire_reference,12.052900,certifiee
 cnbf_complementaire,2025,valeur_service,1.011100,certifiee
 cnbf_complementaire,2026,salaire_reference,12.522900,certifiee
 cnbf_complementaire,2026,valeur_service,1.026200,certifiee
+cprn_section_b,2004,valeur_service,13.560000,haute
+cprn_section_b,2005,valeur_service,13.780000,haute
+cprn_section_b,2006,valeur_service,14.020000,haute
+cprn_section_b,2007,valeur_service,14.240000,haute
+cprn_section_b,2008,valeur_service,14.480000,haute
+cprn_section_b,2009,valeur_service,14.680000,haute
+cprn_section_b,2010,valeur_service,14.720000,haute
+cprn_section_b,2011,valeur_service,14.920000,haute
+cprn_section_b,2012,valeur_service,15.140000,haute
+cprn_section_b,2015,valeur_service,15.600000,certifiee
+cprn_section_b,2016,valeur_service,15.600000,certifiee
+cprn_section_b,2017,valeur_service,15.600000,certifiee
+cprn_section_b,2018,valeur_service,15.720000,certifiee
+cprn_section_b,2019,valeur_service,16.000000,certifiee
+cprn_section_b,2021,valeur_service,16.280000,estimee
+cprn_section_b,2022,valeur_service,16.380000,certifiee
+cprn_section_b,2023,valeur_service,16.880000,certifiee
+cprn_section_b,2024,valeur_service,17.386400,haute
+cprn_section_b,2025,valeur_service,17.595000,certifiee
+cprn_section_b,2026,valeur_service,17.771000,certifiee
 igrante,1947,salaire_reference,0.039637,moyenne
 igrante,1948,salaire_reference,0.056406,moyenne
 igrante,1949,salaire_reference,0.064029,moyenne

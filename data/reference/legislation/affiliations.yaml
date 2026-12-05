@@ -1093,12 +1093,18 @@ affiliations:
     famille: independant
     sans_employeur: true
     periodes:
-      - {debut: 1949, fin: null, regimes: [cnavpl, cprn_complementaire]}
+      - {debut: 1949, fin: 1961, regimes: [cnavpl, cprn_complementaire]}
+      - {debut: 1962, fin: null, regimes: [cnavpl, cprn_complementaire, cprn_section_b]}
     note: >-
-      UN NOTAIRE SIMULÉ ICI EST SOUS-ESTIMÉ, ET DE BEAUCOUP. Son complémentaire
-      a deux sections ; le statut n'en porte qu'une, la section C
-      proportionnelle, parce que les bornes de classes de la section B ne sont
-      publiées nulle part. Il manque environ quatre dixièmes du complémentaire.
+      Son complémentaire a deux sections : la section C, proportionnelle aux
+      produits de l'office (cprn_complementaire), et, depuis le décret
+      n° 62-502, la section B, par classes (cprn_section_b). LA SECTION B EST
+      SERVIE À LA CLASSE D'OFFICE avant 2014, celle que le texte donne faute
+      de choix, et à la classe 1 depuis, exacte les six premières années,
+      plancher au-delà, faute des bornes que le conseil d'administration ne
+      publie pas (fiche `cprn_section_b_classes`). Un notaire installé depuis
+      2014 est donc encore sous-estimé, d'environ trente-cinq points B par an
+      pour le notaire moyen.
       L'assiette elle-même n'est pas son revenu mais les PRODUITS DE SON
       OFFICE : la fiche les reconstitue par un facteur de 2,04, qui est une
       convention — son arithmétique entière est dans les notes du régime.

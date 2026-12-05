@@ -136,6 +136,7 @@ export const REGLES_DES_SECTIONS = {
   cavamac_complementaire: [[rang(2011, 7), AVEC_LA_BASE], [rang(2016, 6), COMME_LA_BASE]],
   cavom_complementaire: [[rang(2020, 10), APRES_LA_BASE], [rang(2026, 8), DEPASSEMENT_ENTIER]],
   cprn_complementaire: [[rang(2017, 7), NOTAIRE_LIBERAL]],
+  cprn_section_b: [[rang(2017, 7), NOTAIRE_LIBERAL]],
 };
 /** Les professions que visent les statuts de 2007 de la CARCDSF et ceux de la CPRN. */
 export const PROFESSIONS_DES_STATUTS = {
@@ -173,7 +174,7 @@ export const COMPLEMENTAIRES_DES_INDEPENDANTS = new Set(["rci", "rco_artisans", 
 export const COMPLEMENTAIRES_DES_LIBERAUX = new Set(["carcdsf_complementaire",
   "carmf_complementaire", "carpimko_complementaire", "carpv_complementaire",
   "cavamac_complementaire", "cavec_complementaire", "cavom_complementaire",
-  "cavp_complementaire", "cipav_complementaire", "cprn_complementaire"]);
+  "cavp_complementaire", "cipav_complementaire", "cprn_complementaire", "cprn_section_b"]);
 export const GROUPES_COMPLEMENTAIRES_2027 = new Set(["rci", "ircantec", "rco_agricole",
   "liberales"]);
 export const ALIGNES = new Set(["regime_general"]);

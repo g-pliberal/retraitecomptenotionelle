@@ -2630,6 +2630,39 @@
    "valeurs": 20,
    "verifiee_le": "2026-09-22"
   },
+  "valeurs_point_cprn_section_b_certifiee": {
+   "ajoutees": 0,
+   "colonne": "valeur",
+   "corrigees": 0,
+   "empreinte": "fd9b163a3f973791",
+   "identiques": 9,
+   "niveau": "certifiee",
+   "source": "CPRN, rapports d'activité 2016 à 2025 (valeur de service du point B)",
+   "valeurs": 9,
+   "verifiee_le": "2026-12-05"
+  },
+  "valeurs_point_cprn_section_b_estimee": {
+   "ajoutees": 0,
+   "colonne": "valeur",
+   "corrigees": 0,
+   "empreinte": "53c6e434b52117cb",
+   "identiques": 1,
+   "niveau": "estimee",
+   "source": "valeur de 2021 déduite de celle de 2022 et de sa hausse publiée (CPRN, rapport d'activité 2021)",
+   "valeurs": 1,
+   "verifiee_le": "2026-12-05"
+  },
+  "valeurs_point_cprn_section_b_haute": {
+   "ajoutees": 0,
+   "colonne": "valeur",
+   "corrigees": 0,
+   "empreinte": "a640ce1bd59eaf40",
+   "identiques": 10,
+   "niveau": "haute",
+   "source": "IGAS, rapport n° 2012-110P, tableau 4 (valeur de service du point B, 2004 à 2012), et la valeur de 2024 déduite de deux hausses publiées",
+   "valeurs": 10,
+   "verifiee_le": "2026-12-05"
+  },
   "valeurs_point_estimees": {
    "ajoutees": 0,
    "colonne": "valeur",

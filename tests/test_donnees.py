@@ -723,6 +723,10 @@ def test_journal_de_certification_decrit_les_series_certifiees():
         "valeurs_point_unirs": "regimes/valeurs_point.csv",
         "valeurs_point_texte": "regimes/valeurs_point.csv",
         "valeurs_point_estimees": "regimes/valeurs_point.csv",
+        # La section B des notaires, à trois niveaux (action 191, 5 décembre 2026).
+        "valeurs_point_cprn_section_b_certifiee": "regimes/valeurs_point.csv",
+        "valeurs_point_cprn_section_b_haute": "regimes/valeurs_point.csv",
+        "valeurs_point_cprn_section_b_estimee": "regimes/valeurs_point.csv",
         "employeur_public_etat":
             "legislation/contribution_employeur_public.csv",
         "employeur_public_etat_implicite":

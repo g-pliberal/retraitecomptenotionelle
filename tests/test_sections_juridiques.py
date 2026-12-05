@@ -663,7 +663,8 @@ def test_un_avocat_qui_prolonge_au_dela_de_2010_surcote_aux_deux_taux(simulateur
     # L. 643-1-1 pour la base ; le règlement de la CAVOM n'en porte aucune.
     ("officier_ministeriel", ("cnavpl",)),
     # La CPRN depuis 2024, et la base avec elle.
-    ("notaire", ("cnavpl", "cprn_complementaire")),
+    # La section B est de la même pension que la C (article 23 des statuts).
+    ("notaire", ("cnavpl", "cprn_complementaire", "cprn_section_b")),
 ])
 def test_trois_enfants_majorent_la_base_des_liberaux_et_des_avocats(
         simulateur, statut, majorees):

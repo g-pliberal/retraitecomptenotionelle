@@ -708,7 +708,7 @@
    "scenario_actuel.calculer",
    "simulateur.carriere_simple"
   ],
-  "rendu": "2c45ad2eec253124"
+  "rendu": "aa62833be57cfc1d"
  },
  "09c5e35de4bc243c": {
   "fonctions": [
@@ -1468,7 +1468,7 @@
   "fonctions": [
    "fusion.fusionner"
   ],
-  "rendu": "c36d895a0a0a2de1"
+  "rendu": "a77f9dc963b24403"
  },
  "13cdebdf63d7573c": {
   "fonctions": [
@@ -3286,7 +3286,7 @@
   "fonctions": [
    "simulateur.simuler"
   ],
-  "rendu": "00520e2b1221ed24"
+  "rendu": "8cb603e29490a99a"
  },
  "2baf800f1a860dc0": {
   "fonctions": [
@@ -4565,6 +4565,12 @@
    "scenario_actuel.calculer"
   ],
   "rendu": "0c92c1c8b5eaf4bf"
+ },
+ "3c0f2b3aa4b8c8b0": {
+  "fonctions": [
+   "liquider.valeur_du_point"
+  ],
+  "rendu": "ea66bc073b72b02c"
  },
  "3c3268ae2bae2179": {
   "fonctions": [
@@ -9465,6 +9471,12 @@
   ],
   "rendu": "1077aa92e25a72fe"
  },
+ "7a8be7c1636d9ff1": {
+  "fonctions": [
+   "compte.cotisation_annuelle.par_regime"
+  ],
+  "rendu": "cdb4cd4adf338669"
+ },
  "7acaa53becc7a5ee": {
   "fonctions": [
    "scenario_actuel.calculer"
@@ -10350,7 +10362,7 @@
   "fonctions": [
    "simulateur.simuler"
   ],
-  "rendu": "2848982092af9147"
+  "rendu": "25cfb3cfc93abee4"
  },
  "8577c1d06dcdf7fa": {
   "fonctions": [
@@ -10896,12 +10908,6 @@
   ],
   "rendu": "7e405845bc1ac18e"
  },
- "8bf900ddd2fc277e": {
-  "fonctions": [
-   "revalorisation.derniere_valeur_publiee"
-  ],
-  "rendu": "9d9f2093080448f7"
- },
  "8bfd576bf7c315cd": {
   "fonctions": [
    "scenario_actuel.calculer",
@@ -11298,6 +11304,13 @@
    "scenario_actuel.calculer"
   ],
   "rendu": "96a176730d5a77a5"
+ },
+ "90d9872d23018781": {
+  "fonctions": [
+   "liquider.valeur_du_point",
+   "scenario_actuel.conversions_points.echelle"
+  ],
+  "rendu": "a6338a866b364bb8"
  },
  "90e4f3b3917bf2cb": {
   "fonctions": [
@@ -13038,7 +13051,7 @@
    "scenario_actuel.calculer",
    "simulateur.carriere_simple"
   ],
-  "rendu": "499dd4080e5b52ee"
+  "rendu": "67a96360ed565280"
  },
  "a496093a52bbc65a": {
   "fonctions": [
@@ -13676,6 +13689,12 @@
    "scenario_actuel.calculer"
   ],
   "rendu": "91730fede5fe4a93"
+ },
+ "acc04507d29ca030": {
+  "fonctions": [
+   "revalorisation.derniere_valeur_publiee"
+  ],
+  "rendu": "df24777c2659dc37"
  },
  "acc63e7f5126ceb7": {
   "fonctions": [
@@ -15032,6 +15051,12 @@
   ],
   "rendu": "999794e8b519180b"
  },
+ "befdf9497ebcbd69": {
+  "fonctions": [
+   "liquider.valeur_du_point"
+  ],
+  "rendu": "6597d0026e5307a0"
+ },
  "bf28d5cb18116fb6": {
   "fonctions": [
    "compte.cotisation_annuelle.par_regime"
@@ -16000,7 +16025,7 @@
   "fonctions": [
    "releve.construire.droits.points"
   ],
-  "rendu": "45ef15c6902bd88b"
+  "rendu": "391819b584f3f0a2"
  },
  "c93a6ac08f05f624": {
   "fonctions": [
@@ -18613,12 +18638,6 @@
    "simulateur.carriere_releve"
   ],
   "rendu": "db357e63d2740bcc"
- },
- "eb29c84cf97490bb": {
-  "fonctions": [
-   "releve.construire.droits.points"
-  ],
-  "rendu": "0bef83eb48a1fbe5"
  },
  "eb4dba4a1d3093fd": {
   "fonctions": [

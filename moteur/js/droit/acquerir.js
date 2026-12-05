@@ -1352,7 +1352,27 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
             rang,
           );
           if (parClasse !== null) {
-            cotisation = parClasse[0] * part;
+            cotisation = parClasse[0] * part
+              * moteur.classes.majoration(code, ligne.annee, carriere, ligne.affiliation);
+          }
+          // LES POINTS DE LA CLASSE, quand le texte les écrit : la section B
+          // des notaires ouvre dix points par rang de classe, quel que soit
+          // le prix payé — le coefficient d'âge ou les 115 % du notaire
+          // assermenté depuis 2014 ne majorent que la cotisation (fiche
+          // `cprn_section_b_classes`). Au prorata des mois de l'année.
+          const pointsDeLaClasse = reference <= 0 ? null : moteur.classes.points(
+            code, ligne.annee, revenuClasse,
+            moteur.macro.plafond_securite_sociale.valeur(ligne.annee) / reference,
+            rang,
+          );
+          if (pointsDeLaClasse !== null) {
+            crediter(code, ligne.annee, pointsDeLaClasse * part,
+              Boolean(periode.points_abattus_a_l_age));
+            fiabilitePoints.set(code, Math.min(
+              fiabilitePoints.get(code) ?? Fiabilite.CERTIFIEE, regime.fiabilite,
+              parClasse === null ? Fiabilite.ESTIMEE : parClasse[1],
+            ));
+            continue;
           }
         }
         if (partsDuForfait.has(code)) {

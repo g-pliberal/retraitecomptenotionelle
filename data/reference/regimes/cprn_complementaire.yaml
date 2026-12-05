@@ -16,7 +16,7 @@ population: >-
   Notaires libéraux, titulaires d'office ou associés — 12 444 cotisants en
   2025. LA FICHE NE PORTE QU'UNE PARTIE DU RÉGIME : le complémentaire des
   notaires a deux sections, et seule la SECTION C, proportionnelle, entre
-  ici. La section B, forfaitaire par classes, reste dehors — voir les notes.
+  ici. La section B, forfaitaire par classes, est la fiche cprn_section_b.
 hors_repartition: false
 inventaire:
   section: non_salaries
@@ -29,11 +29,10 @@ inventaire:
   textes:
     - {reference: "statuts du régime complémentaire de la CPRN (arrêtés d'approbation)", id: null}
   manque: >-
-    La section B, par classes, n'est pas modélisée : ses bornes ne sont
-    publiées nulle part, mais le décret n° 2026-418 en écrit la règle —
-    huit classes d'environ un huitième des notaires en activité chacune —
-    et la caisse la grille des montants, k fois la classe 1 pour 10 k
-    points. Les versions de 1983, 2005 et 2014 de l'article 2 du décret
+    La section B, par classes, est la fiche cprn_section_b, servie au
+    plancher. La section C est assise sur le revenu de l'année même, et
+    non sur la moyenne des produits des exercices N-4 à N-2 dans la
+    limite de trois fois celle du notariat. Les versions de 1983, 2005 et 2014 de l'article 2 du décret
     n° 49-578 datent la section C à 4,5 % des produits de l'office, mais
     rien n'est consolidé avant 1983 ; les statuts d'avant 2014 ne sont
     pas dans l'index.
@@ -136,51 +135,10 @@ liquidation:
       CINQUANTE-CINQ ANS, et la continuité est frappante : 2,50 % (section
       A) plus 2 % (section U) de 1962 à 2003, puis 4,50 % pour la section
       C qui les remplace en 2004. La fusion n'a pas changé le taux — elle
-      a changé la façon de servir. LA SECTION B N'EST PAS PORTÉE, ET LA
-      RAISON N'EST PAS CELLE QU'ON CROIRAIT. Ce n'est pas une grille
-      introuvable : de 1962 à 2013, IL N'Y EN A PAS EU. Le rapport de
-      l'IGAS (n° 2012-110P) décrit le régime tel qu'il fonctionnait encore
-      en 2012 : sept classes numérotées 0, 1, 2, 3, 4, 6 et 8, «
-      l'inscription dans une des classes de cette section est obligatoire
-      pour les notaires en exercice ; LE CHOIX DE LA CLASSE ELLE-MÊME
-      ÉTANT LAISSÉ À L'APPRÉCIATION DU NOTAIRE », et « en l'absence
-      d'indication, le cotisant est affilié en classe 1 ». Créée en 1962
-      pour « répondre aux vœux du notariat qui souhaitait une cotisation
-      INDÉPENDANTE DES PRODUITS réalisés par l'office », elle était un
-      supplément facultatif — et le dépôt ne prête jamais à personne un
-      choix qu'il ne peut pas connaître. Même règle que pour les classes
-      du RAAP d'avant 2017 et l'option de classe supérieure de la CAVEC.
-      CE QUE LE CHOIX DONNAIT, l'IGAS le montre aussi : en 2011, sur 8 356
-      cotisants, 1 587 étaient en classe 0 et 2 593 en classe 1 — la
-      moitié de la profession au plancher ou presque —, pour une moyenne
-      de 23,8 points par an, soit la classe 2,4. DEPUIS 2014 LA CLASSE SE
-      DÉTERMINE PAR LES PRODUITS, et le décret n° 2013-1157 du 13 décembre
-      2013 qui l'institue DÉLÈGUE SES BORNES dans la même phrase : « les
-      bornes de chaque classe de cotisation de la section B sont
-      déterminées PAR LE CONSEIL D'ADMINISTRATION de la Caisse de retraite
-      des notaires pour une période de trois ans par référence à la
-      moyenne des produits de base du notariat au titre des trois années
-      précédentes ». Elles ne sont donc pas introuvables par accident :
-      aucun texte réglementaire ne les porte, par construction —
-      exactement comme le prix du point de la CAVAMAC, à ceci près que la
-      CAVAMAC publie la délibération de son conseil et que la CPRN ne
-      publie pas la sienne. Une passe entière du Journal officiel n'en a
-      rien tiré. ET LA BASCULE N'EST PAS ACHEVÉE : « à partir du 1er
-      janvier 2029, le notaire sera systématiquement inscrit pour
-      l'exercice n dans la classe de cotisation correspondant aux produits
-      de son étude ». Jusque-là, les règles de maintien de classe — un
-      notaire assermenté avant 2014 ne monte que d'une classe par an et ne
-      descend jamais d'office — et la dérogation de six ans des nouveaux
-      notaires laissent subsister l'ancien mécanisme. CE QUI MANQUE EST
-      CHIFFRABLE : environ 11 100 € pour le notaire moyen en 2025, contre
-      15 900 € de section C — soit quatre dixièmes du complémentaire. Un
-      notaire simulé ici est sous-estimé d'autant, et le jour où la caisse
-      publiera ses bornes, la fiche sera complète en une demi-heure : la
-      cotisation vaut « le nombre de points de la classe multiplié par 115
-      % du coût d'acquisition du point B » pour tout notaire assermenté
-      depuis 2014, les classes ouvrent 10 à 80 points, et le rendement de
-      la section se calcule comme celui de la C — 9,50 % en 2004, 7,79 %
-      en 2012, 5,54 % en 2026.
+      a changé la façon de servir. LA SECTION B EST UN RÉGIME À PART,
+      cprn_section_b (action 191, 5 décembre 2026), que la fiche de règle
+      `cprn_section_b_classes` décrit : la classe d'office avant 2014, la
+      classe 1 depuis, faute des bornes que la caisse ne publie pas.
       LA SURCOTE DATE DE 2014, ET ELLE VAUT 0,5 % : l'arrêté du 16
       décembre 2013 (JORFARTI000028387445) rédige l'article 16 — « si la
       demande de retraite intervient après l'âge du taux plein, un
@@ -288,51 +246,7 @@ cotisation:
       continuité est frappante : 2,50 % (section A) plus 2 % (section U)
       de 1962 à 2003, puis 4,50 % pour la section C qui les remplace en
       2004. La fusion n'a pas changé le taux — elle a changé la façon de
-      servir. LA SECTION B N'EST PAS PORTÉE, ET LA RAISON N'EST PAS CELLE
-      QU'ON CROIRAIT. Ce n'est pas une grille introuvable : de 1962 à
-      2013, IL N'Y EN A PAS EU. Le rapport de l'IGAS (n° 2012-110P) décrit
-      le régime tel qu'il fonctionnait encore en 2012 : sept classes
-      numérotées 0, 1, 2, 3, 4, 6 et 8, « l'inscription dans une des
-      classes de cette section est obligatoire pour les notaires en
-      exercice ; LE CHOIX DE LA CLASSE ELLE-MÊME ÉTANT LAISSÉ À
-      L'APPRÉCIATION DU NOTAIRE », et « en l'absence d'indication, le
-      cotisant est affilié en classe 1 ». Créée en 1962 pour « répondre
-      aux vœux du notariat qui souhaitait une cotisation INDÉPENDANTE DES
-      PRODUITS réalisés par l'office », elle était un supplément
-      facultatif — et le dépôt ne prête jamais à personne un choix qu'il
-      ne peut pas connaître. Même règle que pour les classes du RAAP
-      d'avant 2017 et l'option de classe supérieure de la CAVEC. CE QUE LE
-      CHOIX DONNAIT, l'IGAS le montre aussi : en 2011, sur 8 356
-      cotisants, 1 587 étaient en classe 0 et 2 593 en classe 1 — la
-      moitié de la profession au plancher ou presque —, pour une moyenne
-      de 23,8 points par an, soit la classe 2,4. DEPUIS 2014 LA CLASSE SE
-      DÉTERMINE PAR LES PRODUITS, et le décret n° 2013-1157 du 13 décembre
-      2013 qui l'institue DÉLÈGUE SES BORNES dans la même phrase : « les
-      bornes de chaque classe de cotisation de la section B sont
-      déterminées PAR LE CONSEIL D'ADMINISTRATION de la Caisse de retraite
-      des notaires pour une période de trois ans par référence à la
-      moyenne des produits de base du notariat au titre des trois années
-      précédentes ». Elles ne sont donc pas introuvables par accident :
-      aucun texte réglementaire ne les porte, par construction —
-      exactement comme le prix du point de la CAVAMAC, à ceci près que la
-      CAVAMAC publie la délibération de son conseil et que la CPRN ne
-      publie pas la sienne. Une passe entière du Journal officiel n'en a
-      rien tiré. ET LA BASCULE N'EST PAS ACHEVÉE : « à partir du 1er
-      janvier 2029, le notaire sera systématiquement inscrit pour
-      l'exercice n dans la classe de cotisation correspondant aux produits
-      de son étude ». Jusque-là, les règles de maintien de classe — un
-      notaire assermenté avant 2014 ne monte que d'une classe par an et ne
-      descend jamais d'office — et la dérogation de six ans des nouveaux
-      notaires laissent subsister l'ancien mécanisme. CE QUI MANQUE EST
-      CHIFFRABLE : environ 11 100 € pour le notaire moyen en 2025, contre
-      15 900 € de section C — soit quatre dixièmes du complémentaire. Un
-      notaire simulé ici est sous-estimé d'autant, et le jour où la caisse
-      publiera ses bornes, la fiche sera complète en une demi-heure : la
-      cotisation vaut « le nombre de points de la classe multiplié par 115
-      % du coût d'acquisition du point B » pour tout notaire assermenté
-      depuis 2014, les classes ouvrent 10 à 80 points, et le rendement de
-      la section se calcule comme celui de la C — 9,50 % en 2004, 7,79 %
-      en 2012, 5,54 % en 2026.
+      servir. LA SECTION B EST UN RÉGIME À PART, cprn_section_b (action 191, 5 décembre 2026), que la fiche de règle `cprn_section_b_classes` décrit : la classe d'office avant 2014, la classe 1 depuis, faute des bornes que la caisse ne publie pas.
   - du: 1983-01-01
     au: 2005-01-01
     assiette: deplafonnee
@@ -351,51 +265,10 @@ cotisation:
       CINQUANTE-CINQ ANS, et la continuité est frappante : 2,50 % (section
       A) plus 2 % (section U) de 1962 à 2003, puis 4,50 % pour la section
       C qui les remplace en 2004. La fusion n'a pas changé le taux — elle
-      a changé la façon de servir. LA SECTION B N'EST PAS PORTÉE, ET LA
-      RAISON N'EST PAS CELLE QU'ON CROIRAIT. Ce n'est pas une grille
-      introuvable : de 1962 à 2013, IL N'Y EN A PAS EU. Le rapport de
-      l'IGAS (n° 2012-110P) décrit le régime tel qu'il fonctionnait encore
-      en 2012 : sept classes numérotées 0, 1, 2, 3, 4, 6 et 8, «
-      l'inscription dans une des classes de cette section est obligatoire
-      pour les notaires en exercice ; LE CHOIX DE LA CLASSE ELLE-MÊME
-      ÉTANT LAISSÉ À L'APPRÉCIATION DU NOTAIRE », et « en l'absence
-      d'indication, le cotisant est affilié en classe 1 ». Créée en 1962
-      pour « répondre aux vœux du notariat qui souhaitait une cotisation
-      INDÉPENDANTE DES PRODUITS réalisés par l'office », elle était un
-      supplément facultatif — et le dépôt ne prête jamais à personne un
-      choix qu'il ne peut pas connaître. Même règle que pour les classes
-      du RAAP d'avant 2017 et l'option de classe supérieure de la CAVEC.
-      CE QUE LE CHOIX DONNAIT, l'IGAS le montre aussi : en 2011, sur 8 356
-      cotisants, 1 587 étaient en classe 0 et 2 593 en classe 1 — la
-      moitié de la profession au plancher ou presque —, pour une moyenne
-      de 23,8 points par an, soit la classe 2,4. DEPUIS 2014 LA CLASSE SE
-      DÉTERMINE PAR LES PRODUITS, et le décret n° 2013-1157 du 13 décembre
-      2013 qui l'institue DÉLÈGUE SES BORNES dans la même phrase : « les
-      bornes de chaque classe de cotisation de la section B sont
-      déterminées PAR LE CONSEIL D'ADMINISTRATION de la Caisse de retraite
-      des notaires pour une période de trois ans par référence à la
-      moyenne des produits de base du notariat au titre des trois années
-      précédentes ». Elles ne sont donc pas introuvables par accident :
-      aucun texte réglementaire ne les porte, par construction —
-      exactement comme le prix du point de la CAVAMAC, à ceci près que la
-      CAVAMAC publie la délibération de son conseil et que la CPRN ne
-      publie pas la sienne. Une passe entière du Journal officiel n'en a
-      rien tiré. ET LA BASCULE N'EST PAS ACHEVÉE : « à partir du 1er
-      janvier 2029, le notaire sera systématiquement inscrit pour
-      l'exercice n dans la classe de cotisation correspondant aux produits
-      de son étude ». Jusque-là, les règles de maintien de classe — un
-      notaire assermenté avant 2014 ne monte que d'une classe par an et ne
-      descend jamais d'office — et la dérogation de six ans des nouveaux
-      notaires laissent subsister l'ancien mécanisme. CE QUI MANQUE EST
-      CHIFFRABLE : environ 11 100 € pour le notaire moyen en 2025, contre
-      15 900 € de section C — soit quatre dixièmes du complémentaire. Un
-      notaire simulé ici est sous-estimé d'autant, et le jour où la caisse
-      publiera ses bornes, la fiche sera complète en une demi-heure : la
-      cotisation vaut « le nombre de points de la classe multiplié par 115
-      % du coût d'acquisition du point B » pour tout notaire assermenté
-      depuis 2014, les classes ouvrent 10 à 80 points, et le rendement de
-      la section se calcule comme celui de la C — 9,50 % en 2004, 7,79 %
-      en 2012, 5,54 % en 2026.
+      a changé la façon de servir. LA SECTION B EST UN RÉGIME À PART,
+      cprn_section_b (action 191, 5 décembre 2026), que la fiche de règle
+      `cprn_section_b_classes` décrit : la classe d'office avant 2014, la
+      classe 1 depuis, faute des bornes que la caisse ne publie pas.
   - du: 2005-01-01
     au: 2014-01-01
     assiette: deplafonnee
@@ -410,51 +283,10 @@ cotisation:
       CINQUANTE-CINQ ANS, et la continuité est frappante : 2,50 % (section
       A) plus 2 % (section U) de 1962 à 2003, puis 4,50 % pour la section
       C qui les remplace en 2004. La fusion n'a pas changé le taux — elle
-      a changé la façon de servir. LA SECTION B N'EST PAS PORTÉE, ET LA
-      RAISON N'EST PAS CELLE QU'ON CROIRAIT. Ce n'est pas une grille
-      introuvable : de 1962 à 2013, IL N'Y EN A PAS EU. Le rapport de
-      l'IGAS (n° 2012-110P) décrit le régime tel qu'il fonctionnait encore
-      en 2012 : sept classes numérotées 0, 1, 2, 3, 4, 6 et 8, «
-      l'inscription dans une des classes de cette section est obligatoire
-      pour les notaires en exercice ; LE CHOIX DE LA CLASSE ELLE-MÊME
-      ÉTANT LAISSÉ À L'APPRÉCIATION DU NOTAIRE », et « en l'absence
-      d'indication, le cotisant est affilié en classe 1 ». Créée en 1962
-      pour « répondre aux vœux du notariat qui souhaitait une cotisation
-      INDÉPENDANTE DES PRODUITS réalisés par l'office », elle était un
-      supplément facultatif — et le dépôt ne prête jamais à personne un
-      choix qu'il ne peut pas connaître. Même règle que pour les classes
-      du RAAP d'avant 2017 et l'option de classe supérieure de la CAVEC.
-      CE QUE LE CHOIX DONNAIT, l'IGAS le montre aussi : en 2011, sur 8 356
-      cotisants, 1 587 étaient en classe 0 et 2 593 en classe 1 — la
-      moitié de la profession au plancher ou presque —, pour une moyenne
-      de 23,8 points par an, soit la classe 2,4. DEPUIS 2014 LA CLASSE SE
-      DÉTERMINE PAR LES PRODUITS, et le décret n° 2013-1157 du 13 décembre
-      2013 qui l'institue DÉLÈGUE SES BORNES dans la même phrase : « les
-      bornes de chaque classe de cotisation de la section B sont
-      déterminées PAR LE CONSEIL D'ADMINISTRATION de la Caisse de retraite
-      des notaires pour une période de trois ans par référence à la
-      moyenne des produits de base du notariat au titre des trois années
-      précédentes ». Elles ne sont donc pas introuvables par accident :
-      aucun texte réglementaire ne les porte, par construction —
-      exactement comme le prix du point de la CAVAMAC, à ceci près que la
-      CAVAMAC publie la délibération de son conseil et que la CPRN ne
-      publie pas la sienne. Une passe entière du Journal officiel n'en a
-      rien tiré. ET LA BASCULE N'EST PAS ACHEVÉE : « à partir du 1er
-      janvier 2029, le notaire sera systématiquement inscrit pour
-      l'exercice n dans la classe de cotisation correspondant aux produits
-      de son étude ». Jusque-là, les règles de maintien de classe — un
-      notaire assermenté avant 2014 ne monte que d'une classe par an et ne
-      descend jamais d'office — et la dérogation de six ans des nouveaux
-      notaires laissent subsister l'ancien mécanisme. CE QUI MANQUE EST
-      CHIFFRABLE : environ 11 100 € pour le notaire moyen en 2025, contre
-      15 900 € de section C — soit quatre dixièmes du complémentaire. Un
-      notaire simulé ici est sous-estimé d'autant, et le jour où la caisse
-      publiera ses bornes, la fiche sera complète en une demi-heure : la
-      cotisation vaut « le nombre de points de la classe multiplié par 115
-      % du coût d'acquisition du point B » pour tout notaire assermenté
-      depuis 2014, les classes ouvrent 10 à 80 points, et le rendement de
-      la section se calcule comme celui de la C — 9,50 % en 2004, 7,79 %
-      en 2012, 5,54 % en 2026.
+      a changé la façon de servir. LA SECTION B EST UN RÉGIME À PART,
+      cprn_section_b (action 191, 5 décembre 2026), que la fiche de règle
+      `cprn_section_b_classes` décrit : la classe d'office avant 2014, la
+      classe 1 depuis, faute des bornes que la caisse ne publie pas.
       AUCUNE SURCOTE LUE AVANT 2014 : la fiche portait 1 % sans texte,
       que le moteur ne lisait pas ; le premier coefficient de majoration
       des statuts dans l'index est celui de l'arrêté du 16 décembre

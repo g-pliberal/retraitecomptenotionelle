@@ -109,6 +109,10 @@ operations:
   motif: le compte reçoit la cotisation que le régime prélève, par classe jusqu'en 2015
     et au taux de 12,5 % depuis
 - operation: garder
+  vise: cprn_section_b_classes
+  motif: le compte reçoit la cotisation que la section B des notaires prélève, par classe,
+    majorée de 115 % pour le notaire assermenté depuis 2014
+- operation: garder
   vise: cultes_retraite_complementaire
   motif: le compte reçoit la cotisation que le régime prélève, sur son assiette forfaitaire
 - operation: garder

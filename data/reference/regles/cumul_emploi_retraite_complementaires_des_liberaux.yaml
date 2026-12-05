@@ -12,7 +12,7 @@ intitule: >-
 domaine: cumul
 regimes: [carcdsf_complementaire, carmf_complementaire, carpimko_complementaire,
   carpv_complementaire, cavamac_complementaire, cavec_complementaire, cavom_complementaire,
-  cavp_complementaire, cipav_complementaire, cprn_complementaire]
+  cavp_complementaire, cipav_complementaire, cprn_complementaire, cprn_section_b]
 etape: echeancier
 face: droit
 etat: approchee
@@ -118,6 +118,7 @@ versions:
         cavom_complementaire: [[2020-10-01, reduite_apres_la_base],
           [2026-08-01, reduite_du_depassement]]
         cprn_complementaire: [[2017-07-01, incompatible_avec_le_notariat_liberal]]
+        cprn_section_b: [[2017-07-01, incompatible_avec_le_notariat_liberal]]
   exemples: aucun trouvé
 - id: imputee_apres_les_bases_2027
   statut: lue

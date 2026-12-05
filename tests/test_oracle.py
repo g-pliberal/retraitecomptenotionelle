@@ -1900,7 +1900,39 @@ def _rendu(droit, *appel, parametres=None):
 #: Les grandeurs de la section B des notaires, que le moteur ne porte pas
 #: encore : sa mesure dit alors ce qui suit, et l'exemple entre en écart connu.
 GRANDEURS_DE_LA_SECTION_B = {"cotisation_section_b", "classes_section_b", "point_section_b"}
-SECTION_B_NON_PORTEE = "section B non portée par le moteur"
+
+
+def _mesurer_la_section_b(exemple: dict, carriere, cle: str, droit) -> dict:
+    """Les grandeurs de la section B des notaires, sur le régime
+    ``cprn_section_b`` : la cotisation entière et les points de l'année
+    (``cotisation_section_b``), les montants et les points des classes de la
+    grille de l'exercice (``classes_section_b``), la valeur de service du point
+    au 1er janvier et son prix, celui de la classe 1 divisé par ses dix points,
+    nu et majoré pour le notaire de l'exemple (``point_section_b``)."""
+    from retraite_notionnelle.config import PartCotisation
+    from retraite_notionnelle.donnees.regimes import charger_classes_cotisation
+
+    regime = "cprn_section_b"
+    annee = int(exemple["attendu"][cle]["annee"])
+    classes = charger_classes_cotisation(Path(__file__).resolve().parents[1] / "data")
+    if cle == "cotisation_section_b":
+        versees = dict(_rendu(droit, "compte.cotisation_annuelle.par_regime",
+                              pont.SIMULATEUR, carriere, annee,
+                              parametres=Parametres().avec(part_cotisation=PartCotisation.TOTALE)))
+        points = sum(p for code, a, p, _ in _rendu(
+            droit, "releve.construire.droits.points", pont.MOTEUR, carriere)
+            if code == regime and a == annee)
+        return {"annee": annee, "classe": round(points / 10), "montant": round(versees.get(regime, 0.0), 2),
+                "points": points}
+    grille = classes.grille(regime, annee)
+    if cle == "classes_section_b":
+        return {"annee": annee, "montants": [c.cotisation for c in grille],
+                "points": [c.points for c in grille]}
+    cout = grille[0].cotisation / grille[0].points
+    valeur, _ = _rendu(droit, "liquider.valeur_du_point", pont.MOTEUR, regime, DateMois(annee, 1))
+    majoration = classes.majoration(regime, annee, carriere, exemple["carriere"]["affiliation"])
+    return {"annee": annee, "valeur_service": valeur, "cout_acquisition": round(cout, 2),
+            "cout_a_115": round(cout * majoration, 2)}
 
 GRANDEURS_DU_RESULTAT = {"trimestres_valides", "trimestres_requis", "taux_liquidation",
                          "pension_base_sur_sam"}
@@ -2304,21 +2336,11 @@ def _mesurer(exemple: dict, carriere, resultat, cle: str, droit=droit_et_fige):
                                carriere.date_liquidation)[0]
                 for regime in exemple["attendu"][cle]}
     if cle in GRANDEURS_DE_LA_SECTION_B:
-        # La section B des notaires (fiche `cprn_section_b_classes`) : les
-        # points que le moteur crédite au notaire sous un code de la CPRN,
-        # l'année de l'exemple — il n'en crédite aujourd'hui aucun, ni de
-        # section B ni de section C. Tant qu'il n'en crédite aucun, la grandeur
-        # ne se mesure pas, et l'exemple entre en écart connu ; le jour où il
-        # en crédite, sous quelque nom que ce soit, l'oracle le dit et
-        # réclame la mesure de la grandeur.
-        annee = int(exemple["attendu"][cle]["annee"])
-        portes = {code for code, a, points, _ in _rendu(
-            droit, "releve.construire.droits.points", pont.MOTEUR, carriere)
-            if a == annee and points > 0 and code.startswith("cprn")}
-        if not portes:
-            return SECTION_B_NON_PORTEE
-        raise AssertionError(f"le moteur crédite des points de la CPRN ({sorted(portes)}) : "
-                             f"apprendre à l'oracle à mesurer {cle}")
+        # La section B des notaires (fiche `cprn_section_b_classes`), que le
+        # régime cprn_section_b porte depuis le 5 décembre 2026 : ce que le
+        # notaire de l'exemple paie et acquiert l'année dite, la grille de
+        # l'exercice, le prix et la valeur du point B.
+        return _mesurer_la_section_b(exemple, carriere, cle, droit)
     if cle == "points_de_l_annee":
         # Les points qu'un salaire de l'année acquiert, tels que la fédération
         # les calcule dans ses guides : l'exemple donne le salaire de l'année
@@ -2739,6 +2761,11 @@ def _concorde(cle: str, mesure, valeur) -> bool:
         return set(mesure) == set(valeur) and all(
             mesure[code] == pytest.approx(montant, abs=0.5)
             for code, montant in valeur.items())
+    if cle in GRANDEURS_DE_LA_SECTION_B:
+        # Au centime, que la caisse publie ; la valeur de service au
+        # dix-millième ; les points et la classe à l'unité.
+        return all(mesure.get(grandeur) == pytest.approx(attendue, abs=1e-4 if grandeur == "valeur_service" else 0.005)
+                   for grandeur, attendue in valeur.items())
     if cle in TOLERANCES:
         return mesure == pytest.approx(valeur, **TOLERANCES[cle])
     return mesure == valeur
