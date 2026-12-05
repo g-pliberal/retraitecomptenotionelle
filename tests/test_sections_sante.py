@@ -2123,30 +2123,89 @@ def test_la_valeur_de_service_de_tiers_de_la_carpv_reste_estimee():
 def test_un_veterinaire_parti_en_2022_est_servi_a_36_euros_16(simulateur):
     """Né le 10 janvier 1957, vétérinaire de janvier 2015 à janvier 2022, en
     classe B, parti à 65 ans le 1er février 2022 : sept années à 16 points et
-    un mois de 2022, 113,33 points, servis 36,16 € l'un (EDIXIT, juillet
-    2022) : 4 098,13 € par an, au lieu de 4 055,07 € à la valeur de 2021,
-    35,78 €, que le modèle gardait faute de mieux."""
+    le trimestre commencé de 2022, 4 points (statuts, article 44), 116 points,
+    servis 36,16 € l'un (EDIXIT, juillet 2022) : 4 194,56 € par an. Au mois,
+    jusqu'au 5 décembre 2026 : 113,33 points, 4 098,13 €."""
     _, pensions = _calculer(simulateur, "veterinaire", 1957, 65.0, debut=58.0, jour=10)
     pension = pensions["carpv_complementaire"]
-    assert pension.montant == pytest.approx((7 * 16 + 16 / 12) * 36.16, abs=0.05)
+    assert pension.montant == pytest.approx((7 * 16 + 16 / 4) * 36.16, abs=0.05)
 
 
-def test_sept_annees_en_classe_b_valent_cent_douze_points_a_la_carpv(simulateur):
+def test_sept_annees_en_classe_b_et_un_trimestre_commence_a_la_carpv(simulateur):
     """Né le 10 janvier 1961, vétérinaire de janvier 2019 à janvier 2026, en
     classe B, parti à 65 ans le 1er février 2026, sans minoration : sept années
     à 16 points (7 507,20 € pour 16 points en 2019, 469,20 € le point ; 9 461,76 €
-    en 2025, 591,36 €), et un mois de 2026 à 17 points l'an (10 234 €),
-    113,42 points, servis 39,54 € l'un : 4 484,50 € par an. Jusqu'au 4 décembre
-    2026, le modèle portait les cotisations aux prix et leur appliquait le
-    rendement de la seule année du départ, 6,57 % : 4 239,46 €. Le prorata au
-    mois de la première et de la dernière année est la convention du modèle ;
-    les statuts de 2021 (article 44) font courir la cotisation du trimestre
-    civil qui suit le début d'activité et proratisent au trimestre : 12 points
-    en 2019, 4,25 en 2026, 112,25 points, 4 438,37 € (écart connu, -1,0 %)."""
+    en 2025, 591,36 €), et, en 2026, le trimestre commencé de 17 points l'an
+    (10 234 €), 4,25 points : 116,25 points, servis 39,54 € l'un, 4 596,53 € par
+    an. Les statuts (article 44, arrêté du 18 octobre 2021) proratisent la
+    cotisation « au nombre de trimestres » ; la lecture retenue, faute que le
+    texte tranche « jusqu'au dernier jour du trimestre civil suivant la date de
+    cessation », est celle d'avant 2021, « tout trimestre commencé étant dû »
+    (lot du 4 décembre, Q11, déclarée). Au mois, jusqu'au 5 décembre 2026 :
+    113,42 points, 4 484,50 €."""
     _, pensions = _calculer(simulateur, "veterinaire", 1961, 65.0, debut=58.0, jour=10)
     pension = pensions["carpv_complementaire"]
-    assert pension.montant == pytest.approx((7 * 16 + 17 / 12) * 39.54, abs=0.05)
+    assert pension.montant == pytest.approx((7 * 16 + 17 / 4) * 39.54, abs=0.05)
     assert "rendement" not in pension.detail
+
+
+def test_le_veterinaire_installe_en_fevrier_cotise_du_trimestre_suivant(simulateur):
+    """Le même, installé le 1er février 2019 : « la cotisation [...] est due à
+    compter du premier jour du trimestre civil suivant son début d'activité
+    libérale », le 1er avril, trois trimestres de classe B, 12 points, et non
+    les onze mois du prorata au mois (14,67). Avec les six années pleines et le
+    trimestre de 2026 : 112,25 points, 4 438,37 €."""
+    _, pensions = _calculer(simulateur, "veterinaire", 1961, 65.0,
+                            debut=58.0 + 1 / 12, jour=10)
+    pension = pensions["carpv_complementaire"]
+    assert pension.montant == pytest.approx((12 + 6 * 16 + 17 / 4) * 39.54, abs=0.05)
+
+
+@pytest.mark.parametrize("mois,points_de_2019", [
+    (3, 12),  # le 1er avril : le trimestre qu'elle ouvre compte (livret, Q11)
+    (4, 8),   # le 1er mai : du 1er juillet, deux trimestres
+    (10, 0),  # le 1er novembre : du 1er janvier suivant, rien en 2019
+])
+def test_l_installation_compte_du_trimestre_civil_qu_elle_ouvre_ou_du_suivant(
+        simulateur, mois, points_de_2019):
+    """Installé le premier jour d'un trimestre, le vétérinaire cotise dès ce
+    trimestre ; sinon du suivant. 16 points l'an en classe B, six années
+    pleines, le trimestre de 2026 : 112,25 points (4 438,37 €) installé le
+    1er avril, 108,25 (4 280,21 €) le 1er mai, 100,25 (3 963,89 €) le
+    1er novembre."""
+    _, pensions = _calculer(simulateur, "veterinaire", 1961, 65.0,
+                            debut=58.0 + mois / 12, jour=10)
+    pension = pensions["carpv_complementaire"]
+    assert pension.montant == pytest.approx(
+        (points_de_2019 + 6 * 16 + 17 / 4) * 39.54, abs=0.05)
+
+
+def test_le_veterinaire_qui_cesse_en_mai_doit_deux_trimestres(simulateur):
+    """Parti le 1er juin 2026, il a exercé jusqu'au 31 mai : deux trimestres
+    commencés, la moitié des 17 points de 2026, 8,5 points, et non les cinq mois
+    du prorata au mois (7,08). Avec ses sept années pleines : 120,5 points,
+    4 764,57 €."""
+    _, pensions = _calculer(simulateur, "veterinaire", 1961, 65.0 + 4 / 12,
+                            debut=58.0, jour=10)
+    pension = pensions["carpv_complementaire"]
+    assert pension.montant == pytest.approx((7 * 16 + 17 / 2) * 39.54, abs=0.05)
+
+
+def test_la_carpv_proratise_au_trimestre_depuis_les_statuts_lus_de_2013():
+    """Le trimestre est lu dans les statuts en vigueur en novembre 2013
+    (capture de la caisse), les arrêtés de 2014 et 2015, l'article 44 des
+    statuts de 2021, puis le décret n° 50-1318, article 2, depuis le 1er juillet
+    2026 ; avant 2013, aucun texte lu : le prorata au mois du modèle reste."""
+    from retraite_notionnelle.config import RACINE_DONNEES
+    from retraite_notionnelle.donnees.regimes import lire_fiche_de_regime
+
+    fiche = lire_fiche_de_regime(
+        RACINE_DONNEES / "reference" / "regimes" / "carpv_complementaire.yaml")
+    au_trimestre = {ligne["du"].year: bool(ligne.get("prorata_au_trimestre_civil"))
+                    for ligne in fiche["cotisation"]}
+    assert au_trimestre == {1950: False, 1954: False, 1967: False, 1982: False,
+                            1993: False, 1998: False, 2013: True, 2015: True,
+                            2022: True, 2026: True}
 
 
 # -- la CARMF avant 1996 : un forfait de quatre points, une proportionnelle au même prix --

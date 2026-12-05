@@ -1852,6 +1852,21 @@ champs_periode:
       comptés depuis janvier atteignent. `null` : au prorata.
     defaut: null
 
+  prorata_au_trimestre_civil:
+    description: >-
+      La première et la dernière année d'exercice comptent au trimestre
+      civil, et non au mois. La CARPV : la cotisation « est due à compter du
+      premier jour du trimestre civil suivant son début d'activité libérale »
+      et « proratisée au nombre de trimestres » (statuts, article 44 ; décret
+      n° 50-1318, article 2, depuis le 1er juillet 2026). La première année,
+      celle d'une ligne cotisée incomplète que ne précède aucune ligne du même
+      statut et que suit une l'année d'après, commence le premier jour du mois
+      que ses mois comptés jusqu'à décembre désignent ; elle compte les
+      trimestres qui suivent, et celui où elle commence s'il commence ce
+      jour-là. La dernière, à l'inverse, compte ses trimestres commencés.
+      `false` : au prorata des mois.
+    defaut: false
+
   reduction_du_forfait_a_l_accouchement:
     description: >-
       La part du forfait remise à l'assurée l'année où elle accouche : « Sont

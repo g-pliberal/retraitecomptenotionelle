@@ -1160,6 +1160,11 @@ class PeriodeRegime:
     #: 31 décembre de l'année de cessation » (statuts de 2011, article 6).
     #: Vide : au prorata des mois. Voir ``acquerir``.
     cotisation_entiere_l_annee_de_cessation: tuple[tuple[str, str], ...] = ()
+    #: LA PREMIÈRE ET LA DERNIÈRE ANNÉE AU TRIMESTRE CIVIL, et non au mois : la
+    #: CARPV, « due à compter du premier jour du trimestre civil suivant son
+    #: début d'activité » et « proratisée au nombre de trimestres » (statuts,
+    #: article 44). Faux : au prorata des mois. Voir ``acquerir``.
+    prorata_au_trimestre_civil: bool = False
     #: LA DISPENSE DE DROIT DU DÉBUT D'EXERCICE, sans points : le nombre
     #: d'années dispensées, l'âge que l'affilié ne doit pas avoir atteint
     #: quand l'exercice débute, la première année de cotisation que la fiche
@@ -2804,6 +2809,8 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
     "cotisation_entiere_l_annee_de_cessation": lambda p, lieu: tuple(sorted(
         (str(statut), str(depuis)) for statut, depuis
         in (p.get("cotisation_entiere_l_annee_de_cessation") or {}).items())),
+    "prorata_au_trimestre_civil": lambda p, lieu: bool(
+        p.get("prorata_au_trimestre_civil") or False),
     "reduction_du_forfait_a_l_accouchement": lambda p, lieu: float(
         p.get("reduction_du_forfait_a_l_accouchement") or 0.0),
     "assiette_de_debut_en_bases_mensuelles": lambda p, lieu: tuple(sorted(

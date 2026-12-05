@@ -951,14 +951,27 @@ approximations:
     11 199,99 € de cotisations revalorisées pour 2000 à 2006. Lecture A : 0 €. Lecture B :
     11 199,99 × 0,33 = 3 696,00 € de cotisations, × 6,20 % = 229,15 € par an servis en
     moins
-- version: [carpv_de_2014, statuts_de_2016, cavec_de_2019, cipav_de_2021, carpv_de_2022, sans_la_cipav_2023, reglements_de_2026]
+- version: [classes_de_2013, carpv_de_2014, statuts_de_2016, cavec_de_2019, cipav_de_2021, carpv_de_2022, sans_la_cipav_2023, reglements_de_2026]
   regime: carpv_complementaire
   ecart: >-
-    le modèle proratise la cotisation d'une année incomplète à la part de l'année que la
-    ligne couvre, au mois ; la CARPV la doit « à compter du premier jour du trimestre civil
-    suivant son installation » (statuts de 2014) et la proratise « au nombre de trimestres
-    d'activité libérale » (statuts de 2021, décret depuis le 1er juillet 2026)
-  effet: non mesuré ; nul pour une ligne qui commence et finit avec un trimestre civil
+    LECTURE DÉCLARÉE (lot du 4 décembre 2026, Q11, question posée à la caisse). Depuis 2013,
+    le modèle compte au trimestre civil la première et la dernière année
+    (`prorata_au_trimestre_civil`) : la cotisation « est due à compter du premier jour du
+    trimestre civil suivant son installation », « tout trimestre commencé étant dû » à la
+    radiation (statuts captés le 6 novembre 2013, arrêtés de 2014 et 2015), puis
+    « proratisée au nombre de trimestres » (statuts de 2021, article 44 ; décret n° 50-1318,
+    article 2, depuis le 1er juillet 2026). Ce que le texte ne tranche pas : depuis 2021,
+    la cotisation « reste due jusqu'au dernier jour du trimestre civil suivant la date de
+    cessation » ; le modèle s'en tient aux trimestres commencés, la lettre en ajouterait
+    un. L'installation, que le modèle place au premier jour d'un mois, compte son
+    trimestre quand elle en ouvre un, comme le livret de 2026 le dit de l'invalidité-décès
+    ; la lettre des statuts partirait du trimestre suivant. Une année isolée, ou entre
+    deux années d'exercice, reste au mois ; avant 2013, aucun texte lu, au mois
+  effet: >-
+    né le 10 janvier 1961, vétérinaire en classe B de 2019 à janvier 2026, parti le
+    1er février 2026 : 4 596,53 € par an ; à la lettre de 2021, un trimestre de plus,
+    4,25 points, +168 € ; installé le 1er avril 2019, à la lettre des statuts, 4 points de
+    moins, -158 €
 - version: [classes_de_2013, carpv_de_2014, statuts_de_2016, cavec_de_2019, cipav_de_2021, carpv_de_2022, sans_la_cipav_2023, reglements_de_2026]
   regime: cavec_complementaire
   textes: [LEGIARTI000026885098, LEGIARTI000052567925, LEGIARTI000054168240, JORFARTI000037363871]

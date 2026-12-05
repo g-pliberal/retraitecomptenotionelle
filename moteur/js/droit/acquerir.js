@@ -194,25 +194,62 @@ export function assietteDeLExercice(macro, periode, carriere, ligne, base, part,
  * années d'exercice ne dit pas que l'activité a cessé) ; l'activité, tenue depuis janvier, cesse le mois que ses mois
  * atteignent, et la règle couvre la cessation de ce mois s'il n'est pas
  * antérieur à celui de la date de la table. L'année où l'activité commence
- * garde ses mois. Les points (`acquerirLesDroits`) et le compte
+ * garde ses mois. Et sauf LA PREMIÈRE ET LA DERNIÈRE ANNÉE AU TRIMESTRE CIVIL
+ * (`prorata_au_trimestre_civil`, la CARPV) : `partAuTrimestreCivil`. Les points (`acquerirLesDroits`) et le compte
  * (`ConstructeurCompte`) la lisent tous deux.
  *
  * @returns {number}
  */
 export function partDeLExercice(periode, carriere, ligne, part) {
   const depuis = periode.cotisation_entiere_l_annee_de_cessation?.[ligne.affiliation];
-  if (!depuis || !ligne.cotise || part <= 0.0 || part >= 1.0) {
+  const auTrimestre = Boolean(periode.prorata_au_trimestre_civil);
+  if ((!depuis && !auTrimestre) || !ligne.cotise || part <= 0.0 || part >= 1.0) {
     return part;
   }
   const exerce = (annee) => carriere.lignesDe(annee).some(
     (autre) => autre.affiliation === ligne.affiliation && autre.cotise
       && carriere.partRetenueLigne(autre) > 0.0);
-  if (!exerce(ligne.annee - 1) || exerce(ligne.annee + 1)) {
+  const avant = exerce(ligne.annee - 1);
+  const apres = exerce(ligne.annee + 1);
+  if (auTrimestre) {
+    return partAuTrimestreCivil(part, avant, apres);
+  }
+  if (!avant || apres) {
     return part;
   }
   const [an, mois] = String(depuis).split("-").map(Number);
   const dernierMois = Math.round(part * 12);
   return ligne.annee * 12 + dernierMois >= an * 12 + mois ? 1.0 : part;
+}
+
+/**
+ * LA PREMIÈRE ET LA DERNIÈRE ANNÉE AU TRIMESTRE CIVIL
+ * (`prorata_au_trimestre_civil`) : la CARPV, dont la cotisation « est due à
+ * compter du premier jour du trimestre civil suivant son début d'activité
+ * libérale » et « proratisée au nombre de trimestres » (statuts, article 44 ;
+ * décret n° 50-1318, article 2, depuis le 1er juillet 2026). La première
+ * année, ses mois comptés jusqu'à décembre, commence le premier jour d'un
+ * mois : elle compte les trimestres qui suivent, et celui où elle commence
+ * s'il commence ce jour-là, comme le livret de 2026 le dit de
+ * l'invalidité-décès. Les statuts d'avant 2021 (article 4) le disent déjà,
+ * captés en 2013 : la règle vaut depuis les périodes de 2013. La dernière compte
+ * ses trimestres commencés, « tout trimestre commencé étant dû » ; depuis
+ * 2021, « jusqu'au dernier jour du trimestre civil suivant la date de
+ * cessation » ne tranche pas un trimestre de plus : lecture déclarée, lot du
+ * 4 décembre 2026, Q11. Une année isolée, ou entre deux autres, garde ses mois.
+ */
+export function partAuTrimestreCivil(part, avant, apres) {
+  const mois = Math.round(part * 12);
+  if (!avant && apres) {
+    const debut = 13 - mois;
+    const trimestre = Math.ceil(debut / 3);
+    const premier = debut % 3 === 1 ? trimestre : trimestre + 1;
+    return (5 - premier) / 4;
+  }
+  if (avant && !apres) {
+    return Math.ceil(mois / 3) / 4;
+  }
+  return part;
 }
 
 /**

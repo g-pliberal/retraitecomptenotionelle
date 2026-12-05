@@ -953,6 +953,9 @@ def _champs_du_paquet(p) -> dict:
                 **({"cotisation_entiere_l_annee_de_cessation": dict(
                        p.cotisation_entiere_l_annee_de_cessation)}
                    if p.cotisation_entiere_l_annee_de_cessation else {}),
+                # La CARPV depuis 2013 : absent, au prorata des mois.
+                **({"prorata_au_trimestre_civil": True}
+                   if p.prorata_au_trimestre_civil else {}),
                 **({"reduction_du_forfait_a_l_accouchement":
                        p.reduction_du_forfait_a_l_accouchement}
                    if p.reduction_du_forfait_a_l_accouchement else {}),

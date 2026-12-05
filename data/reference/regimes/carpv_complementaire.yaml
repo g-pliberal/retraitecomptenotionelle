@@ -259,6 +259,7 @@ cotisation:
     assiette: sans_objet
     taux_cotisation_retraite: 0.0
     cotisation_par_classes: cotisation_par_classes_liberales
+    prorata_au_trimestre_civil: true
     notes: >-
       DÉCRET N° 50-1318 DU 21 OCTOBRE 1950, ARTICLE 2, LU VERSION PAR
       VERSION (onze versions dans LEGI, de 1950 à 2026). Les montants de
@@ -275,6 +276,7 @@ cotisation:
     assiette: sans_objet
     taux_cotisation_retraite: 0.0
     cotisation_par_classes: cotisation_par_classes_liberales
+    prorata_au_trimestre_civil: true
     notes: >-
       DÉCRET N° 50-1318 DU 21 OCTOBRE 1950, ARTICLE 2, LU VERSION PAR
       VERSION (onze versions dans LEGI, de 1950 à 2026). Les montants de
@@ -294,10 +296,12 @@ cotisation:
     assiette: sans_objet
     taux_cotisation_retraite: 0.0
     cotisation_par_classes: cotisation_par_classes_liberales
+    prorata_au_trimestre_civil: true
   - du: 2026-01-01
     assiette: sans_objet
     taux_cotisation_retraite: 0.0
     cotisation_par_classes: cotisation_par_classes_liberales
+    prorata_au_trimestre_civil: true
     notes: >-
       DÉCRET N° 50-1318 DU 21 OCTOBRE 1950, ARTICLE 2, LU VERSION PAR
       VERSION (onze versions dans LEGI, de 1950 à 2026). Les montants de
