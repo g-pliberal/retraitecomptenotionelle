@@ -2360,9 +2360,9 @@ inventaire:
         \ octobre 1963, articles 5, 5 bis, 6 et 17", id: LEGIARTI000006787842}
     manque: >-
       Le revenu saisi tient lieu de remises sur les tabacs, sans le plafond de remises
-      de l'article 6 ; le barème du point (4,94 € d'achat en 2026, 2,42 € de service
-      en 2025) est celui de la Caisse des dépôts, hors index, appliqué en rendement
-      à toute la carrière ; le taux d'avant 1990 est projeté.
+      de l'article 6 jusqu'en 2005 ; les points d'avant l'exercice 2005 restent au rendement
+      de la cotisation, faute du coefficient de référence ; le taux d'avant 1990 est
+      projeté. Depuis l'exercice 2005, les points se comptent sur les remises corrigées.
 
   - code: imprimerie_nationale
     nom: Caisse des retraites de l'Imprimerie nationale

@@ -102,7 +102,7 @@
   "valeur": "4c61af85ef2feeca"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/30": {
-  "valeur": "68a21b78ebb3c611"
+  "valeur": "462bccc249434d2d"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/31": {
   "valeur": "4e5a2c5baf9c97db"
@@ -405,7 +405,7 @@
   "valeur": "bfec6ab74c74280e"
  },
  "test_web.py::carrières tirées au hasard/20": {
-  "valeur": "c51688f83ad73192"
+  "valeur": "d4d3754cc0715c72"
  },
  "test_web.py::carrières tirées au hasard/21": {
   "valeur": "bfec6ab74c74280e"
@@ -513,10 +513,10 @@
   "valeur": "91ae3c88a5ee304a"
  },
  "test_web.py::carrières tirées au hasard/56": {
-  "valeur": "5aea0d9428d8bda4"
+  "valeur": "9bf4a1c5b6035d9d"
  },
  "test_web.py::carrières tirées au hasard/57": {
-  "valeur": "22d0c47543e3b60c"
+  "valeur": "19f46e70cc8b2130"
  },
  "test_web.py::carrières tirées au hasard/58": {
   "valeur": "bfec6ab74c74280e"
