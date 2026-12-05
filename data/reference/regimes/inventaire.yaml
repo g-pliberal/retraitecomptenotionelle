@@ -3636,8 +3636,7 @@ inventaire:
         \ ajustement, points, valeur de service)", id: LEGIARTI000019600602}
     manque: >-
       La série de l'index AMV d'avant 2008, qui fait la cotisation et la valeur du point
-      avant le décret de 2008 (présumées sur 2007 et 2008). La pension en cours de service,
-      qui suit la grille des tranches et non les prix. L'arrondi au dixième supérieur
+      avant le décret de 2008 (présumées sur 2007 et 2008). L'arrondi au dixième supérieur
       des points d'ajustement, et l'assiette de l'avant-dernière année. Le partage du
       forfait et de l'ajustement avec l'assurance maladie, lu pour 2025, est présumé
       à toutes les années.
@@ -3664,8 +3663,7 @@ inventaire:
         \ valeur de service)", id: LEGIARTI000006261863}
     manque: >-
       La série de la lettre clé C, qui fait la cotisation avant 2007 (présumée sur le
-      forfait de 2007) et la valeur du point avant 1995 (sur 200 F de 1995). La pension
-      en cours de service, qui suit la grille des tranches et non les prix. Le rachat
+      forfait de 2007) et la valeur du point avant 1995 (sur 200 F de 1995). Le rachat
       des années de 1946 à 1977, la borne de 420 points jusqu'en 2021, l'arrondi au
       centième supérieur. Le partage avec l'assurance maladie, lu pour 2025, est présumé
       à toutes les années.
@@ -3721,8 +3719,7 @@ inventaire:
         \ valeur de service)", id: LEGIARTI000046813870}
     manque: >-
       La série de la lettre-clé KB, qui fait la cotisation et la valeur du point avant
-      2007 (présumées sur 1,92 € de 2007, interpolée depuis 9,20 F en 1981). La pension
-      en cours de service, qui suit la grille des tranches et non les prix. La revalorisation
+      2007 (présumées sur 1,92 € de 2007, interpolée depuis 9,20 F en 1981). La revalorisation
       du forfait sur le coefficient de L. 161-25 majoré de deux points depuis 2023,
       et celle de la valeur de service minorée d'un demi-point depuis 2022 : les prix
       en tiennent lieu. Le coefficient d'anticipation, présumé. L'arrondi au dixième
