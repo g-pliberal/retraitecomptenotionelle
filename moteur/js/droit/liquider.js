@@ -34,6 +34,7 @@ import { REGIMES_CODE_DES_PENSIONS } from "./coordonner.js";
 import * as cultes from "./cultes.js";
 import { familleDuRegime } from "./etranger.js";
 import * as invalidite from "./invalidite.js";
+import * as limiteAge from "./limite_age.js";
 import * as primes from "./primes.js";
 import * as retrep from "./retrep.js";
 import { primesSoumises } from "../primes.js";
@@ -5069,6 +5070,66 @@ export function limiteDesAnnuitesDesNavigants(moteur, carriere) {
   return jours === null ? null : 4 * jours / Number(regle.jours_par_annuite);
 }
 
+/** La fiche des deux décotes du militaire (L. 14, II). */
+export const FICHE_DE_LA_DECOTE_DES_MILITAIRES = "decote_des_militaires";
+
+/** La valeur d'une table `[[generation, generation_fin exclue, valeur], ...]`. */
+function aLaGeneration(lignes, generation) {
+  const ligne = (lignes ?? []).find(([debut, fin]) =>
+    generation + 1e-9 >= debut && generation + 1e-9 < fin);
+  return ligne === undefined ? null : ligne[2];
+}
+
+/**
+ * La décote des civils (le I de L. 14) quand le II la donne au militaire, ou
+ * `null` quand il a celle des militaires : « Les dispositions du I sont
+ * applicables aux militaires dont la limite d'âge est supérieure ou égale à
+ * cinquante-sept ans lorsqu'ils sont mis à la retraite à compter de l'âge de
+ * cinquante-deux ans » (cinquante-cinq et cinquante de 2004 à juin 2011, puis
+ * la montée par génération des décrets n° 2011-754 et n° 2011-2103 : fiche
+ * `decote_des_militaires`, `par_generation`), l'âge lu à la radiation des
+ * cadres, non à l'entrée en jouissance d'une pension différée. La limite est
+ * celle du grade détenu à la radiation (fiche `limite_age_militaires`, au grade présumé
+ * quand la saisie ne le porte pas) ; l'âge d'annulation, cette limite (L. 14,
+ * I, 1°, puis L. 14 bis, 4°), diminuée jusqu'en 2019 des trimestres de la loi
+ * n° 2003-775, article 66, III, à l'année où sont réunies les conditions de
+ * L. 24 (`millesimeDuBareme`).
+ */
+export function decoteDesCivilsDuMilitaire(moteur, periode, carriere, militaire, ageLiquidation) {
+  const effet = dateDEffet(carriere);
+  if (effet === null) {
+    return null;
+  }
+  const regle = moteur.fichesDatees.regle(FICHE_DE_LA_DECOTE_DES_MILITAIRES, effet);
+  if (regle === null || !regle.existe || regle.par_generation == null) {
+    return null;
+  }
+  const generation = carriere.generation;
+  const seuil = aLaGeneration(regle.par_generation.seuil_de_limite_d_age, generation);
+  const ageDeMise = aLaGeneration(regle.par_generation.age_de_mise_a_la_retraite, generation);
+  // La radiation, quand les services la datent ; la liquidation sinon.
+  const radiation = militaire.radiation;
+  const jour = radiation === null ? effet
+    : `${String(radiation.annee).padStart(4, "0")}-${String(radiation.mois).padStart(2, "0")}-01`;
+  const ageDeRadiation = radiation === null ? ageLiquidation : carriere.ageAu(radiation);
+  const limite = limiteAge.limiteDuTableau(moteur, carriere, limiteAge.FICHE_DES_MILITAIRES,
+    militaire.categorie, jour);
+  // Les âges des tables s'écrivent en années à deux décimales (« 51 ans et
+  // 2 mois », 51,17) : la comparaison se fait au mois.
+  const enMois = (age) => Math.round(age * 12);
+  if (seuil === null || ageDeMise === null || limite === null
+      || enMois(limite) < enMois(seuil) || enMois(ageDeRadiation) < enMois(ageDeMise)) {
+    return null;
+  }
+  const parametres = moteur.decoteFonctionPublique.parametres(
+    millesimeDuBareme(moteur, periode, carriere, carriere.anneeLiquidation));
+  const trimestresAvant = parametres == null ? 0 : parametres[0];
+  return {
+    ageAnnulation: limite - trimestresAvant / 4.0,
+    plafond: Number(regle.plafond_du_i),
+  };
+}
+
 export function trimestresDeDecote(moteur, periode, carriere, trimestres, requis, ageLiquidation,
   ageAnnulation, trimestresPropres = null) {
   // LE MILITAIRE A LA SIENNE, et elle ne compte pas des âges. Le II de
@@ -5079,12 +5140,19 @@ export function trimestresDeDecote(moteur, periode, carriere, trimestres, requis
   // trimestres et non de vingt.
   const militaire = ouvrir.droitMilitaire(moteur, periode, carriere);
   if (militaire !== null) {
+    // Arrondi à l'entier supérieur (L. 14, I et II) : la durée d'assurance, au
+    // jour, en garde les fractions.
+    const manquantsDuree = auTrimestreSuperieur(requis - trimestres);
+    const desCivils = decoteDesCivilsDuMilitaire(moteur, periode, carriere, militaire,
+      ageLiquidation);
+    if (desCivils !== null) {
+      const manquantsAge = auTrimestreSuperieur(
+        (desCivils.ageAnnulation - ageLiquidation) * 4);
+      return Math.max(0, Math.min(manquantsAge, manquantsDuree, desCivils.plafond));
+    }
     const manquantsServices = Math.max(
       0, militaire.trimestresCible - militaire.trimestresServis,
     );
-    // Arrondi à l'entier supérieur (L. 14, II) : la durée d'assurance, au
-    // jour, en garde les fractions.
-    const manquantsDuree = auTrimestreSuperieur(requis - trimestres);
     return Math.min(manquantsServices, manquantsDuree, TRIMESTRES_DECOTE_MILITAIRE);
   }
   // Arrondi à l'entier supérieur, comme le veut l'article R. 351-27 : les

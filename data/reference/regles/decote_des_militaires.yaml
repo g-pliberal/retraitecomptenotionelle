@@ -31,11 +31,10 @@ ecrit:
   militaire liquidée (L. 13 et L. 15)
 dates_qui_decident:
 - liquidation.date_effet
-# Le moteur (`droit/liquider.js`, `trimestresDeDecote`) n'applique aujourd'hui que la
-# décote du II à tout militaire. Ce que la fiche lui demandera, à l'intégration : choisir
-# le régime par la limite du grade (`table_du_seuil`) et l'âge de départ (`table`), et,
-# au régime du I, l'âge d'annulation à la limite du grade, diminuée des trimestres de
-# l'article 66, III, de la loi de 2003 jusqu'en 2019.
+# Le moteur (`droit/liquider.js`, `decoteDesCivilsDuMilitaire`) choisit le régime par la
+# limite du grade (`table_du_seuil`) et l'âge de départ (`table`), que le paquet porte
+# sous `par_generation` ; au régime du I, l'âge d'annulation est la limite du grade,
+# diminuée des trimestres de l'article 66, III, de la loi de 2003 jusqu'en 2019.
 versions:
 - id: sans_decote
   statut: lue
@@ -456,20 +455,11 @@ versions:
 presomptions: {}
 approximations:
 - ecart: >-
-    le moteur applique la décote du II à tout militaire : celui dont le grade a une limite
-    d'au moins cinquante-sept ans et qui part à cinquante-deux ans ou plus devrait avoir
-    celle du I, qui s'annule à la limite de son grade
-  effet: >-
-    l'officier des armes né en janvier 1969, entré à vingt-deux ans et parti à cinquante-
-    cinq, 152 trimestres pour 166, n'a aucune décote au moteur (26 957 € par an) et en a
-    treize au texte (22 576 €, −16,25 %) ; né en janvier 1966, entré à trente-quatre ans
-    et radié à sa limite de cinquante-neuf ans, il a dix trimestres au moteur (19 903 €)
-    et aucun au texte (22 746 €, +14,3 %) — cas B et E, préparation du 24 novembre 2026
-- ecart: >-
     le grade n'est pas saisi : le régime suit la limite présumée (fiche
     limite_age_militaires), cinquante-huit et cinquante-neuf ans, toutes deux au-dessus du
     seuil ; le sergent, l'adjudant, le personnel navigant et l'officier de l'air, sous le
-    seuil, auraient la décote du II
+    seuil, auraient la décote du II (lot du 4 décembre 2026, Q137 : présomption déclarée,
+    jusqu'à ce que la saisie porte le grade)
   effet: non mesuré
 sources:
   lu_le: 2026-11-24
@@ -514,13 +504,16 @@ textes_a_rattacher:
     âges par décret), à lire dans leur texte de loi
 code:
   moteur: >-
-    trimestresDeDecote n'applique aujourd'hui que la décote du II, sur la cible que
-    droitMilitaire calcule (trimestresCible) ; à l'intégration, le choix du régime par
-    la limite du grade (fiche limite_age_militaires) et les deux tables des versions
-    (contenu.table, contenu.table_du_seuil) ; la montée en charge du I suit
-    decote_fonction_publique.csv
+    decoteDesCivilsDuMilitaire choisit le régime par la limite du grade à la date d'effet
+    (fiche limite_age_militaires, limiteDuTableau) et les deux tables des versions
+    (contenu.table, contenu.table_du_seuil, que le paquet porte sous par_generation) ;
+    au régime du I, trimestresDeDecote compte l'âge jusqu'à la limite, diminuée des
+    trimestres de decote_fonction_publique.csv à l'année de millesimeDuBareme, et la
+    durée, vingt au plus ; au régime du II, la cible que droitMilitaire calcule
+    (trimestresCible), dix au plus
   javascript: >-
-    moteur/js/droit/liquider.js : trimestresDeDecote, decoteOpposable, millesimeDuBareme
+    moteur/js/droit/liquider.js : trimestresDeDecote, decoteDesCivilsDuMilitaire,
+    decoteOpposable, millesimeDuBareme
     ; moteur/js/droit/ouvrir.js : droitMilitaire, ageTauxPlein
   parametres: >-
     contenu.parametres de chaque version : age_d_annulation_du_i,
@@ -529,13 +522,18 @@ code:
     legislation/ages_decote_militaires_par_version.csv : nature, generation, age ;
     legislation/decote_fonction_publique.csv : annee, trimestres_avant_limite,
     coefficient
-  tests: [tests/js/moteur.test.js, tests/temoins/simulations.json]
+  tests: [tests/test_simulateur.py, tests/js/moteur.test.js, tests/temoins/simulations.json]
 historique:
 - >-
   2026-11-24 — née hors de main (pensions des militaires, préparation du 23 novembre et
   fiches au format de la note de décision 0009) ; à intégrer après l'étape 7 de la note.
+- >-
+  2026-12-05 — le moteur sert les deux décotes (lot du 4 décembre, Q137, règle 1) : il
+  appliquait celle du II à tout militaire.
 effet: >-
-  Aucun aujourd'hui : le moteur n'applique que la décote du II. À l'intégration, au
-  scénario 1, l'officier parti entre cinquante-deux ans et sa limite sans la durée perd
-  jusqu'à vingt trimestres de décote au lieu de dix (cas B : −16,25 %), et le militaire
-  radié à la limite d'un grade d'au moins cinquante-sept ans n'en a plus (cas E : +14,3 %).
+  Au scénario 1, l'officier parti entre cinquante-deux ans et sa limite sans la durée a
+  jusqu'à vingt trimestres de décote au lieu de dix au plus : né en janvier 1969, entré à
+  vingt-deux ans, parti à cinquante-cinq, treize trimestres, 22 576 € au lieu de 26 957 €
+  (−16,25 %) ; le militaire radié à la limite d'un grade d'au moins cinquante-sept ans
+  n'en a plus : né en janvier 1966, entré à trente-quatre ans, radié à cinquante-neuf,
+  22 746 € au lieu de 19 903 € (+14,3 %). Aucun des 1 011 témoins de simulation ne bouge.

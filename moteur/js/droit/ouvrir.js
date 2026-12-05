@@ -820,7 +820,14 @@ export function droitMilitaire(moteur, periode, carriere) {
   } else {
     return null;
   }
+  // La radiation des cadres, le mois qui suit le dernier mois servi : la
+  // décote se choisit à l'âge où le militaire est « mis à la retraite » (L. 14,
+  // II), non à celui où sa pension différée entre en jouissance.
+  const dernier = carriere.dateDeService(statuts, servies);
+  const radiation = dernier === null ? null : dernier.plusMois(1);
   return {
+    categorie,
+    radiation,
     ageOuverture,
     trimestresServis: Math.round(servies * 4),
     trimestresCible: Math.round(anneesRequises * 4) + TRIMESTRES_DECOTE_MILITAIRE,

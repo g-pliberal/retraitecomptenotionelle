@@ -398,16 +398,18 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
 - **Pension militaire : la durée est servie, le grade ne l'est pas.** Les deux
   statuts militaires opposent la durée de services qui ouvre la pension —
   <!--chiffre:maximum(data/reference/legislation/duree_services_militaires.csv:annees_requises?categorie=non_officier)-->17<!--/--> ans pour un non-officier, <!--chiffre:maximum(data/reference/legislation/duree_services_militaires.csv:annees_requises?categorie=officier)-->27<!--/--> pour un officier, <!--chiffre:minimum(data/reference/legislation/duree_services_militaires.csv:annees_requises?categorie=non_officier)-->15<!--/--> et <!--chiffre:minimum(data/reference/legislation/duree_services_militaires.csv:annees_requises?categorie=officier)-->25<!--/--> avant la loi du
-  9 novembre 2010 —, l'âge de jouissance différée de l'article L. 25 et la
-  décote propre du II de l'article L. 14, plafonnée à dix trimestres. Restent
-  dehors : la LIMITE D'ÂGE DE GRADE — le modèle radie le militaire à la plus
-  haute de sa catégorie, sans connaître la sienne —, qui ouvre la pension quelle
-  que soit la durée accomplie et qui sert d'âge d'annulation de la décote au militaire
-  liquidant à <!--chiffre:illustration()-->52<!--/--> ans ou plus (L. 14 bis, 4°) — le modèle ne connaît pas le
-  grade et applique donc à tous le barème du II —, et la limite de durée de
-  services, qui l'ouvre de la même façon. Conséquence : un officier supérieur
-  radié par limite d'âge peut être déclaré non ouvert quand le droit l'ouvre, et
-  la décote d'un militaire parti très tôt est au plus de <!--chiffre:mesure(constante?de=moteur/js/droit/ouvrir.js&nom=TRIMESTRES_DECOTE_MILITAIRE&echelle=1.25)-->12,5<!--/--> %, jamais de <!--chiffre:illustration()-->25<!--/--> %.
+  9 novembre 2010 —, l'âge de jouissance différée de l'article L. 25 et les
+  deux décotes du II de l'article L. 14 : celle des civils, qui s'annule à la
+  limite d'âge du grade, au militaire dont la limite atteint <!--chiffre:illustration()-->57<!--/--> ans et qui
+  part à <!--chiffre:illustration()-->52<!--/--> ans ou plus ; aux autres, celle des militaires, plafonnée à dix
+  trimestres. Restent dehors : le GRADE — le modèle présume le sous-officier de
+  gendarmerie et l'officier des armes, <!--chiffre:illustration()-->58<!--/--> et <!--chiffre:illustration()-->59<!--/--> ans, sans connaître le
+  sien —, la radiation par limite d'âge, qui ouvre la pension quelle que soit
+  la durée accomplie, et la limite de durée de services, qui l'ouvre de la même
+  façon. Conséquence : un officier supérieur radié par limite d'âge peut être
+  déclaré non ouvert quand le droit l'ouvre, et un sergent parti à <!--chiffre:illustration()-->52<!--/--> ans
+  ou plus, dont la limite est sous le seuil, a la décote des civils au lieu de
+  celle des militaires.
 - **Les minima des exploitants agricoles, en partie.** La pension majorée de
   référence est servie depuis le 7 octobre 2026 aux pensions de non-salarié
   agricole qui prennent effet depuis 2009, au taux plein, au prorata de la

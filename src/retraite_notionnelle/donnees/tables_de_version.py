@@ -109,6 +109,25 @@ def par_parametre(fiche: dict, identifiant: str, racine: Path = RACINE_DONNEES) 
             for parametre, lignes in sorted(rangees.items())}
 
 
+def par_generation(fiche: dict, identifiant: str, racine: Path = RACINE_DONNEES) -> dict:
+    """Les tables de la version, ``table`` et ``table_du_seuil``, chacune
+    rangée sous la ``nature`` que ses lignes désignent :
+    ``{nature: [[generation, generation_fin exclue, valeur], ...]}`` ; ``{}``
+    sans table. La fiche ``decote_des_militaires`` désigne ainsi les deux âges
+    du II de L. 14 (``legislation/ages_decote_militaires_par_version.csv``)."""
+    contenu = _version(fiche, identifiant).get("contenu") or {}
+    rangees: dict[str, list] = {}
+    for cle_de_table in ("table", "table_du_seuil"):
+        table = contenu.get(cle_de_table)
+        if not table:
+            continue
+        for ligne in _lignes(table, racine):
+            rangees.setdefault(ligne["nature"], []).append(
+                [float(ligne[table["cle"]]), float(ligne[f"{table['cle']}_fin"]),
+                 float(ligne[table["valeur"]])])
+    return {nature: sorted(lignes) for nature, lignes in sorted(rangees.items())}
+
+
 def par_mois(fiche: dict, identifiant: str, racine: Path = RACINE_DONNEES,
              _vues: tuple[str, ...] = (), nom: str = "age") -> dict[int, float]:
     """La table d'une version, résolue : la valeur de chaque mois de naissance

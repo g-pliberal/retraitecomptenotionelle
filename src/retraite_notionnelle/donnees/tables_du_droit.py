@@ -863,7 +863,9 @@ class FichesDatees:
     portage lit à la date d'effet de la pension, et le talon des navigants, que
     ``talonDesNavigants`` du portage lit à la date d'effet de la pension, et
     l'attente de l'officier radié avant 1967 (loi n° 64-1339, art. 9), que
-    ``ouvrir.droitMilitaire`` lit à la même date (``ouverture_pension_militaire``).
+    ``ouvrir.droitMilitaire`` lit à la même date (``ouverture_pension_militaire``),
+    et les deux âges qui choisissent la décote du militaire (L. 14, II), que
+    ``liquider.trimestresDeDecote`` lit à la même date (``decote_des_militaires``).
     """
 
     NOMS = ("salaire_annuel_moyen", "sam_indemnites_de_maternite", "sam_annees_d_avant_1947",
@@ -918,7 +920,7 @@ class FichesDatees:
             "services_passes_unirs", "retrep_avantages_temporaires",
             "cafat_pension_de_base", "retraite_proportionnelle_msa", "crpn_talon",
             "cci_paris_departs_anticipes", "cci_paris_droit_a_pension", "cci_paris_enfants",
-            "ouverture_pension_militaire",
+            "ouverture_pension_militaire", "decote_des_militaires",
             "retraite_forfaitaire_du_conjoint_agricole", "crpn_majoration_temporaire",
             "decote_crpn", "crpn_pension_des_navigants", "crpn_ouverture_du_droit",
             "crpn_bonification_enfants", "cnavpl_points_d_accouchement",
@@ -964,6 +966,12 @@ class FichesDatees:
                         if liquidation:
                             version["parametres"]["nouvelle_liquidation"] = {
                                 cle: str(jour) for cle, jour in liquidation.items()}
+                if nom == "decote_des_militaires":
+                    # Les deux âges du II de L. 14 par génération, que
+                    # ``liquider.trimestresDeDecote`` lit à la date d'effet.
+                    for version in self._fiches[nom]["versions"]:
+                        version["parametres"]["par_generation"] = (
+                            tables_de_version.par_generation(fiche, version["id"], racine))
                 if nom in ("crpn_majoration_temporaire", "decote_crpn",
                            "crpn_pension_des_navigants", "crpn_ouverture_du_droit"):
                     # Les annuités de l'ouverture, l'âge, les annuités et la

@@ -8462,6 +8462,69 @@ def test_la_decote_du_militaire_est_celle_du_II_de_l_article_L_14(simulateur):
     ) == 0
 
 
+def _pension_militaire(simulateur, statut, generation, entree, depart):
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=generation, sexe="H", metiers=[Metier(statut, entree, 1.0)],
+        age_liquidation=depart, macro=simulateur.macro, mois_naissance=1,
+        part_primes=0.15)
+    resultat = simulateur.scenario_actuel.calculer(carriere)
+    return next(p for p in resultat.pensions_par_regime
+                if p.regime == "fonction_publique_etat")
+
+
+def test_le_militaire_a_limite_haute_parti_a_52_ans_a_la_decote_des_civils(simulateur):
+    """L. 14, II : « Les dispositions du I sont applicables aux militaires dont
+    la limite d'âge est supérieure ou égale à cinquante-sept ans lorsqu'ils
+    sont mis à la retraite à compter de l'âge de cinquante-deux ans » ; au I,
+    le plus petit des trimestres qui séparent la liquidation de « la limite
+    d'âge du grade détenu par le pensionné » (L. 14 bis, 4°, depuis 2023), et
+    de ceux qui manquent à la durée du maximum, vingt au plus ; jusqu'en 2019,
+    l'âge d'annulation est la limite diminuée des trimestres de la loi
+    n° 2003-775, article 66, III, à l'année où les conditions de L. 24 sont
+    réunies. Grade non saisi : l'officier des armes, 59 ans, et le
+    sous-officier de gendarmerie, 58 ans (fiche ``limite_age_militaires``).
+    Cas posés à la main (pensions-des-militaires, 24 novembre 2026).
+    """
+    # B. Officier né en janvier 1969, entré à 22 ans, ses 27 ans réunis en
+    # 2017 (limite moins trois trimestres, 58 ans et 3 mois), parti à 55 ans
+    # avec 152 trimestres pour 166 : treize trimestres, et non aucun.
+    b = _pension_militaire(simulateur, "militaire_officier", 1969, 22.0, 55.0)
+    assert b.montant == pytest.approx(39253.06 * 0.75 * 152 / 166 * (1 - 13 * 0.0125),
+                                      rel=1e-4)
+    # E. Officier né en janvier 1966, entré à 34 ans, radié à sa limite de
+    # 59 ans : aucune décote, et non les dix trimestres du II.
+    e = _pension_militaire(simulateur, "militaire_officier", 1966, 34.0, 59.0)
+    assert e.montant == pytest.approx(42206.36 * 0.75 * 120 / 167, rel=1e-4)
+    # D. Officier né en janvier 1971, entré à 30 ans, parti à 55 ans en 2026,
+    # son droit ouvert en 2023, après la montée en charge : seize trimestres
+    # jusqu'à 59 ans (48 manquent à la durée), 20 %, et non 12,5 %.
+    d = _pension_militaire(simulateur, "militaire_officier", 1971, 30.0, 55.0)
+    assert d.montant == pytest.approx(40926.56 * 0.75 * 120 / 168 * (1 - 16 * 0.0125),
+                                      rel=1e-4)
+    # A. Sous-officier né en janvier 1972, engagé à 20 ans, ses quinze ans
+    # réunis en 2006 (0,125 %, limite moins seize trimestres : 54 ans), parti
+    # à 53 ans avec 152 trimestres pour 156 : quatre trimestres.
+    a = _pension_militaire(simulateur, "militaire", 1972, 20.0, 53.0)
+    assert a.montant == pytest.approx(39037.22 * 0.75 * 152 / 156 * (1 - 4 * 0.00125),
+                                      rel=1e-4)
+
+
+def test_le_militaire_se_classe_a_l_age_de_sa_radiation(simulateur):
+    """« Mis à la retraite à compter de l'âge de cinquante-deux ans » (L. 14,
+    II) : l'âge de la radiation des cadres, non celui où la pension différée
+    entre en jouissance. L'officier né en janvier 1975, servi de 22 à 42 ans
+    puis salarié, liquidé à 55 ans, a été radié à 42 ans : la décote des
+    militaires, dix trimestres au plus (12,5 %), et non vingt (25 %)."""
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1975, sexe="H", mois_naissance=1, part_primes=0.15,
+        metiers=[Metier("militaire_officier", 22.0, 1.0),
+                 Metier("salarie_prive_non_cadre", 42.0, 1.0)],
+        age_liquidation=55.0, macro=simulateur.macro)
+    etat = next(p for p in simulateur.scenario_actuel.calculer(carriere).pensions_par_regime
+                if p.regime == "fonction_publique_etat")
+    assert "taux 65.625%" in etat.detail, etat.detail
+
+
 def test_le_militaire_n_a_pas_de_surcote(simulateur):
     """Le III de l'article L. 14 ne la donne qu'au « fonctionnaire civil ». Sans
     cette réserve, l'âge d'ouverture très bas d'un militaire aurait fait
@@ -8469,7 +8532,7 @@ def test_le_militaire_n_a_pas_de_surcote(simulateur):
     """
     carriere = simulateur.carriere_simple(
         annee_naissance=1990, sexe="H", affiliation="militaire",
-        age_debut=18, age_liquidation=55,
+        age_debut=18, age_liquidation=58,
     )
     resultat = simulateur.scenario_actuel.calculer(carriere)
     civile = next(pension for pension in resultat.pensions_par_regime
