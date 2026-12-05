@@ -253,6 +253,24 @@ A_L_ANNEE_D_EFFET = {
             "avant l'âge légal de sa génération : ses départs de soixante ans à "
             "cet âge traversent ces dates, que le salarié, qui attend l'âge "
             "légal, ne voit pas"))),
+    ("ircec_raap", "age"): (2014, 2015, (
+        "arrêté du 21 novembre 2013 (JORFARTI000028254004), annexe du règlement : "
+        "jusqu'au 31 décembre 2013, « Age minimum de liquidation 60 » pour toute "
+        "génération (colonne « COEFFICIENT ACTUEL ») ; depuis le 1er janvier 2014, "
+        "l'âge de L. 161-17-2. Né en 1952 ou 1953, le départ de 2013 ouvre à 60 "
+        "ans, celui de 2014 ou 2015 à l'âge légal")),
+    ("ircec_racd", "age"): (2014, 2015, (
+        "arrêté du 21 novembre 2013 (JORFARTI000028254004), annexe du règlement : "
+        "jusqu'au 31 décembre 2013, « Age minimum de liquidation 60 » pour toute "
+        "génération (colonne « COEFFICIENT ACTUEL ») ; depuis le 1er janvier 2014, "
+        "l'âge de L. 161-17-2. Né en 1952 ou 1953, le départ de 2013 ouvre à 60 "
+        "ans, celui de 2014 ou 2015 à l'âge légal")),
+    ("ircec_racl", "age"): (2014, 2015, (
+        "arrêté du 21 novembre 2013 (JORFARTI000028254004), annexe du règlement : "
+        "jusqu'au 31 décembre 2013, « Age minimum de liquidation 60 » pour toute "
+        "génération (colonne « COEFFICIENT ACTUEL ») ; depuis le 1er janvier 2014, "
+        "l'âge de L. 161-17-2. Né en 1952 ou 1953, le départ de 2013 ouvre à 60 "
+        "ans, celui de 2014 ou 2015 à l'âge légal")),
 }
 
 #: (régime, paramètre) : les années où la règle bascule aujourd'hui, et ce que

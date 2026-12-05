@@ -277,6 +277,42 @@ def test_avant_2014_l_inapte_part_sans_coefficient_a_soixante_ans(simulateur, st
     assert _coefficient(pensions[regime]) == 1.0
 
 
+# --- L'âge minimum d'avant 2014 : soixante ans --------------------------------
+#
+# L'annexe des trois règlements dans l'arrêté du 21 novembre 2013
+# (JORFARTI000028254004), colonne « COEFFICIENT ACTUEL » : « Age minimum de
+# liquidation 60 », « Age normal de liquidation 65 », quelle que soit la
+# génération ; l'âge légal de la génération n'arrive qu'avec les colonnes
+# 1953, 1954 et 1955, au 1er janvier 2014. Né en 1952, l'âge légal est de
+# 60 ans et 9 mois : la période d'avant 2014 ouvre pourtant à soixante ans.
+
+@pytest.mark.parametrize("statut,regime", [
+    ("artiste_auteur", "ircec_raap"),
+    ("auteur_dramatique", "ircec_racd"),
+    ("auteur_lyrique", "ircec_racl"),
+])
+def test_avant_2014_l_age_minimum_est_soixante_ans_pour_toute_generation(
+        simulateur, statut, regime):
+    from facade import ouvrir
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1952, sexe="H",
+        metiers=[Metier(affiliation=statut, age_debut=25.0, niveau_salaire=1.0)],
+        age_liquidation=60.0, macro=simulateur.macro,
+    )
+    periode = simulateur.catalogue[regime].a_la_date("2012-06-01")
+    assert ouvrir.age_ouverture(simulateur.scenario_actuel, periode, carriere) \
+        == pytest.approx(60.0)
+    # Depuis 2014, l'âge de L. 161-17-2 : 62 ans pour 1955.
+    apres = simulateur.catalogue[regime].a_la_date("2017-06-01")
+    carriere_1955 = Carriere.depuis_parcours(
+        annee_naissance=1955, sexe="H",
+        metiers=[Metier(affiliation=statut, age_debut=25.0, niveau_salaire=1.0)],
+        age_liquidation=62.0, macro=simulateur.macro,
+    )
+    assert ouvrir.age_ouverture(simulateur.scenario_actuel, apres, carriere_1955) \
+        == pytest.approx(62.0)
+
+
 # --- L'inapte du RACL, de 2014 à mai 2025 -------------------------------------
 #
 # Règlement du RACL, article 21, a), rédaction de l'arrêté du 21 novembre 2013

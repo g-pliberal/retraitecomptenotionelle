@@ -44,8 +44,7 @@ structure:
 liquidation:
   - du: 1962-01-01
     au: 2014-01-01
-    age_ouverture: 62
-    age_ouverture_par_generation: age_legal_par_generation
+    age_ouverture: 60
     age_taux_plein: 65
     duree_requise_trimestres: 172
     duree_requise_par_generation: duree_requise_par_generation
@@ -57,8 +56,14 @@ liquidation:
     age_sans_coefficient_de_l_inapte: 60
     textes:
       abattement_points: {id: JORFARTI000028254004, depuis: "2013-11-21"}
+      age_ouverture: {id: JORFARTI000028254004, depuis: "2013-11-21"}
     avantages_non_contributifs: [reversion]
     notes: >-
+      ÂGE MINIMUM : soixante ans, quelle que soit la génération : « Age
+      minimum de liquidation 60 » à la colonne « COEFFICIENT ACTUEL » de
+      l'annexe de l'arrêté du 21 novembre 2013 ; l'âge de L. 161-17-2 n'entre
+      qu'en 2014. La complémentaire suit pourtant sa base au moteur : l'âge
+      ne la fait pas liquider avant elle (né en 1952, rien ne bouge).
       LIQUIDATIONS ANTÉRIEURES À 2014 : le taux plein à soixante-cinq
       ans, et le « COEFFICIENT ACTUEL » de l'annexe du règlement dans
       l'arrêté du 21 novembre 2013 (JORFARTI000028254004) : 5 % par bloc
