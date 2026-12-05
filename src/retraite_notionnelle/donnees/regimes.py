@@ -637,6 +637,16 @@ class PeriodeRegime:
     #: des conditions que le modèle présume remplies. ``None`` : les seules
     #: années où le métier cotise au régime.
     exercice_compte_depuis: str | None
+    #: Les années de services sans lesquelles l'allocation n'est pas
+    #: attribuée, et l'agent n'a que le remboursement de ses cotisations :
+    #: l'IGRANTE, dix (arrêté du 17 février 1960, articles 9 et 23).
+    #: ``None`` : sans condition.
+    services_minimum_annees: int | None
+    #: Les autres régimes dont la condition compte aussi les périodes, par
+    #: familles, chacune dès un jour d'effet : ``((jour, (famille, …)), …)``.
+    #: L'IGRANTE : les institutions de l'article L. 4 dès le 15 janvier 1963,
+    #: les régimes spéciaux dès le 22 janvier 1967. Vide : les seuls services.
+    services_des_autres_regimes: tuple[tuple[str, tuple[str, ...]], ...]
     #: ``par_age_seul`` ne compte que les trimestres COTISÉS depuis l'âge de
     #: départ du décompte, et non le temps écoulé : la CAVAMAC majore depuis
     #: 2024 « pour chaque année pleine cotisée dans le présent régime ».
@@ -2705,6 +2715,14 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
     "exercice_compte_depuis": lambda p, lieu: (
         None if p.get("exercice_compte_depuis") is None
         else str(p["exercice_compte_depuis"])
+    ),
+    "services_minimum_annees": lambda p, lieu: (
+        None if p.get("services_minimum_annees") is None
+        else int(p["services_minimum_annees"])
+    ),
+    "services_des_autres_regimes": lambda p, lieu: tuple(
+        (str(autre["depuis"]), tuple(str(f) for f in autre["familles"]))
+        for autre in (p.get("services_des_autres_regimes") or ())
     ),
     "surcote_trimestres_cotises": lambda p, lieu: bool(p.get("surcote_trimestres_cotises", False)),
     "surcote_depuis_la_duree": lambda p, lieu: bool(p.get("surcote_depuis_la_duree", False)),

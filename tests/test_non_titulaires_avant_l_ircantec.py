@@ -325,6 +325,11 @@ def test_l_igrante_reprise_par_l_ircantec_n_est_pas_reportee(simulateur):
 # décembre 1970, article 25, mêmes mots). Les points sont ceux que l'article 10
 # affecte du coefficient d'anticipation.
 
+#: Dix années de services de non-titulaire avant l'IGRANTE, à 2 000 € (ses dix
+#: années de services, article 9, plus bas).
+AVANT_1960 = {a: 2_000.0 for a in range(1950, 1960)}
+
+
 def _pensions_lignes(simulateur, naissance, age, annees, niveau, statut="contractuel_public"):
     plafond = simulateur.scenario_actuel.macro.plafond_securite_sociale
     carriere = Carriere(annee_naissance=naissance, mois_naissance=1, jour_naissance=15,
@@ -338,8 +343,9 @@ def test_l_igrante_de_moins_de_500_points_est_versee_en_une_fois(simulateur):
     """Une année 1965 à 9 792 F, pension prise à soixante-trois ans : 2,5 % ×
     9 792 / 1,82 = 134,51 points, × 0,92 = 123,75 points, moins de 500. Liquidée
     le 1er avril 1966 (article 11), elle est versée au salaire de référence de
-    1965, 1,82 F : 225,22 F, soit 34,33 €."""
-    carriere = _carriere({1965: 9_792 / FRANC}, age=63.0, naissance=1903)
+    1965, 1,82 F : 225,22 F, soit 34,33 €. L'agent compte dix années de
+    services de non-titulaire avant 1960 (article 9)."""
+    carriere = _carriere({**AVANT_1960, 1965: 9_792 / FRANC}, age=63.0, naissance=1903)
     igrante = _pensions_de(simulateur, carriere)["igrante"]
     assert igrante.capital == pytest.approx(0.025 * 9_792 * 0.92 / FRANC, rel=2e-3)
     assert "salaire de référence de 1965" in igrante.detail
@@ -349,17 +355,17 @@ def test_les_deux_tranches_de_l_igrante_se_comptent_ensemble(simulateur):
     """Le non-titulaire hors IPACTE payé deux plafonds en 1966 et 1967 a moins
     de 500 points sur chaque tranche, plus de 500 en tout : l'allocation est
     servie."""
-    pensions = _pensions_lignes(simulateur, 1905, 65.0, [1966, 1967], 2.0,
+    pensions = _pensions_lignes(simulateur, 1905, 65.0, [*range(1950, 1960), 1966, 1967], 2.0,
                                 "contractuel_public_non_cadre")
     assert pensions["igrante"].capital is None
     assert pensions["igrante_tranche_2"].capital is None
 
 
 def test_les_deux_tranches_sous_500_points_en_tout_sont_versees_en_une_fois(simulateur):
-    pensions = _pensions_lignes(simulateur, 1905, 65.0, [1966], 1.5,
+    pensions = _pensions_lignes(simulateur, 1905, 65.0, [*range(1950, 1960), 1966], 1.5,
                                 "contractuel_public_non_cadre")
-    assert pensions["igrante"].capital is not None
-    assert pensions["igrante_tranche_2"].capital is not None
+    assert "versée en capital" in pensions["igrante"].detail
+    assert "versée en capital" in pensions["igrante_tranche_2"].detail
 
 
 def test_apres_1971_les_points_repris_de_l_igrante_se_comptent_avec_ceux_de_l_ircantec(
@@ -413,3 +419,92 @@ def test_l_igrante_majore_les_points_de_qui_a_eu_trois_enfants(
     celle née en 1920 : la même majoration, avant comme après 1971."""
     assert _majoration_de_l_igrante(simulateur, naissance, enfants) == pytest.approx(
         taux, rel=1e-9)
+
+
+# -- Articles 9 et 23 : dix années de services, ou le remboursement des cotisations -----
+#
+# « Ils doivent, en outre, lors de la liquidation de leurs droits et, au plus tard,
+# à soixante-cinq ans, justifier de dix années de services accomplis en qualité
+# d'agent non titulaire dans les administrations, services et établissements
+# publics de l'Etat où le régime de retraite est applicable, ou validés en
+# application des dispositions de l'article 17 ci-après » (arrêté du 17 février
+# 1960, article 9, fac-similé du JO du 1er mars 1960, p. 2061). Les services se
+# comptent sans date, ceux d'avant 1960 compris (décision du propriétaire, Q92).
+# L'arrêté du 7 janvier 1963 (JO du 13 janvier 1963) complète l'article 9 : « Pour
+# l'appréciation de la condition d'ancienneté de services visée à l'alinéa qui
+# précède, sont le cas échéant retenues les périodes prises en compte par une ou
+# plusieurs autres institutions de retraite visées à l'article L. 4 du code de la
+# sécurité sociale », en vigueur le 15 janvier 1963, un jour franc après sa
+# parution (Q121). Sans les dix ans, l'agent a droit, « au plus tôt à soixante-cinq
+# ans ou à soixante ans en cas d'inaptitude au travail [...], au remboursement de
+# l'ensemble des cotisations qu'ils ont versées à leur compte » (article 23) : la
+# part de l'agent, 1 % de son salaire sous le plafond (décret n° 59-1569, article 2 ;
+# 40 % des 2,5 % versés dès 1968). L'arrêté du 12 janvier 1967 (JO du 20 janvier
+# 1967, p. 796, en vigueur le 22) y ajoute « les périodes prises en compte au
+# regard des régimes de retraites visés aux articles 61 et 65 du décret n° 46-1378
+# du 8 juin 1946 », les régimes spéciaux, fonction publique comprise.
+
+def _igrante_de(simulateur, naissance, lignes, age=65.0):
+    carriere = Carriere(annee_naissance=naissance, mois_naissance=1, jour_naissance=15,
+                        sexe="H", age_liquidation=age,
+                        lignes=[AnneeCarriere(annee=a, revenu=r, affiliation=statut)
+                                for a, r, statut in lignes])
+    return _pensions_de(simulateur, carriere)["igrante"]
+
+
+def test_sans_dix_ans_de_services_l_igrante_rembourse_les_cotisations_de_l_agent(simulateur):
+    """Une seule année, 1965, à 9 792 F, sous le plafond ; pension demandée à
+    soixante-cinq ans, en 1970 : pas d'allocation, mais le remboursement de
+    1 % de 9 792 F, 97,92 F, soit 14,93 €."""
+    igrante = _igrante_de(simulateur, 1905, [(1965, 9_792 / FRANC, "contractuel_public")])
+    assert igrante.montant == 0.0
+    assert igrante.capital == pytest.approx(0.01 * 9_792 / FRANC, rel=1e-9)
+    assert "dix années de services" in igrante.detail
+
+
+def test_le_remboursement_compte_la_part_de_l_agent_de_1968(simulateur):
+    """1968 et 1969 à 12 000 F : l'agent verse 1 % (« 1,40 % » appelés à 2,5 %
+    sur 3,5 %, arrêté du 26 novembre 1968) : 240 F remboursés."""
+    igrante = _igrante_de(simulateur, 1905, [(1968, 12_000 / FRANC, "contractuel_public"),
+                                             (1969, 12_000 / FRANC, "contractuel_public")])
+    assert igrante.capital == pytest.approx(0.01 * 24_000 / FRANC, rel=1e-9)
+
+
+@pytest.mark.parametrize(("debut", "servie"), [(1950, True), (1951, False)])
+def test_les_services_de_non_titulaire_d_avant_1960_comptent(simulateur, debut, servie):
+    """Non-titulaire de 1950 (ou de 1951) à 1954, puis de 1960 à 1964, parti à
+    soixante ans en 1965 : dix ans de services, l'allocation ; neuf, aucune."""
+    annees = [*range(debut, 1955), *range(1960, 1965)]
+    igrante = _igrante_de(simulateur, 1905, [(a, 0.8 * simulateur.scenario_actuel.macro
+                                              .plafond_securite_sociale(a), "contractuel_public")
+                                             for a in annees], age=60.0)
+    assert (igrante.montant > 0.0) is servie
+
+
+@pytest.mark.parametrize(("naissance", "servie"), [(1902, False), (1903, True)])
+def test_les_periodes_des_autres_institutions_comptent_des_1963(simulateur, naissance, servie):
+    """Cadre du privé huit ans (l'Agirc), puis non-titulaire deux ans, parti à
+    soixante ans : en avril 1962, deux ans de services, aucune allocation ; en
+    avril 1963, après l'arrêté du 7 janvier 1963, dix ans, l'allocation."""
+    plafond = simulateur.scenario_actuel.macro.plafond_securite_sociale
+    debut = naissance + 48
+    lignes = ([(a, 1.5 * plafond(a), "salarie_prive_cadre") for a in range(debut, debut + 8)]
+              + [(a, 0.8 * plafond(a), "contractuel_public")
+                 for a in range(naissance + 58, naissance + 60)])
+    igrante = _igrante_de(simulateur, naissance, lignes, age=60.0)
+    assert (igrante.montant > 0.0) is servie
+
+
+@pytest.mark.parametrize(("naissance", "servie"), [(1906, False), (1907, True)])
+def test_les_periodes_des_regimes_speciaux_comptent_des_1967(simulateur, naissance, servie):
+    """Fonctionnaire de l'État quinze ans, pensionné du code des pensions (moins
+    longtemps, il serait rétabli à l'IGRANTE), puis non-titulaire deux ans,
+    parti à soixante ans : en 1966, deux ans de services, aucune allocation ;
+    en 1967, après l'arrêté du 12 janvier 1967, dix-sept ans, l'allocation."""
+    plafond = simulateur.scenario_actuel.macro.plafond_securite_sociale
+    lignes = ([(a, 0.8 * plafond(a), "fonctionnaire_etat")
+               for a in range(naissance + 35, naissance + 50)]
+              + [(a, 0.8 * plafond(a), "contractuel_public")
+                 for a in range(naissance + 58, naissance + 60)])
+    igrante = _igrante_de(simulateur, naissance, lignes, age=60.0)
+    assert (igrante.montant > 0.0) is servie

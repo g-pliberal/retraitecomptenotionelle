@@ -1090,6 +1090,11 @@ def _regles_des_sections(p) -> dict:
         "assurance_minimum_trimestres": p.assurance_minimum_trimestres,
         # Ce qu'elle compte : l'exercice sous convention depuis juillet 1946.
         "exercice_compte_depuis": p.exercice_compte_depuis,
+        # L'IGRANTE : dix années de services, sinon le remboursement.
+        "services_minimum_annees": p.services_minimum_annees,
+        "services_des_autres_regimes": [
+            {"depuis": depuis, "familles": list(familles)}
+            for depuis, familles in p.services_des_autres_regimes],
         # L'inapte de la CAVOM de 2016 à 2024, sans coefficient dès 62 ans.
         "age_sans_coefficient_de_l_inapte": p.age_sans_coefficient_de_l_inapte,
         # L'ancien déporté et l'ancien combattant de la CARCDSF, sans coefficient.

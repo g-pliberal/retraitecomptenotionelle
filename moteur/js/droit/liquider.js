@@ -32,6 +32,7 @@ import {
 import * as coordonner from "./coordonner.js";
 import { REGIMES_CODE_DES_PENSIONS } from "./coordonner.js";
 import * as cultes from "./cultes.js";
+import { refusFauteDeServices } from "./anciennete.js";
 import { familleDuRegime } from "./etranger.js";
 import * as invalidite from "./invalidite.js";
 import * as limiteAge from "./limite_age.js";
@@ -554,6 +555,14 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
               : "décret n° 71-542, article 7") + ")",
           fiabilite: regime.fiabilite,
         });
+        continue;
+      }
+      // LES DIX ANNÉES DE SERVICES de l'IGRANTE, sans lesquelles l'agent n'a
+      // que le remboursement de ses cotisations : `anciennete.js`.
+      const refus = refusFauteDeServices(moteur, carriere, droits, periode, code, membres,
+        regime);
+      if (refus !== null) {
+        pensions.push(refus);
         continue;
       }
       let montant = 0.0;

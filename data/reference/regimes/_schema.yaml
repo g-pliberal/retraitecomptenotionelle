@@ -1747,6 +1747,33 @@ champs_periode:
       au régime.
     defaut: null
 
+  services_minimum_annees:
+    description: >-
+      Années de services sans lesquelles l'allocation n'est pas attribuée :
+      l'agent n'a droit qu'au remboursement des cotisations qu'il a versées,
+      sa part du taux versé, sans intérêt (moteur/js/droit/anciennete.js).
+      Les services se comptent sans date, ceux d'avant la création du régime
+      compris, sur les lignes dont le statut y cotise ou y cotiserait, et
+      jusqu'à soixante-cinq ans. L'IGRANTE : « dix années de services
+      accomplis en qualité d'agent non titulaire » (arrêté du 17 février
+      1960, articles 9 et 23). Lue à la période de la date d'effet. `null` :
+      aucune condition.
+    defaut: null
+
+  services_des_autres_regimes:
+    description: >-
+      Les autres régimes dont `services_minimum_annees` compte aussi les
+      années, par familles de régimes, chacune pour la pension qui prend
+      effet depuis son jour : une liste de `{depuis, familles}`. Une année
+      compte quand une ligne y cotise à un régime de ces familles, ou que la
+      carrière y acquiert des points, services passés compris. L'IGRANTE :
+      les institutions de l'article L. 4 du code de la sécurité sociale
+      (complementaire_prive) dès le 15 janvier 1963 (arrêté du 7 janvier
+      1963) ; les régimes des articles 61 et 65 du décret n° 46-1378 (special,
+      fonction_publique) dès le 22 janvier 1967 (arrêté du 12 janvier 1967).
+      Vide : les seuls services du régime.
+    defaut: []
+
   points_gratuits:
     description: >-
       Points attribués À LA LIQUIDATION, sans cotisation, pour les années

@@ -54,6 +54,22 @@ liquidation:
     # 1967, p. 796) : la pension présumée au 1er février 1967, demandée en
     # janvier, l'est sous la règle nouvelle.
     effet_au_trimestre_civil: [1960-01-01, 1967-02-01]
+    # Arrêté du 17 février 1960, article 9 : « justifier de dix années de
+    # services accomplis en qualité d'agent non titulaire », sans date, ceux
+    # d'avant 1960 compris (décision du propriétaire, Q92) ; l'arrêté du 7
+    # janvier 1963 (JO du 13 janvier 1963, en vigueur le 15) y ajoute « les
+    # périodes prises en compte par une ou plusieurs autres institutions de
+    # retraite visées à l'article L. 4 ». Sans elles, « le remboursement de
+    # l'ensemble des cotisations qu'ils ont versées à leur compte » (article
+    # 23), au plus tôt à soixante-cinq ans. L'arrêté du 12 janvier 1967 (JO du
+    # 20 janvier 1967, p. 796, en vigueur le 22) ajoute « les périodes prises
+    # en compte au regard des régimes de retraites visés aux articles 61 et 65
+    # du décret n° 46-1378 du 8 juin 1946 » : les régimes spéciaux, fonction
+    # publique comprise (présomption sur leur liste, que le décret donne).
+    services_minimum_annees: 10
+    services_des_autres_regimes:
+      - {depuis: "1963-01-15", familles: [complementaire_prive]}
+      - {depuis: "1967-01-22", familles: [special, fonction_publique]}
     decote_par_trimestre: 0.01
     surcote_par_trimestre: null
     # Arrêté du 17 février 1960, article 21, que l'arrêté du 30 septembre 1960

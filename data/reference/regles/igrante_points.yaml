@@ -211,12 +211,16 @@ sources:
   prochaine_relecture: 2027-10-13
   a_relire:
   - >-
-    Porter les dix années de services de l'arrêté du 17 février 1960 (article 9) et le
-    remboursement des cotisations sans elles (article 23), une fois tranché ce qu'elles
-    comptent : les services de non-titulaire d'avant 1960 non validés, et, dès l'arrêté
-    du 7 janvier 1963, les périodes prises en compte par les institutions de l'article
-    L. 4 du code de la sécurité sociale (question au propriétaire, 5 décembre 2026).
-    Servis depuis le 5 décembre 2026 : l'entrée en jouissance au trimestre civil
+    Servis depuis le 5 décembre 2026 : les dix années de services (article 9), comptées
+    sans date, les services de non-titulaire d'avant 1960 compris (décision du
+    propriétaire, Q92), et, pour la pension qui prend effet depuis le 15 janvier 1963,
+    les années où la carrière acquiert des points d'une institution de l'article L. 4
+    (arrêté du 7 janvier 1963, JO du 13 janvier 1963, lu au fac-similé) ; sans elles, le
+    remboursement de la part de l'agent (article 23 ; `services_minimum_annees`,
+    igrante.yaml). Restent présumés : la demande au plus tôt à soixante-cinq ans (le
+    modèle verse le remboursement à la liquidation), la veuve et les orphelins de
+    l'alinéa 2 de l'article 23, et la cessation de tout emploi assujetti (article 9,
+    alinéa 1). Servis aussi depuis le 5 décembre 2026 : l'entrée en jouissance au trimestre civil
     jusqu'à l'arrêté du 12 janvier 1967 (article 11, igrante.yaml), la majoration pour
     enfants (article 21, igrante.yaml) et le versement unique sous 500 points des deux
     tranches ensemble (article 22, versement_unique_ircantec). La valeur du point de
