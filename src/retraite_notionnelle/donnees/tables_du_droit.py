@@ -859,6 +859,9 @@ class FichesDatees:
     (``cci_paris_departs_anticipes``, ``cci_paris_droit_a_pension``), et la
     part des bonifications de ses mères qui compte pour le titre A, que
     ``compter.titreDeLaCciParis`` lit à la même date (``cci_paris_enfants``),
+    et les conditions de la prestation transitoire de la chambre, que
+    ``liquidation.auxConditionsDeLaPrestationTransitoire`` lit à la même date
+    (``cci_paris_transfert_2006``),
     et l'avantage temporaire des maîtres du privé, que ``retrep.examiner`` du
     portage lit à la date d'effet de la pension, et le talon des navigants, que
     ``talonDesNavigants`` du portage lit à la date d'effet de la pension, et
@@ -920,7 +923,7 @@ class FichesDatees:
             "services_passes_unirs", "retrep_avantages_temporaires",
             "cafat_pension_de_base", "retraite_proportionnelle_msa", "crpn_talon",
             "cci_paris_departs_anticipes", "cci_paris_droit_a_pension", "cci_paris_enfants",
-            "ouverture_pension_militaire", "decote_des_militaires",
+            "cci_paris_transfert_2006", "ouverture_pension_militaire", "decote_des_militaires",
             "retraite_forfaitaire_du_conjoint_agricole", "crpn_majoration_temporaire",
             "decote_crpn", "crpn_pension_des_navigants", "crpn_ouverture_du_droit",
             "crpn_bonification_enfants", "cnavpl_points_d_accouchement",

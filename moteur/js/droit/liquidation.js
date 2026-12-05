@@ -288,8 +288,10 @@ export function liquider(demande, etat, contexte) {
   // LA PART DU RÉGIME FERMÉ : ce que la chambre de Paris garantit, au-delà
   // du droit commun rétabli, sur les années de son régime spécial. Elle est
   // contributive : la cascade des avantages la compte des deux côtés.
-  const ferme = prestationDuRegimeFerme(moteur, demande, etat.carriere, carriere, ouverture,
-    cible, contexte);
+  const ferme = avecLaPrestationTransitoire(moteur, prestationDuRegimeFerme(moteur, demande,
+    etat.carriere, carriere, ouverture, cible, contexte), pensions,
+  () => liquiderChaqueRegime(moteur, releve, ouverture, contexte.neutralisant("decote_surcote"),
+    cible, false, provisoire).regimes, etat.carriere, carriere);
   const partDuFerme = ferme === null ? 0.0 : ferme.montant;
 
   // CE QUI N'EST PAS DE LA RÉPARTITION EST SERVI À PART. Le RAFP et les
@@ -459,8 +461,9 @@ export function liquider(demande, etat, contexte) {
  * rétablissant ; la première, ramenée aux salaires de la dernière année du
  * régime, où la valeur du point est « celle […] connu[e] au 31/12/2005 ». Approché (fiche `cci_paris_transfert_2006`) : la prestation
  * n'est pas revalorisée du 31 décembre 2005 au départ comme le salaire moyen
- * (article 9, B), la garantie de l'annexe II (D), la prestation transitoire
- * (article 10) et les départs anticipés (article 11) ne sont pas servis, ni
+ * (article 9, B), la garantie de l'annexe II (D) et les départs anticipés
+ * (article 11) ne sont pas servis ; la prestation transitoire (article 10)
+ * s'y ajoute à part (`avecLaPrestationTransitoire`), ni
  * la bonification pour enfants. Nulle quand il n'y a rien à servir.
  */
 export function prestationDuRegimeFerme(moteur, demande, saisie, carriere, ouverture, cible,
@@ -526,4 +529,103 @@ export function prestationDuRegimeFerme(moteur, demande, saisie, carriere, ouver
     };
   }
   return null;
+}
+
+/**
+ * LA PRESTATION TRANSITOIRE de la chambre de Paris : « la pension calculée
+ * selon les règles du RSAV et versée au retraité de la CCIP qui ne bénéficie
+ * pas du taux plein au régime général […] jusqu'à la date à laquelle le
+ * bénéficiaire peut liquider sa retraite à taux plein au régime général » ;
+ * alors, « la prestation de maintien de droits […] est recalculée par la CCIP,
+ * de sorte que le total des pensions versées par la CNAV, l'ARRCO et l'AGIRC
+ * au titre de la carrière CCIP, augmenté de la prestation de maintien de
+ * droits, soit égal à la prestation transitoire » (dispositif, article 10).
+ * L'agent ne liquide pas le droit commun décoté : il touche, en tout, ce que
+ * le taux plein lui donnerait, s'il part dans les conditions de l'article
+ * 11 (`auxConditionsDeLaPrestationTransitoire`). Le modèle, qui sert un montant par an, ajoute
+ * à la prestation complémentaire ce que la décote du régime général et le
+ * coefficient de l'Arrco retirent aux régimes de droit commun où ses années
+ * ont été rétablies ; rien à l'agent au taux plein. Approché (fiche
+ * `cci_paris_transfert_2006`) : le recalcul exact du maintien, la
+ * revalorisation du régime général de 2005 au départ près, et les cotisations
+ * que la chambre paie dès cinquante-cinq ans (A) ne sont pas portés.
+ */
+function avecLaPrestationTransitoire(moteur, ferme, pensions, sansDecote, saisie, carriere) {
+  if (ferme === null || !auxConditionsDeLaPrestationTransitoire(moteur, ferme.regime, saisie,
+    carriere)) {
+    return ferme;
+  }
+  const anneeLiquidation = carriere.anneeLiquidation;
+  const extinction = moteur.catalogue.obtenir(ferme.regime).extinction;
+  const statut = REGIMES_FERMES_AU_DROIT_COMMUN.get(ferme.regime);
+  const droitCommun = new Set([
+    ...moteur.affiliations.regimes(statut, extinction - 1),
+    ...moteur.affiliations.regimes(statut, anneeLiquidation),
+  ]);
+  const montant = (liste, code) => liste.reduce(
+    (somme, p) => somme + (p.regime === code ? p.montant : 0.0), 0.0);
+  const auTauxPlein = sansDecote();
+  if (!(montant(auTauxPlein, REGIME_GENERAL) > montant(pensions, REGIME_GENERAL) + 0.005)) {
+    return ferme;
+  }
+  let transitoire = 0.0;
+  for (const code of droitCommun) {
+    transitoire += montant(auTauxPlein, code) - montant(pensions, code);
+  }
+  if (!(transitoire > 0.0)) {
+    return ferme;
+  }
+  return {
+    ...ferme, montant: ferme.montant + transitoire,
+    detail: `${ferme.detail} ; et la prestation transitoire (article 10), jusqu'au taux `
+      + `plein : le droit commun sans décote ni coefficient, moins le droit commun servi, `
+      + `${formatFixe(transitoire, 2, true)} €`,
+  };
+}
+
+/** La fiche qui porte les conditions de la prestation transitoire. */
+const FICHE_DU_TRANSFERT_CCI_PARIS = "cci_paris_transfert_2006";
+
+/**
+ * L'agent part-il « dans les conditions prévues ci-après » (dispositif,
+ * article 2) ? Article 11, E, 1 : de 2006 à 2015, à soixante ans, avec vingt
+ * ans d'ancienneté à la chambre (jusqu'en 2014 : la ligne de 2015 ne dit que
+ * l'âge et les trimestres) et les trimestres tous régimes de l'année du
+ * départ ; « 2016 : Conditions CNAV ». Approché (fiche
+ * `cci_paris_transfert_2006`) : l'ancienneté est le nombre d'années de la
+ * saisie à la chambre, sans les bonifications ni le service militaire que le
+ * RSAV y compte ; les trimestres tous régimes, ceux de la carrière ; ne sont
+ * pas portés le A (les conditions du RSAV réunies au 31 décembre 2005), les
+ * départs anticipés (D), les parents d'enfant handicapé (B), les mères de
+ * trois enfants (C) ni le E, 2, de 2016 à 2019.
+ */
+function auxConditionsDeLaPrestationTransitoire(moteur, code, saisie, carriere) {
+  const effet = dateDEffet(carriere);
+  if (effet === null) {
+    return false;
+  }
+  const conditions = moteur.fichesDatees.versionAuxDates(FICHE_DU_TRANSFERT_CCI_PARIS,
+    { "liquidation.date_effet": effet })?.parametres?.prestation_transitoire;
+  if (conditions === undefined) {
+    return false;
+  }
+  const annee = String(Number(effet.slice(0, 4)));
+  const trimestres = conditions.trimestres_tous_regimes_par_annee_de_depart[annee];
+  if (trimestres === undefined || (carriere.age_liquidation ?? 0.0) + 1e-9
+      < conditions.age_minimum || carriere.trimestresActuels + 1e-9 < trimestres) {
+    return false;
+  }
+  if (Number(annee) > conditions.anciennete_exigee_jusqu_en) {
+    return true;
+  }
+  const extinction = moteur.catalogue.obtenir(code).extinction;
+  const auRegime = (ligne) => moteur.affiliations.regimes(ligne.affiliation, ligne.annee,
+    moteur.affiliations.dateEntree(saisie, ligne.affiliation, ligne.annee)).includes(code);
+  const statuts = new Set(saisie.lignes.filter((ligne) => ligne.cotise && ligne.annee < extinction
+    && auRegime(ligne)).map((ligne) => ligne.affiliation));
+  const annees = new Set(saisie.lignes.filter((ligne) => ligne.cotise
+    && ligne.annee <= carriere.anneeLiquidation
+    && (ligne.annee < extinction ? auRegime(ligne) : statuts.has(ligne.affiliation)))
+    .map((ligne) => ligne.annee));
+  return annees.size + 1e-9 >= conditions.anciennete_a_la_chambre;
 }

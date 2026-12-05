@@ -886,6 +886,18 @@ def _meilleures(s, salaires: dict[int, float], nombre: int, plafonds=None) -> fl
     return sum(valeurs[-nombre:]) / nombre
 
 
+def _a_taux_plein(s, pensions) -> float:
+    """Le régime général et l'Arrco que l'agent aurait au taux plein : le
+    régime général au taux de 50 %, l'Arrco sans son coefficient
+    d'anticipation, aux valeurs de son départ."""
+    general = pensions["regime_general"]
+    taux = _nombre(r"taux ([\d.]+)%", general.detail) / 100
+    arrco = pensions["arrco"]
+    coefficient = (_nombre(r"coefficient d'anticipation ([\d.]+)", arrco.detail)
+                   if "anticipation" in arrco.detail else 1.0)
+    return general.montant * 0.50 / taux + arrco.montant / coefficient
+
+
 def test_l_agent_de_2006_sans_le_taux_plein_recoit_la_prestation_complementaire(s, plafonds):
     """Né en janvier 1946, à la chambre de 1971 à 2005, parti à soixante ans
     (effet au 1er février 2006) avec 140 trimestres des 156 de sa génération :
@@ -893,13 +905,91 @@ def test_l_agent_de_2006_sans_le_taux_plein_recoit_la_prestation_complementaire(
     seuls (8 411,54 € par an), et la prestation complémentaire, sans
     abattement : la pension du RSAV au 31 décembre 2005, 27 annuités d'avant
     1998 à 2 % et 8 depuis à 1,8 %, soit 68,4 % du salaire de référence, moins
-    les prestations reconstituées à taux plein."""
+    les prestations reconstituées à taux plein. Pas la prestation transitoire :
+    l'article 11, E, demande 146 trimestres en 2006 (son A, les conditions du
+    RSAV réunies au 31 décembre 2005, n'est pas porté)."""
     pensions = _pensions(s, 1946, _annees(STATUT, 1971, 2005, plafonds))
     assert round(pensions["regime_general"].montant + pensions["arrco"].montant, 2) == 8411.54
     chambre = pensions[REGIME]
     attendu = (_salaire_de_reference(chambre) * _au_31_decembre_2005(s) * (27 * 0.02 + 8 * 0.018)
                - _reconstituees_a_taux_plein(s, pensions))
     assert chambre.montant == pytest.approx(attendu, rel=1e-6)
+    assert "prestation transitoire" not in chambre.detail
+
+
+# -- la prestation transitoire (dispositif, articles 10 et 11, E) ------------------
+#
+# Article 10 : la « prestation transitoire » est « la pension calculée selon
+# les règles du RSAV et versée au retraité de la CCIP qui ne bénéficie pas du
+# taux plein au régime général […] jusqu'à la date à laquelle le bénéficiaire
+# peut liquider sa retraite à taux plein » ; alors, la prestation de maintien
+# de droits est recalculée « de sorte que le total des pensions versées par la
+# CNAV, l'ARRCO et l'AGIRC au titre de la carrière CCIP, augmenté de la
+# prestation de maintien de droits, soit égal à la prestation transitoire ».
+# Article 11, E, 1 : de 2006 à 2015, à soixante ans, avec vingt ans de chambre
+# et 146 trimestres tous régimes en 2006, deux de plus chaque année, 164 en
+# 2015 ; « 2016 : Conditions CNAV ».
+
+def _a_taux_plein(s, pensions) -> float:
+    """Le régime général et l'Arrco que l'agent aurait au taux plein : le
+    régime général au taux de 50 %, l'Arrco sans son coefficient
+    d'anticipation, aux valeurs de son départ."""
+    general = pensions["regime_general"]
+    taux = _nombre(r"taux ([\d.]+)%", general.detail) / 100
+    arrco = pensions["arrco"]
+    coefficient = (_nombre(r"coefficient d'anticipation ([\d.]+)", arrco.detail)
+                   if "anticipation" in arrco.detail else 1.0)
+    return general.montant * 0.50 / taux + arrco.montant / coefficient
+
+
+def test_l_agent_aux_conditions_de_l_article_11_recoit_la_prestation_transitoire(s, plafonds):
+    """Né en janvier 1946, à la chambre de 1969 à 2005, parti à soixante ans en
+    2006 : 37 ans de chambre et 148 trimestres, au-delà des 146 de l'article
+    11, E, en deçà des 156 du taux plein. À la prestation complémentaire, 29
+    annuités d'avant 1998 à 2 % et 8 depuis à 1,8 %, 72,4 %, moins les
+    reconstituées, s'ajoute ce que la décote et le coefficient lui retirent :
+    le régime général et l'Arrco au taux plein, moins ceux qu'il a."""
+    pensions = _pensions(s, 1946, _annees(STATUT, 1969, 2005, plafonds))
+    servis = pensions["regime_general"].montant + pensions["arrco"].montant
+    assert servis < _a_taux_plein(s, pensions)
+    chambre = pensions[REGIME]
+    maintien = (_salaire_de_reference(chambre) * _au_31_decembre_2005(s) * (29 * 0.02 + 8 * 0.018)
+                - _reconstituees_a_taux_plein(s, pensions))
+    assert chambre.montant == pytest.approx(maintien + _a_taux_plein(s, pensions) - servis,
+                                            rel=1e-6)
+    assert "prestation transitoire" in chambre.detail
+
+
+def test_la_prestation_transitoire_rend_la_pension_du_regime_special(s, plafonds):
+    """Le même agent touche donc, en tout, la pension du RSAV au 31 décembre
+    2005, 72,4 % de son salaire de référence de 2005 : à 1,5 % près, la
+    revalorisation du régime général de 2005 à son départ, que la chambre
+    déduirait au recalcul."""
+    pensions = _pensions(s, 1946, _annees(STATUT, 1969, 2005, plafonds))
+    total = sum(p.montant for p in pensions.values())
+    rsav = _salaire_de_reference(pensions[REGIME]) * _au_31_decembre_2005(s) * 0.724
+    assert total == pytest.approx(rsav, rel=1.5e-2)
+    assert total >= rsav
+
+
+def test_l_agent_de_moins_de_vingt_ans_de_chambre_n_a_pas_la_prestation_transitoire(s, plafonds):
+    """Salarié de 1968 à 1986, à la chambre de 1987 à 2005, dix-neuf ans, parti
+    à soixante ans en 2006 avec 152 trimestres, décoté : il a les trimestres
+    de l'article 11, E, pas ses vingt ans de chambre."""
+    lignes = _annees(PRIVE, 1968, 1986, plafonds) + _annees(STATUT, 1987, 2005, plafonds)
+    pensions = _pensions(s, 1946, lignes)
+    assert "50.000%" not in pensions["regime_general"].detail
+    assert "prestation transitoire" not in pensions[REGIME].detail
+
+
+def test_depuis_2016_les_conditions_sont_celles_du_regime_general(s, plafonds):
+    """« 2016 : Conditions CNAV » : né en janvier 1956, à la chambre de 1981 à
+    2017, parti à soixante-deux ans en 2018 sans le taux plein (148 trimestres),
+    n'a que la prestation complémentaire (l'article 11, E, 2, aux agents du
+    titre A, n'est pas porté)."""
+    pensions = _pensions(s, 1956, _annees(STATUT, 1981, 2017, plafonds), 62.0)
+    assert "50.000%" not in pensions["regime_general"].detail
+    assert "prestation transitoire" not in pensions[REGIME].detail
 
 
 def test_le_salaire_du_maintien_est_celui_connu_au_31_decembre_2005(s, plafonds):
@@ -918,7 +1008,9 @@ def test_le_salaire_du_maintien_est_celui_connu_au_31_decembre_2005(s, plafonds)
 
 def test_la_cascade_des_enfants_ne_compte_pas_la_prestation_deux_fois(s, plafonds):
     """Avec deux enfants, la majoration de durée se mesure comme ailleurs : le
-    total contributif reste la somme des pensions, prestation comprise."""
+    total contributif reste la somme des pensions, prestation comprise, moins
+    la majoration, et c'est celui de la même agente sans enfant — la
+    prestation transitoire, qui comble la décote, n'y entre pas deux fois."""
     carriere = _carriere_de(s, 1946, _annees(STATUT, 1971, 2005, plafonds), 60.0,
                             sexe="F", nombre_enfants=2, naissances_enfants=("1972", "1975"))
     resultat = s.scenario_actuel.calculer(carriere)
@@ -928,10 +1020,12 @@ def test_la_cascade_des_enfants_ne_compte_pas_la_prestation_deux_fois(s, plafond
     assert mda > 0
     assert resultat.total_contributif == pytest.approx(
         sum(p.montant for p in resultat.pensions_par_regime) - mda, rel=1e-9)
-    prive = _carriere_de(s, 1946, _annees(PRIVE, 1971, 2005, plafonds), 60.0,
-                         sexe="F", nombre_enfants=2, naissances_enfants=("1972", "1975"))
+    assert prestation > 0
+    # La même agente sans enfant : la majoration de durée est le seul écart, et
+    # la cascade le mesure tout entier ; le total contributif est le sien.
+    sans_enfant = _carriere_de(s, 1946, _annees(STATUT, 1971, 2005, plafonds), 60.0, sexe="F")
     assert resultat.total_contributif == pytest.approx(
-        s.scenario_actuel.calculer(prive).total_contributif + prestation, rel=1e-9)
+        s.scenario_actuel.calculer(sans_enfant).total_contributif, rel=1e-9)
 
 
 def test_l_ancien_agent_parti_avant_2006_n_a_pas_la_prestation(s, plafonds):
