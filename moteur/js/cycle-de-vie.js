@@ -215,7 +215,8 @@ import {
   chargerPrelevementsHistoriques, familleDeLaFiche, FAMILLES_INDEPENDANTES,
 } from "./prelevements-historiques.js";
 import {
-  ficheDepuisBrut, indemnitesDesLignes, profilDeLaFiche, remunerationDeLaCarriere,
+  ficheDepuisBrut, indemnitesDesLignes, partDuSalarie, profilDeLaFiche,
+  remunerationDeLaCarriere,
 } from "./remuneration.js";
 import {
   chargerBaremesImpotRevenu, croissanceMacro, Declarant, Foyer, impotAuxParametres, INDEXATIONS,
@@ -661,11 +662,13 @@ function historiqueDe(simulateur) {
 function netAnnualise(simulateur, carriere, ligne, indemnite = 0.0, imposable = false) {
   const { macro, catalogue, affiliations } = simulateur;
   // Les régimes de la date d'entrée dans le statut : l'agent de la SNCF entré
-  // avant 2020 paie le sien après la fermeture.
+  // avant 2020 paie le sien après la fermeture. Et l'âge du salarié : rien à
+  // l'UNIRS ni à l'Arrco avant 21 ans, ni à l'Arrco après 65, jusqu'en 1973 ;
+  // rien aux services passés.
   const entree = affiliations.dateEntree(carriere, ligne.affiliation, ligne.annee);
   const fiche = ficheDepuisBrut(simulateur.baremePrelevements, macro, catalogue, affiliations,
     ligne.affiliation, ligne.annee, ligne.revenuAnnualise, ligne.part_primes, indemnite,
-    entree);
+    entree, partDuSalarie(affiliations, carriere, ligne, entree));
   if (fiche === null) return null;
   const annualise = fiche.brut;
   const profil = profilDeLaFiche(affiliations, catalogue, ligne.affiliation, ligne.annee,

@@ -56,6 +56,7 @@ import { Fiabilite } from "./serie.js";
 import { REGIME_DE_MAYOTTE } from "./macro.js";
 import { FAMILLE_PAR_DEFAUT, familleDeLaFiche } from "./prelevements-historiques.js";
 import { pow } from "./libm.js";
+import { partAffiliee } from "./droit/acquerir.js";
 
 /** Heures d'un temps plein sur une année : 35 heures sur 52 semaines. */
 export const HEURES_ANNUELLES_TEMPS_PLEIN = 1820.0;
@@ -1073,7 +1074,7 @@ export class ConstructeurFiche {
  * changent pas ce qui est prélevé — seulement ce qui est porté au compte.
  */
 export function blocDroitEnVigueur(catalogue, affiliations, statut, annee,
-  partPrimes = 0, macro = null, anneeEntree = null) {
+  partPrimes = 0, macro = null, anneeEntree = null, partAffiliee = null) {
   // Un non-salarié paie tout : la fiche d'un régime partagé avec des salariés
   // — un artisan relève du régime général — porte la répartition 45/55 d'un
   // salarié, et elle ne le concerne pas. `moteur/compte.js` en tire déjà la
@@ -1091,6 +1092,12 @@ export function blocDroitEnVigueur(catalogue, affiliations, statut, annee,
   // Les régimes de la date d'entrée dans le statut, `anneeEntree`, comme le
   // compte les lit : l'agent de la SNCF recruté avant 2020 paie le sien après
   // la fermeture. Sans elle, ceux d'un nouvel entrant de l'année.
+  // La ligne d'une carrière, quand la fiche en vient (`partAffiliee`, la part
+  // de l'année que chaque période du régime fait cotiser, `partDuSalarie`) :
+  // l'UNIRS et l'Arrco n'affilient qu'à 21 ans, l'Arrco que jusqu'à 65, et
+  // ne prélèvent rien hors de là ; les services passés, rien. Elle proratise
+  // les taux et les forfaits, non les classes, les taux supplémentaires hors
+  // primes ni l'étage hors répartition, qu'aucune borne d'âge ne touche.
   const sansEmployeur = affiliations.sansEmployeur(statut);
   // Le médecin de secteur 2 paie seul, depuis 1980, ses prestations
   // complémentaires de vieillesse, dont l'assurance maladie paie les deux
@@ -1117,6 +1124,10 @@ export function blocDroitEnVigueur(catalogue, affiliations, statut, annee,
     let classes = [];
     let partDesClasses = 1;
     for (const periode of regime.deLAnnee(annee)) {
+      const affiliee = partAffiliee === null ? 1 : partAffiliee(code, periode);
+      if (affiliee === 0) {
+        continue;
+      }
       const [basse, haute] = periode.bornesAssietteEnPass();
       // Les bornes en euros, qui priment : le plafond propre du RCI de
       // l'année, les tranches que la CNBF et la CARPIMKO fixent en euros.
@@ -1159,15 +1170,15 @@ export function blocDroitEnVigueur(catalogue, affiliations, statut, annee,
         if (paieSeul) {
           forfait += periode.priseEnCharge(forfait, 0);
         }
-        forfaitSalarie += forfait * part;
-        forfaitEmployeur += forfait * (1 - part);
+        forfaitSalarie += forfait * part * affiliee;
+        forfaitEmployeur += forfait * (1 - part) * affiliee;
       }
       const traitement = periode.assiette === "hors_primes" ? 1 - partPrimes : 1;
       // L'artisan et le commerçant, au régime général depuis 2018, paient leur
       // barème propre (D. 633-3), comme le compte le leur porte.
       const [plafonneDuCotisant, deplafonneDuCotisant] =
         periode.tauxDuCotisant(sansEmployeur);
-      let taux = (plafonneDuCotisant || 0) * traitement;
+      let taux = (plafonneDuCotisant || 0) * traitement * affiliee;
       if (paieSeul) {
         taux += periode.priseEnCharge(0, taux);
       }
@@ -1194,7 +1205,7 @@ export function blocDroitEnVigueur(catalogue, affiliations, statut, annee,
       }
       // La part déplafonnée porte sur la totalité du salaire, PAR-DESSUS la
       // précédente : c'est un segment de plus, non une tranche.
-      const deplafonne = (deplafonneDuCotisant || 0) * traitement;
+      const deplafonne = (deplafonneDuCotisant || 0) * traitement * affiliee;
       if (deplafonne) {
         const partDeplafonnee = sansEmployeur
           ? 1 : periode.part_salariale_deplafonnee;
@@ -1666,10 +1677,12 @@ export function indemniteStylisee(macro, catalogue, affiliations, statut, annee,
 
 /** La fiche du droit en vigueur de `revenu`, l'indemnité ajoutée au brut. */
 function ficheAvecIndemnite(constructeur, catalogue, affiliations, statut, annee,
-  revenu, partPrimes, indemnite, plafond, smic, cadre, macro, anneeEntree = null) {
+  revenu, partPrimes, indemnite, plafond, smic, cadre, macro, anneeEntree = null,
+  partAffiliee = null) {
   const primes = partPrimesDeLaFiche(revenu, partPrimes, indemnite);
   return constructeur.fiche(annee, revenu + indemnite, plafond, smic,
-    blocDroitEnVigueur(catalogue, affiliations, statut, annee, primes, macro, anneeEntree),
+    blocDroitEnVigueur(catalogue, affiliations, statut, annee, primes, macro, anneeEntree,
+      partAffiliee),
     cadre);
 }
 
@@ -1679,10 +1692,13 @@ function ficheAvecIndemnite(constructeur, catalogue, affiliations, statut, annee
  * sans fiche de paie. `indemnite` : l'indemnité compensatrice de la CSG que la
  * carrière donne (`indemnitesDesLignes`) ; à défaut, celle que la saisie prête.
  * `anneeEntree` : l'entrée dans le statut, dont la fiche lit les régimes ; sans
- * elle, ceux d'un nouvel entrant. Jumeau de `fiche_depuis_brut`.
+ * elle, ceux d'un nouvel entrant. `partAffiliee` : la part de l'année que
+ * chaque période d'un régime fait cotiser à la ligne d'une carrière
+ * (`partDuSalarie`) ;
+ * sans elle, l'année entière, comme le fait le jumeau, `fiche_depuis_brut`.
  */
 export function ficheDepuisBrut(bareme, macro, catalogue, affiliations, statut, annee,
-  brutAnnuel, partPrimes = 0, indemnite = null, anneeEntree = null) {
+  brutAnnuel, partPrimes = 0, indemnite = null, anneeEntree = null, partAffiliee = null) {
   const codeProfil = profilDeLaFiche(affiliations, catalogue, statut, annee, anneeEntree);
   if (codeProfil === null) return null;
   const cadre = statut.includes("cadre") && !statut.includes("non_cadre");
@@ -1696,7 +1712,20 @@ export function ficheDepuisBrut(bareme, macro, catalogue, affiliations, statut, 
     familleDuStatut(affiliations, codeProfil, statut, annee, anneeEntree)), catalogue,
     affiliations, statut, annee, brutAnnuel, partPrimes, montant,
     macro.plafond_securite_sociale.valeur(annee), smicAnnuel(macro, annee), cadre, macro,
-    anneeEntree);
+    anneeEntree, partAffiliee);
+}
+
+/**
+ * La part de l'année que chaque période d'un régime fait cotiser au salarié
+ * de la ligne `ligne` de `carriere`, entré dans son statut à `entree` : rien
+ * pour un régime dont l'année n'est que services passés, validés sans
+ * cotisation (`Affiliations.servicesPasses`, comme le compte), sinon la part
+ * affiliée à son âge (`partAffiliee`, `droit/acquerir.js`). Ce que
+ * `blocDroitEnVigueur` attend.
+ */
+export function partDuSalarie(affiliations, carriere, ligne, entree) {
+  const [services] = affiliations.servicesPasses(ligne.affiliation, ligne.annee, entree);
+  return (code, periode) => (services.has(code) ? 0 : partAffiliee(periode, carriere, ligne));
 }
 
 export function smicAnnuel(macro, annee) {
@@ -1957,6 +1986,7 @@ export function remunerationDeLaCarriere(carriere, macro, catalogue, affiliation
     const smic = smicAnnuel(macro, annee);
     const blocActuel = blocDroitEnVigueur(
       catalogue, affiliations, statut, annee, primes, macro, entree,
+      partDuSalarie(affiliations, carriere, ligne, entree),
     );
     const propose = blocPropose(annee, blocActuel, 1 - primes);
     const constructeur = constructeurDe(
