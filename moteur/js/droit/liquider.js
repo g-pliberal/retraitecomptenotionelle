@@ -5267,6 +5267,29 @@ export function coefficientConvention1947(ageLiquidation) {
   return COEFFICIENTS_CONVENTION_1947.get(Math.max(55, age));
 }
 
+export const FICHE_DE_LA_REDUCTION_TABAC = "ravgdt_age_et_reduction";
+
+/**
+ * LA RÉDUCTION DE L'ALLOCATION DES GÉRANTS DE DÉBITS DE TABAC prise avant
+ * soixante-cinq ans : « une réduction sur l'allocation viagère de : 23 % »
+ * entre soixante et soixante et un ans, puis 19, 15, 11 et 6 % (arrêté du
+ * 13 novembre 1963, article 11, depuis 1987), selon l'année d'âge où le
+ * service prend effet. La version de la fiche à la date d'effet donne la
+ * table ; le coefficient est 1 au-delà de sa dernière ligne.
+ */
+export function reductionTabac(moteur, carriere, ageLiquidation) {
+  const regle = moteur.fichesDatees.regle(FICHE_DE_LA_REDUCTION_TABAC,
+    dateDEffet(carriere));
+  const table = regle?.reduction_par_age_a_la_date_d_effet?.table ?? [];
+  let reduction = 0.0;
+  for (const ligne of table) {
+    if (ageLiquidation + 1e-9 >= ligne.age && ageLiquidation < ligne.age + 1 - 1e-9) {
+      reduction = ligne.reduction;
+    }
+  }
+  return 1.0 - reduction;
+}
+
 export function abattementPoints(moteur, periode, carriere, trimestres, requis, ageLiquidation,
   anneeLiquidation, trimestresRegime = 0, handicap = false, categorie = null, durees = null,
   carriereLongue = false, code = null, provisoire = false, sansLaBase = false,
@@ -5395,6 +5418,8 @@ export function abattementPoints(moteur, periode, carriere, trimestres, requis, 
       const candidats = [parDuree, parAge].filter((c) => c !== null);
       abattement = candidats.length ? Math.max(...candidats) : 1.0;
     }
+  } else if (periode.abattement_points === "ravgdt") {
+    abattement = reductionTabac(moteur, carriere, ageLiquidation);
   } else if (periode.abattement_points === "ircec"
     || periode.abattement_points === "ircec_avant_2014"
     || periode.abattement_points === "ircec_age_seul"

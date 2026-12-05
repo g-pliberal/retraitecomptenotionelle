@@ -156,3 +156,28 @@ def test_les_points_d_un_exercice_sont_ses_remises_corrigees_sur_cent_valeurs_d_
     assert points == pytest.approx(832.14, abs=0.005)
     carriere = _carriere(simulateur, {annee: 20_000.0 for annee in VALEUR_D_ACHAT})
     assert _pension_du_regime(simulateur, carriere) == pytest.approx(points * 2.42, abs=0.01)
+
+
+# --- Le moteur : la réduction de soixante à soixante-cinq ans ---------------------
+
+@pytest.mark.rapide
+@pytest.mark.parametrize("age, reduction", [(60, 0.23), (61, 0.19), (62, 0.15), (63, 0.11),
+                                            (64, 0.06), (65, 0.0)])
+def test_l_allocation_prise_avant_soixante_cinq_ans_est_reduite_selon_l_age(
+        simulateur, age, reduction):
+    """« une réduction sur l'allocation viagère de : 23 % » entre soixante et
+    soixante et un ans, 19 %, 15 %, 11 % et 6 % entre soixante-quatre et soixante-cinq
+    (arrêté du 13 novembre 1963, article 11, rédaction de 1987, LEGIARTI000006787867,
+    que gardent celles de 1991 et de 2018). Le cas 2 du dossier : née en janvier 1963,
+    21 exercices à 20 000 € de 2005 à 2025, partie à 63 ans : 2 013,77 € réduits de
+    11 %, 1 792,26 € par an. Les autres âges, sur la même carrière née en 1963 - (age
+    - 60), pour un départ avant le 1er juillet 2026."""
+    points = sum(_remises_corrigees(20_000.0) / (100 * achat)
+                 for achat in VALEUR_D_ACHAT.values())
+    naissance = 1963 - (age - 63)
+    carriere = _carriere(simulateur, {annee: 20_000.0 for annee in VALEUR_D_ACHAT},
+                         naissance=naissance, age=float(age))
+    attendu = points * 2.42 * (1 - reduction)
+    if age == 63:
+        assert attendu == pytest.approx(1_792.26, abs=0.01)
+    assert _pension_du_regime(simulateur, carriere) == pytest.approx(attendu, abs=0.01)

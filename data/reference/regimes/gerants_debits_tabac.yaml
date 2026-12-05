@@ -37,6 +37,7 @@ structure:
   type_calcul: points
 liquidation:
   - du: 1963-01-01
+    au: 2005-01-01
     age_ouverture: 65
     age_taux_plein: 65
     duree_requise_trimestres: null
@@ -65,6 +66,31 @@ liquidation:
       TAUX : « fixé par le ministre des finances » (art. 6,
       LEGIARTI000006787848), sans chiffre dans l'index avant 1990 ; le
       taux de 2 % de 1990 est projeté en arrière.
+  - du: 2005-01-01
+    age_ouverture: 65
+    age_taux_plein: 65
+    duree_requise_trimestres: null
+    taux_plein: 1.0
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    abattement_points: ravgdt_age_et_reduction
+    textes:
+      abattement_points: {id: LEGIARTI000006787869, depuis: "2005-01-01"}
+    avantages_non_contributifs: [reversion]
+    notes: >-
+      DÈS SOIXANTE ANS RÉVOLUS, AVEC UNE RÉDUCTION DÉFINITIVE (arrêté du 13 novembre 1963,
+      article 11, rédactions de 1987, de 1991 et de 2018) : « une réduction sur l'allocation
+      viagère de : 23 % » entre soixante et soixante et un ans, 19 %, 15 %, 11 % et 6 % entre
+      soixante-quatre et soixante-cinq, selon l'année d'âge où le service prend effet
+      (`abattement_points`, fiche ravgdt_age_et_reduction). La ligne part de 2005, l'étape du
+      moteur ne touchant qu'à la période depuis 2005 ; la réduction vaut au texte depuis 1987.
+      Restent hors du modèle : la cessation des fonctions, la durée minimale de services de
+      l'inapte, l'inaptitude sans réduction, la date d'effet au trimestre civil. L'ÂGE
+      D'OUVERTURE RESTE À 65 ANS dans la ligne, bien que le texte ouvre à 60 : le modèle sert
+      déjà ce régime additionnel avant cet âge, et la fusion de la proposition prend le plus
+      grand âge d'ouverture des régimes vivants, qui est celui-ci (65 ans) ; l'écrire à 60
+      ferait passer le régime unique à 64 ans, choix laissé au propriétaire.
 cotisation:
   - du: 1963-01-01
     au: 1990-01-01

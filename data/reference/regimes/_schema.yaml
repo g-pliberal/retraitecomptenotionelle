@@ -965,7 +965,7 @@ champs_periode:
       les autres barèmes sont décrits dans la fiche à laquelle la période
       renvoie.
     renvoi: true
-    valeurs: ["decote_du_regime_de_base", "agirc_arrco", "ircantec", "ircec", "ircec_avant_2014", "ircec_age_seul", "cavom"]
+    valeurs: ["decote_du_regime_de_base", "agirc_arrco", "ircantec", "ircec", "ircec_avant_2014", "ircec_age_seul", "cavom", "ravgdt"]
     defaut: decote_du_regime_de_base
 
   bareme_anticipation:

@@ -420,7 +420,14 @@ versions:
       age_d_ouverture_anticipee: 60
       age_d_ouverture_pour_inaptitude: 60
       duree_minimale_pour_inaptitude_annees: 15
-      reduction_par_age_a_la_date_d_effet: celle de anticipation_et_six_ans_de_services
+      # celle de la version anticipation_et_six_ans_de_services, que l'article 11 garde
+      reduction_par_age_a_la_date_d_effet:
+        table:
+        - {age: 60, reduction: 0.23}
+        - {age: 61, reduction: 0.19}
+        - {age: 62, reduction: 0.15}
+        - {age: 63, reduction: 0.11}
+        - {age: 64, reduction: 0.06}
       cessation_des_fonctions_requise: true
   exemples: aucun trouvé
   exemples_cherches: Légifrance (rédactions de 1991, 1993, 1997, 2005 et 2010) ; aucun exemple
@@ -482,7 +489,14 @@ versions:
       age_d_ouverture_anticipee: 60
       age_d_ouverture_pour_inaptitude: 60
       duree_minimale_pour_inaptitude_annees: 15
-      reduction_par_age_a_la_date_d_effet: celle de anticipation_et_six_ans_de_services
+      # celle de la version anticipation_et_six_ans_de_services, que l'article 11 garde
+      reduction_par_age_a_la_date_d_effet:
+        table:
+        - {age: 60, reduction: 0.23}
+        - {age: 61, reduction: 0.19}
+        - {age: 62, reduction: 0.15}
+        - {age: 63, reduction: 0.11}
+        - {age: 64, reduction: 0.06}
       # Le décret, article 3, au-dessus de l'arrêté (sources, lectures_divergentes).
       cessation_des_fonctions_requise: true
       points_apres_liquidation: aucun
@@ -498,14 +512,17 @@ textes_sans_effet:
 - {id: LEGIARTI000037438997, article: "arrêté, art. 12", en_vigueur: 2018-09-28, motif: "procédure ; les conditions ne changent pas"}
 - {id: LEGIARTI000006787929, article: "arrêté, art. 25", en_vigueur: 1963-11-21, motif: "les gérants âgés de soixante-huit ans au moins à la mise en application du régime, nés en 1895 ou avant : hors des naissances que le modèle accepte (1900 au plus tôt)"}
 approximations:
-- version: [anticipation_et_six_ans_de_services, quelle_que_soit_la_duree, liquidation_definitive_sans_cessation]
+- version: [anticipation_et_six_ans_de_services, quelle_que_soit_la_duree]
   ecart: >-
-    Le modèle sert l'allocation avant soixante-cinq ans sans la réduction définitive : son fichier
-    de régime n'a ni décote ni barème d'anticipation (liquidation : age_ouverture 65, decote null).
+    Pour une date d'effet de 1987 à 2004, le modèle sert l'allocation avant soixante-cinq ans
+    sans la réduction définitive : sa ligne de liquidation d'avant 2005 n'a ni décote ni barème
+    d'anticipation. Depuis 2005, la réduction est servie (reductionTabac).
   effet: >-
-    mesuré le 24 novembre 2026 (sonde_du_modele.py, cas 2) : une gérante née en janvier 1963,
-    partie à soixante-trois ans après 21 exercices à 20 000 € de remises, a droit à 1 792,26 € par
-    an (2 013,77 € réduits de 11 %) ; le modèle lui sert 5 024,46 €, comme à soixante-cinq ans
+    mesuré le 24 novembre 2026 (sonde_du_modele.py, cas 2), pour une date d'effet en 2026 :
+    une gérante née en janvier 1963, partie à soixante-trois ans après 21 exercices à 20 000 €
+    de remises, a droit à 1 792,26 € par an (2 013,77 € réduits de 11 %) ; le modèle lui
+    servait 5 024,46 €, comme à soixante-cinq ans. Corrigé le 5 décembre 2026 pour les dates
+    d'effet depuis 2005 ; avant, non mesuré
 - version: [soixante_cinq_ans_et_quinze_ans_de_services, services_apres_soixante_cinq_ans, six_ans_de_services_de_1982, anticipation_et_six_ans_de_services, quelle_que_soit_la_duree, liquidation_definitive_sans_cessation]
   ecart: >-
     La date d'effet du modèle est le premier jour du mois qui suit l'âge (fiche
@@ -567,20 +584,33 @@ sources:
     date: 2026-11-24
 reformes: [ravgdt_1963, ravgdt_1990]
 code:
+  interrupteurs:
+    abattement_points: ravgdt
   javascript: >-
-    moteur/js/droit/ouvrir.js : ageOuverture ; moteur/js/droit/liquider.js : liquiderChaqueRegime
+    moteur/js/droit/liquider.js : liquiderChaqueRegime, abattementPoints, reductionTabac,
+    FICHE_DE_LA_REDUCTION_TABAC
   parametres: >-
-    regimes/gerants_debits_tabac.yaml : age_ouverture, age_taux_plein, decote_par_trimestre ;
-    contenu.parametres de chaque version : age_d_ouverture, age_d_ouverture_anticipee, age_d_ouverture_pour_inaptitude, age_limite_des_services_comptes, cessation_des_fonctions_requise, duree_minimale_annees, duree_minimale_comptee_annees, duree_minimale_pour_inaptitude_annees, points_apres_liquidation, reduction, reduction_par_age_a_la_date_d_effet
-  tests: tests/temoins/simulations.json, les carrières du statut gerant_debit_tabac ; tests/test_ravgdt.py
+    regimes/gerants_debits_tabac.yaml : age_ouverture, age_taux_plein, abattement_points ;
+    contenu.parametres de chaque version : age_d_ouverture, age_d_ouverture_anticipee,
+    age_d_ouverture_pour_inaptitude, age_limite_des_services_comptes,
+    cessation_des_fonctions_requise, duree_minimale_annees, duree_minimale_comptee_annees,
+    duree_minimale_pour_inaptitude_annees, points_apres_liquidation, reduction,
+    reduction_par_age_a_la_date_d_effet
+  tests: tests/test_ravgdt.py ; tests/temoins/simulations.json, les carrières du statut gerant_debit_tabac
   moteur: >-
-    Aujourd'hui : l'âge d'ouverture de 65 ans du fichier de régime, sans décote ni durée minimale ;
-    la date d'effet de la fiche commune date_effet_mois_suivant. À créer : reductionTabac
-    (moteur/js/droit/liquider.js), qui rend le coefficient de la version à la date d'effet, la
-    valeur ravgdt d'abattement_points au schéma (23, 19, 15, 11 ou 6 % selon l'année d'âge où
-    le service prend effet, à titre définitif), l'ouverture à soixante ans depuis 1987, la durée
-    minimale de services et la cessation des fonctions au fichier du régime (champs à créer au schéma).
+    `abattement_points: ravgdt`, sur la ligne de liquidation du fichier du régime depuis le
+    1er janvier 2005 (taux plein à soixante-cinq ; l'âge d'ouverture y reste à 65 ans, que la
+    fusion de la proposition lit, la note de la ligne dit pourquoi) : reductionTabac
+    rend 1 moins la réduction de la ligne de la table de la version à la date d'effet dont
+    l'année d'âge contient l'âge de la liquidation. Avant 2005, hors de l'étape, l'allocation
+    reste servie sans réduction. Restent à écrire : la durée minimale de services, la
+    cessation des fonctions, l'inaptitude sans réduction, et la date d'effet au trimestre
+    civil, le modèle servant au mois qui suit (fiche date_effet_mois_suivant).
 historique:
+- >-
+  2026-12-05 — le moteur lit la fiche (abattement_points: ravgdt) pour les dates d'effet depuis
+  2005 : réduction de 23 à 6 % de soixante à soixante-cinq ans. Les versions de 1991 et de
+  2018 portent la table, au lieu de renvoyer à celle de 1987.
 - >-
   2026-11-24 — écrite au format de la note 0009, sur les articles 11, 12 et 13 de l'arrêté et
   l'article 3 du décret, lus le jour même dans toutes leurs rédactions consolidées.
