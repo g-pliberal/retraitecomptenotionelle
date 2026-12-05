@@ -207598,7 +207598,7 @@ null
 },
 {
 "abattement_points":"ravgdt",
-"age_ouverture":65.0,
+"age_ouverture":60.0,
 "age_ouverture_par_generation":false,
 "age_surcote_regimes_speciaux":false,
 "age_surcote_table":null,
@@ -207654,7 +207654,7 @@ null
 },
 {
 "abattement_points":"ravgdt",
-"age_ouverture":65.0,
+"age_ouverture":60.0,
 "age_ouverture_par_generation":false,
 "age_surcote_regimes_speciaux":false,
 "age_surcote_table":null,
