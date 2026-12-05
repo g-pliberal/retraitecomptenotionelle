@@ -191,8 +191,7 @@ def test_l_annee_sous_la_moitie_du_plafond_ne_valide_aucun_trimestre():
     plafond), né en 1960, parti à 65 ans : 35 années de salariat, 140
     trimestres, et rien pour le mandat."""
     s = Simulateur()
-    metiers = [Metier("salarie_prive_non_cadre", 20.0, 1.0), Metier("elu_local", 55.0, 0.3),
-               Metier("sans_activite", 65.0, 0.0)]
+    metiers = [Metier("salarie_prive_non_cadre", 20.0, 1.0), Metier("elu_local", 55.0, 0.3)]
     carriere = Carriere.depuis_parcours(annee_naissance=1960, sexe="H", metiers=metiers,
                                         age_liquidation=65.0, macro=s.macro, mois_naissance=1)
     resultat = s.scenario_actuel.calculer(carriere)
