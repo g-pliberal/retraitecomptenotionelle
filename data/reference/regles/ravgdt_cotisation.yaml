@@ -370,7 +370,7 @@ versions:
   # le plafond de 670 800 F, non 5 800 F (884,20 €) sous les 290 000 F que LEGI garde ; 800 000 F
   # cotisent 13 416 F (2 045,26 €), 2 % de 670 800 F ; le fonds verse le double.
 - id: remise_de_l_article_570
-  statut: supposee
+  statut: lue
   textes:
   - id: LEGIARTI000006775419
     article: décret n° 63-1104 du 30 octobre 1963, art. 2, rédaction du décret n° 2005-1625
@@ -381,16 +381,21 @@ versions:
       cotisation visée au a du premier alinéa est exigible à la livraison des tabacs manufacturés
       au débitant »
     lu_le: 2026-11-24
+  - id: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000266426
+    article: décret n° 2005-1625 du 21 décembre 2005, art. 8, Journal officiel du 24 décembre 2005
+    en_vigueur: 2006-01-01
+    citation: >-
+      « Le présent décret entre en vigueur le 1er janvier 2006. »
+    lu_le: 2026-12-05
+  - id: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000017762830
+    article: "décret n° 2007-1861 du 26 décembre 2007, Journal officiel du 29 décembre 2007 (borne de fin : sans date d'application, il vaut le lendemain de sa publication, ordonnance n° 2004-164, art. 1er)"
+    en_vigueur: 2007-12-30
+    citation: >-
+      « Le point a de l'article 2 du décret n° 63-1104 du 30 octobre 1963 susvisé »
+    lu_le: 2026-12-05
   nee_de: LEGIARTI000006775419
   bornes:
     revenu.annee: [2006-01-01, 2007-12-30]
-  hypothese: >-
-    borne de début : Légifrance dit les articles 1er, 3, 4 et 6 du décret modifiés par le décret
-    n° 2005-1625 « en vigueur le 1er janvier 2006 », et LEGI date du même jour la rédaction de
-    l'article 2 ; borne de fin : le lendemain de la publication du décret n° 2007-1861 au Journal
-    officiel du 29 décembre 2007, que LEGI retient, son article lu à l'index JORF ne disant aucune
-    date d'application
-  fiabilite: haute pour la borne de début, moyenne pour la borne de fin
   contenu:
     droit: >-
       le gérant cotise 2 % de la remise de l'article 570 du code général des impôts, sans plafond :
@@ -409,7 +414,7 @@ versions:
   exemples: aucun trouvé
   exemples_cherches: Légifrance (décret consolidé au 1er juin 2006) ; aucun exemple publié
 - id: taux_par_produit
-  statut: supposee
+  statut: lue
   textes:
   - id: LEGIARTI000017841661
     article: décret n° 63-1104, art. 2, rédaction du décret n° 2007-1861 du 26 décembre 2007
@@ -435,16 +440,27 @@ versions:
       viagères des gérants de débits de tabac (RAVGDT) conformément au j du 7° de l'article L.
       131-8 du code de la sécurité sociale »
     lu_le: 2026-11-24
+  - id: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000020284206
+    article: "décret n° 2009-202 du 18 février 2009, art. 1er, Journal officiel du 20 février 2009 (sans date d'application : le lendemain de sa publication, ordonnance n° 2004-164, art. 1er)"
+    en_vigueur: 2009-02-21
+    citation: >-
+      « le taux : « 1,984 % » est remplacé par le taux : « 1,958 % »
+    lu_le: 2026-12-05
+  - id: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000021574282
+    article: décret n° 2009-1788 du 31 décembre 2009, art. 1er, Journal officiel du 1er janvier 2010
+    en_vigueur: 2010-01-01
+    citation: >-
+      « A compter du 1er janvier 2010, le décret n° 63-1104 susvisé est modifié comme suit : »
+    lu_le: 2026-12-05
+  - id: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000023335026
+    article: décret n° 2010-1750 du 30 décembre 2010, art. 1er, Journal officiel du 31 décembre 2010
+    en_vigueur: 2011-01-01
+    citation: >-
+      « A compter du 1er janvier 2011, le décret n° 63-1104 susvisé est modifié comme suit : »
+    lu_le: 2026-12-05
   nee_de: LEGIARTI000017841661
   bornes:
     revenu.annee: [2007-12-30, 2017-01-01]
-  hypothese: >-
-    les 30 décembre 2007 et 21 février 2009 sont les entrées des rédactions dans LEGI, au lendemain
-    de la publication des décrets (celui de 2007, lu à l'index JORF, ne dit aucune date
-    d'application) ; les 1er janvier 2012, 2013 et 2014 et le 13 mars 2016 sont les entrées en
-    vigueur que l'index JORF donne aux décrets n° 2011-2077, n° 2012-1506, n° 2013-1277 et
-    n° 2016-289 ; 2010 et 2011 restent des entrées dans LEGI
-  fiabilite: haute (chaque date de LEGI suit la publication du décret, ou tombe un 1er janvier)
   contenu:
     droit: >-
       deux taux, l'un pour les cigares et cigarillos (1,778 % tout du long), l'autre pour les
@@ -708,6 +724,13 @@ historique:
   LEGI ignore, un plafond égal à la dernière limite des tranches de l'article 15 : 484 000 F en
   1985, jusqu'à 719 800 F de 1996 à 2005, au lieu des 290 000 F que LEGI garde. 300 000 F de
   remises en 1995 cotisent 6 000 F, non 5 800 F ; deux_pour_cent_de_1990 passe au statut lue.
+- >-
+  2026-12-05 — les décrets n° 2005-1625, n° 2007-1861, n° 2009-202, n° 2009-1788 et n° 2010-1750
+  lus au Journal officiel sur Légifrance : 1er janvier 2006 (« entre en vigueur »), 30 décembre
+  2007 et 21 février 2009 (sans date, le lendemain de la publication), 1er janvier 2010 et 2011
+  (« A compter du ») ; les dates de LEGI tiennent, remise_de_l_article_570 et taux_par_produit
+  passent au statut lue. Restent supposées cotisation_de_1963 (le taux d'avant 1990) et
+  taux_unique (janvier et février 2023).
 effet: >-
   Les gérants de débits de tabac : la cotisation que le modèle prélève, 2 % toute la carrière, quand
   le droit plafonne les remises jusqu'en 2005 et descend à 1,555 % en 2025.

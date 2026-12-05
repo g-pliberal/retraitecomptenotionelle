@@ -55,3 +55,20 @@ def test_les_versions_se_suivent_sans_trou_ni_chevauchement(nom):
     assert bornes[-1][1] is None
     for (_, fin), (debut, _) in zip(bornes, bornes[1:]):
         assert fin == debut
+
+
+#: Les décrets du taux de 2005 à 2010, lus au Journal officiel : chacun dit
+#: sa date d'application, ou, sans elle, vaut le lendemain de sa publication.
+DECRETS_DU_TAUX = {
+    "remise_de_l_article_570": {"JORFTEXT000000266426", "JORFTEXT000017762830"},
+    "taux_par_produit": {"JORFTEXT000020284206", "JORFTEXT000021574282", "JORFTEXT000023335026"},
+}
+
+
+@pytest.mark.rapide
+@pytest.mark.parametrize("version", sorted(DECRETS_DU_TAUX))
+def test_les_taux_de_2006_a_2016_sont_lus_dans_leurs_decrets(version):
+    fiche = yaml.safe_load((REGLES / "ravgdt_cotisation.yaml").read_text(encoding="utf-8"))
+    (lue,) = [v for v in fiche["versions"] if v["id"] == version]
+    cites = {texte["id"].rsplit("/", 1)[-1] for texte in lue["textes"]}
+    assert lue["statut"] == "lue" and DECRETS_DU_TAUX[version] <= cites
