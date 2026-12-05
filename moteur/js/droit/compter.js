@@ -847,7 +847,8 @@ const FICHE_DU_TITRE_CCI_PARIS = "cci_paris_droit_a_pension";
 
 /**
  * Le titre de l'agent de la CCI de Paris pour une pension qui prend effet à
- * `effet` (AAAA-MM-JJ) : `{titreA, duree, servies, bonification}`, `null` hors
+ * `effet` (AAAA-MM-JJ) : `{titreA, duree, servies, bonification,
+ * bonificationDAge}`, `null` hors
  * d'une période qui porte la bonification de la chambre.
  *
  * Le titre A demande la durée de service de la génération (règlement de 1997,
@@ -855,7 +856,10 @@ const FICHE_DU_TITRE_CCI_PARIS = "cci_paris_droit_a_pension";
  * service de la mère réduisent d'un cinquième au plus (titre A, article 6) ;
  * la mère de trois enfants l'a aussi par la durée de son année d'effet ; les
  * autres agents relèvent du titre B, qui n'a « ni bonification ni
- * majoration » (titre B, article 3). Durées en années.
+ * majoration » (titre B, article 3). La bonification d'âge, entière, avance
+ * les soixante ans du titre A (lecture retenue, déclarée), sauf à la mère de
+ * trois enfants sans la durée des mères en service effectif (« Toutefois »).
+ * Durées en années.
  */
 /**
  * La mère d'un enfant handicapé de la CCI de Paris, à qui la modification du
@@ -912,6 +916,11 @@ export function titreDeLaCciParis(moteur, periode, carriere, effet) {
     && servies + 1e-9 >= meres;
   return {
     titreA: mere || servies + bonification + 1e-9 >= duree, duree, servies, bonification,
+    // La bonification d'âge, entière, le cinquième ne bornant que la durée ;
+    // aucune à la mère de trois enfants (ou d'un enfant handicapé) sans la
+    // durée des mères en service effectif (article 6, « Toutefois »).
+    bonificationDAge: (nes.length >= 3
+      || mereDUnEnfantHandicapeCciParis(moteur, carriere, effet)) && !mere ? 0 : trimestres / 4,
   };
 }
 

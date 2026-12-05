@@ -1302,7 +1302,11 @@ export const valeurParAnnee = compter.valeurParAnnee;
  * général, avec l'abattement des années qui lui manquent pour le titre A
  * (2 % sous un an, 4, 6, 8,5, 11 % de quatre à moins de cinq ans, puis
  * 0,25 point par année entière de plus : 11,25 % de cinq à moins de six ans,
- * 12 % de huit à moins de neuf), jusqu'à soixante-cinq ans. Le titre A s'y
+ * 12 % de huit à moins de neuf), jusqu'à soixante-cinq ans, les années
+ * manquantes comptées avec les bonifications de la mère ; avec le taux plein,
+ * à soixante ans sans abattement. Ces deux lectures, et la bonification d'âge
+ * qui avance les soixante ans du titre A pour qui quitte la chambre à cet âge
+ * ou après, sont retenues et déclarées, le texte se taisant. Le titre A s'y
  * juge à la durée de la génération (article 1er A). Les départs anticipés et
  * celui des mères ne s'ouvrent qu'à qui quitte la chambre en partant. Les trimestres tous régimes sont ceux de
  * la carrière jusqu'à l'année du départ ; l'ancienneté, les années de services
@@ -1337,10 +1341,6 @@ export function departsDuReglementCciParis(moteur, periode, carriere) {
   // au plus (titre A, article 6 ; `compter.titreDeLaCciParis`).
   const titre = compter.titreDeLaCciParis(moteur, periode, carriere, effet);
   const bonification = titre?.bonification ?? 0.0;
-  const ageTitreA = atteint(dureeTitreA === null ? null : dureeTitreA - bonification);
-  if (ageTitreA !== null && droit.age_titre_a != null) {
-    voies.push({ age: Math.max(droit.age_titre_a, ageTitreA), abattement: () => 0.0 });
-  }
   // Les départs anticipés et celui des mères supposent de quitter la chambre
   // pour partir : l'affilié parti avant n'a qu'une pension « différée jusqu'à
   // ce qu'[il] atteigne l'âge de soixante ans » (titre A, article 2). La
@@ -1352,6 +1352,18 @@ export function departsDuReglementCciParis(moteur, periode, carriere) {
   const enActivite = derniere !== null && derniere >= anneeDEffet - 1
     && jusquAuDepart.some((ligne) => ligne.annee === derniere
       && statuts.includes(ligne.affiliation));
+  const ageTitreA = atteint(dureeTitreA === null ? null : dureeTitreA - bonification);
+  // La bonification d'âge de la mère (titre A, article 6) avance les soixante
+  // ans du titre A, pour qui quitte la chambre à cet âge ou après en partant :
+  // lecture retenue, déclarée. Partie plus tôt, sa pension est différée.
+  const avancee = droit.age_titre_a == null ? null
+    : droit.age_titre_a - (titre?.bonificationDAge ?? 0.0);
+  const ageDuTitre = droit.age_titre_a == null ? null
+    : enActivite && (carriere.age_liquidation ?? 0) + 1e-9 >= avancee
+      ? avancee : droit.age_titre_a;
+  if (ageTitreA !== null && ageDuTitre !== null) {
+    voies.push({ age: Math.max(ageDuTitre, ageTitreA), abattement: () => 0.0 });
+  }
   const meres = enActivite ? departs.meres_de_trois_enfants ?? null : null;
   // Depuis la modification de 1999, la mère d'un enfant handicapé « aux
   // conditions » des mères de trois enfants.
@@ -1407,8 +1419,17 @@ export function departsDuReglementCciParis(moteur, periode, carriere) {
     const sansTauxPlein = droit.titre_b_a_60_ans_sans_taux_plein ?? null;
     const general = sansTauxPlein === null ? null
       : moteur.catalogue.obtenir("regime_general").aLaDate(effet);
-    if (general !== null && tousRegimes + 1e-9 < dureeRequise(moteur, general, carriere)[0]) {
-      const manquantes = Math.floor(dureeTitreA - servies + 1e-9);
+    const tauxPlein = general !== null
+      && tousRegimes + 1e-9 >= dureeRequise(moteur, general, carriere)[0];
+    // Qui a le taux plein du régime général, le texte n'en dit rien : lecture
+    // retenue, déclarée, à soixante ans sans abattement.
+    if (tauxPlein && sansTauxPlein.avec_le_taux_plein_sans_abattement === true) {
+      voies.push({ age: droit.age_titre_a, abattement: () => 0.0 });
+    }
+    if (general !== null && !tauxPlein) {
+      // Les années qui manquent au titre A se comptent avec les bonifications
+      // de la mère, bornées au cinquième : lecture retenue, déclarée.
+      const manquantes = Math.floor(dureeTitreA - servies - bonification + 1e-9);
       const bareme = sansTauxPlein.abattement_par_annee_manquante;
       const taux = manquantes < bareme.length ? bareme[manquantes]
         : bareme[bareme.length - 1]

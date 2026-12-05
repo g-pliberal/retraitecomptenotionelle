@@ -340,10 +340,24 @@ def test_titre_b_a_60_ans_sans_le_taux_plein_abattement_de_12_pour_cent(s, plafo
         _salaire_de_reference(pension) * (7 * 0.02 + 5 * 0.018) * 0.88, rel=1e-4)
 
 
-def test_titre_b_avec_le_taux_plein_et_sans_quinze_ans_attend_65_ans_depuis_2003(s, plafonds):
-    """Le même, salarié depuis 1963 (160 trimestres) : ni la voie de 2002, close,
-    ni celle de 1999, qui suppose le taux plein manquant ; soixante-cinq ans."""
+def test_titre_b_avec_le_taux_plein_part_a_60_ans_sans_abattement_depuis_2003(s, plafonds):
+    """Le même, salarié depuis 1963 (160 trimestres) : la voie de 2002 est
+    close, et celle de 1999 vise qui n'a pas le taux plein. Le texte ne dit rien
+    de qui l'a ; lecture retenue, déclarée : l'abattement
+    punit le taux plein manquant, celui qui l'a part à soixante ans sans
+    abattement. Effet au 1er février 2003 : 7 annuités à 2 %, 5 à 1,8 %."""
     carriere = _carriere_de(s, 1943, _cadre_puis_chambre(plafonds, (1963, 1990), (1991, 2002)), 60.0)
+    assert _ouverture_de(s, carriere) == 60.0
+    pension = _pension_de(s, carriere)
+    assert pension.montant == pytest.approx(
+        _salaire_de_reference(pension) * (7 * 0.02 + 5 * 0.018), rel=1e-4)
+
+
+def test_avant_novembre_1999_le_titre_b_avec_le_taux_plein_attend_65_ans(s, plafonds):
+    """Né en janvier 1939, salarié de 1959 à 1985 puis à la chambre de 1986 à
+    1998 (13 ans, sans les quinze de la voie de 2002) : effet au 1er février
+    1999, avant la modification de 1999 ; soixante-cinq ans."""
+    carriere = _carriere_de(s, 1939, _cadre_puis_chambre(plafonds, (1959, 1985), (1986, 1998)), 60.0)
     assert _ouverture_de(s, carriere) == 65.0
 
 
@@ -508,14 +522,15 @@ def test_la_bonification_ne_reduit_la_duree_que_d_un_cinquieme(s, plafonds):
     """Née en janvier 1942, à la chambre de 1987 à 2001 (15 ans), trois enfants
     nés en 1966, 1968 et 1970 : six années de bonification, quatre au plus pour
     le droit (le cinquième de vingt), 19 ans : titre B, sans bonification ni
-    majoration, abattu de 11,25 % pour les cinq années qui manquent ; 11
-    annuités à 2 %, 4 à 1,8 %."""
+    majoration aux annuités. Les années qui manquent au titre A se comptent
+    avec les bonifications (lecture retenue, déclarée) : une, abattue de 4 % (« De 1 an à moins de 2 ans 4,00 % ») ;
+    11 annuités à 2 %, 4 à 1,8 %."""
     carriere = _carriere_de(s, 1942, _annees(STATUT, 1987, 2001, plafonds), 60.0,
                             sexe="F", nombre_enfants=3,
                             naissances_enfants=("1966", "1968", "1970"))
     pension = _pension_de(s, carriere)
     assert pension.montant == pytest.approx(
-        _salaire_de_reference(pension) * (11 * 0.02 + 4 * 0.018) * 0.8875, rel=1e-4)
+        _salaire_de_reference(pension) * (11 * 0.02 + 4 * 0.018) * 0.96, rel=1e-4)
     assert _majoration_servie(s, carriere) == 0.0
 
 
@@ -756,3 +771,56 @@ def test_l_inapte_a_cinquante_sept_ans_n_a_pas_l_abattement(s, plafonds):
     pension = _pension_de(s, carriere)
     assert pension.montant == pytest.approx(
         _salaire_de_reference(pension) * (23 * 0.02 + 1 * 0.018), rel=1e-4)
+
+
+# -- la bonification d'âge (titre A, article 6) ----------------------------------
+#
+# « Les agents féminins bénéficient d'une bonification d'âge et de service d'une
+# année par enfant », deux par enfant élevé neuf ans. Lecture retenue, déclarée :
+# l'âge de soixante ans du titre A en est réduit d'autant, sans le cinquième, qui
+# ne borne que « la durée des services », pour qui quitte la chambre en partant,
+# l'affiliée partie avant n'ayant qu'une pension « différée jusqu'à ce qu'[elle]
+# atteigne l'âge de soixante ans » (article 2).
+
+def test_la_bonification_d_age_avance_le_titre_a(s, plafonds):
+    """Née en janvier 1945, à la chambre de 1975 à 2000 (26 ans, le titre A),
+    deux enfants nés en 1970 et 1972, élevés neuf ans : quatre années de
+    bonification ; partie à cinquante-six ans, effet au 1er février 2001, sans
+    abattement : 23 annuités d'avant 1998 et 4 de bonification à 2 %, 3 à
+    1,8 %."""
+    carriere = _carriere_de(s, 1945, _annees(STATUT, 1975, 2000, plafonds), 56.0,
+                            sexe="F", nombre_enfants=2, naissances_enfants=("1970", "1972"))
+    assert _ouverture_de(s, carriere) == 56.0
+    pension = _pension_de(s, carriere)
+    assert pension.montant == pytest.approx(
+        _salaire_de_reference(pension) * ((23 + 4) * 0.02 + 3 * 0.018), rel=1e-4)
+
+
+def test_la_bonification_d_age_ne_vaut_pas_a_l_ancienne_affiliee(s, plafonds):
+    """La même, partie de la chambre fin 1996 : pension différée à soixante
+    ans (article 2)."""
+    carriere = _carriere_de(s, 1945, _annees(STATUT, 1975, 1996, plafonds), 56.0,
+                            sexe="F", nombre_enfants=2, naissances_enfants=("1970", "1972"))
+    assert _ouverture_de(s, carriere) >= 60.0
+
+
+def test_partie_avant_l_age_avance_elle_attend_soixante_ans(s, plafonds):
+    """La même, à la chambre jusqu'en 1999, partie à cinquante-cinq ans (effet
+    au 1er février 2000), avant les cinquante-six que sa bonification ouvre :
+    soixante ans."""
+    carriere = _carriere_de(s, 1945, _annees(STATUT, 1975, 1999, plafonds), 55.0,
+                            sexe="F", nombre_enfants=2, naissances_enfants=("1970", "1972"))
+    assert _ouverture_de(s, carriere) == 60.0
+
+
+def test_la_mere_de_trois_enfants_sans_la_duree_effective_n_avance_pas(s, plafonds):
+    """Née en janvier 1949, à la chambre de 1987 à 2002 (16 ans ; la durée des
+    mères de 2003 en demande 19), trois enfants nés en 1970, 1972 et 1974 :
+    quatre années de bonification lui font le titre A (le cinquième de vingt),
+    mais « les mères de trois enfants et plus doivent toujours justifier de la
+    durée de service effectif […] pour bénéficier d'une pension immédiate »
+    (article 6) ; partie à cinquante-quatre ans, elle attend soixante ans."""
+    carriere = _carriere_de(s, 1949, _annees(STATUT, 1987, 2002, plafonds), 54.0,
+                            sexe="F", nombre_enfants=3,
+                            naissances_enfants=("1970", "1972", "1974"))
+    assert _ouverture_de(s, carriere) == 60.0
