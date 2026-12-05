@@ -1127,6 +1127,10 @@ def test_periodes_de_regime_sont_ordonnees_et_jointives(catalogue):
             precedente = ligne
 
 
+#: Les régimes que l'État sert sans retenue sur le traitement.
+SANS_RETENUE = frozenset({"cultes_alsace_moselle"})
+
+
 def test_taux_de_cotisation_plausibles(catalogue):
     """Un taux nul n'est admis que si autre chose prélève à sa place.
 
@@ -1147,10 +1151,18 @@ def test_taux_de_cotisation_plausibles(catalogue):
     elle ne donne que le prix des points des services passés, validés sans
     cotisation — les années d'avant 1958 de l'UNIRS (fiche
     ``services_passes_unirs``).
+
+    Un régime SANS RETENUE, enfin, que l'État paie de son budget : la pension
+    des ministres des cultes d'Alsace-Moselle, qu'aucun texte lu ne finance
+    par une retenue sur le traitement (fiche ``cultes_alsace_moselle_pension``,
+    ``lectures_divergentes``).
     """
     for regime in catalogue:
         for ligne in regime.cotisation:
             forfait = ligne["cotisation_forfaitaire_euros"] or 0.0
+            if regime.code in SANS_RETENUE:
+                assert ligne["taux_cotisation_retraite"] == 0.0, regime.code
+                continue
             if (ligne["taux_cotisation_retraite"] == 0.0 and regime.fermeture is not None
                     and ligne["du"] > regime.fermeture):
                 continue

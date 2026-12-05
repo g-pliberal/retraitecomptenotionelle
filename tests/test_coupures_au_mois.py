@@ -194,6 +194,10 @@ def test_les_regimes_qu_un_texte_coupe_au_jour():
                        "cafat_nouvelle_caledonie",
                        # statuts de 2011, en vigueur le 1er juillet 2011
                        "cavamac_complementaire",
+                       # arrêtés du 6 mars 1978 et du 29 mai 2001 : l'âge qui
+                       # présume l'incapacité du ministre du culte, à 65 puis
+                       # 60 ans, au 6 mars 1978 et au 25 juin 2001
+                       "cultes_alsace_moselle",
                        # article 15 des statuts récrit, en vigueur le 10 janvier 2024
                        "cavp_complementaire",
                        # arrêté du 22 mars 2017, en vigueur le 30 mars 2017

@@ -68,6 +68,11 @@ A_L_ANNEE_D_EFFET = {
     ("cps_polynesie_tranche_b", "age"): (2020, 2023, (
         "les conditions de la tranche B « sont identiques en tranche A et B "
         "depuis la réforme » (même rapport)")),
+    ("cultes_alsace_moselle", "age"): (2001, 2002, (
+        "arrêté du 29 mai 2001, à l'article 7 du règlement du 19 mars 1910, « 65 » "
+        "remplacé par « 60 » à compter du 25 juin 2001 (fiche "
+        "cultes_alsace_moselle_pension, version arrete_2001) : l'âge qui présume "
+        "l'incapacité est celui de la date d'effet, pour toute génération")),
     ("fonctionnaires_pacifique", "age"): (2025, 2028, (
         "code des pensions de retraites des fonctionnaires de Nouvelle-Calédonie, "
         "Lp. 221-1, loi du pays n° 2024-10 : la condition d'âge s'apprécie « à la "

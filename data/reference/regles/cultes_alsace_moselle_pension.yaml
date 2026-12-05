@@ -11,7 +11,7 @@ domaine: duree
 regimes: [cultes_alsace_moselle]
 etape: liquider_chaque_regime
 face: droit
-etat: pas_encore_modelisee
+etat: approchee
 lit:
 - les années entières de services valables pour la retraite, que la fiche
   cultes_alsace_moselle_services compte
@@ -841,6 +841,66 @@ historique:
   de la majoration pour enfants avant 1928 ; la version de 1909 déclare ce qu'elle
   suppose avant 1910 et entre le retour à la France et 1923 ; « sans avoir cotisé »
   quitte l'intitulé ; les cas de 2026 disent leur hypothèse d'échelon.
+approximations:
+- ecart: >-
+    l'incapacité n'est pas connue du modèle : la pension ne s'ouvre qu'à l'âge qui la
+    présume sans certificat médical, 70 ans jusqu'au 5 mars 1978, 65 ans jusqu'au
+    24 juin 2001, 60 ans depuis ; le ministre reconnu incapable plus tôt, et la pension
+    de l'incapacité venue du service avant dix années, ne sont pas servis
+  effet: non mesuré
+- ecart: >-
+    le traitement est le dernier revenu annuel que la saisie donne sous le statut, et
+    non l'indice de l'échelon de la grille du 8 octobre 2007 ; les émoluments plus
+    élevés d'un poste antérieur (statut de 1873, article 43) ne sont pas repris ; la
+    pension n'est pas arrondie au multiple de trois de l'article 41, dont la pratique en
+    euros n'est pas connue
+  effet: >-
+    nul pour qui saisit son traitement indiciaire ; l'arrondi, s'il est pratiqué,
+    ajouterait au plus 2,99 € par an (25 035 € au lieu de 25 032,35 € pour le curé de
+    quarante années)
+- ecart: >-
+    les services sont les années de la carrière sous le statut, comptées en années
+    entières, et non le temps de service de l'ordonnance du 16 mars 1910 (fiche
+    cultes_alsace_moselle_services) : les études, le service militaire et les services
+    d'avant le premier traitement de l'État n'y sont pas
+  effet: non mesuré
+- ecart: >-
+    l'âge s'apprécie, au règlement (article 7), à la demande d'agrément, et la mise à la
+    retraite veut encore le consentement du ministre et la déclaration de son autorité ;
+    le modèle lit l'âge à la date d'effet de la pension et présume le reste
+  effet: non mesuré
+- ecart: >-
+    ne sont pas servis : la pension de besoin des articles 39 et 41 de 1873, la
+    majoration pour enfants du décret du 1er juillet 1930, et rien ne coordonne avec le
+    régime général le ministre parti avant dix années, qui n'a donc aucune pension
+    (sources.a_relire) ; la pension servie est revalorisée comme toute pension que le
+    modèle sert, la pratique du bureau des cultes n'étant pas connue
+  effet: non mesuré
+- version: [decrets_de_1923_a_1934, arrete_1978]
+  ecart: >-
+    le barème de 1873 est tenu inchangé de 1930 au 25 juin 2001, faute des décrets de
+    1923 à 1934 et de l'arrêté du 6 mars 1978 (textes_a_relire)
+  effet: non mesuré
 effet: >-
   Les quelque 1 400 ministres et employés des cultes rémunérés par l'État en
-  Alsace-Moselle : le modèle n'a ni leur statut ni leur pension d'État.
+  Alsace-Moselle. Jusqu'au 4 décembre 2026, le modèle n'avait ni leur statut ni leur
+  pension d'État, et servait 0 € au curé de quarante années parti à soixante ans en
+  2026 ; il lui sert depuis 45/60 de son traitement, 25 032,35 € par an à l'indice
+  majoré 565.
+code:
+  interrupteurs:
+    bareme_de_1873: true
+  moteur: >-
+    `bareme_de_1873` (`liquider.bareme_de_1873`) : le taux de la pension tient aux
+    années entières de services, rien sous dix, 20/60 à dix, 1/60 de plus jusqu'à
+    trente, 1/120 au-delà, 45/60 au plus ; la durée ne proratise pas. Le statut
+    `ministre_culte_concordataire` route ces ministres au régime.
+  javascript: >-
+    moteur/js/droit/liquider.js : liquiderChaqueRegime, tauxDuBaremeDe1873
+  parametres: >-
+    contenu.parametres de chaque version : services_minimum_ans, taux_jusqu_a_dix_ans,
+    taux_par_annee_de_la_onzieme_a_la_trentieme, taux_par_annee_au_dela_de_trente,
+    taux_maximum, annees, age_sans_certificat_medical, arrondi, logement_ajoute_marks,
+    taux_maximum_pension_de_besoin ; regimes/cultes_alsace_moselle.yaml : age_ouverture, bareme_de_1873,
+    salaire_reference ; legislation/affiliations.yaml : affiliations.ministre_culte_concordataire
+  tests: [tests/test_cultes_alsace_moselle.py]

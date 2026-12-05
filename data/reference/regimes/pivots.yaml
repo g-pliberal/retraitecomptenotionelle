@@ -132,6 +132,12 @@ pivots:
     # retenue est celle des arrêtés de 1984 à 1988, hors de l'index.
     - {texte: "Décret n°91-408", num: "10", parametres: [duree_requise_trimestres, taux_plein]}
     - {texte: "Décret n°91-408", num: "12", parametres: [age_ouverture]}
+  cultes_alsace_moselle:
+    hors_legi: >-
+      Loi locale du 15 novembre 1909 et loi du 31 mars 1873, droit local
+      allemand que LEGI ne consolide pas : leur traduction officielle est au
+      recueil des actes administratifs du Bas-Rhin du 15 mai 2013 (décret
+      n° 2013-395), lue à la fiche cultes_alsace_moselle_pension.
   fonction_publique_etat:
     - {texte: "Code des pensions civiles et militaires de retraite", num: L13, parametres: [duree_requise_trimestres, taux_plein]}
     - {texte: "Code des pensions civiles et militaires de retraite", num: L14, parametres: [decote_par_trimestre, surcote_par_trimestre, bareme_decote]}

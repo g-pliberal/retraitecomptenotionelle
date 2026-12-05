@@ -1,7 +1,11 @@
 code: cultes_alsace_moselle
+rang: 245
 nom: >-
   Pensions des ministres des cultes rétribués par l'État en Alsace-Moselle (loi locale du 15 novembre 1909)
 famille: fonction_publique
+etage: integre
+source_id: legifrance_textes
+fiabilite: moyenne
 population: >-
   Ministres des cultes reconnus du Bas-Rhin, du Haut-Rhin et de la Moselle
   (curés, desservants, vicaires, pasteurs, rabbins) et employés des
@@ -16,14 +20,15 @@ fermeture: null
 extinction: null
 succede_a: []
 integre_dans: null
+hors_repartition: false
 inventaire:
   section: fonction_publique
   rang: 160
   gestionnaire: etat
   nom: Pensions des ministres des cultes rétribués par l'État en Alsace-Moselle
   population: Ministres des cultes reconnus d'Alsace-Moselle et employés des autorités religieuses
-  couverture: a_modeliser
-  statuts: []
+  couverture: partiel
+  statuts: [ministre_culte_concordataire]
   textes:
     - {reference: "loi locale du 15 novembre 1909 relative aux traitements et pensions des ministres des cultes rétribués par l'État et de leurs veuves et orphelins (notice JORF ; texte allemand, traduction publiée par le décret n° 2013-395)", id: JORFTEXT000000315082}
     - {reference: "arrêté du 29 mai 2001 modifiant l'arrêté du 19 mars 1910 portant règlement d'exécution de la loi locale du 15 novembre 1909 (à l'article 7, « 65 » remplacé par « 60 »)", id: JORFTEXT000000590423}
@@ -31,20 +36,83 @@ inventaire:
     - {reference: "décret n° 51-75 du 19 janvier 1951 relatif au régime de sécurité sociale des ministres des cultes en exercice en Alsace et en Lorraine (régime spécial pour la maladie, au 1er janvier 1947)", id: LEGITEXT000028855715}
     - {reference: "réponse du ministre de l'intérieur à la question écrite n° 06644 de M. Jean Louis Masson, JO Sénat du 27 juillet 2023 : la loi du 15 novembre 1909 « détermine le régime de retraite spécifique des agents des cultes statutaires d'Alsace-Moselle », inchangé par la loi du 14 avril 2023 (hors JORF)", id: null}
   manque: >-
-    Aucun statut ne route le ministre du culte concordataire : il n'est ni
-    fonctionnaire de l'État ni salarié du régime général, et sa pension
-    d'État n'est pas calculée. Ses règles sont lues au texte dans trois
-    fiches : `cultes_alsace_moselle_pension` (dix années de services et
-    l'incapacité, constatée sans médecin passé soixante ans depuis 2001 ;
-    20/60 du traitement à dix ans, 1/60 par année jusqu'à trente, 1/120
-    au-delà, 45/60 au plus ; le traitement de la grille de 2007),
-    `cultes_alsace_moselle_services` (le temps de service de l'ordonnance du
-    16 mars 1910) et `cultes_alsace_moselle_reversion` (les veuves et
-    orphelins des seuls ministres protestants et israélites : 50 % de la
-    pension du mari depuis 1928, 10 % de celle du père par orphelin depuis
-    1930). Manquent au modèle ces trois règles et la grille des cultes ; aux
-    fiches, les décrets de 1923, 1926, 1928, 1931 et 1934 et l'arrêté du
-    6 mars 1978, connus par leur seule analyse, et la pratique du bureau des
-    cultes (l'arrondi, la revalorisation, la rédaction du code des pensions
-    qu'il applique aux veuves). Manque aussi la coordination avec le régime
-    général pour qui quitte le ministère sans droit.
+    Le statut `ministre_culte_concordataire` route le ministre du culte
+    concordataire au régime, et le modèle sert sa pension d'État au barème
+    de 1873 (fiche `cultes_alsace_moselle_pension`) : dix années de
+    services, puis 20/60 du traitement, 1/60 par année jusqu'à trente,
+    1/120 au-delà, 45/60 au plus, à l'âge qui présume l'incapacité, 60 ans
+    depuis 2001. Manquent au modèle l'incapacité reconnue avant cet âge, le
+    temps de service de l'ordonnance du 16 mars 1910 (fiche
+    `cultes_alsace_moselle_services`), la grille des cultes de 2007, dont
+    le traitement saisi tient lieu, et la réversion aux veuves et orphelins
+    des ministres protestants et israélites (fiche
+    `cultes_alsace_moselle_reversion`) ; aux fiches, les décrets de 1923,
+    1926, 1928, 1931 et 1934 et l'arrêté du 6 mars 1978, connus par leur
+    seule analyse, et la pratique du bureau des cultes (l'arrondi, la
+    revalorisation, la rédaction du code des pensions qu'il applique aux
+    veuves). Manque aussi la coordination avec le régime général pour qui
+    quitte le ministère sans droit.
+structure:
+  type_calcul: annuites
+# La pension de l'État de la loi locale du 15 novembre 1909, article 10, au
+# barème de la loi du 31 mars 1873, article 41 (fiche
+# `cultes_alsace_moselle_pension`) : dix années de services, puis 20/60 du
+# traitement, 1/60 par année entière jusqu'à trente, 1/120 au-delà, 45/60 au
+# plus, atteints à quarante années. L'incapacité, que le modèle ne connaît pas,
+# est celle que l'âge présume sans certificat médical : 70 ans, 65 ans depuis
+# l'arrêté du 6 mars 1978, 60 ans depuis celui du 29 mai 2001. Le traitement
+# est le dernier, celui que la saisie donne.
+liquidation:
+  - du: 1930-01-01
+    au: 1978-03-06
+    age_ouverture: 70
+    age_taux_plein: 70
+    duree_requise_trimestres: 160
+    taux_plein: 0.75
+    bareme_de_1873: cultes_alsace_moselle_pension
+    salaire_reference: derniers_6_mois
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    avantages_non_contributifs: []
+    notes: >-
+      Version `decrets_de_1923_a_1934`, supposée : le barème
+      de 1873 est tenu inchangé faute des décrets de 1923 à 1934, que ni
+      l'index ni Légifrance ne donnent ; le décret du 9 mars 1933, lu,
+      l'atteste encore.
+  - du: 1978-03-06
+    au: 2001-06-25
+    age_ouverture: 65
+    age_taux_plein: 65
+    duree_requise_trimestres: 160
+    taux_plein: 0.75
+    bareme_de_1873: cultes_alsace_moselle_pension
+    salaire_reference: derniers_6_mois
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    avantages_non_contributifs: []
+    notes: >-
+      Version `arrete_1978`, supposée : l'arrêté du 6 mars 1978 n'est connu
+      que par l'arrêté de 2001, qui remplace son « 65 » par « 60 ».
+  - du: 2001-06-25
+    age_ouverture: 60
+    age_taux_plein: 60
+    duree_requise_trimestres: 160
+    taux_plein: 0.75
+    bareme_de_1873: cultes_alsace_moselle_pension
+    salaire_reference: derniers_6_mois
+    decote_par_trimestre: null
+    surcote_par_trimestre: null
+    avantages_non_contributifs: []
+    notes: >-
+      Versions `arrete_2001` et `decret_2007`, lues. La pratique du bureau
+      des cultes n'est pas connue : l'arrondi au multiple de trois marks de
+      l'article 41, la revalorisation des pensions servies, les émoluments
+      qui comptent ; le modèle n'arrondit pas, et revalorise la pension
+      servie comme toute pension qu'il sert.
+# Aucune retenue sur le traitement : ni la loi de 1909, ni le statut de 1873,
+# ni le décret de 2007 n'en instituent (fiche, `lectures_divergentes`).
+cotisation:
+  - du: 1930-01-01
+    assiette: hors_primes
+    taux_cotisation_retraite: 0.0
+    perimetre_taux: agent_seul

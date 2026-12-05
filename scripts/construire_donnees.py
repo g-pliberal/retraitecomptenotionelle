@@ -896,6 +896,7 @@ def _champs_du_paquet(p) -> dict:
                 "assiette_plancher": p.assiette_plancher,
                 "assiette_forfaitaire": p.assiette_forfaitaire,
                 "invalide_exonere": p.invalide_exonere,
+                "bareme_de_1873": p.bareme_de_1873,
                 "smic_du_mois": p.smic_du_mois,
                 "assiette_minimale_pass": p.assiette_minimale_pass,
                 "cotisation_par_classes": p.cotisation_par_classes,

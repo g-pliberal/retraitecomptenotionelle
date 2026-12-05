@@ -1556,6 +1556,25 @@ affiliations:
       congrégation relève de `membre_congregation` : le statut confondait les
       deux jusqu'au 23 septembre 2026, et ne routait l'Arrco à personne.
 
+  ministre_culte_concordataire:
+    libelle: Ministre d'un culte reconnu d'Alsace-Moselle, rétribué par l'État
+    famille: special
+    periodes:
+      - {debut: 1930, fin: null, regimes: [cultes_alsace_moselle]}
+    note: >-
+      Le curé, le desservant, le vicaire, le pasteur ou le rabbin des cultes
+      reconnus du Bas-Rhin, du Haut-Rhin et de la Moselle, que l'État
+      rétribue : sa pension est celle de l'État, sans cotisation, de la loi
+      locale du 15 novembre 1909 (fiche `cultes_alsace_moselle_pension`),
+      que la loi du 14 avril 2023 n'a pas touchée. Il ne relève pas du
+      régime des cultes, qui n'affilie que les ministres qu'aucun autre
+      régime obligatoire ne couvre (L. 382-15, non cité à la fiche), ni de
+      l'Ircantec, dont la base écrit que les ministres sans droit au régime
+      local n'en bénéficient pas (fiche, `sources`). Le ministre parti
+      avant dix années de services n'a ainsi rien : aucun texte lu ne le
+      rétablit au régime général (fiche, `sources.a_relire`). Le statut naît
+      le 4 décembre 2026 : jusque-là, aucun ne routait ces ministres.
+
   membre_congregation:
     libelle: Membre d'une congrégation religieuse, sans rémunération individuelle
     famille: special

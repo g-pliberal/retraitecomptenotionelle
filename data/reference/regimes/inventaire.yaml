@@ -1683,8 +1683,8 @@ inventaire:
     succede_a: []
     integre_dans: null
     gestionnaire: etat
-    couverture: a_modeliser
-    statuts: []
+    couverture: partiel
+    statuts: [ministre_culte_concordataire]
     textes:
     - {reference: "loi locale du 15 novembre 1909 relative aux traitements et pensions\
         \ des ministres des cultes rétribués par l'État et de leurs veuves et orphelins\
@@ -1704,20 +1704,19 @@ inventaire:
         \ 1909 « détermine le régime de retraite spécifique des agents des cultes statutaires\
         \ d'Alsace-Moselle », inchangé par la loi du 14 avril 2023 (hors JORF)", id: null}
     manque: >-
-      Aucun statut ne route le ministre du culte concordataire : il n'est ni fonctionnaire
-      de l'État ni salarié du régime général, et sa pension d'État n'est pas calculée.
-      Ses règles sont lues au texte dans trois fiches : `cultes_alsace_moselle_pension`
-      (dix années de services et l'incapacité, constatée sans médecin passé soixante
-      ans depuis 2001 ; 20/60 du traitement à dix ans, 1/60 par année jusqu'à trente,
-      1/120 au-delà, 45/60 au plus ; le traitement de la grille de 2007), `cultes_alsace_moselle_services`
-      (le temps de service de l'ordonnance du 16 mars 1910) et `cultes_alsace_moselle_reversion`
-      (les veuves et orphelins des seuls ministres protestants et israélites : 50 %
-      de la pension du mari depuis 1928, 10 % de celle du père par orphelin depuis 1930).
-      Manquent au modèle ces trois règles et la grille des cultes ; aux fiches, les
-      décrets de 1923, 1926, 1928, 1931 et 1934 et l'arrêté du 6 mars 1978, connus par
-      leur seule analyse, et la pratique du bureau des cultes (l'arrondi, la revalorisation,
-      la rédaction du code des pensions qu'il applique aux veuves). Manque aussi la
-      coordination avec le régime général pour qui quitte le ministère sans droit.
+      Le statut `ministre_culte_concordataire` route le ministre du culte concordataire
+      au régime, et le modèle sert sa pension d'État au barème de 1873 (fiche `cultes_alsace_moselle_pension`)
+      : dix années de services, puis 20/60 du traitement, 1/60 par année jusqu'à trente,
+      1/120 au-delà, 45/60 au plus, à l'âge qui présume l'incapacité, 60 ans depuis
+      2001. Manquent au modèle l'incapacité reconnue avant cet âge, le temps de service
+      de l'ordonnance du 16 mars 1910 (fiche `cultes_alsace_moselle_services`), la grille
+      des cultes de 2007, dont le traitement saisi tient lieu, et la réversion aux veuves
+      et orphelins des ministres protestants et israélites (fiche `cultes_alsace_moselle_reversion`)
+      ; aux fiches, les décrets de 1923, 1926, 1928, 1931 et 1934 et l'arrêté du 6 mars
+      1978, connus par leur seule analyse, et la pratique du bureau des cultes (l'arrondi,
+      la revalorisation, la rédaction du code des pensions qu'il applique aux veuves).
+      Manque aussi la coordination avec le régime général pour qui quitte le ministère
+      sans droit.
 
   - code: atc_icna
     nom: >-

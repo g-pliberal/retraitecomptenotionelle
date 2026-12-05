@@ -60,6 +60,21 @@ export const FORFAITS_REVALORISES_COMME_LES_PENSIONS = new Set([
  * (`commeLesPensions`) ; avant leur millésime, par les prix encore. La
  * revalorisation de 2020 par tranche lit la rente seule : le complément de l'Arrco et de l'Agirc n'est pas modélisé.
  */
+/**
+ * Le taux de la pension des ministres des cultes d'Alsace-Moselle : loi
+ * locale du 15 novembre 1909, article 10, qui renvoie à l'article 41 de la loi
+ * du 31 mars 1873 (fiche `cultes_alsace_moselle_pension`). « Après dix années
+ * de services », 20/60 du traitement, « 1/60 » de plus par « année accomplie »
+ * jusqu'à trente, « 1/120 » au-delà, « 45/60 » au plus ; rien avant dix.
+ */
+export function tauxDuBaremeDe1873(annees) {
+  if (annees < 10) {
+    return 0.0;
+  }
+  const soixantiemes = 20 + (Math.min(annees, 30) - 10) + Math.max(annees - 30, 0) / 2;
+  return Math.min(soixantiemes, 45) / 60;
+}
+
 export function forfaitALaLiquidation(moteur, code, periode, carriere, anneeLiquidation,
   noterFiabilite) {
   const millesime = periode.pension_forfaitaire_annee ?? anneeLiquidation;
@@ -1250,8 +1265,15 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
       }
     }
 
+    // LE BARÈME DE 1873 des ministres des cultes d'Alsace-Moselle : le taux
+    // tient aux années entières de services, et la durée ne proratise pas.
+    const anneesDe1873 = periode.bareme_de_1873 ? Math.floor(trimestresRegime / 4) : null;
+    if (anneesDe1873 !== null) {
+      taux = tauxDuBaremeDe1873(anneesDe1873);
+    }
     tauxRetenu = Math.max(tauxRetenu, taux);
-    const prorata = Math.min(trimestresRegime / proratisation, rapportMaximum);
+    const prorata = anneesDe1873 !== null
+      ? 1.0 : Math.min(trimestresRegime / proratisation, rapportMaximum);
     let montant = salaireReference * taux * prorata;
     // LE SEUIL DU FORFAIT : sous lui, rien, ou une fraction de l'AVTS. Voir
     // `sousLeSeuilDuForfait`.
@@ -1498,8 +1520,11 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
           ? `(forfait ${formatFixe(salaireAvantAbattement, 2, true)} € compté pour moitié `
             + `au-delà de ${formatFixe(plafondDuSalaire, 2, true)} €, R. 11, 3°) `
           : "")
-        + `× taux ${formatPourcentage(taux, 3)} × ${trimestresRegime}/${proratisation}`
-        + (trimestresRegime / proratisation > rapportMaximum
+        + `× taux ${formatPourcentage(taux, 3)}`
+        + (anneesDe1873 !== null
+          ? ` (barème de 1873, ${anneesDe1873} années entières de services)`
+          : ` × ${trimestresRegime}/${proratisation}`)
+        + (anneesDe1873 === null && trimestresRegime / proratisation > rapportMaximum
           ? `, taux maximum ${formatPourcentage(periode.taux_maximum_bonifie, 0)} atteint`
           : "")
         + (rameneeAuMaximum

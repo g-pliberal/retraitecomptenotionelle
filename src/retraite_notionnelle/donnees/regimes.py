@@ -952,6 +952,11 @@ class PeriodeRegime:
     #: L'invalide du régime ne cotise pas sur l'activité qu'il cumule avec sa
     #: pension (D. 635-2 depuis 2013, au RCI) : ``invalide_exonere``.
     invalide_exonere: bool = False
+    #: LE BARÈME DE L'ARTICLE 41 DE LA LOI DU 31 MARS 1873, que l'article 10
+    #: de la loi locale du 15 novembre 1909 applique aux ministres des cultes
+    #: d'Alsace-Moselle : rien sous dix années entières de services, puis
+    #: 20/60, 1/60 par année jusqu'à trente, 1/120 au-delà, 45/60 au plus.
+    bareme_de_1873: bool = False
     #: L'ÂGE DEPUIS LEQUEL L'INAPTE EST SERVI SANS COEFFICIENT, dans un régime
     #: en points, pour une pension que la période liquide : « À partir de 62
     #: ans » « En cas d'inaptitude au travail », écrivent les statuts de la
@@ -2208,6 +2213,7 @@ INTERRUPTEURS: dict[str, object] = {
     "assiette_plancher": False,
     "assiette_forfaitaire": False,
     "invalide_exonere": False,
+    "bareme_de_1873": False,
     "points_au_prorata_des_cotisations": False,
     "cotisation_par_classes": False,
     "bareme_decote": "regime_aligne",
@@ -2796,6 +2802,7 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
     "assiette_plancher": lambda p, lieu: bool(p.get("assiette_plancher", False)),
     "assiette_forfaitaire": lambda p, lieu: bool(p.get("assiette_forfaitaire", False)),
     "invalide_exonere": lambda p, lieu: bool(p.get("invalide_exonere", False)),
+    "bareme_de_1873": lambda p, lieu: bool(p.get("bareme_de_1873", False)),
     "smic_du_mois": lambda p, lieu: bool(p.get("smic_du_mois", False)),
     "assiette_minimale_pass": lambda p, lieu: (
         None if p.get("assiette_minimale_pass") is None

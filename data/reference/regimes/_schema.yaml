@@ -1469,6 +1469,19 @@ champs_periode:
               "asv_directeurs_laboratoire_valeur_de_service"]
     defaut: null
 
+  bareme_de_1873:
+    description: >-
+      La pension suit-elle le barème de l'article 41 de la loi du 31 mars 1873,
+      que l'article 10 de la loi locale du 15 novembre 1909 applique aux
+      ministres des cultes d'Alsace-Moselle ? Rien sous dix années entières de
+      services ; puis 20/60 du traitement, 1/60 par année de la onzième à la
+      trentième, 1/120 au-delà, 45/60 au plus (fiche
+      `cultes_alsace_moselle_pension`). Le taux plein et la durée requise ne
+      servent alors pas au montant.
+    renvoi: true
+    valeurs: [true]
+    defaut: false
+
   bareme_trimestre:
     description: >-
       Nom d'une table `legislation/bareme_trimestre_<nom>.csv` qui donne, par
