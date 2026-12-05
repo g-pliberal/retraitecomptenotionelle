@@ -14,7 +14,7 @@ regimes:
 - chemins_fer_secondaires
 etape: completer_tous_regimes
 face: droit
-etat: manquante
+etat: approchee
 lit:
 - les années de services effectifs valables pour la retraite, et celles en catégorie B
 - la pension calculée (fiche pension_chemins_fer_secondaires), avant les majorations
@@ -614,20 +614,6 @@ versions:
   exemples: aucun trouvé
   exemples_cherches: l'index LEGI et les pages de la CNAV, le 24 novembre 2026
 approximations:
-- version: [minimum_de_1970, minimum_de_1971, minimum_de_1972, minimum_de_1973,
-    minimum_de_1974, minimum_de_1975, minimum_de_1976, minimum_de_1977, minimum_de_1978,
-    minimum_de_1979, minimum_de_1980, minimum_de_1981, minimum_de_1982, minimum_de_1983,
-    minimum_de_janvier_1984, minimum_de_juillet_1984, minimum_de_janvier_1985,
-    minimum_de_juillet_1985, minimum_de_janvier_1986, minimum_presume_de_juillet_1986,
-    minimum_de_janvier_1987, minimum_de_juillet_1987, minimum_de_janvier_1988, minimum_de_juillet_1988,
-    minimum_de_janvier_1989, minimum_de_juillet_1989,
-    minimum_de_janvier_1990, minimum_de_juillet_1990, minimum_de_janvier_1991,
-    minimum_de_juillet_1991, minimum_de_janvier_1992, depuis_juillet_1992]
-  ecart: le modèle ne porte pas le minimum de l'article 17 bis
-  effet: >-
-    calcul posé à la main : un sédentaire parti au premier semestre 1990 avec trente ans
-    d'affiliation et un salaire moyen de 10 000 € a 30/60 x 10 000 = 5 000 € ; le
-    minimum le porte à 6 236 € (+ 25 %), sous les trois quarts du salaire (7 500 €)
 - version: [minimum_de_1970]
   ecart: >-
     le décret n° 70-126 ne réserve pas le minimum aux pensions liquidées après lui : la
@@ -667,24 +653,27 @@ sources:
       notices du décret n° 70-126 et des arrêtés de revalorisation de 1970 à 1986
     date: 2026-11-24
 effet: >-
-  Les agents à trente ans de services (vingt-cinq en catégorie B) et petits salaires :
-  le modèle ne les relève pas au minimum.
+  Les agents à trente ans de services (vingt-cinq en catégorie B) et petits salaires,
+  relevés au minimum depuis le 5 décembre 2026 : un sédentaire parti en février 1980
+  après trente années d'affiliation, salaire moyen 5 720 €, passe de 2 860 € à
+  3 240,76 € (21 258 F).
 code:
   moteur: >-
-    la règle manque ; la proposition du 24 novembre 2026 l'inscrit dans les avantages de
-    la ligne de 1970 du fichier du régime (avantages_non_contributifs), comme
-    minimum_pension_sncf, et la table de ses montants,
-    propositions/minimum_pension_chemins_fer_secondaires.csv, refaite le 29 novembre
-    2026, entre à legislation/ à l'image de minimum_pension_sncf.csv
+    depuis le 5 décembre 2026, liquider.js lit la version de la date d'effet quand la
+    ligne de 1970 du fichier du régime nomme l'avantage (avantages_non_contributifs) :
+    la pension qui rémunère trente années d'affiliation, ou vingt-cinq avec les quinze
+    ans de la catégorie active du régime, est portée à la somme, dans la limite des
+    trois quarts du salaire moyen, après l'écrêtement. tables_du_droit.py reconduit les
+    conditions du décret n° 70-126 aux versions qui n'écrivent que la somme, et sert
+    la somme présumée de 1986 comme somme
   javascript: >-
-    moteur/js/droit/liquider.js : minimumDePensionOuvert ;
-    moteur/js/droit/completer.js : completer, FICHES
+    moteur/js/droit/liquider.js : liquiderChaqueRegime, ecreteeEtRelevee
   parametres: >-
     contenu.parametres de chaque version : montant_francs, services_requis_annees,
     services_classes_requis_annees, majorations_enfants_comprises, borne,
     montant_francs_presume ; regimes/chemins_fer_secondaires.yaml :
     avantages_non_contributifs
-  tests: [tests/test_simulateur.py, tests/js/moteur.test.js]
+  tests: [tests/test_chemins_fer_secondaires.py]
 historique:
 - >-
   2026-11-24 — la fiche naît, proposée hors du dépôt avec le fichier du régime :
@@ -704,3 +693,6 @@ historique:
 - >-
   2026-11-29 — l'arrêté du 29 décembre 1988 lu au Journal officiel du 31 décembre 1988 :
   les 39 572 et 40 047 F de 1989, que la fiche reconstituait au franc près, sont lus.
+- >-
+  2026-12-05 — le moteur sert le minimum (deuxième lot de l'intégration du régime) :
+  la fiche passe de « manquante » à « approchée ».

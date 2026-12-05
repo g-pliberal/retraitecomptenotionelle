@@ -162,3 +162,118 @@ def test_un_semestre_d_ecretement_suit_le_precedent_par_le_coefficient_des_pensi
               for l in _table("ecretement_pension_chemins_fer_secondaires.csv") if l["seuil_1"]}
     assert round(lignes["1990-01-01"] * 1.013) == lignes["1990-07-01"]
     assert round(lignes["1992-01-01"] * 1.018) == lignes["1992-07-01"]
+
+
+# Le deuxième lot : l'écrêtement de l'article 13 et le minimum de l'article 17 bis.
+
+def _ecretee(pension, seuils):
+    """Article 13, 4° (1943) puis 5° : la part de la pension entre le premier et
+    le deuxième seuil réduite de moitié, entre le deuxième et le troisième des
+    deux tiers, entre le troisième et le quatrième des trois quarts ; au-delà
+    du quatrième, rien. Calcul posé dans l'unité des seuils."""
+    s1, s2, s3, s4 = seuils
+    if pension <= s1:
+        return pension
+    return (s1 + (min(pension, s2) - s1) / 2 + max(0.0, min(pension, s3) - s2) / 3
+            + max(0.0, min(pension, s4) - s3) / 4)
+
+
+def test_la_pension_de_1980_est_ecretee_aux_seuils_de_l_arrete(simulateur):
+    """Article 13 et arrêté du 5 mai 1980, article 4 : seuils de 104 271,
+    139 031, 190 768 et 261 105 F pour les pensions qui prennent effet en 1980.
+    Sédentaire du 1er janvier 1935 au 31 décembre 1979, né le 15 janvier 1920,
+    payé 40 000 € de 1977 à 1979 : salaire moyen 40 000 × (1,302 + 1,130 + 1) / 3
+    = 45 760 € ; 44 années d'affiliation, 44/60 × 45 760 = 33 557,33 €
+    (220 121,68 F), sous les trois quarts. Écrêtée : 104 271 + 34 760 / 2
+    + 51 737 / 3 + (220 121,68 − 190 768) / 4 = 146 235,09 F, soit 22 293,40 €.
+    Rouge avant le deuxième lot : la pension n'était pas écrêtée."""
+    carriere = _carriere(SEDENTAIRE, 1920, 1935, 1979,
+                         {1977: 40_000.0, 1978: 40_000.0, 1979: 40_000.0}, 60.0)
+    calculee = 44 / 60 * 40_000.0 * (1.302 + 1.130 + 1.0) / 3 * F
+    attendu = _ecretee(calculee, (104_271, 139_031, 190_768, 261_105)) / F
+    assert attendu == pytest.approx(22_293.40, abs=0.01)
+    assert _pension(simulateur, carriere).montant == pytest.approx(attendu, abs=0.01)
+
+
+def test_avant_1960_les_seuils_sont_en_anciens_francs(simulateur):
+    """Décret n° 57-1174, article 1er : seuils de 900 000, 1 200 000,
+    1 650 000 et 2 250 000 F (anciens francs, cent pour un nouveau franc) pour
+    les pensions qui prennent effet en 1957 ; coefficients de l'arrêté du
+    22 octobre 1957, article 1er : 1,22 pour 1954,
+    1,11 pour 1955, 1 pour 1956. Agent actif du 1er janvier 1930 au
+    31 décembre 1956, né le 15 janvier 1902, parti à cinquante-cinq ans :
+    26 années d'affiliation, salaire moyen 3 000 × 3,33 / 3 = 3 330 €, pension
+    26/50 × 3 330 = 1 731,60 € (1 135 855,14 F anciens). Écrêtée : 900 000
+    + 235 855,14 / 2 = 1 017 927,57 F anciens, soit 1 551,82 €."""
+    carriere = _carriere(ACTIF, 1902, 1930, 1956,
+                         {1954: 3_000.0, 1955: 3_000.0, 1956: 3_000.0}, 55.0)
+    calculee = 26 / 50 * 3_000.0 * (1.22 + 1.11 + 1.0) / 3 * F * 100
+    attendu = _ecretee(calculee, (900_000, 1_200_000, 1_650_000, 2_250_000)) / F / 100
+    assert attendu == pytest.approx(1_551.82, abs=0.01)
+    assert _pension(simulateur, carriere).montant == pytest.approx(attendu, abs=0.01)
+
+
+def test_le_minimum_de_l_article_17_bis_releve_la_pension_de_trente_ans(simulateur):
+    """Article 17 bis (décret n° 70-126) : la pension qui rémunère trente années
+    de services « ne peut être inférieure à » la somme de l'arrêté de révision,
+    21 258 F pour 1980 (arrêté du 5 mai 1980, article 5), « sous réserve de
+    l'article 13-4° », les trois quarts du salaire moyen. Sédentaire du
+    1er janvier 1949 au 31 décembre 1979, né le 15 janvier 1920 : 30 années
+    d'affiliation, salaire moyen 5 000 × (1,302 + 1,130 + 1) / 3 = 5 720 €,
+    pension 30/60 × 5 720 = 2 860 € (18 760,37 F), portée à 21 258 F = 3 240,76 €,
+    sous les trois quarts (4 290 €). Rouge avant le deuxième lot."""
+    carriere = _carriere(SEDENTAIRE, 1920, 1949, 1979,
+                         {1977: 5_000.0, 1978: 5_000.0, 1979: 5_000.0}, 60.0)
+    assert _pension(simulateur, carriere).montant == pytest.approx(21_258 / F, abs=0.01)
+
+
+def test_le_minimum_ne_passe_pas_les_trois_quarts_du_salaire_moyen(simulateur):
+    """Le même agent payé 2 000 € de 1977 à 1979 : salaire moyen
+    2 000 × 3,432 / 3 = 2 288 €, pension 30/60 × 2 288 = 1 144 € ; le minimum,
+    3 240,76 €, passe les trois quarts du salaire moyen, 1 716 €, qui bornent
+    la pension relevée."""
+    carriere = _carriere(SEDENTAIRE, 1920, 1949, 1979,
+                         {1977: 2_000.0, 1978: 2_000.0, 1979: 2_000.0}, 60.0)
+    assert _pension(simulateur, carriere).montant == pytest.approx(
+        0.75 * 2_000.0 * (1.302 + 1.130 + 1.0) / 3, abs=0.01)
+
+
+def test_le_minimum_demande_trente_ans_de_services(simulateur):
+    """Vingt-neuf années d'affiliation (agent du 1er janvier 1950 au 31 décembre
+    1979) : pas de minimum ; la pension proportionnelle reste à
+    29/60 × 5 720 = 2 764,67 €."""
+    carriere = _carriere(SEDENTAIRE, 1920, 1950, 1979,
+                         {1977: 5_000.0, 1978: 5_000.0, 1979: 5_000.0}, 60.0)
+    assert _pension(simulateur, carriere).montant == pytest.approx(
+        29 / 60 * 5_000.0 * (1.302 + 1.130 + 1.0) / 3, abs=0.01)
+
+
+def test_le_minimum_de_l_actif_demande_vingt_cinq_ans_dont_quinze_actifs(simulateur):
+    """Article 17 bis : « vingt-cinq années au moins si le titulaire a accompli
+    au moins quinze années de services dans un emploi de la catégorie B ».
+    Agent actif du 1er janvier 1954 au 31 décembre 1979, né le 15 janvier 1925,
+    parti à cinquante-cinq ans : 25 années d'affiliation, salaire moyen
+    5 720 €, pension 25/50 × 5 720 = 2 860 €, portée à 21 258 F = 3 240,76 €."""
+    carriere = _carriere(ACTIF, 1925, 1954, 1979,
+                         {1977: 5_000.0, 1978: 5_000.0, 1979: 5_000.0}, 55.0)
+    assert _pension(simulateur, carriere).montant == pytest.approx(21_258 / F, abs=0.01)
+
+
+@pytest.mark.parametrize("annee_naissance, mois, francs", [(1926, 8, 36_373), (1926, 11, 36_555)])
+def test_le_minimum_presume_du_second_semestre_1986_est_servi(simulateur, annee_naissance,
+                                                               mois, francs):
+    """Second semestre 1986, somme qu'aucun texte lu ne fixe (fiche, version
+    supposée) : de juillet à septembre, celle de janvier, 36 373 F (arrêté du
+    20 février 1986, article 4) ; depuis le 1er octobre, revalorisée de 0,5 %
+    comme les pensions, 36 555 F. Sédentaire né en 1926, agent de 1950 au
+    31 décembre 1985 (35 années d'affiliation), à 8 000 € l'an : salaire moyen
+    de 8 000 € au moins, pension de 35/60 de ce salaire, sous les 5 545 €
+    de la somme tant que le salaire moyen reste sous 9 506 € ; portée à la
+    somme, sous les trois quarts du salaire moyen (6 000 € au moins)."""
+    carriere = Carriere(
+        annee_naissance=annee_naissance, mois_naissance=mois - 1 if mois > 1 else 1,
+        jour_naissance=15, sexe="H", age_liquidation=60.0, identifiant="1986",
+        lignes=[AnneeCarriere(annee=an, revenu=8_000.0, trimestres_valides=4,
+                              affiliation=SEDENTAIRE) for an in range(1950, 1986)])
+    pension = _pension(simulateur, carriere)
+    assert pension.montant == pytest.approx(francs / F, abs=0.01)

@@ -751,6 +751,31 @@ def _coefficients_des_salaires(fiche: dict, identifiant: str,
     return coefficients
 
 
+#: Les conditions du minimum de l'article 17 bis, que les arrêtés de révision
+#: ne récrivent pas : ils ne remplacent que « la somme ».
+_CONDITIONS_DU_MINIMUM = ("services_requis_annees", "services_classes_requis_annees",
+                          "majorations_enfants_comprises", "borne")
+
+
+def _conditions_du_minimum_reconduites(fiche: dict) -> None:
+    """Le minimum des chemins de fer secondaires (loi du 22 juillet 1922, article
+    17 bis) : chaque arrêté de révision remplace la somme, non les conditions du
+    décret n° 70-126 ; la version qui ne les écrit pas garde celles de la
+    précédente. La somme présumée du second semestre 1986 sert comme somme."""
+    conditions: dict = {}
+    for version in fiche["versions"]:
+        parametres = version["parametres"]
+        if "montant_francs_presume" in parametres and "montant_francs" not in parametres:
+            parametres["montant_francs"] = parametres["montant_francs_presume"]
+        if "montant_francs" not in parametres:
+            continue
+        for cle in _CONDITIONS_DU_MINIMUM:
+            if cle in parametres:
+                conditions[cle] = parametres[cle]
+            elif cle in conditions:
+                parametres[cle] = conditions[cle]
+
+
 class FichesDatees:
     """Les fiches de ``data/reference/regles/`` dont le moteur lit, à la date
     d'effet d'une pension, les paramètres de la version qui vaut.
@@ -897,7 +922,7 @@ class FichesDatees:
             "retraite_forfaitaire_du_conjoint_agricole", "crpn_majoration_temporaire",
             "decote_crpn", "crpn_pension_des_navigants", "crpn_ouverture_du_droit",
             "crpn_bonification_enfants", "cnavpl_points_d_accouchement",
-            "pension_chemins_fer_secondaires",
+            "pension_chemins_fer_secondaires", "minimum_pension_chemins_fer_secondaires",
             "ravgdt_allocation_viagere")
 
     def __init__(self, racine: Path) -> None:
@@ -927,6 +952,8 @@ class FichesDatees:
                         coefficients = _coefficients_des_salaires(fiche, version["id"], racine)
                         if coefficients is not None:
                             version["parametres"]["coefficients_des_salaires"] = coefficients
+                if nom == "minimum_pension_chemins_fer_secondaires":
+                    _conditions_du_minimum_reconduites(self._fiches[nom])
                 if nom in ("crpn_majoration_temporaire", "decote_crpn",
                            "crpn_pension_des_navigants", "crpn_ouverture_du_droit"):
                     # Les annuités de l'ouverture, l'âge, les annuités et la

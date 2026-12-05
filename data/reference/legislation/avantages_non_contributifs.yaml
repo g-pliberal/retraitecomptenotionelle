@@ -499,22 +499,25 @@ avantages:
       le 1er mars 1970, dans la limite des trois quarts du salaire moyen ; 43 678 F
       depuis juillet 1992.
     base_legale: [loi du 22 juillet 1922 article 17 bis, décret n° 70-126]
+    fiches: [minimum_pension_chemins_fer_secondaires]
     creation: 1970
     fin: null
     regimes: chemins de fer secondaires
-    etat_modele: absent
+    etat_modele: integre
     ligne_cascade: null
     pourquoi_pas_chiffre: >-
-      La fiche `minimum_pension_chemins_fer_secondaires` et sa table sont au dépôt
-      depuis le 5 décembre 2026 ; le moteur ne les lit pas encore : le minimum
-      vient avec l'écrêtement, au lot suivant de l'intégration du régime.
+      Le moteur sert le minimum depuis le 5 décembre 2026 (deuxième lot de
+      l'intégration du régime, `liquider.ecreteeEtRelevee`), à la date d'effet,
+      dans la limite des trois quarts du salaire moyen ; aucune ligne de la
+      cascade : le régime est fermé depuis 1954, et aucune carrière de la grille
+      du coût n'y prend sa pension.
     sans_chiffre: >-
-      le moteur ne sert pas encore ce minimum, que la fiche porte
+      aucune carrière de la grille du coût ne liquide au régime fermé en 1954
     cout:
       mesurable_par: aucune
       note: >-
-        Un régime fermé depuis 1954 : aucune carrière de la grille du coût n'y
-        prend sa pension après la bascule.
+        PAS ENCORE MESURÉ : un régime fermé depuis 1954, où aucune carrière de
+        la grille du coût ne prend sa pension après la bascule.
 
   - code: talon_des_navigants
     libelle: Talon de la caisse des navigants (CRPN)

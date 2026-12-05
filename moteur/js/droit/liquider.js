@@ -1294,6 +1294,15 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
     const prorata = anneesDe1873 !== null
       ? 1.0 : Math.min(trimestresRegime / proratisation, rapportMaximum);
     let montant = salaireReference * taux * prorata;
+    // L'ÉCRÊTEMENT ET LE MINIMUM DES CHEMINS DE FER SECONDAIRES (loi du
+    // 22 juillet 1922, articles 13 et 17 bis). Voir `ecreteeEtRelevee`.
+    const auTexteDe1922 = code === "chemins_fer_secondaires" && anneesDe1873 === null
+      ? ecreteeEtRelevee(moteur, periode, carriere, montant, salaireReference,
+        trimestresRegime, contexte === null || !contexte.neutralise("avantages_non_contributifs"))
+      : null;
+    if (auTexteDe1922 !== null) {
+      montant = auTexteDe1922.montant;
+    }
     // LE SEUIL DU FORFAIT : sous lui, rien, ou une fraction de l'AVTS. Voir
     // `sousLeSeuilDuForfait`.
     const sousLeSeuil = forfaitaire
@@ -1563,7 +1572,8 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         + (pourInvalidite === null ? ""
           : ", retraite pour invalidité"
             + (detailInvalidite ? ` : ${detailInvalidite}` : ""))
-        + (sousLeSeuil === null ? "" : `, ${sousLeSeuil[2]}`);
+        + (sousLeSeuil === null ? "" : `, ${sousLeSeuil[2]}`)
+        + (auTexteDe1922 === null ? "" : auTexteDe1922.detail);
     if (fractionCultes !== null) {
       // Les deux fractions des cultes, chacune avec son montant ; avant 1998,
       // la seule qui existe.
@@ -3426,6 +3436,111 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
     retenus = revenus;
   }
   return retenus.reduce((total, valeur) => total + valeur, 0.0) / retenus.length;
+}
+
+/** La fiche du minimum de l'article 17 bis de la loi du 22 juillet 1922. */
+export const FICHE_MINIMUM_CHEMINS_FER_SECONDAIRES = "minimum_pension_chemins_fer_secondaires";
+
+/** L'avantage du minimum de l'article 17 bis, que la période du régime nomme. */
+const MINIMUM_CHEMINS_FER_SECONDAIRES = "minimum_pension_chemins_fer_secondaires";
+
+/** Francs pour un euro, et anciens francs pour un nouveau franc avant 1960. */
+const FRANCS_PAR_EURO = 6.55957;
+const ANCIENS_FRANCS = 100;
+const NOUVEAU_FRANC = "1960-01-01";
+
+/**
+ * LA PENSION DES CHEMINS DE FER SECONDAIRES ÉCRÊTÉE, PUIS RELEVÉE AU MINIMUM.
+ *
+ * L'écrêtement (loi du 22 juillet 1922, article 13, 4° en 1943, 5° depuis) :
+ * la part de la pension calculée entre le premier et le deuxième seuil est
+ * réduite de moitié, entre le deuxième et le troisième des deux tiers, entre
+ * le troisième et le quatrième des trois quarts, et la part au-delà du
+ * quatrième ne compte pas ; seuils et parts dans la version de la fiche
+ * `pension_chemins_fer_secondaires` à la date d'effet (`ecretement`), en
+ * anciens francs avant 1960.
+ *
+ * Le minimum (article 17 bis, décret n° 70-126, depuis le 1er mars 1970) : la
+ * pension qui rémunère trente années de services, ou vingt-cinq dont quinze
+ * en catégorie B, ne peut être inférieure à la somme de l'arrêté de révision,
+ * « sous réserve de l'application des dispositions de l'article 13-4° » : les
+ * trois quarts du salaire moyen la bornent. Les années que la pension
+ * rémunère sont celles qu'elle liquide, l'année de stage ôtée ; les quinze
+ * ans de catégorie B, ceux que la catégorie active du régime demande
+ * (`ouvrir.derogationActive`). Majorations pour enfants non comprises : le
+ * minimum relève la pension avant elles.
+ *
+ * @returns {{montant: number, detail: string}|null} null quand ni l'un ni
+ *   l'autre ne s'applique.
+ */
+export function ecreteeEtRelevee(moteur, periode, carriere, montant, salaireReference,
+  trimestresRegime, avecMinimum) {
+  const date = dateDEffet(carriere);
+  if (date === null) {
+    return null;
+  }
+  const parFranc = FRANCS_PAR_EURO * (date < NOUVEAU_FRANC ? ANCIENS_FRANCS : 1);
+  let resultat = montant;
+  let detail = "";
+  const regle = moteur.fichesDatees.regle(FICHE_PENSION_CHEMINS_FER_SECONDAIRES, date);
+  const ecretement = regle?.ecretement;
+  if (ecretement && typeof ecretement === "object" && ecretement.seuils_francs) {
+    const seuils = ecretement.seuils_francs.map(Number);
+    const parts = ecretement.parts.map(fraction);
+    const francs = montant * parFranc;
+    if (francs > seuils[0]) {
+      let ecretee = seuils[0];
+      for (let rang = 0; rang < seuils.length; rang += 1) {
+        const haut = rang + 1 < seuils.length ? seuils[rang + 1] : Infinity;
+        ecretee += Math.max(0.0, Math.min(francs, haut) - seuils[rang]) * parts[rang];
+      }
+      resultat = ecretee / parFranc;
+      detail += `, écrêtée au-delà de ${formatFixe(seuils[0], 0, true)} F `
+        + `(article 13), ${formatFixe(resultat, 2, true)} €`;
+    }
+  }
+  const minimum = avecMinimum
+    && periode.avantages_non_contributifs.includes(MINIMUM_CHEMINS_FER_SECONDAIRES)
+    ? moteur.fichesDatees.regle(FICHE_MINIMUM_CHEMINS_FER_SECONDAIRES, date) : null;
+  if (minimum && minimum.montant_francs !== undefined && minimum.services_requis_annees) {
+    const annees = trimestresRegime / 4;
+    const requises = minimum.services_requis_annees;
+    const ouvert = annees + 1e-9 >= Number(requises.categorie_a)
+      || (annees + 1e-9 >= Number(requises.categorie_b)
+        && ouvrir.derogationActive(moteur, periode, carriere) !== null);
+    if (ouvert) {
+      const somme = sommeALaDate(minimum.montant_francs, date);
+      let plancher = somme / parFranc;
+      if (minimum.borne === "trois_quarts_du_salaire_moyen") {
+        plancher = Math.min(plancher, 0.75 * salaireReference);
+      }
+      if (plancher > resultat) {
+        resultat = plancher;
+        detail += `, portée au minimum de l'article 17 bis, `
+          + `${formatFixe(somme, Number.isInteger(somme) ? 0 : 2, true)} F dans la limite `
+          + `des trois quarts du salaire moyen, ${formatFixe(resultat, 2, true)} €`;
+      }
+    }
+  }
+  return detail === "" ? null : { montant: resultat, detail };
+}
+
+/**
+ * La somme du minimum : un nombre, ou, quand la fiche la présume par périodes
+ * (second semestre 1986), la table `{AAAA-MM-JJ: somme}` lue à la date d'effet.
+ */
+function sommeALaDate(somme, date) {
+  if (somme === null || typeof somme !== "object") {
+    return Number(somme);
+  }
+  const depuis = Object.keys(somme).filter((jour) => jour <= date).sort();
+  return Number(somme[depuis.length ? depuis[depuis.length - 1] : Object.keys(somme).sort()[0]]);
+}
+
+/** Une part écrite « 1/2 », ou un nombre. */
+function fraction(valeur) {
+  const lu = /^(\d+)\/(\d+)$/.exec(String(valeur));
+  return lu === null ? Number(valeur) : Number(lu[1]) / Number(lu[2]);
 }
 
 /**

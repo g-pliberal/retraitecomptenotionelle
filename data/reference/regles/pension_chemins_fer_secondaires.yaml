@@ -1620,8 +1620,8 @@ approximations:
   ecart: >-
     depuis le 5 décembre 2026, le modèle liquide au soixantième (cinquantième en
     catégorie B) la moyenne des trente-six derniers mois de service, majorée des
-    coefficients des arrêtés de 1954 à 1983 ; il n'écrête pas encore (lot suivant de
-    l'intégration) ; les coefficients de 1984 à 1992, dans l'index LEGI, ne sont pas
+    coefficients des arrêtés de 1954 à 1983, et l'écrête depuis le 5 décembre 2026
+    (deuxième lot) ; les coefficients de 1984 à 1992, dans l'index LEGI, ne sont pas
     lus : le modèle prend ceux du régime général ; le mois de l'année de la date
     d'effet qui précède le départ n'entre pas dans la moyenne
   effet: >-
@@ -1731,12 +1731,13 @@ code:
     (150 en catégorie B, par le classement), un an de stage ; liquider.js lit les
     coefficients de la version (`coefficients_des_salaires`, que tables_du_droit.py
     tire de legislation/coefficients_salaires_chemins_fer_secondaires.csv). Restent à
-    lire : l'écrêtement (`ecretement_pension`, table
-    legislation/ecretement_pension_chemins_fer_secondaires.csv) et les coefficients de
-    1984 à 1992. Le régime est hors du régime fusionné (`regimes_exclus` de
+    lire : les coefficients de 1984 à 1992. Depuis le 5 décembre 2026, liquider.js
+    écrête la pension aux seuils de la version (`ecretement`, en anciens francs avant
+    1960 ; `ecreteeEtRelevee`), avant le minimum de l'article 17 bis. Le régime est hors du régime fusionné (`regimes_exclus` de
     moteur/js/fusion.js) : fermé en 1954, il n'a plus de cotisant
   javascript: >-
-    moteur/js/droit/liquider.js : liquiderChaqueRegime, salaireDeReference ;
+    moteur/js/droit/liquider.js : liquiderChaqueRegime, salaireDeReference,
+    ecreteeEtRelevee ;
     moteur/js/droit/liquidation.js : liquider ; moteur/js/fusion.js : fusionner,
     ORDRE_SALAIRE_REFERENCE
   parametres: >-
@@ -1747,7 +1748,8 @@ code:
     duree_requise_trimestres, ecretement_pension, du ;
     legislation/coefficients_salaires_chemins_fer_secondaires.csv :
     entree_en_jouissance, annee_salaire, coefficient
-  tests: [tests/test_simulateur.py, tests/js/moteur.test.js, tests/temoins/simulations.json]
+  tests: [tests/test_chemins_fer_secondaires.py, tests/test_simulateur.py,
+    tests/js/moteur.test.js, tests/temoins/simulations.json]
 historique:
 - >-
   2026-11-24 — la fiche naît, proposée hors du dépôt avec le fichier du régime : les
