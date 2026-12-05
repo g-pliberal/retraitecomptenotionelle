@@ -29,3 +29,9 @@ qui est né après 1908. Témoins : 3 sur 988 bougent, −0,1 % au scénario 1
 
 **Reste, au propriétaire.** La lecture « jusqu'à la veille du 66e
 anniversaire » reste possible ; la pratique des caisses n'est pas connue.
+
+**Le 5 décembre.** Le lot du 4 décembre, tranché par les sources, retient le
+65e anniversaire (Q57) et garde la correction des 21 ans (Q101), déclarés
+tous deux. Déclarés dans `docs/limites/ecarts-au-droit-positif.md`, avec
+l'avenant n° 6, introuvable dans les JO lus ; les questions partent dans la
+lettre à l'Agirc-Arrco.

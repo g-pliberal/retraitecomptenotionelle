@@ -450,6 +450,15 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
   dit 1,10, 1,20 et 1,30. Surtout, leur effet est TEMPORAIRE, quand le modèle
   ne calcule qu'une pension annuelle unique. L'appliquer à titre permanent
   créerait une erreur nouvelle, plus grande que celle qu'il corrigerait.
+- **Les bornes d'âge de l'Arrco avant 1974 : lues, deux points présumés.**
+  Jusqu'à la fin de 1973, l'Arrco n'affilie que le non-cadre « âgé d'au moins
+  vingt et un ans et d'au plus soixante-cinq ans » (accord du 8 décembre 1961,
+  annexe I, article 4, repris par l'avenant n° 3 du 25 mai 1967) ; les
+  avenants n° 1, 2, 4 et 5 n'y touchent pas. Deux points restent présumés, et
+  demandés à la fédération : la borne haute tombe au soixante-cinquième
+  anniversaire, l'âge se comptant en continu, et non la veille du
+  soixante-sixième ; l'avenant n° 6, introuvable dans les Journaux officiels
+  lus, est présumé ne pas toucher l'article 4.
 - **Pénibilité ; le handicap, l'invalidité et l'inaptitude en partie.** La
   pénibilité est une autre porte du départ anticipé, qui demande des
   informations professionnelles que le modèle ne collecte pas : un assuré qui
