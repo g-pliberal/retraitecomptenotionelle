@@ -1,0 +1,15 @@
+date: "2026-12-05"
+session: "action 191, moteur de la CAVAMAC : la part statutaire seule ouvre des droits (D1), l'année de cessation avant 2011 (Q106)"
+consulte: >-
+  scripts/veille_droit.py (rien de neuf sur la CAVAMAC) ; les textes du dossier du projet
+  `architecture/cavamac-complementaire/textes/` : décret n° 92-1372 et suivants (article 2 du
+  décret n° 67-1169), statuts de 2011 (JORFARTI000024270173), règlement de 2026
+  (JORFARTI000054436046) ; le lot du 4 décembre tranché par les sources (Q17, Q20, Q106).
+  L'index JORF n'était pas dans le conteneur.
+trouve: >-
+  La fraction du taux d'appel au-delà de 100 % n'ouvre pas de droit : le modèle portait toute la
+  cotisation versée à un rendement par euro versé ; il porte désormais les 6,30 % à 5,04 %. Né
+  en 1951, parti en 2011 : 8 846,80 € deviennent 11 039,78 €.
+reste: >-
+  Le rendement d'avant 2023, non publié ; la question de 2001 (Q20), D1 et Q106 à la caisse ;
+  le capital unique, la longue carrière jusqu'à 64 ans, le cumul de 2016.
