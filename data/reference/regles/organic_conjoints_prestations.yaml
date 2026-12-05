@@ -13,7 +13,7 @@ domaine: minima
 regimes: [organic_conjoints_batiment, nric, rci]
 etape: completer_tous_regimes
 face: droit
-etat: manquante
+etat: approchee
 lit:
 - la pension de base alignée de l'assuré au titre de ses périodes postérieures au 31
   décembre 1972, et ses trimestres d'activité industrielle ou commerciale non
@@ -41,8 +41,24 @@ versions:
 - id: avant_le_regime_des_conjoints
   statut: lue
   textes:
-  - {id: LEGIARTI000006766002, article: "décret n° 78-206, article 2", en_vigueur: 1978-01-01}
-  - {id: LEGIARTI000006763983, article: "décret n° 66-248, article 21", en_vigueur: 1966-04-22}
+  - id: LEGIARTI000006766002
+    article: "décret n° 78-206, article 2"
+    en_vigueur: 1978-01-01
+    lu_le: 2026-12-05
+    citation: >-
+      « Les prestations de ce régime sont définies par un règlement de la caisse
+      nationale […]. Elles ont pour objet de maintenir en faveur du conjoint
+      coexistant ou survivant de l'assuré, au titre des périodes d'assurance ou
+      périodes assimilées postérieures au 31 décembre 1972, les avantages qui
+      résultaient des dispositions législatives et réglementaires en vigueur à cette
+      date, sous déduction, le cas échéant, des prestations du régime de base »
+  - id: LEGIARTI000006763983
+    article: "décret n° 66-248, article 21"
+    en_vigueur: 1966-04-22
+    lu_le: 2026-12-05
+    citation: >-
+      « le conjoint du titulaire reçoit une allocation égale à la moitié de celle du
+      titulaire »
   - id: LEGIARTI000006765830
     article: "décret n° 73-937 du 2 octobre 1973, article 7-1"
     en_vigueur: 1976-03-05
@@ -55,6 +71,8 @@ versions:
   bornes:
     liquidation.date_effet: [null, 1973-01-01]
   contenu:
+    parametres:
+      existe: false
     droit: >-
       aucune prestation de ce régime, qui ne finance que les périodes postérieures au
       31 décembre 1972 ; l'allocation du conjoint du régime de base en points (la
@@ -136,7 +154,18 @@ versions:
       assimilées postérieures au 31 décembre 1972, les avantages qui résultaient des
       dispositions législatives et réglementaires en vigueur à cette date, sous
       déduction, le cas échéant, des prestations du régime de base »
-  - {id: LEGIARTI000006738056, article: "D. 635-34 CSS", en_vigueur: 1985-12-21}
+  - id: LEGIARTI000006738056
+    article: "D. 635-34 CSS"
+    en_vigueur: 1985-12-21
+    lu_le: 2026-12-05
+    citation: >-
+      « Les prestations du régime complémentaire obligatoire d'assurance vieillesse en
+      faveur des conjoints des travailleurs non salariés des professions industrielles
+      et commerciales ont pour objet de maintenir en faveur du conjoint coexistant ou
+      survivant de l'assuré, au titre des périodes d'assurance ou périodes assimilées
+      postérieures au 31 décembre 1972, les avantages qui résultaient des dispositions
+      législatives et réglementaires en vigueur à cette date, sous déduction, le cas
+      échéant, des prestations du régime de base »
   - id: LEGIARTI000006763983
     article: "décret n° 66-248, article 21, I, II, IV et V"
     citation: >-
@@ -151,7 +180,15 @@ versions:
       « Les restrictions apportées aux droits du conjoint par l'article 21-IV sont
       supprimées lorsque le nombre des années de cotisations effectives est égal ou
       supérieur à quinze ou lorsque l'assuré s'est acquis 90 points de retraite »
-  - {id: LEGIARTI000006765812, article: "décret n° 73-937, article 1er, II (même phrase, renumérotée)", en_vigueur: 1990-01-01}
+  - id: LEGIARTI000006765812
+    article: "décret n° 73-937, article 1er, II (même phrase, renumérotée)"
+    en_vigueur: 1990-01-01
+    lu_le: 2026-12-05
+    citation: >-
+      « Pour l'application de l'article 22-I du décret du 31 mars 1966 susvisé, il est
+      retenu, au titre des cotisations versées postérieurement au 31 décembre 1972,
+      autant de points de retraite que le revenu professionnel ayant donné lieu au
+      versement d'une cotisation annuelle comprend de fois le vingtième du plafond »
   - id: LEGIARTI000006765850
     article: "décret n° 73-937, article 12, II (article 1er, II, depuis 1990)"
     en_vigueur: 1976-03-05
@@ -160,7 +197,16 @@ versions:
       décembre 1972, autant de points de retraite que le revenu professionnel ayant
       donné lieu au versement d'une cotisation annuelle comprend de fois le vingtième
       du plafond »
-  - {id: LEGIARTI000006766003, article: "décret n° 78-206, article 3 (D. 635-35 depuis 1985)", en_vigueur: 1978-01-01}
+  - id: LEGIARTI000006766003
+    article: "décret n° 78-206, article 3 (D. 635-35 depuis 1985)"
+    en_vigueur: 1978-01-01
+    lu_le: 2026-12-05
+    citation: >-
+      « Lorsqu'un assuré a bénéficié de l'exonération pendant plus de quatre ans, le
+      montant des prestations du régime complémentaire auxquelles il peut ouvrir droit
+      ultérieurement est réduit, sous réserve des dispositions de l'article 22-III du
+      décret susvisé du 31 mars 1966, au prorata des années ayant donné lieu au
+      versement des cotisations dudit régime. »
   - reference: >-
       réponses aux questions écrites n° 15047 et n° 17489, JO de l'Assemblée
       nationale du 17 août 1998, p. 4632 et 4638, et n° 12089, JO AN du 23 novembre
@@ -174,6 +220,15 @@ versions:
   bornes:
     liquidation.date_effet: [1973-01-01, 1999-01-01]
   contenu:
+    parametres:
+      existe: true
+      taux: 0.50
+      regime_de_base: organic
+      regimes_de_duree: [organic, organic_avant_1973]
+      age: 65
+      age_inapte: 60
+      mariage_minimal_annees: 2
+      cumul_libre_trimestres: 60
     majoration:
       beneficiaire: >-
         l'assuré, tant que le couple vit : elle s'ajoute aux « droits acquis par
@@ -229,6 +284,12 @@ versions:
   - id: LEGIARTI000006791561
     article: "arrêté du 29 décembre 1998, article 1er (approbation du règlement)"
     en_vigueur: 1998-12-30
+    lu_le: 2026-12-05
+    citation: >-
+      « Est approuvé, tel qu'il est annexé au présent arrêté, le règlement du régime
+      complémentaire obligatoire d'assurance vieillesse institué par le décret n°
+      78-206 du 21 février 1978 en faveur des conjoints des travailleurs non salariés
+      des professions industrielles et commerciales. »
   - id: LEGIARTI000006791563
     article: "règlement annexé, article 2"
     en_vigueur: 1998-12-30
@@ -278,6 +339,15 @@ versions:
   bornes:
     liquidation.date_effet: [1999-01-01, 2004-01-01]
   contenu:
+    parametres:
+      existe: true
+      bareme: {jusqu_a_trimestres: 60, taux_minimum: 0.25, par_trimestre_au_dela: 0.0025, taux_maximum: 0.50}
+      regime_de_base: organic
+      regimes_de_duree: [organic, organic_avant_1973]
+      age: 65
+      age_inapte: 60
+      mariage_minimal_annees: 2
+      cumul_libre_trimestres: 60
     majoration:
       beneficiaire: l'assuré, tant que le couple vit
       taux_par_duree:
@@ -333,6 +403,8 @@ versions:
   bornes:
     liquidation.date_effet: [2004-01-01, 2013-01-01]
   contenu:
+    parametres:
+      existe: false
     droit: >-
       les majorations et réversions liquidées avant 2004 sont servies par le NRCO ;
       les droits des autres assurés sont des points du NRCO à leur compte, servis
@@ -348,6 +420,12 @@ versions:
   - id: LEGIARTI000054892580
     article: "règlement du RCI (arrêté du 9 février 2012), annexe 1, 5"
     en_vigueur: 2013-01-01
+    lu_le: 2026-12-05
+    citation: >-
+      « Tous les points de retraite acquis ou à acquérir au titre des périodes
+      antérieures au 1er janvier 2013, dans les régimes complémentaires obligatoires
+      des artisans, des industriels et des commerçants en vigueur avant le 1er janvier
+      2013 sont repris dans le régime complémentaire des indépendants »
   - id: LEGIARTI000054907653
     article: "règlement du RCI, annexe 1, 5"
     en_vigueur: 2024-06-26
@@ -360,16 +438,63 @@ versions:
       25 % […]. Ce taux minimal de 25 % augmente de 0,25 points par trimestre
       supplémentaire […] jusqu'à un maximum de 160 trimestres. […] 3° Le résultat
       obtenu est arrondi à l'entier le plus proche »
-  - {id: LEGIARTI000054891919, article: "règlement du RCI, article 14", en_vigueur: 2013-01-01}
-  - {id: LEGIARTI000054896439, article: "règlement du RCI, article 14", en_vigueur: 2024-06-26}
-  - {id: LEGIARTI000054896469, article: "règlement du RCI, article 15", en_vigueur: 2024-06-26}
-  - {id: LEGIARTI000054907278, article: "règlement du RCI, article 33", en_vigueur: 2024-06-26}
-  - {id: LEGIARTI000054907677, article: "règlement du RCI, annexe 3", en_vigueur: 2024-06-26}
-  - {id: LEGIARTI000054907403, article: "règlement du RCI, article 41", en_vigueur: 2024-06-26}
+  - id: LEGIARTI000054891919
+    article: "règlement du RCI, article 14"
+    en_vigueur: 2013-01-01
+    lu_le: 2026-12-05
+    citation: >-
+      « pour les assurés non mariés ou justifiant d'une durée de mariage inférieure à
+      deux ans à la date de prise d'effet de leur droit personnel du régime de base,
+      d'une durée d'assurance de quinze ans, au sein du régime d'assurance vieillesse
+      de base des industriels et des commerçants, et ce avant le 31 décembre 2003 »
+  - id: LEGIARTI000054896439
+    article: "règlement du RCI, article 14"
+    en_vigueur: 2024-06-26
+    lu_le: 2026-12-05
+    citation: >-
+      « pour les assurés non mariés ou justifiant d'une durée de mariage inférieure à
+      deux ans à la date de prise d'effet de leur droit personnel du régime de base,
+      d'une durée d'assurance cotisée ou d'une durée d'affiliation ayant donné lieu au
+      versement de l'intégralité des cotisations exigibles de quinze ans »
+  - id: LEGIARTI000054896469
+    article: "règlement du RCI, article 15"
+    en_vigueur: 2024-06-26
+    lu_le: 2026-12-05
+    citation: >-
+      « Le montant annuel de la pension visée à la présente sous-section et allouée à
+      l'assuré est obtenu en faisant le produit du nombre de points de retraite
+      cotisés, tel que défini au 6 du IV de l'article 7, portés au compte de
+      l'intéressé, par la valeur de service de ces points. »
+  - id: LEGIARTI000054907278
+    article: "règlement du RCI, article 33"
+    en_vigueur: 2024-06-26
+    lu_le: 2026-12-05
+    citation: >-
+      « Le cumul entre le droit issu de l'ex-régime des conjoints de commerçants
+      ouvert en application du c) du 2° de l'article 14, et les avantages personnels
+      ou de réversion dont justifie le conjoint coexistant, est limité selon la règle
+      fixée à l'annexe 3 de ce règlement. »
+  - id: LEGIARTI000054907677
+    article: "règlement du RCI, annexe 3"
+    en_vigueur: 2024-06-26
+    lu_le: 2026-12-05
+    citation: >-
+      « Sont pris en compte tous les avantages personnels et de réversion du conjoint
+      survivant à l'exception du droit personnel (P1) »
+  - id: LEGIARTI000054907403
+    article: "règlement du RCI, article 41"
+    en_vigueur: 2024-06-26
+    lu_le: 2026-12-05
+    citation: >-
+      « Lorsque le montant de la pension de conjoint survivant est composé, au total,
+      de moins de 40 points de retraite acquis, le service de la pension est remplacé
+      par un versement forfaitaire unique »
   nee_de: LEGIARTI000054892580
   bornes:
     liquidation.date_effet: [2013-01-01, null]
   contenu:
+    parametres:
+      existe: false
     conversion:
       pension_de_base: >-
         taux de 50 %, revenu annuel moyen et durée d'assurance figés au 31 décembre
@@ -486,22 +611,23 @@ sources:
 reformes: [conjoints_commercants_1973, conjoints_commercants_prestations_1999, conjoints_commercants_2004]
 code:
   moteur: >-
-    la règle manque : la cotisation additionnelle est acquise au rendement nul
-    (regimes/rendements_points.csv, organic_conjoints_batiment, 0), et ni la
-    majoration, ni le complément de réversion, ni les points du NRCO et du RCI ne
-    sont servis ; la majoration entrera dans completer, à côté de la majoration
-    pour conjoint à charge, le complément dans reversion, les points dans
-    liquiderChaqueRegime. Un commerçant né en 1930, marié, parti à 65 ans en 1995,
-    perd 3 204 € par an (+33 %) ; un commerçant né en 1942, parti à 65 ans en 2007,
-    5 492 € par an (+36 %) : LISEZ-MOI.md, « Les cas chiffrés »
+    la majoration ouverte à la date d'effet de la pension, de 1973 à 2003, est
+    servie (completer, après la majoration pour conjoint à charge) : 50 %, puis le
+    barème de 25 à 50 % par les trimestres d'activité commerciale, de la pension
+    alignée (organic), le conjoint ayant soixante-cinq ans, soixante s'il est
+    inapte (invalidité dite), le mariage deux ans, ses ressources déduites sous
+    soixante trimestres ; elle se revalorise avec la pension et la réversion de
+    base se compte sans elle. Restent : la majoration qui s'ouvre après la date
+    d'effet, le complément de réversion à 75 %, les points du NRCO et du RCI
+    depuis 2004, le critère des 90 points, l'exonération de plus de quatre ans,
+    le coefficient de 0,95 de 1999
   javascript: >-
-    moteur/js/droit/completer.js : completer, majorationPourConjointACharge ;
-    moteur/js/droit/reversion.js : reversion ; moteur/js/droit/liquider.js :
-    liquiderChaqueRegime
+    moteur/js/droit/completer.js : majorationDesConjointsCommercants, completer ;
+    moteur/js/echeancier.js : _lirePensionsEues, _pensionsAuDeces
   parametres: >-
-    aucun : ni le taux de la majoration, ni son barème, ni la conversion de 2004 ne
-    sont encore des données du dépôt
-  tests: [tests/test_simulateur.py, tests/test_reversion.py, tests/temoins/simulations.json]
+    contenu.parametres de chaque version : existe, taux, bareme, regime_de_base,
+    regimes_de_duree, age, age_inapte, mariage_minimal_annees, cumul_libre_trimestres
+  tests: [tests/test_majoration_conjoints_commercants.py]
 historique:
 - >-
   2026-11-24 — écrite pour la fiche du régime au format de la note 0009 : la fiche
@@ -516,6 +642,11 @@ historique:
   moins celle du régime de base (article 3) ; conditions des articles 21 et 22 du
   décret n° 66-248 (article 4) ; toutes les cotisations payées (article 5). Aucun
   chiffre ne bouge : la règle manque toujours au moteur.
+- >-
+  2026-12-05 — la majoration ouverte à la date d'effet est servie, de 1973 à 2003
+  (écart B16 du relevé du 5 décembre) : un commerçant né en 1930, parti en avril
+  1995, conjoint de soixante-cinq ans, reçoit 3 240 € de plus par an sur 6 480 €
+  de pension alignée. Les autres prestations du régime restent à écrire.
 effet: >-
   Les industriels et commerçants affiliés de 1973 à 2003, mariés, et leurs conjoints
   survivants : une majoration de 25 à 50 % de la pension de base pour les périodes

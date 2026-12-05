@@ -294,6 +294,58 @@ export function majorationPourConjointACharge(moteur, carriere, dateEffet, trime
   return etapes.some(([, servie]) => servie > 0.0) ? etapes : [];
 }
 
+/** La fiche de la majoration du commerçant dont le conjoint a l'âge. */
+export const FICHE_DES_CONJOINTS_COMMERCANTS = "organic_conjoints_prestations";
+
+/**
+ * La majoration de la pension alignée du commerçant, ouverte à sa date d'effet
+ * par son conjoint de soixante-cinq ans (soixante s'il est inapte), de 1973 à
+ * 2003 : 50 % (règlement approuvé le 12 janvier 1976, article 2), puis 25 % à
+ * 50 % selon la durée (règlement approuvé le 29 décembre 1998, article 2) ;
+ * le mariage de deux ans, et, sans quinze ans de cotisations, les avantages
+ * du conjoint déduits (décret n° 66-248, articles 21 et 22). Celle qui
+ * s'ouvrirait après la date d'effet n'est pas servie. Le montant, en euros
+ * de la date d'effet, et son taux ; null sans elle.
+ */
+export function majorationDesConjointsCommercants(moteur, carriere, dateEffet, pension,
+  trimestresParRegime, deduite = 0.0) {
+  const regle = moteur.fichesDatees.regle(FICHE_DES_CONJOINTS_COMMERCANTS, dateEffet);
+  const conjoint = carriere.conjoint;
+  if (!regle || !regle.existe || conjoint === null || conjoint === undefined
+      || !conjoint.naissance || !(pension > 0.0)) {
+    return null;
+  }
+  const naissance = String(conjoint.naissance);
+  const anneeMoisJour = naissance.length === 4 ? `${naissance}-01-01`
+    : naissance.length === 7 ? `${naissance}-01` : naissance;
+  const plus = (jour, annees) => `${String(Number(jour.slice(0, 4)) + annees)
+    .padStart(4, "0")}${jour.slice(4)}`;
+  const invalidite = conjoint.invalidite ?? null;
+  const aLAge = (age) => moisSuivant(plus(anneeMoisJour, age)) <= dateEffet;
+  const inapte = !aLAge(Number(regle.age)) && invalidite !== null
+    && String(invalidite) <= dateEffet;
+  if (!aLAge(Number(inapte ? regle.age_inapte : regle.age))) {
+    return null;
+  }
+  if (conjoint.mariage && plus(String(conjoint.mariage).padEnd(10, "-01").slice(0, 10),
+    Number(regle.mariage_minimal_annees)) > dateEffet) {
+    return null;
+  }
+  let trimestres = 0;
+  for (const code of regle.regimes_de_duree) trimestres += trimestresParRegime.get(code) ?? 0;
+  let taux = Number(regle.taux ?? 0.0);
+  if (regle.bareme) {
+    const b = regle.bareme;
+    taux = Math.min(Number(b.taux_maximum), Number(b.taux_minimum)
+      + Number(b.par_trimestre_au_dela) * Math.max(0, trimestres - Number(b.jusqu_a_trimestres)));
+  }
+  let montant = taux * pension - deduite;
+  if (trimestres < Number(regle.cumul_libre_trimestres)) {
+    montant -= Number(conjoint.ressources ?? 0.0);
+  }
+  return montant > 0.0 ? { montant, taux, inapte } : null;
+}
+
 /**
  * La version du plafond de L. 18 qui vaut à la date d'effet de la pension ;
  * null quand aucun plafond ne la borne. Un plafond ou une surcote que le moteur
@@ -2233,6 +2285,36 @@ export function completer(moteur, releve, ouverture, liquidees, contexte = null,
             par_regime: [[base.regime, auDepart]],
           });
         }
+      }
+    }
+  }
+
+  // LA MAJORATION DU COMMERÇANT DONT LE CONJOINT A L'ÂGE (régime des conjoints
+  // de l'Organic, 1973-2003) : une fraction de sa pension alignée, qui s'y
+  // ajoute et se revalorise avec elle ; la réversion se compte sans elle
+  // (`majoration_des_conjoints`).
+  if (avantagesNonContributifs && carriere.conjoint !== null) {
+    const dateEffet = dateDEffet(carriere) ?? ouvrir.SANS_DATE_D_EFFET;
+    const regle = moteur.fichesDatees.regle(FICHE_DES_CONJOINTS_COMMERCANTS, dateEffet);
+    const indice = (!regle || !regle.existe) ? -1
+      : pensions.findIndex((p) => p.regime === regle.regime_de_base && p.montant > 0.0);
+    if (indice >= 0) {
+      const base = pensions[indice];
+      // La majoration pour conjoint à charge servie au départ, par quelque
+      // pension que ce soit, s'en déduit (règlement de 1976, article 2).
+      let aCharge = 0.0;
+      for (const p of pensions) aCharge += majorationDuConjoint(p.conjoint, dateEffet);
+      const majoration = majorationDesConjointsCommercants(moteur, carriere, dateEffet,
+        base.montant - majorationDuConjoint(base.conjoint, dateEffet),
+        durees.trimestresParRegime, aCharge);
+      if (majoration !== null) {
+        const texte = `majoration pour conjoint de ${majoration.inapte ? "soixante" : "soixante-cinq"} ans, `
+          + `${formatPourcentage(majoration.taux, 2)}, ${formatFixe(majoration.montant, 2, true)} €`;
+        pensions[indice] = {
+          ...base, montant: base.montant + majoration.montant, detail: `${base.detail} ; ${texte}`,
+          majoration_des_conjoints: majoration.montant,
+        };
+        total += majoration.montant;
       }
     }
   }

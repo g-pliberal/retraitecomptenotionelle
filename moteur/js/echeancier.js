@@ -466,7 +466,8 @@ export class Echeancier {
    */
   _lirePensionsEues(resultat, dateEffet, annee, coefficient, fiabilite) {
     const pensions = resultat.regimes.map((p) => [p.regime,
-      (p.montant - majorationDuConjoint(p.conjoint, dateEffet)) / coefficient,
+      (p.montant - majorationDuConjoint(p.conjoint, dateEffet)
+        - (p.majoration_des_conjoints ?? 0.0)) / coefficient,
       Math.min(p.fiabilite, fiabilite)]);
     const parts = (entrees) => {
       const cumul = new Map();
@@ -512,6 +513,10 @@ export class Echeancier {
     const annee = Math.max(carriere.anneeLiquidation, Math.min(
       Number(deces.slice(0, 4)), this.simulateur.parametres.annee_courante));
     const vivante = faireVivre(this.simulateur, carriere, this.auDepart, annee);
+    // Ni la majoration du commerçant dont le conjoint a l'âge, menée comme la
+    // pension qui la porte (fiche organic_conjoints_prestations).
+    const desConjoints = new Map(this.auDepart.pensions_par_regime
+      .map((p) => [p.regime, p.majoration_des_conjoints ?? 0.0]));
     const servies = vivante.regimes.map(
       // La réversion lit la pension sans la majoration pour conjoint à charge,
       // celle que la liquidation à nouveau sert depuis son jour — à
@@ -520,7 +525,8 @@ export class Echeancier {
       // plafond de l'échéance.
       (r) => [r.regime, (r.conjoint_au_depart
         ? (r.au_depart - r.conjoint_au_depart) * r.coefficient
-        : r.au_depart * r.coefficient) + (r.a_nouveau ?? 0.0) + (r.bonification ?? 0.0),
+        : r.au_depart * r.coefficient) + (r.a_nouveau ?? 0.0) + (r.bonification ?? 0.0)
+        - (desConjoints.get(r.regime) ?? 0.0) * r.coefficient,
       r.fiabilite]);
     // Une pension qu'un régime ne sert pas encore au décès est celle que le
     // défunt « eût obtenue » : la réversion la lit, au montant du départ

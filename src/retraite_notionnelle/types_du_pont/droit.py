@@ -58,6 +58,12 @@ class PensionRegime:
     #: ``montant`` ; la revalorisation sert celle de chaque échéance
     #: (:func:`majoration_du_conjoint`, fiche ``majoration_conjoint_a_charge``).
     conjoint: tuple[tuple[str, float], ...] = ()
+    #: La majoration du commerçant dont le conjoint a l'âge (régime des
+    #: conjoints de l'Organic, 1973-2003 ; fiche
+    #: ``organic_conjoints_prestations``), aux euros de la date d'effet : elle
+    #: est dans ``montant`` et se revalorise avec lui ; la réversion se compte
+    #: sans elle.
+    majoration_des_conjoints: float = 0.0
     #: Ce que la réversion du régime général lit du maximum des pensions
     #: (fiche ``pension_maximale_regime_general``), aux euros de ``montant`` :
     #: ce que le maximum a retiré de la pension calculée, que la réversion

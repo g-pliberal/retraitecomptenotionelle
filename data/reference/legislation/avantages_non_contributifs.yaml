@@ -2054,6 +2054,11 @@ avantages:
 # `bonification_*`, `majoration_enfants_*` — renvoie à une ligne ou figure
 # ici, avec sa raison (lecture du 21 novembre 2026).
 hors_inventaire:
+  organic_conjoints_prestations: >-
+    La majoration du commerçant dont le conjoint a soixante-cinq ans, de 1973 à
+    2003, n'est pas un droit gratuit : la cotisation additionnelle du régime des
+    conjoints de l'Organic l'achète (décret n° 78-206, article 3), et le régime
+    ferme au 1er janvier 2004 (action 191, note du 5 décembre 2026).
   cci_paris_departs_anticipes: >-
     Les départs avant soixante ans du personnel de la CCI de Paris, la mère de
     trois enfants à tout âge comprise, ne valent que pour une pension prise

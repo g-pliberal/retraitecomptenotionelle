@@ -46,11 +46,12 @@ inventaire:
     La cotisation est portée, lue de 1973 à 2003 : le forfait de 50 F de 1973 et
     1974 (décret n° 75-455), sans l'exonération de l'assuré dont le revenu
     n'excède pas le tiers du plafond, puis 0,50 % et 1,82 %, sans l'exonération
-    du pensionné seul (depuis 1977). Rien de ce qu'elle achète n'est servi : ni
-    la majoration de la pension de base de l'assuré dont le conjoint a 65 ans
-    (50 % jusqu'en 1998, 25 à 50 % de 1999 à 2003), ni le complément qui porte
-    la réversion à 75 %, ni, depuis 2004, les points du NRCO puis du RCI que la
-    loi de 2003 en a tirés au compte de l'assuré.
+    du pensionné seul (depuis 1977). La majoration de la pension de base
+    de l'assuré dont le conjoint a 65 ans à la date d'effet (50 % jusqu'en 1998,
+    25 à 50 % de 1999 à 2003) est servie (fiche organic_conjoints_prestations) ;
+    ne le sont pas la majoration qui s'ouvre après la date d'effet, le
+    complément qui porte la réversion à 75 %, ni, depuis 2004, les points du
+    NRCO puis du RCI que la loi de 2003 en a tirés au compte de l'assuré.
 structure:
   type_calcul: points
 liquidation:
