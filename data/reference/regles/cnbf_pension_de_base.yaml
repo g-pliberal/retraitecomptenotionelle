@@ -97,6 +97,15 @@ versions:
       atteint soixante-cinq ans, à l'avocat ayant démissionné après le 1er janvier
       1959, avant cet âge, à la condition qu'il ait exercé lors de sa démission
       pendant au moins trente années valables pour la retraite. »
+  - id: JORFTEXT000000504551
+    article: "décret n° 62-905 du 3 août 1962, article 3 (fac-similé du JO du 7 août 1962)"
+    en_vigueur: 1962-08-09
+    publie_le: 1962-08-07
+    citation: >-
+      « Le droit à pension proportionnelle est acquis aux avocats justifiant, au
+      moment où ils cessent leur activité professionnelle, de la double condition
+      d'avoir atteint l'âge de soixante-cinq ans et d'avoir exercé leur profession
+      pendant trente ans. La pension ne prendra effet que du jour de la demande. »
   nee_de: JORFTEXT000000868690
   bornes:
     liquidation.date_effet: [1955-01-01, 1969-11-28]
@@ -108,21 +117,33 @@ versions:
       celle du c) de 1960, l'avocat démissionnaire avant soixante-cinq ans
     parametres: {age: 65, annees_pension_entiere: 40, annees_pension_proportionnelle: 30}
   hypothese: >-
-    le décret n° 62-905 (JO du 7 août 1962), qui remplace l'alinéa 1 de l'article 30,
-    n'est lu que par son sommaire ; le décret n° 69-1059 remplace encore en 1969 « le
-    délai de 30 ans prévu à l'art. 30 » : le seuil de trente ans tient jusque-là. Le
-    rectificatif du JO du 4 mai 1955 n'est pas lu
+    le rectificatif du JO du 4 mai 1955 (p. 4423), lu au fac-similé, ne corrige que
+    deux renvois (« décret du 10 avril 1954 » ; les décrets abrogés par l'article
+    51) : rien de la pension
   exemples: aucun trouvé
 - id: vingt_ans_de_1969
-  statut: supposee
+  statut: lue
   textes:
   - id: JORFTEXT000000514863
-    article: "décret n° 69-1059 du 25 novembre 1969, article 1er (sommaire de l'index JORF)"
-    en_vigueur: 1969-11-28
+    article: "décret n° 69-1059 du 25 novembre 1969, article 1er (fac-similé du JO du 28 novembre 1969, p. 11613)"
+    en_vigueur: 1969-11-30
     publie_le: 1969-11-28
     citation: >-
-      « ART. 1 : REMPLACE LE DELAI DE 30 ANS PREVU A L'ART. 30 DUDIT DECRET PAR UN
-      DELAI DE 20 ANS »
+      « A l'article 30 (1er alinéa) du décret susvisé du 2 avril 1955, le délai de
+      trente ans est remplacé par le délai de vingt ans. Au c dudit article le délai
+      de trente années est remplacé par le délai de vingt années. »
+  - id: JORFTEXT000000306599
+    article: "décret n° 76-1060 du 22 novembre 1976, article 5 (fac-similé du JO du 25 novembre 1976, p. 6755 et 6756)"
+    en_vigueur: 1976-11-27
+    publie_le: 1976-11-25
+    citation: >-
+      « Article 30. Le droit à pension proportionnelle est acquis aux avocats et
+      anciens avocats, âgés de soixante-cinq ans, qui lors de la cessation de leur
+      activité professionnelle, survenue postérieurement au 1er janvier 1959,
+      comptaient vingt ans d'exercice de la profession d'avocat. [...] Le montant de
+      la retraite est calculé sur celui de la retraite normale proportionnellement au
+      nombre d'années pendant lesquelles le bénéficiaire a exercé la profession
+      jusqu'à la date de liquidation de la pension. »
   nee_de: JORFTEXT000000514863
   bornes:
     liquidation.date_effet: [1969-11-28, 1985-12-21]
@@ -132,11 +153,11 @@ versions:
       d'exercice, ce que R. 723-35 codifie en 1985
     parametres: {age: 65, annees_pension_entiere: 40, annees_pension_proportionnelle: 20}
   hypothese: >-
-    le décret n° 76-1060 (JO du 25 novembre 1976), qui remplace les articles 30 à 35,
-    n'est lu que par son sommaire ; la codification de 1985, faite à droit constant,
-    dit vingt ans. La version s'ouvre au jour de la publication : le jour franc du
-    décret du 5 novembre 1870, le 30, ne change aucune pension, qui prend effet au
-    premier jour d'un trimestre civil
+    la version s'ouvre au jour de la publication du décret n° 69-1059 : le jour franc
+    du décret du 5 novembre 1870, le 30, ne change aucune pension, qui prend effet au
+    premier jour d'un trimestre civil. Le décret n° 76-1060 garde vingt ans, et
+    réserve la pension proportionnelle à la cessation « survenue postérieurement au
+    1er janvier 1959 », que R. 723-35 reprend en 1985
   exemples: aucun trouvé
 - id: code_de_1985
   statut: lue
