@@ -11,7 +11,7 @@ domaine: reversion
 regimes: [cultes_alsace_moselle]
 etape: liquider_chaque_regime
 face: droit
-etat: pas_encore_modelisee
+etat: approchee
 lit:
 - la pension que le ministre touchait, ou qu'il aurait eue s'il avait quitté le service le
   jour de son décès (fiche cultes_alsace_moselle_pension)
@@ -172,6 +172,7 @@ versions:
       pour écart d'âge ne valent pas quand le mariage et la nomination du défunt sont
       antérieurs à l'entrée en vigueur de la loi (article 19, 4°)
     parametres:
+      portee: false
       taux_veuve: 0.40
       veuve_minimum_marks: 300
       veuve_maximum_marks: 5000
@@ -253,6 +254,7 @@ versions:
       6 250 francs, que le décret du 1er juillet 1930 (article 2, c) nomme comme le
       maximum qu'il relève
     parametres:
+      portee: false
       taux_veuve: 0.40
       orphelin_mere_ayant_droit: 1/5 de la pension de veuve
       orphelin_sans_mere_ayant_droit: 1/3 de la pension de veuve
@@ -367,6 +369,7 @@ versions:
       veuve d'un ministre mort avant 1928 passe à 50 %, et le rapport du décret de 1933 dit
       que les pensions de veuves s'élèvent à 50 % « à l'avenir »
     parametres:
+      portee: false
       taux_veuve: 0.50
       orphelin_mere_ayant_droit: 1/5 de la pension de veuve
       orphelin_sans_mere_ayant_droit: 1/3 de la pension de veuve
@@ -495,6 +498,7 @@ versions:
       pour écart d'âge ne valent pas quand le mariage et la nomination du défunt sont
       antérieurs à l'entrée en vigueur de la loi de 1909 (article 19, 4°)
     parametres:
+      portee: false
       taux_veuve: 0.50
       taux_orphelin: 0.10
       orphelin_jusqu_a_ans: 21
@@ -699,6 +703,7 @@ versions:
       1954, le cinquième alinéa de l'article 56 dans sa rédaction de 1955, et la loi
       n° 54-844 du 26 août 1954, qui modifie l'article 123 (textes_a_relire).
     parametres:
+      portee: false
       taux_veuve: 0.50
       taux_orphelin: 0.10
       orphelin_jusqu_a_ans: 21
@@ -893,6 +898,12 @@ versions:
       le décret renvoie aux articles du code sans dire leur rédaction : celle de 1964, que
       la version cite, ou celle du jour, qui a changé depuis (textes_a_relire)
     parametres:
+      taux: 0.50
+      beneficiaire: veuve
+      mariage_minimum_annees: 4
+      ex_conjoints: aucun
+      perte_au_remariage: [mariage, concubinage]
+      fiabilite: moyenne
       taux_veuve: 0.50
       taux_orphelin: 0.10
       orphelin_jusqu_a_ans: 21
@@ -1011,6 +1022,56 @@ textes_a_relire:
     durée de chaque mariage ; L. 44 donne la pension au conjoint divorcé quel que soit le
     jugement, au plus tard depuis le 14 juillet 1982 (première version de l'index) ;
     depuis le 1er janvier 2012, L. 43 reprend ce prorata, et L. 45 est abrogé
+approximations:
+- version: decret_1966
+  ecart: >-
+    la veuve seule est servie : le modèle n'a pas de pension d'orphelin, ni les 10 % de
+    chaque enfant de moins de vingt et un ans, ni les droits de la mère qui passent aux
+    enfants sans elle (article 9, rédaction de 1930) ; la veuve reçoit les 50 % entiers,
+    même quand un lit d'orphelins mineurs d'un autre mariage les partagerait avec elle
+    en parts égales (L. 43)
+  effet: non mesuré
+- version: decret_1966
+  ecart: >-
+    la pension part du mois qui suit le décès, et non à l'expiration du trimestre de
+    grâce (article 6 de la loi sur les veuves et orphelins), qu'aucun texte lu n'abroge
+    ni ne chiffre pour un ministre ; elle prend fin au mois qui suit le remariage ou le
+    concubinage, L. 46 ne datant pas la perte ; la pension recouvrée quand l'union
+    nouvelle prend fin (L. 46 ; loi n° 64-1339, article 10) n'est pas servie
+  effet: non mesuré
+- version: decret_1966
+  ecart: >-
+    le culte du ministre n'est pas connu du modèle : la veuve est servie sans qu'il soit
+    vérifié que le défunt était pasteur, ministre auxiliaire protestant ou rabbin, le
+    prêtre catholique, qui ne laisse pas de veuve, n'en ayant pas ; l'employé des
+    secrétariats des cultes n'est pas routé au régime
+  effet: non mesuré
+- version: decret_1966
+  ecart: >-
+    tout enfant déclaré est tenu pour issu du mariage ; ne sont pas lus : le ministre
+    pensionné au titre de l'article 75 du statut de 1873, dont la veuve n'a rien
+    (article 1er) ; la disponibilité au jour du mariage et la reprise du service après un
+    mariage contracté à la retraite, le mariage de moins de six mois conclu pour la
+    pension (article 2) ; la séparation de corps (article 4 ; L. 44) ; la suspension pour
+    des émoluments publics (article 14) ; la femme divorcée à son profit exclusif, qui
+    partagerait par moitié (L. 45) : le précédent conjoint n'a rien
+  effet: non mesuré
+- version: decret_1966
+  ecart: >-
+    ni minimum ni maximum : ceux de l'article 8, deuxième alinéa, qu'aucun texte lu
+    n'abroge, n'ont pas de montant lu après 1933 ; ni l'arrondi au multiple de trois,
+    dont la pratique en euros n'est pas connue ; la réversion est revalorisée comme
+    toute pension que le modèle sert, la pratique du bureau des cultes n'étant pas
+    connue
+  effet: >-
+    l'arrondi, s'il est pratiqué, ajouterait au plus 2,99 € par an (9 393 € au lieu de
+    9 390,21 € pour la veuve du pasteur de vingt-cinq années)
+- version: [loi_locale_1909, decrets_de_1923_et_1926, decret_1930_veuves,
+            decret_1930_orphelins, decret_1955]
+  ecart: >-
+    la veuve d'un ministre mort avant le 1er décembre 1964 n'est pas servie : la ligne le
+    dit (non portée)
+  effet: non mesuré
 sources:
   lu_le: 2026-12-01
   prochaine_relecture: 2027-12-01
@@ -1114,7 +1175,30 @@ historique:
   articles 10 et 11 de la loi n° 64-1339, l'article 123 du code de 1951 et le décret
   n° 54-678, le plancher des pensions d'orphelins et la majoration de 1930, les
   conditions omises de la loi de 1909 (articles 1er, 14 et 19).
+- >-
+  2026-12-05 — lue par le moteur : la veuve d'un ministre mort depuis le 1er décembre
+  1964 reçoit la moitié de sa pension (version decret_1966), 9 390,21 € par an pour le
+  pasteur de vingt-cinq années ; les versions antérieures ne sont pas portées ; les
+  orphelins ne sont pas servis.
 effet: >-
   Les veuves et orphelins des pasteurs et rabbins d'Alsace-Moselle : la veuve reçoit 50 %
   de la pension du mari depuis 1928 (40 % avant), chaque orphelin 10 % de celle du père
-  depuis 1930, jusqu'à vingt et un ans.
+  depuis 1930, jusqu'à vingt et un ans. Jusqu'au 4 décembre 2026, le modèle ne servait
+  rien à la veuve ; depuis, il lui sert la moitié de la pension du ministre mort après
+  le 30 novembre 1964, 9 390,21 € par an pour le pasteur de vingt-cinq années.
+code:
+  moteur: >-
+    la réversion du régime cultes_alsace_moselle : la moitié de la pension du ministre,
+    à la seule veuve, sans âge ni ressources ; rien pour le mariage contracté à la
+    retraite sans enfant ni quatre années de mariage ; éteinte par le remariage ou le
+    concubinage
+  javascript: >-
+    moteur/js/droit/reversion.js : reversion, reversionDesCultes ; moteur/js/regimes.js :
+    Reversions
+  parametres: >-
+    contenu.parametres de chaque version : portee, taux, beneficiaire,
+    mariage_minimum_annees, ex_conjoints, perte_au_remariage, fiabilite, taux_veuve,
+    taux_orphelin, veuve_minimum_marks, veuve_maximum_marks, veuve_maximum_francs, orphelin_mere_ayant_droit, orphelin_sans_mere_ayant_droit,
+    orphelin_jusqu_a_ans, plafond, ecart_d_age_seuil_ans, reduction_par_annee_d_ecart,
+    relevement_par_annee_de_mariage_au_dela_de_cinq, ecart_d_age_sans_effet, arrondi
+  tests: [tests/test_cultes_alsace_moselle.py]

@@ -58,6 +58,7 @@ export const MOTIFS = Object.freeze({
   mariage: "condition d'antériorité ou de durée du mariage non remplie",
   remariage: "perdue par l'union qu'il a formée avant sa date d'effet",
   non_portee: "la réversion de ce régime n'est pas encore portée",
+  veuve_seule: "le texte ne la donne qu'à la veuve",
 });
 
 /**
@@ -547,6 +548,30 @@ function mariageSuffit(parametres, conjoint, deces, depart, enfants) {
   return chrono.anneesRevolues(conjoint.mariage, deces) >= parametres.mariage_minimum_annees
     || chrono.anneesRevolues(conjoint.mariage, depart)
       >= parametres.mariage_services_minimum_annees;
+}
+
+/**
+ * La réversion des ministres des cultes d'Alsace-Moselle (fiche
+ * `cultes_alsace_moselle_reversion`) : la loi locale du 15 novembre 1909 sur
+ * les cultes (article 11) ne donne de pension qu'aux veuves, celle des veuves
+ * de fonctionnaires d'Alsace-Lorraine, la moitié de la pension du mari depuis
+ * le décret du 1er juillet 1930, sans âge ni ressources. La veuve d'un mariage
+ * contracté à la retraite n'a rien (loi sur les veuves et orphelins, article
+ * 2), sauf un enfant du mariage ou quatre années de mariage (L. 39, dernier
+ * alinéa, que le décret n° 66-807 applique) ; le remariage ou le concubinage
+ * l'éteint (L. 46). Le modèle tient tout enfant déclaré pour issu du mariage.
+ */
+function reversionDesCultes(parametres, conjoint, deces, depart, enfants, regime, base, part,
+  fiche, version, lendemain, fiabilite, ligne) {
+  const taux = Number(parametres.taux);
+  if (parametres.beneficiaire === "veuve" && conjoint.sexe !== "F") {
+    return ligne(regime, base, 0.0, "veuve_seule", fiche, version, taux, lendemain, fiabilite);
+  }
+  const servie = conjoint.mariage < depart || enfants > 0
+    || chrono.anneesRevolues(conjoint.mariage, deces) >= parametres.mariage_minimum_annees;
+  return jusquAuRemariage(ligne(regime, base, servie ? taux * base * part : 0.0,
+    servie ? "servie" : "mariage", fiche, version, taux, lendemain, fiabilite)
+    .avec({ part }), parametres, conjoint);
 }
 
 /**
@@ -1949,6 +1974,12 @@ export function reversion(moteur, pensions, carriere, annee, decesSuppose = null
       lignes.set(regime, jusquAuRemariage(ligne(regime, base, montant,
         servie ? "servie" : "mariage", fiche, version, taux, lendemain, fiabilite)
         .avec({ part }), parametres, conjoint));
+      autresBases += lignes.get(regime).montant;
+      continue;
+    }
+    if (fiche.id === "cultes_alsace_moselle_reversion") {
+      lignes.set(regime, reversionDesCultes(parametres, conjoint, deces, depart, enfants,
+        regime, base, part, fiche, version, lendemain, fiabilite, ligne));
       autresBases += lignes.get(regime).montant;
       continue;
     }
