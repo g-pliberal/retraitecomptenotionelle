@@ -95,6 +95,19 @@ A_L_ANNEE_D_EFFET = {
         "n° 2011-1500 : trente annuités pour le taux plein des pensions prenant "
         "effet à compter du 1er janvier 2012, et non plus vingt-cinq")),
     ("crpnpac_tranche_2", "duree"): (2012, 2012, "la même caisse, la même règle"),
+    ("crpnpac", "age"): ((1985, 1985, (
+        "R. 426-15-1 du code de l'aviation civile, rédaction du 1er juillet 1984 "
+        "(LEGIARTI000006845221) : l'entrée en jouissance « prend effet "
+        "immédiatement lorsque la cessation d'activité est postérieure à l'âge de "
+        "quarante-cinq ans accomplis, pour l'affilié qui compte vingt-cinq "
+        "annuités » ; le départ de février 1984 garde les cinquante ans d'avant")),
+        (1996, 1996, (
+            "R. 426-15-1, rédaction du 1er juillet 1995 (LEGIARTI000006845222) : "
+            "l'anticipation suit désormais la valeur N du fonds, que le modèle ne "
+            "lit pas (fiche crpn_ouverture_du_droit, version valeur_n_de_1995) : "
+            "le départ de février 1996 retrouve les cinquante ans"))),
+    ("crpnpac_tranche_2", "age"): ((1985, 1985, "la même caisse, la même règle"),
+                                   (1996, 1996, "la même caisse, la même règle")),
     ("opera_de_paris", "age"): (2002, 2002, (
         "décret n° 68-382, article 6, rédaction du décret n° 2002-347 du "
         "12 mars 2002 (LEGIARTI000006765539) : quarante ans pour tout le ballet "

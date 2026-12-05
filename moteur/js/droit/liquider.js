@@ -1138,6 +1138,15 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
         facteurDecote *= 1.0 - abattementCci;
         taux *= 1.0 - abattementCci;
       }
+      // La pension des navigants prise entre quarante-cinq et cinquante ans
+      // (`minorationDesNavigants`).
+      // L'inapte entre en jouissance sans coefficient (R. 426-15-1, 1984).
+      const minorationNavigants = pourInvalidite !== null || carriere.au_deces ? 1.0
+        : minorationDesNavigants(moteur, periode, carriere, ageLiquidation);
+      if (minorationNavigants < 1.0) {
+        facteurDecote *= minorationNavigants;
+        taux *= minorationNavigants;
+      }
       if (periode.majoration_d_ajournement && decote) {
         // Avant le 1er avril 1983, le taux croît avec l'âge seul, au-delà de
         // soixante-cinq ans comme en deçà.
@@ -4475,6 +4484,32 @@ function decoteDesNavigants(moteur, periode, carriere, ageLiquidation, annuitesP
   const effet = carriere.dateLiquidation;
   const regle = moteur.fichesDatees.regle(FICHE_DE_LA_DECOTE_DES_NAVIGANTS, dateDEffet(carriere));
   return anneesManquantesDesNavigants(regle, effet.annee, ageLiquidation, annuitesPropres / 4);
+}
+
+/**
+ * Le coefficient de minoration de la pension des navigants prise avant
+ * cinquante ans (fiche `decote_crpn`, version `minoration_de_1984`) :
+ * R. 426-18, rédaction du 1er juillet 1984, « Dans le cas de jouissance
+ * anticipée de la pension [...], la pension annuelle [...] est affectée des
+ * coefficients de minoration suivants », selon l'« âge atteint par
+ * l'intéressé à la date d'entrée en jouissance » : 0,65 à quarante-cinq ans,
+ * 0,95 à quarante-neuf. 1 hors de la version, ou à cinquante ans et au-delà.
+ */
+export function minorationDesNavigants(moteur, periode, carriere, ageLiquidation) {
+  if (!REGIMES_DU_TALON.includes(periode.regime)) {
+    return 1.0;
+  }
+  const regle = moteur.fichesDatees.regle(FICHE_DE_LA_DECOTE_DES_NAVIGANTS, dateDEffet(carriere));
+  // La seule version de 1984 porte `annuites_pour_l_anticipation` : celle de
+  // 1995, dont l'ouverture n'est pas lue, ne minore rien.
+  const lignes = regle?.annuites_pour_l_anticipation == null ? undefined
+    : regle.par_annee_d_effet?.coefficient_minoration;
+  if (lignes === undefined || lignes.length === 0
+      || ageLiquidation + 1e-9 >= Number(regle.age_sans_minoration)) {
+    return 1.0;
+  }
+  const coefficient = aLAnneeDEffet(lignes, Math.floor(ageLiquidation + 1e-9));
+  return coefficient ?? 1.0;
 }
 
 /**

@@ -25,9 +25,11 @@ dates_qui_decident:
 - liquidation.date_effet
 effet: >-
   Depuis 2012, le moteur oppose les annuités de l'ouverture, comptées sur les seules
-  années de services dans la caisse (voir approximations). De 1984 à 2011, les
-  départs entre quarante-cinq et cinquante ans, que le modèle refuse, et les conditions
-  des quinze ans de services et des annuités qui suivent la valeur N, qu'il n'oppose pas.
+  années de services dans la caisse (voir approximations). De 1984 à 1995, le moteur
+  ouvre la caisse dès quarante-cinq ans avec vingt-cinq annuités, au coefficient de la
+  fiche decote_crpn, et oppose les quinze ans de services. De 1995 à 2011, les départs
+  entre quarante-cinq et cinquante ans, que le modèle refuse, et les annuités qui
+  suivent la valeur N, qu'il n'oppose pas.
 sources:
   lu_le: 2026-11-24
   prochaine_relecture: 2027-06-30
@@ -411,13 +413,34 @@ textes_sans_effet:
     ôte « au sens de l'article R. 426-1 » ; l'âge sans condition reste celui du premier
     alinéa de L. 6521-4
 approximations:
-- version: [cinquante_ans_de_1984, valeur_n_de_1995]
+- version: cinquante_ans_de_1984
+  ecart: >-
+    Les annuités et les quinze ans de services sont les années de services dans la
+    caisse, au mois près, sans les périodes validées ni les rachats ; l'affilié « en
+    activité de navigant » est celui dont les services durent jusqu'au départ, et la
+    cessation d'activité, la fin de ses derniers services, au mois près : le navigant
+    servi jusqu'au mois qui précède ses quarante-cinq ans part à quarante-cinq ans,
+    quand le texte, qui veut une cessation « postérieure » à cet âge, le ferait
+    attendre un mois. Ne sont pas portés : le
+    chômeur indemnisé, l'affilié de R. 426-9 et l'inapte définitif, que la saisie ne
+    connaît pas, ni le navigant professionnel du 1er juillet 1952 qui ouvre à cinquante
+    ans avec dix ans de services, ou six mois de personnel navigant commercial pour les
+    femmes.
+  effet: >-
+    Mesuré par le portage le 4 décembre 2026 : né le 1er février 1942, navigant de
+    vingt-deux à quarante-huit ans, parti en février 1990 : refusé avant, servi
+    désormais au coefficient 0,88, 6 601 € par an au lieu des 7 501 € d'un départ sans
+    coefficient ; né le 1er février 1938, navigant de trente-sept à cinquante ans, parti
+    en 1988 avec treize annuités : servi avant (3 899 € par an), refusé désormais
+    jusqu'à soixante ans. Les exceptions non portées ne touchent que des carrières que
+    la saisie ne décrit pas.
+- version: valeur_n_de_1995
   ecart: >-
     La fiche de régime ouvre la caisse à cinquante ans à toute date (`age_ouverture:
     50`) : le modèle refuse la pension prise par anticipation entre quarante-cinq et
-    cinquante ans, et n'oppose ni les quinze ans de services ou d'affiliation, ni les
-    annuités du taux plein et de la pension proportionnelle qui suivent la valeur N, ni
-    l'ouverture à soixante ans de qui n'a pas ces annuités.
+    cinquante ans, et n'oppose ni les quinze ans d'affiliation, ni les annuités du taux
+    plein et de la pension proportionnelle qui suivent la valeur N, ni l'ouverture à
+    soixante ans de qui n'a pas ces annuités.
   effet: >-
     Mesuré par le portage le 24 novembre 2026, requête du simulateur au statut
     personnel_navigant, salaire 2 : né le 10 février 1957, entré à vingt ans, parti à
@@ -446,12 +469,16 @@ code:
     Depuis 2012, le moteur lit la version vingt_annuites_de_2012 : à la date d'effet,
     cinquante ans et les annuités de l'année d'effet (seize en 2012 à dix-neuf et demie
     en 2019, puis vingt), comptées sur les années de services dans la caisse au départ
-    demandé ; sans elles, soixante ans, où la décote est nulle. Avant 2012, aucune
-    version n'est lue : l'âge est celui de la fiche de régime, `age_ouverture: 50`, sans
-    l'anticipation dès quarante-cinq ans, les quinze ans de services ni les annuités qui
-    suivent la valeur N.
+    demandé ; sans elles, soixante ans, où la décote est nulle. De 1984 à 1995, la
+    version cinquante_ans_de_1984 : cinquante ans avec quinze ans de services, ou en
+    activité et affilié depuis quinze ans, sans jamais dépasser soixante ans ; sinon
+    soixante ans ; dès quarante-cinq ans
+    avec vingt-cinq annuités et une cessation d'activité après quarante-cinq ans. De
+    1995 à 2011, aucune version n'est lue : l'âge est celui de la fiche de régime,
+    `age_ouverture: 50`, sans l'anticipation ni les annuités qui suivent la valeur N.
   javascript: >-
-    moteur/js/droit/ouvrir.js : ouvrir, ageOuverture, ouvertureDesNavigants ;
+    moteur/js/droit/ouvrir.js : ouvrir, ageOuverture, ouvertureDesNavigants,
+    ouvertureDesNavigantsDe1984 ;
     moteur/js/droit/commun.js : SANS_LEUR_BASE
   parametres: >-
     contenu.parametres de chaque version : age_ouverture, age_anticipation,
@@ -463,7 +490,8 @@ code:
     age_sans_condition_de_duree ; legislation/crpn_par_version.csv : parametre, cle,
     cle_fin, valeur ; regimes/crpnpac.yaml, regimes/crpnpac_tranche_2.yaml : age_ouverture
   tests: [tests/test_ouverture_des_navigants.py, tests/test_crpn_par_version.py,
-    tests/test_crpn_ouverture_du_droit.py, tests/js/crpn-ouverture-du-droit.test.js]
+    tests/test_crpn_ouverture_du_droit.py, tests/js/crpn-ouverture-du-droit.test.js,
+    tests/test_crpn_ouverture_de_1984.py, tests/js/crpn-ouverture-de-1984.test.js]
 historique:
 - >-
   2026-11-24 — la fiche naît (note de décision 0009) : l'ouverture de la caisse, que la
@@ -476,3 +504,9 @@ historique:
   la caisse ne s'ouvre avant soixante ans qu'avec les annuités de l'année d'effet ; né le
   1er février 1964, navigant de quarante à cinquante-cinq ans, parti en 2019 avec quinze
   annuités, le départ est refusé, quand le modèle servait 5 285 € par an.
+- >-
+  2026-12-04 — le moteur lit la version cinquante_ans_de_1984 : de 1984 à 1995, la caisse
+  s'ouvre dès quarante-cinq ans avec vingt-cinq annuités, au coefficient de R. 426-18,
+  et à soixante ans sans quinze ans de services ; né le 1er février 1942, navigant de
+  vingt-deux à quarante-huit ans, parti en 1990, la pension est servie, 6 601 € par an,
+  quand le modèle refusait le départ.

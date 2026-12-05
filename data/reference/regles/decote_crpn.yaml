@@ -31,7 +31,8 @@ effet: >-
   depuis le 4 décembre 2026 : né le 1er février 1972, salarié de vingt-deux à trente ans
   puis navigant jusqu'à cinquante-quatre, il a 30 % de décote (vingt-quatre annuités pour
   trente), quand le modèle, qui comptait ses trente-deux années tous régimes, ne lui en
-  retirait aucune.
+  retirait aucune. De 1984 à 1995, la pension prise avant cinquante ans porte depuis le
+  4 décembre 2026 le coefficient de R. 426-18 : 0,88 à quarante-huit ans.
 sources:
   lu_le: 2026-11-24
   prochaine_relecture: 2027-06-30
@@ -490,7 +491,15 @@ textes_a_relire:
     30 juin 1995 ; et la valeur N du fonds chaque année de 1995 à 2011, que la caisse
     calculait (R. 426-5, f)
 approximations:
-- version: [minoration_de_1984, minoration_et_anticipation_de_1995]
+- version: minoration_de_1984
+  ecart: >-
+    L'âge atteint est compté au mois près, l'entrée en jouissance au premier jour du
+    mois ; le texte ne dit pas autrement.
+  effet: >-
+    aucun connu : né le 1er février 1942, navigant de vingt-deux à quarante-huit ans,
+    parti en février 1990, la pension est minorée de 0,88, 6 601 € par an au lieu de
+    7 501 € (portage, 4 décembre 2026)
+- version: minoration_et_anticipation_de_1995
   ecart: >-
     Le modèle refuse tout départ avant cinquante ans (`age_ouverture: 50`) et n'applique
     ni les coefficients de 0,65 à 0,95, ni le coefficient d'anticipation de la pension
@@ -538,11 +547,16 @@ code:
     liquide à cinquante-cinq ans ou plus (colonne `age_minimum`). De 2012 à 2021, le
     moteur lit la version decote_age_et_duree (`FichesDatees`, ses lignes de l'article
     26, II par année d'effet, `par_annee_d_effet`) : `anneesManquantesDesNavigants`, sur
-    les annuités de la caisse. Les versions d'avant 2012 ne sont pas lues : le modèle
-    n'ouvre pas la caisse avant cinquante ans.
+    les annuités de la caisse. De 1984 à 1995, la version minoration_de_1984
+    (`minorationDesNavigants`) : la pension prise avant cinquante ans est multipliée par
+    le coefficient de l'âge atteint, sauf à l'inapte. De 1995 à 2011, la version n'est
+    pas lue (`minorationDesNavigants` ne répond qu'à la version qui porte
+    `annuites_pour_l_anticipation`) : le modèle n'ouvre pas la caisse avant cinquante
+    ans.
   javascript: >-
     moteur/js/droit/liquider.js : liquiderChaqueRegime, decoteOpposable,
-    trimestresDeDecote, retrancheDecote, anneesManquantesDesNavigants ; moteur/js/droit/ouvrir.js : ageTauxPlein,
+    trimestresDeDecote, retrancheDecote, anneesManquantesDesNavigants,
+    minorationDesNavigants ; moteur/js/droit/ouvrir.js : ageTauxPlein,
     dureePropre ; moteur/js/regimes.js : DureesRequisesRegimes
   parametres: >-
     contenu.parametres de chaque version : age_minoration_debut, age_sans_minoration,
@@ -556,7 +570,8 @@ code:
     legislation/duree_requise_regimes_speciaux.csv : crpn_2022, retranche_decote,
     age_minimum
   tests: [tests/test_simulateur.py, tests/test_crpn_par_version.py,
-    tests/test_crpn_decote_2012.py, tests/js/crpn-decote-2012.test.js]
+    tests/test_crpn_decote_2012.py, tests/js/crpn-decote-2012.test.js,
+    tests/test_crpn_ouverture_de_1984.py, tests/js/crpn-ouverture-de-1984.test.js]
 historique:
 - >-
   2026-11-24 — découpée en versions (note de décision 0009) : les coefficients de 1984 et
@@ -575,3 +590,8 @@ historique:
   services valables pour la retraite tels qu'ils sont définis à l'article R. 426-13 »,
   puis R. 6527-28), non la durée tous régimes : `trimestresDeDecote` lit pour elle
   `trimestresPropres`, comme de 2012 à 2021.
+- >-
+  2026-12-04 — de 1984 à 1995, le moteur lit la version minoration_de_1984 : la pension
+  prise entre quarante-cinq et cinquante ans est multipliée par le coefficient de l'âge
+  atteint, de 0,65 à 0,95 (R. 426-18), que l'ouverture de la fiche
+  crpn_ouverture_du_droit permet désormais.

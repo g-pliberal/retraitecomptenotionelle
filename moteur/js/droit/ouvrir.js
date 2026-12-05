@@ -1467,6 +1467,10 @@ export function ouvertureDesNavigants(moteur, periode, carriere) {
   const effet = dateDEffet(carriere);
   const regle = effet === null ? null
     : moteur.fichesDatees.regle(FICHE_DE_L_OUVERTURE_DES_NAVIGANTS, effet);
+  if (regle !== null && regle.annuites_anticipation != null
+      && regle.annees_de_services != null) {
+    return ouvertureDesNavigantsDe1984(moteur, periode, carriere, regle);
+  }
   if (regle === null || regle.annuites_ouverture == null) {
     return null;
   }
@@ -1478,6 +1482,48 @@ export function ouvertureDesNavigants(moteur, periode, carriere) {
   const atteint = servies + 1e-9 >= requises ? carriere.ageDeService(statuts, requises) : null;
   return atteint === null ? Number(regle.age_sans_condition_de_duree)
     : Math.max(Number(regle.age_ouverture), atteint);
+}
+
+/**
+ * L'âge où s'ouvre la pension des navigants de 1984 à 1995 (version
+ * `cinquante_ans_de_1984`). R. 426-15-1, rédaction du 1er juillet 1984 :
+ * cinquante ans, et « immédiatement lorsque la cessation d'activité est
+ * postérieure à l'âge de quarante-cinq ans accomplis, pour l'affilié qui
+ * compte vingt-cinq annuités », la pension étant alors minorée (R. 426-18 :
+ * `minorationDesNavigants`). R. 426-15-2 : sans quinze ans de services,
+ * soixante ans, sauf à l'affilié « en activité de navigant », ici celui dont
+ * les services durent jusqu'au départ, à cinquante ans s'il a été affilié
+ * pour la première fois quinze ans au moins avant. La cessation est la fin
+ * des derniers services dans la caisse.
+ */
+function ouvertureDesNavigantsDe1984(moteur, periode, carriere, regle) {
+  const { statuts, servies } = servicesDansLeRegime(moteur, periode, carriere);
+  const cinquante = Number(regle.age_ouverture);
+  if (servies <= 0) {
+    return Number(regle.age_sans_condition_de_services);
+  }
+  const cessation = carriere.ageDeService(statuts, servies);
+  const enActivite = cessation !== null
+    && cessation + 1 / 12 + 1e-6 >= carriere.age_liquidation;
+  const premiere = carriere.dateDeService(statuts, 1 / 12);
+  const affiliation = premiere === null ? null : carriere.ageAu(premiere);
+  const quinze = Number(regle.annees_de_services);
+  const soixante = Number(regle.age_sans_condition_de_services);
+  let age = soixante;
+  if (servies + 1e-9 >= quinze) {
+    age = Math.max(cinquante, carriere.ageDeService(statuts, quinze));
+  } else if (enActivite && affiliation !== null) {
+    age = Math.max(cinquante, affiliation + quinze);
+  }
+  // Les exceptions avancent l'âge de soixante ans, sans jamais le reculer.
+  age = Math.min(age, soixante);
+  const anticipation = Number(regle.annuites_anticipation);
+  const quaranteCinq = Number(regle.age_anticipation);
+  if (servies + 1e-9 >= anticipation && cessation !== null
+      && cessation + 1e-9 >= quaranteCinq) {
+    age = Math.min(age, Math.max(quaranteCinq, carriere.ageDeService(statuts, anticipation)));
+  }
+  return age;
 }
 
 /**
