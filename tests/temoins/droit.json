@@ -5141,7 +5141,7 @@
    "scenario_actuel.macro.plafond_securite_sociale",
    "scenario_actuel.valeurs_point.achat"
   ],
-  "rendu": "3533c500faa0b562"
+  "rendu": "14f81bae33724ab7"
  },
  "43c7bf11a69453af": {
   "fonctions": [
@@ -6798,6 +6798,13 @@
    "scenario_actuel.calculer"
   ],
   "rendu": "061775382a88913f"
+ },
+ "593c17fb08e040bb": {
+  "fonctions": [
+   "liquider.valeur_du_point",
+   "scenario_actuel.conversions_points.echelle"
+  ],
+  "rendu": "b7836ad5c0805f58"
  },
  "59430a3b0aaa6763": {
   "fonctions": [
@@ -9462,7 +9469,7 @@
    "scenario_actuel.macro.plafond_securite_sociale",
    "scenario_actuel.valeurs_point.achat"
   ],
-  "rendu": "00b2d7c0151220d2"
+  "rendu": "dd00724ffcc73e67"
  },
  "7a885a0e205c48e0": {
   "fonctions": [
@@ -12143,7 +12150,7 @@
   "fonctions": [
    "compte.cotisation_annuelle.par_regime"
   ],
-  "rendu": "f18ad3d9fb8048be"
+  "rendu": "ad4c5e611e81f9bc"
  },
  "9a5c0bd6ec4ddbf5": {
   "fonctions": [
@@ -13694,7 +13701,7 @@
   "fonctions": [
    "revalorisation.derniere_valeur_publiee"
   ],
-  "rendu": "df24777c2659dc37"
+  "rendu": "b0215cf3592aeb90"
  },
  "acc63e7f5126ceb7": {
   "fonctions": [
@@ -17103,7 +17110,7 @@
    "scenario_actuel.calculer",
    "simulateur.carriere_simple"
   ],
-  "rendu": "043674209d777502"
+  "rendu": "370c3fd0e1a1d5ee"
  },
  "d79d1fc0af51b013": {
   "fonctions": [

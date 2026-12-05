@@ -48,7 +48,7 @@
   "valeur": "c86ccdcdd4007cb5"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/12": {
-  "valeur": "b1ffae510033e3b9"
+  "valeur": "1fffbfb75110a39d"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/13": {
   "valeur": "173c48a0640a2e17"
@@ -60,7 +60,7 @@
   "valeur": "ad3012f8341cda3a"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/16": {
-  "valeur": "b767eb25335e4486"
+  "valeur": "371710fdeeead672"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/17": {
   "valeur": "5f1e980f23e64b7b"
@@ -108,10 +108,10 @@
   "valeur": "12ba3891741c18a7"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/32": {
-  "valeur": "b7e6d1af0657a78a"
+  "valeur": "c3d6798adc19f236"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/33": {
-  "valeur": "77ac839651a62561"
+  "valeur": "2e9a836c65911d77"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/34": {
   "valeur": "95b063ab4488e163"
@@ -126,7 +126,7 @@
   "valeur": "931d2bfd6d496600"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/38": {
-  "valeur": "8e31db469a29ac62"
+  "valeur": "53a677bd81320f47"
  },
  "test_cumul_activites.py::cumuls_tires_au_hasard/39": {
   "valeur": "e78fa87a8216e1dd"
@@ -240,7 +240,7 @@
   "valeur": "dab604e27f211f88"
  },
  "test_pcv_sante.py::pcv des professions de santé": {
-  "valeur": "cb93f0aa00f208ed"
+  "valeur": "50a3723da6845df7"
  },
  "test_pont.py::carrières de la grille": {
   "valeur": "5c6079634a23369f"
@@ -486,7 +486,7 @@
   "valeur": "baef61a1b2f844dd"
  },
  "test_web.py::carrières tirées au hasard/47": {
-  "valeur": "34c913613b2e6be6"
+  "valeur": "d7685c8d348d0ff3"
  },
  "test_web.py::carrières tirées au hasard/48": {
   "valeur": "fae3ffd8061afce1"
