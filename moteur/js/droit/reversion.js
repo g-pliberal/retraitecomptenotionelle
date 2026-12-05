@@ -578,6 +578,105 @@ function reversionDesCultes(parametres, conjoint, deces, depart, enfants, regime
     .avec({ part }), parametres, conjoint);
 }
 
+/** Les statuts des agents des chemins de fer secondaires, sédentaire et actif. */
+const STATUTS_DE_1922 = Object.freeze([
+  "agent_chemins_fer_secondaires", "agent_chemins_fer_secondaires_actif",
+]);
+
+/**
+ * La réversion des chemins de fer secondaires (fiche
+ * `reversion_chemins_fer_secondaires`, loi du 22 juillet 1922, article 18) :
+ * la moitié de la pension à la veuve, le veuf n'étant nommé nulle part. Le
+ * mariage doit précéder de `mariage_services_minimum_annees` la cessation des
+ * fonctions (le dernier jour de service au réseau, ou le décès qui le
+ * précède : `cessationDe1922`), sauf enfant né avant elle ; depuis le décret n° 60-142, à défaut, un enfant né au décès et trois
+ * ans de mariage avant lui, ou six ans de mariage au décès si l'agent pouvait
+ * obtenir une pension d'ancienneté, servie alors aux cinquante-cinq ans de la
+ * veuve. L'ancienneté se lit, comme la majoration pour enfants
+ * (`majorationDe1922`), aux seules années de service, stage ôté, sans l'âge.
+ * Depuis le 1er mars 1970, la majoration pour enfants de l'agent parti après
+ * le 30 septembre 1968 suit la réversion pour moitié (décret n° 70-126,
+ * article 1er, I, e, et II, article 11). Le modèle tient tout enfant déclaré
+ * pour issu du mariage, et élevé par la veuve.
+ */
+function reversionDe1922(parametres, carriere, conjoint, deces, lendemain, regime,
+  base, part, majorations, fiche, version, fiabilite, ligne) {
+  const taux = Number(parametres.taux);
+  if (parametres.beneficiaire === "veuve" && conjoint.sexe !== "F") {
+    return ligne(regime, base, 0.0, "veuve_seule", fiche, version, taux, lendemain, fiabilite);
+  }
+  const cessation = cessationDe1922(carriere, deces);
+  const naissances = carriere.naissancesDesEnfants.map(([, naissance]) => naissance);
+  const annees = (fin) => chrono.anneesRevolues(conjoint.mariage, fin);
+  let dateEffet = null;
+  if (naissances.some((naissance) => naissance <= cessation)
+      || annees(cessation) >= parametres.mariage_services_minimum_annees) {
+    dateEffet = lendemain;
+  } else if (parametres.mariage_avant_le_deces_avec_enfant_annees
+      && naissances.some((naissance) => naissance <= deces)
+      && annees(deces) >= parametres.mariage_avant_le_deces_avec_enfant_annees) {
+    dateEffet = lendemain;
+  } else if (parametres.mariage_minimum_annees
+      && annees(deces) >= parametres.mariage_minimum_annees
+      && ancienneteDe1922(parametres, carriere, cessation)) {
+    dateEffet = aLAge(conjoint.naissance, lendemain,
+      parametres.age_minimum_si_seule_la_duree_du_mariage);
+  }
+  if (dateEffet === null) {
+    return ligne(regime, base, 0.0, "mariage", fiche, version, taux, lendemain, fiabilite)
+      .avec({ part });
+  }
+  const majoree = parametres.majoration_reversible
+    && cessation >= parametres.majoration_reversible_cessation_depuis
+    && dateEffet >= parametres.majoration_reversible_effet_depuis;
+  const majoration = majoree
+    ? Number(parametres.majoration_reversible) * ((majorations ?? {})[regime] ?? 0.0) * part
+    : 0.0;
+  return ligne(regime, base, taux * base * part + majoration, "servie", fiche, version, taux,
+    dateEffet, fiabilite, majoration).avec({ part });
+}
+
+/**
+ * Le dernier jour de service de l'agent au réseau (AAAA-MM-JJ), lu comme le
+ * fait `pensionDe1922` : la veille du départ quand sa dernière année dans les
+ * statuts du régime est celle du départ, sinon la fin de cette année, ou du
+ * dernier mois qu'elle compte ; le jour du décès, s'il vient avant. Sans
+ * année dans ces statuts, la veille du départ.
+ */
+function cessationDe1922(carriere, deces) {
+  let derniere = null;
+  for (const ligne of carriere.lignes) {
+    if (ligne.cotise && STATUTS_DE_1922.includes(ligne.affiliation)
+        && ligne.annee <= carriere.anneeLiquidation
+        && (derniere === null || ligne.annee > derniere.annee)) {
+      derniere = ligne;
+    }
+  }
+  const declare = carriere.dateLiquidation;
+  const mois = derniere === null ? 0
+    : Math.min(12, Math.max(1, Math.round((derniere.fraction_annee ?? 1) * 12)));
+  const fin = derniere === null || derniere.annee >= declare.annee
+    ? new Date(Date.UTC(declare.annee, declare.mois - 1, 0)).toISOString().slice(0, 10)
+    : new Date(Date.UTC(derniere.annee, mois, 0)).toISOString().slice(0, 10);
+  return deces < fin ? deces : fin;
+}
+
+/**
+ * L'agent pouvait-il obtenir une pension d'ancienneté à sa cessation ? Ses
+ * années de service dans les statuts du régime, stage ôté, atteignent celles
+ * de la catégorie A, ou celles de la catégorie B après les années de service
+ * actif qui l'y rangent.
+ */
+function ancienneteDe1922(parametres, carriere, cessation) {
+  const services = parametres.services_d_anciennete_annees;
+  const borne = Number(cessation.slice(0, 4));
+  const annees = carriere.dureeDeService(STATUTS_DE_1922, borne) - 1;
+  const actives = carriere.dureeDeService([STATUTS_DE_1922[1]], borne);
+  return annees + 1e-9 >= Number(services.categorie_a)
+    || (actives + 1e-9 >= Number(parametres.services_actifs_categorie_b_annees)
+      && annees + 1e-9 >= Number(services.categorie_b));
+}
+
 /**
  * La réversion de la caisse des membres du CESE (règlement de la caisse,
  * articles 11, 12, 15, 18 et 19) : la moitié de la pension hors majoration (`base`
@@ -2078,6 +2177,12 @@ export function reversion(moteur, pensions, carriere, annee, decesSuppose = null
     if (fiche.id === "cultes_alsace_moselle_reversion") {
       lignes.set(regime, reversionDesCultes(parametres, conjoint, deces, depart, enfants,
         regime, base, part, fiche, version, lendemain, fiabilite, ligne));
+      autresBases += lignes.get(regime).montant;
+      continue;
+    }
+    if (fiche.id === "reversion_chemins_fer_secondaires") {
+      lignes.set(regime, reversionDe1922(parametres, carriere, conjoint, deces, lendemain,
+        regime, base, part, majorations, fiche, version, fiabilite, ligne));
       autresBases += lignes.get(regime).montant;
       continue;
     }

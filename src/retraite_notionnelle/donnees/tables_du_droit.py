@@ -1189,6 +1189,7 @@ class Reversions:
               "reversion_carmf", "reversion_asv_medecins",
               "reversion_cese", "reversion_cci_paris", "ravgdt_reversion",
               "cultes_alsace_moselle_reversion",
+              "reversion_chemins_fer_secondaires",
               "majoration_forfaitaire_reversion")
 
     def __init__(self, racine: Path) -> None:

@@ -914,6 +914,7 @@ avantages:
       - reversion
       - reversion_fonction_publique
       - cultes_alsace_moselle_reversion
+      - reversion_chemins_fer_secondaires
       - reversion_agirc_arrco
       - reversion_asv_medecins
       - reversion_carcdsf

@@ -12,7 +12,7 @@ regimes:
 - chemins_fer_secondaires
 etape: liquider_chaque_regime
 face: droit
-etat: manquante
+etat: approchee
 lit:
 - assure.deces, et la cessation des fonctions de l'agent
 - union.debut, d'un mariage, et les enfants issus du mariage
@@ -23,11 +23,16 @@ ecrit:
   régime
 dates_qui_decident:
 - liquidation.date_effet
-# Les versions forment un partage de la date d'effet de la réversion (§ 4.1). Le
-# moteur les lirait par la branche de la fonction publique
-# (MOITIE_SOUS_CONDITION_DE_MARIAGE, dans moteur/js/droit/reversion.js) : la moitié,
-# la condition de mariage. Elle n'y est pas encore : la ligne du régime le dit, sans
-# montant.
+- conjoint.deces
+# Les versions forment un partage de la date d'effet de la réversion et du décès
+# (§ 4.1) : le décret n° 61-1141 range sous l'ancienne règle les veuves dont le mari
+# est mort « antérieurement au 14 février 1960 », date que le modèle prend pour pivot
+# du décès, la règle nouvelle valant depuis le 19 février 1960 (lendemain de la
+# publication du décret n° 60-142) pour la date d'effet ; les décès du 14 au 18
+# février, dont la date d'effet est le 1er mars, la reçoivent. Le
+# moteur les lit par sa branche propre (reversionDe1922, dans
+# moteur/js/droit/reversion.js) : la moitié, la veuve seule, la condition de mariage,
+# la jouissance différée et la majoration pour enfants.
 versions:
 - id: avant_le_regime
   statut: lue
@@ -37,6 +42,7 @@ versions:
   nee_de: LEGIARTI000006757611
   bornes:
     liquidation.date_effet: [null, 1923-01-01]
+    conjoint.deces: [null, 1960-02-14]
   contenu:
     droit: aucune réversion au régime avant le 1er janvier 1923
   exemples: aucun trouvé
@@ -51,6 +57,7 @@ versions:
   nee_de: JORFTEXT000000509717
   bornes:
     liquidation.date_effet: [1923-01-01, 1928-04-01]
+    conjoint.deces: [null, 1960-02-14]
   contenu:
     droit: >-
       la moitié de la pension du mari à la veuve ; à défaut de veuve habile, la
@@ -84,6 +91,7 @@ versions:
   nee_de: LEGIARTI000006757602
   bornes:
     liquidation.date_effet: [1928-04-01, 1943-01-01]
+    conjoint.deces: [null, 1960-02-14]
   contenu:
     droit: >-
       la moitié de la pension du mari à la veuve ; à défaut de veuve, aux orphelins de
@@ -118,7 +126,8 @@ versions:
      citation: "Les dispositions de la présente ordonnance, sauf celles prévues aux articles 4 et 11, prendront effet du 1er janvier 1943."}
   nee_de: LEGIARTI000006757603
   bornes:
-    liquidation.date_effet: [1943-01-01, 1960-02-19]
+    liquidation.date_effet: [1943-01-01, null]
+    conjoint.deces: [null, 1960-02-14]
   contenu:
     droit: >-
       la moitié à la veuve, aux conditions de 1928 ; à chaque orphelin, jusqu'à vingt
@@ -148,7 +157,8 @@ versions:
      citation: "Nonobstant la condition d'antériorité prévue ci-dessus en a et b si le mariage antérieur ou postérieur à la cessation de l'activité a duré au moins six années, le droit à pension de veuve est acquis si le mari a obtenu ou pouvait obtenir au moment de son décès une pension d'ancienneté. L'entrée en jouissance de la pension est éventuellement différée jusqu'à la date à laquelle la veuve atteindra son cinquante-cinquième anniversaire."}
   nee_de: JORFTEXT000000507330
   bornes:
-    liquidation.date_effet: [1960-02-19, 1961-10-22]
+    liquidation.date_effet: [null, 1961-10-22]
+    conjoint.deces: [1960-02-14, null]
   contenu:
     droit: >-
       la moitié de la pension à la veuve ; à chaque orphelin 10 % jusqu'à vingt et un
@@ -176,6 +186,9 @@ versions:
       mariage_minimum_annees: 6
       age_minimum: null
       age_minimum_si_seule_la_duree_du_mariage: 55
+      mariage_avant_le_deces_avec_enfant_annees: 3
+      services_d_anciennete_annees: {categorie_a: 30, categorie_b: 25}
+      services_actifs_categorie_b_annees: 15
       orphelins: {taux_chacun: 0.10, jusqu_a: 21}
       fiabilite: haute
   exemples: aucun trouvé
@@ -194,6 +207,7 @@ versions:
   nee_de: JORFTEXT000000685300
   bornes:
     liquidation.date_effet: [1961-10-22, null]
+    conjoint.deces: [1960-02-14, null]
   contenu:
     droit: >-
       la règle de 1960 ; une allocation aux veuves non remariées, ou remariées et
@@ -216,6 +230,12 @@ versions:
       mariage_minimum_annees: 6
       age_minimum: null
       age_minimum_si_seule_la_duree_du_mariage: 55
+      mariage_avant_le_deces_avec_enfant_annees: 3
+      services_d_anciennete_annees: {categorie_a: 30, categorie_b: 25}
+      services_actifs_categorie_b_annees: 15
+      majoration_reversible: 0.50
+      majoration_reversible_cessation_depuis: "1968-10-01"
+      majoration_reversible_effet_depuis: "1970-03-01"
       orphelins: {taux_chacun: 0.10, jusqu_a: 21}
       allocation_des_veuves_d_avant_1960: {taux_par_annee_de_service: 0.015, somme_forfaitaire_nouveaux_francs: 2200}
       fiabilite: haute
@@ -224,11 +244,22 @@ versions:
     l'index LEGI, le Journal officiel et les pages de la CNAV, le 24 novembre 2026
 approximations:
 - version: [loi_de_1922, loi_de_1928, regime_de_1943, decret_de_1960, decret_de_1961]
-  ecart: le modèle ne liquide pas de réversion au régime ; sa ligne le dit, sans montant
+  ecart: >-
+    les orphelins (10 % chacun jusqu'à vingt et un ans depuis 1943, la demi-pension
+    sans veuve habile) ne sont pas servis, ni les versements du compte rendus aux
+    ayants droit de l'agent mort avant quinze ans de service ; la pension de réforme
+    (b du décret n° 60-142 et décret n° 60-141) n'est pas modélisée ; le modèle tient
+    tout enfant déclaré pour issu du mariage et élevé par la veuve ; l'ancienneté que
+    veut le mariage de six ans se lit aux seules années de service (trente, vingt-cinq
+    après quinze ans de service actif), sans l'âge, comme celle de la majoration pour
+    enfants ; la condition d'antériorité au seul accident de service (1922 à 1960) n'est
+    pas portée ; la majoration reversée n'est servie que si la réversion prend effet le
+    1er mars 1970 ou après, alors que l'article 11 du décret n° 70-126 n'en diffère que
+    l'effet pécuniaire : la veuve d'un agent parti d'octobre 1968 à février 1970 et mort
+    avant le 1er mars 1970 n'en reçoit rien
   effet: >-
-    calcul posé à la main : la veuve de l'agent du cas A (12 755 € en 1990) a 6 378 €
-    par an, et 7 015 € si les trois enfants ouvrent la majoration (la moitié de
-    14 030 €)
+    non mesuré pour les orphelins et la réforme ; la majoration de la veuve dont la
+    réversion prend effet avant le 1er mars 1970 : la moitié de celle de l'agent, perdue
 - version: [decret_de_1961]
   ecart: >-
     l'allocation des veuves dont le mari est mort avant le 14 février 1960 n'est pas
@@ -271,23 +302,27 @@ sources:
       décret n° 60-141 du 12 février 1960
     date: 2026-11-24
 effet: >-
-  Les veuves d'agents du régime : le modèle ne leur sert rien du régime.
+  Les veuves d'agents du régime : le modèle leur sert la moitié de la pension de
+  l'agent, sous la condition de mariage de la version, et la moitié de sa majoration
+  pour enfants depuis 1970 ; rien au veuf ni aux orphelins.
 code:
   moteur: >-
-    la règle manque : la réversion du régime n'est pas liquidée ; à l'intégration, la
-    fiche s'ajoute à MOITIE_SOUS_CONDITION_DE_MARIAGE, qui doit lire
-    mariage_minimum_annees nul comme « sans condition de rechange » (le moteur compare
-    aujourd'hui une durée à ce nombre), refuser le veuf, et différer à cinquante-cinq
-    ans la réversion ouverte par la seule durée du mariage
+    la réversion du régime, liquidée au décès par sa branche propre : la moitié de la
+    pension à la veuve, rien au veuf (motif veuve_seule), la condition de mariage de
+    la version de la date d'effet et du décès, la jouissance différée aux cinquante-cinq ans de la
+    veuve quand seuls les six ans de mariage l'ouvrent, et, depuis le 1er mars 1970,
+    la moitié de la majoration pour enfants de l'agent parti après le 30 septembre 1968
   javascript: >-
-    moteur/js/droit/reversion.js : reversion, MOITIE_SOUS_CONDITION_DE_MARIAGE,
-    mariageSuffit
+    moteur/js/droit/reversion.js : reversion, reversionDe1922, ancienneteDe1922
   parametres: >-
     contenu.parametres de chaque version : taux, beneficiaire, ex_conjoints,
     mariage_services_minimum_annees, mariage_minimum_annees, age_minimum, fiabilite,
     orphelins, age_minimum_si_seule_la_duree_du_mariage,
+    mariage_avant_le_deces_avec_enfant_annees, services_d_anciennete_annees,
+    services_actifs_categorie_b_annees, majoration_reversible,
+    majoration_reversible_cessation_depuis, majoration_reversible_effet_depuis,
     allocation_des_veuves_d_avant_1960
-  tests: [tests/test_reversion.py, tests/js/moteur.test.js]
+  tests: [tests/test_chemins_fer_secondaires.py]
 historique:
 - >-
   2026-11-24 — la fiche naît, proposée hors du dépôt avec le fichier du régime :
@@ -303,3 +338,8 @@ historique:
   (« divorce ou de séparation de corps » y devient « divorce et ») ; sans date d'effet
   propre, il vaut depuis le lendemain de sa publication, le 19 février 1960, comme le
   décret n° 61-1141 depuis le 22 octobre 1961.
+- >-
+  2026-12-05 — la règle servie (sixième lot de l'intégration) : la moitié à la veuve
+  sous la condition de mariage de chaque version, le veuf refusé, la jouissance
+  différée à cinquante-cinq ans, la majoration pour enfants reversée pour moitié
+  depuis le 1er mars 1970 (décret n° 70-126, article 1er, I, e, II et article 11).

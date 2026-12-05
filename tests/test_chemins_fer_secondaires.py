@@ -575,3 +575,171 @@ def test_depuis_octobre_1992_la_revalorisation_du_jour_d_effet_n_est_pas_servie(
     1993 : rien du 1,013 de ce jour."""
     assert _servie(simulateur, datetime.date(1993, 1, 1), datetime.date(1993, 6, 30)) \
         == pytest.approx(1.0)
+
+
+# LA RÉVERSION (fiche ``reversion_chemins_fer_secondaires``) : la moitié de la
+# pension de l'agent à sa veuve (loi du 22 juillet 1922, article 18), sous la
+# condition de mariage de 1922 (trois ans avant la cessation des fonctions, ou
+# un enfant né des conjoints à cette date), puis, pour une réversion qui prend
+# effet depuis le 19 février 1960 (décret n° 60-142), deux ans avant la
+# cessation, sauf enfant issu du mariage avant elle ; à défaut, six ans de
+# mariage au décès si le mari pouvait obtenir une pension d'ancienneté,
+# jouissance différée aux cinquante-cinq ans de la veuve ; ou, avec un enfant
+# issu du mariage au décès, trois ans de mariage avant le décès. Le texte ne
+# nomme que la veuve. Pension de l'agent posée à 10 000 € par an.
+
+PENSION_DE_L_AGENT = 10_000.0
+
+
+def _reversion(simulateur, deces, mariage, naissance=1925, debut=1950, fin=1984,
+               statut=SEDENTAIRE, sexe="H", conjoint_ne="1928", naissances=(),
+               majoration=None, avant_le_depart=False):
+    """La ligne de réversion du régime laissée par l'agent né le 15 janvier
+    `naissance`, en service de `debut` à `fin`, parti à soixante ans, mort le
+    jour `deces`."""
+    from facade import reversion
+    from retraite_notionnelle.donnees.chargement import Fiabilite
+    from facade import avec_lignes
+    profil = Carriere.depuis_profil(
+        naissance, sexe, "salarie_prive_non_cadre", 21.0, 60.0, simulateur.macro,
+        nombre_enfants=len(naissances), naissances_enfants=tuple(naissances),
+        conjoint={"naissance": conjoint_ne, "sexe": "H" if sexe == "F" else "F",
+                  "mariage": mariage, "ressources": None},
+        deces=deces)
+    carriere = avec_lignes(profil, _carriere(statut, naissance, debut, fin, {}, 60.0).lignes)
+    options = {"majorations": {"chemins_fer_secondaires": majoration}} if majoration else {}
+    resultat = reversion(simulateur.scenario_actuel,
+                         [("chemins_fer_secondaires", PENSION_DE_L_AGENT, Fiabilite.HAUTE)],
+                         carriere, int(deces[:4]), avant_le_depart=avant_le_depart, **options)
+    ligne, = resultat.regimes
+    return ligne
+
+
+def test_la_veuve_recoit_la_moitie_de_la_pension(simulateur):
+    """Article 18, rédaction du décret n° 60-142 : « La pension de retraite est
+    réversible pour moitié au profit de la veuve ». Mariée en 1950, l'agent
+    parti en février 1985 et mort le 10 juin 1995 : 5 000 € dès le 1er juillet
+    1995."""
+    ligne = _reversion(simulateur, "1995-06-10", "1950-06")
+    assert (ligne.taux, ligne.montant, ligne.motif, ligne.version, ligne.date_effet) == (
+        0.50, 5_000.0, "servie", "decret_de_1961", "1995-07-01")
+
+
+def test_le_texte_ne_nomme_que_la_veuve(simulateur):
+    """Aucune rédaction de l'article 18 ne donne de pension au veuf d'une
+    agente."""
+    ligne = _reversion(simulateur, "1995-06-10", "1950-06", sexe="F")
+    assert (ligne.montant, ligne.motif) == (0.0, "veuve_seule")
+
+
+@pytest.mark.parametrize(("mariage", "deces", "naissances", "montant", "effet"), [
+    # Marié deux ans au moins avant la cessation (le dernier jour de service,
+    # 31 décembre 1984) : servie.
+    ("1982-12", "1987-06-10", (), 5_000.0, "1987-07-01"),
+    # Un an avant la cessation, mort trois ans après, sans enfant : rien.
+    ("1984-01", "1988-06-10", (), 0.0, "1988-07-01"),
+    # Un enfant issu du mariage avant la cessation : servie, sans durée.
+    ("1984-01", "1988-06-10", ("1984-10",), 5_000.0, "1988-07-01"),
+    # Un enfant né après la cessation, trois ans de mariage au décès : servie.
+    ("1984-01", "1988-06-10", ("1986-10",), 5_000.0, "1988-07-01"),
+    # Un enfant né après la cessation, deux ans de mariage au décès : rien.
+    ("1985-09", "1988-06-10", ("1986-10",), 0.0, "1988-07-01"),
+    # Six ans de mariage au décès, sans enfant, après trente-cinq ans de
+    # services : servie aux cinquante-cinq ans de la veuve, née en 1950.
+    ("1986-01", "1995-06-10", (), 5_000.0, "2005-02-01"),
+])
+def test_les_conditions_de_mariage_du_decret_de_1960(simulateur, mariage, deces, naissances,
+                                                      montant, effet):
+    ligne = _reversion(simulateur, deces, mariage, naissances=naissances, conjoint_ne="1950")
+    assert (ligne.montant, ligne.date_effet) == (montant, effet)
+
+
+def test_les_six_ans_de_mariage_veulent_une_pension_d_anciennete(simulateur):
+    """« Si le mari a obtenu ou pouvait obtenir au moment de son décès une
+    pension d'ancienneté » : vingt années de services du sédentaire (1965 à
+    1984), sous les trente de l'ancienneté, ne la lui ouvrent pas."""
+    ligne = _reversion(simulateur, "1995-06-10", "1986-01", debut=1965, conjoint_ne="1950")
+    assert (ligne.montant, ligne.motif) == (0.0, "mariage")
+
+
+@pytest.mark.parametrize(("deces", "montant", "version"), [
+    # Mort en 1958 : la règle de 1928, trois ans de mariage avant la
+    # cessation (31 décembre 1954) ; marié en décembre 1952, rien.
+    ("1958-06-10", 0.0, "regime_de_1943"),
+    # Mort en 1961 : les deux ans du décret n° 60-142 suffisent.
+    ("1961-06-10", 5_000.0, "decret_de_1960"),
+])
+def test_avant_1960_le_mariage_veut_trois_ans(simulateur, deces, montant, version):
+    ligne = _reversion(simulateur, deces, "1952-12", naissance=1895, debut=1930, fin=1954,
+                       conjoint_ne="1900")
+    assert (ligne.montant, ligne.version) == (montant, version)
+
+
+@pytest.mark.parametrize(("naissance", "debut", "fin", "deces", "majoration"), [
+    # Parti en février 1985, après le 30 septembre 1968 : la moitié de la
+    # majoration de 1 000 € suit la réversion (décret n° 70-126, article 1er,
+    # I, e, et II).
+    (1925, 1950, 1984, "1995-06-10", 500.0),
+    # Parti en février 1965, avant : la majoration ne suit pas.
+    (1905, 1930, 1964, "1975-06-10", 0.0),
+])
+def test_la_majoration_pour_enfants_suit_la_reversion_depuis_1970(simulateur, naissance, debut,
+                                                                   fin, deces, majoration):
+    ligne = _reversion(simulateur, deces, "1930-06", naissance=naissance, debut=debut, fin=fin,
+                       conjoint_ne="1908", majoration=1_000.0)
+    assert (ligne.majoration, ligne.montant) == (majoration, 5_000.0 + majoration)
+
+
+def test_la_cessation_est_le_dernier_jour_de_service_au_reseau(simulateur):
+    """Décret n° 70-126, article 1er, II : « agents qui quittent le service
+    après le 30 septembre 1968 ». L'agent en service de 1946 à 1960, qui ne
+    liquide qu'en février 1985, a quitté le service le 31 décembre 1960 : sa
+    majoration ne suit pas la réversion. Marié en 1970, il ne l'était pas deux
+    ans avant sa cessation, et ses quinze années de services ne lui ouvraient
+    pas de pension d'ancienneté : rien à la veuve."""
+    ligne = _reversion(simulateur, "1995-06-10", "1950-06", debut=1946, fin=1960,
+                       majoration=1_000.0)
+    assert (ligne.montant, ligne.majoration) == (5_000.0, 0.0)
+    ligne = _reversion(simulateur, "1995-06-10", "1970-06", debut=1946, fin=1960)
+    assert (ligne.montant, ligne.motif) == (0.0, "mariage")
+
+
+@pytest.mark.parametrize(("mariage", "montant"), [("1952-01-01", 0.0), ("1951-12-31", 5_000.0)])
+def test_trois_ans_de_mariage_avant_le_dernier_jour_de_service(simulateur, mariage, montant):
+    """Article 18 de 1928 : « le mariage est de trois ans au moins antérieur à
+    l'époque à laquelle le mari aura cessé ses fonctions ». Dernier jour de
+    service le 31 décembre 1954 : le mariage du 1er janvier 1952 n'a pas trois
+    ans, celui de la veille les a."""
+    ligne = _reversion(simulateur, "1958-06-10", mariage, naissance=1895, debut=1930, fin=1954,
+                       conjoint_ne="1900")
+    assert ligne.montant == montant
+
+
+@pytest.mark.parametrize(("deces", "montant", "version"), [
+    # Mort le 5 février 1960 : « antérieurement au 14 février 1960 », l'ancienne
+    # règle (décret n° 61-1141), les trois ans ; marié en décembre 1952, rien.
+    ("1960-02-05", 0.0, "regime_de_1943"),
+    ("1960-02-20", 5_000.0, "decret_de_1960"),
+])
+def test_le_deces_d_avant_le_14_fevrier_1960_garde_l_ancienne_regle(simulateur, deces, montant,
+                                                                    version):
+    ligne = _reversion(simulateur, deces, "1952-12", naissance=1895, debut=1930, fin=1954,
+                       conjoint_ne="1900")
+    assert (ligne.montant, ligne.version) == (montant, version)
+
+
+def test_l_enfant_ne_au_deces_ouvre_la_jouissance_immediate(simulateur):
+    """Six ans de mariage et un enfant né après la cessation : la jouissance
+    est immédiate (« la jouissance de pension est immédiate »), non différée
+    aux cinquante-cinq ans de la veuve, née en 1950."""
+    ligne = _reversion(simulateur, "1995-06-10", "1986-01", naissances=("1987-05",),
+                       conjoint_ne="1950")
+    assert (ligne.montant, ligne.date_effet) == (5_000.0, "1995-07-01")
+
+
+def test_l_agent_mort_en_service(simulateur):
+    """Mort en service le 10 juin 1983, marié en 1982 sans enfant : rien ;
+    marié en 1979, deux ans avant le décès qui fait la cessation : servie."""
+    for mariage, montant in (("1982-06", 0.0), ("1979-06", 5_000.0)):
+        ligne = _reversion(simulateur, "1983-06-10", mariage, avant_le_depart=True)
+        assert ligne.montant == montant
