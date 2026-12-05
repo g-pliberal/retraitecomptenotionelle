@@ -29990,6 +29990,7 @@ null
 "majoration_pour_tierce_personne":{"depuis":"2005-09-01","indice":227},
 "minimum_de_l_invalide":{"depuis":"2005-09-01","part_du_traitement":0.5,"taux_d_invalidite":60},
 "pension_d_invalidite_deduite":true,
+"regime_additionnel":{"anciennete_ans":15,"depuis":"2005-09-01"},
 "rente_viagere_d_invalidite":{"depuis":"2005-09-01","indice_du_seuil":681},
 "services_requis_ans":15,
 "trimestres_a_echoir_de_l_invalide":{"depuis":"2005-09-01"},
@@ -30008,6 +30009,7 @@ null
 "majorations_pour_enfants_des_complementaires":true,
 "minimum_de_l_invalide":{"depuis":"2005-09-01","part_du_traitement":0.5,"taux_d_invalidite":60},
 "minoration":"enseignant_titulaire_du_public",
+"regime_additionnel":{"anciennete_ans":15,"depuis":"2005-09-01"},
 "rente_viagere_d_invalidite":{"depuis":"2005-09-01","indice_du_seuil":681},
 "services_requis_ans":15,
 "trimestres_a_echoir_de_l_invalide":{"depuis":"2005-09-01"}
@@ -30042,6 +30044,7 @@ null
 "majorations_pour_enfants_des_complementaires":true,
 "minimum_de_l_invalide":{"depuis":"2005-09-01","part_du_traitement":0.5,"taux_d_invalidite":60},
 "minoration":"enseignant_titulaire_du_public",
+"regime_additionnel":{"anciennete_ans":15,"depuis":"2005-09-01"},
 "rente_viagere_d_invalidite":{"depuis":"2005-09-01","indice_du_seuil":681},
 "services_instituteurs_par_liquidation":[
 {"ans":15,"liquidations_depuis":"2011-07-01","mois":4},
@@ -30066,6 +30069,7 @@ null
 "majorations_pour_enfants_des_complementaires":true,
 "minimum_de_l_invalide":{"depuis":"2005-09-01","part_du_traitement":0.5,"taux_d_invalidite":60},
 "minoration":"enseignant_titulaire_du_public",
+"regime_additionnel":{"anciennete_ans":15,"depuis":"2005-09-01"},
 "rente_viagere_d_invalidite":{"depuis":"2005-09-01","indice_du_seuil":681},
 "services_requis_ans":15,
 "trimestres_a_echoir_de_l_invalide":{"depuis":"2005-09-01"}
@@ -30082,6 +30086,7 @@ null
 "majorations_pour_enfants_des_complementaires":true,
 "minimum_de_l_invalide":{"depuis":"2005-09-01","part_du_traitement":0.5,"taux_d_invalidite":60},
 "minoration":"enseignant_titulaire_du_public",
+"regime_additionnel":{"anciennete_ans":15,"depuis":"2005-09-01"},
 "rente_viagere_d_invalidite":{"depuis":"2005-09-01","indice_du_seuil":681},
 "services_requis_ans":15,
 "trimestres_a_echoir_de_l_invalide":{"depuis":"2005-09-01"}
@@ -33823,7 +33828,7 @@ null
 "fermeture":null,
 "gestionnaires":["cnavpl"],
 "integre_dans":null,
-"manque":"Le libéral non réglementé installé depuis 2019 relève du régime général et du RCI, celui installé avant reste à la CNAVPL et à la Cipav : le statut `liberal_non_reglemente` le route ainsi, à la date d'installation. Le droit d'option de 2019 à 2023, par lequel un affilié d'avant pouvait rejoindre la sécurité sociale des indépendants, n'est pas porté ; ni la cotisation de la CNAVPL sur les revenus d'avant 1949, qui n'existait pas. Les cent points que D. 643-1 attribue au trimestre d'un accouchement ne le sont pas non plus : le modèle ne connaît pas la date de naissance des enfants.",
+"manque":"Le libéral non réglementé installé depuis 2019 relève du régime général et du RCI, celui installé avant reste à la CNAVPL et à la Cipav : le statut `liberal_non_reglemente` le route ainsi, à la date d'installation. Le droit d'option de 2019 à 2023, par lequel un affilié d'avant pouvait rejoindre la sécurité sociale des indépendants, n'est pas porté ; ni la cotisation de la CNAVPL sur les revenus d'avant 1949, qui n'existait pas. Les cent points que D. 643-1 attribue au trimestre d'un accouchement sont servis depuis le 4 décembre 2026 (fiche `cnavpl_points_d_accouchement`).",
 "nom":"Caisse nationale d'assurance vieillesse des professions libérales, régime de base",
 "population":"Professions libérales réglementées et, jusqu'en 2018, non réglementées",
 "raison_hors_champ":"",

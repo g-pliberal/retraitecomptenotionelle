@@ -127,6 +127,30 @@ export const REGIMES_DE_L_AVANTAGE = new Set([
   "regime_general", "arrco", "arrco_tranche_2", "agirc", "agirc_arrco", "unirs",
 ]);
 
+/** Le régime additionnel des maîtres, qui peut partir avec l'avantage. */
+export const REGIME_ADDITIONNEL = "enseignants_prive_additionnel";
+
+/**
+ * La date où part le régime additionnel du maître qui a l'avantage : celle de
+ * l'avantage. Sa liquidation « prend effet à la date à laquelle il est admis
+ * au bénéfice […] 3° Ou d'un avantage temporaire de retraite servi par
+ * l'Etat », et « ne peut être liquidée qu'une seule fois » (décret
+ * n° 2005-1233, article 6, puis R. 914-139), au maître qui n'en touchait
+ * aucun au 31 août 2005 et qui justifie de l'ancienneté de la loi n° 2005-5,
+ * article 3 (R. 914-138, 2°) : le paramètre `regime_additionnel` de la
+ * version. null sinon : le capital de qui ne la justifie pas vient avec la
+ * pension du régime général.
+ */
+export function departDeLAdditionnel(moteur, carriere, avantage) {
+  const regle = avantage === null ? undefined
+    : version(moteur, carriere)?.parametres?.regime_additionnel;
+  if (regle === undefined || premierJour(avantage.debut) < String(regle.depuis)) {
+    return null;
+  }
+  const age = carriere.ageDeService([...STATUTS_DU_MAITRE], Number(regle.anciennete_ans));
+  return age !== null && age <= carriere.age_liquidation + EPSILON ? avantage.debut : null;
+}
+
 const REGIME_GENERAL = "regime_general";
 const FONCTION_PUBLIQUE = "fonction_publique_etat";
 const EPSILON = 1e-9;

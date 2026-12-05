@@ -998,3 +998,38 @@ def test_avant_2006_les_droits_des_seuls_services(s):
     sans = _avantage(s.scenario_actuel.calculer(_mere(s, 1935, 28.0, 60.0, [])))
     avec = _avantage(s.scenario_actuel.calculer(_mere(s, 1935, 28.0, 60.0, enfants)))
     assert _termes(avec)["arrco"] == pytest.approx(_termes(sans)["arrco"], abs=0.01)
+
+
+# LE RÉGIME ADDITIONNEL PART AVEC L'AVANTAGE. Sa liquidation « prend effet à
+# la date à laquelle [le maître] est admis au bénéfice : 1° D'une pension de
+# vieillesse du régime général […] ; 3° Ou d'un avantage temporaire de
+# retraite servi par l'Etat », et « ne peut être liquidée qu'une seule fois »
+# (décret n° 2005-1233, article 6, puis R. 914-139), au maître qui justifie
+# de l'ancienneté de quinze ans de la loi n° 2005-5, article 3 (R. 914-138) ;
+# celui qui ne la justifie pas reçoit un capital « à la date à laquelle [il
+# est] admis au bénéfice d'une pension de vieillesse du régime général ».
+
+ADDITIONNEL = "enseignants_prive_additionnel"
+
+
+def test_le_regime_additionnel_part_avec_l_avantage(s):
+    # Cas B : maîtresse depuis 28 ans, partie à 60 ans en février 2009,
+    # l'avantage court jusqu'en mai 2013.
+    carriere = _maitresse(s, 1949, 28.0, 60.0)
+    assert _depart_de(s, carriere, ADDITIONNEL) == (DateMois(2009, 2), "depart")
+    assert _depart_de(s, carriere, "regime_general") == (DateMois(2013, 5), MOTIF)
+
+
+def test_sans_quinze_ans_de_services_l_additionnel_attend_le_regime_general(s):
+    # L'incapable de dix ans de services a l'avantage sans durée
+    # (R. 914-121, 2°), pas l'ancienneté de R. 914-138 : son capital vient
+    # avec la pension du régime général, à la fin de l'avantage.
+    radiee = {"pension": None, "inaptitude": False,
+              "radiation": {"age": 55.0, "imputable": False, "taux": 70}}
+    carriere = Carriere.depuis_parcours(
+        annee_naissance=1953, sexe="F", metiers=[Metier(MAITRE, 45.0, 1.0)],
+        age_liquidation=55.0, macro=s.macro, mois_naissance=1, jour_naissance=15,
+        invalidite=radiee)
+    general = _depart_de(s, carriere, "regime_general")
+    assert general[0] != DateMois(2008, 2)
+    assert _depart_de(s, carriere, ADDITIONNEL) == general

@@ -735,6 +735,12 @@ export function departsEtDemandes(moteur, carriereSaisie) {
     }
     parRegime.set(code, quand ?? [declare, MOTIF_DEPART]);
   }
+  // Le régime additionnel du maître part avec l'avantage temporaire, non avec
+  // le régime général qui le suit (R. 914-139, `retrep.js`).
+  const additionnel = retrep.departDeLAdditionnel(moteur, carriereSaisie, avantage);
+  if (additionnel !== null && parRegime.has(retrep.REGIME_ADDITIONNEL)) {
+    parRegime.set(retrep.REGIME_ADDITIONNEL, [additionnel, MOTIF_DEPART]);
+  }
   for (const [code, propre] of propres) {
     const [quand, motif] = parRegime.get(code);
     if (motif === MOTIF_OUVERTURE && propre.rang <= declare.rang && declare.rang < quand.rang) {
