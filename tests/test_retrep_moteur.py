@@ -171,6 +171,33 @@ def test_cas_b_l_avantage_minore_de_4_5_pour_cent(s):
     assert avantage.paliers[0].mensualite * 12 == pytest.approx(brut * 0.955, rel=1e-4)
 
 
+
+def test_cas_b_l_avantage_revalorise_comme_les_pensions(s):
+    # L'avantage servi suit les pensions qu'il remplace (lecture retenue,
+    # déclarée, lot du 4 décembre, Q76) : sa base, la pension du régime
+    # général, de 1 % au 1er avril 2009, 0,9 % en 2010, 2,1 % en 2011 et en
+    # 2012, 1,3 % en 2013 ; son complémentaire, la valeur du point de l'Arrco,
+    # 1,1648 € puis 1,1799, 1,1884, 1,2135, 1,2414 et 1,2513 € au 1er avril.
+    # Six paliers de février 2009 à avril 2013, la minoration gardée.
+    avantage = _avantage(s.scenario_actuel.calculer(_maitresse(s, 1949, 28.0, 60.0)))
+    general = 28054.06 * 0.5 * 128 / 161
+    points = 3621.52 + 191.73
+    reval = [1.0, 1.01, 1.009, 1.021, 1.021, 1.013]
+    valeurs = [1.1648, 1.1799, 1.1884, 1.2135, 1.2414, 1.2513]
+    debuts = [DateMois(2009, 2)] + [DateMois(annee, 4) for annee in range(2009, 2014)]
+    assert [palier.du for palier in avantage.paliers] == debuts
+    coefficient = 1.0
+    for palier, taux, valeur in zip(avantage.paliers, reval, valeurs):
+        coefficient *= taux
+        attendu = (general * coefficient + points * valeur) * 0.955
+        assert palier.mensualite * 12 == pytest.approx(attendu, rel=2e-4)
+        assert palier.taux == pytest.approx(0.955)
+    # Avril 2012 : 15 835 € par an, contre 14 892 € au départ.
+    assert avantage.paliers[4].mensualite * 12 == pytest.approx(15835, abs=2)
+    assert avantage.total == pytest.approx(
+        sum(p.mensualite * (p.au.rang - p.du.rang + 1) for p in avantage.paliers))
+
+
 def test_la_minoration_lit_la_duree_de_l_enseignant_public(s):
     # Née en janvier 1947, entrée à 21 ans, partie à 60 ans en février 2007 :
     # 156 trimestres. L'enseignant public dont le droit s'ouvre en 2007 en

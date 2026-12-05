@@ -62,6 +62,8 @@
  * (L. 351-12 depuis 1985) entre dans la base, depuis 1980 : les « règles suivies par le
  * régime général » la comprennent, le « toutefois » ne borne que la durée
  * (lecture déclarée, lot du 4 décembre, Q75 ; `majorationDuRegimeGeneral`).
+ * Servi, l'avantage est revalorisé comme les pensions qu'il remplace, chacune
+ * selon son régime (lecture déclarée, Q76 ; `revaloriser`).
  *
  * Ce que ce module ne lit pas encore : les services d'instituteur titulaire du
  * public et ceux du premier degré hors échelle qui complètent les quinze ans
@@ -88,6 +90,7 @@ import * as liquider from "./liquider.js";
 import * as ouvrir from "./ouvrir.js";
 import * as invalidite from "./invalidite.js";
 import { primesSoumises } from "../primes.js";
+import { menerAuMois } from "../revalorisation.js";
 
 /** La fiche du régime. */
 export const FICHE_DU_RETREP = "retrep_avantages_temporaires";
@@ -729,10 +732,19 @@ export function chiffrer(moteur, carriere, avantage) {
   const generale = majorationDuRegimeGeneral(pleine);
   let brut = 0.0;
   const termes = [];
+  // Ce que chaque régime apporte au brut, et sa pension : la revalorisation
+  // de l'avantage servi les suit (`revaloriser`).
+  const parts = [];
   for (const pension of pleine.regimes) {
     if (!REGIMES_DE_L_AVANTAGE.has(pension.regime)) {
       continue;
     }
+    const brutAvant = brut;
+    const noter = () => {
+      if (brut !== brutAvant) {
+        parts.push({ pension, part: brut - brutAvant });
+      }
+    };
     let montant = pension.montant;
     // La majoration de 10 % du parent de trois enfants (L. 351-12) suit la
     // base du régime général, quelle que soit sa durée.
@@ -748,6 +760,7 @@ export function chiffrer(moteur, carriere, avantage) {
       brut += montant;
       termes.push(`${pension.regime} ${montant.toFixed(2)} € (dont `
         + `${majoration.toFixed(2)} € de majoration pour enfants)`);
+      noter();
       continue;
     }
     const aEchoir = avantage.aEchoir;
@@ -771,6 +784,7 @@ export function chiffrer(moteur, carriere, avantage) {
         + (deduite !== null ? ` sous déduction de la pension d'invalidité `
           + `${deduite.toFixed(2)} €` : ""));
       brut += servi;
+      noter();
       continue;
     }
     if (pension.regime === REGIME_GENERAL && proratisation !== null && requis > 0) {
@@ -794,6 +808,7 @@ export function chiffrer(moteur, carriere, avantage) {
           + (deduite !== null ? ` sous déduction de la pension d'invalidité `
             + `${deduite.toFixed(2)} €` : ""));
         brut += deduite !== null ? Math.max(0.0, montant - deduite) : montant;
+        noter();
         continue;
       }
     }
@@ -806,12 +821,14 @@ export function chiffrer(moteur, carriere, avantage) {
       termes.push(`${pension.regime} ${montant.toFixed(2)} €${dont(avant)} sous déduction de `
         + `la pension d'invalidité ${deduite.toFixed(2)} €`);
       brut += servi;
+      noter();
       continue;
     }
     const avant = montant;
     montant = majorer(montant);
     brut += montant;
     termes.push(`${pension.regime} ${montant.toFixed(2)} €${dont(avant)}`);
+    noter();
   }
   const minoration = avantage.minoration;
   let montant = brut * (1.0 - minoration);
@@ -838,7 +855,7 @@ export function chiffrer(moteur, carriere, avantage) {
     + (minoration > 0 ? ` × (1 − ${(100 * minoration).toFixed(3)} %)` : "")
     + borne
     + `, du ${avantage.debut} au ${avantage.fin}`;
-  return { brut, montant, borne: borne !== "", detail };
+  return { brut, montant, borne: borne !== "", detail, parts };
 }
 
 /**
@@ -949,37 +966,85 @@ function pensionDInvaliditeAuDepart(moteur, carriere) {
 
 /**
  * L'avantage, en prestation temporaire du résultat (`temporaire.js`) : servi
- * du premier mois de l'avantage au mois qui précède sa fin, à la mensualité
- * de son départ, en euros de ce départ ; null sans avantage.
+ * du premier mois de l'avantage au mois qui précède sa fin, en euros de
+ * chaque mois servi : la mensualité de son départ, revalorisée comme les
+ * pensions qu'il remplace (`revaloriser`) ; null sans avantage.
  */
 export function prestation(moteur, carriere, _sortie = null) {
   const avantage = examiner(moteur, carriere);
   if (avantage === null) {
     return null;
   }
-  const { brut, montant, borne, detail } = chiffrer(moteur, carriere, avantage);
+  const { brut, montant, borne, detail, parts } = chiffrer(moteur, carriere, avantage);
+  const coefficient = revaloriser(moteur, avantage, parts);
   return pendantLAvantage(CODE_DE_L_AVANTAGE, avantage, montant,
-    borne ? 1.0 : 1.0 - avantage.minoration, borne ? montant : brut, detail);
+    borne ? 1.0 : 1.0 - avantage.minoration, borne ? montant : brut,
+    `${detail}, revalorisé comme les pensions du régime général et des `
+      + "complémentaires qu'il remplace (lecture déclarée, lot du 4 décembre, Q76)",
+    coefficient);
+}
+
+/**
+ * Le coefficient qui mène l'avantage de son premier mois au mois `mois` : la
+ * moyenne de ceux des pensions qu'il remplace, chacune menée par la règle de
+ * son régime (`menerAuMois`), pondérée par ce qu'elle apporte à l'avantage
+ * (`parts` de `chiffrer`) ; la base « liquidée selon les règles suivies par le
+ * régime général » comme sa pension, l'avantage complémentaire comme les
+ * points de l'institution. Aucun texte lu ne dit comment l'État revalorise
+ * l'avantage servi : il le revalorise comme les pensions qu'il remplace
+ * jusqu'au taux plein, lecture retenue et déclarée (lot du 4 décembre, Q76) ;
+ * la question va à la Caisse des dépôts. La minoration, la déduction de la
+ * pension d'invalidité et les bornes du traitement de l'invalide, fixées au
+ * départ, suivent le même coefficient.
+ */
+function revaloriser(moteur, avantage, parts) {
+  const pensions = parts.filter((p) => p.part > 0 && p.pension.montant > 0);
+  const poids = pensions.reduce((somme, p) => somme + p.part, 0.0);
+  const coefficients = new Map();
+  return (mois) => {
+    if (pensions.length === 0 || !(poids > 0) || mois.rang <= avantage.debut.rang) {
+      return 1.0;
+    }
+    if (!coefficients.has(mois.rang)) {
+      const menees = menerAuMois(moteur, pensions.map((p) => p.pension), avantage.debut, mois);
+      let somme = 0.0;
+      pensions.forEach((p, i) => {
+        somme += p.part * menees[i] / p.pension.montant;
+      });
+      coefficients.set(mois.rang, somme / poids);
+    }
+    return coefficients.get(mois.rang);
+  };
 }
 
 /**
  * Une prestation servie chaque mois de l'avantage, à la mensualité de
- * `montant` par an, en euros du départ.
+ * `montant` par an au départ, menée à chaque mois par `coefficient` (en euros
+ * du mois servi), ou fixe sans lui ; un palier par mensualité.
  */
-function pendantLAvantage(code, avantage, montant, taux, base, detail) {
+function pendantLAvantage(code, avantage, montant, taux, base, detail, coefficient = null) {
   const mois = avantage.fin.rang - avantage.debut.rang;
-  const mensualite = montant / 12;
   const parAnnee = new Map();
+  const paliers = [];
+  let total = 0.0;
   for (let k = 0; k < mois; k += 1) {
-    const annee = avantage.debut.plusMois(k).annee;
-    parAnnee.set(annee, (parAnnee.get(annee) ?? 0.0) + mensualite);
+    const courant = avantage.debut.plusMois(k);
+    const facteur = coefficient === null ? 1.0 : coefficient(courant);
+    const mensualite = montant / 12 * facteur;
+    total += mensualite;
+    parAnnee.set(courant.annee, (parAnnee.get(courant.annee) ?? 0.0) + mensualite);
+    const dernier = paliers.at(-1);
+    if (dernier && Math.abs(dernier.mensualite - mensualite) <= EPSILON) {
+      dernier.au = courant;
+    } else {
+      paliers.push({ du: courant, au: courant, taux, base: base * facteur, mensualite });
+    }
   }
   const annuites = [...parAnnee.entries()].sort((a, b) => a[0] - b[0]);
   return {
     code, regime: "retrep", version: avantage.version,
     debut: avantage.debut, fin: avantage.fin, mois,
-    paliers: [{ du: avantage.debut, au: avantage.fin.plusMois(-1), taux, base, mensualite }],
-    annuites, total: mensualite * mois, detail,
+    paliers, annuites, total, detail,
   };
 }
 
