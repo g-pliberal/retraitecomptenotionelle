@@ -574,6 +574,12 @@ class PeriodeRegime:
     #: la limite en trimestres, l'abattement et la durée qui l'annule, ou
     #: ``None``.
     regles_de_l_anticipation: str | None
+    #: Durée d'assurance totale, en trimestres, au-delà de laquelle une ligne du
+    #: barème daté qui exige un rang de trimestre de surcote (le 1 % du « 2° »
+    #: de D. 351-1-4) s'ouvre à la place de ce rang : la MSA des non-salariés,
+    #: « au-delà de cent soixante-quatre trimestres » (D. 732-42, décret
+    #: n° 2006-1611). ``None`` : le rang.
+    surcote_seuil_de_duree: int | None
     #: Barème d'abattement des régimes en points. ``decote_du_regime_de_base``
     #: applique le coefficient de minoration ci-dessus ; ``agirc_arrco``
     #: applique les coefficients d'anticipation propres à ce régime.
@@ -2684,6 +2690,10 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
     "surcote_bareme": lambda p, lieu: p.get("surcote_bareme"),
     "majoration_apres_age": lambda p, lieu: p.get("majoration_apres_age"),
     "regles_de_l_anticipation": lambda p, lieu: p.get("regles_de_l_anticipation"),
+    "surcote_seuil_de_duree": lambda p, lieu: (
+        None if p.get("surcote_seuil_de_duree") is None
+        else int(p["surcote_seuil_de_duree"])
+    ),
     "abattement_points": lambda p, lieu: p.get("abattement_points", "decote_du_regime_de_base"),
     "bareme_anticipation": lambda p, lieu: p.get("bareme_anticipation"),
     "points_abattus_a_l_age": lambda p, lieu: bool(p.get("points_abattus_a_l_age", False)),

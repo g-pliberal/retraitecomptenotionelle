@@ -6149,6 +6149,22 @@ export function coefficientSurcoteDatee(moteur, periode, carriere, trimestres, r
   for (const valides of parAnnee.values()) {
     acquis -= valides;
   }
+  // La durée totale au terme de chaque trimestre civil, les trimestres d'une
+  // année pris depuis janvier, comme pour la durée requise ci-dessous : la MSA
+  // des non-salariés y lit son seuil de cent soixante-quatre trimestres
+  // (`surcote_seuil_de_duree`, D. 732-42, décret n° 2006-1611).
+  const horsAnnees = acquis;
+  const dureeAuTrimestre = (date) => {
+    let duree = horsAnnees;
+    for (const [annee, valides] of parAnnee) {
+      if (annee < date.annee) {
+        duree += valides;
+      } else if (annee === date.annee) {
+        duree += Math.min(valides, Math.floor((date.mois - 1) / 3) + 1);
+      }
+    }
+    return duree;
+  };
   let debutDuree = null;
   if (acquis >= requis) {
     debutDuree = SURCOTE_DEPUIS;
@@ -6197,7 +6213,7 @@ export function coefficientSurcoteDatee(moteur, periode, carriere, trimestres, r
       restants.set(courant.annee, restants.get(courant.annee) - 1);
       const apres65 = courant.annee * 4 + Math.floor((courant.mois - 1) / 3) > trimestre65;
       // Un trimestre de durée prend le taux de son dernier mois : voir le Python.
-      dates.push([enDuree ? courant.plusMois(2) : courant, apres65]);
+      dates.push([enDuree ? courant.plusMois(2) : courant, apres65, dureeAuTrimestre(courant)]);
     }
     courant = courant.plusMois(3);
   }
@@ -6227,7 +6243,8 @@ export function coefficientSurcoteDatee(moteur, periode, carriere, trimestres, r
   if (!moteur.surcoteBaremes.connait(periode.surcote_bareme ?? "")) {
     return [1.0 + (periode.surcote_par_trimestre ?? 0.0) * dates.length, null];
   }
-  return moteur.surcoteBaremes.coefficient(periode.surcote_bareme, dates, fin);
+  return moteur.surcoteBaremes.coefficient(periode.surcote_bareme, dates, fin,
+    periode.surcote_seuil_de_duree ?? null);
 }
 
 export function surcotePoints(moteur, periode, carriere, trimestres, requis, ageLiquidation,

@@ -50,7 +50,7 @@ valeurs_de_repli:
   ircec_raap_taux_amenage: 6
   ircec_racd: 10
   ircec_racl: 10
-  msa_non_salaries: 11
+  msa_non_salaries: 12
   msa_rco: 6
   msa_salaries: 16
   nric: 4

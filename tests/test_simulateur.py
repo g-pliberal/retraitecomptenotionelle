@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import re
 
 import csv
 from pathlib import Path
@@ -7794,6 +7795,42 @@ def test_la_msa_des_non_salaries_date_sa_surcote_comme_d_732_42(simulateur):
     )
     assert liquider.abattement_points(scenario,
         periode, carriere, 176, 160, 62.0, 2010) == pytest.approx(1.0 + 0.0075 * 3 + 0.0125 * 4)
+
+
+def test_la_msa_compte_sa_surcote_de_2007_et_2008_au_dela_de_164_trimestres(simulateur):
+    """D. 732-42, rédaction du décret n° 2006-1611 (LEGIARTI000006597433),
+    « applicables aux pensions prenant effet à compter du 1er janvier 2007 » :
+    « 1° Pour les assurés nés avant 1949 et dont la pension prend effet avant
+    le 1er janvier 2009 », « a) 3 % par année jusqu'à ce que l'assuré justifie
+    d'une durée d'assurance et de périodes reconnues équivalentes égale à cent
+    soixante-quatre trimestres ou 0,75 % par trimestre » ; « b) 4 % par année
+    au-delà de cent soixante-quatre trimestres ou 1 % par trimestre » ; « c) 5 %
+    par année après le soixante-cinquième anniversaire de l'assuré ou 1,25 % par
+    trimestre ». Le seuil est la durée totale, et non le rang du trimestre de
+    surcote, que D. 351-1-4 compte au régime général.
+    """
+    scenario = simulateur.scenario_actuel
+
+    def coefficient(naissance, debut, depart):
+        carriere = simulateur.carriere_simple(
+            annee_naissance=naissance, sexe="H", affiliation="exploitant_agricole",
+            age_debut=debut, age_liquidation=depart, jour_naissance=15,
+        )
+        pension = next(p for p in scenario.calculer(carriere).pensions_par_regime
+                       if p.regime == "msa_non_salaries")
+        return float(re.search(r"coefficient de majoration ([0-9.]+)", pension.detail).group(1))
+
+    # Né le 15 janvier 1940, installé en 1958, pension au 1er février 2007 :
+    # 184 trimestres dès la fin de 2003. Douze trimestres de surcote, de 2004
+    # à 2006 : cinq jusqu'à ses soixante-cinq ans, tous au-delà de 164, à 1 % ;
+    # sept après, à 1,25 %. Le rang en donnait quatre à 0,75 % : 12,75 %.
+    assert coefficient(1940, 18, 67) == pytest.approx(1.0 + 0.01 * 5 + 0.0125 * 7)
+    # Né le 15 janvier 1944, installé en 1965, pension au 1er février 2008 :
+    # 156 trimestres à la fin de 2003, la durée minimale de 152 atteinte, la
+    # surcote court du deuxième trimestre de 2004 (soixante ans en janvier) à
+    # la fin de 2007, quinze trimestres : les sept qui portent la durée de 158
+    # à 164, à 0,75 %, les huit suivants à 1 %. Le rang donnait 14 %.
+    assert coefficient(1944, 21, 64) == pytest.approx(1.0 + 0.0075 * 7 + 0.01 * 8)
 
 
 def test_la_carmf_majore_des_62_ans_puis_moins_apres_65_et_plus_rien_a_70(simulateur):

@@ -2855,18 +2855,23 @@ export class SurcoteBaremes {
   /**
    * Coefficient de majoration pour ces trimestres de surcote, datés.
    *
-   * @param {Array<[DateMois, boolean]>} trimestres premier mois de chaque
-   *   trimestre civil de surcote, dans l'ordre, et s'il suit l'âge majoré.
+   * @param {Array<[DateMois, boolean, number?]>} trimestres premier mois de
+   *   chaque trimestre civil de surcote, dans l'ordre, s'il suit l'âge majoré,
+   *   et la durée totale d'assurance à son terme.
    * @param {DateMois|null} effet date d'effet de la pension, qui choisit la
    *   version de la fiche (décret n° 2006-1611, article 3).
+   * @param {number|null} seuil durée totale au-delà de laquelle s'ouvre une
+   *   ligne qui exige un rang de trimestre de surcote, à la place de ce rang :
+   *   la MSA des non-salariés, « au-delà de cent soixante-quatre trimestres »
+   *   (D. 732-42, décret n° 2006-1611). `null` : le rang.
    * @returns {[number, number|null]} coefficient et fiabilité.
    */
-  coefficient(bareme, trimestres, effet = null) {
+  coefficient(bareme, trimestres, effet = null, seuil = null) {
     const lignes = this._lignesDe(bareme, effet);
     const servis = new Map();
     let total = 0.0;
     let fiabilite = null;
-    trimestres.forEach(([date, apres65], indice) => {
+    trimestres.forEach(([date, apres65, duree], indice) => {
       const rang = indice + 1;
       // Le rang du mois, de l'année et du mois : la façade passe des dates
       // qui n'en ont que les champs.
@@ -2876,7 +2881,8 @@ export class SurcoteBaremes {
         if (mois < premier || (dernier !== null && mois >= dernier)) {
           continue;
         }
-        if (rang < rangMinimum || (condition65 && !apres65)) {
+        const ouverte = seuil !== null && rangMinimum > 1 ? duree > seuil : rang >= rangMinimum;
+        if (!ouverte || (condition65 && !apres65)) {
           continue;
         }
         if (maximum !== null && maximum !== undefined && (servis.get(numero) ?? 0) >= maximum) {

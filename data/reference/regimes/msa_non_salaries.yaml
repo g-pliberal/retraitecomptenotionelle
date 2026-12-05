@@ -324,7 +324,7 @@ liquidation:
       touche pas ; au compte des scénarios 2 à 6, la question est posée au
       propriétaire (fiche cotisation_vieillesse_agricole_avant_2003).
   - du: 2004-01-01
-    au: 2009-01-01
+    au: 2007-01-01
     age_ouverture: 60
     age_taux_plein: 65
     duree_requise_trimestres: 160
@@ -415,6 +415,46 @@ liquidation:
       qu'il écrit pour les trimestres d'avant 2009 est ramené à 0,75 %
       par trimestre, comme la fiche du régime général le fait pour la
       même période.
+      La période est coupée au 1er janvier 2007 pour le seuil de durée de
+      la surcote (période suivante) : rien d'autre n'y change. La coupe
+      répète une valeur de repli à côté d'un renvoi (cliquet du régime
+      porté de 11 à 12 le 5 décembre 2026).
+  - du: 2007-01-01
+    au: 2009-01-01
+    age_ouverture: 60
+    age_taux_plein: 65
+    duree_requise_trimestres: 160
+    duree_requise_par_generation: duree_requise_par_generation
+    duree_requise_table: [msa_non_salaries_2005]
+    taux_plein: 1.0
+    salaire_reference: carriere_entiere
+    decote_par_trimestre: 0.0125
+    decote_par_generation: bareme_minoration_regimes_en_points
+    surcote_par_trimestre: 0.0075
+    surcote_points: surcote_regime_general
+    surcote_bareme: surcote_regime_general
+    surcote_seuil_de_duree: 164
+    avantages_non_contributifs:
+      [majoration_enfants, minimum_vieillesse, pension_majoree_reference, reversion]
+    textes:
+      surcote_points: {id: LEGIARTI000006585547, depuis: "2004-01-01"}
+      surcote_bareme: {id: LEGIARTI000006585547, depuis: "2004-01-01"}
+      surcote_seuil_de_duree: {id: LEGIARTI000006597433, depuis: "2007-01-01"}
+    notes: >-
+      Les mêmes règles que la période précédente, dont les notes valent ici,
+      au seuil de durée de la surcote près.
+      MAIS LE 1 % NE SE COMPTE PAS AU RANG : pour les pensions de 2007 et
+      2008, D. 732-42 dans sa rédaction du décret n° 2006-1611
+      (LEGIARTI000006597433) sert 0,75 % par trimestre « jusqu'à ce que
+      l'assuré justifie d'une durée d'assurance et de périodes reconnues
+      équivalentes égale à cent soixante-quatre trimestres », 1 % « au-delà
+      de cent soixante-quatre trimestres », 1,25 % après soixante-cinq ans,
+      là où D. 351-1-4 passe à 1 % au cinquième trimestre de surcote
+      (`surcote_seuil_de_duree`, depuis le 5 décembre 2026). Le texte borne
+      ce 1° aux nés avant 1949 : aucun né après 1948 n'a soixante ans avant
+      2009, ni donc de trimestre de surcote dans une pension de 2007 ou
+      2008. Les pensions de 2004 à 2006, à un seul taux, restent à la
+      période précédente.
   - du: 2009-01-01
     au: 2011-07-01
     age_ouverture: 60

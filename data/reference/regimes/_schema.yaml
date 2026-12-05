@@ -973,6 +973,17 @@ champs_periode:
     valeurs: ["regime_general", "fonction_publique", "cnbf", "cnavpl", "banque_de_france"]
     defaut: null
 
+  surcote_seuil_de_duree:
+    description: >-
+      Durée d'assurance totale, tous régimes, en trimestres, au-delà de
+      laquelle s'ouvre la ligne du barème daté qui exige un rang de trimestre
+      de surcote (le 1 % du régime général), à la place de ce rang ; la durée
+      se compte au terme de chaque trimestre civil de surcote. La MSA des
+      non-salariés, pensions de 2007 et 2008 : 164, « au-delà de cent
+      soixante-quatre trimestres » (D. 732-42, décret n° 2006-1611). `null` :
+      le rang.
+    defaut: null
+
   abattement_points:
     description: >-
       Barème d'abattement d'un régime EN POINTS liquidé avant le taux plein.

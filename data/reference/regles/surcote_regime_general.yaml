@@ -46,12 +46,15 @@ sources:
     propre texte, que les versions ne couvrent pas. La CNAVPL date ses trimestres par
     son barème (fiche `cnavpl_surcote`, depuis le 23 novembre 2026) ; la MSA des
     non-salariés les date par ces versions depuis le 2 décembre 2026 (action 191,
-    étape 7, troisième lot), D. 732-42 suivant D. 351-1-4 date pour date. Deux mots
-    restent à trancher : D. 732-42, dans sa rédaction du décret n° 2006-1611,
-    article 2, compte le taux de 1 % « au-delà de cent soixante-quatre trimestres »
-    pour les nés avant 1949 partis avant 2009, là où le barème compte le rang du
-    trimestre de surcote ; et ses « 3 % par année pour la première année » peuvent
-    se lire à l'année civile, quand le barème compte les quatre premiers trimestres.
+    étape 7, troisième lot), D. 732-42 suivant D. 351-1-4 date pour date, sauf le
+    1 % des nés avant 1949 partis avant 2009, que D. 732-42, dans sa rédaction du
+    décret n° 2006-1611, sert « au-delà de cent soixante-quatre trimestres » de
+    durée totale, et non au cinquième trimestre de surcote : la période de la MSA
+    le porte par `surcote_seuil_de_duree` depuis le 5 décembre 2026 (lecture A,
+    déclarée ; l'autre lecture, durée minimale plus trimestres de surcote, est
+    demandée à la MSA). Un mot reste : ses « 3 % par année pour la première année »
+    peuvent se lire à l'année civile, quand le barème compte les quatre premiers
+    trimestres.
   lectures:
   - type: legifrance
     reference: >-
