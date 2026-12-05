@@ -1,20 +1,20 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: vert
-sources: 108680c60ab15f56f9b59b1a3d6754451e7238cb
-date: 2026-12-05T18:41:32Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47552762376
+sources: ed932849c1bded3604059ee68f3a7cdccbc92e5c
+date: 2026-12-05T19:03:43Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47555012506
 presomptions: rouge
 presomptions_echecs:
   - "FAILED tests/test_simulateur.py::test_le_militaire_a_limite_haute_parti_a_52_ans_a_la_decote_des_civils - assert 21923.47691577249 == 22576.421105421687 ± 2.25764"
 durees:
-  fabrique: 657
-  suite: 650
-  tranche_1: 650
-  tranche_2: 335
-  tranche_3: 441
-  tranche_4: 422
-  garde: 269
+  fabrique: 742
+  suite: 463
+  tranche_1: 373
+  tranche_2: 309
+  tranche_3: 429
+  tranche_4: 463
+  garde: 202
 bouge:
-  temoins: 6 sur 1011
-  plus_grand_ecart: "statut_personnel_navigant_1965, scénario 6 : 25 549 € → 25 579 € par an (+0,12 %)"
+  temoins: 9 sur 1011
+  plus_grand_ecart: "statut_veterinaire_1955, scénario 2 : 12 628 € → 12 681 € par an (+0,42 %)"
