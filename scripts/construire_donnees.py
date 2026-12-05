@@ -956,6 +956,10 @@ def _champs_du_paquet(p) -> dict:
                 # La CARPV depuis 2013 : absent, au prorata des mois.
                 **({"prorata_au_trimestre_civil": True}
                    if p.prorata_au_trimestre_civil else {}),
+                # Celles de la CAVAMAC : absent, toute la cotisation versée
+                # ouvre des droits.
+                **({"droits_au_taux_de_calcul": True}
+                   if p.droits_au_taux_de_calcul else {}),
                 **({"reduction_du_forfait_a_l_accouchement":
                        p.reduction_du_forfait_a_l_accouchement}
                    if p.reduction_du_forfait_a_l_accouchement else {}),

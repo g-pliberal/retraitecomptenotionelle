@@ -1182,6 +1182,12 @@ class PeriodeRegime:
     #: début d'activité » et « proratisée au nombre de trimestres » (statuts,
     #: article 44). Faux : au prorata des mois. Voir ``acquerir``.
     prorata_au_trimestre_civil: bool = False
+    #: LES DROITS AU SEUL TAUX DE CALCUL, sur le chemin des cotisations portées
+    #: au rendement : la part de la cotisation versée que ``taux_calcul_points``
+    #: dit génératrice, la fraction du taux d'appel au-delà de 100 % n'ouvrant
+    #: « pas de droit supplémentaire » — la CAVAMAC (décret n° 92-1372). Faux :
+    #: toute la cotisation versée. Voir ``acquerir``.
+    droits_au_taux_de_calcul: bool = False
     #: LA DISPENSE DE DROIT DU DÉBUT D'EXERCICE, sans points : le nombre
     #: d'années dispensées, l'âge que l'affilié ne doit pas avoir atteint
     #: quand l'exercice débute, la première année de cotisation que la fiche
@@ -2831,6 +2837,8 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
         float(v) for v in p.get("cotisation_forfaitaire_par_annee_d_exercice") or ()),
     "forfait_entier_l_annee_partielle": lambda p, lieu: bool(
         p.get("forfait_entier_l_annee_partielle") or False),
+    "droits_au_taux_de_calcul": lambda p, lieu: bool(
+        p.get("droits_au_taux_de_calcul") or False),
     "cotisation_entiere_l_annee_de_cessation": lambda p, lieu: tuple(sorted(
         (str(statut), str(depuis)) for statut, depuis
         in (p.get("cotisation_entiere_l_annee_de_cessation") or {}).items())),

@@ -2,7 +2,8 @@
 # source_id: openfisca_points (régimes couverts), agirc_arrco_points,
 #            ircantec_points, cnavpl_parametres (les autres)
 # unite: pension annuelle brute obtenue par euro de cotisation effectivement
-#        versée (part salarié + part employeur), à l'âge du taux plein
+#        versée (part salarié + part employeur), à l'âge du taux plein ; sauf
+#        la CAVAMAC, par euro de sa seule part statutaire (bloc plus bas)
 #
 # CE FICHIER N'EST PLUS LA SOURCE PRINCIPALE
 # ------------------------------------------
@@ -175,23 +176,17 @@ cavom_complementaire,2016,2100,0.0612,haute
 # 8,1806 €, maintenant ainsi le taux de rendement du régime à 5,04 % ». Le
 # calcul se refait sur trois exercices : 0,3829 / 7,597 en 2023, 0,3994 /
 # 7,9246 en 2024, 0,4123 / 8,1806 en 2026 — 5,04 % les trois fois.
-# MAIS C'EST LE RENDEMENT HORS TAUX D'APPEL, et le taux d'appel de cette
-# section est le plus lourd du catalogue : 100 % jusqu'en 1992, 110 % en 1993,
-# 127,5 % en 1998, 129,5 % en 2001, 142,86 % de 2004 à 2018, 129,5 % ensuite,
-# 121,6 % en 2026. La fraction qui excède 100 % « n'ouvre pas de droit
-# supplémentaire », dit le décret de 1992 : un compte notionnel porte ce qui
-# est VERSÉ, et le rendement de ce versement est 5,04 % divisé par l'appel.
-# Avant 2019 le 5,04 % lui-même n'est pas publié — et la notice du décret de
-# 1997 dit que la réforme visait justement « à diminuer le rendement », donc
-# qu'il était plus élevé. Ces lignes sont donc un PLANCHER pour les années
-# anciennes, et elles sont marquées `estimee`.
-cavamac_complementaire,1968,1992,0.0504,estimee
-cavamac_complementaire,1993,1997,0.0458,estimee
-cavamac_complementaire,1998,2000,0.0395,estimee
-cavamac_complementaire,2001,2003,0.0389,estimee
-cavamac_complementaire,2004,2018,0.0353,estimee
-cavamac_complementaire,2019,2025,0.0389,moyenne
-cavamac_complementaire,2026,2100,0.0414,haute
+# C'EST LE RENDEMENT DE LA PART STATUTAIRE, les 6,30 %, hors taux d'appel : la
+# fraction de l'appel qui excède 100 % (110 % en 1993, 127,5 % en 1998, 129,5 %
+# en 2002, 142,9 % de 2004 à 2017, 129,5 % ensuite, 121,6 % depuis 2022)
+# « n'ouvre pas de droit supplémentaire » (décret n° 92-1372), et le moteur ne
+# porte au rendement que la part statutaire (`droits_au_taux_de_calcul` de la
+# fiche ; Q17, D1, recommandation du lot retenue le 5 décembre 2026, déclarée). Avant 2023, le
+# 5,04 % n'est pas publié : prolongé, `estimee` — la notice du décret de 1997
+# dit que la réforme visait « à diminuer le rendement », qui était donc plus
+# élevé avant.
+cavamac_complementaire,1968,2022,0.0504,estimee
+cavamac_complementaire,2023,2100,0.0504,haute
 # CPRN, section C : le rapport de la valeur de service au coût d'acquisition du
 # point, tous deux publiés. Pour 2004 à 2012, c'est le rapport de l'IGAS sur la
 # caisse (n° 2012-110P) qui donne les deux séries, année par année — coût

@@ -1904,6 +1904,16 @@ champs_periode:
       `false` : au prorata des mois.
     defaut: false
 
+  droits_au_taux_de_calcul:
+    description: >-
+      Les droits d'un régime dont les cotisations sont portées au rendement
+      (`rendements_points.csv`) : ceux de la seule part que `taux_calcul_points`
+      dit génératrice, et non de toute la cotisation versée, la fraction du
+      taux d'appel au-delà de 100 % n'ouvrant « pas de droit supplémentaire »
+      (décret n° 92-1372, article 1er : la CAVAMAC). Le rendement de la ligne
+      est alors celui de cette part. `null` : toute la cotisation versée.
+    defaut: null
+
   reduction_du_forfait_a_l_accouchement:
     description: >-
       La part du forfait remise à l'assurée l'année où elle accouche : « Sont

@@ -36,10 +36,9 @@ inventaire:
     L'assiette est reconstituée par un facteur moyen de commissions, qui ne
     décrit aucun assuré en particulier, et plafonnée à treize plafonds de la
     sécurité sociale, quand le texte la borne d'un plancher et d'un plafond
-    propres. La part de la cotisation appelée au-delà du taux statutaire
-    ouvre des droits au modèle, qui applique à toute la cotisation versée
-    le rendement de l'année de liquidation, quand le texte dit qu'elle
-    « n'ouvre pas de droit supplémentaire ». La règle d'âge d'avant le
+    propres. Le rendement technique de 5,04 %, publié depuis 2023, est
+    supposé le même avant : le coefficient de référence et les points
+    annuels d'avant ne sont pas lus. La règle d'âge d'avant le
     1er juillet 2011, publiée au Journal
     officiel en fac-similé et au Bulletin officiel, est supposée celle des
     statuts de 2011. Le capital unique versé sous 1 500 points (statuts de
@@ -50,9 +49,8 @@ inventaire:
     ans (avant l'âge légal jusqu'au 31 décembre 2023) ne sont servis.
     La cotisation de l'année de cessation, « due intégralement jusqu'au
     31 décembre » depuis le 1er juillet 2011 (statuts de 2011, article 6),
-    garde avant cette date le prorata des mois : les statuts d'avant ne sont
-    pas lus. Ni la cotisation facultative de fin de carrière (article 9) ni
-    l'année de radiation du conjoint collaborateur, elle aussi « due
+    l'est aussi avant au modèle, les statuts d'avant n'étant pas lus. Ni
+    la cotisation facultative de fin de carrière (article 9) ni l'année de radiation du conjoint collaborateur, elle aussi « due
     intégralement » (article 5), ne sont portées.
 structure:
   type_calcul: points
@@ -334,14 +332,16 @@ cotisation:
       dont l'index n'a que les titres. `plafonnee_13_pass` les approche ;
       l'assiette de l'année précédente est proposée
       (`assiette_annee_de_revenu`). `taux_calcul_points` dit le taux qui
-      ouvre les droits, ici le taux même : le moteur ne le lit pas encore
-      sur le chemin des cotisations (voir la ligne de 1993 et LISEZ-MOI.md).
+      ouvre les droits, ici le taux même, et le moteur le lit sur le chemin
+      des cotisations (`droits_au_taux_de_calcul` : voir la ligne de 1993).
     assiette: plafonnee_13_pass
     assiette_facteur_revenu: 2.387
     assiette_annee_de_revenu: {agent_general_assurance: 1}
     taux_cotisation_retraite: 0.036
     taux_calcul_points: 0.036
+    droits_au_taux_de_calcul: true
     part_salariale: 0.673629
+    cotisation_entiere_l_annee_de_cessation: {agent_general_assurance: 1968-01-01}
   - du: 1971-01-01
     au: 1993-01-01
     notes: >-
@@ -354,7 +354,9 @@ cotisation:
     assiette_annee_de_revenu: {agent_general_assurance: 1}
     taux_cotisation_retraite: 0.063
     taux_calcul_points: 0.063
+    droits_au_taux_de_calcul: true
     part_salariale: 0.673629
+    cotisation_entiere_l_annee_de_cessation: {agent_general_assurance: 1968-01-01}
   - du: 1993-01-01
     au: 1998-01-01
     notes: >-
@@ -364,21 +366,26 @@ cotisation:
       supplémentaire » (décret n° 92-1372, article 1er, JORFARTI000002156089 ;
       « Les dispositions du présent décret prennent effet au 1er janvier
       1993 », article 2, JORFARTI000001899185). 6,30 % × 110 % = 6,93 %.
-      SEULS LES 6,30 % OUVRENT DES DROITS (`taux_calcul_points`), quand le
-      modèle multiplie toute la cotisation versée par le rendement de
-      l'année de LIQUIDATION (`rendements_points.csv`) : l'appel d'une
-      année y ouvre des droits dans le rapport de son taux à celui de la
-      liquidation. 1 000 € de commissions de 2010 (90,03 € versés, 63 €
-      statutaires), liquidés en 2030 : 90,03 × 4,14 % = 3,73 € de pension
-      au modèle, 63 × 5,04 % = 3,18 € au texte si le coefficient de
-      référence suit les prix (euros de 2010 ; +17,4 %). Proposé : lire `taux_calcul_points`
-      sur ce chemin, au rendement technique de 5,04 % (LISEZ-MOI.md).
+      SEULS LES 6,30 % OUVRENT DES DROITS (`taux_calcul_points`, lu sur le
+      chemin des cotisations : `droits_au_taux_de_calcul`), au rendement
+      technique de 5,04 % (`rendements_points.csv`). 1 000 € de
+      commissions de 2010 (90,03 € versés, 63 € statutaires), liquidés en
+      2030 : 63 × 5,04 % = 3,18 € de pension (euros de 2010), si le
+      coefficient de référence suit les prix ; le modèle portait jusqu'au
+      5 décembre 2026 toute la cotisation versée au rendement par euro
+      versé de l'année de liquidation, 90,03 × 4,14 % = 3,73 € (Q17, D1 :
+      recommandation du lot retenue le 5 décembre 2026, déclarée, question
+      posée à la caisse). Depuis juillet 2011, la lettre le dit : « CA
+      désigne le montant de la cotisation génératrice de droits » (statuts
+      de 2011, article 10 ; règlement de 2026, article 1er).
     assiette: plafonnee_13_pass
     assiette_facteur_revenu: 2.387
     assiette_annee_de_revenu: {agent_general_assurance: 1}
     taux_cotisation_retraite: 0.0693
     taux_calcul_points: 0.063
+    droits_au_taux_de_calcul: true
     part_salariale: 0.673629
+    cotisation_entiere_l_annee_de_cessation: {agent_general_assurance: 1968-01-01}
   - du: 1998-01-01
     au: 2002-01-01
     notes: >-
@@ -393,15 +400,20 @@ cotisation:
       1 347 100 F, vaut 8,2 plafonds de la sécurité sociale, et non 13 ;
       sous le plancher, la cotisation n'est pas due (article 1er,
       LEGIARTI000006776891). Le dernier exercice de ce taux est 2001 : le
-      décret n° 2001-864, publié le 22 septembre 2001 sans date d'effet, est
-      appliqué à partir de l'exercice 2002 (lecture à confirmer : la caisse
-      a pu appeler le solde de 2001 au nouveau taux).
+      décret n° 2001-864, publié le 22 septembre 2001 sans date d'effet, en
+      vigueur le surlendemain (décret du 5 novembre 1870, article 2), est
+      appliqué à partir de l'exercice 2002 : l'entrée en vigueur est établie,
+      le maintien de 2001 à 127,5 % est la lecture retenue (Q20), déclarée,
+      la question posée à la caisse, dont le solde de 2001 était dû au
+      30 septembre.
     assiette: plafonnee_13_pass
     assiette_facteur_revenu: 2.387
     assiette_annee_de_revenu: {agent_general_assurance: 1}
     taux_cotisation_retraite: 0.080325
     taux_calcul_points: 0.063
+    droits_au_taux_de_calcul: true
     part_salariale: 0.673629
+    cotisation_entiere_l_annee_de_cessation: {agent_general_assurance: 1968-01-01}
   - du: 2002-01-01
     au: 2004-01-01
     notes: >-
@@ -415,7 +427,9 @@ cotisation:
     assiette_annee_de_revenu: {agent_general_assurance: 1}
     taux_cotisation_retraite: 0.081585
     taux_calcul_points: 0.063
+    droits_au_taux_de_calcul: true
     part_salariale: 0.673629
+    cotisation_entiere_l_annee_de_cessation: {agent_general_assurance: 1968-01-01}
   - du: 2004-01-01
     au: 2011-01-01
     notes: >-
@@ -434,7 +448,9 @@ cotisation:
     assiette_annee_de_revenu: {agent_general_assurance: 1}
     taux_cotisation_retraite: 0.090027
     taux_calcul_points: 0.063
+    droits_au_taux_de_calcul: true
     part_salariale: 0.673629
+    cotisation_entiere_l_annee_de_cessation: {agent_general_assurance: 1968-01-01}
   - du: 2011-01-01
     au: 2012-01-01
     notes: >-
@@ -447,9 +463,13 @@ cotisation:
       article 3, des textes que la caisse publie à effet du 1er juillet 2026.
       Une cessation depuis le 1er juillet 2011 : l'année cotise sur les
       commissions entières de l'année d'avant, aux bornes d'une année pleine,
-      et en a les droits, comme l'article 10 inscrit les points de la
-      cotisation versée. Les statuts d'avant 2011 ne sont pas lus : l'année
-      de cessation y garde le prorata de ses mois. La cotisation facultative
+      et en a les droits, comme l'article 10 inscrit les points au
+      versement de la cotisation. Les statuts d'avant 2011 ne sont pas lus : l'année
+      de cessation y est supposée due entière aussi, comme la règle d'âge y
+      est supposée celle de 2011 (Q106 : recommandation du lot retenue le
+      5 décembre 2026, une seule hypothèse sur les anciens statuts, déclarée,
+      question posée à la caisse ; d'où 1968 aux lignes d'avant). La
+      cotisation facultative
       de fin de carrière (article 9), qui achète en plus la fraction de
       l'année écoulée, n'est pas portée. Le taux est celui de 2004 à 2011.
     assiette: plafonnee_13_pass
@@ -457,8 +477,9 @@ cotisation:
     assiette_annee_de_revenu: {agent_general_assurance: 1}
     taux_cotisation_retraite: 0.090027
     taux_calcul_points: 0.063
+    droits_au_taux_de_calcul: true
     part_salariale: 0.673629
-    cotisation_entiere_l_annee_de_cessation: {agent_general_assurance: 2011-07-01}
+    cotisation_entiere_l_annee_de_cessation: {agent_general_assurance: 1968-01-01}
   - du: 2012-01-01
     au: 2018-01-01
     notes: >-
@@ -479,6 +500,7 @@ cotisation:
     cotisation_entiere_l_annee_de_cessation: {agent_general_assurance: 2011-07-01}
     taux_cotisation_retraite: 0.090027
     taux_calcul_points: 0.063
+    droits_au_taux_de_calcul: true
     part_salariale: 0.673629
   - du: 2018-01-01
     au: 2022-01-01
@@ -496,6 +518,7 @@ cotisation:
     cotisation_entiere_l_annee_de_cessation: {agent_general_assurance: 2011-07-01}
     taux_cotisation_retraite: 0.081585
     taux_calcul_points: 0.063
+    droits_au_taux_de_calcul: true
     part_salariale: 0.673629
   - du: 2022-01-01
     notes: >-
@@ -519,9 +542,8 @@ cotisation:
       n'est donc pas `sans_employeur`. LE RENDEMENT TECHNIQUE est de 5,04 %
       (valeur de service sur coefficient de référence : 0,3829 / 7,597 en
       2023, 0,3994 / 7,9246 en 2024, 0,4123 / 8,1806 en 2026), 4,14 % de ce
-      qui est versé à 121,6 %. Le modèle prend dans `rendements_points.csv`
-      celui de l'année de liquidation, qu'il applique à toutes les années
-      cotisées : voir la ligne de 1993, et versions-proposees.yaml, § 4.
+      qui est versé à 121,6 %. Le modèle porte la part statutaire de chaque
+      année à ces 5,04 % (`rendements_points.csv`) : voir la ligne de 1993.
     assiette: plafonnee_13_pass
     assiette_facteur_revenu: 2.387
     assiette_annee_de_revenu: {agent_general_assurance: 1}
@@ -529,6 +551,7 @@ cotisation:
     cotisation_entiere_l_annee_de_cessation: {agent_general_assurance: 2011-07-01}
     taux_cotisation_retraite: 0.076608
     taux_calcul_points: 0.063
+    droits_au_taux_de_calcul: true
     part_salariale: 0.673629
 servi:
   - du: 1968-01-01

@@ -1,11 +1,13 @@
 """La complémentaire des agents généraux d'assurance (CAVAMAC), au texte.
 
 Préparé le 24 novembre 2026 hors du dépôt, intégré le 4 décembre (action 191) :
-le fichier de régime seul, ses cotisations. Le taux d'appel qui n'ouvre pas de
-droit, le capital unique et la longue carrière attendent le moteur et un choix
-du propriétaire (D1 à D4 de la fiche). Chaque valeur attendue vient du texte,
-sauf une lecture, D4, à confirmer : le décret n° 2001-864, publié le 22 septembre
-2001 sans date d'effet, porté à l'exercice 2002, l'année 2001 restant à 127,5 %.
+le fichier de régime, ses cotisations ; le 5 décembre, le moteur (D1 à D3,
+Q25, Q106, recommandations du lot retenues, déclarées). Chaque valeur attendue
+vient du texte, sauf une lecture, D4 : le décret n° 2001-864, publié le
+22 septembre 2001 sans date d'effet, entre en vigueur le surlendemain (décret
+du 5 novembre 1870, article 2) ; qu'il ne vaille qu'à l'exercice 2002, l'année
+2001 restant à 127,5 %, est la lecture retenue (Q20), déclarée, et la question
+est posée à la caisse.
 
 - le taux statutaire, 3,60 % puis 6,30 % au 1er janvier 1971 (décret n° 67-1169,
   article 2 ; décret n° 71-878, articles 1er et 4, lus au fac-similé) ;
@@ -143,8 +145,10 @@ def test_la_premiere_annee_cotise_sur_le_plafond_et_la_suivante_sur_ses_commissi
 # vigueur le 1er juillet 2011, JORFARTI000024270156 ; repris mot pour mot par les
 # statuts généraux, titre III, article 3, dans les textes que la caisse publie à
 # effet du 1er juillet 2026). Les statuts d'avant ne sont pas lus : avant le
-# 1er juillet 2011, l'année de cessation garde le prorata de ses mois. L'année où
-# l'agent commence, elle, reste au prorata (décret n° 67-1169, article 2).
+# 1er juillet 2011, l'année de cessation est due entière aussi, la seule
+# hypothèse que le modèle fait sur ces statuts, comme pour la règle d'âge
+# (Q106 : recommandation du lot retenue le 5 décembre 2026, déclarée). L'année
+# où l'agent commence, elle, reste au prorata (décret n° 67-1169, article 2).
 
 
 def _carriere_d_agent(naissance: int, age: float, fin: int, fraction_finale: float = 1.0,
@@ -193,21 +197,19 @@ def test_l_annee_ou_l_agent_cesse_au_1er_juillet_est_cotisee_entiere(naissance, 
     assert _rapport(partiel, annee) == pytest.approx(_rapport(entier, annee), rel=1e-9)
 
 
-@pytest.mark.parametrize("naissance,age,mois,entiere", [
-    (1944, 66 + 5 / 12, "juillet 2010", False),  # statuts d'avant 2011 : prorata
-    (1945, 66 + 5 / 12, "juillet 2011", False),  # cessé le 30 juin 2011
-    (1945, 66 + 6 / 12, "août 2011", True),      # cessé le 31 juillet 2011
-    (1945, 66 + 8 / 12, "octobre 2011", True),   # cessé le 30 septembre 2011
+@pytest.mark.parametrize("naissance,age,mois", [
+    (1934, 66 + 5 / 12, "juillet 2000"),   # statuts d'avant 2011, supposés
+    (1944, 66 + 5 / 12, "juillet 2010"),   # statuts d'avant 2011, supposés
+    (1945, 66 + 5 / 12, "juillet 2011"),   # cessé le 30 juin 2011
+    (1945, 66 + 6 / 12, "août 2011"),      # cessé le 31 juillet 2011
+    (1945, 66 + 8 / 12, "octobre 2011"),   # cessé le 30 septembre 2011
 ])
-def test_l_annee_entiere_ne_vaut_que_pour_une_cessation_depuis_le_1er_juillet_2011(
-        naissance, age, mois, entiere):
+def test_l_annee_entiere_vaut_avant_2011_aussi(naissance, age, mois):
     annee = int(mois.split()[1])
     partiel = _carriere_d_agent(naissance, age, annee)
     assert str(partiel.date_liquidation) == mois
     entier = _carriere_d_agent(naissance, annee - naissance + 11 / 12, annee)
-    mois_exerces = {"juillet": 6, "août": 7, "octobre": 9}[mois.split()[0]]
-    attendu = _rapport(entier, annee) * (1.0 if entiere else mois_exerces / 12)
-    assert _rapport(partiel, annee) == pytest.approx(attendu, rel=1e-9)
+    assert _rapport(partiel, annee) == pytest.approx(_rapport(entier, annee), rel=1e-9)
 
 
 def test_le_compte_porte_la_cotisation_entiere_de_l_annee_de_cessation(compte):
@@ -267,3 +269,44 @@ def test_une_demi_annee_entre_deux_annees_d_agent_n_est_pas_une_cessation(compte
     assert verse == pytest.approx(
         40_000.0 * 0.5 * 2.387 * ligne["taux_cotisation_retraite"] * ligne["part_salariale"],
         rel=1e-6)
+
+
+# -- seule la part statutaire ouvre des droits (D1) -------------------------------
+#
+# « La majoration de cotisation afférente à la fraction du taux d'appel excédant
+# 100 p. 100 n'ouvre pas de droit supplémentaire » (décret n° 92-1372, article
+# 1er, JORFARTI000002156089, en vigueur le 1er janvier 1993), redit à chaque taux
+# d'appel depuis. Les droits sont ceux des 6,30 % statutaires, au coefficient de
+# référence que la caisse fixe pour « maintenant ainsi le taux de rendement du régime à 5,04 % » :
+# 0,3829 / 7,597 en 2023, 0,3994 / 7,9246 en 2024, 0,4123 / 8,1806 en 2026. Le
+# modèle portait toute la cotisation versée, à un rendement par euro versé
+# reconstitué année par année (Q17, D1 : recommandation du lot retenue le
+# 5 décembre 2026, déclarée, question posée à la caisse). Depuis juillet 2011,
+# la lettre le dit : « CA désigne le montant de la cotisation génératrice de
+# droits » (règlement de 2026, article 1er ; statuts de 2011, article 10).
+
+
+@pytest.mark.parametrize("annee", [1992, 1993, 2000, 2001, 2002, 2010, 2015])
+def test_seule_la_part_statutaire_de_6_30_ouvre_des_droits(annee):
+    """Agent de 1990 à 2015, 40 000 € de revenu l'an : chaque année porte au
+    droit les commissions de l'année d'avant, 40 000 × 2,387 €, aux 6,30 %
+    statutaires, quel que soit le taux d'appel, aux prix de 2016."""
+    from facade import Simulateur
+
+    carriere = _carriere_d_agent(1950, 66.0, 2015)
+    assert str(carriere.date_liquidation) == "février 2016"
+    prix = Simulateur().macro.coefficient_prix(annee, 2016)
+    assert _versees(carriere)[annee] == pytest.approx(
+        40_000.0 * 2.387 * 0.063 * prix, rel=1e-9)
+
+
+@pytest.mark.parametrize("annee", [1968, 1992, 2004, 2018, 2023, 2024, 2026, 2040])
+def test_le_rendement_technique_de_la_part_statutaire_est_de_5_04(annee):
+    """0,4123 € de valeur de service pour 8,1806 € de coefficient de référence en
+    2026 : 5,04 %, comme en 2023 et en 2024 ; avant 2023, le rendement n'est
+    pas publié, et le premier publié est prolongé en arrière, déclaré."""
+    from retraite_notionnelle.donnees.tables_du_droit import Rendements
+
+    assert round(0.4123 / 8.1806, 4) == 0.0504
+    rendement, _ = Rendements(RACINE_DONNEES).rendement("cavamac_complementaire", annee)
+    assert rendement == pytest.approx(0.0504)

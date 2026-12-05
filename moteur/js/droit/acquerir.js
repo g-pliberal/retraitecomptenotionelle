@@ -1699,8 +1699,15 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
             fiabiliteEchelle,
           ));
         } else {
+          // LES DROITS AU SEUL TAUX DE CALCUL (`droits_au_taux_de_calcul`) :
+          // la CAVAMAC, dont la fraction du taux d'appel au-delà de 100 %
+          // « n'ouvre pas de droit supplémentaire » (décret n° 92-1372,
+          // article 1er) ; son rendement est celui de la part statutaire.
+          const generatrice = periode.droits_au_taux_de_calcul
+            && periode.taux_calcul_points && periode.taux_cotisation_retraite
+            ? periode.taux_calcul_points / periode.taux_cotisation_retraite : 1.0;
           cotisations.push([code, ligne.annee,
-            cotisation * affiliee
+            cotisation * generatrice * affiliee
               * moteur.macro.coefficientPrix(ligne.annee, anneeLiquidation)]);
         }
       }

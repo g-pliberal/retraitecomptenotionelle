@@ -47,6 +47,7 @@ export const COTISATION = new Set([
   "cotisation_forfaitaire_par_annee_d_exercice", "reduction_du_forfait_a_l_accouchement",
   "forfait_entier_l_annee_partielle", "cotisation_entiere_l_annee_de_cessation",
   "prorata_au_trimestre_civil",
+  "droits_au_taux_de_calcul",
   "cotisation_par_classes", "part_assurance_maladie_forfait",
   "part_assurance_maladie_taux", "dispense_de_debut", "exemption_passe_l_age",
   "seuil_d_affiliation_smic",
