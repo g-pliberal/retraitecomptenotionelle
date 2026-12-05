@@ -1,0 +1,1282 @@
+diff --git a/data/reference/legislation/journal_de_veille/2026-11-20-action-131-points-agricoles-de-1981-a-1989.yaml b/data/reference/legislation/journal_de_veille/2026-11-20-action-131-points-agricoles-de-1981-a-1989.yaml
+new file mode 100644
+index 0000000..f20aca3
+--- /dev/null
++++ b/data/reference/legislation/journal_de_veille/2026-11-20-action-131-points-agricoles-de-1981-a-1989.yaml
+@@ -0,0 +1,20 @@
++date: "2026-11-20"
++session: "action 131 : les points agricoles de 1981 à 1989, au barème du revenu cadastral"
++consulte: >-
++  Par l'index LEGI : décret n° 80-808, article 8 (LEGIARTI000006769209) et
++  annexe (LEGIARTI000006769235) ; R. 732-69 du code rural
++  (LEGIARTI000006597478, LEGIARTI000035918355, LEGIARTI000053337682) ;
++  R. 732-70 (LEGIARTI000006597479) ; décret n° 92-793, article 20
++  (LEGIARTI000006776481).
++trouve: >-
++  Le barème de 1981 à 1989, 15, 30, 45 ou 60 points selon le revenu
++  cadastral, n'était pas appliqué : ces années étaient au rendement de leurs
++  cotisations. Branché pour le chef d'exploitation, le revenu cadastral
++  déduit du revenu à 5,54 F pour 1 F, par convention du propriétaire. Fiche
++  neuve points_agricoles_au_revenu_cadastral, que le moteur lit.
++  Détail : docs/feuille_de_route/131/2026-11-20-points-agricoles-de-1981-a-1989.md.
++reste: >-
++  Les décrets d'avant 1981 (n° 65-346, 67-570, 68-571, 74-443, 75-97), au
++  fac-similé du Journal officiel. La pratique de la caisse sur des seuils
++  qu'aucun texte lu ne relève de 1981 à 1989, et un exemple chiffré. Le
++  champ de saisie des points du relevé.
+diff --git a/data/reference/regimes/_schema.yaml b/data/reference/regimes/_schema.yaml
+index b6d1cfe..afad108 100644
+--- a/data/reference/regimes/_schema.yaml
++++ b/data/reference/regimes/_schema.yaml
+@@ -1177,7 +1177,7 @@ champs_periode:
+       ne s'écrit pas en colonnes ; la fiche à laquelle la période renvoie la
+       décrit. `null` : le régime n'a pas de barème nommé.
+     renvoi: true
+-    valeurs: ["msa_proportionnelle"]
++    valeurs: ["msa_proportionnelle", "msa_revenu_cadastral"]
+     defaut: null
+ 
+   meilleures_annees_non_salaries:
+diff --git a/data/reference/regimes/inventaire.yaml b/data/reference/regimes/inventaire.yaml
+index 39ac43f..70d5575 100644
+--- a/data/reference/regimes/inventaire.yaml
++++ b/data/reference/regimes/inventaire.yaml
+@@ -3257,11 +3257,11 @@ inventaire:
+     - {reference: "code rural et de la pêche maritime, L. 732-18 et suivants, R. 732-70\
+         \ et R. 732-71", id: null}
+     manque: >-
+-      Le barème en points d'avant 1990 n'est pas appliqué : R. 732-69, lu, le compte
+-      en revenu cadastral, que le modèle n'a pas, et renvoie pour les années d'avant
+-      1981 à quatre décrets que l'index n'a pas en texte ; ces années entrent dans la
+-      moyenne de la réforme de 2026 par les points que vaut leur rendement ; conjoints
+-      et aides familiaux sont sous-estimés.
++      Le barème en points de 1981 à 1989 se lit sur un revenu cadastral que le modèle
++      n'a pas, et déduit du revenu par convention ; celui d'avant 1981 n'est pas appliqué
++      : R. 732-69 renvoie pour ces années à quatre décrets que l'index n'a pas en texte,
++      et elles entrent dans la moyenne de la réforme de 2026 par les points que vaut
++      leur rendement ; conjoints et aides familiaux sont sous-estimés.
+ 
+   - code: msa_rco
+     nom: Retraite complémentaire obligatoire des non-salariés agricoles
+diff --git a/data/reference/regimes/msa_non_salaries.yaml b/data/reference/regimes/msa_non_salaries.yaml
+index 156b91c..9f79bd7 100644
+--- a/data/reference/regimes/msa_non_salaries.yaml
++++ b/data/reference/regimes/msa_non_salaries.yaml
+@@ -24,11 +24,12 @@ inventaire:
+     - {reference: "loi n° 52-799 du 10 juillet 1952 assurant la mise en œuvre du régime de l'allocation de vieillesse des personnes non salariées", id: null}
+     - {reference: "code rural et de la pêche maritime, L. 732-18 et suivants, R. 732-70 et R. 732-71", id: null}
+   manque: >-
+-    Le barème en points d'avant 1990 n'est pas appliqué : R. 732-69, lu, le
+-    compte en revenu cadastral, que le modèle n'a pas, et renvoie pour les
+-    années d'avant 1981 à quatre décrets que l'index n'a pas en texte ; ces
+-    années entrent dans la moyenne de la réforme de 2026 par les points que
+-    vaut leur rendement ; conjoints et aides familiaux sont sous-estimés.
++    Le barème en points de 1981 à 1989 se lit sur un revenu cadastral que le
++    modèle n'a pas, et déduit du revenu par convention ; celui d'avant 1981
++    n'est pas appliqué : R. 732-69 renvoie pour ces années à quatre décrets
++    que l'index n'a pas en texte, et elles entrent dans la moyenne de la
++    réforme de 2026 par les points que vaut leur rendement ; conjoints et
++    aides familiaux sont sous-estimés.
+ # LA MAJORATION POUR TROIS ENFANTS, lue le 5 octobre 2026 dans l'index LEGI
+ # (action 89) : « à compter du 1er juillet 1974 », les avantages de
+ # vieillesse « sont augmentés d'une bonification d'un dixième pour tout
+@@ -95,7 +96,7 @@ periodes:
+       bonification d'un dixième des parents de trois enfants, servie à
+       compter du 1er juillet 1974 (décret n° 55-753, article 37).
+   - debut: 1974
+-    fin: 1985
++    fin: 1980
+     type_calcul: mixte
+     age_ouverture: 65
+     age_taux_plein: 65
+@@ -117,13 +118,12 @@ periodes:
+       et se proratise sur la durée ; le moteur ne la servait pas du tout,
+       traitant `mixte` comme un synonyme de `points`.
+       LE BARÈME DE R. 732-70 NE VAUT QUE DEPUIS 1990 : l'article l'ouvre
+-      « A compter du 1er janvier 1990 ». Les années antérieures ont le leur,
+-      que le modèle n'applique pas : R. 732-69, dans sa rédaction de 2005
+-      (LEGIARTI000006597478), compte en revenu cadastral, que le modèle n'a
+-      pas, les points des années « 1981 et suivantes » d'avant la loi
+-      n° 90-85, et renvoie pour les « années antérieures à 1981 » à quatre
+-      décrets non lus (voir la période de 1986 à 1989). Elles restent donc
+-      au rendement instantané.
++      « A compter du 1er janvier 1990 ». Les années antérieures ont le leur :
++      R. 732-69, dans sa rédaction de 2005 (LEGIARTI000006597478), compte en
++      revenu cadastral les points des années « 1981 et suivantes » d'avant la
++      loi n° 90-85 (voir la période de 1981), et renvoie pour les « années
++      antérieures à 1981 » à quatre décrets non lus (voir la période de
++      1986). Les années d'avant 1981 restent donc au rendement instantané.
+       L'ASSIETTE EST BORNÉE AU PLAFOND, et c'est une convention nommée : la
+       cotisation d'alors était assise sur un forfait tiré de la surface de
+       l'exploitation, dont la série n'est nulle part. La fiche portait
+@@ -143,6 +143,46 @@ periodes:
+       l'ancien code rural (LEGIARTI000006581025, version en vigueur du
+       5 juillet 1980 au 8 janvier 1986) donne « droit à la retraite à
+       l'âge de soixante-cinq ans ou de soixante ans en cas d'inaptitude ».
++  - debut: 1981
++    fin: 1985
++    type_calcul: mixte
++    age_ouverture: 65
++    age_taux_plein: 65
++    duree_requise_trimestres: 150
++    taux_plein: 1.0
++    salaire_reference: carriere_entiere
++    assiette: plafonnee
++    taux_cotisation_retraite: 0.085
++    bareme_points: points_agricoles_au_revenu_cadastral
++    textes_des_renvois:
++      bareme_points: {id: LEGIARTI000006769209, depuis: "1981-01-01"}
++    valeur_point_euros: 4.589
++    valeur_point_annee: 2025
++    pension_forfaitaire_annuelle: 3628.98
++    pension_forfaitaire_annee: 2023
++    decote_par_trimestre: null
++    surcote_par_trimestre: null
++    avantages_non_contributifs: [majoration_enfants, minimum_vieillesse, reversion]
++    notes: >-
++      LES POINTS AU REVENU CADASTRAL, de 1981 à 1989 : « le nombre de points
++      acquis chaque année [...] est déterminé suivant le barème annexé au
++      présent décret » (décret n° 80-808 du 14 octobre 1980, article 8,
++      LEGIARTI000006769209, en vigueur le 1er janvier 1981), de 15 à 60
++      points selon le « revenu cadastral servant de base aux cotisations »
++      (annexe, LEGIARTI000006769235), repris par R. 732-69 du code rural
++      « pour les années 1981 et suivantes ». Le modèle n'a pas le revenu
++      cadastral et le déduit du revenu, à 5,54 F de revenu pour 1 F
++      cadastral : une convention (fiche
++      points_agricoles_au_revenu_cadastral). Jusqu'au 20 novembre 2026, ces
++      années étaient au rendement de leurs cotisations, comme le restent
++      celles d'avant 1981.
++      LA VALEUR DE SERVICE est celle des périodes suivantes, 4,589 € de 2025
++      ramenés aux prix de l'année : la valeur du point de 1981 à 1989, en
++      francs, n'est pas lue. Elle sert les points de 1981 et suivantes aux
++      pensions prises dans la période.
++      Le reste reprend la période de 1974 : retraite forfaitaire, assiette
++      bornée au plafond et taux de 8,5 % par convention pour le compte,
++      soixante-cinq ans jusqu'en 1985.
+   - debut: 1986
+     fin: 1986
+     type_calcul: mixte
+@@ -154,6 +194,7 @@ periodes:
+     salaire_reference: carriere_entiere
+     assiette: plafonnee
+     taux_cotisation_retraite: 0.085
++    bareme_points: points_agricoles_au_revenu_cadastral
+     valeur_point_euros: 4.589
+     valeur_point_annee: 2025
+     pension_forfaitaire_annuelle: 3628.98
+@@ -168,18 +209,20 @@ periodes:
+       rendement des cotisations de chef de 1952 à 1972, dont le nombre
+       annuel moyen fixe leur majoration pour les pensions prises depuis le
+       1er juillet 1986 (décret n° 86-1084, article 2) : le modèle
+-      n'applique aucun barème de points avant 1990, et la valeur du point de
+-      1986 à 1989, en francs, n'est pas lue. Ces années en ont pourtant un :
++      n'applique aucun barème de points avant 1981, et la valeur du point de
++      1986 à 1989, en francs, n'est pas lue. Elle sert aussi, depuis le
++      20 novembre 2026, les points de 1981 à 1989 :
+       R. 732-69, dans sa rédaction de 2005 (LEGIARTI000006597478), compte
+       les points des cotisations d'avant la loi n° 90-85 « selon le barème
+       suivant pour les années 1981 et suivantes », de 15 à 60 points selon
+-      le « REVENU CADASTRAL », que le modèle n'a pas, et « Pour les années
++      le « REVENU CADASTRAL », que le modèle déduit du revenu (voir la
++      période de 1981), et « Pour les années
+       antérieures à 1981, le nombre de points résulte des dispositions des
+       décrets n° 65-346 du 30 avril 1965, n° 67-570 du 21 juin 1967,
+       n° 74-443 du 15 mai 1974 et n° 75-97 du 10 février 1975 », dont
+       l'index de la DILA n'a que deux notices, celles des n° 67-570 et
+       74-443. C'est la convention des pensions prises depuis 2026, dont les
+-      années d'avant 1990 comptent aussi pour les points que vaut leur
++      années d'avant 1981 comptent aussi pour les points que vaut leur
+       rendement. Cotisations et valeur suivant les mêmes prix, au rendement
+       de 6 % que la table des rendements donne au régime de 1952 à 2100,
+       les points d'une même année ne changent avec la date du départ que
+@@ -199,8 +242,8 @@ periodes:
+       (L. 732-25 dans sa codification de 2000, LEGIARTI000006585545), au
+       coefficient du régime général de l'époque, lu à la génération :
+       2,5 % par trimestre pour les assurés nés avant 1944.
+-      Le reste de la période reprend la précédente : barème d'avant 1990
+-      au rendement instantané, assiette bornée au plafond.
++      Le reste de la période reprend la précédente : points au revenu
++      cadastral, assiette bornée au plafond pour le compte.
+       L'ÂGE ET LA DURÉE DE LA TRANSITION (action 175, écart lourd n° 3 des
+       circulaires) : l'article 1120-1 de l'ancien code rural, dans sa
+       version du 8 janvier 1986 (LEGIARTI000006581005), fixe l'âge minimum
+@@ -235,6 +278,7 @@ periodes:
+     salaire_reference: carriere_entiere
+     assiette: plafonnee
+     taux_cotisation_retraite: 0.085
++    bareme_points: points_agricoles_au_revenu_cadastral
+     valeur_point_euros: 4.589
+     valeur_point_annee: 2025
+     pension_forfaitaire_annuelle: 3628.98
+@@ -258,6 +302,7 @@ periodes:
+     salaire_reference: carriere_entiere
+     assiette: plafonnee
+     taux_cotisation_retraite: 0.085
++    bareme_points: points_agricoles_au_revenu_cadastral
+     valeur_point_euros: 4.589
+     valeur_point_annee: 2025
+     pension_forfaitaire_annuelle: 3628.98
+@@ -281,6 +326,7 @@ periodes:
+     salaire_reference: carriere_entiere
+     assiette: plafonnee
+     taux_cotisation_retraite: 0.085
++    bareme_points: points_agricoles_au_revenu_cadastral
+     valeur_point_euros: 4.589
+     valeur_point_annee: 2025
+     pension_forfaitaire_annuelle: 3628.98
+diff --git a/data/reference/regles/cotisation_agricole_de_1952.yaml b/data/reference/regles/cotisation_agricole_de_1952.yaml
+index 95258c5..6b48ab7 100644
+--- a/data/reference/regles/cotisation_agricole_de_1952.yaml
++++ b/data/reference/regles/cotisation_agricole_de_1952.yaml
+@@ -161,7 +161,7 @@ sources:
+     5, 3°), et son article 22 appelle « cotisations professionnelles » celles de
+     l'exploitant et des membres de sa famille ; la loi n'est pas lue. (3) Les points et
+     la durée de cette demi-cotisation : le modèle compte les points de toute cotisation
+-    d'avant 1990 par son rendement, ceux de 1952 sur la moitié, et compte 1952 pour une
++    d'avant 1981 par son rendement, ceux de 1952 sur la moitié, et compte 1952 pour une
+     année entière dans la durée et dans la moyenne P de la majoration des points de
+     chef ; aucun texte lu ne dit l'une ou l'autre. Les deux lectures de P et leur effet
+     sont dans la fiche retraite_proportionnelle_msa : compter 1952 pour une année ôte
+diff --git a/data/reference/regles/cotisation_vieillesse_agricole_avant_2003.yaml b/data/reference/regles/cotisation_vieillesse_agricole_avant_2003.yaml
+index 1e9795d..5a1724b 100644
+--- a/data/reference/regles/cotisation_vieillesse_agricole_avant_2003.yaml
++++ b/data/reference/regles/cotisation_vieillesse_agricole_avant_2003.yaml
+@@ -22,7 +22,7 @@ lit:
+ ecrit:
+ - >-
+   la cotisation de l'année au régime des non-salariés agricoles, que le scénario 1 change
+-  en points par le rendement avant 1990, et que le compte des scénarios 2 à 6 reçoit
++  en points par le rendement avant 1981, et que le compte des scénarios 2 à 6 reçoit
+ dates_qui_decident:
+ - revenu.annee
+ versions:
+@@ -1688,8 +1688,10 @@ historique:
+   « aucune source » veut dire. Aucun taux du modèle n'est changé.
+ effet: >-
+   Les chefs d'exploitation et les membres de leur famille qui ont cotisé avant 2003. Au
+-  scénario 1, avant 1990, le rendement tire leurs points d'une cotisation que le modèle
+-  porte à 8,5 % du revenu borné au plafond, sans texte : non mesuré. Depuis 1990, le
++  scénario 1, avant 1981, le rendement tire leurs points d'une cotisation que le modèle
++  porte à 8,5 % du revenu borné au plafond, sans texte : non mesuré. De 1981 à 1989, les
++  points du chef viennent du barème au revenu cadastral, que le taux ne touche pas (fiche
++  points_agricoles_au_revenu_cadastral). Depuis 1990, le
+   barème de R. 732-71 les tire de l'assiette : rien. Aux scénarios 2 à 6, le compte reçoit
+   ces 8,5 %, quand les textes de 1993 à 2002 prélèvent 12,935 % du revenu sous le plafond
+   en 1996 aux trois cotisations nationales, 15,715 % avec la complémentaire au taux moyen
+diff --git a/data/reference/regles/majoration_retraite_proportionnelle.yaml b/data/reference/regles/majoration_retraite_proportionnelle.yaml
+index d3c7ba5..926ebae 100644
+--- a/data/reference/regles/majoration_retraite_proportionnelle.yaml
++++ b/data/reference/regles/majoration_retraite_proportionnelle.yaml
+@@ -1203,7 +1203,7 @@ approximations:
+     trente-sept et demie au plus — une carrière complète de chef a ainsi le minimum,
+     quand le décret ne dit pas sur quelles années d'une carrière plus longue la
+     moyenne se prend —, au plancher de seize points en moyenne et non année par
+-    année ; les points d'années de conjoint ou d'aide familial y comptent ; les années d'avant 1990, que le moteur valorise au rendement faute de
++    année ; les points d'années de conjoint ou d'aide familial y comptent ; les années d'avant 1981, que le moteur valorise au rendement faute de
+     barème, y entrent pour ce que vaut leur rendement. Depuis le 19 octobre 2026, la
+     part forfaitaire retirée de la pension ne compte plus les années de chef à titre
+     secondaire, que le forfait ne compte pas (L. 732-28) : elle les comptait, et n en
+@@ -1279,7 +1279,7 @@ approximations:
+     part forfaitaire retirée — celle des seules années que le forfait compte —, à la
+     valeur du point de la liquidation, comme la PMR de 2009 les lit pour la durée de
+     chef reconstituée (D. 732-110, III, fiche pension_majoree_reference) : ceux des années
+-    d'avant 1990, que le moteur valorise au rendement faute du barème des classes, y
++    d'avant 1981, que le moteur valorise au rendement faute du barème des classes, y
+     comptent pour ce que vaut leur rendement, et aucun plan n'y entre, le moteur ne
+     servant pas celui de 1994. La minoration de quinze points par année de chef à titre
+     secondaire sans cotisation à la retraite forfaitaire ne joue jamais : qui a
+diff --git a/data/reference/regles/pension_majoree_reference.yaml b/data/reference/regles/pension_majoree_reference.yaml
+index 03077cc..a1abcf5 100644
+--- a/data/reference/regles/pension_majoree_reference.yaml
++++ b/data/reference/regles/pension_majoree_reference.yaml
+@@ -604,7 +604,7 @@ approximations:
+     depuis 2002. La durée de chef d'une pension d'avant 1997 est, depuis le 19 octobre
+     2026, celle que D. 732-110, III, reconstitue : les points au compte avant les plans,
+     la pension de la liquidation hors son forfait à la valeur du point de la
+-    liquidation — ceux d'avant 1990, ce que vaut leur rendement, faute du barème des
++    liquidation — ceux d'avant 1981, ce que vaut leur rendement, faute du barème des
+     classes —, moins quinze par année de chef à titre secondaire sans forfait, divisés
+     par seize, sans arrondi, que le texte ne dit pas, et ramenés à la durée agricole
+     quand ils la dépassent ; le reste de la durée agricole va à PMR2, comme les
+diff --git a/data/reference/regles/pension_non_salaries_agricoles_2026.yaml b/data/reference/regles/pension_non_salaries_agricoles_2026.yaml
+index 7ef6f36..20eaac8 100644
+--- a/data/reference/regles/pension_non_salaries_agricoles_2026.yaml
++++ b/data/reference/regles/pension_non_salaries_agricoles_2026.yaml
+@@ -24,9 +24,10 @@ effet: >-
+   exploitant de 1994 à 2026 retiennent six, treize et six années, et les treize
+   meilleures des vingt-deux années d'avant 2016 donnent « 403 pts / 13 ans = 31 pts » et
+   « 31 pts x 22 ans = 682 pts » ; le salarié agricole n'a plus que ses six meilleures
+-  années sur dix, depuis le 28 septembre 2026 aussi. Restent approchés : les années d'avant 1990, dont le
++  années sur dix, depuis le 28 septembre 2026 aussi. Restent approchés : les années d'avant 1981, dont le
+   barème de points n'est pas lu, qui entrent dans la moyenne par les points que vaut
+-  leur rendement ; les rachats, qu'il ne connaît pas ; le revenu du collaborateur et de
++  leur rendement, et celles de 1981 à 1989, au barème lu sur un revenu cadastral déduit
++  du revenu par convention (fiche points_agricoles_au_revenu_cadastral) ; les rachats, qu'il ne connaît pas ; le revenu du collaborateur et de
+   l'aide familial depuis 2016, que le moteur prend, depuis le 16 octobre 2026, de leur
+   assiette forfaitaire (400 SMIC jusqu'en 2025, 600 depuis), quand L. 732-24 le tirerait
+   de leurs cotisations jusqu'en 2025 si leur AVI, assise sur les revenus du chef que la
+@@ -88,15 +89,18 @@ sources:
+   - >-
+     Le barème des points d'avant 1990. De 1981 à 1989, il est lu (R. 732-69 ; décret
+     n° 80-808, article 8 et annexe) : quinze à soixante points par an selon le revenu
+-    cadastral « servant de base aux cotisations », que la saisie ne connaît pas — un
+-    champ de saisie, ou une convention, à décider par le propriétaire. Avant 1981, « le
++    cadastral « servant de base aux cotisations », que la saisie ne connaît pas — le
++    moteur l'applique depuis le 20 novembre 2026 au chef d'exploitation, sur un revenu
++    cadastral déduit du revenu à 5,54 F pour 1 F, convention retenue par le propriétaire
++    (fiche points_agricoles_au_revenu_cadastral) ; le champ de saisie des points du
++    relevé reste à écrire. Avant 1981, « le
+     nombre de points résulte des dispositions des décrets n° 65-346 du 30 avril 1965,
+     n° 67-570 du 21 juin 1967, n° 74-443 du 15 mai 1974 et n° 75-97 du 10 février
+     1975 » (R. 732-69), et du décret du 26 juin 1968 (n° 68-571) selon le décret
+     n° 80-808, qui date le second du « 21 janvier 1967 » : l'index JORF n'a que les
+     notices de 67-570, 68-571 et 74-443, rien de 65-346 ni de 75-97 ; leur texte n'est
+     qu'au fac-similé du Journal officiel, à lire par le propriétaire. D'ici là, les
+-    années d'avant 1990 entrent dans la moyenne, et dans celle de 1952 à 1972 qui fixe
++    années d'avant 1981 entrent dans la moyenne, et dans celle de 1952 à 1972 qui fixe
+     leur majoration (R. 732-67), par l'équivalent en points de leur rendement.
+   - >-
+     D. 732-76 et D. 732-77 dans leur rédaction de 2005 à 2025, auxquels R. 732-67
+@@ -421,7 +425,8 @@ textes_a_rattacher:
+ - id: LEGIARTI000006597478
+   reference: >-
+     code rural et de la pêche maritime, R. 732-69, rédaction du 22 avril 2005 : le barème
+-    des points de 1981 à 1989 au revenu cadastral, que le moteur n'applique pas
++    des points de 1981 à 1989 au revenu cadastral, que le moteur applique depuis le 20
++    novembre 2026 (fiche points_agricoles_au_revenu_cadastral)
+ - id: LEGIARTI000035918355
+   reference: >-
+     code rural et de la pêche maritime, R. 732-69, rédaction du 28 octobre 2017 : le
+diff --git a/data/reference/regles/points_agricoles_au_revenu_cadastral.yaml b/data/reference/regles/points_agricoles_au_revenu_cadastral.yaml
+new file mode 100644
+index 0000000..3878607
+--- /dev/null
++++ b/data/reference/regles/points_agricoles_au_revenu_cadastral.yaml
+@@ -0,0 +1,236 @@
++schema_version: 1
++id: points_agricoles_au_revenu_cadastral
++intitule: >-
++  Retraite proportionnelle des non-salariés agricoles, années 1981 à 1989 : le chef
++  d'exploitation acquiert chaque année 15, 30, 45 ou 60 points selon le revenu cadastral
++  servant de base à ses cotisations — au plus 1 180 F, de 1 180 F à 5 571 F, de 5 571 F à
++  9 830 F, au-delà.
++domaine: points
++regimes: [msa_non_salaries]
++etape: acquerir_les_droits
++face: droit
++etat: approchee
++lit:
++- >-
++  l'année de la cotisation, qui dit si le barème du décret n° 80-808 vaut
++- >-
++  le revenu de l'année du chef d'exploitation, dont le moteur déduit le revenu cadastral
++  par convention, faute de le connaître
++ecrit:
++- >-
++  les points de retraite proportionnelle de l'année, que le scénario 1 porte au compte du
++  chef à la place du rendement de sa cotisation (`acquerir`)
++dates_qui_decident:
++- revenu.annee
++versions:
++- id: avant_1981
++  statut: lue
++  textes:
++  - id: LEGIARTI000006769209
++    article: décret n° 80-808 du 14 octobre 1980, article 8
++    en_vigueur: 1981-01-01
++    citation: >-
++      « Pour les années antérieures à l'entrée en vigueur du présent décret, le nombre de
++      points résulte des dispositions des décrets du 30 avril 1965, du 21 janvier 1967, du
++      26 juin 1968, du 15 mai 1974 et du 10 février 1975 susvisés. »
++  bornes:
++    revenu.annee: [null, 1981-01-01]
++  contenu:
++    parametres:
++      existe: false
++    droit: hors de cette fiche
++    raison: >-
++      les barèmes de ces années sont dans cinq décrets que l'index de la DILA n'a pas en
++      texte ; non lus, ils ne sont pas écrits, et ces années restent au rendement de
++      leurs cotisations
++  exemples: aucun trouvé
++  exemples_cherches: >-
++    le 20 novembre 2026, aucun exemple chiffré de points d'avant 1990 n'a été trouvé
++    dans les exemples officiels du dépôt (tests/temoins/exemples_officiels.yaml) ni au
++    guide de la MSA cité par la fiche retraite_proportionnelle_msa
++- id: bareme_de_1981
++  statut: lue
++  textes:
++  - id: LEGIARTI000006769209
++    article: décret n° 80-808 du 14 octobre 1980, article 8
++    en_vigueur: 1981-01-01
++    citation: >-
++      « Pour le calcul de la retraite proportionnelle, le nombre de points acquis chaque
++      année par les intéressés en fonction des cotisations versées en application du 1°,
++      b, de l'article 1123 du Code rural est déterminé suivant le barème annexé au présent
++      décret. »
++  - id: LEGIARTI000006769235
++    article: décret n° 80-808 du 14 octobre 1980, annexe
++    en_vigueur: 1981-01-01
++    citation: >-
++      « REVENU CADASTRAL servant de base aux cotisations [...] NOMBRE DE POINTS [...] Au
++      plus égal à 1180 F : 15 [...] De 1180 F à 5571 F : 30 [...] De 5571 F à 9830 F : 45
++      [...] Supérieur à 9830 F : 60 »
++  - id: LEGIARTI000006597478
++    article: code rural et de la pêche maritime, R. 732-69, rédaction du 22 avril 2005
++    en_vigueur: 2005-04-22
++    citation: >-
++      « est déterminé selon le barème suivant pour les années 1981 et suivantes : REVENU
++      CADASTRAL NOMBRE DE POINTS Au plus égal à 1 180 F (179,89 €). 15 De 1 180 F (179,80
++      €) à 5 571 F (849,29 €). 30 De 5 571 F (849,29 €) à 9 830 F (1 498,57 €). 45
++      Supérieur à 9 830 F (1 498,57 €). 60 »
++  - id: LEGIARTI000035918355
++    article: code rural et de la pêche maritime, R. 732-69, rédaction du 28 octobre 2017
++    en_vigueur: 2017-10-28
++    citation: >-
++      « est déterminé selon le barème suivant pour les années 1981 et suivantes : REVENU
++      CADASTRAL NOMBRE DE POINTS Au plus égal à 1 180 F (179,89 €). 15 »
++  - id: LEGIARTI000006776481
++    article: décret n° 92-793 du 14 août 1992, article 20
++    en_vigueur: 1992-08-15
++    citation: >-
++      « Le taux de la cotisation prévue au VI de l'article 1003-7-1 du code rural est égal
++      à 14 p. 100 des revenus professionnels ou d'une assiette forfaitaire constituée sur
++      la base de 5,54 F de revenu professionnel pour 1 F de revenu cadastral. »
++  nee_de: LEGIARTI000006769209
++  bornes:
++    revenu.annee: [1981-01-01, 1990-01-01]
++  contenu:
++    parametres:
++      existe: true
++      seuils_en_francs: [1180.0, 5571.0, 9830.0]
++      points: [15.0, 30.0, 45.0, 60.0]
++      revenu_professionnel_pour_un_franc_cadastral: 5.54
++    droit: >-
++      15 points pour un revenu cadastral au plus égal à 1 180 F, 30 de 1 180 F à 5 571 F,
++      45 de 5 571 F à 9 830 F, 60 au-delà ; chaque seuil est rangé dans la tranche du bas,
++      comme la première et la dernière ligne l'écrivent
++    convention: >-
++      le revenu cadastral est déduit du revenu de l'année, à 5,54 F de revenu
++      professionnel pour 1 F de revenu cadastral : le décret n° 92-793 l'écrit pour la
++      cotisation de solidarité de 1992, et non pour les points de 1981 à 1989 ; décision
++      du propriétaire, le 20 novembre 2026
++    conditions: >-
++      les cotisations « du 1°, b, de l'article 1123 », celles du chef d'exploitation
++  exemples: aucun trouvé
++  exemples_cherches: >-
++    le 20 novembre 2026, aucun exemple chiffré de points d'avant 1990 n'a été trouvé
++    dans les exemples officiels du dépôt (tests/temoins/exemples_officiels.yaml) ni au
++    guide de la MSA cité par la fiche retraite_proportionnelle_msa
++- id: depuis_1990
++  statut: lue
++  textes:
++  - id: LEGIARTI000006597479
++    article: code rural et de la pêche maritime, R. 732-70, rédaction du 22 avril 2005
++    en_vigueur: 2005-04-22
++    citation: >-
++      « A compter du 1er janvier 1990, le versement de la cotisation prévue au a) du 2° de
++      l'article L. 731-42 [...] donnent droit, pour l'année au titre de laquelle elles
++      sont dues, à un nombre de points qui est fonction du montant des revenus
++      professionnels »
++  bornes:
++    revenu.annee: [1990-01-01, null]
++  contenu:
++    parametres:
++      existe: false
++    droit: hors de cette fiche
++    raison: >-
++      depuis 1990, les points suivent le revenu professionnel : fiche
++      retraite_proportionnelle_msa
++  exemples: aucun trouvé
++  exemples_cherches: >-
++    sans objet ici : les exemples des points d'après 1990 sont à la fiche
++    retraite_proportionnelle_msa
++effet: >-
++  Jusqu'au 20 novembre 2026, le moteur ne donnait aucun point aux années d'avant 1990 :
++  il les servait par le rendement de leurs cotisations, 6 % de 8,5 % du revenu. Depuis,
++  les années 1981 à 1989 ont les points du barème du décret n° 80-808, que R. 732-69
++  reprend. Le simulateur n'a pas le revenu cadastral : il le déduit du revenu de l'année,
++  à 5,54 F de revenu professionnel pour 1 F de revenu cadastral, et c'est une
++  CONVENTION, que le propriétaire a retenue le 20 novembre 2026 — le texte qui porte ce
++  rapport l'écrit pour une autre cotisation, et pour 1992. En euros, les seuils de revenu
++  sont 997 €, 4 705 € et 8 302 € par an. Les points sont portés à seize pour une pension
++  de 1994 à 2025 (R. 732-73, qui vise R. 732-69). Les années d'avant 1981 restent au
++  rendement : leurs décrets ne sont pas lus. Tenu par
++  tests/test_points_agricoles_de_1981.py et tests/js/points-agricoles-de-1981.test.js.
++sources:
++  lu_le: 2026-11-20
++  prochaine_relecture: 2027-03-31
++  a_relire:
++  - >-
++    Le revenu cadastral se déduit du revenu par une convention. Un champ de saisie
++    facultatif, où l'assuré porterait les points de son relevé, qui primeraient, reste à
++    écrire (zone du site).
++  - >-
++    Les seuils sont en francs courants et aucune rédaction ne les relève de 1981 à 1989,
++    alors que les décrets annuels de financement relèvent les tranches de la cotisation
++    du a de l'article 1123. Aucun décret annuel lu à l'index ne renvoie au barème de
++    1980 pour l'adapter ; la pratique de la caisse sur ce point n'est pas vérifiée, et
++    aucun exemple chiffré publié n'a été trouvé.
++  - >-
++    Les années d'avant 1981 : l'article 8 renvoie aux « décrets du 30 avril 1965, du 21
++    janvier 1967, du 26 juin 1968, du 15 mai 1974 et du 10 février 1975 », dont l'index
++    de la DILA n'a que des notices. À lire au fac-similé du Journal officiel avant
++    d'écrire leurs barèmes.
++  - >-
++    Le barème vise les cotisations « du 1°, b, de l'article 1123 », celles du chef
++    d'exploitation : le moteur ne le sert qu'à la ligne d'exploitant. Le conjoint et
++    l'aide familial de ces années, que le modèle ne distingue pas avant 2004, restent au
++    rendement des cotisations de leur revenu saisi, alors que le conjoint participant aux
++    travaux n'avait que la retraite forfaitaire (fiche retraite_proportionnelle_msa).
++  - >-
++    La valeur du point de 1981 à 1989, en francs, n'est pas lue : une pension prise dans
++    ces années sert ses points à la valeur de la fiche du régime, 4,589 € de 2025
++    ramenés aux prix de l'année.
++  lectures:
++  - type: legifrance
++    reference: >-
++      décret n° 80-808 du 14 octobre 1980, article 8 (LEGIARTI000006769209, du 1er
++      janvier 1981 au 21 septembre 1990) : « Pour le calcul de la retraite
++      proportionnelle, le nombre de points acquis chaque année par les intéressés en
++      fonction des cotisations versées en application du 1°, b, de l'article 1123 du Code
++      rural est déterminé suivant le barème annexé au présent décret. Pour les années
++      antérieures à l'entrée en vigueur du présent décret, le nombre de points résulte
++      des dispositions des décrets du 30 avril 1965, du 21 janvier 1967, du 26 juin 1968,
++      du 15 mai 1974 et du 10 février 1975 susvisés. » Annexe (LEGIARTI000006769235, du
++      1er janvier 1981 au 22 avril 2005) : « REVENU CADASTRAL servant de base aux
++      cotisations [...] Au plus égal à 1180 F : 15 [...] De 1180 F à 5571 F : 30 [...] De
++      5571 F à 9830 F : 45 [...] Supérieur à 9830 F : 60 ». Lu dans l'index LEGI du dépôt
++    date: 2026-11-20
++  - type: legifrance
++    reference: >-
++      code rural et de la pêche maritime, R. 732-69 (LEGIARTI000006597478, du 22 avril
++      2005 au 28 octobre 2017 ; LEGIARTI000035918355, du 28 octobre 2017 au 1er janvier
++      2026) : le même barème, « pour les années 1981 et suivantes » ; cité mot pour mot à
++      la fiche retraite_proportionnelle_msa. Lu dans l'index LEGI du dépôt
++    date: 2026-11-20
++  - type: legifrance
++    reference: >-
++      décret n° 92-793 du 14 août 1992, article 20 (LEGIARTI000006776481) : « Le taux de
++      la cotisation prévue au VI de l'article 1003-7-1 du code rural est égal à 14 p. 100
++      des revenus professionnels ou d'une assiette forfaitaire constituée sur la base de
++      5,54 F de revenu professionnel pour 1 F de revenu cadastral. » Lu dans l'index LEGI
++      du dépôt
++    date: 2026-11-20
++textes_sans_effet:
++- id: LEGIARTI000053337682
++  motif: >-
++    R. 732-69 dans sa rédaction du 1er janvier 2026 (décret n° 2025-1409) : le numéro
++    porte un autre article, sur l'inaptitude au travail — « Le troisième alinéa de
++    l'article R. 351-34 du code de la sécurité sociale n'est pas applicable aux demandes
++    de liquidation des pensions du régime des non-salariés des professions agricoles.
++    Pour l'application de l'article R. 351-37 du code de la sécurité sociale [...] » —,
++    sans rapport avec les points. Le barème au revenu cadastral reste celui des points
++    d'avant 2016, que R. 732-66 prend « en application des articles R. 732-69 à R.
++    732-77 [...] dans leur rédaction antérieure au décret n° 2025-1409 »
++code:
++  interrupteurs:
++    bareme_points: msa_revenu_cadastral
++  moteur: >-
++    `bareme_points: msa_revenu_cadastral` : de 1981 à 1989, 15, 30, 45 ou 60 points par
++    an selon le revenu cadastral (décret n° 80-808, annexe), que le moteur déduit du
++    revenu de l'année à 5,54 F de revenu pour 1 F cadastral ; seize points au moins pour
++    une pension de 1994 à 2025 (R. 732-73).
++  javascript: >-
++    moteur/js/droit/acquerir.js : acquerir, pointsAuRevenuCadastral,
++    revenuCadastralDeduit, FICHE_DES_POINTS_AU_REVENU_CADASTRAL, pointsMsaRetenus
++  parametres: >-
++    contenu.parametres de chaque version : existe, seuils_en_francs, points,
++    revenu_professionnel_pour_un_franc_cadastral ; regimes/msa_non_salaries.yaml :
++    bareme_points, valeur_point_euros, valeur_point_annee
++  tests: [tests/test_points_agricoles_de_1981.py, tests/js/points-agricoles-de-1981.test.js]
+diff --git a/data/reference/regles/retraite_proportionnelle_msa.yaml b/data/reference/regles/retraite_proportionnelle_msa.yaml
+index 22361d1..81a90ac 100644
+--- a/data/reference/regles/retraite_proportionnelle_msa.yaml
++++ b/data/reference/regles/retraite_proportionnelle_msa.yaml
+@@ -56,7 +56,7 @@ effet: >-
+   2026 (action 131), les points de chef de 1952 à 1972 des pensions prises du 1er juillet
+   1986 au 31 décembre 2025 se majorent : 5 % de 15 à 19,51 points annuels moyens,
+   3,19 P - 57,23 % jusqu'à 27,34, 1,93 P - 22,74 % au-delà, 45 % au plus, rien sous
+-  quinze ; le moteur, qui n'a pas le barème d'avant 1990, compte ces points par le
++  quinze ; le moteur, qui n'a pas le barème d'avant 1981, compte ces points par le
+   rendement de leurs cotisations, à la valeur de service de la fiche, comme pour les
+   pensions prises depuis 2026, et majore du taux la pension qu'elles valent. Les trois
+   témoins de chef nés en 1925, 1935 et 1945, partis en 1989, 1999 et 2009, y gagnent
+@@ -92,9 +92,11 @@ sources:
+     La moyenne P de D. 732-77, « le nombre annuel moyen de points acquis par l'assuré
+     au cours de la période » : le texte ne dit pas sur combien d'années la compter. Le
+     moteur la compte sur les années de chef de la période qui ont des points, comme pour
+-    les pensions prises depuis 2026, et, faute du barème d'avant 1990 (R. 732-69 dans sa
+-    rédaction de 2005 : en revenu cadastral, que le modèle n'a pas, « pour les années 1981
+-    et suivantes » ; pour les « années antérieures à 1981 », les décrets n° 65-346,
++    les pensions prises depuis 2026, et, faute du barème d'avant 1981 (R. 732-69 dans sa
++    rédaction de 2005 : en revenu cadastral « pour les années 1981 et suivantes », que le
++    moteur applique depuis le 20 novembre 2026, fiche
++    points_agricoles_au_revenu_cadastral ; pour les « années antérieures à 1981 », les
++    décrets n° 65-346,
+     67-570, 74-443 et 75-97, dont l'index de la DILA n'a que les notices des n° 67-570 et
+     74-443), donne à chaque année les
+     points que vaut le rendement estimé de sa cotisation à la valeur de service de la
+diff --git a/docs/feuille_de_route.md b/docs/feuille_de_route.md
+index 653368b..4bf09a8 100644
+--- a/docs/feuille_de_route.md
++++ b/docs/feuille_de_route.md
+@@ -5233,16 +5233,15 @@ R. 111-2 ; la condition de L. 816-1 ; le tableau de 2008 des régimes
+ 
+ ### 131. Les dix fiches nées à la phase 6, relues à la source : les écarts qu'elles montrent, à corriger — `en cours`
+ 
+-**Reprise, au 6 novembre 2026.** Faits, des coupures au mois à la cotisation de 1952, à moitié (note
+-K), relue (R-K), corrigée (K-bis), relue (R-K-bis), retouchée (K-ter, 4 et 5 novembre) ; les notes de
+-`msa_non_salaries.yaml` récrites (K-notes, `notes-de-msa-non-salaries`) : le 17,37 % n'a de texte ni
+-de 2003 à 2025 ni depuis 2026 (décret n° 2025-1417, L. 731-42 : 17,15 % et 0,72 %), et ne sert plus
+-au compte depuis 2026. Au propriétaire : le taux du compte d'avant 2003, et le 17,37 % de 2003 à 2025
+-; 1952 dans la moyenne P, une année ou une demie (la MSA) ; des classes, l'acte vétérinaire, dix
+-décrets et la loi n° 52-799 au fac-similé, la grille de 2008 ; l'ASF de 1983 à 2003 ; l'ajournement
+-et les « soixante et un ans » (`decote_avant_1983`) ; la durée du minimum de D. 634-14 ; le barème
+-des points d'avant 1990 ; les 17 % de D. 732-76 ; les années au prorata de l'exploitant et l'assiette
+-minimale au compte ; l'AVI du collaborateur et son champ. Détail : les notes.
++**Reprise, au 20 novembre 2026.** Faits, des coupures au mois à la cotisation de 1952 et aux notes
++de `msa_non_salaries.yaml`. Le 20 novembre, les années 1981 à 1989 du chef d'exploitation reçoivent
++les points du barème au revenu cadastral, déduit du revenu par convention (note
++`points-agricoles-de-1981-a-1989`). Restent : les décrets d'avant 1981 de ce barème, au fac-similé,
++et le champ de saisie des points du relevé. Au propriétaire : le taux du compte d'avant 2003, et le
++17,37 % de 2003 à 2025 ; 1952 dans la moyenne P ; des classes, l'acte vétérinaire, dix décrets et la
++loi n° 52-799 au fac-similé, la grille de 2008 ; l'ASF de 1983 à 2003 ; l'ajournement
++(`decote_avant_1983`) ; la durée du minimum de D. 634-14 ; les 17 % de D. 732-76 ; les années au
++prorata de l'exploitant ; l'AVI du collaborateur. Détail : les notes.
+ 
+ **La relecture, le 27 septembre 2026**, menée pendant la phase 7 par une autre
+ session, à la demande du propriétaire, après avoir vérifié qu'elle ne lui
+diff --git a/docs/feuille_de_route/131/2026-11-20-points-agricoles-de-1981-a-1989.md b/docs/feuille_de_route/131/2026-11-20-points-agricoles-de-1981-a-1989.md
+new file mode 100644
+index 0000000..90648ca
+--- /dev/null
++++ b/docs/feuille_de_route/131/2026-11-20-points-agricoles-de-1981-a-1989.md
+@@ -0,0 +1,70 @@
++# Les points agricoles de 1981 à 1989, au barème du revenu cadastral
++
++Le 20 novembre 2026, la session branche le barème que la fiche
++`retraite_proportionnelle_msa` citait sans l'appliquer. L'étape s'est menée
++sur Fable 5.2. La lecture d'origine et les trois voies comparées sont dans la
++note de passage de main du même jour, au dossier du projet
++(`ecarts/2026-11-20-points-agricoles-avant-1990.md`).
++
++**Lu**, par l'index LEGI. Décret n° 80-808 du 14 octobre 1980, article 8
++(LEGIARTI000006769209, du 1er janvier 1981 au 21 septembre 1990) : les points
++de chaque année, « en fonction des cotisations versées en application du 1°,
++b, de l'article 1123 », suivent « le barème annexé ». Annexe
++(LEGIARTI000006769235) : 15 points pour un revenu cadastral « au plus égal à
++1180 F », 30 « de 1180 F à 5571 F », 45 « de 5571 F à 9830 F », 60 au-delà.
++R. 732-69 du code rural le reprend « pour les années 1981 et suivantes »
++(LEGIARTI000006597478, LEGIARTI000035918355). Décret n° 92-793, article 20
++(LEGIARTI000006776481) : « 5,54 F de revenu professionnel pour 1 F de revenu
++cadastral », pour la cotisation de solidarité de 1992.
++
++**Le défaut.** Aucune année d'avant 1990 n'avait de points : le moteur les
++servait par le rendement de leurs cotisations, 6 % de 8,5 % du revenu.
++
++**La correction.** Une fiche neuve, `points_agricoles_au_revenu_cadastral`,
++porte dans ses versions les seuils, les points et le rapport de 5,54 ; le
++moteur les y lit (`pointsAuRevenuCadastral`, `revenuCadastralDeduit`, dans
++`acquerir.js`). La période de 1974 de `msa_non_salaries.yaml` est coupée en
++1981, et les périodes de 1981 à 1989 nomment le barème. Le revenu cadastral
++se déduit du revenu entier de l'année : c'est une convention, que le
++propriétaire a retenue le 20 novembre 2026 sur une carte de décision. Le
++barème ne vaut que pour la ligne d'exploitant, dont il compte les
++cotisations ; le conjoint et l'aide familial restent au rendement. Les
++points sont portés à seize pour une pension de 1994 à 2025 (R. 732-73, qui
++vise R. 732-69). La période de 1981 à 1985 reçoit la valeur du point des
++suivantes, pour servir ces points aux pensions prises alors. Les années
++d'avant 1981 restent au rendement.
++
++**Ce qui bouge**, chef d'exploitation né en 1960, installé à vingt ans, parti
++à soixante-deux ans, montants annuels de la pension totale, base et
++complémentaire, minima compris :
++
++| Revenu | Points de 1981 à 1989 | Avant | Après |
++|---|---|---|---|
++| la moitié du salaire moyen | 390 | 12 814,86 € | 12 815,17 € |
++| le salaire moyen | 540 | 18 969,94 € | 19 889,62 € |
++| deux fois le salaire moyen | 540 | 21 594,83 € | 22 217,77 € |
++
++Au demi-salaire moyen, la base gagne 917,89 € et le complément différentiel
++de la complémentaire en rend 917,58 : la pension totale ne bouge pas. Au
++salaire moyen, rien n'absorbe la hausse, 4,8 %. Né en 1930 et parti à
++soixante-cinq ans au salaire moyen : 6 576,73 € avant, 7 152,55 € après,
++8,8 % de plus. Quatre témoins de simulation sur 937 bougent, tous
++d'exploitants, de 4,43 % à 11,21 %, sans aucune baisse.
++
++**Ce que les minima lisent.** Les plans de 1997 à 2008 et la pension majorée
++de référence reconstituent la durée de chef des points au compte : ils lisent
++désormais les points du barème. Treize tests de
++`tests/test_minima_agricoles.py` posaient des chefs dont la moyenne restait
++sous seize points parce que leurs années de 1981 à 1989 n'en avaient pas ;
++leurs carrières sont reprises sur une petite exploitation, 6 000 F de revenu
++de 1981 à 1989, quinze points par an. Le chef à titre secondaire de 1982 à
++1986 part désormais en 1993, avant le plancher de seize points : avec lui,
++chaque année secondaire garde un point après les quinze retranchés, et la
++durée reconstituée passe la durée agricole.
++
++**Reste.** Les seuils, en francs courants, ne sont relevés par aucun texte lu
++de 1981 à 1989, et le rapport de 5,54 est celui de 1992 : sur des revenus qui
++montent avec les prix, le chef au salaire moyen est à 60 points dès 1981. La
++pratique de la caisse n'est pas vérifiée et aucun exemple chiffré n'a été
++trouvé. Les décrets d'avant 1981 sont à lire au fac-similé. Le champ de
++saisie des points du relevé, qui primeraient, est à écrire, zone du site.
+diff --git a/docs/limites/4-regimes-incomplets.md b/docs/limites/4-regimes-incomplets.md
+index fbb4893..3ff87af 100644
+--- a/docs/limites/4-regimes-incomplets.md
++++ b/docs/limites/4-regimes-incomplets.md
+@@ -519,10 +519,12 @@ ne retient que la part des années que la répartition leur laisse. Le modèle
+ rend l'exemple de la MSA : six, treize et six années, et une moyenne de trente et un
+ points multipliée par vingt-deux années.
+ 
+-Ce qui reste approché, et dans quel sens. Les années d'avant 1990, dont le
+-barème de points n'est pas appliqué — R. 732-69 compte en revenu cadastral,
+-que le modèle n'a pas, celles de 1981 à 1989, et renvoie pour les précédentes
+-à quatre décrets que l'index de la DILA n'a pas en texte —, entrent dans la
++Ce qui reste approché, et dans quel sens. Les années de 1981 à 1989 ont les
++points du barème de R. 732-69, lu sur un revenu cadastral que le modèle n'a
++pas et déduit du revenu, par convention, au rapport d'un décret de 1992 (fiche
++`points_agricoles_au_revenu_cadastral`). Les années d'avant 1981, dont le
++barème de points n'est pas appliqué — R. 732-69 renvoie pour elles à quatre
++décrets que l'index de la DILA n'a pas en texte —, entrent dans la
+ moyenne par l'équivalent en points de leur rendement, qui les laisse sous les
+ années du barème et hors des meilleures. Les années de chef de 1952 à 1972 y
+ entrent majorées, chacune du taux que fixe leur moyenne (R. 732-67), mais sur
+diff --git a/moteur/js/droit/acquerir.js b/moteur/js/droit/acquerir.js
+index c0347ec..63eade0 100644
+--- a/moteur/js/droit/acquerir.js
++++ b/moteur/js/droit/acquerir.js
+@@ -212,6 +212,46 @@ export function pointsMsa(moteur, periode, annee, revenu) {
+   return Math.floor(points + 0.5 + 1e-9);
+ }
+ 
++/**
++ * La fiche des points de retraite proportionnelle de 1981 à 1989, au revenu
++ * cadastral : ses versions portent le barème du décret n° 80-808 (article 8
++ * et annexe, repris par R. 732-69 du code rural « pour les années 1981 et
++ * suivantes ») et le rapport qui déduit le revenu cadastral du revenu.
++ */
++export const FICHE_DES_POINTS_AU_REVENU_CADASTRAL = "points_agricoles_au_revenu_cadastral";
++
++/** Les francs d'un euro : le barème de 1981 est écrit en francs. */
++const FRANCS_PAR_EURO = 6.55957;
++
++/**
++ * Le revenu cadastral, en francs, déduit d'un revenu annuel en euros : « 5,54 F
++ * de revenu professionnel pour 1 F de revenu cadastral » (décret n° 92-793,
++ * article 20), que la version de la fiche porte. Le texte l'écrit pour la
++ * cotisation de solidarité de 1992 ; le lire en arrière est une CONVENTION,
++ * que le propriétaire a retenue le 20 novembre 2026 : le simulateur ne
++ * connaît que des revenus.
++ */
++export function revenuCadastralDeduit(parametres, revenu) {
++  return Math.max(0.0, revenu) * FRANCS_PAR_EURO
++    / parametres.revenu_professionnel_pour_un_franc_cadastral;
++}
++
++/**
++ * Les points de retraite proportionnelle d'une année, selon le « revenu
++ * cadastral servant de base aux cotisations », en francs. « Au plus égal à »
++ * le premier seuil et « supérieur » au dernier rangent chaque seuil dans la
++ * tranche du bas ; le seuil que deux lignes nomment se lit de même.
++ */
++export function pointsAuRevenuCadastral(parametres, revenuCadastral) {
++  const seuils = parametres.seuils_en_francs;
++  for (let i = 0; i < seuils.length; i += 1) {
++    if (revenuCadastral <= seuils[i]) {
++      return parametres.points[i];
++    }
++  }
++  return parametres.points[seuils.length];
++}
++
+ /** Le plancher de R. 732-73, seize points par an, pour les retraites
+  * proportionnelles qui prennent effet de 1994 à 2025. Voir acquerir.py. */
+ export const POINTS_MSA_MINIMUM = 16.0;
+@@ -823,6 +863,33 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
+           ));
+           continue;
+         }
++        // BARÈME NOMMÉ, de 1981 à 1989 : `pointsAuRevenuCadastral`, pour le
++        // seul chef d'exploitation, dont il compte les cotisations (« du 1°,
++        // b, de l'article 1123 ») ; le conjoint et l'aide familial restent au
++        // rendement des leurs, plus bas. Le revenu cadastral est celui de
++        // l'exploitation, sans plafond : il se déduit du revenu entier de
++        // l'année, porté à douze mois, et les points suivent la part de
++        // l'année.
++        const cadastral = periode.bareme_points === "msa_revenu_cadastral"
++            && ligne.affiliation === "exploitant_agricole"
++          ? moteur.fichesDatees.versionAuxDates(FICHE_DES_POINTS_AU_REVENU_CADASTRAL,
++            { "revenu.annee": `${ligne.annee}-01-01` })
++          : null;
++        if (cadastral !== null && cadastral.parametres.existe) {
++          const [echelleCadastrale, fiabiliteEchelleCadastrale] = moteur.conversionsPoints
++            .echelle(bareme, ligne.annee, anneeLiquidation);
++          const revenuCadastral = revenuCadastralDeduit(
++            cadastral.parametres, part > 0 ? base / part : 0.0);
++          crediter(code, ligne.annee,
++            pointsMsaRetenus(pointsAuRevenuCadastral(cadastral.parametres, revenuCadastral),
++              anneeLiquidation) * part * echelleCadastrale,
++            Boolean(periode.points_abattus_a_l_age));
++          fiabilitePoints.set(code, Math.min(
++            fiabilitePoints.get(code) ?? Fiabilite.CERTIFIEE, regime.fiabilite,
++            fiabiliteEchelleCadastrale,
++          ));
++          continue;
++        }
+         if (periode.points_par_trimestre_valide !== null
+             && periode.points_par_trimestre_valide !== undefined) {
+           // POINTS PAR TRIMESTRE VALIDÉ, sans égard au montant. Le régime de
+diff --git a/src/retraite_notionnelle/donnees/tables_du_droit.py b/src/retraite_notionnelle/donnees/tables_du_droit.py
+index e723859..ff9f144 100644
+--- a/src/retraite_notionnelle/donnees/tables_du_droit.py
++++ b/src/retraite_notionnelle/donnees/tables_du_droit.py
+@@ -840,7 +840,7 @@ class FichesDatees:
+             "cotisation_rco_agricole_2026", "decote_banque_de_france",
+             "droits_apres_la_premiere_pension", "seconde_pension",
+             "surcote_banque_de_france", "age_ouverture_banque_de_france_actifs",
+-            "age_legal_par_generation")
++            "age_legal_par_generation", "points_agricoles_au_revenu_cadastral")
+ 
+     def __init__(self, racine: Path) -> None:
+         self._fiches: dict[str, dict] = {}
+diff --git a/tests/cliquets_du_droit_date/constantes.yaml b/tests/cliquets_du_droit_date/constantes.yaml
+index eb734ef..a192318 100644
+--- a/tests/cliquets_du_droit_date/constantes.yaml
++++ b/tests/cliquets_du_droit_date/constantes.yaml
+@@ -207,6 +207,7 @@ sans_date:
+   "moteur/js/cycle-de-vie.js : TAUX_EXONERE_PAR_ENFANT_AU_DELA": {classe: hors, raison: impot}
+   "moteur/js/cycle-de-vie.js : TAUX_EXONERE_TROIS_ENFANTS": {classe: hors, raison: impot}
+   "moteur/js/droit/acquerir.js : POINTS_MSA_MINIMUM": {classe: droit, fiches: [retraite_proportionnelle_msa]}
++  "moteur/js/droit/acquerir.js : FRANCS_PAR_EURO": {classe: hors, raison: technique}
+   "moteur/js/droit/acquerir.js : SCHEMA_VERSION": {classe: hors, raison: technique}
+   "moteur/js/droit/completer.js : ANNEES_DE_CHEF_DU_MINIMUM": {classe: droit, fiches: []}
+   "moteur/js/droit/completer.js : ANNEES_DU_MINIMUM_AU_PLUS": {classe: droit, fiches: []}
+diff --git a/tests/js/points-agricoles-de-1981.test.js b/tests/js/points-agricoles-de-1981.test.js
+new file mode 100644
+index 0000000..5bc9af8
+--- /dev/null
++++ b/tests/js/points-agricoles-de-1981.test.js
+@@ -0,0 +1,79 @@
++/**
++ * Les points de retraite proportionnelle des exploitants agricoles de 1981 à
++ * 1989, au revenu cadastral (action 131).
++ *
++ * Décret n° 80-808 du 14 octobre 1980, article 8 (LEGIARTI000006769209, en
++ * vigueur du 1er janvier 1981 au 21 septembre 1990) : « le nombre de points
++ * acquis chaque année par les intéressés en fonction des cotisations versées
++ * en application du 1°, b, de l'article 1123 du Code rural est déterminé
++ * suivant le barème annexé au présent décret ». Annexe (LEGIARTI000006769235),
++ * « revenu cadastral servant de base aux cotisations » : « au plus égal à
++ * 1 180 F », 15 points ; « de 1 180 F à 5 571 F », 30 ; « de 5 571 F à
++ * 9 830 F », 45 ; « supérieur à 9 830 F », 60. Repris tel quel par R. 732-69
++ * du code rural (LEGIARTI000006597478), « pour les années 1981 et suivantes ».
++ * La première ligne et la dernière rangent chaque seuil dans la tranche du
++ * bas ; 5 571 F, que deux lignes nomment, se lit de même.
++ *
++ * Le simulateur n'a pas le revenu cadastral : il le déduit du revenu, à
++ * « 5,54 F de revenu professionnel pour 1 F de revenu cadastral » (décret
++ * n° 92-793 du 14 août 1992, article 20, LEGIARTI000006776481, écrit pour la
++ * cotisation de solidarité de 1992). C'est une convention, décidée par le
++ * propriétaire le 20 novembre 2026.
++ *
++ * Chaque valeur attendue est lue dans l'annexe, ou posée à la main.
++ */
++
++import assert from "node:assert/strict";
++import { readFileSync } from "node:fs";
++import { test } from "node:test";
++import { fileURLToPath } from "node:url";
++import { dirname, join } from "node:path";
++
++import { Contexte } from "../../moteur/js/contexte.js";
++import {
++  pointsAuRevenuCadastral, revenuCadastralDeduit, FICHE_DES_POINTS_AU_REVENU_CADASTRAL,
++} from "../../moteur/js/droit/acquerir.js";
++
++const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
++const paquet = JSON.parse(readFileSync(join(RACINE, "moteur/donnees.json"), "utf8"));
++const fiches = new Contexte(paquet).simulateur().scenarioActuel.fichesDatees;
++const version = (annee) => fiches.versionAuxDates(
++  FICHE_DES_POINTS_AU_REVENU_CADASTRAL, { "revenu.annee": `${annee}-01-01` });
++
++test("le barème vaut de 1981 à 1989, et ses chiffres sont ceux de la fiche", () => {
++  for (const annee of [1952, 1980, 1990, 2025]) {
++    assert.equal(version(annee).parametres.existe, false, String(annee));
++  }
++  for (const annee of [1981, 1985, 1989]) {
++    const { parametres } = version(annee);
++    assert.equal(parametres.existe, true, String(annee));
++    assert.deepEqual(parametres.seuils_en_francs, [1180, 5571, 9830]);
++    assert.deepEqual(parametres.points, [15, 30, 45, 60]);
++    assert.equal(parametres.revenu_professionnel_pour_un_franc_cadastral, 5.54);
++  }
++});
++
++test("l'annexe du décret n° 80-808 : quatre tranches, chaque seuil dans celle du bas", () => {
++  const { parametres } = version(1981);
++  const points = (revenuCadastral) => pointsAuRevenuCadastral(parametres, revenuCadastral);
++  assert.equal(points(0), 15);
++  assert.equal(points(1180), 15);
++  assert.equal(points(1180.01), 30);
++  assert.equal(points(5571), 30);
++  assert.equal(points(5571.01), 45);
++  assert.equal(points(9830), 45);
++  assert.equal(points(9831), 60);
++  assert.equal(points(1_000_000), 60);
++});
++
++test("le revenu cadastral déduit du revenu : 5,54 F de revenu pour 1 F cadastral", () => {
++  const { parametres } = version(1985);
++  // 30 000 F de revenu, soit 4 573,47 € : 30 000 / 5,54 = 5 415,16 F.
++  const lu = revenuCadastralDeduit(parametres, 30000 / 6.55957);
++  assert.ok(Math.abs(lu - 5415.16) < 0.005, String(lu));
++  assert.equal(pointsAuRevenuCadastral(parametres, lu), 30);
++  // 35 000 F : 6 317,69 F, la tranche de 45 points.
++  assert.equal(pointsAuRevenuCadastral(
++    parametres, revenuCadastralDeduit(parametres, 35000 / 6.55957)), 45);
++  assert.equal(revenuCadastralDeduit(parametres, 0), 0);
++});
+diff --git a/tests/test_cout.py b/tests/test_cout.py
+index b532c62..eda13c3 100644
+--- a/tests/test_cout.py
++++ b/tests/test_cout.py
+@@ -796,7 +796,7 @@ RECONSTITUTION_DEPUIS = 2000
+ #: 24 octobre (-10,6 % la veille), l'étape 138.3 divisant chaque caisse par
+ #: les têtes de ses cas types — un défaut qui en compensait un autre (voir le
+ #: test).
+-RECONSTITUTION_CLIQUET = 0.115
++RECONSTITUTION_CLIQUET = 0.105
+ #: Ce que vise le cliquet : quelques pour cent, chaque année.
+ RECONSTITUTION_CIBLE = 0.05
+ 
+@@ -865,6 +865,12 @@ def test_la_projection_refait_le_passe(avenir, depenses):
+     pour 1,9 et 1,6 % à sa caisse —, et une part qui reculait de 2009 à 2024
+     freinait d'autant la croissance des têtes du modèle : en 2009, leur écart
+     passe de -5,0 à -5,5 %, celui de la pension par tête reste à -5,8 %.
++
++    *Le 20 novembre 2026*, l'action 131 le ramène à -10,3 % en 2009 : les
++    années 1981 à 1989 des chefs d'exploitation ont les points du barème au
++    revenu cadastral (décret n° 80-808), et non plus le rendement de leurs
++    cotisations ; les pensions des exploitants des générations anciennes
++    remontent, et la masse du passé avec elles.
+     """
+     reconstitution = avenir.reconstitution()
+     # L'année d'ancrage est refaite par construction : sinon, la formule de
+diff --git a/tests/test_minima_agricoles.py b/tests/test_minima_agricoles.py
+index 87fe990..cd496b7 100644
+--- a/tests/test_minima_agricoles.py
++++ b/tests/test_minima_agricoles.py
+@@ -13,6 +13,7 @@ gratuits et le complément aux pensions prises avant sans la durée requise
+ 
+ from __future__ import annotations
+ 
++import dataclasses
+ import importlib.util
+ import json
+ import math
+@@ -48,10 +49,33 @@ def _chef(simulateur: Simulateur, naissance: int, liquidation: float, niveau: fl
+     (R. 351-37), en décembre plutôt qu'en janvier, ou le 1er janvier, sans
+     l'année du départ, que L. 731-10-1 compte entière dès qu'il y travaille."""
+     kwargs.setdefault("jour_naissance", 15)
+-    return Carriere.depuis_parcours(
++    petite_jusqu = kwargs.pop("petite_jusqu", 1989)
++    carriere = Carriere.depuis_parcours(
+         annee_naissance=naissance, sexe=kwargs.pop("sexe", "H"),
+         metiers=metiers or [Metier("exploitant_agricole", debut, niveau_salaire=niveau)],
+         age_liquidation=liquidation, macro=simulateur.macro, **kwargs)
++    return _petite_exploitation(carriere, petite_jusqu)
++
++
++#: Le revenu, en euros, des années 1981 à 1989 d'une petite exploitation :
++#: 6 000 F, soit 1 083 F de revenu cadastral à 5,54 F pour 1 F, sous les
++#: 1 180 F de la première tranche du barème du décret n° 80-808.
++REVENU_D_UNE_PETITE_EXPLOITATION = 6_000.0 / 6.55957
++
++
++def _petite_exploitation(carriere: Carriere, jusqu: int = 1989) -> Carriere:
++    """La même carrière, sur une petite exploitation de 1981 à 1989 : quinze
++    points par an au barème au revenu cadastral (décret n° 80-808, annexe ;
++    fiche ``points_agricoles_au_revenu_cadastral``), seize pour une pension de
++    1994 à 2025 (R. 732-73). Ces tests veulent des chefs sous le minimum.
++    ``jusqu`` prolonge ce revenu au-delà de 1989 : sous 400 SMIC horaires,
++    quinze points encore (R. 732-71). Le revenu d'une année incomplète est
++    celui de ses mois."""
++    return dataclasses.replace(carriere, lignes=[
++        dataclasses.replace(
++            ligne, revenu=REVENU_D_UNE_PETITE_EXPLOITATION * ligne.fraction_annee)
++        if 1981 <= ligne.annee <= jusqu and ligne.affiliation == "exploitant_agricole"
++        else ligne for ligne in carriere.lignes])
+ 
+ 
+ def _resultat(simulateur: Simulateur, carriere: Carriere):
+@@ -337,7 +361,7 @@ def test_les_points_de_1997_ne_sont_servis_qu_au_tiers(simulateur):
+     for naissance, mois, age, minimum, part in (
+             (1935, 1, 62, 26.933, 1 / 3), (1937, 1, 61, 26.933, 2 / 3),
+             (1939, 1, 60, 26.933, 1.0), (1940, 12, 60, 29.23, 1.0)):
+-        majoration, _ = _majoration(simulateur, _chef(simulateur, naissance, age,
++        majoration, _ = _majoration(simulateur, _chef(simulateur, naissance, age, niveau=0.2,
+                                                       mois_naissance=mois))
+         assert majoration is not None, naissance
+         assert f"({minimum:.3f} - " in majoration.detail
+@@ -544,7 +568,7 @@ def test_la_revision_veut_trente_deux_ans_et_demi_puis_vingt_deux_et_demi(simula
+     demi, les points minorés de 5,5 % par année manquante sous trente-sept et
+     demie, de 4 % en 2008 (décret n° 2006-1638, article 2 ; D. 732-115,
+     D. 732-117). Le taux plein n'est pas demandé."""
+-    carriere = _chef(simulateur, 1930, 65, debut=40.0)
++    carriere = _chef(simulateur, 1930, 65, debut=40.0, niveau=0.2)
+     resultat, _, _ = _resultat(simulateur, carriere)
+     agricole = resultat.exploitant_agricole.eligible.duree / 4.0
+     duree = _points_au_compte(simulateur, resultat) / 16.0
+@@ -633,13 +657,14 @@ def test_la_pmr_de_2009_s_ouvre_aux_pensions_prises_avant(simulateur):
+ 
+ 
+ def test_sous_dix_sept_ans_et_demi_reconstitues_la_pmr_de_2009_ne_sert_que_pmr2(simulateur):
+-    """Vingt-huit ans et trois quarts de chef partis en 1995 à faible revenu :
+-    leurs points au compte ne reconstituent pas treize ans de chef, sous les
++    """Vingt-huit ans de chef partis en 1993 à faible revenu, avant le plancher
++    de seize points de R. 732-73, quinze points par an depuis 1981 : leurs
++    points au compte ne reconstituent pas dix-sept ans et demi de chef, sous les
+     dix-sept ans et demi qu'exige le 1° de D. 732-110, II, dans sa rédaction
+     de 2009 ; en 2009 et 2010, toute la durée est servie à PMR2 (D. 732-110,
+     II, 4°, et III). Depuis 2011, la condition tombée, PMR1 sur la durée
+     reconstituée, PMR2 sur le reste ; depuis 2022, la PMR unique."""
+-    carriere = _chef(simulateur, 1930, 65, niveau=0.1)
++    carriere = _chef(simulateur, 1928, 65, niveau=0.1, petite_jusqu=1993)
+     resultat, _, _ = _resultat(simulateur, carriere)
+     chef = _points_au_compte(simulateur, resultat) / 16.0
+     agricole = resultat.exploitant_agricole.eligible.duree / 4.0
+@@ -656,18 +681,21 @@ def test_sous_dix_sept_ans_et_demi_reconstitues_la_pmr_de_2009_ne_sert_que_pmr2(
+ 
+ def test_la_duree_reconstituee_perd_quinze_points_par_annee_secondaire(simulateur):
+     """Salarié, chef à titre secondaire de 1982 à 1986, sans le forfait
+-    (L. 732-28), puis chef à titre principal, parti en 1996 : la durée de chef
++    (L. 732-28), puis chef à titre principal d'une petite exploitation, quinze
++    points par an, parti en 1993, avant le plancher de seize points de
++    R. 732-73 — avec lui, chaque année secondaire garderait un point, et la
++    durée reconstituée passerait la durée agricole : la durée de chef
+     se reconstitue des points au compte moins quinze par année secondaire sans
+     forfait, divisés par seize (D. 732-110, III) — sans la minoration, elle
+     dépasserait la durée agricole et y serait ramenée. Servie depuis février
+     2014, quand la PMR ne demande plus de durée minimale (D. 732-109)."""
+ 
+     metiers = [Metier("salarie_prive_non_cadre", 20.0, niveau_salaire=0.3),
+-               Metier("exploitant_agricole", 51.0, niveau_salaire=0.1, cumul=True,
+-                      age_fin=56.0),
+-               Metier("exploitant_agricole", 56.0, niveau_salaire=0.1)]
+-    carriere = _chef(simulateur, 1931, 65, metiers=metiers)
+-    assert carriere.annee_liquidation == 1996
++               Metier("exploitant_agricole", 54.0, niveau_salaire=0.3, cumul=True,
++                      age_fin=59.0),
++               Metier("exploitant_agricole", 59.0, niveau_salaire=0.3)]
++    carriere = _chef(simulateur, 1928, 65, metiers=metiers, petite_jusqu=1993)
++    assert carriere.annee_liquidation == 1993
+     par_annee = releve.construire(simulateur.scenario_actuel, carriere).durees.par_annee[
+         "assurance"]["msa_non_salaries"]
+     qualites = facade.qualites_agricoles(carriere, par_annee)
+@@ -1028,7 +1056,7 @@ def test_la_majoration_pour_enfants_ne_porte_pas_sur_la_pmr(simulateur):
+     """Une mère de trois enfants : les 10 % de D. 732-38 portent sur la
+     pension calculée, non sur la majoration de L. 732-54-1 ; la PMR, elle,
+     compte la majoration pour enfants dans les ressources qu'elle écrête."""
+-    carriere = _chef(simulateur, 1958, 66, sexe="F", nombre_enfants=3)
++    carriere = _chef(simulateur, 1958, 66, sexe="F", nombre_enfants=3, niveau=0.2)
+     _, avantages, pensions = _resultat(simulateur, carriere)
+     pmr = avantages["pension_majoree_reference"].montant
+     part = dict(avantages["majoration_enfants"].par_regime)["msa_non_salaries"]
+@@ -1339,13 +1367,24 @@ _REVISIONS = [
+     ({**_COLLABORATRICE, "annee_naissance": 1960, "age_liquidation": 62,
+       "reversion_agricole": {"debut": "2023-03", "mensuel": 150.0}}, 2030),
+     # La PMR de 2009 des pensions prises avant 1997, sur la durée de chef que
+-    # leurs points reconstituent (D. 732-110, III) : trente ans sur quarante-
+-    # quatre ; moins de dix-sept ans et demi, à PMR2 en 2010 ; le chef à titre
+-    # secondaire de 1982 à 1986, quinze points de moins par année.
+-    ({**_CHEF_D_AVANT_1997, "metiers": [
+-        {"affiliation": "exploitant_agricole", "age_debut": 20, "niveau_salaire": 0.3}]}, 2009),
++    # leurs points reconstituent (D. 732-110, III) : vingt-quatre ans sur
++    # trente-trois et demi ; moins de dix-sept ans et demi, à PMR2 en 2010,
++    # pour le chef parti en 1993, avant le plancher de seize points. Ces
++    # chefs ont une petite exploitation depuis 1981, au vingtième du salaire
++    # moyen : quinze points par an au barème au revenu cadastral (décret
++    # n° 80-808). Le chef à titre secondaire de 1982 à 1986 reste confronté,
++    # sans révision : ses années à peu de trimestres portent quinze ou seize
++    # points, sa pension passe la PMR de sa durée ; ses quinze points de
++    # moins par année sont tenus par
++    # `test_la_duree_reconstituee_perd_quinze_points_par_annee_secondaire`.
+     ({**_CHEF_D_AVANT_1997, "metiers": [
+-        {"affiliation": "exploitant_agricole", "age_debut": 20, "niveau_salaire": 0.1}]}, 2010),
++        {"affiliation": "exploitant_agricole", "age_debut": 20, "niveau_salaire": 0.2,
++         "age_fin": 51},
++        {"affiliation": "exploitant_agricole", "age_debut": 51, "niveau_salaire": 0.05}]}, 2009),
++    ({**_CHEF_D_AVANT_1997, "annee_naissance": 1928, "metiers": [
++        {"affiliation": "exploitant_agricole", "age_debut": 20, "niveau_salaire": 0.1,
++         "age_fin": 53},
++        {"affiliation": "exploitant_agricole", "age_debut": 53, "niveau_salaire": 0.05}]}, 2010),
+     ({**_CHEF_D_AVANT_1997, "annee_naissance": 1931, "metiers": [
+         {"affiliation": "salarie_prive_non_cadre", "age_debut": 20, "niveau_salaire": 0.3},
+         {"affiliation": "exploitant_agricole", "age_debut": 51, "niveau_salaire": 0.1,
+@@ -1409,7 +1448,7 @@ def test_les_deux_moteurs_revisent_la_meme_majoration(simulateur):
+             "exploitant": None if vivante.exploitant is None else asdict(vivante.exploitant)}))
+         revisees += attendu["exploitant"] is not None
+         _ecarts(obtenu, attendu, f"révision {rang}", ecarts)
+-    assert revisees == 14
++    assert revisees == 13
+     assert not ecarts, f"{len(ecarts)} écarts :\n" + "\n".join(ecarts[:20])
+ 
+ 
+diff --git a/tests/test_points_agricoles_de_1981.py b/tests/test_points_agricoles_de_1981.py
+new file mode 100644
+index 0000000..f30fa9f
+--- /dev/null
++++ b/tests/test_points_agricoles_de_1981.py
+@@ -0,0 +1,129 @@
++"""Les points de retraite proportionnelle des exploitants agricoles de 1981 à
++1989, au revenu cadastral (action 131).
++
++LE BARÈME. Décret n° 80-808 du 14 octobre 1980, article 8
++(LEGIARTI000006769209, en vigueur du 1er janvier 1981 au 21 septembre 1990) :
++« le nombre de points acquis chaque année par les intéressés en fonction des
++cotisations versées en application du 1°, b, de l'article 1123 du Code rural
++est déterminé suivant le barème annexé au présent décret ». Annexe
++(LEGIARTI000006769235) : revenu cadastral « au plus égal à 1 180 F », 15
++points ; « de 1 180 F à 5 571 F », 30 ; « de 5 571 F à 9 830 F », 45 ;
++« supérieur à 9 830 F », 60. R. 732-69 du code rural (LEGIARTI000006597478)
++le reprend « pour les années 1981 et suivantes », et R. 732-73 porte à seize,
++pour les pensions de 1994 à 2025, les points acquis « en application des
++articles R. 732-69 à R. 732-72 ».
++
++LE REVENU CADASTRAL, que le simulateur n'a pas, se déduit du revenu à « 5,54 F
++de revenu professionnel pour 1 F de revenu cadastral » (décret n° 92-793,
++article 20, LEGIARTI000006776481) : une convention, décidée par le
++propriétaire le 20 novembre 2026. Les années d'avant 1981 relèvent de décrets
++non lus, et restent au rendement de leurs cotisations.
++
++Les valeurs attendues sont posées à la main depuis l'annexe : 6 000 F de
++revenu font 1 083 F cadastraux, 15 points ; 30 000 F, 5 415 F, 30 points ;
++35 000 F, 6 318 F, 45 points ; 60 000 F, 10 830 F, 60 points.
++"""
++from __future__ import annotations
++
++import pytest
++
++from facade import Carriere, Simulateur, acquerir, compter, coordonner
++from retraite_notionnelle.types_du_pont.carriere import AnneeCarriere
++
++FRANC = 6.55957
++
++#: Le revenu de l'année, en francs, et les points que l'annexe lui donne.
++ANNEES = {
++    1980: (30_000.0, None),
++    1981: (6_000.0, 15.0),
++    1982: (30_000.0, 30.0),
++    1983: (35_000.0, 45.0),
++    1984: (60_000.0, 60.0),
++    1985: (30_000.0, 30.0),
++    1986: (35_000.0, 45.0),
++    1987: (6_000.0, 15.0),
++    1988: (60_000.0, 60.0),
++    1989: (30_000.0, 30.0),
++}
++
++
++@pytest.fixture(scope="module")
++def simulateur() -> Simulateur:
++    return Simulateur()
++
++
++def _chef(naissance: int, age: float = 65.0, fin: int = 1989,
++          affiliation: str = "exploitant_agricole") -> Carriere:
++    """Chef d'exploitation de 1980 à `fin`, aux revenus de `ANNEES`."""
++    return Carriere(
++        annee_naissance=naissance, mois_naissance=1, jour_naissance=15, sexe="H",
++        age_liquidation=age,
++        lignes=[AnneeCarriere(annee=annee, revenu=francs / FRANC,
++                              affiliation=affiliation)
++                for annee, (francs, _) in ANNEES.items() if annee <= fin])
++
++
++def _droits(simulateur, carriere):
++    actuel = simulateur.scenario_actuel
++    coordination = coordonner.coordonner(actuel, carriere)
++    return acquerir.acquerir(actuel, coordination, compter.compter(actuel, coordination))
++
++
++def test_les_annees_1981_a_1989_ont_les_points_du_bareme_au_revenu_cadastral(simulateur):
++    """Parti en 1993, avant le plancher de seize points : les points de
++    l'annexe, année par année, et rien que la cotisation pour 1980."""
++    droits = _droits(simulateur, _chef(1928))
++    points = {annee: valeur for regime, annee, valeur, _ in droits.points
++              if regime == "msa_non_salaries"}
++    assert points == {annee: attendu for annee, (_, attendu) in ANNEES.items()
++                      if attendu is not None}
++    cotisees = {annee for regime, annee, _ in droits.cotisations
++                if regime == "msa_non_salaries"}
++    assert cotisees == {1980}
++
++
++def test_le_plancher_de_seize_points_vaut_pour_les_points_de_r_732_69(simulateur):
++    """R. 732-73 : seize points au moins pour une pension de 1994 à 2025."""
++    droits = _droits(simulateur, _chef(1930))
++    points = {annee: valeur for regime, annee, valeur, _ in droits.points
++              if regime == "msa_non_salaries"}
++    assert points[1981] == points[1987] == 16.0
++    assert points[1982] == 30.0 and points[1984] == 60.0
++
++
++def test_la_pension_sert_ces_points_a_la_valeur_du_point(simulateur):
++    """330 points de 1981 à 1989 (15 + 30 + 45 + 60 + 30 + 45 + 15 + 60 + 30),
++    332 au plancher de seize, qui relève 1981 et 1987 : la pension du
++    chef parti en 1995 les sert à la valeur de service de la fiche, au
++    rapport de 37,5 années à la durée requise, et ne garde au rendement que la
++    cotisation de 1980 : 30 000 F × 8,5 %, revalorisés."""
++    carriere = _chef(1930)
++    scenario = simulateur.scenario_actuel
++    pension = next(p for p in scenario.calculer(carriere).pensions_par_regime
++                   if p.regime == "msa_non_salaries")
++    assert "332.00 points × valeur de service" in pension.detail, pension.detail
++    cotisation = 30_000.0 / FRANC * 0.085 * scenario.macro.coefficient_prix(1980, 1995)
++    assert f"cotisations revalorisées {cotisation:,.0f} €" in pension.detail, pension.detail
++
++
++def test_une_pension_de_1984_sert_ses_points_de_1981_a_1983(simulateur):
++    """Le chef qui cesse fin 1983 et part à soixante-cinq ans en 1984 : 15 + 30
++    + 45 points, servis à la valeur du point, et non perdus faute de valeur à
++    la période."""
++    carriere = _chef(1919, fin=1983)
++    pension = next(p for p in simulateur.scenario_actuel.calculer(carriere).pensions_par_regime
++                   if p.regime == "msa_non_salaries")
++    assert "90.00 points × valeur de service" in pension.detail, pension.detail
++
++
++def test_le_bareme_ne_vaut_que_pour_le_chef_d_exploitation(simulateur):
++    """Le barème compte les points des cotisations « du 1°, b, de l'article
++    1123 », celles du chef. Le conjoint et l'aide familial, que le modèle ne
++    distingue pas avant 2004, n'y entrent pas : leurs années restent où elles
++    étaient, au rendement de leurs cotisations."""
++    droits = _droits(simulateur, _chef(1928, affiliation="collaborateur_agricole"))
++    assert not [annee for regime, annee, _, _ in droits.points
++                if regime == "msa_non_salaries"]
++    cotisees = {annee for regime, annee, _ in droits.cotisations
++                if regime == "msa_non_salaries"}
++    assert cotisees == set(ANNEES)
+diff --git a/tests/test_simulateur.py b/tests/test_simulateur.py
+index 8713806..288db78 100644
+--- a/tests/test_simulateur.py
++++ b/tests/test_simulateur.py
+@@ -2195,10 +2195,13 @@ def test_un_regime_sans_valeur_de_point_garde_le_rendement(simulateur):
+     que rien ne casse. Le régime de base des libéraux tenait ce rôle jusqu'à ce
+     que ses deux façons d'acquérir des points soient toutes deux paramétrées —
+     cent points par trimestre validé avant 2004, un barème en points depuis —
+-    et il ne passe donc plus par le rendement.
++    et il ne passe donc plus par le rendement. Depuis le 20 novembre 2026, les
++    années 1981 à 1989 ont les points du barème au revenu cadastral (décret
++    n° 80-808) : le rendement ne sert plus que les années d'avant 1981, que
++    l'exploitante née en 1950 a de 1975 à 1980.
+     """
+     carriere = simulateur.carriere_simple(
+-        annee_naissance=1960, sexe="F", affiliation="exploitant_agricole",
++        annee_naissance=1950, sexe="F", affiliation="exploitant_agricole",
+         age_debut=25, age_liquidation=64,
+     )
+     pensions = {p.regime: p for p in simulateur.simuler(carriere).actuel.pensions_par_regime}

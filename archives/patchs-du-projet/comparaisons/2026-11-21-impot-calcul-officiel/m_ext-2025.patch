@@ -1,0 +1,30 @@
+diff -ru m_ext/2025/codes_1731.m m_ext/2025p/codes_1731.m
+--- m_ext/2025/codes_1731.m	2026-11-21 16:15:31.831479118 +0000
++++ m_ext/2025p/codes_1731.m	2026-11-21 16:19:22.740132613 +0000
+@@ -452,16 +452,16 @@
+ si present(RLOGHVM_1) alors CORR.RLOGHVM1731 = RLOGHVM_1; finsi
+ si present(RLOGHVN_1) alors CORR.RLOGHVN1731 = RLOGHVN_1; finsi
+ si present(RLOGHVO_1) alors CORR.RLOGHVO1731 = RLOGHVO_1; finsi
+-si present(RSOC35_1) alors CORR.RSOC351731 = RSOC35_1; finsi
+-si present(RSOC36_1) alors CORR.RSOC361731 = RSOC36_1; finsi
+-si present(RSOC37_1) alors CORR.RSOC371731 = RSOC37_1; finsi
+-si present(RSOC38_1) alors CORR.RSOC381731 = RSOC38_1; finsi
+-si present(RSOC39_1) alors CORR.RSOC391731 = RSOC39_1; finsi
+-si present(RSOC40_1) alors CORR.RSOC401731 = RSOC40_1; finsi
+-si present(RSOC41_1) alors CORR.RSOC411731 = RSOC41_1; finsi
+-si present(RSOC42_1) alors CORR.RSOC421731 = RSOC42_1; finsi
+-si present(RSOC43_1) alors CORR.RSOC431731 = RSOC43_1; finsi
+-si present(RSOC44_1) alors CORR.RSOC441731 = RSOC44_1; finsi
++
++
++
++
++
++
++
++
++
++
+ si present(RSOCHYH_1) alors CORR.RSOCHYH1731 = RSOCHYH_1; finsi
+ si present(RSOCHYHR_1) alors CORR.RSOCHYHR1731 = RSOCHYHR_1; finsi
+ si present(RSOCHYI_1) alors CORR.RSOCHYI1731 = RSOCHYI_1; finsi

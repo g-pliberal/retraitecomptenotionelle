@@ -1,0 +1,549 @@
+diff --git a/data/reference/legislation/journal_de_veille/2026-12-04-cafat-majoration-du-report.yaml b/data/reference/legislation/journal_de_veille/2026-12-04-cafat-majoration-du-report.yaml
+new file mode 100644
+index 000000000..bff023e0c
+--- /dev/null
++++ b/data/reference/legislation/journal_de_veille/2026-12-04-cafat-majoration-du-report.yaml
+@@ -0,0 +1,18 @@
++date: "2026-12-04"
++session: "action 191 : la majoration du report de la CAFAT, de 1963 à 1985"
++consulte: >-
++  Hors de l'index de la DILA, au JONC en fac-similé (dossier
++  architecture/cafat-nouvelle-caledonie/sources/jonc/ des fichiers du
++  projet) : délibération n° 300 du 17 juin 1961, article 5 (n° 4986) ;
++  n° 51 du 20 février 1963, article 5 nouveau (n° 5078) ; n° 74 du 22 mai
++  1985, articles 4 et 25 (n° 6350) ; les autres délibérations du dossier, de
++  1964 à 1984, qui ne touchent pas l'article 5.
++trouve: >-
++  D'avril 1963 à mai 1985, la pension liquidée après 60 ans est majorée de
++  1 % du salaire de la dernière année par trimestre, 20 % de la pension à
++  60 ans au plus. Fiche cafat_pension_de_base, servie par le moteur. Détail :
++  docs/feuille_de_route/191/2026-12-04-cafat-majoration-du-report.md.
++reste: >-
++  La majoration de septembre 1961 à mars 1963, dont le plafond et le salaire
++  ne sont pas dits (lot de Gilles) ; les services d'avant 1961 ; le
++  rendement (décisions de Gilles).
+diff --git a/data/reference/regimes/cafat_nouvelle_caledonie.yaml b/data/reference/regimes/cafat_nouvelle_caledonie.yaml
+index 17d1b8707..9dc463447 100644
+--- a/data/reference/regimes/cafat_nouvelle_caledonie.yaml
++++ b/data/reference/regimes/cafat_nouvelle_caledonie.yaml
+@@ -45,8 +45,8 @@ inventaire:
+     d'effet), et avant 2009 dès 55 ans (délibération n° 300 du 17 juin
+     1961, article 3, et ses rédactions : 1,25 % puis 1,5 % par trimestre,
+     sans abattement avec 25 puis 30 ans), sur la durée de toute la carrière ;
+-    la majoration du report au-delà de 60 ans, jusqu'en mai 1985, ne l'est
+-    pas ; taux de 2026
++    la majoration du report au-delà de 60 ans l'est d'avril 1963 à mai 1985 (n° 51,
++    article 5) ; taux de 2026
+     projeté sur toute la période ; plafond de 548 600 FCFP remplacé
+     par le plafond national. Le statut `salarie_nouvelle_caledonie` route
+     aussi l'Agirc-Arrco du non-cadre, obligatoire depuis le 1er janvier
+diff --git a/data/reference/regimes/inventaire.yaml b/data/reference/regimes/inventaire.yaml
+index 7fb8c67b5..6f883922a 100644
+--- a/data/reference/regimes/inventaire.yaml
++++ b/data/reference/regimes/inventaire.yaml
+@@ -415,15 +415,16 @@ inventaire:
+       de la date d'effet), et avant 2009 dès 55 ans (délibération n° 300 du 17 juin
+       1961, article 3, et ses rédactions : 1,25 % puis 1,5 % par trimestre, sans abattement
+       avec 25 puis 30 ans), sur la durée de toute la carrière ; la majoration du report
+-      au-delà de 60 ans, jusqu'en mai 1985, ne l'est pas ; taux de 2026 projeté sur
+-      toute la période ; plafond de 548 600 FCFP remplacé par le plafond national. Le
+-      statut `salarie_nouvelle_caledonie` route aussi l'Agirc-Arrco du non-cadre, obligatoire
+-      depuis le 1er janvier 1995 ; les années d'avant, depuis 1958, en sont des services
+-      passés, validés sans cotisation à une pension prise depuis 1995 et absents du
+-      compte notionnel, sur les barèmes de métropole faute de ceux de la généralisation
+-      (fiche `services_passes_outre_mer`). Le chômage, que la CAFAT indemnise, ne vaut
+-      aucun point complémentaire ; il cotise à la CAFAT et y vaut des points (loi du
+-      pays n° 2001-016, Lp. 100-7), que le modèle ne porte pas.
++      au-delà de 60 ans l'est d'avril 1963 à mai 1985 (n° 51, article 5) ; taux de 2026
++      projeté sur toute la période ; plafond de 548 600 FCFP remplacé par le plafond
++      national. Le statut `salarie_nouvelle_caledonie` route aussi l'Agirc-Arrco du
++      non-cadre, obligatoire depuis le 1er janvier 1995 ; les années d'avant, depuis
++      1958, en sont des services passés, validés sans cotisation à une pension prise
++      depuis 1995 et absents du compte notionnel, sur les barèmes de métropole faute
++      de ceux de la généralisation (fiche `services_passes_outre_mer`). Le chômage,
++      que la CAFAT indemnise, ne vaut aucun point complémentaire ; il cotise à la CAFAT
++      et y vaut des points (loi du pays n° 2001-016, Lp. 100-7), que le modèle ne porte
++      pas.
+ 
+   - code: wallis_et_futuna
+     nom: Retraite des salariés de Wallis-et-Futuna
+diff --git a/data/reference/regles/cafat_pension_de_base.yaml b/data/reference/regles/cafat_pension_de_base.yaml
+index 6b5b52c08..e3fb80eeb 100644
+--- a/data/reference/regles/cafat_pension_de_base.yaml
++++ b/data/reference/regles/cafat_pension_de_base.yaml
+@@ -100,7 +100,7 @@ versions:
+       trimestre, comme un trimestre entier d'anticipation » (article 3 nouveau) ; aucune
+       durée ne l'annule ; la majoration de report, 1 % du salaire moyen utile par
+       trimestre, « En aucun cas [...] vingt pour cent de la pension liquidée sur la base
+-      des points acquis à l'âge de 60 ans » (article 5 nouveau), non portée ; l'entrée en
++      des points acquis à l'âge de 60 ans » (article 5 nouveau), portée depuis 1963 ; l'entrée en
+       jouissance « au premier jour du mois suivant la cessation de paiement des
+       salaires » (article 12 nouveau), d'où la borne au 1er avril 1963 du texte publié le
+       18 mars, muet sur sa date d'effet
+@@ -110,6 +110,7 @@ versions:
+       abattement_par_trimestre: 0.0125
+       trimestres_d_anticipation:
+       - {depuis: "1963-04-01", trimestres: 20}
++      majoration_du_report: {par_trimestre: 0.01, plafond_de_la_pension_a_l_age: 0.20}
+   exemples: aucun trouvé
+   exemples_cherches: >-
+     recherche de la préparation du 24 novembre 2026 : les sommaires du JONC de 1963 à
+@@ -131,13 +132,14 @@ versions:
+       la liquidation de leur retraite sans abattement » (article 3 nouveau) ; « La
+       présente délibération prendra effet pour compter du 1er janvier 1976 et sera
+       applicable à compter de la même date aux retraites liquidées antérieurement »
+-      (article 7) ; la majoration de report de 1963 demeure, non portée
++      (article 7) ; la majoration de report de 1963 demeure, portée
+     parametres:
+       age_de_liquidation:
+       - {depuis: "1976-01-01", age: 60.0}
+       abattement_par_trimestre: 0.0125
+       trimestres_d_anticipation:
+       - {depuis: "1976-01-01", trimestres: 20}
++      majoration_du_report: {par_trimestre: 0.01, plafond_de_la_pension_a_l_age: 0.20}
+       duree_sans_abattement_mois: 300
+   exemples: aucun trouvé
+   exemples_cherches: >-
+@@ -474,10 +476,24 @@ approximations:
+     points du seul régime, validation gratuite comprise. De septembre 1961 à mars 1963,
+     la fraction d'année d'anticipation n'est pas réglée : la fiche compte 1,25 % par
+     trimestre, comme le texte de 1963 ; compter l'année entamée pour une année
+-    abattrait jusqu'à 3,75 points de plus. La majoration du report au-delà de 60 ans,
+-    jusqu'en mai 1985 (article 5 : 4 % du salaire moyen utile par année, 1 % par
+-    trimestre depuis 1963, 20 % de la pension acquise à 60 ans au plus), n'est pas
+-    portée ; ni la reprise de l'abattement de qui reprend une activité (article 13), ni
++    abattrait jusqu'à 3,75 points de plus. La majoration du report au-delà de 60 ans
++    est portée d'avril 1963 à mai 1985 (article 5 nouveau : 1 % du salaire moyen utile
++    par trimestre, 20 % de la pension acquise à 60 ans au plus), avec ces lectures du
++    dépôt : le trimestre révolu après 60 ans ; « la dernière année de salariat », les
++    douze derniers mois de salaire au régime, sous le plafond ; la pension à 60 ans,
++    celle des cotisations d'avant l'anniversaire, au rendement de la liquidation ; et
++    les âges de 55 et 50 ans des activités pénibles, non portés. D'avril à décembre
++    1963, le salaire est encore celui des douze derniers mois, quand le texte prend
++    « le salaire annuel moyen des trois années de référence » (1961 à 1963). La
++    majoration s'ajoute à une pension qui compte les points d'après 60 ans : le
++    texte ne dit pas si ces points comptaient, et celui de 1985, qui les ajoute « au
++    nombre de points acquis », laisse penser qu'ils ne comptaient pas (au lot du
++    propriétaire) ; elle est servie à qui a cessé avant 60 ans et demande après,
++    comme la lettre de 1963 le permet ; et le moteur la garde après le 1er juin 1985,
++    quand l'article 25 de la délibération n° 74 rend celle-ci applicable aux pensions
++    déjà liquidées. Elle ne l'est pas de
++    septembre 1961 à mars 1963 : 4 % par année, mais « vingt pour cent » de quoi, le
++    texte de 1961 ne le dit pas, ni quel salaire moyen ; ni la reprise de l'abattement de qui reprend une activité (article 13), ni
+     la levée de l'abattement des pensions déjà liquidées en 1976 (n° 262, article 7),
+     le moteur liquidant une fois ; ni les âges abaissés (activités pénibles,
+     dangereuses, inaptitude, article 4) ; ni la durée minimale de cinq années. La
+@@ -491,9 +507,8 @@ approximations:
+     « l'article 2 » (au 1er octobre, par la même convention) ; et les 31 ans de
+     juillet et août 1998, que la caisse a pu ne pas appliquer.
+   effet: >-
+-    le report : 30 ans de points à 60 ans, parti à 62 ans et 1 mois avant juin 1985,
+-    serait servi 56 % du salaire moyen au lieu de 48 % (+16,7 %, préparation du 24
+-    novembre 2026) ; le reste non mesuré
++    le report avant avril 1963 : non mesuré, le régime ne comptant alors que deux ans
++    de points ; le reste non mesuré
+ - version: [regime_de_1961, deliberation_300_de_1961, deliberation_51_de_1963, deliberation_262_de_1976, deliberation_74_de_1985, deliberation_264_cp_de_1998, suspension_de_1998]
+   ecart: >-
+     Le taux de cotisation
+@@ -544,7 +559,7 @@ code:
+     l'annule
+   javascript: >-
+     moteur/js/regimes.js : CatalogueRegimes ; moteur/js/droit/liquider.js :
+-    liquiderChaqueRegime, trimestresDeDecote ; moteur/js/droit/ouvrir.js :
++    liquiderChaqueRegime, trimestresDeDecote, majorationDuReport ; moteur/js/droit/ouvrir.js :
+     anticipationDeLaFiche
+   parametres: >-
+     regimes/cafat_nouvelle_caledonie.yaml : age_ouverture, duree_requise_trimestres,
+@@ -552,6 +567,7 @@ code:
+     contenu.parametres de chaque version : abattement_par_trimestre,
+     age_de_liquidation, anticipation_derogatoire, droit_garde,
+     duree_sans_abattement_mois, duree_sans_abattement_selon_la_duree_au,
++    majoration_du_report,
+     sans_abattement_transitoire, trimestres_d_anticipation,
+     trimestres_d_anticipation_avec_la_duree ;
+     regimes/rendements_points.csv :
+@@ -560,6 +576,8 @@ code:
+     tests/test_cafat_anticipation.py, le barème d'abattement de la CAFAT et les cas posés
+     à la main sur les articles 2 à 4 de la délibération n° 458, et sur l'article 3 de la
+     délibération n° 300 de 1961 à 2008 ;
++    tests/test_cafat_majoration_du_report.py, la majoration du report posée à la main
++    sur l'article 5 nouveau de la délibération n° 51 de 1963 ;
+     tests/test_caisses_du_pacifique.py, le rendement recoupé à l'annexe de la chambre,
+     aux fiches des paramètres et à l'avis du conseil économique et social ;
+     tests/temoins/simulations.json, les carrières du statut salarie_nouvelle_caledonie,
+@@ -592,8 +610,14 @@ historique:
+   date d'effet ; le barème d'abattement de la CAFAT rejoué ligne à ligne. Né en
+   janvier 1967, 36 ans, parti à 59 ans et 6 mois en juillet 2026 : 15 436 € dès le
+   départ, au lieu de 18 160 € différés à 62 ans.
++- >-
++  2026-12-04 — la majoration du report au-delà de 60 ans (action 191) : d'avril 1963 à
++  mai 1985, 1 % du salaire de la dernière année par trimestre révolu après 60 ans,
++  20 % de la pension acquise à 60 ans au plus (délibération n° 51 du 20 février 1963,
++  article 5 nouveau). Né en janvier 1922, au salaire moyen, à la CAFAT depuis 1958,
++  parti à 61 ans en janvier 1983 : 4 665 € au lieu de 4 165 € (+12 %).
+ effet: >-
+   Les salariés de Nouvelle-Calédonie : leur pension est simulée en points au bon âge de
+   liquidation et au rendement de l'année de leur départ, avec l'anticipation depuis 2009,
+-  et dès 55 ans de 1961 à 2008, mais sans la majoration du report d'avant 1985 ni le minimum de pension, et sur le plafond national au
++  et dès 55 ans de 1961 à 2008, majorée du report au-delà de 60 ans d'avril 1963 à mai 1985, mais sans le minimum de pension, et sur le plafond national au
+   lieu de celui du territoire.
+diff --git a/docs/feuille_de_route/191/2026-12-04-cafat-majoration-du-report.md b/docs/feuille_de_route/191/2026-12-04-cafat-majoration-du-report.md
+new file mode 100644
+index 000000000..ebc28a317
+--- /dev/null
++++ b/docs/feuille_de_route/191/2026-12-04-cafat-majoration-du-report.md
+@@ -0,0 +1,56 @@
++# La CAFAT de Nouvelle-Calédonie : la majoration du report au-delà de 60 ans, d'avril 1963 à mai 1985
++
++**La demande.** Le 4 décembre, Gilles demande d'intégrer d'abord les régimes
++préparés dans les fichiers du projet ; la note du même jour
++(`2026-12-04-cafat-anticipation-de-1961-a-2008.md`) laissait la majoration du
++report à une étape. Sur Opus 5.5, relue sur Fable 5.2 ; règle 1 du
++propriétaire pour d'avril 1963 à mai 1985, où le texte est clair.
++
++**Relu au texte.** Délibération n° 300 du 17 juin 1961, article 5 (JONC
++n° 4986, p. 554) : « majorée de 4 p.cent du salaire moyen utile par année
++postérieure à ces âges. En aucun cas cette majoration ne pourra dépasser vingt
++pour cent ». Délibération n° 51 du 20 février 1963, article 5 nouveau (JONC
++n° 5078, p. 172 et 173) : « vingt pour cent de la pension liquidée sur la base
++des points acquis à l'âge de 60 ans », « 4 taux trimestriels de 1 % », le
++salaire moyen utile « après 1963 celui de la dernière année de salariat ».
++Délibération n° 74 du 22 mai 1985, article 4 (JONC n° 6350, p. 664), au
++1er juin 1985 : les points d'après 60 ans s'ajoutent, sans majoration ; son
++article 25 ne réserve pas cet article aux liquidations demandées après la
++publication. Aucun texte du dossier, de 1964 à 1984, ne touche l'article 5.
++
++**Fait.** Fiche `cafat_pension_de_base`, versions de 1963 et de 1976 :
++`majoration_du_report` (1 % par trimestre, 20 % de la pension à l'âge).
++Moteur : `majorationDuReport` (`moteur/js/droit/liquider.js`), ajoutée au
++montant des points, son terme dit dans la formule (que
++`test_toute_formule_affichee_retrouve_le_montant_de_sa_ligne` sait refaire).
++Lectures du dépôt, déclarées à la fiche : le trimestre révolu après 60 ans ;
++la dernière année, les douze derniers mois de salaire au régime, sous le
++plafond ; la pension à 60 ans, celle des cotisations d'avant l'anniversaire
++au rendement de la liquidation ; les âges de 55 et 50 ans des activités
++pénibles non portés. Tests : six cas de
++`tests/test_cafat_majoration_du_report.py`, posés à la main.
++
++**Ce qui bouge.** Né en janvier 1922, au salaire moyen, à la CAFAT depuis 1958,
++parti à 61 ans en janvier 1983 : quatre trimestres, 1 % chacun de 12 504 €,
+++500 € ; 4 665 € au lieu de 4 165 € (+12 %). Parti à 62 ans et 1 mois : huit
++trimestres, mais le plafond de 20 % de sa pension à 60 ans (4 217 €) arrête la
++majoration à 843 €. Les témoins, nés après 1940, ne bougent pas.
++
++**Relu sur Fable 5.2.** Bornes, taux et plafond tiennent au texte ; un
++bogue corrigé (l'année des 60 ans d'une entrée en cours d'année, comptée
++avant l'anniversaire : test ajouté) ; lectures déclarées à la fiche : le
++salaire des trois années de référence d'avril à décembre 1963, la demande
++sans activité après 60 ans, l'article 25 de la n° 74 (pensions déjà
++liquidées). Une ambiguïté lourde, au lot : la majoration s'ajoute-t-elle aux
++points d'après 60 ans, ou les remplace-t-elle ? L'article 5 de 1985, qui
++« majore » les points acquis « du nombre de points procuré par l'activité
++salariée exercée postérieurement à ces âges », et le plafond de 1963 assis
++sur les points acquis à 60 ans plaident pour le remplacement ; l'article 8 de
++1961 (« l'ensemble des salaires […] perçus durant la carrière ») et « la
++pension est majorée », pour le cumul. Le code ajoute.
++
++**Reste.** Au lot de Gilles : le cumul ou le remplacement, ci-dessus ; de septembre 1961 à mars 1963, « vingt pour
++cent » de quoi (du salaire, soit cinq années, ou de la pension) et quel
++salaire moyen, le texte de 1961 ne le dit pas : la majoration n'y est pas
++portée. Puis les services d'avant 1961 et la naissance du régime, après le
++chantier de la complémentaire ; le rendement, après les décisions 1 et 2.
+diff --git a/docs/regimes.md b/docs/regimes.md
+index 1e9765470..06fcd641b 100644
+--- a/docs/regimes.md
++++ b/docs/regimes.md
+@@ -71,7 +71,7 @@ repris par un autre.
+ | Régime de retraite de la Caisse de prévoyance sociale de Saint-Pierre-et-Miquelon (`cps_saint_pierre_et_miquelon`) | base, privé | depuis 1987 | ◐ partiel | `salarie_saint_pierre_et_miquelon` | Taux de cotisation : ceux de l'archipel, datés dans legislation/taux_cotisation_saint_pierre_et_miquelon.csv — 9,5 % en 1987 (arrêté du 20 mars 1984), 10,5 % au 1er septembre 1989, 11 % au 1er février 1996, 11,5 % en 1998 (arrêtés du 11 juillet 1989 et du 29 janvier 1996), 11,86 % en 2016 montant à 15,09 % en 2025, aucune part déplafonnée avant 2027 (décret n° 89-110, art. 38-3, puis décret n° 2017-1000, art. 6-2), sans la majoration de 0,20 % que l'article 6-3 réserve depuis 2025 à cinq secteurs ; la table les prend au 1er janvier de chaque année, et le taux propre du non-salarié (11,5 % depuis l'arrêté du 24 septembre 1998) n'est pas porté ; le plafond de l'archipel, de 1987 à 2015, fixé par arrêté, n'est pas dans l'index : le plafond national en tient lieu. Le régime d'avant août 1987 (ordonnance n° 77-1102) n'est pas porté, ni le forfait de 97 000 F revalorisé des années 1960 à 1987 (décret n° 89-110, art. 8). Le revenu annuel moyen n'est pas celui du droit : toute la carrière avant le 1er juillet 2016, puis quarante à vingt-huit années pour les nés avant 1962 (loi n° 87-563, art. 5, 3°, d), quand la fiche en retient dix, puis vingt-cinq ; la surcote de 1,25 % par trimestre accompli depuis le 1er juillet 2016 (décret n° 2017-1000) n'est pas portée. |
+ | Régime de retraite des travailleurs salariés de Polynésie française (CPS) (`cps_polynesie`) | base, privé | depuis 1968 | ◐ partiel | `salarie_polynesie` | Seuls les taux et plafonds de 2026 sont lus, projetés sur toute la période ; le plafond de 269 000 FCFP par mois n'est pas une série du dépôt et le plafond national, plus haut, tient lieu. La montée en charge de 2020 à 2023 n'est lue que dans le rapport du Conseil d'orientation et de suivi des retraites, et les abattements de la réforme de 2019 — 1,5 % par trimestre avant l'âge légal, 0,5 % par trimestre manquant à la durée, jusqu'à 65 ans — ne sont pas portés. |
+ | Régime de retraite des travailleurs salariés de Polynésie française, tranche B (CPS) (`cps_polynesie_tranche_b`) | base, privé | depuis 1995 | ◐ partiel | `salarie_polynesie` | La tranche 269 000-525 000 FCFP est écrite comme la tranche entre un et deux plafonds nationaux, la borne la plus proche du catalogue ; le barème de 2026 est projeté sur toute la période, depuis la délibération de 1995 qui institue la tranche. |
+-| Régime de retraite des travailleurs salariés de Nouvelle-Calédonie (CAFAT) (`cafat_nouvelle_caledonie`) | base, privé | depuis 1958 | ◐ partiel | `salarie_nouvelle_caledonie` | Le rendement est celui que la caisse fixe chaque année, de 12,45 % en 2001 à 10,35 % de 2008 à 2015, puis 9 % en 2026 (2 845,44 FCFP de valeur de référence pour un point de 256,09) ; avant 2001 rien n'est publié, et la valeur de 2001 est prolongée ; le moteur le sert, à l'année de la liquidation, aux cotisations revalorisées sur les prix, quand la caisse achète les points à la valeur de référence de chaque année. Le taux d'avant avril 2009, non lu, que deux avis du conseil économique et social font de 13 % (calcul du dépôt), n'est pas porté ; l'anticipation est portée depuis 2009 (délibération n° 458, articles 2 à 4 : vingt puis dix trimestres, 1,5 % d'abattement par trimestre compté sur l'âge, sans abattement avec la durée de la date d'effet), et avant 2009 dès 55 ans (délibération n° 300 du 17 juin 1961, article 3, et ses rédactions : 1,25 % puis 1,5 % par trimestre, sans abattement avec 25 puis 30 ans), sur la durée de toute la carrière ; la majoration du report au-delà de 60 ans, jusqu'en mai 1985, ne l'est pas ; taux de 2026 projeté sur toute la période ; plafond de 548 600 FCFP remplacé par le plafond national. Le statut `salarie_nouvelle_caledonie` route aussi l'Agirc-Arrco du non-cadre, obligatoire depuis le 1er janvier 1995 ; les années d'avant, depuis 1958, en sont des services passés, validés sans cotisation à une pension prise depuis 1995 et absents du compte notionnel, sur les barèmes de métropole faute de ceux de la généralisation (fiche `services_passes_outre_mer`). Le chômage, que la CAFAT indemnise, ne vaut aucun point complémentaire ; il cotise à la CAFAT et y vaut des points (loi du pays n° 2001-016, Lp. 100-7), que le modèle ne porte pas. |
++| Régime de retraite des travailleurs salariés de Nouvelle-Calédonie (CAFAT) (`cafat_nouvelle_caledonie`) | base, privé | depuis 1958 | ◐ partiel | `salarie_nouvelle_caledonie` | Le rendement est celui que la caisse fixe chaque année, de 12,45 % en 2001 à 10,35 % de 2008 à 2015, puis 9 % en 2026 (2 845,44 FCFP de valeur de référence pour un point de 256,09) ; avant 2001 rien n'est publié, et la valeur de 2001 est prolongée ; le moteur le sert, à l'année de la liquidation, aux cotisations revalorisées sur les prix, quand la caisse achète les points à la valeur de référence de chaque année. Le taux d'avant avril 2009, non lu, que deux avis du conseil économique et social font de 13 % (calcul du dépôt), n'est pas porté ; l'anticipation est portée depuis 2009 (délibération n° 458, articles 2 à 4 : vingt puis dix trimestres, 1,5 % d'abattement par trimestre compté sur l'âge, sans abattement avec la durée de la date d'effet), et avant 2009 dès 55 ans (délibération n° 300 du 17 juin 1961, article 3, et ses rédactions : 1,25 % puis 1,5 % par trimestre, sans abattement avec 25 puis 30 ans), sur la durée de toute la carrière ; la majoration du report au-delà de 60 ans l'est d'avril 1963 à mai 1985 (n° 51, article 5) ; taux de 2026 projeté sur toute la période ; plafond de 548 600 FCFP remplacé par le plafond national. Le statut `salarie_nouvelle_caledonie` route aussi l'Agirc-Arrco du non-cadre, obligatoire depuis le 1er janvier 1995 ; les années d'avant, depuis 1958, en sont des services passés, validés sans cotisation à une pension prise depuis 1995 et absents du compte notionnel, sur les barèmes de métropole faute de ceux de la généralisation (fiche `services_passes_outre_mer`). Le chômage, que la CAFAT indemnise, ne vaut aucun point complémentaire ; il cotise à la CAFAT et y vaut des points (loi du pays n° 2001-016, Lp. 100-7), que le modèle ne porte pas. |
+ | Retraite des salariés de Wallis-et-Futuna (`wallis_et_futuna`) | base, privé | depuis 1975 | ◐ partiel | `salarie_wallis_et_futuna` | Le régime existe bel et bien, contrairement à ce que l'inventaire disait : 60 ans, quinze ans de cotisation, 2,6 % puis 1,3 % par an sur les quinze meilleures années ; dès 55 ans avec 7 % d'abattement par année, sans abattement à 57 ans avec 35 années (délibération n° 25/AT/2015, non portée). Le taux de cotisation est celui de la retraite seule, 11,1 % en 2009 montant à 21 % en 2020, un tiers au salarié, et 9 % avant 2009 ; la caisse publie le total de ses cotisations, prestations familiales comprises, 17,10 % puis 27 % (Cour des comptes, 2022 ; IEOM). Lus, non portés : le barème de la caisse locale d'avant 2009, à 55 ans sur les quatre dernières années, et sa création en 1977 (IEOM, rapport 2004). Non lus : le plafond, la date d'effet de la réforme de 2015, la réforme en préparation (65 ans). |
+ 
+ ## Salariés du privé — complémentaires
+diff --git a/moteur/js/droit/liquider.js b/moteur/js/droit/liquider.js
+index d3849aec8..acf6cf4b9 100644
+--- a/moteur/js/droit/liquider.js
++++ b/moteur/js/droit/liquider.js
+@@ -638,6 +638,17 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
+         montant *= abattement;
+       }
+       let detail = formulePoints(details, abattement);
++      const report = ignorerPenaliteAge ? null : majorationDuReport(
++        moteur, periode, carriere, droits, code, rendementDesCotisations, serviceDesPoints);
++      if (report !== null) {
++        montant += report.montant;
++        detail += `, majoration du report de ${report.trimestres} trimestres`
++          + (report.plafonnee
++            ? `, plafonnée à 20 % de la pension à 60 ans ${formatFixe(report.pensionALAge, 2, true)} €`
++            : ` × ${formatPourcentage(report.parTrimestre, 0)} du salaire de la dernière année `
++              + `${formatFixe(report.salaire, 2, true)} €`)
++          + ` : ${formatFixe(report.montant, 2, true)} €`;
++      }
+       if (majorees !== null) {
+         detail += ", la majoration portant sur "
+           + (majorees[3] > 0 ? "les seuls points des " : "les seules cotisations des ")
+@@ -4906,6 +4917,109 @@ export function anneesDExercice(moteur, carriere, code, depuis = null) {
+   return mois / MOIS_PAR_AN;
+ }
+ 
++/**
++ * La majoration du report de la CAFAT, d'avril 1963 à mai 1985 : « Lorsque
++ * l'assuré demande son admission à pension après l'âge de soixante […] la
++ * pension est majorée de 4 % du salaire moyen utile par année postérieure à
++ * ces âges. En aucun cas cette majoration ne pourra dépasser vingt pour cent
++ * de la pension liquidée sur la base des points acquis à l'âge de 60 ans […]
++ * Le taux de 4 % par an est décomposé en 4 taux trimestriels de 1 % » ; le
++ * salaire moyen utile est, « après 1963, celui de la dernière année de
++ * salariat » (délibération n° 51 du 20 février 1963, article 5 nouveau),
++ * jusqu'à la délibération n° 74 du 22 mai 1985, qui n'ajoute plus que les
++ * points. Lectures du dépôt : le trimestre est révolu après l'âge de la
++ * version ; la dernière année, les douze derniers mois de salaire au régime,
++ * sous le plafond ; la pension à 60 ans, celle des cotisations et des points
++ * des années d'avant, celle de l'anniversaire au prorata de ses mois, au
++ * rendement et à la valeur de la liquidation. Rend `null` sans majoration.
++ */
++export function majorationDuReport(moteur, periode, carriere, droits, code,
++  rendement, service) {
++  const nom = periode.regles_de_l_anticipation ?? null;
++  const jour = nom === null ? null : dateDEffet(carriere);
++  const regle = jour === null ? null : moteur.fichesDatees.regle(nom, jour);
++  const parametres = regle?.majoration_du_report ?? null;
++  if (parametres === null || !regle.age_de_liquidation) {
++    return null;
++  }
++  const age = regle.age_de_liquidation.filter((ligne) => ligne.depuis <= jour)
++    .at(-1)?.age ?? null;
++  const ageLiquidation = carriere.age_liquidation || 0.0;
++  if (age === null) {
++    return null;
++  }
++  const trimestres = Math.floor((ageLiquidation - age) * 4 + 1e-9);
++  if (trimestres <= 0) {
++    return null;
++  }
++  const lignesDuRegime = (annee) => carriere.lignesDe(annee).filter((ligne) => ligne.cotise
++    && coordonner.regimesDe(
++      moteur, ligne, ligne.annee,
++      moteur.affiliations.dateEntree(carriere, ligne.affiliation, ligne.annee),
++      ligne.revenu, moteur.macro.plafond_securite_sociale.valeur(ligne.annee),
++    ).includes(code));
++  // Les douze derniers mois de salaire au régime, chacun sous le plafond.
++  const annees = [...new Set(droits.cotisations.filter(([regime]) => regime === code)
++    .map(([, annee]) => annee))].sort((a, b) => b - a);
++  let reste = 1.0;
++  let salaire = 0.0;
++  for (const annee of annees) {
++    for (const ligne of lignesDuRegime(annee)) {
++      if (reste <= 1e-9 || ligne.fraction_annee <= 0) {
++        continue;
++      }
++      const part = Math.min(reste, ligne.fraction_annee);
++      const plafond = periode.assiette === "plafonnee"
++        ? moteur.macro.plafond_securite_sociale.valeur(annee) * ligne.fraction_annee
++        : ligne.revenu;
++      salaire += Math.min(ligne.revenu, plafond) * part / ligne.fraction_annee;
++      reste -= part;
++    }
++  }
++  // La pension des points acquis à l'âge : l'année de l'anniversaire au
++  // prorata des mois qui le précèdent.
++  // Les mois travaillés de l'année d'entrée sont ses derniers, ceux des
++  // autres années ses premiers ; le mois de l'anniversaire compte « autant de
++  // 30e […] que de jours entre le 1er de ce mois et la date anniversaire ».
++  const anniversaire = carriere.moisDeLAnniversaire(age);
++  const travaille = Math.min(1.0, lignesDuRegime(anniversaire.annee)
++    .reduce((somme, ligne) => somme + ligne.fraction_annee, 0.0));
++  const avant = anniversaire.mois - 1 + ((carriere.jourDeNaissance ?? 1) - 1) / 30;
++  const moisTravailles = MOIS_PAR_AN * travaille;
++  const avantTravailles = anniversaire.annee === carriere.premiereAnnee
++    ? Math.max(0.0, avant - (MOIS_PAR_AN - moisTravailles))
++    : Math.min(avant, moisTravailles);
++  const partDeLAnnee = (annee) => {
++    if (annee < anniversaire.annee) {
++      return 1.0;
++    }
++    if (annee > anniversaire.annee || travaille <= 0) {
++      return 0.0;
++    }
++    return Math.min(1.0, avantTravailles / moisTravailles);
++  };
++  let pensionALAge = 0.0;
++  for (const [regime, annee, montant] of droits.cotisations) {
++    if (regime === code) {
++      pensionALAge += montant * partDeLAnnee(annee) * (rendement ?? 0.0);
++    }
++  }
++  for (const [regime, annee, acquis] of droits.points ?? []) {
++    if (regime === code) {
++      pensionALAge += acquis * partDeLAnnee(annee) * (service ?? 0.0);
++    }
++  }
++  const parTaux = parametres.par_trimestre * trimestres * salaire;
++  const plafond = parametres.plafond_de_la_pension_a_l_age * pensionALAge;
++  if (Math.min(parTaux, plafond) <= 0) {
++    return null;
++  }
++  return {
++    trimestres, salaire, pensionALAge, parTrimestre: parametres.par_trimestre,
++    montant: Math.min(parTaux, plafond), plafonnee: plafond < parTaux,
++  };
++}
++
+ /**
+  * Les cotisations que le report majore quand la période ne majore que les
+  * points des premières années de cotisation au régime
+diff --git a/tests/test_cafat_majoration_du_report.py b/tests/test_cafat_majoration_du_report.py
+new file mode 100644
+index 000000000..79f753e6a
+--- /dev/null
++++ b/tests/test_cafat_majoration_du_report.py
+@@ -0,0 +1,132 @@
++"""La majoration du report au-delà de 60 ans à la CAFAT, d'avril 1963 à mai
++1985 (fiche ``cafat_pension_de_base``, versions ``deliberation_51_de_1963`` et
++``deliberation_262_de_1976``).
++
++Délibération n° 51 du 20 février 1963, article 5 nouveau (JONC n° 5078 du
++18 mars 1963) : « Lorsque l'assuré demande son admission à pension après l'âge
++de soixante […] la pension est majorée de 4 % du salaire moyen utile par année
++postérieure à ces âges. En aucun cas cette majoration ne pourra dépasser vingt
++pour cent de la pension liquidée sur la base des points acquis à l'âge de 60
++ans […] Le taux de 4 % par an est décomposé en 4 taux trimestriels de 1 %. Le
++salaire moyen utile à retenir pour le calcul de cette majoration, sera […]
++après 1963 celui de la dernière année de salariat ». Délibération n° 74 du
++22 mai 1985, article 4 (JONC n° 6350 du 28 mai 1985), en vigueur le 1er juin
++1985 : l'article 5 est remplacé, les points acquis après 60 ans s'ajoutant
++sans majoration.
++
++Les valeurs attendues sont posées à la main sur ces textes : aucun exemple
++publié n'a été trouvé (préparation du 24 novembre 2026). Le trimestre de report
++est un trimestre entier, révolu après 60 ans ; la dernière année de salariat,
++les douze derniers mois de salaire. Les assurés sont nés le premier du mois et
++gagnent la moitié du salaire moyen : sous le plafond, leur salaire est le
++salaire utile.
++"""
++
++from __future__ import annotations
++
++import re
++
++import pytest
++
++from facade import Simulateur
++from retraite_notionnelle.types_du_pont.carriere import Metier
++
++CAFAT = "cafat_nouvelle_caledonie"
++STATUT = "salarie_nouvelle_caledonie"
++
++
++@pytest.fixture(scope="module")
++def simulateur() -> Simulateur:
++    return Simulateur()
++
++
++def _cafat(simulateur, naissance, entree, depart, mois=1):
++    """La carrière et la pension de la CAFAT d'un salarié calédonien né le 1er
++    du ``mois`` de ``naissance``, entré à ``entree`` ans, parti à ``depart``."""
++    carriere = simulateur.carriere_parcours(
++        annee_naissance=naissance, mois_naissance=mois, jour_naissance=1, sexe="H",
++        metiers=[Metier(STATUT, entree, 0.5)], age_liquidation=depart, part_primes=0.0)
++    resultat = simulateur.scenario_actuel.calculer(carriere)
++    return carriere, next(p for p in resultat.pensions_par_regime if p.regime == CAFAT)
++
++
++def _base(pension):
++    """Les cotisations revalorisées au rendement : la pension sans majoration."""
++    trouve = re.search(r"cotisations revalorisées ([\d,]+) € × rendement ([\d.]+)%",
++                       pension.detail)
++    return float(trouve.group(1).replace(",", "")) * float(trouve.group(2)) / 100
++
++
++def _douze_derniers_mois(carriere):
++    """Le salaire des douze derniers mois de la carrière."""
++    reste, salaire = 1.0, 0.0
++    for ligne in sorted(carriere.lignes, key=lambda ligne: -ligne.annee):
++        part = min(reste, ligne.fraction_annee)
++        salaire += ligne.revenu * part / ligne.fraction_annee
++        reste -= part
++        if reste <= 1e-9:
++            break
++    return salaire
++
++
++def test_quatre_trimestres_au_dela_de_60_ans(simulateur):
++    """Né en janvier 1922, à la CAFAT depuis 1958, parti à 61 ans en janvier
++    1983 : quatre trimestres, 4 % du salaire de sa dernière année, sous les
++    20 % de sa pension à 60 ans (vingt-quatre ans de points)."""
++    carriere, pension = _cafat(simulateur, 1922, 36, 61)
++    salaire = _douze_derniers_mois(carriere)
++    assert "majoration du report de 4 trimestres" in pension.detail, pension.detail
++    assert pension.montant == pytest.approx(_base(pension) + 0.04 * salaire, abs=1.0)
++
++
++def test_le_trimestre_commence_ne_compte_pas(simulateur):
++    """Né en janvier 1924, parti à 61 ans et 4 mois le 1er mai 1985 : cinq
++    trimestres révolus, 5 %."""
++    carriere, pension = _cafat(simulateur, 1924, 34, 61 + 4 / 12)
++    salaire = _douze_derniers_mois(carriere)
++    assert "majoration du report de 5 trimestres" in pension.detail, pension.detail
++    assert pension.montant == pytest.approx(_base(pension) + 0.05 * salaire, abs=1.0)
++
++
++def test_depuis_juin_1985_les_points_s_ajoutent_sans_majoration(simulateur):
++    """Le même, parti un mois plus tard, le 1er juin 1985 : la délibération
++    n° 74 a remplacé la majoration par les seuls points acquis."""
++    _, pension = _cafat(simulateur, 1924, 34, 61 + 5 / 12)
++    assert "majoration du report" not in pension.detail, pension.detail
++    assert pension.montant == pytest.approx(_base(pension), abs=1.0)
++
++
++def test_a_60_ans_aucun_report(simulateur):
++    """Né en janvier 1920, parti à 60 ans en janvier 1980 : rien à majorer."""
++    _, pension = _cafat(simulateur, 1920, 38, 60)
++    assert "majoration du report" not in pension.detail, pension.detail
++
++
++def test_sans_point_a_60_ans_la_majoration_est_nulle(simulateur):
++    """Né en janvier 1905, entré à la CAFAT à 60 ans en 1965, parti à 65 ans en
++    1970 : vingt trimestres, mais « en aucun cas » plus de 20 % d'une pension
++    à 60 ans qui ne compte aucun point."""
++    _, pension = _cafat(simulateur, 1905, 60, 65)
++    assert "majoration du report" not in pension.detail, pension.detail
++    assert pension.montant == pytest.approx(_base(pension), abs=1.0)
++
++
++def test_entre_a_60_ans_en_cours_d_annee_aucun_point_a_60_ans(simulateur):
++    """Né le 1er juillet 1910, entré à la CAFAT à 60 ans en juillet 1970, parti
++    à 62 ans en juillet 1972 : les mois de 1970 sont tous d'après 60 ans, la
++    pension à 60 ans est nulle, et la majoration aussi."""
++    _, pension = _cafat(simulateur, 1910, 60, 62, mois=7)
++    assert "majoration du report" not in pension.detail, pension.detail
++
++
++def test_le_plafond_de_vingt_pour_cent_de_la_pension_a_60_ans(simulateur):
++    """Né en janvier 1915, à la CAFAT depuis 1958, parti à 65 ans en janvier
++    1980 : vingt trimestres, 20 % du salaire ; mais dix-sept ans de points à
++    60 ans, que les cinq années d'après n'ont pas comptés : la majoration
++    s'arrête à 20 % de cette pension, plus petite que la pension servie."""
++    carriere, pension = _cafat(simulateur, 1915, 43, 65)
++    salaire = _douze_derniers_mois(carriere)
++    majoration = pension.montant - _base(pension)
++    assert "plafonnée à 20 % de la pension à 60 ans" in pension.detail, pension.detail
++    assert 0 < majoration < 0.20 * salaire
++    assert 0.10 * _base(pension) < majoration < 0.20 * _base(pension)
+diff --git a/tests/test_web.py b/tests/test_web.py
+index c52b51765..103fca227 100644
+--- a/tests/test_web.py
++++ b/tests/test_web.py
+@@ -1914,6 +1914,10 @@ def _refaire_la_formule(detail: str) -> float | None:
+         r"coefficient (?:d'anticipation|de majoration) ([\d.]+)", detail)
+     if coefficient:
+         montant *= float(coefficient.group(1))
++    # La majoration du report de la CAFAT d'avant juin 1985 dit son montant.
++    report = re.search(r"majoration du report de \d+ trimestres[^:]*: ([\d,]+\.\d+) €", detail)
++    if report:
++        montant += sans_virgules(report.group(1))
+     # Les deux minima des exploitants disent ce qu'ils ajoutent : la pension
+     # majorée de référence en euros, le complément de la RCO en points, à la
+     # valeur de service de la formule.

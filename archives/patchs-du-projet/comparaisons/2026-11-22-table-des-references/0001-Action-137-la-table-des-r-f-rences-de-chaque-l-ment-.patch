@@ -1,0 +1,1573 @@
+From 5dc43eb65e8b6f3b1eff21d57e204ae0a451f10d Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 22 Nov 2026 11:34:54 +0000
+Subject: [PATCH 1/3] =?UTF-8?q?Action=20137=20:=20la=20table=20des=20r?=
+ =?UTF-8?q?=C3=A9f=C3=A9rences=20de=20chaque=20=C3=A9l=C3=A9ment=20du=20ca?=
+ =?UTF-8?q?lcul?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+17 éléments sur 8 familles de régimes : la source qui confirme chaque case,
+ou son absence dite ; un test la tient complète et d'accord avec le dépôt.
+Détail : docs/feuille_de_route/137/2026-11-22-table-des-references.md.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01FVFLAmVLP3uxaqRXhWF4k3
+---
+ data/reference/references_par_element.yaml    | 1094 +++++++++++++++++
+ docs/feuille_de_route.md                      |   21 +-
+ .../137/2026-11-22-table-des-references.md    |   50 +
+ scripts/table_des_references.py               |  182 +++
+ tests/test_table_des_references.py            |  160 +++
+ 5 files changed, 1496 insertions(+), 11 deletions(-)
+ create mode 100644 data/reference/references_par_element.yaml
+ create mode 100644 docs/feuille_de_route/137/2026-11-22-table-des-references.md
+ create mode 100644 scripts/table_des_references.py
+ create mode 100644 tests/test_table_des_references.py
+
+diff --git a/data/reference/references_par_element.yaml b/data/reference/references_par_element.yaml
+new file mode 100644
+index 00000000..9e4d67cf
+--- /dev/null
++++ b/data/reference/references_par_element.yaml
+@@ -0,0 +1,1094 @@
++# La table des références : à quoi chaque élément du calcul se confronte
++# ======================================================================
++# Pour chaque élément du calcul et chaque famille de régimes de l'inventaire,
++# la source qui confirme ou contredit le dépôt, ou l'absence, déclarée avec sa
++# raison. Née le 22 novembre 2026, à la demande du propriétaire : « avoir le
++# meilleur de chaque simulateur », par une confrontation permanente (action
++# 137). C'est la première étape : la table ; les suivantes comparent les
++# barèmes datés, rejouent les simulateurs des caisses, et trient les écarts.
++#
++# LE TEXTE TRANCHE. Aucune référence ne fait autorité sur la loi : le texte
++# tel que la caisse l'applique l'emporte sur l'exemple officiel, l'exemple sur
++# les autres modèles, et tous sur le nôtre (docs/architecture.md, § 3.3). Le
++# texte d'une case est celui des fiches qu'elle range ; la table ne le répète
++# pas.
++#
++# CHAMPS D'UN ÉLÉMENT
++#   id, intitule .. l'élément
++#   domaines ...... les domaines de fiche qu'il range (le champ `domaine`)
++#   fiches ........ les fiches qu'il range en plus, ou à la place de leur
++#                   domaine : toute fiche de la carte est dans un seul élément
++#   attendus ...... les grandeurs que les exemples officiels et les grilles
++#                   comparent, rangées ici ; une valeur force la famille de la
++#                   case (une grandeur de points va aux complémentaires), sinon
++#                   la famille est celle de la pension de base de
++#                   l'affiliation du cas
++#   cellules ...... une case par famille : `references`, ou `absence`, ou
++#                   `sans_objet` (aucune fiche ne la touche), et `a_chercher`,
++#                   la référence à trouver, quand on la connaît
++#
++# SORTES DE RÉFÉRENCE
++#   exemple_officiel .... un exemple chiffré d'une caisse ou de
++#                         service-public, rejoué par tests/test_oracle.py ;
++#                         compté au dépôt, sans `id`
++#   grille_independante . une grille posée par une session sans le code
++#                         (data/reference/preuves/) ; comptée au dépôt
++#   simulateur_caisse ... un simulateur anonyme d'une caisse : sa ligne au
++#                         vivier, data/sources_a_explorer.yaml
++#   page_officielle ..... une page de règle ou de barème d'une caisse, au vivier
++#   modele .............. un autre modèle, au registre data/reference/referents.yaml,
++#                         qui confronte le droit réel
++#
++# Une case qui n'a que des modèles ne tient que par d'autres lectures du
++# texte : c'est mieux que rien, ce n'est pas une source officielle.
++#
++# TENUE. tests/test_table_des_references.py exige que chaque fiche ait son
++# élément, chaque élément ses huit cases, chaque référence sa ligne, et que la
++# table cite les exemples, les grilles et les modèles que le dépôt a déjà pour
++# la case, ni plus ni moins. Un exemple officiel qui entre dans une case vide
++# la fait donc échouer : on remplace son `absence` par la référence. Lire la
++# table : `python scripts/table_des_references.py` ; ses trous : `--trous`.
++
++schema_version: 1
++elements:
++- id: age
++  intitule: L'âge d'ouverture du droit, la limite d'âge et l'âge du taux plein
++  domaines:
++  - age
++  fiches:
++  - categorie_active_super_active
++  - pension_differee_fonction_publique
++  - fin_de_la_suspension_2028
++  - regimes_speciaux_par_generation
++  attendus:
++    age_ouverture: null
++    date_age_legal: null
++    age_legal_a_l_effet: null
++    liquidation_ouverte: null
++    non_ouverte_un_trimestre_plus_tot: null
++    motif_ouverture: null
++    date_effet_au_plus_tot: null
++    departs: null
++  cellules:
++    base_prive:
++      references:
++      - sorte: exemple_officiel
++      - sorte: grille_independante
++      - sorte: modele
++        id: legiretraite
++      - sorte: modele
++        id: baremes_ipp
++      - sorte: modele
++        id: openfisca_france_pension
++      - sorte: modele
++        id: catala
++      - sorte: modele
++        id: nosretraites_cas_types
++      - sorte: modele
++        id: outil_quand_partir
++      - sorte: modele
++        id: simulateur_aurain
++      - sorte: simulateur_caisse
++        id: union_retraite_age_depart
++    complementaire_prive:
++      references:
++      - sorte: modele
++        id: legiretraite
++    fonction_publique:
++      references:
++      - sorte: exemple_officiel
++      - sorte: modele
++        id: legiretraite
++      - sorte: simulateur_caisse
++        id: union_retraite_age_depart
++      - sorte: simulateur_caisse
++        id: ensap_pecari
++      - sorte: modele
++        id: openfisca_france_pension
++      - sorte: modele
++        id: trajectoire
++    special:
++      references:
++      - sorte: exemple_officiel
++      - sorte: modele
++        id: legiretraite
++      - sorte: simulateur_caisse
++        id: union_retraite_age_depart
++      - sorte: page_officielle
++        id: cnieg_age_retraite
++    non_salarie:
++      references:
++      - sorte: modele
++        id: legiretraite
++    liberal:
++      references:
++      - sorte: exemple_officiel
++      - sorte: modele
++        id: legiretraite
++    agricole:
++      references:
++      - sorte: modele
++        id: legiretraite
++    additionnel_capitalise:
++      references:
++      - sorte: simulateur_caisse
++        id: rafp_simulateur_prestation
++- id: duree
++  intitule: 'La durée requise et la durée validée : trimestres, services, bonifications'
++  domaines:
++  - duree
++  fiches:
++  - categorie_active_duree_requise
++  - militaires_duree_requise
++  - services_et_duree_fonction_publique
++  - temps_partiel_fonction_publique
++  - trimestres_avant_1972
++  - trimestres_retenus_1972_1974
++  - majoration_duree_apres_65_ans
++  - duree_opposee_aux_regimes_en_points
++  - rachats_et_versements
++  attendus:
++    trimestres_requis: null
++    trimestres_valides: null
++    services_liquidables: null
++    bonifications_des_emplois: null
++    duree_requise_a_l_effet: null
++  cellules:
++    base_prive:
++      references:
++      - sorte: exemple_officiel
++      - sorte: grille_independante
++      - sorte: modele
++        id: legiretraite
++      - sorte: modele
++        id: baremes_ipp
++      - sorte: modele
++        id: openfisca_france_pension
++      - sorte: modele
++        id: nosretraites_cas_types
++      - sorte: modele
++        id: outil_quand_partir
++      - sorte: simulateur_caisse
++        id: union_retraite_age_depart
++    complementaire_prive:
++      absence: 'Ni exemple officiel, ni grille posée sans le code, ni simulateur de caisse, ni autre modèle
++        : seul le texte, lu par 1 fiche(s), tient la case.'
++    fonction_publique:
++      references:
++      - sorte: exemple_officiel
++      - sorte: simulateur_caisse
++        id: ensap_pecari
++      - sorte: simulateur_caisse
++        id: ensap_rachat_etudes
++      - sorte: simulateur_caisse
++        id: cdc_convertisseur_validation
++      - sorte: modele
++        id: openfisca_france_pension
++      - sorte: modele
++        id: trajectoire
++    special:
++      references:
++      - sorte: exemple_officiel
++      - sorte: simulateur_caisse
++        id: cnieg_simulateur_rachat_xls
++    non_salarie:
++      references:
++      - sorte: exemple_officiel
++      - sorte: modele
++        id: modele_ti
++    liberal:
++      references:
++      - sorte: modele
++        id: modele_ti
++    agricole:
++      absence: 'Ni exemple officiel, ni grille posée sans le code, ni simulateur de caisse, ni autre modèle
++        : seul le texte, lu par 9 fiche(s), tient la case.'
++    additionnel_capitalise:
++      sans_objet: Aucune fiche de la carte ne porte cet élément pour un régime de cette famille.
++- id: periodes_assimilees
++  intitule: 'Les périodes assimilées : chômage, maladie, AVPF, service national, apprentissage'
++  domaines:
++  - periodes_assimilees
++  fiches:
++  - avpf
++  - chomage_non_indemnise
++  attendus: {}
++  cellules:
++    base_prive:
++      references:
++      - sorte: modele
++        id: openfisca_france_pension
++    complementaire_prive:
++      absence: 'Ni exemple officiel, ni grille posée sans le code, ni simulateur de caisse, ni autre modèle
++        : seul le texte, lu par 2 fiche(s), tient la case.'
++    fonction_publique:
++      absence: 'Ni exemple officiel, ni grille posée sans le code, ni simulateur de caisse, ni autre modèle
++        : seul le texte, lu par 1 fiche(s), tient la case.'
++    special:
++      absence: 'Ni exemple officiel, ni grille posée sans le code, ni simulateur de caisse, ni autre modèle
++        : seul le texte, lu par 1 fiche(s), tient la case.'
++    non_salarie:
++      sans_objet: Aucune fiche de la carte ne porte cet élément pour un régime de cette famille.
++    liberal:
++      absence: 'Ni exemple officiel, ni grille posée sans le code, ni simulateur de caisse, ni autre modèle
++        : seul le texte, lu par 1 fiche(s), tient la case.'
++    agricole:
++      references:
++      - sorte: modele
++        id: openfisca_france_pension
++    additionnel_capitalise:
++      sans_objet: Aucune fiche de la carte ne porte cet élément pour un régime de cette famille.
++- id: depart_anticipe
++  intitule: 'Le départ anticipé : carrière longue, handicap, invalidité, inaptitude'
++  domaines:
++  - depart_anticipe
++  fiches:
++  - carriere_longue_enfants_reputes_cotises
++  - carriere_longue_regimes_en_points
++  - duree_requise_carriere_longue_fonction_publique
++  - inaptitude_invalidite_penibilite_amiante
++  attendus:
++    trimestres_handicap_requis: null
++    trimestres_valides_handicap_requis: null
++    coefficient_majoration_handicap: null
++    majoration_handicap_ecretee: null
++    pension_et_rente_d_invalidite_sur_traitement: null
++  cellules:
++    base_prive:
++      references:
++      - sorte: exemple_officiel
++      - sorte: simulateur_caisse
++        id: union_retraite_carriere_longue
++      - sorte: simulateur_caisse
++        id: union_retraite_handicap
++      - sorte: modele
++        id: trajectoire
++    complementaire_prive:
++      absence: 'Ni exemple officiel, ni grille posée sans le code, ni simulateur de caisse, ni autre modèle
++        : seul le texte, lu par 1 fiche(s), tient la case.'
++    fonction_publique:
++      references:
++      - sorte: exemple_officiel
++      - sorte: simulateur_caisse
++        id: union_retraite_handicap
++      - sorte: modele
++        id: destinie_2
++      - sorte: modele
++        id: openfisca_france_pension
++      - sorte: modele
++        id: trajectoire
++    special:
++      absence: 'Ni exemple officiel, ni grille posée sans le code, ni simulateur de caisse, ni autre modèle
++        : seul le texte, lu par 1 fiche(s), tient la case.'
++    non_salarie:
++      references:
++      - sorte: modele
++        id: trajectoire
++    liberal:
++      references:
++      - sorte: modele
++        id: trajectoire
++    agricole:
++      references:
++      - sorte: modele
++        id: trajectoire
++    additionnel_capitalise:
++      sans_objet: Aucune fiche de la carte ne porte cet élément pour un régime de cette famille.
++- id: salaire_de_reference
++  intitule: 'Le salaire de référence : le salaire annuel moyen, le traitement des six derniers mois, le
++    revenu, et le plafond de la pension'
++  domaines:
++  - salaire_de_reference
++  fiches:
++  - sam_parents_24_23
++  - pension_mines
++  - pension_non_salaries_agricoles_2026
++  - retraite_proportionnelle_msa
++  attendus:
++    salaire_annuel_moyen: null
++    annees_du_salaire_annuel_moyen: null
++    indemnites_de_maternite_au_compte: null
++    salaire_retenu_avec_les_indemnites: null
++  cellules:
++    base_prive:
++      references:
++      - sorte: exemple_officiel
++      - sorte: grille_independante
++      - sorte: modele
++        id: baremes_ipp
++      - sorte: modele
++        id: calcul_pension
++      - sorte: modele
++        id: caliper
++      - sorte: modele
++        id: openfisca_france_pension
++      - sorte: modele
++        id: trajectoire
++      a_chercher: les exemples des circulaires Cnav sur le salaire annuel moyen
++    complementaire_prive:
++      sans_objet: Aucune fiche de la carte ne porte cet élément pour un régime de cette famille.
++    fonction_publique:
++      references:
++      - sorte: modele
++        id: trajectoire
++    special:
++      references:
++      - sorte: page_officielle
++        id: enim_mode_de_calcul
++      - sorte: page_officielle
++        id: cnieg_salaire_calcul
++      - sorte: modele
++        id: baremes_ipp
++      - sorte: modele
++        id: calcul_pension
++      - sorte: modele
++        id: caliper
++      - sorte: modele
++        id: openfisca_france_pension
++      - sorte: modele
++        id: trajectoire
++      a_chercher: un calcul posé sur le texte de chaque régime spécial
++    non_salarie:
++      references:
++      - sorte: modele
++        id: baremes_ipp
++    liberal:
++      sans_objet: Aucune fiche de la carte ne porte cet élément pour un régime de cette famille.
++    agricole:
++      references:
++      - sorte: page_officielle
++        id: msa_reforme_25_meilleures_annees
++      - sorte: modele
++        id: baremes_ipp
++      - sorte: modele
++        id: calcul_pension
++      - sorte: modele
++        id: caliper
++      - sorte: modele
++        id: openfisca_france_pension
++      - sorte: modele
++        id: trajectoire
++    additionnel_capitalise:
++      sans_objet: Aucune fiche de la carte ne porte cet élément pour un régime de cette famille.
++- id: taux_et_proratisation
++  intitule: Le taux plein et la proratisation à la durée
++  fiches:
++  - taux_plein_et_proratisation
++  - taux_maximum_fonction_publique
++  attendus:
++    pension_base_sur_sam: null
++    pension_base_sur_plafond: null
++    pension_regime_general_mensuelle: null
++    pensions_annuelles_des_regimes: null
++    plafonds_des_nouvelles_pensions: null
++  cellules:
++    base_prive:
++      references:
++      - sorte: exemple_officiel
++      - sorte: grille_independante
++      - sorte: modele
++        id: openfisca_france_pension
++      - sorte: modele
++        id: caliper
++    complementaire_prive:
++      sans_objet: Aucune fiche de la carte ne porte cet élément pour un régime de cette famille.
++    fonction_publique:
++      references:
++      - sorte: exemple_officiel
++      - sorte: modele
++        id: openfisca_france_pension
++      - sorte: simulateur_caisse
++        id: ensap_pecari
++      - sorte: simulateur_caisse
++        id: cnracl_sim2010
++      - sorte: page_officielle
++        id: cdc_fspoeie_montant
++      - sorte: modele
++        id: trajectoire
++    special:
++      references:
++      - sorte: exemple_officiel
++      - sorte: page_officielle
++        id: cnieg_mode_calcul
++      - sorte: page_officielle
++        id: crpcen_montant_pension
++    non_salarie:
++      absence: 'Ni exemple officiel, ni grille posée sans le code, ni simulateur de caisse, ni autre modèle
++        : seul le texte, lu par 1 fiche(s), tient la case.'
++    liberal:
++      sans_objet: Aucune fiche de la carte ne porte cet élément pour un régime de cette famille.
++    agricole:
++      absence: 'Ni exemple officiel, ni grille posée sans le code, ni simulateur de caisse, ni autre modèle
++        : seul le texte, lu par 1 fiche(s), tient la case.'
++    additionnel_capitalise:
++      sans_objet: Aucune fiche de la carte ne porte cet élément pour un régime de cette famille.
++- id: decote_surcote
++  intitule: La décote et la surcote, et les coefficients d'anticipation des régimes en points
++  domaines:
++  - decote_surcote
++  fiches:
++  - decote_avant_1983
++  - decote_crpn
++  - decote_fonction_publique
++  - decote_opera_de_paris
++  - decote_regimes_speciaux
++  - surcote_fonction_publique
++  - surcote_parentale
++  - surcote_regimes_speciaux
++  - cnbf_surcote
++  - plafond_des_trimestres_de_decote
++  - bareme_minoration_regimes_en_points
++  - minoration_ircec
++  - minoration_racl_2014_2024
++  attendus:
++    taux_liquidation: null
++    trimestres_de_surcote_parentale: null
++    coefficients_des_regimes: complementaire_prive
++  cellules:
++    base_prive:
++      references:
++      - sorte: exemple_officiel
++      - sorte: grille_independante
++      - sorte: modele
++        id: nosretraites_cas_types
++      - sorte: modele
++        id: caliper
++      - sorte: modele
++        id: openfisca_france_pension
++    complementaire_prive:
++      references:
++      - sorte: exemple_officiel
++      - sorte: simulateur_caisse
++        id: agirc_arrco_calcru
++    fonction_publique:
++      references:
++      - sorte: exemple_officiel
++      - sorte: simulateur_caisse
++        id: ensap_pecari
++      - sorte: simulateur_caisse
++        id: cnracl_sim2010
++    special:
++      references:
++      - sorte: exemple_officiel
++      - sorte: modele
++        id: openfisca_france_pension
++      a_chercher: les pages de la CNIEG sur la décote et la surcote
++    non_salarie:
++      references:
++      - sorte: exemple_officiel
++      - sorte: modele
++        id: openfisca_france_pension
++    liberal:
++      references:
++      - sorte: modele
++        id: openfisca_france_pension
++      a_chercher: les pages de calcul de la CNAVPL et la calculette de la CARMF
++    agricole:
++      references:
++      - sorte: modele
++        id: openfisca_france_pension
++    additionnel_capitalise:
++      sans_objet: Aucune fiche de la carte ne porte cet élément pour un régime de cette famille.
++- id: points
++  intitule: 'Les points : leur acquisition, leur valeur d''achat et de service'
++  domaines:
++  - points
++  fiches:
++  - rci_valeurs_point
++  - rco_points_gratuits
++  - raap_classe_speciale
++  - raap_taux_amenage_racd_racl
++  attendus:
++    points_de_l_annee: complementaire_prive
++    valeurs_de_service_au_jour: complementaire_prive
++    prestation_rafp: additionnel_capitalise
++  cellules:
++    base_prive:
++      absence: 'Ni exemple officiel, ni grille posée sans le code, ni simulateur de caisse, ni autre modèle
++        : seul le texte, lu par 1 fiche(s), tient la case.'
++    complementaire_prive:
++      references:
++      - sorte: exemple_officiel
++      - sorte: simulateur_caisse
++        id: agirc_arrco_calcru
++      - sorte: modele
++        id: modele_as
++      - sorte: modele
++        id: modele_social
++      - sorte: modele
++        id: baremes_ipp
++      - sorte: modele
++        id: destinie_2
++      - sorte: modele
++        id: openfisca_france_pension
++      - sorte: modele
++        id: trajectoire
++    fonction_publique:
++      sans_objet: Aucune fiche de la carte ne porte cet élément pour un régime de cette famille.
++    special:
++      absence: 'Ni exemple officiel, ni grille posée sans le code, ni simulateur de caisse, ni autre modèle
++        : seul le texte, lu par 1 fiche(s), tient la case.'
++      a_chercher: les règlements de la CRPN et de l'Ircantec
++    non_salarie:
++      references:
++      - sorte: modele
++        id: modele_social
++      - sorte: modele
++        id: baremes_ipp
++      - sorte: modele
++        id: modele_ti
++      - sorte: modele
++        id: openfisca_france
++    liberal:
++      references:
++      - sorte: modele
++        id: modele_ti
++      - sorte: modele
++        id: modele_social
++      - sorte: simulateur_caisse
++        id: mon_entreprise_cipav
++    agricole:
++      absence: 'Ni exemple officiel, ni grille posée sans le code, ni simulateur de caisse, ni autre modèle
++        : seul le texte, lu par 3 fiche(s), tient la case.'
++    additionnel_capitalise:
++      references:
++      - sorte: exemple_officiel
++      - sorte: simulateur_caisse
++        id: rafp_simulateur_prestation
++      - sorte: simulateur_caisse
++        id: rafp_calculette_points
++      - sorte: modele
++        id: trajectoire
++- id: minima
++  intitule: 'Les minima : minimum contributif, minimum garanti, minimum vieillesse'
++  domaines:
++  - minima
++  fiches:
++  - minimum_garanti
++  - minimum_vieillesse
++  attendus:
++    minimum_vieillesse_mensuel: null
++    majoration_exceptionnelle_mensuelle: null
++  cellules:
++    base_prive:
++      references:
++      - sorte: exemple_officiel
++      - sorte: modele
++        id: catala
++      - sorte: modele
++        id: baremes_ipp
++      - sorte: modele
++        id: destinie_2
++      - sorte: modele
++        id: ines
++      - sorte: modele
++        id: openfisca_france
++      - sorte: modele
++        id: openfisca_france_pension
++      - sorte: modele
++        id: saphir
++      - sorte: modele
++        id: trajectoire
++      a_chercher: les exemples des circulaires Cnav sur le minimum contributif
++    complementaire_prive:
++      sans_objet: Aucune fiche de la carte ne porte cet élément pour un régime de cette famille.
++    fonction_publique:
++      references:
++      - sorte: modele
++        id: openfisca_france_pension
++    special:
++      references:
++      - sorte: modele
++        id: openfisca_france_pension
++      - sorte: modele
++        id: trajectoire
++    non_salarie:
++      references:
++      - sorte: modele
++        id: destinie_2
++      - sorte: modele
++        id: ines
++      - sorte: modele
++        id: openfisca_france_pension
++      - sorte: modele
++        id: saphir
++      - sorte: modele
++        id: trajectoire
++    liberal:
++      references:
++      - sorte: modele
++        id: ines
++      - sorte: modele
++        id: saphir
++    agricole:
++      references:
++      - sorte: modele
++        id: baremes_ipp
++      - sorte: modele
++        id: calcul_pension
++      - sorte: modele
++        id: ines
++      - sorte: modele
++        id: openfisca_france_pension
++      - sorte: modele
++        id: saphir
++      - sorte: modele
++        id: trajectoire
++    additionnel_capitalise:
++      absence: 'Ni exemple officiel, ni grille posée sans le code, ni simulateur de caisse, ni autre modèle
++        : seul le texte, lu par 1 fiche(s), tient la case.'
++- id: enfants
++  intitule: 'Les droits liés aux enfants : majorations de durée et de pension'
++  domaines:
++  - enfants
++  fiches:
++  - majoration_dix_pour_cent
++  - majoration_enfants_ircec
++  - majoration_enfants_liberaux_avocats
++  - majoration_enfants_regimes_speciaux
++  attendus:
++    trimestres_de_majoration_enfants: null
++    majoration_enfants_sur_pensions: null
++    majorations_enfants_des_regimes: null
++  cellules:
++    base_prive:
++      references:
++      - sorte: exemple_officiel
++      - sorte: modele
++        id: destinie_2
++      - sorte: modele
++        id: openfisca_france_pension
++      - sorte: modele
++        id: trajectoire
++    complementaire_prive:
++      references:
++      - sorte: modele
++        id: openfisca_france_pension
++      - sorte: modele
++        id: til_pension
++    fonction_publique:
++      references:
++      - sorte: exemple_officiel
++      - sorte: modele
++        id: destinie_2
++      - sorte: modele
++        id: openfisca_france_pension
++      - sorte: modele
++        id: trajectoire
++    special:
++      references:
++      - sorte: exemple_officiel
++      - sorte: modele
++        id: destinie_2
++      - sorte: modele
++        id: openfisca_france_pension
++      - sorte: modele
++        id: trajectoire
++    non_salarie:
++      references:
++      - sorte: modele
++        id: destinie_2
++      - sorte: modele
++        id: openfisca_france_pension
++      - sorte: modele
++        id: trajectoire
++    liberal:
++      references:
++      - sorte: modele
++        id: destinie_2
++      - sorte: modele
++        id: openfisca_france_pension
++      - sorte: modele
++        id: trajectoire
++    agricole:
++      references:
++      - sorte: modele
++        id: destinie_2
++      - sorte: modele
++        id: openfisca_france_pension
++      - sorte: modele
++        id: trajectoire
++    additionnel_capitalise:
++      sans_objet: Aucune fiche de la carte ne porte cet élément pour un régime de cette famille.
++- id: reversion
++  intitule: 'La réversion : conditions, taux, plafond de ressources'
++  domaines:
++  - reversion
++  attendus:
++    dates_d_effet_de_la_reversion: null
++    reversions_mensuelles: null
++    dates_de_revision_de_la_reversion: null
++    dates_de_premiere_revision_de_la_reversion: null
++    dates_de_derniere_revision_de_la_reversion: null
++    ressources_retenues_mensuelles: null
++    ressources_retenues_mensuelles_aux_revisions: null
++    reversions_ecretees_mensuelles: null
++    reversions_au_maximum_mensuelles: null
++  cellules:
++    base_prive:
++      references:
++      - sorte: exemple_officiel
++      - sorte: simulateur_caisse
++        id: union_retraite_reversion
++      - sorte: modele
++        id: destinie_2
++    complementaire_prive:
++      references:
++      - sorte: simulateur_caisse
++        id: union_retraite_reversion
++    fonction_publique:
++      references:
++      - sorte: exemple_officiel
++      - sorte: simulateur_caisse
++        id: union_retraite_reversion
++    special:
++      references:
++      - sorte: simulateur_caisse
++        id: union_retraite_reversion
++      - sorte: page_officielle
++        id: enim_reversion
++      a_chercher: les pages de la CNIEG, de la CRPCEN et de l'ENIM, après la correction des réversions
++        oubliées
++    non_salarie:
++      references:
++      - sorte: exemple_officiel
++      - sorte: simulateur_caisse
++        id: union_retraite_reversion
++      - sorte: modele
++        id: destinie_2
++    liberal:
++      references:
++      - sorte: page_officielle
++        id: cprn_reversion
++      a_chercher: les pages de calcul de chaque section de la CNAVPL
++    agricole:
++      references:
++      - sorte: exemple_officiel
++      - sorte: simulateur_caisse
++        id: union_retraite_reversion
++      - sorte: modele
++        id: destinie_2
++      a_chercher: les pages de la MSA, après la correction des réversions oubliées
++    additionnel_capitalise:
++      absence: 'Ni exemple officiel, ni grille posée sans le code, ni simulateur de caisse, ni autre modèle
++        : seul le texte, lu par 1 fiche(s), tient la case.'
++- id: cumul
++  intitule: Le cumul emploi-retraite et la retraite progressive
++  domaines:
++  - cumul
++  attendus:
++    deductions_annuelles_du_cumul: null
++    regles_des_droits_apres_le_depart: null
++    cumul_integral_depuis: null
++    mois_sans_pension_du_cumul: null
++    plafond_mensuel_du_cumul: null
++  cellules:
++    base_prive:
++      references:
++      - sorte: exemple_officiel
++    complementaire_prive:
++      absence: 'Ni exemple officiel, ni grille posée sans le code, ni simulateur de caisse, ni autre modèle
++        : seul le texte, lu par 4 fiche(s), tient la case.'
++      a_chercher: les circulaires de l'Agirc-Arrco sur le cumul
++    fonction_publique:
++      references:
++      - sorte: exemple_officiel
++      - sorte: simulateur_caisse
++        id: cnracl_cumul_emploi_retraite
++    special:
++      absence: 'Ni exemple officiel, ni grille posée sans le code, ni simulateur de caisse, ni autre modèle
++        : seul le texte, lu par 3 fiche(s), tient la case.'
++    non_salarie:
++      references:
++      - sorte: exemple_officiel
++    liberal:
++      references:
++      - sorte: simulateur_caisse
++        id: carmf_simulateur_cumul
++    agricole:
++      absence: 'Ni exemple officiel, ni grille posée sans le code, ni simulateur de caisse, ni autre modèle
++        : seul le texte, lu par 5 fiche(s), tient la case.'
++    additionnel_capitalise:
++      absence: 'Ni exemple officiel, ni grille posée sans le code, ni simulateur de caisse, ni autre modèle
++        : seul le texte, lu par 1 fiche(s), tient la case.'
++- id: coordination
++  intitule: 'La coordination entre régimes : liquidation unique, polypensionnés, international, transferts'
++  domaines:
++  - coordination
++  fiches:
++  - liquidation_unique_regimes_alignes
++  - retablissement_fonction_publique
++  - interpenetration_fonction_publique
++  - regimes_speciaux_et_non_salaries
++  - cese_affiliation_2023
++  - un_statut_par_annee
++  attendus: {}
++  cellules:
++    base_prive:
++      absence: 'Ni exemple officiel, ni grille posée sans le code, ni simulateur de caisse, ni autre modèle
++        : seul le texte, lu par 15 fiche(s), tient la case.'
++      a_chercher: les pages du CLEISS sur la proratisation internationale
++    complementaire_prive:
++      absence: 'Ni exemple officiel, ni grille posée sans le code, ni simulateur de caisse, ni autre modèle
++        : seul le texte, lu par 6 fiche(s), tient la case.'
++    fonction_publique:
++      absence: 'Ni exemple officiel, ni grille posée sans le code, ni simulateur de caisse, ni autre modèle
++        : seul le texte, lu par 10 fiche(s), tient la case.'
++    special:
++      absence: 'Ni exemple officiel, ni grille posée sans le code, ni simulateur de caisse, ni autre modèle
++        : seul le texte, lu par 12 fiche(s), tient la case.'
++    non_salarie:
++      absence: 'Ni exemple officiel, ni grille posée sans le code, ni simulateur de caisse, ni autre modèle
++        : seul le texte, lu par 5 fiche(s), tient la case.'
++    liberal:
++      absence: 'Ni exemple officiel, ni grille posée sans le code, ni simulateur de caisse, ni autre modèle
++        : seul le texte, lu par 3 fiche(s), tient la case.'
++    agricole:
++      absence: 'Ni exemple officiel, ni grille posée sans le code, ni simulateur de caisse, ni autre modèle
++        : seul le texte, lu par 6 fiche(s), tient la case.'
++    additionnel_capitalise:
++      absence: 'Ni exemple officiel, ni grille posée sans le code, ni simulateur de caisse, ni autre modèle
++        : seul le texte, lu par 2 fiche(s), tient la case.'
++- id: cotisations_et_plafond
++  intitule: 'Les cotisations : assiettes, taux, plafond de la sécurité sociale'
++  domaines:
++  - cotisations
++  fiches:
++  - abattement_rci
++  - assiette_minimale_agricole
++  - assiette_minimale_independants
++  - exoneration_independants_outre_mer
++  - micro_social_abattement
++  - baremes_cnbf
++  attendus:
++    cotisation_agirc_de_l_annee: complementaire_prive
++    cotisations_de_la_fiche_de_paie: null
++  cellules:
++    base_prive:
++      references:
++      - sorte: modele
++        id: openfisca_france
++      - sorte: modele
++        id: modele_social
++      - sorte: modele
++        id: edifis
++      - sorte: simulateur_caisse
++        id: mon_entreprise_api
++      - sorte: modele
++        id: devcrafting_retraites
++      - sorte: modele
++        id: modele_ti
++    complementaire_prive:
++      references:
++      - sorte: exemple_officiel
++      - sorte: modele
++        id: openfisca_france
++      - sorte: modele
++        id: modele_social
++      - sorte: simulateur_caisse
++        id: mon_entreprise_api
++    fonction_publique:
++      references:
++      - sorte: modele
++        id: openfisca_france
++      - sorte: simulateur_caisse
++        id: surcot_ac_aix_marseille
++    special:
++      sans_objet: Aucune fiche de la carte ne porte cet élément pour un régime de cette famille.
++    non_salarie:
++      references:
++      - sorte: simulateur_caisse
++        id: mon_entreprise_independant
++      - sorte: simulateur_caisse
++        id: mon_entreprise_auto_entrepreneur
++      - sorte: modele
++        id: devcrafting_retraites
++      - sorte: modele
++        id: modele_social
++      - sorte: modele
++        id: modele_ti
++    liberal:
++      references:
++      - sorte: exemple_officiel
++      - sorte: simulateur_caisse
++        id: mon_entreprise_cipav
++      - sorte: simulateur_caisse
++        id: carmf_simulateur_cotisations
++      - sorte: simulateur_caisse
++        id: carcdsf_simulateur
++      - sorte: simulateur_caisse
++        id: carpimko_simulateur
++      - sorte: simulateur_caisse
++        id: cavec_simulateur
++      - sorte: simulateur_caisse
++        id: cnbf_simulateur_cotisations
++      - sorte: modele
++        id: modele_ti
++    agricole:
++      absence: 'Ni exemple officiel, ni grille posée sans le code, ni simulateur de caisse, ni autre modèle
++        : seul le texte, lu par 4 fiche(s), tient la case.'
++    additionnel_capitalise:
++      references:
++      - sorte: modele
++        id: openfisca_france
++      - sorte: simulateur_caisse
++        id: rafp_calculette_points
++- id: prelevements_sur_pension
++  intitule: 'Les prélèvements sur la pension : CSG, CRDS, CASA, cotisation maladie'
++  fiches:
++  - csg_des_pensions_selon_le_revenu
++  - cotisation_maladie_pensions_complementaires
++  - cotisation_maladie_des_non_residents
++  attendus: {}
++  cellules:
++    base_prive:
++      references:
++      - sorte: modele
++        id: leximpact
++      - sorte: modele
++        id: calculette_ir_dgfip
++      - sorte: modele
++        id: destinie_2
++      - sorte: modele
++        id: euromod
++      - sorte: modele
++        id: ines
++      - sorte: modele
++        id: openfisca_france
++      - sorte: modele
++        id: retraites_2027
++      - sorte: modele
++        id: simulateur_aurain
++      - sorte: modele
++        id: trajectoire
++    complementaire_prive:
++      references:
++      - sorte: simulateur_caisse
++        id: agirc_arrco_calculette_fiscale
++      - sorte: simulateur_caisse
++        id: ircantec_prelevements_sociaux
++      - sorte: modele
++        id: destinie_2
++      - sorte: modele
++        id: devcrafting_retraites
++      - sorte: modele
++        id: euromod
++      - sorte: modele
++        id: ines
++      - sorte: modele
++        id: openfisca_france
++      - sorte: modele
++        id: retraites_2027
++      - sorte: modele
++        id: simulateur_aurain
++      - sorte: modele
++        id: trajectoire
++    fonction_publique:
++      references:
++      - sorte: modele
++        id: destinie_2
++      - sorte: modele
++        id: euromod
++      - sorte: modele
++        id: ines
++      - sorte: modele
++        id: openfisca_france
++      - sorte: modele
++        id: retraites_2027
++      - sorte: modele
++        id: simulateur_aurain
++      - sorte: modele
++        id: trajectoire
++      a_chercher: le guide des prélèvements du SRE, à repérer
++    special:
++      references:
++      - sorte: page_officielle
++        id: cnieg_prelevements
++      - sorte: modele
++        id: devcrafting_retraites
++      - sorte: modele
++        id: ines
++      - sorte: modele
++        id: openfisca_france
++    non_salarie:
++      references:
++      - sorte: modele
++        id: openfisca_france
++    liberal:
++      references:
++      - sorte: simulateur_caisse
++        id: cnbf_prelevements
++    agricole:
++      references:
++      - sorte: modele
++        id: openfisca_france
++    additionnel_capitalise:
++      references:
++      - sorte: modele
++        id: openfisca_france
++- id: revalorisation
++  intitule: La revalorisation des pensions servies
++  domaines:
++  - revalorisation
++  fiches:
++  - revalorisation_des_pensions
++  attendus: {}
++  cellules:
++    base_prive:
++      references:
++      - sorte: modele
++        id: baremes_ipp
++    complementaire_prive:
++      sans_objet: Aucune fiche de la carte ne porte cet élément pour un régime de cette famille.
++    fonction_publique:
++      absence: 'Ni exemple officiel, ni grille posée sans le code, ni simulateur de caisse, ni autre modèle
++        : seul le texte, lu par 1 fiche(s), tient la case.'
++    special:
++      sans_objet: Aucune fiche de la carte ne porte cet élément pour un régime de cette famille.
++    non_salarie:
++      absence: 'Ni exemple officiel, ni grille posée sans le code, ni simulateur de caisse, ni autre modèle
++        : seul le texte, lu par 1 fiche(s), tient la case.'
++    liberal:
++      sans_objet: Aucune fiche de la carte ne porte cet élément pour un régime de cette famille.
++    agricole:
++      absence: 'Ni exemple officiel, ni grille posée sans le code, ni simulateur de caisse, ni autre modèle
++        : seul le texte, lu par 2 fiche(s), tient la case.'
++    additionnel_capitalise:
++      sans_objet: Aucune fiche de la carte ne porte cet élément pour un régime de cette famille.
++- id: date_d_effet_et_parametres
++  intitule: La date d'effet et les paramètres annuels
++  fiches:
++  - date_effet_mois_suivant
++  - certification_legi_perimee
++  - parametres_annuels_2026
++  - decret_2026_418_liberaux
++  attendus: {}
++  cellules:
++    base_prive:
++      references:
++      - sorte: modele
++        id: baremes_ipp
++      - sorte: modele
++        id: openfisca_france
++    complementaire_prive:
++      absence: 'Ni exemple officiel, ni grille posée sans le code, ni simulateur de caisse, ni autre modèle
++        : seul le texte, lu par 2 fiche(s), tient la case.'
++    fonction_publique:
++      absence: 'Ni exemple officiel, ni grille posée sans le code, ni simulateur de caisse, ni autre modèle
++        : seul le texte, lu par 2 fiche(s), tient la case.'
++    special:
++      absence: 'Ni exemple officiel, ni grille posée sans le code, ni simulateur de caisse, ni autre modèle
++        : seul le texte, lu par 2 fiche(s), tient la case.'
++    non_salarie:
++      absence: 'Ni exemple officiel, ni grille posée sans le code, ni simulateur de caisse, ni autre modèle
++        : seul le texte, lu par 1 fiche(s), tient la case.'
++    liberal:
++      absence: 'Ni exemple officiel, ni grille posée sans le code, ni simulateur de caisse, ni autre modèle
++        : seul le texte, lu par 2 fiche(s), tient la case.'
++    agricole:
++      absence: 'Ni exemple officiel, ni grille posée sans le code, ni simulateur de caisse, ni autre modèle
++        : seul le texte, lu par 3 fiche(s), tient la case.'
++    additionnel_capitalise:
++      absence: 'Ni exemple officiel, ni grille posée sans le code, ni simulateur de caisse, ni autre modèle
++        : seul le texte, lu par 1 fiche(s), tient la case.'
++
+diff --git a/docs/feuille_de_route.md b/docs/feuille_de_route.md
+index 3ab80292..2b79d5a9 100644
+--- a/docs/feuille_de_route.md
++++ b/docs/feuille_de_route.md
+@@ -6305,17 +6305,16 @@ mémoire sur le seul code du modèle ; `actions/cache` sur GitHub.
+ 
+ ### 137. Les autres modèles publics : le registre exhaustif, puis leur confrontation — `en cours`
+ 
+-**Reprise, au 20 novembre 2026.** Fait : le registre (70 modèles) ; Destinie
+-2, TRAJECTOiRE, Ines et EUROMOD exécutés à part ; les treize modèles « jamais
+-confrontés », tous confrontés. TRAJECTOiRE est passé à la version 3.3.2 : la
+-confrontation tourne désormais chaque lundi dans GitHub, sans poste, et ouvre
+-un ticket quand une quantité qui concordait s'écarte. Sa référence est
+-`tests/temoins/trajectoire_3/ecarts.json` : 85 cas, dont le médecin libéral et
+-l'exploitant agricole du COR. Reste : lire au texte les écarts nouveaux —
+-l'ASV, la base des libéraux, l'exploitant agricole, la carrière longue de la
+-génération 1964 partie avant septembre 2026 ; mettre à jour le registre et le
+-témoin d'octobre, qui disent encore la version 1.1.2 ; la campagne 2025 de
+-l'EACR, au printemps 2027. Commencer par la note du 20 novembre,
++**Reprise, au 22 novembre 2026.** Fait : le registre (71 modèles) ;
++TRAJECTOiRE 3.3.2 confronté chaque lundi dans GitHub ; et, le 22 novembre,
++la table des références : pour chaque élément du calcul et chaque famille de
++régimes, la source qui le confirme, ou l'absence dite. Un test la tient à jour.
++Elle attend la validation du propriétaire. Ensuite : comparer les barèmes
++datés à OpenFisca et à l'IPP ; rejouer les simulateurs des caisses ; trier
++les écarts du registre. Restent aussi les écarts nouveaux de TRAJECTOiRE à
++lire au texte, le registre et le témoin d'octobre à passer de la version
++1.1.2 à la 3.3.2, et la campagne 2025 de l'EACR, au printemps 2027.
++Lire `2026-11-22-table-des-references.md`, puis
+ `2026-11-20-trajectoire-3-dans-github.md`.
+ 
+ **Demande**, le 1er octobre 2026 : « Quels sont les autres modèles publics
+diff --git a/docs/feuille_de_route/137/2026-11-22-table-des-references.md b/docs/feuille_de_route/137/2026-11-22-table-des-references.md
+new file mode 100644
+index 00000000..bda0ffc8
+--- /dev/null
++++ b/docs/feuille_de_route/137/2026-11-22-table-des-references.md
+@@ -0,0 +1,50 @@
++# La table des références : à quoi chaque élément du calcul se confronte
++
++**La demande**, le 22 novembre 2026 : « Comment avoir le meilleur de chaque
++simulateur ? », puis « Oui » au chantier de confrontation permanente : pour
++chaque élément du calcul, une source de référence, et un test qui échoue dès
++qu'on s'en écarte sans raison écrite. Le texte tranche, jamais le simulateur.
++Cette note est la première étape : la table. Point d'arrêt : le propriétaire
++la valide avant la suite.
++
++**Fait.**
++
++- `data/reference/references_par_element.yaml` : 17 éléments du calcul (âge,
++  durée, périodes assimilées, départ anticipé, salaire de référence et
++  plafond de la pension, taux et proratisation, décote et surcote, points,
++  minima, enfants, réversion, cumul, coordination, cotisations et plafond de
++  la sécurité sociale, prélèvements sur la pension, revalorisation, date
++  d'effet et paramètres), chacun sur les 8 familles de régimes de
++  l'inventaire : 136 cases. Chaque fiche de la carte (280) est rangée dans un
++  seul élément, par son domaine ou nommément pour les 65 qui n'en ont pas.
++- Chaque case dit ses références (exemple officiel, grille posée sans le
++  code, simulateur de caisse ou page officielle du vivier, autre modèle du
++  registre qui confronte le droit réel), ou son absence en une phrase, ou
++  qu'elle est sans objet ; `a_chercher` nomme la référence à trouver quand le
++  plan de couverture du 21 novembre la connaît.
++- `scripts/table_des_references.py` relève ce que le dépôt sait de chaque
++  case et imprime la table (`--trous` : les absences).
++  `tests/test_table_des_references.py` (8 tests, rapides) tient la table
++  complète et d'accord avec ce relevé : un exemple officiel ou une grille qui
++  entre dans une case la fait citer, un modèle qu'une fiche cite y est.
++
++**Ce que la table dit ce jour.** 49 cases ont une référence officielle, 30 ne
++tiennent que par d'autres modèles, 38 n'ont rien que le texte (119 fiches),
++19 sont sans objet. Les trous principaux : la coordination entre régimes, sur
++les huit familles ; les périodes assimilées hors régime général ; les
++paramètres annuels et la date d'effet hors régime général ; la réversion du
++RAFP ; les points du régime général (la retraite des cultes, les points
++gratuits) et des agricoles ; le cumul des complémentaires et des régimes
++spéciaux. Les régimes spéciaux, les libéraux et les agricoles n'ont le plus
++souvent que des modèles : TRAJECTOiRE et OpenFisca, qui lisent le même texte
++que nous.
++
++**Les choix.** La famille d'un exemple est celle de la pension de base de son
++affiliation, sauf pour les grandeurs des complémentaires (points, coefficients,
++cotisation de l'Agirc-Arrco, prestation du RAFP), que l'élément force. Un
++modèle de coût qu'une fiche cite (TAXIPP) n'est pas une référence du calcul.
++Le texte d'une case est celui de ses fiches : la table ne le répète pas.
++
++**Suite**, après validation : comparer les barèmes datés à OpenFisca et à
++l'IPP ; rejouer les simulateurs des caisses comme témoins ; trier les écarts
++du registre ; Catala ; les agrégats de la DREES et de l'INSEE.
+diff --git a/scripts/table_des_references.py b/scripts/table_des_references.py
+new file mode 100644
+index 00000000..bead584f
+--- /dev/null
++++ b/scripts/table_des_references.py
+@@ -0,0 +1,182 @@
++"""La table des références : ce à quoi chaque élément du calcul se confronte.
++
++    python scripts/table_des_references.py           # la table, élément par famille
++    python scripts/table_des_references.py --trous   # les cases sans référence
++
++La table est `data/reference/references_par_element.yaml`, écrite à la main.
++Ce module relève ce que le dépôt sait déjà, case par case — les fiches qui la
++touchent, les exemples officiels et les grilles indépendantes qui la
++rejouent, les modèles que ses fiches citent —, et
++`tests/test_table_des_references.py` tient la table d'accord avec ce relevé.
++Action 137.
++"""
++
++from __future__ import annotations
++
++import sys
++from pathlib import Path
++
++import yaml
++
++RACINE = Path(__file__).resolve().parents[1]
++REFERENCE = RACINE / "data" / "reference"
++TABLE = REFERENCE / "references_par_element.yaml"
++REGLES = REFERENCE / "regles"
++PREUVES = REFERENCE / "preuves"
++INVENTAIRE = REFERENCE / "regimes" / "inventaire.yaml"
++AFFILIATIONS = REFERENCE / "legislation" / "affiliations.yaml"
++REFERENTS = REFERENCE / "referents.yaml"
++VIVIER = RACINE / "data" / "sources_a_explorer.yaml"
++EXEMPLES = RACINE / "tests" / "temoins" / "exemples_officiels.yaml"
++
++#: Les familles de régimes de l'inventaire, dans l'ordre où la table les écrit.
++FAMILLES = ("base_prive", "complementaire_prive", "fonction_publique", "special",
++            "non_salarie", "liberal", "agricole", "additionnel_capitalise")
++
++#: La famille qui porte la pension de base d'une affiliation, quand elle en a
++#: plusieurs : la première de cette liste.
++PRIORITE_DE_BASE = ("special", "fonction_publique", "liberal", "non_salarie",
++                    "agricole", "base_prive")
++
++#: Les sortes de référence. Les deux premières se comptent au dépôt ; les
++#: autres se nomment par leur ligne au registre des modèles ou au vivier.
++SORTES = ("exemple_officiel", "grille_independante", "simulateur_caisse",
++          "page_officielle", "modele")
++
++
++def _yaml(chemin: Path):
++    chargeur = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
++    with open(chemin, encoding="utf-8") as f:
++        return yaml.load(f, Loader=chargeur)
++
++
++def charger_table(chemin: Path = TABLE) -> dict:
++    return _yaml(chemin)
++
++
++def fiches() -> dict[str, dict]:
++    return {p.stem: _yaml(p) for p in sorted(REGLES.glob("*.yaml"))}
++
++
++def familles_de_regime() -> dict[str, str]:
++    return {ligne["code"]: ligne["famille"] for ligne in _yaml(INVENTAIRE)["inventaire"]}
++
++
++def modeles() -> dict[str, dict]:
++    return {m["id"]: m for m in _yaml(REFERENTS)["referents"]}
++
++
++def sources_a_explorer() -> dict[str, dict]:
++    return {s["id"]: s for s in _yaml(VIVIER)["sources"]}
++
++
++def exemples_officiels() -> list[dict]:
++    return _yaml(EXEMPLES)["exemples"]
++
++
++def preuves() -> list[dict]:
++    return [_yaml(p) for p in sorted(PREUVES.glob("*.yaml"))]
++
++
++def grandeurs_comparees() -> set[str]:
++    cas = [*exemples_officiels(), *(c for p in preuves() for c in p.get("cas") or [])]
++    return {cle for c in cas for cle in c.get("attendu") or {}}
++
++
++def element_de_chaque_fiche(table: dict, toutes: dict[str, dict]) -> dict[str, list[str]]:
++    """Les éléments de chaque fiche : celui qui la nomme, sinon celui de son domaine."""
++    nommees = {}
++    for e in table["elements"]:
++        for f in e.get("fiches", []):
++            nommees.setdefault(f, []).append(e["id"])
++    par_domaine = {}
++    for e in table["elements"]:
++        for d in e.get("domaines", []):
++            par_domaine.setdefault(d, []).append(e["id"])
++    resultat = {}
++    for nom, fiche in toutes.items():
++        els = nommees.get(nom) or par_domaine.get(fiche.get("domaine"), [])
++        if els:
++            resultat[nom] = els
++    return resultat
++
++
++def famille_de_base(affiliation: str, de_regime: dict[str, str],
++                    affiliations: dict[str, dict]) -> str | None:
++    a = affiliations.get(affiliation)
++    if a is None:
++        return None
++    siennes = {de_regime.get(r) for p in a["periodes"] for r in p["regimes"]}
++    return next((f for f in PRIORITE_DE_BASE if f in siennes), None)
++
++
++def releve(table: dict) -> dict[tuple[str, str], dict[str, set]]:
++    """Ce que le dépôt sait de chaque case (élément, famille)."""
++    toutes = fiches()
++    de_regime = familles_de_regime()
++    affiliations = _yaml(AFFILIATIONS)["affiliations"]
++    cases = {(e["id"], f): {"fiches": set(), "exemples": set(), "preuves": set(),
++                            "referents": set()}
++             for e in table["elements"] for f in FAMILLES}
++    for nom, els in element_de_chaque_fiche(table, toutes).items():
++        fiche = toutes[nom]
++        for famille in {de_regime.get(r) for r in fiche.get("regimes") or []}:
++            for el in els:
++                if (el, famille) in cases:
++                    cases[el, famille]["fiches"].add(nom)
++                    cases[el, famille]["referents"].update(fiche.get("referents") or {})
++    # Une grandeur comparée va à l'élément qui la range, dans la famille que
++    # l'élément lui force, sinon dans celle de la pension de base du cas.
++    rang = {cle: (e["id"], forcee) for e in table["elements"]
++            for cle, forcee in (e.get("attendus") or {}).items()}
++
++    def ranger(cas: dict, cle_releve: str, ident: str) -> None:
++        affiliation = (cas.get("carriere") or {}).get("affiliation")
++        base = famille_de_base(affiliation, de_regime, affiliations) if affiliation else None
++        for cle in cas.get("attendu") or {}:
++            if cle not in rang:
++                continue
++            el, forcee = rang[cle]
++            famille = forcee or base
++            if (el, famille) in cases:
++                cases[el, famille][cle_releve].add(ident)
++
++    for ex in exemples_officiels():
++        ranger(ex, "exemples", ex["id"])
++    for p in preuves():
++        for c in p.get("cas") or []:
++            ranger(c, "preuves", p["id"])
++    return cases
++
++
++def etat_de_case(case: dict) -> str:
++    if case.get("sans_objet"):
++        return "sans objet"
++    if case.get("absence"):
++        return "absente"
++    sortes = {r["sorte"] for r in case.get("references") or []}
++    if sortes & {"exemple_officiel", "grille_independante", "simulateur_caisse",
++                 "page_officielle"}:
++        return "officielle"
++    return "modèle seul"
++
++
++def main(argv: list[str]) -> int:
++    table = charger_table()
++    trous = "--trous" in argv
++    largeur = max(len(e["id"]) for e in table["elements"])
++    if not trous:
++        print(" " * largeur, *(f[:12].ljust(12) for f in FAMILLES))
++    for e in table["elements"]:
++        if trous:
++            for famille, case in e["cellules"].items():
++                if case.get("absence"):
++                    print(f"{e['id']}/{famille} : {' '.join(str(case['absence']).split())}")
++            continue
++        print(e["id"].ljust(largeur),
++              *(etat_de_case(e["cellules"][f])[:12].ljust(12) for f in FAMILLES))
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main(sys.argv[1:]))
+diff --git a/tests/test_table_des_references.py b/tests/test_table_des_references.py
+new file mode 100644
+index 00000000..1bb01f09
+--- /dev/null
++++ b/tests/test_table_des_references.py
+@@ -0,0 +1,160 @@
++"""La table des références : chaque élément du calcul a sa source, ou dit qu'il n'en a pas.
++
++`data/reference/references_par_element.yaml` dit, pour chaque élément du
++calcul (l'âge, la durée, le salaire de référence, le taux, la décote et la
++surcote, les points, le minimum, la réversion…) et chaque famille de régimes,
++à quoi le dépôt se confronte : un exemple officiel, une grille posée sans le
++code, le simulateur d'une caisse, un autre modèle — ou l'absence, déclarée
++avec sa raison. Le texte reste l'arbitre : une référence confirme ou
++contredit, elle ne tranche pas.
++
++Ces tests tiennent la table complète et à jour. Toute fiche de la carte
++appartient à un élément ; tout élément a une case par famille ; une case dit
++ses références, ou son absence, ou qu'elle est sans objet ; une référence
++nommée existe au dépôt ; et ce que le dépôt sait déjà — ses exemples
++officiels, ses grilles, les modèles que ses fiches citent — se retrouve dans
++la table, qui ne peut ni l'oublier ni le prétendre à tort. Action 137.
++"""
++
++from __future__ import annotations
++
++import importlib.util
++from pathlib import Path
++
++import pytest
++
++RACINE = Path(__file__).resolve().parents[1]
++
++
++def _module():
++    spec = importlib.util.spec_from_file_location(
++        "table_des_references", RACINE / "scripts" / "table_des_references.py")
++    module = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(module)
++    return module
++
++
++@pytest.fixture(scope="module")
++def tdr():
++    return _module()
++
++
++@pytest.fixture(scope="module")
++def table(tdr):
++    return tdr.charger_table()
++
++
++@pytest.fixture(scope="module")
++def releve(tdr, table):
++    return tdr.releve(table)
++
++
++def _mots(texte) -> int:
++    return len(str(texte or "").split())
++
++
++def test_chaque_fiche_de_la_carte_appartient_a_un_seul_element(tdr, table):
++    fiches = tdr.fiches()
++    appartenance = tdr.element_de_chaque_fiche(table, fiches)
++    orphelines = sorted(set(fiches) - set(appartenance))
++    assert not orphelines, (
++        f"{len(orphelines)} fiche(s) sans élément : donnez-leur un domaine, ou "
++        f"nommez-les sous `fiches` d'un élément : {orphelines}")
++    doubles = sorted(f for f, els in appartenance.items() if len(els) > 1)
++    assert not doubles, f"fiches rangées dans deux éléments : {doubles}"
++    inconnues = sorted(f for e in table["elements"] for f in e.get("fiches", [])
++                       if f not in fiches)
++    assert not inconnues, f"fiches nommées que la carte n'a pas : {inconnues}"
++
++
++def test_chaque_element_a_une_case_par_famille(tdr, table):
++    familles = set(tdr.FAMILLES)
++    assert set(tdr.familles_de_regime().values()) <= familles, (
++        "une famille de l'inventaire manque à la table")
++    fautes = [(e["id"], sorted(familles ^ set(e.get("cellules", {}))))
++              for e in table["elements"] if set(e.get("cellules", {})) != familles]
++    assert not fautes, f"cases manquantes ou en trop : {fautes}"
++
++
++def test_chaque_case_dit_ses_references_son_absence_ou_qu_elle_est_sans_objet(tdr, table):
++    fautes = []
++    for e in table["elements"]:
++        for famille, case in e["cellules"].items():
++            dits = [cle for cle in ("references", "absence", "sans_objet") if case.get(cle)]
++            if len(dits) != 1:
++                fautes.append(f"{e['id']}/{famille} : {dits or 'rien'}")
++            for cle in ("absence", "sans_objet"):
++                if case.get(cle) and _mots(case[cle]) < 8:
++                    fautes.append(f"{e['id']}/{famille} : `{cle}` en moins de huit mots")
++    assert not fautes, "\n".join(fautes)
++
++
++def test_une_case_n_est_sans_objet_que_si_aucune_fiche_ne_la_touche(releve, table):
++    fautes = [f"{e['id']}/{famille} : {sorted(releve[e['id'], famille]['fiches'])[:5]}"
++              for e in table["elements"] for famille, case in e["cellules"].items()
++              if case.get("sans_objet") and releve[e["id"], famille]["fiches"]]
++    assert not fautes, "cases sans objet que des fiches touchent :\n" + "\n".join(fautes)
++
++
++def test_chaque_reference_nommee_existe_au_depot(tdr, table):
++    modeles = tdr.modeles()
++    sources = tdr.sources_a_explorer()
++    fautes = []
++    for e in table["elements"]:
++        for famille, case in e["cellules"].items():
++            for ref in case.get("references") or []:
++                ou = f"{e['id']}/{famille}"
++                sorte = ref.get("sorte")
++                if sorte not in tdr.SORTES:
++                    fautes.append(f"{ou} : sorte inconnue {sorte!r}")
++                elif sorte == "modele":
++                    m = modeles.get(ref.get("id"))
++                    if m is None:
++                        fautes.append(f"{ou} : modèle {ref.get('id')!r} absent du registre")
++                    elif "scenario_1" not in (m.get("confronte") or []):
++                        fautes.append(f"{ou} : {ref['id']} ne confronte pas le droit réel")
++                elif sorte in ("simulateur_caisse", "page_officielle"):
++                    s = sources.get(ref.get("id"))
++                    if s is None:
++                        fautes.append(f"{ou} : source {ref.get('id')!r} absente du vivier")
++                    elif (sorte == "simulateur_caisse") != (s.get("nature") == "simulateur"):
++                        fautes.append(f"{ou} : {ref['id']} est de nature {s.get('nature')}")
++                elif "id" in ref:
++                    fautes.append(f"{ou} : une {sorte} se compte au dépôt, sans `id`")
++    assert not fautes, "\n".join(fautes)
++
++
++def test_chaque_grandeur_des_exemples_et_des_grilles_appartient_a_un_element(tdr, table):
++    rangees = {cle for e in table["elements"] for cle in e.get("attendus", {})}
++    connues = tdr.grandeurs_comparees()
++    assert not sorted(connues - rangees), (
++        f"grandeurs comparées qu'aucun élément ne range : {sorted(connues - rangees)}")
++
++
++def test_les_exemples_et_les_grilles_du_depot_sont_dans_leur_case_et_seulement_la(releve, table):
++    fautes = []
++    for e in table["elements"]:
++        for famille, case in e["cellules"].items():
++            dites = {r["sorte"] for r in case.get("references") or []}
++            trouve = releve[e["id"], famille]
++            for sorte, cle in (("exemple_officiel", "exemples"),
++                               ("grille_independante", "preuves")):
++                if bool(trouve[cle]) != (sorte in dites):
++                    fautes.append(
++                        f"{e['id']}/{famille} : le dépôt a {len(trouve[cle])} {cle}, "
++                        f"la case {'les cite' if sorte in dites else 'ne les cite pas'}")
++    assert not fautes, "\n".join(fautes)
++
++
++def test_chaque_modele_qu_une_fiche_cite_est_dans_la_table(tdr, releve, table):
++    """Seuls comptent les modèles qui confrontent le droit réel : un modèle de
++    coût (TAXIPP) qu'une fiche cite n'est pas une référence du calcul."""
++    du_droit = {i for i, m in tdr.modeles().items() if "scenario_1" in (m.get("confronte") or [])}
++    fautes = []
++    for e in table["elements"]:
++        cites = {r.get("id") for case in e["cellules"].values()
++                 for r in case.get("references") or [] if r.get("sorte") == "modele"}
++        des_fiches = set().union(*(releve[e["id"], f]["referents"] for f in e["cellules"])) & du_droit
++        if des_fiches - cites:
++            fautes.append(f"{e['id']} : {sorted(des_fiches - cites)}")
++    assert not fautes, "modèles cités par les fiches, oubliés par la table :\n" + "\n".join(fautes)
+-- 
+2.43.0
+

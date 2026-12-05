@@ -1,0 +1,248 @@
+--- a/data/reference/regles/enfants_crpcen.yaml
++++ b/data/reference/regles/enfants_crpcen.yaml
+@@ -1,8 +1,8 @@
+ schema_version: 1
+ id: enfants_crpcen
+ intitule: >-
+-  Trimestres des enfants à la caisse des clercs et employés de notaires : une année
+-  par enfant aux femmes assurées jusqu'en 2006 ; depuis, quatre trimestres par enfant
++  Trimestres des enfants à la caisse des clercs et employés de notaires : rien avant
++  le 1er février 1977 ; une année par enfant aux femmes assurées de 1977 à 2006 ; depuis, quatre trimestres par enfant
+   né avant le 1er juillet 2006, aux conditions de L. 12 b du code des pensions, comptés
+   au taux ; pour les enfants nés depuis, aux femmes qui ont accouché pendant leur
+   affiliation, deux trimestres pour le premier enfant et quatre pour les suivants,
+@@ -27,31 +27,154 @@
+ - enfant.naissance
+ - liquidation.date_effet
+ # Les versions forment un partage de ces deux dates (§ 4.1), aux rédactions de
+-# l'article 92 du décret n° 90-1215 : celle de 1990, celle du 5 mai 2006, qui coupe
++# l'article 24 bis du décret n° 51-721, que le décret n° 77-44 ajoute en 1977 et que
++# le décret n° 85-1093 récrit en 1985, puis à celles de l'article 92 du décret
++# n° 90-1215 : celle de 1990, celle du 5 mai 2006, qui coupe
+ # au 1er juillet 2006, celle du 1er juillet 2008, qui porte la majoration à deux
+ # puis quatre trimestres, et celle du 24 août 2008, qui la réserve à la décote et à
+ # l'accouchement pendant l'affiliation. `contenu.parametres` est ce que le moteur
+ # lit (MajorationsPourEnfants, dans les deux moteurs) ; les trimestres qui entrent
+ # au taux de la caisse sont ses `services`.
+ versions:
+-- id: avant_1990
+-  statut: supposee
+-  hypothese: >-
+-    le décret n° 51-721, qui précède le décret n° 90-1215, n'a pas été relu sur ce
+-    point ; on lui prête l'année par enfant de 1990
+-  fiabilite: faible
++- id: sans_bonification_avant_1977
++  statut: lue
++  textes:
++  - id: JORFTEXT000000664989
++    article: décret du 30 juin 1939, article 28
++    en_vigueur: 1939-07-01
++    publie_le: 1939-07-02
++    citation: >-
++      « La pension est augmentée de 10 p. 100 pour tout assuré de l'un ou l'autre sexe
++      ayant élevé au moins trois enfants jusqu'à l'âge de seize ans. » : une majoration
++      de la pension, la seule que le décret attache aux enfants ; aucune bonification de
++      durée
++    lu_le: 2026-11-29
++  - id: JORFTEXT000000317886
++    article: décret n° 51-721 du 8 juin 1951, article 25, rédaction d'origine
++    en_vigueur: 1951-07-01
++    publie_le: 1951-06-09
++    citation: >-
++      « Pour tout assuré de l'un ou l'autre sexe ayant élevé au moins trois enfants
++      jusqu'à l'âge de seize ans, la pension est augmentée de 10 p. 100 de son montant
++      pour les trois premiers enfants et de 5 p. 100 par enfant au delà du troisième » :
++      de même, une majoration de la pension, et aucune bonification de durée
++    lu_le: 2026-11-29
++  - id: JORFTEXT000000699917
++    article: décret n° 77-44 du 12 janvier 1977, article 6
++    en_vigueur: 1977-02-01
++    publie_le: 1977-01-19
++    citation: >-
++      « Il est ajouté au décret n° 51-721 du 8 juin 1951 susvisé un article 24 bis ainsi
++      rédigé : [...] »
++    lu_le: 2026-11-29
++  nee_de: JORFTEXT000000664989
++  bornes:
++    liquidation.date_effet: [null, 1977-02-01]
++  contenu:
++    droit: aucun
++    raison: >-
++      ni le décret du 30 juin 1939 ni le décret n° 51-721 ne bonifient la durée pour les
++      enfants : ils majorent la pension de qui en a élevé trois (fiche du régime,
++      taux_majoration_enfants). La bonification naît de l'article 24 bis, que le décret
++      n° 77-44 ajoute ; aucun des décrets lus qui modifient le décret n° 51-721 de 1954
++      à 1974 (n° 54-1140, 62-973, 70-654, 74-238) n'en donnait
++    parametres:
++      trimestres_par_enfant: 0
++      services_par_enfant: 0
++      beneficiaire: mere
++      fiabilite: haute
++  exemples: aucun trouvé
++  exemples_cherches: >-
++    le 29 novembre 2026, dans les exemples officiels du dépôt
++    (tests/temoins/exemples_officiels.yaml) : les trois cas de la CRPCEN prennent effet
++    après 2008, et aucun ne compte d'enfant
++- id: annee_par_enfant_1977
++  statut: lue
++  textes:
++  - id: JORFTEXT000000699917
++    article: décret n° 77-44 du 12 janvier 1977, article 6 (article 24 bis du décret n° 51-721)
++    en_vigueur: 1977-02-01
++    publie_le: 1977-01-19
++    citation: >-
++      « La femme assurée ayant élevé un ou plusieurs enfants légitimes, naturels
++      reconnus, et, sous réserve qu'ils aient été élevés pendant neuf ans au moins au
++      cours de leur minorité, un ou plusieurs enfants adoptifs ou issus d'un mariage
++      précédent du mari ou ayant fait l'objet d'une délégation judiciaire des droits de
++      l'autorité parentale, bénéficie d'une bonification de sa durée d'assurance
++      s'ajoutant aux services effectifs, égale à une année supplémentaire par enfant.
++      Toutefois, la bonification visée au présent article n'est pas prise en
++      considération : Pour l'ouverture du droit à la pension prévue au second alinéa (1°
++      et 2°) du paragraphe 1 de l'article 22, si l'assurée compte moins de quinze années
++      de versement de cotisation, ou de périodes assimilées au titre du présent décret ;
++      Ou pour l'ouverture du droit à une pension de vieillesse dans les conditions
++      prévues à l'article 27 ci-après, si elle compte moins de vingt-cinq années de
++      versement de cotisation ou de périodes assimilées. »
++    lu_le: 2026-11-29
++  nee_de: JORFTEXT000000699917
++  bornes:
++    liquidation.date_effet: [1977-02-01, 1985-10-12]
++  contenu:
++    droit: >-
++      « une bonification de sa durée d'assurance s'ajoutant aux services effectifs, égale
++      à une année supplémentaire par enfant », qui n'est pas prise en considération pour
++      l'ouverture du droit de l'assurée qui compte moins de quinze années (pension de
++      l'assurée de cinquante-cinq ans, ou de la mère de trois enfants, de l'article 22,
++      § 1) ni pour celle de l'article 27 si elle compte moins de vingt-cinq années
++    beneficiaire: la femme assurée
++    conditions: >-
++      tout enfant légitime ou naturel reconnu qu'elle a élevé ; l'enfant adoptif, celui
++      d'un mariage précédent du mari, ou celui dont l'autorité parentale lui a été
++      déléguée, élevé neuf ans au moins pendant sa minorité. Le décret n° 85-1093 récrit
++      ce premier alinéa au 12 octobre 1985
++    parametres:
++      trimestres_par_enfant: 4
++      services_par_enfant: 4
++      beneficiaire: mere
++      condition: tout_enfant
++      fiabilite: moyenne
++  exemples: aucun trouvé
++  exemples_cherches: >-
++    le 29 novembre 2026, dans les exemples officiels du dépôt
++    (tests/temoins/exemples_officiels.yaml) : les trois cas de la CRPCEN prennent effet
++    après 2008, et aucun ne compte d'enfant
++- id: annee_par_enfant_1985
++  statut: lue
++  textes:
++  - id: LEGIARTI000006773233
++    article: décret n° 51-721 du 8 juin 1951, article 24 bis
++    en_vigueur: 1985-10-12
++    citation: >-
++      « Une bonification d'une année supplémentaire par enfant est accordée à la femme
++      assurée pour chacun de ses enfants légitimes, naturels dont la filiation est établie
++      ou adoptifs et sous réserve qu'ils aient été élevés pendant neuf ans au moins avant
++      leur vingt et unième anniversaire pour chacun des enfants énumérés aux b, c, d, et e
++      du deuxième alinéa de l'article 25. »
++    lu_le: 2026-11-24
++  nee_de: LEGIARTI000006773233
+   bornes:
+-    liquidation.date_effet: [null, 1990-12-30]
++    liquidation.date_effet: [1985-10-12, 1990-12-30]
+   contenu:
+-    droit: 4 trimestres par enfant, au taux et en durée
+-    beneficiaire: la mère
++    droit: >-
++      « une bonification d'une année supplémentaire par enfant », qui n'est pas prise en
++      considération pour l'ouverture du droit de l'assurée qui compte moins de quinze
++      années (pension de l'assurée de cinquante-cinq ans, ou de la mère de trois
++      enfants, de l'article 22, § 1) ni pour celle de l'article 27 si elle compte moins de
++      vingt-cinq années
++    beneficiaire: la femme assurée
++    conditions: >-
++      tout enfant légitime, naturel ou adoptif ; les autres enfants de l'article 25 (b à
++      e), élevés neuf ans avant leurs vingt et un ans
+     parametres:
+       trimestres_par_enfant: 4
+       services_par_enfant: 4
+       beneficiaire: mere
+       condition: tout_enfant
+-      fiabilite: estimee
++      fiabilite: moyenne
+   exemples: aucun trouvé
++  exemples_cherches: >-
++    le 24 novembre 2026, dans les exemples officiels du dépôt
++    (tests/temoins/exemples_officiels.yaml) : les trois cas de la CRPCEN prennent effet
++    après 2008, et aucun ne compte d'enfant
+ - id: annee_par_enfant_1990
+   statut: lue
+   textes:
+@@ -166,6 +289,15 @@
+       fiabilite: moyenne
+   exemples: aucun trouvé
+ approximations:
++- version: [annee_par_enfant_1977, annee_par_enfant_1985]
++  ecart: >-
++    tout enfant déclaré compte : la saisie ne dit pas s'il a été élevé (rédaction de
++    1977), ni, pour l'enfant adopté, celui d'un mariage précédent du conjoint ou celui
++    dont l'autorité parentale a été déléguée, s'il l'a été neuf ans. Les vingt-cinq
++    années qui ouvrent la pension à cinquante-cinq ans se comptent sans la
++    bonification, comme le texte le veut ; les quinze années de la mère de trois
++    enfants, aussi, quand sa voie sera créée (crpcen.yaml, a_creer)
++  effet: non mesuré
+ - version: [l12b_2006]
+   ecart: >-
+     la majoration va à la mère, dont l'interruption d'activité est présumée par son
+@@ -193,13 +325,26 @@
+     la condition d'interruption d'activité de la majoration des enfants nés avant le
+     1er juillet 2006, remplie par le congé de maternité
+ sources:
+-  lu_le: 2026-10-05
++  lu_le: 2026-11-29
+   prochaine_relecture: 2027-03-31
+-  a_relire:
+-  - >-
+-    Le décret n° 51-721, qui réglait la caisse avant 1990 : la version avant_1990 lui
+-    prête l'année par enfant.
+   lectures:
++  - type: jorf
++    reference: >-
++      décret du 30 juin 1939 (JORFTEXT000000664989), article 28, au Journal officiel du
++      2 juillet 1939 ; décret n° 51-721, rédaction d'origine (JORFTEXT000000317886),
++      articles 22 à 27, au Journal officiel du 9 juin 1951 ; décret n° 77-44
++      (JORFTEXT000000699917), article 6, qui ajoute l'article 24 bis, au Journal officiel
++      du 19 janvier 1977 ; les décrets n° 54-1140, 62-973, 70-654 et 74-238, qui ne
++      touchent pas aux enfants : fac-similés téléchargés de Légifrance depuis un poste
++      du propriétaire, lus le 29 novembre 2026
++    date: 2026-11-29
++  - type: legifrance
++    reference: >-
++      décret n° 51-721, article 24 bis, rédaction du 12 octobre 1985
++      (LEGIARTI000006773233), la seule de l'index LEGI ; notices JORF des décrets n° 77-44
++      (« AJOUT D'UN ART. 24-BIS ») et n° 85-1093 (« 24-BIS (AL. 1) ») ; lus le 24 novembre
++      2026 dans l'index LEGI et JORF du dépôt, à jour au 23 novembre
++    date: 2026-11-24
+   - type: legifrance
+     reference: >-
+       décret n° 90-1215, article 92, ses sept rédactions dans l'index LEGI
+@@ -241,8 +386,19 @@
+ - >-
+   2026-10-05 — la fiche naît (action 89) : la CRPCEN ne déclarait aucun trimestre pour
+   enfants, et ses mères recevaient la majoration du régime général, ou rien.
++- >-
++  2026-11-24 — proposition de la préparation de la CRPCEN (hors de main) : la version
++  avant_1990, supposée, se partage au 1er février 1977, où le décret n° 77-44 ajoute
++  l'article 24 bis (rien avant), et au 12 octobre 1985, où sa rédaction est lue.
++- >-
++  2026-11-29 — la proposition relue sur les fac-similés du Journal officiel : les
++  versions sans_bonification_avant_1977 et annee_par_enfant_1977 sont lues. Les décrets
++  de 1939 et de 1951 majorent la pension de qui a élevé trois enfants, sans bonifier la
++  durée ; l'article 24 bis de 1977 donne une année par enfant élevé à la femme assurée,
++  comme la rédaction de 1985.
+ effet: >-
+-  Toute mère clerc ou employée de notaire : quatre trimestres au taux par enfant né
++  Toute mère clerc ou employée de notaire, pour une pension prenant effet depuis le 1er
++  février 1977 : quatre trimestres au taux par enfant né
+   avant le 1er juillet 2006 ; pour les enfants nés depuis, deux trimestres de durée pour
+   le premier de la fratrie et quatre pour chacun des suivants, s'ils sont nés pendant
+   l'affiliation.

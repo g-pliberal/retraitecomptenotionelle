@@ -1,0 +1,28 @@
+diff --git a/docs/etat.md b/docs/etat.md
+index 93c428f..1f726d3 100644
+--- a/docs/etat.md
++++ b/docs/etat.md
+@@ -133,8 +133,8 @@ Non gardées : `complement_differentiel_rco / avant_le_complement`, `complement_
+ 
+ | Statut | Rédactions |
+ |---|---|
+-| rattachées à une version | 2 047 |
+-| sans effet | 152 |
++| rattachées à une version | 2 048 |
++| sans effet | 151 |
+ | à rattacher | 632 |
+ | à examiner | 6 009 |
+ | sans statut | 9 172 |
+diff --git a/moteur/donnees.json b/moteur/donnees.json
+index 80dcd89..d3b5b57 100644
+--- a/moteur/donnees.json
++++ b/moteur/donnees.json
+@@ -234607,7 +234607,7 @@ null
+ "reversion_agirc_arrco":{
+ "dates_qui_decident":["conjoint.deces"],
+ "id":"reversion_agirc_arrco",
+-"regimes":["agirc_arrco","arrco","arrco_tranche_2","arrco_tranche_2_entreprises_nouvelles","agirc","agirc_entreprises_nouvelles","unirs","regimes_professionnels_integres"],
++"regimes":["agirc_arrco","arrco","arrco_tranche_2","arrco_tranche_2_entreprises_nouvelles","agirc","agirc_entreprises_nouvelles","unirs","regimes_professionnels_integres","arrco_cultes"],
+ "versions":[
+ {
+ "bornes":{"conjoint.deces":[null,"1990-05-17"]},

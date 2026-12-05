@@ -1,0 +1,1731 @@
+diff --git a/data/reference/preuves/grille_age_legal_loi_de_2010.yaml b/data/reference/preuves/grille_age_legal_loi_de_2010.yaml
+new file mode 100644
+index 0000000..090a4e9
+--- /dev/null
++++ b/data/reference/preuves/grille_age_legal_loi_de_2010.yaml
+@@ -0,0 +1,275 @@
++schema_version: 1
++id: grille_age_legal_loi_de_2010
++sorte: grille_independante
++etage: regle
++parties:
++- fiche: age_legal_par_generation
++  version: loi_de_2010
++source:
++  auteur: session Claude indépendante, lancée le 20 novembre 2026 sans accès au dépôt
++  reference: 'L. 161-17-2 de la loi du 9 novembre 2010 et D. 161-2-1-9 du 30 décembre 2010
++    : quatre mois par génération ; rédactions tirées de l''index LEGI à jour au 16 novembre
++    2026'
++  etabli_le: '2026-11-20'
++independance: Les valeurs ont été posées par une session qui n'a reçu que dix rédactions de
++  R. 351-2, L. 161-17-2 et D. 161-2-1-9 tirées de LEGI et la liste des cas, naissance et date
++  d'effet ; elle déclare n'avoir ouvert ni le dépôt ni le web. Les cas ont été choisis par
++  la session qui connaît le code, la session indépendante en a proposé onze de plus.
++seuils:
++- 'date d''effet : du 1er juillet au 1er décembre 2011'
++- 'naissance : 1er juillet 1951, 1er janvier 1952, 1953, 1954, 1955, 1956, chaque bord des
++  deux côtés'
++cas:
++- id: grille_age_legal_loi_de_2010_b01
++  enonce: 'Né le 1951-06-30, pension prenant effet le 2011-07-01 : le texte fixe l''âge d''ouverture
++    du droit à 60 ans, atteint le 2011-06-30 : le droit est ouvert à cette date. Fondement
++    relevé par la session indépendante : D. 161-2-1-9, LEGIARTI000023388636, 1° ; L. 161-17-2,
++    LEGIARTI000023030935 ; R. 351-2, LEGIARTI000024113000.'
++  carriere:
++    naissance: '1951-06-30'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2011-07
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 60.0
++    age_ouverture: 60.0
++    date_age_legal: 2011-06
++- id: grille_age_legal_loi_de_2010_b02
++  enonce: 'Né le 1951-07-01, pension prenant effet le 2011-12-01 : le texte fixe l''âge d''ouverture
++    du droit à 60 ans et 4 mois, atteint le 2011-11-01 : le droit est ouvert à cette date.
++    Fondement relevé par la session indépendante : D. 161-2-1-9, LEGIARTI000023388636, 2°
++    ; L. 161-17-2, LEGIARTI000023030935 ; R. 351-2, LEGIARTI000024113000.'
++  carriere:
++    naissance: '1951-07-01'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2011-12
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 60.333333
++    age_ouverture: 60.333333
++    date_age_legal: 2011-11
++- id: grille_age_legal_loi_de_2010_b03
++  enonce: 'Né le 1951-07-15, pension prenant effet le 2011-12-01 : le texte fixe l''âge d''ouverture
++    du droit à 60 ans et 4 mois, atteint le 2011-11-15 : le droit est ouvert à cette date.
++    Fondement relevé par la session indépendante : D. 161-2-1-9, LEGIARTI000023388636, 2°
++    ; L. 161-17-2, LEGIARTI000023030935 ; R. 351-2, LEGIARTI000024113000.'
++  carriere:
++    naissance: '1951-07-15'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2011-12
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 60.333333
++    age_ouverture: 60.333333
++    date_age_legal: 2011-11
++- id: grille_age_legal_loi_de_2010_b04
++  enonce: 'Né le 1951-12-31, pension prenant effet le 2011-12-01 : le texte fixe l''âge d''ouverture
++    du droit à 60 ans et 4 mois, que l''assuré n''a pas à cette date. Fondement relevé par
++    la session indépendante : D. 161-2-1-9, LEGIARTI000023388636, 2° ; L. 161-17-2, LEGIARTI000023030935
++    ; R. 351-2, LEGIARTI000024113000. Sa remarque : Quantième 31 inexistant dans le mois d''arrivée
++    : retenu le dernier jour du mois (2012-04-30), l''autre lecture étant le 1er du mois suivant
++    ; aucun texte fourni ne tranche'
++  carriere:
++    naissance: '1951-12-31'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2011-12
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 60.333333
++- id: grille_age_legal_loi_de_2010_b05
++  enonce: 'Né le 1952-01-01, pension prenant effet le 2011-12-01 : le texte fixe l''âge d''ouverture
++    du droit à 60 ans et 8 mois, que l''assuré n''a pas à cette date. Fondement relevé par
++    la session indépendante : D. 161-2-1-9, LEGIARTI000023388636, 3° ; L. 161-17-2, LEGIARTI000023030935
++    ; R. 351-2, LEGIARTI000024113000. Sa remarque : Sensible à l''hypothèse : la rédaction
++    du 23/12/2011 de L. 161-17-2 (LEGIARTI000025014605) et celle du 31/12/2011 de D. 161-2-1-9
++    (LEGIARTI000025089933) n''ont aucune disposition d''application dans les textes fournis
++    ; j''applique la rédaction en vigueur à la date d''effet. Si la nouvelle rédaction valait
++    pour toute la génération, l''âge serait 60 ans 9 mois'
++  carriere:
++    naissance: '1952-01-01'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2011-12
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 60.666667
++- id: grille_age_legal_loi_de_2010_b06
++  enonce: 'Né le 1952-12-31, pension prenant effet le 2011-08-01 : le texte fixe l''âge d''ouverture
++    du droit à 60 ans et 8 mois, que l''assuré n''a pas à cette date. Fondement relevé par
++    la session indépendante : D. 161-2-1-9, LEGIARTI000023388636, 3° ; L. 161-17-2, LEGIARTI000023030935
++    ; R. 351-2, LEGIARTI000024113000. Sa remarque : Sensible à l''hypothèse : la rédaction
++    du 23/12/2011 de L. 161-17-2 (LEGIARTI000025014605) et celle du 31/12/2011 de D. 161-2-1-9
++    (LEGIARTI000025089933) n''ont aucune disposition d''application dans les textes fournis
++    ; j''applique la rédaction en vigueur à la date d''effet. Si la nouvelle rédaction valait
++    pour toute la génération, l''âge serait 60 ans 9 mois'
++  carriere:
++    naissance: '1952-12-31'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2011-08
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 60.666667
++- id: grille_age_legal_loi_de_2010_b07
++  enonce: 'Né le 1953-06-15, pension prenant effet le 2011-10-01 : le texte fixe l''âge d''ouverture
++    du droit à 61 ans, que l''assuré n''a pas à cette date. Fondement relevé par la session
++    indépendante : D. 161-2-1-9, LEGIARTI000023388636, 4° ; L. 161-17-2, LEGIARTI000023030935
++    ; R. 351-2, LEGIARTI000024113000. Sa remarque : Sensible à l''hypothèse : la rédaction
++    du 23/12/2011 de L. 161-17-2 (LEGIARTI000025014605) et celle du 31/12/2011 de D. 161-2-1-9
++    (LEGIARTI000025089933) n''ont aucune disposition d''application dans les textes fournis
++    ; j''applique la rédaction en vigueur à la date d''effet. Si la nouvelle rédaction valait
++    pour toute la génération, l''âge serait 61 ans 2 mois'
++  carriere:
++    naissance: '1953-06-15'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2011-10
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 61.0
++- id: grille_age_legal_loi_de_2010_b08
++  enonce: 'Né le 1954-06-15, pension prenant effet le 2011-10-01 : le texte fixe l''âge d''ouverture
++    du droit à 61 ans et 4 mois, que l''assuré n''a pas à cette date. Fondement relevé par
++    la session indépendante : D. 161-2-1-9, LEGIARTI000023388636, 5° ; L. 161-17-2, LEGIARTI000023030935
++    ; R. 351-2, LEGIARTI000024113000. Sa remarque : Sensible à l''hypothèse : la rédaction
++    du 23/12/2011 de L. 161-17-2 (LEGIARTI000025014605) et celle du 31/12/2011 de D. 161-2-1-9
++    (LEGIARTI000025089933) n''ont aucune disposition d''application dans les textes fournis
++    ; j''applique la rédaction en vigueur à la date d''effet. Si la nouvelle rédaction valait
++    pour toute la génération, l''âge serait 61 ans 7 mois'
++  carriere:
++    naissance: '1954-06-15'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2011-10
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 61.333333
++- id: grille_age_legal_loi_de_2010_b09
++  enonce: 'Né le 1955-01-01, pension prenant effet le 2011-12-01 : le texte fixe l''âge d''ouverture
++    du droit à 61 ans et 8 mois, que l''assuré n''a pas à cette date. Fondement relevé par
++    la session indépendante : D. 161-2-1-9, LEGIARTI000023388636, 6° ; L. 161-17-2, LEGIARTI000023030935
++    ; R. 351-2, LEGIARTI000024113000. Sa remarque : Sensible à l''hypothèse : la rédaction
++    du 23/12/2011 de L. 161-17-2 (LEGIARTI000025014605) et celle du 31/12/2011 de D. 161-2-1-9
++    (LEGIARTI000025089933) n''ont aucune disposition d''application dans les textes fournis
++    ; j''applique la rédaction en vigueur à la date d''effet. Si la nouvelle rédaction valait
++    pour toute la génération, l''âge serait 62 ans 0 mois'
++  carriere:
++    naissance: '1955-01-01'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2011-12
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 61.666667
++- id: grille_age_legal_loi_de_2010_b10
++  enonce: 'Né le 1955-12-31, pension prenant effet le 2011-12-01 : le texte fixe l''âge d''ouverture
++    du droit à 61 ans et 8 mois, que l''assuré n''a pas à cette date. Fondement relevé par
++    la session indépendante : D. 161-2-1-9, LEGIARTI000023388636, 6° ; L. 161-17-2, LEGIARTI000023030935
++    ; R. 351-2, LEGIARTI000024113000. Sa remarque : Sensible à l''hypothèse : la rédaction
++    du 23/12/2011 de L. 161-17-2 (LEGIARTI000025014605) et celle du 31/12/2011 de D. 161-2-1-9
++    (LEGIARTI000025089933) n''ont aucune disposition d''application dans les textes fournis
++    ; j''applique la rédaction en vigueur à la date d''effet. Si la nouvelle rédaction valait
++    pour toute la génération, l''âge serait 62 ans 0 mois'
++  carriere:
++    naissance: '1955-12-31'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2011-12
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 61.666667
++- id: grille_age_legal_loi_de_2010_b11
++  enonce: 'Né le 1956-01-01, pension prenant effet le 2011-12-01 : le texte fixe l''âge d''ouverture
++    du droit à 62 ans, que l''assuré n''a pas à cette date. Fondement relevé par la session
++    indépendante : D. 161-2-1-9, LEGIARTI000023388636, 7° ; L. 161-17-2, LEGIARTI000023030935
++    ; R. 351-2, LEGIARTI000024113000.'
++  carriere:
++    naissance: '1956-01-01'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2011-12
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 62.0
++- id: grille_age_legal_loi_de_2010_b12
++  enonce: 'Né le 1949-02-03, pension prenant effet le 2011-09-01 : le texte fixe l''âge d''ouverture
++    du droit à 60 ans, atteint le 2009-02-03 : le droit est ouvert à cette date. Fondement
++    relevé par la session indépendante : D. 161-2-1-9, LEGIARTI000023388636, 1° ; L. 161-17-2,
++    LEGIARTI000023030935 ; R. 351-2, LEGIARTI000024113000.'
++  carriere:
++    naissance: '1949-02-03'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2011-09
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 60.0
++    age_ouverture: 60.0
++    date_age_legal: 2009-02
++- id: grille_age_legal_loi_de_2010_s01
++  enonce: 'Né le 1951-07-01, pension prenant effet le 2011-07-01 : le texte fixe l''âge d''ouverture
++    du droit à 60 ans et 4 mois, que l''assuré n''a pas à cette date. Fondement relevé par
++    la session indépendante : proposé par la session indépendante dans son rapport, point
++    4.'
++  carriere:
++    naissance: '1951-07-01'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2011-07
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 60.333333
++- id: grille_age_legal_loi_de_2010_s02
++  enonce: 'Né le 1953-01-01, pension prenant effet le 2011-12-01 : le texte fixe l''âge d''ouverture
++    du droit à 61 ans, que l''assuré n''a pas à cette date. Fondement relevé par la session
++    indépendante : proposé par la session indépendante dans son rapport, point 4.'
++  carriere:
++    naissance: '1953-01-01'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2011-12
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 61.0
++- id: grille_age_legal_loi_de_2010_s03
++  enonce: 'Né le 1953-12-31, pension prenant effet le 2011-12-01 : le texte fixe l''âge d''ouverture
++    du droit à 61 ans, que l''assuré n''a pas à cette date. Fondement relevé par la session
++    indépendante : proposé par la session indépendante dans son rapport, point 4.'
++  carriere:
++    naissance: '1953-12-31'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2011-12
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 61.0
++- id: grille_age_legal_loi_de_2010_s04
++  enonce: 'Né le 1954-01-01, pension prenant effet le 2011-12-01 : le texte fixe l''âge d''ouverture
++    du droit à 61 ans et 4 mois, que l''assuré n''a pas à cette date. Fondement relevé par
++    la session indépendante : proposé par la session indépendante dans son rapport, point
++    4.'
++  carriere:
++    naissance: '1954-01-01'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2011-12
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 61.333333
++- id: grille_age_legal_loi_de_2010_s05
++  enonce: 'Né le 1954-12-31, pension prenant effet le 2011-12-01 : le texte fixe l''âge d''ouverture
++    du droit à 61 ans et 4 mois, que l''assuré n''a pas à cette date. Fondement relevé par
++    la session indépendante : proposé par la session indépendante dans son rapport, point
++    4.'
++  carriere:
++    naissance: '1954-12-31'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2011-12
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 61.333333
+diff --git a/data/reference/preuves/grille_age_legal_loi_de_2011.yaml b/data/reference/preuves/grille_age_legal_loi_de_2011.yaml
+new file mode 100644
+index 0000000..421e634
+--- /dev/null
++++ b/data/reference/preuves/grille_age_legal_loi_de_2011.yaml
+@@ -0,0 +1,272 @@
++schema_version: 1
++id: grille_age_legal_loi_de_2011
++sorte: grille_independante
++etage: regle
++parties:
++- fiche: age_legal_par_generation
++  version: loi_de_2011
++source:
++  auteur: session Claude indépendante, lancée le 20 novembre 2026 sans accès au dépôt
++  reference: 'L. 161-17-2 du 23 décembre 2011 et D. 161-2-1-9 du 31 décembre 2011 : quatre
++    puis cinq mois par génération ; rédactions tirées de l''index LEGI à jour au 16 novembre
++    2026'
++  etabli_le: '2026-11-20'
++independance: Les valeurs ont été posées par une session qui n'a reçu que dix rédactions de
++  R. 351-2, L. 161-17-2 et D. 161-2-1-9 tirées de LEGI et la liste des cas, naissance et date
++  d'effet ; elle déclare n'avoir ouvert ni le dépôt ni le web. Les cas ont été choisis par
++  la session qui connaît le code, la session indépendante en a proposé onze de plus.
++seuils:
++- 'date d''effet : du 1er janvier 2012 au 1er août 2023'
++- 'naissance : 1er juillet 1951, 1er janvier 1952, 1953, 1954, 1955, chaque bord des deux
++  côtés ; les nés depuis le 1er septembre 1961 y lisent encore soixante-deux ans'
++cas:
++- id: grille_age_legal_loi_de_2011_c01
++  enonce: 'Né le 1951-06-30, pension prenant effet le 2012-01-01 : le texte fixe l''âge d''ouverture
++    du droit à 60 ans, atteint le 2011-06-30 : le droit est ouvert à cette date. Fondement
++    relevé par la session indépendante : D. 161-2-1-9, LEGIARTI000025089933, 1° ; L. 161-17-2,
++    LEGIARTI000025014605 ; R. 351-2, LEGIARTI000024113000.'
++  carriere:
++    naissance: '1951-06-30'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2012-01
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 60.0
++    age_ouverture: 60.0
++    date_age_legal: 2011-06
++- id: grille_age_legal_loi_de_2011_c02
++  enonce: 'Né le 1951-07-01, pension prenant effet le 2012-01-01 : le texte fixe l''âge d''ouverture
++    du droit à 60 ans et 4 mois, atteint le 2011-11-01 : le droit est ouvert à cette date.
++    Fondement relevé par la session indépendante : D. 161-2-1-9, LEGIARTI000025089933, 2°
++    ; L. 161-17-2, LEGIARTI000025014605 ; R. 351-2, LEGIARTI000024113000.'
++  carriere:
++    naissance: '1951-07-01'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2012-01
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 60.333333
++    age_ouverture: 60.333333
++    date_age_legal: 2011-11
++- id: grille_age_legal_loi_de_2011_c03
++  enonce: 'Né le 1951-12-31, pension prenant effet le 2012-05-01 : le texte fixe l''âge d''ouverture
++    du droit à 60 ans et 4 mois, atteint le 2012-04-30 : le droit est ouvert à cette date.
++    Fondement relevé par la session indépendante : D. 161-2-1-9, LEGIARTI000025089933, 2°
++    ; L. 161-17-2, LEGIARTI000025014605 ; R. 351-2, LEGIARTI000024113000. Sa remarque : Quantième
++    31 inexistant dans le mois d''arrivée : retenu le dernier jour du mois (2012-04-30), l''autre
++    lecture étant le 1er du mois suivant ; aucun texte fourni ne tranche'
++  carriere:
++    naissance: '1951-12-31'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2012-05
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 60.333333
++    age_ouverture: 60.333333
++    date_age_legal: 2012-04
++- id: grille_age_legal_loi_de_2011_c04
++  enonce: 'Né le 1952-01-01, pension prenant effet le 2012-01-01 : le texte fixe l''âge d''ouverture
++    du droit à 60 ans et 9 mois, que l''assuré n''a pas à cette date. Fondement relevé par
++    la session indépendante : D. 161-2-1-9, LEGIARTI000025089933, 3° ; L. 161-17-2, LEGIARTI000025014605
++    ; R. 351-2, LEGIARTI000024113000.'
++  carriere:
++    naissance: '1952-01-01'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2012-01
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 60.75
++- id: grille_age_legal_loi_de_2011_c05
++  enonce: 'Né le 1952-01-01, pension prenant effet le 2012-11-01 : le texte fixe l''âge d''ouverture
++    du droit à 60 ans et 9 mois, atteint le 2012-10-01 : le droit est ouvert à cette date.
++    Fondement relevé par la session indépendante : D. 161-2-1-9, LEGIARTI000025089933, 3°
++    ; L. 161-17-2, LEGIARTI000025014605 ; R. 351-2, LEGIARTI000024113000.'
++  carriere:
++    naissance: '1952-01-01'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2012-11
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 60.75
++    age_ouverture: 60.75
++    date_age_legal: 2012-10
++- id: grille_age_legal_loi_de_2011_c06
++  enonce: 'Né le 1952-12-31, pension prenant effet le 2013-10-01 : le texte fixe l''âge d''ouverture
++    du droit à 60 ans et 9 mois, atteint le 2013-09-30 : le droit est ouvert à cette date.
++    Fondement relevé par la session indépendante : D. 161-2-1-9, LEGIARTI000025089933, 3°
++    ; L. 161-17-2, LEGIARTI000025014605 ; R. 351-2, LEGIARTI000024113000. Sa remarque : Quantième
++    31 inexistant dans le mois d''arrivée : retenu le dernier jour du mois (2013-09-30), l''autre
++    lecture étant le 1er du mois suivant ; aucun texte fourni ne tranche'
++  carriere:
++    naissance: '1952-12-31'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2013-10
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 60.75
++    age_ouverture: 60.75
++    date_age_legal: 2013-09
++- id: grille_age_legal_loi_de_2011_c07
++  enonce: 'Né le 1953-01-01, pension prenant effet le 2014-04-01 : le texte fixe l''âge d''ouverture
++    du droit à 61 ans et 2 mois, atteint le 2014-03-01 : le droit est ouvert à cette date.
++    Fondement relevé par la session indépendante : D. 161-2-1-9, LEGIARTI000025089933, 4°
++    ; L. 161-17-2, LEGIARTI000025014605 ; R. 351-2, LEGIARTI000024113000.'
++  carriere:
++    naissance: '1953-01-01'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2014-04
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 61.166667
++    age_ouverture: 61.166667
++    date_age_legal: 2014-03
++- id: grille_age_legal_loi_de_2011_c08
++  enonce: 'Né le 1953-12-31, pension prenant effet le 2015-03-01 : le texte fixe l''âge d''ouverture
++    du droit à 61 ans et 2 mois, atteint le 2015-02-28 : le droit est ouvert à cette date.
++    Fondement relevé par la session indépendante : D. 161-2-1-9, LEGIARTI000025089933, 4°
++    ; L. 161-17-2, LEGIARTI000025014605 ; R. 351-2, LEGIARTI000024113000. Sa remarque : Quantième
++    31 inexistant dans le mois d''arrivée : retenu le dernier jour du mois (2015-02-28), l''autre
++    lecture étant le 1er du mois suivant ; aucun texte fourni ne tranche'
++  carriere:
++    naissance: '1953-12-31'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2015-03
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 61.166667
++    age_ouverture: 61.166667
++    date_age_legal: 2015-02
++- id: grille_age_legal_loi_de_2011_c09
++  enonce: 'Né le 1954-01-01, pension prenant effet le 2015-09-01 : le texte fixe l''âge d''ouverture
++    du droit à 61 ans et 7 mois, atteint le 2015-08-01 : le droit est ouvert à cette date.
++    Fondement relevé par la session indépendante : D. 161-2-1-9, LEGIARTI000025089933, 5°
++    ; L. 161-17-2, LEGIARTI000025014605 ; R. 351-2, LEGIARTI000024113000.'
++  carriere:
++    naissance: '1954-01-01'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2015-09
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 61.583333
++    age_ouverture: 61.583333
++    date_age_legal: 2015-08
++- id: grille_age_legal_loi_de_2011_c10
++  enonce: 'Né le 1954-12-31, pension prenant effet le 2016-08-01 : le texte fixe l''âge d''ouverture
++    du droit à 61 ans et 7 mois, atteint le 2016-07-31 : le droit est ouvert à cette date.
++    Fondement relevé par la session indépendante : D. 161-2-1-9, LEGIARTI000025089933, 5°
++    ; L. 161-17-2, LEGIARTI000025014605 ; R. 351-2, LEGIARTI000024113000.'
++  carriere:
++    naissance: '1954-12-31'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2016-08
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 61.583333
++    age_ouverture: 61.583333
++    date_age_legal: 2016-07
++- id: grille_age_legal_loi_de_2011_c11
++  enonce: 'Né le 1955-01-01, pension prenant effet le 2017-02-01 : le texte fixe l''âge d''ouverture
++    du droit à 62 ans, atteint le 2017-01-01 : le droit est ouvert à cette date. Fondement
++    relevé par la session indépendante : D. 161-2-1-9, LEGIARTI000025089933, 6° ; L. 161-17-2,
++    LEGIARTI000025014605 ; R. 351-2, LEGIARTI000024113000.'
++  carriere:
++    naissance: '1955-01-01'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2017-02
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 62.0
++    age_ouverture: 62.0
++    date_age_legal: 2017-01
++- id: grille_age_legal_loi_de_2011_c12
++  enonce: 'Né le 1958-08-31, pension prenant effet le 2020-09-01 : le texte fixe l''âge d''ouverture
++    du droit à 62 ans, atteint le 2020-08-31 : le droit est ouvert à cette date. Fondement
++    relevé par la session indépendante : D. 161-2-1-9, LEGIARTI000025089933, 6° ; L. 161-17-2,
++    LEGIARTI000025014605 ; R. 351-2, LEGIARTI000024113000.'
++  carriere:
++    naissance: '1958-08-31'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2020-09
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 62.0
++    age_ouverture: 62.0
++    date_age_legal: 2020-08
++- id: grille_age_legal_loi_de_2011_c13
++  enonce: 'Né le 1960-03-10, pension prenant effet le 2022-04-01 : le texte fixe l''âge d''ouverture
++    du droit à 62 ans, atteint le 2022-03-10 : le droit est ouvert à cette date. Fondement
++    relevé par la session indépendante : D. 161-2-1-9, LEGIARTI000025089933, 6° ; L. 161-17-2,
++    LEGIARTI000025014605 ; R. 351-2, LEGIARTI000024113000.'
++  carriere:
++    naissance: '1960-03-10'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2022-04
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 62.0
++    age_ouverture: 62.0
++    date_age_legal: 2022-03
++- id: grille_age_legal_loi_de_2011_c14
++  enonce: 'Né le 1961-08-31, pension prenant effet le 2023-08-01 : le texte fixe l''âge d''ouverture
++    du droit à 62 ans, que l''assuré n''a pas à cette date. Fondement relevé par la session
++    indépendante : D. 161-2-1-9, LEGIARTI000025089933, 6° ; L. 161-17-2, LEGIARTI000025014605
++    ; R. 351-2, LEGIARTI000024113000.'
++  carriere:
++    naissance: '1961-08-31'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2023-08
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 62.0
++- id: grille_age_legal_loi_de_2011_c15
++  enonce: 'Né le 1961-09-01, pension prenant effet le 2023-08-01 : le texte fixe l''âge d''ouverture
++    du droit à 62 ans, que l''assuré n''a pas à cette date. Fondement relevé par la session
++    indépendante : D. 161-2-1-9, LEGIARTI000025089933, 6° ; L. 161-17-2, LEGIARTI000025014605
++    ; R. 351-2, LEGIARTI000024113000.'
++  carriere:
++    naissance: '1961-09-01'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2023-08
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 62.0
++- id: grille_age_legal_loi_de_2011_c16
++  enonce: 'Né le 1968-02-02, pension prenant effet le 2023-08-01 : le texte fixe l''âge d''ouverture
++    du droit à 62 ans, que l''assuré n''a pas à cette date. Fondement relevé par la session
++    indépendante : D. 161-2-1-9, LEGIARTI000025089933, 6° ; L. 161-17-2, LEGIARTI000025014605
++    ; R. 351-2, LEGIARTI000024113000.'
++  carriere:
++    naissance: '1968-02-02'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2023-08
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 62.0
++- id: grille_age_legal_loi_de_2011_s06
++  enonce: 'Né le 1955-12-31, pension prenant effet le 2012-01-01 : le texte fixe l''âge d''ouverture
++    du droit à 62 ans, que l''assuré n''a pas à cette date. Fondement relevé par la session
++    indépendante : proposé par la session indépendante dans son rapport, point 4.'
++  carriere:
++    naissance: '1955-12-31'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2012-01
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 62.0
+diff --git a/data/reference/preuves/grille_age_legal_loi_de_2023.yaml b/data/reference/preuves/grille_age_legal_loi_de_2023.yaml
+new file mode 100644
+index 0000000..b0b3eed
+--- /dev/null
++++ b/data/reference/preuves/grille_age_legal_loi_de_2023.yaml
+@@ -0,0 +1,438 @@
++schema_version: 1
++id: grille_age_legal_loi_de_2023
++sorte: grille_independante
++etage: regle
++parties:
++- fiche: age_legal_par_generation
++  version: loi_de_2023
++source:
++  auteur: session Claude indépendante, lancée le 20 novembre 2026 sans accès au dépôt
++  reference: 'L. 161-17-2 de la loi du 14 avril 2023 et D. 161-2-1-9 du 3 juin 2023 : trois
++    mois par génération ; rédactions tirées de l''index LEGI à jour au 16 novembre 2026'
++  etabli_le: '2026-11-20'
++independance: Les valeurs ont été posées par une session qui n'a reçu que dix rédactions de
++  R. 351-2, L. 161-17-2 et D. 161-2-1-9 tirées de LEGI et la liste des cas, naissance et date
++  d'effet ; elle déclare n'avoir ouvert ni le dépôt ni le web. Les cas ont été choisis par
++  la session qui connaît le code, la session indépendante en a proposé onze de plus.
++seuils:
++- 'date d''effet : du 1er septembre 2023 au 1er août 2026, la rédaction du 30 décembre 2025
++  ne valant pas avant le 1er septembre 2026'
++- 'naissance : 1er septembre 1961, 1er janvier 1962, 1963, 1964, 1965, 1966, 1967, 1968, et
++  les générations d''avant 1955 que le décret reprend'
++cas:
++- id: grille_age_legal_loi_de_2023_d01
++  enonce: 'Né le 1961-08-31, pension prenant effet le 2023-09-01 : le texte fixe l''âge d''ouverture
++    du droit à 62 ans, atteint le 2023-08-31 : le droit est ouvert à cette date. Fondement
++    relevé par la session indépendante : D. 161-2-1-9, LEGIARTI000047634502, 6° ; L. 161-17-2,
++    LEGIARTI000047452768.'
++  carriere:
++    naissance: '1961-08-31'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2023-09
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 62.0
++    age_ouverture: 62.0
++    date_age_legal: 2023-08
++- id: grille_age_legal_loi_de_2023_d02
++  enonce: 'Né le 1961-09-01, pension prenant effet le 2023-12-01 : le texte fixe l''âge d''ouverture
++    du droit à 62 ans et 3 mois, atteint le 2023-12-01 : le droit est ouvert à cette date.
++    Fondement relevé par la session indépendante : D. 161-2-1-9, LEGIARTI000047634502, 7°
++    ; L. 161-17-2, LEGIARTI000047452768.'
++  carriere:
++    naissance: '1961-09-01'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2023-12
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 62.25
++    age_ouverture: 62.25
++    date_age_legal: 2023-12
++- id: grille_age_legal_loi_de_2023_d03
++  enonce: 'Né le 1961-12-31, pension prenant effet le 2024-04-01 : le texte fixe l''âge d''ouverture
++    du droit à 62 ans et 3 mois, atteint le 2024-03-31 : le droit est ouvert à cette date.
++    Fondement relevé par la session indépendante : D. 161-2-1-9, LEGIARTI000047634502, 7°
++    ; L. 161-17-2, LEGIARTI000047452768.'
++  carriere:
++    naissance: '1961-12-31'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2024-04
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 62.25
++    age_ouverture: 62.25
++    date_age_legal: 2024-03
++- id: grille_age_legal_loi_de_2023_d04
++  enonce: 'Né le 1962-01-01, pension prenant effet le 2024-08-01 : le texte fixe l''âge d''ouverture
++    du droit à 62 ans et 6 mois, atteint le 2024-07-01 : le droit est ouvert à cette date.
++    Fondement relevé par la session indépendante : D. 161-2-1-9, LEGIARTI000047634502, 8°
++    ; L. 161-17-2, LEGIARTI000047452768.'
++  carriere:
++    naissance: '1962-01-01'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2024-08
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 62.5
++    age_ouverture: 62.5
++    date_age_legal: 2024-07
++- id: grille_age_legal_loi_de_2023_d05
++  enonce: 'Né le 1962-08-31, pension prenant effet le 2025-03-01 : le texte fixe l''âge d''ouverture
++    du droit à 62 ans et 6 mois, atteint le 2025-02-28 : le droit est ouvert à cette date.
++    Fondement relevé par la session indépendante : D. 161-2-1-9, LEGIARTI000047634502, 8°
++    ; L. 161-17-2, LEGIARTI000051289659. Sa remarque : Quantième 31 inexistant dans le mois
++    d''arrivée : retenu le dernier jour du mois (2025-02-28), l''autre lecture étant le 1er
++    du mois suivant ; aucun texte fourni ne tranche'
++  carriere:
++    naissance: '1962-08-31'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2025-03
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 62.5
++    age_ouverture: 62.5
++    date_age_legal: 2025-02
++- id: grille_age_legal_loi_de_2023_d06
++  enonce: 'Né le 1962-12-31, pension prenant effet le 2025-07-01 : le texte fixe l''âge d''ouverture
++    du droit à 62 ans et 6 mois, atteint le 2025-06-30 : le droit est ouvert à cette date.
++    Fondement relevé par la session indépendante : D. 161-2-1-9, LEGIARTI000047634502, 8°
++    ; L. 161-17-2, LEGIARTI000051289659. Sa remarque : Quantième 31 inexistant dans le mois
++    d''arrivée : retenu le dernier jour du mois (2025-06-30), l''autre lecture étant le 1er
++    du mois suivant ; aucun texte fourni ne tranche'
++  carriere:
++    naissance: '1962-12-31'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2025-07
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 62.5
++    age_ouverture: 62.5
++    date_age_legal: 2025-06
++- id: grille_age_legal_loi_de_2023_d07
++  enonce: 'Né le 1963-01-01, pension prenant effet le 2025-11-01 : le texte fixe l''âge d''ouverture
++    du droit à 62 ans et 9 mois, atteint le 2025-10-01 : le droit est ouvert à cette date.
++    Fondement relevé par la session indépendante : D. 161-2-1-9, LEGIARTI000047634502, 9°
++    ; L. 161-17-2, LEGIARTI000051289659.'
++  carriere:
++    naissance: '1963-01-01'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2025-11
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 62.75
++    age_ouverture: 62.75
++    date_age_legal: 2025-10
++- id: grille_age_legal_loi_de_2023_d08
++  enonce: 'Né le 1963-11-30, pension prenant effet le 2026-08-01 : le texte fixe l''âge d''ouverture
++    du droit à 62 ans et 9 mois, que l''assuré n''a pas à cette date. Fondement relevé par
++    la session indépendante : D. 161-2-1-9, LEGIARTI000047634502, 9° ; L. 161-17-2, LEGIARTI000051289659.'
++  carriere:
++    naissance: '1963-11-30'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-08
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 62.75
++- id: grille_age_legal_loi_de_2023_d09
++  enonce: 'Né le 1963-12-31, pension prenant effet le 2026-08-01 : le texte fixe l''âge d''ouverture
++    du droit à 62 ans et 9 mois, que l''assuré n''a pas à cette date. Fondement relevé par
++    la session indépendante : D. 161-2-1-9, LEGIARTI000047634502, 9° ; L. 161-17-2, LEGIARTI000051289659.
++    Sa remarque : Quantième 31 inexistant dans le mois d''arrivée : retenu le dernier jour
++    du mois (2026-09-30), l''autre lecture étant le 1er du mois suivant ; aucun texte fourni
++    ne tranche'
++  carriere:
++    naissance: '1963-12-31'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-08
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 62.75
++- id: grille_age_legal_loi_de_2023_d10
++  enonce: 'Né le 1964-01-01, pension prenant effet le 2026-08-01 : le texte fixe l''âge d''ouverture
++    du droit à 63 ans, que l''assuré n''a pas à cette date. Fondement relevé par la session
++    indépendante : D. 161-2-1-9, LEGIARTI000047634502, 10° ; L. 161-17-2, LEGIARTI000051289659.
++    Sa remarque : La rédaction LEGIARTI000053280889, en vigueur depuis le 31/12/2025, ne s''applique
++    qu''aux pensions prenant effet à compter du 1er septembre 2026 : rédaction antérieure
++    maintenue par déduction, R. 351-2 postérieur au 01/09/2023 non fourni'
++  carriere:
++    naissance: '1964-01-01'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-08
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 63.0
++- id: grille_age_legal_loi_de_2023_d11
++  enonce: 'Né le 1964-03-20, pension prenant effet le 2026-01-01 : le texte fixe l''âge d''ouverture
++    du droit à 63 ans, que l''assuré n''a pas à cette date. Fondement relevé par la session
++    indépendante : D. 161-2-1-9, LEGIARTI000047634502, 10° ; L. 161-17-2, LEGIARTI000051289659.
++    Sa remarque : La rédaction LEGIARTI000053280889, en vigueur depuis le 31/12/2025, ne s''applique
++    qu''aux pensions prenant effet à compter du 1er septembre 2026 : rédaction antérieure
++    maintenue par déduction, R. 351-2 postérieur au 01/09/2023 non fourni'
++  carriere:
++    naissance: '1964-03-20'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-01
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 63.0
++- id: grille_age_legal_loi_de_2023_d12
++  enonce: 'Né le 1964-12-31, pension prenant effet le 2025-03-01 : le texte fixe l''âge d''ouverture
++    du droit à 63 ans, que l''assuré n''a pas à cette date. Fondement relevé par la session
++    indépendante : D. 161-2-1-9, LEGIARTI000047634502, 10° ; L. 161-17-2, LEGIARTI000051289659.'
++  carriere:
++    naissance: '1964-12-31'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2025-03
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 63.0
++- id: grille_age_legal_loi_de_2023_d13
++  enonce: 'Né le 1965-01-01, pension prenant effet le 2026-08-01 : le texte fixe l''âge d''ouverture
++    du droit à 63 ans et 3 mois, que l''assuré n''a pas à cette date. Fondement relevé par
++    la session indépendante : D. 161-2-1-9, LEGIARTI000047634502, 11° ; L. 161-17-2, LEGIARTI000051289659.
++    Sa remarque : La rédaction LEGIARTI000053280889, en vigueur depuis le 31/12/2025, ne s''applique
++    qu''aux pensions prenant effet à compter du 1er septembre 2026 : rédaction antérieure
++    maintenue par déduction, R. 351-2 postérieur au 01/09/2023 non fourni'
++  carriere:
++    naissance: '1965-01-01'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-08
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 63.25
++- id: grille_age_legal_loi_de_2023_d14
++  enonce: 'Né le 1965-03-31, pension prenant effet le 2025-06-01 : le texte fixe l''âge d''ouverture
++    du droit à 63 ans et 3 mois, que l''assuré n''a pas à cette date. Fondement relevé par
++    la session indépendante : D. 161-2-1-9, LEGIARTI000047634502, 11° ; L. 161-17-2, LEGIARTI000051289659.
++    Sa remarque : Quantième 31 inexistant dans le mois d''arrivée : retenu le dernier jour
++    du mois (2028-06-30), l''autre lecture étant le 1er du mois suivant ; aucun texte fourni
++    ne tranche'
++  carriere:
++    naissance: '1965-03-31'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2025-06
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 63.25
++- id: grille_age_legal_loi_de_2023_d15
++  enonce: 'Né le 1965-04-01, pension prenant effet le 2025-06-01 : le texte fixe l''âge d''ouverture
++    du droit à 63 ans et 3 mois, que l''assuré n''a pas à cette date. Fondement relevé par
++    la session indépendante : D. 161-2-1-9, LEGIARTI000047634502, 11° ; L. 161-17-2, LEGIARTI000051289659.'
++  carriere:
++    naissance: '1965-04-01'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2025-06
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 63.25
++- id: grille_age_legal_loi_de_2023_d16
++  enonce: 'Né le 1966-06-15, pension prenant effet le 2026-02-01 : le texte fixe l''âge d''ouverture
++    du droit à 63 ans et 6 mois, que l''assuré n''a pas à cette date. Fondement relevé par
++    la session indépendante : D. 161-2-1-9, LEGIARTI000047634502, 12° ; L. 161-17-2, LEGIARTI000051289659.
++    Sa remarque : La rédaction LEGIARTI000053280889, en vigueur depuis le 31/12/2025, ne s''applique
++    qu''aux pensions prenant effet à compter du 1er septembre 2026 : rédaction antérieure
++    maintenue par déduction, R. 351-2 postérieur au 01/09/2023 non fourni'
++  carriere:
++    naissance: '1966-06-15'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-02
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 63.5
++- id: grille_age_legal_loi_de_2023_d17
++  enonce: 'Né le 1967-06-15, pension prenant effet le 2024-01-01 : le texte fixe l''âge d''ouverture
++    du droit à 63 ans et 9 mois, que l''assuré n''a pas à cette date. Fondement relevé par
++    la session indépendante : D. 161-2-1-9, LEGIARTI000047634502, 13° ; L. 161-17-2, LEGIARTI000047452768.'
++  carriere:
++    naissance: '1967-06-15'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2024-01
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 63.75
++- id: grille_age_legal_loi_de_2023_d18
++  enonce: 'Né le 1967-12-31, pension prenant effet le 2026-08-01 : le texte fixe l''âge d''ouverture
++    du droit à 63 ans et 9 mois, que l''assuré n''a pas à cette date. Fondement relevé par
++    la session indépendante : D. 161-2-1-9, LEGIARTI000047634502, 13° ; L. 161-17-2, LEGIARTI000051289659.
++    Sa remarque : La rédaction LEGIARTI000053280889, en vigueur depuis le 31/12/2025, ne s''applique
++    qu''aux pensions prenant effet à compter du 1er septembre 2026 : rédaction antérieure
++    maintenue par déduction, R. 351-2 postérieur au 01/09/2023 non fourni | Quantième 31 inexistant
++    dans le mois d''arrivée : retenu le dernier jour du mois (2031-09-30), l''autre lecture
++    étant le 1er du mois suivant ; aucun texte fourni ne tranche'
++  carriere:
++    naissance: '1967-12-31'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-08
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 63.75
++- id: grille_age_legal_loi_de_2023_d19
++  enonce: 'Né le 1968-01-01, pension prenant effet le 2026-08-01 : le texte fixe l''âge d''ouverture
++    du droit à 64 ans, que l''assuré n''a pas à cette date. Fondement relevé par la session
++    indépendante : D. 161-2-1-9, LEGIARTI000047634502, 14° ; L. 161-17-2, LEGIARTI000051289659.
++    Sa remarque : La rédaction LEGIARTI000053280889, en vigueur depuis le 31/12/2025, ne s''applique
++    qu''aux pensions prenant effet à compter du 1er septembre 2026 : rédaction antérieure
++    maintenue par déduction, R. 351-2 postérieur au 01/09/2023 non fourni'
++  carriere:
++    naissance: '1968-01-01'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-08
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 64.0
++- id: grille_age_legal_loi_de_2023_d20
++  enonce: 'Né le 1975-10-10, pension prenant effet le 2023-09-01 : le texte fixe l''âge d''ouverture
++    du droit à 64 ans, que l''assuré n''a pas à cette date. Fondement relevé par la session
++    indépendante : D. 161-2-1-9, LEGIARTI000047634502, 14° ; L. 161-17-2, LEGIARTI000047452768.'
++  carriere:
++    naissance: '1975-10-10'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2023-09
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 64.0
++- id: grille_age_legal_loi_de_2023_d21
++  enonce: 'Né le 1951-07-15, pension prenant effet le 2023-10-01 : le texte fixe l''âge d''ouverture
++    du droit à 60 ans et 4 mois, atteint le 2011-11-15 : le droit est ouvert à cette date.
++    Fondement relevé par la session indépendante : D. 161-2-1-9, LEGIARTI000047634502, 2°
++    ; L. 161-17-2, LEGIARTI000047452768.'
++  carriere:
++    naissance: '1951-07-15'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2023-10
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 60.333333
++    age_ouverture: 60.333333
++    date_age_legal: 2011-11
++- id: grille_age_legal_loi_de_2023_d22
++  enonce: 'Né le 1953-04-04, pension prenant effet le 2024-01-01 : le texte fixe l''âge d''ouverture
++    du droit à 61 ans et 2 mois, atteint le 2014-06-04 : le droit est ouvert à cette date.
++    Fondement relevé par la session indépendante : D. 161-2-1-9, LEGIARTI000047634502, 4°
++    ; L. 161-17-2, LEGIARTI000047452768.'
++  carriere:
++    naissance: '1953-04-04'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2024-01
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 61.166667
++    age_ouverture: 61.166667
++    date_age_legal: 2014-06
++- id: grille_age_legal_loi_de_2023_d23
++  enonce: 'Né le 1950-02-02, pension prenant effet le 2025-01-01 : le texte fixe l''âge d''ouverture
++    du droit à 60 ans, atteint le 2010-02-02 : le droit est ouvert à cette date. Fondement
++    relevé par la session indépendante : D. 161-2-1-9, LEGIARTI000047634502, 1° ; L. 161-17-2,
++    LEGIARTI000047452768.'
++  carriere:
++    naissance: '1950-02-02'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2025-01
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 60.0
++    age_ouverture: 60.0
++    date_age_legal: 2010-02
++- id: grille_age_legal_loi_de_2023_d24
++  enonce: 'Né le 1955-01-01, pension prenant effet le 2024-06-01 : le texte fixe l''âge d''ouverture
++    du droit à 62 ans, atteint le 2017-01-01 : le droit est ouvert à cette date. Fondement
++    relevé par la session indépendante : D. 161-2-1-9, LEGIARTI000047634502, 6° ; L. 161-17-2,
++    LEGIARTI000047452768.'
++  carriere:
++    naissance: '1955-01-01'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2024-06
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 62.0
++    age_ouverture: 62.0
++    date_age_legal: 2017-01
++- id: grille_age_legal_loi_de_2023_s07
++  enonce: 'Né le 1961-09-01, pension prenant effet le 2023-09-01 : le texte fixe l''âge d''ouverture
++    du droit à 62 ans et 3 mois, que l''assuré n''a pas à cette date. Fondement relevé par
++    la session indépendante : proposé par la session indépendante dans son rapport, point
++    4.'
++  carriere:
++    naissance: '1961-09-01'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2023-09
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 62.25
++- id: grille_age_legal_loi_de_2023_s08
++  enonce: 'Né le 1965-12-31, pension prenant effet le 2026-08-01 : le texte fixe l''âge d''ouverture
++    du droit à 63 ans et 3 mois, que l''assuré n''a pas à cette date. Fondement relevé par
++    la session indépendante : proposé par la session indépendante dans son rapport, point
++    4.'
++  carriere:
++    naissance: '1965-12-31'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-08
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 63.25
++- id: grille_age_legal_loi_de_2023_s09
++  enonce: 'Né le 1966-01-01, pension prenant effet le 2026-08-01 : le texte fixe l''âge d''ouverture
++    du droit à 63 ans et 6 mois, que l''assuré n''a pas à cette date. Fondement relevé par
++    la session indépendante : proposé par la session indépendante dans son rapport, point
++    4.'
++  carriere:
++    naissance: '1966-01-01'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-08
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 63.5
++- id: grille_age_legal_loi_de_2023_s10
++  enonce: 'Né le 1966-12-31, pension prenant effet le 2026-08-01 : le texte fixe l''âge d''ouverture
++    du droit à 63 ans et 6 mois, que l''assuré n''a pas à cette date. Fondement relevé par
++    la session indépendante : proposé par la session indépendante dans son rapport, point
++    4.'
++  carriere:
++    naissance: '1966-12-31'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-08
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 63.5
++- id: grille_age_legal_loi_de_2023_s11
++  enonce: 'Né le 1967-01-01, pension prenant effet le 2026-08-01 : le texte fixe l''âge d''ouverture
++    du droit à 63 ans et 9 mois, que l''assuré n''a pas à cette date. Fondement relevé par
++    la session indépendante : proposé par la session indépendante dans son rapport, point
++    4.'
++  carriere:
++    naissance: '1967-01-01'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-08
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 63.75
+diff --git a/data/reference/preuves/grille_age_legal_soixante_ans.yaml b/data/reference/preuves/grille_age_legal_soixante_ans.yaml
+new file mode 100644
+index 0000000..9d96a11
+--- /dev/null
++++ b/data/reference/preuves/grille_age_legal_soixante_ans.yaml
+@@ -0,0 +1,123 @@
++schema_version: 1
++id: grille_age_legal_soixante_ans
++sorte: grille_independante
++etage: regle
++parties:
++- fiche: age_legal_par_generation
++  version: soixante_ans
++source:
++  auteur: session Claude indépendante, lancée le 20 novembre 2026 sans accès au dépôt
++  reference: 'R. 351-2 du 21 décembre 1985 : soixante ans, quelle que soit la génération,
++    jusqu''aux pensions prenant effet le 1er juin 2011 ; rédactions tirées de l''index LEGI
++    à jour au 16 novembre 2026'
++  etabli_le: '2026-11-20'
++independance: Les valeurs ont été posées par une session qui n'a reçu que dix rédactions de
++  R. 351-2, L. 161-17-2 et D. 161-2-1-9 tirées de LEGI et la liste des cas, naissance et date
++  d'effet ; elle déclare n'avoir ouvert ni le dépôt ni le web. Les cas ont été choisis par
++  la session qui connaît le code, la session indépendante en a proposé onze de plus.
++seuils:
++- 'date d''effet : le 1er juillet 2011, première pension de L. 161-17-2'
++- 'aucun seuil de génération : soixante ans pour tous, y compris les nés après le 1er juillet
++  1951'
++cas:
++- id: grille_age_legal_soixante_ans_a01
++  enonce: 'Né le 1926-01-15, pension prenant effet le 1986-02-01 : le texte fixe l''âge d''ouverture
++    du droit à 60 ans, atteint le 1986-01-15 : le droit est ouvert à cette date. Fondement
++    relevé par la session indépendante : R. 351-2, LEGIARTI000006749340, phrase 1 (L. 161-17-2
++    inapplicable avant le 1er juillet 2011 : loi 2010-1330 art. 118 II).'
++  carriere:
++    naissance: '1926-01-15'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 1986-02
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 60.0
++    age_ouverture: 60.0
++    date_age_legal: 1986-01
++- id: grille_age_legal_soixante_ans_a02
++  enonce: 'Né le 1930-03-10, pension prenant effet le 1990-04-01 : le texte fixe l''âge d''ouverture
++    du droit à 60 ans, atteint le 1990-03-10 : le droit est ouvert à cette date. Fondement
++    relevé par la session indépendante : R. 351-2, LEGIARTI000006749340, phrase 1 (L. 161-17-2
++    inapplicable avant le 1er juillet 2011 : loi 2010-1330 art. 118 II).'
++  carriere:
++    naissance: '1930-03-10'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 1990-04
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 60.0
++    age_ouverture: 60.0
++    date_age_legal: 1990-03
++- id: grille_age_legal_soixante_ans_a03
++  enonce: 'Né le 1940-07-31, pension prenant effet le 2000-08-01 : le texte fixe l''âge d''ouverture
++    du droit à 60 ans, atteint le 2000-07-31 : le droit est ouvert à cette date. Fondement
++    relevé par la session indépendante : R. 351-2, LEGIARTI000006749340, phrase 1 (L. 161-17-2
++    inapplicable avant le 1er juillet 2011 : loi 2010-1330 art. 118 II).'
++  carriere:
++    naissance: '1940-07-31'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2000-08
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 60.0
++    age_ouverture: 60.0
++    date_age_legal: 2000-07
++- id: grille_age_legal_soixante_ans_a04
++  enonce: 'Né le 1950-12-05, pension prenant effet le 2011-06-01 : le texte fixe l''âge d''ouverture
++    du droit à 60 ans, atteint le 2010-12-05 : le droit est ouvert à cette date. Fondement
++    relevé par la session indépendante : R. 351-2, LEGIARTI000006749340, phrase 1 (L. 161-17-2
++    inapplicable avant le 1er juillet 2011 : loi 2010-1330 art. 118 II).'
++  carriere:
++    naissance: '1950-12-05'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2011-06
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 60.0
++    age_ouverture: 60.0
++    date_age_legal: 2010-12
++- id: grille_age_legal_soixante_ans_a05
++  enonce: 'Né le 1951-01-20, pension prenant effet le 2011-02-01 : le texte fixe l''âge d''ouverture
++    du droit à 60 ans, atteint le 2011-01-20 : le droit est ouvert à cette date. Fondement
++    relevé par la session indépendante : R. 351-2, LEGIARTI000006749340, phrase 1 (L. 161-17-2
++    inapplicable avant le 1er juillet 2011 : loi 2010-1330 art. 118 II).'
++  carriere:
++    naissance: '1951-01-20'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2011-02
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 60.0
++    age_ouverture: 60.0
++    date_age_legal: 2011-01
++- id: grille_age_legal_soixante_ans_a06
++  enonce: 'Né le 1953-05-05, pension prenant effet le 2011-06-01 : le texte fixe l''âge d''ouverture
++    du droit à 60 ans, que l''assuré n''a pas à cette date. Fondement relevé par la session
++    indépendante : R. 351-2, LEGIARTI000006749340, phrase 1 (L. 161-17-2 inapplicable avant
++    le 1er juillet 2011 : loi 2010-1330 art. 118 II).'
++  carriere:
++    naissance: '1953-05-05'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2011-06
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 60.0
++- id: grille_age_legal_soixante_ans_a07
++  enonce: 'Né le 1951-08-10, pension prenant effet le 2011-06-01 : le texte fixe l''âge d''ouverture
++    du droit à 60 ans, que l''assuré n''a pas à cette date. Fondement relevé par la session
++    indépendante : R. 351-2, LEGIARTI000006749340, phrase 1 (L. 161-17-2 inapplicable avant
++    le 1er juillet 2011 : loi 2010-1330 art. 118 II).'
++  carriere:
++    naissance: '1951-08-10'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2011-06
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 60.0
+diff --git a/data/reference/preuves/grille_age_legal_suspension_de_2025.yaml b/data/reference/preuves/grille_age_legal_suspension_de_2025.yaml
+new file mode 100644
+index 0000000..9ab2bf3
+--- /dev/null
++++ b/data/reference/preuves/grille_age_legal_suspension_de_2025.yaml
+@@ -0,0 +1,494 @@
++schema_version: 1
++id: grille_age_legal_suspension_de_2025
++sorte: grille_independante
++etage: regle
++parties:
++- fiche: age_legal_par_generation
++  version: suspension_de_2025
++source:
++  auteur: session Claude indépendante, lancée le 20 novembre 2026 sans accès au dépôt
++  reference: L. 161-17-2 de la loi du 30 décembre 2025, qui l'emporte sur D. 161-2-1-9 resté
++    à sa rédaction de 2023 ; rédactions tirées de l'index LEGI à jour au 16 novembre 2026
++  etabli_le: '2026-11-20'
++independance: Les valeurs ont été posées par une session qui n'a reçu que dix rédactions de
++  R. 351-2, L. 161-17-2 et D. 161-2-1-9 tirées de LEGI et la liste des cas, naissance et date
++  d'effet ; elle déclare n'avoir ouvert ni le dépôt ni le web. Les cas ont été choisis par
++  la session qui connaît le code, la session indépendante en a proposé onze de plus.
++seuils:
++- 'date d''effet : depuis le 1er septembre 2026'
++- 'naissance : 1er septembre 1961, 1er janvier 1962, 1er janvier 1963, 1er avril 1965, 1er
++  janvier 1966, 1967, 1968, 1969, et les nés avant le 1er septembre 1961 renvoyés à la rédaction
++  antérieure'
++cas:
++- id: grille_age_legal_suspension_de_2025_e01
++  enonce: 'Né le 1961-08-31, pension prenant effet le 2026-09-01 : le texte fixe l''âge d''ouverture
++    du droit à 62 ans, atteint le 2023-08-31 : le droit est ouvert à cette date. Fondement
++    relevé par la session indépendante : L. 161-17-2, LEGIARTI000053280889, dernier alinéa
++    (renvoi à la rédaction antérieure LEGIARTI000051289659) ; D. 161-2-1-9, LEGIARTI000047634502,
++    6°.'
++  carriere:
++    naissance: '1961-08-31'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-09
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 62.0
++    age_ouverture: 62.0
++    date_age_legal: 2023-08
++- id: grille_age_legal_suspension_de_2025_e02
++  enonce: 'Né le 1961-09-01, pension prenant effet le 2026-09-01 : le texte fixe l''âge d''ouverture
++    du droit à 62 ans et 3 mois, atteint le 2023-12-01 : le droit est ouvert à cette date.
++    Fondement relevé par la session indépendante : L. 161-17-2, LEGIARTI000053280889, 1°.'
++  carriere:
++    naissance: '1961-09-01'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-09
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 62.25
++    age_ouverture: 62.25
++    date_age_legal: 2023-12
++- id: grille_age_legal_suspension_de_2025_e03
++  enonce: 'Né le 1961-12-31, pension prenant effet le 2027-01-01 : le texte fixe l''âge d''ouverture
++    du droit à 62 ans et 3 mois, atteint le 2024-03-31 : le droit est ouvert à cette date.
++    Fondement relevé par la session indépendante : L. 161-17-2, LEGIARTI000053280889, 1°.'
++  carriere:
++    naissance: '1961-12-31'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2027-01
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 62.25
++    age_ouverture: 62.25
++    date_age_legal: 2024-03
++- id: grille_age_legal_suspension_de_2025_e04
++  enonce: 'Né le 1962-01-01, pension prenant effet le 2026-09-01 : le texte fixe l''âge d''ouverture
++    du droit à 62 ans et 6 mois, atteint le 2024-07-01 : le droit est ouvert à cette date.
++    Fondement relevé par la session indépendante : L. 161-17-2, LEGIARTI000053280889, 2°.'
++  carriere:
++    naissance: '1962-01-01'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-09
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 62.5
++    age_ouverture: 62.5
++    date_age_legal: 2024-07
++- id: grille_age_legal_suspension_de_2025_e05
++  enonce: 'Né le 1962-12-31, pension prenant effet le 2026-10-01 : le texte fixe l''âge d''ouverture
++    du droit à 62 ans et 6 mois, atteint le 2025-06-30 : le droit est ouvert à cette date.
++    Fondement relevé par la session indépendante : L. 161-17-2, LEGIARTI000053280889, 2°.
++    Sa remarque : Quantième 31 inexistant dans le mois d''arrivée : retenu le dernier jour
++    du mois (2025-06-30), l''autre lecture étant le 1er du mois suivant ; aucun texte fourni
++    ne tranche'
++  carriere:
++    naissance: '1962-12-31'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-10
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 62.5
++    age_ouverture: 62.5
++    date_age_legal: 2025-06
++- id: grille_age_legal_suspension_de_2025_e06
++  enonce: 'Né le 1963-01-01, pension prenant effet le 2026-09-01 : le texte fixe l''âge d''ouverture
++    du droit à 62 ans et 9 mois, atteint le 2025-10-01 : le droit est ouvert à cette date.
++    Fondement relevé par la session indépendante : L. 161-17-2, LEGIARTI000053280889, 3°.'
++  carriere:
++    naissance: '1963-01-01'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-09
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 62.75
++    age_ouverture: 62.75
++    date_age_legal: 2025-10
++- id: grille_age_legal_suspension_de_2025_e07
++  enonce: 'Né le 1963-12-31, pension prenant effet le 2026-10-01 : le texte fixe l''âge d''ouverture
++    du droit à 62 ans et 9 mois, atteint le 2026-09-30 : le droit est ouvert à cette date.
++    Fondement relevé par la session indépendante : L. 161-17-2, LEGIARTI000053280889, 3°.
++    Sa remarque : Quantième 31 inexistant dans le mois d''arrivée : retenu le dernier jour
++    du mois (2026-09-30), l''autre lecture étant le 1er du mois suivant ; aucun texte fourni
++    ne tranche'
++  carriere:
++    naissance: '1963-12-31'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-10
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 62.75
++    age_ouverture: 62.75
++    date_age_legal: 2026-09
++- id: grille_age_legal_suspension_de_2025_e08
++  enonce: 'Né le 1964-01-01, pension prenant effet le 2026-11-01 : le texte fixe l''âge d''ouverture
++    du droit à 62 ans et 9 mois, atteint le 2026-10-01 : le droit est ouvert à cette date.
++    Fondement relevé par la session indépendante : L. 161-17-2, LEGIARTI000053280889, 3°.
++    Sa remarque : D. 161-2-1-9 (LEGIARTI000047634502, 10°), toujours en vigueur, dit 63 ans
++    0 mois : la loi, supérieure et postérieure, l''emporte'
++  carriere:
++    naissance: '1964-01-01'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-11
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 62.75
++    age_ouverture: 62.75
++    date_age_legal: 2026-10
++- id: grille_age_legal_suspension_de_2025_e09
++  enonce: 'Né le 1964-05-16, pension prenant effet le 2027-03-01 : le texte fixe l''âge d''ouverture
++    du droit à 62 ans et 9 mois, atteint le 2027-02-16 : le droit est ouvert à cette date.
++    Fondement relevé par la session indépendante : L. 161-17-2, LEGIARTI000053280889, 3°.
++    Sa remarque : D. 161-2-1-9 (LEGIARTI000047634502, 10°), toujours en vigueur, dit 63 ans
++    0 mois : la loi, supérieure et postérieure, l''emporte'
++  carriere:
++    naissance: '1964-05-16'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2027-03
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 62.75
++    age_ouverture: 62.75
++    date_age_legal: 2027-02
++- id: grille_age_legal_suspension_de_2025_e10
++  enonce: 'Né le 1964-12-31, pension prenant effet le 2027-10-01 : le texte fixe l''âge d''ouverture
++    du droit à 62 ans et 9 mois, atteint le 2027-09-30 : le droit est ouvert à cette date.
++    Fondement relevé par la session indépendante : L. 161-17-2, LEGIARTI000053280889, 3°.
++    Sa remarque : D. 161-2-1-9 (LEGIARTI000047634502, 10°), toujours en vigueur, dit 63 ans
++    0 mois : la loi, supérieure et postérieure, l''emporte | Quantième 31 inexistant dans
++    le mois d''arrivée : retenu le dernier jour du mois (2027-09-30), l''autre lecture étant
++    le 1er du mois suivant ; aucun texte fourni ne tranche'
++  carriere:
++    naissance: '1964-12-31'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2027-10
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 62.75
++    age_ouverture: 62.75
++    date_age_legal: 2027-09
++- id: grille_age_legal_suspension_de_2025_e11
++  enonce: 'Né le 1965-02-24, pension prenant effet le 2027-12-01 : le texte fixe l''âge d''ouverture
++    du droit à 62 ans et 9 mois, atteint le 2027-11-24 : le droit est ouvert à cette date.
++    Fondement relevé par la session indépendante : L. 161-17-2, LEGIARTI000053280889, 3°.
++    Sa remarque : D. 161-2-1-9 (LEGIARTI000047634502, 11°), toujours en vigueur, dit 63 ans
++    3 mois : la loi, supérieure et postérieure, l''emporte'
++  carriere:
++    naissance: '1965-02-24'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2027-12
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 62.75
++    age_ouverture: 62.75
++    date_age_legal: 2027-11
++- id: grille_age_legal_suspension_de_2025_e12
++  enonce: 'Né le 1965-03-31, pension prenant effet le 2028-01-01 : le texte fixe l''âge d''ouverture
++    du droit à 62 ans et 9 mois, atteint le 2027-12-31 : le droit est ouvert à cette date.
++    Fondement relevé par la session indépendante : L. 161-17-2, LEGIARTI000053280889, 3°.
++    Sa remarque : D. 161-2-1-9 (LEGIARTI000047634502, 11°), toujours en vigueur, dit 63 ans
++    3 mois : la loi, supérieure et postérieure, l''emporte'
++  carriere:
++    naissance: '1965-03-31'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2028-01
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 62.75
++    age_ouverture: 62.75
++    date_age_legal: 2027-12
++- id: grille_age_legal_suspension_de_2025_e13
++  enonce: 'Né le 1965-04-01, pension prenant effet le 2028-05-01 : le texte fixe l''âge d''ouverture
++    du droit à 63 ans, atteint le 2028-04-01 : le droit est ouvert à cette date. Fondement
++    relevé par la session indépendante : L. 161-17-2, LEGIARTI000053280889, 4°. Sa remarque
++    : D. 161-2-1-9 (LEGIARTI000047634502, 11°), toujours en vigueur, dit 63 ans 3 mois : la
++    loi, supérieure et postérieure, l''emporte'
++  carriere:
++    naissance: '1965-04-01'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2028-05
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 63.0
++    age_ouverture: 63.0
++    date_age_legal: 2028-04
++- id: grille_age_legal_suspension_de_2025_e14
++  enonce: 'Né le 1965-07-08, pension prenant effet le 2028-08-01 : le texte fixe l''âge d''ouverture
++    du droit à 63 ans, atteint le 2028-07-08 : le droit est ouvert à cette date. Fondement
++    relevé par la session indépendante : L. 161-17-2, LEGIARTI000053280889, 4°. Sa remarque
++    : D. 161-2-1-9 (LEGIARTI000047634502, 11°), toujours en vigueur, dit 63 ans 3 mois : la
++    loi, supérieure et postérieure, l''emporte'
++  carriere:
++    naissance: '1965-07-08'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2028-08
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 63.0
++    age_ouverture: 63.0
++    date_age_legal: 2028-07
++- id: grille_age_legal_suspension_de_2025_e15
++  enonce: 'Né le 1965-12-31, pension prenant effet le 2029-01-01 : le texte fixe l''âge d''ouverture
++    du droit à 63 ans, atteint le 2028-12-31 : le droit est ouvert à cette date. Fondement
++    relevé par la session indépendante : L. 161-17-2, LEGIARTI000053280889, 4°. Sa remarque
++    : D. 161-2-1-9 (LEGIARTI000047634502, 11°), toujours en vigueur, dit 63 ans 3 mois : la
++    loi, supérieure et postérieure, l''emporte'
++  carriere:
++    naissance: '1965-12-31'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2029-01
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 63.0
++    age_ouverture: 63.0
++    date_age_legal: 2028-12
++- id: grille_age_legal_suspension_de_2025_e16
++  enonce: 'Né le 1966-01-01, pension prenant effet le 2029-05-01 : le texte fixe l''âge d''ouverture
++    du droit à 63 ans et 3 mois, atteint le 2029-04-01 : le droit est ouvert à cette date.
++    Fondement relevé par la session indépendante : L. 161-17-2, LEGIARTI000053280889, 5°.
++    Sa remarque : D. 161-2-1-9 (LEGIARTI000047634502, 12°), toujours en vigueur, dit 63 ans
++    6 mois : la loi, supérieure et postérieure, l''emporte'
++  carriere:
++    naissance: '1966-01-01'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2029-05
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 63.25
++    age_ouverture: 63.25
++    date_age_legal: 2029-04
++- id: grille_age_legal_suspension_de_2025_e17
++  enonce: 'Né le 1966-12-31, pension prenant effet le 2030-04-01 : le texte fixe l''âge d''ouverture
++    du droit à 63 ans et 3 mois, atteint le 2030-03-31 : le droit est ouvert à cette date.
++    Fondement relevé par la session indépendante : L. 161-17-2, LEGIARTI000053280889, 5°.
++    Sa remarque : D. 161-2-1-9 (LEGIARTI000047634502, 12°), toujours en vigueur, dit 63 ans
++    6 mois : la loi, supérieure et postérieure, l''emporte'
++  carriere:
++    naissance: '1966-12-31'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2030-04
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 63.25
++    age_ouverture: 63.25
++    date_age_legal: 2030-03
++- id: grille_age_legal_suspension_de_2025_e18
++  enonce: 'Né le 1967-01-01, pension prenant effet le 2030-08-01 : le texte fixe l''âge d''ouverture
++    du droit à 63 ans et 6 mois, atteint le 2030-07-01 : le droit est ouvert à cette date.
++    Fondement relevé par la session indépendante : L. 161-17-2, LEGIARTI000053280889, 6°.
++    Sa remarque : D. 161-2-1-9 (LEGIARTI000047634502, 13°), toujours en vigueur, dit 63 ans
++    9 mois : la loi, supérieure et postérieure, l''emporte'
++  carriere:
++    naissance: '1967-01-01'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2030-08
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 63.5
++    age_ouverture: 63.5
++    date_age_legal: 2030-07
++- id: grille_age_legal_suspension_de_2025_e19
++  enonce: 'Né le 1967-12-31, pension prenant effet le 2031-07-01 : le texte fixe l''âge d''ouverture
++    du droit à 63 ans et 6 mois, atteint le 2031-06-30 : le droit est ouvert à cette date.
++    Fondement relevé par la session indépendante : L. 161-17-2, LEGIARTI000053280889, 6°.
++    Sa remarque : D. 161-2-1-9 (LEGIARTI000047634502, 13°), toujours en vigueur, dit 63 ans
++    9 mois : la loi, supérieure et postérieure, l''emporte | Quantième 31 inexistant dans
++    le mois d''arrivée : retenu le dernier jour du mois (2031-06-30), l''autre lecture étant
++    le 1er du mois suivant ; aucun texte fourni ne tranche'
++  carriere:
++    naissance: '1967-12-31'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2031-07
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 63.5
++    age_ouverture: 63.5
++    date_age_legal: 2031-06
++- id: grille_age_legal_suspension_de_2025_e20
++  enonce: 'Né le 1968-01-01, pension prenant effet le 2031-11-01 : le texte fixe l''âge d''ouverture
++    du droit à 63 ans et 9 mois, atteint le 2031-10-01 : le droit est ouvert à cette date.
++    Fondement relevé par la session indépendante : L. 161-17-2, LEGIARTI000053280889, 7°.
++    Sa remarque : D. 161-2-1-9 (LEGIARTI000047634502, 14°), toujours en vigueur, dit 64 ans
++    0 mois : la loi, supérieure et postérieure, l''emporte'
++  carriere:
++    naissance: '1968-01-01'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2031-11
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 63.75
++    age_ouverture: 63.75
++    date_age_legal: 2031-10
++- id: grille_age_legal_suspension_de_2025_e21
++  enonce: 'Né le 1968-12-31, pension prenant effet le 2032-10-01 : le texte fixe l''âge d''ouverture
++    du droit à 63 ans et 9 mois, atteint le 2032-09-30 : le droit est ouvert à cette date.
++    Fondement relevé par la session indépendante : L. 161-17-2, LEGIARTI000053280889, 7°.
++    Sa remarque : D. 161-2-1-9 (LEGIARTI000047634502, 14°), toujours en vigueur, dit 64 ans
++    0 mois : la loi, supérieure et postérieure, l''emporte | Quantième 31 inexistant dans
++    le mois d''arrivée : retenu le dernier jour du mois (2032-09-30), l''autre lecture étant
++    le 1er du mois suivant ; aucun texte fourni ne tranche'
++  carriere:
++    naissance: '1968-12-31'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2032-10
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 63.75
++    age_ouverture: 63.75
++    date_age_legal: 2032-09
++- id: grille_age_legal_suspension_de_2025_e22
++  enonce: 'Né le 1969-01-01, pension prenant effet le 2033-02-01 : le texte fixe l''âge d''ouverture
++    du droit à 64 ans, atteint le 2033-01-01 : le droit est ouvert à cette date. Fondement
++    relevé par la session indépendante : L. 161-17-2, LEGIARTI000053280889, al. 1.'
++  carriere:
++    naissance: '1969-01-01'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2033-02
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 64.0
++    age_ouverture: 64.0
++    date_age_legal: 2033-01
++- id: grille_age_legal_suspension_de_2025_e23
++  enonce: 'Né le 1969-05-31, pension prenant effet le 2033-06-01 : le texte fixe l''âge d''ouverture
++    du droit à 64 ans, atteint le 2033-05-31 : le droit est ouvert à cette date. Fondement
++    relevé par la session indépendante : L. 161-17-2, LEGIARTI000053280889, al. 1.'
++  carriere:
++    naissance: '1969-05-31'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2033-06
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 64.0
++    age_ouverture: 64.0
++    date_age_legal: 2033-05
++- id: grille_age_legal_suspension_de_2025_e24
++  enonce: 'Né le 1980-02-29, pension prenant effet le 2044-03-01 : le texte fixe l''âge d''ouverture
++    du droit à 64 ans, atteint le 2044-02-29 : le droit est ouvert à cette date. Fondement
++    relevé par la session indépendante : L. 161-17-2, LEGIARTI000053280889, al. 1.'
++  carriere:
++    naissance: '1980-02-29'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2044-03
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 64.0
++    age_ouverture: 64.0
++    date_age_legal: 2044-02
++- id: grille_age_legal_suspension_de_2025_e25
++  enonce: 'Né le 1990-11-11, pension prenant effet le 2055-01-01 : le texte fixe l''âge d''ouverture
++    du droit à 64 ans, atteint le 2054-11-11 : le droit est ouvert à cette date. Fondement
++    relevé par la session indépendante : L. 161-17-2, LEGIARTI000053280889, al. 1.'
++  carriere:
++    naissance: '1990-11-11'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2055-01
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 64.0
++    age_ouverture: 64.0
++    date_age_legal: 2054-11
++- id: grille_age_legal_suspension_de_2025_e26
++  enonce: 'Né le 1954-05-05, pension prenant effet le 2026-09-01 : le texte fixe l''âge d''ouverture
++    du droit à 61 ans et 7 mois, atteint le 2015-12-05 : le droit est ouvert à cette date.
++    Fondement relevé par la session indépendante : L. 161-17-2, LEGIARTI000053280889, dernier
++    alinéa (renvoi à la rédaction antérieure LEGIARTI000051289659) ; D. 161-2-1-9, LEGIARTI000047634502,
++    5°.'
++  carriere:
++    naissance: '1954-05-05'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-09
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 61.583333
++    age_ouverture: 61.583333
++    date_age_legal: 2015-12
++- id: grille_age_legal_suspension_de_2025_e27
++  enonce: 'Né le 1951-07-01, pension prenant effet le 2026-09-01 : le texte fixe l''âge d''ouverture
++    du droit à 60 ans et 4 mois, atteint le 2011-11-01 : le droit est ouvert à cette date.
++    Fondement relevé par la session indépendante : L. 161-17-2, LEGIARTI000053280889, dernier
++    alinéa (renvoi à la rédaction antérieure LEGIARTI000051289659) ; D. 161-2-1-9, LEGIARTI000047634502,
++    2°.'
++  carriere:
++    naissance: '1951-07-01'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-09
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 60.333333
++    age_ouverture: 60.333333
++    date_age_legal: 2011-11
++- id: grille_age_legal_suspension_de_2025_e28
++  enonce: 'Né le 1950-06-06, pension prenant effet le 2027-01-01 : le texte fixe l''âge d''ouverture
++    du droit à 60 ans, atteint le 2010-06-06 : le droit est ouvert à cette date. Fondement
++    relevé par la session indépendante : L. 161-17-2, LEGIARTI000053280889, dernier alinéa
++    (renvoi à la rédaction antérieure LEGIARTI000051289659) ; D. 161-2-1-9, LEGIARTI000047634502,
++    1°.'
++  carriere:
++    naissance: '1950-06-06'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2027-01
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 60.0
++    age_ouverture: 60.0
++    date_age_legal: 2010-06
++- id: grille_age_legal_suspension_de_2025_e29
++  enonce: 'Né le 1955-03-03, pension prenant effet le 2026-12-01 : le texte fixe l''âge d''ouverture
++    du droit à 62 ans, atteint le 2017-03-03 : le droit est ouvert à cette date. Fondement
++    relevé par la session indépendante : L. 161-17-2, LEGIARTI000053280889, dernier alinéa
++    (renvoi à la rédaction antérieure LEGIARTI000051289659) ; D. 161-2-1-9, LEGIARTI000047634502,
++    6°.'
++  carriere:
++    naissance: '1955-03-03'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-12
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 62.0
++    age_ouverture: 62.0
++    date_age_legal: 2017-03
++- id: grille_age_legal_suspension_de_2025_e30
++  enonce: 'Né le 1960-01-01, pension prenant effet le 2026-09-01 : le texte fixe l''âge d''ouverture
++    du droit à 62 ans, atteint le 2022-01-01 : le droit est ouvert à cette date. Fondement
++    relevé par la session indépendante : L. 161-17-2, LEGIARTI000053280889, dernier alinéa
++    (renvoi à la rédaction antérieure LEGIARTI000051289659) ; D. 161-2-1-9, LEGIARTI000047634502,
++    6°.'
++  carriere:
++    naissance: '1960-01-01'
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-09
++    age_debut: 22
++  attendu:
++    age_legal_a_l_effet: 62.0
++    age_ouverture: 62.0
++    date_age_legal: 2022-01
+diff --git a/src/retraite_notionnelle/pont.mjs b/src/retraite_notionnelle/pont.mjs
+index 004182b..2c14b25 100644
+--- a/src/retraite_notionnelle/pont.mjs
++++ b/src/retraite_notionnelle/pont.mjs
+@@ -1044,6 +1044,10 @@ const FONCTIONS_DU_DROIT = {
+   "chronologie.valeur": (presomption) => valeurPresumee(presomption, contexte.paquet.presomptions),
+   "ouvrir.age_ouverture": ouvrir.ageOuverture,
+   "ouvrir.age_ouverture_droit": ouvrir.ageOuvertureDroit,
++  // L'âge légal que la version de la date d'effet oppose à la pension, que
++  // l'assuré l'ait atteint ou non (fiche age_legal_par_generation).
++  "ouvrir.age_legal_a_l_effet": (moteur, carriere) => moteur.agesOuverture
++    .aLEffet(commun.dateDEffet(carriere)).age(carriere.generation)[0],
+   "ouvrir.duree_requise": ouvrir.dureeRequise,
+   "periode.capital_seuil_points": (periode) => periode.capital_seuil_points ?? null,
+   "liquider.duree_proratisation": liquider.dureeProratisation,
+diff --git a/src/retraite_notionnelle/pont.py b/src/retraite_notionnelle/pont.py
+index e8eb78f..1fa0cf3 100644
+--- a/src/retraite_notionnelle/pont.py
++++ b/src/retraite_notionnelle/pont.py
+@@ -1335,6 +1335,7 @@ LECTURES_DU_DROIT = {
+     "ouvrir.age_annulation_droit": float,
+     "ouvrir.age_ouverture": float,
+     "ouvrir.age_ouverture_droit": float,
++    "ouvrir.age_legal_a_l_effet": float,
+     "ouvrir.duree_requise": tuple[int, Fiabilite | None],
+     "periode.capital_seuil_points": float | None,
+     "liquider.duree_proratisation": tuple[int, Fiabilite | None],
+diff --git a/tests/cliquets_de_justesse/prouvees.yaml b/tests/cliquets_de_justesse/prouvees.yaml
+index fd9f99d..4ad90dd 100644
+--- a/tests/cliquets_de_justesse/prouvees.yaml
++++ b/tests/cliquets_de_justesse/prouvees.yaml
+@@ -12,6 +12,11 @@
+ #
+ # Posée vide le 20 novembre 2026 : aucune grille indépendante n'existe encore.
+ 
+-prouvees: []
++prouvees:
++- age_legal_par_generation / loi_de_2010
++- age_legal_par_generation / loi_de_2011
++- age_legal_par_generation / loi_de_2023
++- age_legal_par_generation / soixante_ans
++- age_legal_par_generation / suspension_de_2025
+ 
+ retirees: {}
+diff --git a/tests/temoins/exemples_officiels.yaml b/tests/temoins/exemples_officiels.yaml
+index 4dad0f5..8fd560d 100644
+--- a/tests/temoins/exemples_officiels.yaml
++++ b/tests/temoins/exemples_officiels.yaml
+@@ -37,6 +37,9 @@
+ #   liquidation_ouverte — lus dans le résultat du scénario 1 ;
+ #   age_ouverture — l'âge légal opposable, par `age_ouverture_droit` ;
+ #   date_age_legal — le mois où cet âge est atteint (année-mois) ;
++#   age_legal_a_l_effet — l'âge légal que le droit oppose à une pension
++#     prenant effet au mois de la liquidation, que l'assuré l'ait atteint ou
++#     non : celui de la rédaction qui vaut à cette date d'effet ;
+ #   non_ouverte_un_trimestre_plus_tot — la même carrière liquidée trois mois
+ #     plus tôt doit être refusée (`motif_ouverture: non_ouverte`) ;
+ #   pension_base_sur_sam — pension du régime général rapportée au salaire
+diff --git a/tests/test_oracle.py b/tests/test_oracle.py
+index bb8df96..97af69b 100644
+--- a/tests/test_oracle.py
++++ b/tests/test_oracle.py
+@@ -2056,6 +2056,8 @@ def _mesurer(exemple: dict, carriere, resultat, cle: str, droit=droit_et_fige):
+         return resultat[cle]
+     if cle == "age_ouverture":
+         return _rendu(droit, "ouvrir.age_ouverture_droit", pont.MOTEUR, carriere)
++    if cle == "age_legal_a_l_effet":
++        return _rendu(droit, "ouvrir.age_legal_a_l_effet", pont.MOTEUR, carriere)
+     if cle == "date_age_legal":
+         atteint = carriere.date_naissance.plus_mois(_rendu(
+             droit, "calendrier.en_mois",
+@@ -2493,6 +2495,7 @@ def _cumul_exemple(exemple: dict, carriere, droit=droit_et_fige):
+ TOLERANCES = {
+     "taux_liquidation": {"abs": 1e-6},
+     "age_ouverture": {},
++    "age_legal_a_l_effet": {},
+     "majoration_enfants_sur_pensions": {"abs": 1e-9},
+     "majorations_enfants_des_regimes": {"abs": 1e-9},
+     "pension_base_sur_sam": {"abs": 1e-9},
+@@ -2733,3 +2736,19 @@ def test_le_temoin_des_exemples_officiels_est_source():
+         assert regle is not None, (exemple["id"], ecart["fiche"])
+         assert regle["etat"] not in ("conforme", "transcrite"), (exemple["id"], regle["etat"])
+         assert exemple["id"] in carte.exemples_de(regle), (exemple["id"], regle["id"])
++
++
++def test_l_age_legal_se_mesure_a_la_date_d_effet_de_la_pension():
++    """``age_legal_a_l_effet`` : l'âge que le droit oppose à une pension
++    prenant effet au mois de la liquidation, que l'assuré l'ait atteint ou non.
++    Né en 1952, il lit soixante ans et huit mois dans D. 161-2-1-9 du 30
++    décembre 2010 pour un effet au 1er décembre 2011, et soixante ans et neuf
++    mois dans la rédaction du 29 décembre 2011 pour un effet au 1er janvier
++    2012 ; ``age_ouverture``, l'âge de la personne, reste le second."""
++    def cas(liquidation, age):
++        return {"id": "essai", "attendu": {"age_legal_a_l_effet": age}, "carriere": {
++            "naissance": "1952-01-01", "sexe": "H", "affiliation": "salarie_prive_non_cadre",
++            "liquidation": liquidation, "age_debut": 22}}
++    assert not _confronter(cas("2011-12", 60 + 8 / 12))
++    assert not _confronter(cas("2012-01", 60 + 9 / 12))
++    assert _confronter(cas("2011-12", 60 + 9 / 12))

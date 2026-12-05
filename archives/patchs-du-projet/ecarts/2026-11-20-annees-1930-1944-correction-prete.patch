@@ -1,0 +1,363 @@
+diff --git a/data/reference/legislation/journal_de_veille/2026-11-20-annees-des-assurances-sociales.yaml b/data/reference/legislation/journal_de_veille/2026-11-20-annees-des-assurances-sociales.yaml
+new file mode 100644
+index 0000000..d7bc3ff
+--- /dev/null
++++ b/data/reference/legislation/journal_de_veille/2026-11-20-annees-des-assurances-sociales.yaml
+@@ -0,0 +1,23 @@
++date: "2026-11-20"
++session: "action 191 : les années 1930 à 1944 comptent à la durée du régime général"
++consulte: >-
++  L'index LEGI du dépôt, à jour au 16 novembre 2026 : R. 351-9 CSS, rédaction
++  du 21 décembre 1985 (LEGIARTI000006749353) ; décret n° 45-0179 du 29
++  décembre 1945, article 71, rédaction de 1983 (LEGIARTI000006760608), et
++  article 74, rédaction de 1977 (LEGIARTI000006760676) ; décret n° 50-1225 du
++  21 septembre 1950, article 58, rédaction de 1983 (LEGIARTI000006774032).
++trouve: >-
++  Les trimestres des assurances sociales, du 1er juillet 1930 à 1944, sont des
++  trimestres d'assurance du régime général et du régime des salariés
++  agricoles ; le moteur ne les comptait qu'à la durée tous régimes, et
++  proratisait la pension sur les seules années d'après 1944 : 128/150 au lieu
++  de 150/150 à qui avait cotisé de 1932 à 1976. Corrigé : la fiche des
++  assurances sociales nomme les régimes qui reprennent sa durée. Détail :
++  docs/feuille_de_route/191/2026-11-20-annees-des-assurances-sociales.md.
++reste: >-
++  L'article 71 du décret de 1945 avant 1983, que l'index ne porte pas : la
++  même règle est présumée. Le salaire de référence d'une pension liquidée
++  avant 1955, dont les dix dernières années remontent avant 1945. Le partage
++  des trimestres d'avant 1945 entre régime général et salariés agricoles,
++  donné au régime où l'assuré est entré le premier. La rente des assurances
++  sociales, toujours servie pour zéro.
+diff --git a/data/reference/regimes/assurances_sociales.yaml b/data/reference/regimes/assurances_sociales.yaml
+index a0f8d2c..137108a 100644
+--- a/data/reference/regimes/assurances_sociales.yaml
++++ b/data/reference/regimes/assurances_sociales.yaml
+@@ -10,6 +10,11 @@ fermeture: 1945
+ extinction: 1945
+ succede_a: []
+ integre_dans: regime_general
++# Ses trimestres sont des trimestres du régime qui lui succède, et proratisent
++# sa pension : R. 351-9 CSS les compte depuis le 1er juillet 1930 (avant 1985,
++# article 71 du décret n° 45-0179) ; pour les salariés agricoles, article 58
++# du décret n° 50-1225. Entre les deux, celui où l'assuré est entré le premier.
++duree_reprise_par: [regime_general, msa_salaries]
+ population: >-
+   Salariés de l'industrie et du commerce sous plafond de salaire.
+   Régime en CAPITALISATION individuelle, ruiné par l'inflation des
+diff --git a/data/reference/regles/trimestres_avant_1972.yaml b/data/reference/regles/trimestres_avant_1972.yaml
+index 0905977..79f9f63 100644
+--- a/data/reference/regles/trimestres_avant_1972.yaml
++++ b/data/reference/regles/trimestres_avant_1972.yaml
+@@ -39,8 +39,17 @@ effet: >-
+   réversion perd 2,8 % (`reversion_maximum_des_pensions`) ; les cas types nés de
+   1885 à 1920 en perdent assez pour que le pilote les fasse partir plus tard (le cadre
+   né en 1910, payé 2,2 fois le salaire moyen, à 65 ans au lieu de 60).
++  Depuis le 20 novembre 2026, ces trimestres de 1930 à 1944 comptent aussi à la durée
++  qui proratise la pension du régime général, ou de celui des salariés agricoles : le
++  modèle ne les comptait qu'à la durée tous régimes, celle du taux, et liquidait « 128/150 »
++  à qui avait cotisé de 1932 à 1976. Né en 1912, parti à 65 ans en 1977 au salaire moyen :
++  150/150, 3 302,00 € par an, le maximum des pensions, au lieu de 3 096,23 €. Née en 1924,
++  salariée de 1938 à 1950, partie à 65 ans en 1989 : 52/150 au lieu de 24/150. Dix des 937
++  témoins montent, de 0,3 à 17,5 %. Qui liquide à la fois le régime général et celui des
++  salariés agricoles voit ces trimestres repris par celui où il est entré le premier,
++  quel qu'ait été son métier d'avant 1945.
+ sources:
+-  lu_le: 2026-11-12
++  lu_le: 2026-11-20
+   prochaine_relecture: 2027-04-30
+   a_relire:
+   - >-
+@@ -193,6 +202,18 @@ sources:
+       salaire annuel représente de fois 15 F (anciens) avec un maximum de quatre
+       trimestres par année civile »
+     date: 1983-09-01
++  - type: legifrance
++    reference: >-
++      décret n° 50-1225 du 21 septembre 1950, article 58, rédaction du 5 octobre 1983
++      (LEGIARTI000006774032), lu dans l'index LEGI le 20 novembre 2026, aux salariés
++      agricoles : « Pour la période comprise entre le 1er juillet 1930 et le 31 décembre
++      1945, il est décompté un trimestre pour tout versement correspondant à cinquante
++      jours de travail » ; et l'article 74, § 3, du décret n° 45-0179, rédaction du
++      17 mars 1977 (LEGIARTI000006760676) : « sont comptées comme périodes d'assurance
++      depuis le 1er juillet 1930, pour l'ouverture du droit à pension ». L'article 71 du
++      même décret n'a dans l'index que sa rédaction de 1983 : avant, la même règle est
++      présumée, ses montants en anciens francs datant d'avant 1960
++    date: 1983-10-05
+   - type: autre
+     reference: >-
+       loi du 5 avril 1928 modifiée par la loi du 30 avril 1930, « Texte officiel et
+diff --git a/docs/feuille_de_route/191/2026-11-20-annees-des-assurances-sociales.md b/docs/feuille_de_route/191/2026-11-20-annees-des-assurances-sociales.md
+new file mode 100644
+index 0000000..4d2746b
+--- /dev/null
++++ b/docs/feuille_de_route/191/2026-11-20-annees-des-assurances-sociales.md
+@@ -0,0 +1,53 @@
++# Les années 1930 à 1944 comptent à la durée du régime général
++
++Le 20 novembre 2026, sur le constat d'une vérification de la couverture des
++générations les plus âgées, et selon la règle du propriétaire (« on corrige
++tout ce qui est faux »).
++
++**Lu**, dans l'index LEGI. R. 351-9 du code de la sécurité sociale, rédaction
++de 1985 à 2014 (LEGIARTI000006749353) : « Les périodes d'assurance accomplies
++du 1er juillet 1930 au 31 décembre 1935 comptent pour autant de trimestres
++d'assurance que […] », puis de 1936 à 1941 et de 1942 à 1945, à la suite des
++périodes d'après. Avant 1985, la même phrase à l'article 71 du décret
++n° 45-0179 (LEGIARTI000006760608, rédaction de 1983, la seule que l'index
++porte), parmi les « trimestres d'assurance valables pour le calcul de la
++pension » ; l'article 74 du même décret, rédaction de 1977
++(LEGIARTI000006760676), compte les périodes « depuis le 1er juillet 1930 ».
++Aux salariés agricoles, l'article 58 du décret n° 50-1225
++(LEGIARTI000006774032) : un trimestre par cinquante jours de travail, du
++1er juillet 1930 au 31 décembre 1945. Avant 1983, la règle est présumée la
++même : ses montants sont écrits en anciens francs, et les 150 trimestres
++exigés depuis 1975 n'étaient atteignables qu'avec ces années.
++
++**Le moteur** route ces années vers le régime « assurances sociales », qui
++sert 0 €. Leurs trimestres entraient à la durée tous régimes, donc au taux,
++mais pas au numérateur de la proratisation du régime général : 128/150 à qui
++avait cotisé de 1932 à 1976.
++
++**Corrigé.** La fiche `assurances_sociales.yaml` nomme les régimes qui
++reprennent sa durée (`duree_reprise_par: [regime_general, msa_salaries]`), et
++la liquidation ajoute ces trimestres à la durée du régime qui liquide
++(`regimesRepris`, `moteur/js/droit/liquider.js`) : au numérateur de la
++proratisation, et aux durées que lit le minimum contributif. Quand la carrière
++liquide les deux régimes, un seul les reprend, celui où l'assuré est entré le
++premier. Le plafond de 22 trimestres de 1930 à 1935 tenait déjà : deux
++trimestres en 1930, quatre ensuite.
++
++**Ce qui bouge.** Né en 1912, salarié de 1932 à 1976, parti à 65 ans en 1977,
++au salaire moyen : 150/150 et 3 302,00 € par an, le maximum des pensions, au
++lieu de 128/150 et 3 096,23 €. Née en 1924, salariée de 1938 à 1950, partie à
++65 ans en 1989 : 52/150 au lieu de 24/150. Né en 1922, parti à 60 ans en
++1982 : 150/150 au lieu de 148/150. Dix des 937 témoins montent au scénario 1,
++de 0,3 % à 17,5 %, 5,6 % en médiane ; aucun ne bouge aux scénarios 2, 4 et 6.
++Le coût suit de peu : la dépense des systèmes notionnels baisse de 0,3 % au
++plus la première année, le modèle se calant sur la dépense observée.
++
++**Le test.** `test_les_annees_des_assurances_sociales_comptent_a_la_duree_du_regime`
++(`tests/test_salaire_annuel_moyen.py`), posé à la main depuis le texte. Celui
++de la loi Boulin (`tests/test_simulateur.py`) supposait que « le régime
++commence en 1945 dans le modèle » : ses carrières commencent désormais en 1945.
++
++**Reste.** Le salaire de référence d'une pension liquidée avant 1955, dont
++les dix dernières années remontent avant 1945 ; le partage exact des
++trimestres d'avant 1945 entre les deux régimes de salariés, selon le métier
++de l'époque ; la rente des assurances sociales, servie pour zéro.
+diff --git a/moteur/js/droit/liquider.js b/moteur/js/droit/liquider.js
+index 4ed4c55..55b89f5 100644
+--- a/moteur/js/droit/liquider.js
++++ b/moteur/js/droit/liquider.js
+@@ -686,9 +686,13 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
+     // Le code des pensions compte ses services au jour, et ne les arrondit
+     // qu'au décompte final (R. 26 ; fiche decompte_des_services_fonction_publique).
+     const auJour = dureesCultes === null && durees.auJour(membres);
++    // Les régimes éteints dont ce régime compte les trimestres à sa durée :
++    // les assurances sociales de 1930 à 1944 (`regimesRepris`).
++    const membresDeLaDuree = [...membres, ...regimesRepris(moteur, membres, droits.codes, durees)];
+     let numerateur = dureesCultes !== null
+       ? dureesCultes.depuis1998
+-      : (auJour ? durees.servicesLiquidables(membres) : cumulPlafonne(acquisParRegime, membres));
++      : (auJour ? durees.servicesLiquidables(membres)
++        : cumulPlafonne(acquisParRegime, membresDeLaDuree));
+     // La durée d'assurance que sa décote lit, au jour, sans arrondi (L. 14, I).
+     const ecartAuJour = auJour && durees.dureeAuJour(membres) ? durees.ecartAuJour : 0.0;
+     if (dureesCultes === null && majorationEnfants !== null
+@@ -1002,14 +1006,14 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
+       // Des cultes, seule la fraction d'après 1997 : ses durées, et la
+       // fraction d'avant 1998 hors de ce que le minimum relève.
+       const cotiseeRegime = dureesCultes === null
+-        ? cumulPlafonne("cotises", membres) : dureesCultes.cotisesDepuis1998;
++        ? cumulPlafonne("cotises", membresDeLaDuree) : dureesCultes.cotisesDepuis1998;
+       const cotisesRegime = Math.min(cotiseeRegime, proratisation);
+       const dureeRegime = dureesCultes === null
+-        ? cumulPlafonne("assurance", membres) : dureesCultes.depuis1998;
++        ? cumulPlafonne("assurance", membresDeLaDuree) : dureesCultes.depuis1998;
+       // Les autres régimes de base, que le minimum d'un polypensionné compte
+       // depuis 2004, chacun pour sa durée, sans limite de quatre par an.
+       const autresDeBase = [...durees.trimestresParRegime]
+-        .filter(([autre, nombre]) => !membres.includes(autre) && nombre > 0
++        .filter(([autre, nombre]) => !membresDeLaDuree.includes(autre) && nombre > 0
+           && moteur.catalogue.contient(autre)
+           && ["base", "integre"].includes(moteur.catalogue.obtenir(autre).etage))
+         .map(([autre]) => autre);
+@@ -2884,6 +2888,36 @@ export function ecartAuTauxPlein(moteur, periode, carriere, ageLiquidation, ageA
+   return -auTrimestreSuperieur((ageAnnulation - ageLiquidation) * 4);
+ }
+ 
++/**
++ * Les régimes éteints dont les trimestres comptent à la durée du régime qui
++ * liquide, celle qui proratise sa pension : la fiche du régime éteint nomme
++ * ceux qui les reprennent (`duree_reprise_par`). Les assurances sociales de
++ * 1930 à 1944 le sont par le régime général (R. 351-9 CSS, « du 1er juillet
++ * 1930 » ; avant 1985, article 71 du décret n° 45-0179) et par celui des
++ * salariés agricoles (décret n° 50-1225, article 58). Quand la carrière
++ * liquide plusieurs de ces régimes, un seul les reprend, celui où l'assuré
++ * est entré le premier : les mêmes trimestres ne proratisent pas deux
++ * pensions.
++ */
++export function regimesRepris(moteur, membres, codes, durees) {
++  const assurance = durees.parAnnee.assurance;
++  const entree = (code) => Math.min(...(assurance.get(code) ?? new Map()).keys());
++  const repris = [];
++  for (const eteint of assurance.keys()) {
++    const repreneurs = (moteur.catalogue.obtenir(eteint).duree_reprise_par ?? [])
++      .filter((code) => codes.includes(code));
++    if (repreneurs.length === 0 || membres.includes(eteint)) {
++      continue;
++    }
++    const premier = repreneurs.reduce(
++      (retenu, code) => (entree(code) < entree(retenu) ? code : retenu));
++    if (membres.includes(premier)) {
++      repris.push(eteint);
++    }
++  }
++  return repris;
++}
++
+ /**
+  * Le taux de soixante-cinq ans, avant 1983, aux femmes de trente-sept ans et
+  * demi d'assurance « dans le régime général ou dans ce régime et celui des
+diff --git a/scripts/construire_donnees.py b/scripts/construire_donnees.py
+index 2f7dede..26851e5 100644
+--- a/scripts/construire_donnees.py
++++ b/scripts/construire_donnees.py
+@@ -758,6 +758,7 @@ def _regimes() -> list[dict]:
+             "integre_dans": regime.integre_dans,
+             "population": regime.population,
+             "hors_repartition": regime.hors_repartition,
++            "duree_reprise_par": list(regime.duree_reprise_par) or None,
+             "periodes": [
+                 {
+                     "debut": p.debut,
+diff --git a/src/retraite_notionnelle/donnees/regimes.py b/src/retraite_notionnelle/donnees/regimes.py
+index ac414e3..2ec672f 100644
+--- a/src/retraite_notionnelle/donnees/regimes.py
++++ b/src/retraite_notionnelle/donnees/regimes.py
+@@ -1191,6 +1191,10 @@ class Regime:
+     population: str
+     hors_repartition: bool
+     periodes: tuple[PeriodeRegime, ...] = field(default_factory=tuple)
++    #: Les régimes qui comptent ses trimestres à leur propre durée, celle qui
++    #: proratise leur pension : le régime général et celui des salariés
++    #: agricoles, pour les assurances sociales de 1930 à 1944 (R. 351-9).
++    duree_reprise_par: tuple[str, ...] = ()
+ 
+     def periode(self, annee: int) -> PeriodeRegime | None:
+         """Paramètres applicables une année donnée.
+@@ -2669,6 +2673,7 @@ class CatalogueRegimes:
+             population=(fiche.get("population") or "").strip(),
+             hors_repartition=bool(fiche.get("hors_repartition", False)),
+             periodes=periodes,
++            duree_reprise_par=tuple(fiche.get("duree_reprise_par") or ()),
+         )
+ 
+     # -- accès ---------------------------------------------------------------
+diff --git a/tests/test_reversion.py b/tests/test_reversion.py
+index 9feffba..3a5e6fc 100644
+--- a/tests/test_reversion.py
++++ b/tests/test_reversion.py
+@@ -3289,13 +3289,15 @@ def test_les_taux_que_les_circulaires_donnent_a_la_pension_majoree(simulateur, d
+ 
+ 
+ def test_la_reversion_suit_les_majorations_de_la_pension_du_defunt(saisies):
+-    """La pension du salarié parti en 1971 sur cent quatre trimestres reçoit
++    """La pension du salarié parti en 1971 sur cent quatre trimestres, entré
++    dans la vie active en 1945, sans année aux assurances sociales, reçoit
+     6 % au 1er décembre 1982 ; sa veuve, à qui la réversion est attribuée au
+     1er janvier 1973, les reçoit avec elle, avant les 4 % de la réversion
+     même : 10,24 % du montant calculé, puis 3,846 % en 1995 (circulaire Cnav
+     n° 79/82, C ; exposé « Montant - retraite de réversion »)."""
+     comparaison = saisies.simuler({
+-        "naissance": "1906", "liquidation": "65", "conjoint": "1916", "deces": "1971-03"})
++        "naissance": "1906", "debut": "39", "liquidation": "65", "conjoint": "1916",
++        "deces": "1971-03"})
+     general = next(l for l in comparaison.reversion.regimes if l.regime == "regime_general")
+     assert (general.date_effet, general.motif) == ("1973-01-01", "servie")
+     calcule = 0.5 * general.base
+diff --git a/tests/test_salaire_annuel_moyen.py b/tests/test_salaire_annuel_moyen.py
+index 5d8cd96..36d2842 100644
+--- a/tests/test_salaire_annuel_moyen.py
++++ b/tests/test_salaire_annuel_moyen.py
+@@ -322,6 +322,56 @@ def test_avant_1946_le_trimestre_se_lit_sur_la_retenue(simulateur):
+     assert valides(francs(1.0), 1925, assure_social=False) == 4
+ 
+ 
++def test_les_annees_des_assurances_sociales_comptent_a_la_duree_du_regime(simulateur):
++    """Les trimestres de 1930 à 1944 sont des trimestres du régime général :
++    R. 351-9, rédaction de 1985 à 2014 (LEGIARTI000006749353), compte « les
++    périodes d'assurance accomplies du 1er juillet 1930 au 31 décembre 1935 »,
++    puis celles de 1936 à 1941 et de 1942 à 1945, avec celles d'après, parmi
++    les « trimestres d'assurance valables pour le calcul de la pension »
++    (article 71 du décret n° 45-0179, LEGIARTI000006760608, de 1983 à 1985) ;
++    aux salariés agricoles, « entre le 1er juillet 1930 et le 31 décembre
++    1945, il est décompté un trimestre pour tout versement correspondant à
++    cinquante jours de travail » (décret n° 50-1225, article 58, de 1983 à
++    1988). La pension se proratise donc sur les deux durées réunies.
++
++    Posé à la main : né en 1912, salarié de 1932 à 1976, parti à 65 ans en
++    1977, treize années aux assurances sociales, 52 trimestres, et 128 au
++    régime général : 180, bornés aux 150 de la pension entière. Née en 1924,
++    salariée de 1938 à 1950, partie à 65 ans en 1989 : sept années avant 1945,
++    28 trimestres, et six après, 24 : 52 sur 150."""
++    from retraite_notionnelle.types_du_pont.carriere import LigneRelevee
++
++    def francs(montant: float) -> float:
++        return montant / 6.55957
++
++    def detail(carriere, regime: str) -> str:
++        resultat = simulateur.scenario_actuel.calculer(carriere)
++        return next(p.detail for p in resultat.pensions_par_regime if p.regime == regime)
++
++    for statut, regime in (("salarie_prive_non_cadre", "regime_general"),
++                           ("salarie_agricole", "msa_salaries")):
++        carriere = simulateur.carriere_simple(
++            annee_naissance=1912, sexe="H", affiliation=statut, age_debut=20,
++            age_liquidation=65, niveau_salaire=1.0, profil_carriere="plat",
++            jour_naissance=1)
++        par_annee = {l.annee: l.trimestres_valides for l in carriere.lignes}
++        assert sum(n for a, n in par_annee.items() if a < 1945) == 52
++        assert sum(n for a, n in par_annee.items() if a >= 1945) >= 128
++        assert "× 150/150" in detail(carriere, regime), statut
++
++    lignes = ([LigneRelevee(a, "salarie_prive_non_cadre", francs(200.0))
++               for a in range(1938, 1945)]
++              + [LigneRelevee(a, "salarie_prive_non_cadre", francs(500.0))
++                 for a in range(1945, 1949)]
++              + [LigneRelevee(a, "salarie_prive_non_cadre", francs(2_000.0))
++                 for a in (1949, 1950)])
++    carriere = simulateur.carriere_releve(1924, "F", lignes, 65.0)
++    par_annee = {l.annee: l.trimestres_valides for l in carriere.lignes}
++    assert sum(n for a, n in par_annee.items() if a < 1945) == 28
++    assert sum(n for a, n in par_annee.items() if a >= 1945) == 24
++    assert "× 52/150" in detail(carriere, "regime_general")
++
++
+ def test_avant_1946_la_retenue_ne_lit_que_les_assures_sociaux(simulateur):
+     """Le statut de l'année dit si la retenue compte : un cadre payé 400 F en
+     1940, au-delà du plafond d'assujettissement de 300 F, ne cotisait pas aux
+diff --git a/tests/test_simulateur.py b/tests/test_simulateur.py
+index 8713806..4c918e7 100644
+--- a/tests/test_simulateur.py
++++ b/tests/test_simulateur.py
+@@ -3259,7 +3259,7 @@ def test_la_loi_boulin_ne_retient_que_128_136_puis_144_trimestres(simulateur):
+     def pension(affiliation, regime, annee, enfants):
+         carriere = simulateur.carriere_simple(
+             annee_naissance=annee - 65, sexe="F", affiliation=affiliation,
+-            age_debut=20, age_liquidation=65.0, niveau_salaire=0.7,
++            age_debut=1945 - (annee - 65), age_liquidation=65.0, niveau_salaire=0.7,
+             nombre_enfants=enfants,
+         )
+         resultat = simulateur.scenario_actuel.calculer(carriere)
+@@ -3268,8 +3268,9 @@ def test_la_loi_boulin_ne_retient_que_128_136_puis_144_trimestres(simulateur):
+     for affiliation, regime in (("salarie_prive_non_cadre", "regime_general"),
+                                 ("salarie_agricole", "msa_salaries")):
+         for annee, retenus in ((1972, 128), (1973, 136), (1974, 144), (1975, 150)):
+-            # Le régime commence en 1945 dans le modèle : quatre trimestres
+-            # par année, sans enfant.
++            # La carrière commence en 1945, sans année aux assurances sociales,
++            # que le régime compterait aussi : quatre trimestres par année,
++            # sans enfant.
+             sans = 4 * (annee - 1945)
+             mere = pension(affiliation, regime, annee, 8)
+             assert mere.detail.endswith(f"× {retenus}/150"), (regime, annee)

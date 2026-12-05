@@ -1,0 +1,31 @@
+diff -ru m_ext/2024/codes_1731.m m_ext/2024p/codes_1731.m
+--- m_ext/2024/codes_1731.m	2026-11-21 16:15:31.831209961 +0000
++++ m_ext/2024p/codes_1731.m	2026-11-21 16:19:05.931490405 +0000
+@@ -12,7 +12,7 @@
+ si present(GLOBAL.BA1) alors CORR.BA11731 = GLOBAL.BA1; finsi
+ si present(GLOBAL.REVQTOTQHT) alors CORR.REVQTOTQHT1731 = GLOBAL.REVQTOTQHT; finsi
+ si present(GLOBAL.PREREV) alors CORR.PREREV1731 = GLOBAL.PREREV; finsi
+-si present(GLOBAL.REPRCM) alors CORR.REPRCM1731 = GLOBAL.REPRCM; finsi
++
+ si present(GLOBAL.REPRCMB) alors CORR.REPRCMB1731 = GLOBAL.REPRCMB; finsi
+ si present(GLOBAL.RFREVENU) alors CORR.RFREVENU1731 = GLOBAL.RFREVENU; finsi
+ si present(GLOBAL.TSHBA) alors CORR.TSHBA1731 = GLOBAL.TSHBA; finsi
+@@ -912,11 +912,11 @@
+ si present(GLOBAL.RILMSX_1) alors CORR.RILMSX1731 = GLOBAL.RILMSX_1; finsi
+ si present(GLOBAL.AILMSX_1) alors CORR.AILMSX1731 = GLOBAL.AILMSX_1; finsi
+ si present(GLOBAL.REPRCMBIS) alors CORR.REPRCMBIS1731 = GLOBAL.REPRCMBIS; finsi
+-si present(GLOBAL.RRFI) alors CORR.RRFI1731 = GLOBAL.RRFI; finsi
+-si present(GLOBAL.RCM1) alors CORR.RCM11731 = GLOBAL.RCM1; finsi
+-si present(GLOBAL.BIN) alors CORR.BIN1731 = GLOBAL.BIN; finsi
+-si present(GLOBAL.NPLOCNETF) alors CORR.NPLOCNETF1731 = GLOBAL.NPLOCNETF; finsi
+-si present(GLOBAL.RGPROVHBA) alors CORR.RGPROVHBA1731 = GLOBAL.RGPROVHBA; finsi
+-si present(GLOBAL.TOTRCM) alors CORR.TOTRCM1731 = GLOBAL.TOTRCM; finsi
+-si present(GLOBAL.BNN) alors CORR.BNN1731 = GLOBAL.BNN; finsi
++
++
++
++
++
++
++
+ 

@@ -1,0 +1,136 @@
+diff --git a/data/reference/legislation/age_jouissance_militaire.csv b/data/reference/legislation/age_jouissance_militaire.csv
+index bd25d28..c57f945 100644
+--- a/data/reference/legislation/age_jouissance_militaire.csv
++++ b/data/reference/legislation/age_jouissance_militaire.csv
+@@ -21,12 +21,18 @@
+ #     avant le 1er septembre 1971 ; pour les autres, l'âge est « rehaussé de
+ #     trois mois à compter du 1er septembre 2023 et augmenté de trois mois par
+ #     an à partir du 1er janvier 2024 jusqu'à atteindre l'âge de cinquante-quatre
+-#     ans ». LA LOI INDEXE ICI SUR LA DATE, non sur la génération : les valeurs
+-#     ci-dessous sont celles qu'on obtient en cherchant, pour chaque génération,
+-#     le premier âge qu'elle atteint alors qu'il lui est déjà opposable — d'où,
+-#     là aussi, `estimee`. La génération 1974 saute ainsi de 53 à 53,25 ans,
+-#     parce qu'elle atteint 53 ans en 2027, année où l'âge opposable est déjà de
+-#     53 ans et trois mois.
++#     ans ». Le texte compte par date ; le service des retraites de l'État
++#     l'applique par génération, un trimestre par année de naissance. Puis la
++#     loi n° 2025-1403, article 105, III, 6°, récrit le G en tableau par
++#     génération, pour les pensions qui prennent effet depuis le 1er septembre
++#     2026 : 52,75 ans de 1973 au 31 mars 1975, puis un trimestre par génération
++#     jusqu'à 54 ans pour 1979. Une génération née depuis septembre 1971
++#     n'atteint pas son âge avant le 1er septembre 2026 sans que les deux
++#     tableaux lui disent le même âge (1971 à 1973) : la table porte donc celui
++#     de 2026, que la fiche ouverture_pension_militaire date version par version
++#     (legislation/age_jouissance_differee_militaires_par_version.csv). Jusqu'au
++#     24 novembre 2026, elle portait la lecture à la date, de six à neuf mois
++#     plus tardive pour les nés de 1974 à 1977, et de trois mois pour 1978.
+ generation,age,fiabilite
+ 1900,50.00,haute
+ 1961.5,50.33,estimee
+@@ -34,10 +40,11 @@ generation,age,fiabilite
+ 1963,51.17,estimee
+ 1964,51.58,estimee
+ 1965,52.00,haute
+-1971.667,52.25,estimee
+-1972,52.50,estimee
+-1973,52.75,estimee
+-1974,53.25,estimee
+-1975,53.50,estimee
+-1976,53.75,estimee
+-1977,54.00,estimee
++1971.667,52.25,haute
++1972,52.50,haute
++1973,52.75,haute
++1975.25,53.00,haute
++1976,53.25,haute
++1977,53.50,haute
++1978,53.75,haute
++1979,54.00,haute
+diff --git a/data/reference/legislation/duree_services_militaires.csv b/data/reference/legislation/duree_services_militaires.csv
+index 0a5c9b3..dc69ef9 100644
+--- a/data/reference/legislation/duree_services_militaires.csv
++++ b/data/reference/legislation/duree_services_militaires.csv
+@@ -12,10 +12,12 @@
+ # dix-huit ans liquide à trente-cinq.
+ #
+ # LA CLÉ N'EST PAS LA GÉNÉRATION, et c'est ce qui distingue cette table des
+-# autres. L'article 4 du décret n° 2011-2103 du 30 décembre 2011 indexe le
+-# relèvement sur « l'année au cours de laquelle sont atteintes les limites de
+-# durée de services de quinze ans et de vingt-cinq ans antérieurement
+-# applicables » : rien avant le 1er juillet 2011, quatre mois au second semestre
++# autres. L'article 6 du décret n° 2011-2103 du 30 décembre 2011 indexe le
++# relèvement sur l'« année au cours de laquelle est atteinte la durée de
++# services de quinze ans applicable antérieurement » à la loi, et de même pour
++# vingt-cinq ans (son article 4 relève au même pas les LIMITES de durée de
++# services de L. 4139-16, qui sont une autre règle) : rien avant le 1er
++# juillet 2011, quatre mois au second semestre
+ # 2011, neuf mois en 2012, un an et deux mois en 2013, un an et sept mois en
+ # 2014, deux ans à partir de 2015. La colonne `annee_atteinte` porte donc
+ # l'année où le militaire réunit l'ancienne durée, `2011.5` désignant le
+diff --git a/data/reference/regimes/fonction_publique_etat.yaml b/data/reference/regimes/fonction_publique_etat.yaml
+index 587f3dd..6f077b2 100644
+--- a/data/reference/regimes/fonction_publique_etat.yaml
++++ b/data/reference/regimes/fonction_publique_etat.yaml
+@@ -32,7 +32,7 @@ inventaire:
+     - {reference: "code des pensions civiles et militaires de retraite, L. 14 bis (âge d'annulation de la décote, par classement)", id: LEGIARTI000047449763}
+     - {reference: "code des pensions civiles et militaires de retraite, L. 25 (jouissance différée de la pension militaire)", id: LEGIARTI000047452796}
+     - {reference: "loi n° 2023-270 du 14 avril 2023, article 10, XXIV (montée en charge des âges classés et militaires)", id: LEGIARTI000047447812}
+-    - {reference: "décret n° 2011-2103 du 30 décembre 2011, articles 2 et 4 (relèvement des âges classés et des durées de services militaires)", id: LEGIARTI000025100416}
++    - {reference: "décret n° 2011-2103 du 30 décembre 2011, articles 2, 4 et 6 (relèvement des âges classés, des limites de durée de services des militaires et des durées de services qui ouvrent leur pension)", id: LEGIARTI000025100416}
+   manque: >-
+     Les bonifications de SERVICE — dépaysement, campagne, services aériens —
+     ne sont pas servies, faute de connaître le corps et le détail des
+diff --git a/data/reference/regles/ouverture_pension_militaire.yaml b/data/reference/regles/ouverture_pension_militaire.yaml
+index 52dc34c..fd6161b 100644
+--- a/data/reference/regles/ouverture_pension_militaire.yaml
++++ b/data/reference/regles/ouverture_pension_militaire.yaml
+@@ -774,18 +774,6 @@ approximations:
+     vingt ans de services, liquide au moteur en février 2012, à cinquante ans et quatre
+     mois (6 928 € par an) ; au texte, en octobre 2013, à cinquante-deux ans : vingt mois
+     de pension en moins, 11 547 € ; les générations de 1961 à 1964 seules
+-- version: [reforme_2023, suspension_de_2026]
+-  ecart: >-
+-    le moteur lit le G de 2023 à la date, et non par génération : cinquante-trois ans et
+-    trois mois pour la génération 1974, cinquante-trois et demi pour 1975, cinquante-quatre
+-    pour 1977 ; la caisse, puis la loi de 2025 pour les pensions de septembre 2026,
+-    donnent cinquante-deux ans et neuf mois pour 1974 et le premier trimestre de 1975,
+-    cinquante-trois pour la suite de 1975, cinquante-trois et demi pour 1977
+-  effet: >-
+-    le non-officier né en mars 1975, engagé à vingt-quatre ans et parti à quarante avec
+-    seize ans de services, liquide au moteur en octobre 2028, à cinquante-trois ans et
+-    demi (7 138 € par an) ; au texte, en janvier 2028 : neuf mois de pension de plus,
+-    5 354 € ; six mois pour les générations 1974, 1976 et 1977, trois pour 1978
+ - version: [statut_general_de_2005, loi_de_2010, decret_de_decembre_2011, loi_de_2014,
+     reforme_2023, suspension_de_2026]
+   ecart: >-
+diff --git a/tests/test_donnees.py b/tests/test_donnees.py
+index fc131e9..8df990d 100644
+--- a/tests/test_donnees.py
++++ b/tests/test_donnees.py
+@@ -3297,6 +3297,26 @@ def test_les_statuts_classes_atteignent_un_regime_qui_sert_la_categorie_active(
+         assert servants, f"{statut} : aucun régime ne sert la catégorie active"
+ 
+ 
++def test_l_age_differe_des_militaires_suit_le_tableau_de_2025():
++    """L'âge de la pension militaire différée (L. 25, 2° à 4°) des nés depuis
++    septembre 1971 : le tableau par génération que la loi n° 2025-1403,
++    article 105, III, 6°, écrit au G du XXIV de l'article 10 de la loi de 2023,
++    pour les pensions qui prennent effet depuis le 1er septembre 2026, et que
++    la caisse appliquait déjà par génération ; non la lecture à la date, de
++    trois à neuf mois plus tardive pour les nés de 1974 à 1978. Les valeurs
++    sont celles du texte (legislation/age_jouissance_differee_militaires_par_version.csv,
++    lignes de 2026)."""
++    from retraite_notionnelle.config import RACINE_DONNEES
++    from retraite_notionnelle.donnees.tables_du_droit import AgesJouissanceMilitaire
++
++    jouissance = AgesJouissanceMilitaire(RACINE_DONNEES)
++    attendu = {1971.667: 52.25, 1972: 52.5, 1973: 52.75, 1974: 52.75, 1975: 52.75,
++               1975.25: 53.0, 1976: 53.25, 1977: 53.5, 1978: 53.75, 1979: 54.0,
++               1990: 54.0}
++    for generation, age in attendu.items():
++        assert jouissance.age(generation)[0] == pytest.approx(age), generation
++
++
+ def test_les_tables_de_la_categorie_active_et_des_militaires_sont_completes():
+     """Deux classements, deux catégories militaires, et rien de plus.
+ 

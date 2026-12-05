@@ -1,0 +1,1320 @@
+diff --git a/data/reference/legislation/journal_de_veille/2026-11-20-action-191-sauvegarde-de-2023.yaml b/data/reference/legislation/journal_de_veille/2026-11-20-action-191-sauvegarde-de-2023.yaml
+new file mode 100644
+index 0000000..37dca17
+--- /dev/null
++++ b/data/reference/legislation/journal_de_veille/2026-11-20-action-191-sauvegarde-de-2023.yaml
+@@ -0,0 +1,34 @@
++date: "2026-11-20"
++session: "action 191 : la clause de sauvegarde de la carrière longue de 2023, appliquée en entier"
++consulte: >-
++  L'index du Journal officiel du dépôt, à jour au 16 novembre 2026 : le décret
++  n° 2023-436 du 3 juin 2023, articles 7, 8 (JORFARTI000047625907) et 9
++  (JORFARTI000047625914). La circulaire Cnav 2023-14 du 10 juillet 2023, lue
++  en entier dans le PDF de la base de législation de la Cnav
++  (sha256:a89060fe655625bcad2ff6e23428578797507ea3f42e2a796fd5303b07a36509),
++  points 4.2 et 9.2. L'index LEGI, à la même date : L. 351-8 du code de la
++  sécurité sociale (LEGIARTI000047452736, LEGIARTI000051289852), L. 634-2,
++  L. 14 et L. 25 bis du code des pensions (LEGIARTI000047452815,
++  LEGIARTI000048844775), L. 732-25 puis L. 732-24 du code rural
++  (LEGIARTI000047452862, LEGIARTI000053280317), L. 643-3, l'article 20 du
++  décret n° 2003-1306 et l'article 16 du décret n° 2004-1056, leurs articles
++  26-1 et 22 ter, l'article 16 de l'arrêté du 30 décembre 1970 de l'Ircantec.
++  L'index KALI au 13 novembre 2026 : les articles 84 et 85 de l'accord
++  Agirc-Arrco du 17 novembre 2017.
++trouve: >-
++  La clause de l'article 8 garde l'âge des rédactions d'avant aux nés du
++  1er septembre 1961 au 31 décembre 1963 qui en avaient la durée avant le
++  1er septembre 2023 ; la pension est au taux plein (L. 351-8, 4° ter ; L. 14
++  du code des pensions ; L. 732-25 du code rural), proratisée sur la durée de
++  la loi de 2023, et la complémentaire suit le taux plein. Le moteur disait
++  le droit non ouvert, au taux de 49,375 % pour l'exemple 1 de la circulaire.
++  Écrit : deux fiches, carriere_longue_sauvegarde_de_2023 et
++  taux_plein_carriere_longue, que le moteur lit par leurs versions ; les trois
++  exemples de la circulaire entrent aux exemples officiels. Détail :
++  docs/feuille_de_route/191/2026-11-20-sauvegarde-de-2023.md.
++reste: >-
++  Ce que la CNRACL et le fonds des ouvriers de l'État font de la clause et du
++  coefficient de minoration : leurs décrets ne reprennent pas la phrase de
++  L. 14, et aucune instruction de la CNRACL n'a été lue. Le versement pour la
++  retraite au titre de l'apprentissage, que la circulaire écarte de la durée
++  acquise, n'est pas une période du modèle.
+diff --git a/data/reference/regles/carriere_longue_sauvegarde_de_2023.yaml b/data/reference/regles/carriere_longue_sauvegarde_de_2023.yaml
+new file mode 100644
+index 0000000..a5866a7
+--- /dev/null
++++ b/data/reference/regles/carriere_longue_sauvegarde_de_2023.yaml
+@@ -0,0 +1,160 @@
++schema_version: 1
++id: carriere_longue_sauvegarde_de_2023
++intitule: >-
++  La clause de sauvegarde de la carrière longue de 2023 : l'assuré né du 1er septembre
++  1961 au 31 décembre 1963 qui avait, avant le 1er septembre 2023, la durée cotisée que
++  demandaient les rédactions d'avant peut demander, pour une pension prenant effet à
++  compter de cette date, l'âge de ces rédactions (décret n° 2023-436, article 8).
++domaine: depart_anticipe
++regimes: [cancava, cnracl, fonction_publique_etat, fspoeie, msa_non_salaries, msa_salaries,
++  organic, regime_general, rsi]
++etape: ouvrir_le_droit
++face: droit
++etat: conforme
++lit:
++- la date de naissance de la personne, au mois
++- la durée cotisée, périodes réputées comprises, acquise avant le 1er septembre 2023
++- les portes de la carrière longue et la durée requise des rédactions d'avant
++- liquidation.date_effet
++ecrit:
++- l'âge de la carrière longue des rédactions d'avant, que « ouvrir le droit » oppose au
++  départ et que la datation des départs lit pour le régime qui attend
++dates_qui_decident:
++- liquidation.date_effet
++# Les versions forment un partage de la date d'effet de la pension (§ 4.1). Le moteur
++# (droit/ouvrir.js, `sauvegardeDe2023`) lit : `existe` ; `regimes`, ceux dont la clause
++# nomme les articles ; `nes_du` et `nes_au`, l'année et le mois de naissance des
++# générations qu'elle vise, bornes comprises ; `duree_acquise_avant`, l'année et le mois
++# avant le premier jour desquels la durée s'acquiert, sous les rédactions d'avant.
++versions:
++- id: avant_le_decret_du_3_juin_2023
++  statut: lue
++  textes:
++  - {id: JORFARTI000047625914, article: "décret n° 2023-436, article 9", publie_le: 2023-06-04, lu_le: 2026-11-20}
++  nee_de: JORFARTI000047625914
++  bornes:
++    liquidation.date_effet: [null, 2023-09-01]
++  contenu:
++    droit: >-
++      « Les dispositions du présent décret s'appliquent aux pensions prenant effet à
++      compter du 1er septembre 2023 » (article 9) : avant, la pension s'ouvre sous les
++      rédactions que la clause garde, et la clause n'a pas d'objet
++    parametres:
++      existe: false
++  exemples: aucun trouvé
++  exemples_cherches: >-
++    la circulaire Cnav n° 2023-14 du 10 juillet 2023, lue en entier le 20 novembre 2026 :
++    ses exemples sont tous des pensions prenant effet à compter du 1er septembre 2023
++- id: decret_du_3_juin_2023
++  statut: lue
++  textes:
++  - {id: JORFARTI000047625907, article: "décret n° 2023-436, article 8", publie_le: 2023-06-04, lu_le: 2026-11-20}
++  - {id: LEGIARTI000029134997, article: "décret n° 2003-1306, article 26-1", en_vigueur: 2014-06-26, lu_le: 2026-11-20}
++  - {id: LEGIARTI000029134294, article: "décret n° 2004-1056, article 22 ter", en_vigueur: 2014-06-26, lu_le: 2026-11-20}
++  nee_de: JORFARTI000047625907
++  bornes:
++    liquidation.date_effet: [2023-09-01, null]
++  contenu:
++    droit: >-
++      « Par dérogation aux dispositions de l'article 3 du présent décret, les assurés nés
++      entre le 1er septembre 1961 et le 31 décembre 1963 et qui justifient, avant le 1er
++      septembre 2023, d'une durée d'assurance mentionnée aux articles D. 16-1 et D. 16-2
++      du code des pensions civiles et militaires de retraite, D. 732-40 du code rural et
++      de la pêche maritime et L. 161-17-3, D. 351-1-1 et D. 351-1-2 du code de la sécurité
++      sociale, dans leur rédaction antérieure à l'entrée en vigueur du présent décret,
++      peuvent demander à bénéficier, pour une pension prenant effet à compter du 1er
++      septembre 2023, d'un âge d'ouverture du droit à pension abaissé dans les conditions
++      prévues aux articles D. 16-1 du code des pensions civiles et militaires de retraite,
++      D. 732-40 du code rural et de la pêche maritime et D. 351-1-1 du code de la sécurité
++      sociale dans leur rédaction antérieure à l'entrée en vigueur du présent décret »
++      (article 8) ; « Les trimestres validés au titre de l'AVPF, de l'Ava ainsi que les
++      VPLR effectués pour la prise en compte des années d'apprentissage ne doivent pas
++      être retenus pour apprécier la durée d'assurance cotisée acquise avant le 1er
++      septembre 2023. La retraite est calculée au taux plein, conformément aux
++      dispositions de l'article L. 351-8, 4°ter. Toutefois, pour la détermination de la
++      durée de proratisation, la durée d'assurance maximum à retenir doit tenir compte de
++      l'augmentation de la durée nécessaire pour obtenir le taux plein » (circulaire Cnav
++      n° 2023-14, point 9.2)
++    beneficiaire: >-
++      l'assuré né du 1er septembre 1961 au 31 décembre 1963 qui avait la durée des
++      rédactions d'avant au 31 août 2023
++    parametres:
++      existe: true
++      regimes: [cancava, cnracl, fonction_publique_etat, fspoeie, msa_non_salaries,
++        msa_salaries, organic, regime_general, rsi]
++      nes_du: [1961, 9]
++      nes_au: [1963, 12]
++      duree_acquise_avant: [2023, 9]
++  exemples:
++  - cnav_2023_14_sauvegarde_1962
++  - cnav_2023_14_sauvegarde_1963_octobre
++  - cnav_2023_14_sauvegarde_1963_avpf
++approximations:
++- version: [decret_du_3_juin_2023]
++  ecart: >-
++    L'article 8 nomme les articles du code des pensions, non le décret n° 2003-1306 de
++    la CNRACL ni le décret n° 2004-1056 des ouvriers de l'État, qui appliquent L. 25 bis
++    « dans les conditions et selon les modalités prévues aux articles D. 16-1 à D. 16-3
++    » (articles 26-1 et 22 ter) ; la notice du décret vise les « régimes spéciaux de la
++    fonction publique ». Le modèle leur ouvre la clause. Aucune instruction de la CNRACL
++    n'a été lue.
++  effet: non mesuré ; les fonctionnaires territoriaux et hospitaliers et les ouvriers de l'État de ces générations partis sous la clause
++- version: [decret_du_3_juin_2023]
++  ecart: >-
++    La clause s'ouvre « à leur demande » : le modèle la tient pour demandée dès qu'un
++    départ déclaré ou un régime qui attend en a besoin, et ne la propose pas comme âge
++    de départ d'un cas type (`ageCarriereLongue`), qui continue de lire la rédaction de
++    son départ. Le versement pour la retraite au titre de l'apprentissage, que la
++    circulaire écarte de la durée acquise, n'est pas une période du modèle.
++  effet: non mesuré
++sources:
++  lu_le: 2026-11-20
++  prochaine_relecture: 2027-05-31
++  a_relire:
++  - >-
++    Lire ce que la CNRACL et le fonds des ouvriers de l'État font de la clause, et si la
++    pension qu'elle ouvre y porte le coefficient de minoration (fiche
++    taux_plein_carriere_longue).
++  lectures:
++  - type: jorf
++    reference: >-
++      décret n° 2023-436 du 3 juin 2023 (JORFTEXT000047625782), articles 8
++      (JORFARTI000047625907) et 9 (JORFARTI000047625914), lus dans l'index JORF du 16
++      novembre 2026
++    date: 2023-06-04
++  - type: circulaire_cnav
++    reference: >-
++      circulaire Cnav n° 2023-14 du 10 juillet 2023, point 9.2 et ses trois exemples,
++      point 4.2 (« La retraite anticipée pour carrière longue est obligatoirement
++      calculée au taux plein de 50% », L. 351-8, 4° ter) ; copie du 20 novembre 2026,
++      sha256:a89060fe655625bcad2ff6e23428578797507ea3f42e2a796fd5303b07a36509
++    url: https://legislation.lassuranceretraite.fr/Pdf/circulaire_cnav_2023_14_10072023.pdf
++    date: 2023-07-10
++  - type: legifrance
++    reference: >-
++      décret n° 2003-1306, article 26-1 (LEGIARTI000029134997), et décret n° 2004-1056,
++      article 22 ter (LEGIARTI000029134294), lus dans l'index LEGI du 16 novembre 2026 :
++      L. 25 bis s'y applique dans les conditions des articles D. 16-1 à D. 16-3 du code
++      des pensions
++    date: 2014-06-26
++code:
++  javascript: >-
++    moteur/js/droit/ouvrir.js : sauvegardeDe2023, carriereLongueAcquise, ouvrir ;
++    moteur/js/droit/departs.js : carriereLongueAcquise, ouvertureDe
++  parametres: >-
++    contenu.parametres de chaque version : existe, regimes, nes_du, nes_au,
++    duree_acquise_avant
++  tests: [tests/test_sauvegarde_de_2023.py, tests/test_departs.py, tests/test_oracle.py]
++  moteur: >-
++    Le paquet du site porte ses versions.
++historique:
++- >-
++  2026-11-20 — écrite sur le choix du propriétaire (« Sauvegarde de 2023, puis étape
++  3 »), après la vérification de la carrière longue aux bascules, qui n'en gardait que
++  la date, et à toutes les générations.
++effet: >-
++  Né le 4 février 1962, 168 trimestres cotisés fin 2022, départ au 1er octobre 2023 : le
++  modèle disait le droit « non ouvert », au taux de 49,375 % ; il part par la carrière
++  longue, au taux plein, sur 168/169. Le régime qui attend après un départ d'avant
++  septembre 2023 ne garde plus l'âge de la rédaction d'avant qu'aux générations de la
++  clause.
+diff --git a/data/reference/regles/coefficients_anticipation_agirc_arrco.yaml b/data/reference/regles/coefficients_anticipation_agirc_arrco.yaml
+index 27d2d17..d926b45 100644
+--- a/data/reference/regles/coefficients_anticipation_agirc_arrco.yaml
++++ b/data/reference/regles/coefficients_anticipation_agirc_arrco.yaml
+@@ -712,7 +712,7 @@ versions:
+       exonerations:
+       - motifs: [inaptitude, taux_plein_anciens_deportes_internes,
+           taux_plein_meres_de_famille_ouvrieres, taux_plein_travailleurs_manuels,
+-          taux_plein_anciens_combattants_prisonniers]
++          taux_plein_anciens_combattants_prisonniers, taux_plein_carriere_longue]
+         regimes: null
+       - motifs: [taux_plein_a_soixante_cinq_ans]
+         regimes: [agirc, agirc_arrco, agirc_entreprises_nouvelles, arrco, arrco_tranche_2,
+diff --git a/data/reference/regles/taux_plein_carriere_longue.yaml b/data/reference/regles/taux_plein_carriere_longue.yaml
+new file mode 100644
+index 0000000..a820a15
+--- /dev/null
++++ b/data/reference/regles/taux_plein_carriere_longue.yaml
+@@ -0,0 +1,174 @@
++schema_version: 1
++id: taux_plein_carriere_longue
++intitule: >-
++  La pension dont l'âge est abaissé pour carrière longue est servie au taux plein, sans
++  coefficient de minoration, quelle que soit la durée d'assurance (L. 351-8, 4° ter ;
++  L. 14, I, du code des pensions ; L. 732-25 du code rural), pour les pensions prenant
++  effet à compter du 1er septembre 2023.
++domaine: decote_surcote
++regimes: [regime_general, msa_salaries, cancava, organic, rsi, fonction_publique_etat,
++  msa_non_salaries]
++etape: liquider_chaque_regime
++face: droit
++etat: conforme
++lit:
++- ce qui ouvre la liquidation, que dit « ouvrir le droit » (la carrière longue)
++- liquidation.date_effet
++ecrit:
++- le taux plein du régime, sans décote, que « liquider chaque régime » applique, celui
++  que le minimum contributif demande et celui que les complémentaires suivent
++dates_qui_decident:
++- liquidation.date_effet
++# Les versions forment un partage de la date d'effet de la pension (§ 4.1). Le moteur
++# (droit/categories.js, `tauxPleinDeLaCarriereLongue`) lit : `existe` ; `regimes`, ceux
++# dont le texte écarte la décote de la pension que la carrière longue ouvre.
++versions:
++- id: avant_la_loi_du_14_avril_2023
++  statut: lue
++  textes:
++  - {id: LEGIARTI000028498855, article: L. 351-8, en_vigueur: 2014-01-22, lu_le: 2026-11-20}
++  nee_de: LEGIARTI000028498855
++  bornes:
++    liquidation.date_effet: [null, 2023-09-01]
++  contenu:
++    droit: >-
++      L. 351-8, rédaction du 22 janvier 2014 au 1er septembre 2023 : aucun 4° ter. La
++      carrière longue demande la durée requise en durée cotisée, et la pension qu'elle
++      ouvre a le taux plein par sa durée
++    parametres:
++      existe: false
++  exemples: aucun trouvé
++  exemples_cherches: >-
++    la circulaire Cnav n° 2023-14 du 10 juillet 2023, lue en entier le 20 novembre 2026 :
++    ses exemples sont tous des pensions prenant effet à compter du 1er septembre 2023
++- id: loi_du_14_avril_2023
++  statut: lue
++  textes:
++  - {id: LEGIARTI000047452736, article: L. 351-8, en_vigueur: 2023-09-01, lu_le: 2026-11-20}
++  - {id: LEGIARTI000051289852, article: L. 351-8, en_vigueur: 2025-02-28, lu_le: 2026-11-20}
++  - {id: LEGIARTI000036391466, article: L. 634-2, en_vigueur: 2018-01-01, lu_le: 2026-11-20}
++  - {id: LEGIARTI000048697333, article: L. 634-2, en_vigueur: 2023-12-28, lu_le: 2026-11-20}
++  - {id: LEGIARTI000047452815, article: "L. 14 du code des pensions civiles et militaires de retraite", en_vigueur: 2023-09-01, lu_le: 2026-11-20}
++  - {id: LEGIARTI000048844775, article: "L. 14 du code des pensions civiles et militaires de retraite", en_vigueur: 2023-12-31, lu_le: 2026-11-20}
++  - {id: LEGIARTI000047452862, article: "L. 732-25 du code rural et de la pêche maritime", en_vigueur: 2023-09-01, lu_le: 2026-11-20}
++  - {id: LEGIARTI000053280317, article: "L. 732-24 du code rural et de la pêche maritime", en_vigueur: 2026-01-01, lu_le: 2026-11-20}
++  - {id: LEGIARTI000048065521, article: "arrêté du 30 décembre 1970, article 16", en_vigueur: 2023-09-14, lu_le: 2026-11-20}
++  - {id: KALIARTI000036731926, article: "accord national interprofessionnel du 17 novembre 2017, article 84", en_vigueur: 2019-01-01, lu_le: 2026-11-20}
++  - {id: LEGIARTI000047985955, article: "décret n° 2003-1306, article 20", en_vigueur: 2023-09-01, lu_le: 2026-11-20}
++  - {id: LEGIARTI000054590030, article: "décret n° 2003-1306, article 20", en_vigueur: 2026-08-01, lu_le: 2026-11-20}
++  - {id: LEGIARTI000047985971, article: "décret n° 2004-1056, article 16", en_vigueur: 2023-09-01, lu_le: 2026-11-20}
++  - {id: LEGIARTI000054590056, article: "décret n° 2004-1056, article 16", en_vigueur: 2026-08-01, lu_le: 2026-11-20}
++  nee_de: LEGIARTI000047452736
++  bornes:
++    liquidation.date_effet: [2023-09-01, null]
++  contenu:
++    droit: >-
++      « Bénéficient du taux plein même s'ils ne justifient pas de la durée requise
++      d'assurance ou de périodes équivalentes dans le régime général et un ou plusieurs
++      autres régimes obligatoires : […] 4° ter Les assurés dont l'âge mentionné au même
++      premier alinéa est abaissé dans des conditions prévues à l'article L. 351-1-1 »
++      (L. 351-8, « pensions prenant effet à compter du 1er septembre 2023 ») ; « Le
++      coefficient de minoration n'est pas applicable aux assurés dont l'âge mentionné au
++      premier alinéa du 1° du I de l'article L. 24 du présent code est abaissé dans les
++      conditions prévues à l'article L. 25 bis » (L. 14, I, du code des pensions) ; « Le
++      coefficient de minoration n'est pas applicable aux assurés dont l'âge mentionné à
++      l'article L. 732-18 du présent code est abaissé dans les conditions prévues à
++      l'article L. 732-18-1 » (L. 732-25 du code rural, jusqu'au 31 décembre 2025) ; « Ce
++      coefficient n'est applicable ni aux assurés mentionnés à l'article L. 351-8 du code
++      de la sécurité sociale, sous réserve de l'exclusion » de son 4° (L. 732-24 du code
++      rural, depuis le 1er janvier 2026) ; « La retraite anticipée pour
++      carrière longue est obligatoirement calculée au taux plein de 50% » (circulaire
++      Cnav n° 2023-14, point 4.2)
++    beneficiaire: l'assuré dont la carrière longue ouvre la pension
++    parametres:
++      existe: true
++      regimes: [regime_general, msa_salaries, cancava, organic, rsi,
++        fonction_publique_etat, msa_non_salaries]
++  exemples:
++  - cnav_2023_14_sauvegarde_1962
++  - cnav_2023_14_sauvegarde_1963_octobre
++approximations:
++- version: [loi_du_14_avril_2023]
++  ecart: >-
++    Le III de l'article 20 du décret n° 2003-1306 (CNRACL) et le III de l'article 16 du
++    décret n° 2004-1056 (ouvriers de l'État), dans leurs rédactions du 1er septembre
++    2023 et suivantes, ne reprennent pas la phrase de L. 14 : le modèle garde à ces deux
++    régimes leur coefficient de minoration, qui ne joue que pour le départ sous la
++    clause de sauvegarde de 2023, sans la durée de la génération. La pratique de la
++    CNRACL n'a pas été lue.
++  effet: >-
++    1,25 % par trimestre manquant, un ou deux trimestres, sur la pension du
++    fonctionnaire territorial ou hospitalier parti sous la clause de sauvegarde
++- version: [loi_du_14_avril_2023]
++  ecart: >-
++    Le régime de base des professions libérales (L. 643-3, II) n'est pas lu ici : la
++    clause de sauvegarde de 2023 ne nomme pas ses articles, et la carrière longue y
++    demande la durée de la génération.
++  effet: aucun connu
++sources:
++  lu_le: 2026-11-20
++  prochaine_relecture: 2027-05-31
++  a_relire:
++  - >-
++    Lire si la CNRACL et le fonds des ouvriers de l'État servent sans coefficient de
++    minoration la pension que la carrière longue ouvre : leurs décrets ne l'écrivent
++    pas, L. 14 du code des pensions l'écrit pour les fonctionnaires de l'État.
++  lectures:
++  - type: legifrance
++    reference: >-
++      L. 351-8 CSS, rédaction du 1er septembre 2023 (LEGIARTI000047452736), 4° ter, et
++      la précédente (LEGIARTI000028498855), sans lui ; L. 14 du code des pensions,
++      rédaction du 1er septembre 2023 (LEGIARTI000047452815) ; L. 732-25 du code rural,
++      rédaction du 1er septembre 2023 (LEGIARTI000047452862), abrogé le 1er janvier
++      2026, où L. 732-24 (LEGIARTI000053280317) renvoie à L. 351-8 ; L. 351-8 du 28
++      février 2025 (LEGIARTI000051289852) et L. 14 du 31 décembre 2023
++      (LEGIARTI000048844775) gardent la phrase mot pour mot ; L. 634-2 CSS
++      (LEGIARTI000036391466), qui rend les chapitres Ier à V du titre V du livre III
++      applicables aux artisans et aux commerçants ; lus dans l'index LEGI du 16
++      novembre 2026
++    date: 2023-09-01
++  - type: legifrance
++    reference: >-
++      décret n° 2003-1306, article 20, III, rédaction du 1er septembre 2023
++      (LEGIARTI000047985955) et du 1er août 2026 (LEGIARTI000054590030) ; décret
++      n° 2004-1056, article 16, III, rédaction du 1er septembre 2023
++      (LEGIARTI000047985971) : ni l'un ni l'autre n'écarte le coefficient de minoration
++      de la pension de la carrière longue
++    date: 2023-09-01
++  - type: circulaire_cnav
++    reference: >-
++      circulaire Cnav n° 2023-14 du 10 juillet 2023, points 4.2 et 9.2 ; copie du 20
++      novembre 2026,
++      sha256:a89060fe655625bcad2ff6e23428578797507ea3f42e2a796fd5303b07a36509
++    url: https://legislation.lassuranceretraite.fr/Pdf/circulaire_cnav_2023_14_10072023.pdf
++    date: 2023-07-10
++  - type: autre
++    reference: >-
++      accord national interprofessionnel du 17 novembre 2017 (Agirc-Arrco), article 84,
++      3 (KALIARTI000036731926) : la pension est servie sans coefficient « à l'âge auquel
++      il a obtenu la pension d'assurance vieillesse du régime général ou du régime des
++      assurances sociales agricoles à taux plein » ; arrêté du 30 décembre 1970
++      (Ircantec), article 16, I, 1°, a (LEGIARTI000048065521) : le coefficient n'est pas
++      applicable aux « agents et anciens agents admis à faire liquider leur retraite au
++      régime général en application de l'article L. 351-1-1 » ; lus dans les index KALI
++      du 13 novembre et LEGI du 16 novembre 2026
++    date: 2023-09-14
++code:
++  javascript: >-
++    moteur/js/droit/categories.js : tauxPleinDeLaCarriereLongue, tauxPleinParCategorie ;
++    moteur/js/droit/liquider.js : liquiderChaqueRegime, abattementPoints,
++    abattementRegimeDeBase, eligibleAgricole
++  parametres: >-
++    contenu.parametres de chaque version : existe, regimes
++  tests: [tests/test_sauvegarde_de_2023.py, tests/test_oracle.py]
++  moteur: >-
++    Le paquet du site porte ses versions.
++historique:
++- >-
++  2026-11-20 — écrite avec la clause de sauvegarde de 2023 (fiche
++  carriere_longue_sauvegarde_de_2023), dont elle sert le taux.
++effet: >-
++  La pension que la clause de sauvegarde de 2023 ouvre sans la durée de la génération
++  est servie au taux plein : 50 % au lieu de 49,375 % pour un trimestre manquant, et sa
++  complémentaire sans coefficient d'anticipation. Les autres carrières longues ont déjà
++  la durée requise.
+diff --git a/data/reference/textes/perimetre.yaml b/data/reference/textes/perimetre.yaml
+index d87e3a9..7954199 100644
+--- a/data/reference/textes/perimetre.yaml
++++ b/data/reference/textes/perimetre.yaml
+@@ -117,7 +117,7 @@ accords:
+ 
+ cliquet:
+   # Les rédactions sans aucun statut. Il ne peut que décroître.
+-  redactions_sans_statut: 9212
++  redactions_sans_statut: 9208
+   # Le sixième cliquet de la note de décision 0009, l'alarme « loi modifiée »
+   # (src/retraite_notionnelle/noyau/textes.py, `alarme`). Toute rédaction en
+   # vigueur ou à venir d'un article qu'une fiche cite a sa réponse dans cette
+diff --git a/docs/feuille_de_route/191/2026-11-20-etape-3-carriere-longue-aux-bascules.md b/docs/feuille_de_route/191/2026-11-20-etape-3-carriere-longue-aux-bascules.md
+index 9230b82..69f34bb 100644
+--- a/docs/feuille_de_route/191/2026-11-20-etape-3-carriere-longue-aux-bascules.md
++++ b/docs/feuille_de_route/191/2026-11-20-etape-3-carriere-longue-aux-bascules.md
+@@ -1,16 +1,16 @@
+ # Avant l'étape 3 de la note 0009 : la carrière longue aux bascules de 2023 et de 2026
+ 
+ **Reprise, au 20 novembre 2026.** L'étape 3 de la note de décision 0009 n'est
+-pas lancée : le propriétaire a demandé d'abord cette vérification, et décide
+-de la suite. Elle est faite. Quand un régime attend son ouverture après le
+-départ déclaré, le moteur lisait la carrière longue et la durée requise dans
+-le texte du départ déclaré ; il les lit maintenant dans le texte de chaque
+-date d'effet essayée, les durées restant celles du départ déclaré, et sans
+-reculer une date que le texte du départ ouvrait. Reste, au propriétaire :
+-lancer ou non l'étape 3, dont le brief est « Pour l'étape 3 » dans
+-`/mnt/project-files/architecture/191-briefs-amendes.md` ; et écrire ou non
+-la clause de sauvegarde de l'article 8 du décret n° 2023-436, dont le moteur
+-ne garde que la date. Le détail est dans cette note.
++pas lancée : le propriétaire a demandé d'abord deux corrections, qui sont
++faites. Quand un régime attend son ouverture après le départ déclaré, le
++moteur lit la carrière longue et la durée requise dans le texte de chaque date
++d'effet essayée, les durées restant celles du départ déclaré. Et la clause de
++sauvegarde de l'article 8 du décret n° 2023-436 est écrite en entier, dans
++deux fiches que le moteur lit : voir `2026-11-20-sauvegarde-de-2023.md`.
++Reste à lancer l'étape 3, dans une session neuve : son brief est « Pour
++l'étape 3 » dans `/mnt/project-files/architecture/191-briefs-amendes.md`. Au
++propriétaire : ce que la CNRACL fait de la clause et de la décote, que ses
++décrets ne disent pas. Le détail de la vérification est dans cette note.
+ 
+ Le 20 novembre 2026, une session de vérification, sur le choix du
+ propriétaire au point d'arrêt de l'étape 2 (« Vérifier d'abord la carrière
+diff --git a/docs/feuille_de_route/191/2026-11-20-sauvegarde-de-2023.md b/docs/feuille_de_route/191/2026-11-20-sauvegarde-de-2023.md
+new file mode 100644
+index 0000000..75c692c
+--- /dev/null
++++ b/docs/feuille_de_route/191/2026-11-20-sauvegarde-de-2023.md
+@@ -0,0 +1,64 @@
++# La clause de sauvegarde de la carrière longue de 2023, appliquée en entier
++
++Le 20 novembre 2026, sur le choix du propriétaire (« Sauvegarde de 2023, puis
++étape 3 »), une session sur Fable 5.2 écrit la clause que la vérification du
++même jour (`2026-11-20-etape-3-carriere-longue-aux-bascules.md`) ne gardait
++que pour la date, et à toutes les générations. L'étape 3 de la note de
++décision 0009 n'est pas lancée : elle s'ouvre dans une session neuve.
++
++**Le texte.** Décret n° 2023-436 du 3 juin 2023, article 8
++(JORFARTI000047625907) : les assurés nés du 1er septembre 1961 au 31 décembre
++1963 qui justifient, avant le 1er septembre 2023, de la durée que demandaient
++D. 16-1 et D. 16-2 du code des pensions, D. 732-40 du code rural et
++L. 161-17-3, D. 351-1-1 et D. 351-1-2 du code de la sécurité sociale « dans
++leur rédaction antérieure » peuvent demander, pour une pension prenant effet à
++compter du 1er septembre 2023, l'âge de ces rédactions. Circulaire Cnav
++n° 2023-14, point 9.2, relue en entier : l'AVPF ne compte pas dans la durée
++acquise ; taux plein par le 4° ter de L. 351-8 ; proratisation sur la durée de
++la loi de 2023. Ses trois exemples sont entrés dans
++`tests/temoins/exemples_officiels.yaml` (`cnav_2023_14_sauvegarde_*`).
++
++**Ce que le moteur rendait.** Né le 4 février 1962, 168 trimestres cotisés fin
++2022, départ au 1er octobre 2023 (exemple 1) : droit « non ouvert », taux de
++49,375 %, coefficient d'anticipation de 0,99 à l'Agirc-Arrco, 23 731 euros par
++an. La circulaire : carrière longue, taux plein, 168/169.
++
++**Ce qu'il rend.** Carrière longue, 50 %, 168/169, la complémentaire sans
++coefficient : 24 015 euros par an. Née le 13 octobre 1963 (exemple 2) : départ
++à soixante ans, le 1er novembre 2023, 170/170. Née le 4 février 1963 avec
++quatre trimestres d'AVPF (exemple 3) : pas de clause, droit non ouvert.
++
++**Comment.** Deux fiches neuves, que le moteur lit par leurs versions.
++`carriere_longue_sauvegarde_de_2023` porte les générations, les régimes et le
++jour avant lequel la durée s'acquiert : `ouvrir.sauvegardeDe2023` relit la
++carrière au dernier mois d'avant ce jour, où les portes, la durée requise et
++les périodes réputées cotisées sont celles des rédactions d'avant, et où 2023
++ne compte que ses trimestres civils écoulés. Aucune date n'entre dans le code.
++`taux_plein_carriere_longue` porte les régimes dont le texte écarte la décote
++de la pension que la carrière longue ouvre, pour les pensions prenant effet à
++compter du 1er septembre 2023 : L. 351-8, 4° ter (régime général, salariés
++agricoles, artisans et commerçants par L. 634-2) ; L. 14, I, du code des
++pensions ; L. 732-25 puis L. 732-24 du code rural. La fiche de l'Agirc-Arrco
++nomme ce motif dans sa version en vigueur : l'article 84, 3, de l'accord de
++2017 sert sans coefficient qui a le taux plein du régime général ; l'Ircantec
++de même (arrêté du 30 décembre 1970, article 16, I, 1°, a).
++
++**La date du régime qui attend.** `gardeeParLeTexteDuDepart`, que la
++vérification avait posée, part : la recherche du premier départ lit la clause
++comme l'ouverture la lit. Née le 15 janvier 1964, partie de l'hôpital en août
++2023 avec les 169 trimestres de la rédaction d'avant : son régime général
++était servi le 1er février 2024, à soixante ans ; il l'est le 1er novembre
++2026, à son âge légal, l'article 8 ne nommant pas sa génération.
++
++**Ce qui ne bouge pas.** Aucun des 937 cas de `simulations.json`, aucun rendu
++de page. La suite rapide est verte, et les confrontations de la zone.
++
++**Ce qui reste, au propriétaire.** Le III de l'article 20 du décret
++n° 2003-1306 (CNRACL) et le III de l'article 16 du décret n° 2004-1056
++(ouvriers de l'État) ne reprennent pas la phrase de L. 14 : le modèle ouvre la
++clause à ces deux régimes, qui appliquent L. 25 bis dans les conditions de
++D. 16-1 à D. 16-3, et leur garde le coefficient de minoration, 74,063 % au
++lieu de 75 % pour un trimestre manquant. La pratique de la CNRACL n'a pas été
++lue. La clause n'est pas proposée comme âge de départ d'un cas type
++(`ageCarriereLongue`), qui lit la rédaction de son départ. Le régime de base
++des professions libérales n'est pas nommé par l'article 8.
+diff --git a/moteur/donnees.json b/moteur/donnees.json
+index dc412da..f5b726e 100644
+--- a/moteur/donnees.json
++++ b/moteur/donnees.json
+@@ -26147,6 +26147,20 @@ null
+ }
+ ]
+ },
++"carriere_longue_sauvegarde_de_2023":{
++"dates_qui_decident":["liquidation.date_effet"],
++"id":"carriere_longue_sauvegarde_de_2023",
++"versions":[
++{"bornes":{"liquidation.date_effet":[null,"2023-09-01"]},"exception_de":null,"id":"avant_le_decret_du_3_juin_2023","parametres":{"existe":false},"texte":"JORFARTI000047625914"},
++{
++"bornes":{"liquidation.date_effet":["2023-09-01",null]},
++"exception_de":null,
++"id":"decret_du_3_juin_2023",
++"parametres":{"duree_acquise_avant":[2023,9],"existe":true,"nes_au":[1963,12],"nes_du":[1961,9],"regimes":["cancava","cnracl","fonction_publique_etat","fspoeie","msa_non_salaries","msa_salaries","organic","regime_general","rsi"]},
++"texte":"JORFARTI000047625907"
++}
++]
++},
+ "coefficient_anticipation_ircantec":{
+ "dates_qui_decident":["liquidation.date_effet"],
+ "id":"coefficient_anticipation_ircantec",
+@@ -26469,7 +26483,7 @@ null
+ "parametres":{
+ "exoneration_au_taux_plein":true,
+ "exonerations":[
+-{"motifs":["inaptitude","taux_plein_anciens_deportes_internes","taux_plein_meres_de_famille_ouvrieres","taux_plein_travailleurs_manuels","taux_plein_anciens_combattants_prisonniers"],"regimes":null},
++{"motifs":["inaptitude","taux_plein_anciens_deportes_internes","taux_plein_meres_de_famille_ouvrieres","taux_plein_travailleurs_manuels","taux_plein_anciens_combattants_prisonniers","taux_plein_carriere_longue"],"regimes":null},
+ {"motifs":["taux_plein_a_soixante_cinq_ans"],"regimes":["agirc","agirc_arrco","agirc_entreprises_nouvelles","arrco","arrco_tranche_2","arrco_tranche_2_entreprises_nouvelles","unirs"]}
+ ]
+ },
+@@ -28401,6 +28415,14 @@ null
+ {"bornes":{"liquidation.date_effet":["1983-04-01",null]},"exception_de":null,"id":"ordonnance_du_26_mars_1982","parametres":{"age":"age_legal_par_generation","existe":true,"regimes":["regime_general","msa_salaries","cancava","organic","rsi"]},"texte":"LEGIARTI000006742632"}
+ ]
+ },
++"taux_plein_carriere_longue":{
++"dates_qui_decident":["liquidation.date_effet"],
++"id":"taux_plein_carriere_longue",
++"versions":[
++{"bornes":{"liquidation.date_effet":[null,"2023-09-01"]},"exception_de":null,"id":"avant_la_loi_du_14_avril_2023","parametres":{"existe":false},"texte":"LEGIARTI000028498855"},
++{"bornes":{"liquidation.date_effet":["2023-09-01",null]},"exception_de":null,"id":"loi_du_14_avril_2023","parametres":{"existe":true,"regimes":["regime_general","msa_salaries","cancava","organic","rsi","fonction_publique_etat","msa_non_salaries"]},"texte":"LEGIARTI000047452736"}
++]
++},
+ "taux_plein_meres_de_famille_ouvrieres":{
+ "dates_qui_decident":["liquidation.date_effet"],
+ "id":"taux_plein_meres_de_famille_ouvrieres",
+diff --git a/moteur/js/droit/categories.js b/moteur/js/droit/categories.js
+index be9874f..05b619a 100644
+--- a/moteur/js/droit/categories.js
++++ b/moteur/js/droit/categories.js
+@@ -343,17 +343,44 @@ export function ageDuFonctionnaireParentDeTroisEnfants(moteur, regime, carriere)
+  * `regime`, à la date d'effet de sa pension, ou `null`. Voir
+  * `taux_plein_par_categorie` du Python.
+  */
+-export function tauxPleinParCategorie(moteur, regime, carriere, durees, ageLiquidation) {
++export function tauxPleinParCategorie(moteur, regime, carriere, durees, ageLiquidation,
++  ouverture = null) {
+   const date = dateDEffet(carriere);
+-  if (date === null || !carriere.titresAuTauxPlein) {
++  if (date === null) {
+     return null;
+   }
+-  for (const nom of FICHES_DES_CATEGORIES) {
+-    const regle = moteur.fichesDatees.regle(nom, date);
+-    if (regle && regle.existe && regle.regimes.includes(regime)
+-        && remplit(moteur, nom, regle, carriere, durees, ageLiquidation)) {
+-      return nom;
++  if (carriere.titresAuTauxPlein) {
++    for (const nom of FICHES_DES_CATEGORIES) {
++      const regle = moteur.fichesDatees.regle(nom, date);
++      if (regle && regle.existe && regle.regimes.includes(regime)
++          && remplit(moteur, nom, regle, carriere, durees, ageLiquidation)) {
++        return nom;
++      }
+     }
+   }
+-  return null;
++  return tauxPleinDeLaCarriereLongue(
++    moteur, regime, carriere, ouverture !== null && ouverture.motif === "carriere_longue")
++    ? FICHE_DE_LA_CARRIERE_LONGUE : null;
++}
++
++/** La fiche du taux plein de la retraite anticipée pour carrière longue. */
++export const FICHE_DE_LA_CARRIERE_LONGUE = "taux_plein_carriere_longue";
++
++/**
++ * La pension que la carrière longue ouvre (`parLaCarriereLongue`, que dit
++ * l'étape « ouvrir le droit ») est-elle servie au taux plein dans `regime`,
++ * quelle que soit la durée d'assurance ? Le 4° ter de L. 351-8, L. 14 du code des pensions et
++ * L. 732-25 du code rural l'écrivent pour les pensions prenant effet à compter
++ * du 1er septembre 2023 : la version de la fiche qui vaut à la date d'effet dit
++ * les régimes. C'est ce qui sert au taux plein l'assuré que la clause de
++ * sauvegarde de 2023 fait partir sans la durée de sa génération.
++ */
++export function tauxPleinDeLaCarriereLongue(moteur, regime, carriere, parLaCarriereLongue) {
++  if (!parLaCarriereLongue) {
++    return false;
++  }
++  const date = dateDEffet(carriere);
++  const regle = date === null ? null
++    : moteur.fichesDatees.regle(FICHE_DE_LA_CARRIERE_LONGUE, date);
++  return Boolean(regle && regle.existe && regle.regimes.includes(regime));
+ }
+diff --git a/moteur/js/droit/departs.js b/moteur/js/droit/departs.js
+index 75386a4..a877043 100644
+--- a/moteur/js/droit/departs.js
++++ b/moteur/js/droit/departs.js
+@@ -276,26 +276,6 @@ function ouvertesALaCarriereLongue(opposent) {
+   return opposent.filter(([, periode]) => !periode.fermee_a_la_carriere_longue);
+ }
+ 
+-/**
+- * La date que la carrière longue acquise sous le texte du départ déclaré
+- * garde à l'assuré quand un texte postérieur la reculerait, ou `null`. C'est
+- * ce que l'article 8 du décret n° 2023-436 écrit pour les nés du 1er septembre
+- * 1961 au 31 décembre 1963 qui justifient, avant le 1er septembre 2023, de la
+- * durée de la rédaction d'avant : ils gardent l'âge de cette rédaction pour
+- * une pension qui prend effet après (circulaire Cnav 2023-14, point 9.2). Les
+- * bornes de la clause ne sont pas lues ici : elles iront, avec sa liquidation,
+- * dans les versions de la fiche `carriere_longue` ; d'ici là, un assuré né
+- * après 1963 garde lui aussi cette date, comme avant le 20 novembre 2026.
+- */
+-function gardeeParLeTexteDuDepart(moteur, carriere, periodes) {
+-  const annuites = periodes.filter(([, p]) => p.type_calcul === "annuites");
+-  const opposent = annuites.length > 0 ? annuites
+-    : ouvrirLeDroit.periodesOpposantUneDuree(
+-      periodes.filter(([, p]) => p.type_calcul !== "annuites"));
+-  const age = carriereLongueAcquise(moteur, carriere, ouvertesALaCarriereLongue(opposent));
+-  return age === null ? null : carriere.dateDeLAge(age);
+-}
+-
+ /**
+  * Le premier mois où ces périodes ouvrent la pension à cet assuré, ou `null`
+  * quand aucune n'oppose d'âge. L'âge légal dépend de la date d'effet de la
+@@ -361,8 +341,10 @@ function droitDeLaDate(moteur, vue, periodes) {
+  * requise de sa date d'effet (décret n° 2023-436, article 9 ; décret
+  * n° 2026-345) : l'assurée partie en août 2026 avec les 171 trimestres que
+  * L. 161-17-3 demande à compter de septembre est servie en septembre. Les
+- * durées restent celles du départ déclaré, et un texte postérieur ne recule
+- * pas la date de la carrière longue acquise au départ ({@link gardeeParLeTexteDuDepart}). Voir `_ouverture` dans le Python.
++ * durées restent celles du départ déclaré. Un texte postérieur recule la date
++ * de la carrière longue acquise au départ, sauf à qui la clause de sauvegarde
++ * de 2023 garde l'âge de la rédaction d'avant (`ouvrir.sauvegardeDe2023`,
++ * fiche `carriere_longue_sauvegarde_de_2023`). Voir `_ouverture` dans le Python.
+  */
+ export function ouvertureDe(moteur, carriere, unite) {
+   const declare = carriere.dateLiquidation;
+@@ -372,7 +354,6 @@ export function ouvertureDe(moteur, carriere, unite) {
+     return ouverture;
+   }
+   let droit = droitDeLaDate(moteur, carriere, courantes);
+-  const gardee = gardeeParLeTexteDuDepart(moteur, carriere, courantes);
+   for (let mois = declare.plusMois(1); ouverture.rang > mois.rang; mois = mois.plusMois(1)) {
+     const periodes = periodesDeLUnite(moteur, unite, mois);
+     const vue = carriere.liquideeAu(mois);
+@@ -385,9 +366,6 @@ export function ouvertureDe(moteur, carriere, unite) {
+       if (sous !== null) {
+         ouverture = sous.rang > mois.rang ? sous : mois;
+       }
+-      if (gardee !== null && gardee.rang < ouverture.rang) {
+-        ouverture = gardee.rang > mois.rang ? gardee : mois;
+-      }
+     }
+   }
+   return ouverture;
+@@ -413,30 +391,15 @@ function handicapAcquis(moteur, carriere, periodes) {
+ 
+ /**
+  * L'âge que la carrière longue ouvre aux régimes de `periodes` sur la durée
+- * cotisée au départ déclaré, ou `null`. Voir `_carriere_longue_acquise`.
++ * cotisée à la date de la carrière, ou `null` : celui du texte de cette date,
++ * ou celui que la clause de sauvegarde de 2023 garde à l'assuré, quand il est
++ * plus précoce.
+  */
+ function carriereLongueAcquise(moteur, carriere, periodes) {
+-  if (periodes.length === 0) {
+-    return null;
+-  }
+-  const requis = Math.max(...periodes.map(
+-    ([, periode]) => ouvrirLeDroit.dureeRequise(moteur, periode, carriere)[0])) || 160;
+-  const anneeLiquidation = carriere.anneeLiquidation;
+-  let cotises = carriere.trimestresCumules(carriere.lignes.filter(
+-    (ligne) => ligneCotisee(moteur, carriere, ligne) && ligne.annee <= anneeLiquidation));
+-  const famille = etranger.familleDesRegimes(moteur, periodes.map(([code]) => code));
+-  const etrangers = etranger.trimestresEtrangers(moteur, carriere);
+-  const majoration = compter.majorationPourEnfants(
+-    moteur, carriere, new Map(periodes.map(([code]) => [code, cotises])), anneeLiquidation);
+-  cotises = moteur.carriereLongue.cotisesReputes(
+-    carriere, cotises + etrangers.trimestresCotises(famille),
+-    majoration !== null ? majoration.trimestres : 0);
+-  const anticipe = moteur.carriereLongue.ageDeDepart(
+-    carriere, anneeLiquidation, cotises, requis, etrangers.cotises[famille],
+-    moteur.carriereLongue.deLaFonctionPublique(periodes.map(([code]) => code)),
+-    ouvrirLeDroit.dureeDAssurance(carriere, majoration, etrangers.trimestres(famille)),
+-    ouvrirLeDroit.trimestresAgricoles(moteur, carriere));
+-  return anticipe === null ? null : anticipe[0];
++  const acquis = ouvrirLeDroit.carriereLongueAcquise(moteur, carriere, periodes);
++  const garde = ouvrirLeDroit.sauvegardeDe2023(moteur, carriere, periodes);
++  const ages = [acquis, garde].filter((lu) => lu !== null).map(([age]) => age);
++  return ages.length === 0 ? null : Math.min(...ages);
+ }
+ 
+ /**
+diff --git a/moteur/js/droit/liquider.js b/moteur/js/droit/liquider.js
+index 5e21c6b..43ec669 100644
+--- a/moteur/js/droit/liquider.js
++++ b/moteur/js/droit/liquider.js
+@@ -228,7 +228,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
+   // La catégorie de L. 351-8 qui donne au salarié le taux plein du régime
+   // général, que ses complémentaires suivent ; `null` sans elle.
+   const parCategorie = categories.tauxPleinParCategorie(
+-    moteur, invalidite.REGIME_DES_SALARIES, carriere, durees, ageLiquidation);
++    moteur, invalidite.REGIME_DES_SALARIES, carriere, durees, ageLiquidation, ouverture);
+   const codes = droits.codes.filter((code) => regimes === null || regimes.has(code));
+   const groupes = releve.groupes;
+ 
+@@ -302,7 +302,8 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
+             ignorerPenaliteAge ? 1.0 : abattementPoints(
+               moteur, periode, carriere, trimestres, requisReference, ageLiquidation,
+               anneeLiquidation, durees.trimestresParRegime.get(code) ?? 0),
+-            regimesDuHandicap.has(code));
++            regimesDuHandicap.has(code) || categories.tauxPleinDeLaCarriereLongue(
++              moteur, code, carriere, parLaCarriereLongue));
+         }
+         pensions.push(pension);
+         continue;
+@@ -571,7 +572,9 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
+           && periode.avantages_non_contributifs.includes("pension_majoree_reference")) {
+         agricole = eligibleAgricole(
+           moteur, periode, carriere, releve, membres, trimestres, ageLiquidation,
+-          pensions.length, abattement, regimesDuHandicap.has(code));
++          pensions.length, abattement,
++          regimesDuHandicap.has(code) || categories.tauxPleinDeLaCarriereLongue(
++            moteur, code, carriere, parLaCarriereLongue));
+       }
+       pensions.push({
+         regime: code,
+@@ -800,7 +803,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
+       if (tauxPleinDesFemmes(periode, carriere, cumulPlafonne, ageLiquidation)
+           || invalidite.tauxPleinDeLInapte(moteur, code, carriere, ageLiquidation)
+           || categories.tauxPleinParCategorie(
+-            moteur, code, carriere, durees, ageLiquidation) !== null
++            moteur, code, carriere, durees, ageLiquidation, ouverture) !== null
+           || pourInvalidite !== null
+           || regimesDuHandicap.has(code)
+           || carriere.au_deces
+@@ -947,7 +950,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
+           || ageLiquidation >= ouvrir.ageTauxPlein(moteur, periode, carriere)
+           || invalidite.tauxPleinDeLInapte(moteur, code, carriere, ageLiquidation)
+           || categories.tauxPleinParCategorie(
+-            moteur, code, carriere, durees, ageLiquidation) !== null
++            moteur, code, carriere, durees, ageLiquidation, ouverture) !== null
+           || regimesDuHandicap.has(code));
+     const fractionCultes = dureesCultes !== null
+       ? cultes.fractionDAvant1998(
+@@ -3204,6 +3207,13 @@ export function abattementRegimeDeBase(moteur, periode, carriere, trimestres, re
+   if (handicap && moteur.invalidites.regimes("handicap").has(periode.regime)) {
+     return 1.0;
+   }
++  // Le coefficient de minoration « n'est pas applicable aux assurés dont l'âge
++  // […] est abaissé dans les conditions prévues à l'article L. 732-18-1 »
++  // (L. 732-25 du code rural, depuis le 1er septembre 2023) : le régime en
++  // points que la fiche `taux_plein_carriere_longue` nomme.
++  if (categories.tauxPleinDeLaCarriereLongue(moteur, periode.regime, carriere, carriereLongue)) {
++    return 1.0;
++  }
+   const [decote, ageAnnulation] = decoteOpposable(moteur, periode, carriere, anneeLiquidation);
+   if (decote === null) {
+     return 1.0;
+diff --git a/moteur/js/droit/ouvrir.js b/moteur/js/droit/ouvrir.js
+index 7562be5..1a06927 100644
+--- a/moteur/js/droit/ouvrir.js
++++ b/moteur/js/droit/ouvrir.js
+@@ -275,7 +275,7 @@ export function ouvrir(moteur, releve, regimes = null) {
+     ageOuvertureReference = ageOuvertureReference === null ? handicap
+       : Math.min(ageOuvertureReference, handicap);
+   } else if (ageOuvertureReference !== null && ageLiquidation < ageOuvertureReference) {
+-    const anticipe = moteur.carriereLongue.ageDeDepart(
++    let anticipe = moteur.carriereLongue.ageDeDepart(
+       carriere, anneeLiquidation,
+       moteur.carriereLongue.cotisesReputes(
+         carriere, trimestresCotises,
+@@ -288,6 +288,14 @@ export function ouvrir(moteur, releve, regimes = null) {
+       durees.pourLeTaux(famille),
+       trimestresAgricoles(moteur, carriere),
+     );
++    // La clause de sauvegarde de 2023 : l'âge de la rédaction d'avant, à qui
++    // en avait la durée avant le 1er septembre 2023 (`sauvegardeDe2023`).
++    if (anticipe === null || enMois(ageLiquidation) < enMois(anticipe[0])) {
++      const garde = sauvegardeDe2023(moteur, carriere, opposants.map((code) => [code, null]));
++      if (garde !== null && (anticipe === null || garde[0] < anticipe[0])) {
++        anticipe = garde;
++      }
++    }
+     // Au mois près : la table écrit soixante ans et huit mois 60,67, que
+     // l'âge exact, 60,666…, n'atteindrait jamais.
+     if (anticipe !== null && enMois(ageLiquidation) >= enMois(anticipe[0])) {
+@@ -1158,6 +1166,81 @@ export function ageCarriereLongue(moteur, carriere, annuites) {
+   );
+ }
+ 
++/**
++ * L'âge que la carrière longue ouvre aux régimes de `periodes` sur la durée
++ * cotisée à la date d'effet de la carrière, sous le texte de cette date, et sa
++ * fiabilité ; `null` sans elle. Voir `_carriere_longue_acquise`.
++ *
++ * @returns {[number, number]|null}
++ */
++export function carriereLongueAcquise(moteur, carriere, periodes) {
++  if (periodes.length === 0) {
++    return null;
++  }
++  const requis = Math.max(...periodes.map(
++    ([, periode]) => dureeRequise(moteur, periode, carriere)[0])) || 160;
++  const anneeLiquidation = carriere.anneeLiquidation;
++  let cotises = carriere.trimestresCumules(carriere.lignes.filter(
++    (ligne) => ligneCotisee(moteur, carriere, ligne) && ligne.annee <= anneeLiquidation));
++  const famille = etranger.familleDesRegimes(moteur, periodes.map(([code]) => code));
++  const etrangers = etranger.trimestresEtrangers(moteur, carriere);
++  const majoration = compter.majorationPourEnfants(
++    moteur, carriere, new Map(periodes.map(([code]) => [code, cotises])), anneeLiquidation);
++  cotises = moteur.carriereLongue.cotisesReputes(
++    carriere, cotises + etrangers.trimestresCotises(famille),
++    majoration !== null ? majoration.trimestres : 0);
++  return moteur.carriereLongue.ageDeDepart(
++    carriere, anneeLiquidation, cotises, requis, etrangers.cotises[famille],
++    moteur.carriereLongue.deLaFonctionPublique(periodes.map(([code]) => code)),
++    dureeDAssurance(carriere, majoration, etrangers.trimestres(famille)),
++    trimestresAgricoles(moteur, carriere));
++}
++
++/** La fiche de la clause de sauvegarde de la carrière longue de 2023. */
++export const FICHE_DE_LA_SAUVEGARDE = "carriere_longue_sauvegarde_de_2023";
++
++/**
++ * L'âge que la clause de sauvegarde de 2023 garde à l'assuré dans les régimes
++ * de `periodes`, et sa fiabilité ; `null` quand elle ne lui garde rien.
++ *
++ * Décret n° 2023-436, article 8 : les assurés nés du 1er septembre 1961 au
++ * 31 décembre 1963 qui justifient, avant le 1er septembre 2023, de la durée
++ * que demandaient les rédactions d'avant « peuvent demander à bénéficier, pour
++ * une pension prenant effet à compter du 1er septembre 2023 », de l'âge de ces
++ * rédactions. La version de la fiche qui vaut à la date d'effet dit les
++ * générations, les régimes et le jour avant lequel la durée s'acquiert : la
++ * carrière se lit au dernier mois d'avant ce jour, où tout est de la rédaction
++ * d'avant — les portes, la durée requise, les périodes réputées cotisées, sans
++ * l'AVPF (circulaire Cnav 2023-14, point 9.2) —, et où l'année en cours ne
++ * compte que ses trimestres civils écoulés.
++ *
++ * @returns {[number, number]|null}
++ */
++export function sauvegardeDe2023(moteur, carriere, periodes) {
++  const date = dateDEffet(carriere);
++  const regle = date === null ? null : moteur.fichesDatees.regle(FICHE_DE_LA_SAUVEGARDE, date);
++  if (!regle || !regle.existe) {
++    return null;
++  }
++  const rang = carriere.annee_naissance * 12 + carriere.mois_naissance;
++  const [anneeDu, moisDu] = regle.nes_du;
++  const [anneeAu, moisAu] = regle.nes_au;
++  if (rang < anneeDu * 12 + moisDu || rang > anneeAu * 12 + moisAu) {
++    return null;
++  }
++  const [annee, mois] = regle.duree_acquise_avant;
++  const avant = new DateMois(annee, mois).plusMois(-1);
++  const gardees = [];
++  for (const [code] of periodes) {
++    const periode = regle.regimes.includes(code)
++      ? periodeDeLiquidation(moteur.catalogue.obtenir(code), avant) : null;
++    if (periode !== null) {
++      gardees.push([code, periode]);
++    }
++  }
++  return carriereLongueAcquise(moteur, carriere.liquideeAu(avant), gardees);
++}
++
+ /**
+  * Les trimestres que le régime des non-salariés agricoles valide, année par
+  * année : ceux des lignes qu'il reçoit. Quatre d'entre eux à la fin de l'année
+diff --git a/src/retraite_notionnelle/donnees/tables_du_droit.py b/src/retraite_notionnelle/donnees/tables_du_droit.py
+index e723859..53cd6f4 100644
+--- a/src/retraite_notionnelle/donnees/tables_du_droit.py
++++ b/src/retraite_notionnelle/donnees/tables_du_droit.py
+@@ -802,7 +802,10 @@ class FichesDatees:
+     mois d'activité, et la seconde pension, que
+     ``seconde.regleDeLaNouvellePension`` lit à sa date d'effet et à celle de la
+     première, et l'âge légal, que ``AgesOuverture`` du portage lit à la date
+-    d'effet de la pension, la génération y choisissant sa ligne.
++    d'effet de la pension, la génération y choisissant sa ligne, et la clause
++    de sauvegarde de la carrière longue de 2023, que ``ouvrir.sauvegardeDe2023``
++    lit, et le taux plein de la pension que la carrière longue ouvre, que
++    ``categories.tauxPleinDeLaCarriereLongue`` lit.
+     """
+ 
+     NOMS = ("salaire_annuel_moyen", "revenu_annuel_moyen_independants",
+@@ -840,7 +843,8 @@ class FichesDatees:
+             "cotisation_rco_agricole_2026", "decote_banque_de_france",
+             "droits_apres_la_premiere_pension", "seconde_pension",
+             "surcote_banque_de_france", "age_ouverture_banque_de_france_actifs",
+-            "age_legal_par_generation")
++            "age_legal_par_generation", "carriere_longue_sauvegarde_de_2023",
++            "taux_plein_carriere_longue")
+ 
+     def __init__(self, racine: Path) -> None:
+         self._fiches: dict[str, dict] = {}
+diff --git a/src/retraite_notionnelle/pont.py b/src/retraite_notionnelle/pont.py
+index e8eb78f..f1a7d81 100644
+--- a/src/retraite_notionnelle/pont.py
++++ b/src/retraite_notionnelle/pont.py
+@@ -3269,7 +3269,8 @@ CONSTANTES_DE_LA_FACADE: dict[str, tuple[str, ...]] = {
+     # sous les mêmes noms (action 161, troisième lot de la suppression).
+     "categories": ("AGE_LEGAL", "FICHES_DES_CATEGORIES", "FICHE_DES_ANCIENS_COMBATTANTS",
+                    "FICHE_DES_DEPORTES", "FICHE_DES_MERES_OUVRIERES",
+-                   "FICHE_DES_SOIXANTE_CINQ_ANS", "FICHE_DES_TRAVAILLEURS_MANUELS"),
++                   "FICHE_DES_SOIXANTE_CINQ_ANS", "FICHE_DES_TRAVAILLEURS_MANUELS",
++                   "FICHE_DE_LA_CARRIERE_LONGUE"),
+     "completer": ("FICHE_DES_ENFANTS_A_CHARGE", "FICHE_DU_CONJOINT", "FICHE_DU_PLAFOND_L18",
+                   "FICHE_DU_VERSEMENT_AGIRC_ARRCO", "FICHE_DU_VERSEMENT_FORFAITAIRE",
+                   "FICHE_DU_VERSEMENT_IRCANTEC", "FICHE_DU_VERSEMENT_RCI",
+diff --git a/tests/temoins/droit.json b/tests/temoins/droit.json
+index 44a18c2..4bf66a0 100644
+--- a/tests/temoins/droit.json
++++ b/tests/temoins/droit.json
+@@ -511,6 +511,12 @@
+   ],
+   "rendu": "821bff5e415a572e"
+  },
++ "143121fc46654069": {
++  "fonctions": [
++   "calendrier.origine_des_ages"
++  ],
++  "rendu": "c10a3b839c4238e2"
++ },
+  "1446392ae01d3d54": {
+   "fonctions": [
+    "scenario_actuel.calculer",
+@@ -859,6 +865,12 @@
+   ],
+   "rendu": "15600fab3c92b5f4"
+  },
++ "22699c2d3bb92ecf": {
++  "fonctions": [
++   "calendrier.origine_des_ages"
++  ],
++  "rendu": "522e1250c9f43be3"
++ },
+  "22bf455d31696821": {
+   "fonctions": [
+    "reversion.reversion"
+@@ -1194,6 +1206,12 @@
+   ],
+   "rendu": "3f6742ff378caebe"
+  },
++ "311802349e5364e9": {
++  "fonctions": [
++   "liquider.salaire_de_reference"
++  ],
++  "rendu": "dc482ee56f022c26"
++ },
+  "3130396f2f726f23": {
+   "fonctions": [
+    "calendrier.origine_des_ages"
+@@ -2587,6 +2605,12 @@
+   ],
+   "rendu": "4b9fe991bd0574e1"
+  },
++ "6782519abe947337": {
++  "fonctions": [
++   "liquider.salaire_de_reference"
++  ],
++  "rendu": "dce4098fb12b5a47"
++ },
+  "6789c406ab3c3726": {
+   "fonctions": [
+    "invalidite.exigences_du_handicap"
+@@ -3287,6 +3311,13 @@
+   ],
+   "rendu": "a22f36772246b7f4"
+  },
++ "853f8c055504f726": {
++  "fonctions": [
++   "scenario_actuel.calculer",
++   "simulateur.carriere_simple"
++  ],
++  "rendu": "16eef6cdf31ec63e"
++ },
+  "854deb81d5dc166e": {
+   "fonctions": [
+    "calendrier.origine_des_ages"
+@@ -3443,6 +3474,12 @@
+   ],
+   "rendu": "a00ac5264d9f4049"
+  },
++ "8932525da55d9aac": {
++  "fonctions": [
++   "calendrier.origine_des_ages"
++  ],
++  "rendu": "20d281d04087867d"
++ },
+  "8985a65bb7e33ebb": {
+   "fonctions": [
+    "liquider.salaire_de_reference"
+@@ -5145,6 +5182,13 @@
+   ],
+   "rendu": "1d0cb71eac147060"
+  },
++ "d038c541390931d7": {
++  "fonctions": [
++   "scenario_actuel.calculer",
++   "simulateur.carriere_simple"
++  ],
++  "rendu": "64b13dce25167271"
++ },
+  "d06b133f7f910a09": {
+   "fonctions": [
+    "scenario_actuel.calculer",
+@@ -6392,6 +6436,13 @@
+   ],
+   "rendu": "1c6e87ce50e2d538"
+  },
++ "feb3754c2611f134": {
++  "fonctions": [
++   "scenario_actuel.calculer",
++   "simulateur.carriere_simple"
++  ],
++  "rendu": "83d7a355e606287e"
++ },
+  "fec77dcae4cfb7e8": {
+   "fonctions": [
+    "departs.age_legal"
+diff --git a/tests/temoins/exemples_officiels.yaml b/tests/temoins/exemples_officiels.yaml
+index 4dad0f5..13c2a1e 100644
+--- a/tests/temoins/exemples_officiels.yaml
++++ b/tests/temoins/exemples_officiels.yaml
+@@ -689,6 +689,51 @@ exemples:
+     carriere: {naissance: "1963-03-01", sexe: F, affiliation: salarie_prive_non_cadre, liquidation: "2023-03", age_debut: 17}
+     attendu: {trimestres_requis: 168, motif_ouverture: carriere_longue}
+ 
++  # ---- Cnav, circulaire 2023-14 du 10 juillet 2023, point 9.2 ------------
++  # La clause de sauvegarde de l'article 8 du décret n° 2023-436 : les nés du
++  # 1er septembre 1961 au 31 décembre 1963 qui avaient, avant le 1er septembre
++  # 2023, la durée cotisée des rédactions d'avant gardent l'âge de ces
++  # rédactions pour une pension qui prend effet après ; taux plein par le
++  # 4° ter de L. 351-8, proratisation sur la durée de la loi de 2023. Les trois
++  # exemples de la circulaire, lus le 20 novembre 2026.
++  - id: cnav_2023_14_sauvegarde_1962
++    source: {editeur: "Cnav", reference: "circulaire 2023-14 du 10 juillet 2023, Retraite anticipée pour carrière longue à compter du 1er septembre 2023, point 9.2, exemple 1", verifie_le: "2026-11-20"}
++    enonce: >-
++      « Assuré né le 4/02/1962. Il réunit uniquement 168 trimestres cotisés au
++      30/06/2023. Il justifie de 6 trimestres avant 1982 (année de ses 20 ans).
++      A sa demande, il peut obtenir une RACL à effet du 1/10/2023, à 61 ans et
++      7 mois. La retraite sera calculée au taux plein. La durée de
++      proratisation sera égale à 168/169. » La carrière d'ici porte ses 168
++      trimestres de 1981 à 2022, et rien en 2023.
++    carriere: {naissance: "1962-02-04", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2023-10", debut: "1981-01", interruptions: {2023: sans_activite}}
++    attendu: {trimestres_valides: 168, trimestres_requis: 169, motif_ouverture: carriere_longue, liquidation_ouverte: true, taux_liquidation: 0.5, pension_base_sur_sam: 0.49704142}
++
++  - id: cnav_2023_14_sauvegarde_1963_octobre
++    source: {editeur: "Cnav", reference: "circulaire 2023-14 du 10 juillet 2023, point 9.2, exemple 2", verifie_le: "2026-11-20"}
++    enonce: >-
++      « Assurée née le 13/10/1963. Elle réunit 168 trimestres cotisés au
++      30/06/2023 et 4 trimestres de majoration de durée d'assurance pour
++      enfant. Elle justifie de 7 trimestres avant 1983 (année de ses 20 ans).
++      A sa demande, elle peut obtenir une RACL à effet du 1/11/2023, à 60 ans.
++      La retraite sera calculée au taux plein. La durée de proratisation sera
++      égale à 170/170. » La rédaction de 2023 lui demande soixante ans et
++      trois mois, et 170 trimestres cotisés.
++    carriere: {naissance: "1963-10-13", sexe: F, affiliation: salarie_prive_non_cadre, liquidation: "2023-11", debut: "1981-07", nombre_enfants: 1}
++    attendu: {trimestres_requis: 170, motif_ouverture: carriere_longue, liquidation_ouverte: true, taux_liquidation: 0.5, pension_base_sur_sam: 0.5}
++
++  - id: cnav_2023_14_sauvegarde_1963_avpf
++    source: {editeur: "Cnav", reference: "circulaire 2023-14 du 10 juillet 2023, point 9.2, exemple 3", verifie_le: "2026-11-20"}
++    enonce: >-
++      « Assurée née le 4/02/1963. Elle réunit uniquement 164 trimestres cotisés
++      au titre de son activité au 30/06/2023 et 4 trimestres d'AVPF. Elle
++      demande une RACL à effet du 1/10/2023, à 60 ans et 7 mois. Elle ne
++      pourra pas bénéficier de la clause de sauvegarde au 01/10/2023. Ses
++      droits au 1/10/2023 doivent être étudiés compte tenu des conditions
++      applicables à compter du 1er septembre 2023 » : 170 trimestres, qu'elle
++      n'a pas, l'AVPF comprise.
++    carriere: {naissance: "1963-02-04", sexe: F, affiliation: salarie_prive_non_cadre, liquidation: "2023-10", debut: "1981-01", nombre_enfants: 1, interruptions: {1990: education_enfant, 2023: sans_activite}}
++    attendu: {trimestres_requis: 170, motif_ouverture: non_ouverte, liquidation_ouverte: false}
++
+   # ---- Cnav, circulaire 2026-07 du 5 mars 2026, point 2.1 ----------------
+   # Le revers de la date d'effet : avant le 1er septembre 2026, la durée de la
+   # loi de 2023 demeure. Deux départs anticipés de ces générations, avant cette
+diff --git a/tests/test_agirc_arrco_au_droit.py b/tests/test_agirc_arrco_au_droit.py
+index dfbf892..503574d 100644
+--- a/tests/test_agirc_arrco_au_droit.py
++++ b/tests/test_agirc_arrco_au_droit.py
+@@ -497,12 +497,23 @@ def test_la_coupe_ne_change_pas_ce_que_le_moteur_lit():
+         {"motifs": ["taux_plein_a_soixante_cinq_ans"],
+          "regimes": ["agirc", "agirc_arrco", "agirc_entreprises_nouvelles", "arrco",
+                      "arrco_tranche_2", "arrco_tranche_2_entreprises_nouvelles", "unirs"]}]}
++    # La version en vigueur nomme en outre le taux plein de la carrière longue
++    # (L. 351-8, 4° ter, pensions prenant effet à compter du 1er septembre
++    # 2023), que la complémentaire suit comme les autres (article 84, 3, de
++    # l'accord de 2017 ; tests/test_sauvegarde_de_2023.py).
++    en_vigueur = {**parents, "exonerations": [
++        {**parents["exonerations"][0],
++         "motifs": [*parents["exonerations"][0]["motifs"], "taux_plein_carriere_longue"]},
++        *parents["exonerations"][1:]]}
+     lus = {}
+     for v in versions:
+-        avant = _bornes(v, "liquidation.date_effet")[0] < date(2011, 7, 1)
+-        lus.setdefault(avant, set()).add(json.dumps(v["contenu"]["parametres"], sort_keys=True))
+-    assert lus == {True: {json.dumps(asf, sort_keys=True)},
+-                   False: {json.dumps(parents, sort_keys=True)}}
++        debut = _bornes(v, "liquidation.date_effet")[0]
++        quand = ("asf" if debut < date(2011, 7, 1)
++                 else "parents" if debut < date(2023, 3, 16) else "en_vigueur")
++        lus.setdefault(quand, set()).add(json.dumps(v["contenu"]["parametres"], sort_keys=True))
++    assert lus == {"asf": {json.dumps(asf, sort_keys=True)},
++                   "parents": {json.dumps(parents, sort_keys=True)},
++                   "en_vigueur": {json.dumps(en_vigueur, sort_keys=True)}}
+ 
+ 
+ def test_la_table_des_ages_est_l_escalier_du_portage():
+diff --git a/tests/test_exonerations_agirc_arrco.py b/tests/test_exonerations_agirc_arrco.py
+index 52f7cf0..45ca886 100644
+--- a/tests/test_exonerations_agirc_arrco.py
++++ b/tests/test_exonerations_agirc_arrco.py
+@@ -89,7 +89,15 @@ def test_les_versions_datent_le_protocole_et_la_structure_financiere(simulateur)
+          "regimes": ["agirc", "agirc_arrco", "agirc_entreprises_nouvelles", "arrco",
+                      "arrco_tranche_2", "arrco_tranche_2_entreprises_nouvelles", "unirs"]}]}
+     assert regle(FICHE, "2016-01-01") == regle(FICHE, "2019-01-01") == parents
+-    assert regle(FICHE, "2026-10-01") == parents
++    assert regle(FICHE, "2023-03-01") == parents
++    # La version en vigueur nomme aussi le taux plein de la carrière longue
++    # (L. 351-8, 4° ter), que le régime général sert aux pensions prenant
++    # effet à compter du 1er septembre 2023 : la complémentaire le suit
++    # (article 84, 3, de l'accord de 2017).
++    assert regle(FICHE, "2026-10-01") == {**parents, "exonerations": [
++        {"motifs": ["inaptitude", *categories.FICHES_DES_CATEGORIES,
++                    categories.FICHE_DE_LA_CARRIERE_LONGUE], "regimes": None},
++        parents["exonerations"][1]]}
+ 
+ 
+ # -- la structure financière, au 1er avril 1983 ------------------------------------
+diff --git a/tests/test_sauvegarde_de_2023.py b/tests/test_sauvegarde_de_2023.py
+new file mode 100644
+index 0000000..55e4baf
+--- /dev/null
++++ b/tests/test_sauvegarde_de_2023.py
+@@ -0,0 +1,159 @@
++"""La clause de sauvegarde de la carrière longue de 2023, et le taux plein de
++la retraite anticipée pour carrière longue.
++
++Décret n° 2023-436 du 3 juin 2023, article 8 : « les assurés nés entre le
++1er septembre 1961 et le 31 décembre 1963 et qui justifient, avant le
++1er septembre 2023, d'une durée d'assurance mentionnée aux articles D. 16-1 et
++D. 16-2 du code des pensions civiles et militaires de retraite, D. 732-40 du
++code rural et de la pêche maritime et L. 161-17-3, D. 351-1-1 et D. 351-1-2 du
++code de la sécurité sociale, dans leur rédaction antérieure à l'entrée en
++vigueur du présent décret, peuvent demander à bénéficier, pour une pension
++prenant effet à compter du 1er septembre 2023, d'un âge d'ouverture du droit à
++pension abaissé dans les conditions prévues » aux mêmes articles « dans leur
++rédaction antérieure ».
++
++Circulaire Cnav n° 2023-14 du 10 juillet 2023, point 9.2 : les trimestres de
++l'AVPF ne comptent pas dans la durée acquise avant le 1er septembre 2023 ;
++« la retraite est calculée au taux plein, conformément aux dispositions de
++l'article L. 351-8, 4° ter » ; la durée de proratisation « doit tenir compte de
++l'augmentation de la durée nécessaire pour obtenir le taux plein ». Ses trois
++exemples sont les cas d'ici. Le 4° ter de L. 351-8, « les assurés dont l'âge
++[…] est abaissé dans des conditions prévues à l'article L. 351-1-1 », vaut pour
++les pensions prenant effet à compter du 1er septembre 2023 ; L. 14 du code des
++pensions et L. 732-25 du code rural écrivent la même chose à la même date, et
++l'Agirc-Arrco suit le taux plein du régime général (accord du 17 novembre
++2017, article 84, 3).
++"""
++
++from __future__ import annotations
++
++import pytest
++
++from retraite_notionnelle.calendrier import DateMois
++
++import facade
++from facade import Simulateur, departs
++from outils_pont import Saisies
++
++
++@pytest.fixture(scope="module")
++def simulateur() -> Simulateur:
++    return Simulateur()
++
++
++#: Le salarié du privé de la saisie, au salaire moyen.
++_SALARIE = {"sexe": "H", "enfants": "0", "salaire": "1", "unite_revenu": "moyen",
++            "profil": "plat", "statut": "salarie_prive_non_cadre"}
++
++
++def _liquide(simulateur: Simulateur, **saisie):
++    carriere = Saisies().carriere({**_SALARIE, **saisie})
++    return carriere, simulateur.scenario_actuel.calculer(carriere)
++
++
++def _pension(resultat, regime: str):
++    return next(p for p in resultat.pensions_par_regime if p.regime == regime)
++
++
++def test_l_exemple_1_de_la_circulaire_part_au_taux_plein_sur_168_trimestres(simulateur):
++    """« Assuré né le 4/02/1962. Il réunit uniquement 168 trimestres cotisés au
++    30/06/2023. […] A sa demande, il peut obtenir une RACL à effet du
++    1/10/2023, à 61 ans et 7 mois. La retraite sera calculée au taux plein. La
++    durée de proratisation sera égale à 168/169. » La rédaction de 2023 lui
++    demande les 169 trimestres de sa génération, qu'il n'a pas."""
++    carriere, resultat = _liquide(
++        simulateur, naissance="1962-02-04", debut="1981-01", liquidation="2023-10",
++        interruptions="2023:2023:sans_activite")
++    assert facade.trimestres_actuels(carriere) == 168
++    assert resultat.motif_ouverture == "carriere_longue"
++    assert resultat.liquidation_ouverte
++    assert resultat.age_ouverture_opposable == 60.0
++    assert resultat.taux_liquidation == 0.5
++    assert resultat.trimestres_requis == 169
++    assert _pension(resultat, "regime_general").detail.endswith("taux 50.000% × 168/169")
++    # L'Agirc-Arrco sert sans coefficient d'anticipation la pension de qui a
++    # celle du régime général au taux plein (accord de 2017, article 84, 3).
++    assert "anticipation" not in _pension(resultat, "arrco").detail
++
++
++def test_l_exemple_2_de_la_circulaire_part_a_soixante_ans(simulateur):
++    """« Assurée née le 13/10/1963. Elle réunit 168 trimestres cotisés au
++    30/06/2023 et 4 trimestres de majoration de durée d'assurance pour enfant.
++    […] A sa demande, elle peut obtenir une RACL à effet du 1/11/2023, à
++    60 ans. La retraite sera calculée au taux plein. La durée de proratisation
++    sera égale à 170/170. » La rédaction de 2023 lui demande soixante ans et
++    trois mois, et 170 trimestres cotisés."""
++    carriere, resultat = _liquide(
++        simulateur, sexe="F", enfants="1", naissance="1963-10-13", debut="1981-07",
++        liquidation="2023-11")
++    # 168 au 30 juin 2023, et le troisième trimestre civil de 2023.
++    assert facade.trimestres_actuels(carriere) == 169
++    assert resultat.motif_ouverture == "carriere_longue"
++    assert resultat.age_ouverture_opposable == 60.0
++    assert resultat.taux_liquidation == 0.5
++    assert _pension(resultat, "regime_general").detail.endswith("taux 50.000% × 170/170")
++
++
++def test_l_exemple_3_de_la_circulaire_n_a_pas_la_clause(simulateur):
++    """« Assurée née le 4/02/1963. Elle réunit uniquement 164 trimestres
++    cotisés au titre de son activité au 30/06/2023 et 4 trimestres d'AVPF. […]
++    Elle ne pourra pas bénéficier de la clause de sauvegarde au 01/10/2023. »
++    Ses droits s'étudient sous la rédaction de 2023, qui lui demande 170
++    trimestres : elle en a 168, l'AVPF comprise."""
++    carriere, resultat = _liquide(
++        simulateur, sexe="F", enfants="1", naissance="1963-02-04", debut="1981-01",
++        liquidation="2023-10",
++        interruptions="1990:1990:education_enfant, 2023:2023:sans_activite")
++    # 164 de son activité et 4 de l'AVPF.
++    assert facade.trimestres_actuels(carriere) == 168
++    assert resultat.motif_ouverture == "non_ouverte"
++
++
++def test_la_clause_ne_garde_rien_a_qui_est_ne_apres_1963(simulateur):
++    """« Les assurés nés entre le 1er septembre 1961 et le 31 décembre 1963 » :
++    née le 15 janvier 1964, elle a en août 2023 les 169 trimestres que la
++    rédaction d'avant demandait à sa génération pour partir à soixante ans.
++    Celle de 2023 lui en demande 171, à soixante ans et six mois : en février
++    2024, à soixante ans, son droit n'est pas ouvert."""
++    carriere, resultat = _liquide(
++        simulateur, sexe="F", naissance="1964-01-15", debut="1980-10",
++        liquidation="2024-02", interruptions="2023:2023:sans_activite")
++    assert facade.trimestres_actuels(carriere) == 169
++    assert resultat.motif_ouverture == "non_ouverte"
++
++
++def test_la_clause_garde_son_age_au_fonctionnaire(simulateur):
++    """L'article 8 nomme D. 16-1 et D. 16-2 du code des pensions : le
++    fonctionnaire de l'exemple 1 part de même, et sa pension ne porte pas de
++    coefficient de minoration, qui « n'est pas applicable aux assurés dont
++    l'âge […] est abaissé dans les conditions prévues à l'article L. 25 bis »
++    (L. 14, I, rédaction du 1er septembre 2023)."""
++    carriere, resultat = _liquide(
++        simulateur, statut="fonctionnaire_etat", naissance="1962-02-04", debut="1981-01",
++        liquidation="2023-10", interruptions="2023:2023:sans_activite")
++    assert facade.trimestres_actuels(carriere) == 168
++    assert resultat.motif_ouverture == "carriere_longue"
++    assert "décote" not in _pension(resultat, "fonction_publique_etat").detail
++
++
++def test_le_regime_qui_attend_ne_garde_la_date_d_avant_qu_aux_generations_de_la_clause(
++        simulateur):
++    """Partie de l'hôpital en août 2023 avec les 169 trimestres que la
++    rédaction d'avant demandait aux nés de 1964, elle est née le 15 janvier
++    1964 : l'article 8 ne lui garde pas les soixante ans de cette rédaction, et
++    la rédaction de 2023 lui demande 171 trimestres à soixante ans et six mois,
++    celle de 2026 170, qu'elle n'a pas. Son régime général la sert donc à son
++    âge légal : soixante-deux ans et neuf mois pour une pension prenant effet
++    à compter du 1er septembre 2026 (L. 161-17-2, loi n° 2025-1403), atteints
++    le 15 octobre 2026, soit le 1er novembre 2026 — et non le 1er février
++    2024, ses soixante ans de la rédaction d'avant."""
++    carriere = Saisies().carriere({
++        "sexe": "F", "enfants": "0", "salaire": "1", "unite_revenu": "moyen",
++        "profil": "plat", "statut": "salarie_prive_non_cadre",
++        "metier2_statut": "fonctionnaire_territorial_hospitalier_actif",
++        "metier2_debut": "1995-01", "naissance": "1964-01-15", "debut": "1981-04",
++        "liquidation": "2023-08"})
++    assert facade.trimestres_actuels(carriere) == 169
++    lus = [(depart.date, sorted(depart.regimes))
++           for depart in departs.departs(simulateur.scenario_actuel, carriere)]
++    assert lus[1] == (DateMois(2026, 11), ["arrco", "arrco_tranche_2", "regime_general"])

@@ -1,0 +1,138 @@
+diff --git a/data/reference/legislation/journal_de_veille/2026-11-21-reversion-fspoeie-et-cultes.yaml b/data/reference/legislation/journal_de_veille/2026-11-21-reversion-fspoeie-et-cultes.yaml
+new file mode 100644
+index 0000000..8b414fa
+--- /dev/null
++++ b/data/reference/legislation/journal_de_veille/2026-11-21-reversion-fspoeie-et-cultes.yaml
+@@ -0,0 +1,22 @@
++date: "2026-11-21"
++session: "réversions servies à 0 € : le FSPOEIE et la complémentaire des cultes"
++consulte: >-
++  L'index LEGI du dépôt : décret n° 2004-1056, articles 25 à 32 dans toutes leurs
++  rédactions (LEGIARTI000006781501 à LEGIARTI000030188543) ; décret n° 65-836,
++  articles 16, 17, 19, 20, 21 et 22 (LEGIARTI000006766763 à LEGIARTI000006766774) ;
++  L. 921-1 du code de la sécurité sociale (LEGIARTI000047452643) ; pour la suite,
++  L. 382-27 (LEGIARTI000048697351), le décret n° 79-607, articles 47 à 50, L. 732-41,
++  L. 732-62 et D. 732-89 à D. 732-157 du code rural, R. 732-95 (2026).
++trouve: >-
++  Aucune fiche de réversion ne nommait le FSPOEIE ni la complémentaire des cultes :
++  leur réversion valait 0 €, motif non_portee. Le décret n° 2004-1056 sert 50 % aux
++  conjoints sans âge ni ressources, sous la condition de mariage du code des
++  pensions ; le décret n° 65-836 le servait à la veuve, et au veuf sous réserves
++  depuis 1979. Fiche reversion_fspoeie neuve ; arrco_cultes rejoint
++  reversion_agirc_arrco par L. 921-1. Quarante-neuf autres régimes calculés restent
++  sans réversion, déclarés dans docs/limites/4-regimes-incomplets.md.
++reste: >-
++  La CAVIMAC (L. 382-27 depuis 1998, décret n° 79-607 avant) et les exploitants
++  agricoles, base et RCO (cinq époques de texte, réforme de 2026) ; les rédactions
++  du décret n° 65-836 d'avant 1979 et 1982, absentes de l'index ; un exemple publié
++  par la Caisse des dépôts pour le FSPOEIE.
+diff --git a/data/reference/regles/reversion_agirc_arrco.yaml b/data/reference/regles/reversion_agirc_arrco.yaml
+index 013cc48..76d26e1 100644
+--- a/data/reference/regles/reversion_agirc_arrco.yaml
++++ b/data/reference/regles/reversion_agirc_arrco.yaml
+@@ -16,6 +16,7 @@ regimes:
+ - agirc_entreprises_nouvelles
+ - unirs
+ - regimes_professionnels_integres
++- arrco_cultes
+ etape: liquider_chaque_regime
+ face: droit
+ etat: approchee
+@@ -145,6 +146,7 @@ versions:
+   statut: lue
+   textes:
+   - {reference: "accord national interprofessionnel du 17 novembre 2017, étendu par l'arrêté du 24 avril 2018 (JORFTEXT000036847920)", en_vigueur: 2019-01-01}
++  - {id: LEGIARTI000047452643, article: "code de la sécurité sociale, L. 921-1", en_vigueur: 2023-09-01}
+   - reference: >-
+       accord national interprofessionnel du 17 novembre 2017, « applicable au 1er
+       janvier 2019 », annexé à la circulaire Agirc-Arrco 2018-09-DC (hors JORF)
+@@ -358,6 +360,15 @@ sources:
+     depuis le 5 octobre 2026. Léo, qui demande sa réversion dix-huit mois après le
+     décès, n'y est pas : le modèle ne date pas la demande.
+   lectures:
++  - type: legifrance
++    reference: >-
++      L. 921-1 du code de la sécurité sociale (LEGIARTI000047452643), lu le 21 novembre
++      2026 : les salariés « sont affiliés obligatoirement à une de ces institutions »,
++      et « Ces dispositions sont applicables aux personnes mentionnées à l'article
++      L. 382-15 qui bénéficient d'un revenu d'activité perçu individuellement » : les
++      points des cultes (arrco_cultes) sont des points de l'Arrco, puis de
++      l'Agirc-Arrco, dont l'accord règle la réversion
++    date: 2023-09-01
+   - type: autre
+     reference: >-
+       circulaire Agirc-Arrco 2020-02-DRJ du 20 janvier 2020, sha256
+@@ -458,6 +469,11 @@ historique:
+   sous le plafond qui bornait la sienne ; elle le gardait pour une allocation de l'Agirc
+   de 2012 à 2018 et pour toute allocation d'avant 2012. Note
+   docs/feuille_de_route/175/2026-11-03-corrections-de-la-relecture-r-m3b.md.
++- >-
++  2026-11-21 — la complémentaire des cultes (arrco_cultes) rejoint la fiche : L. 921-1
++  l'affilie à une institution de l'Arrco depuis 2006, mais aucune fiche de réversion
++  ne la nommait, et sa ligne valait 0, motif non_portee ; le simulateur
++  d'info-retraite reverse 60 euros sur 100.
+ effet: >-
+   Tout conjoint, ou ex-conjoint marié, d'un salarié ou ancien salarié du privé qui
+   décède. Le modèle la calcule pour le conjoint que la saisie déclare, sur la
+diff --git a/docs/limites/4-regimes-incomplets.md b/docs/limites/4-regimes-incomplets.md
+index f7053b7..067acbb 100644
+--- a/docs/limites/4-regimes-incomplets.md
++++ b/docs/limites/4-regimes-incomplets.md
+@@ -204,6 +204,34 @@ de liquidation a été lu à la source et décrit, sans que rien n'en soit calcu
+   relèvent d'actes du pays que LexPol, injoignable depuis le conteneur, n'a pas
+   laissé lire, non plus que le Journal officiel de Wallis-et-Futuna.
+ 
++## Les régimes dont la réversion n'est pas calculée
++
++La réversion ne se calcule que pour les régimes qu'une fiche de réversion
++nomme (`data/reference/regles/reversion*.yaml`) : le régime général et les
++régimes alignés, l'Agirc-Arrco et la complémentaire des cultes, la fonction
++publique, la CNRACL, le fonds spécial des ouvriers de l'État, le RAFP,
++l'Ircantec, les indépendants, la CRPCEN, les IEG, la SNCF, la CARCDSF et la
++CAVAMAC. Pour tous les autres régimes du catalogue, la ligne de réversion ne
++porte aucun montant, et la page le dit : « non calculée : ce régime n'est pas
++encore porté ». Le survivant en reçoit pourtant une, presque partout, et la
++réversion affichée est donc **sous-estimée** de toute la part de ces régimes.
++
++Sont dans ce cas : les non-salariés agricoles, base et complémentaire (RCO) ;
++le régime des cultes (CAVIMAC) ; les marins (ENIM) ; le personnel navigant
++(CRPNPAC, ses deux tranches) ; les professions libérales, base (CNAVPL) et
++complémentaires (CARMF, CIPAV, CARPIMKO, CAVEC, CAVP, CAVOM, CARPV, CPRN),
++leurs régimes des praticiens conventionnés (ASV) et les artistes auteurs
++(IRCEC) ; les avocats (CNBF, base et complémentaire) ; la RATP, la Banque de
++France, les mines, la SEITA, l'Opéra de Paris, la Comédie-Française, le port
++de Strasbourg, les chemins de fer secondaires ; les assemblées
++parlementaires et le Conseil économique, social et environnemental ; le
++régime additionnel des enseignants du privé ; l'IGRANTE, l'IPACTE, les
++gérants de débits de tabac, les conjoints du bâtiment de l'ORGANIC ; les
++pensions civiles d'avant 1924 ; l'allocation aux vieux travailleurs
++salariés ; l'outre-mer et le Pacifique (CAFAT, CPS de Polynésie et sa
++tranche B, CPS de Saint-Pierre-et-Miquelon, CSSM de Mayotte, Wallis-et-Futuna,
++fonctionnaires du Pacifique). Chacun a ses textes, à lire avant d'être porté.
++
+ ## Un rendement unique là où il faudrait une série
+ 
+ La fiche CARPIMKO met en lumière une approximation qui vaut pour TOUS les
+diff --git a/tests/test_reversion.py b/tests/test_reversion.py
+index 096974b..2e069b9 100644
+--- a/tests/test_reversion.py
++++ b/tests/test_reversion.py
+@@ -1073,6 +1073,18 @@ def test_deux_enfants_a_charge_levent_l_age_de_l_agirc_arrco(simulateur, naissan
+     assert ligne[5] == attendu
+ 
+ 
++def test_la_complementaire_des_cultes_reverse_comme_l_agirc_arrco(simulateur):
++    """L. 921-1 affilie les ministres des cultes rémunérés à une institution
++    de l'Agirc-Arrco, dont l'accord règle la réversion : 60 % des points. Le
++    simulateur de réversion d'info-retraite, le 21 novembre 2026 : 100 euros
++    par mois de complémentaire des cultes laissent 60 euros à la veuve née en
++    1964."""
++    carriere = _carriere(simulateur, 1950, 62.0, "1964-03-10", "2026-10-10",
++                         mariage="1990-06")
++    ligne, = _lignes(simulateur, carriere, [("arrco_cultes", 12 * 100.0)], 2026)
++    assert ligne[:4] == ("arrco_cultes", 0.60, 12 * 60.0, "servie")
++
++
+ def test_la_majoration_pour_enfants_du_defunt_est_reversee_en_entier(simulateur):
+     """Article 109 : « Les majorations pour enfants nés ou élevés applicables
+     aux droits du participant décédé sont réversibles au taux de 100% » :

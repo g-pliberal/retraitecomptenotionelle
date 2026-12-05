@@ -1,0 +1,2629 @@
+diff --git a/data/reference/legislation/cnav/references.csv b/data/reference/legislation/cnav/references.csv
+index 4bf8ada..924c0ca 100644
+--- a/data/reference/legislation/cnav/references.csv
++++ b/data/reference/legislation/cnav/references.csv
+@@ -6701,7 +6701,7 @@ circulaire_cnav_2025_07_18022025.pdf,Circulaire Cnav 2025/7 du 18/02/2025,Accord
+ circulaire_cnav_2025_08_05032025.pdf,Circulaire Cnav 2025/8 du 05/03/2025,Allocations du minimum ; Avantages liés au décès de l'assuré ; Carrière ; Mayotte ; Ressources ; Retraite personnelle de base ; Smic - Minimum garanti ; Travailleurs indépendants,2025-03-05,a_lire,,
+ circulaire_cnav_2025_09_13032025.pdf,Circulaire Cnav 2025/9 du 13/03/2025,Avantages liés au décès de l'assuré ; Carrière ; Retraite personnelle de base,2025-03-13,limite,data/reference/regles/inaptitude_au_travail.yaml ; data/reference/regles/salaire_annuel_moyen.yaml ; data/reference/regles/revenu_annuel_moyen_independants.yaml ; docs/limites/3-systeme-actuel.md ; data/reference/regles/retrep_avantages_temporaires.yaml ; data/reference/regles/reversion.yaml,
+ circulaire_cnav_2025_10_14032025.pdf,Circulaire Cnav 2025/10 du 14/03/2025,Carrière,2025-03-14,a_lire,,
+-circulaire_cnav_2025_11_28032025.pdf,Circulaire Cnav 2025/11 du 28/03/2025,Carrière ; Retraite personnelle de base,2025-03-28,limite,data/reference/regles/salaire_annuel_moyen.yaml ; data/reference/regles/revenu_annuel_moyen_independants.yaml ; docs/limites/3-systeme-actuel.md,
++circulaire_cnav_2025_11_28032025.pdf,Circulaire Cnav 2025/11 du 28/03/2025,Carrière ; Retraite personnelle de base,2025-03-28,limite,data/reference/regles/salaire_annuel_moyen.yaml ; data/reference/regles/sam_indemnites_de_maternite.yaml ; data/reference/regles/revenu_annuel_moyen_independants.yaml ; docs/limites/3-systeme-actuel.md,
+ circulaire_cnav_2025_12_03042025.pdf,Circulaire Cnav 2025/12 du 03/04/2025,Avantages complémentaires ; Revalorisation,2025-04-03,a_lire,,
+ circulaire_cnav_2025_13_03042025.pdf,Circulaire Cnav 2025/13 du 03/04/2025,Allocations du minimum,2025-04-03,a_lire,,
+ circulaire_cnav_2025_14_04042025.pdf,Circulaire Cnav 2025/14 du 04/04/2025,Carrière ; Travailleurs indépendants,2025-04-04,limite,docs/limites/3-systeme-actuel.md ; docs/limites/ecarts-au-droit-positif.md ; data/reference/regles/un_statut_par_annee.yaml ; data/reference/regles/cotisation_vieillesse_independants.yaml ; data/reference/regles/micro_social_abattement.yaml ; data/reference/regles/assiette_minimale_independants.yaml ; data/reference/regles/assiette_sociale_independants.yaml,
+diff --git a/data/reference/legislation/journal_de_veille/2026-11-20-action-194-maternite-au-salaire-annuel-moyen.yaml b/data/reference/legislation/journal_de_veille/2026-11-20-action-194-maternite-au-salaire-annuel-moyen.yaml
+new file mode 100644
+index 0000000..0c9ed0f
+--- /dev/null
++++ b/data/reference/legislation/journal_de_veille/2026-11-20-action-194-maternite-au-salaire-annuel-moyen.yaml
+@@ -0,0 +1,28 @@
++date: "2026-11-20"
++session: "action 194 : la maternité au salaire annuel moyen"
++consulte: >-
++  veille_droit.py (dernière veille consignée : 2026-11-20) ; les index LEGI et JORF de la
++  release `index-dila`, à jour au 16 novembre 2026. Dans LEGI : R. 351-29, ses rédactions
++  de 2011 à 2026 (LEGIARTI000023868111, 048031614, 051226243, 053335651) ; la loi n°
++  2010-1330, article 118, rédaction du 1er septembre 2023 (LEGIARTI000047453380) ; L.
++  351-1 ; L. 331-3 et L. 331-4 (LEGIARTI000006742545, 006742550) ; R. 173-3-2, rédaction
++  du 1er août 2026 (LEGIARTI000054589934). Dans le JORF : l'arrêté du 29 avril 2024
++  fixant le salaire médian (JORFTEXT000049496470) ; le décret n° 2025-155, article 3
++  (JORFARTI000051223569) ; le décret n° 2005-1351, article 3 (JORFARTI000001522288). Par
++  l'API de la base de législation de la Cnav : l'exposé « Revenu annuel moyen » et la
++  circulaire Cnav 2025/11 du 28 mars 2025, entière, avec ses quatre annexes.
++trouve: >-
++  Pour les pensions prenant effet depuis le 1er septembre 2023, chaque congé de maternité
++  débuté avant 2012 porte au compte de l'année de la naissance une fraction du salaire
++  médian de l'année précédente, arrondie à l'euro ; le total du salaire et du forfait
++  n'est borné au plafond que pour les années depuis 2005 ; aucun trimestre n'en vient.
++  Le scénario 1 l'applique désormais à la mère salariée du régime général ou agricole ;
++  quatre exemples de la circulaire sont rejoués, et 52 des 53 cas d'une grille posée sans
++  le code. Les parents nés avant 1948 gardent le nombre d'années de leur génération (R.
++  173-3-2, III) : le moteur le leur réduisait, corrigé.
++reste: >-
++  Les 125 % des indemnités des congés débutés depuis 2012, dont le simulateur n'a pas le
++  montant : le choix de la donnée est soumis au propriétaire. L'application du décret n°
++  2025-155 aux pensions d'avant le 22 février 2025, que la circulaire fait remonter au
++  1er septembre 2023 sans que le décret le dise. L'adoption et le père après le décès de
++  la mère.
+diff --git a/data/reference/preuves/grille_sam_maternite_forfait_2023.yaml b/data/reference/preuves/grille_sam_maternite_forfait_2023.yaml
+new file mode 100644
+index 0000000..9adf807
+--- /dev/null
++++ b/data/reference/preuves/grille_sam_maternite_forfait_2023.yaml
+@@ -0,0 +1,563 @@
++schema_version: 1
++id: grille_sam_maternite_forfait_2023
++sorte: grille_independante
++etage: regle
++parties:
++- fiche: sam_indemnites_de_maternite
++  version: forfait_des_conges_d_avant_2012
++source:
++  auteur: session Claude indépendante, lancée le 20 novembre 2026 sans le code
++  reference: R. 351-29 (LEGIARTI000048031614, LEGIARTI000051226243, LEGIARTI000053335651), loi n°
++    2010-1330, article 118, VI (LEGIARTI000047453380), arrêté du 29 avril 2024 (JORFARTI000049496475),
++    décret n° 2005-1351, article 3 (JORFARTI000001522288), L. 331-3 et L. 331-4, R. 173-3-2, R. 351-29-1,
++    lus par la session indépendante dans les index LEGI et JORF à jour au 16 novembre 2026 ; circulaire
++    Cnav 2025/11 du 28 mars 2025, lue après les textes
++  etabli_le: '2026-11-20'
++independance: 'Les valeurs ont été posées par une session lancée sans le code : elle a cherché elle-même,
++  dans une copie des index LEGI et JORF, les articles, la loi, l''arrêté du salaire médian et leurs
++  dispositions d''application, écrit sa lecture avant d''ouvrir la circulaire Cnav 2025/11, écrit
++  son propre calcul, et proposé 17 des 54 cas ; les 37 autres, naissance, sexe, date d''effet, naissances
++  des enfants et salaires sans aucune valeur attendue, viennent de la session qui connaît le code.
++  Elle n''a reçu, hors des index et de la circulaire, que trois barèmes du dépôt : les tableaux de
++  coefficients de la Cnav, le plafond annuel et le SMIC horaire. Un guetteur (inotify) a journalisé
++  les ouvertures de fichiers sous les trois copies du dépôt pendant ses deux passages : aucune. Un
++  texte lui avait échappé, le décret n° 2005-1351, que la session qui connaît le code lui a signalé
++  sans lui en dire l''effet : elle a refait les dix-huit cas qu''il change.'
++seuils:
++- 'date d''effet : 1er septembre 2023, 1er février et 1er mars 2025, 1er janvier, 1er septembre, 1er
++  octobre et 1er novembre 2026'
++- 'le rang : une, deux, trois, quatre naissances ; des jumeaux, des triplés ; un enfant après des
++  jumeaux ou des triplés, des jumeaux après un enfant ; deux naissances la même année'
++- 'le début du congé autour du 1er janvier 2012 : naissances du 31 décembre 2011 au 1er juin 2012,
++  six, huit et douze semaines avant l''accouchement'
++- 'le plafond : un total qui le passe en 2004 et en 2005, un salaire déjà au plafond en 2003 et en
++  2007 (décret n° 2005-1351, article 3 : les salaires perçus depuis le 1er janvier 2005)'
++- 'l''affiliation : aucun salaire l''année de la naissance, aucun l''année d''avant, une année sous
++  le seuil d''un trimestre, une carrière commencée l''année suivante'
++- 'le salaire médian : la naissance de 1950, sans salaire médian de 1949, celle de 1951'
++- le père ; les vingt-quatre et vingt-trois années des parents depuis septembre 2026, et l'assurée
++  née avant 1948
++- 'hors de la grille : les 125 % des congés débutés depuis 2012, dont aucun cas ne donne le montant,
++  comptés pour zéro des deux côtés'
++cas:
++- id: grille_sam_maternite_forfait_2023_m02
++  enonce: 'Née en 1961-03, pension prenant effet le 2023-09-01, 31 années de salaire au régime général,
++    enfants nés le 1988-04-12, le 1991-10-03. La session indépendante porte au compte : 1988:4488
++    1991:5072 ; années retenues avec le forfait : 1988:11255.27 1991:21593.25. Fondement qu''elle
++    relève : R. 351-29 (LEGIARTI000048031614) ; loi 2010-1330 art. 118 VI (LEGIARTI000047453380) ;
++    arrêté du 29 avril 2024 (JORFARTI000049496475) ; décret 2005-1351 art. 3 (JORFARTI000001522288)
++    et R. 351-29 d''avant (LEGIARTI000006750042). Sa remarque : naissance du 1988-04-12 : 140/365
++    x 11700 = 4488 | naissance du 1991-10-03 : 140/365 x 13223 = 5072 | 1991 : 21593.25 retenus au-dessus
++    du plafond (21001.0), salaire perçu avant 2005 (décret 2005-1351 art. 3) | sam_si_plafond_annuel_aussi_avant_2005=22762.56
++    | sam_si_forfait_non_arrondi=22799.18 | CHANGE : premier rendu=22762.56. Note du cas : même carrière,
++    six dates d''effet. Premier rendu, avant la lecture du décret n° 2005-1351 : 22762.56.'
++  carriere:
++    naissance: 1961-03
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2023-09
++    nombre_enfants: 2
++    naissances_enfants: ['1988-04-12', '1991-10-03']
++    releve_entier: [[1982, 7503.85], [1983, 6842.51], [1984, 10101.24], [1985, 5749.31], [1986, 12687.07],
++      [1987, 11964.47], [1988, 6767.27], [1989, 12378.21], [1990, 8040.91], [1991, 16521.25], [1992,
++        14492.7], [1993, 12912.74], [1994, 11460.05], [1995, 14532.91], [1996, 16972.22], [1997, 15369.35],
++      [1998, 19280.25], [1999, 20615.31], [2000, 17553.93], [2001, 16866.91], [2002, 10585.59], [
++        2003, 22140.95], [2004, 18029.88], [2005, 17398.82], [2006, 15619.32], [2007, 23203.0], [
++        2008, 13744.58], [2009, 18143.35], [2010, 19176.63], [2011, 13316.45], [2012, 25933.41]]
++  attendu:
++    salaire_annuel_moyen: 22799.21
++- id: grille_sam_maternite_forfait_2023_m03
++  enonce: 'Née en 1961-03, pension prenant effet le 2025-02-01, 31 années de salaire au régime général,
++    enfants nés le 1988-04-12, le 1991-10-03. La session indépendante porte au compte : 1988:4488
++    1991:5072 ; années retenues avec le forfait : 1988:11255.27 1991:21593.25. Fondement qu''elle
++    relève : R. 351-29 (LEGIARTI000048031614) ; loi 2010-1330 art. 118 VI (LEGIARTI000047453380) ;
++    arrêté du 29 avril 2024 (JORFARTI000049496475) ; décret 2005-1351 art. 3 (JORFARTI000001522288)
++    et R. 351-29 d''avant (LEGIARTI000006750042). Sa remarque : naissance du 1988-04-12 : 140/365
++    x 11700 = 4488 | naissance du 1991-10-03 : 140/365 x 13223 = 5072 | 1991 : 21593.25 retenus au-dessus
++    du plafond (21001.0), salaire perçu avant 2005 (décret 2005-1351 art. 3) | sam_si_plafond_annuel_aussi_avant_2005=24479.03
++    | sam_si_forfait_non_arrondi=24518.39 | CHANGE : premier rendu=24479.03. Note du cas : même carrière,
++    six dates d''effet. Premier rendu, avant la lecture du décret n° 2005-1351 : 24479.03.'
++  carriere:
++    naissance: 1961-03
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2025-02
++    nombre_enfants: 2
++    naissances_enfants: ['1988-04-12', '1991-10-03']
++    releve_entier: [[1982, 7503.85], [1983, 6842.51], [1984, 10101.24], [1985, 5749.31], [1986, 12687.07],
++      [1987, 11964.47], [1988, 6767.27], [1989, 12378.21], [1990, 8040.91], [1991, 16521.25], [1992,
++        14492.7], [1993, 12912.74], [1994, 11460.05], [1995, 14532.91], [1996, 16972.22], [1997, 15369.35],
++      [1998, 19280.25], [1999, 20615.31], [2000, 17553.93], [2001, 16866.91], [2002, 10585.59], [
++        2003, 22140.95], [2004, 18029.88], [2005, 17398.82], [2006, 15619.32], [2007, 23203.0], [
++        2008, 13744.58], [2009, 18143.35], [2010, 19176.63], [2011, 13316.45], [2012, 25933.41]]
++  attendu:
++    salaire_annuel_moyen: 24518.43
++- id: grille_sam_maternite_forfait_2023_m07
++  enonce: 'Né en 1961-03, pension prenant effet le 2024-01-01, 31 années de salaire au régime général,
++    enfants nés le 1988-04-12, le 1991-10-03. La session indépendante porte au compte : rien ; années
++    retenues avec le forfait : aucune. Fondement qu''elle relève : R. 351-29 (LEGIARTI000048031614).
++    Sa remarque : père : aucune indemnité de maternité (R. 351-29 IV ne vise le père qu''après le
++    décès de la mère). Note du cas : le père, même carrière.'
++  carriere:
++    naissance: 1961-03
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2024-01
++    nombre_enfants: 2
++    naissances_enfants: ['1988-04-12', '1991-10-03']
++    releve_entier: [[1982, 7503.85], [1983, 6842.51], [1984, 10101.24], [1985, 5749.31], [1986, 12687.07],
++      [1987, 11964.47], [1988, 6767.27], [1989, 12378.21], [1990, 8040.91], [1991, 16521.25], [1992,
++        14492.7], [1993, 12912.74], [1994, 11460.05], [1995, 14532.91], [1996, 16972.22], [1997, 15369.35],
++      [1998, 19280.25], [1999, 20615.31], [2000, 17553.93], [2001, 16866.91], [2002, 10585.59], [
++        2003, 22140.95], [2004, 18029.88], [2005, 17398.82], [2006, 15619.32], [2007, 23203.0], [
++        2008, 13744.58], [2009, 18143.35], [2010, 19176.63], [2011, 13316.45], [2012, 25933.41]]
++  attendu:
++    salaire_annuel_moyen: 23546.76
++- id: grille_sam_maternite_forfait_2023_m08
++  enonce: 'Née en 1960-06, pension prenant effet le 2024-07-01, 36 années de salaire au régime général,
++    enfants nés le 1985-02-01. La session indépendante porte au compte : 1985:3893 ; années retenues
++    avec le forfait : 1985:15195.47. Fondement qu''elle relève : R. 351-29 (LEGIARTI000048031614)
++    ; loi 2010-1330 art. 118 VI (LEGIARTI000047453380) ; arrêté du 29 avril 2024 (JORFARTI000049496475)
++    ; décret 2005-1351 art. 3 (JORFARTI000001522288) et R. 351-29 d''avant (LEGIARTI000006750042).
++    Sa remarque : naissance du 1985-02-01 : 140/365 x 10149 = 3893 | sam_si_forfait_non_arrondi=25635.49.'
++  carriere:
++    naissance: 1960-06
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2024-07
++    nombre_enfants: 1
++    naissances_enfants: ['1985-02-01']
++    releve_entier: [[1980, 4047.17], [1981, 7759.76], [1982, 4556.04], [1983, 7642.37], [1984, 5353.46],
++      [1985, 11302.47], [1986, 6052.15], [1987, 10331.56], [1988, 11537.77], [1989, 9872.91], [1990,
++        15895.68], [1991, 8043.29], [1992, 14238.77], [1993, 15972.42], [1994, 14494.29], [1995, 16116.17],
++      [1996, 15523.19], [1997, 17985.05], [1998, 16270.35], [1999, 11704.64], [2000, 9571.06], [2001,
++        21534.37], [2002, 12784.41], [2003, 17394.14], [2004, 11654.31], [2005, 18164.87], [2006,
++        23085.7], [2007, 25268.74], [2008, 19421.84], [2009, 26863.22], [2010, 19392.63], [2011, 28044.89],
++      [2012, 23009.01], [2013, 19520.11], [2014, 26671.41], [2015, 19833.65]]
++  attendu:
++    salaire_annuel_moyen: 25635.51
++- id: grille_sam_maternite_forfait_2023_m09
++  enonce: 'Née en 1960-06, pension prenant effet le 2024-07-01, 36 années de salaire au régime général,
++    enfants nés le 1985-02-01, le 1987-06-15, le 1990-09-30. La session indépendante porte au compte
++    : 1985:3893 1987:4361 1990:7842 ; années retenues avec le forfait : 1985:15195.47 1987:14692.56
++    1990:23737.68. Fondement qu''elle relève : R. 351-29 (LEGIARTI000048031614) ; loi 2010-1330 art.
++    118 VI (LEGIARTI000047453380) ; arrêté du 29 avril 2024 (JORFARTI000049496475) ; décret 2005-1351
++    art. 3 (JORFARTI000001522288) et R. 351-29 d''avant (LEGIARTI000006750042). Sa remarque : naissance
++    du 1985-02-01 : 140/365 x 10149 = 3893 | naissance du 1987-06-15 : 140/365 x 11371 = 4361 | naissance
++    du 1990-09-30 : 228/365 x 12554 = 7842 | 1990 : 23737.68 retenus au-dessus du plafond (19977.0),
++    salaire perçu avant 2005 (décret 2005-1351 art. 3) | sam_si_plafond_annuel_aussi_avant_2005=26219.88
++    | sam_si_forfait_non_arrondi=26468.55 | CHANGE : premier rendu=26219.88. Premier rendu, avant
++    la lecture du décret n° 2005-1351 : 26219.88.'
++  carriere:
++    naissance: 1960-06
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2024-07
++    nombre_enfants: 3
++    naissances_enfants: ['1985-02-01', '1987-06-15', '1990-09-30']
++    releve_entier: [[1980, 4047.17], [1981, 7759.76], [1982, 4556.04], [1983, 7642.37], [1984, 5353.46],
++      [1985, 11302.47], [1986, 6052.15], [1987, 10331.56], [1988, 11537.77], [1989, 9872.91], [1990,
++        15895.68], [1991, 8043.29], [1992, 14238.77], [1993, 15972.42], [1994, 14494.29], [1995, 16116.17],
++      [1996, 15523.19], [1997, 17985.05], [1998, 16270.35], [1999, 11704.64], [2000, 9571.06], [2001,
++        21534.37], [2002, 12784.41], [2003, 17394.14], [2004, 11654.31], [2005, 18164.87], [2006,
++        23085.7], [2007, 25268.74], [2008, 19421.84], [2009, 26863.22], [2010, 19392.63], [2011, 28044.89],
++      [2012, 23009.01], [2013, 19520.11], [2014, 26671.41], [2015, 19833.65]]
++  attendu:
++    salaire_annuel_moyen: 26468.54
++- id: grille_sam_maternite_forfait_2023_m10
++  enonce: 'Née en 1960-06, pension prenant effet le 2024-07-01, 36 années de salaire au régime général,
++    enfants nés le 1985-02-01, le 1987-06-15, le 1990-09-30, le 1994-01-20. La session indépendante
++    porte au compte : 1985:3893 1987:4361 1990:7842 1994:9049 ; années retenues avec le forfait :
++    1985:15195.47 1987:14692.56 1990:23737.68 1994:23543.29. Fondement qu''elle relève : R. 351-29
++    (LEGIARTI000048031614) ; loi 2010-1330 art. 118 VI (LEGIARTI000047453380) ; arrêté du 29 avril
++    2024 (JORFARTI000049496475) ; décret 2005-1351 art. 3 (JORFARTI000001522288) et R. 351-29 d''avant
++    (LEGIARTI000006750042). Sa remarque : naissance du 1985-02-01 : 140/365 x 10149 = 3893 | naissance
++    du 1987-06-15 : 140/365 x 11371 = 4361 | naissance du 1990-09-30 : 228/365 x 12554 = 7842 | naissance
++    du 1994-01-20 : 228/365 x 14487 = 9049 | 1990 : 23737.68 retenus au-dessus du plafond (19977.0),
++    salaire perçu avant 2005 (décret 2005-1351 art. 3) | 1994 : 23543.29 retenus au-dessus du plafond
++    (23343.0), salaire perçu avant 2005 (décret 2005-1351 art. 3) | sam_si_plafond_annuel_aussi_avant_2005=26767.44
++    | sam_si_forfait_non_arrondi=27028.53 | CHANGE : premier rendu=26767.44. Premier rendu, avant
++    la lecture du décret n° 2005-1351 : 26767.44.'
++  carriere:
++    naissance: 1960-06
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2024-07
++    nombre_enfants: 4
++    naissances_enfants: ['1985-02-01', '1987-06-15', '1990-09-30', '1994-01-20']
++    releve_entier: [[1980, 4047.17], [1981, 7759.76], [1982, 4556.04], [1983, 7642.37], [1984, 5353.46],
++      [1985, 11302.47], [1986, 6052.15], [1987, 10331.56], [1988, 11537.77], [1989, 9872.91], [1990,
++        15895.68], [1991, 8043.29], [1992, 14238.77], [1993, 15972.42], [1994, 14494.29], [1995, 16116.17],
++      [1996, 15523.19], [1997, 17985.05], [1998, 16270.35], [1999, 11704.64], [2000, 9571.06], [2001,
++        21534.37], [2002, 12784.41], [2003, 17394.14], [2004, 11654.31], [2005, 18164.87], [2006,
++        23085.7], [2007, 25268.74], [2008, 19421.84], [2009, 26863.22], [2010, 19392.63], [2011, 28044.89],
++      [2012, 23009.01], [2013, 19520.11], [2014, 26671.41], [2015, 19833.65]]
++  attendu:
++    salaire_annuel_moyen: 27028.49
++- id: grille_sam_maternite_forfait_2023_m11
++  enonce: 'Née en 1960-06, pension prenant effet le 2024-07-01, 36 années de salaire au régime général,
++    enfants nés le 1986-05-05, le 1986-05-05. La session indépendante porte au compte : 1986:8880
++    ; années retenues avec le forfait : 1986:14932.15. Fondement qu''elle relève : R. 351-29 (LEGIARTI000048031614)
++    ; loi 2010-1330 art. 118 VI (LEGIARTI000047453380) ; arrêté du 29 avril 2024 (JORFARTI000049496475)
++    ; décret 2005-1351 art. 3 (JORFARTI000001522288) et R. 351-29 d''avant (LEGIARTI000006750042).
++    Sa remarque : naissance du 1986-05-05 : 298/365 x 10877 = 8880 | sam_si_forfait_non_arrondi=25710.34.
++    Note du cas : des jumeaux.'
++  carriere:
++    naissance: 1960-06
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2024-07
++    nombre_enfants: 2
++    naissances_enfants: ['1986-05-05', '1986-05-05']
++    releve_entier: [[1980, 4047.17], [1981, 7759.76], [1982, 4556.04], [1983, 7642.37], [1984, 5353.46],
++      [1985, 11302.47], [1986, 6052.15], [1987, 10331.56], [1988, 11537.77], [1989, 9872.91], [1990,
++        15895.68], [1991, 8043.29], [1992, 14238.77], [1993, 15972.42], [1994, 14494.29], [1995, 16116.17],
++      [1996, 15523.19], [1997, 17985.05], [1998, 16270.35], [1999, 11704.64], [2000, 9571.06], [2001,
++        21534.37], [2002, 12784.41], [2003, 17394.14], [2004, 11654.31], [2005, 18164.87], [2006,
++        23085.7], [2007, 25268.74], [2008, 19421.84], [2009, 26863.22], [2010, 19392.63], [2011, 28044.89],
++      [2012, 23009.01], [2013, 19520.11], [2014, 26671.41], [2015, 19833.65]]
++  attendu:
++    salaire_annuel_moyen: 25710.31
++- id: grille_sam_maternite_forfait_2023_m12
++  enonce: 'Née en 1960-06, pension prenant effet le 2024-07-01, 36 années de salaire au régime général,
++    enfants nés le 1986-05-05, le 1986-05-05, le 1986-05-05. La session indépendante porte au compte
++    : 1986:12009 ; années retenues avec le forfait : 1986:18061.15. Fondement qu''elle relève : R.
++    351-29 (LEGIARTI000048031614) ; loi 2010-1330 art. 118 VI (LEGIARTI000047453380) ; arrêté du 29
++    avril 2024 (JORFARTI000049496475) ; décret 2005-1351 art. 3 (JORFARTI000001522288) et R. 351-29
++    d''avant (LEGIARTI000006750042). Sa remarque : naissance du 1986-05-05 : 403/365 x 10877 = 12009
++    | 1986 : 18061.15 retenus au-dessus du plafond (17105.0), salaire perçu avant 2005 (décret 2005-1351
++    art. 3) | sam_si_plafond_annuel_aussi_avant_2005=25873.02 | sam_si_forfait_non_arrondi=25944.64
++    | CHANGE : premier rendu=25873.02. Note du cas : des triplés. Premier rendu, avant la lecture
++    du décret n° 2005-1351 : 25873.02.'
++  carriere:
++    naissance: 1960-06
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2024-07
++    nombre_enfants: 3
++    naissances_enfants: ['1986-05-05', '1986-05-05', '1986-05-05']
++    releve_entier: [[1980, 4047.17], [1981, 7759.76], [1982, 4556.04], [1983, 7642.37], [1984, 5353.46],
++      [1985, 11302.47], [1986, 6052.15], [1987, 10331.56], [1988, 11537.77], [1989, 9872.91], [1990,
++        15895.68], [1991, 8043.29], [1992, 14238.77], [1993, 15972.42], [1994, 14494.29], [1995, 16116.17],
++      [1996, 15523.19], [1997, 17985.05], [1998, 16270.35], [1999, 11704.64], [2000, 9571.06], [2001,
++        21534.37], [2002, 12784.41], [2003, 17394.14], [2004, 11654.31], [2005, 18164.87], [2006,
++        23085.7], [2007, 25268.74], [2008, 19421.84], [2009, 26863.22], [2010, 19392.63], [2011, 28044.89],
++      [2012, 23009.01], [2013, 19520.11], [2014, 26671.41], [2015, 19833.65]]
++  attendu:
++    salaire_annuel_moyen: 25944.61
++- id: grille_sam_maternite_forfait_2023_m13
++  enonce: 'Née en 1960-06, pension prenant effet le 2024-07-01, 36 années de salaire au régime général,
++    enfants nés le 1986-05-05, le 1986-05-05, le 1989-03-03. La session indépendante porte au compte
++    : 1986:8880 1989:7543 ; années retenues avec le forfait : 1986:14932.15 1989:17415.91. Fondement
++    qu''elle relève : R. 351-29 (LEGIARTI000048031614) ; loi 2010-1330 art. 118 VI (LEGIARTI000047453380)
++    ; arrêté du 29 avril 2024 (JORFARTI000049496475) ; décret 2005-1351 art. 3 (JORFARTI000001522288)
++    et R. 351-29 d''avant (LEGIARTI000006750042). Sa remarque : naissance du 1986-05-05 : 298/365
++    x 10877 = 8880 | naissance du 1989-03-03 : 228/365 x 12075 = 7543 | sam_si_rang_compte_par_accouchement=25919.47
++    | sam_si_forfait_non_arrondi=26117.31. Note du cas : des jumeaux, puis un enfant.'
++  carriere:
++    naissance: 1960-06
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2024-07
++    nombre_enfants: 3
++    naissances_enfants: ['1986-05-05', '1986-05-05', '1989-03-03']
++    releve_entier: [[1980, 4047.17], [1981, 7759.76], [1982, 4556.04], [1983, 7642.37], [1984, 5353.46],
++      [1985, 11302.47], [1986, 6052.15], [1987, 10331.56], [1988, 11537.77], [1989, 9872.91], [1990,
++        15895.68], [1991, 8043.29], [1992, 14238.77], [1993, 15972.42], [1994, 14494.29], [1995, 16116.17],
++      [1996, 15523.19], [1997, 17985.05], [1998, 16270.35], [1999, 11704.64], [2000, 9571.06], [2001,
++        21534.37], [2002, 12784.41], [2003, 17394.14], [2004, 11654.31], [2005, 18164.87], [2006,
++        23085.7], [2007, 25268.74], [2008, 19421.84], [2009, 26863.22], [2010, 19392.63], [2011, 28044.89],
++      [2012, 23009.01], [2013, 19520.11], [2014, 26671.41], [2015, 19833.65]]
++  attendu:
++    salaire_annuel_moyen: 26117.3
++- id: grille_sam_maternite_forfait_2023_m14
++  enonce: 'Née en 1960-06, pension prenant effet le 2024-07-01, 36 années de salaire au régime général,
++    enfants nés le 1984-05-05, le 1989-03-03, le 1989-03-03. La session indépendante porte au compte
++    : 1984:3638 1989:9858 ; années retenues avec le forfait : 1984:8991.46 1989:19730.91. Fondement
++    qu''elle relève : R. 351-29 (LEGIARTI000048031614) ; loi 2010-1330 art. 118 VI (LEGIARTI000047453380)
++    ; arrêté du 29 avril 2024 (JORFARTI000049496475) ; décret 2005-1351 art. 3 (JORFARTI000001522288)
++    et R. 351-29 d''avant (LEGIARTI000006750042). Sa remarque : naissance du 1984-05-05 : 140/365
++    x 9484 = 3638 | naissance du 1989-03-03 : 298/365 x 12075 = 9858 | 1989 : 19730.91 retenus au-dessus
++    du plafond (19099.0), salaire perçu avant 2005 (décret 2005-1351 art. 3) | sam_si_plafond_annuel_aussi_avant_2005=25890.16
++    | sam_si_forfait_non_arrondi=25933.14 | CHANGE : premier rendu=25890.16. Note du cas : un enfant,
++    puis des jumeaux. Premier rendu, avant la lecture du décret n° 2005-1351 : 25890.16.'
++  carriere:
++    naissance: 1960-06
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2024-07
++    nombre_enfants: 3
++    naissances_enfants: ['1984-05-05', '1989-03-03', '1989-03-03']
++    releve_entier: [[1980, 4047.17], [1981, 7759.76], [1982, 4556.04], [1983, 7642.37], [1984, 5353.46],
++      [1985, 11302.47], [1986, 6052.15], [1987, 10331.56], [1988, 11537.77], [1989, 9872.91], [1990,
++        15895.68], [1991, 8043.29], [1992, 14238.77], [1993, 15972.42], [1994, 14494.29], [1995, 16116.17],
++      [1996, 15523.19], [1997, 17985.05], [1998, 16270.35], [1999, 11704.64], [2000, 9571.06], [2001,
++        21534.37], [2002, 12784.41], [2003, 17394.14], [2004, 11654.31], [2005, 18164.87], [2006,
++        23085.7], [2007, 25268.74], [2008, 19421.84], [2009, 26863.22], [2010, 19392.63], [2011, 28044.89],
++      [2012, 23009.01], [2013, 19520.11], [2014, 26671.41], [2015, 19833.65]]
++  attendu:
++    salaire_annuel_moyen: 25933.11
++- id: grille_sam_maternite_forfait_2023_m15
++  enonce: 'Née en 1960-06, pension prenant effet le 2024-07-01, 36 années de salaire au régime général,
++    enfants nés le 1985-02-01, le 1985-12-20. La session indépendante porte au compte : 1985:7786
++    ; années retenues avec le forfait : 1985:19088.47. Fondement qu''elle relève : R. 351-29 (LEGIARTI000048031614)
++    ; loi 2010-1330 art. 118 VI (LEGIARTI000047453380) ; arrêté du 29 avril 2024 (JORFARTI000049496475)
++    ; décret 2005-1351 art. 3 (JORFARTI000001522288) et R. 351-29 d''avant (LEGIARTI000006750042).
++    Sa remarque : naissance du 1985-02-01 : 140/365 x 10149 = 3893 | naissance du 1985-12-20 : 140/365
++    x 10149 = 3893 | 1985 : 19088.47 retenus au-dessus du plafond (16272.0), salaire perçu avant 2005
++    (décret 2005-1351 art. 3) | sam_si_plafond_annuel_aussi_avant_2005=25717.97 | sam_si_forfait_non_arrondi=25933.68
++    | CHANGE : premier rendu=25717.97. Note du cas : deux naissances la même année. Premier rendu,
++    avant la lecture du décret n° 2005-1351 : 25717.97.'
++  carriere:
++    naissance: 1960-06
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2024-07
++    nombre_enfants: 2
++    naissances_enfants: ['1985-02-01', '1985-12-20']
++    releve_entier: [[1980, 4047.17], [1981, 7759.76], [1982, 4556.04], [1983, 7642.37], [1984, 5353.46],
++      [1985, 11302.47], [1986, 6052.15], [1987, 10331.56], [1988, 11537.77], [1989, 9872.91], [1990,
++        15895.68], [1991, 8043.29], [1992, 14238.77], [1993, 15972.42], [1994, 14494.29], [1995, 16116.17],
++      [1996, 15523.19], [1997, 17985.05], [1998, 16270.35], [1999, 11704.64], [2000, 9571.06], [2001,
++        21534.37], [2002, 12784.41], [2003, 17394.14], [2004, 11654.31], [2005, 18164.87], [2006,
++        23085.7], [2007, 25268.74], [2008, 19421.84], [2009, 26863.22], [2010, 19392.63], [2011, 28044.89],
++      [2012, 23009.01], [2013, 19520.11], [2014, 26671.41], [2015, 19833.65]]
++  attendu:
++    salaire_annuel_moyen: 25933.71
++- id: grille_sam_maternite_forfait_2023_m34
++  enonce: 'Née en 1960-01, pension prenant effet le 2024-01-01, 43 années de salaire au régime général,
++    enfants nés le 1982-03-03, le 1984-04-04. La session indépendante porte au compte : 1982:2905
++    1984:3638 ; années retenues avec le forfait : 1982:9457.1 1984:11958.83. Fondement qu''elle relève
++    : R. 351-29 (LEGIARTI000048031614) ; loi 2010-1330 art. 118 VI (LEGIARTI000047453380) ; arrêté
++    du 29 avril 2024 (JORFARTI000049496475) ; décret 2005-1351 art. 3 (JORFARTI000001522288) et R.
++    351-29 d''avant (LEGIARTI000006750042). Sa remarque : naissance du 1982-03-03 : 140/365 x 7575
++    = 2905 | naissance du 1984-04-04 : 140/365 x 9484 = 3638. Note du cas : quarante-trois années
++    croissantes.'
++  carriere:
++    naissance: 1960-01
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2024-01
++    nombre_enfants: 2
++    naissances_enfants: ['1982-03-03', '1984-04-04']
++    releve_entier: [[1980, 4582.5], [1981, 5366.78], [1982, 6552.1], [1983, 7491.67], [1984, 8320.83],
++      [1985, 9112.32], [1986, 9784.06], [1987, 10400.46], [1988, 10936.0], [1989, 11612.19], [1990,
++        12385.74], [1991, 13272.63], [1992, 14149.32], [1993, 14983.04], [1994, 15593.12], [1995,
++        16165.64], [1996, 17007.98], [1997, 17669.7], [1998, 18455.62], [1999, 19270.89], [2000, 19900.08],
++      [2001, 20566.45], [2002, 21563.14], [2003, 22646.78], [2004, 23413.06], [2005, 24153.6], [2006,
++        25227.22], [2007, 26519.62], [2008, 27818.74], [2009, 29093.18], [2010, 29773.2], [2011, 30826.94],
++      [2012, 32152.85], [2013, 33180.67], [2014, 34093.58], [2015, 34996.8], [2016, 35990.11], [2017,
++        37031.23], [2018, 37983.79], [2019, 39227.23], [2020, 40313.28], [2021, 40806.91], [2022,
++        41300.54]]
++  attendu:
++    salaire_annuel_moyen: 36469.45
++- id: grille_sam_maternite_forfait_2023_m35
++  enonce: 'Née en 1960-01, pension prenant effet le 2024-01-01, 43 années de salaire au régime général,
++    enfants nés le 1984-04-04. La session indépendante porte au compte : 1984:3638 ; années retenues
++    avec le forfait : 1984:6674.8. Fondement qu''elle relève : R. 351-29 (LEGIARTI000048031614) ;
++    loi 2010-1330 art. 118 VI (LEGIARTI000047453380) ; arrêté du 29 avril 2024 (JORFARTI000049496475)
++    ; décret 2005-1351 art. 3 (JORFARTI000001522288) et R. 351-29 d''avant (LEGIARTI000006750042).
++    Sa remarque : naissance du 1984-04-04 : 140/365 x 9484 = 3638. Note du cas : 1984 à 20 % du plafond.'
++  carriere:
++    naissance: 1960-01
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2024-01
++    nombre_enfants: 1
++    naissances_enfants: ['1984-04-04']
++    releve_entier: [[1980, 4582.5], [1981, 5366.78], [1982, 6552.1], [1983, 7491.67], [1984, 3036.8],
++      [1985, 9112.32], [1986, 9784.06], [1987, 10400.46], [1988, 10936.0], [1989, 11612.19], [1990,
++        12385.74], [1991, 13272.63], [1992, 14149.32], [1993, 14983.04], [1994, 15593.12], [1995,
++        16165.64], [1996, 17007.98], [1997, 17669.7], [1998, 18455.62], [1999, 19270.89], [2000, 19900.08],
++      [2001, 20566.45], [2002, 21563.14], [2003, 22646.78], [2004, 23413.06], [2005, 24153.6], [2006,
++        25227.22], [2007, 26519.62], [2008, 27818.74], [2009, 29093.18], [2010, 29773.2], [2011, 30826.94],
++      [2012, 32152.85], [2013, 33180.67], [2014, 34093.58], [2015, 34996.8], [2016, 35990.11], [2017,
++        37031.23], [2018, 37983.79], [2019, 39227.23], [2020, 40313.28], [2021, 40806.91], [2022,
++        41300.54]]
++  attendu:
++    salaire_annuel_moyen: 36469.45
++- id: grille_sam_maternite_forfait_2023_m36
++  enonce: 'Née en 1928-01, pension prenant effet le 2023-10-01, 26 années de salaire au régime général,
++    enfants nés le 1950-06-01, le 1951-06-01, le 1953-06-01. La session indépendante porte au compte
++    : 1950:0 1951:129 1953:295 ; années retenues avec le forfait : 1950:241.2 1951:444.6 1953:712.0.
++    Fondement qu''elle relève : R. 351-29 (LEGIARTI000048031614) ; loi 2010-1330 art. 118 VI (LEGIARTI000047453380)
++    ; arrêté du 29 avril 2024 (JORFARTI000049496475) ; décret 2005-1351 art. 3 (JORFARTI000001522288)
++    et R. 351-29 d''avant (LEGIARTI000006750042). Sa remarque : naissance du 1950-06-01 : salaire
++    médian de 1949 absent de l''arrêté du 29 avril 2024, forfait compté 0 | naissance du 1951-06-01
++    : 140/365 x 336 = 129 | naissance du 1953-06-01 : 228/365 x 473 = 295 | 10 années (R. 351-29-1
++    II, née en 1928) | 1953 : 712.0 retenus au-dessus du plafond (695.0), salaire perçu avant 2005
++    (décret 2005-1351 art. 3) | sam_si_plafond_annuel_aussi_avant_2005=20657.30 | sam_si_forfait_non_arrondi=20739.49
++    | CHANGE : premier rendu=20657.30 | seuil du trimestre d''avant 1970 (AVTS) absent des barèmes
++    : années à salaire tenues pour validantes. Note du cas : carrière de 1949 à 1974. Premier rendu,
++    avant la lecture du décret n° 2005-1351 : 20657.30.'
++  carriere:
++    naissance: 1928-01
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2023-10
++    nombre_enfants: 3
++    naissances_enfants: ['1950-06-01', '1951-06-01', '1953-06-01']
++    releve_entier: [[1949, 235.8], [1950, 241.2], [1951, 315.6], [1952, 406.2], [1953, 417.0], [1954,
++        417.0], [1955, 433.8], [1956, 483.0], [1957, 483.0], [1958, 549.0], [1959, 603.6], [1960,
++        625.8], [1961, 741.0], [1962, 878.4], [1963, 955.2], [1964, 1042.8], [1965, 1119.6], [1966,
++        1185.6], [1967, 1251.6], [1968, 1317.0], [1969, 1492.8], [1970, 1646.4], [1971, 1810.8], [
++        1972, 2008.8], [1973, 2239.2], [1974, 2546.4]]
++  attendu:
++    salaire_annuel_moyen: 20738.0
++- id: grille_sam_maternite_forfait_2023_m37
++  enonce: 'Née en 1949-09, pension prenant effet le 2023-12-01, 17 années de salaire au régime général,
++    enfants nés le 2010-10-10. La session indépendante porte au compte : 2010:7658 ; années retenues
++    avec le forfait : 2010:29187.84. Fondement qu''elle relève : R. 351-29 (LEGIARTI000048031614)
++    ; loi 2010-1330 art. 118 VI (LEGIARTI000047453380) ; arrêté du 29 avril 2024 (JORFARTI000049496475).
++    Sa remarque : naissance du 2010-10-10 : 140/365 x 19965 = 7658 | sam_si_forfait_non_arrondi=20042.44.'
++  carriere:
++    naissance: 1949-09
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2023-12
++    nombre_enfants: 1
++    naissances_enfants: ['2010-10-10']
++    releve_entier: [[1995, 9718.29], [1996, 13261.28], [1997, 15285.07], [1998, 10021.18], [1999,
++        12562.02], [2000, 15859.18], [2001, 20360.94], [2002, 14627.99], [2003, 10431.1], [2004, 18028.79],
++      [2005, 13282.2], [2006, 11494.81], [2007, 14329.38], [2008, 21316.4], [2009, 22331.47], [2010,
++        21529.84], [2011, 15110.23]]
++  attendu:
++    salaire_annuel_moyen: 20042.45
++- id: grille_sam_maternite_forfait_2023_p07
++  enonce: 'Née en 1960-06, pension prenant effet le 2024-07-01, 36 années de salaire au régime général,
++    enfants nés le 1986-05-05, le 1986-05-05, le 1986-05-05, le 1989-03-03. La session indépendante
++    porte au compte : 1986:12009 1989:7543 ; années retenues avec le forfait : 1986:19877.3 1989:16901.51.
++    Fondement qu''elle relève : R. 351-29 (LEGIARTI000048031614) ; loi 2010-1330 art. 118 VI (LEGIARTI000047453380)
++    ; arrêté du 29 avril 2024 (JORFARTI000049496475) ; décret 2005-1351 art. 3 (JORFARTI000001522288)
++    et R. 351-29 d''avant (LEGIARTI000006750042). Sa remarque : naissance du 1986-05-05 : 403/365
++    x 10877 = 12009 | naissance du 1989-03-03 : 228/365 x 12075 = 7543 | 1986 : 19877.3 retenus au-dessus
++    du plafond (17105.0), salaire perçu avant 2005 (décret 2005-1351 art. 3) | sam_si_plafond_annuel_aussi_avant_2005=19408.96
++    | sam_si_rang_compte_par_accouchement=19418.72 | sam_si_forfait_non_arrondi=19616.56 | CHANGE
++    : premier rendu=19408.96. Note du cas : des triplés, puis un enfant : rang de l''enfant suivant.
++    Premier rendu, avant la lecture du décret n° 2005-1351 : 19408.96.'
++  carriere:
++    naissance: 1960-06
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2024-07
++    nombre_enfants: 4
++    naissances_enfants: ['1986-05-05', '1986-05-05', '1986-05-05', '1989-03-03']
++    releve_entier: [[1980, 3666.0], [1981, 4821.72], [1982, 6502.08], [1983, 6010.11], [1984, 7440.16],
++      [1985, 6508.8], [1986, 7868.3], [1987, 9260.68], [1988, 7890.07], [1989, 9358.51], [1990, 7990.8],
++      [1991, 9660.46], [1992, 11424.92], [1993, 9821.2], [1994, 11438.07], [1995, 9509.2], [1996,
++        11305.88], [1997, 13051.48], [1998, 11083.68], [1999, 12970.79], [2000, 10756.8], [2001, 12580.54],
++      [2002, 14676.48], [2003, 12549.12], [2004, 14558.88], [2005, 12076.8], [2006, 14291.28], [2007,
++        16735.68], [2008, 14308.68], [2009, 16810.92], [2010, 13848.0], [2011, 16261.92], [2012, 18913.44],
++      [2013, 15923.76], [2014, 18398.52], [2015, 15216.0]]
++  attendu:
++    salaire_annuel_moyen: 19616.55
++- id: grille_sam_maternite_forfait_2023_p08
++  enonce: 'Née en 1960-06, pension prenant effet le 2024-07-01, 36 années de salaire au régime général,
++    enfants nés le 1986-05-05, le 1986-05-05, le 1989-03-03, le 1989-03-03. La session indépendante
++    porte au compte : 1986:8880 1989:9858 ; années retenues avec le forfait : 1986:16748.3 1989:19216.51.
++    Fondement qu''elle relève : R. 351-29 (LEGIARTI000048031614) ; loi 2010-1330 art. 118 VI (LEGIARTI000047453380)
++    ; arrêté du 29 avril 2024 (JORFARTI000049496475) ; décret 2005-1351 art. 3 (JORFARTI000001522288)
++    et R. 351-29 d''avant (LEGIARTI000006750042). Sa remarque : naissance du 1986-05-05 : 298/365
++    x 10877 = 8880 | naissance du 1989-03-03 : 298/365 x 12075 = 9858 | 1989 : 19216.51 retenus au-dessus
++    du plafond (19099.0), salaire perçu avant 2005 (décret 2005-1351 art. 3) | sam_si_plafond_annuel_aussi_avant_2005=19531.59
++    | sam_si_forfait_non_arrondi=19539.64 | CHANGE : premier rendu=19531.59. Note du cas : des jumeaux,
++    puis des jumeaux. Premier rendu, avant la lecture du décret n° 2005-1351 : 19531.59.'
++  carriere:
++    naissance: 1960-06
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2024-07
++    nombre_enfants: 4
++    naissances_enfants: ['1986-05-05', '1986-05-05', '1989-03-03', '1989-03-03']
++    releve_entier: [[1980, 3666.0], [1981, 4821.72], [1982, 6502.08], [1983, 6010.11], [1984, 7440.16],
++      [1985, 6508.8], [1986, 7868.3], [1987, 9260.68], [1988, 7890.07], [1989, 9358.51], [1990, 7990.8],
++      [1991, 9660.46], [1992, 11424.92], [1993, 9821.2], [1994, 11438.07], [1995, 9509.2], [1996,
++        11305.88], [1997, 13051.48], [1998, 11083.68], [1999, 12970.79], [2000, 10756.8], [2001, 12580.54],
++      [2002, 14676.48], [2003, 12549.12], [2004, 14558.88], [2005, 12076.8], [2006, 14291.28], [2007,
++        16735.68], [2008, 14308.68], [2009, 16810.92], [2010, 13848.0], [2011, 16261.92], [2012, 18913.44],
++      [2013, 15923.76], [2014, 18398.52], [2015, 15216.0]]
++  attendu:
++    salaire_annuel_moyen: 19539.58
++- id: grille_sam_maternite_forfait_2023_p09
++  enonce: 'Née en 1960-06, pension prenant effet le 2024-07-01, 32 années de salaire au régime général,
++    enfants nés le 1979-03-01, le 1981-04-01, le 1986-05-05. La session indépendante porte au compte
++    : 1986:6794 ; années retenues avec le forfait : 1986:14662.3. Fondement qu''elle relève : R. 351-29
++    (LEGIARTI000048031614) ; loi 2010-1330 art. 118 VI (LEGIARTI000047453380) ; arrêté du 29 avril
++    2024 (JORFARTI000049496475) ; décret 2005-1351 art. 3 (JORFARTI000001522288) et R. 351-29 d''avant
++    (LEGIARTI000006750042). Sa remarque : naissance du 1979-03-01 : condition d''affiliation non remplie,
++    pas de forfait | naissance du 1981-04-01 : condition d''affiliation non remplie, pas de forfait
++    | naissance du 1986-05-05 : 228/365 x 10877 = 6794 | sam_si_forfait_non_arrondi=18713.46. Note
++    du cas : troisième naissance, les deux premières avant toute affiliation : le rang compte-t-il
++    les naissances sans forfait.'
++  carriere:
++    naissance: 1960-06
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2024-07
++    nombre_enfants: 3
++    naissances_enfants: ['1979-03-01', '1981-04-01', '1986-05-05']
++    releve_entier: [[1984, 7440.16], [1985, 6508.8], [1986, 7868.3], [1987, 9260.68], [1988, 7890.07],
++      [1989, 9358.51], [1990, 7990.8], [1991, 9660.46], [1992, 11424.92], [1993, 9821.2], [1994, 11438.07],
++      [1995, 9509.2], [1996, 11305.88], [1997, 13051.48], [1998, 11083.68], [1999, 12970.79], [2000,
++        10756.8], [2001, 12580.54], [2002, 14676.48], [2003, 12549.12], [2004, 14558.88], [2005, 12076.8],
++      [2006, 14291.28], [2007, 16735.68], [2008, 14308.68], [2009, 16810.92], [2010, 13848.0], [2011,
++        16261.92], [2012, 18913.44], [2013, 15923.76], [2014, 18398.52], [2015, 15216.0]]
++  attendu:
++    salaire_annuel_moyen: 18713.43
++- id: grille_sam_maternite_forfait_2023_p14
++  enonce: 'Née en 1960-06, pension prenant effet le 2024-07-01, 28 années de salaire au régime général,
++    enfants nés le 1995-01-15. La session indépendante porte au compte : rien ; années retenues avec
++    le forfait : aucune. Fondement qu''elle relève : R. 351-29 (LEGIARTI000048031614) ; loi 2010-1330
++    art. 118 VI (LEGIARTI000047453380) ; arrêté du 29 avril 2024 (JORFARTI000049496475). Sa remarque
++    : naissance du 1995-01-15 : condition d''affiliation non remplie, pas de forfait | sam_si_condition_de_la_circulaire_(annees_civiles)=19866.42.
++    Note du cas : embauchée le 1er mars 1995, aucun salaire avant : aucune affiliation dans les douze
++    mois précédant la naissance, mais une dans l''année civile de la naissance ; effet avant le décret
++    2025-155.'
++  carriere:
++    naissance: 1960-06
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2024-07
++    nombre_enfants: 1
++    naissances_enfants: ['1995-01-15']
++    releve_entier: [[1995, 9509.2], [1996, 11305.88], [1997, 13051.48], [1998, 11083.68], [1999, 12970.79],
++      [2000, 10756.8], [2001, 12580.54], [2002, 14676.48], [2003, 12549.12], [2004, 14558.88], [2005,
++        12076.8], [2006, 14291.28], [2007, 16735.68], [2008, 14308.68], [2009, 16810.92], [2010, 13848.0],
++      [2011, 16261.92], [2012, 18913.44], [2013, 15923.76], [2014, 18398.52], [2015, 15216.0], [2016,
++        17763.36], [2017, 20398.56], [2018, 17084.76], [2019, 19856.76], [2020, 16454.4], [2021, 18922.56],
++      [2022, 21390.72]]
++  attendu:
++    salaire_annuel_moyen: 19591.1
++  ecart_connu:
++    modele:
++      salaire_annuel_moyen: 19866.42
++    explication: 'Le cas dit que l''assurée n''a pas cotisé dans les douze mois qui précèdent la naissance
++      de janvier 1995, mais dans l''année civile 1995 : pour une pension de juillet 2024, la rédaction
++      d''avant le 22 février 2025 ne lui donne pas le forfait. Le simulateur ne connaît que des années
++      civiles, et lit la condition comme la rédaction de 2025 et la circulaire Cnav 2025/11.'
++    action: 194
++    depuis: '2026-11-20'
++- id: grille_sam_maternite_forfait_2023_p17
++  enonce: 'Née en 1960-06, pension prenant effet le 2024-07-01, 22 années de salaire au régime général,
++    enfants nés le 1995-08-08. La session indépendante porte au compte : 1995:5566 ; années retenues
++    avec le forfait : aucune. Fondement qu''elle relève : R. 351-29 (LEGIARTI000048031614) ; loi 2010-1330
++    art. 118 VI (LEGIARTI000047453380) ; arrêté du 29 avril 2024 (JORFARTI000049496475) ; décret 2005-1351
++    art. 3 (JORFARTI000001522288) et R. 351-29 d''avant (LEGIARTI000006750042). Sa remarque : naissance
++    du 1995-08-08 : 140/365 x 14511 = 5566 | 1995 : le salaire (0) ne valide pas un trimestre, année
++    non retenue malgré le forfait | sam_si_le_forfait_compte_pour_le_trimestre=16970.39. Note du cas
++    : aucun salaire en 1995, vingt-deux années de salaire, effet avant 2026 (les cas m29 à m33 sont
++    tous de 2026).'
++  carriere:
++    naissance: 1960-06
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2024-07
++    nombre_enfants: 1
++    naissances_enfants: ['1995-08-08']
++    releve_entier: [[1988, 7890.07], [1989, 9358.51], [1990, 7990.8], [1991, 9660.46], [1992, 11424.92],
++      [1993, 9821.2], [1994, 11438.07], [1996, 11305.88], [1997, 13051.48], [1998, 11083.68], [1999,
++        12970.79], [2000, 10756.8], [2001, 12580.54], [2002, 14676.48], [2003, 12549.12], [2004, 14558.88],
++      [2005, 12076.8], [2006, 14291.28], [2007, 16735.68], [2008, 14308.68], [2009, 16810.92], [2010,
++        13848.0]]
++  attendu:
++    salaire_annuel_moyen: 17354.69
+diff --git a/data/reference/preuves/grille_sam_maternite_forfait_2025.yaml b/data/reference/preuves/grille_sam_maternite_forfait_2025.yaml
+new file mode 100644
+index 0000000..aeb0373
+--- /dev/null
++++ b/data/reference/preuves/grille_sam_maternite_forfait_2025.yaml
+@@ -0,0 +1,830 @@
++schema_version: 1
++id: grille_sam_maternite_forfait_2025
++sorte: grille_independante
++etage: regle
++parties:
++- fiche: sam_indemnites_de_maternite
++  version: forfait_a_l_annee_civile_2025
++source:
++  auteur: session Claude indépendante, lancée le 20 novembre 2026 sans le code
++  reference: R. 351-29 (LEGIARTI000048031614, LEGIARTI000051226243, LEGIARTI000053335651), loi n°
++    2010-1330, article 118, VI (LEGIARTI000047453380), arrêté du 29 avril 2024 (JORFARTI000049496475),
++    décret n° 2005-1351, article 3 (JORFARTI000001522288), L. 331-3 et L. 331-4, R. 173-3-2, R. 351-29-1,
++    lus par la session indépendante dans les index LEGI et JORF à jour au 16 novembre 2026 ; circulaire
++    Cnav 2025/11 du 28 mars 2025, lue après les textes
++  etabli_le: '2026-11-20'
++independance: 'Les valeurs ont été posées par une session lancée sans le code : elle a cherché elle-même,
++  dans une copie des index LEGI et JORF, les articles, la loi, l''arrêté du salaire médian et leurs
++  dispositions d''application, écrit sa lecture avant d''ouvrir la circulaire Cnav 2025/11, écrit
++  son propre calcul, et proposé 17 des 54 cas ; les 37 autres, naissance, sexe, date d''effet, naissances
++  des enfants et salaires sans aucune valeur attendue, viennent de la session qui connaît le code.
++  Elle n''a reçu, hors des index et de la circulaire, que trois barèmes du dépôt : les tableaux de
++  coefficients de la Cnav, le plafond annuel et le SMIC horaire. Un guetteur (inotify) a journalisé
++  les ouvertures de fichiers sous les trois copies du dépôt pendant ses deux passages : aucune. Un
++  texte lui avait échappé, le décret n° 2005-1351, que la session qui connaît le code lui a signalé
++  sans lui en dire l''effet : elle a refait les dix-huit cas qu''il change.'
++seuils:
++- 'date d''effet : 1er septembre 2023, 1er février et 1er mars 2025, 1er janvier, 1er septembre, 1er
++  octobre et 1er novembre 2026'
++- 'le rang : une, deux, trois, quatre naissances ; des jumeaux, des triplés ; un enfant après des
++  jumeaux ou des triplés, des jumeaux après un enfant ; deux naissances la même année'
++- 'le début du congé autour du 1er janvier 2012 : naissances du 31 décembre 2011 au 1er juin 2012,
++  six, huit et douze semaines avant l''accouchement'
++- 'le plafond : un total qui le passe en 2004 et en 2005, un salaire déjà au plafond en 2003 et en
++  2007 (décret n° 2005-1351, article 3 : les salaires perçus depuis le 1er janvier 2005)'
++- 'l''affiliation : aucun salaire l''année de la naissance, aucun l''année d''avant, une année sous
++  le seuil d''un trimestre, une carrière commencée l''année suivante'
++- 'le salaire médian : la naissance de 1950, sans salaire médian de 1949, celle de 1951'
++- le père ; les vingt-quatre et vingt-trois années des parents depuis septembre 2026, et l'assurée
++  née avant 1948
++- 'hors de la grille : les 125 % des congés débutés depuis 2012, dont aucun cas ne donne le montant,
++  comptés pour zéro des deux côtés'
++cas:
++- id: grille_sam_maternite_forfait_2025_m04
++  enonce: 'Née en 1961-03, pension prenant effet le 2025-03-01, 31 années de salaire au régime général,
++    enfants nés le 1988-04-12, le 1991-10-03. La session indépendante porte au compte : 1988:4488
++    1991:5072 ; années retenues avec le forfait : 1988:11255.27 1991:21593.25. Fondement qu''elle
++    relève : R. 351-29 (LEGIARTI000051226243) ; loi 2010-1330 art. 118 VI (LEGIARTI000047453380) ;
++    arrêté du 29 avril 2024 (JORFARTI000049496475) ; décret 2005-1351 art. 3 (JORFARTI000001522288)
++    et R. 351-29 d''avant (LEGIARTI000006750042). Sa remarque : naissance du 1988-04-12 : 140/365
++    x 11700 = 4488 | naissance du 1991-10-03 : 140/365 x 13223 = 5072 | 1991 : 21593.25 retenus au-dessus
++    du plafond (21001.0), salaire perçu avant 2005 (décret 2005-1351 art. 3) | sam_si_plafond_annuel_aussi_avant_2005=24479.03
++    | sam_si_forfait_non_arrondi=24518.39 | CHANGE : premier rendu=24479.03. Note du cas : même carrière,
++    six dates d''effet. Premier rendu, avant la lecture du décret n° 2005-1351 : 24479.03.'
++  carriere:
++    naissance: 1961-03
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2025-03
++    nombre_enfants: 2
++    naissances_enfants: ['1988-04-12', '1991-10-03']
++    releve_entier: [[1982, 7503.85], [1983, 6842.51], [1984, 10101.24], [1985, 5749.31], [1986, 12687.07],
++      [1987, 11964.47], [1988, 6767.27], [1989, 12378.21], [1990, 8040.91], [1991, 16521.25], [1992,
++        14492.7], [1993, 12912.74], [1994, 11460.05], [1995, 14532.91], [1996, 16972.22], [1997, 15369.35],
++      [1998, 19280.25], [1999, 20615.31], [2000, 17553.93], [2001, 16866.91], [2002, 10585.59], [
++        2003, 22140.95], [2004, 18029.88], [2005, 17398.82], [2006, 15619.32], [2007, 23203.0], [
++        2008, 13744.58], [2009, 18143.35], [2010, 19176.63], [2011, 13316.45], [2012, 25933.41]]
++  attendu:
++    salaire_annuel_moyen: 24518.43
++- id: grille_sam_maternite_forfait_2025_m05
++  enonce: 'Née en 1961-03, pension prenant effet le 2026-01-01, 31 années de salaire au régime général,
++    enfants nés le 1988-04-12, le 1991-10-03. La session indépendante porte au compte : 1988:4488
++    1991:5072 ; années retenues avec le forfait : 1988:11255.27 1991:21593.25. Fondement qu''elle
++    relève : R. 351-29 (LEGIARTI000053335651) ; R. 173-3-2 (LEGIARTI000053327958 / LEGIARTI000054059837)
++    ; loi 2010-1330 art. 118 VI (LEGIARTI000047453380) ; arrêté du 29 avril 2024 (JORFARTI000049496475)
++    ; décret 2005-1351 art. 3 (JORFARTI000001522288) et R. 351-29 d''avant (LEGIARTI000006750042).
++    Sa remarque : naissance du 1988-04-12 : 140/365 x 11700 = 4488 | naissance du 1991-10-03 : 140/365
++    x 13223 = 5072 | 1991 : 21593.25 retenus au-dessus du plafond (21001.0), salaire perçu avant 2005
++    (décret 2005-1351 art. 3) | sam_si_plafond_annuel_aussi_avant_2005=24691.23 | sam_si_forfait_non_arrondi=24730.92
++    | CHANGE : premier rendu=24691.23. Note du cas : même carrière, six dates d''effet. Premier rendu,
++    avant la lecture du décret n° 2005-1351 : 24691.23.'
++  carriere:
++    naissance: 1961-03
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-01
++    nombre_enfants: 2
++    naissances_enfants: ['1988-04-12', '1991-10-03']
++    releve_entier: [[1982, 7503.85], [1983, 6842.51], [1984, 10101.24], [1985, 5749.31], [1986, 12687.07],
++      [1987, 11964.47], [1988, 6767.27], [1989, 12378.21], [1990, 8040.91], [1991, 16521.25], [1992,
++        14492.7], [1993, 12912.74], [1994, 11460.05], [1995, 14532.91], [1996, 16972.22], [1997, 15369.35],
++      [1998, 19280.25], [1999, 20615.31], [2000, 17553.93], [2001, 16866.91], [2002, 10585.59], [
++        2003, 22140.95], [2004, 18029.88], [2005, 17398.82], [2006, 15619.32], [2007, 23203.0], [
++        2008, 13744.58], [2009, 18143.35], [2010, 19176.63], [2011, 13316.45], [2012, 25933.41]]
++  attendu:
++    salaire_annuel_moyen: 24730.95
++- id: grille_sam_maternite_forfait_2025_m06
++  enonce: 'Née en 1961-03, pension prenant effet le 2026-11-01, 31 années de salaire au régime général,
++    enfants nés le 1988-04-12, le 1991-10-03. La session indépendante porte au compte : 1988:4488
++    1991:5072 ; années retenues avec le forfait : 1988:11255.27 1991:21593.25. Fondement qu''elle
++    relève : R. 351-29 (LEGIARTI000053335651) ; R. 173-3-2 (LEGIARTI000054589934) ; loi 2010-1330
++    art. 118 VI (LEGIARTI000047453380) ; arrêté du 29 avril 2024 (JORFARTI000049496475) ; décret 2005-1351
++    art. 3 (JORFARTI000001522288) et R. 351-29 d''avant (LEGIARTI000006750042). Sa remarque : naissance
++    du 1988-04-12 : 140/365 x 11700 = 4488 | naissance du 1991-10-03 : 140/365 x 13223 = 5072 | 23
++    années (R. 173-3-2 I, 2 enfants, effet à compter du 1er septembre 2026) | 1991 : 21593.25 retenus
++    au-dessus du plafond (21001.0), salaire perçu avant 2005 (décret 2005-1351 art. 3) | sam_si_plafond_annuel_aussi_avant_2005=25272.67
++    | sam_si_forfait_non_arrondi=25315.81 | CHANGE : premier rendu=25272.67. Note du cas : même carrière,
++    six dates d''effet. Premier rendu, avant la lecture du décret n° 2005-1351 : 25272.67.'
++  carriere:
++    naissance: 1961-03
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-11
++    nombre_enfants: 2
++    naissances_enfants: ['1988-04-12', '1991-10-03']
++    releve_entier: [[1982, 7503.85], [1983, 6842.51], [1984, 10101.24], [1985, 5749.31], [1986, 12687.07],
++      [1987, 11964.47], [1988, 6767.27], [1989, 12378.21], [1990, 8040.91], [1991, 16521.25], [1992,
++        14492.7], [1993, 12912.74], [1994, 11460.05], [1995, 14532.91], [1996, 16972.22], [1997, 15369.35],
++      [1998, 19280.25], [1999, 20615.31], [2000, 17553.93], [2001, 16866.91], [2002, 10585.59], [
++        2003, 22140.95], [2004, 18029.88], [2005, 17398.82], [2006, 15619.32], [2007, 23203.0], [
++        2008, 13744.58], [2009, 18143.35], [2010, 19176.63], [2011, 13316.45], [2012, 25933.41]]
++  attendu:
++    salaire_annuel_moyen: 25315.85
++- id: grille_sam_maternite_forfait_2025_m16
++  enonce: 'Née en 1970-02, pension prenant effet le 2026-06-01, 26 années de salaire au régime général,
++    enfants nés le 2011-12-31. La session indépendante porte au compte : 2011:7804 ; années retenues
++    avec le forfait : 2011:35352.0. Fondement qu''elle relève : R. 351-29 (LEGIARTI000053335651) ;
++    R. 173-3-2 (LEGIARTI000053327958 / LEGIARTI000054059837) ; loi 2010-1330 art. 118 VI (LEGIARTI000047453380)
++    ; arrêté du 29 avril 2024 (JORFARTI000049496475). Sa remarque : naissance du 2011-12-31 : 140/365
++    x 20346 = 7804. Note du cas : première naissance, même carrière.'
++  carriere:
++    naissance: 1970-02
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-06
++    nombre_enfants: 1
++    naissances_enfants: ['2011-12-31']
++    releve_entier: [[1995, 8660.49], [1996, 8644.45], [1997, 17683.04], [1998, 15419.22], [1999, 17909.29],
++      [2000, 15497.73], [2001, 14015.0], [2002, 16306.73], [2003, 20904.69], [2004, 22490.07], [2005,
++        20660.63], [2006, 22235.39], [2007, 24652.19], [2008, 24082.13], [2009, 22008.49], [2010,
++        21125.07], [2011, 27609.91], [2012, 13963.87], [2013, 13317.81], [2014, 19906.86], [2015,
++        30163.44], [2016, 16388.82], [2017, 22088.63], [2018, 25988.02], [2019, 28258.86], [2020,
++        15289.26]]
++  attendu:
++    salaire_annuel_moyen: 26259.27
++- id: grille_sam_maternite_forfait_2025_m17
++  enonce: 'Née en 1970-02, pension prenant effet le 2026-06-01, 26 années de salaire au régime général,
++    enfants nés le 2012-01-15. La session indépendante porte au compte : 2012:7975 ; années retenues
++    avec le forfait : 2012:21938.87. Fondement qu''elle relève : R. 351-29 (LEGIARTI000053335651)
++    ; R. 173-3-2 (LEGIARTI000053327958 / LEGIARTI000054059837) ; loi 2010-1330 art. 118 VI (LEGIARTI000047453380)
++    ; arrêté du 29 avril 2024 (JORFARTI000049496475). Sa remarque : naissance du 2012-01-15 : 140/365
++    x 20793 = 7975 | sam_si_forfait_non_arrondi=26263.01. Note du cas : première naissance, même carrière.'
++  carriere:
++    naissance: 1970-02
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-06
++    nombre_enfants: 1
++    naissances_enfants: ['2012-01-15']
++    releve_entier: [[1995, 8660.49], [1996, 8644.45], [1997, 17683.04], [1998, 15419.22], [1999, 17909.29],
++      [2000, 15497.73], [2001, 14015.0], [2002, 16306.73], [2003, 20904.69], [2004, 22490.07], [2005,
++        20660.63], [2006, 22235.39], [2007, 24652.19], [2008, 24082.13], [2009, 22008.49], [2010,
++        21125.07], [2011, 27609.91], [2012, 13963.87], [2013, 13317.81], [2014, 19906.86], [2015,
++        30163.44], [2016, 16388.82], [2017, 22088.63], [2018, 25988.02], [2019, 28258.86], [2020,
++        15289.26]]
++  attendu:
++    salaire_annuel_moyen: 26263.0
++- id: grille_sam_maternite_forfait_2025_m18
++  enonce: 'Née en 1970-02, pension prenant effet le 2026-06-01, 26 années de salaire au régime général,
++    enfants nés le 2012-02-11. La session indépendante porte au compte : 2012:7975 ; années retenues
++    avec le forfait : 2012:21938.87. Fondement qu''elle relève : R. 351-29 (LEGIARTI000053335651)
++    ; R. 173-3-2 (LEGIARTI000053327958 / LEGIARTI000054059837) ; loi 2010-1330 art. 118 VI (LEGIARTI000047453380)
++    ; arrêté du 29 avril 2024 (JORFARTI000049496475). Sa remarque : naissance du 2012-02-11 : 140/365
++    x 20793 = 7975 | sam_si_forfait_non_arrondi=26263.01. Note du cas : première naissance, même carrière.'
++  carriere:
++    naissance: 1970-02
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-06
++    nombre_enfants: 1
++    naissances_enfants: ['2012-02-11']
++    releve_entier: [[1995, 8660.49], [1996, 8644.45], [1997, 17683.04], [1998, 15419.22], [1999, 17909.29],
++      [2000, 15497.73], [2001, 14015.0], [2002, 16306.73], [2003, 20904.69], [2004, 22490.07], [2005,
++        20660.63], [2006, 22235.39], [2007, 24652.19], [2008, 24082.13], [2009, 22008.49], [2010,
++        21125.07], [2011, 27609.91], [2012, 13963.87], [2013, 13317.81], [2014, 19906.86], [2015,
++        30163.44], [2016, 16388.82], [2017, 22088.63], [2018, 25988.02], [2019, 28258.86], [2020,
++        15289.26]]
++  attendu:
++    salaire_annuel_moyen: 26263.0
++- id: grille_sam_maternite_forfait_2025_m19
++  enonce: 'Née en 1970-02, pension prenant effet le 2026-06-01, 26 années de salaire au régime général,
++    enfants nés le 2012-02-12. La session indépendante porte au compte : 2012:0 ; années retenues
++    avec le forfait : 2012:13963.87. Fondement qu''elle relève : R. 351-29 (LEGIARTI000053335651)
++    ; R. 173-3-2 (LEGIARTI000053327958 / LEGIARTI000054059837) ; loi 2010-1330 art. 118 VI (LEGIARTI000047453380)
++    ; arrêté du 29 avril 2024 (JORFARTI000049496475) ; L. 351-1 al. 4 (LEGIARTI000023035688). Sa remarque
++    : congé du 2012-02-12 débutant le 2012-01-01 (2012 ou après) : indemnités réelles à 125 % non
++    données, comptées 0. Note du cas : première naissance, même carrière.'
++  carriere:
++    naissance: 1970-02
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-06
++    nombre_enfants: 1
++    naissances_enfants: ['2012-02-12']
++    releve_entier: [[1995, 8660.49], [1996, 8644.45], [1997, 17683.04], [1998, 15419.22], [1999, 17909.29],
++      [2000, 15497.73], [2001, 14015.0], [2002, 16306.73], [2003, 20904.69], [2004, 22490.07], [2005,
++        20660.63], [2006, 22235.39], [2007, 24652.19], [2008, 24082.13], [2009, 22008.49], [2010,
++        21125.07], [2011, 27609.91], [2012, 13963.87], [2013, 13317.81], [2014, 19906.86], [2015,
++        30163.44], [2016, 16388.82], [2017, 22088.63], [2018, 25988.02], [2019, 28258.86], [2020,
++        15289.26]]
++  attendu:
++    salaire_annuel_moyen: 25870.31
++- id: grille_sam_maternite_forfait_2025_m20
++  enonce: 'Née en 1970-02, pension prenant effet le 2026-06-01, 26 années de salaire au régime général,
++    enfants nés le 2012-06-01. La session indépendante porte au compte : 2012:0 ; années retenues
++    avec le forfait : 2012:13963.87. Fondement qu''elle relève : R. 351-29 (LEGIARTI000053335651)
++    ; R. 173-3-2 (LEGIARTI000053327958 / LEGIARTI000054059837) ; loi 2010-1330 art. 118 VI (LEGIARTI000047453380)
++    ; arrêté du 29 avril 2024 (JORFARTI000049496475) ; L. 351-1 al. 4 (LEGIARTI000023035688). Sa remarque
++    : congé du 2012-06-01 débutant le 2012-04-20 (2012 ou après) : indemnités réelles à 125 % non
++    données, comptées 0. Note du cas : première naissance, même carrière.'
++  carriere:
++    naissance: 1970-02
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-06
++    nombre_enfants: 1
++    naissances_enfants: ['2012-06-01']
++    releve_entier: [[1995, 8660.49], [1996, 8644.45], [1997, 17683.04], [1998, 15419.22], [1999, 17909.29],
++      [2000, 15497.73], [2001, 14015.0], [2002, 16306.73], [2003, 20904.69], [2004, 22490.07], [2005,
++        20660.63], [2006, 22235.39], [2007, 24652.19], [2008, 24082.13], [2009, 22008.49], [2010,
++        21125.07], [2011, 27609.91], [2012, 13963.87], [2013, 13317.81], [2014, 19906.86], [2015,
++        30163.44], [2016, 16388.82], [2017, 22088.63], [2018, 25988.02], [2019, 28258.86], [2020,
++        15289.26]]
++  attendu:
++    salaire_annuel_moyen: 25870.31
++- id: grille_sam_maternite_forfait_2025_m21
++  enonce: 'Née en 1970-02, pension prenant effet le 2026-06-01, 26 années de salaire au régime général,
++    enfants nés le 2001-01-10, le 2004-03-03, le 2012-02-25. La session indépendante porte au compte
++    : 2001:6256 2004:6625 2012:12989 ; années retenues avec le forfait : 2001:20271.0 2004:29115.07
++    2012:26952.87. Fondement qu''elle relève : R. 351-29 (LEGIARTI000053335651) ; R. 173-3-2 (LEGIARTI000053327958
++    / LEGIARTI000054059837) ; loi 2010-1330 art. 118 VI (LEGIARTI000047453380) ; arrêté du 29 avril
++    2024 (JORFARTI000049496475) ; décret 2005-1351 art. 3 (JORFARTI000001522288) et R. 351-29 d''avant
++    (LEGIARTI000006750042). Sa remarque : naissance du 2001-01-10 : 140/365 x 16310 = 6256 | naissance
++    du 2004-03-03 : 140/365 x 17273 = 6625 | naissance du 2012-02-25 : 228/365 x 20793 = 12989 | sam_si_forfait_non_arrondi=27236.58.
++    Note du cas : troisième naissance, même carrière.'
++  carriere:
++    naissance: 1970-02
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-06
++    nombre_enfants: 3
++    naissances_enfants: ['2001-01-10', '2004-03-03', '2012-02-25']
++    releve_entier: [[1995, 8660.49], [1996, 8644.45], [1997, 17683.04], [1998, 15419.22], [1999, 17909.29],
++      [2000, 15497.73], [2001, 14015.0], [2002, 16306.73], [2003, 20904.69], [2004, 22490.07], [2005,
++        20660.63], [2006, 22235.39], [2007, 24652.19], [2008, 24082.13], [2009, 22008.49], [2010,
++        21125.07], [2011, 27609.91], [2012, 13963.87], [2013, 13317.81], [2014, 19906.86], [2015,
++        30163.44], [2016, 16388.82], [2017, 22088.63], [2018, 25988.02], [2019, 28258.86], [2020,
++        15289.26]]
++  attendu:
++    salaire_annuel_moyen: 27236.59
++- id: grille_sam_maternite_forfait_2025_m22
++  enonce: 'Née en 1970-02, pension prenant effet le 2026-06-01, 26 années de salaire au régime général,
++    enfants nés le 2001-01-10, le 2004-03-03, le 2012-02-26. La session indépendante porte au compte
++    : 2001:6256 2004:6625 2012:0 ; années retenues avec le forfait : 2001:20271.0 2004:29115.07 2012:13963.87.
++    Fondement qu''elle relève : R. 351-29 (LEGIARTI000053335651) ; R. 173-3-2 (LEGIARTI000053327958
++    / LEGIARTI000054059837) ; loi 2010-1330 art. 118 VI (LEGIARTI000047453380) ; arrêté du 29 avril
++    2024 (JORFARTI000049496475) ; L. 351-1 al. 4 (LEGIARTI000023035688) ; décret 2005-1351 art. 3
++    (JORFARTI000001522288) et R. 351-29 d''avant (LEGIARTI000006750042). Sa remarque : naissance du
++    2001-01-10 : 140/365 x 16310 = 6256 | naissance du 2004-03-03 : 140/365 x 17273 = 6625 | congé
++    du 2012-02-26 débutant le 2012-01-01 (2012 ou après) : indemnités réelles à 125 % non données,
++    comptées 0 | sam_si_forfait_non_arrondi=26597.02. Note du cas : troisième naissance, même carrière.'
++  carriere:
++    naissance: 1970-02
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-06
++    nombre_enfants: 3
++    naissances_enfants: ['2001-01-10', '2004-03-03', '2012-02-26']
++    releve_entier: [[1995, 8660.49], [1996, 8644.45], [1997, 17683.04], [1998, 15419.22], [1999, 17909.29],
++      [2000, 15497.73], [2001, 14015.0], [2002, 16306.73], [2003, 20904.69], [2004, 22490.07], [2005,
++        20660.63], [2006, 22235.39], [2007, 24652.19], [2008, 24082.13], [2009, 22008.49], [2010,
++        21125.07], [2011, 27609.91], [2012, 13963.87], [2013, 13317.81], [2014, 19906.86], [2015,
++        30163.44], [2016, 16388.82], [2017, 22088.63], [2018, 25988.02], [2019, 28258.86], [2020,
++        15289.26]]
++  attendu:
++    salaire_annuel_moyen: 26597.01
++- id: grille_sam_maternite_forfait_2025_m23
++  enonce: 'Née en 1970-02, pension prenant effet le 2026-06-01, 26 années de salaire au régime général,
++    enfants nés le 2012-03-24, le 2012-03-24. La session indépendante porte au compte : 2012:16976
++    ; années retenues avec le forfait : 2012:30939.87. Fondement qu''elle relève : R. 351-29 (LEGIARTI000053335651)
++    ; R. 173-3-2 (LEGIARTI000053327958 / LEGIARTI000054059837) ; loi 2010-1330 art. 118 VI (LEGIARTI000047453380)
++    ; arrêté du 29 avril 2024 (JORFARTI000049496475). Sa remarque : naissance du 2012-03-24 : 298/365
++    x 20793 = 16976 | sam_si_forfait_non_arrondi=26706.21. Note du cas : des jumeaux, même carrière.'
++  carriere:
++    naissance: 1970-02
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-06
++    nombre_enfants: 2
++    naissances_enfants: ['2012-03-24', '2012-03-24']
++    releve_entier: [[1995, 8660.49], [1996, 8644.45], [1997, 17683.04], [1998, 15419.22], [1999, 17909.29],
++      [2000, 15497.73], [2001, 14015.0], [2002, 16306.73], [2003, 20904.69], [2004, 22490.07], [2005,
++        20660.63], [2006, 22235.39], [2007, 24652.19], [2008, 24082.13], [2009, 22008.49], [2010,
++        21125.07], [2011, 27609.91], [2012, 13963.87], [2013, 13317.81], [2014, 19906.86], [2015,
++        30163.44], [2016, 16388.82], [2017, 22088.63], [2018, 25988.02], [2019, 28258.86], [2020,
++        15289.26]]
++  attendu:
++    salaire_annuel_moyen: 26706.2
++- id: grille_sam_maternite_forfait_2025_m24
++  enonce: 'Née en 1970-02, pension prenant effet le 2026-06-01, 26 années de salaire au régime général,
++    enfants nés le 2012-03-25, le 2012-03-25. La session indépendante porte au compte : 2012:0 ; années
++    retenues avec le forfait : 2012:13963.87. Fondement qu''elle relève : R. 351-29 (LEGIARTI000053335651)
++    ; R. 173-3-2 (LEGIARTI000053327958 / LEGIARTI000054059837) ; loi 2010-1330 art. 118 VI (LEGIARTI000047453380)
++    ; arrêté du 29 avril 2024 (JORFARTI000049496475) ; L. 351-1 al. 4 (LEGIARTI000023035688). Sa remarque
++    : congé du 2012-03-25 débutant le 2012-01-01 (2012 ou après) : indemnités réelles à 125 % non
++    données, comptées 0. Note du cas : des jumeaux, même carrière.'
++  carriere:
++    naissance: 1970-02
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-06
++    nombre_enfants: 2
++    naissances_enfants: ['2012-03-25', '2012-03-25']
++    releve_entier: [[1995, 8660.49], [1996, 8644.45], [1997, 17683.04], [1998, 15419.22], [1999, 17909.29],
++      [2000, 15497.73], [2001, 14015.0], [2002, 16306.73], [2003, 20904.69], [2004, 22490.07], [2005,
++        20660.63], [2006, 22235.39], [2007, 24652.19], [2008, 24082.13], [2009, 22008.49], [2010,
++        21125.07], [2011, 27609.91], [2012, 13963.87], [2013, 13317.81], [2014, 19906.86], [2015,
++        30163.44], [2016, 16388.82], [2017, 22088.63], [2018, 25988.02], [2019, 28258.86], [2020,
++        15289.26]]
++  attendu:
++    salaire_annuel_moyen: 25870.31
++- id: grille_sam_maternite_forfait_2025_m25
++  enonce: 'Née en 1962-01, pension prenant effet le 2025-06-01, 26 années de salaire au régime général,
++    enfants nés le 2004-07-01. La session indépendante porte au compte : 2004:6625 ; années retenues
++    avec le forfait : 2004:33365.8. Fondement qu''elle relève : R. 351-29 (LEGIARTI000051226243) ;
++    loi 2010-1330 art. 118 VI (LEGIARTI000047453380) ; arrêté du 29 avril 2024 (JORFARTI000049496475)
++    ; décret 2005-1351 art. 3 (JORFARTI000001522288) et R. 351-29 d''avant (LEGIARTI000006750042).
++    Sa remarque : naissance du 2004-07-01 : 140/365 x 17273 = 6625 | 2004 : 33365.8 retenus au-dessus
++    du plafond (29712.0), salaire perçu avant 2005 (décret 2005-1351 art. 3) | sam_si_plafond_annuel_aussi_avant_2005=36426.58
++    | sam_si_forfait_non_arrondi=36625.65 | CHANGE : premier rendu=36426.58. Note du cas : salaires
++    à 90 % du plafond. Premier rendu, avant la lecture du décret n° 2005-1351 : 36426.58.'
++  carriere:
++    naissance: 1962-01
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2025-06
++    nombre_enfants: 1
++    naissances_enfants: ['2004-07-01']
++    releve_entier: [[1990, 17979.3], [1991, 18900.9], [1992, 19773.9], [1993, 20556.0], [1994, 21008.7],
++      [1995, 21395.7], [1996, 22120.2], [1997, 22589.1], [1998, 23198.4], [1999, 23823.9], [2000,
++        24202.8], [2001, 24614.1], [2002, 25401.6], [2003, 26265.6], [2004, 26740.8], [2005, 27172.8],
++      [2006, 27961.2], [2007, 28965.6], [2008, 29948.4], [2009, 30877.2], [2010, 31158.0], [2011,
++        31816.8], [2012, 32734.8], [2013, 33328.8], [2014, 33793.2], [2015, 34236.0]]
++  attendu:
++    salaire_annuel_moyen: 36625.63
++- id: grille_sam_maternite_forfait_2025_m26
++  enonce: 'Née en 1962-01, pension prenant effet le 2025-06-01, 26 années de salaire au régime général,
++    enfants nés le 2005-07-01. La session indépendante porte au compte : 2005:6745 ; années retenues
++    avec le forfait : 2005:30192.0. Fondement qu''elle relève : R. 351-29 (LEGIARTI000051226243) ;
++    loi 2010-1330 art. 118 VI (LEGIARTI000047453380) ; arrêté du 29 avril 2024 (JORFARTI000049496475).
++    Sa remarque : naissance du 2005-07-01 : 140/365 x 17584 = 6745. Note du cas : salaires à 90 %
++    du plafond.'
++  carriere:
++    naissance: 1962-01
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2025-06
++    nombre_enfants: 1
++    naissances_enfants: ['2005-07-01']
++    releve_entier: [[1990, 17979.3], [1991, 18900.9], [1992, 19773.9], [1993, 20556.0], [1994, 21008.7],
++      [1995, 21395.7], [1996, 22120.2], [1997, 22589.1], [1998, 23198.4], [1999, 23823.9], [2000,
++        24202.8], [2001, 24614.1], [2002, 25401.6], [2003, 26265.6], [2004, 26740.8], [2005, 27172.8],
++      [2006, 27961.2], [2007, 28965.6], [2008, 29948.4], [2009, 30877.2], [2010, 31158.0], [2011,
++        31816.8], [2012, 32734.8], [2013, 33328.8], [2014, 33793.2], [2015, 34236.0]]
++  attendu:
++    salaire_annuel_moyen: 36426.05
++- id: grille_sam_maternite_forfait_2025_m27
++  enonce: 'Née en 1962-01, pension prenant effet le 2025-06-01, 26 années de salaire au régime général,
++    enfants nés le 1998-07-01, le 2001-07-01, le 2008-07-01. La session indépendante porte au compte
++    : 1998:5964 2001:6256 2008:11784 ; années retenues avec le forfait : 1998:29162.4 2001:30870.1
++    2008:33276.0. Fondement qu''elle relève : R. 351-29 (LEGIARTI000051226243) ; loi 2010-1330 art.
++    118 VI (LEGIARTI000047453380) ; arrêté du 29 avril 2024 (JORFARTI000049496475) ; décret 2005-1351
++    art. 3 (JORFARTI000001522288) et R. 351-29 d''avant (LEGIARTI000006750042). Sa remarque : naissance
++    du 1998-07-01 : 140/365 x 15548 = 5964 | naissance du 2001-07-01 : 140/365 x 16310 = 6256 | naissance
++    du 2008-07-01 : 228/365 x 18865 = 11784 | 1998 : 29162.4 retenus au-dessus du plafond (25776.0),
++    salaire perçu avant 2005 (décret 2005-1351 art. 3) | 2001 : 30870.1 retenus au-dessus du plafond
++    (27349.0), salaire perçu avant 2005 (décret 2005-1351 art. 3) | sam_si_plafond_annuel_aussi_avant_2005=36745.98
++    | sam_si_forfait_non_arrondi=37150.44 | CHANGE : premier rendu=36745.98. Note du cas : salaires
++    à 90 % du plafond. Premier rendu, avant la lecture du décret n° 2005-1351 : 36745.98.'
++  carriere:
++    naissance: 1962-01
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2025-06
++    nombre_enfants: 3
++    naissances_enfants: ['1998-07-01', '2001-07-01', '2008-07-01']
++    releve_entier: [[1990, 17979.3], [1991, 18900.9], [1992, 19773.9], [1993, 20556.0], [1994, 21008.7],
++      [1995, 21395.7], [1996, 22120.2], [1997, 22589.1], [1998, 23198.4], [1999, 23823.9], [2000,
++        24202.8], [2001, 24614.1], [2002, 25401.6], [2003, 26265.6], [2004, 26740.8], [2005, 27172.8],
++      [2006, 27961.2], [2007, 28965.6], [2008, 29948.4], [2009, 30877.2], [2010, 31158.0], [2011,
++        31816.8], [2012, 32734.8], [2013, 33328.8], [2014, 33793.2], [2015, 34236.0]]
++  attendu:
++    salaire_annuel_moyen: 37150.47
++- id: grille_sam_maternite_forfait_2025_m28
++  enonce: 'Née en 1962-01, pension prenant effet le 2025-06-01, 26 années de salaire au régime général,
++    enfants nés le 2003-07-01, le 2007-07-01. La session indépendante porte au compte : 2003:6498
++    2007:7048 ; années retenues avec le forfait : 2003:35682.0 2007:32184.0. Fondement qu''elle relève
++    : R. 351-29 (LEGIARTI000051226243) ; loi 2010-1330 art. 118 VI (LEGIARTI000047453380) ; arrêté
++    du 29 avril 2024 (JORFARTI000049496475) ; décret 2005-1351 art. 3 (JORFARTI000001522288) et R.
++    351-29 d''avant (LEGIARTI000006750042). Sa remarque : naissance du 2003-07-01 : 140/365 x 16941
++    = 6498 | naissance du 2007-07-01 : 140/365 x 18374 = 7048 | 2003 : 35682.0 retenus au-dessus du
++    plafond (29184.0), salaire perçu avant 2005 (décret 2005-1351 art. 3) | sam_si_plafond_annuel_aussi_avant_2005=40294.12
++    | sam_si_forfait_non_arrondi=40653.58 | CHANGE : premier rendu=40294.12. Note du cas : salaires
++    à 130 % du plafond. Premier rendu, avant la lecture du décret n° 2005-1351 : 40294.12.'
++  carriere:
++    naissance: 1962-01
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2025-06
++    nombre_enfants: 2
++    naissances_enfants: ['2003-07-01', '2007-07-01']
++    releve_entier: [[1990, 25970.1], [1991, 27301.3], [1992, 28562.3], [1993, 29692.0], [1994, 30345.9],
++      [1995, 30904.9], [1996, 31951.4], [1997, 32628.7], [1998, 33508.8], [1999, 34412.3], [2000,
++        34959.6], [2001, 35553.7], [2002, 36691.2], [2003, 37939.2], [2004, 38625.6], [2005, 39249.6],
++      [2006, 40388.4], [2007, 41839.2], [2008, 43258.8], [2009, 44600.4], [2010, 45006.0], [2011,
++        45957.6], [2012, 47283.6], [2013, 48141.6], [2014, 48812.4], [2015, 49452.0]]
++  attendu:
++    salaire_annuel_moyen: 40653.59
++- id: grille_sam_maternite_forfait_2025_m29
++  enonce: 'Née en 1963-05, pension prenant effet le 2026-02-01, 25 années de salaire au régime général,
++    enfants nés le 1995-08-08. La session indépendante porte au compte : 1995:5566 ; années retenues
++    avec le forfait : aucune. Fondement qu''elle relève : R. 351-29 (LEGIARTI000053335651) ; R. 173-3-2
++    (LEGIARTI000053327958 / LEGIARTI000054059837) ; loi 2010-1330 art. 118 VI (LEGIARTI000047453380)
++    ; arrêté du 29 avril 2024 (JORFARTI000049496475) ; décret 2005-1351 art. 3 (JORFARTI000001522288)
++    et R. 351-29 d''avant (LEGIARTI000006750042). Sa remarque : naissance du 1995-08-08 : 140/365
++    x 14511 = 5566 | 1995 : le salaire (0) ne valide pas un trimestre, année non retenue malgré le
++    forfait. Note du cas : aucun salaire en 1995.'
++  carriere:
++    naissance: 1963-05
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-02
++    nombre_enfants: 1
++    naissances_enfants: ['1995-08-08']
++    releve_entier: [[1985, 10229.68], [1986, 9107.55], [1987, 12289.9], [1988, 11168.79], [1989, 8946.39],
++      [1990, 9123.31], [1991, 10767.36], [1992, 12403.46], [1993, 13177.93], [1994, 13182.83], [1996,
++        10813.58], [1997, 13825.69], [1998, 10357.22], [1999, 12716.24], [2000, 17342.82], [2001,
++        13968.46], [2002, 15571.63], [2003, 19880.01], [2004, 19710.53], [2005, 13074.94], [2006,
++        12803.31], [2007, 17482.07], [2008, 19217.24], [2009, 23129.05], [2010, 20490.77]]
++  attendu:
++    salaire_annuel_moyen: 21013.9
++- id: grille_sam_maternite_forfait_2025_m30
++  enonce: 'Née en 1963-05, pension prenant effet le 2026-02-01, 24 années de salaire au régime général,
++    enfants nés le 1995-08-08. La session indépendante porte au compte : rien ; années retenues avec
++    le forfait : aucune. Fondement qu''elle relève : R. 351-29 (LEGIARTI000053335651) ; R. 173-3-2
++    (LEGIARTI000053327958 / LEGIARTI000054059837) ; loi 2010-1330 art. 118 VI (LEGIARTI000047453380)
++    ; arrêté du 29 avril 2024 (JORFARTI000049496475). Sa remarque : naissance du 1995-08-08 : condition
++    d''affiliation non remplie, pas de forfait. Note du cas : aucun salaire en 1994 ni en 1995.'
++  carriere:
++    naissance: 1963-05
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-02
++    nombre_enfants: 1
++    naissances_enfants: ['1995-08-08']
++    releve_entier: [[1985, 10229.68], [1986, 9107.55], [1987, 12289.9], [1988, 11168.79], [1989, 8946.39],
++      [1990, 9123.31], [1991, 10767.36], [1992, 12403.46], [1993, 13177.93], [1996, 10813.58], [1997,
++        13825.69], [1998, 10357.22], [1999, 12716.24], [2000, 17342.82], [2001, 13968.46], [2002,
++        15571.63], [2003, 19880.01], [2004, 19710.53], [2005, 13074.94], [2006, 12803.31], [2007,
++        17482.07], [2008, 19217.24], [2009, 23129.05], [2010, 20490.77]]
++  attendu:
++    salaire_annuel_moyen: 21013.37
++- id: grille_sam_maternite_forfait_2025_m31
++  enonce: 'Née en 1963-05, pension prenant effet le 2026-02-01, 25 années de salaire au régime général,
++    enfants nés le 1995-08-08. La session indépendante porte au compte : 1995:5566 ; années retenues
++    avec le forfait : aucune. Fondement qu''elle relève : R. 351-29 (LEGIARTI000053335651) ; R. 173-3-2
++    (LEGIARTI000053327958 / LEGIARTI000054059837) ; loi 2010-1330 art. 118 VI (LEGIARTI000047453380)
++    ; arrêté du 29 avril 2024 (JORFARTI000049496475) ; décret 2005-1351 art. 3 (JORFARTI000001522288)
++    et R. 351-29 d''avant (LEGIARTI000006750042). Sa remarque : naissance du 1995-08-08 : 140/365
++    x 14511 = 5566 | 1995 : le salaire (1083.22) ne valide pas un trimestre, année non retenue malgré
++    le forfait | sam_si_le_forfait_compte_pour_le_trimestre=20592.27. Note du cas : 1995 sous le seuil
++    d''un trimestre, aucun salaire en 1994.'
++  carriere:
++    naissance: 1963-05
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-02
++    nombre_enfants: 1
++    naissances_enfants: ['1995-08-08']
++    releve_entier: [[1985, 10229.68], [1986, 9107.55], [1987, 12289.9], [1988, 11168.79], [1989, 8946.39],
++      [1990, 9123.31], [1991, 10767.36], [1992, 12403.46], [1993, 13177.93], [1995, 1083.22], [1996,
++        10813.58], [1997, 13825.69], [1998, 10357.22], [1999, 12716.24], [2000, 17342.82], [2001,
++        13968.46], [2002, 15571.63], [2003, 19880.01], [2004, 19710.53], [2005, 13074.94], [2006,
++        12803.31], [2007, 17482.07], [2008, 19217.24], [2009, 23129.05], [2010, 20490.77]]
++  attendu:
++    salaire_annuel_moyen: 21013.37
++- id: grille_sam_maternite_forfait_2025_m32
++  enonce: 'Née en 1963-05, pension prenant effet le 2026-02-01, 26 années de salaire au régime général,
++    enfants nés le 1995-08-08. La session indépendante porte au compte : 1995:5566 ; années retenues
++    avec le forfait : 1995:6650.22. Fondement qu''elle relève : R. 351-29 (LEGIARTI000053335651) ;
++    R. 173-3-2 (LEGIARTI000053327958 / LEGIARTI000054059837) ; loi 2010-1330 art. 118 VI (LEGIARTI000047453380)
++    ; arrêté du 29 avril 2024 (JORFARTI000049496475) ; décret 2005-1351 art. 3 (JORFARTI000001522288)
++    et R. 351-29 d''avant (LEGIARTI000006750042). Sa remarque : naissance du 1995-08-08 : 140/365
++    x 14511 = 5566. Note du cas : 1995 au seuil d''un trimestre.'
++  carriere:
++    naissance: 1963-05
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-02
++    nombre_enfants: 1
++    naissances_enfants: ['1995-08-08']
++    releve_entier: [[1985, 10229.68], [1986, 9107.55], [1987, 12289.9], [1988, 11168.79], [1989, 8946.39],
++      [1990, 9123.31], [1991, 10767.36], [1992, 12403.46], [1993, 13177.93], [1994, 13182.83], [1995,
++        1084.22], [1996, 10813.58], [1997, 13825.69], [1998, 10357.22], [1999, 12716.24], [2000, 17342.82],
++      [2001, 13968.46], [2002, 15571.63], [2003, 19880.01], [2004, 19710.53], [2005, 13074.94], [
++        2006, 12803.31], [2007, 17482.07], [2008, 19217.24], [2009, 23129.05], [2010, 20490.77]]
++  attendu:
++    salaire_annuel_moyen: 21013.9
++- id: grille_sam_maternite_forfait_2025_m33
++  enonce: 'Née en 1963-05, pension prenant effet le 2026-02-01, 15 années de salaire au régime général,
++    enfants nés le 1995-08-08, le 1996-11-11. La session indépendante porte au compte : 1996:5727
++    ; années retenues avec le forfait : 1996:16540.58. Fondement qu''elle relève : R. 351-29 (LEGIARTI000053335651)
++    ; R. 173-3-2 (LEGIARTI000053327958 / LEGIARTI000054059837) ; loi 2010-1330 art. 118 VI (LEGIARTI000047453380)
++    ; arrêté du 29 avril 2024 (JORFARTI000049496475) ; décret 2005-1351 art. 3 (JORFARTI000001522288)
++    et R. 351-29 d''avant (LEGIARTI000006750042). Sa remarque : naissance du 1995-08-08 : condition
++    d''affiliation non remplie, pas de forfait | naissance du 1996-11-11 : 140/365 x 14932 = 5727
++    | sam_si_forfait_non_arrondi=22763.65. Note du cas : carrière commencée en 1996.'
++  carriere:
++    naissance: 1963-05
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-02
++    nombre_enfants: 2
++    naissances_enfants: ['1995-08-08', '1996-11-11']
++    releve_entier: [[1996, 10813.58], [1997, 13825.69], [1998, 10357.22], [1999, 12716.24], [2000,
++        17342.82], [2001, 13968.46], [2002, 15571.63], [2003, 19880.01], [2004, 19710.53], [2005,
++        13074.94], [2006, 12803.31], [2007, 17482.07], [2008, 19217.24], [2009, 23129.05], [2010,
++        20490.77]]
++  attendu:
++    salaire_annuel_moyen: 22763.62
++- id: grille_sam_maternite_forfait_2025_p01
++  enonce: 'Née en 1964-03, pension prenant effet le 2026-08-01, 35 années de salaire au régime général,
++    enfants nés le 1992-05-10. La session indépendante porte au compte : 1992:5258 ; années retenues
++    avec le forfait : 1992:17781.47. Fondement qu''elle relève : R. 351-29 (LEGIARTI000053335651)
++    ; R. 173-3-2 (LEGIARTI000053327958 / LEGIARTI000054059837) ; loi 2010-1330 art. 118 VI (LEGIARTI000047453380)
++    ; arrêté du 29 avril 2024 (JORFARTI000049496475) ; décret 2005-1351 art. 3 (JORFARTI000001522288)
++    et R. 351-29 d''avant (LEGIARTI000006750042). Sa remarque : naissance du 1992-05-10 : 140/365
++    x 13709 = 5258 | sam_si_forfait_non_arrondi=22286.01. Note du cas : un enfant, effet avant le
++    1er septembre 2026 : 25 années.'
++  carriere:
++    naissance: 1964-03
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-08
++    nombre_enfants: 1
++    naissances_enfants: ['1992-05-10']
++    releve_entier: [[1986, 8723.55], [1987, 10151.13], [1988, 8807.52], [1989, 10313.46], [1990, 8989.65],
++      [1991, 10710.51], [1992, 12523.47], [1993, 10963.2], [1994, 12605.22], [1995, 10697.85], [1996,
++        12534.78], [1997, 14306.43], [1998, 12372.48], [1999, 14294.34], [2000, 12101.4], [2001, 13947.99],
++      [2002, 16087.68], [2003, 14008.32], [2004, 16044.48], [2005, 13586.4], [2006, 15844.68], [2007,
++        18344.88], [2008, 15972.48], [2009, 18526.32], [2010, 15579.0], [2011, 18029.52], [2012, 20732.04],
++      [2013, 17775.36], [2014, 20275.92], [2015, 17118.0], [2016, 19694.16], [2017, 22359.96], [2018,
++        19071.36], [2019, 21882.96], [2020, 18511.2]]
++  attendu:
++    salaire_annuel_moyen: 22286.0
++- id: grille_sam_maternite_forfait_2025_p02
++  enonce: 'Née en 1964-03, pension prenant effet le 2026-09-01, 35 années de salaire au régime général,
++    enfants nés le 1992-05-10. La session indépendante porte au compte : 1992:5258 ; années retenues
++    avec le forfait : 1992:17781.47. Fondement qu''elle relève : R. 351-29 (LEGIARTI000053335651)
++    ; R. 173-3-2 (LEGIARTI000054589934) ; loi 2010-1330 art. 118 VI (LEGIARTI000047453380) ; arrêté
++    du 29 avril 2024 (JORFARTI000049496475) ; décret 2005-1351 art. 3 (JORFARTI000001522288) et R.
++    351-29 d''avant (LEGIARTI000006750042). Sa remarque : naissance du 1992-05-10 : 140/365 x 13709
++    = 5258 | 24 années (R. 173-3-2 I, 1 enfant, effet à compter du 1er septembre 2026) | sam_si_forfait_non_arrondi=22428.73.
++    Note du cas : un enfant, effet le 1er septembre 2026 : 24 années (R. 173-3-2).'
++  carriere:
++    naissance: 1964-03
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-09
++    nombre_enfants: 1
++    naissances_enfants: ['1992-05-10']
++    releve_entier: [[1986, 8723.55], [1987, 10151.13], [1988, 8807.52], [1989, 10313.46], [1990, 8989.65],
++      [1991, 10710.51], [1992, 12523.47], [1993, 10963.2], [1994, 12605.22], [1995, 10697.85], [1996,
++        12534.78], [1997, 14306.43], [1998, 12372.48], [1999, 14294.34], [2000, 12101.4], [2001, 13947.99],
++      [2002, 16087.68], [2003, 14008.32], [2004, 16044.48], [2005, 13586.4], [2006, 15844.68], [2007,
++        18344.88], [2008, 15972.48], [2009, 18526.32], [2010, 15579.0], [2011, 18029.52], [2012, 20732.04],
++      [2013, 17775.36], [2014, 20275.92], [2015, 17118.0], [2016, 19694.16], [2017, 22359.96], [2018,
++        19071.36], [2019, 21882.96], [2020, 18511.2]]
++  attendu:
++    salaire_annuel_moyen: 22428.71
++- id: grille_sam_maternite_forfait_2025_p03
++  enonce: 'Née en 1964-03, pension prenant effet le 2026-09-01, 35 années de salaire au régime général,
++    enfants nés le 1992-05-10, le 1992-05-10. La session indépendante porte au compte : 1992:11193
++    ; années retenues avec le forfait : 1992:23716.47. Fondement qu''elle relève : R. 351-29 (LEGIARTI000053335651)
++    ; R. 173-3-2 (LEGIARTI000054589934) ; loi 2010-1330 art. 118 VI (LEGIARTI000047453380) ; arrêté
++    du 29 avril 2024 (JORFARTI000049496475) ; décret 2005-1351 art. 3 (JORFARTI000001522288) et R.
++    351-29 d''avant (LEGIARTI000006750042). Sa remarque : naissance du 1992-05-10 : 298/365 x 13709
++    = 11193 | 23 années (R. 173-3-2 I, 2 enfants, effet à compter du 1er septembre 2026) | 1992 :
++    23716.47 retenus au-dessus du plafond (21971.0), salaire perçu avant 2005 (décret 2005-1351 art.
++    3) | sam_si_plafond_annuel_aussi_avant_2005=22861.31 | sam_si_forfait_non_arrondi=22984.45 | CHANGE
++    : premier rendu=22861.31. Note du cas : des jumeaux seuls, effet le 1er septembre 2026 : 23 années.
++    Premier rendu, avant la lecture du décret n° 2005-1351 : 22861.31.'
++  carriere:
++    naissance: 1964-03
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-09
++    nombre_enfants: 2
++    naissances_enfants: ['1992-05-10', '1992-05-10']
++    releve_entier: [[1986, 8723.55], [1987, 10151.13], [1988, 8807.52], [1989, 10313.46], [1990, 8989.65],
++      [1991, 10710.51], [1992, 12523.47], [1993, 10963.2], [1994, 12605.22], [1995, 10697.85], [1996,
++        12534.78], [1997, 14306.43], [1998, 12372.48], [1999, 14294.34], [2000, 12101.4], [2001, 13947.99],
++      [2002, 16087.68], [2003, 14008.32], [2004, 16044.48], [2005, 13586.4], [2006, 15844.68], [2007,
++        18344.88], [2008, 15972.48], [2009, 18526.32], [2010, 15579.0], [2011, 18029.52], [2012, 20732.04],
++      [2013, 17775.36], [2014, 20275.92], [2015, 17118.0], [2016, 19694.16], [2017, 22359.96], [2018,
++        19071.36], [2019, 21882.96], [2020, 18511.2]]
++  attendu:
++    salaire_annuel_moyen: 22984.48
++- id: grille_sam_maternite_forfait_2025_p04
++  enonce: 'Né en 1964-03, pension prenant effet le 2026-10-01, 35 années de salaire au régime général,
++    enfants nés le 1992-05-10, le 1995-06-11. La session indépendante porte au compte : rien ; années
++    retenues avec le forfait : aucune. Fondement qu''elle relève : R. 351-29 (LEGIARTI000053335651)
++    ; R. 173-3-2 (LEGIARTI000054589934). Sa remarque : père : aucune indemnité de maternité (R. 351-29
++    IV ne vise le père qu''après le décès de la mère) | père : 25 années faute de savoir s''il bénéficie
++    d''une majoration de L. 351-4. Note du cas : le père, effet après le 1er septembre 2026 : nombre
++    d''années que le texte ne permet pas de fixer sans savoir qui a la majoration d''éducation.'
++  carriere:
++    naissance: 1964-03
++    sexe: H
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-10
++    nombre_enfants: 2
++    naissances_enfants: ['1992-05-10', '1995-06-11']
++    releve_entier: [[1986, 8723.55], [1987, 10151.13], [1988, 8807.52], [1989, 10313.46], [1990, 8989.65],
++      [1991, 10710.51], [1992, 12523.47], [1993, 10963.2], [1994, 12605.22], [1995, 10697.85], [1996,
++        12534.78], [1997, 14306.43], [1998, 12372.48], [1999, 14294.34], [2000, 12101.4], [2001, 13947.99],
++      [2002, 16087.68], [2003, 14008.32], [2004, 16044.48], [2005, 13586.4], [2006, 15844.68], [2007,
++        18344.88], [2008, 15972.48], [2009, 18526.32], [2010, 15579.0], [2011, 18029.52], [2012, 20732.04],
++      [2013, 17775.36], [2014, 20275.92], [2015, 17118.0], [2016, 19694.16], [2017, 22359.96], [2018,
++        19071.36], [2019, 21882.96], [2020, 18511.2]]
++  attendu:
++    salaire_annuel_moyen: 21944.65
++- id: grille_sam_maternite_forfait_2025_p05
++  enonce: 'Née en 1947-06, pension prenant effet le 2026-10-01, 34 années de salaire au régime général,
++    enfants nés le 1975-04-04, le 1978-05-05. La session indépendante porte au compte : 1975:1228
++    1978:1810 ; années retenues avec le forfait : 1975:3491.95 1978:5322.64. Fondement qu''elle relève
++    : R. 351-29 (LEGIARTI000053335651) ; R. 173-3-2 (LEGIARTI000054589934) ; loi 2010-1330 art. 118
++    VI (LEGIARTI000047453380) ; arrêté du 29 avril 2024 (JORFARTI000049496475) ; décret 2005-1351
++    art. 3 (JORFARTI000001522288) et R. 351-29 d''avant (LEGIARTI000006750042). Sa remarque : naissance
++    du 1975-04-04 : 140/365 x 3201 = 1228 | naissance du 1978-05-05 : 140/365 x 4718 = 1810 | 24 années
++    (R. 351-29-1 II, née en 1947 ; maintenu par R. 173-3-2 III) | sam_si_forfait_non_arrondi=18834.39.
++    Note du cas : née en 1947, deux enfants, effet après le 1er septembre 2026 : 24 années par R.
++    173-3-2 III.'
++  carriere:
++    naissance: 1947-06
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-10
++    nombre_enfants: 2
++    naissances_enfants: ['1975-04-04', '1978-05-05']
++    releve_entier: [[1972, 1908.36], [1973, 1791.36], [1974, 2291.76], [1975, 2263.95], [1976, 2948.31],
++      [1977, 3764.28], [1978, 3512.64], [1979, 4415.58], [1980, 4124.25], [1981, 5345.82], [1982,
++        7127.28], [1983, 6708.96], [1984, 8199.36], [1985, 7322.4], [1986, 8723.55], [1987, 10151.13],
++      [1988, 8807.52], [1989, 10313.46], [1990, 8989.65], [1991, 10710.51], [1992, 12523.47], [1993,
++        10963.2], [1994, 12605.22], [1995, 10697.85], [1996, 12534.78], [1997, 14306.43], [1998, 12372.48],
++      [1999, 14294.34], [2000, 12101.4], [2001, 13947.99], [2002, 16087.68], [2003, 14008.32], [2004,
++        16044.48], [2005, 13586.4]]
++  attendu:
++    salaire_annuel_moyen: 18834.5
++- id: grille_sam_maternite_forfait_2025_p06
++  enonce: 'Née en 1948-01, pension prenant effet le 2026-10-01, 34 années de salaire au régime général,
++    enfants nés le 1975-04-04, le 1978-05-05. La session indépendante porte au compte : 1975:1228
++    1978:1810 ; années retenues avec le forfait : 1975:3491.95 1978:5322.64. Fondement qu''elle relève
++    : R. 351-29 (LEGIARTI000053335651) ; R. 173-3-2 (LEGIARTI000054589934) ; loi 2010-1330 art. 118
++    VI (LEGIARTI000047453380) ; arrêté du 29 avril 2024 (JORFARTI000049496475) ; décret 2005-1351
++    art. 3 (JORFARTI000001522288) et R. 351-29 d''avant (LEGIARTI000006750042). Sa remarque : naissance
++    du 1975-04-04 : 140/365 x 3201 = 1228 | naissance du 1978-05-05 : 140/365 x 4718 = 1810 | 23 années
++    (R. 173-3-2 I, 2 enfants, effet à compter du 1er septembre 2026) | sam_si_forfait_non_arrondi=18983.44.
++    Note du cas : née en 1948, même carrière : 23 années.'
++  carriere:
++    naissance: 1948-01
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-10
++    nombre_enfants: 2
++    naissances_enfants: ['1975-04-04', '1978-05-05']
++    releve_entier: [[1972, 1908.36], [1973, 1791.36], [1974, 2291.76], [1975, 2263.95], [1976, 2948.31],
++      [1977, 3764.28], [1978, 3512.64], [1979, 4415.58], [1980, 4124.25], [1981, 5345.82], [1982,
++        7127.28], [1983, 6708.96], [1984, 8199.36], [1985, 7322.4], [1986, 8723.55], [1987, 10151.13],
++      [1988, 8807.52], [1989, 10313.46], [1990, 8989.65], [1991, 10710.51], [1992, 12523.47], [1993,
++        10963.2], [1994, 12605.22], [1995, 10697.85], [1996, 12534.78], [1997, 14306.43], [1998, 12372.48],
++      [1999, 14294.34], [2000, 12101.4], [2001, 13947.99], [2002, 16087.68], [2003, 14008.32], [2004,
++        16044.48], [2005, 13586.4]]
++  attendu:
++    salaire_annuel_moyen: 18983.55
++- id: grille_sam_maternite_forfait_2025_p10
++  enonce: 'Née en 1962-01, pension prenant effet le 2025-06-01, 26 années de salaire au régime général,
++    enfants nés le 2004-12-31. La session indépendante porte au compte : 2004:6625 ; années retenues
++    avec le forfait : 2004:33365.8. Fondement qu''elle relève : R. 351-29 (LEGIARTI000051226243) ;
++    loi 2010-1330 art. 118 VI (LEGIARTI000047453380) ; arrêté du 29 avril 2024 (JORFARTI000049496475)
++    ; décret 2005-1351 art. 3 (JORFARTI000001522288) et R. 351-29 d''avant (LEGIARTI000006750042).
++    Sa remarque : naissance du 2004-12-31 : 140/365 x 17273 = 6625 | 2004 : 33365.8 retenus au-dessus
++    du plafond (29712.0), salaire perçu avant 2005 (décret 2005-1351 art. 3) | sam_si_plafond_annuel_aussi_avant_2005=36426.58
++    | sam_si_forfait_non_arrondi=36625.65 | CHANGE : premier rendu=36426.58. Note du cas : naissance
++    le 31 décembre 2004, salaires à 90 % du plafond : dernière année sans écrêtement selon la circulaire.
++    Premier rendu, avant la lecture du décret n° 2005-1351 : 36426.58.'
++  carriere:
++    naissance: 1962-01
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2025-06
++    nombre_enfants: 1
++    naissances_enfants: ['2004-12-31']
++    releve_entier: [[1990, 17979.3], [1991, 18900.9], [1992, 19773.9], [1993, 20556.0], [1994, 21008.7],
++      [1995, 21395.7], [1996, 22120.2], [1997, 22589.1], [1998, 23198.4], [1999, 23823.9], [2000,
++        24202.8], [2001, 24614.1], [2002, 25401.6], [2003, 26265.6], [2004, 26740.8], [2005, 27172.8],
++      [2006, 27961.2], [2007, 28965.6], [2008, 29948.4], [2009, 30877.2], [2010, 31158.0], [2011,
++        31816.8], [2012, 32734.8], [2013, 33328.8], [2014, 33793.2], [2015, 34236.0]]
++  attendu:
++    salaire_annuel_moyen: 36625.63
++- id: grille_sam_maternite_forfait_2025_p11
++  enonce: 'Née en 1962-01, pension prenant effet le 2025-06-01, 26 années de salaire au régime général,
++    enfants nés le 2005-01-01. La session indépendante porte au compte : 2005:6745 ; années retenues
++    avec le forfait : 2005:30192.0. Fondement qu''elle relève : R. 351-29 (LEGIARTI000051226243) ;
++    loi 2010-1330 art. 118 VI (LEGIARTI000047453380) ; arrêté du 29 avril 2024 (JORFARTI000049496475).
++    Sa remarque : naissance du 2005-01-01 : 140/365 x 17584 = 6745. Note du cas : naissance le 1er
++    janvier 2005, salaires à 90 % du plafond.'
++  carriere:
++    naissance: 1962-01
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2025-06
++    nombre_enfants: 1
++    naissances_enfants: ['2005-01-01']
++    releve_entier: [[1990, 17979.3], [1991, 18900.9], [1992, 19773.9], [1993, 20556.0], [1994, 21008.7],
++      [1995, 21395.7], [1996, 22120.2], [1997, 22589.1], [1998, 23198.4], [1999, 23823.9], [2000,
++        24202.8], [2001, 24614.1], [2002, 25401.6], [2003, 26265.6], [2004, 26740.8], [2005, 27172.8],
++      [2006, 27961.2], [2007, 28965.6], [2008, 29948.4], [2009, 30877.2], [2010, 31158.0], [2011,
++        31816.8], [2012, 32734.8], [2013, 33328.8], [2014, 33793.2], [2015, 34236.0]]
++  attendu:
++    salaire_annuel_moyen: 36426.05
++- id: grille_sam_maternite_forfait_2025_p12
++  enonce: 'Née en 1970-02, pension prenant effet le 2026-06-01, 26 années de salaire au régime général,
++    enfants nés le 2012-06-16, le 2012-06-16, le 2012-06-16. La session indépendante porte au compte
++    : 2012:22958 ; années retenues avec le forfait : 2012:36372.0. Fondement qu''elle relève : R.
++    351-29 (LEGIARTI000053335651) ; R. 173-3-2 (LEGIARTI000053327958 / LEGIARTI000054059837) ; loi
++    2010-1330 art. 118 VI (LEGIARTI000047453380) ; arrêté du 29 avril 2024 (JORFARTI000049496475).
++    Sa remarque : naissance du 2012-06-16 : 403/365 x 20793 = 22958. Note du cas : des triplés, congé
++    débutant le 31 décembre 2011 (24 semaines avant).'
++  carriere:
++    naissance: 1970-02
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-06
++    nombre_enfants: 3
++    naissances_enfants: ['2012-06-16', '2012-06-16', '2012-06-16']
++    releve_entier: [[1995, 9509.2], [1996, 11305.88], [1997, 13051.48], [1998, 11083.68], [1999, 12970.79],
++      [2000, 10756.8], [2001, 12580.54], [2002, 14676.48], [2003, 12549.12], [2004, 14558.88], [2005,
++        12076.8], [2006, 14291.28], [2007, 16735.68], [2008, 14308.68], [2009, 16810.92], [2010, 13848.0],
++      [2011, 16261.92], [2012, 18913.44], [2013, 15923.76], [2014, 18398.52], [2015, 15216.0], [2016,
++        17763.36], [2017, 20398.56], [2018, 17084.76], [2019, 19856.76], [2020, 16454.4]]
++  attendu:
++    salaire_annuel_moyen: 20491.38
++- id: grille_sam_maternite_forfait_2025_p13
++  enonce: 'Née en 1970-02, pension prenant effet le 2026-06-01, 26 années de salaire au régime général,
++    enfants nés le 2012-06-17, le 2012-06-17, le 2012-06-17. La session indépendante porte au compte
++    : 2012:0 ; années retenues avec le forfait : 2012:18913.44. Fondement qu''elle relève : R. 351-29
++    (LEGIARTI000053335651) ; R. 173-3-2 (LEGIARTI000053327958 / LEGIARTI000054059837) ; loi 2010-1330
++    art. 118 VI (LEGIARTI000047453380) ; arrêté du 29 avril 2024 (JORFARTI000049496475) ; L. 351-1
++    al. 4 (LEGIARTI000023035688). Sa remarque : congé du 2012-06-17 débutant le 2012-01-01 (2012 ou
++    après) : indemnités réelles à 125 % non données, comptées 0. Note du cas : des triplés, congé
++    débutant le 1er janvier 2012.'
++  carriere:
++    naissance: 1970-02
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2026-06
++    nombre_enfants: 3
++    naissances_enfants: ['2012-06-17', '2012-06-17', '2012-06-17']
++    releve_entier: [[1995, 9509.2], [1996, 11305.88], [1997, 13051.48], [1998, 11083.68], [1999, 12970.79],
++      [2000, 10756.8], [2001, 12580.54], [2002, 14676.48], [2003, 12549.12], [2004, 14558.88], [2005,
++        12076.8], [2006, 14291.28], [2007, 16735.68], [2008, 14308.68], [2009, 16810.92], [2010, 13848.0],
++      [2011, 16261.92], [2012, 18913.44], [2013, 15923.76], [2014, 18398.52], [2015, 15216.0], [2016,
++        17763.36], [2017, 20398.56], [2018, 17084.76], [2019, 19856.76], [2020, 16454.4]]
++  attendu:
++    salaire_annuel_moyen: 19631.72
++- id: grille_sam_maternite_forfait_2025_p15
++  enonce: 'Née en 1960-06, pension prenant effet le 2025-03-01, 28 années de salaire au régime général,
++    enfants nés le 1995-01-15. La session indépendante porte au compte : 1995:5566 ; années retenues
++    avec le forfait : 1995:15075.2. Fondement qu''elle relève : R. 351-29 (LEGIARTI000051226243) ;
++    loi 2010-1330 art. 118 VI (LEGIARTI000047453380) ; arrêté du 29 avril 2024 (JORFARTI000049496475)
++    ; décret 2005-1351 art. 3 (JORFARTI000001522288) et R. 351-29 d''avant (LEGIARTI000006750042).
++    Sa remarque : naissance du 1995-01-15 : 140/365 x 14511 = 5566 | sam_si_forfait_non_arrondi=20295.29.
++    Note du cas : même carrière, effet après le décret 2025-155.'
++  carriere:
++    naissance: 1960-06
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2025-03
++    nombre_enfants: 1
++    naissances_enfants: ['1995-01-15']
++    releve_entier: [[1995, 9509.2], [1996, 11305.88], [1997, 13051.48], [1998, 11083.68], [1999, 12970.79],
++      [2000, 10756.8], [2001, 12580.54], [2002, 14676.48], [2003, 12549.12], [2004, 14558.88], [2005,
++        12076.8], [2006, 14291.28], [2007, 16735.68], [2008, 14308.68], [2009, 16810.92], [2010, 13848.0],
++      [2011, 16261.92], [2012, 18913.44], [2013, 15923.76], [2014, 18398.52], [2015, 15216.0], [2016,
++        17763.36], [2017, 20398.56], [2018, 17084.76], [2019, 19856.76], [2020, 16454.4], [2021, 18922.56],
++      [2022, 21390.72]]
++  attendu:
++    salaire_annuel_moyen: 20295.3
++- id: grille_sam_maternite_forfait_2025_p16
++  enonce: 'Née en 1962-01, pension prenant effet le 2025-06-01, 26 années de salaire au régime général,
++    enfants nés le 2006-01-10, le 2006-12-20. La session indépendante porte au compte : 2006:13898
++    ; années retenues avec le forfait : 2006:31068.0. Fondement qu''elle relève : R. 351-29 (LEGIARTI000051226243)
++    ; loi 2010-1330 art. 118 VI (LEGIARTI000047453380) ; arrêté du 29 avril 2024 (JORFARTI000049496475).
++    Sa remarque : naissance du 2006-01-10 : 140/365 x 18117 = 6949 | naissance du 2006-12-20 : 140/365
++    x 18117 = 6949. Note du cas : deux naissances la même année après 2005 : deux forfaits, écrêtés
++    ensemble au plafond.'
++  carriere:
++    naissance: 1962-01
++    sexe: F
++    affiliation: salarie_prive_non_cadre
++    liquidation: 2025-06
++    nombre_enfants: 2
++    naissances_enfants: ['2006-01-10', '2006-12-20']
++    releve_entier: [[1990, 13983.9], [1991, 14700.7], [1992, 15379.7], [1993, 15988.0], [1994, 16340.1],
++      [1995, 16641.1], [1996, 17204.6], [1997, 17569.3], [1998, 18043.2], [1999, 18529.7], [2000,
++        18824.4], [2001, 19144.3], [2002, 19756.8], [2003, 20428.8], [2004, 20798.4], [2005, 21134.4],
++      [2006, 21747.6], [2007, 22528.8], [2008, 23293.2], [2009, 24015.6], [2010, 24234.0], [2011,
++        24746.4], [2012, 25460.4], [2013, 25922.4], [2014, 26283.6], [2015, 26628.0]]
++  attendu:
++    salaire_annuel_moyen: 28695.39
+diff --git a/data/reference/regles/sam_indemnites_de_maternite.yaml b/data/reference/regles/sam_indemnites_de_maternite.yaml
+index a20cf6c..76db0c6 100644
+--- a/data/reference/regles/sam_indemnites_de_maternite.yaml
++++ b/data/reference/regles/sam_indemnites_de_maternite.yaml
+@@ -9,9 +9,10 @@ domaine: salaire_de_reference
+ regimes: [regime_general, msa_salaries]
+ etape: liquider_chaque_regime
+ face: droit
+-etat: manquante
++etat: approchee
+ lit:
+-- les congés de maternité et d'adoption, leurs indemnités journalières, les naissances
++- le sexe de l'assuré, les naissances de ses enfants, déclarées ou présumées
++- les années où il a cotisé comme salarié au régime général ou au régime agricole
+ - le salaire médian de l'année qui précède la naissance, fixé par arrêté
+ ecrit:
+ - le salaire porté au compte de l'année du congé, ou de la naissance
+@@ -30,8 +31,16 @@ versions:
+     droit: >-
+       rien : aucun congé débutant depuis le 1er janvier 2012 ne précède une pension qui
+       prend effet avant cette date ; la carte de justesse marque pourtant cette période
+-      avec les deux autres, la fiche entière se disant manquante
++      avec les deux autres
++    parametres:
++      regimes: [regime_general, msa_salaries]
++      forfait: null
+   exemples: aucun trouvé
++  exemples_cherches: >-
++    le 20 novembre 2026, dans la circulaire Cnav 2025/11 du 28 mars 2025 et dans
++    les exemples officiels du dépôt (tests/temoins/exemples_officiels.yaml) :
++    les exemples de la circulaire sont écrits sous la rédaction du 22 février
++    2025, aucun ne porte une pension de cette version
+ - id: cent_vingt_cinq_pour_cent_2012
+   statut: lue
+   textes:
+@@ -56,7 +65,15 @@ versions:
+     droit: >-
+       125 % des indemnités journalières des congés de maternité débutant depuis le 1er
+       janvier 2012, ajoutés au salaire de l'année, dans la limite du plafond
++    parametres:
++      regimes: [regime_general, msa_salaries]
++      forfait: null
+   exemples: aucun trouvé
++  exemples_cherches: >-
++    le 20 novembre 2026, dans la circulaire Cnav 2025/11 du 28 mars 2025 et dans
++    les exemples officiels du dépôt (tests/temoins/exemples_officiels.yaml) :
++    les exemples de la circulaire sont écrits sous la rédaction du 22 février
++    2025, aucun ne porte une pension de cette version
+ - id: forfait_des_conges_d_avant_2012
+   statut: lue
+   textes:
+@@ -72,48 +89,375 @@ versions:
+       403/365 pour les naissances multiples de plus de deux enfants ; Le montant
+       forfaitaire est pris en compte au titre de l'année civile de la naissance »
+     lu_le: 2026-11-20
++  - id: LEGIARTI000047453380
++    reference: >-
++      loi n° 2010-1330 du 9 novembre 2010, article 118, VI, second alinéa, né de la loi
++      n° 2023-270, article 22
++    citation: >-
++      « Il est également applicable aux indemnités journalières d'assurance maternité
++      versées dans le cadre des congés de maternité ayant débuté avant le 1er janvier
++      2012. Ces indemnités sont évaluées sur une base forfaitaire, selon des modalités
++      fixées par décret en tenant compte du montant dont peut bénéficier un salarié
++      rémunéré au niveau du salaire médian l'année précédant le congé de maternité. »
++    lu_le: 2026-11-20
++  - id: JORFARTI000049496475
++    reference: >-
++      arrêté du 29 avril 2024 fixant les valeurs du salaire médian prévu à l'article R.
++      351-29 du code de la sécurité sociale, article 1er
++    citation: >-
++      « Les valeurs du salaire net médian mentionné au IV de l'article R. 351-29 du
++      code de la sécurité sociale sont fixées conformément au tableau ci-dessous »
++    lu_le: 2026-11-20
++  - reference: >-
++      circulaire Cnav 2025/11 du 28 mars 2025 (circulaire_cnav_2025_11_28032025.pdf), §
++      1, 2.1, 2.3, 2.4 et 4, annexes 1 et 2 : les salariés du régime général et du
++      régime agricole, non les indépendants (D. 634-1) ; une naissance de 2012 dont le
++      congé a débuté en 2011 ; l'arrondi à l'euro ; le total borné au plafond depuis
++      2005, les indemnités écrêtées les premières, et libre de le passer avant ; aucun
++      trimestre validé ; les pensions prenant effet à compter du 1er septembre 2023
++    lu_le: 2026-11-20
++  - id: LEGIARTI000006742545
++    article: L. 331-3 CSS
++    citation: >-
++      « Pendant une période qui débute six semaines avant la date présumée de
++      l'accouchement » ; « Lorsque des naissances multiples sont prévues, cette période
++      commence douze semaines avant la date présumée de l'accouchement, vingt-quatre
++      semaines en cas de naissance de plus de deux enfants »
++    lu_le: 2026-11-20
++  - id: LEGIARTI000006742550
++    article: L. 331-4 CSS
++    citation: >-
++      « portée à huit semaines avant la date présumée de l'accouchement [...] lorsque
++      l'assurée elle-même ou le ménage assume déjà la charge d'au moins deux enfants
++      [...] ou lorsque l'assurée a déjà mis au monde au moins deux enfants nés viables »
++    lu_le: 2026-11-20
++  bornes:
++    liquidation.date_effet: [2023-09-01, 2025-02-22]
++  contenu:
++    droit: >-
++      en plus des 125 %, un forfait pour chaque congé de maternité débuté avant 2012, porté
++      au compte de l'année de la naissance : une fraction du salaire médian de l'année
++      précédente, arrondie à l'euro, pour la mère qui justifie, « au cours des douze mois
++      précédant la naissance », d'une affiliation cotisée de salariée. Le total du salaire
++      et du forfait est borné au plafond pour les années depuis 2005 ; le forfait ne valide
++      aucun trimestre
++    parametres:
++      regimes: [regime_general, msa_salaries]
++      forfait:
++        conges_debutant_avant: '2012-01-01'
++        semaines_avant_la_naissance:
++          deux_premieres: 6
++          au_dela_de_la_deuxieme: 8
++          jumeaux: 12
++          plus_de_deux_enfants: 24
++        jours_sur_365:
++          deux_premieres: 140
++          au_dela_de_la_deuxieme: 228
++          jumeaux: 298
++          plus_de_deux_enfants: 403
++        ecrete_au_plafond_depuis: 2005
++        salaire_median:
++          '1950': 336
++          '1951': 404
++          '1952': 473
++          '1953': 496
++          '1954': 518
++          '1955': 546
++          '1956': 663
++          '1957': 732
++          '1958': 793
++          '1959': 854
++          '1960': 941
++          '1961': 991
++          '1962': 1128
++          '1963': 1151
++          '1964': 1250
++          '1965': 1317
++          '1966': 1387
++          '1967': 1471
++          '1968': 1616
++          '1969': 1799
++          '1970': 1977
++          '1971': 2211
++          '1972': 2439
++          '1973': 2744
++          '1974': 3201
++          '1975': 3661
++          '1976': 4256
++          '1977': 4718
++          '1978': 5356
++          '1979': 5869
++          '1980': 6712
++          '1981': 7575
++          '1982': 8592
++          '1983': 9484
++          '1984': 10149
++          '1985': 10877
++          '1986': 11371
++          '1987': 11700
++          '1988': 12075
++          '1989': 12554
++          '1990': 13223
++          '1991': 13709
++          '1992': 14135
++          '1993': 14487
++          '1994': 14511
++          '1995': 14932
++          '1996': 15214
++          '1997': 15548
++          '1998': 15835
++          '1999': 16051
++          '2000': 16310
++          '2001': 16505
++          '2002': 16941
++          '2003': 17273
++          '2004': 17584
++          '2005': 18117
++          '2006': 18374
++          '2007': 18865
++          '2008': 19542
++          '2009': 19965
++          '2010': 20346
++          '2011': 20793
++  exemples: aucun trouvé
++  exemples_cherches: >-
++    le 20 novembre 2026, dans la circulaire Cnav 2025/11 du 28 mars 2025 et dans
++    les exemples officiels du dépôt (tests/temoins/exemples_officiels.yaml) :
++    les exemples de la circulaire sont écrits sous la rédaction du 22 février
++    2025, aucun ne porte une pension de cette version
++- id: forfait_a_l_annee_civile_2025
++  statut: lue
++  textes:
+   - id: LEGIARTI000051226243
+     article: R. 351-29 CSS
+     en_vigueur: 2025-02-22
++    citation: >-
++      « est soumise à la condition que l'assuré justifie, au cours de l'année civile de
++      la naissance ou de l'adoption ou de l'année civile précédant celle-ci, d'une
++      affiliation aux assurances sociales du régime général, au sens de l'article L.
++      311-2 du présent code, ayant fait l'objet d'un versement de cotisations, quel
++      qu'en soit le montant »
+     lu_le: 2026-11-20
+   - id: LEGIARTI000053335651
+     article: R. 351-29 CSS
+     en_vigueur: 2026-01-01
+     lu_le: 2026-11-20
++  - id: LEGIARTI000047453380
++    reference: >-
++      loi n° 2010-1330 du 9 novembre 2010, article 118, VI, second alinéa, né de la loi
++      n° 2023-270, article 22
++    citation: >-
++      « Il est également applicable aux indemnités journalières d'assurance maternité
++      versées dans le cadre des congés de maternité ayant débuté avant le 1er janvier
++      2012. Ces indemnités sont évaluées sur une base forfaitaire, selon des modalités
++      fixées par décret en tenant compte du montant dont peut bénéficier un salarié
++      rémunéré au niveau du salaire médian l'année précédant le congé de maternité. »
++    lu_le: 2026-11-20
++  - id: JORFARTI000049496475
++    reference: >-
++      arrêté du 29 avril 2024 fixant les valeurs du salaire médian prévu à l'article R.
++      351-29 du code de la sécurité sociale, article 1er
++    citation: >-
++      « Les valeurs du salaire net médian mentionné au IV de l'article R. 351-29 du
++      code de la sécurité sociale sont fixées conformément au tableau ci-dessous »
++    lu_le: 2026-11-20
++  - reference: >-
++      circulaire Cnav 2025/11 du 28 mars 2025 (circulaire_cnav_2025_11_28032025.pdf), §
++      1, 2.1, 2.3, 2.4 et 4, annexes 1 et 2 : les salariés du régime général et du
++      régime agricole, non les indépendants (D. 634-1) ; une naissance de 2012 dont le
++      congé a débuté en 2011 ; l'arrondi à l'euro ; le total borné au plafond depuis
++      2005, les indemnités écrêtées les premières, et libre de le passer avant ; aucun
++      trimestre validé ; les pensions prenant effet à compter du 1er septembre 2023
++    lu_le: 2026-11-20
++  - id: LEGIARTI000006742545
++    article: L. 331-3 CSS
++    citation: >-
++      « Pendant une période qui débute six semaines avant la date présumée de
++      l'accouchement » ; « Lorsque des naissances multiples sont prévues, cette période
++      commence douze semaines avant la date présumée de l'accouchement, vingt-quatre
++      semaines en cas de naissance de plus de deux enfants »
++    lu_le: 2026-11-20
++  - id: LEGIARTI000006742550
++    article: L. 331-4 CSS
++    citation: >-
++      « portée à huit semaines avant la date présumée de l'accouchement [...] lorsque
++      l'assurée elle-même ou le ménage assume déjà la charge d'au moins deux enfants
++      [...] ou lorsque l'assurée a déjà mis au monde au moins deux enfants nés viables »
++    lu_le: 2026-11-20
+   bornes:
+-    liquidation.date_effet: [2023-09-01, null]
++    liquidation.date_effet: [2025-02-22, null]
+   contenu:
+     droit: >-
+-      en plus des 125 %, un forfait pour chaque congé débuté avant 2012, à l'année de
+-      la naissance : une fraction du salaire médian de l'année précédente, sous
+-      condition d'une affiliation cotisée au régime général dans les douze mois qui
+-      précèdent la naissance — depuis le 22 février 2025, l'année civile de la
+-      naissance ou la précédente, et le forfait s'étend, à la demande, au père après le
+-      décès de la mère et à l'adoption
+-  exemples: aucun trouvé
+-approximations: []
++      le même forfait, sa condition lue à l'année civile : une affiliation cotisée de
++      salarié « au cours de l'année civile de la naissance ou de l'adoption ou de l'année
++      civile précédant celle-ci » ; il s'étend, à la demande, au père après le décès de la
++      mère, à l'adoption et aux allocations des salariées enceintes dispensées de travail
++      (décret n° 2025-155, article 3). La circulaire Cnav 2025/11 applique cette lecture
++      aux pensions prenant effet depuis le 1er septembre 2023
++    parametres:
++      regimes: [regime_general, msa_salaries]
++      forfait:
++        conges_debutant_avant: '2012-01-01'
++        semaines_avant_la_naissance:
++          deux_premieres: 6
++          au_dela_de_la_deuxieme: 8
++          jumeaux: 12
++          plus_de_deux_enfants: 24
++        jours_sur_365:
++          deux_premieres: 140
++          au_dela_de_la_deuxieme: 228
++          jumeaux: 298
++          plus_de_deux_enfants: 403
++        ecrete_au_plafond_depuis: 2005
++        salaire_median:
++          '1950': 336
++          '1951': 404
++          '1952': 473
++          '1953': 496
++          '1954': 518
++          '1955': 546
++          '1956': 663
++          '1957': 732
++          '1958': 793
++          '1959': 854
++          '1960': 941
++          '1961': 991
++          '1962': 1128
++          '1963': 1151
++          '1964': 1250
++          '1965': 1317
++          '1966': 1387
++          '1967': 1471
++          '1968': 1616
++          '1969': 1799
++          '1970': 1977
++          '1971': 2211
++          '1972': 2439
++          '1973': 2744
++          '1974': 3201
++          '1975': 3661
++          '1976': 4256
++          '1977': 4718
++          '1978': 5356
++          '1979': 5869
++          '1980': 6712
++          '1981': 7575
++          '1982': 8592
++          '1983': 9484
++          '1984': 10149
++          '1985': 10877
++          '1986': 11371
++          '1987': 11700
++          '1988': 12075
++          '1989': 12554
++          '1990': 13223
++          '1991': 13709
++          '1992': 14135
++          '1993': 14487
++          '1994': 14511
++          '1995': 14932
++          '1996': 15214
++          '1997': 15548
++          '1998': 15835
++          '1999': 16051
++          '2000': 16310
++          '2001': 16505
++          '2002': 16941
++          '2003': 17273
++          '2004': 17584
++          '2005': 18117
++          '2006': 18374
++          '2007': 18865
++          '2008': 19542
++          '2009': 19965
++          '2010': 20346
++          '2011': 20793
++  exemples: [cnav_2025_11_maternite_jumeaux_1990, cnav_2025_11_maternite_premiere_naissance_2002,
++             cnav_2025_11_maternite_troisieme_naissance_2007,
++             cnav_2025_11_maternite_deuxieme_naissance_2003]
++approximations:
++- version: [cent_vingt_cinq_pour_cent_2012, forfait_des_conges_d_avant_2012,
++            forfait_a_l_annee_civile_2025]
++  ecart: >-
++    les 125 % des indemnités d'un congé débuté depuis 2012 ne sont pas ajoutés : le
++    simulateur ne demande pas le montant des indemnités versées, et le salaire que la
++    saisie donne à l'année du congé est pris tel quel, comme celui d'une année entière
++  effet: non mesuré
++- version: [forfait_des_conges_d_avant_2012, forfait_a_l_annee_civile_2025]
++  ecart: >-
++    le forfait s'ajoute au salaire que la saisie donne à l'année de la naissance, qu'une
++    carrière saisie sans relevé ne réduit pas des semaines du congé : l'année y est
++    comptée plus haut qu'au compte ; un relevé porte le salaire réellement cotisé
++  effet: non mesuré
++- version: [forfait_des_conges_d_avant_2012, forfait_a_l_annee_civile_2025]
++  ecart: >-
++    le début du congé est présumé à sa date légale avant l'accouchement (six, huit,
++    douze ou vingt-quatre semaines), une naissance dite à l'année tombant au 1er
++    janvier ; ni l'adoption,
++    ni le père après le décès de la mère, ni les allocations des salariées dispensées
++    de travail, qui ne sont comptés qu'à la demande ; deux pensions séparées du régime
++    général et du régime agricole portent chacune le forfait d'une année cotisée aux
++    deux
++  effet: non mesuré
++- version: [forfait_des_conges_d_avant_2012]
++  ecart: >-
++    la condition d'affiliation se lit à l'année civile, de la naissance ou d'avant, comme
++    la rédaction du 22 février 2025 et la circulaire Cnav 2025/11, quand la rédaction de
++    2023 demande les douze mois qui précèdent la naissance : le simulateur ne connaît que
++    des années. La mère qui n'a cotisé qu'après la naissance, la même année, reçoit ici
++    le forfait
++  effet: >-
++    un cas de la grille indépendante, grille_sam_maternite_forfait_2023_p14 : 19 866,42
++    euros de salaire annuel moyen au lieu de 19 591,10
+ sources:
+   lu_le: 2026-11-20
+   prochaine_relecture: 2027-01-31
+   a_relire:
+   - >-
+-    L'arrêté qui fixe le salaire médian de chaque année (R. 351-29, V, dernier alinéa)
+-    n'est pas lu : il faut sa table avant d'écrire le forfait.
++    Les 125 % des congés débutés depuis 2012 : la donnée manque, le montant des
++    indemnités versées. La demander à la saisie, la lire au relevé, ou la reconstituer
++    du salaire — le choix est soumis au propriétaire (20 novembre 2026).
+   lectures:
++  - type: circulaire_cnav
++    reference: >-
++      circulaire Cnav 2025/11 du 28 mars 2025, entière, et l'exposé « Revenu annuel
++      moyen » de la base de législation de la Cnav (« Indemnités journalières maternité
++      ou adoption »), par son API
++    url: https://legislation.lassuranceretraite.fr/Pdf/circulaire_cnav_2025_11_28032025.pdf
++    date: 2026-11-20
+   - type: legifrance
+     reference: >-
+       R. 351-29 CSS, rédactions du 18 avril 2011 (LEGIARTI000023868111), du 1er
+       septembre 2023 (LEGIARTI000048031614), du 22 février 2025 (LEGIARTI000051226243)
+       et du 1er janvier 2026 (LEGIARTI000053335651), dans l'index LEGI du dépôt ; loi
+-      n° 2010-1330, article 118, VI (JORFARTI000023022348), dans l'index du JORF
++      n° 2010-1330, article 118, VI (JORFARTI000023022348), dans l'index du JORF, et sa
++      rédaction du 1er septembre 2023 (LEGIARTI000047453380) ; arrêté du 29 avril 2024
++      (JORFTEXT000049496470) ; décret n° 2025-155, article 3 (JORFARTI000051223569) ; L.
++      331-3 et L. 331-4 CSS
+     date: 2026-11-20
++code:
++  javascript: >-
++    moteur/js/droit/liquider.js : salaireDeReference, forfaitsDeMaternite,
++    retenirAvecLesIndemnites, materniteAuCompte ; moteur/js/regimes.js : FichesDatees
++  parametres: >-
++    contenu.parametres de chaque version : regimes, forfait
++  tests: [tests/test_sam_indemnites_de_maternite.py]
++  moteur: >-
++    Le paquet du site porte ses versions.
+ historique:
++- >-
++  2026-11-20 — le forfait des congés d'avant 2012 écrit, pour les pensions prenant effet
++  depuis le 1er septembre 2023 : l'arrêté du salaire médian et la circulaire Cnav
++  2025/11 lus, quatre de ses exemples rejoués. Les 125 % des congés depuis 2012
++  restent à écrire, faute du montant des indemnités.
+ - >-
+   2026-11-20 — née de la fiche salaire_annuel_moyen, qui en faisait une simplification
+   de toutes ses versions (action 194).
+-exemples: []
++exemples: [cnav_2025_11_maternite_jumeaux_1990, cnav_2025_11_maternite_premiere_naissance_2002,
++  cnav_2025_11_maternite_troisieme_naissance_2007, cnav_2025_11_maternite_deuxieme_naissance_2003]
+ effet: >-
+-  Les mères. Depuis septembre 2023, toute mère du régime général dont l'année d'une
+-  naissance d'avant 2012 compte parmi ses vingt-cinq meilleures ; depuis 2013, celles
+-  qui ont eu un congé depuis 2012. Le simulateur ne le compte pas : leur salaire annuel
+-  moyen est sous-estimé.
++  Les mères salariées. Depuis septembre 2023, celle dont l'année d'une naissance
++  d'avant 2012 compte parmi ses meilleures années y reçoit le forfait : 5 964 euros
++  pour une première naissance de 1998, 11 477 pour une troisième de 2007. Pour un congé
++  depuis 2012, le simulateur prend le salaire saisi de l'année, sans les 125 % des
++  indemnités.
+diff --git a/data/reference/regles/sam_parents_24_23.yaml b/data/reference/regles/sam_parents_24_23.yaml
+index 34220e6..5cd45fb 100644
+--- a/data/reference/regles/sam_parents_24_23.yaml
++++ b/data/reference/regles/sam_parents_24_23.yaml
+@@ -103,3 +103,10 @@ code:
+     reversion_deces_avant_le_depart, reversion_enfants_a_charge,
+     reversion_enfants_jusqu_a_sa_retraite, auteur_dramatique_carriere_courte,
+     ircantec_quatre_enfants et ircantec_sept_enfants
++historique:
++- >-
++  2026-11-20 — les assurés nés avant 1948 gardent le nombre d'années de leur génération
++  (R. 173-3-2, III, LEGIARTI000054589934 : « Par dérogation au I ») : le moteur leur
++  retirait une ou deux années, ce que la grille indépendante de la maternité a montré
++  (née en 1947, deux enfants, pension d'octobre 2026 : 18 834,50 euros de salaire
++  annuel moyen sur vingt-quatre années, 19 119,42 sur vingt-deux).
+diff --git a/docs/feuille_de_route/194/2026-11-20-maternite-au-salaire-annuel-moyen.md b/docs/feuille_de_route/194/2026-11-20-maternite-au-salaire-annuel-moyen.md
+new file mode 100644
+index 0000000..f60d7d5
+--- /dev/null
++++ b/docs/feuille_de_route/194/2026-11-20-maternite-au-salaire-annuel-moyen.md
+@@ -0,0 +1,63 @@
++# Action 194 : la maternité au salaire annuel moyen, le forfait écrit et confronté
++
++Le 20 novembre 2026. Troisième usage du format de preuve de l'étape A, sur la
++fiche `sam_indemnites_de_maternite`, que la carte montrait fausse.
++
++## Ce qui est fait
++
++**Le forfait des congés d'avant 2012** (`moteur/js/droit/liquider.js` :
++`forfaitsDeMaternite`, `retenirAvecLesIndemnites`, dans `salaireDeReference`).
++Pour une pension prenant effet depuis le 1er septembre 2023, la mère salariée
++du régime général ou du régime agricole reçoit, au compte de l'année de chaque
++naissance, une fraction du salaire médian de l'année précédente : 140/365 pour
++les deux premières naissances, 228/365 ensuite, 298/365 pour des jumeaux,
++403/365 au-delà (loi n° 2010-1330, article 118, VI ; R. 351-29, IV et V ;
++arrêté du 29 avril 2024). La circulaire Cnav 2025/11 donne l'arrondi à l'euro
++et l'écrêtement : le total borné au plafond pour les années depuis 2005
++(décret n° 2005-1351, article 3), libre de le passer avant. Le forfait ne
++valide aucun trimestre. Les paramètres, salaire médian compris, sont dans les
++versions de la fiche, que le paquet porte.
++
++**Quatre exemples de la circulaire** dans `tests/temoins/exemples_officiels.yaml`
++(`cnav_2025_11_maternite_*`), par deux grandeurs neuves de l'oracle :
++`indemnites_de_maternite_au_compte` et `salaire_retenu_avec_les_indemnites`.
++
++**Deux grilles indépendantes**, 53 cas (`data/reference/preuves/
++grille_sam_maternite_forfait_2023.yaml` et `_2025.yaml`). La session
++indépendante a cherché ses textes dans les index LEGI et JORF, écrit sa
++lecture avant d'ouvrir la circulaire, puis son calcul ; 17 cas sont d'elle. Le
++guetteur n'a vu aucune ouverture sous le dépôt. Le décret n° 2005-1351 lui
++avait échappé : signalé sans son effet, elle a refait dix-huit cas. Le moteur
++rend 52 valeurs au centime. La cinquante-troisième est un écart connu : pour
++une pension d'avant le 22 février 2025, le texte demande une cotisation dans
++les douze mois qui précèdent la naissance, et le simulateur, qui ne connaît
++que des années, lit l'année civile comme la rédaction de 2025 et la caisse.
++
++**Une erreur voisine, trouvée par la grille** : les parents nés avant 1948
++gardent le nombre d'années de leur génération (R. 173-3-2, III) ; le moteur
++leur en retirait une ou deux depuis septembre 2026. Corrigé
++(`nombreDAnneesRetenues`), avec son test : la borne se lit à la table du
++régime général (R. 351-29-1), sans constante de plus dans le moteur.
++
++## Ce que la carte dit
++
++Aucune des deux parties n'est prouvée. Celle de 2023 est en écart, par le cas
++des douze mois. Celle de 2025 reste approchée : la fiche déclare trois
++simplifications, et la carte ne dit prouvée qu'une version sans aucune.
++
++## Ce qui reste
++
++- Les 125 % des indemnités d'un congé débuté depuis 2012. Le simulateur n'a
++  pas leur montant ; le choix de la donnée est soumis au propriétaire. D'ici
++  là le salaire saisi de l'année du congé est pris entier.
++- Le forfait s'ajoute au salaire saisi de l'année de la naissance, qu'une
++  carrière saisie sans relevé ne réduit pas des semaines du congé.
++- L'adoption, le père après le décès de la mère, les allocations des
++  salariées dispensées de travail : à la demande, non saisis.
++
++## Ce qui bouge
++
++Onze témoins de simulation sur 937, de +0,15 % à +1,09 % au scénario 1. Une
++salariée née en 1962, à 60 % du salaire moyen, deux enfants en 1990 et 1993,
++pension à 63 ans : salaire annuel moyen de 23 106 à 23 668 euros, pension de
++base de 11 697 à 11 982 euros par an.
+diff --git a/docs/limites/3-systeme-actuel.md b/docs/limites/3-systeme-actuel.md
+index be8ed85..277d5c7 100644
+--- a/docs/limites/3-systeme-actuel.md
++++ b/docs/limites/3-systeme-actuel.md
+@@ -371,7 +371,12 @@ l'Institut des politiques publiques (PENSIPP). Écarts connus :
+   se lit à l'année. Le congé de maternité fait exception : la caisse n'en
+   valide que le trimestre de l'accouchement, puis, pour les naissances depuis
+   2014, un trimestre par quatre-vingt-dix jours d'indemnités (R. 351-12, 2°),
+-  quand le modèle donne quatre trimestres à l'année déclarée. Il ne sert pas :
++  quand le modèle donne quatre trimestres à l'année déclarée. Au salaire
++  annuel moyen, la mère salariée reçoit le montant forfaitaire des congés de
++  maternité d'avant 2012, pour une pension prenant effet depuis septembre 2023
++  (fiche `sam_indemnites_de_maternite`) ; les indemnités d'un congé depuis
++  2012, que le droit compte majorées d'un quart, ne sont pas ajoutées, faute
++  de leur montant, et le salaire saisi de l'année du congé est pris entier. Il ne sert pas :
+   l'activité partielle depuis mars 2020, un trimestre par deux cent vingt
+   heures indemnisées ; l'allocation de préparation à la retraite des anciens
+   combattants d'Afrique du Nord ; les périodes de guerre — mobilisation,
+@@ -989,7 +994,7 @@ services liquidés, sous le pourcentage maximum.
+ OpenFisca est un autre modèle ; les caisses, elles, publient des EXEMPLES —
+ une carrière de trois lignes dont la réponse est écrite par l'organisme qui
+ applique la règle. `tests/temoins/exemples_officiels.yaml` en transcrit
+-<!--chiffre:entrees(tests/temoins/exemples_officiels.yaml:exemples)-->220<!--/-->, chacun avec sa source et sa date de vérification, et
++<!--chiffre:entrees(tests/temoins/exemples_officiels.yaml:exemples)-->224<!--/-->, chacun avec sa source et sa date de vérification, et
+ `tests/test_oracle.py` les rejoue : le test construit la carrière — une
+ affiliation, un salaire constant, le nombre de trimestres de l'exemple, l'âge
+ d'entrée cherché au mois près — et compare la grandeur que l'exemple nomme.
+@@ -1091,7 +1096,7 @@ de veille dit toujours.
+ circulaire est antérieur à la règle qui le suit — ceux de 2018 valent pour le
+ droit de 2018 — et une fiche de service-public est réécrite sans que son
+ exemple le soit toujours : chaque désaccord se tranche par le texte, jamais
+-par l'exemple seul. Mais quand les <!--chiffre:entrees(tests/temoins/exemples_officiels.yaml:exemples)-->220<!--/--> tombent justes ensemble, hors
++par l'exemple seul. Mais quand les <!--chiffre:entrees(tests/temoins/exemples_officiels.yaml:exemples)-->224<!--/--> tombent justes ensemble, hors
+ les écarts connus que chacun déclare, sur une douzaine de sources et autant de
+ règles, c'est le droit que le modèle applique, et non une
+ lecture qu'il aurait de lui.
+diff --git a/moteur/js/droit/liquider.js b/moteur/js/droit/liquider.js
+index af9088a..4a90f27 100644
+--- a/moteur/js/droit/liquider.js
++++ b/moteur/js/droit/liquider.js
+@@ -2114,7 +2114,8 @@ export function revalorisationExceptionnelleDeMayotte(mahorais, annee, anneeEffe
+ 
+ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquidation, plafonner,
+   generation = null, avpf = true, membres = null, enfantsMajores = 0,
+-  depuis = null, anneesRetenues = null, plancher = false, affilieAvant2016 = false) {
++  depuis = null, anneesRetenues = null, plancher = false, affilieAvant2016 = false,
++  auCompteDeLaMaternite = null) {
+   const codesAdmis = new Set(membres && membres.length > 0 ? membres : [code]);
+   const avpfOuvert = avpf
+     && periode.avantages_non_contributifs.includes("avpf");
+@@ -2169,6 +2170,22 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
+   // Les trimestres de chaque année au régime, cotisés (AVPF comprise) puis
+   // assimilés : le dénominateur d'avant juillet 1995. Voir le Python.
+   const trimestres = new Map();
++  // LES INDEMNITÉS JOURNALIÈRES DE MATERNITÉ : le forfait que la version de
++  // la date d'effet porte à l'année de chaque naissance d'un congé d'avant
++  // 2012 (fiche `sam_indemnites_de_maternite`), et les années où la mère a
++  // cotisé comme salariée, que sa condition d'affiliation lit.
++  const maternite = regleDeLaMaternite(moteur, code, carriere, anneeLiquidation,
++    moisLiquidation);
++  const anneesCotisees = new Set();
++  for (const ligne of carriere.lignes) {
++    if (maternite !== null && ligne.cotise && ligne.annee < anneeLiquidation
++        && coordonner.regimesDe(moteur, ligne, ligne.annee,
++          moteur.affiliations.dateEntree(carriere, ligne.affiliation, ligne.annee),
++          ligne.revenu, moteur.macro.plafond_securite_sociale.valeur(ligne.annee),
++        ).some((c) => maternite.regimes.includes(c))) {
++      anneesCotisees.add(ligne.annee);
++    }
++  }
+   for (const ligne of carriere.lignes) {
+     // L'année de la liquidation n'entre pas dans la moyenne, sauf celle où
+     // l'exploitant agricole cesse : il y cotise pour l'année entière
+@@ -2289,12 +2306,33 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
+   // effet depuis, avant l'écrêtement au plafond de la caisse. Voir le Python.
+   const exceptionnelle = (annee) => revalorisationExceptionnelleDeMayotte(
+     mahorais, annee, anneeLiquidation, moisLiquidation);
++  // Le forfait de chaque année, pour la mère qui a cotisé cette année-là ou
++  // la précédente (R. 351-29, IV). Il ne valide aucun trimestre : une année
++  // sans salaire au compte ne le reçoit pas.
++  const indemnites = new Map();
++  if (maternite !== null) {
++    for (const [annee, montant] of forfaitsDeMaternite(maternite.forfait,
++      carriere.naissancesDesEnfants.map(([, naissance]) => naissance).sort())) {
++      if (parAnnee.has(annee) && (anneesCotisees.has(annee) || anneesCotisees.has(annee - 1))) {
++        indemnites.set(annee, (indemnites.get(annee) ?? 0) + montant);
++      }
++    }
++  }
+   const revenus = [];
+   const anneesDesRevenus = [];
+   for (const annee of [...parAnnee.keys()].sort((a, b) => a - b)) {
+     const [revenu, fraction] = parAnnee.get(annee);
+-    revenus.push(borner(revenu * exceptionnelle(annee), annee, fraction)
+-      * revaloriser(annee, anneeLiquidation));
++    let retenu = borner(revenu * exceptionnelle(annee), annee, fraction);
++    if (indemnites.has(annee)) {
++      const salaire = retenu;
++      retenu = retenirAvecLesIndemnites(maternite.forfait, annee, salaire,
++        indemnites.get(annee), plafonner
++          ? moteur.macro.plafondDeCotisations(annee, mahorais) : Infinity);
++      if (auCompteDeLaMaternite !== null) {
++        auCompteDeLaMaternite.push([annee, indemnites.get(annee), retenu]);
++      }
++    }
++    revenus.push(retenu * revaloriser(annee, anneeLiquidation));
+     anneesDesRevenus.push(annee);
+   }
+ 
+@@ -2397,6 +2435,92 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
+   return retenus.reduce((total, valeur) => total + valeur, 0.0) / retenus.length;
+ }
+ 
++/** La fiche des indemnités journalières de maternité au salaire annuel moyen. */
++export const FICHE_DES_INDEMNITES_DE_MATERNITE = "sam_indemnites_de_maternite";
++
++/**
++ * Ce que la version de la date d'effet dit des indemnités journalières de
++ * maternité, pour la mère que ce régime liquide : ses régimes et son forfait ;
++ * `null` pour un homme, un régime que la fiche ne nomme pas — les
++ * indépendants, D. 634-1 —, ou une pension d'avant le 1er septembre 2023.
++ */
++function regleDeLaMaternite(moteur, code, carriere, anneeLiquidation, moisLiquidation) {
++  if (carriere.sexe !== "F") {
++    return null;
++  }
++  const regle = moteur.fichesDatees.regle(FICHE_DES_INDEMNITES_DE_MATERNITE,
++    `${String(anneeLiquidation).padStart(4, "0")}-${String(moisLiquidation).padStart(2, "0")}-01`);
++  if (regle === null || !regle.forfait || !(regle.regimes ?? []).includes(code)) {
++    return null;
++  }
++  return regle;
++}
++
++const JOUR = 86_400_000;
++
++/**
++ * Les montants forfaitaires des congés de maternité débutés avant 2012,
++ * `[année de la naissance, montant]`, pour ces naissances (AAAA-MM-JJ, dans
++ * l'ordre) : le salaire médian de l'année précédente (arrêté du 29 avril
++ * 2024), multiplié par la fraction de R. 351-29, V — les deux premières
++ * naissances, les suivantes, des jumeaux, plus de deux enfants — et arrondi à
++ * l'euro, la moitié vers le haut (L. 133-10 ; circulaire Cnav 2025/11,
++ * § 2.4.1.2). Des enfants nés le même jour font une naissance multiple. Le
++ * congé est tenu pour débuté à la date que la loi lui donne avant
++ * l'accouchement (L. 331-3 et L. 331-4) ; la mère qui a déjà mis au monde
++ * deux enfants a le congé d'une naissance au-delà de la deuxième. Une année
++ * dont l'arrêté ne fixe pas le salaire médian ne porte rien.
++ */
++export function forfaitsDeMaternite(forfait, naissances) {
++  const montants = [];
++  const limite = Date.parse(`${forfait.conges_debutant_avant}T00:00:00Z`);
++  for (let rang = 0; rang < naissances.length;) {
++    const jour = naissances[rang];
++    let enfants = 1;
++    while (naissances[rang + enfants] === jour) {
++      enfants += 1;
++    }
++    let sorte = rang >= 2 ? "au_dela_de_la_deuxieme" : "deux_premieres";
++    if (enfants > 1) {
++      sorte = enfants === 2 ? "jumeaux" : "plus_de_deux_enfants";
++    }
++    rang += enfants;
++    const debut = Date.parse(`${jour}T00:00:00Z`)
++      - forfait.semaines_avant_la_naissance[sorte] * 7 * JOUR;
++    const annee = Number(jour.slice(0, 4));
++    const median = forfait.salaire_median[String(annee - 1)] ?? null;
++    if (debut < limite && median !== null) {
++      montants.push([annee, Math.floor(median * forfait.jours_sur_365[sorte] / 365 + 0.5)]);
++    }
++  }
++  return montants;
++}
++
++/**
++ * Le salaire d'une année retenu avec ses indemnités de maternité : leur somme,
++ * que le plafond de l'année borne depuis 2005, les indemnités écrêtées les
++ * premières ; avant, le total peut le passer (circulaire Cnav 2025/11,
++ * § 2.4.1.4).
++ */
++export function retenirAvecLesIndemnites(forfait, annee, salaire, indemnites, plafond) {
++  if (annee < forfait.ecrete_au_plafond_depuis) {
++    return salaire + indemnites;
++  }
++  return salaire + Math.max(0, Math.min(indemnites, plafond - salaire));
++}
++
++/**
++ * Ce que la maternité porte au compte de chaque année, pour les exemples de
++ * la caisse : `[année, montant forfaitaire reporté, salaire retenu avec lui]`.
++ */
++export function materniteAuCompte(moteur, code, carriere, periode, anneeLiquidation,
++  plafonner = true) {
++  const auCompte = [];
++  salaireDeReference(moteur, code, carriere, periode, anneeLiquidation, plafonner,
++    carriere.annee_naissance, true, null, 0, null, null, false, false, auCompte);
++  return auCompte;
++}
++
+ /** Les dix dernières années d'avant 1973 se comptent avant soixante ans. */
+ export const AGE_DES_DIX_DERNIERES_ANNEES = 60;
+ 
+@@ -2485,8 +2609,14 @@ export function nombreDAnneesRetenues(moteur, periode, carriere, generation,
+     // LES PARENTS : vingt-quatre années pour qui bénéficie d'une majoration
+     // ou d'une bonification au titre d'un enfant, vingt-trois pour deux
+     // enfants et plus, pensions prenant effet à compter du 1er septembre 2026
+-    // (R. 173-3-2, décret n° 2026-699).
++    // (R. 173-3-2, décret n° 2026-699). Les assurés nés avant 1948 gardent le
++    // nombre de leur génération (III : « Par dérogation au I ») : ce sont
++    // ceux à qui la table du régime général (R. 351-29-1) ne donne pas encore
++    // le nombre de droit commun.
++    const general = moteur.anneesSalaireReference.annees(generation);
++    const droitCommun = periode.salaire_reference === "10_meilleures_annees" ? 10 : 25;
+     if (enfantsMajores > 0 && carriere.age_liquidation !== null
++        && (general === null || general[0] >= droitCommun)
+         && carriere.dateLiquidation.rang >= moteur.parentsMeilleuresAnneesDepuis) {
+       annees = Math.max(1, annees - (enfantsMajores === 1 ? 1 : 2));
+     }
+diff --git a/src/retraite_notionnelle/donnees/tables_du_droit.py b/src/retraite_notionnelle/donnees/tables_du_droit.py
+index e723859..61fb813 100644
+--- a/src/retraite_notionnelle/donnees/tables_du_droit.py
++++ b/src/retraite_notionnelle/donnees/tables_du_droit.py
+@@ -759,6 +759,8 @@ class FichesDatees:
+     (``revenu_annuel_moyen_independants``) : quelles années, comment les
+     moyenner, lesquelles écarter, et, pour les seconds, quelle table du nombre
+     d'années. Une période y renvoie par ``regles_du_salaire_annuel_moyen``.
++    Et les indemnités journalières de maternité que ce salaire compte
++    (``sam_indemnites_de_maternite``), que ``liquider.salaireDeReference`` lit.
+     Et les bonifications des emplois classés de la fonction publique et celle
+     des militaires, que ``compter.trimestres_des_emplois`` lit
+     (``compter.FICHES_DES_EMPLOIS``),
+@@ -805,7 +807,8 @@ class FichesDatees:
+     d'effet de la pension, la génération y choisissant sa ligne.
+     """
+ 
+-    NOMS = ("salaire_annuel_moyen", "revenu_annuel_moyen_independants",
++    NOMS = ("salaire_annuel_moyen", "sam_indemnites_de_maternite",
++            "revenu_annuel_moyen_independants",
+             "bonification_cinquieme_police_penitentiaire",
+             "bonification_cinquieme_sapeurs_pompiers",
+             "bonification_cinquieme_militaires",
+diff --git a/src/retraite_notionnelle/pont.mjs b/src/retraite_notionnelle/pont.mjs
+index 2c14b25..a722549 100644
+--- a/src/retraite_notionnelle/pont.mjs
++++ b/src/retraite_notionnelle/pont.mjs
+@@ -1061,6 +1061,7 @@ const FONCTIONS_DU_DROIT = {
+     .prestationRafp(rente, points, seuil, age, new DateMois(annee, mois), ecart),
+   "liquider.decote_opposable": liquider.decoteOpposable,
+   "liquider.salaire_de_reference": liquider.salaireDeReference,
++  "liquider.maternite_au_compte": liquider.materniteAuCompte,
+   "liquider.trimestres_de_decote": liquider.trimestresDeDecote,
+   "liquider.valeur_du_point": liquider.valeurDuPoint,
+   "regimes.BORNES_ASSIETTE": () => BORNES_ASSIETTE,
+diff --git a/src/retraite_notionnelle/pont.py b/src/retraite_notionnelle/pont.py
+index 1fa0cf3..4a40406 100644
+--- a/src/retraite_notionnelle/pont.py
++++ b/src/retraite_notionnelle/pont.py
+@@ -1346,6 +1346,7 @@ LECTURES_DU_DROIT = {
+     "liquider.prestation_rafp": prestation_rafp_des_donnees,
+     "liquider.decote_opposable": tuple[float | None, float, Fiabilite | None],
+     "liquider.salaire_de_reference": float,
++    "liquider.maternite_au_compte": list,
+     "liquider.trimestres_de_decote": float,
+     "liquider.valeur_du_point": tuple[float, Fiabilite] | None,
+     "invalidite.exigences_du_handicap": tuple[float, int, int | None] | None,
+diff --git a/tests/cliquets_du_droit_date/constantes.yaml b/tests/cliquets_du_droit_date/constantes.yaml
+index eb734ef..b196257 100644
+--- a/tests/cliquets_du_droit_date/constantes.yaml
++++ b/tests/cliquets_du_droit_date/constantes.yaml
+@@ -184,6 +184,7 @@ constantes:
+ # déclaration, son commentaire et, quand il ne disait rien, le code qui la
+ # lit ; sans relire les textes, ce que fait l'étape qui migre la règle.
+ sans_date:
++  "moteur/js/droit/liquider.js : JOUR": {classe: hors, raison: technique}
+   "moteur/js/calendrier.js : MOIS_PAR_AN": {classe: hors, raison: technique}
+   "moteur/js/capitalisation.js : MATURITE_MAXIMALE": {classe: hors, raison: reglage}
+   "moteur/js/carriere.js : CHOMAGE_NON_INDEMNISE_ULTERIEURE": {classe: droit, fiches: [chomage_non_indemnise]}
+diff --git a/tests/contrats_de_la_facade.py b/tests/contrats_de_la_facade.py
+index b313d2e..6275da3 100644
+--- a/tests/contrats_de_la_facade.py
++++ b/tests/contrats_de_la_facade.py
+@@ -392,6 +392,7 @@ class _Regles_liquider:
+             annees=None,
+             plancher=False,
+             affilie_avant_2016=False,
++            au_compte_de_la_maternite=None,
+     ) -> float: ...
+     @staticmethod
+     def taux_acquis_l_emporte(
+diff --git a/tests/temoins/exemples_officiels.yaml b/tests/temoins/exemples_officiels.yaml
+index f7ce848..88f0728 100644
+--- a/tests/temoins/exemples_officiels.yaml
++++ b/tests/temoins/exemples_officiels.yaml
+@@ -47,6 +47,9 @@
+ #   salaire_annuel_moyen — le salaire annuel moyen du régime général, en
+ #     euros, au centime ; la carrière se donne alors par son relevé
+ #     (`releve_entier` : des paires année, salaire brut de l'année civile) ;
++#   indemnites_de_maternite_au_compte, salaire_retenu_avec_les_indemnites —
++#     le montant forfaitaire que chaque année reçoit des congés de maternité
++#     d'avant 2012, et le salaire de l'année retenu avec lui, par année ;
+ #   annees_du_salaire_annuel_moyen — le nombre des meilleures années que le
+ #     salaire annuel moyen du régime général retient, celui de la pension
+ #     proratisée d'une carrière hors de France compris ;
+@@ -829,6 +832,53 @@ exemples:
+     carriere: {naissance: "1917-03-15", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "1983-09", trimestres_valides: 145}
+     attendu: {taux_liquidation: 0.55, pension_base_sur_plafond: 0.55}
+ 
++  - id: cnav_2025_11_maternite_jumeaux_1990
++    source: {editeur: "Cnav", reference: "circulaire Cnav 2025/11 du 28 mars 2025, § 2.4.1.2, exemple", verifie_le: "2026-11-20"}
++    enonce: >-
++      « Naissances de jumeaux en 1990. Fraction applicable pour des jumeaux :
++      298/365. Salaire annuel médian en 1989 : 12 554 euros. IJ maternité
++      forfaitaires : 12 554 euros X 298/365 = 10 249,567 euros. Montant à
++      reporter au compte en 1990 arrondi à l'euro le plus proche = 10 250
++      euros ». La circulaire ne dit ni la mère ni son salaire : le témoin lui
++      donne 10 000 euros au compte de 1990 et une pension de janvier 2026.
++    carriere: {naissance: "1960-01", sexe: F, affiliation: salarie_prive_non_cadre, liquidation: "2026-01", nombre_enfants: 2, naissances_enfants: ["1990-06-15", "1990-06-15"], releve_entier: [[1990, 10000]]}
++    attendu: {indemnites_de_maternite_au_compte: {1990: 10250}}
++
++  - id: cnav_2025_11_maternite_premiere_naissance_2002
++    source: {editeur: "Cnav", reference: "circulaire Cnav 2025/11 du 28 mars 2025, § 2.4.1.4, exemple d'avant 2005", verifie_le: "2026-11-20"}
++    enonce: >-
++      « Naissance en 2002. Revenu annuel brut soumis à cotisations : 25 000
++      euros. Salaire plafond annuel en 2002 : 28 224 €. Première naissance »,
++      16 505 euros X 140/365 = 6 330,68 euros arrondi à 6 331 euros ;
++      « Montant total retenu en 2002 : 25 000 euros + 6 331 euros = 31 331
++      euros > salaire plafond annuel ». Pension de janvier 2026.
++    carriere: {naissance: "1960-01", sexe: F, affiliation: salarie_prive_non_cadre, liquidation: "2026-01", nombre_enfants: 1, naissances_enfants: ["2002-06-15"], releve_entier: [[2002, 25000]]}
++    attendu: {indemnites_de_maternite_au_compte: {2002: 6331}, salaire_retenu_avec_les_indemnites: {2002: 31331}}
++
++  - id: cnav_2025_11_maternite_troisieme_naissance_2007
++    source: {editeur: "Cnav", reference: "circulaire Cnav 2025/11 du 28 mars 2025, § 2.4.1.4, exemple de l'écrêtement", verifie_le: "2026-11-20"}
++    enonce: >-
++      « Naissance du 3ème enfant en 2007. Revenu annuel brut soumis à
++      cotisations = 25 800 euros. Salaire plafond annuel : 32 184 € », 18 374
++      euros X 228/365 = 11 477,45 euros arrondi à 11 477 euros ; « IJ maternité
++      limité au salaire plafond annuel = 32 184 (plafond) - 25 800 = 6 384
++      euros. Montant total retenu en 2007 : 25 800 euros + 6 384 euros = 32 184
++      euros ». Le témoin date les deux premières naissances de 2001 et 2004,
++      années sans salaire au compte ; pension de janvier 2026.
++    carriere: {naissance: "1960-01", sexe: F, affiliation: salarie_prive_non_cadre, liquidation: "2026-01", nombre_enfants: 3, naissances_enfants: ["2001-06-15", "2004-06-15", "2007-06-15"], releve_entier: [[2007, 25800]]}
++    attendu: {indemnites_de_maternite_au_compte: {2007: 11477}, salaire_retenu_avec_les_indemnites: {2007: 32184}}
++
++  - id: cnav_2025_11_maternite_deuxieme_naissance_2003
++    source: {editeur: "Cnav", reference: "circulaire Cnav 2025/11 du 28 mars 2025, § 2.4.2, exemple", verifie_le: "2026-11-20"}
++    enonce: >-
++      « Deuxième naissance en 2003. Revenu annuel brut soumis à cotisations :
++      4 600 euros », 16 941 euros X 140/365 = 6 497,91 arrondi à 6 498 euros ;
++      « Montant total retenu en 2003 : 4 600 euros + 6 498 euros = 11 098
++      euros ». Le témoin date la première naissance de 2000, année sans
++      salaire au compte ; pension de janvier 2026.
++    carriere: {naissance: "1960-01", sexe: F, affiliation: salarie_prive_non_cadre, liquidation: "2026-01", nombre_enfants: 2, naissances_enfants: ["2000-06-15", "2003-06-15"], releve_entier: [[2003, 4600]]}
++    attendu: {indemnites_de_maternite_au_compte: {2003: 6498}, salaire_retenu_avec_les_indemnites: {2003: 11098}}
++
+   - id: cnav_22_83_taux_acquis_117_trimestres
+     source: {editeur: "Cnav", reference: "circulaire n° 22/83 du 16 février 1983, point 313, exemples de calculs, 3ème cas", verifie_le: "2026-10-11"}
+     enonce: >-
+diff --git a/tests/test_oracle.py b/tests/test_oracle.py
+index 699e476..4096050 100644
+--- a/tests/test_oracle.py
++++ b/tests/test_oracle.py
+@@ -2023,7 +2023,9 @@ def _carriere_exemple(exemple: dict, decalage_mois: int = 0, sans_enfants: bool
+             annee_naissance=naissance.annee, sexe=communs["sexe"],
+             releve=[LigneRelevee(int(annee), c["affiliation"], float(salaire))
+                     for annee, salaire in c["releve_entier"]],
+-            age_liquidation=age, mois_naissance=naissance.mois, jour_naissance=jour)
++            age_liquidation=age, mois_naissance=naissance.mois, jour_naissance=jour,
++            nombre_enfants=communs["nombre_enfants"],
++            naissances_enfants=communs["naissances_enfants"])
+         return pont.carriere_des_donnees(_rendu(
+             droit, "simulateur.carriere_releve", pont.SIMULATEUR, options)), None
+     if "age_debut" in c or "debut" in c:
+@@ -2176,9 +2178,21 @@ def _mesurer(exemple: dict, carriere, resultat, cle: str, droit=droit_et_fige):
+     if cle == "salaire_annuel_moyen":
+         # Le salaire annuel moyen du régime général, en euros : celui que la
+         # version de la date d'effet forme (fiche ``salaire_annuel_moyen``).
++        # La mère y vient avec ses enfants, qui réduisent le nombre d'années
++        # depuis septembre 2026 (fiche ``sam_parents_24_23``).
+         return _rendu(droit, "liquider.salaire_de_reference", pont.MOTEUR, "regime_general",
+                       carriere, pont.Periode("regime_general", carriere.annee_liquidation),
+-                      carriere.annee_liquidation, True, carriere.annee_naissance)
++                      carriere.annee_liquidation, True, carriere.annee_naissance, True, None,
++                      carriere.nombre_enfants if carriere.sexe == "F" else 0)
++    if cle in ("indemnites_de_maternite_au_compte", "salaire_retenu_avec_les_indemnites"):
++        # Ce que la maternité porte au compte du régime général : le montant
++        # forfaitaire de chaque année, et le salaire de l'année retenu avec lui
++        # (fiche ``sam_indemnites_de_maternite``).
++        au_compte = _rendu(droit, "liquider.maternite_au_compte", pont.MOTEUR, "regime_general",
++                           carriere, pont.Periode("regime_general", carriere.annee_liquidation),
++                           carriere.annee_liquidation)
++        rang = 1 if cle == "indemnites_de_maternite_au_compte" else 2
++        return {int(ligne[0]): ligne[rang] for ligne in au_compte}
+     if cle == "pension_base_sur_sam":
+         sam = _rendu(droit, "liquider.salaire_de_reference", pont.MOTEUR, "regime_general",
+                      carriere, pont.Periode("regime_general", carriere.annee_liquidation),
+diff --git a/tests/test_sam_indemnites_de_maternite.py b/tests/test_sam_indemnites_de_maternite.py
+new file mode 100644
+index 0000000..4eb3b8a
+--- /dev/null
++++ b/tests/test_sam_indemnites_de_maternite.py
+@@ -0,0 +1,248 @@
++"""Les indemnités journalières de maternité au salaire annuel moyen.
++
++Pour les pensions prenant effet à compter du 1er septembre 2023, les congés de
++maternité débutés avant le 1er janvier 2012 portent au compte de l'année de la
++naissance un montant forfaitaire : une fraction du salaire médian de l'année
++précédente (loi n° 2010-1330, article 118, VI, second alinéa ; R. 351-29, IV
++et V ; arrêté du 29 avril 2024, JORFTEXT000049496470). La circulaire Cnav
++2025/11 du 28 mars 2025 en donne l'arrondi, l'écrêtement et des exemples
++chiffrés, rejoués ici tels qu'elle les écrit.
++"""
++
++from __future__ import annotations
++
++import json
++import shutil
++import subprocess
++
++import pytest
++
++from retraite_notionnelle.config import RACINE_PROJET
++from retraite_notionnelle.donnees.chargement import charger_yaml
++from retraite_notionnelle.types_du_pont.carriere import AnneeCarriere
++
++from facade import Carriere, liquider, Simulateur
++
++FICHE = RACINE_PROJET / "data" / "reference" / "regles" / "sam_indemnites_de_maternite.yaml"
++
++
++@pytest.fixture(scope="module")
++def simulateur() -> Simulateur:
++    return Simulateur()
++
++
++def _forfait() -> dict:
++    """Les paramètres du forfait, dans la version en vigueur de la fiche."""
++    version = charger_yaml(FICHE)["versions"][-1]
++    assert version["bornes"]["liquidation.date_effet"][1] is None
++    return json.loads(json.dumps(version["contenu"]["parametres"]["forfait"]))
++
++
++_PORTAGE = """
++import { forfaitsDeMaternite, retenirAvecLesIndemnites } from "./moteur/js/droit/liquider.js";
++const [fonction, ...arguments_] = JSON.parse(process.argv[1]);
++const fonctions = { forfaitsDeMaternite, retenirAvecLesIndemnites };
++process.stdout.write(JSON.stringify(fonctions[fonction](...arguments_)));
++"""
++
++
++def _portage(fonction: str, *arguments):
++    if shutil.which("node") is None:
++        pytest.skip("node absent : le portage ne se vérifie pas ici")
++    execution = subprocess.run(
++        ["node", "--input-type=module", "-e", _PORTAGE, json.dumps([fonction, *arguments])],
++        cwd=RACINE_PROJET, capture_output=True, text=True, encoding="utf-8", check=False)
++    assert execution.returncode == 0, execution.stderr
++    return json.loads(execution.stdout)
++
++
++def test_le_salaire_median_est_celui_de_l_arrete():
++    """Arrêté du 29 avril 2024, article 1er (JORFARTI000049496475) : soixante-deux
++    années, de 1950 (336 euros) à 2011 (20 793 euros) ; les années que les
++    exemples de la circulaire Cnav 2025/11 citent, et quelques autres."""
++    median = _forfait()["salaire_median"]
++    assert sorted(int(annee) for annee in median) == list(range(1950, 2012))
++    lus = {1950: 336, 1955: 546, 1960: 941, 1961: 991, 1962: 1128, 1968: 1616, 1972: 2439,
++           1976: 4256, 1977: 4718, 1980: 6712, 1982: 8592, 1989: 12554, 1990: 13223,
++           1993: 14487, 1994: 14511, 1999: 16051, 2000: 16310, 2001: 16505, 2002: 16941,
++           2006: 18374, 2009: 19965, 2010: 20346, 2011: 20793}
++    assert {annee: median[str(annee)] for annee in lus} == lus
++    assert sum(median.values()) == 524_647
++
++
++def test_le_montant_forfaitaire_est_celui_des_exemples_de_la_caisse():
++    """Circulaire Cnav 2025/11, § 2.4 : des jumeaux nés en 1990, 12 554 € ×
++    298/365 = 10 249,567, soit 10 250 € ; une première naissance en 2002,
++    16 505 × 140/365 = 6 330,68, soit 6 331 € ; une deuxième en 2003, 16 941 ×
++    140/365, soit 6 498 € ; une troisième en 2007, 18 374 × 228/365 =
++    11 477,45, soit 11 477 €. Le montant va à l'année de la naissance."""
++    forfait = _forfait()
++    assert _portage("forfaitsDeMaternite", forfait, ["1990-06-15", "1990-06-15"]) \
++        == [[1990, 10250]]
++    assert _portage("forfaitsDeMaternite", forfait, ["2002-04-01", "2003-09-01"]) \
++        == [[2002, 6331], [2003, 6498]]
++    assert _portage("forfaitsDeMaternite", forfait,
++                    ["1999-01-10", "2001-03-02", "2007-05-20"])[-1] == [2007, 11477]
++
++
++def test_les_fractions_sont_celles_de_r_351_29():
++    """R. 351-29, V : 140/365 pour les deux premières naissances, 228/365
++    au-delà de la deuxième, 298/365 pour des jumeaux, 403/365 pour une
++    naissance multiple de plus de deux enfants. Posé à la main sur le salaire
++    médian de 1979, 5 869 € : 2 251,12 ; 3 666,11 ; 4 791,68 ; 6 480,02."""
++    forfait = _forfait()
++    assert _portage("forfaitsDeMaternite", forfait,
++                    ["1980-02-01", "1980-11-30"]) == [[1980, 2251], [1980, 2251]]
++    assert _portage("forfaitsDeMaternite", forfait,
++                    ["1975-02-01", "1977-02-01", "1980-02-01"])[-1] == [1980, 3666]
++    assert _portage("forfaitsDeMaternite", forfait, ["1980-02-01"] * 2) == [[1980, 4792]]
++    assert _portage("forfaitsDeMaternite", forfait, ["1980-02-01"] * 3) == [[1980, 6480]]
++    # Après des jumeaux, la mère a déjà mis au monde deux enfants (L. 331-4).
++    assert _portage("forfaitsDeMaternite", forfait,
++                    ["1975-02-01", "1975-02-01", "1980-02-01"])[-1] == [1980, 3666]
++
++
++def test_le_forfait_ne_vaut_que_pour_un_conge_debute_avant_2012():
++    """Loi n° 2010-1330, article 118, VI : les « congés de maternité ayant
++    débuté avant le 1er janvier 2012 ». Le congé débute six semaines avant
++    l'accouchement, huit pour un troisième enfant, douze pour des jumeaux
++    (L. 331-3 et L. 331-4) : une naissance du 31 janvier 2012 est d'un congé
++    de 2011, sur le salaire médian de 2011 (20 793 × 140/365 = 7 975,40) ;
++    celle du 1er mars 2012, d'un congé de 2012. Avant 1951, l'arrêté ne fixe
++    aucun salaire médian."""
++    forfait = _forfait()
++    assert _portage("forfaitsDeMaternite", forfait, ["2011-12-31"]) == [[2011, 7804]]
++    assert _portage("forfaitsDeMaternite", forfait, ["2012-01-31"]) == [[2012, 7975]]
++    assert _portage("forfaitsDeMaternite", forfait, ["2012-02-11"]) == [[2012, 7975]]
++    assert _portage("forfaitsDeMaternite", forfait, ["2012-02-12"]) == []
++    assert _portage("forfaitsDeMaternite", forfait, ["2012-03-01"]) == []
++    assert _portage("forfaitsDeMaternite", forfait,
++                    ["2001-01-01", "2003-01-01", "2012-02-25"])[2:] == [[2012, 12989]]
++    assert _portage("forfaitsDeMaternite", forfait, ["2012-03-24"] * 2) == [[2012, 16976]]
++    assert _portage("forfaitsDeMaternite", forfait, ["2012-03-25"] * 2) == []
++    assert _portage("forfaitsDeMaternite", forfait, ["1950-07-01", "1951-07-01"]) \
++        == [[1951, 129]]
++
++
++def test_l_ecretement_est_celui_des_exemples_de_la_caisse():
++    """Circulaire Cnav 2025/11, § 2.4.1.4 et 2.4.2. Avant 2005, le total peut
++    passer le plafond : en 2002, 25 000 + 6 331 = 31 331 €, pour un plafond de
++    28 224 €. Depuis 2005, les indemnités s'écrêtent en priorité : en 2007,
++    25 800 + 11 477 ramenés au plafond, 32 184 €. Sous le plafond, tout
++    compte : en 2003, 4 600 + 6 498 = 11 098 €."""
++    forfait = _forfait()
++    assert _portage("retenirAvecLesIndemnites", forfait, 2002, 25000, 6331, 28224) == 31331
++    assert _portage("retenirAvecLesIndemnites", forfait, 2007, 25800, 11477, 32184) == 32184
++    assert _portage("retenirAvecLesIndemnites", forfait, 2003, 4600, 6498, 29184) == 11098
++    # Posé à la main : la bascule est au 1er janvier 2005, et un salaire déjà
++    # au plafond ne reçoit plus rien.
++    assert _portage("retenirAvecLesIndemnites", forfait, 2004, 29000, 5000, 29712) == 34000
++    assert _portage("retenirAvecLesIndemnites", forfait, 2005, 29000, 5000, 30192) == 30192
++    assert _portage("retenirAvecLesIndemnites", forfait, 2005, 30192, 5000, 30192) == 30192
++
++
++def _carriere(sexe: str, age_liquidation: float, naissances, lignes=None,
++              affiliation: str = "salarie_prive_non_cadre") -> Carriere:
++    lignes = lignes or [(annee, 30_000.0 if annee == 2007 else 15_000.0)
++                        for annee in range(1995, 2011)]
++    return Carriere.depuis_lignes(
++        1960, sexe,
++        [AnneeCarriere(annee=annee, revenu=revenu, affiliation=affiliation,
++                       trimestres_valides=4) for annee, revenu in lignes],
++        age_liquidation=age_liquidation, nombre_enfants=len(naissances),
++        naissances_enfants=tuple(naissances))
++
++
++def _moyenne(simulateur, carriere, supplements: dict) -> float:
++    """La moyenne posée à la main : chaque salaire, son supplément, le
++    coefficient de l'année."""
++    macro = simulateur.macro
++    retenus = [(ligne.revenu + supplements.get(ligne.annee, 0.0))
++               * macro.coefficient_revalorisation_portee_au_compte(
++                   ligne.annee, carriere.annee_liquidation, carriere.mois_liquidation)
++               for ligne in carriere.lignes]
++    return sum(retenus) / len(retenus)
++
++
++def _sam(simulateur, carriere, code: str = "regime_general") -> float:
++    annee = carriere.annee_liquidation
++    return liquider.salaire_de_reference(
++        simulateur.scenario_actuel, code, carriere,
++        simulateur.catalogue[code].periode(annee), annee, True, carriere.annee_naissance)
++
++
++NAISSANCES = ("1998-05-12", "2007-03-03", "2013-06-01")
++
++
++def test_la_mere_recoit_le_forfait_depuis_septembre_2023(simulateur):
++    """Née en janvier 1960, seize années à 15 000 €, 30 000 € en 2007 ; trois
++    enfants, en 1998, 2007 et 2013. Pension de février 2024 : 1998 reçoit
++    15 548 × 140/365 = 5 963,62, soit 5 964 € ; 2007, 18 374 × 140/365 =
++    7 047,56, soit 7 048 €, que le plafond de 32 184 € ramène à 2 184 € ; la
++    naissance de 2013 est d'un congé d'après 2011. Pension de février 2023 :
++    rien, comme pour le père."""
++    mere = _carriere("F", 64, NAISSANCES)
++    assert (mere.annee_liquidation, mere.mois_liquidation) == (2024, 2)
++    assert _sam(simulateur, mere) == pytest.approx(
++        _moyenne(simulateur, mere, {1998: 5_964.0, 2007: 2_184.0}), abs=0.005)
++
++    avant = _carriere("F", 63, NAISSANCES)
++    assert _sam(simulateur, avant) == pytest.approx(_moyenne(simulateur, avant, {}), abs=0.005)
++    pere = _carriere("H", 64, NAISSANCES)
++    assert _sam(simulateur, pere) == pytest.approx(_moyenne(simulateur, pere, {}), abs=0.005)
++
++
++def test_le_forfait_va_aussi_a_la_salariee_agricole_et_non_a_l_independante(simulateur):
++    """Circulaire Cnav 2025/11, § 1 : « Ces dispositions s'appliquent aux
++    salariés du régime général et aux salariés du régime agricole. L'article
++    D. 634-1 CSS exclut expressément l'article R. 351-29 CSS des textes
++    applicables aux travailleurs indépendants. »"""
++    agricole = _carriere("F", 64, NAISSANCES[:1], affiliation="salarie_agricole")
++    assert _sam(simulateur, agricole, "msa_salaries") == pytest.approx(
++        _moyenne(simulateur, agricole, {1998: 5_964.0}), abs=0.005)
++    lignes = [(annee, 15_000.0) for annee in range(1995, 2011)]
++    sans = _carriere("F", 64, (), lignes=lignes, affiliation="artisan")
++    avec = _carriere("F", 64, NAISSANCES[:1], lignes=lignes, affiliation="artisan")
++    assert _sam(simulateur, avec, "regime_general") == _sam(simulateur, sans, "regime_general")
++
++
++def test_le_forfait_demande_une_cotisation_l_annee_de_la_naissance_ou_la_precedente(simulateur):
++    """R. 351-29, IV : « une affiliation aux assurances sociales du régime
++    général [...] ayant fait l'objet d'un versement de cotisations, quel qu'en
++    soit le montant », « au cours de l'année civile de la naissance [...] ou
++    de l'année civile précédant celle-ci ». Une naissance de 1994, pour une
++    carrière commencée en 1995, vaut par l'année précédente à une naissance de
++    1996 seulement ; et le forfait ne valide aucun trimestre (circulaire Cnav
++    2025/11, § 2.4.2) : une année sans salaire au compte n'entre pas dans la
++    moyenne."""
++    trop_tot = _carriere("F", 64, ("1994-06-01",))
++    assert _sam(simulateur, trop_tot) == pytest.approx(
++        _moyenne(simulateur, trop_tot, {}), abs=0.005)
++    lignes = [(annee, 15_000.0) for annee in range(1995, 2011) if annee != 2000]
++    interrompue = _carriere("F", 64, ("2000-06-01",), lignes=lignes)
++    assert _sam(simulateur, interrompue) == pytest.approx(
++        _moyenne(simulateur, interrompue, {}), abs=0.005)
++
++
++def test_les_parents_nes_avant_1948_gardent_les_annees_de_leur_generation(simulateur):
++    """R. 173-3-2, III (LEGIARTI000054589934) : « Par dérogation au I, le nombre
++    d'années mentionné à ce I est égal, pour les assurés nés avant le 1er
++    janvier 1948, à celui mentionné à l'article R. 351-29-1 ». Les vingt-quatre
++    et vingt-trois années des parents sont au I : la mère née en 1947 garde
++    ses vingt-quatre années, celle de 1948 passe de vingt-cinq à vingt-trois.
++    La session indépendante de la preuve du 20 novembre 2026 l'a relevé."""
++    lignes = [(annee, 15_000.0) for annee in range(1980, 2000)]
++
++    def annees(naissance: int) -> int:
++        mere = Carriere.depuis_lignes(
++            naissance, "F",
++            [AnneeCarriere(annee=annee, revenu=revenu, affiliation="salarie_prive_non_cadre",
++                           trimestres_valides=4) for annee, revenu in lignes],
++            age_liquidation=2027 - naissance, nombre_enfants=2,
++            naissances_enfants=("1975-04-04", "1978-05-05"))
++        periode = simulateur.catalogue["regime_general"].periode(mere.annee_liquidation)
++        return liquider.nombre_d_annees_retenues(
++            simulateur.scenario_actuel, periode, mere, naissance, 2)
++
++    assert annees(1947) == 24
++    assert annees(1948) == 23

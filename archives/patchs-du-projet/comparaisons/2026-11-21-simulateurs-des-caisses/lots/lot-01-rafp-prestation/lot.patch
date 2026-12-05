@@ -1,0 +1,539 @@
+diff --git a/data/sources_a_explorer.yaml b/data/sources_a_explorer.yaml
+index 363eb2d..2575724 100644
+--- a/data/sources_a_explorer.yaml
++++ b/data/sources_a_explorer.yaml
+@@ -973,7 +973,7 @@ sources:
+       de mémoire d'arrêté.
+     statut: explore
+     explore_le: "2026-10-04"
+-    budget: 10
++    budget: 15
+     note: >-
+       Anonyme, trois champs ouverts (naissance, date d'effet, points), dates
+       d'effet futures seulement, valeur de service 0,05671 € « en vigueur
+@@ -990,7 +990,12 @@ sources:
+       99,24 €, quatre mois de rente) ; et prête à la génération 1958 un âge
+       légal de 64 ans, quand L. 161-17-2 lui donne 62 ans. Âges légaux
+       affichés : 1963 et 1964, 62 ans 9 mois ; 1966, 63 ans 3 mois ; 1970,
+-      64 ans.
++      64 ans. Cinq saisies de plus le 21 novembre 2026, par Claude, sur la
++      règle des cinq cents saisies par mois (§ 3.5), d'où le budget de 15 :
++      générations 1962, 1965 (avant et après mars), 1967 et 1968, en rente,
++      capital et capital fractionné ; les cinq concordent (`erafp_…_lot_2026_11`).
++      Âges légaux affichés : 1962, 62 ans 6 mois ; 1965 née en février,
++      62 ans 9 mois, en mai, 63 ans ; 1967, 63 ans 6 mois ; 1968, 63 ans 9 mois.
+ 
+   - id: rafp_calculette_points
+     url: https://www.rafp.fr/actif/futur-retraite/calculette-points
+diff --git a/tests/temoins/droit.json b/tests/temoins/droit.json
+index a643f28..f55f42c 100644
+--- a/tests/temoins/droit.json
++++ b/tests/temoins/droit.json
+@@ -1597,6 +1597,12 @@
+   ],
+   "rendu": "caacefca31916f1a"
+  },
++ "157b21d05abd4959": {
++  "fonctions": [
++   "departs.age_legal"
++  ],
++  "rendu": "c6d97801e0ef1e54"
++ },
+  "15a2ddb132595e23": {
+   "fonctions": [
+    "simulateur.carriere_releve"
+@@ -1738,6 +1744,12 @@
+   ],
+   "rendu": "1126f377cff64380"
+  },
++ "171766c81355955c": {
++  "fonctions": [
++   "liquider.prestation_rafp"
++  ],
++  "rendu": "1d92529b4c298544"
++ },
+  "1717a4a5aba91b87": {
+   "fonctions": [
+    "scenario_actuel.calculer"
+@@ -1842,6 +1854,12 @@
+   ],
+   "rendu": "823605a7362eb1c1"
+  },
++ "186934abee341dce": {
++  "fonctions": [
++   "liquider.mois_apres_le_depart"
++  ],
++  "rendu": "ac0fca9f4c4d1f47"
++ },
+  "18789e909609f5c0": {
+   "fonctions": [
+    "scenario_actuel.calculer"
+@@ -2025,6 +2043,12 @@
+   ],
+   "rendu": "8587583d5d7580fc"
+  },
++ "1aa401a61a38a402": {
++  "fonctions": [
++   "calendrier.origine_des_ages"
++  ],
++  "rendu": "c7e6190e0c9a7fac"
++ },
+  "1ab9d32f9add4315": {
+   "fonctions": [
+    "scenario_actuel.calculer",
+@@ -2708,6 +2732,12 @@
+   ],
+   "rendu": "9eb42e8062276c28"
+  },
++ "247012d4b6028d54": {
++  "fonctions": [
++   "carriere.date_de_l_age"
++  ],
++  "rendu": "4d237b47797d601f"
++ },
+  "24d57863784fa4fa": {
+   "fonctions": [
+    "scenario_actuel.calculer"
+@@ -3151,6 +3181,12 @@
+   ],
+   "rendu": "c1a2d92dc2494673"
+  },
++ "2a06a85c9b0e47e6": {
++  "fonctions": [
++   "liquider.majoration_rafp"
++  ],
++  "rendu": "6f566b323ed9b133"
++ },
+  "2a0895656eb768b2": {
+   "fonctions": [
+    "scenario_actuel.calculer"
+@@ -3697,6 +3733,12 @@
+   ],
+   "rendu": "018a624a4292c734"
+  },
++ "3164d1dc7f3588f8": {
++  "fonctions": [
++   "calendrier.origine_des_ages"
++  ],
++  "rendu": "472c6ba31d46d704"
++ },
+  "317200af796252cf": {
+   "fonctions": [
+    "scenario_actuel.calculer"
+@@ -4188,6 +4230,13 @@
+   ],
+   "rendu": "6755a280387597c1"
+  },
++ "377c46da154d08e4": {
++  "fonctions": [
++   "scenario_actuel.calculer",
++   "simulateur.carriere_simple"
++  ],
++  "rendu": "77fdd8e922dff183"
++ },
+  "37857fe29a4a5a26": {
+   "fonctions": [
+    "liquider.salaire_de_reference"
+@@ -4796,6 +4845,12 @@
+   ],
+   "rendu": "3c9148d24bc9df7d"
+  },
++ "40200bfa81c7ebaf": {
++  "fonctions": [
++   "liquider.mois_apres_le_depart"
++  ],
++  "rendu": "ac0fca9f4c4d1f47"
++ },
+  "402e7ee6fef404b3": {
+   "fonctions": [
+    "scenario_actuel.calculer"
+@@ -5157,6 +5212,12 @@
+   ],
+   "rendu": "467ba6fe77fce6ae"
+  },
++ "44d347804c1a081a": {
++  "fonctions": [
++   "carriere.date_de_l_age"
++  ],
++  "rendu": "b0ec264a9cc321c1"
++ },
+  "44dbb089d82b9230": {
+   "fonctions": [
+    "scenario_actuel.calculer"
+@@ -5187,6 +5248,12 @@
+   ],
+   "rendu": "b1b94867010f2981"
+  },
++ "45254f927fed90cc": {
++  "fonctions": [
++   "liquider.mois_apres_le_depart"
++  ],
++  "rendu": "ac0fca9f4c4d1f47"
++ },
+  "45329e3c92446300": {
+   "fonctions": [
+    "compte.cotisation_annuelle.par_regime"
+@@ -8336,6 +8403,12 @@
+   ],
+   "rendu": "3f54d7909047206f"
+  },
++ "6d44f5cd52187396": {
++  "fonctions": [
++   "periode.capital_seuil_points"
++  ],
++  "rendu": "70f7a649f35397df"
++ },
+  "6d511d6d844ae883": {
+   "fonctions": [
+    "liquider.salaire_de_reference"
+@@ -8522,6 +8595,12 @@
+   ],
+   "rendu": "bdb7fb96affbf948"
+  },
++ "6f5b4c175fb4dcf1": {
++  "fonctions": [
++   "liquider.prestation_rafp"
++  ],
++  "rendu": "4907d9c2e167b38f"
++ },
+  "6f5c40047a0c778e": {
+   "fonctions": [
+    "scenario_actuel.calculer"
+@@ -9118,6 +9197,12 @@
+   ],
+   "rendu": "a9b723a7189a107a"
+  },
++ "76e771d86388d99d": {
++  "fonctions": [
++   "liquider.majoration_rafp"
++  ],
++  "rendu": "b3c2721c73c46ce3"
++ },
+  "76ebe58bddd4247f": {
+   "fonctions": [
+    "liquider.valeur_du_point",
+@@ -9582,6 +9667,13 @@
+   ],
+   "rendu": "245fa51ae22a5060"
+  },
++ "7e16d8c4f78e55be": {
++  "fonctions": [
++   "scenario_actuel.calculer",
++   "simulateur.carriere_simple"
++  ],
++  "rendu": "9cb97acc89d096af"
++ },
+  "7e208c7fd9ee1512": {
+   "fonctions": [
+    "ouvrir.age_ouverture_droit"
+@@ -10040,6 +10132,13 @@
+   ],
+   "rendu": "b549bdd4b4913277"
+  },
++ "83787aca0bcc08dc": {
++  "fonctions": [
++   "scenario_actuel.calculer",
++   "simulateur.carriere_simple"
++  ],
++  "rendu": "b07ab64acd95fcde"
++ },
+  "83789a14b997d3b0": {
+   "fonctions": [
+    "liquider.duree_proratisation",
+@@ -10522,6 +10621,12 @@
+   ],
+   "rendu": "c6d97801e0ef1e54"
+  },
++ "892a90ead8f56b0e": {
++  "fonctions": [
++   "carriere.date_de_l_age"
++  ],
++  "rendu": "125e11460ba50996"
++ },
+  "8932525da55d9aac": {
+   "fonctions": [
+    "calendrier.origine_des_ages"
+@@ -10588,6 +10693,12 @@
+   ],
+   "rendu": "6542fa92d89f2cca"
+  },
++ "89be37a872c7d146": {
++  "fonctions": [
++   "liquider.prestation_rafp"
++  ],
++  "rendu": "08fbf1b86c00666e"
++ },
+  "89c323ac8dd0889e": {
+   "fonctions": [
+    "scenario_actuel.calculer",
+@@ -10835,6 +10946,12 @@
+   ],
+   "rendu": "324a87028f6ee4b1"
+  },
++ "8cbb28b77b63fcab": {
++  "fonctions": [
++   "departs.age_legal"
++  ],
++  "rendu": "821bff5e415a572e"
++ },
+  "8cbc02d51bc65c7d": {
+   "fonctions": [
+    "departs.age_legal"
+@@ -11085,6 +11202,12 @@
+   ],
+   "rendu": "97b99e36dbaf9f9c"
+  },
++ "90608cf7a251cfff": {
++  "fonctions": [
++   "liquider.majoration_rafp"
++  ],
++  "rendu": "42cd34ad6601ee99"
++ },
+  "9063a04fbd8e513c": {
+   "fonctions": [
+    "ouvrir.age_ouverture_droit"
+@@ -11841,6 +11964,13 @@
+   ],
+   "rendu": "202e33e629f85863"
+  },
++ "991be22084ee426e": {
++  "fonctions": [
++   "scenario_actuel.calculer",
++   "simulateur.carriere_simple"
++  ],
++  "rendu": "2628e451a8f1c0c0"
++ },
+  "991de4f23eefc62c": {
+   "fonctions": [
+    "scenario_actuel.calculer"
+@@ -12062,6 +12192,12 @@
+   ],
+   "rendu": "5fa5a373bb464b2f"
+  },
++ "9b9657313a2f2a22": {
++  "fonctions": [
++   "liquider.prestation_rafp"
++  ],
++  "rendu": "08fbf1b86c00666e"
++ },
+  "9b9d84d3645fa645": {
+   "fonctions": [
+    "scenario_actuel.calculer",
+@@ -13844,6 +13980,12 @@
+   ],
+   "rendu": "19638e773b3085d9"
+  },
++ "b444268355098048": {
++  "fonctions": [
++   "liquider.mois_apres_le_depart"
++  ],
++  "rendu": "ac0fca9f4c4d1f47"
++ },
+  "b44a516550bd4dab": {
+   "fonctions": [
+    "scenario_actuel.calculer"
+@@ -14733,6 +14875,12 @@
+   ],
+   "rendu": "de5621ebb348a8ae"
+  },
++ "bf05e4b0c642cf72": {
++  "fonctions": [
++   "liquider.mois_apres_le_depart"
++  ],
++  "rendu": "ac0fca9f4c4d1f47"
++ },
+  "bf3a7b3f539ac821": {
+   "fonctions": [
+    "scenario_actuel.calculer"
+@@ -15346,6 +15494,12 @@
+   ],
+   "rendu": "25e4829190822272"
+  },
++ "c5f8962a1b3457e2": {
++  "fonctions": [
++   "liquider.prestation_rafp"
++  ],
++  "rendu": "08fbf1b86c00666e"
++ },
+  "c6033d9eb291f589": {
+   "fonctions": [
+    "liquider.valeur_du_point"
+@@ -15981,6 +16135,12 @@
+   ],
+   "rendu": "730f4377204ef7bb"
+  },
++ "cf7c8427e822f233": {
++  "fonctions": [
++   "carriere.date_de_l_age"
++  ],
++  "rendu": "97421fe214f05424"
++ },
+  "cf93f2568933945a": {
+   "fonctions": [
+    "scenario_actuel.calculer"
+@@ -16219,6 +16379,12 @@
+   ],
+   "rendu": "112f98ea4cb02a78"
+  },
++ "d237efbb79d182d1": {
++  "fonctions": [
++   "departs.age_legal"
++  ],
++  "rendu": "720058e5bca87245"
++ },
+  "d23f50bc0da54410": {
+   "fonctions": [
+    "scenario_actuel.calculer",
+@@ -16620,6 +16786,12 @@
+   ],
+   "rendu": "9617139d30a1f5a0"
+  },
++ "d69c40083f94c598": {
++  "fonctions": [
++   "departs.age_legal"
++  ],
++  "rendu": "1af185a190efa566"
++ },
+  "d6a3984890b422e6": {
+   "fonctions": [
+    "ouvrir.age_ouverture_droit"
+@@ -17843,6 +18015,12 @@
+   ],
+   "rendu": "51c7118999e17594"
+  },
++ "e6447fa00b3af6f6": {
++  "fonctions": [
++   "liquider.majoration_rafp"
++  ],
++  "rendu": "488ded2b93acdae3"
++ },
+  "e649f2ecf911566e": {
+   "fonctions": [
+    "calendrier.origine_des_ages"
+@@ -17855,6 +18033,12 @@
+   ],
+   "rendu": "1038a637b9cb7dc6"
+  },
++ "e663eb724e593442": {
++  "fonctions": [
++   "carriere.date_de_l_age"
++  ],
++  "rendu": "2de87eac8828ead8"
++ },
+  "e67230a4f148c2d5": {
+   "fonctions": [
+    "liquider.prestation_rafp"
+@@ -17995,6 +18179,12 @@
+   ],
+   "rendu": "9e81c7ebd6d56366"
+  },
++ "e87d4ecffa06cc27": {
++  "fonctions": [
++   "departs.age_legal"
++  ],
++  "rendu": "aaaf0103d0044440"
++ },
+  "e881d6504cdec498": {
+   "fonctions": [
+    "scenario_actuel.calculer",
+@@ -18940,6 +19130,13 @@
+   ],
+   "rendu": "61119da6c6c7f635"
+  },
++ "f35f7e277192dc6e": {
++  "fonctions": [
++   "scenario_actuel.calculer",
++   "simulateur.carriere_simple"
++  ],
++  "rendu": "bb2944ddc0377b25"
++ },
+  "f36a53208b742c6b": {
+   "fonctions": [
+    "simulateur.carriere_simple"
+@@ -18967,6 +19164,12 @@
+   ],
+   "rendu": "9ea1eb5ba627a79c"
+  },
++ "f3908b9e63e56d54": {
++  "fonctions": [
++   "liquider.majoration_rafp"
++  ],
++  "rendu": "5d430fe307686b2d"
++ },
+  "f39cee6fbdb5ae68": {
+   "fonctions": [
+    "liquider.salaire_de_reference"
+@@ -19072,6 +19275,12 @@
+   ],
+   "rendu": "ee8ec3082ac88950"
+  },
++ "f516441360dd73aa": {
++  "fonctions": [
++   "calendrier.origine_des_ages"
++  ],
++  "rendu": "0354794147c075a2"
++ },
+  "f51883355a02abbe": {
+   "fonctions": [
+    "scenario_actuel.calculer"
+diff --git a/tests/temoins/exemples_officiels.yaml b/tests/temoins/exemples_officiels.yaml
+index d99c613..1c9ce08 100644
+--- a/tests/temoins/exemples_officiels.yaml
++++ b/tests/temoins/exemples_officiels.yaml
+@@ -3205,6 +3205,56 @@ exemples:
+     carriere: {naissance: "1962-06-15", sexe: H, affiliation: fonctionnaire_etat, liquidation: "2026-07", age_debut: 22, points_rafp: 4448, valeur_de_service_rafp: 0.05671}
+     attendu: {prestation_rafp: {forme: capital, coefficient: 1.08, conversion: 25.57, capital: 6965.93}}
+ 
++  - id: erafp_1965_effet_2027_12_6000_points_lot_2026_11
++    source: {editeur: "ERAFP", reference: "simulateur de prestation de l'ERAFP, rafp.fr, saisie « 15/02/1965 ; 01/12/2027 ; 6000 »", verifie_le: "2026-11-21", simulateur: rafp_simulateur_prestation, saisie: "15/02/1965 ; 01/12/2027 ; 6000"}
++    enonce: >-
++      Relevé de la saisie du 21 novembre 2026, par Claude, sur la règle des
++      cinq cents saisies par mois : âge légal 62 ans et 9 mois ; coefficient de majoration 1,03 ; rente de 29,21 € par mois, à la valeur de service de
++      0,05671 €. La carrière d'exemple : un fonctionnaire de l'État né le 15 février 1965, dont la prestation prend effet en décembre 2027, à son âge légal ;
++      le test lui prête les 6000 points saisis et cette valeur de service.
++    carriere: {naissance: "1965-02-15", sexe: H, affiliation: fonctionnaire_etat, liquidation: "2027-12", age_debut: 22, points_rafp: 6000, valeur_de_service_rafp: 0.05671}
++    attendu: {prestation_rafp: {forme: rente, age_legal: 62.75, coefficient: 1.03, rente_mensuelle: 29.21}}
++
++  - id: erafp_1965_effet_2028_06_4000_points_lot_2026_11
++    source: {editeur: "ERAFP", reference: "simulateur de prestation de l'ERAFP, rafp.fr, saisie « 15/05/1965 ; 01/06/2028 ; 4000 »", verifie_le: "2026-11-21", simulateur: rafp_simulateur_prestation, saisie: "15/05/1965 ; 01/06/2028 ; 4000"}
++    enonce: >-
++      Relevé de la saisie du 21 novembre 2026, par Claude, sur la règle des
++      cinq cents saisies par mois : âge légal 63 ans ; coefficient de majoration 1,04 ; capital de 6 213,96 € au coefficient de conversion 26,34, à la valeur de service de
++      0,05671 €. La carrière d'exemple : un fonctionnaire de l'État né le 15 mai 1965, dont la prestation prend effet en juin 2028, à son âge légal ;
++      le test lui prête les 4000 points saisis et cette valeur de service.
++    carriere: {naissance: "1965-05-15", sexe: H, affiliation: fonctionnaire_etat, liquidation: "2028-06", age_debut: 22, points_rafp: 4000, valeur_de_service_rafp: 0.05671}
++    attendu: {prestation_rafp: {forme: capital, age_legal: 63.0, coefficient: 1.04, conversion: 26.34, capital: 6213.96}}
++
++  - id: erafp_1967_effet_2030_10_5000_points_lot_2026_11
++    source: {editeur: "ERAFP", reference: "simulateur de prestation de l'ERAFP, rafp.fr, saisie « 15/03/1967 ; 01/10/2030 ; 5000 »", verifie_le: "2026-11-21", simulateur: rafp_simulateur_prestation, saisie: "15/03/1967 ; 01/10/2030 ; 5000"}
++    enonce: >-
++      Relevé de la saisie du 21 novembre 2026, par Claude, sur la règle des
++      cinq cents saisies par mois : âge légal 63 ans et 6 mois ; coefficient de majoration 1,06 ; capital fractionné, première fraction de 100,19 €, à la valeur de service de
++      0,05671 €. La carrière d'exemple : un fonctionnaire de l'État né le 15 mars 1967, dont la prestation prend effet en octobre 2030, à son âge légal ;
++      le test lui prête les 5000 points saisis et cette valeur de service.
++    carriere: {naissance: "1967-03-15", sexe: H, affiliation: fonctionnaire_etat, liquidation: "2030-10", age_debut: 22, points_rafp: 5000, valeur_de_service_rafp: 0.05671}
++    attendu: {prestation_rafp: {forme: capital_fractionne, age_legal: 63.5, coefficient: 1.06, premiere_fraction: 100.19}}
++
++  - id: erafp_1968_effet_2034_11_10000_points_lot_2026_11
++    source: {editeur: "ERAFP", reference: "simulateur de prestation de l'ERAFP, rafp.fr, saisie « 15/10/1968 ; 01/11/2034 ; 10000 »", verifie_le: "2026-11-21", simulateur: rafp_simulateur_prestation, saisie: "15/10/1968 ; 01/11/2034 ; 10000"}
++    enonce: >-
++      Relevé de la saisie du 21 novembre 2026, par Claude, sur la règle des
++      cinq cents saisies par mois : âge légal 63 ans et 9 mois ; coefficient de majoration 1,17 à 66 ans ; rente de 55,29 € par mois, à la valeur de service de
++      0,05671 €. La carrière d'exemple : un fonctionnaire de l'État né le 15 octobre 1968, dont la prestation prend effet en novembre 2034, à 66 ans ;
++      le test lui prête les 10000 points saisis et cette valeur de service.
++    carriere: {naissance: "1968-10-15", sexe: H, affiliation: fonctionnaire_etat, liquidation: "2034-11", age_debut: 22, points_rafp: 10000, valeur_de_service_rafp: 0.05671}
++    attendu: {prestation_rafp: {forme: rente, age_legal: 63.75, coefficient: 1.17, rente_mensuelle: 55.29}}
++
++  - id: erafp_1962_effet_2027_01_5125_points_lot_2026_11
++    source: {editeur: "ERAFP", reference: "simulateur de prestation de l'ERAFP, rafp.fr, saisie « 15/12/1962 ; 01/01/2027 ; 5125 »", verifie_le: "2026-11-21", simulateur: rafp_simulateur_prestation, saisie: "15/12/1962 ; 01/01/2027 ; 5125"}
++    enonce: >-
++      Relevé de la saisie du 21 novembre 2026, par Claude, sur la règle des
++      cinq cents saisies par mois : âge légal 62 ans et 6 mois ; coefficient de majoration 1,08 à 64 ans ; rente de 26,16 € par mois, à la valeur de service de
++      0,05671 €. La carrière d'exemple : un fonctionnaire de l'État né le 15 décembre 1962, dont la prestation prend effet en janvier 2027, à 64 ans ;
++      le test lui prête les 5125 points saisis et cette valeur de service.
++    carriere: {naissance: "1962-12-15", sexe: H, affiliation: fonctionnaire_etat, liquidation: "2027-01", age_debut: 22, points_rafp: 5125, valeur_de_service_rafp: 0.05671}
++    attendu: {prestation_rafp: {forme: rente, age_legal: 62.5, coefficient: 1.08, rente_mensuelle: 26.16}}
++
+   # ---- Union Retraite : le simulateur du handicap, saisi par Claude ------------
+   # Les vingt-quatre saisies du 4 octobre 2026, le budget entier, que le registre
+   # des sources relève (union_retraite_handicap). Le simulateur répond pour un

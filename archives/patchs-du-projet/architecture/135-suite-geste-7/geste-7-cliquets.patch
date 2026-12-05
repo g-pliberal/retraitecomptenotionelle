@@ -1,0 +1,282 @@
+diff --git a/scripts/abaisser_cliquets.py b/scripts/abaisser_cliquets.py
+new file mode 100644
+index 000000000..441f66c83
+--- /dev/null
++++ b/scripts/abaisser_cliquets.py
+@@ -0,0 +1,66 @@
++#!/usr/bin/env python3
++"""Abaisse les cliquets du droit daté à leur compte du jour.
++
++    python scripts/abaisser_cliquets.py              # récrit les bornes qui baissent
++    python scripts/abaisser_cliquets.py --verifier   # dit celles qui pourraient baisser
++
++Chaque borne de ``tests/test_cliquets_du_droit_date.py`` ne peut que baisser :
++le test échoue quand son compte monte. Il échouait aussi quand il baissait,
++pour qu'on l'abaisse à la main, et chaque progrès écrivait dans ce fichier
++commun, où deux chantiers se croisaient (diagnostic de la suite du 2 décembre
++2026, geste 7). La fabrique de GitHub (``regenerer.py``) l'abaisse désormais :
++une borne se récrit à son compte quand il est plus bas, jamais plus haut. Une
++hausse reste à écrire à la main, avec sa raison.
++"""
++
++from __future__ import annotations
++
++import argparse
++import re
++import sys
++from pathlib import Path
++
++RACINE = Path(__file__).resolve().parents[1]
++FICHIER = RACINE / "tests" / "test_cliquets_du_droit_date.py"
++
++
++def abaisser(texte: str, comptes: dict[str, int]) -> str:
++    """Le fichier, chaque borne ``NOM = n`` récrite à son compte s'il est plus bas."""
++    def borne(trouve: re.Match) -> str:
++        nom, pose = trouve.group(1), int(trouve.group(2))
++        compte = comptes.get(nom)
++        return f"{nom} = {compte}" if compte is not None and compte < pose else trouve.group(0)
++
++    return re.sub(r"^([A-Z_]+) = (\d+)$", borne, texte, flags=re.MULTILINE)
++
++
++def comptes() -> dict[str, int]:
++    """Le compte du jour de chaque borne, par ``COMPTES`` du fichier de tests."""
++    sys.path.insert(0, str(RACINE / "tests"))
++    import test_cliquets_du_droit_date as cliquets
++
++    return {nom: compter() for nom, compter in cliquets.COMPTES.items()}
++
++
++def main(argv: list[str] | None = None) -> int:
++    analyseur = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
++    analyseur.add_argument("--verifier", action="store_true",
++                           help="ne rien écrire ; échouer si une borne peut baisser")
++    arguments = analyseur.parse_args(argv)
++    texte = FICHIER.read_text(encoding="utf-8")
++    neuf = abaisser(texte, comptes())
++    if arguments.verifier:
++        if neuf != texte:
++            print(f"{FICHIER.relative_to(RACINE)} : une borne peut baisser — lancer "
++                  "python scripts/abaisser_cliquets.py", file=sys.stderr)
++            return 1
++        print("cliquets à leur compte")
++        return 0
++    if neuf != texte:
++        FICHIER.write_text(neuf, encoding="utf-8")
++        print(f"{FICHIER.relative_to(RACINE)} : bornes abaissées")
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/scripts/regenerer.py b/scripts/regenerer.py
+index c7b411f4d..01ea00c8c 100644
+--- a/scripts/regenerer.py
++++ b/scripts/regenerer.py
+@@ -103,6 +103,10 @@ TABLEAU_DE_BORD = Etape("tableau de bord", "tableau_de_bord.py", (), ("--verifie
+                         "docs/etat.md")
+ PROSE = Etape("prose", "verifier_prose.py", ("--corriger",), (),
+               "les chiffres ancrés des documents")
++#: Les bornes des cliquets du droit daté, abaissées à leur compte du jour
++#: (geste 7 du diagnostic de la suite du 2 décembre 2026).
++CLIQUETS = Etape("cliquets", "abaisser_cliquets.py", (), ("--verifier",),
++                 "tests/test_cliquets_du_droit_date.py (les bornes qui baissent)")
+ CONSERVATION = Etape("conservation", "conservation.py", (), (),
+                      "rien : un contrôle")
+ 
+@@ -110,7 +114,7 @@ CONSERVATION = Etape("conservation", "conservation.py", (), (),
+ #: d'étapes. Les branches d'un même temps ne se lisent pas l'une l'autre.
+ TEMPS: tuple[tuple[tuple[Etape, ...], ...], ...] = (
+     ((INVENTAIRE, REGIMES),),
+-    ((PAQUET, ACCUEIL, TEMOINS), (CHIFFRAGE,), (TABLEAUX,)),
++    ((PAQUET, ACCUEIL, TEMOINS), (CHIFFRAGE,), (TABLEAUX,), (CLIQUETS,)),
+     ((PAGES, TABLEAU_DE_BORD, PROSE, CONSERVATION),),
+ )
+ #: Ce que ``--prose`` relance : ce qui ne lit que les documents et les registres.
+diff --git a/tests/test_cliquets_du_droit_date.py b/tests/test_cliquets_du_droit_date.py
+index 92b6b49c1..c4c6eea62 100644
+--- a/tests/test_cliquets_du_droit_date.py
++++ b/tests/test_cliquets_du_droit_date.py
+@@ -5,8 +5,9 @@ versions de fiche (action 191, étape 1).
+ les renvois sans texte cité ; les copies d'avant réforme, nommées une à une ;
+ les versions reprises sans leurs deux preuves ni ce qui manque ; les chiffres
+ de la loi dans le code des règles. » Chaque nombre est posé ici, à sa valeur
+-du jour : un test échoue quand il monte, et quand il baisse, pour qu'on
+-l'abaisse. Aucun ne dit que le droit est juste : ils tiennent la migration.
++du jour : un test échoue quand il monte ; quand il baisse, la fabrique de
++GitHub l'abaisse (``scripts/abaisser_cliquets.py``, par ``COMPTES``). Aucun
++ne dit que le droit est juste : ils tiennent la migration.
+ 
+ Ce qui se compte, et comment, est dans ``outils_droit_date.py``.
+ """
+@@ -106,7 +107,93 @@ RAISONS = {
+ 
+ def _baisse_seulement(nombre: int, pose: int, quoi: str) -> None:
+     assert nombre <= pose, f"{nombre} {quoi}, le cliquet en admet {pose} : il ne peut que baisser"
+-    assert nombre == pose, f"{nombre} {quoi}, et le cliquet en admet encore {pose} : l'abaisser"
++
++
++def _valeurs_de_repli() -> int:
++    return len(outils.valeurs_de_repli(outils.blocs_des_regimes()))
++
++
++def _renvois_sans_texte() -> int:
++    series = outils.renvois(outils.blocs_des_regimes())
++    return sum(1 for s in series if outils.texte_cite(s) is None)
++
++
++def _versions_lues(garder) -> int:
++    fiches = carte.fiches()
++    return sum(1 for nom in FichesDatees.NOMS if nom in fiches
++               for version in fiches[nom].get("versions") or []
++               if isinstance(version, dict) and garder(version))
++
++
++def _versions_lues_sans_trace() -> int:
++    return _versions_lues(lambda version: version.get("statut", "lue") == "lue"
++                          and not _lecture_tracee(version))
++
++
++def _versions_sans_preuves() -> int:
++    return _versions_lues(lambda version: not _a_ses_deux_preuves(version)
++                          and not _dit_ce_qui_manque(version))
++
++
++def _constantes_du_droit() -> list[dict]:
++    constantes, sans_date, _ = _liste()
++    return [entree for entree in {**constantes, **sans_date}.values()
++            if entree["classe"] == "droit"]
++
++
++#: Ce que compte chaque borne, par son nom : la fabrique l'abaisse
++#: (``scripts/abaisser_cliquets.py``), chaque test la compare.
++COMPTES = {
++    "VALEURS_DE_REPLI": _valeurs_de_repli,
++    "RENVOIS_SANS_TEXTE": _renvois_sans_texte,
++    "VERSIONS_SANS_PREUVES": _versions_sans_preuves,
++    "VERSIONS_LUES_SANS_TRACE": _versions_lues_sans_trace,
++    "CONSTANTES_A_MIGRER": lambda: len(_constantes_du_droit()),
++    "CONSTANTES_SANS_FICHE": lambda: sum(1 for entree in _constantes_du_droit()
++                                         if not entree["fiches"]),
++}
++
++
++def test_un_cliquet_qui_baisse_ne_fait_plus_echouer_la_suite():
++    """Un cliquet échouait aussi quand son compte baissait, « pour qu'on
++    l'abaisse » : chaque progrès écrivait dans ce fichier commun, et deux
++    chantiers s'y croisaient (diagnostic de la suite du 2 décembre 2026,
++    geste 7). Il n'échoue plus que s'il monte ; la fabrique de GitHub
++    l'abaisse (``scripts/abaisser_cliquets.py``)."""
++    import pytest
++
++    _baisse_seulement(403, 404, "valeurs de repli")
++    _baisse_seulement(404, 404, "valeurs de repli")
++    with pytest.raises(AssertionError, match="il ne peut que baisser"):
++        _baisse_seulement(405, 404, "valeurs de repli")
++
++
++def test_la_fabrique_abaisse_les_cliquets_et_ne_les_releve_jamais():
++    """``abaisser_cliquets.py`` récrit chaque borne à son compte du jour quand
++    il est plus bas, et seulement alors : une hausse reste à écrire à la main,
++    avec sa raison, et la suite la refuse d'ici là."""
++    import importlib.util
++
++    chemin = outils.RACINE / "scripts" / "abaisser_cliquets.py"
++    specification = importlib.util.spec_from_file_location("abaisser_cliquets", chemin)
++    script = importlib.util.module_from_spec(specification)
++    specification.loader.exec_module(script)
++    texte = ("#: Relevé à 404 le 3 décembre 2026.\nVALEURS_DE_REPLI = 404\n"
++             "RENVOIS_SANS_TEXTE = 240\nCONSTANTES_A_MIGRER = 166\n")
++    assert script.abaisser(texte, {"VALEURS_DE_REPLI": 400, "RENVOIS_SANS_TEXTE": 250,
++                                   "CONSTANTES_A_MIGRER": 166}) == (
++        "#: Relevé à 404 le 3 décembre 2026.\nVALEURS_DE_REPLI = 400\n"
++        "RENVOIS_SANS_TEXTE = 240\nCONSTANTES_A_MIGRER = 166\n")
++
++
++def test_chaque_borne_du_fichier_a_son_compte():
++    """Chaque borne posée ici se compte par ``COMPTES``, que la fabrique lit
++    pour l'abaisser : une borne sans compte ne baisserait jamais."""
++    import re
++
++    texte = (outils.RACINE / "tests" / "test_cliquets_du_droit_date.py").read_text(
++        encoding="utf-8")
++    assert set(re.findall(r"^([A-Z_]+) = \d+$", texte, re.MULTILINE)) == set(COMPTES)
+ 
+ 
+ # --- Ce que le relevé compte, sur des cas fabriqués ------------------------
+@@ -272,16 +359,14 @@ def test_les_valeurs_de_repli_des_renvois_ne_peuvent_que_baisser():
+     (note 0009, « Le fichier de régime garde son droit propre et ses
+     renvois ») ; une valeur ne se retire qu'une fois montrée morte (son
+     rectificatif du 19 novembre)."""
+-    ecrites = outils.valeurs_de_repli(outils.blocs_des_regimes())
+-    _baisse_seulement(len(ecrites), VALEURS_DE_REPLI, "valeurs de repli à côté d'un renvoi")
++    _baisse_seulement(_valeurs_de_repli(), VALEURS_DE_REPLI,
++                      "valeurs de repli à côté d'un renvoi")
+ 
+ 
+ def test_les_renvois_sans_texte_cite_ne_peuvent_que_baisser():
+     """« Chaque renvoi […] prend la date du texte qui la fait, au jour et non à
+     l'année, et cite ce texte. » Un renvoi de plus naît donc cité."""
+-    series = outils.renvois(outils.blocs_des_regimes())
+-    sans_texte = [s for s in series if outils.texte_cite(s) is None]
+-    _baisse_seulement(len(sans_texte), RENVOIS_SANS_TEXTE, "renvois sans texte cité")
++    _baisse_seulement(_renvois_sans_texte(), RENVOIS_SANS_TEXTE, "renvois sans texte cité")
+ 
+ 
+ def test_les_copies_d_avant_reforme_ne_peuvent_que_partir():
+@@ -375,12 +460,7 @@ def test_les_versions_lues_sans_trace_de_leur_lecture_ne_peuvent_que_baisser():
+     déclaration. Ce nombre dit combien de ces déclarations ne gardent aucune
+     trace de la lecture, pour un texte au moins. Il ne prouve pas la lecture,
+     qu'une relecture seule vérifie ; il mesure ce qui reste à relire."""
+-    fiches = carte.fiches()
+-    sans = [(nom, version["id"]) for nom in FichesDatees.NOMS if nom in fiches
+-            for version in fiches[nom].get("versions") or []
+-            if isinstance(version, dict) and version.get("statut", "lue") == "lue"
+-            and not _lecture_tracee(version)]
+-    _baisse_seulement(len(sans), VERSIONS_LUES_SANS_TRACE,
++    _baisse_seulement(_versions_lues_sans_trace(), VERSIONS_LUES_SANS_TRACE,
+                       "versions lues par le moteur sans trace de leur lecture")
+ 
+ 
+@@ -389,12 +469,7 @@ def test_les_versions_lues_par_le_moteur_sans_leurs_preuves_ne_peuvent_que_baiss
+     avec ce qui a été cherché. » Les versions reprises sont celles des fiches
+     que le moteur lit par leurs versions (``FichesDatees.NOMS``) : une fiche
+     qui y entre apporte ses versions, qui naissent donc prouvées."""
+-    fiches = carte.fiches()
+-    sans = [(nom, version["id"]) for nom in FichesDatees.NOMS if nom in fiches
+-            for version in fiches[nom].get("versions") or []
+-            if isinstance(version, dict)
+-            and not _a_ses_deux_preuves(version) and not _dit_ce_qui_manque(version)]
+-    _baisse_seulement(len(sans), VERSIONS_SANS_PREUVES,
++    _baisse_seulement(_versions_sans_preuves(), VERSIONS_SANS_PREUVES,
+                       "versions lues par le moteur sans leurs deux preuves ni ce qui manque")
+ 
+ 
+@@ -448,8 +523,7 @@ def test_les_constantes_du_droit_a_migrer_ne_peuvent_que_baisser():
+     """« Les chiffres de la loi quittent le code des règles pour les
+     versions. » Le nombre des constantes classées ``droit`` ne peut que
+     baisser, et celui des constantes dont la fiche reste à désigner aussi."""
+-    constantes, sans_date, _ = _liste()
+-    droit = [entree for entree in {**constantes, **sans_date}.values() if entree["classe"] == "droit"]
+-    _baisse_seulement(len(droit), CONSTANTES_A_MIGRER, "constantes du droit dans le moteur")
+-    _baisse_seulement(sum(1 for entree in droit if not entree["fiches"]), CONSTANTES_SANS_FICHE,
++    _baisse_seulement(COMPTES["CONSTANTES_A_MIGRER"](), CONSTANTES_A_MIGRER,
++                      "constantes du droit dans le moteur")
++    _baisse_seulement(COMPTES["CONSTANTES_SANS_FICHE"](), CONSTANTES_SANS_FICHE,
+                       "constantes du droit sans fiche désignée")
+diff --git a/tests/test_outillage.py b/tests/test_outillage.py
+index fb9345e7a..2b3238ee1 100644
+--- a/tests/test_outillage.py
++++ b/tests/test_outillage.py
+@@ -1144,6 +1144,10 @@ def test_l_ordre_suit_ce_que_chaque_etape_lit():
+     premier, milieu, dernier = regenerer.TEMPS
+     assert regenerer.INVENTAIRE in premier[0]
+     assert (regenerer.PAQUET, regenerer.ACCUEIL, regenerer.TEMOINS) in milieu
++    # Les cliquets s'abaissent après l'inventaire et avant les chiffres ancrés,
++    # qui peuvent les citer (geste 7 du diagnostic du 2 décembre 2026).
++    assert (regenerer.CLIQUETS,) in milieu
++    assert regenerer.CLIQUETS.script == "abaisser_cliquets.py"
+     assert dernier == ((regenerer.PAGES, regenerer.TABLEAU_DE_BORD, regenerer.PROSE,
+                         regenerer.CONSERVATION),)
+     assert regenerer.etapes(regenerer.TEMPS_PROSE) == [

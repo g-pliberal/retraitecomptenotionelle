@@ -1,0 +1,536 @@
+diff --git a/README.md b/README.md
+index 2e0c740..067e745 100644
+--- a/README.md
++++ b/README.md
+@@ -490,7 +490,7 @@ cadre entré à <!--chiffre:mesure(constante?de=construire_tableaux_md&nom=AGE_D
+ |---|---|---|---|---|
+ | 1920 | 1940-1982 | -90,4 % | -85,0 % | **+5,5 pt** |
+ | 1930 | 1950-1992 | -88,9 % | -87,1 % | +1,9 pt |
+-| 1945 | 1965-2007 | -84,5 % | -84,5 % | 0,0 pt |
++| 1945 | 1965-2007 | -84,6 % | -84,6 % | 0,0 pt |
+ | 1958 | 1978-2020 | -80,3 % | -80,8 % | **-0,5 pt** |
+ | 1990 | 2010-2052 | -78,0 % | -78,0 % | 0,0 pt |
+ <!-- generations:fin -->
+diff --git a/data/reference/legislation/journal_de_veille/2026-11-17-action-191-surcote-2004-2006.yaml b/data/reference/legislation/journal_de_veille/2026-11-17-action-191-surcote-2004-2006.yaml
+new file mode 100644
+index 0000000..918c8e9
+--- /dev/null
++++ b/data/reference/legislation/journal_de_veille/2026-11-17-action-191-surcote-2004-2006.yaml
+@@ -0,0 +1,19 @@
++date: "2026-11-17"
++session: "action 191 : la surcote des trimestres de 2004 à 2006, corrigée au texte"
++consulte: >-
++  Le décret n° 2006-1611 du 15 décembre 2006 au Journal officiel du 17
++  (JORFTEXT000000821803, articles 1er et 3), par l'index JORF du dépôt ; les
++  cinq rédactions de D. 351-1-4 et les trois de L. 351-1-2, par l'index LEGI ;
++  la circulaire Cnav n° 2007/5 du 16 janvier 2007 (points 1, 13 et 5) ; la
++  circulaire Cnav 2018-04 du 1er février 2018 (point 3).
++trouve: >-
++  Pour une pension prenant effet à compter du 1er janvier 2007, les
++  trimestres de surcote accomplis depuis le 1er janvier 2004 prennent 1 % à
++  partir du cinquième et 1,25 % après soixante-cinq ans ; le dépôt leur
++  gardait 0,75 % jusqu'à la fin de 2006. Corrigé dans le barème et les deux
++  moteurs ; la référence de reformes.yaml datait le décret du 19 décembre.
++  Détail : docs/feuille_de_route/191/2026-11-17-surcote-2004-2006.md.
++reste: >-
++  La priorité au taux de 1,25 % l'année du soixante-cinquième anniversaire
++  (circulaire 2007/5, point 112), que le moteur ne sert pas quand l'année est
++  incomplète.
+diff --git a/data/reference/legislation/reformes.yaml b/data/reference/legislation/reformes.yaml
+index d6301fb..cb6c0e8 100644
+--- a/data/reference/legislation/reformes.yaml
++++ b/data/reference/legislation/reformes.yaml
+@@ -1100,7 +1100,7 @@ reformes:
+ 
+   - code: surcote_2007
+     date: 2007-01-01
+-    texte: {reference: "décret n° 2006-1611 du 19 décembre 2006 (surcote : 1 % à compter du cinquième trimestre et 1,25 % après soixante-cinq ans, pour les trimestres accomplis à compter du 1er janvier 2007 — D. 351-1-4)", id: null}
++    texte: {reference: "décret n° 2006-1611 du 15 décembre 2006, JO du 17 (surcote : 1 % à compter du cinquième trimestre et 1,25 % après soixante-cinq ans, pour chaque trimestre accompli à compter du 1er janvier 2004, aux pensions prenant effet à compter du 1er janvier 2007 — D. 351-1-4)", id: JORFTEXT000000821803}
+     parametres: [surcote_par_trimestre]
+     regimes: [regime_general, msa_salaries, rsi, cavimac]
+     absorbee_par: [surcote_bareme]
+diff --git a/data/reference/legislation/surcote_baremes.csv b/data/reference/legislation/surcote_baremes.csv
+index e0c8df5..a976074 100644
+--- a/data/reference/legislation/surcote_baremes.csv
++++ b/data/reference/legislation/surcote_baremes.csv
+@@ -13,12 +13,16 @@
+ # barème.
+ #
+ # Régime général et régimes alignés (`regime_general`) :
+-#   2004-2006  0,75 % par trimestre (décret n° 2003-1306 du 26 décembre 2003)
+-#   2007-2008  0,75 % pour les quatre premiers trimestres, 1 % à compter du
++#   2004-2008  0,75 % par trimestre pour une pension prenant effet avant le
++#              1er janvier 2007 (décret n° 2004-156 du 16 février 2004) ;
++#              pour une pension prenant effet à compter de cette date,
++#              0,75 % pour les quatre premiers trimestres, 1 % à compter du
+ #              cinquième, 1,25 % pour les trimestres accomplis après le
+-#              soixante-cinquième anniversaire (décret n° 2006-1611 du
+-#              19 décembre 2006) — le RANG se compte depuis le premier
+-#              trimestre de surcote, ceux de 2004 à 2006 compris
++#              soixante-cinquième anniversaire, « pour chaque trimestre
++#              accompli à compter du 1er janvier 2004 » (décret n° 2006-1611
++#              du 15 décembre 2006, JO du 17, articles 1er et 3 ; circulaire
++#              Cnav 2007/5 du 16 janvier 2007, point 5 et exemple 3) — le RANG
++#              se compte depuis le premier trimestre de surcote
+ #   2009-      1,25 % pour tout trimestre accompli à compter du 1er janvier
+ #              2009 (loi n° 2008-1330 du 17 décembre 2008, décret n° 2008-1509)
+ # Fonction publique (`fonction_publique`, article L. 14 III du code des
+@@ -37,19 +41,22 @@
+ # dans la surcote à partir duquel la ligne vaut ; `apres_65_ans` vaut 1 quand
+ # la ligne ne s'applique qu'aux trimestres postérieurs au soixante-cinquième
+ # anniversaire ; `trimestres_maximum` plafonne le nombre de trimestres servis
+-# à ce barème. Quand plusieurs lignes valent pour un trimestre, la plus
++# à ce barème ; `effet_depuis`, quand il est rempli, est la date d'effet de la
++# pension (année décimale) à partir de laquelle la ligne vaut. Quand plusieurs lignes valent pour un trimestre, la plus
+ # favorable l'emporte — c'est l'ordre du texte : « en priorité » les 1,25 %
+ # de l'âge, dit la circulaire.
+ #
+ # Les trois exemples de la circulaire 2018-04 (point 3.2) rejouent ce barème
+ # dans `tests/temoins/exemples_officiels.yaml`.
+-bareme,debut,fin,rang_minimum,apres_65_ans,taux,trimestres_maximum,fiabilite
+-regime_general,2004,2006.917,1,0,0.0075,,haute
+-regime_general,2007,2008.917,1,0,0.0075,,haute
+-regime_general,2007,2008.917,5,0,0.0100,,haute
+-regime_general,2007,2008.917,1,1,0.0125,,haute
+-regime_general,2009,2100,1,0,0.0125,,haute
+-fonction_publique,2004,2008.917,1,0,0.0075,20,haute
+-fonction_publique,2009,2100,1,0,0.0125,,haute
+-cnbf,2004,2010.25,1,0,0.0075,,haute
+-cnbf,2010.5,2100,1,0,0.0125,,haute
++# L'exemple 3 de la circulaire 2007/5 le rejoue dans
++# `tests/test_surcote_2004_2006.py`.
++bareme,debut,fin,rang_minimum,apres_65_ans,taux,trimestres_maximum,effet_depuis,fiabilite
++regime_general,2004,2006.917,1,0,0.0075,,,haute
++regime_general,2007,2008.917,1,0,0.0075,,,haute
++regime_general,2004,2008.917,5,0,0.0100,,2007,haute
++regime_general,2004,2008.917,1,1,0.0125,,2007,haute
++regime_general,2009,2100,1,0,0.0125,,,haute
++fonction_publique,2004,2008.917,1,0,0.0075,20,,haute
++fonction_publique,2009,2100,1,0,0.0125,,,haute
++cnbf,2004,2010.25,1,0,0.0075,,,haute
++cnbf,2010.5,2100,1,0,0.0125,,,haute
+diff --git a/data/reference/regles/surcote_regime_general.yaml b/data/reference/regles/surcote_regime_general.yaml
+index 192aa53..10838b2 100644
+--- a/data/reference/regles/surcote_regime_general.yaml
++++ b/data/reference/regles/surcote_regime_general.yaml
+@@ -38,9 +38,10 @@ code:
+     surcote_bareme: regime_general
+     surcote_points: regime_general
+   moteur: >-
+-    `surcote_bareme: regime_general` : 0,75 % de 2004 à 2006 ; en 2007 et 2008, 0,75 %
+-    les quatre premiers trimestres puis 1 %, et 1,25 % après soixante-cinq ans ; 1,25
+-    % depuis 2009 (D. 351-1-4). `surcote_points: regime_general` : la règle de l'article
++    `surcote_bareme: regime_general` : pour une pension prenant effet avant 2007, 0,75 %
++    par trimestre ; à compter de 2007, pour les trimestres accomplis de 2004 à 2008,
++    0,75 % les quatre premiers puis 1 %, et 1,25 % après soixante-cinq ans (décret
++    n° 2006-1611, articles 1er et 3) ; 1,25 % depuis 2009 (D. 351-1-4). `surcote_points: regime_general` : la règle de l'article
+     L. 351-1-2, telle que la branche en annuités la sert — trimestres COTISÉS après l'âge
+     légal et au-delà de la durée requise, au taux `surcote_par_trimestre` ; c'est celle
+     de la CNAVPL (R. 643-8) et de la MSA des non-salariés (D. 732-42).
+@@ -54,7 +55,7 @@ code:
+     regimes/regime_general.yaml, regimes/rsi.yaml : surcote_par_trimestre,
+     duree_requise_trimestres, age_ouverture ; legislation/surcote_baremes.csv :
+     regime_general
+-  tests: [tests/test_simulateur.py, tests/test_oracle.py,
++  tests: [tests/test_simulateur.py, tests/test_oracle.py, tests/test_surcote_2004_2006.py,
+     tests/test_oracle_periodes_assimilees.py, tests/js/moteur.test.js,
+     tests/temoins/simulations.json]
+ referents:
+diff --git a/docs/feuille_de_route/191/2026-11-17-surcote-2004-2006.md b/docs/feuille_de_route/191/2026-11-17-surcote-2004-2006.md
+new file mode 100644
+index 0000000..d2a04d1
+--- /dev/null
++++ b/docs/feuille_de_route/191/2026-11-17-surcote-2004-2006.md
+@@ -0,0 +1,66 @@
++# La surcote des trimestres de 2004 à 2006, corrigée au texte
++
++Le 17 novembre 2026, sur l'accord du propriétaire, le scénario 1 sert à une
++pension prenant effet à compter du 1er janvier 2007 les taux du décret
++n° 2006-1611 pour ses trimestres de surcote accomplis de 2004 à 2006 : 1 % à
++partir du cinquième, 1,25 % après le soixante-cinquième anniversaire. Le
++dépôt leur gardait 0,75 % à tous. L'écart avait été relevé en éprouvant la
++note de décision 0009 (essai 3, « Relu le 16 novembre »).
++
++**Les sources, toutes officielles.**
++
++- Décret n° 2006-1611 du 15 décembre 2006, au Journal officiel du 17
++  (`JORFTEXT000000821803`, lu dans l'index JORF du dépôt). Article 1er : la
++  majoration « est égale, pour chaque trimestre accompli à compter du
++  1er janvier 2004, à : 1° 0,75 % du premier au quatrième trimestre ; 2° 1 %
++  au-delà du quatrième trimestre ; 3° ou, quel que soit son rang, 1,25 % pour
++  chaque trimestre accompli après le soixante-cinquième anniversaire ».
++  Article 3 : « applicables aux pensions prenant effet à compter du
++  1er janvier 2007 ». Aucune disposition transitoire ne réserve ces taux aux
++  trimestres de 2007.
++- D. 351-1-4 dans LEGI : les rédactions de 2009, 2011 et 2026 gardent la
++  même règle, bornée « avant le 1er janvier 2009 ».
++- Circulaire Cnav n° 2007/5 du 16 janvier 2007, point 5 : les nouveaux taux
++  « concernent chaque trimestre de surcote accompli à compter du
++  1er janvier 2004 ». Son exemple 3 (point 13) compte 4 × 0,75 % + 3 × 1 % +
++  3 × 1,25 % = 9,75 % pour un assuré de 65 ans en avril 2006, parti le
++  1er avril 2007 ; le barème d'avant en donnait 8 %.
++- Circulaire Cnav 2018-04, point 3.1 : son 3.1.1 vaut pour les pensions
++  prenant effet de 2004 à 2006, son 3.1.2 pour les « trimestres acquis entre
++  le 1er janvier 2004 et le 31 décembre 2008 pour les pensions prenant effet
++  à compter du 01/01/2007 ». Le dépôt la citait à l'appui de la lecture
++  inverse.
++
++**Ce qui change.** `legislation/surcote_baremes.csv` gagne une colonne,
++`effet_depuis` : la date d'effet de la pension à partir de laquelle une ligne
++vaut. Les lignes à 1 % et à 1,25 % du régime général commencent en 2004 et ne
++valent qu'à compter de 2007 ; la pension prenant effet avant 2007 garde 0,75 %
++partout. `SurcoteBaremes.coefficient` reçoit la date d'effet, dans le portage
++et dans son jumeau, et `coefficientSurcoteDatee` la lui passe. La référence de
++`reformes.yaml` (`surcote_2007`) prend sa date, le 15 et non le 19 décembre,
++son identifiant et sa portée. Le contrôle de l'IPP suit les clés des deux
++lignes déplacées : l'IPP les range déjà sous « après le 1er janvier 2004 ».
++
++**Les tests.** `tests/test_surcote_2004_2006.py` : l'exemple 3 de la
++circulaire 2007/5, la pension de 2006 qui reste à 0,75 %, et une liquidation
++d'avril 2007 dont le calcul est posé sur le texte (12,75 %). Les trois ont été
++vus rouges avant le code. `test_le_bareme_2007_de_la_surcote_majore_au_dela_de_65_ans`
++lit désormais la ligne majorée par sa date d'effet.
++
++**Les résultats qui bougent.** Un témoin de simulation sur 934 :
++`progressive_160_trimestres_2005` (né en 1945, taux plein en 2005, départ à
++62 ans en 2007), dont le taux du régime général passe de 52,625 % à 53 %,
++trois trimestres de 2006 de rang cinq et plus passant de 0,75 % à 1 %. Sa
++pension du régime général gagne 0,71 %, sa pension totale 0,53 %, aux
++scénarios 1, 3 et 5. Aucune page du site ne change. Dans
++`docs/methodologie.md`, l'écart du scénario rétroactif de la génération 1945
++passe de -84,5 % à -84,6 %, son scénario 1 montant un peu. Bougent aussi deux
++entrées du témoin du droit, les carrières que l'exemple « trois taux » de la
++circulaire 2018-04 essaie avant de trouver la sienne, dont la réponse reste
++10,25 %, et les deux tirages au hasard de `valeurs.json`.
++
++**Ce qui reste.** L'année du soixante-cinquième anniversaire, la Cnav sert
++« en priorité » les trimestres cotisés au taux de 1,25 % (circulaire 2007/5,
++point 112) ; le moteur prend les trimestres de l'année dans l'ordre du
++calendrier, et sert donc moins de 1,25 % à une année incomplète. C'est
++pourquoi le test de l'exemple 3 le rejoue au barème, et non sur une carrière.
+diff --git a/docs/limites/parametres.md b/docs/limites/parametres.md
+index 579c76e..f116173 100644
+--- a/docs/limites/parametres.md
++++ b/docs/limites/parametres.md
+@@ -22,7 +22,7 @@ Ce qui suit est le recensement complet de ses paramètres et de leur état.
+ | Heures de SMIC pour valider un trimestre | <!--chiffre:cellule(data/reference/legislation/validation_trimestres.csv:heures?annee=1972)-->200<!--/--> depuis 1972, <!--chiffre:cellule(data/reference/legislation/validation_trimestres.csv:heures?annee=2014)-->150<!--/--> depuis 2014 | **certifiée** (R. 351-9) |
+ | Revalorisation des salaires portés au compte | <!--chiffre:distinctes(data/reference/legislation/revalorisation_salaires.csv:date_effet)-->10<!--/--> colonnes publiées, effets d'octobre 2017 à janvier 2026 | circulaires de la Cnav ; ailleurs, ancrage sur la plus proche |
+ | Âge légal par génération | table 1900-1975, <!--chiffre:minimum(data/reference/legislation/age_ouverture_requis.csv:age)-->60<!--/--> → <!--chiffre:maximum(data/reference/legislation/age_ouverture_requis.csv:age)-->64<!--/--> ans, suspension de 2026 comprise (<!--chiffre:cellule(data/reference/legislation/age_ouverture_requis.csv:age?generation=1965)-->62,75<!--/--> ans, soit neuf mois de plus que 62, de 1963 au premier trimestre 1965, un trimestre par génération ensuite, <!--chiffre:cellule(data/reference/legislation/age_ouverture_requis.csv:age?generation=1969)-->64<!--/--> ans dès 1969) | **certifié** (L. 161-17-2, qui porte la table depuis la loi de financement pour 2026, et D. 161-2-1-9 pour les générations qu'elle renvoie à sa rédaction antérieure), recontrôlé à chaque exécution sur l'index LEGI du dépôt, à jour des incréments quotidiens de la DILA |
+-| Surcote | barème daté trimestre par trimestre : <!--chiffre:cellule(data/reference/legislation/surcote_baremes.csv:taux*100?bareme=regime_general&debut=2004&rang_minimum=1)-->0,75<!--/--> % (2004-2006), <!--chiffre:cellule(data/reference/legislation/surcote_baremes.csv:taux*100?bareme=regime_general&debut=2007&rang_minimum=1&apres_65_ans=0)-->0,75<!--/--> % puis <!--chiffre:cellule(data/reference/legislation/surcote_baremes.csv:taux*100?bareme=regime_general&debut=2007&rang_minimum=5)-->1<!--/--> % à compter du cinquième et <!--chiffre:cellule(data/reference/legislation/surcote_baremes.csv:taux*100?bareme=regime_general&debut=2007&apres_65_ans=1)-->1,25<!--/--> % après <!--chiffre:tenu(test_le_bareme_2007_de_la_surcote_majore_au_dela_de_65_ans)-->65<!--/--> ans (2007-2008), <!--chiffre:cellule(data/reference/legislation/surcote_baremes.csv:taux*100?bareme=regime_general&debut=2009)-->1,25<!--/--> % (depuis 2009) ; fonction publique <!--chiffre:cellule(data/reference/legislation/surcote_baremes.csv:taux*100?bareme=fonction_publique&debut=2004)-->0,75<!--/--> % plafonné à <!--chiffre:cellule(data/reference/legislation/surcote_baremes.csv:trimestres_maximum?bareme=fonction_publique&debut=2004)-->20<!--/--> trimestres puis <!--chiffre:cellule(data/reference/legislation/surcote_baremes.csv:taux*100?bareme=fonction_publique&debut=2009)-->1,25<!--/--> % ; période de référence au trimestre civil | transcrit de D. 351-1-4 et de L. 14 III, rejoué contre les trois exemples de la circulaire Cnav 2018-04 et deux fiches de service-public |
++| Surcote | barème daté trimestre par trimestre : <!--chiffre:cellule(data/reference/legislation/surcote_baremes.csv:taux*100?bareme=regime_general&debut=2004&rang_minimum=1&apres_65_ans=0)-->0,75<!--/--> % (pension prenant effet avant 2007) ; pour une pension prenant effet à compter de 2007, aux trimestres de 2004 à 2008, <!--chiffre:cellule(data/reference/legislation/surcote_baremes.csv:taux*100?bareme=regime_general&debut=2007&rang_minimum=1&apres_65_ans=0)-->0,75<!--/--> % puis <!--chiffre:cellule(data/reference/legislation/surcote_baremes.csv:taux*100?bareme=regime_general&debut=2004&rang_minimum=5)-->1<!--/--> % à compter du cinquième et <!--chiffre:cellule(data/reference/legislation/surcote_baremes.csv:taux*100?bareme=regime_general&debut=2004&apres_65_ans=1)-->1,25<!--/--> % après <!--chiffre:tenu(test_le_bareme_2007_de_la_surcote_majore_au_dela_de_65_ans)-->65<!--/--> ans (décret n° 2006-1611), <!--chiffre:cellule(data/reference/legislation/surcote_baremes.csv:taux*100?bareme=regime_general&debut=2009)-->1,25<!--/--> % (depuis 2009) ; fonction publique <!--chiffre:cellule(data/reference/legislation/surcote_baremes.csv:taux*100?bareme=fonction_publique&debut=2004)-->0,75<!--/--> % plafonné à <!--chiffre:cellule(data/reference/legislation/surcote_baremes.csv:trimestres_maximum?bareme=fonction_publique&debut=2004)-->20<!--/--> trimestres puis <!--chiffre:cellule(data/reference/legislation/surcote_baremes.csv:taux*100?bareme=fonction_publique&debut=2009)-->1,25<!--/--> % ; période de référence au trimestre civil | transcrit de D. 351-1-4 et de L. 14 III, rejoué contre les trois exemples de la circulaire Cnav 2018-04, l'exemple 3 de la circulaire 2007/5 et deux fiches de service-public |
+ | Salaire annuel moyen des parents | 24 meilleures années pour un enfant, 23 pour deux et plus, pensions dès septembre 2026 | transcrit de R. 173-3-2 (décret n° 2026-699), non recontrôlé |
+ | Âge d'annulation de la décote par génération | table 1930-1955, <!--chiffre:minimum(data/reference/legislation/age_annulation_decote.csv:age)-->65<!--/--> → <!--chiffre:maximum(data/reference/legislation/age_annulation_decote.csv:age)-->67<!--/--> ans | calculée depuis l'âge d'ouverture certifié, selon la règle de `L. 351-8` ; recontrôlée à chaque exécution |
+ | Coefficient de minoration par génération | table 1900-1975, <!--chiffre:maximum(data/reference/legislation/coefficient_minoration.csv:coefficient*100)-->2,5<!--/--> → <!--chiffre:minimum(data/reference/legislation/coefficient_minoration.csv:coefficient*100)-->1,25<!--/--> % | **certifié** (R. 351-27 II), recoupé à la DREES |
+diff --git a/docs/methodologie.md b/docs/methodologie.md
+index db34203..0c2d9f3 100644
+--- a/docs/methodologie.md
++++ b/docs/methodologie.md
+@@ -170,7 +170,7 @@ correction : les cotisations se concentrent sur les dernières années d'une
+ carrière, où les deux règles coïncident. La ligne de référence du scénario
+ rétroactif passe de <!--chiffre:mesure(ecart?scenario=2&generation=1920&indexation=prix)-->-90,4<!--/--> % à <!--chiffre:mesure(ecart?scenario=2&generation=1920&indexation=revalorisation_portee_au_compte)-->-85,0<!--/--> % pour la génération 1920, de
+ <!--chiffre:mesure(ecart?scenario=2&generation=1930&indexation=prix)-->-88,9<!--/--> % à <!--chiffre:mesure(ecart?scenario=2&generation=1930&indexation=revalorisation_portee_au_compte)-->-87,1<!--/--> % pour 1930, ne bouge pas pour 1945
+-(<!--chiffre:mesure(ecart?scenario=2&generation=1945&indexation=prix)-->-84,5<!--/--> % contre <!--chiffre:mesure(ecart?scenario=2&generation=1945&indexation=revalorisation_portee_au_compte)-->-84,5<!--/--> %), et l'écart s'inverse pour
++(<!--chiffre:mesure(ecart?scenario=2&generation=1945&indexation=prix)-->-84,6<!--/--> % contre <!--chiffre:mesure(ecart?scenario=2&generation=1945&indexation=revalorisation_portee_au_compte)-->-84,6<!--/--> %), et l'écart s'inverse pour
+ les carrières entièrement postérieures à 1987 (<!--chiffre:mesure(ecart?scenario=2&generation=1958&indexation=prix)-->-80,3<!--/--> % à <!--chiffre:mesure(ecart?scenario=2&generation=1958&indexation=revalorisation_portee_au_compte)-->-80,8<!--/--> % pour
+ 1958) : depuis 1990, les arrêtés revalorisent un peu moins vite que les prix
+ (×<!--chiffre:mesure(cumul_indexation?regle=revalorisation_portee_au_compte&de=1990&a=2025)-->1,69<!--/--> contre ×<!--chiffre:mesure(cumul_indexation?regle=prix&de=1990&a=2025)-->1,79<!--/-->), l'indexation légale étant assise sur l'inflation de l'année
+diff --git a/moteur/js/droit/liquider.js b/moteur/js/droit/liquider.js
+index 3922c74..4fd8166 100644
+--- a/moteur/js/droit/liquider.js
++++ b/moteur/js/droit/liquider.js
+@@ -3591,7 +3591,7 @@ export function coefficientSurcoteDatee(moteur, periode, carriere, trimestres, r
+   if (!moteur.surcoteBaremes.connait(periode.surcote_bareme ?? "")) {
+     return [1.0 + (periode.surcote_par_trimestre ?? 0.0) * dates.length, null];
+   }
+-  return moteur.surcoteBaremes.coefficient(periode.surcote_bareme, dates);
++  return moteur.surcoteBaremes.coefficient(periode.surcote_bareme, dates, fin);
+ }
+ 
+ export function surcotePoints(moteur, periode, carriere, trimestres, requis, ageLiquidation,
+diff --git a/moteur/js/regimes.js b/moteur/js/regimes.js
+index 813b8c1..fb4c926 100644
+--- a/moteur/js/regimes.js
++++ b/moteur/js/regimes.js
+@@ -2246,7 +2246,8 @@ CarriereLongue.FICHE_DES_REPUTES = "carriere_longue_reputes_cotises_autres";
+  */
+ export class SurcoteBaremes {
+   constructor(paquet) {
+-    // [barème, début, fin, rang minimum, après 65 ans, taux, plafond, fiabilité]
++    // [barème, début, fin, rang minimum, après 65 ans, taux, plafond, fiabilité,
++    //  date d'effet depuis laquelle la ligne vaut]
+     this._lignes = paquet.surcote_baremes ?? [];
+   }
+ 
+@@ -2260,9 +2261,13 @@ export class SurcoteBaremes {
+    * @param {Array<[DateMois, boolean]>} trimestres premier mois de chaque
+    *   trimestre civil de surcote, dans l'ordre, et s'il suit le
+    *   soixante-cinquième anniversaire.
++   * @param {DateMois|null} effet date d'effet de la pension : une ligne qui
++   *   porte une date d'effet ne vaut que pour une pension prenant effet depuis
++   *   (décret n° 2006-1611, article 3).
+    * @returns {[number, number|null]} coefficient et fiabilité.
+    */
+-  coefficient(bareme, trimestres) {
++  coefficient(bareme, trimestres, effet = null) {
++    const au = effet === null || effet === undefined ? null : effet.annee + (effet.mois - 1) / 12.0;
+     const servis = new Map();
+     let total = 0.0;
+     let fiabilite = null;
+@@ -2271,10 +2276,13 @@ export class SurcoteBaremes {
+       const valeur = date.annee + (date.mois - 1) / 12.0;
+       let meilleure = null;
+       this._lignes.forEach((ligne, numero) => {
+-        const [code, debut, fin, rangMinimum, condition65, taux, maximum, fiab] = ligne;
++        const [code, debut, fin, rangMinimum, condition65, taux, maximum, fiab, depuis] = ligne;
+         if (code !== bareme || !(debut - 1e-9 <= valeur && valeur <= fin + 1e-9)) {
+           return;
+         }
++        if (depuis !== null && depuis !== undefined && (au === null || au < depuis - 1e-9)) {
++          return;
++        }
+         if (rang < rangMinimum || (condition65 && !apres65)) {
+           return;
+         }
+diff --git a/scripts/construire_donnees.py b/scripts/construire_donnees.py
+index fb163ad..c4435e4 100644
+--- a/scripts/construire_donnees.py
++++ b/scripts/construire_donnees.py
+@@ -2105,8 +2105,8 @@ def _surcote_baremes() -> list:
+     from retraite_notionnelle.donnees.tables_du_droit import SurcoteBaremes
+ 
+     return [
+-        [bareme, debut, fin, rang, int(apres_65), taux, maximum, int(fiabilite)]
+-        for bareme, debut, fin, rang, apres_65, taux, maximum, fiabilite
++        [bareme, debut, fin, rang, int(apres_65), taux, maximum, int(fiabilite), effet_depuis]
++        for bareme, debut, fin, rang, apres_65, taux, maximum, fiabilite, effet_depuis
+         in SurcoteBaremes(DONNEES)._lignes
+     ]
+ 
+diff --git a/scripts/verifier_donnees.py b/scripts/verifier_donnees.py
+index d0d6c9c..83b0d84 100644
+--- a/scripts/verifier_donnees.py
++++ b/scripts/verifier_donnees.py
+@@ -12809,9 +12809,9 @@ _SURCOTE_IPP = {
+                                            "2004-01-01"),
+     ("regime_general", "2007", "1", "0"): ("apres_01_01_2004/moins_de_4_trimestres",
+                                            "2007-01-01"),
+-    ("regime_general", "2007", "5", "0"): ("apres_01_01_2004/plus_de_5_trimestres",
++    ("regime_general", "2004", "5", "0"): ("apres_01_01_2004/plus_de_5_trimestres",
+                                            "2007-01-01"),
+-    ("regime_general", "2007", "1", "1"): ("apres_01_01_2004/partir_65_ans", "2007-01-01"),
++    ("regime_general", "2004", "1", "1"): ("apres_01_01_2004/partir_65_ans", "2007-01-01"),
+     ("regime_general", "2009", "1", "0"): ("apres_01_01_2009", "2009-04-01"),
+     ("fonction_publique", "2004", "1", "0"): (None, "2004-01-01"),
+     ("fonction_publique", "2009", "1", "0"): (None, "2009-01-01"),
+diff --git a/src/retraite_notionnelle/donnees/tables_du_droit.py b/src/retraite_notionnelle/donnees/tables_du_droit.py
+index c376831..5b0c430 100644
+--- a/src/retraite_notionnelle/donnees/tables_du_droit.py
++++ b/src/retraite_notionnelle/donnees/tables_du_droit.py
+@@ -1627,10 +1627,12 @@ class SurcoteBaremes:
+     sociale, article L. 14 III du code des pensions.
+ 
+     Chaque trimestre de surcote garde le taux en vigueur à la date où il a été
+-    ACCOMPLI : 0,75 % de 2004 à 2006 ; en 2007 et 2008, 0,75 % pour les
+-    quatre premiers trimestres, 1 % à compter du cinquième et 1,25 % pour les
+-    trimestres postérieurs au soixante-cinquième anniversaire ; 1,25 % pour
+-    tout trimestre accompli depuis le 1er janvier 2009. La fonction publique
++    ACCOMPLI, et, de 2004 à 2008, à la date d'effet de la pension : 0,75 %
++    pour une pension prenant effet avant 2007 ; à compter de 2007 (décret
++    n° 2006-1611, articles 1er et 3), 0,75 % pour les quatre premiers
++    trimestres accomplis depuis 2004, 1 % à compter du cinquième et 1,25 %
++    pour les trimestres postérieurs au soixante-cinquième anniversaire ;
++    1,25 % pour tout trimestre accompli depuis le 1er janvier 2009. La fonction publique
+     servait 0,75 % dans la limite de vingt trimestres jusqu'en 2008. Le
+     modèle appliquait à tous les trimestres le taux de l'année du départ,
+     ce qui servait 1,25 % à des trimestres de 2005 et 0,75 % à un cinquième
+@@ -1640,7 +1642,7 @@ class SurcoteBaremes:
+ 
+     def __init__(self, racine: Path) -> None:
+         self._lignes: list[tuple[str, float, float, int, bool, float,
+-                                 int | None, Fiabilite]] = []
++                                 int | None, Fiabilite, float | None]] = []
+         chemin = racine / "reference" / "legislation" / "surcote_baremes.csv"
+         if not chemin.exists():
+             return
+@@ -1656,21 +1658,24 @@ class SurcoteBaremes:
+                     float(ligne["taux"]),
+                     int(ligne["trimestres_maximum"]) if ligne["trimestres_maximum"].strip() else None,
+                     Fiabilite.depuis_texte(ligne["fiabilite"]),
++                    float(ligne["effet_depuis"]) if ligne["effet_depuis"].strip() else None,
+                 ))
+ 
+     def connait(self, bareme: str) -> bool:
+         return any(ligne[0] == bareme for ligne in self._lignes)
+ 
+-    def coefficient(self, bareme: str,
+-                    trimestres: list[tuple[DateMois, bool]]) -> tuple[float, Fiabilite | None]:
++    def coefficient(self, bareme: str, trimestres: list[tuple[DateMois, bool]],
++                    effet: DateMois | None = None) -> tuple[float, Fiabilite | None]:
+         """Coefficient de majoration pour ces trimestres de surcote, datés.
+ 
+         ``trimestres`` donne, dans l'ordre chronologique, le premier mois de
+         chaque trimestre civil de surcote et s'il est postérieur au
+         soixante-cinquième anniversaire. Pour chaque trimestre, la ligne la
+         plus favorable qui lui convient l'emporte, sous le plafond de
+-        trimestres qu'elle porte le cas échéant.
++        trimestres qu'elle porte le cas échéant. Une ligne qui porte une date
++        d'effet ne vaut que pour une pension ``effet`` prenant effet depuis.
+         """
++        au = None if effet is None else effet.annee + (effet.mois - 1) / 12.0
+         servis: dict[int, int] = {}
+         total = 0.0
+         fiabilite: Fiabilite | None = None
+@@ -1678,9 +1683,11 @@ class SurcoteBaremes:
+             valeur = date.annee + (date.mois - 1) / 12.0
+             meilleure = None
+             for indice, (code, debut, fin, rang_minimum, condition_65, taux,
+-                         maximum, fiab) in enumerate(self._lignes):
++                         maximum, fiab, depuis) in enumerate(self._lignes):
+                 if code != bareme or not debut - 1e-9 <= valeur <= fin + 1e-9:
+                     continue
++                if depuis is not None and (au is None or au < depuis - 1e-9):
++                    continue
+                 if rang < rang_minimum or (condition_65 and not apres_65):
+                     continue
+                 if maximum is not None and servis.get(indice, 0) >= maximum:
+diff --git a/src/retraite_notionnelle/droit/liquider.py b/src/retraite_notionnelle/droit/liquider.py
+index 7b29702..6935474 100644
+--- a/src/retraite_notionnelle/droit/liquider.py
++++ b/src/retraite_notionnelle/droit/liquider.py
+@@ -4673,7 +4673,7 @@ def coefficient_surcote_datee(moteur, periode: PeriodeRegime, carriere: Carriere
+         return 1.0, None
+     if not moteur.surcote_baremes.connait(periode.surcote_bareme or ""):
+         return 1.0 + (periode.surcote_par_trimestre or 0.0) * len(dates), None
+-    return moteur.surcote_baremes.coefficient(periode.surcote_bareme, dates)
++    return moteur.surcote_baremes.coefficient(periode.surcote_bareme, dates, fin)
+ 
+ 
+ def surcote_points(moteur, periode: PeriodeRegime, carriere: Carriere,
+diff --git a/tests/contrats_de_la_facade.py b/tests/contrats_de_la_facade.py
+index d66c128..b313d2e 100644
+--- a/tests/contrats_de_la_facade.py
++++ b/tests/contrats_de_la_facade.py
+@@ -761,7 +761,7 @@ class _Table_services_ouvrant_pension:
+ 
+ class _Table_surcote_baremes:
+     """``SurcoteBaremes``."""
+-    def coefficient(self, bareme, trimestres) -> tuple[float, Fiabilite | None]: ...
++    def coefficient(self, bareme, trimestres, effet=None) -> tuple[float, Fiabilite | None]: ...
+     def connait(self, bareme) -> bool: ...
+ 
+ 
+diff --git a/tests/test_prose.py b/tests/test_prose.py
+index 470ed03..8456577 100644
+--- a/tests/test_prose.py
++++ b/tests/test_prose.py
+@@ -819,11 +819,11 @@ def test_les_sondes_de_csv_lisent_les_tables_de_droit():
+ 
+ def test_une_cellule_doit_etre_designee_sans_ambiguite():
+     """Deux lignes pour une cellule, c'est une désignation qui se croit
+-    précise : le barème de la surcote porte trois lignes pour 2007, et les
+-    confondre donnerait le taux d'une autre règle."""
++    précise : le barème de la surcote porte trois lignes qui partent de 2004,
++    et les confondre donnerait le taux d'une autre règle."""
+     surcote = "data/reference/legislation/surcote_baremes.csv:taux"
+     with pytest.raises(ValueError):
+-        verifier_prose.sonde_cellule(f"{surcote}?bareme=regime_general&debut=2007")
++        verifier_prose.sonde_cellule(f"{surcote}?bareme=regime_general&debut=2004")
+     with pytest.raises(ValueError):
+         verifier_prose.sonde_cellule(f"{surcote}?bareme=nexiste_pas")
+ 
+diff --git a/tests/test_simulateur.py b/tests/test_simulateur.py
+index 9c1016e..efe91b8 100644
+--- a/tests/test_simulateur.py
++++ b/tests/test_simulateur.py
+@@ -3448,7 +3448,8 @@ def test_le_bareme_2007_de_la_surcote_majore_au_dela_de_65_ans(simulateur):
+     with chemin.open(encoding="utf-8") as flux:
+         lignes = (ligne for ligne in flux if not ligne.lstrip().startswith("#"))
+         bareme = [l for l in csv.DictReader(lignes)
+-                  if l["bareme"] == "regime_general" and l["debut"] == "2007"]
++                  if l["bareme"] == "regime_general" and float(l["debut"]) <= 2007
++                  and float(l["fin"]) >= 2008.917]
+     majores = [l for l in bareme if l["apres_65_ans"] == "1"]
+     assert [l["taux"] for l in majores] == ["0.0125"], (
+         "le barème de 2007-2008 doit porter une ligne, et une seule, pour les "
+diff --git a/tests/test_surcote_2004_2006.py b/tests/test_surcote_2004_2006.py
+new file mode 100644
+index 0000000..8f4fc62
+--- /dev/null
++++ b/tests/test_surcote_2004_2006.py
+@@ -0,0 +1,76 @@
++"""La surcote des trimestres accomplis de 2004 à 2006, au régime général.
++
++Le décret n° 2006-1611 du 15 décembre 2006 (JO du 17, ``JORFTEXT000000821803``)
++réécrit l'article D. 351-1-4 du code de la sécurité sociale : la majoration
++« est égale, pour chaque trimestre accompli à compter du 1er janvier 2004, à :
++1° 0,75 % du premier au quatrième trimestre ; 2° 1 % au-delà du quatrième
++trimestre ; 3° ou, quel que soit son rang, 1,25 % pour chaque trimestre
++accompli après le soixante-cinquième anniversaire de l'assuré » ; son
++article 3 l'applique « aux pensions prenant effet à compter du 1er janvier
++2007 ». Les trimestres de 2004 à 2006 d'une pension de 2007 ou après prennent
++donc ces taux ; ceux d'une pension prenant effet avant 2007, 0,75 % chacun
++(circulaire Cnav 2018-04, point 3.1.1).
++"""
++
++from __future__ import annotations
++
++import pytest
++
++from facade import Simulateur, liquider, ouvrir
++from retraite_notionnelle.calendrier import DateMois
++
++
++@pytest.fixture(scope="module")
++def simulateur() -> Simulateur:
++    return Simulateur()
++
++
++def test_l_exemple_3_de_la_circulaire_cnav_2007_5(simulateur):
++    """Circulaire Cnav n° 2007/5 du 16 janvier 2007, point 13, exemple 3 :
++    65 ans en avril 2006, pension au 1er avril 2007, trois trimestres cotisés
++    en 2004, trois en 2005, trois en 2006, un en 2007 ; dix trimestres de
++    surcote, dont trois après le soixante-cinquième anniversaire (deux en
++    2006, un en 2007). « (4 x 0,75 %) + (3 x 1 %) + (3 x 1,25 %) = 0,0975 »."""
++    trimestres = [(DateMois(annee, mois), False)
++                  for annee in (2004, 2005) for mois in (1, 4, 7)]
++    trimestres += [(DateMois(2006, 1), False), (DateMois(2006, 7), True),
++                   (DateMois(2006, 10), True), (DateMois(2007, 1), True)]
++    coefficient, _ = simulateur.scenario_actuel.surcote_baremes.coefficient(
++        "regime_general", trimestres, DateMois(2007, 4))
++    assert coefficient == pytest.approx(1.0975)
++
++
++def test_une_pension_prenant_effet_avant_2007_garde_0_75_pour_cent(simulateur):
++    """Circulaire Cnav 2018-04, point 3.1.1 : les trimestres acquis du
++    1er janvier 2004 au 30 septembre 2006, pour les pensions prenant effet du
++    1er avril 2004 au 31 décembre 2006, valent 0,75 % chacun, quel que soit
++    leur rang et l'âge (D. 351-1-4 dans sa rédaction de 2004). Huit
++    trimestres, dont deux après 65 ans, pension au 1er janvier 2006 : 6 %."""
++    trimestres = [(DateMois(annee, mois), annee == 2005 and mois >= 7)
++                  for annee in (2004, 2005) for mois in (1, 4, 7, 10)]
++    coefficient, _ = simulateur.scenario_actuel.surcote_baremes.coefficient(
++        "regime_general", trimestres, DateMois(2006, 1))
++    assert coefficient == pytest.approx(1.06)
++
++
++def test_la_liquidation_de_2007_date_la_surcote_de_2004_a_2006(simulateur):
++    """Né en avril 1941, salarié à temps plein depuis ses dix-huit ans, le
++    taux plein acquis bien avant 2004, il part le 1er avril 2007 : treize
++    trimestres de surcote, du 1er janvier 2004 au 31 mars 2007. Soixante-cinq
++    ans au deuxième trimestre 2006 : les trimestres de juillet et d'octobre
++    2006 et de janvier 2007 prennent 1,25 % ; des dix autres, les quatre
++    premiers 0,75 %, les six suivants 1 %. Calcul posé sur D. 351-1-4 dans
++    sa rédaction du décret n° 2006-1611 : 3 + 6 + 3,75 = 12,75 %."""
++    carriere = simulateur.carriere_simple(
++        annee_naissance=1941, mois_naissance=4, sexe="H",
++        affiliation="salarie_prive_non_cadre", age_debut=18,
++        age_liquidation=65 + 11 / 12)
++    assert carriere.date_liquidation == DateMois(2007, 4)
++    actuel = simulateur.scenario_actuel
++    periode = simulateur.catalogue["regime_general"].periode(2007)
++    requis, _ = ouvrir.duree_requise(actuel, periode, carriere)
++    total = simulateur.scenario_actuel.calculer(carriere).trimestres_valides
++    coefficient, _ = liquider.coefficient_surcote_datee(
++        actuel, periode, carriere, total, requis, total - requis,
++        ouvrir.age_surcote(actuel, periode, carriere))
++    assert coefficient == pytest.approx(1.1275)

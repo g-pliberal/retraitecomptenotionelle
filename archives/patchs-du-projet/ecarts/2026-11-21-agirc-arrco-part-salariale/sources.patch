@@ -1,0 +1,343 @@
+diff --git a/README.md b/README.md
+index 22c4698c..ed3b6f2b 100644
+--- a/README.md
++++ b/README.md
+@@ -396,7 +396,7 @@ print(simulateur.simuler(carriere).tableau())
+ | Fusion des régimes au cas le plus défavorable | Âge <!--chiffre:mesure(fusion?champ=age_ouverture)-->65<!--/-->/<!--chiffre:mesure(fusion?champ=age_taux_plein)-->67<!--/-->, <!--chiffre:mesure(fusion?champ=duree_requise_trimestres)-->172<!--/--> trimestres, carrière entière, assiette déplafonnée, zéro avantage |
+ | Droits acquis respectés à la bascule | Conversion à l'âge de référence par défaut — le seul endroit où l'âge de départ pèse sur les droits d'avant la bascule, donc ce qui empêche de gagner à partir tôt. La référence étant désormais <!--chiffre:mesure(parametre?nom=age_reference_fixe)-->65<!--/--> ans, un départ à cet âge ne perd plus rien et seul un départ plus précoce paie ; l'âge de départ effectif reste offert en variante, et la cascade de calcul est affichée |
+ | Statuts comparables au même étalon | Les fiches publiques ne portent que la retenue de l'agent ; elle est alignée sur l'effort contributif total du privé, sans quoi on compare un demi-effort à un effort entier |
+-| Part salariale et part patronale distinguées, pour tous | `part_salariale` dans chaque fiche de salariés — <!--chiffre:valeur(data/reference/regimes/regime_general.yaml:periodes.debut=2023.part_salariale*100)-->44,66<!--/--> % au régime général depuis 2023, <!--chiffre:partout(data/reference/regimes/agirc_arrco.yaml:periodes.*.part_salariale*100)-->40<!--/--> % à l'Agirc-Arrco —, et `sans_employeur` sur les statuts qui cotisent seuls |
++| Part salariale et part patronale distinguées, pour tous | `part_salariale` dans chaque fiche de salariés — <!--chiffre:valeur(data/reference/regimes/regime_general.yaml:periodes.debut=2023.part_salariale*100)-->44,66<!--/--> % au régime général depuis 2023, <!--chiffre:valeur(data/reference/regimes/agirc_arrco.yaml:periodes.debut=2024;assiette=tranche_1.part_salariale*100)-->40<!--/--> % à l'Agirc-Arrco, au centième de point près —, et `sans_employeur` sur les statuts qui cotisent seuls |
+ | Part employeur du public, quand elle est publiée | <!--chiffre:distinctes(data/reference/legislation/contribution_employeur_public.csv:regime)-->9<!--/--> régimes : taux implicite de l'État 1995-2005, taux appelé par le CAS « Pensions » 2006-2026, CNRACL depuis 1948, SNCF 1992-2018, RATP 2007-2025, IEG 2005-2020, mines depuis 1984, Opéra de Paris et Comédie-Française depuis 1992, FSPOEIE depuis 1983 — portés au compte par les scénarios 4 et 5, celui de l'État pour la seule part que la Cour des comptes rattache à la retraite, et le modèle dit sur combien d'années il a dû s'en passer |
+ | Capitalisation hors comparaison | Le RAFP et les assurances sociales de 1930 sont PROVISIONNÉS : leur rente sort d'un placement, non de la cotisation des actifs. Une réforme de la répartition ne les atteint pas — ils sont donc retirés des **six** totaux et servis à l'identique, à leur propre barème, affichés à côté |
+ | Le mois, là où le droit le date | Date de liquidation, année d'entrée et année de départ portées au compte au prorata de leurs mois, trimestres bornés aux trimestres civils écoulés, diviseur lu à l'âge exact, circulaire de revalorisation en vigueur à la date, générations que la loi coupe au 1<sup>er</sup> juillet 1951 et au 1<sup>er</sup> septembre 1961. Le pas du moteur reste l'année, parce que les séries le sont — voir [« Le mois, là où le droit le date »](docs/archives/limites.md#le-mois-là-où-le-droit-le-date) |
+@@ -627,8 +627,8 @@ privé — qui rendait les statuts comparables au prix d'un chiffre inventé. De
+ séries l'en dispensent :
+ 
+ - **`part_salariale`** dans les fiches : la fraction du taux que l'assuré
+-  supporte. <!--chiffre:valeur(data/reference/regimes/regime_general.yaml:periodes.debut=2023.part_salariale*100)-->44,66<!--/--> % au régime général depuis 2023, <!--chiffre:partout(data/reference/regimes/agirc_arrco.yaml:periodes.*.part_salariale*100)-->40<!--/--> % à l'Agirc-Arrco par la
+-  règle 40-60 de l'ANI du 17 novembre 2017, <!--chiffre:illustration()-->100<!--/--> % pour un non-salarié qui paie tout.
++  supporte. <!--chiffre:valeur(data/reference/regimes/regime_general.yaml:periodes.debut=2023.part_salariale*100)-->44,66<!--/--> % au régime général depuis 2023, <!--chiffre:valeur(data/reference/regimes/agirc_arrco.yaml:periodes.debut=2024;assiette=tranche_1.part_salariale*100)-->40<!--/--> % à l'Agirc-Arrco par la
++  règle 40-60 de l'ANI du 17 novembre 2017, au centième de point près, <!--chiffre:illustration()-->100<!--/--> % pour un non-salarié qui paie tout.
+ - **La contribution employeur du public**, que le dépôt soutenait introuvable
+   avant 2006. C'était vrai de l'État, et faux du reste : la CNRACL est une
+   caisse depuis 1947 et publie son taux depuis 1948 ; l'État a un taux
+diff --git a/data/reference/legislation/journal_de_veille/2026-11-21-agirc-arrco-part-salariale.yaml b/data/reference/legislation/journal_de_veille/2026-11-21-agirc-arrco-part-salariale.yaml
+new file mode 100644
+index 00000000..1a952ae7
+--- /dev/null
++++ b/data/reference/legislation/journal_de_veille/2026-11-21-agirc-arrco-part-salariale.yaml
+@@ -0,0 +1,24 @@
++date: "2026-11-21"
++session: "la part salariale de l'Agirc-Arrco, au centième de point publié par le régime"
++consulte: >-
++  L'API publique de mon-entreprise (https://mon-entreprise.urssaf.fr/api/v1/evaluate), au
++  1er juillet 2026 : les lignes Agirc-Arrco de seize fiches de paie, cadres et non-cadres,
++  de 1 823,03 à 17 000 € brut, qui appliquent 3,15 % sur la tranche 1 et 8,64 % sur la
++  tranche 2 à la charge du salarié. La fiche du régime (data/reference/regimes/agirc_arrco.yaml)
++  et l'ANI du 17 novembre 2017 qu'elle cite, hors JORF, qui répartit la cotisation à 40 et 60 %.
++trouve: >-
++  La fiche prenait la part salariale à 40 % du taux appelé, soit 3,148 % et 8,636 %, quand le
++  régime arrondit la répartition au centième de point (3,15 % et 4,72 % ; 8,64 % et 12,95 %),
++  ce que toute fiche de paie applique. La ligne du salarié manquait de 0,05 € par mois à
++  2 500 € brut et de 0,24 € à 8 000 €. Corrigé pour les périodes de 2019 et de 2024, aux deux
++  tranches, et à l'Arrco des cultes (2019 et 2024), dont la circulaire de la CAVIMAC
++  n° 2026/03 met 4,01 % à la charge de l'assuré, 3,15 + 0,86. Les points ne bougent pas :
++  ils se comptent au taux de calcul. Le registre des référents (EDIFIS) et son test
++  déclaraient l'écart : ils le disent corrigé.
++reste: >-
++  La même approximation se retrouve dans d'autres fiches, sans être corrigée ici : Arrco de
++  1991 (40 % de 4,92 %), Ircantec, régime général et MSA (6,89997 % au lieu de 6,90 % depuis
++  2023), Mayotte, Saint-Pierre-et-Miquelon, Polynésie, CRPNPAC, Cavimac, Cavamac,
++  Wallis-et-Futuna, fonctionnaires du Pacifique, Agirc d'avant 2019. Chacune est à vérifier
++  contre son barème publié avant d'y toucher : pour certaines, la fraction peut être celle
++  du texte.
+diff --git a/data/reference/referents.yaml b/data/reference/referents.yaml
+index ef1ef238..c84c01ba 100644
+--- a/data/reference/referents.yaml
++++ b/data/reference/referents.yaml
+@@ -5792,12 +5792,14 @@ referents:
+       - quoi: >-
+           Il partage les cotisations de l'Agirc-Arrco comme la caisse les
+           publie, au centième : 3,15 et 4,72 % sur la tranche 1, 8,64 et
+-          12,95 % sur la tranche 2. Le dépôt en prend 40 et 60 % exacts
++          12,95 % sur la tranche 2. Le dépôt en prenait 40 et 60 % exacts
+           (`regimes/agirc_arrco.yaml`, `part_salariale: 0.40`), 3,148 et
+-          4,722 %, 8,636 et 12,954 % : le salarié retient 0,002 point de
++          4,722 %, 8,636 et 12,954 % : le salarié retenait 0,002 point de
+           trop peu sur la tranche 1 et 0,004 sur la tranche 2, et
+-          l'employeur verse autant de trop, 14,42 € par an à huit plafonds
+-          en 2026. Le total, les points et la pension n'en bougent pas.
++          l'employeur versait autant de trop, 14,42 € par an à huit plafonds
++          en 2026. Le total, les points et la pension n'en bougeaient pas.
++          Corrigé le 21 novembre 2026 : la fiche porte les parts au
++          centième (`tests/test_agirc_arrco_part_salariale.py`).
+         preuve: >-
+           feuille « Barème » au commit 95ef983, de 2019 à 2025 : 4,01 % =
+           3,15 + 0,86 et 9,72 % = 8,64 + 1,08 pour le salarié (2025, lignes
+diff --git a/data/reference/regimes/agirc_arrco.yaml b/data/reference/regimes/agirc_arrco.yaml
+index 97034640..b65cd345 100644
+--- a/data/reference/regimes/agirc_arrco.yaml
++++ b/data/reference/regimes/agirc_arrco.yaml
+@@ -49,7 +49,7 @@ periodes:
+     assiette: tranche_1
+     taux_cotisation_retraite: 0.0787
+     taux_calcul_points: 0.062   # accord du 17 novembre 2017 : 6,20 %, appelé à 127 %
+-    part_salariale: 0.40   # ANI du 17 novembre 2017, article 38
++    part_salariale: 0.4002541296060991   # 3,15 % sur 7,87 % : barème du régime, ANI du 17 novembre 2017
+     decote_par_trimestre: null
+     surcote_par_trimestre: null
+     avantages_non_contributifs: [majoration_enfants, reversion, coefficient_solidarite]
+@@ -96,7 +96,7 @@ periodes:
+     assiette: tranche_1
+     taux_cotisation_retraite: 0.0787
+     taux_calcul_points: 0.062   # accord du 17 novembre 2017 : 6,20 %, appelé à 127 %
+-    part_salariale: 0.40   # ANI du 17 novembre 2017, article 38
++    part_salariale: 0.4002541296060991   # 3,15 % sur 7,87 % : barème du régime, ANI du 17 novembre 2017
+     decote_par_trimestre: null
+     surcote_par_trimestre: null
+     avantages_non_contributifs: [majoration_enfants, reversion]
+@@ -127,7 +127,7 @@ periodes:
+     assiette: tranche_2
+     taux_cotisation_retraite: 0.2159
+     taux_calcul_points: 0.17    # 17 %, appelé à 127 %
+-    part_salariale: 0.40   # ANI du 17 novembre 2017, article 38
++    part_salariale: 0.4001852709587772   # 8,64 % sur 21,59 % : barème du régime, ANI du 17 novembre 2017
+     decote_par_trimestre: null
+     surcote_par_trimestre: null
+     avantages_non_contributifs: [majoration_enfants, reversion, coefficient_solidarite]
+@@ -155,7 +155,7 @@ periodes:
+     assiette: tranche_2
+     taux_cotisation_retraite: 0.2159
+     taux_calcul_points: 0.17    # 17 %, appelé à 127 %
+-    part_salariale: 0.40   # ANI du 17 novembre 2017, article 38
++    part_salariale: 0.4001852709587772   # 8,64 % sur 21,59 % : barème du régime, ANI du 17 novembre 2017
+     decote_par_trimestre: null
+     surcote_par_trimestre: null
+     avantages_non_contributifs: [majoration_enfants, reversion]
+diff --git a/data/reference/regimes/arrco_cultes.yaml b/data/reference/regimes/arrco_cultes.yaml
+index 1d059200..56852389 100644
+--- a/data/reference/regimes/arrco_cultes.yaml
++++ b/data/reference/regimes/arrco_cultes.yaml
+@@ -182,7 +182,7 @@ periodes:
+     assiette_forfaitaire: cultes_retraite_complementaire
+     smic_du_mois: true
+     taux_cotisation_retraite: 0.0787
+-    part_salariale: 0.40   # la collectivité paie les trois cinquièmes
++    part_salariale: 0.4002541296060991   # 3,15 % sur 7,87 % : la circulaire met 4,01 % à l'assuré, 3,15 + 0,86 de CEG
+     points_de: agirc_arrco
+     decote_par_trimestre: null
+     surcote_par_trimestre: null
+@@ -211,7 +211,7 @@ periodes:
+     assiette_forfaitaire: cultes_retraite_complementaire
+     smic_du_mois: true
+     taux_cotisation_retraite: 0.0787
+-    part_salariale: 0.40   # la collectivité paie les trois cinquièmes
++    part_salariale: 0.4002541296060991   # 3,15 % sur 7,87 % : la circulaire met 4,01 % à l'assuré, 3,15 + 0,86 de CEG
+     points_de: agirc_arrco
+     decote_par_trimestre: null
+     surcote_par_trimestre: null
+diff --git a/data/reference/regles/cultes_retraite_complementaire.yaml b/data/reference/regles/cultes_retraite_complementaire.yaml
+index 7e4a94e5..7a944f3a 100644
+--- a/data/reference/regles/cultes_retraite_complementaire.yaml
++++ b/data/reference/regles/cultes_retraite_complementaire.yaml
+@@ -192,7 +192,7 @@ versions:
+       assiette_repere_smic: 1820
+       smic_du_mois: true
+       taux_cotisation_retraite: agirc_arrco
+-      part_salariale: 0.4
++      part_salariale: 0.4002541296060991   # 3,15 % sur 7,87 %, au centième publié par la caisse
+       points_de: agirc_arrco
+       contribution_ceg: 0.0215
+     droit: >-
+diff --git a/tests/test_agirc_arrco_part_salariale.py b/tests/test_agirc_arrco_part_salariale.py
+new file mode 100644
+index 00000000..fcdb8bee
+--- /dev/null
++++ b/tests/test_agirc_arrco_part_salariale.py
+@@ -0,0 +1,82 @@
++"""La part salariale de l'Agirc-Arrco est celle que le régime publie.
++
++Depuis 2019, l'Agirc-Arrco appelle 7,87 % sur la tranche 1 et 21,59 % sur la
++tranche 2, que le salarié paie à 3,15 % et à 8,64 %, l'employeur à 4,72 % et à
++12,95 % : la répartition à 40 et 60 % de l'ANI du 17 novembre 2017, arrondie
++par le régime au centième de point, comme le publient l'Agirc-Arrco et le
++simulateur de l'Urssaf, et comme la fiche de paie l'applique. Une part
++salariale de 40 % du taux appelé donnait 3,148 % et 8,636 % : cinq centimes de
++moins par mois à 2 500 €, vingt-quatre à 8 000 €. Les montants attendus sont ceux de l'API de mon-entreprise (Urssaf)
++au 1er juillet 2026, posés à la main : 2 500 × 3,15 % = 78,75 € ;
++4 005 × 3,15 % + 3 995 × 8,64 % = 471,3255 €, le plafond mensuel étant de
++4 005 €.
++"""
++
++from __future__ import annotations
++
++import pytest
++import yaml
++
++from retraite_notionnelle import Parametres
++from retraite_notionnelle.donnees.macro import DonneesMacro
++from retraite_notionnelle.donnees.regimes import CatalogueRegimes
++from retraite_notionnelle.remuneration import (
++    ConstructeurFiche,
++    bloc_droit_en_vigueur,
++    charger_prelevements,
++    smic_annuel,
++)
++
++from facade import Simulateur
++
++PARAMETRES = Parametres()
++ANNEE = 2026
++
++
++@pytest.fixture(scope="module")
++def pieces():
++    macro = DonneesMacro(PARAMETRES.racine_donnees, PARAMETRES.scenario_projection)
++    return {
++        "catalogue": CatalogueRegimes(PARAMETRES.racine_donnees),
++        "affiliations": Simulateur(PARAMETRES).affiliations,
++        "bareme": charger_prelevements(PARAMETRES.racine_donnees).profil("salarie_prive"),
++        "plafond": macro.plafond_securite_sociale(ANNEE),
++        "smic": smic_annuel(macro, ANNEE),
++    }
++
++
++@pytest.mark.parametrize("statut, brut_mensuel, attendu", [
++    ("salarie_prive_non_cadre", 2500, 78.75),
++    ("salarie_prive_cadre", 2500, 78.75),
++    ("salarie_prive_non_cadre", 8000, 471.3255),
++    ("salarie_prive_cadre", 8000, 471.3255),
++])
++def test_la_ligne_agirc_arrco_du_salarie_est_celle_du_bareme_publie(
++        pieces, statut, brut_mensuel, attendu):
++    bloc = bloc_droit_en_vigueur(
++        pieces["catalogue"], pieces["affiliations"], statut, ANNEE)
++    fiche = ConstructeurFiche(pieces["bareme"]).fiche(
++        ANNEE, brut_mensuel * 12, pieces["plafond"], pieces["smic"], bloc)
++    ligne = next(l for l in fiche.lignes if l.code == "agirc_arrco")
++    assert ligne.salarie / 12 == pytest.approx(attendu, abs=1e-6)
++
++
++@pytest.mark.parametrize("annee", [2019, 2024])
++@pytest.mark.parametrize("regime, assiette, salarie", [
++    ("agirc_arrco", "tranche_1", 0.0315),
++    ("agirc_arrco", "tranche_2", 0.0864),
++    # La CAVIMAC, qui recouvre pour les cultes, met 4,01 % à la charge de
++    # l'assuré sur son taux de base de 10,02 % (circulaire n° 2026/03 du
++    # 27 mai 2026) : 3,15 % d'Agirc-Arrco et 0,86 % de contribution d'équilibre.
++    ("arrco_cultes", "tranche_1", 0.0315),
++])
++def test_le_taux_salarial_de_chaque_tranche_est_celui_que_le_regime_publie(
++        annee, regime, assiette, salarie):
++    fiche = yaml.safe_load((PARAMETRES.racine_donnees / "reference" / "regimes"
++                             / f"{regime}.yaml").read_text(encoding="utf-8"))
++    periodes = [p for p in fiche["periodes"]
++                if p["assiette"] == assiette and p["debut"] == annee]
++    assert len(periodes) == 1
++    periode = periodes[0]
++    assert periode["taux_cotisation_retraite"] * periode["part_salariale"] == pytest.approx(
++        salarie, abs=1e-12)
+diff --git a/tests/test_lodeom.py b/tests/test_lodeom.py
+index 7e18e4a9..97dbf2f6 100644
+--- a/tests/test_lodeom.py
++++ b/tests/test_lodeom.py
+@@ -23,11 +23,10 @@ connexion de la session. L'arrondi du coefficient à quatre décimales est celui
+ du BOSS (fiche Sage) et du simulateur de l'Urssaf ; D. 752-7 ne le dit pas.
+ 
+ Le modèle refait T des fiches de régime, comme le coefficient maximal de la
+-réduction générale (``test_remuneration.py``) : 0,32412 et non 0,3241, la part
+-patronale de l'Agirc-Arrco y valant 60 % de 7,87 %, 4,722 %, quand le BOSS
+-compte 4,72 %. Ce qui suit T se compare donc à un dix-millième près ; les
+-coefficients arrondis sont pris loin d'un demi dix-millième, où l'écart ne
+-change pas l'arrondi.
++réduction générale (``test_remuneration.py``), la part patronale de
++l'Agirc-Arrco y valant 4,72 %, comme au BOSS. Ce qui suit T se compare à un
++dix-millième près ; les coefficients arrondis sont pris loin d'un demi
++dix-millième, où l'écart ne change pas l'arrondi.
+ """
+ 
+ from __future__ import annotations
+diff --git a/tests/test_referents.py b/tests/test_referents.py
+index db2b49ae..d30bffb3 100644
+--- a/tests/test_referents.py
++++ b/tests/test_referents.py
+@@ -953,9 +953,9 @@ def test_le_droit_au_31_aout_2023_garde_les_trimestres_d_enfant_reputes_cotises(
+ # `calculVect_PrelevementsSociaux_salaires` (`R/2b calc_PrelevementsSociaux.R`) sur
+ # `data/baremes.RData`, de 2019, le bas de son curseur, à 2026. Sa retraite
+ # complémentaire est celle du dépôt — l'Arrco et l'AGFF jusqu'en 2018, les tranches
+-# 1 et 2, la CEG et la CET depuis —, à deux choses près : il partage les cotisations
+-# comme la caisse, au centième, quand le dépôt prend 40 et 60 % exacts (le point
+-# coupé de sa ligne du registre) ; et ses erreurs, que sa ligne déclare.
++# 1 et 2, la CEG et la CET depuis —, parts au centième comprises (le dépôt prenait
++# 40 et 60 % exacts jusqu'au 21 novembre 2026, le point coupé de sa ligne du
++# registre), à ses erreurs près, que sa ligne déclare.
+ 
+ #: Ses taux de retraite complémentaire, en % : le salarié, puis l'employeur, sous
+ #: le plafond, au-dessus — jusqu'à trois plafonds avant 2019, huit depuis —, et la
+@@ -1021,9 +1021,9 @@ def _agirc_arrco_au_depot(simulateur, annee: int, brut: float) -> tuple[float, f
+ 
+ def _ce_qui_l_ecarte_du_depot(version: str, annee: int, brut: float,
+                               plafond: float) -> tuple[float, float]:
+-    """Son écart au dépôt, posé à la main, salarié puis employeur. Depuis 2019, le
+-    partage de la caisse, 3,15 et 8,64 % au salarié, contre 40 % exacts de 7,87 et
+-    de 21,59 % (accord du 17 novembre 2017, articles 36 et 38). Au commit
++    """Son écart au dépôt, posé à la main, salarié puis employeur. Le partage de
++    la caisse, 3,15 et 8,64 % au salarié, est celui du dépôt depuis le
++    21 novembre 2026, qui prenait 40 % exacts de 7,87 et de 21,59 %. Au commit
+     `95ef983`, la CET (0,14 et 0,21 %, article 37, 2°) prélevée une seconde fois
+     sur la tranche 2, pour l'employeur depuis 2021, pour le salarié en 2025. À sa
+     tête, la CEG du salarié sur la tranche 2 à 1,02 % au lieu de 1,08 % — 40 % de
+@@ -1031,10 +1031,8 @@ def _ce_qui_l_ecarte_du_depot(version: str, annee: int, brut: float,
+     « excéder », et assise au-delà de huit plafonds, hors des tranches 1 et 2."""
+     if annee < 2019:
+         return 0.0, 0.0
+-    tranche_1 = min(brut, plafond) / 100
+     tranche_2 = max(0.0, min(brut, 8 * plafond) - plafond) / 100
+-    salarie = (3.15 - 0.4 * 7.87) * tranche_1 + (8.64 - 0.4 * 21.59) * tranche_2
+-    employeur = -salarie
++    salarie = employeur = 0.0
+     if version == "95ef983" and brut > plafond:
+         employeur += 0.21 * tranche_2 * (annee >= 2021)
+         salarie += 0.14 * tranche_2 * (annee >= 2025)
+@@ -1049,8 +1047,8 @@ def _ce_qui_l_ecarte_du_depot(version: str, annee: int, brut: float,
+ @pytest.mark.parametrize("cas", sorted(TAUX_AGIRC_ARRCO_EDIFIS))
+ def test_les_taux_agirc_arrco_d_edifis_sont_ceux_du_depot_au_centieme(simulateur, cas):
+     """Ses taux, tranche par tranche, sont ceux que le dépôt prélève, chaque part
+-    au centième — le dépôt prend 40 % exacts, 4,008 % sous le plafond, quand la
+-    caisse publie 3,15 + 0,86 = 4,01 % —, sauf, à sa tête, la CEG du salarié sur la
++    au centième — 3,15 + 0,86 = 4,01 % sous le plafond, comme la caisse les
++    publie —, sauf, à sa tête, la CEG du salarié sur la
+     tranche 2, 1,02 % au lieu de 1,08. Lus au plafond, à deux et à trois plafonds,
+     où la CET, due dès qu'il est dépassé, l'est sur tout le salaire."""
+     version, annee = cas
+diff --git a/tests/test_remuneration.py b/tests/test_remuneration.py
+index f34ecfa5..66791031 100644
+--- a/tests/test_remuneration.py
++++ b/tests/test_remuneration.py
+@@ -268,12 +268,10 @@ def test_le_partage_retenu_laisse_la_part_patronale_ou_elle_est(pieces):
+     promise. Le test lit les deux blocs plutôt que de croire le paramètre —
+     c'est le rapprochement qui compte, pas le nombre.
+ 
+-    **Deux millièmes de point d'écart subsistent, et ils sont voulus.** La part
+-    patronale d'aujourd'hui vaut exactement 16,6720 points — 10,66 au régime
+-    général, 4,7220 à l'Agirc-Arrco, 1,29 de contribution d'équilibre général —
+-    quand le paramètre est écrit sur les 16,67 qu'une proposition politique
+-    énonce. L'employeur verse donc 0,002 point de moins, soit cinq centimes par
+-    mois à un salaire et demi le SMIC. Le test borne cet écart plutôt que de
++    La part patronale d'aujourd'hui vaut 16,67 points — 10,66 au régime
++    général, 4,72 à l'Agirc-Arrco (le barème que le régime publie, arrondi au
++    centième de point), 1,29 de contribution d'équilibre général —, les 16,67
++    sur lesquels le paramètre est écrit. Le test borne l'écart plutôt que de
+     l'ignorer : s'il grossissait, c'est qu'un taux de régime aurait bougé sans
+     que le partage suive.
+     """
+@@ -289,7 +287,7 @@ def test_le_partage_retenu_laisse_la_part_patronale_ou_elle_est(pieces):
+     # Toute la baisse est passée côté salarié : 11,31 points deviennent 6,33.
+     assert avant.retraite_salarie / brut == pytest.approx(0.1131, abs=5e-5)
+     assert apres.retraite_salarie / brut == pytest.approx(0.0633, abs=5e-5)
+-    assert avant.retraite_employeur / brut == pytest.approx(0.16672, abs=5e-6)
++    assert avant.retraite_employeur / brut == pytest.approx(0.1667, abs=5e-6)
+ 
+ 
+ def test_sans_le_pilier_capitalise_le_gain_est_positif_partout(pieces):

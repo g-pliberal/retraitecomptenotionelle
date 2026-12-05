@@ -1,0 +1,308 @@
+diff --git a/data/reference/regimes/cancava.yaml b/data/reference/regimes/cancava.yaml
+index ae485e46a..d5120fa17 100644
+--- a/data/reference/regimes/cancava.yaml
++++ b/data/reference/regimes/cancava.yaml
+@@ -71,7 +71,7 @@ liquidation:
+       `taux_cotisation_annuels.csv` : le chargeur découpe la période année
+       par année, et la moyenne ne sert plus qu'au contrôle.
+   - du: 1983-04-01
+-    au: 1990-01-01
++    au: 1984-02-24
+     age_ouverture: 60
+     age_taux_plein: 65
+     age_taux_plein_par_generation: age_annulation_decote
+@@ -108,6 +108,34 @@ liquidation:
+       2006, un chiffre de synthèse qui surcomptait de cinq points la
+       cotisation des années 1970 ; `verifier_donnees.py` confronte désormais
+       chaque période à la série.
++  - du: 1984-02-24
++    au: 1990-01-01
++    age_ouverture: 60
++    age_taux_plein: 65
++    age_taux_plein_par_generation: age_annulation_decote
++    duree_requise_trimestres: 150
++    taux_plein: 0.5
++    decote_par_generation: decote_regime_general
++    salaire_reference: 10_meilleures_annees
++    decote_par_trimestre: 0.0125
++    surcote_par_trimestre: null
++    duree_majoree_apres_taux_plein: majoration_duree_apres_65_ans
++    pension_bornee_au_minimum_entier_avec: [cancava_avant_1973]
++    avantages_non_contributifs:
++      [minimum_contributif, minimum_vieillesse, majoration_enfants, mda,
++       reversion, periodes_assimilees]
++    textes:
++      duree_majoree_apres_taux_plein: {id: LEGIARTI000006765813, depuis: "1984-02-24"}
++    notes: >-
++      Coupée au 24 février 1984 : l'article 2 du décret n° 73-937, dans sa
++      rédaction du décret n° 84-127 (LEGIARTI000006765813), rend applicable
++      à ce régime « l'Article 70-6 » du décret du 29 décembre 1945, qui
++      est depuis le 23 juillet 1982 la majoration de durée de 2,5 % par
++      trimestre après soixante-cinq ans (LEGIARTI000006760668), puis R.
++      351-7 (décret n° 85-1353, article 7) ; sur la durée du régime, sans
++      les trimestres d'avant 1973, que seul D. 634-5 compte sous la
++      limite, depuis 1990 (fiche `majoration_duree_apres_65_ans`). Le reste
++      comme à la période précédente.
+   - du: 1990-01-01
+     au: 1994-01-01
+     age_ouverture: 60
+@@ -141,8 +169,9 @@ liquidation:
+       l'assuré de plus de soixante-cinq ans « de la majoration de durée
+       d'assurance prévue à l'article R. 351-7 », « applicable aux trimestres
+       d'assurance postérieurs au 31 décembre 1972 » (fiche
+-      `majoration_duree_apres_65_ans`) ; le texte qui l'aurait portée de 1984
+-      à 1989 n'est pas lu.
++      `majoration_duree_apres_65_ans`), et ses trimestres d'avant 1973 la
++      bornent ; de 1984 à 1989, l'article 2 du décret n° 73-937 la portait
++      sans cette borne.
+   - du: 1994-01-01
+     au: 2004-01-01
+     age_ouverture: 60
+diff --git a/data/reference/regimes/organic.yaml b/data/reference/regimes/organic.yaml
+index b861b178b..d6ed35d8b 100644
+--- a/data/reference/regimes/organic.yaml
++++ b/data/reference/regimes/organic.yaml
+@@ -72,7 +72,7 @@ liquidation:
+       `taux_cotisation_annuels.csv` : le chargeur découpe la période année
+       par année, et la moyenne ne sert plus qu'au contrôle.
+   - du: 1983-04-01
+-    au: 1990-01-01
++    au: 1984-02-24
+     age_ouverture: 60
+     age_taux_plein: 65
+     age_taux_plein_par_generation: age_annulation_decote
+@@ -109,6 +109,34 @@ liquidation:
+       2006, un chiffre de synthèse qui surcomptait de cinq points la
+       cotisation des années 1970 ; `verifier_donnees.py` confronte désormais
+       chaque période à la série.
++  - du: 1984-02-24
++    au: 1990-01-01
++    age_ouverture: 60
++    age_taux_plein: 65
++    age_taux_plein_par_generation: age_annulation_decote
++    duree_requise_trimestres: 150
++    taux_plein: 0.5
++    decote_par_generation: decote_regime_general
++    salaire_reference: 10_meilleures_annees
++    decote_par_trimestre: 0.0125
++    surcote_par_trimestre: null
++    duree_majoree_apres_taux_plein: majoration_duree_apres_65_ans
++    pension_bornee_au_minimum_entier_avec: [organic_avant_1973]
++    avantages_non_contributifs:
++      [minimum_contributif, minimum_vieillesse, majoration_enfants, mda,
++       reversion, periodes_assimilees]
++    textes:
++      duree_majoree_apres_taux_plein: {id: LEGIARTI000006765813, depuis: "1984-02-24"}
++    notes: >-
++      Coupée au 24 février 1984 : l'article 2 du décret n° 73-937, dans sa
++      rédaction du décret n° 84-127 (LEGIARTI000006765813), rend applicable
++      à ce régime « l'Article 70-6 » du décret du 29 décembre 1945, qui
++      est depuis le 23 juillet 1982 la majoration de durée de 2,5 % par
++      trimestre après soixante-cinq ans (LEGIARTI000006760668), puis R.
++      351-7 (décret n° 85-1353, article 7) ; sur la durée du régime, sans
++      les trimestres d'avant 1973, que seul D. 634-5 compte sous la
++      limite, depuis 1990 (fiche `majoration_duree_apres_65_ans`). Le reste
++      comme à la période précédente.
+   - du: 1990-01-01
+     au: 1994-01-01
+     age_ouverture: 60
+@@ -142,8 +170,9 @@ liquidation:
+       l'assuré de plus de soixante-cinq ans « de la majoration de durée
+       d'assurance prévue à l'article R. 351-7 », « applicable aux trimestres
+       d'assurance postérieurs au 31 décembre 1972 » (fiche
+-      `majoration_duree_apres_65_ans`) ; le texte qui l'aurait portée de 1984
+-      à 1989 n'est pas lu.
++      `majoration_duree_apres_65_ans`), et ses trimestres d'avant 1973 la
++      bornent ; de 1984 à 1989, l'article 2 du décret n° 73-937 la portait
++      sans cette borne.
+   - du: 1994-01-01
+     au: 2004-01-01
+     age_ouverture: 60
+diff --git a/data/reference/regles/majoration_duree_apres_65_ans.yaml b/data/reference/regles/majoration_duree_apres_65_ans.yaml
+index 385201edb..5058dd141 100644
+--- a/data/reference/regles/majoration_duree_apres_65_ans.yaml
++++ b/data/reference/regles/majoration_duree_apres_65_ans.yaml
+@@ -1,8 +1,8 @@
+ schema_version: 1
+ id: majoration_duree_apres_65_ans
+ intitule: >-
+-  Depuis le 1er avril 1983, au régime général et chez les salariés agricoles, depuis 1990
+-  au moins chez les artisans et commerçants, l'assuré qui liquide après l'âge du taux
++  Depuis le 1er avril 1983, au régime général et chez les salariés agricoles, depuis le
++  24 février 1984 chez les artisans et commerçants, l'assuré qui liquide après l'âge du taux
+   plein sans la durée voit la durée du régime majorée de
+   2,5 % par trimestre écoulé depuis cet âge, arrondie au trimestre supérieur, sans
+   dépasser la durée de proratisation : soixante-cinq ans jusqu'en 2011, l'âge du 1° de
+@@ -27,29 +27,36 @@ effet: >-
+   2004/20. Le décompte part du 1er du mois qui suit l'anniversaire, ou de
+   l'anniversaire même pour qui est né un 1er (circulaire n° 8/89, point 12) : il
+   retranchait ce mois-là à qui est né un 1er jusqu'au 28 septembre 2026 (action 132).
+-  Les artisans et commerçants liquidés à part des salariés, que D. 634-5 majore
+-  depuis 1990, le sont depuis le même jour, sur les périodes de la CANCAVA, de l'ORGANIC
+-  et du RSI. Leurs années d'avant 1973, que D. 634-5 ne majore pas, ont leur régime
++  Les artisans et commerçants liquidés à part des salariés, que l'article 2 du décret
++  n° 73-937 majore depuis le 24 février 1984 et D. 634-5 depuis 1990, le sont depuis le
++  même jour, sur les périodes de la CANCAVA, de l'ORGANIC et du RSI ; le moteur ne les
++  majorait qu'à partir de 1990 jusqu'au 2 décembre 2026 : le commerçant né en mai 1919,
++  entré à vingt-cinq ans et parti en juin 1987, a 57 trimestres majorés de 30 %, 75, et
++  sa pension de commerçant passe de 2 877 € à 3 786 € par an. Leurs années d'avant
++  1973, que D. 634-5 ne majore pas, ont leur régime
+   (`cancava_avant_1973`, `organic_avant_1973`) et ne sont plus dans la base de la
+   majoration ; elles comptent sous sa limite depuis le 19 octobre 2026, que le moteur
+   n'opposait qu'aux trimestres d'après 1972 : l'artisan né en mai 1928, entré en 1965 et
+   parti en juin 1996, a 93 trimestres majorés de 30 %, 121, que ses 30 trimestres d'avant
+-  1973 ramènent à 120. Restent approchés :
+-  de 1984 à 1989, leur majoration, dont le texte n'est pas lu ; le troisième exemple de la circulaire n° 22/83, que le
++  1973 ramènent à 120, borne que D. 634-5 pose en 1990 et que l'article 2 du décret n°
++  73-937 ne connaissait pas. Restent approchés : le troisième exemple de la circulaire
++  n° 22/83, que le
+   maximum des pensions décide sur un salaire moyen de 1,7 plafond, qu'aucune carrière
+   plafonnée n'atteint ; l'égalité des décimales entre régimes, que R. 173-4-2 tranche et
+   que le moteur arrondit au plus proche ; et les soixante-cinq ans que R. 351-7 garde aux
+   assurés du 1° bis, du 2° et du 6° de L. 351-8, pour qui le moteur compte depuis l'âge
+   d'annulation qu'il leur applique.
+ sources:
+-  lu_le: 2026-10-19
++  lu_le: 2026-12-02
+   prochaine_relecture: 2027-03-31
+   a_relire:
+   - >-
+-    Artisans et commerçants : lire le texte qui les majorait de 1984 à 1989, que l'index
+-    ne porte pas — l'article 2 du décret n° 73-937, qui leur rend applicable « l'article
+-    70-6 » du décret de 1945, le vise dans sa rédaction d'avant 1982, la date d'entrée en
+-    jouissance ; la rédaction de D. 634-5 de 1985 à 1989 ne parle que de la réversion.
++    Artisans et commerçants, de 1984 à 1989 : le fac-similé du Journal officiel du 24
++    février 1984 (décret n° 84-127) dirait quelles phrases de l'article 2 du décret n°
++    73-937 il écrit lui-même ; la parenthèse qui suit « Article 70-6 » (« la caisse
++    mentionnée au premier alinéa du paragraphe 2 ») ne colle qu'à l'ancien 70-6, celui de
++    la date d'entrée en jouissance, recopiée de 1973. Et la pratique des caisses sur les
++    trimestres d'avant 1973, que le texte de ces années ne met pas sous la limite.
+   - >-
+     Artisans et commerçants : les trimestres d'avant 1973 que D. 634-5 compte sous la
+     limite sont ceux que le moteur valide aux années d'avant 1973 de leur régime en points.
+@@ -221,6 +228,21 @@ sources:
+     url: >-
+       https://legislation.lassuranceretraite.fr/#/expose?file_leaf_ref=mda_mda_age_mda_age_ex.aspx
+     date: 2026-09-28
++  - type: legifrance
++    reference: >-
++      décret n° 73-937 du 2 octobre 1973, article 2, rédaction du 24 février 1984 au 1er
++      janvier 1990 (LEGIARTI000006765813) : « Les dispositions des articles énumérés
++      ci-dessous du décret susvisé du 29 décembre 1945 sont applicables aux régimes
++      d'assurance vieillesse visés à l'article L. 663-1 du Code de la sécurité sociale »,
++      dont « Article 70-6 (la caisse mentionnée au premier alinéa du paragraphe 2 est la
++      caisse d'assurance vieillesse des travailleurs non salariés compétente) ». L'article
++      70-6 est, depuis le 23 juillet 1982, la majoration (LEGIARTI000006760668) ; l'ancien,
++      la date d'entrée en jouissance, est passé à l'article 70-8 (LEGIARTI000006760671), et
++      le décret n° 85-1353, article 7 (LEGIARTI000041745395), fait lire les renvois aux
++      articles abrogés comme faits au code, ici R. 351-7. L'article 12 du même décret
++      (LEGIARTI000006765850) ne totalise les périodes d'avant 1973 que « pour l'ouverture
++      du droit ». Lu dans l'index LEGI du dépôt
++    date: 2026-12-02
+ textes_a_rattacher:
+ - id: LEGIARTI000006760668
+   reference: >-
+@@ -263,7 +285,24 @@ textes_a_rattacher:
+   reference: >-
+     code de la sécurité sociale, D. 634-5, rédaction du 1er janvier 1990 : la majoration
+     de R. 351-7 aux artisans et commerçants, sur leurs trimestres d'après 1972
++- id: LEGIARTI000006765813
++  reference: >-
++    décret n° 73-937 du 2 octobre 1973, article 2, rédaction du 24 février 1984 : « l'Article
++    70-6 » du décret de 1945 rendu applicable aux régimes des artisans et des commerçants
+ textes_sans_effet:
++- id: LEGIARTI000006765814
++  motif: >-
++    décret n° 73-937, article 2, rédaction du 1er janvier 1990 : « Pour l'ouverture du droit
++    aux prestations mentionnées à l'article L. 634-3 […] sont supprimées » des conditions
++    d'années d'activité et de cotisations du régime d'avant 1973 ; la liste des articles du
++    décret de 1945 n'y est plus, et la majoration est à D. 634-5 depuis le même jour
++- id: LEGIARTI000006765851
++  motif: >-
++    décret n° 73-937, article 12, rédaction du 1er janvier 1990 : « Les majorations pour
++    ajournement prévues à l'article 46-II du décret du 17 septembre 1964 et à l'article 16
++    du décret du 31 mars 1966 cessent d'être applicables aux avantages de vieillesse visés
++    à l'article L. 634-3 prenant effet postérieurement au 30 juin 1984 » : les points du
++    régime d'avant 1973, non la durée du régime aligné que cette fiche majore
+ - id: LEGIARTI000006737997
+   motif: >-
+     D. 634-5 du 21 décembre 1985 au 31 décembre 1989 : « Les dispositions de l'article R.
+@@ -278,8 +317,8 @@ code:
+     duree_majoree_tous_regimes: true
+   moteur: >-
+     `duree_majoree_apres_taux_plein`, sur les périodes du régime général et des salariés
+-    agricoles depuis 1983, et sur celles de la CANCAVA, de l'ORGANIC et du RSI depuis
+-    1990, majore la durée du régime de 2,5 % par trimestre entier écoulé
++    agricoles depuis 1983, et sur celles de la CANCAVA, de l'ORGANIC et du RSI depuis le
++    24 février 1984, majore la durée du régime de 2,5 % par trimestre entier écoulé
+     du mois qui suit l'âge d'annulation de la décote à la date d'effet
+     (`liquider.trimestres_d_ajournement`), arrondie au trimestre supérieur et bornée à la
+     durée de proratisation, pour qui ne l'atteint pas (`liquider.duree_majoree_apres_taux_plein`,
+diff --git a/tests/test_cliquets_du_droit_date.py b/tests/test_cliquets_du_droit_date.py
+index ae7cc11ac..78f874b8d 100644
+--- a/tests/test_cliquets_du_droit_date.py
++++ b/tests/test_cliquets_du_droit_date.py
+@@ -28,9 +28,14 @@ LISTE = outils.RACINE / "tests" / "cliquets_du_droit_date" / "constantes.yaml"
+ #: du propriétaire : la ligne de la base des libéraux du 1er septembre au
+ #: 31 décembre 2023 répète les trois valeurs que le chargeur exige de toute
+ #: ligne (`docs/feuille_de_route/191/2026-11-23-separation-des-axes-etape-6.md`).
+-VALEURS_DE_REPLI = 370
++#: Relevé à 372 le 2 décembre 2026, par la règle 1 du propriétaire (corriger
++#: ce qui s'écarte du texte) : les lignes de l'ORGANIC et de la CANCAVA du 24
++#: février 1984 au 31 décembre 1989, que la majoration de durée après
++#: soixante-cinq ans coupe, répètent l'âge du taux plein que le chargeur exige
++#: (`docs/feuille_de_route/191/2026-12-02-majoration-des-independants-1984.md`).
++VALEURS_DE_REPLI = 372
+ #: Les renvois, en séries, qui ne citent pas le texte qui les fait.
+-RENVOIS_SANS_TEXTE = 233
++RENVOIS_SANS_TEXTE = 231
+ #: Les copies d'avant réforme encore dans le dépôt.
+ COPIES_D_AVANT_REFORME = ()
+ #: Les versions que le moteur lit, sans leurs deux preuves ni ce qui manque.
+diff --git a/tests/test_simulateur.py b/tests/test_simulateur.py
+index a5f901c0f..4d1c9d46b 100644
+--- a/tests/test_simulateur.py
++++ b/tests/test_simulateur.py
+@@ -5011,6 +5011,42 @@ def test_les_annees_d_avant_1973_bornent_la_duree_majoree_des_independants(simul
+     assert details[4].endswith(f"× 121/150, 93 {majores}")
+ 
+ 
++def test_les_independants_sont_majores_apres_65_ans_des_le_24_fevrier_1984(simulateur):
++    """Du 24 février 1984 au 31 décembre 1989, l'article 2 du décret n°
++    73-937 rend applicable aux régimes des artisans et des commerçants
++    « l'Article 70-6 » du décret du 29 décembre 1945 (LEGIARTI000006765813),
++    qui est, depuis le 23 juillet 1982, la majoration de « 2,5 p. 100 par
++    trimestre postérieur à son soixante-cinquième anniversaire » pour qui
++    « ne justifie pas de 150 trimestres d'assurance » dans le régime, sans la
++    porter au-delà de 150, arrondie au trimestre supérieur
++    (LEGIARTI000006760668), puis R. 351-7 (décret n° 85-1353, article 7).
++    Le commerçant né en mai 1919, entré à vingt-cinq ans, parti à
++    soixante-huit ans en juin 1987 : 57 trimestres d'après 1972, douze
++    d'ajournement, 57 × 1,3 = 74,1, soit 75 ; ses trimestres d'avant 1973 ne
++    le bornent pas, ce que seul D. 634-5 fait, depuis 1990. De même de
++    l'artisan. Né en février 1918, parti en mars 1984, 44 × 1,1 = 48,4, soit
++    49 ; né en janvier 1918, parti en février 1984, avant le décret : rien.
++    Dans les deux moteurs."""
++    from retraite_notionnelle import chronologie
++
++    def construite(naissance, mois, affiliation, age):
++        return chronologie.completer(chronologie.du_parcours(
++            annee_naissance=naissance, sexe="H", mois_naissance=mois,
++            age_liquidation=age, metiers=[Metier(affiliation, 25, 1.0)]))
++
++    details = _durees_majorees_en_deux_moteurs(simulateur, [
++        construite(1919, 5, "commercant", 68),
++        construite(1919, 5, "artisan", 68),
++        construite(1918, 2, "commercant", 66),
++        construite(1918, 1, "commercant", 66),
++    ])
++    majores = "trimestres majorés après l'âge du taux plein"
++    assert details[0].endswith(f"× 75/150, 57 {majores}")
++    assert details[1].endswith(f"× 75/150, 57 {majores}")
++    assert details[2].endswith(f"× 49/150, 44 {majores}")
++    assert details[3].endswith("× 44/150")
++
++
+ def _pensions_en_deux_moteurs(simulateur, construites: list[dict]) -> list[dict]:
+     """Le montant et le détail de chaque pension de chacune des carrières
+     ``construites``, par régime, dans les deux moteurs : le JavaScript rend les

@@ -1,0 +1,213 @@
+diff --git a/data/reference/legislation/affiliations.yaml b/data/reference/legislation/affiliations.yaml
+index 380d473..6539439 100644
+--- a/data/reference/legislation/affiliations.yaml
++++ b/data/reference/legislation/affiliations.yaml
+@@ -1175,6 +1175,28 @@ affiliations:
+       spécial n'est pas modélisé : son règlement n'est pas trouvé. Le cadre
+       de 1998 à 2018 se saisit en salarié cadre du privé.
+ 
++  agent_cci_paris:
++    libelle: Agent de la chambre de commerce et d'industrie de Paris
++    famille: special
++    releve_par: salarie_prive_non_cadre
++    periodes:
++      - {debut: 1930, fin: 1944, regimes: [assurances_sociales]}
++      - {debut: 1945, fin: 1948, regimes: [regime_general]}
++      - {debut: 1949, fin: 2005, regimes: [cci_paris]}
++      - {debut: 2006, fin: 2018, regimes: [regime_general, arrco, arrco_tranche_2]}
++      - {debut: 2019, fin: null, regimes: [regime_general, agirc_arrco]}
++    note: >-
++      Le personnel titulaire, stagiaire et contractuel engagé pour un an au
++      moins de la chambre relève de son régime spécial (RSAV) « depuis 1949 »
++      (question écrite n° 68289, 12e législature) et jusqu'au 31 décembre
++      2005 (loi n° 2005-882, art. 70, I). Depuis, le régime général et les
++      complémentaires du salarié ; une pension qui prend effet depuis le
++      1er janvier 2006 rétablit au droit commun les années de la chambre
++      (décret n° 2006-1748 ; `coordonner.REGIMES_FERMES_AU_DROIT_COMMUN`).
++      La part de la chambre (prestation complémentaire, de maintien de
++      droits ou transitoire) n'est pas servie. Avant 1949, le droit commun
++      du salarié, faute de texte.
++
+   agent_compagnie_generale_eaux:
+     libelle: Agent de la Compagnie générale des eaux
+     famille: special
+diff --git a/data/reference/regimes/_schema.yaml b/data/reference/regimes/_schema.yaml
+index 3bfcd60..7a7ac7b 100644
+--- a/data/reference/regimes/_schema.yaml
++++ b/data/reference/regimes/_schema.yaml
+@@ -368,8 +368,15 @@ champs_periode:
+     defaut: null
+ 
+   salaire_reference:
+-    description: "assiette de calcul du salaire de référence"
+-    valeurs: ["dernier_salaire", "derniers_6_mois", "10_meilleures_annees",
++    description: >-
++      assiette de calcul du salaire de référence. Les « N meilleures années »
++      de moins de dix ans sont celles du personnel de la CCI de Paris, dont
++      l'indice de référence est la moyenne « des 1,5 meilleures années » en
++      1998, puis des 2, 3, 4 et 5 (règlement de 1997, titre A, art. 5, A) :
++      la fraction d'année pèse la meilleure des années qui suivent.
++    valeurs: ["dernier_salaire", "derniers_6_mois", "1_5_meilleures_annees",
++              "2_meilleures_annees", "3_meilleures_annees", "4_meilleures_annees",
++              "5_meilleures_annees", "10_meilleures_annees",
+               "25_meilleures_annees", "carriere_entiere", "sans_objet"]
+ 
+   assiette:
+diff --git a/moteur/js/droit/coordonner.js b/moteur/js/droit/coordonner.js
+index 50421dc..12ac2a1 100644
+--- a/moteur/js/droit/coordonner.js
++++ b/moteur/js/droit/coordonner.js
+@@ -86,6 +86,20 @@ export const REGIMES_RETABLIS = new Set([
+  * Fiche `droit_a_pension_canssm_personnel`.
+  */
+ export const REGIMES_COORDONNES_AU_SALAIRE_DE_L_ANNEE = new Set(["canssm_personnel"]);
++/**
++ * LES RÉGIMES FERMÉS AU DROIT COMMUN : à une pension qui prend effet depuis le
++ * 1er janvier de l'année où le régime s'éteint (`extinction`, dans son fichier),
++ * les années du régime sont rétablies, chacune à son salaire, au régime
++ * général et aux complémentaires du statut qu'il nomme. Le régime spécial
++ * du personnel de la CCI de Paris : « Il est mis fin à ce régime spécial » au
++ * 1er janvier 2006 (loi n° 2005-882, art. 70, I), l'affilié non pensionné est
++ * rétabli au régime général depuis le 1er juillet 1930 (décret n° 2006-1748),
++ * et « L'ensemble des personnels […] est affilié aux régimes de retraite
++ * complémentaire » (art. 70, III). Fiche `cci_paris_transfert_2006`.
++ */
++export const REGIMES_FERMES_AU_DROIT_COMMUN = new Map([
++  ["cci_paris", "salarie_prive_non_cadre"],
++]);
+ /**
+  * Pour qui a quitté son régime après le 28 janvier 1950 (décret n° 50-133) ;
+  * l'agent parti plus tôt garde la pension au prorata que le modèle sert.
+@@ -386,6 +400,23 @@ function retablirSeul(moteur, carriere) {
+       }
+     }
+   }
++  const mois = carriere.dateLiquidation.mois;
++  const effet = `${String(anneeLiquidation).padStart(4, "0")}-${String(mois).padStart(2, "0")}-01`;
++  for (const code of REGIMES_FERMES_AU_DROIT_COMMUN.keys()) {
++    const extinction = moteur.catalogue.obtenir(code).extinction;
++    if (extinction === null || effet < `${String(extinction).padStart(4, "0")}-01-01`) {
++      continue;
++    }
++    for (const ligne of carriere.lignes) {
++      if (ligne.cotise && ligne.annee <= anneeLiquidation && !retablies.has(ligne)
++        && moteur.affiliations.regimes(
++          ligne.affiliation, ligne.annee,
++          moteur.affiliations.dateEntree(carriere, ligne.affiliation, ligne.annee),
++        ).includes(code)) {
++        retablies.set(ligne, ligne.revenu);
++      }
++    }
++  }
+   if (retablies.size === 0) {
+     return { carriere, retablissements: [] };
+   }
+@@ -416,6 +447,13 @@ export function regimesDe(moteur, ligne, annee, anneeEntree = null, revenu = nul
+   if (!(ligne.revenu_retabli > 0)) {
+     return regimes;
+   }
++  const ferme = regimes.find((code) => REGIMES_FERMES_AU_DROIT_COMMUN.has(code));
++  if (ferme !== undefined) {
++    return [
++      ...moteur.affiliations.regimes(REGIMES_FERMES_AU_DROIT_COMMUN.get(ferme), annee),
++      ...regimes.filter((code) => code !== ferme),
++    ];
++  }
+   let cibles = [];
+   for (const statut of STATUTS_DU_RETABLISSEMENT) {
+     cibles = [...moteur.affiliations.regimes(statut, annee)];
+diff --git a/moteur/js/droit/liquider.js b/moteur/js/droit/liquider.js
+index b3198f5..8fce597 100644
+--- a/moteur/js/droit/liquider.js
++++ b/moteur/js/droit/liquider.js
+@@ -2648,6 +2648,20 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
+   } else if (reference === "25_meilleures_annees" || reference === "10_meilleures_annees") {
+     retenus = [...revenus].sort((a, b) => b - a).slice(0, nombreDAnneesRetenues(
+       moteur, periode, carriere, generation, enfantsMajores));
++  } else if (meilleuresAnneesDuReglement(reference) !== null) {
++    // L'INDICE DES 1,5 À 5 MEILLEURES ANNÉES du personnel de la CCI de Paris
++    // (règlement de 1997, titre A, art. 5, A) : la fraction d'année pèse la
++    // meilleure des années qui suivent.
++    const nombre = meilleuresAnneesDuReglement(reference);
++    const tries = [...revenus].sort((a, b) => b - a);
++    const entieres = Math.min(Math.floor(nombre), tries.length);
++    let somme = tries.slice(0, entieres).reduce((total, valeur) => total + valeur, 0.0);
++    let poids = entieres;
++    if (nombre > Math.floor(nombre) && tries.length > entieres) {
++      somme += (nombre - Math.floor(nombre)) * tries[entieres];
++      poids += nombre - Math.floor(nombre);
++    }
++    return somme / poids;
+   } else if (reference === "derniers_6_mois" || reference === "dernier_salaire") {
+     // Le traitement des six derniers mois est celui EN VIGUEUR au départ.
+     // L'année de la liquidation est incomplète — l'assuré n'y a travaillé que
+@@ -2707,6 +2721,18 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
+   return retenus.reduce((total, valeur) => total + valeur, 0.0) / retenus.length;
+ }
+ 
++/**
++ * Le nombre des meilleures années d'un salaire de référence qu'un règlement
++ * pose en deçà de dix, lu dans son nom, ou null : l'indice moyen « des 1,5
++ * meilleures années » de la CCI de Paris en 1998, puis des 2, 3, 4 et 5
++ * (règlement de 1997, titre A, art. 5, A), `1_5_meilleures_annees` à
++ * `5_meilleures_annees`.
++ */
++export function meilleuresAnneesDuReglement(reference) {
++  const lu = /^(\d)(?:_(\d))?_meilleures_annees$/.exec(reference ?? "");
++  return lu === null ? null : Number(lu[1]) + (lu[2] === undefined ? 0 : Number(lu[2]) / 10);
++}
++
+ /** La fiche des indemnités journalières de maternité au salaire annuel moyen. */
+ export const FICHE_DES_INDEMNITES_DE_MATERNITE = "sam_indemnites_de_maternite";
+ 
+diff --git a/moteur/js/fusion.js b/moteur/js/fusion.js
+index bc2c94a..185fbe9 100644
+--- a/moteur/js/fusion.js
++++ b/moteur/js/fusion.js
+@@ -26,6 +26,11 @@ import { formatPourcentage } from "./format.js";
+ export const ORDRE_SALAIRE_REFERENCE = [
+   "derniers_6_mois",
+   "dernier_salaire",
++  "1_5_meilleures_annees",
++  "2_meilleures_annees",
++  "3_meilleures_annees",
++  "4_meilleures_annees",
++  "5_meilleures_annees",
+   "10_meilleures_annees",
+   "25_meilleures_annees",
+   "carriere_entiere",
+diff --git a/src/retraite_notionnelle/donnees/regimes.py b/src/retraite_notionnelle/donnees/regimes.py
+index 1197ea8..1d80915 100644
+--- a/src/retraite_notionnelle/donnees/regimes.py
++++ b/src/retraite_notionnelle/donnees/regimes.py
+@@ -336,7 +336,7 @@ class PeriodeRegime:
+     #: se liquide au taux de son année (``annuites_au_taux_de_leur_annee``) :
+     #: un paramètre de cotisation, celui du mandat à la caisse du CESE,
+     #: 142 trimestres jusqu'en 2004, puis 149, … (article 17).
+-    duree_requise_des_annuites: int | None
++    duree_requise_des_annuites: float | None
+     #: Table d'âges PROPRE au régime, lue à la génération dans
+     #: ``legislation/ages_regimes.csv`` : l'âge d'ouverture et l'âge du taux
+     #: plein que le règlement d'une section écrit lui-même, et qui ne sont pas
+@@ -2254,6 +2254,12 @@ def fiche_de_regime(racine: Path, code: str) -> dict:
+     return lire_fiche_de_regime(chemin)
+ 
+ 
++def _entier_si_rond(valeur: float) -> float:
++    """Une durée en trimestres, entière quand elle l'est : 142 au CESE, 177,78
++    à la CCI de Paris (0,80 / 0,018 × 4, le rendement de 1,8 % par annuité)."""
++    return int(valeur) if valeur.is_integer() else valeur
++
++
+ #: La lecture de chaque champ d'une ligne d'un fichier de régime, ``lieu``
+ #: nommant la ligne dans les messages : la valeur écrite, mise à son type, ou
+ #: son défaut quand la ligne ne l'écrit pas. Chaque champ ne lit que lui-même,
+@@ -2290,7 +2296,7 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
+         p.get("annuites_au_taux_de_leur_annee", False)),
+     "duree_requise_des_annuites": lambda p, lieu: (
+         None if p.get("duree_requise_des_annuites") is None
+-        else int(p["duree_requise_des_annuites"])),
++        else _entier_si_rond(float(p["duree_requise_des_annuites"]))),
+     "age_taux_plein_a_l_ouverture": lambda p, lieu: bool(
+         p.get("age_taux_plein_a_l_ouverture", False)
+     ),

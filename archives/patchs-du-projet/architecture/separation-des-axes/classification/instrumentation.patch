@@ -1,0 +1,68 @@
+diff --git a/moteur/js/regimes.js b/moteur/js/regimes.js
+index 3c72f83..5e6231c 100644
+--- a/moteur/js/regimes.js
++++ b/moteur/js/regimes.js
+@@ -3064,6 +3064,40 @@ export class PeriodeRegime {
+   }
+ }
+ 
++
++import { appendFileSync as __append } from "node:fs";
++const __vus = new Set();
++const __cache = new WeakMap();
++const __FICHIER = process.env.LECTURES_PERIODES;
++function __site() {
++  let liq = false;
++  const lignes = (new Error().stack || "").split("\n").slice(1);
++  for (const l of lignes) {
++    if (l.includes("regimes.js") || l.includes("__tag")) continue;
++    if (l.includes("periodeDeLiquidation")) { liq = true; continue; }
++    const m = l.match(/moteur\/js\/(.*?):(\d+):\d+/);
++    if (m) return [liq, m[1] + ":" + m[2]];
++  }
++  return [liq, "?"];
++}
++export function __tag(p, sorte) {
++  if (p === null || !__FICHIER) return p;
++  const [liq, site] = __site();
++  const tag = (liq ? "liquidation" : sorte) + "@" + site;
++  let m = __cache.get(p);
++  if (!m) { m = new Map(); __cache.set(p, m); }
++  if (m.has(tag)) return m.get(tag);
++  const x = new Proxy(p, { get(t, k, r) {
++    const v = Reflect.get(t, k, r);
++    if (typeof k === "string" && typeof v !== "function") {
++      const cle = tag + "|" + k + "|" + t.regime;
++      if (!__vus.has(cle)) { __vus.add(cle); __append(__FICHIER, cle + "\n"); }
++    }
++    return v;
++  } });
++  m.set(tag, x);
++  return x;
++}
+ export class Regime {
+   constructor(fiche) {
+     Object.assign(this, fiche);
+@@ -3082,11 +3116,11 @@ export class Regime {
+    * la même année — cas des régimes à tranches — la première est retournée.
+    */
+   periode(annee) {
+-    return this.periodes.find((p) => p.couvre(annee)) || null;
++    return __tag(this.periodes.find((p) => p.couvre(annee)) || null, "annee");
+   }
+ 
+   periodesActives(annee) {
+-    return this.periodes.filter((p) => p.couvre(annee));
++    return this.periodes.filter((p) => p.couvre(annee)).map((p) => __tag(p, "actives"));
+   }
+ 
+   /**
+@@ -3095,7 +3129,7 @@ export class Regime {
+    * d'effet déclarée, c'est la période de l'année.
+    */
+   periodeALEffet(jour) {
+-    return this.periodes.find((p) => p.liquide(jour)) || null;
++    return __tag(this.periodes.find((p) => p.liquide(jour)) || null, "effet");
+   }
+ 
+   /** Le régime accepte-t-il de nouveaux affiliés cette année-là ? */

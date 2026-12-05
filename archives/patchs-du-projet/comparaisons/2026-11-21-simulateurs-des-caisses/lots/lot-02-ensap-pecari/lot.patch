@@ -1,0 +1,99 @@
+diff --git a/data/sources_a_explorer.yaml b/data/sources_a_explorer.yaml
+index 363eb2d..b2ba75b 100644
+--- a/data/sources_a_explorer.yaml
++++ b/data/sources_a_explorer.yaml
+@@ -1296,7 +1296,16 @@ sources:
+       navigateur : plafond du tiers de la pension majoré de 8 198,04 € « au
+       1er janvier 2026 », lu dans le paramétrage public de l'ENSAP. Le cumul
+       n'est pas modélisé, et la règle change pour les pensions de 2027 (page
+-      sre_cumul_emploi_retraite) : écrit dans docs/limites.md.
++      sre_cumul_emploi_retraite) : écrit dans docs/limites.md. Quatre saisies
++      le 21 novembre 2026, par Claude, sur la règle des cinq cents saisies par
++      mois : le cumul est désormais modélisé, et le moteur concorde quand la
++      retraite est payée entière ou pas du tout (`ensap_pecari_…`). Entre les
++      deux, le calculateur retient un forfait de 8 124,92 €, celui d'avant la
++      revalorisation de janvier 2026, quand le moteur et la fiche F12402
++      retiennent 8 198,10 € : 73,18 € de plus déduits chez lui, retard du
++      simulateur ; ces deux saisies restent hors des exemples.
++    budget: 4
++    saisies_hors_exemples: 2
+ 
+   # ---- CNRACL et Caisse des dépôts --------------------------------------
+ 
+diff --git a/tests/temoins/droit.json b/tests/temoins/droit.json
+index a643f28..0d3b6e1 100644
+--- a/tests/temoins/droit.json
++++ b/tests/temoins/droit.json
+@@ -4506,6 +4506,12 @@
+   ],
+   "rendu": "0c92c1c8b5eaf4bf"
+  },
++ "3bebd2b0dd8498bc": {
++  "fonctions": [
++   "cumul.cumuler.pensions_pretees"
++  ],
++  "rendu": "5644292cb658e0d0"
++ },
+  "3bf2647b7c026307": {
+   "fonctions": [
+    "liquider.salaire_de_reference"
+@@ -10626,6 +10632,12 @@
+   ],
+   "rendu": "ad71213d4941f5b5"
+  },
++ "8a0fc405e3aa83b8": {
++  "fonctions": [
++   "cumul.cumuler.pensions_pretees"
++  ],
++  "rendu": "1c59213ad3518306"
++ },
+  "8a4d961c176fee77": {
+   "fonctions": [
+    "ouvrir.age_ouverture_droit"
+diff --git a/tests/temoins/exemples_officiels.yaml b/tests/temoins/exemples_officiels.yaml
+index d99c613..eff4656 100644
+--- a/tests/temoins/exemples_officiels.yaml
++++ b/tests/temoins/exemples_officiels.yaml
+@@ -458,6 +458,42 @@ exemples:
+       revenus_apres_depart: {2026: 21623}
+     attendu: {deductions_annuelles_du_cumul: {fonction_publique_etat: 7424.90}}
+ 
++  - id: ensap_pecari_sous_la_limite
++    source: {editeur: "SRE", reference: "simulateur PECARI de l'ENSAP, ensap.gouv.fr, saisie « pension 1500,00 ; traitement 1000,00 »", verifie_le: "2026-11-21", simulateur: ensap_pecari, saisie: "pension 1500,00 ; traitement 1000,00"}
++    enonce: >-
++      Relevé de la saisie du 21 novembre 2026, par Claude, sur la règle des
++      cinq cents saisies par mois : pension de 1 500 € par mois, traitement de 1 000 € par mois, soit 12 000 € par an sous la limite de 14 124,92 € ; la retraite est payée entière. La carrière d'exemple reprend
++      celle de la fiche F12402, un fonctionnaire de l'État parti en 2024,
++      contractuel public en 2026.
++    carriere:
++      naissance: "1962-01-01"
++      sexe: H
++      affiliation: fonctionnaire_etat
++      liquidation: "2024-07"
++      trimestres_valides: 150
++      emploi_retraite: {debut: "2026-01", fin: "2027-01", affiliation: contractuel_public}
++      pensions_annuelles_en_cumul: {fonction_publique_etat: 18000}
++      revenus_apres_depart: {2026: 12000}
++    attendu: {deductions_annuelles_du_cumul: {fonction_publique_etat: 0.0}}
++
++  - id: ensap_pecari_retraite_non_payee
++    source: {editeur: "SRE", reference: "simulateur PECARI de l'ENSAP, ensap.gouv.fr, saisie « pension 800,00 ; NBI 40,00 ; traitement 3500,00 »", verifie_le: "2026-11-21", simulateur: ensap_pecari, saisie: "pension 800,00 ; NBI 40,00 ; traitement 3500,00"}
++    enonce: >-
++      Relevé de la saisie du 21 novembre 2026, par Claude, sur la règle des
++      cinq cents saisies par mois : pension de 800 € et NBI de 40 € par mois, traitement de 3 500 € par mois, soit 42 000 € par an au-dessus de la limite et de la pension ; la retraite n'est pas payée. La carrière d'exemple reprend
++      celle de la fiche F12402, un fonctionnaire de l'État parti en 2024,
++      contractuel public en 2026.
++    carriere:
++      naissance: "1962-01-01"
++      sexe: H
++      affiliation: fonctionnaire_etat
++      liquidation: "2024-07"
++      trimestres_valides: 150
++      emploi_retraite: {debut: "2026-01", fin: "2027-01", affiliation: contractuel_public}
++      pensions_annuelles_en_cumul: {fonction_publique_etat: 10080}
++      revenus_apres_depart: {2026: 42000}
++    attendu: {deductions_annuelles_du_cumul: {fonction_publique_etat: 10080.0}}
++
+   - id: sp_f13243_cumul_dernier_employeur
+     source: {editeur: "service-public.gouv.fr", reference: "fiche F13243, Cumul emploi-retraite du salarié", verifie_le: "2026-01-01"}
+     enonce: >-

@@ -1,0 +1,1488 @@
+diff --git a/data/reference/legislation/journal_de_veille/2026-11-21-mutuelle-salaire-net.yaml b/data/reference/legislation/journal_de_veille/2026-11-21-mutuelle-salaire-net.yaml
+new file mode 100644
+index 00000000..804ffc94
+--- /dev/null
++++ b/data/reference/legislation/journal_de_veille/2026-11-21-mutuelle-salaire-net.yaml
+@@ -0,0 +1,27 @@
++date: "2026-11-21"
++session: "la complémentaire santé obligatoire dans le salaire net (décision du propriétaire du 21 novembre 2026)"
++consulte: >-
++  L'index LEGI de la DILA, à jour au 16 novembre 2026 : L. 911-7 du code de la sécurité
++  sociale (LEGIARTI000031686110, en vigueur au 1er janvier 2016 par la loi n° 2013-504 du
++  14 juin 2013, art. 1er, IX), et L. 136-1-1 dans sa rédaction du 22 octobre 2026
++  (LEGIARTI000055004433), dont le III n'exclut de l'assiette de la CSG que les cotisations
++  des régimes obligatoires, de la retraite complémentaire et du chômage. L'API publique de
++  mon-entreprise (https://mon-entreprise.urssaf.fr/api/v1/evaluate), au 1er juillet 2026 :
++  seize salaires bruts, cadres et non-cadres (tests/temoins/brut_net_mon_entreprise.json).
++  veille_droit.py lancé en ouvrant.
++trouve: >-
++  Le net de la fiche de paie était plus haut que celui de l'Urssaf de 22 à 28 € par mois :
++  ni la complémentaire santé que tout employeur privé doit depuis 2016 et dont il finance au
++  moins la moitié (L. 911-7, I et III), ni la CSG sur sa part patronale, ni, pour un cadre,
++  la CSG sur la prévoyance de 1,50 % de la tranche 1 (ANI du 17 novembre 2017). Un net saisi
++  remontait à un brut trop bas, de 1,1 % à 2 500 € brut et de 1,7 % au SMIC. La loi ne fixe
++  pas le montant de la complémentaire : le forfait de mon-entreprise, 20 € par mois de
++  chaque côté en 2026, est retenu, la saisie pouvant en dire un autre. Corrigé, les seize
++  cas tombent au centime, à l'écart déclaré de l'Agirc-Arrco près.
++reste: >-
++  La part salariale de l'Agirc-Arrco est prise à 40 % du taux appelé (3,148 % et 8,636 %)
++  quand l'Agirc-Arrco publie 3,15 % et 8,64 % : 0,05 € par mois à 2 500 €, à corriger à
++  part. Ni le forfait social sur la prévoyance, ni la mutuelle des contractuels publics et
++  des fonctionnaires (protection sociale complémentaire de 2025-2026), ni la CSG de 2016 et
++  2017 à son taux de ces années sur la part patronale (le taux de la fiche, 9,70 %, est
++  pris) ne sont faits.
+diff --git a/data/reference/legislation/prelevements_remuneration.yaml b/data/reference/legislation/prelevements_remuneration.yaml
+index 037fcd4a..e864c8c1 100644
+--- a/data/reference/legislation/prelevements_remuneration.yaml
++++ b/data/reference/legislation/prelevements_remuneration.yaml
+@@ -498,6 +498,53 @@ postes_regime_general: &postes_regime_general
+     textes:
+       - "Convention nationale du 12 juillet 2011 relative à l'Apec"
+ 
++  - code: complementaire_sante
++    libelle: "Complémentaire santé obligatoire"
++    # Ni une cotisation de sécurité sociale ni un prélèvement retraite : la
++    # couverture collective que tout employeur privé doit à ses salariés
++    # depuis le 1er janvier 2016, et dont il finance au moins la moitié. Le
++    # « net à payer » d'une fiche de paie l'a déjà perdue : sans elle, un net
++    # saisi remontait à un brut trop bas, de 1,1 % à 2 500 € brut, de 1,7 % au
++    # SMIC (décision du propriétaire du 21 novembre 2026).
++    retraite: false
++    dans_la_reduction_generale: false
++    depuis: 2016
++    # Le MONTANT n'est pas dans la loi : celui que mon-entreprise retient,
++    # 40 € par mois partagés par moitié en 2026, soit 20 € = 240 / 48 060 du
++    # plafond annuel de 2026 de chaque côté, qui suit le plafond comme les
++    # contrats exprimés en part du plafond mensuel. La saisie en dit un autre
++    # (`mutuelle`), que l'employeur finance alors autant.
++    forfait_en_plafonds: {salarie: 0.004993757802746567, employeur: 0.004993757802746567}
++    reglable_par_la_saisie: true
++    # Sa part patronale est un revenu d'activité pour la CSG et la CRDS, que
++    # l'exclusion du III de L. 136-1-1 ne nomme pas, et l'abattement pour frais
++    # professionnels, réservé aux salaires, ne la touche pas.
++    dans_l_assiette_csg: true
++    note: >-
++      Le salarié peut s'en dispenser dans les cas que fixe le décret (L. 911-7,
++      III ; D. 911-2) : le modèle retient le cas général, qui en paie une.
++    textes:
++      - "Article L. 911-7 du code de la sécurité sociale, I et III (LEGIARTI000031686110, en vigueur au 1er janvier 2016 ; loi n° 2013-504 du 14 juin 2013, art. 1er, IX)"
++      - "Article L. 136-1-1 du code de la sécurité sociale (assiette de la CSG)"
++      - "Simulateur mon-entreprise de l'Urssaf, règle « salarié . cotisations . prévoyances . santé », 2026"
++
++  - code: prevoyance_cadres
++    libelle: "Prévoyance des cadres (1,50 % de la tranche 1)"
++    # À la charge exclusive de l'employeur, qui la verse depuis 1947 (article 7
++    # de la convention du 14 mars 1947), que l'accord de 2017 a reprise.
++    retraite: false
++    dans_la_reduction_generale: false
++    cadres_seulement: true
++    employeur:
++      - {jusqu_en_plafonds: 1, taux: 0.015}
++      - {jusqu_en_plafonds: null, taux: 0.0000}
++    dans_l_assiette_csg: true
++    note: >-
++      Elle ne retire rien au brut du cadre, mais la CSG et la CRDS sur elle,
++      5,83 € par mois au-delà du plafond, sortent de son net.
++    textes:
++      - "Accord national interprofessionnel du 17 novembre 2017 relatif à la prévoyance des cadres, article 1er"
++
+ # Les cinq postes ci-dessus qui ne dépendent ni de l'Agirc-Arrco ni du statut de
+ # cadre valent tels quels pour un agent non titulaire de la fonction publique :
+ # il relève du régime général pour la base, et de l'Ircantec — que sa fiche de
+diff --git a/moteur/js/config.js b/moteur/js/config.js
+index d015d5f0..2a3d4e02 100644
+--- a/moteur/js/config.js
++++ b/moteur/js/config.js
+@@ -433,6 +433,10 @@ export const PARAMETRES_DEFAUT = Object.freeze({
+   // Part de l'avance d'un bénéficiaire que sa succession couvre : null la
+   // fait calculer sur le patrimoine des ménages retraités selon leur revenu.
+   part_reprise_garantie: null,
++  // La part salariale de la complémentaire santé que le lecteur dit, en euros
++  // par mois de `annee_courante` ; l'employeur en paie autant. null : le
++  // forfait du paquet, 20 € en 2026. Voir `config.py` et `BaremePrelevements`.
++  mutuelle_mensuelle: null,
+   // Les trois règles de la reprise (action 47), qui ne jouent que sur la
+   // couverture calculée : voir `Parametres` dans `config.py` pour les sources
+   // et les hypothèses, et `_recouvrement` dans `cout.py`, que seul le
+diff --git a/moteur/js/contexte.js b/moteur/js/contexte.js
+index 0e40082f..bb2b3f2b 100644
+--- a/moteur/js/contexte.js
++++ b/moteur/js/contexte.js
+@@ -83,7 +83,7 @@ function refusDePension(trouve, constants) {
+  * 11 octobre 2026, `index.html` redemande au serveur tout paquet qui n'a pas
+  * cette version, et aucune page n'a plus à savoir qu'il en existe d'autres.
+  */
+-export const VERSION_PAQUET = 47;
++export const VERSION_PAQUET = 48;
+ 
+ /**
+  * Combien d'agrégats le contexte garde en mémoire, tous jeux de règles
+diff --git a/moteur/js/cycle-de-vie.js b/moteur/js/cycle-de-vie.js
+index c7d4bf32..bd7ff70a 100644
+--- a/moteur/js/cycle-de-vie.js
++++ b/moteur/js/cycle-de-vie.js
+@@ -609,6 +609,13 @@ export function revenusDActivite(carriere) {
+  */
+ export const POSTES_EQUILIBRE = Object.freeze(["equilibre_general", "equilibre_technique"]);
+ 
++/**
++ * Les postes de la fiche que l'employeur paie et que le revenu imposable du
++ * salarié compte : la complémentaire santé (CGI, art. 83, 1° quater, dernier
++ * alinéa), quand la prévoyance des cadres en reste dehors.
++ */
++export const POSTES_PATRONAUX_IMPOSABLES = Object.freeze(["complementaire_sante"]);
++
+ /**
+  * Les postes de la fiche d'un indépendant que l'histoire refait à l'année : la
+  * maladie et l'indemnité journalière, les allocations familiales, la CSG et la
+@@ -673,11 +680,31 @@ function netAnnualise(simulateur, carriere, ligne, indemnite = 0.0, imposable =
+   let equilibre = 0.0;
+   for (const l of fiche.lignes) if (POSTES_EQUILIBRE.includes(l.code)) equilibre += l.salarie;
+   if (equilibre > 0.0) equilibre -= partSalarialeAnnualisee(simulateur, carriere, ligne);
+-  const nonDeductibles = imposable
++  let nonDeductibles = imposable
+     ? historique.nonDeductiblesAnnuel(famille, ligne.annee, annualise, plafond, retraite) : 0.0;
++  if (imposable) nonDeductibles += patronaleImposable(simulateur, profil, fiche);
+   return [fiche.net + horsRetraite + equilibre, nonDeductibles];
+ }
+ 
++/**
++ * Ce que la part patronale de la complémentaire santé et de la prévoyance
++ * ajoute au revenu imposable : la CSG non déductible et la CRDS sur elles,
++ * qui sortent du net (L. 136-1-1 ; CGI, art. 154 quinquies), aux taux de la
++ * fiche, et la part patronale de la santé elle-même (`POSTES_PATRONAUX_IMPOSABLES`).
++ */
++function patronaleImposable(simulateur, codeProfil, fiche) {
++  const profil = simulateur.baremePrelevements.profil(codeProfil);
++  const assujettis = new Set(profil.postes.filter((p) => p.dans_l_assiette_csg)
++    .map((p) => p.code));
++  let assiette = 0.0;
++  let imposable = 0.0;
++  for (const l of fiche.lignes) {
++    if (assujettis.has(l.code)) assiette += l.employeur;
++    if (POSTES_PATRONAUX_IMPOSABLES.includes(l.code)) imposable += l.employeur;
++  }
++  return assiette * (profil.csg_imposable + profil.crds) + imposable;
++}
++
+ /**
+  * Chaque ligne cotisée, dans l'ordre : son année, son net et, avec
+  * `imposable`, sa part non déductible, ce que sa paie retire sans que le revenu
+diff --git a/moteur/js/pages.js b/moteur/js/pages.js
+index 1bc26dc2..f9c94f5d 100644
+--- a/moteur/js/pages.js
++++ b/moteur/js/pages.js
+@@ -84,7 +84,7 @@ import {
+   CODES_SANS_EMPLOI, CONTRIBUTIONS_ETAT, CONVERSIONS_ACQUIS, CUMUL, DEFAUTS,
+   EMPLOYEURS_APRES_DEPART, PREFIXE_DEMANDE,
+   ACTIVITES_A_L_ETRANGER, AUTRE_ETAT, ENFANTS_MAXIMUM, ETRANGER_MAXIMUM, ErreurSaisie,
+-  ASSIMILEES_MAXIMUM, DISPOSITIFS_D_INSERTION, MOTIFS_D_ASSIMILATION,
++  MUTUELLE_MAXIMUM, ASSIMILEES_MAXIMUM, DISPOSITIFS_D_INSERTION, MOTIFS_D_ASSIMILATION,
+   INDEXATIONS, LISSAGE_MAXIMUM, METIERS_MAXIMUM,
+   MODES_MONTANT, NAISSANCE_MAXIMALE, NAISSANCE_MINIMALE, OUI, PARTS_COTISATION,
+   HYPOTHESES_ESPERANCE_VIE, POPULATIONS, PROFILS, PROJECTIONS, RATTACHEMENTS, REGIMES_FRAIS, REGIMES_TAUX,
+@@ -1058,6 +1058,18 @@ export function formulaire(saisie, contexte, comparaison = null) {
+     g.liste("lodeom", "Lodeom de l'employeur", BAREMES_LODEOM, saisie.lodeom,
+       "salarié du privé outre-mer : son exonération", {},
+       aideDeLaLodeom(lodeomDuPaquet(contexte.paquet))),
++    // LA MUTUELLE (L. 911-7 ; décision du 21 novembre 2026) : facultative. Le
++    // net à payer d'une fiche de paie l'a déjà perdue ; sans elle, le
++    // simulateur retient le forfait de l'Urssaf, 20 € par mois en 2026.
++    g.champ("mutuelle", "Votre part de mutuelle d'entreprise",
++      saisie.mutuelle === null ? "" : nombreBrut(saisie.mutuelle),
++      "facultatif : en euros par mois, sur votre fiche de paie", "number",
++      { min: "0", max: String(MUTUELLE_MAXIMUM), step: "0.01" },
++      "Salarié du privé : la complémentaire santé que votre employeur doit "
++      + "depuis 2016, et dont il paie au moins la moitié, sort de votre net à "
++      + "payer. Sans ce montant, le simulateur retient 20 € par mois pour vous, "
++      + "autant pour votre employeur, comme le simulateur de l'Urssaf. Il ne "
++      + "joue que sur le passage du net au brut."),
+     // LE REVENU FISCAL DU FOYER (action 138, étapes 2 et 13) : facultatif. Il
+     // fixe la tranche de CSG de la pension ; sans lui, le net présume un foyer
+     // sans autre revenu que ses pensions.
+@@ -8081,12 +8093,22 @@ cotisation maladie salariale a disparu en 2018 comme dans le privé, un titulair
+ n'est pas assuré contre le chômage, et la contribution exceptionnelle de
+ solidarité de 1 % a été supprimée la même année.${additionnelle}${compensation}</p>`;
+   }
++  // La complémentaire santé du privé (L. 911-7), que la fiche porte depuis le
++  // 21 novembre 2026 ; un contractuel public n'en a pas sur sa fiche.
++  const prive = remuneration.profil === "salarie_prive";
++  const sante = prive
++    ? ` La mutuelle d'entreprise, obligatoire depuis 2016, y est : 20 € par mois
++pour le salarié et autant pour l'employeur, comme le simulateur de l'Urssaf, ou
++le montant que vous dites.`
++    : "";
+   return `<p><strong>Ce que la fiche ne porte pas</strong> : la taxe
+ d'apprentissage, la formation professionnelle, la participation à la
+-construction, le versement mobilité, la prévoyance et la mutuelle d'entreprise.
+-Aucune ne bouge d'un système à l'autre, et plusieurs dépendent de la commune ou
+-de la taille de l'entreprise. Le coût du travail affiché est donc un plancher.
+-L'employeur type est une entreprise de cinquante salariés et plus.</p>`;
++construction, le versement mobilité, le forfait social, ${prive
++    ? "la prévoyance au-delà de celle des cadres"
++    : "la prévoyance et la mutuelle d'entreprise"}. Aucune ne bouge d'un système à
++l'autre, et plusieurs dépendent de la commune ou de la taille de l'entreprise.
++Le coût du travail affiché est donc un plancher. L'employeur type est une
++entreprise de cinquante salariés et plus.${sante}</p>`;
+ }
+ 
+ /**
+diff --git a/moteur/js/remuneration.js b/moteur/js/remuneration.js
+index 1b121a8e..2d9ba496 100644
+--- a/moteur/js/remuneration.js
++++ b/moteur/js/remuneration.js
+@@ -180,6 +180,15 @@ function montantSalarie(poste, assiette, plafondAnnuel) {
+   return montant(poste.salarie, assiette, plafondAnnuel);
+ }
+ 
++/**
++ * Un forfait en part du plafond annuel : la complémentaire santé (L. 911-7).
++ * Rien sur un revenu nul, qui n'est pas un emploi. Jumeau de `_forfait`.
++ */
++function forfait(part, brut, plafondAnnuel) {
++  if (!part || brut <= 0) return 0;
++  return part * plafondAnnuel;
++}
++
+ /**
+  * Le dix-millième le plus proche de `valeur`, comme le décret arrondit le
+  * coefficient (D. 241-7, I) et comme `round(valeur, 4)` du Python. Jamais
+@@ -388,8 +397,15 @@ export class ProfilRemuneration {
+     return assiette / (1.0 - regle.taux);
+   }
+ 
+-  /** Ce poste est-il dû à ce revenu, pour cet assuré ? */
+-  static du(poste, brut, plafondAnnuel, cadre, famille = null) {
++  /**
++   * Ce poste est-il dû à ce revenu, pour cet assuré ? `annee`, celle de la
++   * fiche, que `depuis` borne : la complémentaire santé, depuis 2016.
++   */
++  static du(poste, brut, plafondAnnuel, cadre, famille = null, annee = null) {
++    if (poste.depuis !== null && poste.depuis !== undefined && annee !== null
++        && annee < poste.depuis) {
++      return false;
++    }
+     // Un poste qui n'est pas celui de tous les indépendants — l'indemnité
+     // journalière — ne vaut que pour ses familles, celle que leurs régimes ne
+     // rangent ailleurs à défaut.
+@@ -585,12 +601,26 @@ export function assietteMaladie(regimes, actuel, aujourdhui = null) {
+ 
+ /** Les quatre profils, tels que le paquet de données les porte, et les pensions. */
+ export class BaremePrelevements {
+-  constructor(paquet) {
++  /**
++   * `mutuelleMensuelle` : la part salariale de sa complémentaire santé que le
++   * lecteur dit, en euros par mois de l'année de `plafondAnnuel` ; elle
++   * remplace le forfait du poste que la saisie règle, des deux côtés —
++   * l'employeur en finance au moins la moitié (L. 911-7, III), et le modèle
++   * la moitié —, et suit le plafond comme lui. `null` : le forfait.
++   */
++  constructor(paquet, mutuelleMensuelle = null, plafondAnnuel = null) {
+     this.annee = paquet.annee;
+     this.fiabilite = paquet.fiabilite;
++    const part = mutuelleMensuelle !== null && plafondAnnuel > 0
++      ? mutuelleMensuelle * 12 / plafondAnnuel : null;
++    const regle = (fiche) => (part === null ? fiche : {
++      ...fiche,
++      postes: fiche.postes.map((poste) => (poste.reglable_par_la_saisie
++        ? { ...poste, forfait_salarie: part, forfait_employeur: part } : poste)),
++    });
+     this.profils = new Map(
+       Object.entries(paquet.profils).map(
+-        ([code, fiche]) => [code, new ProfilRemuneration(fiche)],
++        ([code, fiche]) => [code, new ProfilRemuneration(regle(fiche))],
+       ),
+     );
+     this.pensions = new PrelevementsPension(paquet.pensions);
+@@ -774,7 +804,8 @@ export class ConstructeurFiche {
+         return brut * taux;
+       }
+     }
+-    return montant(poste.employeur, brut, plafond);
++    return montant(poste.employeur, brut, plafond)
++      + forfait(poste.forfait_employeur, brut, plafond);
+   }
+ 
+   /**
+@@ -791,7 +822,7 @@ export class ConstructeurFiche {
+     return null;
+   }
+ 
+-  _lignes(bloc, brut, plafond, cadre) {
++  _lignes(bloc, brut, plafond, cadre, annee = null) {
+     const lignes = bloc.composantes.map((composante) => ({
+       code: composante.code,
+       libelle: composante.libelle,
+@@ -799,20 +830,26 @@ export class ConstructeurFiche {
+       salarie: composante.salarial(brut, plafond),
+       employeur: composante.patronal(brut, plafond),
+     }));
++    // La part patronale de la complémentaire santé et de la prévoyance, que
++    // l'assiette de la CSG et de la CRDS prend sans abattement (L. 136-1-1).
++    let patronale = 0;
+     for (const poste of this.profil.postes) {
+       if (poste.retraite && bloc.remplaceLesContributionsDEquilibre) {
+         continue;
+       }
+-      if (!ProfilRemuneration.du(poste, brut, plafond, cadre, this.famille)) {
++      if (!ProfilRemuneration.du(poste, brut, plafond, cadre, this.famille, annee)) {
+         continue;
+       }
++      const employeur = this._employeur(poste, brut, plafond);
+       lignes.push({
+         code: poste.code,
+         libelle: poste.libelle,
+         retraite: poste.retraite,
+-        salarie: montantSalarie(poste, brut, plafond),
+-        employeur: this._employeur(poste, brut, plafond),
++        salarie: montantSalarie(poste, brut, plafond)
++          + forfait(poste.forfait_salarie, brut, plafond),
++        employeur,
+       });
++      if (poste.dans_l_assiette_csg) patronale += employeur;
+     }
+     // Le taux ne peut pas devenir négatif : un système qui rendrait plus que
+     // la CSG ne prélève rien, il ne verse pas. Le libellé dit que la ligne a
+@@ -825,7 +862,7 @@ export class ConstructeurFiche {
+         code: "csg_crds",
+         libelle: bloc.csgRendue > 0 ? "CSG et CRDS allégées" : "CSG et CRDS",
+         retraite: false,
+-        salarie: (brut - abattement) * taux, employeur: 0,
++        salarie: (brut - abattement + patronale) * taux, employeur: 0,
+       });
+     }
+     return lignes;
+@@ -882,7 +919,7 @@ export class ConstructeurFiche {
+   }
+ 
+   fiche(annee, brut, plafondAnnuel, smicAnnuel, bloc, cadre = false) {
+-    const lignes = this._lignes(bloc, brut, plafondAnnuel, cadre);
++    const lignes = this._lignes(bloc, brut, plafondAnnuel, cadre, annee);
+     const reduction = this._reduction(bloc, brut, plafondAnnuel, smicAnnuel, cadre);
+     const salariales = lignes.reduce((total, l) => total + l.salarie, 0);
+     const patronales = lignes.reduce((total, l) => total + l.employeur, 0);
+@@ -910,7 +947,7 @@ export class ConstructeurFiche {
+    * intégrale. Le coût croît strictement avec le brut, si bien qu'une
+    * dichotomie converge sans hypothèse supplémentaire.
+    */
+-  brutACoutDonne(cout, plafondAnnuel, smicAnnuel, bloc, cadre = false) {
++  brutACoutDonne(cout, plafondAnnuel, smicAnnuel, bloc, cadre = false, annee = null) {
+     if (cout <= 0) {
+       return 0;
+     }
+@@ -918,7 +955,7 @@ export class ConstructeurFiche {
+     let haut = cout;
+     for (let pas = 0; pas < 80; pas += 1) {
+       const milieu = (bas + haut) / 2;
+-      const fiche = this.fiche(0, milieu, plafondAnnuel, smicAnnuel, bloc, cadre);
++      const fiche = this.fiche(annee, milieu, plafondAnnuel, smicAnnuel, bloc, cadre);
+       if (fiche.coutDuTravail < cout) {
+         bas = milieu;
+       } else {
+@@ -936,7 +973,7 @@ export class ConstructeurFiche {
+    * la borne haute part de trois fois le net, aucun profil ne prélevant deux
+    * tiers d'un revenu.
+    */
+-  brutANetDonne(net, plafondAnnuel, smicAnnuel, bloc, cadre = false) {
++  brutANetDonne(net, plafondAnnuel, smicAnnuel, bloc, cadre = false, annee = null) {
+     if (net <= 0) {
+       return 0;
+     }
+@@ -947,7 +984,7 @@ export class ConstructeurFiche {
+     // classe fait reculer le net d'un saut à son seuil, où la dichotomie
+     // s'arrête alors.
+     for (let pas = 0; pas < 60; pas += 1) {
+-      if (this.fiche(0, haut, plafondAnnuel, smicAnnuel, bloc, cadre).net >= net) {
++      if (this.fiche(annee, haut, plafondAnnuel, smicAnnuel, bloc, cadre).net >= net) {
+         break;
+       }
+       bas = haut;
+@@ -955,7 +992,7 @@ export class ConstructeurFiche {
+     }
+     for (let pas = 0; pas < 80; pas += 1) {
+       const milieu = (bas + haut) / 2;
+-      const fiche = this.fiche(0, milieu, plafondAnnuel, smicAnnuel, bloc, cadre);
++      const fiche = this.fiche(annee, milieu, plafondAnnuel, smicAnnuel, bloc, cadre);
+       if (fiche.net < net) {
+         bas = milieu;
+       } else {
+@@ -997,13 +1034,14 @@ export class ConstructeurFiche {
+     const equilibre = traitement * bloc.contributionEquilibreActuelle;
+     const depenseActuelle = actuelle.coutDuTravail + equilibre;
+     const aTraitementInchange = this.fiche(
+-      0, actuelle.brut, plafondAnnuel, smicAnnuel, bloc, cadre,
++      actuelle.annee, actuelle.brut, plafondAnnuel, smicAnnuel, bloc, cadre,
+     ).coutDuTravail;
+     const libere = Math.max(0, depenseActuelle - aTraitementInchange);
+     const garde = Math.min(libere, traitement * bloc.departsAnticipes);
+     const retenue = depenseActuelle - garde
+       - (1 - bloc.partRendueAuxSalaires) * (libere - garde);
+-    return this.brutACoutDonne(retenue, plafondAnnuel, smicAnnuel, bloc, cadre);
++    return this.brutACoutDonne(retenue, plafondAnnuel, smicAnnuel, bloc, cadre,
++      actuelle.annee);
+   }
+ 
+   /**
+@@ -1020,7 +1058,7 @@ export class ConstructeurFiche {
+       return actuelle.brut;
+     }
+     return this.brutACoutDonne(
+-      actuelle.coutDuTravail, plafondAnnuel, smicAnnuel, bloc, cadre,
++      actuelle.coutDuTravail, plafondAnnuel, smicAnnuel, bloc, cadre, actuelle.annee,
+     );
+   }
+ }
+@@ -2006,7 +2044,7 @@ export function salaireBrutDepuisNet(bareme, macro, catalogue, affiliations,
+       netAnnuel, plafond, smic,
+       blocDroitEnVigueur(catalogue, affiliations, statut, annee, partPrimes, macro,
+         anneeEntree),
+-      cadre,
++      cadre, annee,
+     );
+   }
+   // La même dichotomie que `brutANetDonne`, sur le traitement et les primes.
+diff --git a/moteur/js/saisie.js b/moteur/js/saisie.js
+index 70b961d6..3e214170 100644
+--- a/moteur/js/saisie.js
++++ b/moteur/js/saisie.js
+@@ -600,6 +600,9 @@ export const ANNEE_MAXIMALE = 2070;
+  */
+ export const ENFANTS_MAXIMUM = 12;
+ 
++/** La part salariale de complémentaire santé la plus haute que la saisie accepte, en euros par mois. */
++export const MUTUELLE_MAXIMUM = 500;
++
+ /**
+  * Bornes de l'année de naissance et des deux âges saisis. Elles étaient écrites
+  * deux fois — une fois dans `verifier`, une fois sur le champ du formulaire —,
+@@ -891,6 +894,10 @@ export const DEFAUTS = Object.freeze({
+   // taux de CSG de sa pension (action 138, étape 2). `null` : la présomption
+   // `aucun_autre_revenu_que_ses_pensions`.
+   revenu_fiscal: null,
++  // La part salariale de la complémentaire santé, en euros par mois, si le
++  // lecteur la dit : sa fiche de paie la retire de son net (L. 911-7). `null` :
++  // le forfait de l'Urssaf, 20 € en 2026 (décision du 21 novembre 2026).
++  mutuelle: null,
+   interruptions: "",
+   // Les années travaillées à temps partiel et leur quotité, en pour cent :
+   // « 2005:2014:80 » (fiche `temps_partiel_fonction_publique`). Les revenus
+@@ -1068,6 +1075,8 @@ export class Saisie {
+       ex_conjoints: exConjointsSaisis(parametres, tolerante),
+       revenu_fiscal: [undefined, null, ""].includes(parametres.revenu_fiscal)
+         ? null : reel(parametres, "revenu_fiscal", 0.0),
++      mutuelle: [undefined, null, ""].includes(parametres.mutuelle)
++        ? null : reel(parametres, "mutuelle", 0.0),
+       conjoint_invalidite: (parametres.conjoint_invalidite || "").trim(),
+       conjoint_retraite: (parametres.conjoint_retraite || "").trim(),
+       deces: (parametres.deces || "").trim(),
+@@ -1232,6 +1241,10 @@ export class Saisie {
+     if (this.revenu_fiscal !== null && this.revenu_fiscal < 0) {
+       throw new ErreurSaisie("Revenu fiscal de référence : un montant annuel positif.");
+     }
++    if (this.mutuelle !== null && !(this.mutuelle >= 0 && this.mutuelle <= MUTUELLE_MAXIMUM)) {
++      throw new ErreurSaisie(
++        `Mutuelle : votre part, en euros par mois, de 0 à ${MUTUELLE_MAXIMUM}.`);
++    }
+     this.tempsPartielAnalyse();
+     this.dispensesAnalysees();
+     this.outreMerAnalyse();
+@@ -1844,6 +1857,7 @@ export class Saisie {
+       part_reprise_garantie: this.reprise === null ? null : this.reprise / 100,
+       annee_bascule: this.bascule,
+       annee_euros_constants: this.euros,
++      mutuelle_mensuelle: this.mutuelle,
+     });
+     return sousRegimeTaux(sousRegimeFrais(regle, this.frais), this.taux);
+   }
+@@ -3538,6 +3552,7 @@ export class Saisie {
+       ...(this.mois_en_france !== null ? { mois_en_france: this.mois_en_france } : {}),
+       ...(this.apprentissage !== null ? { apprentissage: this.apprentissage } : {}),
+       ...(this.revenu_fiscal !== null ? { revenu_fiscal: nombreBrut(this.revenu_fiscal) } : {}),
++      ...(this.mutuelle !== null ? { mutuelle: nombreBrut(this.mutuelle) } : {}),
+       ...(this.temps_partiel ? { temps_partiel: this.temps_partiel } : {}),
+       ...(this.dispenses ? { dispenses: this.dispenses } : {}),
+       ...(this.outre_mer ? { outre_mer: this.outre_mer } : {}),
+diff --git a/moteur/js/simulateur.js b/moteur/js/simulateur.js
+index 8367e337..829803c6 100644
+--- a/moteur/js/simulateur.js
++++ b/moteur/js/simulateur.js
+@@ -601,7 +601,10 @@ export class Simulateur {
+     // Les prélèvements hors retraite : ils n'entrent dans AUCUNE pension. Ils
+     // ne servent qu'à la fiche de paie, qui dit ce qu'un actif touche pendant
+     // qu'il cotise.
+-    this.baremePrelevements = new BaremePrelevements(paquet.prelevements_remuneration);
++    // La complémentaire santé que la saisie dit, au plafond de l'année courante.
++    this.baremePrelevements = new BaremePrelevements(paquet.prelevements_remuneration,
++      parametres.mutuelle_mensuelle ?? null,
++      this.macro.plafond_securite_sociale.valeur(parametres.annee_courante));
+ 
+     this.indexation = new Indexation(this.macro, parametres);
+     // Ce que le droit a servi aux pensions liquidées, date d'effet par date
+diff --git a/scripts/construire_donnees.py b/scripts/construire_donnees.py
+index 57812c46..eab514ba 100644
+--- a/scripts/construire_donnees.py
++++ b/scripts/construire_donnees.py
+@@ -133,7 +133,7 @@ CALIBRATIONS = DONNEES / "derive" / "calibrations_mortalite.json"
+ #: qu'un site en cache ne lise pas un paquet qu'il ne comprend pas : le site
+ #: attend la sienne (``VERSION_PAQUET``, ``moteur/js/contexte.js``), et redemande
+ #: au serveur un paquet qui n'a pas celle-là, depuis le 11 octobre 2026.
+-VERSION = 47
++VERSION = 48
+ 
+ 
+ def _serie(serie: SerieAnnuelle) -> dict:
+@@ -2277,6 +2277,14 @@ def _prelevements_remuneration() -> dict:
+                     # Les familles d'indépendants qui le doivent, quand il
+                     # n'est pas celui de tous : l'indemnité journalière.
+                     "familles": None if poste.familles is None else sorted(poste.familles),
++                    # La complémentaire santé (L. 911-7) : son année, son
++                    # forfait en part du plafond, que la saisie peut régler,
++                    # et sa part patronale dans l'assiette de la CSG.
++                    "depuis": poste.depuis,
++                    "forfait_salarie": poste.forfait_salarie,
++                    "forfait_employeur": poste.forfait_employeur,
++                    "reglable_par_la_saisie": poste.reglable_par_la_saisie,
++                    "dans_l_assiette_csg": poste.dans_l_assiette_csg,
+                 }
+                 for poste in fiche.postes
+             ],
+diff --git a/scripts/fetch/mon_entreprise_brut_net.py b/scripts/fetch/mon_entreprise_brut_net.py
+new file mode 100644
+index 00000000..3d44049d
+--- /dev/null
++++ b/scripts/fetch/mon_entreprise_brut_net.py
+@@ -0,0 +1,92 @@
++#!/usr/bin/env python3
++"""Le salaire net de quelques salariés du privé, par le simulateur de l'Urssaf.
++
++    python scripts/fetch/mon_entreprise_brut_net.py
++
++À quoi il sert. La fiche de paie du moteur (``moteur/js/remuneration.js``)
++passe d'un salaire brut à son net, et du net saisi au brut. Ses taux viennent
++d'OpenFisca (``openfisca_prelevements.py``), mais aucune source extérieure ne
++refaisait le calcul entier. Mon-entreprise, le simulateur de l'Urssaf, le
++refait par ses règles publicodes (``modele-social``), que son API publique
++évalue sans rien installer : https://mon-entreprise.urssaf.fr/api/v1/evaluate.
++
++Le fichier produit, ``tests/temoins/brut_net_mon_entreprise.json``, est
++VERSIONNÉ : ``tests/test_brut_net_mon_entreprise.py`` rejoue la
++confrontation hors ligne.
++
++La situation. Un CDI à temps plein, l'année de la date que l'API retient,
++sans commune ni forme d'entreprise : ce que la fiche du moteur suppose
++d'un employeur type, rien de plus. Mon-entreprise retient par défaut une
++complémentaire santé de 40 € par mois, partagée par moitié, que le moteur
++reprend (L. 911-7 du code de la sécurité sociale ; action 138).
++"""
++
++from __future__ import annotations
++
++import json
++import sys
++import urllib.request
++from datetime import date
++from pathlib import Path
++
++SORTIE = (Path(__file__).resolve().parents[2] / "tests" / "temoins"
++          / "brut_net_mon_entreprise.json")
++
++API = "https://mon-entreprise.urssaf.fr/api/v1/evaluate"
++
++#: Les salaires bruts mensuels : le SMIC de 2026 (12,02 € × 151,67 h), des
++#: salaires courants, le plafond mensuel, quatre plafonds et au-delà, où
++#: l'abattement d'assiette de la CSG s'arrête.
++BRUTS = (1823.03, 2000.0, 2500.0, 3000.0, 4005.0, 5000.0, 8000.0, 17000.0)
++
++#: Les grandeurs relevées, mensuelles, en euros.
++GRANDEURS = {
++    "net": "salarié . rémunération . net . à payer avant impôt",
++    "csg_crds": "salarié . cotisations . CSG-CRDS",
++    "vieillesse": "salarié . cotisations . vieillesse . salarié",
++    "retraite_complementaire": "salarié . cotisations . retraite complémentaire . salarié",
++    "ceg": "salarié . cotisations . CEG . salarié",
++    "cet": "salarié . cotisations . CET . salarié",
++    "apec": "salarié . cotisations . APEC . salarié",
++    "sante": "salarié . cotisations . prévoyances . santé . salarié",
++    "prevoyances": "salarié . cotisations . prévoyances . salarié",
++    "cotisations_salariales": "salarié . cotisations . salarié",
++}
++
++
++def evaluer(situation: dict, expressions: list[str]) -> list:
++    corps = json.dumps({"situation": situation, "expressions": expressions}).encode()
++    requete = urllib.request.Request(API, corps, {"content-type": "application/json"})
++    with urllib.request.urlopen(requete, timeout=60) as reponse:
++        return json.load(reponse)["evaluate"]
++
++
++def cas(brut: float, cadre: bool) -> dict:
++    situation = {
++        "salarié . contrat . salaire brut": f"{brut} €/mois",
++        "salarié . contrat": "'CDI'",
++        "salarié . contrat . statut cadre": "oui" if cadre else "non",
++    }
++    noms = list(GRANDEURS)
++    resultats = evaluer(situation, [GRANDEURS[n] for n in noms] + ["date"])
++    valeurs = {nom: (None if r.get("nodeValue") is None else round(float(r["nodeValue"]), 6))
++               for nom, r in zip(noms, resultats)}
++    return {"brut": brut, "cadre": cadre, "date": resultats[-1].get("nodeValue"), **valeurs}
++
++
++def main() -> int:
++    cas_releves = [cas(brut, cadre) for cadre in (False, True) for brut in BRUTS]
++    sortie = {
++        "source": API,
++        "recupere_le": date.today().isoformat(),
++        "situation": "CDI à temps plein, statut cadre ou non, rien d'autre de dit",
++        "grandeurs": GRANDEURS,
++        "cas": cas_releves,
++    }
++    SORTIE.write_text(json.dumps(sortie, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
++    print(f"{len(cas_releves)} cas écrits dans {SORTIE}")
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/src/retraite_notionnelle/config.py b/src/retraite_notionnelle/config.py
+index f8c30f24..425f80d3 100644
+--- a/src/retraite_notionnelle/config.py
++++ b/src/retraite_notionnelle/config.py
+@@ -1064,6 +1064,15 @@ class Parametres:
+     #: remboursée. Ne joue que sur la page Coût, à partir de la bascule.
+     part_reprise_garantie: float | None = None
+ 
++    #: La part salariale de la complémentaire santé que le lecteur dit, en
++    #: euros par mois de ``annee_courante`` ; l'employeur en paie autant. La
++    #: fiche de paie la retire du net, et la part patronale entre dans
++    #: l'assiette de la CSG (L. 911-7 ; L. 136-1-1). ``None``, le défaut : le
++    #: forfait de ``prelevements_remuneration.yaml``, 20 € en 2026, que le
++    #: simulateur de l'Urssaf retient. Seul le portage la lit
++    #: (``BaremePrelevements``, ``moteur/js/remuneration.js``).
++    mutuelle_mensuelle: float | None = None
++
+     # --- Les trois règles de la reprise (action 47) --------------------------
+     #: Elles ne jouent que sur la couverture CALCULÉE (``part_reprise_garantie``
+     #: à ``None``) ; voir ``cout._recouvrement``, qui dit comment chacune entre
+diff --git a/src/retraite_notionnelle/remuneration.py b/src/retraite_notionnelle/remuneration.py
+index 6a356930..a1cd601e 100644
+--- a/src/retraite_notionnelle/remuneration.py
++++ b/src/retraite_notionnelle/remuneration.py
+@@ -372,6 +372,14 @@ def _montant_de_la_classe(classes: tuple[Classe, ...], revenu: float) -> float:
+     return classes[-1].montant if classes else 0.0
+ 
+ 
++def _forfait(part: float, brut: float, plafond_annuel: float) -> float:
++    """Un forfait en part du plafond annuel : la complémentaire santé. Rien
++    sur un revenu nul, qui n'est pas un emploi."""
++    if part == 0.0 or brut <= 0:
++        return 0.0
++    return part * plafond_annuel
++
++
+ def _tranches(lignes) -> tuple[Segment, ...]:
+     """Convertit la forme CUMULATIVE des données — commode à écrire — en segments.
+ 
+@@ -480,11 +488,26 @@ class Poste:
+     #: tous (``famille_de_la_fiche`` : l'artisan, le commerçant, le libéral,
+     #: l'avocat) : l'indemnité journalière de chacun. ``None`` = toutes.
+     familles: frozenset[str] | None = None
++    #: La première année où il est dû : la complémentaire santé, depuis le
++    #: 1er janvier 2016 (L. 911-7). ``None`` = toujours.
++    depuis: int | None = None
++    #: Un montant fixe, en part du plafond ANNUEL, salarié et employeur, au
++    #: lieu de taux : la complémentaire santé. Il s'ajoute aux segments.
++    forfait_salarie: float = 0.0
++    forfait_employeur: float = 0.0
++    #: La saisie peut-elle en dire le montant (``Parametres.mutuelle_mensuelle``) ?
++    reglable_par_la_saisie: bool = False
++    #: Sa part patronale entre-t-elle dans l'assiette de la CSG et de la CRDS,
++    #: sans abattement (L. 136-1-1) ? La complémentaire santé, la prévoyance.
++    dans_l_assiette_csg: bool = False
+ 
+     def du(self, brut: float, plafond_annuel: float, cadre: bool,
+-           famille: str | None = None) -> bool:
++           famille: str | None = None, annee: int | None = None) -> bool:
+         """Le poste est-il dû ? ``famille`` : celle de la fiche, celle que
+-        ses régimes ne rangent ailleurs à défaut (``FAMILLE_PAR_DEFAUT``)."""
++        ses régimes ne rangent ailleurs à défaut (``FAMILLE_PAR_DEFAUT``) ;
++        ``annee`` : celle de la fiche, que ``depuis`` borne."""
++        if self.depuis is not None and annee is not None and annee < self.depuis:
++            return False
+         if (self.familles is not None
+                 and (famille or FAMILLE_PAR_DEFAUT) not in self.familles):
+             return False
+@@ -975,6 +998,12 @@ def _poste(contenu) -> Poste:
+         note=contenu.get("note", ""),
+         familles=(None if contenu.get("familles") is None
+                   else frozenset(contenu["familles"])),
++        depuis=None if contenu.get("depuis") is None else int(contenu["depuis"]),
++        forfait_salarie=float((contenu.get("forfait_en_plafonds") or {}).get("salarie", 0.0)),
++        forfait_employeur=float(
++            (contenu.get("forfait_en_plafonds") or {}).get("employeur", 0.0)),
++        reglable_par_la_saisie=bool(contenu.get("reglable_par_la_saisie", False)),
++        dans_l_assiette_csg=bool(contenu.get("dans_l_assiette_csg", False)),
+     )
+ 
+ 
+@@ -1372,12 +1401,19 @@ class ConstructeurFiche:
+     # -- pièces --------------------------------------------------------------
+ 
+     def _employeur(self, poste: Poste, brut: float, plafond: float) -> float:
+-        """La part patronale d'un poste, à son taux réduit sous la Lodeom."""
++        """La part patronale d'un poste, à son taux réduit sous la Lodeom ;
++        son forfait, que la saisie peut régler (``mutuelle``)."""
+         if self.bareme_lodeom is not None:
+             taux = self.profil.lodeom.taux_reduit(poste.code, brut)
+             if taux is not None:
+                 return brut * taux
+-        return _montant(poste.employeur, brut, plafond)
++        return _montant(poste.employeur, brut, plafond) + _forfait(
++            poste.forfait_employeur, brut, plafond)
++
++    def _salarie(self, poste: Poste, brut: float, plafond: float) -> float:
++        """La part salariale d'un poste, son forfait compris."""
++        return poste.montant_salarie(brut, plafond) + _forfait(
++            poste.forfait_salarie, brut, plafond)
+ 
+     def _maximal(self, taux_retraite: float) -> float | None:
+         """Le coefficient maximal de l'allègement de l'employeur — T sous la
+@@ -1390,30 +1426,36 @@ class ConstructeurFiche:
+         return None
+ 
+     def _lignes(self, bloc: BlocRetraite, brut: float, plafond: float,
+-                cadre: bool) -> tuple[Ligne, ...]:
++                cadre: bool, annee: int | None = None) -> tuple[Ligne, ...]:
+         lignes = [
+             Ligne(code=composante.code, libelle=composante.libelle, retraite=True,
+                   salarie=composante.salarial(brut, plafond),
+                   employeur=composante.patronal(brut, plafond))
+             for composante in bloc.composantes
+         ]
++        patronale = 0.0
+         for poste in self.profil.postes:
+             if poste.retraite and bloc.remplace_les_contributions_d_equilibre:
+                 continue
+-            if not poste.du(brut, plafond, cadre, self.famille):
++            if not poste.du(brut, plafond, cadre, self.famille, annee):
+                 continue
++            employeur = self._employeur(poste, brut, plafond)
+             lignes.append(Ligne(
+                 code=poste.code, libelle=poste.libelle, retraite=poste.retraite,
+-                salarie=poste.montant_salarie(brut, plafond),
+-                employeur=self._employeur(poste, brut, plafond),
++                salarie=self._salarie(poste, brut, plafond),
++                employeur=employeur,
+             ))
+-        contributions = self._csg_crds(bloc, brut, plafond)
++            # La part patronale de la complémentaire santé et de la prévoyance
++            # entre dans l'assiette de la CSG et de la CRDS, sans abattement.
++            if poste.dans_l_assiette_csg:
++                patronale += employeur
++        contributions = self._csg_crds(bloc, brut, plafond, patronale)
+         if contributions:
+             lignes.append(contributions)
+         return tuple(lignes)
+ 
+     def _csg_crds(self, bloc: BlocRetraite, brut: float,
+-                  plafond: float) -> Ligne | None:
++                  plafond: float, patronale: float = 0.0) -> Ligne | None:
+         """La CSG et la CRDS, diminuées des points que le système rend.
+ 
+         Le taux ne peut pas devenir négatif : un système qui rendrait plus que
+@@ -1428,7 +1470,7 @@ class ConstructeurFiche:
+         abattement = _montant(self.profil.abattement_frais, brut, plafond)
+         libelle = "CSG et CRDS allégées" if bloc.csg_rendue > 0 else "CSG et CRDS"
+         return Ligne(code="csg_crds", libelle=libelle, retraite=False,
+-                     salarie=(brut - abattement) * taux, employeur=0.0)
++                     salarie=(brut - abattement + patronale) * taux, employeur=0.0)
+ 
+     def _perimetre_reduction(self, bloc: BlocRetraite, brut: float,
+                              plafond: float, cadre: bool) -> float:
+@@ -1477,7 +1519,7 @@ class ConstructeurFiche:
+               smic_annuel: float, bloc: BlocRetraite,
+               cadre: bool = False) -> FicheDePaie:
+         """La fiche de paie d'une année, à revenu brut donné."""
+-        lignes = self._lignes(bloc, brut, plafond_annuel, cadre)
++        lignes = self._lignes(bloc, brut, plafond_annuel, cadre, annee)
+         reduction = self._reduction(bloc, brut, plafond_annuel, smic_annuel, cadre)
+         salariales = somme_ordonnee(ligne.salarie for ligne in lignes)
+         patronales = somme_ordonnee(ligne.employeur for ligne in lignes)
+@@ -1500,7 +1542,7 @@ class ConstructeurFiche:
+ 
+     def brut_a_cout_donne(self, cout: float, plafond_annuel: float,
+                           smic_annuel: float, bloc: BlocRetraite,
+-                          cadre: bool = False) -> float:
++                          cadre: bool = False, annee: int | None = None) -> float:
+         """Le revenu brut qui épuise un coût du travail donné.
+ 
+         C'est l'incidence intégrale : l'employeur a budgété ``cout`` pour ce
+@@ -1514,7 +1556,7 @@ class ConstructeurFiche:
+         bas, haut = 0.0, cout
+         for _ in range(80):
+             milieu = (bas + haut) / 2
+-            fiche = self.fiche(0, milieu, plafond_annuel, smic_annuel, bloc, cadre)
++            fiche = self.fiche(annee, milieu, plafond_annuel, smic_annuel, bloc, cadre)
+             if fiche.cout_du_travail < cout:
+                 bas = milieu
+             else:
+@@ -1523,7 +1565,7 @@ class ConstructeurFiche:
+ 
+     def brut_a_net_donne(self, net: float, plafond_annuel: float,
+                          smic_annuel: float, bloc: BlocRetraite,
+-                         cadre: bool = False) -> float:
++                         cadre: bool = False, annee: int | None = None) -> float:
+         """Le revenu brut dont il reste ``net`` une fois tout retiré.
+ 
+         L'inverse de la fiche de paie, et il sert à la SAISIE : le lecteur qui
+@@ -1543,12 +1585,12 @@ class ConstructeurFiche:
+             return 0.0
+         bas, haut = net, net * 3.0
+         for _ in range(60):
+-            if self.fiche(0, haut, plafond_annuel, smic_annuel, bloc, cadre).net >= net:
++            if self.fiche(annee, haut, plafond_annuel, smic_annuel, bloc, cadre).net >= net:
+                 break
+             bas, haut = haut, haut * 2.0
+         for _ in range(80):
+             milieu = (bas + haut) / 2
+-            fiche = self.fiche(0, milieu, plafond_annuel, smic_annuel, bloc, cadre)
++            fiche = self.fiche(annee, milieu, plafond_annuel, smic_annuel, bloc, cadre)
+             if fiche.net < net:
+                 bas = milieu
+             else:
+@@ -1603,14 +1645,14 @@ class ConstructeurFiche:
+         equilibre = traitement * bloc.contribution_equilibre_actuelle
+         depense_actuelle = actuelle.cout_du_travail + equilibre
+         a_traitement_inchange = self.fiche(
+-            0, actuelle.brut, plafond_annuel, smic_annuel, bloc, cadre
++            actuelle.annee, actuelle.brut, plafond_annuel, smic_annuel, bloc, cadre
+         ).cout_du_travail
+         libere = max(0.0, depense_actuelle - a_traitement_inchange)
+         garde = min(libere, traitement * bloc.departs_anticipes)
+         retenue = (depense_actuelle - garde
+                    - (1.0 - bloc.part_rendue_aux_salaires) * (libere - garde))
+         return self.brut_a_cout_donne(
+-            retenue, plafond_annuel, smic_annuel, bloc, cadre)
++            retenue, plafond_annuel, smic_annuel, bloc, cadre, actuelle.annee)
+ 
+     def brut_sous_la_proposition(self, actuelle: FicheDePaie, plafond_annuel: float,
+                                  smic_annuel: float, bloc: BlocRetraite,
+@@ -1628,7 +1670,8 @@ class ConstructeurFiche:
+         if self.profil.incidence is Incidence.ASSIETTE:
+             return actuelle.brut
+         return self.brut_a_cout_donne(
+-            actuelle.cout_du_travail, plafond_annuel, smic_annuel, bloc, cadre)
++            actuelle.cout_du_travail, plafond_annuel, smic_annuel, bloc, cadre,
++            actuelle.annee)
+ 
+ 
+ # -- les blocs retraite des scénarios ---------------------------------------
+@@ -2694,7 +2737,7 @@ def salaire_brut_depuis_net(racine_donnees, macro, catalogue, affiliations,
+             net_annuel, plafond, smic,
+             bloc_droit_en_vigueur(catalogue, affiliations, statut, annee, part_primes, macro,
+                                   annee_entree),
+-            cadre,
++            cadre, annee,
+         )
+     # La même dichotomie que `brut_a_net_donne`, sur le traitement et les
+     # primes : le net croît avec eux, l'indemnité aussi.
+diff --git a/tests/cliquets_du_droit_date/constantes.yaml b/tests/cliquets_du_droit_date/constantes.yaml
+index e2c7ab12..f3102ba9 100644
+--- a/tests/cliquets_du_droit_date/constantes.yaml
++++ b/tests/cliquets_du_droit_date/constantes.yaml
+@@ -327,6 +327,7 @@ sans_date:
+   "moteur/js/saisie.js : EX_CONJOINTS_MAXIMUM": {classe: hors, raison: saisie}
+   "moteur/js/saisie.js : HEURES_SMIC_PAR_MOIS": {classe: hors, raison: saisie}
+   "moteur/js/saisie.js : LISSAGE_MAXIMUM": {classe: hors, raison: saisie}
++  "moteur/js/saisie.js : MUTUELLE_MAXIMUM": {classe: hors, raison: saisie}
+   "moteur/js/saisie.js : METIERS_MAXIMUM": {classe: hors, raison: saisie}
+   "moteur/js/saisie.js : MOIS_DE_GUERRE_MAXIMUM": {classe: hors, raison: saisie}
+   "moteur/js/saisie.js : NIVEAU_MAXIMAL": {classe: hors, raison: saisie}
+diff --git a/tests/js/mutuelle.test.js b/tests/js/mutuelle.test.js
+new file mode 100644
+index 00000000..8317407a
+--- /dev/null
++++ b/tests/js/mutuelle.test.js
+@@ -0,0 +1,36 @@
++/**
++ * La mutuelle d'entreprise que le lecteur dit (décision du propriétaire du
++ * 21 novembre 2026) : facultative, en euros par mois, elle remplace le
++ * forfait de 20 € de la fiche de paie (L. 911-7), et passe aux paramètres.
++ *
++ *     node --test tests/js/mutuelle.test.js
++ */
++
++import assert from "node:assert/strict";
++import { test } from "node:test";
++
++import { PARAMETRES_DEFAUT } from "../../moteur/js/config.js";
++import { DEFAUTS, MUTUELLE_MAXIMUM, Saisie } from "../../moteur/js/saisie.js";
++
++test("sans mutuelle dite, le forfait : aucun paramètre, rien dans l'adresse", () => {
++  assert.equal(DEFAUTS.mutuelle, null);
++  const saisie = Saisie.depuisRequete({});
++  assert.equal(saisie.mutuelle, null);
++  assert.equal(saisie.parametres(PARAMETRES_DEFAUT).mutuelle_mensuelle, null);
++  assert.ok(!new URLSearchParams(saisie.requete()).has("mutuelle"));
++});
++
++test("la mutuelle dite passe aux paramètres et se relit dans l'adresse", () => {
++  const saisie = Saisie.depuisRequete({ mutuelle: "35.5" });
++  assert.equal(saisie.mutuelle, 35.5);
++  assert.equal(saisie.parametres(PARAMETRES_DEFAUT).mutuelle_mensuelle, 35.5);
++  const relue = Saisie.depuisRequete(Object.fromEntries(new URLSearchParams(saisie.requete())));
++  assert.equal(relue.mutuelle, 35.5);
++});
++
++test("une mutuelle négative ou démesurée est refusée", () => {
++  assert.throws(() => Saisie.depuisRequete({ mutuelle: "-1" }), /Mutuelle/);
++  assert.throws(() => Saisie.depuisRequete({ mutuelle: String(MUTUELLE_MAXIMUM + 1) }),
++    /Mutuelle/);
++  assert.equal(Saisie.depuisRequete({ mutuelle: "0" }).mutuelle, 0);
++});
+diff --git a/tests/temoins/brut_net_mon_entreprise.json b/tests/temoins/brut_net_mon_entreprise.json
+new file mode 100644
+index 00000000..d85a0cff
+--- /dev/null
++++ b/tests/temoins/brut_net_mon_entreprise.json
+@@ -0,0 +1,259 @@
++{
++ "source": "https://mon-entreprise.urssaf.fr/api/v1/evaluate",
++ "recupere_le": "2026-11-21",
++ "situation": "CDI à temps plein, statut cadre ou non, rien d'autre de dit",
++ "grandeurs": {
++  "net": "salarié . rémunération . net . à payer avant impôt",
++  "csg_crds": "salarié . cotisations . CSG-CRDS",
++  "vieillesse": "salarié . cotisations . vieillesse . salarié",
++  "retraite_complementaire": "salarié . cotisations . retraite complémentaire . salarié",
++  "ceg": "salarié . cotisations . CEG . salarié",
++  "cet": "salarié . cotisations . CET . salarié",
++  "apec": "salarié . cotisations . APEC . salarié",
++  "sante": "salarié . cotisations . prévoyances . santé . salarié",
++  "prevoyances": "salarié . cotisations . prévoyances . salarié",
++  "cotisations_salariales": "salarié . cotisations . salarié"
++ },
++ "cas": [
++  {
++   "brut": 1823.03,
++   "cadre": false,
++   "date": "01/07/2026",
++   "net": 1421.16599,
++   "csg_crds": 175.679317,
++   "vieillesse": 133.08119,
++   "retraite_complementaire": 57.425445,
++   "ceg": 15.678058,
++   "cet": null,
++   "apec": null,
++   "sante": 20.0,
++   "prevoyances": 20.0,
++   "cotisations_salariales": 401.86401
++  },
++  {
++   "brut": 2000.0,
++   "cadre": false,
++   "date": "01/07/2026",
++   "net": 1561.255,
++   "csg_crds": 192.545,
++   "vieillesse": 146.0,
++   "retraite_complementaire": 63.0,
++   "ceg": 17.2,
++   "cet": null,
++   "apec": null,
++   "sante": 20.0,
++   "prevoyances": 20.0,
++   "cotisations_salariales": 438.745
++  },
++  {
++   "brut": 2500.0,
++   "cadre": false,
++   "date": "01/07/2026",
++   "net": 1957.05375,
++   "csg_crds": 240.19625,
++   "vieillesse": 182.5,
++   "retraite_complementaire": 78.75,
++   "ceg": 21.5,
++   "cet": null,
++   "apec": null,
++   "sante": 20.0,
++   "prevoyances": 20.0,
++   "cotisations_salariales": 542.94625
++  },
++  {
++   "brut": 3000.0,
++   "cadre": false,
++   "date": "01/07/2026",
++   "net": 2352.8525,
++   "csg_crds": 287.8475,
++   "vieillesse": 219.0,
++   "retraite_complementaire": 94.5,
++   "ceg": 25.8,
++   "cet": null,
++   "apec": null,
++   "sante": 20.0,
++   "prevoyances": 20.0,
++   "cotisations_salariales": 647.1475
++  },
++  {
++   "brut": 4005.0,
++   "cadre": false,
++   "date": "01/07/2026",
++   "net": 3148.407987,
++   "csg_crds": 383.626512,
++   "vieillesse": 292.365,
++   "retraite_complementaire": 126.1575,
++   "ceg": 34.443,
++   "cet": null,
++   "apec": null,
++   "sante": 20.0,
++   "prevoyances": 20.0,
++   "cotisations_salariales": 856.592013
++  },
++  {
++   "brut": 5000.0,
++   "cadre": false,
++   "date": "01/07/2026",
++   "net": 3940.888,
++   "csg_crds": 478.4525,
++   "vieillesse": 296.345,
++   "retraite_complementaire": 212.1255,
++   "ceg": 45.189,
++   "cet": 7.0,
++   "apec": null,
++   "sante": 20.0,
++   "prevoyances": 20.0,
++   "cotisations_salariales": 1059.112
++  },
++  {
++   "brut": 8000.0,
++   "cadre": false,
++   "date": "01/07/2026",
++   "net": 6347.1805,
++   "csg_crds": 764.36,
++   "vieillesse": 308.345,
++   "retraite_complementaire": 471.3255,
++   "ceg": 77.589,
++   "cet": 11.2,
++   "apec": null,
++   "sante": 20.0,
++   "prevoyances": 20.0,
++   "cotisations_salariales": 1652.8195
++  },
++  {
++   "brut": 17000.0,
++   "cadre": false,
++   "date": "01/07/2026",
++   "net": 13564.39445,
++   "csg_crds": 1623.74605,
++   "vieillesse": 344.345,
++   "retraite_complementaire": 1248.9255,
++   "ceg": 174.789,
++   "cet": 23.8,
++   "apec": null,
++   "sante": 20.0,
++   "prevoyances": 20.0,
++   "cotisations_salariales": 3435.60555
++  },
++  {
++   "brut": 1823.03,
++   "cadre": true,
++   "date": "01/07/2026",
++   "net": 1418.075955,
++   "csg_crds": 178.331825,
++   "vieillesse": 133.08119,
++   "retraite_complementaire": 57.425445,
++   "ceg": 15.678058,
++   "cet": null,
++   "apec": 0.437527,
++   "sante": 20.0,
++   "prevoyances": 20.0,
++   "cotisations_salariales": 404.954045
++  },
++  {
++   "brut": 2000.0,
++   "cadre": true,
++   "date": "01/07/2026",
++   "net": 1557.865,
++   "csg_crds": 195.455,
++   "vieillesse": 146.0,
++   "retraite_complementaire": 63.0,
++   "ceg": 17.2,
++   "cet": null,
++   "apec": 0.48,
++   "sante": 20.0,
++   "prevoyances": 20.0,
++   "cotisations_salariales": 442.135
++  },
++  {
++   "brut": 2500.0,
++   "cadre": true,
++   "date": "01/07/2026",
++   "net": 1952.81625,
++   "csg_crds": 243.83375,
++   "vieillesse": 182.5,
++   "retraite_complementaire": 78.75,
++   "ceg": 21.5,
++   "cet": null,
++   "apec": 0.6,
++   "sante": 20.0,
++   "prevoyances": 20.0,
++   "cotisations_salariales": 547.18375
++  },
++  {
++   "brut": 3000.0,
++   "cadre": true,
++   "date": "01/07/2026",
++   "net": 2347.7675,
++   "csg_crds": 292.2125,
++   "vieillesse": 219.0,
++   "retraite_complementaire": 94.5,
++   "ceg": 25.8,
++   "cet": null,
++   "apec": 0.72,
++   "sante": 20.0,
++   "prevoyances": 20.0,
++   "cotisations_salariales": 652.2325
++  },
++  {
++   "brut": 4005.0,
++   "cadre": true,
++   "date": "01/07/2026",
++   "net": 3141.619512,
++   "csg_crds": 389.453787,
++   "vieillesse": 292.365,
++   "retraite_complementaire": 126.1575,
++   "ceg": 34.443,
++   "cet": null,
++   "apec": 0.9612,
++   "sante": 20.0,
++   "prevoyances": 20.0,
++   "cotisations_salariales": 863.380488
++  },
++  {
++   "brut": 5000.0,
++   "cadre": true,
++   "date": "01/07/2026",
++   "net": 3933.860725,
++   "csg_crds": 484.279775,
++   "vieillesse": 296.345,
++   "retraite_complementaire": 212.1255,
++   "ceg": 45.189,
++   "cet": 7.0,
++   "apec": 1.2,
++   "sante": 20.0,
++   "prevoyances": 20.0,
++   "cotisations_salariales": 1066.139275
++  },
++  {
++   "brut": 8000.0,
++   "cadre": true,
++   "date": "01/07/2026",
++   "net": 6339.433225,
++   "csg_crds": 770.187275,
++   "vieillesse": 308.345,
++   "retraite_complementaire": 471.3255,
++   "ceg": 77.589,
++   "cet": 11.2,
++   "apec": 1.92,
++   "sante": 20.0,
++   "prevoyances": 20.0,
++   "cotisations_salariales": 1660.566775
++  },
++  {
++   "brut": 17000.0,
++   "cadre": true,
++   "date": "01/07/2026",
++   "net": 13554.722375,
++   "csg_crds": 1629.573325,
++   "vieillesse": 344.345,
++   "retraite_complementaire": 1248.9255,
++   "ceg": 174.789,
++   "cet": 23.8,
++   "apec": 3.8448,
++   "sante": 20.0,
++   "prevoyances": 20.0,
++   "cotisations_salariales": 3445.277625
++  }
++ ]
++}
+diff --git a/tests/test_brut_net_mon_entreprise.py b/tests/test_brut_net_mon_entreprise.py
+new file mode 100644
+index 00000000..5a2586b5
+--- /dev/null
++++ b/tests/test_brut_net_mon_entreprise.py
+@@ -0,0 +1,179 @@
++"""Le salaire net de la fiche de paie, confronté au simulateur de l'Urssaf.
++
++Le site demande le « net à payer avant impôt » de la fiche de paie. Sur une
++vraie fiche, ce net a déjà perdu la part salariale de la complémentaire santé
++que l'employeur doit à ses salariés depuis le 1er janvier 2016 (L. 911-7 du
++code de la sécurité sociale, I ; loi n° 2013-504 du 14 juin 2013, art. 1,
++IX), dont il finance au moins la moitié (III) ; et sa part patronale entre
++dans l'assiette de la CSG et de la CRDS, sans l'abattement pour frais
++professionnels, que le III, 1° de L. 136-1-1 ne donne qu'aux revenus
++d'activité. Un cadre doit en outre la CSG sur la prévoyance que son employeur
++finance, 1,50 % de la tranche 1 (accord national interprofessionnel du
++17 novembre 2017 relatif à la prévoyance des cadres, art. 1er). La fiche du
++moteur n'en portait rien : un net saisi remontait à un brut trop bas, de
++1,1 % à 2 500 € brut, de 1,7 % au SMIC.
++
++Le montant de la complémentaire santé n'est pas dans la loi. Le moteur reprend
++celui de mon-entreprise, 40 € par mois partagés par moitié en 2026, qu'il fait
++suivre le plafond de la sécurité sociale ; la saisie en dit un autre si le
++lecteur le veut (décision du propriétaire du 21 novembre 2026).
++
++Les cas viennent de l'API publique de mon-entreprise
++(``scripts/fetch/mon_entreprise_brut_net.py``,
++``tests/temoins/brut_net_mon_entreprise.json``). Un écart y reste, déclaré :
++la part salariale de l'Agirc-Arrco, que le moteur prend à 40 % du taux appelé
++(3,148 % et 8,636 %), quand l'Agirc-Arrco publie 3,15 % et 8,64 %.
++"""
++
++from __future__ import annotations
++
++import json
++import shutil
++import subprocess
++from pathlib import Path
++
++import pytest
++
++RACINE = Path(__file__).resolve().parents[1]
++TEMOIN = RACINE / "tests" / "temoins" / "brut_net_mon_entreprise.json"
++
++#: Le portage : la fiche de chaque cas, mensuelle, et le brut d'un net.
++_PORTAGE = """
++import { readFileSync } from "node:fs";
++import { CatalogueRegimes, Affiliations } from "./moteur/js/regimes.js";
++import { DonneesMacro } from "./moteur/js/macro.js";
++import { BaremePrelevements, ficheDepuisBrut, salaireBrutDepuisNet }
++  from "./moteur/js/remuneration.js";
++const demandes = JSON.parse(process.argv[1]);
++const paquet = JSON.parse(readFileSync("./moteur/donnees.json", "utf8"));
++const macro = new DonneesMacro(paquet);
++const catalogue = new CatalogueRegimes(paquet);
++const affiliations = new Affiliations(paquet);
++const sortie = demandes.map(({ statut, annee, brut, net, mutuelle }) => {
++  const plafond = macro.plafond_securite_sociale.valeur(2026);
++  const bareme = new BaremePrelevements(paquet.prelevements_remuneration, mutuelle ?? null,
++    plafond);
++  const resultat = {};
++  if (brut !== undefined) {
++    const f = ficheDepuisBrut(bareme, macro, catalogue, affiliations, statut, annee,
++      brut * 12, 0, null, null);
++    resultat.net = f.net / 12;
++    resultat.cout = f.coutDuTravail / 12;
++    resultat.lignes = Object.fromEntries(f.lignes.map((l) => [l.code,
++      [l.salarie / 12, l.employeur / 12]]));
++  }
++  if (net !== undefined) {
++    resultat.brut = salaireBrutDepuisNet(bareme, macro, catalogue, affiliations, statut,
++      annee, net * 12, 0, null) / 12;
++  }
++  return resultat;
++});
++process.stdout.write(JSON.stringify(sortie));
++"""
++
++
++def _portage(demandes: list[dict]) -> list[dict]:
++    if shutil.which("node") is None:
++        pytest.skip("node absent : le portage JavaScript n'est pas vérifiable ici")
++    execution = subprocess.run(
++        ["node", "--input-type=module", "-e", _PORTAGE, json.dumps(demandes)],
++        cwd=RACINE, capture_output=True, text=True, encoding="utf-8", check=False)
++    assert execution.returncode == 0, execution.stderr
++    return json.loads(execution.stdout)
++
++
++def _statut(cadre: bool) -> str:
++    return "salarie_prive_cadre" if cadre else "salarie_prive_non_cadre"
++
++
++@pytest.fixture(scope="module")
++def cas() -> list[dict]:
++    return json.loads(TEMOIN.read_text(encoding="utf-8"))["cas"]
++
++
++def test_le_temoin_porte_la_situation_attendue(cas):
++    """Seize cas de 2026 : huit bruts, cadres et non-cadres, chacun avec la
++    complémentaire santé de 20 € par mois que mon-entreprise retient."""
++    assert len(cas) == 16
++    assert {c["date"][-4:] for c in cas} == {"2026"}
++    assert all(c["sante"] == 20.0 for c in cas)
++
++
++def test_le_net_de_la_fiche_est_celui_de_l_urssaf(cas):
++    """Au centime, une fois retiré l'écart déclaré de l'Agirc-Arrco : la
++    complémentaire santé, la CSG sur sa part patronale et, pour un cadre, la
++    CSG sur la prévoyance de 1,50 % de la tranche 1 sont dans la fiche."""
++    obtenus = _portage([{"statut": _statut(c["cadre"]), "annee": 2026, "brut": c["brut"]}
++                        for c in cas])
++    for attendu, obtenu in zip(cas, obtenus):
++        complementaire = obtenu["lignes"]["agirc_arrco"][0]
++        ecart_agirc = attendu["retraite_complementaire"] - complementaire
++        # L'écart déclaré : 0,002 point de la tranche 1, 0,004 de la tranche 2.
++        t1 = min(attendu["brut"], 4005.0)
++        t2 = min(max(attendu["brut"] - 4005.0, 0.0), 7 * 4005.0)
++        assert ecart_agirc == pytest.approx(0.00002 * t1 + 0.00004 * t2, abs=0.005), attendu
++        assert obtenu["net"] - ecart_agirc == pytest.approx(attendu["net"], abs=0.01), attendu
++        assert obtenu["lignes"]["csg_crds"][0] == pytest.approx(attendu["csg_crds"],
++                                                               abs=0.01), attendu
++
++
++def test_la_complementaire_sante_est_un_forfait_partage_par_moitie():
++    """20 € pour le salarié, 20 € pour l'employeur, au plafond de 2026 ; la
++    CSG et la CRDS, 9,70 %, frappent la part patronale entière (L. 136-1-1) :
++    1,94 € par mois."""
++    [avec] = _portage([{"statut": "salarie_prive_non_cadre", "annee": 2026, "brut": 2500.0}])
++    salarie, employeur = avec["lignes"]["complementaire_sante"]
++    assert salarie == pytest.approx(20.0, abs=1e-6)
++    assert employeur == pytest.approx(20.0, abs=1e-6)
++    # 2 500 × 98,25 % × 9,70 % = 238,25625, plus 20 × 9,70 % = 1,94.
++    assert avec["lignes"]["csg_crds"][0] == pytest.approx(238.25625 + 1.94, abs=1e-6)
++    assert "prevoyance_cadres" not in avec["lignes"]
++
++
++def test_la_prevoyance_des_cadres_est_due_sur_la_tranche_1():
++    """1,50 % de la tranche 1, à la charge de l'employeur, et sa CSG : 52,50 €
++    et 5,0925 € à 3 500 € brut ; 60,075 € et 5,827275 € au-delà du plafond."""
++    bas, haut = _portage([
++        {"statut": "salarie_prive_cadre", "annee": 2026, "brut": 3500.0},
++        {"statut": "salarie_prive_cadre", "annee": 2026, "brut": 8000.0}])
++    assert bas["lignes"]["prevoyance_cadres"] == [0.0, pytest.approx(52.5, abs=1e-6)]
++    assert haut["lignes"]["prevoyance_cadres"] == [0.0, pytest.approx(60.075, abs=1e-6)]
++    assert bas["lignes"]["csg_crds"][0] == pytest.approx(
++        3500 * 0.9825 * 0.097 + (20 + 52.5) * 0.097, abs=1e-6)
++
++
++def test_la_complementaire_sante_n_est_due_que_depuis_2016():
++    """L. 911-7, I, entre en vigueur le 1er janvier 2016 : une fiche de 2015
++    n'en porte pas, une fiche de 2016 la porte."""
++    avant, apres = _portage([
++        {"statut": "salarie_prive_non_cadre", "annee": 2015, "brut": 2500.0},
++        {"statut": "salarie_prive_non_cadre", "annee": 2016, "brut": 2500.0}])
++    assert "complementaire_sante" not in avant["lignes"]
++    assert "complementaire_sante" in apres["lignes"]
++
++
++def test_le_lecteur_peut_dire_sa_propre_mutuelle():
++    """35 € par mois au lieu de 20 : le salarié en paie 15 de plus, et 15 de
++    plus de part patronale entrent dans l'assiette de la CSG, 1,455 € ; le
++    net baisse de 16,455 €."""
++    defaut, sienne = _portage([
++        {"statut": "salarie_prive_non_cadre", "annee": 2026, "brut": 2500.0},
++        {"statut": "salarie_prive_non_cadre", "annee": 2026, "brut": 2500.0,
++         "mutuelle": 35.0}])
++    assert sienne["lignes"]["complementaire_sante"] == [
++        pytest.approx(35.0, abs=1e-6), pytest.approx(35.0, abs=1e-6)]
++    assert defaut["net"] - sienne["net"] == pytest.approx(15 + 15 * 0.097, abs=1e-6)
++
++
++def test_un_net_de_fiche_de_paie_remonte_a_son_brut(cas):
++    """Le net à payer de l'Urssaf, à l'écart déclaré de l'Agirc-Arrco près,
++    remonte au brut d'où il vient, au centime : 1 957,05 € à 2 500 €."""
++    choisis = [c for c in cas if c["brut"] in (1823.03, 2500.0, 5000.0)]
++    fiches = _portage([{"statut": _statut(c["cadre"]), "annee": 2026, "brut": c["brut"]}
++                       for c in choisis])
++    nets = [c["net"] + (c["retraite_complementaire"] - f["lignes"]["agirc_arrco"][0])
++            for c, f in zip(choisis, fiches)]
++    bruts = _portage([{"statut": _statut(c["cadre"]), "annee": 2026, "net": n}
++                      for c, n in zip(choisis, nets)])
++    for c, obtenu in zip(choisis, bruts):
++        assert obtenu["brut"] == pytest.approx(c["brut"], abs=0.01), c
+diff --git a/tests/test_lodeom.py b/tests/test_lodeom.py
+index 7e18e4a9..d8b65ed1 100644
+--- a/tests/test_lodeom.py
++++ b/tests/test_lodeom.py
+@@ -67,6 +67,9 @@ SEUIL_FAMILLE = 3.5 * 11.52 * 1820
+ #: du travail au-delà des 0,49 point que L. 241-13 y fait entrer, l'AGS et le
+ #: financement du dialogue social.
+ HORS_PERIMETRE = 0.0300 - 0.0049 + 0.0025 + 0.00016
++#: Et, hors du périmètre aussi, sa part de la complémentaire santé (L. 911-7) :
++#: le forfait de 20 € par mois en 2026, 240 € l'an.
++SANTE_EMPLOYEUR = 240.0
+ 
+ 
+ @pytest.fixture(scope="module")
+@@ -121,7 +124,8 @@ def test_sous_son_seuil_l_exoneration_efface_tout_le_perimetre(pieces, bareme, m
+     fiche = _fiche(pieces, brut, bareme)
+     assert fiche.lodeom == bareme
+     assert fiche.reduction_generale == pytest.approx(T * brut, rel=1e-4)
+-    assert fiche.cotisations_patronales == pytest.approx(HORS_PERIMETRE * brut, abs=1e-6)
++    assert fiche.cotisations_patronales == pytest.approx(
++        HORS_PERIMETRE * brut + SANTE_EMPLOYEUR, abs=1e-6)
+     assert _employeur(fiche, "maladie") == pytest.approx(0.07 * brut, abs=1e-6)
+     assert _employeur(fiche, "famille") == pytest.approx(0.0345 * brut, abs=1e-6)
+     assert fiche.part_retraite_dans_la_reduction == pytest.approx(0.1667 / T, rel=1e-4)
+diff --git a/tests/test_prelevements_historiques.py b/tests/test_prelevements_historiques.py
+index 424e747e..32e656eb 100644
+--- a/tests/test_prelevements_historiques.py
++++ b/tests/test_prelevements_historiques.py
+@@ -542,7 +542,11 @@ def test_le_salaire_net_de_l_annee_courante_est_celui_de_la_fiche(
+                               simulateur.catalogue, simulateur.affiliations,
+                               "salarie_prive_non_cadre", courante, bruts[courante])
+     assert nets[courante] == pytest.approx(fiche.net, rel=1e-12)
+-    assert nets[1995] / bruts[1995] < nets[courante] / bruts[courante]
++    # La complémentaire santé, que la fiche porte depuis 2016 (L. 911-7), et
++    # la CSG sur sa part patronale mises à part : 1995 retirait plus.
++    sante = next(l for l in fiche.lignes if l.code == "complementaire_sante")
++    sans_sante = nets[courante] + sante.salarie + sante.employeur * 0.097
++    assert nets[1995] / bruts[1995] < sans_sante / bruts[courante]
+ 
+ 
+ #: Les postes de la fiche d'un indépendant que l'histoire refait.
+@@ -1005,7 +1009,10 @@ def test_les_parts_deductibles_se_lisent_dans_legi():
+ def test_le_salaire_imposable_de_l_annee_courante_est_celui_de_la_fiche(
+         simulateur, courants, portage, simulateur_du_portage):
+     """L'année courante, le salaire imposable est le brut de la fiche de paie
+-    moins ses cotisations et sa CSG déductible, sur le brut abattu de 1,75 %."""
++    moins ses cotisations et sa CSG déductible, sur le brut abattu de 1,75 %
++    et sur la part patronale de la complémentaire santé ; cette part patronale
++    s'y ajoute (CGI, art. 83, 1° quater, dernier alinéa) : la salariale, que
++    la fiche compte dans les cotisations, s'en déduit."""
+     carriere = _au_portage(
+         simulateur_du_portage, annee_naissance=1970, sexe="H",
+         affiliation="salarie_prive_non_cadre", age_debut=21, age_liquidation=67,
+@@ -1018,9 +1025,10 @@ def test_le_salaire_imposable_de_l_annee_courante_est_celui_de_la_fiche(
+                               "salarie_prive_non_cadre", courante, bruts[courante])
+     profil = courants.profil("salarie_prive")
+     cotisations = sum(l.salarie for l in fiche.lignes if l.code != "csg_crds")
+-    assiette = fiche.brut * (1.0 - profil.abattement_frais[0].taux)
++    sante = next(l for l in fiche.lignes if l.code == "complementaire_sante").employeur
++    assiette = fiche.brut * (1.0 - profil.abattement_frais[0].taux) + sante
+     assert imposables[courante] == pytest.approx(
+-        fiche.brut - cotisations - profil.csg_deductible * assiette, rel=1e-9)
++        fiche.brut - cotisations - profil.csg_deductible * assiette + sante, rel=1e-9)
+     assert set(imposables) == set(portage.revenus_nets(simulateur_du_portage, carriere))
+ 
+ 
+diff --git a/tests/test_remuneration.py b/tests/test_remuneration.py
+index f34ecfa5..5c82515d 100644
+--- a/tests/test_remuneration.py
++++ b/tests/test_remuneration.py
+@@ -148,17 +148,20 @@ def test_la_reduction_s_eteint_a_trois_smic(pieces):
+ # -- le calcul fait ce qu'il dit ---------------------------------------------
+ 
+ 
+-def test_le_net_d_un_salarie_du_prive_vaut_bien_environ_79_pour_cent_du_brut(pieces):
+-    """Le chiffre que porte n'importe quelle fiche de paie non cadre.
++def test_le_net_d_un_salarie_du_prive_vaut_bien_environ_78_pour_cent_du_brut(pieces):
++    """Le chiffre que porte n'importe quelle fiche de paie non cadre au SMIC.
+ 
+     11,31 points de retraite (6,90 + 0,40 + 3,15 + 0,86), 9,04 de CSG-CRDS après
+-    abattement : il reste 79,2 %. Une fourchette large suffit à attraper une
+-    erreur de barème ; elle n'est pas là pour valider un centime.
++    abattement : il reste 79,2 %. La complémentaire santé obligatoire depuis
++    2016, 20 € par mois et la CSG sur les 20 € de l'employeur, en retire 1,2
++    point au SMIC : 78,0 %, les 1 421,17 € de l'Urssaf pour 1 823,03 €. Une
++    fourchette large suffit à attraper une erreur de barème ; elle n'est pas
++    là pour valider un centime.
+     """
+     actuel, _ = _blocs(pieces)
+     fiche = ConstructeurFiche(pieces["bareme"]).fiche(
+         ANNEE, pieces["smic"], pieces["plafond"], pieces["smic"], actuel)
+-    assert 0.78 < fiche.net / fiche.brut < 0.80
++    assert 0.775 < fiche.net / fiche.brut < 0.785
+ 
+ 
+ def test_le_brut_retrouve_a_cout_donne_epuise_ce_cout(pieces):

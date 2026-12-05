@@ -1,0 +1,736 @@
+diff --git a/data/reference/legislation/journal_de_veille/2026-11-21-pension-etrangere-des-residents.yaml b/data/reference/legislation/journal_de_veille/2026-11-21-pension-etrangere-des-residents.yaml
+new file mode 100644
+index 0000000..639c6eb
+--- /dev/null
++++ b/data/reference/legislation/journal_de_veille/2026-11-21-pension-etrangere-des-residents.yaml
+@@ -0,0 +1,19 @@
++date: "2026-11-21"
++session: "action 138 : la pension étrangère de qui réside en France, sa CSG et son impôt"
++consulte: >-
++  L'index LEGI du dépôt : article 1417 du code général des impôts
++  (LEGIARTI000053544248, en vigueur au 1er janvier 2026). BOFiP :
++  BOI-RES-RSA-000219-20250811. Notice 2041 GG, revenus 2025 (impots.gouv.fr).
++  Rapport n° 231 (2015-2016) du Sénat sur l'avenant franco-allemand du
++  31 mars 2015.
++trouve: >-
++  Le revenu fiscal de référence compte les revenus qu'une convention exonère
++  (art. 1417, IV, 1°, c). La CSG, la CRDS et la CASA frappent la pension de
++  source étrangère de qui est domicilié en France et à la charge d'un régime
++  français d'assurance maladie, sauf convention qui exclut l'imposition par la
++  France ; les pensions légales allemandes sont imposées par la France depuis
++  2016. Détail : docs/feuille_de_route/138/2026-11-21-pension-etrangere-des-residents.md.
++reste: >-
++  Les conventions État par État, et la pension publique étrangère qu'elles
++  réservent à l'État qui la paie ; la convention franco-suisse de 1966 (articles
++  20 et 21), non relue.
+diff --git a/docs/feuille_de_route/138/2026-11-21-pension-etrangere-des-residents.md b/docs/feuille_de_route/138/2026-11-21-pension-etrangere-des-residents.md
+new file mode 100644
+index 0000000..2f69acc
+--- /dev/null
++++ b/docs/feuille_de_route/138/2026-11-21-pension-etrangere-des-residents.md
+@@ -0,0 +1,58 @@
++# La pension étrangère de qui réside en France : sa CSG, et ce qu'elle change à la pension française
++
++**La demande.** Le propriétaire, le 21 novembre 2026 : « on a pas trop parlé
++des étrangers, des Français à l'étranger et d'autres cas de ce style ». L'état
++des lieux a relevé, parmi trois manques, la pension étrangère du frontalier
++revenu en France (465 000 frontaliers en 2021, Insee Première n° 2027) : ni
++nettée ni comptée dans l'impôt. Écart au droit, corrigé sans accord préalable
++(règle 1 du projet).
++
++**Ce que le droit dit, lu le 21 novembre 2026.**
++
++- Revenu fiscal de référence : il compte les revenus « exonérés par
++  application d'une convention internationale relative aux doubles
++  impositions » (CGI, art. 1417, IV, 1°, c ; index LEGI, version du
++  1er janvier 2026).
++- Contributions sociales : la CSG (CSS, L. 136-1), la CRDS (ordonnance
++  n° 96-50, art. 14) et la CASA (L. 137-41) frappent toute pension, quelle que
++  soit sa source, de qui est domicilié en France et à la charge d'un régime
++  français d'assurance maladie, « sous réserve » que la convention fiscale
++  n'exclue pas l'imposition par la France (BOI-RES-RSA-000219, 11 août 2025,
++  qui cite CE, 25 octobre 2024, n° 473997). Taux : ceux de la tranche du
++  foyer ; la CASA aux seuls taux médian et plein ; CSG déductible de 5,90 %
++  au taux plein (notice 2041 GG, revenus 2025, tableaux 1 à 4).
++- Allemagne : l'avenant du 31 mars 2015 réserve à la France, depuis 2016,
++  l'imposition des pensions des assurances sociales légales allemandes de ses
++  résidents (rapport Doligé, Sénat n° 231, 2015-2016). La CSG y est donc due.
++  La Suisse : convention non relue ici.
++
++**Ce qui a été fait.**
++
++1. Le revenu fiscal présumé compte les pensions étrangères servies au même
++   mois que la pension affichée (`contexte.js`, `Montants.depuis`, `foyer`) :
++   la tranche de CSG de la pension française peut monter.
++2. L'impôt de chaque année déclare la pension étrangère, moins sa CSG
++   déductible (`pensionsEtrangeresImposables`, `impotsParAnnee`) ; la pension
++   française supporte sa part de l'impôt des pensions, au prorata ; la pension
++   du départ après impôt aussi (`pensionApresImpotDe`).
++3. La pension étrangère paie la CSG, la CRDS et la CASA de la tranche du
++   foyer (`Montants.tauxPensionEtrangere`), et la page du simulateur le dit
++   sous la note des pensions étrangères.
++
++Tests : `tests/js/pension-etrangere-residente.test.js` (six essais) et
++`test_la_pension_etrangere_de_qui_reside_en_france_dit_ses_prelevements`,
++vus rouges avant le code. Aucun témoin de simulation ni de page ne bouge.
++
++**Exemple.** Né le 15 mars 1958, salarié du privé depuis 1980, parti en
++avril 2022, résidant en France, pension suisse de 1 500 € par mois : la
++pension française passe du taux médian de CSG au taux plein (prélèvements de
++7,66 % à 9,36 %) ; la pension suisse paie 9,1 %, 137 € par mois, que le modèle
++ne prélevait pas ; l'impôt 2026 de la pension française passe de 910 € à
++3 058 € ; le taux de remplacement après impôt au départ, de 71,5 % à 66,1 %.
++
++**Reste, déclaré dans la limite 5 ante ter (1).** Les conventions ne sont pas
++lues État par État : la CSG est prélevée même sur une pension que sa
++convention réserve à l'État qui la paie, souvent celle d'un ancien
++fonctionnaire de cet État ; la saisie ne dit pas si la pension est publique.
++La CSG déductible se retire l'année même, non l'année suivante. Ni l'impôt de
++l'État source, ni ses cotisations sociales.
+diff --git a/docs/limites/5-ante-ter-net-et-brut.md b/docs/limites/5-ante-ter-net-et-brut.md
+index 710db41..f688e4b 100644
+--- a/docs/limites/5-ante-ter-net-et-brut.md
++++ b/docs/limites/5-ante-ter-net-et-brut.md
+@@ -9,8 +9,10 @@ foyer, perçu l'avant-dernière année, et en tire quatre cas pour une part de
+ quotient familial (montants 2026, revalorisés chaque année sur les prix) :
+ exonéré jusqu'à <!--chiffre:valeur(data/reference/legislation/prelevements_remuneration.yaml:pensions.bareme_csg.libelle=exonéré.revenu_fiscal_maximum)-->13 048<!--/--> €, <!--chiffre:valeur(data/reference/legislation/prelevements_remuneration.yaml:pensions.bareme_csg.libelle=taux réduit.taux*100)-->3,80<!--/--> % jusqu'à <!--chiffre:valeur(data/reference/legislation/prelevements_remuneration.yaml:pensions.bareme_csg.libelle=taux réduit.revenu_fiscal_maximum)-->17 057<!--/--> €, <!--chiffre:valeur(data/reference/legislation/prelevements_remuneration.yaml:pensions.bareme_csg.libelle=taux médian.taux*100)-->6,60<!--/--> % sous <!--chiffre:valeur(data/reference/legislation/prelevements_remuneration.yaml:pensions.bareme_csg.libelle=taux médian.revenu_fiscal_maximum)-->26 472<!--/--> €,
+ <!--chiffre:valeur(data/reference/legislation/prelevements_remuneration.yaml:pensions.bareme_csg.libelle=taux plein.taux*100)-->8,30<!--/--> % dès ce seuil. Le simulateur lit ce revenu dans un champ facultatif ; sans lui,
+-il le présume fait des seules pensions du foyer — celle du système 1 et les
+-ressources du conjoint déclaré —, abattues de <!--chiffre:valeur(data/reference/legislation/prelevements_remuneration.yaml:pensions.abattement_pensions.taux*100)-->10<!--/--> %. Le foyer compte une part,
++il le présume fait des seules pensions du foyer — celle du système 1, les
++pensions étrangères de qui réside en France, que le revenu fiscal compte même
++quand une convention les exonère (code général des impôts, article 1417, IV,
++1°, c), et les ressources du conjoint déclaré —, abattues de <!--chiffre:valeur(data/reference/legislation/prelevements_remuneration.yaml:pensions.abattement_pensions.taux*100)-->10<!--/--> %. Le foyer compte une part,
+ deux avec un conjoint. Au taux plein, la CSG fait <!--chiffre:valeur(data/reference/legislation/prelevements_remuneration.yaml:pensions.csg_taux_plein*100)-->8,30<!--/--> %, la CRDS
+ <!--chiffre:valeur(data/reference/legislation/prelevements_remuneration.yaml:pensions.crds*100)-->0,50<!--/--> % et la CASA <!--chiffre:valeur(data/reference/legislation/prelevements_remuneration.yaml:pensions.casa*100)-->0,30<!--/--> %, soit **<!--chiffre:mesure(prelevement_pension)-->9,10<!--/--> %** ;
+ la CRDS suit la CSG hors de l'exonération, la CASA et la cotisation maladie
+@@ -27,6 +29,29 @@ non, d'où un euro de revenu fiscal au seuil du taux réduit. Les cinq
+ systèmes notionnels gardent le taux de la
+ personne au système 1, et la page le dit sous la clé de lecture.
+ 
++**La pension étrangère de qui réside en France pèse sur l'impôt de sa
++pension française.** Le foyer la déclare, chaque année où elle est servie,
++moins la CSG déductible au taux plein (notice 2041 GG) : imposée en France,
++ou réservée par la convention fiscale à l'État qui la sert, qui accorde alors
++un crédit égal à l'impôt français qui lui correspond, elle porte au même taux
++moyen la pension française, qui ne supporte que sa part de l'impôt du foyer ;
++la pension du départ après impôt, celle du taux de remplacement, aussi. Elle
++paie elle-même la CSG, la CRDS et la CASA de la tranche du foyer, que la page
++dit sous la note des pensions étrangères : le code de la sécurité sociale les
++assoit sur toute pension, quelle que soit sa source, de qui est domicilié en
++France et à la charge d'un régime français d'assurance maladie (L. 136-1,
++L. 137-41), ce que sa pension française rend certain (règlement (CE)
++n° 883/2004, art. 23). La doctrine les écarte quand la convention fiscale
++exclut l'imposition de la pension par la France (BOI-RES-RSA-000219, du
++11 août 2025) : le modèle ne lit pas les conventions État par État et les
++prélève toujours, ce qui est juste pour les pensions légales allemandes
++depuis 2016, que l'avenant du 31 mars 2015 réserve à la France, mais trop pour
++une pension que sa convention réserve à l'État qui la paie, souvent celle
++d'un ancien fonctionnaire de cet État. Ni l'impôt de l'État qui la sert, ni ses
++cotisations sociales ne sont calculés ; la CSG déductible se retire l'année
++même, et non l'année suivante où elle est payée ; une convention qui
++l'exonérerait sans taux effectif n'est pas lue.
++
+ **2. La cotisation maladie des pensions est comptée au système 1, et les cinq
+ autres gardent le taux qui en résulte.** Trois ont survécu, réduites, à la
+ hausse de la CSG de 1998 : <!--chiffre:valeur(data/reference/legislation/prelevements_remuneration.yaml:pensions.maladie_complementaire.taux*100)-->1<!--/--> % sur ce que servent les complémentaires de
+diff --git a/moteur/js/contexte.js b/moteur/js/contexte.js
+index 0e40082..fc36ed7 100644
+--- a/moteur/js/contexte.js
++++ b/moteur/js/contexte.js
+@@ -25,6 +25,7 @@ import { Restitution } from "./restitution.js";
+ import { assietteMaladie, salaireBrutDepuisNet, salaireNetDepuisBrut } from "./remuneration.js";
+ import { Simulateur, niveauPourPension } from "./simulateur.js";
+ import { REGIMES_CODE_DES_PENSIONS } from "./droit/coordonner.js";
++import { pensionsEtrangeresServies } from "./droit/etranger.js";
+ import { euros } from "./format.js";
+ import { agesDeLEstimation } from "./pilote.js";
+ import { agesBalayes, depart as departDuCycle } from "./cycle-de-vie.js";
+@@ -1084,11 +1085,14 @@ function partsDuFoyer(saisie) {
+ }
+ 
+ /**
+- * Les pensions du foyer, une par pensionné : la sienne, et les ressources que
+- * la saisie prête au conjoint déclaré.
++ * Les pensions du foyer, une par pensionné : la sienne, ses pensions
++ * étrangères comprises (`etrangeres`), et les ressources que la saisie prête au
++ * conjoint déclaré. Le revenu fiscal de référence compte les revenus qu'une
++ * convention fiscale exonère (CGI, art. 1417, IV, 1°, c) : la pension
++ * étrangère y entre, que la France l'impose ou non.
+  */
+-function foyer(saisie, pension) {
+-  const pensions = [pension];
++function foyer(saisie, pension, etrangeres = 0) {
++  const pensions = [pension + etrangeres];
+   if (saisie.conjoint && saisie.ressources_conjoint) pensions.push(saisie.ressources_conjoint);
+   return pensions;
+ }
+@@ -1101,13 +1105,13 @@ function foyer(saisie, pension) {
+  * petit. La cotisation maladie, qui dépend de la part complémentaire, n'y
+  * entre pas.
+  */
+-function pensionSaisieBrute(saisie, pensions) {
++function pensionSaisieBrute(saisie, pensions, etrangeres = 0) {
+   const annuelle = saisie.pension * MOIS_PAR_AN;
+   if (!saisie.enNet) return annuelle;
+   const parts = partsDuFoyer(saisie);
+   for (const tranche of pensions.bareme_csg) {
+     const brute = annuelle / (1 - pensions.tauxDeLaTranche(tranche));
+-    const revenu = pensions.revenuFiscalPresume(foyer(saisie, brute));
++    const revenu = pensions.revenuFiscalPresume(foyer(saisie, brute, etrangeres));
+     if (pensions.tranche(revenu, parts) === tranche) return brute;
+   }
+   return annuelle
+@@ -1120,18 +1124,21 @@ function pensionSaisieBrute(saisie, pensions) {
+  * Le revenu que la saisie dit l'emporte. Sinon, la présomption
+  * `aucun_autre_revenu_que_ses_pensions` : la pension du système 1 — celle que
+  * la personne saisit quand elle saisit sa pension, sinon `pension`, celle que
+- * la simulation lui sert, annuelle, en euros de l'année de référence —, et les
+- * ressources du conjoint, abattues de 10 %. `null` quand il n'y a encore ni
+- * l'une ni l'autre.
++ * la simulation lui sert, annuelle, en euros de l'année de référence —, ses
++ * pensions étrangères (`etrangeres`, dans les mêmes euros), et les ressources
++ * du conjoint, abattues de 10 %. `null` quand il n'y a encore ni l'une ni
++ * l'autre.
+  */
+-function revenuFiscalDuFoyer(saisie, pensions, pension) {
++function revenuFiscalDuFoyer(saisie, pensions, pension, etrangeres = 0) {
+   if (saisie.revenu_fiscal !== null && saisie.revenu_fiscal !== undefined) {
+     return [saisie.revenu_fiscal, false];
+   }
+   let annuelle = pension;
+-  if (saisie.saisie_par === "pension") annuelle = pensionSaisieBrute(saisie, pensions);
++  if (saisie.saisie_par === "pension") {
++    annuelle = pensionSaisieBrute(saisie, pensions, etrangeres);
++  }
+   if (annuelle === null) return [null, false];
+-  return [pensions.revenuFiscalPresume(foyer(saisie, annuelle)), true];
++  return [pensions.revenuFiscalPresume(foyer(saisie, annuelle, etrangeres)), true];
+ }
+ 
+ /**
+@@ -1253,6 +1260,16 @@ export class Montants {
+     this.parts = maladie?.parts ?? 1;
+     this.bareme = maladie?.bareme ?? null;
+     this.saisie = maladie?.saisie ?? null;
++    // Les pensions étrangères de qui réside en France, annuelles, en euros de
++    // l'année de référence : elles entrent à son revenu fiscal présumé.
++    this.etrangeres = maladie?.etrangeres ?? 0;
++    // Ce que la CSG, la CRDS et la CASA de sa tranche prennent à ces pensions :
++    // dues sur toute pension, quelle que soit sa source, par qui est domicilié
++    // en France et à la charge d'un régime français d'assurance maladie (CSS,
++    // L. 136-1 et L. 137-41 ; ordonnance n° 96-50, art. 14 ; BOI-RES-RSA-000219),
++    // ce que la pension française rend certain (règlement (CE) n° 883/2004,
++    // art. 23) ; aucune cotisation maladie. Zéro hors de France.
++    this.tauxPensionEtrangere = maladie?.tauxPensionEtrangere ?? 0;
+     // Qui réside hors de France : la cotisation maladie sur la pension de base
+     // du régime général, et la part de celle-ci dans la pension ; si la France
+     // prend en charge ses soins, et pourquoi (`couvertureFrancaise`).
+@@ -1297,11 +1314,23 @@ export class Montants {
+     const actuel = comparaison ? (comparaison.actuel ?? null) : null;
+     let servie = null;
+     let coefficient = 1;
++    let etrangeres = 0;
+     if (actuel !== null) {
+       const aujourdhui = comparaison.aujourd_hui ?? null;
+       servie = aujourdhui === null ? null : aujourdhui.actuel;
+       coefficient = servie !== null ? comparaison.coefficient_euros_aujourd_hui
+         : comparaison.coefficient_euros_constants;
++      // Les pensions étrangères servies au même mois — le départ, ou janvier
++      // de l'année courante pour qui est déjà parti —, en euros de l'année de
++      // référence.
++      const carriere = comparaison.carriere ?? null;
++      if (carriere && carriere.pensionsEtrangeres.length > 0) {
++        const { annee_courante: courante, annee_euros_constants: euros } = simulateur.parametres;
++        const depart = carriere.dateLiquidation;
++        const mois = servie !== null && depart.annee < courante
++          ? new DateMois(courante, 1) : depart;
++        etrangeres = pensionsEtrangeresServies(simulateur.macro, carriere, mois, euros);
++      }
+     }
+     // QUI RÉSIDE HORS DE FRANCE : l'accord que le tableau donne à son État
+     // aujourd'hui dit si les règlements européens décident de ses soins.
+@@ -1309,7 +1338,7 @@ export class Montants {
+       simulateur.macro.paquet.accords_internationaux ?? {}, saisie.residence,
+       `${String(simulateur.parametres.annee_courante).padStart(4, "0")}-01-01`);
+     return Montants.duFoyer(saisie, pensions, actuel, servie, coefficient,
+-      rapport, rapportProposition, europeen);
++      rapport, rapportProposition, europeen, etrangeres);
+   }
+ 
+   /**
+@@ -1317,7 +1346,9 @@ export class Montants {
+    * CASA de SA tranche de L. 136-8, et la cotisation maladie de la part
+    * complémentaire de sa pension du scénario 1 — `actuel` au départ,
+    * `aujourdhui` pour qui est déjà parti, que `coefficient` mène en euros de
+-   * l'année de référence. Un allocataire de l'ASPA est exonéré de tout
++   * l'année de référence. Le revenu fiscal présumé compte aussi ses pensions
++   * étrangères servies au même mois (`etrangeres`), qu'une convention fiscale
++   * exonère ou non (CGI, art. 1417, IV, 1°, c). Un allocataire de l'ASPA est exonéré de tout
+    * (L. 136-1-2, II 1° ; D. 242-9, 2°). Sans pension, ni saisie qui en dise
+    * une, ni revenu fiscal dit : le taux plein, comme avant toute simulation.
+    * Les cinq autres scénarios gardent ce taux : la réforme, par hypothèse, ne
+@@ -1335,7 +1366,7 @@ export class Montants {
+    * `partRegimesSpeciaux` est ce qu'elle prend à la pension, au taux plein.
+    */
+   static duFoyer(saisie, pensions, actuel = null, aujourdhui = null, coefficient = 1,
+-    rapport = 0, rapportProposition = 0, europeen = false) {
++    rapport = 0, rapportProposition = 0, europeen = false, etrangeres = 0) {
+     let part = 0;
+     let minimum = 0;
+     let pension = null;
+@@ -1373,7 +1404,7 @@ export class Montants {
+           bareme: pensions, saisie,
+         });
+     }
+-    const [revenu, presume] = revenuFiscalDuFoyer(saisie, pensions, pension);
++    const [revenu, presume] = revenuFiscalDuFoyer(saisie, pensions, pension, etrangeres);
+     const parts = partsDuFoyer(saisie);
+     let tranche;
+     if (minimum > 0) {
+@@ -1393,6 +1424,7 @@ export class Montants {
+       partRegimesSpeciaux: speciaux, tauxRegimesSpeciaux: regimesSpeciaux,
+       tranche: tranche.libelle, tauxCsg: tranche.taux, revenuFiscal: revenu,
+       revenuPresume: presume, aspa: minimum > 0, parts, bareme: pensions, saisie,
++      etrangeres, tauxPensionEtrangere: actuel !== null ? taux : 0,
+     });
+   }
+ 
+@@ -1493,7 +1525,7 @@ export class Montants {
+       tranche = bareme.bareme_csg[0];
+     } else {
+       const revenu = !this.revenuPresume && this.revenuFiscal !== null
+-        ? this.revenuFiscal : bareme.revenuFiscalPresume(foyer(this.saisie, total));
++        ? this.revenuFiscal : bareme.revenuFiscalPresume(foyer(this.saisie, total, this.etrangeres));
+       tranche = bareme.tranche(revenu, this.parts);
+     }
+     const speciaux = tranche.maladie ? this.partRegimesSpeciaux : 0;
+diff --git a/moteur/js/cycle-de-vie.js b/moteur/js/cycle-de-vie.js
+index c7d4bf3..fd48063 100644
+--- a/moteur/js/cycle-de-vie.js
++++ b/moteur/js/cycle-de-vie.js
+@@ -221,6 +221,7 @@ import {
+ } from "./impot-revenu.js";
+ import { agesDeLEstimation } from "./pilote.js";
+ import { faireVivre, RevalorisationServie } from "./revalorisation.js";
++import { pensionEtrangereAnnuelle, pensionsEtrangeresServies } from "./droit/etranger.js";
+ import { exp, log, pow } from "./libm.js";
+ 
+ /**
+@@ -335,11 +336,21 @@ export class Convention {
+  * - `sur_la_pension` : la part de l'impôt que supporte la pension : au prorata
+  *   des revenus après leurs abattements (`partDeLaPension`) ;
+  * - `benefice` : le bénéfice imposable de l'année, en euros courants, que le
+- *   foyer déclare en plus de son salaire (`beneficesParAnnee`).
++ *   foyer déclare en plus de son salaire (`beneficesParAnnee`) ;
++ * - `pension_etrangere` et `sur_la_pension_etrangere` : la pension étrangère
++ *   imposable que le foyer résidant en France déclare en plus
++ *   (`pensionsEtrangeresImposables`), et la part de l'impôt du foyer qui lui
++ *   revient : la France la prélève, ou l'efface par le crédit d'impôt égal à
++ *   l'impôt français que la convention fiscale accorde ; aucune des deux ne
++ *   pèse sur la pension française ni sur le salaire.
+  */
+ export class ImpotDeLAnnee {
+-  constructor({ annee, salaire, pension, foyer, sur_la_pension, benefice = 0.0 }) {
+-    Object.assign(this, { annee, salaire, pension, foyer, sur_la_pension, benefice });
++  constructor({ annee, salaire, pension, foyer, sur_la_pension, benefice = 0.0,
++    pension_etrangere = 0.0, sur_la_pension_etrangere = 0.0 }) {
++    Object.assign(this, {
++      annee, salaire, pension, foyer, sur_la_pension, benefice, pension_etrangere,
++      sur_la_pension_etrangere,
++    });
+     Object.freeze(this);
+   }
+ 
+@@ -350,7 +361,7 @@ export class ImpotDeLAnnee {
+ 
+   /** Ce que supporte le revenu d'activité, salaire ou bénéfice. */
+   get sur_le_salaire() {
+-    return this.foyer.impot - this.sur_la_pension;
++    return this.foyer.impot - this.sur_la_pension - this.sur_la_pension_etrangere;
+   }
+ }
+ 
+@@ -1537,6 +1548,40 @@ function partageDesImposables(simulateur, carriere, imposables) {
+   return [salaires, benefices];
+ }
+ 
++/**
++ * Les pensions étrangères que déclare chaque année `annees` le foyer de
++ * `carriere` qui réside en France, en euros courants, en une `Map` : ce que
++ * chacune sert dans l'année (`pensionEtrangereAnnuelle`), depuis son premier
++ * mois, moins la CSG déductible de l'année au taux plein (CGI,
++ * art. 154 quinquies ; notice 2041 GG : 5,90 % de la pension depuis les
++ * revenus de 2018), la seule cotisation de sécurité sociale française qu'elle
++ * paie. Elle entre au revenu du foyer que la convention fiscale réserve ou
++ * non sa pension à l'État qui la sert : imposée en France, ou exonérée par un
++ * crédit d'impôt égal à l'impôt français qui lui correspond, elle porte au
++ * même taux la pension française et le salaire, qu'elle soit imposée en
++ * France ou non. Le foyer de qui réside hors de France ne la déclare pas.
++ */
++export function pensionsEtrangeresImposables(simulateur, carriere, annees) {
++  const imposables = new Map();
++  if (carriere.residence || carriere.pensionsEtrangeres.length === 0) return imposables;
++  const historique = historiqueDe(simulateur);
++  for (const annee of annees) {
++    let servie = 0.0;
++    for (const pension of carriere.pensionsEtrangeres) {
++      const mois = pension.debut.annee < annee ? 12
++        : pension.debut.annee === annee ? 13 - pension.debut.mois : 0;
++      if (mois > 0) {
++        servie += pensionEtrangereAnnuelle(simulateur.macro, pension, annee) * mois / 12;
++      }
++    }
++    if (servie > 0.0) {
++      imposables.set(annee,
++        servie * (1.0 - historique.tauxDeductiblePensionAnnuel(annee, new Map())));
++    }
++  }
++  return imposables;
++}
++
+ /**
+  * La part de l'impôt d'un foyer que supporte sa pension : au prorata des
+  * revenus après leurs abattements de 10 %, le bénéfice tel que l'impôt le
+@@ -1566,7 +1611,10 @@ function partDeLaPension(impot) {
+  * d'indépendant, son bénéfice imposable, sa catégorie et s'il est d'un artisan
+  * (`partageDesImposables`) ; la taxe complémentaire des bénéfices de l'année
+  * précédente, celle des revenus de 1959 comprise, se déduit du revenu global de
+- * l'année où le foyer la paie.
++ * l'année où le foyer la paie. `etrangeres` donne la pension étrangère que le
++ * foyer déclare en plus (`pensionsEtrangeresImposables`) : l'impôt des
++ * pensions se partage entre elle et la pension française au prorata de leurs
++ * montants imposables.
+  *
+  * Chaque année de retraite se compte vécue en entier : l'impôt plus faible de
+  * l'année que le décès interrompt n'est pas calculé. L'année du départ, le
+@@ -1577,7 +1625,7 @@ function partDeLaPension(impot) {
+  * pas d'impôt.
+  */
+ export function impotsParAnnee(simulateur, flux, carriere, parts, salaires,
+-  indexation = "prix", derniere = null, benefices = new Map()) {
++  indexation = "prix", derniere = null, benefices = new Map(), etrangeres = new Map()) {
+   const pensions = new Map();
+   for (const [annee, niveau] of flux.niveaux) {
+     const servieDansLAnnee = niveau * flux.servi(annee);
+@@ -1598,18 +1646,22 @@ export function impotsParAnnee(simulateur, flux, carriere, parts, salaires,
+     if (parametres === undefined) continue;
+     const salaire = salaires.get(annee) ?? 0.0;
+     const pension = pensions.get(annee) ?? 0.0;
++    const etrangere = etrangeres.get(annee) ?? 0.0;
+     const [benefice, categorie, artisan] = benefices.get(annee) ?? [0.0, "bic", false];
+     const [precedent, categoriePrecedente, artisanPrecedent] = benefices.get(annee - 1)
+       ?? [0.0, "bic", false];
+     const payee = precedent > 0.0 ? taxeComplementaireDesRevenus(
+       foyerDeLAnnee(carriere, annee - 1, 0.0, 0.0, precedent, categoriePrecedente,
+         artisanPrecedent), annee - 1, taxes) : 0.0;
+-    const foyer = impotAuxParametres(foyerDeLAnnee(carriere, annee, salaire, pension, benefice,
+-      categorie, artisan, payee), parametres);
++    const foyer = impotAuxParametres(foyerDeLAnnee(carriere, annee, salaire,
++      pension + etrangere, benefice, categorie, artisan, payee), parametres);
++    const surLesPensions = (foyer.impot - foyer.taxe_complementaire) * partDeLaPension(foyer);
++    const francaise = pension + etrangere > 0.0 ? pension / (pension + etrangere) : 0.0;
+     impots.set(annee, new ImpotDeLAnnee({
+       annee, salaire, pension, foyer,
+-      sur_la_pension: (foyer.impot - foyer.taxe_complementaire) * partDeLaPension(foyer),
+-      benefice,
++      sur_la_pension: surLesPensions * francaise,
++      benefice, pension_etrangere: etrangere,
++      sur_la_pension_etrangere: surLesPensions * (1.0 - francaise),
+     }));
+   }
+   return impots;
+@@ -1629,8 +1681,9 @@ export function avecLImpot(simulateur, flux, carriere, parts, imposables,
+   indexation = "prix", derniere = null) {
+   const [salaires, benefices] = imposables === null ? [new Map(), new Map()]
+     : partageDesImposables(simulateur, carriere, imposables);
++  const annees = new Set([...salaires.keys(), ...benefices.keys(), ...flux.niveaux.keys()]);
+   const impots = impotsParAnnee(simulateur, flux, carriere, parts, salaires, indexation,
+-    derniere, benefices);
++    derniere, benefices, pensionsEtrangeresImposables(simulateur, carriere, annees));
+   let apres = null;
+   let dernier = null;
+   if (flux.revenus_nets !== null && imposables !== null) {
+@@ -1739,7 +1792,9 @@ function remplacementApresImpotDe(simulateur, comparaison, scenario, flux, conve
+ /**
+  * La pension du premier mois servi, annualisée (`pensionAuDepart`), nette des
+  * prélèvements de son année et de l'impôt d'une année entière de cette pension,
+- * déclarée seule au barème de l'année du départ.
++ * déclarée seule au barème de l'année du départ — avec, pour qui réside en
++ * France, les pensions étrangères servies ce mois, moins leur CSG déductible,
++ * dont elle ne supporte que l'impôt de sa part (`pensionsEtrangeresImposables`).
+  */
+ function pensionApresImpotDe(simulateur, comparaison, scenario, flux, convention, parts) {
+   const annee = flux.annee_liquidation;
+@@ -1747,10 +1802,14 @@ function pensionApresImpotDe(simulateur, comparaison, scenario, flux, convention
+   const parametres = baremesDeLImpot(simulateur, flux.indexation_impot,
+     Math.max(...flux.niveaux.keys())).get(annee);
+   const imposable = brute * (1.0 - (flux.exoneree.get(annee) ?? 0.0)) * parts.get(annee);
++  const carriere = comparaison.carriereDe(scenario);
++  const etrangere = carriere.residence ? 0.0
++    : pensionsEtrangeresServies(simulateur.macro, carriere, carriere.dateLiquidation, annee)
++      * (1.0 - historiqueDe(simulateur).tauxDeductiblePensionAnnuel(annee, new Map()));
+   const impot = parametres === undefined ? 0.0 : impotAuxParametres(
+-    foyerDeLAnnee(comparaison.carriereDe(scenario), annee, 0.0, imposable),
+-    parametres).impot;
+-  return brute * convention.retenu(annee) - impot;
++    foyerDeLAnnee(carriere, annee, 0.0, imposable + etrangere), parametres).impot;
++  const part = imposable + etrangere > 0.0 ? imposable / (imposable + etrangere) : 0.0;
++  return brute * convention.retenu(annee) - impot * part;
+ }
+ 
+ // -- les indicateurs ---------------------------------------------------------
+diff --git a/moteur/js/pages.js b/moteur/js/pages.js
+index 1bc26dc..2f8ed99 100644
+--- a/moteur/js/pages.js
++++ b/moteur/js/pages.js
+@@ -4736,15 +4736,36 @@ pension provisoire, soit ${g.euros(progressive.montant_servi / 12)} bruts par mo
+ de ${annee}, en plus de votre salaire à temps partiel. ${complete}</div>`;
+ }
+ 
++/**
++ * La phrase qui dit, à qui réside en France, ce que la CSG, la CRDS et la CASA
++ * de sa tranche prennent à ses pensions étrangères, au mois de la pension
++ * affichée, en euros de l'année de référence ; `""` sans elles.
++ */
++function prelevementsDeLaPensionEtrangere(montants) {
++  if (montants === null || montants.etrangeres <= 0 || montants.nonResident) return "";
++  const taux = montants.tauxPensionEtrangere;
++  if (taux <= 0) {
++    return ` Résidant en France, vous ne payez sur elle ni CSG, ni CRDS, ni CASA : la
++tranche de votre foyer, qui la compte dans son revenu fiscal, vous en exonère.`;
++  }
++  return ` Résidant en France, à la charge de son assurance maladie, vous payez sur
++elle la CSG, la CRDS et la CASA de votre tranche, comme sur votre pension française :
++${g.nombre(taux * 100, 1)} %, soit ${g.euros(taux * montants.etrangeres / 12)} par mois.
++Elle entre aussi à votre revenu fiscal, qui fixe cette tranche, et à votre impôt, dont
++votre pension française supporte sa part.`;
++}
++
+ /**
+  * Ce que le système 1 fait d'une carrière passée aussi hors de France
+  * (`droit/etranger.js`) : les trimestres que les accords font compter pour le
+  * taux, jamais pour la durée qui proratise ; la pension nationale qu'un accord
+  * compare à la pension proratisée, dont le détail du calcul dit les deux
+- * montants ; l'ASPA, qui ne se sert qu'en France (`droit/foyer.js`). Rend
+- * `""` à qui ne déclare ni période ni résidence hors de France.
++ * montants ; l'ASPA, qui ne se sert qu'en France (`droit/foyer.js`) ; ce que
++ * la CSG, la CRDS et la CASA prennent à la pension étrangère de qui réside en
++ * France (`Montants.tauxPensionEtrangere`). Rend `""` à qui ne déclare ni
++ * période ni résidence hors de France.
+  */
+-function carriereHorsDeFrance(comparaison) {
++function carriereHorsDeFrance(comparaison, montants = null) {
+   const carriere = comparaison.carriere;
+   const actuel = comparaison.actuel;
+   const notes = [];
+@@ -4781,7 +4802,7 @@ vous déclarez. Elle compte pourtant dans vos ressources : l'ASPA, et dans la
+ proposition la garantie vieillesse, ne complètent que ce qu'elle laisse sous leur
+ barème ; depuis 2012, le minimum contributif ne porte vos pensions qu'au plafond de
+ toutes vos retraites, elle comprise, hors celles des règlements européens et de six
+-conventions.`);
++conventions.${prelevementsDeLaPensionEtrangere(montants)}`);
+   }
+   if (carriere.residence !== null) {
+     notes.push(`<strong>Le minimum vieillesse ne se sert qu'en France.</strong> Vous
+@@ -6085,7 +6106,7 @@ function resultats(contexte, saisie, comparaison = contexte.simuler(saisie)) {
+     + demandesNonSuivies(contexte, comparaison);
+   const progressive = retraiteProgressive(comparaison);
+   const cumulApresDepart = cumulEmploiRetraite(contexte, comparaison);
+-  const horsDeFrance = carriereHorsDeFrance(comparaison);
++  const horsDeFrance = carriereHorsDeFrance(comparaison, montants);
+ 
+   const fiabilite = '<p class="discret" style="margin-top:1.5rem">Fiabilité du '
+     + 'résultat : <span class="etiquette-fiabilite">'
+diff --git a/tests/js/pension-etrangere-residente.test.js b/tests/js/pension-etrangere-residente.test.js
+new file mode 100644
+index 0000000..36d9a63
+--- /dev/null
++++ b/tests/js/pension-etrangere-residente.test.js
+@@ -0,0 +1,160 @@
++/**
++ * La pension étrangère de qui réside en France — le frontalier revenu, l'ancien
++ * salarié de Suisse, du Luxembourg, d'Allemagne ou de Belgique : ce qu'elle
++ * change à sa pension française.
++ *
++ * Les textes, lus le 21 novembre 2026 :
++ *
++ * - code général des impôts, article 1417, IV, 1°, c (index LEGI du dépôt,
++ *   version du 1er janvier 2026) : le revenu fiscal de référence est majoré
++ *   « de ceux [des revenus] exonérés par application d'une convention
++ *   internationale relative aux doubles impositions ». Qu'elle soit imposable
++ *   en France ou réservée à l'État qui la sert, la pension étrangère entre
++ *   donc au revenu fiscal qui fixe la tranche de CSG de la pension française
++ *   (L. 136-8, III du code de la sécurité sociale) ;
++ * - notice 2041 GG (revenus 2025), « revenus d'activité et de remplacement
++ *   de source étrangère » : la CSG déductible d'une pension prélevée au taux
++ *   de 8,3 % est de 5,90 % de la pension, que le foyer déduit de la pension
++ *   étrangère imposable (exemple 1 : 15 400 € perçus, 885 € déduits) ;
++ * - méthode d'élimination des doubles impositions des conventions fiscales de
++ *   la France : quand la convention réserve la pension à l'autre État, la
++ *   France la compte pour calculer l'impôt et accorde un crédit égal à
++ *   l'impôt français qui lui correspond (règle du taux effectif). Dans les
++ *   deux cas, l'impôt qui frappe la pension française est celui du foyer qui
++ *   déclare les deux pensions, au prorata de la pension française.
++ *
++ * Les valeurs attendues viennent de là : le foyer déclare la pension française
++ * et la pension étrangère moins sa CSG déductible ; la pension française
++ * supporte sa part de l'impôt du foyer ; le revenu fiscal présumé compte les
++ * deux pensions, abattues de 10 %.
++ *
++ *     node --test tests/js/pension-etrangere-residente.test.js
++ */
++
++import assert from "node:assert/strict";
++import { readFileSync } from "node:fs";
++import { test } from "node:test";
++import { fileURLToPath } from "node:url";
++import { dirname, join } from "node:path";
++
++import { Contexte, Montants } from "../../moteur/js/contexte.js";
++import {
++  fluxDesSystemes, partsImposablesParAnnee, remplacementApresImpot,
++} from "../../moteur/js/cycle-de-vie.js";
++import { Saisie } from "../../moteur/js/saisie.js";
++
++const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
++const paquet = JSON.parse(readFileSync(join(RACINE, "moteur/donnees.json"), "utf8"));
++const contexte = new Contexte(paquet);
++
++const BASE = {
++  age_reference: "fixe_apres_bascule", bascule: "2026", conversion_acquis: "reference",
++  emploi: "cor_2026", enfants: "0", euros: "2026", indexation: "triple_lock_inverse",
++  interruptions: "", primes: "0", profil: "ascendant", projection: "cor_reference",
++  sexe: "H", stock: "prix", table: "unisexe", salaire: "1",
++  statut: "salarie_prive_non_cadre", naissance: "1958-03-15", liquidation: "2022-04",
++};
++
++/** Une pension suisse de 1 500 € par mois, servie depuis le départ. */
++const SUISSE = {
++  pension_etrangere1_pays: "CH", pension_etrangere1: "1500",
++  pension_etrangere1_debut: "2022-04",
++};
++
++/** La CSG déductible d'une pension au taux plein, depuis les revenus de 2018. */
++const CSG_DEDUCTIBLE = 0.059;
++
++function simuler(requete) {
++  const saisie = Saisie.depuisRequete({ ...BASE, ...requete }, false, paquet.presomptions);
++  const simulateur = contexte.simulateur(saisie.parametres(contexte.base));
++  const comparaison = contexte.simuler(saisie);
++  return { saisie, simulateur, comparaison };
++}
++
++const proche = (obtenu, attendu, quoi) => assert.ok(
++  Math.abs(obtenu - attendu) <= 1e-6 * Math.max(1.0, Math.abs(attendu)),
++  `${quoi} : ${obtenu}, attendu ${attendu}`);
++
++test("le foyer déclare la pension étrangère, moins sa CSG déductible", () => {
++  const { simulateur, comparaison } = simuler({ debut: "1980-01", ...SUISSE });
++  const flux = fluxDesSystemes(simulateur, comparaison, { impot: "prix" }).actuel;
++  const parts = partsImposablesParAnnee(simulateur, comparaison);
++  for (const annee of [2023, 2026, 2035]) {
++    const impot = flux.impots.get(annee);
++    const francaise = flux.niveaux.get(annee) * flux.servi(annee) * parts.get(annee);
++    // 1 500 € par mois en euros de l'année courante du modèle, 2026, que la
++    // saisie ramène à son premier mois et que les prix mènent ensuite.
++    const etrangere = 1500 * 12 * simulateur.macro.coefficientPrix(2026, annee)
++      * (1 - CSG_DEDUCTIBLE);
++    proche(impot.pension, francaise, `pension française déclarée en ${annee}`);
++    proche(impot.pension_etrangere, etrangere, `pension étrangère déclarée en ${annee}`);
++    proche(impot.sur_la_pension, impot.foyer.impot * francaise / (francaise + etrangere),
++      `impôt de la pension française en ${annee}`);
++    proche(impot.sur_le_salaire, 0.0, `impôt du salaire en ${annee}`);
++  }
++});
++
++test("la pension étrangère alourdit l'impôt de la pension française", () => {
++  const seule = simuler({ debut: "1980-01" });
++  const avec = simuler({ debut: "1980-01", ...SUISSE });
++  const sans = fluxDesSystemes(seule.simulateur, seule.comparaison, { impot: "prix" }).actuel;
++  const plus = fluxDesSystemes(avec.simulateur, avec.comparaison, { impot: "prix" }).actuel;
++  const annee = 2026;
++  assert.ok(plus.impots.get(annee).sur_la_pension > sans.impots.get(annee).sur_la_pension,
++    `${plus.impots.get(annee).sur_la_pension} contre ${sans.impots.get(annee).sur_la_pension}`);
++});
++
++test("la pension du départ après impôt perd sa part de l'impôt des deux pensions", () => {
++  // Le taux de remplacement après impôt de l'OCDE déclare la pension du
++  // départ seule ; la pension étrangère servie au même mois s'y ajoute, et la
++  // pension française n'en supporte que sa part.
++  const seule = simuler({ debut: "1980-01" });
++  const avec = simuler({ debut: "1980-01", ...SUISSE });
++  const sans = remplacementApresImpot(seule.simulateur, seule.comparaison);
++  const plus = remplacementApresImpot(avec.simulateur, avec.comparaison);
++  assert.ok(plus < sans, `${plus} contre ${sans}`);
++});
++
++test("qui réside hors de France ne déclare pas sa pension étrangère en France", () => {
++  const { simulateur, comparaison } = simuler({ debut: "1980-01", ...SUISSE, residence: "CH" });
++  const flux = fluxDesSystemes(simulateur, comparaison, { impot: "prix" }).actuel;
++  assert.equal(flux.impots.get(2026).pension_etrangere, 0.0);
++});
++
++test("la pension étrangère entre au revenu fiscal qui fixe la tranche de CSG", () => {
++  // Une courte carrière française : sa pension seule, abattue de 10 %, reste
++  // sous le seuil d'exonération ; avec 2 500 € par mois de pension suisse,
++  // le revenu fiscal passe le seuil du taux médian (26 004 € pour une part
++  // en 2025, notice 2041 GG, tableau 3).
++  const courte = { debut: "1998-01", salaire: "0.4" };
++  const seule = simuler(courte);
++  const avec = simuler({ ...courte, ...SUISSE, pension_etrangere1: "2500" });
++  const sans = Montants.depuis(seule.saisie, seule.simulateur, seule.comparaison);
++  const plus = Montants.depuis(avec.saisie, avec.simulateur, avec.comparaison);
++  assert.equal(sans.tauxCsg, 0, `sans pension étrangère : ${sans.tranche}, ${sans.revenuFiscal}`);
++  // La pension française du second cas, seule : l'écrêtement du minimum
++  // contributif, qui compte la pension étrangère, a pu la baisser.
++  const francaise = Montants.duFoyer(avec.saisie, avec.simulateur.baremePrelevements.pensions,
++    avec.comparaison.actuel, avec.comparaison.aujourd_hui.actuel,
++    avec.comparaison.coefficient_euros_aujourd_hui);
++  const etrangere = 2500 * 12;
++  proche(plus.revenuFiscal, francaise.revenuFiscal + 0.9 * etrangere, "revenu fiscal présumé");
++  assert.equal(plus.tauxCsg, 0.083, `avec : ${plus.tranche}, ${plus.revenuFiscal}`);
++});
++
++test("la pension étrangère paie la CSG, la CRDS et la CASA de la tranche du foyer", () => {
++  // CSS, art. L. 136-1 et L. 137-41 ; ordonnance n° 96-50, art. 14 : toute
++  // pension de qui est domicilié en France et à la charge d'un régime
++  // français d'assurance maladie, quelle que soit sa source (BOI-RES-RSA-000219,
++  // 11 août 2025). Au taux plein : 8,3 % de CSG, 0,5 % de CRDS, 0,3 % de
++  // CASA (notice 2041 GG, tableau 4) ; aucune cotisation maladie.
++  const avec = simuler({ debut: "1980-01", ...SUISSE });
++  const montants = Montants.depuis(avec.saisie, avec.simulateur, avec.comparaison);
++  assert.equal(montants.tranche, "taux plein");
++  proche(montants.tauxPensionEtrangere, 0.083 + 0.005 + 0.003, "prélèvements");
++  proche(montants.etrangeres, 1500 * 12, "pension étrangère annuelle");
++  // Qui réside hors de France n'est pas domicilié en France : rien.
++  const dehors = simuler({ debut: "1980-01", ...SUISSE, residence: "CH" });
++  assert.equal(Montants.depuis(dehors.saisie, dehors.simulateur, dehors.comparaison)
++    .tauxPensionEtrangere, 0);
++});
+diff --git a/tests/test_web.py b/tests/test_web.py
+index 9bb3c11..11c9756 100644
+--- a/tests/test_web.py
++++ b/tests/test_web.py
+@@ -117,6 +117,21 @@ def test_le_depliant_de_chaque_systeme_dit_de_quel_systeme_il_parle():
+             sommaire
+ 
+ 
++def test_la_pension_etrangere_de_qui_reside_en_france_dit_ses_prelevements(page):
++    """La pension suisse d'un résident de France paie la CSG, la CRDS et la
++    CASA de la tranche de son foyer (CSS, L. 136-1 et L. 137-41 ;
++    BOI-RES-RSA-000219) : au taux plein, 8,3 + 0,5 + 0,3 = 9,1 %, soit
++    136,50 € par mois sur 1 500 €. Au Portugal, rien de cela."""
++    requete = dict(naissance="1958-03-15", statut="salarie_prive_non_cadre",
++                   debut="1980-01", liquidation="2022-04", pension_etrangere1_pays="CH",
++                   pension_etrangere1="1500", pension_etrangere1_debut="2022-04")
++    texte = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", page("/simuler", **requete))))
++    assert "la CSG, la CRDS et la CASA" in texte
++    assert "9,1 %" in texte and re.search(r"13[67] € par mois", texte), texte[:0]
++    dehors = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", page("/simuler", **requete, residence="PT")))
++    assert "la CSG, la CRDS et la CASA" not in dehors
++
++
+ def test_la_saisie_est_reinjectee_dans_le_formulaire(page):
+     """L'adresse porte les paramètres : la page doit être rechargeable telle quelle.
+ 

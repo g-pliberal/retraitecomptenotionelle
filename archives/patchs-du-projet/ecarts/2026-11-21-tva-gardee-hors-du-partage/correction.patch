@@ -1,0 +1,584 @@
+diff --git a/moteur/js/contexte.js b/moteur/js/contexte.js
+index 5a51f6c..0e40082 100644
+--- a/moteur/js/contexte.js
++++ b/moteur/js/contexte.js
+@@ -210,7 +210,8 @@ export class Contexte {
+    */
+   restitution() {
+     return this._agregat("restitution", () => new Restitution(
+-      this.paquet, this.base.part_rendue_aux_salaires,
++      this.paquet, this.base.part_rendue_aux_salaires, this.base.annee_bascule,
++      this.base.tva_des_retraites_gardee,
+     ));
+   }
+ 
+diff --git a/moteur/js/pages.js b/moteur/js/pages.js
+index d9ecf97..4acf687 100644
+--- a/moteur/js/pages.js
++++ b/moteur/js/pages.js
+@@ -12683,11 +12683,18 @@ function coutNoteRestitution(contexte, annee, pib, anneePib) {
+   if (part.posteAbandonne <= 0) {
+     return "";
+   }
++  const affecte = part.posteAbandonne + part.tvaGardee;
++  // La part de TVA gardée n'est pas abandonnée : le partage ne la compte pas.
++  const horsTvaGardee = part.tvaGardee > 0
++    ? ` La proposition en garde la part de TVA qui va déjà aux retraites,
++${milliards(part.tvaGardee * pib, 0)} : ce qu'elle cesse d'encaisser se
++ramène donc à ${milliards(part.posteAbandonne * pib, 0)}.`
++    : "";
+   return `
+ <div class="note"><strong>Ce que la proposition n'encaisse plus, elle ne le
+ garde pas.</strong> Les impôts et taxes affectés valent
+-${g.pourcentage(part.posteAbandonne, false, 2)} du PIB en ${annee}, soit
+-${milliards(part.posteAbandonne * pib, 0)} au point de PIB de ${anneePib}.
++${g.pourcentage(affecte, false, 2)} du PIB en ${annee}, soit
++${milliards(affecte * pib, 0)} au point de PIB de ${anneePib}.${horsTvaGardee}
+ Ne rien dire de cette recette reviendrait à la laisser au budget, c'est-à-dire
+ à la consacrer tout entière au déficit. La proposition la partage en deux :
+ <strong>${milliards(part.rendu * pib, 0)} sont rendus aux salaires</strong>,
+@@ -17586,12 +17593,14 @@ function programmeRestitution(contexte) {
+ <h3>Les impôts que nous supprimons : ${milliards(part.rendu * pib, 0)} rendus aux
+ salaires</h3>
+ <p>La retraite est financée à ${g.pourcentage(poids, false, 0)} par des
+-<strong>impôts</strong> (${milliards(part.posteAbandonne * pib, 0)} en
++<strong>impôts</strong> (${milliards((part.posteAbandonne + part.tvaGardee) * pib, 0)} en
+ ${annee}) qui n'ouvrent de droit à personne : un compte notionnel, qui ne rend
+ que ce qui a été cotisé, ne sait les porter au crédit de personne.
+ <strong>Nous cessons donc de les affecter à la retraite.</strong>${tvaALeurPlace}${horsDuTravail}</p>
+ <p><strong>Et nous ne les gardons pas.</strong> Laissée au budget, cette
+-recette irait tout entière au déficit. Nous la partageons en deux :
++recette${part.tvaGardee > 0
++    ? `, ${milliards(part.posteAbandonne * pib, 0)} une fois la part de TVA mise à part,`
++    : ""} irait tout entière au déficit. Nous la partageons en deux :
+ <strong>${milliards(part.rendu * pib, 0)} rendus aux salaires</strong>, autant
+ pour <strong>éteindre de la dette</strong>.</p>
+ <ul class="serree">
+diff --git a/moteur/js/remuneration.js b/moteur/js/remuneration.js
+index 8e2446e..1b121a8 100644
+--- a/moteur/js/remuneration.js
++++ b/moteur/js/remuneration.js
+@@ -1877,7 +1877,10 @@ export function remunerationDeLaCarriere(carriere, macro, catalogue, affiliation
+    * sauf quand le compte les convertit (`isoler_capitalisation` à faux).
+    */
+   const blocPropose = (annee, actuel, partTraitement) => {
+-    const csg = paquet ? pointsCsgRendus(paquet, annee, rendue) : 0;
++    const csg = paquet
++      ? pointsCsgRendus(paquet, annee, rendue, parametres.annee_bascule,
++                        parametres.tva_des_retraites_gardee)
++      : 0;
+     const conservees = parametres.isoler_capitalisation
+       ? actuel.composantes.filter((c) => c.horsRepartition) : [];
+     if (sansEmployeur) {
+diff --git a/moteur/js/restitution.js b/moteur/js/restitution.js
+index be39384..306f59b 100644
+--- a/moteur/js/restitution.js
++++ b/moteur/js/restitution.js
+@@ -24,9 +24,16 @@
+  * (L. 131-8, 3°). La baisse n'est donc pas la restitution d'un prélèvement
+  * retraite : c'est une baisse d'impôt financée par une recette que la retraite
+  * abandonne, et le site l'écrit comme telle.
++ *
++ * LA PART DE TVA GARDÉE N'EST PAS ABANDONNÉE : le poste du COR la compte, et
++ * le coût la rend à la proposition à compter de sa bascule. Le partage la
++ * retranche avant de couper le poste en deux — moitié, moitié, sur ce qui est
++ * vraiment abandonné (21 novembre 2026). Sa part de PIB vient du paquet, que
++ * la fabrique rapporte au PIB que le coût projette.
+  */
+ 
+ import { AssietteActivite } from "./assiette.js";
++import { PARAMETRES_DEFAUT } from "./config.js";
+ import { ComptesRetraite } from "./equilibre.js";
+ import { Fiabilite, SerieAnnuelle } from "./serie.js";
+ 
+@@ -38,9 +45,15 @@ export const POSTES_REMUNERATION = [
+ 
+ /** Le partage, année par année, des impôts que la proposition abandonne. */
+ export class Restitution {
+-  constructor(paquet, partRendue = 0.5) {
++  constructor(paquet, partRendue = 0.5, anneeBascule = PARAMETRES_DEFAUT.annee_bascule, tvaGardee = true) {
+     const brut = paquet.comptes_retraite;
+     this.partRendue = partRendue;
++    this.anneeBascule = anneeBascule;
++    this.tvaGardeeActive = tvaGardee;
++    this.gardee = brut.tva_gardee || {};
++    const anneesGardees = Object.keys(this.gardee).map(Number);
++    this.premiereGardee = Math.min(...anneesGardees);
++    this.derniereGardee = Math.max(...anneesGardees);
+     this.postes = new Map(
+       POSTES_REMUNERATION.map(({ code }) => [
+         code,
+@@ -62,11 +75,35 @@ export class Restitution {
+     return somme;
+   }
+ 
+-  /** Les impôts et taxes que la proposition n'encaisse plus, en part de PIB. */
+-  posteAbandonne(annee) {
++  /**
++   * Les impôts et taxes affectés à la retraite, en part de PIB : le poste du
++   * COR, part de TVA de l'Agirc-Arrco comprise.
++   */
++  posteAffecte(annee) {
+     return this.comptes.ressource(annee) * this.comptes.part("impots_et_taxes", annee);
+   }
+ 
++  /**
++   * La part de TVA que la proposition garde, en part de PIB, à compter de sa
++   * bascule : l'année publiée la plus proche, comme `donnees/tva.py`.
++   */
++  tvaGardee(annee) {
++    if (!this.tvaGardeeActive || annee < this.anneeBascule
++        || !Number.isFinite(this.premiereGardee)) {
++      return 0;
++    }
++    const publiee = Math.min(Math.max(annee, this.premiereGardee), this.derniereGardee);
++    return Math.max(this.gardee[String(publiee)] ?? 0, 0);
++  }
++
++  /**
++   * Les impôts et taxes que la proposition n'encaisse plus, en part de PIB :
++   * le poste, moins la part de TVA qu'elle garde.
++   */
++  posteAbandonne(annee) {
++    return this.posteAffecte(annee) - this.tvaGardee(annee);
++  }
++
+   /**
+    * La part du poste qui est assise sur une rémunération — mesurée sur l'année
+    * demandée tant que les deux impôts sont publiés, sur la dernière publiée
+@@ -75,7 +112,7 @@ export class Restitution {
+    */
+   partDuPoste(annee) {
+     const reference = Math.min(annee, this.derniereAnnee);
+-    const poste = this.posteAbandonne(reference) * this.assiette.pib.valeur(reference);
++    const poste = this.posteAffecte(reference) * this.assiette.pib.valeur(reference);
+     if (poste <= 0) {
+       return 0;
+     }
+@@ -84,9 +121,12 @@ export class Restitution {
+ 
+   /** Le partage d'une année. */
+   annuelle(annee) {
+-    const poste = this.posteAbandonne(annee);
++    const gardee = this.tvaGardee(annee);
++    const poste = this.posteAffecte(annee) - gardee;
+     const rendu = this.partRendue * poste;
+-    const supprime = Math.min(this.partDuPoste(annee) * poste, rendu);
++    // Les deux impôts supprimés sont une part du poste du COR, non de ce qui
++    // reste une fois la TVA gardée.
++    const supprime = Math.min(this.partDuPoste(annee) * this.posteAffecte(annee), rendu);
+     const reference = this.assiette.anneeDeReference(annee);
+     const partAssiette = this.assiette.partPib(reference);
+     const reste = Math.max(0, rendu - supprime);
+@@ -103,6 +143,7 @@ export class Restitution {
+       // Celle des deux séries d'impôts qui vaut le moins, l'année où la part
+       // est mesurée. Les parts de PIB valent ce que vaut le compte du COR.
+       fiabilite: niveaux.length ? Math.min(...niveaux) : Fiabilite.ESTIMEE,
++      tvaGardee: gardee,
+     };
+   }
+ }
+@@ -115,10 +156,13 @@ const MEMOIRE = new Map();
+  * des trois séries est mémorisée : la fiche de paie d'une carrière la demande
+  * une fois par année cotisée.
+  */
+-export function pointsCsgRendus(paquet, annee, partRendue = 0.5) {
++export function pointsCsgRendus(paquet, annee, partRendue = 0.5,
++                                anneeBascule = PARAMETRES_DEFAUT.annee_bascule, tvaGardee = true) {
+   let restitution = MEMOIRE.get(paquet);
+-  if (!restitution || restitution.partRendue !== partRendue) {
+-    restitution = new Restitution(paquet, partRendue);
++  if (!restitution || restitution.partRendue !== partRendue
++      || restitution.anneeBascule !== anneeBascule
++      || restitution.tvaGardeeActive !== tvaGardee) {
++    restitution = new Restitution(paquet, partRendue, anneeBascule, tvaGardee);
+     MEMOIRE.set(paquet, restitution);
+   }
+   return restitution.annuelle(annee).pointsCsg;
+diff --git a/scripts/construire_donnees.py b/scripts/construire_donnees.py
+index f9a659d..57812c4 100644
+--- a/scripts/construire_donnees.py
++++ b/scripts/construire_donnees.py
+@@ -408,6 +408,20 @@ def _comptes_retraite() -> dict:
+         f"{debut}-{fin}": dict(sorted(taux.items()))
+         for (debut, fin), taux in sorted(decomposition.croissances.items())
+     }
++    # La part de TVA que la proposition garde, en part de PIB, sur les années
++    # que le rapport publie : ce que le partage retranche du poste avant de le
++    # couper en deux (``restitution.py``). Le PIB qui la rapporte est celui
++    # que le coût projette ; le portage n'a qu'à la lire.
++    from retraite_notionnelle.restitution import Restitution
++    restitution = Restitution(DONNEES)
++    if restitution.gardee:
++        compensation = restitution.gardee._compensation
++        paquet["tva_gardee"] = {
++            str(annee): restitution.gardee.part_pib(
++                annee, restitution.pib_de_la_trajectoire)
++            for annee in range(compensation.premiere_annee,
++                               compensation.derniere_annee + 1)
++        }
+     return paquet
+ 
+ 
+diff --git a/src/retraite_notionnelle/remuneration.py b/src/retraite_notionnelle/remuneration.py
+index 3268bbd..6a35693 100644
+--- a/src/retraite_notionnelle/remuneration.py
++++ b/src/retraite_notionnelle/remuneration.py
+@@ -2566,7 +2566,9 @@ def remuneration_de_la_carriere(carriere, macro, catalogue, affiliations,
+         convertit (``isoler_capitalisation`` à faux) : ils sont alors de la
+         répartition, et le taux unique les remplace.
+         """
+-        csg = points_csg_rendus(parametres.racine_donnees, annee, rendue)
++        csg = points_csg_rendus(parametres.racine_donnees, annee, rendue,
++                                parametres.annee_bascule,
++                                parametres.tva_des_retraites_gardee)
+         conservees = (tuple(c for c in actuel.composantes if c.hors_repartition)
+                       if parametres.isoler_capitalisation else ())
+         if sans_employeur:
+diff --git a/src/retraite_notionnelle/restitution.py b/src/retraite_notionnelle/restitution.py
+index 17068fb..87e73ab 100644
+--- a/src/retraite_notionnelle/restitution.py
++++ b/src/retraite_notionnelle/restitution.py
+@@ -64,6 +64,17 @@ montant en euros courants jusqu'en 2070 ne voudrait rien dire, et c'est leur
+ PART DU POSTE qui est reconduite — 27,8 % en 2025, entre 26,6 et 29,2 % depuis
+ 2019. Même règle que ``AssietteActivite.annee_de_reference``, et pour la même
+ raison.
++
++LA PART DE TVA GARDÉE N'EST PAS ABANDONNÉE
++-------------------------------------------
++Le poste du COR compte la TVA reversée à l'Agirc-Arrco, que la proposition
++GARDE (décision 79 du programme, ``donnees/tva.py``) : le coût la lui rend, à
++compter de sa bascule, sur la ligne ``impots_tva_gardee``. Le partage la
++retranche donc du poste avant de le couper en deux, sans quoi il distribuerait
++une recette que la retraite encaisse encore — 64 Md€ partagés en 2026, quand
++elle n'en perd que 53. Moitié, moitié, sur ce qui est vraiment abandonné :
++le propriétaire l'a tranché le 21 novembre 2026. La part gardée se rapporte au
++PIB comme le coût le fait, publié puis projeté par sa variation nominale.
+ """
+ 
+ from __future__ import annotations
+@@ -75,8 +86,13 @@ from pathlib import Path
+ from .donnees.assiette import AssietteActivite
+ from .donnees.chargement import Fiabilite, SerieAnnuelle, charger_serie_annuelle
+ from .donnees.equilibre import ComptesRetraite
++from .donnees.macro import DonneesMacro
++from .donnees.tva import TvaGardee
+ from .somme import somme_ordonnee
+ 
++#: L'année de la bascule sous les réglages de référence (``Parametres``).
++ANNEE_BASCULE: int = 2026
++
+ #: Les deux impôts du poste qui sont assis sur une rémunération, et que la
+ #: proposition supprime. Voir le docstring : c'est le droit qui les désigne,
+ #: pas une appréciation.
+@@ -91,7 +107,8 @@ class RestitutionAnnuelle:
+     """Le partage d'une année, en part de PIB sauf mention contraire."""
+ 
+     annee: int
+-    #: Les impôts et taxes que la proposition n'encaisse plus, en part de PIB.
++    #: Les impôts et taxes que la proposition n'encaisse plus, en part de PIB :
++    #: le poste du COR, moins la part de TVA qu'elle garde.
+     poste_abandonne: float
+     #: La moitié rendue aux salaires, en part de PIB.
+     rendu: float
+@@ -106,6 +123,9 @@ class RestitutionAnnuelle:
+     #: Celle des deux séries d'impôts qui vaut le moins, l'année où la part est
+     #: mesurée. Les parts de PIB, elles, valent ce que vaut le compte du COR.
+     fiabilite: Fiabilite
++    #: La part de TVA que la proposition garde, et qui n'est donc pas
++    #: partagée, en part de PIB ; zéro avant la bascule.
++    tva_gardee: float = 0.0
+ 
+ 
+ class Restitution:
+@@ -117,8 +137,12 @@ class Restitution:
+     convertit en points de CSG ce qui reste à rendre.
+     """
+ 
+-    def __init__(self, racine: Path, part_rendue: float = 0.5) -> None:
++    def __init__(self, racine: Path, part_rendue: float = 0.5,
++                 annee_bascule: int = ANNEE_BASCULE, tva_gardee: bool = True) -> None:
+         macro = racine / "reference" / "macro"
++        self.annee_bascule = annee_bascule
++        self.gardee = TvaGardee(racine) if tva_gardee else None
++        self.macro = DonneesMacro(racine)
+         chemin = macro / "impots_retraite_remuneration.csv"
+         self.part_rendue = part_rendue
+         self.postes: dict[str, SerieAnnuelle] = {}
+@@ -145,11 +169,33 @@ class Restitution:
+         """Taxe sur les salaires et forfait social, en millions d'euros courants."""
+         return somme_ordonnee(serie(annee) for serie in self.postes.values())
+ 
+-    def poste_abandonne(self, annee: int) -> float:
+-        """Les impôts et taxes que la proposition n'encaisse plus, en part de PIB."""
++    def poste_affecte(self, annee: int) -> float:
++        """Les impôts et taxes affectés à la retraite, en part de PIB : le
++        poste du COR, part de TVA de l'Agirc-Arrco comprise."""
+         return (self.comptes.ressource(annee)
+                 * self.comptes.part("impots_et_taxes", annee))
+ 
++    def pib_de_la_trajectoire(self, annee: int) -> float:
++        """Le PIB que le coût prête à l'année, en millions d'euros : publié,
++        puis le dernier publié que fait croître la variation nominale."""
++        derniere = self.assiette.pib.derniere_annee
++        pib = self.assiette.pib(min(annee, derniere))
++        for suivante in range(derniere + 1, annee + 1):
++            pib *= 1.0 + self.macro.pib_nominal(suivante)
++        return pib
++
++    def tva_gardee(self, annee: int) -> float:
++        """La part de TVA que la proposition garde, en part de PIB : celle
++        que le coût lui rend, à compter de sa bascule."""
++        if self.gardee is None or not self.gardee or annee < self.annee_bascule:
++            return 0.0
++        return max(self.gardee.part_pib(annee, self.pib_de_la_trajectoire), 0.0)
++
++    def poste_abandonne(self, annee: int) -> float:
++        """Les impôts et taxes que la proposition n'encaisse plus, en part de
++        PIB : le poste, moins la part de TVA qu'elle garde."""
++        return self.poste_affecte(annee) - self.tva_gardee(annee)
++
+     def part_du_poste(self, annee: int) -> float:
+         """La part du poste qui est assise sur une rémunération.
+ 
+@@ -162,17 +208,20 @@ class Restitution:
+             return 0.0
+         reference = min(annee, self.derniere_annee)
+         pib = self.assiette.pib(reference)
+-        poste = self.poste_abandonne(reference) * pib
++        poste = self.poste_affecte(reference) * pib
+         if poste <= 0.0:
+             return 0.0
+         return self.montant_remuneration(reference) / poste
+ 
+     def annuelle(self, annee: int) -> RestitutionAnnuelle:
+         """Le partage d'une année."""
+-        poste = self.poste_abandonne(annee)
++        gardee = self.tva_gardee(annee)
++        poste = self.poste_affecte(annee) - gardee
+         part = self.part_du_poste(annee)
+         rendu = self.part_rendue * poste
+-        supprime = min(part * poste, rendu)
++        # Les deux impôts supprimés sont une part du poste du COR, non de ce
++        # qui reste une fois la TVA gardée : elle n'en compte aucun.
++        supprime = min(part * self.poste_affecte(annee), rendu)
+         reference = self.assiette.annee_de_reference(annee)
+         part_assiette = self.assiette.part_pib(reference)
+         reste = max(0.0, rendu - supprime)
+@@ -188,19 +237,24 @@ class Restitution:
+                  for serie in self.postes.values()),
+                 default=Fiabilite.ESTIMEE,
+             ),
++            tva_gardee=gardee,
+         )
+ 
+ 
+-def points_csg_rendus(racine: Path, annee: int, part_rendue: float = 0.5) -> float:
++def points_csg_rendus(racine: Path, annee: int, part_rendue: float = 0.5,
++                      annee_bascule: int | None = None, tva_gardee: bool = True) -> float:
+     """Les points de CSG d'activité que la proposition rend cette année-là.
+ 
+     Le raccourci de la fiche de paie, qui n'a besoin que de ce nombre. La
+     lecture des trois séries est mémorisée : la fiche de paie d'une carrière le
+     demande une fois par année cotisée.
+     """
+-    return _restitution(racine, part_rendue).annuelle(annee).points_csg
++    bascule = ANNEE_BASCULE if annee_bascule is None else annee_bascule
++    return _restitution(racine, part_rendue, bascule, tva_gardee).annuelle(annee).points_csg
+ 
+ 
+ @lru_cache(maxsize=8)
+-def _restitution(racine: Path, part_rendue: float) -> Restitution:
+-    return Restitution(racine, part_rendue)
++def _restitution(racine: Path, part_rendue: float, annee_bascule: int | None = None,
++                 tva_gardee: bool = True) -> Restitution:
++    bascule = ANNEE_BASCULE if annee_bascule is None else annee_bascule
++    return Restitution(racine, part_rendue, bascule, tva_gardee)
+diff --git a/tests/test_affirmations.py b/tests/test_affirmations.py
+index 2501d66..1d0d94e 100644
+--- a/tests/test_affirmations.py
++++ b/tests/test_affirmations.py
+@@ -2644,11 +2644,19 @@ def _(m: Modele):
+     from retraite_notionnelle.restitution import _restitution
+ 
+     assert m.base.part_rendue_aux_salaires == 0.5
+-    restitution = _restitution(m.base.racine_donnees, m.base.part_rendue_aux_salaires)
++    restitution = _restitution(m.base.racine_donnees, m.base.part_rendue_aux_salaires,
++                               m.base.annee_bascule, m.base.tva_des_retraites_gardee)
+     ligne = restitution.annuelle(restitution.derniere_annee)
+     assert ligne.poste_abandonne > 0
+     assert _proche(ligne.rendu, ligne.poste_abandonne * m.base.part_rendue_aux_salaires)
+     assert _proche(ligne.rendu + ligne.eteint_de_dette, ligne.poste_abandonne)
++    # La part de TVA que le coût rend à la proposition n'est pas partagée : la
++    # même, au bit près, l'année de la bascule.
++    bascule = restitution.annuelle(m.base.annee_bascule)
++    gardee = m.solde.annee(m.base.annee_bascule).tva_gardee
++    assert gardee > 0 and bascule.tva_gardee == gardee
++    assert _proche(bascule.rendu + bascule.eteint_de_dette,
++                   restitution.poste_affecte(m.base.annee_bascule) - gardee)
+ 
+ 
+ @controle("deux_impots_sur_la_remuneration_supprimes")
+@@ -2668,10 +2676,13 @@ def _(m: Modele):
+     """Le solde de la moitié rendue passe par la CSG d'activité, en points d'assiette."""
+     from retraite_notionnelle.restitution import _restitution, points_csg_rendus
+ 
+-    restitution = _restitution(m.base.racine_donnees, m.base.part_rendue_aux_salaires)
+-    annee = restitution.derniere_annee
++    restitution = _restitution(m.base.racine_donnees, m.base.part_rendue_aux_salaires,
++                               m.base.annee_bascule, m.base.tva_des_retraites_gardee)
++    # L'année que la page chiffre : la bascule, où la part de TVA est gardée.
++    annee = m.base.annee_bascule
+     points = points_csg_rendus(m.base.racine_donnees, annee,
+-                               m.base.part_rendue_aux_salaires)
++                               m.base.part_rendue_aux_salaires, m.base.annee_bascule,
++                               m.base.tva_des_retraites_gardee)
+     assert 0.005 < points < 0.02
+     assert _proche(points, restitution.annuelle(annee).points_csg)
+     attendu = normaliser(f"baisse de {g.nombre(points * 100, 2)} point")
+diff --git a/tests/test_restitution.py b/tests/test_restitution.py
+index 1bed9d8..5f37fa4 100644
+--- a/tests/test_restitution.py
++++ b/tests/test_restitution.py
+@@ -133,3 +133,126 @@ def test_le_raccourci_de_la_fiche_de_paie_donne_la_meme_chose(restitution):
+     assert points_csg_rendus(
+         PARAMETRES.racine_donnees, 2026, PARAMETRES.part_rendue_aux_salaires
+     ) == pytest.approx(restitution.annuelle(2026).points_csg)
++
++
++# .. la part de TVA gardée ......................................................
++#
++# La proposition garde la part de TVA qui va déjà aux retraites (décision 79
++# du programme, ``donnees/tva.py``) : le coût la lui rend sur la ligne
++# ``impots_tva_gardee``. Elle n'est donc pas abandonnée, et le partage qui la
++# compterait la distribuerait une seconde fois — 64 Md€ partagés en 2026 quand
++# la retraite n'en perd que 53. Le propriétaire a tranché le 21 novembre 2026 :
++# moitié, moitié, sur ce qui est vraiment abandonné.
++
++#: La compensation de l'Agirc-Arrco en 2026, en millions d'euros, calculée à la
++#: main sur la source : la réduction générale efface 18 910 M€ hors des
++#: régimes de base (rapport CCSS d'octobre 2026, fiche 1.6, tableau 2), dont
++#: l'Agirc-Arrco porte 6,01 points sur 10,2.
++COMPENSATION_2026_MEUR = 11142.06862745098
++
++
++def test_la_part_de_tva_gardee_n_est_pas_partagee(restitution):
++    """Rendu et dette somment au poste du COR MOINS la part de TVA gardée."""
++    part = restitution.annuelle(2026)
++    pib_2026 = restitution.pib_de_la_trajectoire(2026)
++    assert part.tva_gardee * pib_2026 == pytest.approx(COMPENSATION_2026_MEUR, rel=1e-12)
++    assert part.poste_abandonne == pytest.approx(
++        restitution.poste_affecte(2026) - part.tva_gardee, rel=1e-12)
++    assert part.rendu + part.eteint_de_dette == pytest.approx(
++        part.poste_abandonne, rel=1e-12)
++
++
++def test_le_pib_de_2026_est_celui_que_le_cout_projette(restitution):
++    """Le PIB publié de 2025, que fait croître la variation nominale de 2026 :
++    la convention du coût (``cout.py``, ``pib_projete``), sans quoi la part
++    gardée n'y serait pas la même."""
++    attendu = restitution.assiette.pib(2025) * (1 + restitution.macro.pib_nominal(2026))
++    assert restitution.pib_de_la_trajectoire(2026) == pytest.approx(attendu, rel=1e-12)
++    assert restitution.pib_de_la_trajectoire(2025) == restitution.assiette.pib(2025)
++
++
++def test_avant_la_bascule_rien_n_est_garde(restitution):
++    """Le coût ne garde la part de TVA qu'à compter de la bascule."""
++    part = restitution.annuelle(2025)
++    assert part.tva_gardee == 0.0
++    assert part.poste_abandonne == restitution.poste_affecte(2025)
++
++
++def test_sans_la_part_gardee_tout_le_poste_est_partage():
++    """Le réglage ``tva_des_retraites_gardee`` à faux rend tout le poste."""
++    sans = Restitution(PARAMETRES.racine_donnees, 0.5, tva_gardee=False).annuelle(2026)
++    assert sans.tva_gardee == 0.0
++    assert sans.poste_abandonne == pytest.approx(
++        Restitution(PARAMETRES.racine_donnees, 0.5).poste_affecte(2026))
++
++
++def test_la_baisse_de_csg_de_2026_est_calculee_sur_ce_qui_est_abandonne(restitution):
++    """Le solde de la moitié de ce qui est vraiment abandonné, en points.
++
++    Un calcul posé à la main sur les trois séries : la moitié du poste moins
++    la part gardée, moins les deux impôts supprimés, sur l'assiette.
++    """
++    poste = restitution.poste_affecte(2026)
++    gardee = COMPENSATION_2026_MEUR / restitution.pib_de_la_trajectoire(2026)
++    supprime = restitution.part_du_poste(2026) * poste
++    assiette = restitution.assiette.part_pib(restitution.assiette.annee_de_reference(2026))
++    attendu = (0.5 * (poste - gardee) - supprime) / assiette
++    assert restitution.annuelle(2026).points_csg == pytest.approx(attendu, rel=1e-12)
++    assert 0.0065 < attendu < 0.0070
++
++
++def test_le_raccourci_suit_la_bascule_et_le_reglage():
++    """La fiche de paie reçoit la même chose que la page."""
++    racine = PARAMETRES.racine_donnees
++    assert points_csg_rendus(racine, 2026, 0.5, 2026, True) == pytest.approx(
++        Restitution(racine, 0.5, 2026, True).annuelle(2026).points_csg)
++    assert points_csg_rendus(racine, 2026, 0.5, 2030, True) == pytest.approx(
++        Restitution(racine, 0.5, tva_gardee=False).annuelle(2026).points_csg)
++
++
++def test_la_bascule_par_defaut_est_celle_des_reglages():
++    """Le raccourci sans bascule prend celle des réglages de référence."""
++    from retraite_notionnelle.restitution import ANNEE_BASCULE
++    assert ANNEE_BASCULE == PARAMETRES.annee_bascule
++
++
++def _node(script: str) -> object:
++    """Ce que le portage rend, lu par ``node`` depuis la racine du dépôt."""
++    import json
++    import shutil
++    import subprocess
++    from pathlib import Path
++
++    if shutil.which("node") is None:
++        pytest.skip("node absent : le portage JavaScript n'est pas vérifiable ici")
++    racine = Path(__file__).resolve().parents[1]
++    sortie = subprocess.run(["node", "--input-type=module", "-e", script], cwd=racine,
++                            capture_output=True, text=True, encoding="utf-8", check=True)
++    return json.loads(sortie.stdout)
++
++
++def test_le_portage_retranche_la_meme_part_de_tva():
++    """Le site et la fiche de paie partagent ce que le Python partage, au bit
++    près : la part gardée vient du paquet, que la fabrique a calculée."""
++    lu = _node("""
++        import { readFileSync } from "node:fs";
++        import { Restitution, pointsCsgRendus } from "./moteur/js/restitution.js";
++        const paquet = JSON.parse(readFileSync("moteur/donnees.json", "utf-8"));
++        const r = new Restitution(paquet, 0.5, 2026, true);
++        const sortie = {};
++        for (const a of [2025, 2026, 2027, 2050]) {
++          const l = r.annuelle(a);
++          sortie[a] = [l.posteAbandonne, l.tvaGardee, l.pointsCsg, l.eteintDeDette];
++        }
++        sortie.sans = pointsCsgRendus(paquet, 2026, 0.5, 2026, false);
++        sortie.tard = pointsCsgRendus(paquet, 2026, 0.5, 2030, true);
++        console.log(JSON.stringify(sortie));
++    """)
++    python = Restitution(PARAMETRES.racine_donnees, 0.5, 2026, True)
++    for annee in (2025, 2026, 2027, 2050):
++        l = python.annuelle(annee)
++        assert lu[str(annee)] == [l.poste_abandonne, l.tva_gardee, l.points_csg,
++                                  l.eteint_de_dette], annee
++    sans = Restitution(PARAMETRES.racine_donnees, 0.5, tva_gardee=False).annuelle(2026)
++    assert lu["sans"] == sans.points_csg
++    assert lu["tard"] == sans.points_csg
+diff --git a/tests/test_sondes_par_le_pont.py b/tests/test_sondes_par_le_pont.py
+index 59c8a01..8358da0 100644
+--- a/tests/test_sondes_par_le_pont.py
++++ b/tests/test_sondes_par_le_pont.py
+@@ -181,7 +181,9 @@ def test_le_pont_rend_la_simulation_d_une_carriere_d_un_seul_statut():
+     assert set(lus["a"]["diviseurs"]) == set(resultat["scenarios"]) - {"actuel"}
+     assert lus["a"]["diviseurs"]["notionnel_retroactif"] == resultat["conversion"]["diviseur"]
+     droit_en_vigueur = remuneration["droit_en_vigueur"]
+-    assert round(remuneration["gain_net"] / droit_en_vigueur["net"] * 100, 1) == 25.5
++    # 25,5 % jusqu'au 21 novembre 2026, quand la baisse de CSG comptait la
++    # part de TVA gardée parmi les impôts partagés (``restitution.py``).
++    assert round(remuneration["gain_net"] / droit_en_vigueur["net"] * 100, 1) == 24.9
+     assert remuneration["gain_net"] == remuneration["proposition"]["net"] - droit_en_vigueur["net"]
+     assert droit_en_vigueur["retraite_salarie"] > 0 and droit_en_vigueur["retraite_employeur"] > 0
+     assert droit_en_vigueur["net"] < droit_en_vigueur["brut"]

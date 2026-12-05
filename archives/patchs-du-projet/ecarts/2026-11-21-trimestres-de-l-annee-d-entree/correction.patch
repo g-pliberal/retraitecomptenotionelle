@@ -1,0 +1,1476 @@
+diff --git a/data/reference/legislation/journal_de_veille/2026-11-21-annee-d-entree-au-salaire.yaml b/data/reference/legislation/journal_de_veille/2026-11-21-annee-d-entree-au-salaire.yaml
+new file mode 100644
+index 00000000..f99b2b01
+--- /dev/null
++++ b/data/reference/legislation/journal_de_veille/2026-11-21-annee-d-entree-au-salaire.yaml
+@@ -0,0 +1,27 @@
++date: "2026-11-21"
++session: "action 134, point 5 : les trimestres de l'année d'entrée, dits par le salaire"
++consulte: >-
++  L'index LEGI du dépôt, à jour au 16 novembre 2026 : R. 351-9 CSS, ses trois
++  rédactions (LEGIARTI000006749353, LEGIARTI000028751530, LEGIARTI000053335598) ;
++  R. 351-1 (LEGIARTI000006749339) ; R. 742-21 et L. 742-3 du code rural ;
++  D. 634-1 CSS (LEGIARTI000006737960, LEGIARTI000026139975, LEGIARTI000049917702,
++  LEGIARTI000053356087) et décret n° 73-937, article 2 (LEGIARTI000006765813) ;
++  D. 643-3 CSS (LEGIARTI000006738142, LEGIARTI000028751534, LEGIARTI000039123745) ;
++  L. 634-2-1 et D. 643-9-3, pour leurs bornes en durée ; R. 643-1.
++trouve: >-
++  Au régime général, aux salariés agricoles depuis 1946, aux artisans et
++  commerçants depuis 1973, le revenu de l'année dit ses trimestres, au plus
++  quatre, sans condition de mois d'activité ; seule l'année de la date d'effet
++  s'arrête au trimestre civil qui la précède (R. 351-1). Le moteur bornait toute
++  année aux trimestres civils de ses mois : corrigé, par la fiche datée
++  `trimestres_au_revenu`. Les libéraux valident au revenu depuis 2004 (D. 643-3),
++  mais leur affiliation ne court qu'au trimestre civil suivant le début de
++  l'activité (R. 643-1) : laissés aux mois. Relu par une session sur Fable 5.2.
++  Détail : docs/feuille_de_route/134/2026-11-21-annee-d-entree-au-salaire.md.
++reste: >-
++  Les périodes assimilées, un trimestre par 50 jours de chômage ou 60 de maladie
++  (R. 351-12), que le moteur compte aux trimestres civils de leurs mois. L'année
++  du décès d'un assuré qui n'a pas liquidé : aucun texte trouvé qui la borne, le
++  chapitre III (R. 353) non lu article par article. La seconde pension (activité
++  après le premier départ), laissée aux mois. L'assiette de début
++  d'activité des artisans et des commerçants (D. 633-*), non lue.
+diff --git a/data/reference/regles/trimestres_au_revenu.yaml b/data/reference/regles/trimestres_au_revenu.yaml
+new file mode 100644
+index 00000000..b223f381
+--- /dev/null
++++ b/data/reference/regles/trimestres_au_revenu.yaml
+@@ -0,0 +1,253 @@
++schema_version: 1
++id: trimestres_au_revenu
++intitule: >-
++  Les régimes où le revenu de l'année, et lui seul, dit ses trimestres : « autant de
++  trimestres que le salaire annuel [...] représente de fois » le seuil de l'année, « avec
++  un maximum de quatre trimestres par année civile », sans regarder les mois d'activité ;
++  ailleurs, et avant 1946, les mois de l'année bornent ses trimestres civils. L'année de
++  la date d'effet de la pension s'arrête partout au trimestre civil qui la précède
++  (R. 351-1, fiche `taux_plein_et_proratisation`).
++domaine: duree
++regimes: [regime_general, msa_salaries, cancava, organic, rsi]
++etape: compter_les_durees
++face: droit
++etat: approchee
++lit:
++- l'année de la ligne d'emploi, qui choisit la version
++- les régimes de base de son statut cette année-là (`affiliations` du paquet)
++- les mois travaillés de l'année et la date d'effet de la pension
++ecrit:
++- >-
++  la borne des trimestres validés de la ligne d'emploi (`trimestres_valides`) : quatre
++  dans un régime de la version, les trimestres civils écoulés avant la date d'effet
++  l'année du départ, les trimestres civils de ses mois ailleurs
++dates_qui_decident:
++- revenu.annee
++versions:
++- id: avant_1946
++  statut: lue
++  textes:
++  - id: LEGIARTI000006749353
++    article: code de la sécurité sociale, R. 351-9, rédaction du 21 décembre 1985
++    en_vigueur: 1985-12-21
++    citation: >-
++      « Les périodes d'assurance accomplies du 1er juillet 1930 au 31 décembre 1935
++      comptent pour autant de trimestres d'assurance que, durant ce délai, l'intéressé a
++      versé de fois soixante cotisations journalières [...]. Pour la période comprise
++      entre le 1er janvier 1936 et le 31 décembre 1941, ne comptent comme trimestres
++      d'assurance que ceux au cours desquels l'assuré a subi sur son salaire une retenue
++      au moins égale à 0,15 F. »
++  - id: LEGIARTI000006597801
++    article: code rural, R. 742-21, rédaction du 22 avril 2005
++    en_vigueur: 2005-04-22
++    citation: >-
++      « 2° Pour la période comprise entre le 1er juillet 1930 et le 31 décembre 1945, il
++      est décompté un trimestre pour tout versement correspondant à cinquante jours de
++      travail »
++  bornes:
++    revenu.annee: [null, 1946-01-01]
++  contenu:
++    parametres:
++      regimes: []
++    droit: >-
++      les assurances sociales comptent les trimestres au cours desquels une retenue a été
++      subie, ou par cinquante jours de travail aux salariés agricoles : les mois de
++      l'année bornent ses trimestres
++  exemples: aucun trouvé
++  exemples_cherches: >-
++    le 21 novembre 2026, dans les exemples officiels du dépôt
++    (tests/temoins/exemples_officiels.yaml) : aucun ne publie à la fois un début
++    d'activité en cours d'année et les trimestres de cette année ; les circulaires
++    Cnav lues par la recherche de la base de la Cnav ne donnent pas d'exemple chiffré
++    de l'année d'entrée
++- id: salaries_1946
++  statut: lue
++  textes:
++  - id: LEGIARTI000006749353
++    article: code de la sécurité sociale, R. 351-9, rédaction du 21 décembre 1985
++    en_vigueur: 1985-12-21
++    citation: >-
++      « Pour la période comprise entre le 1er janvier 1946 et le 31 décembre 1948, il y
++      a lieu de retenir autant de trimestres que le salaire annuel correspondant aux
++      retenues subies par l'assuré sur sa rémunération représente de fois 18 F avec un
++      maximum de quatre trimestres par année civile. »
++  - id: LEGIARTI000028751530
++    article: code de la sécurité sociale, R. 351-9, rédaction du 21 mars 2014
++    en_vigueur: 2014-03-21
++    citation: >-
++      « Pour la période postérieure au 31 décembre 2013, il y a lieu de retenir autant de
++      trimestres que le salaire annuel correspondant aux retenues subies par l'assuré sur
++      sa rémunération représente de fois le montant du salaire minimum de croissance en
++      vigueur au 1er janvier de l'année considérée calculé sur la base de 150 heures, avec
++      un maximum de quatre trimestres par année civile. »
++  - id: LEGIARTI000053335598
++    article: code de la sécurité sociale, R. 351-9, rédaction du 1er janvier 2026
++    en_vigueur: 2026-01-01
++    citation: >-
++      « Pour la période postérieure au 31 décembre 2013, il y a lieu de retenir autant de
++      trimestres que le salaire annuel correspondant aux retenues subies par l'assuré sur
++      sa rémunération représente de fois le montant du salaire minimum de croissance en
++      vigueur au 1er janvier de l'année considérée calculé sur la base de 150 heures, avec
++      un maximum de quatre trimestres par année civile. »
++  - id: LEGIARTI000006749339
++    article: code de la sécurité sociale, R. 351-1, rédaction du 21 décembre 1985
++    en_vigueur: 1985-12-21
++    citation: >-
++      « Les droits à l'assurance vieillesse sont déterminés en tenant compte : 1°) des
++      cotisations versées au titre de la législation sur les assurances sociales et
++      arrêtées au dernier jour du trimestre civil précédant la date prévue pour l'entrée
++      en jouissance de la pension »
++  - id: LEGIARTI000006597801
++    article: code rural, R. 742-21, rédaction du 22 avril 2005
++    en_vigueur: 2005-04-22
++    citation: >-
++      « Pour l'application de l'article R. 351-9 du code de la sécurité sociale aux
++      salariés agricoles [...] 1° Quelle que soit la période considérée, il ne peut être
++      retenu plus de quatre trimestres par année civile »
++  bornes:
++    revenu.annee: [1946-01-01, null]
++  contenu:
++    parametres:
++      regimes: [regime_general, msa_salaries]
++    droit: >-
++      au régime général et aux salariés agricoles, autant de trimestres que le salaire de
++      l'année vaut de fois le seuil, au plus quatre, sans condition de mois
++  exemples: aucun trouvé
++  exemples_cherches: >-
++    le 21 novembre 2026, dans les exemples officiels du dépôt
++    (tests/temoins/exemples_officiels.yaml) : aucun ne publie à la fois un début
++    d'activité en cours d'année et les trimestres de cette année ; les circulaires
++    Cnav lues par la recherche de la base de la Cnav ne donnent pas d'exemple chiffré
++    de l'année d'entrée
++- id: artisans_et_commercants_1973
++  statut: lue
++  exception_de: salaries_1946
++  nee_de: LEGIARTI000006737960
++  textes:
++  - id: LEGIARTI000006765813
++    article: décret n° 73-937 du 2 octobre 1973, article 2, rédaction du 24 février 1984
++    en_vigueur: 1984-02-24
++    citation: >-
++      « Pour la période postérieure au 31 décembre 1972, il y a lieu de retenir autant de
++      trimestres que le revenu annuel ayant donné lieu au versement des cotisations
++      représente de fois ... »
++  - id: LEGIARTI000006737960
++    article: code de la sécurité sociale, D. 634-1, rédaction du 1er janvier 1990
++    en_vigueur: 1990-01-01
++    citation: >-
++      « Sont applicables aux régimes d'assurance vieillesse des professions artisanales,
++      industrielles et commerciales, pour la période postérieure au 31 décembre 1972, [...]
++      les dispositions du livre III, titre V, chapitres 1er à 5, à l'exception des articles
++      [...] R. 351-9, 1er au 5e alinéa »
++  - id: LEGIARTI000053356087
++    article: code de la sécurité sociale, D. 634-1, rédaction du 1er janvier 2026
++    en_vigueur: 2026-01-01
++    citation: >-
++      « Sont applicables, en matière d'assurance vieillesse, aux travailleurs
++      indépendants mentionnés à l'article L. 631-1, et ce pour les périodes postérieures
++      au 31 décembre 1972, les dispositions règlementaires des chapitres 1er à 5 et 8 du
++      titre V du livre III, à l'exception des articles R. 351-11, R. 351-37-1 à
++      R. 351-37-11. »
++  bornes:
++    revenu.annee: [1973-01-01, null]
++  contenu:
++    parametres:
++      regimes: [regime_general, msa_salaries, cancava, organic, rsi]
++    droit: >-
++      les artisans et les commerçants valident aussi au revenu depuis 1973, au plus quatre
++      trimestres par année civile, comme le régime général
++  exemples: aucun trouvé
++  exemples_cherches: >-
++    le 21 novembre 2026, dans les exemples officiels du dépôt
++    (tests/temoins/exemples_officiels.yaml) : aucun ne publie à la fois un début
++    d'activité en cours d'année et les trimestres de cette année ; les circulaires
++    Cnav lues par la recherche de la base de la Cnav ne donnent pas d'exemple chiffré
++    de l'année d'entrée
++approximations:
++- version: [avant_1946]
++  textes: code de la sécurité sociale, R. 351-9, rédaction du 21 décembre 1985, troisième alinéa
++  ecart: >-
++    De 1942 à 1945, R. 351-9 compte au régime général « autant de trimestres que la
++    retenue subie par l'assuré sur son salaire annuel représente de fois 0,15 F avec un
++    maximum de quatre trimestres par année civile », sans condition de mois ; le modèle
++    garde à ces quatre années la borne des mois, comme de 1930 à 1941.
++  effet: non mesuré ; la seule année d'entrée, de 1942 à 1945
++- version: [artisans_et_commercants_1973]
++  textes: >-
++    code de la sécurité sociale, D. 643-3 (LEGIARTI000006738142, LEGIARTI000039123745) et
++    R. 643-1 (LEGIARTI000006751822)
++  ecart: >-
++    Les professions libérales valident aussi au revenu depuis 2004 : « autant de
++    trimestres que les revenus professionnels ayant servi d'assiette au calcul des
++    cotisations représentent de fois » le seuil, « avec un maximum de quatre trimestres
++    par année civile d'affiliation » (D. 643-3). Mais leur affiliation ne prend effet
++    qu'au « premier jour du trimestre civil suivant le début » de l'activité (R. 643-1),
++    et l'assiette de la première année est provisionnelle : le modèle, qui ne date pas
++    l'affiliation, leur garde la borne des trimestres civils de leurs mois, plus proche
++    de cette règle que le revenu seul.
++  effet: non mesuré ; la seule année d'entrée d'un libéral
++textes_sans_effet:
++- id: LEGIARTI000006765814
++  reference: décret n° 73-937 du 2 octobre 1973, article 2, rédaction du 1er janvier 1990
++  motif: >-
++    l'article ne porte plus la règle des trimestres : « Pour l'ouverture du droit aux
++    prestations mentionnées à l'article L. 634-3 du Code de la sécurité sociale, sont
++    supprimées » des conditions d'années d'activité ; D. 634-1, en vigueur le même jour,
++    applique R. 351-9 aux artisans et aux commerçants (version
++    artisans_et_commercants_1973)
++- id: LEGIARTI000039123745
++  reference: code de la sécurité sociale, D. 643-3, rédaction du 1er novembre 2019
++  motif: >-
++    les libéraux restent aux trimestres civils de leurs mois (approximation de la
++    version artisans_et_commercants_1973) ; la rédaction ne change que les renvois à
++    D. 643-2 (« 2°, 3° et 6° » au lieu de « 2° et 3° »)
++- id: LEGIARTI000047265883
++  reference: code de la sécurité sociale, R. 643-1, rédaction du 5 mars 2023
++  motif: >-
++    la fiche laisse les libéraux aux mois ; la phrase ajoutée exclut de l'article « les
++    travailleurs indépendants libéraux affiliés à la section professionnelle mentionnée
++    au 11° de l'article R. 641-1 », sans toucher au compte des trimestres
++reformes: []
++effet: >-
++  L'année d'entrée, ou de retour, d'un salarié, d'un artisan ou d'un commerçant. Le modèle bornait toute année d'emploi aux trimestres civils de ses mois :
++  entré au SMIC à temps plein le 1er octobre 2015, 4 372,60 € sous un seuil de
++  1 441,50 €, il validait un trimestre au lieu de trois. Corrigé le 21 novembre 2026
++  (action 134, point 5) : 58 témoins de simulation sur 937 bougent au scénario 1,
++  +1,53 % en médiane.
++sources:
++  lu_le: 2026-11-21
++  prochaine_relecture: 2027-11-30
++  a_relire:
++  - >-
++    La pratique des sections libérales sur « l'année civile d'affiliation » de D. 643-3
++    et l'affiliation au trimestre civil suivant de R. 643-1, et celle des caisses sur
++    l'année d'entrée : aucune circulaire lue. L'assiette de début d'activité des artisans
++    et des commerçants (D. 633-*) n'est pas lue.
++  lectures:
++  - type: legifrance
++    reference: >-
++      code de la sécurité sociale, R. 351-9, ses trois rédactions (LEGIARTI000006749353,
++      LEGIARTI000028751530, LEGIARTI000053335598) ; R. 351-1 (LEGIARTI000006749339) ;
++      code rural, R. 742-21 (LEGIARTI000006597801) ; D. 634-1 (LEGIARTI000006737960,
++      LEGIARTI000026139975, LEGIARTI000049917702, LEGIARTI000053356087) ; décret n° 73-937,
++      article 2 (LEGIARTI000006765813), seule rédaction que l'index porte ; D. 643-3
++      (LEGIARTI000006738142, LEGIARTI000028751534, LEGIARTI000039123745) et R. 643-1
++      (LEGIARTI000006751822) pour les libéraux, laissés aux mois. Lus dans l'index LEGI du
++      dépôt, à jour au 16 novembre 2026
++    date: 2026-11-21
++code:
++  javascript: >-
++    moteur/js/carriere.js : plafondDeLAnneeDEmploi, FICHE_DES_TRIMESTRES_AU_REVENU,
++    lignesDuParcours, Carriere.trimestresEcoules, Carriere.plafondTrimestres ;
++    moteur/js/regimes.js : FichesDatees
++  moteur: >-
++    `plafondDeLAnneeDEmploi` lit la version de l'année de la ligne : si tous les régimes
++    de base du statut cette année-là sont de ses `regimes`, la ligne d'emploi vaut au plus
++    quatre trimestres, et l'année du départ les trimestres civils écoulés avant la date
++    d'effet ; sinon, les trimestres civils de ses mois. `trimestresEcoules` et
++    `plafondTrimestres` ne rognent plus une année antérieure au départ.
++  parametres: "contenu.parametres de chaque version : regimes"
++  tests:
++  - >-
++    tests/js/mois.test.js, « l'année d'entrée valide ce que son salaire vaut, au plus
++    quatre (R. 351-9) » : entré au SMIC le 1er octobre 2015, trois trimestres
+diff --git a/data/reference/regles/un_statut_par_annee.yaml b/data/reference/regles/un_statut_par_annee.yaml
+index 14748511..988fc9ac 100644
+--- a/data/reference/regles/un_statut_par_annee.yaml
++++ b/data/reference/regles/un_statut_par_annee.yaml
+@@ -369,6 +369,14 @@ sources:
+       et « cette activité ne lui ouvre pas de droit au régime général » (circulaire Cnav
+       2016/15 du 18 février 2016)
+     date: 2026-11-03
++  - type: legifrance
++    reference: >-
++      R. 351-9 CSS, ses trois rédactions, de 1985, 2014 et 2026, lues dans l'index LEGI : «
++      autant de trimestres que le salaire annuel [...] représente de fois » le SMIC de
++      200 heures, de 150 depuis 2014, « avec un maximum de quatre trimestres par année
++      civile », sans condition de mois d'activité. Les régimes où le revenu dit ainsi
++      les trimestres, et leurs textes, sont à la fiche `trimestres_au_revenu`
++    date: 2026-11-21
+ textes_a_rattacher:
+ - reference: R. 351-9 CSS
+ - reference: R. 351-5 CSS
+@@ -520,14 +528,17 @@ code:
+     `coordonner.regimes_de` lit).
+     `DonneesMacro.trimestres_valides` valide les trimestres d'une ligne sur son revenu,
+     un par seuil de deux cents heures de SMIC depuis 1972, de cent cinquante depuis 2014
+-    (`DonneesMacro.seuil_d_un_trimestre`), quatre au plus ;
+-    `Carriere.trimestres_ecoules` les borne aux trimestres civils des mois que la ligne
+-    couvre avant le départ. `Carriere.trimestres_par_annee` borne la durée tous régimes
+-    à quatre trimestres par année civile, ceux de l'activité qui en couvre le plus
+-    (`Carriere._plafonds_trimestres`), et `Carriere.trimestres_cumules` en fait la
+-    somme.
++    (`DonneesMacro.seuil_d_un_trimestre`), quatre au plus, sans regarder les mois de
++    l'année dans les régimes où le revenu les dit (fiche `trimestres_au_revenu`,
++    `plafondDeLAnneeDEmploi` : R. 351-9, D. 634-1) ; ailleurs, et l'année du
++    départ partout (R. 351-1), `Carriere.trimestres_ecoules` les borne aux trimestres
++    civils des mois que la ligne couvre avant le départ. `Carriere.trimestres_par_annee`
++    borne la durée tous régimes à quatre trimestres par année civile, l'année du départ
++    à ceux de l'activité qui en couvre le plus (`Carriere._plafonds_trimestres`), et
++    `Carriere.trimestres_cumules` en fait la somme.
+   javascript: >-
+-    moteur/js/carriere.js : lignesDuParcours, Carriere.trimestresParAnnee,
++    moteur/js/carriere.js : lignesDuParcours, plafondDeLAnneeDEmploi,
++    FICHE_DES_TRIMESTRES_AU_REVENU, Carriere.trimestresParAnnee,
+     Carriere.trimestresCumules, Carriere.trimestresEcoules ; moteur/js/macro.js :
+     DonneesMacro.trimestresValides, DonneesMacro.seuilDUnTrimestre ;
+     moteur/js/droit/coordonner.js : ecarterLesAccessoires, regimesDe
+diff --git a/data/reference/textes/perimetre.yaml b/data/reference/textes/perimetre.yaml
+index 4200f498..a1fd302a 100644
+--- a/data/reference/textes/perimetre.yaml
++++ b/data/reference/textes/perimetre.yaml
+@@ -117,7 +117,7 @@ accords:
+ 
+ cliquet:
+   # Les rédactions sans aucun statut. Il ne peut que décroître.
+-  redactions_sans_statut: 9198
++  redactions_sans_statut: 9192
+   # Le sixième cliquet de la note de décision 0009, l'alarme « loi modifiée »
+   # (src/retraite_notionnelle/noyau/textes.py, `alarme`). Toute rédaction en
+   # vigueur ou à venir d'un article qu'une fiche cite a sa réponse dans cette
+diff --git a/docs/feuille_de_route.md b/docs/feuille_de_route.md
+index 8b074adb..e9994fd8 100644
+--- a/docs/feuille_de_route.md
++++ b/docs/feuille_de_route.md
+@@ -216,7 +216,9 @@ aux cas types, qui naissent en janvier.
+    trimestre deux mois de naissance sur trois. Chercher la circulaire qui
+    l'applique ; aucun texte lu ne la découpe.
+ 5. Le plafond aux trimestres civils écoulés que le moteur oppose à l'année
+-   d'entrée, que R. 351-9 n'écrit pas.
++   d'entrée, que R. 351-9 n'écrit pas. Réglé le 21 novembre 2026 pour les
++   régimes où le revenu dit les trimestres
++   (`134/2026-11-21-annee-d-entree-au-salaire.md`).
+ 
+ **Ce que le propriétaire tranche** : s'il faut les corriger une à une, ou
+ faire naître les cas types un autre jour que le 15 de janvier. Rien n'est
+diff --git a/docs/feuille_de_route/134/2026-11-21-annee-d-entree-au-salaire.md b/docs/feuille_de_route/134/2026-11-21-annee-d-entree-au-salaire.md
+new file mode 100644
+index 00000000..67b33a4c
+--- /dev/null
++++ b/docs/feuille_de_route/134/2026-11-21-annee-d-entree-au-salaire.md
+@@ -0,0 +1,49 @@
++# Les trimestres de l'année d'entrée, dits par le salaire
++
++Le point 5 de l'action 134, que la question du propriétaire du 21 novembre
++2026, « on compte bien les durées en jours ? », a fait relire. La règle 1 du
++projet (20 novembre) le fait corriger sans attendre d'accord.
++
++**Ce que faisait le moteur.** Toute ligne d'emploi validait ce que son revenu
++vaut, au seuil de 200 heures de SMIC, de 150 depuis 2014, puis le bornait aux
++trimestres civils de ses mois (`trimestresCivils(mois)`), et
++`Carriere.trimestresEcoules` et `plafondTrimestres` le bornaient de nouveau.
++Entré au SMIC à temps plein le 1er octobre 2015 : 4 372,60 € sous un seuil de
++1 441,50 €, trois trimestres au texte, un au moteur.
++
++**La règle, lue.** R. 351-9 CSS, ses trois rédactions (1985, 2014, 2026) :
++« autant de trimestres que le salaire annuel [...] représente de fois » le
++seuil, « avec un maximum de quatre trimestres par année civile », sans
++condition de mois. De même aux salariés agricoles (R. 742-21 du code rural),
++aux artisans et commerçants depuis 1973 (décret n° 73-937, article 2, puis
++D. 634-1, qui leur applique R. 351-9). Les libéraux valident aussi au revenu
++depuis 2004 (D. 643-3), mais à compter du trimestre civil qui suit le début
++de l'activité (R. 643-1). Seule l'année
++de la date d'effet s'arrête au dernier jour du trimestre civil qui la précède
++(R. 351-1). Aucune note, limite ni décision ne posait le plafond par mois
++volontairement : le journal de veille du 28 septembre 2026 et le point 5 de
++l'action 134 le disaient déjà contraire au texte.
++
++**Ce qui change.** `plafondDeLAnneeDEmploi` (`moteur/js/carriere.js`) borne
++une année d'emploi à quatre trimestres dans les régimes où le revenu les dit,
++que nomme la version de l'année de la fiche neuve `trimestres_au_revenu` (le
++régime général et les salariés agricoles depuis 1946, les artisans et les
++commerçants depuis 1973), aux trimestres civils
++écoulés l'année du départ ; ailleurs — fonction publique, régimes spéciaux,
++avant 1946, et les libéraux, dont l'affiliation ne court qu'au trimestre
++civil suivant le début de l'activité (R. 643-1) —, toujours aux trimestres
++civils de ses mois. Les deux bornes de
++`Carriere` ne rognent plus une année antérieure au départ. Test :
++`tests/js/mois.test.js`, « l'année d'entrée valide ce que son salaire vaut ».
++Une soixantaine de tests construisaient leurs carrières sur l'ancienne borne
++(entrée en cours d'année) : chacun a été déplacé, pour garder son chiffre et
++sa règle, ou a reçu un attendu refait à la main, et la recherche de
++`tests/test_oracle.py` essaie, quand aucun mois d'entrée ne rend le total
++publié, une première année à temps partiel.
++
++**Laissé.** Les périodes assimilées (R. 351-12 : 50 jours de chômage, 60 de
++maladie font un trimestre), comptées aux trimestres civils de leurs mois ; la
++seconde pension, aux mois ; l'année du décès d'un assuré qui n'a pas liquidé,
++qu'aucun texte trouvé ne borne autrement ; l'interruption saisie d'un
++parcours, aux mois ; un statut dont le régime de 2023 dépend de la date
++d'entrée (Banque de France, RATP, IEG), aux mois cette année-là.
+diff --git a/moteur/js/carriere.js b/moteur/js/carriere.js
+index 5e150308..094c22aa 100644
+--- a/moteur/js/carriere.js
++++ b/moteur/js/carriere.js
+@@ -16,6 +16,7 @@
+ 
+ import * as chrono from "./chronologie.js";
+ import { preparer } from "./droit/preparer.js";
++import { FichesDatees } from "./regimes.js";
+ import { ANNEE_AVPF_DES_HOMMES, DEPARTEMENTS_D_OUTRE_MER } from "./macro.js";
+ import {
+   MOIS_PAR_AN,
+@@ -649,6 +650,54 @@ export function forfaitMicro(macro, micro, annee) {
+   return [entree.regimes, entree.taux[String(Math.min(annee, Math.max(...annees)))]];
+ }
+ 
++/**
++ * La fiche des régimes de base où le REVENU de l'année, et lui seul, dit ses
++ * trimestres : « autant de trimestres que le salaire annuel [...] représente
++ * de fois » son seuil, « avec un maximum de quatre trimestres par année
++ * civile », sans regarder les mois d'activité (R. 351-9 ; R. 742-21 du code
++ * rural ; D. 634-1 ; D. 643-3). Sa version de l'année de la ligne en nomme
++ * les régimes ; ailleurs, les mois de l'année bornent ses trimestres civils.
++ */
++export const FICHE_DES_TRIMESTRES_AU_REVENU = "trimestres_au_revenu";
++
++const fichesParPaquet = new WeakMap();
++
++/**
++ * Les trimestres qu'une année d'emploi sous `affiliation` peut valider, qui
++ * a travaillé `mois` mois de l'année et part en `depart` : quatre, au régime
++ * général et dans ceux qui le suivent (`FICHE_DES_TRIMESTRES_AU_REVENU`), et, l'année du
++ * départ, les trimestres civils écoulés avant la date d'effet (R. 351-1 : les
++ * cotisations « arrêtées au dernier jour du trimestre civil précédant » la
++ * date d'effet) ; les trimestres civils de ses mois ailleurs.
++ */
++export function plafondDeLAnneeDEmploi(paquet, affiliation, annee, mois, depart) {
++  if (!valideAuSalaire(paquet, affiliation, annee)) {
++    return trimestresCivils(mois);
++  }
++  return annee < depart.annee ? 4 : trimestresCivils(depart.mois - 1);
++}
++
++function valideAuSalaire(paquet, affiliation, annee) {
++  const profil = propre(paquet.affiliations ?? {}, affiliation);
++  const periodes = (profil?.periodes ?? []).filter(
++    (p) => p.debut <= annee && (p.fin === null || p.fin === undefined || annee <= p.fin));
++  // Un statut dont le régime de l'année dépend de l'entrée (la Banque de
++  // France, la RATP, les IEG en 2023) garde ses mois s'il en est un qui ne
++  // valide pas au salaire.
++  if (!fichesParPaquet.has(paquet)) {
++    fichesParPaquet.set(paquet, new FichesDatees(paquet));
++  }
++  const version = fichesParPaquet.get(paquet).versionAuxDates(
++    FICHE_DES_TRIMESTRES_AU_REVENU, { "revenu.annee": `${annee}-01-01` });
++  if (version === null) {
++    throw new Error(`${FICHE_DES_TRIMESTRES_AU_REVENU} : la fiche manque au paquet `
++      + `(fiches_datees), ou n'a pas de version pour ${annee}`);
++  }
++  const auRevenu = new Set(version.parametres.regimes);
++  return periodes.length > 0 && periodes.every(
++    (p) => (p.regimes ?? []).some((r) => auRevenu.has(r)));
++}
++
+ function ligneAnnuelle({
+   annee,
+   revenu,
+@@ -753,9 +802,10 @@ function ligneAnnuelle({
+     // Un trimestre s'acquiert par un montant cotisé — 150 fois le SMIC horaire
+     // depuis 2014, 200 avant. Les périodes assimilées en valident quatre sans
+     // condition de montant : c'est tout leur objet.
+-    // Le montant commande le nombre de trimestres, les mois en commandent le
+-    // plafond : on ne valide pas quatre trimestres en sept mois, si gros que
+-    // soit le salaire.
++    // Le montant commande le nombre de trimestres, au plus quatre (R. 351-9) ;
++    // l'année du départ, les trimestres civils écoulés avant la date d'effet
++    // (R. 351-1) ; hors des régimes au revenu, ceux des mois de l'année
++    // (`plafondDeLAnneeDEmploi`).
+     trimestres_valides: Math.min(trimestresMaximum, trimestres),
+     assiette_minimale_base: minimale,
+     dispense_assiette_minimale: dispenseRetenue,
+@@ -1904,9 +1954,10 @@ export class Carriere {
+   }
+ 
+   /**
+-   * Trimestres civils que cette année peut valider, toutes activités
+-   * confondues : ceux de l'activité qui en couvre le plus. Quatre pour une
+-   * année pleine.
++   * Trimestres que cette année peut valider, toutes activités confondues :
++   * quatre avant l'année du départ, chaque ligne portant déjà sa borne
++   * (`plafondDeLAnneeDEmploi`) ; l'année du départ, les trimestres civils de
++   * l'activité qui en couvre le plus.
+    */
+   plafondTrimestres(annee) {
+     if (this._plafonds === null) {
+@@ -1915,7 +1966,7 @@ export class Carriere {
+         const part = this.partRetenueLigne(ligne);
+         this._plafonds.set(ligne.annee, Math.max(
+           this._plafonds.get(ligne.annee) ?? 0,
+-          this.anneeEntiereAgricole(ligne) ? 4
++          this.anneeEntiereAgricole(ligne) || (part > 0 && this.avantLeDepart(ligne)) ? 4
+             : part > 0 ? trimestresCivils(Math.round(part * 12)) : 0,
+         ));
+       }
+@@ -2156,10 +2207,22 @@ export class Carriere {
+     if (part <= 0 || this.statutPrisApresLe1erJanvier(ligne)) {
+       return 0;
+     }
++    // Avant l'année du départ, la ligne porte déjà sa borne : quatre au
++    // régime général, que son revenu remplit (R. 351-9), les trimestres
++    // civils de ses mois ailleurs (`plafondDeLAnneeDEmploi`).
++    if (this.avantLeDepart(ligne)) {
++      return ligne.trimestres_valides;
++    }
+     return Math.min(ligne.trimestres_valides,
+                     trimestresCivils(Math.round(part * 12)));
+   }
+ 
++  /** La ligne est-elle d'une année antérieure à celle du départ ? */
++  avantLeDepart(ligne) {
++    return this.age_liquidation !== null && this.age_liquidation !== undefined
++      && ligne.annee < this.anneeLiquidation;
++  }
++
+   /**
+    * La ligne de l'activité PRINCIPALE de l'année, null s'il n'y en a pas. Les
+    * activités cumulées se lisent par {@link lignesDe}.
+@@ -2629,7 +2692,7 @@ function lignesDuParcours(dateNaissance, periodesDeclarees, fin, macro, progress
+   const lignes = [];
+   for (const annee of annees) {
+     const part = fractionAnnee(annee, debut, fin);
+-    const trimestresMaximum = trimestresCivils(moisTravailles(annee, debut, fin));
++    const moisDeLAnnee = moisTravailles(annee, debut, fin);
+     // Le profil se lit MÉTIER PAR MÉTIER : l'affiliation peut changer en
+     // cours de carrière, et c'est elle qui le choisit.
+     const ageAnnee = annee - anneeNaissance;
+@@ -2671,7 +2734,10 @@ function lignesDuParcours(dateNaissance, periodesDeclarees, fin, macro, progress
+       macro,
+       part,
+       part_primes: principal.part_primes,
+-      trimestresMaximum,
++      // Une année d'emploi vaut ce que son salaire vaut, au plus quatre
++      // trimestres (R. 351-9) ; une interruption, ses trimestres civils.
++      trimestresMaximum: plages.has(annee) ? trimestresCivils(moisDeLAnnee)
++        : plafondDeLAnneeDEmploi(macro.paquet, principal.affiliation, annee, moisDeLAnnee, fin),
+       quotite,
+       micro: principal.micro ?? "",
+       maladieHorsRsi: principal.maladie_hors_rsi ?? false,
+@@ -2708,7 +2774,8 @@ function lignesDuParcours(dateNaissance, periodesDeclarees, fin, macro, progress
+         macro,
+         part: fractionAnnee(annee, ouverture, cloture),
+         part_primes: metier.part_primes,
+-        trimestresMaximum: trimestresCivils(mois),
++        trimestresMaximum: plafondDeLAnneeDEmploi(macro.paquet, metier.affiliation, annee,
++          mois, fin),
+         micro: metier.micro ?? "",
+         maladieHorsRsi: metier.maladie_hors_rsi ?? false,
+         dispense: metier.dispense_assiette_minimale ?? "",
+diff --git a/src/retraite_notionnelle/donnees/tables_du_droit.py b/src/retraite_notionnelle/donnees/tables_du_droit.py
+index 24b352fc..bccc5d93 100644
+--- a/src/retraite_notionnelle/donnees/tables_du_droit.py
++++ b/src/retraite_notionnelle/donnees/tables_du_droit.py
+@@ -768,7 +768,9 @@ class FichesDatees:
+     pension, et la carrière longue, que ``CarriereLongue`` du portage lit à la
+     date d'effet de la pension, ses portes et ses renvois à l'âge légal, et
+     la surcote du régime général, que ``SurcoteBaremes`` du portage lit à la
+-    date d'effet de la pension, chaque trimestre au taux de sa date.
++    date d'effet de la pension, chaque trimestre au taux de sa date, et les
++    régimes où le revenu de l'année dit ses trimestres, que
++    ``plafondDeLAnneeDEmploi`` du portage lit à l'année de la ligne.
+     """
+ 
+     NOMS = ("salaire_annuel_moyen", "sam_indemnites_de_maternite",
+@@ -810,7 +812,7 @@ class FichesDatees:
+             "age_legal_par_generation", "carriere_longue_sauvegarde_de_2023",
+             "taux_plein_carriere_longue", "points_agricoles_au_revenu_cadastral",
+             "age_annulation_decote", "duree_requise_par_generation", "carriere_longue",
+-            "surcote_regime_general")
++            "surcote_regime_general", "trimestres_au_revenu")
+ 
+     def __init__(self, racine: Path) -> None:
+         self._fiches: dict[str, dict] = {}
+diff --git a/tests/conftest.py b/tests/conftest.py
+index 5460515c..01717805 100644
+--- a/tests/conftest.py
++++ b/tests/conftest.py
+@@ -212,7 +212,7 @@ EXCEPTIONS = {
+     ("test_facteurs_depense.py",
+      "test_lue_sur_la_duree_validee_l_entree_recule_plus_chez_les_hommes"): "rapide",
+     ("test_facteurs_depense.py",
+-     "test_entre_selon_sa_duree_validee_le_salarie_de_1966_part_trois_mois_plus_tard"): "rapide",
++     "test_entre_selon_sa_duree_validee_le_salarie_de_1966_part_un_an_plus_tard"): "rapide",
+     ("test_facteurs_depense.py",
+      "test_la_generation_1953_est_partie_decotee_des_l_age_legal_a_9_4_pour_cent"): "rapide",
+     ("test_facteurs_depense.py",
+diff --git a/tests/js/mois.test.js b/tests/js/mois.test.js
+index c0670eb6..eb619b45 100644
+--- a/tests/js/mois.test.js
++++ b/tests/js/mois.test.js
+@@ -24,7 +24,7 @@ import { test } from "node:test";
+ import { fileURLToPath } from "node:url";
+ 
+ import { DateMois, enMois, formaterAge, origineDesAges } from "../../moteur/js/calendrier.js";
+-import { AnneeCarriere, Carriere } from "../../moteur/js/carriere.js";
++import { AnneeCarriere, Carriere, PROFIL_SMIC } from "../../moteur/js/carriere.js";
+ import * as chrono from "../../moteur/js/chronologie.js";
+ import { PARAMETRES_DEFAUT } from "../../moteur/js/config.js";
+ import { DonneesMacro } from "../../moteur/js/macro.js";
+@@ -135,7 +135,8 @@ test("l'année de liquidation est portée au compte au prorata", () => {
+ });
+ 
+ test("les trimestres de l'année du départ sont bornés aux trimestres civils", () => {
+-  // On ne valide pas quatre trimestres en sept mois (R. 351-9).
++  // On ne valide pas quatre trimestres en sept mois : R. 351-1 arrête les
++  // cotisations au dernier jour du trimestre civil précédant la date d'effet.
+   const attendus = [0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3];
+   attendus.forEach((attendu, mois) => {
+     const carriere = depuisProfil(64 + mois / 12, { niveau_salaire: 3.0 });
+@@ -144,6 +145,28 @@ test("les trimestres de l'année du départ sont bornés aux trimestres civils",
+   });
+ });
+ 
++test("l'année d'entrée valide ce que son salaire vaut, au plus quatre (R. 351-9)", () => {
++  // R. 351-9 (LEGIARTI000028751530, du 21 mars 2014) : « autant de
++  // trimestres que le salaire annuel [...] représente de fois le montant du
++  // salaire minimum de croissance en vigueur au 1er janvier de l'année
++  // considérée calculé sur la base de 150 heures, avec un maximum de quatre
++  // trimestres par année civile » — aucun plafond par mois d'activité. Entré
++  // au SMIC à temps plein le 1er octobre 2015 : 3 × 151,67 h × 9,61 € =
++  // 4 372,6 €, sous un seuil de 150 × 9,61 = 1 441,50 € : trois trimestres,
++  // et non le seul trimestre civil de ses trois mois.
++  const carriere = Carriere.depuisParcours({
++    annee_naissance: 1995, sexe: "H", jour_naissance: 1, macro,
++    metiers: [{ affiliation: "salarie_prive_non_cadre", age_debut: 20.75, niveau_salaire: 1.0 }],
++    profil_carriere: PROFIL_SMIC, age_liquidation: 64,
++  });
++  const ligne = carriere.ligne(2015);
++  proche(ligne.fraction_annee, 3 / 12, 1e-12, "trois mois");
++  proche(ligne.revenu, 4372.6, 1, "le salaire de 2015");
++  assert.equal(ligne.trimestres_valides, 3);
++  assert.equal(carriere.trimestresRetenus(ligne), 3);
++  assert.equal(carriere.plafondTrimestres(2015), 4);
++});
++
+ test("un relevé déclarant douze mois est tronqué au point de départ", () => {
+   // Né le 1er janvier 1962, l'assuré a 64 ans et 6 mois le 1er juillet 2026 :
+   // de son année de départ, six mois comptent.
+diff --git a/tests/temoins/exemples_officiels.yaml b/tests/temoins/exemples_officiels.yaml
+index ba9a2e35..d99c613d 100644
+--- a/tests/temoins/exemples_officiels.yaml
++++ b/tests/temoins/exemples_officiels.yaml
+@@ -314,7 +314,10 @@ exemples:
+       sexe: H
+       affiliation: salarie_prive_non_cadre
+       liquidation: "2026-11"
+-      age_debut: 20.25
++      # Entré en août 1984 : l'année vaut 3 trimestres au salaire qu'elle
++      # porte (R. 351-9), et non à ses mois ; entré en avril (20,25 ans), elle
++      # en vaudrait 4, et la carrière 171.
++      debut: "1984-08"
+       niveau_salaire: 0.45
+       profil_carriere: plat
+       interruptions: {2000: chomage_indemnise, 2001: chomage_indemnise, 2002: chomage_indemnise, 2003: chomage_indemnise, 2004: chomage_indemnise, 2005: chomage_indemnise, 2006: chomage_indemnise, 2007: chomage_indemnise, 2026: chomage_indemnise}
+@@ -339,7 +342,10 @@ exemples:
+       sexe: H
+       affiliation: salarie_prive_non_cadre
+       liquidation: "2005-10"
+-      age_debut: 19.5
++      # Entré en octobre 1965 : l'année vaut 3 trimestres au salaire qu'elle
++      # porte (R. 351-9), et non à ses mois ; entré en mars (19,5 ans), elle
++      # en vaudrait 4, et la carrière 163.
++      debut: "1965-10"
+       niveau_salaire: 0.3
+       profil_carriere: plat
+       interruptions: {1990: chomage_indemnise}
+@@ -366,7 +372,10 @@ exemples:
+       sexe: H
+       affiliation: salarie_prive_non_cadre
+       liquidation: "2020-04"
+-      age_debut: 19.5
++      # Entré en octobre 1977 : l'année vaut ses trimestres au salaire qu'elle
++      # porte (R. 351-9), et non à ses mois ; entré en septembre (19,5 ans),
++      # la carrière en aurait 171 et 147 cotisés.
++      debut: "1977-10"
+       niveau_salaire: 0.3
+       profil_carriere: plat
+       interruptions: {2000: chomage_indemnise, 2001: chomage_indemnise, 2002: chomage_indemnise, 2003: chomage_indemnise, 2004: chomage_indemnise, 2005: chomage_indemnise}
+@@ -786,7 +795,11 @@ exemples:
+     enonce: >-
+       Nés de 1966 à 1969, début avant 20 ans : deux ans et six mois avant
+       l'âge légal — 61 ans pour 1967 —, 172 trimestres cotisés.
+-    carriere: {naissance: "1967-03-01", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2028-03", age_debut: 17.75}
++    # Entré au 1er janvier 1985 : 4 trimestres avant la fin de l'année de ses
++    # 18 ans, et non 5, qui ouvriraient la borne d'un début avant 18 ans. Entré
++    # en décembre 1984 (17,75 ans), le salaire de ce mois valide déjà un
++    # trimestre (R. 351-9), et le départ s'ouvre plus tôt.
++    carriere: {naissance: "1967-03-01", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2028-03", debut: "1985-01"}
+     attendu: {trimestres_requis: 172, motif_ouverture: carriere_longue, non_ouverte_un_trimestre_plus_tot: true}
+ 
+   - id: cnav_2026_29_racl_1970
+@@ -794,7 +807,9 @@ exemples:
+     enonce: >-
+       Nés en 1970, début avant 20 ans : 61 ans et 9 mois, 172 trimestres
+       cotisés.
+-    carriere: {naissance: "1970-03-01", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2031-12", age_debut: 17.75}
++    # Entré au 1er janvier 1988 : 4 trimestres avant la fin de l'année de ses
++    # 18 ans, et non 5 (voir cnav_2026_29_racl_1967).
++    carriere: {naissance: "1970-03-01", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2031-12", debut: "1988-01"}
+     attendu: {trimestres_requis: 172, motif_ouverture: carriere_longue, non_ouverte_un_trimestre_plus_tot: true}
+ 
+   - id: cnav_2026_29_racl_1971
+@@ -802,7 +817,9 @@ exemples:
+     enonce: >-
+       Nés à compter de 1971, début avant 20 ans : 62 ans, durée du taux
+       plein cotisée.
+-    carriere: {naissance: "1971-03-01", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2033-03", age_debut: 17.75}
++    # Entré au 1er janvier 1989 : 4 trimestres avant la fin de l'année de ses
++    # 18 ans, et non 5 (voir cnav_2026_29_racl_1967).
++    carriere: {naissance: "1971-03-01", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2033-03", debut: "1989-01"}
+     attendu: {trimestres_requis: 172, motif_ouverture: carriere_longue, non_ouverte_un_trimestre_plus_tot: true}
+ 
+   # ---- Cnav, circulaire 2018-04 du 1er février 2018 (surcote) ------------
+@@ -1067,7 +1084,10 @@ exemples:
+       Même règle sur une carrière incomplète : la majoration est de 10 % de la
+       retraite telle qu'elle est servie, donc de la retraite MINORÉE. Ici 155
+       trimestres pour 169 requis, taux 41,25 %.
+-    carriere: {naissance: "1962-05", sexe: F, affiliation: salarie_prive_non_cadre, liquidation: "2025-05", age_debut: 30, nombre_enfants: 3}
++    # Les 155 trimestres publiés, majoration pour enfants comprise : la
++    # recherche les atteint. Entrée à 30 ans (mai 1992), l'année d'entrée
++    # vaut 4 trimestres au salaire qu'elle porte (R. 351-9), et la carrière 157.
++    carriere: {naissance: "1962-05", sexe: F, affiliation: salarie_prive_non_cadre, liquidation: "2025-05", trimestres_valides: 155, nombre_enfants: 3}
+     attendu: {taux_liquidation: 0.4125, majoration_enfants_sur_pensions: 0.10}
+ 
+   # ---- Service des retraites de l'État -----------------------------------
+@@ -2635,7 +2655,10 @@ exemples:
+       décembre, l'assuré part au 1er septembre 2026, premier mois du décret du
+       7 mai 2026. Le modèle le renvoyait au 1er octobre : il lisait la date
+       d'effet sans l'arrondi de la table, et comparait 60,666… à 60,67.
+-    carriere: {naissance: "1965-12-15", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2026-09", debut: "1983-10"}
++    # Entré en décembre 1983 : le salaire du mois valide 1 trimestre en 1983
++    # (R. 351-9), 171 en tout ; entré en octobre, l'année en vaudrait 4, assez
++    # pour la borne d'un début avant 18 ans (4 trimestres, né en décembre).
++    carriere: {naissance: "1965-12-15", sexe: H, affiliation: salarie_prive_non_cadre, liquidation: "2026-09", debut: "1983-12"}
+     attendu: {date_effet_au_plus_tot: "2026-09", trimestres_requis: 171, motif_ouverture: carriere_longue, liquidation_ouverte: true, non_ouverte_un_trimestre_plus_tot: true}
+ 
+   - id: ur_reversion_prive_63_ans
+diff --git a/tests/test_coupures_au_mois.py b/tests/test_coupures_au_mois.py
+index 9f288545..f323b585 100644
+--- a/tests/test_coupures_au_mois.py
++++ b/tests/test_coupures_au_mois.py
+@@ -150,11 +150,15 @@ def test_le_racl_rejoint_l_ircec_le_16_mai_2025(simulateur):
+     """Parti à soixante-deux ans et neuf mois, sans sa durée : la pension du 1er
+     mai 2025 perd encore 5 % par année entamée jusqu'à soixante-sept ans, 25 % ;
+     celle du 1er juin prend les coefficients du régime de base, plus favorables,
+-    trois trimestres à 1,25 %."""
+-    effet, _, pensions = _calculer(simulateur, "auteur_lyrique", 1962, 7, 62.75, 21.0)
++    trois trimestres à 1,25 %. Né en août 1962 et entré à vingt et un ans et
++    quatre mois, en décembre 1983, il gagne cette année-là 917 €, qui valent un
++    trimestre de 200 heures au SMIC du 1er janvier 1983, 3,093191 € (R. 351-9
++    CSS : 917 / 618,64 = 1,5) ; puis 164 de 1984 à 2024 et un en 2025 : 166
++    des 169 de sa génération."""
++    effet, _, pensions = _calculer(simulateur, "auteur_lyrique", 1962, 7, 62.75, 21 + 4 / 12)
+     assert effet == "2025-05-01"
+     assert _coefficient(pensions["ircec_racl"].detail) == pytest.approx(0.75)
+-    effet, _, pensions = _calculer(simulateur, "auteur_lyrique", 1962, 8, 62.75, 21.0)
++    effet, _, pensions = _calculer(simulateur, "auteur_lyrique", 1962, 8, 62.75, 21 + 4 / 12)
+     assert effet == "2025-06-01"
+     assert _coefficient(pensions["ircec_racl"].detail) == pytest.approx(0.9625)
+ 
+diff --git a/tests/test_departs.py b/tests/test_departs.py
+index cab555fe..73b78d4b 100644
+--- a/tests/test_departs.py
++++ b/tests/test_departs.py
+@@ -107,8 +107,11 @@ _SOIGNANTE = {"sexe": "F", "enfants": "0", "salaire": "1", "unite_revenu": "moye
+     # prenant effet à compter du 1er septembre 2026. Née le 15 juin 1965, elle
+     # a 171 trimestres cotisés en août 2026 : L. 161-17-3 lui en demandait 172,
+     # il lui en demande 171 à compter de septembre, et elle a passé l'âge de
+-    # sa porte (soixante ans et neuf mois, en mars 2026).
+-    ("1965-06-15", "1983-10", "2026-08", 171, DateMois(2026, 9)),
++    # sa porte (soixante ans et neuf mois, en mars 2026). Entrée en décembre
++    # 1983 au salaire moyen, ses 1 102 € de l'année valent un trimestre de
++    # 200 heures au SMIC du 1er janvier 1983, 3,093191 € (R. 351-9 CSS :
++    # 1 102 / 618,64 = 1,8) ; puis 168 de 1984 à 2025, et deux en 2026.
++    ("1965-06-15", "1983-12", "2026-08", 171, DateMois(2026, 9)),
+ ])
+ def test_la_carriere_longue_s_ouvre_a_la_premiere_date_dont_le_texte_l_ouvre(
+         simulateur, naissance, debut, declare, cotises, attendue):
+@@ -135,10 +138,13 @@ def test_la_clause_de_sauvegarde_de_2023_garde_l_age_de_la_redaction_d_avant(sim
+     née le 13 octobre 1963, 168 trimestres cotisés au 30 juin 2023, elle
+     « peut obtenir une RACL à effet du 1/11/2023, à 60 ans », quand la
+     rédaction de 2023 lui demande soixante ans et trois mois, et 170
+-    trimestres."""
++    trimestres. Entrée en novembre 1981 à 0,6 fois le salaire moyen, elle
++    gagne cette année-là 1 074 €, qui valent deux trimestres de 200 heures au
++    SMIC du 1er janvier 1981, 2,254721 € (R. 351-9 CSS : 1 074 / 450,94 =
++    2,4) ; puis 164 de 1982 à 2022, et deux en 2023."""
+     moteur = simulateur.scenario_actuel
+-    carriere = Saisies().carriere({**_SOIGNANTE, "naissance": "1963-10-13",
+-                                   "debut": "1981-07", "liquidation": "2023-07"})
++    carriere = Saisies().carriere({**_SOIGNANTE, "salaire": "0.6", "naissance": "1963-10-13",
++                                   "debut": "1981-11", "liquidation": "2023-07"})
+     assert facade.trimestres_actuels(carriere) == 168
+     assert _resume(departs.departs(moteur, carriere))[1] == (
+         DateMois(2023, 11), ["arrco", "arrco_tranche_2", "regime_general"],
+diff --git a/tests/test_etranger.py b/tests/test_etranger.py
+index 40436113..183cbece 100644
+--- a/tests/test_etranger.py
++++ b/tests/test_etranger.py
+@@ -442,7 +442,7 @@ def _pension(actuel, regime):
+ 
+ 
+ #: Né en mars 1962, entré dans la vie active en France en septembre 1990,
+-#: parti à soixante-quatre ans : 142 trimestres en France, 169 requis.
++#: parti à soixante-quatre ans : 145 trimestres en France, 169 requis.
+ NE_EN_1962 = {"naissance": "1962-03-15", "debut": "1990-09", "liquidation": "2026-04"}
+ #: Dix ans et demi au Maroc avant d'arriver en France.
+ AU_MAROC = {"etranger1_pays": "MA", "etranger1_debut": "1980-01", "etranger1_fin": "1990-09"}
+@@ -450,16 +450,18 @@ AU_MAROC = {"etranger1_pays": "MA", "etranger1_debut": "1980-01", "etranger1_fin
+ 
+ def test_les_periodes_d_un_accord_comptent_pour_le_taux_et_non_pour_la_duree(saisies):
+     """La convention franco-marocaine de 2007 fait compter les dix ans et
+-    demi du Maroc : 43 trimestres, qui portent la durée tous régimes de 142 à
+-    185, au-delà des 169 requis — le taux plein, la surcote des six trimestres
+-    travaillés en France après l'âge légal, et l'Agirc-Arrco sans coefficient.
+-    La pension reste proratisée sur les 142 trimestres français."""
++    demi du Maroc : 40 trimestres, de 1980 à 1989, qui portent la durée tous
++    régimes de 145 à 185, au-delà des 169 requis — le taux plein, la surcote
++    des six trimestres travaillés en France après l'âge légal, et l'Agirc-Arrco
++    sans coefficient. Les quatre mois de salaire français de 1990 en valident
++    déjà quatre (R. 351-9), que le Maroc ne dépasse pas (R. 351-5). La pension
++    reste proratisée sur les 145 trimestres français."""
+     francais = _actuel(saisies, **NE_EN_1962)
+     totalisee = _actuel(saisies, **NE_EN_1962, **AU_MAROC)
+-    assert (francais.trimestres_valides, francais.trimestres_etrangers) == (142, 0)
+-    assert (totalisee.trimestres_valides, totalisee.trimestres_etrangers) == (185, 43)
+-    assert "taux 42.500% × 142/169" in _pension(francais, "regime_general").detail
+-    assert "taux 53.750% × 142/169" in _pension(totalisee, "regime_general").detail
++    assert (francais.trimestres_valides, francais.trimestres_etrangers) == (145, 0)
++    assert (totalisee.trimestres_valides, totalisee.trimestres_etrangers) == (185, 40)
++    assert "taux 42.500% × 145/169" in _pension(francais, "regime_general").detail
++    assert "taux 53.750% × 145/169" in _pension(totalisee, "regime_general").detail
+     assert "coefficient d'anticipation" in _pension(francais, "agirc_arrco").detail
+     assert "coefficient" not in _pension(totalisee, "agirc_arrco").detail
+ 
+@@ -474,7 +476,8 @@ def test_une_convention_qui_ne_vise_que_les_salaries(saisies):
+     salariee = _actuel(saisies, **NE_EN_1962, **algerie)
+     non_salariee = _actuel(saisies, **NE_EN_1962, **algerie, etranger1_activite="non_salariee")
+     autre = _actuel(saisies, **NE_EN_1962, **{**algerie, "etranger1_pays": "autre"})
+-    assert salariee.trimestres_etrangers == 43
++    # 40 : les quatre mois de salaire français de 1990 en valident déjà quatre.
++    assert salariee.trimestres_etrangers == 40
+     assert non_salariee.trimestres_etrangers == autre.trimestres_etrangers == 13
+ 
+ 
+@@ -507,14 +510,15 @@ def _trimestres_etrangers(simulateur, carriere) -> dict[str, dict[int, tuple[int
+ 
+ def test_l_annee_ne_depasse_pas_quatre_trimestres(saisies, simulateur):
+     """Les périodes étrangères complètent celles de la carrière française sans
+-    s'y superposer (R. 351-5) : huit mois au Maroc en 1990, l'année où la
+-    carrière française commence en septembre, n'en apportent que trois ; le
+-    trimestre de l'année du départ, au plus les trimestres civils écoulés."""
++    s'y superposer (R. 351-5) : onze mois au Maroc en 1990, l'année où la
++    carrière française commence en décembre et valide un trimestre par son
++    salaire (R. 351-9), n'en apportent que trois ; le trimestre de l'année du
++    départ, au plus les trimestres civils écoulés."""
+     carriere = Carriere.depuis_parcours(
+         annee_naissance=1962, sexe="H", mois_naissance=3,
+-        metiers=[Metier("salarie_prive_non_cadre", 28.5)], age_liquidation=64.0,
++        metiers=[Metier("salarie_prive_non_cadre", 28.75)], age_liquidation=64.0,
+         macro=simulateur.macro,
+-        etranger={"periodes": [{"pays": "MA", "debut": 18.0, "fin": 28.5,
++        etranger={"periodes": [{"pays": "MA", "debut": 18.0, "fin": 28.75,
+                                 "activite": "salariee"}],
+                   "pensions": [], "residence": None})
+     trimestres = _trimestres_etrangers(simulateur, carriere)
+@@ -590,12 +594,14 @@ def test_les_etapes_disent_ce_que_la_coordination_fait_des_periodes(simulateur):
+         erreurs = [c for c in contrats.Validateur(etape, contrats.ETAPES).valider(valeur, objet)
+                    if c.genre == "erreur"]
+         assert erreurs == [], erreurs
+-    # Les 43 trimestres du Maroc et de l'Allemagne s'ajoutent à la durée du
+-    # taux de la famille des régimes de la carrière, le régime général.
++    # Les trimestres du Maroc et de l'Allemagne s'ajoutent à la durée du taux
++    # de la famille des régimes de la carrière, le régime général : 40, de
++    # 1980 à 1989, les quatre mois de salaire français de 1990 en validant
++    # déjà quatre (R. 351-9), que l'Allemagne ne dépasse pas (R. 351-5).
+     etranger = durees.donnees()["etranger"]
+     assert etranger["famille"] == "regime_general"
+     assert sum(ligne["trimestres"] for ligne in etranger["trimestres"]
+-               if ligne["famille"] == "regime_general") == 43
++               if ligne["famille"] == "regime_general") == 40
+ 
+ 
+ # -- le moteur : la pension proratisée, la pension nationale, et leur minimum ------
+@@ -902,8 +908,9 @@ def test_la_caisse_ne_totalise_qu_un_accord_a_la_fois(saisies):
+     seule, celle qui lui en apporte le plus (CLEISS) — 33 trimestres, les
+     mois de 1979 et de 1987 arrondis au trimestre supérieur. Les mêmes années
+     en Espagne et en Tunisie s'additionnent, l'année 1987 ramenée à quatre
+-    trimestres : l'accord franco-tunisien fait compter l'Espagne, liée aux
+-    deux États."""
++    trimestres, et 1990, que les quatre mois de salaire français remplissent
++    (R. 351-9), à aucun : l'accord franco-tunisien fait compter l'Espagne,
++    liée aux deux États."""
+     deux = {**NE_EN_1962, "etranger1_pays": "DZ", "etranger1_debut": "1979-09",
+             "etranger1_fin": "1987-09", "etranger2_pays": "MC", "etranger2_debut": "1987-09",
+             "etranger2_fin": "1990-09"}
+@@ -912,7 +919,7 @@ def test_la_caisse_ne_totalise_qu_un_accord_a_la_fois(saisies):
+     assert _actuel(saisies, **deux).trimestres_etrangers == algerie.trimestres_etrangers == 33
+     espagne_tunisie = _actuel(saisies, **{**deux, "etranger1_pays": "ES",
+                                            "etranger2_pays": "TN"})
+-    assert espagne_tunisie.trimestres_etrangers == 33 + 13 - 1
++    assert espagne_tunisie.trimestres_etrangers == 33 + 10 - 1
+ 
+ 
+ #: Né en janvier 1949, parti en juillet 2009 : dix-huit ans et demi en Allemagne,
+diff --git a/tests/test_facade.py b/tests/test_facade.py
+index 7bac4480..6ca2b5fd 100644
+--- a/tests/test_facade.py
++++ b/tests/test_facade.py
+@@ -2186,12 +2186,14 @@ def test_la_carriere_prolongee_se_demande_au_portage(simulateur):
+ 
+ def test_ce_que_la_carriere_compte_se_demande_au_portage(simulateur):
+     """Né le 15 mars 1962, entré à vingt et un ans, en mars 1983, parti à
+-    soixante-deux en avril 2024 : les trois trimestres que sa première année
+-    valide (dix mois), quarante années pleines de 1984 à 2023, et un seul
+-    trimestre civil écoulé en 2024, avant la date d'effet. L'exploitant
+-    agricole compte les quatre de l'année où il cesse (L. 731-10-1 du code
+-    rural), le salarié non. Chaque lecture est celle de la carrière du
+-    portage."""
++    soixante-deux en avril 2024 : les quatre trimestres que sa première année
++    valide au salaire (dix mois au salaire moyen passent 4 × 200 heures de
++    SMIC, R. 351-9 CSS, sans condition de mois), quarante années pleines de
++    1984 à 2023, et un seul trimestre civil écoulé en 2024, avant la date
++    d'effet (R. 351-1). L'exploitant agricole, qui ne valide pas au revenu,
++    garde les trois trimestres civils de ses dix mois de 1983, mais compte
++    les quatre de l'année où il cesse (L. 731-10-1 du code rural), le
++    salarié non. Chaque lecture est celle de la carrière du portage."""
+     def de(affiliation):
+         return simulateur.carriere_simple(
+             annee_naissance=1962, mois_naissance=3, jour_naissance=15, sexe="H",
+@@ -2201,11 +2203,12 @@ def test_ce_que_la_carriere_compte_se_demande_au_portage(simulateur):
+     assert str(salarie.date_liquidation) == "avril 2024"
+     retenus = facade.trimestres_retenus(salarie)
+     assert [l.annee for l in salarie.lignes] == list(range(1983, 2025))
+-    assert retenus == [3] + [4] * 40 + [1]
++    assert retenus == [4] + [4] * 40 + [1]
++    assert facade.trimestres_retenus(exploitant)[0] == 3
+     assert facade.trimestres_retenus(exploitant)[-1] == 4
+-    assert facade.trimestres_cumules(salarie, salarie.lignes) == 164
+-    assert facade.trimestres_cumules(salarie, salarie.lignes[:10]) == 39
+-    assert facade.trimestres_actuels(salarie) == 164
++    assert facade.trimestres_cumules(salarie, salarie.lignes) == 165
++    assert facade.trimestres_cumules(salarie, salarie.lignes[:10]) == 40
++    assert facade.trimestres_actuels(salarie) == 165
+     assert facade.trimestres_actuels(exploitant) == 167
+     assert facade.annee_de_cessation_agricole(salarie) is None
+     assert facade.annee_de_cessation_agricole(exploitant) == 2024
+diff --git a/tests/test_facteurs_depense.py b/tests/test_facteurs_depense.py
+index ba758394..01025754 100644
+--- a/tests/test_facteurs_depense.py
++++ b/tests/test_facteurs_depense.py
+@@ -516,13 +516,19 @@ def test_lue_sur_la_duree_validee_l_entree_recule_plus_chez_les_hommes():
+     assert decalage_par_la_duree(durees, "H", 2000, 1960) == 2.25
+ 
+ 
+-def test_entre_selon_sa_duree_validee_le_salarie_de_1966_part_trois_mois_plus_tard():
++def test_entre_selon_sa_duree_validee_le_salarie_de_1966_part_un_an_plus_tard():
+     """Né en 1966, un homme avait validé à 51 ans 5,2 trimestres de moins que
+     celui de 1960 (111,5 et 116,7) : entré un an et quart plus tard, et non un
+     an comme son premier trimestre cotisé le dit, le salarié au salaire moyen
+-    part quinze mois après la date de la grille, et non douze, la grille
+-    comptant ses trimestres depuis le mois de son entrée (172 trimestres,
+-    L. 161-17-3). Le militaire, qui part après ses services, garde sa date."""
++    part pourtant douze mois après la date de la grille, comme entré un an
++    plus tard : entré en octobre, ses trois mois de salaire valident les
++    quatre trimestres de l'année (R. 351-9 CSS, « avec un maximum de quatre
++    trimestres par année civile », sans condition de mois), et le trimestre de
++    plus ne lui en coûte aucun (172 trimestres, L. 161-17-3). Les deux
++    lectures se séparent encore à la génération 1965 (décalage 0) : entré un
++    an plus tard selon sa durée, il part douze mois après la grille ; trois
++    trimestres plus tard selon son premier trimestre, en octobre, à sa date.
++    Le militaire, qui part après ses services, garde sa date."""
+     from retraite_notionnelle import Parametres
+     from retraite_notionnelle.castypes import GRILLE_DU_COUT
+     from retraite_notionnelle.facteurs_depense import dates_des_departs, durees_validees
+@@ -533,7 +539,11 @@ def test_entre_selon_sa_duree_validee_le_salarie_de_1966_part_trois_mois_plus_ta
+     grille = dates_des_departs(parametres, cas_types=cas, generations=(1965,))
+     duree = dates_des_departs(parametres, entree_depuis=1960, cas_types=cas,
+                               generations=(1965,), durees=durees)
+-    assert duree[("salaire_moyen", 1965, 1)].rang - grille[("salaire_moyen", 1965, 1)].rang == 15
++    premier = dates_des_departs(parametres, entree_depuis=1960, cas_types=cas,
++                                generations=(1965,))
++    assert duree[("salaire_moyen", 1965, 0)].rang - grille[("salaire_moyen", 1965, 0)].rang == 12
++    assert premier[("salaire_moyen", 1965, 0)] == grille[("salaire_moyen", 1965, 0)]
++    assert duree[("salaire_moyen", 1965, 1)].rang - grille[("salaire_moyen", 1965, 1)].rang == 12
+     assert all(duree[("militaire", 1965, decalage)] == grille[("militaire", 1965, decalage)]
+                for decalage in range(-2, 3))
+ 
+diff --git a/tests/test_invalidite.py b/tests/test_invalidite.py
+index 260227f2..e2c572dc 100644
+--- a/tests/test_invalidite.py
++++ b/tests/test_invalidite.py
+@@ -355,8 +355,12 @@ def test_l_inapte_part_a_soixante_deux_ans_au_taux_plein(saisies):
+     """Né en 1965, l'âge légal de sa génération ne lui ouvre pas sa pension
+     à soixante-deux ans ; reconnu inapte, il part à cet âge au taux plein,
+     huit trimestres manquants et sans coefficient d'anticipation à
+-    l'Agirc-Arrco (L. 351-1-5, L. 351-8, 2° ; accord de 2017, article 84, 3)."""
+-    champs = {"naissance": "1965-06-15", "debut": "1986-09", "liquidation": "2027-07"}
++    l'Agirc-Arrco (L. 351-1-5, L. 351-8, 2° ; accord de 2017, article 84, 3).
++    Entré en décembre 1986 au salaire moyen, il gagne cette année-là 1 070 €,
++    qui valent un trimestre de 200 heures au SMIC du 1er janvier 1986,
++    3,969772 € (R. 351-9 CSS : 1 070 / 793,95 = 1,3) ; puis 160 de 1987 à
++    2026 et deux en 2027 : 163 des 171 de sa génération."""
++    champs = {"naissance": "1965-06-15", "debut": "1986-12", "liquidation": "2027-07"}
+     inapte = _actuel(saisies, **champs, inaptitude="oui")
+     assert inapte.liquidation_ouverte and inapte.motif_ouverture == "inaptitude"
+     assert inapte.age_ouverture_opposable == 62.0
+@@ -937,7 +941,10 @@ def test_la_saisie_lit_l_incapacite_meme_avant_la_carriere():
+ #: part à cinquante-cinq ans en juin 2028 : entré en avril 2000, il a cotisé
+ #: 3 + 27 × 4 + 1 = 112 trimestres, la durée requise de sa génération, 172,
+ #: moins 60 (D. 351-1-5 du 1er septembre 2026).
+-NE_EN_1973 = {"naissance": "1973-06-01", "debut": "2000-04", "liquidation": "2028-06",
++#: Entrée en octobre 2000 au salaire moyen : 4 798 € valent trois trimestres
++#: de 200 heures au SMIC du 1er janvier 2000, 6,207724 € (R. 351-9 CSS :
++#: 4 798 / 1 241,54 = 3,9) ; puis 108 de 2001 à 2027, et un en 2028.
++NE_EN_1973 = {"naissance": "1973-06-01", "debut": "2000-10", "liquidation": "2028-06",
+               "handicap": "1995-01"}
+ 
+ 
+@@ -947,7 +954,9 @@ def test_le_handicap_ouvre_le_depart_des_cinquante_cinq_ans_au_taux_plein(saisie
+     (L. 351-8, 4° bis), la pension majorée du tiers du rapport de la durée
+     cotisée en situation de handicap à la durée d'assurance, 112/112/3 = 0,33
+     (D. 351-1-5, II), l'Agirc-Arrco sans coefficient (accord du 17 novembre
+-    2017, article 84, 3). Un trimestre de moins, et rien ne s'ouvre."""
++    2017, article 84, 3). Un trimestre de moins, et rien ne s'ouvre : entrée
++    en novembre 2000, ses 3 199 € n'en valent que deux (3 199 / 1 241,54 =
++    2,6)."""
+     actuel = _actuel(saisies, **NE_EN_1973)
+     assert actuel.liquidation_ouverte and actuel.motif_ouverture == "handicap"
+     assert actuel.age_ouverture_opposable == 55.0
+@@ -956,7 +965,7 @@ def test_le_handicap_ouvre_le_depart_des_cinquante_cinq_ans_au_taux_plein(saisie
+     assert "taux 50.000%" in detail and "majoration des assurés handicapés 0.33" in detail
+     assert "écrêtée" not in detail
+     assert "coefficient" not in _pension(actuel, "arrco").detail
+-    un_de_moins = _actuel(saisies, **{**NE_EN_1973, "debut": "2000-07"})
++    un_de_moins = _actuel(saisies, **{**NE_EN_1973, "debut": "2000-11"})
+     assert un_de_moins.trimestres_valides == 111
+     assert un_de_moins.motif_ouverture == "non_ouverte"
+     assert "majoration des assurés handicapés" not in _pension(
+diff --git a/tests/test_majoration_conjoint_a_charge.py b/tests/test_majoration_conjoint_a_charge.py
+index 9b87b904..74db7341 100644
+--- a/tests/test_majoration_conjoint_a_charge.py
++++ b/tests/test_majoration_conjoint_a_charge.py
+@@ -106,9 +106,13 @@ def test_sans_ressources_dites_rien(saisies):
+ 
+ def test_les_ressources_du_conjoint_s_en_retranchent_et_la_duree_la_proratise(saisies):
+     """Parti en 2008 avec 130 trimestres au régime général, qui en proratise
+-    154 : 609,80 × 130/154, moins les 100 € que le conjoint déclare."""
+-    _, comparaison = _simuler(saisies, naissance="1945-03-15", debut="1975-09",
+-                              liquidation="2008-04", conjoint="1943",
++    154 : 609,80 × 130/154, moins les 100 € que le conjoint déclare. Entré en
++    décembre 1975 à 0,9 fois le salaire moyen, il gagne cette année-là 373 €,
++    qui valent un trimestre de 200 heures au SMIC du 1er janvier 1975,
++    1,029031 € (R. 351-9 CSS : 373 / 205,81 = 1,8) ; puis 128 de 1976 à 2007,
++    et un en 2008."""
++    _, comparaison = _simuler(saisies, naissance="1945-03-15", debut="1975-12",
++                              salaire="0.9", liquidation="2008-04", conjoint="1943",
+                               ressources_conjoint="100")
+     assert "× 130/154" in _general(comparaison).detail
+     assert _majoration(comparaison).montant == pytest.approx(609.80 * 130 / 154 - 100)
+diff --git a/tests/test_oracle.py b/tests/test_oracle.py
+index c9c06b0b..bd6969d0 100644
+--- a/tests/test_oracle.py
++++ b/tests/test_oracle.py
+@@ -2056,6 +2056,41 @@ def _carriere_exemple(exemple: dict, decalage_mois: int = 0, sans_enfants: bool
+                 return pont.carriere_des_donnees(_rendu(
+                     droit, "simulateur.carriere_simple", pont.SIMULATEUR,
+                     dict(communs, age_debut=debut))), liquidees[str(debut)]
++    # Aucun mois d'entrée ne rend le total : R. 351-9 valide l'année d'emploi
++    # au salaire qu'elle porte, non à ses mois, et au salaire de l'exemple un
++    # mois d'entrée ne rend que certains comptes (0, 2 ou 4 trimestres la
++    # première année, souvent ; 4 seulement à un haut salaire). L'entrée se
++    # fait alors au 1er janvier, la première année à temps partiel, à la
++    # quotité qui rend le total, cherchée par dichotomie : le nombre de
++    # trimestres de l'année croît avec son salaire. L'année d'entrée part de
++    # celle que la durée publiée désigne, et recule ou avance des trimestres
++    # qui manquent ou qui passent (une majoration pour enfants, une période
++    # assimilée les déplacent). L'exemple ne publie que le total ; cette
++    # première année, la moins payée de la carrière, n'entre pas au salaire
++    # annuel moyen ni dans rien de ce qu'il éprouve.
++    annee, essayees = naissance.annee + int(base), set()
++    while not communs["temps_partiel"] and annee not in essayees and len(essayees) < 8:
++        essayees.add(annee)
++        debut = round(age_du_mois(f"{annee}-01"), 6)
++        if debut < 14:
++            break
++        bas, haut, quotite = 0.0, 1.0, 1.0
++        for _ in range(17):
++            options = dict(communs, age_debut=debut, temps_partiel={annee: quotite})
++            liquidee = _rendu(droit, "scenario_actuel.calculer", pont.MOTEUR,
++                              pont.CarriereSimple(options))
++            ecart = liquidee["trimestres_valides"] - cible
++            if ecart == 0:
++                return pont.carriere_des_donnees(_rendu(
++                    droit, "simulateur.carriere_simple", pont.SIMULATEUR,
++                    options)), liquidee
++            if ecart < 0 and quotite == 1.0:
++                break
++            bas, haut = (quotite, haut) if ecart < 0 else (bas, quotite)
++            quotite = round((bas + haut) / 2, 5)
++        # L'année pleine ne suffit pas : entrer plus tôt ; la quotité la plus
++        # basse donne encore trop : entrer plus tard.
++        annee += (-1 if ecart < 0 else 1) * max(1, -(-abs(ecart) // 4))
+     raise AssertionError(f"{exemple['id']} : aucune carrière ne donne {cible} trimestres")
+ 
+ 
+diff --git a/tests/test_pension_minimum_avant_1983.py b/tests/test_pension_minimum_avant_1983.py
+index ca844c03..00bf3261 100644
+--- a/tests/test_pension_minimum_avant_1983.py
++++ b/tests/test_pension_minimum_avant_1983.py
+@@ -74,8 +74,12 @@ def test_soixante_trimestres_ouvrent_le_minimum_entier(simulateur, affiliation,
+ 
+ 
+ def test_sous_soixante_trimestres_le_minimum_se_reduit_en_soixantiemes(simulateur):
+-    """Vingt-huit trimestres en avril 1981 : 28/60 des 8 500 F."""
+-    effet, _, pensions, minimum = _calculer(simulateur, 1916, 65.0, 58.0, 0.5)
++    """Vingt-huit trimestres en avril 1981 : 28/60 des 8 500 F. Entré en
++    octobre 1974 au demi-salaire moyen, il gagne cette année-là 604 €, qui
++    valent trois trimestres de 200 heures au SMIC du 1er janvier 1974,
++    0,827798 € (R. 351-9 CSS : 604 / 165,56 = 3,6) ; puis 24 de 1975 à 1980,
++    et un en 1981."""
++    effet, _, pensions, minimum = _calculer(simulateur, 1916, 65.0, 58 + 7 / 12, 0.5)
+     assert effet == "1981-04-01"
+     assert pensions["regime_general"].montant == pytest.approx(
+         AVTS_JANVIER_1981 * 28 / 60, abs=0.01)
+@@ -100,8 +104,12 @@ def test_l_artisan_et_le_commercant_au_titre_de_leurs_periodes_d_apres_1972(
+         simulateur, affiliation, regime):
+     """Vingt-huit trimestres, tous d'après 1972, liquidés en avril 1981 : le
+     minimum de base en soixantièmes, comme au régime général (décret
+-    n° 73-937, article 7)."""
+-    effet, _, pensions, minimum = _calculer(simulateur, 1916, 65.0, 58.0, 0.3, affiliation)
++    n° 73-937, article 7). Entré en août 1974 à 0,3 fois le salaire moyen, il
++    a cette année-là 604 € de revenu, qui valent trois trimestres de 200
++    heures au SMIC du 1er janvier 1974, 0,827798 € (décret n° 73-937,
++    article 2 : 604 / 165,56 = 3,6) ; puis 24 de 1975 à 1980, et un en 1981."""
++    effet, _, pensions, minimum = _calculer(simulateur, 1916, 65.0, 58 + 5 / 12, 0.3,
++                                            affiliation)
+     assert effet == "1981-04-01"
+     assert pensions[regime].montant == pytest.approx(AVTS_JANVIER_1981 * 28 / 60, abs=0.01)
+     assert minimum is not None and minimum.par_regime[0][0] == regime
+diff --git a/tests/test_sauvegarde_de_2023.py b/tests/test_sauvegarde_de_2023.py
+index 55e4baf2..63d26264 100644
+--- a/tests/test_sauvegarde_de_2023.py
++++ b/tests/test_sauvegarde_de_2023.py
+@@ -82,11 +82,14 @@ def test_l_exemple_2_de_la_circulaire_part_a_soixante_ans(simulateur):
+     […] A sa demande, elle peut obtenir une RACL à effet du 1/11/2023, à
+     60 ans. La retraite sera calculée au taux plein. La durée de proratisation
+     sera égale à 170/170. » La rédaction de 2023 lui demande soixante ans et
+-    trois mois, et 170 trimestres cotisés."""
++    trois mois, et 170 trimestres cotisés. Entrée en novembre 1981 à 0,6 fois
++    le salaire moyen, elle gagne cette année-là 1 074 €, qui valent deux
++    trimestres de 200 heures au SMIC du 1er janvier 1981, 2,254721 € (R. 351-9
++    CSS : 1 074 / 450,94 = 2,4) ; puis quatre par an de 1982 à 2022."""
+     carriere, resultat = _liquide(
+-        simulateur, sexe="F", enfants="1", naissance="1963-10-13", debut="1981-07",
+-        liquidation="2023-11")
+-    # 168 au 30 juin 2023, et le troisième trimestre civil de 2023.
++        simulateur, sexe="F", enfants="1", salaire="0.6", naissance="1963-10-13",
++        debut="1981-11", liquidation="2023-11")
++    # 2 + 164 + 2 = 168 au 30 juin 2023, et le troisième trimestre civil de 2023.
+     assert facade.trimestres_actuels(carriere) == 169
+     assert resultat.motif_ouverture == "carriere_longue"
+     assert resultat.age_ouverture_opposable == 60.0
+@@ -114,9 +117,12 @@ def test_la_clause_ne_garde_rien_a_qui_est_ne_apres_1963(simulateur):
+     née le 15 janvier 1964, elle a en août 2023 les 169 trimestres que la
+     rédaction d'avant demandait à sa génération pour partir à soixante ans.
+     Celle de 2023 lui en demande 171, à soixante ans et six mois : en février
+-    2024, à soixante ans, son droit n'est pas ouvert."""
++    2024, à soixante ans, son droit n'est pas ouvert. Entrée en décembre 1980
++    à 0,6 fois le salaire moyen, elle gagne cette année-là 473 €, qui valent
++    un trimestre de 200 heures au SMIC du 1er janvier 1980, 1,971166 €
++    (R. 351-9 CSS : 473 / 394,23 = 1,2) ; puis quatre par an de 1981 à 2022."""
+     carriere, resultat = _liquide(
+-        simulateur, sexe="F", naissance="1964-01-15", debut="1980-10",
++        simulateur, sexe="F", salaire="0.6", naissance="1964-01-15", debut="1980-12",
+         liquidation="2024-02", interruptions="2023:2023:sans_activite")
+     assert facade.trimestres_actuels(carriere) == 169
+     assert resultat.motif_ouverture == "non_ouverte"
+@@ -146,12 +152,16 @@ def test_le_regime_qui_attend_ne_garde_la_date_d_avant_qu_aux_generations_de_la_
+     âge légal : soixante-deux ans et neuf mois pour une pension prenant effet
+     à compter du 1er septembre 2026 (L. 161-17-2, loi n° 2025-1403), atteints
+     le 15 octobre 2026, soit le 1er novembre 2026 — et non le 1er février
+-    2024, ses soixante ans de la rédaction d'avant."""
++    2024, ses soixante ans de la rédaction d'avant. Entrée en novembre 1981
++    au salaire moyen, elle gagne cette année-là 1 791 €, qui valent trois
++    trimestres de 200 heures au SMIC du 1er janvier 1981, 2,254721 €
++    (R. 351-9 CSS : 1 791 / 450,94 = 3,97) ; puis 164 de 1982 à 2022, et deux
++    en 2023 avant la date d'effet."""
+     carriere = Saisies().carriere({
+         "sexe": "F", "enfants": "0", "salaire": "1", "unite_revenu": "moyen",
+         "profil": "plat", "statut": "salarie_prive_non_cadre",
+         "metier2_statut": "fonctionnaire_territorial_hospitalier_actif",
+-        "metier2_debut": "1995-01", "naissance": "1964-01-15", "debut": "1981-04",
++        "metier2_debut": "1995-01", "naissance": "1964-01-15", "debut": "1981-11",
+         "liquidation": "2023-08"})
+     assert facade.trimestres_actuels(carriere) == 169
+     lus = [(depart.date, sorted(depart.regimes))
+diff --git a/tests/test_simulateur.py b/tests/test_simulateur.py
+index 20940a68..a9d1474f 100644
+--- a/tests/test_simulateur.py
++++ b/tests/test_simulateur.py
+@@ -3344,8 +3344,11 @@ def test_la_surcote_parentale_ne_compte_que_les_trimestres_au_dela_de_la_duree(
+     il compte les trimestres cotisés de cette année-là qui la DÉPASSENT. Le
+     module servait tout ou rien — quatre trimestres si la durée était atteinte
+     à 63 ans, aucun sinon. Une mère de deux enfants née le 1er janvier 1969,
+-    entrée à vingt-quatre ans et demi, a 170 trimestres à l'ouverture de la
+-    fenêtre pour 172 requis : les deux derniers de l'année sont au-delà.
++    entrée le 1er novembre 1993, dont les deux mois de salaire moyen,
++    2 764 €, valent deux fois deux cents heures de SMIC (5,19 € de l'heure au
++    1er janvier 1993, 1 038,48 € : 2,66 fois),
++    et non trois (R. 351-9), a 170 trimestres à l'ouverture de la fenêtre
++    pour 172 requis : les deux derniers de l'année sont au-delà.
+     """
+     def surcote(age_debut):
+         resultat = simulateur.scenario_actuel.calculer(simulateur.carriere_simple(
+@@ -3356,7 +3359,7 @@ def test_la_surcote_parentale_ne_compte_que_les_trimestres_au_dela_de_la_duree(
+                      if a.code == "surcote_parentale"), None)
+ 
+     assert "4 trimestres" in surcote(24)
+-    assert "2 trimestres" in surcote(24.5)
++    assert "2 trimestres" in surcote(24 + 10 / 12)
+     assert surcote(25) is None
+ 
+ 
+@@ -4802,13 +4805,15 @@ def test_apres_l_age_du_taux_plein_la_duree_est_majoree(simulateur):
+     1er du mois qui suit l'anniversaire — de l'anniversaire même pour qui est
+     né un 1er — à la date d'effet (circulaire Cnav n° 8/89, point 12), la
+     durée majorée arrondie au trimestre supérieur. Depuis 2011, l'âge est
+-    celui du taux plein de la génération : né en mai 1960 et parti à
+-    soixante-neuf ans avec 123 trimestres, un assuré en a huit d'ajournement
+-    après soixante-sept ans, 123 × 1,2 = 147,6, soit 148 — qu'il soit né le
+-    1er ou le 15. Le modèle lui en comptait sept jusqu'au 28 septembre 2026 :
++    celui du taux plein de la génération : né en mai 1960, entré en mai 1998,
++    dont le salaire valide les quatre trimestres de l'année (R. 351-9), et
++    parti à soixante-neuf ans, en juin 2029, avec 125 trimestres (de 1998 à
++    2028, et le premier de 2029), un assuré en a huit d'ajournement après
++    soixante-sept ans, 125 × 1,2 = 150 — qu'il soit né le 1er ou le 15. Le modèle lui en comptait sept jusqu'au 28 septembre 2026 :
+     il retranchait le mois de l'anniversaire à qui est né un 1er. Né en
+-    1950, parti à soixante-dix ans avec 119 trimestres, il en aurait 179,
+-    que la durée de proratisation borne à 162.
++    1950, entré en mai 1990 et parti à soixante-dix ans avec 121 trimestres,
++    vingt d'ajournement après soixante-cinq ans, il en aurait 121 × 1,5 =
++    181,5, soit 182, que la durée de proratisation borne à 162.
+     """
+     scenario = simulateur.scenario_actuel
+ 
+@@ -4822,18 +4827,22 @@ def test_apres_l_age_du_taux_plein_la_duree_est_majoree(simulateur):
+         return next(p.detail for p in resultat.pensions_par_regime
+                     if p.type_calcul == "annuites")
+ 
+-    majoree = "× 148/167, 123 trimestres majorés après l'âge du taux plein"
++    majoree = "× 150/167, 125 trimestres majorés après l'âge du taux plein"
+     assert detail(1960, 69, 38).endswith(majoree)
+     assert detail(1960, 69, 38, jour=1).endswith(majoree)
+     assert detail(1960, 69, 38, "salarie_agricole").endswith(majoree)
+-    assert "× 162/162, 119 trimestres majorés" in detail(1950, 70, 40)
++    assert "× 162/162, 121 trimestres majorés" in detail(1950, 70, 40)
+     # À l'âge du taux plein, rien encore.
+     assert "majorés" not in detail(1960, 67, 38)
+     # Les artisans et commerçants liquidés à part des salariés, depuis 1990
+-    # (D. 634-5) : quatre trimestres d'ajournement en 2004, 123 × 1,1.
++    # (D. 634-5) : entré en mai 1973, quatre trimestres l'année même, par son
++    # revenu (D. 634-1), 125 jusqu'au premier de 2004, et quatre trimestres
++    # d'ajournement : 125 × 1,1 = 137,5, soit 138.
+     assert detail(1938, 66, 35, "artisan").endswith(
+-        "× 136/150, 123 trimestres majorés après l'âge du taux plein")
+-    assert "× 150/150, 131 trimestres majorés" in detail(1940, 68, 35, "commercant")
++        "× 138/150, 125 trimestres majorés après l'âge du taux plein")
++    # Entré en mai 1975 : 133 trimestres, de 1975 à 2007 et le premier de
++    # 2008 ; douze d'ajournement, 133 × 1,3, que la proratisation borne à 150.
++    assert "× 150/150, 133 trimestres majorés" in detail(1940, 68, 35, "commercant")
+ 
+ 
+ def test_depuis_2004_la_duree_majoree_regarde_tous_les_regimes(simulateur):
+@@ -5336,9 +5345,10 @@ def test_la_duree_qui_proratise_s_arrete_au_trimestre_civil_qui_precede_l_effet(
+     (:func:`_stagiaire_de_2016`), sans ligne de carrière en 2016, voit sa
+     pension proratisée sur 117/164, et non 118/164. Et la durée que
+     R. 173-4-3 compare est celle-là, année partielle comprise : née en 1995,
+-    en stage de janvier à septembre 2015, salariée depuis octobre, l'assurée
+-    compte quatre trimestres en 2015 (R. 351-12) dans l'une et l'autre, et
+-    non un seul dans la seconde. Dans les deux moteurs."""
++    en stage de janvier à septembre 2015, salariée depuis décembre, dont le
++    mois de salaire ne valide qu'un trimestre (R. 351-9), l'assurée compte
++    quatre trimestres en 2015 (R. 351-12) dans l'une et l'autre, et non un
++    seul dans la seconde. Dans les deux moteurs."""
+     import json
+     import shutil
+     import subprocess
+@@ -5347,7 +5357,7 @@ def test_la_duree_qui_proratise_s_arrete_au_trimestre_civil_qui_precede_l_effet(
+     partielle = chronologie.completer(chronologie.avec_periodes_assimilees(
+         chronologie.du_parcours(
+             annee_naissance=1995, sexe="F", age_liquidation=64.0, jour_naissance=15,
+-            metiers=[Metier("salarie_prive_non_cadre", 20.75, 1.0)]),
++            metiers=[Metier("salarie_prive_non_cadre", 20 + 11 / 12, 1.0)]),
+         [{"motif": "stage_de_formation_professionnelle", "debut": "2015-01-01",
+           "fin": "2015-09-30"}]))
+     construites = [_stagiaire_de_2016(), partielle]
+@@ -7443,9 +7453,14 @@ def test_les_generations_coupees_en_cours_d_annee_sont_lues_au_mois(simulateur):
+     """
+     from facade import Carriere
+ 
++    # Entré à vingt-deux ans, l'assuré n'a aucune porte de carrière longue :
++    # entré à vingt ans, en octobre 1981, le né d'octobre 1961 validerait par
++    # son salaire les quatre trimestres de 1981 (R. 351-9), qu'il suffit au né
++    # du dernier trimestre d'avoir à la fin de l'année de ses vingt ans
++    # (D. 351-1-3), et partirait à soixante ans.
+     def opposables(naissance, mois):
+         carriere = Carriere.depuis_profil(
+-            naissance, "H", "salarie_prive_non_cadre", 20, 62.0,
++            naissance, "H", "salarie_prive_non_cadre", 22, 62.0,
+             simulateur.macro, mois_naissance=mois,
+         )
+         resultat = simulateur.scenario_actuel.calculer(carriere)
+@@ -7566,7 +7581,9 @@ def test_la_surcote_ircantec_compte_sa_fenetre_au_mois(simulateur):
+         jour_naissance=1,
+     )
+     resultat = scenario.calculer(carriere)
+-    assert resultat.trimestres_valides - resultat.trimestres_requis == 20
++    # Entré en juillet 1975, il en valide les quatre trimestres par son
++    # salaire (R. 351-9) : 47 années pleines, de 1975 à 2021, pour 166 requis.
++    assert resultat.trimestres_valides - resultat.trimestres_requis == 22
+     periode = simulateur.catalogue["ircantec"].periode(carriere.annee_liquidation)
+     assert liquider.abattement_points(
+         scenario, periode, carriere, resultat.trimestres_valides,
+@@ -8580,9 +8597,11 @@ def test_le_debut_d_activite_compte_les_periodes_assimilees(simulateur):
+     périodes assimilées à des périodes d'assurance », de sa première
+     circulaire (n° 2003-46 du 18 novembre 2003, point 113) à la dernière
+     (n° 2026-29 du 4 septembre 2026, point 1.1.4). Le modèle n'y comptait que
+-    les trimestres cotisés. L'assuré né en février 1965, entré en septembre
++    les trimestres cotisés. L'assuré né en février 1965, entré en décembre
+     1984 et sous les drapeaux toute l'année 1985, celle de ses vingt ans : un
+-    trimestre cotisé à la fin de 1985, cinq avec les quatre du service
++    mois de salaire moyen, plus de deux cents heures de SMIC et moins de
++    quatre cents, lui valide un trimestre en 1984 (R. 351-9) ; un trimestre
++    cotisé à la fin de 1985, cinq avec les quatre du service
+     national, et la porte des vingt ans s'ouvre ; à soixante-deux ans et demi,
+     il a 167 trimestres cotisés, 171 avec le service national réputé cotisé,
+     pour 170 requis. Sans le service, l'année d'inactivité ne valide rien, et
+@@ -8592,7 +8611,7 @@ def test_le_debut_d_activite_compte_les_periodes_assimilees(simulateur):
+     def construite(motif_1985):
+         return chronologie.completer(chronologie.du_parcours(
+             annee_naissance=1965, sexe="H", mois_naissance=2, age_liquidation=62.5,
+-            metiers=[Metier("salarie_prive_non_cadre", 19 + 7 / 12, 1.0)],
++            metiers=[Metier("salarie_prive_non_cadre", 19 + 10 / 12, 1.0)],
+             interruptions={1985: motif_1985}))
+ 
+     service = Carriere.depuis_chronologie(construite("service_militaire"), simulateur.macro)
+@@ -8727,15 +8746,16 @@ def test_le_non_salarie_agricole_debute_avec_quatre_trimestres_a_son_regime(simu
+       d'assurance : la porte des dix-sept ans, à cinquante-neuf ans, sous la
+       rédaction de 2005.
+ 
+-    Le salarié du même parcours, quatre trimestres à la fin de l'année de la
+-    borne et né avant octobre, n'a pas la porte (D. 351-1-3). Dans les deux
+-    moteurs."""
++    Le salarié entré au 1er janvier de l'année de la borne, quatre trimestres à
++    sa fin et né avant octobre, n'a pas la porte (D. 351-1-3). Entré le
++    15 décembre comme l'aide familial, son salaire de décembre lui validerait
++    déjà un trimestre de plus (R. 351-9). Dans les deux moteurs."""
+     from retraite_notionnelle import chronologie
+ 
+     def construite(annee_naissance, mois_naissance, age_debut, age, agricole=True):
+         metiers = ([Metier("collaborateur_agricole", age_debut, 1.0),
+                     Metier("exploitant_agricole", age_debut + 4.0, 1.0)] if agricole
+-                   else [Metier("salarie_prive_non_cadre", age_debut, 1.0)])
++                   else [Metier("salarie_prive_non_cadre", age_debut + 1 / 12, 1.0)])
+         return chronologie.completer(chronologie.du_parcours(
+             annee_naissance=annee_naissance, sexe="H", mois_naissance=mois_naissance,
+             jour_naissance=15, age_liquidation=age, metiers=metiers))
+@@ -8811,7 +8831,10 @@ def test_les_portes_de_2012_ne_valent_que_pour_les_generations_que_le_texte_nomm
+         carriere = Carriere.depuis_chronologie(construite, simulateur.macro)
+         cotises.append((_trimestres_cotises(carriere),
+                         actuel.calculer(carriere).trimestres_requis))
+-    assert cotises == [(175, 166), (176, 166), (174, 165), (173, 166), (171, 166), (167, 167)]
++    # Le né de juin 1953, entré en juin 1969, en valide les quatre trimestres
++    # par son salaire (R. 351-9) : 44 années pleines, de 1969 à 2012, à son
++    # départ du 1er mars 2013.
++    assert cotises == [(175, 166), (176, 166), (176, 165), (173, 166), (171, 166), (167, 167)]
+     assert _motifs_d_ouverture_en_deux_moteurs(simulateur, [c for c, _ in cas]) == [
+         motif for _, motif in cas]
+     # L'âge que le droit propose : soixante ans, l'âge de la porte du I.
+@@ -8831,13 +8854,16 @@ def test_avant_novembre_2012_la_duree_d_assurance_passait_de_huit_trimestres_la_
+     trimestres », avant la durée cotisée que chaque porte demande ; la Cnav y
+     compte « tous les trimestres retenus pour déterminer le taux de la
+     pension » (circulaire n° 2003-46, point 111). Le moteur ne lisait que la
+-    durée cotisée. Le né en mars 1950 entré à seize ans, deux années sans
+-    rien valider, a 164 trimestres cotisés à cinquante-neuf ans, en avril
+-    2009 : assez pour la porte des débuts avant dix-sept ans, qui ne demande
+-    que les 162 requis ; mais il n'a que 164 trimestres d'assurance quand il
+-    lui en faut 170, et il attend soixante ans. Les deux années au chômage
+-    indemnisé, que la rédaction de 2003 ne répute pas cotisées, lui donnent
+-    172 trimestres d'assurance : la porte s'ouvre. Dans les deux moteurs."""
++    durée cotisée. Le né en mars 1950 entré à seize ans, en mars 1966, dont
++    le salaire lui valide les quatre trimestres de l'année (R. 351-9), deux
++    années sans rien valider, a 165 trimestres cotisés à cinquante-neuf ans,
++    en avril 2009 (41 années pleines de 1966 à 2008, et le premier trimestre
++    de 2009) : assez pour la porte des débuts avant dix-sept ans, qui ne
++    demande que les 162 requis ; mais il n'a que 165 trimestres d'assurance
++    quand il lui en faut 170, et il attend soixante ans. Les deux années au
++    chômage indemnisé, que la rédaction de 2003 ne répute pas cotisées, lui
++    donnent 173 trimestres d'assurance : la porte s'ouvre. Dans les deux
++    moteurs."""
+     sans_rien = _entre_tot(1950, 3, 16.0, 59.0, (1980, 1981))
+     au_chomage = _entre_tot(1950, 3, 16.0, 59.0, (1980, 1981), "chomage_indemnise")
+     actuel = simulateur.scenario_actuel
+@@ -8848,7 +8874,7 @@ def test_avant_novembre_2012_la_duree_d_assurance_passait_de_huit_trimestres_la_
+         durees.append((_trimestres_cotises(carriere),
+                        actuel.calculer(carriere).trimestres_requis,
+                        actuel.calculer(carriere).trimestres_valides))
+-    assert durees == [(164, 162, 164), (164, 162, 172)]
++    assert durees == [(165, 162, 165), (165, 162, 173)]
+     assert _motifs_d_ouverture_en_deux_moteurs(simulateur, [sans_rien, au_chomage]) == [
+         "non_ouverte", "carriere_longue"]
+     carriere = Carriere.depuis_chronologie(sans_rien, simulateur.macro)
+@@ -9071,13 +9097,16 @@ def test_les_periodes_reputees_cotisees_sont_celles_de_la_redaction_a_la_date_d_
+ 
+ def test_avant_novembre_2012_le_chomage_ne_rouvrait_pas_la_carriere_longue(simulateur):
+     """Ce que la date change pour l'assuré. Né en 1950, entré à seize ans et
+-    demi, trois années de chômage indemnisé : 158 trimestres cotisés à
+-    cinquante-neuf ans, en février 2009, quand la rédaction de 2003 ne répute
+-    pas le chômage cotisé. La porte reste fermée jusqu'à l'âge légal. Trois
+-    années de maladie à la place, réputées cotisées dans leur limite de quatre
+-    trimestres, la lui ouvrent. Le modèle comptait au chômeur les quatre
+-    trimestres de la rédaction de 2026, et le faisait partir à cinquante-neuf
+-    ans."""
++    demi, en juillet 1966, dont le salaire lui valide les quatre trimestres de
++    l'année (R. 351-9), trois années de chômage indemnisé : 160 trimestres
++    cotisés à cinquante-neuf ans, en février 2009 (43 années de 1966 à 2008,
++    moins trois), quand la rédaction de 2003 ne répute pas le chômage cotisé.
++    La porte reste fermée : il lui faut cotiser les deux trimestres qui lui
++    manquent pour les 162 requis, et le droit ne lui propose que cinquante-neuf
++    ans et demi. Trois années de maladie à la place, réputées cotisées dans
++    leur limite de quatre trimestres, lui ouvrent cinquante-neuf ans. Le
++    modèle comptait au chômeur les quatre trimestres de la rédaction de 2026,
++    et le faisait partir à cinquante-neuf ans."""
+     actuel = simulateur.scenario_actuel
+     chomeur, malade = (
+         _carriere_hachee(simulateur, {annee: motif for annee in range(1980, 1983)},
+@@ -9085,7 +9114,9 @@ def test_avant_novembre_2012_le_chomage_ne_rouvrait_pas_la_carriere_longue(simul
+         for motif in ("chomage_indemnise", "maladie"))
+     assert actuel.calculer(malade).motif_ouverture == "carriere_longue"
+     assert actuel.calculer(chomeur).motif_ouverture == "non_ouverte"
+-    assert ouvrir.age_ouverture_droit(actuel, chomeur) == pytest.approx(60.0)
++    assert _trimestres_cotises(chomeur) == 160
++    # Deux trimestres manquent, une année de cotisation en rend quatre.
++    assert ouvrir.age_ouverture_droit(actuel, chomeur) == pytest.approx(59.5)
+ 
+ 
+ def test_le_portage_lit_la_redaction_a_la_date_d_effet(simulateur):

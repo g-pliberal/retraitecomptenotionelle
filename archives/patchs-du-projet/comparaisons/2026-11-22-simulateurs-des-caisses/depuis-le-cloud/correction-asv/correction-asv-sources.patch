@@ -1,0 +1,465 @@
+diff --git a/data/reference/regimes/_schema.yaml b/data/reference/regimes/_schema.yaml
+index 0f2ef14..e5e6b09 100644
+--- a/data/reference/regimes/_schema.yaml
++++ b/data/reference/regimes/_schema.yaml
+@@ -1174,6 +1174,21 @@ champs_periode:
+       trimestres, eux, restent ceux que le revenu a validés.
+       `null` : le régime convertit des cotisations, pas des trimestres.
+ 
++  points_au_prorata_des_trimestres_cotises:
++    description: >-
++      Les points par trimestre se comptent-ils sur les trimestres COTISÉS, la
++      durée de la période de cotisation, et non sur ceux que le revenu
++      valide ? L'ASV des médecins : la cotisation forfaitaire donne « chaque
++      année » ses points, et ne les proratise que « lorsque la période de
++      cotisation est inférieure à une année », « au prorata du nombre de
++      trimestres cotisés » (décret n° 72-968, article 2). Le médecin affilié
++      toute l'année qui ne valide que trois trimestres à la CNAVPL garde ses
++      vingt-sept points. Une période qui les compte ainsi renvoie à la fiche
++      qui le dit.
++    renvoi: true
++    valeurs: [true]
++    defaut: false
++
+   bareme_points:
+     description: >-
+       Barème de points NOMMÉ, dont la formule vit dans le moteur parce qu'elle
+diff --git a/data/reference/regimes/asv_conventionnes.yaml b/data/reference/regimes/asv_conventionnes.yaml
+index 815094f..7941ca3 100644
+--- a/data/reference/regimes/asv_conventionnes.yaml
++++ b/data/reference/regimes/asv_conventionnes.yaml
+@@ -69,6 +69,7 @@ periodes:
+     cotisation_forfaitaire_euros: 205.81
+     cotisation_forfaitaire_annee: 1985
+     points_par_trimestre_valide: 7.54
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     valeur_point_euros: 15.55
+     valeur_point_annee: 2011
+     decote_par_trimestre: 0.0125
+@@ -120,6 +121,7 @@ periodes:
+     cotisation_forfaitaire_euros: 257.26
+     cotisation_forfaitaire_annee: 1985
+     points_par_trimestre_valide: 7.54
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     valeur_point_euros: 15.55
+     valeur_point_annee: 2011
+     decote_par_trimestre: 0.0125
+@@ -163,6 +165,7 @@ periodes:
+     cotisation_forfaitaire_euros: 257.26
+     cotisation_forfaitaire_annee: 1985
+     points_par_trimestre_valide: 7.54
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     valeur_point_euros: 15.55
+     valeur_point_annee: 2011
+     decote_par_trimestre: 0.0125
+@@ -226,6 +229,7 @@ periodes:
+     cotisation_forfaitaire_euros: 354.44
+     cotisation_forfaitaire_annee: 1985
+     points_par_trimestre_valide: 7.54
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     valeur_point_euros: 15.55
+     valeur_point_annee: 2011
+     decote_par_trimestre: 0.0125
+@@ -260,6 +264,7 @@ periodes:
+     cotisation_forfaitaire_euros: 257.26
+     cotisation_forfaitaire_annee: 1985
+     points_par_trimestre_valide: 7.54
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     valeur_point_euros: 15.55
+     valeur_point_annee: 2011
+     decote_par_trimestre: 0.0125
+@@ -291,6 +296,7 @@ periodes:
+     cotisation_forfaitaire_euros: 377.31
+     cotisation_forfaitaire_annee: 1985
+     points_par_trimestre_valide: 7.54
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     valeur_point_euros: 15.55
+     valeur_point_annee: 2011
+     decote_par_trimestre: 0.0125
+@@ -324,6 +330,7 @@ periodes:
+     cotisation_forfaitaire_euros: 257.26
+     cotisation_forfaitaire_annee: 1985
+     points_par_trimestre_valide: 7.54
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     valeur_point_euros: 15.55
+     valeur_point_annee: 2011
+     decote_par_trimestre: 0.0125
+@@ -355,6 +362,7 @@ periodes:
+     cotisation_forfaitaire_euros: 457.35
+     cotisation_forfaitaire_annee: 1985
+     points_par_trimestre_valide: 7.54
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     valeur_point_euros: 15.55
+     valeur_point_annee: 2011
+     decote_par_trimestre: 0.0125
+@@ -389,6 +397,7 @@ periodes:
+     cotisation_forfaitaire_euros: 660.61
+     cotisation_forfaitaire_annee: 1993
+     points_par_trimestre_valide: 7.54
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     valeur_point_euros: 15.55
+     valeur_point_annee: 2011
+     decote_par_trimestre: 0.0125
+@@ -446,6 +455,7 @@ periodes:
+     cotisation_forfaitaire_euros: 792.73
+     cotisation_forfaitaire_annee: 1994
+     points_par_trimestre_valide: 6.75
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     valeur_point_euros: 15.55
+     valeur_point_annee: 2011
+     decote_par_trimestre: 0.0125
+@@ -490,6 +500,7 @@ periodes:
+     cotisation_forfaitaire_euros: 792.73
+     cotisation_forfaitaire_annee: 1995
+     points_par_trimestre_valide: 6.75
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     valeur_point_euros: 15.55
+     valeur_point_annee: 2011
+     decote_par_trimestre: 0.0125
+@@ -539,6 +550,7 @@ periodes:
+     cotisation_forfaitaire_euros: 1006.16
+     cotisation_forfaitaire_annee: 1999
+     points_par_trimestre_valide: 6.75
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     valeur_point_euros: 15.55
+     valeur_point_annee: null
+     decote_par_trimestre: 0.0125
+@@ -590,6 +602,7 @@ periodes:
+     cotisation_forfaitaire_euros: 1200.00
+     cotisation_forfaitaire_annee: 2004
+     points_par_trimestre_valide: 6.75
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     valeur_point_euros: 15.55
+     valeur_point_annee: null
+     decote_par_trimestre: 0.0125
+@@ -644,6 +657,7 @@ periodes:
+     cotisation_forfaitaire_euros: 1433.33
+     cotisation_forfaitaire_annee: 2012
+     points_par_trimestre_valide: 6.75
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     points_ajustement_par_forfait: 18
+     points_ajustement_maximum: 9
+     valeur_point_euros: 13.0
+@@ -699,6 +713,7 @@ periodes:
+     cotisation_forfaitaire_euros: 1466.67
+     cotisation_forfaitaire_annee: 2013
+     points_par_trimestre_valide: 6.75
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     points_ajustement_par_forfait: 18
+     points_ajustement_maximum: 9
+     valeur_point_euros: 13.0
+@@ -742,6 +757,7 @@ periodes:
+     cotisation_forfaitaire_euros: 1500.00
+     cotisation_forfaitaire_annee: 2014
+     points_par_trimestre_valide: 6.75
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     points_ajustement_par_forfait: 18
+     points_ajustement_maximum: 9
+     valeur_point_euros: 13.0
+@@ -784,6 +800,7 @@ periodes:
+     cotisation_forfaitaire_euros: 1550.00
+     cotisation_forfaitaire_annee: 2015
+     points_par_trimestre_valide: 6.75
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     points_ajustement_par_forfait: 18
+     points_ajustement_maximum: 9
+     valeur_point_euros: 13.0
+@@ -825,6 +842,7 @@ periodes:
+     cotisation_forfaitaire_euros: 1616.67
+     cotisation_forfaitaire_annee: 2016
+     points_par_trimestre_valide: 6.75
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     points_ajustement_par_forfait: 18
+     points_ajustement_maximum: 9
+     valeur_point_euros: 13.0
+@@ -873,6 +891,7 @@ periodes:
+     cotisation_forfaitaire_euros: 1616.67
+     cotisation_forfaitaire_annee: 2016
+     points_par_trimestre_valide: 6.75
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     points_ajustement_par_forfait: 18
+     points_ajustement_maximum: 9
+     valeur_point_euros: 11.31
+@@ -939,6 +958,7 @@ periodes:
+     cotisation_forfaitaire_euros: 1616.67
+     cotisation_forfaitaire_annee: 2016
+     points_par_trimestre_valide: 6.75
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     points_ajustement_par_forfait: 18
+     points_ajustement_maximum: 9
+     valeur_point_euros: 11.31
+@@ -993,6 +1013,7 @@ periodes:
+     cotisation_forfaitaire_euros: 1616.67
+     cotisation_forfaitaire_annee: 2016
+     points_par_trimestre_valide: 6.75
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     points_ajustement_par_forfait: 18
+     points_ajustement_maximum: 9
+     valeur_point_euros: 11.31
+@@ -1047,6 +1068,7 @@ periodes:
+     cotisation_forfaitaire_euros: 1616.67
+     cotisation_forfaitaire_annee: 2016
+     points_par_trimestre_valide: 6.75
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     points_ajustement_par_forfait: 18
+     points_ajustement_maximum: 9
+     valeur_point_euros: 11.31
+@@ -1102,6 +1124,7 @@ periodes:
+     cotisation_forfaitaire_euros: 1616.67
+     cotisation_forfaitaire_annee: 2016
+     points_par_trimestre_valide: 6.75
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     points_ajustement_par_forfait: 18
+     points_ajustement_maximum: 9
+     valeur_point_euros: 11.36
+@@ -1157,6 +1180,7 @@ periodes:
+     cotisation_forfaitaire_euros: 1616.67
+     cotisation_forfaitaire_annee: 2016
+     points_par_trimestre_valide: 6.75
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     points_ajustement_par_forfait: 18
+     points_ajustement_maximum: 9
+     valeur_point_euros: 11.48
+@@ -1212,6 +1236,7 @@ periodes:
+     cotisation_forfaitaire_euros: 1616.67
+     cotisation_forfaitaire_annee: 2016
+     points_par_trimestre_valide: 6.75
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     points_ajustement_par_forfait: 18
+     points_ajustement_maximum: 9
+     valeur_point_euros: 11.71
+@@ -1267,6 +1292,7 @@ periodes:
+     cotisation_forfaitaire_euros: 1852.00
+     cotisation_forfaitaire_annee: 2025
+     points_par_trimestre_valide: 6.75
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     points_ajustement_par_forfait: 18
+     points_ajustement_maximum: 9
+     valeur_point_euros: 11.82
+@@ -1328,6 +1354,7 @@ periodes:
+     cotisation_forfaitaire_euros: 1917.00
+     cotisation_forfaitaire_annee: 2026
+     points_par_trimestre_valide: 6.75
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     points_ajustement_par_forfait: 18
+     points_ajustement_maximum: 9
+     valeur_point_euros: 11.82
+diff --git a/data/reference/regles/asv_medecins_points.yaml b/data/reference/regles/asv_medecins_points.yaml
+index 5031383..73c67ad 100644
+--- a/data/reference/regles/asv_medecins_points.yaml
++++ b/data/reference/regles/asv_medecins_points.yaml
+@@ -672,7 +672,11 @@ code:
+   moteur: >-
+     Ses données : regimes/asv_conventionnes.yaml, vingt-sept périodes en points, statut
+     medecin_liberal ; la part des caisses va au compte par
+-    ConstructeurCompte._cotisation_ligne.
++    ConstructeurCompte._cotisation_ligne. Les points du forfait se comptent sur les
++    trimestres cotisés, la part de l'année que la ligne couvre, et non sur ceux que
++    le revenu valide à la CNAVPL (`points_au_prorata_des_trimestres_cotises`).
++  interrupteurs:
++    points_au_prorata_des_trimestres_cotises: true
+ historique:
+ - >-
+   2026-10-13 — écrite à l'étape 2 de l'action 145 : l'ASV n'avait que la fiche générique
+@@ -741,6 +745,18 @@ historique:
+   salarié ensuite, parti à 65 ans : rien, au lieu de 27 points × 11,82 € × 1,15 =
+   367,01 € par an ; médecin toute l'année 2000, 367,01 €, inchangé. Aucun témoin ne
+   bouge. Les dix ans d'avant 1985 restent une limite déclarée (approximations).
++- >-
++  2026-11-22 — les points du forfait se comptent sur les trimestres COTISÉS. Le décret
++  n° 72-968, article 2, donne les points « chaque année » et ne les proratise que
++  « lorsque la période de cotisation est inférieure à une année », « au prorata du
++  nombre de trimestres cotisés » ; le modèle les proratisait sur les trimestres que le
++  revenu valide à la CNAVPL. La calculette de cotisations de la CARMF, saisie depuis le
++  cloud le 22 novembre 2026, sert à 5 000 € de revenu « Forfaitaire 1 917 € 27,00
++  points » et « D'ajustement 67 € 0,63 point » ; le modèle rendait 20,25 + 0,63 =
++  20,88 points (trois trimestres validés). Exemple `carmf_cotisations_2026_5000` :
++  27,63 points, 6,75 de plus, 79,79 € de pension par an et par année de ce genre (6,75
++  × 11,82 €). Interrupteur `points_au_prorata_des_trimestres_cotises`, sur les
++  vingt-sept périodes de regimes/asv_conventionnes.yaml.
+ effet: >-
+   Les médecins libéraux conventionnés : près du tiers de la pension d'un médecin de
+   secteur 1 ; le modèle en rend les points annuels à moins de 1 % de la calculette de la
+diff --git a/moteur/js/droit/acquerir.js b/moteur/js/droit/acquerir.js
+index f183fca..0e48187 100644
+--- a/moteur/js/droit/acquerir.js
++++ b/moteur/js/droit/acquerir.js
+@@ -942,8 +942,17 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
+           // d'avant 2004.
+           const [echelleTrim, fiabiliteEchelleTrim] = moteur.conversionsPoints
+             .echelle(bareme, ligne.annee, anneeLiquidation);
+-          let points = periode.points_par_trimestre_valide
+-            * carriere.trimestresRetenus(ligne);
++          // L'ASV des médecins compte ses points sur les trimestres COTISÉS,
++          // la durée de la période de cotisation, et non sur ceux que le
++          // revenu valide : « lorsque la période de cotisation est inférieure
++          // à une année, les points sont attribués au prorata du nombre de
++          // trimestres cotisés » (décret n° 72-968, article 2). Le médecin
++          // affilié toute l'année à 5 000 € de revenu garde ses vingt-sept
++          // points (calculette de la CARMF, 22 novembre 2026).
++          const trimestresDeLaPeriode = periode.points_au_prorata_des_trimestres_cotises
++            ? 4 * carriere.partRetenueLigne(ligne)
++            : carriere.trimestresRetenus(ligne);
++          let points = periode.points_par_trimestre_valide * trimestresDeLaPeriode;
+           if (periode.trimestres_maximum !== null
+               && periode.trimestres_maximum !== undefined) {
+             // Le plafond se lit sur toute la durée : on note ici les
+diff --git a/scripts/construire_donnees.py b/scripts/construire_donnees.py
+index 7bad638..bd90963 100644
+--- a/scripts/construire_donnees.py
++++ b/scripts/construire_donnees.py
+@@ -921,6 +921,7 @@ def _regimes() -> list[dict]:
+                     **_duree_majoree(p),
+                     **_minimum_borne(p),
+                     **_points_abattus(p),
++                    **_trimestres_cotises(p),
+                     **_points_au_prorata(p),
+                     **_bareme_anticipation(p),
+                     **_non_salaries_2026(p),
+@@ -1077,6 +1078,15 @@ def _points_abattus(p) -> dict:
+     return {"points_abattus_a_l_age": True} if p.points_abattus_a_l_age else {}
+ 
+ 
++def _trimestres_cotises(p) -> dict:
++    """Les points par trimestre comptés sur les trimestres cotisés, et
++    seulement là : les périodes de l'ASV des médecins. Même raison que pour
++    les marins.
++    """
++    return ({"points_au_prorata_des_trimestres_cotises": True}
++            if p.points_au_prorata_des_trimestres_cotises else {})
++
++
+ def _points_au_prorata(p) -> dict:
+     """Les points d'un barème en points comptés au prorata des cotisations, et
+     seulement là : les périodes de la CNAVPL depuis 2004. Même raison que pour
+diff --git a/src/retraite_notionnelle/donnees/regimes.py b/src/retraite_notionnelle/donnees/regimes.py
+index fc33ac3..8cf31bc 100644
+--- a/src/retraite_notionnelle/donnees/regimes.py
++++ b/src/retraite_notionnelle/donnees/regimes.py
+@@ -683,6 +683,11 @@ class PeriodeRegime:
+     #: la même pour tous —, et c'est pourquoi sa conversion ignore l'assiette.
+     #: Le nombre de trimestres, lui, reste celui que le revenu a validés.
+     points_par_trimestre_valide: float | None
++    #: Ces points se comptent-ils sur les trimestres COTISÉS, la durée de la
++    #: période de cotisation, et non sur ceux que le revenu valide ? L'ASV
++    #: des médecins (décret n° 72-968, article 2). Voir
++    #: ``points_au_prorata_des_trimestres_cotises`` dans ``_schema.yaml``.
++    points_au_prorata_des_trimestres_cotises: bool
+     #: Le TAUX DE CALCUL DES POINTS, quand le régime le fixe à part de son taux
+     #: de cotisation : l'Agirc-Arrco calcule les points à 6,20 % et 17 %, et
+     #: appelle 7,87 % et 21,59 %, arrondis de 127 % de ces taux. Diviser la
+@@ -2041,6 +2046,7 @@ INTERRUPTEURS: dict[str, object] = {
+     "abattement_points": "decote_du_regime_de_base",
+     "bareme_anticipation": None,
+     "points_abattus_a_l_age": False,
++    "points_au_prorata_des_trimestres_cotises": False,
+     "surcote_points": "aucune",
+     "bareme_points": None,
+     "meilleures_annees_non_salaries": False,
+@@ -2540,6 +2546,8 @@ class CatalogueRegimes:
+                     None if p.get("points_par_trimestre_valide") is None
+                     else float(p["points_par_trimestre_valide"])
+                 ),
++                points_au_prorata_des_trimestres_cotises=bool(
++                    p.get("points_au_prorata_des_trimestres_cotises", False)),
+                 taux_calcul_points=(
+                     None if p.get("taux_calcul_points") is None
+                     else float(p["taux_calcul_points"])
+diff --git a/tests/temoins/exemples_officiels.yaml b/tests/temoins/exemples_officiels.yaml
+index 7c0eedc..df8d9fa 100644
+--- a/tests/temoins/exemples_officiels.yaml
++++ b/tests/temoins/exemples_officiels.yaml
+@@ -1451,6 +1451,93 @@ exemples:
+     carriere: {naissance: "1970-01", sexe: H, affiliation: profession_liberale, liquidation: "2037-01", age_debut: 25}
+     attendu: {cotisations_de_la_fiche_de_paie: {annee: 2022, revenu: 27000, cnavpl: 2727, cipav_complementaire: 3055}}
+ 
++  # ---- CARMF et CNBF : les calculettes de cotisations de 2026, saisies par Claude ----
++  # Le 22 novembre 2026, depuis le cloud, à rythme humain, cas fictifs. La
++  # CARMF calcule 2026 sur le revenu de 2024 : la saisie donne le même revenu
++  # aux deux années. Sa base est publiée avant la participation de
++  # l'assurance maladie (secteur 1), son ASV en part du médecin ; ses points
++  # de tranche 2 sont arrondis au dixième et ceux de sa complémentaire au
++  # vingt-cinquième de point, ce que les exemples évitent, comme les
++  # cotisations quand les deux tranches de la base, arrondies chacune, font un
++  # euro de plus que leur somme (5 095 € à 48 060 €, 7 342 € à 168 210 €). La CNBF publie la
++  # cotisation forfaitaire de croisière dès la sixième année d'exercice, et
++  # ses points de classe 1 au point.
++  - id: carmf_cotisations_2026_5000
++    source: {editeur: "CARMF", reference: "carmf.fr, « Simulation de calcul des cotisations CARMF 2026 », mode libéral, secteur 1, saisie « 5000 ; 5000 »", verifie_le: "2026-11-22", simulateur: carmf_simulateur_cotisations, saisie: "libéral ; secteur 1 ; 5000 ; 5000"}
++    enonce: >-
++      Revenu de 5 000 € : « Forfaitaire 1 917 € 27,00 points », « D'ajustement
++      67 € 0,63 point ». Le médecin affilié toute l'année cotise le forfait
++      entier, et ses vingt-sept points avec lui : le décret n° 72-968, article
++      2, ne proratise que « lorsque la période de cotisation est inférieure à
++      une année », au « nombre de trimestres cotisés ». L'ajustement : 18 × 66,67
++      / 1 917 = 0,626, que l'article 3 du décret n° 2011-1644 arrondit à 0,63.
++    carriere: {naissance: "1970-01", sexe: H, affiliation: medecin_liberal, liquidation: "2037-01", releve: {2026: 5000}, trimestres_valides: 100}
++    attendu: {points_de_l_annee: {annee: 2026, asv_conventionnes: 27.63}}
++
++  - id: carmf_cotisations_2026_30000
++    source: {editeur: "CARMF", reference: "carmf.fr, « Simulation de calcul des cotisations CARMF 2026 », mode libéral, secteur 1, saisie « 30000 ; 30000 »", verifie_le: "2026-11-22", simulateur: carmf_simulateur_cotisations, saisie: "libéral ; secteur 1 ; 30000 ; 30000"}
++    enonce: >-
++      Revenu de 30 000 € : « Tranche 1 2 619 € 347,70 points », « Tranche 2
++      561 € », « Complémentaire 3 540 € », « Forfaitaire 1 917 € 27,00
++      points », « D'ajustement 400 € 3,76 points ».
++    carriere: {naissance: "1970-01", sexe: H, affiliation: medecin_liberal, liquidation: "2037-01", releve: {2026: 30000}, trimestres_valides: 100}
++    attendu: {cotisations_de_la_fiche_de_paie: {annee: 2026, revenu: 30000, cnavpl: 3180, carmf_complementaire: 3540, asv_conventionnes: 2317}, points_de_l_annee: {annee: 2026, asv_conventionnes: 30.76}}
++
++  - id: carmf_cotisations_2026_48060
++    source: {editeur: "CARMF", reference: "carmf.fr, « Simulation de calcul des cotisations CARMF 2026 », mode libéral, secteur 1, saisie « 48060 ; 48060 »", verifie_le: "2026-11-22", simulateur: carmf_simulateur_cotisations, saisie: "libéral ; secteur 1 ; 48060 ; 48060"}
++    enonce: >-
++      Revenu d'un plafond, 48 060 € : « Tranche 1 4 196 € 557,00 points »,
++      « Tranche 2 899 € 5,00 points », « Complémentaire 5 671 € »,
++      « Forfaitaire 1 917 € 27,00 points », « D'ajustement 641 € 6,02 points ».
++    carriere: {naissance: "1970-01", sexe: H, affiliation: medecin_liberal, liquidation: "2037-01", releve: {2026: 48060}, trimestres_valides: 100}
++    attendu: {points_de_l_annee: {annee: 2026, cnavpl: [557, 5.0], asv_conventionnes: 33.02}}
++
++  - id: carmf_cotisations_2026_80000
++    source: {editeur: "CARMF", reference: "carmf.fr, « Simulation de calcul des cotisations CARMF 2026 », mode libéral, secteur 1, saisie « 80000 ; 80000 »", verifie_le: "2026-11-22", simulateur: carmf_simulateur_cotisations, saisie: "libéral ; secteur 1 ; 80000 ; 80000"}
++    enonce: >-
++      Revenu de 80 000 € : « Tranche 1 4 196 € », « Tranche 2 1 496 € »,
++      « Complémentaire 9 440 € 5,48 points », « Forfaitaire 1 917 € 27,00
++      points », « D'ajustement 1 067 € 9,00 points », le plafond de neuf points.
++    carriere: {naissance: "1970-01", sexe: H, affiliation: medecin_liberal, liquidation: "2037-01", releve: {2026: 80000}, trimestres_valides: 100}
++    attendu: {cotisations_de_la_fiche_de_paie: {annee: 2026, revenu: 80000, cnavpl: 5692, carmf_complementaire: 9440, asv_conventionnes: 2984}, points_de_l_annee: {annee: 2026, carmf_complementaire: 5.48, asv_conventionnes: 36.0}}
++
++  - id: carmf_cotisations_2026_168210
++    source: {editeur: "CARMF", reference: "carmf.fr, « Simulation de calcul des cotisations CARMF 2026 », mode libéral, secteur 1, saisie « 168210 ; 168210 »", verifie_le: "2026-11-22", simulateur: carmf_simulateur_cotisations, saisie: "libéral ; secteur 1 ; 168210 ; 168210"}
++    enonce: >-
++      Revenu de 3,5 plafonds, 168 210 € : « Tranche 1 4 196 € 557,00 points »,
++      « Tranche 2 3 146 € 17,50 points », « Complémentaire 19 849 € 11,52
++      points », le plafond de la complémentaire, « D'ajustement 2 243 € 9,00
++      points ».
++    carriere: {naissance: "1970-01", sexe: H, affiliation: medecin_liberal, liquidation: "2037-01", releve: {2026: 168210}, trimestres_valides: 100}
++    attendu: {points_de_l_annee: {annee: 2026, cnavpl: [557, 17.5], carmf_complementaire: 11.52, asv_conventionnes: 36.0}}
++
++  - id: cnbf_cotisations_2026_10_ans_50000
++    source: {editeur: "CNBF", reference: "cnbf.fr, « Simulation des cotisations », avocat libéral, saisie « 10 ; 50000 »", verifie_le: "2026-11-22", simulateur: cnbf_simulateur_cotisations, saisie: "libéral ; 10 ; 50000"}
++    enonce: >-
++      Ancienneté de dix ans, revenu de 50 000 € : « Base forfaitaire 1 988 € »,
++      « Base proportionnelle 1 600 € », « Complémentaire classe 1 3 755 €,
++      300 points ».
++    carriere: {naissance: "1970-01", sexe: H, affiliation: avocat, liquidation: "2037-01", releve: {2026: 50000}, trimestres_valides: 100}
++    attendu: {cotisations_de_la_fiche_de_paie: {annee: 2026, revenu: 50000, cnbf: 3588, cnbf_complementaire: 3755}, points_de_l_annee: {annee: 2026, arrondi: point, cnbf_complementaire: 300}}
++
++  - id: cnbf_cotisations_2026_20_ans_120000
++    source: {editeur: "CNBF", reference: "cnbf.fr, « Simulation des cotisations », avocat libéral, saisie « 20 ; 120000 »", verifie_le: "2026-11-22", simulateur: cnbf_simulateur_cotisations, saisie: "libéral ; 20 ; 120000"}
++    enonce: >-
++      Ancienneté de vingt ans, revenu de 120 000 € : « Base forfaitaire 1 988
++      € », « Base proportionnelle 3 840 € », « Complémentaire classe 1 11 665
++      €, 931 points ».
++    carriere: {naissance: "1970-01", sexe: H, affiliation: avocat, liquidation: "2037-01", releve: {2026: 120000}, trimestres_valides: 100}
++    attendu: {cotisations_de_la_fiche_de_paie: {annee: 2026, revenu: 120000, cnbf: 5828, cnbf_complementaire: 11665}, points_de_l_annee: {annee: 2026, arrondi: point, cnbf_complementaire: 931}}
++
++  - id: cnbf_cotisations_2026_30_ans_250000
++    source: {editeur: "CNBF", reference: "cnbf.fr, « Simulation des cotisations », avocat libéral, saisie « 30 ; 250000 »", verifie_le: "2026-11-22", simulateur: cnbf_simulateur_cotisations, saisie: "libéral ; 30 ; 250000"}
++    enonce: >-
++      Ancienneté de trente ans, revenu de 250 000 € : « Base forfaitaire 1 988
++      € », « Base proportionnelle 8 000 € », « Complémentaire classe 1 25 249
++      €, 2 016 points ».
++    carriere: {naissance: "1970-01", sexe: H, affiliation: avocat, liquidation: "2037-01", releve: {2026: 250000}, trimestres_valides: 100}
++    attendu: {cotisations_de_la_fiche_de_paie: {annee: 2026, revenu: 250000, cnbf: 9988, cnbf_complementaire: 25249}, points_de_l_annee: {annee: 2026, arrondi: point, cnbf_complementaire: 2016}}
++
+   # ---- Cour des comptes ----------------------------------------------------
+   # La Cour n'applique pas la règle, elle la contrôle ; mais le tableau n° 20
+   # de son rapport « Les retraites des fonctionnaires de l'État »

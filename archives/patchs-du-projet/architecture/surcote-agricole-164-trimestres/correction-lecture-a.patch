@@ -1,0 +1,220 @@
+diff --git a/data/reference/regimes/msa_non_salaries.yaml b/data/reference/regimes/msa_non_salaries.yaml
+index 20a5d7897..348e20199 100644
+--- a/data/reference/regimes/msa_non_salaries.yaml
++++ b/data/reference/regimes/msa_non_salaries.yaml
+@@ -295,11 +295,13 @@ liquidation:
+     surcote_par_trimestre: 0.0075
+     surcote_points: surcote_regime_general
+     surcote_bareme: surcote_regime_general
++    surcote_seuil_de_duree: 164
+     avantages_non_contributifs:
+       [majoration_enfants, minimum_vieillesse, pension_majoree_reference, reversion]
+     textes:
+       surcote_points: {id: LEGIARTI000006585547, depuis: "2004-01-01"}
+       surcote_bareme: {id: LEGIARTI000006585547, depuis: "2004-01-01"}
++      surcote_seuil_de_duree: {id: LEGIARTI000006597433, depuis: "2007-01-01"}
+     notes: >-
+       Loi du 4 mars 2002 créant la retraite complémentaire obligatoire (RCO)
+       des non-salariés agricoles, en points. Cette fiche ne porte plus que
+@@ -373,6 +375,18 @@ liquidation:
+       qu'il écrit pour les trimestres d'avant 2009 est ramené à 0,75 %
+       par trimestre, comme la fiche du régime général le fait pour la
+       même période.
++      MAIS LE 1 % NE SE COMPTE PAS AU RANG : pour les pensions de 2007 et
++      2008, D. 732-42 dans sa rédaction du décret n° 2006-1611
++      (LEGIARTI000006597433) sert 0,75 % par trimestre « jusqu'à ce que
++      l'assuré justifie d'une durée d'assurance et de périodes reconnues
++      équivalentes égale à cent soixante-quatre trimestres », 1 % « au-delà
++      de cent soixante-quatre trimestres », 1,25 % après soixante-cinq ans,
++      là où D. 351-1-4 passe à 1 % au cinquième trimestre de surcote
++      (`surcote_seuil_de_duree`, depuis le 2 décembre 2026). Le texte borne
++      ce 1° aux nés avant 1949 : aucun né après 1948 n'a soixante ans avant
++      2009, ni donc de trimestre de surcote dans une pension de 2007 ou
++      2008. Les pensions de 2004 à 2006 n'ont qu'un taux, que le seuil ne
++      touche pas.
+   - du: 2009-01-01
+     au: 2011-07-01
+     age_ouverture: 60
+diff --git a/moteur/js/droit/liquider.js b/moteur/js/droit/liquider.js
+index 2ebb480f7..cc5ae23e2 100644
+--- a/moteur/js/droit/liquider.js
++++ b/moteur/js/droit/liquider.js
+@@ -4033,6 +4033,22 @@ export function coefficientSurcoteDatee(moteur, periode, carriere, trimestres, r
+   for (const valides of parAnnee.values()) {
+     acquis -= valides;
+   }
++  // La durée totale au terme de chaque trimestre civil, les trimestres d'une
++  // année pris depuis janvier, comme pour la durée requise ci-dessous : la MSA
++  // des non-salariés y lit son seuil de cent soixante-quatre trimestres
++  // (`surcote_seuil_de_duree`, D. 732-42, décret n° 2006-1611).
++  const horsAnnees = acquis;
++  const dureeAuTrimestre = (date) => {
++    let duree = horsAnnees;
++    for (const [annee, valides] of parAnnee) {
++      if (annee < date.annee) {
++        duree += valides;
++      } else if (annee === date.annee) {
++        duree += Math.min(valides, Math.floor((date.mois - 1) / 3) + 1);
++      }
++    }
++    return duree;
++  };
+   let debutDuree = null;
+   if (acquis >= requis) {
+     debutDuree = SURCOTE_DEPUIS;
+@@ -4081,7 +4097,7 @@ export function coefficientSurcoteDatee(moteur, periode, carriere, trimestres, r
+       restants.set(courant.annee, restants.get(courant.annee) - 1);
+       const apres65 = courant.annee * 4 + Math.floor((courant.mois - 1) / 3) > trimestre65;
+       // Un trimestre de durée prend le taux de son dernier mois : voir le Python.
+-      dates.push([enDuree ? courant.plusMois(2) : courant, apres65]);
++      dates.push([enDuree ? courant.plusMois(2) : courant, apres65, dureeAuTrimestre(courant)]);
+     }
+     courant = courant.plusMois(3);
+   }
+@@ -4111,7 +4127,8 @@ export function coefficientSurcoteDatee(moteur, periode, carriere, trimestres, r
+   if (!moteur.surcoteBaremes.connait(periode.surcote_bareme ?? "")) {
+     return [1.0 + (periode.surcote_par_trimestre ?? 0.0) * dates.length, null];
+   }
+-  return moteur.surcoteBaremes.coefficient(periode.surcote_bareme, dates, fin);
++  return moteur.surcoteBaremes.coefficient(periode.surcote_bareme, dates, fin,
++    periode.surcote_seuil_de_duree ?? null);
+ }
+ 
+ export function surcotePoints(moteur, periode, carriere, trimestres, requis, ageLiquidation,
+diff --git a/moteur/js/regimes.js b/moteur/js/regimes.js
+index 4b94c4a0d..384a30044 100644
+--- a/moteur/js/regimes.js
++++ b/moteur/js/regimes.js
+@@ -2777,18 +2777,23 @@ export class SurcoteBaremes {
+   /**
+    * Coefficient de majoration pour ces trimestres de surcote, datés.
+    *
+-   * @param {Array<[DateMois, boolean]>} trimestres premier mois de chaque
+-   *   trimestre civil de surcote, dans l'ordre, et s'il suit l'âge majoré.
++   * @param {Array<[DateMois, boolean, number?]>} trimestres premier mois de
++   *   chaque trimestre civil de surcote, dans l'ordre, s'il suit l'âge majoré,
++   *   et la durée totale d'assurance à son terme.
+    * @param {DateMois|null} effet date d'effet de la pension, qui choisit la
+    *   version de la fiche (décret n° 2006-1611, article 3).
++   * @param {number|null} seuil durée totale au-delà de laquelle s'ouvre une
++   *   ligne qui exige un rang de trimestre de surcote, à la place de ce rang :
++   *   la MSA des non-salariés, « au-delà de cent soixante-quatre trimestres »
++   *   (D. 732-42, décret n° 2006-1611). `null` : le rang.
+    * @returns {[number, number|null]} coefficient et fiabilité.
+    */
+-  coefficient(bareme, trimestres, effet = null) {
++  coefficient(bareme, trimestres, effet = null, seuil = null) {
+     const lignes = this._lignesDe(bareme, effet);
+     const servis = new Map();
+     let total = 0.0;
+     let fiabilite = null;
+-    trimestres.forEach(([date, apres65], indice) => {
++    trimestres.forEach(([date, apres65, duree], indice) => {
+       const rang = indice + 1;
+       // Le rang du mois, de l'année et du mois : la façade passe des dates
+       // qui n'en ont que les champs.
+@@ -2798,7 +2803,8 @@ export class SurcoteBaremes {
+         if (mois < premier || (dernier !== null && mois >= dernier)) {
+           continue;
+         }
+-        if (rang < rangMinimum || (condition65 && !apres65)) {
++        const ouverte = seuil !== null && rangMinimum > 1 ? duree > seuil : rang >= rangMinimum;
++        if (!ouverte || (condition65 && !apres65)) {
+           continue;
+         }
+         if (maximum !== null && maximum !== undefined && (servis.get(numero) ?? 0) >= maximum) {
+diff --git a/scripts/construire_donnees.py b/scripts/construire_donnees.py
+index 0e9ea8c67..0db504e00 100644
+--- a/scripts/construire_donnees.py
++++ b/scripts/construire_donnees.py
+@@ -848,6 +848,7 @@ def _champs_du_paquet(p) -> dict:
+                 "decote_trimestres_maximum": p.decote_trimestres_maximum,
+                 "surcote_par_trimestre": p.surcote_par_trimestre,
+                 "surcote_bareme": p.surcote_bareme,
++                "surcote_seuil_de_duree": p.surcote_seuil_de_duree,
+                 "abattement_points": p.abattement_points,
+                 "surcote_points": p.surcote_points,
+                 "surcote_age_debut": p.surcote_age_debut,
+diff --git a/src/retraite_notionnelle/donnees/regimes.py b/src/retraite_notionnelle/donnees/regimes.py
+index f1c6c3fc6..a9ecb857d 100644
+--- a/src/retraite_notionnelle/donnees/regimes.py
++++ b/src/retraite_notionnelle/donnees/regimes.py
+@@ -499,6 +499,12 @@ class PeriodeRegime:
+     #: ``fonction_publique`` et ``cnbf`` dans ``legislation/surcote_baremes.csv`` ;
+     #: ``None`` applique le taux plat ci-dessus à tous les trimestres.
+     surcote_bareme: str | None
++    #: Durée d'assurance totale, en trimestres, au-delà de laquelle une ligne du
++    #: barème daté qui exige un rang de trimestre de surcote (le 1 % du « 2° »
++    #: de D. 351-1-4) s'ouvre à la place de ce rang : la MSA des non-salariés,
++    #: « au-delà de cent soixante-quatre trimestres » (D. 732-42, décret
++    #: n° 2006-1611). ``None`` : le rang.
++    surcote_seuil_de_duree: int | None
+     #: Barème d'abattement des régimes en points. ``decote_du_regime_de_base``
+     #: applique le coefficient de minoration ci-dessus ; ``agirc_arrco``
+     #: applique les coefficients d'anticipation propres à ce régime.
+@@ -2345,6 +2351,10 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
+         else float(p["surcote_par_trimestre"])
+     ),
+     "surcote_bareme": lambda p, lieu: p.get("surcote_bareme"),
++    "surcote_seuil_de_duree": lambda p, lieu: (
++        None if p.get("surcote_seuil_de_duree") is None
++        else int(p["surcote_seuil_de_duree"])
++    ),
+     "abattement_points": lambda p, lieu: p.get("abattement_points", "decote_du_regime_de_base"),
+     "bareme_anticipation": lambda p, lieu: p.get("bareme_anticipation"),
+     "points_abattus_a_l_age": lambda p, lieu: bool(p.get("points_abattus_a_l_age", False)),
+diff --git a/tests/test_simulateur.py b/tests/test_simulateur.py
+index a5f901c0f..9ee44331c 100644
+--- a/tests/test_simulateur.py
++++ b/tests/test_simulateur.py
+@@ -3,6 +3,7 @@
+ from __future__ import annotations
+ 
+ import math
++import re
+ 
+ import csv
+ from pathlib import Path
+@@ -7784,6 +7785,42 @@ def test_la_msa_des_non_salaries_date_sa_surcote_comme_d_732_42(simulateur):
+         periode, carriere, 176, 160, 62.0, 2010) == pytest.approx(1.0 + 0.0075 * 3 + 0.0125 * 4)
+ 
+ 
++def test_la_msa_compte_sa_surcote_de_2007_et_2008_au_dela_de_164_trimestres(simulateur):
++    """D. 732-42, rédaction du décret n° 2006-1611 (LEGIARTI000006597433),
++    « applicables aux pensions prenant effet à compter du 1er janvier 2007 » :
++    « 1° Pour les assurés nés avant 1949 et dont la pension prend effet avant
++    le 1er janvier 2009 », « a) 3 % par année jusqu'à ce que l'assuré justifie
++    d'une durée d'assurance et de périodes reconnues équivalentes égale à cent
++    soixante-quatre trimestres ou 0,75 % par trimestre » ; « b) 4 % par année
++    au-delà de cent soixante-quatre trimestres ou 1 % par trimestre » ; « c) 5 %
++    par année après le soixante-cinquième anniversaire de l'assuré ou 1,25 % par
++    trimestre ». Le seuil est la durée totale, et non le rang du trimestre de
++    surcote, que D. 351-1-4 compte au régime général.
++    """
++    scenario = simulateur.scenario_actuel
++
++    def coefficient(naissance, debut, depart):
++        carriere = simulateur.carriere_simple(
++            annee_naissance=naissance, sexe="H", affiliation="exploitant_agricole",
++            age_debut=debut, age_liquidation=depart, jour_naissance=15,
++        )
++        pension = next(p for p in scenario.calculer(carriere).pensions_par_regime
++                       if p.regime == "msa_non_salaries")
++        return float(re.search(r"coefficient de majoration ([0-9.]+)", pension.detail).group(1))
++
++    # Né le 15 janvier 1940, installé en 1958, pension au 1er février 2007 :
++    # 184 trimestres dès la fin de 2003. Douze trimestres de surcote, de 2004
++    # à 2006 : cinq jusqu'à ses soixante-cinq ans, tous au-delà de 164, à 1 % ;
++    # sept après, à 1,25 %. Le rang en donnait quatre à 0,75 % : 12,75 %.
++    assert coefficient(1940, 18, 67) == pytest.approx(1.0 + 0.01 * 5 + 0.0125 * 7)
++    # Né le 15 janvier 1944, installé en 1965, pension au 1er février 2008 :
++    # 156 trimestres à la fin de 2003, la durée minimale de 152 atteinte, la
++    # surcote court du deuxième trimestre de 2004 (soixante ans en janvier) à
++    # la fin de 2007, quinze trimestres : les sept qui portent la durée de 158
++    # à 164, à 0,75 %, les huit suivants à 1 %. Le rang donnait 14 %.
++    assert coefficient(1944, 21, 64) == pytest.approx(1.0 + 0.0075 * 7 + 0.01 * 8)
++
++
+ def test_la_carmf_majore_des_62_ans_puis_moins_apres_65_et_plus_rien_a_70(simulateur):
+     """Article 15 des statuts depuis le 1er janvier 2017 : « 1,25 % par
+     trimestre séparant le premier jour du trimestre civil suivant celui où le

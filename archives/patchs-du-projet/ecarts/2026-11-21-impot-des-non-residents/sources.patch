@@ -1,0 +1,521 @@
+diff --git a/data/reference/legislation/journal_de_veille/2026-11-21-impot-des-non-residents.yaml b/data/reference/legislation/journal_de_veille/2026-11-21-impot-des-non-residents.yaml
+new file mode 100644
+index 0000000..6c7e284
+--- /dev/null
++++ b/data/reference/legislation/journal_de_veille/2026-11-21-impot-des-non-residents.yaml
+@@ -0,0 +1,19 @@
++date: "2026-11-21"
++session: "action 138 : l'impôt du retraité qui réside hors de France"
++consulte: >-
++  Les conventions fiscales de la France avec l'Algérie, la Belgique, l'Espagne,
++  l'Italie, le Maroc, le Portugal et la Tunisie, sur impots.gouv.fr
++  (« Conventions internationales », versions consolidées par la convention
++  multilatérale). L'index LEGI du dépôt : article 197 A du code général des
++  impôts (LEGIARTI000037985917) et article 182 A (LEGIARTI000054373628).
++trouve: >-
++  La pension privée n'est imposable que dans l'État de résidence en Algérie, en
++  Belgique, en Espagne, au Maroc, au Portugal et en Tunisie ; la pension publique
++  reste à la France, sauf au Maroc et sauf nationalité de l'autre État ; l'Italie
++  laisse à la France la pension de sécurité sociale. Depuis les revenus de 2018,
++  le non-résident n'a ni la réduction sous condition de revenus ni la décote ; la
++  retenue de l'article 182 A s'impute sur l'impôt. Détail :
++  docs/feuille_de_route/138/2026-11-21-impot-des-non-residents.md.
++reste: >-
++  L'Agirc-Arrco sous la convention italienne (BOFiP, BOI-INT-CVB-ITA) ; les
++  conventions antérieures et les autres États ; l'article 197 A d'avant 2018.
+diff --git a/docs/feuille_de_route/138/2026-11-21-impot-des-non-residents.md b/docs/feuille_de_route/138/2026-11-21-impot-des-non-residents.md
+new file mode 100644
+index 0000000..b2080ba
+--- /dev/null
++++ b/docs/feuille_de_route/138/2026-11-21-impot-des-non-residents.md
+@@ -0,0 +1,53 @@
++# L'impôt du retraité qui réside hors de France : la convention fiscale et l'article 197 A
++
++**La demande.** Le propriétaire, le 21 novembre 2026 : les étrangers et les
++Français de l'étranger, peu traités. L'état des lieux classe au premier rang
++l'impôt du retraité résidant hors de France — environ 1,1 million de retraités
++du régime général (Cnav, fin 2024) —, que le calcul après impôt imposait au
++barème du résident quel que soit son État. Le propriétaire a choisi, le même
++jour, de montrer l'impôt français seul, l'impôt de l'État de résidence étant
++hors du modèle.
++
++**Les textes lus.** Les conventions fiscales des six États où vivent le plus
++de retraités, dans leur version consolidée d'impots.gouv.fr : Algérie
++(articles 18 et 19), Belgique (12 et 10), Espagne (18 et 19), Maroc (17 et
++18 bis), Portugal (19 et 20), Tunisie (25, 26 et 22), et l'Italie (18, 2,
++qui laisse à la France la pension de sécurité sociale). L'article 197 A du
++code général des impôts, rédaction applicable aux revenus depuis 2018, et
++l'article 182 A en vigueur, lus dans l'index LEGI.
++
++**Ce qui a été fait.**
++
++1. `CONVENTIONS_FISCALES_DES_PENSIONS` (`moteur/js/cycle-de-vie.js`) dit, pour
++   chacun des six États, qui impose la pension privée et la pension publique,
++   et depuis quelle année entière de revenus ; `partsExonerees` retire de
++   l'impôt français ce que la convention réserve à l'État de résidence. La
++   part publique est celle des régimes de la famille `fonction_publique` et du
++   RAFP, que sert un établissement public pour des services rendus à l'État.
++   Un salarié du privé né en 1958, parti en 2022 au salaire moyen, au Maroc :
++   l'impôt français de 2026 sur sa pension passe de 910 € à 0 €, son taux de
++   remplacement après impôt de 71,5 % à 74,4 %.
++2. Retouches de la relecture. Le RAFP compté pour public : part publique de
++   45 % à 50 % dans l'essai à 900 € d'État, 100 € de RAFP et 1 000 € de régime
++   général, sans effet aux réglages du site, qui isolent le RAFP de la
++   répartition. La Tunisie : l'article 26 renvoie la pension publique à
++   l'article 22, qui la laisse à la France ; le calcul ne change pas. Depuis
++   les revenus de 2018, ce que la France impose l'est sans la réduction sous
++   condition de revenus ni la décote, que l'article 197 A n'ouvre pas au
++   non-résident : un fonctionnaire de l'État né en 1955, parti en 2016 à huit
++   dixièmes du salaire moyen, au Portugal, paie 709 € d'impôt français en
++   2026 au lieu de 117 €, et 952 € en 2019 au lieu de 366 €. La retenue à la
++   source de l'article 182 A s'impute sur l'impôt de l'article 197 A (V) : elle
++   ne change pas l'impôt de l'année.
++
++Test : `tests/js/impot-non-resident.test.js`, cinq essais, chacun vu rouge
++avant son code. Aucune des 937 simulations témoins ne bouge ; la page
++`simuler_non_resident` voit son taux de remplacement après impôt du
++scénario 1 passer de 73,2 % à 77,1 %.
++
++**Ce qui reste.** La nationalité, que le modèle ne connaît pas ; l'Italie et
++l'Agirc-Arrco, point de doctrine à vérifier dans le BOFiP (série
++BOI-INT-CVB-ITA) ; les autres États et les conventions antérieures ; le
++non-résident d'avant 2018 ; le taux minimum de l'article 197 A ;
++l'abattement des personnes âgées et la CSG déductible du non-résident. Voir
++`docs/limites/5-ante-ter-net-et-brut.md`.
+diff --git a/docs/limites/5-ante-ter-net-et-brut.md b/docs/limites/5-ante-ter-net-et-brut.md
+index 710db41..e8119f6 100644
+--- a/docs/limites/5-ante-ter-net-et-brut.md
++++ b/docs/limites/5-ante-ter-net-et-brut.md
+@@ -95,6 +95,33 @@ l'en sépare pas. Ne sont lus ni les conventions bilatérales qui rendraient la
+ France seule compétente hors de l'Union, ni ce que les autres régimes
+ prélèvent sur sa pension.
+ 
++**L'impôt de qui réside hors de France est l'impôt français seul.** La
++convention fiscale de son État dit qui impose sa pension
++(`CONVENTIONS_FISCALES_DES_PENSIONS`, dans `moteur/js/cycle-de-vie.js`). Le
++modèle en lit six, celles des États où vivent le plus de retraités : en
++Algérie, en Belgique, en Espagne, au Portugal et en Tunisie, seul l'État de
++résidence impose la pension privée, et la France la pension publique — celle
++du fonctionnaire, et le RAFP — ; au Maroc, l'État de résidence impose toutes
++les pensions. Ce que la convention réserve à l'autre État sort de l'impôt
++français, dès la première année entière de revenus qu'elle régit ; l'impôt de
++cet État n'est pas calculé. Ce que la France impose, depuis les revenus de
++2018, l'est comme l'article 197 A du code général des impôts le dit du
++non-résident : au barème et au quotient familial, sans la réduction sous
++condition de revenus ni la décote ; la retenue à la source de l'article 182 A
++s'impute sur cet impôt sans le changer. Restent approchés : la nationalité,
++que le modèle ne connaît pas — le retraité est tenu pour Français, quand la
++plupart des conventions réservent à l'État de résidence la pension publique
++de son ressortissant — ; la part publique, celle du départ, appliquée à chaque
++année et à la majoration pour enfants ; l'Italie, dont la convention laisse à
++la France la pension de sécurité sociale : la France y impose encore
++l'Agirc-Arrco, point de doctrine à vérifier dans le BOFiP ; les années d'avant
++la convention lue, et les autres États, imposés comme en France ; avant 2018,
++le non-résident imposé comme le résident ; le taux minimum de l'article 197 A,
++que le modèle tient écarté par l'option pour le taux moyen des revenus
++mondiaux, sa pension française seule ; l'abattement des personnes âgées, que
++le modèle lui accorde encore ; la CSG déductible, que le non-résident ne paie
++pas.
++
+ **Le régime d'une pension suit l'entrée dans le statut.** Un statut fermé aux
+ nouveaux entrants — la SNCF, la RATP, la Banque de France, les IEG, la CRPCEN,
+ les mines — garde son régime, et la retenue de sa fiche de paie, à qui y est
+diff --git a/moteur/js/cycle-de-vie.js b/moteur/js/cycle-de-vie.js
+index c7d4bf3..2343847 100644
+--- a/moteur/js/cycle-de-vie.js
++++ b/moteur/js/cycle-de-vie.js
+@@ -110,7 +110,9 @@
+  * de l'année précédente —, la pension moins la CSG déductible et la cotisation
+  * maladie de l'année où elle est servie (`partsImposablesParAnnee`), et,
+  * jusqu'aux revenus de 2012, moins sa majoration pour enfants, qu'aucune de ses
+- * parts n'atteint (`partsExonerees`). L'année du départ, il déclare les deux, et
++ * parts n'atteint (`partsExonerees`). Qui réside hors de France ne déclare
++ * pas ce que la convention fiscale de son État réserve à cet État, dont le
++ * modèle ne calcule pas l'impôt : l'impôt est l'impôt français seul. L'année du départ, il déclare les deux, et
+  * leur impôt se partage au prorata (`impotsParAnnee`). Le taux de remplacement
+  * après impôt au départ (`remplacementApresImpot`) est le taux net de l'OCDE.
+  * Les cotisations restent brutes : l'impôt ne les atteint pas.
+@@ -217,7 +219,7 @@ import {
+ } from "./remuneration.js";
+ import {
+   chargerBaremesImpotRevenu, croissanceMacro, Declarant, Foyer, impotAuxParametres, INDEXATIONS,
+-  taxeComplementaireDesRevenus,
++  ParametresImpot, taxeComplementaireDesRevenus,
+ } from "./impot-revenu.js";
+ import { agesDeLEstimation } from "./pilote.js";
+ import { faireVivre, RevalorisationServie } from "./revalorisation.js";
+@@ -380,8 +382,10 @@ export class ImpotDeLAnnee {
+  *   { impot })`), l'indexation de son barème, et l'impôt sur le revenu de
+  *   chaque année (`impotsParAnnee`), un `ImpotDeLAnnee` par année ;
+  * - `exoneree` : sous un impôt aussi, la part du niveau de chaque année que
+- *   l'impôt exonère, la majoration pour enfants jusqu'aux revenus de 2012
+- *   (`partsExonerees`) ; aucune les autres années ;
++ *   l'impôt exonère, la majoration pour enfants jusqu'aux revenus de 2012,
++ *   et ce que la convention fiscale de l'État où réside le retraité réserve
++ *   à cet État (`partsExonerees`, `CONVENTIONS_FISCALES_DES_PENSIONS`) ;
++ *   aucune les autres années ;
+  * - `revenus_apres_impot` et `dernier_revenu_apres_impot` : les revenus nets
+  *   que l'impôt laisse, et le dernier revenu net d'une année entière d'impôt
+  *   (`dernierRevenuApresImpot`) ; `null` quand un statut n'a pas de fiche de
+@@ -1410,10 +1414,12 @@ export function partsExonerees(simulateur, comparaison) {
+   }
+   const bascule = simulateur.parametres.annee_bascule;
+   const parts = { actuel: actuelle };
++  const gardees = new Set();
+   for (const scenario of SCENARIOS.slice(1)) {
+     parts[scenario] = new Map();
+     if (!(simulateur.calculs[scenario].prospectif
+       && comparaison.carriereDe(scenario).anneeLiquidation <= bascule)) continue;
++    gardees.add(scenario);
+     for (const [annee, part] of actuelle) {
+       if (annee <= bascule) parts[scenario].set(annee, part);
+     }
+@@ -1423,9 +1429,104 @@ export function partsExonerees(simulateur, comparaison) {
+       }
+     }
+   }
++  const convention = CONVENTIONS_FISCALES_DES_PENSIONS[carriere.residence ?? ""];
++  if (convention === undefined) return parts;
++  // Ce que la convention réserve à l'État de résidence s'ajoute à ce que
++  // l'impôt exonère déjà : la part qui reste imposable en France, `1 - part`,
++  // perd la part que la convention lui retire.
++  const publique = partPubliqueDuDepart(simulateur, resultat);
++  for (const scenario of SCENARIOS) {
++    const garde = scenario === "actuel" || gardees.has(scenario);
++    const retiree = partRetireeParLaConvention(convention, garde ? publique : 0.0);
++    if (retiree <= 0.0) continue;
++    for (const annee of anneesDesPensions(comparaison)) {
++      if (annee < convention.depuis) continue;
++      const part = parts[scenario].get(annee) ?? 0.0;
++      parts[scenario].set(annee, 1.0 - (1.0 - part) * (1.0 - retiree));
++    }
++  }
+   return parts;
+ }
+ 
++/**
++ * Qui, de la France ou de l'État où réside le retraité, impose sa pension
++ * française, selon la convention fiscale de cet État : `privees` pour les
++ * pensions servies « au titre d'un emploi antérieur » — le régime général,
++ * les complémentaires, les régimes des indépendants et les régimes spéciaux
++ * —, `publiques` pour celles qu'un État ou ses personnes morales de droit
++ * public paient au titre de services rendus, les pensions des fonctionnaires.
++ * `"residence"` : seul l'État de résidence les impose ; `"france"` : la
++ * France les impose encore. `depuis` est la première année de revenus que la
++ * convention lue régit entière ; avant elle, le modèle impose comme en
++ * France. Le modèle ne connaissant pas la nationalité, le retraité est tenu
++ * pour Français : la pension publique d'un ressortissant de l'autre État,
++ * que la plupart des conventions lui réservent, reste imposée en France.
++ * Textes lus le 21 novembre 2026 sur impots.gouv.fr, « Conventions
++ * internationales », versions consolidées par la convention multilatérale.
++ * Un État absent de la table, ou l'Italie, dont la convention laisse à la
++ * France les pensions « payées en application de la législation sur la
++ * sécurité sociale » (article 18, 2), garde l'impôt français. Que
++ * l'Agirc-Arrco en soit, et la France l'impose encore, est un point de
++ * doctrine à vérifier dans le BOFiP (série BOI-INT-CVB-ITA).
++ */
++export const CONVENTIONS_FISCALES_DES_PENSIONS = Object.freeze({
++  // Convention du 10 mars 1964, en vigueur le 17 juin 1965 : articles 12 et 10.
++  BE: Object.freeze({ depuis: 1966, privees: "residence", publiques: "france" }),
++  // Convention du 17 octobre 1999, en vigueur le 1er décembre 2002 : articles 18 et 19.
++  DZ: Object.freeze({ depuis: 2003, privees: "residence", publiques: "france" }),
++  // Convention du 10 octobre 1995, en vigueur le 1er juillet 1997, appliquée
++  // aux revenus de l'année suivante : articles 18 et 19, 2.
++  ES: Object.freeze({ depuis: 1998, privees: "residence", publiques: "france" }),
++  // Convention du 29 mai 1970, en vigueur le 1er décembre 1971 : article 17,
++  // toutes les pensions ; l'article 18 bis en exclut les pensions publiques.
++  MA: Object.freeze({ depuis: 1972, privees: "residence", publiques: "residence" }),
++  // Convention du 14 janvier 1971, en vigueur le 18 novembre 1972, appliquée
++  // aux revenus de l'année suivante : articles 19 et 20, 2.
++  PT: Object.freeze({ depuis: 1973, privees: "residence", publiques: "france" }),
++  // Convention du 28 mai 1973, en vigueur le 1er avril 1975 : article 25. La
++  // pension publique relève de l'article 26, qui la renvoie à l'article 22,
++  // celui des salaires : imposable où les services ont été rendus, en France.
++  TN: Object.freeze({ depuis: 1976, privees: "residence", publiques: "france" }),
++});
++
++/**
++ * Les régimes hors de la famille `fonction_publique` qui servent pourtant une
++ * pension publique : le RAFP, que sert l'Établissement de retraite
++ * additionnelle de la fonction publique, établissement public, au titre de
++ * services rendus à l'État.
++ */
++const REGIMES_PUBLICS = Object.freeze(new Set(["rafp"]));
++
++/**
++ * La part de la répartition du scénario 1 au départ (`auDepart`) que servent
++ * les régimes des fonctionnaires — la famille `fonction_publique` du
++ * catalogue, et `REGIMES_PUBLICS` —, majoration pour enfants mise à part ;
++ * zéro sans pension.
++ */
++export function partPubliqueDuDepart(simulateur, resultat) {
++  let publique = 0.0;
++  let total = 0.0;
++  for (const p of resultat.pensions_par_regime) {
++    if (horsRepartition(simulateur, p.regime)) continue;
++    total += p.montant;
++    if (REGIMES_PUBLICS.has(p.regime)
++      || simulateur.catalogue.obtenir(p.regime).famille === "fonction_publique") {
++      publique += p.montant;
++    }
++  }
++  return total > 0.0 ? publique / total : 0.0;
++}
++
++/**
++ * La part de la pension que `convention` retire à l'impôt français, quand
++ * `publique` en est la part publique. La pension d'un système réformé, que
++ * sert un régime unique de sécurité sociale, est tout entière privée.
++ */
++function partRetireeParLaConvention(convention, publique) {
++  return (convention.privees === "residence" ? 1.0 - publique : 0.0)
++    + (convention.publiques === "residence" ? publique : 0.0);
++}
++
+ // -- l'impôt sur le revenu ---------------------------------------------------
+ 
+ const chroniques = new WeakMap();
+@@ -1605,7 +1706,8 @@ export function impotsParAnnee(simulateur, flux, carriere, parts, salaires,
+       foyerDeLAnnee(carriere, annee - 1, 0.0, 0.0, precedent, categoriePrecedente,
+         artisanPrecedent), annee - 1, taxes) : 0.0;
+     const foyer = impotAuxParametres(foyerDeLAnnee(carriere, annee, salaire, pension, benefice,
+-      categorie, artisan, payee), parametres);
++      categorie, artisan, payee), annee > carriere.anneeLiquidation
++      ? parametresDuResidentDe(carriere, parametres) : parametres);
+     impots.set(annee, new ImpotDeLAnnee({
+       annee, salaire, pension, foyer,
+       sur_la_pension: (foyer.impot - foyer.taxe_complementaire) * partDeLaPension(foyer),
+@@ -1615,6 +1717,35 @@ export function impotsParAnnee(simulateur, flux, carriere, parts, salaires,
+   return impots;
+ }
+ 
++/**
++ * Les revenus perçus depuis le 1er janvier 2018 par qui n'a pas son domicile
++ * fiscal en France s'imposent par « les règles du 1 et du 2 du I de l'article
++ * 197 » (CGI, art. 197 A, a ; loi n° 2018-1317, article 13, II, A) : le
++ * barème et le quotient familial, sans la réduction de 20 % du 3, des revenus
++ * de 2017 à 2019, ni la décote du 4. La retenue à la source
++ * de l'article 182 A « s'impute sur le montant de l'impôt sur le revenu établi
++ * dans les conditions prévues à l'article 197 A » (V) : elle avance l'impôt
++ * sans le changer. Le taux minimum de 197 A n'est pas appliqué : le modèle
++ * tient que le retraité opte pour le taux moyen de ses revenus mondiaux, sa
++ * pension française seule.
++ */
++export const PREMIERE_ANNEE_DE_L_ARTICLE_197_A_LU = 2018;
++
++/**
++ * Les paramètres de l'impôt de l'année que `carriere` déclare résidente hors
++ * de France : ceux de l'année, sans la réduction sous condition de revenus
++ * ni la décote, depuis
++ * `PREMIERE_ANNEE_DE_L_ARTICLE_197_A_LU` ; ceux de l'année sinon.
++ */
++function parametresDuResidentDe(carriere, parametres) {
++  if (!carriere.residence || parametres.annee < PREMIERE_ANNEE_DE_L_ARTICLE_197_A_LU) {
++    return parametres;
++  }
++  return new ParametresImpot({ ...parametres, series: {
++    ...parametres.series, decote: {}, reduction_sous_condition_de_revenus: {},
++  } });
++}
++
+ /**
+  * `flux` sous l'impôt sur le revenu : l'impôt de chaque année
+  * (`impotsParAnnee`), les revenus nets qu'il laisse et le dernier revenu net
+@@ -1747,9 +1878,10 @@ function pensionApresImpotDe(simulateur, comparaison, scenario, flux, convention
+   const parametres = baremesDeLImpot(simulateur, flux.indexation_impot,
+     Math.max(...flux.niveaux.keys())).get(annee);
+   const imposable = brute * (1.0 - (flux.exoneree.get(annee) ?? 0.0)) * parts.get(annee);
++  const carriere = comparaison.carriereDe(scenario);
+   const impot = parametres === undefined ? 0.0 : impotAuxParametres(
+-    foyerDeLAnnee(comparaison.carriereDe(scenario), annee, 0.0, imposable),
+-    parametres).impot;
++    foyerDeLAnnee(carriere, annee, 0.0, imposable),
++    parametresDuResidentDe(carriere, parametres)).impot;
+   return brute * convention.retenu(annee) - impot;
+ }
+ 
+diff --git a/tests/cliquets_du_droit_date/constantes.yaml b/tests/cliquets_du_droit_date/constantes.yaml
+index e2c7ab1..fa50dbf 100644
+--- a/tests/cliquets_du_droit_date/constantes.yaml
++++ b/tests/cliquets_du_droit_date/constantes.yaml
+@@ -27,6 +27,8 @@ constantes:
+   "moteur/js/carriere.js : COTISATIONS_AU_1ER_JANVIER_DEPUIS": {classe: droit, fiches: []}
+   "moteur/js/carriere.js : COTISATIONS_AU_PRORATA_DU_DECES_DEPUIS": {classe: droit, fiches: [taux_plein_et_proratisation]}
+   "moteur/js/config.js : PARAMETRES_DEFAUT": {classe: hors, raison: reglage}
++  "moteur/js/cycle-de-vie.js : CONVENTIONS_FISCALES_DES_PENSIONS": {classe: hors, raison: impot}
++  "moteur/js/cycle-de-vie.js : PREMIERE_ANNEE_DE_L_ARTICLE_197_A_LU": {classe: hors, raison: impot}
+   "moteur/js/cycle-de-vie.js : PREMIERE_ANNEE_MAJORATION_IMPOSABLE": {classe: hors, raison: impot}
+   "moteur/js/droit/acquerir.js : 1994": {classe: droit, fiches: [], lignes: 1}
+   "moteur/js/droit/acquerir.js : 2004": {classe: droit, fiches: [], lignes: 1}
+diff --git a/tests/js/impot-non-resident.test.js b/tests/js/impot-non-resident.test.js
+new file mode 100644
+index 0000000..95a3a99
+--- /dev/null
++++ b/tests/js/impot-non-resident.test.js
+@@ -0,0 +1,166 @@
++/**
++ * L'impôt sur le revenu du retraité qui réside hors de France : la convention
++ * fiscale de son État de résidence décide si la France impose sa pension.
++ *
++ * Les textes, lus le 21 novembre 2026 sur impots.gouv.fr (« Conventions
++ * internationales ») :
++ *
++ * - Maroc, convention du 29 mai 1970, en vigueur le 1er décembre 1971,
++ *   article 17 : « Les pensions et les rentes viagères ne sont imposables que
++ *   dans l'Etat contractant où le bénéficiaire a son domicile fiscal. »
++ *   L'article 18 bis, qui réserve les rémunérations publiques à l'État qui
++ *   les paie, en exclut les pensions : celles des fonctionnaires aussi sont
++ *   imposées au Maroc.
++ * - Algérie, convention du 17 octobre 1999, en vigueur le 1er décembre 2002,
++ *   article 18 : « les pensions et autres rémunérations similaires, payées à
++ *   un résident d'un Etat contractant au titre d'un emploi antérieur, ne sont
++ *   imposables que dans cet Etat » ; article 19, 1 : les pensions payées par
++ *   un État ou ses personnes morales de droit public « ne sont imposables que
++ *   dans cet Etat », sauf au résident de l'autre État qui en a la seule
++ *   nationalité. Les sommes payées depuis l'entrée en vigueur relèvent de la
++ *   convention : 2003 est sa première année entière.
++ *
++ * Les valeurs attendues viennent de là : rien d'imposé en France sur une
++ * pension privée, ni au Maroc sur une pension publique ; la pension de
++ * fonctionnaire d'un Français résidant en Algérie reste imposée comme avant ;
++ * avant la convention lue, rien ne change.
++ *
++ *     node --test tests/js/impot-non-resident.test.js
++ */
++
++import assert from "node:assert/strict";
++import { readFileSync } from "node:fs";
++import { test } from "node:test";
++import { fileURLToPath } from "node:url";
++import { dirname, join } from "node:path";
++
++import { Contexte } from "../../moteur/js/contexte.js";
++import {
++  fluxDesSystemes, partPubliqueDuDepart, partsImposablesParAnnee,
++} from "../../moteur/js/cycle-de-vie.js";
++import { Saisie } from "../../moteur/js/saisie.js";
++
++const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
++const paquet = JSON.parse(readFileSync(join(RACINE, "moteur/donnees.json"), "utf8"));
++const contexte = new Contexte(paquet);
++
++const BASE = {
++  age_reference: "fixe_apres_bascule", bascule: "2026", conversion_acquis: "reference",
++  emploi: "cor_2026", enfants: "0", euros: "2026", indexation: "triple_lock_inverse",
++  interruptions: "", primes: "0", profil: "ascendant", projection: "cor_reference",
++  sexe: "H", stock: "prix", table: "unisexe", salaire: "1",
++};
++
++/** La comparaison, le simulateur et les flux après impôt d'une requête. */
++function simuler(requete) {
++  const saisie = Saisie.depuisRequete({ ...BASE, ...requete }, false, paquet.presomptions);
++  const simulateur = contexte.simulateur(saisie.parametres(contexte.base));
++  const comparaison = contexte.simuler(saisie);
++  const systemes = fluxDesSystemes(simulateur, comparaison, { impot: "prix" });
++  return { simulateur, comparaison, systemes };
++}
++
++/** La pension que le foyer déclare l'année `annee`, sans exonération. */
++function entiere(flux, parts, annee) {
++  return flux.niveaux.get(annee) * flux.servi(annee) * parts.get(annee);
++}
++
++const proche = (obtenu, attendu, quoi) => assert.ok(
++  Math.abs(obtenu - attendu) <= 1e-6 * Math.max(1.0, Math.abs(attendu)),
++  `${quoi} : ${obtenu}, attendu ${attendu}`);
++
++test("au Maroc, aucune pension française n'est imposée en France", () => {
++  for (const statut of ["salarie_prive_non_cadre", "fonctionnaire_etat"]) {
++    const { systemes } = simuler({
++      statut, naissance: "1955-03-15", debut: "1977-01", liquidation: "2020-04",
++      residence: "MA",
++    });
++    for (const [scenario, flux] of Object.entries(systemes)) {
++      for (const annee of [2020, 2021, 2026, 2040]) {
++        assert.equal(flux.impots.get(annee).pension, 0.0, `${statut}, ${scenario}, ${annee}`);
++      }
++    }
++  }
++});
++
++test("en Algérie, la pension privée cesse d'être imposée en France en 2003", () => {
++  const { simulateur, comparaison, systemes } = simuler({
++    statut: "salarie_prive_non_cadre", naissance: "1938-03-15", debut: "1960-01",
++    liquidation: "1998-04", residence: "DZ",
++  });
++  const parts = partsImposablesParAnnee(simulateur, comparaison);
++  const flux = systemes.actuel;
++  for (const annee of [1999, 2002]) {
++    proche(flux.impots.get(annee).pension, entiere(flux, parts, annee), `${annee}`);
++  }
++  for (const annee of [2003, 2010, 2026]) {
++    assert.equal(flux.impots.get(annee).pension, 0.0, `${annee}`);
++  }
++});
++
++test("en Algérie, la pension de fonctionnaire d'un Français reste imposée en France", () => {
++  const { simulateur, comparaison, systemes } = simuler({
++    statut: "fonctionnaire_etat", naissance: "1955-03-15", debut: "1977-01",
++    liquidation: "2020-04", residence: "DZ",
++  });
++  const parts = partsImposablesParAnnee(simulateur, comparaison);
++  const flux = systemes.actuel;
++  for (const annee of [2020, 2026, 2040]) {
++    proche(flux.impots.get(annee).pension, entiere(flux, parts, annee), `${annee}`);
++  }
++});
++
++/**
++ * Le RAFP est une pension publique : l'Établissement de retraite additionnelle
++ * de la fonction publique, établissement public, la sert au titre de services
++ * rendus à l'État (convention algérienne, article 19, 1, a : les pensions
++ * payées « par une de leurs personnes morales de droit public »). Quand le
++ * modèle le garde dans la répartition, sa part est publique ; isolé, il n'y
++ * entre pas.
++ */
++test("le RAFP compte dans la part publique de la pension", () => {
++  const resultat = { pensions_par_regime: [
++    { regime: "fonction_publique_etat", montant: 900.0 },
++    { regime: "rafp", montant: 100.0 },
++    { regime: "regime_general", montant: 1000.0 },
++  ] };
++  const catalogue = contexte.simulateur().catalogue;
++  const avec = { catalogue, parametres: { isoler_capitalisation: false } };
++  const isole = { catalogue, parametres: { isoler_capitalisation: true } };
++  proche(partPubliqueDuDepart(avec, resultat), 1000.0 / 2000.0, "RAFP dans la répartition");
++  proche(partPubliqueDuDepart(isole, resultat), 900.0 / 1900.0, "RAFP isolé");
++});
++
++/**
++ * L'article 197 A du code général des impôts, rédaction applicable aux
++ * revenus perçus depuis le 1er janvier 2018 (loi n° 2018-1317, article 13, II,
++ * A) : « Les règles du 1 et du 2 du I de l'article 197 sont applicables pour le
++ * calcul de l'impôt sur le revenu dû par les personnes qui, n'ayant pas leur
++ * domicile fiscal en France [...] perçoivent des revenus de source française »
++ * — ni la réduction de 20 % du 3, des revenus de 2017 à 2019, ni la décote du
++ * 4 ne le sont : l'impôt avant crédits est l'impôt brut. La pension d'un fonctionnaire résidant
++ * au Portugal, que la France impose, perd la décote dès l'année qui suit son
++ * départ ; la même, en France, la garde. La retenue à la source de l'article
++ * 182 A « s'impute sur le montant de l'impôt sur le revenu établi dans les
++ * conditions prévues à l'article 197 A » (V) : elle ne change pas l'impôt de
++ * l'année.
++ */
++test("le non-résident que la France impose n'a pas de décote depuis les revenus de 2018", () => {
++  const requete = { statut: "fonctionnaire_etat", naissance: "1955-03-15", debut: "1977-01",
++    liquidation: "2016-04", salaire: "0.8" };
++  const ici = simuler(requete).systemes.actuel;
++  const portugal = simuler({ ...requete, residence: "PT" }).systemes.actuel;
++  // 2018 est l'année blanche : le crédit de modernisation du recouvrement en
++  // efface l'impôt, d'où 2019.
++  for (const annee of [2019, 2026]) {
++    const resident = ici.impots.get(annee).foyer;
++    const nonResident = portugal.impots.get(annee).foyer;
++    proche(portugal.impots.get(annee).pension, ici.impots.get(annee).pension, `${annee}`);
++    assert.ok(resident.decote > 0.0, `${annee} : la décote du résident`);
++    assert.equal(nonResident.decote, 0.0, `${annee}`);
++    assert.ok(resident.impot_avant_credits < resident.impot_brut, `${annee} : le résident`);
++    proche(nonResident.impot_brut, resident.impot_brut, `${annee}`);
++    proche(nonResident.impot_avant_credits, nonResident.impot_brut, `${annee}`);
++  }
++  assert.deepStrictEqual(portugal.impots.get(2017).foyer, ici.impots.get(2017).foyer);
++});

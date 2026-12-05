@@ -1,0 +1,273 @@
+diff --git a/CLAUDE.md b/CLAUDE.md
+index 2d9e98e..4debcf9 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -34,12 +34,12 @@ commit qui touche une garde — les workflows de GitHub, les hooks, leurs
+ réglages, `pousser.sh`, `publier_fabrique.sh`, `publier_inscription.sh` — sans
+ ligne `Garde-modifiée: <raison>`, qu'une session n'écrit qu'avec l'accord du
+ propriétaire, demandé avant (action 163). En avance sur `main`, il pousse
+-tout ce qui est commité, même si d'autres modifications attendent :
+-ne commiter qu'une fois ses tests passés, puisque le hook publie à chaque fin
+-de tour. À la main, la recette reste
+-`git fetch origin`, `git merge --ff-only origin/main`,
+-`git push origin HEAD:main` ; si l'avance rapide est refusée, la session a
+-divergé, et il faut comprendre pourquoi avant d'insister.
++tout ce qui est commité, à chaque fin de tour : ne commiter qu'au vert. Qui
++attend son tour retient d'abord (`pousser.sh --retenir "<raison>"`), commite,
++puis publie par `--lever` ; une retenue meurt avec le conteneur : finir sans
++lever, c'est déposer son patch dans les fichiers du projet. À la main, hors
++retenue : `git fetch origin`, `git merge --ff-only origin/main`, `git push
++origin HEAD:main` ; avance rapide refusée : comprendre la divergence d'abord.
+ 
+ - **Ne jamais faire `git checkout main`, ni se fier au `main` local** : il
+   date du clone. Ne comptent que `origin/main` et `HEAD`.
+diff --git a/docs/feuille_de_route/135/2026-11-21-retenue.md b/docs/feuille_de_route/135/2026-11-21-retenue.md
+new file mode 100644
+index 0000000..28bf9e1
+--- /dev/null
++++ b/docs/feuille_de_route/135/2026-11-21-retenue.md
+@@ -0,0 +1,39 @@
++# La retenue : enregistrer sans publier
++
++**Le 21 novembre 2026, la demande.** Le hook `Stop` publie sur `main`, à
++chaque fin de tour, tout ce qui est commité, sur quelque branche que ce soit :
++`pousser.sh` envoie `HEAD`. Un chantier qui attendait son tour (relecture,
++fichiers communs tenus par un autre) ne pouvait donc rien commiter : il
++gardait son travail non commité, ou le déposait en patch dans les fichiers du
++projet, qu'une autre session réappliquait plus tard sur un `main` qui avait
++bougé. Une branche par chantier était exclue : le propriétaire veut ne suivre
++que `main`, et une session ne peut pas supprimer une branche sur GitHub (403),
++ce qui avait laissé dix branches `claude/*` en septembre. Le propriétaire a
++choisi la retenue locale, une garde modifiée avec son accord.
++
++**Ce qui change.** `bash scripts/pousser.sh --retenir "<raison>"` écrit la
++raison dans `.git/retenue`, que git ne suit ni n'envoie ; tant que le fichier
++est là, le script nu, celui du hook, ne fait rien qu'écrire une ligne
++(« retenu : <raison> — N commit(s) en attente »). `--lever` publie avec toutes
++les vérifications et n'ôte la retenue qu'après l'envoi : refusé, le travail
++reste retenu, et le tour suivant ne publie pas en douce. Aucune référence ne
++se crée sur GitHub. La retenue loge dans le dossier commun de git : un agent
++isolé dans un worktree la voit aussi. La consigne de `CLAUDE.md` dit de
++retenir avant de commiter : commiter d'abord laisserait une fin de tour, ou une
++erreur d'API (`StopFailure`), publier entre les deux.
++
++**Les tests** (`tests/test_pousser.py`, vus rouges puis verts) : un travail
++retenu ne part pas à la fin du tour, ni sur `main` ni sur une autre
++référence ; lever publie ; lever refusé garde la retenue ; `--retenir` veut sa
++raison, une option inconnue est refusée ; une tête détachée se retient aussi ;
++un worktree voit la retenue ; lever sans rien à publier ôte la retenue. La
++relecture sous Fable a trouvé le worktree, l'ordre de la consigne et des tests
++trop lâches, tous repris.
++
++**Ce qui reste.** Une retenue ne survit pas au conteneur : avant de finir sans
++avoir levé, la session dépose aussi son patch dans les fichiers du projet.
++Une copie de secours hors des branches (`refs/attente/…`) reste possible si
++une perte se produit vraiment ; elle demanderait de vérifier d'abord qu'une
++session peut effacer une telle référence. Retenu, le script ne rattrape plus
++`main` : une retenue longue de plus de vingt commits buterait, au lever, sur
++le refus de la divergence ; mieux vaut lever souvent.
+diff --git a/scripts/pousser.sh b/scripts/pousser.sh
+index 632ef95..cf9045d 100755
+--- a/scripts/pousser.sh
++++ b/scripts/pousser.sh
+@@ -13,6 +13,8 @@
+ #
+ # Usage : bash scripts/pousser.sh   — silencieux s'il n'y a rien à publier,
+ # une ligne s'il a poussé, un message sur stderr et un code non nul s'il bloque.
++#         bash scripts/pousser.sh --retenir "<raison>"   — ne plus rien publier ;
++#         bash scripts/pousser.sh --lever                — publier, et ôter la retenue.
+ 
+ set -uo pipefail
+ 
+@@ -21,6 +23,48 @@ racine=$(git rev-parse --show-toplevel 2>/dev/null) || {
+     echo "pousser: pas dans un dépôt git" >&2; exit 1; }
+ cd "$racine" || exit 1
+ 
++# La retenue (21 novembre 2026) : enregistrer sans publier. Le hook `Stop`
++# publie à chaque fin de tour tout ce qui est commité, sur quelque branche que
++# ce soit ; un chantier qui attend son tour n'avait donc que le non-commité ou
++# le patch hors du dépôt. `--retenir "<raison>"` pose un fichier dans le
++# dossier interne de git — jamais commité, jamais envoyé, aucune branche sur
++# GitHub — et tant qu'il est là, le script ne publie rien et le dit en une
++# ligne. `--lever` publie, avec toutes les vérifications qui suivent, et
++# n'ôte la retenue qu'une fois l'envoi fait : refusé, le travail reste retenu,
++# et le tour suivant ne le publie pas en douce. Le geste reste explicite.
++# Dans le dossier COMMUN de git : un worktree, où un agent isolé part du même
++# `HEAD`, voit la retenue du dépôt, et ne publie pas ce qu'elle garde.
++retenue="$(git rev-parse --path-format=absolute --git-common-dir)/retenue"
++mode=""
++case "${1:-}" in
++    "") ;;
++    --retenir)
++        raison="${2:-}"
++        if [ -z "${raison//[[:space:]]/}" ]; then
++            echo "pousser: --retenir veut sa raison : bash scripts/pousser.sh --retenir \"<raison>\"" >&2
++            exit 2
++        fi
++        printf '%s\n' "$raison" > "$retenue"
++        echo "retenu : $raison — rien ne part sur main avant bash scripts/pousser.sh --lever"
++        exit 0
++        ;;
++    --lever)
++        if [ $# -gt 1 ]; then
++            echo "pousser: --lever ne prend rien après lui" >&2
++            exit 2
++        fi
++        mode=lever ;;
++    *)
++        echo "pousser: option inconnue « $1 » (seules --retenir \"<raison>\" et --lever existent)" >&2
++        exit 2
++        ;;
++esac
++if [ -f "$retenue" ] && [ "$mode" != lever ]; then
++    en_attente=$(git rev-list --count origin/main..HEAD 2>/dev/null || echo "?")
++    echo "retenu : $(head -n 1 "$retenue") — $en_attente commit(s) en attente, publiés par bash scripts/pousser.sh --lever"
++    exit 0
++fi
++
+ # Une tête détachée publie comme une autre : c'est `HEAD` qui part sur main,
+ # pas une branche. Une session créée par une autre session part ainsi, et le
+ # refus d'avant lui laissait son travail sur les bras. Il n'y a seulement
+@@ -383,6 +427,8 @@ if [ "$avance" -gt 0 ]; then
+     avec_reprises git push --quiet origin HEAD:main || {
+         echo "pousser: push vers main impossible après 5 essais" >&2; exit 1; }
+ fi
++# Levée, la retenue ne tombe qu'ici : tout ce qui pouvait refuser a passé.
++[ "$mode" = lever ] && rm -f "$retenue"
+ 
+ # Faire suivre la référence de la branche de session, pour que le compteur de
+ # commits non poussés lise zéro. Jamais de création. `ls-remote` distingue les
+diff --git a/tests/test_pousser.py b/tests/test_pousser.py
+index 8cf0569..86d05c2 100644
+--- a/tests/test_pousser.py
++++ b/tests/test_pousser.py
+@@ -31,9 +31,9 @@ def git(depot: Path, *arguments: str) -> str:
+     return acheve.stdout.strip()
+ 
+ 
+-def pousser(depot: Path) -> subprocess.CompletedProcess:
++def pousser(depot: Path, *options: str) -> subprocess.CompletedProcess:
+     return subprocess.run(
+-        ["bash", str(SCRIPT)], cwd=depot, capture_output=True, text=True,
++        ["bash", str(SCRIPT), *options], cwd=depot, capture_output=True, text=True,
+         encoding="utf-8",
+     )
+ 
+@@ -482,6 +482,117 @@ def test_une_tete_detachee_refuse_une_adresse_nominative(atelier):
+     assert tete_distante(distant, "main") == avant, "rien poussé"
+ 
+ 
++# -- la retenue : enregistrer sans publier ------------------------------------
++
++
++def references_distantes(distant: Path) -> str:
++    return git(distant, "for-each-ref", "--format=%(refname) %(objectname)")
++
++
++def test_un_travail_retenu_ne_part_pas_a_la_fin_du_tour(atelier):
++    """Le cas dangereux : un chantier qui attend son tour commite et retient ;
++    le hook `Stop` relance le script nu à chaque fin de tour, et rien ne doit
++    partir, ni sur `main` ni sur aucune référence de GitHub. Le travail reste
++    dans le dépôt local, la retenue hors de tout commit."""
++    distant, session = atelier
++    avant = tete_distante(distant, "main")
++    refs = references_distantes(distant)
++    tete = commiter(session, "travail.txt")
++
++    retenir = pousser(session, "--retenir", "attend la relecture")
++    assert retenir.returncode == 0, retenir.stderr
++    for _ in range(2):
++        tour = pousser(session)
++        assert tour.returncode == 0, tour.stderr
++        assert "retenu" in tour.stdout and "attend la relecture" in tour.stdout
++        assert "1 commit" in tour.stdout
++    assert tete_distante(distant, "main") == avant, "rien publié"
++    assert references_distantes(distant) == refs, "aucune branche ni référence créée"
++    assert git(session, "rev-parse", "HEAD") == tete, "le travail est toujours là"
++    assert git(session, "status", "--porcelain") == "", "la retenue n'est pas un fichier suivi"
++
++
++def test_lever_la_retenue_publie_sur_main(atelier):
++    distant, session = atelier
++    tete = commiter(session, "travail.txt")
++    assert pousser(session, "--retenir", "attend son tour").returncode == 0
++
++    lever = pousser(session, "--lever")
++    assert lever.returncode == 0, lever.stderr
++    assert "main ←" in lever.stdout
++    assert tete_distante(distant, "main") == tete
++    assert pousser(session).stdout.strip() == "", "la retenue est levée pour de bon"
++
++
++def test_lever_garde_les_refus_et_la_retenue(atelier):
++    """Lever passe par toutes les vérifications ; refusé, rien ne part, et la
++    retenue tient : le tour suivant ne publie pas en douce la version réparée."""
++    distant, session = atelier
++    avant = tete_distante(distant, "main")
++    git(session, "config", "user.email", "prenom.nom@exemple.fr")
++    commiter(session, "travail.txt")
++    assert pousser(session, "--retenir", "attend son tour").returncode == 0
++
++    lever = pousser(session, "--lever")
++    assert lever.returncode != 0
++    assert "adresse nominative" in lever.stderr
++    assert tete_distante(distant, "main") == avant
++    git(session, "config", "user.email", "noreply@anthropic.com")
++    git(session, "commit", "--quiet", "--amend", "--no-edit", "--reset-author")
++    assert "retenu" in pousser(session).stdout
++    assert tete_distante(distant, "main") == avant, "toujours retenu"
++
++
++def test_une_retenue_dit_sa_raison(atelier):
++    """Une option mal écrite ne publie rien et ne retient rien : elle refuse."""
++    distant, session = atelier
++    avant = tete_distante(distant, "main")
++    commiter(session, "travail.txt")
++    for options in (["--retenir"], ["--retenir", "  "], ["--inconnue"],
++                    ["--lever", "--retenir", "x"]):
++        acheve = pousser(session, *options)
++        assert acheve.returncode != 0, options
++        assert tete_distante(distant, "main") == avant, options
++    assert "raison" in pousser(session, "--retenir").stderr
++    assert not (session / ".git" / "retenue").exists()
++
++
++def test_un_worktree_voit_la_retenue_du_depot(atelier, tmp_path):
++    """Un agent isolé dans un worktree part du `HEAD` retenu : la retenue vaut
++    pour tout le dépôt, pas pour le seul répertoire où elle a été posée."""
++    distant, session = atelier
++    avant = tete_distante(distant, "main")
++    commiter(session, "travail.txt")
++    assert pousser(session, "--retenir", "attend son tour").returncode == 0
++    arbre = tmp_path / "arbre"
++    git(session, "worktree", "add", "--quiet", "-b", "agent", str(arbre))
++
++    acheve = pousser(arbre)
++    assert acheve.returncode == 0, acheve.stderr
++    assert "retenu" in acheve.stdout
++    assert tete_distante(distant, "main") == avant
++
++
++def test_lever_sans_rien_a_publier_ote_la_retenue(atelier):
++    _, session = atelier
++    assert pousser(session, "--retenir", "rien encore").returncode == 0
++    lever = pousser(session, "--lever")
++    assert lever.returncode == 0, lever.stderr
++    assert pousser(session).stdout.strip() == ""
++
++
++def test_une_tete_detachee_se_retient_aussi(atelier):
++    distant, session = atelier
++    avant = tete_distante(distant, "main")
++    git(session, "checkout", "--quiet", "--detach")
++    commiter(session, "travail.txt")
++    assert pousser(session, "--retenir", "attend son tour").returncode == 0
++    assert "retenu" in pousser(session).stdout
++    assert tete_distante(distant, "main") == avant
++    assert pousser(session, "--lever").returncode == 0
++    assert tete_distante(distant, "main") == git(session, "rev-parse", "HEAD")
++
++
+ # -- le compteur de commits « non poussés » -----------------------------------
+ 
+ 

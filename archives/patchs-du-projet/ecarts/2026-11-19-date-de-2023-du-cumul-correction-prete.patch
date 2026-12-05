@@ -1,0 +1,615 @@
+diff --git a/data/reference/legislation/journal_de_veille/2026-11-19-action-191-date-de-2023-du-cumul-la-correction.yaml b/data/reference/legislation/journal_de_veille/2026-11-19-action-191-date-de-2023-du-cumul-la-correction.yaml
+new file mode 100644
+index 0000000..42fed35
+--- /dev/null
++++ b/data/reference/legislation/journal_de_veille/2026-11-19-action-191-date-de-2023-du-cumul-la-correction.yaml
+@@ -0,0 +1,23 @@
++date: "2026-11-19"
++session: "action 191 : la date de 2023 du cumul emploi-retraite, la correction préparée après la relecture indépendante"
++consulte: >-
++  Rien de neuf : le XII de l'article 26 de la loi n° 2023-270
++  (JORFARTI000047445113) et le VIII de l'article 19 de la loi n° 2014-40
++  (JORFARTI000028493657), lus dans l'index JORF par l'étape 2 du cumul puis,
++  à part, par la session de relecture (entrées
++  2026-11-19-action-191-etape-2-du-cumul.yaml et
++  2026-11-19-action-191-relecture-de-la-date-de-2023-du-cumul.yaml).
++trouve: >-
++  Pour une première pension de base d'avant le 1er janvier 2015, l'activité
++  de janvier à août 2023 ouvre encore des droits ordinaires dans le régime
++  qui n'a rien liquidé : l'article 26 n'entre en vigueur que le
++  1er septembre 2023, et son XII, 3°, ne remonte au 1er janvier que pour les
++  droits à une nouvelle pension du cumul intégral. La fiche
++  droits_apres_la_premiere_pension prend la version transition_2023, que le
++  moteur lit. Aucun témoin existant ne bouge. Détail :
++  docs/feuille_de_route/191/2026-11-19-date-de-2023-du-cumul-la-correction.md.
++reste: >-
++  Aucun exemple officiel de ces huit mois. Après août 2023, l'exposé « Fin
++  d'acquisition de droits à retraite » de la Cnav garde la borne de 2015 sans
++  date de fin, contre la lettre de L. 161-22-1 : une circulaire sur le cumul
++  de 2023, absente de la base de la Cnav, le trancherait.
+diff --git a/data/reference/regles/droits_apres_la_premiere_pension.yaml b/data/reference/regles/droits_apres_la_premiere_pension.yaml
+index d9bd161..bec19e9 100644
+--- a/data/reference/regles/droits_apres_la_premiere_pension.yaml
++++ b/data/reference/regles/droits_apres_la_premiere_pension.yaml
+@@ -3,9 +3,10 @@ id: droits_apres_la_premiere_pension
+ intitule: >-
+   Après une première pension de base, l'activité n'ouvre plus aucun droit à retraite,
+   de base ni complémentaire : pour qui prend sa première pension depuis le 1er janvier
+-  2015 (L. 161-22-1 A), puis pour tous sur les périodes accomplies depuis le 1er
+-  janvier 2023 (L. 161-22-1). Échappent à la règle la retraite progressive, la pension
+-  militaire et, depuis 2023, le cumul intégral, qui ouvre une seconde pension ; pour
++  2015 (L. 161-22-1 A), puis pour tous depuis le 1er septembre 2023 (L. 161-22-1).
++  Échappent à la règle la retraite progressive, la pension militaire et, pour les
++  droits constitués depuis le 1er janvier 2023, le cumul intégral, qui ouvre une
++  seconde pension ; pour
+   les premières pensions prises depuis 2027, le cumul entier, à partir de l'âge du
+   taux plein automatique, et les exceptions de L. 161-22-1-2.
+ domaine: cumul
+@@ -39,8 +40,8 @@ versions:
+     droits après une première pension : chaque régime garde ses règles, et une pension
+     prise dans un régime n'empêche pas d'en acquérir dans un autre. Le VIII de
+     l'article 19 de cette loi ne l'applique qu'aux premières pensions prises à compter
+-    du 1er janvier 2015, et l'article L. 161-22-1 de 2023 ne vise que les périodes
+-    accomplies depuis le 1er janvier 2023
++    du 1er janvier 2015, et l'article L. 161-22-1 de 2023 n'entre en vigueur que le
++    1er septembre 2023 (les mois de janvier à août 2023 : version transition_2023)
+   fiabilite: moyenne
+   bornes:
+     liquidation.premiere_pension_de_base: [null, 2015-01-01]
+@@ -52,6 +53,45 @@ versions:
+     parametres:
+       droits_nouveaux: selon_le_regime
+   exemples: [cnav_2015_08_exemple_6_premiere_retraite_d_avant_2015]
++- id: transition_2023
++  statut: lue
++  textes:
++  - {id: JORFARTI000047445113, article: "loi n° 2023-270 du 14 avril 2023, article 26, XII",
++     publie_le: 2023-04-15}
++  - {id: JORFARTI000028493657, article: "loi n° 2014-40 du 20 janvier 2014, article 19, VIII",
++     publie_le: 2014-01-21}
++  nee_de: JORFARTI000047445113
++  exception_de: loi_2023
++  bornes:
++    liquidation.premiere_pension_de_base: [null, 2015-01-01]
++    droit_acquis: [2023-01-01, 2023-09-01]
++  contenu:
++    droit: >-
++      « Le présent article entre en vigueur le 1er septembre 2023 » (loi n° 2023-270,
++      article 26, XII) : jusqu'au 31 août 2023, seul L. 161-22-1 A éteint les droits,
++      et il n'est « applicable [qu']aux assurés dont la première pension prend effet à
++      compter du 1er janvier 2015 » (loi n° 2014-40, article 19, VIII). Pour une
++      première pension d'avant 2015, l'activité de janvier à août 2023 ouvre donc
++      encore des droits dans les régimes qui ne l'ont pas liquidée, selon leurs
++      propres règles
++    exceptions: >-
++      dans le régime qui sert déjà la pension, le cumul intégral ouvre dès ces mois
++      les droits à une seconde pension, sans borne de première pension : « La
++      liquidation des pensions [...] intervenant à compter du 1er septembre 2023 prend
++      en compte [...] les droits en vue d'une nouvelle pension de vieillesse constitués
++      à partir du 1er janvier 2023 en application du 2° de l'article L. 161-22-1 et de
++      l'article L. 161-22-1-1 » (article 26, XII, 3°)
++    parametres:
++      droits_nouveaux: selon_le_regime
++      exceptions: [cumul_integral]
++  exemples: aucun trouvé
++  exemples_cherches: >-
++    le 19 novembre 2026, par la session qui a relu la date sans avoir vu la fiche : les
++    66 circulaires de la Cnav de 2023 et 2024, dont aucune n'a le cumul emploi-retraite
++    pour objet ; les exposés « Retraite personnelle issue d'un cumul emploi retraite »
++    (28 septembre 2026) et « Fin d'acquisition de droits à retraite » (24 novembre
++    2025), sans exemple ; la fiche F13243 de service-public.gouv.fr, qui ne dit rien
++    des premières pensions d'avant 2015
+ - id: loi_2014
+   statut: lue
+   textes:
+@@ -96,7 +136,9 @@ versions:
+       « La reprise ou la poursuite d'une activité professionnelle par le bénéficiaire
+       d'une pension de vieillesse personnelle servie par un régime de retraite de base
+       légalement obligatoire n'ouvre droit à aucun avantage de vieillesse » (L. 161-22-1,
+-      premier alinéa), quelle que soit la date de la première pension
++      premier alinéa), quelle que soit la date de la première pension ; pour celle
++      d'avant 2015, à compter du 1er septembre 2023 seulement, date d'entrée en
++      vigueur de l'article (XII ; version transition_2023)
+     exceptions: >-
+       la retraite progressive (1°) ; le cumul intégral des conditions de L. 161-22 et
+       de L. 84 CPCMR, la reprise chez le dernier employeur six mois au plus tôt après
+@@ -162,13 +204,12 @@ sources:
+     circulaire Cnav 2015/8 répond aux deux pour le régime général (lectures) ; les
+     autres régimes restent à lire.
+   - >-
+-    Le XII de l'article 26 de la loi n° 2023-270 fait entrer l'article en vigueur
+-    le 1er septembre 2023, et ne remonte au 1er janvier 2023 que pour « les droits en
+-    vue d'une nouvelle pension » du cumul intégral (3°). La fiche éteint dès le
+-    1er janvier 2023 les droits de l'activité de qui a pris sa première pension
+-    avant 2015 : ses mois de janvier à août 2023 relèvent-ils encore des règles
+-    d'avant ? Question relevée le 19 novembre 2026 (action 191, étape 2 du cumul),
+-    à trancher par une lecture à part ; la borne n'a pas bougé.
++    Après août 2023, la fiche suit la lettre de L. 161-22-1, qui ne reprend pas la
++    borne de 2015 ; l'exposé « Fin d'acquisition de droits à retraite » de la Cnav
++    (24 novembre 2025) garde cette borne sans date de fin. Si la caisse ouvre encore
++    des droits ordinaires à la première pension d'avant 2015 après août 2023, loi_2023
++    est trop large pour elle : seule une circulaire sur le cumul de 2023, que la base
++    de la Cnav ne porte pas, ou une instruction ministérielle le trancherait.
+   lectures:
+   - type: circulaire_cnav
+     reference: >-
+@@ -191,6 +232,16 @@ sources:
+       jamais de nouveau droit »
+     url: https://www.service-public.gouv.fr/particuliers/vosdroits/F13243
+     date: 2026-09-30
++  - type: jorf
++    reference: >-
++      loi n° 2023-270 du 14 avril 2023, article 26, XII (JORFARTI000047445113), relu
++      par une session qui n'avait vu ni la fiche ni la première lecture (note de
++      décision 0009) : l'article « entre en vigueur le 1er septembre 2023 », et son 3°
++      ne remonte au 1er janvier 2023 que pour « les droits en vue d'une nouvelle
++      pension » ; pour une première pension d'avant 2015, les mois de janvier à août
++      2023 gardent les règles d'avant (docs/feuille_de_route/191/
++      2026-11-19-relecture-de-la-date-de-2023-du-cumul.md)
++    date: 2026-11-19
+   - type: jorf
+     reference: >-
+       loi n° 2014-40 du 20 janvier 2014, article 19 (JORFARTI000028493657), lu en
+@@ -214,8 +265,9 @@ sources:
+     date: 2026-09-29
+ approximations:
+ - ecart: >-
+-    avant 2023, pour une première pension d'avant 2015, et toujours pour une pension
+-    militaire, l'activité ouvre des droits dans les régimes qui n'ont pas liquidé : le
++    avant septembre 2023, pour une première pension d'avant 2015, et toujours pour
++    une pension militaire, l'activité ouvre des droits dans les régimes qui n'ont pas
++    liquidé : le
+     modèle les liquide à la fin de l'activité, ou à l'âge d'ouverture du régime s'il
+     vient après, sur la carrière prolongée des années qui les ouvrent, dont la durée
+     tous régimes fait le taux, surcote comprise ; il tient pour définitive la pension
+@@ -275,6 +327,13 @@ historique:
+   plus loi_2014 ; lfss_2026 pour une première pension de 2027, et non plus
+   loi_2023. Seul ce nom change dans les résultats, pour ces deux cas : les droits
+   ouverts sont les mêmes.
++- >-
++  2026-11-19 — la date de 2023, relue par une session indépendante : pour une
++  première pension d'avant 2015, la règle de 2023 ne vaut qu'à compter du
++  1er septembre 2023, date d'entrée en vigueur de l'article 26 de la loi n° 2023-270,
++  et non du 1er janvier. La version transition_2023 porte ses mois de janvier à août
++  2023 : des droits ordinaires dans le régime qui n'a rien liquidé, et déjà, en cumul
++  intégral, ceux d'une seconde pension dans le régime qui sert la première (XII, 3°).
+ effet: >-
+   Toute personne qui travaille après sa première pension, dans le même régime ou dans
+   un autre : le fonctionnaire de catégorie active parti à cinquante-sept ans et passé
+diff --git a/docs/feuille_de_route/191/2026-11-19-date-de-2023-du-cumul-la-correction.md b/docs/feuille_de_route/191/2026-11-19-date-de-2023-du-cumul-la-correction.md
+new file mode 100644
+index 0000000..8275c39
+--- /dev/null
++++ b/docs/feuille_de_route/191/2026-11-19-date-de-2023-du-cumul-la-correction.md
+@@ -0,0 +1,93 @@
++# La date de 2023 du cumul : la correction, préparée le 19 novembre
++
++Pour une première pension de base d'avant le 1er janvier 2015, le dépôt
++éteignait dès le 1er janvier 2023 les droits de l'activité reprise. La loi ne
++le fait qu'au 1er septembre 2023. L'étape 2 du cumul avait relevé la question
++(`2026-11-19-etape-2-du-cumul.md`), une session qui n'avait vu ni la fiche ni
++cette lecture l'a tranchée le même jour
++(`2026-11-19-relecture-de-la-date-de-2023-du-cumul.md`). Cette note dit la
++correction, préparée à sa suite. Elle déplace des résultats : elle ne se
++publie que sur l'accord du propriétaire, que la session qui la publie
++consigne ici.
++
++## Le texte
++
++- Loi n° 2023-270 du 14 avril 2023, article 26, XII (`JORFARTI000047445113`) :
++  « Le présent article entre en vigueur le 1er septembre 2023, sous réserve
++  des dispositions suivantes ». Son 3° ne remonte au 1er janvier 2023 que
++  pour « les droits en vue d'une nouvelle pension de vieillesse constitués à
++  partir du 1er janvier 2023 en application du 2° de l'article L. 161-22-1 et
++  de l'article L. 161-22-1-1 ».
++- Loi n° 2014-40 du 20 janvier 2014, article 19, VIII
++  (`JORFARTI000028493657`) : L. 161-22-1 A, seul à éteindre les droits jusqu'au
++  31 août 2023, est « applicable aux assurés dont la première pension prend
++  effet à compter du 1er janvier 2015 ».
++
++Les deux lectures, faites à part, concordent. Aucun exemple officiel n'a été
++trouvé : la version le dit, avec ce qui a été cherché.
++
++## Ce qui change
++
++- **La fiche** `droits_apres_la_premiere_pension` prend une cinquième
++  version, `transition_2023` : première pension d'avant 2015, droit acquis du
++  1er janvier au 31 août 2023, exception de `loi_2023`. L'activité y ouvre
++  encore des droits ordinaires dans le régime qui n'a rien liquidé
++  (`droits_nouveaux: selon_le_regime`). Les bornes des quatre autres versions
++  ne bougent pas.
++- **Le cumul intégral de ces huit mois**, dans le régime qui sert déjà la
++  pension, garde ce que le dépôt faisait : les droits à une nouvelle pension,
++  que le 3° du XII ouvre dès janvier 2023 sans borne de première pension
++  (`exceptions: [cumul_integral]`). La relecture ne posait que le cas du
++  régime qui n'a rien liquidé ; reprendre `sans_regle_generale` jusqu'en août
++  aurait ôté ces droits-là, à tort.
++- **Le moteur** (`motif`, dans `moteur/js/droit/seconde.js`) lit ces deux
++  paramètres ensemble : le régime qui n'a rien liquidé ouvre ses droits ;
++  sinon, seul un cumul que la version excepte ouvre une nouvelle pension.
++- **L'année que la règle coupe** ne compte que ses mois qui ouvrent des
++  droits (`lignesQuiOuvrent`) : de 2023, huit douzièmes du revenu et deux
++  trimestres. Jusque-là la règle changeait au 1er janvier, et l'année entière
++  suivait.
++- **La page** dit la reprise chez le dernier employeur et le régime qui sert
++  déjà la pension par leur motif seul, sans quoi ces huit mois retombaient
++  sur la phrase des droits ouverts.
++
++## Ce qui bouge
++
++- Aucun des 935 témoins de simulation, aucun des 86 rendus de page : aucun ne
++  portait une première pension d'avant 2015 en activité en 2023.
++- Un témoin de plus, `cumul_premiere_pension_de_2014_en_2023` : la
++  fonctionnaire née en 1953, partie en août 2014, salariée d'août 2022 à
++  juillet 2024. Avant la correction, ses droits ordinaires s'arrêtaient à
++  décembre 2022 : 106,04 € par an au régime général et 79,89 € à
++  l'Agirc-Arrco, tous deux sous leurs seuils et versés en capital. Après, ils
++  courent jusqu'en août 2023 : 344,46 € et 204,14 € par an, servis en rente.
++  Ses nouvelles pensions du cumul intégral ne partent plus que de septembre
++  2023 : 1 000,79 € au lieu de 1 007,68 € au régime général, 168,80 € au lieu
++  de 293,06 € à l'Agirc-Arrco. En tout, 1 718 € par an au lieu de 1 487 €.
++
++## Ce qui est vérifié
++
++- `tests/js/droits-apres-la-premiere-pension.test.js` : trois essais de
++  plus, vus rouges puis verts, sur les valeurs des deux lois et un calcul
++  posé à la main ; deux essais d'avant, qui disaient la date fausse, corrigés.
++- `tests/test_emploi_retraite.py`, un essai de bout en bout ;
++  `tests/test_web.py`, un essai de la page, vu rouge.
++- `python -m pytest -m rapide` (5 684 passés), les tests de la zone,
++  `tests/test_web.py` (351), les 271 essais de `tests/js/`.
++
++## Ce qui reste, et ce qui est une convention
++
++- **Les trimestres de l'année coupée** suivent la convention du moteur pour
++  toute année incomplète, les trimestres civils entiers de ses mois : deux
++  pour huit mois. R. 351-9 les compte au salaire, quatre au plus par an : la
++  salariée de l'exemple en validerait quatre. L'écart vaut pour toute année
++  d'activité incomplète, et n'est pas de cette correction.
++- **Après août 2023**, la fiche suit la lettre de L. 161-22-1, qui ne
++  reprend pas la borne de 2015 ; l'exposé de la Cnav la garde sans date de
++  fin. La réserve de la relecture est inscrite aux sources de la fiche
++  (`a_relire`).
++
++## Ce que la préparation a coûté
++
++Deux heures environ, dans la session de l'étape 2 ; neuf fichiers écrits à
++la main, le paquet et les témoins refaits ; rien de publié.
+diff --git a/moteur/js/droit/seconde.js b/moteur/js/droit/seconde.js
+index 58f6f18..84d3df3 100644
+--- a/moteur/js/droit/seconde.js
++++ b/moteur/js/droit/seconde.js
+@@ -14,8 +14,8 @@
+  * dates qui décident (action 191, étape 2 du domaine du cumul).
+  */
+ 
+-import { DateMois } from "../calendrier.js";
+-import { forfaitMicro, revenuCotise } from "../carriere.js";
++import { DateMois, MOIS_PAR_AN, trimestresCivils } from "../calendrier.js";
++import { AnneeCarriere, forfaitMicro, revenuCotise } from "../carriere.js";
+ import { menerAuMois } from "../revalorisation.js";
+ import { assietteMinimale } from "./acquerir.js";
+ import * as lesDeparts from "./departs.js";
+@@ -193,19 +193,21 @@ export function motif(moteur, mois, premiere, integral, sixMois, militaire, nouv
+   const version = versionDesDroits(moteur, premiere, mois);
+   if (militaire) return [PENSION_MILITAIRE, version.id];
+   const { droits_nouveaux: droitsNouveaux, exceptions = [] } = version.parametres;
+-  if (droitsNouveaux === SELON_LE_REGIME) {
+-    return [nouveaux ? REGIMES_NON_LIQUIDES : REGIME_LIQUIDE, version.id];
+-  }
+-  if (droitsNouveaux !== AUCUN) {
++  if (droitsNouveaux !== SELON_LE_REGIME && droitsNouveaux !== AUCUN) {
+     throw new Error(`${FICHE_DES_DROITS} : droits nouveaux « ${droitsNouveaux} » `
+       + "inconnus du moteur");
+   }
++  // Chaque régime garde ses règles : celui qui n'a rien liquidé ouvre ses droits.
++  const selonLeRegime = droitsNouveaux === SELON_LE_REGIME;
++  if (selonLeRegime && nouveaux) return [REGIMES_NON_LIQUIDES, version.id];
++  // Sinon, seul un cumul que la version excepte ouvre une nouvelle pension.
++  const ferme = selonLeRegime ? REGIME_LIQUIDE : ETEINTS;
+   if (!CUMULS_QUI_OUVRENT.some((exception) => exceptions.includes(exception))) {
+-    return [ETEINTS, version.id];
++    return [ferme, version.id];
+   }
+   if (sixMois) return [DERNIER_EMPLOYEUR, version.id];
+   if (integral !== null && mois.rang >= integral.rang) return [NOUVELLE_PENSION, version.id];
+-  return [ETEINTS, version.id];
++  return [ferme, version.id];
+ }
+ 
+ /**
+@@ -493,6 +495,36 @@ function secondeRetraiteRci(moteur, lignes, activite, periode, dateEffet, anneeD
+ /** Ce qui ouvre des droits dans les régimes qui ne servent pas de pension. */
+ export const OUVRANTS = new Set([REGIMES_NON_LIQUIDES, PENSION_MILITAIRE]);
+ 
++/**
++ * Les lignes de l'activité que comptent les régimes qui s'ouvrent : celles des
++ * années dont des mois ouvrent des droits, chacune sur ces seuls mois. L'année
++ * que la règle coupe — 2023, pour une première pension d'avant 2015 — garde
++ * son revenu au prorata de ces mois et, comme l'année d'un départ, leurs seuls
++ * trimestres civils entiers.
++ */
++export function lignesQuiOuvrent(lignes, periodes) {
++  const ouvrants = new Map();
++  for (const periode of periodes) {
++    if (!OUVRANTS.has(periode.motif)) continue;
++    for (let r = periode.debut.rang; r < periode.fin.rang; r += 1) {
++      const { annee } = DateMois.depuisRang(r);
++      ouvrants.set(annee, (ouvrants.get(annee) ?? 0) + 1);
++    }
++  }
++  return lignes.filter((ligne) => ouvrants.has(ligne.annee)).map((ligne) => {
++    const mois = ouvrants.get(ligne.annee);
++    const travailles = Math.round(ligne.fraction_annee * MOIS_PAR_AN);
++    if (mois >= travailles) return ligne;
++    const part = mois / travailles;
++    return new AnneeCarriere({
++      ...ligne, fraction_annee: mois / MOIS_PAR_AN, revenu: ligne.revenu * part,
++      revenu_reference: ligne.revenu_reference * part,
++      revenu_avpf: ligne.revenu_avpf * part, revenu_retabli: ligne.revenu_retabli * part,
++      trimestres_valides: Math.min(ligne.trimestres_valides, trimestresCivils(mois)),
++    });
++  });
++}
++
+ /**
+  * Les pensions que les années d'activité ouvrent dans les régimes qui n'en
+  * servent pas encore, liquidées à leur date : `[date, liquidation]` pour
+@@ -501,14 +533,7 @@ export const OUVRANTS = new Set([REGIMES_NON_LIQUIDES, PENSION_MILITAIRE]);
+ export function liquiderLesRegimesNouveaux(moteur, carriere, resultat, droits, cumul,
+   contexte, journal = null) {
+   if (droits === null || droits === undefined || cumul === null) return [];
+-  const annees = new Set();
+-  for (const periode of droits.periodes) {
+-    if (!OUVRANTS.has(periode.motif)) continue;
+-    for (let r = periode.debut.rang; r < periode.fin.rang; r += 1) {
+-      annees.add(DateMois.depuisRang(r).annee);
+-    }
+-  }
+-  const lignes = carriere.lignes_apres_depart.filter((ligne) => annees.has(ligne.annee));
++  const lignes = lignesQuiOuvrent(carriere.lignes_apres_depart, droits.periodes);
+   if (lignes.length === 0) return [];
+   const etendue = carriere.avecLignes(
+     [...carriere.lignes, ...lignes].sort((a, b) => a.annee - b.annee),
+diff --git a/moteur/js/pages.js b/moteur/js/pages.js
+index bf3ff91..666acbb 100644
+--- a/moteur/js/pages.js
++++ b/moteur/js/pages.js
+@@ -5042,6 +5042,17 @@ function sansNouveauxDroits(periode) {
+     return "ouvre des droits dans les régimes qui ne vous servent pas encore de pension : "
+       + "votre pension militaire n'éteint pas vos droits";
+   }
++  // Ni la reprise chez le dernier employeur ni le régime qui sert déjà la
++  // pension ne tiennent à la version : les mois de janvier à août 2023 d'une
++  // première pension d'avant 2015 les disent comme les autres.
++  if (periode.motif === "dernier_employeur") {
++    return "n'ouvre aucun droit : reprise chez votre dernier employeur moins de six mois "
++      + "après votre pension, elle n'en ouvre jamais";
++  }
++  if (periode.motif === "regime_liquide") {
++    return "relève du régime qui vous sert déjà votre pension, définitive : elle n'y "
++      + "ouvre rien";
++  }
+   switch (`${periode.motif}/${periode.regle}`) {
+     case "eteints/loi_2014":
+       return "n'ouvre aucun droit à retraite : depuis 2015, la reprise d'activité après "
+@@ -5052,13 +5063,6 @@ function sansNouveauxDroits(periode) {
+     case "eteints/lfss_2026":
+       return "n'ouvre aucun droit à retraite : pour une première pension de 2027, seul le "
+         + "cumul entier, à l'âge du taux plein automatique, en ouvre (L. 161-22-1)";
+-    case "dernier_employeur/loi_2023":
+-    case "dernier_employeur/lfss_2026":
+-      return "n'ouvre aucun droit : reprise chez votre dernier employeur moins de six mois "
+-        + "après votre pension, elle n'en ouvre jamais";
+-    case "regime_liquide/sans_regle_generale":
+-      return "relève du régime qui vous sert déjà votre pension, définitive : elle n'y "
+-        + "ouvre rien";
+     default:
+       return "ouvre des droits dans les régimes qui ne vous servent pas encore de pension";
+   }
+diff --git a/scripts/construire_temoins.py b/scripts/construire_temoins.py
+index 6fecd2d..381b273 100644
+--- a/scripts/construire_temoins.py
++++ b/scripts/construire_temoins.py
+@@ -938,6 +938,14 @@ def _cas() -> list[dict]:
+         "naissance": "1968", "debut": "17", "liquidation": "60",
+         "emploi_retraite": "2029-02", "emploi_retraite_fin": "2032-02",
+     }))
++    # La première pension d'avant 2015, dont l'activité ouvre encore des droits
++    # ordinaires jusqu'au 31 août 2023, la loi n° 2023-270 n'entrant en vigueur
++    # que le 1er septembre (article 26, XII ; fiche
++    # droits_apres_la_premiere_pension, version transition_2023).
++    cas.append(("cumul_premiere_pension_de_2014_en_2023", {
++        "naissance": "1953", "statut": "fonctionnaire_etat", "debut": "26",
++        "liquidation": "61.5", "emploi_retraite": "2022-08", "emploi_retraite_fin": "2024-08",
++    }))
+     # La pension militaire de la première pension de 2027, que L. 86 du code
+     # des pensions (rédaction du 31 décembre 2025) plafonne devant un employeur
+     # public, au tiers de la pension et à la moitié du minimum garanti
+diff --git a/tests/js/droits-apres-la-premiere-pension.test.js b/tests/js/droits-apres-la-premiere-pension.test.js
+index 312f789..31cc6f4 100644
+--- a/tests/js/droits-apres-la-premiere-pension.test.js
++++ b/tests/js/droits-apres-la-premiere-pension.test.js
+@@ -34,6 +34,7 @@ import { fileURLToPath } from "node:url";
+ import { dirname, join } from "node:path";
+ 
+ import { DateMois } from "../../moteur/js/calendrier.js";
++import { AnneeCarriere } from "../../moteur/js/carriere.js";
+ import { PARAMETRES_DEFAUT } from "../../moteur/js/config.js";
+ import * as seconde from "../../moteur/js/droit/seconde.js";
+ import { Simulateur } from "../../moteur/js/simulateur.js";
+@@ -70,7 +71,7 @@ test("le paquet porte les deux fiches, et les dates qui décident de chacune", (
+   assert.deepEqual(droits.dates_qui_decident,
+     ["liquidation.premiere_pension_de_base", "droit_acquis"]);
+   assert.deepEqual(droits.versions.map((v) => v.id),
+-    ["sans_regle_generale", "loi_2014", "loi_2023", "lfss_2026"]);
++    ["sans_regle_generale", "transition_2023", "loi_2014", "loi_2023", "lfss_2026"]);
+   const laSeconde = paquet.fiches_datees[SECONDE];
+   assert.ok(laSeconde, `${SECONDE} manque à fiches_datees`);
+   assert.deepEqual(laSeconde.dates_qui_decident,
+@@ -103,9 +104,84 @@ test("depuis le 1er janvier 2023, le cumul intégral ouvre une nouvelle pension"
+   // Chez le dernier employeur dans les six mois : jamais (L. 161-22-1, 2°).
+   assert.deepEqual(motif(moteur, mois(2023, 1), premiere, { ...integral, sixMois: true }),
+     ["dernier_employeur", "loi_2023"]);
+-  // Une première pension d'avant 2015 n'y échappe plus : la règle vaut pour tous.
+-  assert.deepEqual(motif(moteur, mois(2023, 1), mois(2010, 1), { nouveaux: true }),
+-    ["eteints", "loi_2023"]);
++});
++
++test("la première pension d'avant 2015 garde ses règles jusqu'au 31 août 2023", () => {
++  // « Le présent article entre en vigueur le 1er septembre 2023 » (loi
++  // n° 2023-270, article 26, XII) : jusque-là L. 161-22-1 A, seul à éteindre
++  // les droits, n'est « applicable [qu']aux assurés dont la première pension
++  // prend effet à compter du 1er janvier 2015 » (loi n° 2014-40, article 19,
++  // VIII). L'activité de janvier à août 2023 ouvre donc encore des droits
++  // dans le régime qui n'a rien liquidé.
++  const premiere = mois(2010, 1);
++  const ouvre = { nouveaux: true };
++  assert.deepEqual(motif(moteur, mois(2022, 12), premiere, ouvre),
++    ["regimes_non_liquides", "sans_regle_generale"]);
++  assert.deepEqual(motif(moteur, mois(2023, 1), premiere, ouvre),
++    ["regimes_non_liquides", "transition_2023"]);
++  assert.deepEqual(motif(moteur, mois(2023, 8), premiere, ouvre),
++    ["regimes_non_liquides", "transition_2023"]);
++  // Le 1er septembre 2023, la règle vaut pour tous : plus rien hors du cumul intégral.
++  assert.deepEqual(motif(moteur, mois(2023, 9), premiere, ouvre), ["eteints", "loi_2023"]);
++  assert.deepEqual(motif(moteur, mois(2023, 9), premiere, { ...ouvre, integral: premiere }),
++    ["nouvelle_pension", "loi_2023"]);
++  // La borne de 2015 tient : la première pension de décembre 2014 en relève,
++  // celle de janvier 2015 non, pour qui rien ne s'ouvrait déjà.
++  assert.deepEqual(motif(moteur, mois(2023, 8), mois(2014, 12), ouvre),
++    ["regimes_non_liquides", "transition_2023"]);
++  assert.deepEqual(motif(moteur, mois(2023, 8), mois(2015, 1), ouvre), ["eteints", "loi_2023"]);
++});
++
++test("de janvier à août 2023, le cumul intégral ouvre déjà la nouvelle pension", () => {
++  // « La liquidation des pensions […] intervenant à compter du 1er septembre
++  // 2023 prend en compte […] les droits en vue d'une nouvelle pension de
++  // vieillesse constitués à partir du 1er janvier 2023 en application du 2° de
++  // l'article L. 161-22-1 » (article 26, XII, 3°), sans borne de première
++  // pension : dans le régime qui la sert déjà, la première pension d'avant
++  // 2015 les constitue comme les autres.
++  const premiere = mois(2010, 1);
++  assert.deepEqual(motif(moteur, mois(2023, 3), premiere, { integral: premiere }),
++    ["nouvelle_pension", "transition_2023"]);
++  assert.deepEqual(motif(moteur, mois(2023, 3), premiere, { integral: mois(2023, 6) }),
++    ["regime_liquide", "transition_2023"]);
++  assert.deepEqual(motif(moteur, mois(2023, 3), premiere),
++    ["regime_liquide", "transition_2023"]);
++  // Chez le dernier employeur dans les six mois : jamais (L. 161-22-1, 2°).
++  assert.deepEqual(motif(moteur, mois(2023, 3), premiere, { integral: premiere, sixMois: true }),
++    ["dernier_employeur", "transition_2023"]);
++  // Avant 2023, le régime qui sert la pension n'ouvre rien, cumul intégral ou non.
++  assert.deepEqual(motif(moteur, mois(2022, 12), premiere, { integral: premiere }),
++    ["regime_liquide", "sans_regle_generale"]);
++});
++
++test("l'année que la règle coupe ne compte que ses mois qui ouvrent des droits", () => {
++  // L'activité d'août 2022 à juillet 2024 d'une première pension d'avant 2015 :
++  // ses mois ouvrent des droits ordinaires jusqu'au 31 août 2023 (article 26,
++  // XII). Un calcul posé à la main : de 2023, huit mois sur douze, donc les
++  // deux tiers de 36 000 € et les deux trimestres civils entiers de ces mois,
++  // comme l'année d'un départ ; 2022 entière ; rien de 2024.
++  const ligne = (annee, mois, revenu, trimestres) => new AnneeCarriere({ annee, revenu,
++    affiliation: "salarie_prive_non_cadre", fraction_annee: mois / 12,
++    trimestres_valides: trimestres });
++  const lignes = [ligne(2022, 5, 15000, 1), ligne(2023, 12, 36000, 4),
++    ligne(2024, 7, 21000, 2)];
++  const periodes = [
++    new seconde.PeriodeDeDroits(mois(2022, 8), mois(2023, 1), "regimes_non_liquides",
++      "sans_regle_generale"),
++    new seconde.PeriodeDeDroits(mois(2023, 1), mois(2023, 9), "regimes_non_liquides",
++      "transition_2023"),
++    new seconde.PeriodeDeDroits(mois(2023, 9), mois(2024, 8), "nouvelle_pension", "loi_2023"),
++  ];
++  const comptees = seconde.lignesQuiOuvrent(lignes, periodes);
++  assert.deepEqual(comptees.map((l) => l.annee), [2022, 2023]);
++  assert.equal(comptees[0], lignes[0]);
++  assert.equal(comptees[1].revenu, 24000);
++  assert.equal(comptees[1].fraction_annee, 8 / 12);
++  assert.equal(comptees[1].trimestres_valides, 2);
++  // Une année dont tous les mois ouvrent reste la ligne qu'elle était.
++  const militaire = [new seconde.PeriodeDeDroits(mois(2022, 8), mois(2024, 8),
++    "pension_militaire", "loi_2014")];
++  assert.deepEqual(seconde.lignesQuiOuvrent(lignes, militaire), lignes);
+ });
+ 
+ test("la première pension de 2027 relève de la rédaction de la loi n° 2025-1403", () => {
+@@ -133,6 +209,8 @@ test("la règle du militaire est la version qui vaut pour sa première pension",
+   assert.deepEqual(motif(moteur, mois(2022, 12), mois(2014, 12), militaire),
+     ["pension_militaire", "sans_regle_generale"]);
+   assert.deepEqual(motif(moteur, mois(2023, 1), mois(2014, 12), militaire),
++    ["pension_militaire", "transition_2023"]);
++  assert.deepEqual(motif(moteur, mois(2023, 9), mois(2014, 12), militaire),
+     ["pension_militaire", "loi_2023"]);
+   // La rédaction de la loi n° 2025-1403 vaut pour qui entre « en jouissance de
+   // [sa] première pension de vieillesse de base à compter du 1er janvier 2027 »
+diff --git a/tests/test_emploi_retraite.py b/tests/test_emploi_retraite.py
+index 45a0ade..bbe25b5 100644
+--- a/tests/test_emploi_retraite.py
++++ b/tests/test_emploi_retraite.py
+@@ -1550,6 +1550,32 @@ def test_l_activite_ouvre_une_pension_dans_le_regime_qui_n_en_servait_pas(simula
+     assert all(p.regime not in nouveaux for p in echeancier.au_depart.pensions_par_regime)
+ 
+ 
++def test_la_premiere_pension_d_avant_2015_ouvre_des_droits_jusqu_en_aout_2023(simulateur):
++    """« Le présent article entre en vigueur le 1er septembre 2023 » (loi
++    n° 2023-270, article 26, XII), et L. 161-22-1 A, seul jusque-là à éteindre
++    les droits, n'est « applicable [qu']aux assurés dont la première pension
++    prend effet à compter du 1er janvier 2015 » (loi n° 2014-40, article 19,
++    VIII). La fonctionnaire née le 15 janvier 1953 et partie en août 2014,
++    salariée d'août 2022 à juillet 2024 : ses mois d'août 2022 à août 2023
++    lui ouvrent le régime général comme à tout nouvel assuré ; ceux d'après,
++    passé soixante-dix ans, la seule nouvelle pension du cumul intégral
++    (L. 161-22-1, 2°). Elle a donc deux pensions du régime général et deux
++    retraites de l'Agirc-Arrco : celles de ses droits ordinaires, et les
++    nouvelles. Ce que la première compte de 2023, huit mois sur douze, est tenu
++    par un essai de `tests/js/droits-apres-la-premiere-pension.test.js`."""
++    droits, echeancier = _droits(simulateur, 1953, 61.5, _emploi(69.5, 71.5),
++                                 [Metier("fonctionnaire_etat", 26.0)])
++    assert [(p.debut, p.fin, p.motif, p.regle) for p in droits.periodes] == [
++        (DateMois(2022, 8), DateMois(2023, 1), seconde.REGIMES_NON_LIQUIDES,
++         seconde.SANS_REGLE_GENERALE),
++        (DateMois(2023, 1), DateMois(2023, 9), seconde.REGIMES_NON_LIQUIDES,
++         "transition_2023"),
++        (DateMois(2023, 9), DateMois(2024, 8), seconde.NOUVELLE_PENSION, seconde.LOI_2023),
++    ]
++    assert {p.regime for p in droits.regimes_nouveaux} == {"regime_general", "agirc_arrco"}
++    assert {p.regime for p in droits.pensions} == {"regime_general", "agirc_arrco"}
++
++
+ def test_la_pension_militaire_ouvre_le_regime_general_a_son_age(simulateur):
+     """Le militaire parti à quarante-cinq ans, salarié jusqu'à cinquante ans :
+     son régime général n'ouvre qu'à l'âge légal, où ses droits se liquident."""
+diff --git a/tests/test_web.py b/tests/test_web.py
+index 30bb1f1..5e4102e 100644
+--- a/tests/test_web.py
++++ b/tests/test_web.py
+@@ -5869,6 +5869,27 @@ def test_la_page_dit_que_la_pension_militaire_n_eteint_pas_les_droits(page, requ
+     assert "votre pension militaire n'éteint pas vos droits" in note
+ 
+ 
++def test_la_page_dit_les_mois_de_2023_de_la_premiere_pension_d_avant_2015(page):
++    """La salariée née en 1952, partie en 2014 au taux plein et reprise le mois
++    suivant chez son dernier employeur, jusqu'en 2024. La loi de 2023 n'entre
++    en vigueur que le 1er septembre 2023 (loi n° 2023-270, article 26, XII) :
++    ses mois de janvier à août 2023 sont d'une règle à part, et la page n'en
++    dit pas pour autant qu'ils ouvrent des droits. Avant 2023, son régime, qui
++    la sert déjà, n'ouvre rien ; depuis, le cumul intégral ouvrirait une
++    nouvelle pension, mais jamais chez le dernier employeur repris dans les
++    six mois (L. 161-22-1, 2°)."""
++    note, periodes = _note_du_cumul(page, {
++        "naissance": "1952", "debut": "20", "liquidation": "62",
++        "emploi_retraite": "2014-03", "emploi_retraite_fin": "2024-03",
++        "emploi_retraite_employeur": "dernier"})
++    assert "ouvre des droits dans les régimes qui ne vous servent pas encore" not in note
++    assert ("De mars 2014 à décembre 2022, votre activité relève du régime qui vous sert "
++            "déjà votre pension, définitive : elle n'y ouvre rien.") in note
++    assert ("De janvier 2023 à février 2024, votre activité n'ouvre aucun droit : reprise "
++            "chez votre dernier employeur moins de six mois après votre pension, elle n'en "
++            "ouvre jamais.") in note
++
++
+ def test_la_page_dit_le_cumul_entier_du_non_officier_de_moins_de_vingt_cinq_ans(page):
+     """L. 86, 1° : « Le titulaire d'une pension militaire non officier
+     rémunérant moins de vingt-cinq années de services » cumule entièrement,

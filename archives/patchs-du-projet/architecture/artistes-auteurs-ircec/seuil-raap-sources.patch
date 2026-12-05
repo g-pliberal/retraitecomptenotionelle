@@ -1,0 +1,655 @@
+diff --git a/data/reference/legislation/journal_de_veille/2026-12-05-ircec-seuil-d-affiliation-du-raap.yaml b/data/reference/legislation/journal_de_veille/2026-12-05-ircec-seuil-d-affiliation-du-raap.yaml
+new file mode 100644
+index 000000000..8087ea588
+--- /dev/null
++++ b/data/reference/legislation/journal_de_veille/2026-12-05-ircec-seuil-d-affiliation-du-raap.yaml
+@@ -0,0 +1,15 @@
++date: "2026-12-05"
++session: "action 191 : l'IRCEC, le seuil d'affiliation de 900 SMIC horaires du RAAP"
++consulte: >-
++  Décret n° 62-420, article 2, I, rédactions du 1er janvier 2016 (LEGIARTI000031832007) et
++  du 1er avril 2020 (LEGIARTI000041766050) ; arrêté du 13 juillet 2017, règlement du RAAP,
++  articles 20 et 22 (JORFARTI000035259078) ; guides de l'IRCEC 2021 à 2026, lus le
++  24 novembre ; scripts/veille_droit.py, rien de neuf pour l'IRCEC.
++trouve: >-
++  Depuis les revenus de 2016, rien n'est dû au RAAP, et aucun point n'est acquis, sous
++  900 SMIC horaires du 1er janvier ; le modèle prélevait tout revenu. Corrigé, au taux plein
++  comme au taux aménagé. Détail :
++  docs/feuille_de_route/191/2026-12-05-ircec-seuil-d-affiliation-du-raap.md.
++reste: >-
++  Le seuil de l'exonération pour insuffisance de revenus d'avant 2016 (règlement, article
++  25) n'est pas lu. Les minima de points de l'IRCEC sont la suite du chantier.
+diff --git a/data/reference/regimes/_schema.yaml b/data/reference/regimes/_schema.yaml
+index a9e205e2c..23023162f 100644
+--- a/data/reference/regimes/_schema.yaml
++++ b/data/reference/regimes/_schema.yaml
+@@ -1642,6 +1642,24 @@ champs_periode:
+       aucune exemption.
+     defaut: null
+ 
++  seuil_d_affiliation_smic:
++    description: >-
++      Le seuil de revenu en deçà duquel l'année n'est pas cotisée à ce régime,
++      ni cotisation ni points, en heures de SMIC horaire brut au 1er janvier
++      de l'année du revenu. Au-dessus, la cotisation porte sur tout le revenu.
++      Le RAAP depuis les revenus de 2016 : « Seules sont tenues de cotiser
++      les personnes […] qui, au cours de la dernière année civile, ont tiré
++      de leur activité un revenu […] d'un montant au moins égal à 900 fois la
++      valeur horaire brute du salaire minimum de croissance en vigueur le 1er
++      janvier de l'année civile considérée » (décret n° 62-420, article 2, I,
++      depuis le décret n° 2015-1877). Le revenu comparé est celui de toutes les
++      lignes cotisées de l'année dont un régime a le même barème de points
++      (`points_de`), tel quel : le seuil est annuel, et ne se proratise pas
++      sur les mois. Le
++      compte notionnel ne porte pas davantage la cotisation. `null` : aucun
++      seuil.
++    defaut: null
++
+   affiliation_age_au_plus:
+     description: >-
+       Régimes en points : l'âge que le salarié a « au plus » pour être
+diff --git a/data/reference/regimes/ircec_raap.yaml b/data/reference/regimes/ircec_raap.yaml
+index e674b11a4..b88eb14ea 100644
+--- a/data/reference/regimes/ircec_raap.yaml
++++ b/data/reference/regimes/ircec_raap.yaml
+@@ -34,8 +34,7 @@ inventaire:
+     De 1981 à 2015 la cotisation est la classe spéciale d'office, six points
+     par an au montant du décret de l'exercice ; les musiciens étaient en
+     classe A d'office jusqu'en 2004, et la forme d'avant 1981 n'est pas
+-    connue (8 %). Le seuil d'affiliation de 900 SMIC horaires n'est pas
+-    appliqué, ni le minimum de trente points.
++    connue (8 %). Le minimum de trente points n'est pas appliqué.
+     La minoration de l'IRCEC est lue depuis 2014 ; avant, le coefficient
+     de 2013 est présumé depuis l'origine du régime, et les générations
+     nées avant 1955 jusqu'en 2024 restent approchées (voir
+@@ -178,7 +177,23 @@ cotisation:
+     au: 2017-01-01
+     assiette: plafonnee_3_pass
+     taux_cotisation_retraite: 0.05
++    seuil_d_affiliation_smic: 900
++    textes:
++      seuil_d_affiliation_smic: {id: LEGIARTI000031832007, depuis: "2016-01-01"}
+     notes: >-
++      SEUIL D'AFFILIATION, depuis les revenus de 2016 : « Seules sont tenues
++      de cotiser les personnes […] qui, au cours de la dernière année
++      civile, ont tiré de leur activité un revenu […] d'un montant au moins
++      égal à 900 fois la valeur horaire brute du salaire minimum de
++      croissance en vigueur le 1er janvier de l'année civile considérée »
++      (décret n° 62-420, article 2, I, rédaction du décret n° 2015-1877).
++      Sous lui, ni cotisation ni points ; au-dessus, la cotisation porte sur
++      tout le revenu. 9 135 € en 2020 et 10 692 € en 2025 (guides de
++      l'IRCEC), 8 703 € en 2016 par le même calcul (900 × 9,67 €). Le revenu
++      comparé est celui de toute l'année artistique de la personne, toutes
++      les lignes dont le régime a le barème du RAAP. La cotisation volontaire, sur demande (règlement,
++      article 22, depuis 2017), n'est pas présumée. Le seuil vaut pour toutes
++      les périodes qui suivent.
+       MONTÉE EN CHARGE DU DÉCRET DU 30 DÉCEMBRE 2015, que la fiche ignorait
+       en appliquant 8 % dès l'origine de la réforme. Le communiqué de
+       l'IRCEC du 27 janvier 2016 la donne en toutes lettres : « le taux
+@@ -192,6 +207,7 @@ cotisation:
+     au: 2018-01-01
+     assiette: plafonnee_3_pass
+     taux_cotisation_retraite: 0.06
++    seuil_d_affiliation_smic: 900
+     notes: >-
+       Deuxième palier de la montée en charge : 6 % des revenus de 2017,
+       appelés en 2018.
+@@ -199,11 +215,13 @@ cotisation:
+     au: 2019-01-01
+     assiette: plafonnee_3_pass
+     taux_cotisation_retraite: 0.07
++    seuil_d_affiliation_smic: 900
+     notes: >-
+       Troisième palier : 7 % des revenus de 2018, appelés en 2019.
+   - du: 2019-01-01
+     assiette: plafonnee_3_pass
+     taux_cotisation_retraite: 0.08
++    seuil_d_affiliation_smic: 900
+     notes: >-
+       TAUX PLEIN DE LA RÉFORME, atteint sur les revenus de 2019 au terme
+       d'une montée en charge de quatre ans — voir les trois périodes qui
+@@ -219,11 +237,9 @@ cotisation:
+       ouvert sur demande aux revenus inférieurs à 2 700 SMIC horaires, et
+       divise les droits par deux ; il n'est pas modélisé, le modèle ne
+       sachant pas si un assuré l'a demandé. En dessous du seuil
+-      d'affiliation — 900 SMIC horaires, 10 692 € en 2026 — la cotisation
+-      n'est pas due du tout : le modèle la prélève quand même, faute d'un
+-      mécanisme de SEUIL D'EXONÉRATION (le drapeau `assiette_plancher`
+-      relève une assiette trop basse, il ne l'annule pas). Surestime donc
+-      les droits des toutes petites carrières artistiques.
++      d'affiliation — 900 SMIC horaires, 10 692 € sur les revenus de 2025 —
++      la cotisation n'est pas due du tout, et n'ouvre aucun point
++      (`seuil_d_affiliation_smic`, voir la période de 2016).
+ servi:
+   - du: 1962-01-01
+     valeur_point_euros: 9.75
+diff --git a/data/reference/regimes/ircec_raap_taux_amenage.yaml b/data/reference/regimes/ircec_raap_taux_amenage.yaml
+index 077004f0a..10ba32a01 100644
+--- a/data/reference/regimes/ircec_raap_taux_amenage.yaml
++++ b/data/reference/regimes/ircec_raap_taux_amenage.yaml
+@@ -27,9 +27,9 @@ inventaire:
+     - {reference: "décret n° 62-420 du 11 avril 1962, article 2 II (« le taux de la cotisation […] est égal à la moitié de celui prévu au I »), rédaction du décret n° 2015-1877", id: LEGIARTI000041766050}
+   manque: >-
+     Un barème du RAAP, non un régime : la moitié du taux pour qui cotise au
+-    RACD ou au RACL, dont les points sont ceux du RAAP. Il en partage les
+-    manques — seuil d'affiliation de 900 SMIC horaires et minimum de trente
+-    points non appliqués.
++    RACD ou au RACL, dont les points sont ceux du RAAP. Il en partage le
++    seuil d'affiliation de 900 SMIC horaires, qui tient à la personne, et
++    le manque : le minimum de trente points n'est pas appliqué.
+ structure:
+   type_calcul: points
+   points_de: ircec_raap
+@@ -75,21 +75,25 @@ cotisation:
+     au: 2017-01-01
+     assiette: plafonnee_3_pass
+     taux_cotisation_retraite: 0.025
++    seuil_d_affiliation_smic: 900
+   - du: 2017-01-01
+     au: 2018-01-01
+     assiette: plafonnee_3_pass
+     taux_cotisation_retraite: 0.03
++    seuil_d_affiliation_smic: 900
+     notes: >-
+       Moitié des 6 % de 2017.
+   - du: 2018-01-01
+     au: 2019-01-01
+     assiette: plafonnee_3_pass
+     taux_cotisation_retraite: 0.035
++    seuil_d_affiliation_smic: 900
+     notes: >-
+       Moitié des 7 % de 2018.
+   - du: 2019-01-01
+     assiette: plafonnee_3_pass
+     taux_cotisation_retraite: 0.04
++    seuil_d_affiliation_smic: 900
+     notes: >-
+       Moitié des 8 % du RAAP : 4 %, le « taux aménagé » que le guide, le
+       mémo et la page de calcul de l'IRCEC publient pour 2026. Assiette,
+diff --git a/data/reference/regles/raap_seuil_d_affiliation.yaml b/data/reference/regles/raap_seuil_d_affiliation.yaml
+new file mode 100644
+index 000000000..ef85f36aa
+--- /dev/null
++++ b/data/reference/regles/raap_seuil_d_affiliation.yaml
+@@ -0,0 +1,175 @@
++schema_version: 1
++id: raap_seuil_d_affiliation
++intitule: >-
++  Depuis les revenus de 2016, seuls cotisent au RAAP, et n'y acquièrent des points, les
++  artistes-auteurs dont le revenu artistique de l'année atteint 900 fois le SMIC horaire
++  brut du 1er janvier de cette année (10 692 € pour les revenus de 2025) ; au-dessus, la
++  cotisation porte sur tout le revenu. Le seuil tient à la personne, et vaut aussi pour le
++  taux aménagé des auteurs du RACD et du RACL.
++domaine: cotisations
++regimes: [ircec_raap, ircec_raap_taux_amenage]
++etape: acquerir_les_droits
++face: droit
++etat: approchee
++lit:
++- le revenu artistique de l'année (L. 382-3), que la cotisation appelée l'année suivante prend pour assiette
++- le SMIC horaire brut au 1er janvier de l'année des revenus
++ecrit:
++- la cotisation de l'année, nulle sous le seuil, et donc ses points
++dates_qui_decident: [revenu.annee]
++versions:
++- id: avant_le_seuil
++  statut: supposee
++  hypothese: >-
++    jusqu'aux revenus de 2015, le décret ne fixe aucun seuil : il inscrit d'office en classe
++    spéciale (six points par an) qui n'opte pas. Pour les assujettis du b de l'article 1er,
++    de 1981 à 2004, la classe spéciale est elle-même « une classe d'exonération […] aux
++    assujettis justifiant de revenus professionnels réduits ». Le règlement porte un article
++    « Exonération de la cotisation pour insuffisance de revenus » (article 25 depuis 2014),
++    dont le Journal officiel ne publie que la renumérotation : son seuil n'est pas lu. La
++    fiche présume que tout assujetti cotise au moins en classe spéciale, comme le modèle
++  fiabilite: >-
++    moyenne : l'exonération existait, son seuil et ses bénéficiaires ne sont pas lus
++  textes:
++  - id: LEGIARTI000006781619
++    article: décret n° 62-420, article 2
++    en_vigueur: 1981-07-25
++    citation: >-
++      « A défaut d'option, les artistes auteurs mentionnés au a de l'article 1er ci-dessus
++      sont inscrits d'office en classe spéciale et les assujettis mentionnés au b dudit
++      article en classe A. Pour ces derniers, la classe spéciale est une classe
++      d'exonération, ouverte dans les conditions fixées par le règlement susmentionné aux
++      assujettis justifiant de revenus professionnels réduits. »
++  - id: JORFARTI000028254004
++    article: arrêté du 21 novembre 2013, annexe, I, 2° et 4° (règlement du RAAP)
++    en_vigueur: 2014-01-01
++    publie_le: 2013-12-01
++    citation: >-
++      « 25 "Exonération de la cotisation pour insuffisance de revenus” » ; « L'article 25
++      "Exonération de la cotisation pour insuffisance de revenus” est ainsi modifié : ― au
++      premier alinéa, les mots : "l'article 2” sont remplacés par les mots : "l'article 20” »
++  bornes:
++    revenu.annee: [null, 2016-01-01]
++  contenu:
++    parametres: {seuil: null}
++    droit: tout assujetti cotise, au moins la classe spéciale (fiche raap_cotisation)
++  exemples: aucun trouvé
++- id: decret_2015_1877
++  statut: lue
++  nee_de: LEGIARTI000031832007
++  textes:
++  - id: LEGIARTI000031832007
++    article: décret n° 62-420, article 2, I (rédaction du décret n° 2015-1877, article 1er)
++    en_vigueur: 2016-01-01
++    publie_le: 2015-12-31
++  - id: LEGIARTI000041766050
++    article: décret n° 62-420, article 2, I
++    en_vigueur: 2020-04-01
++    citation: >-
++      « Seules sont tenues de cotiser les personnes mentionnées à l'article 1er du présent
++      décret qui, au cours de la dernière année civile, ont tiré de leur activité un revenu,
++      évalué conformément aux dispositions de l'article L. 382-3 du code de la sécurité
++      sociale, d'un montant au moins égal à 900 fois la valeur horaire brute du salaire
++      minimum de croissance en vigueur le 1er janvier de l'année civile considérée. »
++  - id: JORFARTI000031740743
++    article: décret n° 2015-1877, article 3, II
++    citation: >-
++      « le taux de cotisation mentionné à cet article est fixé, pour les revenus perçus au
++      titre des exercices 2016 à 2019, à : 5 % sur les revenus perçus au titre de l'exercice
++      2016 […] »
++  - id: JORFARTI000035259078
++    article: arrêté du 13 juillet 2017, annexe, règlement du RAAP, articles 20 et 22
++    en_vigueur: 2017-07-23
++    publie_le: 2017-07-22
++    citation: >-
++      « Les personnes dont les revenus ne dépassent pas ce seuil sont exonérées du paiement
++      de la cotisation due au RAAP. » ; article 22 : « L'adhérent qui n'atteint pas le seuil
++      d'affiliation déterminé à l'article 2 (I) du décret n° 62-420 du 11 avril 1962 au
++      titre d'une année donnée peut demander à cotiser volontairement au RAAP. »
++  bornes:
++    revenu.annee: [2016-01-01, null]
++  contenu:
++    parametres:
++      seuil_smic_horaires: 900
++      smic: horaire brut au 1er janvier de l'année des revenus
++      # 900 × SMIC horaire du 1er janvier de l'année des revenus
++      seuils_euros: {2016: 8703, 2017: 8784, 2018: 8892, 2019: 9027, 2020: 9135,
++                     2021: 9225, 2022: 9513, 2023: 10143, 2024: 10485, 2025: 10692}
++    droit: >-
++      sous le seuil, aucune cotisation ni aucun point ; au-dessus, la cotisation porte sur
++      tout le revenu, jusqu'au plafond (fiche raap_cotisation). La cotisation volontaire
++      (article 22 du règlement depuis 2017), sur demande, n'est pas présumée
++    conditions: >-
++      le seuil vaut aussi pour le taux aménagé de qui cotise au RACD ou au RACL : il tient à
++      la personne, et le II de l'article 2 ne fait que diviser le taux
++  exemples: aucun trouvé
++effet: >-
++  Le modèle prélevait le RAAP sur tout revenu, si petit soit-il, et en servait les points :
++  un artiste-auteur né en 1994, au cinquième du salaire moyen de 22 à 64 ans, toujours sous
++  le seuil, touchait 5 407 € par an du RAAP ; il n'en touche plus rien. Une seule année à
++  10 600 € en 2025 ne cotise plus ; à 10 800 €, elle cotise 8 % de tout le revenu, 864 €.
++  La cotisation volontaire de qui reste sous le seuil (règlement, article 22, depuis 2017)
++  est sur demande : le modèle ne la présume pas. Le revenu comparé est celui de toute
++  l'année artistique de la personne (arts graphiques au RAAP et droits de la SACD ou de la
++  SACEM au taux aménagé s'additionnent), sans prorata des mois, le seuil étant annuel.
++  Approché sur un point : la dernière année d'une carrière arrêtée en cours d'année
++  compare au seuil le revenu des seuls mois que la carrière porte, quand elle est saisie
++  tronquée, et celui de l'année entière, quand le départ coupe une ligne de douze mois. Avant 2016, aucun seuil au décret : la
++  classe spéciale d'office reste due (fiche raap_classe_speciale), l'exonération pour
++  insuffisance de revenus du règlement d'alors n'étant pas lue.
++sources:
++  lu_le: 2026-12-05
++  prochaine_relecture: 2027-03-31
++  a_relire:
++  - >-
++    Le règlement du RAAP d'avant 2016, article 25 « Exonération de la cotisation pour
++    insuffisance de revenus », dont le Journal officiel ne publie que la renumérotation
++    (arrêté du 21 novembre 2013) : son seuil n'est pas lu.
++  lectures:
++  - type: legifrance
++    reference: >-
++      Décret n° 62-420, article 2, I, rédaction du décret n° 2015-1877 (LEGIARTI000031832007,
++      en vigueur le 1er janvier 2016 ; LEGIARTI000041766050 depuis le 1er avril 2020) :
++      « Seules sont tenues de cotiser les personnes mentionnées à l'article 1er du présent
++      décret qui, au cours de la dernière année civile, ont tiré de leur activité un
++      revenu, évalué conformément aux dispositions de l'article L. 382-3 du code de la
++      sécurité sociale, d'un montant au moins égal à 900 fois la valeur horaire brute du
++      salaire minimum de croissance en vigueur le 1er janvier de l'année civile
++      considérée. »
++    date: 2026-11-24
++  - type: jorf
++    reference: >-
++      Arrêté du 13 juillet 2017 (JORFARTI000035259078), règlement du RAAP, article 20 :
++      « Les personnes dont les revenus ne dépassent pas ce seuil sont exonérées du
++      paiement de la cotisation due au RAAP » ; article 22 : « L'adhérent qui n'atteint
++      pas le seuil d'affiliation […] peut demander à cotiser volontairement au RAAP. »
++    date: 2026-11-24
++  - type: autre
++    reference: >-
++      IRCEC, guides 2021, 2023, 2025 et 2026 : 9 135 € sur les revenus de 2020 (900 ×
++      10,15 €), 9 513 € sur ceux de 2022, 10 485 € sur ceux de 2024, 10 692 € sur ceux
++      de 2025 (900 × 11,88 €)
++    date: 2026-11-24
++textes_a_rattacher:
++- reference: >-
++    décret n° 62-420 du 11 avril 1962, article 2, I, rédaction du décret n° 2015-1877
++    (LEGIARTI000031832007 du 1er janvier 2016, LEGIARTI000041766050 depuis le 1er avril
++    2020)
++- id: JORFARTI000035259078
++  reference: >-
++    arrêté du 13 juillet 2017, annexe, règlement du RAAP, articles 20 et 22
++reformes:
++- ircec_2016
++code:
++  moteur: >-
++    `seuil_d_affiliation_smic: 900` sur les périodes de cotisation depuis 2016 des fiches
++    `ircec_raap` et `ircec_raap_taux_amenage` : une ligne cotisée dont le revenu est
++    inférieur à 900 fois le SMIC horaire du 1er janvier de son année n'est ni cotisée ni
++    créditée de points, au droit comme au compte notionnel.
++  javascript: >-
++    moteur/js/droit/acquerir.js : sousLeSeuilDAffiliation, acquerir
++  parametres: >-
++    contenu.parametres de chaque version : seuil, seuil_smic_horaires, seuils_euros, smic ;
++    regimes/ircec_raap.yaml, regimes/ircec_raap_taux_amenage.yaml : seuil_d_affiliation_smic ;
++    macro/smic_horaire.csv
++  tests: [tests/test_ircec_auteurs.py]
+diff --git a/docs/feuille_de_route/191/2026-12-05-ircec-seuil-d-affiliation-du-raap.md b/docs/feuille_de_route/191/2026-12-05-ircec-seuil-d-affiliation-du-raap.md
+new file mode 100644
+index 000000000..e8e776bad
+--- /dev/null
++++ b/docs/feuille_de_route/191/2026-12-05-ircec-seuil-d-affiliation-du-raap.md
+@@ -0,0 +1,34 @@
++# L'IRCEC : le seuil d'affiliation de 900 SMIC horaires du RAAP
++
++**La demande.** Le cas 1 du dossier de l'IRCEC (passage de relais du
++5 décembre) : règle 1, sans décision du propriétaire. Sur Opus 5.5, relu sur
++Fable 5.2. Le versement unique des petites pensions (cas 2 et 3) suit, dans
++une autre session.
++
++**Le texte.** Décret n° 62-420, article 2, I, rédaction du décret
++n° 2015-1877 (LEGIARTI000031832007, 1er janvier 2016) : « Seules sont tenues
++de cotiser les personnes […] qui, au cours de la dernière année civile, ont
++tiré de leur activité un revenu […] d'un montant au moins égal à 900 fois la
++valeur horaire brute du salaire minimum de croissance en vigueur le 1er
++janvier de l'année civile considérée. » Guides de l'IRCEC : 9 135 € sur les
++revenus de 2020, 10 692 € sur ceux de 2025.
++
++**Fait.** Un champ `seuil_d_affiliation_smic` (schéma, chargeur, paquet,
++axes), à 900 sur les périodes depuis 2016 de `ircec_raap` et
++`ircec_raap_taux_amenage` ; `sousLeSeuilDAffiliation`
++(`moteur/js/droit/acquerir.js`), au droit et au compte notionnel : sous le
++seuil, ni cotisation ni points ; au-dessus, tout le revenu cotise. Le revenu
++comparé est celui de toute l'année artistique : les lignes de tous les
++statuts dont le régime a le barème du RAAP (la relecture l'a relevé). Fiche
++neuve `raap_seuil_d_affiliation`, approchée sur la dernière année tronquée.
++Tests : fin de `tests/test_ircec_auteurs.py`.
++
++**Ce qui bouge.** Né en 1994, au cinquième du salaire moyen de 22 à 64 ans :
++RAAP de 5 407 € par an à rien. Une année à 10 600 € en 2025 ne cotise plus
++(848 € avant). Témoins d'auteurs : quelques dizaines d'euros de moins
++(artiste-auteur, RAAP 13 057 → 13 009 €), leurs premières années sous le
++seuil.
++
++**Reste.** La cotisation volontaire sous le seuil (règlement, article 22)
++n'est pas présumée ; l'exonération d'avant 2016 n'est pas lue. Ensuite : les
++minima de points (`versement_unique_ircec`), cas 2 et 3 du relais.
+diff --git a/moteur/js/axes.js b/moteur/js/axes.js
+index d34ba6a6b..ffb81dd1b 100644
+--- a/moteur/js/axes.js
++++ b/moteur/js/axes.js
+@@ -48,6 +48,7 @@ export const COTISATION = new Set([
+   "forfait_entier_l_annee_partielle", "cotisation_entiere_l_annee_de_cessation",
+   "cotisation_par_classes", "part_assurance_maladie_forfait",
+   "part_assurance_maladie_taux", "dispense_de_debut", "exemption_passe_l_age",
++  "seuil_d_affiliation_smic",
+   "affiliation_des_l_age", "affiliation_age_au_plus",
+   "taux_calcul_points", "points_maximum", "points_au_prorata_des_cotisations",
+   "points_minimum_annuels", "points_par_trimestre_valide",
+diff --git a/moteur/js/compte.js b/moteur/js/compte.js
+index 3e765962d..3a8b7dfd5 100644
+--- a/moteur/js/compte.js
++++ b/moteur/js/compte.js
+@@ -24,7 +24,7 @@ import { Fiabilite } from "./serie.js";
+ import { REGIME_DE_MAYOTTE } from "./macro.js";
+ import { primesSoumises } from "./primes.js";
+ import {
+-  assietteDeLExercice, assietteDuCollaborateur, dispenseDeDebut, forfaitDeLExercice, exemptionPasseLAge, partAffiliee, partDeLExercice, secondePartDeRco,
++  assietteDeLExercice, assietteDuCollaborateur, dispenseDeDebut, forfaitDeLExercice, exemptionPasseLAge, partAffiliee, sousLeSeuilDAffiliation, partDeLExercice, secondePartDeRco,
+ } from "./droit/acquerir.js";
+ 
+ /** Le seul régime dont la contribution employeur est un taux d'équilibre. */
+@@ -704,6 +704,11 @@ export class ConstructeurCompte {
+             && exemptionPasseLAge(periode, carriere, ligne))) {
+           continue;
+         }
++        // LE SEUIL D'AFFILIATION, de même. Voir `sousLeSeuilDAffiliation`.
++        if (!acquisitionCommune && sousLeSeuilDAffiliation(this.macro, this.catalogue,
++          this.affiliations, carriere, code, periode, ligne)) {
++          continue;
++        }
+         // L'AFFILIATION À PARTIR D'UN ÂGE : le compte ne porte que les mois
+         // cotisés. Sous le taux commun, le régime ne fait que délimiter
+         // l'assiette, et reste. Voir `partAffiliee`.
+diff --git a/moteur/js/droit/acquerir.js b/moteur/js/droit/acquerir.js
+index 585970314..d5a49c1a8 100644
+--- a/moteur/js/droit/acquerir.js
++++ b/moteur/js/droit/acquerir.js
+@@ -320,6 +320,42 @@ export function exemptionPasseLAge(periode, carriere, ligne) {
+     && ligne.annee > carriere.annee_naissance + regle.age;
+ }
+ 
++/**
++ * LE SEUIL D'AFFILIATION (`seuil_d_affiliation_smic`) : sous lui, la ligne
++ * n'est pas cotisée à ce régime, ni cotisation ni points. Au RAAP depuis les
++ * revenus de 2016, « Seules sont tenues de cotiser les personnes […] qui, au
++ * cours de la dernière année civile, ont tiré de leur activité un revenu […]
++ * d'un montant au moins égal à 900 fois la valeur horaire brute du salaire
++ * minimum de croissance en vigueur le 1er janvier de l'année civile
++ * considérée » (décret n° 62-420, article 2, I) ; « Les personnes dont les
++ * revenus ne dépassent pas ce seuil sont exonérées du paiement de la
++ * cotisation » (règlement, article 20, arrêté du 13 juillet 2017). Le seuil
++ * est annuel : le revenu s'y compare tel quel, sans prorata des mois. Il tient
++ * à la personne : le revenu comparé est celui de toutes ses lignes cotisées
++ * de l'année dont un régime a le même barème de points (`points_de`) — les
++ * arts graphiques au RAAP et les droits de la SACEM au taux aménagé
++ * s'additionnent. Au-dessus, la cotisation porte sur tout le revenu. La
++ * cotisation volontaire, sur demande, n'est pas présumée.
++ */
++export function sousLeSeuilDAffiliation(macro, catalogue, affiliations, carriere,
++  code, periode, ligne) {
++  const heures = periode.seuil_d_affiliation_smic;
++  if (heures === null || heures === undefined || !ligne.cotise) {
++    return false;
++  }
++  const annee = ligne.annee;
++  const bareme = periode.points_de ?? code;
++  const memeBareme = (c) => catalogue.contient(c)
++    && catalogue.obtenir(c).deLAnnee(annee).some((p) => (p.points_de ?? c) === bareme);
++  let revenu = 0.0;
++  for (const l of carriere.lignesDe(annee)) {
++    if (l.cotise && affiliations.regimes(l.affiliation, annee).some(memeBareme)) {
++      revenu += l.revenu;
++    }
++  }
++  return revenu < heures * macro.smic_horaire.valeur(annee);
++}
++
+ /**
+  * L'AFFILIATION À PARTIR D'UN ÂGE (`affiliation_des_l_age`) : la part de
+  * l'année que la ligne cotise à ce régime, et qui lui donne des points. À
+@@ -1196,6 +1232,11 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
+         if (dispensee === "entiere" || exemptionPasseLAge(periode, carriere, ligne)) {
+           continue;
+         }
++        // LE SEUIL D'AFFILIATION, de même. Voir `sousLeSeuilDAffiliation`.
++        if (sousLeSeuilDAffiliation(moteur.macro, moteur.catalogue,
++          moteur.affiliations, carriere, code, periode, ligne)) {
++          continue;
++        }
+         // L'INVALIDE QUI TRAVAILLE : l'artisan invalide qui exerce un
+         // commerce en 2016 n'achète aucun point du RCI ; ses points
+         // d'invalidité le couvrent (D. 635-2, depuis 2013).
+diff --git a/scripts/construire_donnees.py b/scripts/construire_donnees.py
+index 766b2a596..a7a928680 100644
+--- a/scripts/construire_donnees.py
++++ b/scripts/construire_donnees.py
+@@ -970,6 +970,9 @@ def _champs_du_paquet(p) -> dict:
+                 **({"exemption_passe_l_age": dict(zip(
+                        ("age", "depuis"), p.exemption_passe_l_age))}
+                    if p.exemption_passe_l_age else {}),
++                # Le RAAP depuis 2016 : absente, aucun seuil d'affiliation.
++                **({"seuil_d_affiliation_smic": p.seuil_d_affiliation_smic}
++                   if p.seuil_d_affiliation_smic is not None else {}),
+                 # La période de l'UNIRS de 1958 : absente, l'affiliation dès
+                 # le premier jour.
+                 **({"affiliation_des_l_age": p.affiliation_des_l_age}
+diff --git a/src/retraite_notionnelle/donnees/axes.py b/src/retraite_notionnelle/donnees/axes.py
+index 309aa77ab..9ed60ff42 100644
+--- a/src/retraite_notionnelle/donnees/axes.py
++++ b/src/retraite_notionnelle/donnees/axes.py
+@@ -52,6 +52,7 @@ COTISATION = frozenset({
+     "forfait_entier_l_annee_partielle", "cotisation_entiere_l_annee_de_cessation",
+     "cotisation_par_classes", "part_assurance_maladie_forfait",
+     "part_assurance_maladie_taux", "dispense_de_debut", "exemption_passe_l_age",
++    "seuil_d_affiliation_smic",
+     "affiliation_des_l_age", "affiliation_age_au_plus",
+     "taux_calcul_points", "points_maximum", "points_au_prorata_des_cotisations",
+     "points_minimum_annuels", "points_par_trimestre_valide",
+diff --git a/src/retraite_notionnelle/donnees/regimes.py b/src/retraite_notionnelle/donnees/regimes.py
+index d8cfd1d53..34947a4da 100644
+--- a/src/retraite_notionnelle/donnees/regimes.py
++++ b/src/retraite_notionnelle/donnees/regimes.py
+@@ -1170,6 +1170,12 @@ class PeriodeRegime:
+     #: II) : les années civiles d'après celle de l'anniversaire. ``None`` :
+     #: aucune exemption. Voir ``acquerir.exemption_passe_l_age``.
+     exemption_passe_l_age: tuple[int, int] | None = None
++    #: LE SEUIL D'AFFILIATION, en heures de SMIC horaire du 1er janvier de
++    #: l'année du revenu : sous lui, ni cotisation ni points — le RAAP depuis
++    #: les revenus de 2016, ``900.0`` (décret n° 62-420, article 2, I).
++    #: ``None`` : aucun seuil. Voir ``sousLeSeuilDAffiliation``,
++    #: moteur/js/droit/acquerir.js.
++    seuil_d_affiliation_smic: float | None = None
+     #: L'AFFILIATION À PARTIR D'UN ÂGE : rien avant l'année de cet
+     #: anniversaire, les mois depuis le sien dans son année — l'UNIRS, « au plus
+     #: tôt à partir du 21e anniversaire » (CEE 1967, p. 50), ``21.0``. ``None`` :
+@@ -2724,6 +2730,10 @@ _LECTURES: dict[str, Callable[[dict, str], object]] = {
+         else (int(p["exemption_passe_l_age"]["age"]),
+               int(p["exemption_passe_l_age"]["depuis"]))
+     ),
++    "seuil_d_affiliation_smic": lambda p, lieu: (
++        None if p.get("seuil_d_affiliation_smic") is None
++        else float(p["seuil_d_affiliation_smic"])
++    ),
+     "affiliation_des_l_age": lambda p, lieu: (
+         None if p.get("affiliation_des_l_age") is None
+         else float(p["affiliation_des_l_age"])
+diff --git a/tests/test_ircec_auteurs.py b/tests/test_ircec_auteurs.py
+index 6e5efc437..ebd81a142 100644
+--- a/tests/test_ircec_auteurs.py
++++ b/tests/test_ircec_auteurs.py
+@@ -275,3 +275,111 @@ def test_avant_2014_l_inapte_part_sans_coefficient_a_soixante_ans(simulateur, st
+     resultat = simulateur.scenario_actuel.calculer(carriere)
+     pensions = {p.regime: p for p in resultat.pensions_par_regime}
+     assert _coefficient(pensions[regime]) == 1.0
++
++
++# --- Le seuil d'affiliation du RAAP, depuis les revenus de 2016 --------------
++#
++# Décret n° 62-420, article 2, I (décret n° 2015-1877, en vigueur au 1er janvier
++# 2016) : « Seules sont tenues de cotiser les personnes […] qui, au cours de la
++# dernière année civile, ont tiré de leur activité un revenu […] d'un montant au
++# moins égal à 900 fois la valeur horaire brute du salaire minimum de croissance
++# en vigueur le 1er janvier de l'année civile considérée. » Le règlement
++# (arrêté du 13 juillet 2017, article 20) : « Les personnes dont les revenus ne
++# dépassent pas ce seuil sont exonérées du paiement de la cotisation ». Les
++# guides de la caisse le chiffrent : 10 692 € sur les revenus de 2025
++# (900 × 11,88 €), 9 135 € sur ceux de 2020 ; 8 703 € en 2016 (900 × 9,67 €).
++
++def _raap_verse(compte, annee: int, revenu: float, statut: str = "artiste_auteur",
++                regime: str = "ircec_raap") -> float:
++    from retraite_notionnelle.types_du_pont.carriere import AnneeCarriere
++
++    carriere = Carriere(
++        annee_naissance=1980, mois_naissance=6, jour_naissance=15, sexe="H",
++        age_liquidation=67,
++        lignes=[AnneeCarriere(annee=annee, affiliation=statut,
++                              trimestres_valides=4, revenu=revenu)])
++    return dict(compte.cotisation_annuelle(carriere, annee).par_regime).get(regime, 0.0)
++
++
++@pytest.mark.parametrize("annee,seuil,taux", [
++    (2016, 8_703.0, 0.05), (2020, 9_135.0, 0.08), (2025, 10_692.0, 0.08),
++])
++def test_sous_le_seuil_d_affiliation_le_raap_ne_preleve_rien(compte, annee, seuil, taux):
++    """Juste sous le seuil, rien ; juste au-dessus, le taux sur TOUT le revenu,
++    et non sur ce qui dépasse le seuil."""
++    assert _raap_verse(compte, annee, seuil - 10.0) == 0.0
++    assert _raap_verse(compte, annee, seuil + 10.0) == pytest.approx(
++        (seuil + 10.0) * taux, rel=1e-9)
++
++
++def test_le_seuil_vaut_aussi_pour_le_taux_amenage(compte):
++    """Le seuil tient à la personne : l'auteur lyrique sous 10 692 € en 2025 ne
++    cotise pas davantage au RAAP à 4 %."""
++    regime = "ircec_raap_taux_amenage"
++    assert _raap_verse(compte, 2025, 10_600.0, "auteur_lyrique", regime) == 0.0
++    assert _raap_verse(compte, 2025, 10_800.0, "auteur_lyrique", regime) == pytest.approx(
++        10_800.0 * 0.04, rel=1e-9)
++
++
++def test_avant_2016_la_classe_speciale_reste_due_sans_seuil(compte):
++    """Aucun seuil au décret avant 2016 : la classe spéciale de 448 € en 2015,
++    même sur 5 000 € de revenu."""
++    assert _raap_verse(compte, 2015, 5_000.0) == pytest.approx(448.0, abs=0.01)
++
++
++def _pensions_d_une_annee(simulateur, annee: int, revenu: float) -> dict:
++    from retraite_notionnelle.types_du_pont.carriere import AnneeCarriere
++
++    carriere = Carriere(
++        annee_naissance=1960, mois_naissance=6, jour_naissance=15, sexe="H",
++        age_liquidation=67,
++        lignes=[AnneeCarriere(annee=annee, affiliation="artiste_auteur",
++                              trimestres_valides=4, revenu=revenu)])
++    resultat = simulateur.scenario_actuel.calculer(carriere)
++    return {p.regime: p for p in resultat.pensions_par_regime}
++
++
++def test_sous_le_seuil_d_affiliation_le_raap_n_ouvre_aucun_point(simulateur):
++    """Une seule année, 2025 : 10 600 € n'ouvrent aucun point au RAAP,
++    10 800 € en ouvrent."""
++    sous = _pensions_d_une_annee(simulateur, 2025, 10_600.0)
++    dessus = _pensions_d_une_annee(simulateur, 2025, 10_800.0)
++    assert sous.get("ircec_raap") is None or sous["ircec_raap"].montant == 0.0
++    assert dessus["ircec_raap"].montant > 0.0
++
++
++def test_un_artiste_auteur_a_un_cinquieme_du_salaire_moyen_n_a_aucun_raap(simulateur):
++    """Le cas 1 de la sonde : né en 1994, artiste-auteur de 22 à 64 ans au
++    cinquième du salaire moyen, sous le seuil chaque année depuis 2016."""
++    carriere = Carriere.depuis_parcours(
++        annee_naissance=1994, sexe="H",
++        metiers=[Metier(affiliation="artiste_auteur", age_debut=22.0,
++                        niveau_salaire=0.20)],
++        age_liquidation=64.0, macro=simulateur.macro,
++    )
++    resultat = simulateur.scenario_actuel.calculer(carriere)
++    raap = [p for p in resultat.pensions_par_regime if p.regime == "ircec_raap"]
++    assert not raap or raap[0].montant == 0.0
++
++
++def test_le_seuil_lit_tout_le_revenu_artistique_de_l_annee(compte):
++    """Le seuil tient à la personne : 6 000 € d'arts graphiques et 6 000 € de
++    droits de la SACEM en 2025 font 12 000 €, au-dessus des 10 692 € ; chaque
++    part cotise à son taux, 8 % et 4 %."""
++    from retraite_notionnelle.types_du_pont.carriere import AnneeCarriere
++
++    carriere = Carriere(
++        annee_naissance=1980, mois_naissance=6, jour_naissance=15, sexe="H",
++        age_liquidation=67,
++        lignes=[AnneeCarriere(annee=2025, affiliation="artiste_auteur",
++                              trimestres_valides=4, revenu=6_000.0),
++                AnneeCarriere(annee=2025, affiliation="auteur_lyrique",
++                              trimestres_valides=0, revenu=6_000.0)])
++    verse = dict(compte.cotisation_annuelle(carriere, 2025).par_regime)
++    assert verse.get("ircec_raap", 0.0) == pytest.approx(6_000.0 * 0.08, rel=1e-9)
++    assert verse.get("ircec_raap_taux_amenage", 0.0) == pytest.approx(6_000.0 * 0.04, rel=1e-9)
++
++
++def test_le_seuil_est_atteint_a_l_egalite(compte):
++    """« au moins égal à 900 fois » : 10 692 € en 2025 cotisent."""
++    assert _raap_verse(compte, 2025, 10_692.0) == pytest.approx(10_692.0 * 0.08, rel=1e-9)

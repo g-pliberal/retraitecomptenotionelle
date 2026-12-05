@@ -1,0 +1,591 @@
+diff --git a/data/reference/legislation/journal_de_veille/2026-12-05-action-191-ircec-racl-et-coefficient-d-avant-2014.yaml b/data/reference/legislation/journal_de_veille/2026-12-05-action-191-ircec-racl-et-coefficient-d-avant-2014.yaml
+new file mode 100644
+index 000000000..4a503fe96
+--- /dev/null
++++ b/data/reference/legislation/journal_de_veille/2026-12-05-action-191-ircec-racl-et-coefficient-d-avant-2014.yaml
+@@ -0,0 +1,17 @@
++date: "2026-12-05"
++session: "action 191 : l'IRCEC, le RACL à 5 % jusqu'aux droits de 2010 et le coefficient d'anticipation d'avant 2014"
++consulte: >-
++  Décret n° 61-1304, article 3, rédactions de 1961, 2004 (LEGIARTI000006781615) et 2012
++  (LEGIARTI000025102783), avec les décrets n° 66-315 et n° 78-853 lus aux fac-similés du
++  projet ; arrêté du 21 novembre 2013, annexe (JORFARTI000028254004), colonnes
++  « COEFFICIENT ACTUEL » et article 20 du RACD ; scripts/veille_droit.py, rien de neuf
++  pour l'IRCEC.
++trouve: >-
++  Le RACL prélevait 5 % jusqu'aux droits de 2010, le modèle 6,5 % sur toute la carrière.
++  Avant 2014, les trois régimes de l'IRCEC minoraient de 5 % (RAAP) ou 6 % (RACD, RACL)
++  par année entamée avant 65 ans, quelle que soit la durée ; le modèle servait la décote
++  du régime de base. Corrigés. Détail :
++  docs/feuille_de_route/191/2026-12-05-ircec-racl-a-5-pour-cent-et-coefficient-d-avant-2014.md.
++reste: >-
++  Les règlements d'avant 2014 (Bulletin officiel) diraient depuis quand le coefficient vaut.
++  Le seuil de 900 SMIC horaires du RAAP et les minima de points sont la suite du chantier.
+diff --git a/data/reference/regimes/_schema.yaml b/data/reference/regimes/_schema.yaml
+index f9f108c68..084db40dd 100644
+--- a/data/reference/regimes/_schema.yaml
++++ b/data/reference/regimes/_schema.yaml
+@@ -618,7 +618,10 @@ champs_periode:
+     description: "âge de la pension spéciale de qui n'a pas d'autre pension de base"
+     defaut: null
+ 
+-  decote_par_trimestre: "abattement par trimestre manquant (fraction, null si aucun)"
++  decote_par_trimestre: >-
++    abattement par trimestre manquant (fraction, null si aucun) ; sous
++    `abattement_points: ircec_avant_2014`, le quart du taux annuel de
++    l'IRCEC, qui se compte par bloc de quatre trimestres
+ 
+   bareme_decote:
+     description: >-
+@@ -962,7 +965,7 @@ champs_periode:
+       les autres barèmes sont décrits dans la fiche à laquelle la période
+       renvoie.
+     renvoi: true
+-    valeurs: ["decote_du_regime_de_base", "agirc_arrco", "ircantec", "ircec", "ircec_age_seul", "cavom"]
++    valeurs: ["decote_du_regime_de_base", "agirc_arrco", "ircantec", "ircec", "ircec_avant_2014", "ircec_age_seul", "cavom"]
+     defaut: decote_du_regime_de_base
+ 
+   bareme_anticipation:
+diff --git a/data/reference/regimes/ircec_raap.yaml b/data/reference/regimes/ircec_raap.yaml
+index f12652a96..e674b11a4 100644
+--- a/data/reference/regimes/ircec_raap.yaml
++++ b/data/reference/regimes/ircec_raap.yaml
+@@ -36,8 +36,9 @@ inventaire:
+     classe A d'office jusqu'en 2004, et la forme d'avant 1981 n'est pas
+     connue (8 %). Le seuil d'affiliation de 900 SMIC horaires n'est pas
+     appliqué, ni le minimum de trente points.
+-    La minoration de l'IRCEC est lue depuis 2014 ; avant, et pour les
+-    générations nées avant 1955 jusqu'en 2024, elle est approchée (voir
++    La minoration de l'IRCEC est lue depuis 2014 ; avant, le coefficient
++    de 2013 est présumé depuis l'origine du régime, et les générations
++    nées avant 1955 jusqu'en 2024 restent approchées (voir
+     `docs/limites.md`).
+ structure:
+   type_calcul: points
+@@ -46,21 +47,30 @@ liquidation:
+     au: 2014-01-01
+     age_ouverture: 62
+     age_ouverture_par_generation: age_legal_par_generation
+-    age_taux_plein: 67
+-    age_taux_plein_par_generation: age_annulation_decote
++    age_taux_plein: 65
+     duree_requise_trimestres: 172
+     duree_requise_par_generation: duree_requise_par_generation
+     taux_plein: 1.0
+     salaire_reference: carriere_entiere
+     decote_par_trimestre: 0.0125
+     surcote_par_trimestre: null
++    abattement_points: minoration_ircec_avant_2014
++    age_sans_coefficient_de_l_inapte: 60
++    textes:
++      abattement_points: {id: JORFARTI000028254004, depuis: "2013-11-21"}
+     avantages_non_contributifs: [reversion]
+     notes: >-
+-      LIQUIDATIONS ANTÉRIEURES À 2014 : le règlement servait alors le
+-      taux plein à soixante-cinq ans, et ses coefficients d'anticipation,
+-      que l'arrêté du 21 novembre 2013 a remplacés, ne sont pas reproduits
+-      au Journal officiel. La période garde la décote du régime de base,
+-      faute d'eux.
++      LIQUIDATIONS ANTÉRIEURES À 2014 : le taux plein à soixante-cinq
++      ans, et le « COEFFICIENT ACTUEL » de l'annexe du règlement dans
++      l'arrêté du 21 novembre 2013 (JORFARTI000028254004) : 5 % par bloc
++      de un à quatre trimestres d'anticipation, 25 % à vingt trimestres,
++      la durée d'assurance n'y changeant rien (fiche
++      `minoration_ircec_avant_2014`, qui présume ce coefficient depuis
++      l'origine du régime, faute des règlements d'avant). L'inapte au
++      travail, sans coefficient dès soixante ans, comme au RACD : présumé,
++      l'ancien article n'étant pas lu, et le moteur le servait déjà par la
++      décote du régime de base. Avant soixante ans, âge minimum de
++      l'annexe, la décote du régime de base, comme avant.
+       COTISATION AVANT 1981 : le décret n° 62-420 dans sa rédaction
+       d'origine n'est pas dans l'index LEGI, et rien n'y dit comment le
+       régime appelait ses cotisations avant les cinq classes de 1981. La
+diff --git a/data/reference/regimes/ircec_racd.yaml b/data/reference/regimes/ircec_racd.yaml
+index 48df1e1c9..0241f2c8f 100644
+--- a/data/reference/regimes/ircec_racd.yaml
++++ b/data/reference/regimes/ircec_racd.yaml
+@@ -31,8 +31,9 @@ inventaire:
+     Le barème du point est celui du seul mémo 2026 de l'IRCEC, appliqué en
+     rendement à toute la carrière ; le plafond de 597 500 € est arrondi à
+     treize plafonds de la Sécurité sociale.
+-    La minoration de l'IRCEC est lue depuis 2014 ; avant, et pour les
+-    générations nées avant 1955 jusqu'en 2024, elle est approchée (voir
++    La minoration de l'IRCEC est lue depuis 2014 ; avant, le coefficient
++    de 2013 est présumé depuis l'origine du régime, et les générations
++    nées avant 1955 jusqu'en 2024 restent approchées (voir
+     `docs/limites.md`).
+ structure:
+   type_calcul: points
+@@ -41,21 +42,31 @@ liquidation:
+     au: 2014-01-01
+     age_ouverture: 62
+     age_ouverture_par_generation: age_legal_par_generation
+-    age_taux_plein: 67
+-    age_taux_plein_par_generation: age_annulation_decote
++    age_taux_plein: 65
+     duree_requise_trimestres: 172
+     duree_requise_par_generation: duree_requise_par_generation
+     taux_plein: 1.0
+     salaire_reference: carriere_entiere
+-    decote_par_trimestre: 0.0125
++    decote_par_trimestre: 0.015
+     surcote_par_trimestre: null
++    abattement_points: minoration_ircec_avant_2014
++    textes:
++      abattement_points: {id: JORFARTI000028254004, depuis: "2013-11-21"}
++    age_sans_coefficient_de_l_inapte: 60
+     avantages_non_contributifs: [reversion]
+     notes: >-
+-      LIQUIDATIONS ANTÉRIEURES À 2014 : le règlement servait alors le
+-      taux plein à soixante-cinq ans, et ses coefficients d'anticipation,
+-      que l'arrêté du 21 novembre 2013 a remplacés, ne sont pas reproduits
+-      au Journal officiel. La période garde la décote du régime de base,
+-      faute d'eux.
++      LIQUIDATIONS ANTÉRIEURES À 2014 : le taux plein à soixante-cinq
++      ans, et le « COEFFICIENT ACTUEL » de l'annexe du règlement dans
++      l'arrêté du 21 novembre 2013 (JORFARTI000028254004) : 6 % par bloc
++      de un à quatre trimestres d'anticipation, 30 % à vingt trimestres,
++      la durée d'assurance n'y changeant rien (fiche
++      `minoration_ircec_avant_2014`, qui présume ce coefficient depuis
++      l'origine du régime, faute des règlements d'avant).
++      L'inapte au travail, sans coefficient dès soixante ans : l'ancien
++      article 20 du règlement, que l'arrêté de 2013 récrit, ouvrait la
++      pension entière à qui était « âgé d'au moins 65 ans ou d'au moins
++      60 ans en cas d'inaptitude au travail ». Avant soixante ans, âge
++      minimum de l'annexe, la décote du régime de base, comme avant.
+       TAUX : « la cotisation complémentaire […] est fixée à 8 % de la
+       totalité du montant des droits perçus pendant l'année dans la limite
+       d'un maximum fixé par le règlement » (décret n° 64-226, art. 2,
+diff --git a/data/reference/regimes/ircec_racl.yaml b/data/reference/regimes/ircec_racl.yaml
+index c75b0795a..75242232a 100644
+--- a/data/reference/regimes/ircec_racl.yaml
++++ b/data/reference/regimes/ircec_racl.yaml
+@@ -27,15 +27,17 @@ inventaire:
+   statuts: [auteur_lyrique]
+   textes:
+     - {reference: "décret n° 61-1304 du 4 décembre 1961 relatif au régime d'assurance vieillesse complémentaire des auteurs et compositeurs de musique, article 1", id: LEGIARTI000006781613}
++    - {reference: "décret n° 61-1304, article 3 : 5 % des droits de l'année précédente, 6,5 % depuis le 1er janvier 2012", id: LEGIARTI000025102783}
+     - {reference: "arrêté du 9 mars 1987 portant approbation des modifications apportées aux régimes complémentaires de retraite", id: LEGIARTI000006784842}
+     - {reference: "mémo des valeurs 2026 de l'IRCEC (6,5 % des droits, prix d'achat 10,304 €, valeur de service 0,618 €)", id: null}
+   manque: >-
+-    Le taux de 6,5 % et le barème du point viennent du seul mémo 2026 de
+-    l'IRCEC, appliqués à toute la carrière ; le seuil d'affiliation (3 170
++    Le barème du point vient du seul mémo 2026 de l'IRCEC, appliqué à
++    toute la carrière ; le seuil d'affiliation (3 170
+     €) est ignoré et le plafond de 435 938 € arrondi à huit plafonds de la
+     Sécurité sociale.
+-    La minoration de l'IRCEC est lue depuis 2014 ; avant, et pour les
+-    générations nées avant 1955 jusqu'en 2024, elle est approchée (voir
++    La minoration de l'IRCEC est lue depuis 2014 ; avant, le coefficient
++    de 2013 est présumé depuis l'origine du régime, et les générations
++    nées avant 1955 jusqu'en 2024 restent approchées (voir
+     `docs/limites.md`).
+ structure:
+   type_calcul: points
+@@ -44,26 +46,36 @@ liquidation:
+     au: 2014-01-01
+     age_ouverture: 62
+     age_ouverture_par_generation: age_legal_par_generation
+-    age_taux_plein: 67
+-    age_taux_plein_par_generation: age_annulation_decote
++    age_taux_plein: 65
+     duree_requise_trimestres: 172
+     duree_requise_par_generation: duree_requise_par_generation
+     taux_plein: 1.0
+     salaire_reference: carriere_entiere
+-    decote_par_trimestre: 0.0125
++    decote_par_trimestre: 0.015
+     surcote_par_trimestre: null
++    abattement_points: minoration_ircec_avant_2014
++    age_sans_coefficient_de_l_inapte: 60
++    textes:
++      abattement_points: {id: JORFARTI000028254004, depuis: "2013-11-21"}
+     avantages_non_contributifs: [reversion]
+     notes: >-
+-      LIQUIDATIONS ANTÉRIEURES À 2014 : le règlement servait alors le
+-      taux plein à soixante-cinq ans, et ses coefficients d'anticipation,
+-      que l'arrêté du 21 novembre 2013 a remplacés, ne sont pas reproduits
+-      au Journal officiel. La période garde la décote du régime de base,
+-      faute d'eux.
+-      TAUX : le décret ne fixe qu'un seuil d'affiliation et renvoie au
+-      règlement (décret n° 61-1304, art. 1, LEGIARTI000006781613,
+-      LEGIARTI000018123908 dès 2004 ; arrêté du 9 mars 1987,
+-      LEGIARTI000006784842, statuts modifiés sans être reproduits) ; le
+-      mémo 2026 de l'IRCEC écrit 6,5 % des droits compris entre 3 170,46 €
++      LIQUIDATIONS ANTÉRIEURES À 2014 : le taux plein à soixante-cinq
++      ans, et le « COEFFICIENT ACTUEL » de l'annexe du règlement dans
++      l'arrêté du 21 novembre 2013 (JORFARTI000028254004) : 6 % par bloc
++      de un à quatre trimestres d'anticipation, 30 % à vingt trimestres,
++      la durée d'assurance n'y changeant rien (fiche
++      `minoration_ircec_avant_2014`, qui présume ce coefficient depuis
++      l'origine du régime, faute des règlements d'avant). L'inapte au
++      travail, sans coefficient dès soixante ans, comme au RACD : présumé,
++      l'ancien article n'étant pas lu, et le moteur le servait déjà par la
++      décote du régime de base. Avant soixante ans, âge minimum de
++      l'annexe, la décote du régime de base, comme avant.
++      TAUX : l'article 3 du décret n° 61-1304 le fixe, 5 % jusqu'aux
++      droits de 2010 et 6,5 % depuis (voir les périodes de cotisation) ;
++      l'article 1er ne fixe qu'un seuil d'affiliation et renvoie au
++      règlement (LEGIARTI000006781613, LEGIARTI000018123908 dès 2004 ;
++      arrêté du 9 mars 1987, LEGIARTI000006784842, statuts modifiés sans
++      être reproduits) ; le mémo 2026 de l'IRCEC écrit 6,5 % des droits compris entre 3 170,46 €
+       et 435 938,46 € — un peu plus de neuf plafonds, la fiche s'arrête à
+       huit, borne la plus proche, et ignore le seuil. POINTS : prix
+       d'achat 10,304 €, valeur de service 0,618 € en 2026, soit 6,0
+@@ -133,7 +145,17 @@ liquidation:
+       `docs/limites.md`).
+       Taux, assiette et points : ceux de la première période.
+ cotisation:
++  # Le taux du décret n° 61-1304, article 3, daté par l'année des droits : la
++  # cotisation de l'année N porte sur les droits de N-1. « 5 p. 100 des droits
++  # perçus pendant l'année précédente » de 1961 (JO du 6 décembre 1961) à la
++  # rédaction du 29 mai 2004 (LEGIARTI000006781615), lu aussi aux décrets
++  # n° 66-315 et n° 78-853 ; « 6,5 % » depuis le 1er janvier 2012 (décret
++  # n° 2011-2074, LEGIARTI000025102783), donc sur les droits de 2011.
+   - du: 1962-01-01
++    au: 2011-01-01
++    assiette: plafonnee_8_pass
++    taux_cotisation_retraite: 0.0500
++  - du: 2011-01-01
+     au: 2014-01-01
+     assiette: plafonnee_8_pass
+     taux_cotisation_retraite: 0.0650
+diff --git a/data/reference/regles/minoration_ircec.yaml b/data/reference/regles/minoration_ircec.yaml
+index 9f22d5e55..a6976095a 100644
+--- a/data/reference/regles/minoration_ircec.yaml
++++ b/data/reference/regles/minoration_ircec.yaml
+@@ -12,18 +12,17 @@ etat: approchee
+ effet: >-
+   Tout départ anticipé d'un artiste-auteur, d'un auteur dramatique ou d'un compositeur
+   qui n'a pas sa durée : à soixante-deux ans, 20 % de minoration au lieu de 25.
+-  La maille est l'année entamée, comme dans l'annexe de 2013. Restent approchés
+-  : les liquidations d'avant 2014, sous la décote du régime de base faute du tableau
+-  de l'ancien règlement, et les générations nées avant 1955 de 2014 à 2024, qui
+-  avaient leurs propres coefficients (voir docs/limites.md).
++  La maille est l'année entamée, comme dans l'annexe de 2013. Reste approché : les
++  générations nées avant 1955 de 2014 à 2024, qui avaient leurs propres coefficients
++  (voir docs/limites.md). Avant 2014 : la fiche `minoration_ircec_avant_2014`.
+ sources:
+   lu_le: 2026-09-22
+   prochaine_relecture: 2027-03-31
+   a_relire:
+   - >-
+-    Le tableau d'anticipation des règlements d'avant 2014 n'est pas au Journal officiel
+-    ; le chercher dans les archives de l'IRCEC ou dans les arrêtés de 1978 et de
+-    1987.
++    Le tableau d'anticipation des règlements d'avant 2014 n'est au Journal officiel que
++    par la colonne « COEFFICIENT ACTUEL » de l'annexe de 2013 : fiche
++    `minoration_ircec_avant_2014`.
+   lectures:
+   - type: jorf
+     reference: >-
+diff --git a/data/reference/regles/minoration_ircec_avant_2014.yaml b/data/reference/regles/minoration_ircec_avant_2014.yaml
+new file mode 100644
+index 000000000..491852197
+--- /dev/null
++++ b/data/reference/regles/minoration_ircec_avant_2014.yaml
+@@ -0,0 +1,68 @@
++schema_version: 1
++id: minoration_ircec_avant_2014
++intitule: >-
++  Minoration des trois régimes de l'IRCEC (RAAP, RACD, RACL) pour une pension qui prend
++  effet avant le 1er janvier 2014 : le « coefficient actuel » des annexes de l'arrêté du
++  21 novembre 2013, par bloc de un à quatre trimestres d'anticipation avant soixante-cinq
++  ans, 5 % au RAAP (25 % au plus), 6 % au RACD et au RACL (30 % au plus), quelle que soit
++  la durée d'assurance.
++regimes: [ircec_raap, ircec_racd, ircec_racl]
++etat: approchee
++etape: liquider_chaque_regime
++effet: >-
++  Tout auteur parti avant soixante-cinq ans avant 2014, carrière complète ou non : à
++  soixante ans, 25 % de moins au RAAP et 30 % au RACD et au RACL. Le moteur servait la
++  décote du régime de base, que la durée annule : un auteur né en 1948, carrière complète,
++  parti à soixante ans en 2008, n'avait aucun abattement. La fiche est approchée sur deux
++  points : le coefficient est lu tel qu'il valait le 21 novembre 2013, et présumé depuis
++  l'origine de chaque régime ; la condition d'âge seul est présumée. Au RACD, l'arrêté
++  de 2013 cite de l'ancien article 20 « âgé d'au moins 65 ans ou d'au moins 60 ans en
++  cas d'inaptitude au travail », mais non son troisième alinéa (« Toutefois, […] la
++  retraite à partir de 60 ans »), dont le sujet n'est pas lu ; au RAAP et au RACL,
++  l'ancien article n'est pas lu. L'inapte est servi sans coefficient dès soixante ans
++  dans les trois régimes (lu au RACD, présumé ailleurs). Avant soixante ans, âge minimum
++  de liquidation de l'annexe, la carrière longue garde la décote du régime de base,
++  faute de texte.
++sources:
++  lu_le: 2026-12-04
++  prochaine_relecture: 2027-03-31
++  a_relire:
++  - >-
++    Les règlements d'avant 2014 : les statuts de l'IRCEC approuvés le 30 juin 2004
++    (Bulletin officiel santé n° 2004/37) pour le RAAP, les règlements du RACL (arrêté du
++    22 décembre 1978) et du RACD (arrêté du 4 juillet 1980), publiés au Bulletin officiel ;
++    ils diraient depuis quand le coefficient vaut, et la condition d'âge du RAAP et du RACL.
++  lectures:
++  - type: jorf
++    reference: >-
++      Arrêté du 21 novembre 2013 (JORFTEXT000028253994), annexe (JORFARTI000028254004), Journal
++      officiel du 1er décembre 2013, lu dans l'index JORF du dépôt : les annexes de
++      coefficients des trois règlements, colonne « COEFFICIENT ACTUEL » par « NOMBRE de
++      trimestres d'anticipation » : RAAP « 20 25 % […] 16 20 % […] 12 15 % […] 8 10 % […]
++      4 5 % […] 1 5 % » ; RACL et RACD « 20 30 % […] 16 24 % […] 12 18 % […] 8 12 % […] 4 6
++      % […] 1 6 % ». Au RACD (III), les mots « être âgé d'au moins 65 ans ou d'au moins 60
++      ans en cas d'inaptitude au travail reconnue dans les conditions fixées à l'article 19 »
++      sont remplacés : c'était la condition de la pension entière jusqu'en 2013.
++    date: 2026-11-24
++textes_a_rattacher:
++- id: JORFTEXT000028253994
++  reference: >-
++    arrêté du 21 novembre 2013, annexe (JORFARTI000028254004) : annexes de coefficients des
++    règlements du RAAP, du RACL et du RACD, colonne « COEFFICIENT ACTUEL »
++code:
++  interrupteurs:
++    abattement_points: ircec_avant_2014
++  moteur: >-
++    `abattement_points: ircec_avant_2014` : par bloc de un à quatre trimestres
++    d'anticipation avant l'âge du taux plein de la période (soixante-cinq ans), le taux
++    annuel du régime, quatre fois son `decote_par_trimestre` (5 % au RAAP, 6 % au RACD et
++    au RACL), cinq blocs au plus (vingt trimestres, l'annexe s'arrêtant à soixante ans) ; la durée d'assurance n'y change rien. Avant soixante ans,
++    la décote du régime de base. L'inapte est servi sans coefficient dès soixante ans
++    (`age_sans_coefficient_de_l_inapte`).
++  javascript: >-
++    moteur/js/droit/liquider.js : abattementPoints, abattementIrcec,
++    inapteSansCoefficient ; moteur/js/droit/ouvrir.js : ageTauxPlein
++  parametres: >-
++    regimes/ircec_raap.yaml, regimes/ircec_racd.yaml, regimes/ircec_racl.yaml : age_taux_plein,
++    decote_par_trimestre, age_sans_coefficient_de_l_inapte, du
++  tests: [tests/test_ircec_auteurs.py]
+diff --git a/docs/feuille_de_route/191/2026-12-05-ircec-racl-a-5-pour-cent-et-coefficient-d-avant-2014.md b/docs/feuille_de_route/191/2026-12-05-ircec-racl-a-5-pour-cent-et-coefficient-d-avant-2014.md
+new file mode 100644
+index 000000000..4f4affc50
+--- /dev/null
++++ b/docs/feuille_de_route/191/2026-12-05-ircec-racl-a-5-pour-cent-et-coefficient-d-avant-2014.md
+@@ -0,0 +1,48 @@
++# L'IRCEC : le RACL à 5 % jusqu'aux droits de 2010, et le coefficient d'anticipation d'avant 2014
++
++**La demande.** Intégrer les corrections prêtes du dossier de l'IRCEC
++(préparation du 24 novembre, fac-similés du projet lus les 29 et 30
++novembre) : règle 1, sans décision du propriétaire. Sur Opus 5.5 ; aucun
++autre chantier sur l'IRCEC. Sont faits ici les cas 4 et 5 du dossier ; le
++seuil de 900 SMIC horaires et les minima de points suivent.
++
++**Les textes.** Décret n° 61-1304, article 3 : « 5 p. 100 des droits perçus
++pendant l'année précédente » (1961, 1966, 1978, 2004), « 6,5 % » depuis le
++1er janvier 2012 (décret n° 2011-2074, LEGIARTI000025102783), donc sur les
++droits de 2011. Arrêté du 21 novembre 2013 (JORFARTI000028254004), colonne
++« COEFFICIENT ACTUEL » des trois annexes : 5 % par bloc de un à quatre
++trimestres avant 65 ans au RAAP (25 % au plus), 6 % au RACD et au RACL
++(30 % au plus) ; au RACD, l'ancien article 20 : « âgé d'au moins 65 ans ou
++d'au moins 60 ans en cas d'inaptitude au travail ».
++
++**Fait.** `ircec_racl.yaml` : 5 % jusqu'aux droits de 2010. Une fiche neuve,
++`minoration_ircec_avant_2014`, et un mode `abattement_points:
++ircec_avant_2014` (`abattementIrcec`, `moteur/js/droit/liquider.js`) : les
++périodes d'avant 2014 des trois régimes prennent le taux plein à 65 ans et
++ce coefficient, sans effet de la durée. L'inapte est sans coefficient dès
++60 ans (lu au RACD, présumé ailleurs, comme le moteur le servait déjà).
++Au-delà de vingt trimestres d'anticipation (sous 60 ans), aucun texte : la
++décote du régime de base, comme avant.
++
++**Ce qui bouge.** Auteur lyrique né en 1950, de 25 à 65 ans : RACL de
++4 782 € à 3 818 € par an (−20 %). Auteurs nés en 1948, carrière complète,
++partis à 60 ans en 2008 : aucun abattement avant ; RAAP −25 %, RACD et RACL
++−30 %. Témoins : 13 sur 988 au scénario 1, tous des statuts d'auteur, de
++−0,7 % à −9,5 %.
++
++**Présumé, déclaré dans la fiche (`approchee`).** Le coefficient est lu tel
++qu'il valait en novembre 2013, présumé depuis l'origine des régimes ; la
++condition d'âge seul est présumée au RAAP et au RACL, et le troisième alinéa
++de l'ancien article 20 du RACD n'est pas lu. Les règlements d'avant 2014
++sont au Bulletin officiel, non au Journal officiel.
++
++**La relecture** (Fable 5.2) : l'inapte du RAAP et du RACL perdait son taux
++plein, et la carrière longue sous 60 ans un abattement sans texte ; corrigés
++et testés. L'inventaire refait.
++
++**Vérifié.** `tests/test_ircec_auteurs.py` (31), la suite rapide (8 289),
++les confrontations légères et `test_simulateur.py`.
++
++**Reste, hors de cette étape.** Le RACL de 2014 à 2025 minore l'inapte,
++contre son article 21 a) ; l'âge d'ouverture d'avant 2014 suit l'âge légal
++de la génération, l'annexe dit 60 ans (relevés par le relecteur).
+diff --git a/moteur/js/droit/liquider.js b/moteur/js/droit/liquider.js
+index 115a55dcb..37cff1e26 100644
+--- a/moteur/js/droit/liquider.js
++++ b/moteur/js/droit/liquider.js
+@@ -4873,6 +4873,28 @@ const MINORATION_RACL_2014 = new Map([
+ 
+ export function abattementIrcec(moteur, periode, carriere, trimestres, requis, ageLiquidation,
+   anneeLiquidation) {
++  if (periode.abattement_points === "ircec_avant_2014") {
++    // Avant 2014, le « COEFFICIENT ACTUEL » des annexes de l'arrêté du
++    // 21 novembre 2013 : par bloc de un à quatre trimestres d'anticipation
++    // avant l'âge du taux plein de la période (soixante-cinq ans), le taux
++    // annuel du régime — `decote_par_trimestre` × 4, 5 % au RAAP, 6 % au
++    // RACD et au RACL —, cinq blocs au plus, sans que la durée y change rien.
++    // Au-delà de vingt trimestres, sous l'âge minimum de liquidation de
++    // l'annexe (soixante ans), aucun texte lu : la décote du régime de base,
++    // comme avant.
++    const ageNormal = ouvrir.ageTauxPlein(moteur, periode, carriere);
++    if (ageLiquidation >= ageNormal - 1e-9) {
++      return 1.0;
++    }
++    const anticipation = auTrimestreSuperieur((ageNormal - ageLiquidation) * 4);
++    if (anticipation > 20) {
++      return abattementRegimeDeBase(
++        moteur, periode, carriere, trimestres, requis, ageLiquidation, anneeLiquidation,
++      );
++    }
++    const blocs = Math.ceil(anticipation / 4);
++    return Math.max(0.0, 1.0 - 4 * periode.decote_par_trimestre * blocs);
++  }
+   if (periode.abattement_points === "ircec_age_seul" && carriere.annee_naissance < 1955) {
+     // Les générations d'avant 1955 ont leur annexe (arrêté du 21 novembre 2013).
+     const [ageNormal, bareme] = MINORATION_RACL_2014.get(
+@@ -5246,6 +5268,7 @@ export function abattementPoints(moteur, periode, carriere, trimestres, requis,
+       abattement = candidats.length ? Math.max(...candidats) : 1.0;
+     }
+   } else if (periode.abattement_points === "ircec"
++    || periode.abattement_points === "ircec_avant_2014"
+     || periode.abattement_points === "ircec_age_seul"
+     || periode.abattement_points === "cavom") {
+     abattement = abattementIrcec(
+diff --git a/tests/test_ircec_auteurs.py b/tests/test_ircec_auteurs.py
+index 4c06b8e14..6e5efc437 100644
+--- a/tests/test_ircec_auteurs.py
++++ b/tests/test_ircec_auteurs.py
+@@ -166,3 +166,112 @@ def test_la_classe_speciale_coute_ce_que_le_decret_de_l_exercice_fixe(
+         for revenu in (10_000.0, 90_000.0):
+             montant, _ = classes.cotisation("ircec_raap", annee, revenu)
+             assert montant == pytest.approx(attendu, abs=0.01), (annee, revenu)
++
++
++# --- Le RACL à 5 % jusqu'aux droits de 2010 --------------------------------
++#
++# Décret n° 61-1304, article 3 : « 5 p. 100 des droits perçus pendant l'année
++# précédente » de 1961 (fac-similé du JO du 6 décembre 1961) à la rédaction du
++# 29 mai 2004 (LEGIARTI000006781615) ; « 6,5 % » depuis le 1er janvier 2012
++# (décret n° 2011-2074, LEGIARTI000025102783). La cotisation de 2012 porte sur
++# les droits de 2011 : le modèle, qui date la cotisation par l'année des
++# droits, prend 5 % jusqu'aux droits de 2010 et 6,5 % depuis ceux de 2011.
++
++@pytest.fixture(scope="module")
++def compte(simulateur):
++    from facade import ConstructeurCompte
++    from retraite_notionnelle import Parametres
++
++    return ConstructeurCompte(
++        simulateur.macro, simulateur.catalogue, simulateur.affiliations,
++        simulateur.indexation, Parametres())
++
++
++def _racl_verse(compte, annee: int, droits: float) -> float:
++    from retraite_notionnelle.types_du_pont.carriere import AnneeCarriere
++
++    carriere = Carriere(
++        annee_naissance=1960, mois_naissance=6, jour_naissance=15, sexe="H",
++        age_liquidation=67,
++        lignes=[AnneeCarriere(annee=annee, affiliation="auteur_lyrique",
++                              trimestres_valides=4, revenu=droits)])
++    return dict(compte.cotisation_annuelle(carriere, annee).par_regime)["ircec_racl"]
++
++
++@pytest.mark.parametrize("annee,taux", [
++    (1975, 0.05), (1990, 0.05), (2003, 0.05), (2010, 0.05),
++    (2011, 0.065), (2013, 0.065), (2020, 0.065),
++])
++def test_le_racl_preleve_5_pour_cent_jusqu_aux_droits_de_2010(compte, annee, taux):
++    """20 000 € de droits, sous le plafond : 1 000 € en 2010, 1 300 € en 2011."""
++    assert _racl_verse(compte, annee, 20_000.0) == pytest.approx(20_000.0 * taux, rel=1e-9)
++
++
++# --- Le coefficient d'anticipation d'avant 2014 ------------------------------
++#
++# Arrêté du 21 novembre 2013 (JORFARTI000028254004), annexes des trois
++# règlements, colonne « COEFFICIENT ACTUEL », par trimestre d'anticipation
++# avant soixante-cinq ans : RAAP « 20 25 % […] 4 5 % […] 1 5 % » ; RACL et
++# RACD « 20 30 % […] 4 6 % […] 1 6 % ». Un à quatre trimestres font une année,
++# et la durée d'assurance n'y change rien : la colonne n'a qu'une entrée.
++
++def _coefficient(pension) -> float:
++    detail = pension.detail
++    if "coefficient d'anticipation" not in detail:
++        return 1.0
++    return float(detail.split("coefficient d'anticipation ")[1].split()[0])
++
++
++@pytest.mark.parametrize("statut,regime,attendu", [
++    ("artiste_auteur", "ircec_raap", 0.75),
++    ("auteur_dramatique", "ircec_racd", 0.70),
++    ("auteur_lyrique", "ircec_racl", 0.70),
++])
++def test_avant_2014_soixante_ans_et_carriere_complete_minorent_quand_meme(
++        simulateur, statut, regime, attendu):
++    """Né en 1948, de 20 à 60 ans, départ en 2008 : vingt trimestres
++    d'anticipation, 25 % au RAAP, 30 % au RACD et au RACL, malgré les
++    160 trimestres de la génération."""
++    _, pensions = _calculer(simulateur, statut, 1948, 20.0, 60.0)
++    assert _coefficient(pensions[regime]) == pytest.approx(attendu, abs=1e-9)
++
++
++@pytest.mark.parametrize("statut,regime,attendu", [
++    ("artiste_auteur", "ircec_raap", 0.90),
++    ("auteur_dramatique", "ircec_racd", 0.88),
++    ("auteur_lyrique", "ircec_racl", 0.88),
++])
++def test_avant_2014_une_annee_entamee_compte_entiere(simulateur, statut, regime, attendu):
++    """Né en 1949, départ à 63 ans et 9 mois en 2012 : cinq trimestres avant
++    65 ans, deux blocs, 10 % au RAAP, 12 % au RACD et au RACL."""
++    _, pensions = _calculer(simulateur, statut, 1949, 20.0, 63.75)
++    assert _coefficient(pensions[regime]) == pytest.approx(attendu, abs=1e-9)
++
++
++@pytest.mark.parametrize("statut,regime", [
++    ("artiste_auteur", "ircec_raap"),
++    ("auteur_dramatique", "ircec_racd"),
++    ("auteur_lyrique", "ircec_racl"),
++])
++def test_avant_2014_soixante_cinq_ans_ne_minore_rien(simulateur, statut, regime):
++    _, pensions = _calculer(simulateur, statut, 1946, 20.0, 65.0)
++    assert _coefficient(pensions[regime]) == 1.0
++
++
++@pytest.mark.parametrize("statut,regime", [
++    ("artiste_auteur", "ircec_raap"),
++    ("auteur_dramatique", "ircec_racd"),
++    ("auteur_lyrique", "ircec_racl"),
++])
++def test_avant_2014_l_inapte_part_sans_coefficient_a_soixante_ans(simulateur, statut, regime):
++    """« âgé d'au moins 65 ans ou d'au moins 60 ans en cas d'inaptitude au
++    travail » (ancien article 20 du RACD, cité par l'arrêté de 2013)."""
++    carriere = Carriere.depuis_parcours(
++        annee_naissance=1948, sexe="H",
++        metiers=[Metier(affiliation=statut, age_debut=30.0, niveau_salaire=1.0)],
++        age_liquidation=60.0, macro=simulateur.macro,
++        invalidite={"pension": None, "inaptitude": True, "radiation": None},
++    )
++    resultat = simulateur.scenario_actuel.calculer(carriere)
++    pensions = {p.regime: p for p in resultat.pensions_par_regime}
++    assert _coefficient(pensions[regime]) == 1.0
+diff --git a/tests/test_simulateur.py b/tests/test_simulateur.py
+index e93c30513..b02ef5fec 100644
+--- a/tests/test_simulateur.py
++++ b/tests/test_simulateur.py
+@@ -9537,8 +9537,8 @@ def test_le_racl_n_a_rejoint_les_deux_autres_qu_en_2025(simulateur):
+     renvoi au régime de base, et seul l'âge ouvrait le taux plein : une
+     compositrice partie à soixante-deux ans avec toute sa durée perdait le
+     quart de sa pension. L'arrêté du 13 mai 2025 l'aligne sur le RAAP et le
+-    RACD. Avant 2014, la fiche garde la décote du régime de base, faute des
+-    coefficients du règlement de 1978.
++    RACD. Avant 2014, le coefficient actuel de l'annexe de 2013, par l'âge
++    seul (`tests/test_ircec_auteurs.py`).
+     """
+     scenario = simulateur.scenario_actuel
+     carriere = simulateur.carriere_simple(
+@@ -9559,7 +9559,7 @@ def test_le_racl_n_a_rejoint_les_deux_autres_qu_en_2025(simulateur):
+         nouveau, carriere, 180, 172, 62.0, 2022) == pytest.approx(1.0)
+ 
+     avant_2014 = _periode(simulateur, "ircec_racd", 2010)
+-    assert avant_2014.abattement_points == "decote_du_regime_de_base"
++    assert avant_2014.abattement_points == "ircec_avant_2014"
+     assert _periode(simulateur, "ircec_racd", 2014).abattement_points == "ircec"
+ 
+ 

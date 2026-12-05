@@ -1,0 +1,83 @@
+From 53365ff7e1d6771e4d36bb8b803f0610930ee9da Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 22 Nov 2026 16:36:46 +0000
+Subject: [PATCH 3/3] =?UTF-8?q?Action=20137=20:=20la=20confrontation=20sus?=
+ =?UTF-8?q?pendue,=20l'=C3=A9tape=20A=20attend=20l'=C3=A9tat=20calcul?=
+ =?UTF-8?q?=C3=A9?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Le propriétaire choisit de finir et ranger avant d'ajouter : la note et la
+reprise de l'action le disent, et l'ordre du rangement.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01FVFLAmVLP3uxaqRXhWF4k3
+---
+ docs/feuille_de_route.md                      | 15 +++++------
+ .../137/2026-11-22-references-de-la-carte.md  | 26 ++++++++++++++++---
+ 2 files changed, 29 insertions(+), 12 deletions(-)
+
+diff --git a/docs/feuille_de_route.md b/docs/feuille_de_route.md
+index 85a99987..cdcae10f 100644
+--- a/docs/feuille_de_route.md
++++ b/docs/feuille_de_route.md
+@@ -6306,14 +6306,13 @@ mémoire sur le seul code du modèle ; `actions/cache` sur GitHub.
+ ### 137. Les autres modèles publics : le registre exhaustif, puis leur confrontation — `en cours`
+ 
+ **Reprise, au 22 novembre 2026.** Fait : le registre (71 modèles) ;
+-TRAJECTOiRE 3.3.2 confronté chaque lundi dans GitHub ; et, le 22 novembre,
+-la carte de justesse dit de chaque règle à quoi elle se confronte : une
+-référence officielle, un autre modèle, une source à rejouer, ou rien. Un test
+-refuse une règle qui ne dit rien. Le propriétaire valide avant la suite :
+-rejouer les sources à confronter, une famille à la fois ; comparer les
+-barèmes datés à OpenFisca et à l'IPP. Restent aussi les écarts nouveaux de
+-TRAJECTOiRE à lire au texte, et le registre à passer à sa version 3.3.2.
+-Lire `2026-11-22-references-de-la-carte.md`, puis
++TRAJECTOiRE 3.3.2 confronté chaque lundi dans GitHub. La confrontation
++permanente aux simulateurs est suspendue : le 22 novembre, le propriétaire a
++choisi de finir et ranger avant d'ajouter. Sa première étape, la référence
++de chaque règle calculée par la carte de justesse, attend le chantier qui
++rendra calculé l'état de chaque règle, dont elle est une pièce. Restent aussi
++les écarts nouveaux de TRAJECTOiRE à lire au texte, et le registre à passer à
++sa version 3.3.2. Lire `2026-11-22-references-de-la-carte.md`, puis
+ `2026-11-20-trajectoire-3-dans-github.md`.
+ 
+ **Demande**, le 1er octobre 2026 : « Quels sont les autres modèles publics
+diff --git a/docs/feuille_de_route/137/2026-11-22-references-de-la-carte.md b/docs/feuille_de_route/137/2026-11-22-references-de-la-carte.md
+index 50f11916..ec830155 100644
+--- a/docs/feuille_de_route/137/2026-11-22-references-de-la-carte.md
++++ b/docs/feuille_de_route/137/2026-11-22-references-de-la-carte.md
+@@ -43,7 +43,25 @@ de l'Agirc-Arrco et du RAFP, les périodes assimilées, la revalorisation, les
+ majorations pour enfants, et la réversion des régimes spéciaux et des
+ libéraux, qu'aucune référence officielle ne confirme encore.
+ 
+-**Suite**, après validation : rejouer les sources à confronter, une famille à
+-la fois, en grilles ou en témoins (une partie passe alors d'« à confronter »
+-à « officielle ») ; comparer les barèmes datés à OpenFisca et à l'IPP ; trier
+-les écarts du registre.
++**La décision du propriétaire**, le 22 novembre 2026 au soir : finir et
++ranger avant d'ajouter. Le dépôt a sa hiérarchie des preuves (architecture,
++§ 3.1) et sa règle d'un seul endroit par information (principe 2), mais des
++migrations arrêtées à mi-chemin laissent l'ancien et le nouveau côte à côte.
++La confrontation aux simulateurs est donc suspendue. Viennent d'abord, dans
++l'ordre : finir la note de décision 0009, le droit dans les versions de fiche
++(action 191) ; puis calculer l'état de chaque règle en appliquant la
++hiérarchie aux preuves attachées à sa fiche, et retirer l'état écrit à la
++main (« conforme », « transcrite », « à vérifier ») et le compte des fiches
++« confrontées à au moins un exemple officiel » du tableau de bord, que la
++référence calculée ici remplace ; puis ramener dans les fiches les écarts
++éparpillés, ou les clore. Une règle de conduite l'accompagne, que le premier
++chantier publié écrira au `CLAUDE.md` : rien de nouveau n'entre sans retirer
++ce qu'il remplace.
++
++**Cette étape n'est pas publiée.** Elle attend le chantier de l'état calculé,
++dont elle est une pièce, et part avec lui.
++
++**Suite**, après ce rangement : rejouer les sources à confronter, une famille
++à la fois, en grilles ou en témoins, chaque réponse attachée à la version de
++la règle qu'elle vérifie ; comparer les barèmes datés à OpenFisca et à
++l'IPP ; trier les écarts du registre.
+-- 
+2.43.0
+

@@ -1,0 +1,102 @@
+diff --git a/tests/test_donnees.py b/tests/test_donnees.py
+index fc131e9..b45fdb1 100644
+--- a/tests/test_donnees.py
++++ b/tests/test_donnees.py
+@@ -1126,6 +1126,11 @@ def test_taux_de_cotisation_plausibles(catalogue):
+     doit pas : elle ne fait que liquider les droits acquis avant — les points
+     d'avant 1973 des artisans et des commerçants, servis selon l'âge et la
+     durée de chaque époque (action 138, étape 18).
++
++    Une période antérieure à la CRÉATION du régime ne prélève rien non plus :
++    elle ne donne que le prix des points des services passés, validés sans
++    cotisation — les années d'avant 1958 de l'UNIRS (fiche
++    ``services_passes_unirs``).
+     """
+     for regime in catalogue:
+         for ligne in regime.cotisation:
+@@ -1133,6 +1138,9 @@ def test_taux_de_cotisation_plausibles(catalogue):
+             if (ligne["taux_cotisation_retraite"] == 0.0 and regime.fermeture is not None
+                     and ligne["du"] > regime.fermeture):
+                 continue
++            if (ligne["taux_cotisation_retraite"] == 0.0 and regime.creation is not None
++                    and ligne["du"] < regime.creation):
++                continue
+             if ligne["taux_cotisation_retraite"] == 0.0:
+                 assert forfait > 0.0 or ligne["cotisation_par_classes"], (
+                     f"{regime.code} {ligne['du']} : taux nul sans forfait "
+@@ -3647,11 +3655,13 @@ def test_tout_regime_calcule_a_ses_articles_pivots(catalogue, pivots):
+ 
+ def test_la_tranche_2_arrco_est_routee_aux_non_cadres_des_1961(catalogue):
+     """L'accord de 1961 assied la cotisation jusqu'à trois plafonds : la tranche
+-    2 des non-cadres existe dès l'origine, et jamais pour un cadre."""
++    2 des non-cadres existe dès l'origine, et jamais pour un cadre. Il ne joue,
++    au non-cadre de l'industrie et du commerce, qu'« avec effet du 1er janvier
++    1962 » (art. 1er) : avant, l'UNIRS porte seule les trois plafonds."""
+ 
+     affiliations = _affiliations()
+-    for statut in ("salarie_prive_non_cadre", "salarie_agricole"):
+-        for annee in range(1961, 2019):
++    for statut, debut in (("salarie_prive_non_cadre", 1962), ("salarie_agricole", 1961)):
++        for annee in range(debut, 2019):
+             assert "arrco_tranche_2" in affiliations.regimes(statut, annee), (statut, annee)
+     for statut in ("salarie_prive_cadre", "personnel_navigant"):
+         for annee in range(1947, 2027):
+diff --git a/tests/test_minima_agricoles.py b/tests/test_minima_agricoles.py
+index cd496b7..2056de3 100644
+--- a/tests/test_minima_agricoles.py
++++ b/tests/test_minima_agricoles.py
+@@ -688,9 +688,11 @@ def test_la_duree_reconstituee_perd_quinze_points_par_annee_secondaire(simulateu
+     se reconstitue des points au compte moins quinze par année secondaire sans
+     forfait, divisés par seize (D. 732-110, III) — sans la minoration, elle
+     dépasserait la durée agricole et y serait ramenée. Servie depuis février
+-    2014, quand la PMR ne demande plus de durée minimale (D. 732-109)."""
++    2014, quand la PMR ne demande plus de durée minimale (D. 732-109). Salarié
++    au quart du salaire moyen : ses pensions restent sous le plafond tous
++    régimes de la PMR, qui ne l'écrête pas (L. 732-54-3)."""
+ 
+-    metiers = [Metier("salarie_prive_non_cadre", 20.0, niveau_salaire=0.3),
++    metiers = [Metier("salarie_prive_non_cadre", 20.0, niveau_salaire=0.25),
+                Metier("exploitant_agricole", 54.0, niveau_salaire=0.3, cumul=True,
+                       age_fin=59.0),
+                Metier("exploitant_agricole", 59.0, niveau_salaire=0.3)]
+diff --git a/tests/test_revenu_des_points.py b/tests/test_revenu_des_points.py
+index 4dce718..b7545f7 100644
+--- a/tests/test_revenu_des_points.py
++++ b/tests/test_revenu_des_points.py
+@@ -72,8 +72,8 @@ def test_au_plafond_du_bareme_le_revenu_est_le_plafond(moteur):
+      "un an de services rétablit à l'Ircantec, qui n'est pas le régime du statut"),
+     ("fonctionnaire_etat", 2015, "additionnel", 30,
+      "le RAFP compte les primes, non la rémunération"),
+-    ("salarie_prive_non_cadre", 1950, "complementaire", 10,
+-     "l'Arrco n'existe pas encore"),
++    ("exploitant_agricole", 1990, "complementaire", 10,
++     "la complémentaire des exploitants ne naît qu'en 2003"),
+ ])
+ def test_des_points_qui_ne_disent_aucun_revenu(moteur, statut, annee, etage, points,
+                                                raison):
+diff --git a/tests/test_services_passes.py b/tests/test_services_passes.py
+index e4fcecc..f1635cd 100644
+--- a/tests/test_services_passes.py
++++ b/tests/test_services_passes.py
+@@ -53,9 +53,10 @@ def test_les_services_passes_se_lisent(simulateur):
+ def test_un_service_passe_precede_la_generalisation(simulateur):
+     """Un service passé est un régime de sa période, et sa période finit avant
+     l'année d'où une pension le sert : sans quoi une année serait à la fois
+-    cotisée et validée sans cotisation. Trois périodes d'outre-mer, et les
++    cotisée et validée sans cotisation. Trois périodes d'outre-mer, les
+     deux d'avant 1979 des statuts des cultes (fiche
+-    ``cultes_fractions_de_pension``)."""
++    ``cultes_fractions_de_pension``), et les quatre d'avant 1958 des statuts
++    du non-cadre (fiche ``services_passes_unirs``)."""
+     affiliations = simulateur.affiliations
+     vus = 0
+     for statut in affiliations.codes:
+@@ -67,7 +68,7 @@ def test_un_service_passe_precede_la_generalisation(simulateur):
+             assert set(regle["regimes"]) <= set(periode["regimes"]), (statut, periode)
+             assert periode["fin"] is not None, (statut, periode)
+             assert periode["fin"] < int(regle["pension_depuis"]), (statut, periode)
+-    assert vus == 5
++    assert vus == 9
+ 
+ 
+ def test_le_compte_ne_porte_pas_les_services_passes(simulateur):

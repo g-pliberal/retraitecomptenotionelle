@@ -1,0 +1,843 @@
+diff --git a/data/reference/regles/coefficients_anticipation_agirc_arrco.yaml b/data/reference/regles/coefficients_anticipation_agirc_arrco.yaml
+index 2578225a..c085e6e2 100644
+--- a/data/reference/regles/coefficients_anticipation_agirc_arrco.yaml
++++ b/data/reference/regles/coefficients_anticipation_agirc_arrco.yaml
+@@ -64,7 +64,12 @@ effet: >-
+   pension provisoire à 0,6575, vingt-sept trimestres avant soixante-sept ans, et non
+   plus à 0,95 ; et le coût de la carrière longue compte désormais le coefficient de
+   l'âge qu'elle épargne à la complémentaire des départs de ces années, 1,6 Md € en
+-  2024 (page des avantages).
++  2024 (page des avantages). Il ne la servait qu'avec la base ; il la sert désormais au
++  départ déclaré quand la base n'ouvre pas encore, depuis 1999 et dix ans au plus avant
++  l'âge de la retraite, au coefficient de l'âge seul : né en janvier 1966, parti à
++  soixante ans en février 2026, le salarié reçoit ses points dès ce jour à 0,64, et le
++  régime général en mai 2029, à soixante-trois ans et trois mois ; le modèle disait ce
++  départ non ouvert, et comptait ces points à 0,78.
+ lit:
+ - >-
+   l'âge de l'assuré à la date d'effet de sa pension, et l'âge de la retraite de sa
+@@ -83,6 +88,11 @@ lit:
+   1er juillet 2011, le parent de trois enfants né de juillet 1951 à 1955 que le IV de
+   l'article 20 de la loi n° 2010-1330 met au taux plein du régime général à soixante-cinq
+   ans (fiche taux_plein_a_soixante_cinq_ans)
++- >-
++  depuis 1999, le départ déclaré, que la complémentaire suit sans la base dix ans au
++  plus avant l'âge de la retraite ; et si la pension du régime général ou des salariés
++  agricoles est liquidée avec elle, sans laquelle la table des âges vaut seule avant
++  l'âge légal
+ - >-
+   la date d'effet de la pension, qui choisit le texte ; et, pour les points de l'Agirc de
+   la tranche C, les périodes de 1991 à 2015 qui les ont inscrits
+@@ -105,10 +115,14 @@ dates_qui_decident:
+ # servent sans coefficient, tous quand ils ne sont pas nommés ;
+ # `trimestres_manquants_des_l_age_legal`, de juillet 2011 au 15 mars 2023, la
+ # table des trimestres manquants et l'exonération par la durée fermées avant
+-# l'âge légal, où l'âge seul fixe le coefficient. Les tables sont celles des
+-# périodes (`bareme_anticipation`). Elles se coupent aux jours où un texte
+-# change la règle (tests/test_agirc_arrco_au_droit.py) ; ce que le droit fait
+-# autrement, les approximations le disent.
++# l'âge légal, où l'âge seul fixe le coefficient. Depuis 1999,
++# `anticipation_maximale_annees` : la complémentaire se demande sans la base,
++# dix ans au plus avant l'âge de la retraite, et le moteur la sert alors au
++# départ déclaré (moteur/js/droit/ouvrir.js, `ageAuPlusTotSansLaBase`), au
++# coefficient de l'âge seul. Les tables sont celles des périodes
++# (`bareme_anticipation`). Elles se coupent aux jours où un texte change la
++# règle (tests/test_agirc_arrco_au_droit.py) ; ce que le droit fait autrement,
++# les approximations le disent.
+ versions:
+ - id: l_age_seul
+   statut: supposee
+@@ -323,6 +337,7 @@ versions:
+       plus tôt, après douze ans, pour finir sa carrière dans une activité non salariée
+       hors de la CANCAVA
+     parametres:
++      anticipation_maximale_annees: 10
+       exoneration_au_taux_plein: true
+       exonerations:
+       - motifs: [inaptitude, taux_plein_anciens_deportes_internes,
+@@ -404,6 +419,7 @@ versions:
+       l'Arrco pour certaines catégories. Les accords de 2008, 2009 et 2010 prorogent ces
+       conditions jusqu'au 30 juin 2011
+     parametres:
++      anticipation_maximale_annees: 10
+       exoneration_au_taux_plein: true
+       exonerations:
+       - motifs: [inaptitude, taux_plein_anciens_deportes_internes,
+@@ -530,6 +546,7 @@ versions:
+       ses trimestres manquants quand il vaut mieux que celui de l'âge. Les points de la
+       tranche C prennent le coefficient de l'âge, même au taux plein
+     parametres:
++      anticipation_maximale_annees: 10
+       trimestres_manquants_des_l_age_legal: true
+       exoneration_au_taux_plein: true
+       exonerations:
+@@ -579,6 +596,7 @@ versions:
+       2016 exonérés comme ceux des tranches A et B ; ceux d'avant gardent le coefficient
+       de l'âge
+     parametres:
++      anticipation_maximale_annees: 10
+       trimestres_manquants_des_l_age_legal: true
+       exoneration_au_taux_plein: true
+       exonerations:
+@@ -666,6 +684,7 @@ versions:
+       s'il vaut mieux. Les points de la tranche C d'avant 2016 prennent le coefficient de
+       l'âge, ou leur report sans abattement
+     parametres:
++      anticipation_maximale_annees: 10
+       trimestres_manquants_des_l_age_legal: true
+       exoneration_au_taux_plein: true
+       exonerations:
+@@ -722,6 +741,7 @@ versions:
+       l'applique à tous les dossiers en cours d'instruction le 5 avril 2023, quelle que
+       soit leur date d'effet
+     parametres:
++      anticipation_maximale_annees: 10
+       trimestres_manquants_des_l_age_legal: false
+       exoneration_au_taux_plein: true
+       exonerations:
+@@ -800,19 +820,24 @@ approximations:
+     non mesuré : le modèle sert ces seuls points sous le coefficient de l'âge, 22 % de
+     moins à 62 ans ; le report les sert entiers, plus tard, ce qui vaut mieux pour qui
+     vit assez longtemps
+-- version: [regime_unique_arrco_1999, accord_du_13_novembre_2003, accord_du_18_mars_2011,
+-    accord_du_30_octobre_2015, regime_unifie, avenant_15]
++- version: [l_age_seul, protocole_du_14_juin_1976, structure_financiere,
++    structure_financiere_de_1996]
+   textes: >-
+-    accord du 25 avril 1996 (Arrco), article 10 ; accord du 18 mars 2011, article 3 ;
+-    accord du 17 novembre 2017, article 84, 2
++    convention du 14 mars 1947, annexe I, article 6, § 1er, textes mis à jour au 20 mars
++    2007 ; accord du 25 avril 1996 (Arrco), article 10 ; COR, document n° 13 du 28
++    janvier 2009, p. 15
+   ecart: >-
+-    Le modèle ne liquide la complémentaire qu'avec la pension de base (fiche
+-    liquidation_regime_par_regime) : l'anticipation que les textes lui ouvrent seule,
+-    « au plus tôt » à 55 ans puis dix ans avant l'âge du 1° de L. 351-8, sous les
+-    coefficients de 0,43 à 0,7625, n'est jamais servie.
++    Avant le 1er janvier 1999, le modèle ne sert la complémentaire qu'avec sa base, à
++    soixante ans au plus tôt. L'Agirc l'anticipait dès cinquante-cinq ans, sous la
++    table des âges que le COR lui donne dès 1955, de 0,43 à 55 ans à 0,96 à 64 ans ; ce
++    que les régimes de l'Arrco permettaient avant soixante ans, de 1965 à 1998, reste à
++    lire, l'accord de 1996 n'ouvrant « l'anticipation au plus tôt à 55 ans » qu'« à
++    compter du 1er janvier 1999 ».
+   effet: >-
+-    non mesuré ici ; la fiche liquidation_regime_par_regime le mesure sur un exemple de
+-    l'Ircantec, une pension servie un an plus tard à 0,90 au lieu de 0,7625
++    non mesuré : le cadre parti avant soixante ans, avant 1999, reçoit dans le modèle
++    ses points de l'Agirc à soixante ans, avec la base, au coefficient de cet âge, ou
++    sans coefficient avec la durée depuis 1983, et non à son départ, sous un
++    coefficient plus bas
+ sources:
+   lu_le: 2026-11-03
+   prochaine_relecture: 2026-12-31
+@@ -1434,20 +1459,28 @@ code:
+     qui lisent `categories.age_du_parent_de_trois_enfants`), hors l'Arrco des cultes,
+     que les autres motifs exonèrent sur ce que le moteur lit au régime des salariés :
+     une asymétrie, déclarée à la fiche taux_plein_a_soixante_cinq_ans ;
+-    tests/test_taux_plein_a_soixante_cinq_ans.py. De juillet 2011 au 15 mars 2023
+-    (`trimestres_manquants_des_l_age_legal`), le coefficient est celui de l'âge seul
+-    avant l'âge légal, hors carrière longue, comme celui de l'Ircantec ;
+-    tests/test_retraite_progressive.py.
++    tests/test_taux_plein_a_soixante_cinq_ans.py. Depuis 1999,
++    `anticipation_maximale_annees` donne l'âge au plus tôt de la complémentaire
++    demandée sans la base (`ageAuPlusTotSansLaBase`) : elle part au départ déclaré
++    quand la base n'ouvre pas encore (`departsEtDemandes`), et le résumé du départ
++    reste celui de la base (`resultatDesDeparts`). Sans pension du régime général ou
++    des salariés agricoles dans la même liquidation (`BASES_DE_L_AGIRC_ARRCO`), et de
++    juillet 2011 au 15 mars 2023 même avec elle (`trimestres_manquants_des_l_age_legal`),
++    le coefficient est celui de l'âge seul avant l'âge légal ;
++    tests/test_agirc_arrco_au_droit.py, tests/test_retraite_progressive.py.
+   javascript: >-
+     moteur/js/droit/liquider.js : liquiderChaqueRegime, abattementPoints,
+     coefficientPourAge, coefficientAnticipation, PALIERS_ANTICIPATION,
+     COEFFICIENT_ANTICIPATION_PLANCHER, exonerationsAgircArrco, exonereParMotif,
+-    parentAuTauxPleinDuRegimeGeneral, FICHE_DES_COEFFICIENTS_AGIRC_ARRCO ;
++    parentAuTauxPleinDuRegimeGeneral, BASES_DE_L_AGIRC_ARRCO ;
++    moteur/js/droit/commun.js : FICHE_DES_COEFFICIENTS_AGIRC_ARRCO ;
+     moteur/js/droit/categories.js : ageDuParentDeTroisEnfants ; moteur/js/droit/acquerir.js : acquerir,
+-    Droits ; moteur/js/droit/ouvrir.js : ageTauxPlein
++    Droits ; moteur/js/droit/ouvrir.js : ageTauxPlein, ageAuPlusTotSansLaBase ;
++    moteur/js/droit/departs.js : departsEtDemandes ; moteur/js/scenario-actuel.js :
++    resultatDesDeparts
+   parametres: >-
+     contenu.parametres de chaque version : exoneration_au_taux_plein, exonerations,
+-    trimestres_manquants_des_l_age_legal ;
++    anticipation_maximale_annees, trimestres_manquants_des_l_age_legal ;
+     regimes/agirc.yaml, regimes/agirc_arrco.yaml,
+     regimes/agirc_entreprises_nouvelles.yaml, regimes/arrco.yaml,
+     regimes/arrco_cultes.yaml, regimes/arrco_tranche_2.yaml,
+diff --git a/data/reference/regles/liquidation_regime_par_regime.yaml b/data/reference/regles/liquidation_regime_par_regime.yaml
+index 37dd579f..c0d0d91e 100644
+--- a/data/reference/regles/liquidation_regime_par_regime.yaml
++++ b/data/reference/regles/liquidation_regime_par_regime.yaml
+@@ -194,7 +194,19 @@ versions:
+       anticipation, au plus tôt à cinquante-cinq ans », de 1971 au 30 juin 2011 ; « au
+       plus tôt dix ans avant que l'assuré ait atteint » l'âge du 1° de L. 351-8,
+       depuis), et la caisse la sert « au plus tôt à l'âge de 57 ans », avant le régime
+-      général, au coefficient de l'âge seul. La CRPNPAC, complémentaire du
++      général, au coefficient de l'âge seul. L'Agirc-Arrco de même, et avant elle
++      l'Agirc et l'Arrco, depuis le 1er janvier 1999 : « l'anticipation au plus tôt à
++      55 ans » « à compter du 1er janvier 1999 » (accord Arrco du 25 avril 1996,
++      article 10), « au plus tôt, 10 ans avant » l'âge du 1° de L. 351-8 (accord du
++      18 mars 2011, article 3), « au plus tôt 10 ans avant cet âge » (accord du 17
++      novembre 2017, article 84, 2), sans condition tenant à la base ; seule sa table
++      des trimestres manquants est « subordonnée à la liquidation de la pension
++      d'assurance vieillesse par les régimes de base (régime général et/ou régime des
++      assurances sociales agricoles) » (circulaire 2020-02-DRJ, fiche 3, I.1.3.3), et
++      ne vaut que « lorsque la retraite complémentaire prend effet à la même date ou à
++      une date ultérieure que celle du régime de base » (circulaire 2023-03-DRJ) :
++      demandée avant la base, l'Agirc-Arrco part au coefficient de l'âge seul (fiche
++      coefficients_anticipation_agirc_arrco). La CRPNPAC, complémentaire du
+       personnel navigant, aussi, ses deux tranches : « Une pension de retraite est
+       servie à l'affilié qui demande la liquidation de ses droits à pension [...] dès
+       lors qu'il réunit cumulativement à la date d'effet de la pension les conditions
+@@ -250,18 +262,18 @@ approximations:
+     cumul_emploi_retraite_et_retraite_progressive et droits_apres_la_premiere_pension)
+   effet: non mesuré
+ - ecart: >-
+-    l'Agirc-Arrco est présumée demandée avec son régime de base : l'anticipation de
+-    dix ans au plus que l'accord permet (« au plus tôt 10 ans avant cet âge »,
+-    article 84), sous un abattement qui peut atteindre 57 %, n'est prise que si le
+-    régime de base lui-même est pris à cette date. Demandée plus tard que lui, elle se
+-    liquide à sa date ; plus tôt, elle le suit. L'Ircantec, qui la suivait aussi, la
+-    devance au départ déclaré depuis le 21 novembre 2026
++    l'Agirc-Arrco, comme l'Ircantec, est présumée demandée au départ déclaré quand sa
++    base n'ouvre pas encore, depuis 1999 et dix ans au plus avant l'âge du 1° de
++    L. 351-8 : sous un coefficient qui peut descendre à 0,43, quand l'assuré peut
++    préférer l'attendre, et la dire alors (demande_agirc_arrco). Le modèle la présume
++    ainsi aussi de qui touche à ce départ une autre pension de base, le fonctionnaire
++    de catégorie active venu du privé. Avant 1999, elle suit la base
+   effet: >-
+-    non mesuré : aucun exemple publié de l'Agirc-Arrco servie avant le régime de base.
+-    Celui de l'Ircantec (ircantec_minoration_age_avant_l_age_legal) dit l'ordre de
+-    grandeur : né en décembre 1964, parti à 61 ans et 9 mois avec 160 trimestres,
+-    l'assuré reçoit ses points au coefficient 0,7625 dès septembre 2026, un an avant
+-    l'âge légal
++    non mesuré dans la population ; aucun exemple publié de l'Agirc-Arrco servie avant
++    le régime de base. L'aide-soignante née en 1965, dix ans dans le privé puis
++    vingt-sept à l'hôpital, partie à cinquante-sept ans en février 2022, reçoit son
++    Arrco dès ce jour au coefficient 0,43, quand l'attendre jusqu'au régime général,
++    en novembre 2027, la lui servirait à 0,8175
+ - ecart: >-
+     le minimum contributif d'un départ s'écrête sur les pensions que les départs
+     précédents servent, menées au mois de sa date d'effet (R. 173-7) ; il n'est pas
+@@ -426,7 +438,9 @@ sources:
+     le régime général du personnel navigant (né en 1964, parti à 55 ans, servi) : à
+     instruire au code de l'aviation civile. Instruite le 5 novembre 2026 (file N) : la
+     CRPNPAC se sert à son âge, le régime général et l'Agirc-Arrco à l'âge de
+-    L. 161-17-2 (note 130/2026-11-05-crpnpac-et-regime-general.md). Restent : la
++    L. 161-17-2 (note 130/2026-11-05-crpnpac-et-regime-general.md) ; l'Agirc-Arrco,
++    depuis le 22 novembre 2026, au départ déclaré dès dix ans avant l'âge du 1° de
++    L. 351-8 (note 194/2026-11-22-agirc-arrco-sans-la-base.md). Restent : la
+     condition de vingt annuités de R. 426-11, I, 2°, que le modèle n'oppose pas, abaissée
+     de 2012 à 2019 par le décret n° 2011-1500, article 26, I (« à 17 annuités » en 2014,
+     « à 19,5 annuités » en 2019 : fiche crpn_pension_des_navigants) ; et l'âge de la
+@@ -583,8 +597,9 @@ code:
+     ouvertureSous, DemandeExaminee, liquiderLesDeparts ; moteur/js/droit/commun.js :
+     SANS_LEUR_BASE ; moteur/js/carriere.js : Carriere.demandesDePension ;
+     moteur/js/saisie.js : PREFIXE_DEMANDE ; moteur/js/droit/liquidation.js : Demande,
+-    Etat ; moteur/js/droit/ouvrir.js : ouvrir ; moteur/js/droit/liquider.js :
+-    liquiderChaqueRegime ; moteur/js/droit/completer.js : completer ;
++    Etat ; moteur/js/droit/ouvrir.js : ouvrir, ageAuPlusTotSansLaBase ;
++    moteur/js/droit/liquider.js : liquiderChaqueRegime, BASES_DE_L_AGIRC_ARRCO ;
++    moteur/js/droit/completer.js : completer ;
+     moteur/js/scenario-actuel.js : resultatDesDeparts ; moteur/js/echeancier.js :
+     Echeancier._partir ; moteur/js/revalorisation.js : menerAuMois, faireVivre ;
+     moteur/js/pages.js : departsEchelonnes, demandesNonSuivies, datesDesPensions
+@@ -593,8 +608,9 @@ code:
+   tests: >-
+     tests/test_departs.py ; tests/test_ouverture_des_navigants.py ;
+     tests/test_complementaires_liberales_a_leur_age.py ; tests/test_ircantec.py,
+-    l'Ircantec sans la base ; les témoins departs_*, demande_* et metiers_militaire_* des
+-    simulations, et simuler_demande_de_pension des pages ;
++    l'Ircantec sans la base ; tests/test_agirc_arrco_au_droit.py, l'Agirc-Arrco sans
++    la base ; les témoins departs_*, demande_* et metiers_militaire_* des
++    simulations, et simuler_demande_de_pension et simuler_departs_echelonnes des pages ;
+     tests/test_liquidation.py, qui compare les journaux des deux moteurs
+   moteur: >-
+     Une demande nomme les régimes qu'elle liquide (Demande.regimes) ; l'état porte les
+@@ -630,6 +646,13 @@ historique:
+   16, I) ; né en décembre 1964, parti à 61 ans et 9 mois, l'assuré reçoit ses points à
+   0,7625 dès septembre 2026, et non à 0,90 à l'âge légal (exemple
+   ircantec_minoration_age_avant_l_age_legal).
++- >-
++  2026-11-22 — corrigée : l'Agirc-Arrco se demande sans la base depuis 1999, dès dix
++  ans avant l'âge du 1° de L. 351-8 (accord du 17 novembre 2017, article 84, 2), au
++  coefficient de l'âge seul ; né en janvier 1966, parti à soixante ans en février
++  2026, le salarié reçoit ses points dès ce jour à 0,64, et le régime général à
++  soixante-trois ans et trois mois, quand le modèle disait ce départ non ouvert ; le
++  résumé du départ reste celui de la base.
+ effet: >-
+   Tout polypensionné dont les régimes n'ouvrent pas au même âge : le fonctionnaire de
+   catégorie active ou le militaire qui a aussi travaillé dans le privé, l'agent d'un
+diff --git a/docs/limites/ecarts-au-droit-positif.md b/docs/limites/ecarts-au-droit-positif.md
+index a5f609ff..812d484e 100644
+--- a/docs/limites/ecarts-au-droit-positif.md
++++ b/docs/limites/ecarts-au-droit-positif.md
+@@ -268,7 +268,7 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
+   septembre 2026, chaque régime liquide à sa date, comme le droit le veut :
+   le régime qui n'ouvre pas encore sa pension au départ attend son âge — le
+   régime général de l'aide-soignante partie de l'hôpital à cinquante-sept
+-  ans —, la pension militaire est servie dès la sortie de l'armée, le RAFP
++  ans, dont l'Arrco part avec elle —, la pension militaire est servie dès la sortie de l'armée, le RAFP
+   attend l'âge légal, la complémentaire de la CARPV et celle de la CAVEC se
+   demandent dès soixante ans sans la base des libéraux. À la CARPV, avant le
+   1er janvier 2022, c'est une présomption : ses statuts d'alors ne sont publiés
+@@ -284,8 +284,11 @@ modèle n'a pas, ou décrit un dispositif qu'il représenterait faussement.
+   l'avance pas, et la page dit pourquoi. Qui demande une pension avant son
+   départ — l'agent d'un régime spécial parti tôt — se représente en déclarant
+   son départ à cette date, et l'activité qui suit comme une activité après le
+-  départ. Une complémentaire des salariés n'est pas anticipée seule, sous son
+-  abattement ; le minimum contributif n'est pas révisé quand une pension
++  départ. L'Ircantec, depuis le 21 novembre 2026, et l'Agirc-Arrco, depuis le
++  22 novembre, se demandent sans la base dix ans au plus avant l'âge du taux
++  plein : le modèle les présume demandées au départ déclaré, au coefficient de
++  l'âge seul, qui peut descendre à 0,43, quand l'assuré peut préférer les
++  attendre et le dire ; le minimum contributif n'est pas révisé quand une pension
+   française commence après lui (R. 173-8), seulement quand c'est une pension
+   étrangère. Les montants du
+   système 1 sont ceux du départ déclaré, la pension déjà servie y étant menée
+diff --git a/moteur/js/droit/commun.js b/moteur/js/droit/commun.js
+index 056f9203..e9bc769e 100644
+--- a/moteur/js/droit/commun.js
++++ b/moteur/js/droit/commun.js
+@@ -14,8 +14,8 @@ import { DateMois, MOIS_PAR_AN, origineDesAges } from "../calendrier.js";
+  * « dès lors qu'il réunit [...] 1° Avoir atteint l'âge de cinquante ans »
+  * (R. 426-11 du code de l'aviation civile). La CAVOM, la CARPIMKO et la
+  * CPRN, chacune à l'âge de ses statuts, avant la base ou après. Voir
+- * `SANS_LEUR_BASE` (commun.py). L'Ircantec n'en est pas : elle suit la base,
+- * mais la devance quand celle-ci n'ouvre pas encore
++ * `SANS_LEUR_BASE` (commun.py). L'Ircantec et l'Agirc-Arrco n'en sont pas :
++ * elles suivent la base, mais la devancent quand celle-ci n'ouvre pas encore
+  * (`ouvrir.ageAuPlusTotSansLaBase`, `departs.departsEtDemandes`).
+  */
+ export const SANS_LEUR_BASE = new Set(["carpv_complementaire", "cavec_complementaire",
+@@ -25,6 +25,11 @@ export const SANS_LEUR_BASE = new Set(["carpv_complementaire", "cavec_complement
+ /** La fiche des coefficients d'anticipation de l'Ircantec (article 16). */
+ export const FICHE_DES_COEFFICIENTS_IRCANTEC = "coefficient_anticipation_ircantec";
+ 
++/** La fiche dont les versions disent ce qui exonère des coefficients
++ * d'anticipation de l'Agirc et de l'Arrco, et de combien d'années, au plus,
++ * l'assuré les demande avant l'âge de la retraite sans sa base. */
++export const FICHE_DES_COEFFICIENTS_AGIRC_ARRCO = "coefficients_anticipation_agirc_arrco";
++
+ /** Dernière année pour laquelle le régime a des paramètres. */
+ export function derniereAnnee(regime) {
+   if (regime.periodes.length === 0) {
+diff --git a/moteur/js/droit/departs.js b/moteur/js/droit/departs.js
+index ca6c3489..807d8ecc 100644
+--- a/moteur/js/droit/departs.js
++++ b/moteur/js/droit/departs.js
+@@ -242,7 +242,8 @@ function auTrimestreCivil(moteur, code, date) {
+  * par version de l'âge légal. Voir `_ouverture_sous` dans le Python.
+  */
+ function ouvertureSous(moteur, carriere, periodes) {
+-  // L'Ircantec, dix ans au plus avant l'âge normal, sans la base.
++  // L'Ircantec ou l'Agirc-Arrco, dix ans au plus avant l'âge du taux plein,
++  // sans la base.
+   const auPlusTot = periodes.map(
+     ([, periode]) => ouvrirLeDroit.ageAuPlusTotSansLaBase(moteur, periode, carriere));
+   if (periodes.length > 0 && auPlusTot.every((age) => age !== null)) {
+@@ -627,7 +628,9 @@ export function departsEtDemandes(moteur, carriereSaisie) {
+   // L'Ircantec, et les points de l'IPACTE et de l'IGRANTE qu'elle liquide,
+   // suivent la base, mais la devancent au départ déclaré quand elle n'ouvre
+   // pas encore et qu'elles s'ouvrent déjà : « au plus tôt dix ans avant »
+-  // l'âge normal (article 16, I). Avant leur âge, elles suivent la base.
++  // l'âge normal (article 16, I). L'Agirc-Arrco de même, depuis 1999 (« au
++  // plus tôt 10 ans avant cet âge », accord du 17 novembre 2017, article 84,
++  // 2). Avant leur âge, elles suivent la base.
+   const propres = new Map();
+   for (const code of suivies.keys()) {
+     const periode = periodeDe(moteur, code, carriere.anneeLiquidation);
+diff --git a/moteur/js/droit/liquider.js b/moteur/js/droit/liquider.js
+index cec79811..c9cb82b5 100644
+--- a/moteur/js/droit/liquider.js
++++ b/moteur/js/droit/liquider.js
+@@ -22,8 +22,8 @@ import { Fiabilite, fiabiliteDepuisTexte, nomFiabilite } from "../serie.js";
+ import * as acquerir from "./acquerir.js";
+ import * as categories from "./categories.js";
+ import {
+-  FICHE_DES_COEFFICIENTS_IRCANTEC, ageLegalDeLAssure, dateDEffet, derniereAnnee,
+-  periodeDeLiquidation,
++  FICHE_DES_COEFFICIENTS_AGIRC_ARRCO, FICHE_DES_COEFFICIENTS_IRCANTEC, ageLegalDeLAssure,
++  dateDEffet, derniereAnnee, periodeDeLiquidation,
+ } from "./commun.js";
+ import { trimestresDeLaLigneEntre } from "./compter.js";
+ import * as coordonner from "./coordonner.js";
+@@ -227,6 +227,8 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
+   const parCategorie = categories.tauxPleinParCategorie(
+     moteur, invalidite.REGIME_DES_SALARIES, carriere, durees, ageLiquidation, ouverture);
+   const codes = droits.codes.filter((code) => regimes === null || regimes.has(code));
++  // L'Agirc-Arrco liquidée avec sa base, ou qui la devance (`ouvrir.ageAuPlusTotSansLaBase`).
++  const avecLaBase = codes.some((code) => BASES_DE_L_AGIRC_ARRCO.has(code));
+   const groupes = releve.groupes;
+ 
+   const pensions = [];
+@@ -492,7 +494,7 @@ export function liquiderChaqueRegime(moteur, releve, ouverture, contexte = null,
+         abattement = abattementPoints(
+           moteur, periode, carriere, trimestres, requisReference, ageLiquidation,
+           anneeLiquidation, trimestresParRegime.get(code) ?? 0, parLeHandicap,
+-          parCategorie, durees, parLaCarriereLongue, code,
++          parCategorie, durees, parLaCarriereLongue, code, avecLaBase,
+         );
+         // LA TRANCHE C D'AVANT 2016 GARDE LE COEFFICIENT POUR ÂGE, même au
+         // taux plein : voir le Python. Le coefficient affiché est celui de la
+@@ -3472,9 +3474,14 @@ export function abattementIrcec(moteur, periode, carriere, trimestres, requis, a
+   ));
+ }
+ 
+-/** La fiche dont les versions disent ce qui exonère des coefficients
+- * d'anticipation de l'Agirc et de l'Arrco. */
+-export const FICHE_DES_COEFFICIENTS_AGIRC_ARRCO = "coefficients_anticipation_agirc_arrco";
++/**
++ * Les régimes de base dont la pension, liquidée avec celle de l'Agirc-Arrco,
++ * lui ouvre la table des trimestres manquants : « la pension d'assurance
++ * vieillesse par les régimes de base (régime général et/ou régime des
++ * assurances sociales agricoles) », à laquelle cette table est « subordonnée »
++ * (circulaire 2020-02-DRJ, fiche 3, I.1.3.3).
++ */
++export const BASES_DE_L_AGIRC_ARRCO = new Set(["regime_general", "msa_salaries"]);
+ 
+ /**
+  * Ce qui exonère des coefficients d'anticipation de l'Agirc et de l'Arrco une
+@@ -3650,7 +3657,7 @@ export function coefficientConvention1947(ageLiquidation) {
+ 
+ export function abattementPoints(moteur, periode, carriere, trimestres, requis, ageLiquidation,
+   anneeLiquidation, trimestresRegime = 0, handicap = false, categorie = null, durees = null,
+-  carriereLongue = false, code = null) {
++  carriereLongue = false, code = null, avecLaBase = true) {
+   // L'Ircantec a le même barème que l'Agirc-Arrco, et son texte l'écrit :
+   // article 16 de l'arrêté du 30 décembre 1970, mêmes marches et mêmes deux
+   // lectures. Voir le docstring du modèle Python. `trimestresRegime` est la
+@@ -3663,7 +3670,9 @@ export function abattementPoints(moteur, periode, carriere, trimestres, requis,
+   // `carriereLongue` : la liquidation ouverte par la carrière longue, que la
+   // CAVP minore de sa première pente seule (`abattementRegimeDeBase`).
+   // `code` : le régime liquidé, dont la CARCDSF ne majore que les trimestres
+-  // civils d'exercice (`trimestresCivilsDExercice`).
++  // civils d'exercice (`trimestresCivilsDExercice`). `avecLaBase` : la
++  // liquidation sert aussi une pension de `BASES_DE_L_AGIRC_ARRCO`, sans
++  // laquelle l'Agirc-Arrco n'a pas la table des trimestres manquants.
+   if (carriere.au_deces) {
+     // La pension que l'assuré eût obtenue à son décès : la réversion d'une
+     // complémentaire porte sur les points acquis, sans coefficient. Voir
+@@ -3697,16 +3706,21 @@ export function abattementPoints(moteur, periode, carriere, trimestres, requis,
+     // d'un âge « compris entre l'âge prévu à l'article L. 161-17-2 [...] et
+     // l'âge prévu au 1° de l'article L. 351-8 » (article 16, II), et le taux
+     // plein n'exonère que « dès lors qu'elles ont atteint l'âge légal » (I, 2°).
+-    // L'Agirc-Arrco de même, quand la version de la date d'effet n'ouvre sa
+-    // table des trimestres manquants qu'aux participants « ayant un âge
++    // L'Agirc-Arrco de même, à toute date, quand la pension de base n'est pas
++    // liquidée avec elle : sa table des trimestres manquants lui est
++    // « subordonnée » (circulaire 2020-02-DRJ, fiche 3, I.1.3.3), et ne vaut
++    // que « lorsque la retraite complémentaire prend effet à la même date ou à
++    // une date ultérieure que celle du régime de base » (circulaire
++    // 2023-03-DRJ) : l'Agirc-Arrco qui la devance part à l'âge seul
++    // (`ouvrir.ageAuPlusTotSansLaBase`). Et même avec elle, quand la version
++    // de la date d'effet n'ouvre cette table qu'aux participants « ayant un âge
+     // compris entre celui visé à l'article L. 161-17-2 [...] et celui visé au
+     // 1° de l'article L. 351-8 » (`trimestres_manquants_des_l_age_legal` :
+-    // annexes E et V de 2011, article 4 ; accord du 17 novembre 2017, article
+-    // 85, 3, jusqu'à l'avenant n° 15 du 16 mars 2023, qui l'ouvre à ceux
+-    // « ayant un âge inférieur à » ce dernier). La carrière longue les exonère
++    // annexes E et V de 2011, article 4 ; accord de 2017, article 85, 3,
++    // jusqu'à l'avenant n° 15 du 16 mars 2023). La carrière longue les exonère
+     // avant (I, 1°, a ; article 84, 3), que la liquidation lit.
+-    const ageSeulAvantLAgeLegal = bareme !== null
+-      || (regle !== null && regle.trimestres_manquants_des_l_age_legal === true);
++    const ageSeulAvantLAgeLegal = bareme !== null || (regle !== null
++      && (regle.trimestres_manquants_des_l_age_legal || !avecLaBase));
+     if (ageSeulAvantLAgeLegal && !carriereLongue) {
+       const legal = ageLegalDeLAssure(moteur, carriere);
+       if (legal !== null && ageLiquidation + 1e-9 < legal[0]) {
+diff --git a/moteur/js/droit/ouvrir.js b/moteur/js/droit/ouvrir.js
+index 1a78c39d..f19c7d9f 100644
+--- a/moteur/js/droit/ouvrir.js
++++ b/moteur/js/droit/ouvrir.js
+@@ -19,8 +19,9 @@ import { DUREES_AVANT_LE_DECRET } from "../regimes.js";
+ import { Fiabilite, fiabiliteDepuisTexte, nomFiabilite } from "../serie.js";
+ import * as categories from "./categories.js";
+ import {
+-  FICHE_DES_COEFFICIENTS_IRCANTEC, SANS_LEUR_BASE, ageDuTauxPleinDeLaPension,
+-  ageLegalDeLAssure, dateDEffet, ligneCotisee, periodeDeLiquidation,
++  FICHE_DES_COEFFICIENTS_AGIRC_ARRCO, FICHE_DES_COEFFICIENTS_IRCANTEC, SANS_LEUR_BASE,
++  ageDuTauxPleinDeLaPension, ageLegalDeLAssure, dateDEffet, ligneCotisee,
++  periodeDeLiquidation,
+ } from "./commun.js";
+ import * as compter from "./compter.js";
+ import * as coordonner from "./coordonner.js";
+@@ -221,8 +222,8 @@ export function ouvrir(moteur, releve, regimes = null) {
+     // s'ouvre aux conditions des régimes de base de la carrière, carrière
+     // longue comprise ; celle qui se demande à son âge, sans la base
+     // (`SANS_LEUR_BASE`), ne leur doit que leur durée requise, comme
+-    // l'Ircantec qui devance une base qui n'ouvre pas encore, dès son âge
+-    // (`ageAuPlusTotSansLaBase`). Voir le Python.
++    // l'Ircantec ou l'Agirc-Arrco qui devance une base qui n'ouvre pas encore,
++    // dès son âge (`ageAuPlusTotSansLaBase`). Voir le Python.
+     const bases = references(moteur, releve, droits.codes);
+     const devance = (code) => {
+       const periode = periodeDeLiquidation(moteur.catalogue.obtenir(code),
+@@ -1289,21 +1290,37 @@ export function periodesOpposantUneDuree(periodes) {
+     && periode.abattement_points !== "ircantec");
+ }
+ 
++/**
++ * La fiche que lit `ageAuPlusTotSansLaBase`, selon les coefficients
++ * d'anticipation de la période (`abattement_points`).
++ */
++const FICHES_SANS_LA_BASE = new Map([
++  ["ircantec", FICHE_DES_COEFFICIENTS_IRCANTEC],
++  ["agirc_arrco", FICHE_DES_COEFFICIENTS_AGIRC_ARRCO],
++]);
++
+ /**
+  * L'âge dès lequel la période sert sa pension sans le régime de base, ou
+- * `null` : l'Ircantec, et les points de l'IPACTE et de l'IGRANTE qu'elle
+- * liquide, « normalement » à l'âge du taux plein, mais « au plus tôt dix ans
+- * avant » (arrêté du 30 décembre 1970, article 16, I : cinquante-cinq ans
+- * jusqu'au 30 juin 2011, l'âge du 1° de L. 351-8 diminué de dix ans depuis),
+- * `anticipation_maximale_annees` de la version de la date d'effet.
++ * `null` : `anticipation_maximale_annees` de la version de la date d'effet,
++ * avant l'âge du taux plein de la période. L'Ircantec, et les points de
++ * l'IPACTE et de l'IGRANTE qu'elle liquide, « normalement » à l'âge du taux
++ * plein, mais « au plus tôt dix ans avant » (arrêté du 30 décembre 1970,
++ * article 16, I : cinquante-cinq ans jusqu'au 30 juin 2011, l'âge du 1° de
++ * L. 351-8 diminué de dix ans depuis). L'Agirc-Arrco, dès le 1er janvier
++ * 1999 : « l'anticipation au plus tôt à 55 ans » (accord Arrco du 25 avril
++ * 1996, article 10), « au plus tôt, 10 ans avant l'âge fixé au 1er alinéa »
++ * (accord du 18 mars 2011, article 3), « au plus tôt 10 ans avant cet âge »,
++ * celui du 1° de L. 351-8 (accord du 17 novembre 2017, article 84, 2) ; avant,
++ * aucune version ne l'ouvre.
+  */
+ export function ageAuPlusTotSansLaBase(moteur, periode, carriere) {
+   const date = dateDEffet(carriere);
+-  if (periode.abattement_points !== "ircantec" || date === null) {
++  const fiche = FICHES_SANS_LA_BASE.get(periode.abattement_points);
++  if (fiche === undefined || date === null) {
+     return null;
+   }
+-  const bareme = moteur.fichesDatees.regle(FICHE_DES_COEFFICIENTS_IRCANTEC, date);
+-  const annees = bareme?.anticipation_maximale_annees ?? null;
++  const regle = moteur.fichesDatees.regle(fiche, date);
++  const annees = regle?.anticipation_maximale_annees ?? null;
+   return annees === null ? null : ageTauxPlein(moteur, periode, carriere) - annees;
+ }
+ 
+diff --git a/moteur/js/pages.js b/moteur/js/pages.js
+index f950dd70..ea408475 100644
+--- a/moteur/js/pages.js
++++ b/moteur/js/pages.js
+@@ -4630,14 +4630,18 @@ function departsEchelonnes(contexte, comparaison) {
+   });
+   const lignes = departs.map((depart, rang) => {
+     const date = dates[rang];
+-    // Le régime de base d'abord ; ses complémentaires le suivent.
++    // Le régime de base d'abord ; ses complémentaires le suivent. Un régime
++    // intégré n'en a pas : celles qui partent avec lui, l'Arrco que
++    // l'Agirc-Arrco sert sans attendre le régime général, sont « vos »
++    // complémentaires, non les siennes.
+     const bases = depart.regimes.filter((code) => catalogue.contient(code)
+       && ["base", "integre"].includes(catalogue.obtenir(code).etage));
+     const autres = depart.regimes.filter((code) => !bases.includes(code));
++    const integres = bases.every((code) => catalogue.obtenir(code).etage === "integre");
+     let quoi = joindre((bases.length > 0 ? bases : autres).map(nom));
+     if (bases.length > 0 && autres.length > 0) {
+       quoi += autres.length > 1
+-        ? `, avec ${bases.length > 1 ? "leurs" : "ses"} complémentaires`
++        ? `, avec ${integres ? "vos" : bases.length > 1 ? "leurs" : "ses"} complémentaires`
+         : `, avec ${nom(autres[0])}`;
+     }
+     const fin = rang === departs.length - 1 ? "." : " ;";
+diff --git a/moteur/js/scenario-actuel.js b/moteur/js/scenario-actuel.js
+index 72c70398..736da7c1 100644
+--- a/moteur/js/scenario-actuel.js
++++ b/moteur/js/scenario-actuel.js
+@@ -502,7 +502,7 @@ export function resultatDesDeparts(moteur, carriere, departs, liquidations, cont
+   const declare = carriere.dateLiquidation;
+   // Le départ que le résumé décrit — la durée requise, le taux, l'âge et le
+   // motif de l'ouverture : celui du départ déclaré, sauf quand il ne sert
+-  // qu'une complémentaire qui devance sa base (l'Ircantec :
++  // qu'une complémentaire qui devance sa base (l'Ircantec, l'Agirc-Arrco :
+   // `ouvrir.ageAuPlusTotSansLaBase`), sans âge ni durée à elle ; c'est alors
+   // le premier qui suit et sert un régime de base. Le dernier sinon.
+   const deBase = (rang) => liquidations[rang].regimes.some((pension) =>
+diff --git a/scripts/construire_temoins.py b/scripts/construire_temoins.py
+index b7374b8b..9cd73c22 100644
+--- a/scripts/construire_temoins.py
++++ b/scripts/construire_temoins.py
+@@ -728,9 +728,10 @@ def _cas() -> list[dict]:
+         "naissance": "1962", "statut": "militaire", "debut": "18",
+         "metier2_debut": "38", "metier2_statut": "fonctionnaire_territorial_hospitalier",
+     }))
+-    # UN DÉPART PAR RÉGIME (droit/departs.py) : l'aide-soignante passée du privé
+-    # à l'hôpital part à cinquante-sept ans, son régime général et son Arrco
+-    # attendent l'âge légal ; le militaire passé au privé touche sa pension dès
++    # UN DÉPART PAR RÉGIME (droit/departs.js) : l'aide-soignante passée du privé
++    # à l'hôpital part à cinquante-sept ans, son régime général attend l'âge
++    # légal, son Arrco la suit à son départ, au coefficient de son âge (accord
++    # du 17 novembre 2017, article 84) ; le militaire passé au privé touche sa pension dès
+     # sa sortie de l'armée ; le policier qui a des primes attend l'âge légal
+     # pour son RAFP.
+     cas.append(("departs_prive_puis_categorie_active", {
+@@ -2453,10 +2454,11 @@ def _pages() -> dict:
+             "ressources_nouveau_conjoint": "14000",
+             "ressources_nouveau_conjoint_variations": "2035-06:9000",
+         }),
+-        # UN DÉPART PAR RÉGIME (droit/departs.py) : l'aide-soignante partie de
+-        # l'hôpital, dont le régime général et l'Arrco attendent l'âge légal.
+-        # Partie en 2022, sa pension d'aujourd'hui ne les compte pas encore ;
+-        # partant en 2034, elle lit quand sa retraite sera complète.
++        # UN DÉPART PAR RÉGIME (droit/departs.js) : l'aide-soignante partie de
++        # l'hôpital, dont le régime général attend l'âge légal, et dont l'Arrco
++        # part avec la CNRACL, « vos complémentaires » sur la liste des départs.
++        # Partie en 2022, sa pension d'aujourd'hui ne compte pas encore le régime
++        # général ; partant en 2034, elle lit quand sa retraite sera complète.
+         ("simuler_departs_echelonnes", "/simuler", {
+             **BASE, "sexe": "F", "naissance": "1965", "debut": "20", "liquidation": "57",
+             "metier2_debut": "30",
+diff --git a/tests/test_agirc_arrco_au_droit.py b/tests/test_agirc_arrco_au_droit.py
+index 77c9e616..83b10998 100644
+--- a/tests/test_agirc_arrco_au_droit.py
++++ b/tests/test_agirc_arrco_au_droit.py
+@@ -487,13 +487,18 @@ def test_la_coupe_ne_change_pas_ce_que_le_moteur_lit():
+     financière portait : la coupe est une lecture, aucun chiffre du modèle ne
+     bouge ; dès le 1er juillet 2011, plus le parent de trois enfants au taux
+     plein du régime général à soixante-cinq ans (accord du 18 mars 2011,
+-    article 1er ; tests/test_taux_plein_a_soixante_cinq_ans.py). Du 1er
+-    juillet 2011 au 16 mars 2023, la table des trimestres manquants ne vaut que
+-    dès l'âge légal (annexes E et V de 2011, article 4 ; accord de 2017,
+-    article 85, 3), depuis à tout âge (avenant n° 15) ; avant 2011, la version
+-    ne le dit pas (tests/test_retraite_progressive.py)."""
++    article 1er ; tests/test_taux_plein_a_soixante_cinq_ans.py). Dès le
++    1er janvier 1999, chacune ouvre en outre l'anticipation sans la base, dix
++    ans au plus avant l'âge de la retraite (`SANS_LA_BASE`) ; avant, aucune.
++    Du 1er juillet 2011 au 16 mars 2023, la table des trimestres manquants ne
++    vaut que dès l'âge légal (annexes E et V de 2011, article 4 ; accord de
++    2017, article 85, 3), depuis à tout âge (avenant n° 15) ; avant 2011, la
++    version ne le dit pas (tests/test_retraite_progressive.py)."""
+     versions = [v for v in _versions(ANTICIPATION)
+                 if (_bornes(v, "liquidation.date_effet")[0] or date.min) >= date(1983, 4, 1)]
++    assert not any({"anticipation_maximale_annees", "trimestres_manquants_des_l_age_legal"}
++                   & set(v["contenu"]["parametres"])
++                   for v in _versions(ANTICIPATION) if v not in versions)
+     assert len(versions) == len(COUPES_DE_L_ANTICIPATION) - 1
+     asf = _version(ANTICIPATION, "structure_financiere")["contenu"]["parametres"]
+     parents = {**asf, "exonerations": [
+@@ -509,16 +514,16 @@ def test_la_coupe_ne_change_pas_ce_que_le_moteur_lit():
+         {**parents["exonerations"][0],
+          "motifs": [*parents["exonerations"][0]["motifs"], "taux_plein_carriere_longue"]},
+         *parents["exonerations"][1:]]}
+-    assert not any("trimestres_manquants_des_l_age_legal" in v["contenu"]["parametres"]
+-                   for v in _versions(ANTICIPATION) if v not in versions)
+     lus = {}
+     for v in versions:
+         debut = _bornes(v, "liquidation.date_effet")[0]
+-        quand = ("asf" if debut < date(2011, 7, 1)
+-                 else "parents" if debut < date(2023, 3, 16) else "en_vigueur")
+         parametres = dict(v["contenu"]["parametres"])
++        assert parametres.pop("anticipation_maximale_annees", None) == (
++            10 if debut >= date(1999, 1, 1) else None), v["id"]
+         assert parametres.pop("trimestres_manquants_des_l_age_legal", None) == (
+             None if debut < date(2011, 7, 1) else debut < date(2023, 3, 16)), v["id"]
++        quand = ("asf" if debut < date(2011, 7, 1)
++                 else "parents" if debut < date(2023, 3, 16) else "en_vigueur")
+         lus.setdefault(quand, set()).add(json.dumps(parametres, sort_keys=True))
+     assert lus == {"asf": {json.dumps(asf, sort_keys=True)},
+                    "parents": {json.dumps(parents, sort_keys=True)},
+@@ -573,3 +578,122 @@ def test_ce_que_le_modele_fait_autrement_l_anticipation_le_declare(version, mot)
+     fiche = carte.fiches()[ANTICIPATION]
+     assert any(version in (a.get("version") or []) and mot in str(a.get("ecart"))
+                for a in fiche.get("approximations") or []), (version, mot)
++
++
++# -- l'anticipation sans la base -------------------------------------------------
++
++#: Un salarié non cadre du privé, au salaire moyen, entré à vingt-deux ans :
++#: des points de l'Arrco, puis du régime unifié dès 2019.
++REQUETE = {
++    "age_reference": "fixe_apres_bascule", "bascule": "2026",
++    "conversion_acquis": "reference", "debut": "22", "emploi": "cor_2026",
++    "enfants": "0", "euros": "2026", "indexation": "triple_lock_inverse",
++    "interruptions": "", "liquidation": "60", "naissance": "1966-01-15", "primes": "0",
++    "profil": "plat", "projection": "cor_reference", "salaire": "1", "sexe": "H",
++    "statut": "salarie_prive_non_cadre", "stock": "prix", "table": "unisexe",
++}
++#: L'Agirc-Arrco se demande sans le régime général, dix ans au plus avant
++#: l'âge de la retraite : « l'anticipation au plus tôt à 55 ans », « à compter
++#: du 1er janvier 1999 » (accord Arrco du 25 avril 1996, article 10), « au
++#: plus tôt, 10 ans avant l'âge fixé au 1er alinéa » (accord du 18 mars 2011,
++#: article 3), « au plus tôt 10 ans avant cet âge », celui du 1° de L. 351-8
++#: (accord du 17 novembre 2017, article 84, 2). Avant l'âge légal, l'âge
++#: seul : la table des trimestres manquants est celle de la structure
++#: financière, qui ne vaut qu'« entre 60 et 65 ans » (article 10 de 1996),
++#: puis de l'âge légal à celui du 1° de L. 351-8 (annexes E et V de 2011,
++#: article 4), puis pour qui a liquidé sa pension de base (avenant n° 15 du
++#: 16 mars 2023, circulaire 2023-03-DRJ). La retouche de la requête, et,
++#: départ par départ, sa date et le coefficient de chacun des régimes de
++#: l'Agirc-Arrco qui y servent des points — lus à la main dans la version de
++#: la date d'effet —, ou ``"base"`` pour le départ du régime général, qui
++#: attend son âge.
++SANS_LA_BASE = [
++    # Né le 15 janvier 1966, parti à soixante ans en février 2026 : sept ans
++    # avant soixante-sept ans, « moins 7 ans 0,64 », aux points de l'Arrco
++    # d'avant 2019 comme à ceux du régime unifié ; le régime général attend
++    # son âge légal.
++    ({"liquidation": "60"},
++     [{"date": "2026-02-01", "agirc_arrco": 0.64, "arrco": 0.64}, "base"]),
++    # Le même, parti à cinquante-sept ans en février 2023 : dix ans avant, le
++    # plancher, « moins 10 ans 0,43 ».
++    ({"liquidation": "57"},
++     [{"date": "2023-02-01", "agirc_arrco": 0.43, "arrco": 0.43}, "base"]),
++    # Né le 15 juin 1955, parti à cinquante-huit ans en juillet 2013 : neuf ans
++    # avant les soixante-sept ans que la caisse servait à sa génération, 0,43
++    # et quatre trimestres de 0,0175, 0,50.
++    ({"naissance": "1955-06-15", "liquidation": "58"},
++     [{"date": "2013-07-01", "arrco": 0.50, "arrco_tranche_2": 0.50}, "base"]),
++    # Né le 15 juin 1944, parti à cinquante-six ans en juillet 2000 : 0,43 à
++    # cinquante-cinq ans, « majoré de 0,0175 par trimestre écoulé », 0,50 ;
++    # le régime général s'ouvre à soixante ans.
++    ({"naissance": "1944-06-15", "liquidation": "56"},
++     [{"date": "2000-07-01", "arrco": 0.50, "arrco_tranche_2": 0.50}, "base"]),
++    # Né le 15 janvier 1950, cadre, parti à cinquante-sept ans en février
++    # 2007 : huit ans avant soixante-cinq ans, 0,57, à l'Agirc comme à
++    # l'Arrco, à l'âge seul.
++    ({"naissance": "1950-01-15", "liquidation": "57", "statut": "salarie_prive_cadre"},
++     [{"date": "2007-02-01", "agirc": 0.57, "arrco": 0.57}, "base"]),
++    # Avant le plancher, elle suit le régime général, et rien n'est servi
++    # avant lui : né le 15 janvier 1966, parti à cinquante-six ans en février
++    # 2022, un an avant cinquante-sept ans. Avant 1999, aucun texte lu ne
++    # l'ouvre sans la base : né le 15 juin 1941, parti à cinquante-six ans en
++    # juillet 1997.
++    ({"liquidation": "56"}, ["base"]),
++    ({"naissance": "1941-06-15", "liquidation": "56"}, ["base"]),
++]
++
++
++def _departs_servis(sortie: dict) -> list:
++    """Chaque départ : sa date et le coefficient de chacun des régimes de
++    l'Agirc-Arrco qui y servent des points, ``1.0`` sans coefficient, ou
++    ``"base"`` quand il sert le régime général."""
++    de_la_fiche = set(carte.fiches()[ANTICIPATION]["regimes"])
++    departs = []
++    for liquidation in sortie["liquidations"]:
++        pensions = liquidation["pensions"]["regimes"]
++        if any(pension["regime"] == "regime_general" for pension in pensions):
++            departs.append("base")
++            continue
++        servis = {"date": liquidation["ouverture"]["date_effet"]}
++        for pension in pensions:
++            if pension["regime"] in de_la_fiche and pension["montant"] > 0:
++                trouve = re.search(r"coefficient d'anticipation ([0-9.]+)", pension["detail"])
++                servis[pension["regime"]] = float(trouve.group(1)) if trouve else 1.0
++        departs.append(servis)
++    return departs
++
++
++def test_l_agirc_arrco_se_demande_sans_la_base_dix_ans_avant_l_age_de_la_retraite():
++    """Le salarié parti avant l'âge légal reçoit sa pension de l'Agirc-Arrco à
++    son départ, depuis 1999 et dès dix ans avant l'âge de la retraite, au
++    coefficient de son âge seul, et celle du régime général à son âge, dans un
++    second départ ; avant ce plancher, elle suit le régime général."""
++    import shutil
++
++    from outils_sorties import lancer
++
++    if shutil.which("node") is None:
++        pytest.skip("node absent : le portage JavaScript n'est pas vérifiable ici")
++    requetes = [{**REQUETE, **retouche} for retouche, _ in SANS_LA_BASE]
++    portage = [_departs_servis(sortie) for sortie in lancer("comparer-liquidation.mjs", requetes)]
++    assert portage == [attendu for _, attendu in SANS_LA_BASE]
++
++
++def test_le_resume_du_depart_est_celui_de_la_base():
++    """Partie seule au départ déclaré, la complémentaire n'ouvre pas le droit :
++    le résumé du départ — l'âge et le motif de l'ouverture, la durée requise et
++    le taux — est celui du départ du régime général, qui la suit, et non celui
++    d'une pension sans âge ni durée."""
++    import shutil
++
++    from outils_sorties import lancer
++
++    if shutil.which("node") is None:
++        pytest.skip("node absent : le portage JavaScript n'est pas vérifiable ici")
++    requetes = [{**REQUETE, **retouche} for retouche, attendu in SANS_LA_BASE if len(attendu) > 1]
++    resumes = [sortie["scenarios"]["actuel"] for sortie in lancer("simuler.mjs", requetes)]
++    bases = [sortie["liquidations"][-1]["ouverture"]
++             for sortie in lancer("comparer-liquidation.mjs", requetes)]
++    assert all(base["age"] is not None for base in bases)
++    assert [(resume["age_ouverture_opposable"], resume["motif_ouverture"]) for resume in resumes] \
++        == [(base["age"], base["motif"]) for base in bases]
+diff --git a/tests/test_exonerations_agirc_arrco.py b/tests/test_exonerations_agirc_arrco.py
+index d1801983..286c023e 100644
+--- a/tests/test_exonerations_agirc_arrco.py
++++ b/tests/test_exonerations_agirc_arrco.py
+@@ -77,7 +77,12 @@ def test_les_versions_datent_le_protocole_et_la_structure_financiere(simulateur)
+     assert asf["exoneration_au_taux_plein"] is True
+     assert asf["exonerations"] == [{"motifs": ["inaptitude", *categories.FICHES_DES_CATEGORIES],
+                                     "regimes": None}]
+-    assert regle(FICHE, "2011-06-01") == asf
++    assert regle(FICHE, "1998-12-01") == asf
++    # Dès le 1er janvier 1999, l'anticipation sans la base, « au plus tôt à 55
++    # ans », dix ans avant soixante-cinq (accord Arrco du 25 avril 1996,
++    # article 10), puis « 10 ans avant » l'âge du 1° de L. 351-8 (accord du
++    # 18 mars 2011, article 3 ; accord du 17 novembre 2017, article 84, 2).
++    assert regle(FICHE, "2011-06-01") == {**asf, "anticipation_maximale_annees": 10}
+     # Dès le 1er juillet 2011, le parent de trois enfants au taux plein du
+     # régime général à soixante-cinq ans (accord du 18 mars 2011, article 1er ;
+     # accord du 17 novembre 2017, article 84, 3), hors l'Arrco des cultes, dont
+@@ -85,7 +90,8 @@ def test_les_versions_datent_le_protocole_et_la_structure_financiere(simulateur)
+     # manquants, de l'âge légal seulement (annexes E et V de 2011, article 4 ;
+     # accord de 2017, article 85, 3), jusqu'à l'avenant n° 15 du 16 mars 2023.
+     parents = regle(FICHE, "2011-07-01")
+-    assert parents == {**asf, "trimestres_manquants_des_l_age_legal": True, "exonerations": [
++    assert parents == {**asf, "anticipation_maximale_annees": 10,
++                       "trimestres_manquants_des_l_age_legal": True, "exonerations": [
+         *asf["exonerations"],
+         {"motifs": [categories.FICHE_DES_SOIXANTE_CINQ_ANS],
+          "regimes": ["agirc", "agirc_arrco", "agirc_entreprises_nouvelles", "arrco",
+diff --git a/tests/test_web.py b/tests/test_web.py
+index 2fcaa3e8..3c57a131 100644
+--- a/tests/test_web.py
++++ b/tests/test_web.py
+@@ -990,11 +990,11 @@ def test_un_regime_integre_se_dit_d_une_seule_pension():
+ 
+ def test_la_composition_se_tait_tant_qu_une_pension_reste_a_venir():
+     """L'aide-soignante partie de l'hôpital en 2022, à cinquante-sept ans,
+-    attend l'âge légal pour son régime général et son Arrco (droit/departs.py) :
+-    sa pension d'aujourd'hui ne les compte pas encore. La ligne sous le montant
+-    ne dit pas « une seule pension, sans complémentaire à part » de qui en
+-    aura deux autres ; elle se tait, comme avant que la composition suive ce
+-    que chaque régime sert."""
++    attend l'âge légal pour son régime général (droit/departs.js) : sa pension
++    d'aujourd'hui ne le compte pas encore, quand son Arrco la suit à son
++    départ. La ligne sous le montant ne dit pas « une seule pension, sans
++    complémentaire à part » de qui en aura une autre ; elle se tait, comme
++    avant que la composition suive ce que chaque régime sert."""
+     montant, ligne = _systeme_actuel({"sexe": "F", "naissance": "1965", "debut": "20",
+                                       "liquidation": "57", "metier2_debut": "30",
+                                       "metier2_statut": "fonctionnaire_territorial_hospitalier_actif"})
+@@ -1002,6 +1002,25 @@ def test_la_composition_se_tait_tant_qu_une_pension_reste_a_venir():
+     assert ligne == "", ligne
+ 
+ 
++def test_l_arrco_servie_avec_la_cnracl_n_est_pas_dite_la_sienne():
++    """L'aide-soignante partie de l'hôpital à cinquante-sept ans reçoit son
++    Arrco à son départ, avec sa pension de la CNRACL, et non à l'âge légal
++    avec le régime général (accord du 17 novembre 2017, article 84, 2). La
++    liste des départs ne dit pas « la CNRACL, avec ses complémentaires » :
++    régime intégré, la CNRACL sert à elle seule la base et la complémentaire,
++    et l'Arrco est celle des années de salariée du privé. Elle dit « vos
++    complémentaires »."""
++    corps = rendre("/simuler", {"sexe": "F", "naissance": "1965", "debut": "20",
++                                "liquidation": "57", "metier2_debut": "30",
++                                "metier2_statut": "fonctionnaire_territorial_hospitalier_actif"})[1]
++    liste = corps.partition("ne commencent pas toutes")[2].partition("</ul>")[0]
++    lignes = [html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", ligne))).strip()
++              for ligne in re.findall(r"<li>(.*?)</li>", liste, re.S)]
++    assert lignes[0] == ("le 1er février 2022, à 57 ans, à votre départ : Caisse nationale de "
++                         "retraites des agents des collectivités locales, avec vos "
++                         "complémentaires ;"), lignes
++
++
+ @pytest.mark.parametrize("residence", [None, "ES"])
+ def test_la_cotisation_de_la_sncf_reste_sur_son_regime_integre(saisies, residence):
+     """Décret n° 2007-1056, art. 7, IV : l'agent de la SNCF paie 0,70 % de SA

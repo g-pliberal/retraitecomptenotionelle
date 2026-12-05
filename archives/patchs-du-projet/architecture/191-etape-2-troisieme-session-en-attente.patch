@@ -1,0 +1,1494 @@
+diff --git a/data/derive/certification.json b/data/derive/certification.json
+index 9a2a4961..d51975a1 100644
+--- a/data/derive/certification.json
++++ b/data/derive/certification.json
+@@ -56,28 +56,6 @@
+    "valeurs": 38,
+    "verifiee_le": "2026-11-19"
+   },
+-  "age_ouverture_avant_reforme_2023": {
+-   "ajoutees": 0,
+-   "colonne": "age",
+-   "corrigees": 0,
+-   "empreinte": "d29c0008504189c8",
+-   "identiques": 1,
+-   "niveau": "haute",
+-   "source": "la version de 2011 de la fiche age_legal_par_generation (age_legal_par_version.csv)",
+-   "valeurs": 1,
+-   "verifiee_le": "2026-11-19"
+-  },
+-  "age_ouverture_avant_suspension": {
+-   "ajoutees": 0,
+-   "colonne": "age",
+-   "corrigees": 0,
+-   "empreinte": "247f3fddfd7f8793",
+-   "identiques": 5,
+-   "niveau": "haute",
+-   "source": "la version de 2023 de la fiche age_legal_par_generation (age_legal_par_version.csv)",
+-   "valeurs": 5,
+-   "verifiee_le": "2026-11-19"
+-  },
+   "age_ouverture_requis": {
+    "ajoutees": 0,
+    "colonne": "age",
+diff --git a/data/reference/contrats/univers.yaml b/data/reference/contrats/univers.yaml
+index 6ec3d2b1..08738bbb 100644
+--- a/data/reference/contrats/univers.yaml
++++ b/data/reference/contrats/univers.yaml
+@@ -16,6 +16,7 @@ objets:
+       operations: {porte: "garder, ajouter, remplacer une version, neutraliser, changer un paramètre, ajouter une transition — chacune vise une fiche nommée ou un sélecteur", type: liste, de: {objet: operation}, obligatoire: true}
+       depuis: {porte: "la date qu'elle lit pour agir, et sa valeur", type: libre, defaut: origine}
+       portee: {porte: "l'univers, ou un seul calcul", type: valeur, valeurs: portees_de_couche, defaut: univers}
++      ecarte: {porte: "les réformes (reformes.yaml) qu'elle écarte : chaque fiche qui en déclare une y est gardée dans sa version d'avant, ou déclarée hors de la couche", type: liste, de: identifiant, defaut: [], additif: "un droit contrefactuel du scénario 1 garde une réforme, non une fiche (note de décision 0009)"}
+ 
+   operation:
+     ouvert: true
+diff --git a/data/reference/couches/sans_la_reforme_de_2023.yaml b/data/reference/couches/sans_la_reforme_de_2023.yaml
+new file mode 100644
+index 00000000..6862bc62
+--- /dev/null
++++ b/data/reference/couches/sans_la_reforme_de_2023.yaml
+@@ -0,0 +1,92 @@
++# Une couche qui écarte une réforme (note de décision 0009, « Un scénario qui
++# garde une loi passée est une couche » ; docs/architecture.md, § 4.8). Dans
++# chaque fiche que la réforme a réécrite, elle garde la version d'avant, depuis
++# la date d'effet de la réforme. Posée sur `sans_la_suspension_de_2026`, elle
++# fait le droit contrefactuel `au_31_aout_2023`
++# (src/retraite_notionnelle/donnees/droits_contrefactuels.py). Chaque fiche qui
++# déclare la réforme (champ `reformes`) y est gardée dans sa version d'avant,
++# ou déclarée hors de la couche (`garder`), avec sa raison :
++# tests/test_couches_du_droit.py.
++schema_version: 1
++id: sans_la_reforme_de_2023
++nom: Le droit sans la loi du 14 avril 2023, pour les pensions prenant effet à compter du 1er septembre 2023
++ecarte: [reforme_2023]
++depuis:
++  date: liquidation.date_effet
++  valeur: 2023-09-01
++operations:
++- operation: garder
++  vise: age_annulation_decote
++  motif: >-
++    l'âge du taux plein est de soixante-sept ans sous les trois états du droit (tests/test_droits_contrefactuels.py) ; sa version d'avant la réforme entre dans la couche à l'étape 3, quand il devient un renvoi à l'âge légal
++- operation: remplacer_une_version
++  vise: age_legal_par_generation
++  motif: la version en vigueur la veille de la réforme vaut sans fin, et celles qui commencent à sa date ou après sont ôtées
++- operation: garder
++  vise: age_ouverture_ieg_actifs
++  motif: >-
++    le droit contrefactuel ne l'écarte pas : il ne change que l'âge légal, la durée requise et la carrière longue (droit_contrefactuel, moteur/js/config.js) ; à décider à l'étape qui range cette fiche en versions
++- operation: garder
++  vise: age_reference_decote_ieg
++  motif: >-
++    le droit contrefactuel ne l'écarte pas : il ne change que l'âge légal, la durée requise et la carrière longue (droit_contrefactuel, moteur/js/config.js) ; à décider à l'étape qui range cette fiche en versions
++- operation: garder
++  vise: age_reference_decote_sncf_ratp
++  motif: >-
++    le droit contrefactuel ne l'écarte pas : il ne change que l'âge légal, la durée requise et la carrière longue (droit_contrefactuel, moteur/js/config.js) ; à décider à l'étape qui range cette fiche en versions
++- operation: garder
++  vise: age_surcote_sncf_ratp
++  motif: >-
++    le droit contrefactuel ne l'écarte pas : il ne change que l'âge légal, la durée requise et la carrière longue (droit_contrefactuel, moteur/js/config.js) ; à décider à l'étape qui range cette fiche en versions
++- operation: garder
++  vise: carriere_longue
++  motif: >-
++    garde son mécanisme jusqu'à l'étape 3 de la note de décision 0009 : le moteur écarte les décrets qui prennent effet à compter de la date de la couche (CarriereLongue.avant)
++- operation: garder
++  vise: categorie_active_super_active
++  motif: >-
++    le droit contrefactuel ne l'écarte pas : il ne change que l'âge légal, la durée requise et la carrière longue (droit_contrefactuel, moteur/js/config.js) ; à décider à l'étape qui range cette fiche en versions
++- operation: garder
++  vise: cavec_minoration_age_seul
++  motif: >-
++    le droit contrefactuel ne l'écarte pas : il ne change que l'âge légal, la durée requise et la carrière longue (droit_contrefactuel, moteur/js/config.js) ; à décider à l'étape qui range cette fiche en versions
++- operation: garder
++  vise: decote_fonction_publique
++  motif: >-
++    le droit contrefactuel ne l'écarte pas : il ne change que l'âge légal, la durée requise et la carrière longue (droit_contrefactuel, moteur/js/config.js) ; à décider à l'étape qui range cette fiche en versions
++- operation: garder
++  vise: duree_requise_carriere_longue_fonction_publique
++  motif: >-
++    le droit contrefactuel ne l'écarte pas : il ne change que l'âge légal, la durée requise et la carrière longue (droit_contrefactuel, moteur/js/config.js) ; à décider à l'étape qui range cette fiche en versions
++- operation: garder
++  vise: duree_requise_ieg
++  motif: >-
++    le droit contrefactuel ne l'écarte pas : il ne change que l'âge légal, la durée requise et la carrière longue (droit_contrefactuel, moteur/js/config.js) ; à décider à l'étape qui range cette fiche en versions
++- operation: garder
++  vise: duree_requise_par_generation
++  motif: >-
++    garde son mécanisme jusqu'à l'étape 3 de la note de décision 0009 : la copie d'avant réforme de la durée requise, posée sur la table du droit en vigueur (TableRecouverte)
++- operation: garder
++  vise: duree_requise_sncf_ratp
++  motif: >-
++    le droit contrefactuel ne l'écarte pas : il ne change que l'âge légal, la durée requise et la carrière longue (droit_contrefactuel, moteur/js/config.js) ; à décider à l'étape qui range cette fiche en versions
++- operation: garder
++  vise: majoration_exceptionnelle_2023
++  motif: >-
++    le droit contrefactuel ne l'écarte pas : il ne change que l'âge légal, la durée requise et la carrière longue (droit_contrefactuel, moteur/js/config.js) ; le moteur lit déjà cette fiche par ses versions, et l'écarter déplacerait des résultats : au propriétaire
++- operation: garder
++  vise: militaires_duree_requise
++  motif: >-
++    le droit contrefactuel ne l'écarte pas : il ne change que l'âge légal, la durée requise et la carrière longue (droit_contrefactuel, moteur/js/config.js) ; à décider à l'étape qui range cette fiche en versions
++- operation: garder
++  vise: regimes_speciaux_par_generation
++  motif: >-
++    le droit contrefactuel ne l'écarte pas : il ne change que l'âge légal, la durée requise et la carrière longue (droit_contrefactuel, moteur/js/config.js) ; à décider à l'étape qui range cette fiche en versions
++- operation: garder
++  vise: relevement_des_exploitants_2023
++  motif: >-
++    le droit contrefactuel ne l'écarte pas : il ne change que l'âge légal, la durée requise et la carrière longue (droit_contrefactuel, moteur/js/config.js) ; le moteur lit déjà cette fiche par ses versions, et l'écarter déplacerait des résultats : au propriétaire
++- operation: garder
++  vise: surcote_parentale
++  motif: >-
++    le droit contrefactuel ne l'écarte pas : il ne change que l'âge légal, la durée requise et la carrière longue (droit_contrefactuel, moteur/js/config.js) ; à décider à l'étape qui range cette fiche en versions
+diff --git a/data/reference/couches/sans_la_suspension_de_2026.yaml b/data/reference/couches/sans_la_suspension_de_2026.yaml
+new file mode 100644
+index 00000000..b6531a0e
+--- /dev/null
++++ b/data/reference/couches/sans_la_suspension_de_2026.yaml
+@@ -0,0 +1,64 @@
++# Une couche qui écarte une réforme (note de décision 0009, « Un scénario qui
++# garde une loi passée est une couche » ; docs/architecture.md, § 4.8). Dans
++# chaque fiche que la suspension a réécrite, elle garde la version d'avant, la
++# loi de 2023, depuis le 1er septembre 2026. Seule, elle fait le droit
++# contrefactuel `loi_2023_sans_suspension`
++# (src/retraite_notionnelle/donnees/droits_contrefactuels.py). Chaque fiche qui
++# déclare la suspension (champ `reformes`) y est gardée dans sa version
++# d'avant, ou déclarée hors de la couche (`garder`), avec sa raison :
++# tests/test_couches_du_droit.py.
++schema_version: 1
++id: sans_la_suspension_de_2026
++nom: Le droit sans la suspension de la réforme de 2023, pour les pensions prenant effet à compter du 1er septembre 2026
++ecarte: [lfss_2026_suspension]
++depuis:
++  date: liquidation.date_effet
++  valeur: 2026-09-01
++operations:
++- operation: remplacer_une_version
++  vise: age_legal_par_generation
++  motif: la version en vigueur la veille de la réforme vaut sans fin, et celles qui commencent à sa date ou après sont ôtées
++- operation: garder
++  vise: age_ouverture_ieg_actifs
++  motif: >-
++    le droit contrefactuel ne l'écarte pas : il ne change que l'âge légal, la durée requise et la carrière longue (droit_contrefactuel, moteur/js/config.js) ; à décider à l'étape qui range cette fiche en versions
++- operation: garder
++  vise: carriere_longue
++  motif: >-
++    garde son mécanisme jusqu'à l'étape 3 de la note de décision 0009 : le moteur écarte les décrets qui prennent effet à compter de la date de la couche (CarriereLongue.avant)
++- operation: garder
++  vise: carriere_longue_enfants_reputes_cotises
++  motif: >-
++    le droit contrefactuel ne l'écarte pas : il ne change que l'âge légal, la durée requise et la carrière longue (droit_contrefactuel, moteur/js/config.js) ; à décider à l'étape qui range cette fiche en versions
++- operation: garder
++  vise: categorie_active_duree_requise
++  motif: >-
++    le droit contrefactuel ne l'écarte pas : il ne change que l'âge légal, la durée requise et la carrière longue (droit_contrefactuel, moteur/js/config.js) ; à décider à l'étape qui range cette fiche en versions
++- operation: garder
++  vise: categorie_active_super_active
++  motif: >-
++    le droit contrefactuel ne l'écarte pas : il ne change que l'âge légal, la durée requise et la carrière longue (droit_contrefactuel, moteur/js/config.js) ; à décider à l'étape qui range cette fiche en versions
++- operation: garder
++  vise: duree_requise_ieg
++  motif: >-
++    le droit contrefactuel ne l'écarte pas : il ne change que l'âge légal, la durée requise et la carrière longue (droit_contrefactuel, moteur/js/config.js) ; à décider à l'étape qui range cette fiche en versions
++- operation: garder
++  vise: duree_requise_par_generation
++  motif: >-
++    garde son mécanisme jusqu'à l'étape 3 de la note de décision 0009 : la copie d'avant réforme de la durée requise, posée sur la table du droit en vigueur (TableRecouverte)
++- operation: garder
++  vise: duree_requise_sncf_ratp
++  motif: >-
++    le droit contrefactuel ne l'écarte pas : il ne change que l'âge légal, la durée requise et la carrière longue (droit_contrefactuel, moteur/js/config.js) ; à décider à l'étape qui range cette fiche en versions
++- operation: garder
++  vise: fin_de_la_suspension_2028
++  motif: >-
++    le droit contrefactuel ne l'écarte pas : il ne change que l'âge légal, la durée requise et la carrière longue (droit_contrefactuel, moteur/js/config.js) ; à décider à l'étape qui range cette fiche en versions
++- operation: garder
++  vise: militaires_duree_requise
++  motif: >-
++    le droit contrefactuel ne l'écarte pas : il ne change que l'âge légal, la durée requise et la carrière longue (droit_contrefactuel, moteur/js/config.js) ; à décider à l'étape qui range cette fiche en versions
++- operation: garder
++  vise: retraite_anticipee_handicap
++  motif: >-
++    le droit contrefactuel ne l'écarte pas : il ne change que l'âge légal, la durée requise et la carrière longue (droit_contrefactuel, moteur/js/config.js) ; à décider à l'étape qui range cette fiche en versions
+diff --git a/data/reference/legislation/age_legal_par_version.csv b/data/reference/legislation/age_legal_par_version.csv
+index fa2437e2..1d7f3f05 100644
+--- a/data/reference/legislation/age_legal_par_version.csv
++++ b/data/reference/legislation/age_legal_par_version.csv
+@@ -27,9 +27,8 @@
+ # rédaction antérieure » ; le décret de 2023, qu'elle n'a pas réécrit, y
+ # garde les 63 ans de la génération 1964, que la loi dément.
+ #
+-# Les trois tables que le moteur lit — `age_ouverture_requis.csv`,
+-# `age_ouverture_avant_reforme_2023.csv`, `age_ouverture_avant_suspension.csv`
+-# — sont des vues fabriquées depuis ces lignes et les versions de la fiche
++# La table du droit en vigueur, `age_ouverture_requis.csv`, est une vue
++# fabriquée depuis ces lignes et les versions de la fiche
+ # (`src/retraite_notionnelle/donnees/tables_de_version.py`).
+ entree_en_vigueur,article,generation,generation_fin,age,fiabilite
+ 2011-07-01,D161-2-1-9,1900,1951.5,60.00,certifiee
+diff --git a/data/reference/legislation/age_ouverture_avant_reforme_2023.csv b/data/reference/legislation/age_ouverture_avant_reforme_2023.csv
+deleted file mode 100644
+index 0f533a26..00000000
+--- a/data/reference/legislation/age_ouverture_avant_reforme_2023.csv
++++ /dev/null
+@@ -1,24 +0,0 @@
+-# Âge légal d'ouverture des droits que la réforme de 2023 a relevé : celui du
+-# droit en vigueur au 31 août 2023, pour le droit contrefactuel qui le garde
+-# ---------------------------------------------------------------------------
+-# source_id: legifrance_textes
+-#
+-# La loi n° 2023-270 du 14 avril 2023 (article 10, I) a relevé de trois mois par
+-# génération l'âge des assurés nés à compter du 1er septembre 1961, jusqu'à
+-# soixante-quatre ans pour ceux de 1968 ; elle vaut pour les pensions prenant
+-# effet à compter du 1er septembre 2023. Avant, L. 161-17-2 dans sa version du
+-# 23 décembre 2011 (LEGIARTI000025014605) fixe l'âge « à soixante-deux ans pour
+-# les assurés nés à compter du 1er janvier 1955 », et D. 161-2-1-9 dans sa
+-# version du 31 décembre 2011 (LEGIARTI000025089933) le dit de même : « 6°
+-# Soixante deux ans pour les assurés nés à compter du 1er janvier 1955 ». Les
+-# deux versions lues dans l'index LEGI du dépôt, à jour au 18 octobre 2026, le
+-# 19 octobre 2026 ; niveau `haute` : lues, non recontrôlées par un récupérateur.
+-#
+-# Aucune liquidation n'a pu prendre effet sous cette table aux générations
+-# qu'elle porte : un assuré né en septembre 1961 n'atteint soixante-deux ans
+-# qu'en septembre 2023. Elle ne sert donc qu'au droit contrefactuel
+-# `au_31_aout_2023` (`DROITS_CONTREFACTUELS`, `scenarios/actuel.py`), qui la
+-# pose sur `age_ouverture_requis.csv` : en deçà de sa première génération, la
+-# table du droit en vigueur répond.
+-generation,age,fiabilite
+-1961.667,62.00,haute
+diff --git a/data/reference/legislation/age_ouverture_avant_suspension.csv b/data/reference/legislation/age_ouverture_avant_suspension.csv
+deleted file mode 100644
+index 904d5040..00000000
+--- a/data/reference/legislation/age_ouverture_avant_suspension.csv
++++ /dev/null
+@@ -1,36 +0,0 @@
+-# Âge légal d'ouverture des droits que la suspension de 2026 a abaissé : celui
+-# de la loi du 14 avril 2023, pour le droit contrefactuel qui la garde entière
+-# ---------------------------------------------------------------------------
+-# source_id: legifrance_textes
+-#
+-# L'article 105 de la loi n° 2025-1403 du 30 décembre 2025 a réécrit
+-# L. 161-17-2 (LEGIARTI000053280889) : soixante-deux ans et neuf mois pour les
+-# assurés nés du 1er janvier 1963 au 31 mars 1965, puis trois mois de plus par
+-# génération, soixante-quatre ans à compter de 1969, pour les pensions prenant
+-# effet à compter du 1er septembre 2026 (`age_ouverture_requis.csv`). Avant,
+-# la loi de 2023 laissait l'âge au décret, et D. 161-2-1-9 dans sa version du
+-# 1er septembre 2023 (LEGIARTI000047634502, issue du décret n° 2023-436 du
+-# 3 juin 2023) le fixe : « 10° Soixante-trois ans pour les assurés nés en
+-# 1964 ; 11° Soixante-trois ans et trois mois pour les assurés nés en 1965 ;
+-# 12° Soixante-trois ans et six mois pour les assurés nés en 1966 ; 13°
+-# Soixante-trois ans et neuf mois pour les assurés nés en 1967 ; 14°
+-# Soixante-quatre ans pour les assurés nés à compter du 1er janvier 1968 ».
+-# L. 161-17-2 dans sa version du 28 février 2025 (LEGIARTI000051289659), la
+-# dernière d'avant la suspension, borne ce calendrier : « soixante-quatre ans
+-# pour les assurés nés à compter du 1er janvier 1968 ». Les deux versions lues
+-# dans l'index LEGI du dépôt, à jour au 18 octobre 2026, le 19 octobre 2026 ;
+-# niveau `haute` : lues, non recontrôlées par un récupérateur.
+-#
+-# La table ne porte que les générations que la suspension a changées : 1963 et
+-# avant, les deux textes disent le même âge. Aucune liquidation n'a pu prendre
+-# effet sous elle : un assuré né en 1964 n'atteint soixante-deux ans et neuf
+-# mois qu'en octobre 2026, après la date d'effet de la suspension. Elle ne sert
+-# donc qu'au droit contrefactuel `loi_2023_sans_suspension`
+-# (`DROITS_CONTREFACTUELS`, `scenarios/actuel.py`), qui la pose sur
+-# `age_ouverture_requis.csv`.
+-generation,age,fiabilite
+-1964,63.00,haute
+-1965,63.25,haute
+-1966,63.50,haute
+-1967,63.75,haute
+-1968,64.00,haute
+diff --git a/data/reference/legislation/journal_de_veille/2026-11-20-action-191-etape-2-droits-contrefactuels-en-couches.yaml b/data/reference/legislation/journal_de_veille/2026-11-20-action-191-etape-2-droits-contrefactuels-en-couches.yaml
+new file mode 100644
+index 00000000..212f42e5
+--- /dev/null
++++ b/data/reference/legislation/journal_de_veille/2026-11-20-action-191-etape-2-droits-contrefactuels-en-couches.yaml
+@@ -0,0 +1,26 @@
++date: "2026-11-20"
++session: "action 191 : étape 2 de la note 0009, les droits contrefactuels en couches, les deux copies de l'âge légal retirées"
++consulte: >-
++  python scripts/veille_droit.py, le 20 novembre 2026 : rien de neuf sur
++  L. 161-17-2 ni sur D. 161-2-1-9. Dans l'index LEGI (à jour au 16 novembre
++  2026), seconde lecture des versions de 1985 à 2011 de la fiche
++  age_legal_par_generation : R. 351-2 (LEGIARTI000006749340,
++  LEGIARTI000024113000), L. 161-17-2 (LEGIARTI000023030935,
++  LEGIARTI000025014605), D. 161-2-1-9 (LEGIARTI000023388636,
++  LEGIARTI000025089933).
++trouve: >-
++  Les versions soixante_ans, loi_de_2010 et loi_de_2011 disent les âges et
++  les dates de ces textes. Les deux droits contrefactuels deviennent des
++  piles de couches, qui gardent dans la fiche de l'âge légal la version
++  d'avant la réforme écartée ; les deux copies d'avant réforme de l'âge
++  légal sont retirées. Témoins identiques. Un résultat bouge sous la loi de
++  2023 sans la suspension : l'âge légal lu à une date d'avant le 1er
++  septembre 2023 est celui de la loi de 2011, et non plus celui de la loi de
++  2023. Détail dans
++  docs/feuille_de_route/191/2026-11-20-etape-2-age-legal-les-droits-contrefactuels-en-couches.md.
++reste: >-
++  Le point d'arrêt de la note 0009 : le propriétaire décide de l'étape 3. La
++  fiabilité de l'âge légal sous un droit contrefactuel, passée de haute à
++  certifiee. Les fiches qui déclarent une réforme écartée et que les couches
++  déclarent hors d'elles. Aucun exemple officiel pour les versions d'avant
++  le 1er juillet 2011.
+diff --git a/data/reference/regles/age_legal_par_generation.yaml b/data/reference/regles/age_legal_par_generation.yaml
+index 7ce77f8d..f08063c3 100644
+--- a/data/reference/regles/age_legal_par_generation.yaml
++++ b/data/reference/regles/age_legal_par_generation.yaml
+@@ -30,14 +30,14 @@ effet: >-
+   Toute liquidation. Les soixante-dix-neuf segments de la table sont certifiés :
+   lus dans L. 161-17-2 et D. 161-2-1-9, chaque version à sa date d'effet (action
+   27). Les deux droits contrefactuels de la page des résultats (action 138, étape
+-  10) posent sur elle l'âge des versions qu'ils gardent : celui du 31 août 2023,
+-  62 ans dès 1955 (`age_ouverture_avant_reforme_2023.csv`) ; la loi de 2023 sans
+-  la suspension, 63 ans pour 1964 et 64 ans dès 1968 (`age_ouverture_avant_suspension.csv`).
+-  Depuis le 19 novembre 2026 (note de décision 0009, étape 2), ces trois tables sont
+-  des vues fabriquées depuis les versions de la fiche, aux mêmes valeurs : la table
+-  du droit en vigueur est celle de la dernière version, les deux autres celles des
+-  versions de 2011 et de 2023. Le moteur lit encore les trois vues ; il lira les
+-  versions à la date d'effet de la pension à la session suivante de l'étape.
++  10) sont des piles de couches (`data/reference/couches/`) : chacune écarte une
++  réforme, et garde dans cette fiche la version d'avant, depuis la date d'effet de
++  la réforme. Le droit du 31 août 2023 garde ainsi la version de 2011, 62 ans dès
++  1955 ; la loi de 2023 sans la suspension garde la version de 2023, 63 ans pour
++  1964 et 64 ans dès 1968. Depuis le 19 novembre 2026 (note de décision 0009, étape
++  2), les versions de la fiche sont la source : le moteur les lit à la date d'effet
++  de la pension, la table du droit en vigueur n'est plus qu'une vue fabriquée, et
++  les deux copies d'avant réforme sont parties le 20 novembre.
+ sources:
+   lu_le: 2026-11-19
+   prochaine_relecture: 2026-12-31
+@@ -387,23 +387,22 @@ code:
+     dont la version l'ouvre (`AgesOuverture.premierDepart`, `premiereOuvertureSous`), et
+     ne la déduit plus d'un âge par génération. Réservé aux régimes alignés sur l'âge
+     légal général : les régimes spéciaux gardent le leur. Sous un droit contrefactuel
+-    (`Parametres.droit_contrefactuel`), `TableRecouverte` pose encore sur ces versions
+-    la table du droit qu'il garde, de sa première génération à toutes les suivantes
+-    (`ScenarioActuel._sous_le_droit`).
++    (`Parametres.droit_contrefactuel`), le moteur lit la fiche que la pile de couches
++    du droit a résolue à la fabrique (`donnees/droits_contrefactuels.py`,
++    `droits_contrefactuels` du paquet).
+   javascript: >-
+     moteur/js/droit/ouvrir.js : ageOuverture, ageOuvertureCommun ;
+     moteur/js/droit/commun.js : ageLegalDeLAssure, ageLegalDuConjointSurvivant ;
+     moteur/js/droit/departs.js : premiereOuvertureSous, ouvertureDe ;
+     moteur/js/regimes.js : AgesOuverture, AgesOuvertureDUneVersion,
+-    AgesOuvertureAvantReforme2023, AgesOuvertureAvantSuspension, TableRecouverte ;
++    FichesDatees.sousLeDroit ;
+     moteur/js/scenario-actuel.js : ScenarioActuel._sousLeDroit
+   parametres: >-
+     contenu.parametres de chaque version : age ;
+     legislation/age_legal_par_version.csv : entree_en_vigueur, article, generation,
+     generation_fin, age ;
+-    legislation/age_ouverture_requis.csv,
+-    legislation/age_ouverture_avant_reforme_2023.csv,
+-    legislation/age_ouverture_avant_suspension.csv : generation, age
++    legislation/age_ouverture_requis.csv : generation, age ;
++    couches/sans_la_reforme_de_2023.yaml, couches/sans_la_suspension_de_2026.yaml
+   tests: [tests/test_tables_de_version.py, tests/js/age-legal.test.js,
+     tests/test_simulateur.py, tests/test_donnees.py, tests/test_droits_contrefactuels.py, tests/test_oracle.py, tests/js/moteur.test.js,
+     tests/temoins/simulations.json]
+diff --git a/data/reference/regles/fin_de_la_suspension_2028.yaml b/data/reference/regles/fin_de_la_suspension_2028.yaml
+index 864eb994..27f30da7 100644
+--- a/data/reference/regles/fin_de_la_suspension_2028.yaml
++++ b/data/reference/regles/fin_de_la_suspension_2028.yaml
+@@ -93,18 +93,18 @@ code:
+     `duree_requise` oppose aux nés de 1964 et de 1965 la durée de la loi de 2023 pour
+     une pension prenant effet avant septembre 2026 (`SUSPENSION_2026_EFFET`,
+     `GENERATIONS_SUSPENSION`, `DureesRequisesAvantSuspension`). `_sous_le_droit` pose la
+-    loi de 2023 sans la suspension sur les tables du droit en vigueur
+-    (`TableRecouverte`, `AgesOuvertureAvantSuspension`), pour le droit contrefactuel
++    durée de la loi de 2023 sans la suspension sur la table du droit en vigueur
++    (`TableRecouverte`), et lit l'âge légal dans la fiche que la couche
++    `sans_la_suspension_de_2026` a résolue, pour le droit contrefactuel
+     `loi_2023_sans_suspension` (`DROITS_CONTREFACTUELS`). Aucune date de 2028 n'est lue :
+     un changement du calendrier se porterait dans ces tables.
+   javascript: >-
+     moteur/js/regimes.js : SUSPENSION_2026_EFFET, GENERATIONS_SUSPENSION,
+-    AgesOuvertureAvantSuspension, DureesRequisesAvantSuspension, TableRecouverte ;
++    DureesRequisesAvantSuspension, TableRecouverte, FichesDatees.sousLeDroit ;
+     moteur/js/droit/ouvrir.js : dureeRequise ; moteur/js/scenario-actuel.js :
+     DROITS_CONTREFACTUELS, ScenarioActuel._sousLeDroit
+   parametres: >-
+     legislation/age_ouverture_requis.csv,
+-    legislation/age_ouverture_avant_suspension.csv,
+     legislation/duree_assurance_requise.csv,
+     legislation/duree_requise_avant_suspension.csv : generation, age, trimestres
+   tests:
+diff --git a/docs/feuille_de_route/191/2026-11-19-etape-2-age-legal-le-moteur-lit-les-versions.md b/docs/feuille_de_route/191/2026-11-19-etape-2-age-legal-le-moteur-lit-les-versions.md
+index 0366abb7..95ecb1f8 100644
+--- a/docs/feuille_de_route/191/2026-11-19-etape-2-age-legal-le-moteur-lit-les-versions.md
++++ b/docs/feuille_de_route/191/2026-11-19-etape-2-age-legal-le-moteur-lit-les-versions.md
+@@ -1,20 +1,5 @@
+ # Étape 2 de la note 0009, deuxième session : le moteur lit l'âge légal par ses versions
+ 
+-**Reprise, au 19 novembre 2026.** L'étape 2 de la note de décision 0009 range
+-l'âge légal dans les versions de sa fiche, en trois sessions. Les deux
+-premières sont faites : la fiche `age_legal_par_generation` porte six
+-versions, et le moteur y lit l'âge légal, à la date d'effet de la pension.
+-Aucun résultat n'a bougé. Reste la troisième session, qui change les deux
+-droits d'avant réforme en couches et retire leurs deux copies de l'âge légal.
+-Elle attend l'accord du propriétaire. Commencer par le brief de cette
+-session, « Brief A2c », dans
+-`/mnt/project-files/architecture/191-briefs-amendes.md`. Au propriétaire
+-aussi : dire si les deux copies passent du niveau `haute` au niveau
+-`certifiee` ; faire relire par une autre session les versions de 1985 à
+-2011, sans exemple officiel ; et décider des lecteurs qui lisent l'âge de la
+-personne là où la loi dit peut-être celui de la date d'effet, listés plus
+-bas.
+-
+ Le 19 novembre 2026, deuxième des trois sessions de l'étape 2 (« Brief
+ A2b »), ouverte par la session de coordination pendant que le propriétaire
+ dormait, comme une migration qui ne change aucun résultat. Elle suit la
+diff --git a/docs/feuille_de_route/191/2026-11-20-etape-2-age-legal-les-droits-contrefactuels-en-couches.md b/docs/feuille_de_route/191/2026-11-20-etape-2-age-legal-les-droits-contrefactuels-en-couches.md
+new file mode 100644
+index 00000000..506893f8
+--- /dev/null
++++ b/docs/feuille_de_route/191/2026-11-20-etape-2-age-legal-les-droits-contrefactuels-en-couches.md
+@@ -0,0 +1,99 @@
++# Étape 2 de la note 0009, troisième session : les droits contrefactuels en couches, les deux copies retirées
++
++**Reprise, au 20 novembre 2026.** L'étape 2 de la note de décision 0009 est
++finie : l'âge légal se lit dans les versions de sa fiche, sous le droit en
++vigueur comme sous les deux droits d'avant réforme, et ses deux copies sont
++parties. C'est le point d'arrêt que la note prévoit. Rien ne se lance avant
++que le propriétaire ait décidé de l'étape 3, sur ce que l'étape 2 a coûté :
++trois sessions, trois commits, compte plus bas. S'il la lance, commencer par
++« Pour l'étape 3 » dans
++`/mnt/project-files/architecture/191-briefs-amendes.md`. Au propriétaire
++aussi : la fiabilité de l'âge légal sous un droit d'avant réforme est passée
++du niveau `haute` au niveau `certifiee` pour les générations que la réforme
++écartée déplaçait ; et les fiches qui déclarent une réforme écartée sans que
++le droit d'avant réforme les écarte, listées dans les deux couches.
++
++Le 20 novembre 2026, troisième des trois sessions de l'étape 2 (« Brief
++A2c »), lancée sur l'accord du propriétaire. Elle suit
++`2026-11-19-etape-2-age-legal-le-moteur-lit-les-versions.md`.
++
++**Deux couches, deux piles.** Une couche écarte une réforme (champ `ecarte`,
++ajouté au contrat C.4) depuis sa date d'effet (`depuis`) :
++`sans_la_suspension_de_2026` et `sans_la_reforme_de_2023`, dans
++`data/reference/couches/`. Le droit `loi_2023_sans_suspension` est la
++première seule ; le droit `au_31_aout_2023` pose la seconde sur la première
++(`DROITS`, dans `src/retraite_notionnelle/donnees/droits_contrefactuels.py`).
++Dans la fiche de l'âge légal, chaque couche garde la version d'avant : celle
++qui valait la veille de la réforme vaut sans fin, celles qui commencent à sa
++date ou après sont ôtées (`remplacer_une_version`). La pile se résout à la
++fabrique : le paquet porte la fiche résolue sous chaque droit
++(`droits_contrefactuels`, version 47), et le moteur la lit par le lecteur
++des versions, le même que sous le droit en vigueur
++(`FichesDatees.sousLeDroit`, `ScenarioActuel._sousLeDroit`).
++
++**Rien n'y reste par oubli.** Dix-neuf fiches déclarent la réforme de 2023,
++douze la suspension. Chacune est décidée dans la couche : l'âge légal y est
++gardé dans sa version d'avant ; la durée requise et la carrière longue
++gardent leur mécanisme jusqu'à l'étape 3, et le disent ; l'âge du taux plein
++attend l'étape 3 ; les autres sont déclarées hors de la couche (`garder`),
++avec leur raison. Un test échoue quand une fiche déclare la réforme sans
++être décidée, ou quand la couche décide une fiche qui ne la déclare pas
++(`tests/test_couches_du_droit.py`). La liste des piles reste dans le code :
++un droit contrefactuel n'est pas un scénario du site, et les univers de
++`data/reference/univers/` en sont.
++
++**Ce qui est parti.** Les deux fichiers
++`age_ouverture_avant_reforme_2023.csv` et
++`age_ouverture_avant_suspension.csv`, leurs deux classes des deux côtés,
++leurs deux tables du paquet, leurs deux certifications et leurs deux lignes
++du journal de certification, la vue qui les fabriquait (`vue_d_avant`), et
++leurs deux noms dans le cliquet des copies, qui n'en nomme plus que deux,
++celles de la durée requise. `TableRecouverte` ne recouvre plus que la durée
++requise : elle part à l'étape 3. Deux tests qui lisaient la copie de la
++suspension lisent la version `loi_de_2023` de la fiche.
++
++**Un résultat a bougé, sous un droit contrefactuel : une correction.** La
++copie se posait sur les versions pour toutes les dates. Sous la loi de 2023
++sans la suspension, elle opposait donc l'âge de cette loi à une demande
++d'avant son entrée en vigueur. Né en 1965, une retraite progressive demandée
++en mai 2023 : l'âge légal lu à cette date était de 63 ans et 3 mois, soit un
++âge minimal de 61 ans et 3 mois ; il est de 62 ans, soit 60 ans, comme sous
++le droit en vigueur, la loi du 14 avril 2023 ne valant que pour les pensions
++prenant effet à compter du 1er septembre 2023. La demande reste refusée,
++l'assurée ayant 58 ans. C'est le seul écart d'une grille de 7 491 cas
++(937 requêtes des témoins et 1 560 carrières simples, sous les trois états
++du droit), fiabilités comprises ; les témoins refaits sont identiques, octet
++pour octet. La garde de l'âge du taux plein reste verte : 67 ans sous les
++trois états.
++
++**La fiabilité, au propriétaire.** Les copies étaient au niveau `haute` ; la
++version gardée porte le niveau de son texte, `certifiee`. Aucun cas de la
++grille ne le montre, mais le lecteur le rend (`AgesOuverture.age`). Revenir
++à `haute` demanderait un champ de plus dans la couche.
++
++**La seconde lecture des versions de 1985 à 2011.** Relues dans l'index LEGI
++le 20 novembre 2026, sans la note de la première lecture : R. 351-2
++(LEGIARTI000006749340, du 21 décembre 1985 au 3 juin 2011, « fixé à soixante
++ans », puis LEGIARTI000024113000, qui renvoie à L. 161-17-2) ; L. 161-17-2
++(LEGIARTI000023030935, « soixante-deux ans pour les assurés nés à compter du
++1er janvier 1956 », applicable « aux pensions prenant effet à compter du 1er
++juillet 2011 », puis LEGIARTI000025014605, « nés à compter du 1er janvier
++1955 ») ; D. 161-2-1-9 (LEGIARTI000023388636 : 60 ans et 4 mois, 60 ans et
++8 mois, 61 ans, 61 ans et 4 mois, 61 ans et 8 mois ; LEGIARTI000025089933 :
++60 ans et 9 mois, 61 ans et 2 mois, 61 ans et 7 mois). Les versions
++`soixante_ans`, `loi_de_2010` et `loi_de_2011` disent ces âges et ces dates.
++Une réserve sans effet : la loi de 2011 vaut du 23 décembre 2011, son décret
++du 31 ; aucun premier du mois ne tombe entre les deux. Aucun exemple officiel
++n'a été trouvé de plus.
++
++**Ce que l'étape 2 a coûté.** Trois sessions sur Fable 5.2, du 19 novembre
++22 h 04 UTC au 20 novembre au soir, un commit chacune. La première : 27
++fichiers, 1 848 lignes ajoutées, 83 ôtées. La deuxième : 23 fichiers, 1 078
++ajoutées, 170 ôtées. La troisième : une trentaine de fichiers, dont six
++nouveaux, environ 700 lignes ajoutées et 350 ôtées, hors paquet ; ouverte à
++17 h 11 UTC, elle a refait deux fois le paquet et deux fois les témoins, et
++attendu son tour pour publier, deux corrections touchant les mêmes
++compteurs. Une seule fiche est migrée, six versions, deux copies retirées
++sur quatre. Deux corrections en sont sorties : la retraite progressive lue à
++la date de la demande, publiée à part le 20 novembre, et celle de cette
++note.
+diff --git a/moteur/js/contexte.js b/moteur/js/contexte.js
+index 3f75356d..5a51f6cc 100644
+--- a/moteur/js/contexte.js
++++ b/moteur/js/contexte.js
+@@ -83,7 +83,7 @@ function refusDePension(trouve, constants) {
+  * 11 octobre 2026, `index.html` redemande au serveur tout paquet qui n'a pas
+  * cette version, et aucune page n'a plus à savoir qu'il en existe d'autres.
+  */
+-export const VERSION_PAQUET = 46;
++export const VERSION_PAQUET = 47;
+ 
+ /**
+  * Combien d'agrégats le contexte garde en mémoire, tous jeux de règles
+diff --git a/moteur/js/regimes.js b/moteur/js/regimes.js
+index bbb96351..44072d92 100644
+--- a/moteur/js/regimes.js
++++ b/moteur/js/regimes.js
+@@ -493,36 +493,13 @@ export class AgesOuverture {
+   }
+ }
+ 
+-/**
+- * Âge légal que la loi du 14 avril 2023 a relevé : celui du droit en vigueur au
+- * 31 août 2023, soixante-deux ans dès 1955 — portage de
+- * `AgesOuvertureAvantReforme2023`, qui ne sert qu'au droit contrefactuel
+- * `au_31_aout_2023`, jusqu'à ce qu'il devienne une couche.
+- */
+-export class AgesOuvertureAvantReforme2023 extends TableParGeneration {
+-  constructor(paquet) {
+-    super(paquet.ages_ouverture_avant_reforme_2023);
+-  }
+-}
+-
+-/**
+- * Âge légal que la suspension de 2026 a abaissé : celui de la loi de 2023,
+- * soixante-trois ans pour 1964, soixante-quatre dès 1968 — portage de
+- * `AgesOuvertureAvantSuspension`, qui ne sert qu'au droit contrefactuel
+- * `loi_2023_sans_suspension`, jusqu'à ce qu'il devienne une couche.
+- */
+-export class AgesOuvertureAvantSuspension extends TableParGeneration {
+-  constructor(paquet) {
+-    super(paquet.ages_ouverture_avant_suspension);
+-  }
+-}
+-
+ /**
+  * Une table par génération qu'une autre recouvre, de sa première génération à
+- * toutes les suivantes : ce qu'un droit contrefactuel change à l'âge légal ou à
+- * la durée requise. En deçà, la table du droit en vigueur répond ; pour l'âge
+- * légal, ce sont les versions de sa fiche, à la date d'effet comme pour la
+- * personne. Portage de `TableRecouverte`.
++ * toutes les suivantes : ce qu'un droit contrefactuel change à la durée
++ * requise, jusqu'à l'étape 3 de la note de décision 0009. En deçà, la table du
++ * droit en vigueur répond. L'âge légal ne passe plus par elle : un droit
++ * contrefactuel le lit dans la fiche que sa pile de couches a résolue
++ * (`FichesDatees.sousLeDroit`). Portage de `TableRecouverte`.
+  */
+ export class TableRecouverte {
+   constructor(dessus, dessous) {
+@@ -534,30 +511,9 @@ export class TableRecouverte {
+     return this._dessus.valeur(generation) ?? this._dessous.valeur(generation);
+   }
+ 
+-  /** L'âge légal de la personne (`AgesOuverture.age`), la copie posée dessus. */
+-  age(generation, origine = null) {
+-    return this._dessus.valeur(generation) ?? this._dessous.age(generation, origine);
+-  }
+-
+   trimestres(generation) {
+     return this.valeur(generation);
+   }
+-
+-  /** Ce que le dessous a lu de ses versions (`AgesOuvertureDUneVersion.lus`). */
+-  get lus() {
+-    return this._dessous.lus;
+-  }
+-
+-  /** L'âge légal sous une version (`AgesOuverture.aLEffet`), la copie posée dessus. */
+-  aLEffet(dateEffet) {
+-    return new TableRecouverte(this._dessus, this._dessous.aLEffet(dateEffet));
+-  }
+-
+-  /** Les versions de l'âge légal (`AgesOuverture.fenetres`), la copie posée sur chacune. */
+-  fenetres() {
+-    return this._dessous.fenetres().map(
+-      (fenetre) => ({ ...fenetre, ages: new TableRecouverte(this._dessus, fenetre.ages) }));
+-  }
+ }
+ 
+ /**
+@@ -820,6 +776,7 @@ export class AnneesRevenuAnnuelMoyenIndependants extends TableParGeneration {
+ export class FichesDatees {
+   constructor(paquet) {
+     this._fiches = paquet.fiches_datees ?? {};
++    this._droits = paquet.droits_contrefactuels ?? {};
+   }
+ 
+   /** Les fiches préparées, telles que le paquet les porte. */
+@@ -835,6 +792,27 @@ export class FichesDatees {
+     const copie = Object.create(FichesDatees.prototype);
+     copie._fiches = Object.fromEntries(Object.entries(this._fiches)
+       .filter(([nom]) => !noms.includes(nom)));
++    copie._droits = this._droits;
++    return copie;
++  }
++
++  /**
++   * Les mêmes fiches sous un droit contrefactuel : celles que sa pile de
++   * couches change, telles que la fabrique les a résolues
++   * (`droits_contrefactuels` du paquet, `donnees/droits_contrefactuels.py`),
++   * à la place de celles du droit en vigueur. Chaque couche y garde, dans la
++   * fiche que la réforme écartée a réécrite, la version d'avant. Un droit que
++   * le paquet ne porte pas arrête le calcul.
++   */
++  sousLeDroit(droit) {
++    const resolu = this._droits[droit] ?? null;
++    if (resolu === null) {
++      throw new Error(`${droit} : le paquet ne porte pas ce droit contrefactuel `
++        + "(droits_contrefactuels)");
++    }
++    const copie = Object.create(FichesDatees.prototype);
++    copie._fiches = { ...this._fiches, ...resolu.fiches };
++    copie._droits = this._droits;
+     return copie;
+   }
+ 
+diff --git a/moteur/js/scenario-actuel.js b/moteur/js/scenario-actuel.js
+index c69f4bb0..9cab3c21 100644
+--- a/moteur/js/scenario-actuel.js
++++ b/moteur/js/scenario-actuel.js
+@@ -25,7 +25,7 @@
+ 
+ import {
+   AgesAnnulationDecote, AgesCategorieActive, AgesJouissanceMilitaire,
+-  AgesOuverture, AgesOuvertureAvantReforme2023, AgesOuvertureAvantSuspension,
++  AgesOuverture,
+   AgesRegimes, AgesSurcoteRegimesSpeciaux, AnneesSalaireReference,
+   AnneesRevenuAnnuelMoyenIndependants, BaremesTrimestre, CarriereLongue, FichesDatees,
+   CoefficientsMinoration, DecoteFonctionPublique, DecoteRegimesSpeciaux,
+@@ -157,12 +157,16 @@ export class ScenarioActuel {
+   }
+ 
+   /**
+-   * Le moteur sous un droit contrefactuel (`DROITS_CONTREFACTUELS`) : l'âge
+-   * légal et la durée requise des textes d'avant la date qu'il écarte, posés
+-   * sur les tables du droit en vigueur, et la carrière longue sans les décrets
+-   * qui prennent effet à compter d'elle. Au 31 août 2023, la durée que le droit
+-   * en vigueur garde aux pensions d'avant septembre 2026 devient celle de 2014.
+-   * Portage de `_sous_le_droit`.
++   * Le moteur sous un droit contrefactuel (`DROITS_CONTREFACTUELS`). L'âge
++   * légal se lit dans la fiche que la pile de couches du droit a résolue à la
++   * fabrique : chaque couche y garde la version d'avant la réforme qu'elle
++   * écarte, depuis la date d'effet de cette réforme (`FichesDatees.sousLeDroit`,
++   * note de décision 0009). La durée requise et la carrière longue gardent
++   * leur mécanisme jusqu'à l'étape 3 de la note : la durée des textes d'avant
++   * la date écartée, posée sur la table du droit en vigueur, et la carrière
++   * longue sans les décrets qui prennent effet à compter d'elle. Au 31 août
++   * 2023, la durée que le droit en vigueur garde aux pensions d'avant
++   * septembre 2026 devient celle de 2014.
+    */
+   _sousLeDroit(paquet, droit) {
+     // Une faute de programme, qui doit remonter : `contexte.js` tait les autres.
+@@ -170,17 +174,14 @@ export class ScenarioActuel {
+       throw new RangeError(`droit contrefactuel inconnu : '${droit}' ; le moteur connaît `
+         + Object.keys(DROITS_CONTREFACTUELS).sort().join(", "));
+     }
+-    let ages;
+     let durees;
+     if (droit === "au_31_aout_2023") {
+-      ages = new AgesOuvertureAvantReforme2023(paquet);
+       durees = this.dureesRequisesAvantReforme2023;
+       this.dureesRequisesAvantSuspension = durees;
+     } else {
+-      ages = new AgesOuvertureAvantSuspension(paquet);
+       durees = this.dureesRequisesAvantSuspension;
+     }
+-    this.agesOuverture = new TableRecouverte(ages, this.agesOuverture);
++    this.agesOuverture = new AgesOuverture(paquet, new FichesDatees(paquet).sousLeDroit(droit));
+     this.dureesRequises = new TableRecouverte(durees, this.dureesRequises);
+     this.carriereLongue = this.carriereLongue.avant(DROITS_CONTREFACTUELS[droit]);
+   }
+diff --git a/scripts/construire_donnees.py b/scripts/construire_donnees.py
+index 2f7deded..23fcd22f 100644
+--- a/scripts/construire_donnees.py
++++ b/scripts/construire_donnees.py
+@@ -77,6 +77,7 @@ from retraite_notionnelle.donnees.mortalite import (  # noqa: E402
+     serialiser_calibrations,
+ )
+ from retraite_notionnelle.noyau import univers as univers_de_droit  # noqa: E402
++from retraite_notionnelle.donnees import droits_contrefactuels  # noqa: E402
+ from retraite_notionnelle.noyau import vocabulaire  # noqa: E402
+ from retraite_notionnelle.lignes import json_en_lignes  # noqa: E402
+ from retraite_notionnelle.remuneration import charger_prelevements  # noqa: E402
+@@ -94,8 +95,6 @@ from retraite_notionnelle.noyau.calcul_notionnel import calcul_notionnel  # noqa
+ from retraite_notionnelle.donnees.tables_du_droit import (  # noqa: E402
+     AgesAnnulationDecote,
+     AgesJouissanceMilitaire,
+-    AgesOuvertureAvantReforme2023,
+-    AgesOuvertureAvantSuspension,
+     AgesSurcoteRegimesSpeciaux,
+     AnneesRevenuAnnuelMoyenIndependants,
+     AnneesSalaireReference,
+@@ -137,7 +136,7 @@ CALIBRATIONS = DONNEES / "derive" / "calibrations_mortalite.json"
+ #: qu'un site en cache ne lise pas un paquet qu'il ne comprend pas : le site
+ #: attend la sienne (``VERSION_PAQUET``, ``moteur/js/contexte.js``), et redemande
+ #: au serveur un paquet qui n'a pas celle-là, depuis le 11 octobre 2026.
+-VERSION = 46
++VERSION = 47
+ 
+ 
+ def _serie(serie: SerieAnnuelle) -> dict:
+@@ -2749,15 +2748,11 @@ def construire(bilan: bytes, agregats: bytes) -> bytes:
+         "revalorisation_salaires": _revalorisation_salaires(),
+         "revalorisation_salaires_anciennes": _revalorisation_salaires(anciennes=True),
+         "revalorisation_pensions": _revalorisation_pensions(),
+-        # L'âge légal du droit en vigueur n'est plus une table du paquet : le
+-        # moteur le lit dans les versions de sa fiche (``fiches_datees``,
+-        # ``age_legal_par_generation``, note de décision 0009). Restent les
+-        # âges que les droits contrefactuels posent sur ces versions
+-        # (``DROITS_CONTREFACTUELS``, action 138, étape 10).
+-        "ages_ouverture_avant_reforme_2023": _table_par_generation(
+-            AgesOuvertureAvantReforme2023),
+-        "ages_ouverture_avant_suspension": _table_par_generation(
+-            AgesOuvertureAvantSuspension),
++        # L'âge légal n'est plus une table du paquet : le moteur le lit dans
++        # les versions de sa fiche (``fiches_datees``,
++        # ``age_legal_par_generation``, note de décision 0009), et, sous un
++        # droit contrefactuel, dans la fiche que sa pile de couches a résolue
++        # (``droits_contrefactuels``).
+         "ages_surcote_regimes_speciaux": _table_par_generation(AgesSurcoteRegimesSpeciaux),
+         "ages_annulation_decote": _table_par_generation(AgesAnnulationDecote),
+         "ages_regimes": _ages_regimes(),
+@@ -2770,6 +2765,8 @@ def construire(bilan: bytes, agregats: bytes) -> bytes:
+         "annees_revenu_annuel_moyen_independants": _table_par_generation(
+             AnneesRevenuAnnuelMoyenIndependants),
+         "fiches_datees": FichesDatees(DONNEES).fiches(),
++        "droits_contrefactuels": droits_contrefactuels.pour_le_paquet(
++            FichesDatees(DONNEES).fiches(), DONNEES),
+         "periodes_non_travaillees": _periodes_non_travaillees(),
+         "chomage_complementaires": _chomage_complementaires(),
+         "primes_soumises_a_retenue": _primes_soumises_a_retenue(),
+diff --git a/scripts/verifier_donnees.py b/scripts/verifier_donnees.py
+index 5a20ad66..de4237c6 100644
+--- a/scripts/verifier_donnees.py
++++ b/scripts/verifier_donnees.py
+@@ -4221,21 +4221,6 @@ def _vue_de_l_age_legal(nom: str) -> dict[tuple, float]:
+     return {(generation,): age for generation, age in vues[nom]}
+ 
+ 
+-def source_age_ouverture_avant_reforme_2023() -> dict[tuple, float]:
+-    """L'âge légal du droit en vigueur au 31 août 2023 : la table de la
+-    version de 2011 de la fiche, depuis la première génération que la loi de
+-    2023 déplace. Lue à la main jusqu'au 19 novembre 2026, elle se fabrique
+-    depuis les lignes que le récupérateur lit dans LEGI."""
+-    return _vue_de_l_age_legal("age_ouverture_avant_reforme_2023.csv")
+-
+-
+-def source_age_ouverture_avant_suspension() -> dict[tuple, float]:
+-    """L'âge légal de la loi de 2023 sans la suspension : la table de la
+-    version de 2023 de la fiche, depuis la première génération que la loi de
+-    2025 déplace. Fabriquée de même."""
+-    return _vue_de_l_age_legal("age_ouverture_avant_suspension.csv")
+-
+-
+ def source_age_legal_par_version() -> dict[tuple, float]:
+     """L'âge d'ouverture que chaque rédaction de L. 161-17-2 et de
+     D. 161-2-1-9 écrit, sans fusion : la table de chaque version de la fiche
+@@ -5714,9 +5699,8 @@ ENTETE_AGE_LEGAL_PAR_VERSION = (
+     "# rédaction antérieure » ; le décret de 2023, qu'elle n'a pas réécrit, y",
+     "# garde les 63 ans de la génération 1964, que la loi dément.",
+     "#",
+-    "# Les trois tables que le moteur lit — `age_ouverture_requis.csv`,",
+-    "# `age_ouverture_avant_reforme_2023.csv`, `age_ouverture_avant_suspension.csv`",
+-    "# — sont des vues fabriquées depuis ces lignes et les versions de la fiche",
++    "# La table du droit en vigueur, `age_ouverture_requis.csv`, est une vue",
++    "# fabriquée depuis ces lignes et les versions de la fiche",
+     "# (`src/retraite_notionnelle/donnees/tables_de_version.py`).",
+ )
+ 
+@@ -10351,35 +10335,6 @@ CERTIFICATIONS = (
+         tolerance=0.005,
+         unite=" ans",
+     ),
+-    # Les deux copies gardent le niveau `haute` qu'elles avaient, lues à la
+-    # main : le relever déplacerait la fiabilité que les droits
+-    # contrefactuels affichent, ce qui se décide à part.
+-    Certification(
+-        nom="age_ouverture_avant_reforme_2023",
+-        chemin=REFERENCE / "legislation" / "age_ouverture_avant_reforme_2023.csv",
+-        cles=("generation",),
+-        colonne="age",
+-        source=source_age_ouverture_avant_reforme_2023,
+-        origine="la version de 2011 de la fiche age_legal_par_generation "
+-                "(age_legal_par_version.csv)",
+-        decimales=2,
+-        tolerance=0.005,
+-        unite=" ans",
+-        niveau="haute",
+-    ),
+-    Certification(
+-        nom="age_ouverture_avant_suspension",
+-        chemin=REFERENCE / "legislation" / "age_ouverture_avant_suspension.csv",
+-        cles=("generation",),
+-        colonne="age",
+-        source=source_age_ouverture_avant_suspension,
+-        origine="la version de 2023 de la fiche age_legal_par_generation "
+-                "(age_legal_par_version.csv)",
+-        decimales=2,
+-        tolerance=0.005,
+-        unite=" ans",
+-        niveau="haute",
+-    ),
+     Certification(
+         nom="duree_assurance_requise",
+         chemin=REFERENCE / "legislation" / "duree_assurance_requise.csv",
+diff --git a/src/retraite_notionnelle/donnees/droits_contrefactuels.py b/src/retraite_notionnelle/donnees/droits_contrefactuels.py
+new file mode 100644
+index 00000000..cd50fbd6
+--- /dev/null
++++ b/src/retraite_notionnelle/donnees/droits_contrefactuels.py
+@@ -0,0 +1,109 @@
++"""Les droits contrefactuels du scénario 1, en piles de couches.
++
++Note de décision 0009, « Un scénario qui garde une loi passée est une
++couche », et son second rectificatif : « une couche garde une réforme, non
++une fiche ». Chaque couche (``data/reference/couches/``) écarte une réforme
++(``ecarte``) depuis sa date d'effet (``depuis``) : dans chaque fiche que la
++réforme a réécrite, elle garde la version d'avant — « remplacer une version »
++(``docs/architecture.md``, § 4.8, annexe C.4). Une fiche qui déclare la
++réforme (champ ``reformes``) sans que la couche en garde la version d'avant
++s'y déclare hors de la couche (``garder``), avec sa raison.
++
++La pile se résout ici, à la fabrication : le paquet porte, sous chaque droit,
++les fiches résolues, que le portage lit à la place de celles du droit en
++vigueur (``FichesDatees.sousLeDroit``, ``moteur/js/regimes.js``). À cette
++étape, seule la fiche de l'âge légal est gardée dans sa version d'avant ; la
++durée requise et la carrière longue gardent leur mécanisme jusqu'à l'étape 3
++(``ScenarioActuel._sousLeDroit``, ``moteur/js/scenario-actuel.js``).
++"""
++
++from __future__ import annotations
++
++import copy
++from datetime import date
++from pathlib import Path
++
++from ..config import RACINE_DONNEES
++from ..noyau import carte, univers
++
++#: Chaque droit contrefactuel, et sa pile, de bas en haut, sur le droit réel.
++#: Le droit au 31 août 2023 écarte la suspension, puis la loi de 2023.
++DROITS = {
++    "loi_2023_sans_suspension": ("sans_la_suspension_de_2026",),
++    "au_31_aout_2023": ("sans_la_suspension_de_2026", "sans_la_reforme_de_2023"),
++}
++
++GARDER_LA_VERSION = "remplacer_une_version"
++HORS_DE_LA_COUCHE = "garder"
++
++
++def fiches_sans_decision(couche: dict, racine: Path = RACINE_DONNEES) -> list[str]:
++    """Les fiches de la carte qui déclarent une réforme que la couche écarte,
++    et qu'elle ne garde pas dans leur version d'avant ni ne déclare hors
++    d'elle."""
++    fiches = carte.fiches(racine / "reference" / "regles")
++    ecartees = set(couche.get("ecarte") or ())
++    decidees = {o.get("vise") for o in couche.get("operations") or ()
++                if o.get("operation") in (GARDER_LA_VERSION, HORS_DE_LA_COUCHE)}
++    return sorted(nom for nom, fiche in fiches.items()
++                  if ecartees & set(fiche.get("reformes") or ()) and nom not in decidees)
++
++
++def garder_la_version_d_avant(fiche: dict, depuis: date) -> dict:
++    """La fiche préparée pour le moteur, la réforme du ``depuis`` écartée : la
++    version qui valait la veille vaut sans fin, celles qui commencent ce
++    jour-là ou après sont ôtées. La fiche reçue n'est pas touchée. Sans
++    version qui commence ce jour-là, la réforme n'a pas réécrit la fiche, et
++    le calcul s'arrête : la couche se trompe de fiche ou de date."""
++    jour = depuis.isoformat()
++    dates = fiche.get("dates_qui_decident") or ()
++    if len(dates) != 1:
++        raise ValueError(f"{fiche['id']} : une couche ne garde la version d'avant que d'une "
++                         "fiche qu'une seule date décide")
++    cle = dates[0]
++    versions = copy.deepcopy(fiche["versions"])
++    if any(v.get("exception_de") for v in versions):
++        raise ValueError(f"{fiche['id']} : une couche ne garde pas encore la version d'avant "
++                         "d'une fiche qui porte des exceptions")
++    if not any(v["bornes"][cle][0] == jour for v in versions):
++        raise ValueError(f"{fiche['id']} : aucune version ne commence le {jour}, "
++                         "la réforme écartée ne l'a pas réécrite")
++    gardees = [v for v in versions if v["bornes"][cle][0] is None or v["bornes"][cle][0] < jour]
++    for version in gardees:
++        if version["bornes"][cle][1] == jour:
++            version["bornes"][cle][1] = None
++    return {**copy.deepcopy({k: v for k, v in fiche.items() if k != "versions"}),
++            "versions": gardees}
++
++
++def fiches_resolues(pile: tuple[str, ...], fiches: dict[str, dict],
++                    racine: Path = RACINE_DONNEES) -> dict[str, dict]:
++    """Les fiches préparées que la pile change, résolues couche après couche,
++    de bas en haut : chacune agit sur le résultat de celles d'en dessous. Les
++    couches et la carte se lisent sous ``racine``, comme les fiches."""
++    couches = univers.couches(racine / "reference" / "couches")
++    resolues: dict[str, dict] = {}
++    for nom in pile:
++        couche = couches[nom]
++        manquent = fiches_sans_decision(couche, racine)
++        if manquent:
++            raise ValueError(f"couche {nom} : fiches qui déclarent une réforme écartée, ni "
++                             f"gardées ni déclarées hors de la couche : {', '.join(manquent)}")
++        depuis = couche["depuis"]["valeur"]
++        for operation in couche["operations"]:
++            if operation["operation"] != GARDER_LA_VERSION:
++                continue
++            vise = operation["vise"]
++            if vise not in fiches:
++                raise ValueError(f"couche {nom} : le moteur ne lit pas {vise} par ses versions "
++                                 "(FichesDatees.NOMS)")
++            resolues[vise] = garder_la_version_d_avant(resolues.get(vise, fiches[vise]), depuis)
++    return resolues
++
++
++def pour_le_paquet(fiches: dict[str, dict], racine: Path = RACINE_DONNEES) -> dict[str, dict]:
++    """Ce que le paquet porte de chaque droit contrefactuel
++    (``droits_contrefactuels``) : sa pile, et les fiches résolues que le
++    portage lit sous lui."""
++    return {droit: {"couches": list(pile), "fiches": fiches_resolues(pile, fiches, racine)}
++            for droit, pile in DROITS.items()}
+diff --git a/src/retraite_notionnelle/donnees/tables_de_version.py b/src/retraite_notionnelle/donnees/tables_de_version.py
+index 5fc14faa..aa8ac767 100644
+--- a/src/retraite_notionnelle/donnees/tables_de_version.py
++++ b/src/retraite_notionnelle/donnees/tables_de_version.py
+@@ -10,8 +10,9 @@ pour les seules naissances qu'il lui laisse.
+ Ce module lit la table d'une version, résolue, mois de naissance par mois
+ (:func:`par_mois`), et en fabrique les tables par génération que le moteur lit
+ encore : la table du droit en vigueur, qui est celle de la dernière version
+-(:func:`vue_par_generation`), et la copie d'avant une réforme, qui est celle de
+-la version que la réforme a fermée (:func:`vue_d_avant`). Une table fusionnée
++(:func:`vue_par_generation`). Les deux copies d'avant réforme de l'âge légal
++sont parties : un droit contrefactuel garde la version d'avant dans une couche
++(``donnees/droits_contrefactuels.py``). Une table fusionnée
+ se fabrique depuis les versions, et ne s'écrit jamais à la main :
+ ``scripts/verifier_donnees.py --appliquer`` écrit les vues, et la suite les
+ confronte (``tests/test_tables_de_version.py``).
+@@ -40,13 +41,10 @@ PREMIERE_GENERATION, DERNIERE_GENERATION, GENERATION_SANS_FIN = 1900, 1975, 2100
+ FICHE_DE_L_AGE_LEGAL = "age_legal_par_generation"
+ DATE_D_EFFET = "liquidation.date_effet"
+ 
+-#: Les trois tables de l'âge légal que le moteur lit, vues des versions de la
+-#: fiche : celle du droit en vigueur (``None``), et les deux copies d'avant
+-#: réforme, chacune sous la version qui a fermé celle qu'elle garde.
++#: La table de l'âge légal que la fabrique, la certification et la prose
++#: lisent, vue des versions de la fiche : celle du droit en vigueur (``None``).
+ VUES_DE_L_AGE_LEGAL = {
+     "age_ouverture_requis.csv": None,
+-    "age_ouverture_avant_reforme_2023.csv": "loi_de_2023",
+-    "age_ouverture_avant_suspension.csv": "suspension_de_2025",
+ }
+ 
+ 
+@@ -216,35 +214,10 @@ def vue_par_generation(table: dict[int, float]) -> list[tuple[str, float]]:
+     return vue
+ 
+ 
+-def vue_d_avant(avant: dict[int, float], apres: dict[int, float]) -> list[tuple[str, float]]:
+-    """La copie d'avant une réforme : la table de la version qu'elle a fermée,
+-    depuis la première génération dont elle change la valeur, une ligne par
+-    changement. Posée sur la table du droit en vigueur, de sa première
+-    génération à toutes les suivantes, elle rend le droit d'avant."""
+-    changes = [mois for mois in avant if mois in apres and avant[mois] != apres[mois]]
+-    if not changes:
+-        return []
+-    vue, precedente = [], None
+-    for mois, valeur in avant.items():
+-        if mois >= changes[0] and valeur != precedente:
+-            vue.append((cle(mois), valeur))
+-            precedente = valeur
+-    return vue
+-
+-
+-def _fermee_par(fiche: dict, identifiant: str) -> str:
+-    """La version que ``identifiant`` a fermée : celle qui finit où elle commence."""
+-    debut = _version(fiche, identifiant)["bornes"][DATE_D_EFFET][0]
+-    for version in fiche["versions"]:
+-        if version["bornes"][DATE_D_EFFET][1] == debut and debut is not None:
+-            return version["id"]
+-    raise ValueError(f"{fiche.get('id')}.{identifiant} : aucune version ne finit où elle commence")
+-
+-
+ def vues_de_l_age_legal(racine: Path = RACINE_DONNEES) -> dict[str, list[tuple[str, float]]]:
+-    """Les trois tables de l'âge légal, fabriquées depuis les versions de sa
+-    fiche : chaque fichier de :data:`VUES_DE_L_AGE_LEGAL`, en lignes
+-    (génération, âge)."""
++    """La table de l'âge légal, fabriquée depuis les versions de sa fiche :
++    chaque fichier de :data:`VUES_DE_L_AGE_LEGAL`, en lignes (génération,
++    âge)."""
+     regles = racine / "reference" / "regles"
+     fiche = charger_yaml(regles / f"{FICHE_DE_L_AGE_LEGAL}.yaml")
+     # Un renvoi se contrôle avant d'écrire : ceux de la fiche, et toute chaîne
+@@ -257,10 +230,6 @@ def vues_de_l_age_legal(racine: Path = RACINE_DONNEES) -> dict[str, list[tuple[s
+     en_vigueur = next(v["id"] for v in fiche["versions"]
+                       if v["bornes"][DATE_D_EFFET][1] is None)
+     vues = {}
+-    for nom, reforme in VUES_DE_L_AGE_LEGAL.items():
+-        if reforme is None:
+-            vues[nom] = vue_par_generation(par_mois(fiche, en_vigueur, racine))
+-        else:
+-            vues[nom] = vue_d_avant(par_mois(fiche, _fermee_par(fiche, reforme), racine),
+-                                    par_mois(fiche, reforme, racine))
++    for nom in VUES_DE_L_AGE_LEGAL:
++        vues[nom] = vue_par_generation(par_mois(fiche, en_vigueur, racine))
+     return vues
+diff --git a/src/retraite_notionnelle/donnees/tables_du_droit.py b/src/retraite_notionnelle/donnees/tables_du_droit.py
+index b54f5c87..e723859c 100644
+--- a/src/retraite_notionnelle/donnees/tables_du_droit.py
++++ b/src/retraite_notionnelle/donnees/tables_du_droit.py
+@@ -518,31 +518,6 @@ class AgesOuverture(TableParGeneration):
+         return self.valeur(generation)
+ 
+ 
+-class AgesOuvertureAvantReforme2023(AgesOuverture):
+-    """Âge légal que la loi du 14 avril 2023 a relevé : celui du droit en
+-    vigueur au 31 août 2023, soixante-deux ans dès la génération 1955
+-    (D. 161-2-1-9, version du 31 décembre 2011). Aucune pension n'a pris effet
+-    sous lui aux générations qu'il porte : il ne sert qu'au droit
+-    contrefactuel ``au_31_aout_2023``. Voir
+-    ``age_ouverture_avant_reforme_2023.csv``."""
+-
+-    def __init__(self, racine: Path) -> None:
+-        TableParGeneration.__init__(
+-            self, racine, "age_ouverture_avant_reforme_2023.csv", "age")
+-
+-
+-class AgesOuvertureAvantSuspension(AgesOuverture):
+-    """Âge légal que la suspension de 2026 a abaissé : celui de la loi de 2023,
+-    soixante-trois ans pour les nés en 1964, soixante-quatre dès 1968
+-    (D. 161-2-1-9, version du 1er septembre 2023). Il ne sert qu'au droit
+-    contrefactuel ``loi_2023_sans_suspension``. Voir
+-    ``age_ouverture_avant_suspension.csv``."""
+-
+-    def __init__(self, racine: Path) -> None:
+-        TableParGeneration.__init__(
+-            self, racine, "age_ouverture_avant_suspension.csv", "age")
+-
+-
+ class TableRecouverte:
+     """Une table par génération qu'une autre recouvre, de sa première
+     génération à toutes les suivantes : ce qu'un droit contrefactuel change à
+diff --git a/tests/js/age-legal.test.js b/tests/js/age-legal.test.js
+index ae606c1f..3bbcf7c8 100644
+--- a/tests/js/age-legal.test.js
++++ b/tests/js/age-legal.test.js
+@@ -38,6 +38,7 @@ import * as compter from "../../moteur/js/droit/compter.js";
+ import * as lesDeparts from "../../moteur/js/droit/departs.js";
+ import * as invalidite from "../../moteur/js/droit/invalidite.js";
+ import * as ouvrir from "../../moteur/js/droit/ouvrir.js";
++import * as lesRegimes from "../../moteur/js/regimes.js";
+ import { AgesOuverture, FICHE_DE_L_AGE_LEGAL } from "../../moteur/js/regimes.js";
+ import { Simulateur } from "../../moteur/js/simulateur.js";
+ 
+@@ -355,13 +356,68 @@ test("un renvoi sans cible ou qui boucle arrête le calcul, et nomme ses fiches"
+   assert.throws(() => new AgesOuverture(sansFiche).age(1960), /age_legal_par_generation/);
+ });
+ 
+-test("sous un droit contrefactuel, la copie d'avant réforme recouvre encore les versions", () => {
+-  const au31Aout = moteurSur(paquet, { droit_contrefactuel: "au_31_aout_2023" });
+-  const sansSuspension = moteurSur(paquet, { droit_contrefactuel: "loi_2023_sans_suspension" });
+-  // 62 ans dès 1955 sous le droit du 31 août 2023 ; 63 ans pour 1964 sous la
+-  // loi de 2023 ; en deçà de la copie, les versions répondent.
+-  assert.equal(au31Aout.agesOuverture.age(1968)[0], 62);
+-  assert.equal(sansSuspension.agesOuverture.age(1964)[0], 63);
+-  assert.equal(sansSuspension.agesOuverture.age(1953)[0], 61 + 2 / 12);
+-  assert.equal(au31Aout.agesOuverture.age(1953)[0], 61 + 2 / 12);
++/**
++ * Les deux droits contrefactuels sont des couches (troisième session de
++ * l'étape 2) : chacun garde, dans la fiche de l'âge légal, la version d'avant
++ * la réforme qu'il écarte, depuis la date d'effet de cette réforme. Les âges
++ * attendus sont ceux des textes gardés : « fixé à soixante-deux ans pour les
++ * assurés nés à compter du 1er janvier 1955 » (L. 161-17-2, loi n° 2011-1906,
++ * LEGIARTI000025014605) ; « soixante-quatre ans pour les assurés nés à compter
++ * du 1er janvier 1968 » (loi n° 2023-270, LEGIARTI000047452768), et
++ * soixante-trois ans pour les nés en 1964 (D. 161-2-1-9, rédaction du 1er
++ * septembre 2023).
++ */
++test("un droit contrefactuel garde la version d'avant la réforme qu'il écarte", () => {
++  const au31Aout = moteurSur(paquet, { droit_contrefactuel: "au_31_aout_2023" }).agesOuverture;
++  const sansSuspension = moteurSur(paquet, { droit_contrefactuel: "loi_2023_sans_suspension" })
++    .agesOuverture;
++  // Le lecteur est celui des versions, sur la fiche que la couche a résolue.
++  assert.ok(au31Aout instanceof AgesOuverture);
++  assert.ok(sansSuspension instanceof AgesOuverture);
++  const derniere = (lecteur) => lecteur.fenetres().at(-1);
++  assert.deepEqual([derniere(au31Aout).ages.version, derniere(au31Aout).debut, derniere(au31Aout).fin],
++    ["loi_de_2011", "2011-12-23", null]);
++  assert.deepEqual(
++    [derniere(sansSuspension).ages.version, derniere(sansSuspension).debut,
++      derniere(sansSuspension).fin],
++    ["loi_de_2023", "2023-09-01", null]);
++  // À la date d'effet : la loi gardée répond après la date de la réforme écartée.
++  assert.equal(au31Aout.aLEffet("2027-01-01").age(1968)[0], 62);
++  assert.equal(au31Aout.aLEffet("2024-01-01").age(1964)[0], 62);
++  assert.equal(sansSuspension.aLEffet("2027-01-01").age(1964)[0], 63);
++  assert.equal(sansSuspension.aLEffet("2032-01-01").age(1968)[0], 64);
++  // Avant cette date, le droit de l'époque reste le droit de l'époque.
++  assert.equal(sansSuspension.aLEffet("2022-01-01").age(1968)[0], 62);
++  // Né en 1965, une demande de mai 2023 : la loi du 14 avril 2023 ne vaut que
++  // pour les pensions prenant effet à compter du 1er septembre 2023, et la
++  // copie lui opposait pourtant ses soixante-trois ans et trois mois.
++  assert.equal(sansSuspension.aLEffet("2023-05-01").age(1965)[0], 62);
++  assert.equal(au31Aout.aLEffet("2011-08-01").age(1952)[0], 60 + 8 / 12);
++  // Pour la personne : la recherche du premier départ, sous la loi gardée.
++  assert.equal(au31Aout.age(1968)[0], 62);
++  assert.equal(sansSuspension.age(1964)[0], 63);
++  assert.equal(sansSuspension.age(1953)[0], 61 + 2 / 12);
++  assert.equal(au31Aout.age(1953)[0], 61 + 2 / 12);
++  const depart = au31Aout.premierDepart(1968, new DateMois(1968, 2));
++  assert.deepEqual([depart.date.annee, depart.date.mois, depart.version], [2030, 2, "loi_de_2011"]);
++  // Le droit en vigueur n'en est pas touché.
++  assert.equal(moteurSur(paquet).agesOuverture.aLEffet("2027-01-01").age(1968)[0], 63.75);
++});
++
++test("les deux copies de l'âge légal et leurs classes sont parties", () => {
++  assert.equal(paquet.ages_ouverture_avant_reforme_2023, undefined);
++  assert.equal(paquet.ages_ouverture_avant_suspension, undefined);
++  assert.equal(lesRegimes.AgesOuvertureAvantReforme2023, undefined);
++  assert.equal(lesRegimes.AgesOuvertureAvantSuspension, undefined);
++  // `TableRecouverte` ne recouvre plus que la durée requise, jusqu'à l'étape 3.
++  assert.equal(lesRegimes.TableRecouverte.prototype.aLEffet, undefined);
++  assert.equal(lesRegimes.TableRecouverte.prototype.fenetres, undefined);
++  assert.equal(lesRegimes.TableRecouverte.prototype.age, undefined);
++});
++
++test("un droit contrefactuel dont le paquet ne porte pas la couche arrête le calcul", () => {
++  const sans = structuredClone(paquet);
++  delete sans.droits_contrefactuels.au_31_aout_2023;
++  assert.throws(() => moteurSur(sans, { droit_contrefactuel: "au_31_aout_2023" }),
++    /au_31_aout_2023 : .*droits_contrefactuels/);
+ });
+diff --git a/tests/test_ages_au_mois.py b/tests/test_ages_au_mois.py
+index 143f8caf..bb8db81d 100644
+--- a/tests/test_ages_au_mois.py
++++ b/tests/test_ages_au_mois.py
+@@ -180,7 +180,7 @@ def test_les_tables_d_ages_par_generation_tombent_sur_un_mois_entier():
+         table, _ = charger_table_par_generation(chemin, "age")
+         lues += 1
+         assert _hors_du_mois(age for age, _ in table.values()) == [], chemin.name
+-    assert lues >= 5
++    assert lues >= 4
+ 
+ 
+ #: Le paquet des données que le portage charge.
+diff --git a/tests/test_chargeurs_a_part.py b/tests/test_chargeurs_a_part.py
+index 7126b10f..df06e594 100644
+--- a/tests/test_chargeurs_a_part.py
++++ b/tests/test_chargeurs_a_part.py
+@@ -185,7 +185,7 @@ TABLES_DU_DROIT = (
+     "DureesRequisesAvantReforme2023", "_rang_mois", "DureesRequisesRegimes",
+     "CalendriersDureeRequise", "_age_ou_rien", "AgesRegimes", "DureesRequisesFonctionPublique",
+     "DureesRequisesAvantSoixanteAns", "DureesProratisation", "AgesOuverture",
+-    "AgesOuvertureAvantReforme2023", "AgesOuvertureAvantSuspension", "TableRecouverte",
++    "TableRecouverte",
+     "AgesSurcoteRegimesSpeciaux", "AgesAnnulationDecote", "AgesCategorieActive",
+     "DureesServicesMilitaires", "DureesServicesActifs", "AgesJouissanceMilitaire",
+     "CoefficientsMinoration", "AnneesSalaireReference", "AnneesRevenuAnnuelMoyenIndependants",
+diff --git a/tests/test_cliquets_du_droit_date.py b/tests/test_cliquets_du_droit_date.py
+index 6dd372b5..ce964b14 100644
+--- a/tests/test_cliquets_du_droit_date.py
++++ b/tests/test_cliquets_du_droit_date.py
+@@ -28,8 +28,6 @@ VALEURS_DE_REPLI = 1442
+ RENVOIS_SANS_TEXTE = 306
+ #: Les copies d'avant réforme encore dans le dépôt.
+ COPIES_D_AVANT_REFORME = (
+-    "age_ouverture_avant_reforme_2023.csv",
+-    "age_ouverture_avant_suspension.csv",
+     "duree_requise_avant_reforme_2023.csv",
+     "duree_requise_avant_suspension.csv",
+ )
+diff --git a/tests/test_cnav_exposes.py b/tests/test_cnav_exposes.py
+index e4c3db4d..afe1cc83 100644
+--- a/tests/test_cnav_exposes.py
++++ b/tests/test_cnav_exposes.py
+@@ -79,7 +79,7 @@ AGE_LEGAL = (
+ 
+ #: Le même exposé, « Jusqu'au 01/08/2026 » : les retraites prenant effet du
+ #: 1er septembre 2023 au 1er août 2026, que la suspension ne touche pas
+-#: (`age_ouverture_avant_suspension.csv`).
++#: (version `loi_de_2023` de la fiche `age_legal_par_generation`).
+ AGE_LEGAL_AVANT_SUSPENSION = (
+     ("1964-01-01", 63, 0),
+     ("1965-01-01", 63, 3),
+@@ -97,7 +97,11 @@ def test_l_age_legal_de_la_caisse_est_celui_de_la_serie(naissance, annees, mois)
+ 
+ @pytest.mark.parametrize("naissance, annees, mois", AGE_LEGAL_AVANT_SUSPENSION)
+ def test_l_age_legal_d_avant_la_suspension_est_celui_de_la_serie(naissance, annees, mois):
+-    age = _en_escalier("age_ouverture_avant_suspension", "age", _generation(naissance))
++    from retraite_notionnelle.donnees import tables_de_version
++    from retraite_notionnelle.donnees.chargement import charger_yaml
++    fiche = charger_yaml(RACINE / "data" / "reference" / "regles" / "age_legal_par_generation.yaml")
++    age = tables_de_version.par_mois(fiche, "loi_de_2023")[
++        tables_de_version.rang(_generation(naissance))]
+     assert round(age * 12) == _mois(annees, mois), naissance
+ 
+ 
+diff --git a/tests/test_controle_drees_panorama.py b/tests/test_controle_drees_panorama.py
+index afc78e30..50fe3b7e 100644
+--- a/tests/test_controle_drees_panorama.py
++++ b/tests/test_controle_drees_panorama.py
+@@ -2233,7 +2233,12 @@ def test_les_ages_legaux_du_panorama_sont_ceux_du_depot(regles):
+     le 1er septembre 2026, si bien qu'aucune pension n'a pu prendre effet sous
+     l'ancien — l'argument de ``age_ouverture_requis.csv`` pour le privé."""
+     legal = _escalier("age_ouverture_requis.csv", "age")
+-    suspendu = _escalier("age_ouverture_avant_suspension.csv", "age")
++    # Le calendrier de 2023 : la version `loi_de_2023` de la fiche de l'âge légal.
++    from retraite_notionnelle.donnees import tables_de_version
++    from retraite_notionnelle.donnees.chargement import charger_yaml
++    fiche = charger_yaml(LEGISLATION.parent / "regles" / "age_legal_par_generation.yaml")
++    suspendu = [(float(cle), age) for cle, age in tables_de_version.vue_par_generation(
++        tables_de_version.par_mois(fiche, "loi_de_2023"))]
+     actifs = _escalier("categorie_active.csv", "age_ouverture", classement="active")
+     super_actifs = _escalier("categorie_active.csv", "age_ouverture", classement="super_active")
+ 
+diff --git a/tests/test_couches_du_droit.py b/tests/test_couches_du_droit.py
+new file mode 100644
+index 00000000..3ca00983
+--- /dev/null
++++ b/tests/test_couches_du_droit.py
+@@ -0,0 +1,153 @@
++"""Les deux droits contrefactuels du scénario 1 sont des piles de couches
++(note de décision 0009, étape 2, troisième session ; action 191).
++
++« Un scénario qui garde une loi passée est une couche » : chaque couche écarte
++une réforme, et garde, dans chaque fiche que cette réforme a réécrite, la
++version d'avant, depuis la date d'effet de la réforme (« remplacer une
++version », ``docs/architecture.md``, § 4.8 et annexe C.4). La pile se résout
++à la fabrication : le paquet porte, sous chaque droit, la fiche résolue.
++
++Les âges attendus sont ceux des textes gardés : « fixé à soixante-deux ans
++pour les assurés nés à compter du 1er janvier 1955 » (L. 161-17-2, loi
++n° 2011-1906, LEGIARTI000025014605) ; « soixante-quatre ans pour les assurés
++nés à compter du 1er janvier 1968 » (loi n° 2023-270, LEGIARTI000047452768).
++"""
++
++from __future__ import annotations
++
++import json
++import re
++from datetime import date
++
++import pytest
++
++import outils_droit_date as outils
++from retraite_notionnelle.config import RACINE_DONNEES
++from retraite_notionnelle.donnees import droits_contrefactuels as droits
++from retraite_notionnelle.donnees import tables_du_droit
++from retraite_notionnelle.donnees.tables_du_droit import FichesDatees
++from retraite_notionnelle.noyau import carte, univers
++
++AGE_LEGAL = "age_legal_par_generation"
++EFFET = "liquidation.date_effet"
++
++
++def _fiche(versions: list[tuple[str, str | None, str | None]]) -> dict:
++    return {"id": "de_poche", "dates_qui_decident": [EFFET],
++            "versions": [{"id": nom, "bornes": {EFFET: [debut, fin]}, "exception_de": None,
++                          "parametres": {"age": rang}}
++                         for rang, (nom, debut, fin) in enumerate(versions)]}
++
++
++def test_garder_la_version_d_avant_la_prolonge_et_ote_les_suivantes():
++    """Une fiche de poche à trois versions : écarter la réforme du 1er
++    septembre 2023 garde la deuxième sans fin, et ôte ce qui la suit."""
++    fiche = _fiche([("a", None, "2011-07-01"), ("b", "2011-07-01", "2023-09-01"),
++                    ("c", "2023-09-01", "2026-09-01"), ("d", "2026-09-01", None)])
++    gardee = droits.garder_la_version_d_avant(fiche, date(2023, 9, 1))
++    assert [(v["id"], v["bornes"][EFFET]) for v in gardee["versions"]] == [
++        ("a", [None, "2011-07-01"]), ("b", ["2011-07-01", None])]
++    # La fiche du droit réel reste intacte.
++    assert fiche["versions"][1]["bornes"][EFFET] == ["2011-07-01", "2023-09-01"]
++
++
++def test_une_couche_ne_remplace_que_la_version_d_une_fiche_que_sa_reforme_a_reecrite():
++    """Aucune version ne commence à la date de la réforme : la fiche n'a pas
++    été réécrite ce jour-là, et la couche qui dit la remplacer se trompe."""
++    fiche = _fiche([("a", None, "2011-07-01"), ("b", "2011-07-01", None)])
++    with pytest.raises(ValueError, match="de_poche : aucune version ne commence le 2023-09-01"):
++        droits.garder_la_version_d_avant(fiche, date(2023, 9, 1))
++
++
++def test_chaque_droit_contrefactuel_est_une_pile_de_couches_qui_tiennent():
++    assert univers.controler() == []
++    couches = univers.couches()
++    assert set(droits.DROITS) == {"loi_2023_sans_suspension", "au_31_aout_2023"}
++    for droit, pile in droits.DROITS.items():
++        assert pile and all(nom in couches for nom in pile), droit
++    # Le droit au 31 août 2023 écarte aussi la suspension, posée sur la loi de 2023.
++    assert droits.DROITS["au_31_aout_2023"][:-1] == droits.DROITS["loi_2023_sans_suspension"]
++
++
++@pytest.mark.parametrize("couche, reforme, nombre", [
++    ("sans_la_reforme_de_2023", "reforme_2023", 19),
++    ("sans_la_suspension_de_2026", "lfss_2026_suspension", 12),
++])
++def test_chaque_fiche_qui_declare_la_reforme_est_gardee_ou_declaree_hors_de_la_couche(
++        couche, reforme, nombre):
++    """« La liste des fiches se calcule depuis leur champ ``reformes`` :
++    chacune est gardée, ou déclarée hors de la couche avec sa raison, pour que
++    rien n'y reste par oubli » (second rectificatif de la note 0009)."""
++    brute = univers.couches()[couche]
++    assert brute["ecarte"] == [reforme]
++    declarent = {nom for nom, fiche in carte.fiches().items()
++                 if reforme in (fiche.get("reformes") or ())}
++    assert len(declarent) == nombre
++    assert droits.fiches_sans_decision(brute) == []
++    decidees = {o["vise"]: o for o in brute["operations"]}
++    assert set(decidees) == declarent, "la couche ne décide que des fiches de sa réforme"
++    # L'âge légal est la seule version gardée à cette étape ; le reste dit pourquoi.
++    assert [n for n, o in decidees.items() if o["operation"] == "remplacer_une_version"] == [AGE_LEGAL]
++    for nom, operation in decidees.items():
++        assert operation["operation"] in ("remplacer_une_version", "garder"), nom
++        assert len(str(operation.get("motif") or "").split()) >= 5, f"{nom} : sa raison"
++
++
++def test_une_fiche_qui_declare_la_reforme_sans_etre_decidee_fait_echouer():
++    brute = univers.couches()["sans_la_reforme_de_2023"]
++    amputee = {**brute, "operations": [o for o in brute["operations"]
++                                       if o["vise"] != "surcote_parentale"]}
++    assert droits.fiches_sans_decision(amputee) == ["surcote_parentale"]
++
++
++def test_la_date_de_chaque_couche_est_celle_que_le_moteur_ecarte():
++    """La carrière longue garde son mécanisme jusqu'à l'étape 3
++    (``CarriereLongue.avant``) : sa date, dans le portage, est celle de la
++    couche du haut de la pile."""
++    source = (outils.RACINE / "moteur" / "js" / "scenario-actuel.js").read_text(encoding="utf-8")
++    for droit, pile in droits.DROITS.items():
++        depuis = univers.couches()[pile[-1]]["depuis"]
++        assert depuis["date"] == EFFET
++        annee, mois = re.search(rf"{droit}: \[(\d+), (\d+)\]", source).groups()
++        assert depuis["valeur"] == date(int(annee), int(mois), 1)
++
++
++def _age(fiche: dict, jour: str, generation: float) -> float | None:
++    """L'âge de la version qui vaut ce jour-là, lu à la main dans la fiche
++    préparée : la ligne de la génération."""
++    for version in fiche["versions"]:
++        debut, fin = version["bornes"][EFFET]
++        if (debut is None or debut <= jour) and (fin is None or jour < fin):
++            for bas, haut, age, _ in version.get("table") or ():
++                if generation >= bas and (haut is None or generation < haut):
++                    return age
++            return version["parametres"].get("age")
++    return None
++
++
++def test_le_paquet_porte_l_age_legal_resolu_sous_chaque_droit():
++    paquet = droits.pour_le_paquet(FichesDatees(RACINE_DONNEES).fiches())
++    au_31_aout = paquet["au_31_aout_2023"]["fiches"][AGE_LEGAL]
++    sans_suspension = paquet["loi_2023_sans_suspension"]["fiches"][AGE_LEGAL]
++    assert [v["id"] for v in au_31_aout["versions"]][-1] == "loi_de_2011"
++    assert au_31_aout["versions"][-1]["bornes"][EFFET] == ["2011-12-23", None]
++    assert [v["id"] for v in sans_suspension["versions"]][-1] == "loi_de_2023"
++    assert sans_suspension["versions"][-1]["bornes"][EFFET] == ["2023-09-01", None]
++    # Soixante-deux ans dès 1955, soixante-quatre dès 1968 : les textes gardés.
++    assert _age(au_31_aout, "2030-01-01", 1968.0) == 62.0
++    assert _age(au_31_aout, "2030-01-01", 1955.0) == 62.0
++    assert _age(sans_suspension, "2032-01-01", 1968.0) == 64.0
++    assert _age(sans_suspension, "2027-01-01", 1964.0) == 63.0
++    assert paquet["au_31_aout_2023"]["couches"] == list(droits.DROITS["au_31_aout_2023"])
++
++
++def test_les_deux_copies_de_l_age_legal_sont_parties():
++    legislation = RACINE_DONNEES / "reference" / "legislation"
++    assert not (legislation / "age_ouverture_avant_reforme_2023.csv").exists()
++    assert not (legislation / "age_ouverture_avant_suspension.csv").exists()
++    assert not hasattr(tables_du_droit, "AgesOuvertureAvantReforme2023")
++    assert not hasattr(tables_du_droit, "AgesOuvertureAvantSuspension")
++    paquet = json.loads((outils.RACINE / "moteur" / "donnees.json").read_text(encoding="utf-8"))
++    assert "ages_ouverture_avant_reforme_2023" not in paquet
++    assert "ages_ouverture_avant_suspension" not in paquet
++    assert set(paquet["droits_contrefactuels"]) == set(droits.DROITS)
+diff --git a/tests/test_donnees.py b/tests/test_donnees.py
+index 43fd8ac9..a51d691b 100644
+--- a/tests/test_donnees.py
++++ b/tests/test_donnees.py
+@@ -602,12 +602,10 @@ def test_journal_de_certification_decrit_les_series_certifiees():
+         "minimum_contributif": "legislation/minimum_contributif.csv",
+         # Entre les ancres du code, ce que la Cnav a servi, date par date.
+         "minimum_contributif_cnav": "legislation/minimum_contributif.csv",
+-        # La table de chaque version de l'âge légal, et ses trois vues (note de
++        # La table de chaque version de l'âge légal, et sa vue (note de
+         # décision 0009, étape 2).
+         "age_legal_par_version": "legislation/age_legal_par_version.csv",
+         "age_ouverture_requis": "legislation/age_ouverture_requis.csv",
+-        "age_ouverture_avant_reforme_2023": "legislation/age_ouverture_avant_reforme_2023.csv",
+-        "age_ouverture_avant_suspension": "legislation/age_ouverture_avant_suspension.csv",
+         "duree_assurance_requise": "legislation/duree_assurance_requise.csv",
+         "duree_assurance_requise_decrets":
+             "legislation/duree_assurance_requise.csv",
+diff --git a/tests/test_tables_de_version.py b/tests/test_tables_de_version.py
+index 0a9f3820..36eea716 100644
+--- a/tests/test_tables_de_version.py
++++ b/tests/test_tables_de_version.py
+@@ -118,16 +118,6 @@ def test_la_vue_par_generation_ouvre_une_ligne_par_an_et_par_coupure(poche):
+     assert (vue["1961"], vue["1961.667"], vue["1965"], vue["1965.25"]) == (62, 62.75, 62.75, 64)
+ 
+ 
+-def test_la_vue_d_avant_une_reforme_commence_ou_la_reforme_change_l_age(poche):
+-    """La copie d'avant une réforme ne porte que ce qu'elle a changé : la
+-    table de la version d'avant, depuis la première génération que la réforme
+-    déplace, une ligne par changement de valeur."""
+-    fiche, racine = poche
+-    avant = tables_de_version.par_mois(fiche, "decret", racine)
+-    apres = tables_de_version.par_mois(fiche, "loi", racine)
+-    assert tables_de_version.vue_d_avant(avant, apres) == [("1961.667", 63), ("1968", 64)]
+-
+-
+ def test_un_renvoi_qui_ne_tient_pas_arrete_la_fabrication_des_vues(poche, monkeypatch):
+     """Un renvoi se contrôle à la fabrication (note 0009, second
+     rectificatif) : la fiche de l'âge légal qui lirait une fiche que la carte
+@@ -212,10 +202,10 @@ def test_les_versions_de_l_age_legal_commencent_a_la_date_de_leur_texte(age_lega
+ 
+ 
+ @pytest.mark.parametrize("nom", list(tables_de_version.VUES_DE_L_AGE_LEGAL))
+-def test_les_trois_tables_de_l_age_legal_sont_les_vues_de_ses_versions(nom):
+-    """La table du droit en vigueur est celle de la dernière version ; chaque
+-    copie d'avant réforme, celle de la version que la réforme a fermée, depuis
+-    la première génération qu'elle déplace. Aucune valeur ne bouge."""
++def test_la_table_de_l_age_legal_est_la_vue_de_ses_versions(nom):
++    """La table du droit en vigueur est celle de la dernière version. Les deux
++    copies d'avant réforme sont parties : un droit contrefactuel garde la
++    version d'avant dans une couche (``tests/test_couches_du_droit.py``)."""
+     vue = tables_de_version.vues_de_l_age_legal()[nom]
+     assert [(cle, f"{age:.2f}") for cle, age in vue] == _lignes(nom)
+ 
+@@ -227,10 +217,6 @@ def test_la_table_du_droit_en_vigueur_garde_ses_soixante_dix_neuf_lignes():
+     vue = tables_de_version.vues_de_l_age_legal()["age_ouverture_requis.csv"]
+     assert len(vue) == 79 and vue[0] == ("1900", 60.0) and vue[-1] == ("1975", 64.0)
+     assert [cle for cle, _ in vue if "." in cle] == ["1951.5", "1961.667", "1965.25"]
+-    copies = tables_de_version.vues_de_l_age_legal()
+-    assert copies["age_ouverture_avant_reforme_2023.csv"] == [("1961.667", 62.0)]
+-    assert copies["age_ouverture_avant_suspension.csv"] == [
+-        ("1964", 63.0), ("1965", 63.25), ("1966", 63.5), ("1967", 63.75), ("1968", 64.0)]
+ 
+ 
+ # --- Ce que le paquet du moteur en porte (deuxième session) ------------------

@@ -1,0 +1,430 @@
+From 4f0e43eb2b064ce4911d7a07b76aa9676343f498 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 21 Nov 2026 03:51:42 +0000
+Subject: [PATCH] =?UTF-8?q?Action=20194=20:=20l'indice=20d=C3=A9tenu=20dep?=
+ =?UTF-8?q?uis=20six=20mois=20(L.=2015,=20I)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Un départ de février à juin liquide sur le traitement de l'année d'avant, au
+point du départ, dans les trois régimes du code des pensions ; la valeur du
+point reste celle du jour de la cessation. Témoins à refaire à l'envoi.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01FVFLAnGiPBJ9PXJdZSXeEc
+---
+ .../2026-11-21-indice-detenu-six-mois.yaml    |  18 +++
+ ...ice_detenu_six_mois_fonction_publique.yaml | 106 ++++++++++++++++++
+ data/reference/textes/perimetre.yaml          |   2 +-
+ .../194/2026-11-21-indice-detenu-six-mois.md  |  78 +++++++++++++
+ docs/limites/3-systeme-actuel.md              |  12 ++
+ moteur/js/droit/liquider.js                   |  15 +++
+ tests/test_cnracl.py                          |  65 +++++++++++
+ tests/test_interpenetration.py                |   8 +-
+ tests/test_sondes_par_le_pont.py              |   4 +-
+ 9 files changed, 302 insertions(+), 6 deletions(-)
+ create mode 100644 data/reference/legislation/journal_de_veille/2026-11-21-indice-detenu-six-mois.yaml
+ create mode 100644 data/reference/regles/indice_detenu_six_mois_fonction_publique.yaml
+ create mode 100644 docs/feuille_de_route/194/2026-11-21-indice-detenu-six-mois.md
+
+diff --git a/data/reference/legislation/journal_de_veille/2026-11-21-indice-detenu-six-mois.yaml b/data/reference/legislation/journal_de_veille/2026-11-21-indice-detenu-six-mois.yaml
+new file mode 100644
+index 0000000..e23cb75
+--- /dev/null
++++ b/data/reference/legislation/journal_de_veille/2026-11-21-indice-detenu-six-mois.yaml
+@@ -0,0 +1,18 @@
++date: "2026-11-21"
++session: "action 194 : l'indice détenu depuis six mois, le dernier traitement d'un départ du printemps"
++consulte: >-
++  L'index LEGI du dépôt, à jour au 16 novembre 2026 : L. 15 CPCMR
++  (LEGIARTI000006362708 et la rédaction de 1982), R. 30 (LEGIARTI000006362932) ;
++  décret n° 2003-1306, article 17 (LEGIARTI000049428958) ; décret n° 2004-1056,
++  article 14 (LEGIARTI000051969271). La note UFFA-CFDT « PPCR et retraites »
++  d'octobre 2016.
++trouve: >-
++  La condition des six mois porte sur l'indice (l'emploi, pour l'ouvrier de
++  l'État), non sur la valeur du point, qui vaut au jour de la cessation. Le
++  moteur liquidait le départ de février à juin sur le salaire de l'année du
++  départ : corrigé dans les trois régimes du code des pensions, sur l'année
++  d'avant au point du départ. Détail :
++  docs/feuille_de_route/194/2026-11-21-indice-detenu-six-mois.md.
++reste: >-
++  Les règlements des régimes spéciaux à dernier salaire, non lus sur ce point.
++  L'exception du décès et de l'accident de service. Le point lu au 1er janvier.
+diff --git a/data/reference/regles/indice_detenu_six_mois_fonction_publique.yaml b/data/reference/regles/indice_detenu_six_mois_fonction_publique.yaml
+new file mode 100644
+index 0000000..535c86e
+--- /dev/null
++++ b/data/reference/regles/indice_detenu_six_mois_fonction_publique.yaml
+@@ -0,0 +1,106 @@
++schema_version: 1
++id: indice_detenu_six_mois_fonction_publique
++intitule: >-
++  La pension d'un fonctionnaire de l'État, de la CNRACL ou du FSPOEIE se liquide sur le
++  traitement afférent à l'indice (à l'emploi, pour l'ouvrier de l'État) détenu depuis six
++  mois au moins à la cessation des services, à défaut sur celui de l'indice antérieur ;
++  la valeur du point est celle du jour de la cessation, sans condition de durée.
++regimes: [cnracl, fonction_publique_etat, fspoeie]
++etat: transcrite
++effet: >-
++  Fonctionnaires partis du 1er février au 1er juin. Jusqu'au 21 novembre 2026, le modèle
++  liquidait sur le salaire saisi de l'année du départ, annualisé, même détenu un à
++  cinq mois : né le 1er janvier 1958, fonctionnaire de l'État entré à vingt-deux ans,
++  parti le 1er février 2022, un salaire de référence de 47 491,58 € au lieu de
++  45 515,66 €, celui de 2021 au point du départ (gelé), 4,3 % de trop. Sur les 937
++  cas témoins, 146 bougent, −2,4 % en médiane. tests/test_cnracl.py.
++sources:
++  lu_le: 2026-11-21
++  prochaine_relecture: 2027-05-31
++  a_relire:
++  - >-
++    Aucun exemple chiffré publié n'a été trouvé. La saisie en euros ne distingue pas
++    un avancement d'échelon ou de grade, soumis aux six mois, d'une revalorisation de
++    la grille sans changement d'échelon, qui s'applique sans attendre (note UFFA de
++    2016 sur PPCR) : le modèle lit tout l'écart au point comme un avancement.
++  - >-
++    La condition n'est pas opposée en cas de décès ou de radiation par suite d'un
++    accident survenu en service : le modèle l'oppose encore à la radiation imputable
++    au service qui liquide de février à juin. La pension d'invalidité liquidée à une
++    autre date que celle de la carrière ne la lit pas.
++  - >-
++    Le point est lu au 1er janvier de chaque année : un départ après une hausse de
++    juillet (2022, 2023) ne la reçoit pas, sinon par le salaire saisi de l'année.
++  lectures:
++  - type: legifrance
++    reference: >-
++      L. 15, I CPCMR (LEGIARTI000006362708, depuis le 1er janvier 2004) : « le
++      traitement ou la solde soumis à retenue afférents à l'indice correspondant à
++      l'emploi, grade, classe et échelon effectivement détenus depuis six mois au moins
++      par le fonctionnaire ou militaire au moment de la cessation des services valables
++      pour la retraite ou, à défaut, par le traitement ou la solde soumis à retenue
++      afférents à l'emploi, grade, classe et échelon antérieurement occupés d'une
++      manière effective, sauf s'il y a eu rétrogradation par mesure disciplinaire » ; la
++      même condition à la version de 1982 et à R. 30 (1964-2004), lues dans l'index LEGI
++    date: 2026-11-21
++  - type: legifrance
++    reference: >-
++      décret n° 2003-1306, article 17, I (LEGIARTI000049428958, depuis le 18 avril 2024),
++      la même phrase ; décret n° 2004-1056, article 14, I
++      (LEGIARTI000051969271, depuis le 1er octobre 2025) :
++      « les émoluments annuels soumis à retenue afférents à l'emploi occupé
++      effectivement depuis six mois au moins »
++    date: 2026-11-21
++  - type: autre
++    reference: >-
++      UFFA-CFDT, « PPCR et retraites », octobre 2016 : une hausse d'indice qui ne vient
++      que de la réforme de la grille vaut sans attendre six mois ; celle qui vient en
++      tout ou partie d'un changement de grade ou d'échelon attend six mois
++    date: 2016-10-01
++    url: >-
++      https://www.cfdt-ufetam.org/wp-content/uploads/2017/10/ppcr_et_retraites_uffa_octobre_2016.pdf
++textes_a_rattacher:
++- reference: >-
++    L. 15 du code des pensions civiles et militaires (LEGIARTI000006362708)
++- reference: décret n° 2003-1306, article 17 (LEGIARTI000049428958)
++- reference: décret n° 2004-1056, article 14 (LEGIARTI000051969271)
++textes_sans_effet:
++- id: LEGIARTI000006362708
++  article: L. 15 CPCMR
++  en_vigueur: 2004-01-01
++  motif: >-
++    la rédaction de la loi n° 2003-775 récrit « émoluments de base » en « traitement ou
++    solde » et étend l'exception de l'accident de service au décès ; la condition des
++    six mois sur l'indice, et le recours à l'indice antérieur, restent mot pour mot
++- id: LEGIARTI000006362932
++  article: R. 30 CPCMR
++  en_vigueur: 2004-01-01
++  motif: >-
++    « les derniers émoluments » deviennent « le dernier traitement ou solde » ; la
++    condition de détention du grade, de la classe et de l'échelon ne change pas
++- id: LEGIARTI000049428958
++  article: décret n° 2003-1306, article 17
++  en_vigueur: 2024-04-18
++  motif: >-
++    la rédaction ne change que le renvoi aux emplois fonctionnels, de l'article 53 de la
++    loi du 26 janvier 1984 à L. 412-6 du code général de la fonction publique
++- id: LEGIARTI000051969271
++  article: décret n° 2004-1056, article 14
++  en_vigueur: 2025-10-01
++  motif: >-
++    la rédaction du décret n° 2025-694 remplace la commission de réforme par la
++    commission médicale et date son entrée en vigueur ; la condition des six mois sur
++    l'emploi occupé ne change pas
++code:
++  moteur: >-
++    `salaireDeReference`, dans les trois régimes du code des pensions
++    (`REGIMES_CODE_DES_PENSIONS`) : un départ au 1er d'un mois de février à juin liquide
++    sur le traitement à temps plein de l'année d'avant, porté au point du départ
++    (`MinimumGaranti.ratioPointIndice`) — celui d'un départ au 1er janvier —, et non
++    sur le salaire annualisé de l'année du départ.
++  javascript: >-
++    moteur/js/droit/liquider.js : salaireDeReference ; moteur/js/droit/coordonner.js :
++    REGIMES_CODE_DES_PENSIONS ; moteur/js/regimes.js : MinimumGaranti.ratioPointIndice
++  parametres: >-
++    legislation/point_indice_fonction_publique.csv : annee, valeur
++  tests: [tests/test_cnracl.py, tests/temoins/simulations.json]
+diff --git a/data/reference/textes/perimetre.yaml b/data/reference/textes/perimetre.yaml
+index 86058ac..8d54f8a 100644
+--- a/data/reference/textes/perimetre.yaml
++++ b/data/reference/textes/perimetre.yaml
+@@ -117,4 +117,4 @@ accords:
+ 
+ cliquet:
+   # Les rédactions sans aucun statut. Il ne peut que décroître.
+-  redactions_sans_statut: 9223
++  redactions_sans_statut: 9222
+diff --git a/docs/feuille_de_route/194/2026-11-21-indice-detenu-six-mois.md b/docs/feuille_de_route/194/2026-11-21-indice-detenu-six-mois.md
+new file mode 100644
+index 0000000..334a3da
+--- /dev/null
++++ b/docs/feuille_de_route/194/2026-11-21-indice-detenu-six-mois.md
+@@ -0,0 +1,78 @@
++# L'indice détenu depuis six mois : le dernier traitement d'un départ du printemps
++
++Le balayage de cohérence de la carte de justesse (étape B) relevait environ
++2 000 sauts de pension entre un départ au 1er janvier et un départ au
++1er février chez les fonctionnaires et les régimes spéciaux à dernier salaire.
++Cette étape lit le texte et corrige les trois régimes du code des pensions.
++
++## Le texte
++
++L. 15, I, du code des pensions (LEGIARTI000006362708, depuis 2004) : la
++pension se calcule sur « le traitement ou la solde soumis à retenue afférents
++à l'indice correspondant à l'emploi, grade, classe et échelon effectivement
++détenus depuis six mois au moins [...] au moment de la cessation des services
++[...] ou, à défaut, [...] afférents à l'emploi, grade, classe et échelon
++antérieurement occupés ». Même phrase à l'article 17 du décret n° 2003-1306
++(CNRACL) ; l'article 14 du décret n° 2004-1056 (ouvriers de l'État) dit
++« l'emploi occupé effectivement depuis six mois au moins ».
++
++La condition porte sur l'indice, non sur la valeur du point, qui s'applique
++au jour de la cessation. Une revalorisation de la grille sans changement
++d'échelon vaut aussi sans attendre (note UFFA de 2016 sur PPCR). Un
++avancement d'échelon ou de grade attend six mois.
++
++## Ce que faisait le modèle
++
++Un départ au 1er janvier liquidait sur le salaire saisi de l'année d'avant,
++porté au point du départ. Un départ du 1er février au 1er décembre liquidait
++sur le salaire saisi de l'année du départ, annualisé, même détenu un mois. Le
++salaire se saisit en euros par année, sans indice ; le modèle a pour
++convention que l'agent garde son indice et que son traitement suit le point.
++Ce que le point n'explique pas d'une année à la suivante est donc, pour lui,
++un changement d'indice, daté du 1er janvier.
++
++Le texte n'est pas ambigu ; la saisie l'est, qui ne dit pas si l'écart vient
++d'un avancement ou d'une grille. Un arbitrage demandé à Fable 5.2 a retenu
++l'avancement : c'est le cas que le texte pose en règle, la convention du
++modèle y conduit, et c'est la cause ordinaire d'un écart de plusieurs points.
++
++## La correction
++
++Dans les trois régimes du code des pensions, un départ au 1er d'un mois de
++février à juin liquide sur le traitement à temps plein de l'année d'avant,
++au point du départ : celui d'un départ au 1er janvier. Dès le 1er juillet,
++l'indice de l'année est détenu six mois et liquide. Les tests, tirés du
++texte, sont dans `tests/test_cnracl.py` (vus rouges avant le code).
++
++Exemple : né le 1er janvier 1958, fonctionnaire de l'État entré à
++vingt-deux ans, parti le 1er février 2022. Salaire de référence 47 491,58 €
++avant, 45 515,66 € après (le traitement de 2021, le point gelé jusqu'en
++juillet 2022), soit 4,2 % de moins. Parti le 1er juillet 2022, il reste à
++47 491,58 €.
++
++Le saut ne disparaît donc pas du balayage : il passe du 1er février au
++1er juillet, où le texte le veut. Le balayage doit l'admettre à cette date.
++
++## Ce qui bouge
++
++146 cas témoins sur 937 au scénario 1, −2,4 % en médiane, 140 baisses et
++6 hausses. Les hausses sont des années de départ dont le salaire saisi baisse
++(2020, où le salaire moyen a reculé) : l'indice d'avant, plus haut, liquide.
++Le plus fort mouvement, +57 %, est un relevé prolongé d'une radiation pour
++invalidité en juin 2030 : il masque un défaut d'avant, décrit plus bas.
++
++## Ce qui reste
++
++- Les régimes spéciaux à dernier salaire (SNCF, RATP, IEG, Opéra, Seita…)
++  gardent le salaire de l'année du départ : leurs règlements ne sont pas lus
++  sur ce point.
++- La condition n'est pas opposée en cas de décès ou d'accident de service :
++  le modèle l'oppose encore à la radiation imputable qui liquide de février à
++  juin. La pension d'invalidité liquidée à une autre date que la carrière ne
++  lit pas la règle.
++- Le point est lu au 1er janvier : un départ après la hausse de juillet 2022
++  ou de juillet 2023 ne la reçoit que par le salaire saisi de l'année.
++- Défaut d'avant, hors de cette étape : la radiation pour invalidité d'un
++  relevé prolongé annualise mal l'année de la radiation (un traitement de
++  48 020 € lu 24 010 € pour une radiation en juillet 2030, 32 013 € en
++  septembre). À corriger dans une étape à elle.
+diff --git a/docs/limites/3-systeme-actuel.md b/docs/limites/3-systeme-actuel.md
+index 30f7cf5..bc4072c 100644
+--- a/docs/limites/3-systeme-actuel.md
++++ b/docs/limites/3-systeme-actuel.md
+@@ -835,6 +835,18 @@ Les régimes qui liquident sur le dernier traitement ou les six derniers mois ne
+ portent aucun salaire à un compte : les coefficients de la Cnav ne leur sont pas
+ appliqués.
+ 
++Le code des pensions liquide sur l'indice détenu depuis six mois au moins à la
++cessation, et sur l'indice antérieur à défaut ; la valeur du point est celle du
++jour de la cessation, sans condition (L. 15, I, et ses deux jumeaux de la CNRACL
++et des ouvriers de l'État ; fiche `indice_detenu_six_mois_fonction_publique`).
++Le salaire se saisit par année, sans indice : le modèle lit ce que le point
++n'explique pas d'une année à la suivante comme un avancement, daté du
++1er janvier, que l'agent parti avant le 1er juillet n'a pas détenu six mois. Il
++ne distingue donc pas une revalorisation de la grille sans changement
++d'échelon, qui vaut sans attendre, et sous-estime alors la pension d'un départ
++du printemps. Les régimes spéciaux à dernier salaire gardent le salaire de
++l'année du départ : leurs règlements ne sont pas encore lus sur ce point.
++
+ Trois désaccords sont sortis de la confrontation, **et pas tous du même côté**.
+ Chez nous : la durée de proratisation, confondue avec la durée requise, et les
+ coefficients de revalorisation, approchés au lieu d'être lus — corrigés tous
+diff --git a/moteur/js/droit/liquider.js b/moteur/js/droit/liquider.js
+index 9cf0039..769558b 100644
+--- a/moteur/js/droit/liquider.js
++++ b/moteur/js/droit/liquider.js
+@@ -2335,6 +2335,21 @@ export function salaireDeReference(moteur, code, carriere, periode, anneeLiquida
+         ligne.revenu, moteur.macro.plafond_securite_sociale.valeur(anneeLiquidation))
+         .some((c) => codesAdmis.has(c)),
+     ) ?? null;
++    // L'INDICE DÉTENU DEPUIS SIX MOIS (L. 15, I, du code des pensions ;
++    // article 17, I, du décret n° 2003-1306 ; article 14, I, du décret
++    // n° 2004-1056). La condition porte sur l'indice, non sur la valeur du
++    // point, qui vaut au jour de la cessation. Le salaire se saisit par année :
++    // ce que le point n'explique pas de l'année d'avant à celle du départ est
++    // un indice neuf, daté du 1er janvier et détenu six mois au 1er juillet.
++    // Parti avant, l'agent liquide sur l'indice d'avant, au point du départ :
++    // le traitement d'un départ au 1er janvier. Voir `docs/limites.md`.
++    const precedente = parAnnee.get(anneeLiquidation - 1) ?? null;
++    if (derniere !== null && REGIMES_CODE_DES_PENSIONS.has(code)
++        && anneeLiquidation === carriere.anneeLiquidation && moisLiquidation <= 6
++        && precedente !== null && precedente[1] > 0) {
++      return borner(precedente[2] / precedente[1], anneeLiquidation - 1, 1.0)
++        * revaloriser(anneeLiquidation - 1, anneeLiquidation);
++    }
+     if (derniere !== null && derniere.cotise && derniere.fraction_annee > 0) {
+       // À temps plein : le traitement indiciaire du grade, que le temps
+       // partiel d'une retraite progressive réduit sans le changer.
+diff --git a/tests/test_cnracl.py b/tests/test_cnracl.py
+index 582c889..09dffba 100644
+--- a/tests/test_cnracl.py
++++ b/tests/test_cnracl.py
+@@ -302,3 +302,68 @@ def test_ni_la_carriere_complete_ni_la_banque_de_france_ne_bougent(simulateur):
+         "fonction_publique_etat", ancienne, periode_2001, 2001, False
+     ) == pytest.approx(liquider.assiette_de_reference(actuel, periode_2001, ligne_de(ancienne, ligne_1984))
+                        * actuel.minimum_garanti.ratio_point_indice(1984, 2001))
++
++
++# -- l'indice détenu depuis six mois (L. 15, I) ------------------------------
++#
++# « le traitement ou la solde soumis à retenue afférents à l'indice
++# correspondant à l'emploi, grade, classe et échelon effectivement détenus
++# depuis six mois au moins [...] au moment de la cessation des services [...]
++# ou, à défaut, [...] afférents à l'emploi, grade, classe et échelon
++# antérieurement occupés » (L. 15, I, du code des pensions ; article 17, I, du
++# décret n° 2003-1306 ; article 14, I, du décret n° 2004-1056). La condition
++# porte sur l'indice, non sur la valeur du point, qui s'applique au jour de la
++# cessation. La carrière se saisit en euros par année, sans indice : le modèle
++# garde l'indice et fait suivre au traitement le point ; ce que le point
++# n'explique pas d'une année à la suivante est un changement d'indice, daté du
++# 1er janvier, et détenu six mois au 1er juillet.
++
++def _au_depart(simulateur, affiliation, code, mois):
++    """Née le 1er janvier 1958, liquidant au 1er du `mois` de 2022 : le salaire
++    de référence, et les traitements à temps plein de 2021 et 2022."""
++    actuel = simulateur.scenario_actuel
++    carriere = Carriere.depuis_parcours(
++        annee_naissance=1958, sexe="H", age_liquidation=64 + (mois - 1) / 12,
++        macro=simulateur.macro, jour_naissance=1,
++        metiers=[Metier(affiliation=affiliation, age_debut=22)])
++    assert (carriere.annee_liquidation, carriere.mois_liquidation) == (2022, mois)
++    periode = simulateur.catalogue[code].periode(2022)
++    reference = liquider.salaire_de_reference(actuel, code, carriere, periode, 2022, False)
++    traitements = {}
++    for annee in (2021, 2022):
++        ligne = next((l for l in carriere.lignes if l.annee == annee), None)
++        if ligne is None:
++            continue
++        traitements[annee] = liquider.assiette_de_reference(
++            actuel, periode, ligne_de(carriere, ligne)) / ligne.fraction_annee
++    return reference, traitements, actuel.minimum_garanti.ratio_point_indice(2021, 2022)
++
++
++@pytest.mark.parametrize("affiliation, code", [
++    ("fonctionnaire_etat", "fonction_publique_etat"),
++    ("fonctionnaire_territorial_hospitalier", "cnracl"),
++    ("ouvrier_etat", "fspoeie"),
++])
++@pytest.mark.parametrize("mois", [2, 3, 4, 5, 6])
++def test_l_indice_de_moins_de_six_mois_ne_liquide_pas(simulateur, affiliation, code, mois):
++    """Parti du 1er février au 1er juin 2022, l'agent n'a pas détenu six mois
++    l'indice de 2022 : la pension se liquide sur celui de 2021, au point du
++    départ — le traitement d'un départ au 1er janvier."""
++    reference, traitements, point = _au_depart(simulateur, affiliation, code, mois)
++    # Le salaire saisi de 2022 dépasse ce que le point lui donne : un indice neuf.
++    assert traitements[2022] > traitements[2021] * point * 1.01
++    assert reference == pytest.approx(traitements[2021] * point, rel=1e-12)
++    janvier, _, _ = _au_depart(simulateur, affiliation, code, 1)
++    assert reference == pytest.approx(janvier, rel=1e-12)
++
++
++@pytest.mark.parametrize("affiliation, code", [
++    ("fonctionnaire_etat", "fonction_publique_etat"),
++    ("fonctionnaire_territorial_hospitalier", "cnracl"),
++])
++@pytest.mark.parametrize("mois", [7, 10])
++def test_l_indice_detenu_six_mois_liquide(simulateur, affiliation, code, mois):
++    """Parti le 1er juillet 2022 ou après, il a détenu l'indice de 2022 du
++    1er janvier au 30 juin : la pension se liquide sur lui."""
++    reference, traitements, _ = _au_depart(simulateur, affiliation, code, mois)
++    assert reference == pytest.approx(traitements[2022], rel=1e-12)
+diff --git a/tests/test_interpenetration.py b/tests/test_interpenetration.py
+index 66ddf25..a781697 100644
+--- a/tests/test_interpenetration.py
++++ b/tests/test_interpenetration.py
+@@ -56,15 +56,17 @@ def test_l_etat_puis_la_cnracl_une_pension_unique(simulateur):
+     """Dix-huit ans à l'État, vingt-quatre dans la territoriale : la CNRACL
+     liquide les cent soixante-huit trimestres sur son dernier traitement. Le
+     modèle servait deux pensions, dont une de l'État sur le traitement de
+-    2001 : 28 123 € au lieu de 32 731."""
++    2001 : 28 123 € au lieu de 32 731. Partie le 1er février 2026, elle n'a
++    pas détenu six mois l'indice de 2026 : le traitement est celui de 2025, au
++    point du départ (L. 15, I ; article 17 du décret n° 2003-1306)."""
+     pensions = _pensions(simulateur, _carriere(simulateur, [
+         ("fonctionnaire_etat", 22), ("fonctionnaire_territorial_hospitalier", 40)]))
+     assert "fonction_publique_etat" not in pensions
+     unique = pensions["cnracl"]
+-    assert unique.detail.startswith("SR 46,567.79 € × taux 74.063% × 168/169")
++    assert unique.detail.startswith("SR 45,454.16 € × taux 74.063% × 168/169")
+     assert unique.detail.endswith(
+         "2 caisses liquidées ensemble (fonction_publique_etat puis cnracl)")
+-    assert unique.montant == pytest.approx(46_567.79 * 0.740625 * 168 / 169, abs=0.01)
++    assert unique.montant == pytest.approx(45_454.16 * 0.740625 * 168 / 169, abs=0.01)
+ 
+ 
+ def test_c_est_le_dernier_regime_qui_liquide(simulateur):
+diff --git a/tests/test_sondes_par_le_pont.py b/tests/test_sondes_par_le_pont.py
+index 59c8a01..002b7e5 100644
+--- a/tests/test_sondes_par_le_pont.py
++++ b/tests/test_sondes_par_le_pont.py
+@@ -167,13 +167,13 @@ def test_le_pont_rend_la_simulation_d_une_carriere_d_un_seul_statut():
+     des types ; et ce que les sondes lisent en plus — le diviseur de chaque
+     scénario, la fiche de paie de l'année de référence sous le droit en
+     vigueur et sous la proposition. L'exemple du README : la proposition lui
+-    retire 5,4 % de sa pension, et ajoute 25,5 % à son net d'aujourd'hui."""
++    retire 3,1 % de sa pension, et ajoute 25,5 % à son net d'aujourd'hui."""
+     lus = _rendu({"a": ("simulateur.simuler", pont.SIMULATEUR, FONCTIONNAIRE)})
+     resultat, remuneration = lus["a"]["resultat"], lus["a"]["remuneration"]
+     assert resultat["assure"]["annee_naissance"] == 1975
+     assert resultat["assure"]["affiliations"] == ["fonctionnaire_etat"]
+     liberal = resultat["scenarios"]["notionnel_liberal"]
+-    assert round(liberal["variation_vs_actuel"] * 100, 1) == -5.4
++    assert round(liberal["variation_vs_actuel"] * 100, 1) == -3.1
+     # Le scénario 2 part avec l'étalon : son écart est le rapport des deux pensions.
+     retroactif = resultat["scenarios"]["notionnel_retroactif"]
+     assert retroactif["variation_vs_actuel"] == (
+-- 
+2.43.0
+

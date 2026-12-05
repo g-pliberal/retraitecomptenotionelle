@@ -1,0 +1,3949 @@
+diff --git a/data/reference/regimes/_schema.yaml b/data/reference/regimes/_schema.yaml
+index 0f2ef14..d30469f 100644
+--- a/data/reference/regimes/_schema.yaml
++++ b/data/reference/regimes/_schema.yaml
+@@ -1174,6 +1174,24 @@ champs_periode:
+       trimestres, eux, restent ceux que le revenu a validés.
+       `null` : le régime convertit des cotisations, pas des trimestres.
+ 
++  points_au_prorata_des_trimestres_cotises:
++    description: >-
++      Les points par trimestre se comptent-ils sur les trimestres COTISÉS, la
++      durée de la période de cotisation, et non sur ceux que le revenu
++      valide ? L'ASV des médecins : la cotisation forfaitaire donne « chaque
++      année » ses points, et ne les proratise que « lorsque la période de
++      cotisation est inférieure à une année », « au prorata du nombre de
++      trimestres cotisés » (décret n° 72-968, article 2). Le médecin affilié
++      toute l'année qui ne valide que trois trimestres à la CNAVPL garde ses
++      vingt-sept points. Ces trimestres sont des trimestres civils entiers :
++      l'affiliation part du premier jour du trimestre civil qui suit le début
++      de l'exercice, la radiation du dernier jour de celui où il cesse
++      (article 3). Une période qui les compte ainsi renvoie à la fiche qui le
++      dit.
++    renvoi: true
++    valeurs: [true]
++    defaut: false
++
+   bareme_points:
+     description: >-
+       Barème de points NOMMÉ, dont la formule vit dans le moteur parce qu'elle
+diff --git a/data/reference/regimes/asv_conventionnes.yaml b/data/reference/regimes/asv_conventionnes.yaml
+index 815094f..c10bcdb 100644
+--- a/data/reference/regimes/asv_conventionnes.yaml
++++ b/data/reference/regimes/asv_conventionnes.yaml
+@@ -69,6 +69,9 @@ periodes:
+     cotisation_forfaitaire_euros: 205.81
+     cotisation_forfaitaire_annee: 1985
+     points_par_trimestre_valide: 7.54
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
++    textes_des_renvois:
++      points_au_prorata_des_trimestres_cotises: {id: LEGIARTI000006765948, depuis: "1972-07-01"}
+     valeur_point_euros: 15.55
+     valeur_point_annee: 2011
+     decote_par_trimestre: 0.0125
+@@ -120,6 +123,7 @@ periodes:
+     cotisation_forfaitaire_euros: 257.26
+     cotisation_forfaitaire_annee: 1985
+     points_par_trimestre_valide: 7.54
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     valeur_point_euros: 15.55
+     valeur_point_annee: 2011
+     decote_par_trimestre: 0.0125
+@@ -163,6 +167,7 @@ periodes:
+     cotisation_forfaitaire_euros: 257.26
+     cotisation_forfaitaire_annee: 1985
+     points_par_trimestre_valide: 7.54
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     valeur_point_euros: 15.55
+     valeur_point_annee: 2011
+     decote_par_trimestre: 0.0125
+@@ -226,6 +231,7 @@ periodes:
+     cotisation_forfaitaire_euros: 354.44
+     cotisation_forfaitaire_annee: 1985
+     points_par_trimestre_valide: 7.54
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     valeur_point_euros: 15.55
+     valeur_point_annee: 2011
+     decote_par_trimestre: 0.0125
+@@ -260,6 +266,7 @@ periodes:
+     cotisation_forfaitaire_euros: 257.26
+     cotisation_forfaitaire_annee: 1985
+     points_par_trimestre_valide: 7.54
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     valeur_point_euros: 15.55
+     valeur_point_annee: 2011
+     decote_par_trimestre: 0.0125
+@@ -291,6 +298,7 @@ periodes:
+     cotisation_forfaitaire_euros: 377.31
+     cotisation_forfaitaire_annee: 1985
+     points_par_trimestre_valide: 7.54
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     valeur_point_euros: 15.55
+     valeur_point_annee: 2011
+     decote_par_trimestre: 0.0125
+@@ -324,6 +332,7 @@ periodes:
+     cotisation_forfaitaire_euros: 257.26
+     cotisation_forfaitaire_annee: 1985
+     points_par_trimestre_valide: 7.54
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     valeur_point_euros: 15.55
+     valeur_point_annee: 2011
+     decote_par_trimestre: 0.0125
+@@ -355,6 +364,7 @@ periodes:
+     cotisation_forfaitaire_euros: 457.35
+     cotisation_forfaitaire_annee: 1985
+     points_par_trimestre_valide: 7.54
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     valeur_point_euros: 15.55
+     valeur_point_annee: 2011
+     decote_par_trimestre: 0.0125
+@@ -389,6 +399,7 @@ periodes:
+     cotisation_forfaitaire_euros: 660.61
+     cotisation_forfaitaire_annee: 1993
+     points_par_trimestre_valide: 7.54
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     valeur_point_euros: 15.55
+     valeur_point_annee: 2011
+     decote_par_trimestre: 0.0125
+@@ -446,6 +457,7 @@ periodes:
+     cotisation_forfaitaire_euros: 792.73
+     cotisation_forfaitaire_annee: 1994
+     points_par_trimestre_valide: 6.75
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     valeur_point_euros: 15.55
+     valeur_point_annee: 2011
+     decote_par_trimestre: 0.0125
+@@ -490,6 +502,7 @@ periodes:
+     cotisation_forfaitaire_euros: 792.73
+     cotisation_forfaitaire_annee: 1995
+     points_par_trimestre_valide: 6.75
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     valeur_point_euros: 15.55
+     valeur_point_annee: 2011
+     decote_par_trimestre: 0.0125
+@@ -539,6 +552,7 @@ periodes:
+     cotisation_forfaitaire_euros: 1006.16
+     cotisation_forfaitaire_annee: 1999
+     points_par_trimestre_valide: 6.75
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     valeur_point_euros: 15.55
+     valeur_point_annee: null
+     decote_par_trimestre: 0.0125
+@@ -590,6 +604,7 @@ periodes:
+     cotisation_forfaitaire_euros: 1200.00
+     cotisation_forfaitaire_annee: 2004
+     points_par_trimestre_valide: 6.75
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     valeur_point_euros: 15.55
+     valeur_point_annee: null
+     decote_par_trimestre: 0.0125
+@@ -644,6 +659,7 @@ periodes:
+     cotisation_forfaitaire_euros: 1433.33
+     cotisation_forfaitaire_annee: 2012
+     points_par_trimestre_valide: 6.75
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     points_ajustement_par_forfait: 18
+     points_ajustement_maximum: 9
+     valeur_point_euros: 13.0
+@@ -699,6 +715,7 @@ periodes:
+     cotisation_forfaitaire_euros: 1466.67
+     cotisation_forfaitaire_annee: 2013
+     points_par_trimestre_valide: 6.75
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     points_ajustement_par_forfait: 18
+     points_ajustement_maximum: 9
+     valeur_point_euros: 13.0
+@@ -742,6 +759,7 @@ periodes:
+     cotisation_forfaitaire_euros: 1500.00
+     cotisation_forfaitaire_annee: 2014
+     points_par_trimestre_valide: 6.75
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     points_ajustement_par_forfait: 18
+     points_ajustement_maximum: 9
+     valeur_point_euros: 13.0
+@@ -784,6 +802,7 @@ periodes:
+     cotisation_forfaitaire_euros: 1550.00
+     cotisation_forfaitaire_annee: 2015
+     points_par_trimestre_valide: 6.75
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     points_ajustement_par_forfait: 18
+     points_ajustement_maximum: 9
+     valeur_point_euros: 13.0
+@@ -825,6 +844,7 @@ periodes:
+     cotisation_forfaitaire_euros: 1616.67
+     cotisation_forfaitaire_annee: 2016
+     points_par_trimestre_valide: 6.75
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     points_ajustement_par_forfait: 18
+     points_ajustement_maximum: 9
+     valeur_point_euros: 13.0
+@@ -873,6 +893,7 @@ periodes:
+     cotisation_forfaitaire_euros: 1616.67
+     cotisation_forfaitaire_annee: 2016
+     points_par_trimestre_valide: 6.75
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     points_ajustement_par_forfait: 18
+     points_ajustement_maximum: 9
+     valeur_point_euros: 11.31
+@@ -939,6 +960,7 @@ periodes:
+     cotisation_forfaitaire_euros: 1616.67
+     cotisation_forfaitaire_annee: 2016
+     points_par_trimestre_valide: 6.75
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     points_ajustement_par_forfait: 18
+     points_ajustement_maximum: 9
+     valeur_point_euros: 11.31
+@@ -993,6 +1015,7 @@ periodes:
+     cotisation_forfaitaire_euros: 1616.67
+     cotisation_forfaitaire_annee: 2016
+     points_par_trimestre_valide: 6.75
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     points_ajustement_par_forfait: 18
+     points_ajustement_maximum: 9
+     valeur_point_euros: 11.31
+@@ -1047,6 +1070,7 @@ periodes:
+     cotisation_forfaitaire_euros: 1616.67
+     cotisation_forfaitaire_annee: 2016
+     points_par_trimestre_valide: 6.75
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     points_ajustement_par_forfait: 18
+     points_ajustement_maximum: 9
+     valeur_point_euros: 11.31
+@@ -1102,6 +1126,7 @@ periodes:
+     cotisation_forfaitaire_euros: 1616.67
+     cotisation_forfaitaire_annee: 2016
+     points_par_trimestre_valide: 6.75
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     points_ajustement_par_forfait: 18
+     points_ajustement_maximum: 9
+     valeur_point_euros: 11.36
+@@ -1157,6 +1182,7 @@ periodes:
+     cotisation_forfaitaire_euros: 1616.67
+     cotisation_forfaitaire_annee: 2016
+     points_par_trimestre_valide: 6.75
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     points_ajustement_par_forfait: 18
+     points_ajustement_maximum: 9
+     valeur_point_euros: 11.48
+@@ -1212,6 +1238,7 @@ periodes:
+     cotisation_forfaitaire_euros: 1616.67
+     cotisation_forfaitaire_annee: 2016
+     points_par_trimestre_valide: 6.75
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     points_ajustement_par_forfait: 18
+     points_ajustement_maximum: 9
+     valeur_point_euros: 11.71
+@@ -1267,6 +1294,7 @@ periodes:
+     cotisation_forfaitaire_euros: 1852.00
+     cotisation_forfaitaire_annee: 2025
+     points_par_trimestre_valide: 6.75
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     points_ajustement_par_forfait: 18
+     points_ajustement_maximum: 9
+     valeur_point_euros: 11.82
+@@ -1328,6 +1356,7 @@ periodes:
+     cotisation_forfaitaire_euros: 1917.00
+     cotisation_forfaitaire_annee: 2026
+     points_par_trimestre_valide: 6.75
++    points_au_prorata_des_trimestres_cotises: asv_medecins_points
+     points_ajustement_par_forfait: 18
+     points_ajustement_maximum: 9
+     valeur_point_euros: 11.82
+diff --git a/data/reference/regles/asv_medecins_points.yaml b/data/reference/regles/asv_medecins_points.yaml
+index 5031383..9101d3e 100644
+--- a/data/reference/regles/asv_medecins_points.yaml
++++ b/data/reference/regles/asv_medecins_points.yaml
+@@ -485,11 +485,12 @@ approximations:
+     ligne, sans période déclarée, compte ses années civiles : l'année d'un changement de
+     métier y va entière au métier qui en occupe le plus de mois. Le texte ne dit pas ce
+     que deviennent les cotisations du médecin à qui rien n'est attribué : le modèle ne
+-    les rembourse pas, et le compte notionnel les garde. Le décompte des trimestres par
+-    le modèle n'est confronté ni à l'article 3 (l'affiliation au premier jour du
+-    trimestre civil suivant) ni à l'article 2 (« au prorata du nombre de trimestres
+-    cotisés ») : relevé le 13 novembre 2026, six mois dans une année civile donnent
+-    27 points, trois mois aucun, six mois à cheval sur deux années aucun
++    les rembourse pas, et le compte notionnel les garde. Depuis le 22 novembre 2026, les
++    trimestres cotisés se comptent au trimestre civil (article 3) sur les mois que la
++    ligne couvre : ceux de l'année d'entrée sont les derniers de l'année, ceux de
++    l'année du départ les premiers. Une année entière d'entrée, qui commencerait un
++    1er janvier, en compterait trois et le modèle en compte quatre ; une carrière posée
++    ligne à ligne ne dit pas le mois du début
+   effet: >-
+     non mesuré ; une pension d'avant 1985 est servie à tort après moins de dix ans
+     d'exercice
+@@ -672,7 +673,12 @@ code:
+   moteur: >-
+     Ses données : regimes/asv_conventionnes.yaml, vingt-sept périodes en points, statut
+     medecin_liberal ; la part des caisses va au compte par
+-    ConstructeurCompte._cotisation_ligne.
++    ConstructeurCompte._cotisation_ligne. Les points du forfait se comptent sur les
++    trimestres cotisés, la part de l'année que la ligne couvre, et non sur ceux que
++    le revenu valide à la CNAVPL (`points_au_prorata_des_trimestres_cotises`), au
++    trimestre civil de l'article 3 (`trimestresCotisesAuTrimestreCivil`).
++  interrupteurs:
++    points_au_prorata_des_trimestres_cotises: true
+ historique:
+ - >-
+   2026-10-13 — écrite à l'étape 2 de l'action 145 : l'ASV n'avait que la fiche générique
+@@ -741,6 +747,24 @@ historique:
+   salarié ensuite, parti à 65 ans : rien, au lieu de 27 points × 11,82 € × 1,15 =
+   367,01 € par an ; médecin toute l'année 2000, 367,01 €, inchangé. Aucun témoin ne
+   bouge. Les dix ans d'avant 1985 restent une limite déclarée (approximations).
++- >-
++  2026-11-22 — les points du forfait se comptent sur les trimestres COTISÉS. Le décret
++  n° 72-968, article 2, donne les points « chaque année » et ne les proratise que
++  « lorsque la période de cotisation est inférieure à une année », « au prorata du
++  nombre de trimestres cotisés » ; le modèle les proratisait sur les trimestres que le
++  revenu valide à la CNAVPL. La calculette de cotisations de la CARMF, saisie depuis le
++  cloud le 22 novembre 2026, sert à 5 000 € de revenu « Forfaitaire 1 917 € 27,00
++  points » et « D'ajustement 67 € 0,63 point » ; le modèle rendait 20,25 + 0,63 =
++  20,88 points (trois trimestres validés). Exemple `carmf_cotisations_2026_5000` :
++  27,63 points, 6,75 de plus, 79,79 € de pension par an et par année de ce genre (6,75
++  × 11,82 €). Interrupteur `points_au_prorata_des_trimestres_cotises`, sur les
++  vingt-sept périodes de regimes/asv_conventionnes.yaml. Les trimestres cotisés sont
++  des trimestres civils entiers (article 3, toutes rédactions : affiliation « au premier
++  jour du trimestre civil suivant celui au cours duquel » l'exercice commence,
++  radiation « du dernier jour du trimestre civil au cours duquel » il cesse) : début
++  d'exercice en juillet, un trimestre et non deux ; départ au 1er février, un trimestre
++  et non aucun. Treize cas du témoin des servis bougent, onze de +6,75 points
++  (+77 à +96 € par an), deux de −7,54 ou −0,79 point (début en juillet 1981).
+ effet: >-
+   Les médecins libéraux conventionnés : près du tiers de la pension d'un médecin de
+   secteur 1 ; le modèle en rend les points annuels à moins de 1 % de la calculette de la
+diff --git a/moteur/donnees.json b/moteur/donnees.json
+index e542e6c..5379595 100644
+--- a/moteur/donnees.json
++++ b/moteur/donnees.json
+@@ -205700,6 +205700,7 @@ null
+ "plafond_majoration_regime":null,
+ "points_ajustement_maximum":null,
+ "points_ajustement_par_forfait":null,
++"points_au_prorata_des_trimestres_cotises":true,
+ "points_de":null,
+ "points_maximum":null,
+ "points_minimum_annuels":null,
+@@ -205784,6 +205785,7 @@ null
+ "plafond_majoration_regime":null,
+ "points_ajustement_maximum":null,
+ "points_ajustement_par_forfait":null,
++"points_au_prorata_des_trimestres_cotises":true,
+ "points_de":null,
+ "points_maximum":null,
+ "points_minimum_annuels":null,
+@@ -205869,6 +205871,7 @@ null
+ "plafond_majoration_regime":null,
+ "points_ajustement_maximum":null,
+ "points_ajustement_par_forfait":null,
++"points_au_prorata_des_trimestres_cotises":true,
+ "points_de":null,
+ "points_maximum":null,
+ "points_minimum_annuels":null,
+@@ -205954,6 +205957,7 @@ null
+ "plafond_majoration_regime":null,
+ "points_ajustement_maximum":null,
+ "points_ajustement_par_forfait":null,
++"points_au_prorata_des_trimestres_cotises":true,
+ "points_de":null,
+ "points_maximum":null,
+ "points_minimum_annuels":null,
+@@ -206039,6 +206043,7 @@ null
+ "plafond_majoration_regime":null,
+ "points_ajustement_maximum":null,
+ "points_ajustement_par_forfait":null,
++"points_au_prorata_des_trimestres_cotises":true,
+ "points_de":null,
+ "points_maximum":null,
+ "points_minimum_annuels":null,
+@@ -206124,6 +206129,7 @@ null
+ "plafond_majoration_regime":null,
+ "points_ajustement_maximum":null,
+ "points_ajustement_par_forfait":null,
++"points_au_prorata_des_trimestres_cotises":true,
+ "points_de":null,
+ "points_maximum":null,
+ "points_minimum_annuels":null,
+@@ -206209,6 +206215,7 @@ null
+ "plafond_majoration_regime":null,
+ "points_ajustement_maximum":null,
+ "points_ajustement_par_forfait":null,
++"points_au_prorata_des_trimestres_cotises":true,
+ "points_de":null,
+ "points_maximum":null,
+ "points_minimum_annuels":null,
+@@ -206294,6 +206301,7 @@ null
+ "plafond_majoration_regime":null,
+ "points_ajustement_maximum":null,
+ "points_ajustement_par_forfait":null,
++"points_au_prorata_des_trimestres_cotises":true,
+ "points_de":null,
+ "points_maximum":null,
+ "points_minimum_annuels":null,
+@@ -206379,6 +206387,7 @@ null
+ "plafond_majoration_regime":null,
+ "points_ajustement_maximum":null,
+ "points_ajustement_par_forfait":null,
++"points_au_prorata_des_trimestres_cotises":true,
+ "points_de":null,
+ "points_maximum":null,
+ "points_minimum_annuels":null,
+@@ -206464,6 +206473,7 @@ null
+ "plafond_majoration_regime":null,
+ "points_ajustement_maximum":null,
+ "points_ajustement_par_forfait":null,
++"points_au_prorata_des_trimestres_cotises":true,
+ "points_de":null,
+ "points_maximum":null,
+ "points_minimum_annuels":null,
+@@ -206549,6 +206559,7 @@ null
+ "plafond_majoration_regime":null,
+ "points_ajustement_maximum":null,
+ "points_ajustement_par_forfait":null,
++"points_au_prorata_des_trimestres_cotises":true,
+ "points_de":null,
+ "points_maximum":null,
+ "points_minimum_annuels":null,
+@@ -206634,6 +206645,7 @@ null
+ "plafond_majoration_regime":null,
+ "points_ajustement_maximum":null,
+ "points_ajustement_par_forfait":null,
++"points_au_prorata_des_trimestres_cotises":true,
+ "points_de":null,
+ "points_maximum":null,
+ "points_minimum_annuels":null,
+@@ -206719,6 +206731,7 @@ null
+ "plafond_majoration_regime":null,
+ "points_ajustement_maximum":null,
+ "points_ajustement_par_forfait":null,
++"points_au_prorata_des_trimestres_cotises":true,
+ "points_de":null,
+ "points_maximum":null,
+ "points_minimum_annuels":null,
+@@ -206804,6 +206817,7 @@ null
+ "plafond_majoration_regime":null,
+ "points_ajustement_maximum":9.0,
+ "points_ajustement_par_forfait":18.0,
++"points_au_prorata_des_trimestres_cotises":true,
+ "points_de":null,
+ "points_maximum":null,
+ "points_minimum_annuels":null,
+@@ -206889,6 +206903,7 @@ null
+ "plafond_majoration_regime":null,
+ "points_ajustement_maximum":9.0,
+ "points_ajustement_par_forfait":18.0,
++"points_au_prorata_des_trimestres_cotises":true,
+ "points_de":null,
+ "points_maximum":null,
+ "points_minimum_annuels":null,
+@@ -206974,6 +206989,7 @@ null
+ "plafond_majoration_regime":null,
+ "points_ajustement_maximum":9.0,
+ "points_ajustement_par_forfait":18.0,
++"points_au_prorata_des_trimestres_cotises":true,
+ "points_de":null,
+ "points_maximum":null,
+ "points_minimum_annuels":null,
+@@ -207059,6 +207075,7 @@ null
+ "plafond_majoration_regime":null,
+ "points_ajustement_maximum":9.0,
+ "points_ajustement_par_forfait":18.0,
++"points_au_prorata_des_trimestres_cotises":true,
+ "points_de":null,
+ "points_maximum":null,
+ "points_minimum_annuels":null,
+@@ -207144,6 +207161,7 @@ null
+ "plafond_majoration_regime":null,
+ "points_ajustement_maximum":9.0,
+ "points_ajustement_par_forfait":18.0,
++"points_au_prorata_des_trimestres_cotises":true,
+ "points_de":null,
+ "points_maximum":null,
+ "points_minimum_annuels":null,
+@@ -207230,6 +207248,7 @@ null
+ "plafond_majoration_regime":null,
+ "points_ajustement_maximum":9.0,
+ "points_ajustement_par_forfait":18.0,
++"points_au_prorata_des_trimestres_cotises":true,
+ "points_de":null,
+ "points_maximum":null,
+ "points_minimum_annuels":null,
+@@ -207318,6 +207337,7 @@ null
+ "plafond_majoration_regime":null,
+ "points_ajustement_maximum":9.0,
+ "points_ajustement_par_forfait":18.0,
++"points_au_prorata_des_trimestres_cotises":true,
+ "points_de":null,
+ "points_maximum":null,
+ "points_minimum_annuels":null,
+@@ -207404,6 +207424,7 @@ null
+ "plafond_majoration_regime":null,
+ "points_ajustement_maximum":9.0,
+ "points_ajustement_par_forfait":18.0,
++"points_au_prorata_des_trimestres_cotises":true,
+ "points_de":null,
+ "points_maximum":null,
+ "points_minimum_annuels":null,
+@@ -207490,6 +207511,7 @@ null
+ "plafond_majoration_regime":null,
+ "points_ajustement_maximum":9.0,
+ "points_ajustement_par_forfait":18.0,
++"points_au_prorata_des_trimestres_cotises":true,
+ "points_de":null,
+ "points_maximum":null,
+ "points_minimum_annuels":null,
+@@ -207576,6 +207598,7 @@ null
+ "plafond_majoration_regime":null,
+ "points_ajustement_maximum":9.0,
+ "points_ajustement_par_forfait":18.0,
++"points_au_prorata_des_trimestres_cotises":true,
+ "points_de":null,
+ "points_maximum":null,
+ "points_minimum_annuels":null,
+@@ -207662,6 +207685,7 @@ null
+ "plafond_majoration_regime":null,
+ "points_ajustement_maximum":9.0,
+ "points_ajustement_par_forfait":18.0,
++"points_au_prorata_des_trimestres_cotises":true,
+ "points_de":null,
+ "points_maximum":null,
+ "points_minimum_annuels":null,
+@@ -207748,6 +207772,7 @@ null
+ "plafond_majoration_regime":null,
+ "points_ajustement_maximum":9.0,
+ "points_ajustement_par_forfait":18.0,
++"points_au_prorata_des_trimestres_cotises":true,
+ "points_de":null,
+ "points_maximum":null,
+ "points_minimum_annuels":null,
+@@ -207834,6 +207859,7 @@ null
+ "plafond_majoration_regime":null,
+ "points_ajustement_maximum":9.0,
+ "points_ajustement_par_forfait":18.0,
++"points_au_prorata_des_trimestres_cotises":true,
+ "points_de":null,
+ "points_maximum":null,
+ "points_minimum_annuels":null,
+@@ -207920,6 +207946,7 @@ null
+ "plafond_majoration_regime":null,
+ "points_ajustement_maximum":9.0,
+ "points_ajustement_par_forfait":18.0,
++"points_au_prorata_des_trimestres_cotises":true,
+ "points_de":null,
+ "points_maximum":null,
+ "points_minimum_annuels":null,
+diff --git a/moteur/js/droit/acquerir.js b/moteur/js/droit/acquerir.js
+index f183fca..ffe2988 100644
+--- a/moteur/js/droit/acquerir.js
++++ b/moteur/js/droit/acquerir.js
+@@ -584,6 +584,33 @@ export class Droits {
+   }
+ }
+ 
++/**
++ * Les trimestres civils qu'une ligne COTISE à l'ASV des médecins. L'article 3
++ * du décret n° 72-968, dans toutes ses rédactions depuis 1972 : « Le point de
++ * départ de l'affiliation comportant obligation de cotiser est fixé au premier
++ * jour du trimestre civil suivant celui au cours duquel les conditions
++ * d'exercice [...] se trouvent remplies. [...] La radiation intervient avec
++ * effet du dernier jour du trimestre civil au cours duquel lesdites conditions
++ * cessent d'être remplies. » Une année entière en compte quatre ; l'année du
++ * départ, dont les mois sont les premiers, compte le trimestre où l'exercice
++ * cesse (ceux qu'il entame) ; une autre année partielle, dont les mois sont
++ * les derniers (`trimestresDeLaLigneEntre`), ne compte que les trimestres qui
++ * suivent celui où l'exercice commence.
++ */
++export function trimestresCotisesAuTrimestreCivil(carriere, ligne) {
++  const mois = Math.round(carriere.partRetenueLigne(ligne) * 12);
++  if (mois <= 0) {
++    return 0;
++  }
++  if (mois >= 12) {
++    return 4;
++  }
++  if (ligne.annee === carriere.anneeLiquidation) {
++    return Math.ceil(mois / 3);
++  }
++  return 3 - Math.floor((12 - mois) / 3);
++}
++
+ /**
+  * L'étape : les points et les cotisations de chaque année, puis la durée
+  * qu'un régime plafonne, puis les points attribués sans cotisation.
+@@ -942,8 +969,19 @@ export function acquerir(moteur, coordination, durees, avecPointsGratuits = true
+           // d'avant 2004.
+           const [echelleTrim, fiabiliteEchelleTrim] = moteur.conversionsPoints
+             .echelle(bareme, ligne.annee, anneeLiquidation);
+-          let points = periode.points_par_trimestre_valide
+-            * carriere.trimestresRetenus(ligne);
++          // L'ASV des médecins compte ses points sur les trimestres COTISÉS,
++          // la durée de la période de cotisation, et non sur ceux que le
++          // revenu valide : « lorsque la période de cotisation est inférieure
++          // à une année, les points sont attribués au prorata du nombre de
++          // trimestres cotisés » (décret n° 72-968, article 2). Le médecin
++          // affilié toute l'année à 5 000 € de revenu garde ses vingt-sept
++          // points (calculette de la CARMF, 22 novembre 2026). Ces trimestres
++          // sont des trimestres civils entiers (article 3) :
++          // `trimestresCotisesAuTrimestreCivil`.
++          const trimestresDeLaPeriode = periode.points_au_prorata_des_trimestres_cotises
++            ? trimestresCotisesAuTrimestreCivil(carriere, ligne)
++            : carriere.trimestresRetenus(ligne);
++          let points = periode.points_par_trimestre_valide * trimestresDeLaPeriode;
+           if (periode.trimestres_maximum !== null
+               && periode.trimestres_maximum !== undefined) {
+             // Le plafond se lit sur toute la durée : on note ici les
+diff --git a/scripts/construire_donnees.py b/scripts/construire_donnees.py
+index 7bad638..bd90963 100644
+--- a/scripts/construire_donnees.py
++++ b/scripts/construire_donnees.py
+@@ -921,6 +921,7 @@ def _regimes() -> list[dict]:
+                     **_duree_majoree(p),
+                     **_minimum_borne(p),
+                     **_points_abattus(p),
++                    **_trimestres_cotises(p),
+                     **_points_au_prorata(p),
+                     **_bareme_anticipation(p),
+                     **_non_salaries_2026(p),
+@@ -1077,6 +1078,15 @@ def _points_abattus(p) -> dict:
+     return {"points_abattus_a_l_age": True} if p.points_abattus_a_l_age else {}
+ 
+ 
++def _trimestres_cotises(p) -> dict:
++    """Les points par trimestre comptés sur les trimestres cotisés, et
++    seulement là : les périodes de l'ASV des médecins. Même raison que pour
++    les marins.
++    """
++    return ({"points_au_prorata_des_trimestres_cotises": True}
++            if p.points_au_prorata_des_trimestres_cotises else {})
++
++
+ def _points_au_prorata(p) -> dict:
+     """Les points d'un barème en points comptés au prorata des cotisations, et
+     seulement là : les périodes de la CNAVPL depuis 2004. Même raison que pour
+diff --git a/src/retraite_notionnelle/donnees/regimes.py b/src/retraite_notionnelle/donnees/regimes.py
+index fc33ac3..8cf31bc 100644
+--- a/src/retraite_notionnelle/donnees/regimes.py
++++ b/src/retraite_notionnelle/donnees/regimes.py
+@@ -683,6 +683,11 @@ class PeriodeRegime:
+     #: la même pour tous —, et c'est pourquoi sa conversion ignore l'assiette.
+     #: Le nombre de trimestres, lui, reste celui que le revenu a validés.
+     points_par_trimestre_valide: float | None
++    #: Ces points se comptent-ils sur les trimestres COTISÉS, la durée de la
++    #: période de cotisation, et non sur ceux que le revenu valide ? L'ASV
++    #: des médecins (décret n° 72-968, article 2). Voir
++    #: ``points_au_prorata_des_trimestres_cotises`` dans ``_schema.yaml``.
++    points_au_prorata_des_trimestres_cotises: bool
+     #: Le TAUX DE CALCUL DES POINTS, quand le régime le fixe à part de son taux
+     #: de cotisation : l'Agirc-Arrco calcule les points à 6,20 % et 17 %, et
+     #: appelle 7,87 % et 21,59 %, arrondis de 127 % de ces taux. Diviser la
+@@ -2041,6 +2046,7 @@ INTERRUPTEURS: dict[str, object] = {
+     "abattement_points": "decote_du_regime_de_base",
+     "bareme_anticipation": None,
+     "points_abattus_a_l_age": False,
++    "points_au_prorata_des_trimestres_cotises": False,
+     "surcote_points": "aucune",
+     "bareme_points": None,
+     "meilleures_annees_non_salaries": False,
+@@ -2540,6 +2546,8 @@ class CatalogueRegimes:
+                     None if p.get("points_par_trimestre_valide") is None
+                     else float(p["points_par_trimestre_valide"])
+                 ),
++                points_au_prorata_des_trimestres_cotises=bool(
++                    p.get("points_au_prorata_des_trimestres_cotises", False)),
+                 taux_calcul_points=(
+                     None if p.get("taux_calcul_points") is None
+                     else float(p["taux_calcul_points"])
+diff --git a/tests/js/asv-trimestres-cotises.test.js b/tests/js/asv-trimestres-cotises.test.js
+new file mode 100644
+index 0000000..5819888
+--- /dev/null
++++ b/tests/js/asv-trimestres-cotises.test.js
+@@ -0,0 +1,68 @@
++/**
++ * Les trimestres que cotise une année à l'ASV des médecins, au texte.
++ *
++ * Décret n° 72-968, article 2 : « Lorsque la période de cotisation est
++ * inférieure à une année, les points sont attribués au prorata du nombre de
++ * trimestres cotisés. » Article 3, dans toutes ses rédactions depuis 1972
++ * (LEGIARTI000006765948, LEGIARTI000050865202, LEGIARTI000054168413) :
++ * « Le point de départ de l'affiliation comportant obligation de cotiser est
++ * fixé au premier jour du trimestre civil suivant celui au cours duquel les
++ * conditions d'exercice [...] se trouvent remplies. [...] La suspension de
++ * l'obligation de cotiser ou la radiation intervient avec effet du dernier
++ * jour du trimestre civil au cours duquel lesdites conditions cessent d'être
++ * remplies. » Les trimestres cotisés sont donc des trimestres civils
++ * entiers, jamais une fraction, et le revenu n'y entre pas.
++ *
++ * Les valeurs attendues sont posées à la main depuis ces deux phrases.
++ *
++ *     node --test tests/js/asv-trimestres-cotises.test.js
++ */
++
++import assert from "node:assert/strict";
++import { test } from "node:test";
++
++import { trimestresCotisesAuTrimestreCivil } from "../../moteur/js/droit/acquerir.js";
++
++/** Une carrière réduite à ce que lit le décompte : la part de l'année et l'année du départ. */
++function carriere(anneeLiquidation) {
++  return {
++    anneeLiquidation,
++    partRetenueLigne: (ligne) => ligne.mois / 12,
++  };
++}
++
++test("une année entière cotise quatre trimestres, quel que soit le revenu", () => {
++  // Le médecin affilié toute l'année à 5 000 € ne valide que trois trimestres
++  // à la CNAVPL ; la calculette de la CARMF lui donne 27,00 points.
++  const ligne = { annee: 2026, mois: 12, trimestres_valides: 3 };
++  assert.equal(trimestresCotisesAuTrimestreCivil(carriere(2040), ligne), 4);
++});
++
++test("l'année d'entrée ne cotise que les trimestres qui suivent celui du début", () => {
++  // Début en mai (huit mois, mai à décembre) : affilié au 1er juillet, deux trimestres.
++  assert.equal(trimestresCotisesAuTrimestreCivil(carriere(2040), { annee: 1990, mois: 8 }), 2);
++  // Début en avril (neuf mois) : le trimestre d'avril est celui du début ; affilié au
++  // 1er juillet, deux trimestres, et non trois.
++  assert.equal(trimestresCotisesAuTrimestreCivil(carriere(2040), { annee: 1990, mois: 9 }), 2);
++  // Début en mars (dix mois) : affilié au 1er avril, trois trimestres.
++  assert.equal(trimestresCotisesAuTrimestreCivil(carriere(2040), { annee: 1990, mois: 10 }), 3);
++  // Début en juillet (six mois) : affilié au 1er octobre, un trimestre.
++  assert.equal(trimestresCotisesAuTrimestreCivil(carriere(2040), { annee: 1990, mois: 6 }), 1);
++  // Début en décembre : affilié au 1er janvier suivant, rien cette année-là.
++  assert.equal(trimestresCotisesAuTrimestreCivil(carriere(2040), { annee: 1990, mois: 1 }), 0);
++});
++
++test("l'année du départ cotise jusqu'au bout du trimestre où l'exercice cesse", () => {
++  // Départ au 1er mars : l'exercice cesse en février, la radiation au 31 mars, un trimestre.
++  assert.equal(trimestresCotisesAuTrimestreCivil(carriere(2027), { annee: 2027, mois: 2 }), 1);
++  // Départ au 1er avril : l'exercice cesse en mars, un trimestre.
++  assert.equal(trimestresCotisesAuTrimestreCivil(carriere(2027), { annee: 2027, mois: 3 }), 1);
++  // Départ au 1er mai : l'exercice cesse en avril, la radiation au 30 juin, deux trimestres.
++  assert.equal(trimestresCotisesAuTrimestreCivil(carriere(2027), { annee: 2027, mois: 4 }), 2);
++  // Départ au 1er février : un mois d'exercice, radiation au 31 mars, un trimestre.
++  assert.equal(trimestresCotisesAuTrimestreCivil(carriere(2027), { annee: 2027, mois: 1 }), 1);
++});
++
++test("une année d'après le départ ne cotise rien", () => {
++  assert.equal(trimestresCotisesAuTrimestreCivil(carriere(2027), { annee: 2028, mois: 0 }), 0);
++});
+diff --git a/tests/temoins/droit.json b/tests/temoins/droit.json
+index 5d60cfa..2b02aa6 100644
+--- a/tests/temoins/droit.json
++++ b/tests/temoins/droit.json
+@@ -79,6 +79,12 @@
+   ],
+   "rendu": "ddda627d701f7363"
+  },
++ "01655288271b2c42": {
++  "fonctions": [
++   "releve.construire.droits.points"
++  ],
++  "rendu": "b99c97b4abf66426"
++ },
+  "016749ee96f64da7": {
+   "fonctions": [
+    "calendrier.origine_des_ages"
+@@ -174,6 +180,12 @@
+   ],
+   "rendu": "078cf530b3f51812"
+  },
++ "02516236bb67f9db": {
++  "fonctions": [
++   "simulateur.carriere_releve"
++  ],
++  "rendu": "9f23b7383c97c6b2"
++ },
+  "02524f3455e31554": {
+   "fonctions": [
+    "ouvrir.duree_requise"
+@@ -579,6 +591,12 @@
+   ],
+   "rendu": "b58b2734f46f27b1"
+  },
++ "086608b68e04b6e7": {
++  "fonctions": [
++   "releve.construire.droits.points"
++  ],
++  "rendu": "c6dd98ca0556449e"
++ },
+  "089865630ded0f8f": {
+   "fonctions": [
+    "liquider.salaire_de_reference"
+@@ -598,6 +616,12 @@
+   ],
+   "rendu": "f9759b8e48d1cbe7"
+  },
++ "08d0dc149bf34aa7": {
++  "fonctions": [
++   "simulateur.carriere_releve"
++  ],
++  "rendu": "4c007772190cd2d7"
++ },
+  "08d13b57c88250fe": {
+   "fonctions": [
+    "scenario_actuel.calculer",
+@@ -798,6 +822,12 @@
+   ],
+   "rendu": "e3614c215ff0f7e4"
+  },
++ "0b1d91476c1e03c6": {
++  "fonctions": [
++   "remuneration.fiche_depuis_brut.lignes_de_retraite"
++  ],
++  "rendu": "8fc6db28c2b32e52"
++ },
+  "0b1e600819dc7eec": {
+   "fonctions": [
+    "compte.cotisation_annuelle.par_regime"
+@@ -840,6 +870,12 @@
+   ],
+   "rendu": "725f17a7542f2259"
+  },
++ "0b8952d1b33e3a80": {
++  "fonctions": [
++   "simulateur.carriere_simple"
++  ],
++  "rendu": "090506c4bdff8dc4"
++ },
+  "0bb92ed7cc270aa7": {
+   "fonctions": [
+    "scenario_actuel.calculer",
+@@ -2212,6 +2248,12 @@
+   ],
+   "rendu": "eee983ac9a5cf7d7"
+  },
++ "1d7a1c19babb07b6": {
++  "fonctions": [
++   "scenario_actuel.calculer"
++  ],
++  "rendu": "61aac704dd8c146b"
++ },
+  "1d7dd71d817bb28f": {
+   "fonctions": [
+    "simulateur.carriere_simple"
+@@ -2697,6 +2739,12 @@
+   ],
+   "rendu": "9eb42e8062276c28"
+  },
++ "246e933f55afd442": {
++  "fonctions": [
++   "simulateur.carriere_simple"
++  ],
++  "rendu": "3114fe7435b57bdf"
++ },
+  "24d57863784fa4fa": {
+   "fonctions": [
+    "scenario_actuel.calculer"
+@@ -3269,6 +3317,12 @@
+   ],
+   "rendu": "8380909d313a966c"
+  },
++ "2b9cc02cff93553e": {
++  "fonctions": [
++   "simulateur.carriere_releve"
++  ],
++  "rendu": "f34cdfa6c2e02f15"
++ },
+  "2baf800f1a860dc0": {
+   "fonctions": [
+    "scenario_actuel.calculer"
+@@ -3896,6 +3950,12 @@
+   ],
+   "rendu": "dd90b1d319732858"
+  },
++ "34218e25797353ea": {
++  "fonctions": [
++   "releve.construire.droits.points"
++  ],
++  "rendu": "3b9c874575e4539d"
++ },
+  "3439f8154da7edb2": {
+   "fonctions": [
+    "scenario_actuel.calculer"
+@@ -4393,6 +4453,12 @@
+   ],
+   "rendu": "5cd9b545b63513da"
+  },
++ "3a1c7e05c86341ca": {
++  "fonctions": [
++   "scenario_actuel.calculer"
++  ],
++  "rendu": "1a562237e8f8a0fe"
++ },
+  "3a2a7e97d7387ddf": {
+   "fonctions": [
+    "scenario_actuel.calculer"
+@@ -4882,6 +4948,12 @@
+   ],
+   "rendu": "f9a99839ca68bf5e"
+  },
++ "419ada5fa6536fba": {
++  "fonctions": [
++   "remuneration.fiche_depuis_brut.lignes_de_retraite"
++  ],
++  "rendu": "a4534b4bca74fe6a"
++ },
+  "41abbcfccaede484": {
+   "fonctions": [
+    "scenario_actuel.calculer"
+@@ -5201,7 +5273,7 @@
+   "fonctions": [
+    "scenario_actuel.calculer"
+   ],
+-  "rendu": "36f1540b20b3d708"
++  "rendu": "75fa2595399e516a"
+  },
+  "4561f7666141ab38": {
+   "fonctions": [
+@@ -5332,6 +5404,12 @@
+   ],
+   "rendu": "1bdca0e91af74c42"
+  },
++ "472e93f644bb08e1": {
++  "fonctions": [
++   "scenario_actuel.calculer"
++  ],
++  "rendu": "ab0d4516f58b135e"
++ },
+  "473b341ada35f3d0": {
+   "fonctions": [
+    "scenario_actuel.calculer"
+@@ -5938,6 +6016,12 @@
+   ],
+   "rendu": "b23a6d32feed2852"
+  },
++ "4f4880d3f8d63ad7": {
++  "fonctions": [
++   "simulateur.carriere_releve"
++  ],
++  "rendu": "70f5c32caa1ece49"
++ },
+  "4f6ae608137df68d": {
+   "fonctions": [
+    "simulateur.carriere_simple"
+@@ -6774,12 +6858,24 @@
+   ],
+   "rendu": "fc3d3dd4f67dba06"
+  },
++ "599ede803d40acd0": {
++  "fonctions": [
++   "releve.construire.droits.points"
++  ],
++  "rendu": "e09d15bf3413c085"
++ },
+  "59b39ce5b7bf58b3": {
+   "fonctions": [
+    "calendrier.origine_des_ages"
+   ],
+   "rendu": "0e1682d30b0e84a7"
+  },
++ "59ba6dfb09ea83a7": {
++  "fonctions": [
++   "simulateur.carriere_releve"
++  ],
++  "rendu": "af2d82faa534f38e"
++ },
+  "59c9cdcee9fc61f1": {
+   "fonctions": [
+    "liquider.salaire_de_reference"
+@@ -7383,6 +7479,12 @@
+   ],
+   "rendu": "c4de8f37795d1155"
+  },
++ "609893a98b516e9c": {
++  "fonctions": [
++   "simulateur.carriere_releve"
++  ],
++  "rendu": "de19e84bbb6ca09d"
++ },
+  "60a043d7b21d8e8b": {
+   "fonctions": [
+    "simulateur.carriere_simple"
+@@ -9115,6 +9217,12 @@
+   ],
+   "rendu": "a9b723a7189a107a"
+  },
++ "76b85b01786755f9": {
++  "fonctions": [
++   "simulateur.carriere_releve"
++  ],
++  "rendu": "db271f970ecb85b8"
++ },
+  "76f662a9d6bbaee4": {
+   "fonctions": [
+    "simulateur.carriere_releve"
+@@ -9127,6 +9235,12 @@
+   ],
+   "rendu": "06fa6a9c90415663"
+  },
++ "773047b7a80aaa78": {
++  "fonctions": [
++   "remuneration.fiche_depuis_brut.lignes_de_retraite"
++  ],
++  "rendu": "6bccf1146b145727"
++ },
+  "7741a65a476c8ec6": {
+   "fonctions": [
+    "ouvrir.age_ouverture_droit"
+@@ -9192,7 +9306,7 @@
+   "fonctions": [
+    "scenario_actuel.calculer"
+   ],
+-  "rendu": "9cc82ff99b7585fc"
++  "rendu": "a81d8e66e0a7c116"
+  },
+  "785dfe0c86b772d6": {
+   "fonctions": [
+@@ -10790,6 +10904,12 @@
+   ],
+   "rendu": "4bd13030bd9fd8c7"
+  },
++ "8bc80f678c676414": {
++  "fonctions": [
++   "remuneration.fiche_depuis_brut.lignes_de_retraite"
++  ],
++  "rendu": "49c7a59207d0e4a2"
++ },
+  "8bcae6dbc2b5beca": {
+   "fonctions": [
+    "calendrier.origine_des_ages"
+@@ -11564,6 +11684,12 @@
+   ],
+   "rendu": "f5f1e6028211da50"
+  },
++ "9590b34d4f63bb80": {
++  "fonctions": [
++   "remuneration.fiche_depuis_brut.lignes_de_retraite"
++  ],
++  "rendu": "2aa95f2e2c84166e"
++ },
+  "95b84436b932acec": {
+   "fonctions": [
+    "scenario_actuel.calculer",
+@@ -12352,6 +12478,12 @@
+   ],
+   "rendu": "223b478e1307a22c"
+  },
++ "9f13f4025cbdeb4f": {
++  "fonctions": [
++   "releve.construire.droits.points"
++  ],
++  "rendu": "6beefa05cb464e14"
++ },
+  "9f343b4967cfef8e": {
+   "fonctions": [
+    "ouvrir.age_ouverture_droit"
+@@ -13190,6 +13322,12 @@
+   ],
+   "rendu": "97a82fd8e24cec59"
+  },
++ "a91572f933924f56": {
++  "fonctions": [
++   "releve.construire.droits.points"
++  ],
++  "rendu": "d64683fb408b445a"
++ },
+  "a91fc478a5fed8a0": {
+   "fonctions": [
+    "calendrier.origine_des_ages"
+@@ -14252,7 +14390,7 @@
+   "fonctions": [
+    "scenario_actuel.calculer"
+   ],
+-  "rendu": "8b5b86d9f332b0ca"
++  "rendu": "244c290aaf44ff45"
+  },
+  "b88a4d3ccd425742": {
+   "fonctions": [
+@@ -14996,6 +15134,12 @@
+   ],
+   "rendu": "8aa34705c11789ba"
+  },
++ "c1807ccbfb11879d": {
++  "fonctions": [
++   "releve.construire.droits.points"
++  ],
++  "rendu": "fd46a7ece3c4b6f7"
++ },
+  "c182d6f5a9428939": {
+   "fonctions": [
+    "simulateur.carriere_releve"
+@@ -16362,6 +16506,12 @@
+   ],
+   "rendu": "14ed3c435aee94ad"
+  },
++ "d31d4dccd320130a": {
++  "fonctions": [
++   "releve.construire.droits.points"
++  ],
++  "rendu": "7698187a3495b459"
++ },
+  "d36e0335cccd4bf2": {
+   "fonctions": [
+    "ouvrir.age_ouverture_droit"
+@@ -17556,7 +17706,7 @@
+   "fonctions": [
+    "scenario_actuel.calculer"
+   ],
+-  "rendu": "f94f94d9f9f73a60"
++  "rendu": "be434e788bca6fc1"
+  },
+  "e230e689ca7e70cc": {
+   "fonctions": [
+@@ -18337,6 +18487,12 @@
+   ],
+   "rendu": "1e7d2844f2efe20b"
+  },
++ "ec127940ecf064da": {
++  "fonctions": [
++   "scenario_actuel.calculer"
++  ],
++  "rendu": "2f9f4e0658d9c885"
++ },
+  "ec20365675491f38": {
+   "fonctions": [
+    "scenario_actuel.calculer",
+@@ -19100,6 +19256,12 @@
+   ],
+   "rendu": "aaba954548c57a2e"
+  },
++ "f59852c36281bb1a": {
++  "fonctions": [
++   "simulateur.carriere_releve"
++  ],
++  "rendu": "0cd2d5660e61c447"
++ },
+  "f5a735260bb00e59": {
+   "fonctions": [
+    "reversion.reversion"
+diff --git a/tests/temoins/exemples_officiels.yaml b/tests/temoins/exemples_officiels.yaml
+index 7c0eedc..df8d9fa 100644
+--- a/tests/temoins/exemples_officiels.yaml
++++ b/tests/temoins/exemples_officiels.yaml
+@@ -1451,6 +1451,93 @@ exemples:
+     carriere: {naissance: "1970-01", sexe: H, affiliation: profession_liberale, liquidation: "2037-01", age_debut: 25}
+     attendu: {cotisations_de_la_fiche_de_paie: {annee: 2022, revenu: 27000, cnavpl: 2727, cipav_complementaire: 3055}}
+ 
++  # ---- CARMF et CNBF : les calculettes de cotisations de 2026, saisies par Claude ----
++  # Le 22 novembre 2026, depuis le cloud, à rythme humain, cas fictifs. La
++  # CARMF calcule 2026 sur le revenu de 2024 : la saisie donne le même revenu
++  # aux deux années. Sa base est publiée avant la participation de
++  # l'assurance maladie (secteur 1), son ASV en part du médecin ; ses points
++  # de tranche 2 sont arrondis au dixième et ceux de sa complémentaire au
++  # vingt-cinquième de point, ce que les exemples évitent, comme les
++  # cotisations quand les deux tranches de la base, arrondies chacune, font un
++  # euro de plus que leur somme (5 095 € à 48 060 €, 7 342 € à 168 210 €). La CNBF publie la
++  # cotisation forfaitaire de croisière dès la sixième année d'exercice, et
++  # ses points de classe 1 au point.
++  - id: carmf_cotisations_2026_5000
++    source: {editeur: "CARMF", reference: "carmf.fr, « Simulation de calcul des cotisations CARMF 2026 », mode libéral, secteur 1, saisie « 5000 ; 5000 »", verifie_le: "2026-11-22", simulateur: carmf_simulateur_cotisations, saisie: "libéral ; secteur 1 ; 5000 ; 5000"}
++    enonce: >-
++      Revenu de 5 000 € : « Forfaitaire 1 917 € 27,00 points », « D'ajustement
++      67 € 0,63 point ». Le médecin affilié toute l'année cotise le forfait
++      entier, et ses vingt-sept points avec lui : le décret n° 72-968, article
++      2, ne proratise que « lorsque la période de cotisation est inférieure à
++      une année », au « nombre de trimestres cotisés ». L'ajustement : 18 × 66,67
++      / 1 917 = 0,626, que l'article 3 du décret n° 2011-1644 arrondit à 0,63.
++    carriere: {naissance: "1970-01", sexe: H, affiliation: medecin_liberal, liquidation: "2037-01", releve: {2026: 5000}, trimestres_valides: 100}
++    attendu: {points_de_l_annee: {annee: 2026, asv_conventionnes: 27.63}}
++
++  - id: carmf_cotisations_2026_30000
++    source: {editeur: "CARMF", reference: "carmf.fr, « Simulation de calcul des cotisations CARMF 2026 », mode libéral, secteur 1, saisie « 30000 ; 30000 »", verifie_le: "2026-11-22", simulateur: carmf_simulateur_cotisations, saisie: "libéral ; secteur 1 ; 30000 ; 30000"}
++    enonce: >-
++      Revenu de 30 000 € : « Tranche 1 2 619 € 347,70 points », « Tranche 2
++      561 € », « Complémentaire 3 540 € », « Forfaitaire 1 917 € 27,00
++      points », « D'ajustement 400 € 3,76 points ».
++    carriere: {naissance: "1970-01", sexe: H, affiliation: medecin_liberal, liquidation: "2037-01", releve: {2026: 30000}, trimestres_valides: 100}
++    attendu: {cotisations_de_la_fiche_de_paie: {annee: 2026, revenu: 30000, cnavpl: 3180, carmf_complementaire: 3540, asv_conventionnes: 2317}, points_de_l_annee: {annee: 2026, asv_conventionnes: 30.76}}
++
++  - id: carmf_cotisations_2026_48060
++    source: {editeur: "CARMF", reference: "carmf.fr, « Simulation de calcul des cotisations CARMF 2026 », mode libéral, secteur 1, saisie « 48060 ; 48060 »", verifie_le: "2026-11-22", simulateur: carmf_simulateur_cotisations, saisie: "libéral ; secteur 1 ; 48060 ; 48060"}
++    enonce: >-
++      Revenu d'un plafond, 48 060 € : « Tranche 1 4 196 € 557,00 points »,
++      « Tranche 2 899 € 5,00 points », « Complémentaire 5 671 € »,
++      « Forfaitaire 1 917 € 27,00 points », « D'ajustement 641 € 6,02 points ».
++    carriere: {naissance: "1970-01", sexe: H, affiliation: medecin_liberal, liquidation: "2037-01", releve: {2026: 48060}, trimestres_valides: 100}
++    attendu: {points_de_l_annee: {annee: 2026, cnavpl: [557, 5.0], asv_conventionnes: 33.02}}
++
++  - id: carmf_cotisations_2026_80000
++    source: {editeur: "CARMF", reference: "carmf.fr, « Simulation de calcul des cotisations CARMF 2026 », mode libéral, secteur 1, saisie « 80000 ; 80000 »", verifie_le: "2026-11-22", simulateur: carmf_simulateur_cotisations, saisie: "libéral ; secteur 1 ; 80000 ; 80000"}
++    enonce: >-
++      Revenu de 80 000 € : « Tranche 1 4 196 € », « Tranche 2 1 496 € »,
++      « Complémentaire 9 440 € 5,48 points », « Forfaitaire 1 917 € 27,00
++      points », « D'ajustement 1 067 € 9,00 points », le plafond de neuf points.
++    carriere: {naissance: "1970-01", sexe: H, affiliation: medecin_liberal, liquidation: "2037-01", releve: {2026: 80000}, trimestres_valides: 100}
++    attendu: {cotisations_de_la_fiche_de_paie: {annee: 2026, revenu: 80000, cnavpl: 5692, carmf_complementaire: 9440, asv_conventionnes: 2984}, points_de_l_annee: {annee: 2026, carmf_complementaire: 5.48, asv_conventionnes: 36.0}}
++
++  - id: carmf_cotisations_2026_168210
++    source: {editeur: "CARMF", reference: "carmf.fr, « Simulation de calcul des cotisations CARMF 2026 », mode libéral, secteur 1, saisie « 168210 ; 168210 »", verifie_le: "2026-11-22", simulateur: carmf_simulateur_cotisations, saisie: "libéral ; secteur 1 ; 168210 ; 168210"}
++    enonce: >-
++      Revenu de 3,5 plafonds, 168 210 € : « Tranche 1 4 196 € 557,00 points »,
++      « Tranche 2 3 146 € 17,50 points », « Complémentaire 19 849 € 11,52
++      points », le plafond de la complémentaire, « D'ajustement 2 243 € 9,00
++      points ».
++    carriere: {naissance: "1970-01", sexe: H, affiliation: medecin_liberal, liquidation: "2037-01", releve: {2026: 168210}, trimestres_valides: 100}
++    attendu: {points_de_l_annee: {annee: 2026, cnavpl: [557, 17.5], carmf_complementaire: 11.52, asv_conventionnes: 36.0}}
++
++  - id: cnbf_cotisations_2026_10_ans_50000
++    source: {editeur: "CNBF", reference: "cnbf.fr, « Simulation des cotisations », avocat libéral, saisie « 10 ; 50000 »", verifie_le: "2026-11-22", simulateur: cnbf_simulateur_cotisations, saisie: "libéral ; 10 ; 50000"}
++    enonce: >-
++      Ancienneté de dix ans, revenu de 50 000 € : « Base forfaitaire 1 988 € »,
++      « Base proportionnelle 1 600 € », « Complémentaire classe 1 3 755 €,
++      300 points ».
++    carriere: {naissance: "1970-01", sexe: H, affiliation: avocat, liquidation: "2037-01", releve: {2026: 50000}, trimestres_valides: 100}
++    attendu: {cotisations_de_la_fiche_de_paie: {annee: 2026, revenu: 50000, cnbf: 3588, cnbf_complementaire: 3755}, points_de_l_annee: {annee: 2026, arrondi: point, cnbf_complementaire: 300}}
++
++  - id: cnbf_cotisations_2026_20_ans_120000
++    source: {editeur: "CNBF", reference: "cnbf.fr, « Simulation des cotisations », avocat libéral, saisie « 20 ; 120000 »", verifie_le: "2026-11-22", simulateur: cnbf_simulateur_cotisations, saisie: "libéral ; 20 ; 120000"}
++    enonce: >-
++      Ancienneté de vingt ans, revenu de 120 000 € : « Base forfaitaire 1 988
++      € », « Base proportionnelle 3 840 € », « Complémentaire classe 1 11 665
++      €, 931 points ».
++    carriere: {naissance: "1970-01", sexe: H, affiliation: avocat, liquidation: "2037-01", releve: {2026: 120000}, trimestres_valides: 100}
++    attendu: {cotisations_de_la_fiche_de_paie: {annee: 2026, revenu: 120000, cnbf: 5828, cnbf_complementaire: 11665}, points_de_l_annee: {annee: 2026, arrondi: point, cnbf_complementaire: 931}}
++
++  - id: cnbf_cotisations_2026_30_ans_250000
++    source: {editeur: "CNBF", reference: "cnbf.fr, « Simulation des cotisations », avocat libéral, saisie « 30 ; 250000 »", verifie_le: "2026-11-22", simulateur: cnbf_simulateur_cotisations, saisie: "libéral ; 30 ; 250000"}
++    enonce: >-
++      Ancienneté de trente ans, revenu de 250 000 € : « Base forfaitaire 1 988
++      € », « Base proportionnelle 8 000 € », « Complémentaire classe 1 25 249
++      €, 2 016 points ».
++    carriere: {naissance: "1970-01", sexe: H, affiliation: avocat, liquidation: "2037-01", releve: {2026: 250000}, trimestres_valides: 100}
++    attendu: {cotisations_de_la_fiche_de_paie: {annee: 2026, revenu: 250000, cnbf: 9988, cnbf_complementaire: 25249}, points_de_l_annee: {annee: 2026, arrondi: point, cnbf_complementaire: 2016}}
++
+   # ---- Cour des comptes ----------------------------------------------------
+   # La Cour n'applique pas la règle, elle la contrôle ; mais le tableau n° 20
+   # de son rapport « Les retraites des fonctionnaires de l'État »
+diff --git a/tests/temoins/servis.json b/tests/temoins/servis.json
+index 965b234..72ec6f8 100644
+--- a/tests/temoins/servis.json
++++ b/tests/temoins/servis.json
+@@ -1159,12 +1159,12 @@
+     ],
+     "liquidation_ouverte": true,
+     "motif_ouverture": "age_legal",
+-    "pension_annuelle": 43707.29708126212,
++    "pension_annuelle": 43790.507849699614,
+     "pension_hors_repartition": 0.0,
+     "pensions_par_regime": [
+      {
+-      "detail": "1,224.61 points × valeur de service 12.02685 € × coefficient de majoration 1.0250",
+-      "montant": 15096.400412314362,
++      "detail": "1,231.36 points × valeur de service 12.02685 € × coefficient de majoration 1.0250",
++      "montant": 15179.611180751861,
+       "regime": "asv_conventionnes",
+       "type_calcul": "points"
+      },
+@@ -2191,7 +2191,7 @@
+     "departs": [],
+     "liquidation_ouverte": true,
+     "motif_ouverture": "age_legal",
+-    "pension_annuelle": 33817.51227690238,
++    "pension_annuelle": 33895.00227690237,
+     "pension_hors_repartition": 0.0,
+     "pensions_par_regime": [
+      {
+@@ -2213,8 +2213,8 @@
+       "type_calcul": "points"
+      },
+      {
+-      "detail": "1,158.44 points × valeur de service 11.48 €",
+-      "montant": 13298.863494808353,
++      "detail": "1,165.19 points × valeur de service 11.48 €",
++      "montant": 13376.353494808352,
+       "regime": "asv_conventionnes",
+       "type_calcul": "points"
+      },
+@@ -4285,7 +4285,7 @@
+     "departs": [],
+     "liquidation_ouverte": true,
+     "motif_ouverture": "age_legal",
+-    "pension_annuelle": 33683.816400062504,
++    "pension_annuelle": 33761.306400062495,
+     "pension_hors_repartition": 0.0,
+     "pensions_par_regime": [
+      {
+@@ -4301,8 +4301,8 @@
+       "type_calcul": "points"
+      },
+      {
+-      "detail": "1,158.44 points × valeur de service 11.48 €",
+-      "montant": 13298.863494808353,
++      "detail": "1,165.19 points × valeur de service 11.48 €",
++      "montant": 13376.353494808352,
+       "regime": "asv_conventionnes",
+       "type_calcul": "points"
+      },
+@@ -4969,12 +4969,12 @@
+     "departs": [],
+     "liquidation_ouverte": true,
+     "motif_ouverture": "age_legal",
+-    "pension_annuelle": 56603.29127545179,
++    "pension_annuelle": 56699.23273795179,
+     "pension_hors_repartition": 0.0,
+     "pensions_par_regime": [
+      {
+-      "detail": "1,348.41 points × valeur de service 11.82 € × coefficient de majoration 1.2025",
+-      "montant": 19165.686745883522,
++      "detail": "1,355.16 points × valeur de service 11.82 € × coefficient de majoration 1.2025",
++      "montant": 19261.62820838352,
+       "regime": "asv_conventionnes",
+       "type_calcul": "points"
+      },
+@@ -9507,12 +9507,12 @@
+     "departs": [],
+     "liquidation_ouverte": true,
+     "motif_ouverture": "age_legal",
+-    "pension_annuelle": 32886.854172987965,
++    "pension_annuelle": 32964.34417298796,
+     "pension_hors_repartition": 0.0,
+     "pensions_par_regime": [
+      {
+-      "detail": "1,158.44 points × valeur de service 11.48 €",
+-      "montant": 13298.863494808353,
++      "detail": "1,165.19 points × valeur de service 11.48 €",
++      "montant": 13376.353494808352,
+       "regime": "asv_conventionnes",
+       "type_calcul": "points"
+      },
+@@ -11418,12 +11418,12 @@
+     ],
+     "liquidation_ouverte": true,
+     "motif_ouverture": "age_legal",
+-    "pension_annuelle": 57188.74423505629,
++    "pension_annuelle": 57177.515530556295,
+     "pension_hors_repartition": 0.0,
+     "pensions_par_regime": [
+      {
+-      "detail": "1,356.66 points × valeur de service 11.82 € × coefficient de majoration 1.2025",
+-      "montant": 19282.948533383522,
++      "detail": "1,355.87 points × valeur de service 11.82 € × coefficient de majoration 1.2025",
++      "montant": 19271.719828883524,
+       "regime": "asv_conventionnes",
+       "type_calcul": "points"
+      },
+@@ -11536,12 +11536,12 @@
+     "departs": [],
+     "liquidation_ouverte": true,
+     "motif_ouverture": "age_legal",
+-    "pension_annuelle": 64073.952760265325,
++    "pension_annuelle": 63956.065576565336,
+     "pension_hors_repartition": 0.0,
+     "pensions_par_regime": [
+      {
+-      "detail": "1,391.91 points × valeur de service 12.02685 € × coefficient de majoration 1.3000",
+-      "montant": 21762.373787971876,
++      "detail": "1,384.37 points × valeur de service 12.02685 € × coefficient de majoration 1.3000",
++      "montant": 21644.486604271875,
+       "regime": "asv_conventionnes",
+       "type_calcul": "points"
+      },
+@@ -12921,12 +12921,12 @@
+     "departs": [],
+     "liquidation_ouverte": true,
+     "motif_ouverture": "age_legal",
+-    "pension_annuelle": 46379.67804708878,
++    "pension_annuelle": 46471.28904708879,
+     "pension_hors_repartition": 0.0,
+     "pensions_par_regime": [
+      {
+-      "detail": "1,236.67 points × valeur de service 11.31 € × coefficient de majoration 1.2000",
+-      "montant": 16784.07971640285,
++      "detail": "1,243.42 points × valeur de service 11.31 € × coefficient de majoration 1.2000",
++      "montant": 16875.69071640285,
+       "regime": "asv_conventionnes",
+       "type_calcul": "points"
+      },
+@@ -18659,12 +18659,12 @@
+     ],
+     "liquidation_ouverte": true,
+     "motif_ouverture": "age_legal",
+-    "pension_annuelle": 44577.19459269242,
++    "pension_annuelle": 44661.42012659868,
+     "pension_hors_repartition": 0.0,
+     "pensions_par_regime": [
+      {
+-      "detail": "1,233.61 points × valeur de service 12.02685 € × coefficient de majoration 1.0375",
+-      "montant": 15392.80356824198,
++      "detail": "1,240.36 points × valeur de service 12.02685 € × coefficient de majoration 1.0375",
++      "montant": 15477.029102148228,
+       "regime": "asv_conventionnes",
+       "type_calcul": "points"
+      },
+@@ -20471,12 +20471,12 @@
+     ],
+     "liquidation_ouverte": true,
+     "motif_ouverture": "age_legal",
+-    "pension_annuelle": 45208.52675523555,
++    "pension_annuelle": 45293.76705461056,
+     "pension_hors_repartition": 0.0,
+     "pensions_par_regime": [
+      {
+-      "detail": "1,240.40 points × valeur de service 12.02685 € × coefficient de majoration 1.0500",
+-      "montant": 15664.00445999459,
++      "detail": "1,247.15 points × valeur de service 12.02685 € × coefficient de majoration 1.0500",
++      "montant": 15749.244759369592,
+       "regime": "asv_conventionnes",
+       "type_calcul": "points"
+      },
+@@ -21932,12 +21932,12 @@
+     "departs": [],
+     "liquidation_ouverte": false,
+     "motif_ouverture": "non_ouverte",
+-    "pension_annuelle": 41905.61740665421,
++    "pension_annuelle": 41986.39971915421,
+     "pension_hors_repartition": 0.0,
+     "pensions_par_regime": [
+      {
+-      "detail": "1,215.61 points × valeur de service 11.82 € × coefficient de majoration 1.0125",
+-      "montant": 14548.111349028744,
++      "detail": "1,222.36 points × valeur de service 11.82 € × coefficient de majoration 1.0125",
++      "montant": 14628.893661528744,
+       "regime": "asv_conventionnes",
+       "type_calcul": "points"
+      },
+@@ -22427,12 +22427,12 @@
+     "departs": [],
+     "liquidation_ouverte": true,
+     "motif_ouverture": "age_legal",
+-    "pension_annuelle": 42011.19005430646,
++    "pension_annuelle": 42094.212523056456,
+     "pension_hors_repartition": 0.0,
+     "pensions_par_regime": [
+      {
+-      "detail": "1,215.59 points × valeur de service 11.31 € × coefficient de majoration 1.0875",
+-      "montant": 14951.295780289176,
++      "detail": "1,222.34 points × valeur de service 11.31 € × coefficient de majoration 1.0875",
++      "montant": 15034.318249039175,
+       "regime": "asv_conventionnes",
+       "type_calcul": "points"
+      },
+@@ -24708,12 +24708,12 @@
+     "departs": [],
+     "liquidation_ouverte": true,
+     "motif_ouverture": "age_legal",
+-    "pension_annuelle": 45200.617396867376,
++    "pension_annuelle": 45288.41127186738,
+     "pension_hors_repartition": 0.0,
+     "pensions_par_regime": [
+      {
+-      "detail": "1,244.59 points × valeur de service 11.31 € × coefficient de majoration 1.1500",
+-      "montant": 16187.801634818134,
++      "detail": "1,251.34 points × valeur de service 11.31 € × coefficient de majoration 1.1500",
++      "montant": 16275.595509818135,
+       "regime": "asv_conventionnes",
+       "type_calcul": "points"
+      },
+diff --git a/tests/temoins/simulations.json b/tests/temoins/simulations.json
+index 7bdd653..e8f05e2 100644
+--- a/tests/temoins/simulations.json
++++ b/tests/temoins/simulations.json
+@@ -25979,10 +25979,10 @@
+    },
+    "aujourd_hui": {
+     "actuel": {
+-     "coefficient_majoration": 1.11385972424334,
++     "coefficient_majoration": 1.1140471495008009,
+      "fiabilite": "moyenne",
+      "majoration_enfants": 0.0,
+-     "mensuel_decembre_2019": 1895.8081563584865,
++     "mensuel_decembre_2019": 1901.4454050209863,
+      "minimum_vieillesse": 0.0,
+      "par_regime": [
+       {
+@@ -26006,8 +26006,8 @@
+        "relevement_des_exploitants": 0.0
+       },
+       {
+-       "au_depart": 8951.688752015782,
+-       "aujourd_hui": 10561.776800641592,
++       "au_depart": 9018.59812701578,
++       "aujourd_hui": 10640.720774700261,
+        "coefficient": 1.1798641678938226,
+        "fiabilite": "moyenne",
+        "majoration_exceptionnelle": 0.0,
+@@ -26046,14 +26046,14 @@
+        "relevement_des_exploitants": 0.0
+       }
+      ],
+-     "pension_annuelle": 26171.436565980806,
++     "pension_annuelle": 26250.380540039474,
+      "pension_hors_repartition": 0.0
+     },
+     "annee": 2026,
+     "coefficients_notionnels": {
+      "notionnel_liberal": 0.8198547439683213,
+-     "notionnel_prospectif": 0.9067134387260174,
+-     "notionnel_prospectif_employeur": 0.9067134387260174,
++     "notionnel_prospectif": 0.9068660082067139,
++     "notionnel_prospectif_employeur": 0.9068660082067139,
+      "notionnel_retroactif": 0.8198547439683213,
+      "notionnel_retroactif_employeur": 0.8198547439683213
+     },
+@@ -26061,8 +26061,8 @@
+     "garantie_vieillesse": 4001.828764190471,
+     "notionnels": {
+      "notionnel_liberal": 14898.171235809528,
+-     "notionnel_prospectif": 26171.436565980806,
+-     "notionnel_prospectif_employeur": 26171.436565980806,
++     "notionnel_prospectif": 26250.380540039474,
++     "notionnel_prospectif_employeur": 26250.380540039474,
+      "notionnel_retroactif": 8096.053831864028,
+      "notionnel_retroactif_employeur": 10896.342471619058
+     },
+@@ -26197,7 +26197,7 @@
+           "statut": "libre"
+          },
+          {
+-          "montant": 751.9418551693257,
++          "montant": 757.5622426693257,
+           "motif": "non_lue",
+           "plafond": null,
+           "reduction": 0.0,
+@@ -26233,7 +26233,7 @@
+           "statut": "libre"
+          }
+         ],
+-        "pensions": 1885.687379993227,
++        "pensions": 1891.3077674932272,
+         "plafond": 3269.0,
+         "reduction": 1040.370270528536,
+         "regle": "statuts_des_sections",
+@@ -26256,7 +26256,7 @@
+           "statut": "libre"
+          },
+          {
+-          "montant": 751.9418551693257,
++          "montant": 757.5622426693257,
+           "motif": "non_lue",
+           "plafond": null,
+           "reduction": 0.0,
+@@ -26292,7 +26292,7 @@
+           "statut": "libre"
+          }
+         ],
+-        "pensions": 1885.8621818985323,
++        "pensions": 1891.4825693985324,
+         "plafond": 3311.0,
+         "reduction": 1040.370270528536,
+         "regle": "statuts_des_sections",
+@@ -26330,8 +26330,8 @@
+        "regime": "arrco_tranche_2"
+       },
+       {
+-       "detail": "903.07 points × valeur de service 13 € × coefficient d'anticipation 0.7625",
+-       "montant": 8951.688752015782,
++       "detail": "909.82 points × valeur de service 13 € × coefficient d'anticipation 0.7625",
++       "montant": 9018.59812701578,
+        "regime": "asv_conventionnes"
+       },
+       {
+@@ -26350,12 +26350,12 @@
+        "regime": "regime_general"
+       }
+      ],
+-     "pension_annuelle": 23496.16921803993,
+-     "pension_annuelle_euros_constants": 28864.066030336027,
++     "pension_annuelle": 23563.07859303993,
++     "pension_annuelle_euros_constants": 28946.261412916338,
+      "pension_hors_repartition": 0.0,
+-     "pension_mensuelle": 1958.0141015033275,
+-     "taux_remplacement": 0.5975013421039926,
+-     "total_contributif": 23496.16921803993
++     "pension_mensuelle": 1963.5898827533274,
++     "taux_remplacement": 0.5992028297376084,
++     "total_contributif": 23563.07859303993
+     },
+     "notionnel_liberal": {
+      "annees_part_employeur": {},
+@@ -26422,12 +26422,12 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.27512192808725555,
+-     "variation_vs_actuel": -0.539545924502088
++     "variation_vs_actuel": -0.5408534231927247
+     },
+     "notionnel_prospectif": {
+      "annees_part_employeur": {},
+-     "capital_droits_acquis": 596092.4936284206,
+-     "capital_notionnel": 596092.4936284206,
++     "capital_droits_acquis": 597789.9693241713,
++     "capital_notionnel": 597789.9693241713,
+      "capital_par_regime": {
+       "asv_conventionnes": 163.12429096162725,
+       "carmf_complementaire": 314.5923540228703,
+@@ -26439,23 +26439,23 @@
+      "droits_acquis": null,
+      "fiabilite": "estimee",
+      "garantie_vieillesse": null,
+-     "pension_annuelle": 23496.16921803993,
+-     "pension_annuelle_euros_constants": 28864.066030336027,
+-     "pension_mensuelle": 1958.0141015033275,
+-     "pension_totale": 23496.16921803993,
+-     "pension_totale_euros_constants": 28864.066030336027,
+-     "pension_totale_mensuelle": 1958.0141015033275,
++     "pension_annuelle": 23563.07859303993,
++     "pension_annuelle_euros_constants": 28946.261412916338,
++     "pension_mensuelle": 1963.5898827533274,
++     "pension_totale": 23563.07859303993,
++     "pension_totale_euros_constants": 28946.261412916338,
++     "pension_totale_mensuelle": 1963.5898827533274,
+      "rendement_cumule": 1.0,
+      "rente_capitalisation": 0.0,
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+-     "taux_remplacement": 0.5975013421039926,
++     "taux_remplacement": 0.5992028297376084,
+      "variation_vs_actuel": 0.0
+     },
+     "notionnel_prospectif_employeur": {
+      "annees_part_employeur": {},
+-     "capital_droits_acquis": 596092.4936284206,
+-     "capital_notionnel": 596092.4936284206,
++     "capital_droits_acquis": 597789.9693241713,
++     "capital_notionnel": 597789.9693241713,
+      "capital_par_regime": {
+       "asv_conventionnes": 489.3733622582441,
+       "carmf_complementaire": 314.5923540228703,
+@@ -26467,17 +26467,17 @@
+      "droits_acquis": null,
+      "fiabilite": "estimee",
+      "garantie_vieillesse": null,
+-     "pension_annuelle": 23496.16921803993,
+-     "pension_annuelle_euros_constants": 28864.066030336027,
+-     "pension_mensuelle": 1958.0141015033275,
+-     "pension_totale": 23496.16921803993,
+-     "pension_totale_euros_constants": 28864.066030336027,
+-     "pension_totale_mensuelle": 1958.0141015033275,
++     "pension_annuelle": 23563.07859303993,
++     "pension_annuelle_euros_constants": 28946.261412916338,
++     "pension_mensuelle": 1963.5898827533274,
++     "pension_totale": 23563.07859303993,
++     "pension_totale_euros_constants": 28946.261412916338,
++     "pension_totale_mensuelle": 1963.5898827533274,
+      "rendement_cumule": 1.0,
+      "rente_capitalisation": 0.0,
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+-     "taux_remplacement": 0.5975013421039926,
++     "taux_remplacement": 0.5992028297376084,
+      "variation_vs_actuel": 0.0
+     },
+     "notionnel_retroactif": {
+@@ -26508,7 +26508,7 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.20441739472875442,
+-     "variation_vs_actuel": -0.6578796057445903
++     "variation_vs_actuel": -0.6588510858363786
+     },
+     "notionnel_retroactif_employeur": {
+      "annees_part_employeur": {},
+@@ -26538,7 +26538,7 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.27512192808725555,
+-     "variation_vs_actuel": -0.539545924502088
++     "variation_vs_actuel": -0.5408534231927247
+     }
+    },
+    "unite": {
+@@ -26599,15 +26599,15 @@
+    },
+    "aujourd_hui": {
+     "actuel": {
+-     "coefficient_majoration": 1.1053183378607494,
++     "coefficient_majoration": 1.105490779878702,
+      "fiabilite": "moyenne",
+      "majoration_enfants": 0.0,
+-     "mensuel_decembre_2019": 2064.3783810649934,
++     "mensuel_decembre_2019": 2070.0156297274934,
+      "minimum_vieillesse": 0.0,
+      "par_regime": [
+       {
+-       "au_depart": 10147.532752015783,
+-       "aujourd_hui": 11889.731106428022,
++       "au_depart": 10214.442127015782,
++       "aujourd_hui": 11968.12794403282,
+        "coefficient": 1.1716868914826766,
+        "fiabilite": "moyenne",
+        "majoration_exceptionnelle": 0.0,
+@@ -26636,14 +26636,14 @@
+        "relevement_des_exploitants": 0.0
+       }
+      ],
+-     "pension_annuelle": 28389.891418793377,
++     "pension_annuelle": 28468.288256398173,
+      "pension_hors_repartition": 0.0
+     },
+     "annee": 2026,
+     "coefficients_notionnels": {
+      "notionnel_liberal": 0.8198547439683213,
+-     "notionnel_prospectif": 0.8997605077151514,
+-     "notionnel_prospectif_employeur": 0.8997605077151514,
++     "notionnel_prospectif": 0.8999008804135042,
++     "notionnel_prospectif_employeur": 0.8999008804135042,
+      "notionnel_retroactif": 0.8198547439683213,
+      "notionnel_retroactif_employeur": 0.8198547439683213
+     },
+@@ -26651,8 +26651,8 @@
+     "garantie_vieillesse": 3872.5451016650777,
+     "notionnels": {
+      "notionnel_liberal": 15027.454898334923,
+-     "notionnel_prospectif": 28389.891418793377,
+-     "notionnel_prospectif_employeur": 28389.891418793377,
++     "notionnel_prospectif": 28468.288256398173,
++     "notionnel_prospectif_employeur": 28468.288256398173,
+      "notionnel_retroactif": 8521.819348292287,
+      "notionnel_retroactif_employeur": 11154.909796669845
+     },
+@@ -26778,7 +26778,7 @@
+         "motif": "depassement",
+         "par_regime": [
+          {
+-          "montant": 852.3927511693258,
++          "montant": 858.0131386693257,
+           "motif": "non_lue",
+           "plafond": null,
+           "reduction": 0.0,
+@@ -26805,7 +26805,7 @@
+           "statut": "reduite"
+          }
+         ],
+-        "pensions": 2053.379221697862,
++        "pensions": 2058.9996091978614,
+         "plafond": 3269.0,
+         "reduction": 1200.9864705285358,
+         "regle": "statuts_des_sections",
+@@ -26819,7 +26819,7 @@
+         "motif": "depassement",
+         "par_regime": [
+          {
+-          "montant": 852.3927511693258,
++          "montant": 858.0131386693257,
+           "motif": "non_lue",
+           "plafond": null,
+           "reduction": 0.0,
+@@ -26846,7 +26846,7 @@
+           "statut": "reduite"
+          }
+         ],
+-        "pensions": 2053.379221697862,
++        "pensions": 2058.9996091978614,
+         "plafond": 3311.0,
+         "reduction": 1200.9864705285358,
+         "regle": "statuts_des_sections",
+@@ -26874,8 +26874,8 @@
+      "motif_ouverture": "age_legal",
+      "par_regime": [
+       {
+-       "detail": "1,023.71 points × valeur de service 13 € × coefficient d'anticipation 0.7625",
+-       "montant": 10147.532752015783,
++       "detail": "1,030.46 points × valeur de service 13 € × coefficient d'anticipation 0.7625",
++       "montant": 10214.442127015782,
+        "regime": "asv_conventionnes"
+       },
+       {
+@@ -26889,12 +26889,12 @@
+        "regime": "cnavpl"
+       }
+      ],
+-     "pension_annuelle": 25684.80992882071,
+-     "pension_annuelle_euros_constants": 31552.72005757017,
++     "pension_annuelle": 25751.719303820704,
++     "pension_annuelle_euros_constants": 31634.91544015048,
+      "pension_hors_repartition": 0.0,
+-     "pension_mensuelle": 2140.4008274017256,
+-     "taux_remplacement": 0.6531578940269721,
+-     "total_contributif": 25684.80992882071
++     "pension_mensuelle": 2145.976608651725,
++     "taux_remplacement": 0.6548593816605879,
++     "total_contributif": 25751.719303820704
+     },
+     "notionnel_liberal": {
+      "annees_part_employeur": {},
+@@ -26959,12 +26959,12 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.2816504986781325,
+-     "variation_vs_actuel": -0.5687865043754615
++     "variation_vs_actuel": -0.5699069043434559
+     },
+     "notionnel_prospectif": {
+      "annees_part_employeur": {},
+-     "capital_droits_acquis": 651617.8129619365,
+-     "capital_notionnel": 651617.8129619365,
++     "capital_droits_acquis": 653315.2886576871,
++     "capital_notionnel": 653315.2886576871,
+      "capital_par_regime": {
+       "asv_conventionnes": 163.12429096162725,
+       "carmf_complementaire": 314.5923540228703,
+@@ -26976,23 +26976,23 @@
+      "droits_acquis": null,
+      "fiabilite": "estimee",
+      "garantie_vieillesse": null,
+-     "pension_annuelle": 25684.80992882071,
+-     "pension_annuelle_euros_constants": 31552.72005757017,
+-     "pension_mensuelle": 2140.4008274017256,
+-     "pension_totale": 25684.80992882071,
+-     "pension_totale_euros_constants": 31552.72005757017,
+-     "pension_totale_mensuelle": 2140.4008274017256,
++     "pension_annuelle": 25751.719303820704,
++     "pension_annuelle_euros_constants": 31634.91544015048,
++     "pension_mensuelle": 2145.976608651725,
++     "pension_totale": 25751.719303820704,
++     "pension_totale_euros_constants": 31634.91544015048,
++     "pension_totale_mensuelle": 2145.976608651725,
+      "rendement_cumule": 1.0,
+      "rente_capitalisation": 0.0,
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+-     "taux_remplacement": 0.6531578940269721,
++     "taux_remplacement": 0.6548593816605879,
+      "variation_vs_actuel": 0.0
+     },
+     "notionnel_prospectif_employeur": {
+      "annees_part_employeur": {},
+-     "capital_droits_acquis": 651617.8129619365,
+-     "capital_notionnel": 651617.8129619365,
++     "capital_droits_acquis": 653315.2886576871,
++     "capital_notionnel": 653315.2886576871,
+      "capital_par_regime": {
+       "asv_conventionnes": 489.3733622582441,
+       "carmf_complementaire": 314.5923540228703,
+@@ -27004,17 +27004,17 @@
+      "droits_acquis": null,
+      "fiabilite": "estimee",
+      "garantie_vieillesse": null,
+-     "pension_annuelle": 25684.80992882071,
+-     "pension_annuelle_euros_constants": 31552.72005757017,
+-     "pension_mensuelle": 2140.4008274017256,
+-     "pension_totale": 25684.80992882071,
+-     "pension_totale_euros_constants": 31552.72005757017,
+-     "pension_totale_mensuelle": 2140.4008274017256,
++     "pension_annuelle": 25751.719303820704,
++     "pension_annuelle_euros_constants": 31634.91544015048,
++     "pension_mensuelle": 2145.976608651725,
++     "pension_totale": 25751.719303820704,
++     "pension_totale_euros_constants": 31634.91544015048,
++     "pension_totale_mensuelle": 2145.976608651725,
+      "rendement_cumule": 1.0,
+      "rente_capitalisation": 0.0,
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+-     "taux_remplacement": 0.6531578940269721,
++     "taux_remplacement": 0.6548593816605879,
+      "variation_vs_actuel": 0.0
+     },
+     "notionnel_retroactif": {
+@@ -27043,7 +27043,7 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.21516755517001337,
+-     "variation_vs_actuel": -0.6705734445871552
++     "variation_vs_actuel": -0.671429376755063
+     },
+     "notionnel_retroactif_employeur": {
+      "annees_part_employeur": {},
+@@ -27071,7 +27071,7 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.2816504986781325,
+-     "variation_vs_actuel": -0.5687865043754615
++     "variation_vs_actuel": -0.5699069043434559
+     }
+    },
+    "unite": {
+@@ -30494,8 +30494,8 @@
+      "departs": [
+       {
+        "date_effet": "2039-02-01",
+-       "montant": 64329.354331892566,
+-       "montant_a_l_effet": 64329.354331892566,
++       "montant": 64438.07145404161,
++       "montant_a_l_effet": 64438.07145404161,
+        "motif": "depart",
+        "regimes": [
+         "agirc_arrco",
+@@ -30543,9 +30543,9 @@
+       },
+       {
+        "date_effet": "2039-02-01",
+-       "detail": "892.11 points × valeur de service 14.810336 € × coefficient de majoration 1.0875",
+-       "montant": 14368.53061737289,
+-       "montant_a_l_effet": 14368.53061737289,
++       "detail": "898.86 points × valeur de service 14.810336 € × coefficient de majoration 1.0875",
++       "montant": 14477.24773952193,
++       "montant_a_l_effet": 14477.24773952193,
+        "regime": "asv_conventionnes"
+       },
+       {
+@@ -30570,12 +30570,12 @@
+        "regime": "carmf_complementaire"
+       }
+      ],
+-     "pension_annuelle": 71835.01509939472,
+-     "pension_annuelle_euros_constants": 57330.89936500338,
++     "pension_annuelle": 71943.73222154376,
++     "pension_annuelle_euros_constants": 57417.66555250338,
+      "pension_hors_repartition": 0.0,
+-     "pension_mensuelle": 5986.251258282893,
+-     "taux_remplacement": 0.598614330956426,
+-     "total_contributif": 71835.01509939472
++     "pension_mensuelle": 5995.31101846198,
++     "taux_remplacement": 0.5995202906370736,
++     "total_contributif": 71943.73222154376
+     },
+     "notionnel_liberal": {
+      "annees_part_employeur": {},
+@@ -30644,7 +30644,7 @@
+      "rente_capitalisation_obligatoire": 6381.870156475318,
+      "rente_capitalisation_volontaire": 3190.935078237659,
+      "taux_remplacement": 0.22921009107950943,
+-     "variation_vs_actuel": -0.6144646820762889
++     "variation_vs_actuel": -0.6150472802951638
+     },
+     "notionnel_prospectif": {
+      "annees_part_employeur": {},
+@@ -30677,7 +30677,7 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.3418230133231901,
+-     "variation_vs_actuel": -0.4289762278543381
++     "variation_vs_actuel": -0.42983912527805246
+     },
+     "notionnel_prospectif_employeur": {
+      "annees_part_employeur": {},
+@@ -30710,7 +30710,7 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.3777116270838453,
+-     "variation_vs_actuel": -0.36902341365539504
++     "variation_vs_actuel": -0.36997690823362417
+     },
+     "notionnel_retroactif": {
+      "annees_part_employeur": {},
+@@ -30742,7 +30742,7 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.14786258892655582,
+-     "variation_vs_actuel": -0.7529918993247107
++     "variation_vs_actuel": -0.7533651633884964
+     },
+     "notionnel_retroactif_employeur": {
+      "annees_part_employeur": {},
+@@ -30774,7 +30774,7 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.2520173298888695,
+-     "variation_vs_actuel": -0.5789988363856692
++     "variation_vs_actuel": -0.5796350284974241
+     }
+    },
+    "unite": {
+@@ -278641,8 +278641,8 @@
+      "departs": [
+       {
+        "date_effet": "2039-02-01",
+-       "montant": 38268.300945663694,
+-       "montant_a_l_effet": 38268.300945663694,
++       "montant": 38377.018067812736,
++       "montant_a_l_effet": 38377.018067812736,
+        "motif": "depart",
+        "regimes": [
+         "asv_conventionnes",
+@@ -278665,9 +278665,9 @@
+      "par_regime": [
+       {
+        "date_effet": "2039-02-01",
+-       "detail": "1,297.39 points × valeur de service 14.810336 € × coefficient de majoration 1.0875",
+-       "montant": 20896.025569740203,
+-       "montant_a_l_effet": 20896.025569740203,
++       "detail": "1,304.14 points × valeur de service 14.810336 € × coefficient de majoration 1.0875",
++       "montant": 21004.74269188924,
++       "montant_a_l_effet": 21004.74269188924,
+        "regime": "asv_conventionnes"
+       },
+       {
+@@ -278685,12 +278685,12 @@
+        "regime": "carmf_complementaire"
+       }
+      ],
+-     "pension_annuelle": 50936.114244647055,
+-     "pension_annuelle_euros_constants": 40651.668768547126,
++     "pension_annuelle": 51044.8313667961,
++     "pension_annuelle_euros_constants": 40738.43495604713,
+      "pension_hors_repartition": 0.0,
+-     "pension_mensuelle": 4244.676187053921,
+-     "taux_remplacement": 0.7640279358778268,
+-     "total_contributif": 50936.114244647055
++     "pension_mensuelle": 4253.735947233008,
++     "taux_remplacement": 0.7656586633029923,
++     "total_contributif": 51044.8313667961
+     },
+     "notionnel_liberal": {
+      "annees_part_employeur": {},
+@@ -278756,7 +278756,7 @@
+      "rente_capitalisation_obligatoire": 3747.7140471304165,
+      "rente_capitalisation_volontaire": 1873.8570235652082,
+      "taux_remplacement": 0.2983839870316278,
+-     "variation_vs_actuel": -0.6067725570578915
++     "variation_vs_actuel": -0.6076100670427811
+     },
+     "notionnel_prospectif": {
+      "annees_part_employeur": {},
+@@ -278789,7 +278789,7 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.49073348806032646,
+-     "variation_vs_actuel": -0.357702166352726
++     "variation_vs_actuel": -0.35907015543539966
+     },
+     "notionnel_prospectif_employeur": {
+      "annees_part_employeur": {},
+@@ -278822,7 +278822,7 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.49073348806032646,
+-     "variation_vs_actuel": -0.357702166352726
++     "variation_vs_actuel": -0.35907015543539966
+     },
+     "notionnel_retroactif": {
+      "annees_part_employeur": {},
+@@ -278851,7 +278851,7 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.2593958396385316,
+-     "variation_vs_actuel": -0.6604890640019598
++     "variation_vs_actuel": -0.6612121666337347
+     },
+     "notionnel_retroactif_employeur": {
+      "annees_part_employeur": {},
+@@ -278880,7 +278880,7 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.32126864778342,
+-     "variation_vs_actuel": -0.5795066741711483
++     "variation_vs_actuel": -0.5804022560164187
+     }
+    },
+    "unite": {
+@@ -278937,15 +278937,15 @@
+    },
+    "aujourd_hui": {
+     "actuel": {
+-     "coefficient_majoration": 1.5553345239835785,
++     "coefficient_majoration": 1.5561716405305421,
+      "fiabilite": "moyenne",
+      "majoration_enfants": 0.0,
+-     "mensuel_decembre_2019": 2669.3447588166828,
++     "mensuel_decembre_2019": 2679.60322930751,
+      "minimum_vieillesse": 0.0,
+      "par_regime": [
+       {
+-       "au_depart": 5375.192062009576,
+-       "aujourd_hui": 9701.142373497862,
++       "au_depart": 5454.239004097952,
++       "aujourd_hui": 9843.806231931652,
+        "coefficient": 1.804799207467013,
+        "fiabilite": "moyenne",
+        "majoration_exceptionnelle": 0.0,
+@@ -278974,14 +278974,14 @@
+        "relevement_des_exploitants": 0.0
+       }
+      ],
+-     "pension_annuelle": 36515.07858788791,
++     "pension_annuelle": 36657.7424463217,
+      "pension_hors_repartition": 0.0
+     },
+     "annee": 2026,
+     "coefficients_notionnels": {
+      "notionnel_liberal": 0.6780145346372519,
+-     "notionnel_prospectif": 0.8240205866981448,
+-     "notionnel_prospectif_employeur": 0.8240205866981448,
++     "notionnel_prospectif": 0.8244640933891665,
++     "notionnel_prospectif_employeur": 0.8244640933891665,
+      "notionnel_retroactif": 0.6780145346372519,
+      "notionnel_retroactif_employeur": 0.6780145346372519
+     },
+@@ -278989,8 +278989,8 @@
+     "garantie_vieillesse": 8632.033319119193,
+     "notionnels": {
+      "notionnel_liberal": 12600.0,
+-     "notionnel_prospectif": 36515.07858788791,
+-     "notionnel_prospectif_employeur": 36515.07858788791,
++     "notionnel_prospectif": 36657.7424463217,
++     "notionnel_prospectif_employeur": 36657.7424463217,
+      "notionnel_retroactif": 3573.966182921385,
+      "notionnel_retroactif_employeur": 3967.9666808808074
+     },
+@@ -279105,8 +279105,8 @@
+      "motif_ouverture": "age_legal",
+      "par_regime": [
+       {
+-       "detail": "512.72 points × valeur de service 10.483679 €",
+-       "montant": 5375.192062009576,
++       "detail": "520.26 points × valeur de service 10.483679 €",
++       "montant": 5454.239004097952,
+        "regime": "asv_conventionnes"
+       },
+       {
+@@ -279120,12 +279120,12 @@
+        "regime": "cnavpl"
+       }
+      ],
+-     "pension_annuelle": 23477.31502440014,
+-     "pension_annuelle_euros_constants": 44313.30864463476,
++     "pension_annuelle": 23556.361966488515,
++     "pension_annuelle_euros_constants": 44462.50933212974,
+      "pension_hors_repartition": 0.0,
+-     "pension_mensuelle": 1956.4429187000117,
+-     "taux_remplacement": 1.1540989881915402,
+-     "total_contributif": 23477.31502440014
++     "pension_mensuelle": 1963.030163874043,
++     "taux_remplacement": 1.1579847815963233,
++     "total_contributif": 23556.361966488515
+     },
+     "notionnel_liberal": {
+      "annees_part_employeur": {},
+@@ -279190,12 +279190,12 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.15241857440102285,
+-     "variation_vs_actuel": -0.8679328411509475
++     "variation_vs_actuel": -0.8683760125146822
+     },
+     "notionnel_prospectif": {
+      "annees_part_employeur": {},
+-     "capital_droits_acquis": 499536.63392320334,
+-     "capital_notionnel": 499536.63392320334,
++     "capital_droits_acquis": 501218.54871336184,
++     "capital_notionnel": 501218.54871336184,
+      "capital_par_regime": {
+       "asv_conventionnes": 24.15201800825259,
+       "carmf_complementaire": 194.6775,
+@@ -279207,23 +279207,23 @@
+      "droits_acquis": null,
+      "fiabilite": "estimee",
+      "garantie_vieillesse": null,
+-     "pension_annuelle": 23477.31502440014,
+-     "pension_annuelle_euros_constants": 44313.30864463476,
+-     "pension_mensuelle": 1956.4429187000117,
+-     "pension_totale": 23477.31502440014,
+-     "pension_totale_euros_constants": 44313.30864463476,
+-     "pension_totale_mensuelle": 1956.4429187000117,
++     "pension_annuelle": 23556.361966488515,
++     "pension_annuelle_euros_constants": 44462.50933212974,
++     "pension_mensuelle": 1963.030163874043,
++     "pension_totale": 23556.361966488515,
++     "pension_totale_euros_constants": 44462.50933212974,
++     "pension_totale_mensuelle": 1963.030163874043,
+      "rendement_cumule": 1.0,
+      "rente_capitalisation": 0.0,
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+-     "taux_remplacement": 1.1540989881915402,
++     "taux_remplacement": 1.1579847815963233,
+      "variation_vs_actuel": 0.0
+     },
+     "notionnel_prospectif_employeur": {
+      "annees_part_employeur": {},
+-     "capital_droits_acquis": 499536.63392320334,
+-     "capital_notionnel": 499536.63392320334,
++     "capital_droits_acquis": 501218.54871336184,
++     "capital_notionnel": 501218.54871336184,
+      "capital_par_regime": {
+       "asv_conventionnes": 72.45612648088425,
+       "carmf_complementaire": 194.6775,
+@@ -279235,17 +279235,17 @@
+      "droits_acquis": null,
+      "fiabilite": "estimee",
+      "garantie_vieillesse": null,
+-     "pension_annuelle": 23477.31502440014,
+-     "pension_annuelle_euros_constants": 44313.30864463476,
+-     "pension_mensuelle": 1956.4429187000117,
+-     "pension_totale": 23477.31502440014,
+-     "pension_totale_euros_constants": 44313.30864463476,
+-     "pension_totale_mensuelle": 1956.4429187000117,
++     "pension_annuelle": 23556.361966488515,
++     "pension_annuelle_euros_constants": 44462.50933212974,
++     "pension_mensuelle": 1963.030163874043,
++     "pension_totale": 23556.361966488515,
++     "pension_totale_euros_constants": 44462.50933212974,
++     "pension_totale_mensuelle": 1963.030163874043,
+      "rendement_cumule": 1.0,
+      "rente_capitalisation": 0.0,
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+-     "taux_remplacement": 1.1540989881915402,
++     "taux_remplacement": 1.1579847815963233,
+      "variation_vs_actuel": 0.0
+     },
+     "notionnel_retroactif": {
+@@ -279274,7 +279274,7 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.13728412417954625,
+-     "variation_vs_actuel": -0.8810464911725909
++     "variation_vs_actuel": -0.8814456576965587
+     },
+     "notionnel_retroactif_employeur": {
+      "annees_part_employeur": {},
+@@ -279302,7 +279302,7 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.15241857440102285,
+-     "variation_vs_actuel": -0.8679328411509475
++     "variation_vs_actuel": -0.8683760125146822
+     }
+    },
+    "unite": {
+@@ -279359,15 +279359,15 @@
+    },
+    "aujourd_hui": {
+     "actuel": {
+-     "coefficient_majoration": 1.339051476194481,
++     "coefficient_majoration": 1.3394638234530634,
+      "fiabilite": "moyenne",
+      "majoration_enfants": 0.0,
+-     "mensuel_decembre_2019": 3322.427486646149,
++     "mensuel_decembre_2019": 3333.5469594326714,
+      "minimum_vieillesse": 0.0,
+      "par_regime": [
+       {
+-       "au_depart": 12416.986,
+-       "aujourd_hui": 18293.532389406075,
++       "au_depart": 12521.9485,
++       "aujourd_hui": 18448.17014879656,
+        "coefficient": 1.4732667323137896,
+        "fiabilite": "moyenne",
+        "majoration_exceptionnelle": 0.0,
+@@ -279396,14 +279396,14 @@
+        "relevement_des_exploitants": 0.0
+       }
+      ],
+-     "pension_annuelle": 45607.24958826801,
++     "pension_annuelle": 45761.8873476585,
+      "pension_hors_repartition": 0.0
+     },
+     "annee": 2026,
+     "coefficients_notionnels": {
+      "notionnel_liberal": 0.7275596157881449,
+-     "notionnel_prospectif": 0.8552214845808047,
+-     "notionnel_prospectif_employeur": 0.8552214845808047,
++     "notionnel_prospectif": 0.8554848413231833,
++     "notionnel_prospectif_employeur": 0.8554848413231833,
+      "notionnel_retroactif": 0.7275596157881449,
+      "notionnel_retroactif_employeur": 0.7275596157881449
+     },
+@@ -279411,8 +279411,8 @@
+     "garantie_vieillesse": 6121.476837474166,
+     "notionnels": {
+      "notionnel_liberal": 12778.523162525835,
+-     "notionnel_prospectif": 45607.24958826801,
+-     "notionnel_prospectif_employeur": 45607.24958826801,
++     "notionnel_prospectif": 45761.8873476585,
++     "notionnel_prospectif_employeur": 45761.8873476585,
+      "notionnel_retroactif": 5664.5402417081805,
+      "notionnel_retroactif_employeur": 6657.046325051668
+     },
+@@ -279527,8 +279527,8 @@
+      "motif_ouverture": "age_legal",
+      "par_regime": [
+       {
+-       "detail": "798.52 points × valeur de service 15.55 €",
+-       "montant": 12416.986,
++       "detail": "805.27 points × valeur de service 15.55 €",
++       "montant": 12521.9485,
+        "regime": "asv_conventionnes"
+       },
+       {
+@@ -279542,12 +279542,12 @@
+        "regime": "cnavpl"
+       }
+      ],
+-     "pension_annuelle": 34059.36993391889,
+-     "pension_annuelle_euros_constants": 53327.997963735506,
++     "pension_annuelle": 34164.33243391889,
++     "pension_annuelle_euros_constants": 53492.3415789324,
+      "pension_hors_repartition": 0.0,
+-     "pension_mensuelle": 2838.2808278265743,
+-     "taux_remplacement": 1.2641989335372141,
+-     "total_contributif": 34059.36993391889
++     "pension_mensuelle": 2847.027702826574,
++     "taux_remplacement": 1.2680948799630831,
++     "total_contributif": 34164.33243391889
+     },
+     "notionnel_liberal": {
+      "annees_part_employeur": {},
+@@ -279612,12 +279612,12 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.21690678340893133,
+-     "variation_vs_actuel": -0.8284235355253555
++     "variation_vs_actuel": -0.8289506669916955
+     },
+     "notionnel_prospectif": {
+      "annees_part_employeur": {},
+-     "capital_droits_acquis": 778947.4323661334,
+-     "capital_notionnel": 778947.4323661334,
++     "capital_droits_acquis": 781347.9544553077,
++     "capital_notionnel": 781347.9544553077,
+      "capital_par_regime": {
+       "asv_conventionnes": 83.84666666666666,
+       "carmf_complementaire": 195.3256132956887,
+@@ -279629,23 +279629,23 @@
+      "droits_acquis": null,
+      "fiabilite": "estimee",
+      "garantie_vieillesse": null,
+-     "pension_annuelle": 34059.36993391889,
+-     "pension_annuelle_euros_constants": 53327.997963735506,
+-     "pension_mensuelle": 2838.2808278265743,
+-     "pension_totale": 34059.36993391889,
+-     "pension_totale_euros_constants": 53327.997963735506,
+-     "pension_totale_mensuelle": 2838.2808278265743,
++     "pension_annuelle": 34164.33243391889,
++     "pension_annuelle_euros_constants": 53492.3415789324,
++     "pension_mensuelle": 2847.027702826574,
++     "pension_totale": 34164.33243391889,
++     "pension_totale_euros_constants": 53492.3415789324,
++     "pension_totale_mensuelle": 2847.027702826574,
+      "rendement_cumule": 1.0,
+      "rente_capitalisation": 0.0,
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+-     "taux_remplacement": 1.2641989335372141,
++     "taux_remplacement": 1.2680948799630831,
+      "variation_vs_actuel": 0.0
+     },
+     "notionnel_prospectif_employeur": {
+      "annees_part_employeur": {},
+-     "capital_droits_acquis": 778947.4323661334,
+-     "capital_notionnel": 778947.4323661334,
++     "capital_droits_acquis": 781347.9544553077,
++     "capital_notionnel": 781347.9544553077,
+      "capital_par_regime": {
+       "asv_conventionnes": 251.54025154025155,
+       "carmf_complementaire": 195.3256132956887,
+@@ -279657,17 +279657,17 @@
+      "droits_acquis": null,
+      "fiabilite": "estimee",
+      "garantie_vieillesse": null,
+-     "pension_annuelle": 34059.36993391889,
+-     "pension_annuelle_euros_constants": 53327.997963735506,
+-     "pension_mensuelle": 2838.2808278265743,
+-     "pension_totale": 34059.36993391889,
+-     "pension_totale_euros_constants": 53327.997963735506,
+-     "pension_totale_mensuelle": 2838.2808278265743,
++     "pension_annuelle": 34164.33243391889,
++     "pension_annuelle_euros_constants": 53492.3415789324,
++     "pension_mensuelle": 2847.027702826574,
++     "pension_totale": 34164.33243391889,
++     "pension_totale_euros_constants": 53492.3415789324,
++     "pension_totale_mensuelle": 2847.027702826574,
+      "rendement_cumule": 1.0,
+      "rente_capitalisation": 0.0,
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+-     "taux_remplacement": 1.2641989335372141,
++     "taux_remplacement": 1.2680948799630831,
+      "variation_vs_actuel": 0.0
+     },
+     "notionnel_retroactif": {
+@@ -279696,7 +279696,7 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.1845679214662571,
+-     "variation_vs_actuel": -0.8540040522342174
++     "variation_vs_actuel": -0.8544525931122517
+     },
+     "notionnel_retroactif_employeur": {
+      "annees_part_employeur": {},
+@@ -279724,7 +279724,7 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.21690678340893133,
+-     "variation_vs_actuel": -0.8284235355253555
++     "variation_vs_actuel": -0.8289506669916955
+     }
+    },
+    "unite": {
+@@ -279781,15 +279781,15 @@
+    },
+    "aujourd_hui": {
+     "actuel": {
+-     "coefficient_majoration": 1.1860979269017533,
++     "coefficient_majoration": 1.1862966764417302,
+      "fiabilite": "moyenne",
+      "majoration_enfants": 0.0,
+-     "mensuel_decembre_2019": 3453.755400746922,
++     "mensuel_decembre_2019": 3463.281649818511,
+      "minimum_vieillesse": 0.0,
+      "par_regime": [
+       {
+-       "au_depart": 16615.486,
+-       "aujourd_hui": 20971.629041292643,
++       "au_depart": 16720.448500000002,
++       "aujourd_hui": 21104.10994574808,
+        "coefficient": 1.2621736758884237,
+        "fiabilite": "moyenne",
+        "majoration_exceptionnelle": 0.0,
+@@ -279818,14 +279818,14 @@
+        "relevement_des_exploitants": 0.0
+       }
+      ],
+-     "pension_annuelle": 47529.00573237684,
++     "pension_annuelle": 47661.486636832284,
+      "pension_hors_repartition": 0.0
+     },
+     "annee": 2026,
+     "coefficients_notionnels": {
+      "notionnel_liberal": 0.7979398213803465,
+-     "notionnel_prospectif": 0.8991134914050558,
+-     "notionnel_prospectif_employeur": 0.8991134914050558,
++     "notionnel_prospectif": 0.8992641521462567,
++     "notionnel_prospectif_employeur": 0.8992641521462567,
+      "notionnel_retroactif": 0.7979398213803465,
+      "notionnel_retroactif_employeur": 0.7979398213803465
+     },
+@@ -279833,8 +279833,8 @@
+     "garantie_vieillesse": 4462.541417624474,
+     "notionnels": {
+      "notionnel_liberal": 14437.458582375526,
+-     "notionnel_prospectif": 47529.00573237684,
+-     "notionnel_prospectif_employeur": 47529.00573237684,
++     "notionnel_prospectif": 47661.486636832284,
++     "notionnel_prospectif_employeur": 47661.486636832284,
+      "notionnel_retroactif": 7968.465388448633,
+      "notionnel_retroactif_employeur": 9974.917164751052
+     },
+@@ -279949,8 +279949,8 @@
+      "motif_ouverture": "age_legal",
+      "par_regime": [
+       {
+-       "detail": "1,068.52 points × valeur de service 15.55 €",
+-       "montant": 16615.486,
++       "detail": "1,075.27 points × valeur de service 15.55 €",
++       "montant": 16720.448500000002,
+        "regime": "asv_conventionnes"
+       },
+       {
+@@ -279964,12 +279964,12 @@
+        "regime": "cnavpl"
+       }
+      ],
+-     "pension_annuelle": 40071.73830623663,
+-     "pension_annuelle_euros_constants": 52862.076019015876,
++     "pension_annuelle": 40176.70080623662,
++     "pension_annuelle_euros_constants": 53000.54107914735,
+      "pension_hors_repartition": 0.0,
+-     "pension_mensuelle": 3339.311525519719,
+-     "taux_remplacement": 1.155378549400429,
+-     "total_contributif": 40071.73830623663
++     "pension_mensuelle": 3348.0584005197184,
++     "taux_remplacement": 1.1584049072805054,
++     "total_contributif": 40176.70080623662
+     },
+     "notionnel_liberal": {
+      "annees_part_employeur": {},
+@@ -280034,12 +280034,12 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.2732242509307587,
+-     "variation_vs_actuel": -0.7635197130217232
++     "variation_vs_actuel": -0.7641375228872386
+     },
+     "notionnel_prospectif": {
+      "annees_part_employeur": {},
+-     "capital_droits_acquis": 948465.3931510445,
+-     "capital_notionnel": 948465.3931510445,
++     "capital_droits_acquis": 950949.769997085,
++     "capital_notionnel": 950949.769997085,
+      "capital_par_regime": {
+       "asv_conventionnes": 108.1004576326941,
+       "carmf_complementaire": 265.9013017917295,
+@@ -280051,23 +280051,23 @@
+      "droits_acquis": null,
+      "fiabilite": "estimee",
+      "garantie_vieillesse": null,
+-     "pension_annuelle": 40071.73830623663,
+-     "pension_annuelle_euros_constants": 52862.076019015876,
+-     "pension_mensuelle": 3339.311525519719,
+-     "pension_totale": 40071.73830623663,
+-     "pension_totale_euros_constants": 52862.076019015876,
+-     "pension_totale_mensuelle": 3339.311525519719,
++     "pension_annuelle": 40176.70080623662,
++     "pension_annuelle_euros_constants": 53000.54107914735,
++     "pension_mensuelle": 3348.0584005197184,
++     "pension_totale": 40176.70080623662,
++     "pension_totale_euros_constants": 53000.54107914735,
++     "pension_totale_mensuelle": 3348.0584005197184,
+      "rendement_cumule": 1.0,
+      "rente_capitalisation": 0.0,
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+-     "taux_remplacement": 1.155378549400429,
++     "taux_remplacement": 1.1584049072805054,
+      "variation_vs_actuel": 0.0
+     },
+     "notionnel_prospectif_employeur": {
+      "annees_part_employeur": {},
+-     "capital_droits_acquis": 948465.3931510445,
+-     "capital_notionnel": 948465.3931510445,
++     "capital_droits_acquis": 950949.769997085,
++     "capital_notionnel": 950949.769997085,
+      "capital_par_regime": {
+       "asv_conventionnes": 324.30169719977954,
+       "carmf_complementaire": 265.9013017917295,
+@@ -280079,17 +280079,17 @@
+      "droits_acquis": null,
+      "fiabilite": "estimee",
+      "garantie_vieillesse": null,
+-     "pension_annuelle": 40071.73830623663,
+-     "pension_annuelle_euros_constants": 52862.076019015876,
+-     "pension_mensuelle": 3339.311525519719,
+-     "pension_totale": 40071.73830623663,
+-     "pension_totale_euros_constants": 52862.076019015876,
+-     "pension_totale_mensuelle": 3339.311525519719,
++     "pension_annuelle": 40176.70080623662,
++     "pension_annuelle_euros_constants": 53000.54107914735,
++     "pension_mensuelle": 3348.0584005197184,
++     "pension_totale": 40176.70080623662,
++     "pension_totale_euros_constants": 53000.54107914735,
++     "pension_totale_mensuelle": 3348.0584005197184,
+      "rendement_cumule": 1.0,
+      "rente_capitalisation": 0.0,
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+-     "taux_remplacement": 1.155378549400429,
++     "taux_remplacement": 1.1584049072805054,
+      "variation_vs_actuel": 0.0
+     },
+     "notionnel_retroactif": {
+@@ -280118,7 +280118,7 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.21826526986310985,
+-     "variation_vs_actuel": -0.8110876560964575
++     "variation_vs_actuel": -0.8115811936816516
+     },
+     "notionnel_retroactif_employeur": {
+      "annees_part_employeur": {},
+@@ -280146,7 +280146,7 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.2732242509307587,
+-     "variation_vs_actuel": -0.7635197130217232
++     "variation_vs_actuel": -0.7641375228872386
+     }
+    },
+    "unite": {
+@@ -280203,15 +280203,15 @@
+    },
+    "aujourd_hui": {
+     "actuel": {
+-     "coefficient_majoration": 1.1459867297308648,
++     "coefficient_majoration": 1.1460145205891978,
+      "fiabilite": "moyenne",
+      "majoration_enfants": 0.0,
+-     "mensuel_decembre_2019": 3210.5947556695905,
++     "mensuel_decembre_2019": 3217.513294732091,
+      "minimum_vieillesse": 0.0,
+      "par_regime": [
+       {
+-       "au_depart": 15227.067624784611,
+-       "aujourd_hui": 17646.817020842624,
++       "au_depart": 15310.09009353461,
++       "aujourd_hui": 17743.03267777352,
+        "coefficient": 1.1589110560013185,
+        "fiabilite": "moyenne",
+        "majoration_exceptionnelle": 0.0,
+@@ -280240,14 +280240,14 @@
+        "relevement_des_exploitants": 0.0
+       }
+      ],
+-     "pension_annuelle": 44151.58781449031,
++     "pension_annuelle": 44247.80347142121,
+      "pension_hors_repartition": 0.0
+     },
+     "annee": 2026,
+     "coefficients_notionnels": {
+      "notionnel_liberal": 0.8337087309995886,
+-     "notionnel_prospectif": 0.9705748902142444,
+-     "notionnel_prospectif_employeur": 0.9705748902142444,
++     "notionnel_prospectif": 0.9705984272313631,
++     "notionnel_prospectif_employeur": 0.9705984272313631,
+      "notionnel_retroactif": 0.8337087309995886,
+      "notionnel_retroactif_employeur": 0.8337087309995886
+     },
+@@ -280255,8 +280255,8 @@
+     "garantie_vieillesse": 2395.983702563699,
+     "notionnels": {
+      "notionnel_liberal": 16504.0162974363,
+-     "notionnel_prospectif": 44151.58781449031,
+-     "notionnel_prospectif_employeur": 44151.58781449031,
++     "notionnel_prospectif": 44247.80347142121,
++     "notionnel_prospectif_employeur": 44247.80347142121,
+      "notionnel_retroactif": 10733.211918186902,
+      "notionnel_retroactif_employeur": 14108.032594872602
+     },
+@@ -280371,8 +280371,8 @@
+      "motif_ouverture": "age_legal",
+      "par_regime": [
+       {
+-       "detail": "1,238.01 points × valeur de service 11.31 € × coefficient de majoration 1.0875",
+-       "montant": 15227.067624784611,
++       "detail": "1,244.76 points × valeur de service 11.31 € × coefficient de majoration 1.0875",
++       "montant": 15310.09009353461,
+        "regime": "asv_conventionnes"
+       },
+       {
+@@ -280386,12 +280386,12 @@
+        "regime": "cnavpl"
+       }
+      ],
+-     "pension_annuelle": 38527.13706803509,
+-     "pension_annuelle_euros_constants": 45490.14018356101,
++     "pension_annuelle": 38610.15953678509,
++     "pension_annuelle_euros_constants": 45588.167289368364,
+      "pension_hors_repartition": 0.0,
+-     "pension_mensuelle": 3210.5947556695905,
+-     "taux_remplacement": 0.9369162754238293,
+-     "total_contributif": 38527.13706803509
++     "pension_mensuelle": 3217.513294732091,
++     "taux_remplacement": 0.9389352446002927,
++     "total_contributif": 38610.15953678509
+     },
+     "notionnel_liberal": {
+      "annees_part_employeur": {},
+@@ -280456,12 +280456,12 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.34852634576475244,
+-     "variation_vs_actuel": -0.628006946931207
++     "variation_vs_actuel": -0.6288068343700091
+     },
+     "notionnel_prospectif": {
+      "annees_part_employeur": {},
+-     "capital_droits_acquis": 915783.4657877533,
+-     "capital_notionnel": 915783.4657877533,
++     "capital_droits_acquis": 917756.8956856425,
++     "capital_notionnel": 917756.8956856425,
+      "capital_par_regime": {
+       "asv_conventionnes": 181.2895934090041,
+       "carmf_complementaire": 335.8232686408272,
+@@ -280473,23 +280473,23 @@
+      "droits_acquis": null,
+      "fiabilite": "estimee",
+      "garantie_vieillesse": null,
+-     "pension_annuelle": 38527.13706803509,
+-     "pension_annuelle_euros_constants": 45490.14018356101,
+-     "pension_mensuelle": 3210.5947556695905,
+-     "pension_totale": 38527.13706803509,
+-     "pension_totale_euros_constants": 45490.14018356101,
+-     "pension_totale_mensuelle": 3210.5947556695905,
++     "pension_annuelle": 38610.15953678509,
++     "pension_annuelle_euros_constants": 45588.167289368364,
++     "pension_mensuelle": 3217.513294732091,
++     "pension_totale": 38610.15953678509,
++     "pension_totale_euros_constants": 45588.167289368364,
++     "pension_totale_mensuelle": 3217.513294732091,
+      "rendement_cumule": 1.0,
+      "rente_capitalisation": 0.0,
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+-     "taux_remplacement": 0.9369162754238293,
++     "taux_remplacement": 0.9389352446002927,
+      "variation_vs_actuel": 0.0
+     },
+     "notionnel_prospectif_employeur": {
+      "annees_part_employeur": {},
+-     "capital_droits_acquis": 915783.4657877533,
+-     "capital_notionnel": 915783.4657877533,
++     "capital_droits_acquis": 917756.8956856425,
++     "capital_notionnel": 917756.8956856425,
+      "capital_par_regime": {
+       "asv_conventionnes": 543.8693240963364,
+       "carmf_complementaire": 335.8232686408272,
+@@ -280501,17 +280501,17 @@
+      "droits_acquis": null,
+      "fiabilite": "estimee",
+      "garantie_vieillesse": null,
+-     "pension_annuelle": 38527.13706803509,
+-     "pension_annuelle_euros_constants": 45490.14018356101,
+-     "pension_mensuelle": 3210.5947556695905,
+-     "pension_totale": 38527.13706803509,
+-     "pension_totale_euros_constants": 45490.14018356101,
+-     "pension_totale_mensuelle": 3210.5947556695905,
++     "pension_annuelle": 38610.15953678509,
++     "pension_annuelle_euros_constants": 45588.167289368364,
++     "pension_mensuelle": 3217.513294732091,
++     "pension_totale": 38610.15953678509,
++     "pension_totale_euros_constants": 45588.167289368364,
++     "pension_totale_mensuelle": 3217.513294732091,
+      "rendement_cumule": 1.0,
+      "rente_capitalisation": 0.0,
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+-     "taux_remplacement": 0.9369162754238293,
++     "taux_remplacement": 0.9389352446002927,
+      "variation_vs_actuel": 0.0
+     },
+     "notionnel_retroactif": {
+@@ -280540,7 +280540,7 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.26515441490572694,
+-     "variation_vs_actuel": -0.7169924123841482
++     "variation_vs_actuel": -0.7176009565828962
+     },
+     "notionnel_retroactif_employeur": {
+      "annees_part_employeur": {},
+@@ -280568,7 +280568,7 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.34852634576475244,
+-     "variation_vs_actuel": -0.628006946931207
++     "variation_vs_actuel": -0.6288068343700091
+     }
+    },
+    "unite": {
+@@ -280728,8 +280728,8 @@
+      "departs": [
+       {
+        "date_effet": "2029-02-01",
+-       "montant": 31090.93473954256,
+-       "montant_a_l_effet": 31090.93473954256,
++       "montant": 31182.336333333613,
++       "montant_a_l_effet": 31182.336333333613,
+        "motif": "depart",
+        "regimes": [
+         "asv_conventionnes",
+@@ -280752,9 +280752,9 @@
+      "par_regime": [
+       {
+        "date_effet": "2029-02-01",
+-       "detail": "1,261.66 points × valeur de service 12.451473 € × coefficient de majoration 1.0875",
+-       "montant": 17084.122367687287,
+-       "montant_a_l_effet": 17084.122367687287,
++       "detail": "1,268.41 points × valeur de service 12.451473 € × coefficient de majoration 1.0875",
++       "montant": 17175.52396147834,
++       "montant_a_l_effet": 17175.52396147834,
+        "regime": "asv_conventionnes"
+       },
+       {
+@@ -280772,12 +280772,12 @@
+        "regime": "carmf_complementaire"
+       }
+      ],
+-     "pension_annuelle": 43512.17994179718,
+-     "pension_annuelle_euros_constants": 41305.47189356915,
++     "pension_annuelle": 43603.58153558823,
++     "pension_annuelle_euros_constants": 41392.23808106915,
+      "pension_hors_repartition": 0.0,
+-     "pension_mensuelle": 3626.0149951497647,
+-     "taux_remplacement": 0.8314074210090493,
+-     "total_contributif": 43512.17994179718
++     "pension_mensuelle": 3633.6317946323525,
++     "taux_remplacement": 0.8331538736913001,
++     "total_contributif": 43603.58153558823
+     },
+     "notionnel_liberal": {
+      "annees_part_employeur": {},
+@@ -280843,7 +280843,7 @@
+      "rente_capitalisation_obligatoire": 833.4887371714921,
+      "rente_capitalisation_volontaire": 416.74436858574603,
+      "taux_remplacement": 0.3552664938024857,
+-     "variation_vs_actuel": -0.5697529531511727
++     "variation_vs_actuel": -0.5706548347035809
+     },
+     "notionnel_prospectif": {
+      "annees_part_employeur": {},
+@@ -280876,7 +280876,7 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.6891391274518661,
+-     "variation_vs_actuel": -0.17111742084827342
++     "variation_vs_actuel": -0.17285492006581527
+     },
+     "notionnel_prospectif_employeur": {
+      "annees_part_employeur": {},
+@@ -280909,7 +280909,7 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.6891391274518661,
+-     "variation_vs_actuel": -0.17111742084827342
++     "variation_vs_actuel": -0.17285492006581527
+     },
+     "notionnel_retroactif": {
+      "annees_part_employeur": {},
+@@ -280938,7 +280938,7 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.25937999085367586,
+-     "variation_vs_actuel": -0.6880230025624794
++     "variation_vs_actuel": -0.6886769670715338
+     },
+     "notionnel_retroactif_employeur": {
+      "annees_part_employeur": {},
+@@ -280967,7 +280967,7 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.34463132651261524,
+-     "variation_vs_actuel": -0.5854844233957539
++     "variation_vs_actuel": -0.5863533287245953
+     }
+    },
+    "unite": {
+@@ -281499,8 +281499,8 @@
+      "departs": [
+       {
+        "date_effet": "2039-02-01",
+-       "montant": 38268.300945663694,
+-       "montant_a_l_effet": 38268.300945663694,
++       "montant": 38377.018067812736,
++       "montant_a_l_effet": 38377.018067812736,
+        "motif": "depart",
+        "regimes": [
+         "asv_conventionnes",
+@@ -281523,9 +281523,9 @@
+      "par_regime": [
+       {
+        "date_effet": "2039-02-01",
+-       "detail": "1,297.39 points × valeur de service 14.810336 € × coefficient de majoration 1.0875",
+-       "montant": 20896.025569740203,
+-       "montant_a_l_effet": 20896.025569740203,
++       "detail": "1,304.14 points × valeur de service 14.810336 € × coefficient de majoration 1.0875",
++       "montant": 21004.74269188924,
++       "montant_a_l_effet": 21004.74269188924,
+        "regime": "asv_conventionnes"
+       },
+       {
+@@ -281543,12 +281543,12 @@
+        "regime": "carmf_complementaire"
+       }
+      ],
+-     "pension_annuelle": 50936.114244647055,
+-     "pension_annuelle_euros_constants": 40651.668768547126,
++     "pension_annuelle": 51044.8313667961,
++     "pension_annuelle_euros_constants": 40738.43495604713,
+      "pension_hors_repartition": 0.0,
+-     "pension_mensuelle": 4244.676187053921,
+-     "taux_remplacement": 0.7640279358778268,
+-     "total_contributif": 50936.114244647055
++     "pension_mensuelle": 4253.735947233008,
++     "taux_remplacement": 0.7656586633029923,
++     "total_contributif": 51044.8313667961
+     },
+     "notionnel_liberal": {
+      "annees_part_employeur": {},
+@@ -281614,7 +281614,7 @@
+      "rente_capitalisation_obligatoire": 3747.7140471304165,
+      "rente_capitalisation_volontaire": 1873.8570235652082,
+      "taux_remplacement": 0.2983839870316278,
+-     "variation_vs_actuel": -0.6067725570578915
++     "variation_vs_actuel": -0.6076100670427811
+     },
+     "notionnel_prospectif": {
+      "annees_part_employeur": {},
+@@ -281647,7 +281647,7 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.49073348806032646,
+-     "variation_vs_actuel": -0.357702166352726
++     "variation_vs_actuel": -0.35907015543539966
+     },
+     "notionnel_prospectif_employeur": {
+      "annees_part_employeur": {},
+@@ -281680,7 +281680,7 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.49073348806032646,
+-     "variation_vs_actuel": -0.357702166352726
++     "variation_vs_actuel": -0.35907015543539966
+     },
+     "notionnel_retroactif": {
+      "annees_part_employeur": {},
+@@ -281709,7 +281709,7 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.32126864778342,
+-     "variation_vs_actuel": -0.5795066741711483
++     "variation_vs_actuel": -0.5804022560164187
+     },
+     "notionnel_retroactif_employeur": {
+      "annees_part_employeur": {},
+@@ -281738,7 +281738,7 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.32126864778342,
+-     "variation_vs_actuel": -0.5795066741711483
++     "variation_vs_actuel": -0.5804022560164187
+     }
+    },
+    "unite": {
+@@ -281795,15 +281795,15 @@
+    },
+    "aujourd_hui": {
+     "actuel": {
+-     "coefficient_majoration": 1.5553345239835785,
++     "coefficient_majoration": 1.5561716405305421,
+      "fiabilite": "moyenne",
+      "majoration_enfants": 0.0,
+-     "mensuel_decembre_2019": 2669.3447588166828,
++     "mensuel_decembre_2019": 2679.60322930751,
+      "minimum_vieillesse": 0.0,
+      "par_regime": [
+       {
+-       "au_depart": 5375.192062009576,
+-       "aujourd_hui": 9701.142373497862,
++       "au_depart": 5454.239004097952,
++       "aujourd_hui": 9843.806231931652,
+        "coefficient": 1.804799207467013,
+        "fiabilite": "moyenne",
+        "majoration_exceptionnelle": 0.0,
+@@ -281832,14 +281832,14 @@
+        "relevement_des_exploitants": 0.0
+       }
+      ],
+-     "pension_annuelle": 36515.07858788791,
++     "pension_annuelle": 36657.7424463217,
+      "pension_hors_repartition": 0.0
+     },
+     "annee": 2026,
+     "coefficients_notionnels": {
+      "notionnel_liberal": 0.6780145346372519,
+-     "notionnel_prospectif": 0.8240205866981448,
+-     "notionnel_prospectif_employeur": 0.8240205866981448,
++     "notionnel_prospectif": 0.8244640933891665,
++     "notionnel_prospectif_employeur": 0.8244640933891665,
+      "notionnel_retroactif": 0.6780145346372519,
+      "notionnel_retroactif_employeur": 0.6780145346372519
+     },
+@@ -281847,8 +281847,8 @@
+     "garantie_vieillesse": 8632.033319119193,
+     "notionnels": {
+      "notionnel_liberal": 12600.0,
+-     "notionnel_prospectif": 36515.07858788791,
+-     "notionnel_prospectif_employeur": 36515.07858788791,
++     "notionnel_prospectif": 36657.7424463217,
++     "notionnel_prospectif_employeur": 36657.7424463217,
+      "notionnel_retroactif": 3862.8114701693285,
+      "notionnel_retroactif_employeur": 3967.9666808808074
+     },
+@@ -281963,8 +281963,8 @@
+      "motif_ouverture": "age_legal",
+      "par_regime": [
+       {
+-       "detail": "512.72 points × valeur de service 10.483679 €",
+-       "montant": 5375.192062009576,
++       "detail": "520.26 points × valeur de service 10.483679 €",
++       "montant": 5454.239004097952,
+        "regime": "asv_conventionnes"
+       },
+       {
+@@ -281978,12 +281978,12 @@
+        "regime": "cnavpl"
+       }
+      ],
+-     "pension_annuelle": 23477.31502440014,
+-     "pension_annuelle_euros_constants": 44313.30864463476,
++     "pension_annuelle": 23556.361966488515,
++     "pension_annuelle_euros_constants": 44462.50933212974,
+      "pension_hors_repartition": 0.0,
+-     "pension_mensuelle": 1956.4429187000117,
+-     "taux_remplacement": 1.1540989881915402,
+-     "total_contributif": 23477.31502440014
++     "pension_mensuelle": 1963.030163874043,
++     "taux_remplacement": 1.1579847815963233,
++     "total_contributif": 23556.361966488515
+     },
+     "notionnel_liberal": {
+      "annees_part_employeur": {},
+@@ -282048,12 +282048,12 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.15241857440102285,
+-     "variation_vs_actuel": -0.8679328411509475
++     "variation_vs_actuel": -0.8683760125146822
+     },
+     "notionnel_prospectif": {
+      "annees_part_employeur": {},
+-     "capital_droits_acquis": 499536.63392320334,
+-     "capital_notionnel": 499536.63392320334,
++     "capital_droits_acquis": 501218.54871336184,
++     "capital_notionnel": 501218.54871336184,
+      "capital_par_regime": {
+       "asv_conventionnes": 72.45612648088425,
+       "carmf_complementaire": 194.6775,
+@@ -282065,23 +282065,23 @@
+      "droits_acquis": null,
+      "fiabilite": "estimee",
+      "garantie_vieillesse": null,
+-     "pension_annuelle": 23477.31502440014,
+-     "pension_annuelle_euros_constants": 44313.30864463476,
+-     "pension_mensuelle": 1956.4429187000117,
+-     "pension_totale": 23477.31502440014,
+-     "pension_totale_euros_constants": 44313.30864463476,
+-     "pension_totale_mensuelle": 1956.4429187000117,
++     "pension_annuelle": 23556.361966488515,
++     "pension_annuelle_euros_constants": 44462.50933212974,
++     "pension_mensuelle": 1963.030163874043,
++     "pension_totale": 23556.361966488515,
++     "pension_totale_euros_constants": 44462.50933212974,
++     "pension_totale_mensuelle": 1963.030163874043,
+      "rendement_cumule": 1.0,
+      "rente_capitalisation": 0.0,
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+-     "taux_remplacement": 1.1540989881915402,
++     "taux_remplacement": 1.1579847815963233,
+      "variation_vs_actuel": 0.0
+     },
+     "notionnel_prospectif_employeur": {
+      "annees_part_employeur": {},
+-     "capital_droits_acquis": 499536.63392320334,
+-     "capital_notionnel": 499536.63392320334,
++     "capital_droits_acquis": 501218.54871336184,
++     "capital_notionnel": 501218.54871336184,
+      "capital_par_regime": {
+       "asv_conventionnes": 72.45612648088425,
+       "carmf_complementaire": 194.6775,
+@@ -282093,17 +282093,17 @@
+      "droits_acquis": null,
+      "fiabilite": "estimee",
+      "garantie_vieillesse": null,
+-     "pension_annuelle": 23477.31502440014,
+-     "pension_annuelle_euros_constants": 44313.30864463476,
+-     "pension_mensuelle": 1956.4429187000117,
+-     "pension_totale": 23477.31502440014,
+-     "pension_totale_euros_constants": 44313.30864463476,
+-     "pension_totale_mensuelle": 1956.4429187000117,
++     "pension_annuelle": 23556.361966488515,
++     "pension_annuelle_euros_constants": 44462.50933212974,
++     "pension_mensuelle": 1963.030163874043,
++     "pension_totale": 23556.361966488515,
++     "pension_totale_euros_constants": 44462.50933212974,
++     "pension_totale_mensuelle": 1963.030163874043,
+      "rendement_cumule": 1.0,
+      "rente_capitalisation": 0.0,
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+-     "taux_remplacement": 1.1540989881915402,
++     "taux_remplacement": 1.1579847815963233,
+      "variation_vs_actuel": 0.0
+     },
+     "notionnel_retroactif": {
+@@ -282132,7 +282132,7 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.1483793249323441,
+-     "variation_vs_actuel": -0.8714327571113698
++     "variation_vs_actuel": -0.8718641839767549
+     },
+     "notionnel_retroactif_employeur": {
+      "annees_part_employeur": {},
+@@ -282160,7 +282160,7 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.15241857440102285,
+-     "variation_vs_actuel": -0.8679328411509475
++     "variation_vs_actuel": -0.8683760125146822
+     }
+    },
+    "unite": {
+@@ -282217,15 +282217,15 @@
+    },
+    "aujourd_hui": {
+     "actuel": {
+-     "coefficient_majoration": 1.339051476194481,
++     "coefficient_majoration": 1.3394638234530634,
+      "fiabilite": "moyenne",
+      "majoration_enfants": 0.0,
+-     "mensuel_decembre_2019": 3322.427486646149,
++     "mensuel_decembre_2019": 3333.5469594326714,
+      "minimum_vieillesse": 0.0,
+      "par_regime": [
+       {
+-       "au_depart": 12416.986,
+-       "aujourd_hui": 18293.532389406075,
++       "au_depart": 12521.9485,
++       "aujourd_hui": 18448.17014879656,
+        "coefficient": 1.4732667323137896,
+        "fiabilite": "moyenne",
+        "majoration_exceptionnelle": 0.0,
+@@ -282254,14 +282254,14 @@
+        "relevement_des_exploitants": 0.0
+       }
+      ],
+-     "pension_annuelle": 45607.24958826801,
++     "pension_annuelle": 45761.8873476585,
+      "pension_hors_repartition": 0.0
+     },
+     "annee": 2026,
+     "coefficients_notionnels": {
+      "notionnel_liberal": 0.7275596157881449,
+-     "notionnel_prospectif": 0.8552214845808047,
+-     "notionnel_prospectif_employeur": 0.8552214845808047,
++     "notionnel_prospectif": 0.8554848413231833,
++     "notionnel_prospectif_employeur": 0.8554848413231833,
+      "notionnel_retroactif": 0.7275596157881449,
+      "notionnel_retroactif_employeur": 0.7275596157881449
+     },
+@@ -282269,8 +282269,8 @@
+     "garantie_vieillesse": 6121.476837474166,
+     "notionnels": {
+      "notionnel_liberal": 12778.523162525835,
+-     "notionnel_prospectif": 45607.24958826801,
+-     "notionnel_prospectif_employeur": 45607.24958826801,
++     "notionnel_prospectif": 45761.8873476585,
++     "notionnel_prospectif_employeur": 45761.8873476585,
+      "notionnel_retroactif": 6559.214946526789,
+      "notionnel_retroactif_employeur": 6657.046325051668
+     },
+@@ -282385,8 +282385,8 @@
+      "motif_ouverture": "age_legal",
+      "par_regime": [
+       {
+-       "detail": "798.52 points × valeur de service 15.55 €",
+-       "montant": 12416.986,
++       "detail": "805.27 points × valeur de service 15.55 €",
++       "montant": 12521.9485,
+        "regime": "asv_conventionnes"
+       },
+       {
+@@ -282400,12 +282400,12 @@
+        "regime": "cnavpl"
+       }
+      ],
+-     "pension_annuelle": 34059.36993391889,
+-     "pension_annuelle_euros_constants": 53327.997963735506,
++     "pension_annuelle": 34164.33243391889,
++     "pension_annuelle_euros_constants": 53492.3415789324,
+      "pension_hors_repartition": 0.0,
+-     "pension_mensuelle": 2838.2808278265743,
+-     "taux_remplacement": 1.2641989335372141,
+-     "total_contributif": 34059.36993391889
++     "pension_mensuelle": 2847.027702826574,
++     "taux_remplacement": 1.2680948799630831,
++     "total_contributif": 34164.33243391889
+     },
+     "notionnel_liberal": {
+      "annees_part_employeur": {},
+@@ -282470,12 +282470,12 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.21690678340893133,
+-     "variation_vs_actuel": -0.8284235355253555
++     "variation_vs_actuel": -0.8289506669916955
+     },
+     "notionnel_prospectif": {
+      "annees_part_employeur": {},
+-     "capital_droits_acquis": 778947.4323661334,
+-     "capital_notionnel": 778947.4323661334,
++     "capital_droits_acquis": 781347.9544553077,
++     "capital_notionnel": 781347.9544553077,
+      "capital_par_regime": {
+       "asv_conventionnes": 251.54025154025155,
+       "carmf_complementaire": 195.3256132956887,
+@@ -282487,23 +282487,23 @@
+      "droits_acquis": null,
+      "fiabilite": "estimee",
+      "garantie_vieillesse": null,
+-     "pension_annuelle": 34059.36993391889,
+-     "pension_annuelle_euros_constants": 53327.997963735506,
+-     "pension_mensuelle": 2838.2808278265743,
+-     "pension_totale": 34059.36993391889,
+-     "pension_totale_euros_constants": 53327.997963735506,
+-     "pension_totale_mensuelle": 2838.2808278265743,
++     "pension_annuelle": 34164.33243391889,
++     "pension_annuelle_euros_constants": 53492.3415789324,
++     "pension_mensuelle": 2847.027702826574,
++     "pension_totale": 34164.33243391889,
++     "pension_totale_euros_constants": 53492.3415789324,
++     "pension_totale_mensuelle": 2847.027702826574,
+      "rendement_cumule": 1.0,
+      "rente_capitalisation": 0.0,
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+-     "taux_remplacement": 1.2641989335372141,
++     "taux_remplacement": 1.2680948799630831,
+      "variation_vs_actuel": 0.0
+     },
+     "notionnel_prospectif_employeur": {
+      "annees_part_employeur": {},
+-     "capital_droits_acquis": 778947.4323661334,
+-     "capital_notionnel": 778947.4323661334,
++     "capital_droits_acquis": 781347.9544553077,
++     "capital_notionnel": 781347.9544553077,
+      "capital_par_regime": {
+       "asv_conventionnes": 251.54025154025155,
+       "carmf_complementaire": 195.3256132956887,
+@@ -282515,17 +282515,17 @@
+      "droits_acquis": null,
+      "fiabilite": "estimee",
+      "garantie_vieillesse": null,
+-     "pension_annuelle": 34059.36993391889,
+-     "pension_annuelle_euros_constants": 53327.997963735506,
+-     "pension_mensuelle": 2838.2808278265743,
+-     "pension_totale": 34059.36993391889,
+-     "pension_totale_euros_constants": 53327.997963735506,
+-     "pension_totale_mensuelle": 2838.2808278265743,
++     "pension_annuelle": 34164.33243391889,
++     "pension_annuelle_euros_constants": 53492.3415789324,
++     "pension_mensuelle": 2847.027702826574,
++     "pension_totale": 34164.33243391889,
++     "pension_totale_euros_constants": 53492.3415789324,
++     "pension_totale_mensuelle": 2847.027702826574,
+      "rendement_cumule": 1.0,
+      "rente_capitalisation": 0.0,
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+-     "taux_remplacement": 1.2641989335372141,
++     "taux_remplacement": 1.2680948799630831,
+      "variation_vs_actuel": 0.0
+     },
+     "notionnel_retroactif": {
+@@ -282554,7 +282554,7 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.21371914003135148,
+-     "variation_vs_actuel": -0.8309450084462833
++     "variation_vs_actuel": -0.8314643932340667
+     },
+     "notionnel_retroactif_employeur": {
+      "annees_part_employeur": {},
+@@ -282582,7 +282582,7 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.21690678340893133,
+-     "variation_vs_actuel": -0.8284235355253555
++     "variation_vs_actuel": -0.8289506669916955
+     }
+    },
+    "unite": {
+@@ -282639,15 +282639,15 @@
+    },
+    "aujourd_hui": {
+     "actuel": {
+-     "coefficient_majoration": 1.1860979269017533,
++     "coefficient_majoration": 1.1862966764417302,
+      "fiabilite": "moyenne",
+      "majoration_enfants": 0.0,
+-     "mensuel_decembre_2019": 3453.755400746922,
++     "mensuel_decembre_2019": 3463.281649818511,
+      "minimum_vieillesse": 0.0,
+      "par_regime": [
+       {
+-       "au_depart": 16615.486,
+-       "aujourd_hui": 20971.629041292643,
++       "au_depart": 16720.448500000002,
++       "aujourd_hui": 21104.10994574808,
+        "coefficient": 1.2621736758884237,
+        "fiabilite": "moyenne",
+        "majoration_exceptionnelle": 0.0,
+@@ -282676,14 +282676,14 @@
+        "relevement_des_exploitants": 0.0
+       }
+      ],
+-     "pension_annuelle": 47529.00573237684,
++     "pension_annuelle": 47661.486636832284,
+      "pension_hors_repartition": 0.0
+     },
+     "annee": 2026,
+     "coefficients_notionnels": {
+      "notionnel_liberal": 0.7979398213803465,
+-     "notionnel_prospectif": 0.8991134914050558,
+-     "notionnel_prospectif_employeur": 0.8991134914050558,
++     "notionnel_prospectif": 0.8992641521462567,
++     "notionnel_prospectif_employeur": 0.8992641521462567,
+      "notionnel_retroactif": 0.7979398213803465,
+      "notionnel_retroactif_employeur": 0.7979398213803465
+     },
+@@ -282691,8 +282691,8 @@
+     "garantie_vieillesse": 4462.541417624474,
+     "notionnels": {
+      "notionnel_liberal": 14437.458582375526,
+-     "notionnel_prospectif": 47529.00573237684,
+-     "notionnel_prospectif_employeur": 47529.00573237684,
++     "notionnel_prospectif": 47661.486636832284,
++     "notionnel_prospectif_employeur": 47661.486636832284,
+      "notionnel_retroactif": 9880.387872410558,
+      "notionnel_retroactif_employeur": 9974.917164751052
+     },
+@@ -282807,8 +282807,8 @@
+      "motif_ouverture": "age_legal",
+      "par_regime": [
+       {
+-       "detail": "1,068.52 points × valeur de service 15.55 €",
+-       "montant": 16615.486,
++       "detail": "1,075.27 points × valeur de service 15.55 €",
++       "montant": 16720.448500000002,
+        "regime": "asv_conventionnes"
+       },
+       {
+@@ -282822,12 +282822,12 @@
+        "regime": "cnavpl"
+       }
+      ],
+-     "pension_annuelle": 40071.73830623663,
+-     "pension_annuelle_euros_constants": 52862.076019015876,
++     "pension_annuelle": 40176.70080623662,
++     "pension_annuelle_euros_constants": 53000.54107914735,
+      "pension_hors_repartition": 0.0,
+-     "pension_mensuelle": 3339.311525519719,
+-     "taux_remplacement": 1.155378549400429,
+-     "total_contributif": 40071.73830623663
++     "pension_mensuelle": 3348.0584005197184,
++     "taux_remplacement": 1.1584049072805054,
++     "total_contributif": 40176.70080623662
+     },
+     "notionnel_liberal": {
+      "annees_part_employeur": {},
+@@ -282892,12 +282892,12 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.2732242509307587,
+-     "variation_vs_actuel": -0.7635197130217232
++     "variation_vs_actuel": -0.7641375228872386
+     },
+     "notionnel_prospectif": {
+      "annees_part_employeur": {},
+-     "capital_droits_acquis": 948465.3931510445,
+-     "capital_notionnel": 948465.3931510445,
++     "capital_droits_acquis": 950949.769997085,
++     "capital_notionnel": 950949.769997085,
+      "capital_par_regime": {
+       "asv_conventionnes": 324.30169719977954,
+       "carmf_complementaire": 265.9013017917295,
+@@ -282909,23 +282909,23 @@
+      "droits_acquis": null,
+      "fiabilite": "estimee",
+      "garantie_vieillesse": null,
+-     "pension_annuelle": 40071.73830623663,
+-     "pension_annuelle_euros_constants": 52862.076019015876,
+-     "pension_mensuelle": 3339.311525519719,
+-     "pension_totale": 40071.73830623663,
+-     "pension_totale_euros_constants": 52862.076019015876,
+-     "pension_totale_mensuelle": 3339.311525519719,
++     "pension_annuelle": 40176.70080623662,
++     "pension_annuelle_euros_constants": 53000.54107914735,
++     "pension_mensuelle": 3348.0584005197184,
++     "pension_totale": 40176.70080623662,
++     "pension_totale_euros_constants": 53000.54107914735,
++     "pension_totale_mensuelle": 3348.0584005197184,
+      "rendement_cumule": 1.0,
+      "rente_capitalisation": 0.0,
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+-     "taux_remplacement": 1.155378549400429,
++     "taux_remplacement": 1.1584049072805054,
+      "variation_vs_actuel": 0.0
+     },
+     "notionnel_prospectif_employeur": {
+      "annees_part_employeur": {},
+-     "capital_droits_acquis": 948465.3931510445,
+-     "capital_notionnel": 948465.3931510445,
++     "capital_droits_acquis": 950949.769997085,
++     "capital_notionnel": 950949.769997085,
+      "capital_par_regime": {
+       "asv_conventionnes": 324.30169719977954,
+       "carmf_complementaire": 265.9013017917295,
+@@ -282937,17 +282937,17 @@
+      "droits_acquis": null,
+      "fiabilite": "estimee",
+      "garantie_vieillesse": null,
+-     "pension_annuelle": 40071.73830623663,
+-     "pension_annuelle_euros_constants": 52862.076019015876,
+-     "pension_mensuelle": 3339.311525519719,
+-     "pension_totale": 40071.73830623663,
+-     "pension_totale_euros_constants": 52862.076019015876,
+-     "pension_totale_mensuelle": 3339.311525519719,
++     "pension_annuelle": 40176.70080623662,
++     "pension_annuelle_euros_constants": 53000.54107914735,
++     "pension_mensuelle": 3348.0584005197184,
++     "pension_totale": 40176.70080623662,
++     "pension_totale_euros_constants": 53000.54107914735,
++     "pension_totale_mensuelle": 3348.0584005197184,
+      "rendement_cumule": 1.0,
+      "rente_capitalisation": 0.0,
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+-     "taux_remplacement": 1.155378549400429,
++     "taux_remplacement": 1.1584049072805054,
+      "variation_vs_actuel": 0.0
+     },
+     "notionnel_retroactif": {
+@@ -282976,7 +282976,7 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.2706349868131563,
+-     "variation_vs_actuel": -0.7657607656351251
++     "variation_vs_actuel": -0.7663727207022073
+     },
+     "notionnel_retroactif_employeur": {
+      "annees_part_employeur": {},
+@@ -283004,7 +283004,7 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.2732242509307587,
+-     "variation_vs_actuel": -0.7635197130217232
++     "variation_vs_actuel": -0.7641375228872386
+     }
+    },
+    "unite": {
+@@ -283061,15 +283061,15 @@
+    },
+    "aujourd_hui": {
+     "actuel": {
+-     "coefficient_majoration": 1.1459867297308648,
++     "coefficient_majoration": 1.1460145205891978,
+      "fiabilite": "moyenne",
+      "majoration_enfants": 0.0,
+-     "mensuel_decembre_2019": 3210.5947556695905,
++     "mensuel_decembre_2019": 3217.513294732091,
+      "minimum_vieillesse": 0.0,
+      "par_regime": [
+       {
+-       "au_depart": 15227.067624784611,
+-       "aujourd_hui": 17646.817020842624,
++       "au_depart": 15310.09009353461,
++       "aujourd_hui": 17743.03267777352,
+        "coefficient": 1.1589110560013185,
+        "fiabilite": "moyenne",
+        "majoration_exceptionnelle": 0.0,
+@@ -283098,14 +283098,14 @@
+        "relevement_des_exploitants": 0.0
+       }
+      ],
+-     "pension_annuelle": 44151.58781449031,
++     "pension_annuelle": 44247.80347142121,
+      "pension_hors_repartition": 0.0
+     },
+     "annee": 2026,
+     "coefficients_notionnels": {
+      "notionnel_liberal": 0.8337087309995886,
+-     "notionnel_prospectif": 0.9705748902142444,
+-     "notionnel_prospectif_employeur": 0.9705748902142444,
++     "notionnel_prospectif": 0.9705984272313631,
++     "notionnel_prospectif_employeur": 0.9705984272313631,
+      "notionnel_retroactif": 0.8337087309995886,
+      "notionnel_retroactif_employeur": 0.8337087309995886
+     },
+@@ -283113,8 +283113,8 @@
+     "garantie_vieillesse": 2395.983702563699,
+     "notionnels": {
+      "notionnel_liberal": 16504.0162974363,
+-     "notionnel_prospectif": 44151.58781449031,
+-     "notionnel_prospectif_employeur": 44151.58781449031,
++     "notionnel_prospectif": 44247.80347142121,
++     "notionnel_prospectif_employeur": 44247.80347142121,
+      "notionnel_retroactif": 14054.203130705271,
+      "notionnel_retroactif_employeur": 14108.032594872602
+     },
+@@ -283229,8 +283229,8 @@
+      "motif_ouverture": "age_legal",
+      "par_regime": [
+       {
+-       "detail": "1,238.01 points × valeur de service 11.31 € × coefficient de majoration 1.0875",
+-       "montant": 15227.067624784611,
++       "detail": "1,244.76 points × valeur de service 11.31 € × coefficient de majoration 1.0875",
++       "montant": 15310.09009353461,
+        "regime": "asv_conventionnes"
+       },
+       {
+@@ -283244,12 +283244,12 @@
+        "regime": "cnavpl"
+       }
+      ],
+-     "pension_annuelle": 38527.13706803509,
+-     "pension_annuelle_euros_constants": 45490.14018356101,
++     "pension_annuelle": 38610.15953678509,
++     "pension_annuelle_euros_constants": 45588.167289368364,
+      "pension_hors_repartition": 0.0,
+-     "pension_mensuelle": 3210.5947556695905,
+-     "taux_remplacement": 0.9369162754238293,
+-     "total_contributif": 38527.13706803509
++     "pension_mensuelle": 3217.513294732091,
++     "taux_remplacement": 0.9389352446002927,
++     "total_contributif": 38610.15953678509
+     },
+     "notionnel_liberal": {
+      "annees_part_employeur": {},
+@@ -283314,12 +283314,12 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.34852634576475244,
+-     "variation_vs_actuel": -0.628006946931207
++     "variation_vs_actuel": -0.6288068343700091
+     },
+     "notionnel_prospectif": {
+      "annees_part_employeur": {},
+-     "capital_droits_acquis": 915783.4657877533,
+-     "capital_notionnel": 915783.4657877533,
++     "capital_droits_acquis": 917756.8956856425,
++     "capital_notionnel": 917756.8956856425,
+      "capital_par_regime": {
+       "asv_conventionnes": 543.8693240963364,
+       "carmf_complementaire": 335.8232686408272,
+@@ -283331,23 +283331,23 @@
+      "droits_acquis": null,
+      "fiabilite": "estimee",
+      "garantie_vieillesse": null,
+-     "pension_annuelle": 38527.13706803509,
+-     "pension_annuelle_euros_constants": 45490.14018356101,
+-     "pension_mensuelle": 3210.5947556695905,
+-     "pension_totale": 38527.13706803509,
+-     "pension_totale_euros_constants": 45490.14018356101,
+-     "pension_totale_mensuelle": 3210.5947556695905,
++     "pension_annuelle": 38610.15953678509,
++     "pension_annuelle_euros_constants": 45588.167289368364,
++     "pension_mensuelle": 3217.513294732091,
++     "pension_totale": 38610.15953678509,
++     "pension_totale_euros_constants": 45588.167289368364,
++     "pension_totale_mensuelle": 3217.513294732091,
+      "rendement_cumule": 1.0,
+      "rente_capitalisation": 0.0,
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+-     "taux_remplacement": 0.9369162754238293,
++     "taux_remplacement": 0.9389352446002927,
+      "variation_vs_actuel": 0.0
+     },
+     "notionnel_prospectif_employeur": {
+      "annees_part_employeur": {},
+-     "capital_droits_acquis": 915783.4657877533,
+-     "capital_notionnel": 915783.4657877533,
++     "capital_droits_acquis": 917756.8956856425,
++     "capital_notionnel": 917756.8956856425,
+      "capital_par_regime": {
+       "asv_conventionnes": 543.8693240963364,
+       "carmf_complementaire": 335.8232686408272,
+@@ -283359,17 +283359,17 @@
+      "droits_acquis": null,
+      "fiabilite": "estimee",
+      "garantie_vieillesse": null,
+-     "pension_annuelle": 38527.13706803509,
+-     "pension_annuelle_euros_constants": 45490.14018356101,
+-     "pension_mensuelle": 3210.5947556695905,
+-     "pension_totale": 38527.13706803509,
+-     "pension_totale_euros_constants": 45490.14018356101,
+-     "pension_totale_mensuelle": 3210.5947556695905,
++     "pension_annuelle": 38610.15953678509,
++     "pension_annuelle_euros_constants": 45588.167289368364,
++     "pension_mensuelle": 3217.513294732091,
++     "pension_totale": 38610.15953678509,
++     "pension_totale_euros_constants": 45588.167289368364,
++     "pension_totale_mensuelle": 3217.513294732091,
+      "rendement_cumule": 1.0,
+      "rente_capitalisation": 0.0,
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+-     "taux_remplacement": 0.9369162754238293,
++     "taux_remplacement": 0.9389352446002927,
+      "variation_vs_actuel": 0.0
+     },
+     "notionnel_retroactif": {
+@@ -283398,7 +283398,7 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.347196536926096,
+-     "variation_vs_actuel": -0.6294262934337052
++     "variation_vs_actuel": -0.6302231288869143
+     },
+     "notionnel_retroactif_employeur": {
+      "annees_part_employeur": {},
+@@ -283426,7 +283426,7 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.34852634576475244,
+-     "variation_vs_actuel": -0.628006946931207
++     "variation_vs_actuel": -0.6288068343700091
+     }
+    },
+    "unite": {
+@@ -283586,8 +283586,8 @@
+      "departs": [
+       {
+        "date_effet": "2029-02-01",
+-       "montant": 31090.93473954256,
+-       "montant_a_l_effet": 31090.93473954256,
++       "montant": 31182.336333333613,
++       "montant_a_l_effet": 31182.336333333613,
+        "motif": "depart",
+        "regimes": [
+         "asv_conventionnes",
+@@ -283610,9 +283610,9 @@
+      "par_regime": [
+       {
+        "date_effet": "2029-02-01",
+-       "detail": "1,261.66 points × valeur de service 12.451473 € × coefficient de majoration 1.0875",
+-       "montant": 17084.122367687287,
+-       "montant_a_l_effet": 17084.122367687287,
++       "detail": "1,268.41 points × valeur de service 12.451473 € × coefficient de majoration 1.0875",
++       "montant": 17175.52396147834,
++       "montant_a_l_effet": 17175.52396147834,
+        "regime": "asv_conventionnes"
+       },
+       {
+@@ -283630,12 +283630,12 @@
+        "regime": "carmf_complementaire"
+       }
+      ],
+-     "pension_annuelle": 43512.17994179718,
+-     "pension_annuelle_euros_constants": 41305.47189356915,
++     "pension_annuelle": 43603.58153558823,
++     "pension_annuelle_euros_constants": 41392.23808106915,
+      "pension_hors_repartition": 0.0,
+-     "pension_mensuelle": 3626.0149951497647,
+-     "taux_remplacement": 0.8314074210090493,
+-     "total_contributif": 43512.17994179718
++     "pension_mensuelle": 3633.6317946323525,
++     "taux_remplacement": 0.8331538736913001,
++     "total_contributif": 43603.58153558823
+     },
+     "notionnel_liberal": {
+      "annees_part_employeur": {},
+@@ -283701,7 +283701,7 @@
+      "rente_capitalisation_obligatoire": 833.4887371714921,
+      "rente_capitalisation_volontaire": 416.74436858574603,
+      "taux_remplacement": 0.3552664938024857,
+-     "variation_vs_actuel": -0.5697529531511727
++     "variation_vs_actuel": -0.5706548347035809
+     },
+     "notionnel_prospectif": {
+      "annees_part_employeur": {},
+@@ -283734,7 +283734,7 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.6891391274518661,
+-     "variation_vs_actuel": -0.17111742084827342
++     "variation_vs_actuel": -0.17285492006581527
+     },
+     "notionnel_prospectif_employeur": {
+      "annees_part_employeur": {},
+@@ -283767,7 +283767,7 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.6891391274518661,
+-     "variation_vs_actuel": -0.17111742084827342
++     "variation_vs_actuel": -0.17285492006581527
+     },
+     "notionnel_retroactif": {
+      "annees_part_employeur": {},
+@@ -283796,7 +283796,7 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.34463132651261524,
+-     "variation_vs_actuel": -0.5854844233957539
++     "variation_vs_actuel": -0.5863533287245953
+     },
+     "notionnel_retroactif_employeur": {
+      "annees_part_employeur": {},
+@@ -283825,7 +283825,7 @@
+      "rente_capitalisation_obligatoire": 0.0,
+      "rente_capitalisation_volontaire": 0.0,
+      "taux_remplacement": 0.34463132651261524,
+-     "variation_vs_actuel": -0.5854844233957539
++     "variation_vs_actuel": -0.5863533287245953
+     }
+    },
+    "unite": {
+diff --git a/tests/temoins/sorties.json b/tests/temoins/sorties.json
+index 3c2638d..83b1f16 100644
+--- a/tests/temoins/sorties.json
++++ b/tests/temoins/sorties.json
+@@ -2931,7 +2931,7 @@
+    "table": "unisexe"
+   },
+   "script": "comparer-droit.mjs",
+-  "sortie": "bb4dabb7df446a62"
++  "sortie": "ec34f9b69e796bc1"
+  },
+  "105c069054b38fb0": {
+   "entree": {
+@@ -4705,7 +4705,7 @@
+    "table": "unisexe"
+   },
+   "script": "comparer-liquidation.mjs",
+-  "sortie": "be0c4bf10867967d"
++  "sortie": "f16f8e9c99c36326"
+  },
+  "1a2f79ee4f4a851a": {
+   "entree": {
+@@ -5553,7 +5553,7 @@
+    "table": "unisexe"
+   },
+   "script": "comparer-droit.mjs",
+-  "sortie": "1e1924b3ebb662b3"
++  "sortie": "2f897be63d35defe"
+  },
+  "1e184c5b5ee1157d": {
+   "entree": {
+@@ -6021,7 +6021,7 @@
+    "table": "unisexe"
+   },
+   "script": "comparer-liquidation.mjs",
+-  "sortie": "f55936c592d5cf73"
++  "sortie": "eb52fd564690c780"
+  },
+  "203d45e2e8fb0416": {
+   "entree": {
+@@ -6855,7 +6855,7 @@
+    "table": "unisexe"
+   },
+   "script": "comparer-liquidation.mjs",
+-  "sortie": "86f5151f241c36e6"
++  "sortie": "6f3cb748780feb4b"
+  },
+  "240d98fa7bb6706b": {
+   "entree": {
+@@ -7343,7 +7343,7 @@
+    "table": "unisexe"
+   },
+   "script": "comparer-droit.mjs",
+-  "sortie": "e72dfe93498b6921"
++  "sortie": "6a0edb7c6c780d73"
+  },
+  "26ec5e599305ba8b": {
+   "entree": {
+@@ -9100,7 +9100,7 @@
+    "table": "unisexe"
+   },
+   "script": "comparer-liquidation.mjs",
+-  "sortie": "017f6746de2fc9e1"
++  "sortie": "f947fb95d4f1ca26"
+  },
+  "2d6c9afe832d8612": {
+   "entree": {
+@@ -10428,7 +10428,7 @@
+    "table": "unisexe"
+   },
+   "script": "comparer-droit.mjs",
+-  "sortie": "7c3147665eb2a99e"
++  "sortie": "2a24260ebfe01a57"
+  },
+  "336ff88b682b1e20": {
+   "entree": {
+@@ -10571,7 +10571,7 @@
+    "table": "unisexe"
+   },
+   "script": "comparer-liquidation.mjs",
+-  "sortie": "f55936c592d5cf73"
++  "sortie": "eb52fd564690c780"
+  },
+  "3439e84505519f38": {
+   "entree": {
+@@ -12726,7 +12726,7 @@
+    "table": "unisexe"
+   },
+   "script": "comparer-droit.mjs",
+-  "sortie": "61d7e4e468557cc8"
++  "sortie": "5f0a756b5c6be77e"
+  },
+  "3c955957e6efe6a5": {
+   "entree": {
+@@ -14895,7 +14895,7 @@
+    "table": "unisexe"
+   },
+   "script": "comparer-liquidation.mjs",
+-  "sortie": "62399d80cb26aeb4"
++  "sortie": "3c3b9a641198c41b"
+  },
+  "49464594917a9558": {
+   "entree": {
+@@ -21772,7 +21772,7 @@
+    "table": "unisexe"
+   },
+   "script": "comparer-droit.mjs",
+-  "sortie": "4743ca15c162238b"
++  "sortie": "b1a2bd18cd62c780"
+  },
+  "6f346592eb51a80b": {
+   "entree": {
+@@ -22532,7 +22532,7 @@
+    "table": "unisexe"
+   },
+   "script": "comparer-liquidation.mjs",
+-  "sortie": "ce1d802a820e6a52"
++  "sortie": "563301f302b29b1e"
+  },
+  "7341761f7ca73b6f": {
+   "entree": {
+@@ -25002,7 +25002,7 @@
+    "table": "unisexe"
+   },
+   "script": "comparer-liquidation.mjs",
+-  "sortie": "86f5151f241c36e6"
++  "sortie": "6f3cb748780feb4b"
+  },
+  "8152fb9ad5e7acc7": {
+   "entree": {
+@@ -27988,7 +27988,7 @@
+    "table": "unisexe"
+   },
+   "script": "comparer-droit.mjs",
+-  "sortie": "82ecfbd8977cb332"
++  "sortie": "1e2f13a2b47cbcbd"
+  },
+  "8f68a239141aa2ac": {
+   "entree": {
+@@ -29688,7 +29688,7 @@
+    "table": "unisexe"
+   },
+   "script": "comparer-droit.mjs",
+-  "sortie": "d05c2a412f3b2915"
++  "sortie": "7471b6c7fec4579d"
+  },
+  "978628d14b3d2f81": {
+   "entree": {
+@@ -31036,7 +31036,7 @@
+    "table": "unisexe"
+   },
+   "script": "comparer-liquidation.mjs",
+-  "sortie": "a63e3cae0b42db4a"
++  "sortie": "96d166cc39efdb59"
+  },
+  "9d3aeaa3fdb19e59": {
+   "entree": {
+@@ -31985,7 +31985,7 @@
+    "table": "unisexe"
+   },
+   "script": "comparer-droit.mjs",
+-  "sortie": "d7b0be635ca4894e"
++  "sortie": "e939d0b8c92847fd"
+  },
+  "a31b7f79422483e8": {
+   "entree": {
+@@ -37299,7 +37299,7 @@
+    "table": "unisexe"
+   },
+   "script": "comparer-liquidation.mjs",
+-  "sortie": "32cfdecedc0b0a2f"
++  "sortie": "16213e0613739f80"
+  },
+  "bf97180a3575f4ec": {
+   "entree": {
+@@ -38110,7 +38110,7 @@
+    "table": "unisexe"
+   },
+   "script": "comparer-liquidation.mjs",
+-  "sortie": "ce1d802a820e6a52"
++  "sortie": "563301f302b29b1e"
+  },
+  "c3634ed65e7000e7": {
+   "entree": {
+@@ -39304,7 +39304,7 @@
+    "table": "unisexe"
+   },
+   "script": "comparer-liquidation.mjs",
+-  "sortie": "a63e3cae0b42db4a"
++  "sortie": "96d166cc39efdb59"
+  },
+  "c9a7435d623230bf": {
+   "entree": {
+@@ -40268,7 +40268,7 @@
+    "table": "unisexe"
+   },
+   "script": "comparer-droit.mjs",
+-  "sortie": "38827eeec6ed9f1d"
++  "sortie": "7dfea29aa29befc4"
+  },
+  "ced70a586088f9d7": {
+   "entree": {
+@@ -41529,7 +41529,7 @@
+    "table": "unisexe"
+   },
+   "script": "comparer-droit.mjs",
+-  "sortie": "2b7d6acd378e114d"
++  "sortie": "59d375a53996528d"
+  },
+  "d3ea6b25cba46900": {
+   "entree": {
+@@ -43969,7 +43969,7 @@
+    "table": "unisexe"
+   },
+   "script": "comparer-liquidation.mjs",
+-  "sortie": "0f3addc78ff3f54c"
++  "sortie": "2dcf112af8ee1c48"
+  },
+  "df23c578f3fc31a6": {
+   "entree": {
+@@ -45530,7 +45530,7 @@
+    "table": "unisexe"
+   },
+   "script": "comparer-droit.mjs",
+-  "sortie": "aae2ec64c653f2e0"
++  "sortie": "532cc9a9f064cb69"
+  },
+  "e5f47fe21a8d7455": {
+   "entree": {
+@@ -45580,7 +45580,7 @@
+    "table": "unisexe"
+   },
+   "script": "comparer-droit.mjs",
+-  "sortie": "f6500c57e7b90e0a"
++  "sortie": "ca03b1c856930928"
+  },
+  "e64ac5cc7625a127": {
+   "entree": {
+@@ -47101,7 +47101,7 @@
+    "table": "unisexe"
+   },
+   "script": "comparer-droit.mjs",
+-  "sortie": "84f4b000b8c4f871"
++  "sortie": "6dd58620d8fcacd1"
+  },
+  "eecf4d1c411299d8": {
+   "entree": {
+@@ -49075,7 +49075,7 @@
+    "table": "unisexe"
+   },
+   "script": "comparer-liquidation.mjs",
+-  "sortie": "62399d80cb26aeb4"
++  "sortie": "3c3b9a641198c41b"
+  },
+  "f71069e82524c382": {
+   "entree": {
+@@ -49524,7 +49524,7 @@
+    "table": "unisexe"
+   },
+   "script": "comparer-liquidation.mjs",
+-  "sortie": "32cfdecedc0b0a2f"
++  "sortie": "16213e0613739f80"
+  },
+  "f91d3e395473afd2": {
+   "entree": {
+diff --git a/tests/temoins/valeurs.json b/tests/temoins/valeurs.json
+index 121fc25..a2bf16f 100644
+--- a/tests/temoins/valeurs.json
++++ b/tests/temoins/valeurs.json
+@@ -12,7 +12,7 @@
+   "valeur": "8320b50a8e185a69"
+  },
+  "test_cumul_activites.py::cumuls_tires_au_hasard": {
+-  "valeur": "f26854e1d77390d4"
++  "valeur": "9832d777ffe92df8"
+  },
+  "test_cycle_de_vie_portage.py::contributions agent_chemins_fer_secondaires-1930": {
+   "valeur": "713dde7075f725b1"
+@@ -228,6 +228,6 @@
+   "valeur": "b2ab98b567a93888"
+  },
+  "test_web.py::carrières tirées au hasard": {
+-  "valeur": "18366ab66f5ddb0e"
++  "valeur": "e87bafd114e957b8"
+  }
+ }
+diff --git a/tests/test_oracle.py b/tests/test_oracle.py
+index 2a606eb..0ec74e4 100644
+--- a/tests/test_oracle.py
++++ b/tests/test_oracle.py
+@@ -2829,7 +2829,7 @@ def test_le_temoin_des_exemples_officiels_est_source():
+         assert source["editeur"] in (
+             "service-public.gouv.fr", "Cnav", "ENIM", "CARCDSF", "CARMF",
+             "CAVAMAC", "Cour des comptes", "SRE", "COR", "CNRACL", "CNIEG",
+-            "Agirc-Arrco", "CRPCEN", "CLEISS", "Direction de la sécurité sociale",
++            "Agirc-Arrco", "CRPCEN", "CNBF", "CLEISS", "Direction de la sécurité sociale",
+             "Union Retraite", "Audiens", "Ircantec", "ERAFP", "Cipav", "RSI",
+         ), exemple["id"]
+         assert len(source["reference"].split()) >= 4, exemple["id"]

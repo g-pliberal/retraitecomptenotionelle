@@ -1,0 +1,477 @@
+--- a/data/reference/regles/reversion_crpcen.yaml
++++ b/data/reference/regles/reversion_crpcen.yaml
+@@ -5,8 +5,14 @@
+   90-1215, article 113) : 50 % de la pension obtenue par l'assuré ou qu'il aurait pu
+   obtenir au jour de son décès, sans condition d'âge ni de ressources, sous la
+   condition d'antériorité ou de durée du mariage de L. 39 du code des pensions, que
+-  l'article rend applicable avec L. 43 à L. 46 depuis le 5 mai 2006 ; avant, la moitié
+-  de la pension du mari pensionné, à la veuve, aux mêmes conditions de mariage.
++  l'article rend applicable avec L. 43 à L. 46 depuis le 5 mai 2006. Avant, la moitié
++  de la pension du mari à la veuve : aux mêmes conditions de mariage depuis le 1er avril
++  1974 (décret n° 74-238), partagée depuis le 18 juillet 1978 avec les divorcées non
++  remariées au prorata des mariages (loi n° 78-753, article 42 ; décret n° 51-721,
++  article 39 ter ; décret n° 90-1215, article 119) ; sans que la durée du mariage au
++  décès supplée à son antériorité depuis le 1er juillet 1951 (décret n° 51-721, article
++  37). Sous le décret du 30 juin 1939 (article 41), la moitié de la pension au
++  conjoint, veuve ou veuf.
+ domaine: reversion
+ regimes:
+ - crpcen
+@@ -26,22 +32,163 @@
+ - la pension de réversion du survivant, à la CRPCEN
+ dates_qui_decident:
+ - liquidation.date_effet
+-# Les versions forment un partage de la date d'effet de la réversion (§ 4.1) : la
+-# veuve seule jusqu'au 4 mai 2006, le conjoint depuis. Le moteur les lit par la
+-# branche de la fonction publique (MOITIE_SOUS_CONDITION_DE_MARIAGE, dans
+-# droit/reversion.py et son jumeau) : le taux, et la condition de mariage.
++# Les versions forment un partage de la date d'effet de la réversion (§ 4.1) : le
++# conjoint, veuve ou veuf, sous le décret du 30 juin 1939 ; la veuve seule du
++# 1er juillet 1951 au 17 juillet 1978, aux conditions de mariage de 1951 puis de
++# 1974 ; la veuve et les divorcées non remariées jusqu'au 4 mai 2006 ; le conjoint
++# depuis. Le moteur les lit par la branche de la fonction publique
++# (MOITIE_SOUS_CONDITION_DE_MARIAGE, dans droit/reversion.js) : le taux, et la
++# condition de mariage. Avant 1974, aucune durée de mariage au décès ne suffit :
++# `mariage_minimum_annees: 100` le dit au moteur, qui lirait `null` comme zéro.
+ versions:
+-- id: avant_1990
+-  statut: supposee
+-  hypothese: >-
+-    le décret n° 51-721, qui réglait la caisse avant le décret n° 90-1215, n'a pas été
+-    relu sur ce point ; on lui prête la règle de 1990
+-  fiabilite: moyenne
++- id: conjoints_1939
++  statut: lue
++  textes:
++  - id: JORFTEXT000000664989
++    article: décret du 30 juin 1939, articles 41 et 44
++    en_vigueur: 1939-07-01
++    publie_le: 1939-07-02
++    citation: >-
++      article 41 : « Au décès d'un clerc ou d'un employé retraité de vieillesse ou
++      d'invalidité, le conjoint non séparé de corps a droit à une pension égale à la
++      moitié de celle dont jouissait son conjoint prédécédé. Cette pension n'est accordée
++      au conjoint que si son mariage a été contracté deux ans au moins avant l'entrée en
++      jouissance de la pension ou deux ans avant la maladie ou l'accident suivi
++      d'invalidité, ou s'il existe un enfant né ou à naître de leur mariage. » ; article
++      44, § 1er : « En cas de décès d'un assuré non retraité, sous les réserves prévues
++      aux articles 41 et suivants, le conjoint ou les orphelins, ou les ascendants
++      survivants, ont droit à une pension égale à la pension de réversion qui leur aurait
++      été attribuée : 1° Si l'assuré avait demandé la liquidation de sa pension de
++      vieillesse au jour de son décès ; 2° Si l'assuré, ayant quinze années de versements
++      ou périodes assimilées au moins, avait eu droit à une pension d'invalidité au jour
++      de son décès. »
++    lu_le: 2026-11-29
++  bornes:
++    liquidation.date_effet: [null, 1951-07-01]
++  contenu:
++    droit: la moitié de la pension du défunt
++    beneficiaire: le conjoint non séparé de corps, veuve ou veuf
++    conditions: >-
++      un mariage contracté deux ans au moins avant l'entrée en jouissance de la pension,
++      ou avant la maladie ou l'accident suivi d'invalidité, ou un enfant né ou à naître
++      du mariage ; aucune durée de mariage au décès n'y supplée. L'assuré mort avant sa
++      retraite ne laisse de pension que s'il pouvait demander la sienne au jour de son
++      décès, ou si, comptant quinze années de versements, il avait droit à une pension
++      d'invalidité ; sinon, un capital de la moitié du salaire annuel moyen (article 44,
++      § 2). Chaque orphelin a 10 % de la pension jusqu'à dix-sept ans, et les ascendants
++      à charge 30 % à défaut de conjoint et d'orphelins (articles 41 et 43), hors du
++      modèle. Le décret ne s'applique qu'à dater du 1er juillet 1939 (article 54) : la
++      version lui prête ses règles depuis la loi du 12 juillet 1937
++    parametres:
++      taux: 0.50
++      ex_conjoints: aucun
++      beneficiaire: conjoint
++      mariage_services_minimum_annees: 2
++      mariage_minimum_annees: 100
++      age_minimum: null
++      fiabilite: haute
++  exemples: aucun trouvé
++  exemples_cherches: >-
++    le 29 novembre 2026, dans les exemples officiels du dépôt
++    (tests/temoins/exemples_officiels.yaml) : les trois cas de la CRPCEN prennent effet
++    après 2008, et aucun n'est une réversion
++- id: veuves_1951
++  statut: lue
++  textes:
++  - id: JORFTEXT000000317886
++    article: décret n° 51-721 du 8 juin 1951, article 37, rédaction d'origine
++    en_vigueur: 1951-07-01
++    publie_le: 1951-06-09
++    citation: >-
++      « Au décès d'un clerc ou d'un employé, retraité de vieillesse ou d'invalidité, la
++      veuve non séparée de corps a droit à une pension égale à la moitié de celle dont
++      jouissait son mari. Cette pension de veuve n'est accordée qu'à la condition que le
++      mariage ait été contracté deux ans au moins avant la cessation d'activité du mari,
++      sauf si un ou plusieurs enfants sont issus du mariage antérieurement à ladite
++      cessation. »
++    lu_le: 2026-11-29
++  - id: LEGIARTI000006773252
++    article: décret n° 51-721 du 8 juin 1951, article 39
++    en_vigueur: 1951-07-01
++    citation: >-
++      « En cas de décès d'un assuré non retraité, ayant quinze années au moins de
++      versements ou périodes assimilées, et sous les réserves prévues à l'article 37 du
++      présent décret, la veuve ou les orphelins survivants ont droit à une pension égale
++      à celle qui leur aurait été attribuée si le de cujus avait atteint, au jour de son
++      décès, l'âge requis pour avoir droit à la pension de vieillesse et en avait
++      demandé la liquidation. »
++    lu_le: 2026-11-24
++  nee_de: JORFTEXT000000317886
++  bornes:
++    liquidation.date_effet: [1951-07-01, 1974-04-01]
++  contenu:
++    droit: la moitié de la pension du mari
++    beneficiaire: la veuve non séparée de corps ; le veuf n'a rien
++    conditions: >-
++      un mariage contracté deux ans au moins avant la cessation d'activité du mari, ou
++      un enfant issu du mariage avant cette cessation ; aucune durée de mariage au décès
++      n'y supplée. L'assuré mort avant sa retraite devait compter quinze années de
++      versements (article 39). Chaque orphelin a 10 % de la pension jusqu'à vingt et un
++      ans (article 38), hors du modèle
++    parametres:
++      taux: 0.50
++      ex_conjoints: aucun
++      beneficiaire: veuve
++      mariage_services_minimum_annees: 2
++      mariage_minimum_annees: 100
++      age_minimum: null
++      fiabilite: haute
++  exemples: aucun trouvé
++  exemples_cherches: >-
++    le 29 novembre 2026, dans les exemples officiels du dépôt
++    (tests/temoins/exemples_officiels.yaml) : les trois cas de la CRPCEN prennent effet
++    après 2008, et aucun n'est une réversion
++- id: veuves_1974
++  statut: lue
++  textes:
++  - id: JORFTEXT000000875979
++    article: décret n° 74-238 du 6 mars 1974, articles 7 et 8
++    en_vigueur: 1974-04-01
++    publie_le: 1974-03-15
++    citation: >-
++      article 37 : « La pension est accordée à la veuve lorsqu'elle justifie de l'une
++      des conditions suivantes : a) Un ou plusieurs enfants sont issus du mariage ; b)
++      Le mariage a été contracté deux ans au moins avant la cessation d'activité du
++      mari ; c) Le mariage, antérieur ou postérieur à la cessation de l'activité, a duré
++      au moins quatre années à la date du décès. L'entrée en jouissance de la pension
++      obtenue en application du c est fixée à l'âge prévu au premier alinéa du
++      paragraphe 1er de l'article 22. » ; article 39 : en cas de décès d'un assuré non
++      retraité, la veuve a droit à la pension qui lui aurait été attribuée s'il avait
++      atteint l'âge requis pour une pension de retraite ou une pension
++      proportionnelle, s'il existe un enfant issu du mariage, ou si le mariage a été
++      contracté deux ans au moins avant le décès
++    lu_le: 2026-11-29
++  - id: JORFTEXT000000699917
++    article: décret n° 77-44 du 12 janvier 1977, article 9 (article 39 bis)
++    en_vigueur: 1977-02-01
++    publie_le: 1977-01-19
++    citation: >-
++      « Sous réserve de satisfaire à la condition d'antériorité de mariage prévue à
++      l'article 37 précédent, le conjoint survivant d'une femme assurée peut prétendre à
++      une pension égale à 50 p. 100 de la pension obtenue par elle ou qu'elle aurait pu
++      obtenir le jour de son décès s'il est justifié qu'au décès de sa femme l'intéressé
++      est atteint d'une infirmité ou maladie incurable le rendant définitivement
++      incapable de travailler. »
++    lu_le: 2026-11-29
++  nee_de: JORFTEXT000000875979
+   bornes:
+-    liquidation.date_effet: [null, 1990-12-30]
++    liquidation.date_effet: [1974-04-01, 1978-07-18]
+   contenu:
+     droit: la moitié de la pension du mari
+-    beneficiaire: la veuve
++    beneficiaire: >-
++      la veuve ; depuis le 1er février 1977, le veuf d'une assurée s'il est
++      définitivement incapable de travailler (article 39 bis)
++    conditions: >-
++      un enfant issu du mariage, ou un mariage contracté deux ans au moins avant la
++      cessation d'activité du mari, ou un mariage de quatre ans au décès — la pension
++      n'étant servie, dans ce dernier cas, qu'à soixante ans, l'âge du premier alinéa
++      du § 1 de l'article 22 ; l'assuré mort avant sa retraite : un enfant, ou deux ans
++      de mariage au décès (article 39, sans plus de condition de quinze années)
+     parametres:
+       taux: 0.50
+       ex_conjoints: aucun
+@@ -49,33 +196,158 @@
+       mariage_services_minimum_annees: 2
+       mariage_minimum_annees: 4
+       age_minimum: null
+-      fiabilite: moyenne
++      fiabilite: haute
+   exemples: aucun trouvé
++  exemples_cherches: >-
++    le 29 novembre 2026, dans les exemples officiels du dépôt
++    (tests/temoins/exemples_officiels.yaml) : les trois cas de la CRPCEN prennent effet
++    après 2008, et aucun n'est une réversion
++- id: divorcees_1978
++  statut: lue
++  textes:
++  - id: LEGIARTI000006528269
++    article: loi n° 78-753 du 17 juillet 1978, article 42
++    en_vigueur: 1978-07-18
++    citation: >-
++      « Les dispositions de l'article L. 351-2 du Code de la sécurité sociale
++      s'appliquent également dans les régimes spéciaux visés à l'article L. 3 du même
++      code »
++    lu_le: 2026-11-24
++  - id: LEGIARTI000006528270
++    article: loi n° 78-753 du 17 juillet 1978, article 42, I
++    en_vigueur: 1982-07-14
++    citation: >-
++      « le conjoint séparé de corps ou divorcé, sauf si ce dernier s'est remarié avant
++      le décès de son ancien conjoint, a droit à la pension de réversion, quelle que soit
++      la forme du divorce » ; la pension « est partagée [...] entre les conjoints
++      survivants ou divorcés, au prorata de la durée respective de chaque mariage »
++    lu_le: 2026-11-24
++  - id: LEGIARTI000006773249
++    article: décret n° 51-721 du 8 juin 1951, article 37
++    en_vigueur: 1985-10-12
++    citation: >-
++      « la conjointe survivante ou l'ex-conjointe divorcée a droit sous réserve des
++      dispositions de l'article 39 ter à une pension égale à la moitié de celle dont
++      jouissait son mari »
++    lu_le: 2026-11-24
++  - id: LEGIARTI000006773254
++    article: décret n° 51-721 du 8 juin 1951, article 39 bis
++    en_vigueur: 1985-10-12
++    citation: >-
++      « le conjoint survivant ou l'ex-conjoint divorcé d'une femme assurée peut [...]
++      prétendre à une pension égale à 50 p. 100 de la pension obtenue par elle ou
++      qu'elle aurait pu obtenir le jour de son décès s'il est justifié qu'au décès de sa
++      femme l'intéressé est atteint d'une infirmité ou maladie incurable le rendant
++      définitivement incapable de travailler »
++    lu_le: 2026-11-24
++  - id: LEGIARTI000006773255
++    article: décret n° 51-721 du 8 juin 1951, article 39 ter
++    en_vigueur: 1985-10-12
++    citation: >-
++      « I - L'ex-conjoint divorcé sauf si celui-ci s'est remarié avant le décès de
++      l'assuré a droit à la pension prévue soit à l'article 37, soit à l'article 39, soit
++      à l'article 39 bis. [...] III - Lorsqu'au décès de l'assuré, il existe plusieurs
++      ayants droit à la pension définie au I, celle-ci est répartie entre eux au prorata
++      de la durée respective de chaque mariage. [...] V - Les dispositions du I et du III
++      du présent article s'appliquent à compter de la date d'effet de l'article 42 de la
++      loi n° 78-753 du 17 juillet 1978. »
++    lu_le: 2026-11-24
++  nee_de: LEGIARTI000006528269
++  bornes:
++    liquidation.date_effet: [1978-07-18, 1990-12-30]
++  contenu:
++    droit: >-
++      la moitié de la pension du mari, partagée entre la veuve et les ex-conjointes
++      divorcées qui ne se sont pas remariées avant le décès, au prorata de la durée de
++      chaque mariage
++    beneficiaire: >-
++      la veuve et l'ex-conjointe divorcée non remariée ; le veuf, et l'ex-conjoint
++      divorcé d'une assurée, seulement s'il est définitivement incapable de travailler
++      (article 39 bis)
++    conditions: >-
++      un enfant issu du mariage, ou un mariage contracté deux ans au moins avant la
++      cessation d'activité du mari, ou un mariage de quatre ans au décès — la pension
++      n'étant servie, dans ce dernier cas, qu'à l'âge du premier alinéa du § 1 de
++      l'article 22 ; l'assuré mort avant sa retraite : un enfant, ou deux ans de
++      mariage au décès (article 39, 1°)
++    parametres:
++      taux: 0.50
++      ex_conjoints: non_remaries
++      beneficiaire: veuve
++      mariage_services_minimum_annees: 2
++      mariage_minimum_annees: 4
++      age_minimum: null
++      fiabilite: haute
++  exemples: aucun trouvé
++  exemples_cherches: >-
++    le 24 novembre 2026, dans les exemples officiels du dépôt
++    (tests/temoins/exemples_officiels.yaml) : les trois cas de la CRPCEN prennent effet
++    après 2008, et aucun n'est une réversion
+ - id: veuves_1990
+   statut: lue
+   textes:
+-  - {id: LEGIARTI000006775282, article: "décret n° 90-1215, article 113", en_vigueur: 1990-12-30}
++  - id: LEGIARTI000006775282
++    article: décret n° 90-1215, article 113
++    en_vigueur: 1990-12-30
++    citation: >-
++      « Au décès d'un clerc ou d'un employé titulaire d'une pension de vieillesse de la
++      C.R.P.C.E.N., la conjointe survivante a droit à une pension de réversion égale à la
++      moitié de celle dont jouissait son mari. »
++    lu_le: 2026-11-24
++  - id: LEGIARTI000006775289
++    article: décret n° 90-1215, article 117
++    en_vigueur: 1990-12-30
++    citation: >-
++      « Le conjoint survivant d'une femme assurée [...] peut prétendre à une pension
++      égale à 50 p. 100 de la pension de vieillesse ou d'invalidité obtenue par elle
++      [...] s'il est justifié qu'au décès de sa femme l'intéressé est atteint d'une
++      infirmité ou maladie incurable le rendant définitivement incapable de travailler. »
++    lu_le: 2026-11-24
++  - id: LEGIARTI000006775290
++    article: décret n° 90-1215, article 118
++    en_vigueur: 1990-12-30
++    citation: « La pension de réversion est maintenue en cas de remariage de son bénéficiaire. »
++    lu_le: 2026-11-24
++  - id: LEGIARTI000006775291
++    article: décret n° 90-1215, article 119
++    en_vigueur: 1990-12-30
++    citation: >-
++      « Le conjoint divorcé non remarié est assimilé à un conjoint survivant pour
++      l'application du présent chapitre ; dans cette situation, les dispositions prévues
++      aux articles L. 353-3, sauf le troisième alinéa, R. 353-4 et R. 353-5 du code de la
++      sécurité sociale sont rendues applicables aux intéressés à l'exception des
++      conditions d'âge, de ressources et de durée de mariage. »
++    lu_le: 2026-11-24
+   nee_de: LEGIARTI000006775282
+   bornes:
+     liquidation.date_effet: [1990-12-30, 2006-05-05]
+   contenu:
+     droit: >-
+       « une pension de réversion égale à la moitié de celle dont jouissait son mari »,
+-      au décès d'un clerc ou employé « titulaire d'une pension de vieillesse »
+-    beneficiaire: la conjointe survivante
++      au décès d'un clerc ou employé « titulaire d'une pension de vieillesse », partagée
++      avec les conjointes divorcées non remariées « au prorata de la durée respective de
++      chaque mariage » (article 119 et L. 353-3, deuxième alinéa)
++    beneficiaire: >-
++      la conjointe survivante et la conjointe divorcée non remariée ; le veuf seulement
++      s'il est définitivement incapable de travailler (article 117)
+     conditions: >-
+       un enfant issu du mariage, ou un mariage contracté deux ans au moins avant la
+       cessation d'activité du mari, ou un mariage de quatre ans au décès — la pension
+-      n'étant servie, dans ce dernier cas, qu'à soixante ans
++      n'étant servie, dans ce dernier cas, qu'à soixante ans ; la pension est maintenue
++      au remariage (article 118)
+     parametres:
+       taux: 0.50
+-      ex_conjoints: aucun
++      ex_conjoints: non_remaries
+       beneficiaire: veuve
+       mariage_services_minimum_annees: 2
+       mariage_minimum_annees: 4
+       age_minimum: null
+       fiabilite: haute
+   exemples: aucun trouvé
++  exemples_cherches: >-
++    le 24 novembre 2026, dans les exemples officiels du dépôt
++    (tests/temoins/exemples_officiels.yaml) : les trois cas de la CRPCEN prennent effet
++    après 2008, et aucun n'est une réversion
+ - id: conjoints_2006
+   statut: lue
+   textes:
+@@ -104,16 +376,43 @@
+       fiabilite: haute
+   exemples: aucun trouvé
+ approximations:
+-- version: [avant_1990, veuves_1990]
++- version: [veuves_1974, divorcees_1978, veuves_1990]
+   ecart: >-
+     la veuve dont le seul titre est un mariage de quatre ans au décès reçoit la
+-    réversion dès le décès, et non à soixante ans ; le veuf la reçoit comme la veuve
++    réversion dès le décès, et non à soixante ans
++  effet: non mesuré
++- version: [veuves_1951, veuves_1974, divorcees_1978, veuves_1990]
++  ecart: >-
++    le veuf la reçoit comme la veuve, alors que le texte ne la lui donne pas du 1er
++    juillet 1951 au 31 janvier 1977, puis seulement s'il est définitivement incapable
++    de travailler (article 39 bis du décret n° 51-721, article 117 du décret n°
++    90-1215) : le moteur n'a pas de paramètre qui retire la réversion au veuf (à
++    créer, avec son test)
++  effet: non mesuré
++- version: [conjoints_1939, veuves_1951]
++  ecart: >-
++    l'assuré mort avant sa retraite laisse la réversion de la pension qu'il aurait pu
++    obtenir au jour de son décès sans autre condition, alors qu'il devait, sous le
++    décret du 30 juin 1939, pouvoir demander sa pension ce jour-là, ou compter quinze
++    années de versements et avoir droit à une pension d'invalidité, un capital tenant
++    lieu de pension sinon (article 44), et, du 1er juillet 1951 au 31 mars 1974,
++    compter quinze années de versements (article 39 du décret n° 51-721) : le moteur
++    n'a pas de paramètre qui le dise (à créer, avec son test)
++  effet: non mesuré
++- version: [divorcees_1978, veuves_1990]
++  ecart: >-
++    le partage au prorata des mariages lit les précédents conjoints que la saisie
++    déclare, deux au plus, non remariés au décès ; la divorcée remariée dont la
++    nouvelle union a cessé sans droit à réversion, qui peut faire valoir le sien s'il
++    n'est ouvert à aucun autre ayant cause (article 39 ter, II, depuis le 1er décembre
++    1982 ; article 120), n'est pas portée
+   effet: non mesuré
+ - ecart: >-
+     la condition de mariage tient le départ, ou le décès qui le précède, pour la
+     cessation d'activité, et tout enfant déclaré pour un enfant issu du mariage ; la
+-    pension d'orphelin (L. 40, rendu applicable par l'article 113) n'est pas portée ;
+-    les montants sont ceux de l'année du décès
++    pension d'orphelin (article 41 du décret du 30 juin 1939, article 38 du décret n°
++    51-721, L. 40 rendu applicable par l'article 113) n'est pas portée ; les montants
++    sont ceux de l'année du décès
+   effet: non mesuré
+ - ecart: >-
+     la pension que l'assuré mort avant son départ « aurait pu obtenir au jour de son
+@@ -133,19 +432,43 @@
+   mariage_des_conjoints: >-
+     la condition d'antériorité du mariage, quand sa date n'est pas déclarée
+   conjoint_de_l_autre_sexe: >-
+-    la veuve, seule bénéficiaire avant le 5 mai 2006, quand le sexe du conjoint n'est
++    la veuve, seule bénéficiaire du 1er juillet 1951 au 4 mai 2006, le veuf incapable
++    de travailler excepté depuis le 1er février 1977, quand le sexe du conjoint n'est
+     pas dit
+   deces_apres_le_depart: >-
+     la réversion que la page montre sans décès déclaré, pour un décès supposé juste
+     après le départ, ou cette année pour qui est déjà parti
+ sources:
+-  lu_le: 2026-10-09
++  lu_le: 2026-11-29
+   prochaine_relecture: 2027-03-31
+   a_relire:
+   - >-
+-    Le décret n° 51-721, qui réglait la caisse avant 1990 : la version avant_1990 lui
+-    prête la règle de 1990.
++    Les décrets n° 46-2581 du 21 novembre 1946 et n° 50-676 du 14 juin 1950, qui
++    « révisent » les pensions de vieillesse, d'invalidité et de réversion du décret du
++    30 juin 1939, ne sont qu'en notice (JORFTEXT000000318329, JORFTEXT000000493150) :
++    on les tient pour des revalorisations des pensions servies, sans effet sur les
++    conditions de la réversion.
+   lectures:
++  - type: jorf
++    reference: >-
++      décret du 30 juin 1939 (JORFTEXT000000664989), articles 41 à 44 et 54, au Journal
++      officiel du 2 juillet 1939 ; décret n° 51-721, rédaction d'origine
++      (JORFTEXT000000317886), articles 37 à 39, au Journal officiel du 9 juin 1951 ;
++      décret n° 74-238 (JORFTEXT000000875979), articles 7 et 8, au Journal officiel du
++      15 mars 1974 ; décret n° 77-44 (JORFTEXT000000699917), article 9, au Journal
++      officiel du 19 janvier 1977 : fac-similés téléchargés de Légifrance depuis un
++      poste du propriétaire, lus le 29 novembre 2026
++    date: 2026-11-29
++  - type: legifrance
++    reference: >-
++      loi n° 78-753 du 17 juillet 1978, article 42, ses deux rédactions de 1978 et de
++      1982 (LEGIARTI000006528269, LEGIARTI000006528270) ; décret n° 51-721, articles 37
++      à 39 ter dans leurs rédactions de 1985 et article 39 dans celle de 1951
++      (LEGIARTI000006773249 à LEGIARTI000006773255, LEGIARTI000006773252) ; décret n°
++      90-1215, articles 113 à 120 dans leurs rédactions de 1990 (LEGIARTI000006775282 à
++      LEGIARTI000006775292) ; notices JORF des décrets n° 74-238, 77-44 et 85-1093 ; lus
++      le 24 novembre 2026 dans l'index LEGI et JORF du dépôt, à jour au 23 novembre
++    date: 2026-11-24
+   - type: legifrance
+     reference: >-
+       décret n° 90-1215, article 113, ses trois rédactions dans l'index LEGI
+@@ -191,6 +514,20 @@
+   sur la pension qu'il aurait pu obtenir au jour de son décès ; le partage entre
+   conjoints au prorata des mariages, et la perte de la réversion au remariage ou au
+   concubinage notoire du survivant (L. 43 à L. 46).
++- >-
++  2026-11-24 — proposition de la préparation de la CRPCEN (hors de main) : la version
++  avant_1990 se partage au 18 juillet 1978, où la loi n° 78-753 étend aux régimes
++  spéciaux le partage avec les divorcées non remariées, que le décret de 1985 date de
++  ce jour (article 39 ter, V) ; la version de 1990 partage aussi (article 119), et la
++  réversion y est maintenue au remariage (article 118).
++- >-
++  2026-11-29 — la proposition relue sur les fac-similés du Journal officiel : la
++  version veuves_avant_1978, supposée, se partage en trois versions lues. Le conjoint,
++  veuve ou veuf, a la moitié de la pension sous le décret du 30 juin 1939 ; la veuve
++  seule, du 1er juillet 1951 au 31 mars 1974, sans que la durée du mariage au décès
++  supplée à son antériorité ; la veuve, aux trois conditions du décret n° 74-238,
++  depuis le 1er avril 1974, et le veuf incapable de travailler depuis le 1er février
++  1977.
+ effet: >-
+   Tout conjoint d'un clerc ou employé de notaire : la moitié de sa pension, sans âge ni
+   ressources, dès que le mariage remplit la condition de L. 39, partagée avec les

@@ -1,0 +1,854 @@
+diff --git a/data/reference/legislation/journal_de_veille/2026-11-20-carmf-les-points-d-avant-1996.yaml b/data/reference/legislation/journal_de_veille/2026-11-20-carmf-les-points-d-avant-1996.yaml
+new file mode 100644
+index 0000000..fc7e0f5
+--- /dev/null
++++ b/data/reference/legislation/journal_de_veille/2026-11-20-carmf-les-points-d-avant-1996.yaml
+@@ -0,0 +1,24 @@
++date: "2026-11-20"
++session: "action 191 : la complémentaire des médecins compte ses points d'avant 1996"
++consulte: >-
++  L'index du Journal officiel du dépôt, à jour au 16 novembre 2026 : les
++  arrêtés d'approbation des statuts du régime complémentaire de la CARMF du
++  28 août 2006 (JORFTEXT000000459576), du 7 septembre 2007
++  (JORFTEXT000000647858), du 1er avril 2008 (JORFTEXT000018605099), du 9 août
++  2010 (JORFARTI000022758875) et du 7 octobre 2014 (JORFARTI000029623661) ;
++  les décrets de cotisation de 1992, 1995 et 1996 (JORFARTI000001185669,
++  JORFARTI000001589943, JORFARTI000002114978). « La chronologie des chiffres
++  de la CARMF 2025 », PDF de la caisse relu le 20 novembre 2026, pages 20, 26,
++  95 et 96.
++trouve: >-
++  Les statuts d'avant 2017 ne sont pas au Journal officiel, qui n'en publie
++  que les modifications. La chronologie de la caisse suffit : le forfait
++  rapporte quatre points, la proportionnelle de 1983 à 1995 achète au même
++  prix entre un plancher et un plafond, à partir de la quatrième année
++  d'affiliation de 1983 à 1990, et les points d'avant 1991 sont portés par
++  1,33. Corrigé par les données. Détail :
++  docs/feuille_de_route/191/2026-11-20-carmf-les-points-d-avant-1996.md.
++reste: >-
++  Le texte de l'article 19 des anciens statuts, hors de portée. Le délai de
++  trois ans de 1991 à 1995, le partage du forfait l'année du départ, les
++  points gratuits de l'exonéré. Un exemple chiffré de la caisse.
+diff --git a/data/reference/regimes/carmf_complementaire.yaml b/data/reference/regimes/carmf_complementaire.yaml
+index 1b4733a..69d4ffc 100644
+--- a/data/reference/regimes/carmf_complementaire.yaml
++++ b/data/reference/regimes/carmf_complementaire.yaml
+@@ -686,6 +686,11 @@ periodes:
+     taux_cotisation_retraite: 0.0200
+     cotisation_forfaitaire_euros: 1679.38
+     cotisation_forfaitaire_annee: 1983
++    borne_basse_par_annee:
++      1983: 16769.39
++    borne_haute_par_annee:
++      1983: 38112.25
++    dispense_de_debut: {annees: 3, part: proportionnelle, depuis: 1983}
+     decote_par_trimestre: 0.0125
+     surcote_par_trimestre: null
+     avantages_non_contributifs: [reversion, majoration_enfants]
+@@ -709,6 +714,11 @@ periodes:
+     taux_cotisation_retraite: 0.0200
+     cotisation_forfaitaire_euros: 1803.78
+     cotisation_forfaitaire_annee: 1984
++    borne_basse_par_annee:
++      1984: 18293.88
++    borne_haute_par_annee:
++      1984: 41161.23
++    dispense_de_debut: {annees: 3, part: proportionnelle, depuis: 1983}
+     decote_par_trimestre: 0.0125
+     surcote_par_trimestre: null
+     avantages_non_contributifs: [reversion, majoration_enfants]
+@@ -727,6 +737,11 @@ periodes:
+     taux_cotisation_retraite: 0.0200
+     cotisation_forfaitaire_euros: 1864.15
+     cotisation_forfaitaire_annee: 1985
++    borne_basse_par_annee:
++      1985: 19056.13
++    borne_haute_par_annee:
++      1985: 42685.72
++    dispense_de_debut: {annees: 3, part: proportionnelle, depuis: 1983}
+     decote_par_trimestre: 0.0125
+     surcote_par_trimestre: null
+     avantages_non_contributifs: [reversion, majoration_enfants]
+@@ -745,6 +760,11 @@ periodes:
+     taux_cotisation_retraite: 0.0200
+     cotisation_forfaitaire_euros: 1975.74
+     cotisation_forfaitaire_annee: 1986
++    borne_basse_par_annee:
++      1986: 20580.62
++    borne_haute_par_annee:
++      1986: 45734.71
++    dispense_de_debut: {annees: 3, part: proportionnelle, depuis: 1983}
+     decote_par_trimestre: 0.0125
+     surcote_par_trimestre: null
+     avantages_non_contributifs: [reversion, majoration_enfants]
+@@ -763,6 +783,11 @@ periodes:
+     taux_cotisation_retraite: 0.0200
+     cotisation_forfaitaire_euros: 2037.94
+     cotisation_forfaitaire_annee: 1987
++    borne_basse_par_annee:
++      1987: 21342.86
++    borne_haute_par_annee:
++      1987: 53357.16
++    dispense_de_debut: {annees: 3, part: proportionnelle, depuis: 1983}
+     decote_par_trimestre: 0.0125
+     surcote_par_trimestre: null
+     avantages_non_contributifs: [reversion, majoration_enfants]
+@@ -781,6 +806,11 @@ periodes:
+     taux_cotisation_retraite: 0.0200
+     cotisation_forfaitaire_euros: 2268.44
+     cotisation_forfaitaire_annee: 1988
++    borne_basse_par_annee:
++      1988: 22105.11
++    borne_haute_par_annee:
++      1988: 54881.65
++    dispense_de_debut: {annees: 3, part: proportionnelle, depuis: 1983}
+     decote_par_trimestre: 0.0125
+     surcote_par_trimestre: null
+     avantages_non_contributifs: [reversion, majoration_enfants]
+@@ -799,6 +829,11 @@ periodes:
+     taux_cotisation_retraite: 0.0200
+     cotisation_forfaitaire_euros: 2336.13
+     cotisation_forfaitaire_annee: 1989
++    borne_basse_par_annee:
++      1989: 24391.84
++    borne_haute_par_annee:
++      1989: 60979.61
++    dispense_de_debut: {annees: 3, part: proportionnelle, depuis: 1983}
+     decote_par_trimestre: 0.0125
+     surcote_par_trimestre: null
+     avantages_non_contributifs: [reversion, majoration_enfants]
+@@ -817,6 +852,11 @@ periodes:
+     taux_cotisation_retraite: 0.0200
+     cotisation_forfaitaire_euros: 2405.65
+     cotisation_forfaitaire_annee: 1990
++    borne_basse_par_annee:
++      1990: 25154.09
++    borne_haute_par_annee:
++      1990: 68602.06
++    dispense_de_debut: {annees: 3, part: proportionnelle, depuis: 1983}
+     decote_par_trimestre: 0.0125
+     surcote_par_trimestre: null
+     avantages_non_contributifs: [reversion, majoration_enfants]
+@@ -835,6 +875,10 @@ periodes:
+     taux_cotisation_retraite: 0.0500
+     cotisation_forfaitaire_euros: 1871.46
+     cotisation_forfaitaire_annee: 1991
++    borne_basse_par_annee:
++      1991: 25916.33
++    borne_haute_par_annee:
++      1991: 70126.55
+     decote_par_trimestre: 0.0125
+     surcote_par_trimestre: null
+     avantages_non_contributifs: [reversion, majoration_enfants]
+@@ -843,13 +887,21 @@ periodes:
+       forfait RECULE du même coup — 2 405,65 € en 1990, 1 871,46 € en 1991 :
+       le régime déplace son poids du montant vers le revenu.
+       Cette réforme crée un point NOUVEAU : les points acquis auparavant sont
+-      servis affectés d'un coefficient de 1,33 (statuts du régime), ce que le
+-      rapport des deux séries publiées confirme à 1,3333 près. Le moteur
+-      l'applique par une ligne d'ÉCHELLE dans `conversions_points.csv`
+-      (carmf_complementaire, 1991, 1,333333) : les points acquis avant
+-      1991 et liquidés depuis valent un tiers de plus, comme le régime les
+-      sert. La fiche disait sous-estimer d'un tiers les droits d'avant
+-      1991 ; ce n'est plus le cas.
++      servis affectés d'un coefficient de 1,33, « ce qui porte le nombre de
++      points acquis avant 1991 à 5,32 par an au lieu de 4 » (chronologie de
++      la CARMF, page 20). Le moteur l'applique par une ligne d'ÉCHELLE dans
++      `conversions_points.csv` (carmf_complementaire, 1991, 1,33).
++      LES POINTS D'AVANT 1996. Le forfait « rapporte 4 points » (page 20) :
++      le point s'achète au quart du forfait de l'année (`valeurs_point.csv`,
++      de 1949 à 1995), et la proportionnelle achète au même prix, ce que les
++      « points attribués » de la page 26 vérifient (2 210,51 € pour 4,72
++      points en 1991). Elle est assise sur le revenu « compris entre un
++      minimum et un maximum » (`borne_basse_par_annee`,
++      `borne_haute_par_annee`), et due, de 1983 à 1990, « à partir de la 4e
++      année d'affiliation » (`dispense_de_debut`, trois années, la part
++      proportionnelle). La chronologie ne dit pas si ce délai vaut encore de
++      1991 à 1995 : la fiche ne l'y porte pas. Les statuts d'avant 2017 ne
++      sont pas au Journal officiel, qui n'en publie que les modifications.
+   - debut: 1992
+     fin: 1992
+     type_calcul: points
+@@ -865,6 +917,10 @@ periodes:
+     taux_cotisation_retraite: 0.0500
+     cotisation_forfaitaire_euros: 1937.32
+     cotisation_forfaitaire_annee: 1992
++    borne_basse_par_annee:
++      1992: 25916.33
++    borne_haute_par_annee:
++      1992: 73175.53
+     decote_par_trimestre: 0.0125
+     surcote_par_trimestre: null
+     avantages_non_contributifs: [reversion, majoration_enfants]
+@@ -883,6 +939,10 @@ periodes:
+     taux_cotisation_retraite: 0.0500
+     cotisation_forfaitaire_euros: 1997.69
+     cotisation_forfaitaire_annee: 1993
++    borne_basse_par_annee:
++      1993: 26678.58
++    borne_haute_par_annee:
++      1993: 83846.96
+     decote_par_trimestre: 0.0125
+     surcote_par_trimestre: null
+     avantages_non_contributifs: [reversion, majoration_enfants]
+@@ -901,6 +961,10 @@ periodes:
+     taux_cotisation_retraite: 0.0500
+     cotisation_forfaitaire_euros: 2078.19
+     cotisation_forfaitaire_annee: 1994
++    borne_basse_par_annee:
++      1994: 26678.58
++    borne_haute_par_annee:
++      1994: 91469.41
+     decote_par_trimestre: 0.0125
+     surcote_par_trimestre: null
+     avantages_non_contributifs: [reversion, majoration_enfants]
+@@ -919,6 +983,10 @@ periodes:
+     taux_cotisation_retraite: 0.0500
+     cotisation_forfaitaire_euros: 2166.00
+     cotisation_forfaitaire_annee: 1995
++    borne_basse_par_annee:
++      1995: 26678.58
++    borne_haute_par_annee:
++      1995: 91469.41
+     decote_par_trimestre: 0.0125
+     surcote_par_trimestre: null
+     avantages_non_contributifs: [reversion, majoration_enfants]
+diff --git a/data/reference/regimes/conversions_points.csv b/data/reference/regimes/conversions_points.csv
+index df2e6a0..a53a435 100644
+--- a/data/reference/regimes/conversions_points.csv
++++ b/data/reference/regimes/conversions_points.csv
+@@ -53,9 +53,10 @@
+ #
+ #   carmf_complementaire (échelle), 1991 — la réforme du 1er janvier 1991 crée
+ #     un point nouveau, et « les points acquis avant sont servis affectés d'un
+-#     coefficient de 1,33 » (statuts du régime, chronologie de la CARMF) ; le
+-#     rapport des deux séries de valeurs publiées le confirme à 1,3333 près.
+-#     Un point d'avant 1991 vaut donc 1,333333 point d'après.
++#     coefficient de 1,33 » (chronologie de la CARMF, pages 20 et 26), « ce
++#     qui porte le nombre de points acquis avant 1991 à 5,32 par an au lieu de
++#     4 ». Un point d'avant 1991 vaut donc 1,33 point d'après, et non quatre
++#     tiers : la caisse compte 5,32 points, pas 5,33.
+ #
+ #   arrco -> agirc_arrco, 2019 — accord national interprofessionnel du
+ #     17 novembre 2017 : un point Agirc-Arrco vaut un point Arrco. La valeur de
+@@ -108,5 +109,5 @@ agirc,2019,agirc_arrco,0.347791548,haute
+ ipacte,1971,ircantec,1.000000,moyenne
+ igrante,1971,ircantec,1.000000,moyenne
+ rco_artisans,2013,rci,0.277800,haute
+-carmf_complementaire,1991,,1.333333,haute
++carmf_complementaire,1991,,1.330000,haute
+ nric,2013,rci,1.000000,haute
+diff --git a/data/reference/regimes/valeurs_point.csv b/data/reference/regimes/valeurs_point.csv
+index 99b00be..96a48be 100644
+--- a/data/reference/regimes/valeurs_point.csv
++++ b/data/reference/regimes/valeurs_point.csv
+@@ -540,6 +540,147 @@ cancava_avant_1973,2023,valeur_service,9.912800,haute
+ cancava_avant_1973,2024,valeur_service,10.438100,haute
+ cancava_avant_1973,2025,valeur_service,10.666700,haute
+ cancava_avant_1973,2026,valeur_service,10.763700,haute
++carmf_complementaire,1949,salaire_reference,4.002500,certifiee
++carmf_complementaire,1949,taux_appel,1.000000,certifiee
++carmf_complementaire,1949,valeur_service,1.770000,certifiee
++carmf_complementaire,1950,salaire_reference,8.002500,certifiee
++carmf_complementaire,1950,taux_appel,1.000000,certifiee
++carmf_complementaire,1950,valeur_service,1.770000,certifiee
++carmf_complementaire,1951,salaire_reference,10.672500,certifiee
++carmf_complementaire,1951,taux_appel,1.000000,certifiee
++carmf_complementaire,1951,valeur_service,1.770000,certifiee
++carmf_complementaire,1952,salaire_reference,11.205000,certifiee
++carmf_complementaire,1952,taux_appel,1.000000,certifiee
++carmf_complementaire,1952,valeur_service,1.770000,certifiee
++carmf_complementaire,1953,salaire_reference,11.205000,certifiee
++carmf_complementaire,1953,taux_appel,1.000000,certifiee
++carmf_complementaire,1953,valeur_service,1.770000,certifiee
++carmf_complementaire,1954,salaire_reference,12.120000,certifiee
++carmf_complementaire,1954,taux_appel,1.000000,certifiee
++carmf_complementaire,1954,valeur_service,1.890000,certifiee
++carmf_complementaire,1955,salaire_reference,12.120000,certifiee
++carmf_complementaire,1955,taux_appel,1.000000,certifiee
++carmf_complementaire,1955,valeur_service,1.930000,certifiee
++carmf_complementaire,1956,salaire_reference,14.407500,certifiee
++carmf_complementaire,1956,taux_appel,1.000000,certifiee
++carmf_complementaire,1956,valeur_service,2.200000,certifiee
++carmf_complementaire,1957,salaire_reference,16.465000,certifiee
++carmf_complementaire,1957,taux_appel,1.000000,certifiee
++carmf_complementaire,1957,valeur_service,2.480000,certifiee
++carmf_complementaire,1958,salaire_reference,19.590000,certifiee
++carmf_complementaire,1958,taux_appel,1.000000,certifiee
++carmf_complementaire,1958,valeur_service,2.990000,certifiee
++carmf_complementaire,1959,salaire_reference,22.335000,certifiee
++carmf_complementaire,1959,taux_appel,1.000000,certifiee
++carmf_complementaire,1959,valeur_service,3.300000,certifiee
++carmf_complementaire,1960,salaire_reference,23.705000,certifiee
++carmf_complementaire,1960,taux_appel,1.000000,certifiee
++carmf_complementaire,1960,valeur_service,3.350000,certifiee
++carmf_complementaire,1961,salaire_reference,25.155000,certifiee
++carmf_complementaire,1961,taux_appel,1.000000,certifiee
++carmf_complementaire,1961,valeur_service,3.510000,certifiee
++carmf_complementaire,1962,salaire_reference,28.585000,certifiee
++carmf_complementaire,1962,taux_appel,1.000000,certifiee
++carmf_complementaire,1962,valeur_service,3.720000,certifiee
++carmf_complementaire,1963,salaire_reference,30.490000,certifiee
++carmf_complementaire,1963,taux_appel,1.000000,certifiee
++carmf_complementaire,1963,valeur_service,4.140000,certifiee
++carmf_complementaire,1964,salaire_reference,36.970000,certifiee
++carmf_complementaire,1964,taux_appel,1.000000,certifiee
++carmf_complementaire,1964,valeur_service,4.570000,certifiee
++carmf_complementaire,1965,salaire_reference,39.255000,certifiee
++carmf_complementaire,1965,taux_appel,1.000000,certifiee
++carmf_complementaire,1965,valeur_service,5.250000,certifiee
++carmf_complementaire,1966,salaire_reference,55.262500,certifiee
++carmf_complementaire,1966,taux_appel,1.000000,certifiee
++carmf_complementaire,1966,valeur_service,6.520000,certifiee
++carmf_complementaire,1967,salaire_reference,80.417500,certifiee
++carmf_complementaire,1967,taux_appel,1.000000,certifiee
++carmf_complementaire,1967,valeur_service,8.350000,certifiee
++carmf_complementaire,1968,salaire_reference,84.152500,certifiee
++carmf_complementaire,1968,taux_appel,1.000000,certifiee
++carmf_complementaire,1968,valeur_service,9.570000,certifiee
++carmf_complementaire,1969,salaire_reference,100.617500,certifiee
++carmf_complementaire,1969,taux_appel,1.000000,certifiee
++carmf_complementaire,1969,valeur_service,13.660000,certifiee
++carmf_complementaire,1970,salaire_reference,100.617500,certifiee
++carmf_complementaire,1970,taux_appel,1.000000,certifiee
++carmf_complementaire,1970,valeur_service,14.030000,certifiee
++carmf_complementaire,1971,salaire_reference,112.050000,certifiee
++carmf_complementaire,1971,taux_appel,1.000000,certifiee
++carmf_complementaire,1971,valeur_service,16.010000,certifiee
++carmf_complementaire,1972,salaire_reference,126.380000,certifiee
++carmf_complementaire,1972,taux_appel,1.000000,certifiee
++carmf_complementaire,1972,valeur_service,18.900000,certifiee
++carmf_complementaire,1973,salaire_reference,137.815000,certifiee
++carmf_complementaire,1973,taux_appel,1.000000,certifiee
++carmf_complementaire,1973,valeur_service,20.730000,certifiee
++carmf_complementaire,1974,salaire_reference,152.067500,certifiee
++carmf_complementaire,1974,taux_appel,1.000000,certifiee
++carmf_complementaire,1974,valeur_service,23.170000,certifiee
++carmf_complementaire,1975,salaire_reference,174.707500,certifiee
++carmf_complementaire,1975,taux_appel,1.000000,certifiee
++carmf_complementaire,1975,valeur_service,26.830000,certifiee
++carmf_complementaire,1976,salaire_reference,195.287500,certifiee
++carmf_complementaire,1976,taux_appel,1.000000,certifiee
++carmf_complementaire,1976,valeur_service,29.880000,certifiee
++carmf_complementaire,1977,salaire_reference,220.442500,certifiee
++carmf_complementaire,1977,taux_appel,1.000000,certifiee
++carmf_complementaire,1977,valeur_service,33.540000,certifiee
++carmf_complementaire,1978,salaire_reference,256.267500,certifiee
++carmf_complementaire,1978,taux_appel,1.000000,certifiee
++carmf_complementaire,1978,valeur_service,36.590000,certifiee
++carmf_complementaire,1979,salaire_reference,281.267500,certifiee
++carmf_complementaire,1979,taux_appel,1.000000,certifiee
++carmf_complementaire,1979,valeur_service,39.640000,certifiee
++carmf_complementaire,1980,salaire_reference,302.762500,certifiee
++carmf_complementaire,1980,taux_appel,1.000000,certifiee
++carmf_complementaire,1980,valeur_service,43.300000,certifiee
++carmf_complementaire,1981,salaire_reference,327.460000,certifiee
++carmf_complementaire,1981,taux_appel,1.000000,certifiee
++carmf_complementaire,1981,valeur_service,46.950000,certifiee
++carmf_complementaire,1982,salaire_reference,389.202500,certifiee
++carmf_complementaire,1982,taux_appel,1.000000,certifiee
++carmf_complementaire,1982,valeur_service,55.490000,certifiee
++carmf_complementaire,1983,salaire_reference,419.845000,certifiee
++carmf_complementaire,1983,taux_appel,1.000000,certifiee
++carmf_complementaire,1983,valeur_service,60.060000,certifiee
++carmf_complementaire,1984,salaire_reference,450.945000,certifiee
++carmf_complementaire,1984,taux_appel,1.000000,certifiee
++carmf_complementaire,1984,valeur_service,64.640000,certifiee
++carmf_complementaire,1985,salaire_reference,466.037500,certifiee
++carmf_complementaire,1985,taux_appel,1.000000,certifiee
++carmf_complementaire,1985,valeur_service,66.770000,certifiee
++carmf_complementaire,1986,salaire_reference,493.935000,certifiee
++carmf_complementaire,1986,taux_appel,1.000000,certifiee
++carmf_complementaire,1986,valeur_service,70.740000,certifiee
++carmf_complementaire,1987,salaire_reference,509.485000,certifiee
++carmf_complementaire,1987,taux_appel,1.000000,certifiee
++carmf_complementaire,1987,valeur_service,73.020000,certifiee
++carmf_complementaire,1988,salaire_reference,567.110000,certifiee
++carmf_complementaire,1988,taux_appel,1.000000,certifiee
++carmf_complementaire,1988,valeur_service,74.470000,certifiee
++carmf_complementaire,1989,salaire_reference,584.032500,certifiee
++carmf_complementaire,1989,taux_appel,1.000000,certifiee
++carmf_complementaire,1989,valeur_service,76.680000,certifiee
++carmf_complementaire,1990,salaire_reference,601.412500,certifiee
++carmf_complementaire,1990,taux_appel,1.000000,certifiee
++carmf_complementaire,1990,valeur_service,78.970000,certifiee
++carmf_complementaire,1991,salaire_reference,467.865000,certifiee
++carmf_complementaire,1991,taux_appel,1.000000,certifiee
++carmf_complementaire,1991,valeur_service,61.400000,certifiee
++carmf_complementaire,1992,salaire_reference,484.330000,certifiee
++carmf_complementaire,1992,taux_appel,1.000000,certifiee
++carmf_complementaire,1992,valeur_service,63.230000,certifiee
++carmf_complementaire,1993,salaire_reference,499.422500,certifiee
++carmf_complementaire,1993,taux_appel,1.000000,certifiee
++carmf_complementaire,1993,valeur_service,65.170000,certifiee
++carmf_complementaire,1994,salaire_reference,519.547500,certifiee
++carmf_complementaire,1994,taux_appel,1.000000,certifiee
++carmf_complementaire,1994,valeur_service,66.540000,certifiee
++carmf_complementaire,1995,salaire_reference,541.500000,certifiee
++carmf_complementaire,1995,taux_appel,1.000000,certifiee
++carmf_complementaire,1995,valeur_service,67.690000,certifiee
+ carmf_complementaire,1996,salaire_reference,686.021000,certifiee
+ carmf_complementaire,1996,taux_appel,1.000000,certifiee
+ carmf_complementaire,1996,valeur_service,68.530000,certifiee
+diff --git a/docs/feuille_de_route/191/2026-11-20-carmf-les-points-d-avant-1996.md b/docs/feuille_de_route/191/2026-11-20-carmf-les-points-d-avant-1996.md
+new file mode 100644
+index 0000000..f6ec70c
+--- /dev/null
++++ b/docs/feuille_de_route/191/2026-11-20-carmf-les-points-d-avant-1996.md
+@@ -0,0 +1,59 @@
++# La complémentaire des médecins compte ses points d'avant 1996
++
++Le 20 novembre 2026, à la suite de la correction du même jour (« La
++complémentaire des médecins se compte en points depuis 1996 »), et selon la
++règle du propriétaire (« on corrige tout ce qui est faux »).
++
++**Cherché.** Les statuts d'avant 2017 du régime complémentaire, article 19,
++dans l'index du Journal officiel : les arrêtés d'approbation (28 août 2006,
++7 septembre 2007, 1er avril 2008) y sont sans annexe, et ceux de 2010 et de
++2014 n'en publient que les modifications (l'article 19 y gagne des alinéas
++sur les points gratuits de l'exonéré et de l'adhérent volontaire, « 4
++points »). Les décrets annuels de cotisation (1992, 1995, 1996) fixent le
++forfait et le taux, non les points. Le texte entier n'y est pas.
++
++**Lu.** « La chronologie des chiffres de la CARMF 2025 ». Page 20 : « Avant
++1991 la cotisation du régime complémentaire est uniquement forfaitaire et
++rapporte 4 points » ; de 1983 à 1990, une cotisation additionnelle de 2 %,
++« à partir de la 4e année d'affiliation », sur le revenu « compris entre un
++minimum et un maximum » ; 5 % en 1991 ; depuis 1997, le coefficient de 1,33,
++« ce qui porte le nombre de points acquis avant 1991 à 5,32 par an au lieu
++de 4 ». Page 26 : le plancher, le plafond, la cotisation maximale et les
++points qu'elle attribue, de 1983 à 1995. Pages 95 et 96 : le forfait, la
++valeur du point et le rendement, de 1949 à 1995.
++
++**Ce que le calcul établit.** Le forfait et la proportionnelle achètent au
++même prix, le quart du forfait : la cotisation maximale de chaque année,
++divisée par ce prix, rend les points publiés, sur les treize années (426,86 €
++pour 1,02 point en 1983, 2 210,51 € pour 4,72 en 1991 ; 5,98 pour « 6 » en
++1995, seule année écrite sans décimale). Le rendement publié est celui de
++quatre points pour le forfait jusqu'en 1995 (12,50 % cette année-là). La
++contrainte d'un seul prix par année, que le passage de main craignait,
++n'existe donc pas.
++
++**Corrigé, sans une ligne du moteur.** Le récupérateur verse le prix (le
++quart du forfait) et la valeur du point de 1949 à 1995 dans
++`valeurs_point.csv`, certifiés. La fiche porte, de 1983 à 1995, le plancher
++et le plafond de la caisse, et de 1983 à 1990 la dispense de la part
++proportionnelle des trois premières années. Le coefficient des points
++d'avant 1991 passe de 1,333333 à 1,33, ce que la caisse écrit (5,32 points).
++
++**Ce qui bouge.** Né en 1951, installé en janvier 1983, parti à 65 ans en
++2016, au triple du salaire moyen : 271,99 points au lieu de 185,87 et d'un
++reste au rendement, 21 365,02 € par an au lieu de 19 066,70 € (+ 12 %) ; ses
++années d'avant 1996 valent 6 765 € au lieu de 4 466 €. Quatorze témoins,
++tous des médecins, montent au scénario 1 de 2,35 à 24,49 % de leur pension
++totale ; leurs comptes notionnels baissent de 1 à 8 %, la proportionnelle
++d'avant 1996 ne cotisant plus sur tout le revenu.
++
++**Contre Trajectoire.** Le fil de comparaison lui prêtait 8 717 € (111
++points) pour ces mêmes années. Sa formule, telle qu'elle y est appliquée,
++fait cotiser tout le revenu jusqu'au plafond, plancher compris, dès la
++première année : 1,77 point de proportionnelle en 1990 pour un revenu de
++53 300 €, quand la caisse n'en attribue que 1,44 à la cotisation maximale.
++L'écart qui reste tient à cela, et la caisse fait foi.
++
++**Reste.** Le délai de trois ans de 1991 à 1995, que la chronologie ne dit
++pas ; le partage du forfait l'année du départ ; le revenu de
++l'avant-dernière année ; les points gratuits de l'exonéré (article 19 des
++anciens statuts) ; les deux premières années dispensées avant 2026.
+diff --git a/docs/limites/4-regimes-incomplets.md b/docs/limites/4-regimes-incomplets.md
+index 4398338..adc3c69 100644
+--- a/docs/limites/4-regimes-incomplets.md
++++ b/docs/limites/4-regimes-incomplets.md
+@@ -229,12 +229,17 @@ donne, pour chaque année depuis que la cotisation est toute proportionnelle,
+ la cotisation maximale, les dix points qu'elle attribue et la valeur du point,
+ et `scripts/fetch/carmf_chronologie.py` les verse dans `valeurs_point.csv`. Le
+ moteur y compte donc de vrais points, au plafond de revenu que la caisse a
+-publié chaque année. Restent au rendement de l'année du départ les années
+-d'avant, où une cotisation forfaitaire et une proportionnelle assise entre un
+-plancher et un plafond achetaient à deux prix la même année, ce que le format
+-de la table ne sait pas dire, et que la fiche fait cotiser sur tout le revenu ;
+-et les années postérieures au dernier barème. La caisse assoit la cotisation
+-sur le revenu de l'avant-dernière année, le modèle sur celui de l'année même.
++publié chaque année. Avant 1996, le forfait de l'année achète quatre points,
++et la proportionnelle de 1983 à 1995, assise entre le plancher et le plafond
++de la caisse, achète au même prix, le quart du forfait ; les points d'avant
++1991 sont portés par 1,33. Restent au rendement de l'année du départ les
++années postérieures au dernier barème. La caisse assoit la cotisation sur le
++revenu de l'avant-dernière année, le modèle sur celui de l'année même. Les
++statuts d'avant 2017 ne sont pas au Journal officiel, qui n'en publie que les
++modifications : ces années tiennent à la chronologie de la caisse, qui ne dit
++pas si le délai de trois ans de la proportionnelle, écrit pour 1983 à 1990,
++vaut encore de 1991 à 1995 (le modèle ne l'y applique pas), ni comment le
++forfait se partage l'année du départ (le modèle le compte entier).
+ 
+ **Celle de la Cipav aussi** : l'article 2 du décret n° 79-262 donne les points
+ de chaque classe, et `scripts/fetch/cipav_points.py` en tire le prix du point
+diff --git a/scripts/fetch/carmf_chronologie.py b/scripts/fetch/carmf_chronologie.py
+index 9aa33e9..939e7bc 100644
+--- a/scripts/fetch/carmf_chronologie.py
++++ b/scripts/fetch/carmf_chronologie.py
+@@ -28,10 +28,15 @@ refuse donc d'écrire une série où une année de 1996 à la dernière manquera
+ où la cotisation maximale n'attribuerait pas dix points, où elle baisserait de
+ plus de 1 %, ou dont la valeur du point sortirait de 60 à 90 €.
+ 
+-Avant 1996, une cotisation forfaitaire (quatre points) et une proportionnelle
+-assise entre un plancher et un plafond achètent à deux prix la même année : ces
+-années ne sont pas extraites, et le moteur les garde au rendement
+-(`rendements_points.csv`, `docs/limites.md`).
++Avant 1996, la cotisation est forfaitaire, et « rapporte 4 points » (page
++20) : le point s'achète au quart du forfait de l'année, que la table
++« Rendement du régime complémentaire » donne de 1949 à 1995 avec la valeur du
++point. Son rendement publié le confirme : quatre fois la valeur du point,
++rapportées au forfait. La proportionnelle de 1983 à 1995, assise entre un
++plancher et un plafond, achète au même prix : sa cotisation maximale, divisée
++par le quart du forfait, rend les « points attribués » que la caisse publie
++(1,02 en 1983, 4,72 en 1991, 6 en 1995). Le plancher, le plafond et le taux
++sont à la fiche du régime.
+ 
+ L'ANNÉE EN COURS n'est pas dans la chronologie, qui paraît l'année d'après.
+ Elle est SAISIE ici depuis les pages « chiffres clés » de la caisse, au niveau
+@@ -55,6 +60,9 @@ URL = "https://www.carmf.fr/doc/publications/chronologie/2025/chronologie-2025.p
+ SORTIE = Path("data/brut/carmf_chronologie.json")
+ REGIME = "carmf_complementaire"
+ PREMIERE, DERNIERE = 1996, 2025
++#: Les années du forfait : quatre points pour la cotisation forfaitaire.
++PREMIER_FORFAIT, DERNIER_FORFAIT = 1949, 1995
++POINTS_DU_FORFAIT = 4
+ 
+ #: Les chiffres clés de 2026, lus le 22 septembre et relus le 20 novembre 2026
+ #: sur https://www.carmf.fr/page.php?page=cdrom/retr/retr-chiffre.htm (« 11,52
+@@ -95,6 +103,13 @@ DERNIERE_VALEUR = re.compile(
+     r"\b" + str(DERNIERE) + r" 0,\d{3,4}[   ]?€ (\d\d,\d\d)[   ]?€")
+ 
+ 
++#: « 1978 1 025,07 € 36,59 € 14,28 % », « 01/07/1949 16,01 € 1,77 € - » : la
++#: cotisation forfaitaire de l'année, la valeur du point et le rendement.
++FORFAIT = re.compile(
++    r"^(?:01/07/)?(19\d\d) (\d{1,3}(?: \d{3})*,\d\d) ?€ (\d{1,2},\d\d) ?€ "
++    r"(?:(\d\d,\d\d) ?%|-)$")
++
++
+ def _nombre(texte: str) -> float:
+     return float(re.sub(r"[   ]", "", texte).replace(",", "."))
+ 
+@@ -138,6 +153,41 @@ def extraire(lignes: list[str]) -> dict[int, tuple[float, float, float]]:
+             for annee in sorted(cotisations) if annee in valeurs and annee >= PREMIERE}
+ 
+ 
++def extraire_forfaits(lignes: list[str]) -> dict[int, tuple[float, float, float | None]]:
++    """Par année de 1949 à 1995 : (forfait, valeur du point, rendement publié)."""
++    forfaits: dict[int, tuple[float, float, float | None]] = {}
++    dans_la_table = False
++    for ligne in lignes:
++        if ligne.startswith("Rendement du régime complémentaire"):
++            dans_la_table = True
++        elif dans_la_table and ligne.startswith("Montant maximum de la cotisation"):
++            dans_la_table = False
++        trouve = FORFAIT.match(_propre(ligne)) if dans_la_table else None
++        if trouve and PREMIER_FORFAIT <= int(trouve.group(1)) <= DERNIER_FORFAIT:
++            forfaits[int(trouve.group(1))] = (
++                _nombre(trouve.group(2)), _nombre(trouve.group(3)),
++                _nombre(trouve.group(4)) / 100 if trouve.group(4) else None)
++    return forfaits
++
++
++def verifier_forfaits(forfaits: dict[int, tuple[float, float, float | None]]) -> list[str]:
++    """Aucune année ne manque, et quatre points pour le forfait rendent, à la
++    valeur du point, le rendement que la caisse publie."""
++    anomalies = [f"forfait de {annee} absent"
++                 for annee in range(PREMIER_FORFAIT, DERNIER_FORFAIT + 1)
++                 if annee not in forfaits]
++    for annee, (forfait, valeur, rendement) in sorted(forfaits.items()):
++        if rendement is None:
++            continue
++        calcule = POINTS_DU_FORFAIT * valeur / forfait
++        # La valeur du point est publiée au centime : 1,77 € en 1950.
++        if abs(calcule - rendement) > max(0.0002, 0.005 / valeur * rendement):
++            anomalies.append(
++                f"{annee} : quatre points à {valeur} € pour {forfait} € rendent "
++                f"{calcule:.4f}, et non {rendement:.4f}")
++    return anomalies
++
++
+ def verifier(serie: dict[int, tuple[float, float, float]]) -> list[str]:
+     """Contrôle de structure : sans lui, une erreur de lecture passerait."""
+     anomalies = [f"année {annee} absente" for annee in range(PREMIERE, DERNIERE + 1)
+@@ -160,12 +210,18 @@ def main() -> int:
+     except (urllib.error.HTTPError, urllib.error.URLError, OSError) as erreur:
+         print(f"Échec : {URL} : {erreur}", file=sys.stderr)
+         return 1
+-    lue = extraire(lignes_pdf(octets))
+-    anomalies = verifier(lue)
++    lignes = lignes_pdf(octets)
++    lue = extraire(lignes)
++    forfaits = extraire_forfaits(lignes)
++    anomalies = verifier(lue) + verifier_forfaits(forfaits)
+     if anomalies:
+         print("Série refusée :\n  " + "\n  ".join(anomalies), file=sys.stderr)
+         return 1
+     serie: dict[str, float] = {}
++    for annee, (forfait, valeur, _) in sorted(forfaits.items()):
++        serie[f"{REGIME}|{annee}|salaire_reference"] = round(forfait / POINTS_DU_FORFAIT, 6)
++        serie[f"{REGIME}|{annee}|taux_appel"] = 1.0
++        serie[f"{REGIME}|{annee}|valeur_service"] = valeur
+     for annee, (maximale, points, valeur) in sorted(lue.items()):
+         serie[f"{REGIME}|{annee}|salaire_reference"] = round(maximale / points, 6)
+         serie[f"{REGIME}|{annee}|taux_appel"] = 1.0
+@@ -181,7 +237,8 @@ def main() -> int:
+         }, ensure_ascii=False, indent=1, sort_keys=True),
+         encoding="utf-8",
+     )
+-    print(f"{SORTIE} : {len(lue)} années, de {min(lue)} à {max(lue)}, "
++    print(f"{SORTIE} : {len(forfaits)} années de forfait, de {min(forfaits)} à "
++          f"{max(forfaits)}, puis {len(lue)} années, de {min(lue)} à {max(lue)}, "
+           f"et {len(SAISIES)} valeurs saisies pour 2026")
+     return 0
+ 
+diff --git a/tests/test_pont.py b/tests/test_pont.py
+index 8e9de47..0ce25ac 100644
+--- a/tests/test_pont.py
++++ b/tests/test_pont.py
+@@ -2202,7 +2202,7 @@ def test_le_pont_sert_les_regles_de_l_histoire_du_droit():
+     départ compris. Le point d'indice (``point_indice_fonction_publique.csv``) :
+     50,2929 en 1999, 52,4933 en 2003, rien avant 1960. Le changement d'unité
+     d'un point (``conversions_points.csv``) : 0,387464 pour l'Arrco en 1999,
+-    1,333333 pour la complémentaire des médecins en 1991, aucun pour un point
++    1,33 pour la complémentaire des médecins en 1991, aucun pour un point
+     acquis depuis, ni pour un régime sans conversion."""
+     _sans_node()
+     from outils_pont import droit_et_fige
+@@ -2246,7 +2246,7 @@ def test_le_pont_sert_les_regles_de_l_histoire_du_droit():
+         "point inconnu": None,
+         "arrco": (0.387464, Fiabilite.HAUTE),
+         "arrco depuis": (1.0, Fiabilite.CERTIFIEE),
+-        "medecins": (1.333333, Fiabilite.HAUTE),
++        "medecins": (1.33, Fiabilite.HAUTE),
+         "sans conversion": (1.0, Fiabilite.CERTIFIEE),
+     }
+     assert type(lus["point constant"]) is float and type(lus["arrco depuis"][0]) is float
+diff --git a/tests/test_sections_liberales.py b/tests/test_sections_liberales.py
+index c361862..92e4b91 100644
+--- a/tests/test_sections_liberales.py
++++ b/tests/test_sections_liberales.py
+@@ -1782,7 +1782,9 @@ def test_la_date_d_effet_au_trimestre_civil_se_pose_a_la_main(effets_des_liberau
+     20 novembre 2026, la complémentaire des médecins compte ses points de 1996
+     à 2026 au prix de la caisse, et non plus au rendement de l'année du
+     départ : 16 065,65 € au lieu de 14 056,14 €, et 16 035,56 / 1,05 × 1,0625 =
+-    16 226,46 € au lieu de 14 193,04 €."""
++    16 226,46 € au lieu de 14 193,04 €. Les années 1986 à 1995 se comptent à
++    leur tour en points, le forfait à quatre points et la proportionnelle au
++    même prix : 17 604,69 €, et 17 564,28 / 1,05 × 1,0625 = 17 773,38 €."""
+     def montant(cle, regime):
+         pensions = effets_des_liberaux[cle]["pensions_par_regime"]
+         return {p["regime"]: p for p in pensions}[regime]["montant"]
+@@ -1792,10 +1794,10 @@ def test_la_date_d_effet_au_trimestre_civil_se_pose_a_la_main(effets_des_liberau
+     assert montant("pharmacien|1960-05-10|21|67",
+                    "cavp_complementaire") == pytest.approx(14_548.91, abs=0.01)
+     assert montant("medecin_liberal|1964-05-10|22|63",
+-                   "carmf_complementaire") == pytest.approx(16_065.65, abs=0.01)
++                   "carmf_complementaire") == pytest.approx(17_604.69, abs=0.01)
+     assert montant("medecin_liberal|1964-03-10|22|63.0833",
+                    "carmf_complementaire") == pytest.approx(
+-                       16_035.56 / 1.05 * 1.0625, abs=0.01)
++                       17_564.28 / 1.05 * 1.0625, abs=0.01)
+     assert montant("auxiliaire_medical|1959-11-10|26|67",
+                    "carpimko_complementaire") == pytest.approx(
+                        5_706.01 / 1.025 * 1.0375, abs=0.01)
+diff --git a/tests/test_sections_sante.py b/tests/test_sections_sante.py
+index 5b74e56..40b05ef 100644
+--- a/tests/test_sections_sante.py
++++ b/tests/test_sections_sante.py
+@@ -1390,16 +1390,18 @@ DEPARTS_PASSE_75_ANS = {
+     # (156,68 points), et les trois pensions montent de 2 487,95 € : 21 083,33 €
+     # ici. Le semestre de 2027, sans prix publié, reste au rendement, et
+     # l'exemption retire toujours 5 154,8634 × 0,0448 × 1,30 = 300,22 €.
+-    ("1951-01-01", "76.5"): 21_083.33,
++    # Les années 1981 à 1995 se comptent à leur tour en points : 240,6479
++    # points à 78,48995 €, majorés de 30 %, 24 554,97 €.
++    ("1951-01-01", "76.5"): 24_554.97,
+     # Née le 1er juillet 1951, partie à 76 ans, le 1er juillet 2027 : 75 ans le
+     # 1er juillet 2026, exemptée du 1er janvier 2027, le semestre civil qui
+     # suit. Les mêmes cotisations, le même semestre de 2027 : 18 595,38 €.
+-    ("1951-07-01", "76"): 21_083.33,
++    ("1951-07-01", "76"): 24_554.97,
+     # Née le 1er janvier 1952, partie à 75 ans et 6 mois, le 1er juillet 2027 :
+     # 75 ans le 1er janvier 2027, exemptée du 1er juillet 2027, le jour de son
+     # départ. Rien n'est exempté, et la pension reste celle d'avant la
+     # correction.
+-    ("1952-01-01", "75.5"): 21_153.59,
++    ("1952-01-01", "75.5"): 24_251.76,
+ }
+ 
+ 
+@@ -1446,12 +1448,13 @@ def test_l_exemption_de_la_carmf_retire_300_euros_a_la_medecin_de_76_ans(
+     de service de 2026 portée aux prix, et non plus à celle de 2025 (1,75 % de
+     hausse en 2026) : 22 383,12 / 1,0175 = 21 998,15 €."""
+     pensions = departs_passe_75_ans["1951-01-01|76.5"]
+-    # Depuis le 20 novembre 2026, les années 1996 à 2026 sont en points : il
+-    # ne reste au rendement que les cotisations d'avant 1996, 87 501 €, le
+-    # semestre exempté de 2027 n'y étant pas, et la pension sans exemption
+-    # serait de 21 083,33 + 300,22 = 21 383,55 €.
+-    assert "cotisations revalorisées 87,501 €" in pensions["carmf_complementaire"]["detail"]
+-    assert 21_383.55 - pensions["carmf_complementaire"]["montant"] == pytest.approx(
++    # Depuis le 20 novembre 2026, toutes les années jusqu'en 2026 sont en
++    # points : rien ne reste au rendement, le semestre exempté de 2027, seul
++    # sans prix publié, n'étant pas cotisé. Sans exemption, ses 5 154,8634 €
++    # seraient servis au rendement, 5 154,8634 × 0,0448 × 1,30 = 300,22 € de
++    # plus : 24 554,97 + 300,22 = 24 855,19 €.
++    assert "cotisations revalorisées" not in pensions["carmf_complementaire"]["detail"]
++    assert 24_855.19 - pensions["carmf_complementaire"]["montant"] == pytest.approx(
+         300.22, abs=0.005)
+     assert pensions["asv_conventionnes"]["montant"] == pytest.approx(21_998.15, abs=0.005)
+     assert pensions["cnavpl"]["montant"] == pytest.approx(18_281.12, abs=0.005)
+@@ -1875,3 +1878,139 @@ def test_vingt_annees_au_plafond_valent_deux_cents_points_a_65_ans_en_2016(simul
+     l'un (la valeur « à 65 ans » de 2016), 15 775,46 € par an."""
+     pension = _medecin_au_plafond(simulateur, 1951, 45.0, 65.0)
+     assert pension.montant == pytest.approx((200 + 10 / 12) * 78.55, abs=0.05)
++
++
++# -- la CARMF avant 1996 : un forfait de quatre points, une proportionnelle au même prix --
++
++#: « La chronologie des chiffres de la CARMF 2025 », table « Rendement du
++#: régime complémentaire » (pages 95 et 96) : la cotisation forfaitaire de
++#: l'année et la valeur du point. « Avant 1991 la cotisation du régime
++#: complémentaire est uniquement forfaitaire et rapporte 4 points » (page 20) ;
++#: le rendement que la table publie, 13,12 % en 1991 et 12,50 % en 1995, est
++#: celui de quatre points pour le forfait.
++FORFAIT_ET_POINT_DE_LA_CARMF = {
++    1949: (16.01, 1.77), 1950: (32.01, 1.77), 1951: (42.69, 1.77),
++    1952: (44.82, 1.77), 1953: (44.82, 1.77), 1954: (48.48, 1.89),
++    1955: (48.48, 1.93), 1956: (57.63, 2.20), 1957: (65.86, 2.48),
++    1958: (78.36, 2.99), 1959: (89.34, 3.30), 1960: (94.82, 3.35),
++    1961: (100.62, 3.51), 1962: (114.34, 3.72), 1963: (121.96, 4.14),
++    1964: (147.88, 4.57), 1965: (157.02, 5.25), 1966: (221.05, 6.52),
++    1967: (321.67, 8.35), 1968: (336.61, 9.57), 1969: (402.47, 13.66),
++    1970: (402.47, 14.03), 1971: (448.20, 16.01), 1972: (505.52, 18.90),
++    1973: (551.26, 20.73), 1974: (608.27, 23.17), 1975: (698.83, 26.83),
++    1976: (781.15, 29.88), 1977: (881.77, 33.54), 1978: (1_025.07, 36.59),
++    1979: (1_125.07, 39.64), 1980: (1_211.05, 43.30), 1981: (1_309.84, 46.95),
++    1982: (1_556.81, 55.49), 1983: (1_679.38, 60.06), 1984: (1_803.78, 64.64),
++    1985: (1_864.15, 66.77), 1986: (1_975.74, 70.74), 1987: (2_037.94, 73.02),
++    1988: (2_268.44, 74.47), 1989: (2_336.13, 76.68), 1990: (2_405.65, 78.97),
++    1991: (1_871.46, 61.40), 1992: (1_937.32, 63.23), 1993: (1_997.69, 65.17),
++    1994: (2_078.19, 66.54), 1995: (2_166.00, 67.69),
++}
++
++#: Même chronologie, table « Régime complémentaire, cotisations
++#: proportionnelles » (page 26) : le revenu « plancher », le revenu
++#: « plafond », le taux, la cotisation maximale et les points qu'elle attribue.
++PROPORTIONNELLE_DE_LA_CARMF = {
++    1983: (16_769.39, 38_112.25, 0.02, 426.86, 1.02),
++    1984: (18_293.88, 41_161.23, 0.02, 457.35, 1.01),
++    1985: (19_056.13, 42_685.72, 0.02, 472.59, 1.01),
++    1986: (20_580.62, 45_734.71, 0.02, 503.08, 1.02),
++    1987: (21_342.86, 53_357.16, 0.02, 640.29, 1.26),
++    1988: (22_105.11, 54_881.65, 0.02, 655.53, 1.16),
++    1989: (24_391.84, 60_979.61, 0.02, 731.76, 1.25),
++    1990: (25_154.09, 68_602.06, 0.02, 868.96, 1.44),
++    1991: (25_916.33, 70_126.55, 0.05, 2_210.51, 4.72),
++    1992: (25_916.33, 73_175.53, 0.05, 2_362.96, 4.88),
++    1993: (26_678.58, 83_846.96, 0.05, 2_858.42, 5.72),
++    1994: (26_678.58, 91_469.41, 0.05, 3_239.54, 6.24),
++    1995: (26_678.58, 91_469.41, 0.05, 3_239.54, 6.00),
++}
++
++
++def _valeurs_du_point_de_la_carmf() -> dict:
++    import csv
++    from pathlib import Path
++
++    chemin = Path(__file__).resolve().parent.parent / "data/reference/regimes/valeurs_point.csv"
++    with chemin.open(encoding="utf-8") as fichier:
++        lignes = csv.DictReader(ligne for ligne in fichier if not ligne.startswith("#"))
++        return {(int(ligne["annee"]), ligne["mesure"]): float(ligne["valeur"])
++                for ligne in lignes if ligne["regime"] == "carmf_complementaire"}
++
++
++def test_le_forfait_de_la_carmf_achete_quatre_points_jusqu_en_1995():
++    """Chronologie de la CARMF, page 20 : « Avant 1991 la cotisation du régime
++    complémentaire est uniquement forfaitaire et rapporte 4 points ». Le point
++    s'achète donc au quart du forfait de l'année, et la table des rendements
++    (pages 95 et 96) le confirme jusqu'en 1995 : quatre fois la valeur du
++    point, rapportées au forfait, rendent le rendement qu'elle publie (13,13 %
++    en 1990, 13,12 % en 1991, 12,50 % en 1995)."""
++    table = _valeurs_du_point_de_la_carmf()
++    for annee, (forfait, valeur) in FORFAIT_ET_POINT_DE_LA_CARMF.items():
++        achat = table[annee, "salaire_reference"] * table[annee, "taux_appel"]
++        assert achat == pytest.approx(forfait / 4, abs=0.0005), annee
++        assert table[annee, "valeur_service"] == pytest.approx(valeur), annee
++    for annee, rendement in ((1990, 0.1313), (1991, 0.1312), (1995, 0.1250)):
++        forfait, valeur = FORFAIT_ET_POINT_DE_LA_CARMF[annee]
++        assert 4 * valeur / forfait == pytest.approx(rendement, abs=0.00005)
++
++
++def test_la_proportionnelle_de_la_carmf_achete_au_prix_du_forfait_de_1983_a_1995(simulateur):
++    """Chronologie de la CARMF, page 26 : la cotisation proportionnelle est
++    assise sur le revenu « compris entre un minimum et un maximum » (page 20),
++    et sa cotisation maximale attribue 1,02 point en 1983, 1,44 en 1990, 4,72
++    en 1991, 6 en 1995 : ce qu'elle achète au quart du forfait de l'année.
++    La fiche porte ce plancher, ce plafond et ce taux."""
++    fiche = simulateur.catalogue["carmf_complementaire"]
++    for annee, (plancher, plafond, taux, maximale, points) in PROPORTIONNELLE_DE_LA_CARMF.items():
++        forfait = FORFAIT_ET_POINT_DE_LA_CARMF[annee][0]
++        assert (plafond - plancher) * taux == pytest.approx(maximale, abs=0.006), annee
++        # 1995 : la caisse écrit « 6 », sans décimale, quand le calcul rend 5,98.
++        assert maximale / (forfait / 4) == pytest.approx(
++            points, abs=0.02 if annee == 1995 else 0.005), annee
++        periode = fiche.periode(annee)
++        assert periode.taux_cotisation_retraite == pytest.approx(taux), annee
++        assert dict(periode.borne_basse_par_annee)[annee] == pytest.approx(plancher), annee
++        assert dict(periode.borne_haute_par_annee)[annee] == pytest.approx(plafond), annee
++
++
++def _points_de_la_carmf_au_plafond(annee: int, proportionnelle: bool) -> float:
++    """Les points d'une année entière au plafond, à l'échelle d'après 1990 :
++    quatre pour le forfait, ceux de la cotisation proportionnelle maximale au
++    même prix, et le coefficient de 1,33 jusqu'en 1990 (« ce qui porte le
++    nombre de points acquis avant 1991 à 5,32 par an au lieu de 4 », page 20)."""
++    if annee >= 1996:
++        return 10.0
++    forfait = FORFAIT_ET_POINT_DE_LA_CARMF[annee][0]
++    points = 4.0
++    if proportionnelle and annee in PROPORTIONNELLE_DE_LA_CARMF:
++        points += PROPORTIONNELLE_DE_LA_CARMF[annee][3] / (forfait / 4)
++    return points * (1.33 if annee < 1991 else 1.0)
++
++
++def test_le_medecin_installe_en_1983_compte_ses_points_d_avant_1996(simulateur):
++    """Né le 10 janvier 1951, médecin libéral de janvier 1983 à janvier 2016, au
++    plafond, parti à 65 ans le 1er février 2016. De 1983 à 1985, le forfait
++    seul : la proportionnelle n'est due qu'« à partir de la 4e année
++    d'affiliation » (page 20). De 1986 à 1995, le forfait et la proportionnelle
++    maximale ; de 1996 à 2015, dix points ; un mois de 2016. Le tout servi
++    78,55 € le point. Jusqu'à cette correction, les années d'avant 1996
++    restaient au rendement de l'année du départ."""
++    points = sum(_points_de_la_carmf_au_plafond(annee, proportionnelle=annee >= 1986)
++                 for annee in range(1983, 2016)) + 10 / 12
++    pension = _medecin_au_plafond(simulateur, 1951, 32.0, 65.0)
++    assert pension.montant == pytest.approx(points * 78.55, abs=0.10)
++    assert "rendement" not in pension.detail
++
++
++def test_le_medecin_installe_en_1966_compte_trente_annees_de_forfait(simulateur):
++    """Né le 10 janvier 1931, médecin libéral de janvier 1966 à janvier 1996, au
++    plafond, parti à 65 ans le 1er février 1996 : quatre points par an de 1966
++    à 1982, le forfait et la proportionnelle maximale de 1983 à 1995, les
++    points d'avant 1991 portés par 1,33, et un mois de 1996 à dix points l'an,
++    servis 68,53 € le point."""
++    points = sum(_points_de_la_carmf_au_plafond(annee, proportionnelle=True)
++                 for annee in range(1966, 1996)) + 10 / 12
++    pension = _medecin_au_plafond(simulateur, 1931, 35.0, 65.0)
++    assert pension.montant == pytest.approx(points * 68.53, abs=0.10)
++    assert "rendement" not in pension.detail
+diff --git a/tests/test_simulateur.py b/tests/test_simulateur.py
+index 8713806..f85032d 100644
+--- a/tests/test_simulateur.py
++++ b/tests/test_simulateur.py
+@@ -4354,7 +4354,7 @@ def test_les_points_carmf_d_avant_1991_valent_un_tiers_de_plus(simulateur):
+     """Statuts de la CARMF : les points acquis avant la réforme de 1991 sont
+     servis affectés d'un coefficient de 1,33."""
+     conversions = simulateur.scenario_actuel.conversions_points
+-    assert conversions.echelle("carmf_complementaire", 1985, 2020)[0] == pytest.approx(1.333333)
++    assert conversions.echelle("carmf_complementaire", 1985, 2020)[0] == pytest.approx(1.33)
+     assert conversions.echelle("carmf_complementaire", 1995, 2020)[0] == 1.0
+     assert conversions.echelle("carmf_complementaire", 1985, 1990)[0] == 1.0
+ 

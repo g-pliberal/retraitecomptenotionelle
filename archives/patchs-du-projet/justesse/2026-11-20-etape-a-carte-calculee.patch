@@ -1,0 +1,1282 @@
+diff --git a/docs/etat.md b/docs/etat.md
+index 2b1204e..68b27b4 100644
+--- a/docs/etat.md
++++ b/docs/etat.md
+@@ -34,14 +34,71 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o
+ - Découpées en versions : **202 sur 271**, soit 849 versions, dont 158 supposées ; le partage des versions se contrôle sur chacune.
+ - Réformes du calendrier : 126, dont 10 déclarées non appliquées.
+ 
++**La carte de justesse** (`src/retraite_notionnelle/noyau/justesse.py`, action 194). L'état de la carte des règles, ci-dessus, est un mot que la fiche déclare ; celui-ci se calcule depuis les preuves, et personne ne l'écrit. Une partie est une règle sur une période : une version de fiche, ou la fiche entière tant qu'elle n'est pas découpée. Elle est prouvée quand son texte est lu avec sa trace et qu'une grille indépendante — des valeurs attendues posées depuis le seul texte, sans lire le code, sur chaque seuil de la règle — est verte ; un exemple officiel, un autre moteur ou le simulateur d'une caisse en sont des témoins, qui ne prouvent pas seuls.
++
++**Aucune partie prouvée sur 918** : aucune grille indépendante n'existe encore. 14 fausses (section 2), 633 approchées, 204 non vérifiées, 67 hors champ. Un cliquet tient les parties prouvées (`tests/cliquets_de_justesse/prouvees.yaml`) : aucune ne recule sans le dire.
++
++| Famille de régimes | Parties | Prouvées | Fausses | Approchées | Non vérifiées | Hors champ | Texte tracé | Témoignées par un exemple officiel |
++|---|---|---|---|---|---|---|---|---|
++| salariés du privé, régimes de base | 280 | 0 | 6 | 177 | 67 | 30 | 65 | 40 |
++| salariés du privé, complémentaires | 169 | 0 | 3 | 112 | 47 | 7 | 47 | 21 |
++| fonction publique | 202 | 0 | 2 | 117 | 55 | 28 | 18 | 29 |
++| artisans, commerçants et autres non-salariés | 202 | 0 | 5 | 148 | 45 | 4 | 51 | 38 |
++| régimes agricoles | 243 | 0 | 6 | 167 | 57 | 13 | 75 | 40 |
++| libéraux et avocats | 212 | 0 | 1 | 173 | 35 | 3 | 71 | 22 |
++| régimes spéciaux | 240 | 0 | 3 | 158 | 57 | 22 | 38 | 29 |
++| retraite additionnelle, en capitalisation | 40 | 0 | 4 | 10 | 15 | 11 | 9 | 12 |
++| sans famille | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
++| toute la carte | 918 | 0 | 14 | 633 | 204 | 67 | 240 | 82 |
++
++Une partie compte dans chaque famille de ses régimes, et une fois dans le total. Parmi les 918 parties, 158 sont des versions supposées, qu'aucune grille ne peut prouver tant que leur texte n'est pas retrouvé ; 43 ont un exemple officiel que leur fiche cite sans dire pour quelle version, et qui ne témoigne donc pour aucune. Les confrontations aux autres moteurs que 43 fiches racontent en prose ne valent pas témoin : rien n'y dit, cas par cas, ce qui concorde. La carte ne connaît encore que les règles : les barèmes, les régimes de bout en bout, les cas types et les totaux n'y ont pas leurs preuves (section 4).
++
++**Un autre moteur, quantité par quantité.** TRAJECTOiRE (3.3.2) rejoue 85 carrières (`tests/temoins/trajectoire_3/ecarts.json`, `scripts/confronter_trajectoire.py`) : **541 quantités sur 818** concordent. Un écart n'est pas une erreur du dépôt, seul le texte tranche ; il dit où relire. Chaque cas est une carrière entière, que rien ne rattache encore à une règle : ce tableau ne change l'état d'aucune partie.
++
++| Quantité | Cas | Concordent | En écart |
++|---|---|---|---|
++| pension_totale | 62 | 5 | 57 |
++| fonction_publique | 29 | 4 | 25 |
++| points_rafp | 29 | 4 | 25 |
++| salaire_annuel_moyen | 31 | 6 | 25 |
++| rafp | 29 | 5 | 24 |
++| traitement_de_reference | 29 | 6 | 23 |
++| regime_general | 31 | 10 | 21 |
++| taux | 75 | 63 | 12 |
++| trimestres_requis | 75 | 65 | 10 |
++| trimestres | 85 | 76 | 9 |
++| minimum | 62 | 56 | 6 |
++| rafp_en_capital | 29 | 24 | 5 |
++| carriere_longue | 85 | 81 | 4 |
++| msa_non_salaries | 4 | 0 | 4 |
++| msa_rco | 4 | 0 | 4 |
++| points_msa_non_salaries | 4 | 0 | 4 |
++| points_msa_rco | 4 | 0 | 4 |
++| age_ouverture | 68 | 65 | 3 |
++| asv_conventionnes | 2 | 0 | 2 |
++| carmf_complementaire | 2 | 0 | 2 |
++| cnavpl | 2 | 0 | 2 |
++| points_asv_conventionnes | 2 | 0 | 2 |
++| points_carmf_complementaire | 2 | 0 | 2 |
++| points_cnavpl | 2 | 0 | 2 |
++| majoration_complementaires | 2 | 2 | 0 |
++| majoration_fonction_publique | 1 | 1 | 0 |
++| majoration_regime_general | 2 | 2 | 0 |
++| points_agirc | 2 | 2 | 0 |
++| points_agirc_arrco | 20 | 20 | 0 |
++| points_arrco | 11 | 11 | 0 |
++| valeur_point_agirc | 2 | 2 | 0 |
++| valeur_point_agirc_arrco | 20 | 20 | 0 |
++| valeur_point_arrco | 11 | 11 | 0 |
++
+ **La loi, rédaction par rédaction** (`data/reference/textes/`, § 6.6) : 18 012 rédactions d'articles, de 325 textes, lues le 2026-11-16 (index LEGI du dépôt : Freemium_legi_global_20250713-140000.tar.gz, incréments appliqués jusqu'au 20261116-104909). C'est le dénominateur de l'avancement : ce que les fiches ont lu, contre ce que la loi a écrit.
+ 
+ | Statut | Rédactions |
+ |---|---|
+ | rattachées à une version | 1 983 |
+ | sans effet | 152 |
+-| à rattacher | 651 |
+-| à examiner | 6 014 |
++| à rattacher | 653 |
++| à examiner | 6 012 |
+ | sans statut | 9 212 |
+ 
+ **La personne** (§ 5) : une chronologie de faits datés, dans un réseau de personnes — aujourd'hui l'assuré, ses enfants et son conjoint —, que le relevé et le parcours déclarent (`src/retraite_notionnelle/chronologie.py`, et son jumeau). La carrière que le moteur liquide en est la vue. Ce que la saisie ne dit pas est présumé : 32 présomptions au vocabulaire, dont 3 posent leur fait dans la chronologie ; les autres s'appliquent dans le code, jusqu'à l'étape qui posera le leur.
+@@ -115,7 +172,7 @@ Pesés par leurs retraités de droit direct (2024, enquête EACR de la DREES, o
+ 
+ **Ce qui est hors de la page Coût.** La réversion, par exemple, pèse 10,4 % de la masse des prestations en 2024 (COR) : le modèle en calcule une pour une personne (scénario 1), mais la page Coût n'en connaît que cette part publiée, qu'elle ne calcule pas.
+ 
+-**La feuille de route** compte 194 actions : 140 fait, 29 en cours, 21 à faire, 2 archivée, 2 abandonnée. Les closes sont dans son archive, `docs/archives/feuille_de_route.md` ; ce qui reste à faire est ailleurs, dispersé.
++**La feuille de route** compte 195 actions : 140 fait, 30 en cours, 21 à faire, 2 archivée, 2 abandonnée. Les closes sont dans son archive, `docs/archives/feuille_de_route.md` ; ce qui reste à faire est ailleurs, dispersé.
+ 
+ ## 2. Ce qui ne va pas encore
+ 
+@@ -370,9 +427,22 @@ Et 36 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
+ | `erafp_1963_effet_2026_11_5000_points` | prestation_rafp | forme capital_fractionne, age_legal 62,75, coefficient 1,05, premiere_fraction 99,24 | forme capital_fractionne, age_legal 62,75, coefficient 1,05333, premiere_fraction 99,56 | `rafp_majoration_capital` |
+ | `erafp_ra2012_jean_capital_62_ans` | prestation_rafp | forme capital, coefficient 1,08, conversion 24,62, capital 4030,38 | forme capital, coefficient 1,08, conversion 24,62, capital 4030,88 | `rafp_majoration_capital` |
+ 
++**Les parties que la carte de justesse calcule fausses** (section 1) : un écart y est établi. Chacune attend le numéro de l'action qui la corrige, qu'une preuve nomme (`data/reference/preuves/`) ; un écart né d'un exemple officiel n'en porte pas encore.
++
++- `coefficient_anticipation_ircantec / ancres_fixes_2023` : en écart avec `ircantec_minoration_age_avant_l_age_legal` ; aucune action nommée par une preuve.
++- `decote_avant_1983` : en écart avec `cnav_22_83_taux_acquis_117_trimestres` ; aucune action nommée par une preuve.
++- `liquidation_regime_par_regime / chaque_regime_a_sa_date` : en écart avec `ircantec_minoration_age_avant_l_age_legal` ; aucune action nommée par une preuve.
++- `minimum_pension_ieg / assiette_minimale_avant_2008`, `minimum_pension_ieg / minimum_2008` : règle connue, absente du modèle ; aucune action nommée par une preuve.
++- `pension_maximale_regime_general / cinquante_pour_cent_du_plafond` : en écart avec `cnav_22_83_taux_acquis_117_trimestres` ; aucune action nommée par une preuve.
++- `rafp_majoration_capital / deliberation_2005`, `rafp_majoration_capital / fractionnement_2024` : en écart avec `erafp_1958_effet_2026_11_8000_points`, `erafp_1963_effet_2026_11_5000_points`, `erafp_ra2012_jean_capital_62_ans` ; aucune action nommée par une preuve.
++- `reversion / abattement_2005`, `reversion / age_52`, `reversion / minimum_2026` : en écart avec `cnav_2005_17_derniere_revision_sans_droit_propre`, `cnav_2006_37_revision_au_constat`, `ur_reversion_prive_ressources_plafond_2024` ; aucune action nommée par une preuve.
++- `reversion_agirc_arrco / accord_2017` : en écart avec `aa_reversion_david`, `aa_reversion_francois`, `aa_reversion_simone`, `ur_reversion_prive_ressources_plafond_2024` ; aucune action nommée par une preuve.
++- `reversion_fonction_publique / complement_aspa_2025` : en écart avec `ur_reversion_etat_mariage_3_ans_et_demi` ; aucune action nommée par une preuve.
++- `reversion_rafp / decret_2004` : en écart avec `ur_reversion_etat_mariage_3_ans_et_demi` ; aucune action nommée par une preuve.
++
+ ## 3. Ce qui reste à faire, et par quoi commencer
+ 
+-- **Les 29 actions en cours** de la feuille de route :
++- **Les 30 actions en cours** de la feuille de route :
+   - 47. La garantie vieillesse est une avance : la reprise sur succession, sa règle et son chiffrage
+   - 89. Dépouiller les 260 sources officielles remises le 22 septembre 2026
+   - 129. Le taux de l'État ramené à sa part « retraite seule » : un réglage, puis le défaut
+@@ -402,6 +472,7 @@ Et 36 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
+   - 191. Les fiches de la carte, exécutables : le moteur lit chaque règle dans les versions de sa fiche, domaine par domaine
+   - 192. Ce que la passe de lecture du 12 novembre a trouvé dans le modèle : chaque point lu, vérifié, puis écrit ou dit
+   - 193. Les caisses de retraite, une par une, sur le site : comment chacune marche
++  - 194. La carte de justesse : l'état de chaque partie du simulateur calculé depuis ses preuves, puis prouvé régime par régime
+ - **Les sources à exploiter** : 7 à explorer sur 332 (126 explorées, 198 épuisées). 0 d'entre elles visent un régime partiel, et pourraient le compléter :
+   - et 4 sources sans régime désigné.
+ - **Les autres modèles** (§ 3.4) : 70 au registre (`data/reference/referents.yaml`) : 32 au code ouvert, 1 sur demande, 13 documenté(s) sans leur code, 24 non public(s). 28 ont déjà été confrontés au dépôt ou lui donnent des valeurs (Barèmes IPP, OpenFisca-France, OpenFisca-France-Pension, Destinie 2, Ines, TRAJECTOiRE, ANCETRE, legiretraite (paquet R), EDIFIS, Maquette globale de projection du COR, Maquette simplifiée du secrétariat général du COR, PRISME (Projection des Retraites, Simulations, Modélisation et Évaluations), Saphir, modele-ti, modele-social, modele-as, Catala (catala-examples), ir-catala, EUROMOD (France), Retraites 2027, Simulateur de dépense publique, volet retraites, « Quand pourrai-je partir à la retraite ? », Simulateur de SUD éducation, devcrafting/retraites, calcul-verification-pension-retraite, Simulateur de cas types de Nos Retraites, Les modèles de pension de l'OCDE, Ageing Report et ses fiches pays) ; le registre compte 242 écarts, dont 210 chez eux. Aucun n'est plus à confronter au scénario 1 en premier : tous ceux dont le code est ouvert et qui ne dépendent d'aucune autre source du registre l'ont été.
+@@ -421,7 +492,7 @@ Et 36 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
+   | `approximations` | 14 |
+   | `regimes` | 1 |
+ 
+-- **Les textes** : 651 rédactions à rattacher à une version de la fiche qui les cite, 6 014 à examiner, et 9 212 sans statut, que le cliquet tient à 9 212 au plus. Les textes qui en ont le plus : `css` 4 735, `decret_46_2769` 938, `rural` 836, `cpcmr` 561, `decret_90_1215` 319 (`python scripts/textes.py`).
++- **Les textes** : 653 rédactions à rattacher à une version de la fiche qui les cite, 6 012 à examiner, et 9 212 sans statut, que le cliquet tient à 9 212 au plus. Les textes qui en ont le plus : `css` 4 735, `decret_46_2769` 938, `rural` 836, `cpcmr` 561, `decret_90_1215` 319 (`python scripts/textes.py`).
+ - **La loi modifiée** (note de décision 0009, sixième cliquet) : aucune rédaction inscrite depuis la pose n'attend la réponse d'une fiche ; et, d'avant la pose, 0 dont la fiche ne dit rien et 433 qu'elle cite sans y répondre, que le cliquet tient à 0 et 433 au plus (`python scripts/textes.py --sans-reponse`).
+ - **Les relectures prévues les plus proches** : 2026-11-30 (`majoration_dix_pour_cent`) ; 2026-12-31 (`age_legal_par_generation`) ; 2026-12-31 (`agirc_arrco_valeur_achat`) ; 2026-12-31 (`carriere_longue`) ; 2026-12-31 (`certification_legi_perimee`).
+ - **Les régimes hors champ** : 23, chacun avec sa raison dans l'inventaire.
+@@ -433,4 +504,5 @@ Et 36 régimes partiels sans effectif dans l'enquête (outre-mer, sections libé
+ - **Ce que personne n'a encore noté, hors des articles.** Pour les articles, le dénominateur est la loi (section 1). Les situations des fiches service-public et des circulaires, les accords Agirc-Arrco et les statuts des caisses n'ont pas encore de liste.
+ - **Les règles du code qui ont leur fiche.** Une fiche dira son code. Celles que les interrupteurs des régimes désignent disent la valeur qu'elles y posent ; aucune ne nomme encore sa fonction, et le tableau compte en attendant les identifiants que le code cite.
+ - **Les limites propres à une simulation.** Le site les montrera avec chaque résultat, et les présomptions qu'elle emploie : la chronologie les liste, le site ne les affiche pas encore.
++- **La justesse au-delà des règles.** La carte de justesse (section 1) ne calcule l'état que des règles. Les barèmes (chaque valeur lue à deux sources), les régimes de bout en bout (une carrière complète retrouvée, par époque), les cas types et les totaux (contre les statistiques) n'y ont pas encore leurs preuves ; une erreur connue que sa fiche déclare en approximation y reste « approchée », non « fausse ».
+ - **Le coût du travail** se relève sur l'historique git, et change à chaque commit : il s'affiche à la demande, par `python scripts/tableau_de_bord.py --cout`, avec les rouges de la suite sur `main` et la taille du dépôt — ses lignes, ses tests —, que la prose ne porte plus.
+diff --git a/docs/feuille_de_route.md b/docs/feuille_de_route.md
+index 653368b..cc0f434 100644
+--- a/docs/feuille_de_route.md
++++ b/docs/feuille_de_route.md
+@@ -8353,3 +8353,46 @@ Il a validé la maquette des caisses et choisi de l'intégrer au site.
+    budget de l'État) pour celles que le dépôt n'a pas ;
+ 4. l'histoire « Où va votre argent ? », en porte d'entrée de la page, sur
+    décision du propriétaire.
++
++### 194. La carte de justesse : l'état de chaque partie du simulateur calculé depuis ses preuves, puis prouvé régime par régime — `en cours`
++
++**Reprise, au 20 novembre 2026.** Le tableau de bord (`docs/etat.md`, section
++1) porte une carte de justesse. Elle dit de chaque règle, période par période,
++si elle est prouvée, fausse, approchée, non vérifiée ou hors champ. Un script
++la calcule depuis les preuves. Aucune partie n'est encore prouvée, parce
++qu'aucune grille de valeurs attendues, posée depuis le seul texte sans lire le
++code, n'existe. Une liste tient les parties prouvées, et la suite échoue si
++l'une recule. La première étape est faite. Reste la deuxième : le balayage de
++cohérence sur tous les cas types, puis la neutralisation de chaque règle, qui
++dit lesquelles aucun test ne garde. Le propriétaire a demandé un point d'arrêt
++après elle : ne pas enchaîner sur les suivantes sans lui. Commencer par la
++note `194/2026-11-20-etape-a-la-carte-calculee.md`, qui dit le format d'une
++preuve et ce que la carte ne sait pas encore.
++
++**D'où elle vient.** Le 20 novembre 2026, le propriétaire : « j'ai
++l'impression qu'on tourne en rond en découvrant des problèmes par hasard »,
++et : « j'ai envie qu'on puisse dire cette partie-là du simulateur est juste à
++100 % mais cette autre partie, on connaît déjà les actions à mener pour
++qu'elle devienne juste ». La proposition qui lui a été remise le même jour
++décrit six étapes ; il a retenu les deux premières, puis un point d'arrêt. Il
++a précisé que les notifications de pension d'adhérents ne seraient qu'un
++appoint : la preuve repose sur ce qui ne dépend que du dépôt, la lecture
++tracée du texte et la grille indépendante.
++
++**Les étapes :**
++
++A. la carte calculée : le format des preuves, le calcul des états, la carte
++   au tableau de bord, le cliquet des parties prouvées — faite le 20 novembre
++   2026 ;
++B. les deux filets : le balayage de cohérence (cotiser plus ne baisse jamais
++   la pension, aucun saut entre deux générations hors ceux de la loi) sur
++   tous les cas types, générations et âges de départ ; la neutralisation, qui
++   liste les règles qu'aucun test ne garde. Puis le point d'arrêt ;
++C. les autres moteurs en continu : Trajectoire exécuté à part sur une grille
++   du dépôt, sa version épinglée au registre, la veille de ses versions ;
++D. les cas types et les totaux, chacun contrôlé contre les statistiques, le
++   libéral type d'abord ;
++E. la preuve régime par régime : pour chaque caisse, la lecture tracée et une
++   grille indépendante, dans l'ordre de la relecture en cours ;
++F. le panel des simulateurs de caisses, une trentaine de cas saisis à la main
++   une fois par an.
+diff --git a/docs/feuille_de_route/194/2026-11-20-etape-a-la-carte-calculee.md b/docs/feuille_de_route/194/2026-11-20-etape-a-la-carte-calculee.md
+new file mode 100644
+index 0000000..7cbca9c
+--- /dev/null
++++ b/docs/feuille_de_route/194/2026-11-20-etape-a-la-carte-calculee.md
+@@ -0,0 +1,107 @@
++# Action 194, étape A : la carte de justesse, calculée depuis les preuves
++
++Le 20 novembre 2026. Aucun résultat du simulateur n'a bougé : l'étape ajoute
++un module qui lit, un bloc au tableau de bord et un cliquet.
++
++## Ce qui est fait
++
++**Le calcul** est dans `src/retraite_notionnelle/noyau/justesse.py`. Une
++partie est une règle sur une période : une version de fiche, ou la fiche
++entière tant qu'elle n'est pas découpée. La carte en compte 918 ce jour : 849
++versions et 69 fiches sans version. Chaque partie reçoit l'un de six états,
++dans cet ordre :
++
++1. hors champ, quand la fiche se dit `pas_encore_modelisee` ;
++2. fausse, quand un écart y est établi — un exemple officiel en écart connu,
++   un cas de preuve en écart connu — ou quand la fiche se dit `manquante` ;
++3. approchée, quand la fiche se dit `approchee` et que l'approximation touche
++   cette version (toutes, si l'une de ses approximations ne nomme pas ses
++   versions) ;
++4. prouvée avec témoin, quand le texte est tracé, qu'une grille indépendante
++   est verte et qu'un témoin au moins concorde ;
++5. prouvée au texte seul, sans témoin ;
++6. non vérifiée, sinon : « conforme » et « transcrite » sont des mots que la
++   fiche écrit, et ne prouvent rien.
++
++Le texte est tracé au sens du cliquet des lectures sans trace de la note de
++décision 0009 : chaque texte cité par la version dit sa date de lecture ou sa
++citation. Un test tient les deux règles égales sur toutes les versions. Une
++version supposée, ou une fiche sans version, ne peut pas être prouvée.
++
++**Le format d'une preuve** est décrit en tête du module. Un fichier par
++preuve, sous `data/reference/preuves/`, qui dit sa sorte (grille
++indépendante, exemple officiel, moteur extérieur, simulateur de caisse,
++notification de pension), sa source, les parties qu'il couvre et ses cas. Un
++cas suit le schéma d'un exemple officiel, et se rejoue par la même
++confrontation (`tests/test_oracle.py`, `_confronter`) : ce qui sait rejouer
++les 220 exemples sait rejouer une grille. Une grille dit en plus comment elle
++s'est passée du code et quels seuils ses cas couvrent. Le dossier n'existe pas
++encore : il naîtra avec la première grille.
++
++**Les exemples officiels ne sont pas recopiés.** Ils témoignent déjà pour les
++fiches et les versions qui les citent, et le module les lit là. Deux règles,
++choisies pour que le doute profite au faux : un exemple d'accord ne témoigne
++que pour la version qui le cite ; un exemple en écart que seule la fiche cite
++marque toutes ses versions.
++
++**Le cliquet** est `tests/cliquets_de_justesse/prouvees.yaml`. La liste des
++parties prouvées ne peut que s'allonger : une partie inscrite qui n'est plus
++prouvée fait échouer `test_aucune_partie_prouvee_ne_recule`, que le filet des
++fichiers communs joue avant chaque envoi. On répare, ou l'on passe la partie
++sous `retirees` avec le jour et une raison de huit mots au moins.
++
++**Le tableau de bord** porte la carte en section 1, famille de régimes par
++famille (celles de l'inventaire), et la liste des parties fausses en
++section 2.
++
++## Ce que la carte dit ce jour
++
++Aucune partie prouvée sur 918. 14 fausses, 633 approchées, 204 non
++vérifiées, 67 hors champ. 240 parties ont un texte tracé, 82 un exemple
++officiel d'accord, 158 sont des versions supposées.
++
++Les 14 parties fausses tiennent à dix fiches : la réversion (régime général,
++Agirc-Arrco, fonction publique, RAFP), la majoration en capital de la RAFP,
++le minimum de pension des industries électriques et gazières, la décote
++d'avant 1983, la pension maximale du régime général, le coefficient
++d'anticipation de l'Ircantec et la liquidation régime par régime. Aucune ne
++porte de numéro d'action : le registre des exemples officiels n'en a pas le
++champ, et seule une preuve du nouveau format en nomme un.
++
++## Ce que la carte ne sait pas encore
++
++- **Les erreurs connues hors des exemples officiels.** Une erreur que sa
++  fiche déclare en approximation reste « approchée ». Les points de la CIPAV,
++  l'ASV des auxiliaires médicaux ou la complémentaire des médecins n'y sont
++  donc pas « fausses » : il leur faut une preuve qui porte l'écart et son
++  action. C'est le premier usage du format, à faire à l'étape E, ou plus tôt
++  si le propriétaire le demande.
++- **Les autres moteurs.** 43 fiches racontent en prose une confrontation à
++  OpenFisca, Trajectoire ou Destinie. La carte les compte sans les tenir pour
++  témoins : rien n'y dit, cas par cas, ce qui concorde. L'étape C leur
++  donnera des preuves.
++- **TRAJECTOiRE 3.3.2, quantité par quantité.** Sa confrontation, arrivée
++  sur `main` le même jour (action 137, `tests/temoins/trajectoire_3/`), dit
++  cas par cas ce qui concorde : 541 quantités sur 818, sur 85 carrières. Le
++  tableau de bord la montre à côté de la carte. Elle ne change l'état
++  d'aucune partie : chaque cas est une carrière entière, que rien ne rattache
++  à une règle. C'est un témoin de l'étage des régimes de bout en bout, à
++  brancher à l'étape C.
++- **43 parties ont un exemple officiel que leur fiche cite sans dire pour
++  quelle version.** Il ne témoigne pour aucune, tant qu'il n'est pas rattaché.
++- **Les quatre autres étages** de la proposition : les barèmes, les régimes
++  de bout en bout, les cas types, les totaux. Le format a un champ `etage`,
++  qui ne connaît que `regle`.
++- **L'indépendance d'une grille** se déclare et ne se contrôle pas : la
++  session qui l'écrit ne doit pas lire le code, et le dépôt ne sait pas
++  l'imposer.
++- **Le compte des fiches par famille** diffère de celui de la proposition du
++  20 novembre, qui regroupait les régimes à la main : la carte suit les huit
++  familles de l'inventaire, où les salariés agricoles sont avec les
++  exploitants.
++
++## Par quoi continuer
++
++L'étape B, dans une session neuve : le balayage de cohérence et la
++neutralisation. Elle ne prouve aucune partie ; elle dit où regarder d'abord.
++Puis le point d'arrêt que le propriétaire a demandé.
+diff --git a/scripts/tableau_de_bord.py b/scripts/tableau_de_bord.py
+index fb4a784..4cebd78 100755
+--- a/scripts/tableau_de_bord.py
++++ b/scripts/tableau_de_bord.py
+@@ -54,7 +54,7 @@ import yaml
+ 
+ from retraite_notionnelle.somme import somme_ordonnee
+ from retraite_notionnelle.donnees.regimes import INTERRUPTEURS, fiches_de_regimes
+-from retraite_notionnelle.noyau import carte, textes, vocabulaire
++from retraite_notionnelle.noyau import carte, justesse, textes, vocabulaire
+ from retraite_notionnelle.noyau import univers as univers_de_droit
+ 
+ RACINE = Path(__file__).resolve().parents[1]
+@@ -123,6 +123,18 @@ ETAPES_LIQUIDATION = [
+     ("foyer_et_net", "droit/foyer.js", "l'ASPA, au départ puis à chaque échéance"),
+ ]
+ 
++#: Les familles de régimes de l'inventaire, comme la carte de justesse les nomme.
++FAMILLES = {
++    "base_prive": "salariés du privé, régimes de base",
++    "complementaire_prive": "salariés du privé, complémentaires",
++    "fonction_publique": "fonction publique",
++    "non_salarie": "artisans, commerçants et autres non-salariés",
++    "agricole": "régimes agricoles",
++    "liberal": "libéraux et avocats",
++    "special": "régimes spéciaux",
++    "additionnel_capitalise": "retraite additionnelle, en capitalisation",
++}
++
+ #: Les fichiers que presque tout changement du moteur touche. Le registre de
+ #: veille n'en est plus depuis que son journal tient un fichier par entrée
+ #: (action 148), ni ``docs/limites.md`` depuis qu'il tient une partie par
+@@ -242,6 +254,103 @@ def loi_modifiee(sans_reponse: dict[str, list[dict]], cliquet: dict) -> str:
+             "(`python scripts/textes.py --sans-reponse`).")
+ 
+ 
++def carte_de_justesse(calcules: dict, lignes: list[dict]) -> list[str]:
++    """La carte de justesse (action 194) : ce que les preuves établissent,
++    famille de régimes par famille, avec ses dénominateurs."""
++    total = lignes[-1]
++    avec, seul = total["prouvee_avec_temoin"], total["prouvee_au_texte_seul"]
++    prouvees = avec + seul
++    L = [
++        "**La carte de justesse** (`src/retraite_notionnelle/noyau/justesse.py`, action 194). "
++        "L'état de la carte des règles, ci-dessus, est un mot que la fiche déclare ; celui-ci "
++        "se calcule depuis les preuves, et personne ne l'écrit. Une partie est une règle sur "
++        "une période : une version de fiche, ou la fiche entière tant qu'elle n'est pas "
++        "découpée. Elle est prouvée quand son texte est lu avec sa trace et qu'une grille "
++        "indépendante — des valeurs attendues posées depuis le seul texte, sans lire le code, "
++        "sur chaque seuil de la règle — est verte ; un exemple officiel, un autre moteur ou "
++        "le simulateur d'une caisse en sont des témoins, qui ne prouvent pas seuls.",
++        "",
++        (f"**{prouvees} partie{'s' * (prouvees > 1)} prouvée{'s' * (prouvees > 1)} sur "
++         f"{total['parties']}**, dont {avec} avec témoin et {seul} au texte seul."
++         if prouvees else
++         f"**Aucune partie prouvée sur {total['parties']}** : aucune grille indépendante "
++         "n'existe encore.")
++        + f" {total['fausse']} fausse{'s' * (total['fausse'] > 1)} (section 2), "
++        f"{total['approchee']} approchée{'s' * (total['approchee'] > 1)}, "
++        f"{total['non_verifiee']} non vérifiée{'s' * (total['non_verifiee'] > 1)}, "
++        f"{total['hors_champ']} hors champ. Un cliquet tient les parties prouvées "
++        "(`tests/cliquets_de_justesse/prouvees.yaml`) : aucune ne recule sans le dire.",
++        "",
++        "| Famille de régimes | Parties | Prouvées | Fausses | Approchées | Non vérifiées "
++        "| Hors champ | Texte tracé | Témoignées par un exemple officiel |",
++        "|---|---|---|---|---|---|---|---|---|",
++    ]
++    ordre = {nom: i for i, nom in enumerate(FAMILLES)}
++    for ligne in sorted(lignes[:-1], key=lambda x: ordre.get(x["famille"], len(ordre))) + [total]:
++        L.append(
++            f"| {FAMILLES.get(ligne['famille'], ligne['famille'])} | {ligne['parties']} "
++            f"| {ligne['prouvee_avec_temoin'] + ligne['prouvee_au_texte_seul']} "
++            f"| {ligne['fausse']} | {ligne['approchee']} | {ligne['non_verifiee']} "
++            f"| {ligne['hors_champ']} | {ligne['tracees']} | {ligne['temoignees']} |")
++    a_situer = somme_ordonnee(1 for p in calcules.values() if p["temoins_a_situer"])
++    L += [
++        "",
++        "Une partie compte dans chaque famille de ses régimes, et une fois dans le total. "
++        f"Parmi les {total['parties']} parties, {total['supposees']} sont des versions "
++        "supposées, qu'aucune grille ne peut prouver tant que leur texte n'est pas retrouvé"
++        + (f" ; {a_situer} ont un exemple officiel que leur fiche cite sans dire pour quelle "
++           "version, et qui ne témoigne donc pour aucune" if a_situer else "")
++        + f". Les confrontations aux autres moteurs que {total['moteurs']} fiches racontent "
++        "en prose ne valent pas témoin : rien n'y dit, cas par cas, ce qui concorde. La carte "
++        "ne connaît encore que les règles : les barèmes, les régimes de bout en bout, les cas "
++        "types et les totaux n'y ont pas leurs preuves (section 4).",
++        "",
++    ]
++    moteur = justesse.moteur_exterieur()
++    if moteur:
++        L += [
++            f"**Un autre moteur, quantité par quantité.** {moteur['modele']} "
++            f"({moteur['version'].split(' ')[0]}) rejoue {moteur['cas']} carrières "
++            "(`tests/temoins/trajectoire_3/ecarts.json`, "
++            f"`scripts/confronter_trajectoire.py`) : **{moteur['concordent']} quantités sur "
++            f"{moteur['confrontees']}** concordent. Un écart n'est pas une erreur du dépôt, "
++            "seul le texte tranche ; il dit où relire. Chaque cas est une carrière entière, "
++            "que rien ne rattache encore à une règle : ce tableau ne change l'état d'aucune "
++            "partie.",
++            "",
++            "| Quantité | Cas | Concordent | En écart |",
++            "|---|---|---|---|",
++        ]
++        L += [f"| {nom} | {vus} | {d_accord} | {vus - d_accord} |"
++              for nom, (vus, d_accord) in sorted(
++                  moteur["quantites"].items(), key=lambda x: (x[1][1] - x[1][0], x[0]))]
++        L.append("")
++    return L
++
++
++def parties_fausses(calcules: dict) -> list[str]:
++    """Les parties que la carte de justesse calcule fausses, fiche par fiche,
++    avec l'écart qui l'établit et l'action qui la corrige, si une preuve la
++    nomme."""
++    par_fiche: dict[str, list[dict]] = {}
++    for partie in calcules.values():
++        if partie["etat"] == "fausse":
++            par_fiche.setdefault(partie["fiche"], []).append(partie)
++    L = []
++    for fiche, parties in sorted(par_fiche.items()):
++        noms = ", ".join(f"`{justesse.nom_de_partie(fiche, p['version'])}`" for p in parties)
++        ecarts = sorted({e for p in parties for e in p["ecarts"]})
++        actions = sorted({a for p in parties for a in p["actions"]})
++        L.append(
++            f"- {noms} : "
++            + (f"en écart avec {', '.join(f'`{e}`' for e in ecarts)}" if ecarts
++               else "règle connue, absente du modèle")
++            + (f" ; action{'s' * (len(actions) > 1)} {', '.join(map(str, actions))}."
++               if actions else " ; aucune action nommée par une preuve.")
++        )
++    return L
++
++
+ def page() -> str:
+     """``docs/etat.md``, tel que les registres le disent aujourd'hui."""
+     # Les règles suivies en veille sont les fiches de la carte (§ 6).
+@@ -317,6 +426,10 @@ def page() -> str:
+         ("l'inventaire des régimes", False),
+     ]
+ 
++    justes = justesse.etats(carte.fiches(), exemples)
++    familles_justes = justesse.par_famille(justes)
++    fausses = parties_fausses(justes)
++
+     actions = TITRE_D_ACTION.findall(closes + "\n" + feuille)
+     statuts_actions = collections.Counter(s for _, _, s in actions)
+ 
+@@ -444,6 +557,7 @@ def page() -> str:
+     w(f"- Réformes du calendrier : {len(reformes)}, dont {len(non_appliquees)} déclarées "
+       "non appliquées.")
+     w("")
++    L.extend(carte_de_justesse(justes, familles_justes))
+     w(f"**La loi, rédaction par rédaction** (`data/reference/textes/`, § 6.6) : "
+       f"{milliers(len(redactions))} rédactions d'articles, de {len(textes_par_cle)} textes, "
+       f"lues le {inscription['lu_le']} ({inscription['index']}). C'est le dénominateur de "
+@@ -610,6 +724,14 @@ def page() -> str:
+           "le dépôt a transcrits. Un exemple qu'il ne reproduirait pas entrerait quand même, "
+           "et se lirait ici.")
+     w("")
++    if fausses:
++        w(f"**Les parties que la carte de justesse calcule fausses** (section 1) : un écart "
++          "y est établi. Chacune attend le numéro de l'action qui la corrige, qu'une preuve "
++          "nomme (`data/reference/preuves/`) ; un écart né d'un exemple officiel n'en porte "
++          "pas encore.")
++        w("")
++        L.extend(fausses)
++        w("")
+     w("## 3. Ce qui reste à faire, et par quoi commencer")
+     w("")
+     w(f"- **Les {len(en_cours)} actions en cours** de la feuille de route :")
+@@ -705,6 +827,11 @@ def page() -> str:
+     w("- **Les limites propres à une simulation.** Le site les montrera avec chaque "
+       "résultat, et les présomptions qu'elle emploie : la chronologie les liste, le site "
+       "ne les affiche pas encore.")
++    w("- **La justesse au-delà des règles.** La carte de justesse (section 1) ne calcule "
++      "l'état que des règles. Les barèmes (chaque valeur lue à deux sources), les régimes "
++      "de bout en bout (une carrière complète retrouvée, par époque), les cas types et les "
++      "totaux (contre les statistiques) n'y ont pas encore leurs preuves ; une erreur "
++      "connue que sa fiche déclare en approximation y reste « approchée », non « fausse ».")
+     w("- **Le coût du travail** se relève sur l'historique git, et change à chaque "
+       "commit : il s'affiche à la demande, par `python scripts/tableau_de_bord.py --cout`, "
+       "avec les rouges de la suite sur `main` et la taille du dépôt — ses lignes, ses "
+diff --git a/src/retraite_notionnelle/noyau/justesse.py b/src/retraite_notionnelle/noyau/justesse.py
+new file mode 100644
+index 0000000..2344214
+--- /dev/null
++++ b/src/retraite_notionnelle/noyau/justesse.py
+@@ -0,0 +1,412 @@
++"""La carte de justesse : l'état de chaque partie, calculé depuis ses preuves.
++
++Action 194, étape A. La carte des règles (``carte.py``) porte un état que la
++fiche déclare : « conforme », « approchée ». Ce module en calcule un autre,
++que personne n'écrit : il lit les preuves, et dit de chaque PARTIE — une règle
++sur une période, c'est-à-dire une version de fiche, ou la fiche entière tant
++qu'elle n'est pas découpée — lequel de six états elle a.
++
++    prouvee_avec_temoin    texte tracé, grille indépendante verte, et au
++                           moins un témoin extérieur d'accord ;
++    prouvee_au_texte_seul  texte tracé et grille indépendante verte ;
++    fausse                 un écart est établi ; son action, si une preuve
++                           la nomme ;
++    approchee              une simplification que la fiche déclare ;
++    non_verifiee           personne n'a encore apporté de preuve ;
++    hors_champ             le simulateur ne prétend pas la calculer.
++
++Seul le texte tranche. Une GRILLE INDÉPENDANTE établit la justesse : des
++valeurs attendues posées depuis le seul texte, par quelqu'un qui n'a pas lu le
++code, sur des cas qui couvrent chaque seuil de la règle. Un TÉMOIN — un
++exemple officiel, un autre moteur, le simulateur d'une caisse, une
++notification de pension — rassure quand il concorde, et désigne où relire
++quand il diverge : il ne prouve pas seul.
++
++Les preuves
++-----------
++
++Une preuve est un fichier de ``data/reference/preuves/``, sous le nom de son
++identifiant :
++
++    schema_version: 1
++    id: <le nom du fichier>
++    sorte: grille_independante | exemple_officiel | moteur_exterieur
++           | simulateur_de_caisse | notification_de_pension
++    etage: regle
++    parties: [{fiche: <fiche>, version: <version>}]
++    source: {auteur: …, reference: …, etabli_le: AAAA-MM-JJ, version: …}
++    independance: <une grille dit comment elle s'est passée du code>
++    seuils: [<les seuils de la règle que ses cas couvrent>]
++    cas: [<un cas, au schéma d'un exemple officiel>]
++
++Un cas suit le schéma de ``tests/temoins/exemples_officiels.yaml`` : la
++carrière minuscule, les grandeurs attendues (``attendu``), et, quand le
++simulateur ne les rend pas, un écart connu (``ecart_connu`` : ``modele``,
++``explication``, ``action``, ``depuis``). ``tests/test_justesse.py`` rejoue
++chaque cas par la confrontation des exemples officiels : une grille est verte
++parce que ce test passe, et un cas rouge se répare ou se déclare en écart, ce
++qui fait la partie fausse.
++
++Les exemples officiels du dépôt n'ont pas à être recopiés : chacun est déjà
++un témoin des fiches et des versions qui le citent (``carte.exemples_de``), et
++ce module les lit là. Un exemple d'accord ne témoigne que pour la version qui
++le cite ; un exemple en écart que seule la fiche cite marque toutes ses
++versions, le doute profitant au faux.
++
++Ce que ce module ne fait pas
++----------------------------
++
++Il ne rejoue rien : il lit ce que les preuves déclarent, et les tests tiennent
++ces déclarations vraies. Il ne connaît encore que l'étage des règles ; les
++barèmes, les régimes de bout en bout, les cas types et les totaux auront leurs
++preuves aux étapes suivantes de l'action. Les confrontations aux autres
++moteurs que les fiches racontent en prose (``referents``) se comptent, sans
++valoir témoin : rien n'y dit, cas par cas, ce qui concorde. La confrontation à
++TRAJECTOiRE le dit, elle, quantité par quantité (:func:`moteur_exterieur`) ;
++mais chacun de ses cas est une carrière entière, que rien ne rattache à une
++règle : elle se lit à côté de la carte, sans changer l'état d'aucune partie.
++"""
++
++from __future__ import annotations
++
++import json
++import re
++from pathlib import Path
++
++from ..config import RACINE_DONNEES
++from ..donnees.chargement import charger_yaml
++from ..somme import somme_ordonnee
++from . import carte
++
++RACINE = RACINE_DONNEES.parent
++PREUVES = RACINE_DONNEES / "reference" / "preuves"
++EXEMPLES = RACINE / "tests" / "temoins" / "exemples_officiels.yaml"
++INVENTAIRE = RACINE_DONNEES / "reference" / "regimes" / "inventaire.yaml"
++#: La confrontation à TRAJECTOiRE, cas par cas et quantité par quantité, que
++#: ``scripts/confronter_trajectoire.py`` écrit (action 137).
++TRAJECTOIRE = RACINE / "tests" / "temoins" / "trajectoire_3" / "ecarts.json"
++
++#: Les six états d'une partie, du plus sûr au moins sûr.
++ETATS = ("prouvee_avec_temoin", "prouvee_au_texte_seul", "fausse", "approchee",
++         "non_verifiee", "hors_champ")
++PROUVEES = ETATS[:2]
++#: Ce qui établit la justesse, et ce qui la témoigne.
++GRILLE = "grille_independante"
++TEMOINS = ("exemple_officiel", "moteur_exterieur", "simulateur_de_caisse",
++           "notification_de_pension")
++SORTES = (GRILLE, *TEMOINS)
++#: Les étages de la carte ; seul le premier a ses preuves à l'étape A.
++ETAGES = ("regle",)
++#: La famille des fiches dont aucun régime n'est à l'inventaire.
++SANS_FAMILLE = "sans famille"
++TOUTE_LA_CARTE = "toute la carte"
++
++
++def lecture_tracee(version: dict) -> bool:
++    """La lecture d'une version laisse-t-elle une trace : pour chaque texte
++    cité, sa date de lecture ou sa citation exacte (note de décision 0009,
++    cliquet des lectures sans trace)."""
++    textes = version.get("textes") or []
++    return bool(textes) and all(
++        isinstance(texte, dict) and bool(texte.get("lu_le") or texte.get("citation"))
++        for texte in textes)
++
++
++def exemples(chemin: Path = EXEMPLES) -> list[dict]:
++    """Les exemples officiels du dépôt."""
++    return charger_yaml(chemin)["exemples"]
++
++
++def preuves(dossier: Path = PREUVES) -> list[dict]:
++    """Les preuves du dossier, dans l'ordre de leurs noms ; aucune, s'il
++    n'existe pas encore."""
++    return [charger_yaml(chemin) for chemin in sorted(dossier.glob("*.yaml"))]
++
++
++def _versions(fiche: dict) -> list[dict]:
++    return [v for v in fiche.get("versions") or [] if isinstance(v, dict)]
++
++
++def controler_preuve(preuve: dict, fiches: dict[str, dict]) -> list[str]:
++    """Ce qui ne va pas dans une preuve : rien, si elle suit son format."""
++    nom = preuve.get("id")
++    erreurs = []
++
++    def faute(quoi: str) -> None:
++        erreurs.append(f"{nom} : {quoi}")
++
++    if preuve.get("schema_version") != 1:
++        faute("elle dit son schema_version, 1")
++    sorte = preuve.get("sorte")
++    if sorte not in SORTES:
++        faute(f"sa sorte est l'une de {', '.join(SORTES)}")
++    if preuve.get("etage") not in ETAGES:
++        faute(f"son étage est l'un de {', '.join(ETAGES)}")
++    parties = preuve.get("parties")
++    if not isinstance(parties, list) or not parties:
++        faute("elle nomme les parties qu'elle couvre")
++    for partie in parties if isinstance(parties, list) else []:
++        fiche = fiches.get(partie.get("fiche")) if isinstance(partie, dict) else None
++        if fiche is None:
++            faute(f"la partie {partie} ne nomme pas une fiche de la carte")
++        elif partie.get("version") is None:
++            if _versions(fiche):
++                faute(f"la fiche {fiche['id']} est découpée : la partie nomme sa version")
++        elif partie["version"] not in {v["id"] for v in _versions(fiche)}:
++            faute(f"la fiche {fiche['id']} n'a pas de version {partie['version']}")
++    source = preuve.get("source")
++    if not isinstance(source, dict):
++        faute("elle dit sa source")
++        source = {}
++    else:
++        for champ in ("auteur", "reference"):
++            if not str(source.get(champ) or "").strip():
++                faute(f"sa source dit son champ {champ}")
++        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(source.get("etabli_le"))):
++            faute("sa source dit quand elle a été établie, AAAA-MM-JJ")
++    if sorte == GRILLE:
++        if len(str(preuve.get("independance") or "").split()) < 8:
++            faute("une grille dit comment elle s'est passée du code, en une phrase")
++        if not preuve.get("seuils"):
++            faute("une grille nomme les seuils de la règle que ses cas couvrent")
++    if sorte in ("moteur_exterieur", "simulateur_de_caisse") and not source.get("version"):
++        faute("un moteur ou un simulateur dit la version qui a répondu")
++    cas = preuve.get("cas")
++    if not isinstance(cas, list) or not cas:
++        faute("elle porte ses cas")
++    noms = [c.get("id") for c in cas or [] if isinstance(c, dict)]
++    if len(set(noms)) != len(noms) or None in noms:
++        faute("chacun de ses cas a son identifiant, qu'aucun autre ne porte")
++    for c in cas if isinstance(cas, list) else []:
++        if not isinstance(c, dict) or not c.get("attendu") or not c.get("enonce"):
++            faute(f"le cas {c.get('id') if isinstance(c, dict) else c} dit son énoncé "
++                  "et ce qu'il attend")
++            continue
++        ecart = c.get("ecart_connu")
++        if ecart is None:
++            continue
++        if (set(ecart) != {"modele", "explication", "action", "depuis"}
++                or not ecart["modele"] or not set(ecart["modele"]) <= set(c["attendu"])
++                or len(str(ecart["explication"]).split()) < 8
++                or not isinstance(ecart["action"], int)
++                or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(ecart["depuis"]))):
++            faute(f"l'écart connu du cas {c['id']} dit la valeur du modèle, pourquoi, "
++                  "le numéro de son action et depuis quand")
++    return erreurs
++
++
++def controler(dossier: Path = PREUVES, fiches: dict[str, dict] | None = None) -> list[str]:
++    """Ce qui ne va pas dans les preuves du dossier : rien, si elles tiennent.
++    Chacune porte le nom de son fichier, suit son format, et aucun cas ne
++    porte l'identifiant d'un autre, ni celui d'un exemple officiel."""
++    fiches = carte.fiches() if fiches is None else fiches
++    erreurs = []
++    vus: dict[str, str] = {}
++    for chemin in sorted(dossier.glob("*.yaml")):
++        preuve = charger_yaml(chemin)
++        if not isinstance(preuve, dict) or preuve.get("id") != chemin.stem:
++            erreurs.append(f"{chemin.stem} : la preuve porte le nom de son fichier")
++            continue
++        erreurs += controler_preuve(preuve, fiches)
++        for cas in preuve.get("cas") or []:
++            if isinstance(cas, dict) and cas.get("id") in vus:
++                erreurs.append(f"{chemin.stem} : le cas {cas['id']} est déjà celui de "
++                               f"{vus[cas['id']]}")
++            elif isinstance(cas, dict):
++                vus[cas.get("id")] = chemin.stem
++    return erreurs
++
++
++def _approchees(fiche: dict) -> set[str] | None:
++    """Les versions qu'une fiche approchée déclare approchées ; ``None``
++    quand c'est la fiche entière — elle n'en déclare aucune, ou l'une de ses
++    approximations ne nomme pas ses versions."""
++    approximations = fiche.get("approximations") or []
++    touchees: set[str] = set()
++    for approximation in approximations:
++        versions = approximation.get("version") if isinstance(approximation, dict) else None
++        if isinstance(versions, str):
++            versions = [versions]
++        if not versions:
++            return None
++        touchees |= {str(v) for v in versions}
++    connues = {v["id"] for v in _versions(fiche)}
++    # Une version nommée en prose, que la fiche ne porte pas, ne situe rien.
++    return touchees if approximations and touchees <= connues else None
++
++
++def etats(fiches: dict[str, dict] | None = None, officiels: list[dict] | None = None,
++          declarees: list[dict] | None = None) -> dict[tuple[str, str | None], dict]:
++    """L'état de chaque partie de la carte, sous ``(fiche, version)`` — la
++    version est ``None`` pour une fiche qui n'est pas découpée.
++
++    Chaque partie dit son état, ses régimes, si son texte est tracé, ses
++    grilles vertes, ses témoins d'accord, ses écarts, les actions que ses
++    écarts nomment, et les témoins que sa fiche cite sans dire pour quelle
++    version (``temoins_a_situer``).
++    """
++    fiches = carte.fiches() if fiches is None else fiches
++    officiels = exemples() if officiels is None else officiels
++    declarees = preuves() if declarees is None else declarees
++    en_ecart = {e["id"] for e in officiels if e.get("ecart_connu")}
++    connus = {e["id"] for e in officiels}
++
++    sortie: dict[tuple[str, str | None], dict] = {}
++    for nom, fiche in fiches.items():
++        versions = _versions(fiche)
++        de_la_fiche = [e for e in fiche.get("exemples") or [] if e in connus]
++        approchees = _approchees(fiche) if fiche.get("etat") == "approchee" else set()
++        for version in versions or [None]:
++            cites = de_la_fiche if version is None else [
++                e for e in (version.get("exemples") if isinstance(version.get("exemples"), list)
++                            else []) if e in connus]
++            sortie[(nom, version and version["id"])] = {
++                "fiche": nom, "version": version and version["id"],
++                "regimes": list(fiche.get("regimes") or []),
++                "declare": fiche.get("etat"),
++                "decoupee": version is not None,
++                "supposee": version is not None and version.get("statut") == "supposee",
++                "tracee": (version is not None and version.get("statut", "lue") == "lue"
++                           and lecture_tracee(version)),
++                "approchee": approchees is None or (version is not None
++                                                    and version["id"] in approchees),
++                "grilles": [],
++                "temoins": [e for e in cites if e not in en_ecart],
++                # Un écart que seule la fiche cite touche chacune de ses versions.
++                "ecarts": [e for e in dict.fromkeys(cites + de_la_fiche) if e in en_ecart],
++                "actions": [],
++                "temoins_a_situer": [] if version is None else [
++                    e for e in de_la_fiche if e not in en_ecart],
++            }
++    for preuve in declarees:
++        ecarts = [c for c in preuve["cas"] if c.get("ecart_connu")]
++        for vise in preuve["parties"]:
++            partie = sortie.get((vise["fiche"], vise.get("version")))
++            if partie is None:
++                continue
++            if ecarts:
++                partie["ecarts"].append(preuve["id"])
++                partie["actions"] += [c["ecart_connu"]["action"] for c in ecarts
++                                      if c["ecart_connu"].get("action") is not None]
++            elif preuve["sorte"] == GRILLE:
++                partie["grilles"].append(preuve["id"])
++            else:
++                partie["temoins"].append(preuve["id"])
++    for partie in sortie.values():
++        partie["actions"] = sorted(set(partie["actions"]))
++        partie["etat"] = _etat(partie)
++    return sortie
++
++
++def _etat(partie: dict) -> str:
++    if partie["declare"] == "pas_encore_modelisee":
++        return "hors_champ"
++    if partie["ecarts"] or partie["declare"] == "manquante":
++        return "fausse"
++    if partie["declare"] == "approchee" and partie["approchee"]:
++        return "approchee"
++    if partie["grilles"] and partie["tracee"]:
++        return "prouvee_avec_temoin" if partie["temoins"] else "prouvee_au_texte_seul"
++    return "non_verifiee"
++
++
++def nom_de_partie(fiche: str, version: str | None) -> str:
++    """Le nom sous lequel le cliquet inscrit une partie."""
++    return fiche if version is None else f"{fiche} / {version}"
++
++
++def prouvees(calcules: dict | None = None) -> set[str]:
++    """Les parties prouvées, avec ou sans témoin, par leur nom."""
++    calcules = etats() if calcules is None else calcules
++    return {nom_de_partie(*cle) for cle, partie in calcules.items()
++            if partie["etat"] in PROUVEES}
++
++
++def reculs(prouvees_du_jour: set[str], liste: dict) -> tuple[list[str], list[str]]:
++    """Le cliquet : les parties inscrites qui ne sont plus prouvées, et
++    celles qui le sont sans être inscrites.
++
++    Une partie ne quitte la liste qu'en passant sous ``retirees``, avec le
++    jour et une raison d'au moins huit mots ; prouvée de nouveau, elle se
++    réinscrit.
++    """
++    inscrites = set(liste.get("prouvees") or [])
++    retirees = liste.get("retirees") or {}
++    sans_raison = {nom for nom, dit in retirees.items()
++                   if not isinstance(dit, dict) or len(str(dit.get("raison") or "").split()) < 8
++                   or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(dit.get("le")))}
++    perdues = (inscrites - prouvees_du_jour) | (sans_raison - prouvees_du_jour)
++    return sorted(perdues), sorted(prouvees_du_jour - inscrites)
++
++
++def familles(chemin: Path = INVENTAIRE) -> dict[str, str]:
++    """La famille de chaque régime de l'inventaire."""
++    return {ligne["code"]: ligne["famille"] for ligne in charger_yaml(chemin)["inventaire"]}
++
++
++def _confrontee_a_un_moteur(fiche: dict) -> bool:
++    referents = fiche.get("referents") or {}
++    return isinstance(referents, dict) and any(
++        isinstance(dit, dict) and dit.get("confrontation") for dit in referents.values())
++
++
++def par_famille(calcules: dict | None = None, fiches: dict[str, dict] | None = None,
++                de_regime: dict[str, str] | None = None) -> list[dict]:
++    """La carte, famille de régimes par famille, puis toute la carte.
++
++    Une partie compte dans chacune des familles de ses régimes, et une fois
++    dans le total. Chaque ligne dit ses parties, leur nombre dans chaque
++    état, celles dont le texte est tracé, celles qu'un exemple officiel
++    d'accord témoigne, et, comptées en fiches, les fiches, celles qui se
++    disent conformes et celles qu'une confrontation à un autre moteur
++    raconte.
++    """
++    fiches = carte.fiches() if fiches is None else fiches
++    calcules = etats(fiches) if calcules is None else calcules
++    de_regime = familles() if de_regime is None else de_regime
++
++    def ligne(nom: str) -> dict:
++        return {"famille": nom, "parties": 0, **{etat: 0 for etat in ETATS},
++                "tracees": 0, "temoignees": 0, "supposees": 0,
++                "fiches": set(), "conformes": set(), "moteurs": set()}
++
++    lignes: dict[str, dict] = {}
++    total = ligne(TOUTE_LA_CARTE)
++    for (nom, _), partie in calcules.items():
++        siennes = sorted({de_regime[r] for r in partie["regimes"] if r in de_regime})
++        for famille in [*(siennes or [SANS_FAMILLE]), None]:
++            cible = total if famille is None else lignes.setdefault(famille, ligne(famille))
++            cible["parties"] += 1
++            cible[partie["etat"]] += 1
++            cible["tracees"] += partie["tracee"]
++            cible["temoignees"] += bool(partie["temoins"])
++            cible["supposees"] += partie["supposee"]
++            cible["fiches"].add(nom)
++            if partie["declare"] == "conforme":
++                cible["conformes"].add(nom)
++            if _confrontee_a_un_moteur(fiches[nom]):
++                cible["moteurs"].add(nom)
++    sortie = [lignes[nom] for nom in sorted(lignes)] + [total]
++    for cible in sortie:
++        for champ in ("fiches", "conformes", "moteurs"):
++            cible[champ] = len(cible[champ])
++    return sortie
++
++
++def moteur_exterieur(chemin: Path = TRAJECTOIRE) -> dict | None:
++    """Ce qu'un autre moteur confirme, quantité par quantité : pour chacune,
++    le nombre de cas qui la confrontent et le nombre de ceux qui concordent ;
++    ``None`` si la confrontation n'est pas au dépôt. Un écart n'y est pas une
++    erreur du dépôt : seul le texte tranche."""
++    if not chemin.is_file():
++        return None
++    lu = json.loads(chemin.read_text(encoding="utf-8"))
++    quantites: dict[str, tuple[int, int]] = {}
++    for cas in lu["cas"].values():
++        for nom, dit in cas["quantites"].items():
++            vus, d_accord = quantites.get(nom, (0, 0))
++            quantites[nom] = (vus + 1, d_accord + (dit["statut"] == "concorde"))
++    return {"modele": lu["modele"], "version": lu["version"], "cas": len(lu["cas"]),
++            "quantites": dict(sorted(quantites.items())),
++            "confrontees": somme_ordonnee(vus for vus, _ in quantites.values()),
++            "concordent": somme_ordonnee(d_accord for _, d_accord in quantites.values())}
+diff --git a/tests/cliquets_de_justesse/prouvees.yaml b/tests/cliquets_de_justesse/prouvees.yaml
+new file mode 100644
+index 0000000..fd9f99d
+--- /dev/null
++++ b/tests/cliquets_de_justesse/prouvees.yaml
+@@ -0,0 +1,17 @@
++# Le cliquet de la carte de justesse (action 194, étape A ;
++# tests/test_justesse.py, `test_aucune_partie_prouvee_ne_recule`).
++#
++# Les parties que `noyau/justesse.py` calcule prouvées, avec ou sans témoin,
++# chacune sous son nom : « fiche / version », ou la fiche seule. La liste ne
++# peut que s'allonger : une partie qui y est et que le calcul ne rend plus
++# prouvée fait échouer la suite. On répare ; ou, si c'est la preuve qui était
++# fausse, on passe la partie sous `retirees`, avec le jour et la raison :
++#
++#   retirees:
++#     "fiche / version": {le: AAAA-MM-JJ, raison: "au moins huit mots"}
++#
++# Posée vide le 20 novembre 2026 : aucune grille indépendante n'existe encore.
++
++prouvees: []
++
++retirees: {}
+diff --git a/tests/filet_avant_envoi.txt b/tests/filet_avant_envoi.txt
+index 74370b4..d43ca23 100644
+--- a/tests/filet_avant_envoi.txt
++++ b/tests/filet_avant_envoi.txt
+@@ -6,3 +6,4 @@
+ # l'ensemble tient sous la minute, le hook `Stop` n'en laissant que deux.
+ tests/test_cliquets_du_droit_date.py tests/test_liquidation.py::test_la_liquidation_et_le_journal_sont_ceux_du_temoin tests/test_droit.py::test_chaque_etape_ecrit_ce_que_le_temoin_fige
+ tests/test_regle_de_chacun.py
++tests/test_justesse.py::test_aucune_partie_prouvee_ne_recule tests/test_justesse.py::test_les_preuves_du_depot_suivent_leur_format
+diff --git a/tests/test_justesse.py b/tests/test_justesse.py
+new file mode 100644
+index 0000000..7d8c8f7
+--- /dev/null
++++ b/tests/test_justesse.py
+@@ -0,0 +1,346 @@
++"""La carte de justesse : l'état d'une partie se calcule depuis ses preuves
++(action 194, étape A).
++
++Une partie est une règle sur une période : une version de fiche, ou la fiche
++entière tant qu'elle n'est pas découpée. Son état est l'un de six, que
++``noyau/justesse.py`` calcule et que personne n'écrit. Ce fichier dit, sur des
++cas fabriqués, ce qui fait chaque état ; puis il tient le cliquet : une partie
++prouvée ne cesse de l'être qu'en le disant.
++"""
++
++from __future__ import annotations
++
++import copy
++
++import pytest
++import yaml
++
++import test_cliquets_du_droit_date as cliquets_du_droit
++from retraite_notionnelle.noyau import carte, justesse
++
++from test_oracle import _charger_exemples, _confronter
++
++CLIQUET = justesse.RACINE / "tests" / "cliquets_de_justesse" / "prouvees.yaml"
++
++LUE = {"id": "LEGIARTI000000000001", "lu_le": "2026-11-20"}
++
++
++def _fiche(etat="conforme", versions=None, **champs) -> dict:
++    return {"id": "regle", "etat": etat, "regimes": ["regime_general"],
++            "versions": versions if versions is not None else [
++                {"id": "v1", "statut": "lue", "textes": [LUE], "exemples": "aucun trouvé"}],
++            **champs}
++
++
++def _grille(**champs) -> dict:
++    return {"schema_version": 1, "id": "grille_de_la_regle", "sorte": "grille_independante",
++            "etage": "regle", "parties": [{"fiche": "regle", "version": "v1"}],
++            "source": {"auteur": "une session qui n'a pas ouvert le dépôt",
++                       "reference": "code de la sécurité sociale, L. 351-1",
++                       "etabli_le": "2026-11-20"},
++            "independance": "Valeurs posées à la main depuis le seul texte, sans lire le code.",
++            "seuils": ["l'âge légal", "la durée requise"],
++            "cas": [{"id": "cas_1", "enonce": "un cas", "attendu": {"taux_liquidation": 0.5}}],
++            **champs}
++
++
++def _etat(fiche, exemples=(), preuves=()) -> dict:
++    etats = justesse.etats({"regle": fiche}, list(exemples), list(preuves))
++    return etats[("regle", fiche["versions"][0]["id"] if fiche["versions"] else None)]
++
++
++# --- Les six états, sur des cas fabriqués ----------------------------------
++
++def test_une_partie_sans_preuve_est_non_verifiee_quoi_que_dise_la_fiche():
++    """« Conforme » est un mot que la fiche écrit : il ne prouve rien. Sans
++    grille indépendante, la partie est non vérifiée, même lue et tracée."""
++    etat = _etat(_fiche("conforme"))
++    assert etat["etat"] == "non_verifiee" and etat["tracee"] is True
++    assert _etat(_fiche("transcrite"))["etat"] == "non_verifiee"
++    assert _etat(_fiche("a_verifier"))["etat"] == "non_verifiee"
++
++
++def test_une_grille_independante_et_un_texte_trace_font_une_partie_prouvee():
++    """Texte tracé et grille verte : prouvée au texte seul. Un témoin
++    extérieur d'accord de plus : prouvée avec témoin."""
++    assert _etat(_fiche(), preuves=[_grille()])["etat"] == "prouvee_au_texte_seul"
++    fiche = _fiche()
++    fiche["versions"][0]["exemples"] = ["un_exemple"]
++    exemple = {"id": "un_exemple", "attendu": {"taux_liquidation": 0.5}}
++    etat = _etat(fiche, [exemple], [_grille()])
++    assert etat["etat"] == "prouvee_avec_temoin" and etat["temoins"] == ["un_exemple"]
++    # Un témoin sans grille ne prouve pas : il rassure, sans couvrir les seuils.
++    assert _etat(fiche, [exemple])["etat"] == "non_verifiee"
++
++
++def test_une_grille_ne_prouve_pas_un_texte_sans_trace_ni_une_version_supposee():
++    sans_trace = _fiche(versions=[{"id": "v1", "statut": "lue",
++                                   "textes": [{"id": "LEGIARTI000000000001"}]}])
++    assert _etat(sans_trace, preuves=[_grille()])["etat"] == "non_verifiee"
++    supposee = _fiche(versions=[{"id": "v1", "statut": "supposee", "hypothese": "aucun texte",
++                                 "textes": [LUE]}])
++    assert _etat(supposee, preuves=[_grille()])["etat"] == "non_verifiee"
++
++
++def test_un_ecart_etabli_fait_une_partie_fausse_avec_son_action():
++    """Un cas de preuve en écart connu, ou un exemple officiel en écart connu,
++    fait la partie fausse ; l'action est celle que la preuve nomme."""
++    grille = _grille()
++    grille["cas"][0]["ecart_connu"] = {
++        "modele": {"taux_liquidation": 0.49}, "action": 194, "depuis": "2026-11-20",
++        "explication": "le modèle sert le taux de la génération suivante, à corriger"}
++    etat = _etat(_fiche(), preuves=[grille])
++    assert etat["etat"] == "fausse" and etat["actions"] == [194]
++    fiche = _fiche(etat="approchee", exemples=["un_exemple"], versions=[])
++    exemple = {"id": "un_exemple", "attendu": {"x": 1},
++               "ecart_connu": {"modele": {"x": 2}, "fiche": "regle"}}
++    etat = _etat(fiche, [exemple])
++    assert etat["etat"] == "fausse" and etat["actions"] == [] and etat["ecarts"] == ["un_exemple"]
++    # Une règle connue et absente du modèle est fausse pour ceux qu'elle touche.
++    assert _etat(_fiche("manquante"))["etat"] == "fausse"
++
++
++def test_un_ecart_que_la_fiche_ne_situe_pas_touche_toutes_ses_versions():
++    """Le doute profite au faux : un exemple en écart que seule la fiche cite
++    marque chacune de ses versions ; un exemple d'accord, lui, ne témoigne que
++    pour la version qui le cite."""
++    versions = [{"id": "v1", "statut": "lue", "textes": [LUE]},
++                {"id": "v2", "statut": "lue", "textes": [LUE]}]
++    fiche = _fiche(versions=versions, exemples=["en_ecart", "d_accord"])
++    exemples = [{"id": "en_ecart", "ecart_connu": {"modele": {"x": 2}, "fiche": "regle"}},
++                {"id": "d_accord"}]
++    etats = justesse.etats({"regle": fiche}, exemples, [])
++    assert [etats[("regle", v)]["etat"] for v in ("v1", "v2")] == ["fausse", "fausse"]
++    etats = justesse.etats({"regle": fiche}, exemples[1:], [])
++    assert etats[("regle", "v1")]["temoins"] == [] == etats[("regle", "v2")]["temoins"]
++    assert etats[("regle", "v1")]["temoins_a_situer"] == ["d_accord"]
++
++
++def test_une_approximation_declaree_fait_une_partie_approchee_jamais_prouvee():
++    """Une approximation qui nomme ses versions ne touche qu'elles ; celle
++    qui n'en nomme aucune, ou une fiche approchée qui n'en déclare pas, touche
++    toute la fiche."""
++    versions = [{"id": "v1", "statut": "lue", "textes": [LUE]},
++                {"id": "v2", "statut": "lue", "textes": [LUE]}]
++    fiche = _fiche("approchee", versions=versions,
++                   approximations=[{"version": ["v2"], "ecart": "e", "effet": "non mesuré"}])
++    grille = _grille(parties=[{"fiche": "regle", "version": "v1"},
++                              {"fiche": "regle", "version": "v2"}])
++    etats = justesse.etats({"regle": fiche}, [], [grille])
++    assert etats[("regle", "v1")]["etat"] == "prouvee_au_texte_seul"
++    assert etats[("regle", "v2")]["etat"] == "approchee"
++    for approximations in ([], [{"ecart": "e", "effet": "non mesuré"}]):
++        fiche = _fiche("approchee", versions=copy.deepcopy(versions),
++                       approximations=approximations)
++        etats = justesse.etats({"regle": fiche}, [], [grille])
++        assert {e["etat"] for e in etats.values()} == {"approchee"}
++
++
++def test_une_regle_que_le_simulateur_ne_pretend_pas_calculer_est_hors_champ():
++    assert _etat(_fiche("pas_encore_modelisee"))["etat"] == "hors_champ"
++
++
++def test_une_fiche_non_decoupee_est_une_seule_partie_que_rien_ne_prouve():
++    """Sans version, aucun texte n'est rattaché à une période : la fiche
++    entière est une partie, qu'une grille ne peut pas prouver."""
++    fiche = _fiche(versions=[])
++    grille = _grille(parties=[{"fiche": "regle"}])
++    etat = _etat(fiche, preuves=[grille])
++    assert etat["etat"] == "non_verifiee" and etat["tracee"] is False
++
++
++# --- Le format d'une preuve ------------------------------------------------
++
++def test_une_preuve_dit_sa_sorte_sa_source_ses_parties_et_ses_cas():
++    fiches = {"regle": _fiche()}
++    assert justesse.controler_preuve(_grille(), fiches) == []
++    for champ in ("sorte", "etage", "parties", "source", "cas", "independance", "seuils"):
++        preuve = _grille()
++        del preuve[champ]
++        assert justesse.controler_preuve(preuve, fiches), champ
++    assert justesse.controler_preuve(_grille(sorte="intuition"), fiches)
++    assert justesse.controler_preuve(_grille(parties=[{"fiche": "inconnue"}]), fiches)
++    assert justesse.controler_preuve(
++        _grille(parties=[{"fiche": "regle", "version": "v9"}]), fiches)
++    # Un moteur extérieur n'a pas à dire son indépendance, mais sa version.
++    moteur = _grille(sorte="moteur_exterieur")
++    del moteur["independance"], moteur["seuils"]
++    assert justesse.controler_preuve(moteur, fiches)
++    moteur["source"]["version"] = "3.3.2"
++    assert justesse.controler_preuve(moteur, fiches) == []
++    # Un écart connu dit la valeur du modèle, pourquoi, depuis quand, et son action.
++    ecart = _grille()
++    ecart["cas"][0]["ecart_connu"] = {"modele": {"taux_liquidation": 0.4}}
++    assert justesse.controler_preuve(ecart, fiches)
++
++
++def test_les_preuves_se_lisent_une_par_fichier_sous_le_nom_de_leur_fichier(tmp_path):
++    assert justesse.preuves(tmp_path / "absent") == []
++    (tmp_path / "grille_de_la_regle.yaml").write_text(
++        yaml.safe_dump(_grille(), allow_unicode=True), encoding="utf-8")
++    (lue,) = justesse.preuves(tmp_path)
++    assert lue["id"] == "grille_de_la_regle"
++    assert justesse.controler(tmp_path, {"regle": _fiche()}) == []
++    (tmp_path / "autre_nom.yaml").write_text(
++        yaml.safe_dump(_grille(), allow_unicode=True), encoding="utf-8")
++    assert any("autre_nom" in erreur
++               for erreur in justesse.controler(tmp_path, {"regle": _fiche()}))
++
++
++def test_un_cas_de_preuve_se_rejoue_comme_un_exemple_officiel():
++    """Un cas suit le schéma d'un exemple officiel : la même carrière
++    minuscule, les mêmes grandeurs attendues, la même confrontation. Un cas
++    faussé est refusé ; déclaré en écart connu avec la valeur du modèle, il
++    passe, et la partie devient fausse."""
++    vrai = next(e for e in _charger_exemples() if e["id"] == "sp_f19666_decote")
++    assert not _confronter(vrai)
++    faux = copy.deepcopy(vrai)
++    faux["attendu"]["taux_liquidation"] = vrai["attendu"]["taux_liquidation"] + 0.01
++    assert _confronter(faux)
++
++
++# --- La carte du jour ------------------------------------------------------
++
++def test_les_preuves_du_depot_suivent_leur_format():
++    assert justesse.controler() == []
++
++
++@pytest.mark.parametrize(
++    "cas", [cas for preuve in justesse.preuves() for cas in preuve["cas"]],
++    ids=lambda cas: cas["id"])
++def test_chaque_cas_des_preuves_du_depot_est_rejoue(cas):
++    """Le simulateur rend la valeur attendue de chaque cas, ou la valeur que
++    son écart connu déclare : une grille verte l'est parce que ce test passe."""
++    problemes = _confronter(cas)
++    assert not problemes, problemes
++
++
++def test_la_lecture_tracee_est_celle_du_cliquet_des_lectures_sans_trace():
++    """La première colonne de la carte est le compteur des lectures sans
++    trace de la note 0009 : la même règle, sur toutes les versions."""
++    for nom, fiche in carte.fiches().items():
++        for version in fiche.get("versions") or []:
++            if isinstance(version, dict) and version.get("statut", "lue") == "lue":
++                assert justesse.lecture_tracee(version) == cliquets_du_droit._lecture_tracee(
++                    version), (nom, version["id"])
++
++
++def test_chaque_partie_de_la_carte_a_un_etat_et_un_seul():
++    fiches = carte.fiches()
++    etats = justesse.etats()
++    versions = sum(len(f.get("versions") or []) for f in fiches.values())
++    entieres = sum(1 for f in fiches.values() if not f.get("versions"))
++    assert len(etats) == versions + entieres
++    assert {e["etat"] for e in etats.values()} <= set(justesse.ETATS)
++    # Chaque exemple officiel en écart connu fait au moins une partie fausse.
++    for exemple in _charger_exemples():
++        if exemple.get("ecart_connu"):
++            fiche = exemple["ecart_connu"]["fiche"]
++            assert any(e["etat"] == "fausse" and exemple["id"] in e["ecarts"]
++                       for (nom, _), e in etats.items() if nom == fiche), exemple["id"]
++
++
++def test_le_tableau_par_famille_compte_chaque_partie_dans_chacune_de_ses_familles():
++    lignes = justesse.par_famille()
++    total = lignes[-1]
++    assert total["famille"] == "toute la carte" and total["parties"] == len(justesse.etats())
++    for ligne in lignes:
++        assert ligne["parties"] == sum(ligne[etat] for etat in justesse.ETATS), ligne["famille"]
++    assert {ligne["famille"] for ligne in lignes[:-1]} >= {"base_prive", "liberal", "special"}
++
++
++# --- Le cliquet : une partie prouvée ne recule pas -------------------------
++
++def test_le_cliquet_refuse_un_recul_et_demande_d_inscrire_une_avancee():
++    """Sur des listes fabriquées : une partie inscrite qui n'est plus prouvée
++    est un recul, sauf retirée avec sa raison ; une partie prouvée qui n'est
++    pas inscrite est à inscrire."""
++    assert justesse.reculs({"a / v1"}, {"prouvees": ["a / v1"], "retirees": {}}) == ([], [])
++    reculs, a_inscrire = justesse.reculs(set(), {"prouvees": ["a / v1"], "retirees": {}})
++    assert reculs == ["a / v1"] and a_inscrire == []
++    reculs, a_inscrire = justesse.reculs({"a / v1", "b / v2"},
++                                         {"prouvees": ["a / v1"], "retirees": {}})
++    assert reculs == [] and a_inscrire == ["b / v2"]
++    retiree = {"prouvees": [], "retirees": {"a / v1": {
++        "le": "2026-11-20",
++        "raison": "la grille avait lu la rédaction de 2010 pour celle de 2004, elle est refaite"}}}
++    assert justesse.reculs(set(), retiree) == ([], [])
++    # Une raison de trois mots n'en est pas une ; une partie retirée qui est
++    # de nouveau prouvée se réinscrit.
++    courte = {"prouvees": [], "retirees": {"a / v1": {"le": "2026-11-20", "raison": "grille fausse"}}}
++    assert justesse.reculs(set(), courte)[0] == ["a / v1"]
++    assert justesse.reculs({"a / v1"}, retiree)[1] == ["a / v1"]
++
++
++def test_aucune_partie_prouvee_ne_recule():
++    """Le nombre des parties prouvées ne peut que monter. Une partie inscrite
++    au cliquet qui n'est plus prouvée — sa grille rougit, son texte perd sa
++    trace, un écart s'y déclare — bloque l'envoi : on répare, ou on la retire
++    en disant pourquoi."""
++    liste = yaml.safe_load(CLIQUET.read_text(encoding="utf-8"))
++    reculs, a_inscrire = justesse.reculs(justesse.prouvees(), liste)
++    assert not reculs, (f"{reculs} : inscrite(s) prouvée(s) dans {CLIQUET.name}, et ne l'est "
++                        "plus ; réparer, ou la retirer en disant pourquoi")
++    assert not a_inscrire, f"{a_inscrire} : prouvée(s) depuis, à inscrire dans {CLIQUET.name}"
++
++
++# --- Le tableau de bord ----------------------------------------------------
++
++def test_le_tableau_de_bord_ecrit_la_carte_avec_ses_denominateurs():
++    """La page dit combien de parties sont prouvées sur combien, famille par
++    famille, et nomme chaque partie fausse avec son action, ou dit qu'elle
++    n'en a pas encore."""
++    import sys
++
++    sys.path.insert(0, str(justesse.RACINE / "scripts"))
++    import tableau_de_bord
++
++    versions = [{"id": "v1", "statut": "lue", "textes": [LUE]},
++                {"id": "v2", "statut": "lue", "textes": [LUE], "exemples": ["en_ecart"]}]
++    fiches = {"regle": _fiche(versions=versions)}
++    officiels = [{"id": "en_ecart", "ecart_connu": {"modele": {"x": 2}, "fiche": "regle"}}]
++    grille = _grille()
++    calcules = justesse.etats(fiches, officiels, [grille])
++    lignes = justesse.par_famille(calcules, fiches, {"regime_general": "base_prive"})
++    texte = "\n".join(tableau_de_bord.carte_de_justesse(calcules, lignes))
++    assert "**1 partie prouvée sur 2**" in texte
++    assert "| toute la carte | 2 | 1 | 1 | 0 | 0 | 0 | 2 | 0 |" in texte
++    assert "| salariés du privé, régimes de base | 2 | 1 | 1 |" in texte
++    fausses = "\n".join(tableau_de_bord.parties_fausses(calcules))
++    assert "`regle / v2`" in fausses and "en_ecart" in fausses
++    assert "aucune action" in fausses
++
++
++def test_le_tableau_de_bord_porte_la_carte_de_justesse():
++    page = (justesse.RACINE / "docs" / "etat.md").read_text(encoding="utf-8")
++    total = justesse.par_famille()[-1]
++    prouvees = total["prouvee_avec_temoin"] + total["prouvee_au_texte_seul"]
++    assert f"sur {total['parties']}**" in page and "La carte de justesse" in page
++    assert f"**{prouvees or 'Aucune'} partie" in page
++
++
++# --- Les autres moteurs, quantité par quantité -----------------------------
++
++def test_un_autre_moteur_se_lit_quantite_par_quantite(tmp_path):
++    """La confrontation à un autre moteur, cas par cas, dit pour chaque
++    quantité combien de cas la confrontent et combien concordent. Elle ne
++    touche l'état d'aucune règle : un cas y est une carrière entière."""
++    import json
++
++    chemin = tmp_path / "ecarts.json"
++    assert justesse.moteur_exterieur(chemin) is None
++    chemin.write_text(json.dumps({
++        "modele": "UN MOTEUR", "version": "1.2.3",
++        "cas": {"a": {"quantites": {"taux": {"statut": "concorde"},
++                                    "rafp": {"statut": "ecart"}}},
++                "b": {"quantites": {"taux": {"statut": "ecart"}}}}}), encoding="utf-8")
++    lu = justesse.moteur_exterieur(chemin)
++    assert (lu["modele"], lu["version"], lu["cas"]) == ("UN MOTEUR", "1.2.3", 2)
++    assert lu["quantites"] == {"rafp": (1, 0), "taux": (2, 1)}
++    assert (lu["confrontees"], lu["concordent"]) == (3, 1)
++
++
++def test_le_tableau_de_bord_dit_ce_que_trajectoire_confirme():
++    lu = justesse.moteur_exterieur()
++    page = (justesse.RACINE / "docs" / "etat.md").read_text(encoding="utf-8")
++    assert f"{lu['concordent']} quantités sur {lu['confrontees']}" in page
