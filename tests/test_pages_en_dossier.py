@@ -42,7 +42,7 @@ DOSSIERS = {
 TITRE_DE_L_ACCUEIL = "Retraite à comptes notionnels — programme et simulateur"
 
 #: Les pages qui dessinent des tracés, donc deux dessins.
-AVEC_TRACES = ("cout", "avantages")
+AVEC_TRACES = ("cout", "avantages", "caisses")
 
 g = module("gabarit")
 

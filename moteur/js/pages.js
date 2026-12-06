@@ -3688,6 +3688,32 @@ function rendementDuPoint(point) {
     + "hors revalorisation.</p>";
 }
 
+/**
+ * Les cotisants et les retraités de la caisse, d'année en année (6 décembre
+ * 2026) : observés, puis projetés par le COR dans les compléments de son
+ * rapport de juin 2024, dont l'observé s'arrête en 2023.
+ */
+const DERNIERE_ANNEE_OBSERVEE_COR = 2023;
+
+function demographieDeLaCaisse(c) {
+  const d = c.demographie;
+  if (!d || d.annees.length < 2) return "";
+  const plusGrand = Math.max(...d.cotisants, ...d.retraites);
+  const enMillions = plusGrand >= 2e6;
+  const echelle = enMillions ? 1e6 : 1e3;
+  const decimales = plusGrand / echelle < 20 ? 1 : 0;
+  const series = [
+    new g.Serie("Cotisants", d.cotisants.map((v) => v / echelle), "var(--actuel)"),
+    new g.Serie("Retraités", d.retraites.map((v) => v / echelle), "var(--liberal)"),
+  ];
+  const repere = d.annees[0] <= DERNIERE_ANNEE_OBSERVEE_COR ? DERNIERE_ANNEE_OBSERVEE_COR : null;
+  return g.graphique(
+    `Cotisants et retraités, de ${d.annees[0]} à ${d.annees[d.annees.length - 1]}`,
+    d.annees, series, enMillions ? "millions" : "milliers", false, decimales, true,
+    repere, repere ? "projection du COR" : "",
+  );
+}
+
 function ficheDeLaCaisse(ident, c) {
   const t = TEXTE_DES_CAISSES[ident];
   const reserves = c.reserves
@@ -3706,7 +3732,9 @@ function ficheDeLaCaisse(ident, c) {
     + question(4, "D'où vient son argent, sur 100 €",
       `${billetDeLaCaisse(c)}<p>${reserves}</p>`)
     + question(5, "Qui décide", `<p>${t.decide}</p>`)
-    + `<p class="caisse-fait"><b>À retenir</b>${t.fait(c)}</p>`, `caisse-${ident}`);
+    + `<p class="caisse-fait"><b>À retenir</b>${t.fait(c)}</p>`
+    + question(6, "Combien de cotisants et de retraités, d'année en année",
+      demographieDeLaCaisse(c)), `caisse-${ident}`);
 }
 
 function caissesDeRetraite(contexte) {
@@ -3742,6 +3770,7 @@ function caissesDeRetraite(contexte) {
   // la liste est fabriquée depuis l'inventaire du paquet, jamais recopiée.
   const regimes = inventaireSection(contexte.paquet.inventaire,
     contexte.simulateur().catalogue, contexte.paquet.gestionnaires);
+  const toutes = toutesLesCaisses(contexte.paquet.inventaire, contexte.paquet.gestionnaires);
   return `
 ${tete}
 
@@ -3749,10 +3778,13 @@ ${g.tranche(`<div class="carte-des-caisses">${carte}</div>`)}
 
 ${g.tranche(fiches, true)}
 
+${g.tranche(toutes, true)}
+
 ${g.tranche(regimes, true)}
 
 <div class="note"><strong>D'où viennent les chiffres.</strong> Cotisants et
-retraités de 2024, et d'où vient l'argent de chaque caisse en 2023 : Conseil
+retraités de 2024, leurs courbes de 2010 à 2070 (observées jusqu'en 2023,
+projetées ensuite), et d'où vient l'argent de chaque caisse en 2023 : Conseil
 d'orientation des retraites, compléments du rapport annuel de juin 2024.
 Réserves au 31 décembre 2025 : rapport annuel du COR de juin 2026, tableau
 2.3. Prix et valeur des points en 2026 : barèmes de chaque caisse.
@@ -16505,6 +16537,58 @@ qui le gère, ou l'a géré en dernier : ${organismesVivants.size} organismes
 gèrent les ${vivantes.length} régimes encore en vie. Cherchez, filtrez, ou triez en cliquant un en-tête.</p>
 ${filtres}
 ${table}`, "les-regimes");
+}
+
+/**
+ * Toutes les caisses, une ligne chacune (6 décembre 2026) : chaque organisme
+ * du référentiel des gestionnaires, les régimes qu'il gère, de quand à quand,
+ * et qui l'a repris. Les dates sont celles de ses régimes — la création du
+ * plus ancien, l'extinction du dernier —, pas celles de l'organisme
+ * lui-même, que le dépôt n'a pas encore ; tout est lu dans le paquet.
+ */
+function toutesLesCaisses(lignes, gestionnaires = {}) {
+  const parCode = new Map(lignes.map((l) => [l.code, l]));
+  const nomDe = (code) => gestionnaires[code]?.nom ?? code;
+  const rangees = Object.keys(gestionnaires).map((code) => {
+    const siens = lignes.filter((l) => (l.gestionnaires || []).includes(code));
+    const debuts = siens.map((l) => l.creation).filter((a) => a !== null && a !== undefined);
+    const debut = debuts.length ? Math.min(...debuts) : null;
+    const vivant = siens.some((l) => (l.extinction ?? null) === null);
+    const fins = siens.map((l) => l.extinction).filter((a) => a !== null && a !== undefined);
+    const fin = vivant || !fins.length ? null : Math.max(...fins);
+    const repreneurs = vivant ? [] : [...new Set(siens.flatMap((l) => {
+      const absorbant = parCode.get(l.integre_dans);
+      return absorbant ? absorbant.gestionnaires || [] : [];
+    }))].filter((autre) => autre !== code);
+    return { code, siens, debut, fin, vivant, repreneurs };
+  });
+  rangees.sort((a, b) => (a.debut ?? 9999) - (b.debut ?? 9999)
+    || nomDe(a.code).localeCompare(nomDe(b.code), "fr"));
+  const corps = rangees.map((r) => [
+    echapper(nomDe(r.code)),
+    r.siens.map((l) => echapper(l.nom)).join(" ; ") || "—",
+    r.debut === null ? "—" : String(r.debut),
+    r.vivant ? "aujourd'hui" : (r.fin === null ? "—" : String(r.fin)),
+    r.repreneurs.map((autre) => echapper(nomDe(autre))).join(" ; ") || "—",
+    gestionnaires[r.code]?.operateur ? echapper(nomDe(gestionnaires[r.code].operateur)) : "—",
+  ]);
+  const vivantes = rangees.filter((r) => r.vivant).length;
+  const table = g.tableau(
+    ["Caisse", "Ses régimes", "Début", "Fin", "Reprise par", "Gestion confiée à"],
+    corps,
+    ["", "texte long", "", "", "texte", "texte"],
+    `Les ${rangees.length} caisses, de la plus ancienne à la plus récente`,
+    true,
+    rangees.map((r) => ({ "data-caisse": r.code })),
+    true,
+    "toutes-les-caisses",
+  );
+  return g.depliant(`Toutes les caisses : ${rangees.length}, dont ${vivantes} en activité`, `
+<p>Chaque caisse, chaque service ou fonds qui gère, ou a géré, un régime de
+retraite obligatoire. Les dates sont celles de ses régimes : la création du
+plus ancien, et la fin du dernier, quand tous se sont éteints ou ont été
+repris. « Reprise par » nomme la caisse qui sert depuis les droits.</p>
+${table}`, "toutes-les-caisses-depliant");
 }
 
 /**

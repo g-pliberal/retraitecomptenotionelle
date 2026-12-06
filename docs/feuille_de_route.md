@@ -8468,17 +8468,15 @@ ce stock est d'une autre taille. Il attend une décision du propriétaire.
 
 ### 193. Les caisses de retraite, une par une, sur le site : comment chacune marche — `en cours`
 
-**Reprise, au 21 novembre 2026.** La page « Les caisses » est en ligne
-(`caisses/`), au menu sous « Pour vérifier ». Elle montre dix-huit caisses en
-bulles ; chaque bulle ouvre la fiche de sa caisse, en cinq questions. Sous
-elles, la table des 114 régimes de l'inventaire, venue de Méthode, fabriquée
-depuis les fiches : chaque régime marqué calculé en entier, en partie ou pas
-encore, avec ses textes liés à Légifrance. Un test refuse la page qu'un régime
-du modèle manquerait, et de même pour « Droits non cotisés ». Restent, par quoi
-commencer : les curseurs de la maquette, qui chiffrent sa pension à chaque
-lecteur ; puis ce que chaque caisse verse par an. Notes :
-`193/2026-11-17-etape-1-la-page.md`, `193/2026-11-21-pages-depuis-les-fiches.md`,
-`193/2026-11-21-droits-non-cotises-recenses.md`.
+**Reprise, au 6 décembre 2026.** La page « Les caisses » (`caisses/`) montre
+dix-huit caisses en bulles, chacune avec sa fiche, dont, depuis le 6 décembre,
+ses cotisants et retraités de 2010 à 2070 (COR, juin 2024) ; puis la table des
+77 caisses du référentiel des gestionnaires, avec les dates de leurs régimes
+et qui les a reprises ; puis celle des régimes de l'inventaire. Restent, voulus
+par le propriétaire le 6 décembre : les réserves de chaque caisse année par
+année (rapports annuels du COR) ; ses recettes et dépenses en euros, et la
+démographie des petites caisses (CCSS, DREES) ; les dates propres de chaque
+organisme. Note : `193/2026-12-06-toutes-les-caisses-dans-le-temps.md`.
 
 **D'où elle vient.** Le 17 novembre 2026, le propriétaire : « J'aimerais que
 le site présente les grands ensembles de la retraite en France », puis, sur

@@ -104,6 +104,33 @@ def _effectifs(chemin: Path, colonne: str) -> dict[str, int]:
     return lus
 
 
+def _series(chemin: Path, colonne: str) -> dict[str, dict[int, int]]:
+    """Les effectifs de chaque année, par code, la fonction publique d'État
+    d'un tenant comme dans ``_effectifs`` (action 193, 6 décembre 2026)."""
+    lus: dict[str, dict[int, int]] = {}
+    for ligne in _lignes(chemin):
+        code = ligne["caisse"]
+        if code.startswith("fonction_publique_etat"):
+            code = "fonction_publique_etat"
+        annees = lus.setdefault(code, {})
+        annee = int(ligne["annee"])
+        annees[annee] = annees.get(annee, 0) + int(float(ligne[colonne]))
+    return lus
+
+
+def _demographie(codes, cotisants, retraites) -> dict[str, list[int]]:
+    """Les années où chaque code de la caisse a ses cotisants et ses
+    retraités, et leurs sommes : la démographie de la caisse dans le temps."""
+    communes = set.intersection(*(set(serie[code]) for serie in (cotisants, retraites)
+                                  for code in codes))
+    annees = sorted(communes)
+    return {
+        "annees": annees,
+        "cotisants": [somme_ordonnee(cotisants[code][a] for code in codes) for a in annees],
+        "retraites": [somme_ordonnee(retraites[code][a] for code in codes) for a in annees],
+    }
+
+
 def _point(chemin: Path) -> dict[str, dict[str, float]]:
     """Le prix, la valeur et le taux d'appel du point de chaque code, à la
     dernière année publiée jusqu'à ``ANNEE_POINT``."""
@@ -121,7 +148,8 @@ def _point(chemin: Path) -> dict[str, dict[str, float]]:
 
 def lire(racine: Path) -> dict[str, dict]:
     """Chaque caisse de la page : ses effectifs, son financement regroupé,
-    ses réserves (``None`` si le COR ne lui en compte pas) et son point
+    ses effectifs d'année en année (``demographie``), ses réserves
+    (``None`` si le COR ne lui en compte pas) et son point
     (``None`` si le site ne le chiffre pas)."""
     regimes = racine / "reference" / "regimes"
     cotisants = _effectifs(regimes / "cotisants.csv", "cotisants")
@@ -142,6 +170,8 @@ def lire(racine: Path) -> dict[str, dict]:
             reserves[ligne["regime"]] = (float(ligne["montant_md"]), int(mois) if mois else None)
 
     points = _point(regimes / "valeurs_point.csv")
+    series_cotisants = _series(regimes / "cotisants.csv", "cotisants")
+    series_retraites = _series(regimes / "retraites_projetes.csv", "retraites")
 
     caisses: dict[str, dict] = {}
     for caisse in CAISSES:
@@ -150,6 +180,7 @@ def lire(racine: Path) -> dict[str, dict]:
         caisses[caisse.ident] = {
             "cotisants": somme_ordonnee(cotisants[code] for code in caisse.effectifs),
             "retraites": somme_ordonnee(retraites[code] for code in caisse.effectifs),
+            "demographie": _demographie(caisse.effectifs, series_cotisants, series_retraites),
             "financement": {poste: part for poste, part in financement[caisse.financement].items()
                             if part > 0},
             "reserves": None if not lues else {

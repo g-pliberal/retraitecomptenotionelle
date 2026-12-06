@@ -283,3 +283,64 @@ def test_chaque_droit_non_cotise_du_modele_est_sur_la_page():
         for ligne in regime.liquidation:
             for code in ligne["avantages_non_contributifs"] or ():
                 assert any(r.strip().startswith(libelle[code]) for r in rangees), code
+
+
+# -- Les caisses dans le temps, et toutes les caisses (6 décembre 2026) --------
+#
+# Le propriétaire veut, pour chaque caisse, sa date de début et de fin et sa
+# démographie dans le temps, et qu'aucune ne manque. Les effectifs de chaque
+# année viennent des mêmes compléments du COR de juin 2024 (``cotisants.csv``,
+# ``retraites_projetes.csv``) ; les dates, des régimes que chaque organisme
+# gère (``inventaire``), et les organismes du référentiel
+# (``_gestionnaires.yaml``).
+
+
+def test_la_demographie_de_chaque_caisse_court_d_annee_en_annee(caisses):
+    cnav = caisses["cnav"]["demographie"]
+    assert cnav["annees"][0] == 2010 and cnav["annees"][-1] == 2070
+    i = cnav["annees"].index(2024)
+    # La même valeur que l'année seule de la fiche : COR, juin 2024.
+    assert cnav["cotisants"][i] == 22410157
+    assert cnav["retraites"][i] == 14830231
+    # La CNRACL ne commence qu'en 2023 au COR ; la fonction publique d'État,
+    # civils et militaires ensemble, en 2015.
+    assert caisses["cnracl"]["demographie"]["annees"][0] == 2023
+    fpe = caisses["fpe"]["demographie"]
+    assert fpe["annees"][0] == 2015
+    assert fpe["retraites"][fpe["annees"].index(2024)] == 1641776 + 387735
+    for ident, caisse in caisses.items():
+        d = caisse["demographie"]
+        assert len(d["annees"]) == len(d["cotisants"]) == len(d["retraites"]), ident
+
+
+@pytest.mark.skipif(not disponible(), reason="node absent")
+def test_chaque_fiche_trace_ses_cotisants_et_ses_retraites_dans_le_temps():
+    _, corps = rendre("/caisses")
+    for c in CAISSES:
+        fiche = corps[corps.index(f'id="caisse-{c.ident}"'):]
+        fiche = fiche[:fiche.index("</details>")]
+        assert "<svg" in fiche and "Cotisants et retraités" in fiche, c.ident
+
+
+def _caisses_du_tableau(corps: str) -> dict[str, str]:
+    table = re.search(r'<table id="toutes-les-caisses">.*?</table>', corps, re.S)
+    assert table, "la page ne porte pas la table de toutes les caisses"
+    return {code: _texte(rangee) for code, rangee in re.findall(
+        r'<tr [^>]*data-caisse="([^"]+)"[^>]*>(.*?)</tr>', table.group(0), re.S)}
+
+
+@pytest.mark.skipif(not disponible(), reason="node absent")
+def test_chaque_caisse_du_referentiel_a_sa_ligne_et_ses_dates():
+    referentiel = yaml.safe_load(
+        (DONNEES / "reference" / "regimes" / "_gestionnaires.yaml").read_text(encoding="utf-8"))
+    _, corps = rendre("/caisses")
+    rangees = _caisses_du_tableau(corps)
+    assert set(rangees) == set(referentiel["gestionnaires"])
+    # Le RSI : ses régimes vont de 1979 (le régime complémentaire des
+    # artisans) à 2020, où le régime général les reprend, que la Cnav gère.
+    assert "1979" in rangees["rsi"] and "2020" in rangees["rsi"]
+    assert "Caisse nationale d'assurance vieillesse" in rangees["rsi"]
+    # La Cancava et l'Organic s'arrêtent en 2006, reprises par le RSI.
+    assert "2006" in rangees["cancava"] and "RSI" in rangees["cancava"]
+    # Une caisse vivante le dit.
+    assert "aujourd'hui" in rangees["cnracl"] and "1945" in rangees["cnracl"]
