@@ -59,7 +59,20 @@ versions:
   - {id: LEGIARTI000006845221, article: "code de l'aviation civile, R. 426-15-1", en_vigueur: 1984-07-01}
   - {id: LEGIARTI000006845222, article: "code de l'aviation civile, R. 426-15-1", en_vigueur: 1995-07-01}
   - {id: LEGIARTI000006845227, article: "code de l'aviation civile, R. 426-15-4", en_vigueur: 1995-07-01}
-  - {id: LEGIARTI000024779267, article: "décret n° 2011-1500 du 10 novembre 2011, article 26", en_vigueur: 2012-01-01}
+  - id: LEGIARTI000024779267
+    article: décret n° 2011-1500 du 10 novembre 2011, article 26
+    en_vigueur: 2012-01-01
+    citation: >-
+      « I. ― Par dérogation aux dispositions du I de l'article R. 426-11 du code de
+      l'aviation civile, la condition d'annuité prévue au 2° est fixée comme suit pour
+      les pensions prenant effet entre le 1er janvier 2012 et le 31 décembre 2019 : 1°
+      Du 1er janvier 2012 au 31 décembre 2012, à 16 annuités ; 2° Du 1er janvier 2013 au
+      31 décembre 2013, à 16,5 annuités ; 3° Du 1er janvier 2014 au 31 décembre 2014, à
+      17 annuités ; 4° Du 1er janvier 2015 au 31 décembre 2015, à 17,5 annuités ; 5° Du
+      1er janvier 2016 au 31 décembre 2016, à 18 annuités ; 6° Du 1er janvier 2017 au 31
+      décembre 2017, à 18,5 annuités ; 7° Du 1er janvier 2018 au 31 décembre 2018, à 19
+      annuités ; 8° Du 1er janvier 2019 au 31 décembre 2019, à 19,5 annuités. »
+    lu_le: 2026-12-06
   - {id: LEGIARTI000047634571, article: "D. 351-1-1 CSS", en_vigueur: 2023-09-01}
   - {id: LEGIARTI000053356023, article: "D. 351-1-1 CSS", en_vigueur: 2026-01-01}
   - {id: LEGIARTI000054059621, article: "D. 351-1-1 CSS", en_vigueur: 2026-09-01}

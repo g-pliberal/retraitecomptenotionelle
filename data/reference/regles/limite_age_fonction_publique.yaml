@@ -41,7 +41,20 @@ versions:
   fiabilite: moyenne, le tableau et le décret de 1953 sont lus, les lois de 1946 et 1947 ne le sont pas
   textes:
   - {id: LEGIARTI000006451369, article: "loi du 18 août 1936, article 1er", en_vigueur: 1954-06-12}
-  - {id: LEGIARTI000006501737, article: "décret n° 53-711 du 9 août 1953, article 1er", en_vigueur: 1953-08-10}
+  - id: LEGIARTI000006501737
+    article: décret n° 53-711 du 9 août 1953, article 1er
+    en_vigueur: 1953-08-10
+    citation: >-
+      « Les limites d'âge des fonctionnaires civils des cadres métropolitains et des
+      magistrats de l'ordre judiciaire, y compris ceux des départements du Bas-Rhin, du
+      Haut-Rhin et de la Moselle, telles qu'elles ont été fixées par l'article 10 de la
+      loi du 15 février 1946 et de l'article 21 de la loi du 8 août 1947, sont relevées
+      de deux ans sans pouvoir excéder soixante-dix ans, et sont exclusives de toute
+      prolongation au-delà de la limite d'âge résultant de textes législatifs ou
+      réglementaires en vigueur. […] Sont maintenues en vigueur les dispositions de
+      l'article 4 de la loi du 18 août 1936 et de l'article 18 de la loi du 27 février
+      1948 relatives au recul de la limite d'âge »
+    lu_le: 2026-12-06
   - {id: LEGIARTI000006501739, article: "décret n° 53-711 du 9 août 1953, article 3", en_vigueur: 1953-08-10, citation: "qui ne pourront être inférieures à celles des fonctionnaires civils"}
   bornes:
     age_atteint: [null, 1976-01-01]

@@ -34,7 +34,21 @@ versions:
     mines est le décret n° 54-51
   fiabilite: faible
   textes:
-  - {id: LEGIARTI000006501741, article: "décret n° 53-711 du 9 août 1953, article 5", en_vigueur: 1953-12-27}
+  - id: LEGIARTI000006501741
+    article: décret n° 53-711 du 9 août 1953, article 5
+    en_vigueur: 1953-12-27
+    citation: >-
+      « A compter du 1er septembre 1953, les personnels appartenant aux entreprises et
+      organismes visés au titre II de la loi du 17 août 1948 et tributaires de régimes
+      particuliers ou spéciaux qui occupent des emplois dont la nature n'est pas
+      susceptible d'entraîner une usure prématurée de l'organisme ou n'est pas
+      subordonnée à des qualités physiques déterminées, et qui remplissent les
+      conditions exigées pour l'ouverture du droit à pension d'ancienneté, ne pourront
+      solliciter leur mise à la retraite avant l'âge auquel les agents de l'Etat peuvent
+      prétendre à pension d'ancienneté, ni être mis d'office à la retraite avant d'avoir
+      atteint la limite d'âge applicable aux fonctionnaires civils de l'Etat, sauf s'ils
+      sont invalides ou font montre d'insuffisance professionnelle. »
+    lu_le: 2026-12-06
   bornes:
     age_atteint: [null, 1954-01-18]
   contenu:

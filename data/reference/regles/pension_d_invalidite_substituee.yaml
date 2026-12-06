@@ -66,18 +66,50 @@ versions:
 - id: majoration_de_1961
   statut: lue
   textes:
-  - {id: LEGIARTI000006761873, article: "décret n° 61-272 du 28 mars 1961, article 1er",
-     en_vigueur: 1961-03-30}
-  - {id: LEGIARTI000006761875, article: "décret n° 61-272 du 28 mars 1961, article 3",
-     en_vigueur: 1961-03-30}
-  - {id: LEGIARTI000006761877, article: "décret n° 61-272 du 28 mars 1961, article 4",
-     en_vigueur: 1961-03-30}
-  - {id: LEGIARTI000006761876, article: "décret n° 61-272 du 28 mars 1961, article 3 bis",
-     en_vigueur: 1968-02-20}
+  - id: LEGIARTI000006761873
+    article: décret n° 61-272 du 28 mars 1961, article 1er
+    en_vigueur: 1961-03-30
+    citation: >-
+      « Les articles L. 311, L. 312, L. 314 et L. 322 du code de la sécurité sociale
+      sont abrogés et remplacés par les dispositions réglementaires suivantes : »
+    lu_le: 2026-12-06
+  - id: LEGIARTI000006761875
+    article: décret n° 61-272 du 28 mars 1961, article 3
+    en_vigueur: 1961-03-30
+    citation: >-
+      « Pour les invalides du deuxième groupe visés à l'article L. 310 du Code de la
+      sécurité sociale, la pension est égale à 50 p. 100 du salaire défini à l'article 2
+      ci-dessus. »
+    lu_le: 2026-12-06
+  - id: LEGIARTI000006761877
+    article: décret n° 61-272 du 28 mars 1961, article 4
+    en_vigueur: 1961-03-30
+    citation: >-
+      « Pour les invalides du troisième groupe visé à l'article L. 310 du Code de la
+      sécurité sociale, la pension est égale au montant prévu à l'article 3 ci-dessus
+      majoré de 40 p. 100 »
+    lu_le: 2026-12-06
+  - id: LEGIARTI000006761876
+    article: décret n° 61-272 du 28 mars 1961, article 3 bis
+    en_vigueur: 1968-02-20
+    citation: >-
+      « Le montant de la pension d'invalidité ne peut être supérieur à 30 p. 100 ou à 50
+      p. 100 du montant annuel du plafond des rémunérations ou gains retenu pour le
+      calcul de la fraction de cotisation prévue au dernier alinéa de l'article 2, selon
+      qu'il s'agit d'un invalide du premier groupe ou d'un invalide du deuxième groupe.
+      »
+    lu_le: 2026-12-06
   - {id: LEGIARTI000006760594, article: "décret n° 45-0179 du 29 décembre 1945, article 59",
      en_vigueur: 1972-12-30}
-  - {id: LEGIARTI000006761874, article: "décret n° 61-272 du 28 mars 1961, article 2",
-     en_vigueur: 1984-02-23}
+  - id: LEGIARTI000006761874
+    article: décret n° 61-272 du 28 mars 1961, article 2
+    en_vigueur: 1984-02-23
+    citation: >-
+      « Pour les invalides du premier groupe mentionnés à l'article L. 310 du code de la
+      sécurité sociale, la pension est égale à 30 p. 100 du salaire annuel moyen
+      correspondant aux cotisations versées au cours des dix années civiles d'assurance
+      dont la prise en considération est la plus avantageuse pour l'assuré »
+    lu_le: 2026-12-06
   nee_de: LEGIARTI000006761875
   bornes:
     liquidation.date_effet: [1961-03-30, 1983-04-01]

@@ -99,7 +99,17 @@ versions:
       titre du régime général à partir du 1er janvier 1972, dont l'index JORF ne garde
       que la notice
     publie_le: 1972-01-29
-  - {id: LEGIARTI000006774035, article: 59-1, en_vigueur: 1972-07-01, reference: "décret n° 50-1225 du 21 septembre 1950, article 59-1, § 2 : le maximum des pensions des salariés agricoles de 1972 à 1974, fixé par arrêté du ministre de l'agriculture"}
+  - id: LEGIARTI000006774035
+    article: 59-1
+    en_vigueur: 1972-07-01
+    reference: >-
+      décret n° 50-1225 du 21 septembre 1950, article 59-1, § 2 : le maximum des pensions
+      des salariés agricoles de 1972 à 1974, fixé par arrêté du ministre de l'agriculture
+    citation: >-
+      « PAR. 2 - Le montant maximum que ne pourront dépasser les pensions servies au cours
+      de la période du 1er janvier 1972 au 31 décembre 1974 est fixé par arrêté du
+      ministre de l'agriculture. »
+    lu_le: 2026-12-06
   - id: JORFTEXT000000452192
     reference: >-
       arrêté du 27 juin 1972 fixant le plafond des pensions de vieillesse servies au

@@ -32,7 +32,20 @@ versions:
     aucune autre règle de mise à la retraite
   fiabilite: faible
   textes:
-  - {id: LEGIARTI000006765538, article: "décret n° 68-382, article 6", en_vigueur: 1995-09-01}
+  - id: LEGIARTI000006765538
+    article: décret n° 68-382, article 6
+    en_vigueur: 1995-09-01
+    citation: >-
+      « I. - Le droit à pension est ouvert : - à quarante ans d'âge, pour le personnel
+      féminin de la danse ; - à quarante-cinq ans d'âge, pour le personnel masculin de
+      la danse ; - à cinquante ans d'âge, pour les artistes du chant et les artistes des
+      choeurs ; - à cinquante-cinq ans d'âge, pour les machinistes, les électriciens,
+      les régisseurs ayant la responsabilité du spectacle et les pompiers civils ainsi
+      que pour les emplois des autres catégories qui seraient reconnus comme comportant
+      des fatigues exceptionnelles par arrêté conjoint des ministres chargés de la
+      culture, de la sécurité sociale et du budget ; - à soixante ans d'âge, pour les
+      autres catégories de personnel. »
+    lu_le: 2026-12-06
   bornes:
     age_atteint: [null, 2002-03-14]
   contenu:

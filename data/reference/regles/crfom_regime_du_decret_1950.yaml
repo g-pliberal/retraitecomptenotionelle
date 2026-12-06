@@ -63,7 +63,17 @@ versions:
   - {id: LEGIARTI000006362882, article: "code des pensions civiles et militaires, R*2", en_vigueur: 1964-12-01}
   - {id: LEGIARTI000006457152, article: "décret n° 66-808 du 28 octobre 1966, article 2", en_vigueur: 1966-11-03}
   - {id: LEGIARTI000006501902, article: "décret n° 68-20 du 5 janvier 1968, article 23", en_vigueur: 1968-01-11}
-  - {id: LEGIARTI000006501742, article: "décret n° 53-711 du 9 août 1953, article 6", en_vigueur: 1953-08-10}
+  - id: LEGIARTI000006501742
+    article: décret n° 53-711 du 9 août 1953, article 6
+    en_vigueur: 1953-08-10
+    citation: >-
+      « les fonctionnaires civils de l'Etat, les collectivités locales et les
+      fonctionnaires tributaires de la Caisse des retraites de la France d'outre-mer,
+      ainsi que les personnels visés à l'article qui précède, qui réunissent les
+      conditions d'âge et de services pour prétendre à une pension d'ancienneté,
+      pourront être mis d'office à la retraite, dans la mesure où il sera procédé à la
+      suppression d'emplois non vacants dans le cadre auquel ils appartiennent. »
+    lu_le: 2026-12-06
   - {id: LEGIARTI000006504747, article: "décret n° 50-1348 du 27 octobre 1950, article 43", en_vigueur: 1950-10-28}
   - {id: LEGIARTI000006504750, article: "décret n° 50-1348, article 46", en_vigueur: 1950-10-28}
   bornes:

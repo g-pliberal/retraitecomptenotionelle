@@ -119,6 +119,14 @@ versions:
   - id: LEGIARTI000006776820
     article: décret n° 50-1318, article 2 (CARPV), du 20 août 1967 au 4 août 1982
     en_vigueur: 1967-08-20
+    citation: >-
+      « Le nombre d'actes médicaux servant de base au calcul de la cotisation annuelle
+      du régime d'assurance complémentaire des vétérinaires est fixé, conformément au
+      tableau suivant, selon l'âge atteint par les intéressés au cours de l'année pour
+      laquelle la cotisation est versée : Age : Moins de trente-cinq ans Nombre d'actes
+      : 95 Age : Trente-cinq ans à soixante-cinq ans Nombre d'actes : 152 Age : Plus de
+      soixante-cinq ans : 95 »
+    lu_le: 2026-12-06
   nee_de: LEGIARTI000006767473
   bornes:
     revenu.annee: [1979-01-01, 1980-01-01]
@@ -222,6 +230,15 @@ versions:
   - id: LEGIARTI000006776821
     article: décret n° 50-1318, article 2 (CARPV), jusqu'au 1er janvier 1993
     en_vigueur: 1982-08-04
+    citation: >-
+      « Le nombre d'actes médicaux servant de base au calcul de la cotisation annuelle
+      du régime d'assurance complémentaire des vétérinaires est fixé, conformément au
+      tableau suivant, selon l'âge atteint par les intéressés au cours de l'année pour
+      laquelle la cotisation est versée : Age : Moins de trente-cinq ans Nombre d'actes
+      : 144 Age : Trente-cinq ans à soixante-cinq ans Nombre d'actes : 228 Age : Plus de
+      soixante-cinq ans : Nombre d'actes : 144 La cotisation définie au précédent alinéa
+      constitue la cotisation de la classe obligatoire dite classe A. »
+    lu_le: 2026-12-06
   - id: LEGIARTI000006776822
     article: décret n° 50-1318, article 2 (CARPV), du 1er janvier 1993 au 2 décembre 1997
     en_vigueur: 1993-01-01
@@ -373,6 +390,15 @@ versions:
   - id: LEGIARTI000006776823
     article: décret n° 50-1318, article 2 (CARPV), jusqu'au 30 décembre 2012
     en_vigueur: 1997-12-02
+    citation: >-
+      « Chaque vétérinaire doit verser sa cotisation dans une classe déterminée selon
+      son revenu professionnel libéral net imposable de l'avant-dernière année. La
+      cotisation est exprimée sous la forme d'un multiple de l'acte médical vétérinaire
+      (AMV) dont la valeur est fixée par le conseil de l'ordre de la profession. Elle
+      est appelée sur les bases suivantes : REVENU PROFESSIONNEL CLASSE COTISATION
+      Inférieur à 4 500 AMV B 480 AMV Compris entre 4 500 et 6 000 AMV C 600 AMV
+      Supérieur à 6000 AMV D 720 AMV »
+    lu_le: 2026-12-06
   - id: LEGIARTI000006767474
     article: décret n° 79-262, article 2 (Cipav), jusqu'au 30 décembre 2012
     en_vigueur: 1985-06-21
@@ -431,6 +457,15 @@ versions:
   - id: LEGIARTI000006776823
     article: décret n° 50-1318, article 2 (CARPV), jusqu'au 30 décembre 2012
     en_vigueur: 1997-12-02
+    citation: >-
+      « Chaque vétérinaire doit verser sa cotisation dans une classe déterminée selon
+      son revenu professionnel libéral net imposable de l'avant-dernière année. La
+      cotisation est exprimée sous la forme d'un multiple de l'acte médical vétérinaire
+      (AMV) dont la valeur est fixée par le conseil de l'ordre de la profession. Elle
+      est appelée sur les bases suivantes : REVENU PROFESSIONNEL CLASSE COTISATION
+      Inférieur à 4 500 AMV B 480 AMV Compris entre 4 500 et 6 000 AMV C 600 AMV
+      Supérieur à 6000 AMV D 720 AMV »
+    lu_le: 2026-12-06
   - id: LEGIARTI000006767474
     article: décret n° 79-262, article 2 (Cipav), jusqu'au 30 décembre 2012
     en_vigueur: 1985-06-21
@@ -551,6 +586,15 @@ versions:
   - id: LEGIARTI000026885093
     article: décret n° 50-1318, article 2 (CARPV), jusqu'au 25 juin 2015
     en_vigueur: 2012-12-30
+    citation: >-
+      « Chaque vétérinaire doit verser sa cotisation dans une classe déterminée selon
+      son revenu d'activité défini à l'article L. 131-6 du code de la sécurité sociale
+      de l'avant-dernière année. La cotisation est exprimée sous la forme d'un multiple
+      de l'acte médical vétérinaire (AMV) dont la valeur est fixée par le conseil de
+      l'ordre de la profession. Elle est appelée sur les bases suivantes : REVENU
+      D'ACTIVITÉ CLASSE COTISATION Inférieur à 4 500 AMV B 480 AMV Compris entre 4 500
+      et 6 000 AMV C 600 AMV Supérieur à 6000 AMV D 720 AMV »
+    lu_le: 2026-12-06
   - id: LEGIARTI000026892951
     article: décret n° 79-262, article 2 (Cipav), jusqu'au 1er janvier 2023
     en_vigueur: 2013-01-01
@@ -593,6 +637,16 @@ versions:
   - id: LEGIARTI000030774327
     article: décret n° 50-1318, article 2 (CARPV), jusqu'au 1er janvier 2022
     en_vigueur: 2015-06-25
+    citation: >-
+      « Chaque vétérinaire doit verser sa cotisation dans une classe déterminée selon
+      son revenu d'activité défini à l'article L. 131-6 du code de la sécurité sociale
+      de l'avant-dernière année. La cotisation annuelle est égale au prix d'achat du
+      point (PA) multiplié par le nombre de points correspondant à la tranche de revenu
+      d'activité non salariée déterminée conformément aux dispositions qui suivent. […]
+      La cotisation est appelée sur les bases suivantes : REVENU D'ACTIVITÉ NON SALARIÉE
+      CLASSE COTISATION Inférieur à 4 500 × IR B 16 × PA Compris entre 4 500 × IR et 6
+      000 × IR C 20 × PA Supérieur à 6 000 × IR D 24 × PA »
+    lu_le: 2026-12-06
   - id: JORFARTI000031549970
     article: statuts de la CARPV, article 4, depuis le 2 décembre 2015
     en_vigueur: 2015-12-02
@@ -658,6 +712,16 @@ versions:
   - id: LEGIARTI000030774327
     article: décret n° 50-1318, article 2 (CARPV), jusqu'au 1er janvier 2022
     en_vigueur: 2015-06-25
+    citation: >-
+      « Chaque vétérinaire doit verser sa cotisation dans une classe déterminée selon
+      son revenu d'activité défini à l'article L. 131-6 du code de la sécurité sociale
+      de l'avant-dernière année. La cotisation annuelle est égale au prix d'achat du
+      point (PA) multiplié par le nombre de points correspondant à la tranche de revenu
+      d'activité non salariée déterminée conformément aux dispositions qui suivent. […]
+      La cotisation est appelée sur les bases suivantes : REVENU D'ACTIVITÉ NON SALARIÉE
+      CLASSE COTISATION Inférieur à 4 500 × IR B 16 × PA Compris entre 4 500 × IR et 6
+      000 × IR C 20 × PA Supérieur à 6 000 × IR D 24 × PA »
+    lu_le: 2026-12-06
   nee_de: JORFARTI000037363871
   bornes:
     revenu.annee: [2019-01-01, 2021-01-01]
@@ -696,6 +760,16 @@ versions:
   - id: LEGIARTI000030774327
     article: décret n° 50-1318, article 2 (CARPV), jusqu'au 1er janvier 2022
     en_vigueur: 2015-06-25
+    citation: >-
+      « Chaque vétérinaire doit verser sa cotisation dans une classe déterminée selon
+      son revenu d'activité défini à l'article L. 131-6 du code de la sécurité sociale
+      de l'avant-dernière année. La cotisation annuelle est égale au prix d'achat du
+      point (PA) multiplié par le nombre de points correspondant à la tranche de revenu
+      d'activité non salariée déterminée conformément aux dispositions qui suivent. […]
+      La cotisation est appelée sur les bases suivantes : REVENU D'ACTIVITÉ NON SALARIÉE
+      CLASSE COTISATION Inférieur à 4 500 × IR B 16 × PA Compris entre 4 500 × IR et 6
+      000 × IR C 20 × PA Supérieur à 6 000 × IR D 24 × PA »
+    lu_le: 2026-12-06
   nee_de: JORFARTI000043302736
   bornes:
     revenu.annee: [2021-01-01, 2022-01-01]
@@ -776,6 +850,16 @@ versions:
   - id: LEGIARTI000044223137
     article: décret n° 50-1318, article 2 (CARPV), jusqu'au 14 novembre 2025
     en_vigueur: 2022-01-01
+    citation: >-
+      « Chaque vétérinaire doit verser sa cotisation dans une classe déterminée selon
+      son revenu d'activité défini à l'article L. 131-6 du code de la sécurité sociale
+      de l'année précédente. La cotisation annuelle est égale au prix d'achat du point
+      (PA) multiplié par le nombre de points correspondant à la tranche de revenu
+      d'activité non salariée déterminée conformément aux dispositions qui suivent. […]
+      La cotisation est appelée sur les bases suivantes : REVENU D'ACTIVITÉ NON SALARIÉE
+      CLASSE COTISATION Inférieur à 4 500 × IR B 16 × PA Compris entre 4 500 × IR et 6
+      000 × IR C 20 × PA Supérieur à 6 000 × IR D 24 × PA »
+    lu_le: 2026-12-06
   - id: LEGIARTI000026885098
     article: décret n° 53-506, article 2 (CAVEC), jusqu'au 14 novembre 2025
     en_vigueur: 2012-12-30

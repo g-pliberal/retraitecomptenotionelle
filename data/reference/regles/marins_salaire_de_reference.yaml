@@ -178,7 +178,19 @@ versions:
   - {id: LEGIARTI000006791988, article: "même code, R. 12", en_vigueur: 1968-03-31, publie_le: 1968-03-31, citation: "Dans le décompte final des services entrant en compte pour la pension, la fraction de semestre égale ou supérieure à trois mois est comptée pour six mois ; la fraction de semestre inférieure à trois mois est négligée"}
   - {id: LEGIARTI000006791907, article: "même code, L. 14", en_vigueur: 1968-03-31, publie_le: 1968-03-31}
   - {id: LEGIARTI000006791949, article: "même code, L. 42", en_vigueur: 1968-03-31, publie_le: 1968-03-31, citation: "en tenant compte des fonctions remplies par les intéressés et du salaire moyen correspondant à ces fonctions"}
-  - {id: LEGIARTI000006561748, article: "décret n° 48-1108 du 10 juillet 1948, article 1er, rédaction en vigueur jusqu'au 25 avril 2008 : « Les indices minimum et maximum de la hiérarchie générale sont respectivement égaux à 100 et à 800 »", en_vigueur: 1948-07-11}
+  - id: LEGIARTI000006561748
+    article: >-
+      décret n° 48-1108 du 10 juillet 1948, article 1er, rédaction en vigueur jusqu'au 25
+      avril 2008
+    reference: >-
+      Journal officiel du 11 juillet 1948 (JORFTEXT000000669623), p. 6740, lu au
+      fac-similé
+    en_vigueur: 1948-07-11
+    publie_le: 1948-07-11
+    citation: >-
+      « Les indices minimum et maximum de la hiérarchie générale sont respectivement
+      égaux à 100 et à 800. »
+    lu_le: 2026-12-06
   - {id: LEGIARTI000006454537, article: "décret n° 85-1148 du 24 octobre 1985, article 7, rédaction d'origine : « Pour l'application des dispositions législatives et réglementaires se référant au traitement de l'indice 100 prévu par le décret du 10 juillet 1948 susvisé, ce traitement est constitué par le traitement afférent à l'indice majoré 150 (indice brut 100) »", en_vigueur: 1985-11-05}
   nee_de: LEGIARTI000006791987
   bornes:

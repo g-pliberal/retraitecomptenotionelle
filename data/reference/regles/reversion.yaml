@@ -114,9 +114,59 @@ versions:
     1963, n'est pas lu
   fiabilite: moyenne
   textes:
-  - {id: LEGIARTI000006761979, article: "décret n° 72-1098, article 1er", en_vigueur: 1973-01-01}
-  - {reference: "décret n° 71-123 du 11 février 1971, article 2 (base de législation de la Cnav)", en_vigueur: 1971-03-01, change: "les ressources du survivant, appréciées à la date du décès, sous le SMIC annuel du 1er janvier de son année"}
-  - {reference: "décret n° 71-123 du 11 février 1971, article 5 (base de législation de la Cnav, lu le 21 novembre 2026)", en_vigueur: 1971-03-01, change: "pour un décès d'avant le 1er mars 1971, les ressources appréciées à la date de la demande, sous le plafond du 1er janvier de son année"}
+  - id: LEGIARTI000006761979
+    article: décret n° 72-1098, article 1er
+    en_vigueur: 1973-01-01
+    reference: >-
+      décret n° 72-1098 du 11 décembre 1972 (JORFTEXT000000695760), Journal officiel du
+      12 décembre 1972, p. 12780, lu au fac-similé ; l'article 5 le fait prendre effet
+      au 1er janvier 1973
+    citation: >-
+      « Art. 1er. — I. — L'article L. 351 du code de la sécurité sociale est abrogé en
+      tant qu'il fixe à soixante-cinq ans, et à soixante ans en cas d'inaptitude au
+      travail, l'âge auquel le conjoint survivant a droit à une pension de réversion. II.
+      — Il est inséré dans le décret susvisé du 29 décembre 1945 un article 81 a ainsi
+      conçu : « L'âge auquel le conjoint survivant a droit à une pension de réversion,
+      s'il remplit les conditions fixées à l'article L. 351 et à l'article L. 351-1, est
+      fixé à cinquante-cinq ans. » […] Art. 5. — Les dispositions du présent décret
+      prennent effet au 1er janvier 1973. »
+    lu_le: 2026-12-06
+  - id: JORFTEXT000000520300
+    reference: >-
+      décret n° 71-123 du 11 février 1971, article 2 (base de législation de la Cnav),
+      Journal officiel du 13 février 1971, p. 1518, lu au fac-similé
+    en_vigueur: 1971-03-01
+    publie_le: 1971-02-13
+    change: >-
+      les ressources du survivant, appréciées à la date du décès, sous le SMIC annuel du
+      1er janvier de son année
+    citation: >-
+      « Pour l'ouverture du droit à pension de réversion prévu aux articles L. 351 et
+      L. 351-1 du code de la sécurité sociale, est considéré comme à charge le conjoint
+      dont les ressources personnelles, appréciées à la date du décès de l'assuré dans
+      les conditions fixées par le décret n° 64-300 du 1er avril 1964, ne dépassent pas
+      le montant annuel du salaire minimum de croissance (S. M. I. C.) au 1er janvier de
+      l'année au cours de laquelle est survenu le décès. « Le montant annuel du S. M. I.
+      C. est calculé sur la base de 2.080 fois le taux horaire du S. M. I. C. »
+    lu_le: 2026-12-06
+  - id: JORFTEXT000000520300
+    reference: >-
+      décret n° 71-123 du 11 février 1971, article 5 (base de législation de la Cnav, lu
+      le 21 novembre 2026), Journal officiel du 13 février 1971, p. 1519, lu au
+      fac-similé
+    en_vigueur: 1971-03-01
+    publie_le: 1971-02-13
+    change: >-
+      pour un décès d'avant le 1er mars 1971, les ressources appréciées à la date de la
+      demande, sous le plafond du 1er janvier de son année
+    citation: >-
+      « Les dispositions de l'article 2 prennent effet à compter du premier jour du mois
+      suivant la publication du présent décret. […] Lorsque le décès est antérieur à la
+      date prévue au premier alinéa, les ressources du conjoint survivant sont appréciées
+      à la date de la demande de pension de réversion en négligeant les avantages de
+      réversion acquis du chef du conjoint décédé ; le plafond de ressources applicables
+      est celui en vigueur au 1er janvier de l'année où cette demande a été formulée. »
+    lu_le: 2026-12-06
   - {reference: "ordonnance n° 45-2454 du 19 octobre 1945, article 76 (base de législation de la Cnav, lu le 21 novembre 2026)", change: "le mariage contracté avant les soixante ans de l'assuré et, s'il a liquidé avant soixante-cinq ans, de deux ans à l'attribution de sa pension"}
   - {reference: "décret n° 71-280 du 7 avril 1971 (base de législation de la Cnav, lu le 21 novembre 2026), et circulaire Cnav n° 23/71", en_vigueur: 1971-05-01, change: "le mariage contracté deux ans avant l'entrée en jouissance de la pension de l'assuré, ou de quatre ans au décès"}
   bornes:
@@ -180,8 +230,41 @@ versions:
     (circulaire Cnav n° 31/75, § 232)
   fiabilite: moyenne
   textes:
-  - {id: LEGIARTI000006761979, article: "décret n° 72-1098, article 1er", en_vigueur: 1973-01-01}
-  - {reference: "décret n° 71-123 du 11 février 1971, article 2 (base de législation de la Cnav)", en_vigueur: 1971-03-01, change: "les ressources du survivant, appréciées à la date du décès, sous le SMIC annuel du 1er janvier de son année"}
+  - id: LEGIARTI000006761979
+    article: décret n° 72-1098, article 1er
+    en_vigueur: 1973-01-01
+    reference: >-
+      décret n° 72-1098 du 11 décembre 1972 (JORFTEXT000000695760), Journal officiel du
+      12 décembre 1972, p. 12780, lu au fac-similé ; l'article 5 le fait prendre effet
+      au 1er janvier 1973
+    citation: >-
+      « Art. 1er. — I. — L'article L. 351 du code de la sécurité sociale est abrogé en
+      tant qu'il fixe à soixante-cinq ans, et à soixante ans en cas d'inaptitude au
+      travail, l'âge auquel le conjoint survivant a droit à une pension de réversion. II.
+      — Il est inséré dans le décret susvisé du 29 décembre 1945 un article 81 a ainsi
+      conçu : « L'âge auquel le conjoint survivant a droit à une pension de réversion,
+      s'il remplit les conditions fixées à l'article L. 351 et à l'article L. 351-1, est
+      fixé à cinquante-cinq ans. » […] Art. 5. — Les dispositions du présent décret
+      prennent effet au 1er janvier 1973. »
+    lu_le: 2026-12-06
+  - id: JORFTEXT000000520300
+    reference: >-
+      décret n° 71-123 du 11 février 1971, article 2 (base de législation de la Cnav),
+      Journal officiel du 13 février 1971, p. 1518, lu au fac-similé
+    en_vigueur: 1971-03-01
+    publie_le: 1971-02-13
+    change: >-
+      les ressources du survivant, appréciées à la date du décès, sous le SMIC annuel du
+      1er janvier de son année
+    citation: >-
+      « Pour l'ouverture du droit à pension de réversion prévu aux articles L. 351 et
+      L. 351-1 du code de la sécurité sociale, est considéré comme à charge le conjoint
+      dont les ressources personnelles, appréciées à la date du décès de l'assuré dans
+      les conditions fixées par le décret n° 64-300 du 1er avril 1964, ne dépassent pas
+      le montant annuel du salaire minimum de croissance (S. M. I. C.) au 1er janvier de
+      l'année au cours de laquelle est survenu le décès. « Le montant annuel du S. M. I.
+      C. est calculé sur la base de 2.080 fois le taux horaire du S. M. I. C. »
+    lu_le: 2026-12-06
   - {reference: "décret n° 71-280 du 7 avril 1971 (base de législation de la Cnav, lu le 21 novembre 2026), et circulaire Cnav n° 23/71", en_vigueur: 1971-05-01, change: "le mariage contracté deux ans avant l'entrée en jouissance de la pension de l'assuré, ou de quatre ans au décès"}
   bornes:
     liquidation.date_effet: [1973-01-01, 1974-07-01]
@@ -314,6 +397,24 @@ versions:
   - {id: LEGIARTI000006753755, article: R. 815-32, en_vigueur: 1985-12-21, change: "les ressources des trois mois qui précèdent l'entrée en jouissance, sous le quart du plafond, sinon des douze, que R. 353-1 rend applicables jusqu'au 30 novembre 1990 (« R. 815-25 et suivants »)"}
   - {id: LEGIARTI000006750051, article: R. 353-7, en_vigueur: 1985-12-21, change: "la date d'entrée en jouissance, au lendemain du décès si la demande est déposée dans l'année, au premier jour du mois qui suit la réception de la demande sinon"}
   - {id: LEGIARTI000006750052, article: R. 353-7, en_vigueur: 1986-12-01, change: "la date d'entrée en jouissance, au premier jour du mois qui suit le décès si la demande est déposée dans l'année, au premier jour du mois qui suit sa réception sinon, jamais avant le mois qui suit le cinquante-cinquième anniversaire"}
+  - id: JORFTEXT000000881780
+    reference: >-
+      décret n° 84-127 du 21 février 1984 modifiant le décret n° 73-937, articles 2 à 4,
+      Journal officiel du 24 février 1984, p. 666, lu au fac-similé
+    en_vigueur: 1982-12-01
+    publie_le: 1984-02-24
+    citation: >-
+      « Les pensions de réversion visées à l'alinéa précédent prenant effet à compter du
+      1er décembre 1982 sont égales à 52 p. 100 des points de retraite dont bénéficiait
+      ou eût bénéficié l'assuré décédé ». Art. 3. — Sont majorées forfaitairement de 4 p.
+      100 à compter du 1er décembre 1982, lorsqu'elles ont pris effet antérieurement à
+      cette date, les pensions et allocations visées à l'article 31 du décret du 17
+      septembre 1964 et à l'article 21 du décret du 31 mars 1966 susvisées […]. Art. 4.
+      — Pour le régime d'assurance vieillesse des professions industrielles et
+      commerciales, le taux visé à l'article 2 ci-dessus ainsi que la majoration prévue
+      à l'article 3 du présent décret ne s'appliquent qu'aux pensions visées à l'article
+      L. 351, L. 351-1 et L. 351-2 du code de la sécurité sociale. »
+    lu_le: 2026-12-06
   nee_de: LEGIARTI000006736586
   bornes:
     liquidation.date_effet: [1982-12-01, 1995-01-01]
