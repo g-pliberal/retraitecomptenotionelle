@@ -8497,21 +8497,17 @@ Il a validé la maquette des caisses et choisi de l'intégrer au site.
 
 ### 194. La carte de justesse : l'état de chaque partie du simulateur calculé depuis ses preuves, puis prouvé régime par régime — `en cours`
 
-**Reprise, au 22 novembre 2026.** Le tableau de bord (`docs/etat.md`, section
-1) porte la carte de justesse, que le script calcule depuis les preuves.
-Vingt-deux parties sont prouvées depuis le seul texte. Les deux filets sont
-faits : 3 052 anomalies à expliquer, 192 parties qu'aucun témoin ne garde. Des
-écarts au droit sont corrigés : la durée des régimes spéciaux se compte au
-jour ; une pension de points servie ne baisse plus ; l'Ircantec se sert au
-départ ; les points du RAFP s'arrondissent ; le salaire net retire la
-mutuelle ; l'Agirc-Arrco liquidée avant l'âge légal, d'avril 1983 à mars
-2023, ne prend que la table des âges. Un contrôle par Z3 cherche sur GitHub les
-propriétés fausses des fiches. Le propriétaire décide si l'Agirc-Arrco se
-présume demandée avant le régime général, et de la suite de la carte. Lire
-`194/2026-11-21-etape-b-les-filets.md`,
-`194/2026-11-21-pistes-du-balayage.md`, `194/2026-11-21-controle-z3.md`,
-`194/2026-11-21-ircantec-sans-la-base.md` et
-`194/2026-11-22-agirc-arrco-avant-l-age-legal.md`.
+**Reprise, au 6 décembre 2026.** La carte de justesse est au tableau de
+bord (`docs/etat.md`, section 1) : vingt-deux parties prouvées depuis le seul
+texte, les deux filets faits, un contrôle Z3 sur GitHub. Le propriétaire a
+choisi le 6 décembre la traçabilité totale : chaque règle renvoie à son
+texte. L'inventaire est fait : sur 1 546 versions de fiches, 701 citent leur
+texte mot à mot, 222 datent leur lecture, 514 ne font que le nommer, 109
+n'en ont aucun. Reste à sourcer, une étape par régime, en commençant par 56
+textes déjà téléchargés qu'une fiche nomme sans les citer. Le propriétaire
+décide encore si l'Agirc-Arrco se présume demandée avant le régime général.
+Lire `194/2026-12-06-inventaire-de-la-tracabilite.md`, puis
+`194/2026-11-21-etape-b-les-filets.md`.
 
 **D'où elle vient.** Le 20 novembre 2026, le propriétaire : « j'ai
 l'impression qu'on tourne en rond en découvrant des problèmes par hasard »,
