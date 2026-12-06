@@ -1,19 +1,20 @@
 # Le verdict de la dernière course de tests.yml : écrit par GitHub
 # (scripts/publier_fabrique.sh), jamais à la main. Action 148.
 etat: rouge
-sources: 2da6c51012f3fcdec74756f6a36c5589c18842a8
-date: 2026-12-06T02:11:41Z
-course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47594413477
+sources: 3296ad46ae9c9b053b697ece1de6335b163f9b4d
+date: 2026-12-06T02:36:07Z
+course: https://github.com/g-pliberal/retraitecomptenotionelle/actions/runs/47596362526
 echecs:
+  - "FAILED tests/test_web.py::test_le_paquet_contient_les_donnees_du_modele - AssertionError: assert {'creation': ..._depots', ...} == {'nom': 'Cais...e_des_depots'}"
   - "FAILED tests/test_web.py::test_aucune_page_ne_depasse_son_budget_de_lecture[/caisses] - AssertionError: /caisses : 235 mots de prose à traverser avant d'avoir rien déplié, 200 au plus"
 presomptions: vert
 durees:
-  fabrique: 493
-  suite: 563
-  tranche_1: 513
-  tranche_2: 563
-  tranche_3: 533
-  tranche_4: 368
-  garde: 276
+  fabrique: 595
+  suite: 752
+  tranche_1: 315
+  tranche_2: 401
+  tranche_3: 752
+  tranche_4: 367
+  garde: 268
 bouge:
   temoins: 0 sur 1011
