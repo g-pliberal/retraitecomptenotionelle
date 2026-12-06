@@ -38,6 +38,16 @@ versions:
     on lui prête la bonification d'une année par enfant que l'article 20, 3°, maintient
     pour les enfants nés avant le 1er juillet 2008
   fiabilite: faible
+  textes:
+  - id: LEGIARTI000019104831
+    article: >-
+      décret n° 2008-637, article 20, 3°
+    en_vigueur: 2008-07-01
+    citation: >-
+      « 3° Une bonification d'une année est accordée au titre des enfants nés, adoptés
+      ou recueillis avant le 1er juillet 2008 au profit des assurés qui satisfont aux
+      conditions définies au b du 1° de l'article 6 ; 4° Les bénéfices de campagne sont
+      accordés dans les mêmes conditions que pour les fonctionnaires civils de l'Etat. »
   bornes:
     liquidation.date_effet: [null, 2008-07-01]
   contenu:

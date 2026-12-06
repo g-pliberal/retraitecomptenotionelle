@@ -30,6 +30,11 @@ versions:
     janvier 2020 n'est lue, et la page des montants de 2019, que le site ne sert plus,
     porterait les taux de 2018 et de 2019
   fiabilite: faible
+  textes_cherches: >-
+    Cherché le 6 décembre 2026 dans les index LEGI, JORF et KALI du dépôt : aucun titre
+    n'y porte la retraite complémentaire des cultes ; ses taux sont fixés par les
+    circulaires de la CAVIMAC, dont aucune d'avant janvier 2020 n'est conservée par la
+    caisse en ligne.
   bornes:
     periode.debut: [null, 2020-01-01]
   contenu:

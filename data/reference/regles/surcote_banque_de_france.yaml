@@ -36,6 +36,33 @@ versions:
     qui n'en suppose aucune avant lui
   fiabilite: faible
   textes: []
+  textes:
+  - id: JORFARTI000001483411
+    article: >-
+      décret n° 2007-262 du 27 février 2007 relatif au régime de retraite des agents
+      titulaires de la Banque de France, article 1er, rédaction d'origine
+    publie_le: 2007-02-28
+    citation: >-
+      « Le régime de retraite des agents titulaires de la Banque de France est fixé à
+      compter du 1er avril 2007 par le règlement annexé au présent décret. »
+  - id: JORFARTI000002266716
+    article: >-
+      décret n° 2007-262, article 2 : le règlement d'avant, annexé au décret du 29 mars
+      1968, que ni LEGI ni le JORF de l'index ne portent
+    publie_le: 2007-02-28
+    citation: >-
+      « Les agents peuvent demander, dans un délai d'un mois suivant la publication du
+      présent décret, à liquider leur pension de retraite avant d'avoir atteint la
+      limite d'âge de leur catégorie, dans les conditions fixées par les dispositions du
+      règlement annexé au décret du 29 mars 1968 susvisé. »
+  - id: LEGIARTI000006778516
+    article: >-
+      décret n° 2007-262, règlement annexé, rédaction d'origine, article 33
+    en_vigueur: 2007-02-28
+    citation: >-
+      « nombre de trimestres supplémentaires pris en compte pour ce calcul est égal, à
+      la date de liquidation de la pension, au nombre de trimestres de services
+      effectués après le 1er avril 2007 »
   bornes:
     liquidation.date_effet: [null, 2007-04-01]
   contenu:

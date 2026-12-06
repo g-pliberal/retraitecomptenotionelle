@@ -43,6 +43,14 @@ versions:
     du 1er janvier 2015, et l'article L. 161-22-1 de 2023 n'entre en vigueur que le
     1er septembre 2023 (les mois de janvier à août 2023 : version transition_2023)
   fiabilite: moyenne
+  textes:
+  - id: JORFARTI000028493657
+    article: >-
+      loi n° 2014-40 du 20 janvier 2014, article 19, VIII
+    publie_le: 2014-01-21
+    citation: >-
+      « VIII. ― Le présent article, à l'exception du 5° du I, est applicable aux assurés
+      dont la première pension prend effet à compter du 1er janvier 2015. »
   bornes:
     liquidation.premiere_pension_de_base: [null, 2015-01-01]
     droit_acquis: [null, 2023-01-01]

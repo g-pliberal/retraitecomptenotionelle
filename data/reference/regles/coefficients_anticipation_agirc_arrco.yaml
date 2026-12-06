@@ -145,6 +145,19 @@ versions:
     1961, l'article 8 de l'annexe I de la convention de 1947, dans leur rédaction
     d'alors — n'est pas lu, et le modèle n'en sert rien
   fiabilite: moyenne
+  textes:
+  - reference: >-
+      protocole d'accord du 14 juin 1976 concernant l'attribution d'une retraite sans
+      abattement à certains travailleurs manuels, conclu par le CNPF et la CGPME, la
+      CFDT, la CFTC, la CGC, la CGT et la CGT-FO, hors du Journal officiel ; copie du
+      Medef, https://accords.medef.com/documents/accord_391.pdf
+    en_vigueur: 1976-07-01
+    citation: >-
+      « Les travailleurs manuels visés au nouvel article 70-2 du décret du 29 décembre
+      1945 et remplissant les conditions de travail définies aux articles 70-3 et 70-4
+      du décret précité et dont les droits prendront effet à partir du 1er juillet 1976
+      pourront bénéficier, auprès des régimes adhérents à l'Arrco, d'une retraite
+      calculée sans application de coefficients d'abattement. »
   bornes:
     liquidation.date_effet: [null, 1976-07-01]
   contenu:

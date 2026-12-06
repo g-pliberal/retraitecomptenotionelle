@@ -20,6 +20,18 @@ dates_qui_decident: [liquidation.date_effet]
 versions:
 - id: avant_1998
   statut: supposee
+  textes:
+  - id: JORFTEXT000000752576
+    article: >-
+      règlement annexé, titre A, article 1er A (BO n° 98/01, p. 28)
+    en_vigueur: 1998-01-01
+    citation: >-
+      « A compter du 1er janvier 1998, la durée de service effectif (équivalent temps
+      plein) et de cotisation permettant de bénéficier des dispositions du titre A
+      augmente progressivement, selon le calendrier suivant : agents nés avant 1938 : 15
+      ans ; agents nés en 1938 : 16 ans ; agents nés en 1939 : 17 ans ; agents nés en
+      1940 : 18 ans ; agents nés en 1941 : 19 ans ; agents nés en 1942 et après : 20
+      ans. »
   bornes: {liquidation.date_effet: [null, 1998-01-01]}
   hypothese: >-
     Le règlement d'avant 1998 n'est pas lu : ni le JORF ni le Bulletin

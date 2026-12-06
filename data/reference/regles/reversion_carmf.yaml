@@ -42,6 +42,16 @@ versions:
     moteur ne sert pas la réversion d'un décès d'avant le 18 juillet 2026, et sa ligne
     le dit ; la question est soumise au propriétaire le 22 novembre 2026
   fiabilite: estimee
+  textes:
+  - id: JORFARTI000022758875
+    article: >-
+      arrêté du 9 août 2010, annexe, statuts du régime d'assurance vieillesse
+      complémentaire des médecins
+    publie_le: 2010-09-01
+    citation: >-
+      « Le conjoint survivant qui, à 60 ans, n'a pu bénéficier d'une majoration ou qui a
+      bénéficié d'une majoration partielle conserve la possibilité de solliciter une
+      nouvelle application des règles définies au présent article »
   bornes:
     conjoint.deces: [null, 2026-07-18]
   contenu:

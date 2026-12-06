@@ -37,6 +37,11 @@ versions:
     n'est pas dans l'index : la fiche de régime l'interpole entre 9,20 F (1,4025 €) au
     1er janvier 1981 et 1,92 € au premier semestre 2007
   fiabilite: estimee
+  textes_cherches: >-
+    Cherché le 6 décembre 2026 dans les index LEGI, JORF et KALI du dépôt : aucun titre
+    n'y nomme la lettre-clé KB, que fixent les conventions et avenants tarifaires des
+    directeurs de laboratoire ; aucun texte ne donne la valeur du point avant le décret
+    n° 2007-597.
   bornes:
     liquidation.date_effet: [null, 2007-01-01]
   contenu:

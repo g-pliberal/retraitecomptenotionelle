@@ -40,6 +40,15 @@ versions:
     haute, le décret borne lui-même les pensions qu'il vise ; la date est contestée par
     les associations d'élus, pour qui la loi valait dès le 24 décembre 2025 (Maire-info,
     13 octobre 2026)
+  textes:
+  - id: JORFTEXT000054977578
+    reference: >-
+      décret n° 2026-948 du 12 octobre 2026 définissant les modalités d'application de
+      la majoration de durée d'assurance pour l'exercice d'un mandat local, article 8
+    publie_le: 2026-10-13
+    citation: >-
+      « Les dispositions du présent décret s'appliquent aux pensions prenant effet à
+      compter du 1er janvier 2027. »
   bornes:
     liquidation.date_effet: [null, 2027-01-01]
   contenu:

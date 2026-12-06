@@ -39,6 +39,10 @@ versions:
     on lui prête l'article 8 du règlement de 1997, que le texte de 1997 ne présente pas
     comme nouveau
   fiabilite: moyenne
+  textes_cherches: >-
+    Cherché le 6 décembre 2026 dans les index LEGI et JORF : le règlement de retraite de
+    la chambre d'avant 1998 n'y est pas, et le règlement de 1997, publié au Bulletin
+    officiel n° 98/01, ne date pas son article 8.
   bornes:
     conjoint.deces: [null, 1998-01-01]
   contenu:

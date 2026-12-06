@@ -36,6 +36,22 @@ versions:
     la loi n° 75-1279 crée le droit, dont « la date d'effet est fixée au 1er juillet
     1976 » (circulaire ministérielle n° 21 SS du 21 mai 1976) : rien avant
   fiabilite: haute
+  textes:
+  - id: JORFTEXT000000699032
+    reference: >-
+      loi n° 75-1279 du 30 décembre 1975 relative aux conditions d'accès à la retraite
+      de certains travailleurs manuels, dont l'index JORF ne garde que la notice ; lue
+      au fac-similé du Journal officiel du 31 décembre 1975, pages 13606 et 13607
+    article: >-
+      article 4
+    publie_le: 1975-12-31
+    citation: >-
+      « Les dispositions de la présente loi prendront effet au 1er juillet 1976.
+      Toutefois les assurés visés à l'avant-dernier alinéa de l'article L. 332 du code
+      de la sécurité sociale, dont la pension prendra effet avant le 1er juillet 1977,
+      ne pourront bénéficier à soixante ans du taux normalement applicable à
+      soixante-cinq ans que s'ils justifient d'une durée d'assurance supérieure à celle
+      prévue audit alinéa. »
   bornes:
     liquidation.date_effet: [null, 1976-07-01]
   contenu:

@@ -39,6 +39,10 @@ versions:
   fiabilite: >-
     moyenne pour le taux de cotisation et le barème, que résume un rapport officiel ;
     aucun texte n'est lu
+  textes_cherches: >-
+    Cherché le 6 décembre 2026 dans les index LEGI, JORF et KALI : aucun titre n'y nomme
+    la caisse locale de retraites de Wallis-et-Futuna ; ses textes, pris localement, ne
+    sont lus que par les rapports annuels de l'IEOM.
   bornes:
     liquidation.date_effet: [null, 2009-03-01]
   contenu:

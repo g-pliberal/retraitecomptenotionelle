@@ -27,6 +27,15 @@ versions:
     des Communautés européennes sont désignés parmi les parlementaires nationaux, dont
     ils gardent le régime ; la loi n° 79-563 n'a pas de rédaction antérieure
   fiabilite: moyenne, déduite de l'objet de la loi de 1979 et non d'un texte lu
+  textes:
+  - id: LEGIARTI000006273317
+    article: >-
+      loi n° 79-563 du 6 juillet 1979, article 6
+    en_vigueur: 1979-07-07
+    citation: >-
+      Pour les pensions de retraite, ils sont affiliés à l'assurance vieillesse du
+      régime général de sécurité sociale et au régime complémentaire de retraite
+      institué au profit des agents non titulaires des collectivités publiques
   bornes:
     periode.debut: [null, 1979-07-07]
   contenu:

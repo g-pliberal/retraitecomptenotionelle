@@ -37,6 +37,11 @@ versions:
     retraite complémentaire » en 2009 (circulaire RSI n° 2009-044, § 2.1.1 et 2.5), que le
     modèle liquide avec la base
   fiabilite: moyenne
+  textes_cherches: >-
+    Cherché le 6 décembre 2026 dans les index LEGI et JORF : les règlements du RCO des
+    artisans et du NRCO des commerçants d'avant 2009, approuvés par arrêtés, n'y ont que
+    des titres ; la règle n'est lue que dans la circulaire RSI n° 2009-044, que la
+    version cite.
   bornes:
     liquidation.premiere_pension_de_base: [null, 2027-01-01]
     periode.debut: [null, 2009-01-01]

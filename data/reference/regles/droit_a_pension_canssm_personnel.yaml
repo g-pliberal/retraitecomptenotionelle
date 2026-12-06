@@ -36,6 +36,11 @@ versions:
     1° : quinze années de services), et que le décret n° 91-613 rend vraisemblable en
     alignant dès 1991 la retenue du personnel sur celle de l'État
   fiabilite: moyenne
+  textes_cherches: >-
+    Cherché le 6 décembre 2026 dans les index LEGI, JORF et KALI : le statut du
+    personnel de la Caisse autonome nationale d'avant 1993, pris sur le décret n°
+    46-2769, n'y est pas ; seuls y sont l'ordonnance n° 2005-389 et le statut de 1993
+    annexé à l'arrêté du 13 novembre 2009.
   bornes:
     liquidation.date_effet: [null, 1993-09-21]
   contenu:

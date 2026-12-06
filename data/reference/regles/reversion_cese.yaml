@@ -41,6 +41,10 @@ versions:
     10, 14, 17 et 18), sans le plafond, que ce dernier ne pose que pour les droits ouverts
     depuis le 16 novembre 2015
   fiabilite: moyenne
+  textes_cherches: >-
+    Cherché le 6 décembre 2026 dans les index LEGI, JORF et KALI : le règlement du 21
+    janvier 1958 de la caisse des membres du Conseil économique n'y est pas (aucun
+    titre), le Conseil ne le publie plus.
   bornes:
     liquidation.date_effet: [null, 2015-11-16]
   contenu:

@@ -39,10 +39,34 @@ versions:
   statut: supposee
   hypothese: >-
     la loi du 14 avril 1924, qui régit les droits ouverts avant la promulgation du code
-    de 1948 (loi n° 48-1450, article 64), n'est pas dans le dépôt ; on ne lui prête
-    aucun plafond, et la majoration reste entière, comme le modèle la servait avant
-    cette fiche
+    de 1948 (loi n° 48-1450, article 64), lue au fac-similé du Journal officiel du 15
+    avril 1924 le 6 décembre 2026 : son article 2 majore la pension de 10 % pour trois
+    enfants élevés jusqu'à seize ans, de 5 % par enfant au-delà, et borne « le montant
+    des pensions civiles et militaires » aux trois quarts du traitement moyen et à
+    18 000 F, sans dire si la majoration entre sous cette borne, ni écrire de plafond
+    propre à la majoration ; le texte étant ambigu, on ne lui prête aucun plafond, et la
+    majoration reste entière, comme le modèle la servait avant cette fiche
   fiabilite: faible
+  textes:
+  - id: JORFTEXT000000522949
+    reference: >-
+      loi du 14 avril 1924 portant réforme du régime des pensions civiles et des pensions
+      militaires, dont l'index JORF ne garde que la notice ; lue au fac-similé du Journal
+      officiel du 15 avril 1924, p. 3495 et 3496 (dossier du projet,
+      JORF_19240415_105.pdf)
+    article: article 2
+    publie_le: 1924-04-15
+    citation: >-
+      « La pension, telle qu'elle est déterminée par l'application des dispositions
+      ci-dessus, est majorée de 10 p. 100 pour tous titulaires ayant élevé trois enfants
+      jusqu'à l'âge de seize ans. Si le nombre des enfants élevés jusqu'à l'âge de seize
+      ans est supérieur à trois, des majorations supplémentaires de 5 p. 100 sont
+      ajoutées pour chaque enfant au delà du troisième. Cette majoration ne se cumule pas
+      avec l'indemnité pour charges de famille. » [...] « Sous réserve des dispositions
+      des articles 34 et 80, le montant des pensions civiles et militaires ne peut
+      dépasser les trois quarts du traitement moyen ou de la solde moyenne, ni excéder
+      18,000 fr. »
+    lu_le: 2026-12-06
   bornes:
     liquidation.date_effet: [null, 1948-09-21]
   contenu:

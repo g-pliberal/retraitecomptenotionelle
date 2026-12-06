@@ -31,6 +31,11 @@ versions:
     10, pour les mandats antérieurs (CAA Paris, 1er février 2006)
   fiabilite: moyenne
   textes: []
+  textes_cherches: >-
+    Cherché le 6 décembre 2026 dans les index LEGI, JORF et KALI, qui ne portent pas le
+    Journal officiel de la Nouvelle-Calédonie : aucun texte n'ouvre de droit aux élus
+    territoriaux avant la délibération n° 431 de 1977, que le rachat de son article 10
+    suppose absent.
   bornes:
     liquidation.date_effet: [null, 1977-07-22]
   contenu:

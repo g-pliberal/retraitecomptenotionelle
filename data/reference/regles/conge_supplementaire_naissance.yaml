@@ -24,6 +24,23 @@ versions:
     avant le c de R. 351-12, aucun congé supplémentaire de naissance n'est décompté ; le
     congé lui-même naît de la loi n° 2025-1403
   fiabilite: moyenne, les congés indemnisés du premier semestre 2026 restent à lire
+  textes:
+  - id: LEGIARTI000054167657
+    article: >-
+      CSS, article R. 351-12, 2°, c, rédaction du décret n° 2026-425 du 30 mai 2026
+    en_vigueur: 2026-07-01
+    citation: >-
+      « c) Un trimestre est également décompté pour chaque période, continue ou non,
+      durant laquelle l'assuré a bénéficié de cinquante-huit jours d'indemnisation au
+      titre du congé supplémentaire de naissance mentionné à l'article L. 331-8-1 »
+  - id: JORFTEXT000054154198
+    article: >-
+      décret n° 2026-425 du 30 mai 2026 relatif au congé supplémentaire de naissance,
+      notice
+    publie_le: 2026-05-31
+    citation: >-
+      « Entrée en vigueur : le texte entre en vigueur le 1 er juillet 2026, à
+      l'exception de son article 2 qui entre en vigueur le 1 er juin. »
   bornes:
     periode.debut: [null, 2026-07-01]
   contenu:
@@ -56,7 +73,7 @@ versions:
     lu_le: 2026-10-16
   - id: LEGIARTI000054167657
     reference: >-
-      CSS, article R. 351-12, 2°, c, rédaction du décret n° 2026-425 du 30 mars 2026
+      CSS, article R. 351-12, 2°, c, rédaction du décret n° 2026-425 du 30 mai 2026
     citation: >-
       « c) Un trimestre est également décompté pour chaque période, continue ou non, durant
       laquelle l'assuré a bénéficié de cinquante-huit jours d'indemnisation au titre du
@@ -88,7 +105,7 @@ sources:
   prochaine_relecture: 2027-01-31
   a_relire:
   - >-
-    Lire le décret n° 2026-425 du 30 mars 2026, article 5, pour les congés pris avant le
+    Lire le décret n° 2026-425 du 30 mai 2026, article 5, pour les congés pris avant le
     1er juillet 2026, et la circulaire de la Cnav qui applique le c, quand elle paraît ;
     lire L. 331-8-1 pour la durée du congé et la date des naissances qu'il vise.
   lectures:

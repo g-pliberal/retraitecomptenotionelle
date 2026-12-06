@@ -21,6 +21,15 @@ dates_qui_decident: [liquidation.date_effet]
 versions:
 - id: avant_1998
   statut: supposee
+  textes:
+  - id: JORFTEXT000000752576
+    article: >-
+      règlement annexé, titre A, article 5 (BO n° 98/01, p. 28)
+    en_vigueur: 1998-01-01
+    citation: >-
+      « A compter du 1er janvier 1998 la pension de retraite mensuelle est le produit
+      des 4 éléments suivants : indice de référence, nombre d'annuités de référence,
+      rendement de chaque annuité de référence et valeur du point de retraite. »
   bornes: {liquidation.date_effet: [null, 1998-01-01]}
   hypothese: >-
     2 % par annuité, puisque « Chaque annuité acquise avant le 1er janvier

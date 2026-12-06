@@ -97,6 +97,23 @@ versions:
     les taux du code de 1967, 6 % et 12 %, que la fiche de régime applique depuis 1963 à
     80 % ; le statut de 1951 n'est pas dans l'index LEGI et n'a pas été lu
   fiabilite: faible
+  textes:
+  - id: LEGIARTI000006845195
+    article: >-
+      R. 426-6 du code de l'aviation civile, rédaction du 9 avril 1967
+    en_vigueur: 1967-04-09
+    citation: >-
+      « Les personnels affiliés à la caisse lui sont redevables selon les modalités
+      fixées par le conseil d'administration d'une cotisation égale à 6 % de leur
+      traitement brut plafonné défini à l'article R. 426-5 a. La cotisation de l'affilié
+      est précomptée par son employeur lors de chaque paie. »
+  - id: LEGIARTI000006845196
+    article: >-
+      R. 426-7, rédaction du 9 avril 1967
+    en_vigueur: 1967-04-09
+    citation: >-
+      « Les employeurs des personnels affiliés à la caisse lui versent une cotisation
+      égale à 12 % du traitement brut plafonné défini à l'article R. 426-5 a. »
   bornes:
     revenu.annee: [null, 1967-04-09]
   contenu:

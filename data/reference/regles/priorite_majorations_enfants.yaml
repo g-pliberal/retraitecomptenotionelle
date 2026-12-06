@@ -95,6 +95,11 @@ versions:
     par le seul régime français général ») ; on prête aux autres affiliations la règle
     de 1982
   fiabilite: moyenne
+  textes_cherches: >-
+    Cherché le 6 décembre 2026 dans l'index JORF, qui ne garde de la loi n° 71-1132
+    (JORFTEXT000000508794) que la notice : aucun texte ne départage les régimes avant
+    1974 ; la règle entre régime général et salariés agricoles n'est lue que dans la
+    circulaire Cnav n° 2/72.
   bornes:
     liquidation.date_effet: [null, 1974-07-01]
   contenu:

@@ -50,6 +50,27 @@ versions:
     phrase de la caisse peut viser l'âge de départ, que 1983 n'abaisse pas à 60 ans,
     aussi bien que l'âge du taux plein ; moyenne pour l'âge du taux plein, 65 ans, que
     la caisse dit gardé depuis 1983
+  textes:
+  - id: JORFARTI000001391556
+    article: >-
+      arrêté du 13 mai 1994, nota au Journal officiel
+    publie_le: 1994-05-27
+    citation: >-
+      « Nota. - L'arrêté du 13 mai 1994 sera publié intégralement au Bulletin officiel
+      du ministère no 94-17 »
+  - id: JORFARTI000018197778
+    article: >-
+      statuts de la section professionnelle des experts-comptables et des commissaires
+      aux comptes, article 3.13, dans la rédaction de l'annexe de l'arrêté du 22 février
+      2008
+    en_vigueur: 2008-03-02
+    publie_le: 2008-03-01
+    citation: >-
+      « La retraite est liquidée sur demande expresse par lettre recommandée par
+      l'intéressé : ― à 65 ans à taux plein ; ― entre 60 et 65 ans, avec application
+      d'un abattement définitif de 1,25 % par trimestre manquant. L'abattement
+      s'applique au nombre de points acquis ; ― à 60 ans lorsque la retraite du régime
+      de base de la CNAVPL est liquidée au titre de l'inaptitude. »
   bornes:
     liquidation.date_effet: [null, 2008-03-02]
   contenu:

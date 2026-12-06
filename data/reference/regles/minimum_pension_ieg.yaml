@@ -31,6 +31,13 @@ versions:
     hiérarchique 268,3 que l'article 19, I, donne « jusqu'au 31 décembre 2007 », dont
     les rédactions d'avant 2008 ne sont pas dans l'index
   fiabilite: moyenne
+  textes:
+  - id: LEGIARTI000019226006
+    article: >-
+      annexe 3 au statut national, article 19
+    en_vigueur: 2008-06-30
+    citation: >-
+      de huit cents euros bruts pour une durée de services de quinze ans minimum
   bornes:
     liquidation.date_effet: [null, 2008-07-01]
   contenu:

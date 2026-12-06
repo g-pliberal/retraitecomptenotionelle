@@ -87,6 +87,19 @@ versions:
     seuls articles R. 426 de 1967 (R. 426-1, R. 426-4, R. 426-6 et R. 426-7) disent
     l'affiliation, l'équilibre de la caisse et les cotisations, non l'âge
   fiabilite: faible
+  textes:
+  - id: LEGIARTI000006845221
+    article: >-
+      R. 426-15-1 du code de l'aviation civile, rédaction du 1er juillet 1984
+    en_vigueur: 1984-07-01
+    citation: >-
+      « L'entrée en jouissance de la pension prévue à l'article R. 426-11 ne peut être
+      antérieure à la date à laquelle l'intéressé a atteint l'âge de cinquante ans.
+      Toutefois, l'entrée en jouissance prend effet immédiatement lorsque la cessation
+      d'activité est postérieure à l'âge de quarante-cinq ans accomplis, pour l'affilié
+      qui compte vingt-cinq annuités valables pour la retraite et qui demande la
+      liquidation anticipée de sa pension, sous réserve des réductions prévues à
+      l'article R. 425-18. »
   bornes:
     liquidation.date_effet: [null, 1984-07-01]
   contenu:

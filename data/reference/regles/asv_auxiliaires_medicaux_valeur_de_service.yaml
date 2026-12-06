@@ -39,6 +39,17 @@ versions:
     lue : la fiche de régime présume 2,60 € de 2008, la valeur que le décret de 2008 donne
     à l'exercice 2008 pour tous les points d'avant 2006, projetée en arrière sur les prix
   fiabilite: estimee
+  textes:
+  - id: LEGIARTI000019600614
+    article: >-
+      décret n° 2008-1044 du 10 octobre 2008, article 5
+    en_vigueur: 2008-10-12
+    citation: >-
+      « 2. S'agissant des points liquidés à compter du 1er janvier 2008 : a) S'agissant
+      des points acquis au titre des années 1960 à 1975 : 2, 60 € pour l'exercice 2008
+      et le premier semestre de l'exercice 2009 […] III.-La valeur de service mentionnée
+      au troisième alinéa […] : 2, 60 € pour l'exercice 2008 ; 1, 20 € pour l'exercice
+      2009. »
   bornes:
     liquidation.date_effet: [null, 2008-01-01]
   contenu:

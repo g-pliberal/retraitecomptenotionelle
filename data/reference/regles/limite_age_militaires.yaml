@@ -54,6 +54,17 @@ versions:
     pour le non-officier (la gendarmerie) et cinquante-sept pour l'officier (le colonel des
     armes de l'armée de terre)
   fiabilite: faible, aucun texte d'avant 1972 n'étant lu
+  textes:
+  - id: JORFTEXT000000509303
+    article: >-
+      loi n° 72-662 du 13 juillet 1972 portant statut général des militaires, article 33
+      (Journal officiel du 14 juillet 1972, p. 7433)
+    en_vigueur: 1972-07-14
+    publie_le: 1972-07-14
+    citation: >-
+      « Les limites d'âge ou les limites de durée des services pour l'admission
+      obligatoire à la retraite ou dans la deuxième section des officiers généraux des
+      militaires de carrière font l'objet de l'annexe à la présente loi. »
   bornes:
     age_atteint: [null, 1972-07-14]
   contenu:

@@ -66,6 +66,33 @@ versions:
   fiabilite: >-
     faible : l'âge d'ouverture, l'âge du taux plein et le coefficient, que nul texte lu
     ne date avant le 1er janvier 2016
+  textes:
+  - id: JORFARTI000001603584
+    article: >-
+      arrêté du 8 août 1996, mention au Journal officiel
+    publie_le: 1996-09-12
+    citation: >-
+      « sont approuvées les modifications apportées aux statuts du régime d'assurance
+      vieillesse complémentaire de la section professionnelle des officiers
+      ministériels, officiers publics et des compagnies judiciaires (art. 14, 16, 17, 27
+      et 28). »
+  - id: JORFARTI000001405558
+    article: >-
+      arrêté du 8 août 1996, nota
+    publie_le: 1996-09-12
+    citation: >-
+      « Nota. - L'arrêté du 8 août 1996 sera publié intégralement au Bulletin officiel
+      no 96-36 du ministère du travail et des affaires sociales »
+  - id: JORFARTI000031740850
+    article: >-
+      arrêté du 30 décembre 2015, article 1er
+    en_vigueur: 2016-01-01
+    publie_le: 2015-12-31
+    citation: >-
+      « Sont approuvées, telles qu'elles sont annexées au présent arrêté, les
+      modifications apportées aux statuts de la section professionnelle des officiers
+      ministériels, des officiers publics et des compagnies judiciaires. » : l'arrêté ne
+      fixe pas de date, et entre en vigueur le lendemain de sa publication
   bornes:
     liquidation.date_effet: [null, 2016-01-01]
   contenu:

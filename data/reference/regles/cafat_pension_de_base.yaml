@@ -44,6 +44,12 @@ versions:
     faible : avant le 1er septembre 1961, la délibération n° 300 ne sert aucune pension
     (préparation du 24 novembre 2026, articles 1er et 48) ; la version ne couvre que
     les années que le dépôt route déjà
+  textes_cherches: >-
+    Cherché le 6 décembre 2026 dans les index LEGI, JORF et KALI du dépôt, qui ne
+    portent pas le Journal officiel de la Nouvelle-Calédonie : le régime d'avant le 1er
+    septembre 1961 n'a pas de texte, la délibération n° 300 du 17 juin 1961 (JONC n°
+    4986, dans le dossier du projet) étant celle qui l'ouvre ; la naissance du régime
+    attend le chantier de la complémentaire des salariés.
   bornes:
     liquidation.date_effet: [null, 1961-09-01]
   contenu:

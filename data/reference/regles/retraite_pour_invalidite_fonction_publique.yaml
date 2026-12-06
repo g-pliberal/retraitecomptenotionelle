@@ -35,6 +35,12 @@ versions:
     l'index ; on lui prête les règles du code de 1964, dont la retraite pour invalidité
     reprend l'économie
   fiabilite: moyenne
+  textes_cherches: >-
+    Cherché le 6 décembre 2026 au fac-similé du Journal officiel du 21 septembre 1948
+    (loi n° 48-1450, articles 24 à 27, dépôt privé) : le code de 1948 y a sa retraite
+    pour invalidité, dont l'OCR entremêle les colonnes, et que la version n'a pas encore
+    confrontée aux paramètres qu'elle prête ; la loi du 14 avril 1924, pour les pensions
+    d'avant le 21 septembre 1948, est dans le dossier du projet.
   bornes:
     liquidation.date_effet: [null, 1964-12-01]
   contenu:

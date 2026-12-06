@@ -38,6 +38,13 @@ versions:
     2), et ses retraites partent « au plus tôt du 1er avril 1947 » (annexe I, article 26) :
     aucune pension de l'Agirc ne prend effet avant
   fiabilite: haute
+  textes_cherches: >-
+    Cherché le 6 décembre 2026 dans KALI, où la convention collective nationale du 14
+    mars 1947 n'est pas (aucun texte de ce titre), et dans l'index JORF, qui ne garde de
+    l'arrêté d'agrément du 31 mars 1947 (JORFTEXT000000653842) que la notice ; les mots
+    « À compter du 1er Avril 1947 » (article 2) et « au plus tôt du 1er avril 1947 »
+    (annexe I, article 26) restent à relire au fac-similé du Journal officiel du 24
+    avril 1947, que l'index des fac-similés ne compte pas.
   bornes:
     liquidation.date_effet: [null, 1947-04-01]
   contenu:

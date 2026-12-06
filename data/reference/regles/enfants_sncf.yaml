@@ -39,6 +39,14 @@ versions:
     enfant, et le Sénat compte cette validation gratuite parmi les apports de la
     réforme : on présume que la SNCF n'accordait rien pour les enfants
   fiabilite: moyenne
+  textes:
+  - id: JORFARTI000017881429
+    article: >-
+      décret n° 2008-47, article 3 (entrée en vigueur au 1er juillet 2008)
+    en_vigueur: 2008-07-01
+    citation: >-
+      « Le présent décret entre en vigueur le 1er juillet 2008, à l'exception des b du
+      5°, 12°, 13° et 15° de l'article 1er. »
   bornes:
     liquidation.date_effet: [null, 2008-07-01]
   contenu:

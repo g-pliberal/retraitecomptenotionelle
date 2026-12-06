@@ -27,6 +27,16 @@ versions:
     ne sont pas lues
   fiabilite: faible
   textes: []
+  textes:
+  - id: LEGIARTI000006324578
+    article: >-
+      décret n° 62-766, article 111
+    en_vigueur: 1962-07-11
+    citation: >-
+      « Tout agent atteignant la limite d'âge est obligatoirement retraité à compter du
+      premier jour du mois qui suit celui au cours duquel il atteint cette limite. La
+      limite d'âge est ainsi fixée : Soixante ans pour les agents féminins occupant un
+      emploi d'ouvrière. Soixante cinq ans pour tous les autres agents »
   bornes:
     age_atteint: [null, 1962-07-11]
   contenu:

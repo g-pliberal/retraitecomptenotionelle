@@ -45,6 +45,10 @@ versions:
     pour les enfants nés ou élevés (article 94, 1), ne sont pas lus, et l'Agirc ne la sert
     qu'à compter de 2012 (accord du 18 mars 2011, article 8)
   fiabilite: moyenne
+  textes_cherches: >-
+    Cherché le 6 décembre 2026 dans KALI, qui n'a ni l'accord du 8 décembre 1961 ni
+    l'accord du 25 avril 1996 (aucun texte de ces titres pour l'Arrco), ni les
+    règlements des caisses ; l'index JORF n'en publie rien.
   bornes:
     liquidation.date_effet: [null, 1999-01-01]
   contenu:

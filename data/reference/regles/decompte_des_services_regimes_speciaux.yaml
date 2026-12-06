@@ -55,6 +55,12 @@ versions:
     l'index LEGI ; on ne leur prête aucun décompte au jour, et le modèle garde son
     décompte année par année, en trimestres entiers
   fiabilite: faible
+  textes_cherches: >-
+    Cherché le 6 décembre 2026 dans les index LEGI et JORF : les règlements de retraite
+    d'entreprise de la SNCF et de la RATP d'avant 2008 n'y sont pas, l'annexe 3 du
+    statut des IEG de 1946 (LEGIARTI000006632496) totalise les services en années sans
+    arrondi écrit, et les décrets de la CRPCEN, de l'Opéra et de la Comédie-Française
+    d'avant 2008 n'y ont pas de rédaction qui décompte au jour.
   bornes:
     liquidation.date_effet: [null, 2007-04-01]
   contenu:

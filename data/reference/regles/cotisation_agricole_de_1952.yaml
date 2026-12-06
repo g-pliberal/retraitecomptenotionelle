@@ -31,6 +31,15 @@ versions:
     (LEGIARTI000006779656), dit « la date de création du régime d'assurance vieillesse
     des professions non salariées agricoles, à savoir le 1er juillet 1952 pour la
     métropole ou le 1er janvier 1964 pour les départements d'outre-mer »
+  textes:
+  - id: LEGIARTI000019272803
+    article: >-
+      décret n° 52-1166 du 18 octobre 1952, article 45
+    en_vigueur: 1952-10-19
+    citation: >-
+      « Pour l'exercice 1952, les cotisations professionnelles visées aux articles 20 et
+      21 de la loi du 10 juillet 1952 sont égales à la moitié des cotisations annuelles.
+      »
   bornes:
     revenu.annee: [null, 1952-01-01]
   contenu:

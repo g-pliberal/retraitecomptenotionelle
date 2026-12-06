@@ -105,6 +105,13 @@ versions:
     mars 1982 et l'ancien code de la sécurité sociale, ne sont pas dans l'index LEGI
     et n'ont pas été lus
   fiabilite: moyenne
+  textes:
+  - id: LEGIARTI000006749340
+    article: >-
+      R. 351-2 du code de la sécurité sociale, rédaction du 21 décembre 1985
+    en_vigueur: 1985-12-21
+    citation: >-
+      « L'âge prévu au premier alinéa de l'article L. 351-1, est fixé à soixante ans. »
   bornes:
     liquidation.date_effet: [null, 1985-12-21]
   contenu:

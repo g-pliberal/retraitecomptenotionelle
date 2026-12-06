@@ -39,6 +39,10 @@ versions:
     la durée, le taux, la retenue et le salaire de référence ne sont pas lus
   fiabilite: haute pour l'âge et l'existence, nulle pour le calcul
   textes: []
+  textes_cherches: >-
+    Cherché le 6 décembre 2026 dans les index LEGI, JORF et KALI du dépôt : aucun titre
+    n'y nomme la caisse de retraites de Mayotte ; son règlement, adopté localement,
+    n'est publié nulle part que le dépôt lise.
   bornes:
     liquidation.date_effet: [null, 2007-08-01]
   contenu:

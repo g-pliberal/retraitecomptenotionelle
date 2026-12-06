@@ -36,6 +36,13 @@ versions:
     selon le Conseil d'État) et relevées par un arrêté du 19 janvier 2007, ne sont pas lues
   fiabilite: faible
   textes: []
+  textes_cherches: >-
+    Cherché le 6 décembre 2026 dans les index LEGI et JORF : le statut du personnel de
+    la Banque de France n'y est pas (aucun titre), ni l'arrêté du 19 janvier 2007 ; les
+    limites par grade d'avant 2012 ne sont lues que par le Conseil d'État, et le
+    règlement de retraite annexé au décret du 29 mars 1968, que nomme l'article 2 du
+    décret n° 2007-262, n'est dans aucun des deux index ni dans les fac-similés du
+    projet (Journal officiel du 31 mars 1968 lu sans lui).
   bornes:
     age_atteint: [null, 2012-07-26]
   contenu:

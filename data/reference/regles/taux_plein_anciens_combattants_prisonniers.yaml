@@ -41,6 +41,20 @@ versions:
     prenant effet au 1er janvier 1974 ou postérieurement » (circulaire Cnav n° 20/74) :
     rien avant
   fiabilite: haute
+  textes:
+  - id: JORFTEXT000000322528
+    reference: >-
+      loi n° 73-1051 du 21 novembre 1973, dont l'index JORF ne garde que la notice ; lue
+      au fac-similé du Journal officiel du 22 novembre 1973, p. 12419 (dépôt privé des
+      fac-similés, JORF_19731122_272.pdf)
+    article: >-
+      article 4
+    publie_le: 1973-11-22
+    citation: >-
+      « Un décret d'application interviendra avant le 1er janvier 1974, qui fixera les
+      modalités et les dates de mise en œuvre de ces dispositions ainsi que les moyens
+      nécessaires pour couvrir les dépenses supplémentaires qui en résulteront. »
+    lu_le: 2026-12-06
   bornes:
     liquidation.date_effet: [null, 1974-01-01]
   contenu:

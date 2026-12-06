@@ -78,6 +78,16 @@ versions:
   fiabilite: >-
     faible : l'âge du taux plein, l'âge d'ouverture et le barème, que nul texte lu ne
     date avant le 11 octobre 2007
+  textes:
+  - id: JORFARTI000002267801
+    article: >-
+      arrêté du 1er octobre 2007, article 2
+    publie_le: 2007-10-10
+    citation: >-
+      « L'arrêté du 6 janvier 1955 portant approbation du règlement de la section
+      professionnelle des chirurgiens-dentistes relatif au régime d'assurance vieillesse
+      complémentaire des chirurgiens-dentistes est abrogé à l'exception de l'article 18
+      des statuts relatifs au régime d'assurance vieillesse complémentaire. »
   bornes:
     liquidation.date_effet: [null, 2007-10-11]
   contenu:

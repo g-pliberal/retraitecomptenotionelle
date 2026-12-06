@@ -39,6 +39,11 @@ versions:
     le barème de la Cnav commence au 1er juillet 1948 (loi du 23 août 1948) ; ce que
     l'ordonnance de 1945 servait avant lui au conjoint à charge n'est pas lu
   fiabilite: faible
+  textes_cherches: >-
+    Cherché le 6 décembre 2026 dans l'index JORF, qui ne garde de l'ordonnance n°
+    45-2454 du 19 octobre 1945 (JORFTEXT000000333985) que la notice ; son article 68
+    dans sa rédaction de 1945 reste à lire au fac-similé du Journal officiel du 20
+    octobre 1945, au dépôt privé (JORF_19451020_247.pdf).
   bornes:
     liquidation.date_effet: [null, 1948-07-01]
   contenu:
@@ -63,6 +68,21 @@ versions:
     la circulaire n° 31/75 disant supprimée par la réforme « la majoration de 50 F » ; le
     code de 1956 (L. 339), qui la reprend, n'est pas lu
   fiabilite: moyenne
+  textes:
+  - id: JORFTEXT000000684490
+    reference: >-
+      loi n° 48-1306 du 23 août 1948 portant modification du régime de l'assurance
+      vieillesse, dont l'index JORF ne garde que la notice ; lue au Journal officiel du
+      24 août 1948 sur Gallica le 21 novembre 2026
+    article: >-
+      article 1er, nouvel article 68, § 2, de l'ordonnance n° 45-2454 du 19 octobre 1945
+    publie_le: 1948-08-24
+    citation: >-
+      « La pension prévue aux articles 63 à 65 est majorée, le cas échéant, de moitié,
+      sans que cette majoration puisse être supérieure à 5.000 F par an, lorsque le
+      conjoint à charge du titulaire n'est pas bénéficiaire d'un avantage au titre d'une
+      législation de sécurité sociale »
+    lu_le: 2026-11-21
   bornes:
     liquidation.date_effet: [1948-07-01, 1975-03-01]
   contenu:

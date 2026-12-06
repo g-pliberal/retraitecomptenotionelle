@@ -39,6 +39,16 @@ versions:
     retraites écrit en 2009, sur les montants de 2008 de la caisse, « Retraite forfaitaire
     acquise après 35 années de cotisation », sans distinction de génération
   fiabilite: moyenne
+  textes:
+  - id: JORFARTI000020694602
+    article: >-
+      arrêté du 11 mai 2009, article 2
+    publie_le: 2009-06-06
+    citation: >-
+      « Les arrêtés du 29 décembre 1948 portant approbation des statuts de la section
+      professionnelle des pharmaciens et du 1er juin 1950 portant approbation des
+      statuts de la section professionnelle des pharmaciens relatifs au régime
+      complémentaire d'assurance vieillesse sont abrogés. »
   bornes:
     liquidation.date_effet: [null, 2009-06-07]
   contenu:

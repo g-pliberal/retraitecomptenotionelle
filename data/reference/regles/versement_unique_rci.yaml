@@ -42,6 +42,9 @@ versions:
     les règles des petites pensions du RCO des artisans et du NRCO des commerçants, d'avant
     2013, ne sont pas lues : le modèle n'en verse aucune en une fois
   fiabilite: faible
+  textes_cherches: >-
+    Cherché le 6 décembre 2026 dans les index LEGI et JORF : les règlements du RCO des
+    artisans et du NRCO des commerçants d'avant 2013 n'y ont que des titres.
   bornes:
     liquidation.date_effet: [null, 2013-01-01]
   contenu:

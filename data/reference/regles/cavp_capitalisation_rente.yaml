@@ -28,6 +28,23 @@ versions:
     des statuts de 2009 (articles 22 à 28) et d'avant n'est pas relue pour elle seule ;
     la seule valeur publiée est ancienne, « La retraite est égale à 7,15 % du capital
     constitutif si elle est demandée sans réversion » (réponse ministérielle de 2004)
+  textes:
+  - id: JORFARTI000030711362
+    article: >-
+      arrêté du 4 juin 2015, annexe, article 28 des statuts
+    en_vigueur: 2015-07-01
+    citation: >-
+      « Le montant de la pension de retraite est déterminé à partir du compte individuel
+      en fonction des paramètres suivants : « - date de prise d'effet de la retraite ; «
+      - date de naissance de l'affilié ; « - en cas de réversion, date de naissance du
+      réversataire et taux de réversion choisi ; « - tables de mortalité pour le calcul
+      des rentes viagères à la date d'effet de la retraite ; « - taux d'intérêt
+      technique : celui-ci est au plus égal au taux maximum réglementaire pour le long
+      terme en vigueur à la date d'effet de la retraite, la CAVP disposant d'un délai de
+      trois mois pour ajuster le tarif de liquidation des pensions ; « - frais de
+      gestion des retraites en vigueur à la date d'effet de la retraite, fixés par le
+      conseil d'administration [...] dans la limite de 1,4 % des pension de retraite
+      servies. »
   bornes:
     liquidation.date_effet: [null, 2015-07-01]
   contenu:

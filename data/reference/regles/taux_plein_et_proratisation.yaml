@@ -168,6 +168,35 @@ versions:
     150 ensuite), que la fiche `decote_avant_1983` décrit ; ni l'ancien code ni la loi
     de 1971 n'ont été relus pour cette version
   fiabilite: moyenne
+  textes:
+  - id: LEGIARTI000006760656
+    article: >-
+      décret n° 45-0179 du 29 décembre 1945, article 70, rédaction du 1er janvier 1973
+      au 23 juillet 1982, la dernière avant l'ordonnance n° 82-270 ; les rédactions
+      d'avant sont à la fiche decote_avant_1983
+    en_vigueur: 1973-01-01
+    citation: >-
+      « Pour les assurés qui justifient d'au moins trente-sept années et demie
+      d'assurance (soit 150 trimestres), la pension liquidée à l'âge de soixante ans est
+      égale à 25 p. 100 du salaire annuel moyen de base. Lorsque l'assuré demande la
+      liquidation de sa pension après l'âge de soixante ans, la pension est majorée de 5
+      p. 100 du salaire annuel moyen de base par année postérieure à cet âge. »
+  - id: LEGIARTI000006760665
+    article: >-
+      décret n° 45-0179, article 70-5, rédaction du 12 mai 1976 au 23 juillet 1982
+    en_vigueur: 1976-05-12
+    citation: >-
+      « 1. Si l'assuré a accompli moins de trente sept années et demie d'assurance (soit
+      150 trimestres) la pension est égale à autant de 150° de la pension, calculée
+      conformément aux articles 70 à 70-2 ou à l'article 70-1 ci-dessus, qu'il justifie
+      de trimestres d'assurance. »
+  - id: LEGIARTI000006275868
+    article: >-
+      ordonnance n° 82-270 du 26 mars 1982, article 9
+    en_vigueur: 1982-07-01
+    citation: >-
+      « Les dispositions de la présente ordonnance entreront en vigueur le 1er avril
+      1983. »
   bornes:
     liquidation.date_effet: [null, 1983-04-01]
   contenu:

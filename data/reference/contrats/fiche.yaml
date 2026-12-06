@@ -82,6 +82,7 @@ objets:
       unites: {porte: "unité, arrondi, ancrage", type: libre, defaut: {}}
       exemples: {porte: "les exemples officiels, ou « aucun trouvé »", type: exemples, obligatoire: true}
       exemples_cherches: {porte: "quand aucun exemple officiel n'a été trouvé, ce qui a été cherché, et quand", type: texte, defaut: null, additif: "la note de décision 0009 demande à « aucun trouvé » de dire ce qui a été cherché"}
+      textes_cherches: {porte: "pour une version supposée sans texte, ce qui a été cherché, où et quand", type: texte, defaut: null, additif: "action 194 : une règle présumée dont aucun texte n'a été trouvé dit ce qui a été cherché"}
 
   table:
     # La table qu'un texte écrit ne se recopie pas dans la fiche : elle tient

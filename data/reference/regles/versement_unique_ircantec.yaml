@@ -47,6 +47,11 @@ versions:
     unique, faute d'avoir lu ce que l'arrêté du 12 décembre 1951 en dit (article 16, « au
     plus tôt à soixante-cinq ans »)
   fiabilite: faible
+  textes_cherches: >-
+    Cherché le 6 décembre 2026 dans l'index JORF, qui ne garde de l'arrêté du 12
+    décembre 1951 sur l'IPACTE (JORFTEXT000000833532) que le titre ; le numéro du
+    Journal officiel du 18 décembre 1951 est au dépôt privé des fac-similés
+    (JORF_19511218_298.pdf), à lire pour son article 16.
   bornes:
     liquidation.date_effet: [null, 1960-01-01]
   contenu:

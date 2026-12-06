@@ -84,6 +84,11 @@ versions:
     titre, ni les fac-similés du projet ; on garde le partage par moitié de 1965,
     lecture retenue à la question 126 du lot du 4 décembre
   fiabilite: faible
+  textes_cherches: >-
+    Cherché le 6 décembre 2026 dans l'index JORF, qui ne garde du décret n° 67-726
+    (JORFTEXT000000513906) que le titre, sans texte, et du décret n° 76-96
+    (JORFTEXT000000307096) qu'une notice ; aucun des deux numéros du Journal officiel
+    n'est dans les fac-similés du projet ni du dépôt privé.
   bornes:
     liquidation.date_effet: [1967-09-01, 1979-01-05]
   contenu:

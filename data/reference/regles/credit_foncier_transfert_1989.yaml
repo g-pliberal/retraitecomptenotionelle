@@ -34,6 +34,22 @@ versions:
     ne publie pas ; la caisse de retraites du Crédit foncier contribue au fonds spécial
     d'allocation vieillesse (240 847 F en 1984, décret n° 84-104, article 2)
   fiabilite: faible pour le montant, haute pour l'existence du régime
+  textes:
+  - id: JORFTEXT000000668124
+    reference: >-
+      décret du 6 août 1931 fixant le régime d'assurance des agents du Crédit foncier de
+      France ainsi que les règles de coordination de ce régime avec le régime général
+      des assurances sociales, dont l'index JORF ne garde que la notice ; lu au
+      fac-similé du Journal officiel du 12 août 1931, p. 8800 (dossier du projet,
+      JORF_19310812_187.pdf)
+    article: >-
+      article 3
+    publie_le: 1931-08-12
+    citation: >-
+      « Les agents titulaires sont, à compter de leur titularisation, couverts contre
+      les risques invalidité et vieillesse, par les règlements particuliers actuellement
+      en vigueur au Crédit foncier de France. »
+    lu_le: 2026-12-06
   bornes:
     liquidation.date_effet: [null, 1989-01-01]
   contenu:

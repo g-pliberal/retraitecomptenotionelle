@@ -62,6 +62,18 @@ versions:
     années : qui les déclare est simulé salarié du privé.
   fiabilite: faible pour le montant, haute pour l'existence du régime et sa fermeture de 1967
   textes: []
+  textes:
+  - id: LEGIARTI000006757374
+    article: >-
+      loi n° 97-1164 du 19 décembre 1997, article 20
+    en_vigueur: 1997-12-23
+    citation: >-
+      « I.-A compter du 1er janvier 1998, les salariés et les anciens salariés de
+      l'ancienne chambre de commerce et d'industrie de Roubaix et leurs ayants droit qui
+      relevaient antérieurement, pour les risques invalidité et vieillesse, du régime
+      spécial de cette chambre sont affiliés ou pris en charge, pour ces risques, par le
+      régime général de sécurité sociale. Il est mis fin à ce régime spécial à compter
+      de la même date. »
   bornes:
     liquidation.date_effet: [null, 1998-01-01]
     pension.echeance: [null, 1998-01-01]

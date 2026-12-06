@@ -35,6 +35,28 @@ versions:
     L. 38 n'est lu dans l'index qu'à partir de sa rédaction du 19 janvier 1980 ; on
     prête aux pensions d'avant la règle de 1980
   fiabilite: moyenne
+  textes:
+  - id: JORFTEXT000000684723
+    reference: >-
+      loi n° 48-1450 du 20 septembre 1948 portant réforme du régime des pensions civiles
+      et militaires, dont l'index JORF ne garde que la notice ; lue au fac-similé du
+      Journal officiel du 21 septembre 1948 (dépôt privé des fac-similés,
+      JORF_19480921_224.pdf), dont l'OCR entremêle les colonnes
+    article: >-
+      article 32, I et III
+    publie_le: 1948-09-21
+    citation: >-
+      « I. — Les veuves des fonctionnaires civils ont droit à une pension égale à 50 p.
+      100 de la pension d'ancienneté ou proportionnelle obtenue par le mari ou qu'il
+      aurait obtenue le jour de son décès et augmentée, le cas échéant, de la moitié de
+      la rente d'invalidité dont il bénéficiait ou aurait pu bénéficier. » [...] « III.
+      — Le droit à pension de veuve est subordonné à la condition : Si le mari a obtenu
+      ou pouvait obtenir, soit une pension d'ancienneté, soit une pension
+      proportionnelle accordée dans le cas prévu à l'article 6, paragraphe III (3°), que
+      le mariage ait été contracté deux ans au moins avant la cessation de l'activité du
+      mari, sauf si un ou plusieurs enfants sont issus du mariage antérieur à ladite
+      cessation »
+    lu_le: 2026-12-06
   bornes:
     liquidation.date_effet: [null, 1980-01-19]
   contenu:

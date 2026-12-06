@@ -40,6 +40,22 @@ versions:
     quinze ans de la ligne du régime (`services_ouverture_annees`) ; et la
     majoration sans coefficient, que le texte de 1997 date du 1er janvier 1998.
   fiabilite: faible
+  textes:
+  - id: JORFTEXT000000752576
+    article: >-
+      règlement annexé, titre A, article 6 (BO n° 98/01, p. 28)
+    en_vigueur: 1998-01-01
+    citation: >-
+      « Les agents féminins bénéficient d'une bonification d'âge et de service d'une
+      année par enfant. Cette bonification est portée à deux ans pour chaque enfant
+      élevé au moins neuf ans avant l'âge de seize ans et ayant été réellement à la
+      charge de l'agent ou à celle de son conjoint qui en a eu la garde. En aucun cas,
+      les bonifications ne peuvent avoir pour effet de réduire de plus d'un cinquième la
+      durée des services exigée pour prétendre à une pension de retraite. » ; « Ces
+      bonifications sont étendues au père divorcé qui a la garde de ses enfants, au veuf
+      ou au célibataire qui a élevé ses enfants lui-même. » ; « Le nombre d'annuités
+      pris en considération pour la liquidation de la pension ne peut être supérieur à
+      quarante. »
   bornes:
     liquidation.date_effet: [null, 1998-01-01]
   contenu:

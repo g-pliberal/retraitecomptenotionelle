@@ -51,6 +51,24 @@ versions:
     le texte d'avant le code des pensions de 1964 n'a pas été relu ; on lui prête
     la règle de 1964
   fiabilite: faible
+  textes:
+  - id: JORFTEXT000000684723
+    reference: >-
+      loi n° 48-1450 du 20 septembre 1948 portant réforme du régime des pensions civiles
+      et militaires, dont l'index JORF ne garde que la notice ; lue au fac-similé du
+      Journal officiel du 21 septembre 1948 (dépôt privé des fac-similés,
+      JORF_19480921_224.pdf), dont l'OCR entremêle les colonnes
+    article: >-
+      articles 7 et 8, la réduction d'âge et les bonifications des femmes fonctionnaires
+    publie_le: 1948-09-21
+    citation: >-
+      « 2° Les femmes fonctionnaires obtiennent une bonification de service d'une année
+      pour chacun des enfants qu'elles ont eus. La prise en compte de ces bonifications
+      et de celle prévue à l'article 20 de la loi du 30 juin 1930 ne peut avoir pour
+      effet de réduire de plus d'un cinquième la durée des services normalement exigée
+      pour prétendre à une pension d'ancienneté. » ; « 3° Pour les femmes
+      fonctionnaires, d'un an pour chacun des enfants qu'elles ont eus. »
+    lu_le: 2026-12-06
   bornes:
     enfant.naissance: [null, 2004-01-01]
     liquidation.date_effet: [null, 1964-12-01]

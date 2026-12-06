@@ -72,6 +72,26 @@ versions:
   fiabilite: >-
     faible : l'âge, le coefficient, la place de la durée et les majorations, que nul
     texte lu ne date avant le 1er janvier 2005
+  textes:
+  - id: JORFARTI000002135074
+    article: >-
+      arrêté du 16 décembre 1996, nota au Journal officiel
+    publie_le: 1997-01-04
+    citation: >-
+      « Nota. - L'arrêté du 16 décembre 1996 sera publié intégralement au Bulletin
+      officiel no 97-03 du ministère du travail et des affaires sociales »
+  - id: JORFARTI000001075201
+    article: >-
+      arrêté du 28 décembre 2004, mention au Journal officiel
+    en_vigueur: 2005-01-01
+    publie_le: 2005-02-04
+    citation: >-
+      « sont approuvés les nouveaux statuts du régime d'assurance vieillesse
+      complémentaire de la section professionnelle des notaires. L'arrêté du 24 avril
+      1962 portant approbation du nouveau règlement de la section professionnelle des
+      notaires au régime d'assurance vieillesse complémentaire est abrogé. Le présent
+      arrêté prend effet le 1er janvier 2005. Nota. - L'arrêté du 28 décembre 2004 sera
+      publié intégralement au Bulletin officiel n° 2005/01 »
   bornes:
     liquidation.date_effet: [null, 2005-01-01]
   contenu:

@@ -54,6 +54,25 @@ versions:
   fiabilite: >-
     faible : l'âge du taux plein, l'âge d'ouverture et le barème, que nul texte lu ne
     date avant le 1er juillet 2011
+  textes:
+  - id: JORFTEXT000000342796
+    article: >-
+      arrêté du 12 janvier 1990, mention au Journal officiel
+    publie_le: 1990-01-27
+    citation: >-
+      « sont approuvées telles qu'elles sont annexées au présent arrêté (1) les
+      modifications apportées aux statuts de la section professionnelle des agents
+      généraux et des mandataires non salariés de l'assurance et de la capitalisation
+      relatifs au régime complémentaire d'assurance vieillesse (art. 12 et 15). (1)
+      L'arrêté du 12 janvier 1990 sera publié intégralement au Bulletin officiel no
+      90-05 »
+  - id: JORFARTI000024270156
+    article: >-
+      arrêté du 23 juin 2011, article 2
+    en_vigueur: 2011-07-01
+    publie_le: 2011-06-29
+    citation: >-
+      « Les dispositions du présent arrêté entrent en vigueur le 1er juillet 2011. »
   bornes:
     liquidation.date_effet: [null, 2011-07-01]
   contenu:

@@ -33,6 +33,15 @@ versions:
     d'avant, s'il en avait une, n'est pas lu
   fiabilite: faible
   textes: []
+  textes:
+  - id: JORFARTI000023022519
+    article: >-
+      loi n° 2010-1330, article 38
+    en_vigueur: 2010-11-10
+    citation: >-
+      « XIV. ― A l'article 20 de la loi n° 47-1465 du 8 août 1947 relative à certaines
+      dispositions d'ordre financier et à l'article L. 422-7 du code des communes, les
+      mots : « soixante-cinq » sont remplacés par les mots : « soixante-sept ». »
   bornes:
     age_atteint: [null, 1947-08-09]
   contenu:

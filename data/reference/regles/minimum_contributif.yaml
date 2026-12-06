@@ -65,6 +65,22 @@ versions:
     onze en 1947 et 1948, douze en 1949 et 1950, treize en 1951 et 1952, quatorze en
     1953 et 1954 (seuils_transitoires, par l'année de la date d'effet)
   fiabilite: faible
+  textes:
+  - id: JORFTEXT000000684490
+    reference: >-
+      loi n° 48-1306 du 23 août 1948 portant modification du régime de l'assurance
+      vieillesse, dont l'index JORF ne garde que la notice ; lue au Journal officiel du
+      24 août 1948 sur Gallica le 21 novembre 2026
+    article: >-
+      article 1er, nouvel article 119 de l'ordonnance n° 45-2454 du 19 octobre 1945
+    publie_le: 1948-08-24
+    citation: >-
+      « Les pensions prévues aux articles 63 et 65 sont, lorsque les titulaires desdites
+      pensions atteignent l'âge de soixante-cinq ans, ou entre soixante et soixante-cinq
+      ans lorsqu'ils sont reconnus inaptes au travail, portées à un taux égal à celui de
+      la pension prévue à l'article 13 de l'ordonnance n° 45-170 du 2 février 1945 si
+      elles sont d'un montant inférieur à cette pension »
+    lu_le: 2026-11-21
   bornes:
     liquidation.date_effet: [null, 1974-07-01]
   contenu:

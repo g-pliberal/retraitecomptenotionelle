@@ -134,6 +134,10 @@ versions:
     23 octobre 2008, n'est plus appliqué
   fiabilite: moyenne
   textes: []
+  textes_cherches: >-
+    Cherché le 6 décembre 2026 dans les index LEGI, JORF et KALI : la recommandation
+    patronale du 28 novembre 2007 n'est publiée dans aucun ; la version ne repose que
+    sur les réponses ministérielles qu'elle cite.
   bornes:
     age_atteint: [2007-11-28, 2008-07-05]
   contenu:

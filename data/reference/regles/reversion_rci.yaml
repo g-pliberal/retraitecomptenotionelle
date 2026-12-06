@@ -47,6 +47,10 @@ versions:
     industriels et commerçants ne sont pas lus : le moteur ne sert pas la réversion d'un
     décès d'avant 2013, et sa ligne le dit
   fiabilite: estimee
+  textes_cherches: >-
+    Cherché le 6 décembre 2026 dans les index LEGI et JORF : les règlements du RCO des
+    artisans et du NRCO des commerçants, approuvés par arrêtés, n'y ont que des titres ;
+    le décret n° 2007-1900 n'en règle que la cotisation.
   bornes:
     conjoint.deces: [null, 2013-01-01]
   contenu:

@@ -42,6 +42,16 @@ versions:
     rédaction de l'article 2 du décret n° 49-580 n'est consolidée : ni les classes ni
     leur partage ne sont lus. Rien n'est versé au compte avant 1962.
   fiabilite: estimee
+  textes:
+  - id: LEGIARTI000006770075
+    article: >-
+      décret n° 49-580 du 22 avril 1949, article 2, rédaction du 1er janvier 1978
+    en_vigueur: 1978-01-01
+    citation: >-
+      classes 1, 3, 5, 7 et 9, de quatre à douze fois la cotisation de référence, au
+      choix du pharmacien, la classe 1 d'office ; classes 2 et 4 maintenues à titre
+      transitoire pour les options d'avant 1974 (relevé de la fiche du régime, action
+      89)
   bornes:
     revenu.annee: [null, 1978-01-01]
   contenu:

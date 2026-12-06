@@ -49,6 +49,11 @@ versions:
     d'avoir pu relire depuis cette session le texte de l'accord et des règlements
     antérieurs sur Légifrance, que protège une vérification du navigateur
   fiabilite: haute
+  textes_cherches: >-
+    Cherché le 6 décembre 2026 dans KALI, qui n'a ni la convention collective nationale
+    du 14 mars 1947 ni l'accord du 8 décembre 1961 (aucun texte de ces titres), ni les
+    règlements des caisses ; l'index JORF n'en garde que les arrêtés d'agrément et
+    d'extension, en notice.
   bornes:
     conjoint.deces: [null, 1990-05-17]
   contenu:
@@ -73,6 +78,9 @@ versions:
     d'avoir pu relire depuis cette session le texte de l'accord et des règlements
     antérieurs sur Légifrance, que protège une vérification du navigateur
   fiabilite: haute
+  textes_cherches: >-
+    Cherché le 6 décembre 2026 dans KALI, qui n'a ni la convention de 1947 ni l'accord
+    de 1961, ni leurs avenants de 1990 ; l'index JORF n'en garde que des notices.
   bornes:
     conjoint.deces: [1990-05-17, 1994-03-01]
   contenu:
@@ -99,6 +107,9 @@ versions:
     d'avoir pu relire depuis cette session le texte de l'accord et des règlements
     antérieurs sur Légifrance, que protège une vérification du navigateur
   fiabilite: haute
+  textes_cherches: >-
+    Cherché le 6 décembre 2026 dans KALI, qui n'a pas la convention de 1947 ni ses
+    avenants de 1994 ; l'index JORF n'en garde que des notices.
   bornes:
     conjoint.deces: [1994-03-01, 1996-07-01]
   contenu:
@@ -125,6 +136,10 @@ versions:
     d'avoir pu relire depuis cette session le texte de l'accord et des règlements
     antérieurs sur Légifrance, que protège une vérification du navigateur
   fiabilite: haute
+  textes_cherches: >-
+    Cherché le 6 décembre 2026 dans KALI, qui n'a pas l'accord du 25 avril 1996 de
+    l'Arrco (aucun texte de ce titre pour l'Arrco) ; l'index JORF n'en garde que des
+    notices.
   bornes:
     conjoint.deces: [1996-07-01, 2019-01-01]
   contenu:

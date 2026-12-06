@@ -103,6 +103,15 @@ versions:
     versions, ses rédactions de 2010 et de 2011 changeant le décompte des trimestres
     et non leur taux (`textes_a_rattacher`)
   fiabilite: haute
+  textes:
+  - id: JORFARTI000001644265
+    article: >-
+      loi n° 2003-775 du 21 août 2003 portant réforme des retraites, article 25, IV, qui
+      crée L. 351-1-2
+    publie_le: 2003-08-22
+    citation: >-
+      « IV. - Les dispositions du présent article sont applicables aux périodes
+      accomplies à compter du 1er janvier 2004. »
   bornes:
     liquidation.date_effet: [null, 2004-01-01]
   contenu:

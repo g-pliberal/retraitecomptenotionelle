@@ -54,6 +54,16 @@ versions:
     recevaient une rente, que le modèle ne distingue pas de la pension : aucun versement
     unique
   fiabilite: faible
+  textes:
+  - id: LEGIARTI000006760609
+    article: >-
+      décret n° 45-0179, article 72, rédaction du 26 février 1975, la seule de l'index
+    en_vigueur: 1975-02-26
+    citation: >-
+      « Lorsque le montant annuel de la pension de vieillesse à laquelle l'assuré
+      pourrait prétendre, y compris le cas échéant les avantages complémentaires, est
+      inférieur à 175 F, la pension ne peut être servie. Elle est remplacée par un
+      versement forfaitaire unique, égal à quinze fois ce montant. »
   bornes:
     liquidation.date_effet: [null, 1974-07-01]
   contenu:

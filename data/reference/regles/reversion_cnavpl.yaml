@@ -36,6 +36,10 @@ versions:
     l'allocation de réversion d'avant la codification de 1985 (loi du 17 janvier 1948,
     décret n° 49-1086) n'est pas lue : le moteur ne la sert pas, et sa ligne le dit
   fiabilite: estimee
+  textes_cherches: >-
+    Cherché le 6 décembre 2026 dans l'index JORF, qui n'a pas le décret n° 49-1086 et ne
+    garde de la loi n° 48-101 du 17 janvier 1948 que la notice ; la loi est au dépôt
+    privé des fac-similés (JORF_19480118_16.pdf), à lire pour l'allocation de réversion.
   bornes:
     liquidation.date_effet: [null, 1985-12-21]
   contenu:

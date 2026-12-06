@@ -81,6 +81,28 @@ versions:
     et le régime garde la valeur de sa période (note de décision 0009, « Le fichier
     de régime garde son droit propre »)
   fiabilite: moyenne
+  textes:
+  - id: LEGIARTI000006760656
+    article: >-
+      décret n° 45-0179 du 29 décembre 1945, article 70, rédaction du 1er janvier 1973
+      au 23 juillet 1982, la dernière avant l'ordonnance n° 82-270 ; les rédactions
+      d'avant sont à la fiche decote_avant_1983
+    en_vigueur: 1973-01-01
+    citation: >-
+      « Pour les assurés qui justifient d'au moins trente-sept années et demie
+      d'assurance (soit 150 trimestres), la pension liquidée à l'âge de soixante ans est
+      égale à 25 p. 100 du salaire annuel moyen de base. Lorsque l'assuré demande la
+      liquidation de sa pension après l'âge de soixante ans, la pension est majorée de 5
+      p. 100 du salaire annuel moyen de base par année postérieure à cet âge. »
+    lu_le: 2026-12-06
+  - id: LEGIARTI000006275868
+    article: >-
+      ordonnance n° 82-270 du 26 mars 1982, article 9
+    en_vigueur: 1982-07-01
+    citation: >-
+      « Les dispositions de la présente ordonnance entreront en vigueur le 1er avril
+      1983. »
+    lu_le: 2026-12-06
   bornes:
     liquidation.date_effet: [null, 1983-04-01]
   contenu:

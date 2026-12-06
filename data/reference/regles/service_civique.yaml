@@ -37,6 +37,27 @@ versions:
     sociale et de solidarité, volontariat associatif de la loi n° 2006-586 du 23 mai 2006 —
     gardent leurs règles pour les contrats en cours au 12 mai 2010, jusqu'à leur terme
   fiabilite: haute, la date est celle du décret qui applique la loi
+  textes:
+  - id: LEGIARTI000022208928
+    article: >-
+      code de la sécurité sociale, article D. 372-4, créé par le décret n° 2010-485 du
+      12 mai 2010 relatif au service civique
+    en_vigueur: 2010-05-14
+    citation: >-
+      « Il est retenu un mois au titre de chaque mois civil entier d'exécution du
+      contrat »
+  - id: JORFARTI000021954420
+    article: >-
+      loi n° 2010-241 du 10 mars 2010 relative au service civique, article 21
+    publie_le: 2010-03-11
+    citation: >-
+      « Les personnes physiques ou morales qui ont conclu un contrat ou un engagement de
+      volontariat au titre : ― du volontariat associatif prévu par la loi n° 2006-586 du
+      23 mai 2006 précitée ; ― du volontariat civil de cohésion sociale et de solidarité
+      prévu par le chapitre II du titre II du livre Ier du code du service national ;
+      [...] bénéficient jusqu'à leur terme, à l'exception des dispositions relatives à
+      leur renouvellement, des dispositions qui les régissaient au moment de la
+      conclusion de celui-ci et qui sont abrogées par la présente loi. »
   bornes:
     periode.debut: [null, 2010-05-14]
   contenu:

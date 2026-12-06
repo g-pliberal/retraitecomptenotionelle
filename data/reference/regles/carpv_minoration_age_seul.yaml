@@ -46,6 +46,22 @@ versions:
   fiabilite: >-
     faible pour l'âge d'ouverture, l'âge du taux plein et le taux, que nul texte lu ne
     date avant 2011
+  textes:
+  - id: JORFARTI000023448554
+    article: >-
+      arrêté du 11 janvier 2011, annexe, titre II, article 21, qui remplace le sixième
+      alinéa
+    en_vigueur: 2011-01-20
+    publie_le: 2011-01-19
+    citation: >-
+      « Le sixième alinéa de l'article 21 est remplacé par les dispositions suivantes :
+      « Les invalides reconnus inaptes à l'exercice de toute activité professionnelle
+      rémunérée en application de l'article L. 643-4 du code de la sécurité sociale et
+      titulaires de la rente d'invalidité à 100 % en application des articles 17 à 20
+      bis du titre III peuvent demander à bénéficier de la retraite à 60 ans sans
+      minoration. Les invalides titulaires d'une rente en application des articles 17 à
+      20 bis du titre III ne peuvent demander à bénéficier des dispositions de l'article
+      23 ci-dessous concernant la retraite progressive. » »
   bornes:
     liquidation.date_effet: [null, 2011-01-20]
   contenu:

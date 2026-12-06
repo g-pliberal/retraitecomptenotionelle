@@ -43,6 +43,15 @@ versions:
     moteur ne sert pas la réversion d'un décès d'avant le 18 juillet 2026, et sa ligne
     le dit ; la question est soumise au propriétaire le 22 novembre 2026
   fiabilite: estimee
+  textes:
+  - id: JORFARTI000033538061
+    article: >-
+      arrêté du 1er décembre 2016, annexe, modification des statuts des prestations
+      supplémentaires de vieillesse des médecins conventionnés
+    publie_le: 2016-12-06
+    citation: >-
+      « Le taux de réversion est identique à celui retenu à l'article 15 pour le
+      conjoint survivant. »
   bornes:
     conjoint.deces: [null, 2026-07-18]
   contenu:

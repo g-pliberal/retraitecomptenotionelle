@@ -58,10 +58,29 @@ versions:
   statut: supposee
   hypothese: >-
     la loi du 14 avril 1924, qui régit les droits ouverts avant la promulgation du code
-    de 1948 (loi n° 48-1450, article 64), n'est pas dans le dépôt ; on ne lui prête
-    aucun décompte au jour, et le modèle garde son décompte année par année, en
-    trimestres entiers
+    de 1948 (loi n° 48-1450, article 64), lue au fac-similé du Journal officiel du 15
+    avril 1924 le 6 décembre 2026 : elle n'écrit de décompte au mois que pour les
+    services militaires et leurs bénéfices de campagne (article 39), dont la fraction de
+    mois compte pour un douzième entier d'annuité, et rien pour les services civils ; on
+    ne prête aux services civils aucun décompte au jour, et le modèle garde son décompte
+    année par année, en trimestres entiers ; la règle militaire de 1924, qui fait
+    compter le mois entamé, n'est pas servie : écart connu, pour les seules pensions
+    militaires liquidées avant le 21 septembre 1948
   fiabilite: faible
+  textes:
+  - id: JORFTEXT000000522949
+    reference: >-
+      loi du 14 avril 1924 portant réforme du régime des pensions civiles et des pensions
+      militaires, dont l'index JORF ne garde que la notice ; lue au fac-similé du Journal
+      officiel du 15 avril 1924, p. 3498 (dossier du projet, JORF_19240415_105.pdf)
+    article: article 39
+    publie_le: 1924-04-15
+    citation: >-
+      « Lorsque le décompte final des services effectifs et des bonifications pour
+      campagne fait ressortir dans le total une fraction de mois, celle-ci, dans le
+      calcul du taux de la pension à allouer est décomptée pour un douzième entier
+      d'annuité. »
+    lu_le: 2026-12-06
   bornes:
     liquidation.date_effet: [null, 1948-09-21]
   contenu:

@@ -53,6 +53,9 @@ versions:
     versement unique, et l'allocation reste servie, comme le modèle la servait avant cette
     fiche
   fiabilite: faible
+  textes_cherches: >-
+    Cherché le 6 décembre 2026 dans KALI, qui n'a ni les accords de l'Arrco et de
+    l'Agirc d'avant 2019 ni leurs circulaires ; l'index JORF n'en garde rien.
   bornes:
     liquidation.date_effet: [null, 2004-01-01]
   contenu:
@@ -70,6 +73,10 @@ versions:
     circulaires eux-mêmes ne sont pas lus ; Destinie 2 sert les mêmes seuils et la même
     table
   fiabilite: moyenne
+  textes_cherches: >-
+    Cherché le 6 décembre 2026 dans KALI, qui n'a ni les accords de l'Arrco et de
+    l'Agirc d'avant 2019 ni la circulaire n° 2013-4 ; la règle n'est lue que dans la
+    fiche RET-B100 des éditions GERESO.
   bornes:
     liquidation.date_effet: [2004-01-01, 2019-01-01]
   contenu:

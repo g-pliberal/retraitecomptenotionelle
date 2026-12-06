@@ -41,6 +41,24 @@ versions:
     compter du 1er avril 2006 », et les communiqués du gouvernement datent sa création
     de la réforme de 2006 ; le décret n'est pas lu avant cette date
   fiabilite: haute
+  textes:
+  - reference: >-
+      délibération du congrès de la Nouvelle-Calédonie n° 169 du 29 mars 2006 relative
+      au régime général de retraites des agents relevant des fonctions publiques de
+      Nouvelle-Calédonie et à la caisse locale de retraites, citée par le tribunal
+      administratif de Nouvelle-Calédonie, jugement n° 06216-06217 du 30 novembre 2006
+      (Juridoc) ; publication au JONC non trouvée
+    article: >-
+      article 12, qui insère un IX à l'article 13 du décret modifié n° 54-48 du 4
+      janvier 1954
+    en_vigueur: 2006-04-01
+    citation: >-
+      « IX - les pensionnés relevant du présent régime supportent sur le montant de leur
+      pension, augmenté éventuellement de la majoration de pension pour enfants et de
+      l'indemnité temporaire de résidence, une minoration dont le taux est fixé : - à 1
+      % à compter du 1er avril 2006 ;- à 2% à compter du 1er avril 2007 ; - à 3% à
+      compter du 1er avril 2008 ; - à 4% à compter du 1er avril 2009 ;- à 5% à compter
+      du 1er avril 2010. »
   bornes:
     pension.echeance: [null, 2006-04-01]
   contenu:

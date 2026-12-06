@@ -44,6 +44,15 @@ versions:
     juillet 2008 — « 1 an par enfant et 2 ans pour le second enfant de la fratrie de
     2 enfants » — : on prête aux pensions d'avant juillet 2008 la règle de l'article 12
   fiabilite: faible
+  textes:
+  - id: LEGIARTI000006632496
+    article: >-
+      statut national du personnel des industries électriques et gazières, annexe 3,
+      article 3, § 1, rédaction de 1946, la seule de l'index jusqu'au 30 juin 2008
+    en_vigueur: 1946-06-01
+    citation: >-
+      « Les agents mères de famille ayant eu trois enfants bénéficieront d'une
+      bonification d'âge et de service d'une année par enfant. »
   bornes:
     liquidation.date_effet: [null, 2008-07-01]
   contenu:

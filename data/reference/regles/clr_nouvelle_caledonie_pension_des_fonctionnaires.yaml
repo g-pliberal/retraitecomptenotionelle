@@ -134,6 +134,28 @@ versions:
     nomment (« trains de mesures [...] (2002- 2003, 2006 et 2014) », 9 mars 2022)
   fiabilite: >-
     haute pour le barème, que le code de 2013 date lui-même de 2003 ; moyenne pour le reste
+  textes:
+  - reference: >-
+      loi du pays n° 2013-1 du 30 mai 2013 relative au code des pensions de retraites
+      des fonctionnaires relevant des fonctions publiques de Nouvelle-Calédonie (JONC n°
+      8913 du 31 mai 2013, p. 4362)
+    article: >-
+      Lp. 221-1, Lp. 232-1, Lp. 232-2, Lp. 232-3 et Lp. 232-4
+    en_vigueur: 2013-07-01
+    publie_le: 2013-05-31
+    citation: >-
+      « Le droit à pension pour ancienneté de service est acquis lorsque se trouve
+      remplie, à la date de cessation d'activité, la double condition de soixante ans
+      d'âge et de trente ans de services effectifs. Sont pris en compte au titre des
+      services effectifs, les bonifications de service fixées à l'article Lp. 222-4. » ;
+      « fixé à quarante annuités » ; « La pension est basée sur les derniers traitements
+      soumis à retenue afférents à l'emploi et classe ou grade et échelon occupés
+      effectivement depuis six mois au moins » ; « est fixée à 2 % des émoluments de
+      base par annuité liquidable » ; « Le montant des pensions d'ancienneté ou
+      proportionnelles concédées à compter du 1er juillet 2003, augmenté éventuellement
+      de la majoration de pension pour enfants et de l'indemnité temporaire de
+      résidence, est minoré d'un pourcentage qui évolue en fonction de l'âge du
+      pensionné et de la date d'ouverture de ses droits à pension »
   bornes:
     liquidation.date_effet: [2003-07-01, 2013-07-01]
   contenu:

@@ -27,10 +27,25 @@ versions:
   statut: supposee
   vise: pensions_servies
   hypothese: >-
-    Le modèle nette les pensions aux règles d'aujourd'hui : la prise en charge des soins
-    d'un pensionné résidant à l'étranger, avant la rédaction de L. 160-3 du 1er juillet
-    2019, n'est pas lue.
+    Le modèle nette les pensions aux règles d'aujourd'hui. La rédaction de L. 160-3 en
+    vigueur du 1er janvier 2016 au 1er juillet 2019, citée ici, ouvrait la prise en charge
+    des séjours en France à tout titulaire d'une pension française de base, sans la
+    condition de quinze ans de la rédaction suivante ; elle n'est pas portée au contenu,
+    ni les rédactions d'avant 2016.
   fiabilite: sans effet sur le calcul, qui ne regarde que l'échéance de l'année courante
+  textes:
+  - id: LEGIARTI000031670564
+    article: >-
+      CSS, article L. 160-3, rédaction du 1er janvier 2016 au 1er juillet 2019
+    en_vigueur: 2016-01-01
+    citation: >-
+      « Lorsqu'ils résident à l'étranger et n'exercent pas d'activité professionnelle,
+      bénéficient, lors de leurs séjours temporaires en France, de la prise en charge de
+      leurs frais de santé prévue à l'article L. 160-1, sous réserve que la prestation
+      susceptible d'ouvrir droit à cette prise en charge ne soit pas celle mentionnée à
+      l'article L. 161-22-2 : 1° Les titulaires d'une pension ou rente de vieillesse ou
+      d'une pension de réversion servie par un régime de base de sécurité sociale
+      français »
   bornes:
     pension.echeance: [null, 2019-07-01]
   contenu:

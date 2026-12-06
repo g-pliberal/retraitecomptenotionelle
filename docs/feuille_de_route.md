@@ -8498,16 +8498,15 @@ Il a validé la maquette des caisses et choisi de l'intégrer au site.
 ### 194. La carte de justesse : l'état de chaque partie du simulateur calculé depuis ses preuves, puis prouvé régime par régime — `en cours`
 
 **Reprise, au 6 décembre 2026.** La carte de justesse est au tableau de
-bord (`docs/etat.md`, section 1) : vingt-deux parties prouvées depuis le seul
-texte, les deux filets faits, un contrôle Z3 sur GitHub. Le propriétaire a
-choisi le 6 décembre la traçabilité totale : chaque règle renvoie à son
-texte. Quatre passes ont cité les textes des fiches mot à mot, depuis l'index
-de la DILA et les Journaux officiels déjà téléchargés ; la dernière a couvert
-tous les autres régimes. Aucun paramètre n'a changé. Restent 145 versions qui
-nomment un texte sans le citer, des textes hors de LEGI ou que l'index ne
-résume que par leur sommaire, et 107 versions sans texte. Le propriétaire
-décide encore si l'Agirc-Arrco se présume demandée avant le régime général.
-Lire `194/2026-12-06-citations-des-autres-regimes.md`, puis
+bord (`docs/etat.md`, section 1). Le propriétaire a choisi la traçabilité
+totale : chaque règle renvoie à son texte. Cinq passes ont cité les textes
+mot à mot ; la dernière a fondé environ soixante-dix fiches présumées, et 32
+versions disent ce qui a été cherché sans succès. Aucun paramètre n'a
+changé. Restent les 145 versions qui nomment un texte sans le citer, et des
+écarts à vérifier chacun en son étape : réversion et âge des femmes de la loi
+de 1948, bonification des mères IEG de 1946. Le propriétaire décide encore
+si l'Agirc-Arrco se présume demandée avant le régime général. Lire
+`194/2026-12-06-textes-des-regles-presumees.md`, puis
 `194/2026-12-06-inventaire-de-la-tracabilite.md`.
 
 **D'où elle vient.** Le 20 novembre 2026, le propriétaire : « j'ai

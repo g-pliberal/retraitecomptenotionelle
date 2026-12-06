@@ -23,6 +23,18 @@ versions:
     avant le décret n° 2009-1065, qui crée l'article 6-1 du décret n° 2002-634, les
     jours du compte ne se versent pas au RAFP
   fiabilite: haute, l'article 6-1 n'a pas de rédaction antérieure au 31 août 2009 dans l'index
+  textes:
+  - id: JORFARTI000021006661
+    article: >-
+      décret n° 2009-1065 du 28 août 2009 modifiant certaines dispositions relatives au
+      compte épargne-temps dans la fonction publique de l'Etat et dans la magistrature,
+      article 4
+    publie_le: 2009-08-30
+    citation: >-
+      « Après l'article 6 du même décret, sont insérés les articles 6-1 à 6-3 ainsi
+      rédigés : « Art. 6-1. ― I. ― Chaque jour mentionné au a du 1° du II de l'article 6
+      et pris en compte au sein du régime de retraite additionnelle de la fonction
+      publique est valorisé en application de la formule suivante »
   bornes:
     revenu.annee: [null, 2009-01-01]
   contenu:

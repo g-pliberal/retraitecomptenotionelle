@@ -37,6 +37,26 @@ versions:
     cause de reprise d'activité », sans dire quand elle joue : le modèle sert l'allocation
     entière pendant l'activité
   fiabilite: moyenne
+  textes:
+  - id: LEGIARTI000006381600
+    article: >-
+      arrêté du 30 décembre 1970, article 14, rédaction du 9 février 1971
+    en_vigueur: 1971-02-09
+    citation: >-
+      « Les agents ne peuvent faire valoir leurs droits à l'allocation de retraite que
+      s'ils remplissent la condition d'âge prévue à l'article 16 et s'ils ont cessé tout
+      emploi qui devrait normalement entraîner leur assujettissement au présent régime
+      de retraite. »
+  - id: LEGIARTI000006381601
+    article: >-
+      arrêté du 30 décembre 1970, article 14, rédaction du 2 octobre 1990 au 1er janvier
+      2004
+    en_vigueur: 1990-10-02
+    citation: >-
+      « La condition de cessation d'emploi ne s'applique pas aux agents ayant demandé la
+      liquidation de la pension de vieillesse du régime général ou du régime agricole en
+      application des dispositions de l'article L. 351-15 du code de la sécurité sociale
+      ou de l'article 1121-2 du code rural pour bénéficier de la retraite progressive. »
   bornes:
     liquidation.premiere_pension_de_base: [null, 2027-01-01]
     periode.debut: [null, 2004-01-01]

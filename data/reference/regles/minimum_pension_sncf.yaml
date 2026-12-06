@@ -42,6 +42,15 @@ versions:
     le 1er juillet 2008 et que l'index LEGI ne porte pas, n'a pas été lu, ni aucun
     montant de son minimum : le modèle n'en sert pas
   fiabilite: moyenne
+  textes:
+  - id: JORFARTI000017881429
+    article: >-
+      décret n° 2008-47 du 15 janvier 2008 modifiant le règlement de retraites de la
+      SNCF, article 3
+    publie_le: 2008-01-16
+    citation: >-
+      « Le présent décret entre en vigueur le 1er juillet 2008, à l'exception des b du
+      5°, 12°, 13° et 15° de l'article 1er. »
   bornes:
     liquidation.date_effet: [null, 2008-07-01]
   contenu:

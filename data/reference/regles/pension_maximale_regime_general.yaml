@@ -52,6 +52,11 @@ versions:
     effet du 1er janvier 1949, sans renvoyer à une borne antérieure. La loi n° 48-1306
     du 23 août 1948, qu'elle modifie, n'est pas lue : aucun maximum
   fiabilite: estimee
+  textes_cherches: >-
+    Cherché le 6 décembre 2026 dans les index LEGI et JORF : aucun texte n'y fixe de
+    maximum de pension avant la loi n° 49-244 du 24 février 1949 (JORFTEXT000000521124,
+    notice seule), et le décret n° 48-361, lu au Journal officiel, ne fixe que la
+    rémunération maximum soumise à cotisation.
   bornes:
     liquidation.date_effet: [null, 1949-01-01]
   contenu:
@@ -75,6 +80,12 @@ versions:
     1945, non lus ; la circulaire n° 2/72 la majore par trimestre d'ajournement de 1972
     à 1974 : de 1950 à 1971, non lu
   fiabilite: moyenne
+  textes_cherches: >-
+    Cherché le 6 décembre 2026 dans l'index JORF, qui ne garde de la loi n° 49-244 du 24
+    février 1949 (JORFTEXT000000521124) que la notice, et des décrets qui fixent le
+    maximum de 1950 à 1971 que les titres ; les mots « à titre exceptionnel » et « 40 p.
+    100 du chiffre limite », lus au Journal officiel par une session d'avant, restent à
+    reporter ici avec la page du fac-similé.
   bornes:
     liquidation.date_effet: [1949-01-01, 1972-01-01]
   contenu:
@@ -156,6 +167,10 @@ versions:
     ans » : le maximum existe, sa valeur n'est pas lue, le modèle la suppose celle du
     régime général
   fiabilite: haute
+  textes_cherches: >-
+    Cherché le 6 décembre 2026 dans l'index JORF, qui ne garde des décrets fixant le
+    maximum de 1975 à 1985 que les titres ; la règle de 50 % n'est écrite que par la
+    circulaire Cnav n° 22/83 et les arrêtés de 1986, que la version cite.
   bornes:
     liquidation.date_effet: [1975-01-01, 1986-01-19]
   contenu:

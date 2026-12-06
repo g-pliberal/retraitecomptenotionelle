@@ -22,6 +22,17 @@ dates_qui_decident: [liquidation.date_effet]
 versions:
 - id: avant_1998
   statut: supposee
+  textes:
+  - id: JORFTEXT000000752576
+    article: >-
+      règlement annexé, titre A, article 3, cas particuliers (BO n° 98/01, p. 28)
+    en_vigueur: 1998-01-01
+    citation: >-
+      « Les mères de trois enfants ou plus et les femmes ayant procédé à la légitimation
+      adoptive de trois enfants ou plus, qui quittent la chambre de commerce et
+      d'industrie de Paris, peuvent demander leur mise à la retraite, quel que soit leur
+      âge, et obtenir la jouissance immédiate de leur pension, sous réserve de remplir
+      les conditions du titre A qui leur sont spécifiques. »
   bornes: {liquidation.date_effet: [null, 1998-01-01]}
   hypothese: >-
     Le règlement d'avant 1998 n'est pas lu : ni le JORF ni le Bulletin officiel

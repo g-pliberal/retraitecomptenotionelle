@@ -40,6 +40,14 @@ versions:
     non à l'index du Journal officiel (fiche `cavamac_minoration_age_seul`) : le moteur
     ne sert pas la réversion d'un décès d'avant le 1er juillet 2011, et sa ligne le dit
   fiabilite: estimee
+  textes:
+  - id: JORFTEXT000000342796
+    article: >-
+      arrêté du 12 janvier 1990, mention au Journal officiel
+    publie_le: 1990-01-27
+    citation: >-
+      « L'arrêté du 12 janvier 1990 sera publié intégralement au Bulletin officiel no
+      90-05 »
   bornes:
     conjoint.deces: [null, 2011-07-01]
   contenu:
