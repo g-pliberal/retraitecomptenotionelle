@@ -24,6 +24,7 @@ même promesse pour les dispositifs (``avantages_non_contributifs.yaml``).
 
 from __future__ import annotations
 
+import csv
 import html
 import re
 from pathlib import Path
@@ -317,9 +318,16 @@ def test_la_demographie_de_chaque_caisse_court_d_annee_en_annee(caisses):
 def test_chaque_fiche_trace_ses_cotisants_et_ses_retraites_dans_le_temps():
     _, corps = rendre("/caisses")
     for c in CAISSES:
-        fiche = corps[corps.index(f'id="caisse-{c.ident}"'):]
-        fiche = fiche[:fiche.index("</details>")]
+        fiche = _fiche(corps, c.ident)
         assert "<svg" in fiche and "Cotisants et retraités" in fiche, c.ident
+
+
+def _fiche(corps: str, ident: str) -> str:
+    """La fiche d'une caisse, jusqu'à la suivante : ses graphiques portent
+    chacun leur dépliant de données, qu'un premier ``</details>`` couperait."""
+    fiche = corps[corps.index(f'id="caisse-{ident}"'):]
+    suivante = fiche.find('id="caisse-', 1)
+    return fiche if suivante < 0 else fiche[:suivante]
 
 
 def _caisses_du_tableau(corps: str) -> dict[str, str]:
@@ -344,3 +352,67 @@ def test_chaque_caisse_du_referentiel_a_sa_ligne_et_ses_dates():
     assert "2006" in rangees["cancava"] and "RSI" in rangees["cancava"]
     # Une caisse vivante le dit.
     assert "aujourd'hui" in rangees["cnracl"] and "1945" in rangees["cnracl"]
+
+
+# -- Les réserves de chaque caisse, année par année (6 décembre 2026) ---------
+#
+# Le propriétaire veut les réserves de chaque caisse dans le temps. Chaque
+# rapport annuel du COR, de 2014 à 2025, en donne le tableau à la fin d'une
+# année (``reserves_regimes_historique.csv``) ; fin 2025 reste dans
+# ``reserves_regimes.csv``. Les totaux ci-dessous sont lus dans chaque
+# rapport : la ligne « Total des réserves », ou la somme des sous-totaux.
+
+TOTAUX_DU_COR = {
+    # année : (total des réserves des régimes en répartition, rapport)
+    2015: (118.0, "juin 2017, tableau 1.27"),
+    2016: (128.9, "juin 2018, tableau 1.29, hors FPE"),
+    2017: (136.9, "juin 2019, tableau 1.43"),
+    2020: (150.8, "juin 2021, tableau 2.13"),
+    2021: (180.4, "septembre 2022, tableau 2.10"),
+    2022: (180.3, "juin 2023, tableau 2.4"),
+    2023: (199.2, "juin 2024, tableau 2.3"),
+    2024: (213.8, "juin 2025, tableau 2.3"),
+}
+
+
+def _historique() -> list[dict]:
+    chemin = DONNEES / "reference" / "regimes" / "reserves_regimes_historique.csv"
+    with chemin.open(encoding="utf-8") as fichier:
+        return list(csv.DictReader(l for l in fichier if not l.startswith("#")))
+
+
+def test_les_reserves_de_chaque_annee_somment_au_total_du_cor():
+    sommes: dict[int, float] = {}
+    for ligne in _historique():
+        if ligne["dans_le_total"] == "oui":
+            annee = int(ligne["annee"])
+            sommes[annee] = sommes.get(annee, 0.0) + float(ligne["montant_md"])
+    for annee, (total, rapport) in TOTAUX_DU_COR.items():
+        # Les montants sont publiés au dixième : l'arrondi peut écarter la
+        # somme du total d'un ou deux dixièmes.
+        assert sommes[annee] == pytest.approx(total, abs=0.25), (annee, rapport)
+
+
+def test_les_reserves_de_chaque_caisse_courent_d_annee_en_annee(caisses):
+    aa = caisses["agirc_arrco"]["historique_reserves"]
+    # COR, juin 2014, tableau 3.4 : fin 2012, l'Agirc (16,7) et l'Arrco (62,1)
+    # séparées ; fin 2025, 113,6 Md€ (juin 2026, tableau 2.3).
+    assert aa["annees"][0] == 2012 and aa["annees"][-1] == 2025
+    assert aa["montants_md"][0] == pytest.approx(16.7 + 62.1)
+    assert aa["montants_md"][-1] == pytest.approx(113.6)
+    # Fin 2019, le seul chiffre publié par caisse : 84,1 Md€ (novembre 2020).
+    assert aa["montants_md"][aa["annees"].index(2019)] == pytest.approx(84.1)
+    # La CNBF, base et complémentaire, fin 2021 : 0,9 + 1,8 (septembre 2022).
+    cnbf = caisses["cnbf"]["historique_reserves"]
+    assert cnbf["montants_md"][cnbf["annees"].index(2021)] == pytest.approx(2.7)
+    # La Banque de France, fin 2020 : absente du tableau de juin 2021.
+    assert 2020 not in caisses["banque_de_france"]["historique_reserves"]["annees"]
+    assert caisses["cnav"]["historique_reserves"] is None
+
+
+@pytest.mark.skipif(not disponible(), reason="node absent")
+def test_chaque_fiche_a_reserves_trace_leur_courbe():
+    _, corps = rendre("/caisses")
+    for c in CAISSES:
+        fiche = _fiche(corps, c.ident)
+        assert ("Réserves, de " in fiche) == bool(c.reserves), c.ident

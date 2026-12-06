@@ -131,6 +131,39 @@ def _demographie(codes, cotisants, retraites) -> dict[str, list[int]]:
     }
 
 
+#: Les codes que le COR a fusionnés depuis : l'Agirc et l'Arrco, séparées
+#: dans ses tableaux jusqu'à fin 2015, se lisent comme l'Agirc-Arrco.
+FUSIONS = {"agirc": "agirc_arrco", "arrco": "agirc_arrco"}
+
+
+def _reserves_par_annee(regimes: Path) -> dict[str, dict[int, float]]:
+    """Les réserves de chaque code, fin d'année : de 2012 à 2024 dans
+    ``reserves_regimes_historique.csv``, fin 2025 dans ``reserves_regimes.csv``
+    (action 193, 6 décembre 2026)."""
+    lus: dict[str, dict[int, list[float]]] = {}
+    lignes = list(_lignes(regimes / "reserves_regimes_historique.csv"))
+    lignes += [l for l in _lignes(regimes / "reserves_regimes.csv") if l["poste"] == "reserves"]
+    for ligne in lignes:
+        code = FUSIONS.get(ligne["regime"], ligne["regime"])
+        lus.setdefault(code, {}).setdefault(int(ligne["annee"]), []).append(
+            float(ligne["montant_md"]))
+    return {code: {annee: somme_ordonnee(m) for annee, m in annees.items()}
+            for code, annees in lus.items()}
+
+
+def _historique_reserves(codes, par_annee) -> dict[str, list] | None:
+    """Les années où chaque code de la caisse a ses réserves, et leur somme :
+    une année où l'un manque est sautée plutôt que comptée à moitié."""
+    if not codes or any(code not in par_annee for code in codes):
+        return None
+    annees = sorted(set.intersection(*(set(par_annee[code]) for code in codes)))
+    return {
+        "annees": annees,
+        "montants_md": [round(somme_ordonnee(par_annee[code][a] for code in codes), 2)
+                        for a in annees],
+    }
+
+
 def _point(chemin: Path) -> dict[str, dict[str, float]]:
     """Le prix, la valeur et le taux d'appel du point de chaque code, à la
     dernière année publiée jusqu'à ``ANNEE_POINT``."""
@@ -172,6 +205,7 @@ def lire(racine: Path) -> dict[str, dict]:
     points = _point(regimes / "valeurs_point.csv")
     series_cotisants = _series(regimes / "cotisants.csv", "cotisants")
     series_retraites = _series(regimes / "retraites_projetes.csv", "retraites")
+    reserves_par_annee = _reserves_par_annee(regimes)
 
     caisses: dict[str, dict] = {}
     for caisse in CAISSES:
@@ -187,6 +221,7 @@ def lire(racine: Path) -> dict[str, dict]:
                 "montant_md": round(somme_ordonnee(m for m, _ in lues), 1),
                 "mois": lues[0][1] if len(lues) == 1 else None,
             },
+            "historique_reserves": _historique_reserves(caisse.reserves, reserves_par_annee),
             "point": None if p is None else {
                 "prix": p["salaire_reference"],
                 "valeur": p["valeur_service"],

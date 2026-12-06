@@ -3714,6 +3714,22 @@ function demographieDeLaCaisse(c) {
   );
 }
 
+/**
+ * Les réserves de la caisse, fin d'année, de 2012 à 2025 (6 décembre 2026) :
+ * le tableau des réserves de chaque rapport annuel du COR. Fin 2018 n'est
+ * publiée nulle part : la courbe passe de 2017 à 2019 d'un trait.
+ */
+function reservesDeLaCaisse(c) {
+  const h = c.historique_reserves;
+  if (!h || h.annees.length < 2) return "";
+  const decimales = Math.max(...h.montants_md) < 20 ? 1 : 0;
+  return g.graphique(
+    `Réserves, de ${h.annees[0]} à ${h.annees[h.annees.length - 1]}, fin d'année`,
+    h.annees, [new g.Serie("Réserves", h.montants_md, "var(--actuel)")],
+    "milliards d'euros", false, decimales, false,
+  );
+}
+
 function ficheDeLaCaisse(ident, c) {
   const t = TEXTE_DES_CAISSES[ident];
   const reserves = c.reserves
@@ -3730,7 +3746,7 @@ function ficheDeLaCaisse(ident, c) {
     + question(3, "Comment la pension est calculée",
       `<p>${t.calcul}</p>${c.point ? rendementDuPoint(c.point) : ""}`)
     + question(4, "D'où vient son argent, sur 100 €",
-      `${billetDeLaCaisse(c)}<p>${reserves}</p>`)
+      `${billetDeLaCaisse(c)}<p>${reserves}</p>${reservesDeLaCaisse(c)}`)
     + question(5, "Qui décide", `<p>${t.decide}</p>`)
     + `<p class="caisse-fait"><b>À retenir</b>${t.fait(c)}</p>`
     + question(6, "Combien de cotisants et de retraités, d'année en année",
@@ -3787,7 +3803,9 @@ retraités de 2024, leurs courbes de 2010 à 2070 (observées jusqu'en 2023,
 projetées ensuite), et d'où vient l'argent de chaque caisse en 2023 : Conseil
 d'orientation des retraites, compléments du rapport annuel de juin 2024.
 Réserves au 31 décembre 2025 : rapport annuel du COR de juin 2026, tableau
-2.3. Prix et valeur des points en 2026 : barèmes de chaque caisse.
+2.3 ; leurs courbes, fin 2012 à fin 2024, le tableau des réserves de chacun
+de ses rapports annuels de 2014 à 2025 (fin 2018 n'y est pas ; fin 2019,
+l'Agirc-Arrco seule ; valeur comptable jusqu'en 2017, de marché ensuite). Prix et valeur des points en 2026 : barèmes de chaque caisse.
 <a href="${g.lien("/simuler")}">Le simulateur</a> calcule votre retraite
 caisse par caisse.</div>
 `;

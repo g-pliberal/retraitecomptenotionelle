@@ -973,6 +973,22 @@ institutions:
           programme (action 186, chantier 6). Il est à la p. 100 du rapport
           entier (RA_2026_def.pdf).
 
+      - id: cor_reserves_regimes_historique
+        titre: >-
+          Réserves de chaque régime en répartition, fin 2012 à fin 2024 (le
+          tableau des réserves des rapports annuels du COR, juin 2014 à juin
+          2025)
+        url: https://www.cor-retraites.fr/documents/rapports-du-cor
+        acces: document
+        statut_integration: saisi
+        cible: data/reference/regimes/reserves_regimes_historique.csv
+        note: >-
+          Les réserves de chaque caisse dans le temps, voulues par le
+          propriétaire le 6 décembre 2026 (action 193) : un tableau par
+          rapport, une année chacun. Fin 2018 manque, fin 2019 ne donne que
+          l'Agirc-Arrco ; les chemins de chaque rapport sont en tête du
+          fichier.
+
       - id: cor_comptes_systeme_retraite
         titre: >-
           Comptes du système de retraite — dépenses, ressources et solde, en
