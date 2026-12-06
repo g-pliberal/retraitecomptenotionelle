@@ -29,11 +29,11 @@ dates_qui_decident:
 # la veuve seule avant 2004, les conjoints depuis, et le complément porté au
 # niveau de l'ASPA pour les réversions liquidées depuis le 1er janvier 2025.
 versions:
-- id: avant_1980
+- id: loi_de_1948
   statut: supposee
   hypothese: >-
-    L. 38 n'est lu dans l'index qu'à partir de sa rédaction du 19 janvier 1980 ; on
-    prête aux pensions d'avant la règle de 1980
+    la loi du 20 septembre 1948 est lue ; on la prête aussi aux pensions d'avant
+    elle, sous la loi du 14 avril 1924, qui n'a pas été relue
   fiabilite: moyenne
   textes:
   - id: JORFTEXT000000684723
@@ -43,7 +43,7 @@ versions:
       Journal officiel du 21 septembre 1948 (dépôt privé des fac-similés,
       JORF_19480921_224.pdf), dont l'OCR entremêle les colonnes
     article: >-
-      article 32, I et III
+      article 32, I et III, et article 36, I
     publie_le: 1948-09-21
     citation: >-
       « I. — Les veuves des fonctionnaires civils ont droit à une pension égale à 50 p.
@@ -55,13 +55,92 @@ versions:
       proportionnelle accordée dans le cas prévu à l'article 6, paragraphe III (3°), que
       le mariage ait été contracté deux ans au moins avant la cessation de l'activité du
       mari, sauf si un ou plusieurs enfants sont issus du mariage antérieur à ladite
-      cessation »
+      cessation ; Si le mari a obtenu ou pouvait obtenir une pension proportionnelle
+      accordée dans les cas prévus à l'article 6, paragraphe III (1° et 2°), que le
+      mariage soit antérieur à l'événement qui a amené la mise à la retraite ou la mort
+      du mari. » ; article 36 : « I. — Nonobstant la condition d'antériorité prévue au
+      paragraphe III de l'article 32, ainsi qu'à l'article 37, et si le mariage
+      antérieur ou postérieur à la cessation de l'activité a duré au moins six années,
+      le droit à pension de veuve est reconnu lorsque le mari a obtenu ou pouvait
+      obtenir au moment de son décès une pension d'ancienneté. L'entrée en jouissance
+      de la pension est éventuellement différée jusqu'à l'époque où la veuve atteindra
+      l'âge de cinquante-cinq ans. Au cas d'existence, au moment du décès du mari, d'un
+      ou plusieurs enfants issus du mariage, le droit à pension de veuve est acquis
+      après une durée de trois années seulement de ce mariage, et la jouissance de la
+      pension est immédiate. »
     lu_le: 2026-12-06
+  # Le code de 1964 vaut pour les décès depuis le 1er décembre 1964 (loi n°
+  # 64-1339, articles 1er et 2) ; la réversion prend effet le mois qui suit le
+  # décès : un décès de novembre 1964 prend effet le 1er décembre, sous la loi
+  # de 1948.
   bornes:
-    liquidation.date_effet: [null, 1980-01-19]
+    liquidation.date_effet: [null, 1965-01-01]
   contenu:
     droit: 50 % de la pension obtenue par le mari ou qu'il aurait pu obtenir
     beneficiaire: la veuve
+    conditions: >-
+      le mariage contracté deux ans au moins avant la cessation d'activité, sauf
+      enfant issu d'un mariage antérieur à elle ; à défaut (article 36, I), trois
+      ans de mariage au décès s'il en est issu un enfant, la jouissance immédiate,
+      ou six ans sans enfant, la jouissance différée aux cinquante-cinq ans de la
+      veuve. Le code de 1964 ramène ces durées à quatre ans, et à l'enfant seul.
+      Le modèle lit la cessation au départ ; ni le cas de la pension
+      proportionnelle d'invalidité, où le mariage doit précéder l'événement, ni la
+      pension d'ancienneté que demande l'article 36 n'y sont distingués
+    parametres:
+      taux: 0.50
+      ex_conjoints: aucun
+      beneficiaire: veuve
+      mariage_services_minimum_annees: 2
+      mariage_minimum_annees: 6
+      age_si_seule_la_duree_du_mariage: 55
+      mariage_avec_enfant_annees: 3
+      enfant_si_mariage_avant_cessation: true
+      age_minimum: null
+      perte_au_remariage: [mariage, concubinage]
+      fiabilite: moyenne
+  exemples: aucun trouvé
+  exemples_cherches: >-
+    le 6 décembre 2026, dans les exemples officiels du dépôt
+    (tests/temoins/exemples_officiels.yaml) : aucune réversion de fonctionnaire
+    n'y prend effet avant 1964
+- id: code_de_1964
+  statut: supposee
+  hypothese: >-
+    L. 38 n'est lu dans l'index LEGI qu'à partir de sa rédaction du 19 janvier 1980 ;
+    celle du code de 1964 est lue au fac-similé, et L. 39 dans les deux
+  fiabilite: haute
+  textes:
+  - id: JORFTEXT000000875638
+    reference: >-
+      loi n° 64-1339 du 26 décembre 1964 portant réforme du code des pensions civiles
+      et militaires de retraite, lue au fac-similé du Journal officiel du 30 décembre
+      1964 (dépôt privé des fac-similés, JORF_19641230_304.pdf)
+    article: >-
+      L. 38 du code annexé
+    publie_le: 1964-12-30
+    citation: >-
+      « Les veuves des fonctionnaires civils ont droit à une pension égale à 50 p. 100
+      de la pension obtenue par le mari ou qu'il aurait pu obtenir au jour de son décès,
+      et augmentée, le cas échéant, de la moitié de la rente d'invalidité dont il
+      bénéficiait ou aurait pu bénéficier. »
+    lu_le: 2026-12-06
+  - id: LEGIARTI000006362767
+    article: L. 39
+    en_vigueur: 1964-12-01
+    citation: >-
+      « Nonobstant les conditions d'antériorité prévues ci-dessus, le droit à pension
+      de veuve est reconnu : 1° Si un ou plusieurs enfants sont issus du mariage ; 2°
+      Ou si le mariage, antérieur ou postérieur à la cessation de l'activité, a duré
+      au moins quatre années. »
+  bornes:
+    liquidation.date_effet: [1965-01-01, 1980-01-19]
+  contenu:
+    droit: 50 % de la pension obtenue par le mari ou qu'il aurait pu obtenir
+    beneficiaire: la veuve
+    conditions: >-
+      deux ans de services depuis le mariage, sauf enfant issu du mariage antérieur
+      à la cessation ; à défaut, un enfant issu du mariage, ou quatre ans de mariage
     parametres:
       taux: 0.50
       ex_conjoints: aucun
@@ -70,7 +149,7 @@ versions:
       mariage_minimum_annees: 4
       age_minimum: null
       perte_au_remariage: [mariage, concubinage]
-      fiabilite: moyenne
+      fiabilite: haute
   exemples: aucun trouvé
 - id: veuves_1980
   statut: lue
@@ -438,10 +517,17 @@ versions:
   exemples: [ur_reversion_etat_mariage_3_ans_et_demi, ur_reversion_etat_mariage_4_ans,
              ur_reversion_cnracl_enfant_mariage_1_an]
 approximations:
-- version: [avant_1980, veuves_1980]
+- version: [loi_de_1948, code_de_1964, veuves_1980]
   ecart: >-
     le veuf d'une fonctionnaire reçoit la moitié de sa pension comme la veuve : ni
     le report à l'âge minimal de jouissance ni le plafond de L. 50 ne sont appliqués
+  effet: non mesuré
+- version: [loi_de_1948]
+  ecart: >-
+    la veuve d'un fonctionnaire mort avant le 1er décembre 1964, sans droit sous la
+    loi de 1948 mais qui remplit la condition de L. 39 du code de 1964, reçoit une
+    allocation annuelle fixée par règlement (loi n° 64-1339, article 11, 2°) : le
+    modèle ne la sert pas
   effet: non mesuré
 - ecart: >-
     le complément qui porte la réversion à l'allocation aux vieux travailleurs
@@ -550,12 +636,13 @@ textes_sans_effet:
     minoration qui n'est pas applicable aux pensions de réversion
 code:
   javascript: >-
-    moteur/js/droit/reversion.js : reversion, mariageSuffit, partDuSurvivant,
+    moteur/js/droit/reversion.js : reversion, effetDuMariage, partDuSurvivant,
     admisAilleurs, finAuRemariage, jusquAuRemariage ; moteur/js/regimes.js : Reversions
   parametres: >-
     contenu.parametres de chaque version : taux, ex_conjoints, beneficiaire,
-    mariage_services_minimum_annees, mariage_minimum_annees, age_minimum,
-    perte_au_remariage, fiabilite
+    mariage_services_minimum_annees, mariage_minimum_annees,
+    age_si_seule_la_duree_du_mariage, mariage_avec_enfant_annees,
+    enfant_si_mariage_avant_cessation, age_minimum, perte_au_remariage, fiabilite
   tests: >-
     tests/test_reversion.py ; les témoins reversion_fonctionnaire,
     reversion_fonctionnaire_mort_en_activite et

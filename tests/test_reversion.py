@@ -783,6 +783,40 @@ def test_l_anteriorite_du_mariage_de_la_fonction_publique(
     assert ligne[2:4] == ((15000.0, "servie") if servie else (0.0, "mariage"))
 
 
+@pytest.mark.parametrize("mariage, deces, enfants, attendu", [
+    ("1955-06", "1960-03-10", 0, (0.0, "mariage", "loi_de_1948", "1960-04-01")),
+    ("1957-06", "1960-03-10", 1, (0.0, "mariage", "loi_de_1948", "1960-04-01")),
+    ("1955-06", "1960-03-10", 1, (15000.0, "servie", "loi_de_1948", "1960-04-01")),
+    ("1954-06", "1960-03-10", 1, (15000.0, "servie", "loi_de_1948", "1960-04-01")),
+    ("1952-12", "1960-03-10", 0, (15000.0, "servie", "loi_de_1948", "1960-04-01")),
+    ("1953-06", "1960-03-10", 0, (15000.0, "servie", "loi_de_1948", "1965-02-01")),
+    ("1960-06", "1964-11-20", 0, (0.0, "mariage", "loi_de_1948", "1964-12-01")),
+    ("1960-06", "1964-12-20", 0, (15000.0, "servie", "code_de_1964", "1965-01-01")),
+    ("1964-06", "1966-03-10", 1, (15000.0, "servie", "code_de_1964", "1966-04-01")),
+])
+def test_la_condition_de_mariage_de_la_loi_de_1948(
+        simulateur, mariage, deces, enfants, attendu):
+    """Loi n° 48-1450, article 32, III : le mariage contracté deux ans au moins
+    avant la cessation d'activité du mari, « sauf si un ou plusieurs enfants
+    sont issus du mariage antérieur à ladite cessation » ; article 36, I : à
+    défaut, six ans de mariage, la jouissance « éventuellement différée
+    jusqu'à l'époque où la veuve atteindra l'âge de cinquante-cinq ans », ou
+    trois ans s'il en est issu un enfant, la jouissance immédiate. Le code de
+    1964, pour les décès depuis le 1er décembre 1964, ramène ces durées à
+    quatre ans, et à l'enfant seul (L. 39). Parti en février 1955, marié en
+    juin, mort en mars 1960 : rien sans enfant (quatre ans neuf mois) ; avec
+    un enfant, trois ans suffisent, deux ans neuf mois non ; marié huit mois
+    avant le départ avec un enfant, ou deux ans avant, la moitié ; marié
+    vingt mois avant, six ans neuf mois au décès, la veuve née en 1910 attend
+    ses cinquante-cinq ans. Mort fin novembre 1964 après quatre ans cinq mois
+    de mariage, rien ; fin décembre, la moitié ; en 1966, un enfant suffit."""
+    carriere = _carriere(simulateur, 1895, 60.0, "1910", deces, mariage=mariage,
+                         enfants=enfants)
+    ligne, = _lignes(simulateur, carriere, [("fonction_publique_etat", 30000.0)],
+                     int(deces[:4]))
+    assert ligne[2:6] == attendu
+
+
 @pytest.mark.parametrize("mariage, deces, version, servie", [
     ("2013-05", "2015-02-10", "conjoints_2006", False),
     ("2009-12", "2015-02-10", "conjoints_2006", True),

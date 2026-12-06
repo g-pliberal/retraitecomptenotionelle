@@ -8503,8 +8503,9 @@ totale : chaque règle renvoie à son texte. Cinq passes ont cité les textes
 mot à mot ; la dernière a fondé environ soixante-dix fiches présumées, et 32
 versions disent ce qui a été cherché sans succès. Aucun paramètre n'a
 changé. Restent les 145 versions qui nomment un texte sans le citer, et des
-écarts à vérifier chacun en son étape : réversion et âge des femmes de la loi
-de 1948, bonification des mères IEG de 1946. Le propriétaire décide encore
+écarts à vérifier chacun en son étape : l'âge des femmes de la loi de 1948
+(la réversion est corrigée, `194/2026-12-06-loi-de-1948-reversion.md`),
+bonification des mères IEG de 1946. Le propriétaire décide encore
 si l'Agirc-Arrco se présume demandée avant le régime général. Lire
 `194/2026-12-06-textes-des-regles-presumees.md`, puis
 `194/2026-12-06-inventaire-de-la-tracabilite.md`.

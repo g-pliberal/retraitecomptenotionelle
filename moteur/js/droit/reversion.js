@@ -558,15 +558,34 @@ function mariageDAvant1974(carriere, conjoint, deces, depart, dateEffet, jusqu,
 /**
  * La condition de L. 39 : un enfant issu du mariage, quatre ans de mariage,
  * ou deux ans de services entre le mariage et la cessation d'activité — lue
- * au départ, que le modèle tient pour la cessation.
+ * au départ, que le modèle tient pour la cessation. Rend la date où la
+ * réversion entre en jouissance, ou null si le mariage ne suffit pas. Avant le
+ * code de 1964 (loi n° 48-1450, articles 32, III, et 36, I), l'enfant ne lève
+ * la condition que d'un mariage antérieur à la cessation
+ * (`enfant_si_mariage_avant_cessation`) ; à défaut, trois ans de mariage au
+ * décès avec un enfant (`mariage_avec_enfant_annees`), ou six ans sans, la
+ * jouissance différée alors aux cinquante-cinq ans de la veuve
+ * (`age_si_seule_la_duree_du_mariage`).
  */
-function mariageSuffit(parametres, conjoint, deces, depart, enfants) {
-  if (enfants > 0) {
-    return true;
+function effetDuMariage(parametres, conjoint, deces, depart, enfants, lendemain) {
+  const annees = (fin) => chrono.anneesRevolues(conjoint.mariage, fin);
+  if (enfants > 0 && (!parametres.enfant_si_mariage_avant_cessation
+      || conjoint.mariage < depart)) {
+    return lendemain;
   }
-  return chrono.anneesRevolues(conjoint.mariage, deces) >= parametres.mariage_minimum_annees
-    || chrono.anneesRevolues(conjoint.mariage, depart)
-      >= parametres.mariage_services_minimum_annees;
+  if (annees(depart) >= parametres.mariage_services_minimum_annees) {
+    return lendemain;
+  }
+  const avecEnfant = parametres.mariage_avec_enfant_annees ?? null;
+  if (enfants > 0 && avecEnfant !== null && annees(deces) >= avecEnfant) {
+    return lendemain;
+  }
+  const duree = parametres.mariage_minimum_annees ?? null;
+  if (duree !== null && annees(deces) >= duree) {
+    return aLAge(conjoint.naissance, lendemain,
+      parametres.age_si_seule_la_duree_du_mariage ?? null);
+  }
+  return null;
 }
 
 /**
@@ -2228,10 +2247,11 @@ export function reversion(moteur, pensions, carriere, annee, decesSuppose = null
       : partDuSurvivant(carriere, conjoint, deces, admisAilleurs(parametres, deces),
         parametres.partage);
     if (MOITIE_SOUS_CONDITION_DE_MARIAGE.includes(fiche.id)) {
-      const servie = mariageSuffit(parametres, conjoint, deces, depart, enfants);
+      const effet = effetDuMariage(parametres, conjoint, deces, depart, enfants, lendemain);
+      const servie = effet !== null;
       const montant = servie ? taux * base * part : 0.0;
       lignes.set(regime, jusquAuRemariage(ligne(regime, base, montant,
-        servie ? "servie" : "mariage", fiche, version, taux, lendemain, fiabilite)
+        servie ? "servie" : "mariage", fiche, version, taux, effet ?? lendemain, fiabilite)
         .avec({ part }), parametres, conjoint));
       autresBases += lignes.get(regime).montant;
       continue;

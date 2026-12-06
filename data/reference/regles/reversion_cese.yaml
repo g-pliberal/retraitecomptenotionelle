@@ -199,7 +199,7 @@ sources:
     url: https://lecese.fr/documents/arretes/0%2020150602%20REGLEMENT%20APRES%20BUREAU%20du%2026%20mai%202015%20signe%20par%20arrete%20du%208%206%202015%20(3).pdf
 code:
   javascript: >-
-    moteur/js/droit/reversion.js : reversion, reversionDuCese, mariageSuffit,
+    moteur/js/droit/reversion.js : reversion, reversionDuCese, effetDuMariage,
     partDuSurvivant, admisAilleurs, dernieresAffiliations ; moteur/js/regimes.js :
     Reversions
   parametres: >-
