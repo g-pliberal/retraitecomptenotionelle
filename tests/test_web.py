@@ -578,10 +578,15 @@ def test_le_paquet_contient_les_donnees_du_modele():
     assert {"series", "regimes", "inventaire", "gestionnaires", "affiliations", "quotients",
             "calibrations", "valeurs_point", "rendements_points", "hypotheses"} <= set(paquet)
     # Le référentiel des organismes, que la page Méthode joint à l'inventaire
-    # (action 188) : leur nom, et à qui chacun confie sa gestion.
-    assert paquet["gestionnaires"]["cnracl"] == {
-        "nom": "Caisse nationale de retraites des agents des collectivités locales (CNRACL)",
-        "operateur": "caisse_des_depots"}
+    # (action 188) : leur nom, et à qui chacun confie sa gestion ; sa date de
+    # création, son texte et ses retraités, pour la page « Les caisses »
+    # (action 193).
+    cnracl = paquet["gestionnaires"]["cnracl"]
+    assert cnracl["nom"] == \
+        "Caisse nationale de retraites des agents des collectivités locales (CNRACL)"
+    assert cnracl["operateur"] == "caisse_des_depots"
+    assert cnracl["creation"] == {"annee": 1945, "texte": "Ordonnance n° 45-993 du 17 mai 1945"}
+    assert cnracl["fin"] is None
     from retraite_notionnelle.donnees.regimes import CatalogueRegimes
     from retraite_notionnelle.config import RACINE_DONNEES
 
